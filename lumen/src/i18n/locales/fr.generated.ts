@@ -207,7 +207,7 @@ export const messages = {
   'components.NotificationTypeSelector.adminissueresolvedDescription':
     "M'avertir lorsqu'un problème est résolu par d'autres utilisateurs.",
   'components.NotificationTypeSelector.issuecomment':
-    'Commentaires du problème',
+    'Commentaire ajouté à un problème',
   'components.NotificationTypeSelector.issuecommentDescription':
     "Envoyer des notifications lorsqu'un problème reçoit de nouveaux commentaires.",
   'components.NotificationTypeSelector.issuecreated': 'Problème signalé',
@@ -220,43 +220,41 @@ export const messages = {
   'components.NotificationTypeSelector.issueresolvedDescription':
     "Envoyer des notifications lorsqu'un problème est résolu.",
   'components.NotificationTypeSelector.mediaAutoApproved':
-    'Demande validée automatiquement',
+    'Demande approuvée automatiquement',
   'components.NotificationTypeSelector.mediaAutoApprovedDescription':
     'Envoyer des notifications lorsque des utilisateurs soumettent des demandes de médias qui sont validées automatiquement.',
   'components.NotificationTypeSelector.mediaPendingUpdated':
     'Demande en attente mise à jour',
   'components.NotificationTypeSelector.mediaPendingUpdatedDescription':
     'Envoyer des notifications lorsque le propriétaire, les sélections ou les options d’acquisition d’une demande en attente changent.',
-  'components.NotificationTypeSelector.mediaapproved': 'Demande validée',
+  'components.NotificationTypeSelector.mediaapproved': 'Demande approuvée',
   'components.NotificationTypeSelector.mediaapprovedDescription':
     "Envoyer des notifications lorsqu'une demande de média est validée manuellement.",
   'components.NotificationTypeSelector.mediaautorequested':
-    'Demande soumise automatiquement',
+    'Demande de contenu créée automatiquement',
   'components.NotificationTypeSelector.mediaautorequestedDescription':
     'Recevez une notification lorsque de nouvelles demandes de médias sont automatiquement soumises pour des éléments de votre liste de suivi.',
-  'components.NotificationTypeSelector.mediaavailable':
-    'Média demandé disponible',
+  'components.NotificationTypeSelector.mediaavailable': 'Contenu disponible',
   'components.NotificationTypeSelector.mediaavailableDescription':
     'Envoyer des notifications lorsque le média demandé devient disponible.',
   'components.NotificationTypeSelector.mediadeclined': 'Demande refusée',
   'components.NotificationTypeSelector.mediadeclinedDescription':
     "Envoyer des notifications lorsqu'une demande de média est refusée.",
-  'components.NotificationTypeSelector.mediafailed':
-    "Échec d'ajout de la demande",
+  'components.NotificationTypeSelector.mediafailed': 'Échec de la demande',
   'components.NotificationTypeSelector.mediafailedDescription':
     'Envoyez des notifications lorsque les demandes multimédias ne parviennent pas à être ajoutées à Radarr, Sonarr, Lidarr ou Bookshelf.',
   'components.NotificationTypeSelector.mediarequested':
-    'Demande en attente de validation',
+    'Demande en attente d’approbation',
   'components.NotificationTypeSelector.mediarequestedDescription':
     'Envoyer des notifications lorsque des utilisateurs soumettent une demande de média nécessitant une validation.',
   'components.NotificationTypeSelector.notificationTypes':
     'Types de notifications',
   'components.NotificationTypeSelector.softwareStatus':
-    'Mises à jour des requêtes logicielles',
+    'Statut de la demande de logiciel modifié',
   'components.NotificationTypeSelector.softwareStatusDescription':
     "Envoyer des notifications pour les demandes de logiciels en attente d'approbation ou qui ont été approuvées, refusées ou échouées.",
   'components.NotificationTypeSelector.softwareavailable':
-    'Demande de logiciel disponible',
+    'Logiciel disponible',
   'components.NotificationTypeSelector.softwareavailableDescription':
     'Envoyer des notifications lorsque les ROM et les jeux PC demandés sont prêts à être téléchargés.',
   'components.NotificationTypeSelector.userSoftwareStatusDescription':
@@ -3158,7 +3156,11 @@ export const messages = {
   'lumen.adminUsers.profileSaved': 'Profil enregistré.',
   'lumen.adminUsers.refresh': 'Actualiser',
   'lumen.adminUsers.requestCount': '{count} demandes',
+  'lumen.adminUsers.requestCount.zero': '{count} demande',
   'lumen.adminUsers.requestCount.one': '{count} demande',
+  'lumen.adminUsers.requestCount.two': '{count} demandes',
+  'lumen.adminUsers.requestCount.few': '{count} demandes',
+  'lumen.adminUsers.requestCount.many': '{count} demandes',
   'lumen.adminUsers.requestCount.other': '{count} demandes',
   'lumen.adminUsers.requestQuotas': 'Quotas de demandes',
   'lumen.adminUsers.requests': 'Demandes',
@@ -5334,7 +5336,11 @@ export const messages = {
   'lumen.music.title': 'Musique',
   'lumen.music.oneSong': '1 chanson',
   'lumen.music.playCount': '{count} écoutes',
+  'lumen.music.playCount.zero': '{count} écoute',
   'lumen.music.playCount.one': '{count} écoute',
+  'lumen.music.playCount.two': '{count} écoutes',
+  'lumen.music.playCount.few': '{count} écoutes',
+  'lumen.music.playCount.many': '{count} écoutes',
   'lumen.music.playCount.other': '{count} écoutes',
   'lumen.music.trackCountMany': '{count} pistes',
   'lumen.music.trackCountOne': '{count} piste',
@@ -5489,7 +5495,11 @@ export const messages = {
   'lumen.manageVideo.past30Days': '30 derniers jours',
   'lumen.manageVideo.allTime': 'Depuis toujours',
   'lumen.manageVideo.playCount': '{count} lectures',
+  'lumen.manageVideo.playCount.zero': '{count} lecture',
   'lumen.manageVideo.playCount.one': '{count} lecture',
+  'lumen.manageVideo.playCount.two': '{count} lectures',
+  'lumen.manageVideo.playCount.few': '{count} lectures',
+  'lumen.manageVideo.playCount.many': '{count} lectures',
   'lumen.manageVideo.playCount.other': '{count} lectures',
   'lumen.manageVideo.playedBy': 'Vu par',
   'lumen.manageVideo.playbackHours': '{hours} heures de lecture',
@@ -6625,10 +6635,14 @@ export const messages = {
   'lumen.tvEpisodeRequest.submit': 'Demander les éléments sélectionnés',
   'lumen.tvEpisodeRequest.title': 'Demander des épisodes',
   'lumen.tvEpisodeRequest.title4k': 'Demander des épisodes en 4K',
+  'lumen.tvRequests.episodeAhead.few': '{count} épisodes d’avance',
   'lumen.tvRequests.episodeAhead.one': '{count} épisode à venir',
   'lumen.tvRequests.episodeAhead.other': '{count} épisodes à venir',
+  'lumen.tvRequests.episodeAhead.two': '{count} épisodes d’avance',
+  'lumen.tvRequests.episodeOption.few': '{count} épisodes',
   'lumen.tvRequests.episodeOption.one': '{count} épisode',
   'lumen.tvRequests.episodeOption.other': '{count} épisodes',
+  'lumen.tvRequests.episodeOption.two': '{count} épisodes',
   'lumen.tvRequests.cancel': 'Annuler',
   'lumen.tvRequests.loadingAccess':
     'Chargement des autorisations de demande TV…',
@@ -8377,11 +8391,14 @@ export const messages = {
   'lumen.music.artists': 'Artistes',
   'lumen.music.browseCatalog': 'Parcourir le catalogue',
   'lumen.music.genres': 'Genres',
+  'lumen.music.genresArtists': 'Artistes : {genre}',
   'lumen.music.newReleases': 'Nouveautés',
   'lumen.music.noGenreMatches': 'Aucun artiste trouvé pour ce genre.',
   'lumen.music.noRequests': 'Aucune demande musicale pour le moment.',
   'lumen.music.noResults': 'Essayez un autre artiste, album ou chanson.',
   'lumen.music.noResultsTitle': 'Aucun résultat',
+  'lumen.music.requestSong': 'Demander le morceau',
+  'lumen.music.requestTrack': 'Demander le morceau',
   'lumen.music.requestingTrack': 'Demande en cours…',
   'lumen.music.requestedSongToast': '« {title} » demandé',
   'lumen.music.requestSongFailed': 'Impossible de demander ce morceau.',
@@ -8391,9 +8408,12 @@ export const messages = {
   'lumen.music.requestStatus.cancelled': 'Annulée',
   'lumen.music.searchPlaceholderAurral':
     'Rechercher des chansons, albums et artistes…',
+  'lumen.music.seeAllSongs': 'Voir tous les morceaux',
   'lumen.music.shortcuts': 'Raccourcis musicaux',
   'lumen.music.singlesEps': 'Singles et EP',
   'lumen.music.songs': 'Chansons',
+  'lumen.music.subtitleAurral':
+    'Demandez un album et Aurral l’ajoutera à votre bibliothèque musicale.',
   'lumen.music.topResult': 'Meilleur résultat',
   'lumen.music.topSongs': 'Meilleures chansons',
   'lumen.music.trendingArtists': 'Artistes tendance',
@@ -8405,8 +8425,13 @@ export const messages = {
   'lumen.music.yourRequests': 'Vos demandes de musique',
   'lumen.requests.openInAurral': 'Ouvrir dans Aurral',
   'lumen.requests.openTrackRequests': 'Ouvrir les demandes de pistes',
+  'lumen.shell.searchMusic': 'Rechercher des albums et des artistes…',
+  'lumen.songIdentify.unavailable':
+    'Pour identifier un morceau, un administrateur doit d’abord connecter slskdN.',
   'lumen.songIdentify.unavailableAurral':
     'L’identification des chansons est indisponible tant qu’un administrateur n’a pas activé les demandes de pistes dans Aurral.',
+  'lumen.trackRequests.unavailable':
+    'Pour demander un morceau, un administrateur doit d’abord connecter Aurral ou slskdN.',
   'lumen.trackRequests.unavailableAurral':
     'Les demandes de pistes sont indisponibles tant qu’un administrateur ne les a pas activées dans Aurral.',
   'lumen.podcasts.allCategories': 'Toutes',

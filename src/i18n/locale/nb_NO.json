@@ -320,8 +320,8 @@
   "components.Settings.SettingsJobsCache.cacheDescription": "Seerr mellomlagrer forespørsler til eksterne APIer for å optimalisere ytelsen samt unngå unødvendige API-kall.",
   "components.Settings.Notifications.allowselfsigned": "Godta selvsignerte sertifikater",
   "components.RequestModal.SearchByNameModal.notvdbiddescription": "Vi klarte ikke å koble denne serien automagisk. Vennligst velg riktig serie under.",
-  "components.RequestModal.QuotaDisplay.allowedRequestsUser": "Denne brukeren har tillatelse til å forespørre <strong>{limit}</strong> {type}{days, plural, =0 {} other { hver <strong>{days}.</strong> dag.}}",
-  "components.RequestModal.QuotaDisplay.allowedRequests": "Du har tillatelse til å forespørre <strong>{limit}</strong> {type}{days, plural, =0 {} other { hver <strong>{days}.</strong> dag.}}",
+  "components.RequestModal.QuotaDisplay.allowedRequestsUser": "Denne brukeren har tillatelse til å forespørre <strong>{limit}</strong> {type}{days, plural, =0 {} one { hver dag} other { hver <strong>{days}.</strong> dag}}.",
+  "components.RequestModal.QuotaDisplay.allowedRequests": "Du har tillatelse til å forespørre <strong>{limit}</strong> {type}{days, plural, =0 {} one { hver dag} other { hver <strong>{days}.</strong> dag}}.",
   "components.Settings.SettingsUsers.tvRequestLimitLabel": "Global begrensning av Serieforespørseler",
   "components.RequestModal.QuotaDisplay.requiredquotaUser": "Denne brukeren trenger minst <strong>{seasons}</strong> gjenværende {seasons, plural, one {sesongforespørsel} other {sesongforespørsler}} for å sende en forespørsel for denne serien.",
   "components.RequestModal.QuotaDisplay.requiredquota": "Du trenger minst <strong>{seasons}</strong> gjenværende {seasons, plural, one {sesongforespørsel} other {sesongforespørsler}} for å sende en forespørsel for denne serien.",
@@ -386,7 +386,7 @@
   "components.Settings.Notifications.NotificationsPushbullet.validationAccessTokenRequired": "Du må oppgi en tilgangsnøkkel",
   "components.RequestModal.QuotaDisplay.seasonlimit": "{limit, plural, one {sesong} other {sesonger}}",
   "components.RequestModal.QuotaDisplay.season": "sesong",
-  "components.RequestModal.QuotaDisplay.requestsremaining": "{remaining, plural, =0 {Ingen} other {<strong>#</strong>}} gjenværende {type} {remaining, plural, one {forespørsel} other {forespørsler}}",
+  "components.RequestModal.QuotaDisplay.requestsremaining": "{remaining, plural, =0 {Ingen} one {#} other {<strong>#</strong>}} gjenværende {type} {remaining, plural, one {forespørsel} other {forespørsler}}",
   "components.RequestModal.QuotaDisplay.quotaLinkUser": "Du kan se en oppsummering av denne brukerens forespørselbegrensninger på <ProfileLink>profilsiden deres</ProfileLink>.",
   "components.RequestModal.QuotaDisplay.quotaLink": "Du kan se en oppsummering av dine forespørselbegrensninger på <ProfileLink>profilsiden</ProfileLink>.",
   "components.RequestModal.QuotaDisplay.notenoughseasonrequests": "Ikke nok gjenværende sesongforespørsler",
@@ -10990,5 +10990,12 @@
   "utils.oidc.oidcLoginError": "Det oppsto en feil ved pålogging med {provider}.",
   "utils.oidc.oidcMissingEmail": "Kunne ikke opprette kontoen. {provider} oppga ingen e-postadresse.",
   "utils.oidc.oidcProviderDiscoveryFailed": "Kunne ikke koble til {provider}. Prøv igjen senere.",
-  "utils.oidc.oidcUnauthorized": "Du har ikke tillatelse til å logge på med {provider}."
+  "utils.oidc.oidcUnauthorized": "Du har ikke tillatelse til å logge på med {provider}.",
+  "components.Settings.Notifications.NotificationsWebhook.customHeaders": "Egendefinerte headere",
+  "components.Settings.Notifications.NotificationsWebhook.customHeadersAdd": "Legg til hode",
+  "components.Settings.SettingsNetwork.redirectHttpToHttpsTip": "La dette være av mens du kontrollerer adressen for HTTPS. Ved tilkobling via HTTP vises en beskjed om å oppgradere tilkoblingen i stedet for appen.",
+  "components.Settings.SettingsNetwork.trustProxyTip": "Slå på dette når én klarert omvendt proxy foran SeerrNG setter X-Forwarded-For. SeerrNG vil da stole på ett proxyledd for å identifisere klientenes IP-adresser. La dette være av hvis klienter kan koble til direkte, siden de da kan forfalske videresendingsheadere.",
+  "utils.ApiMessage.m3ad977144003f72150b1": "Ugyldig egendefinert header for webhooken.",
+  "utils.ApiMessage.m83ad48d7342f0798f7b2": "Egendefinerte headere for webhooken må angis som en matrise.",
+  "utils.ApiMessage.md51e38cd84453aa5cada": "For mange egendefinerte headere for webhooken."
 }

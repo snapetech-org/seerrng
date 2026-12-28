@@ -3402,7 +3402,7 @@
   "components.Requests.noReleaseFoundFilter": "Kein Release gefunden",
   "components.Requests.noResults": "Keine Anfragen stimmen mit diesen Filtern überein",
   "components.Requests.notAvailable": "Nicht verfügbar",
-  "components.Requests.olderRequests": "{count, plural, =1 {# ältere Anfrage liegt außerhalb dieses Zeitfensters.} other {# ältere Anfragen liegen außerhalb dieses Zeitfensters.}}",
+  "components.Requests.olderRequests": "{count, plural, =1 {# ältere Anfrage liegt außerhalb dieses Zeitfensters.} one {# ältere Anfrage liegt außerhalb dieses Zeitfensters.} other {# ältere Anfragen liegen außerhalb dieses Zeitfensters.}}",
   "components.Requests.pages": "Seiten",
   "components.Requests.pcGames": "PC-Spiele",
   "components.Requests.pending": "Ausstehend",

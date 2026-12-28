@@ -195,55 +195,60 @@ export const messages = {
     '他のユーザーがチケットを再開したときに通知を受け取ります。',
   'components.NotificationTypeSelector.adminissueresolvedDescription':
     '他ユーザーがチケットを解決した際に通知を受ける。',
-  'components.NotificationTypeSelector.issuecomment': 'チケットのコメント',
+  'components.NotificationTypeSelector.issuecomment':
+    'チケットにコメントが追加されました',
   'components.NotificationTypeSelector.issuecommentDescription':
     'チケットにコメントが追加される際に通知を受ける。',
   'components.NotificationTypeSelector.issuecreated':
     'チケットが報告されました',
   'components.NotificationTypeSelector.issuecreatedDescription':
     'チケットが報告される際に通知を送信。',
-  'components.NotificationTypeSelector.issuereopened': 'チケットを再度開いた',
+  'components.NotificationTypeSelector.issuereopened':
+    'チケットが再オープンされました',
   'components.NotificationTypeSelector.issuereopenedDescription':
     'チケットが再度開く際に通知を受ける。',
-  'components.NotificationTypeSelector.issueresolved': 'チケット解決済み',
+  'components.NotificationTypeSelector.issueresolved':
+    'チケットが解決されました',
   'components.NotificationTypeSelector.issueresolvedDescription':
     'チケットが解決される際に通知を受ける。',
   'components.NotificationTypeSelector.mediaAutoApproved':
-    '自動承認されたリクエスト',
+    'リクエストが自動承認されました',
   'components.NotificationTypeSelector.mediaAutoApprovedDescription':
     'ユーザーの新メディアリクエストが自動的に承認されると通知する。',
   'components.NotificationTypeSelector.mediaPendingUpdated':
-    '保留中のリクエストが更新されました',
+    '承認待ちのリクエストが更新されました',
   'components.NotificationTypeSelector.mediaPendingUpdatedDescription':
     '保留中のリクエストの所有者、選択内容、または取得オプションが変更されたときに通知を送信します。',
-  'components.NotificationTypeSelector.mediaapproved': 'リクエストが承認された',
+  'components.NotificationTypeSelector.mediaapproved':
+    'リクエストが承認されました',
   'components.NotificationTypeSelector.mediaapprovedDescription':
     'メディアリクエストが手動で承認されたときに通知を送信します。',
   'components.NotificationTypeSelector.mediaautorequested':
-    'リクエストが自動的に送信されました',
+    'メディアが自動でリクエストされました',
   'components.NotificationTypeSelector.mediaautorequestedDescription':
     'ウォッチリストのアイテムに対して新しいメディアリクエストが自動的に送信されると通知を受け取ります。',
   'components.NotificationTypeSelector.mediaavailable':
-    'リクエストしたメディアが利用可能',
+    'メディアが利用可能になりました',
   'components.NotificationTypeSelector.mediaavailableDescription':
     'リクエストされたメディアが利用可能になったときに通知を送信します。',
-  'components.NotificationTypeSelector.mediadeclined': 'リクエストは拒否された',
+  'components.NotificationTypeSelector.mediadeclined':
+    'リクエストが却下されました',
   'components.NotificationTypeSelector.mediadeclinedDescription':
     'メディアリクエストが拒否されると通知する。',
-  'components.NotificationTypeSelector.mediafailed':
-    'リクエストの処理が失敗した',
+  'components.NotificationTypeSelector.mediafailed': 'リクエストに失敗しました',
   'components.NotificationTypeSelector.mediafailedDescription':
     'メディアリクエストを Radarr、Sonarr、Lidarr、または Bookshelf に追加できなかったときに通知を送信します。',
-  'components.NotificationTypeSelector.mediarequested': 'リクエストは未承認',
+  'components.NotificationTypeSelector.mediarequested':
+    'リクエストは承認待ちです',
   'components.NotificationTypeSelector.mediarequestedDescription':
     'ユーザーが承認を必要とする新メディアリクエストをすると通知する。',
   'components.NotificationTypeSelector.notificationTypes': '通知タイプ',
   'components.NotificationTypeSelector.softwareStatus':
-    'ソフトウェア要求の更新',
+    'ソフトウェアのリクエスト状況が変わりました',
   'components.NotificationTypeSelector.softwareStatusDescription':
     '承認待ち、承認済み、却下、または処理に失敗したソフトウェアリクエストの通知を送信します。',
   'components.NotificationTypeSelector.softwareavailable':
-    'リクエストされたソフトウェアが利用可能',
+    'ソフトウェアが利用可能になりました',
   'components.NotificationTypeSelector.softwareavailableDescription':
     'リクエストされたROMやPCゲームがダウンロードの準備ができたら通知を送信します。',
   'components.NotificationTypeSelector.userSoftwareStatusDescription':
@@ -319,7 +324,7 @@ export const messages = {
   'components.PermissionEdit.viewwatchlists': 'ウォッチリストを見る',
   'components.Persius.audiobooks': 'オーディオブック',
   'components.Persius.books': '書籍',
-  'components.Persius.comingSoon': 'まもなく公開',
+  'components.Persius.comingSoon': '近日公開',
   'components.Persius.discover': '見つける',
   'components.Persius.empty': '表示するタイトルがありません。',
   'components.Persius.failed': 'このセクションを読み込めませんでした。',
@@ -328,10 +333,10 @@ export const messages = {
   'components.Persius.movies': '映画',
   'components.Persius.popularAudio': '人気のオーディオブック',
   'components.Persius.popularMovies': '人気の映画',
-  'components.Persius.popularNow': '今人気の作品',
+  'components.Persius.popularNow': 'いま人気の作品',
   'components.Persius.popularSeries': '人気のシリーズ',
   'components.Persius.retry': '再試行',
-  'components.Persius.searchAll': '映画、シリーズ、書籍、ナレーターを検索…',
+  'components.Persius.searchAll': '映画、シリーズ、本、ナレーター…',
   'components.Persius.seeAll': 'すべて見る',
   'components.Persius.series': 'シリーズ',
   'components.RequestEpisodeQueueControl.watchAheadLoading':
@@ -930,8 +935,7 @@ export const messages = {
     'ログイン時に証明書通知を表示',
   'components.Settings.SettingsNetwork.showProvidedCertificateNoticeTip':
     'ログインページとセットアップページで、提供された証明書のフィンガープリント通知を表示します。',
-  'components.Settings.SettingsNetwork.tlsDisabled':
-    '無効 (HTTP のサインインを指示するか、リバースプロキシを使用する)',
+  'components.Settings.SettingsNetwork.tlsDisabled': '無効',
   'components.Settings.SettingsNetwork.tlsHosts':
     '自己署名された HTTPS のホスト名および IP アドレス',
   'components.Settings.SettingsNetwork.tlsHostsTip':
@@ -967,8 +971,7 @@ export const messages = {
   'components.Settings.SettingsSwipe.aiNone': 'オフ(カタログ注文)',
   'components.Settings.SettingsSwipe.aiNote':
     'オプション:各デッキを注文し、タイトルが選ばれる理由を説明するためにAIプロバイダを接続します。 デッキは、SeerrNG のカタログからしか出ません。また、AI プロバイダーが利用できなくなった場合、スワイプは作業を続けます。 タイトル、味覚メモ、およびスワイプ履歴は、この時にプロバイダに送信されます。',
-  'components.Settings.SettingsSwipe.aiOpenAi':
-    'OpenAI または互換 (Ollama、LM Studio)',
+  'components.Settings.SettingsSwipe.aiOpenAi': 'OpenAI 互換',
   'components.Settings.SettingsSwipe.aiProvider': 'AI注文',
   'components.Settings.SettingsSwipe.apiKey': 'Anthropic API キー',
   'components.Settings.SettingsSwipe.baseUrl': 'ベースURL',
@@ -1907,4 +1910,8935 @@ export const messages = {
   'components.Layout.Sidebar.browsecomics': 'コミック',
   'i18n.edit': '編集',
   'i18n.save': '変更を保存',
+  'lumen.account.administratorAccess':
+    'このアカウントには管理者権限があります。',
+  'lumen.account.backToSettings': 'アカウント設定に戻る',
+  'lumen.account.backToYou': '「あなた」に戻る',
+  'lumen.account.cardTitleOnHover':
+    'マウスを重ねたとき、またはキーボードでフォーカスしたとき',
+  'lumen.account.cardTitleSettingsLoading':
+    'カードのタイトル表示設定を読み込み中…',
+  'lumen.account.cardTitleSettingsConfirmFailure':
+    '保存されたカードのタイトル表示設定を確認できませんでした。',
+  'lumen.account.cardTitleSettingsSaveFailure':
+    'カードのタイトル表示設定を保存できませんでした。もう一度お試しください。',
+  'lumen.account.cardTitleSettingsSaved':
+    'カードのタイトル表示設定を保存しました。',
+  'lumen.account.clearShown': '表示中の項目をクリア',
+  'lumen.account.filterStreamingServices': '配信サービスを絞り込む',
+  'lumen.account.linked.authorizationStartFailure':
+    '認証を開始できませんでした。プロバイダーの設定と SeerrNG のアプリケーション URL を確認してください。',
+  'lumen.account.linked.authorizePlex': 'Plex を認証',
+  'lumen.account.linked.cancelAuthorization': '認証をキャンセル',
+  'lumen.account.linked.linkAccount': 'アカウントを連携',
+  'lumen.account.linked.linkFailure':
+    'アカウントを連携できませんでした。メディアサーバーの認証情報を確認して、もう一度お試しください。',
+  'lumen.account.linked.linkMediaServer': '{provider} と連携',
+  'lumen.account.linked.linkProvider': '{provider} と連携',
+  'lumen.account.linked.linkedNotice': 'アカウントを連携しました。',
+  'lumen.account.linked.linkedProviders': '連携済みのプロバイダー',
+  'lumen.account.linked.loading': '連携済みアカウントを読み込み中…',
+  'lumen.account.linked.localPassword': 'ローカルパスワード',
+  'lumen.account.linked.localSignInStatus': 'ローカルログインの状態',
+  'lumen.account.linked.mediaServerPassword': 'メディアサーバーのパスワード',
+  'lumen.account.linked.mediaServerUsername': 'メディアサーバーのユーザー名',
+  'lumen.account.linked.noProviders': '連携済みのプロバイダーはありません。',
+  'lumen.account.linked.oidcFailure':
+    'IDプロバイダーとの連携を完了できませんでした。「連携済みアカウント」からやり直してください。',
+  'lumen.account.linked.plexFailure':
+    'Plex の認可またはアカウント連携を完了できませんでした。',
+  'lumen.account.linked.quickConnect': 'Jellyfin Quick Connect',
+  'lumen.account.linked.quickConnectFailure':
+    'Quick Connect を完了できませんでした。やり直して新しいコードを取得してください。',
+  'lumen.account.linked.quickConnectInstruction':
+    'ログイン済みの Jellyfin アプリで {code} を入力し、連携を承認してください。',
+  'lumen.account.linked.signInMethods': 'ログイン方法',
+  'lumen.account.linked.startQuickConnect': 'Quick Connect を開始',
+  'lumen.account.linked.unlinkAccount': 'アカウントの連携を解除',
+  'lumen.account.linked.unlinkBlocked':
+    'SeerrNG により連携の解除がブロックされました。ほかのログイン方法があるか確認してください。',
+  'lumen.account.linked.unlinkBody':
+    'このアカウントには {provider} でログインできなくなります。',
+  'lumen.account.linked.unlinkFailure':
+    '連携が解除されたか確認できませんでした。連携済みアカウントの一覧を更新してから、もう一度お試しください。',
+  'lumen.account.linked.unlinkProvider': '{provider} との連携を解除',
+  'lumen.account.linked.unlinkTitle': 'このアカウントの連携を解除しますか？',
+  'lumen.account.linked.unlinkedNotice': 'アカウントの連携を解除しました。',
+  'lumen.account.linked.waitingAuthorization': '認可を待機中…',
+  'lumen.account.loadForbidden': 'この情報を表示する権限がありません。',
+  'lumen.account.loadMediaLanguagesFailure':
+    'メディアの言語を読み込めませんでした',
+  'lumen.account.loadNetworkFailure':
+    'サーバーに接続できませんでした。接続を確認して、もう一度お試しください。',
+  'lumen.account.loadOffline':
+    'オフラインです。接続を確認して、もう一度お試しください。',
+  'lumen.account.loadPasswordFailure': 'パスワード設定を読み込めませんでした',
+  'lumen.account.loadProfileFailure': 'プロフィール設定を読み込めませんでした',
+  'lumen.account.loadRateLimited':
+    'リクエストが多すぎます。1分待ってから、もう一度お試しください。',
+  'lumen.account.loadServerFailure':
+    'サーバーで問題が発生しました。少し待ってから、もう一度お試しください。',
+  'lumen.account.loadSessionExpired':
+    'セッションが終了しました。もう一度ログインしてください。',
+  'lumen.account.loadTimeout':
+    'サーバーからの応答がタイムアウトしました。もう一度お試しください。',
+  'lumen.account.loadUnknownFailure': 'この情報を読み込めませんでした。',
+  'lumen.account.loading': '読み込み中…',
+  'lumen.account.loadingPasswordSettings': 'パスワード設定を読み込み中…',
+  'lumen.account.loadingProfileSettings': 'プロフィール設定を読み込み中…',
+  'lumen.account.loadingStreamingProviders': '配信サービスを読み込み中…',
+  'lumen.account.managedByPlex': 'Plex で管理されています。',
+  'lumen.account.maxStreamingServices': '選択できるサービスは最大500件です。',
+  'lumen.account.noAdditionalPermissions':
+    'このアカウントには追加の権限が割り当てられていません。',
+  'lumen.account.noLocalPassword':
+    'このアカウントにはローカルパスワードが設定されていません。',
+  'lumen.account.noMatchingStreamingServices':
+    '条件に一致する配信サービスがありません。',
+  'lumen.account.passwordChangeForbidden':
+    '現在のパスワードとアカウントの権限を確認してください。',
+  'lumen.account.passwordChangeUnconfirmed':
+    'パスワードの変更を確認できませんでした。ログイン情報を確認してから、もう一度お試しください。',
+  'lumen.account.plexWatchlistTip':
+    'Plex のウォッチリストに追加した作品を自動でリクエストします。',
+  'lumen.account.profileConfirmFailure':
+    'SeerrNG は保存を受け付けましたが、更新後のプロフィールを読み込めませんでした。',
+  'lumen.account.profileSaveFailure':
+    'プロフィールを保存できませんでした。入力内容を確認して、もう一度お試しください。',
+  'lumen.account.profileSaveForbidden':
+    'これらの設定を変更する権限がありません。',
+  'lumen.account.profileSaveMismatch':
+    'SeerrNG に保存された値が入力内容と一致しません。更新後のプロフィールを確認してください。',
+  'lumen.account.retry': '再試行',
+  'lumen.account.selectedCount': '{count}件選択中',
+  'lumen.account.saveCardTitles': 'カードのタイトルを保存',
+  'lumen.account.savePassword': 'パスワードを保存',
+  'lumen.account.saveStreamingSubscriptions': '契約中の配信サービスを保存',
+  'lumen.account.saveThemeColors': 'テーマカラーを保存',
+  'lumen.account.saving': '保存中…',
+  'lumen.account.rootFoldersTitle': 'リクエストの既定フォルダー',
+  'lumen.account.rootFoldersDescription':
+    'サービスごとに、リクエストの既定の保存先フォルダーを選びます。指定しない場合は、サービスの既定フォルダーが使われます。',
+  'lumen.account.rootFoldersLoadFailure':
+    'リクエスト先のフォルダー設定を読み込めませんでした。',
+  'lumen.account.rootFoldersOptionsFailure':
+    'サービスのフォルダー候補を読み込めませんでした。',
+  'lumen.account.rootFoldersMismatch':
+    '保存されたフォルダーが指定内容と一致しません。現在の設定を確認してください。',
+  'lumen.account.rootFoldersSaveFailure':
+    'リクエスト先のフォルダー設定を保存できませんでした。',
+  'lumen.account.rootFolder.movie': '映画',
+  'lumen.account.rootFolder.series': 'シリーズ',
+  'lumen.account.rootFolder.music': 'ミュージック',
+  'lumen.account.rootFolder.books': '本',
+  'lumen.account.rootFolder.audiobooks': 'オーディオブック',
+  'lumen.account.rootFolder.comics': 'コミック',
+  'lumen.account.rootFolderDefault': 'サービスの既定フォルダーを使う',
+  'lumen.account.rootFolderUnavailable':
+    '保存済みのフォルダー（現在は選択不可）',
+  'lumen.account.rootFolderServiceFailure':
+    'このサービスのフォルダーを読み込めませんでした。',
+  'lumen.account.rootFolderNoServices':
+    'リクエスト用のサービスが設定されていません。',
+  'lumen.account.saveRootFolders': 'リクエスト先フォルダーを保存',
+  'lumen.account.selectShown': '表示中の項目を選択',
+  'lumen.account.streamingSubscriptions': '契約中の配信サービス',
+  'lumen.account.streamingSubscriptionsConfirmFailure':
+    '配信サービスの保存内容を確認できませんでした。もう一度お試しください。',
+  'lumen.account.streamingSubscriptionsSaveFailure':
+    '契約中の配信サービスを保存できませんでした。もう一度お試しください。',
+  'lumen.account.streamingSubscriptionsSaved':
+    '契約中の配信サービスを保存しました。',
+  'lumen.account.streamingSubscriptionsTip':
+    '{region}で利用できる配信サービスのうち、契約中のものを選んでください。SeerrNG はこの設定をリクエスト可否の判定に使います。',
+  'lumen.account.themeColor.accent': 'アクセント',
+  'lumen.account.themeColor.border': '枠線',
+  'lumen.account.themeColor.menuDialogBackground': 'メニューとダイアログの背景',
+  'lumen.account.themeColor.pageBackground': 'ページの背景',
+  'lumen.account.themeColor.primaryText': 'メインテキスト',
+  'lumen.account.themeColor.raisedSurface': '浮き上がった面',
+  'lumen.account.themeColor.scrolledSearchHeader': 'スクロール時の検索ヘッダー',
+  'lumen.account.themeColor.sidebarBackgroundEnd': 'サイドバーの背景（終了色）',
+  'lumen.account.themeColor.sidebarBackgroundStart':
+    'サイドバーの背景（開始色）',
+  'lumen.account.themeColor.sidebarBorder': 'サイドバーの枠線',
+  'lumen.account.themeColor.sidebarHoverBackground':
+    'サイドバーのホバー時の背景',
+  'lumen.account.themeColor.surface': '面の背景',
+  'lumen.account.themeColorHelp':
+    '#2950e0 のような16進数のカラーコードを入力してください。空欄にすると既定の色が使われます。',
+  'lumen.account.themeColorsSaveFailure': 'テーマの色を保存できませんでした。',
+  'lumen.account.themeColorsSaved': 'テーマの色を保存しました。',
+  'lumen.account.themeEditAll': 'すべての上書き設定を編集',
+  'lumen.account.themeEditColors': 'テーマの色を編集',
+  'lumen.account.themeJsonHelp':
+    'アカウントの上書き設定オブジェクトを編集します。キーを削除すると、その設定が既定値に戻ります。',
+  'lumen.account.themeOverrideConfirmFailure':
+    'サーバーは保存を受け付けましたが、Lumen では変更後の色を確認できませんでした。',
+  'lumen.account.themeOverrideInvalidJson':
+    '上書きする値を文字列または数値で指定した JSON オブジェクトを入力してください。',
+  'lumen.account.themeOverrideJson': 'テーマの上書き設定（JSON）',
+  'lumen.account.tvRequestSettings': 'テレビ番組のリクエスト設定',
+  'lumen.actions.exploreAssociations': '関連項目を探す',
+  'lumen.actions.searchProwlarr': 'Prowlarr で検索',
+  'lumen.admin.administrationCategories': '管理カテゴリ',
+  'lumen.admin.allSettingsTools': 'すべての設定とツール',
+  'lumen.admin.back': '管理',
+  'lumen.admin.dest.4k': '4K リクエスト',
+  'lumen.admin.dest.about': 'SeerrNG について',
+  'lumen.admin.dest.apiKey': 'アプリケーションの API キー',
+  'lumen.admin.dest.audiobookshelf': 'Audiobookshelf の設定',
+  'lumen.admin.dest.backIssue': 'BackIssue サービス',
+  'lumen.admin.dest.books': '本とオーディオブックのサービス',
+  'lumen.admin.dest.caches': 'システムキャッシュ',
+  'lumen.admin.dest.categories': 'メディアカテゴリ',
+  'lumen.admin.dest.connectionHosts': '接続先ホスト',
+  'lumen.admin.dest.discovery': '作品検索の連携サービス',
+  'lumen.admin.dest.downloadClients': 'ダウンロードクライアントの設定',
+  'lumen.admin.dest.downloadRefresh': 'ダウンロードクライアントの更新間隔',
+  'lumen.admin.dest.general': '一般設定',
+  'lumen.admin.dest.jellystat': 'Jellystat 設定',
+  'lumen.admin.dest.jobs': 'スケジュール済みジョブ',
+  'lumen.admin.dest.kapowarr': 'Kapowarr サービス',
+  'lumen.admin.dest.kavita': 'Kavita 設定',
+  'lumen.admin.dest.lazyLibrarian': 'LazyLibrarian サービス',
+  'lumen.admin.dest.libraryMigration': 'ライブラリの移行',
+  'lumen.admin.dest.lidarr': 'Lidarr サービス',
+  'lumen.admin.dest.logs': 'システムログ',
+  'lumen.admin.dest.lumenSettings': 'メンバー向け設定',
+  'lumen.admin.dest.mediaLibraries': 'メディアサーバーのライブラリ',
+  'lumen.admin.dest.metadata': 'メタデータプロバイダー',
+  'lumen.admin.dest.mylar': 'Mylar サービス',
+  'lumen.admin.dest.navidrome': 'Navidrome 設定',
+  'lumen.admin.dest.network': 'ネットワーク設定',
+  'lumen.admin.dest.notifications': 'インスタンスの通知',
+  'lumen.admin.dest.overrideRules': 'リクエストの上書きルール',
+  'lumen.admin.dest.prowlarr': 'Prowlarr 設定',
+  'lumen.admin.dest.quotas': 'リクエスト上限の既定値',
+  'lumen.admin.dest.requestDefaults': 'リクエストの既定設定',
+  'lumen.admin.dest.defaultPermissions': 'ユーザー権限の既定設定',
+  'lumen.admin.dest.defaultCategories': 'ユーザーカテゴリの既定設定',
+  'lumen.admin.dest.radarr': 'Radarr サービス',
+  'lumen.admin.dest.readerDelivery': '電子書籍リーダーへの配信',
+  'lumen.admin.dest.readmeabook': 'ReadMeABook 設定',
+  'lumen.admin.dest.setupGuide': 'セットアップガイド',
+  'lumen.admin.dest.shareRecognition': '共有と画像認識',
+  'lumen.admin.dest.softwareAcquisition': 'ソフトウェアの取得',
+  'lumen.admin.dest.sonarr': 'Sonarr サービス',
+  'lumen.admin.dest.soulseek': 'Soulseek 設定',
+  'lumen.admin.dest.sportarr': 'Sportarr サービス',
+  'lumen.admin.dest.spotifyImport': 'Spotify プレイリストのインポート',
+  'lumen.admin.dest.steamImport': 'Steam ライブラリのインポート',
+  'lumen.admin.dest.swipe': 'スワイプ設定',
+  'lumen.admin.dest.tunerr': 'Tunerr 設定',
+  'lumen.admin.dest.users': 'ユーザー',
+  'lumen.admin.dest.whisparr': 'Whisparr サービス',
+  'lumen.admin.group.booksAudiobooks': 'オーディオブックと本',
+  'lumen.admin.group.music': 'ミュージック',
+  'lumen.admin.group.systemServices': 'システムサービス',
+  'lumen.admin.group.tvMovies': 'テレビ番組と映画',
+  'lumen.admin.noSettingsMatch': '検索条件に一致する設定はありません。',
+  'lumen.admin.open': '開く',
+  'lumen.admin.searchResults': '検索結果',
+  'lumen.admin.searchSettings': '設定を検索',
+  'lumen.admin.settingsTools': '設定とツール',
+  'lumen.admin.title': '管理',
+  'lumen.adminAbout.backToAccount': '管理',
+  'lumen.adminAbout.developmentBuild':
+    'このサーバーでは開発ビルドが動作しています。',
+  'lumen.adminAbout.discord': 'Discord',
+  'lumen.adminAbout.loadingServerInformation': 'サーバー情報を読み込み中…',
+  'lumen.adminAbout.releaseHistory.failure':
+    'リリース履歴を読み込めませんでした。',
+  'lumen.adminAbout.releaseHistory.hide': 'リリースを非表示',
+  'lumen.adminAbout.releaseHistory.loading': 'リリースを読み込み中…',
+  'lumen.adminAbout.releaseHistory.loadingNotes': 'リリースノートを読み込み中…',
+  'lumen.adminAbout.releaseHistory.retry': '再試行',
+  'lumen.adminAbout.releaseHistory.show': 'リリースを表示',
+  'lumen.adminAbout.releaseHistory.title': 'リリース履歴',
+  'lumen.adminAbout.releaseNotes': 'リリースノート',
+  'lumen.adminAbout.serverInformation': 'サーバー情報',
+  'lumen.adminAbout.serverInformationTitle': 'サーバー情報',
+  'lumen.adminAbout.supportAndReleases': 'サポートとリリース',
+  'lumen.adminAbout.unavailable': '利用できません',
+  'lumen.adminAbout.updateAvailable': 'アップデートあり',
+  'lumen.adminAbout.versionCheckDisabled': 'バージョンチェックは無効です',
+  'lumen.adminCaches.apiCaches': 'API キャッシュ',
+  'lumen.adminCaches.apiDescription':
+    'SeerrNG は外部 API エンドポイントからの応答をキャッシュし、パフォーマンスを向上させ、同じ呼び出しの繰り返しを減らします。',
+  'lumen.adminCaches.avatars': 'アバター',
+  'lumen.adminCaches.cacheFlushed': '{name}を消去しました。',
+  'lumen.adminCaches.confirmFlush': 'キャッシュを消去しますか？',
+  'lumen.adminCaches.diskLocation': 'ディスクキャッシュの保存先',
+  'lumen.adminCaches.dnsFlushed': '{name}を消去しました。',
+  'lumen.adminCaches.dnsDescription':
+    'SeerrNG は DNS の名前解決結果をキャッシュし、サービスへの接続時に同じ問い合わせを繰り返す回数を減らします。',
+  'lumen.adminCaches.dnsStatsDescription':
+    'この統計は、すべての DNS キャッシュエントリを集計したものです。',
+  'lumen.adminCaches.dnsUnavailable':
+    'DNS キャッシュのデータは利用できません。',
+  'lumen.adminCaches.flush': '消去',
+  'lumen.adminCaches.flushDnsEntry': 'DNS エントリを消去',
+  'lumen.adminCaches.flushFailure': 'このキャッシュを消去できませんでした。',
+  'lumen.adminCaches.imageCaches': '画像キャッシュ',
+  'lumen.adminCaches.imageDescription':
+    'キャッシュされた画像は SeerrNG のアプリケーションストレージに保存されます。',
+  'lumen.adminCaches.loading': 'システムキャッシュを読み込み中…',
+  'lumen.adminCaches.metric.size': 'サイズ',
+  'lumen.adminCaches.metric.cacheMaxEntries': '最大エントリ数',
+  'lumen.adminCaches.noApiCaches': 'APIキャッシュはありません。',
+  'lumen.adminCaches.noDnsEntries': 'DNSキャッシュにエントリはありません。',
+  'lumen.adminCaches.refresh': '更新',
+  'lumen.adminCaches.scheduledJobs': 'スケジュール済みジョブ',
+  'lumen.adminCaches.systemCaches': 'システムキャッシュ',
+  'lumen.adminCaches.title': 'システムキャッシュ',
+  'lumen.adminCaches.tmdbImages': 'TMDB画像',
+  'lumen.adminCategories.adultEnabledNote':
+    'アダルト作品を探すには、Whisparr v3の設定とアカウントの権限が必要です。利用制限のあるアカウントでは利用できません。',
+  'lumen.adminCategories.ageGateConfirmFailure':
+    '年齢制限設定が保存されたことをサーバーで確認できませんでした。',
+  'lumen.adminCategories.ageGateSaveFailure':
+    '年齢制限設定を保存できませんでした。',
+  'lumen.adminCategories.ageGateSaved': '年齢制限設定を保存しました。',
+  'lumen.adminCategories.backToAccount': '管理',
+  'lumen.adminCategories.categoriesWhat': 'メディアカテゴリ',
+  'lumen.adminCategories.confirmFailure':
+    'カテゴリが保存されたことをサーバーで確認できませんでした。',
+  'lumen.adminCategories.defaultCategoriesSaved':
+    'デフォルトのカテゴリを保存しました。',
+  'lumen.adminCategories.defaultUserCategories': 'ユーザーのデフォルトカテゴリ',
+  'lumen.adminCategories.defaultsDescription':
+    'ここで選んだカテゴリは、デフォルト設定を引き継ぐアカウントに適用されます。インスタンス全体のカテゴリ制限は引き続き適用されます。',
+  'lumen.adminCategories.loading': 'メディアカテゴリを読み込み中…',
+  'lumen.adminCategories.saveAgeGate': '年齢制限設定を保存',
+  'lumen.adminCategories.saveCategories': 'カテゴリを保存',
+  'lumen.adminCategories.saveDefaultCategories': 'デフォルトのカテゴリを保存',
+  'lumen.adminCategories.unavailable': 'カテゴリ設定を利用できません。',
+  'lumen.adminConnectionHosts.add': 'ホストを追加',
+  'lumen.adminConnectionHosts.backToAccount': '管理',
+  'lumen.adminConnectionHosts.description':
+    'サービス設定で再利用できるように、ホスト名やIPアドレスを保存します。保存済みのアドレスを使うと、ホスト名またはIPアドレスだけが置き換わり、スキームやポートは変わりません。ホストへの接続や接続テストは行いません。',
+  'lumen.adminConnectionHosts.discard': '変更を破棄',
+  'lumen.adminConnectionHosts.duplicateName':
+    '保存するホストの名前は重複できません。',
+  'lumen.adminConnectionHosts.empty': '保存済みの接続先ホストはありません。',
+  'lumen.adminConnectionHosts.hostname': 'ホスト名',
+  'lumen.adminConnectionHosts.invalidAddress':
+    '保存する有効なホスト名またはIPアドレスを入力してください。',
+  'lumen.adminConnectionHosts.invalidHost':
+    'ホストの名前は64文字以内で入力し、ホスト名またはIPアドレスにはスキームやポートを含めないでください。',
+  'lumen.adminConnectionHosts.invalidPayload':
+    '保存済みのホスト情報が無効です。',
+  'lumen.adminConnectionHosts.loadFailureTitle':
+    '接続先ホストを読み込めませんでした',
+  'lumen.adminConnectionHosts.loading': '接続先ホストを読み込み中…',
+  'lumen.adminConnectionHosts.maximumHosts':
+    '接続先ホストは最大16件まで保存できます。',
+  'lumen.adminConnectionHosts.name': '名前',
+  'lumen.adminConnectionHosts.portIncluded':
+    '保存するホスト名にポートを含めることはできません。',
+  'lumen.adminConnectionHosts.remove': 'ホストを削除',
+  'lumen.adminConnectionHosts.removeHost': 'ホスト {index} を削除',
+  'lumen.adminConnectionHosts.requiredFields':
+    '各ホストに名前とホスト名を入力してください。',
+  'lumen.adminConnectionHosts.retry': '再試行',
+  'lumen.adminConnectionHosts.save': '変更を保存',
+  'lumen.adminConnectionHosts.saveFailure':
+    '接続先ホストを保存できませんでした。',
+  'lumen.adminConnectionHosts.confirmFailure':
+    '保存された接続先ホストを確認できませんでした。',
+  'lumen.adminConnectionHosts.saved': '接続先ホストを保存しました。',
+  'lumen.adminConnectionHosts.sectionTitle': '保存済みのホスト',
+  'lumen.adminConnectionHosts.title': '接続先ホスト',
+  'lumen.adminConnectionHosts.what': '接続先ホスト',
+  'lumen.adminDiscovery.back': '管理',
+  'lumen.adminDiscovery.clear': '{provider} の認証情報を削除',
+  'lumen.adminDiscovery.configured': '設定済み',
+  'lumen.adminDiscovery.credentials': '作品検索サービスの認証情報',
+  'lumen.adminDiscovery.field.apiKey': 'API キー',
+  'lumen.adminDiscovery.field.clientId': 'クライアント ID',
+  'lumen.adminDiscovery.field.clientSecret': 'クライアントシークレット',
+  'lumen.adminDiscovery.forbidden':
+    '連携サービスの認証情報を変更する権限がありません。',
+  'lumen.adminDiscovery.help':
+    '新しい認証情報を入力するか、「削除」でサービスの保存済み認証情報を削除してください。変更を適用するには「保存」を選択してください。',
+  'lumen.adminDiscovery.loading': '作品検索サービスの認証情報を読み込み中…',
+  'lumen.adminDiscovery.provider.anilist': 'AniList',
+  'lumen.adminDiscovery.provider.mdblist': 'MDBList',
+  'lumen.adminDiscovery.provider.simkl': 'Simkl',
+  'lumen.adminDiscovery.provider.trakt': 'Trakt',
+  'lumen.adminDiscovery.save': '作品検索サービスの認証情報を保存',
+  'lumen.adminDiscovery.confirmFailure':
+    '保存された作品検索サービスの認証情報を確認できませんでした。もう一度お試しください。',
+  'lumen.adminDiscovery.saveFailure':
+    '作品検索サービスの認証情報を保存できませんでした。もう一度お試しください。',
+  'lumen.adminDiscovery.saved': '作品検索サービスの認証情報を保存しました。',
+  'lumen.adminDiscovery.saving': '保存中…',
+  'lumen.adminDiscovery.title': '作品検索サービス連携',
+  'lumen.adminDiscovery.unconfigured': '未設定',
+  'lumen.adminDownloadClients.addDownload': 'ダウンロードクライアントを追加',
+  'lumen.adminDownloadClients.addTorrent': 'Torrent クライアントを追加',
+  'lumen.adminDownloadClients.addUsenet': 'Usenet クライアントを追加',
+  'lumen.adminDownloadClients.apiKey': 'API キー',
+  'lumen.adminDownloadClients.apiToken': 'API トークン',
+  'lumen.adminDownloadClients.clientType': 'クライアントの種類',
+  'lumen.adminDownloadClients.discardChanges': '変更を破棄',
+  'lumen.adminDownloadClients.hostname': 'ホスト名',
+  'lumen.adminDownloadClients.lastCheckFailed': '前回の確認に失敗しました。',
+  'lumen.adminDownloadClients.lastCheckPassed':
+    '前回のチェックは成功しました。',
+  'lumen.adminDownloadClients.loadFailureTitle':
+    'ダウンロードクライアント設定を読み込めませんでした',
+  'lumen.adminDownloadClients.loading':
+    'ダウンロードクライアント設定を読み込み中…',
+  'lumen.adminDownloadClients.name': '名前',
+  'lumen.adminDownloadClients.newClient': '新規ダウンロードクライアント',
+  'lumen.adminDownloadClients.noClients':
+    'ダウンロードクライアントが設定されていません。',
+  'lumen.adminDownloadClients.pageTitle': 'ダウンロードクライアント設定',
+  'lumen.adminDownloadClients.password': 'パスワード',
+  'lumen.adminDownloadClients.port': 'ポート',
+  'lumen.adminDownloadClients.profile.both': 'Usenet とトレント',
+  'lumen.adminDownloadClients.profile.torrent': 'トレント',
+  'lumen.adminDownloadClients.profile.usenet': 'Usenet',
+  'lumen.adminDownloadClients.readLiveProgress': '進捗をリアルタイムで取得',
+  'lumen.adminDownloadClients.refreshInterval': '更新間隔（秒）',
+  'lumen.adminDownloadClients.removeClient': 'クライアントを削除',
+  'lumen.adminDownloadClients.removeSavedCredential':
+    '保存済みの認証情報を削除',
+  'lumen.adminDownloadClients.saveChanges': '変更を保存',
+  'lumen.adminDownloadClients.saveFailure':
+    'ダウンロードクライアント設定を更新できませんでした。',
+  'lumen.adminDownloadClients.confirmFailure':
+    '保存したダウンロードクライアント設定を確認できませんでした。',
+  'lumen.adminDownloadClients.savedCredential': '保存済みの認証情報',
+  'lumen.adminDownloadClients.sectionTitle': 'ダウンロードのリアルタイム進捗',
+  'lumen.adminDownloadClients.settingsSaved':
+    'ダウンロードクライアント設定を保存しました。',
+  'lumen.adminDownloadClients.setupProfile': 'ダウンロード設定プロフィール',
+  'lumen.adminDownloadClients.testClient': '接続をテスト',
+  'lumen.adminDownloadClients.testConnected': '{client} に接続しました。',
+  'lumen.adminDownloadClients.testConnectedVersion':
+    '{client}（{version}）に接続しました。',
+  'lumen.adminDownloadClients.urlBase': 'ベース URL',
+  'lumen.adminDownloadClients.useHttps': 'HTTPS を使用',
+  'lumen.adminDownloadClients.username': 'ユーザー名',
+  'lumen.adminGeneral.apiKey.confirmBody':
+    '現在のキーはすぐに無効になります。このキーを使っている連携の設定を更新してください。',
+  'lumen.adminGeneral.apiKey.confirmFailure':
+    '新しい API キーを確認できませんでした。',
+  'lumen.adminGeneral.apiKey.confirmTitle':
+    'アプリケーションの API キーを再生成しますか？',
+  'lumen.adminGeneral.apiKey.copied':
+    'アプリケーションの API キーをコピーしました。',
+  'lumen.adminGeneral.apiKey.copy': 'キーをコピー',
+  'lumen.adminGeneral.apiKey.copyFallback':
+    'キーを表示して手動でコピーしてください。',
+  'lumen.adminGeneral.apiKey.hide': 'キーを非表示',
+  'lumen.adminGeneral.apiKey.keepCurrent': '現在のキーを保持',
+  'lumen.adminGeneral.apiKey.label': 'API キー',
+  'lumen.adminGeneral.apiKey.regenerate': 'キーを再生成',
+  'lumen.adminGeneral.apiKey.regenerateFailure':
+    'API キーを再生成できませんでした。',
+  'lumen.adminGeneral.apiKey.regenerated':
+    'アプリケーションのAPIキーを再生成しました。',
+  'lumen.adminGeneral.apiKey.reveal': 'キーを表示',
+  'lumen.adminGeneral.apiKey.title': 'アプリケーションのAPIキー',
+  'lumen.adminGeneral.application': 'アプリケーション',
+  'lumen.adminGeneral.applicationSettings': 'アプリケーション設定',
+  'lumen.adminGeneral.applicationUrlHelp':
+    'SeerrNG が送信するリンクに使われる公開アドレスです。',
+  'lumen.adminGeneral.availabilityDistinguish':
+    '共有分の利用可否を区別して表示',
+  'lumen.adminGeneral.availabilityHide': '共有分の利用可否を非表示',
+  'lumen.adminGeneral.availabilityShow': '全員の利用可否を表示',
+  'lumen.adminGeneral.backToAccount': '管理',
+  'lumen.adminGeneral.bundledLumen': '同梱版 Lumen',
+  'lumen.adminGeneral.companionUrl': 'Lumen Companion のURL',
+  'lumen.adminGeneral.confirmFailure':
+    '保存したアプリケーション設定を確認できませんでした。',
+  'lumen.adminGeneral.defaultInterface': '既定のインターフェース',
+  'lumen.adminGeneral.downloadMappings.confirmFailure':
+    '保存したパスのマッピングを確認できませんでした。',
+  'lumen.adminGeneral.downloadMappings.field': 'ライブラリパスのマッピング',
+  'lumen.adminGeneral.downloadMappings.help':
+    'JSON配列を入力してください。各マッピングには serviceType、任意の serviceId、remoteRoot、localRoot を指定します。ライブラリのルートは範囲を絞って指定してください。SeerrNG では、解決後のパスがマッピング先のルート内にあるファイルのみダウンロードできます。',
+  'lumen.adminGeneral.downloadMappings.jsonError':
+    'パスのマッピングを100件以内で指定したJSON配列を入力してください。',
+  'lumen.adminGeneral.downloadMappings.saveButton':
+    'ライブラリパスのマッピングを保存',
+  'lumen.adminGeneral.downloadMappings.saveFailure':
+    'ライブラリパスのマッピングを保存できませんでした。',
+  'lumen.adminGeneral.downloadMappings.saved':
+    'ライブラリパスのマッピングを保存しました。',
+  'lumen.adminGeneral.downloadMappings.title': 'ファイルのダウンロード',
+  'lumen.adminGeneral.field.applicationTitle': 'アプリケーション名',
+  'lumen.adminGeneral.field.applicationUrl': 'アプリケーションのURL',
+  'lumen.adminGeneral.field.youtubeUrl': 'YouTube 予告編のURL',
+  'lumen.adminGeneral.fullSeerr': 'フル版 SeerrNG',
+  'lumen.adminGeneral.help.cacheImages':
+    '対応する画像を SeerrNG サーバー経由で取得し、キャッシュします。',
+  'lumen.adminGeneral.help.enforceDefaultFrontend':
+    'ブラウザーに別の選択が保存されていても、このインスタンスの既定の設定を使います。',
+  'lumen.adminGeneral.help.jellyfinQuickConnectOnly':
+    'Jellyfin へのログインには Quick Connect を使い、パスワードやプラグインによるログインは無効にします。',
+  'lumen.adminGeneral.help.localLogin':
+    'SeerrNG のメールアドレスとパスワードでログインできるようにします。',
+  'lumen.adminGeneral.help.lockLumenForNonAdmins':
+    '未ログインの訪問者と管理者以外のユーザーを、従来版 SeerrNG のページから同梱版 Lumen にリダイレクトします。ログインページでは SeerrNG へのリンクを非表示にします。',
+  'lumen.adminGeneral.help.mediaServerLogin':
+    '連携済みのメディアサーバーアカウントでログインできるようにします。',
+  'lumen.adminGeneral.help.newPlexLogin':
+    '条件を満たすメディアサーバーのユーザーが、アカウントを事前にインポートしなくてもログインできるようにします。',
+  'lumen.adminGeneral.help.versionCheck':
+    'GitHub で新しいバージョンが公開されていないか自動で確認します。',
+  'lumen.adminGeneral.keepSignIn':
+    '少なくとも1つのログイン方法を有効にしてください。',
+  'lumen.adminGeneral.loadFailure':
+    'アプリケーション設定を読み込めませんでした。',
+  'lumen.adminGeneral.loading': 'アプリケーション設定を読み込み中…',
+  'lumen.adminGeneral.mediaCategories': 'メディアカテゴリ',
+  'lumen.adminGeneral.mediaServerPasswordNeeded':
+    'メディアサーバーのアカウントでログインしているユーザーは、ログインに SeerrNG のパスワードが必要になります。',
+  'lumen.adminGeneral.otherAvailability': '他のユーザーの利用可否',
+  'lumen.adminGeneral.otherAvailabilityHelp':
+    '視聴者がそのコピーに対して承認済みまたは完了済みのリクエストを持っていない場合に、利用状況をどう表示するかを選択します。',
+  'lumen.adminGeneral.permissions.adminWarning':
+    'このデフォルト設定では、すべての管理者権限が付与されます。',
+  'lumen.adminGeneral.permissions.confirmBody':
+    'インスタンスのデフォルト設定を使う新規アカウントには、これらの権限が付与されます。',
+  'lumen.adminGeneral.permissions.confirmFailure':
+    '保存されたデフォルト権限を確認できませんでした。',
+  'lumen.adminGeneral.permissions.confirmTitle':
+    'デフォルト権限を保存しますか？',
+  'lumen.adminGeneral.permissions.edit': 'デフォルト権限を編集',
+  'lumen.adminGeneral.permissions.goBack': '戻る',
+  'lumen.adminGeneral.permissions.group': 'デフォルト権限',
+  'lumen.adminGeneral.permissions.help':
+    'SeerrNG は、インスタンスのデフォルト設定を使う新規アカウントにこれらの権限を付与します。',
+  'lumen.adminGeneral.permissions.save': 'デフォルト権限を保存',
+  'lumen.adminGeneral.permissions.saveFailure':
+    'デフォルト権限を保存できませんでした。',
+  'lumen.adminGeneral.permissions.saved': 'デフォルト権限を保存しました。',
+  'lumen.adminGeneral.permissions.title': 'ユーザーのデフォルト権限',
+  'lumen.adminGeneral.quotas.categoriesLink': 'ユーザーのデフォルトカテゴリ',
+  'lumen.adminGeneral.quotas.category.adult': 'アダルト',
+  'lumen.adminGeneral.quotas.category.book': '本',
+  'lumen.adminGeneral.quotas.category.comic': 'コミック',
+  'lumen.adminGeneral.quotas.category.magazine': '雑誌',
+  'lumen.adminGeneral.quotas.category.movie': '映画',
+  'lumen.adminGeneral.quotas.category.music': 'ミュージック',
+  'lumen.adminGeneral.quotas.category.software': 'ソフトウェア',
+  'lumen.adminGeneral.quotas.category.tv': 'シリーズ',
+  'lumen.adminGeneral.quotas.categoryLabel': '上限を設定するメディアの種類',
+  'lumen.adminGeneral.quotas.confirmFailure':
+    '保存されたデフォルトの上限設定を確認できませんでした。',
+  'lumen.adminGeneral.quotas.help':
+    '個別の上限設定がないアカウントには、デフォルトの上限設定が適用されます。リクエスト上限を0にすると、件数は無制限になります。上限が1以上で集計期間が0日の場合は、これまでのすべてのリクエストが集計対象になります。',
+  'lumen.adminGeneral.quotas.permissionsLink': 'ユーザーのデフォルト権限',
+  'lumen.adminGeneral.quotas.quotaDays': '集計期間（日数）',
+  'lumen.adminGeneral.quotas.quotaLimit': 'リクエスト上限',
+  'lumen.adminGeneral.quotas.save': 'デフォルトの上限設定を保存',
+  'lumen.adminGeneral.quotas.saveFailure':
+    'デフォルトの上限設定を保存できませんでした。',
+  'lumen.adminGeneral.quotas.saved':
+    'リクエストのデフォルト上限設定を保存しました。',
+  'lumen.adminGeneral.quotas.title': 'リクエストのデフォルト上限設定',
+  'lumen.adminGeneral.requestDefaults.title': 'リクエストのデフォルト設定',
+  'lumen.adminGeneral.requestSettings.confirmFailure':
+    '保存されたリクエスト設定を確認できませんでした。',
+  'lumen.adminGeneral.requestSettings.enableSpecialEpisodes':
+    '特別エピソードのリクエストを許可',
+  'lumen.adminGeneral.requestSettings.enableSpecialEpisodesHelp':
+    'リクエストするシーズンを選ぶ際に、特別エピソードも選択肢に含めます。',
+  'lumen.adminGeneral.requestSettings.loading':
+    'インスタンスのリクエスト設定を読み込み中…',
+  'lumen.adminGeneral.requestSettings.partialRequestsEnabled':
+    'シーズン単位のリクエストを許可',
+  'lumen.adminGeneral.requestSettings.partialRequestsEnabledHelp':
+    'ユーザーがシリーズのシーズンを個別にリクエストできるようにします。',
+  'lumen.adminGeneral.requestSettings.saveButton':
+    'インスタンスのリクエスト設定を保存',
+  'lumen.adminGeneral.requestSettings.saveFailure':
+    'インスタンスのリクエスト設定を保存できませんでした。もう一度お試しください。',
+  'lumen.adminGeneral.requestSettings.saved':
+    'インスタンスのリクエスト設定を保存しました。',
+  'lumen.adminGeneral.requestSettings.what': 'リクエスト設定',
+  'lumen.adminGeneral.requestSettings.title': 'インスタンスのリクエスト設定',
+  'lumen.adminGeneral.requestSettings.trackEpisodeAvailability':
+    'エピソードごとの視聴可否を追跡',
+  'lumen.adminGeneral.requestSettings.trackEpisodeAvailabilityHelp':
+    'Sonarr、Plex、Jellyfin、Emby のスキャン時にエピソードファイルを記録します。Sonarr での追跡には TheTVDB が必要です。各テレビ番組ライブラリのエピソード番号は、メタデータ提供元の採番に合わせてください。',
+  'lumen.adminGeneral.saveButton': 'アプリ設定を保存',
+  'lumen.adminGeneral.saveFailure': 'アプリ設定を保存できませんでした。',
+  'lumen.adminGeneral.saved': 'アプリ設定を保存しました。',
+  'lumen.adminGeneral.spotify.clientIdHelp':
+    'Spotify Developer Dashboard でアプリを作成し、そのクライアント ID をコピーしてください。',
+  'lumen.adminGeneral.spotify.clientSecretHelp':
+    'Spotify のクライアントシークレットは SeerrNG に保存され、保存後は全体が表示されることはありません。',
+  'lumen.adminGeneral.spotify.confirmFailure':
+    '保存済みの Spotify 認証情報を確認できませんでした。',
+  'lumen.adminGeneral.spotify.removeSecret':
+    '保存済みの Spotify シークレットを削除',
+  'lumen.adminGeneral.spotify.saveButton': 'Spotify の認証情報を保存',
+  'lumen.adminGeneral.spotify.saveFailure':
+    'Spotify の認証情報を保存できませんでした。',
+  'lumen.adminGeneral.spotify.saved': 'Spotify の認証情報を保存しました。',
+  'lumen.adminGeneral.spotify.secretSaved':
+    'シークレットは保存済みです。変更しない場合は空欄のままにしてください。',
+  'lumen.adminGeneral.spotify.title': 'Spotify プレイリストのインポート',
+  'lumen.adminGeneral.standaloneLumen': 'Lumen 単体モード',
+  'lumen.adminGeneral.switch.cacheImages': '画像をキャッシュ',
+  'lumen.adminGeneral.switch.enforceDefaultFrontend':
+    '既定のインターフェースを強制',
+  'lumen.adminGeneral.switch.jellyfinQuickConnectOnly':
+    'Jellyfin Quick Connect を必須にする',
+  'lumen.adminGeneral.switch.localLogin': 'ローカルログイン',
+  'lumen.adminGeneral.switch.lockLumenForNonAdmins':
+    '管理者以外は Lumen のみ利用可能にする',
+  'lumen.adminGeneral.switch.mediaServerLogin': 'メディアサーバーでログイン',
+  'lumen.adminGeneral.switch.newPlexLogin':
+    '新規メディアサーバーユーザーを許可',
+  'lumen.adminGeneral.switch.versionCheck': 'バージョン確認',
+  'lumen.adminGeneral.title': '一般設定',
+  'lumen.adminGeneral.youtubeUrlHelp':
+    'セルフホスト型の YouTube プレーヤーを使う場合は、URL の接頭辞を指定できます。SeerrNG が末尾に動画 ID を追加します。',
+  'lumen.adminJobs.backToAccount': '管理',
+  'lumen.adminJobs.cancelEditing': '編集をキャンセル',
+  'lumen.adminJobs.cancellationUnavailable': 'キャンセルできません',
+  'lumen.adminJobs.cronSchedule': 'Cron スケジュール',
+  'lumen.adminJobs.disableSchedule': 'スケジュールを無効化',
+  'lumen.adminJobs.editSchedule': 'スケジュールを編集',
+  'lumen.adminJobs.empty': 'スケジュールされたジョブはありません。',
+  'lumen.adminJobs.enableSchedule': 'スケジュールを有効化',
+  'lumen.adminJobs.frequency.atSeconds': '毎分 0 秒と 45 秒',
+  'lumen.adminJobs.frequency.custom': 'カスタムスケジュール',
+  'lumen.adminJobs.frequency.daily': '毎日 01:00',
+  'lumen.adminJobs.frequency.days.few': '月内で{count}日ごと',
+  'lumen.adminJobs.frequency.days.many': '月内で{count}日ごと',
+  'lumen.adminJobs.frequency.days.one': '月内で{count}日ごと',
+  'lumen.adminJobs.frequency.days.other': '月内で{count}日ごと',
+  'lumen.adminJobs.frequency.days.two': '月内で{count}日ごと',
+  'lumen.adminJobs.frequency.hours.few': '{count}時間ごと',
+  'lumen.adminJobs.frequency.hours.many': '{count}時間ごと',
+  'lumen.adminJobs.frequency.hours.one': '{count}時間ごと',
+  'lumen.adminJobs.frequency.hours.other': '{count}時間ごと',
+  'lumen.adminJobs.frequency.hours.two': '{count}時間ごと',
+  'lumen.adminJobs.frequency.label': '実行頻度',
+  'lumen.adminJobs.frequency.minutes.few': '{count}分ごと',
+  'lumen.adminJobs.frequency.minutes.many': '{count}分ごと',
+  'lumen.adminJobs.frequency.minutes.one': '{count}分ごと',
+  'lumen.adminJobs.frequency.minutes.other': '{count}分ごと',
+  'lumen.adminJobs.frequency.minutes.two': '{count}分ごと',
+  'lumen.adminJobs.frequency.seconds.few': '{count}秒ごと',
+  'lumen.adminJobs.frequency.seconds.many': '{count}秒ごと',
+  'lumen.adminJobs.frequency.seconds.one': '{count}秒ごと',
+  'lumen.adminJobs.frequency.seconds.other': '{count}秒ごと',
+  'lumen.adminJobs.frequency.seconds.two': '{count}秒ごと',
+  'lumen.adminJobs.confirmFailure':
+    '保存したスケジュールを確認できませんでした。もう一度お試しください。',
+  'lumen.adminJobs.goBack': '戻る',
+  'lumen.adminJobs.idle': '待機中',
+  'lumen.adminJobs.loading': 'スケジュール済みのジョブを読み込み中…',
+  'lumen.adminJobs.nextRun': '次回の実行：{date}',
+  'lumen.adminJobs.refresh': '更新',
+  'lumen.adminJobs.running': '実行中',
+  'lumen.adminJobs.saveSchedule': 'スケジュールを保存',
+  'lumen.adminJobs.scheduledJobs': 'スケジュール済みのジョブ',
+  'lumen.adminJobs.scheduleSaved': 'スケジュールを保存しました。',
+  'lumen.adminJobs.systemCaches': 'システムキャッシュ',
+  'lumen.adminJobs.title': 'スケジュール済みのジョブ',
+  'lumen.adminJobs.updateFailure': 'ジョブを更新できませんでした。',
+  'lumen.adminLogs.backToAccount': '管理',
+  'lumen.adminLogs.copyFailure': 'ログ項目をコピーできませんでした。',
+  'lumen.adminLogs.level.debug': 'デバッグ以上',
+  'lumen.adminLogs.level.error': 'エラーのみ',
+  'lumen.adminLogs.level.info': '情報以上',
+  'lumen.adminLogs.level.warn': '警告とエラー',
+  'lumen.adminLogs.liveRefresh': 'リアルタイム更新',
+  'lumen.adminLogs.loading': 'システムログを読み込み中…',
+  'lumen.adminLogs.logLocation':
+    'これらのログは、標準出力（stdout）や次のログファイルでも直接確認できます：',
+  'lumen.adminLogs.nextPage': '次のページ',
+  'lumen.adminLogs.noResults': 'フィルター条件に一致するログはありません。',
+  'lumen.adminLogs.showAll': 'すべてのログを表示',
+  'lumen.adminLogs.page': '{page}ページ',
+  'lumen.adminLogs.pageSize': '1ページあたりの件数',
+  'lumen.adminLogs.previousPage': '前のページ',
+  'lumen.adminLogs.refresh': '更新',
+  'lumen.adminLogs.search': '検索',
+  'lumen.adminLogs.systemLogs': 'システムログ',
+  'lumen.adminLogs.title': 'システムログ',
+  'lumen.adminMediaLibraries.administration': '管理',
+  'lumen.adminMediaLibraries.audiobooks': 'オーディオブック',
+  'lumen.adminMediaLibraries.automatic': '自動',
+  'lumen.adminMediaLibraries.cancelScan': 'スキャンをキャンセル',
+  'lumen.adminMediaLibraries.configureServer':
+    'ライブラリを管理するには、メディアサーバーを設定してください。',
+  'lumen.adminMediaLibraries.disableAll': 'すべて無効にする',
+  'lumen.adminMediaLibraries.enableAll': 'すべて有効にする',
+  'lumen.adminMediaLibraries.enableLibrary': '{name}を有効にする',
+  'lumen.adminMediaLibraries.enabled': '有効',
+  'lumen.adminMediaLibraries.episodeOrder': 'エピソードの順序',
+  'lumen.adminMediaLibraries.episodeOrderFor': '{name}のエピソードの順序',
+  'lumen.adminMediaLibraries.fullScan': 'ライブラリの完全スキャン',
+  'lumen.adminMediaLibraries.libraries': 'メディアサーバーのライブラリ',
+  'lumen.adminMediaLibraries.libraryType': 'ライブラリの種類',
+  'lumen.adminMediaLibraries.libraryTypeFor': '{name}のライブラリの種類',
+  'lumen.adminMediaLibraries.loadLibrariesFailure':
+    'メディアサーバーのライブラリを読み込めませんでした',
+  'lumen.adminMediaLibraries.loadSettingsFailure':
+    'メディアサーバーの設定を読み込めませんでした',
+  'lumen.adminMediaLibraries.loadingLibraries': 'ライブラリを読み込み中…',
+  'lumen.adminMediaLibraries.loadingServer': 'メディアサーバーを読み込み中…',
+  'lumen.adminMediaLibraries.noLibraries':
+    'ライブラリが見つかりませんでした。サーバーを設定してから、ライブラリ一覧を更新してください。',
+  'lumen.adminMediaLibraries.noScan': '実行中のスキャンはありません。',
+  'lumen.adminMediaLibraries.pageTitle': 'メディアサーバーのライブラリ',
+  'lumen.adminMediaLibraries.providerLibraries': '{provider}のライブラリ',
+  'lumen.adminMediaLibraries.refreshLibraries': 'ライブラリ一覧を更新',
+  'lumen.adminMediaLibraries.scanCancelRequested':
+    'スキャンのキャンセルをリクエストしました。',
+  'lumen.adminMediaLibraries.scanStartRequested':
+    'スキャンの開始をリクエストしました。',
+  'lumen.adminMediaLibraries.scanStatus': 'スキャンの状態',
+  'lumen.adminMediaLibraries.scanStatusFailure':
+    'スキャン状況を読み込めませんでした',
+  'lumen.adminMediaLibraries.scanning':
+    'スキャン中{library} · {total}件中{progress}件',
+  'lumen.adminMediaLibraries.settings': 'メディアサーバー設定',
+  'lumen.adminMediaLibraries.settingsUpdated': 'ライブラリ設定を更新しました。',
+  'lumen.adminMediaLibraries.confirmFailure':
+    '保存したメディアライブラリ設定を確認できませんでした。現在の状態のまま、もう一度お試しください。',
+  'lumen.adminMediaLibraries.startScan': 'フルスキャンを開始',
+  'lumen.adminMediaLibraries.tautulliLoadFailure':
+    'Tautulli の設定を読み込めませんでした',
+  'lumen.adminMediaLibraries.tautulliSettings': 'Tautulli の設定',
+  'lumen.adminMediaLibraries.type.book': '本',
+  'lumen.adminMediaLibraries.type.movie': '映画',
+  'lumen.adminMediaLibraries.type.music': 'ミュージック',
+  'lumen.adminMediaLibraries.type.show': 'シリーズ',
+  'lumen.adminMediaLibraries.typeUpdated': 'ライブラリの種類を更新しました。',
+  'lumen.adminNetwork.ackRequired':
+    'HTTP 経由のログインを有効にする前に、HTTP ではログインセッションが傍受される可能性があることを確認してください。',
+  'lumen.adminNetwork.clearProxyPassword': '保存済みのプロキシパスワードを削除',
+  'lumen.adminNetwork.confirmFailure':
+    '保存したネットワーク設定を確認できませんでした。',
+  'lumen.adminNetwork.currentIpRequired':
+    'この制限を有効にするか変更する前に、現在接続しているクライアントの IP アドレスを許可リストに含めてください。',
+  'lumen.adminNetwork.differentHttpsPort':
+    'HTTPS と HTTP には異なるポートを指定してください。',
+  'lumen.adminNetwork.loadFailure': 'ネットワーク設定を読み込めませんでした',
+  'lumen.adminNetwork.loadTransportFailure': '通信状態を読み込めませんでした',
+  'lumen.adminNetwork.loading': 'ネットワーク設定を読み込み中…',
+  'lumen.adminNetwork.outboundProxy': '外部接続用プロキシ',
+  'lumen.adminNetwork.passwordHelp':
+    '保存済みのパスワードを使う場合は、空欄のままにしてください。',
+  'lumen.adminNetwork.proxyRequired':
+    'プロキシを有効にする前に、ホスト名とポートを入力してください。',
+  'lumen.adminNetwork.retry': '再試行',
+  'lumen.adminNetwork.save': 'ネットワーク設定を保存',
+  'lumen.adminNetwork.saved':
+    'ネットワーク設定を保存しました。サーバーの起動時に反映される変更を適用するには、SeerrNG を再起動してください。',
+  'lumen.adminNetwork.tlsUnavailable':
+    '実行時の設定が読み込まれるまで、通信設定は変更できません。',
+  'lumen.adminNetwork.whatNetwork': 'ネットワーク設定',
+  'lumen.adminNetwork.whatTransport': '通信状態',
+  'lumen.adminNotifications.allChannels': 'すべてのチャンネル',
+  'lumen.adminNotifications.authentication': '認証',
+  'lumen.adminNotifications.backToAccount': '管理',
+  'lumen.adminNotifications.channelCredentialsRequired':
+    '通知を有効にするかテストする前に、チャンネルの認証情報と送信先を設定してください。',
+  'lumen.adminNotifications.channels': '通知チャンネル',
+  'lumen.adminNotifications.clearField': '{field}を削除',
+  'lumen.adminNotifications.credentialSaved':
+    '認証情報は保存済みです。変更する場合は新しい情報を入力し、不要な場合は削除してください。',
+  'lumen.adminNotifications.headerName': 'ヘッダー {number} の名前',
+  'lumen.adminNotifications.headerValue': 'ヘッダー {number} の値',
+  'lumen.adminNotifications.loadChannelFailure':
+    '{channel}の設定を読み込めませんでした。',
+  'lumen.adminNotifications.loadPushoverSoundsFailure':
+    'Pushoverの通知音を読み込めませんでした。',
+  'lumen.adminNotifications.none': 'なし',
+  'lumen.adminNotifications.notificationEvents': '通知するイベント',
+  'lumen.adminNotifications.notificationLocale': '通知の言語',
+  'lumen.adminNotifications.retry': '再試行',
+  'lumen.adminNotifications.saveChannel': '{channel}の設定を保存',
+  'lumen.adminNotifications.savedValue': '保存済みの値',
+  'lumen.adminNotifications.confirmFailure':
+    '保存した通知設定を確認できませんでした。もう一度お試しください。',
+  'lumen.adminNotifications.sendTest': '{channel}のテスト通知を送信',
+  'lumen.adminNotifications.testDeliveryWebPush':
+    'テスト通知を受け取るには、ご利用のアカウントでWeb Push通知を登録したブラウザーが必要です。',
+  'lumen.adminNotifications.title': 'インスタンスの通知',
+  'lumen.adminNotifications.unknownChannel': '不明な通知チャネルです。',
+  'lumen.adminNotifications.validJson':
+    '有効なJSONペイロードを入力してください。',
+  'lumen.adminProwlarr.assignedCount': '{category} · {count}件割り当て済み',
+  'lumen.adminProwlarr.availableCategories': '利用可能なProwlarrカテゴリ',
+  'lumen.adminProwlarr.backToYou': '管理',
+  'lumen.adminProwlarr.categoryIdsLabel': '{category}のカテゴリID',
+  'lumen.adminProwlarr.connectionHeading': '接続',
+  'lumen.adminProwlarr.connectionTested':
+    'Prowlarrの接続テストが完了しました。',
+  'lumen.adminProwlarr.coverageSummary':
+    '全{total}件のうち、検索可能なインデクサーは{enabled}件です。',
+  'lumen.adminProwlarr.disabled': '無効',
+  'lumen.adminProwlarr.indexer': 'インデクサー {id}',
+  'lumen.adminProwlarr.indexerCount': 'インデクサー{count}件',
+  'lumen.adminProwlarr.invalidSettings':
+    'ポート、検索上限、カテゴリID、インデクサーの割り当てを確認してください。',
+  'lumen.adminProwlarr.loadingIndexers': 'インデクサーを読み込み中…',
+  'lumen.adminProwlarr.loadingSettings': 'Prowlarrの設定を読み込み中…',
+  'lumen.adminProwlarr.savedApiKeyPlaceholder': '保存済みのキー',
+  'lumen.adminProwlarr.searchEnabled': '検索有効',
+  'lumen.adminProwlarr.searchLimitLabel': '{indexer}の検索上限',
+  'lumen.adminProwlarr.searchUnavailable': '検索不可',
+  'lumen.adminProwlarr.version': 'バージョン：{version}。',
+  'lumen.adminReaderDelivery.connected':
+    '{provider}に接続しました。既存の本棚が{count}件見つかりました。',
+  'lumen.adminReaderDelivery.discardChanges': '変更を破棄',
+  'lumen.adminReaderDelivery.field.password': '{provider}のパスワード',
+  'lumen.adminReaderDelivery.bookorbitApiKey': 'BookOrbitのAPIキー',
+  'lumen.adminReaderDelivery.clearBookorbitApiKey': 'BookOrbitのAPIキーを消去',
+  'lumen.adminReaderDelivery.field.url': '{provider}のURL',
+  'lumen.adminReaderDelivery.field.username': '{provider}のユーザー名',
+  'lumen.adminReaderDelivery.items': 'アイテム',
+  'lumen.adminReaderDelivery.keepShelf': '残す',
+  'lumen.adminReaderDelivery.koboCollection': 'Kobo コレクション',
+  'lumen.adminReaderDelivery.koboShelf': 'Kobo の本棚',
+  'lumen.adminReaderDelivery.koboStatus.disabled': '無効',
+  'lumen.adminReaderDelivery.koboStatus.error': '要確認',
+  'lumen.adminReaderDelivery.koboStatus.pending': '更新中',
+  'lumen.adminReaderDelivery.koboStatus.ready': '利用可能',
+  'lumen.adminReaderDelivery.komgaReader': 'Komga コミックリーダー',
+  'lumen.adminReaderDelivery.loadSettingsFailure':
+    'リーダー設定を読み込めませんでした',
+  'lumen.adminReaderDelivery.loadShelvesFailure':
+    '管理対象の本棚を読み込めませんでした',
+  'lumen.adminReaderDelivery.loadingSettings': 'リーダー設定を読み込み中…',
+  'lumen.adminReaderDelivery.loadingShelves': '本棚を読み込み中…',
+  'lumen.adminReaderDelivery.managedShelves': '管理対象の本棚',
+  'lumen.adminReaderDelivery.noShelves': '管理対象の本棚はありません。',
+  'lumen.adminReaderDelivery.opdsCatalog': '{provider} の OPDS カタログ',
+  'lumen.adminReaderDelivery.pageTitle': 'リーダーへの配信',
+  'lumen.adminReaderDelivery.preferences': '配信設定',
+  'lumen.adminReaderDelivery.preferredApp': '優先するリーダーアプリ',
+  'lumen.adminReaderDelivery.previewMatches': '該当する作品をプレビュー',
+  'lumen.adminReaderDelivery.private': '非公開',
+  'lumen.adminReaderDelivery.removeSavedCredentials':
+    '{provider} の保存済み認証情報を削除',
+  'lumen.adminReaderDelivery.removeShelf': '本棚を削除',
+  'lumen.adminReaderDelivery.removeShelfConfirmFailure':
+    '管理対象の本棚が削除されたことを確認できませんでした。このダイアログを閉じずに、もう一度お試しください。',
+  'lumen.adminReaderDelivery.removeShelfBody':
+    'リーダーの本棚を削除します。ライブラリ内のファイルは残ります。',
+  'lumen.adminReaderDelivery.removeShelfTitle': '{name} を削除しますか？',
+  'lumen.adminReaderDelivery.removeShelfWithKobo':
+    'リーダーの本棚と対応する Kobo コレクションを削除します。ライブラリ内のファイルは残ります。',
+  'lumen.adminReaderDelivery.saveFailure':
+    'リーダー設定を保存できませんでした。',
+  'lumen.adminReaderDelivery.saveSettings': 'リーダー設定を保存',
+  'lumen.adminReaderDelivery.savedCredential': '保存済みの認証情報',
+  'lumen.adminReaderDelivery.settingsSaved': 'リーダー設定を保存しました。',
+  'lumen.adminReaderDelivery.shared': '共有',
+  'lumen.adminReaderDelivery.status.error': '要確認',
+  'lumen.adminReaderDelivery.status.pending': '更新中',
+  'lumen.adminReaderDelivery.status.ready': '利用可能',
+  'lumen.adminReaderDelivery.testGroupingAccess':
+    '{provider} のグループ化権限を確認',
+  'lumen.adminReaders.actionFailed': '{service} の操作を完了できませんでした。',
+  'lumen.adminReaders.apiKey': 'API キー',
+  'lumen.adminReaders.audiobookLibrary': 'オーディオブックライブラリ',
+  'lumen.adminReaders.basePath': 'ベースパス',
+  'lumen.adminReaders.chooseLibrary': 'ライブラリを選択',
+  'lumen.adminReaders.confirmDisconnect': '{service} との接続を解除しますか？',
+  'lumen.adminReaders.confirmDisconnectAudiobookshelf':
+    '{service}との接続を解除しますか？このライブラリが提供する利用可否の情報と再生リンクが削除されます。',
+  'lumen.adminReaders.confirmDisconnectButton': '接続を解除する',
+  'lumen.adminReaders.connection': '{service}の接続',
+  'lumen.adminReaders.connectionVerified':
+    '{service}に接続できることを確認しました。',
+  'lumen.adminReaders.disconnect': '接続を解除',
+  'lumen.adminReaders.disconnected': '{service}との接続を解除しました。',
+  'lumen.adminReaders.enableLibraryScan': 'ライブラリのスキャンを有効にする',
+  'lumen.adminReaders.externalUrl': '外部URL',
+  'lumen.adminReaders.hostname': 'ホスト名',
+  'lumen.adminReaders.keepConnection': '接続を維持',
+  'lumen.adminReaders.loadFailed':
+    '{service}の接続情報を読み込めませんでした。',
+  'lumen.adminReaders.loadFailureTitle':
+    '{service}の設定を読み込めませんでした',
+  'lumen.adminReaders.loading': '{service}の設定を読み込み中…',
+  'lumen.adminReaders.noCompatibleLibraries':
+    '対応するライブラリが見つかりませんでした。',
+  'lumen.adminReaders.port': 'ポート',
+  'lumen.adminReaders.saveChanges': '変更を保存',
+  'lumen.adminReaders.savedKey': '保存済みのキー',
+  'lumen.adminReaders.selectLibraryToScan':
+    'スキャンするオーディオブックライブラリを選択してください。',
+  'lumen.adminReaders.serviceName': 'サービス名',
+  'lumen.adminReaders.settingsSaved': '{service}の設定を保存しました。',
+  'lumen.adminReaders.testConnection': '接続をテスト',
+  'lumen.adminReaders.testToLoadLibraries':
+    'オーディオブックライブラリを読み込むには、接続をテストしてください。',
+  'lumen.adminReaders.title': '{service}の設定',
+  'lumen.adminReaders.useHttps': 'HTTPSを使用',
+  'lumen.adminRecognition.apiKey': 'APIキー',
+  'lumen.adminRecognition.baseUrl': 'ベースURL',
+  'lumen.adminRecognition.discardChanges': '変更を破棄',
+  'lumen.adminRecognition.enabled': '共有からのリクエストを有効にする',
+  'lumen.adminRecognition.externalConsent':
+    'アップロードした画像のこのプロバイダーへの送信を許可する',
+  'lumen.adminRecognition.loadFailureTitle': '認識設定を読み込めませんでした',
+  'lumen.adminRecognition.loading': '認識設定を読み込み中…',
+  'lumen.adminRecognition.localOcr':
+    'ローカルの文字認識で画像内の文字を読み取る',
+  'lumen.adminRecognition.maxImage': '画像サイズの上限（MiB）',
+  'lumen.adminRecognition.modelId': 'モデルID',
+  'lumen.adminRecognition.ocrAvailable': 'Tesseractを利用できます。',
+  'lumen.adminRecognition.ocrUnavailable': 'Tesseractを利用できません。',
+  'lumen.adminRecognition.pageTitle': '共有と画像認識',
+  'lumen.adminRecognition.provider': '画像認識プロバイダー',
+  'lumen.adminRecognition.provider.off': 'オフ（ローカルのみ）',
+  'lumen.adminRecognition.provider.openai': 'OpenAI互換サーバー',
+  'lumen.adminRecognition.removeSavedKey': '保存済みのAPIキーを削除',
+  'lumen.adminRecognition.saveChanges': '変更を保存',
+  'lumen.adminRecognition.saveFailure': '識別設定を保存できませんでした。',
+  'lumen.adminRecognition.confirmFailure':
+    '保存した識別設定を確認できませんでした。',
+  'lumen.adminRecognition.savedCredential': '保存済み',
+  'lumen.adminRecognition.sectionTitle': '共有してリクエスト',
+  'lumen.adminRecognition.settingsSaved': '識別設定を保存しました。',
+  'lumen.adminSettings.adminsOnly': '管理者のみ',
+  'lumen.adminSettings.adminsOnlyHelp':
+    'この設定は、すべてのユーザーのLumenに適用されます。',
+  'lumen.adminSettings.allowChange': 'ユーザーごとに変更可',
+  'lumen.adminSettings.alwaysOff': '常にオフ',
+  'lumen.adminSettings.alwaysOn': '常にオン',
+  'lumen.adminSettings.audiobookshelfAddress': 'Audiobookshelfのアドレス',
+  'lumen.adminSettings.audiobookshelfAddressHelp':
+    '「Audiobookshelfで聴く」のリンク先',
+  'lumen.adminSettings.brandingSection': 'ロゴとタブアイコン',
+  'lumen.adminSettings.checkStorage': 'ストレージを再確認',
+  'lumen.adminSettings.composeMiddle': 'と同じ階層に',
+  'lumen.adminSettings.composePrefix': 'Compose：',
+  'lumen.adminSettings.composeSuffix':
+    '、インデントをそろえて記述してください。環境変数ではありません。',
+  'lumen.adminSettings.containerIdentity':
+    'SeerrNGはUID {uid}、GID {gid}で実行されています。',
+  'lumen.adminSettings.copied': 'lumen-config.jsonをコピーしました',
+  'lumen.adminSettings.copy': 'コピー',
+  'lumen.adminSettings.copyFailed':
+    'コピーできませんでした。代わりに、下のテキストを選択してください。',
+  'lumen.adminSettings.dark': 'ダーク',
+  'lumen.adminSettings.defaultsSection': '全ユーザー共通の初期設定',
+  'lumen.adminSettings.device': 'デバイス',
+  'lumen.adminSettings.download': 'lumen-config.jsonをダウンロード',
+  'lumen.adminSettings.draftRetained':
+    '確認中も、編集中の内容はここに残ります。',
+  'lumen.adminSettings.fileReadFailed': 'ファイルを読み込めませんでした。',
+  'lumen.adminSettings.followSeerr': 'SeerrNGに合わせる',
+  'lumen.adminSettings.fullSeerrAddress': 'SeerrNG通常版のアドレス',
+  'lumen.adminSettings.fullSeerrAddressHelp':
+    '「SeerrNG通常版を開く」のリンク先',
+  'lumen.adminSettings.iconManualHelp':
+    'PNGまたはSVG（例：/branding/icon.png）',
+  'lumen.adminSettings.iconUploadCompanion':
+    '正方形のPNGまたはSVGをアップロードするか、/branding/icon.png などのアドレスを入力してください',
+  'lumen.adminSettings.iconUploadEmbedded':
+    '正方形のPNG、JPEG、WebPのいずれかをアップロードするか、画像のアドレスを入力してください',
+  'lumen.adminSettings.imageDraftAdded': '編集中の設定に画像を追加しました。',
+  'lumen.adminSettings.imageSaveSuccess':
+    '{asset}をアップロードし、全ユーザー向けに保存しました。',
+  'lumen.adminSettings.imageTooLarge': '2 MB以下の画像を選んでください。',
+  'lumen.adminSettings.import': 'lumen-config.jsonをインポート',
+  'lumen.adminSettings.importLoaded':
+    '設定を下書きに読み込みました。保存する前に内容を確認してください。',
+  'lumen.adminSettings.importTooLarge':
+    '64 KiB 以下の Lumen 設定ファイルを選択してください。',
+  'lumen.adminSettings.introApply':
+    '設定は、各ユーザーが次に Lumen を開いたときに反映されます。「常にオン」と「常にオフ」は「あなた」ページでは変更できません。それ以外は、全員に適用される初期設定です。',
+  'lumen.adminSettings.introReadOnly':
+    '保存とアップロードには、書き込み可能なストレージが必要です。設定のダウンロードは引き続きできます。',
+  'lumen.adminSettings.introReady':
+    '全員に適用する設定を選んでから、次のボタンを選択してください：',
+  'lumen.adminSettings.kavitaAddress': 'Kavita のアドレス',
+  'lumen.adminSettings.kavitaAddressHelp':
+    '「Kavita で読む」のリンク先です。空欄にすると、SeerrNG に設定されている Kavita のアドレスが使われます',
+  'lumen.adminSettings.light': 'ライト',
+  'lumen.adminSettings.loadFailed':
+    '現在の設定を読み込めませんでした。読み込めていない設定を上書きしないよう、保存とアップロードを無効にしています。',
+  'lumen.adminSettings.loading': '現在の設定を読み込み中…',
+  'lumen.adminSettings.logo': 'ロゴ',
+  'lumen.adminSettings.logoAddress': 'ロゴのアドレス',
+  'lumen.adminSettings.logoManualHelp':
+    '正方形の画像を指定します。例：/branding/logo.png（branding フォルダーをマウント）または https のアドレス',
+  'lumen.adminSettings.logoPreview': 'ロゴのプレビュー',
+  'lumen.adminSettings.logoShape': 'ロゴの形',
+  'lumen.adminSettings.logoShapeHelp':
+    '名前の横に表示するロゴの形を指定します。「アップロード時のまま」では、透明部分や元の幅を保ち、切り抜かずに表示します。',
+  'lumen.adminSettings.logoUploadHelp':
+    '正方形の画像をアップロードするか、/branding/logo.png や https://… などのアドレスを指定します',
+  'lumen.adminSettings.mediaServer': 'メディアサーバー',
+  'lumen.adminSettings.mediaServerHelp':
+    '各ラベルやログインボタンに表示する名前です。SeerrNG が認識しているサーバーは {server} です。',
+  'lumen.adminSettings.mediaServerName': 'メディアサーバー名',
+  'lumen.adminSettings.mediaServerNameHelp':
+    '「{product}」を「…で配信」「…で視聴」、フィルター、ログインなど、すべての表示で置き換えます。空欄にすると元の名前が使われます。',
+  'lumen.adminSettings.missingBrandingPrefix': '保存する前に、対応する',
+  'lumen.adminSettings.missingBrandingSuffix':
+    'を PNG、JPEG、WebP のいずれかの形式でアップロードしてください。',
+  'lumen.adminSettings.name': '名前',
+  'lumen.adminSettings.nameHelp':
+    'ロゴの横とブラウザーのタブに表示されます。空欄にすると名前は表示されません。',
+  'lumen.adminSettings.offCanChange': 'オフ（ユーザーがオンに変更可）',
+  'lumen.adminSettings.onCanChange': 'オン（ユーザーがオフに変更可）',
+  'lumen.adminSettings.preview': 'プレビュー',
+  'lumen.adminSettings.requestDefaultsLink': 'リクエストの既定値',
+  'lumen.adminSettings.requestSettingsHelp':
+    '全員に適用される SeerrNG のサーバー設定です。',
+  'lumen.adminSettings.requestSettingsSummary':
+    '4K、シリーズの一部、エピソードに関するルール',
+  'lumen.adminSettings.requestSettingsTitle': 'インスタンスのリクエスト設定',
+  'lumen.adminSettings.reading': '読み取り中…',
+  'lumen.adminSettings.saveFailed': '保存できませんでした',
+  'lumen.adminSettings.saveForEveryone': '全員に適用して保存',
+  'lumen.adminSettings.saveLoadTitle':
+    '現在の設定を読み込むまで保存できません。上のメッセージを確認してください。',
+  'lumen.adminSettings.saveStorageTitle':
+    '保存には書き込み可能なストレージが必要です。上のストレージに関するメッセージを確認してください。',
+  'lumen.adminSettings.saveSuccess':
+    '保存しました。各ユーザーが次に Lumen を開いたときに反映されます。',
+  'lumen.adminSettings.saving': '保存中…',
+  'lumen.adminSettings.shape.asUploaded': 'アップロード時のまま',
+  'lumen.adminSettings.shape.circle': '円形',
+  'lumen.adminSettings.shape.roundedSquare': '角丸の正方形',
+  'lumen.adminSettings.signInButtons': 'ボタン（…で続行）',
+  'lumen.adminSettings.signInForm': 'ユーザー名とパスワードの入力フォーム',
+  'lumen.adminSettings.signInHelp':
+    'Jellyfin と Emby では、メディアサーバー名を表示せず、最初からユーザー名とパスワードの入力欄を表示します。ボタン形式では、端末ごとに前回使ったログイン方法が開きます。',
+  'lumen.adminSettings.signInPage': 'ログインページ',
+  'lumen.adminSettings.showFullSeerrHelp':
+    'ログインページに SeerrNG のフル版を開くボタンを表示します。オフにすると、ユーザーは Lumen のまま利用できます。',
+  'lumen.adminSettings.showFullSeerr': '「SeerrNG のフル版を開く」を表示',
+  'lumen.adminSettings.signInSection': 'ログインとメディアサーバー',
+  'lumen.adminSettings.storageIncluded':
+    '同梱の Lumen で設定を保存できません。SeerrNG の設定ボリュームに書き込めることを確認してください。',
+  'lumen.adminSettings.storageMissing':
+    '保存とアップロードを有効にするには、書き込み可能なホストフォルダーを /lumen-data にマウントしてください。',
+  'lumen.adminSettings.storageReadOnly':
+    'Lumen は /lumen-data に書き込めません。読み書き可能な状態でマウントし、ホスト側のフォルダーの所有者とグループを UID:GID {uid}:{gid} に設定してください。',
+  'lumen.adminSettings.storageUnknown':
+    'Lumen のストレージを確認できませんでした。コンテナのログを確認してから、もう一度お試しください。',
+  'lumen.adminSettings.switch.books': '本とオーディオブックを表示',
+  'lumen.adminSettings.switch.narrators':
+    'オーディオブックの朗読者を選べるようにする',
+  'lumen.adminSettings.switch.quickRequest': 'ポスターからクイックリクエスト',
+  'lumen.adminSettings.switch.requestOptions':
+    '管理者はクイックリクエスト時にサーバーとフォルダーを選択',
+  'lumen.adminSettings.switch.wholeSeries': '既定でシリーズ全体をリクエスト',
+  'lumen.adminSettings.tabIcon': 'タブアイコン',
+  'lumen.adminSettings.tabIconAddress': 'タブアイコンの URL',
+  'lumen.adminSettings.theme': 'テーマ',
+  'lumen.adminSettings.title': 'メンバー向け設定',
+  'lumen.adminSettings.tryAgain': '再試行',
+  'lumen.adminSettings.upload': 'アップロード',
+  'lumen.adminSettings.uploadFailed': 'アップロードできませんでした',
+  'lumen.adminSettings.uploadLogo': 'ロゴをアップロード',
+  'lumen.adminSettings.uploadTabIcon': 'タブアイコンをアップロード',
+  'lumen.adminSettings.uploadUnavailable':
+    'アップロードには、書き込み可能なストレージと現在の設定が必要です。上のメッセージを確認してください。',
+  'lumen.adminSettings.uploading': 'アップロード中…',
+  'lumen.adminSettings.you': 'あなた',
+  'lumen.adminSwipe.pageTitle': 'スワイプ設定',
+  'lumen.adminUrlConnection.actionFailure':
+    '{provider} の操作を完了できませんでした。',
+  'lumen.adminUrlConnection.apiKey': 'API キー',
+  'lumen.adminUrlConnection.confirmDisconnect': '接続解除の確認',
+  'lumen.adminUrlConnection.connectionVerified':
+    '{provider} への接続を確認しました。',
+  'lumen.adminUrlConnection.disconnect': '接続を解除',
+  'lumen.adminUrlConnection.disconnectConfirm':
+    '{provider} との接続を解除しますか？',
+  'lumen.adminUrlConnection.disconnectWithScans':
+    '{provider} との接続を解除し、今後のライブラリスキャンを停止しますか？',
+  'lumen.adminUrlConnection.disconnected':
+    '{provider} との接続を解除しました。',
+  'lumen.adminUrlConnection.enableLibraryScan':
+    'ライブラリスキャンを有効にする',
+  'lumen.adminUrlConnection.keepConnection': '接続を維持',
+  'lumen.adminUrlConnection.loadFailure':
+    '{provider} の接続情報を読み込めませんでした。',
+  'lumen.adminUrlConnection.loadFailureTitle':
+    '{provider} の設定を読み込めませんでした',
+  'lumen.adminUrlConnection.loading': '{provider} の設定を読み込み中…',
+  'lumen.adminUrlConnection.pageTitle': '{provider} の設定',
+  'lumen.adminUrlConnection.password': 'パスワード',
+  'lumen.adminUrlConnection.saveChanges': '変更を保存',
+  'lumen.adminUrlConnection.savedCredential': '保存済みの認証情報',
+  'lumen.adminUrlConnection.sectionTitle': '{provider} への接続',
+  'lumen.adminUrlConnection.serverUrl': 'サーバーURL',
+  'lumen.adminUrlConnection.settingsSaved': '{provider} の設定を保存しました。',
+  'lumen.adminUrlConnection.testConnection': '接続をテスト',
+  'lumen.adminUrlConnection.username': 'ユーザー名',
+  'lumen.adminUsers.allUsers': 'すべてのユーザー',
+  'lumen.adminUsers.ascending': '昇順',
+  'lumen.adminUsers.backToAccount': '管理',
+  'lumen.adminUsers.cancel': 'キャンセル',
+  'lumen.adminUsers.createFailure': 'アカウントを作成できませんでした。',
+  'lumen.adminUsers.createConfirmFailure':
+    'サーバーからアカウント作成の確認が得られませんでした。このフォームを閉じずに、もう一度お試しください。',
+  'lumen.adminUsers.createLocalUser': 'ローカルユーザーを作成',
+  'lumen.adminUsers.createUser': 'ユーザーを作成',
+  'lumen.adminUsers.created': '{name} を作成しました。',
+  'lumen.adminUsers.creating': '作成中…',
+  'lumen.adminUsers.deleteFailure': 'アカウントを削除できませんでした。',
+  'lumen.adminUsers.deleteConfirmFailure':
+    'サーバーからこのアカウントの削除の確認が得られませんでした。このダイアログを閉じずに、もう一度お試しください。',
+  'lumen.adminUsers.deleteTitle': '{name} を削除しますか？',
+  'lumen.adminUsers.deleteUser': 'ユーザーを削除',
+  'lumen.adminUsers.deleteWarning':
+    'アカウントとそのリクエスト履歴が完全に削除されます。',
+  'lumen.adminUsers.deleted': '{name} を削除しました。',
+  'lumen.adminUsers.descending': '降順',
+  'lumen.adminUsers.editProfile': 'プロフィールを編集',
+  'lumen.adminUsers.email': 'メールアドレス',
+  'lumen.adminUsers.emailRequired': 'メールアドレスを入力してください。',
+  'lumen.adminUsers.emailSetupLink': 'パスワード設定用リンクをメールで送信',
+  'lumen.adminUsers.empty': '検索条件に一致するユーザーがいません。',
+  'lumen.adminUsers.episodeQueue': 'エピソードのキュー',
+  'lumen.adminUsers.importUsers': '{provider} のユーザーをインポート',
+  'lumen.adminUsers.invalidUserId': 'ユーザーIDが無効です。',
+  'lumen.adminUsers.keepUser': 'ユーザーを残す',
+  'lumen.adminUsers.linkedAccounts': '連携済みアカウント',
+  'lumen.adminUsers.loading': 'ユーザーを読み込み中…',
+  'lumen.adminUsers.manage': '管理',
+  'lumen.adminUsers.manageUser': '{name}を管理',
+  'lumen.adminUsers.maturityLimits': '年齢制限',
+  'lumen.adminUsers.mediaCategories': 'メディアカテゴリ',
+  'lumen.adminUsers.nextPage': '次のページ',
+  'lumen.adminUsers.notificationSettings': '通知設定',
+  'lumen.adminUsers.notificationsLoading': '通知設定を読み込み中…',
+  'lumen.adminUsers.page': '{page}ページ',
+  'lumen.adminUsers.password': 'パスワード',
+  'lumen.adminUsers.permissions': '権限',
+  'lumen.adminUsers.previousPage': '前のページ',
+  'lumen.adminUsers.profile': 'プロフィール',
+  'lumen.adminUsers.profileLoading': 'プロフィールを読み込み中…',
+  'lumen.adminUsers.profileSaveFailure': 'プロフィールを保存できませんでした。',
+  'lumen.adminUsers.profileSaved': 'プロフィールを保存しました。',
+  'lumen.adminUsers.refresh': '更新',
+  'lumen.adminUsers.requestCount': 'リクエスト{count}件',
+  'lumen.adminUsers.requestCount.zero': 'リクエスト{count}件',
+  'lumen.adminUsers.requestCount.one': 'リクエスト{count}件',
+  'lumen.adminUsers.requestCount.two': 'リクエスト{count}件',
+  'lumen.adminUsers.requestCount.few': 'リクエスト{count}件',
+  'lumen.adminUsers.requestCount.many': 'リクエスト{count}件',
+  'lumen.adminUsers.requestCount.other': 'リクエスト{count}件',
+  'lumen.adminUsers.requestQuotas': 'リクエストの上限',
+  'lumen.adminUsers.requests': 'リクエスト',
+  'lumen.adminUsers.role.administrator': '管理者',
+  'lumen.adminUsers.role.member': 'メンバー',
+  'lumen.adminUsers.role.owner': 'オーナー',
+  'lumen.adminUsers.role.userManager': 'ユーザー管理者',
+  'lumen.adminUsers.saveProfile': 'プロフィールを保存',
+  'lumen.adminUsers.search': '検索',
+  'lumen.adminUsers.searchUsers': 'ユーザーを検索',
+  'lumen.adminUsers.setLocalPassword': 'ローカルパスワードを設定',
+  'lumen.adminUsers.setupLinkRequirement':
+    'セットアップ用リンクを使うには、アプリのURLとメール通知の設定が必要です。',
+  'lumen.adminUsers.signInLinks': 'ログイン用リンク',
+  'lumen.adminUsers.sort.created': '追加日',
+  'lumen.adminUsers.sort.displayname': '名前',
+  'lumen.adminUsers.sort.requests': 'リクエスト件数',
+  'lumen.adminUsers.sort.role': 'ロール',
+  'lumen.adminUsers.sort.updated': '最終更新日',
+  'lumen.adminUsers.sort.usertype': 'アカウントの種類',
+  'lumen.adminUsers.sortBy': '並べ替えの基準',
+  'lumen.adminUsers.sortDirection': '並べ替えの順序',
+  'lumen.adminUsers.title': 'ユーザー',
+  'lumen.adminUsers.tvRequestAccess': 'テレビ番組のリクエスト権限',
+  'lumen.adminUsers.username': 'ユーザー名',
+  'lumen.adminUsers.usernameRequired': 'ユーザー名を入力してください。',
+  'lumen.adminUsers.users': 'ユーザー',
+  'lumen.adminUsers.viewRequests': '{name}のリクエストを表示',
+  'lumen.adminUsers.viewWatchlist': '{name}のウォッチリストを表示',
+  'lumen.adminUsers.watchlist': 'ウォッチリスト',
+  'lumen.associations.allRelationships': 'すべての関連性',
+  'lumen.associations.backToDetails': '詳細に戻る',
+  'lumen.associations.collectionPartial':
+    'コレクション内の一部の項目を確認できませんでした。再試行してください。',
+  'lumen.associations.collectionPartialTitle':
+    '一部の関連情報を読み込めませんでした。',
+  'lumen.associations.collectionTitle': 'コレクションの関連情報',
+  'lumen.associations.collectionWhat': 'コレクションの関連情報',
+  'lumen.associations.edge.recommended': 'おすすめ',
+  'lumen.associations.edge.sharedGenre': '共通のジャンル',
+  'lumen.associations.edge.sharedPerson': '共通の人物',
+  'lumen.associations.edge.similar': '類似作品',
+  'lumen.associations.empty': '関連情報が見つかりませんでした。',
+  'lumen.associations.graph': 'グラフ',
+  'lumen.associations.graphFor': '「{title}」の関連情報',
+  'lumen.associations.graphRegion': '関連性グラフ',
+  'lumen.associations.invalidTitle': '関連付ける作品のタイトルが無効です。',
+  'lumen.associations.list': 'リスト',
+  'lumen.associations.loadError':
+    '関連情報を読み込めませんでした。もう一度お試しください。',
+  'lumen.associations.loadFailed': '関連情報を読み込めませんでした',
+  'lumen.associations.loading': '関連情報を読み込み中…',
+  'lumen.associations.reason.alsoByAuthor': '{authorName}の別の作品',
+  'lumen.associations.reason.nearbyListenerOverlap':
+    '近くに両方を聴くリスナーがいる',
+  'lumen.associations.reason.oftenRecommended':
+    'この作品と一緒によくおすすめされる',
+  'lumen.associations.reason.personAlsoMakesMusic':
+    '{personName}は音楽活動もしている',
+  'lumen.associations.reason.personAppearsInThis':
+    '{personName}がこの作品に出演',
+  'lumen.associations.reason.personConnectedToThis':
+    '{personName}がこの作品に関連',
+  'lumen.associations.reason.personScoredThis':
+    '{personName}がこの作品の劇伴を担当',
+  'lumen.associations.reason.personWorkedOnSound': '{personName}が音響を担当',
+  'lumen.associations.reason.personWorkedOnThis':
+    '{personName}がこの作品の制作に参加',
+  'lumen.associations.reason.sameAuthor': '同じ著者',
+  'lumen.associations.reason.sharesGenre': '共通のジャンル：{genre}',
+  'lumen.associations.reason.similarArtist': '似ているアーティスト',
+  'lumen.associations.reason.similarToneAudience': '作風と対象層が似ている',
+  'lumen.associations.relationship': '関連性',
+  'lumen.associations.selectNode':
+    'ノードを選択すると、関連する理由が表示されます。',
+  'lumen.associations.title': '関連項目',
+  'lumen.associations.titleFor': '「{title}」の関連項目',
+  'lumen.associations.view': '関連ビュー',
+  'lumen.associations.what': '関連項目',
+  'lumen.automaticBlocklist.confirmFailure':
+    'ブロックリスト設定が保存されたことを確認できませんでした。',
+  'lumen.automaticBlocklist.findKeywords': 'ブロックリスト用のキーワードを探す',
+  'lumen.automaticBlocklist.genreId': 'ジャンル #{id}',
+  'lumen.automaticBlocklist.genres': 'ジャンル',
+  'lumen.automaticBlocklist.keywordHelp':
+    'IDをカンマで区切って、最大100件まで入力してください。',
+  'lumen.automaticBlocklist.keywordSearch':
+    'ブロックリスト用のキーワードを探す',
+  'lumen.automaticBlocklist.keywords': 'ブロック対象のTMDBキーワードID',
+  'lumen.automaticBlocklist.loading': '自動ブロックリストの設定を読み込み中…',
+  'lumen.automaticBlocklist.movieGenres': 'ブロック対象の映画ジャンル',
+  'lumen.automaticBlocklist.pageLimit':
+    'ブロック対象のタグ・ジャンルごとのページ数上限',
+  'lumen.automaticBlocklist.pageLimitHelp': '0～250の整数を入力してください。',
+  'lumen.automaticBlocklist.save': '自動ブロックリストの設定を保存',
+  'lumen.automaticBlocklist.saveFailure':
+    '自動ブロックリストの設定を保存できませんでした。',
+  'lumen.automaticBlocklist.saved': '自動ブロックリストの設定を保存しました。',
+  'lumen.automaticBlocklist.settings': '自動ブロックリストの設定',
+  'lumen.automaticBlocklist.title': '自動ブロックリスト',
+  'lumen.automaticBlocklist.tvGenres': 'ブロック対象のテレビ番組ジャンル',
+  'lumen.blocklist.action.add': 'ブロックリストに追加',
+  'lumen.blocklist.action.addBody':
+    '「{title}」への新規リクエストはブロックされます。',
+  'lumen.blocklist.action.addQuestion': 'ブロックリストに追加しますか？',
+  'lumen.blocklist.action.added': 'ブロックリストに追加しました。',
+  'lumen.blocklist.action.changeUnconfirmed':
+    'ブロックリストの変更を確認できませんでした。作品情報を再読み込みします。',
+  'lumen.blocklist.action.fallbackTitle': 'この作品',
+  'lumen.blocklist.action.remove': 'ブロックリストから削除',
+  'lumen.blocklist.action.removeBody':
+    '削除すると、「{title}」を再びリクエストできるようになります。',
+  'lumen.blocklist.action.removeQuestion': 'ブロックリストから削除しますか？',
+  'lumen.blocklist.action.removed': 'ブロックリストから削除しました。',
+  'lumen.blocklist.action.retryCheck': 'ブロックリストを再確認',
+  'lumen.blocklist.confirmRemove': 'ブロックリストから削除',
+  'lumen.blocklist.label.filter': 'ソース',
+  'lumen.blocklist.label.mediaType': 'メディアの種類',
+  'lumen.blocklist.label.sort': '並べ替えの基準',
+  'lumen.blocklist.label.sortDirection': '並べ替え順',
+  'lumen.blocklist.label.timeFrame': '期間',
+  'lumen.blocklist.loading': 'ブロックリストを読み込み中…',
+  'lumen.blocklist.media.book': '本',
+  'lumen.blocklist.media.comic': 'コミック',
+  'lumen.blocklist.media.magazine': '雑誌',
+  'lumen.blocklist.media.movie': '映画',
+  'lumen.blocklist.media.music': 'ミュージック',
+  'lumen.blocklist.media.tv': 'シリーズ',
+  'lumen.blocklist.nextPage': '次のページ',
+  'lumen.blocklist.noMatches': '表示条件に一致する項目はありません。',
+  'lumen.blocklist.option.filter.all': 'すべての追加方法',
+  'lumen.blocklist.option.filter.blocklistedGenres': 'ジャンルによる自動追加',
+  'lumen.blocklist.option.filter.blocklistedTags': 'タグによる自動追加',
+  'lumen.blocklist.option.filter.manual': '手動追加',
+  'lumen.blocklist.option.mediaType.all': 'すべてのメディア',
+  'lumen.blocklist.option.mediaType.book': '本',
+  'lumen.blocklist.option.mediaType.comic': 'コミック',
+  'lumen.blocklist.option.mediaType.magazine': '雑誌',
+  'lumen.blocklist.option.mediaType.movie': '映画',
+  'lumen.blocklist.option.mediaType.music': 'ミュージック',
+  'lumen.blocklist.option.mediaType.tv': 'シリーズ',
+  'lumen.blocklist.option.sort.date': '追加日',
+  'lumen.blocklist.option.sort.mediaType': 'メディアの種類',
+  'lumen.blocklist.option.sort.title': 'タイトル',
+  'lumen.blocklist.option.sortDirection.asc': '昇順',
+  'lumen.blocklist.option.sortDirection.desc': '降順',
+  'lumen.blocklist.option.timeFrame.14d': '過去14日間',
+  'lumen.blocklist.option.timeFrame.30d': '過去30日間',
+  'lumen.blocklist.option.timeFrame.6m': '過去6か月間',
+  'lumen.blocklist.option.timeFrame.7d': '過去7日間',
+  'lumen.blocklist.option.timeFrame.all': '期間指定なし',
+  'lumen.blocklist.page': '{page}ページ',
+  'lumen.blocklist.pages': 'ブロックリストのページ切り替え',
+  'lumen.blocklist.previousPage': '前のページ',
+  'lumen.blocklist.removalUnconfirmed':
+    '削除できたか確認できませんでした。再試行する前にブロックリストを確認してください。',
+  'lumen.blocklist.remove': '削除',
+  'lumen.blocklist.removeBody':
+    '削除すると、この項目を再びリクエストできるようになります。',
+  'lumen.blocklist.removeBodyTitle':
+    '削除すると、「{title}」を再びリクエストできるようになります。',
+  'lumen.blocklist.removeEntry': '「{title}」をブロックリストから削除',
+  'lumen.blocklist.removeQuestion': 'ブロックリストから削除しますか？',
+  'lumen.blocklist.removed': 'ブロックリストから削除しました。',
+  'lumen.blocklist.search': '検索',
+  'lumen.blocklist.searchLabel': 'ブロックリストを検索',
+  'lumen.blocklist.searchPlaceholder': 'ブロックリスト内を検索',
+  'lumen.blocklist.serviceName': 'ブロックリスト',
+  'lumen.blocklist.source.genres': 'ジャンルによる自動登録',
+  'lumen.blocklist.source.manual': '手動',
+  'lumen.blocklist.source.tags': 'タグによる自動登録',
+  'lumen.blocklist.title': 'ブロックリスト',
+  'lumen.bookDetail.allNarrationsOwned':
+    'リクエスト可能な朗読版はすべて、ライブラリにあるか、追加予定です。',
+  'lumen.bookDetail.anyEnglishNarrator': '英語のナレーターなら誰でも可',
+  'lumen.bookDetail.approveFailed': 'リクエストを承認できませんでした',
+  'lumen.bookDetail.approveRequest': 'リクエストを承認',
+  'lumen.bookDetail.approving': '承認中…',
+  'lumen.bookDetail.audiobook': 'オーディオブック',
+  'lumen.bookDetail.audiobookOnly':
+    'ChaptarrNG には、この本のオーディオブック版しか登録されていません。',
+  'lumen.bookDetail.bestUnabridgedRecording':
+    '入手できるノーカット版の中から、最適な音源を取得します。',
+  'lumen.bookDetail.blocklisted': 'ブロックリストに登録済み',
+  'lumen.bookDetail.cannotRequestYet': 'まだリクエストできません',
+  'lumen.bookDetail.chooseAdditionalNarrator':
+    'このオーディオブックはすでにライブラリにあります。別のナレーターを選ぶと、今ある版を置き換えずに別の版として追加できます。',
+  'lumen.bookDetail.chooseNarrator': 'ナレーターを選択',
+  'lumen.bookDetail.detailsUnknown': '詳細不明',
+  'lumen.bookDetail.ebook': '電子書籍',
+  'lumen.bookDetail.ebookFormatHelp': 'EPUB形式（Kindle対応）',
+  'lumen.bookDetail.ebookInAudiobookshelf':
+    '電子書籍は EPUB 形式で Audiobookshelf に追加され、そのまま読むか、Kindle に送って読めます。',
+  'lumen.bookDetail.englishRecordingOne': '英語音源 {count}件',
+  'lumen.bookDetail.englishRecordings': '英語音源 {count}件',
+  'lumen.bookDetail.fastestRecording':
+    '最速の方法です。見つかった中で最適な音源を取得します。',
+  'lumen.bookDetail.firstPublished': '初版刊行',
+  'lumen.bookDetail.followNewReleases': '新刊をフォロー',
+  'lumen.bookDetail.fullCast': 'フルキャスト',
+  'lumen.bookDetail.inYourLibrary': 'ライブラリに追加済み',
+  'lumen.bookDetail.listenDuration': '再生時間：{duration}',
+  'lumen.bookDetail.listenInAudiobookshelf': 'Audiobookshelf で聴く',
+  'lumen.bookDetail.listeningTime': '再生時間',
+  'lumen.bookDetail.lookingUpRecordings': '音源を検索中…',
+  'lumen.bookDetail.narrationCount': '朗読版 {count}件{duration}',
+  'lumen.bookDetail.narrationCountOne': '朗読版 {count}件{duration}',
+  'lumen.bookDetail.narrations': '朗読版',
+  'lumen.bookDetail.narrator': 'ナレーター',
+  'lumen.bookDetail.narratorLoadError':
+    'ナレーター情報を読み込めませんでした（{error}）。入手可能な最適の音源は引き続きリクエストできます。',
+  'lumen.bookDetail.narratorNotListed': 'ナレーターの記載なし',
+  'lumen.bookDetail.noEbookEdition': '電子書籍版が見つかりませんでした',
+  'lumen.bookDetail.noEnglishNarrations':
+    'ナレーター情報のある英語音源が見つかりませんでした。リクエストすると、入手可能な最適の英語音源が追加されます。',
+  'lumen.bookDetail.noNarratorDetails':
+    'この項目にはナレーター情報がありません。リクエストすると、入手可能な最適の英語音源が追加されます。',
+  'lumen.bookDetail.openLibrary': 'Open Library',
+  'lumen.bookDetail.playsInAudiobookshelf': 'Audiobookshelf で再生できます',
+  'lumen.bookDetail.readInAudiobookshelf': 'Audiobookshelf で読む',
+  'lumen.bookDetail.recommended': 'おすすめ',
+  'lumen.bookDetail.requestAnotherNarrator':
+    '別のナレーターでリクエスト · {narrator}',
+  'lumen.bookDetail.requestApproved': 'リクエストが承認されました',
+  'lumen.bookDetail.requestAudiobook': 'オーディオブックをリクエスト',
+  'lumen.bookDetail.requestEbook': '電子書籍をリクエスト',
+  'lumen.bookDetail.requestFailed': 'リクエストに失敗しました',
+  'lumen.bookDetail.requestNarrator': 'リクエスト · {narrator}',
+  'lumen.bookDetail.requested': '{title} · {format} をリクエストしました',
+  'lumen.bookDetail.requestedSeparateCopy':
+    '{title} · {narrator} をリクエストしました。別のコピーとして追加されます。',
+  'lumen.bookDetail.requestedStatus': 'リクエスト済み',
+  'lumen.bookDetail.seeAudiobook': 'オーディオブックを見る',
+  'lumen.bookDetail.series': 'シリーズ',
+  'lumen.bookDetail.subjects': '主題',
+  'lumen.bookDetail.thisBook': 'この本',
+  'lumen.bookSeries.allFormats': 'すべての形式',
+  'lumen.bookSeries.approve': '承認',
+  'lumen.bookSeries.audiobooks': 'オーディオブック',
+  'lumen.bookSeries.backToRequests': 'リクエストに戻る',
+  'lumen.bookSeries.catalog': 'カタログ',
+  'lumen.bookSeries.catalogLoadFailed':
+    '書籍シリーズのカタログを読み込めませんでした',
+  'lumen.bookSeries.catalogLoading': 'シリーズのカタログを読み込み中…',
+  'lumen.bookSeries.catalogTitle': '書籍シリーズのカタログ',
+  'lumen.bookSeries.catalogTruncated':
+    'このカタログの一部しか照合できませんでした。',
+  'lumen.bookSeries.catalogWhat': '書籍シリーズのカタログ',
+  'lumen.bookSeries.decline': '却下',
+  'lumen.bookSeries.destinationUnavailable':
+    '当初の送信先サービスは利用できません。',
+  'lumen.bookSeries.disabled': '書籍シリーズの検索は無効です。',
+  'lumen.bookSeries.ebooks': '電子書籍',
+  'lumen.bookSeries.findTitle': '書籍シリーズを探す',
+  'lumen.bookSeries.format': '形式',
+  'lumen.bookSeries.goodreadsMonitoringNote':
+    'Goodreadsでは本編とそれ以外が区別されないため、関連付けられているすべての本が監視対象になります。',
+  'lumen.bookSeries.includeExtras': '関連書籍や番外編も含める',
+  'lumen.bookSeries.includesExtras': '番外編なども含む',
+  'lumen.bookSeries.invalidCatalogLink':
+    'シリーズカタログのリンクが不完全か、無効です。',
+  'lumen.bookSeries.library': 'ライブラリ',
+  'lumen.bookSeries.manageSeriesIn': '{service}でシリーズを管理',
+  'lumen.bookSeries.matchUnavailable': '照合できません',
+  'lumen.bookSeries.monitorRequestFailed':
+    'シリーズの監視をリクエストできませんでした。',
+  'lumen.bookSeries.monitoring': 'シリーズの監視',
+  'lumen.bookSeries.monitoringDescription':
+    'このカタログに掲載済みの本と、今後追加される本の継続監視をリクエストします。承認が必要な場合があります。',
+  'lumen.bookSeries.monitoringLoadFailed':
+    'シリーズの監視情報を読み込めませんでした',
+  'lumen.bookSeries.monitoringStatus': '監視ステータス：{status}',
+  'lumen.bookSeries.monitoringUnsupported':
+    'この書籍サービスはシリーズの監視に対応していません。',
+  'lumen.bookSeries.multipleMatches': '一致する可能性のある候補が複数あります',
+  'lumen.bookSeries.noBooksPreview':
+    'このプレビューに表示できる本はありません。',
+  'lumen.bookSeries.noMatch': '一致なし',
+  'lumen.bookSeries.noRequests': '本のシリーズへのリクエストはありません。',
+  'lumen.bookSeries.noResults': 'シリーズが見つかりませんでした。',
+  'lumen.bookSeries.open': '開く',
+  'lumen.bookSeries.openFromTitle': '{service}で「{title}」を開く',
+  'lumen.bookSeries.partial': '一部の書籍サービスで検索できませんでした。',
+  'lumen.bookSeries.primaryBooksOnly': '本編のみ',
+  'lumen.bookSeries.requestMonitoring': '監視をリクエスト',
+  'lumen.bookSeries.requests': '本のシリーズへのリクエスト',
+  'lumen.bookSeries.requestsLoadFailed':
+    '本のシリーズへのリクエストを読み込めませんでした',
+  'lumen.bookSeries.requestsLoading': '本のシリーズへのリクエストを読み込み中…',
+  'lumen.bookSeries.requestsWhat': '本のシリーズへのリクエスト',
+  'lumen.bookSeries.retry': '再試行',
+  'lumen.bookSeries.search': 'シリーズを検索',
+  'lumen.bookSeries.searchLoadFailed': '本のシリーズ検索を読み込めませんでした',
+  'lumen.bookSeries.searchUnavailable': 'シリーズ検索は利用できません。',
+  'lumen.bookSeries.searchWhat': '本のシリーズ検索',
+  'lumen.bookSeries.searching': 'シリーズを検索中…',
+  'lumen.bookSeries.seriesEntryCount': 'シリーズ内の項目：{count}件',
+  'lumen.bookSeries.seriesName': 'シリーズ名',
+  'lumen.bookSeries.status.active': '監視中',
+  'lumen.bookSeries.status.declined': '却下',
+  'lumen.bookSeries.status.failed': '失敗',
+  'lumen.bookSeries.status.pending': '承認待ち',
+  'lumen.bookSeries.status.stopped': '停止済み',
+  'lumen.bookSeries.stopMonitoring': '監視を停止',
+  'lumen.bookSeries.stoppingKeepsBooks':
+    '監視を停止しても、サービスに追加済みの本はそのまま残ります。',
+  'lumen.bookSeries.truncated':
+    '一部の検索結果は省略されました。より具体的なタイトルで検索してください。',
+  'lumen.bookSeries.unsupported':
+    '設定済みのサービスに、書籍シリーズの検索に対応しているものがありません。',
+  'lumen.bookSeries.updateFailed': 'シリーズの監視設定を更新できませんでした。',
+  'lumen.bookSeries.viewBook': '本の詳細を見る',
+  'lumen.seriesNarrators.collect': '{narrator}の朗読で揃える',
+  'lumen.seriesNarrators.complete': '全巻あり',
+  'lumen.seriesNarrators.covered': '全{total}巻中{covered}巻',
+  'lumen.seriesNarrators.description':
+    'ナレーターごとにどの巻が聴けるかを比較し、気に入ったナレーターをフォローしたり、優先設定にしたりできます。',
+  'lumen.seriesNarrators.follow': '{narrator}をフォロー',
+  'lumen.seriesNarrators.fullCast': '複数の声優による朗読',
+  'lumen.seriesNarrators.heading': 'このシリーズを同じナレーターで揃える',
+  'lumen.seriesNarrators.loadFailed':
+    'ナレーターの比較情報を読み込めませんでした。',
+  'lumen.seriesNarrators.missing': '未収録：{count}巻',
+  'lumen.seriesNarrators.otherPerformance': '別のナレーター版のみ：{count}巻',
+  'lumen.seriesNarrators.owned': '所有済み：{count}巻',
+  'lumen.seriesNarrators.saveFailed':
+    'ナレーターの優先設定を保存できませんでした。',
+  'lumen.seriesNarrators.saved':
+    'このシリーズでは{narrator}の朗読が優先されます。',
+  'lumen.seriesNarrators.waitOrPrefer':
+    '揃っていない巻は、同じナレーター版が出るまで待つか、別のナレーター版で補うことができます。',
+  'lumen.seriesNarrators.what': 'ナレーターの比較',
+  'lumen.books.all': 'すべて',
+  'lumen.books.audiobookNarratorNote':
+    '再生時間はノーカット版の長さです。本の詳細を開くとナレーターを選べます。',
+  'lumen.books.audiobookRequestNote':
+    'リクエストはすぐに処理され、入手できる中で最適な音源が使われます。',
+  'lumen.books.audiobooks': 'オーディオブック',
+  'lumen.books.bookSeries': '書籍シリーズ',
+  'lumen.books.books': '本',
+  'lumen.books.clearBookSearch': '本の検索をクリア',
+  'lumen.books.clearSubject': '主題をクリア',
+  'lumen.books.discoverySearch': '本を探す',
+  'lumen.books.ebookNote':
+    '電子書籍はEPUB形式で届き、そのままSend to Kindleで送信できます。',
+  'lumen.books.ebooks': '電子書籍',
+  'lumen.books.filter.author': '著者',
+  'lumen.books.filter.firstPublishYear': '初版の出版年',
+  'lumen.books.filter.firstPublishYearHint': '4桁の西暦またはbefore-1970',
+  'lumen.books.filter.language': '本の言語コード',
+  'lumen.books.filter.languageHint': '英字3文字のコード（例：eng）',
+  'lumen.books.filter.minimumRating': '本の最低評価',
+  'lumen.books.filter.narrator': 'ナレーター',
+  'lumen.books.filter.ratingHint': '星1〜5（0.5刻み）',
+  'lumen.books.filter.title': 'タイトル',
+  'lumen.books.findSeries': '本のシリーズを探す',
+  'lumen.books.format': '形式',
+  'lumen.books.genre.biography': '伝記',
+  'lumen.books.genre.business': 'ビジネス',
+  'lumen.books.genre.fantasy': 'ファンタジー',
+  'lumen.books.genre.historical-fiction': '歴史小説',
+  'lumen.books.genre.history': '歴史',
+  'lumen.books.genre.horror': 'ホラー',
+  'lumen.books.genre.mystery': 'ミステリー',
+  'lumen.books.genre.poetry': '詩',
+  'lumen.books.genre.romance': '恋愛',
+  'lumen.books.genre.science-fiction': 'SF',
+  'lumen.books.genre.thriller': 'スリラー',
+  'lumen.books.genre.young-adult': 'ヤングアダルト',
+  'lumen.books.genreSortHeading': '{count}ジャンル · {catalog}（{sort}）',
+  'lumen.books.headingSort.fewestEditionsHeading': '版が少ない順',
+  'lumen.books.headingSort.leastPopularHeading': '人気が低い順',
+  'lumen.books.headingSort.lowestRatedHeading': '評価が低い順',
+  'lumen.books.headingSort.mostEditionsHeading': '版が多い順',
+  'lumen.books.headingSort.new': '新しい順',
+  'lumen.books.headingSort.oldest': '古い順',
+  'lumen.books.headingSort.popular': '人気順',
+  'lumen.books.headingSort.random': 'ランダム',
+  'lumen.books.headingSort.topRated': '評価が高い順',
+  'lumen.books.headingSort.trending': '話題',
+  'lumen.books.inLibrary': 'ライブラリにあり',
+  'lumen.books.inYourLibrary': 'あなたのライブラリにあり',
+  'lumen.books.library': 'ライブラリ',
+  'lumen.books.libraryCheckIncomplete': 'ライブラリの確認が未完了',
+  'lumen.books.libraryCheckLimit':
+    'ライブラリが確認できる上限を超えています。所蔵済みの本を誤って表示しないよう、「未所蔵」の検索結果は非表示にしています。',
+  'lumen.books.libraryCheckRetry':
+    'ページを再読み込みして、ライブラリをもう一度確認してください。',
+  'lumen.books.libraryCheckUnavailable': 'ライブラリを確認できません',
+  'lumen.books.libraryStatusUnknown':
+    'ライブラリにあるか確認できなかった本は、このページでは非表示になっています。表示するには「すべて」に切り替えてください。',
+  'lumen.books.loadError': '本を読み込めませんでした',
+  'lumen.books.loadMoreBooks': 'さらに本を読み込む',
+  'lumen.books.loadMoreError': '追加の本を読み込めませんでした。',
+  'lumen.books.loadingMore': '追加の本を読み込み中…',
+  'lumen.books.newReleases': '新刊',
+  'lumen.books.noFormatInLibrary': 'このライブラリには{format}がありません。',
+  'lumen.books.noMatches': 'この表示条件に一致する本はありません。',
+  'lumen.books.notYet': 'まだ',
+  'lumen.books.overview': '概要',
+  'lumen.books.recommendations': 'おすすめの本',
+  'lumen.books.retry': '再試行',
+  'lumen.books.rowLoadError': 'この行を読み込めませんでした',
+  'lumen.books.search': '{catalog}を検索…',
+  'lumen.books.searchAudiobooks': 'オーディオブックと朗読者',
+  'lumen.books.searchBooks': '本と著者',
+  'lumen.books.searchBooksButton': '本を検索',
+  'lumen.books.seeAll': 'すべて見る',
+  'lumen.books.sort': '並べ替え',
+  'lumen.books.sort.fewestEditions': '版の数が少ない順',
+  'lumen.books.sort.leastPopular': '人気が低い順',
+  'lumen.books.sort.lowestRated': '評価が低い順',
+  'lumen.books.sort.mostEditions': '版の数が多い順',
+  'lumen.books.sort.newest': '新しい順',
+  'lumen.books.sort.oldest': '古い順',
+  'lumen.books.sort.popular': '人気順',
+  'lumen.books.sort.random': 'ランダム',
+  'lumen.books.sort.rating': '評価順',
+  'lumen.books.sort.trending': 'トレンド',
+  'lumen.books.sortBy': '並べ替え…',
+  'lumen.books.topRated': '高評価',
+  'lumen.books.viewAllSeriesResults': 'シリーズの検索結果をすべて見る',
+  'lumen.browse.4k': '4K',
+  'lumen.browse.4kUnavailable': '4Kの作品を探す機能は利用できません',
+  'lumen.browse.all': 'すべて',
+  'lumen.browse.allLanguages': 'すべての言語',
+  'lumen.browse.allSoFar': '今のところ以上です',
+  'lumen.browse.any': '指定なし',
+  'lumen.browse.anyCountry': '国の指定なし',
+  'lumen.browse.anyNetwork': '放送局・配信サービスの指定なし',
+  'lumen.browse.anyRating': '評価の指定なし',
+  'lumen.browse.anyStatus': 'ステータスの指定なし',
+  'lumen.browse.applyFilters': 'フィルターを適用',
+  'lumen.browse.applyTitle': 'タイトルを適用',
+  'lumen.browse.availability': '利用可否',
+  'lumen.browse.availabilityQuality': '利用可能な画質',
+  'lumen.browse.availabilitySettings': '利用可否の設定',
+  'lumen.browse.browseBy': '条件で探す',
+  'lumen.browse.browseGenres': 'ジャンルから探す',
+  'lumen.browse.checkedPopular': '人気上位{count}件の{media}を確認しました。',
+  'lumen.browse.clearFilters': '「見つける」のフィルターをクリア',
+  'lumen.browse.filters': 'フィルター',
+  'lumen.browse.filtersDone': '結果を表示',
+  'lumen.browse.removeFilter': '{name}を削除',
+  'lumen.browse.notFilter': '{name}を除外',
+  'lumen.browse.activeFilters': '適用中のフィルター',
+  'lumen.filters.clearAll': 'すべてクリア',
+  'lumen.search.someSourcesFailed':
+    '一部の検索元から応答がありませんでした（{sources}）。',
+  'lumen.search.source.books': '本',
+  'lumen.search.source.comics': 'コミック',
+  'lumen.search.source.titles': '映画、シリーズ、ミュージック',
+  'lumen.search.source.some': '一部のプロバイダー',
+  'lumen.detail.moreActions': 'その他の操作',
+  'lumen.detail.more': 'その他',
+  'lumen.detail.close': '閉じる',
+  'lumen.detail.showMore': 'もっと表示',
+  'lumen.detail.showLess': '表示を減らす',
+  'lumen.account.jumpTo': '移動先',
+  'lumen.account.importLists': 'リストをインポート',
+  'lumen.me.importLists': 'リストをインポート',
+  'lumen.me.importListsHelp':
+    'IMDbのウォッチリスト、GoodreadsとHardcoverの本棚',
+  'lumen.music.player.hearth': 'Hearthアプリ',
+  'lumen.music.player.hearthHelp':
+    'このスマートフォンのHearthアプリで開きます。',
+  'lumen.music.backToDiscover': '「見つける」に戻る',
+  'lumen.adminSettings.musicAppsTitle': '音楽アプリ',
+  'lumen.adminSettings.musicAppsHelp':
+    '音楽の再生に使うアプリを選べます。Aurralはサービスが設定されている場合にのみ、HearthはAndroidスマートフォンでのみ選択できます。どのアプリも有効にしない場合、「再生」は無効になりますが、曲の試聴は引き続き利用できます。',
+  'lumen.adminSettings.musicDefaultApp': '既定のアプリ',
+  'lumen.adminSettings.youPageTitle': '「あなた」ページ',
+  'lumen.adminSettings.youPageHelp':
+    '管理者以外のユーザーの「あなた」ページに表示する項目を設定します。管理者には常にすべての項目が表示されるため、設定にアクセスできなくなることはありません。設定を非表示にしても、ユーザーごとに保存された選択内容が維持されます。保存されていない場合は既定値が使われます。',
+  'lumen.adminSettings.youPageHide': '「あなた」ページを非表示',
+  'lumen.adminSettings.youPageHideHelp':
+    'スマートフォンで「あなた」タブを非表示にします。「自分のプロフィール」と「ログアウト」はメニューに残ります。',
+  'lumen.adminSettings.youPageShow': '{section}を表示',
+  'lumen.podcasts.followingFilter': 'フォロー中',
+  'lumen.podcasts.filterAll': 'すべて',
+  'lumen.podcasts.filterFollowing': 'フォロー中',
+  'lumen.podcasts.filterNotFollowing': '未フォロー',
+  'lumen.podcasts.noneFollowed':
+    'これらの番組はまだどれもフォローしていません。',
+  'lumen.podcasts.allFollowed': 'ここにある番組はすべてフォロー済みです。',
+  'lumen.browse.clearNetwork': '放送局「{name}」を解除',
+  'lumen.browse.clearStudio': '制作会社「{name}」を解除',
+  'lumen.browse.clearSubjectTags': 'テーマタグをクリア',
+  'lumen.browse.contentRating': '視聴年齢区分',
+  'lumen.browse.countries': '国',
+  'lumen.browse.countryOfOrigin': '制作国',
+  'lumen.browse.excludeStatus': '指定のステータスを除外',
+  'lumen.browse.excludeStudio': '制作会社を除外',
+  'lumen.browse.filterByTitle': 'タイトルで絞り込む',
+  'lumen.browse.follow': '{name}をフォロー',
+  'lumen.browse.genreArtwork': 'ジャンル画像',
+  'lumen.browse.genres': 'ジャンル',
+  'lumen.browse.hd': 'HD',
+  'lumen.browse.libraryOrder': 'ライブラリの表示順',
+  'lumen.browse.loadFailed': '{what}を読み込めませんでした',
+  'lumen.browse.loadMoreFailure': '続きを読み込めませんでした。',
+  'lumen.browse.loadingMore': '続きを読み込み中…',
+  'lumen.browse.loadingStreamingRegion': '配信地域を読み込み中…',
+  'lumen.browse.lookFurther': 'さらに探す',
+  'lumen.browse.moreFilters': 'その他のフィルター',
+  'lumen.browse.movieGenreHeading': '映画のジャンル',
+  'lumen.browse.movieHeading': '映画',
+  'lumen.browse.network': '放送局',
+  'lumen.browse.noGenres': 'ジャンルが見つかりませんでした。',
+  'lumen.browse.noneFoundYet': 'まだ見つかっていません',
+  'lumen.browse.notOnServer': '{server}にありません',
+  'lumen.browse.nothingHere': 'ここには何もありません',
+  'lumen.browse.onServer': '{server}にあります',
+  'lumen.browse.originalLanguage': 'オリジナル言語',
+  'lumen.browse.originalLanguages': 'オリジナル言語',
+  'lumen.browse.productionStudios': '制作会社',
+  'lumen.browse.range.apply': '{name}を適用',
+  'lumen.browse.range.clear': '{name}をクリア',
+  'lumen.browse.range.dates.high': 'この日以前に公開',
+  'lumen.browse.range.dates.label': '公開日で絞り込み',
+  'lumen.browse.range.dates.low': 'この日以降に公開',
+  'lumen.browse.range.dates.name': '公開日',
+  'lumen.browse.range.from': '開始',
+  'lumen.browse.range.invalidOrder': '下限は上限以下にしてください。',
+  'lumen.browse.range.invalidSavedDate':
+    '保存済みの日付フィルターに無効な日付が含まれています。有効な日付を入力するか、フィルターを解除してください。',
+  'lumen.browse.range.rating.high': '評価の上限',
+  'lumen.browse.range.rating.label': 'TMDB評価フィルター',
+  'lumen.browse.range.rating.low': '評価の下限',
+  'lumen.browse.range.rating.name': '評価',
+  'lumen.browse.range.runtime.high': '再生時間の上限（分）',
+  'lumen.browse.range.runtime.label': '再生時間フィルター',
+  'lumen.browse.range.runtime.low': '再生時間の下限（分）',
+  'lumen.browse.range.runtime.name': '再生時間',
+  'lumen.browse.range.to': '～',
+  'lumen.browse.range.toPlaceholder': '上限',
+  'lumen.browse.range.votes.high': '投票数の上限',
+  'lumen.browse.range.votes.label': 'TMDB投票数フィルター',
+  'lumen.browse.range.votes.low': '投票数の下限',
+  'lumen.browse.range.votes.name': '投票数',
+  'lumen.browse.ratingRange': '{low}～{high}',
+  'lumen.browse.searchMovies': '映画を検索…',
+  'lumen.browse.searchSeries': 'シリーズを検索…',
+  'lumen.browse.seriesGenreHeading': 'シリーズのジャンル',
+  'lumen.browse.seriesHeading': 'シリーズ',
+  'lumen.browse.seriesStatus': 'シリーズのステータス',
+  'lumen.browse.seriesStatusOption.0': '継続中',
+  'lumen.browse.seriesStatusOption.1': '企画中',
+  'lumen.browse.seriesStatusOption.2': '制作中',
+  'lumen.browse.seriesStatusOption.3': '終了',
+  'lumen.browse.seriesStatusOption.4': '打ち切り',
+  'lumen.browse.seriesStatusOption.5': 'パイロット版',
+  'lumen.browse.showHdResults': 'HDの結果を表示',
+  'lumen.browse.sort': '並べ替え',
+  'lumen.browse.sortOption.earliestReleaseDate': '公開日が古い順',
+  'lumen.browse.sortOption.fewestVotes': '投票数が少ない順',
+  'lumen.browse.sortOption.highestRevenue': '興行収入が高い順',
+  'lumen.browse.sortOption.latestReleaseDate': '公開日が新しい順',
+  'lumen.browse.sortOption.leastPopular': '人気が低い順',
+  'lumen.browse.sortOption.lowestRated': '評価が低い順',
+  'lumen.browse.sortOption.lowestRevenue': '興行収入が低い順',
+  'lumen.browse.sortOption.mostVotes': '投票数が多い順',
+  'lumen.browse.sortOption.newest': '新しい順',
+  'lumen.browse.sortOption.oldest': '古い順',
+  'lumen.browse.sortOption.popular': '人気順',
+  'lumen.browse.sortOption.titleAZ': '原題（A→Z）',
+  'lumen.browse.sortOption.titleZA': '原題（Z→A）',
+  'lumen.browse.sortOption.topRated': '評価の高い順',
+  'lumen.browse.streamingServices': '配信サービス',
+  'lumen.browse.subjectTags': 'テーマタグ',
+  'lumen.browse.subtitle.hoverOneClick':
+    'ポスターにカーソルを合わせると、ワンクリックでリクエストできます。',
+  'lumen.browse.subtitle.hoverRequest':
+    'ポスターにカーソルを合わせると、リクエストできます。',
+  'lumen.browse.subtitle.openPoster': 'ポスターを開くと、リクエストできます。',
+  'lumen.browse.subtitle.selectedSeasons':
+    '各シリーズのページで、リクエストしたいシーズンを選べます。',
+  'lumen.browse.subtitle.serverAvailability':
+    '{server} にある作品には、緑のチェックマークが付きます。',
+  'lumen.browse.subtitle.tapOneTap':
+    'ポスターの「+」を押すだけでリクエストできます。',
+  'lumen.browse.subtitle.tapRequest':
+    'リクエストするには、ポスターの「+」をタップしてください。',
+  'lumen.browse.subtitle.wholeSeries':
+    'リクエストは全シーズンが対象です。一部だけ欲しい場合は、シリーズのページで不要なシーズンのチェックを外してください。',
+  'lumen.browse.title': 'タイトル',
+  'lumen.browse.tryFilters': 'フィルターを変更してみてください。',
+  'lumen.browse.useSavedDefault': '保存済みの既定値を使う',
+  'lumen.bulkBooks.advancedOptions': 'リクエストの詳細設定',
+  'lumen.bulkBooks.audiobook': 'オーディオブック',
+  'lumen.bulkBooks.bookService': '本のサービス',
+  'lumen.bulkBooks.bookServices': '本のサービス',
+  'lumen.bulkBooks.close': '閉じる',
+  'lumen.bulkBooks.ebook': '電子書籍',
+  'lumen.bulkBooks.format': '形式',
+  'lumen.bulkBooks.ineligible':
+    'ライブラリに追加済み、リクエスト済み、またはブロック済み',
+  'lumen.bulkBooks.loadMore': '本をもっと読み込む',
+  'lumen.bulkBooks.loadMoreFailure': '本を追加で読み込めませんでした。',
+  'lumen.bulkBooks.loadingServiceOptions': '本のサービス設定を読み込み中…',
+  'lumen.bulkBooks.me': '自分',
+  'lumen.bulkBooks.metadataProfile': 'メタデータプロファイル',
+  'lumen.bulkBooks.optionsLoadFailed':
+    '本のリクエスト設定を読み込めませんでした。',
+  'lumen.bulkBooks.qualityProfile': '品質プロファイル',
+  'lumen.bulkBooks.requestAs': 'リクエストするユーザー',
+  'lumen.bulkBooks.requestTags': 'リクエストタグ',
+  'lumen.bulkBooks.resultSummary':
+    'リクエスト済み：{created}件、スキップ：{skipped}件、失敗：{failed}件',
+  'lumen.bulkBooks.rootFolder': 'ルートフォルダー',
+  'lumen.bulkBooks.selectedCount': '{limit}件中{selected}件を選択',
+  'lumen.bulkBooks.serviceOptions': '本のサービス設定',
+  'lumen.bulkBooks.submit': '選択した本をリクエスト',
+  'lumen.bulkBooks.submitFailure': '一括リクエストを送信できませんでした。',
+  'lumen.bulkBooks.title': '本をリクエスト',
+  'lumen.bulkBooks.useDefault': '既定値を使用',
+  'lumen.calendar.allMonitored': '監視中の全リリース',
+  'lumen.calendar.allSources': 'すべてのリリース情報源',
+  'lumen.calendar.audiobook': 'オーディオブック',
+  'lumen.calendar.available': '入手可能',
+  'lumen.calendar.category.game': 'PCゲーム',
+  'lumen.calendar.category.modern': '現行機のエミュレーション',
+  'lumen.calendar.category.retro': 'レトロ機のエミュレーション',
+  'lumen.calendar.changedFrom':
+    '{changed}に日付が{previous}から{date}に変更されました。',
+  'lumen.calendar.changedTo': '{changed}に{date}へ変更',
+  'lumen.calendar.dateType.albumRelease': 'アルバム発売',
+  'lumen.calendar.dateType.bookRelease': '書籍発売',
+  'lumen.calendar.dateType.digitalRelease': 'デジタル配信',
+  'lumen.calendar.dateType.episodeRelease': 'エピソード公開',
+  'lumen.calendar.dateType.gameRelease': 'ゲーム発売',
+  'lumen.calendar.dateType.issueRelease': '号の発売',
+  'lumen.calendar.dateType.physicalRelease': 'パッケージ版発売',
+  'lumen.calendar.dateType.theatricalRelease': '劇場公開',
+  'lumen.calendar.description':
+    '取得サービスから取得した、映画、シリーズ、ミュージック、本、コミック、雑誌、PCゲーム、エミュレーションの今後のリリース予定です。',
+  'lumen.calendar.episode': 'シーズン{season}、エピソード{episode}',
+  'lumen.calendar.filters': 'カレンダーの絞り込み',
+  'lumen.calendar.includeUnmonitored': '監視対象外のタイトルも表示',
+  'lumen.calendar.invalidResponse': 'リリースカレンダーの応答が無効です。',
+  'lumen.calendar.loading': 'リリース情報を読み込み中…',
+  'lumen.calendar.media.albums': '音楽アルバム',
+  'lumen.calendar.media.allMedia': 'すべてのメディア',
+  'lumen.calendar.media.books': '本',
+  'lumen.calendar.media.comics': 'コミック',
+  'lumen.calendar.media.games': 'ゲームとエミュレーション',
+  'lumen.calendar.media.magazines': '雑誌',
+  'lumen.calendar.media.movies': '映画',
+  'lumen.calendar.media.series': 'シリーズ',
+  'lumen.calendar.mediaType': 'メディアの種類',
+  'lumen.calendar.month': '月',
+  'lumen.calendar.myRequests': '自分のリクエスト',
+  'lumen.calendar.nextMonth': '翌月',
+  'lumen.calendar.noMatches':
+    'この月の表示対象に該当するリリースはありません。',
+  'lumen.calendar.noReturned':
+    '応答があった情報源からは、リリース情報が得られませんでした。',
+  'lumen.calendar.partialSources':
+    '一部のリリース情報源に接続できませんでした。該当するリリースが表示されていない可能性があります。',
+  'lumen.calendar.partialTitle': '一部のリリース情報源に接続できませんでした。',
+  'lumen.calendar.partialBody':
+    '該当する作品のリリース情報が表示されない場合があります。',
+  'lumen.calendar.previousMonth': '前の月',
+  'lumen.calendar.releases': '件のリリース',
+  'lumen.calendar.requestedFor': '{platform}向けにリクエスト済み',
+  'lumen.calendar.retryFailed':
+    '再試行に失敗しました：{error} 前回の結果を表示しています。',
+  'lumen.calendar.scope': '対象範囲',
+  'lumen.calendar.showMore': 'リリースをもっと見る',
+  'lumen.calendar.title': 'リリースカレンダー',
+  'lumen.calendar.truncated':
+    '表示件数の上限に達しました。さらにリリースを見るには、メディアの種類を選択してください。',
+  'lumen.calendar.upcoming': '今後のリリース',
+  'lumen.cards.titleView': 'タイトル表示',
+  'lumen.cards.titleViewAction': '{view}：{action}',
+  'lumen.cards.titleViewAlways': 'ポスターのタイトルを常に表示',
+  'lumen.cards.titleViewOnHover':
+    'ポスターのタイトルをホバー時やフォーカス時に表示',
+  'lumen.cards.outOn': '{date}リリース',
+  'lumen.cards.requestEarly': '先行リクエスト',
+  'lumen.cards.ebook': '電子書籍',
+  'lumen.cards.audiobook': 'オーディオブック',
+  'lumen.cards.requestFormat': '{format}をリクエスト',
+  'lumen.cards.requestAnyway': 'そのままリクエスト',
+  'lumen.cards.bookRequested': '{title} · {format}をリクエストしました',
+  'lumen.cards.requestBookAnywayLabel':
+    '{title}をそのままリクエストする（ライブラリにあるか不明）',
+  'lumen.cards.requestBookFormatLabel': '{title}（{format}）をリクエスト',
+  'lumen.cards.listen': '聴く',
+  'lumen.cards.read': '読む',
+  'lumen.cards.chooseNarrator': 'ナレーターを選択',
+  'lumen.requestSummary.season': 'シーズン{numbers}',
+  'lumen.requestSummary.seasons': 'シーズン{numbers}',
+  'lumen.requestSummary.title4k': '{title}（4K）',
+  'lumen.requestSummary.requestedSeasons':
+    '{title} · {seasons}をリクエストしました',
+  'lumen.requestSummary.submitted': '{title}のリクエストを送信しました',
+  'lumen.requestSummary.approvalRequested': '{title}の承認を依頼しました',
+  'lumen.requestSummary.movieRequested': '{title}をリクエストしました',
+  'lumen.requestSummary.movieRequested4k': '{title}（4K）をリクエストしました',
+  'lumen.requestSummary.episodesRequested':
+    '{title}のエピソードをリクエストしました',
+  'lumen.category.adminHelp':
+    '管理者は、SeerrNGの「設定 › 一般 › メディアカテゴリ」で有効にできます。',
+  'lumen.category.backDiscover': '「見つける」に戻る',
+  'lumen.category.disabledForAccount':
+    'このカテゴリは、お使いのアカウントでは無効になっています。',
+  'lumen.clientTokens.access': 'アクセス',
+  'lumen.clientTokens.copied': 'トークンをコピーしました。',
+  'lumen.clientTokens.copyFailure':
+    '入力欄からトークンを手動でコピーしてください。',
+  'lumen.clientTokens.copyToken': 'トークンをコピー',
+  'lumen.clientTokens.createFailure':
+    'トークンが作成されたか確認できませんでした。再試行する前に、トークン一覧を確認してください。',
+  'lumen.clientTokens.createToken': 'トークンを作成',
+  'lumen.clientTokens.day': '{count}日',
+  'lumen.clientTokens.days': '{count}日',
+  'lumen.clientTokens.description':
+    'アカウントの「見つける」や「リクエスト」の権限を使ってクライアントを接続できます。有効期限内のトークンは最大10個まで保持できます。パスワードを変更すると、すべてのトークンが無効になります。',
+  'lumen.clientTokens.discover': '見つける',
+  'lumen.clientTokens.discoverAndRequest': '見つけるとリクエスト',
+  'lumen.clientTokens.discoverOnly': '見つけるのみ',
+  'lumen.clientTokens.dismissToken': 'トークン表示を閉じる',
+  'lumen.clientTokens.empty': 'クライアントトークンはまだありません。',
+  'lumen.clientTokens.expired': '有効期限切れ',
+  'lumen.clientTokens.expires': '有効期限',
+  'lumen.clientTokens.expiresAfter': '有効期間',
+  'lumen.clientTokens.keepToken': 'トークンを保持',
+  'lumen.clientTokens.limitReached':
+    '新しいトークンを作成する前に、既存のクライアントトークンを無効にしてください。',
+  'lumen.clientTokens.loadFailureTitle':
+    'クライアントトークンを読み込めませんでした',
+  'lumen.clientTokens.loadForbidden': 'この操作を行う権限がありません。',
+  'lumen.clientTokens.loadNetworkFailure':
+    'サーバーに接続できませんでした。ネットワーク接続を確認して、もう一度お試しください。',
+  'lumen.clientTokens.loadOffline':
+    'オフラインです。ネットワーク接続を確認して、もう一度お試しください。',
+  'lumen.clientTokens.loadRateLimited':
+    'サーバーへのアクセスが多すぎます。1分待ってから、もう一度お試しください。',
+  'lumen.clientTokens.loadServerFailure':
+    'サーバーで問題が発生しました。少し待ってから、もう一度お試しください。',
+  'lumen.clientTokens.loadSessionExpired':
+    'セッションが終了しました。もう一度ログインしてください。',
+  'lumen.clientTokens.loadTimeout':
+    'サーバーの応答がタイムアウトしました。もう一度お試しください。',
+  'lumen.clientTokens.loadUnknownFailure': '読み込めませんでした',
+  'lumen.clientTokens.loading': 'クライアントトークンを読み込み中…',
+  'lumen.clientTokens.newToken': '新しいトークン',
+  'lumen.clientTokens.newTokenLabel': '新しいクライアントトークン',
+  'lumen.clientTokens.request': 'リクエスト',
+  'lumen.clientTokens.requestOnly': 'リクエストのみ',
+  'lumen.clientTokens.retry': '再試行',
+  'lumen.clientTokens.revoke': '無効にする',
+  'lumen.clientTokens.revokeBody':
+    '「{name}」はすぐにアクセスできなくなります。',
+  'lumen.clientTokens.revokeFailure':
+    'トークンが無効になったか確認できませんでした。再試行する前に、一覧を更新してください。',
+  'lumen.clientTokens.revokeNamed': 'トークン「{name}」を無効にする',
+  'lumen.clientTokens.revokeTitle': 'このトークンを無効にしますか？',
+  'lumen.clientTokens.revokeToken': 'トークンを無効にする',
+  'lumen.clientTokens.revoked': 'トークンを無効にしました。',
+  'lumen.clientTokens.secretShownOnce':
+    'このトークンを今すぐコピーしてください。SeerrNG で表示されるのは今回だけです。',
+  'lumen.clientTokens.title': 'クライアントトークン',
+  'lumen.clientTokens.tokenName': 'トークン名',
+  'lumen.clientTokens.yourTokens': '自分のトークン',
+  'lumen.collectors.description':
+    'フォロー中のコレクターが共有しているリリースです。それぞれに表示された理由が記載されています。',
+  'lumen.collectors.empty':
+    'フォロー中のコレクターはまだ何も共有していません。',
+  'lumen.collectors.followArtist': 'アーティストのリリースをフォロー',
+  'lumen.collectors.followFailed': 'アーティストをフォローできませんでした。',
+  'lumen.collectors.followNotConfirmed': 'フォローを確認できませんでした。',
+  'lumen.collectors.followedNotice': 'アーティストをフォローしました。',
+  'lumen.collectors.following': 'フォロー中',
+  'lumen.collectors.followingProgress': 'フォローしています…',
+  'lumen.collectors.noAlbum': 'カタログに一致するアルバムがありません',
+  'lumen.collectors.openAlbum': 'アルバムを開く',
+  'lumen.collectors.openSettings': 'Soulseek の設定を開く',
+  'lumen.collectors.sharedMany': '信頼済みのコレクター{count}人が共有',
+  'lumen.collectors.sharedOne': '信頼済みのコレクター{count}人が共有',
+  'lumen.collectors.title': 'コレクターのおすすめ',
+  'lumen.collectors.unavailable':
+    'コレクターのおすすめを利用するには、slskdN でソーシャル連携を有効にする必要があります。管理者は「設定 → サービス」で接続できます。',
+  'lumen.collectors.what': 'コレクターのおすすめ',
+  'lumen.common.request': 'リクエスト',
+  'lumen.common.requestFailed': 'リクエストを送信できませんでした。',
+  'lumen.common.requestSubmitted': 'リクエストを送信しました。',
+  'lumen.common.retry': '再試行',
+  'lumen.detail.advancedOptions': 'リクエストの詳細設定',
+  'lumen.detail.confirmPinFailure':
+    '保存された「{preference}」の設定を確認できませんでした。',
+  'lumen.detail.creditPreference': 'クレジット',
+  'lumen.detail.crew': 'スタッフ',
+  'lumen.detail.default': 'デフォルト',
+  'lumen.detail.folder': 'フォルダー',
+  'lumen.detail.ignoreQuota': 'リクエスト上限を無視',
+  'lumen.detail.keepOpen': '「{label}」を開いたままにする',
+  'lumen.detail.loadMovie': 'この映画を読み込めませんでした',
+  'lumen.detail.loadSeries': 'このシリーズを読み込めませんでした',
+  'lumen.detail.movieDetails': '映画の詳細',
+  'lumen.detail.movieDetailsPreference': '映画の詳細',
+  'lumen.movie.collection': 'コレクション',
+  'lumen.movie.collectionSize': 'コレクション内の映画：{count}本',
+  'lumen.movie.collectionLoading': 'コレクションの詳細を読み込み中…',
+  'lumen.movie.collectionLoadFailed':
+    'コレクションの詳細を読み込めませんでした。',
+  'lumen.detail.tvDetails': 'シリーズの詳細',
+  'lumen.detail.tvDetailsPreference': 'シリーズの詳細',
+  'lumen.detail.bookDetails': '本の詳細',
+  'lumen.detail.bookDetailsPreference': '本の詳細',
+  'lumen.detail.albumDetails': 'アルバムの詳細',
+  'lumen.detail.albumDetailsPreference': 'アルバムの詳細',
+  'lumen.detail.artistListPreference': 'アーティスト一覧',
+  'lumen.detail.collectionPreference': 'コレクション',
+  'lumen.bookDetail.collectionTitle': 'コレクション',
+  'lumen.bookDetail.collectionSize': 'コレクションの冊数：{count}冊',
+  'lumen.bookDetail.loadingCollection': 'コレクションを読み込み中…',
+  'lumen.detail.languageProfile': '言語プロファイル',
+  'lumen.detail.loadingServers': 'サーバーを読み込み中…',
+  'lumen.detail.me': '自分',
+  'lumen.detail.metadataLanguage': 'メタデータの言語',
+  'lumen.detail.noCredits': 'クレジット情報はありません。',
+  'lumen.detail.noServer':
+    '選択できる {service} サーバーがないため、SeerrNG のデフォルト設定を使用します。',
+  'lumen.detail.noSubjectTags': '主題タグはありません。',
+  'lumen.detail.overview': '概要',
+  'lumen.detail.overviewUnavailable': '概要はありません',
+  'lumen.detail.overviewPreference': '概要',
+  'lumen.detail.openFullCast': 'キャスト一覧を開く',
+  'lumen.detail.openFullCrew': 'スタッフ一覧を開く',
+  'lumen.detail.quality': '品質',
+  'lumen.detail.requestAs': 'リクエストするユーザー',
+  'lumen.detail.requestTags': 'リクエストタグ',
+  'lumen.detail.savePinFailure':
+    '「{preference}」の設定を保存できませんでした。もう一度お試しください。',
+  'lumen.detail.seasonOrder': 'シーズンの順序',
+  'lumen.detail.server': 'サーバー',
+  'lumen.detail.showAllCredits': 'クレジットをすべて表示（{count}件）',
+  'lumen.detail.showFewerCredits': 'クレジットを折りたたむ',
+  'lumen.detail.showSubjectTags': '主題タグを表示',
+  'lumen.detail.sonarrDefault': 'Sonarr のデフォルト',
+  'lumen.detail.starring': '主な出演者',
+  'lumen.detail.subjectTagPreference': '主題タグ',
+  'lumen.detail.subjectTags': '主題タグ',
+  'lumen.detail.trailer': '予告編',
+  'lumen.discover.added': '追加日：{date}',
+  'lumen.discover.browseByGenre': 'ジャンルで探す',
+  'lumen.discover.discoverTitles': '作品を探す',
+  'lumen.discover.newOn': '{server} の新着',
+  'lumen.discover.noPopularTitles': '表示できる人気作品がありません',
+  'lumen.discover.popularBooks': '人気の本',
+  'lumen.discover.searchVideo': '映画とシリーズ…',
+  'lumen.discover.shelfLoadFailed': 'この棚を読み込めませんでした',
+  'lumen.discover.trending': '話題の作品',
+  'lumen.discover.trendingThisWeek': '今週話題の作品',
+  'lumen.discoveryAccounts.accountsWhat': '記録サービスのアカウント',
+  'lumen.discoveryAccounts.allowWrites': '{provider} への書き込みを許可',
+  'lumen.discoveryAccounts.anilistIncomplete':
+    'AniList の認証が完了しませんでした。',
+  'lumen.discoveryAccounts.applicationUrl':
+    'Trakt と連携するには、設定済みの SeerrNG アプリケーション URL で Lumen を開いてください。',
+  'lumen.discoveryAccounts.askAdministrator':
+    'SeerrNG の管理者に連携の設定を依頼してください。',
+  'lumen.discoveryAccounts.authorizationCode': '{provider} の認証コード',
+  'lumen.discoveryAccounts.authorizeProvider': '{provider} で認証',
+  'lumen.discoveryAccounts.cancel': 'キャンセル',
+  'lumen.discoveryAccounts.cancelConnection': '{provider} との連携をキャンセル',
+  'lumen.discoveryAccounts.completeConnection': '{provider} との連携を完了',
+  'lumen.discoveryAccounts.configurationWhat': '記録サービスの設定',
+  'lumen.discoveryAccounts.connect': '{provider} と連携',
+  'lumen.discoveryAccounts.connectFailure':
+    '{provider} と連携できませんでした。',
+  'lumen.discoveryAccounts.disconnectBody':
+    'SeerrNG はこの記録サービスのアカウントを使用しなくなります。',
+  'lumen.discoveryAccounts.disconnectConfirm': '連携を解除',
+  'lumen.discoveryAccounts.disconnectProvider': '{provider} との連携を解除',
+  'lumen.discoveryAccounts.disconnectTitle':
+    '{provider} との連携を解除しますか？',
+  'lumen.discoveryAccounts.empty':
+    '連携済みの記録サービスのアカウントはありません。',
+  'lumen.discoveryAccounts.errorNetwork':
+    'サーバーに接続できませんでした。ネットワーク接続を確認して、もう一度お試しください。',
+  'lumen.discoveryAccounts.errorOffline':
+    'オフラインです。ネットワーク接続を確認して、もう一度お試しください。',
+  'lumen.discoveryAccounts.errorPermission': 'この操作を行う権限がありません。',
+  'lumen.discoveryAccounts.errorRateLimit':
+    'リクエストが多すぎます。1分待ってから、もう一度お試しください。',
+  'lumen.discoveryAccounts.errorServer':
+    'サーバーで問題が発生しました。少し待ってから、もう一度お試しください。',
+  'lumen.discoveryAccounts.errorSession':
+    'セッションが終了しました。もう一度ログインしてください。',
+  'lumen.discoveryAccounts.errorTimeout':
+    'サーバーの応答がタイムアウトしました。もう一度お試しください。',
+  'lumen.discoveryAccounts.heading': '記録サービスのアカウント',
+  'lumen.discoveryAccounts.invalidAniListLink':
+    'AniList の認証リンクが無効です。',
+  'lumen.discoveryAccounts.invalidResponse':
+    '記録サービスのアカウント情報に対する応答が無効です。',
+  'lumen.discoveryAccounts.invalidSimklCode':
+    'Simkl のデバイスコードが無効です。',
+  'lumen.discoveryAccounts.invalidTraktLink': 'Trakt の認証リンクが無効です。',
+  'lumen.discoveryAccounts.keepConnected': '連携を続ける',
+  'lumen.discoveryAccounts.loading': '記録サービスのアカウントを読み込み中…',
+  'lumen.discoveryAccounts.openDiscoverySettings': '「見つける」の設定を開く',
+  'lumen.discoveryAccounts.providerUpdateFailure':
+    '記録サービスのアカウントを更新できませんでした。',
+  'lumen.discoveryAccounts.reconnect': '{provider}に再接続',
+  'lumen.discoveryAccounts.setupRequiredPlural':
+    '{providers}に接続するには、事前に設定が必要です。',
+  'lumen.discoveryAccounts.setupRequiredSingular':
+    '{providers}に接続するには、事前に設定が必要です。',
+  'lumen.discoveryAccounts.simklExpired':
+    'Simklの認証の有効期限が切れました。最初からやり直して、新しいコードを取得してください。',
+  'lumen.discoveryAccounts.simklInstruction':
+    'Simklで{code}を入力してください。コードの有効期限は{time}です。',
+  'lumen.discoveryAccounts.startFailure':
+    '{provider}の認証を開始できませんでした。',
+  'lumen.discoveryAccounts.traktDenied': 'Traktの認証が拒否されました。',
+  'lumen.discoveryAccounts.traktExpired':
+    'Traktの認証の有効期限が切れました。最初からやり直してください。',
+  'lumen.discoveryAccounts.traktIncomplete':
+    'Traktの認証が完了しませんでした。',
+  'lumen.discoveryRegions.any.language': '言語を問わない',
+  'lumen.discoveryRegions.any.region': '地域を問わない',
+  'lumen.discoveryRegions.confirmFailure':
+    '保存した「見つける」の設定を確認できませんでした。',
+  'lumen.discoveryRegions.field.blocklistLanguage': 'ブロックリストの言語',
+  'lumen.discoveryRegions.field.blocklistRegion': 'ブロックリストの地域',
+  'lumen.discoveryRegions.field.discoverRegion': '「見つける」の地域',
+  'lumen.discoveryRegions.field.originalLanguage': 'オリジナルの言語',
+  'lumen.discoveryRegions.field.streamingRegion': '配信地域',
+  'lumen.discoveryRegions.languages': '言語',
+  'lumen.discoveryRegions.loading': '「見つける」の地域設定を読み込み中…',
+  'lumen.discoveryRegions.regions': '地域',
+  'lumen.discoveryRegions.save': '「見つける」の地域設定を保存',
+  'lumen.discoveryRegions.saveFailure':
+    '「見つける」の地域設定を保存できませんでした。',
+  'lumen.discoveryRegions.saved': '「見つける」の地域設定を保存しました。',
+  'lumen.discoveryRegions.settings': '「見つける」の地域設定',
+  'lumen.discoveryRegions.title': '「見つける」の地域と言語',
+  'lumen.discoveryRegions.visibility.hideAvailable':
+    '利用可能な作品を非表示にする',
+  'lumen.discoveryRegions.visibility.hideBlocklisted':
+    'ブロックリストの管理者にも、リストに登録された作品を表示しない',
+  'lumen.discoveryRegions.visibility.hideRequested':
+    'リクエスト済みの作品を非表示にする',
+  'lumen.discoveryRegions.visibility.includeAdult':
+    'TMDBの検索結果と「見つける」にアダルトコンテンツを表示する',
+  'lumen.downloads.actionFailed':
+    '操作を確認できませんでした：{message} 再試行する前に、現在の警告を確認してください。',
+  'lumen.downloads.page': '{page}ページ',
+  'lumen.downloads.previewFailed':
+    'これらのファイルをプレビューできませんでした。',
+  'lumen.downloads.previewLoading': 'ファイルのプレビューを読み込み中…',
+  'lumen.downloads.searchFailed':
+    'このサービスのライブラリを検索できませんでした。',
+  'lumen.error.loadFailed': 'このコンテンツを読み込めませんでした。',
+  'lumen.error.loadWhat': '{what}を読み込めませんでした',
+  'lumen.error.what.gameContent': 'ゲームのエディションと追加コンテンツ',
+  'lumen.error.what.movieProviders': '映画の配信サービス',
+  'lumen.error.what.seriesProviders': 'シリーズの配信サービス',
+  'lumen.error.what.thisPage': 'このページ',
+  'lumen.error.what.platformMatches': 'プラットフォームの照合結果',
+  'lumen.error.what.sportarrIntegration': 'Sportarr 連携',
+  'lumen.error.what.setupSettings': 'セットアップ設定',
+  'lumen.error.what.setup': 'セットアップ',
+  'lumen.error.what.accessRequests': 'テレビ番組へのアクセス申請',
+  'lumen.error.noPermission': 'この操作を行う権限がありません。',
+  'lumen.error.offline':
+    'オフラインです。接続を確認して、もう一度お試しください。',
+  'lumen.error.rateLimited':
+    'リクエストが多すぎます。1分ほど待ってから、もう一度お試しください。',
+  'lumen.error.requestFailed':
+    'リクエストに失敗しました。もう一度お試しください。',
+  'lumen.error.serverProblem':
+    'サーバーで問題が発生しました。少し待ってから、もう一度お試しください。',
+  'lumen.error.serverUnreachable':
+    'サーバーに接続できませんでした。接続を確認して、もう一度お試しください。',
+  'lumen.error.sessionEnded':
+    'セッションが終了しました。再度ログインしてください。',
+  'lumen.error.timeout':
+    'サーバーの応答がタイムアウトしました。もう一度お試しください。',
+  'lumen.pageBoundary.body':
+    'Lumen のほかのページは引き続き使えます。もう一度試すか、別のページを開いてください。',
+  'lumen.pageBoundary.reload': '再読み込み',
+  'lumen.pageBoundary.title': 'このページで問題が発生しました',
+  'lumen.followButton.follow': 'フォロー',
+  'lumen.followButton.followFutureVolumes': '今後の巻をフォロー',
+  'lumen.followButton.followNarrator': '{name}をフォロー',
+  'lumen.followButton.followStoryExpansions':
+    'ストーリーの追加コンテンツをフォロー',
+  'lumen.followButton.following': 'フォロー中',
+  'lumen.followButton.confirmFailure':
+    'フォロー状態の変更を確認できませんでした。ページを再読み込みして、もう一度お試しください。',
+  'lumen.followButton.statusRefreshed':
+    'フォロー状態を更新しました。現在選べる操作を確認してください。',
+  'lumen.followButton.retryStatus': 'フォロー状態を再確認',
+  'lumen.followButton.updateFailed': 'フォロー状態を更新できませんでした',
+  'lumen.following.accessRequired':
+    '「フォロー中」を利用するには、作品をリクエストする権限が必要です。',
+  'lumen.following.description':
+    'フォローしている人物、制作会社、放送局、ジャンル、ナレーター、シリーズ、ゲーム、アーティスト、プロジェクトの最新情報が届きます。各項目には、表示された理由も記載されます。',
+  'lumen.following.from': '{subject}から',
+  'lumen.following.howBody':
+    '人物、制作会社、放送局、ジャンル、ナレーター、シリーズ、ゲーム、アーティスト、パッチプロジェクトのページで「フォロー」を押してください。初回の確認では、その時点で公開予定の作品がメディアの種類ごとに最大3件表示されます。次回以降は、最近公開された作品や今後公開される作品が新たに見つかると追加されます。SeerrNG は約30分ごとに確認します。公開日が表示されていても、ライブラリで利用できるとは限りません。「自動リクエスト」をオンにしない限り、自動でリクエストされることはありません。この機能は本に限られます。',
+  'lumen.following.howHeading': '「フォロー中」のしくみ',
+  'lumen.following.loadingSubscriptions': 'フォロー一覧を読み込み中…',
+  'lumen.following.loadingUpdates': '更新情報を読み込み中…',
+  'lumen.following.markAllSeen': 'すべて既読にする（{count}件）',
+  'lumen.following.markSeen': '既読にする：{title}',
+  'lumen.following.markSeenButton': '既読にする',
+  'lumen.following.nextPage': '次のページ',
+  'lumen.following.noSubscriptions': 'まだ何もフォローしていません。',
+  'lumen.following.noUpdates': 'このページに更新情報はありません。',
+  'lumen.following.empty': 'フォローしている対象の更新情報はまだありません。',
+  'lumen.following.notifyMe': '通知を受け取る',
+  'lumen.following.previousPage': '前のページ',
+  'lumen.following.reason.collectorsAreSharing':
+    'フォロー中のコレクターが『{title}』を共有しています。',
+  'lumen.following.reason.fullCastProduction':
+    '『{title}』には複数の声優が役を演じるフルキャスト版があります。',
+  'lumen.following.reason.newArtistRelease':
+    '{artist}が『{title}』をリリースしました。',
+  'lumen.following.reason.newBookByAuthor': '{author}の新作：『{title}』。',
+  'lumen.following.reason.newBookByNarrator':
+    '新作オーディオブック『{title}』の朗読を{narrator}が担当しています。',
+  'lumen.following.reason.newExpansion':
+    '『{game}』の新コンテンツ：『{title}』。',
+  'lumen.following.reason.newFranchiseRelation':
+    '「{franchise}」に新しい関連情報があります：{relation}。',
+  'lumen.following.reason.newNarrationAvailable':
+    '『{title}』には別の朗読版があります。朗読：{narrators}。',
+  'lumen.following.reason.newPatchVersion':
+    '『{game}』向けの{project} {version}が利用できます。',
+  'lumen.following.reason.newVideoTitle':
+    '「{subject}」に関連する新しい映画・シリーズ：『{title}』（{date}）。',
+  'lumen.following.reason.newVolumeReleased':
+    '『{series}』の{language}版の新刊『{title}』が発売されました。',
+  'lumen.following.reason.nextVolumeAnnounced':
+    '『{series}』の{language}版の次巻『{title}』が発表されました。',
+  'lumen.following.reason.savedDiscoveryMatch':
+    '「{discovery}」の条件に新たに一致：{attributes}。',
+  'lumen.following.reason.upcomingVideoTitle':
+    '「{subject}」に関連する公開予定の映画・シリーズ：『{title}』（{date}）。',
+  'lumen.following.reason.videoReleaseDateReached':
+    '「{subject}」に関連する『{title}』は、登録されている公開日（{date}）を過ぎました。',
+  'lumen.following.requestAutomatically': '自動でリクエスト',
+  'lumen.following.saveFailure': '変更を保存できませんでした',
+  'lumen.following.stopFollowing': 'フォローを解除',
+  'lumen.following.stopFollowingSubject': 'フォローを解除：{subject}',
+  'lumen.following.updates': 'あなたへの新着情報',
+  'lumen.following.whatYouFollow': 'フォロー中の項目',
+  'lumen.franchise.addError': '関連付けを追加できませんでした',
+  'lumen.franchise.addRelationship': '関連付けを追加',
+  'lumen.franchise.backToSeries': 'シリーズに戻る',
+  'lumen.franchise.cancel': 'キャンセル',
+  'lumen.franchise.catalogueId': 'カタログID',
+  'lumen.franchise.confidence': '確度',
+  'lumen.franchise.confidence.high': '確度：高',
+  'lumen.franchise.confidence.low': '確度：低',
+  'lumen.franchise.confidence.moderate': '確度：中',
+  'lumen.franchise.confirm': '確定',
+  'lumen.franchise.evidence': '根拠',
+  'lumen.franchise.forTitle': '『{title}』のフランチャイズ',
+  'lumen.franchise.format.audiobook': 'オーディオブック',
+  'lumen.franchise.format.ebook': '電子書籍',
+  'lumen.franchise.group.adaptation': '翻案作品',
+  'lumen.franchise.group.prequel': '前日譚',
+  'lumen.franchise.group.related': '関連作品',
+  'lumen.franchise.group.sequel': '続編',
+  'lumen.franchise.group.sideStory': '外伝',
+  'lumen.franchise.group.soundtracks': 'サウンドトラック',
+  'lumen.franchise.group.source': '原作',
+  'lumen.franchise.hide': '非表示',
+  'lumen.franchise.invalid': 'フランチャイズ名が無効です。',
+  'lumen.franchise.loading': 'フランチャイズを読み込み中…',
+  'lumen.franchise.mediaType': 'メディアの種類',
+  'lumen.franchise.noAniListMatch':
+    'AniList で一致する作品が見つかりませんでした。個別に登録されたリンクがある場合があります。',
+  'lumen.franchise.noRelationships':
+    'フランチャイズ内の関連作品が見つかりませんでした。',
+  'lumen.franchise.relatedTitle': '関連作品名',
+  'lumen.franchise.relation.adaptation': '原作をもとにした作品',
+  'lumen.franchise.relation.prequel': '前日譚',
+  'lumen.franchise.relation.sameFranchise': '同じフランチャイズ',
+  'lumen.franchise.relation.sequel': '続編',
+  'lumen.franchise.relation.sideStory': '外伝',
+  'lumen.franchise.relation.soundtrack': 'サウンドトラック',
+  'lumen.franchise.relation.sourceMaterial': '原作',
+  'lumen.franchise.relationship': '関連の種類',
+  'lumen.franchise.saveRelationship': '関連付けを保存',
+  'lumen.franchise.target.album': 'アルバム',
+  'lumen.franchise.target.anime': 'アニメ',
+  'lumen.franchise.target.book': '本',
+  'lumen.franchise.target.game': 'ゲーム',
+  'lumen.franchise.target.manga': 'マンガ',
+  'lumen.franchise.target.movie': '映画',
+  'lumen.franchise.target.novel': '小説',
+  'lumen.franchise.target.series': 'シリーズ',
+  'lumen.franchise.title': 'フランチャイズ',
+  'lumen.franchise.updateError': '関連付けを更新できませんでした',
+  'lumen.franchise.validationError':
+    '関連の種類を選び、関連作品名とカタログIDを入力してください。',
+  'lumen.franchise.verified': '確認済み',
+  'lumen.franchise.what': 'フランチャイズ',
+  'lumen.gameFinder.browseGames': 'ゲームを探す',
+  'lumen.gameFinder.commaSeparated': 'カンマ区切り',
+  'lumen.gameFinder.deleteCancel': '検索条件を残す',
+  'lumen.gameFinder.deleteConfirm': '検索条件を削除',
+  'lumen.gameFinder.deleteFailure': '検索条件を削除できませんでした。',
+  'lumen.gameFinder.deleteNamedSearch': '「{name}」を削除',
+  'lumen.gameFinder.deleteTitle': '保存済みの検索条件を削除しますか？',
+  'lumen.gameFinder.facet.excludeThemes': '除外するテーマ',
+  'lumen.gameFinder.facet.gameModes': 'ゲームモード',
+  'lumen.gameFinder.facet.genres': 'ジャンル',
+  'lumen.gameFinder.facet.languages': '対応言語',
+  'lumen.gameFinder.facet.perspectives': '視点',
+  'lumen.gameFinder.facet.themes': 'テーマ',
+  'lumen.gameFinder.filter.maxHoursToBeat': 'クリア時間の上限',
+  'lumen.gameFinder.filter.minYear': '発売年の下限',
+  'lumen.gameFinder.invalidResponse': 'ゲーム検索の応答が無効です。',
+  'lumen.gameFinder.invalidSaved': '保存済み検索の応答が無効です。',
+  'lumen.gameFinder.keywords': 'キーワード',
+  'lumen.gameFinder.loadMore': '検索結果をもっと見る',
+  'lumen.gameFinder.loadingSaved': '保存済みの検索を読み込み中…',
+  'lumen.gameFinder.matches': '検索結果',
+  'lumen.gameFinder.matchingGames': '条件に合うゲーム',
+  'lumen.gameFinder.moreGames': '追加のゲーム',
+  'lumen.gameFinder.noMatches': 'この条件に合うゲームはありません。',
+  'lumen.gameFinder.noSaved': '保存済みの検索はまだありません。',
+  'lumen.gameFinder.notify': '新しく条件に合うゲームを通知',
+  'lumen.gameFinder.questarrUnavailable':
+    'ゲーム検索から QuestarrNG に接続できませんでした。',
+  'lumen.gameFinder.runSearch': '「{name}」で検索',
+  'lumen.gameFinder.saveFailure': '検索を保存できませんでした。',
+  'lumen.gameFinder.saveSearch': '検索を保存',
+  'lumen.gameFinder.saved': '検索を保存しました。',
+  'lumen.gameFinder.savedSearches': '保存済みの検索',
+  'lumen.gameFinder.savedSearchesLower': '保存済みの検索',
+  'lumen.gameFinder.searchFailure': 'ゲームを検索できませんでした。',
+  'lumen.gameFinder.searchName': '検索名',
+  'lumen.gameFinder.showMatches': '検索結果を表示',
+  'lumen.gameFinder.showingPrevious':
+    '{error} 前回の検索結果を表示しています。',
+  'lumen.gameFinder.title': 'ゲーム検索',
+  'lumen.gameLibrary.2Owners': '所有者が2人以上',
+  'lumen.gameLibrary.addAGame': 'ゲームを追加',
+  'lumen.gameLibrary.addGame': 'ゲームを追加',
+  'lumen.gameLibrary.addToMyGames': '私のゲームに追加',
+  'lumen.gameLibrary.addedAsPrivateBacklogGame':
+    '非公開の未プレイリストに追加しました。',
+  'lumen.gameLibrary.addingToMyGames': '追加中…',
+  'lumen.gameLibrary.allProgress': 'すべての進捗状況',
+  'lumen.gameLibrary.allSharedGames': '共有ゲームすべて',
+  'lumen.gameLibrary.allTypes': 'すべての種類',
+  'lumen.gameLibrary.alreadyInMyGames': '私のゲームに追加済み',
+  'lumen.gameLibrary.alsoOwnedOutsideSteam': 'Steam以外でも所有',
+  'lumen.gameLibrary.applyFilters': '絞り込みを適用',
+  'lumen.gameLibrary.backlog': '積みゲー',
+  'lumen.gameLibrary.browseGameCatalogue': 'ゲームカタログを見る',
+  'lumen.gameLibrary.cancel': 'キャンセル',
+  'lumen.gameLibrary.checkingMyGames': '「私のゲーム」を確認中…',
+  'lumen.gameLibrary.completed': 'クリア済み',
+  'lumen.gameLibrary.confirmRemoval': '削除の確認',
+  'lumen.gameLibrary.confirmUnlink': '連携解除の確認',
+  'lumen.gameLibrary.couldNotAddGameToMyGames':
+    'このゲームを「私のゲーム」に追加できませんでした。',
+  'lumen.gameLibrary.couldnTLinkTheGame': 'ゲームを紐付けられませんでした',
+  'lumen.gameLibrary.couldnTRemoveTheGame': 'ゲームを削除できませんでした',
+  'lumen.gameLibrary.couldnTSaveTheGame': 'ゲームを保存できませんでした',
+  'lumen.gameLibrary.couldnTUpdateTheSteamLibrary':
+    'Steamライブラリを更新できませんでした',
+  'lumen.gameLibrary.dropped': 'プレイ中止',
+  'lumen.gameLibrary.edit': '編集',
+  'lumen.gameLibrary.editNamed': '{name}を編集',
+  'lumen.gameLibrary.gameCatalogue': 'ゲームカタログ',
+  'lumen.gameLibrary.gameLibraryPages': 'ゲームライブラリのページ',
+  'lumen.gameLibrary.gameLibraryViews': 'ゲームライブラリの表示',
+  'lumen.gameLibrary.gameTitle': 'ゲームタイトル',
+  'lumen.gameLibrary.gameType': 'ゲームの種類',
+  'lumen.gameLibrary.householdGames': '世帯のゲーム',
+  'lumen.gameLibrary.lastSynced': '最終同期：{date} · {count}本',
+  'lumen.gameLibrary.linkACatalogueGame': 'カタログのゲームを紐付ける',
+  'lumen.gameLibrary.linkGame': 'ゲームを紐付ける',
+  'lumen.gameLibrary.linkNamed': '{name}を紐付ける',
+  'lumen.gameLibrary.linkSteamAccount': 'Steamアカウントを連携',
+  'lumen.gameLibrary.loadingGames': 'ゲームを読み込み中…',
+  'lumen.gameLibrary.loadingSteamAccountStatus':
+    'Steamアカウントの状態を読み込み中…',
+  'lumen.gameLibrary.minutesPlayed': 'プレイ時間：{minutes}分',
+  'lumen.gameLibrary.minutesPlayedTogether':
+    '一緒にプレイした時間：{minutes}分',
+  'lumen.gameLibrary.modernConsoles': '最近のゲーム機',
+  'lumen.gameLibrary.myGames': '私のゲーム',
+  'lumen.gameLibrary.myGamesLookupFailure':
+    '「私のゲーム」を確認できませんでした。',
+  'lumen.gameLibrary.nextPage': '次のページ',
+  'lumen.gameLibrary.noGamesFound': 'ゲームが見つかりませんでした。',
+  'lumen.gameLibrary.noLinkableGamesFound':
+    '紐付けられるゲームが見つかりませんでした。',
+  'lumen.gameLibrary.notMarkedOwned': '所有済みのマークなし',
+  'lumen.gameLibrary.openMyGames': '「私のゲーム」を開く',
+  'lumen.gameLibrary.owned': '所有済み',
+  'lumen.gameLibrary.ownedOnSteam': 'Steam で所有',
+  'lumen.gameLibrary.ownerCount': '所有者数',
+  'lumen.gameLibrary.paused': '中断中',
+  'lumen.gameLibrary.pcGames': 'PCゲーム',
+  'lumen.gameLibrary.platform': 'プラットフォーム',
+  'lumen.gameLibrary.played': 'プレイ済み',
+  'lumen.gameLibrary.playing': 'プレイ中',
+  'lumen.gameLibrary.previousPage': '前のページ',
+  'lumen.gameLibrary.private': '非公開',
+  'lumen.gameLibrary.privateGameLibrary': '非公開ゲームライブラリ',
+  'lumen.gameLibrary.privateGameLibraryDescription':
+    '非公開ゲームライブラリに追加して、プレイの進捗を記録したり、家族と共有するかどうかを選んだりできます。',
+  'lumen.gameLibrary.privateLibrary': '非公開ライブラリ',
+  'lumen.gameLibrary.progress': '進捗',
+  'lumen.gameLibrary.removeGame': 'ゲームを削除',
+  'lumen.gameLibrary.requestHistory': 'リクエスト履歴',
+  'lumen.gameLibrary.retroConsoles': 'レトロゲーム機',
+  'lumen.gameLibrary.retryMyGamesCheck': '「私のゲーム」を再確認',
+  'lumen.gameLibrary.saveChanges': '変更を保存',
+  'lumen.gameLibrary.searchCatalogue': 'カタログを検索',
+  'lumen.gameLibrary.searchGameCatalogue': 'ゲームカタログを検索',
+  'lumen.gameLibrary.searchGames': 'ゲームを検索',
+  'lumen.gameLibrary.searchingCatalogue': 'カタログを検索中…',
+  'lumen.gameLibrary.shareWithHousehold': '家族と共有',
+  'lumen.gameLibrary.sharedWithHousehold': '家族と共有済み',
+  'lumen.gameLibrary.steamAccountLinkedNoSyncRecordedYet':
+    'Steam アカウントは連携済みです。同期履歴はまだありません。',
+  'lumen.gameLibrary.steamAccountLinkedSyncToImportYourGames':
+    'Steam アカウントは連携済みです。ゲームをインポートするには同期してください。',
+  'lumen.gameLibrary.steamAccountStatus': 'Steam アカウントの状態',
+  'lumen.gameLibrary.steamAccountUnlinked':
+    'Steam アカウントの連携を解除しました。',
+  'lumen.gameLibrary.steamCouldNotBeLinkedTryAgain':
+    'Steam と連携できませんでした。もう一度お試しください。',
+  'lumen.gameLibrary.steamImportIsUnavailableUntilAnAdministratorConfiguresIt':
+    '管理者が設定するまで、Steam からのインポートは利用できません。',
+  'lumen.gameLibrary.steamLibraryImport': 'Steam ライブラリのインポート',
+  'lumen.gameLibrary.steamSyncComplete':
+    'Steam との同期が完了しました。{added}件追加、{updated}件更新しました。',
+  'lumen.gameLibrary.storeOrCopy': 'ストアまたは所有形態',
+  'lumen.gameLibrary.syncSteamLibrary': 'Steam ライブラリを同期',
+  'lumen.gameLibrary.unlinkSteam': 'Steam 連携を解除',
+  'lumen.games.completionist': '完全クリア',
+  'lumen.games.developer': '開発元',
+  'lumen.games.gameVideo': 'ゲーム動画',
+  'lumen.games.hoursValue': '{hours}時間',
+  'lumen.games.mainStory': 'メインストーリー',
+  'lumen.games.mainStoryEstimate': 'メインストーリー：{hours}時間',
+  'lumen.games.platforms': '対応プラットフォーム',
+  'lumen.games.publisher': 'パブリッシャー',
+  'lumen.games.quickFinish': '最短クリア',
+  'lumen.games.released': '発売日',
+  'lumen.games.screenshots': 'スクリーンショット',
+  'lumen.games.steamLibrary': 'Steamライブラリ',
+  'lumen.games.systemAvailable': '利用可能',
+  'lumen.games.systemTracked': '追跡中',
+  'lumen.games.videos': '動画',
+  'lumen.games.watchVideo': '{name}を視聴',
+  'lumen.genrePicker.all': 'すべてのジャンル',
+  'lumen.genrePicker.buttonLabel': '{title}：{summary}',
+  'lumen.genrePicker.count': '{count}件のジャンル',
+  'lumen.genrePicker.done': '完了',
+  'lumen.genrePicker.excludeSelected': '選択したジャンルを除外',
+  'lumen.genrePicker.excludeSummary': '{summary}を除外',
+  'lumen.genrePicker.matchAll': 'すべてに一致',
+  'lumen.genrePicker.matchAny': 'いずれかに一致',
+  'lumen.genrePicker.matchGroup': '絞り込み対象のジャンル',
+  'lumen.genrePicker.oneGenre': '1件のジャンル',
+  'lumen.genrePicker.picked': '{count}件選択中',
+  'lumen.genrePicker.title': 'ジャンル',
+  'lumen.householdProfile.changePicture': 'プロフィール画像を変更',
+  'lumen.householdProfile.editSettings': '設定を編集',
+  'lumen.householdProfile.invalidPlayback': '視聴履歴の応答が無効です。',
+  'lumen.householdProfile.invalidRequests':
+    '最近のリクエストの応答が無効です。',
+  'lumen.householdProfile.invalidUserId': 'ユーザーIDが無効です。',
+  'lumen.householdProfile.invalidWatchlist': 'ウォッチリストの応答が無効です。',
+  'lumen.householdProfile.joined': '参加日：{date}',
+  'lumen.householdProfile.loadingPlayback': '視聴履歴を読み込み中…',
+  'lumen.householdProfile.loadingRequests': 'リクエストを読み込み中…',
+  'lumen.householdProfile.loadingWatchlist': 'ウォッチリストを読み込み中…',
+  'lumen.householdProfile.movie': '映画',
+  'lumen.householdProfile.noRecentlyWatched':
+    '表示できる最近視聴した作品はありません。',
+  'lumen.householdProfile.noRequests': 'まだリクエストはありません。',
+  'lumen.householdProfile.noWatchlistTitles':
+    'このウォッチリストに作品はありません。',
+  'lumen.householdProfile.pictureFormatError':
+    'JPEG、PNG、WebPのいずれかの画像を選択してください。',
+  'lumen.householdProfile.pictureSizeError':
+    '0バイトより大きく、5 MB以下の画像を選択してください。',
+  'lumen.householdProfile.pictureUpdateError':
+    'プロフィール画像を更新できませんでした。',
+  'lumen.householdProfile.playbackActivity': '再生履歴',
+  'lumen.householdProfile.playbackActivityLower': '再生履歴',
+  'lumen.householdProfile.playbackLoadError': '再生履歴を読み込めませんでした',
+  'lumen.householdProfile.profileLoadError':
+    '世帯プロフィールを読み込めませんでした',
+  'lumen.householdProfile.profileLower': '世帯プロフィール',
+  'lumen.householdProfile.recentRequests': '最近のリクエスト',
+  'lumen.householdProfile.recentRequestsLower': '最近のリクエスト',
+  'lumen.householdProfile.recentlyWatched': '最近視聴した作品',
+  'lumen.householdProfile.requestTitlesError':
+    'リクエストされた作品のタイトルを読み込めませんでした。',
+  'lumen.householdProfile.requestsLoadError':
+    '最近のリクエストを読み込めませんでした',
+  'lumen.householdProfile.series': 'シリーズ',
+  'lumen.householdProfile.title': '世帯プロフィール',
+  'lumen.householdProfile.totalPlays': '総再生回数：{count}回',
+  'lumen.householdProfile.uploadingPicture': '画像をアップロード中…',
+  'lumen.householdProfile.userId': 'ユーザーID：{id}',
+  'lumen.householdProfile.viewWatchlist': 'ウォッチリストを表示',
+  'lumen.householdProfile.watchlist': 'ウォッチリスト',
+  'lumen.householdProfile.watchlistLoadError':
+    'ウォッチリストを読み込めませんでした',
+  'lumen.householdProfile.watchlistLower': 'ウォッチリスト',
+  'lumen.identityPacks.acknowledge':
+    'このパックがすべてのアカウントに適用されることを理解しました。',
+  'lumen.identityPacks.choose': 'パックファイルを選択',
+  'lumen.identityPacks.clear': 'ファイルの選択を解除',
+  'lumen.identityPacks.confirmDelete': '共有パックを削除',
+  'lumen.identityPacks.delete': 'パックを削除',
+  'lumen.identityPacks.deleteFailure':
+    'パックを削除できませんでした。もう一度お試しください。',
+  'lumen.identityPacks.deleteWarning':
+    '{name}を削除すると、このパックの共有マッチングがすべてのアカウントから削除されます。',
+  'lumen.identityPacks.deleted': 'すべてのアカウントから{name}を削除しました。',
+  'lumen.identityPacks.download': 'パックをダウンロード',
+  'lumen.identityPacks.downloadFailure':
+    'パックをダウンロードできませんでした。もう一度お試しください。',
+  'lumen.identityPacks.draftSummary':
+    '{name}（{id}）には、作品のマッチングが{count}件含まれています。',
+  'lumen.identityPacks.empty': '公開済みの共有パックはありません。',
+  'lumen.identityPacks.fileTooLarge':
+    'パックのサイズは5 MiB以下にしてください。',
+  'lumen.identityPacks.help':
+    '共有パックはすべてのアカウントに適用されます。ユーザー個別のマッチングが優先されます。',
+  'lumen.identityPacks.invalidFile':
+    '対応する形式の作品マッチングパック（JSONファイル）を選択してください。',
+  'lumen.identityPacks.keep': '共有パックを残す',
+  'lumen.identityPacks.loading': '共有パックを読み込み中…',
+  'lumen.identityPacks.packCount': '{id} · 作品のマッチング{count}件',
+  'lumen.identityPacks.publish': '共有パックを公開',
+  'lumen.identityPacks.publishFailure':
+    'パックを公開できませんでした。ファイルを確認して、もう一度お試しください。',
+  'lumen.identityPacks.published':
+    '{name}を公開しました。一致{total}件（新規{imported}件、変更{updated}件、変更なし{unchanged}件、削除{removed}件）。',
+  'lumen.identityPacks.readFailure': '選択したファイルを読み込めませんでした。',
+  'lumen.identityPacks.replace': '共有パックを置き換える',
+  'lumen.identityPacks.replaceWarning':
+    '公開すると、同じIDのパックがすでにある場合、その項目はすべて置き換えられます。',
+  'lumen.identityPacks.title': '「見つける」の共有タイトル照合',
+  'lumen.identityPacks.what': '共有タイトル照合パック',
+  'lumen.importMediaServerUsers.alreadyImported': 'インポート済み',
+  'lumen.importMediaServerUsers.close': 'インポートを閉じる',
+  'lumen.importMediaServerUsers.confirmTitle': '{action}？',
+  'lumen.importMediaServerUsers.failure':
+    'ユーザーをインポートできませんでした。',
+  'lumen.importMediaServerUsers.goBack': '戻る',
+  'lumen.importMediaServerUsers.importSelected': '選択したユーザーをインポート',
+  'lumen.importMediaServerUsers.imported':
+    '{added}件をインポートし、{refreshed}件を更新しました。',
+  'lumen.importMediaServerUsers.loading': 'プロバイダーのユーザーを読み込み中…',
+  'lumen.importMediaServerUsers.noNewUsers':
+    '新たにインポートできるユーザーはいません。',
+  'lumen.importMediaServerUsers.selectedBody':
+    '{provider}から{count}人を選択しました。',
+  'lumen.importMediaServerUsers.sync': '既存ユーザーを同期',
+  'lumen.importMediaServerUsers.syncBody':
+    '連携済みのPlexアカウントを更新し、新たに対象となったPlexユーザーをインポートします。',
+  'lumen.importMediaServerUsers.syncExisting': '既存ユーザーを同期',
+  'lumen.importMediaServerUsers.title': '{provider}のユーザーをインポート',
+  'lumen.importMediaServerUsers.userGroup': '{provider}のユーザー',
+  'lumen.importMediaServerUsers.what': '{provider}のユーザー',
+  'lumen.indexerSearch.handoffUnconfirmed':
+    'クライアントへの引き渡しを確認できませんでした。クライアントを確認してから、再検索してやり直してください。',
+  'lumen.indexerSearch.noCategories':
+    'このアカウントで利用できる有効なメディアカテゴリはありません。',
+  'lumen.indexerSearch.resultsFound': 'Prowlarrの検索結果：{count}件。',
+  'lumen.issueReport.4k': '4K',
+  'lumen.issueReport.cancel': 'キャンセル',
+  'lumen.issueReport.chooseEpisodes': 'エピソードを選択',
+  'lumen.issueReport.chooseScope':
+    '問題があるシーズンまたはエピソードを選択してください。',
+  'lumen.issueReport.describe': '問題の内容を入力してください',
+  'lumen.issueReport.description': '問題の詳細',
+  'lumen.issueReport.episode': '第{episode}話',
+  'lumen.issueReport.episodes': 'シーズンのエピソード',
+  'lumen.issueReport.hd': 'HD',
+  'lumen.issueReport.issueType': '問題の種類',
+  'lumen.issueReport.loadingEpisodes': 'エピソードを読み込み中…',
+  'lumen.issueReport.media': 'メディア',
+  'lumen.issueReport.myAccount': '自分のアカウント',
+  'lumen.issueReport.noSeasons':
+    'この画質で問題を報告できるシーズンはありません。',
+  'lumen.issueReport.quality': '画質',
+  'lumen.issueReport.reason': '理由',
+  'lumen.issueReport.reason.damaged_file': 'ファイルの破損・読み込み不可',
+  'lumen.issueReport.reason.incorrect_metadata':
+    'タイトルまたはメタデータの誤り',
+  'lumen.issueReport.reason.missing_content': 'コンテンツの欠落',
+  'lumen.issueReport.reason.missing_issue': '号の欠落',
+  'lumen.issueReport.reason.other': 'その他',
+  'lumen.issueReport.reason.wrong_edition': '版またはバリエーションの誤り',
+  'lumen.issueReport.reason.wrong_issue': '号または日付の誤り',
+  'lumen.issueReport.reportFor': '報告対象',
+  'lumen.issueReport.reportIssue': '問題を報告',
+  'lumen.issueReport.reporters': '報告者',
+  'lumen.issueReport.search': '検索',
+  'lumen.issueReport.searchUsers': 'ユーザーを検索',
+  'lumen.issueReport.season': 'シーズン {season}',
+  'lumen.issueReport.submit': '報告を送信',
+  'lumen.issueReport.type.1': '映像',
+  'lumen.issueReport.type.2': '音声',
+  'lumen.issueReport.type.3': '字幕',
+  'lumen.issueReport.type.4': 'その他',
+  'lumen.issueReport.unconfirmed':
+    '報告が送信されたか確認できませんでした。再送信する前にチケット一覧を確認してください。',
+  'lumen.issueReport.userName': 'ユーザー名',
+  'lumen.issueReport.wholeSeason': 'シーズン全体を対象にする',
+  'lumen.issues.addComment': 'コメントを追加',
+  'lumen.issues.album': 'アルバム',
+  'lumen.issues.allIssues': 'すべてのチケット',
+  'lumen.issues.anyAlbumType': 'すべてのアルバムタイプ',
+  'lumen.issues.backToIssues': 'チケット一覧に戻る',
+  'lumen.issues.cancelEdit': '編集をキャンセル',
+  'lumen.issues.comment': 'コメント',
+  'lumen.issues.deleteComment': 'コメントを削除',
+  'lumen.issues.deleteCommentBody':
+    'このコメントは完全に削除され、元に戻せません。',
+  'lumen.issues.deleteCommentQuestion': 'このコメントを削除しますか？',
+  'lumen.issues.deleteIssue': 'チケットを削除',
+  'lumen.issues.deleteIssueBody':
+    '報告と関連するコメントは完全に削除され、元に戻せません。',
+  'lumen.issues.deleteIssueQuestion': 'このチケットを削除しますか？',
+  'lumen.issues.discussion': 'チケットのコメント',
+  'lumen.issues.editComment': 'コメントを編集',
+  'lumen.issues.editDescription': '説明を編集',
+  'lumen.issues.editIssueDescription': 'チケットの説明を編集',
+  'lumen.issues.ep': 'EP',
+  'lumen.issues.episode': '第{episode}話',
+  'lumen.issues.episodesLoadError': 'エピソードの詳細を読み込めませんでした。',
+  'lumen.issues.retryEpisodes': '再試行',
+  'lumen.issues.loadingEpisodes': 'エピソードの詳細を読み込み中…',
+  'lumen.issues.untitledEpisode': 'タイトルのないエピソード',
+  'lumen.issues.noEpisodeDetails': '該当するエピソードが見つかりませんでした。',
+  'lumen.issues.allSeasons': '全シーズン',
+  'lumen.issues.entireSeries': 'シリーズ全体',
+  'lumen.issues.episodes': 'エピソード {episodes}',
+  'lumen.issues.filter.filter': 'チケットの状態',
+  'lumen.issues.filter.issueType': 'チケットの種類',
+  'lumen.issues.filter.mediaType': 'メディアの種類',
+  'lumen.issues.filter.sort': 'チケットの並べ替え',
+  'lumen.issues.filter.sortDirection': '並べ替え順',
+  'lumen.issues.filter.timeFrame': '報告期間',
+  'lumen.issues.group.filters': 'フィルター',
+  'lumen.issues.group.media': 'メディアフィルター',
+  'lumen.issues.group.sort': '並べ替えの基準',
+  'lumen.issues.pinSaveFailed':
+    'このフィルターの表示設定を保存できませんでした。もう一度お試しください。',
+  'lumen.issues.group.task': 'タスクフィルター',
+  'lumen.issues.issue': 'チケット',
+  'lumen.issues.issues': 'チケット',
+  'lumen.issues.loadFailed': 'チケット一覧を読み込めませんでした',
+  'lumen.issues.detailLoadFailed': 'このチケットを読み込めませんでした',
+  'lumen.issues.loading': 'チケット一覧を読み込み中…',
+  'lumen.issues.loadingIssue': 'チケットを読み込み中…',
+  'lumen.issues.loadingTitle': '作品情報を読み込み中…',
+  'lumen.issues.runtimeMinutes': '{value}分',
+  'lumen.issues.pageCount': '{value}ページ',
+  'lumen.issues.issueCount': 'チケット{value}件',
+  'lumen.issues.hideDetails': '詳細を隠す',
+  'lumen.issues.viewDetails': '詳細を表示',
+  'lumen.issues.issueDetails': 'チケットの詳細',
+  'lumen.issues.media.album': 'アルバム',
+  'lumen.issues.media.book': '本',
+  'lumen.issues.media.comic': 'コミック',
+  'lumen.issues.media.magazine': '雑誌',
+  'lumen.issues.media.movie': '映画',
+  'lumen.issues.media.series': 'シリーズ',
+  'lumen.issues.metadata.albumType': 'アルバムの種類',
+  'lumen.issues.metadata.genre': 'ジャンル',
+  'lumen.issues.metadata.network': '放送局',
+  'lumen.issues.metadata.releaseYear': '公開年',
+  'lumen.issues.metadata.studio': '制作スタジオ',
+  'lumen.issues.nextPage': '次のページ',
+  'lumen.issues.noMatches': '表示条件に一致するチケットはありません。',
+  'lumen.issues.notFound': 'チケットが見つかりません。',
+  'lumen.issues.open': '開く',
+  'lumen.issues.openMedia': '{media}を開く',
+  'lumen.issues.option.filter.all': 'すべてのステータス',
+  'lumen.issues.option.filter.open': '未解決',
+  'lumen.issues.option.filter.resolved': '解決済み',
+  'lumen.issues.option.issueType.all': 'すべての問題の種類',
+  'lumen.issues.option.issueType.audio': '音声',
+  'lumen.issues.option.issueType.other': 'その他',
+  'lumen.issues.option.issueType.subtitle': '字幕',
+  'lumen.issues.option.issueType.video': '映像',
+  'lumen.issues.option.mediaType.all': 'すべてのメディア',
+  'lumen.issues.option.mediaType.book': '本',
+  'lumen.issues.option.mediaType.comic': 'コミック',
+  'lumen.issues.option.mediaType.magazine': '雑誌',
+  'lumen.issues.option.mediaType.movie': '映画',
+  'lumen.issues.option.mediaType.music': 'ミュージック',
+  'lumen.issues.option.mediaType.tv': 'シリーズ',
+  'lumen.issues.option.sort.all': '報告日',
+  'lumen.issues.option.sort.modified': '最終更新日',
+  'lumen.issues.option.sort.status': 'ステータス',
+  'lumen.issues.option.sortDirection.all': '降順',
+  'lumen.issues.option.sortDirection.asc': '昇順',
+  'lumen.issues.option.timeFrame.14d': '過去14日間',
+  'lumen.issues.option.timeFrame.30d': '過去30日間',
+  'lumen.issues.option.timeFrame.6m': '過去6か月',
+  'lumen.issues.option.timeFrame.7d': '過去7日間',
+  'lumen.issues.option.timeFrame.all': '期間指定なし',
+  'lumen.issues.page': '{page}ページ',
+  'lumen.issues.pages': 'チケット一覧のページ',
+  'lumen.issues.previousPage': '前のページ',
+  'lumen.issues.reopenIssue': 'チケットを再開',
+  'lumen.issues.reporter': '報告者',
+  'lumen.issues.resolveIssue': 'チケットを解決',
+  'lumen.issues.resolved': '解決済み',
+  'lumen.issues.saveEdit': '変更を保存',
+  'lumen.issues.search': '検索',
+  'lumen.issues.searchLabel': 'チケットを検索',
+  'lumen.issues.searchPlaceholder': 'チケットを検索',
+  'lumen.issues.season': 'シーズン {season}',
+  'lumen.issues.single': '単体',
+  'lumen.issues.type.0': 'チケット',
+  'lumen.issues.type.1': '映像',
+  'lumen.issues.type.2': '音声',
+  'lumen.issues.type.3': '字幕',
+  'lumen.issues.type.4': 'その他',
+  'lumen.issues.updateUnconfirmed':
+    '更新を確認できませんでした。ディスカッションを確認してから、もう一度お試しください。',
+  'lumen.issues.yearPlaceholder': 'YYYY または before-1970',
+  'lumen.keywordResults.empty': '一致するトピックタグがありません。',
+  'lumen.keywordResults.loading': 'トピックタグを検索中…',
+  'lumen.keywordResults.next': 'タグの次のページ',
+  'lumen.keywordResults.page': 'タグの {page} ページ目',
+  'lumen.keywordResults.pageTotal': ' （全{total}ページ）',
+  'lumen.keywordResults.pages': 'トピックタグのページ一覧',
+  'lumen.keywordResults.previous': 'タグの前のページ',
+  'lumen.keywordResults.results': 'トピックタグの検索結果',
+  'lumen.keywordResults.what': 'トピックタグ',
+  'lumen.login.back': '戻る',
+  'lumen.login.cancel': 'キャンセル',
+  'lumen.login.companion': 'Lumen Companion',
+  'lumen.login.continueLink': 'ログインリンクで続ける',
+  'lumen.login.continueServer': '{serverName} で続ける',
+  'lumen.login.disabled':
+    'ログインは無効になっています。管理者にお問い合わせください。',
+  'lumen.login.email': 'メールアドレス',
+  'lumen.login.errorConnection':
+    '{serverName} に接続できませんでした。少し待ってから、もう一度お試しください。',
+  'lumen.login.errorCredentials': 'ユーザー名かパスワードが正しくありません。',
+  'lumen.login.errorEmail': '有効なメールアドレスを入力してください。',
+  'lumen.login.errorNoAccess':
+    'このアカウントにはまだアクセス権がありません。サーバーの管理者にアカウントの追加を依頼してください。',
+  'lumen.login.errorTooMany':
+    'ログインの試行回数が上限に達しました。数分待ってから、もう一度お試しください。',
+  'lumen.login.errorUnknown':
+    'ログイン中にエラーが発生しました。もう一度お試しください。',
+  'lumen.login.familySubtitle':
+    '視聴するときに使うユーザー名とパスワードを入力してください。',
+  'lumen.login.forgotPassword': 'パスワードをお忘れですか？',
+  'lumen.login.included': 'SeerrNG に付属の Lumen',
+  'lumen.login.moreOptions': 'その他のログイン方法',
+  'lumen.login.oidcCallbackFailure':
+    'OpenID Connect でのログインを完了できませんでした。最初からやり直してください。',
+  'lumen.login.oidcStartFailure':
+    'OpenID Connect でのログインを開始できませんでした。プロバイダーの設定と SeerrNG のアプリケーション URL を確認してください。',
+  'lumen.login.openFullSeerr': 'SeerrNG のフル画面を開く',
+  'lumen.login.password': 'パスワード',
+  'lumen.login.plexLoading': 'Plex でのログインを完了しています…',
+  'lumen.login.quickGettingCode': 'コードを取得しています…',
+  'lumen.login.quickInstructions':
+    '{serverName} で「設定 → Quick Connect」を開き、このコードを入力してください。',
+  'lumen.login.quickWaiting': '承認を待っています…',
+  'lumen.login.retry': '再試行',
+  'lumen.login.serverSubtitle':
+    '{serverName} で使用しているアカウントを使ってください。',
+  'lumen.login.serverUnreachable':
+    'サーバーに接続できません。接続を確認して、もう一度お試しください。',
+  'lumen.login.serverUsername': '{serverName} のユーザー名',
+  'lumen.login.signIn': 'ログイン',
+  'lumen.login.signInProvider': '{providerName} でログイン',
+  'lumen.login.signInServer': '{serverName} でログイン',
+  'lumen.login.signInWithCode': 'コードでログイン',
+  'lumen.login.titleBooks':
+    '映画・シリーズ・本をリクエストするにはログインしてください',
+  'lumen.login.titleVideo':
+    '映画・シリーズをリクエストするにはログインしてください',
+  'lumen.login.useEmailInstead': 'メールアドレスとパスワードに切り替える',
+  'lumen.login.useQuickConnect': 'Quick Connect に切り替える',
+  'lumen.login.useServerInstead': '{serverName} のアカウントに切り替える',
+  'lumen.login.username': 'ユーザー名',
+  'lumen.magazineRequest.alreadyAvailable': 'ライブラリに追加済み',
+  'lumen.magazineRequest.alreadyRequested': 'この雑誌はリクエスト済みです',
+  'lumen.magazineRequest.approval': '承認',
+  'lumen.magazineRequest.approvalRequired': '承認が必要',
+  'lumen.magazineRequest.autoApproved': '自動承認',
+  'lumen.magazineRequest.backendFailure': '雑誌のリクエストに失敗しました。',
+  'lumen.magazineRequest.blocklisted':
+    'この雑誌はブロックリストに登録されています',
+  'lumen.magazineRequest.cancel': 'キャンセル',
+  'lumen.magazineRequest.defaultService': 'デフォルト（{name}）',
+  'lumen.magazineRequest.latestIssue': '最新号',
+  'lumen.magazineRequest.noService':
+    '雑誌サービスが設定されていないため、雑誌をリクエストできません。',
+  'lumen.magazineRequest.notAvailable': '利用不可',
+  'lumen.magazineRequest.quotaPeriod': 'リクエスト上限の集計期間：{days}日。',
+  'lumen.magazineRequest.quotaReached':
+    '雑誌のリクエスト数が上限に達しました。',
+  'lumen.magazineRequest.quotaRemaining':
+    '雑誌のリクエストは上限{limit}件のうち、残り{remaining}件です。',
+  'lumen.magazineRequest.ready': 'リクエスト可能',
+  'lumen.magazineRequest.recheckQuota': '残り件数を再確認',
+  'lumen.magazineRequest.requestFailure': 'リクエスト失敗',
+  'lumen.magazineRequest.requested': '雑誌をリクエストしました',
+  'lumen.magazineRequest.send': 'リクエストを送信',
+  'lumen.magazineRequest.service': 'サービス',
+  'lumen.magazineRequest.status': 'ステータス',
+  'lumen.magazineRequest.title': '雑誌をリクエスト',
+  'lumen.magazineRequest.unavailable': 'この雑誌はリクエストできません',
+  'lumen.managedEpisodeQueue.confirmBody':
+    'この設定は、既存のインタラクティブ TV リクエストと今後のリクエストに適用されます。リクエスト済みのエピソードはそのまま残ります。',
+  'lumen.managedEpisodeQueue.confirmTitle':
+    '{name} のエピソードキューの既定値を保存しますか？',
+  'lumen.managedEpisodeQueue.episodesAhead': '先行エピソード数',
+  'lumen.managedEpisodeQueue.goBack': '戻る',
+  'lumen.managedEpisodeQueue.loading': 'エピソードキューを読み込み中…',
+  'lumen.managedEpisodeQueue.off': 'オフ',
+  'lumen.managedEpisodeQueue.saveDefault': '既定値を保存',
+  'lumen.managedEpisodeQueue.saveFailure':
+    'エピソードキューの既定値を保存できませんでした。',
+  'lumen.managedEpisodeQueue.saved': 'エピソードキューの既定値を保存しました。',
+  'lumen.managedEpisodeQueue.title': 'エピソードキューの既定値',
+  'lumen.managedLinkedAccounts.confirm': 'アカウントの連携を解除',
+  'lumen.managedLinkedAccounts.confirmBody':
+    'このアカウントでは、連携しているログイン方法が使えなくなります。',
+  'lumen.managedLinkedAccounts.confirmTitle': '{name} の連携を解除しますか？',
+  'lumen.managedLinkedAccounts.empty': '連携済みのアカウントはありません。',
+  'lumen.managedLinkedAccounts.goBack': '戻る',
+  'lumen.managedLinkedAccounts.loading': '連携済みのアカウントを読み込み中…',
+  'lumen.managedLinkedAccounts.passwordStatus': 'パスワードの設定状況',
+  'lumen.managedLinkedAccounts.unlink': '{name} の連携を解除',
+  'lumen.managedLinkedAccounts.unlinkFailure':
+    'アカウントの連携を解除できませんでした。',
+  'lumen.managedLinkedAccounts.unlinked': 'アカウントの連携を解除しました。',
+  'lumen.managedLinkedAccounts.what': '連携済みのアカウント',
+  'lumen.managedLoginLinks.copied': 'ログインリンクをコピーしました。',
+  'lumen.managedLoginLinks.copy': 'リンクをコピー',
+  'lumen.managedLoginLinks.copyFallback':
+    '入力欄のリンクを選択してコピーしてください。',
+  'lumen.managedLoginLinks.create': 'ログインリンクを作成',
+  'lumen.managedLoginLinks.description':
+    '各リンクは、作成から30分が経過するか、一度使用されると無効になります。',
+  'lumen.managedLoginLinks.empty': 'ログインリンクはまだありません。',
+  'lumen.managedLoginLinks.expires': '有効期限：{date}',
+  'lumen.managedLoginLinks.loading': 'ログインリンクを読み込み中…',
+  'lumen.managedLoginLinks.newLink': '新しいログインリンク',
+  'lumen.managedLoginLinks.revoke': 'リンクを無効化',
+  'lumen.managedLoginLinks.revoked': 'ログインリンクを無効にしました。',
+  'lumen.managedLoginLinks.status.active': '有効',
+  'lumen.managedLoginLinks.status.expired': '期限切れ',
+  'lumen.managedLoginLinks.status.revoked': '無効化済み',
+  'lumen.managedLoginLinks.status.used': '使用済み',
+  'lumen.managedLoginLinks.title': '使い切りログインリンク',
+  'lumen.managedLoginLinks.updateFailure':
+    'ログインリンクを更新できませんでした。',
+  'lumen.managedLoginLinks.what': 'ログインリンク',
+  'lumen.managedMaturity.description':
+    '作品の閲覧とリクエストに制限が適用されます。制限を設定すると、米国の公認レーティングがない作品は閲覧もリクエストもできません。',
+  'lumen.managedMaturity.loading': '年齢制限を読み込み中…',
+  'lumen.managedMaturity.movieMaturityRatingLimit': '映画のレーティング上限',
+  'lumen.managedMaturity.noLimit': '制限なし',
+  'lumen.managedMaturity.save': '年齢制限を保存',
+  'lumen.managedMaturity.saveFailure': '年齢制限を保存できませんでした。',
+  'lumen.managedMaturity.saved': '年齢制限を保存しました。',
+  'lumen.managedMaturity.tvMaturityRatingLimit': 'シリーズのレーティング上限',
+  'lumen.managedMaturity.what': '年齢制限',
+  'lumen.managedMediaCategories.accountOverrides':
+    'アカウント個別の設定を使用しています。',
+  'lumen.managedMediaCategories.confirmFailure':
+    '保存された設定を確認できませんでした。現在の設定値を確認して、もう一度お試しください。',
+  'lumen.managedMediaCategories.hide': '非表示',
+  'lumen.managedMediaCategories.indexerDetails': 'インデクサーの詳細',
+  'lumen.managedMediaCategories.indexerDisabled':
+    'インデクサーの詳細はサーバー側で無効になっています。',
+  'lumen.managedMediaCategories.indexerFailure':
+    'インデクサーの表示設定を保存できませんでした。',
+  'lumen.managedMediaCategories.indexerSaved':
+    'インデクサーの表示設定を保存しました。',
+  'lumen.managedMediaCategories.loading': 'メディアカテゴリを読み込み中…',
+  'lumen.managedMediaCategories.restore': 'サーバーの既定値に戻す',
+  'lumen.managedMediaCategories.retry': '再試行',
+  'lumen.managedMediaCategories.save': 'カテゴリを保存',
+  'lumen.managedMediaCategories.saveFailure':
+    'メディアカテゴリを保存できませんでした。',
+  'lumen.managedMediaCategories.saved': 'メディアカテゴリを保存しました。',
+  'lumen.managedMediaCategories.serverDefaults':
+    'サーバーの既定値を使用しています。',
+  'lumen.managedMediaCategories.show': '表示',
+  'lumen.managedMediaCategories.useDefault': 'サーバーの既定値を使う',
+  'lumen.managedMediaCategories.what': 'メディアカテゴリ',
+  'lumen.managedPassword.confirmPassword': '新しいローカルパスワード（確認）',
+  'lumen.managedPassword.description':
+    '{name} の SeerrNG ローカルログイン用パスワードを新しく設定します。',
+  'lumen.managedPassword.mismatch':
+    '8文字以上の同じパスワードを両方の欄に入力してください。',
+  'lumen.managedPassword.newPassword': '新しいローカルパスワード',
+  'lumen.managedPassword.save': 'ローカルパスワードを保存',
+  'lumen.managedPassword.saveFailure':
+    'ローカルパスワードを保存できませんでした。',
+  'lumen.managedPassword.saved': 'ローカルパスワードを保存しました。',
+  'lumen.managedQuotas.allTime': '全期間',
+  'lumen.managedQuotas.bothValues':
+    '両方の欄に値を入力してください。サーバーの既定値を使う場合は、両方の欄を空にしてください。',
+  'lumen.managedQuotas.category.book': '本',
+  'lumen.managedQuotas.category.comic': 'コミック',
+  'lumen.managedQuotas.category.magazine': '雑誌',
+  'lumen.managedQuotas.category.movie': '映画',
+  'lumen.managedQuotas.category.music': 'ミュージック',
+  'lumen.managedQuotas.category.software': 'ソフトウェア',
+  'lumen.managedQuotas.category.tv': 'シリーズ',
+  'lumen.managedQuotas.confirmFailure':
+    '保存したリクエスト上限を確認できませんでした。現在の設定値を確認して、もう一度お試しください。',
+  'lumen.managedQuotas.days': '対象期間（日数）',
+  'lumen.managedQuotas.description':
+    '両方の欄を空欄にすると、サーバーの既定値が適用されます。',
+  'lumen.managedQuotas.limit': 'リクエスト件数の上限',
+  'lumen.managedQuotas.loading': 'リクエスト上限を読み込み中…',
+  'lumen.managedQuotas.mediaType': 'メディアの種類',
+  'lumen.managedQuotas.perDay': '{count}日あたり',
+  'lumen.managedQuotas.perDays': '{count}日あたり',
+  'lumen.managedQuotas.requestWindow': '{window}{count}件',
+  'lumen.managedQuotas.requestsWindow': '{window}{count}件',
+  'lumen.managedQuotas.save': '上限を保存',
+  'lumen.managedQuotas.saveFailure': 'リクエスト上限を保存できませんでした。',
+  'lumen.managedQuotas.saved': 'リクエスト上限を保存しました。',
+  'lumen.managedQuotas.serverDefault': 'サーバーの既定値：{value}',
+  'lumen.managedQuotas.unlimited': 'リクエスト件数は無制限',
+  'lumen.managedQuotas.what': 'リクエスト上限',
+  'lumen.managedTvAccess.everyone': '全員が利用可能',
+  'lumen.managedTvAccess.loading': 'シリーズのリクエスト権限を読み込み中…',
+  'lumen.managedTvAccess.refresh': '権限を更新',
+  'lumen.managedTvAccess.requested': '申請日：{date}',
+  'lumen.managedTvAccess.review': 'シリーズのリクエスト権限の申請を確認',
+  'lumen.managedTvAccess.status.approved': '承認済み・無効',
+  'lumen.managedTvAccess.status.denied': '申請が却下されました',
+  'lumen.managedTvAccess.status.enabled': 'このアカウントで利用可能',
+  'lumen.managedTvAccess.status.off': '承認が必要',
+  'lumen.managedTvAccess.status.pending': '承認待ち',
+  'lumen.managedTvAccess.title': 'シリーズのリクエスト権限',
+  'lumen.me.accountSettings': 'アカウント設定',
+  'lumen.me.appearance': '外観',
+  'lumen.me.darkDefault': '既定はダークモードです',
+  'lumen.me.discoverRows': '「見つける」の表示列',
+  'lumen.me.fullSeerrNG': 'SeerrNG フル版',
+  'lumen.me.mediaServer': 'メディアサーバー：{name}',
+  'lumen.me.mediaServerAdmin': '管理者が lumen-config.json で設定',
+  'lumen.me.mediaServerFollows': 'SeerrNG のメディアサーバー設定に従う',
+  'lumen.me.more': 'その他',
+  'lumen.me.myProfile': '自分のプロフィール',
+  'lumen.me.narratorHelp':
+    'オフ：リクエストボタンを押すだけで、利用可能な中から最適な音源をリクエストできます',
+  'lumen.me.narratorTitle': 'オーディオブックの朗読者を選ぶ',
+  'lumen.me.open': '開く',
+  'lumen.me.openLink': '{resource}を開く',
+  'lumen.me.preferencesSaveFailure':
+    'Lumen の設定をアカウントに同期できませんでした。',
+  'lumen.me.quickRequestHover':
+    'ポスターにカーソルを合わせると、開かずにリクエストボタンを表示できます',
+  'lumen.me.quickRequestTitle': 'ポスターからすばやくリクエスト',
+  'lumen.me.quickRequestTouch':
+    '各ポスターの + をタップすると、開かずにリクエストできます',
+  'lumen.me.releaseCalendar': 'リリースカレンダー',
+  'lumen.me.requestOptionsHelp':
+    'オフ：ポスターのリクエストボタンでは、既定のサーバー、品質、フォルダーを使用します',
+  'lumen.me.requestOptionsTitle':
+    'クイックリクエスト時にサーバーとフォルダーを選ぶ',
+  'lumen.me.requesting': 'リクエスト',
+  'lumen.me.reset': 'リセット',
+  'lumen.me.resetDefaults': '既定値に戻す',
+  'lumen.me.resetDefaultsQuestion': '初期設定に戻しますか？',
+  'lumen.me.retry': '再試行',
+  'lumen.me.row.audiobooks': '人気のオーディオブック',
+  'lumen.me.row.books': '人気の本',
+  'lumen.me.row.comingSoon': '近日公開',
+  'lumen.me.row.genres': 'ジャンルから探す',
+  'lumen.me.row.hero': '今人気の作品',
+  'lumen.me.row.newOnServer': '{server}に新しく追加',
+  'lumen.me.row.popularSeries': '人気のシリーズ',
+  'lumen.me.row.trendingMovies': '話題の映画',
+  'lumen.me.setByAdmin': '管理者が設定',
+  'lumen.admin.animeShortcut':
+    '「シリーズ」に「アニメ」へのショートカットを追加',
+  'lumen.admin.animeShortcutHelp':
+    'メンバーは「あなた」でこのショートカットを非表示にできます。作品へのアクセス権は変わりません。',
+  'lumen.me.showAnime': '「シリーズ」に「アニメ」を表示',
+  'lumen.me.showBooksHelp': 'オフ：Lumen には映画とシリーズのみが表示されます',
+  'lumen.me.showBooksTitle': '本とオーディオブックを表示',
+  'lumen.me.signOut': 'ログアウト',
+  'lumen.me.signOutFailure':
+    'ログアウトできませんでした。もう一度お試しください。',
+  'lumen.me.signedInTo': 'SeerrNG にログイン済み',
+  'lumen.me.theme': 'テーマ',
+  'lumen.me.theme.dark': 'ダーク',
+  'lumen.me.theme.light': 'ライト',
+  'lumen.me.theme.system': '端末の設定',
+  'lumen.me.wholeSeriesHelp':
+    'オフ：リクエストのたびに自分でシーズンを選びます',
+  'lumen.me.wholeSeriesTitle': '既定で全シーズンをリクエスト',
+  'lumen.mediaCategory.sports': 'スポーツ',
+  'lumen.mediaServerConnection.analyzePlayback': '再生時にメディアを分析',
+  'lumen.mediaServerConnection.bridgeFailed':
+    'ブリッジログインの設定を変更できませんでした。Jellyfin が接続されていて、メディアサーバーでのログインが有効になっているか確認してください。',
+  'lumen.mediaServerConnection.bridgeSaved':
+    'ブリッジログインの設定を保存しました。',
+  'lumen.mediaServerConnection.chooseConnection': '接続先を選択',
+  'lumen.mediaServerConnection.connection': '{provider} の接続',
+  'lumen.mediaServerConnection.confirmFailure':
+    '保存した接続設定を確認できませんでした。',
+  'lumen.mediaServerConnection.discover': 'Plex サーバーを探す',
+  'lumen.mediaServerConnection.discoverFailed':
+    'Plex サーバーを検出できませんでした。もう一度検索するか、アドレスを手動で入力してください。',
+  'lumen.mediaServerConnection.discoveredConnection': '検出された Plex 接続',
+  'lumen.mediaServerConnection.enableBridge':
+    'Jellyfin ブリッジログインを有効にする',
+  'lumen.mediaServerConnection.enterAddress':
+    'アドレスを手動で入力するか、もう一度検索してください。',
+  'lumen.mediaServerConnection.field.apiKey': 'サーバーの API キー',
+  'lumen.mediaServerConnection.field.externalHostname': 'サーバーの外部 URL',
+  'lumen.mediaServerConnection.field.ip': 'サーバーのホスト名',
+  'lumen.mediaServerConnection.field.jellyfinForgotPasswordUrl':
+    'パスワード再設定 URL',
+  'lumen.mediaServerConnection.field.port': 'サーバーのポート',
+  'lumen.mediaServerConnection.field.urlBase': 'サーバーのベースパス',
+  'lumen.mediaServerConnection.field.webAppUrl': 'Plex Web アプリの URL',
+  'lumen.mediaServerConnection.local': 'ローカル',
+  'lumen.mediaServerConnection.noServers':
+    'Plex サーバーが見つかりませんでした。',
+  'lumen.mediaServerConnection.recommended': '推奨',
+  'lumen.mediaServerConnection.remote': 'リモート',
+  'lumen.mediaServerConnection.saveConnection': '{provider} の接続を保存',
+  'lumen.mediaServerConnection.saveFailed':
+    '{provider} の接続を保存できませんでした。アドレスと認証情報を確認し、もう一度お試しください。',
+  'lumen.mediaServerConnection.saved': '接続設定を保存しました。',
+  'lumen.mediaServerConnection.savedKey': '保存済みのキー',
+  'lumen.mediaServerConnection.tautulliField.apiKey': 'Tautulli の API キー',
+  'lumen.mediaServerConnection.tautulliField.externalHostname':
+    'Tautulli の外部 URL',
+  'lumen.mediaServerConnection.tautulliField.ip': 'Tautulli のホスト名',
+  'lumen.mediaServerConnection.tautulliField.port': 'Tautulli のポート',
+  'lumen.mediaServerConnection.tautulliField.urlBase': 'Tautulli のベースパス',
+  'lumen.mediaServerConnection.unreachable':
+    '検出された Plex の接続先には、いずれも接続できません。',
+  'lumen.mediaServerConnection.unreachableShort': '接続不可',
+  'lumen.mediaServerConnection.useHttps': 'HTTPS を使用',
+  'lumen.mediaServerConnection.useHttpsTautulli': 'Tautulli に HTTPS を使用',
+  'lumen.metadata.bookshelfCatalog': 'Bookshelf カタログ',
+  'lumen.metadata.bookshelfCatalogHelp':
+    'Hardcover へのアクセスは、接続先の BookshelfNG または rreading-glasses サーバーで設定します。共有ホスティングのエンドポイントでは、上流サービスの認証情報はエンドポイント側で管理されます。',
+  'lumen.metadata.connected': '接続済み',
+  'lumen.metadata.credentials': 'メタデータの認証情報',
+  'lumen.metadata.credentialsSaveFailed':
+    'メタデータの認証情報を保存できませんでした。',
+  'lumen.metadata.credentialsSaved': 'メタデータの認証情報を保存しました。',
+  'lumen.metadata.failed': '失敗',
+  'lumen.metadata.field.anime': 'アニメのメタデータ提供元',
+  'lumen.metadata.field.bookCatalogProvider': '優先する書籍カタログ',
+  'lumen.metadata.field.languages': '許可する本の言語',
+  'lumen.metadata.field.maxConcurrentRequests': '同時リクエストの上限',
+  'lumen.metadata.field.maxRequestsPerSecond': '1秒あたりのリクエスト上限',
+  'lumen.metadata.field.tv': 'テレビ番組のメタデータ提供元',
+  'lumen.metadata.invalidValues':
+    '値は対応範囲内で、言語コードは指定の形式で入力してください。',
+  'lumen.metadata.loadingCredentials': '認証情報を読み込み中…',
+  'lumen.metadata.notTested': '未テスト',
+  'lumen.metadata.providers': '提供元',
+  'lumen.metadata.removeSaved': '保存済みの情報を削除',
+  'lumen.metadata.save': '保存',
+  'lumen.metadata.saveCredentials': 'メタデータの認証情報を保存',
+  'lumen.metadata.saveFailed': 'メタデータ設定を保存できませんでした。',
+  'lumen.metadata.confirmFailed':
+    '保存済みのメタデータ設定を確認できませんでした。',
+  'lumen.metadata.saved': '設定を保存しました。',
+  'lumen.metadata.savedCredential': '保存済みの認証情報',
+  'lumen.metadata.section.books': '本の言語制限',
+  'lumen.metadata.section.music': 'ミュージックのメタデータ',
+  'lumen.metadata.section.video': 'テレビ番組とアニメ',
+  'lumen.metadata.test': 'テスト',
+  'lumen.metadata.testFailed': 'メタデータ提供元をテストできませんでした。',
+  'lumen.metadata.title': 'メタデータ提供元',
+  'lumen.metadata.help.video':
+    'テレビ番組とアニメのメタデータ提供元を選択します。',
+  'lumen.metadata.help.music':
+    'Cover Art Archive へのリクエスト上限を設定し、ミュージックの提供元2つをテストします。',
+  'lumen.metadata.help.books':
+    'eng、fre、ger などの3文字の言語コードを、カンマ区切りで最大50個まで入力できます。空欄にすると、すべての言語が許可されます。言語を制限する場合は、許可された言語の版が確認できる本のみリクエストできます。',
+  'lumen.metadata.credential.comicVineApiKey': 'ComicVine API キー',
+  'lumen.metadata.credential.metronToken': 'Metron API トークン',
+  'lumen.metadata.credential.googleBooksApiKey': 'Google Books API キー',
+  'lumen.metadata.credential.youtubeApiKey': 'YouTube Data API キー',
+  'lumen.metadata.loadingSettings': '設定を読み込み中…',
+  'lumen.metadata.loadFailedTitle': 'メタデータ設定を読み込めませんでした。',
+  'lumen.metadata.credentialsLoadFailedTitle':
+    'メタデータの認証情報を読み込めませんでした。',
+  'lumen.migration.addServiceFirst':
+    'ライブラリを移行するには、SeerrNG のサービス設定で BookshelfNG サービスを追加してください。',
+  'lumen.migration.allCurrentFolders': '現在のすべてのフォルダー',
+  'lumen.migration.alreadyAtDestination': '移行先に配置済み',
+  'lumen.migration.audiobooks': 'オーディオブック',
+  'lumen.migration.authorFileCounts':
+    'メディア {media}件 · サイドカーファイル {sidecars}件 · 不足 {missing}件',
+  'lumen.migration.authorPages': '著者ページ',
+  'lumen.migration.authors': '著者',
+  'lumen.migration.availableSpace': '空き容量：{space}。',
+  'lumen.migration.books': '本',
+  'lumen.migration.bookshelfLibrary': 'Bookshelf ライブラリ',
+  'lumen.migration.bookshelfService': 'Bookshelf サービス',
+  'lumen.migration.bookshelfServices': 'Bookshelf サービス',
+  'lumen.migration.cannotStart':
+    'このプレビューからは移動を開始できません。表示された競合と警告を確認してください。',
+  'lumen.migration.chooseRootFolder': 'ルートフォルダーを選択',
+  'lumen.migration.clearSelection': '選択を解除',
+  'lumen.migration.confirmMove':
+    'プレビューを確認しました。BookshelfNG でこれらのファイルを移動します。',
+  'lumen.migration.conflict': '競合：{message}',
+  'lumen.migration.contacting': 'BookshelfNG に接続中…',
+  'lumen.migration.currentFolder': '現在のフォルダー',
+  'lumen.migration.description':
+    '同じ BookshelfNG データベース内のルートフォルダー間で、本やオーディオブックのファイルを移動します。移動を確定する前に、プレビューでファイル、競合、ディスクの空き容量を確認できます。',
+  'lumen.migration.destinationRootFolder': '移動先のルートフォルダー',
+  'lumen.migration.filterAuthors': '著者を絞り込む',
+  'lumen.migration.libraryLoadFailed':
+    'Bookshelf ライブラリを読み込めませんでした',
+  'lumen.migration.libraryLoading': 'Bookshelf ライブラリを読み込み中…',
+  'lumen.migration.mediaFormat': 'メディア形式',
+  'lumen.migration.movePreview': '移動プレビュー',
+  'lumen.migration.moveStatus': '移動 {id}：{status}',
+  'lumen.migration.nextPage': '次のページ',
+  'lumen.migration.noAuthorsMatch': '絞り込み条件に一致する著者はいません。',
+  'lumen.migration.noIndividualFiles':
+    'BookshelfNG からの応答に個別のファイル情報が含まれていませんでした。',
+  'lumen.migration.pageOf': '{page} / {total} ページ',
+  'lumen.migration.previewCounts':
+    '著者 {authors} 人 · メディアファイル {media} 件 · サイドカーファイル {sidecars} 件 · 見つからないためスキップするファイル {missing} 件',
+  'lumen.migration.previewFailed': '移動をプレビューできませんでした。',
+  'lumen.migration.previewMove': '移動をプレビュー',
+  'lumen.migration.previousPage': '前のページ',
+  'lumen.migration.registeredFiles': '登録済みファイル {count} 件',
+  'lumen.migration.requiredSpace': 'コピーに必要な容量：{space}。',
+  'lumen.migration.retry': '再試行',
+  'lumen.migration.reviewAuthorsFiles': '著者とファイルを確認',
+  'lumen.migration.selectAuthor': '{name}を選択',
+  'lumen.migration.selectMatchingAuthors': '条件に一致する著者を選択',
+  'lumen.migration.selectedAuthors':
+    '{count} 人の著者を選択中。1 回の処理につき最大 1,000 人まで選択できます。',
+  'lumen.migration.servicesLoadFailed':
+    'Bookshelf サービスを読み込めませんでした',
+  'lumen.migration.servicesLoading': 'Bookshelf サービスを読み込み中…',
+  'lumen.migration.spaceUnavailable':
+    '移動先の空き容量を取得できませんでした。',
+  'lumen.migration.startFailed':
+    '移動を開始できませんでした。プレビューをやり直す前に、BookshelfNG を確認してください。',
+  'lumen.migration.startMove': '移動を開始',
+  'lumen.migration.statusRefreshFailed':
+    'ステータスを更新できませんでした。BookshelfNG はまだファイルを移動している可能性があります。',
+  'lumen.migration.title': 'Bookshelf ライブラリのパス移行',
+  'lumen.migration.tooManyAuthors':
+    'BookshelfNG から先頭の10,000件の著者情報が返されました。一括選択する前に一覧を絞り込んでください。',
+  'lumen.migration.warning': '警告：{message}',
+  'lumen.movie.action.request': 'リクエスト',
+  'lumen.movie.action.request4k': '4Kでリクエスト',
+  'lumen.movie.action.request4kApproval': '4K版の承認を申請',
+  'lumen.movie.3d.available': '3D版がライブラリにあります',
+  'lumen.movie.3d.downloading': '3D版をダウンロード中',
+  'lumen.movie.3d.request': '3Dでリクエスト',
+  'lumen.movie.3d.requested': '3D版をリクエスト済み',
+  'lumen.movie.3d.sent': '3D版のリクエストを送信しました',
+  'lumen.movie.action.requestApproval': '承認を申請',
+  'lumen.movie.action.requestOnRelease': 'リクエスト · 公開時にダウンロード',
+  'lumen.movie.fact.budget': '製作費',
+  'lumen.movie.fact.collection': 'コレクション',
+  'lumen.movie.fact.director': '監督',
+  'lumen.movie.fact.notYet': '未公開',
+  'lumen.movie.fact.originalLanguage': '原語',
+  'lumen.movie.fact.productionCountries': '製作国',
+  'lumen.movie.fact.productionStudios': '製作会社',
+  'lumen.movie.fact.rated': '年齢区分',
+  'lumen.movie.fact.releaseDates': '公開日',
+  'lumen.movie.fact.released': '公開済み',
+  'lumen.movie.fact.requested': 'リクエスト済み',
+  'lumen.movie.fact.revenue': '興行収入',
+  'lumen.movie.fact.runtime': '上映時間',
+  'lumen.movie.fact.status': 'ステータス',
+  'lumen.movie.fact.streamingProviders': '配信サービス',
+  'lumen.movie.playbackUnavailable': '4Kで再生できません。',
+  'lumen.movie.watch4kOn': '{server} で4K視聴',
+  'lumen.movie.policy.cancel': 'キャンセル',
+  'lumen.movie.policy.requestAnyway': 'それでもリクエスト',
+  'lumen.movie.policy.title': '配信作品のリクエストポリシー',
+  'lumen.movie.recommendations': 'おすすめ',
+  'lumen.movie.relatedTitles': '関連作品',
+  'lumen.movie.similar': '似ている映画',
+  'lumen.movie.theaters': '{date} 劇場公開',
+  'lumen.music.albumLoadFailure': 'アルバムを読み込めませんでした',
+  'lumen.music.albums': 'アルバム',
+  'lumen.music.anyQuality': '音質を問わない',
+  'lumen.music.anyReleaseType': 'リリース形式を問わない',
+  'lumen.music.applyFilters': 'ミュージックのフィルターを適用',
+  'lumen.music.artistLoadFailure': 'このアーティストを読み込めませんでした',
+  'lumen.music.similarArtists': '似ているアーティスト',
+  'lumen.music.artistMatch': 'アーティストの一致条件',
+  'lumen.music.clearExactArtist': 'アーティストの完全一致を解除',
+  'lumen.music.clearFilters': 'ミュージックのフィルターを解除',
+  'lumen.music.clearGenre': 'ジャンル「{genre}」を解除',
+  'lumen.music.collectorPicks': 'コレクターのおすすめ',
+  'lumen.music.discoveryFilters': '音楽を探すためのフィルター',
+  'lumen.music.durationMinutes': '{duration}分',
+  'lumen.music.eps': 'EP',
+  'lumen.music.fact.artist': 'アーティスト',
+  'lumen.music.fact.from': '出身地',
+  'lumen.music.fact.label': 'レーベル',
+  'lumen.music.fact.released': 'リリース日',
+  'lumen.music.fact.type': '形式',
+  'lumen.music.filter.artist': 'アーティスト',
+  'lumen.music.filter.genre': 'ジャンル',
+  'lumen.music.filter.releasedFrom': 'リリース日（開始）',
+  'lumen.music.filter.releasedThrough': 'リリース日（終了）',
+  'lumen.music.filterByArtist': 'アーティストで絞り込む',
+  'lumen.music.importPlaylist': 'プレイリストをインポート',
+  'lumen.music.inLibrary': 'ライブラリに追加済み',
+  'lumen.music.loadFailureTitle': 'ミュージックを読み込めませんでした',
+  'lumen.music.loadMoreFailure': '続きを読み込めませんでした。',
+  'lumen.music.loading': '読み込み中…',
+  'lumen.music.loadingMore': '続きを読み込み中…',
+  'lumen.music.noMatchingArtists':
+    '一致するアーティストが見つかりませんでした。',
+  'lumen.music.noReleases': '掲載されているリリースはありません',
+  'lumen.music.showAll': 'すべて表示',
+  'lumen.music.showLess': '表示を減らす',
+  'lumen.music.nothingHere': '表示する項目がありません',
+  'lumen.music.plays': '{count}回再生',
+  'lumen.music.releaseCountMany': 'リリース{count}件',
+  'lumen.music.releaseCountOne': 'リリース{count}件',
+  'lumen.music.releaseType.album': 'アルバム',
+  'lumen.music.releaseType.audio drama': 'オーディオドラマ',
+  'lumen.music.releaseType.audiobook': 'オーディオブック',
+  'lumen.music.releaseType.broadcast': '放送',
+  'lumen.music.releaseType.compilation': 'コンピレーション',
+  'lumen.music.releaseType.demo': 'デモ',
+  'lumen.music.releaseType.dj-mix': 'DJミックス',
+  'lumen.music.releaseType.ep': 'EP',
+  'lumen.music.releaseType.field recording': 'フィールドレコーディング',
+  'lumen.music.releaseType.interview': 'インタビュー',
+  'lumen.music.releaseType.live': 'ライブ',
+  'lumen.music.releaseType.mixtape/street': 'ミックステープ／ストリート',
+  'lumen.music.releaseType.other': 'その他',
+  'lumen.music.releaseType.remix': 'リミックス',
+  'lumen.music.releaseType.single': 'シングル',
+  'lumen.music.releaseType.soundtrack': 'サウンドトラック',
+  'lumen.music.releaseType.spokenword': 'スポークンワード',
+  'lumen.music.releaseTypeHint': '別のリリースタイプをお試しください。',
+  'lumen.music.releaseTypes': 'リリースタイプ',
+  'lumen.music.requestAlbum': 'アルバムをリクエスト',
+  'lumen.music.listenOn': '{server}で聴く',
+  'lumen.music.retry': '再試行',
+  'lumen.music.retryArtistLookup': 'アーティスト検索を再試行',
+  'lumen.music.searchHint':
+    '検索語を減らすか、アーティスト名だけで検索してみてください。',
+  'lumen.music.searchPlaceholder': 'アルバムやアーティストを検索…',
+  'lumen.music.showMore': 'もっと表示',
+  'lumen.music.sinceYear': '{year}年以降',
+  'lumen.music.singles': 'シングル',
+  'lumen.music.sort': '並べ替え',
+  'lumen.music.sort.leastPlayed': '再生回数が少ない順',
+  'lumen.music.sort.month': '今月',
+  'lumen.music.sort.monthAscending': '今月（昇順）',
+  'lumen.music.sort.mostPlayed': '再生回数が多い順',
+  'lumen.music.sort.newest': '新しい順',
+  'lumen.music.sort.oldest': '古い順',
+  'lumen.music.sort.recommended': 'おすすめ順',
+  'lumen.music.sort.recommendedAscending': 'おすすめ（昇順）',
+  'lumen.music.sort.week': '今週',
+  'lumen.music.sort.weekAscending': '今週（昇順）',
+  'lumen.music.sort.year': '今年',
+  'lumen.music.sort.yearAscending': '今年（昇順）',
+  'lumen.music.subtitle':
+    'リクエストしたアルバムが音楽ライブラリに追加されます。',
+  'lumen.music.title': 'ミュージック',
+  'lumen.music.oneSong': '1曲',
+  'lumen.music.playCount': '{count}回再生',
+  'lumen.music.playCount.zero': '{count}回再生',
+  'lumen.music.playCount.one': '{count}回再生',
+  'lumen.music.playCount.two': '{count}回再生',
+  'lumen.music.playCount.few': '{count}回再生',
+  'lumen.music.playCount.many': '{count}回再生',
+  'lumen.music.playCount.other': '{count}回再生',
+  'lumen.music.trackCountMany': '{count}トラック',
+  'lumen.music.trackCountOne': '{count}トラック',
+  'lumen.music.trackRequests': 'トラックのリクエスト',
+  'lumen.music.tracks': 'トラック',
+  'lumen.music.useArtistText': '入力したアーティスト名を使う',
+  'lumen.music.viewDiscography': 'ディスコグラフィーを見る',
+  'lumen.music.viewArtists': 'アーティストを見る',
+  'lumen.music.albumArtist': 'アルバムアーティスト',
+  'lumen.music.trackArtist': 'トラックアーティスト',
+  'lumen.myMedia.catalogMatches': 'カタログの一致件数',
+  'lumen.myMedia.couldNotLoad': '{what}を読み込めませんでした',
+  'lumen.myMedia.enableWrites': '自分のメディアから視聴記録を更新しますか？',
+  'lumen.myMedia.enableWritesLink': '連携アカウントで書き込みを許可',
+  'lumen.myMedia.invalidAccounts': '連携アカウントの応答が無効です。',
+  'lumen.myMedia.invalidLibrary': 'ライブラリの応答が無効です。',
+  'lumen.myMedia.manageAccounts': '連携アカウントを管理',
+  'lumen.myMedia.noLibraries':
+    '利用できるメディアサーバーのライブラリがありません。',
+  'lumen.myMedia.noSource':
+    'ライブラリを閲覧するには、メディアサーバーまたは視聴記録用アカウントを連携してください。',
+  'lumen.myMedia.pages': 'ライブラリのページ',
+  'lumen.myMedia.scan': 'ライブラリをスキャン',
+  'lumen.myMedia.scanFailed':
+    'ライブラリをスキャンできませんでした。もう一度お試しください。',
+  'lumen.myMedia.scanInvalidNext':
+    'ライブラリのスキャンで返された次のページが無効です。',
+  'lumen.myMedia.tracking.cancel': 'キャンセル',
+  'lumen.myMedia.tracking.confirmBody':
+    '連携した視聴記録用アカウントで「{title}」の視聴状況を更新しますか？',
+  'lumen.myMedia.tracking.confirmFailed':
+    '視聴記録が更新されたか確認できませんでした。再試行する前にアカウントを確認してください。',
+  'lumen.myMedia.tracking.episode': 'エピソードを記録中',
+  'lumen.myMedia.tracking.episodeConfirmBody':
+    '「{title}」のシーズン{season}・第{episode}話の視聴済みマークを外しますか？',
+  'lumen.myMedia.tracking.episodeConfirmTitle':
+    'エピソードを未視聴にしますか？',
+  'lumen.myMedia.tracking.episodesWatched': '視聴済みエピソード',
+  'lumen.myMedia.tracking.individualEpisodes': 'エピソードごとに視聴状況を記録',
+  'lumen.myMedia.tracking.invalidEpisodes': 'エピソード一覧の応答が無効です。',
+  'lumen.myMedia.tracking.invalidSeasons': 'シーズン一覧の応答が無効です。',
+  'lumen.myMedia.tracking.invalidStatus':
+    '連携サービスからの視聴状況の応答が無効です。',
+  'lumen.myMedia.tracking.loadingEpisodes': 'エピソードを読み込み中…',
+  'lumen.myMedia.tracking.loadingSeasons': 'シーズンを読み込み中…',
+  'lumen.myMedia.tracking.loadingStatus':
+    '連携サービスでのエピソードの視聴状況を読み込み中…',
+  'lumen.myMedia.tracking.markEpisodeUnwatched': 'エピソードを未視聴にする',
+  'lumen.myMedia.tracking.markEpisodeWatched': 'エピソードを視聴済みにする',
+  'lumen.myMedia.tracking.markUnwatched': '未視聴にする',
+  'lumen.myMedia.tracking.markWatched': '視聴済みにする',
+  'lumen.myMedia.tracking.noEpisodes': '利用できるエピソードがありません。',
+  'lumen.myMedia.tracking.noSeasons': '利用できるシーズンがありません。',
+  'lumen.myMedia.tracking.notConfirmed':
+    '連携サービスで更新が確認されませんでした。再試行する前に、アカウントを確認してください。',
+  'lumen.myMedia.tracking.pending':
+    '連携サービスで更新を処理中です。再試行する前に、アカウントを確認してください。',
+  'lumen.myMedia.tracking.providerEpisodeStatus':
+    '連携サービスでのエピソードの視聴状況',
+  'lumen.myMedia.tracking.rating': '評価（0～10）',
+  'lumen.myMedia.tracking.rejected': '視聴記録の更新が拒否されました。',
+  'lumen.myMedia.tracking.saveProgress': '視聴の進み具合を保存',
+  'lumen.myMedia.tracking.saveRating': '評価を保存',
+  'lumen.myMedia.tracking.season': '視聴記録の対象シーズン',
+  'lumen.myMedia.tracking.seasonEpisodes': 'シーズンのエピソード',
+  'lumen.myMedia.tracking.seriesSeasons': 'シリーズのシーズン',
+  'lumen.myMedia.tracking.unavailable': '視聴状況を取得できません。',
+  'lumen.myMedia.tracking.unwatched': '連携サービスでは未視聴です。',
+  'lumen.myMedia.tracking.unwatchedConfirmTitle': '未視聴にしますか？',
+  'lumen.myMedia.tracking.update': '視聴記録を更新',
+  'lumen.myMedia.tracking.updated': '連携サービスの視聴記録を更新しました。',
+  'lumen.myMedia.tracking.watched': '連携サービスでは視聴済みです。',
+  'lumen.myMedia.tracking.watchedConfirmTitle': '視聴済みにしますか？',
+  'lumen.myMedia.yourLibrary': 'あなたのライブラリ',
+  'lumen.nav.administration': '管理',
+  'lumen.nav.comicsManga': 'コミック・マンガ',
+  'lumen.nav.games': 'ゲーム',
+  'lumen.manageVideo.open': '管理',
+  'lumen.manageVideo.title': '{title}の管理',
+  'lumen.manageVideo.notAvailable': '利用できません',
+  'lumen.manageVideo.mediaFormat': 'メディアと形式',
+  'lumen.manageVideo.movie': '映画',
+  'lumen.manageVideo.series': 'シリーズ',
+  'lumen.manageVideo.releaseDate': '公開日',
+  'lumen.manageVideo.runtime': '再生時間',
+  'lumen.manageVideo.genres': 'ジャンル',
+  'lumen.manageVideo.director': '監督',
+  'lumen.manageVideo.creator': '原案',
+  'lumen.manageVideo.studio': '制作スタジオ',
+  'lumen.manageVideo.network': '放送局',
+  'lumen.manageVideo.titleDetails': '作品の詳細',
+  'lumen.manageVideo.pending': 'リクエスト済み',
+  'lumen.manageVideo.processing': '処理中',
+  'lumen.manageVideo.partial': '一部利用可能',
+  'lumen.manageVideo.available': '利用可能',
+  'lumen.manageVideo.blocklisted': 'ブロックリスト登録済み',
+  'lumen.manageVideo.unknown': '不明',
+  'lumen.manageVideo.waitingApproval': '承認待ち',
+  'lumen.manageVideo.approved': '承認済み',
+  'lumen.manageVideo.declined': '却下済み',
+  'lumen.manageVideo.failed': '失敗',
+  'lumen.manageVideo.completed': '完了',
+  'lumen.manageVideo.availability': '利用状況',
+  'lumen.manageVideo.requests': 'リクエスト',
+  'lumen.manageVideo.noRequests': 'この作品に紐づくリクエストはありません。',
+  'lumen.manageVideo.unknownUser': '不明なユーザー',
+  'lumen.manageVideo.openRequests': '該当するリクエストを開く',
+  'lumen.manageVideo.downloads': 'ダウンロード',
+  'lumen.manageVideo.episodeDownloadTitle':
+    '{title}：シーズン{seasonNumber} 第{episodeNumber}話',
+  'lumen.manageVideo.services': 'サービス',
+  'lumen.manageVideo.openService': '{service}で開く',
+  'lumen.manageVideo.library': '確認済みのライブラリ',
+  'lumen.manageVideo.libraryFailed':
+    '一部のライブラリサービスを確認できませんでした。',
+  'lumen.manageVideo.libraryLoading': '設定済みのライブラリサービスを確認中…',
+  'lumen.manageVideo.retry': '再試行',
+  'lumen.manageVideo.copyCount': 'ライブラリ内の確認済みコピー：{count}件',
+  'lumen.manageVideo.noCopies': 'ライブラリ内に確認済みのコピーはありません。',
+  'lumen.manageVideo.deleteFromLibrary': 'ライブラリから削除',
+  'lumen.manageVideo.clearStale': '{quality}の古い利用状況をリセット',
+  'lumen.manageVideo.confirmRemoveTitle': 'ライブラリから削除しますか？',
+  'lumen.manageVideo.confirmRemoveBody':
+    '以下の確認済みコピーは、ファイルごと完全に削除されます。この操作は取り消せません。',
+  'lumen.manageVideo.confirmClearTitle': '古い利用状況をリセットしますか？',
+  'lumen.manageVideo.confirmClearBody':
+    '古いことが確認された利用状況だけをリセットします。メディアファイルやリクエストは削除されません。',
+  'lumen.manageVideo.clearQuality':
+    '「{title}」の{quality}の利用状況をリセットしますか？',
+  'lumen.manageVideo.delete': '確認済みコピーを削除',
+  'lumen.manageVideo.clear': '利用状況をリセット',
+  'lumen.manageVideo.cancel': 'キャンセル',
+  'lumen.manageVideo.working': '処理中…',
+  'lumen.manageVideo.planChanged':
+    '確認済みのライブラリの状態が変わりました。作業プランを更新し、内容をもう一度確認してください。',
+  'lumen.manageVideo.actionFailed':
+    '操作に失敗しました。ライブラリ計画を再読み込みして、もう一度お試しください。',
+  'lumen.manageVideo.deleteRequest': 'リクエストを削除',
+  'lumen.manageVideo.deleteRequestAction': 'リクエスト #{id} を削除',
+  'lumen.manageVideo.confirmDeleteRequestTitle': 'リクエストを削除しますか？',
+  'lumen.manageVideo.confirmDeleteRequestBody':
+    '選択したリクエストとその履歴が削除され、進行中の取得処理が中止される場合があります。この操作は取り消せません。',
+  'lumen.manageVideo.deleteRequestFailed':
+    'リクエストを削除できませんでした。再読み込みして、もう一度お試しください。',
+  'lumen.manageVideo.playbackHistory': '再生履歴',
+  'lumen.manageVideo.past7Days': '過去7日間',
+  'lumen.manageVideo.past30Days': '過去30日間',
+  'lumen.manageVideo.allTime': '全期間',
+  'lumen.manageVideo.playCount': '{count}回再生',
+  'lumen.manageVideo.playCount.zero': '{count}回再生',
+  'lumen.manageVideo.playCount.one': '{count}回再生',
+  'lumen.manageVideo.playCount.two': '{count}回再生',
+  'lumen.manageVideo.playCount.few': '{count}回再生',
+  'lumen.manageVideo.playCount.many': '{count}回再生',
+  'lumen.manageVideo.playCount.other': '{count}回再生',
+  'lumen.manageVideo.playedBy': '再生したユーザー',
+  'lumen.manageVideo.playbackHours': '再生時間：{hours}時間',
+  'lumen.manageVideo.jellystatActivity': 'Jellystat の視聴記録',
+  'lumen.manageVideo.openTautulli': 'Tautulli で開く',
+  'lumen.manageVideo.close': '閉じる',
+  'lumen.manageVideo.blocklist': 'ブロックリスト',
+  'lumen.manageVideo.issues': 'チケット',
+  'lumen.manageVideo.noIssues': 'このタイトルにチケットはありません。',
+  'lumen.manageVideo.openIssue': '未解決',
+  'lumen.manageVideo.resolved': '解決済み',
+  'lumen.manageVideo.issueLink': 'チケット #{id} · {status}',
+  'lumen.manageVideo.closeIssues': '未解決のチケットを閉じる',
+  'lumen.manageVideo.deleteIssues': 'すべてのチケットを削除',
+  'lumen.manageVideo.closeIssuesConfirm': '未解決のチケットを閉じますか？',
+  'lumen.manageVideo.deleteIssuesConfirm': 'すべてのチケットを削除しますか？',
+  'lumen.manageVideo.closeIssuesBody':
+    'このタイトルの未解決のチケットは解決済みになり、履歴は残ります。',
+  'lumen.manageVideo.deleteIssuesBody':
+    'このタイトルのすべてのチケットとコメントが完全に削除されます。',
+  'lumen.manageVideo.issueActionFailed':
+    '一部のチケットはすでに変更されている可能性があります。このタイトルのページを再読み込みして、残っているチケットを確認してください。',
+  'lumen.manageVideo.issuesClosed': '未解決のチケットを解決済みにしました。',
+  'lumen.manageVideo.issuesDeleted': 'すべてのチケットを削除しました。',
+  'lumen.nav.lumenSettings': 'メンバー向け設定',
+  'lumen.nav.more': 'その他',
+  'lumen.nav.pendingRequests': '承認待ちのリクエスト：{count}件',
+  'lumen.nav.openIssues': '未解決の問題：{count}件',
+  'lumen.nav.unreadFollowUpdates': '未読の更新情報：{count}件',
+  'lumen.nav.aboutVersionStatus': 'SeerrNG について：{status}',
+  'lumen.nav.stableBuild': 'SeerrNG 安定版',
+  'lumen.nav.mainBuild': 'SeerrNG メインブランチ版',
+  'lumen.nav.localBuild': 'ローカルビルド',
+  'lumen.nav.updateAvailable': 'アップデートあり',
+  'lumen.nav.versionCheckUnavailable': 'アップデートを確認できません',
+  'lumen.nav.versionOutOfDate': '最新ではありません',
+  'lumen.nav.oneCommitBehind': '1コミット遅れ',
+  'lumen.nav.commitsBehind': '{count}コミット遅れ',
+  'lumen.nav.seerrAdministration': '管理',
+  'lumen.nav.signedIn': 'ログイン済み',
+  'lumen.notifications.accountSettings': 'アカウント設定',
+  'lumen.notifications.addPublicKey':
+    '通知メールを暗号化するには、公開鍵を追加してください。',
+  'lumen.notifications.allowBrowserNotifications':
+    'このデバイスを登録するには、ブラウザーで通知を許可してください。',
+  'lumen.notifications.browserDeviceName': 'ブラウザ端末',
+  'lumen.notifications.browserDeviceRemoved': 'ブラウザ端末を削除しました。',
+  'lumen.notifications.browserPushDisabled':
+    'ブラウザのプッシュ通知登録は無効です。通知設定を確認してください。',
+  'lumen.notifications.browserRegisterFailure':
+    'このブラウザを登録できませんでした。もう一度お試しください。',
+  'lumen.notifications.browserRegistered': 'このブラウザは登録済みです。',
+  'lumen.notifications.browserRegistrationRequirements':
+    'ブラウザの登録には、対応ブラウザと安全な接続が必要です。',
+  'lumen.notifications.browserRemoveFailure':
+    'ブラウザ端末を削除できませんでした。もう一度お試しください。',
+  'lumen.notifications.chooseEvents':
+    '通知を送信するイベントを選択してください。',
+  'lumen.notifications.confirmPublicKeyFailure':
+    '保存済みの鍵を確認できませんでした。設定を再読み込みして、もう一度お試しください。',
+  'lumen.notifications.confirmRemoveKey': '鍵の削除を確認',
+  'lumen.notifications.confirmRemovePublicKey':
+    '鍵を削除し、通知の OpenPGP 暗号化を無効にしますか？',
+  'lumen.notifications.disableThisBrowser': 'このブラウザを無効にする',
+  'lumen.notifications.discordIdLimit':
+    '有効な Discord ユーザー ID を1行に1件ずつ、最大10件まで入力してください。',
+  'lumen.notifications.discordIdRequired':
+    'メンションを受け取るには、Discord ユーザー ID を少なくとも1件入力してください。',
+  'lumen.notifications.discordIdTip':
+    'ユーザー ID を1行に1件ずつ入力してください。メンションを送信できるイベントはサーバー側で設定されます。',
+  'lumen.notifications.emailDisabled':
+    'このサーバーではメール通知が無効になっています。',
+  'lumen.notifications.keepKey': '鍵を残す',
+  'lumen.notifications.keepPushbulletToken':
+    'アクセストークンは設定済みです。現在のトークンを使い続ける場合は、変更用の欄を空欄にしてください。',
+  'lumen.notifications.keepPushoverCredentials':
+    '設定済みの認証情報を使い続ける場合は、認証情報の欄を空欄にしてください。',
+  'lumen.notifications.loadFailure': '通知設定を読み込めませんでした。',
+  'lumen.notifications.loading': '通知設定を読み込み中…',
+  'lumen.notifications.loadingBrowserDevices': 'ブラウザ端末を読み込み中…',
+  'lumen.notifications.openBot': '@{bot} を開く',
+  'lumen.notifications.optionalForumTopic':
+    'フォーラムのトピックでは任意です。',
+  'lumen.notifications.publicKeyConfigured':
+    '通知メール用の公開鍵は設定済みです。',
+  'lumen.notifications.publicKeyRemoved': '公開鍵を削除しました。',
+  'lumen.notifications.publicKeySaveFailure':
+    '公開鍵を保存できませんでした。もう一度お試しください。',
+  'lumen.notifications.publicKeySaved': '公開鍵を保存しました。',
+  'lumen.notifications.pushoverSounds': 'Pushover の通知音',
+  'lumen.notifications.registerThisBrowser': 'このブラウザを登録',
+  'lumen.notifications.registeredAt': '登録日：{date}',
+  'lumen.notifications.removeBrowserBody':
+    '{device} では SeerrNG のプッシュ通知を受信しなくなります。',
+  'lumen.notifications.removeBrowserTitle': 'このブラウザ端末を削除しますか？',
+  'lumen.notifications.removePublicKey': '公開鍵を削除',
+  'lumen.notifications.removePushbulletToken':
+    'トークンを削除して Pushbullet のイベント通知を無効化',
+  'lumen.notifications.removePushoverCredentials':
+    '認証情報を削除して Pushover のイベント通知を無効化',
+  'lumen.notifications.replacementAccessToken': '新しいアクセストークン',
+  'lumen.notifications.replacementApplicationToken':
+    '新しいアプリケーショントークン',
+  'lumen.notifications.replacementPublicKey': '新しい OpenPGP 公開鍵',
+  'lumen.notifications.replacementUserKey':
+    '新しいユーザーキーまたはグループキー',
+  'lumen.notifications.saveDiscord': 'Discordの設定を保存',
+  'lumen.notifications.savePreferences': '{label}の設定を保存',
+  'lumen.notifications.savePublicKey': '公開鍵を保存',
+  'lumen.notifications.savePushbullet': 'Pushbulletの設定を保存',
+  'lumen.notifications.savePushover': 'Pushoverの設定を保存',
+  'lumen.notifications.saveTelegram': 'Telegramの設定を保存',
+  'lumen.notifications.saving': '保存中…',
+  'lumen.notifications.telegramEvents':
+    'Telegramに通知するイベントを選択してください。',
+  'lumen.notifications.telegramStartChat':
+    '通知を有効にする前に、設定したTelegramボットとのチャットを開始してください。',
+  'lumen.notifications.thisBrowser': 'このブラウザー',
+  'lumen.notifications.validationPushoverCredentials':
+    'Pushoverのイベント通知を有効にするには、30文字のアプリケーショントークンと、ユーザーキーまたはグループキーを入力してください。',
+  'lumen.override.cancel': 'キャンセル',
+  'lumen.override.choice.languageProfileId': '言語プロフィール',
+  'lumen.override.choice.profileId': '品質プロフィール',
+  'lumen.override.choice.rootFolder': 'ルートフォルダー',
+  'lumen.override.chooseAddRemove': '追加または削除を選択',
+  'lumen.override.chooseService': 'サービスを選択',
+  'lumen.override.conditionHelp':
+    '入力した条件をすべて満たす必要があります。複数の値を入力する場合は、カンマで区切ってください。',
+  'lumen.override.delete': 'ルールを削除',
+  'lumen.override.deleteBody':
+    '今後のリクエストにはこのルールが適用されなくなります。',
+  'lumen.override.deleteFailed':
+    'リクエストの上書きルールを削除できませんでした。',
+  'lumen.override.deleteConfirmFailure':
+    'サーバーからルールの削除を確認できませんでした。このダイアログを開いたまま、もう一度お試しください。',
+  'lumen.override.deleteTitle': '上書きルールを削除',
+  'lumen.override.destinationChoices': '適用先の選択肢',
+  'lumen.override.destinationLoadError': '適用先の選択肢を読み込めませんでした',
+  'lumen.override.edit': 'ルールを編集',
+  'lumen.override.editRuleId': 'ルール {id} を編集',
+  'lumen.override.empty': 'リクエストの上書きルールは設定されていません。',
+  'lumen.override.field.genre': 'ジャンル',
+  'lumen.override.field.keywords': 'キーワード',
+  'lumen.override.field.language': '言語',
+  'lumen.override.field.languageProfileId': '言語プロフィールID',
+  'lumen.override.field.productionCountries': '製作国',
+  'lumen.override.field.profileId': '品質プロフィールID',
+  'lumen.override.field.rootFolder': 'ルートフォルダー',
+  'lumen.override.field.tags': 'タグID',
+  'lumen.override.field.users': 'ユーザーID',
+  'lumen.override.findConditions': '名前で条件を検索',
+  'lumen.override.findKeywords': 'キーワードを検索',
+  'lumen.override.findUsers': 'ユーザーを検索',
+  'lumen.override.genre': 'ジャンル',
+  'lumen.override.language': '言語',
+  'lumen.override.languageCodes': '言語コード',
+  'lumen.override.loading': 'リクエストの上書きルールを読み込み中…',
+  'lumen.override.lookupLoadError': '{what}を読み込めませんでした',
+  'lumen.override.newRule': '上書きルールを追加',
+  'lumen.override.previousService': '以前選択したサービス',
+  'lumen.override.productionCountries': '製作国',
+  'lumen.override.productionCountry': '製作国',
+  'lumen.override.productionCountryCodes': '製作国コード',
+  'lumen.override.requiredConditionSetting':
+    '条件と上書きする設定をそれぞれ1つ以上入力してください。',
+  'lumen.override.retry': '再試行',
+  'lumen.override.ruleTitle': '{service} · ルール {id}',
+  'lumen.override.rules': 'リクエストの上書きルール',
+  'lumen.override.rulesLoadError':
+    'リクエストの上書きルールを読み込めませんでした',
+  'lumen.override.saveFailed':
+    'リクエストの上書きルールを保存できませんでした。',
+  'lumen.override.saveConfirmFailure':
+    'サーバーからルールの保存を確認できませんでした。このフォームを閉じずに、もう一度お試しください。',
+  'lumen.override.saveRule': 'ルールを保存',
+  'lumen.override.savedValue': '保存済みの値（{value}）',
+  'lumen.override.searchKeywords': 'キーワードを検索',
+  'lumen.override.searchUsers': 'ユーザーを検索',
+  'lumen.override.selected': '選択済み',
+  'lumen.override.service': 'サービス',
+  'lumen.override.service.lidarr': 'Lidarr',
+  'lumen.override.service.radarr': 'Radarr',
+  'lumen.override.service.readarr': 'Bookshelf',
+  'lumen.override.service.sonarr': 'Sonarr',
+  'lumen.override.serviceDefault': 'サービスの既定値を使用',
+  'lumen.override.serviceLoadError':
+    '{service} のサービスを読み込めませんでした',
+  'lumen.override.serviceNames': '{service} のサービス名',
+  'lumen.override.serviceTags': 'サービスタグ',
+  'lumen.override.services': '{service} のサービス',
+  'lumen.override.title': 'リクエストの上書きルール',
+  'lumen.override.tmdbGenreIds': 'TMDB ジャンルID',
+  'lumen.override.tmdbKeywordIds': 'TMDB キーワードID',
+  'lumen.override.user': 'ユーザー',
+  'lumen.permission.manageSettings': '設定の管理',
+  'lumen.permission.vote': '投票',
+  'lumen.playlist.backToMusic': 'ミュージックに戻る',
+  'lumen.playlist.connect': 'Spotify に接続',
+  'lumen.playlist.connectFailure': 'Spotifyに接続できませんでした。',
+  'lumen.playlist.connected': 'Spotifyに接続しました。',
+  'lumen.playlist.disconnect': 'Spotifyの接続を解除',
+  'lumen.playlist.disconnectFailure': 'Spotifyの接続を解除できませんでした。',
+  'lumen.playlist.disconnected': 'Spotifyの接続を解除しました。',
+  'lumen.playlist.match.ambiguous': '候補が複数',
+  'lumen.playlist.match.matched': '一致',
+  'lumen.playlist.match.unmatched': '一致なし',
+  'lumen.playlist.noMatches': '確認する候補はありません。',
+  'lumen.playlist.preview': '照合結果を確認',
+  'lumen.playlist.reconnect': 'Spotifyに再接続',
+  'lumen.playlist.requestAlbum': 'アルバムをリクエスト',
+  'lumen.playlist.requestFailure': 'このリクエストを送信できませんでした。',
+  'lumen.playlist.requestSelected': '選択した項目をリクエスト（{count}件）',
+  'lumen.playlist.requestTrack': '曲をリクエスト',
+  'lumen.playlist.requested': 'リクエスト済み',
+  'lumen.playlist.resolveFailure': 'プレイリストを取得できませんでした。',
+  'lumen.playlist.sourceCount': '元のプレイリストに{count}曲',
+  'lumen.playlist.title': 'プレイリストをインポート',
+  'lumen.playlist.trackRequests': '曲のリクエスト',
+  'lumen.playlist.urlLabel': 'SpotifyまたはYouTubeのプレイリストURL',
+  'lumen.providerDiscovery.accessHelp':
+    'このサービスが有効で、アカウントに連携されていることを確認してください。',
+  'lumen.providerDiscovery.discover': '見つける',
+  'lumen.providerDiscovery.exploreFranchise': '関連作品を探す',
+  'lumen.providerDiscovery.feed': 'サービスのフィード',
+  'lumen.providerDiscovery.feed.anilistLibrary': 'AniListのライブラリ',
+  'lumen.providerDiscovery.feed.anilistNextSeason': 'AniListの次シーズン作品',
+  'lumen.providerDiscovery.feed.anilistPopular': 'AniListの人気作品',
+  'lumen.providerDiscovery.feed.anilistTop': 'AniListの高評価作品',
+  'lumen.providerDiscovery.feed.anilistTrending': 'AniListの話題作',
+  'lumen.providerDiscovery.feed.mdblistPublicList': 'MDBListの公開リスト',
+  'lumen.providerDiscovery.feed.traktHistory': 'Traktの視聴履歴',
+  'lumen.providerDiscovery.feed.traktMovieRecommendations':
+    'Traktのおすすめ映画',
+  'lumen.providerDiscovery.feed.traktSeriesRecommendations':
+    'Traktのおすすめシリーズ',
+  'lumen.providerDiscovery.feed.traktWatchlist': 'Traktのウォッチリスト',
+  'lumen.providerDiscovery.linkedAccounts': '連携済みアカウント',
+  'lumen.providerDiscovery.listReference': 'MDBListの参照情報',
+  'lumen.providerDiscovery.loading': 'フィードを読み込み中…',
+  'lumen.providerDiscovery.match.curated': '選定済みの一致',
+  'lumen.providerDiscovery.match.externalId': 'カタログIDで一致',
+  'lumen.providerDiscovery.match.personal': '個人用の紐付け',
+  'lumen.providerDiscovery.movie': '映画',
+  'lumen.providerDiscovery.nextPage': '次のページ',
+  'lumen.providerDiscovery.noCatalogueMatch': 'カタログに一致する作品なし',
+  'lumen.providerDiscovery.noStableId':
+    'この作品には固定のプロバイダーIDがないため、紐付けを保存できません。',
+  'lumen.providerDiscovery.noTitles': 'このページに作品はありません。',
+  'lumen.providerDiscovery.noUnmatchedTitles':
+    'このページに未紐付けの作品はありません。',
+  'lumen.providerDiscovery.openList': 'リストを開く',
+  'lumen.providerDiscovery.pageNumber': '{page}ページ目',
+  'lumen.providerDiscovery.pages': 'プロバイダーフィードのページ',
+  'lumen.providerDiscovery.previousPage': '前のページ',
+  'lumen.providerDiscovery.reconnectProvider': 'プロバイダーに再接続',
+  'lumen.providerDiscovery.retryCountdown': '{seconds}秒後に再試行します。',
+  'lumen.providerDiscovery.series': 'シリーズ',
+  'lumen.providerDiscovery.title': 'プロバイダーの作品を探す',
+  'lumen.providerDiscovery.unmatchedMany':
+    'このページの未紐付け作品：{count}件',
+  'lumen.providerDiscovery.unmatchedOne': 'このページの未紐付け作品：{count}件',
+  'lumen.providerDiscovery.unmatchedOnly': '未紐付けのみ',
+  'lumen.providerDiscovery.what': 'プロバイダーフィード',
+  'lumen.providerFailure.reconnect': 'プロバイダーに再接続',
+  'lumen.providerFailure.retryCountdown': '{seconds}秒後に再試行します。',
+  'lumen.recordings.active': '進行中',
+  'lumen.recordings.allStatuses': 'すべてのステータス',
+  'lumen.recordings.checking': 'ライブTVを確認中…',
+  'lumen.recordings.countSummary': '録画済み {completed}件 · 失敗 {failed}件',
+  'lumen.recordings.emptyView': '表示条件に一致する録画はありません。',
+  'lumen.recordings.followUpdateFailed':
+    'チームのフォロー設定を更新できませんでした。',
+  'lumen.recordings.keep': '録画を続ける',
+  'lumen.recordings.liveTvStatus': 'ライブTVのステータス',
+  'lumen.recordings.loading': '録画を読み込み中…',
+  'lumen.recordings.statusLoadError':
+    'ライブTVのステータスを読み込めませんでした。',
+  'lumen.recordings.loadingSchedules': 'チームの日程を読み込み中…',
+  'lumen.recordings.loadingTeams': 'フォロー中のチームを読み込み中…',
+  'lumen.recordings.maxFollowedTeams':
+    'フォローできるチームは20チームまでです。',
+  'lumen.recordings.refresh': '録画一覧を更新',
+  'lumen.recordings.scope': '対象範囲',
+  'lumen.recordings.statusFilter': 'ステータスで絞り込み',
+  'lumen.recordings.teamSchedules': 'チームの日程',
+  'lumen.recordings.updated': '録画を更新しました。',
+  'lumen.relatedVideo.backToDetails': '詳細に戻る',
+  'lumen.relatedVideo.empty': '作品が見つかりませんでした',
+  'lumen.relatedVideo.recommendations': 'おすすめ',
+  'lumen.relatedVideo.similarMovies': '似ている映画',
+  'lumen.relatedVideo.similarSeries': '似ているシリーズ',
+  'lumen.relatedVideo.what': '関連作品',
+  'lumen.requestHistory.attempt': '{count}回目の試行',
+  'lumen.requestHistory.audiobook': 'オーディオブック',
+  'lumen.requestHistory.changeRequest': '変更',
+  'lumen.requestHistory.currentStatus': '現在のステータス：{status}',
+  'lumen.requestHistory.downloadedSize':
+    '{total}のうち{complete}をダウンロード済み',
+  'lumen.requestHistory.ebook': '電子書籍',
+  'lumen.requestHistory.episodes': 'エピソード {episodes}',
+  'lumen.requestHistory.estimatedCompletion': '完了予定',
+  'lumen.requestHistory.findDownloadFiles': 'ダウンロードファイルを探す',
+  'lumen.requestHistory.importPending': 'インポート待ち',
+  'lumen.requestHistory.invalid': 'リクエスト履歴の応答が無効です。',
+  'lumen.requestHistory.item': 'リクエスト履歴',
+  'lumen.requestHistory.loading': 'リクエスト履歴を読み込み中…',
+  'lumen.requestHistory.mediaRemoveFailed':
+    '管理対象のコピーを削除できませんでした。',
+  'lumen.requestHistory.mediaRemoved':
+    '管理対象のコピーを削除しました。リクエスト履歴は保持されています。',
+  'lumen.requestHistory.nextAttempt': '次回の試行',
+  'lumen.requestHistory.noHistory': 'このリクエストの履歴はまだありません。',
+  'lumen.requestHistory.ofAttempts': '全{count}回',
+  'lumen.requestHistory.openTitle': '作品を開く',
+  'lumen.requestHistory.overQuota': '上限超過',
+  'lumen.requestHistory.refresh': 'ステータスを更新',
+  'lumen.requestHistory.removeManagedCopy': 'サービスから削除',
+  'lumen.requestHistory.removeRequest': '削除',
+  'lumen.requestHistory.requestNumber': 'リクエスト #{id}',
+  'lumen.requestHistory.requestedSeasons': 'リクエストしたシーズン',
+  'lumen.requestHistory.showingLatest':
+    '全{total}件のイベントのうち、最新の{shown}件を表示しています。',
+  'lumen.requestHistory.unknown': '不明',
+  'lumen.requestHistory.unknownTitle': 'この項目',
+  'lumen.requestLimits.adult': 'アダルト',
+  'lumen.requestLimits.book': '本',
+  'lumen.requestLimits.comic': 'コミック',
+  'lumen.requestLimits.loadError': 'リクエスト上限を読み込めませんでした',
+  'lumen.requestLimits.loading': 'リクエスト上限を読み込み中…',
+  'lumen.requestLimits.lower': 'リクエスト上限',
+  'lumen.requestLimits.magazine': '雑誌',
+  'lumen.requestLimits.movie': '映画',
+  'lumen.requestLimits.music': 'ミュージック',
+  'lumen.requestLimits.noLimit': '上限なし',
+  'lumen.requestLimits.period': '{count}日ごと',
+  'lumen.requestLimits.remaining': '／{count}（残り）',
+  'lumen.requestLimits.software': 'ソフトウェア',
+  'lumen.requestLimits.title': 'リクエスト上限',
+  'lumen.requestLimits.tv': 'シーズン',
+  'lumen.requestMapping.cancel': 'キャンセル',
+  'lumen.requestMapping.chooseSeason': 'シーズンを選択',
+  'lumen.requestMapping.chooseSeries': 'Sonarr のシリーズを選択',
+  'lumen.requestMapping.explanation':
+    'リクエストされた TMDB の各シーズンを、TVDB または選択した Sonarr の並び順で対応するシーズンに割り当ててください。',
+  'lumen.requestMapping.lookupFailed':
+    '該当する Sonarr のシリーズを読み込めませんでした。',
+  'lumen.requestMapping.noSeries':
+    'このリクエストに該当する Sonarr のシリーズが見つかりませんでした。',
+  'lumen.requestMapping.numberedSeason': 'シーズン {season}',
+  'lumen.requestMapping.open': 'シーズンを対応付ける',
+  'lumen.requestMapping.order': 'Sonarr の並び順',
+  'lumen.requestMapping.saveFailed':
+    '対応付けの保存またはリクエストの再試行ができませんでした。',
+  'lumen.requestMapping.seasonsFailed':
+    'TVDB のシーズン一覧を確認できませんでした。',
+  'lumen.requestMapping.series': 'Sonarr のシリーズ',
+  'lumen.requestMapping.specials': 'シーズン 0（スペシャル）',
+  'lumen.requestMapping.submit': '対応付けて再試行',
+  'lumen.requestMapping.success':
+    'シーズンの対応付けを保存し、リクエストを再試行しました。',
+  'lumen.requestMapping.title': 'テレビシリーズのシーズン対応付け',
+  'lumen.requestMapping.tmdbSeason': 'TMDB S{season}',
+  'lumen.requestMapping.tmdbSeasonAccessible': 'TMDB シーズン {season}',
+  'lumen.requestService.approvalConfirmFailed':
+    'このオーディオブックのリクエストが更新されたか確認できませんでした。再試行する前にステータスを確認してください。',
+  'lumen.requestService.approvalFailed':
+    'オーディオブックのリクエストを更新できませんでした。',
+  'lumen.requestService.approvalLoadError':
+    'オーディオブックの承認待ちリクエストを読み込めませんでした',
+  'lumen.requestService.approvalWhat': 'オーディオブックの承認待ちリクエスト',
+  'lumen.requestService.approvals': '承認待ちのオーディオブックリクエスト',
+  'lumen.requestService.approve': '承認',
+  'lumen.requestService.approveTitle': '「{title}」を承認',
+  'lumen.requestService.checkApprovalTitle': '「{title}」のステータスを確認',
+  'lumen.requestService.checkStatus': 'ステータスを確認',
+  'lumen.requestService.available': '利用可能',
+  'lumen.requestService.credentialsRequired':
+    '接続を有効にするには、ホスト名と{credential}が必要です。',
+  'lumen.requestService.dashboard': 'メディア取得ダッシュボード',
+  'lumen.requestService.dashboard.activeDownloads': 'ダウンロード中',
+  'lumen.requestService.dashboard.metrics': '統計',
+  'lumen.requestService.dashboard.recentRequests': '最近のリクエスト',
+  'lumen.requestService.dashboardLoadError':
+    '取得ダッシュボードを読み込めませんでした',
+  'lumen.requestService.dashboardWhat': '取得ダッシュボード',
+  'lumen.requestService.deny': '却下',
+  'lumen.requestService.denyTitle': '「{title}」を却下',
+  'lumen.requestService.discard': '変更を破棄',
+  'lumen.requestService.enableRequests': '{name}のリクエストを有効にする',
+  'lumen.requestService.feature.libraryHealth': 'アルバムの修正',
+  'lumen.requestService.feature.songId': 'SongID',
+  'lumen.requestService.feature.wishlist': '楽曲リクエスト',
+  'lumen.requestService.field.baseUrl': 'ベースURL',
+  'lumen.requestService.field.hostname': 'ホスト名またはIPアドレス',
+  'lumen.requestService.field.searchFilter': '検索フィルター',
+  'lumen.requestService.https': 'HTTPSを使用',
+  'lumen.requestService.loading': '{name}の設定を読み込み中…',
+  'lumen.requestService.loadingApprovals':
+    'オーディオブックのリクエストを読み込み中…',
+  'lumen.requestService.loadingDashboard': '取得ダッシュボードを読み込み中…',
+  'lumen.requestService.noApprovals':
+    '承認待ちのオーディオブックのリクエストはありません。',
+  'lumen.requestService.port': 'ポート',
+  'lumen.requestService.readmeConnected': 'ReadMeABookに接続しました。',
+  'lumen.requestService.readmeConnection': 'ReadMeABookへの接続',
+  'lumen.requestService.removeSaved': '保存済みの値を削除',
+  'lumen.requestService.retry': '再試行',
+  'lumen.requestService.save': '変更を保存',
+  'lumen.requestService.saveFailed': '{name}の設定を保存できませんでした。',
+  'lumen.requestService.saved': '{name}の設定を保存しました。',
+  'lumen.requestService.savedKey': '保存済みのキー',
+  'lumen.requestService.secret.key': 'APIキー',
+  'lumen.requestService.secret.token': 'APIトークン',
+  'lumen.requestService.settingsLoadError':
+    '{name}の設定を読み込めませんでした',
+  'lumen.requestService.settingsWhat': '{name}の設定',
+  'lumen.requestService.soulseekConnected': 'slskdN {version}に接続しました。',
+  'lumen.requestService.soulseekConnection': 'slskdNへの接続',
+  'lumen.requestService.soulseekHelp':
+    '楽曲リクエストには、読み取りと書き込みが可能なslskdNのAPIキーを使用してください。SongIDには管理者キーが必要です。',
+  'lumen.requestService.test': '接続をテスト',
+  'lumen.requestService.testFailed': '{name}への接続をテストできませんでした。',
+  'lumen.requestService.title': '{name}の設定',
+  'lumen.requestService.unavailable': '利用不可',
+  'lumen.resetPassword.backToSignIn': 'ログインに戻る',
+  'lumen.resetPassword.confirmPassword': 'パスワード（確認用）',
+  'lumen.resetPassword.email': 'メールアドレス',
+  'lumen.resetPassword.emailUnavailable':
+    'パスワード再設定用のメールを利用できません。管理者にお問い合わせください。',
+  'lumen.resetPassword.newPassword': '新しいパスワード',
+  'lumen.resetPassword.passwordReset': 'パスワードを再設定しました。',
+  'lumen.resetPassword.passwordsMustMatch':
+    '入力したパスワードが一致しません。',
+  'lumen.resetPassword.requestAction': '再設定リンクをメールで送信',
+  'lumen.resetPassword.requestFailure':
+    '再設定リンクをリクエストできませんでした。もう一度お試しください。',
+  'lumen.resetPassword.requestNewLink': '新しいリンクをリクエスト',
+  'lumen.resetPassword.requested':
+    '入力したメールアドレスがアカウントに登録されている場合は、パスワード再設定用のリンクが届きます。',
+  'lumen.resetPassword.resetAction': 'パスワードを再設定',
+  'lumen.resetPassword.resetFailure':
+    'パスワードを再設定できませんでした。もう一度試すか、新しいリンクをリクエストしてください。',
+  'lumen.resetPassword.title': 'パスワードの再設定',
+  'lumen.resetPassword.tooManyAttempts':
+    '試行回数が上限に達しました。少し待ってからもう一度お試しください。',
+  'lumen.savedConnectionHost.choose': '保存済みのホストを選択',
+  'lumen.savedConnectionHost.label': '保存済みの接続先ホスト',
+  'lumen.search.bestMatch': '関連度順',
+  'lumen.search.bookSeries': '本のシリーズ',
+  'lumen.search.browse': '探す',
+  'lumen.search.clear': 'クリア',
+  'lumen.search.clearFilters': '絞り込みをクリア',
+  'lumen.search.comingSoon': '近日公開',
+  'lumen.search.failed': '検索に失敗しました',
+  'lumen.search.heading': '検索',
+  'lumen.search.inScope': '検索対象：{scope}',
+  'lumen.search.nextPage': '次のページ',
+  'lumen.search.noDiscoveryResults': '絞り込み条件に一致する作品はありません。',
+  'lumen.search.noMatches': '「{term}」に一致する結果はありません',
+  'lumen.search.noScopeMatches': '「{term}」に一致する{scope}はありません',
+  'lumen.search.page': '{page}ページ',
+  'lumen.search.placeholder.allBooksManga': '映画、シリーズ、本、マンガ…',
+  'lumen.search.placeholder.allBooksNarrators':
+    '映画、シリーズ、本、ナレーター…',
+  'lumen.search.placeholder.allVideo': '映画、シリーズ…',
+  'lumen.search.placeholder.allVideoComics': '映画、シリーズ、コミック…',
+  'lumen.search.placeholder.comics': 'コミック・マンガを検索…',
+  'lumen.search.placeholder.scope': '{scope}を検索…',
+  'lumen.search.previousPage': '前のページ',
+  'lumen.search.providerFailed':
+    '応答しない検索プロバイダーがありました。もう一度お試しください。',
+  'lumen.search.recent': '最近の検索',
+  'lumen.search.resultPages': '検索結果のページ',
+  'lumen.search.retry': '再試行',
+  'lumen.search.scope.all': 'すべて',
+  'lumen.search.scope.audio': 'オーディオブック',
+  'lumen.search.scope.author': '著者',
+  'lumen.search.scope.comic': 'コミック・マンガ',
+  'lumen.search.scope.ebook': '本',
+  'lumen.search.scope.magazine': '雑誌',
+  'lumen.search.scope.movie': '映画',
+  'lumen.search.scope.music': 'ミュージック',
+  'lumen.search.scope.sports': 'スポーツ',
+  'lumen.search.scope.tv': 'シリーズ',
+  'lumen.search.searchEverything': 'すべてを検索',
+  'lumen.search.searchIn': '検索対象',
+  'lumen.search.searching': '検索中…',
+  'lumen.search.section.albums': 'アルバム',
+  'lumen.search.section.artists': 'アーティスト',
+  'lumen.search.section.audiobooks': 'オーディオブック',
+  'lumen.search.section.authors': '著者',
+  'lumen.search.section.books': '本',
+  'lumen.search.section.booksAndAudiobooks': '本とオーディオブック',
+  'lumen.search.section.collections': 'コレクション',
+  'lumen.search.section.comicsManga': 'コミック・マンガ',
+  'lumen.search.section.leagues': 'リーグ',
+  'lumen.search.section.magazines': '雑誌',
+  'lumen.search.section.movies': '映画',
+  'lumen.search.section.people': '人物',
+  'lumen.search.section.series': 'シリーズ',
+  'lumen.search.software': 'ソフトウェア',
+  'lumen.search.sort.artist.asc': 'アーティスト名（A–Z）',
+  'lumen.search.sort.artist.desc': 'アーティスト名（Z–A）',
+  'lumen.search.sort.author.asc': '著者名（A–Z）',
+  'lumen.search.sort.author.desc': '著者名（Z–A）',
+  'lumen.search.sort.date.asc': '古い順',
+  'lumen.search.sort.date.desc': '新しい順',
+  'lumen.search.sort.director.asc': '監督名（A–Z）',
+  'lumen.search.sort.director.desc': '監督名（Z–A）',
+  'lumen.search.sort.publisher.asc': '出版社名（A–Z）',
+  'lumen.search.sort.publisher.desc': '出版社名（Z–A）',
+  'lumen.search.sort.rating.asc': '評価が低い順',
+  'lumen.search.sort.rating.desc': '評価が高い順',
+  'lumen.search.sort.title.asc': 'タイトル（A–Z）',
+  'lumen.search.sort.title.desc': 'タイトル Z–A',
+  'lumen.search.sort.writer.asc': '執筆者 A–Z',
+  'lumen.search.sort.writer.desc': '執筆者 Z–A',
+  'lumen.search.sortGroup.artist': 'アーティスト',
+  'lumen.search.sortGroup.author': '著者',
+  'lumen.search.sortGroup.date': '日付',
+  'lumen.search.sortGroup.director': '監督',
+  'lumen.search.sortGroup.publisher': '出版社',
+  'lumen.search.sortGroup.rating': '評価',
+  'lumen.search.sortGroup.title': 'タイトル',
+  'lumen.search.sortGroup.writer': '執筆者',
+  'lumen.search.sortResults': '検索結果の並べ替え',
+  'lumen.search.trending': '今週のトレンド',
+  'lumen.search.tryFewerWords':
+    '検索語を減らすか、著者名やナレーター名で検索してみてください。',
+  'lumen.search.viewAllSeries': 'シリーズの検索結果をすべて表示',
+  'lumen.servarr.addService': '{service}を追加',
+  'lumen.servarr.addTitle': '{service}サービスを追加',
+  'lumen.servarr.all': 'すべて',
+  'lumen.servarr.anime': 'アニメ',
+  'lumen.servarr.animeLanguageProfile': 'アニメの言語プロフィール',
+  'lumen.servarr.animeQualityProfile': 'アニメの品質プロフィール',
+  'lumen.servarr.animeRequestTags': 'アニメのリクエストタグ',
+  'lumen.servarr.animeRootFolder': 'アニメのルートフォルダー',
+  'lumen.servarr.animeSeriesType': 'アニメのシリーズタイプ',
+  'lumen.servarr.announced': '発表済み',
+  'lumen.servarr.audiobook': 'オーディオブック',
+  'lumen.servarr.automatic': '自動',
+  'lumen.servarr.backend': 'バックエンド',
+  'lumen.servarr.bindery': 'Bindery',
+  'lumen.servarr.binderyMappings': 'Binderyのユーザー対応付け（JSON）',
+  'lumen.servarr.bookFormat': '本の形式',
+  'lumen.servarr.bookorbitPassword': 'BookOrbitのパスワード',
+  'lumen.servarr.bookorbitPasswordOrKey': 'BookOrbitのパスワードまたはAPIキー',
+  'lumen.servarr.bookorbitUsername': 'BookOrbitのユーザー名',
+  'lumen.servarr.bookorbitUsernameOptional':
+    'BookOrbitのユーザー名（APIキーを使う場合は空欄）',
+  'lumen.servarr.bothFormats': '両方の形式',
+  'lumen.servarr.cancel': 'キャンセル',
+  'lumen.servarr.chooseFolder': 'フォルダーを選択',
+  'lumen.servarr.chooseMetadataProfile': 'メタデータプロフィールを選択',
+  'lumen.servarr.chooseProfile': 'プロフィールを選択',
+  'lumen.servarr.configuredServices': '設定済みのサービス',
+  'lumen.servarr.confirmRemoval': '削除の確認',
+  'lumen.servarr.connection.apiKey': 'API キー',
+  'lumen.servarr.connection.baseUrl': 'ベースパス',
+  'lumen.servarr.connection.externalUrl': '外部 URL',
+  'lumen.servarr.connection.hostname': 'ホスト名',
+  'lumen.servarr.connection.name': 'サービス名',
+  'lumen.servarr.connection.port': 'ポート',
+  'lumen.servarr.connectionVerified': '{service} への接続を確認しました。',
+  'lumen.servarr.daily': '毎日',
+  'lumen.servarr.default': 'デフォルト',
+  'lumen.servarr.downloadQueueSize': 'ダウンロードキューの件数',
+  'lumen.servarr.ebook': '電子書籍',
+  'lumen.servarr.editTitle': '{service} を編集',
+  'lumen.servarr.enableLibraryScan': 'ライブラリスキャンを有効にする',
+  'lumen.servarr.enableSeasonFolders': 'シーズン別フォルダーを使う',
+  'lumen.servarr.excludeTagsFromSync': '同期対象から除外するタグ',
+  'lumen.servarr.flag.is4k': '4K サーバー',
+  'lumen.servarr.flag.isDefault': 'デフォルトサーバー',
+  'lumen.servarr.flag.preventSearch': '自動検索をスキップ',
+  'lumen.servarr.flag.requestButtonAnimeOnly':
+    'アニメにのみリクエストボタンを表示',
+  'lumen.servarr.flag.syncEnabled': 'ライブラリを同期',
+  'lumen.servarr.flag.tagRequests': 'リクエストにタグを付ける',
+  'lumen.servarr.flag.useSsl': 'HTTPS を使用',
+  'lumen.servarr.inCinemas': '劇場公開中',
+  'lumen.servarr.keepService': 'サービスを残す',
+  'lumen.servarr.latestSeason': '最新シーズン',
+  'lumen.servarr.lazyLibrarianApiKeyHelp':
+    'LazyLibrarian の Config → Interface にある、書き込み権限付きの API キーを使用してください。',
+  'lumen.servarr.loadingServices': '{service} のサービスを読み込み中…',
+  'lumen.servarr.mappingHelp':
+    'SeerrNG のユーザー ID を Bindery のユーザー ID に対応付けます。',
+  'lumen.servarr.mappingInstructions':
+    'SeerrNG のユーザー ID（正の整数）をキーに、Bindery のユーザー ID を値にした JSON オブジェクトを入力してください。',
+  'lumen.servarr.metadataDiagnosticFallback':
+    '本のメタデータ診断を実行できませんでした。もう一度お試しください。',
+  'lumen.servarr.metadataLanguage': 'メタデータの言語',
+  'lumen.servarr.metadataProfile': 'メタデータプロファイル',
+  'lumen.servarr.metadataSource': 'メタデータの取得元：{source}',
+  'lumen.servarr.minimumAvailability': '取得可能とみなす公開段階',
+  'lumen.servarr.monitorNewItems': '新しい項目を監視',
+  'lumen.servarr.noServices': '{service} のサービスは設定されていません。',
+  'lumen.servarr.none': 'なし',
+  'lumen.servarr.official': '公式',
+  'lumen.servarr.provider.backissue': 'BackIssue',
+  'lumen.servarr.provider.kapowarr': 'Kapowarr',
+  'lumen.servarr.provider.lazylibrarian': 'LazyLibrarian',
+  'lumen.servarr.provider.mylar': 'Mylar',
+  'lumen.servarr.provider.readarr': '本とオーディオブック',
+  'lumen.servarr.provider.sportarr': 'Sportarr',
+  'lumen.servarr.providerLabel': 'プロバイダー：{provider}',
+  'lumen.servarr.qualityProfile': '品質プロファイル',
+  'lumen.servarr.readarrBackend': 'ChaptarrNG または Readarr 互換サービス',
+  'lumen.servarr.released': '公開済み',
+  'lumen.servarr.removeConfirmation':
+    '{service} をリクエストの送信先から削除しますか？',
+  'lumen.servarr.removeFallback': '{service} サービスを削除できませんでした。',
+  'lumen.servarr.removeConfirmFailure':
+    'サーバーでこの {service} の削除を確認できませんでした。このフォームを開いたまま、もう一度お試しください。',
+  'lumen.servarr.removeService': 'サービスを削除',
+  'lumen.servarr.requestButtonLabel': 'リクエストボタンのラベル',
+  'lumen.servarr.requestTags': 'リクエストタグ',
+  'lumen.servarr.retry': '再試行',
+  'lumen.servarr.rootFolder': 'ルートフォルダー',
+  'lumen.servarr.runMetadataDiagnostic': 'メタデータ診断を実行',
+  'lumen.servarr.saveConfirmFailure':
+    'サーバーで {service} の設定の保存を確認できませんでした。このフォームを開いたまま、もう一度お試しください。',
+  'lumen.servarr.saveFallback': '{service} サービスを保存できませんでした。',
+  'lumen.servarr.saveService': '{service} を保存',
+  'lumen.servarr.savedKey': '保存済みのキー',
+  'lumen.servarr.searchOnApproval': '承認時に検索',
+  'lumen.servarr.seasonOrder': 'シーズンの順序',
+  'lumen.servarr.seriesLanguageProfile': 'シリーズの言語プロファイル',
+  'lumen.servarr.seriesType': 'シリーズの種類',
+  'lumen.servarr.services': '{service} サービス',
+  'lumen.servarr.servicesLoadFailed':
+    '{service} サービスを読み込めませんでした',
+  'lumen.servarr.servicesTitle': '{service} サービス',
+  'lumen.servarr.standard': '標準',
+  'lumen.servarr.standardRootFolder': '標準のルートフォルダーを使用',
+  'lumen.servarr.testFallback':
+    '{service} の接続をテストできませんでした。アドレスと API キーを確認してください。',
+  'lumen.servarr.testService': '{service} の接続をテスト',
+  'lumen.servarr.useDefault': '既定値を使用',
+  'lumen.shell.back': '戻る',
+  'lumen.shell.backToDiscover': '「見つける」に戻る',
+  'lumen.shell.mediaServerSignInRequired':
+    'ライブラリへのアクセスと再生を復旧するには、「あなた」からログアウトし、Jellyfin または Emby のアカウントで再度ログインしてください。',
+  'lumen.shell.nothingHere': '表示する項目がありません',
+  'lumen.shell.openFullSeerrNG': 'SeerrNG のフル版を開く',
+  'lumen.shell.openYou': '「あなた」を開く',
+  'lumen.shell.or': 'または',
+  'lumen.shell.pageMissing': 'このページは Lumen に存在しません。',
+  'lumen.shell.pageNotFound': 'ページが見つかりません',
+  'lumen.shell.searchAll': '映画、シリーズ、本、ナレーターを検索…',
+  'lumen.shell.searchAllWithComics': '映画、シリーズ、本、マンガを検索…',
+  'lumen.shell.searchAudio': 'オーディオブックやナレーターを検索…',
+  'lumen.shell.searchBooks': '本や著者を検索…',
+  'lumen.shell.searchComics': 'コミックやマンガを検索…',
+  'lumen.shell.searchMovies': '映画を検索…',
+  'lumen.shell.searchSeries': 'シリーズを検索…',
+  'lumen.shell.searchVideo': '映画やシリーズを検索…',
+  'lumen.shell.searchVideoWithComics': '映画、シリーズ、コミックを検索…',
+  'lumen.software.apiKey': 'API キー',
+  'lumen.software.assignAll': 'すべての割り当て先',
+  'lumen.software.baseUrl': 'ベースパス',
+  'lumen.software.catalog': 'エミュレーションカタログ',
+  'lumen.software.catalogSource': 'カタログの取得元',
+  'lumen.software.connection': '接続',
+  'lumen.software.datReady':
+    '{count}機種の DAT カタログが利用可能になりました。',
+  'lumen.software.discard': '変更を破棄',
+  'lumen.software.group': 'グループ',
+  'lumen.software.hostname': 'ホスト名',
+  'lumen.software.igdbReady': 'IGDB カタログが利用可能になりました。',
+  'lumen.software.loading': 'ソフトウェアの取得設定を読み込み中…',
+  'lumen.software.loadingMatches': 'プラットフォームの対応関係を読み込み中…',
+  'lumen.software.modern': 'モダン',
+  'lumen.software.noAutomaticMatch': '自動マッチなし',
+  'lumen.software.operationFailed': 'ソフトウェア取得の処理に失敗しました。',
+  'lumen.software.platform': 'プラットフォーム',
+  'lumen.software.platformMatching': 'IGDB プラットフォームのマッチング',
+  'lumen.software.port': 'ポート',
+  'lumen.software.preview': 'プラットフォームの対応関係をプレビュー',
+  'lumen.software.removeSaved': '保存済みの値を削除',
+  'lumen.software.removeSteamKey': '保存済みの Steam キーを削除',
+  'lumen.software.retro': 'レトロ',
+  'lumen.software.save': '変更を保存',
+  'lumen.software.saved': 'ソフトウェアの取得設定を保存しました。',
+  'lumen.software.savedKey': '保存済み',
+  'lumen.software.savedPlatformUnavailable':
+    '保存済みのプラットフォーム {id} は利用できません',
+  'lumen.software.settings': 'ソフトウェアの取得設定',
+  'lumen.software.steamImport': 'Steamライブラリのインポート',
+  'lumen.software.steamKey': 'Steam Web APIキー',
+  'lumen.software.systems': '対応システム',
+  'lumen.software.test': 'テスト',
+  'lumen.software.title': 'ソフトウェアの取得',
+  'lumen.software.unassigned': '未割り当て',
+  'lumen.software.unmatchedDat':
+    '一致する項目が見つからなかったDAT名には、{names}などがあります。',
+  'lumen.software.useHttpsFor': 'HTTPSを使う対象',
+  'lumen.softwareHistory.confirmAction': '{action}の確認',
+  'lumen.softwareHistory.confirmAfterNoDownload':
+    'ダウンロードが見つかりません — {action}',
+  'lumen.softwareHistory.confirmCancel':
+    'このソフトウェアのリクエストをキャンセルしますか？',
+  'lumen.softwareHistory.confirmDecline':
+    'このソフトウェアのリクエストを却下しますか？',
+  'lumen.softwareHistory.confirmStopTracking':
+    'このリクエストとその履歴をSeerrNGから削除しますか？ プロバイダー側ではダウンロードが続行されます。',
+  'lumen.softwareHistory.confirmWithdraw':
+    '承認待ちのソフトウェアリクエストを取り下げますか？',
+  'lumen.softwareHistory.keepOriginal': '元のファイルを残す',
+  'lumen.softwareHistory.openPatchProject': 'パッチプロジェクトを開く',
+  'lumen.softwareHistory.openPatchVersion':
+    'リクエストしたパッチのバージョンを開く',
+  'lumen.softwareHistory.replaceOriginal': '元のファイルを置き換える',
+  'lumen.softwareHistory.selectionAddons': '選択した追加コンテンツ',
+  'lumen.softwareHistory.selectionEdition': '完全版',
+  'lumen.softwareHistory.selectionManyAddons': '追加コンテンツ{count}件',
+  'lumen.softwareHistory.selectionOneAddon': '追加コンテンツ1件',
+  'lumen.songIdentify.albums': 'アルバム',
+  'lumen.songIdentify.availability': '曲の識別機能の利用状況',
+  'lumen.songIdentify.availabilityFailure':
+    '曲の識別機能が利用できるか確認できませんでした。',
+  'lumen.songIdentify.availabilityTitle': '曲の識別機能は利用できません',
+  'lumen.songIdentify.exactMatch': '完全一致',
+  'lumen.songIdentify.failed': '曲を識別できませんでした。',
+  'lumen.songIdentify.identify': '識別する',
+  'lumen.songIdentify.identifying': '識別中…',
+  'lumen.songIdentify.noMatches': '一致する音源が見つかりませんでした。',
+  'lumen.songIdentify.openAlbum': 'アルバムを開く',
+  'lumen.songIdentify.pollFailure': '識別の進捗状況を取得できませんでした。',
+  'lumen.songIdentify.progressName': '識別の進捗状況',
+  'lumen.songIdentify.progressTitle': '識別の進捗状況を読み込めませんでした',
+  'lumen.songIdentify.queuePosition': '順番待ち（{position}番目）',
+  'lumen.songIdentify.requestFailure': '曲をリクエストできませんでした。',
+  'lumen.songIdentify.requestTrack': '曲をリクエスト',
+  'lumen.songIdentify.requiresAccess':
+    '曲を識別するには、曲をリクエストできる権限が必要です。',
+  'lumen.songIdentify.requiresService':
+    '曲を特定するには、管理者が slskdN を接続する必要があります。',
+  'lumen.songIdentify.retry': '再試行',
+  'lumen.songIdentify.sourceLabel': 'リンクまたは説明',
+  'lumen.songIdentify.startFailure': '曲を特定できませんでした。',
+  'lumen.songIdentify.title': '曲を特定する',
+  'lumen.songIdentify.trackRequested': '曲をリクエストしました',
+  'lumen.songIdentify.trackRequests': '曲のリクエスト',
+  'lumen.songIdentify.tracks': '曲',
+  'lumen.soon.all': 'すべて',
+  'lumen.soon.approvalRequested': '「{title}」の承認を依頼しました',
+  'lumen.soon.description':
+    '事前にリクエストしておくと、公開日にダウンロードされます。',
+  'lumen.soon.empty': '公開予定の作品が見つかりませんでした。',
+  'lumen.soon.loading': '公開予定の作品を読み込み中…',
+  'lumen.soon.media': '公開予定の作品',
+  'lumen.soon.movie': '映画',
+  'lumen.soon.movieTitle': '映画',
+  'lumen.soon.movies': '公開予定の映画',
+  'lumen.soon.request': 'リクエスト',
+  'lumen.soon.requestFailed': 'リクエストに失敗しました',
+  'lumen.soon.requested': 'リクエスト済み',
+  'lumen.soon.requestedMovie':
+    '「{title}」をリクエストしました。公開されるとダウンロードされます。',
+  'lumen.soon.series': '公開予定のシリーズ',
+  'lumen.soon.seriesTitle': 'シリーズ',
+  'lumen.soon.showMore': '{media}をもっと見る',
+  'lumen.soon.title': '近日公開',
+  'lumen.status.allInLibrary': '全{count}件がライブラリにあります',
+  'lumen.status.blocklisted': 'ブロックリスト登録済み',
+  'lumen.status.complete': '完了',
+  'lumen.status.downloading': 'ダウンロード中',
+  'lumen.status.downloadingPercent': 'ダウンロード中 {percent}%',
+  'lumen.status.inLibrary': 'ライブラリにあり',
+  'lumen.status.onServer': '{server} にあり',
+  'lumen.status.ownedInLibrary': '全{total}件中{owned}件がライブラリにあります',
+  'lumen.status.partlyInLibrary': '一部がライブラリにあり',
+  'lumen.status.partlyOnServer': '一部が {server} にあり',
+  'lumen.status.queued': '順番待ち',
+  'lumen.status.requested': 'リクエスト済み',
+  'lumen.status.processing': '処理中',
+  'lumen.status.shared': '他のユーザーも利用可能',
+  'lumen.streamingFilter.apply': '配信フィルターを適用',
+  'lumen.streamingFilter.clear': '配信サービスの絞り込みを解除',
+  'lumen.streamingFilter.exclude': '除外',
+  'lumen.streamingFilter.form': '配信サービスで絞り込み',
+  'lumen.streamingFilter.include': '含める',
+  'lumen.streamingFilter.limit': '最大50件のサービスを選択できます。',
+  'lumen.streamingFilter.loading': '配信サービスを読み込み中…',
+  'lumen.streamingFilter.match': '配信サービスの一致条件',
+  'lumen.streamingFilter.region': '配信地域',
+  'lumen.streamingFilter.services': '配信サービス',
+  'lumen.streamingFilter.selectedCount': '選択済み：{count}件',
+  'lumen.streamingFilter.servicesLower': '配信サービス',
+  'lumen.streamingPolicy.action': 'リクエストの処理',
+  'lumen.streamingPolicy.allowOverride': 'ユーザーごとの上書きを許可',
+  'lumen.streamingPolicy.approve': '承認',
+  'lumen.streamingPolicy.available': '申請者が契約しているサービスで視聴できる',
+  'lumen.streamingPolicy.confirmFailure':
+    '保存した配信リクエストポリシーを確認できませんでした。',
+  'lumen.streamingPolicy.description':
+    'リクエストしたユーザーが契約している配信サービスに応じて、リクエストの処理を決めます。',
+  'lumen.streamingPolicy.enabled': '配信リクエストポリシーを有効にする',
+  'lumen.streamingPolicy.loading': '配信リクエストポリシーを読み込み中…',
+  'lumen.streamingPolicy.pending': '承認を必須にする',
+  'lumen.streamingPolicy.reject': '却下',
+  'lumen.streamingPolicy.rejectionMessage': '却下時のメッセージ',
+  'lumen.streamingPolicy.save': '配信リクエストポリシーを保存',
+  'lumen.streamingPolicy.saveFailure':
+    '配信リクエストポリシーを保存できませんでした。',
+  'lumen.streamingPolicy.saved': '配信リクエストポリシーを保存しました。',
+  'lumen.streamingPolicy.title': '配信リクエストポリシー',
+  'lumen.streamingPolicy.unavailable':
+    '申請者が契約しているサービスで視聴できない',
+  'lumen.streamingPolicy.what': '配信リクエストポリシー',
+  'lumen.streamingPolicy.when': '作品の配信状況',
+  'lumen.studioFilter.empty': '条件に一致する制作スタジオがありません。',
+  'lumen.studioFilter.loading': '制作スタジオを検索中…',
+  'lumen.studioFilter.next': '制作スタジオの次のページ',
+  'lumen.studioFilter.pages': '制作スタジオのページ',
+  'lumen.studioFilter.previous': '制作スタジオの前のページ',
+  'lumen.studioFilter.results': '制作スタジオの検索結果',
+  'lumen.studioFilter.search': 'スタジオを検索',
+  'lumen.studioFilter.searchLabel': '制作スタジオを検索',
+  'lumen.studioFilter.what': '制作スタジオ',
+  'lumen.subjectTags.exclude': '除外',
+  'lumen.subjectTags.include': '含める',
+  'lumen.subjectTags.match': 'タグの一致条件',
+  'lumen.subjectTags.removeExcluded': '{name}を除外条件から削除',
+  'lumen.subjectTags.removeIncluded': '{name}を対象条件から削除',
+  'lumen.subjectTags.search': 'タグを探す',
+  'lumen.subjectTags.searchLabel': 'テーマタグを探す',
+  'lumen.subjectTags.selected': '選択したテーマタグ',
+  'lumen.swipeHistory.allCategories': 'すべてのカテゴリ',
+  'lumen.swipeHistory.cancel': 'キャンセル',
+  'lumen.swipeHistory.category': '履歴のカテゴリ',
+  'lumen.swipeHistory.category.adult': 'アダルト',
+  'lumen.swipeHistory.category.apps': 'アプリ',
+  'lumen.swipeHistory.category.audiobooks': 'オーディオブック',
+  'lumen.swipeHistory.category.books': '本',
+  'lumen.swipeHistory.category.comics': 'コミック',
+  'lumen.swipeHistory.category.games': 'ゲーム',
+  'lumen.swipeHistory.category.magazines': '雑誌',
+  'lumen.swipeHistory.category.movies': '映画',
+  'lumen.swipeHistory.category.music': 'ミュージック',
+  'lumen.swipeHistory.category.retroGames': 'レトロゲーム',
+  'lumen.swipeHistory.category.series': 'シリーズ',
+  'lumen.swipeHistory.category.sports': 'スポーツ',
+  'lumen.swipeHistory.clearHistory': '履歴を消去',
+  'lumen.swipeHistory.clearedCount': '{count}件の履歴を消去しました。',
+  'lumen.swipeHistory.confirmClearAll':
+    'すべてのカテゴリで、見送り・視聴済み・既読の作品を履歴から削除しますか？',
+  'lumen.swipeHistory.confirmClearCategory':
+    '「{category}」の見送り・視聴済み・既読の作品を履歴から削除しますか？',
+  'lumen.swipeHistory.confirmClearHistory': '履歴消去の確認',
+  'lumen.swipeHistory.empty': 'このカテゴリには履歴がありません。',
+  'lumen.swipeHistory.latestLimit': '最新の履歴を200件まで表示しています。',
+  'lumen.swipeHistory.loading': 'スワイプ履歴を読み込み中…',
+  'lumen.swipeHistory.passed': '見送り',
+  'lumen.swipeHistory.requested': 'リクエスト済み',
+  'lumen.swipeHistory.restore': '元に戻す',
+  'lumen.swipeHistory.restoreSuccess': '「{title}」を元に戻しました。',
+  'lumen.swipeHistory.restoreTitle': '「{title}」を元に戻す',
+  'lumen.swipeHistory.seenOrRead': '視聴済み・既読',
+  'lumen.swipeHistory.title': 'スワイプ履歴',
+  'lumen.swipeHistory.updateError': 'スワイプ履歴を更新できませんでした。',
+  'lumen.swipeHistory.viewRequests': 'リクエストを表示',
+  'lumen.swipeHistory.what': 'スワイプ履歴',
+  'lumen.tmdbList.discover': '見つける',
+  'lumen.tmdbList.empty': 'このページには作品がありません。',
+  'lumen.tmdbList.invalidId': 'TMDBリストのIDが無効です。',
+  'lumen.tmdbList.loadFailed': 'TMDBリストを読み込めませんでした',
+  'lumen.tmdbList.nextPage': '次のページ',
+  'lumen.tmdbList.pageNumber': '{page}ページ',
+  'lumen.tmdbList.pages': 'TMDBリストのページ',
+  'lumen.tmdbList.previousPage': '前のページ',
+  'lumen.tmdbList.retry': '再試行',
+  'lumen.tmdbList.title': 'TMDBリスト',
+  'lumen.tmdbList.what': 'TMDBリスト',
+  'lumen.trackRequests.activeOnly': '進行中のみ',
+  'lumen.trackRequests.allRequests': 'すべてのリクエスト',
+  'lumen.trackRequests.approve': '承認',
+  'lumen.trackRequests.availability': '曲のリクエストの利用可否',
+  'lumen.trackRequests.backToMusic': 'ミュージックに戻る',
+  'lumen.trackRequests.cancelRequest': 'リクエストを取り消す',
+  'lumen.trackRequests.confirmTitle': '「{action}」を実行しますか？',
+  'lumen.trackRequests.decline': '却下',
+  'lumen.trackRequests.empty': 'この条件に一致する曲のリクエストはありません。',
+  'lumen.trackRequests.goBack': '戻る',
+  'lumen.trackRequests.identifySong': '曲を特定',
+  'lumen.trackRequests.loadFailed': '曲のリクエストを読み込めませんでした',
+  'lumen.trackRequests.loading': '曲のリクエストを読み込み中…',
+  'lumen.trackRequests.myRequests': '自分のリクエスト',
+  'lumen.trackRequests.nextPage': '次のページ',
+  'lumen.trackRequests.pageNumber': '{page}ページ',
+  'lumen.trackRequests.pages': '曲のリクエストのページ',
+  'lumen.trackRequests.previousPage': '前のページ',
+  'lumen.trackRequests.requestedBy': 'リクエストしたユーザー：{name}',
+  'lumen.trackRequests.requests': '曲のリクエスト',
+  'lumen.trackRequests.retry': '再試行',
+  'lumen.trackRequests.scope': '表示範囲',
+  'lumen.trackRequests.searchCounts':
+    '検索回数：{searches}回 · 前回の一致件数：{matches}件',
+  'lumen.trackRequests.showAll': 'すべて表示',
+  'lumen.trackRequests.status': 'ステータス',
+  'lumen.trackRequests.status.cancelled': '取り消し済み',
+  'lumen.trackRequests.status.completed': 'ダウンロード済み',
+  'lumen.trackRequests.status.declined': '却下済み',
+  'lumen.trackRequests.status.failed': '失敗',
+  'lumen.trackRequests.status.pending': '承認待ち',
+  'lumen.trackRequests.status.searching': '検索中',
+  'lumen.trackRequests.statusLoadFailed':
+    '楽曲リクエストの状況を読み込めませんでした',
+  'lumen.trackRequests.title': '楽曲リクエスト',
+  'lumen.trackRequests.unconfigured':
+    '管理者が slskdN を接続するまで、Soulseek の楽曲リクエストは利用できません。',
+  'lumen.trackRequests.updateFailed': 'リクエストを更新できませんでした。',
+  'lumen.trending.all': 'すべて',
+  'lumen.trending.daily': '日間',
+  'lumen.trending.loadError': '話題の作品を読み込めませんでした',
+  'lumen.trending.loading': '読み込み中…',
+  'lumen.trending.media': '話題のメディア',
+  'lumen.trending.movies': '映画',
+  'lumen.trending.noTitles': '話題の作品が見つかりませんでした。',
+  'lumen.trending.series': 'シリーズ',
+  'lumen.trending.showMore': '話題の作品をもっと見る',
+  'lumen.trending.timeWindow': 'トレンドの集計期間',
+  'lumen.trending.title': 'トレンド',
+  'lumen.trending.weekly': '週間',
+  'lumen.tunerr.channels': '{count}チャンネル',
+  'lumen.tunerr.checking': 'Sportarr との連携を確認中…',
+  'lumen.tunerr.connect': 'Sportarr フィードを接続',
+  'lumen.tunerr.connection': 'Tunerr の接続',
+  'lumen.tunerr.deckConnected': 'Deck に接続しました。',
+  'lumen.tunerr.deckUnavailable': 'Deck は利用できません。',
+  'lumen.tunerr.disabled': '無効',
+  'lumen.tunerr.discard': '変更を破棄',
+  'lumen.tunerr.enable': 'Tunerr を有効にする',
+  'lumen.tunerr.enabled': '有効',
+  'lumen.tunerr.eventCount': '全{total}件中{matched}件',
+  'lumen.tunerr.feedLink': 'フィードのリンク',
+  'lumen.tunerr.feedsSynced': 'Sportarr フィードを同期しました。',
+  'lumen.tunerr.field.baseUrl': 'ベース URL',
+  'lumen.tunerr.field.deckPort': 'Deck のポート',
+  'lumen.tunerr.field.guideHours': '番組表の対象期間（時間）',
+  'lumen.tunerr.field.guideUrl': 'XMLTV 番組表の URL',
+  'lumen.tunerr.field.hostname': 'ホスト名',
+  'lumen.tunerr.field.sportarrBaseUrl': 'Sportarr から接続する Tunerr の URL',
+  'lumen.tunerr.field.tunerPort': 'チューナーのポート',
+  'lumen.tunerr.field.username': 'Deck のユーザー名',
+  'lumen.tunerr.guideConnected': '番組表に接続しました。',
+  'lumen.tunerr.guideUnavailable': '番組表は利用できません。',
+  'lumen.tunerr.https': 'HTTPSを使用',
+  'lumen.tunerr.linked': '連携済み',
+  'lumen.tunerr.loading': 'Tunerrの設定を読み込み中…',
+  'lumen.tunerr.matchedEvents': '一致したイベント',
+  'lumen.tunerr.missingFeatures': '利用できないデッキ機能',
+  'lumen.tunerr.needsAttention': '要確認',
+  'lumen.tunerr.notConfigured': '未設定',
+  'lumen.tunerr.operationFailed': 'Tunerrの操作に失敗しました。',
+  'lumen.tunerr.password': 'デッキのパスワード',
+  'lumen.tunerr.programs': '{count}件の番組',
+  'lumen.tunerr.reachable': '接続可能',
+  'lumen.tunerr.refresh': 'ステータスを更新',
+  'lumen.tunerr.removePassword': '保存済みパスワードを削除',
+  'lumen.tunerr.running': '有効',
+  'lumen.tunerr.save': '変更を保存',
+  'lumen.tunerr.saved': 'Tunerrの設定を保存しました。',
+  'lumen.tunerr.savedPassword': '保存済み',
+  'lumen.tunerr.settings': 'Tunerrの設定',
+  'lumen.tunerr.sportarrFeeds': 'Sportarrフィード',
+  'lumen.tunerr.sportsAutomation': 'スポーツの自動化',
+  'lumen.tunerr.stopped': '無効',
+  'lumen.tunerr.sync': 'Sportarrフィードを同期',
+  'lumen.tunerr.test': 'デッキと番組表をテスト',
+  'lumen.tunerr.title': 'Tunerrの設定',
+  'lumen.tunerr.tunerSource': 'チューナーソース',
+  'lumen.tunerr.unavailable': '利用不可',
+  'lumen.tunerr.unchecked': '未確認',
+  'lumen.tunerr.unlinked': '未連携',
+  'lumen.tunerr.unreachable': '接続不可',
+  'lumen.tunerr.xmltvGuide': 'XMLTV番組表',
+  'lumen.tv.allMissing': 'すべて未取得（{count}件）',
+  'lumen.tv.approved': '承認済み',
+  'lumen.tv.availableOthers': '他のユーザーも視聴可能',
+  'lumen.tv.blocklisted': 'ブロックリストに登録済み',
+  'lumen.tv.cancel': 'キャンセル',
+  'lumen.tv.clear': 'クリア',
+  'lumen.tv.collections.empty':
+    'このシリーズが含まれるカタログコレクションはありません。',
+  'lumen.tv.collections.loading': 'シリーズのコレクションを読み込み中…',
+  'lumen.tv.collections.title': 'シリーズのコレクション',
+  'lumen.tv.collections.what': 'シリーズのコレクション',
+  'lumen.tv.entireSeries': 'シリーズ全体',
+  'lumen.tv.episode': 'エピソード',
+  'lumen.tv.episodes': 'エピソード',
+  'lumen.tv.episodesDuration': '全{duration}話',
+  'lumen.tv.everythingMissingTicked':
+    'ライブラリにないシーズンはすべて選択済みです。',
+  'lumen.tv.fact.createdBy': '原案',
+  'lumen.tv.fact.episodeLength': '1話あたりの長さ',
+  'lumen.tv.fact.episodes': 'エピソード',
+  'lumen.tv.fact.firstAirDate': '初回放送日',
+  'lumen.tv.fact.genres': 'ジャンル',
+  'lumen.tv.fact.lastAired': '直近の放送日',
+  'lumen.tv.fact.network': '放送局',
+  'lumen.tv.fact.nextEpisode': '次のエピソード',
+  'lumen.tv.fact.originalLanguage': 'オリジナル言語',
+  'lumen.tv.fact.productionCountries': '制作国',
+  'lumen.tv.fact.seriesType': 'シリーズの種類',
+  'lumen.tv.fact.status': 'ステータス',
+  'lumen.tv.fact.stillAiring': '放送中',
+  'lumen.tv.fact.streamingProviders': '配信サービス',
+  'lumen.tv.franchise': 'フランチャイズ',
+  'lumen.tv.in4k': ' （4K）',
+  'lumen.tv.laterSeasonNote':
+    '後続シーズンをリクエストするには、連携済みのメディアサーバーで直前の通常シーズンを最後まで視聴する必要がある場合があります。',
+  'lumen.tv.latestSeasonOnly': '最新シーズンのみ',
+  'lumen.tv.oneSeason': '{count}シーズン',
+  'lumen.tv.pickSeasons': 'シーズンを選択',
+  'lumen.tv.premieres': '{date}に初回放送',
+  'lumen.tv.recommendations': 'おすすめ',
+  'lumen.tv.relatedTitles': '関連作品',
+  'lumen.tv.requestAnyway': 'それでもリクエスト',
+  'lumen.tv.requestApproval': '承認を依頼',
+  'lumen.tv.requestEntireSeries': 'シリーズ全体をリクエスト',
+  'lumen.tv.selectEntireSeries': 'シリーズ全体を選択',
+  'lumen.tv.requestMissingSeasons': '未追加の{count}シーズンをリクエスト',
+  'lumen.tv.requestMoreSeasons': 'さらに{count}シーズンをリクエスト',
+  'lumen.tv.requestSeason': '{count}シーズンをリクエスト',
+  'lumen.tv.requestSeasons': '{count}シーズンをリクエスト',
+  'lumen.tv.requested': 'リクエスト済み',
+  'lumen.tv.requestedBy': '{name}がリクエスト',
+  'lumen.tv.requestedOn': '（{date}）',
+  'lumen.tv.seasonCount': '{count}シーズン',
+  'lumen.tv.seasons': 'シーズン',
+  'lumen.tv.mediaServerDetails': 'メディアサーバー',
+  'lumen.tv.similar': '似ているシリーズ',
+  'lumen.tv.specials': 'スペシャル',
+  'lumen.tv.status.everySeasonOn': '全シーズンが{server}で視聴可能',
+  'lumen.tv.status.onServer': '{server}で視聴可能',
+  'lumen.tv.status.partlyOn': '{server}で一部視聴可能',
+  'lumen.tv.status.partlyOnServer': '{server}で一部視聴可能',
+  'lumen.tv.status.partlyRequestedOnServer':
+    '{server}で一部視聴可能・リクエスト済み',
+  'lumen.tv.status.seasonRequested': '1シーズンをリクエスト済み',
+  'lumen.tv.status.seasonsOn':
+    '全{total}シーズン中{have}シーズンが{server}で視聴可能',
+  'lumen.tv.status.seasonsRequested': '{count}シーズンをリクエスト済み',
+  'lumen.tv.streamingPolicy': '配信リクエストポリシー',
+  'lumen.tv.tba': '発表待ち',
+  'lumen.tv.tickSeasons':
+    'リクエストしたいシーズンにチェックを入れてください。',
+  'lumen.tv.untickSeasons': '不要なシーズンのチェックを外してください。',
+  'lumen.tv.waitingApproval': '承認待ち',
+  'lumen.tv.waitingForApproval': '承認待ち',
+  'lumen.tv.watchOn': '{server}で視聴',
+  'lumen.tv.wholeShowOnly':
+    'このサーバーでは、シリーズ全体のみリクエストできます。',
+  'lumen.tv.wholeShowTicked': 'シリーズ全体が選択されています。',
+  'lumen.tvEpisodeRequest.alreadyAvailable': '視聴可能またはリクエスト済み',
+  'lumen.tvEpisodeRequest.approvalAnyway': 'それでも承認を求める',
+  'lumen.tvEpisodeRequest.clearSelection': '選択をクリア',
+  'lumen.tvEpisodeRequest.close': '閉じる',
+  'lumen.tvEpisodeRequest.collapseAll': 'すべて折りたたむ',
+  'lumen.tvEpisodeRequest.deselectAll':
+    'リクエスト可能なエピソードをすべて選択解除',
+  'lumen.tvEpisodeRequest.deselectSeason':
+    '{season}のリクエスト可能なエピソードをすべて選択解除',
+  'lumen.tvEpisodeRequest.empty': 'エピソードが見つかりませんでした。',
+  'lumen.tvEpisodeRequest.episodeCount': '{count}話',
+  'lumen.tvEpisodeRequest.episodes': 'エピソード',
+  'lumen.tvEpisodeRequest.expandAll': 'すべて展開',
+  'lumen.tvEpisodeRequest.latestSeason': '最新シーズン',
+  'lumen.tvEpisodeRequest.loadFailure': 'エピソードを読み込めませんでした',
+  'lumen.tvEpisodeRequest.loadFailureBody':
+    '一部のシーズンの詳細を読み込めませんでした。',
+  'lumen.tvEpisodeRequest.loadFailurePartialBody':
+    '一部のシーズンの詳細をまだ読み込めていません。読み込めたシーズンのエピソードは表示されています。不足している詳細を読み込むには、再試行してください。',
+  'lumen.tvEpisodeRequest.fullSeasonFallbackTitle':
+    'エピソードの詳細なしでシーズン全体をリクエスト',
+  'lumen.tvEpisodeRequest.fullSeasonFallbackHint':
+    'シーズンを選択すると、そのシーズン全体をリクエストできます。エピソードを個別に選ぶには、上の「再試行」を選んでください。',
+  'lumen.tvEpisodeRequest.loading': 'エピソードを読み込み中…',
+  'lumen.tvEpisodeRequest.open': 'エピソードをリクエスト',
+  'lumen.tvEpisodeRequest.requestAnyway': 'そのままリクエスト',
+  'lumen.tvEpisodeRequest.requestApproval': '承認を依頼',
+  'lumen.tvEpisodeRequest.requesting': 'リクエスト中…',
+  'lumen.tvEpisodeRequest.season': 'シーズン',
+  'lumen.tvEpisodeRequest.seasonNumber': 'シーズン{number}',
+  'lumen.tvEpisodeRequest.seasonSelected': '{count}件選択済み',
+  'lumen.tvEpisodeRequest.selectAll': 'リクエスト可能なエピソードをすべて選択',
+  'lumen.tvEpisodeRequest.selectAllShort': 'すべて選択',
+  'lumen.tvEpisodeRequest.selectLatestSeason':
+    '最新シーズンのリクエスト可能なエピソードをすべて選択',
+  'lumen.tvEpisodeRequest.selectSeason':
+    '{season}のリクエスト可能なエピソードをすべて選択',
+  'lumen.tvEpisodeRequest.selected': '選択済み：{count}件',
+  'lumen.tvEpisodeRequest.specials': '特別編',
+  'lumen.tvEpisodeRequest.submit': '選択した項目をリクエスト',
+  'lumen.tvEpisodeRequest.title': 'エピソードをリクエスト',
+  'lumen.tvEpisodeRequest.title4k': 'エピソードを4Kでリクエスト',
+  'lumen.tvRequests.episodeAhead.few': '{count}話先',
+  'lumen.tvRequests.episodeAhead.one': '{count}話先',
+  'lumen.tvRequests.episodeAhead.other': '{count}話先',
+  'lumen.tvRequests.episodeAhead.two': '{count}話先',
+  'lumen.tvRequests.episodeOption.few': '{count}話',
+  'lumen.tvRequests.episodeOption.one': '{count}話',
+  'lumen.tvRequests.episodeOption.other': '{count}話',
+  'lumen.tvRequests.episodeOption.two': '{count}話',
+  'lumen.tvRequests.cancel': 'キャンセル',
+  'lumen.tvRequests.loadingAccess': 'テレビ番組のリクエスト権限を確認中…',
+  'lumen.videoCredits.backToDetails': '詳細に戻る',
+  'lumen.videoCredits.cast': 'キャスト',
+  'lumen.videoCredits.credits': 'クレジット',
+  'lumen.videoCredits.crew': 'スタッフ',
+  'lumen.videoCredits.empty': 'クレジット情報がありません。',
+  'lumen.videoCredits.invalid': 'このクレジットへのリンクは無効です。',
+  'lumen.videoCredits.loading': 'クレジットを読み込み中…',
+  'lumen.videoCredits.viewCast': 'キャストを見る',
+  'lumen.videoCredits.viewCrew': 'スタッフを見る',
+  'lumen.videoCredits.what': '作品のクレジット',
+  'lumen.watchSessions.active': 'アクティブ',
+  'lumen.watchSessions.activeSession': 'アクティブなセッション',
+  'lumen.watchSessions.backToSessions': '視聴セッションに戻る',
+  'lumen.watchSessions.cancel': 'キャンセル',
+  'lumen.watchSessions.cancelEditing': '編集をキャンセル',
+  'lumen.watchSessions.confirm': '確定',
+  'lumen.watchSessions.contributeWatchlist': '自分のウォッチリストを共有',
+  'lumen.watchSessions.copyInviteLink': '招待リンクをコピー',
+  'lumen.watchSessions.copyLinkFromField':
+    '入力欄の招待リンクをコピーしてください。',
+  'lumen.watchSessions.createInviteLink': '招待リンクを作成',
+  'lumen.watchSessions.createSection': 'セッションを作成',
+  'lumen.watchSessions.createSession': 'セッションを作成',
+  'lumen.watchSessions.draft': '下書き',
+  'lumen.watchSessions.editSettings': 'セッション設定を編集',
+  'lumen.watchSessions.endPrompt': '参加者全員のセッションを終了しますか？',
+  'lumen.watchSessions.endSession': 'セッションを終了',
+  'lumen.watchSessions.expires': '有効期限：{date}',
+  'lumen.watchSessions.fromYear': '公開年（開始）',
+  'lumen.watchSessions.genresCount': 'ジャンル（{count}/5）',
+  'lumen.watchSessions.genresLoadFailed':
+    '映画のジャンルを読み込めませんでした',
+  'lumen.watchSessions.genresLoading': '映画のジャンルを読み込み中…',
+  'lumen.watchSessions.unknownGenre': 'ジャンル {id}',
+  'lumen.watchSessions.groupMatches': 'グループで一致した作品',
+  'lumen.watchSessions.highestRated': '評価が高い順',
+  'lumen.watchSessions.host': 'ホスト',
+  'lumen.watchSessions.invalidInvite':
+    '招待リンクが無効か、有効期限が切れています。',
+  'lumen.watchSessions.invitationId': '招待 {id}',
+  'lumen.watchSessions.invitations': '招待',
+  'lumen.watchSessions.invitationsLoadFailed': '招待を読み込めませんでした',
+  'lumen.watchSessions.invitationsLoading': '招待を読み込み中…',
+  'lumen.watchSessions.inviteLink': '招待リンク',
+  'lumen.watchSessions.inviteLinkCopied': '招待リンクをコピーしました。',
+  'lumen.watchSessions.inviteStatus.claimed': '使用済み',
+  'lumen.watchSessions.inviteStatus.expired': '期限切れ',
+  'lumen.watchSessions.inviteStatus.open': '有効',
+  'lumen.watchSessions.inviteStatus.revoked': '取り消し済み',
+  'lumen.watchSessions.inviteUpdateFailed': '招待を更新できませんでした。',
+  'lumen.watchSessions.joinFailed':
+    '視聴セッションに参加できませんでした。招待を開き直して、もう一度お試しください。',
+  'lumen.watchSessions.joinTitle': '視聴セッションに参加',
+  'lumen.watchSessions.joining': '視聴セッションに参加中…',
+  'lumen.watchSessions.leavePrompt':
+    'このセッションから退出しますか？あなたの投票は削除され、残りの参加者が2人未満になるとルームが閉じます。',
+  'lumen.watchSessions.leaveSession': 'セッションから退出',
+  'lumen.watchSessions.loadFailed': '視聴セッションを読み込めませんでした',
+  'lumen.watchSessions.loadMoreMovies': '映画をもっと表示',
+  'lumen.watchSessions.loading': '視聴セッションを読み込み中…',
+  'lumen.watchSessions.matchesLoadFailed':
+    'グループのマッチ結果を読み込めませんでした',
+  'lumen.watchSessions.matchesLoading': 'グループのマッチ結果を読み込み中…',
+  'lumen.watchSessions.memberCount': 'メンバー{count}人',
+  'lumen.watchSessions.minimumMembers':
+    '開始するには、2人以上の参加が必要です。',
+  'lumen.watchSessions.minimumRating': '最低評価',
+  'lumen.watchSessions.mostPopular': '人気順',
+  'lumen.watchSessions.movieGenres': '映画のジャンル',
+  'lumen.watchSessions.movieRanking': '映画の並び順',
+  'lumen.watchSessions.moviesLoadFailed':
+    'セッションの映画を読み込めませんでした',
+  'lumen.watchSessions.moviesLoading': 'セッションの映画を読み込み中…',
+  'lumen.watchSessions.newestReleases': '公開日の新しい順',
+  'lumen.watchSessions.nextMatches': '次のマッチ結果',
+  'lumen.watchSessions.noInvitations': '招待はまだ作成されていません。',
+  'lumen.watchSessions.noMatches':
+    'このページにグループのマッチ結果はありません。',
+  'lumen.watchSessions.noMoviesBatch':
+    '今回の候補に残っている映画はありません。',
+  'lumen.watchSessions.noVotes': 'まだ投票していません。',
+  'lumen.watchSessions.noneJoined': '参加中の視聴セッションはありません。',
+  'lumen.watchSessions.open': '開く',
+  'lumen.watchSessions.openMovie': '映画を開く',
+  'lumen.watchSessions.openMovieTitle': '「{title}」を開く',
+  'lumen.watchSessions.openSession': '「{title}」を開く',
+  'lumen.watchSessions.owner': 'オーナー',
+  'lumen.watchSessions.pass': '見送る',
+  'lumen.watchSessions.passTitle': '「{title}」を見送る',
+  'lumen.watchSessions.passed': '見送り済み',
+  'lumen.watchSessions.previousMatches': '前のマッチ結果',
+  'lumen.watchSessions.refreshMatches': 'マッチ結果を更新',
+  'lumen.watchSessions.refreshRoom': 'ルームを更新',
+  'lumen.watchSessions.remove': '削除',
+  'lumen.watchSessions.removeMember': '{name}を削除',
+  'lumen.watchSessions.removeMemberPrompt':
+    '{name}をこのセッションから削除しますか？ メンバーが2人未満になると、ルームは閉じられます。',
+  'lumen.watchSessions.retry': '再試行',
+  'lumen.watchSessions.revoke': '取り消す',
+  'lumen.watchSessions.revokeInvite': '招待 {id} を取り消す',
+  'lumen.watchSessions.roomLoadFailed': '視聴セッションを読み込めませんでした',
+  'lumen.watchSessions.roomLoading': '視聴セッションを読み込み中…',
+  'lumen.watchSessions.saveFailed': '視聴セッションを保存できませんでした。',
+  'lumen.watchSessions.saveSettings': 'セッション設定を保存',
+  'lumen.watchSessions.session': '視聴セッション',
+  'lumen.watchSessions.sessionMovies': 'セッションの映画',
+  'lumen.watchSessions.sessionSettings': 'セッション設定',
+  'lumen.watchSessions.sessionTitle': 'セッション名',
+  'lumen.watchSessions.sessions': '視聴セッション',
+  'lumen.watchSessions.startSession': 'セッションを開始',
+  'lumen.watchSessions.title': '視聴セッション',
+  'lumen.watchSessions.toYear': '終了年',
+  'lumen.watchSessions.updateFailed': '視聴セッションを更新できませんでした。',
+  'lumen.watchSessions.voteFailed': '投票を保存できませんでした。',
+  'lumen.watchSessions.voteOnMovies': '映画に投票',
+  'lumen.watchSessions.votes': 'あなたの投票',
+  'lumen.watchSessions.votesLoadFailed': 'あなたの投票を読み込めませんでした',
+  'lumen.watchSessions.votesLoading': 'あなたの投票を読み込み中…',
+  'lumen.watchSessions.waitingToStart': '開始待ち',
+  'lumen.watchSessions.wantForTitle': '「{title}」を観たい',
+  'lumen.watchSessions.wantToWatch': '観たい',
+  'lumen.watchSessions.yourSessions': 'あなたのセッション',
+  'lumen.watchSessions.yourVotes': 'あなたの投票',
+  'lumen.watchlist.actionAddTitle': '「{title}」をウォッチリストに追加',
+  'lumen.watchlist.actionAdded': 'ウォッチリストに追加しました',
+  'lumen.watchlist.actionCheckAndToggle': 'ウォッチリストを確認して追加・削除',
+  'lumen.watchlist.actionConfirmFailure':
+    'ウォッチリストの変更を確認できませんでした。',
+  'lumen.watchlist.actionFailure': 'ウォッチリストを更新できませんでした',
+  'lumen.watchlist.actionRemoveTitle': '「{title}」をウォッチリストから削除',
+  'lumen.watchlist.actionRemoved': 'ウォッチリストから削除しました',
+  'lumen.watchlist.actionUnavailable':
+    'この作品ではウォッチリストを利用できません。',
+  'lumen.watchlist.addedOrder': '追加順',
+  'lumen.watchlist.allTypes': 'すべての種類',
+  'lumen.watchlist.alreadySaved': 'ウォッチリストに追加済み',
+  'lumen.watchlist.apply': 'フィルターを適用',
+  'lumen.watchlist.backToUser': 'ユーザーページに戻る',
+  'lumen.watchlist.books': '本',
+  'lumen.watchlist.clear': 'フィルターをクリア',
+  'lumen.watchlist.comics': 'コミック',
+  'lumen.watchlist.discoverTitle': 'ウォッチリストを見つける',
+  'lumen.watchlist.filters': 'ウォッチリストのフィルター',
+  'lumen.watchlist.filtersUnavailable':
+    'このリストには Plex と SeerrNG のアイテムがまとめて表示されます。この画面ではフィルターを利用できません。',
+  'lumen.watchlist.loading': '{label}を読み込み中…',
+  'lumen.watchlist.magazines': '雑誌',
+  'lumen.watchlist.mediaType': 'メディアの種類',
+  'lumen.watchlist.movies': '映画',
+  'lumen.watchlist.music': 'ミュージック',
+  'lumen.watchlist.next': '次のページ',
+  'lumen.watchlist.noTitles': 'このページには作品がありません。',
+  'lumen.watchlist.empty': 'ウォッチリストは空です。',
+  'lumen.watchlist.page': '{page}ページ',
+  'lumen.watchlist.pages': 'ウォッチリストのページ',
+  'lumen.watchlist.personalTitle': '自分のウォッチリスト',
+  'lumen.watchlist.previous': '前のページ',
+  'lumen.watchlist.recentlyAdded': '追加が新しい順',
+  'lumen.watchlist.remove': '削除',
+  'lumen.watchlist.removeFailure': 'この作品を削除できませんでした',
+  'lumen.watchlist.removeTitle': 'ウォッチリストから「{title}」を削除',
+  'lumen.watchlist.removing': '削除中…',
+  'lumen.watchlist.search': '作品を検索',
+  'lumen.watchlist.searchPlaceholder': '作品を検索…',
+  'lumen.watchlist.series': 'シリーズ',
+  'lumen.watchlist.sortBy': '並び替え',
+  'lumen.watchlist.title': 'ウォッチリスト',
+  'lumen.watchlist.titleAZ': 'タイトル（A→Z）',
+  'lumen.watchlist.titleFallback': '作品',
+  'lumen.watchlist.titleZA': 'タイトル（Z→A）',
+  'lumen.watchlist.unavailable': 'このウォッチリストは利用できません。',
+  'lumen.watchlist.userTitle': 'ユーザーのウォッチリスト',
+  'lumen.requests.filters.requester': 'リクエストしたユーザー',
+  'lumen.requests.filters.previousUsers': '前のユーザー一覧',
+  'lumen.requests.filters.moreUsers': '他のユーザーを表示',
+  'lumen.requests.filters.retryUsers': 'ユーザーの読み込みを再試行',
+  'lumen.requests.filters.booksAndAudiobooks': '本とオーディオブック',
+  'lumen.requests.filters.allFormats': 'すべての形式',
+  'lumen.requests.filters.audiobook': 'オーディオブック',
+  'lumen.requests.filters.dateAdded': '追加日',
+  'lumen.requests.sort.priority': 'リクエストの優先度順',
+  'lumen.requests.sort.newest': '新しい順',
+  'lumen.requests.sort.oldest': '古い順',
+  'lumen.requests.sort.updated': '更新が新しい順',
+  'lumen.requests.sort.titleAscending': 'タイトル（A→Z）',
+  'lumen.requests.sort.titleDescending': 'タイトル（Z→A）',
+  'lumen.requests.page.title': 'リクエスト',
+  'lumen.requests.page.bookSeries': '本のシリーズのリクエスト',
+  'lumen.requests.page.softwareSubtitle':
+    'あなたのソフトウェアとゲームのリクエストを新しい順に表示します。',
+  'lumen.requests.page.softwareEveryoneSubtitle':
+    '全員のソフトウェアとゲームのリクエストを新しい順に表示します。',
+  'lumen.requests.page.selectedOrderSubtitle':
+    '全員のリクエストを選択した順序で表示します。',
+  'lumen.requests.page.prioritySubtitle':
+    '全員のリクエストを、待機中、ダウンロード中の順で優先し、次に新しい順で表示します。',
+  'lumen.requests.page.everyoneSubtitle':
+    '全員のリクエストを新しい順に表示します。',
+  'lumen.requests.page.ownSubtitle':
+    '自分のリクエストをすべて新しい順に表示します。',
+  'lumen.requests.page.refreshing': '更新中…',
+  'lumen.requests.page.releaseToRefresh': '指を離すと更新',
+  'lumen.requests.page.pullToRefresh': '引っ張って更新',
+  'lumen.requests.page.show': '表示',
+  'lumen.requests.page.active': '進行中',
+  'lumen.requests.page.ready': '準備完了',
+  'lumen.requests.page.all': 'すべて',
+  'lumen.requests.page.everyone': '全員',
+  'lumen.requests.page.mySoftware': '自分のソフトウェア',
+  'lumen.requests.page.loadingEveryone': '全員のリクエストを読み込み中…',
+  'lumen.requests.page.loadingOwn': '自分のリクエストを読み込み中…',
+  'lumen.requests.page.loadFailed': 'リクエストを読み込めませんでした',
+  'lumen.requests.page.loadEveryoneFailed':
+    '全員のリクエスト履歴を確認するには、もう一度お試しください。',
+  'lumen.requests.page.loadOwnFailed':
+    '自分のリクエスト履歴を確認するには、もう一度お試しください。',
+  'lumen.requests.page.retry': '再試行',
+  'lumen.requests.page.loadingMore': '読み込み中…',
+  'lumen.requests.page.showMore': 'もっと表示',
+  'lumen.requests.page.whichRequests': '表示するリクエスト',
+  'lumen.requests.page.softwareFilters': 'ソフトウェアリクエストの絞り込み',
+  'lumen.requests.page.category': 'カテゴリ',
+  'lumen.requests.page.status': 'ステータス',
+  'lumen.requests.page.noRequestsYet': 'まだリクエストはありません',
+  'lumen.requests.page.nothingHere': '表示する項目がありません',
+  'lumen.requests.page.nobodyRequested': 'まだ誰もリクエストしていません。',
+  'lumen.requests.page.noFilterMatches':
+    '現在、この条件に一致するリクエストはありません。',
+  'lumen.requests.page.nothingReady': '準備が整ったリクエストはまだありません',
+  'lumen.requests.page.noActiveRequests': '進行中のリクエストはありません',
+  'lumen.requests.page.findSomething': '作品を探すなら',
+  'lumen.requests.page.discover': '見つける',
+  'lumen.requests.page.period': '。',
+  'lumen.requests.filter.all': 'すべて',
+  'lumen.requests.filter.pending': '待機中',
+  'lumen.requests.filter.processing': 'ダウンロード中',
+  'lumen.requests.filter.incomplete': '未完了',
+  'lumen.requests.filter.attention': '要確認',
+  'lumen.requests.filter.unavailable': '利用不可',
+  'lumen.requests.filter.failed': '失敗',
+  'lumen.requests.filter.completed': '完了',
+  'lumen.requests.filter.available': '利用可能',
+  'lumen.requests.filter.software': 'ソフトウェア',
+  'lumen.requests.actions.history': '履歴',
+  'lumen.requests.actions.cancel': 'キャンセル',
+  'lumen.requests.actions.cancelTitle': 'このリクエストをキャンセルしますか？',
+  'lumen.requests.actions.cancelBody':
+    '「{title}」は取得されません。あとで再リクエストできます。',
+  'lumen.requests.actions.confirmCancel': 'リクエストをキャンセル',
+  'lumen.requests.actions.keep': 'そのままにする',
+  'lumen.requests.actions.declineTitle': 'このリクエストを却下しますか？',
+  'lumen.requests.actions.declineBody':
+    '「{title}」は取得されません。リクエストしたユーザーには、却下されたことが表示されます。',
+  'lumen.requests.actions.confirmDecline': 'リクエストを却下',
+  'lumen.requests.actions.removeRequestTitle':
+    '「{title}」のリクエストを削除しますか？',
+  'lumen.requests.actions.removeRequestBody':
+    '「{title}」のリクエストは完全に削除されます。この操作は取り消せません。',
+  'lumen.requests.actions.confirmRemoveRequest': 'リクエストを削除',
+  'lumen.requests.actions.removeMediaTitle':
+    '「{title}」をサービスから削除しますか？',
+  'lumen.requests.actions.removeMediaBody':
+    'サービスが管理している「{title}」のコピーを削除します。SeerrNG のリクエストと履歴は残ります。',
+  'lumen.requests.actions.confirmRemoveMedia': 'サービスから削除',
+  'lumen.requests.actions.approvedToast': 'リクエストを承認しました',
+  'lumen.requests.actions.declinedToast': 'リクエストを却下しました',
+  'lumen.requests.actions.retriedToast': 'リクエストを再送信しました',
+  'lumen.requests.actions.removedToast': 'リクエストを削除しました',
+  'lumen.requests.actions.cancelledToast': 'リクエストをキャンセルしました',
+  'lumen.requests.actions.updateFailed': 'リクエストを更新できませんでした',
+  'lumen.requests.actions.cancelFailed': 'キャンセルできませんでした',
+  'lumen.status.waitingApproval': '承認待ち',
+  'lumen.status.approved': '承認済み',
+  'lumen.status.searching': '検索中',
+  'lumen.status.importing': 'インポート中',
+  'lumen.status.checkingLibrary': 'ライブラリを確認中',
+  'lumen.status.couldntGet': '取得できませんでした',
+  'lumen.status.declined': '却下済み',
+  'lumen.status.cancelled': 'キャンセル済み',
+  'lumen.status.unavailable': '利用不可',
+  'lumen.status.statusUnavailable': 'ステータスを確認できません',
+  'lumen.status.differentEdition': 'ライブラリに別のエディションあり',
+  'lumen.status.on4kServer': '{server} に 4K 版あり',
+  'lumen.status.overQuota': 'リクエスト上限超過',
+  'lumen.requests.row.autoQueued': '自動でキューに追加済み',
+  'lumen.requests.row.differentEditionDetail':
+    'この本は、リクエストされたものとは別の版がライブラリにあります。',
+  'lumen.requests.row.episodeQueueAhead':
+    'エピソードの順番待ち · 前に{count}件',
+  'lumen.requests.row.etaAlmostDone': 'まもなく完了',
+  'lumen.requests.row.etaHours': '残り約{count}時間',
+  'lumen.requests.row.etaHoursPlural': '残り約{count}時間',
+  'lumen.requests.row.etaMinutes': '残り約{count}分',
+  'lumen.requests.row.newEpisodesAsTheyAir':
+    '新しいエピソードは放送に合わせて追加されます',
+  'lumen.requests.row.fewEpisodesMissing': '一部のエピソードが不足しています',
+  'lumen.requests.row.season': 'シーズン{seasons}',
+  'lumen.requests.row.seasons': 'シーズン{seasons}',
+  'lumen.requests.row.seasonsNotFound': '{seasons}はまだ見つかっていません',
+  'lumen.requests.row.seasonNotFound': '{seasons}はまだ見つかっていません',
+  'lumen.requests.invalidLink': 'このリクエストリンクは無効です。',
+  'lumen.collectionRequest.chooseDestination': 'リクエスト先を選択',
+  'lumen.collectionRequest.clearSelection': '選択を解除',
+  'lumen.collectionRequest.close': '閉じる',
+  'lumen.collectionRequest.eligibility.alreadyRequested': 'リクエスト済み',
+  'lumen.collectionRequest.eligibility.blocklisted': 'ブロックリストに登録済み',
+  'lumen.collectionRequest.eligibility.inLibrary': 'ライブラリに追加済み',
+  'lumen.collectionRequest.eligibility.unavailable': '利用不可',
+  'lumen.collectionRequest.noFilterMatches': '条件に一致する映画はありません。',
+  'lumen.collectionRequest.noLongerInCollection':
+    'このコレクションには含まれなくなりました',
+  'lumen.collectionRequest.quality': '画質',
+  'lumen.collectionRequest.requestAnyway': 'それでもリクエスト（{count}件）',
+  'lumen.collectionRequest.requestRejected': 'リクエストは拒否されました',
+  'lumen.collectionRequest.requestSelected':
+    '選択した映画をリクエスト（{count}件）',
+  'lumen.collectionRequest.requestSubmitted': 'リクエストを送信しました',
+  'lumen.collectionRequest.resultReview':
+    '各リクエストの結果と更新後のコレクションを確認してから、もう一度お試しください。',
+  'lumen.collectionRequest.resultSummary':
+    '{total}件中{accepted}件のリクエストを送信しました。',
+  'lumen.collectionRequest.resultUnconfirmed': '結果未確認',
+  'lumen.collectionRequest.selectEligibleMovies': 'リクエスト可能な映画を選択',
+  'lumen.collectionRequest.submitting': 'リクエストを送信中…',
+  'lumen.collectionRequest.title': 'コレクションをリクエスト',
+  'lumen.collectionRequest.verifyFailure':
+    'コレクションを確認できませんでした。送信する前に、もう一度お試しください。',
+  'lumen.videoCollectionFilters.any': '指定なし',
+  'lumen.videoCollectionFilters.before1970': '1970年より前',
+  'lumen.videoCollectionFilters.canceled': '打ち切り',
+  'lumen.videoCollectionFilters.clear': 'フィルターをクリア',
+  'lumen.videoCollectionFilters.ended': '放送終了',
+  'lumen.videoCollectionFilters.genre': 'ジャンル',
+  'lumen.videoCollectionFilters.group': 'コレクションの絞り込み',
+  'lumen.videoCollectionFilters.inProduction': '制作中',
+  'lumen.videoCollectionFilters.language': '言語',
+  'lumen.videoCollectionFilters.minimumRating': '最低評価',
+  'lumen.videoCollectionFilters.pilot': 'パイロット版',
+  'lumen.videoCollectionFilters.planned': '制作予定',
+  'lumen.videoCollectionFilters.releaseYear': '公開年',
+  'lumen.videoCollectionFilters.returning': '継続中',
+  'lumen.videoCollectionFilters.seriesStatus': 'シリーズの状況',
+  'lumen.collectionRequest.streamingPolicyBlocked':
+    'ご利用の配信サービスで視聴できます。',
+  'lumen.collectionQueue.title': 'コレクションをキューに追加',
+  'lumen.collectionQueue.description':
+    '視聴の進み具合に合わせて、通常のリクエスト設定で映画を公開順にリクエストします。リクエスト済みの映画も先行リクエストの本数に含まれます。',
+  'lumen.collectionQueue.quality': '画質',
+  'lumen.collectionQueue.existing4k': '4K（既存のキュー）',
+  'lumen.collectionQueue.moviesAhead': '先行リクエスト本数',
+  'lumen.collectionQueue.oneMovie': '1本',
+  'lumen.collectionQueue.twoMovies': '2本',
+  'lumen.collectionQueue.loading': 'コレクションのキューを読み込み中…',
+  'lumen.collectionQueue.refreshFailure':
+    'キューの状態を更新できませんでした。再試行中…',
+  'lumen.collectionQueue.confirmFailure':
+    '変更を確認できませんでした。もう一度試す前にキューを確認してください。',
+  'lumen.collectionQueue.status.active': 'キュー稼働中',
+  'lumen.collectionQueue.status.waiting': '待機中',
+  'lumen.collectionQueue.status.completed': 'すべての映画をキューに追加済み',
+  'lumen.collectionQueue.status.stopped': 'キュー停止中',
+  'lumen.collectionQueue.progress':
+    '視聴済み {watched}本 · このキューでリクエスト済み {requested}本 · 全{total}本',
+  'lumen.collectionQueue.reason.playback-unlinked':
+    '続けるには、Plex、Jellyfin、Emby のいずれかのアカウントを連携してください。',
+  'lumen.collectionQueue.reason.request-policy':
+    'リクエスト権限、上限、ブロックリストの登録内容、サービス設定を確認してください。保留中のリクエストには引き続き承認が必要です。',
+  'lumen.collectionQueue.reason.provider-unavailable':
+    '視聴履歴を取得できません。SeerrNG が自動で再試行します。',
+  'lumen.collectionQueue.reason.request-cancelled':
+    '以前のリクエストが見つからないか、途中で中断されました。対象の映画を再リクエストするには、キューを再開してください。',
+  'lumen.collectionQueue.accessRequired':
+    'キューを開始するには、映画のリクエスト権限と、有効な画質設定が必要です。',
+  'lumen.collectionQueue.stopExplanation':
+    '停止すると、新しいリクエストは送信されなくなります。すでに送信したリクエストとダウンロード済みのファイルはそのまま残ります。',
+  'lumen.collectionQueue.start': 'キューを開始',
+  'lumen.collectionQueue.stop': 'キューを停止',
+  'lumen.collectionQueue.restart': 'キューを再開',
+  'lumen.collectionQueue.close': '閉じる',
+  'lumen.collectionPlayback.chooseDevice': '選択…',
+  'lumen.collectionPlayback.close': '閉じる',
+  'lumen.collectionPlayback.createPlaylist': '再生用プレイリストを作成',
+  'lumen.collectionPlayback.device': 'デバイス',
+  'lumen.collectionPlayback.deviceFailure':
+    '再生を確認できませんでした。選択したデバイスを確認してください。',
+  'lumen.collectionPlayback.devices': '再生デバイス一覧',
+  'lumen.collectionPlayback.devicesFailure':
+    '再生デバイスを読み込めませんでした',
+  'lumen.collectionPlayback.loadingDevices': '再生デバイスを読み込み中…',
+  'lumen.collectionPlayback.noDevices':
+    'アクティブで認証済みのデバイスがありません。',
+  'lumen.collectionPlayback.openPlaylist': 'プレイリストを開く',
+  'lumen.collectionPlayback.playOnDevice': 'デバイスで再生',
+  'lumen.collectionPlayback.playableMovies': '再生可能な映画',
+  'lumen.collectionPlayback.playbackDevice': '再生デバイス',
+  'lumen.collectionPlayback.playbackQuality': '再生品質',
+  'lumen.collectionPlayback.playlistFailure':
+    '選択した項目のプレイリストを開けませんでした。',
+  'lumen.collectionPlayback.playlistWarning':
+    'プレイリストを作成すると、メディアサーバーの「現在の選択」プレイリストが上書きされます。',
+  'lumen.collectionPlayback.quality': '品質',
+  'lumen.collectionPlayback.retry': '再試行',
+  'lumen.collectionPlayback.selectionLimit':
+    '選択する映画は1,000本以内にしてください。',
+  'lumen.collectionPlayback.startedOn': '{device}で再生を開始しました。',
+  'lumen.collectionPlayback.title': 'コレクションを再生',
+  'lumen.requests.episodeQueue.retry': 'エピソードキューを再試行',
+  'lumen.requests.episodeQueue.identity':
+    'エピソードキューを使うには、TVDBに一致する作品が必要です。',
+  'lumen.requests.episodeQueue.start':
+    'エピソードキューを開始するには、エピソードを1つ選んでください。連携済みのPlex、Jellyfin、Embyのいずれかのアカウントで再生すると、キューが進みます。',
+  'lumen.requests.episodeQueue.season': '開始シーズン',
+  'lumen.requests.episodeQueue.empty':
+    'このシーズンにはリクエストできるエピソードがありません。',
+  'lumen.requests.episodeQueue.episode': '開始エピソード',
+  'lumen.requests.episodeQueue.choose': 'エピソードを選択',
+  'lumen.requests.episodeQueue.defaultOption': 'アカウントの既定値（{count}）',
+  'lumen.requests.episodeQueue.cancel': 'キャンセル',
+  'lumen.requests.episodeQueue.saveFailure':
+    'エピソードキューの変更を確認できませんでした。再試行する前にリクエストを確認してください。',
+  'lumen.requests.episodeQueue.title': 'エピソードキュー',
+  'lumen.requests.episodeQueue.saved': 'エピソードキューを保存しました。',
+  'lumen.requests.episodeQueue.pendingHelp':
+    '承認待ちのリクエストは、承認する前に開始エピソードを1つ選んでください。',
+  'lumen.requests.episodeQueue.loading': 'アカウントの既定値を読み込み中…',
+  'lumen.requests.episodeQueue.off': 'オフ',
+  'lumen.requests.episodeQueue.description':
+    'キューの長さは、再生が進むたびに先の何話分をリクエスト済みにしておくかを指定します。既存のリクエストやダウンロードはそのまま残ります。',
+  'lumen.requests.episodeQueue.length': 'キューの長さ',
+  'lumen.requests.episodeQueue.save': 'エピソードキューを保存',
+  'lumen.requests.episodeQueue.conflict':
+    'このリクエストには、もうそのキュー設定を適用できません。リクエストを再読み込みして、もう一度お試しください。',
+  'lumen.requests.episodeQueue.accountDefault': 'アカウントの既定値',
+  'lumen.requests.episodeQueue.oneEpisode': '1話',
+  'lumen.requests.episodeQueue.multipleEpisodes': '{count}話',
+  'lumen.games.catalogTitle': 'ゲーム',
+  'lumen.games.pcRequestHint':
+    'PCゲームです。リクエスト時に対応システムを選んでください。',
+  'lumen.games.consoleRequestHint':
+    'リクエスト時にゲーム機を選ぶと、お使いのエミュレーターですぐに遊べる状態で届きます。',
+  'lumen.games.translationsAndHacks': '翻訳 & ハック',
+  'lumen.games.platformGroup': 'プラットフォーム',
+  'lumen.games.searchPc': 'PCゲームを検索…',
+  'lumen.games.searchRetro': 'レトロゲームを検索…',
+  'lumen.games.searchConsole': '家庭用ゲーム機のゲームを検索…',
+  'lumen.games.catalogueUnavailable':
+    'どのゲームカタログからも応答がありませんでした。',
+  'lumen.games.catalogueWhat': 'ゲーム',
+  'lumen.games.availabilityUnknown': '入手可否不明',
+  'lumen.games.ownedInQuestarr': 'QuestarrNG で所有済み',
+  'lumen.games.tracked': '追跡中',
+  'lumen.games.noGamesFound': 'ゲームが見つかりませんでした',
+  'lumen.games.tryFullTitle': 'ゲームの正式タイトルで検索してみてください。',
+  'lumen.games.systemLabel': 'システム',
+  'lumen.games.buildLabel': 'ビルド',
+  'lumen.games.consoleLabel': 'ゲーム機',
+  'lumen.games.chooseOption': '選択…',
+  'lumen.games.chooseConsole': 'ゲーム機を選択',
+  'lumen.games.noRetroConsole':
+    'このゲームは、このサーバーが対応するどのレトロゲーム機のカタログにも掲載されていません。',
+  'lumen.games.noModernConsole':
+    'このゲームは、このサーバーが対応するどの現行ゲーム機のカタログにも掲載されていません。',
+  'lumen.games.requestAction': 'リクエスト',
+  'lumen.games.translationsForGame': 'このゲームの翻訳 & ハック',
+  'lumen.games.waitingApproval': '承認待ち',
+  'lumen.games.requestedTitle': '「{title}」をリクエストしました',
+  'lumen.games.quotaReached': 'ゲームのリクエスト上限に達しました。',
+  'lumen.games.softwareQuota': 'ソフトウェアのリクエスト枠',
+  'lumen.games.softwareQuotaLoadFailure':
+    'ソフトウェアのリクエスト上限を取得できませんでした。',
+  'lumen.games.softwareQuotaReached':
+    'ソフトウェアのリクエスト上限に達しました。',
+  'lumen.games.softwareQuotaRemaining':
+    'ソフトウェアのリクエストは上限{limit}件のうち、残り{remaining}件です。',
+  'lumen.games.recheckQuota': 'リクエスト枠を再確認',
+  'lumen.games.gameWhat': 'このゲーム',
+  'lumen.sports.followed': 'フォロー中',
+  'lumen.sports.catalogTitle': 'スポーツ',
+  'lumen.sports.catalogHint':
+    'リーグや大会を探してフォローすると、試合やイベントが開催時に録画されます。',
+  'lumen.sports.searchPlaceholder': 'リーグを検索 — プレミアリーグ、NFL、F1…',
+  'lumen.sports.teamFollows': 'チームのフォローと録画',
+  'lumen.sports.catalogWhat': 'スポーツ',
+  'lumen.sports.searchLeague': 'リーグを検索',
+  'lumen.sports.trySearch': '競技名、リーグ名、国名で検索してみてください。',
+  'lumen.sports.noLeagues': 'リーグが見つかりません',
+  'lumen.sports.tryFullName': 'リーグの正式名称で検索してみてください。',
+  'lumen.sports.sendRequest': 'リクエストを送信',
+  'lumen.sports.autoApproved': '自動承認',
+  'lumen.sports.approvalRequired': '承認が必要',
+  'lumen.sports.quotaReached': 'TVシリーズのリクエスト数が上限に達しました。',
+  'lumen.sports.quotaRemaining':
+    'TVシリーズのリクエストは上限{limit}件のうち、あと{remaining}件送信できます。',
+  'lumen.sports.recheckQuota': '残り件数を再確認',
+  'lumen.sports.defaultService': 'デフォルトのサービス',
+  'lumen.sports.followLeague': 'リーグをフォロー',
+  'lumen.sports.chooseService': 'Sportarr サービスを選択',
+  'components.SportarrDetails.previousPage': '前のページ',
+  'components.SportarrDetails.page': '{page}ページ',
+  'components.SportarrDetails.nextPage': '次のページ',
+  'lumen.sports.requestedToast': 'リーグのリクエストを送信しました',
+  'lumen.sports.unmonitoredHint':
+    'このリーグは Sportarr に登録されていますが、監視されていません。ここに試合やイベントを表示するには、Sportarr で監視を有効にしてください。',
+  'lumen.swipe.allSeasons': 'すべてのシーズン',
+  'lumen.swipe.alreadyRead': '読了済み',
+  'lumen.swipe.alreadySeen': '視聴済み',
+  'lumen.swipe.applyFilters': 'フィルターを適用',
+  'lumen.swipe.audiobook': 'オーディオブック',
+  'lumen.swipe.backToRecommendations': 'おすすめに戻る',
+  'lumen.swipe.bookRequestFormat': 'リクエストする本の形式',
+  'lumen.swipe.cancel': 'キャンセル',
+  'lumen.swipe.category.adult': 'アダルト',
+  'lumen.swipe.category.audiobook': 'オーディオブック',
+  'lumen.swipe.category.book': '本',
+  'lumen.swipe.category.comic': 'コミック',
+  'lumen.swipe.category.magazine': '雑誌',
+  'lumen.swipe.category.movie': '映画',
+  'lumen.swipe.category.music': 'ミュージック',
+  'lumen.swipe.category.software-game': 'PCゲーム',
+  'lumen.swipe.category.software-modern': 'アプリ',
+  'lumen.swipe.category.software-retro': 'レトロゲーム',
+  'lumen.swipe.category.sports': 'スポーツ',
+  'lumen.swipe.category.tv': 'シリーズ',
+  'lumen.swipe.categoryLabel': 'カテゴリ',
+  'lumen.swipe.chooseTarget': 'リクエスト先を選択',
+  'lumen.swipe.deckFilters': 'デッキのフィルター',
+  'lumen.swipe.ebook': '電子書籍',
+  'lumen.swipe.favoriteCategory': 'お気に入りのカテゴリ',
+  'lumen.swipe.favoriteTitles': 'お気に入りのタイトル（{count}/25件）',
+  'lumen.swipe.favoriteTitlesLabel': 'お気に入りのタイトル',
+  'lumen.swipe.firstSeason': '第1シーズン',
+  'lumen.swipe.fromYear': '開始年',
+  'lumen.swipe.fullHistory': 'すべての履歴',
+  'lumen.swipe.genreSubject': 'ジャンルまたはテーマ',
+  'lumen.swipe.historySaveError':
+    'リクエストは作成されましたが、スワイプの履歴に保存できませんでした。',
+  'lumen.swipe.invalidYearRange':
+    '開始年は終了年と同じか、それより前にしてください。',
+  'lumen.swipe.loadMore': 'おすすめをさらに読み込む',
+  'lumen.swipe.loading': 'スワイプを読み込み中…',
+  'lumen.swipe.loadingFavorites': 'お気に入りのタイトルを読み込み中…',
+  'lumen.swipe.loadingRecommendations': 'おすすめを読み込み中…',
+  'lumen.swipe.magazineCatalog': '雑誌カタログ',
+  'lumen.swipe.minimumRating': '評価の下限',
+  'lumen.swipe.noCategories': '利用できるおすすめカテゴリがありません。',
+  'lumen.swipe.noFavorites':
+    'ライブラリやリクエストに利用できるタイトルがありません。',
+  'lumen.swipe.noFilteredTitles':
+    'このページには、フィルター条件に一致するタイトルがこれ以上ありません。',
+  'lumen.swipe.noRecommendations':
+    'このデッキに残っているおすすめはありません。',
+  'lumen.swipe.pass': 'スキップ',
+  'lumen.swipe.pcVariant': 'PC版',
+  'lumen.swipe.preferences': 'スワイプ設定',
+  'lumen.swipe.preferencesSaveError': 'スワイプ設定を保存できませんでした。',
+  'lumen.swipe.preferencesSaved': 'スワイプ設定を保存しました。',
+  'lumen.swipe.previousDecisions': '過去の選択',
+  'lumen.swipe.publicCatalog': '公開カタログ',
+  'lumen.swipe.publisher': '出版社',
+  'lumen.swipe.ratedTitles': '評価済みのタイトル',
+  'lumen.swipe.recommendationSources': 'おすすめの取得元',
+  'lumen.swipe.recommendations': 'おすすめ',
+  'lumen.swipe.request': 'リクエスト',
+  'lumen.swipe.requestAnyway': 'それでもリクエスト',
+  'lumen.swipe.requestPreferences': 'リクエスト設定',
+  'lumen.swipe.requestedTitle': '「{title}」をリクエストしました。',
+  'lumen.swipe.resetFilters': 'フィルターをリセット',
+  'lumen.swipe.savePreferences': 'スワイプ設定を保存',
+  'lumen.swipe.searchDeck': 'デッキ内を検索',
+  'lumen.swipe.searchTitles': 'タイトルを検索',
+  'lumen.swipe.selectedFavorites': '選択したお気に入り',
+  'lumen.swipe.seriesRequestDefault': 'シリーズのリクエスト既定値',
+  'lumen.swipe.shortcutHelp':
+    'キーボードショートカットを使うには、ここにフォーカスを移してください。←でスキップ、→でリクエスト、↑で視聴済み・既読にし、Backspaceで元に戻せます。',
+  'lumen.swipe.shortcuts': 'スワイプのショートカット',
+  'lumen.swipe.streamingPolicy': '配信作品のリクエスト方針',
+  'lumen.swipe.targetSystem': '対象システム',
+  'lumen.swipe.tasteNotes': '好みのメモ',
+  'lumen.swipe.title': 'スワイプ',
+  'lumen.swipe.toYear': '終了年',
+  'lumen.swipe.trackedMagazines': '追跡中の雑誌',
+  'lumen.swipe.unavailable':
+    'このアカウントではスワイプを利用できません。管理者にお問い合わせください。',
+  'lumen.swipe.undoDecision': '直前の操作を取り消す',
+  'lumen.swipe.updateError':
+    'スワイプを更新できませんでした。もう一度お試しください。',
+  'lumen.swipe.viewHistory': 'スワイプ履歴を見る',
+  'lumen.adult.bookmarkedService': 'ブックマーク済みのサービス',
+  'lumen.adult.serverFilter': 'サービス',
+  'lumen.adult.allServices': 'すべて',
+  'lumen.adult.sceneLoadFailed': 'このシーンを読み込めませんでした',
+  'lumen.adult.quota': 'アダルトのリクエスト枠',
+  'lumen.adult.quotaLoadFailure':
+    'アダルトのリクエスト枠を読み込めませんでした。',
+  'lumen.adult.quotaLoading': 'アダルトのリクエスト枠を確認中…',
+  'lumen.adult.quotaReached': 'アダルトのリクエストが上限に達しました。',
+  'lumen.adult.quotaRemaining':
+    'アダルトのリクエストは上限{limit}件のうち、あと{remaining}件送信できます。',
+  'lumen.adult.quotaPeriod': 'リクエスト枠の集計期間：{days}日。',
+  'lumen.adult.recheckQuota': 'リクエスト枠を再確認',
+  'lumen.adult.requestTitle': 'アダルトシーンをリクエスト',
+  'lumen.adult.requestBackendFailure':
+    'アダルトのリクエストの処理中にエラーが発生しました。',
+  'lumen.adult.requestFailure': 'アダルトのリクエストを送信できませんでした。',
+  'lumen.adult.requestSubmitted': 'アダルトのリクエストを送信しました。',
+  'lumen.comics.title': 'コミック・マンガ',
+  'lumen.comics.guidance':
+    'マンガやコミックのシリーズをリクエストできます。新刊や最新号は刊行され次第追加されます。マンガは、別の版を選ばない限り英語版が追加されます。',
+  'lumen.comics.search': 'コミック・マンガを検索…',
+  'lumen.comics.catalogue': 'コミックカタログ',
+  'lumen.comics.type': '種類',
+  'lumen.comics.all': 'すべて',
+  'lumen.comics.manga': 'マンガ',
+  'lumen.comics.library': 'ライブラリ',
+  'lumen.comics.inLibrary': 'ライブラリにあり',
+  'lumen.comics.notYet': '未追加',
+  'lumen.comics.sort': '並べ替え',
+  'lumen.comics.status': 'ステータス',
+  'lumen.comics.any': '指定なし',
+  'lumen.comics.ongoing': '連載中',
+  'lumen.comics.finished': '完結',
+  'lumen.comics.searchCatalogue': 'コミックカタログを検索',
+  'lumen.comics.catalogueFilters': 'コミックカタログの絞り込み',
+  'lumen.comics.back': 'コミック・マンガに戻る',
+  'lumen.comics.yourLibrary': 'あなたのコミック・マンガ',
+  'lumen.comics.seeAll': 'すべて見る',
+  'lumen.comics.trendingManga': '話題のマンガ',
+  'lumen.comics.newManga': '新着マンガ',
+  'lumen.comics.western': '欧米のコミック',
+  'lumen.comics.indexedOf':
+    '全{expected}巻のうち{indexed}巻をインデックスに登録済みです。',
+  'lumen.comics.indexed': '{indexed}巻をインデックスに登録済みです。',
+  'lumen.comics.checkAgain': '再確認',
+  'lumen.comics.noComics': 'コミックが見つかりません',
+  'lumen.comics.tryFilters':
+    '絞り込み条件を変えるか、カタログのインデックス作成が完了しているか確認してください。',
+  'lumen.comics.libraryEmpty': 'ライブラリにはまだ何もありません',
+  'lumen.comics.requestSeries':
+    'シリーズをリクエストすると、ここに表示されます。',
+  'lumen.comics.allOwned': 'すべてライブラリにあります',
+  'lumen.comics.tryGenre':
+    '別のジャンルを試すか、「すべて」に切り替えてください。',
+  'lumen.comics.cataloguing': '欧米のコミックはカタログに登録中です',
+  'lumen.comics.cataloguingHint':
+    'SeerrNG はバックグラウンドで ComicVine のカタログを読み込んでいます。その間も検索でシリーズを探せます。',
+  'lumen.comics.nothingHere': '表示する項目がありません',
+  'lumen.comics.sort.popular': '人気順',
+  'lumen.comics.sort.trending': '話題順',
+  'lumen.comics.sort.newest': '新しい順',
+  'lumen.comics.sort.title': 'タイトル順（A–Z）',
+  'lumen.comics.sort.issues': '号数が多い順',
+  'lumen.comics.libraryGrid': 'ライブラリにあり',
+  'lumen.comics.notYetGrid': 'ライブラリに未追加',
+  'lumen.comics.keyHelp':
+    '管理者が SeerrNG の「設定 › 一般」で追加できます。マンガは引き続き閲覧できます。',
+  'lumen.comics.popularManga': '人気のマンガ',
+  'lumen.bookRecommendations.noToken':
+    'プロフィール内の Hardcover リストに Hardcover の API トークンを追加してください。',
+  'lumen.bookRecommendations.scope':
+    'Hardcover のトークンには、おすすめフィードの読み取り権限が必要です。',
+  'lumen.bookRecommendations.rejected':
+    'Hardcover が API トークンを拒否しました。',
+  'lumen.bookRecommendations.unavailable':
+    'Hardcover のおすすめを利用できません。',
+  'lumen.bookRecommendations.standalones': '1冊で完結する本のみ',
+  'lumen.bookRecommendations.firstInSeries': '1冊で完結する本とシリーズの第1巻',
+  'lumen.bookRecommendations.lessPopular': 'あまり知られていない本を見つける',
+  'lumen.bookRecommendations.title': 'おすすめの本',
+  'lumen.bookRecommendations.feeds': 'おすすめフィード',
+  'lumen.bookRecommendations.feedsHeading': 'Hardcover のフィード',
+  'lumen.bookRecommendations.yours': '自分のフィード',
+  'lumen.bookRecommendations.featured': '注目',
+  'lumen.bookRecommendations.popular': '人気',
+  'lumen.bookRecommendations.likes': 'いいね {count}件',
+  'lumen.bookRecommendations.showBooksFor': '本を表示：{title}',
+  'lumen.bookRecommendations.showBooks': '本を表示',
+  'lumen.bookRecommendations.feedUnavailable':
+    'このおすすめフィードは利用できません。',
+  'lumen.bookRecommendations.refreshFeeds': 'フィードを更新',
+  'lumen.bookRecommendations.clearFeed': 'フィードの選択を解除',
+  'lumen.bookRecommendations.noFeeds':
+    'おすすめフィードが見つかりませんでした。',
+  'lumen.bookRecommendations.onlyAuthors': '指定した著者のみ',
+  'lumen.bookRecommendations.commaNames': '著者名をカンマで区切って入力',
+  'lumen.bookRecommendations.excludeAuthors': '除外する著者',
+  'lumen.bookRecommendations.format': '形式',
+  'lumen.bookRecommendations.ebook': '電子書籍',
+  'lumen.bookRecommendations.audiobook': 'オーディオブック',
+  'lumen.bookRecommendations.applyFilters': 'フィルターを適用',
+  'lumen.bookRecommendations.showingBooks':
+    '全{total}件中{shown}件を表示しています。',
+  'lumen.bookRecommendations.noBooksMatch':
+    'フィルターの条件に一致する本がありません。',
+  'lumen.bookRecommendations.moreLike': '似た本を増やす',
+  'lumen.bookRecommendations.lessLike': '似た本を減らす',
+  'lumen.bookRecommendations.openBook': '本を開く',
+  'lumen.bookRecommendations.createHeading': 'おすすめフィードを作成',
+  'lumen.bookRecommendations.titleField': 'タイトル',
+  'lumen.bookRecommendations.mood': '雰囲気（任意）',
+  'lumen.bookRecommendations.description': '説明（任意）',
+  'lumen.bookRecommendations.genresInclude': '含めるジャンル',
+  'lumen.bookRecommendations.commaGenres': 'ジャンルをカンマで区切って入力',
+  'lumen.bookRecommendations.genresAvoid': '除外するジャンル',
+  'lumen.bookRecommendations.seriesPosition': 'シリーズ内の順番',
+  'lumen.bookRecommendations.anyPosition': '指定なし',
+  'lumen.bookRecommendations.firstOrStandalone':
+    'シリーズ外の作品とシリーズ第1作',
+  'lumen.bookRecommendations.preferLessPopular': '人気が比較的低い本を優先',
+  'lumen.bookRecommendations.createOnHardcover': 'Hardcover で作成',
+  'lumen.bookRecommendations.created': 'おすすめフィードを作成しました。',
+  'lumen.bookRecommendations.loadError': 'このフィードを読み込めませんでした。',
+  'lumen.bookRecommendations.noMatch':
+    'カタログに一致する本が見つかりませんでした。',
+  'lumen.bookRecommendations.openError': 'この本が見つかりませんでした。',
+  'lumen.bookRecommendations.createError': 'フィードを作成できませんでした。',
+  'lumen.comicDetail.cancelled': 'キャンセル済み',
+  'lumen.comicDetail.chooseEdition': '版を選択',
+  'lumen.comicDetail.comic': 'コミック',
+  'lumen.comicDetail.comicLanguageEdition': 'コミック（{language}版）',
+  'lumen.comicDetail.downloadProgress': 'ダウンロードの進捗',
+  'lumen.comicDetail.edition': '版',
+  'lumen.comicDetail.editionCount': '{count}種類の版',
+  'lumen.comicDetail.editionLookupFailed':
+    '版を検索できませんでした。少し待ってからもう一度お試しください。',
+  'lumen.comicDetail.editions': '版一覧',
+  'lumen.comicDetail.configuredRootFolder':
+    '設定済みの既定フォルダー（{path}）',
+  'lumen.comicDetail.defaultService': '既定（{name}）',
+  'lumen.comicDetail.finished': '完結',
+  'lumen.comicDetail.inLibrary': 'ライブラリにあり',
+  'lumen.comicDetail.issue': '号',
+  'lumen.comicDetail.issueCount': '{count}号',
+  'lumen.comicDetail.issueUnit': '号',
+  'lumen.comicDetail.issueUnitPlural': '号',
+  'lumen.comicDetail.issues': '号一覧',
+  'lumen.comicDetail.lookingUpEditions': '版を検索中…',
+  'lumen.comicDetail.manga': 'マンガ',
+  'lumen.comicDetail.mangaLanguageEdition': 'マンガ（{language}版）',
+  'lumen.comicDetail.noComicService':
+    'コミック用サービスが設定されていないため、コミックをリクエストできません。',
+  'lumen.comicDetail.quota': 'コミックのリクエスト上限',
+  'lumen.comicDetail.quotaLoadFailure':
+    'コミックのリクエスト上限を取得できませんでした。',
+  'lumen.comicDetail.quotaReached': 'コミックのリクエスト上限に達しました。',
+  'lumen.comicDetail.quotaRemaining':
+    'コミックのリクエストは上限{limit}件のうち、あと{remaining}件です。',
+  'lumen.comicDetail.quotaPeriod': 'リクエストの集計期間：{days}日間。',
+  'lumen.comicDetail.quotaLoading': 'コミックのリクエスト上限を確認中…',
+  'lumen.comicDetail.recheckQuota': '上限を再確認',
+  'lumen.comicDetail.confirmRequestTitle': 'コミックをリクエスト',
+  'lumen.comicDetail.confirmRequestHelp':
+    'コミックのリクエスト上限を確認し、このリクエストを確定してください。',
+  'lumen.comicDetail.noComicVineEdition':
+    'このシリーズの版はまだComicVineに登録されていないため、リクエストできません。',
+  'lumen.comicDetail.noEdition': 'リクエストできる版はまだありません',
+  'lumen.comicDetail.onHiatus': '休載中',
+  'lumen.comicDetail.oneIssue': '1号',
+  'lumen.comicDetail.oneVolume': '1巻',
+  'lumen.comicDetail.ongoing': '連載中',
+  'lumen.comicDetail.publisher': '出版社',
+  'lumen.comicDetail.readInKavita': 'Kavitaで読む',
+  'lumen.comicDetail.recommended': 'おすすめ',
+  'lumen.comicDetail.requestEdition': 'リクエスト · {edition}',
+  'lumen.comicDetail.requestFailed': 'リクエストに失敗しました',
+  'lumen.comicDetail.requestOptionsHelp':
+    'コミックサービスを選択してください。Kapowarr を選ぶ場合は、ルートフォルダーも指定してください。',
+  'lumen.comicDetail.requestOptionsTitle': 'コミックのリクエスト設定',
+  'lumen.comicDetail.requestManga': 'マンガをリクエスト',
+  'lumen.comicDetail.requestSeries': 'シリーズをリクエスト',
+  'lumen.comicDetail.serviceFailure':
+    'リクエストは送信されましたが、処理中にコミックサービスに拒否されました。',
+  'lumen.comicDetail.service': 'コミックサービス',
+  'lumen.comicDetail.serviceLoadFailure':
+    'コミックサービスの選択肢を読み込めませんでした。リクエストには既定のサービスを使用します。',
+  'lumen.comicDetail.rootFolder': 'Kapowarr のルートフォルダー',
+  'lumen.comicDetail.submitRequest': 'リクエストを送信',
+  'lumen.comicDetail.started': '開始',
+  'lumen.comicDetail.status': 'ステータス',
+  'lumen.comicDetail.theIssues': '各号',
+  'lumen.comicDetail.theVolumes': '各巻',
+  'lumen.comicDetail.thisComic': 'このコミック',
+  'lumen.comicDetail.type': '種類',
+  'lumen.comicDetail.volUnit': '巻',
+  'lumen.comicDetail.volume': '巻',
+  'lumen.comicDetail.volumeCount': '{count}巻',
+  'lumen.comicDetail.volumeUnitPlural': '巻',
+  'lumen.comicDetail.volumes': '巻一覧',
+  'lumen.readerShelf.manage': 'リーダーの本棚を管理',
+  'lumen.readerShelf.title': 'リーダーの本棚',
+  'lumen.readerShelf.connections': 'リーダーの接続先',
+  'lumen.readerShelf.shelves': 'リーダーの本棚',
+  'lumen.readerShelf.loading': 'リーダー設定を読み込み中…',
+  'lumen.readerShelf.description':
+    '条件に合う作品がリーダーのライブラリに追加されるたびに、自動で更新される本棚を作成します。',
+  'lumen.readerShelf.service': 'リーダーサービス',
+  'lumen.readerShelf.shareUsers': 'リーダーの他のユーザーと共有',
+  'lumen.readerShelf.visibilityLocked':
+    'BookOrbit では、本棚の作成後に公開範囲を変更できません。',
+  'lumen.readerShelf.syncKobo': 'Kobo に同期',
+  'lumen.readerShelf.saved': 'リーダーの本棚を保存しました',
+  'lumen.readerShelf.confirmedCount': '確定済み：{count}件。',
+  'lumen.readerShelf.previewCount':
+    'プレビューの該当作品：{count}件。リーダー側では最終件数がまだ確定していません。',
+  'lumen.readerShelf.openProvider': '{provider} を開く',
+  'lumen.readerShelf.createShelf': '本棚を作成',
+  'lumen.readerShelf.saveUpdates': '本棚の変更を保存',
+  'lumen.readerShelf.currentMatches': '現在の該当作品：{count}件',
+  'lumen.readerShelf.createEmpty': '今後追加される該当作品用に空の本棚を作成',
+  'lumen.readerShelf.previewMatches': '一致する本をプレビュー',
+  'lumen.readerShelf.close': '閉じる',
+  'lumen.readerShelf.configure': '電子書籍リーダーへの配信設定',
+  'lumen.readerShelf.saveFailed': 'リーダーの本棚を保存できませんでした。',
+  'lumen.readerShelf.previewFailed':
+    'リーダーのライブラリを確認できませんでした。',
+  'lumen.magazines.title': '雑誌',
+  'lumen.magazines.searchResultsGuidance':
+    '検索結果です。新刊を受け取るには、雑誌をリクエストしてください。',
+  'lumen.magazines.publicGuidance': 'Google Booksで雑誌を検索できます。',
+  'lumen.magazines.trackedGuidance': 'ライブラリでフォロー中の雑誌です。',
+  'lumen.magazines.search': '雑誌を検索…',
+  'lumen.magazines.catalogue': '雑誌カタログ',
+  'lumen.magazines.trackedTitles': 'フォロー中の雑誌',
+  'lumen.magazines.publicCatalogue': '公開カタログ',
+  'lumen.magazines.suggestedSearches': '雑誌の検索候補',
+  'lumen.magazines.requestedTitle': '「{title}」をリクエストしました',
+  'lumen.magazines.requestTitle': '「{title}」をリクエスト',
+  'lumen.magazines.magazines': '雑誌',
+  'lumen.magazines.noResults': '雑誌が見つかりませんでした',
+  'lumen.magazines.noTracked': 'まだ雑誌がありません',
+  'lumen.magazines.tryFullTitle':
+    '雑誌の正式なタイトルで検索してみてください。',
+  'lumen.magazines.searchToRequest': 'リクエストしたい雑誌を検索してください。',
+  'lumen.magazines.thisMagazine': 'この雑誌',
+  'lumen.magazines.requestMagazine': '雑誌をリクエスト',
+  'lumen.magazines.issueCount': '{count}号分',
+  'lumen.magazines.issuesInLibrary': 'ライブラリに{count}号分',
+  'lumen.magazines.notYet': 'まだありません',
+  'lumen.magazines.latestIssue': '最新号',
+  'lumen.magazines.source': '提供元',
+  'lumen.bookGrouping.author': '著者',
+  'lumen.bookGrouping.bibliography': '著作一覧',
+  'lumen.bookGrouping.bibliographyPages': '著作一覧のページ',
+  'lumen.bookGrouping.previous': '前へ',
+  'lumen.bookGrouping.next': '次へ',
+  'lumen.bookGrouping.format': '形式',
+  'lumen.bookGrouping.ebooks': '電子書籍',
+  'lumen.bookGrouping.audiobooks': 'オーディオブック',
+  'lumen.bookGrouping.firstPublished': '初版発行年',
+  'lumen.bookGrouping.before1970': '1970年より前',
+  'lumen.bookGrouping.subject': 'テーマ',
+  'lumen.bookGrouping.minimumRating': '評価の下限',
+  'lumen.bookGrouping.language': '言語',
+  'lumen.bookGrouping.filters': '本のシリーズの絞り込み',
+  'lumen.bookGrouping.any': '指定なし',
+  'lumen.bookGrouping.clearFilters': '絞り込みを解除',
+  'lumen.bookGrouping.booksInSeries': 'このシリーズの本',
+  'lumen.bookGrouping.noFilterMatches': '条件に一致する本がありません。',
+  'lumen.bookGrouping.noBooks': '本が見つかりませんでした。',
+  'lumen.bookGrouping.bookSeries': '本のシリーズ',
+  'lumen.bookGrouping.bookCountOne': '1冊',
+  'lumen.bookGrouping.bookCount': '{count}冊',
+  'lumen.patches.title': '翻訳 & ハック',
+  'lumen.patches.filteredContext':
+    '選択したゲームとゲーム機に対応するプロジェクトを表示しています。',
+  'lumen.patches.browseAll': 'すべてのプロジェクトを見る',
+  'lumen.patches.searchTitles': 'タイトルを検索',
+  'lumen.patches.kind': '種類',
+  'lumen.patches.anyKind': '種類を問わない',
+  'lumen.patches.kind.translation': '翻訳',
+  'lumen.patches.kind.hack': 'ROMハック',
+  'lumen.patches.kind.improvement': '改良',
+  'lumen.patches.language': '言語',
+  'lumen.patches.anyLanguage': '言語を問わない',
+  'lumen.patches.completeOnly': '完了したプロジェクトのみ',
+  'lumen.patches.applyFilters': '絞り込む',
+  'lumen.patches.catalog': 'パッチカタログ',
+  'lumen.patches.loadingProjects': 'プロジェクトを読み込み中…',
+  'lumen.patches.catalogUnavailable':
+    'この SeerrNG インスタンスでは ROMarrNG のパッチカタログを読み込めませんでした。',
+  'lumen.patches.noMatches': '条件に一致するプロジェクトがありません。',
+  'lumen.patches.invalidCatalogResponse':
+    'パッチカタログからの応答が無効です。',
+  'lumen.patches.status.complete': '完了',
+  'lumen.patches.status.partial': '一部完成',
+  'lumen.patches.status.in-progress': '進行中',
+  'lumen.patches.status.abandoned': '開発中止',
+  'lumen.patches.status.unknown': '完成度不明',
+  'lumen.patches.latestVersion': '最新版 {version}',
+  'lumen.patches.chooseVersion': 'バージョンを選択',
+  'lumen.patches.openGame': 'ゲームを開く',
+  'lumen.patches.pages': 'パッチカタログのページ',
+  'lumen.patches.firstPage': '最初のページ',
+  'lumen.patches.nextPage': '次のページ',
+  'lumen.patches.invalidProjectResponse':
+    'パッチプロジェクトの応答が無効です。',
+  'lumen.patches.waitingApproval': '承認待ち',
+  'lumen.patches.requested': 'パッチをリクエストしました',
+  'lumen.patches.requestFailed': 'このパッチをリクエストできませんでした',
+  'lumen.patches.project': 'パッチプロジェクト',
+  'lumen.patches.browse': 'パッチを探す',
+  'lumen.patches.notFound': 'パッチプロジェクトが見つかりませんでした。',
+  'lumen.patches.loadingProject': 'パッチプロジェクトを読み込み中…',
+  'lumen.patches.version': 'パッチのバージョン',
+  'lumen.patches.chooseVersionOption': 'バージョンを選択',
+  'lumen.patches.gameType': 'ゲームの種類',
+  'lumen.patches.retroGames': 'レトロゲーム',
+  'lumen.patches.modernGames': '現行ゲーム',
+  'lumen.patches.system': 'ゲーム機',
+  'lumen.patches.chooseSystem': 'ゲーム機を選択',
+  'lumen.patches.versionRemoved':
+    'このパッチのバージョンは一覧から削除されました。別のバージョンを選択してください。',
+  'lumen.patches.baseUnavailable':
+    '適用に必要な元のゲームのリビジョンを利用できません。',
+  'lumen.patches.gameIdentityUnavailable':
+    'このプロジェクトには、対応するゲームカタログの識別情報がありません。',
+  'lumen.patches.gameMismatch': 'カタログから別のゲームが返されました。',
+  'lumen.patches.associatedGame': '関連ゲーム',
+  'lumen.patches.noCompatibleSystem':
+    'この種類のゲームには、対応するゲーム機が見つかりませんでした。',
+  'lumen.patches.systemIncompatible':
+    '選択したゲーム機はこのパッチに対応していません。対応するゲーム機を選択してください。',
+  'lumen.patches.keepOriginal': 'オリジナルを残す',
+  'lumen.patches.requestPatch': 'パッチをリクエスト',
+  'lumen.patches.requestHistory': 'リクエスト履歴',
+  'lumen.curatedCollection.albums': 'アルバム',
+  'lumen.curatedCollection.series': 'シリーズ',
+  'lumen.curatedCollection.blocklistResult':
+    'ブロックリストに{added}件追加しました。{failed}件は追加できませんでした。',
+  'lumen.curatedCollection.blocklistCollection':
+    'コレクションをブロックリストに追加',
+  'lumen.curatedCollection.blocklistConfirmTitle':
+    'このコレクションをブロックリストに追加しますか？',
+  'lumen.curatedCollection.blocklistConfirmBody':
+    'このコレクション内の対象{noun}（{count}件）への新規リクエストがブロックされます。',
+  'lumen.curatedCollection.releaseType': 'リリースの種類',
+  'lumen.curatedCollection.genre': 'ジャンル',
+  'lumen.curatedCollection.releaseYear': 'リリース年',
+  'lumen.curatedCollection.unknown': '不明',
+  'lumen.curatedCollection.releases': 'リリース',
+  'lumen.curatedCollection.filters': 'コレクションの絞り込み',
+  'lumen.curatedCollection.any': '指定なし',
+  'lumen.curatedCollection.clearFilters': '絞り込みを解除',
+  'lumen.curatedCollection.noReleaseMatches':
+    '条件に一致するリリースはありません。',
+  'lumen.curatedCollection.noReleases':
+    'このコレクションには利用できるリリースがありません。',
+  'lumen.curatedCollection.refreshFailed':
+    'コレクションの配信状況を更新できませんでした。',
+  'lumen.curatedCollection.discography': 'ディスコグラフィー',
+  'lumen.curatedCollection.seriesCollection': 'シリーズコレクション',
+  'lumen.curatedCollection.thisCollection': 'このコレクション',
+  'lumen.curatedCollection.loading': 'コレクションを読み込み中…',
+  'lumen.curatedCollection.releasesLower': 'リリース',
+  'lumen.curatedCollection.memberCount': '{noun}：{count}件',
+  'lumen.curatedCollection.watchTrailer': '予告編を見る',
+  'lumen.curatedCollection.backToAlbum': 'アルバムに戻る',
+  'lumen.curatedCollection.checkingAvailability': '配信状況を確認中…',
+  'lumen.curatedCollection.refreshAvailability': '配信状況を更新',
+  'lumen.curatedCollection.seriesInCollection': 'このコレクションのシリーズ',
+  'lumen.curatedCollection.noTitles':
+    'このコレクションには利用可能な作品がありません。',
+  'lumen.curatedCollection.notFound': 'コレクションが見つかりませんでした。',
+  'lumen.collectionServer.add': 'メディアサーバーに追加',
+  'lumen.collectionServer.remove': 'メディアサーバーから削除',
+  'lumen.collectionServer.addTitle': 'コレクションをメディアサーバーに追加',
+  'lumen.collectionServer.removeTitle':
+    'コレクションをメディアサーバーから削除',
+  'lumen.collectionServer.verified':
+    '{count}件中{verified}件のライブラリで確認済みです。',
+  'lumen.collectionServer.verifyFailed':
+    'コレクションの変更を確認できませんでした。',
+  'lumen.collectionServer.availableCount': '{count}件利用可能',
+  'lumen.collectionServer.done': '完了',
+  'lumen.collectionServer.cancel': 'キャンセル',
+  'lumen.musicCollectionRequests.submitFailed':
+    '音楽のリクエストを送信できませんでした。',
+  'lumen.musicCollectionRequests.title': 'リリースをリクエスト',
+  'lumen.musicCollectionRequests.services': '音楽サービス',
+  'lumen.musicCollectionRequests.loadingServices': '音楽サービスを読み込み中…',
+  'lumen.musicCollectionRequests.noServices':
+    '音楽リクエスト用のサービスが設定されていません。',
+  'lumen.musicCollectionRequests.result':
+    'リクエスト済み：{requested}件、スキップ：{skipped}件、失敗：{failed}件。',
+  'lumen.musicCollectionRequests.quality': '品質',
+  'lumen.musicCollectionRequests.unavailable':
+    'この品質で利用可能、またはブロックリストに登録済み',
+  'lumen.musicCollectionRequests.selected':
+    '上限{limit}件のうち{count}件を選択中',
+  'lumen.musicCollectionRequests.submit': '選択したリリースをリクエスト',
+  'lumen.musicCollectionRequests.close': '閉じる',
+  'lumen.tvCollectionRequests.sessionChanged': 'セッションが変更されました',
+  'lumen.tvCollectionRequests.requestFailed': 'リクエストに失敗しました',
+  'lumen.tvCollectionRequests.title': 'シリーズをリクエスト',
+  'lumen.tvCollectionRequests.result':
+    'リクエスト済み：{requested}件、失敗：{failed}件。',
+  'lumen.tvCollectionRequests.quality': '品質',
+  'lumen.tvCollectionRequests.quota': 'リクエスト上限',
+  'lumen.tvCollectionRequests.loadingQuota': 'リクエスト枠を確認中…',
+  'lumen.tvCollectionRequests.loadingSeries': 'シリーズを読み込み中…',
+  'lumen.tvCollectionRequests.noMatches':
+    'フィルターに一致するシリーズがありません。',
+  'lumen.tvCollectionRequests.clearSelection': '選択を解除',
+  'lumen.tvCollectionRequests.selectAll': 'すべて選択',
+  'lumen.tvCollectionRequests.detailsUnavailable':
+    'シリーズの詳細を取得できません',
+  'lumen.tvCollectionRequests.tvdbMatch':
+    'TVDBの候補を選ぶには、個別にリクエストしてください',
+  'lumen.tvCollectionRequests.requestableOne':
+    'リクエスト可能：{count}シーズン',
+  'lumen.tvCollectionRequests.requestableMany':
+    'リクエスト可能：{count}シーズン',
+  'lumen.tvCollectionRequests.noneRequestable':
+    'リクエストできるシーズンがありません',
+  'lumen.tvCollectionRequests.retryDetails': 'シリーズの詳細を再取得',
+  'lumen.tvCollectionRequests.selectedOne': '{count}シーズンを選択中',
+  'lumen.tvCollectionRequests.selectedMany': '{count}シーズンを選択中',
+  'lumen.tvCollectionRequests.quotaExceeded': 'リクエストの上限を超えています',
+  'lumen.tvCollectionRequests.requesting': 'リクエストを送信中…',
+  'lumen.tvCollectionRequests.requestAnyway':
+    '上限を超えてリクエスト（{count}）',
+  'lumen.tvCollectionRequests.submit': '選択したシリーズをリクエスト',
+  'lumen.tvCollectionRequests.close': '閉じる',
+  'lumen.people.unknown': '不明な人物',
+  'lumen.people.credits': '参加作品',
+  'lumen.people.cast': 'キャスト',
+  'lumen.people.crew': 'スタッフ',
+  'lumen.people.mediaType': 'メディアの種類',
+  'lumen.people.all': 'すべて',
+  'lumen.people.movies': '映画',
+  'lumen.people.series': 'シリーズ',
+  'lumen.people.sortCredits': '参加作品の並べ替え',
+  'lumen.people.votes': '投票数',
+  'lumen.people.popularity': '人気度',
+  'lumen.people.releaseDate': '公開日',
+  'lumen.people.rating': '評価',
+  'lumen.people.title': 'タイトル',
+  'lumen.people.zToA': 'Z–A',
+  'lumen.people.newest': '新しい順',
+  'lumen.people.highToLow': '高い順',
+  'lumen.people.aToZ': 'A–Z',
+  'lumen.people.oldest': '古い順',
+  'lumen.people.lowToHigh': '低い順',
+  'lumen.people.noMatchingCredits': '条件に一致する参加作品がありません。',
+  'lumen.people.submitted': '{count}件送信済み',
+  'lumen.people.skipped': '{count}件をスキップ',
+  'lumen.people.failed': '{count}件が失敗',
+  'lumen.people.unconfirmed': '{count}件が未確認',
+  'lumen.people.notSubmitted': '{count}件が未送信',
+  'lumen.people.requestAllMovies': 'すべての映画をリクエスト',
+  'lumen.people.requestMoviesBy': '{name}の関連映画をリクエスト',
+  'lumen.people.requestConfirmation':
+    'SeerrNGは、クレジットに記載されている映画{count}本がリクエスト可能か確認し、対象作品を映画の既定設定でリクエストします。',
+  'lumen.people.requestAll': 'すべてリクエスト',
+  'lumen.people.cancel': 'キャンセル',
+  'lumen.people.notFound': '人物が見つかりませんでした。',
+  'lumen.people.people': '人物',
+  'lumen.people.person': '人物',
+  'lumen.people.bornIn': '出身地：{place}',
+  'lumen.people.personDetails': '人物の詳細',
+  'lumen.people.loadingPerson': '人物情報を読み込み中…',
+  'lumen.people.loadingCredits': 'クレジットを読み込み中…',
+  'lumen.share.readableImage': '読み取り可能な画像ファイルを選んでください。',
+  'lumen.share.imageTooLarge':
+    'この画像はサーバーのアップロード上限を超えています。',
+  'lumen.share.foundIsbn': 'ISBN {isbn}が見つかりました。',
+  'lumen.share.foundIsbnTooLong':
+    'ISBN {isbn}が見つかりました。追加するには、テキストを短くしてください。',
+  'lumen.share.noIsbn': 'この画像からISBNのバーコードが見つかりませんでした。',
+  'lumen.share.openFailed':
+    '共有された内容を開けませんでした。もう一度共有するか、ここに貼り付けてください。',
+  'lumen.share.sharedImageTooLarge':
+    '共有された画像はアップロード上限を超えています。',
+  'lumen.share.imageUnavailable':
+    '画像認識は利用できませんが、共有されたテキストは使えます。',
+  'lumen.share.imageReadFailed':
+    '画像を読み取れませんでした。テキストに一致する候補を表示しています。',
+  'lumen.share.readFailed': '共有された内容を読み取れませんでした。',
+  'lumen.share.requestFailed': '「{title}」をリクエストできませんでした。',
+  'lumen.share.submittedOne': 'リクエストを1件送信しました。',
+  'lumen.share.submittedMany': 'リクエストを{count}件送信しました。',
+  'lumen.share.streamingPolicy': 'ストリーミング作品のリクエスト方針',
+  'lumen.share.requestAnyway': 'そのままリクエスト',
+  'lumen.share.cancel': 'キャンセル',
+  'lumen.share.title': '共有',
+  'lumen.share.recognitionSettings': '認識設定',
+  'lumen.share.disabled':
+    'このサーバーではリンクとリストの認識が無効になっています。',
+  'lumen.share.input': 'タイトル、リンク、ISBN',
+  'lumen.share.image': '画像',
+  'lumen.share.removeImage': '画像を削除',
+  'lumen.share.bookFormat': '本の形式',
+  'lumen.share.ebook': '電子書籍',
+  'lumen.share.audiobook': 'オーディオブック',
+  'lumen.share.findMatches': '候補を探す',
+  'lumen.share.matches': '候補',
+  'lumen.share.noMatches': '一致する候補が見つかりませんでした。',
+  'lumen.share.requestSubmitted': 'リクエストを送信しました',
+  'lumen.share.matchFor': '「{input}」に一致する候補',
+  'lumen.share.chooseMatch': '候補を選択',
+  'lumen.share.openTitle': '作品を開く',
+  'lumen.share.seriesSeasons': 'シリーズのシーズン',
+  'lumen.share.firstSeason': '最初のシーズン',
+  'lumen.share.allSeasons': 'すべてのシーズン',
+  'lumen.share.requestSelected': '選択した項目をリクエスト（{count}）',
+  'lumen.setup.adminGuideOnly':
+    'セットアップガイドを開けるのは管理者のみです。',
+  'lumen.setup.adminMustFinish':
+    '管理者がセットアップを完了する必要があります。',
+  'lumen.setup.allRequestServices': 'すべてのリクエストサービス',
+  'lumen.setup.checking': '確認中…',
+  'lumen.setup.checkingLibraries': '保存済みのメディアライブラリを確認中…',
+  'lumen.setup.checkingServices': '保存済みのサービスを確認中…',
+  'lumen.setup.completionUnconfirmed':
+    'サーバーからセットアップ完了の確認が得られませんでした。',
+  'lumen.setup.configureCategories': 'メディアカテゴリを設定',
+  'lumen.setup.configureDownloadClients': 'ダウンロードクライアントを設定',
+  'lumen.setup.configureProwlarr': 'Prowlarr を設定',
+  'lumen.setup.configureRequestServices': 'リクエストサービスを設定',
+  'lumen.setup.configured': '設定済み',
+  'lumen.setup.connectSignIn': '接続してログイン',
+  'lumen.setup.couldNotContinue': 'セットアップを続行できませんでした。',
+  'lumen.setup.downloadClients': 'ダウンロードクライアント',
+  'lumen.setup.email': 'メールアドレス',
+  'lumen.setup.enabledCount': '{count}件が有効',
+  'lumen.setup.enabledLibraries': '有効なメディアライブラリ',
+  'lumen.setup.finishSetup': 'セットアップを完了',
+  'lumen.setup.hostname': 'ホスト名',
+  'lumen.setup.libraryRequired':
+    'セットアップを完了するには、メディアライブラリを少なくとも1つ有効にしてください。',
+  'lumen.setup.loadingServices': 'サービスを読み込み中…',
+  'lumen.setup.mediaServer': 'メディアサーバー',
+  'lumen.setup.musicGroup': 'ミュージック',
+  'lumen.setup.nextStep': '次へ',
+  'lumen.setup.noServices': '設定済みのサービスはありません。',
+  'lumen.setup.notConfigured': '未設定',
+  'lumen.setup.optionalServices':
+    'リクエストサービス、ダウンロードクライアント、Prowlarr の設定は任意です。',
+  'lumen.setup.otherGroup': 'スポーツ・アダルト',
+  'lumen.setup.password': 'パスワード',
+  'lumen.setup.port': 'ポート',
+  'lumen.setup.previousStep': '前のステップ',
+  'lumen.setup.prowlarr': 'Prowlarr',
+  'lumen.setup.readingGroup': '本・オーディオブック・コミック・雑誌',
+  'lumen.setup.recommendedFirst':
+    '有効にしたカテゴリのサービスが先に表示されます。',
+  'lumen.setup.returnToAdmin': '管理画面に戻る',
+  'lumen.setup.reviewRequestServices': 'リクエストサービスを確認',
+  'lumen.setup.reviewSetup': 'セットアップ内容を確認',
+  'lumen.setup.saveOrDiscardDownloads':
+    'セットアップを続ける前に、ダウンロードクライアントの変更を保存するか破棄してください。',
+  'lumen.setup.savedDownloadClients': '保存済みのダウンロードクライアント',
+  'lumen.setup.savedLibraries': '保存済みのメディアライブラリ',
+  'lumen.setup.savedProwlarr': '保存済みの Prowlarr 設定',
+  'lumen.setup.savedServiceSettings': '保存済みの {service} 設定',
+  'lumen.setup.serviceGroup': 'サービスグループ',
+  'lumen.setup.setUpSeerrNG': 'SeerrNG をセットアップ',
+  'lumen.setup.setupGuide': 'セットアップガイド',
+  'lumen.setup.setupSteps': 'セットアップ手順',
+  'lumen.setup.showAllOptions': 'すべてのセットアップ項目を表示',
+  'lumen.setup.signInPlex': 'Plex でログイン',
+  'lumen.setup.startGuided': 'ガイド付きセットアップを開始',
+  'lumen.setup.step.categories': 'メディアカテゴリ',
+  'lumen.setup.step.downloads': 'ダウンロードクライアント',
+  'lumen.setup.step.indexer': 'Prowlarr',
+  'lumen.setup.step.libraries': 'メディアサーバーのライブラリ',
+  'lumen.setup.step.review': '確認',
+  'lumen.setup.step.services': 'リクエストサービス',
+  'lumen.setup.unavailable': '利用不可',
+  'lumen.setup.urlBase': 'ベース URL',
+  'lumen.setup.useHttps': 'HTTPS を使用',
+  'lumen.setup.username': 'ユーザー名',
+  'lumen.setup.videoGroup': '映画・シリーズ',
+  'lumen.account.themePreset': '組み込みテーマプリセット',
+  'lumen.account.themePresetPlaceholder': 'プリセットを選択',
+  'lumen.account.themePresetHelp':
+    'プリセットを適用するとアカウントに保存されます。既存の上書き設定は保持され、引き続き優先されます。',
+  'lumen.account.applyThemePreset': 'テーマプリセットを適用',
+  'lumen.account.resetThemeOverrides': 'テーマの上書き設定をリセット',
+  'lumen.account.themeOverridesReset': 'テーマの上書き設定を解除しました。',
+  'lumen.account.external.title': '外部リクエストリスト',
+  'lumen.account.external.description':
+    'IMDbの公開ウォッチリスト、Goodreadsの「読みたい」本棚、Hardcoverの「読みたい」本棚を連携できます。毎日新しい項目を確認し、通常の権限と承認設定に従ってリクエストします。サーバー側で同期できない場合は、IMDbからエクスポートしたCSVをインポートできます。',
+  'lumen.account.external.url': '公開リストのURL',
+  'lumen.account.external.add': 'リストを追加',
+  'lumen.account.external.token': 'Hardcover APIトークン',
+  'lumen.account.external.connect': 'Hardcoverと連携',
+  'lumen.account.external.empty': '連携済みの外部リストはありません。',
+  'lumen.account.external.error':
+    '外部リストを更新できませんでした。もう一度お試しください。',
+  'lumen.account.external.added': '外部リストを追加しました。',
+  'lumen.account.external.connected':
+    'Hardcoverと連携しました。本棚にある本：{count}冊。',
+  'lumen.account.external.removed': '外部リストを削除しました。',
+  'lumen.account.external.summary':
+    '同期が完了しました：新規リクエスト {requested}件、リクエスト済み {already}件、見つからなかった項目 {unmatched}件、失敗 {failed}件。',
+  'lumen.account.external.tooLarge':
+    'IMDbからエクスポートしたファイルは5 MB以下にしてください。',
+  'lumen.account.external.import': 'IMDb CSVをインポート',
+  'lumen.account.external.sync': '今すぐ同期',
+  'lumen.account.external.remove': '削除',
+  'lumen.account.external.never': '未同期',
+  'lumen.account.external.imdb': 'IMDbウォッチリスト',
+  'lumen.account.external.csv': 'IMDbウォッチリスト（CSVインポート）',
+  'lumen.account.external.goodreads': 'Goodreadsの「読みたい」本棚',
+  'lumen.account.external.hardcover': 'Hardcoverの「読みたい」本棚',
+  'lumen.account.bookSections.title': 'ホームの本・オーディオブックセクション',
+  'lumen.account.bookSections.description':
+    '「見つける」に表示する本・オーディオブックのセクションを選び、表示・非表示や並び順を設定できます。',
+  'lumen.account.bookSections.add': 'セクションを追加',
+  'lumen.account.bookSections.choose': 'セクションを選択',
+  'lumen.account.bookSections.enabled': 'ホームに表示',
+  'lumen.account.bookSections.up': '上に移動',
+  'lumen.account.bookSections.down': '下に移動',
+  'lumen.account.bookSections.empty':
+    'セクションが選択されていません。「見つける」に本を表示するには、セクションを追加してください。',
+  'lumen.account.bookSections.save': 'セクションを保存',
+  'lumen.account.bookSections.saved': 'ホームの本のセクションを保存しました。',
+  'lumen.account.bookSections.loadFailure':
+    'ホームの本のセクションを読み込めませんでした。',
+  'lumen.account.bookSections.saveFailure':
+    'ホームの本のセクションを保存できませんでした。',
+  'lumen.account.bookSections.mismatch':
+    '保存されたセクションが選択内容と一致しませんでした。現在の設定を確認してください。',
+  'lumen.account.bookSections.option.popular:ebook': '人気の本',
+  'lumen.account.bookSections.option.new:ebook': '新着の本',
+  'lumen.account.bookSections.option.popular:audiobook':
+    '人気のオーディオブック',
+  'lumen.account.bookSections.option.new:audiobook': '新着オーディオブック',
+  'lumen.account.bookSections.option.subject:fantasy:ebook': 'ファンタジーの本',
+  'lumen.account.bookSections.option.subject:mystery:ebook': 'ミステリーの本',
+  'lumen.account.bookSections.option.subject:romance:ebook': 'ロマンスの本',
+  'lumen.account.bookSections.option.subject:science_fiction:ebook': 'SFの本',
+  'lumen.account.bookSections.option.subject:history:ebook': '歴史の本',
+  'lumen.account.bookSections.option.subject:biography:ebook': '伝記の本',
+  'lumen.account.bookSections.option.subject:fantasy:audiobook':
+    'ファンタジーのオーディオブック',
+  'lumen.account.bookSections.option.subject:mystery:audiobook':
+    'ミステリーのオーディオブック',
+  'lumen.account.bookSections.option.subject:romance:audiobook':
+    'ロマンスのオーディオブック',
+  'lumen.account.bookSections.option.subject:science_fiction:audiobook':
+    'SFのオーディオブック',
+  'lumen.account.bookSections.option.subject:history:audiobook':
+    '歴史のオーディオブック',
+  'lumen.account.bookSections.option.subject:biography:audiobook':
+    '伝記のオーディオブック',
+  'lumen.discover.audiobookRequested': '「{title}」をリクエストしました。',
+  'lumen.discover.audiobookRequestFailed':
+    'オーディオブックをリクエストできませんでした。',
+  'lumen.discover.audiobookLoadFailed':
+    'このオーディオブックのセクションを読み込めませんでした。',
+  'lumen.discover.requesting': 'リクエスト中…',
+  'lumen.discover.requested': 'リクエスト済み',
+  'lumen.discover.request': 'リクエスト',
+  'lumen.discover.bookSectionsFailed': '自分の本棚を読み込めませんでした。',
+  'lumen.tunerr.saveFailed': 'Tunerrの設定を保存できませんでした。',
+  'lumen.software.saveFailed': 'ソフトウェアの取得設定を保存できませんでした。',
+  'lumen.automaticBlocklist.what': '自動ブロックリストの設定',
+  'lumen.automaticBlocklist.keywordIds': 'ブロック対象のTMDBキーワードID',
+  'lumen.automaticBlocklist.find': 'キーワードを探す',
+  'lumen.automaticBlocklist.limit':
+    'ブロックリストのタグ・ジャンルごとのページ数上限',
+  'lumen.automaticBlocklist.limitHelp': '0〜250の整数を入力してください。',
+  'lumen.automaticBlocklist.genreWhat': 'ジャンル',
+  'lumen.music.requestQuotaReached':
+    'ミュージックのリクエスト数が上限に達しました。',
+  'lumen.music.requestsRemaining':
+    'ミュージックのリクエストは上限{limit}件のうち、あと{remaining}件です。',
+  'lumen.issues.field.releaseDate': 'リリース日',
+  'lumen.issues.field.runtime': '再生時間',
+  'lumen.issues.field.createdBy': '作成者',
+  'lumen.issues.field.createdDate': '作成日',
+  'lumen.issues.field.description': '説明',
+  'lumen.issues.field.type': '種類',
+  'lumen.issues.field.affectedSeasons': '対象シーズン',
+  'lumen.issues.field.status': 'ステータス',
+  'lumen.issues.field.details': '詳細',
+  'lumen.issues.unavailable': '情報なし',
+  'lumen.issues.viewDiscussion': 'ディスカッションを表示',
+  'lumen.issues.field.firstPublished': '初版発行日',
+  'lumen.issues.field.latestIssue': '最新号',
+  'lumen.issues.field.pages': 'ページ数',
+  'lumen.issues.field.issues': 'チケット',
+  'lumen.issues.mediaUnavailable': 'メディア情報を取得できません',
+  'lumen.availabilitySubscription.subscribe': '視聴可能になったら通知',
+  'lumen.availabilitySubscription.unsubscribe': '視聴可能通知をオフにする',
+  'lumen.availabilitySubscription.subscribed':
+    'この作品が視聴可能になったらお知らせします。',
+  'lumen.availabilitySubscription.unsubscribed':
+    '視聴可能通知はオフになっています。',
+  'lumen.availabilitySubscription.requestEnded':
+    'この作品に対する他のユーザーからの有効なリクエストはなくなりました。',
+  'lumen.availabilitySubscription.updateFailed':
+    '視聴可能通知の設定を変更できませんでした。もう一度お試しください。',
+  'lumen.mediaServerCollections.title': '{server} のコレクション',
+  'lumen.mediaServerCollections.add': '{name} に追加',
+  'lumen.mediaServerCollections.remove': '{name} から削除',
+  'lumen.mediaServerCollections.added': '{name} に追加しました',
+  'lumen.mediaServerCollections.removed': '{name} から削除しました',
+  'lumen.mediaServerCollections.updateFailed':
+    'コレクションの変更を確認できませんでした。再読み込みして、もう一度お試しください。',
+  'lumen.mediaServerCollections.link':
+    '先に {server} アカウントを連携してください。',
+  'lumen.mediaServerCollections.permission':
+    'お使いの {server} アカウントには、コレクションを管理する権限がありません。',
+  'lumen.mediaServerCollections.missing':
+    'このシリーズは、アクセスできる {server} のライブラリにありません。',
+  'lumen.mediaServerCollections.limit':
+    '{server} のコレクション一覧は、件数が多すぎるため安全に表示できません。',
+  'lumen.mediaServerCollections.unavailable':
+    'このサーバーではコレクションを利用できません。',
+  'lumen.mediaServerCollections.empty':
+    '先に {server} でコレクションを作成してください。',
+  'lumen.mediaServerCollections.loading': 'コレクションを読み込み中…',
+  'lumen.mediaServerCollections.loadFailed':
+    'コレクションを読み込めなかったか、確認できませんでした。',
+  'lumen.mediaServerCollections.retry': 'コレクションを再読み込み',
+  'lumen.tv.episodeQueue.off': 'エピソードキュー：オフ',
+  'lumen.tv.episodeQueue.one': 'エピソードキュー：1話',
+  'lumen.tv.episodeQueue.many': 'エピソードキュー：{count}話',
+  'lumen.videoPlayback.open': '再生オプション',
+  'lumen.videoPlayback.title': '映画を再生',
+  'lumen.videoPlayback.quality4k': '再生画質：4K',
+  'lumen.videoPlayback.qualityHd': '再生画質：HD',
+  'lumen.videoPlayback.catalog': '再生可能な映画',
+  'lumen.videoPlayback.catalogFailure': '再生する項目を読み込めませんでした',
+  'lumen.videoPlayback.devices': '再生デバイス',
+  'lumen.videoPlayback.devicesFailure': '再生デバイスを読み込めませんでした',
+  'lumen.videoPlayback.retry': '再試行',
+  'lumen.videoPlayback.unavailable': 'この画質で再生できる映画はありません。',
+  'lumen.videoPlayback.loadingDevices': '再生デバイスを読み込み中…',
+  'lumen.videoPlayback.device': 'デバイス',
+  'lumen.videoPlayback.chooseDevice': '選択…',
+  'lumen.videoPlayback.starting': '再生を開始しています…',
+  'lumen.videoPlayback.playOnDevice': 'デバイスで再生',
+  'lumen.videoPlayback.noDevices':
+    '現在利用できる、許可済みの再生デバイスがありません。',
+  'lumen.videoPlayback.deviceFailure':
+    '再生を開始できませんでした。選択したデバイスを確認してください。',
+  'lumen.videoPlayback.playlistFailure':
+    '再生用プレイリストを作成できませんでした。',
+  'lumen.videoPlayback.started': '{device}で再生を開始しました。',
+  'lumen.videoPlayback.playlistWarning':
+    'プレイリストを作成すると、メディアサーバーの「現在の選択」プレイリストが上書きされます。',
+  'lumen.videoPlayback.creating': '作成中…',
+  'lumen.videoPlayback.createPlaylist': '再生用プレイリストを作成',
+  'lumen.videoPlayback.openPlaylist': 'メディアサーバーで開く',
+  'lumen.videoPlayback.close': '閉じる',
+  'lumen.videoPlayback.invalidDevices': '再生デバイスを確認できませんでした。',
+  'lumen.videoPlayback.seriesTitle': 'シリーズを再生',
+  'lumen.videoPlayback.catalogSeries': '再生可能なエピソード',
+  'lumen.videoPlayback.invalidCatalog': '再生項目を確認できませんでした。',
+  'lumen.videoPlayback.episodes': 'エピソード',
+  'lumen.videoPlayback.episodesUnavailable':
+    'この画質で再生できるエピソードはありません。',
+  'lumen.videoPlayback.selectEpisode':
+    '再生可能なエピソードを1つ以上選択してください。',
+  'lumen.videoPlayback.selectSeason': '{season}のエピソードをすべて選択',
+  'lumen.issues.openIssues': '未解決のチケット',
+  'lumen.tvAvailability.title': 'エピソードの配信状況',
+  'lumen.tvAvailability.seasonLabel': '配信状況を確認するシーズン',
+  'lumen.tvAvailability.what': 'エピソードの配信状況',
+  'lumen.tvAvailability.loadFailure':
+    'エピソードの配信状況を読み込めませんでした',
+  'lumen.tvAvailability.retry': '再試行',
+  'lumen.tvAvailability.loading': 'エピソードを読み込み中…',
+  'lumen.tvAvailability.empty': 'エピソードが見つかりませんでした。',
+  'lumen.tvAvailability.noVisibleFile': '表示できるファイルの報告なし',
+  'lumen.tvAvailability.noFile': 'ファイルの報告なし',
+  'lumen.tvAvailability.sourceHd': '{source} HD',
+  'lumen.tvAvailability.source4k': '{source} 4K',
+  'lumen.tvAvailability.sharedHd': '共有 HD',
+  'lumen.tvAvailability.shared4k': '共有 4K',
+  'lumen.quickRequest.chooseDestination': '追加先を選択',
+  'lumen.quickRequest.chooseQuality': '画質を選択',
+  'lumen.quickRequest.entireSeries': 'シリーズ全体',
+  'lumen.quickRequest.quotaApproval':
+    'このリクエストは上限を超えています。リクエスト管理者に承認を依頼できます。',
+  'lumen.quickRequest.requestAnyway': '上限を超えてリクエスト',
+  'lumen.quickRequest.requestApprovalAnyway': '上限を超えて承認を依頼',
+  'lumen.quickRequest.title': '{title}をリクエスト',
+  'lumen.gameContent.title': 'ゲームコンテンツ',
+  'lumen.gameContent.contentToRequest': 'リクエストするコンテンツ',
+  'lumen.gameContent.baseGame': 'ゲーム本編',
+  'lumen.gameContent.selectedAddons': '選択した追加コンテンツ',
+  'lumen.gameContent.completeEdition': '完全版',
+  'lumen.gameContent.inLibrary': 'ライブラリに追加済み',
+  'lumen.gameContent.storyContent': 'ストーリーコンテンツ',
+  'lumen.gameContent.nonStoryContent': 'ストーリー以外のコンテンツ',
+  'lumen.gameContent.contentTypeUnknown': 'コンテンツの種類は不明',
+  'lumen.gameContent.itemsMissing': 'ライブラリにないコンテンツ：{count}件',
+  'lumen.gameContent.itemMissing': 'ライブラリにないコンテンツが1件あります。',
+  'lumen.gameContent.loading': 'エディションを確認中…',
+  'lumen.gameContent.editionContentsUnknown':
+    'このエディションの収録内容は不明です。',
+  'lumen.gameContent.baseOwned': 'ゲーム本編はすでにライブラリにあります。',
+  'lumen.gameContent.baseNotOwned': 'ゲーム本編はまだライブラリにありません。',
+  'lumen.gameContent.requestSummary': 'リクエスト内容',
+  'lumen.gameContent.summaryBase': 'ゲーム本編をリクエストします。',
+  'lumen.gameContent.summaryAddons':
+    '{titles}をリクエストします。必要に応じてゲーム本編も含めます。',
+  'lumen.gameContent.summaryChooseAddons':
+    '追加コンテンツを1つ以上選ぶか、ゲーム本編に切り替えてください。',
+  'lumen.gameContent.summaryEdition':
+    '{title}と、その収録内容のうちライブラリにないものをリクエストします。',
+  'lumen.cards.preferenceDescription':
+    '映画、シリーズ、ミュージック、本のポスターの下にタイトルを表示します。アカウント設定で種類ごとに変更できます。',
+  'lumen.requestEdit.title': '{title}のリクエストを変更',
+  'lumen.requestEdit.askedBy': 'リクエストしたユーザー：{name}',
+  'lumen.requestEdit.seasons': 'シーズン',
+  'lumen.requestEdit.requestedEpisodes':
+    'リクエスト済みのエピソード：{count}話',
+  'lumen.requestEdit.episodeCount': '{count}話',
+  'lumen.requestEdit.approve': '承認',
+  'lumen.requestEdit.save': '保存',
+  'lumen.requestEdit.saveAndRetry': '保存して再試行',
+  'lumen.requestEdit.approved': 'リクエストを承認しました',
+  'lumen.requestEdit.changedAndSent': 'リクエストを変更して再送信しました',
+  'lumen.requestEdit.changed': 'リクエストを変更しました',
+  'lumen.requestEdit.couldNotChange': 'リクエストを変更できませんでした',
+  'lumen.liveTv.airings': 'ライブTVの放送予定',
+  'lumen.liveTv.checkingGuide': '番組表を確認中…',
+  'lumen.liveTv.unavailable': 'ライブTVは利用できません。',
+  'lumen.liveTv.guideNotReady': 'ライブTVの番組表はまだ準備できていません。',
+  'lumen.liveTv.checkAgain': '再確認',
+  'lumen.liveTv.noAirings': 'このタイトルに一致する放送予定はありません。',
+  'lumen.liveTv.viewOnly':
+    'このアカウントでは放送予定を確認できますが、録画はリクエストできません。',
+  'lumen.liveTv.seriesSubmitted': 'シリーズの録画リクエストを送信しました',
+  'lumen.liveTv.recordSeries': 'シリーズを録画',
+  'lumen.liveTv.seasonEpisode': 'シーズン{season}、第{episode}話',
+  'lumen.liveTv.requestSubmitted': 'リクエストを送信しました',
+  'lumen.liveTv.recordAiring': 'この放送を録画',
+  'lumen.liveTv.viewRecordings': '録画一覧を表示',
+  'lumen.liveTv.findAirings': 'テレビ放送を探す',
+  'lumen.liveTv.recordingPending': '録画リクエストは承認待ちです。',
+  'lumen.liveTv.recordingScheduled': '録画を予約しました。',
+  'lumen.liveTv.recordingFailed': '録画をリクエストできませんでした。',
+  'lumen.continuation.title': 'マンガ・小説で続きを読む',
+  'lumen.continuation.hideSources': '原作を非表示',
+  'lumen.continuation.findSources': '原作を探す',
+  'lumen.continuation.season': 'シーズン',
+  'lumen.continuation.seasonLabel': '続きの確認対象シーズン',
+  'lumen.continuation.thisEntry': 'このアニメ作品',
+  'lumen.continuation.seasonNumber': 'シーズン{number}',
+  'lumen.continuation.sourceMaterial': '原作',
+  'lumen.continuation.searching': '原作を検索中…',
+  'lumen.continuation.noSource': 'このシーズンの原作は見つかりませんでした。',
+  'lumen.continuation.ordered': 'シーズンの対応付けは公開順に基づいています。',
+  'lumen.continuation.novel': '小説',
+  'lumen.continuation.manga': 'マンガ',
+  'lumen.continuation.confidence': '確度：{confidence}',
+  'lumen.continuation.confidence.high': '高',
+  'lumen.continuation.confidence.moderate': '中',
+  'lumen.continuation.confidence.low': '低',
+  'lumen.continuation.seasonEndsAt': 'シーズンは{position}までです。',
+  'lumen.continuation.seasonEndUnknown':
+    'シーズンが原作のどこまでに当たるかは不明です。',
+  'lumen.continuation.estimated': '続きの目安',
+  'lumen.continuation.continueAt': '続きはここから',
+  'lumen.continuation.estimateHint':
+    'シーズンが原作のどこまでに当たるかをもとに推定しています。続きの開始位置はカタログに記載されていません。',
+  'lumen.continuation.volumeUnconfirmed':
+    '続きが何巻から始まるかは未確認です。',
+  'lumen.continuation.translationPending': '翻訳待ち',
+  'lumen.continuation.available': '入手可能',
+  'lumen.continuation.inLanguage': '（{language}）',
+  'lumen.continuation.evidence': '対応付けの根拠',
+  'lumen.continuation.searchFor': '{title}を検索',
+  'lumen.continuation.volume': '第{number}巻',
+  'lumen.continuation.chapter': '第{number}章',
+  'lumen.continuation.target.start': '最初から読む',
+  'lumen.continuation.target.continuation': '続巻を開く',
+  'lumen.continuation.target.series': '元のシリーズを開く',
+  'lumen.managedPermissions.adminWarning': '管理者にはすべての権限があります。',
+  'lumen.managedPermissions.ageGate': '年齢制限',
+  'lumen.managedPermissions.ageGate.default': 'サーバーの既定値を使用',
+  'lumen.managedPermissions.ageGate.restricted': '制限あり',
+  'lumen.managedPermissions.ageGate.unrestricted': '制限なし',
+  'lumen.managedPermissions.confirmBody': '新しい権限はすぐに適用されます。',
+  'lumen.managedPermissions.confirmTitle': '{name}の権限を保存しますか？',
+  'lumen.managedPermissions.delegationWarning':
+    'このアカウントには、あなたに委任された範囲外の権限があります。',
+  'lumen.managedPermissions.destinationsLabel': 'リクエストの送信先',
+  'lumen.managedPermissions.goBack': '戻る',
+  'lumen.managedPermissions.groupLabel': '明示的な権限',
+  'lumen.managedPermissions.loadFailure': '権限を読み込めませんでした',
+  'lumen.managedPermissions.loading': '権限を読み込み中…',
+  'lumen.managedPermissions.radarrLoadFailure':
+    'Radarr の送信先を読み込めませんでした',
+  'lumen.managedPermissions.retry': '再試行',
+  'lumen.managedPermissions.save': '権限を保存',
+  'lumen.managedPermissions.saveFailure': '権限を保存できませんでした。',
+  'lumen.managedPermissions.saved': '権限を保存しました。',
+  'lumen.managedPermissions.sonarrLoadFailure':
+    'Sonarr の送信先を読み込めませんでした',
+  'lumen.managedPermissions.title': '明示的な権限',
+  'lumen.permissions.group.4k': '4K',
+  'lumen.permissions.group.administration': '管理',
+  'lumen.permissions.group.auto-approve': '自動承認',
+  'lumen.permissions.group.auto-request-from-watchlists':
+    'ウォッチリストから自動リクエスト',
+  'lumen.permissions.group.issues-and-visibility': 'チケットと表示範囲',
+  'lumen.permissions.group.other': 'その他',
+  'lumen.permissions.group.requests': 'リクエスト',
+  'lumen.accessibility.chooseEdition': '版を選択',
+  'lumen.accessibility.chooseSeasons': 'シーズンを選択',
+  'lumen.accessibility.browseGenre': '{name}を探す',
+  'lumen.accessibility.browseMoviesFromCompany': '{name}の映画を探す',
+  'lumen.accessibility.browseSeriesFromCompany': '{name}のシリーズを探す',
+  'lumen.accessibility.loading': '読み込み中',
+  'lumen.accessibility.read': '読む',
+  'lumen.accessibility.readInKavita': 'Kavita で「{title}」を読む',
+  'lumen.accessibility.requestAnotherNarrator': '別のナレーターをリクエスト',
+  'lumen.accessibility.scrollBack': '前にスクロール',
+  'lumen.accessibility.scrollForward': '次にスクロール',
+  'lumen.collectionDetail.added':
+    'コレクションをブロックリストに追加しました。',
+  'lumen.collectionDetail.blockedCount': '{total}本中{blocked}本がブロック済み',
+  'lumen.collectionDetail.blocklist': 'コレクションをブロック',
+  'lumen.collectionDetail.blocklistExplanation':
+    'このコレクションに含まれるすべての映画への新規リクエストがブロックされます。',
+  'lumen.collectionDetail.changeUnconfirmed':
+    '変更を確認できませんでした。再試行する前にコレクションの状態を確認してください。',
+  'lumen.collectionDetail.checkFailure':
+    'メディアサーバーを確認できませんでした。',
+  'lumen.collectionDetail.checkingLibraries':
+    'メディアサーバーのライブラリを確認中…',
+  'lumen.collectionDetail.confirmBlocklist':
+    'このコレクションをブロックしますか？',
+  'lumen.collectionDetail.confirmUnblock':
+    'このコレクションのブロックを解除しますか？',
+  'lumen.collectionDetail.item': 'このコレクション',
+  'lumen.collectionDetail.loadFailure':
+    'このコレクションを読み込めませんでした',
+  'lumen.collectionDetail.loading': 'コレクションを読み込み中…',
+  'lumen.collectionDetail.mediaServerCollection':
+    'メディアサーバーのコレクション',
+  'lumen.collectionDetail.mediaServerLibraries': 'メディアサーバーのライブラリ',
+  'lumen.collectionDetail.movieCount': '映画{count}本',
+  'lumen.collectionDetail.movies': '映画',
+  'lumen.collectionDetail.noMovies': '一覧に映画がありません。',
+  'lumen.collectionDetail.notFound': 'コレクションが見つかりませんでした。',
+  'lumen.collectionDetail.oneMovie': '映画{count}本',
+  'lumen.collectionDetail.removed':
+    'コレクションをブロックリストから削除しました。',
+  'lumen.collectionDetail.retry': '再試行',
+  'lumen.collectionDetail.serverUnsupported':
+    'このメディアサーバーはコレクションの変更に対応していません。',
+  'lumen.collectionDetail.unblock': 'コレクションのブロックを解除',
+  'lumen.collectionDetail.unblockExplanation':
+    'このコレクションに含まれるすべての映画がブロックリストから削除されます。個別にブロックした映画も対象です。',
+  'lumen.collectionDetail.verifyFailure':
+    'メディアサーバー上でこのコレクションを確認できませんでした。',
+  'lumen.collectionDetail.watchTrailer': '予告編を見る',
+  'lumen.requestFiles.audiobook': 'オーディオブック',
+  'lumen.requestFiles.availableRequests': '利用可能なリクエスト',
+  'lumen.requestFiles.checking': 'ダウンロード可能なファイルを確認中…',
+  'lumen.requestFiles.checkingRequests': 'あなたのリクエストを確認中…',
+  'lumen.requestFiles.close': '閉じる',
+  'lumen.requestFiles.dialogLabel': 'リクエストのファイルをダウンロード',
+  'lumen.requestFiles.downloadAudiobook': 'オーディオブックをダウンロード',
+  'lumen.requestFiles.downloadEbook': '電子書籍をダウンロード',
+  'lumen.requestFiles.ebook': '電子書籍',
+  'lumen.requestFiles.item': 'リクエストのファイル',
+  'lumen.requestFiles.loadFailure':
+    'リクエストのファイルを読み込めませんでした',
+  'lumen.requestFiles.none':
+    'ダウンロード可能なファイルが見つかりませんでした。',
+  'lumen.requestFiles.request': 'リクエスト',
+  'lumen.requestFiles.requestNumber': 'リクエスト #{id}',
+  'lumen.requestFiles.requestsLoadFailure':
+    '利用可能なリクエストを読み込めませんでした',
+  'lumen.requestFiles.retry': 'もう一度確認',
+  'lumen.requestFiles.sourcesFailed': '一部の取得元を確認できませんでした。',
+  'lumen.requestFiles.title': 'ファイルをダウンロード',
+  'lumen.detail.serverLoadFailed':
+    'リクエスト先のサーバーを読み込めませんでした。',
+  'lumen.detail.serverSettingsFailed':
+    '{service} のリクエスト設定を読み込めませんでした。サービスを確認してから、もう一度お試しください。',
+  'lumen.requests.row.comicProgress':
+    '全{total}冊中{owned}冊がライブラリにあります',
+  'lumen.requests.row.partlyInLibrary': '一部はライブラリにあり',
+  'lumen.requests.row.complete': '完了',
+  'lumen.requests.row.inLibrary': 'ライブラリにあり',
+  'lumen.requests.row.fourKOn': '{server} に4K版あり',
+  'lumen.requests.row.onServer': '{server} にあり',
+  'lumen.requests.row.waitingApproval': '承認待ち',
+  'lumen.requests.row.requested': 'リクエスト済み',
+  'lumen.requests.row.approved': '承認済み',
+  'lumen.requests.row.searching': '検索中',
+  'lumen.requests.row.queued': '処理待ち',
+  'lumen.requests.row.downloading': 'ダウンロード中',
+  'lumen.requests.row.downloadingPercent': 'ダウンロード中 {percent}%',
+  'lumen.requests.row.importing': 'インポート中',
+  'lumen.requests.row.differentEdition': '別の版がライブラリにあり',
+  'lumen.requests.row.checkingLibrary': 'ライブラリを確認中',
+  'lumen.requests.row.failed': '取得できませんでした',
+  'lumen.requests.row.declined': '却下',
+  'lumen.requests.row.cancelled': 'キャンセル済み',
+  'lumen.requests.row.unavailable': '入手不可',
+  'lumen.requests.row.statusUnavailable': 'ステータスを確認できません',
+  'lumen.requests.row.partlyOnServer': '一部は {server} にあり',
+  'lumen.people.externalLinks': '外部リンク',
+  'lumen.people.showMoreBiography': '略歴をもっと見る',
+  'lumen.people.showLessBiography': '略歴を折りたたむ',
+  'lumen.collectionMetadata.cast': 'キャスト',
+  'lumen.collectionMetadata.crew': 'スタッフ',
+  'lumen.collectionMetadata.subjectTags': 'テーマタグ',
+  'lumen.collectionMetadata.loading': 'コレクションの詳細を読み込み中…',
+  'lumen.collectionMetadata.loadFailure':
+    'コレクションの詳細を読み込めませんでした。',
+  'lumen.collectionMetadata.partialFailure':
+    '一部の映画の詳細を読み込めませんでした。',
+  'lumen.collectionMetadata.retry': '再試行',
+  'lumen.collectionMetadata.noCredits': 'キャスト・スタッフ情報はありません。',
+  'lumen.collectionMetadata.noTags': 'テーマタグはありません。',
+  'lumen.music.ratings': '評価',
+  'lumen.music.ratingsFailed': '評価を読み込めませんでした。',
+  'lumen.music.ratingUnavailable': '{source}：一時的に利用できません',
+  'lumen.music.ratingScore': '{source}：{score}/{scale}（{votes}票）',
+  'lumen.music.noRating': '{source}：評価なし',
+  'lumen.music.editionCompare': 'エディションを比較',
+  'lumen.music.editionRequested': '「{title}」をリクエストしました。',
+  'lumen.music.editionRequestFailed':
+    'このエディションをリクエストできませんでした。',
+  'lumen.music.editionTrackCount': '{count}曲',
+  'lumen.music.extraTracks': '追加曲：{tracks}',
+  'lumen.music.missingTracks': '不足している曲：{tracks}',
+  'lumen.music.requestEdition': 'このエディションをリクエスト',
+  'lumen.music.editionMasteringNote':
+    'マスタリングはリリースによって異なる場合があります。曲目リストだけでは音質は判断できません。',
+  'lumen.music.edition.standard': '通常版',
+  'lumen.music.edition.deluxe': 'デラックス版',
+  'lumen.music.edition.remaster': 'リマスター版',
+  'lumen.music.edition.expanded': '拡張版',
+  'lumen.music.edition.anniversary': '周年記念版',
+  'lumen.music.edition.other': 'その他',
+  'lumen.music.health.button': 'ライブラリの健全性',
+  'lumen.music.health.title': 'ライブラリの健全性',
+  'lumen.music.health.loading': '音楽ライブラリを確認中…',
+  'lumen.music.health.loadFailed':
+    'このアルバムのライブラリ診断結果を読み込めませんでした。',
+  'lumen.music.health.retry': '再試行',
+  'lumen.music.health.none': 'このアルバムに未解決の問題はありません。',
+  'lumen.music.health.severity': '重大度',
+  'lumen.music.health.status': 'ステータス',
+  'lumen.music.health.fixable': '自動修復可能',
+  'lumen.music.health.starting': '開始中…',
+  'lumen.music.health.fixAll': 'Soulseek で{count}件の問題を修復',
+  'lumen.music.health.started': '{count}件の問題の修復を開始しました。',
+  'lumen.music.health.failed': 'ライブラリの修復を開始できませんでした。',
+  'lumen.music.health.SuspectedTranscode': '再エンコードの疑い',
+  'lumen.music.health.NonCanonicalVariant': '正規版と異なるバージョン',
+  'lumen.music.health.TrackNotInTaggedRelease':
+    'タグで指定されたリリースに含まれない曲',
+  'lumen.music.health.MissingTrackInRelease': '曲の欠落',
+  'lumen.music.health.CorruptedFile': 'ファイルの破損',
+  'lumen.music.health.MissingMetadata': 'メタデータの欠落',
+  'lumen.music.health.MultipleVariants': '複数のバージョン',
+  'lumen.music.health.WrongDuration': '再生時間の不一致',
+  'lumen.music.health.fixOne': 'Soulseek の問題を1件修正',
+  'lumen.videoRating.critics': 'Rotten Tomatoes の批評家評価',
+  'lumen.videoRating.audience': 'Rotten Tomatoes の観客評価',
+  'lumen.videoRating.imdb': 'IMDb',
+  'lumen.videoRating.metacritic': 'Metacritic',
+  'lumen.videoRating.trakt': 'Trakt',
+  'lumen.videoRating.tmdb': 'TMDB',
+  'lumen.videoRating.criticsShort': 'C',
+  'lumen.videoRating.audienceShort': 'A',
+  'lumen.videoRating.heading': '評価',
+  'lumen.videoRating.showForTitle': '「{title}」の評価を表示',
+  'lumen.videoRating.close': '評価を閉じる',
+  'lumen.videoRating.loading': '評価を読み込み中…',
+  'lumen.videoRating.unavailable': '評価はありません',
+  'lumen.videoRating.loadFailed': '評価を読み込めませんでした。',
+  'lumen.manageVideo.downloadClient': 'クライアント：{name}',
+  'lumen.manageVideo.liveSeeds': 'シード数：{count}',
+  'lumen.admin.dest.aurral': 'Aurral サービス',
+  'lumen.collectors.unavailableSocial':
+    'コレクターのおすすめを利用するには、ソーシャル連携を有効にしてください。',
+  'lumen.music.all': 'すべて',
+  'lumen.music.artists': 'アーティスト',
+  'lumen.music.browseCatalog': 'カタログを見る',
+  'lumen.music.genres': 'ジャンル',
+  'lumen.music.genresArtists': '{genre}のアーティスト',
+  'lumen.music.newReleases': '新着リリース',
+  'lumen.music.noGenreMatches':
+    'このジャンルのアーティストは見つかりませんでした。',
+  'lumen.music.noRequests': '音楽のリクエストはまだありません。',
+  'lumen.music.noResults':
+    '別のアーティスト、アルバム、曲で検索してみてください。',
+  'lumen.music.noResultsTitle': '検索結果なし',
+  'lumen.music.requestSong': '曲をリクエスト',
+  'lumen.music.requestTrack': '曲をリクエスト',
+  'lumen.music.requestingTrack': 'リクエスト中…',
+  'lumen.music.requestedSongToast': '「{title}」をリクエストしました',
+  'lumen.music.requestSongFailed': 'この曲をリクエストできませんでした。',
+  'lumen.music.requestStatus.searching': '検索中',
+  'lumen.music.requestStatus.declined': '却下',
+  'lumen.music.requestStatus.failed': '失敗',
+  'lumen.music.requestStatus.cancelled': 'キャンセル済み',
+  'lumen.music.searchPlaceholderAurral': '曲、アルバム、アーティストを検索…',
+  'lumen.music.seeAllSongs': 'すべての曲を見る',
+  'lumen.music.shortcuts': 'ミュージックのショートカット',
+  'lumen.music.singlesEps': 'シングル・EP',
+  'lumen.music.songs': '曲',
+  'lumen.music.subtitleAurral':
+    'アルバムをリクエストすると、Aurral がミュージックライブラリに追加します。',
+  'lumen.music.topResult': '最も関連性の高い結果',
+  'lumen.music.topSongs': '人気の曲',
+  'lumen.music.trendingArtists': '話題のアーティスト',
+  'lumen.music.trendingSongs': '話題の曲',
+  'lumen.music.type.album': 'アルバム',
+  'lumen.music.type.artist': 'アーティスト',
+  'lumen.music.type.song': '曲',
+  'lumen.music.viewAll': 'すべて表示',
+  'lumen.music.yourRequests': '自分のミュージックリクエスト',
+  'lumen.requests.openInAurral': 'Aurral で開く',
+  'lumen.requests.openTrackRequests': '曲のリクエストを開く',
+  'lumen.shell.searchMusic': 'アルバムやアーティストを検索…',
+  'lumen.songIdentify.unavailable':
+    '曲を識別するには、管理者が slskdN を接続する必要があります。',
+  'lumen.songIdentify.unavailableAurral':
+    '管理者が Aurral で曲のリクエストを有効にするまで、曲の識別は利用できません。',
+  'lumen.trackRequests.unavailable':
+    '管理者が Aurral または slskdN を接続するまで、曲のリクエストは利用できません。',
+  'lumen.trackRequests.unavailableAurral':
+    '管理者が Aurral で有効にするまで、曲のリクエストは利用できません。',
+  'lumen.podcasts.allCategories': 'すべて',
+  'lumen.podcasts.becauseGenre': '{genre}のほかの番組',
+  'lumen.podcasts.categories': 'カテゴリ',
+  'lumen.podcasts.downloadingNow': 'ダウンロード中',
+  'lumen.podcasts.downloads': 'ダウンロード',
+  'lumen.podcasts.followFailed': 'この番組をフォローできませんでした。',
+  'lumen.podcasts.followHelpPreview':
+    'フォローすると、番組が自分のポッドキャストに追加され、最新の3エピソードと今後配信されるエピソードが自動でダウンロードされます。好きなエピソードだけを選んでダウンロードすることもできます。',
+  'lumen.podcasts.followTitle': '「{title}」をフォローしますか？',
+  'lumen.podcasts.followedToast': '「{title}」をフォローしました',
+  'lumen.podcasts.inYourPodcasts': '自分のポッドキャストに追加済み',
+  'lumen.podcasts.newEpisodes': '新着エピソード',
+  'lumen.podcasts.notSetUp': 'ポッドキャストはまだ設定されていません',
+  'lumen.podcasts.notSetUpHelp':
+    'ポッドキャストを利用するには、Audiobookshelf にポッドキャスト用のライブラリが必要です。',
+  'lumen.podcasts.searchPlaceholder2':
+    '番組名やトピックでポッドキャストを検索…',
+  'lumen.podcasts.sections': 'ポッドキャストのセクション',
+  'lumen.podcasts.subscribeBody':
+    '最新の3エピソードをすぐにダウンロードし、今後のエピソードは配信されるたびに自動でダウンロードします。過去のエピソードは後から選べます。',
+  'lumen.podcasts.title': 'ポッドキャスト',
+  'lumen.podcasts.topInGenre': '{genre}の人気番組',
+  'lumen.podcasts.topPodcasts': '人気のポッドキャスト',
+  'lumen.podcasts.unavailable': 'ポッドキャストを読み込めませんでした',
+  'lumen.podcasts.waiting': '待機中',
+  'lumen.podcasts.welcomeBody':
+    '番組をフォローすると、新着エピソードが自動でダウンロードされます。上の検索欄で探すか、下のランキングから見つけましょう。',
+  'lumen.podcasts.welcomeTitle': '聴きたい番組を見つけよう',
+  'lumen.podcasts.yourShows': '自分の番組',
+  'lumen.music.discover': '見つける',
+  'lumen.music.activity': 'アクティビティ',
+  'lumen.podcasts.openAbs': 'Audiobookshelfを開く',
+  'lumen.podcasts.inLibrary': 'ライブラリに追加済み',
+  'lumen.podcasts.episodeCount': 'エピソード{count}件',
+  'lumen.podcasts.followingShort': 'フォロー中',
+  'lumen.podcasts.downloadedShort': '{count}件ダウンロード済み',
+  'lumen.podcasts.keepTyping':
+    'ポッドキャストを検索するには、もう少し入力してください。',
+  'lumen.podcasts.tryAnother': '別の番組名やトピックで検索してみてください。',
+  'lumen.podcasts.moreShows': 'その他の番組',
+  'lumen.podcasts.shows': '番組',
+  'lumen.podcasts.openShow': '番組を開く',
+  'lumen.podcasts.openShowInAbs': 'Audiobookshelfで「{title}」を開く',
+  'lumen.podcasts.empty': 'ポッドキャストはまだありません',
+  'lumen.podcasts.emptyHelp2':
+    '「見つける」や検索で番組を探しましょう。フォローすると、新着エピソードが自動でダウンロードされます。',
+  'lumen.podcasts.filterShows': '自分の番組を絞り込む',
+  'lumen.podcasts.sortAdded': '追加が新しい順',
+  'lumen.podcasts.sortTitle': 'タイトル',
+  'lumen.podcasts.noShowMatch': '条件に一致する番組がありません。',
+  'lumen.podcasts.nothingDownloading': 'ダウンロード中のエピソードはありません',
+  'lumen.podcasts.nothingDownloadingHelp':
+    'ダウンロードを選んだエピソードや、フォロー中の番組の新着エピソードは、ダウンロード中にここに表示されます。',
+  'lumen.podcasts.downloadingCount': '{count}件をダウンロード中',
+  'lumen.podcasts.played': '再生済み',
+  'lumen.podcasts.moreFailed': 'さらにエピソードを読み込めませんでした。',
+  'lumen.podcasts.alreadyHaveAll': 'すべてのエピソードをダウンロード済みです',
+  'lumen.podcasts.queued': 'エピソード{count}件をダウンロード中',
+  'lumen.podcasts.getAllFailed': 'エピソードをダウンロードできませんでした。',
+  'lumen.podcasts.notInFeed': 'そのエピソードはフィードから削除されています',
+  'lumen.podcasts.alreadyHave': 'そのエピソードはダウンロード済みです',
+  'lumen.podcasts.queuedOne': 'エピソード1件をダウンロード中',
+  'lumen.podcasts.getFailed': 'そのエピソードをダウンロードできませんでした。',
+  'lumen.podcasts.removePlayedOn':
+    '再生済みのエピソードは、それより新しいエピソードが4件そろうと削除されます。ただし、まだ聴いている人がいる場合は削除されません',
+  'lumen.podcasts.removePlayedOff': '再生済みのエピソードは削除されません',
+  'lumen.podcasts.autoFailed': '設定を変更できませんでした。',
+  'lumen.podcasts.removedShowToast': '「{title}」を削除しました',
+  'lumen.podcasts.unfollowedToast': '「{title}」のフォローを解除しました',
+  'lumen.podcasts.removedFromShowsToast': '「{title}」を削除しました',
+  'lumen.podcasts.removeFailed': '番組を削除できませんでした。',
+  'lumen.podcasts.back': 'ポッドキャストに戻る',
+  'lumen.podcasts.oneDownloaded': '1件のエピソードをダウンロード済み',
+  'lumen.podcasts.downloadedCount': '{count}件のエピソードをダウンロード済み',
+  'lumen.podcasts.listen': 'Audiobookshelf で聴く',
+  'lumen.podcasts.following': 'フォロー中',
+  'lumen.podcasts.removeFromShows': '自分の番組から削除',
+  'lumen.podcasts.followHelpOn':
+    '新しいエピソードは、配信されるたびに自動でダウンロードされます。停止するには「フォロー中」をタップしてください。',
+  'lumen.podcasts.followHelpOff':
+    'フォローすると、新しいエピソードが配信されるたびにダウンロードされます。',
+  'lumen.podcasts.removePlayed': '聴き終えたエピソードを削除',
+  'lumen.podcasts.removePlayedHelp':
+    '誰かが聴き終えたエピソードは、それより新しいエピソードが4件そろうと削除されます。誰も聴き終えていないものや、まだ誰かが聴いているものは残ります。',
+  'lumen.podcasts.episodes': 'エピソード',
+  'lumen.podcasts.noEpisodes':
+    'ダウンロード済みのエピソードはまだありません。下の一覧から選んでください。',
+  'lumen.podcasts.moreEpisodes': 'ダウンロードできるエピソード',
+  'lumen.podcasts.getLatest': '最新の{count}件をダウンロード',
+  'lumen.podcasts.getAll': '全{count}件をダウンロード',
+  'lumen.podcasts.removePlayedTitle':
+    '「{title}」の聴き終えたエピソードを削除しますか？',
+  'lumen.podcasts.removePlayedBody':
+    '誰かが聴き終えたエピソードは、それより新しいエピソードが4件そろうと Audiobookshelf から削除されます。ただし、ほかの人がまだ聴いている場合は残ります。削除されたエピソードは、下の一覧から再ダウンロードできます。',
+  'lumen.podcasts.turnOn': 'オンにする',
+  'lumen.podcasts.getAllTitle':
+    '全{count}件のエピソードをダウンロードしますか？',
+  'lumen.podcasts.getAllBody':
+    '「{title}」の未ダウンロードのエピソードを、新しい順にすべて Audiobookshelf にダウンロードします。エピソードが多い番組では、時間がかかり、多くの空き容量が必要になることがあります。',
+  'lumen.podcasts.getAllConfirm': 'すべてダウンロード',
+  'lumen.podcasts.unfollowTitle': '「{title}」のフォローを解除しますか？',
+  'lumen.podcasts.unfollowLastBody':
+    'ほかにこの番組をフォローしている人がいないため、ダウンロード済みのエピソードごと Audiobookshelf から削除され、誰も利用できなくなります。',
+  'lumen.podcasts.unfollowSharedBody':
+    '自分の番組一覧から削除されます。ほかにフォローしている人がいるため、Audiobookshelf には残ります。',
+  'lumen.podcasts.unfollowRemove': 'フォローを解除して削除',
+  'lumen.podcasts.removeFromShowsTitle':
+    '「{title}」を自分の番組から削除しますか？',
+  'lumen.podcasts.removeLastBody':
+    'ほかにこの番組を追加している人がいないため、ダウンロード済みのエピソードごと Audiobookshelf から削除され、誰も利用できなくなります。',
+  'lumen.podcasts.removeSharedBody':
+    'ほかにこの番組を追加している人がいるため、Audiobookshelf には残ります。',
+  'lumen.podcasts.removeConfirm': '削除',
+  'lumen.podcasts.noFeed': 'ポッドキャストのリンクがありません。',
+  'lumen.podcasts.notInLibraryAskAdmin':
+    'この番組はまだ自分のポッドキャストにありません。ポッドキャストの管理者にフォローを依頼できます。',
+  'lumen.podcasts.feedFailed': 'ポッドキャストを読み込めませんでした。',
+  'lumen.podcasts.addedNoDownloads':
+    '「{title}」を追加しましたが、エピソードのダウンロードを開始できませんでした。番組ページからもう一度お試しください。',
+  'lumen.podcasts.followedNoDownloads':
+    '「{title}」をフォローしましたが、最初のエピソードのダウンロードを開始できませんでした。一覧から選んでください。',
+  'lumen.podcasts.notInYourPodcasts': '自分のポッドキャストに未追加',
+  'lumen.podcasts.cannotSubscribe': '管理者にポッドキャストの追加を依頼',
+  'lumen.podcasts.getAllEpisodes': '全エピソードをダウンロード',
+  'lumen.podcasts.latestEpisodes': '最新のエピソード',
+  'lumen.podcasts.getAllPreviewBody':
+    '番組が追加され、すべてのエピソードが Audiobookshelf にダウンロードされます。新着エピソードがダウンロードされるのは、番組をフォローしている場合だけです。エピソード数が多い番組では、ダウンロードに時間がかかり、多くの空き容量が必要になることがあります。',
+  'lumen.music.player.shelf': 'Shelf アプリ',
+  'lumen.music.playOpensIn': '再生先：{app}',
+  'lumen.music.player.aurralHelp':
+    '曲やアルバムを Aurral で開きます。再生するたびに同じ Aurral タブを使うので、閲覧中も音楽が流れ続けます。',
+  'lumen.music.player.aurralMissing':
+    'Aurral の Web アドレスはまだ SeerrNG に設定されていません。',
+  'lumen.music.player.plexHelp':
+    'Plex の同じタブを使って、曲やアルバムを検索します。',
+  'lumen.music.player.shelfHelp':
+    'スマートフォン向けの Shelf アプリです。アプリがリンクを開けるようになり次第、利用できます。',
+  'lumen.music.whenYouPressPlay': '再生ボタンを押したとき',
+  'lumen.music.playHandoff':
+    'ライブラリにある曲を、Lumen から音楽アプリに引き渡します。この設定はアカウントに保存されます。',
+  'lumen.music.musicApp': '音楽アプリ',
+  'lumen.music.comingSoon': '対応予定',
+  'lumen.music.previews': '30秒の試聴',
+  'lumen.music.previewsHelp':
+    'まだ持っていない曲を、入手する前に試聴できます。',
+  'lumen.music.pausePreview': '「{title}」の試聴を一時停止',
+  'lumen.music.playPreview': '「{title}」を試聴',
+  'lumen.music.noPreview': 'この曲は試聴できません',
+  'lumen.music.preview30': '30秒の試聴',
+  'lumen.music.previewPlayer': '試聴プレーヤー',
+  'lumen.music.previewWord': '試聴',
+  'lumen.music.previewProgress': '試聴の再生位置',
+  'lumen.music.closePreview': '試聴を閉じる',
+  'lumen.music.playIn': '「{title}」を {app} で再生',
+  'lumen.music.play': '再生',
+  'lumen.common.done': '完了',
+  'lumen.music.downloaded': 'ダウンロード済み',
+  'lumen.music.queued': 'キューに追加済み',
+  'lumen.music.yourRequest': 'リクエスト済み',
+  'lumen.music.sort.artist': 'アーティスト',
+  'lumen.music.sort.album': 'アルバム',
+  'lumen.music.sort.released': 'リリース日',
+  'lumen.music.sort.plays': '再生回数が多い順',
+  'lumen.music.sortBy': '並べ替え',
+  'lumen.music.libraryFilter': '絞り込み',
+  'lumen.music.libraryFilterAlbums': 'アルバム、アーティスト、曲',
+  'lumen.music.libraryFilterArtists': 'アーティスト名',
+  'lumen.music.albumTotal': 'アルバム{count}枚',
+  'lumen.music.artistTotal': 'アーティスト{count}組',
+  'lumen.music.openInAurral': 'Aurral で開く',
+  'lumen.music.libraryUnavailable': 'ライブラリを読み込めませんでした',
+  'lumen.music.libraryNoMatch':
+    'ライブラリに「{filter}」に一致する項目はありません。',
+  'lumen.music.libraryEmpty': 'ライブラリにはまだ何もありません。',
+  'lumen.music.activityUnavailable': 'ダウンロード状況を読み込めませんでした',
+  'lumen.music.downloadingNow': 'ダウンロード中',
+  'lumen.music.nothingDownloading': '現在ダウンロード中の曲はありません。',
+  'lumen.music.upNext': 'ダウンロード待ち（{count}件）',
+  'lumen.music.queueEmpty': 'ダウンロード待ちの曲はありません。',
+  'lumen.music.moreQueued': 'この後にあと{count}件が待機しています。',
+  'lumen.music.failedDownloads': 'ダウンロード失敗（{count}件）',
+  'lumen.music.recentlyDownloaded': '最近ダウンロードした曲',
+  'lumen.music.showAllCount': '全{count}件を表示',
+  'lumen.music.nothingYet': 'まだ何もありません。',
+  'lumen.music.playlist': 'プレイリスト',
+  'lumen.music.ownedOfTotal': '全{total}曲中{owned}曲がライブラリにあります',
+  'lumen.music.songsOwned': 'ライブラリにある曲',
+  'lumen.music.libraryMoreFailed': '続きを読み込めませんでした。',
+  'lumen.music.getAlbumNamed': '「{title}」を入手',
+  'lumen.music.get': '入手',
+  'lumen.music.searchResults': '検索結果',
+  'lumen.music.keepTyping': '検索するには入力を続けてください…',
+  'lumen.music.noResultsFor': '「{query}」に一致する結果はありません',
+  'lumen.music.noResultsHelp':
+    '入力内容を確認するか、アーティスト名か曲名だけで検索してみてください。',
+  'lumen.music.recentSearches': '最近の検索',
+  'lumen.music.showingResultsFor': '「{query}」の検索結果を表示しています',
+  'lumen.music.searchDegraded':
+    '現在、アーティストとアルバムの検索が制限されているため、一部の結果が表示されない場合があります。',
+  'lumen.music.openPlaylist': 'このプレイリストを開く',
+  'lumen.music.importThisPlaylist': 'このプレイリストをインポート',
+  'lumen.music.fromYourLink': '入力したリンクから',
+  'lumen.music.type.playlist': 'プレイリスト',
+  'lumen.music.moreSongs': 'その他の曲',
+  'lumen.music.inYourLibrary': 'ライブラリに追加済み',
+  'lumen.music.sections': 'ミュージックのセクション',
+  'lumen.music.library': 'ライブラリ',
+  'lumen.music.downloadingCount': '{count}件をダウンロード中',
+  'lumen.music.clearRecent': '履歴を消去',
+  'lumen.music.yourGenres': 'あなたのジャンル',
+  'lumen.music.madeForYou': 'Aurralであなた向けに作成',
+  'lumen.music.madeForYouHelp':
+    'あなたのミックス、Discover Weekly、Release RadarはAurralにあり、それぞれに含まれる曲は自動でダウンロードされます。',
+  'lumen.music.getMissingSongs': 'ライブラリにない{count}曲を入手',
+  'lumen.music.getSingle': 'シングルを入手',
+  'lumen.music.getEp': 'EPを入手',
+  'lumen.music.getAlbum': 'アルバムを入手',
+  'lumen.music.trackAlreadyOwned': '「{title}」はすでにライブラリにあります。',
+  'lumen.music.trackRequested': '「{title}」をリクエストしました。',
+  'lumen.music.requestTrackFailed': 'この曲をリクエストできませんでした。',
+  'lumen.music.songCount': '{count}曲',
+  'lumen.music.songIsOnAlbum': 'この曲は「{album}」に収録されています',
+  'lumen.music.anotherEditionOf': '「{album}」の別エディション',
+  'lumen.music.coveredPromptTitle':
+    '同じ曲は「{album}」でも入手できます。それでも入手しますか？',
+  'lumen.music.coveredPromptBody':
+    '入手すると、同じ曲が重複してダウンロードされます。',
+  'lumen.music.getAnyway': 'それでも入手',
+  'lumen.music.playAlbum': 'アルバムを再生',
+  'lumen.music.partlyOwned': '一部ライブラリにあり',
+  'lumen.music.moreByArtist': '{name}のほかの作品',
+  'lumen.music.more': 'その他',
+  'lumen.music.getting': '入手中…',
+  'lumen.music.getSong': '曲を入手',
+  'lumen.music.partOwned': '全{total}曲中{owned}曲',
+  'lumen.music.getSongOnlyHelp':
+    'この曲をダウンロードします。完了するとボタンが「再生」に変わります。',
+  'lumen.music.seeAlbumsAndSongs': 'アルバムと曲を見る',
+  'lumen.music.retryToast': '「{title}」を再リクエストしています',
+  'lumen.music.retryFailed':
+    '再リクエストできませんでした。時間をおいてお試しください。',
+  'lumen.common.tryAgain': '再試行',
+  'lumen.common.cancel': 'キャンセル',
+  'lumen.music.readMore': '続きを読む',
+  'lumen.music.unfollow': 'フォローを解除',
+  'lumen.music.follow': 'フォロー',
+  'lumen.music.fromPlaylist': '「{name}」から',
+  'lumen.music.fromAMix': 'ミックスから',
+  'lumen.music.playlistRequested': '{count}曲を入手中',
+  'lumen.music.playlistRequestFailed':
+    'これらの曲をリクエストできませんでした。',
+  'lumen.music.playlistUnavailable': 'このプレイリストを読み込めませんでした',
+  'lumen.music.getAllSongs': '全{count}曲を入手',
+  'lumen.music.getMissingSong': '未入手の1曲を入手',
+  'lumen.music.playInAurral': 'Aurralで再生',
+  'lumen.music.playlistFilter': '曲を表示',
+  'lumen.music.notInLibrary': 'ライブラリにありません',
+  'lumen.music.onTheWay': '入手待ち',
+  'lumen.music.showMoreSongs': 'さらに{count}曲を表示',
+  'lumen.music.getPlaylistTitleOne': '1曲を入手しますか？',
+  'lumen.music.getPlaylistTitle': '{count}曲を入手しますか？',
+  'lumen.music.getPlaylistSongsBody':
+    'Aurralが曲を1曲ずつダウンロードします。進行状況は「アクティビティ」で確認できます。',
+  'lumen.music.getThem': '入手する',
+  'lumen.music.recommended': 'あなたへのおすすめ',
+  'lumen.music.because': 'ライブラリに{artist}の作品があるため',
+  'lumen.music.becauseYouListen': '{artist}を聴いているため',
+  'lumen.music.playlistsToExplore': 'おすすめのプレイリスト',
+  'lumen.music.playlistGenre': 'プレイリストのジャンル',
+  'lumen.music.since': '{year}年から',
+  'lumen.music.releaseCount': '{count}件のリリース',
+  'lumen.music.ownedAlbumsPartly':
+    '全{total}枚のアルバムのうち{owned}枚を所持（うち{partly}枚は一部の曲のみ）',
+  'lumen.music.getMissingReleases': '未所持のリリース{count}件を入手',
+  'lumen.music.getAllReleasesTitle': '{name}の全リリースを入手しますか？',
+  'lumen.music.getAllPlanBody': '{name}の{releases}をリクエストします。',
+  'lumen.music.aurralOneAfterAnother': 'Aurralが順番にダウンロードします。',
+  'lumen.music.oneAlbum': 'アルバム1枚',
+  'lumen.music.albumCount': 'アルバム{count}枚',
+  'lumen.music.oneSingleOrEp': 'シングルまたはEP 1枚',
+  'lumen.music.singlesEpsCount': 'シングルとEP 計{count}枚',
+  'lumen.music.albumsAndSmaller': '{albums}と{smaller}',
+  'lumen.music.followingToast':
+    '{name}をフォローしました。新作は自動でダウンロードされます',
+  'lumen.music.followingHelp':
+    '{name}の新しいアルバムやシングルは自動でダウンロードされます。停止するには「フォロー中」をタップしてください。',
+  'lumen.music.followHelp2':
+    'フォローすると、新しいアルバムやシングルがリリース時に自動でダウンロードされます。',
+  'lumen.music.ownedAlbums': '全{total}枚のアルバムのうち{owned}枚を所持',
+  'lumen.music.followingLabel': 'フォロー中',
+  'lumen.music.onAlbumAndMoreReason': '「{title}」ほか{count}作品に収録',
+  'lumen.music.onAlbumReason': '「{title}」に収録',
+  'lumen.music.editionOfReason': '「{title}」の別エディション',
+  'lumen.music.promoReason': 'プロモーション盤',
+  'lumen.music.openRelease': '「{title}」を開く',
+  'lumen.music.otherReleases': 'ライブ盤・コンピレーションなど',
+  'lumen.music.showOtherReleases': '別エディションとシングルを{count}件表示',
+  'lumen.music.hideOtherReleases': '別エディションとシングルを非表示',
+  'lumen.music.otherEditionsTitle': '別エディションとシングル',
+  'lumen.music.hiddenEditions': '別エディション',
+  'lumen.music.hiddenCovered': 'アルバムに収録済みの曲',
+  'lumen.music.hiddenUnofficial': 'プロモーション盤と非公式リリース',
+  'lumen.music.failedNoGoodMatch':
+    '{sources}で条件に合うものが見つかりませんでした',
+  'lumen.music.failedNotFound': '{sources}で見つかりませんでした',
+  'lumen.music.getAllFailed': 'リリースをリクエストできませんでした。',
+  'lumen.music.requestedSongs': '{count}曲を入手中',
+  'lumen.music.requestedReleases': '{count}件のリリースをリクエストしています',
+  'lumen.music.someRequestsFailed': '{count}件をリクエストできませんでした。',
+  'lumen.music.getAllPlanFailed':
+    'どのリリースを取得するか判定できませんでした。もう一度お試しください。',
+  'lumen.music.getAllPlanning':
+    'ライブラリにない曲を含むリリースを確認しています…',
+  'lumen.music.skippedCoveredOrUnofficial':
+    '{count}件をスキップしました（収録曲は確保済み、または非公式リリース）。',
+  'lumen.music.getAllNothingNew':
+    '新しいリクエストは不要です。すべての曲がそろう予定です。',
+  'lumen.music.oneExtraSong': '追加で1曲',
+  'lumen.music.extraSongsCount': '追加で{count}曲',
+  'lumen.music.listOfThree': '{first}、{second}、{third}',
+  'lumen.music.unfollowedToast': '{name}のフォローを解除しました',
+  'lumen.music.followFailed': 'フォロー状態を変更できませんでした。',
+  'lumen.music.getSinglesEps': 'シングル・EPを{count}件取得',
+  'lumen.music.getMoreSongs': 'さらに{count}曲取得',
+  'lumen.music.artistUnavailable': 'このアーティストを読み込めませんでした',
+  'lumen.music.unknownArtist': '不明なアーティスト',
+  'lumen.music.allAlbumsOwned': 'すべてのアルバムがライブラリにあります',
+  'lumen.music.requestingProgress': 'リクエスト中：{done}/{total}件',
+  'lumen.music.everythingHad':
+    '{name}の作品はすべてライブラリにあるか、追加予定です。',
+  'lumen.music.artistIncomplete':
+    'このアーティストの情報はまだカタログから届いていません',
+  'lumen.music.artistIncompleteHelp':
+    '通常、アルバムや曲は1分以内に表示されます。',
+  'lumen.music.seeAllCount': '全{count}件を見る',
+  'lumen.music.unfollowTitle': '{name}のフォローを解除しますか？',
+  'lumen.music.unfollowBody':
+    '新作はダウンロードされなくなります。取得済みの音楽はライブラリに残ります。',
+  'lumen.music.getSongsTitle': '{name}の曲をさらに取得しますか？',
+  'lumen.music.getSinglesTitle': '{name}のシングルとEPを取得しますか？',
+  'lumen.music.fansAlsoLike': 'ファンに人気のアーティスト',
+  'lumen.common.loading': '読み込み中…',
+  'lumen.quickRequest.cancel': 'キャンセル',
+  'lumen.request.couldNotRequestTitle':
+    '「{title}」をリクエストできませんでした。',
+  'lumen.request.failed': 'リクエストに失敗しました',
+  'lumen.collectors.offTitle':
+    'ここではコレクターのおすすめが無効になっています',
+  'lumen.collectors.backToMusic': 'ミュージックに戻る',
+  'lumen.playlist.subtitle':
+    'プレイリストのリンクを貼り付けると、ライブラリにある曲を確認し、残りの曲を取得できます。Deezerのリンクはそのまま開けますが、Spotifyは初回のみ連携が必要です。',
+  'lumen.playlist.connectFirst':
+    '上のボタンでSpotifyと連携してから、もう一度お試しください。',
+  'lumen.playlist.linkPlaceholder':
+    'https://www.deezer.com/playlist/… または Spotify / YouTube',
+  'lumen.servarr.keepAvailabilityInSync': '利用可否を同期',
+  'lumen.servarr.musicAndTracks': '音楽・トラック',
+  'lumen.nav.podcasts': 'ポッドキャスト',
+  'lumen.shell.searchPodcasts': 'ポッドキャストを検索…',
+  'lumen.shell.searchSongs': '曲、アルバム、アーティストを検索…',
+  'lumen.admin.home.general': '一般',
+  'lumen.admin.home.requestsDiscovery': 'リクエスト・作品探し',
+  'lumen.admin.home.mediaServersReaders': 'メディアサーバー・リーダー',
+  'lumen.admin.home.indexersDownloads': 'インデクサー・ダウンロード',
+  'lumen.admin.home.booksAudiobooksComics': '本・オーディオブック・コミック',
+  'lumen.admin.home.softwareGames': 'ソフトウェア・ゲーム',
+  'lumen.admin.home.system': 'システム',
+  'lumen.tv.monitorFutureSeasons': '新シーズンを自動で取得',
+  'lumen.tv.monitorFutureSeasonsHelp':
+    'このリクエストの後、Sonarr で新シーズンを監視します。',
+  'lumen.bookDetail.quotaLoading': '本のリクエスト上限を確認中…',
+  'lumen.bookDetail.quotaReached': '本のリクエストが上限に達しました。',
+  'lumen.bookDetail.quotaRemaining':
+    '本のリクエストは上限{limit}件のうち、残り{remaining}件です。',
+  'lumen.bookDetail.quotaPeriod': '上限の集計期間：{days}日間',
+  'lumen.bookDetail.quotaLoadFailure':
+    '本のリクエスト上限を確認できませんでした。リクエストする前にもう一度確認してください。',
+  'lumen.bookDetail.recheckQuota': '上限を再確認',
+  'lumen.bulkBooks.requestBibliography': '著作一覧をリクエスト',
+  'lumen.bookDetail.viewRequestFormat': '{format}のリクエストを表示',
+  'lumen.manageBook.title': '本の管理',
+  'lumen.manageBook.requests': 'リクエスト',
+  'lumen.manageBook.bothFormats': '電子書籍とオーディオブック',
+  'lumen.manageBook.unknownRequester': 'リクエストしたユーザーは不明',
+  'lumen.manageBook.viewRequest': 'リクエストを表示',
+  'lumen.manageBook.noRequests': '有効なリクエストはありません。',
+  'lumen.manageBook.downloads': 'ダウンロード',
+  'lumen.manageBook.downloading': 'ダウンロード中',
+  'lumen.manageBook.noDownloads': '進行中のダウンロードはありません。',
+  'lumen.manageBook.openEbookService': '電子書籍を Bookshelf で開く',
+  'lumen.manageBook.openAudiobookService':
+    'オーディオブックを Bookshelf で開く',
+  'lumen.manageBook.services': 'サービス',
+  'lumen.manageBook.library': 'ライブラリの確認結果',
+  'lumen.manageBook.libraryPlan': '確認済みのライブラリ操作プラン',
+  'lumen.manageBook.libraryFailed': '本のコピーを確認できませんでした',
+  'lumen.manageBook.retry': 'もう一度確認',
+  'lumen.manageBook.remove': 'ライブラリから削除',
+  'lumen.manageBook.confirmRemove': '本のコピーを削除しますか？',
+  'lumen.manageBook.confirmRemoveBody':
+    '確認済みの本のコピーとそのファイルを完全に削除します。この操作は取り消せません。',
+  'lumen.manageBook.keep': 'コピーを残す',
+  'lumen.manageBook.removed': '確認済みの本のコピーを削除しました。',
+  'lumen.manageBook.removeFailed':
+    '確認済みの本のコピーを削除できませんでした。プランを更新して、もう一度お試しください。',
+  'lumen.manageBook.noCopies':
+    'サービス上に確認済みのコピーは見つかりませんでした。',
+  'lumen.manageBook.checking': '設定済みの書籍サービスを確認中…',
+  'lumen.manageBook.close': '閉じる',
+  'lumen.manageMedia.type.book': '本',
+  'lumen.manageMedia.type.music': 'ミュージック',
+  'lumen.manageMedia.type.comic': 'コミック',
+  'lumen.manageMedia.type.magazine': '雑誌',
+  'lumen.manageMedia.title.book': '本の管理',
+  'lumen.manageMedia.title.music': 'ミュージックの管理',
+  'lumen.manageMedia.title.comic': 'コミックの管理',
+  'lumen.manageMedia.title.magazine': '雑誌の管理',
+  'lumen.manageMedia.openService': '設定済みのサービスを開く',
+  'lumen.manageMedia.libraryPlan': '確認済みのライブラリ操作プラン',
+  'lumen.manageMedia.libraryFailed': 'メディアのコピーを確認できませんでした',
+  'lumen.manageMedia.remove': 'ライブラリから削除',
+  'lumen.manageMedia.confirmRemove': '{media}のコピーを削除しますか？',
+  'lumen.manageMedia.confirmRemoveBody':
+    '確認済みの{media}のコピーと関連ファイルが完全に削除されます。この操作は取り消せません。',
+  'lumen.manageMedia.keep': 'コピーを残す',
+  'lumen.manageMedia.removed': '確認済みの{media}のコピーを削除しました。',
+  'lumen.manageMedia.removeFailed':
+    '確認済みの{media}のコピーを削除できませんでした。プランを更新して、もう一度お試しください。',
+  'lumen.manageMedia.noCopies':
+    'サービス上で確認済みのコピーは見つかりませんでした。',
+  'lumen.manageMedia.checking': '設定済みのメディアサービスを確認中…',
+  'lumen.manageMedia.close': '閉じる',
+  'lumen.manageMedia.deleteRequest': 'リクエストを削除',
+  'lumen.manageMedia.deleteRequestTitle': 'リクエストの記録を削除しますか？',
+  'lumen.manageMedia.deleteRequestBody':
+    '進行中の処理は可能な限りキャンセルされ、リクエストの記録と履歴が完全に削除されます。',
+  'lumen.manageMedia.keepRequest': 'リクエストを残す',
+  'lumen.manageMedia.requestDeleted': 'リクエストの記録を削除しました。',
+  'lumen.manageMedia.requestDeleteFailed':
+    'このリクエストの記録を削除できませんでした。',
+  'lumen.bookRecommendations.seriesPart': '{series} #{position}',
+  'lumen.setup.step.defaults': '新規ユーザーの既定の設定',
+  'lumen.setup.libraryCount': 'ライブラリ {count}件',
+  'lumen.mediaServerSavedItem.addButton': '{server}の{list}に追加',
+  'lumen.mediaServerSavedItem.addLabel': '{title}を{server}の{list}に追加',
+  'lumen.mediaServerSavedItem.added': '{server}の{list}に追加しました',
+  'lumen.mediaServerSavedItem.changeNotConfirmed':
+    '変更が保存されたことを確認できませんでした。',
+  'lumen.mediaServerSavedItem.favorites': 'お気に入り',
+  'lumen.mediaServerSavedItem.linkAccount': '{server}アカウントを連携',
+  'lumen.mediaServerSavedItem.linkHelp':
+    'このシリーズを保存するには、先にご自身の{server}アカウントを連携してください。',
+  'lumen.mediaServerSavedItem.loadFailed':
+    '{server}での保存状況を読み込めませんでした。',
+  'lumen.mediaServerSavedItem.loadingButton': '{list}を読み込み中…',
+  'lumen.mediaServerSavedItem.loadingLabel': '{server}の{list}を読み込み中',
+  'lumen.mediaServerSavedItem.missingHelp':
+    'このシリーズは、{server} でアクセスできるカタログにありません。',
+  'lumen.mediaServerSavedItem.notInCatalog':
+    '{server} でアクセスできるカタログにありません。',
+  'lumen.mediaServerSavedItem.removeButton': '{server} の {list} から削除',
+  'lumen.mediaServerSavedItem.removeLabel':
+    '{title} を {server} の {list} から削除',
+  'lumen.mediaServerSavedItem.removed': '{server} の {list} から削除しました',
+  'lumen.mediaServerSavedItem.retryBeforeChange':
+    '{server} での保存状況を確認できませんでした。変更する前に、もう一度確認してください。',
+  'lumen.mediaServerSavedItem.retryButton': '保存状況を再確認',
+  'lumen.mediaServerSavedItem.retryHelp':
+    '現在の保存状況を確認します。追加や削除はやり直しません。',
+  'lumen.mediaServerSavedItem.retryLabel':
+    '{server} の {list} への保存状況を再確認',
+  'lumen.mediaServerSavedItem.saveHelp':
+    'このシリーズ全体を {server} の {list} に保存します。SeerrNG のウォッチリストやリクエストの状態は変わりません。',
+  'lumen.mediaServerSavedItem.unavailableButton': '{list} は利用できません',
+  'lumen.mediaServerSavedItem.unavailableLabel':
+    '{server} の {list} は利用できません',
+  'lumen.mediaServerSavedItem.updateFailed':
+    '{server} での保存状況を更新できませんでした。',
+  'lumen.mediaServerSavedItem.verifyFailed': '保存状況を確認できませんでした。',
+  'lumen.mediaServerSavedItem.watchlist': 'ウォッチリスト',
+  'lumen.readerDelivery.browseIn': '{service} で {library} を見る',
+  'lumen.readerDelivery.ebooks': '電子書籍',
+  'lumen.readerDelivery.audiobooks': 'オーディオブック',
+  'lumen.readerDelivery.comics': 'コミック',
+  'lumen.readerDelivery.magazinePdfs': '雑誌 (PDF)',
+  'lumen.category.disabledForServer':
+    'このサーバーでは {category} が無効になっています。',
+  'lumen.settings.confirmFailed':
+    'サーバーは変更を受け付けましたが、Lumen で保存結果を確認できませんでした。このフォームを閉じずに、もう一度確認してください。',
+  'components.Common.available': '利用可能',
+  'lumen.music.allSongs': '全{count}曲',
+  'lumen.detail.discoverNavigation': '「見つける」のほかの作品',
+  'lumen.videoRating.showAll': '評価をすべて表示（{count}件）',
+  'lumen.status.hdAnd4k': 'HD + 4K',
+  'lumen.detail.showAllCount': 'すべて表示（{count}件）',
+  'lumen.detail.cast': 'キャスト',
+  'lumen.detail.fullCastCrew': 'キャスト・スタッフ全員',
+  'lumen.detail.allDetails': '詳細をすべて表示',
+  'lumen.detail.fewerDetails': '詳細を折りたたむ',
+  'lumen.movie.fact.release': '公開日',
+  'lumen.movie.fact.studio': 'スタジオ',
+  'lumen.detail.castCrew': 'キャスト・スタッフ',
+  'lumen.detail.details': '詳細',
+  'lumen.music.creditsDetails': 'クレジットと詳細',
+  'lumen.me.libraryTools': 'ライブラリとツール',
+  'lumen.admin.home.mediaServices': 'メディアサービス',
+  'lumen.detail.allEditions': 'すべての版（{count}件）',
+  'lumen.detail.showFewer': '表示を減らす',
+  'lumen.bookDetail.allNarrations': 'すべての朗読版（{count}件）',
+  'lumen.bookDetail.edition': '版',
+  'lumen.bookDetail.ebookEpub': '電子書籍 · EPUB',
+  'lumen.bookDetail.pageCount': '{count}ページ',
+  'lumen.search.suggest.queries': '検索キーワード',
+  'lumen.search.suggest.recent': '最近の検索',
+  'lumen.search.suggest.people': '人物',
+  'lumen.search.suggest.titles': 'タイトル',
+  'lumen.search.suggest.didYouMean': 'もしかして',
+  'lumen.search.suggest.owned': 'ライブラリに追加済み',
+  'lumen.search.suggest.label': '検索候補',
+  'lumen.search.suggest.artists': 'アーティスト',
+  'lumen.search.suggest.albums': 'アルバム',
+  'lumen.search.suggest.songs': '曲',
+  'lumen.search.suggest.shows': '番組',
+  'lumen.search.top.heading': '最も一致する結果',
+  'lumen.search.top.person': '人物',
+  'lumen.search.top.series': 'シリーズ',
+  'lumen.search.top.movie': '映画',
+  'lumen.search.top.openSeason': 'シーズン{season}を開く',
+  'lumen.search.top.matches': '一致する結果',
+  'lumen.search.top.knownFor': '代表作',
+  'lumen.search.showingResultsFor': '「{term}」の検索結果を表示しています',
+  'lumen.search.didYouMean': 'もしかして',
+  'lumen.search.source.video': '映画・テレビ',
+  'lumen.search.source.music': 'ミュージック',
+  'lumen.search.source.authors': '著者',
+  'lumen.search.source.magazines': '雑誌',
+  'lumen.search.section.podcasts': 'ポッドキャスト',
+  'lumen.search.source.podcasts': 'ポッドキャスト',
+  'lumen.member.adminOnlyTitle': 'このページは管理者専用です',
+  'lumen.member.adminOnlyBody':
+    'このページを開けるのは管理者だけです。ご利用いただける機能はすべて「見つける」「検索」「リクエスト」「あなた」にあります。',
+  'lumen.member.notAvailable':
+    'このサーバーでは利用できません。管理者にお問い合わせください。',
+  'lumen.member.askAdmin': '利用したい場合は、管理者にご相談ください。',
+  'lumen.bookRecommendations.memberUnavailable':
+    'お使いのアカウントでは、本のおすすめ機能が設定されていません。管理者にお問い合わせください。',
+  'lumen.request.undo': '元に戻す',
+  'lumen.request.undone': 'リクエストを取り消しました。',
+  'lumen.request.undoFailed':
+    'ここでは取り消せませんでした。「リクエスト」から取り消せます。',
+  'lumen.request.confirmMovieTitle': '「{title}」をリクエストしますか？',
+  'lumen.request.confirmMovieBody': 'すぐにダウンロードが始まります。',
+  'lumen.request.notNow': '今はしない',
+  'lumen.detail.thisMovie': 'この映画',
+  'lumen.tv.alsoGetNewSeasons': '新シーズンも放送開始時に取得する',
+  'lumen.tv.notAiredYet': '未放送',
+  'lumen.tv.nextEpisodes.one': '視聴に合わせて次のエピソードを取得します',
+  'lumen.tv.nextEpisodes.many': '視聴に合わせて次の{count}話を取得します',
+  'lumen.requests.row.nextEpisode': '視聴に合わせて次の1話を取得',
+  'lumen.requests.row.episodesAhead': '視聴に合わせて常に{count}話先まで取得',
+  'lumen.bulkBooks.inLibrary': 'ライブラリにあり',
+  'lumen.bulkBooks.requested': 'リクエスト済み',
+  'lumen.bulkBooks.failedEarlier': 'リクエスト失敗',
+  'lumen.bulkBooks.blocked': 'リクエスト不可',
+  'lumen.bulkBooks.outcome.created': 'リクエスト済み',
+  'lumen.bulkBooks.outcome.inLibrary': 'すでにライブラリにあります',
+  'lumen.bulkBooks.outcome.alreadyRequested': 'すでにリクエスト済み',
+  'lumen.bulkBooks.outcome.failedRequest':
+    '前回のリクエストは受け付けられませんでした',
+  'lumen.bulkBooks.outcome.blocklisted': 'リクエスト不可',
+  'lumen.bulkBooks.outcome.editionUnavailable':
+    'そのナレーターの音声版は利用できません。「英語ナレーターの指定なし」をお試しください。',
+  'lumen.bulkBooks.outcome.quota': 'リクエストの上限を超えています',
+  'lumen.bulkBooks.outcome.notAllowed':
+    'このアカウントでは、この本をリクエストできません',
+  'lumen.bulkBooks.outcome.unavailable':
+    'この本をリクエストできませんでした。時間をおいてもう一度お試しください。',
+  'lumen.bulkBooks.retryFailed': 'この本のリクエストを再試行できませんでした',
+  'lumen.bulkBooks.retrying': '再試行中',
+  'lumen.bulkBooks.retry': '再試行',
+  'lumen.bulkBooks.narrator': 'ナレーター',
+  'lumen.bulkBooks.anyNarrator': '英語ナレーターの指定なし',
+  'lumen.bulkBooks.sameNarrator': 'シリーズ全体で同じナレーター',
+  'lumen.bulkBooks.narratorCoverage': '{narrator} · 全{total}冊中{covered}冊',
+  'lumen.bulkBooks.sameNarratorHelp':
+    'このナレーターが担当していない本は、別の英語ナレーターの音声版を取得します。',
+  'lumen.cards.bookRetrying': '「{title}」を再試行中 · {format}',
+  'lumen.cards.retryFailed': 'このリクエストを再試行できませんでした',
+  'lumen.cards.retryInstead':
+    '「{title}」の前回のリクエストは受け付けられませんでした。「再試行」からもう一度お試しください。',
+  'lumen.cards.retryBookLabel': '「{title}」（{format}）を再試行',
+  'lumen.cards.retry': '再試行',
+  'lumen.bookDetail.retryInstead':
+    'この本の前回のリクエストは受け付けられませんでした。「再試行」からもう一度お試しください。',
+  'lumen.bookDetail.retrying': '「{title}」を再試行中',
+  'lumen.bookDetail.retryFailed': 'このリクエストを再試行できませんでした',
+  'lumen.bookDetail.askForBookAccess': '本へのアクセス権を管理者に依頼',
+  'lumen.bookDetail.retryRequest': 'リクエストを再試行',
+  'lumen.bulkBooks.retryTitle': '「{title}」を再試行',
+  'lumen.bulkBooks.outcome.editionUnavailableEbook':
+    'その版はリクエストできません。',
+  'lumen.requests.row.queuedDetail':
+    'ダウンロード待ちです。まもなく開始します。',
+  'lumen.member.notOnAccount':
+    'お使いのアカウントでは利用できません。管理者にお問い合わせください。',
+  'lumen.collectors.unavailableMember':
+    '有効にしたい場合は、管理者にご相談ください。',
+  'lumen.swipe.turnedOff':
+    'このサーバーではスワイプが無効になっています。管理者にお問い合わせください。',
+  'lumen.requestHistory.downloads.one': 'ダウンロード{count}件',
+  'lumen.requestHistory.downloads.two': 'ダウンロード{count}件',
+  'lumen.requestHistory.downloads.few': 'ダウンロード{count}件',
+  'lumen.requestHistory.downloads.many': 'ダウンロード{count}件',
+  'lumen.requestHistory.downloads.other': 'ダウンロード{count}件',
+  'lumen.requestFiles.notOffered':
+    'このサーバーではダウンロードできません。ライブラリでは引き続き視聴、閲覧、再生ができます。',
+  'lumen.requestFiles.otherRequest':
+    'この作品は、ほかのユーザーのリクエストでライブラリに追加されました。ダウンロードできるのは自分でリクエストした作品だけなので、ここからはダウンロードできません。',
+  'lumen.detail.thisSeries': 'このシリーズ',
+  'lumen.requests.row.searchingDetail':
+    'ダウンロードできるファイルを探しています。',
+  'lumen.requests.row.searchingDelayedDetail':
+    'ダウンロードできるファイルはまだ見つかっていません。検索は自動で続きます。新作は見つかるまで数日から数週間かかることがあります。',
+  'lumen.requests.row.searchingLongDelayedDetail':
+    'ダウンロードできるファイルはまだ見つかっていません。検索は自動で続きます。新作は見つかるまで数日から数週間かかることがあります。長い間お待ちの場合は、管理者にご相談ください。',
+  'lumen.request.confirmSeasonTitle':
+    '「{title}」のシーズン{season}をリクエストしますか？',
+  'lumen.request.confirmAllSeasonsTitle':
+    '「{title}」の全{count}シーズンをリクエストしますか？',
+  'lumen.request.confirmSeasonRangeTitle':
+    '「{title}」のシーズン{start}～{end}をリクエストしますか？',
+  'lumen.request.confirmSeasonsListTitle':
+    '「{title}」のシーズン{seasons}をリクエストしますか？',
+  'lumen.bookDetail.allNarrationsSearchingLong':
+    'リクエストできる朗読版はすべてリクエスト済みですが、ダウンロードできるファイルはまだ見つかっていません。',
+  'lumen.search.top.author': '著者',
+  'lumen.bulkBooks.selectedOfTotal': '{total}件中{selected}件を選択中',
+  'lumen.bulkBooks.limitReached': '一度に選択できるのは最大{limit}件です。',
+  'lumen.bookDetail.hardcover': 'ハードカバー',
+  'lumen.me.resetPreferencesListHelp': '以下の設定がリセットされます：',
+  'lumen.account.resetThemeOverridesQuestion':
+    'テーマの上書き設定をリセットしますか？',
+  'lumen.account.resetThemeOverridesConfirmHelp':
+    '以下の設定がリセットされます：',
+  'lumen.managedMediaCategories.restoreQuestion':
+    'サーバーの既定値に戻しますか？',
+  'lumen.managedMediaCategories.restoreConfirmHelp':
+    '以下の設定がリセットされます：',
+  'lumen.permission.manageSettingsHelp':
+    'この権限ではサーバー設定にアクセスできません。アクセスには管理者権限が必要です。',
+  'lumen.settingsSearch.placeholder': '設定を検索…',
+  'lumen.settingsSearch.suggestions': '設定の候補',
+  'lumen.settingsSearch.matches': '設定',
+  'lumen.settingsSearch.lookingFor': 'お探しの項目',
+  'lumen.settingsSearch.noMatches': '一致する設定が見つかりませんでした。',
+  'lumen.settingsSearch.clearRecent': '消去',
+  'lumen.settingsSearch.section.overviewSetup': '概要とセットアップ',
+  'lumen.settingsSearch.section.peopleAccess': 'ユーザーとアクセス権',
+  'lumen.settingsSearch.section.requestsCategories': 'リクエストとカテゴリ',
+  'lumen.settingsSearch.section.mediaServersPlayers':
+    'メディアサーバーとプレーヤー',
+  'lumen.settingsSearch.section.appsServices': 'アプリとサービス',
+  'lumen.settingsSearch.section.downloadsIndexers':
+    'ダウンロードとインデクサー',
+  'lumen.settingsSearch.section.discoveryMetadata': '見つける・メタデータ',
+  'lumen.settingsSearch.section.memberExperience': 'メンバー向け設定',
+  'lumen.settingsSearch.section.notifications': '通知',
+  'lumen.settingsSearch.section.system': 'システム',
+  'lumen.settingsSearch.section.account': 'アカウント',
+  'lumen.settingsSearch.section.lookLanguage': '外観と言語',
+  'lumen.settingsSearch.section.requests': 'リクエスト',
+  'lumen.settingsSearch.section.linkedAccounts': '連携アカウント',
+  'lumen.settingsSearch.section.playback': '再生',
+  'lumen.settingsSearch.section.privacy': 'プライバシー',
+  'lumen.settingsSearch.title.you-preferred-language-overrides':
+    'メディアごとの優先言語',
+  'lumen.settingsSearch.title.you-watchlist-sync':
+    'ウォッチリストからの自動リクエスト',
+  'lumen.settingsSearch.title.you-notification-discord': 'Discord通知',
+  'lumen.settingsSearch.title.you-notification-telegram': 'Telegram通知',
+  'lumen.settingsSearch.title.you-notification-pushbullet': 'Pushbullet通知',
+  'lumen.settingsSearch.title.you-notification-pushover': 'Pushover通知',
+  'lumen.settingsSearch.title.you-link-media-server':
+    'メディアサーバーのアカウントを連携',
+  'lumen.settingsSearch.title.you-media-server-info':
+    '接続済みのメディアサーバー',
+  'lumen.settingsSearch.title.admin-user-actions':
+    'ローカルユーザーのインポート・作成',
+  'lumen.settingsSearch.title.admin-lumen-discover-rows':
+    '「見つける」の既定の表示行',
+  'lumen.settingsSearch.title.admin-lumen-config-json':
+    'lumen-config.json のエクスポート・インポート',
+  'lumen.settingsSearch.title.admin-notifications-email':
+    'サーバーのメール通知',
+  'lumen.settingsSearch.title.admin-notifications-discord':
+    'サーバーのDiscord通知',
+  'lumen.settingsSearch.title.admin-notifications-slack': 'サーバーのSlack通知',
+  'lumen.settingsSearch.title.admin-notifications-telegram':
+    'サーバーのTelegram通知',
+  'lumen.settingsSearch.title.admin-notifications-pushbullet':
+    'サーバーのPushbullet通知',
+  'lumen.settingsSearch.title.admin-notifications-pushover':
+    'サーバーのPushover通知',
+  'lumen.settingsSearch.title.admin-notifications-gotify':
+    'サーバーのGotify通知',
+  'lumen.settingsSearch.title.admin-notifications-ntfy': 'サーバーのntfy通知',
+  'lumen.settingsSearch.title.admin-notifications-webhook':
+    'サーバーのWebhook通知',
+  'lumen.settingsSearch.title.admin-notifications-webpush':
+    'サーバーのWebプッシュ通知',
+  'lumen.settingsSearch.help.you-my-profile':
+    '世帯のプロフィール、リクエストの上限、最近の再生履歴を確認できます。',
+  'lumen.settingsSearch.help.you-account-settings':
+    'アカウントのプロフィール詳細、言語、リクエストフォルダー、パスワードの設定ページを開きます。',
+  'lumen.settingsSearch.help.you-display-name':
+    'プロフィールやリクエストに表示される名前を変更します。',
+  'lumen.settingsSearch.help.you-email':
+    'ローカルアカウントに登録されているメールアドレスを変更します。',
+  'lumen.settingsSearch.help.you-theme':
+    'Lumenのテーマをダーク、ライト、または端末の設定に合わせて切り替えます。',
+  'lumen.settingsSearch.help.you-card-title-view':
+    'ポスターカードのタイトルを、マウスを重ねたときだけ表示するか、常に表示するかを選びます。',
+  'lumen.settingsSearch.help.you-display-language':
+    'Lumen のメニュー、ボタン、メッセージの表示言語を選びます。',
+  'lumen.settingsSearch.help.you-metadata-language':
+    '作品の説明に使うメタデータの言語コードを上書きします。',
+  'lumen.settingsSearch.help.you-regional-format':
+    '日付や数値の表示形式を設定するために、2文字の国コードを指定します。',
+  'lumen.settingsSearch.help.you-discover-region':
+    '「見つける」の各行に表示する作品を、公開・発売された国や地域で絞り込みます。',
+  'lumen.settingsSearch.help.you-streaming-region':
+    '配信サービスの提供状況を表示する際の対象国を選びます。',
+  'lumen.settingsSearch.help.you-discover-language':
+    '「見つける」に表示する作品を、オリジナルの音声言語で絞り込みます。',
+  'lumen.settingsSearch.help.you-preferred-language-all':
+    'タイトルや説明に優先して使う既定の言語を設定します。',
+  'lumen.settingsSearch.help.you-preferred-language-overrides':
+    'メタデータの優先言語を、映画、シリーズ、ミュージック、本ごとに個別に設定します。',
+  'lumen.settingsSearch.help.you-card-titles-detail':
+    'ポスターのタイトルを表示するかどうかを、映画、シリーズ、アルバム、本ごとに設定します。',
+  'lumen.settingsSearch.help.you-book-home-sections':
+    '「見つける」に表示する本とオーディオブックの行を選び、表示順を変更します。',
+  'lumen.settingsSearch.help.you-discover-rows':
+    '「見つける」のホーム画面で、各行の表示・非表示を切り替えます。',
+  'lumen.settingsSearch.help.you-reset-preferences':
+    'Lumen のテーマ、再生、リクエスト、「見つける」の表示行に関する設定を既定に戻します。',
+  'lumen.settingsSearch.help.you-advanced-theme-overrides':
+    'CSS のテーマカラーをトークンごとに変更するか、組み込みのテーマプリセットを適用します。',
+  'lumen.settingsSearch.help.you-quick-request':
+    '詳細ページを開かずにリクエストできるよう、作品のポスターにクイックリクエストボタンを表示します。',
+  'lumen.settingsSearch.help.you-whole-series':
+    'シーズンを手動で選ぶ代わりに、既定でシリーズの全シーズンをリクエストします。',
+  'lumen.settingsSearch.help.you-narrator-choice':
+    'オーディオブックのリクエスト時に、希望するナレーターを選べるようにします。',
+  'lumen.settingsSearch.help.you-request-options':
+    'クイックリクエスト時に、使用するサーバー、品質プロファイル、ルートフォルダーを確認します。',
+  'lumen.settingsSearch.help.you-show-books':
+    'Lumen の「見つける」と検索に、本とオーディオブックを含めます。',
+  'lumen.settingsSearch.help.you-request-limits':
+    '現在の集計期間中に、映画、シリーズ、本をあと何件リクエストできるか確認します。',
+  'lumen.settingsSearch.help.you-streaming-subscriptions':
+    'リクエストの可否判定に使うため、契約済みの配信サービスを選びます。',
+  'lumen.settingsSearch.help.you-request-root-folders':
+    'メディアサービスごとに、保存先として優先するルートフォルダーを選びます。',
+  'lumen.settingsSearch.help.you-import-lists':
+    'IMDb のウォッチリスト、Goodreads の本棚、Hardcover のリストを連携し、作品を自動でリクエストします。',
+  'lumen.settingsSearch.help.you-watchlist-sync':
+    'ウォッチリストに追加した映画、シリーズ、ミュージック、本、コミック、雑誌を自動でリクエストします。',
+  'lumen.settingsSearch.help.you-tv-watch-gate':
+    'シリーズの後続シーズンを視聴する前に、それ以前のシーズンを見終える必要があるかどうかを設定します。',
+  'lumen.settingsSearch.help.you-tv-episode-queue':
+    'シリーズの再生中に、後続のエピソードを何話分キューに自動で入れておくかを設定します。',
+  'lumen.settingsSearch.help.you-notifications':
+    '受け取る通知と、その通知先を設定します。',
+  'lumen.settingsSearch.help.you-notification-email':
+    'リクエストや作品に関するどのイベントをメールで通知するかを選びます。',
+  'lumen.settingsSearch.help.you-notification-openpgp':
+    'OpenPGP 公開鍵を追加して、送信する通知メールを暗号化します。',
+  'lumen.settingsSearch.help.you-notification-discord':
+    'Discord のユーザー ID を指定してメンションを設定し、通知するイベントを選びます。',
+  'lumen.settingsSearch.help.you-notification-telegram':
+    'Telegram のチャット ID を連携し、受け取る通知を選びます。',
+  'lumen.settingsSearch.help.you-notification-pushbullet':
+    'Pushbullet のアクセストークンを入力し、通知するイベントを選びます。',
+  'lumen.settingsSearch.help.you-notification-pushover':
+    'Pushover のキー、通知音、通知するイベントを設定します。',
+  'lumen.settingsSearch.help.you-notification-webpush':
+    'このブラウザーを Web Push 通知に登録し、通知を受け取る端末を管理します。',
+  'lumen.settingsSearch.help.you-linked-accounts':
+    'ログイン用に連携した外部プロバイダーやメディアサーバーのアカウントを確認したり、連携を解除したりできます。',
+  'lumen.settingsSearch.help.you-link-media-server':
+    'シングルサインオンを利用するために、Plex または Jellyfin のアカウントをこのプロフィールに連携します。',
+  'lumen.settingsSearch.help.you-link-identity-provider':
+    'OpenID Connect の ID プロバイダーをアカウントに連携します。',
+  'lumen.settingsSearch.help.you-tracking-accounts':
+    'Trakt、AniList、Simkl を連携し、視聴履歴と「見つける」での評価を同期します。',
+  'lumen.settingsSearch.help.you-music-player':
+    '曲やアルバムの再生ボタンを押したときに開くアプリを選びます。',
+  'lumen.settingsSearch.help.you-music-previews':
+    'アルバムをリクエストする前に、短い音声プレビューを試聴できるようにします。',
+  'lumen.settingsSearch.help.you-library-tools':
+    '自分のメディア、ウォッチリスト、カレンダー、ダウンロード、チケットにすばやくアクセスできます。',
+  'lumen.settingsSearch.help.you-password':
+    'SeerrNG のローカルログイン用パスワードを設定または変更します。',
+  'lumen.settingsSearch.help.you-client-tokens':
+    '連携アプリやスクリプト向けに、利用できる権限を限定した個人用 API トークンを発行します。',
+  'lumen.settingsSearch.help.you-saved-client-tokens':
+    '有効なクライアントトークンを確認し、信頼できなくなったものを失効させます。',
+  'lumen.settingsSearch.help.you-permissions-view':
+    '管理者がアカウントに付与した権限を確認します。',
+  'lumen.settingsSearch.help.you-maturity-controls':
+    'このアカウントの年齢区分による視聴制限と、アダルトコンテンツへのアクセスを設定します。',
+  'lumen.settingsSearch.help.you-media-server-info':
+    'このアカウントに設定されているメディアサーバーのインスタンスを確認します。',
+  'lumen.settingsSearch.help.admin-setup-guide':
+    'メディアサーバー、ライブラリ、ダウンロードクライアント、各種サービスの初期設定を順に進めます。',
+  'lumen.settingsSearch.help.admin-general':
+    'インスタンス名、公開 URL、ログイン方法、既定のインターフェースを設定します。',
+  'lumen.settingsSearch.help.admin-application-title':
+    'ページタイトル、メール、ヘッダーに表示するサーバー名を設定します。',
+  'lumen.settingsSearch.help.admin-application-url':
+    'メール、招待、通知のリンクに使う公開ベース URL を設定します。',
+  'lumen.settingsSearch.help.admin-youtube-url':
+    '予告編のリンク先を、セルフホストの Invidious または YouTube フロントエンドの URL に変更します。',
+  'lumen.settingsSearch.help.admin-default-interface':
+    'アクセス時に表示する画面を、フル版 SeerrNG、同梱版 Lumen、スタンドアロン版 Lumen から選びます。',
+  'lumen.settingsSearch.help.admin-enforce-default-frontend':
+    'すべての訪問者を既定のインターフェースにリダイレクトし、切り替えを許可しません。',
+  'lumen.settingsSearch.help.admin-lock-lumen-non-admins':
+    '未ログインの訪問者と管理者以外のユーザーを従来の SeerrNG ページから同梱版 Lumen にリダイレクトし、ログインページの SeerrNG へのリンクを非表示にします。',
+  'lumen.settingsSearch.help.admin-other-users-availability':
+    '他のアカウントがリクエストした作品の配信状況をメンバーに表示するかどうかを設定します。',
+  'lumen.settingsSearch.help.admin-cache-images':
+    'TMDB のポスターやアバターを SeerrNG サーバー経由で配信し、サーバーにキャッシュします。',
+  'lumen.settingsSearch.help.admin-version-check':
+    'GitHub のリリースを定期的に確認し、SeerrNG の新しいバージョンがないか調べます。',
+  'lumen.settingsSearch.help.admin-api-key':
+    '自動化ツールが使うサーバー共通の API キーを表示、コピー、再生成します。',
+  'lumen.settingsSearch.help.admin-spotify-import':
+    'ユーザーが Spotify のプレイリストやアルバムをインポートできるように、Spotify のクライアント認証情報を設定します。',
+  'lumen.settingsSearch.help.admin-download-path-mappings':
+    'リモートの Radarr、Sonarr、Lidarr、Bookshelf のライブラリパスを、ローカルの読み取り専用マウントに割り当てます。',
+  'lumen.settingsSearch.help.admin-users':
+    'アカウントの一覧を確認し、ユーザーごとの権限、上限、カテゴリを編集したり、ユーザーを削除したりできます。',
+  'lumen.settingsSearch.help.admin-user-actions':
+    'メディアサーバーからユーザーを直接インポートするか、メールアドレスとパスワードでログインするローカルアカウントを作成します。',
+  'lumen.settingsSearch.help.admin-default-permissions':
+    '新規作成またはインポートしたアカウントに付与する既定の権限を設定します。',
+  'lumen.settingsSearch.help.admin-local-login':
+    'メールアドレスまたはユーザー名と SeerrNG のパスワードでのログインを許可します。',
+  'lumen.settingsSearch.help.admin-media-server-login':
+    'Plex、Jellyfin、Emby の認証情報でのログインを許可します。',
+  'lumen.settingsSearch.help.admin-new-plex-login':
+    'Plex サーバーのフレンドが初めてログインしたときに、アカウントを自動で作成します。',
+  'lumen.settingsSearch.help.admin-jellyfin-quick-connect':
+    'Jellyfin ユーザーのログインには、パスワードの代わりに Quick Connect コードを必須にします。',
+  'lumen.settingsSearch.help.admin-restrict-admin-signin':
+    '管理者のログインを、信頼できる LAN サブネットまたは VPN の CIDR 範囲に制限します。',
+  'lumen.settingsSearch.help.admin-allowed-admin-networks':
+    '管理者のログインを許可する IP アドレスと CIDR 範囲を指定します。',
+  'lumen.settingsSearch.help.admin-age-gate':
+    '制限対象のアカウントには、アダルトコンテンツや年齢制限のある作品をサーバー側で非表示にします。',
+  'lumen.settingsSearch.help.admin-age-gate-default':
+    '個別設定のないアカウントに年齢制限を自動で適用します。',
+  'lumen.settingsSearch.help.admin-age-gate-country':
+    '映画やテレビシリーズの対象年齢の判定に使う審査機関の国を選びます。',
+  'lumen.settingsSearch.help.admin-request-defaults':
+    '4K、シーズン単位のリクエスト、特別エピソード、視聴状況によるリクエスト制限の全体設定を行います。',
+  'lumen.settingsSearch.help.admin-4k-requests':
+    'インスタンス全体で、4K の映画やシリーズのリクエストを有効または無効にします。',
+  'lumen.settingsSearch.help.admin-partial-requests':
+    'テレビシリーズ全体ではなく、シーズン単位でリクエストできるようにします。',
+  'lumen.settingsSearch.help.admin-special-episodes':
+    '通常のシーズンに加え、シーズン0の特別エピソードもリクエストできるようにします。',
+  'lumen.settingsSearch.help.admin-track-episode-availability':
+    'メディアサーバーと同期して、エピソードごとに視聴できるかどうかを把握します。',
+  'lumen.settingsSearch.help.admin-tv-watch-gate-global':
+    '後続のシーズンをリクエストするには、前のシーズンを最後まで視聴する必要があります。',
+  'lumen.settingsSearch.help.admin-person-bulk-requests':
+    '人物の作品一覧にあるすべての映画を、一度にリクエストできるようにします。',
+  'lumen.settingsSearch.help.admin-default-quotas':
+    'メディアの種類ごとに、インスタンス全体に適用するリクエスト上限と、直近何日間を集計するかを設定します。',
+  'lumen.settingsSearch.help.admin-available-categories':
+    '映画、テレビ、ミュージック、本、コミック、雑誌、アダルト、ソフトウェアの各カテゴリをインスタンス全体で有効または無効にします。',
+  'lumen.settingsSearch.help.admin-default-user-categories':
+    '新規ユーザーに対して既定で有効にするメディアカテゴリを選びます。',
+  'lumen.settingsSearch.help.admin-override-rules':
+    '条件に一致するリクエストを、Radarr、Sonarr、Lidarr、Bookshelf の指定したプロファイルとフォルダーに振り分けます。',
+  'lumen.settingsSearch.help.admin-media-libraries':
+    'Plex、Jellyfin、Emby への接続を設定し、スキャンするライブラリを選びます。',
+  'lumen.settingsSearch.help.admin-full-library-scan':
+    '有効なすべてのメディアサーバーライブラリを対象に、利用可能なコンテンツの全件スキャンを開始またはキャンセルします。',
+  'lumen.settingsSearch.help.admin-jellystat':
+    'Jellystat を接続して、Jellyfin と Emby の再生統計や視聴履歴を表示します。',
+  'lumen.settingsSearch.help.admin-navidrome':
+    'Navidrome を接続して、音楽ライブラリの収録状況や再生データを同期します。',
+  'lumen.settingsSearch.help.admin-audiobookshelf':
+    'Audiobookshelf を接続して、本とオーディオブックのライブラリを同期し、再生リンクを利用できるようにします。',
+  'lumen.settingsSearch.help.admin-kavita':
+    'Kavita を接続して、ライブラリ内の本、マンガ、コミック、雑誌を同期します。',
+  'lumen.settingsSearch.help.admin-readmeabook':
+    'ReadMeABook を接続して、オーディオブックの利用状況を追跡したり、追加をリクエストしたりします。',
+  'lumen.settingsSearch.help.admin-reader-delivery':
+    'Grimmory や Bookorbit のインスタンスを接続し、Kobo や OPDS リーダーの本棚を管理します。',
+  'lumen.settingsSearch.help.admin-managed-shelves':
+    '管理対象の Kobo コレクションや電子書籍リーダーへの配信用の本棚を確認・削除します。',
+  'lumen.settingsSearch.help.admin-library-migration':
+    '移動内容を事前に確認し、本やオーディオブックのファイルを BookshelfNG のルートフォルダー間で安全に移動します。',
+  'lumen.settingsSearch.help.admin-radarr':
+    '標準画質と 4K の映画を自動で管理するための Radarr インスタンスを設定します。',
+  'lumen.settingsSearch.help.admin-sonarr':
+    'テレビシリーズやアニメを自動で管理するための Sonarr インスタンスを設定します。',
+  'lumen.settingsSearch.help.admin-lidarr':
+    'アルバムなどの音楽コンテンツを自動で管理するための Lidarr インスタンスを設定します。',
+  'lumen.settingsSearch.help.admin-aurral':
+    '楽曲、プレイリスト、ブラウザーでの再生に使う Aurral への接続を設定します。',
+  'lumen.settingsSearch.help.admin-books':
+    '本やオーディオブックのリクエストに使う BookshelfNG、Readarr、Bindery、Bookorbit の各サービスを設定します。',
+  'lumen.settingsSearch.help.admin-lazylibrarian':
+    '電子書籍やオーディオブックのリクエストを自動処理するための LazyLibrarian インスタンスを設定します。',
+  'lumen.settingsSearch.help.admin-mylar':
+    'コミックの各号やシリーズを扱う Mylar3 サービスを設定します。',
+  'lumen.settingsSearch.help.admin-kapowarr':
+    'デジタルコミックのコレクションを扱う Kapowarr サービスを設定します。',
+  'lumen.settingsSearch.help.admin-backissue':
+    'コミックや雑誌の各号を扱う BackIssue インスタンスを設定します。',
+  'lumen.settingsSearch.help.admin-whisparr':
+    'アダルトカテゴリのメディアリクエストに使う Whisparr v3 サービスを設定します。',
+  'lumen.settingsSearch.help.admin-sportarr':
+    'スポーツイベントや自動録画に使う Sportarr への接続を設定します。',
+  'lumen.settingsSearch.help.admin-tunerr':
+    'Tunerr を接続して、ライブ TV の番組表フィードの取得、チャンネルの照合、Sportarr との番組表の同期を行います。',
+  'lumen.settingsSearch.help.admin-soulseek':
+    '音楽を取得するための Soulseek 連携を設定します。',
+  'lumen.settingsSearch.help.admin-software-acquisition':
+    'Romarr、Questarr、エミュレーション用カタログ、Steam ライブラリのインポートに使う認証情報を設定します。',
+  'lumen.settingsSearch.help.admin-recognition':
+    '共有からのリクエスト、ローカル OCR による文字認識、画像認識 AI によるアップロード済みスクリーンショットの照合を有効にします。',
+  'lumen.settingsSearch.help.admin-swipe':
+    'おすすめのスワイプモードを有効にし、Anthropic または OpenAI のおすすめ用モデルを設定します。',
+  'lumen.settingsSearch.help.admin-prowlarr':
+    'Prowlarr を接続して、対話型のインデクサー検索、カテゴリの対応付け、インデクサーの診断を行います。',
+  'lumen.settingsSearch.help.admin-prowlarr-search-limits':
+    'ユーザーが1分間に実行できる Prowlarr のインデクサー検索の回数に上限を設定します。',
+  'lumen.settingsSearch.help.admin-download-clients':
+    'qBittorrent、Transmission、Deluge、rTorrent、SABnzbd、TorrentNG を接続して、ダウンロード状況をリアルタイムで表示します。',
+  'lumen.settingsSearch.help.admin-download-refresh':
+    'SeerrNG が接続済みのダウンロードクライアントに進捗を問い合わせる間隔を設定します。',
+  'lumen.settingsSearch.help.admin-connection-hosts':
+    '内部 Docker サービスや LAN 内のサービスの URL に再利用できるホスト名と IP アドレスを保存します。',
+  'lumen.settingsSearch.help.admin-discovery-credentials':
+    'Trakt、AniList、Simkl との連携に使うサーバー側の API 認証情報を設定します。',
+  'lumen.settingsSearch.help.admin-discovery-regions':
+    '「見つける」とストリーミングの既定の地域、および表示するジャンルや地域を設定します。',
+  'lumen.settingsSearch.help.admin-automatic-blocklist':
+    'ブロック対象の TMDB タグやジャンルに該当するタイトルを「見つける」で自動的に非表示にします。',
+  'lumen.settingsSearch.help.admin-streaming-policy':
+    'ユーザーが利用するストリーミングサービスですでに配信されているタイトルがリクエストされた場合に、リクエストをブロックするか、警告を表示します。',
+  'lumen.settingsSearch.help.admin-curated-packs':
+    '探索に使う複数の情報源間でタイトルの照合を修正する共有 JSON パックを公開または削除します。',
+  'lumen.settingsSearch.help.admin-metadata-video':
+    'テレビシリーズとアニメのメタデータ取得先を TMDB または TheTVDB から選びます。',
+  'lumen.settingsSearch.help.admin-metadata-music':
+    'MusicBrainz と Cover Art Archive への同時リクエスト数と、1秒あたりのリクエスト数を調整します。',
+  'lumen.settingsSearch.help.admin-metadata-books':
+    '本のリクエストを、指定した3文字の言語コードに該当する確認済みの版に限定します。',
+  'lumen.settingsSearch.help.admin-metadata-credentials':
+    'TVDB、MusicBrainz、Cover Art Archive の API トークンや連絡先情報を必要に応じて入力します。',
+  'lumen.settingsSearch.help.admin-member-experience':
+    'インスタンスのブランド表示、メンバー設定の初期値とロック、「あなた」ページの表示を設定します。',
+  'lumen.settingsSearch.help.admin-lumen-signin-server':
+    'メディアサーバーの製品名、ログインボタンの配置、関連リンクをカスタマイズします。',
+  'lumen.settingsSearch.help.admin-lumen-login-full-seerr':
+    'ログインページに、SeerrNG のフルインターフェースを開くボタンを表示します。オフにすると、ユーザーは Lumen のまま利用できます。',
+  'lumen.settingsSearch.help.admin-lumen-branding':
+    'Lumen のブランド名を設定し、カスタムロゴとタブアイコンをアップロードして、ロゴの枠を選びます。',
+  'lumen.settingsSearch.help.admin-lumen-defaults':
+    '全員に適用するテーマとリクエストのオン・オフの初期値を設定したり、メンバーが変更できないように設定をロックしたりできます。',
+  'lumen.settingsSearch.help.admin-lumen-discover-rows':
+    '各メンバーの「見つける」に並ぶ項目について、表示の初期値とロックを設定します。',
+  'lumen.settingsSearch.help.admin-lumen-music-apps':
+    'メンバーに表示する音楽プレーヤー（Plex、Aurral、Hearth）と、既定のプレーヤーを選びます。',
+  'lumen.settingsSearch.help.admin-lumen-you-page':
+    '管理者以外のメンバーに対して、「あなた」ページの一部のセクションまたはページ全体を非表示にします。',
+  'lumen.settingsSearch.help.admin-lumen-config-json':
+    '全員に適用する変更の保存、lumen-config.json のコピーやダウンロード、既存の設定ファイルのインポートができます。',
+  'lumen.settingsSearch.help.admin-notifications-email':
+    'メール通知に使う SMTP の共通設定、送信者情報、暗号化、PGP 署名を設定します。',
+  'lumen.settingsSearch.help.admin-notifications-discord':
+    'Discord の Webhook URL を設定し、投稿するサーバーイベントを選びます。',
+  'lumen.settingsSearch.help.admin-notifications-slack':
+    'Slack の Webhook URL を設定し、操作可能な通知や情報のみの通知をチャンネルに送信するように設定します。',
+  'lumen.settingsSearch.help.admin-notifications-telegram':
+    'サーバー通知を自動送信するために、Telegram のボットトークンとチャット ID を設定します。',
+  'lumen.settingsSearch.help.admin-notifications-pushbullet':
+    'サーバー全体で使用する Pushbullet のアクセストークンとチャンネルタグを設定します。',
+  'lumen.settingsSearch.help.admin-notifications-pushover':
+    'モバイルのプッシュ通知に使う Pushover のアプリケーションキーとユーザーキーを設定します。',
+  'lumen.settingsSearch.help.admin-notifications-gotify':
+    'セルフホストした Gotify サーバーの URL とアプリケーショントークンを設定します。',
+  'lumen.settingsSearch.help.admin-notifications-ntfy':
+    '指定した URL の ntfy サーバーとトピックに通知を送信します。必要に応じて認証も設定できます。',
+  'lumen.settingsSearch.help.admin-notifications-webhook':
+    'HTTP Webhook エンドポイントに、カスタムヘッダーを付けてカスタム JSON ペイロードを送信します。',
+  'lumen.settingsSearch.help.admin-notifications-webpush':
+    'インスタンスの全ユーザー向けに、ブラウザーの Web Push 通知を有効にします。',
+  'lumen.settingsSearch.help.admin-network':
+    'CSRF 対策、IPv4 の優先、信頼するプロキシ、タイムアウト、外部接続用プロキシ、HTTPS を設定します。',
+  'lumen.settingsSearch.help.admin-csrf-protection':
+    'HTTPS での運用時に、別サイトからブラウザー経由で送られる、状態を変更するリクエストを拒否します。',
+  'lumen.settingsSearch.help.admin-force-ipv4':
+    '外部サービスへの接続時に、IPv6 よりも IPv4 のアドレスを優先して名前解決します。',
+  'lumen.settingsSearch.help.admin-trust-proxy':
+    'SeerrNG が nginx、Caddy、Traefik の背後にある場合に、転送されたクライアント情報のヘッダーを信頼します。',
+  'lumen.settingsSearch.help.admin-api-timeout':
+    'SeerrNG が外部 API の応答を待つ上限時間を秒単位で設定します。',
+  'lumen.settingsSearch.help.admin-dns-cache-settings':
+    'メモリ内の DNS キャッシュを有効にし、TTL の下限または上限を上書きします。',
+  'lumen.settingsSearch.help.admin-outbound-proxy':
+    '外部サービスへの HTTP および HTTPS 通信を、HTTP または SOCKS プロキシ経由にします。',
+  'lumen.settingsSearch.help.admin-proxy-password':
+    '外部接続用プロキシの認証に使うパスワードを変更または削除します。',
+  'lumen.settingsSearch.help.admin-proxy-bypass':
+    'ローカルサブネットや指定したホスト名への接続を、外部接続用プロキシの対象から除外します。',
+  'lumen.settingsSearch.help.admin-https-tls':
+    '自己署名証明書または独自の証明書を使い、SeerrNG サーバー自体で HTTPS を有効にします。',
+  'lumen.settingsSearch.help.admin-jobs':
+    'cron の実行スケジュールを確認し、ジョブの手動実行や一時停止、実行中のバックグラウンドタスクのキャンセルを行います。',
+  'lumen.settingsSearch.help.admin-logs':
+    'サーバーログをリアルタイムで検索し、重要度で絞り込んだり、ログ項目をコピーしたりできます。',
+  'lumen.settingsSearch.help.admin-caches':
+    'API 応答キャッシュのヒット率を確認し、キャッシュを個別に消去します。',
+  'lumen.settingsSearch.help.admin-image-caches':
+    'キャッシュされた TMDB 画像とアバターの件数、およびディスク使用量を確認します。',
+  'lumen.settingsSearch.help.admin-dns-cache-stats':
+    '稼働中の DNS 名前解決キャッシュの統計とヒット率を確認します。',
+  'lumen.settingsSearch.help.admin-about':
+    'サーバーのバージョン、コミット状況、タイムゾーン、リリースノート、クレジットを確認します。',
+  'lumen.adminSettings.lockNonAdminsTitle': '管理者以外は Lumen のみ利用可能',
+  'lumen.adminSettings.lockNonAdminsHelp':
+    '未ログインの訪問者と管理者以外のユーザーを、従来の SeerrNG ページから同梱の Lumen にリダイレクトし、ログインページの SeerrNG へのリンクを非表示にします。',
+  'lumen.adminSettings.generalSettingsLink': '一般設定',
+  'lumen.adminSettings.signInMethodsTitle': 'ログイン方法',
+  'lumen.adminSettings.signInMethodsHelp':
+    'ログイン方法（Plex のみ、ローカル、OpenID）は「ログイン方法」の設定で指定します。',
+  'lumen.adminSettings.signInMethodsLink': 'ログイン方法',
+  'lumen.settingsSearch.help.admin-lumen-lock-non-admins':
+    '未ログインの訪問者と管理者以外のユーザーを、従来の SeerrNG ページから同梱の Lumen にリダイレクトし、ログインページの SeerrNG へのリンクを非表示にします。',
+  'lumen.settingsSearch.help.admin-lumen-signin-methods':
+    'ログイン方法（Plex のみ、ローカル、OpenID）は「ログイン方法」の設定で指定します。',
+  'lumen.experience.template.simple.name': 'シンプル',
+  'lumen.experience.template.simple.description':
+    '「見つける」「検索」「リクエスト」と、「あなた」の基本設定を表示します。詳細ツール、選択メニュー、評価のポップアップ、追加セクションは非表示になります。',
+  'lumen.experience.template.standard.name': '標準',
+  'lumen.experience.template.standard.description':
+    'Lumen の標準の動作に準じます。ユーザーごとにカスタマイズでき、追加の制限はありません。',
+  'lumen.experience.template.full.name': 'フル',
+  'lumen.experience.template.full.description':
+    'アカウントの権限で利用できるカタログ、「見つける」の作品一覧、選択メニュー、「あなた」のセクションをすべて表示します。',
+  'lumen.experience.menu.discoverHelp':
+    '厳選された作品一覧やおすすめが並ぶホームフィード。',
+  'lumen.experience.menu.searchHelp':
+    '検索ボックス、スマートフォンの「検索」タブ、/search ページ。',
+  'lumen.experience.menu.moviesHelp':
+    'サイドバーの「映画を探す」と、「見つける」の映画フィルター。',
+  'lumen.experience.menu.seriesHelp':
+    'サイドバーの「シリーズを探す」と、「見つける」のシリーズフィルター。',
+  'lumen.experience.menu.booksHelp':
+    'ナビゲーション、「見つける」、「検索」の「本」カテゴリ。',
+  'lumen.experience.menu.audiobooksHelp':
+    'ナビゲーション、「見つける」、「検索」の「オーディオブック」カテゴリ。',
+  'lumen.experience.menu.musicHelp':
+    'ミュージックのカタログとリクエストページ。',
+  'lumen.experience.menu.podcastsHelp':
+    'ポッドキャストのカタログとリクエストページ。',
+  'lumen.experience.menu.comicsHelp': 'コミックのカタログとリクエストページ。',
+  'lumen.experience.menu.magazinesHelp': '雑誌のカタログとリクエストページ。',
+  'lumen.experience.menu.gamesHelp':
+    'ゲームのカタログ、ゲームファインダー、「私のゲーム」。',
+  'lumen.experience.menu.softwareHelp':
+    '「ゲーム」内のソフトウェアのリクエスト項目。',
+  'lumen.experience.menu.patchesHelp':
+    'ROM の翻訳やファン制作のパッチを扱うセクション。',
+  'lumen.experience.menu.sportsHelp':
+    'スポーツイベントのカタログとリクエスト。',
+  'lumen.experience.menu.adultHelp':
+    '「アダルト」カテゴリ（アカウントに利用権限も必要です）。',
+  'lumen.experience.menu.bookRecommendationsHelp':
+    'AI や類似作品に基づいて、あなたに合った本をおすすめするページ。',
+  'lumen.experience.menu.collectorPicksHelp':
+    'コミュニティが厳選した音楽アルバム。',
+  'lumen.experience.menu.shareHelp':
+    'リンクやファイルのハッシュを貼り付けて、該当するメディアを特定します。',
+  'lumen.experience.menu.requestsHelp':
+    'リクエスト受信箱のタブとサイドバー項目。',
+  'lumen.experience.menu.followingHelp':
+    'フォロー中のアーティストや著者と、今後のリリース通知。',
+  'lumen.experience.menu.downloadsHelp':
+    '進行中のダウンロードキュー（利用権限も必要です）。',
+  'lumen.experience.menu.indexerSearchHelp':
+    'リリースを直接検索する機能（利用権限も必要です）。',
+  'lumen.experience.menu.issuesHelp': '報告された再生やファイルの問題の一覧。',
+  'lumen.experience.menu.blocklistHelp':
+    'ブロックした作品の一覧（利用権限も必要です）。',
+  'lumen.experience.menu.watchlistHelp':
+    '同期されたウォッチリストの作品を表示するページ。',
+  'lumen.experience.menu.myMediaHelp':
+    'メディアライブラリですでに利用できる作品を閲覧できます。',
+  'lumen.experience.menu.swipeHelp':
+    'カードをスワイプして、映画やシリーズを手早く選べます。',
+  'lumen.experience.menu.watchSessionsHelp':
+    '家族で一緒に観る作品を視聴セッションで投票して決めます。',
+  'lumen.experience.menu.recordingsHelp':
+    'ライブTVが設定されている場合に、DVRの録画を表示します。',
+  'lumen.experience.menu.calendarHelp':
+    '配信・公開予定のエピソードや作品をカレンダーで確認できます。',
+  'lumen.experience.menu.comingSoonHelp':
+    'サイドバーに「近日公開」の専用ページを表示します。',
+  'lumen.experience.menu.providersHelp':
+    '配信サービスで絞り込んでカタログを閲覧できます。',
+  'lumen.experience.menu.youHelp':
+    '個人設定をまとめたページです。非表示にすると、アバターから「マイプロフィール」が開きます。',
+  'lumen.experience.area.menu': 'メニュー',
+  'lumen.experience.area.discover': '見つける',
+  'lumen.experience.area.requesting': 'リクエスト',
+  'lumen.experience.area.youPage': '「あなた」ページ',
+  'lumen.experience.area.settings': '設定',
+  'lumen.experience.membersSee': 'メンバーに表示',
+  'lumen.experience.hidden': '非表示',
+  'lumen.experience.changed': '変更済み',
+  'lumen.experience.revertChoice': '変更を元に戻す',
+  'lumen.experience.profileName': 'プロフィール名',
+  'lumen.experience.basedOn': 'ベース：{template}',
+  'lumen.experience.previewAs': '{name}としてプレビュー',
+  'lumen.experience.resetToTemplate': '{template}に戻す',
+  'lumen.experience.overridesIntro':
+    '{profile}の設定をベースに、変更はこのメンバーにのみ適用されます。',
+  'lumen.experience.clearChanges': '変更をクリア',
+  'lumen.experience.areasLabel': '設定カテゴリ',
+  'lumen.experience.discover.configuredShelves': 'カスタム棚',
+  'lumen.experience.discover.configuredShelvesHelp':
+    '管理者が設定したカスタム棚を「見つける」に表示します。',
+  'lumen.experience.discover.bookShelves': '本とオーディオブックの棚',
+  'lumen.experience.discover.bookShelvesHelp':
+    '自分の読書棚を「見つける」に表示します。',
+  'lumen.experience.discover.ratingsPopover': 'カードの評価詳細',
+  'lumen.experience.discover.ratingsPopoverHelp':
+    '映画やシリーズのカードにある評価バッジにカーソルを合わせるか、タップすると詳細が表示されます。',
+  'lumen.experience.requesting.serverQualityPicker': 'サーバー・画質・4Kの選択',
+  'lumen.experience.requesting.serverQualityPickerHelp':
+    '権限のあるメンバーが、Radarr/Sonarr/Readarrのサーバー、4KまたはHD、品質プロファイル、ルートフォルダーを選べるようにします。',
+  'lumen.experience.requesting.seasonPicker': 'シーズンとエピソードの選択',
+  'lumen.experience.requesting.seasonPickerHelp':
+    'シリーズにシーズンごとのチェックボックスと「シーズンを選択」ボタンを表示します。非表示の場合はシリーズ全体がリクエストの対象になります。',
+  'lumen.experience.requesting.narratorChoice': 'オーディオブックの朗読者選択',
+  'lumen.experience.requesting.narratorChoiceHelp':
+    'オーディオブックをリクエストする前に、朗読者を選んで版を指定するようメンバーに案内します。',
+  'lumen.experience.requesting.quickRequest': 'ポスターからクイックリクエスト',
+  'lumen.experience.requesting.quickRequestHelp':
+    'ポスターにカーソルを合わせたときや、タッチ操作用のカードにクイックリクエストボタンを表示します。',
+  'lumen.experience.requesting.quickRequestOptions':
+    'クイックリクエストのオプション画面',
+  'lumen.experience.requesting.quickRequestOptionsHelp':
+    'ポスターからクイックリクエストするときに、既定の設定でそのまま送信せず、サーバーとフォルダーを選ぶ画面を表示します。',
+  'lumen.experience.youPage.showPage': '「あなた」ページとタブ',
+  'lumen.experience.youPage.showPageHelp':
+    '非表示にすると「あなた」タブが表示されなくなり、アバターから「マイプロフィール」が開きます。',
+  'lumen.experience.defaultTheme': '初期テーマ',
+  'lumen.experience.defaultThemeHelp':
+    'メンバーが自分でテーマを選ぶまで適用されます。',
+  'lumen.experience.filterSettings': '個人設定を絞り込む',
+  'lumen.experience.sectionTitle': 'メンバー向けプロフィール',
+  'lumen.experience.sectionHelp':
+    'プロフィールごとにメンバーに表示する内容を設定します。管理者には、プレビュー中を除き、すべての内容が表示されます。',
+  'lumen.experience.backToProfiles': 'メンバー向けプロフィールに戻る',
+  'lumen.experience.resetDone': '{template}の初期設定に戻しました。',
+  'lumen.experience.customBase': 'カスタム',
+  'lumen.experience.onePerson': '1人',
+  'lumen.experience.peopleCount': '{count}人',
+  'lumen.experience.defaultBadge': '全員のデフォルト',
+  'lumen.experience.edit': '編集',
+  'lumen.experience.makeDefault': 'デフォルトに設定',
+  'lumen.experience.rename': '名前を変更',
+  'lumen.experience.duplicate': '複製',
+  'lumen.experience.copyName': '{name}のコピー',
+  'lumen.experience.delete': '削除',
+  'lumen.experience.templatesHeading': '組み込みテンプレート',
+  'lumen.experience.templatesHelp':
+    'テンプレートは直接編集できません。テンプレートをもとに独自のプロフィールを作成してください。',
+  'lumen.experience.useAsStartingPoint': 'このテンプレートを使う',
+  'lumen.experience.newFromTemplateTitle': 'プロフィールを作成',
+  'lumen.experience.renameTitle': 'プロフィール名を変更',
+  'lumen.experience.duplicateTitle': 'プロフィールを複製',
+  'lumen.experience.newFromTemplateBody':
+    '「ユーザー」ページで見分けやすい名前を付けてください。',
+  'lumen.experience.renameBody':
+    'このプロフィールが割り当てられているメンバーは、名前を変更してもそのままです。',
+  'lumen.experience.duplicateBody': '同じ設定で編集可能なコピーを作成します。',
+  'lumen.experience.saveName': '名前を保存',
+  'lumen.experience.createProfile': 'プロフィールを作成',
+  'lumen.experience.cancel': 'キャンセル',
+  'lumen.experience.deleteTitle': '{name}を削除しますか？',
+  'lumen.experience.deleteMoveBody':
+    '現在{count}人が{name}を使用しています。先に移行先のプロフィールを選んでください。',
+  'lumen.experience.deleteEmptyBody': '{name}がLumenから削除されます。',
+  'lumen.experience.movePeopleTo': 'メンバーの移行先',
+  'lumen.experience.assignmentsSaved': 'メンバー向け設定を更新しました。',
+  'lumen.experience.assignmentsSaveFailed':
+    'メンバー向け設定を保存できませんでした。',
+  'lumen.experience.bulkToolbarAria': 'メンバー向けプロフィールの一括割り当て',
+  'lumen.experience.selectAll': 'すべて',
+  'lumen.experience.selectJoinedMonth': '今月参加',
+  'lumen.experience.selectHasChanges': '変更あり',
+  'lumen.experience.onProfilePick': '割り当て済みのプロフィール',
+  'lumen.experience.selectOnProfileAria': 'プロフィール別にユーザーを一括選択',
+  'lumen.experience.chooseProfile': 'プロフィールを選択…',
+  'lumen.experience.onProfileOption': '{name} を使用中',
+  'lumen.experience.clearSelection': '選択を解除',
+  'lumen.experience.setProfileAction': 'プロフィールを設定…',
+  'lumen.experience.profilePlusOneChange': '{name}（変更1件）',
+  'lumen.experience.profilePlusChanges': '{name}（変更{count}件）',
+  'lumen.experience.selectPerson': '{name} を選択',
+  'lumen.experience.adminSeesAll': '管理者 · すべて表示',
+  'lumen.experience.personProfileAria': '{name} のメンバー向け設定プロフィール',
+  'lumen.experience.customise': 'カスタマイズ',
+  'lumen.experience.bulkConfirmOne': '1人に {profile} を適用',
+  'lumen.experience.bulkConfirm': '{count}人に {profile} を適用',
+  'lumen.experience.bulkTitle': 'メンバー向け設定プロフィールを割り当て',
+  'lumen.experience.bulkBodyOne':
+    '選択した1人に適用するメンバー向け設定プロフィールを選んでください。',
+  'lumen.experience.bulkBody':
+    '選択した{count}人に適用するメンバー向け設定プロフィールを選んでください。',
+  'lumen.experience.targetProfile': 'プロフィール',
+  'lumen.experience.keepCustomChanges': '個別の変更を保持',
+  'lumen.experience.keepCustomChangesHelp':
+    '各ユーザーが項目ごとに変更した設定を、新しいプロフィールにも引き継ぎます。',
+  'lumen.experience.clearCustomChanges': '個別の変更を消去',
+  'lumen.experience.clearCustomChangesHelp':
+    '選択したユーザーの設定を、すべて新しいプロフィールの初期値に戻します。',
+  'lumen.experience.preview.bannerAria': 'メンバー向け設定のプレビュー操作',
+  'lumen.experience.preview.banner': '{name} としてプレビュー中',
+  'lumen.experience.preview.exit': '終了',
+  'lumen.experience.featureHidden':
+    'このセクションは、現在のメンバー向け設定プロフィールでは表示されません。',
+  'lumen.experience.migrationFailed':
+    'lumen-config.json からメンバー向け設定プロフィールをインポートできませんでした。',
+  'lumen.experience.loadFailed':
+    'サーバーからメンバー向け設定プロフィールを読み込めませんでした。既存の割り当てが失われないよう、プロフィールを編集する前に読み込みをやり直してください。',
+  'lumen.experience.maxProfilesReached':
+    'プロフィールは最大50件まで作成できます。',
+  'lumen.admin.nav.overviewHome': '概要とセットアップ',
+  'lumen.admin.dest.requestRules': 'リクエストルールと既定値',
+  'lumen.admin.dest.ageRating': '年齢制限',
+  'lumen.admin.dest.aiProvider': 'AIプロバイダー',
+  'lumen.admin.dest.requestLimits': 'リクエスト上限',
+  'lumen.adminRail.aria': '管理セクション',
+  'lumen.adminRail.sectionsButton': 'セクション',
+  'lumen.adminRail.moreTools': 'ツールと関連ページ',
+  'lumen.adminRail.canonical': '標準',
+  'lumen.adminRail.summary.overview':
+    'セットアップのチェックリスト、サービス全体の稼働状況、最近の問題、サーバーの識別情報を確認できます。',
+  'lumen.adminRail.summary.people':
+    'アカウント、権限、年齢制限の既定値、リクエスト上限の既定値を管理します。',
+  'lumen.adminRail.summary.requests':
+    'サーバー全体のリクエストルール、有効なメディアカテゴリ、送信先の上書きルールを管理します。',
+  'lumen.adminRail.summary.mediaServers':
+    'Plex、Jellyfin、Emby、電子書籍サーバー、音楽サーバーの稼働状況を確認し、設定します。',
+  'lumen.adminRail.summary.apps':
+    'Radarr、Sonarr、Lidarr、Aurral、Bookshelf、およびコミック、ライブTV、ソフトウェア、ツールの稼働状況をリアルタイムで確認し、設定します。',
+  'lumen.adminRail.summary.downloads':
+    'ダウンロードクライアントの稼働状況、Prowlarrのインデクサーの対応範囲、再利用可能なLANホスト名を確認します。',
+  'lumen.adminRail.summary.discovery':
+    'Trakt、AniList、Simklとの連携、地域、メタデータプロバイダー、共通のAIプロバイダー設定を管理します。',
+  'lumen.adminRail.summary.experience':
+    'メンバー向け設定プロファイル、メンバー用ナビゲーションの表示、ブランディング、既定値、lumen-config.jsonを管理します。',
+  'lumen.adminRail.summary.notifications':
+    'メール、Discord、Slack、Telegram、プッシュ通知など、サーバー全体で使う通知先を設定します。',
+  'lumen.adminRail.summary.system':
+    'ネットワークセキュリティ、リバースプロキシ、HTTPS、スケジュール済みジョブ、ログ、キャッシュ、サーバーのバージョン情報。',
+  'lumen.adminRail.page.overviewHome':
+    'セットアップのチェックリスト、サービスの現在の稼働状況、最近のチケットを確認します。',
+  'lumen.adminRail.page.setupGuide':
+    'ガイドに沿ってサーバーの初期設定を行います。',
+  'lumen.adminRail.page.general':
+    'アプリ名、公開URL、APIキー、Spotifyからのインポート、パスのマッピング。',
+  'lumen.adminRail.page.users':
+    'ユーザーアカウント、ユーザーごとの権限と利用上限、メンバー向け設定プロファイルを管理します。',
+  'lumen.adminRail.page.ageRating':
+    'サーバー全体の年齢によるアクセス制限、レーティング制限、アダルトコンテンツの表示をここで一元管理します。',
+  'lumen.adminRail.page.requestLimits':
+    '全メディアカテゴリに適用するサーバー全体の既定のリクエスト上限をここで一元管理します。',
+  'lumen.adminRail.page.requests':
+    '4K、一部のみのシリーズリクエスト、スペシャル、視聴条件、ストリーミングポリシー、新規ユーザーの既定値をここで一元管理します。',
+  'lumen.adminRail.page.categories':
+    'サーバー全体および新規アカウント向けに、メディアカテゴリの有効・無効を設定します。',
+  'lumen.adminRail.page.overrideRules':
+    '条件に一致するリクエストに、指定の品質プロファイル、フォルダー、タグを適用します。',
+  'lumen.adminRail.page.mediaLibraries':
+    'Plex、Jellyfin、Emby、Tautulliへの接続とライブラリスキャンを設定します。',
+  'lumen.adminRail.page.jellystat':
+    'Jellystatに接続して、JellyfinとEmbyの視聴統計を取得します。',
+  'lumen.adminRail.page.navidrome':
+    'Navidromeに接続して、音楽ライブラリでの利用可否と再生データを同期します。',
+  'lumen.adminRail.page.audiobookshelf':
+    'Audiobookshelfに接続して、本、オーディオブック、ポッドキャストのライブラリを同期します。',
+  'lumen.adminRail.page.kavita':
+    'Kavitaに接続して、コミック、マンガ、雑誌、電子書籍のライブラリを同期します。',
+  'lumen.adminRail.page.readmeabook':
+    'ReadMeABookに接続して、オーディオブックのリクエストを追跡し、処理します。',
+  'lumen.adminRail.page.readerDelivery':
+    'GrimmoryまたはBookOrbitに接続し、KoboやOPDS対応リーダーの本棚を管理します。',
+  'lumen.adminRail.page.libraryMigration':
+    'BookshelfNGの著者別ディレクトリを別のルートフォルダーに移行します。移行内容は事前に確認できます。',
+  'lumen.adminRail.page.radarr':
+    '標準画質および4Kの映画を取得するインスタンス。',
+  'lumen.adminRail.page.sonarr': 'TVシリーズとアニメを取得するインスタンス。',
+  'lumen.adminRail.page.lidarr':
+    'アルバムやアーティストの作品を取得するインスタンス。',
+  'lumen.adminRail.page.aurral':
+    '楽曲のリクエスト、プレイリスト、ブラウザーでの再生。',
+  'lumen.adminRail.page.readarr':
+    'BookshelfNG、Readarr、Bindery、BookOrbitへの送信先。',
+  'lumen.adminRail.page.lazylibrarian':
+    '電子書籍とオーディオブックの自動取得。',
+  'lumen.adminRail.page.mylar': 'コミックのシリーズや各号の取得。',
+  'lumen.adminRail.page.kapowarr': 'デジタルコミックのコレクション。',
+  'lumen.adminRail.page.backissue': '雑誌やコミックの各号の取得。',
+  'lumen.adminRail.page.whisparr':
+    'アダルトカテゴリのコンテンツを取得するサーバー。',
+  'lumen.adminRail.page.sportarr': 'スポーツイベントのスケジュール管理と取得。',
+  'lumen.adminRail.page.tunerr':
+    'ライブTVの番組表フィード、チャンネル、DVR録画。',
+  'lumen.adminRail.page.soulseek': 'slskdNを使ったピアツーピアでの音楽取得。',
+  'lumen.adminRail.page.softwareAcquisition':
+    'Romarr、Questarr、エミュレーション用カタログ、Steamからのインポート。',
+  'lumen.adminRail.page.recognition':
+    '共有からのリクエスト取り込み、ローカルOCR、スクリーンショットの上限。',
+  'lumen.adminRail.page.swipe':
+    'スワイプで表示するおすすめデッキのオン・オフを切り替えます。',
+  'lumen.adminRail.page.downloadClients':
+    'qBittorrent、Transmission、Deluge、rTorrent、SABnzbd、TorrentNG に接続します。',
+  'lumen.adminRail.page.prowlarr':
+    'インデクサー検索の接続設定、レート制限、カテゴリの対応付け、診断。',
+  'lumen.adminRail.page.connectionHosts':
+    'サービス接続に繰り返し使える Docker および LAN 内部のホスト名。',
+  'lumen.adminRail.page.discovery':
+    'Trakt、AniList、Simkl の認証情報、既定の地域、ブロックリスト、アイデンティティパック。',
+  'lumen.adminRail.page.metadata':
+    'TVDB、TMDB、MusicBrainz、Hardcover の連携・認証情報と、本の言語設定ルール。',
+  'lumen.adminRail.page.ai':
+    'Anthropic および OpenAI 互換サービスによる AI ランキングと画像認識の設定を一元管理します。',
+  'lumen.adminRail.page.lumen':
+    'メンバー向け設定のプロファイル、ブランディング、ログインロック、音楽アプリ、既定値を管理します。',
+  'lumen.adminRail.page.notifications':
+    'SMTP メール、Discord、Slack、Telegram、Gotify、ntfy、Pushover、Web Push を設定します。',
+  'lumen.adminRail.page.network':
+    'CSRF 保護、信頼するプロキシ、管理アクセスを許可するネットワーク、送信用プロキシ、TLS。',
+  'lumen.adminRail.page.jobs':
+    'スケジュールの確認、ジョブの手動実行、バックグラウンド同期の一時停止ができます。',
+  'lumen.adminRail.page.logs': 'サーバーログを検索し、重大度で絞り込みます。',
+  'lumen.adminRail.page.caches':
+    'API、画像、DNS のキャッシュを確認・消去します。',
+  'lumen.adminRail.page.about':
+    'サーバーのバージョン、データディレクトリの統計、リリースノート、クレジット。',
+  'lumen.serviceStatus.heading': 'サービスと現在の状態',
+  'lumen.serviceStatus.connected': '接続済み',
+  'lumen.serviceStatus.needsAttention': '要確認',
+  'lumen.serviceStatus.off': 'オフ',
+  'lumen.serviceStatus.checking': '確認中…',
+  'lumen.serviceStatus.refreshing': 'サービスを確認しています…',
+  'lumen.serviceStatus.refresh': '状態を更新',
+  'lumen.serviceStatus.notChecked': '未確認',
+  'lumen.serviceStatus.lastCheck': '最終確認：{time}',
+  'lumen.serviceStatus.note.checking': '状態を確認しています…',
+  'lumen.serviceStatus.note.notSetUp': 'まだ設定されていません。',
+  'lumen.serviceStatus.note.disabled': 'オフになっています。',
+  'lumen.serviceStatus.note.configured': '設定済みで、利用できます。',
+  'lumen.serviceStatus.note.instanceOne': '設定済みのサーバー：1台',
+  'lumen.serviceStatus.note.instancesMany': '設定済みのサーバー：{count}台',
+  'lumen.serviceStatus.note.libraryOne': '有効なライブラリ：1件',
+  'lumen.serviceStatus.note.librariesMany': '有効なライブラリ：{count}件',
+  'lumen.serviceStatus.note.noLibrariesEnabled':
+    '有効なライブラリが見つかりませんでした。',
+  'lumen.serviceStatus.note.clientHealthyOne':
+    '応答のある稼働中のクライアント：1件',
+  'lumen.serviceStatus.note.clientsHealthyMany':
+    '応答のある稼働中のクライアント：{count}件',
+  'lumen.serviceStatus.note.clientFailing':
+    '一部またはすべてのダウンロードクライアントが動作チェックに失敗しました。',
+  'lumen.serviceStatus.note.prowlarrHealthyOne':
+    '稼働中の検索可能なインデクサー：1件',
+  'lumen.serviceStatus.note.prowlarrHealthyMany':
+    '稼働中の検索可能なインデクサー：{count}件',
+  'lumen.serviceStatus.note.prowlarrIssue':
+    'インデクサーの診断で問題が見つかりました。',
+  'lumen.serviceStatus.note.needsConfig': '設定を確認してください。',
+  'lumen.serviceStatus.note.syncError': '同期でエラーが報告されました。',
+  'lumen.serviceStatus.note.unreachable': '現在、状態を確認できません。',
+  'lumen.serviceCard.mediaLibraries.name':
+    'メディアサーバー（Plex / Jellyfin / Emby）',
+  'lumen.serviceCard.mediaLibraries.summary':
+    'ライブラリ、同期状況、Tautulli との接続。',
+  'lumen.serviceCard.jellystat.name': 'Jellystat',
+  'lumen.serviceCard.jellystat.summary': 'Jellyfin と Emby の再生統計。',
+  'lumen.serviceCard.navidrome.name': 'Navidrome',
+  'lumen.serviceCard.navidrome.summary':
+    'ミュージックライブラリの同期と再生可否。',
+  'lumen.serviceCard.audiobookshelf.name': 'Audiobookshelf',
+  'lumen.serviceCard.audiobookshelf.summary':
+    '本とオーディオブックのライブラリ同期。',
+  'lumen.serviceCard.kavita.name': 'Kavita',
+  'lumen.serviceCard.kavita.summary':
+    'コミック・マンガ・雑誌のライブラリ同期。',
+  'lumen.serviceCard.readmeabook.name': 'ReadMeABook',
+  'lumen.serviceCard.readmeabook.summary':
+    'オーディオブックのリクエスト処理と進捗管理。',
+  'lumen.serviceCard.readerDelivery.name': '電子書籍の配信',
+  'lumen.serviceCard.readerDelivery.summary':
+    'Grimmory、BookOrbit、管理対象の Kobo 本棚。',
+  'lumen.serviceCard.radarr.name': 'Radarr',
+  'lumen.serviceCard.radarr.summary': '映画を取得するサーバー。',
+  'lumen.serviceCard.sonarr.name': 'Sonarr',
+  'lumen.serviceCard.sonarr.summary': 'シリーズやアニメを取得するサーバー。',
+  'lumen.serviceCard.lidarr.name': 'Lidarr',
+  'lumen.serviceCard.lidarr.summary': 'アルバムを取得するサーバー。',
+  'lumen.serviceCard.aurral.name': 'Aurral',
+  'lumen.serviceCard.aurral.summary': '楽曲、プレイリスト、再生。',
+  'lumen.serviceCard.readarr.name':
+    '本とオーディオブック（Bookshelf / Readarr）',
+  'lumen.serviceCard.readarr.summary':
+    '本とオーディオブックの管理を自動化するサーバー。',
+  'lumen.serviceCard.lazylibrarian.name': 'LazyLibrarian',
+  'lumen.serviceCard.lazylibrarian.summary': '本とオーディオブックの自動取得。',
+  'lumen.serviceCard.mylar.name': 'Mylar',
+  'lumen.serviceCard.mylar.summary': 'コミックのシリーズや各号の管理を自動化。',
+  'lumen.serviceCard.kapowarr.name': 'Kapowarr',
+  'lumen.serviceCard.kapowarr.summary': '電子コミックの各巻。',
+  'lumen.serviceCard.backissue.name': 'BackIssue',
+  'lumen.serviceCard.backissue.summary': '雑誌や定期刊行物の各号。',
+  'lumen.serviceCard.whisparr.name': 'Whisparr',
+  'lumen.serviceCard.whisparr.summary':
+    'アダルトカテゴリの作品を取得するサーバー。',
+  'lumen.serviceCard.sportarr.name': 'Sportarr',
+  'lumen.serviceCard.sportarr.summary': 'スポーツイベントの日程管理と録画。',
+  'lumen.serviceCard.tunerr.name': 'Tunerr',
+  'lumen.serviceCard.tunerr.summary':
+    'ライブテレビの番組表フィードとチャンネルチューナー。',
+  'lumen.serviceCard.soulseek.name': 'Soulseek (slskdN)',
+  'lumen.serviceCard.soulseek.summary': 'P2P での楽曲リクエスト。',
+  'lumen.serviceCard.softwareAcquisition.name': 'ソフトウェアの取得',
+  'lumen.serviceCard.softwareAcquisition.summary':
+    'Romarr、Questarr、エミュレーション用カタログ、Steam からのインポート。',
+  'lumen.serviceCard.recognition.name': '共有 & 画像認識',
+  'lumen.serviceCard.recognition.summary':
+    '共有からリクエストを作成し、端末上で文字を認識します（OCR）。',
+  'lumen.serviceCard.swipe.name': 'スワイプモード',
+  'lumen.serviceCard.swipe.summary': 'おすすめをスワイプで選べるモード。',
+  'lumen.serviceCard.downloadClients.name': 'ダウンロードクライアント',
+  'lumen.serviceCard.downloadClients.summary':
+    '設定済みの torrent および NZB クライアントのキューをリアルタイムで表示します。',
+  'lumen.serviceCard.prowlarr.name': 'Prowlarr',
+  'lumen.serviceCard.prowlarr.summary':
+    'インデクサーの検索範囲と稼働状況の診断。',
+  'lumen.adminOverview.title': '概要とセットアップ',
+  'lumen.adminOverview.subtitle':
+    'セットアップの進捗、サービスの現在の稼働状況、最近のサーバーの問題を確認できます。',
+  'lumen.adminOverview.checklistTitle': 'セットアップチェックリスト',
+  'lumen.adminOverview.checklistProgress':
+    '全{total}ステップ中{done}ステップが完了',
+  'lumen.adminOverview.setUp': '設定する',
+  'lumen.adminOverview.servicesTitle': 'サービスの稼働状況',
+  'lumen.adminOverview.problemsTitle': '最近の問題',
+  'lumen.adminOverview.updateAvailable': 'サーバーのアップデートあり',
+  'lumen.adminOverview.updateHelp':
+    'リリースの詳細は「SeerrNG について」で確認できます。',
+  'lumen.adminOverview.serverError': 'サーバーエラー',
+  'lumen.adminOverview.noProblems': '最近の問題は検出されませんでした。',
+  'lumen.adminOverview.checkingProblems': '最近のサーバーの状態とログを確認中…',
+  'lumen.adminOverview.check.mediaServer':
+    'メディアサーバーを接続し、ライブラリを有効にする',
+  'lumen.adminOverview.check.general': 'サーバー名と公開アドレスを設定する',
+  'lumen.adminOverview.check.categories':
+    '有効にするメディアカテゴリとリクエストのルールを選ぶ',
+  'lumen.adminOverview.check.apps': '取得用アプリを1つ以上接続する',
+  'lumen.adminOverview.check.downloads':
+    'ダウンロードクライアントまたは Prowlarr のインデクサーを接続する',
+  'lumen.ageRating.title': '年齢レーティング',
+  'lumen.ageRating.subtitle':
+    'インスタンス全体の年齢制限の初期設定、許可するレーティングの上限、TMDB でのアダルト作品の表示を一元管理します。',
+  'lumen.ageRating.what': '年齢レーティング設定',
+  'lumen.ageRating.loading': '年齢レーティング設定を読み込み中…',
+  'lumen.ageRating.adultTitle': '検索結果と「見つける」のアダルトコンテンツ',
+  'lumen.ageRating.adultHelp':
+    'TMDB の検索結果や「見つける」にアダルト作品を表示するかどうかを設定します。年齢制限の対象アカウントには引き続き表示されません。',
+  'lumen.ageRating.saveAdult': 'アダルトコンテンツ設定を保存',
+  'lumen.ageRating.adultSaved': 'アダルトコンテンツ設定を保存しました。',
+  'lumen.ageRating.adultSaveFailure':
+    'アダルトコンテンツ設定を保存できませんでした。',
+  'lumen.ageRating.adultConfirmFailure':
+    'アダルトコンテンツ設定が保存されたことを確認できませんでした。',
+  'lumen.ageRating.overridesTitle': 'ユーザーごとの上書き設定',
+  'lumen.ageRating.overridesHelp':
+    '年齢制限や、映画・シリーズに許可するレーティングの上限は、「ユーザー」の各プロフィールで個別に上書きできます。',
+  'lumen.ageRating.manageUsers': 'ユーザー制限を管理',
+  'lumen.ageRating.openCanonical': '年齢レーティングで管理',
+  'lumen.ageRating.instanceDefaultsLink':
+    'サーバーの年齢レーティングの既定値を表示',
+  'lumen.requestLimits.subtitle':
+    'すべてのメディアカテゴリに適用されるサーバー全体の既定のリクエスト上限は、ここで設定します。',
+  'lumen.requestLimits.what': 'リクエスト上限',
+  'lumen.requestLimits.overridesTitle': 'ユーザー別の上限設定',
+  'lumen.requestLimits.overridesHelp':
+    '個別の上限が設定されていないアカウントには、サーバーの既定値が自動的に適用されます。特定のユーザーの上限を変更するには、「ユーザー」から設定してください。',
+  'lumen.requestLimits.manageUsers': 'ユーザー別の上限を編集',
+  'lumen.requestLimits.openRules': 'リクエストルールを開く',
+  'lumen.requestLimits.openCanonical': 'リクエスト上限で管理',
+  'lumen.requestLimits.instanceDefaultsLink':
+    'サーバーの既定のリクエスト上限を管理',
+  'lumen.aiProvider.title': 'AIプロバイダー',
+  'lumen.aiProvider.subtitle':
+    'スワイプでの作品の表示順位付けやスクリーンショットの認識に使う、AnthropicまたはOpenAI互換のAIプロバイダーは、ここでまとめて設定します。',
+  'lumen.aiProvider.swipeTitle': '作品探し・スワイプ用AIプロバイダー',
+  'lumen.aiProvider.saveSwipe': '作品探し用AIの設定を保存',
+  'lumen.aiProvider.visionTitle': '画像認識AIプロバイダー',
+  'lumen.aiProvider.visionHelp':
+    '「共有してリクエスト」でアップロードされたスクリーンショットを分析する画像認識AIプロバイダーを設定します。',
+  'lumen.aiProvider.saveVision': '画像認識AIの設定を保存',
+  'lumen.aiProvider.swipeWhat': '作品探し用AIの設定',
+  'lumen.aiProvider.visionWhat': '画像認識AIの設定',
+  'lumen.aiProvider.loadingSwipe': '作品探し用AIの設定を読み込み中…',
+  'lumen.aiProvider.loadingVision': '画像認識AIの設定を読み込み中…',
+  'lumen.aiProvider.configure': 'AIプロバイダーを設定',
+  'lumen.adminCategories.ageGateMoved':
+    'サーバー全体に適用される年齢制限の既定値、レーティングの上限、アダルト作品の表示ルールは「年齢レーティング」で管理します。',
+  'lumen.discoveryRegions.adultMoved':
+    'TMDBのアダルト作品の表示とレーティングの上限の設定先：',
+  'lumen.adminRequests.subtitle':
+    'サーバー全体のリクエストの動作、配信作品のリクエストルール、新規ユーザー向けの既定値は、ここでまとめて設定します。',
+  'lumen.adminRequests.quotasMoved':
+    'すべてのメディアカテゴリの既定のリクエスト上限と集計期間は、「リクエスト上限」で設定します。',
+  'lumen.adminRequests.overrideRulesHelp':
+    '条件に一致するリクエストに、Radarr、Sonarr、Lidarr、Bookshelfで指定した品質プロファイル、ルートフォルダー、タグを適用します。',
+  'lumen.adminDiscovery.manageRequestRules': 'リクエストルールで管理',
+  'lumen.adminDiscovery.streamingPolicyMoved':
+    '配信作品のリクエストルールと却下ポリシーは、全体のリクエストルールとあわせて「リクエストルールと既定値」で設定します。',
+  'lumen.adminRecognition.aiMovedHelp':
+    'AIと画像認識のプロバイダー設定を一か所で管理します。',
+  'lumen.adminSwipe.aiMovedHelp':
+    'AnthropicまたはOpenAI互換のAIの認証情報は、「AIプロバイダー」で設定します。',
+  'lumen.settingsSearch.help.admin-include-adult':
+    'サーバー全体で、検索結果や「見つける」にTMDBのアダルト作品を表示するかどうかを設定します。',
+  'lumen.settingsSearch.help.admin-ai-provider':
+    'スワイプでの作品探しや画像認識に使う、AnthropicまたはOpenAI互換のAIプロバイダーを設定します。',
+  'lumen.settingsSearch.help.admin-vision-ai':
+    '「共有してリクエスト」で画像から作品を特定するためのAIモデルと、利用に関する同意を設定します。',
+  'lumen.help.detail.you-my-profile':
+    '世帯内の自分のプロフィールページを開きます。リクエスト上限、最近のリクエスト、ウォッチリスト、再生履歴を確認できます。アカウント設定は変更されません。',
+  'lumen.help.detail.you-account-settings':
+    '表示名、メールアドレス、言語、配信サービス、フォルダー、インポートリスト、パスワードを変更できるアカウント設定ページを開きます。',
+  'lumen.help.detail.you-display-name':
+    'プロフィール、リクエスト、アクティビティ一覧に表示する名前を設定します。空欄にはできません。',
+  'lumen.help.detail.you-email':
+    'ローカルログインとメール通知に使うメールアドレスを設定します。Plexアカウントの場合は自動で管理されます。',
+  'lumen.help.detail.you-theme':
+    '「ダーク」は暗い配色、「ライト」は明るい配色を使います。「デバイス」はOSのテーマに従います。管理者が固定している場合は変更できません。',
+  'lumen.help.detail.you-card-title-view':
+    'オンにするとポスターの作品名が常に表示されます。オフにすると、PCではマウスポインターを重ねるか、キーボード操作でフォーカスを合わせたときだけ表示されます。タッチ端末では常に表示されます。Lumenの設定をリセットしても、この設定は保持されます。',
+  'lumen.help.detail.you-display-language':
+    'Lumen 全体のラベル、日付、メッセージの表示を変更します。「ブラウザーの言語を使用」を選ぶと、ブラウザーの言語設定に従います。',
+  'lumen.help.detail.you-metadata-language':
+    'アカウントで表示する TMDB の作品名とあらすじの言語を指定します（例：en、fr-FR）。空欄の場合はサーバーの既定値を使用します。',
+  'lumen.help.detail.you-regional-format':
+    '日付、数値、単位の表示形式を指定するには、US や CA などの2文字の国コードを入力します。空欄の場合は表示言語の既定の形式を使用します。',
+  'lumen.help.detail.you-discover-region':
+    'US などの2文字の地域コードを入力します。すべての地域を表示するには all と入力し、サーバーの既定値を使用するには空欄にします。',
+  'lumen.help.detail.you-streaming-region':
+    '2文字の国コードを入力すると、アカウントに表示される配信サービスと配信状況をその国に絞り込みます。空欄の場合はサーバーの既定値を使用します。',
+  'lumen.help.detail.you-discover-language':
+    'ja や en など、作品のオリジナル言語を示す2文字のコードを入力します。言語を問わない場合は all と入力し、サーバーの既定値を使用する場合は空欄にします。',
+  'lumen.help.detail.you-preferred-language-all':
+    '映画、シリーズ、ミュージック、本の音声やメタデータに共通で使用する優先言語です。メディアの種類ごとに指定がない場合は、この設定が適用されます。',
+  'lumen.help.detail.you-preferred-language-overrides':
+    'この種類のメディアで優先する言語を選びます。共通設定に従う場合は「全メディア共通の設定を使用」のままにします。',
+  'lumen.help.detail.you-card-titles-detail':
+    'ポスターカードの作品名を「常に表示」するか、「マウスを重ねるかキーボードでフォーカスしたときのみ表示」するかを、メディアの種類ごとに設定します。タッチ画面では常に表示されます。',
+  'lumen.help.detail.you-book-home-sections':
+    '「見つける」ページに並ぶ本やオーディオブックの行を追加、表示・非表示、並べ替えできます。「セクションを保存」をクリックすると変更が反映されます。',
+  'lumen.help.detail.you-discover-rows':
+    '「見つける」ページの行ごとに表示・非表示を切り替えます。非表示にしても、リクエストやライブラリ内の作品は削除されません。',
+  'lumen.help.detail.you-reset-preferences':
+    '個人用の Lumen テーマ、リクエストの切り替え設定、音楽アプリ、プレビュー、本の表示設定、「見つける」ページの行を既定の状態に戻します。カードの作品名表示はリセットされません。',
+  'lumen.help.detail.you-advanced-theme-overrides':
+    '管理者専用：現在の Lumen テーマに、アカウントごとに指定した16進数のカラーコードまたは組み込みプリセットを適用します。',
+  'lumen.help.detail.you-quick-request':
+    'オンにすると、ポスターに「リクエスト」ボタンが表示され、詳細ページを開かずにリクエストできます。オフの場合は、作品をタップするか開いてリクエストします。',
+  'lumen.help.detail.you-whole-series':
+    'オンにすると、シリーズの利用可能な全シーズンを一度にリクエストします。オフの場合は、その都度シーズンやエピソードを選びます。',
+  'lumen.help.detail.you-narrator-choice':
+    'オンにすると、朗読者が異なる版が複数あるオーディオブックをリクエストするときに、どの版にするか選べます。オフの場合は、最も条件に合う版が自動でリクエストされます。',
+  'lumen.help.detail.you-request-options':
+    'オンにすると、ポスターからリクエストする際に、送信前にサーバー、品質、フォルダーを選びます。オフの場合は、ポスターのボタンを押すと既定の設定で即座に送信されます。',
+  'lumen.help.detail.you-show-books':
+    'オンにすると、本とオーディオブックが「見つける」、検索、リクエスト枠に表示されます。オフにすると、このアカウントでは本とオーディオブックのセクションが非表示になります。',
+  'lumen.help.detail.you-request-limits':
+    '現在の集計期間内にあと何件リクエストできるかを、カテゴリごとに表示します。集計期間は随時更新され、上限は管理者が設定します。',
+  'lumen.help.detail.you-streaming-subscriptions':
+    'お住まいの地域で有料契約している配信サービスを選びます。契約中のサービスですでに配信されている作品をリクエストすると、リクエストルールに従って警告が表示されるか、リクエストがブロックされます。',
+  'lumen.help.detail.you-request-root-folders':
+    '各メディアサービスにリクエストを送る際の保存先ルートフォルダーを指定します。サーバーに任せる場合は「サービスの既定値を使用」のままにします。',
+  'lumen.help.detail.you-import-lists':
+    'IMDb、Goodreads、Hardcover の公開ウォッチリストを連携します。新しく追加された作品は毎日自動で確認され、アカウントの権限の範囲内でリクエストされます。',
+  'lumen.help.detail.you-watchlist-sync':
+    'メディアの種類ごとに有効にすると、同期したウォッチリストに追加した作品が、アカウントの承認条件とリクエスト上限に従って自動でリクエストされます。',
+  'lumen.help.detail.you-tv-watch-gate':
+    '有効にすると、後続のシーズンをリクエストするには、直前の通常シーズンを視聴する必要があります（特別編は対象外）。設定の切り替えには、管理担当者の承認が必要な場合があります。',
+  'lumen.help.detail.you-tv-episode-queue':
+    'インタラクティブなシリーズのリクエストで、再生中に後続のエピソードを何話分自動でキューに入れておくかを設定します。変更は、既存および今後のインタラクティブなリクエストに適用されます。',
+  'lumen.help.detail.you-notifications':
+    '個人の通知設定を開き、メール、OpenPGP、Discord、Telegram、Pushbullet、Pushover、ブラウザーのプッシュ通知を管理します。',
+  'lumen.help.detail.you-notification-email':
+    'リクエストやチケットのイベントごとに、プロフィールのメールアドレスへの通知をオンまたはオフにします。',
+  'lumen.help.detail.you-notification-openpgp':
+    'ASCII アーマー形式の OpenPGP 公開鍵を貼り付けると、送信される通知メールが暗号化されます。公開鍵を削除すると、メールは暗号化されなくなります。',
+  'lumen.help.detail.you-notification-discord':
+    'サーバーで許可されている通知でメンションする Discord ユーザーの ID（数字のみ）を最大10件指定できます。Discord で開発者モードを有効にし、「ユーザー ID をコピー」を選択してください。',
+  'lumen.help.detail.you-notification-telegram':
+    'サーバーの Telegram ボットとチャットを開始し、数字のチャット ID と、必要に応じてフォーラムのトピック ID を入力して、通知を受け取るイベントを選びます。',
+  'lumen.help.detail.you-notification-pushbullet':
+    '選択したイベントの通知を Pushbullet で受け取るには、Pushbullet の API アクセストークンを入力します。新しいトークンの入力欄を空欄のまま保存すると、現在のトークンが引き続き使用されます。',
+  'lumen.help.detail.you-notification-pushover':
+    'Pushover の30文字のアプリケーショントークンと、ユーザーキーまたはグループキーを入力し、通知音と通知を受け取るイベントを選びます。',
+  'lumen.help.detail.you-notification-webpush':
+    'このブラウザーを HTTPS 経由で登録し、パソコンやモバイルのブラウザーでプッシュ通知を受け取るイベントを選びます。',
+  'lumen.help.detail.you-linked-accounts':
+    '設定済みのログイン方法（ローカルパスワード、メディアサーバー、OpenID）を表示します。連携を解除すると、そのプロバイダー経由ではログインできなくなります。',
+  'lumen.help.detail.you-link-media-server':
+    'Plex、Jellyfin、Emby のいずれかのログインを既存の SeerrNG アカウントに連携します。どちらの方法でも同じプロフィールにログインできるようになります。',
+  'lumen.help.detail.you-link-identity-provider':
+    'このサーバーで設定されている OpenID Connect プロバイダーを連携し、シングルサインオン（SSO）でログインできるようにします。',
+  'lumen.help.detail.you-tracking-accounts':
+    'Trakt、AniList、Simkl を連携して、作品の検索・発見やウォッチリストの同期を改善します。「書き込みを許可」を有効にすると、SeerrNG が連携先の視聴状況やリストの状態を更新できるようになります。',
+  'lumen.help.detail.you-music-player':
+    'ミュージックの項目で「再生」を押したときに開く音楽アプリを設定します。管理者が指定している場合は変更できません。',
+  'lumen.help.detail.you-music-previews':
+    'オンにすると、曲のカード上で30秒の試聴音源を再生できます。オフにすると試聴が停止し、再生コントロールが非表示になります。',
+  'lumen.help.detail.you-password':
+    'ローカルパスワードを設定または変更します。8文字以上必要です。パスワードを変更すると、有効なクライアントトークンはすべて失効します。',
+  'lumen.help.detail.you-client-tokens':
+    '利用範囲を指定した個人用 API トークンを作成します（有効なトークンは最大10個）。トークンは作成時に一度だけ表示され、有効期限が切れると自動的に無効になります。',
+  'lumen.help.detail.you-saved-client-tokens':
+    '有効なクライアントトークンと、それぞれの利用範囲、有効期限を表示します。トークンを無効にすると、そのクライアントはすぐに切断されます。',
+  'lumen.help.detail.you-permissions-view':
+    'アカウントに付与されている権限の一覧です。この一覧は閲覧専用で、権限を編集できるのは管理者またはユーザー管理担当者のみです。',
+  'lumen.help.detail.you-maturity-controls':
+    'このアカウントで閲覧・リクエストできる映画やテレビシリーズの年齢区分の上限を設定します。条件に合う年齢区分がない作品は表示されません。',
+  'lumen.help.detail.you-media-server-info':
+    'ログインや再生のリンクに使用する、設定済みのメディアサーバー製品を表示します。',
+  'lumen.help.summary.account-current-password':
+    'パスワードを変更する前に、現在のローカルパスワードを入力して確認してください。',
+  'lumen.help.detail.account-current-password':
+    'このアカウントにローカルパスワードが設定済みの場合は必須です。初めて設定する場合は空欄にしてください。',
+  'lumen.help.summary.account-new-password':
+    '8文字以上。変更すると既存のクライアントトークンは無効になります。',
+  'lumen.help.detail.account-new-password':
+    '8文字以上の新しいローカルパスワードを入力してください。保存すると、有効なクライアントトークンがすべてすぐに無効になります。',
+  'lumen.help.summary.account-confirm-password':
+    '入力ミスがないことを確認するため、新しいパスワードをもう一度入力してください。',
+  'lumen.help.detail.account-confirm-password':
+    '「新しいパスワード」と完全に一致すると、「パスワードを保存」を押せるようになります。',
+  'lumen.help.summary.external-list-url':
+    'IMDb のウォッチリストまたは Goodreads の本棚の公開 URL。',
+  'lumen.help.detail.external-list-url':
+    '公開ウォッチリストまたは RSS の URL を貼り付けてください。毎日確認し、一致した作品は通常のリクエスト上限と権限に従ってリクエストされます。',
+  'lumen.help.summary.external-list-token':
+    'Hardcover の個人用 API トークン（16文字以上）。',
+  'lumen.help.detail.external-list-token':
+    'hardcover.app/account/api で API キーを取得してください。「読みたい」本棚の同期にのみ使用します。',
+  'lumen.help.summary.book-section-add':
+    '「見つける」に追加する本またはオーディオブックの列を選びます。',
+  'lumen.help.detail.book-section-add':
+    '選んだ本棚を「見つける」のホームセクション一覧に追加します。変更は保存するまで確定しません。',
+  'lumen.help.summary.book-section-row':
+    '「見つける」での表示・非表示を切り替えたり、表示順を変更したりできます。',
+  'lumen.help.detail.book-section-row':
+    '「ホームに表示」のチェックを外すと、本棚の設定を残したまま「見つける」画面で非表示にできます。',
+  'lumen.help.summary.card-title-kind':
+    'タイトルを常に表示するか、マウスを重ねたときやフォーカス時だけ表示するかを選びます。',
+  'lumen.help.detail.card-title-kind':
+    '「マウスを重ねたとき、またはキーボードでフォーカスしたとき」を選ぶと、パソコンでポスターをすっきり表示できます。「常に表示」を選ぶと、すべてのカードの下にタイトルが表示されます。タッチ操作の端末では常にタイトルが表示されます。',
+  'lumen.help.summary.theme-preset':
+    '組み込みの配色プリセットをアカウントに適用します。',
+  'lumen.help.detail.theme-preset':
+    'プリセットの配色をアカウントに保存します。個別に指定した色はそのまま維持されます。',
+  'lumen.help.summary.theme-color':
+    '16進数のカラーコード（#rrggbb）。既定の色を使う場合は空欄にします。',
+  'lumen.help.detail.theme-color':
+    '#2950e0 のように、6桁の16進数のカラーコードを入力してください。空欄にして保存すると、適用中のプリセットまたはテーマの既定色に戻ります。',
+  'lumen.help.summary.theme-json':
+    'CSS 変数名と16進数または数値の値を対応づける JSON オブジェクト。',
+  'lumen.help.detail.theme-json':
+    'アカウントごとにテーマを上書きする詳細設定です。既定値に戻すには、該当するキーを JSON オブジェクトから削除してください。',
+  'lumen.help.summary.telegram-chat-id':
+    'Telegram のユーザーまたはグループの数値チャット ID。',
+  'lumen.help.detail.telegram-chat-id':
+    '先にボットとのチャットを開始し、数値のチャット ID を入力してください（例：@userinfobot で確認できます）。Telegram 通知を有効にするには必須です。',
+  'lumen.help.summary.telegram-topic-id':
+    'フォーラムトピックの数値スレッド ID（任意）。',
+  'lumen.help.detail.telegram-topic-id':
+    'フォーラムが有効なスーパーグループ内の特定のトピックに Telegram メッセージを送る場合は、そのトピック番号を入力してください。',
+  'lumen.help.summary.telegram-silent':
+    '通知音を鳴らさずに Telegram メッセージを配信します。',
+  'lumen.help.detail.telegram-silent':
+    'オンにすると、Telegram の通知音は鳴りません。オフにすると、通常の通知音が鳴ります。',
+  'lumen.help.summary.pushbullet-remove':
+    '保存済みのトークンを削除し、Pushbullet のイベント通知をオフにします。',
+  'lumen.help.detail.pushbullet-remove':
+    'チェックを入れて保存すると、保存済みの Pushbullet トークンが削除され、Pushbullet のイベント通知設定がすべてオフになります。',
+  'lumen.help.summary.pushover-app-token':
+    'Pushover アプリケーションの30文字の API トークン。',
+  'lumen.help.detail.pushover-app-token':
+    'Pushover でアプリケーションを作成し、発行された30文字のトークンを貼り付けてください。Pushover を有効にするには、このトークンとユーザーキーまたはグループキーが必要です。',
+  'lumen.help.summary.pushover-user-key':
+    'Pushover ユーザーまたは配信グループの30文字のキー。',
+  'lumen.help.detail.pushover-user-key':
+    'Pushover のダッシュボードで確認できます。保存済みのキーを引き続き使う場合は、空欄のままにしてください。',
+  'lumen.help.summary.pushover-remove':
+    'Pushover のキーを削除し、Pushover のイベント通知をすべてオフにします。',
+  'lumen.help.detail.pushover-remove':
+    'チェックを入れて保存すると、保存済みの Pushover 認証情報が両方とも削除され、Pushover 通知がすべて無効になります。',
+  'lumen.help.summary.pushover-sound': 'Pushover アプリで鳴る通知音です。',
+  'lumen.help.detail.pushover-sound':
+    '利用できる通知音を読み込むには、Pushover のアプリケーショントークンを保存しておく必要があります。「端末のデフォルト」を選ぶと、スマートフォンの Pushover アプリの設定が使われます。',
+  'lumen.help.summary.link-media-username':
+    '接続先のメディアサーバーで使っているユーザー名です。',
+  'lumen.help.detail.link-media-username':
+    'この SeerrNG アカウントに紐づける Jellyfin または Emby のユーザー名を入力してください。',
+  'lumen.help.summary.link-media-password':
+    'メディアサーバーのアカウントのパスワードです。',
+  'lumen.help.detail.link-media-password':
+    'アカウントが本人のものであることを確認して紐づけるために、一度だけ送信されます。平文では保存されません。',
+  'lumen.help.summary.client-token-name':
+    'このトークンを使うアプリやスクリプトが分かる名前です。',
+  'lumen.help.detail.client-token-name':
+    '後で無効にするトークンを見分けられるよう、「自分のトークン」での表示名としてのみ使われます。最大80文字です。',
+  'lumen.help.summary.client-token-access':
+    'このトークンで呼び出せるエンドポイントを制限します。',
+  'lumen.help.detail.client-token-access':
+    '「見つけるとリクエスト」では閲覧とリクエストの送信ができます。「見つけるのみ」は読み取り専用で、「リクエストのみ」は閲覧が制限されます。',
+  'lumen.help.summary.client-token-expiry':
+    'トークンが使えなくなるまでの日数です。',
+  'lumen.help.detail.client-token-expiry':
+    '1日、7日、30日、90日から選択してください。パスワードを変更すると、有効期限にかかわらず、有効なトークンがすべて直ちに無効になります。',
+  'lumen.help.detail.admin-application-title':
+    'ナビゲーションバー、ブラウザーのページタイトル、メールに表示されます。空欄にはできません。',
+  'lumen.help.detail.admin-application-url':
+    '招待、パスワードの再設定、通知用のリンクを作成するために使います（例： https://requests.example.com ）。',
+  'lumen.help.detail.admin-youtube-url':
+    'Invidious またはセルフホストの YouTube フロントエンドのベース URL です。設定は任意で、動画 ID は SeerrNG が自動で付け加えます。',
+  'lumen.help.detail.admin-default-interface':
+    '「フル版 SeerrNG」は従来の画面を開き、「組み込み版 Lumen」は同じポートで Lumen を提供します。「スタンドアロン版 Lumen」はアクセスしたユーザーを Lumen Companion の URL にリダイレクトします。',
+  'lumen.help.summary.admin-companion-url':
+    'スタンドアロン版 Lumen のフロントエンドを公開している URL です。',
+  'lumen.help.detail.admin-companion-url':
+    '「デフォルトのインターフェース」が「スタンドアロン版 Lumen」の場合は必須です。デフォルトのインターフェースを使うユーザーは、この URL にリダイレクトされます。',
+  'lumen.help.detail.admin-enforce-default-frontend':
+    'オンにすると、ブラウザーに設定が保存されていても、すべてのユーザーがデフォルトのインターフェースにリダイレクトされます。オフにすると、ユーザーごとに切り替えられます。',
+  'lumen.help.detail.admin-lock-lumen-non-admins':
+    'オンにすると、ゲストと管理者以外のメンバーは組み込み版 Lumen にリダイレクトされ、フル版 SeerrNG へのリンクは表示されません。管理者は引き続き従来の SeerrNG を開けます。',
+  'lumen.help.detail.admin-other-users-availability':
+    '「全員に表示」ではすべてのコピーを利用可能として扱います。「共有を明示」では他のユーザーのリクエストに印を付けます。「共有を非表示」では自分の完了済みリクエストに限って利用可能と表示します。',
+  'lumen.help.detail.admin-cache-images':
+    'オンにすると、TMDB のポスター画像とアバターを SeerrNG のディスクに保存し、読み込みを高速化して外部への通信を減らします。オフにすると、画像を TMDB から直接取得します。',
+  'lumen.help.detail.admin-version-check':
+    'オンにすると、GitHub のリリースを定期的に確認し、管理者にアップデートバッジを表示します。オフにすると、アップデートの確認を行いません。',
+  'lumen.help.detail.admin-local-login':
+    'オンにすると、ローカルのメールアドレスまたはユーザー名と SeerrNG のパスワードでログインできます。ログインできなくなるのを防ぐため、少なくとも1つのログイン方法を有効にしておいてください。',
+  'lumen.help.detail.admin-media-server-login':
+    'オンにすると、Plex、Jellyfin、Emby の認証情報でログインできます。オフにすると、ローカルのパスワードまたは OpenID が必要になります。',
+  'lumen.help.detail.admin-new-plex-login':
+    'オンにすると、条件を満たすメディアサーバーのフレンドが初めてログインしたときに、デフォルトのユーザー権限で SeerrNG アカウントが自動作成されます。',
+  'lumen.help.detail.admin-jellyfin-quick-connect':
+    'オンにすると、Jellyfin へのログインは Quick Connect コードに限られ、ユーザー名とパスワードではログインできません。「メディアサーバーでログイン」を有効にする必要があります。',
+  'lumen.help.detail.admin-api-key':
+    'サードパーティのスクリプトや連携サービスに、サーバー全体への完全な API アクセス権を付与します。キーを再生成すると、以前のキーは直ちに無効になります。',
+  'lumen.help.detail.admin-spotify-client-id':
+    'developer.spotify.com でアプリを作成し、そのクライアント ID をここに貼り付けてください。メンバーが Spotify の公開プレイリストやアルバムをインポートできるようになります。',
+  'lumen.help.detail.admin-spotify-client-secret':
+    'サーバーに暗号化して保存され、保存後は再表示されません。既存のクライアントシークレットを使い続ける場合は、空欄のままにしてください。',
+  'lumen.help.summary.admin-spotify-remove-secret':
+    '保存済みの Spotify クライアントシークレットを削除し、Spotify からのインポートを無効にします。',
+  'lumen.help.detail.admin-spotify-remove-secret':
+    'チェックを入れて保存すると、保存済みの Spotify クライアントシークレットが直ちに削除されます。',
+  'lumen.help.detail.admin-download-path-mappings':
+    '{serviceType, serviceId?, remoteRoot, localRoot} を含む JSON 配列です。ダウンロードを提供するため、リモートの *arr のパスを SeerrNG 内の読み取り専用マウントに対応づけます。',
+  'lumen.help.detail.admin-lumen-signin-server':
+    'Lumen のログインボタン、ステータスバッジ、Companion リンクに表示される、自動検出されたメディアサーバーの製品名やカスタム表示名を上書きします。',
+  'lumen.help.detail.admin-lumen-login-full-seerr':
+    'デフォルトではオンです。メンバーに Lumen のみを使わせたい場合はオフにしてください。たとえば、Lumen を別の Companion として運用し、「管理者以外を Lumen に固定」が使えない場合に便利です。管理者は引き続き Lumen のメニューからフル版 SeerrNG を開けます。',
+  'lumen.help.summary.admin-lumen-login-style':
+    'ログイン方法を選ぶボタンを表示するか、認証情報の入力フォームをすぐに表示するかを選びます。',
+  'lumen.help.detail.admin-lumen-login-style':
+    '「ボタン」ではログイン方法の選択ボタンが表示され、端末ごとに前回のログイン方法が記憶されます。「フォーム」では Jellyfin または Emby のユーザー名とパスワードの入力欄がすぐに表示されます。',
+  'lumen.help.summary.admin-lumen-seerr-url':
+    'Lumen のフル版 SeerrNG へのリンクを開いたときの公開 URL です。',
+  'lumen.help.detail.admin-lumen-seerr-url':
+    'スタンドアロン版 Lumen を別の場所で公開している場合に設定します。フル版 SeerrNG へのリンクが、メインの SeerrNG インスタンスの URL を指すようになります。',
+  'lumen.help.summary.admin-lumen-audiobookshelf-url':
+    '「Audiobookshelf で聴く」ボタンで開く公開 URL。',
+  'lumen.help.detail.admin-lumen-audiobookshelf-url':
+    '空欄にすると、「管理 > Audiobookshelf」で設定した外部 URL が使われます。',
+  'lumen.help.summary.admin-lumen-kavita-url':
+    '「Kavita で読む」ボタンで開く公開 URL。',
+  'lumen.help.detail.admin-lumen-kavita-url':
+    '空欄にすると、Kavita の接続設定ページに保存された外部 URL が使われます。',
+  'lumen.help.summary.admin-lumen-branding-name':
+    'ロゴの横とブラウザーのタブに表示する名前。',
+  'lumen.help.detail.admin-lumen-branding-name':
+    'Lumen のヘッダーとページタイトルに表示される SeerrNG を、この名前に置き換えます。空欄にすると、ロゴだけが表示されます。',
+  'lumen.help.summary.admin-lumen-branding-logo':
+    'ヘッダーロゴに使う URL またはアップロード画像（最大 2 MB）。',
+  'lumen.help.detail.admin-lumen-branding-logo':
+    'PNG、JPEG、WebP ファイルを書き込み可能な Lumen のストレージにアップロードするか、HTTPS URL またはマウント済みの /branding/ 内の画像を指定できます。',
+  'lumen.help.summary.admin-lumen-branding-icon':
+    'ブラウザーのタブアイコンに使う URL またはアップロード画像（最大 2 MB）。',
+  'lumen.help.detail.admin-lumen-branding-icon':
+    'Lumen 全体でブラウザーのタブアイコンとして使う正方形の PNG、JPEG、WebP、SVG 画像。',
+  'lumen.help.summary.admin-lumen-branding-shape':
+    'ヘッダーロゴの切り抜き形状。',
+  'lumen.help.detail.admin-lumen-branding-shape':
+    '「角丸四角形」と「円」は正方形のロゴをその形に切り抜きます。「元のまま」では、透過ロゴや横長の文字ロゴも切り抜かずに表示します。',
+  'lumen.help.summary.admin-lumen-branding-preview':
+    'ナビゲーションに表示されるロゴをリアルタイムでプレビューします。',
+  'lumen.help.detail.admin-lumen-branding-preview':
+    '「名前」「ロゴ」「ロゴの形状」を変更すると、保存前でもプレビューにすぐ反映されます。',
+  'lumen.help.summary.admin-lumen-music-app':
+    'メンバーがこの音楽プレーヤーで曲やアルバムを開けるようにします。',
+  'lumen.help.detail.admin-lumen-music-app':
+    'アプリを無効にすると、メンバーの「あなた > 再生」の選択肢に表示されなくなります。すべてのアプリを無効にすると、「再生」ボタンが非表示になり、曲は試聴のみになります。',
+  'lumen.help.summary.admin-lumen-music-default':
+    'メンバーがプレーヤーを選んでいない場合に使う既定の音楽プレーヤー。',
+  'lumen.help.detail.admin-lumen-music-default':
+    '上で有効にしたアプリのみ選べます。プレーヤーを選んでいないメンバーには、このプレーヤーが自動で使われます。',
+  'lumen.help.detail.admin-4k-requests':
+    'オンにすると、インスタンス全体で映画やシリーズを 4K でリクエストでき、4K 版の状況は個別に管理されます。オフにすると、4K の選択肢はすべて非表示になります。いずれにしても、4K 用の Radarr または Sonarr サービスが必要です。',
+  'lumen.help.detail.admin-partial-requests':
+    'オンにすると、メンバーはテレビシリーズをシーズン単位またはエピソード単位でリクエストできます。オフにすると、シリーズ全体のみリクエストできます。',
+  'lumen.help.detail.admin-special-episodes':
+    'オンにすると、テレビシリーズのシーズン選択画面にシーズン 0 の特別編が表示されます。オフにすると、シーズン 0 はリクエストの選択肢に表示されません。',
+  'lumen.help.detail.admin-track-episode-availability':
+    'オンにすると、Sonarr とメディアサーバーでエピソードごとのファイルの有無を追跡します。Sonarr で追跡するには、エピソード番号を照合するためにメタデータプロバイダーとして TheTVDB が必要です。',
+  'lumen.help.detail.admin-tv-watch-gate-global':
+    'オンにすると、制限の免除対象でないユーザーは、直前の通常シーズンを見終えるまで、以降のシーズンをリクエストできません。オフにすると、アカウントごとにこの制限の適用を希望できます。',
+  'lumen.help.detail.admin-person-bulk-requests':
+    'オンにすると、俳優や監督のページから映画を一括リクエストできます（100 件ずつ送信）。オフにすると、映画を 1 本ずつリクエストする必要があります。',
+  'lumen.help.summary.admin-quota-type':
+    '既定のリクエスト上限を確認または保存するメディアカテゴリを選びます。',
+  'lumen.help.detail.admin-quota-type':
+    'カテゴリを切り替えると、編集対象も切り替わります。「既定の上限を保存」をクリックすると、現在選択中のメディアの種類に対してのみ保存されます。',
+  'lumen.help.summary.admin-quota-limit':
+    '集計期間内にリクエストできる最大件数（0 = 無制限）。',
+  'lumen.help.detail.admin-quota-limit':
+    '個別のリクエスト上限が設定されていないユーザーに適用されます。0 にすると無制限になります。設定できる最大値は、既定値が 10,000 件、ユーザー個別では 100,000 件です。',
+  'lumen.help.summary.admin-quota-days':
+    'リクエスト件数をさかのぼって集計する日数（0 = 全期間）。',
+  'lumen.help.detail.admin-quota-days':
+    'リクエスト上限が 1 以上の場合、0 を指定すると全期間の件数を集計します。1 以上を指定すると、直近の指定日数分を集計します。',
+  'lumen.help.detail.admin-age-gate-default':
+    'オンにすると、個別設定のないアカウントでは、アダルトコンテンツと年齢区分の上限を超える作品が制限されます。オフにすると、新規アカウントには既定で制限がかかりません。管理者は常に対象外です。',
+  'lumen.help.detail.admin-age-gate-country':
+    '制限対象のアカウントに表示する作品を絞り込む際に使う、年齢区分の基準国の 2 文字の ISO 国コード（例：US、GB、CA）。',
+  'lumen.help.summary.admin-age-gate-movie-max':
+    '制限対象のアカウントが閲覧・リクエストできる映画の年齢区分の上限。',
+  'lumen.help.detail.admin-age-gate-movie-max':
+    'この上限を超える作品や、年齢区分の基準国で有効な区分がない作品は、制限対象のアカウントに表示されません。',
+  'lumen.help.summary.admin-age-gate-tv-max':
+    '制限対象のアカウントが閲覧・リクエストできるテレビシリーズの年齢区分の上限。',
+  'lumen.help.detail.admin-age-gate-tv-max':
+    'この上限を超えるシリーズや、年齢区分の基準国で区分が付いていないシリーズは、制限対象のアカウントに対してサーバー側でブロックされます。',
+  'lumen.help.detail.admin-include-adult':
+    'オンにすると、制限のないユーザーには、TMDB でアダルトに分類された作品も検索結果や「見つける」に表示されます。オフにすると、該当作品はインスタンス全体で非表示になります。',
+  'lumen.help.detail.admin-category-adult':
+    'Whisparr v3 サービスの設定と、ユーザーごとに明示的なアダルト権限の付与が必要です。制限対象のアカウントには、アダルトコンテンツは一切表示されません。',
+  'lumen.help.summary.admin-category-sports':
+    'スポーツのライブ中継を探す機能、Tunerr の番組表、Sportarr でのリクエストを有効にします。',
+  'lumen.help.detail.admin-category-sports':
+    'ナビゲーションに「スポーツ」を表示し、Sportarr / Tunerr を使ったスポーツのリクエスト機能を有効にします。',
+  'lumen.help.summary.managed-user-age-gate':
+    'このアカウントの年齢制限をサーバーの設定とは別に指定します。',
+  'lumen.help.detail.managed-user-age-gate':
+    '「サーバーの既定値を使用」は「管理 > 年齢レーティング」の設定に従います。「制限あり」は成人向け・アダルトコンテンツへのアクセスを制限し、「制限なし」は全カタログへのアクセスを許可します（アダルトコンテンツにはアダルト権限が必要です）。',
+  'lumen.help.summary.managed-user-indexer-details':
+    'このユーザーの検索結果に Prowlarr のインデクサー名を表示するかどうかを設定します。',
+  'lumen.help.detail.managed-user-indexer-details':
+    'Prowlarr の設定で、インデクサーの詳細表示を全体で有効にしておく必要があります。選択するとすぐに保存されます。',
+  'lumen.help.summary.managed-user-request-dest':
+    'このユーザーのリクエストの送信先となる Radarr や Sonarr のサービスを制限します。',
+  'lumen.help.detail.managed-user-request-dest':
+    '送信先を1つ以上選択してください。選択しない場合は、既定のサーバー選択と上書きルールが適用されます。',
+  'lumen.help.summary.managed-user-quota-limit':
+    'このユーザーがこのカテゴリで行えるリクエストの上限です（空欄の場合はサーバーの既定値）。',
+  'lumen.help.detail.managed-user-quota-limit':
+    '「上限」と「日数」の両方を空欄にすると、「リクエスト制限」で設定したサーバーの既定値が適用されます。上限を 0 にすると無制限になります。',
+  'lumen.help.summary.managed-user-quota-days':
+    'このユーザーのリクエスト数を直近何日分で集計するかを指定します（0 は全期間）。',
+  'lumen.help.detail.managed-user-quota-days':
+    '日数を個別に設定するには、リクエストの上限も指定してください。両方を空欄にすると、サーバーの既定のリクエスト制限が適用されます。',
+  'lumen.help.detail.admin-csrf-protection':
+    '有効にすると、CSRF トークンを使って、別のサイトから送信された状態を変更するリクエストをブロックします。Cookie を正しく送信するには HTTPS が必要です。無効にすると CSRF に対する保護が弱まります。',
+  'lumen.help.detail.admin-force-ipv4':
+    '有効にすると、外部への接続で IPv6 より先に IPv4 アドレスを試します。Docker コンテナで IPv6 のルーティングが機能しない場合に便利です。',
+  'lumen.help.detail.admin-trust-proxy':
+    '有効にすると、信頼する1台のリバースプロキシから受け取った X-Forwarded-* ヘッダーを使ってクライアントの IP アドレスを取得します。プロキシを介さず直接公開する場合は無効のままにしてください。',
+  'lumen.help.detail.admin-restrict-admin-signin':
+    '有効にすると、「管理者に許可するネットワーク」以外からの管理者ログインをブロックします。リバースプロキシを使用する場合は、「リバースプロキシを信頼する」を有効にし、X-Forwarded-For ヘッダーをサニタイズしてください。',
+  'lumen.help.detail.admin-allowed-admin-networks':
+    'ネットワーク制限が有効なときに管理者のログインを許可する IPv4/IPv6 アドレスまたは CIDR 範囲を、1行に1件、最大100件まで指定できます。',
+  'lumen.help.detail.admin-dns-cache-settings':
+    '有効にすると、下記の最小 TTL と最大 TTL に従って DNS の検索結果をメモリにキャッシュします。LAN 内の IP アドレスが古い、または変動することによる問題を調査する場合は、無効にしてください。',
+  'lumen.help.detail.admin-api-timeout':
+    'SeerrNG が外部 API の応答を待つ秒数です。時間を超えると処理を中止します（0 でタイムアウトなし）。短すぎると、メタデータの取得に失敗することがあります。',
+  'lumen.help.detail.admin-outbound-proxy':
+    '有効にすると、SeerrNG から外部サービスへのすべての HTTP/HTTPS 通信が、指定したホストとポートのプロキシを経由します。受信側の HTTPS には使用されません。',
+  'lumen.help.detail.admin-proxy-password':
+    '認証付きの送信用 HTTP/HTTPS プロキシに使用するパスワードです（任意）。保存済みのパスワードを変更しない場合は空欄のままにしてください。',
+  'lumen.help.detail.admin-proxy-bypass':
+    '送信用プロキシを経由せず直接接続するホスト名またはワイルドカード付きのサブドメイン（例：*.local）を、カンマ区切りで指定します。',
+  'lumen.help.detail.admin-https-tls':
+    '「無効」は HTTP のみで接続を受け付けます。「自己署名」は HTTPS ポート用の証明書をローカルで生成します。「持ち込み」は指定されたパスの PEM 証明書と鍵を使用します。待ち受け設定の変更には再起動が必要です。',
+  'lumen.help.summary.network-dns-min-ttl':
+    'DNS レコードをキャッシュする最短時間（秒）です。DNS がこれより長い時間を指定した場合は、その値が使われます。',
+  'lumen.help.detail.network-dns-min-ttl':
+    'メモリ内の DNS キャッシュに適用する最短時間（秒）です（任意）。0 または空欄にすると、既定の TTL 処理が使われます。',
+  'lumen.help.summary.network-dns-max-ttl':
+    'DNS 応答をキャッシュに保持する最長時間（秒）です。',
+  'lumen.help.detail.network-dns-max-ttl':
+    'DNS の検索結果を保持する時間に上限を設け、上限に達したら再検索します。LAN 内やコンテナの IP アドレスが変わる環境に便利です。',
+  'lumen.help.summary.network-proxy-host':
+    '送信用 HTTP/HTTPS プロキシのホスト名または IP アドレスです。',
+  'lumen.help.detail.network-proxy-host':
+    '「送信用プロキシ」が有効な場合は必須です。プロキシの設定でホスト名または IP アドレスのみが求められる場合を除き、http:// は付けないでください。',
+  'lumen.help.summary.network-proxy-port':
+    '送信用プロキシサーバーの TCP ポートです。',
+  'lumen.help.detail.network-proxy-port':
+    '一般的なプロキシポートには 8080、3128、8888 などがあります。',
+  'lumen.help.summary.network-proxy-ssl':
+    'プロキシサーバー自体に TLS/HTTPS で接続します。',
+  'lumen.help.detail.network-proxy-ssl':
+    'プロキシが TLS で暗号化された接続を直接受け付ける場合にのみ有効にしてください。',
+  'lumen.help.summary.network-proxy-user':
+    '認証付きの送信用プロキシに使用するユーザー名です。',
+  'lumen.help.detail.network-proxy-user':
+    'プロキシが Basic 認証を要求する場合にのみ必要です。',
+  'lumen.help.summary.network-proxy-clear-password':
+    '設定を保存するときに、保存済みの送信用プロキシのパスワードを削除します。',
+  'lumen.help.detail.network-proxy-clear-password':
+    'チェックを入れて保存すると、保存済みのプロキシパスワードが削除されます。チェックが入っている間は、パスワードを入力できません。',
+  'lumen.help.summary.network-proxy-bypass-local':
+    'ループバックアドレスや LAN 内のプライベートアドレスへの接続では、送信用プロキシを経由しません。',
+  'lumen.help.detail.network-proxy-bypass-local':
+    'ローカルの Docker ネットワーク、LAN、ループバック経由で Radarr、Sonarr、Plex、Prowlarr にリクエストを送る際は、プロキシを使わず直接接続します。',
+  'lumen.help.summary.network-tls-port':
+    'SeerrNG が内蔵の HTTPS リスナーで使用する TCP ポートです。',
+  'lumen.help.detail.network-tls-port':
+    'HTTP ポート（既定値は 5056）とは異なるポートを指定してください。このポートを変更するには SeerrNG の再起動が必要です。',
+  'lumen.help.summary.network-tls-hostnames':
+    '自己署名証明書の SAN に含めるホスト名と IP アドレスです。',
+  'lumen.help.detail.network-tls-hostnames':
+    'ブラウザーが生成された証明書を検証する際に信頼する DNS 名と IP アドレスを、カンマ区切りで指定します（既定値：localhost,127.0.0.1,::1）。',
+  'lumen.help.summary.network-tls-cert-file':
+    'SeerrNG のプロセスから参照する PEM 形式の証明書ファイルのパス。',
+  'lumen.help.detail.network-tls-cert-file':
+    '内蔵 HTTPS のモードを「持ち込み」に設定する場合は、SeerrNG のコンテナーまたはプロセスがこのファイルを読み取れる必要があります。',
+  'lumen.help.summary.network-tls-key-file':
+    'SeerrNG のプロセスから参照する、暗号化されていない秘密鍵のパス。',
+  'lumen.help.detail.network-tls-key-file':
+    '「証明書ファイル」の証明書と対になる秘密鍵を指定し、SeerrNG の実行ユーザーだけが読み取れるようにしてください。',
+  'lumen.help.summary.network-tls-ca-file':
+    '中間 CA 証明書チェーンの PEM ファイルのパス（任意）。',
+  'lumen.help.detail.network-tls-ca-file':
+    '持ち込みの証明書と一緒に中間証明書を渡す必要があるクライアントを使用する場合のみ指定してください。',
+  'lumen.help.summary.network-tls-cert-notice':
+    'ログイン画面に証明書の SHA-256 フィンガープリントを表示します。',
+  'lumen.help.detail.network-tls-cert-notice':
+    '家族がログイン時に、自己署名証明書やプライベート CA が発行した証明書のフィンガープリントを確認できます。',
+  'lumen.help.summary.network-tls-redirect-http':
+    '暗号化されていない HTTP 通信を HTTPS ポートに自動でリダイレクトします。',
+  'lumen.help.detail.network-tls-redirect-http':
+    '有効にする前に、HTTPS の設定を保存し、動作を確認してください。HTTPS が正常に動作しないと、ブラウザーから画面を開けなくなることがあります。',
+  'lumen.help.summary.network-tls-allow-http-auth':
+    '暗号化されていない HTTP で、ブラウザーのログイン用 Cookie の送受信を許可します。',
+  'lumen.help.detail.network-tls-allow-http-auth':
+    '無効のままにする方が安全です。HTTP ではセッション Cookie が傍受されるおそれがあるため、クライアントが TLS を検証できない隔離された LAN でのみ有効にしてください。',
+  'lumen.help.summary.network-tls-http-ack':
+    '暗号化されていない HTTP でログイン用 Cookie を使用するリスクを了承してください。',
+  'lumen.help.detail.network-tls-http-ack':
+    '内蔵 HTTPS を無効にした状態で「HTTP での認証済みブラウザーセッションを許可」を有効にする場合は、確認が必要です。',
+  'lumen.help.summary.connection-host-name':
+    'サービスのホスト選択メニューに表示する、短くわかりやすい名前。',
+  'lumen.help.detail.connection-host-name':
+    '「Unraid Box」や「Docker Host」など、見分けやすい名前を付けてください（64 文字以内、保存できるホストは最大 16 件）。',
+  'lumen.help.summary.connection-host-address':
+    'スキームやポートを含まないホスト名または IP アドレス。',
+  'lumen.help.detail.connection-host-address':
+    'ホスト名または IP アドレスのみを入力してください（例：192.168.1.20、media-server）。保存済みのホストを選ぶと、サービス設定フォームの「ホスト名」欄に自動で入力されます。',
+  'lumen.help.summary.saved-connection-host':
+    '接続先ホストの一覧から「ホスト名」欄に自動入力します。',
+  'lumen.help.detail.saved-connection-host':
+    '保存済みのホストを選ぶと、下のフォームにそのホスト名が入力されます。保存済みのホストは /admin/connection-hosts で管理できます。',
+  'lumen.help.summary.discovery-trakt-client-id':
+    'ウォッチリストと視聴履歴を連携するための Trakt API アプリケーションのクライアント ID。',
+  'lumen.help.detail.discovery-trakt-client-id':
+    'trakt.tv/oauth/applications でアプリケーションを登録すると、ユーザーが「連携済みアカウント」から Trakt を連携できるようになります。',
+  'lumen.help.summary.discovery-anilist-client-id':
+    'アニメリストを同期するための AniList OAuth クライアント ID。',
+  'lumen.help.detail.discovery-anilist-client-id':
+    'AniList の開発者設定で OAuth クライアントを作成すると、ユーザーが「連携済みアカウント」から AniList へのアクセスを許可できるようになります。',
+  'lumen.help.summary.discovery-anilist-client-secret':
+    'AniList OAuth クライアントシークレット（保存後は非表示）。',
+  'lumen.help.detail.discovery-anilist-client-secret':
+    'AniList の OAuth トークン交換には、クライアント ID とあわせて必要です。保存済みの値を変更しない場合は、空欄のままにしてください。',
+  'lumen.help.summary.discovery-simkl-client-id':
+    'PIN を使って連携し、視聴状況を記録するための Simkl API クライアント ID。',
+  'lumen.help.detail.discovery-simkl-client-id':
+    'simkl.com/settings/developer でアプリを作成すると、ユーザーが PIN で Simkl アカウントを連携できるようになります。',
+  'lumen.help.summary.discovery-mdblist-api-key':
+    '厳選された評価データの取得やリスト情報の補完に使用する、サーバー用の MDBList API キー。',
+  'lumen.help.detail.discovery-mdblist-api-key':
+    'MDBList のアカウント設定で API キーを発行してください。保存済みのキーを変更しない場合は、空欄のままにしてください。',
+  'lumen.help.summary.discovery-region-discover':
+    '「見つける」の各一覧に適用する既定の国フィルター。ユーザーごとに変更できます。',
+  'lumen.help.detail.discovery-region-discover':
+    '公開国で「見つける」の結果を絞り込まない場合は、「すべての地域」のままにしてください。',
+  'lumen.help.summary.discovery-region-streaming':
+    '配信サービスと作品の配信状況を確認する際に使う既定の国。',
+  'lumen.help.detail.discovery-region-streaming':
+    '配信状況やユーザーの契約状況の確認に使う配信カタログを指定します。ユーザーごとに変更できます。',
+  'lumen.help.summary.discovery-language-discover':
+    '「見つける」で作品のオリジナル音声言語を絞り込むための既定のフィルター。',
+  'lumen.help.detail.discovery-language-discover':
+    'オリジナル音声言語を問わず作品を表示するには、「すべての言語」のままにしてください。',
+  'lumen.help.summary.discovery-language-blocklist':
+    'ブロックリストに自動で追加する作品を判定する際に、タグやジャンルのスキャンに使う言語。',
+  'lumen.help.detail.discovery-language-blocklist':
+    '「見つける」の言語設定とは別に、ブロックリストの処理で評価する TMDB のタグ名・ジャンル名とスキャン結果の言語を指定します。',
+  'lumen.help.summary.discovery-hide-available':
+    'ライブラリにある作品を「見つける」の各一覧に表示しません。',
+  'lumen.help.detail.discovery-hide-available':
+    'インスタンス全体の「見つける」の各作品一覧に適用されます。視聴可能な作品は引き続き検索結果に表示されます。',
+  'lumen.help.summary.discovery-hide-blocklisted':
+    'ブロックリストの管理権限を持つユーザーにも、「見つける」でブロックリスト登録済みの作品を非表示にします。',
+  'lumen.help.detail.discovery-hide-blocklisted':
+    'オフにすると、ブロックリストの管理権限を持つユーザーは、「見つける」でブロックリスト登録済みの作品を確認できます。',
+  'lumen.help.summary.discovery-blocklist-keywords':
+    'ジョブでの自動ブロックリスト登録に使う TMDB キーワード ID を、カンマ区切りで指定します。',
+  'lumen.help.detail.discovery-blocklist-keywords':
+    '数値の TMDB キーワード ID を最大100件指定できます。名前から ID を調べるには、下の「キーワードを探す」を使います。',
+  'lumen.help.summary.discovery-blocklist-pages':
+    'タグまたはジャンルごとに確認する TMDB の検索結果ページ数（0～250）です。',
+  'lumen.help.detail.discovery-blocklist-pages':
+    '値を大きくすると、「ブロックリストルールを処理」ジョブでより後ろのページにある作品までブロックリストに登録できますが、API 呼び出しが増えます（既定値：50）。',
+  'lumen.help.summary.streaming-policy-enabled':
+    '契約中の配信サービスに応じて、リクエストを自動で承認、承認待ち、または却下にします。',
+  'lumen.help.detail.streaming-policy-enabled':
+    'オフにすると、ユーザーが登録した配信サービスは参考情報としてのみ扱われ、リクエストの受付や処理には影響しません。',
+  'lumen.help.summary.streaming-policy-when':
+    'リクエストしたユーザーが登録した配信サービスをもとに判定する条件です。',
+  'lumen.help.detail.streaming-policy-when':
+    'リクエストされた映画やシリーズが、ユーザーの選択した配信サービスで「視聴可能」または「視聴不可」の指定条件に一致すると、下のリクエスト処理が実行されます。',
+  'lumen.help.summary.streaming-policy-action':
+    '配信条件に一致した場合のリクエスト処理です。',
+  'lumen.help.detail.streaming-policy-action':
+    '「却下」は指定したメッセージを表示してリクエストを拒否し、「承認が必要」は承認待ちにし、「承認」は自動で承認します。',
+  'lumen.help.summary.streaming-policy-rejection':
+    'このルールでリクエストが却下されたときに、ユーザーに表示するメッセージです。',
+  'lumen.help.detail.streaming-policy-rejection':
+    'リクエストが却下された理由をメンバーに伝えるプレーンテキストのメッセージです（最大1,000文字）。',
+  'lumen.help.summary.streaming-policy-override':
+    '個別のユーザーやリクエスト管理者に、このルールの適用を除外できるようにします。',
+  'lumen.help.detail.streaming-policy-override':
+    'オンにすると、例外が認められたリクエストは、配信ルールの却下条件に該当しても受け付けられます。',
+  'lumen.help.summary.identity-pack-ack':
+    '共有の照合結果を、このサーバーのすべてのユーザーに公開することを確認します。',
+  'lumen.help.detail.identity-pack-ack':
+    '共有パックはすべてのユーザーにすぐ適用されるため、この確認が必要です（作品ごとに設定した個人の照合結果は引き続き優先されます）。',
+  'lumen.help.summary.metadata-tv-provider':
+    'TVシリーズのページとシーズン情報に使う主なメタデータソースです。',
+  'lumen.help.detail.metadata-tv-provider':
+    'TMDB は The Movie Database を使用します。Sonarr でエピソードごとの視聴可否を追跡する場合は、TheTVDB が必要です。変更後は動作を確認してください。',
+  'lumen.help.summary.metadata-anime-provider':
+    'アニメシリーズとエピソードに使う主なメタデータソースです。',
+  'lumen.help.detail.metadata-anime-provider':
+    'アニメのシーズン番号とエピソード番号の取得元を、TMDB または TheTVDB から選びます。',
+  'lumen.help.summary.metadata-caa-concurrent':
+    'Cover Art Archive への同時リクエスト数の上限です（1～5）。',
+  'lumen.help.detail.metadata-caa-concurrent':
+    'MusicBrainz / Cover Art Archive のレート制限にかからないよう、低めの値（1～2）に設定してください。',
+  'lumen.help.summary.metadata-caa-rps':
+    'Cover Art Archive への1秒あたりのリクエスト総数の上限です（1～50）。',
+  'lumen.help.detail.metadata-caa-rps':
+    'Internet Archive のサーバーへの検証済みのリダイレクトも、1回ずつカウントされます。',
+  'lumen.help.detail.admin-metadata-books':
+    '3文字の ISO コード（例：eng、fre、ger）をカンマ区切りで最大50件指定できます。空欄の場合は、すべての言語が対象です。',
+  'lumen.help.summary.metadata-cred-comicvine':
+    'コミックの発見や検索に使う無料の ComicVine API キーです。',
+  'lumen.help.detail.metadata-cred-comicvine':
+    'comicvine.gamespot.com/api で登録してください。保存後は空欄のままにすると、保存済みのキーが保持されます。',
+  'lumen.help.summary.metadata-cred-metron':
+    'コミックの照合で代替手段として使う、任意の Metron トークンです。',
+  'lumen.help.detail.metadata-cred-metron':
+    'ComicVine の検索で一致する作品が見つからない場合に使います。Metron アカウントが必要です。',
+  'lumen.help.summary.metadata-cred-google-books':
+    '一般公開されている雑誌や本の検索に使う Google Books API キーです。',
+  'lumen.help.detail.metadata-cred-google-books':
+    '雑誌を探すには、Google Cloud Console で Books API キーを作成し、LazyLibrarian と併用します。',
+  'lumen.help.summary.metadata-cred-youtube':
+    'YouTube の公開プレイリストのインポートに使う Google YouTube Data API v3 のキーです。',
+  'lumen.help.detail.metadata-cred-youtube':
+    'YouTube プレイリスト内のトラックを特定するには必要ですが、予告編へのリンクだけなら不要です。',
+  'lumen.help.summary.metadata-cred-remove':
+    'チェックを入れて保存すると、保存済みのメタデータ認証情報を削除します。',
+  'lumen.help.detail.metadata-cred-remove':
+    'チェックを入れている間は新しいキーを入力できず、保存すると保存済みの認証情報が削除されます。',
+  'lumen.help.detail.admin-swipe':
+    'オンにすると、Lumen のナビゲーションに「スワイプ」のおすすめカード一覧が表示されます。オフにすると、すべてのメンバーに対して「スワイプ」が非表示になります。',
+  'lumen.help.summary.ai-swipe-provider':
+    '「スワイプ」のカードの表示順を決め、おすすめの理由を説明する AI サービスです。',
+  'lumen.help.detail.ai-swipe-provider':
+    'オフの場合は、外部 AI を呼び出さず、カタログ順に表示します。Anthropic または OpenAI 互換サーバーを使う場合は、作品名、好みのメモ、スワイプ履歴を送信し、デッキ内の表示順を決めます。',
+  'lumen.help.summary.ai-swipe-model':
+    'AI プロバイダーが指定するモデル ID です。',
+  'lumen.help.detail.ai-swipe-model':
+    'Anthropic を選ぶと、入力済みのモデルは既定の Claude モデルで上書きされます。Ollama や LM Studio を使う場合は、ダウンロードしたモデルのタグを入力してください。',
+  'lumen.help.summary.ai-swipe-base-url':
+    'OpenAI または OpenAI 互換のローカルサーバーの API ベース URL です。',
+  'lumen.help.detail.ai-swipe-base-url':
+    'Anthropic を使う場合、この設定は無視されます。例： https://api.openai.com/v1 または http://ollama:11434/v1.',
+  'lumen.help.summary.ai-swipe-effort':
+    'AI モデルに指定する推論の強度を調整します。',
+  'lumen.help.detail.ai-swipe-effort':
+    '推論の強度を上げると、おすすめの精度が向上することがありますが、スワイプデッキごとの待ち時間とトークン費用が増えます。',
+  'lumen.help.summary.ai-swipe-api-key':
+    'Anthropic またはリモートの OpenAI プロバイダー用のシークレット API キーです。',
+  'lumen.help.detail.ai-swipe-api-key':
+    'Ollama など、認証が不要なローカルサーバーでは省略できます。保存済みのキーを保持するには、空欄のままにしてください。',
+  'lumen.help.summary.ai-swipe-clear-key':
+    '保存時に、おすすめ用 AI の保存済み API キーを削除します。',
+  'lumen.help.detail.ai-swipe-clear-key':
+    '保存済みのキーをサーバー設定から削除します。チェックしない限り、AI プロバイダーをオフにしても保存済みのキーは削除されません。',
+  'lumen.help.detail.admin-recognition':
+    'オンにすると、ユーザーはスクリーンショット、URL、ISBN を共有して作品を探し、リクエストできます。オフにすると、共有内容からリクエスト対象を特定する機能が無効になります。',
+  'lumen.help.summary.recognition-local-ocr':
+    'アップロードされたスクリーンショットから、Tesseract を使ってローカルで文字を抽出します。',
+  'lumen.help.detail.recognition-local-ocr':
+    'オンにすると、画像を外部の AI に送信せず、SeerrNG サーバー上で文字を認識します。',
+  'lumen.help.summary.recognition-vision-provider':
+    '読み取りにくいスクリーンショットに使う外部の画像認識 AI モデルです（任意）。',
+  'lumen.help.detail.recognition-vision-provider':
+    'オフの場合はローカル OCR のみを使います。重要：画像認識プロバイダーを変更すると、画像の外部送信への同意のチェックが自動で外れます。送信を許可するには、再度同意してください。',
+  'lumen.help.summary.recognition-vision-base-url':
+    'OpenAI 互換の画像認識サーバーのベース URL です。',
+  'lumen.help.detail.recognition-vision-base-url':
+    '重要：ベース URL を編集すると、画像の外部送信への同意が自動で取り消されます。新しい送信先を使うには、改めて同意が必要です。',
+  'lumen.help.summary.recognition-vision-model':
+    '画像入力に対応したモデル ID です（例：claude-sonnet、gpt-4o）。',
+  'lumen.help.detail.recognition-vision-model':
+    '選択したプロバイダーで画像入力に対応している必要があります。',
+  'lumen.help.summary.recognition-vision-api-key':
+    '画像認識プロバイダー用のシークレット API キーです。',
+  'lumen.help.detail.recognition-vision-api-key':
+    'サーバーに安全に保存され、保存後は再表示されません。',
+  'lumen.help.summary.recognition-vision-clear-key':
+    '保存時に、画像認識用の保存済み API キーを削除します。',
+  'lumen.help.detail.recognition-vision-clear-key':
+    '変更を保存すると、画像認識用の API キーが削除されます。',
+  'lumen.help.summary.recognition-external-consent':
+    'ユーザーの画像を AI に送信するには、明示的な同意が必要です。',
+  'lumen.help.detail.recognition-external-consent':
+    'チェックしない限り、アップロードされたスクリーンショットはローカルに留まります。画像認識プロバイダーまたはベース URL を変更すると、このチェックは自動で外れます。',
+  'lumen.help.summary.recognition-max-image':
+    'スクリーンショット1枚あたりのアップロード上限です（0.0625～20 MiB）。',
+  'lumen.help.detail.recognition-max-image':
+    '上限を引き上げると、未圧縮のスクリーンショットもアップロードできますが、アップロード時のメモリ使用量が増えます。既定値は 6 MiB です。',
+  'lumen.help.summary.override-service':
+    'この上書きルールを適用する送信先の *arr サービスです。',
+  'lumen.help.detail.override-service':
+    'サービスの種類を変更すると、互換性のない条件がクリアされ、選択したサービスの品質プロファイル、ルートフォルダー、タグが取得されます。',
+  'lumen.help.summary.override-condition':
+    '任意の絞り込み条件です。値が入力されている条件すべてに一致する必要があります。',
+  'lumen.help.detail.override-condition':
+    '数値 ID やコードをカンマ区切りで入力するか、下の「条件を名前で検索」で値の選択・解除を切り替えてください。',
+  'lumen.help.summary.override-setting':
+    '条件に一致するリクエストに、サービスの既定値の代わりに適用する値です。',
+  'lumen.help.detail.override-setting':
+    'ルールのすべての条件に一致すると、送信先サービスの既定のプロファイル、ルートフォルダー、またはタグを上書きします。',
+  'lumen.help.summary.override-tag':
+    '条件に一致するリクエストに、このタグを自動で付けます。',
+  'lumen.help.detail.override-tag':
+    'このサービスのタグ ID を、ルールの上書き用タグ ID リストに含めるかどうかを切り替えます。',
+  'lumen.help.summary.notify-enabled':
+    'サーバー全体で、この通知チャンネルのオン・オフを切り替えます。',
+  'lumen.help.detail.notify-enabled':
+    'オフにすると、この通知チャンネルから通知は送信されず、該当する場合はユーザーごとの設定項目も非表示になります。',
+  'lumen.help.summary.notify-embed-poster':
+    '対応する通知に作品のポスター画像を埋め込みます。',
+  'lumen.help.detail.notify-embed-poster':
+    'オフにすると、テキストのみの通知が送信されます。Apprise など、一部のチャンネルではポスターを埋め込めません。',
+  'lumen.help.summary.notify-field-default':
+    'チャンネルごとの接続またはメッセージの設定です。',
+  'lumen.help.detail.notify-field-default':
+    '保存済みの機密情報（SMTP ホスト、SMTP ユーザー名、トークン、署名シークレット）は、再読み込みすると空欄で表示されます。保存した値を削除するには「クリア」を使います。',
+  'lumen.help.summary.notify-email-encryption':
+    'SMTP メールサーバーへの接続に使用する TLS モードです。',
+  'lumen.help.detail.notify-email-encryption':
+    '「自動」はサーバーが対応していれば STARTTLS を使用します。「暗黙的 TLS」は SMTPS（ポート 465）を使用します。「STARTTLS 必須」は暗号化できない場合に接続に失敗します。「なし」は暗号化せずに SMTP で送信します。',
+  'lumen.help.summary.notify-email-switch':
+    'サーバーから送信するメールの表示と配信に関するオプションです。',
+  'lumen.help.detail.notify-email-switch':
+    '「ユーザーのメールアドレスを必須にする」は、有効なメールアドレスを持つユーザーにのみ送信します。「自己署名証明書を許可」は、SMTP サーバーの自己署名証明書を許可します。「公開ロゴ」はインスタンス名を非表示にします。',
+  'lumen.help.summary.notify-webhook-variables':
+    'Webhook URL のクエリやパスにある {placeholders} を置き換えます。',
+  'lumen.help.detail.notify-webhook-variables':
+    'オンにすると、JSON ペイロードだけでなく Webhook URL にもテンプレート変数を使えます。',
+  'lumen.help.summary.notify-discord-mentions':
+    '選択したイベントで Discord ユーザーと通知ロールにメンションします。',
+  'lumen.help.detail.notify-discord-mentions':
+    'オフの場合は @メンションなしで送信します。オンの場合は、設定済みの通知ロール ID とユーザーの Discord ID を使ってメンションします。',
+  'lumen.help.summary.notify-discord-user-locale':
+    '可能な場合は、受信者ごとの表示言語で通知を送信します。',
+  'lumen.help.detail.notify-discord-user-locale':
+    'ユーザーが個別に言語を指定していない場合は、チャンネルの言語を使用します。',
+  'lumen.help.summary.notify-slack-actions':
+    'Slack の通知に「承認」と「却下」ボタンを追加します。',
+  'lumen.help.detail.notify-slack-actions':
+    '以下で Slack アプリのワークスペース ID、署名シークレット、Slack ユーザーと SeerrNG ユーザーの対応付けを設定する必要があります。',
+  'lumen.help.summary.notify-auth-mode':
+    'このサーバーへの送信時に使用する認証方式です。',
+  'lumen.help.detail.notify-auth-mode':
+    '「なし」は認証せずにリクエストを送信します。「ユーザー名とパスワード」は HTTP Basic 認証を使用し、「アクセストークン」は Bearer トークンを使用します。',
+  'lumen.help.summary.notify-ntfy-priority':
+    'ntfy 通知に設定する緊急度です（1：最低、5：緊急）。',
+  'lumen.help.detail.notify-ntfy-priority':
+    'スマートフォンの通知音やバイブレーション、ntfy アプリでの通知バナーの優先度を設定します（既定値：3）。',
+  'lumen.help.summary.notify-telegram-silent':
+    'グループやチャンネルに通知音なしでメッセージを送信します。',
+  'lumen.help.detail.notify-telegram-silent':
+    'サーバー通知に対する Telegram の disable_notification フラグに対応します。',
+  'lumen.help.summary.notify-pushover-sound':
+    'Pushover のサーバー通知で鳴らす既定の通知音です。',
+  'lumen.help.detail.notify-pushover-sound':
+    '有効な Pushover アプリケーション API トークンを保存すると、選択肢が表示されます。',
+  'lumen.help.summary.servarr-backend':
+    '本やオーディオブックのリクエストを処理するサーバーソフトウェアです。',
+  'lumen.help.detail.servarr-backend':
+    '既存のサービスを編集する際は変更できません。バックエンドを切り替えるには、サービスを削除して追加し直してください。既定のポートは ChaptarrNG/Bindery が 8787、BookOrbit が 3000 です。',
+  'lumen.help.summary.servarr-book-format':
+    'このサービスで扱う形式を「電子書籍」「オーディオブック」「両方」から選びます。',
+  'lumen.help.detail.servarr-book-format':
+    'ChaptarrNG/Readarr では電子書籍とオーディオブックに別々の接続が必要です。Bindery/BookOrbit では「両方」を選べます。形式を変更すると、プロファイルとフォルダーの選択が解除されます。',
+  'lumen.help.summary.servarr-bookorbit-user':
+    'ユーザーの認証情報でログインする場合の BookOrbit ユーザー名です（任意）。',
+  'lumen.help.detail.servarr-bookorbit-user':
+    'ユーザー名とパスワードの代わりに BookOrbit の API キーで認証する場合は、空欄にしてください。',
+  'lumen.help.summary.servarr-conn-name':
+    'SeerrNG のログやリクエスト時のサービス選択欄に表示する名前です。',
+  'lumen.help.detail.servarr-conn-name':
+    '同じメディア種別に複数のサービスがある場合、リクエスト権限のあるユーザーに表示されます。',
+  'lumen.help.summary.servarr-conn-hostname':
+    'ホスト名または IP アドレスです（http:// やポート番号は含めません）。',
+  'lumen.help.detail.servarr-conn-hostname':
+    '上の「保存済みの接続ホスト」から選んで、この欄に入力することもできます。',
+  'lumen.help.summary.servarr-conn-port':
+    'このサービスが接続を受け付ける TCP ポートです。',
+  'lumen.help.detail.servarr-conn-port':
+    '標準の既定値：Radarr 7878、Sonarr 8989、Lidarr 8686、Readarr 8787、BookOrbit 3000、Mylar 8090、Kapowarr 5656。',
+  'lumen.help.summary.servarr-conn-base-url':
+    'リバースプロキシ経由でサブパスに公開している場合の URL のベースパスです（任意）。',
+  'lumen.help.detail.servarr-conn-base-url':
+    '例：/radarr や /sonarr。ルート / で公開している場合は空欄にしてください。',
+  'lumen.help.summary.servarr-conn-external-url':
+    '管理者向けの「サービスで開く」リンクからブラウザーで開く URL です（任意）。',
+  'lumen.help.detail.servarr-conn-external-url':
+    'クリックして開くリンクにのみ使用します。API 通信には引き続きホスト名、ポート、ベースパスを使用します。',
+  'lumen.help.summary.servarr-conn-api-key':
+    'サービスの設定画面で確認できる API キーです（BookOrbit の場合はパスワードまたはキー）。',
+  'lumen.help.detail.servarr-conn-api-key':
+    '接続のテストと保存に必要です。保存済みのキーをそのまま使うには、空欄または「保存済みのキー」が表示された状態にしておきます。',
+  'lumen.help.summary.servarr-root-folder':
+    'ダウンロードの保存先となる、サービス側のファイルシステム上のフォルダーパスです。',
+  'lumen.help.detail.servarr-root-folder':
+    'Kapowarr では必須、Mylar では任意です。',
+  'lumen.help.summary.servarr-use-ssl':
+    'このサービスへの接続に HTTP ではなく HTTPS を使用します。',
+  'lumen.help.detail.servarr-use-ssl':
+    'サービスのポート自体が TLS/HTTPS に対応している場合にのみ有効にしてください。',
+  'lumen.help.summary.servarr-default':
+    'このメディアタイプの既定のリクエスト送信先に設定します。',
+  'lumen.help.detail.servarr-default':
+    'ユーザーが別の送信先を選択するか、リクエスト上書きルールが適用されない限り、リクエストは自動的にここへ送信されます。',
+  'lumen.help.summary.servarr-4k':
+    'このインスタンスを 4K/2160p のリクエスト専用にします。',
+  'lumen.help.detail.servarr-4k':
+    '4K のリクエストのみをこのインスタンスに振り分けます。アプリ全体で 4K が有効になるわけではありません（全体の設定は「リクエストルールと既定値」で行います）。',
+  'lumen.help.summary.servarr-sync':
+    'このサービスとライブラリおよびリクエストの利用可否を同期します。',
+  'lumen.help.detail.servarr-sync':
+    '「利用可否を同期」または「ライブラリスキャンを有効にする」をオンにすると、このサービスを定期的に確認し、SeerrNG で各作品の利用可否を更新します。',
+  'lumen.help.summary.servarr-search':
+    '承認直後にインデクサー検索を自動で実行するかどうかを設定します。',
+  'lumen.help.detail.servarr-search':
+    '「自動検索をスキップ」を有効にすると、承認済みの作品は *arr で検索されません。コレクターでは「承認時に検索」を有効にすると、承認直後に検索が実行されます。',
+  'lumen.help.summary.servarr-tag-requests':
+    'リクエストしたユーザーのタグを自動で作成し、送信する項目に付けます。',
+  'lumen.help.detail.servarr-tag-requests':
+    'Radarr/Sonarr/Lidarr/Whisparr の新規項目に、リクエストしたユーザーのユーザー名とユーザー ID をタグとして付けます。',
+  'lumen.help.summary.servarr-anime-only':
+    'この送信先のボタンをアニメ作品にのみ表示します。',
+  'lumen.help.detail.servarr-anime-only':
+    'アニメ映画やアニメシリーズを専用のインスタンスに振り分ける場合に便利です。',
+  'lumen.help.summary.servarr-sonarr-option':
+    '新たにリクエストされたシリーズに適用する Sonarr の既定値です。',
+  'lumen.help.detail.servarr-sonarr-option':
+    '新しいシリーズを Sonarr に送信する際に、シリーズの種類、アニメシリーズの種類、シーズン順（公式または自動）、監視モードを設定します。',
+  'lumen.help.summary.servarr-season-folders':
+    'ダウンロードしたシリーズのエピソードをシーズン別のサブフォルダーに整理します。',
+  'lumen.help.detail.servarr-season-folders':
+    'シリーズの作成時に、Sonarr の「シーズンフォルダー」設定にそのまま反映されます。',
+  'lumen.help.summary.servarr-min-availability':
+    'Radarr が作品を取得可能とみなす最も早い公開段階です。',
+  'lumen.help.detail.servarr-min-availability':
+    '「リリース済み」は家庭向けリリースを待ち、「劇場公開中」は劇場で撮影された映像も取得し、「発表済み」はすぐに監視を開始します。',
+  'lumen.help.summary.servarr-queue-size':
+    'このサービスのダウンロードキューから読み取るアクティブな項目の上限です（既定値は 1000 件）。',
+  'lumen.help.detail.servarr-queue-size':
+    'スキャンごとに読み取るキューの件数を制限し、大量のダウンロードでステータスの同期が遅くなるのを防ぎます。',
+  'lumen.help.summary.servarr-button-label':
+    'このサーバーの「リクエスト」ボタンに表示する任意のテキストです。',
+  'lumen.help.detail.servarr-button-label':
+    '複数の Radarr/Sonarr サーバーをメンバーが見分けやすくなります（例：「アニメ 4K」）。',
+  'lumen.help.summary.servarr-bindery-mappings':
+    'SeerrNG の数値ユーザー ID と Bindery のユーザー ID の対応を定義する JSON マップです。',
+  'lumen.help.detail.servarr-bindery-mappings':
+    'リクエスト元を記録するために、SeerrNG のリクエストユーザー ID を Bindery のユーザー ID に対応付けます（例：{"2": "user_abc"}）。',
+  'lumen.help.summary.servarr-tested-option':
+    '「テスト」の実行後に読み込まれるサービスのプロファイル、フォルダー、または言語です。',
+  'lumen.help.detail.servarr-tested-option':
+    '保存する前に、上の「テスト」を実行して、品質プロファイル、ルートフォルダー、メタデータプロファイル、タグの選択肢をサーバーから再取得してください。',
+  'lumen.help.summary.request-service-enable':
+    'このサービスとの連携と、このサービス経由のリクエストを有効または無効にします。',
+  'lumen.help.detail.request-service-enable':
+    '無効にすると、このサービスへの新規リクエストが停止し、ステータスダッシュボードが非表示になります。',
+  'lumen.help.summary.request-service-search-filter':
+    'Soulseek の検索に使う任意の除外フィルター文字列です。',
+  'lumen.help.detail.request-service-search-filter':
+    'slskdN の検索で不要な語句やファイル形式を除外します（最大 512 文字）。',
+  'lumen.help.summary.url-conn-server-url':
+    'ポートとサブパス（ある場合）を含む、完全な HTTP または HTTPS のベース URL です。',
+  'lumen.help.detail.url-conn-server-url':
+    '例： http://navidrome:4533 または https://jellystat.example.com.',
+  'lumen.help.summary.url-conn-scan':
+    'Navidrome のミュージックライブラリの利用可否を定期的に同期します。',
+  'lumen.help.detail.url-conn-scan':
+    '無効にしても既存の利用可否リンクはクリアするまで残りますが、新しいアルバムは自動でスキャンされません。',
+  'lumen.help.summary.reader-abs-library':
+    '利用可否と再生リンクを確認するためにスキャンする Audiobookshelf ライブラリです。',
+  'lumen.help.detail.reader-abs-library':
+    '「接続テスト」を実行すると、ライブラリの一覧が表示されます。ホスト名、ポート、ベースパス、HTTPS、API キーのいずれかを変更すると、ライブラリの選択が解除されます。',
+  'lumen.help.summary.reader-delivery-opds':
+    'ベースURLから生成される、読み取り専用のOPDSカタログエンドポイントです。',
+  'lumen.help.detail.reader-delivery-opds':
+    'KOReaderやPocketBookなど、OPDS経由でライブラリを閲覧できる電子書籍リーダーアプリにコピーしてください。',
+  'lumen.help.summary.reader-delivery-komga':
+    'Grimmoryから生成される、読み取り専用のKomga互換APIエンドポイントです。',
+  'lumen.help.detail.reader-delivery-komga':
+    'Komga APIに対応するコミックリーダーアプリにコピーしてください。',
+  'lumen.help.summary.reader-delivery-preferred':
+    '電子書籍やコミックの配信先となる既定のリーダーアプリです。',
+  'lumen.help.detail.reader-delivery-preferred':
+    'リーダーの本棚への自動配信先を、GrimmoryとBookOrbitから選びます。',
+  'lumen.help.summary.software-catalog-source':
+    'エミュレーション対象の機種やタイトルを識別するためのメインデータベースです。',
+  'lumen.help.detail.software-catalog-source':
+    'QuestarrNG、ROMarrNG IGDB、ROMarrNG DATから選べます。機種の一覧表示と分類には、ROMarrNGのホスト名を保存しておく必要があります。',
+  'lumen.help.summary.software-system-group':
+    'このエミュレーション対象機種を「レトロ」「モダン」「未分類」のいずれかに分類します。',
+  'lumen.help.detail.software-system-group':
+    'この機種のゲームを「レトロソフトウェア」と「モダンソフトウェア」のどちらに表示するかを設定します。「未分類」の場合は表示されません。',
+  'lumen.help.summary.software-platform-match':
+    'このROMarrNGの機種に対応するIGDBの機種を手動で指定します。',
+  'lumen.help.detail.software-platform-match':
+    'ROMarrNGが誤ったIGDBの機種IDに紐付けた場合を除き、「自動」のままにしてください。',
+  'lumen.help.summary.software-steam-key':
+    'ユーザーがSteamで所有するゲームを取り込むためのSteam Web APIキーです。',
+  'lumen.help.detail.software-steam-key':
+    'Steamライブラリとの照合を有効にするには、steamcommunity.com/dev/apikey でキーを取得してください。',
+  'lumen.help.summary.tunerr-enable':
+    'Tunerr経由でライブTVの番組表データの取得と録画リクエストを有効にします。',
+  'lumen.help.detail.tunerr-enable':
+    'オフにすると、Lumen全体でライブTVの番組表の行とTunerrの録画操作が表示されなくなります。',
+  'lumen.help.summary.tunerr-guide-window':
+    '今後何時間分の番組表データを同期するかを設定します（6～336時間）。',
+  'lumen.help.detail.tunerr-guide-window':
+    '時間を長くすると、ライブTVの番組表でより先の予定まで確認できます（最大14日間＝336時間）。',
+  'lumen.help.summary.download-client-type':
+    'このダウンロードクライアントで使用するソフトウェアです。変更するとポートがリセットされ、保存済みのパスワードが削除されます。',
+  'lumen.help.detail.download-client-type':
+    '注意：「クライアントの種類」を変更すると、ポートがそのクライアントの既定値に自動で戻り、保存済みのパスワードは削除対象になります。',
+  'lumen.help.summary.download-client-live':
+    'このクライアントに定期的に問い合わせ、ダウンロードの進捗率を取得します。',
+  'lumen.help.detail.download-client-live':
+    'ダウンロードクライアントは、SeerrNGで進行中のダウンロードの進捗バーを表示するためだけに使います。ダウンロードの指示は送信しません。',
+  'lumen.help.summary.download-client-interval':
+    'SeerrNGが進行中のダウンロードの進捗を更新する間隔です（1～60秒）。',
+  'lumen.help.detail.download-client-interval':
+    '有効なすべてのダウンロードクライアントに適用されます。間隔を短くすると進捗バーの更新が速くなりますが、問い合わせの頻度が少し上がります。',
+  'lumen.help.summary.prowlarr-connection-field':
+    'SeerrNGからProwlarrへの接続先です。ホスト名、ポート、必要に応じてベースパスを指定します。',
+  'lumen.help.detail.prowlarr-connection-field':
+    'コンテナ名やLAN内のアドレスなど、SeerrNG自体がアクセスできるアドレスを指定してください。保存する前に接続をテストしてください。',
+  'lumen.help.summary.prowlarr-search-rate':
+    'ユーザー1人が1分間に実行できるインデクサー検索の回数です（1～60回）。',
+  'lumen.help.detail.prowlarr-search-rate':
+    'すべてのユーザーに適用されます。「検索制限」では、インデクサーごとにこれより低い上限を設定できます。',
+  'lumen.help.summary.prowlarr-api-key':
+    'Prowlarrの「設定 > 一般」ページにあるAPIキーです。',
+  'lumen.help.detail.prowlarr-api-key':
+    '保存したキーは再表示されません。保存済みのキーを使い続けるには、入力欄を空欄にしてください。',
+  'lumen.help.summary.prowlarr-clear-api-key':
+    '設定を保存すると、保存済みのProwlarr APIキーが削除されます。',
+  'lumen.help.detail.prowlarr-clear-api-key':
+    '新しいキーを保存するまで、Prowlarr経由の検索は利用できません。',
+  'lumen.help.summary.prowlarr-use-ssl': 'HTTPSでProwlarrに接続します。',
+  'lumen.help.detail.prowlarr-use-ssl':
+    'このアドレスでProwlarrがHTTPSに対応している場合にのみオンにしてください。',
+  'lumen.help.summary.prowlarr-show-details':
+    '検索結果に、各リリースの取得元インデクサーを表示できるようにします。',
+  'lumen.help.detail.prowlarr-show-details':
+    'オフの場合、インデクサー名は誰にも表示されません。オンの場合は、「ユーザー」で非表示に設定されたアカウントを除き、表示されます。',
+  'lumen.help.summary.prowlarr-category-ids':
+    'この種類の検索で送信するProwlarrのカテゴリ番号です。カンマ区切りで指定します。',
+  'lumen.help.detail.prowlarr-category-ids':
+    '番号は上の「利用可能なProwlarrカテゴリ」で確認できます。空欄にすると、カテゴリで絞り込まずに検索します。',
+  'lumen.help.summary.prowlarr-indexer-limit':
+    'このインデクサーでユーザー1人が1分間に実行できる検索の回数です（1～60回）。',
+  'lumen.help.detail.prowlarr-indexer-limit':
+    '空欄にすると、全体設定の「ユーザーあたりの1分間の検索回数」の上限が適用されます。',
+  'lumen.help.summary.media-server-discovered':
+    'Plex.tv が報告した、お使いの Plex サーバーへの接続先です。',
+  'lumen.help.detail.media-server-discovered':
+    '選択すると、下のホスト名、ポート、HTTPS の設定が自動で入力されます。接続できない項目は選択できません。「Plex サーバーを検出」で一覧を更新できます。',
+  'lumen.help.summary.media-server-address':
+    'SeerrNG がメディアサーバーに接続するためのアドレスです。',
+  'lumen.help.detail.media-server-address':
+    'LAN 内のアドレスやコンテナ名など、SeerrNG 自体がアクセスできるアドレスを指定してください。接続設定を保存すると反映されます。',
+  'lumen.help.summary.media-server-external-url':
+    'ユーザーがブラウザーでサーバーを開くときに使う公開アドレスです。',
+  'lumen.help.detail.media-server-external-url':
+    'メディアサーバーを開くリンクに使われます。空欄の場合は、上のホスト名が使われます。',
+  'lumen.help.summary.media-server-api-key':
+    'メディアサーバーの管理設定で作成した API キーです。',
+  'lumen.help.detail.media-server-api-key':
+    '保存したキーは再表示されません。保存済みのキーを使い続ける場合は、空欄のままにしてください。',
+  'lumen.help.summary.media-server-password-reset':
+    'Jellyfin のパスワードを忘れたユーザーの案内先ページです（任意）。',
+  'lumen.help.detail.media-server-password-reset':
+    '空欄にすると、ログインページにパスワード再設定リンクが表示されません。',
+  'lumen.help.summary.media-server-use-ssl': 'HTTPS でサーバーに接続します。',
+  'lumen.help.detail.media-server-use-ssl':
+    'このアドレスとポートでサーバーが HTTPS 接続を受け付けている場合にのみオンにしてください。',
+  'lumen.help.summary.media-server-web-app':
+    '「Plex で視聴」リンクに使う Plex Web アプリのアドレスです（任意）。',
+  'lumen.help.detail.media-server-web-app':
+    '空欄のままにすると、次の URL が使われます： https://app.plex.tv/desktop.',
+  'lumen.help.summary.media-server-analyze-playback':
+    'シリーズのエピソードが再生されると、そのシーズンの分析を Plex に依頼します。',
+  'lumen.help.detail.media-server-analyze-playback':
+    '有効なシリーズライブラリだけが対象です。再試行はシーズンごとに 1 日 1 回までで、Plex が分析をキューに追加した後は 30 日間再試行しません。',
+  'lumen.help.summary.media-server-bridge':
+    'Jellyfin ユーザーが Jellyfin から直接 SeerrNG にログインできるようにします。',
+  'lumen.help.detail.media-server-bridge':
+    '変更はすぐに保存されます。オフにすると、ブリッジ経由の既存のログインセッションが終了します。利用するには、Jellyfin を現在のメディアサーバーに設定し、メディアサーバー経由のログインを有効にしてください。',
+  'lumen.help.summary.media-library-row':
+    'SeerrNG がスキャンするライブラリと、各ライブラリの読み取り方法を設定します。',
+  'lumen.help.detail.media-library-row':
+    '無効なライブラリはスキャンされないため、そこにある作品は利用可能と表示されません。「エピソード順」では、シリーズライブラリのエピソード番号に TMDB と TVDB のどちらを使うかを選びます（「自動」では SeerrNG が判断します）。「ライブラリの種類」では、Plex の音楽や本のライブラリを「ミュージック」または「オーディオブック」として扱えます。',
+  'lumen.help.summary.jobs-schedule-edit':
+    '実行頻度のプリセットを選ぶか、6 フィールドの cron 式を入力してください。',
+  'lumen.help.detail.jobs-schedule-edit':
+    '先頭に秒を指定する 6 フィールドの cron 式を使います（例：0 */5 * * * *）。ジョブを手動で実行しても、保存済みのスケジュールは変わりません。',
+  'lumen.help.summary.managed-user-profile-field':
+    'このユーザーのアカウント表示名またはログイン用メールアドレスです。',
+  'lumen.help.detail.managed-user-profile-field':
+    '変更はユーザーの SeerrNG アカウントのプロフィールに直接保存されます。',
+  'lumen.help.summary.managed-user-password':
+    'SeerrNG のローカルログイン用に新しいパスワードを設定します（8 文字以上）。',
+  'lumen.help.detail.managed-user-password':
+    'このユーザーは、メールアドレスまたはユーザー名でローカルログインできるようになります。Plex や Jellyfin のパスワードは変わりません。',
+  'lumen.help.summary.download-setup-profile':
+    'このセットアップ手順で選べるダウンロードクライアントの種類です。',
+  'lumen.help.detail.download-setup-profile':
+    'セットアップ中に「クライアントの種類」の選択肢を絞り込むだけです。保存済みのクライアントには影響しません。',
+  'lumen.help.summary.setup-default-toggle':
+    'このセットアップ手順を完了すると保存される初期設定です。',
+  'lumen.help.detail.setup-default-toggle':
+    '各設定は後から「管理」の「リクエストとカテゴリ」または「ユーザーとアクセス」で変更できます。',
+  'lumen.permissions.fallbackHelp':
+    'アカウントで有効にすると、この機能を利用できるようになります。',
+  'lumen.experience.visibilityDefaultHelp':
+    'このプロフィールを使うメンバーに、この項目を表示するかどうかを設定します。',
+  'lumen.experience.visibilityAdminNote':
+    '管理者は、プロフィールのプレビュー中を除き、常にすべてにアクセスできます。',
+  'lumen.experience.visibilityDefaultDetails':
+    '「表示」にすると、このプロフィールを使うメンバーにこのエリアが表示されます。「非表示」にすると、サーバー側の権限は変えずに、Lumen のナビゲーションとページからこのエリアを隠します。',
+  'lumen.helpTip.aria': '詳しいヘルプ',
+  'lumen.helpTip.detailsAria': '{label}の詳細',
+  'lumen.helpTip.close': 'ヘルプを閉じる',
+  'lumen.helpTip.thisSetting': 'この設定',
+  'lumen.experience.bulkPhoneSummary': '複数のユーザーのプロフィールを変更',
+  'lumen.tvSettings.watchGateTitle': '視聴制限',
+  'lumen.help.summary.admin-category-adult':
+    'アダルトシーンの検索と Whisparr v3 へのリクエストを許可します。',
+  'lumen.experience.template.kids.name': 'キッズ',
+  'lumen.experience.template.kids.description':
+    '映画は PG、テレビ番組は TV-PG まで。アダルト、スポーツ、ソフトウェアのリクエストは不可で、メニューは「シンプル」と同じです。',
+  'lumen.experience.area.content': 'コンテンツとリクエスト',
+  'lumen.experience.content.help':
+    'この制限はサーバー側で適用されます。このプロフィールのメンバーには、指定したレーティングを超えるコンテンツは表示されず、リクエストもできません。',
+  'lumen.experience.content.maxMovie': '映画のレーティング上限',
+  'lumen.experience.content.maxMovieHelp':
+    'サーバーの年齢制限や本人の視聴年齢制限とあわせて、最も厳しい制限が適用されます。',
+  'lumen.experience.content.maxTv': 'テレビ番組のレーティング上限',
+  'lumen.experience.content.maxTvHelp':
+    'サーバーの年齢制限や本人の視聴年齢制限とあわせて、最も厳しい制限が適用されます。',
+  'lumen.experience.content.noLimit': 'プロフィールでの制限なし',
+  'lumen.experience.content.requestTypeHelp':
+    'この制限はサーバー側で適用されます。ブロックすると、このプロフィールのメンバーはこの種類のリクエストを送信できません。',
+  'lumen.experience.content.allowed': '許可',
+  'lumen.experience.content.blocked': 'ブロック',
+  'lumen.experience.requestType.movie': '映画',
+  'lumen.experience.requestType.tv': 'テレビ番組',
+  'lumen.experience.requestType.music': 'ミュージック',
+  'lumen.experience.requestType.book': '本・オーディオブック',
+  'lumen.experience.requestType.comic': 'コミック・マンガ',
+  'lumen.experience.requestType.magazine': '雑誌',
+  'lumen.experience.requestType.sports': 'スポーツ',
+  'lumen.experience.requestType.adult': 'アダルトコンテンツ',
+  'lumen.experience.requestType.software': 'ゲーム・ソフトウェア',
+  'lumen.experience.sourceInvite': '招待で設定',
+  'lumen.settings.relatedLabel': '関連：',
+  'lumen.adminSettings.musicAppsDetails':
+    'Aurral は Aurral サービスが設定されている場合のみ、Hearth は Android スマートフォンでのみ選べます。どのアプリも有効にしていない場合、「再生」は無効になりますが、曲の試聴は引き続き利用できます。',
+  'lumen.adminSettings.musicAppsShortHelp':
+    '曲の「再生」を選んだときに、メンバーが選べるアプリを指定します。',
+  'lumen.adminOverview.check.requestServices':
+    'リクエストサービスとダウンローダーを接続',
+  'lumen.adminOverview.check.usersPermissions':
+    'ユーザーとデフォルト権限を管理',
+  'lumen.adminOverview.check.memberExperience':
+    'メンバー向け設定のプロフィールを構成',
+  'lumen.adminOverview.check.notifications': '通知チャンネルを設定',
+  'lumen.adminGeneral.quotas.helpDetails':
+    'リクエスト上限を 0 にすると、件数は無制限になります。上限が 1 件以上で集計期間を 0 日にすると、これまでのリクエストがすべて集計されます。',
+  'lumen.adminGeneral.quotas.shortHelp':
+    'ユーザーごとの上限が設定されていないアカウントには、デフォルトの上限が適用されます。',
+  'lumen.adminDiscovery.credentialsHeading': 'コンテンツ検索の認証情報',
+  'lumen.refusal.movie': '現在のプロフィールでは、映画をリクエストできません。',
+  'lumen.refusal.tv':
+    '現在のプロフィールでは、テレビ番組をリクエストできません。',
+  'lumen.refusal.music':
+    '現在のプロフィールでは、ミュージックをリクエストできません。',
+  'lumen.refusal.book':
+    '現在のプロフィールでは、本やオーディオブックをリクエストできません。',
+  'lumen.refusal.comic':
+    '現在のプロフィールでは、コミックをリクエストできません。',
+  'lumen.refusal.magazine':
+    '現在のプロフィールでは、雑誌をリクエストできません。',
+  'lumen.refusal.sports':
+    '現在のプロフィールでは、スポーツをリクエストできません。',
+  'lumen.refusal.adult':
+    'このプロフィールでは、アダルトコンテンツをリクエストできません。',
+  'lumen.refusal.software':
+    'このプロフィールでは、ゲームやソフトウェアをリクエストできません。',
+  'lumen.refusal.recordingRating':
+    'この録音はアカウントで許可されている年齢区分を超えているか、年齢区分を確認できませんでした。',
+  'lumen.refusal.maturity':
+    'この作品は、選択したユーザーに許可されている年齢区分を超えているか、米国の認定レーティングがありません。',
+  'lumen.metadata.hardcoverTrending': 'Hardcoverの話題作',
+  'lumen.metadata.help.hardcoverToken':
+    '本とオーディオブックの話題作欄で使用する、サーバー共通のHardcover APIトークンです（任意）。空欄にすると、絞り込み済みのOpen Libraryの結果を使用します。',
+  'lumen.metadata.field.hardcoverToken': 'Hardcover APIトークン',
+  'lumen.metadata.removeSavedHardcoverToken':
+    '保存済みのHardcover APIトークンを削除',
+  'lumen.metadata.saveHardcoverToken': 'Hardcoverトークンを保存',
+  'lumen.metadata.hardcoverTokenSaved': 'Hardcover APIトークンを保存しました。',
+  'lumen.metadata.hardcoverTokenSaveFailed':
+    'Hardcover APIトークンを保存できませんでした。',
+  'lumen.admin.setting.downloadInbox':
+    'メンバーメニューにダウンロード受信箱を表示',
+  'lumen.admin.setting.experiencePreview': 'メンバー向け設定をプレビュー',
+  'lumen.experience.defaultPermissionsLink': 'デフォルトの権限 ›',
+  'lumen.experience.permissionRequiredMissing':
+    '「{permission}」権限も必要です。新規メンバーには付与されません。',
+  'lumen.experience.permissionRequiredPresent':
+    '「{permission}」権限も必要です。新規メンバーには付与されます。',
+  'lumen.experience.permissionRequiredUnknown':
+    '「{permission}」権限も必要です。',
+  'lumen.experience.preview.bannerDefaultPermissions':
+    '{name}としてプレビュー中（メンバーのデフォルト権限）',
+  'lumen.experience.preview.bannerUserPermissions':
+    '{name}としてプレビュー中（本人の権限）',
+  'lumen.experience.preview.permissionsFallback':
+    'メンバーの権限を読み込めなかったため、権限なしでプレビューしています。',
+  'lumen.experience.preview.readOnly': '閲覧専用プレビュー',
+  'lumen.experience.profileVsPermissionNote':
+    'プロフィールではメンバーに何を表示するかを設定します。権限では、ほかの人のリクエストの閲覧など、メンバーに許可する操作を設定します。',
+  'lumen.tv.pickOrEntire':
+    'シーズンを選ぶか、シリーズ全体をリクエストしてください。',
+  'lumen.tv.requestSelectedSeasons': '選択したシーズンをリクエスト',
+  'lumen.tv.requestMissingSeason': '未追加の1シーズンをリクエスト',
+  'lumen.tv.pickSeasonsFirst': '先にシーズンを選択してください',
+  'lumen.tv.requestSpecials': 'スペシャルをリクエスト',
+  'lumen.videoRating.criticsChip': 'Rotten Tomatoes',
+  'lumen.videoRating.audienceChip': 'RT 視聴者評価',
+  'lumen.videoRating.moreCount': 'ほか{count}件',
+  'lumen.mediaServerSavedItem.linkToUse':
+    '{list}を使うには{server}を連携してください',
+  'lumen.tv.requestSeasonNamed': '{season}をリクエスト',
+  'lumen.tv.showEpisodesOf': '{season}のエピソードを表示',
+  'lumen.tv.hideEpisodesOf': '{season}のエピソードを非表示',
+  'lumen.tv.episodesLoadFailure': 'エピソードを読み込めませんでした',
+  'lumen.tv.episodeNumber': '第{number}話',
+  'lumen.tv.minutes': '{count}分',
+  'components.Layout.Sidebar.browsegames': 'ゲーム',
+  'i18n.password': 'パスワード',
+  'i18n.remove': '削除',
+  'i18n.search': '検索',
+  'i18n.username': 'ユーザー名',
+  'lumen.adminSettings.invalidNameColor':
+    '名前に使う各色を6桁の16進カラーコードで入力してください。',
+  'lumen.adminSettings.nameAccentColor': 'アクセントカラー',
+  'lumen.adminSettings.nameAccentText': '強調する文字',
+  'lumen.adminSettings.nameAccentTextHelp':
+    '表示名のうち、アクセントカラーで表示する部分です。',
+  'lumen.adminSettings.nameColor': '名前の色',
+  'lumen.adminSettings.nameColorHelp':
+    '6桁の16進カラーコードを入力してください。空欄にすると既定の色が使われます。',
+  'lumen.adminSettings.nameSize': '名前の文字サイズ',
+  'lumen.adminSettings.nameStyleDefault': '既定',
+  'lumen.adminSettings.nameStyleReset': '名前のスタイルをリセット',
+  'lumen.adminSettings.nameWeight': '名前の文字の太さ',
+  'lumen.adminSettings.nameWeightBold': '太字',
+  'lumen.adminSettings.nameWeightRegular': '標準',
+  'lumen.adminSettings.nameWeightSemibold': 'セミボールド',
+  'lumen.adminSettings.nativeBranding': '標準UIのブランディング',
+  'lumen.adminSettings.nativeBrandingCustom': '別の画像を使う',
+  'lumen.adminSettings.nativeBrandingDefault': '公式のブランディング',
+  'lumen.adminSettings.nativeBrandingHelp':
+    '標準UIのサイドバー、ログインページ、ブラウザーのタブにブランディングを適用します。Lumenと共有する場合は、Lumenからこのサーバーにアップロードされた画像を使用します。',
+  'lumen.adminSettings.nativeBrandingIcon': '標準UIのアイコン',
+  'lumen.adminSettings.nativeBrandingLogo': '標準UIのロゴ',
+  'lumen.adminSettings.nativeBrandingMode': '標準UIで使う画像の種類',
+  'lumen.adminSettings.nativeBrandingResetImage': '画像をリセット',
+  'lumen.adminSettings.nativeBrandingShared': 'Lumenとブランディングを共有',
+  'lumen.adminSettings.uploadNativeIcon': '標準UIのアイコンをアップロード',
+  'lumen.adminSettings.uploadNativeLogo': '標準UIのロゴをアップロード',
+  'lumen.librarySources.address': 'サーバーURL',
+  'lumen.librarySources.apiKey': 'API認証情報',
+  'lumen.librarySources.category': 'カテゴリ',
+  'lumen.librarySources.empty': '検索条件に一致するタイトルはありません。',
+  'lumen.librarySources.libraryId': 'ライブラリID',
+  'lumen.librarySources.manage': 'ソースを管理',
+  'lumen.librarySources.modern': '現行機のエミュレーション',
+  'lumen.librarySources.name': 'ライブラリ名',
+  'lumen.librarySources.noSources':
+    '利用できる接続済みライブラリはありません。',
+  'lumen.librarySources.path': 'フォルダーのパス',
+  'lumen.librarySources.provider': 'プロバイダー',
+  'lumen.librarySources.remove': 'ライブラリソースを削除',
+  'lumen.librarySources.retro': 'レトロ機のエミュレーション',
+  'lumen.librarySources.savedCredential': '保存済みの認証情報',
+  'lumen.librarySources.saveError':
+    'ライブラリソースを保存できませんでした。設定を確認してください。',
+  'lumen.librarySources.search': '接続済みライブラリを検索',
+  'lumen.librarySources.source': 'ライブラリの接続先',
+  'lumen.librarySources.title': '接続済みライブラリ',
+  'lumen.myBooks.allFormats': 'すべての形式',
+  'lumen.myBooks.catalogDetails': 'SeerrNG での詳細',
+  'lumen.myBooks.connect': 'Audiobookshelf に接続',
+  'lumen.myBooks.connectionError':
+    'Audiobookshelf への接続を更新できませんでした。',
+  'lumen.myBooks.declined': 'Audiobookshelf がログインを拒否しました。',
+  'lumen.myBooks.disconnect': 'Audiobookshelf との接続を解除',
+  'lumen.myBooks.empty': 'このページに絞り込み条件に一致する本はありません。',
+  'lumen.myBooks.format': '形式',
+  'lumen.myBooks.library': '本のライブラリ',
+  'lumen.myBooks.noLibraries':
+    'お使いの Audiobookshelf アカウントでアクセスできる本のライブラリはありません。',
+  'lumen.myBooks.openTitle': '「{title}」を Audiobookshelf で開く',
+  'lumen.myBooks.search': '自分の本を検索',
+  'lumen.myBooks.signInHelp':
+    'ご自身の Audiobookshelf アカウントを接続すると、アクセスできる本を閲覧できます。',
+  'lumen.myBooks.title': '自分の本',
+  'lumen.myBooks.unconfigured':
+    '管理者に、設定画面で Audiobookshelf を設定するよう依頼してください。',
+  'lumen.myBooks.untitled': 'タイトルのない本',
+  'lumen.nav.browseGames': 'ゲームを探す',
+  'lumen.nav.browseMusic': '音楽を探す',
+  'lumen.nav.discoverCategories': 'カテゴリを探す',
+  'lumen.search.audiobooks': 'オーディオブック',
+  'lumen.search.books': '本',
 } as const;

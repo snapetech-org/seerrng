@@ -408,7 +408,7 @@
   "components.Settings.SettingsUsers.localLoginTip": "Baimendu erabiltzaileei haien helbide elektronikoa eta pasahitza erabiliz saioa hasten",
   "components.RequestModal.QuotaDisplay.allowedRequestsUser": "Erabiltzaile honek <strong> {limit} </strong> {type} eskaera egin ditzake {type}{days, plural, =0 {} one { egunero } other {<strong>{days}</strong> egunero}}.",
   "components.RequestModal.QuotaDisplay.quotaLinkUser": "Erabiltzailearen eskaera-mugen laburpena ikus dezakezu <ProfileLink> profil orrian</ProfileLink>.",
-  "components.RequestModal.QuotaDisplay.requestsremaining": "{remaining, plural, =0 {0} other {<strong>#</strong>}} {type} {remaining, plural, one {eskaera} other {eskaera}} geratzen dira",
+  "components.RequestModal.QuotaDisplay.requestsremaining": "{remaining, plural, =0 {0} one {#} other {<strong>#</strong>}} {type} {remaining, plural, one {eskaera geratzen da} other {eskaera geratzen dira}}",
   "components.Discover.CreateSlider.needresults": "Gutxienez emaitza 1 behar duzu.",
   "components.Discover.CreateSlider.editsuccess": "Irristaria editatuta eta pertsonalizazio ezarpenak gordeta.",
   "components.Discover.resetfailed": "Zerbait gaizki atera da pertsonalizazioaren konfigurazioa berrezartzean.",
@@ -10988,5 +10988,14 @@
   "utils.oidc.oidcLoginError": "Errore bat gertatu da {provider} bidez saioa hastean.",
   "utils.oidc.oidcMissingEmail": "Ezin izan da kontua sortu. {provider} zerbitzuak ez du helbide elektronikorik eman.",
   "utils.oidc.oidcProviderDiscoveryFailed": "Ezin izan da {provider} zerbitzura konektatu. Saiatu berriro geroago.",
-  "utils.oidc.oidcUnauthorized": "Ez duzu {provider} bidez saioa hasteko baimenik."
+  "utils.oidc.oidcUnauthorized": "Ez duzu {provider} bidez saioa hasteko baimenik.",
+  "components.Blocklist.blocklistedby": "{user} erabiltzaileak, {date}",
+  "components.Discover.PlexWatchlistSlider.emptywatchlist": "Zure ikusteko zerrendara gehitzen dituzun edukiak hemen agertuko dira.",
+  "components.Discover.emptywatchlist": "Zure ikusteko zerrendara gehitzen dituzun edukiak hemen agertuko dira.",
+  "components.PermissionEdit.viewwatchlists": "Ikusteko zerrendak ikusi",
+  "components.PermissionEdit.viewwatchlistsDescription": "Eman beste erabiltzaileen ikusteko zerrendak ikusteko baimena.",
+  "components.Settings.SettingsNetwork.redirectHttpToHttps": "HTTP trafikoa HTTPS bidez birbideratu",
+  "components.Settings.SettingsNetwork.redirectHttpToHttpsTip": "Utzi aukera hau desaktibatuta HTTPS URLa egiaztatu bitartean. HTTP bidez, aplikazioa erakutsi beharrean, HTTPSra aldatzeko jarraibidea agertuko da.",
+  "components.TransportSecurityNotice.redirectHttp": "HTTP trafikoa HTTPS bidez birbideratu egiaztatu ondoren",
+  "components.UserProfile.emptywatchlist": "Ikusteko zerrenda honetara gehitutako edukiak hemen agertuko dira."
 }

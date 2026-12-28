@@ -545,7 +545,7 @@
   "components.PersonDetails.birthdate": "Född {birthdate}",
   "components.PersonDetails.alsoknownas": "Även känd som: {names}",
   "i18n.delimitedlist": "{a}, {b}",
-  "components.RequestModal.QuotaDisplay.requestsremaining": "{remaining, plural, =0 {Inga} other {<strong>#</strong>}} {type}{remaining, plural, one {förfrågan} other {förfrågningar}} kvar",
+  "components.RequestModal.QuotaDisplay.requestsremaining": "{remaining, plural, =0 {Inga} one {#} other {<strong>#</strong>}} {type}{remaining, plural, one {förfrågan} other {förfrågningar}} kvar",
   "components.RequestModal.QuotaDisplay.quotaLinkUser": "Du kan se en sammanfattning av denna användares förfrågningsgränser på deras <ProfileLink>profilsida</ProfileLink>.",
   "components.RequestModal.QuotaDisplay.quotaLink": "Du kan se en sammanfattning av dina förfrågningsgränser på din <ProfileLink>profilsida</ProfileLink>.",
   "components.RequestModal.QuotaDisplay.notenoughseasonrequests": "Inte tillräckligt med säsongsförfrågningar kvar",
@@ -10994,5 +10994,8 @@
   "utils.oidc.oidcLoginError": "Ett fel uppstod vid inloggning med {provider}.",
   "utils.oidc.oidcMissingEmail": "Det gick inte att skapa kontot. {provider} lämnade ingen e-postadress.",
   "utils.oidc.oidcProviderDiscoveryFailed": "Det gick inte att ansluta till {provider}. Försök igen senare.",
-  "utils.oidc.oidcUnauthorized": "Du har inte behörighet att logga in med {provider}."
+  "utils.oidc.oidcUnauthorized": "Du har inte behörighet att logga in med {provider}.",
+  "components.Settings.SettingsNetwork.redirectHttpToHttpsTip": "Låt inställningen vara avstängd medan du kontrollerar webbadressen för HTTPS. Anslutningar via HTTP visar en uppmaning att byta till en säker anslutning i stället för att öppna appen.",
+  "utils.ApiMessage.md51e38cd84453aa5cada": "För många anpassade huvuden för webhooken.",
+  "utils.ApiMessage.mf74604d4d93c017c72cb": "Basadressen för Vision måste vara en http- eller https-adress."
 }

@@ -154,8 +154,8 @@
   "components.RequestModal.pendingrequest": "Zahtev na čekanju",
   "components.RequestModal.cancel": "Otkaži zahtev",
   "components.RequestList.requests": "Zahtevi",
-  "components.RequestList.RequestItem.seasons": "{seasonCount, plural, one {Sezona} other {Sezona}}",
-  "components.RequestBlock.seasons": "{seasonCount, plural, one {Sezona} other {Sezone}}",
+  "components.RequestList.RequestItem.seasons": "{seasonCount, plural, one {Сезона} few {Сезоне} other {Сезона}}",
+  "components.RequestBlock.seasons": "{seasonCount, plural, one {Сезона} few {Сезоне} other {Сезона}}",
   "components.PersonDetails.ascharacter": "kao {character}",
   "components.PersonDetails.appearsin": "Pojavljivanja",
   "components.MovieDetails.similar": "Slični naslovi",
@@ -532,7 +532,7 @@
   "components.Settings.SonarrModal.create4ksonarr": "Dodaj novi 4K Sonarr server",
   "components.PermissionEdit.autoapprove4kSeriesDescription": "Dozvoli automatsko odobravanje zahteva za 4K serije.",
   "components.ResetPassword.gobacklogin": "Vrati se na stranu za prijavu",
-  "components.Settings.SettingsJobsCache.editJobScheduleSelectorHours": "Svaki {jobScheduleHours, plural, one {hour} other {{jobScheduleHours} hours}}",
+  "components.Settings.SettingsJobsCache.editJobScheduleSelectorHours": "{jobScheduleHours, plural, one {Сваки # сат} few {Свака # сата} other {Сваких {jobScheduleHours} сати}}",
   "components.Settings.SettingsAbout.uptodate": "Najsvežiji",
   "components.Settings.Notifications.NotificationsWebhook.validationJsonPayloadRequired": "Morate da navedete važeći JSON korisni teret",
   "components.Settings.Notifications.validationChatIdRequired": "Morate da navedete važeći ID za ćaskanje",
@@ -10995,5 +10995,7 @@
   "utils.oidc.oidcLoginError": "Дошло је до грешке при пријави преко сервиса {provider}.",
   "utils.oidc.oidcMissingEmail": "Налог није могуће направити јер сервис {provider} није доставио имејл адресу.",
   "utils.oidc.oidcProviderDiscoveryFailed": "Повезивање са сервисом {provider} није успело. Покушај поново касније.",
-  "utils.oidc.oidcUnauthorized": "Немаш дозволу за пријаву преко сервиса {provider}."
+  "utils.oidc.oidcUnauthorized": "Немаш дозволу за пријаву преко сервиса {provider}.",
+  "components.Settings.SettingsNetwork.redirectHttpToHttpsTip": "Оставите ову опцију искључену док проверавате HTTPS адресу. При приступу преко протокола HTTP, уместо апликације приказаће се упутство за прелазак на безбедну везу.",
+  "utils.ApiMessage.m2bdd0d34ba097b575f4b": "За подкаст је потребан URL извора који користи http или https."
 }

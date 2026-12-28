@@ -205,20 +205,23 @@ export const messages = {
   'components.NotificationTypeSelector.adminissueresolvedDescription':
     "Notifica'm quan altres usuaris resolguin incidències.",
   'components.NotificationTypeSelector.issuecomment':
-    'Comentari de la incidència',
+    "S'ha afegit un comentari a la incidència",
   'components.NotificationTypeSelector.issuecommentDescription':
     'Envia notificacions quan les incidències rebin comentaris nous.',
-  'components.NotificationTypeSelector.issuecreated': 'Incidència informada',
+  'components.NotificationTypeSelector.issuecreated':
+    "S'ha notificat una incidència",
   'components.NotificationTypeSelector.issuecreatedDescription':
     "Envieu notificacions quan s'informin d'incidències.",
-  'components.NotificationTypeSelector.issuereopened': 'Incidències reobertes',
+  'components.NotificationTypeSelector.issuereopened':
+    "S'ha reobert la incidència",
   'components.NotificationTypeSelector.issuereopenedDescription':
     "Notifica'm quan es tornin a obrir incidències.",
-  'components.NotificationTypeSelector.issueresolved': 'Incidència resolta',
+  'components.NotificationTypeSelector.issueresolved':
+    "S'ha resolt la incidència",
   'components.NotificationTypeSelector.issueresolvedDescription':
     'Envieu notificacions quan es resolguin les incidències.',
   'components.NotificationTypeSelector.mediaAutoApproved':
-    'Sol·licituds aprovades automàticament',
+    'Sol·licitud aprovada automàticament',
   'components.NotificationTypeSelector.mediaAutoApprovedDescription':
     'Envieu notificacions quan els usuaris envien sol·licituds de contingut nous que s’aprovin automàticament.',
   'components.NotificationTypeSelector.mediaPendingUpdated':
@@ -229,18 +232,16 @@ export const messages = {
   'components.NotificationTypeSelector.mediaapprovedDescription':
     'Envia notificacions quan la sol·licitud s’aprova manualment.',
   'components.NotificationTypeSelector.mediaautorequested':
-    'Sol·licitud enviada automàticament',
+    'Contingut sol·licitat automàticament',
   'components.NotificationTypeSelector.mediaautorequestedDescription':
     "Rep notificacions quan s'enviïn automàticament sol·licituds de contingut multimèdia nous per als elements de la teva llista de seguiment de Plex.",
-  'components.NotificationTypeSelector.mediaavailable':
-    'Sol·licitud disponible',
+  'components.NotificationTypeSelector.mediaavailable': 'Contingut disponible',
   'components.NotificationTypeSelector.mediaavailableDescription':
     'Envia notificacions quan la sol·licitud estigui disponible.',
   'components.NotificationTypeSelector.mediadeclined': 'Sol·licitud rebutjada',
   'components.NotificationTypeSelector.mediadeclinedDescription':
     'Envia notificacions quan es rebutja una sol·licitud.',
-  'components.NotificationTypeSelector.mediafailed':
-    "S'ha produït un error en el processament de la sol·licitud",
+  'components.NotificationTypeSelector.mediafailed': 'La sol·licitud ha fallat',
   'components.NotificationTypeSelector.mediafailedDescription':
     'Envia notificacions quan el contingut sol·licitat no s’afegeix a Radarr o Sonarr.',
   'components.NotificationTypeSelector.mediarequested':
@@ -250,11 +251,11 @@ export const messages = {
   'components.NotificationTypeSelector.notificationTypes':
     'Tipus de notificacions',
   'components.NotificationTypeSelector.softwareStatus':
-    'Actualitzacions de sol·licituds de programari',
+    "Ha canviat l'estat de la sol·licitud de programari",
   'components.NotificationTypeSelector.softwareStatusDescription':
     "Envia notificacions de les sol·licituds de programari pendents d'aprovació, aprovades, rebutjades o fallides.",
   'components.NotificationTypeSelector.softwareavailable':
-    'Sol·licitud de programari disponible',
+    'Programari disponible',
   'components.NotificationTypeSelector.softwareavailableDescription':
     'Envia notificacions quan les ROM i els jocs de PC sol·licitats estiguin a punt per descarregar.',
   'components.NotificationTypeSelector.userSoftwareStatusDescription':
@@ -359,8 +360,7 @@ export const messages = {
   'components.Persius.popularNow': 'Popular ara mateix',
   'components.Persius.popularSeries': 'Sèries populars',
   'components.Persius.retry': 'Torna-ho a provar',
-  'components.Persius.searchAll':
-    'Cerca pel·lícules, sèries, llibres, narradors…',
+  'components.Persius.searchAll': 'Pel·lícules, sèries, llibres, narradors…',
   'components.Persius.seeAll': 'Mostra-ho tot',
   'components.Persius.series': 'Sèries',
   'components.RequestEpisodeQueueControl.watchAheadLoading':
@@ -973,14 +973,15 @@ export const messages = {
     "Nom d'usuari del servidor intermediari",
   'components.Settings.SettingsNetwork.redirectHttpToHttps':
     'Redirigeix HTTP a HTTPS',
+  'components.Settings.SettingsNetwork.redirectHttpToHttpsTip':
+    'Deixa aquesta opció desactivada mentre comproves l’URL HTTPS. En lloc de servir l’aplicació, HTTP mostrarà una instrucció per canviar a una connexió segura.',
   'components.Settings.SettingsNetwork.restrictAdministratorSignInToNetworks':
     "Restringeix l'inici de sessió dels administradors a xarxes de confiança",
   'components.Settings.SettingsNetwork.showProvidedCertificateNotice':
     "Mostra l'avís del certificat a l'inici de sessió",
   'components.Settings.SettingsNetwork.showProvidedCertificateNoticeTip':
     "Mostra l'avís de l'empremta del certificat proporcionat a les pàgines d'inici de sessió i configuració.",
-  'components.Settings.SettingsNetwork.tlsDisabled':
-    "Desactivat (inici de sessió directe per HTTP o ús d'un servidor intermediari invers)",
+  'components.Settings.SettingsNetwork.tlsDisabled': 'Desactivat',
   'components.Settings.SettingsNetwork.tlsHosts':
     "Noms d'amfitrió i adreces IP per a HTTPS autosignat",
   'components.Settings.SettingsNetwork.tlsHostsTip':
@@ -1016,8 +1017,7 @@ export const messages = {
   'components.Settings.SettingsSwipe.aiNone': 'Desactivat (ordre del catàleg)',
   'components.Settings.SettingsSwipe.aiNote':
     "Opcional: connecta un proveïdor d'IA per ordenar cada pila i explicar per què s'ha triat un títol. Les piles continuen provenint únicament dels catàlegs de SeerrNG, i lliscar continua funcionant si el proveïdor d'IA no està disponible. Quan aquesta opció està activada, s'envien al proveïdor els títols, les notes sobre gustos i l'historial de lliscaments.",
-  'components.Settings.SettingsSwipe.aiOpenAi':
-    'OpenAI o compatible (Ollama, LM Studio)',
+  'components.Settings.SettingsSwipe.aiOpenAi': 'Compatible amb OpenAI',
   'components.Settings.SettingsSwipe.aiProvider': 'Ordenació amb IA',
   'components.Settings.SettingsSwipe.apiKey': "Clau d'API d'Anthropic",
   'components.Settings.SettingsSwipe.baseUrl': 'URL base',
@@ -1977,4 +1977,9378 @@ export const messages = {
   'components.Layout.Sidebar.browsecomics': 'Còmics',
   'i18n.edit': 'Edita',
   'i18n.save': 'Desa els canvis',
+  'lumen.account.administratorAccess':
+    "Aquest compte té permisos d'administració.",
+  'lumen.account.backToSettings': 'Torna a la configuració del compte',
+  'lumen.account.backToYou': 'Torna a «Tu»',
+  'lumen.account.cardTitleOnHover':
+    'En passar-hi el cursor o en donar-hi el focus amb el teclat',
+  'lumen.account.cardTitleSettingsLoading':
+    "S'està carregant la configuració dels títols de les targetes…",
+  'lumen.account.cardTitleSettingsConfirmFailure':
+    "No s'ha pogut verificar la configuració desada dels títols de les targetes.",
+  'lumen.account.cardTitleSettingsSaveFailure':
+    "No s'ha pogut desar la configuració dels títols de les targetes. Torna-ho a provar.",
+  'lumen.account.cardTitleSettingsSaved':
+    "S'ha desat la configuració dels títols de les targetes.",
+  'lumen.account.clearShown': 'Esborra els elements visibles',
+  'lumen.account.filterStreamingServices':
+    'Filtra els serveis de reproducció en continu',
+  'lumen.account.linked.authorizationStartFailure':
+    "No s'ha pogut iniciar l'autorització. Comprova la configuració del proveïdor i l'URL de l'aplicació SeerrNG.",
+  'lumen.account.linked.authorizePlex': 'Autoritza Plex',
+  'lumen.account.linked.cancelAuthorization': "Cancel·la l'autorització",
+  'lumen.account.linked.linkAccount': 'Vincula el compte',
+  'lumen.account.linked.linkFailure':
+    "No s'ha pogut vincular el compte. Comprova les credencials del servidor multimèdia i torna-ho a provar.",
+  'lumen.account.linked.linkMediaServer': 'Vincula {provider}',
+  'lumen.account.linked.linkProvider': 'Vincula {provider}',
+  'lumen.account.linked.linkedNotice': "S'ha vinculat el compte.",
+  'lumen.account.linked.linkedProviders': 'proveïdors vinculats',
+  'lumen.account.linked.loading': "S'estan carregant els comptes vinculats…",
+  'lumen.account.linked.localPassword': 'Contrasenya local',
+  'lumen.account.linked.localSignInStatus': "estat de l'inici de sessió local",
+  'lumen.account.linked.mediaServerPassword':
+    'Contrasenya del servidor multimèdia',
+  'lumen.account.linked.mediaServerUsername':
+    "Nom d'usuari del servidor multimèdia",
+  'lumen.account.linked.noProviders': 'No hi ha cap proveïdor vinculat.',
+  'lumen.account.linked.oidcFailure':
+    "No s'ha pogut completar la vinculació amb el proveïdor d'identitat. Torna a començar des de Comptes vinculats.",
+  'lumen.account.linked.plexFailure':
+    "No s'ha pogut completar l'autorització de Plex o vincular el compte.",
+  'lumen.account.linked.quickConnect': 'Quick Connect de Jellyfin',
+  'lumen.account.linked.quickConnectFailure':
+    "No s'ha pogut completar Quick Connect. Torna a començar per obtenir un codi nou.",
+  'lumen.account.linked.quickConnectInstruction':
+    'Introdueix {code} en una aplicació de Jellyfin on tinguis la sessió iniciada per autoritzar la vinculació.',
+  'lumen.account.linked.signInMethods': "Mètodes d'inici de sessió",
+  'lumen.account.linked.startQuickConnect': 'Inicia Quick Connect',
+  'lumen.account.linked.unlinkAccount': 'Desvincula el compte',
+  'lumen.account.linked.unlinkBlocked':
+    "SeerrNG ha bloquejat la desvinculació. Comprova que tens una altra manera d'iniciar sessió.",
+  'lumen.account.linked.unlinkBody':
+    'Ja no podràs iniciar sessió en aquest compte amb {provider}.',
+  'lumen.account.linked.unlinkFailure':
+    "No s'ha pogut confirmar la desvinculació. Actualitza la llista de comptes vinculats abans de tornar-ho a provar.",
+  'lumen.account.linked.unlinkProvider': 'Desvincula {provider}',
+  'lumen.account.linked.unlinkTitle': 'Vols desvincular aquest compte?',
+  'lumen.account.linked.unlinkedNotice': "S'ha desvinculat el compte.",
+  'lumen.account.linked.waitingAuthorization':
+    "S'està esperant l'autorització…",
+  'lumen.account.loadForbidden': 'No tens permís per veure aquesta informació.',
+  'lumen.account.loadMediaLanguagesFailure':
+    "No s'han pogut carregar els idiomes del contingut multimèdia",
+  'lumen.account.loadNetworkFailure':
+    "No s'ha pogut contactar amb el servidor. Comprova la connexió i torna-ho a provar.",
+  'lumen.account.loadOffline':
+    'No tens connexió. Comprova-la i torna-ho a provar.',
+  'lumen.account.loadPasswordFailure':
+    "No s'ha pogut carregar la configuració de la contrasenya",
+  'lumen.account.loadProfileFailure':
+    "No s'ha pogut carregar la configuració del perfil",
+  'lumen.account.loadRateLimited':
+    'Hi ha massa peticions. Espera un minut i torna-ho a provar.',
+  'lumen.account.loadServerFailure':
+    "Hi ha hagut un problema al servidor. Torna-ho a provar d'aquí a un moment.",
+  'lumen.account.loadSessionExpired':
+    "La sessió s'ha acabat. Torna a iniciar sessió.",
+  'lumen.account.loadTimeout':
+    'El servidor ha trigat massa a respondre. Torna-ho a provar.',
+  'lumen.account.loadUnknownFailure':
+    "No s'ha pogut carregar aquesta informació.",
+  'lumen.account.loading': "S'està carregant…",
+  'lumen.account.loadingPasswordSettings':
+    "S'està carregant la configuració de la contrasenya…",
+  'lumen.account.loadingProfileSettings':
+    "S'està carregant la configuració del perfil…",
+  'lumen.account.loadingStreamingProviders':
+    "S'estan carregant els proveïdors de reproducció en línia…",
+  'lumen.account.managedByPlex': 'Ho gestiona Plex.',
+  'lumen.account.maxStreamingServices': 'Selecciona com a màxim 500 serveis.',
+  'lumen.account.noAdditionalPermissions':
+    'Aquest compte no té cap permís addicional assignat.',
+  'lumen.account.noLocalPassword': 'Aquest compte no té contrasenya local.',
+  'lumen.account.noMatchingStreamingServices':
+    "No s'ha trobat cap servei de reproducció en continu que coincideixi.",
+  'lumen.account.passwordChangeForbidden':
+    'Comprova la contrasenya actual i els permisos del compte.',
+  'lumen.account.passwordChangeUnconfirmed':
+    "No s'ha pogut confirmar el canvi de contrasenya. Comprova les credencials abans de tornar-ho a provar.",
+  'lumen.account.plexWatchlistTip':
+    'Sol·licita automàticament els títols que afegeixis a la llista de seguiment de Plex.',
+  'lumen.account.profileConfirmFailure':
+    "SeerrNG ha acceptat el desament, però no s'ha pogut carregar el perfil actualitzat.",
+  'lumen.account.profileSaveFailure':
+    "No s'ha pogut desar el perfil. Comprova els valors i torna-ho a provar.",
+  'lumen.account.profileSaveForbidden':
+    'No tens permís per canviar aquests paràmetres.',
+  'lumen.account.profileSaveMismatch':
+    'SeerrNG ha desat uns valors diferents. Revisa el perfil actualitzat.',
+  'lumen.account.retry': 'Torna-ho a provar',
+  'lumen.account.selectedCount': 'Selecció: {count}',
+  'lumen.account.saveCardTitles': 'Desa els títols de les targetes',
+  'lumen.account.savePassword': 'Desa la contrasenya',
+  'lumen.account.saveStreamingSubscriptions': 'Desa les subscripcions',
+  'lumen.account.saveThemeColors': 'Desa els colors del tema',
+  'lumen.account.saving': "S'està desant…",
+  'lumen.account.rootFoldersTitle':
+    'Carpetes predeterminades per a les sol·licituds',
+  'lumen.account.rootFoldersDescription':
+    'Tria una carpeta de destinació predeterminada per a les sol·licituds de cada servei. Si no en tries cap, es farà servir la carpeta predeterminada del servei.',
+  'lumen.account.rootFoldersLoadFailure':
+    "No s'ha pogut carregar la configuració de les carpetes per a les sol·licituds.",
+  'lumen.account.rootFoldersOptionsFailure':
+    "No s'han pogut carregar les opcions de carpeta dels serveis.",
+  'lumen.account.rootFoldersMismatch':
+    'Les carpetes desades no coincideixen amb les seleccionades. Revisa els valors actuals.',
+  'lumen.account.rootFoldersSaveFailure':
+    "No s'ha pogut desar la configuració de les carpetes per a les sol·licituds.",
+  'lumen.account.rootFolder.movie': 'Pel·lícules',
+  'lumen.account.rootFolder.series': 'Sèries',
+  'lumen.account.rootFolder.music': 'Música',
+  'lumen.account.rootFolder.books': 'Llibres',
+  'lumen.account.rootFolder.audiobooks': 'Audiollibres',
+  'lumen.account.rootFolder.comics': 'Còmics',
+  'lumen.account.rootFolderDefault':
+    'Fes servir la carpeta predeterminada del servei',
+  'lumen.account.rootFolderUnavailable': 'Carpeta desada (ara no disponible)',
+  'lumen.account.rootFolderServiceFailure':
+    "No s'han pogut carregar les carpetes d'aquest servei.",
+  'lumen.account.rootFolderNoServices':
+    'No hi ha cap servei de sol·licituds configurat.',
+  'lumen.account.saveRootFolders': 'Desa les carpetes de sol·licituds',
+  'lumen.account.selectShown': 'Selecciona els que es mostren',
+  'lumen.account.streamingSubscriptions':
+    'Subscripcions a serveis de reproducció en continu',
+  'lumen.account.streamingSubscriptionsConfirmFailure':
+    "No s'ha pogut confirmar que s'hagin desat les subscripcions. Torna-ho a provar.",
+  'lumen.account.streamingSubscriptionsSaveFailure':
+    "No s'han pogut desar les subscripcions als serveis de reproducció en continu. Torna-ho a provar.",
+  'lumen.account.streamingSubscriptionsSaved':
+    "S'han desat les subscripcions als serveis de reproducció en continu.",
+  'lumen.account.streamingSubscriptionsTip':
+    'Selecciona els serveis disponibles a {region} als quals tens una subscripció. SeerrNG els té en compte en les regles de disponibilitat de les sol·licituds.',
+  'lumen.account.themeColor.accent': 'Color d’accent',
+  'lumen.account.themeColor.border': 'Vora',
+  'lumen.account.themeColor.menuDialogBackground':
+    'Fons dels menús i dels quadres de diàleg',
+  'lumen.account.themeColor.pageBackground': 'Fons de la pàgina',
+  'lumen.account.themeColor.primaryText': 'Text principal',
+  'lumen.account.themeColor.raisedSurface': 'Superfície elevada',
+  'lumen.account.themeColor.scrolledSearchHeader':
+    'Capçalera de cerca en desplaçar-se',
+  'lumen.account.themeColor.sidebarBackgroundEnd':
+    'Color final del fons de la barra lateral',
+  'lumen.account.themeColor.sidebarBackgroundStart':
+    'Color inicial del fons de la barra lateral',
+  'lumen.account.themeColor.sidebarBorder': 'Vora de la barra lateral',
+  'lumen.account.themeColor.sidebarHoverBackground':
+    'Fons de la barra lateral en passar-hi el cursor',
+  'lumen.account.themeColor.surface': 'Superfície',
+  'lumen.account.themeColorHelp':
+    'Introdueix un color hexadecimal, com ara #2950e0, o deixa el camp buit per fer servir el valor predeterminat.',
+  'lumen.account.themeColorsSaveFailure':
+    'No s’han pogut desar els colors del tema.',
+  'lumen.account.themeColorsSaved': 'S’han desat els colors del tema.',
+  'lumen.account.themeEditAll': 'Edita tots els valors personalitzats',
+  'lumen.account.themeEditColors': 'Edita els colors del tema',
+  'lumen.account.themeJsonHelp':
+    'Edita l’objecte de personalització del compte. Elimina una clau per restablir-ne el valor predeterminat.',
+  'lumen.account.themeOverrideConfirmFailure':
+    'El servidor ha acceptat els canvis, però Lumen no ha pogut confirmar els colors actualitzats.',
+  'lumen.account.themeOverrideInvalidJson':
+    'Introdueix un objecte JSON amb els valors personalitzats en forma de cadenes de text o nombres.',
+  'lumen.account.themeOverrideJson': 'JSON de personalització del tema',
+  'lumen.account.tvRequestSettings':
+    'Configuració de les sol·licituds de sèries',
+  'lumen.actions.exploreAssociations': 'Explora les relacions',
+  'lumen.actions.searchProwlarr': 'Cerca a Prowlarr',
+  'lumen.admin.administrationCategories': 'Categories d’administració',
+  'lumen.admin.allSettingsTools': 'Tota la configuració i les eines',
+  'lumen.admin.back': 'Administració',
+  'lumen.admin.dest.4k': 'Sol·licituds en 4K',
+  'lumen.admin.dest.about': 'Quant a SeerrNG',
+  'lumen.admin.dest.apiKey': 'Clau d’API de l’aplicació',
+  'lumen.admin.dest.audiobookshelf': 'Configuració d’Audiobookshelf',
+  'lumen.admin.dest.backIssue': 'Serveis de BackIssue',
+  'lumen.admin.dest.books': 'Serveis de llibres i audiollibres',
+  'lumen.admin.dest.caches': 'Memòries cau del sistema',
+  'lumen.admin.dest.categories': 'Categories de contingut',
+  'lumen.admin.dest.connectionHosts': 'Amfitrions de connexió',
+  'lumen.admin.dest.discovery': 'Integracions de descoberta',
+  'lumen.admin.dest.downloadClients': 'Configuració dels clients de descàrrega',
+  'lumen.admin.dest.downloadRefresh':
+    'Interval d’actualització dels clients de descàrrega',
+  'lumen.admin.dest.general': 'Configuració general',
+  'lumen.admin.dest.jellystat': 'Configuració de Jellystat',
+  'lumen.admin.dest.jobs': 'Tasques programades',
+  'lumen.admin.dest.kapowarr': 'Serveis de Kapowarr',
+  'lumen.admin.dest.kavita': 'Configuració de Kavita',
+  'lumen.admin.dest.lazyLibrarian': 'Serveis de LazyLibrarian',
+  'lumen.admin.dest.libraryMigration': 'Migració de biblioteques',
+  'lumen.admin.dest.lidarr': 'Serveis de Lidarr',
+  'lumen.admin.dest.logs': 'Registres del sistema',
+  'lumen.admin.dest.lumenSettings': 'Experiència dels membres',
+  'lumen.admin.dest.mediaLibraries': 'Biblioteques del servidor multimèdia',
+  'lumen.admin.dest.metadata': 'Proveïdors de metadades',
+  'lumen.admin.dest.mylar': 'Serveis de Mylar',
+  'lumen.admin.dest.navidrome': 'Configuració de Navidrome',
+  'lumen.admin.dest.network': 'Configuració de xarxa',
+  'lumen.admin.dest.notifications': 'Notificacions de la instància',
+  'lumen.admin.dest.overrideRules': "Regles d'excepció per a les sol·licituds",
+  'lumen.admin.dest.prowlarr': 'Configuració de Prowlarr',
+  'lumen.admin.dest.quotas': 'Quotes de sol·licituds per defecte',
+  'lumen.admin.dest.requestDefaults': 'Valors per defecte de les sol·licituds',
+  'lumen.admin.dest.defaultPermissions': "Permisos d'usuari per defecte",
+  'lumen.admin.dest.defaultCategories': "Categories d'usuari per defecte",
+  'lumen.admin.dest.radarr': 'Serveis de Radarr',
+  'lumen.admin.dest.readerDelivery': 'Enviament al lector electrònic',
+  'lumen.admin.dest.readmeabook': 'Configuració de ReadMeABook',
+  'lumen.admin.dest.setupGuide': 'Guia de configuració',
+  'lumen.admin.dest.shareRecognition': "Compartició i reconeixement d'imatges",
+  'lumen.admin.dest.softwareAcquisition': 'Adquisició de programari',
+  'lumen.admin.dest.sonarr': 'Serveis de Sonarr',
+  'lumen.admin.dest.soulseek': 'Configuració de Soulseek',
+  'lumen.admin.dest.sportarr': 'Serveis de Sportarr',
+  'lumen.admin.dest.spotifyImport':
+    'Importació de llistes de reproducció de Spotify',
+  'lumen.admin.dest.steamImport': 'Importació de la biblioteca de Steam',
+  'lumen.admin.dest.swipe': 'Configuració de «Fes lliscar»',
+  'lumen.admin.dest.tunerr': 'Configuració de Tunerr',
+  'lumen.admin.dest.users': 'Usuaris',
+  'lumen.admin.dest.whisparr': 'Serveis de Whisparr',
+  'lumen.admin.group.booksAudiobooks': 'Audiollibres i llibres',
+  'lumen.admin.group.music': 'Música',
+  'lumen.admin.group.systemServices': 'Serveis del sistema',
+  'lumen.admin.group.tvMovies': 'Sèries i pel·lícules',
+  'lumen.admin.noSettingsMatch':
+    "No s'ha trobat cap opció que coincideixi amb la cerca.",
+  'lumen.admin.open': 'Obre',
+  'lumen.admin.searchResults': 'Resultats de la cerca',
+  'lumen.admin.searchSettings': 'Cerca a la configuració',
+  'lumen.admin.settingsTools': 'Configuració i eines',
+  'lumen.admin.title': 'Administració',
+  'lumen.adminAbout.backToAccount': 'Administració',
+  'lumen.adminAbout.developmentBuild':
+    'Aquest servidor executa una compilació de desenvolupament.',
+  'lumen.adminAbout.discord': 'Discord',
+  'lumen.adminAbout.loadingServerInformation':
+    "S'està carregant la informació del servidor…",
+  'lumen.adminAbout.releaseHistory.failure':
+    "No s'ha pogut carregar l'historial de versions.",
+  'lumen.adminAbout.releaseHistory.hide': 'Amaga les versions',
+  'lumen.adminAbout.releaseHistory.loading': "S'estan carregant les versions…",
+  'lumen.adminAbout.releaseHistory.loadingNotes':
+    "S'estan carregant les notes de la versió…",
+  'lumen.adminAbout.releaseHistory.retry': 'Torna-ho a provar',
+  'lumen.adminAbout.releaseHistory.show': 'Mostra les versions',
+  'lumen.adminAbout.releaseHistory.title': 'Historial de versions',
+  'lumen.adminAbout.releaseNotes': 'Notes de la versió',
+  'lumen.adminAbout.serverInformation': 'informació del servidor',
+  'lumen.adminAbout.serverInformationTitle': 'Informació del servidor',
+  'lumen.adminAbout.supportAndReleases': 'Assistència i versions',
+  'lumen.adminAbout.unavailable': 'No disponible',
+  'lumen.adminAbout.updateAvailable': 'Actualització disponible',
+  'lumen.adminAbout.versionCheckDisabled':
+    'Comprovació de la versió desactivada',
+  'lumen.adminCaches.apiCaches': "Memòries cau d'API",
+  'lumen.adminCaches.apiDescription':
+    "SeerrNG desa a la memòria cau les respostes dels punts d'accés d'API externs per millorar el rendiment i reduir les crides repetides.",
+  'lumen.adminCaches.avatars': 'Avatars',
+  'lumen.adminCaches.cacheFlushed': "S'ha buidat {name}.",
+  'lumen.adminCaches.confirmFlush': 'Vols buidar la memòria cau?',
+  'lumen.adminCaches.diskLocation': 'Ubicació de la memòria cau al disc',
+  'lumen.adminCaches.dnsFlushed': "S'ha buidat {name}.",
+  'lumen.adminCaches.dnsDescription':
+    'SeerrNG desa les consultes DNS a la memòria cau per reduir les sol·licituds repetides quan es connecta als serveis.',
+  'lumen.adminCaches.dnsStatsDescription':
+    'Aquestes estadístiques agrupen les dades de totes les entrades de la memòria cau de DNS.',
+  'lumen.adminCaches.dnsUnavailable':
+    'Les dades de la memòria cau de DNS no estan disponibles.',
+  'lumen.adminCaches.flush': 'Buida',
+  'lumen.adminCaches.flushDnsEntry': "Esborra l'entrada DNS",
+  'lumen.adminCaches.flushFailure': "No s'ha pogut buidar aquesta memòria cau.",
+  'lumen.adminCaches.imageCaches': "Memòries cau d'imatges",
+  'lumen.adminCaches.imageDescription':
+    "Les imatges de la memòria cau es desen a l'espai d'emmagatzematge de SeerrNG.",
+  'lumen.adminCaches.loading':
+    "S'estan carregant les memòries cau del sistema…",
+  'lumen.adminCaches.metric.size': 'Mida',
+  'lumen.adminCaches.metric.cacheMaxEntries': "Màxim d'entrades",
+  'lumen.adminCaches.noApiCaches': "No hi ha memòries cau d'API.",
+  'lumen.adminCaches.noDnsEntries':
+    'No hi ha entrades a la memòria cau de DNS.',
+  'lumen.adminCaches.refresh': 'Actualitza',
+  'lumen.adminCaches.scheduledJobs': 'Tasques programades',
+  'lumen.adminCaches.systemCaches': 'memòries cau del sistema',
+  'lumen.adminCaches.title': 'Memòries cau del sistema',
+  'lumen.adminCaches.tmdbImages': 'Imatges de TMDB',
+  'lumen.adminCategories.adultEnabledNote':
+    'Per descobrir contingut per a adults, cal tenir configurat un servei Whisparr v3 i que el compte hi tingui permís. Els comptes restringits no hi poden accedir.',
+  'lumen.adminCategories.ageGateConfirmFailure':
+    "El servidor no ha confirmat que s'hagi desat la configuració del control d'edat.",
+  'lumen.adminCategories.ageGateSaveFailure':
+    "No s'ha pogut desar la configuració del control d'edat.",
+  'lumen.adminCategories.ageGateSaved':
+    "S'ha desat la configuració del control d'edat.",
+  'lumen.adminCategories.backToAccount': 'Administració',
+  'lumen.adminCategories.categoriesWhat': 'categories de contingut',
+  'lumen.adminCategories.confirmFailure':
+    "El servidor no ha confirmat que s'hagin desat les categories.",
+  'lumen.adminCategories.defaultCategoriesSaved':
+    "S'han desat les categories predeterminades.",
+  'lumen.adminCategories.defaultUserCategories':
+    'Categories predeterminades dels usuaris',
+  'lumen.adminCategories.defaultsDescription':
+    "Aquestes opcions s'apliquen als comptes que hereten els valors predeterminats. Les restriccions de categories de la instància continuen vigents.",
+  'lumen.adminCategories.loading':
+    "S'estan carregant les categories de contingut…",
+  'lumen.adminCategories.saveAgeGate': "Desa el control d'edat",
+  'lumen.adminCategories.saveCategories': 'Desa les categories',
+  'lumen.adminCategories.saveDefaultCategories':
+    'Desa les categories predeterminades',
+  'lumen.adminCategories.unavailable':
+    'La configuració de les categories no està disponible.',
+  'lumen.adminConnectionHosts.add': 'Afegeix un amfitrió',
+  'lumen.adminConnectionHosts.backToAccount': 'Administració',
+  'lumen.adminConnectionHosts.description':
+    "Desa noms d'amfitrió o adreces IP per reutilitzar-los a la configuració dels serveis. Quan reutilitzes una adreça desada, només es modifica el nom d'amfitrió o l'adreça IP, sense incloure-hi l'esquema ni el port. No es comprova l'amfitrió ni s'hi estableix cap connexió.",
+  'lumen.adminConnectionHosts.discard': 'Descarta els canvis',
+  'lumen.adminConnectionHosts.duplicateName':
+    'Els noms assignats als amfitrions desats han de ser únics.',
+  'lumen.adminConnectionHosts.empty':
+    'No hi ha cap amfitrió de connexió desat.',
+  'lumen.adminConnectionHosts.hostname': "Nom d'amfitrió",
+  'lumen.adminConnectionHosts.invalidAddress':
+    "Introdueix un nom d'amfitrió o una adreça IP vàlids que ja estiguin desats.",
+  'lumen.adminConnectionHosts.invalidHost':
+    "Introdueix un nom de fins a 64 caràcters per a l'amfitrió i un nom d'amfitrió o una adreça IP sense esquema ni port.",
+  'lumen.adminConnectionHosts.invalidPayload':
+    'Els amfitrions desats no són vàlids.',
+  'lumen.adminConnectionHosts.loadFailureTitle':
+    "No s'han pogut carregar els amfitrions de connexió",
+  'lumen.adminConnectionHosts.loading':
+    "S'estan carregant els amfitrions de connexió…",
+  'lumen.adminConnectionHosts.maximumHosts':
+    'Pots desar fins a 16 amfitrions de connexió.',
+  'lumen.adminConnectionHosts.name': 'Nom',
+  'lumen.adminConnectionHosts.portIncluded':
+    "Els noms d'amfitrió desats no poden incloure cap port.",
+  'lumen.adminConnectionHosts.remove': "Elimina l'amfitrió",
+  'lumen.adminConnectionHosts.removeHost': "Elimina l'amfitrió {index}",
+  'lumen.adminConnectionHosts.requiredFields':
+    "Cada amfitrió desat ha de tenir un nom i un nom d'amfitrió.",
+  'lumen.adminConnectionHosts.retry': 'Torna-ho a provar',
+  'lumen.adminConnectionHosts.save': 'Desa els canvis',
+  'lumen.adminConnectionHosts.saveFailure':
+    "No s'han pogut desar els amfitrions de connexió.",
+  'lumen.adminConnectionHosts.confirmFailure':
+    "No s'han pogut confirmar els amfitrions de connexió desats.",
+  'lumen.adminConnectionHosts.saved': "S'han desat els amfitrions de connexió.",
+  'lumen.adminConnectionHosts.sectionTitle': 'Amfitrions desats',
+  'lumen.adminConnectionHosts.title': 'Amfitrions de connexió',
+  'lumen.adminConnectionHosts.what': 'amfitrions de connexió',
+  'lumen.adminDiscovery.back': 'Administració',
+  'lumen.adminDiscovery.clear': 'Esborra les credencials de {provider}',
+  'lumen.adminDiscovery.configured': 'Configurat',
+  'lumen.adminDiscovery.credentials': 'credencials de descoberta',
+  'lumen.adminDiscovery.field.apiKey': "Clau d'API",
+  'lumen.adminDiscovery.field.clientId': 'ID de client',
+  'lumen.adminDiscovery.field.clientSecret': 'Secret de client',
+  'lumen.adminDiscovery.forbidden':
+    'No tens permís per canviar les credencials de les integracions.',
+  'lumen.adminDiscovery.help':
+    "Introdueix credencials noves o selecciona «Esborra» per eliminar les credencials desades d'un proveïdor. Selecciona «Desa» per aplicar els canvis.",
+  'lumen.adminDiscovery.loading':
+    "S'estan carregant les credencials de descoberta…",
+  'lumen.adminDiscovery.provider.anilist': 'AniList',
+  'lumen.adminDiscovery.provider.mdblist': 'MDBList',
+  'lumen.adminDiscovery.provider.simkl': 'Simkl',
+  'lumen.adminDiscovery.provider.trakt': 'Trakt',
+  'lumen.adminDiscovery.save': 'Desa les credencials de descoberta',
+  'lumen.adminDiscovery.confirmFailure':
+    "No s'han pogut confirmar les credencials de descoberta desades. Torna-ho a provar.",
+  'lumen.adminDiscovery.saveFailure':
+    "No s'han pogut desar les credencials de descoberta. Torna-ho a provar.",
+  'lumen.adminDiscovery.saved': "S'han desat les credencials de descoberta.",
+  'lumen.adminDiscovery.saving': "S'està desant…",
+  'lumen.adminDiscovery.title': 'Integracions de descoberta',
+  'lumen.adminDiscovery.unconfigured': 'Sense configurar',
+  'lumen.adminDownloadClients.addDownload': 'Afegeix un client de descàrrega',
+  'lumen.adminDownloadClients.addTorrent': 'Afegeix un client de BitTorrent',
+  'lumen.adminDownloadClients.addUsenet': "Afegeix un client d'Usenet",
+  'lumen.adminDownloadClients.apiKey': "Clau d'API",
+  'lumen.adminDownloadClients.apiToken': "Testimoni d'API",
+  'lumen.adminDownloadClients.clientType': 'Tipus de client',
+  'lumen.adminDownloadClients.discardChanges': 'Descarta els canvis',
+  'lumen.adminDownloadClients.hostname': "Nom d'amfitrió",
+  'lumen.adminDownloadClients.lastCheckFailed':
+    'L’última comprovació ha fallat.',
+  'lumen.adminDownloadClients.lastCheckPassed':
+    'L’última comprovació s’ha superat.',
+  'lumen.adminDownloadClients.loadFailureTitle':
+    'No s’ha pogut carregar la configuració dels clients de descàrrega',
+  'lumen.adminDownloadClients.loading':
+    'S’està carregant la configuració dels clients de descàrrega…',
+  'lumen.adminDownloadClients.name': 'Nom',
+  'lumen.adminDownloadClients.newClient': 'Client de descàrrega nou',
+  'lumen.adminDownloadClients.noClients':
+    'No hi ha cap client de descàrrega configurat.',
+  'lumen.adminDownloadClients.pageTitle':
+    'Configuració dels clients de descàrrega',
+  'lumen.adminDownloadClients.password': 'Contrasenya',
+  'lumen.adminDownloadClients.port': 'Port',
+  'lumen.adminDownloadClients.profile.both': 'Usenet i torrents',
+  'lumen.adminDownloadClients.profile.torrent': 'Torrents',
+  'lumen.adminDownloadClients.profile.usenet': 'Usenet',
+  'lumen.adminDownloadClients.readLiveProgress':
+    'Consulta el progrés en temps real',
+  'lumen.adminDownloadClients.refreshInterval':
+    'Interval d’actualització (segons)',
+  'lumen.adminDownloadClients.removeClient': 'Suprimeix el client',
+  'lumen.adminDownloadClients.removeSavedCredential':
+    'Suprimeix la credencial desada',
+  'lumen.adminDownloadClients.saveChanges': 'Desa els canvis',
+  'lumen.adminDownloadClients.saveFailure':
+    'No s’ha pogut actualitzar la configuració dels clients de descàrrega.',
+  'lumen.adminDownloadClients.confirmFailure':
+    'No s’ha pogut confirmar la configuració desada dels clients de descàrrega.',
+  'lumen.adminDownloadClients.savedCredential': 'Credencial desada',
+  'lumen.adminDownloadClients.sectionTitle':
+    'Progrés de les descàrregues en temps real',
+  'lumen.adminDownloadClients.settingsSaved':
+    'S’ha desat la configuració dels clients de descàrrega.',
+  'lumen.adminDownloadClients.setupProfile':
+    'Perfil de configuració de les descàrregues',
+  'lumen.adminDownloadClients.testClient': 'Prova el client',
+  'lumen.adminDownloadClients.testConnected':
+    'S’ha establert la connexió amb {client}.',
+  'lumen.adminDownloadClients.testConnectedVersion':
+    'S’ha establert la connexió amb {client} ({version}).',
+  'lumen.adminDownloadClients.urlBase': 'URL base',
+  'lumen.adminDownloadClients.useHttps': 'Utilitza HTTPS',
+  'lumen.adminDownloadClients.username': 'Nom d’usuari',
+  'lumen.adminGeneral.apiKey.confirmBody':
+    'La clau actual deixarà de funcionar immediatament. Actualitza les integracions que la facin servir.',
+  'lumen.adminGeneral.apiKey.confirmFailure':
+    'No s’ha pogut confirmar la nova clau d’API.',
+  'lumen.adminGeneral.apiKey.confirmTitle':
+    'Vols regenerar la clau d’API de l’aplicació?',
+  'lumen.adminGeneral.apiKey.copied':
+    'S’ha copiat la clau d’API de l’aplicació.',
+  'lumen.adminGeneral.apiKey.copy': 'Copia la clau',
+  'lumen.adminGeneral.apiKey.copyFallback':
+    'Mostra la clau per copiar-la manualment.',
+  'lumen.adminGeneral.apiKey.hide': 'Amaga la clau',
+  'lumen.adminGeneral.apiKey.keepCurrent': 'Conserva la clau actual',
+  'lumen.adminGeneral.apiKey.label': 'Clau d’API',
+  'lumen.adminGeneral.apiKey.regenerate': 'Regenera la clau',
+  'lumen.adminGeneral.apiKey.regenerateFailure':
+    "No s'ha pogut regenerar la clau d'API.",
+  'lumen.adminGeneral.apiKey.regenerated':
+    "S'ha regenerat la clau d'API de l'aplicació.",
+  'lumen.adminGeneral.apiKey.reveal': 'Mostra la clau',
+  'lumen.adminGeneral.apiKey.title': "Clau d'API de l'aplicació",
+  'lumen.adminGeneral.application': 'Aplicació',
+  'lumen.adminGeneral.applicationSettings': "configuració de l'aplicació",
+  'lumen.adminGeneral.applicationUrlHelp':
+    'Adreça pública que SeerrNG fa servir als enllaços que envia.',
+  'lumen.adminGeneral.availabilityDistinguish':
+    'Distingeix la disponibilitat compartida',
+  'lumen.adminGeneral.availabilityHide': 'Amaga la disponibilitat compartida',
+  'lumen.adminGeneral.availabilityShow':
+    'Mostra la disponibilitat per a tothom',
+  'lumen.adminGeneral.backToAccount': 'Administració',
+  'lumen.adminGeneral.bundledLumen': 'Lumen integrat',
+  'lumen.adminGeneral.companionUrl': 'URL de Lumen Companion',
+  'lumen.adminGeneral.confirmFailure':
+    "No s'ha pogut confirmar la configuració desada de l'aplicació.",
+  'lumen.adminGeneral.defaultInterface': 'Interfície predeterminada',
+  'lumen.adminGeneral.downloadMappings.confirmFailure':
+    "No s'han pogut confirmar les correspondències de rutes desades.",
+  'lumen.adminGeneral.downloadMappings.field':
+    'Correspondències de rutes de biblioteques',
+  'lumen.adminGeneral.downloadMappings.help':
+    "Introdueix una matriu JSON. Cada correspondència ha d'incloure serviceType, remoteRoot i localRoot i, opcionalment, serviceId. Fes servir directoris arrel tan específics com sigui possible: SeerrNG només ofereix fitxers que, un cop resolta la ruta, són dins d'un dels directoris arrel configurats.",
+  'lumen.adminGeneral.downloadMappings.jsonError':
+    'Introdueix una matriu JSON amb un màxim de 100 correspondències de rutes.',
+  'lumen.adminGeneral.downloadMappings.saveButton':
+    'Desa les correspondències de rutes',
+  'lumen.adminGeneral.downloadMappings.saveFailure':
+    "No s'han pogut desar les correspondències de rutes de biblioteques.",
+  'lumen.adminGeneral.downloadMappings.saved':
+    "S'han desat les correspondències de rutes de biblioteques.",
+  'lumen.adminGeneral.downloadMappings.title': 'Descàrrega de còpies',
+  'lumen.adminGeneral.field.applicationTitle': "Títol de l'aplicació",
+  'lumen.adminGeneral.field.applicationUrl': "URL de l'aplicació",
+  'lumen.adminGeneral.field.youtubeUrl': 'URL del tràiler a YouTube',
+  'lumen.adminGeneral.fullSeerr': 'SeerrNG complet',
+  'lumen.adminGeneral.help.cacheImages':
+    'Serveix les imatges compatibles a través del servidor de SeerrNG i desa-les a la memòria cau.',
+  'lumen.adminGeneral.help.enforceDefaultFrontend':
+    "Fes servir l'opció predeterminada de la instància encara que el navegador recordi una altra tria.",
+  'lumen.adminGeneral.help.jellyfinQuickConnectOnly':
+    "Fes servir Quick Connect per iniciar sessió a Jellyfin i desactiva l'inici de sessió amb contrasenya o amb connectors de Jellyfin.",
+  'lumen.adminGeneral.help.localLogin':
+    "Permet que els usuaris iniciïn sessió amb l'adreça electrònica i la contrasenya de SeerrNG.",
+  'lumen.adminGeneral.help.lockLumenForNonAdmins':
+    "Redirigeix al Lumen integrat les visites a les pàgines clàssiques de SeerrNG si no s'ha iniciat sessió o si l'usuari no és administrador, i amaga els enllaços a SeerrNG a la pàgina d'inici de sessió.",
+  'lumen.adminGeneral.help.mediaServerLogin':
+    'Permet que els usuaris iniciïn sessió amb el compte vinculat del servidor multimèdia.',
+  'lumen.adminGeneral.help.newPlexLogin':
+    "Permet que els usuaris del servidor multimèdia que compleixin els requisits iniciïn sessió sense haver d'importar abans els seus comptes.",
+  'lumen.adminGeneral.help.versionCheck':
+    'Comprova automàticament a GitHub si hi ha versions noves.',
+  'lumen.adminGeneral.keepSignIn':
+    "Mantén activat com a mínim un mètode d'inici de sessió.",
+  'lumen.adminGeneral.loadFailure':
+    "No s'ha pogut carregar la configuració de l'aplicació.",
+  'lumen.adminGeneral.loading':
+    "S'està carregant la configuració de l'aplicació…",
+  'lumen.adminGeneral.mediaCategories': 'Categories de contingut',
+  'lumen.adminGeneral.mediaServerPasswordNeeded':
+    'Els usuaris que inicien sessió amb el compte del servidor multimèdia necessiten una contrasenya de SeerrNG per poder iniciar sessió.',
+  'lumen.adminGeneral.otherAvailability': 'Disponibilitat per a altres usuaris',
+  'lumen.adminGeneral.otherAvailabilityHelp':
+    'Tria com es mostra la disponibilitat quan l’usuari que la consulta no té cap sol·licitud aprovada ni completada per a aquella còpia.',
+  'lumen.adminGeneral.permissions.adminWarning':
+    'Aquesta configuració per defecte concedeix accés complet d’administrador.',
+  'lumen.adminGeneral.permissions.confirmBody':
+    'Els comptes nous que facin servir la configuració per defecte de la instància rebran aquests permisos.',
+  'lumen.adminGeneral.permissions.confirmFailure':
+    'No s’han pogut confirmar els permisos per defecte desats.',
+  'lumen.adminGeneral.permissions.confirmTitle':
+    'Vols desar els permisos per defecte?',
+  'lumen.adminGeneral.permissions.edit': 'Edita els permisos per defecte',
+  'lumen.adminGeneral.permissions.goBack': 'Torna enrere',
+  'lumen.adminGeneral.permissions.group': 'Permisos per defecte',
+  'lumen.adminGeneral.permissions.help':
+    'SeerrNG assigna aquests permisos als comptes nous que fan servir la configuració per defecte de la instància.',
+  'lumen.adminGeneral.permissions.save': 'Desa els permisos per defecte',
+  'lumen.adminGeneral.permissions.saveFailure':
+    'No s’han pogut desar els permisos per defecte.',
+  'lumen.adminGeneral.permissions.saved':
+    'S’han desat els permisos per defecte.',
+  'lumen.adminGeneral.permissions.title': 'Permisos d’usuari per defecte',
+  'lumen.adminGeneral.quotas.categoriesLink': 'Categories d’usuari per defecte',
+  'lumen.adminGeneral.quotas.category.adult': 'Adults',
+  'lumen.adminGeneral.quotas.category.book': 'Llibres',
+  'lumen.adminGeneral.quotas.category.comic': 'Còmics',
+  'lumen.adminGeneral.quotas.category.magazine': 'Revistes',
+  'lumen.adminGeneral.quotas.category.movie': 'Pel·lícules',
+  'lumen.adminGeneral.quotas.category.music': 'Música',
+  'lumen.adminGeneral.quotas.category.software': 'Programari',
+  'lumen.adminGeneral.quotas.category.tv': 'Sèries',
+  'lumen.adminGeneral.quotas.categoryLabel': 'Tipus de contingut de la quota',
+  'lumen.adminGeneral.quotas.confirmFailure':
+    'No s’ha pogut confirmar la quota per defecte desada.',
+  'lumen.adminGeneral.quotas.help':
+    'Les quotes per defecte s’apliquen als comptes que no tenen una quota personalitzada. Un límit de 0 permet fer sol·licituds il·limitades. Si el límit és superior a 0 i la quota és de 0 dies, es compten totes les sol·licituds, independentment de quan s’hagin fet.',
+  'lumen.adminGeneral.quotas.permissionsLink': 'Permisos d’usuari per defecte',
+  'lumen.adminGeneral.quotas.quotaDays': 'Dies de la quota',
+  'lumen.adminGeneral.quotas.quotaLimit': 'Límit de sol·licituds',
+  'lumen.adminGeneral.quotas.save': 'Desa la quota per defecte',
+  'lumen.adminGeneral.quotas.saveFailure':
+    'No s’ha pogut desar la quota per defecte.',
+  'lumen.adminGeneral.quotas.saved':
+    'S’ha desat la quota de sol·licituds per defecte.',
+  'lumen.adminGeneral.quotas.title': 'Quotes de sol·licituds per defecte',
+  'lumen.adminGeneral.requestDefaults.title':
+    'Configuració per defecte de les sol·licituds',
+  'lumen.adminGeneral.requestSettings.confirmFailure':
+    'No s’ha pogut confirmar la configuració desada de les sol·licituds.',
+  'lumen.adminGeneral.requestSettings.enableSpecialEpisodes':
+    'Permet sol·licitar episodis especials',
+  'lumen.adminGeneral.requestSettings.enableSpecialEpisodesHelp':
+    'Inclou els episodis especials quan els usuaris triïn les temporades que volen sol·licitar.',
+  'lumen.adminGeneral.requestSettings.loading':
+    'S’està carregant la configuració de sol·licituds de la instància…',
+  'lumen.adminGeneral.requestSettings.partialRequestsEnabled':
+    'Permet sol·licitar sèries parcialment',
+  'lumen.adminGeneral.requestSettings.partialRequestsEnabledHelp':
+    'Permet que els usuaris sol·licitin temporades d’una sèrie per separat.',
+  'lumen.adminGeneral.requestSettings.saveButton':
+    'Desa la configuració de sol·licituds de la instància',
+  'lumen.adminGeneral.requestSettings.saveFailure':
+    'No s’ha pogut desar la configuració de sol·licituds de la instància. Torna-ho a provar.',
+  'lumen.adminGeneral.requestSettings.saved':
+    'S’ha desat la configuració de sol·licituds de la instància.',
+  'lumen.adminGeneral.requestSettings.what': 'configuració de sol·licituds',
+  'lumen.adminGeneral.requestSettings.title':
+    'Configuració de sol·licituds de la instància',
+  'lumen.adminGeneral.requestSettings.trackEpisodeAvailability':
+    'Fes un seguiment de la disponibilitat de cada episodi',
+  'lumen.adminGeneral.requestSettings.trackEpisodeAvailabilityHelp':
+    'Registra els fitxers dels episodis durant les exploracions de Sonarr, Plex, Jellyfin i Emby. El seguiment amb Sonarr requereix TheTVDB. Fes coincidir la numeració dels episodis de cada biblioteca de sèries amb la del seu proveïdor de metadades.',
+  'lumen.adminGeneral.saveButton': 'Desa la configuració de l’aplicació',
+  'lumen.adminGeneral.saveFailure':
+    'No s’ha pogut desar la configuració de l’aplicació.',
+  'lumen.adminGeneral.saved': 'S’ha desat la configuració de l’aplicació.',
+  'lumen.adminGeneral.spotify.clientIdHelp':
+    'Crea una aplicació al tauler de desenvolupadors de Spotify i copia’n l’identificador de client.',
+  'lumen.adminGeneral.spotify.clientSecretHelp':
+    'SeerrNG desa el secret de client de Spotify i no el torna a mostrar mai sencer.',
+  'lumen.adminGeneral.spotify.confirmFailure':
+    'No s’han pogut confirmar les credencials de Spotify desades.',
+  'lumen.adminGeneral.spotify.removeSecret':
+    'Elimina el secret de Spotify desat',
+  'lumen.adminGeneral.spotify.saveButton': 'Desa les credencials de Spotify',
+  'lumen.adminGeneral.spotify.saveFailure':
+    'No s’han pogut desar les credencials de Spotify.',
+  'lumen.adminGeneral.spotify.saved': 'S’han desat les credencials de Spotify.',
+  'lumen.adminGeneral.spotify.secretSaved':
+    'Ja hi ha un secret desat. Deixa el camp en blanc per conservar-lo.',
+  'lumen.adminGeneral.spotify.title':
+    'Importació de llistes de reproducció de Spotify',
+  'lumen.adminGeneral.standaloneLumen': 'Lumen independent',
+  'lumen.adminGeneral.switch.cacheImages': 'Desa les imatges a la memòria cau',
+  'lumen.adminGeneral.switch.enforceDefaultFrontend':
+    'Força l’ús de la interfície predeterminada',
+  'lumen.adminGeneral.switch.jellyfinQuickConnectOnly':
+    'Requereix Jellyfin Quick Connect',
+  'lumen.adminGeneral.switch.localLogin': 'Inici de sessió local',
+  'lumen.adminGeneral.switch.lockLumenForNonAdmins':
+    'Limita a Lumen els usuaris que no són administradors',
+  'lumen.adminGeneral.switch.mediaServerLogin':
+    'Inici de sessió amb el servidor multimèdia',
+  'lumen.adminGeneral.switch.newPlexLogin':
+    'Permet l’accés a usuaris nous del servidor multimèdia',
+  'lumen.adminGeneral.switch.versionCheck': 'Comprovació de versió',
+  'lumen.adminGeneral.title': 'Configuració general',
+  'lumen.adminGeneral.youtubeUrlHelp':
+    'Prefix d’URL opcional per a un reproductor de YouTube allotjat en un servidor propi. SeerrNG hi afegeix l’identificador del vídeo.',
+  'lumen.adminJobs.backToAccount': 'Administració',
+  'lumen.adminJobs.cancelEditing': 'Cancel·la l’edició',
+  'lumen.adminJobs.cancellationUnavailable': 'No es pot cancel·lar',
+  'lumen.adminJobs.cronSchedule': 'Programació cron',
+  'lumen.adminJobs.disableSchedule': 'Desactiva la programació',
+  'lumen.adminJobs.editSchedule': 'Edita la programació',
+  'lumen.adminJobs.empty': 'No hi ha cap tasca programada.',
+  'lumen.adminJobs.enableSchedule': 'Activa la programació',
+  'lumen.adminJobs.frequency.atSeconds': 'Als segons 0 i 45 de cada minut',
+  'lumen.adminJobs.frequency.custom': 'Programació personalitzada',
+  'lumen.adminJobs.frequency.daily': 'Cada dia a la 01:00',
+  'lumen.adminJobs.frequency.days.few': 'Cada {count} dies del mes',
+  'lumen.adminJobs.frequency.days.many': 'Cada {count} dies del mes',
+  'lumen.adminJobs.frequency.days.one': 'Cada {count} dia del mes',
+  'lumen.adminJobs.frequency.days.other': 'Cada {count} dies del mes',
+  'lumen.adminJobs.frequency.days.two': 'Cada {count} dies del mes',
+  'lumen.adminJobs.frequency.hours.few': 'Cada {count} hores',
+  'lumen.adminJobs.frequency.hours.many': 'Cada {count} hores',
+  'lumen.adminJobs.frequency.hours.one': 'Cada {count} hora',
+  'lumen.adminJobs.frequency.hours.other': 'Cada {count} hores',
+  'lumen.adminJobs.frequency.hours.two': 'Cada {count} hores',
+  'lumen.adminJobs.frequency.label': 'Freqüència',
+  'lumen.adminJobs.frequency.minutes.few': 'Cada {count} minuts',
+  'lumen.adminJobs.frequency.minutes.many': 'Cada {count} minuts',
+  'lumen.adminJobs.frequency.minutes.one': 'Cada {count} minut',
+  'lumen.adminJobs.frequency.minutes.other': 'Cada {count} minuts',
+  'lumen.adminJobs.frequency.minutes.two': 'Cada {count} minuts',
+  'lumen.adminJobs.frequency.seconds.few': 'Cada {count} segons',
+  'lumen.adminJobs.frequency.seconds.many': 'Cada {count} segons',
+  'lumen.adminJobs.frequency.seconds.one': 'Cada {count} segon',
+  'lumen.adminJobs.frequency.seconds.other': 'Cada {count} segons',
+  'lumen.adminJobs.frequency.seconds.two': 'Cada {count} segons',
+  'lumen.adminJobs.confirmFailure':
+    "No s'ha pogut confirmar la programació desada. Torna-ho a provar.",
+  'lumen.adminJobs.goBack': 'Torna enrere',
+  'lumen.adminJobs.idle': 'En espera',
+  'lumen.adminJobs.loading': "S'estan carregant les tasques programades…",
+  'lumen.adminJobs.nextRun': 'Pròxima execució: {date}',
+  'lumen.adminJobs.refresh': 'Actualitza',
+  'lumen.adminJobs.running': 'En curs',
+  'lumen.adminJobs.saveSchedule': 'Desa la programació',
+  'lumen.adminJobs.scheduledJobs': 'tasques programades',
+  'lumen.adminJobs.scheduleSaved': "S'ha desat la programació.",
+  'lumen.adminJobs.systemCaches': 'Memòries cau del sistema',
+  'lumen.adminJobs.title': 'Tasques programades',
+  'lumen.adminJobs.updateFailure': "No s'ha pogut actualitzar la tasca.",
+  'lumen.adminLogs.backToAccount': 'Administració',
+  'lumen.adminLogs.copyFailure': "No s'ha pogut copiar l'entrada del registre.",
+  'lumen.adminLogs.level.debug': 'Depuració i nivells superiors',
+  'lumen.adminLogs.level.error': 'Només errors',
+  'lumen.adminLogs.level.info': 'Informació i nivells superiors',
+  'lumen.adminLogs.level.warn': 'Avisos i errors',
+  'lumen.adminLogs.liveRefresh': 'Actualització en directe',
+  'lumen.adminLogs.loading': 'S’estan carregant els registres del sistema…',
+  'lumen.adminLogs.logLocation':
+    'També pots consultar aquests registres directament a stdout o al fitxer de registre:',
+  'lumen.adminLogs.nextPage': 'Pàgina següent',
+  'lumen.adminLogs.noResults':
+    'Cap registre no coincideix amb aquests filtres.',
+  'lumen.adminLogs.showAll': 'Mostra tots els registres',
+  'lumen.adminLogs.page': 'Pàgina {page}',
+  'lumen.adminLogs.pageSize': 'Registres per pàgina',
+  'lumen.adminLogs.previousPage': 'Pàgina anterior',
+  'lumen.adminLogs.refresh': 'Actualitza',
+  'lumen.adminLogs.search': 'Cerca',
+  'lumen.adminLogs.systemLogs': 'registres del sistema',
+  'lumen.adminLogs.title': 'Registres del sistema',
+  'lumen.adminMediaLibraries.administration': 'Administració',
+  'lumen.adminMediaLibraries.audiobooks': 'Audiollibres',
+  'lumen.adminMediaLibraries.automatic': 'Automàtic',
+  'lumen.adminMediaLibraries.cancelScan': 'Cancel·la l’escaneig',
+  'lumen.adminMediaLibraries.configureServer':
+    'Configura un servidor multimèdia per gestionar-ne les biblioteques.',
+  'lumen.adminMediaLibraries.disableAll': 'Desactiva-les totes',
+  'lumen.adminMediaLibraries.enableAll': 'Activa-les totes',
+  'lumen.adminMediaLibraries.enableLibrary': 'Activa {name}',
+  'lumen.adminMediaLibraries.enabled': 'Activada',
+  'lumen.adminMediaLibraries.episodeOrder': 'Ordre dels episodis',
+  'lumen.adminMediaLibraries.episodeOrderFor': 'Ordre dels episodis de {name}',
+  'lumen.adminMediaLibraries.fullScan': 'Escaneig complet de les biblioteques',
+  'lumen.adminMediaLibraries.libraries': 'biblioteques del servidor multimèdia',
+  'lumen.adminMediaLibraries.libraryType': 'Tipus de biblioteca',
+  'lumen.adminMediaLibraries.libraryTypeFor': 'Tipus de biblioteca de {name}',
+  'lumen.adminMediaLibraries.loadLibrariesFailure':
+    'No s’han pogut carregar les biblioteques del servidor multimèdia',
+  'lumen.adminMediaLibraries.loadSettingsFailure':
+    'No s’ha pogut carregar la configuració del servidor multimèdia',
+  'lumen.adminMediaLibraries.loadingLibraries':
+    'S’estan carregant les biblioteques…',
+  'lumen.adminMediaLibraries.loadingServer':
+    'S’està carregant el servidor multimèdia…',
+  'lumen.adminMediaLibraries.noLibraries':
+    'No s’ha trobat cap biblioteca. Actualitza la llista de biblioteques després de configurar el servidor.',
+  'lumen.adminMediaLibraries.noScan': 'No hi ha cap escaneig en curs.',
+  'lumen.adminMediaLibraries.pageTitle': 'Biblioteques del servidor multimèdia',
+  'lumen.adminMediaLibraries.providerLibraries': 'Biblioteques de {provider}',
+  'lumen.adminMediaLibraries.refreshLibraries': 'Actualitza les biblioteques',
+  'lumen.adminMediaLibraries.scanCancelRequested':
+    'S’ha demanat cancel·lar l’escaneig.',
+  'lumen.adminMediaLibraries.scanStartRequested':
+    'S’ha demanat iniciar l’escaneig.',
+  'lumen.adminMediaLibraries.scanStatus': 'estat de l’escaneig',
+  'lumen.adminMediaLibraries.scanStatusFailure':
+    'No s’ha pogut carregar l’estat de l’escaneig',
+  'lumen.adminMediaLibraries.scanning':
+    'Escanejant{library} · {progress} de {total}',
+  'lumen.adminMediaLibraries.settings': 'configuració del servidor multimèdia',
+  'lumen.adminMediaLibraries.settingsUpdated':
+    'S’ha actualitzat la configuració de la biblioteca.',
+  'lumen.adminMediaLibraries.confirmFailure':
+    'No s’ha pogut confirmar la configuració desada de la biblioteca multimèdia. Mantén l’estat actual i torna-ho a provar.',
+  'lumen.adminMediaLibraries.startScan': 'Inicia un escaneig complet',
+  'lumen.adminMediaLibraries.tautulliLoadFailure':
+    'No s’ha pogut carregar la configuració de Tautulli',
+  'lumen.adminMediaLibraries.tautulliSettings': 'configuració de Tautulli',
+  'lumen.adminMediaLibraries.type.book': 'Llibres',
+  'lumen.adminMediaLibraries.type.movie': 'Pel·lícules',
+  'lumen.adminMediaLibraries.type.music': 'Música',
+  'lumen.adminMediaLibraries.type.show': 'Sèries',
+  'lumen.adminMediaLibraries.typeUpdated':
+    'S’ha actualitzat el tipus de biblioteca.',
+  'lumen.adminNetwork.ackRequired':
+    'Abans d’activar l’inici de sessió per HTTP, confirma que entens que les sessions iniciades per HTTP es poden interceptar.',
+  'lumen.adminNetwork.clearProxyPassword':
+    'Esborra la contrasenya desada del servidor intermediari',
+  'lumen.adminNetwork.confirmFailure':
+    'No s’ha pogut confirmar la configuració de xarxa desada.',
+  'lumen.adminNetwork.currentIpRequired':
+    'Inclou l’adreça IP actual del client a les xarxes permeses abans d’activar o modificar aquesta restricció.',
+  'lumen.adminNetwork.differentHttpsPort':
+    'El port HTTPS ha de ser diferent del port HTTP.',
+  'lumen.adminNetwork.loadFailure':
+    'No s’ha pogut carregar la configuració de xarxa',
+  'lumen.adminNetwork.loadTransportFailure':
+    'No s’ha pogut carregar l’estat del transport',
+  'lumen.adminNetwork.loading': 'S’està carregant la configuració de xarxa…',
+  'lumen.adminNetwork.outboundProxy': 'Servidor intermediari de sortida',
+  'lumen.adminNetwork.passwordHelp':
+    'Deixa el camp en blanc per conservar la contrasenya desada.',
+  'lumen.adminNetwork.proxyRequired':
+    'Introdueix el nom d’amfitrió i el port del servidor intermediari abans d’activar-lo.',
+  'lumen.adminNetwork.retry': 'Torna-ho a provar',
+  'lumen.adminNetwork.save': 'Desa la configuració de xarxa',
+  'lumen.adminNetwork.saved':
+    'S’ha desat la configuració de xarxa. Reinicia SeerrNG per aplicar els canvis que afecten l’arrencada del servidor.',
+  'lumen.adminNetwork.tlsUnavailable':
+    'Els controls de transport no estaran disponibles fins que es carregui la configuració en temps d’execució.',
+  'lumen.adminNetwork.whatNetwork': 'configuració de xarxa',
+  'lumen.adminNetwork.whatTransport': 'estat del transport',
+  'lumen.adminNotifications.allChannels': 'Tots els canals',
+  'lumen.adminNotifications.authentication': 'Autenticació',
+  'lumen.adminNotifications.backToAccount': 'Administració',
+  'lumen.adminNotifications.channelCredentialsRequired':
+    'Configura les credencials i la destinació del canal abans d’activar o provar les notificacions.',
+  'lumen.adminNotifications.channels': 'Canals de notificació',
+  'lumen.adminNotifications.clearField': 'Esborra {field}',
+  'lumen.adminNotifications.credentialSaved':
+    'S’ha desat la credencial. Introdueix-ne una de nova o esborra-la.',
+  'lumen.adminNotifications.headerName': 'Nom de la capçalera {number}',
+  'lumen.adminNotifications.headerValue': 'Valor de la capçalera {number}',
+  'lumen.adminNotifications.loadChannelFailure':
+    "No s'ha pogut carregar la configuració de {channel}.",
+  'lumen.adminNotifications.loadPushoverSoundsFailure':
+    "No s'han pogut carregar els sons de Pushover.",
+  'lumen.adminNotifications.none': 'Cap',
+  'lumen.adminNotifications.notificationEvents': 'Esdeveniments de notificació',
+  'lumen.adminNotifications.notificationLocale': 'Idioma de les notificacions',
+  'lumen.adminNotifications.retry': 'Torna-ho a provar',
+  'lumen.adminNotifications.saveChannel': 'Desa la configuració de {channel}',
+  'lumen.adminNotifications.savedValue': 'Valor desat',
+  'lumen.adminNotifications.confirmFailure':
+    "No s'ha pogut confirmar la configuració de notificacions desada. Torna-ho a provar.",
+  'lumen.adminNotifications.sendTest': 'Envia una prova de {channel}',
+  'lumen.adminNotifications.testDeliveryWebPush':
+    'Per enviar una notificació de prova, cal que tinguis un navegador subscrit a Web Push amb el teu compte.',
+  'lumen.adminNotifications.title': 'Notificacions de la instància',
+  'lumen.adminNotifications.unknownChannel':
+    'Canal de notificacions desconegut.',
+  'lumen.adminNotifications.validJson':
+    'Introdueix dades en format JSON vàlid.',
+  'lumen.adminProwlarr.assignedCount': '{category} · {count} assignats',
+  'lumen.adminProwlarr.availableCategories':
+    'Categories disponibles de Prowlarr',
+  'lumen.adminProwlarr.backToYou': 'Administració',
+  'lumen.adminProwlarr.categoryIdsLabel':
+    'Identificadors de categoria de {category}',
+  'lumen.adminProwlarr.connectionHeading': 'Connexió',
+  'lumen.adminProwlarr.connectionTested':
+    "S'ha provat la connexió amb Prowlarr.",
+  'lumen.adminProwlarr.coverageSummary':
+    'Es pot cercar en {enabled} de {total} indexadors.',
+  'lumen.adminProwlarr.disabled': 'Desactivat',
+  'lumen.adminProwlarr.indexer': 'Indexador {id}',
+  'lumen.adminProwlarr.indexerCount': '{count} indexadors',
+  'lumen.adminProwlarr.invalidSettings':
+    "Comprova el port, els límits de cerca, els identificadors de categoria i les assignacions d'indexadors.",
+  'lumen.adminProwlarr.loadingIndexers': "S'estan carregant els indexadors…",
+  'lumen.adminProwlarr.loadingSettings':
+    "S'està carregant la configuració de Prowlarr…",
+  'lumen.adminProwlarr.savedApiKeyPlaceholder': 'Clau desada',
+  'lumen.adminProwlarr.searchEnabled': 'Cerca activada',
+  'lumen.adminProwlarr.searchLimitLabel': 'Límit de cerca de {indexer}',
+  'lumen.adminProwlarr.searchUnavailable': 'Cerca no disponible',
+  'lumen.adminProwlarr.version': 'Versió {version}.',
+  'lumen.adminReaderDelivery.connected':
+    "S'ha establert la connexió amb {provider}. Prestatgeries existents trobades: {count}.",
+  'lumen.adminReaderDelivery.discardChanges': 'Descarta els canvis',
+  'lumen.adminReaderDelivery.field.password': 'Contrasenya de {provider}',
+  'lumen.adminReaderDelivery.bookorbitApiKey': "Clau d'API de BookOrbit",
+  'lumen.adminReaderDelivery.clearBookorbitApiKey':
+    "Esborra la clau d'API de BookOrbit",
+  'lumen.adminReaderDelivery.field.url': 'URL de {provider}',
+  'lumen.adminReaderDelivery.field.username': "Nom d'usuari de {provider}",
+  'lumen.adminReaderDelivery.items': 'Elements',
+  'lumen.adminReaderDelivery.keepShelf': 'Conserva el prestatge',
+  'lumen.adminReaderDelivery.koboCollection': 'Col·lecció de Kobo',
+  'lumen.adminReaderDelivery.koboShelf': 'Prestatge de Kobo',
+  'lumen.adminReaderDelivery.koboStatus.disabled': 'Desactivat',
+  'lumen.adminReaderDelivery.koboStatus.error': 'Requereix atenció',
+  'lumen.adminReaderDelivery.koboStatus.pending': "S'està actualitzant",
+  'lumen.adminReaderDelivery.koboStatus.ready': 'A punt',
+  'lumen.adminReaderDelivery.komgaReader': 'Lector de còmics Komga',
+  'lumen.adminReaderDelivery.loadSettingsFailure':
+    "No s'ha pogut carregar la configuració de lectura",
+  'lumen.adminReaderDelivery.loadShelvesFailure':
+    "No s'han pogut carregar els prestatges de lectura gestionats",
+  'lumen.adminReaderDelivery.loadingSettings':
+    "S'està carregant la configuració de lectura…",
+  'lumen.adminReaderDelivery.loadingShelves':
+    "S'estan carregant els prestatges…",
+  'lumen.adminReaderDelivery.managedShelves':
+    'Prestatges de lectura gestionats',
+  'lumen.adminReaderDelivery.noShelves':
+    'No hi ha cap prestatge de lectura gestionat.',
+  'lumen.adminReaderDelivery.opdsCatalog': 'Catàleg OPDS de {provider}',
+  'lumen.adminReaderDelivery.pageTitle': 'Enviament a lectors',
+  'lumen.adminReaderDelivery.preferences': "Preferències d'enviament",
+  'lumen.adminReaderDelivery.preferredApp': 'Aplicació de lectura preferida',
+  'lumen.adminReaderDelivery.previewMatches': 'Previsualitza les coincidències',
+  'lumen.adminReaderDelivery.private': 'Privat',
+  'lumen.adminReaderDelivery.removeSavedCredentials':
+    'Elimina les credencials desades de {provider}',
+  'lumen.adminReaderDelivery.removeShelf': 'Elimina el prestatge',
+  'lumen.adminReaderDelivery.removeShelfConfirmFailure':
+    "No s'ha pogut confirmar que s'hagi eliminat el prestatge gestionat. Deixa oberta aquesta finestra i torna-ho a provar.",
+  'lumen.adminReaderDelivery.removeShelfBody':
+    "S'eliminarà el prestatge de lectura. Es conservaran els fitxers de la biblioteca.",
+  'lumen.adminReaderDelivery.removeShelfTitle': 'Vols eliminar {name}?',
+  'lumen.adminReaderDelivery.removeShelfWithKobo':
+    "S'eliminaran el prestatge de lectura i la col·lecció de Kobo associada. Es conservaran els fitxers de la biblioteca.",
+  'lumen.adminReaderDelivery.saveFailure':
+    "No s'ha pogut desar la configuració de lectura.",
+  'lumen.adminReaderDelivery.saveSettings': 'Desa la configuració de lectura',
+  'lumen.adminReaderDelivery.savedCredential': 'Credencial desada',
+  'lumen.adminReaderDelivery.settingsSaved':
+    "S'ha desat la configuració de lectura.",
+  'lumen.adminReaderDelivery.shared': 'Compartit',
+  'lumen.adminReaderDelivery.status.error': 'Requereix atenció',
+  'lumen.adminReaderDelivery.status.pending': "S'està actualitzant",
+  'lumen.adminReaderDelivery.status.ready': 'A punt',
+  'lumen.adminReaderDelivery.testGroupingAccess':
+    "Comprova l'accés a les agrupacions de {provider}",
+  'lumen.adminReaders.actionFailed':
+    "No s'ha pogut completar l'acció de {service}.",
+  'lumen.adminReaders.apiKey': "Clau d'API",
+  'lumen.adminReaders.audiobookLibrary': "Biblioteca d'audiollibres",
+  'lumen.adminReaders.basePath': 'Ruta base',
+  'lumen.adminReaders.chooseLibrary': 'Tria una biblioteca',
+  'lumen.adminReaders.confirmDisconnect': 'Vols desconnectar {service}?',
+  'lumen.adminReaders.confirmDisconnectAudiobookshelf':
+    'Vols desconnectar {service}? Se suprimirà la informació de disponibilitat i els enllaços de reproducció que proporciona aquesta biblioteca.',
+  'lumen.adminReaders.confirmDisconnectButton': 'Confirma la desconnexió',
+  'lumen.adminReaders.connection': 'Connexió amb {service}',
+  'lumen.adminReaders.connectionVerified':
+    'S’ha verificat la connexió amb {service}.',
+  'lumen.adminReaders.disconnect': 'Desconnecta',
+  'lumen.adminReaders.disconnected': 'S’ha desconnectat {service}.',
+  'lumen.adminReaders.enableLibraryScan': 'Activa l’escaneig de la biblioteca',
+  'lumen.adminReaders.externalUrl': 'URL extern',
+  'lumen.adminReaders.hostname': 'Nom de l’amfitrió',
+  'lumen.adminReaders.keepConnection': 'Mantén la connexió',
+  'lumen.adminReaders.loadFailed':
+    'No s’ha pogut carregar la connexió amb {service}.',
+  'lumen.adminReaders.loadFailureTitle':
+    'No s’ha pogut carregar la configuració de {service}',
+  'lumen.adminReaders.loading':
+    'S’està carregant la configuració de {service}…',
+  'lumen.adminReaders.noCompatibleLibraries':
+    'No s’ha trobat cap biblioteca compatible.',
+  'lumen.adminReaders.port': 'Port',
+  'lumen.adminReaders.saveChanges': 'Desa els canvis',
+  'lumen.adminReaders.savedKey': 'Clau desada',
+  'lumen.adminReaders.selectLibraryToScan':
+    'Selecciona la biblioteca d’audiollibres que vols escanejar.',
+  'lumen.adminReaders.serviceName': 'Nom del servei',
+  'lumen.adminReaders.settingsSaved':
+    'S’ha desat la configuració de {service}.',
+  'lumen.adminReaders.testConnection': 'Prova la connexió',
+  'lumen.adminReaders.testToLoadLibraries':
+    'Prova la connexió per carregar les biblioteques d’audiollibres.',
+  'lumen.adminReaders.title': 'Configuració de {service}',
+  'lumen.adminReaders.useHttps': 'Utilitza HTTPS',
+  'lumen.adminRecognition.apiKey': 'Clau de l’API',
+  'lumen.adminRecognition.baseUrl': 'URL base',
+  'lumen.adminRecognition.discardChanges': 'Descarta els canvis',
+  'lumen.adminRecognition.enabled':
+    'Activa l’opció de compartir per fer sol·licituds',
+  'lumen.adminRecognition.externalConsent':
+    'Permet enviar les imatges pujades a aquest proveïdor',
+  'lumen.adminRecognition.loadFailureTitle':
+    'No s’ha pogut carregar la configuració del reconeixement',
+  'lumen.adminRecognition.loading':
+    'S’està carregant la configuració del reconeixement…',
+  'lumen.adminRecognition.localOcr':
+    'Llegeix el text de les imatges amb reconeixement local',
+  'lumen.adminRecognition.maxImage': 'Mida màxima de la imatge (MiB)',
+  'lumen.adminRecognition.modelId': 'ID del model',
+  'lumen.adminRecognition.ocrAvailable': 'Tesseract està disponible.',
+  'lumen.adminRecognition.ocrUnavailable': 'Tesseract no està disponible.',
+  'lumen.adminRecognition.pageTitle': 'Compartició i reconeixement d’imatges',
+  'lumen.adminRecognition.provider': 'Proveïdor de reconeixement d’imatges',
+  'lumen.adminRecognition.provider.off': 'Desactivat (només en local)',
+  'lumen.adminRecognition.provider.openai': 'Servidor compatible amb OpenAI',
+  'lumen.adminRecognition.removeSavedKey': 'Elimina la clau d’API desada',
+  'lumen.adminRecognition.saveChanges': 'Desa els canvis',
+  'lumen.adminRecognition.saveFailure':
+    'No s’ha pogut desar la configuració de reconeixement.',
+  'lumen.adminRecognition.confirmFailure':
+    'No s’ha pogut confirmar la configuració de reconeixement desada.',
+  'lumen.adminRecognition.savedCredential': 'Desada',
+  'lumen.adminRecognition.sectionTitle': 'Comparteix per sol·licitar',
+  'lumen.adminRecognition.settingsSaved':
+    'S’ha desat la configuració de reconeixement.',
+  'lumen.adminSettings.adminsOnly': 'Només per a administradors',
+  'lumen.adminSettings.adminsOnlyHelp':
+    'Aquests canvis a Lumen afecten tothom.',
+  'lumen.adminSettings.allowChange': 'Permet que cadascú ho canviï',
+  'lumen.adminSettings.alwaysOff': 'Sempre desactivat',
+  'lumen.adminSettings.alwaysOn': 'Sempre activat',
+  'lumen.adminSettings.audiobookshelfAddress': 'Adreça d’Audiobookshelf',
+  'lumen.adminSettings.audiobookshelfAddressHelp':
+    'Adreça que obre «Escolta a Audiobookshelf»',
+  'lumen.adminSettings.brandingSection': 'Logotip i icona de pestanya',
+  'lumen.adminSettings.checkStorage': 'Torna a comprovar l’emmagatzematge',
+  'lumen.adminSettings.composeMiddle': 'al costat de',
+  'lumen.adminSettings.composePrefix': 'Compose: posa',
+  'lumen.adminSettings.composeSuffix':
+    ', amb el mateix sagnat. No és una variable d’entorn.',
+  'lumen.adminSettings.containerIdentity':
+    'SeerrNG s’executa amb l’UID {uid} i el GID {gid}.',
+  'lumen.adminSettings.copied': 'S’ha copiat lumen-config.json',
+  'lumen.adminSettings.copy': 'Copia',
+  'lumen.adminSettings.copyFailed':
+    'No s’ha pogut copiar. Selecciona el text de sota.',
+  'lumen.adminSettings.dark': 'Fosc',
+  'lumen.adminSettings.defaultsSection': 'Valors predeterminats per a tothom',
+  'lumen.adminSettings.device': 'Dispositiu',
+  'lumen.adminSettings.download': 'Baixa lumen-config.json',
+  'lumen.adminSettings.draftRetained':
+    'L’esborrany es conserva aquí mentre fas la comprovació.',
+  'lumen.adminSettings.fileReadFailed': 'No s’ha pogut llegir el fitxer.',
+  'lumen.adminSettings.followSeerr': 'Com a SeerrNG',
+  'lumen.adminSettings.fullSeerrAddress':
+    'Adreça de la versió completa de SeerrNG',
+  'lumen.adminSettings.fullSeerrAddressHelp':
+    'Adreça que obre «Obre la versió completa de SeerrNG»',
+  'lumen.adminSettings.iconManualHelp': 'PNG o SVG, p. ex. /branding/icon.png',
+  'lumen.adminSettings.iconUploadCompanion':
+    'Imatge quadrada en PNG o SVG: puja’n una o indica’n l’adreça, com ara /branding/icon.png',
+  'lumen.adminSettings.iconUploadEmbedded':
+    'Imatge quadrada en PNG, JPEG o WebP: puja’n una o indica’n l’adreça',
+  'lumen.adminSettings.imageDraftAdded': 'S’ha afegit la imatge a l’esborrany.',
+  'lumen.adminSettings.imageSaveSuccess':
+    'S’ha pujat i desat {asset} per a tothom.',
+  'lumen.adminSettings.imageTooLarge': 'Tria una imatge de fins a 2 MB.',
+  'lumen.adminSettings.import': 'Importa lumen-config.json',
+  'lumen.adminSettings.importLoaded':
+    'S’ha carregat la configuració a l’esborrany. Revisa-la abans de desar-la.',
+  'lumen.adminSettings.importTooLarge':
+    'Tria un fitxer de configuració de Lumen de fins a 64 KiB.',
+  'lumen.adminSettings.introApply':
+    'Tothom veurà el canvi el pròxim cop que obri Lumen. Les opcions «Sempre activat» i «Sempre desactivat» no es poden canviar des de la pàgina Tu; la resta només defineixen l’estat inicial per a tothom.',
+  'lumen.adminSettings.introReadOnly':
+    'Per desar o pujar fitxers cal que es pugui escriure a l’emmagatzematge. Encara pots baixar la configuració.',
+  'lumen.adminSettings.introReady':
+    'Tria la configuració per a tothom i selecciona',
+  'lumen.adminSettings.kavitaAddress': 'Adreça de Kavita',
+  'lumen.adminSettings.kavitaAddressHelp':
+    'Destinació de l’enllaç «Llegeix a Kavita». Deixa el camp en blanc per fer servir l’adreça de Kavita de SeerrNG',
+  'lumen.adminSettings.light': 'Clar',
+  'lumen.adminSettings.loadFailed':
+    'No s’ha pogut carregar la configuració actual. Les opcions Desa i Puja estan desactivades perquè sobreescriurien una configuració que aquesta pàgina no ha pogut llegir.',
+  'lumen.adminSettings.loading': 'S’està carregant la configuració actual…',
+  'lumen.adminSettings.logo': 'Logotip',
+  'lumen.adminSettings.logoAddress': 'Adreça del logotip',
+  'lumen.adminSettings.logoManualHelp':
+    'Imatge quadrada, per exemple /branding/logo.png (munta una carpeta de marca) o una adreça https',
+  'lumen.adminSettings.logoPreview': 'Previsualització del logotip',
+  'lumen.adminSettings.logoShape': 'Forma del logotip',
+  'lumen.adminSettings.logoShapeHelp':
+    'Com s’emmarca el logotip al costat del nom. «Tal com s’ha pujat» manté el fitxer tal com és: amb la transparència i l’amplada originals i sense retallar-lo.',
+  'lumen.adminSettings.logoUploadHelp':
+    'Imatge quadrada: puja’n una o indica’n l’adreça, com ara /branding/logo.png o https://…',
+  'lumen.adminSettings.mediaServer': 'Servidor multimèdia',
+  'lumen.adminSettings.mediaServerHelp':
+    'Nom que es mostra a totes les etiquetes i al botó d’inici de sessió. SeerrNG indica {server}.',
+  'lumen.adminSettings.mediaServerName': 'Nom del servidor multimèdia',
+  'lumen.adminSettings.mediaServerNameHelp':
+    'Substitueix «{product}» a tot arreu: «A …», «Mira a …», als filtres i a l’inici de sessió. Deixa el camp en blanc per mantenir-lo.',
+  'lumen.adminSettings.missingBrandingPrefix': 'Puja el fitxer complementari',
+  'lumen.adminSettings.missingBrandingSuffix':
+    'en format PNG, JPEG o WebP abans de desar.',
+  'lumen.adminSettings.name': 'Nom',
+  'lumen.adminSettings.nameHelp':
+    'Es mostra al costat del logotip i a la pestanya del navegador. Deixa el camp en blanc per amagar el text.',
+  'lumen.adminSettings.offCanChange': 'Desactivat (es pot activar)',
+  'lumen.adminSettings.onCanChange': 'Activat (es pot desactivar)',
+  'lumen.adminSettings.preview': 'Previsualització',
+  'lumen.adminSettings.requestDefaultsLink':
+    'Valors per defecte de les sol·licituds',
+  'lumen.adminSettings.requestSettingsHelp':
+    'Aquesta configuració del servidor SeerrNG s’aplica a tothom.',
+  'lumen.adminSettings.requestSettingsSummary':
+    '4K, sèries parcials i regles per als episodis',
+  'lumen.adminSettings.requestSettingsTitle':
+    'Configuració de les sol·licituds de la instància',
+  'lumen.adminSettings.reading': 'S’està llegint…',
+  'lumen.adminSettings.saveFailed': 'No s’ha pogut desar',
+  'lumen.adminSettings.saveForEveryone': 'Desa per a tothom',
+  'lumen.adminSettings.saveLoadTitle':
+    'Per desar, cal carregar abans la configuració actual. Consulta el missatge de més amunt.',
+  'lumen.adminSettings.saveStorageTitle':
+    'Per desar, cal que es pugui escriure a l’emmagatzematge. Consulta el missatge sobre l’emmagatzematge de més amunt.',
+  'lumen.adminSettings.saveSuccess':
+    'Configuració desada. S’aplicarà a tothom el pròxim cop que obri Lumen.',
+  'lumen.adminSettings.saving': 'S’està desant…',
+  'lumen.adminSettings.shape.asUploaded': 'Tal com s’ha pujat',
+  'lumen.adminSettings.shape.circle': 'Cercle',
+  'lumen.adminSettings.shape.roundedSquare':
+    'Quadrat amb cantonades arrodonides',
+  'lumen.adminSettings.signInButtons': 'Botons (Continua amb …)',
+  'lumen.adminSettings.signInForm': 'Formulari amb nom d’usuari i contrasenya',
+  'lumen.adminSettings.signInHelp':
+    'Jellyfin i Emby: mostra directament els camps de nom d’usuari i contrasenya, sense indicar el nom del servidor multimèdia. Amb els botons, cada dispositiu torna a obrir el mètode d’inici de sessió que va fer servir l’última vegada.',
+  'lumen.adminSettings.signInPage': 'Pàgina d’inici de sessió',
+  'lumen.adminSettings.showFullSeerrHelp':
+    'Mostra un botó a la pàgina d’inici de sessió que obre la versió completa de SeerrNG. Desactiva’l perquè els usuaris es quedin a Lumen.',
+  'lumen.adminSettings.showFullSeerr':
+    'Mostra «Obre la versió completa de SeerrNG»',
+  'lumen.adminSettings.signInSection': 'Inici de sessió i servidor multimèdia',
+  'lumen.adminSettings.storageIncluded':
+    'La versió integrada de Lumen no pot desar la configuració. Comprova que es pugui escriure al volum de configuració de SeerrNG.',
+  'lumen.adminSettings.storageMissing':
+    'Munta una carpeta de l’amfitrió amb permisos d’escriptura a /lumen-data per habilitar «Desa» i «Puja».',
+  'lumen.adminSettings.storageReadOnly':
+    'Lumen no pot escriure a /lumen-data. Munta’l en mode de lectura i escriptura i assigna la propietat de la carpeta de l’amfitrió a l’UID:GID {uid}:{gid}.',
+  'lumen.adminSettings.storageUnknown':
+    'No s’ha pogut comprovar l’emmagatzematge de Lumen. Consulta els registres del contenidor i torna-ho a provar.',
+  'lumen.adminSettings.switch.books': 'Mostra llibres i audiollibres',
+  'lumen.adminSettings.switch.narrators':
+    'Tria els narradors dels audiollibres',
+  'lumen.adminSettings.switch.quickRequest': 'Sol·licitud ràpida als cartells',
+  'lumen.adminSettings.switch.requestOptions':
+    'Els administradors trien el servidor i la carpeta en les sol·licituds ràpides',
+  'lumen.adminSettings.switch.wholeSeries':
+    'Sol·licita la sèrie completa per defecte',
+  'lumen.adminSettings.tabIcon': 'Icona de la pestanya',
+  'lumen.adminSettings.tabIconAddress': 'Adreça de la icona de la pestanya',
+  'lumen.adminSettings.theme': 'Tema',
+  'lumen.adminSettings.title': 'Experiència dels membres',
+  'lumen.adminSettings.tryAgain': 'Torna-ho a provar',
+  'lumen.adminSettings.upload': 'Puja',
+  'lumen.adminSettings.uploadFailed': 'No s’ha pogut pujar el fitxer',
+  'lumen.adminSettings.uploadLogo': 'Puja el logotip',
+  'lumen.adminSettings.uploadTabIcon': 'Puja la icona de la pestanya',
+  'lumen.adminSettings.uploadUnavailable':
+    'Per pujar fitxers cal disposar d’emmagatzematge amb permisos d’escriptura i de la configuració actual. Consulta el missatge anterior.',
+  'lumen.adminSettings.uploading': 'S’està pujant…',
+  'lumen.adminSettings.you': 'Tu',
+  'lumen.adminSwipe.pageTitle': 'Configuració de «Fes lliscar»',
+  'lumen.adminUrlConnection.actionFailure':
+    'No s’ha pogut completar l’acció de {provider}.',
+  'lumen.adminUrlConnection.apiKey': 'Clau d’API',
+  'lumen.adminUrlConnection.confirmDisconnect': 'Confirma la desconnexió',
+  'lumen.adminUrlConnection.connectionVerified':
+    'S’ha verificat la connexió amb {provider}.',
+  'lumen.adminUrlConnection.disconnect': 'Desconnecta',
+  'lumen.adminUrlConnection.disconnectConfirm': 'Vols desconnectar {provider}?',
+  'lumen.adminUrlConnection.disconnectWithScans':
+    'Vols desconnectar {provider} i aturar les exploracions futures de la biblioteca?',
+  'lumen.adminUrlConnection.disconnected': 'S’ha desconnectat {provider}.',
+  'lumen.adminUrlConnection.enableLibraryScan':
+    'Activa l’exploració de la biblioteca',
+  'lumen.adminUrlConnection.keepConnection': 'Mantén la connexió',
+  'lumen.adminUrlConnection.loadFailure':
+    'No s’ha pogut carregar la connexió a {provider}.',
+  'lumen.adminUrlConnection.loadFailureTitle':
+    'No s’ha pogut carregar la configuració de {provider}',
+  'lumen.adminUrlConnection.loading':
+    'S’està carregant la configuració de {provider}…',
+  'lumen.adminUrlConnection.pageTitle': 'Configuració de {provider}',
+  'lumen.adminUrlConnection.password': 'Contrasenya',
+  'lumen.adminUrlConnection.saveChanges': 'Desa els canvis',
+  'lumen.adminUrlConnection.savedCredential': 'Credencial desada',
+  'lumen.adminUrlConnection.sectionTitle': 'Connexió a {provider}',
+  'lumen.adminUrlConnection.serverUrl': 'URL del servidor',
+  'lumen.adminUrlConnection.settingsSaved':
+    'S’ha desat la configuració de {provider}.',
+  'lumen.adminUrlConnection.testConnection': 'Prova la connexió',
+  'lumen.adminUrlConnection.username': 'Nom d’usuari',
+  'lumen.adminUsers.allUsers': 'Tots els usuaris',
+  'lumen.adminUsers.ascending': 'Ascendent',
+  'lumen.adminUsers.backToAccount': 'Administració',
+  'lumen.adminUsers.cancel': 'Cancel·la',
+  'lumen.adminUsers.createFailure': 'No s’ha pogut crear el compte.',
+  'lumen.adminUsers.createConfirmFailure':
+    'El servidor no ha confirmat la creació del compte. Deixa aquest formulari obert i torna-ho a provar.',
+  'lumen.adminUsers.createLocalUser': 'Crea un usuari local',
+  'lumen.adminUsers.createUser': 'Crea un usuari',
+  'lumen.adminUsers.created': 'S’ha creat {name}.',
+  'lumen.adminUsers.creating': 'S’està creant…',
+  'lumen.adminUsers.deleteFailure': 'No s’ha pogut suprimir el compte.',
+  'lumen.adminUsers.deleteConfirmFailure':
+    'El servidor no ha confirmat la supressió del compte. Deixa aquest quadre de diàleg obert i torna-ho a provar.',
+  'lumen.adminUsers.deleteTitle': 'Vols suprimir {name}?',
+  'lumen.adminUsers.deleteUser': 'Suprimeix l’usuari',
+  'lumen.adminUsers.deleteWarning':
+    'Això suprimirà definitivament el compte i el seu historial de sol·licituds.',
+  'lumen.adminUsers.deleted': 'S’ha suprimit {name}.',
+  'lumen.adminUsers.descending': 'Descendent',
+  'lumen.adminUsers.editProfile': 'Edita el perfil',
+  'lumen.adminUsers.email': 'Correu electrònic',
+  'lumen.adminUsers.emailRequired': 'Introdueix una adreça electrònica.',
+  'lumen.adminUsers.emailSetupLink':
+    'Envia per correu un enllaç per establir la contrasenya',
+  'lumen.adminUsers.empty': 'No hi ha cap usuari que coincideixi amb la cerca.',
+  'lumen.adminUsers.episodeQueue': 'Cua d’episodis',
+  'lumen.adminUsers.importUsers': 'Importa usuaris de {provider}',
+  'lumen.adminUsers.invalidUserId': 'L’identificador d’usuari no és vàlid.',
+  'lumen.adminUsers.keepUser': 'Mantén l’usuari',
+  'lumen.adminUsers.linkedAccounts': 'Comptes vinculats',
+  'lumen.adminUsers.loading': "S'estan carregant els usuaris…",
+  'lumen.adminUsers.manage': 'Gestiona',
+  'lumen.adminUsers.manageUser': 'Gestiona {name}',
+  'lumen.adminUsers.maturityLimits': "Límits d'edat",
+  'lumen.adminUsers.mediaCategories': 'Categories de contingut',
+  'lumen.adminUsers.nextPage': 'Pàgina següent',
+  'lumen.adminUsers.notificationSettings': 'Configuració de les notificacions',
+  'lumen.adminUsers.notificationsLoading':
+    "S'està carregant la configuració de les notificacions…",
+  'lumen.adminUsers.page': 'Pàgina {page}',
+  'lumen.adminUsers.password': 'Contrasenya',
+  'lumen.adminUsers.permissions': 'Permisos',
+  'lumen.adminUsers.previousPage': 'Pàgina anterior',
+  'lumen.adminUsers.profile': 'perfil',
+  'lumen.adminUsers.profileLoading': "S'està carregant el perfil…",
+  'lumen.adminUsers.profileSaveFailure': "No s'ha pogut desar el perfil.",
+  'lumen.adminUsers.profileSaved': "S'ha desat el perfil.",
+  'lumen.adminUsers.refresh': 'Actualitza',
+  'lumen.adminUsers.requestCount': '{count} sol·licituds',
+  'lumen.adminUsers.requestCount.zero': '{count} sol·licituds',
+  'lumen.adminUsers.requestCount.one': '{count} sol·licitud',
+  'lumen.adminUsers.requestCount.two': '{count} sol·licituds',
+  'lumen.adminUsers.requestCount.few': '{count} sol·licituds',
+  'lumen.adminUsers.requestCount.many': '{count} sol·licituds',
+  'lumen.adminUsers.requestCount.other': '{count} sol·licituds',
+  'lumen.adminUsers.requestQuotas': 'Quotes de sol·licituds',
+  'lumen.adminUsers.requests': 'Sol·licituds',
+  'lumen.adminUsers.role.administrator': 'Administrador',
+  'lumen.adminUsers.role.member': 'Membre',
+  'lumen.adminUsers.role.owner': 'Propietari',
+  'lumen.adminUsers.role.userManager': "Gestor d'usuaris",
+  'lumen.adminUsers.saveProfile': 'Desa el perfil',
+  'lumen.adminUsers.search': 'Cerca',
+  'lumen.adminUsers.searchUsers': 'Cerca usuaris',
+  'lumen.adminUsers.setLocalPassword': 'Defineix la contrasenya local',
+  'lumen.adminUsers.setupLinkRequirement':
+    "Els enllaços de configuració requereixen un URL de l'aplicació i notificacions per correu electrònic.",
+  'lumen.adminUsers.signInLinks': "Enllaços d'inici de sessió",
+  'lumen.adminUsers.sort.created': "Data d'alta",
+  'lumen.adminUsers.sort.displayname': 'Nom',
+  'lumen.adminUsers.sort.requests': 'Nombre de sol·licituds',
+  'lumen.adminUsers.sort.role': 'Rol',
+  'lumen.adminUsers.sort.updated': 'Darrera actualització',
+  'lumen.adminUsers.sort.usertype': 'Tipus de compte',
+  'lumen.adminUsers.sortBy': 'Ordena per',
+  'lumen.adminUsers.sortDirection': 'Sentit de l’ordenació',
+  'lumen.adminUsers.title': 'Usuaris',
+  'lumen.adminUsers.tvRequestAccess': 'Permís per sol·licitar sèries',
+  'lumen.adminUsers.username': 'Nom d’usuari',
+  'lumen.adminUsers.usernameRequired': 'Introdueix un nom d’usuari.',
+  'lumen.adminUsers.users': 'usuaris',
+  'lumen.adminUsers.viewRequests': 'Mostra les sol·licituds de {name}',
+  'lumen.adminUsers.viewWatchlist': 'Mostra la llista per veure de {name}',
+  'lumen.adminUsers.watchlist': 'Llista per veure',
+  'lumen.associations.allRelationships': 'Totes les relacions',
+  'lumen.associations.backToDetails': 'Torna als detalls',
+  'lumen.associations.collectionPartial':
+    'No s’han pogut comprovar alguns elements de la col·lecció. Torna-ho a provar.',
+  'lumen.associations.collectionPartialTitle':
+    'No s’han pogut carregar algunes relacions.',
+  'lumen.associations.collectionTitle': 'Relacions de la col·lecció',
+  'lumen.associations.collectionWhat': 'relacions de la col·lecció',
+  'lumen.associations.edge.recommended': 'Recomanat',
+  'lumen.associations.edge.sharedGenre': 'Gèneres en comú',
+  'lumen.associations.edge.sharedPerson': 'Persones en comú',
+  'lumen.associations.edge.similar': 'Similar',
+  'lumen.associations.empty': 'No s’ha trobat cap relació.',
+  'lumen.associations.graph': 'Graf',
+  'lumen.associations.graphFor': 'Relacions de {title}',
+  'lumen.associations.graphRegion': 'Graf de relacions',
+  'lumen.associations.invalidTitle': 'El títol de la relació no és vàlid.',
+  'lumen.associations.list': 'Llista',
+  'lumen.associations.loadError':
+    'No s’han pogut carregar les relacions. Torna-ho a provar.',
+  'lumen.associations.loadFailed': 'No s’han pogut carregar les relacions',
+  'lumen.associations.loading': 'S’estan carregant les relacions…',
+  'lumen.associations.reason.alsoByAuthor': 'També de {authorName}',
+  'lumen.associations.reason.nearbyListenerOverlap': 'Oients propers en comú',
+  'lumen.associations.reason.oftenRecommended':
+    'Se sol recomanar juntament amb aquest títol',
+  'lumen.associations.reason.personAlsoMakesMusic':
+    '{personName} també fa música',
+  'lumen.associations.reason.personAppearsInThis': '{personName} hi apareix',
+  'lumen.associations.reason.personConnectedToThis':
+    '{personName} té relació amb aquest títol',
+  'lumen.associations.reason.personScoredThis':
+    '{personName} n’ha compost la banda sonora',
+  'lumen.associations.reason.personWorkedOnSound':
+    '{personName} s’ha encarregat del so',
+  'lumen.associations.reason.personWorkedOnThis':
+    '{personName} ha treballat en aquest títol',
+  'lumen.associations.reason.sameAuthor': 'Mateix autor',
+  'lumen.associations.reason.sharesGenre': 'Tenen el gènere {genre} en comú',
+  'lumen.associations.reason.similarArtist': 'Artista similar',
+  'lumen.associations.reason.similarToneAudience': 'To i públic similars',
+  'lumen.associations.relationship': 'Relació',
+  'lumen.associations.selectNode':
+    'Selecciona un node per veure per què hi està relacionat.',
+  'lumen.associations.title': 'Associacions',
+  'lumen.associations.titleFor': 'Associacions de {title}',
+  'lumen.associations.view': 'Vista d’associacions',
+  'lumen.associations.what': 'associacions',
+  'lumen.automaticBlocklist.confirmFailure':
+    'No s’ha pogut confirmar la configuració desada de la llista de bloqueig.',
+  'lumen.automaticBlocklist.findKeywords':
+    'Cerca paraules clau per a la llista de bloqueig',
+  'lumen.automaticBlocklist.genreId': 'Gènere núm. {id}',
+  'lumen.automaticBlocklist.genres': 'gèneres',
+  'lumen.automaticBlocklist.keywordHelp':
+    'Introdueix fins a 100 identificadors, separats per comes.',
+  'lumen.automaticBlocklist.keywordSearch':
+    'Cerca paraules clau per a la llista de bloqueig',
+  'lumen.automaticBlocklist.keywords':
+    'Identificadors de paraules clau de TMDB bloquejades',
+  'lumen.automaticBlocklist.loading':
+    'S’està carregant la configuració de la llista de bloqueig automàtica…',
+  'lumen.automaticBlocklist.movieGenres': 'Gèneres de pel·lícules bloquejats',
+  'lumen.automaticBlocklist.pageLimit':
+    'Límit de pàgines per etiqueta o gènere de la llista de bloqueig',
+  'lumen.automaticBlocklist.pageLimitHelp':
+    'Introdueix un nombre enter entre 0 i 250.',
+  'lumen.automaticBlocklist.save':
+    'Desa la configuració de la llista de bloqueig automàtica',
+  'lumen.automaticBlocklist.saveFailure':
+    'No s’ha pogut desar la configuració de la llista de bloqueig automàtica.',
+  'lumen.automaticBlocklist.saved':
+    'S’ha desat la configuració de la llista de bloqueig automàtica.',
+  'lumen.automaticBlocklist.settings':
+    'configuració de la llista de bloqueig automàtica',
+  'lumen.automaticBlocklist.title': 'Llista de bloqueig automàtica',
+  'lumen.automaticBlocklist.tvGenres': 'Gèneres de sèries bloquejats',
+  'lumen.blocklist.action.add': 'Afegeix a la llista de bloqueig',
+  'lumen.blocklist.action.addBody':
+    'Es bloquejaran les noves sol·licituds per a «{title}».',
+  'lumen.blocklist.action.addQuestion':
+    'Vols afegir el títol a la llista de bloqueig?',
+  'lumen.blocklist.action.added': 'S’ha afegit a la llista de bloqueig.',
+  'lumen.blocklist.action.changeUnconfirmed':
+    'No s’ha pogut confirmar el canvi a la llista de bloqueig. Es tornarà a carregar el títol.',
+  'lumen.blocklist.action.fallbackTitle': 'Aquest títol',
+  'lumen.blocklist.action.remove': 'Treu de la llista de bloqueig',
+  'lumen.blocklist.action.removeBody':
+    'Quan treguis «{title}» de la llista, es podrà tornar a sol·licitar.',
+  'lumen.blocklist.action.removeQuestion':
+    'Vols treure el títol de la llista de bloqueig?',
+  'lumen.blocklist.action.removed': 'S’ha tret de la llista de bloqueig.',
+  'lumen.blocklist.action.retryCheck':
+    'Torna a comprovar la llista de bloqueig',
+  'lumen.blocklist.confirmRemove': 'Treu de la llista de bloqueig',
+  'lumen.blocklist.label.filter': 'Origen',
+  'lumen.blocklist.label.mediaType': 'Tipus de contingut',
+  'lumen.blocklist.label.sort': 'Ordena per',
+  'lumen.blocklist.label.sortDirection': 'Sentit d’ordenació',
+  'lumen.blocklist.label.timeFrame': 'Període',
+  'lumen.blocklist.loading': 'S’està carregant la llista de bloqueig…',
+  'lumen.blocklist.media.book': 'Llibre',
+  'lumen.blocklist.media.comic': 'Còmic',
+  'lumen.blocklist.media.magazine': 'Revista',
+  'lumen.blocklist.media.movie': 'Pel·lícula',
+  'lumen.blocklist.media.music': 'Música',
+  'lumen.blocklist.media.tv': 'Sèrie',
+  'lumen.blocklist.nextPage': 'Pàgina següent',
+  'lumen.blocklist.noMatches':
+    'No hi ha cap element que coincideixi amb aquesta vista.',
+  'lumen.blocklist.option.filter.all': 'Tots els orígens',
+  'lumen.blocklist.option.filter.blocklistedGenres': 'Automàtic per gènere',
+  'lumen.blocklist.option.filter.blocklistedTags': 'Automàtic per etiqueta',
+  'lumen.blocklist.option.filter.manual': 'Manual',
+  'lumen.blocklist.option.mediaType.all': 'Tots els tipus de contingut',
+  'lumen.blocklist.option.mediaType.book': 'Llibre',
+  'lumen.blocklist.option.mediaType.comic': 'Còmic',
+  'lumen.blocklist.option.mediaType.magazine': 'Revista',
+  'lumen.blocklist.option.mediaType.movie': 'Pel·lícula',
+  'lumen.blocklist.option.mediaType.music': 'Música',
+  'lumen.blocklist.option.mediaType.tv': 'Sèrie',
+  'lumen.blocklist.option.sort.date': 'Data d’addició',
+  'lumen.blocklist.option.sort.mediaType': 'Tipus de contingut',
+  'lumen.blocklist.option.sort.title': 'Títol',
+  'lumen.blocklist.option.sortDirection.asc': 'Ascendent',
+  'lumen.blocklist.option.sortDirection.desc': 'Descendent',
+  'lumen.blocklist.option.timeFrame.14d': 'Darrers 14 dies',
+  'lumen.blocklist.option.timeFrame.30d': 'Darrers 30 dies',
+  'lumen.blocklist.option.timeFrame.6m': 'Darrers 6 mesos',
+  'lumen.blocklist.option.timeFrame.7d': 'Darrers 7 dies',
+  'lumen.blocklist.option.timeFrame.all': 'Qualsevol data',
+  'lumen.blocklist.page': 'Pàgina {page}',
+  'lumen.blocklist.pages': 'Pàgines de la llista de bloqueig',
+  'lumen.blocklist.previousPage': 'Pàgina anterior',
+  'lumen.blocklist.removalUnconfirmed':
+    'No s’ha pogut confirmar que s’hagi tret l’element. Comprova la llista de bloqueig abans de tornar-ho a provar.',
+  'lumen.blocklist.remove': 'Treu',
+  'lumen.blocklist.removeBody':
+    'Un cop tret de la llista, es podrà tornar a sol·licitar aquest element.',
+  'lumen.blocklist.removeBodyTitle':
+    'Un cop retirat de la llista, es podrà tornar a sol·licitar «{title}».',
+  'lumen.blocklist.removeEntry': 'Retira {title} de la llista de bloqueig',
+  'lumen.blocklist.removeQuestion':
+    'Vols retirar aquest títol de la llista de bloqueig?',
+  'lumen.blocklist.removed': 'S’ha retirat de la llista de bloqueig.',
+  'lumen.blocklist.search': 'Cerca',
+  'lumen.blocklist.searchLabel': 'Cerca a la llista de bloqueig',
+  'lumen.blocklist.searchPlaceholder': 'Cerca a la llista de bloqueig',
+  'lumen.blocklist.serviceName': 'la llista de bloqueig',
+  'lumen.blocklist.source.genres': 'Automàtic per gènere',
+  'lumen.blocklist.source.manual': 'Manual',
+  'lumen.blocklist.source.tags': 'Automàtic per etiqueta',
+  'lumen.blocklist.title': 'Llista de bloqueig',
+  'lumen.bookDetail.allNarrationsOwned':
+    'Totes les narracions que es poden sol·licitar ja són a la biblioteca o estan de camí.',
+  'lumen.bookDetail.anyEnglishNarrator': 'Qualsevol narrador en anglès',
+  'lumen.bookDetail.approveFailed': 'No s’ha pogut aprovar la sol·licitud',
+  'lumen.bookDetail.approveRequest': 'Aprova la sol·licitud',
+  'lumen.bookDetail.approving': 'S’està aprovant…',
+  'lumen.bookDetail.audiobook': 'Audiollibre',
+  'lumen.bookDetail.audiobookOnly':
+    'ChaptarrNG només té constància de la versió en audiollibre d’aquest llibre.',
+  'lumen.bookDetail.bestUnabridgedRecording':
+    'Obtindrem la millor gravació íntegra disponible.',
+  'lumen.bookDetail.blocklisted': 'A la llista de bloqueig',
+  'lumen.bookDetail.cannotRequestYet': 'Encara no es pot sol·licitar',
+  'lumen.bookDetail.chooseAdditionalNarrator':
+    'Ja tens aquest audiollibre. Tria un altre narrador per afegir-ne una còpia a part, sense substituir res del que ja tens.',
+  'lumen.bookDetail.chooseNarrator': 'Tria un narrador',
+  'lumen.bookDetail.detailsUnknown': 'Detalls desconeguts',
+  'lumen.bookDetail.ebook': 'Llibre electrònic',
+  'lumen.bookDetail.ebookFormatHelp': 'EPUB, compatible amb Kindle',
+  'lumen.bookDetail.ebookInAudiobookshelf':
+    'El llibre electrònic s’afegirà a Audiobookshelf en format EPUB, a punt per llegir-lo o enviar-lo al teu Kindle.',
+  'lumen.bookDetail.englishRecordingOne': '{count} gravació en anglès',
+  'lumen.bookDetail.englishRecordings': '{count} gravacions en anglès',
+  'lumen.bookDetail.fastestRecording':
+    'L’opció més ràpida. Obtindrem la millor còpia que trobem.',
+  'lumen.bookDetail.firstPublished': 'Primera publicació',
+  'lumen.bookDetail.followNewReleases': 'Segueix les novetats',
+  'lumen.bookDetail.fullCast': 'Repartiment complet',
+  'lumen.bookDetail.inYourLibrary': 'A la teva biblioteca',
+  'lumen.bookDetail.listenDuration': '{duration} d’escolta',
+  'lumen.bookDetail.listenInAudiobookshelf': 'Escolta’l a Audiobookshelf',
+  'lumen.bookDetail.listeningTime': 'Temps d’escolta',
+  'lumen.bookDetail.lookingUpRecordings': 'S’estan cercant gravacions…',
+  'lumen.bookDetail.narrationCount': '{count} narracions{duration}',
+  'lumen.bookDetail.narrationCountOne': '{count} narració{duration}',
+  'lumen.bookDetail.narrations': 'Narracions',
+  'lumen.bookDetail.narrator': 'Narrador',
+  'lumen.bookDetail.narratorLoadError':
+    'No s’han pogut carregar els narradors ({error}). Encara pots sol·licitar la millor gravació disponible.',
+  'lumen.bookDetail.narratorNotListed': 'El narrador no surt a la llista',
+  'lumen.bookDetail.noEbookEdition': 'No s’ha trobat cap edició digital',
+  'lumen.bookDetail.noEnglishNarrations':
+    'No s’ha trobat cap gravació en anglès amb informació sobre el narrador. Si la sol·licites, rebràs la millor gravació en anglès disponible.',
+  'lumen.bookDetail.noNarratorDetails':
+    'Aquesta fitxa no inclou informació sobre el narrador. Si la sol·licites, rebràs la millor gravació en anglès disponible.',
+  'lumen.bookDetail.openLibrary': 'Open Library',
+  'lumen.bookDetail.playsInAudiobookshelf': 'Es reprodueix a Audiobookshelf',
+  'lumen.bookDetail.readInAudiobookshelf': 'Llegeix a Audiobookshelf',
+  'lumen.bookDetail.recommended': 'Recomanat',
+  'lumen.bookDetail.requestAnotherNarrator':
+    'Sol·licita un altre narrador · {narrator}',
+  'lumen.bookDetail.requestApproved': 'Sol·licitud aprovada',
+  'lumen.bookDetail.requestAudiobook': 'Sol·licita l’audiollibre',
+  'lumen.bookDetail.requestEbook': 'Sol·licita el llibre electrònic',
+  'lumen.bookDetail.requestFailed': 'No s’ha pogut fer la sol·licitud',
+  'lumen.bookDetail.requestNarrator': 'Sol·licita · {narrator}',
+  'lumen.bookDetail.requested': 'Has sol·licitat {title} · {format}',
+  'lumen.bookDetail.requestedSeparateCopy':
+    'Has sol·licitat {title} · {narrator}. El rebràs com a còpia independent.',
+  'lumen.bookDetail.requestedStatus': 'Sol·licitat',
+  'lumen.bookDetail.seeAudiobook': 'Mostra l’audiollibre',
+  'lumen.bookDetail.series': 'Sèries',
+  'lumen.bookDetail.subjects': 'Temes',
+  'lumen.bookDetail.thisBook': 'aquest llibre',
+  'lumen.bookSeries.allFormats': 'Tots els formats',
+  'lumen.bookSeries.approve': 'Aprova',
+  'lumen.bookSeries.audiobooks': 'Audiollibres',
+  'lumen.bookSeries.backToRequests': 'Torna a les sol·licituds',
+  'lumen.bookSeries.catalog': 'Catàleg',
+  'lumen.bookSeries.catalogLoadFailed':
+    'No s’ha pogut carregar el catàleg de sèries de llibres',
+  'lumen.bookSeries.catalogLoading': 'S’està carregant el catàleg de sèries…',
+  'lumen.bookSeries.catalogTitle': 'Catàleg de sèries de llibres',
+  'lumen.bookSeries.catalogTruncated':
+    'Només s’han pogut cercar coincidències en una part del catàleg.',
+  'lumen.bookSeries.catalogWhat': 'catàleg de sèries de llibres',
+  'lumen.bookSeries.decline': 'Rebutja',
+  'lumen.bookSeries.destinationUnavailable':
+    'La destinació original del servei no està disponible.',
+  'lumen.bookSeries.disabled':
+    'La cerca de sèries de llibres està desactivada.',
+  'lumen.bookSeries.ebooks': 'Llibres electrònics',
+  'lumen.bookSeries.findTitle': 'Cerca una sèrie de llibres',
+  'lumen.bookSeries.format': 'Format',
+  'lumen.bookSeries.goodreadsMonitoringNote':
+    "El seguiment a Goodreads inclou tots els llibres vinculats perquè no s'hi distingeixen els llibres principals.",
+  'lumen.bookSeries.includeExtras':
+    'Inclou els llibres complementaris i els extres',
+  'lumen.bookSeries.includesExtras': 'Inclou extres',
+  'lumen.bookSeries.invalidCatalogLink':
+    "L'enllaç al catàleg de la sèrie és incomplet o no és vàlid.",
+  'lumen.bookSeries.library': 'Biblioteca',
+  'lumen.bookSeries.manageSeriesIn': 'Gestiona la sèrie a {service}',
+  'lumen.bookSeries.matchUnavailable': 'Coincidència no disponible',
+  'lumen.bookSeries.monitorRequestFailed':
+    "No s'ha pogut sol·licitar el seguiment de la sèrie.",
+  'lumen.bookSeries.monitoring': 'Seguiment de la sèrie',
+  'lumen.bookSeries.monitoringDescription':
+    "Sol·licita el seguiment continu dels llibres actuals i futurs d'aquest catàleg. Pot ser que calgui aprovar la sol·licitud.",
+  'lumen.bookSeries.monitoringLoadFailed':
+    "No s'ha pogut carregar el seguiment de la sèrie",
+  'lumen.bookSeries.monitoringStatus': 'Estat del seguiment: {status}',
+  'lumen.bookSeries.monitoringUnsupported':
+    'Aquest servei de llibres no admet el seguiment de sèries.',
+  'lumen.bookSeries.multipleMatches': 'Diverses coincidències possibles',
+  'lumen.bookSeries.noBooksPreview':
+    'No hi ha cap llibre en aquesta previsualització.',
+  'lumen.bookSeries.noMatch': 'Cap coincidència',
+  'lumen.bookSeries.noRequests':
+    'No hi ha cap sol·licitud de sèries de llibres.',
+  'lumen.bookSeries.noResults': "No s'ha trobat cap sèrie.",
+  'lumen.bookSeries.open': 'Obre',
+  'lumen.bookSeries.openFromTitle': 'Obre {title} des de {service}',
+  'lumen.bookSeries.partial':
+    "No s'ha pogut cercar en alguns serveis de llibres.",
+  'lumen.bookSeries.primaryBooksOnly': 'Només els llibres principals',
+  'lumen.bookSeries.requestMonitoring': 'Sol·licita el seguiment',
+  'lumen.bookSeries.requests': 'Sol·licituds de sèries de llibres',
+  'lumen.bookSeries.requestsLoadFailed':
+    "No s'han pogut carregar les sol·licituds de sèries de llibres",
+  'lumen.bookSeries.requestsLoading':
+    "S'estan carregant les sol·licituds de sèries de llibres…",
+  'lumen.bookSeries.requestsWhat': 'sol·licituds de sèries de llibres',
+  'lumen.bookSeries.retry': 'Torna-ho a provar',
+  'lumen.bookSeries.search': 'Cerca sèries',
+  'lumen.bookSeries.searchLoadFailed':
+    "No s'ha pogut carregar la cerca de sèries de llibres",
+  'lumen.bookSeries.searchUnavailable':
+    'La cerca de sèries no està disponible.',
+  'lumen.bookSeries.searchWhat': 'cerca de sèries de llibres',
+  'lumen.bookSeries.searching': "S'estan cercant sèries…",
+  'lumen.bookSeries.seriesEntryCount': '{count} entrades de la sèrie',
+  'lumen.bookSeries.seriesName': 'Nom de la sèrie',
+  'lumen.bookSeries.status.active': 'Actiu',
+  'lumen.bookSeries.status.declined': 'Rebutjada',
+  'lumen.bookSeries.status.failed': 'Amb error',
+  'lumen.bookSeries.status.pending': 'Pendent',
+  'lumen.bookSeries.status.stopped': 'Aturat',
+  'lumen.bookSeries.stopMonitoring': 'Deixa de seguir',
+  'lumen.bookSeries.stoppingKeepsBooks':
+    'Si deixes de seguir la sèrie, els llibres que ja s’han afegit al servei es mantindran.',
+  'lumen.bookSeries.truncated':
+    'S’han omès alguns resultats. Prova amb un títol més concret.',
+  'lumen.bookSeries.unsupported':
+    'Cap dels serveis configurats permet cercar sèries de llibres.',
+  'lumen.bookSeries.updateFailed':
+    'No s’ha pogut actualitzar el seguiment de la sèrie.',
+  'lumen.bookSeries.viewBook': 'Mostra el llibre',
+  'lumen.seriesNarrators.collect': 'Col·lecciona amb {narrator}',
+  'lumen.seriesNarrators.complete': 'Col·lecció completa',
+  'lumen.seriesNarrators.covered': '{covered} de {total} volums',
+  'lumen.seriesNarrators.description':
+    'Compara quins volums hi ha disponibles amb cada narrador i tria quina versió vols seguir o prioritzar.',
+  'lumen.seriesNarrators.follow': 'Segueix {narrator}',
+  'lumen.seriesNarrators.fullCast': 'Repartiment complet',
+  'lumen.seriesNarrators.heading': 'Col·lecciona la sèrie amb un sol narrador',
+  'lumen.seriesNarrators.loadFailed':
+    'No s’ha pogut carregar la comparativa de narradors.',
+  'lumen.seriesNarrators.missing': 'Volums que falten: {count}',
+  'lumen.seriesNarrators.otherPerformance':
+    'Volums que només existeixen amb un altre narrador: {count}',
+  'lumen.seriesNarrators.owned': 'Volums que ja tens: {count}',
+  'lumen.seriesNarrators.saveFailed':
+    'No s’ha pogut desar la preferència de narrador.',
+  'lumen.seriesNarrators.saved':
+    'Ara es dona preferència a {narrator} per a aquesta sèrie.',
+  'lumen.seriesNarrators.waitOrPrefer':
+    'Pots esperar que els volums que falten estiguin disponibles amb aquest narrador o acceptar que els narri algú altre.',
+  'lumen.seriesNarrators.what': 'comparativa de narradors',
+  'lumen.books.all': 'Tot',
+  'lumen.books.audiobookNarratorNote':
+    'Les durades corresponen a l’enregistrament íntegre, sense abreujar. Obre un llibre per triar el narrador.',
+  'lumen.books.audiobookRequestNote':
+    'La sol·licitud es tramita directament amb el millor enregistrament disponible.',
+  'lumen.books.audiobooks': 'Audiollibres',
+  'lumen.books.bookSeries': 'Sèries de llibres',
+  'lumen.books.books': 'Llibres',
+  'lumen.books.clearBookSearch': 'Esborra la cerca de llibres',
+  'lumen.books.clearSubject': 'Esborra el tema',
+  'lumen.books.discoverySearch': 'Cerca per descobrir llibres',
+  'lumen.books.ebookNote':
+    'Els llibres electrònics arriben en format EPUB, a punt per a Send to Kindle.',
+  'lumen.books.ebooks': 'Llibres electrònics',
+  'lumen.books.filter.author': 'Autor',
+  'lumen.books.filter.firstPublishYear': 'Any de la primera publicació',
+  'lumen.books.filter.firstPublishYearHint': 'Quatre dígits o before-1970',
+  'lumen.books.filter.language': 'Codi de llengua del llibre',
+  'lumen.books.filter.languageHint': 'Codi de tres lletres, com ara eng',
+  'lumen.books.filter.minimumRating': 'Valoració mínima del llibre',
+  'lumen.books.filter.narrator': 'Narrador',
+  'lumen.books.filter.ratingHint': "D'1 a 5 en intervals de mitja estrella",
+  'lumen.books.filter.title': 'Títol',
+  'lumen.books.findSeries': 'Cerca una sèrie de llibres',
+  'lumen.books.format': 'Format',
+  'lumen.books.genre.biography': 'Biografia',
+  'lumen.books.genre.business': 'Negocis',
+  'lumen.books.genre.fantasy': 'Fantasia',
+  'lumen.books.genre.historical-fiction': 'Ficció històrica',
+  'lumen.books.genre.history': 'Història',
+  'lumen.books.genre.horror': 'Terror',
+  'lumen.books.genre.mystery': 'Misteri',
+  'lumen.books.genre.poetry': 'Poesia',
+  'lumen.books.genre.romance': 'Romàntica',
+  'lumen.books.genre.science-fiction': 'Ciència-ficció',
+  'lumen.books.genre.thriller': 'Suspens',
+  'lumen.books.genre.young-adult': 'Juvenil',
+  'lumen.books.genreSortHeading': '{count} gèneres · {catalog}: {sort}',
+  'lumen.books.headingSort.fewestEditionsHeading': 'Amb menys edicions',
+  'lumen.books.headingSort.leastPopularHeading': 'Menys populars',
+  'lumen.books.headingSort.lowestRatedHeading': 'Més mal valorats',
+  'lumen.books.headingSort.mostEditionsHeading': 'Amb més edicions',
+  'lumen.books.headingSort.new': 'Nous',
+  'lumen.books.headingSort.oldest': 'Més antics',
+  'lumen.books.headingSort.popular': 'Populars',
+  'lumen.books.headingSort.random': "A l'atzar",
+  'lumen.books.headingSort.topRated': 'Més ben valorats',
+  'lumen.books.headingSort.trending': 'En tendència',
+  'lumen.books.inLibrary': 'A la biblioteca',
+  'lumen.books.inYourLibrary': 'A la teva biblioteca',
+  'lumen.books.library': 'Biblioteca',
+  'lumen.books.libraryCheckIncomplete':
+    'Comprovació de la biblioteca incompleta',
+  'lumen.books.libraryCheckLimit':
+    "La biblioteca supera el límit de comprovació. S'amaguen els resultats de «Encara no» per evitar classificar malament els llibres que ja tens.",
+  'lumen.books.libraryCheckRetry':
+    'Actualitza la pàgina per tornar a comprovar la biblioteca.',
+  'lumen.books.libraryCheckUnavailable': 'No es pot comprovar la biblioteca',
+  'lumen.books.libraryStatusUnknown':
+    "S'han amagat alguns llibres d'aquesta pàgina perquè no s'ha pogut confirmar si són a la biblioteca. Selecciona «Tots» per veure'ls.",
+  'lumen.books.loadError': "No s'han pogut carregar els llibres",
+  'lumen.books.loadMoreBooks': 'Carrega més llibres',
+  'lumen.books.loadMoreError': "No s'han pogut carregar més llibres.",
+  'lumen.books.loadingMore': "S'estan carregant més llibres…",
+  'lumen.books.newReleases': 'Novetats editorials',
+  'lumen.books.noFormatInLibrary':
+    'En aquesta biblioteca no hi ha cap títol en format {format}.',
+  'lumen.books.noMatches': 'Cap llibre no coincideix amb aquesta vista.',
+  'lumen.books.notYet': 'Encara no',
+  'lumen.books.overview': 'Visió general',
+  'lumen.books.recommendations': 'Recomanacions de llibres',
+  'lumen.books.retry': 'Torna-ho a provar',
+  'lumen.books.rowLoadError': 'No s’ha pogut carregar aquesta fila',
+  'lumen.books.search': 'Cerca {catalog}…',
+  'lumen.books.searchAudiobooks': 'audiollibres i narradors',
+  'lumen.books.searchBooks': 'llibres i autors',
+  'lumen.books.searchBooksButton': 'Cerca llibres',
+  'lumen.books.seeAll': 'Mostra-ho tot',
+  'lumen.books.sort': 'Ordena',
+  'lumen.books.sort.fewestEditions': 'Menys edicions',
+  'lumen.books.sort.leastPopular': 'Menys populars',
+  'lumen.books.sort.lowestRated': 'Pitjor valorats',
+  'lumen.books.sort.mostEditions': 'Més edicions',
+  'lumen.books.sort.newest': 'Més recents',
+  'lumen.books.sort.oldest': 'Més antics',
+  'lumen.books.sort.popular': 'Populars',
+  'lumen.books.sort.random': 'A l’atzar',
+  'lumen.books.sort.rating': 'Valoració',
+  'lumen.books.sort.trending': 'En tendència',
+  'lumen.books.sortBy': 'Ordena per…',
+  'lumen.books.topRated': 'Més ben valorats',
+  'lumen.books.viewAllSeriesResults': 'Mostra tots els resultats de sèries',
+  'lumen.browse.4k': '4K',
+  'lumen.browse.4kUnavailable': 'No es pot explorar el contingut en 4K',
+  'lumen.browse.all': 'Tot',
+  'lumen.browse.allLanguages': 'Tots els idiomes',
+  'lumen.browse.allSoFar': 'Això és tot de moment',
+  'lumen.browse.any': 'Qualsevol',
+  'lumen.browse.anyCountry': 'Qualsevol país',
+  'lumen.browse.anyNetwork': 'Qualsevol cadena',
+  'lumen.browse.anyRating': 'Qualsevol valoració',
+  'lumen.browse.anyStatus': 'Qualsevol estat',
+  'lumen.browse.applyFilters': 'Aplica els filtres',
+  'lumen.browse.applyTitle': 'Aplica el títol',
+  'lumen.browse.availability': 'Disponibilitat',
+  'lumen.browse.availabilityQuality': 'Qualitat disponible',
+  'lumen.browse.availabilitySettings': 'configuració de disponibilitat',
+  'lumen.browse.browseBy': 'Explora per',
+  'lumen.browse.browseGenres': 'Explora els gèneres',
+  'lumen.browse.checkedPopular':
+    "S'han consultat els {count} títols amb més popularitat de la categoria {media}.",
+  'lumen.browse.clearFilters': 'Esborra els filtres de Descobreix',
+  'lumen.browse.filters': 'Filtres',
+  'lumen.browse.filtersDone': 'Mostra els resultats',
+  'lumen.browse.removeFilter': 'Treu {name}',
+  'lumen.browse.notFilter': 'Exclou {name}',
+  'lumen.browse.activeFilters': 'Filtres actius',
+  'lumen.filters.clearAll': 'Esborra-ho tot',
+  'lumen.search.someSourcesFailed': 'Algunes fonts no han respost ({sources}).',
+  'lumen.search.source.books': 'Llibres',
+  'lumen.search.source.comics': 'Còmics',
+  'lumen.search.source.titles': 'Pel·lícules, sèries i música',
+  'lumen.search.source.some': 'alguns proveïdors',
+  'lumen.detail.moreActions': 'Més accions',
+  'lumen.detail.more': 'Més',
+  'lumen.detail.close': 'Tanca',
+  'lumen.detail.showMore': "Mostra'n més",
+  'lumen.detail.showLess': "Mostra'n menys",
+  'lumen.account.jumpTo': 'Ves a',
+  'lumen.account.importLists': 'Importa llistes',
+  'lumen.me.importLists': 'Importa llistes',
+  'lumen.me.importListsHelp':
+    "Llistes de pendents d'IMDb i prestatges de Goodreads i Hardcover",
+  'lumen.music.player.hearth': 'Aplicació Hearth',
+  'lumen.music.player.hearthHelp':
+    "Obre el contingut a l'aplicació Hearth d'aquest telèfon.",
+  'lumen.music.backToDiscover': 'Torna a Descobreix',
+  'lumen.adminSettings.musicAppsTitle': 'Aplicacions de música',
+  'lumen.adminSettings.musicAppsHelp':
+    "Aplicacions que es poden triar amb l'opció «Reprodueix» de la música. Aurral només apareix si hi ha un servei Aurral configurat, i Hearth només en telèfons Android. Si no n'hi ha cap d'activada, l'opció «Reprodueix» queda desactivada i les cançons mantenen els fragments de mostra.",
+  'lumen.adminSettings.musicDefaultApp': 'Aplicació predeterminada',
+  'lumen.adminSettings.youPageTitle': 'Pàgina «Tu»',
+  'lumen.adminSettings.youPageHelp':
+    "Què veuen a la pàgina «Tu» les persones que no tenen permisos d'administració. Els administradors sempre ho veuen tot, perquè ningú no es quedi sense accés. Quan s'amaga una opció, es conserva el valor que havia desat cada persona o, si no n'havia desat cap, el valor predeterminat.",
+  'lumen.adminSettings.youPageHide': 'Amaga la pàgina «Tu»',
+  'lumen.adminSettings.youPageHideHelp':
+    'Amaga la pestanya «Tu» als telèfons. Les opcions «El meu perfil» i «Tanca la sessió» continuen al menú.',
+  'lumen.adminSettings.youPageShow': 'Mostra {section}',
+  'lumen.podcasts.followingFilter': 'Seguint',
+  'lumen.podcasts.filterAll': 'Tots',
+  'lumen.podcasts.filterFollowing': 'Seguint',
+  'lumen.podcasts.filterNotFollowing': 'No seguits',
+  'lumen.podcasts.noneFollowed': "Encara no segueixes cap d'aquests programes.",
+  'lumen.podcasts.allFollowed': "Ja segueixes tots els programes d'aquí.",
+  'lumen.browse.clearNetwork': 'Treu el filtre del canal {name}',
+  'lumen.browse.clearStudio': "Treu el filtre de l'estudi {name}",
+  'lumen.browse.clearSubjectTags': 'Treu les etiquetes temàtiques',
+  'lumen.browse.contentRating': 'Classificació per edats',
+  'lumen.browse.countries': 'països',
+  'lumen.browse.countryOfOrigin': "País d'origen",
+  'lumen.browse.excludeStatus': 'Exclou per estat',
+  'lumen.browse.excludeStudio': 'Exclou un estudi',
+  'lumen.browse.filterByTitle': 'Filtra per títol',
+  'lumen.browse.follow': 'Segueix {name}',
+  'lumen.browse.genreArtwork': 'imatges dels gèneres',
+  'lumen.browse.genres': 'gèneres',
+  'lumen.browse.hd': 'HD',
+  'lumen.browse.libraryOrder': 'Ordre de la biblioteca',
+  'lumen.browse.loadFailed': "No s'ha pogut carregar: {what}",
+  'lumen.browse.loadMoreFailure': "No s'han pogut carregar més resultats.",
+  'lumen.browse.loadingMore': "S'estan carregant més resultats…",
+  'lumen.browse.loadingStreamingRegion':
+    "S'està carregant la regió de reproducció en línia…",
+  'lumen.browse.lookFurther': 'Continua explorant',
+  'lumen.browse.moreFilters': 'Més filtres',
+  'lumen.browse.movieGenreHeading': 'Gèneres de pel·lícules',
+  'lumen.browse.movieHeading': 'Pel·lícules',
+  'lumen.browse.network': 'Canal',
+  'lumen.browse.noGenres': "No s'ha trobat cap gènere.",
+  'lumen.browse.noneFoundYet': "Encara no s'ha trobat res",
+  'lumen.browse.notOnServer': 'No disponible a {server}',
+  'lumen.browse.nothingHere': 'Aquí no hi ha res',
+  'lumen.browse.onServer': 'Disponible a {server}',
+  'lumen.browse.originalLanguage': 'Llengua original',
+  'lumen.browse.originalLanguages': 'llengües originals',
+  'lumen.browse.productionStudios': 'Estudis de producció',
+  'lumen.browse.range.apply': 'Aplica {name}',
+  'lumen.browse.range.clear': 'Treu {name}',
+  'lumen.browse.range.dates.high': 'Estrena en aquesta data o abans',
+  'lumen.browse.range.dates.label': "Filtre per data d'estrena",
+  'lumen.browse.range.dates.low': 'Estrena en aquesta data o després',
+  'lumen.browse.range.dates.name': "Dates d'estrena",
+  'lumen.browse.range.from': 'Des de',
+  'lumen.browse.range.invalidOrder': 'El valor mínim no pot superar el màxim.',
+  'lumen.browse.range.invalidSavedDate':
+    'El filtre de dates desat conté una data no vàlida. Introdueix una data vàlida o esborra el filtre.',
+  'lumen.browse.range.rating.high': 'Puntuació màxima',
+  'lumen.browse.range.rating.label': 'Filtre de puntuació de TMDB',
+  'lumen.browse.range.rating.low': 'Puntuació mínima',
+  'lumen.browse.range.rating.name': 'Puntuació',
+  'lumen.browse.range.runtime.high': 'Durada màxima (minuts)',
+  'lumen.browse.range.runtime.label': 'Filtre de durada',
+  'lumen.browse.range.runtime.low': 'Durada mínima (minuts)',
+  'lumen.browse.range.runtime.name': 'Durada',
+  'lumen.browse.range.to': 'a',
+  'lumen.browse.range.toPlaceholder': 'Fins a',
+  'lumen.browse.range.votes.high': 'Nombre màxim de vots',
+  'lumen.browse.range.votes.label': 'Filtre del nombre de vots de TMDB',
+  'lumen.browse.range.votes.low': 'Nombre mínim de vots',
+  'lumen.browse.range.votes.name': 'Nombre de vots',
+  'lumen.browse.ratingRange': 'De {low} a {high}',
+  'lumen.browse.searchMovies': 'Cerca pel·lícules…',
+  'lumen.browse.searchSeries': 'Cerca sèries…',
+  'lumen.browse.seriesGenreHeading': 'Gèneres de sèries',
+  'lumen.browse.seriesHeading': 'Sèries',
+  'lumen.browse.seriesStatus': 'Estat de la sèrie',
+  'lumen.browse.seriesStatusOption.0': 'En emissió',
+  'lumen.browse.seriesStatusOption.1': 'Planificada',
+  'lumen.browse.seriesStatusOption.2': 'En producció',
+  'lumen.browse.seriesStatusOption.3': 'Acabada',
+  'lumen.browse.seriesStatusOption.4': 'Cancel·lada',
+  'lumen.browse.seriesStatusOption.5': 'Episodi pilot',
+  'lumen.browse.showHdResults': 'Mostra resultats en HD',
+  'lumen.browse.sort': 'Ordena',
+  'lumen.browse.sortOption.earliestReleaseDate': 'Data d’estrena més antiga',
+  'lumen.browse.sortOption.fewestVotes': 'Menys vots',
+  'lumen.browse.sortOption.highestRevenue': 'Més ingressos',
+  'lumen.browse.sortOption.latestReleaseDate': 'Data d’estrena més recent',
+  'lumen.browse.sortOption.leastPopular': 'Menys populars',
+  'lumen.browse.sortOption.lowestRated': 'Pitjor puntuats',
+  'lumen.browse.sortOption.lowestRevenue': 'Menys ingressos',
+  'lumen.browse.sortOption.mostVotes': 'Més vots',
+  'lumen.browse.sortOption.newest': 'Més recents',
+  'lumen.browse.sortOption.oldest': 'Més antics',
+  'lumen.browse.sortOption.popular': 'Populars',
+  'lumen.browse.sortOption.titleAZ': 'Títol original (A–Z)',
+  'lumen.browse.sortOption.titleZA': 'Títol original (Z–A)',
+  'lumen.browse.sortOption.topRated': 'Més ben valorats',
+  'lumen.browse.streamingServices': 'Serveis de reproducció en línia',
+  'lumen.browse.subjectTags': 'Etiquetes temàtiques',
+  'lumen.browse.subtitle.hoverOneClick':
+    'Passa el cursor per sobre d’un cartell per sol·licitar el títol amb un clic.',
+  'lumen.browse.subtitle.hoverRequest':
+    'Passa el cursor per sobre d’un cartell per sol·licitar el títol.',
+  'lumen.browse.subtitle.openPoster':
+    'Obre la fitxa del títol des del cartell per sol·licitar-lo.',
+  'lumen.browse.subtitle.selectedSeasons':
+    'Tria les temporades que vulguis a la fitxa de cada sèrie.',
+  'lumen.browse.subtitle.serverAvailability':
+    'Tot el contingut disponible a {server} té una marca verda.',
+  'lumen.browse.subtitle.tapOneTap':
+    'Toca el + d’un cartell per sol·licitar el títol amb un sol toc.',
+  'lumen.browse.subtitle.tapRequest':
+    'Toca el + d’un cartell per sol·licitar el títol.',
+  'lumen.browse.subtitle.wholeSeries':
+    'La sol·licitud inclou tota la sèrie. Només en vols algunes temporades? Desmarca les que no vulguis a la fitxa de la sèrie.',
+  'lumen.browse.title': 'Títol',
+  'lumen.browse.tryFilters': 'Prova de canviar els filtres.',
+  'lumen.browse.useSavedDefault': 'Fes servir el valor per defecte desat',
+  'lumen.bulkBooks.advancedOptions': 'Opcions avançades de sol·licitud',
+  'lumen.bulkBooks.audiobook': 'Audiollibre',
+  'lumen.bulkBooks.bookService': 'Servei de llibres',
+  'lumen.bulkBooks.bookServices': 'serveis de llibres',
+  'lumen.bulkBooks.close': 'Tanca',
+  'lumen.bulkBooks.ebook': 'Llibre electrònic',
+  'lumen.bulkBooks.format': 'Format',
+  'lumen.bulkBooks.ineligible': 'A la biblioteca, sol·licitats o bloquejats',
+  'lumen.bulkBooks.loadMore': 'Carrega més llibres',
+  'lumen.bulkBooks.loadMoreFailure': 'No s’han pogut carregar més llibres.',
+  'lumen.bulkBooks.loadingServiceOptions':
+    'S’estan carregant les opcions del servei de llibres…',
+  'lumen.bulkBooks.me': 'Jo',
+  'lumen.bulkBooks.metadataProfile': 'Perfil de metadades',
+  'lumen.bulkBooks.optionsLoadFailed':
+    'No s’han pogut carregar les opcions de sol·licitud de llibres.',
+  'lumen.bulkBooks.qualityProfile': 'Perfil de qualitat',
+  'lumen.bulkBooks.requestAs': 'Sol·licita en nom de',
+  'lumen.bulkBooks.requestTags': 'Etiquetes de la sol·licitud',
+  'lumen.bulkBooks.resultSummary':
+    '{created} sol·licitats, {skipped} omesos i {failed} amb error.',
+  'lumen.bulkBooks.rootFolder': 'Carpeta arrel',
+  'lumen.bulkBooks.selectedCount': '{selected} de {limit} seleccionats',
+  'lumen.bulkBooks.serviceOptions': 'opcions del servei de llibres',
+  'lumen.bulkBooks.submit': 'Sol·licita els llibres seleccionats',
+  'lumen.bulkBooks.submitFailure':
+    'No s’ha pogut enviar la sol·licitud en bloc.',
+  'lumen.bulkBooks.title': 'Sol·licita llibres',
+  'lumen.bulkBooks.useDefault': 'Fes servir el valor per defecte',
+  'lumen.calendar.allMonitored': 'Totes les estrenes i novetats en seguiment',
+  'lumen.calendar.allSources': 'totes les fonts de llançaments',
+  'lumen.calendar.audiobook': 'Audiollibre',
+  'lumen.calendar.available': 'Disponible',
+  'lumen.calendar.category.game': 'Joc de PC',
+  'lumen.calendar.category.modern': 'Emulació moderna',
+  'lumen.calendar.category.retro': 'Emulació retro',
+  'lumen.calendar.changedFrom':
+    'El {changed}, la data es va canviar del {previous} al {date}.',
+  'lumen.calendar.changedTo': 'al {date} (canvi del {changed})',
+  'lumen.calendar.dateType.albumRelease': "Llançament de l'àlbum",
+  'lumen.calendar.dateType.bookRelease': 'Publicació del llibre',
+  'lumen.calendar.dateType.digitalRelease': 'Llançament en format digital',
+  'lumen.calendar.dateType.episodeRelease': "Estrena de l'episodi",
+  'lumen.calendar.dateType.gameRelease': 'Llançament del joc',
+  'lumen.calendar.dateType.issueRelease': 'Publicació del número',
+  'lumen.calendar.dateType.physicalRelease': 'Llançament en format físic',
+  'lumen.calendar.dateType.theatricalRelease': 'Estrena als cinemes',
+  'lumen.calendar.description':
+    "Pròximes estrenes i novetats de pel·lícules, sèries, música, llibres, còmics, revistes, jocs de PC i emulació dels teus serveis d'adquisició.",
+  'lumen.calendar.episode': 'Temporada {season}, episodi {episode}',
+  'lumen.calendar.filters': 'Filtres del calendari',
+  'lumen.calendar.includeUnmonitored':
+    'Inclou els títols que no estan en seguiment',
+  'lumen.calendar.invalidResponse':
+    'La resposta del calendari de llançaments no és vàlida.',
+  'lumen.calendar.loading': "S'estan carregant els llançaments…",
+  'lumen.calendar.media.albums': 'Àlbums de música',
+  'lumen.calendar.media.allMedia': 'Tot el contingut',
+  'lumen.calendar.media.books': 'Llibres',
+  'lumen.calendar.media.comics': 'Còmics',
+  'lumen.calendar.media.games': 'Jocs i emulació',
+  'lumen.calendar.media.magazines': 'Revistes',
+  'lumen.calendar.media.movies': 'Pel·lícules',
+  'lumen.calendar.media.series': 'Sèries',
+  'lumen.calendar.mediaType': 'Tipus de contingut',
+  'lumen.calendar.month': 'Mes',
+  'lumen.calendar.myRequests': 'Les meves sol·licituds',
+  'lumen.calendar.nextMonth': 'Mes següent',
+  'lumen.calendar.noMatches':
+    "No hi ha cap llançament per al mes i l'àmbit seleccionats.",
+  'lumen.calendar.noReturned':
+    'Les fonts que han respost no han retornat cap llançament.',
+  'lumen.calendar.partialSources':
+    "No s'ha pogut connectar amb algunes fonts. Pot ser que hi faltin els seus llançaments.",
+  'lumen.calendar.partialTitle':
+    "No s'ha pogut accedir a algunes fonts d'estrenes.",
+  'lumen.calendar.partialBody': "És possible que no se'n mostrin les estrenes.",
+  'lumen.calendar.previousMonth': 'Mes anterior',
+  'lumen.calendar.releases': 'estrenes',
+  'lumen.calendar.requestedFor': 'Sol·licitat per a {platform}',
+  'lumen.calendar.retryFailed':
+    'El nou intent ha fallat: {error} Es mostren els resultats anteriors.',
+  'lumen.calendar.scope': 'Abast',
+  'lumen.calendar.showMore': 'Mostra més estrenes',
+  'lumen.calendar.title': "Calendari d'estrenes",
+  'lumen.calendar.truncated':
+    "S'ha arribat al límit de resultats. Tria un tipus de contingut per veure més estrenes.",
+  'lumen.calendar.upcoming': 'Pròximament',
+  'lumen.cards.titleView': 'Visualització dels títols',
+  'lumen.cards.titleViewAction': '{view}: {action}',
+  'lumen.cards.titleViewAlways': 'Mostra sempre els títols als pòsters',
+  'lumen.cards.titleViewOnHover':
+    'Mostra els títols quan passis el cursor per sobre dels pòsters o quan rebin el focus',
+  'lumen.cards.outOn': 'Disponible el {date}',
+  'lumen.cards.requestEarly': 'Sol·licita amb antelació',
+  'lumen.cards.ebook': 'llibre electrònic',
+  'lumen.cards.audiobook': 'audiollibre',
+  'lumen.cards.requestFormat': 'Sol·licita en format {format}',
+  'lumen.cards.requestAnyway': 'Sol·licita igualment',
+  'lumen.cards.bookRequested': "S'ha sol·licitat {title} · {format}",
+  'lumen.cards.requestBookAnywayLabel':
+    'Sol·licita {title} igualment; no se sap si és a la biblioteca',
+  'lumen.cards.requestBookFormatLabel': 'Sol·licita {title} ({format})',
+  'lumen.cards.listen': 'Escolta',
+  'lumen.cards.read': 'Llegeix',
+  'lumen.cards.chooseNarrator': 'Tria la veu narradora',
+  'lumen.requestSummary.season': 'Temporada {numbers}',
+  'lumen.requestSummary.seasons': 'Temporades {numbers}',
+  'lumen.requestSummary.title4k': '{title} en 4K',
+  'lumen.requestSummary.requestedSeasons':
+    "S'ha sol·licitat {title} · {seasons}",
+  'lumen.requestSummary.submitted': "S'ha enviat la sol·licitud de {title}",
+  'lumen.requestSummary.approvalRequested':
+    "S'ha demanat l'aprovació de {title}",
+  'lumen.requestSummary.movieRequested': "S'ha sol·licitat {title}",
+  'lumen.requestSummary.movieRequested4k': "S'ha sol·licitat {title} en 4K",
+  'lumen.requestSummary.episodesRequested':
+    "S'han sol·licitat episodis de {title}",
+  'lumen.category.adminHelp':
+    'Un administrador pot activar-la a SeerrNG, a Configuració › General › Categories de contingut.',
+  'lumen.category.backDiscover': 'Torna a Descobreix',
+  'lumen.category.disabledForAccount':
+    'Aquesta categoria està desactivada per al teu compte.',
+  'lumen.clientTokens.access': 'Accés',
+  'lumen.clientTokens.copied': 'S’ha copiat el testimoni.',
+  'lumen.clientTokens.copyFailure':
+    'Copia el testimoni manualment des del camp.',
+  'lumen.clientTokens.copyToken': 'Copia el testimoni',
+  'lumen.clientTokens.createFailure':
+    'No s’ha pogut confirmar que s’hagi creat el testimoni. Comprova la llista de testimonis abans de tornar-ho a provar.',
+  'lumen.clientTokens.createToken': 'Crea un testimoni',
+  'lumen.clientTokens.day': '{count} dia',
+  'lumen.clientTokens.days': '{count} dies',
+  'lumen.clientTokens.description':
+    'Connecta un client amb els permisos de descoberta o de sol·licitud del teu compte. Pots tenir fins a deu testimonis vigents. Si canvies la contrasenya, deixaran de ser vàlids.',
+  'lumen.clientTokens.discover': 'Descobreix',
+  'lumen.clientTokens.discoverAndRequest': 'Descoberta i sol·licituds',
+  'lumen.clientTokens.discoverOnly': 'Només descoberta',
+  'lumen.clientTokens.dismissToken': 'Tanca el testimoni',
+  'lumen.clientTokens.empty': 'Encara no hi ha cap testimoni de client.',
+  'lumen.clientTokens.expired': 'Caducat',
+  'lumen.clientTokens.expires': 'Caduca',
+  'lumen.clientTokens.expiresAfter': 'Caduca al cap de',
+  'lumen.clientTokens.keepToken': 'Conserva el testimoni',
+  'lumen.clientTokens.limitReached':
+    'Revoca un testimoni de client abans de crear-ne un altre.',
+  'lumen.clientTokens.loadFailureTitle':
+    'No s’han pogut carregar els testimonis de client',
+  'lumen.clientTokens.loadForbidden': 'No tens permís per fer aquesta acció.',
+  'lumen.clientTokens.loadNetworkFailure':
+    'No s’ha pogut connectar amb el servidor. Comprova la connexió i torna-ho a provar.',
+  'lumen.clientTokens.loadOffline':
+    'No tens connexió. Comprova-la i torna-ho a provar.',
+  'lumen.clientTokens.loadRateLimited':
+    'S’han fet massa peticions. Espera un minut i torna-ho a provar.',
+  'lumen.clientTokens.loadServerFailure':
+    'Hi ha hagut un problema al servidor. Torna-ho a provar d’aquí a un moment.',
+  'lumen.clientTokens.loadSessionExpired':
+    'La sessió s’ha acabat. Torna a iniciar la sessió.',
+  'lumen.clientTokens.loadTimeout':
+    'El servidor ha trigat massa a respondre. Torna-ho a provar.',
+  'lumen.clientTokens.loadUnknownFailure': 'No s’ha pogut carregar',
+  'lumen.clientTokens.loading': 'S’estan carregant els testimonis de client…',
+  'lumen.clientTokens.newToken': 'Testimoni nou',
+  'lumen.clientTokens.newTokenLabel': 'Testimoni de client nou',
+  'lumen.clientTokens.request': 'Sol·licita',
+  'lumen.clientTokens.requestOnly': 'Només sol·licituds',
+  'lumen.clientTokens.retry': 'Torna-ho a provar',
+  'lumen.clientTokens.revoke': 'Revoca',
+  'lumen.clientTokens.revokeBody': '«{name}» perdrà l’accés immediatament.',
+  'lumen.clientTokens.revokeFailure':
+    'No s’ha pogut confirmar la revocació. Actualitza la llista abans de tornar-ho a provar.',
+  'lumen.clientTokens.revokeNamed': 'Revoca el testimoni {name}',
+  'lumen.clientTokens.revokeTitle': 'Vols revocar aquest testimoni?',
+  'lumen.clientTokens.revokeToken': 'Revoca el testimoni',
+  'lumen.clientTokens.revoked': 'S’ha revocat el testimoni.',
+  'lumen.clientTokens.secretShownOnce':
+    'Copia aquest testimoni ara. SeerrNG només el mostra una vegada.',
+  'lumen.clientTokens.title': 'Testimonis de client',
+  'lumen.clientTokens.tokenName': 'Nom del testimoni',
+  'lumen.clientTokens.yourTokens': 'Els teus testimonis',
+  'lumen.collectors.description':
+    'Llançaments que comparteixen els col·leccionistes que segueixes. Cadascun indica per què apareix aquí.',
+  'lumen.collectors.empty':
+    'Els col·leccionistes que segueixes encara no comparteixen res.',
+  'lumen.collectors.followArtist': 'Segueix els llançaments de l’artista',
+  'lumen.collectors.followFailed': 'No s’ha pogut seguir l’artista.',
+  'lumen.collectors.followNotConfirmed': 'No s’ha confirmat el seguiment.',
+  'lumen.collectors.followedNotice': 'Ara segueixes l’artista.',
+  'lumen.collectors.following': 'Seguint',
+  'lumen.collectors.followingProgress': 'S’està activant el seguiment…',
+  'lumen.collectors.noAlbum':
+    'No s’ha trobat cap àlbum corresponent al catàleg',
+  'lumen.collectors.openAlbum': 'Obre l’àlbum',
+  'lumen.collectors.openSettings': 'Obre la configuració de Soulseek',
+  'lumen.collectors.sharedMany':
+    'Compartit per {count} col·leccionistes de confiança',
+  'lumen.collectors.sharedOne':
+    'Compartit per {count} col·leccionista de confiança',
+  'lumen.collectors.title': 'Tria dels col·leccionistes',
+  'lumen.collectors.unavailable':
+    'La tria dels col·leccionistes requereix slskdN amb la federació social activada. Un administrador pot connectar-lo a Configuració → Serveis.',
+  'lumen.collectors.what': 'tria dels col·leccionistes',
+  'lumen.common.request': 'Sol·licita',
+  'lumen.common.requestFailed': 'No s’ha pogut enviar la sol·licitud.',
+  'lumen.common.requestSubmitted': 'Sol·licitud enviada.',
+  'lumen.common.retry': 'Torna-ho a provar',
+  'lumen.detail.advancedOptions': 'Opcions avançades de la sol·licitud',
+  'lumen.detail.confirmPinFailure':
+    'No s’ha pogut confirmar la preferència desada per a «{preference}».',
+  'lumen.detail.creditPreference': 'crèdits',
+  'lumen.detail.crew': 'Equip tècnic',
+  'lumen.detail.default': 'per defecte',
+  'lumen.detail.folder': 'Carpeta',
+  'lumen.detail.ignoreQuota': 'Ignora el límit de sol·licituds',
+  'lumen.detail.keepOpen': 'Deixa oberta la secció «{label}»',
+  'lumen.detail.loadMovie': 'No s’ha pogut carregar aquesta pel·lícula',
+  'lumen.detail.loadSeries': 'No s’ha pogut carregar aquesta sèrie',
+  'lumen.detail.movieDetails': 'Detalls de la pel·lícula',
+  'lumen.detail.movieDetailsPreference': 'detalls de la pel·lícula',
+  'lumen.movie.collection': 'Col·lecció',
+  'lumen.movie.collectionSize': 'Mida de la col·lecció: {count} pel·lícules',
+  'lumen.movie.collectionLoading':
+    'S’estan carregant els detalls de la col·lecció…',
+  'lumen.movie.collectionLoadFailed':
+    'No s’han pogut carregar els detalls de la col·lecció.',
+  'lumen.detail.tvDetails': 'Detalls de la sèrie',
+  'lumen.detail.tvDetailsPreference': 'detalls de la sèrie',
+  'lumen.detail.bookDetails': 'Detalls del llibre',
+  'lumen.detail.bookDetailsPreference': 'detalls del llibre',
+  'lumen.detail.albumDetails': "Detalls de l'àlbum",
+  'lumen.detail.albumDetailsPreference': "detalls de l'àlbum",
+  'lumen.detail.artistListPreference': "llista d'artistes",
+  'lumen.detail.collectionPreference': 'col·lecció',
+  'lumen.bookDetail.collectionTitle': 'Col·lecció',
+  'lumen.bookDetail.collectionSize': 'Mida de la col·lecció: {count} llibres',
+  'lumen.bookDetail.loadingCollection': "S'està carregant la col·lecció…",
+  'lumen.detail.languageProfile': "Perfil d'idioma",
+  'lumen.detail.loadingServers': "S'estan carregant els servidors…",
+  'lumen.detail.me': 'Jo',
+  'lumen.detail.metadataLanguage': 'Idioma de les metadades',
+  'lumen.detail.noCredits': 'No hi ha crèdits disponibles.',
+  'lumen.detail.noServer':
+    'No hi ha cap servidor de {service} per triar. SeerrNG utilitza la configuració predeterminada.',
+  'lumen.detail.noSubjectTags': 'No hi ha etiquetes temàtiques.',
+  'lumen.detail.overview': 'Resum',
+  'lumen.detail.overviewUnavailable': 'Resum no disponible',
+  'lumen.detail.overviewPreference': 'resum',
+  'lumen.detail.openFullCast': 'Mostra tot el repartiment',
+  'lumen.detail.openFullCrew': "Mostra tot l'equip tècnic",
+  'lumen.detail.quality': 'Qualitat',
+  'lumen.detail.requestAs': 'Sol·licita com a',
+  'lumen.detail.requestTags': 'Etiquetes de la sol·licitud',
+  'lumen.detail.savePinFailure':
+    "No s'ha pogut desar la preferència «{preference}». Torna-ho a provar.",
+  'lumen.detail.seasonOrder': 'Ordre de les temporades',
+  'lumen.detail.server': 'Servidor',
+  'lumen.detail.showAllCredits': 'Mostra els {count} crèdits',
+  'lumen.detail.showFewerCredits': 'Mostra menys crèdits',
+  'lumen.detail.showSubjectTags': 'Mostra les etiquetes temàtiques',
+  'lumen.detail.sonarrDefault': 'Configuració predeterminada de Sonarr',
+  'lumen.detail.starring': 'Protagonistes',
+  'lumen.detail.subjectTagPreference': 'etiqueta temàtica',
+  'lumen.detail.subjectTags': 'Etiquetes temàtiques',
+  'lumen.detail.trailer': 'Tràiler',
+  'lumen.discover.added': "Data d'addició: {date}",
+  'lumen.discover.browseByGenre': 'Explora per gènere',
+  'lumen.discover.discoverTitles': 'Descobreix títols',
+  'lumen.discover.newOn': 'Novetats a {server}',
+  'lumen.discover.noPopularTitles': 'No hi ha cap títol popular disponible',
+  'lumen.discover.popularBooks': 'Llibres populars',
+  'lumen.discover.searchVideo': 'Pel·lícules i sèries…',
+  'lumen.discover.shelfLoadFailed': 'No s’ha pogut carregar aquesta secció',
+  'lumen.discover.trending': 'Tendències',
+  'lumen.discover.trendingThisWeek': 'Tendències de la setmana',
+  'lumen.discoveryAccounts.accountsWhat': 'comptes de seguiment',
+  'lumen.discoveryAccounts.allowWrites': 'Permet fer canvis a {provider}',
+  'lumen.discoveryAccounts.anilistIncomplete':
+    'No s’ha completat l’autorització d’AniList.',
+  'lumen.discoveryAccounts.applicationUrl':
+    'Obre Lumen a l’URL configurat per a l’aplicació SeerrNG per connectar Trakt.',
+  'lumen.discoveryAccounts.askAdministrator':
+    'Demana a l’administrador de SeerrNG que configuri la integració.',
+  'lumen.discoveryAccounts.authorizationCode':
+    'Codi d’autorització de {provider}',
+  'lumen.discoveryAccounts.authorizeProvider': 'Autoritza a {provider}',
+  'lumen.discoveryAccounts.cancel': 'Cancel·la',
+  'lumen.discoveryAccounts.cancelConnection':
+    'Cancel·la la connexió amb {provider}',
+  'lumen.discoveryAccounts.completeConnection':
+    'Completa la connexió amb {provider}',
+  'lumen.discoveryAccounts.configurationWhat':
+    'configuració del proveïdor de seguiment',
+  'lumen.discoveryAccounts.connect': 'Connecta {provider}',
+  'lumen.discoveryAccounts.connectFailure':
+    'No s’ha pogut connectar {provider}.',
+  'lumen.discoveryAccounts.disconnectBody':
+    'SeerrNG deixarà de fer servir aquest compte de seguiment.',
+  'lumen.discoveryAccounts.disconnectConfirm': 'Desconnecta',
+  'lumen.discoveryAccounts.disconnectProvider': 'Desconnecta {provider}',
+  'lumen.discoveryAccounts.disconnectTitle': 'Vols desconnectar {provider}?',
+  'lumen.discoveryAccounts.empty':
+    'No hi ha cap compte de seguiment connectat.',
+  'lumen.discoveryAccounts.errorNetwork':
+    'No s’ha pogut contactar amb el servidor. Comprova la connexió i torna-ho a provar.',
+  'lumen.discoveryAccounts.errorOffline':
+    'No tens connexió a internet. Comprova la connexió i torna-ho a provar.',
+  'lumen.discoveryAccounts.errorPermission': 'No tens permís per fer això.',
+  'lumen.discoveryAccounts.errorRateLimit':
+    'Massa peticions. Espera un minut i torna-ho a provar.',
+  'lumen.discoveryAccounts.errorServer':
+    'Hi ha hagut un problema al servidor. Torna-ho a provar d’aquí a un moment.',
+  'lumen.discoveryAccounts.errorSession':
+    'La sessió s’ha tancat. Torna a iniciar sessió.',
+  'lumen.discoveryAccounts.errorTimeout':
+    'El servidor ha trigat massa a respondre. Torna-ho a provar.',
+  'lumen.discoveryAccounts.heading': 'Comptes de seguiment',
+  'lumen.discoveryAccounts.invalidAniListLink':
+    'L’enllaç d’autorització d’AniList no és vàlid.',
+  'lumen.discoveryAccounts.invalidResponse':
+    'La resposta del compte de seguiment no és vàlida.',
+  'lumen.discoveryAccounts.invalidSimklCode':
+    'El codi de dispositiu de Simkl no és vàlid.',
+  'lumen.discoveryAccounts.invalidTraktLink':
+    'L’enllaç d’autorització de Trakt no és vàlid.',
+  'lumen.discoveryAccounts.keepConnected': 'Mantén la connexió',
+  'lumen.discoveryAccounts.loading':
+    'S’estan carregant els comptes de seguiment…',
+  'lumen.discoveryAccounts.openDiscoverySettings':
+    'Obre la configuració de Descobreix',
+  'lumen.discoveryAccounts.providerUpdateFailure':
+    'No s’ha pogut actualitzar el compte de seguiment.',
+  'lumen.discoveryAccounts.reconnect': 'Torna a connectar {provider}',
+  'lumen.discoveryAccounts.setupRequiredPlural':
+    'Cal configurar {providers} abans de connectar-los.',
+  'lumen.discoveryAccounts.setupRequiredSingular':
+    'Cal configurar {providers} abans de connectar-lo.',
+  'lumen.discoveryAccounts.simklExpired':
+    'L’autorització de Simkl ha caducat. Torna a començar per obtenir un codi nou.',
+  'lumen.discoveryAccounts.simklInstruction':
+    'Introdueix {code} a Simkl. Aquest codi caduca a les {time}.',
+  'lumen.discoveryAccounts.startFailure':
+    'No s’ha pogut iniciar l’autorització de {provider}.',
+  'lumen.discoveryAccounts.traktDenied':
+    'S’ha denegat l’autorització de Trakt.',
+  'lumen.discoveryAccounts.traktExpired':
+    'L’autorització de Trakt ha caducat. Torna a començar.',
+  'lumen.discoveryAccounts.traktIncomplete':
+    'No s’ha completat l’autorització de Trakt.',
+  'lumen.discoveryRegions.any.language': 'Qualsevol idioma',
+  'lumen.discoveryRegions.any.region': 'Qualsevol regió',
+  'lumen.discoveryRegions.confirmFailure':
+    'No s’ha pogut confirmar la configuració desada de Descobreix.',
+  'lumen.discoveryRegions.field.blocklistLanguage':
+    'Idioma de la llista de bloqueig',
+  'lumen.discoveryRegions.field.blocklistRegion':
+    'Regió de la llista de bloqueig',
+  'lumen.discoveryRegions.field.discoverRegion': 'Regió de Descobreix',
+  'lumen.discoveryRegions.field.originalLanguage': 'Idioma original',
+  'lumen.discoveryRegions.field.streamingRegion':
+    'Regió de reproducció en línia',
+  'lumen.discoveryRegions.languages': 'idiomes',
+  'lumen.discoveryRegions.loading':
+    'S’està carregant la configuració regional de Descobreix…',
+  'lumen.discoveryRegions.regions': 'Regions',
+  'lumen.discoveryRegions.save': 'Desa la configuració regional de Descobreix',
+  'lumen.discoveryRegions.saveFailure':
+    'No s’ha pogut desar la configuració regional de Descobreix.',
+  'lumen.discoveryRegions.saved':
+    'S’ha desat la configuració regional de Descobreix.',
+  'lumen.discoveryRegions.settings': 'configuració regional de Descobreix',
+  'lumen.discoveryRegions.title': 'Regions i idiomes de Descobreix',
+  'lumen.discoveryRegions.visibility.hideAvailable':
+    'Amaga els títols disponibles',
+  'lumen.discoveryRegions.visibility.hideBlocklisted':
+    'Amaga els títols bloquejats a qui gestiona la llista de bloqueig',
+  'lumen.discoveryRegions.visibility.hideRequested':
+    'Amaga els títols sol·licitats',
+  'lumen.discoveryRegions.visibility.includeAdult':
+    'Inclou contingut per a adults a les cerques i recomanacions de TMDB',
+  'lumen.downloads.actionFailed':
+    'No s’ha pogut confirmar l’acció: {message} Revisa l’avís actual abans de tornar-ho a provar.',
+  'lumen.downloads.page': 'Pàgina {page}',
+  'lumen.downloads.previewFailed':
+    'No s’ha pogut previsualitzar aquests fitxers.',
+  'lumen.downloads.previewLoading':
+    'S’està carregant la previsualització dels fitxers…',
+  'lumen.downloads.searchFailed':
+    'No s’ha pogut cercar a la biblioteca d’aquest servei.',
+  'lumen.error.loadFailed': 'No s’ha pogut carregar aquest contingut.',
+  'lumen.error.loadWhat': 'No s’ha pogut carregar el contingut següent: {what}',
+  'lumen.error.what.gameContent': 'edicions i complements dels jocs',
+  'lumen.error.what.movieProviders': 'proveïdors de pel·lícules',
+  'lumen.error.what.seriesProviders': 'proveïdors de sèries',
+  'lumen.error.what.thisPage': 'aquesta pàgina',
+  'lumen.error.what.platformMatches': 'coincidències de plataformes',
+  'lumen.error.what.sportarrIntegration': 'integració amb Sportarr',
+  'lumen.error.what.setupSettings': 'opcions de configuració',
+  'lumen.error.what.setup': 'configuració',
+  'lumen.error.what.accessRequests': 'sol·licituds d’accés a la TV',
+  'lumen.error.noPermission': 'No tens permís per fer-ho.',
+  'lumen.error.offline': 'No tens connexió. Comprova-la i torna-ho a provar.',
+  'lumen.error.rateLimited':
+    'Hi ha massa peticions. Espera un minut i torna-ho a provar.',
+  'lumen.error.requestFailed': 'La petició ha fallat. Torna-ho a provar.',
+  'lumen.error.serverProblem':
+    'Hi ha hagut un problema al servidor. Torna-ho a provar d’aquí a un moment.',
+  'lumen.error.serverUnreachable':
+    'No s’ha pogut contactar amb el servidor. Comprova la connexió i torna-ho a provar.',
+  'lumen.error.sessionEnded':
+    'La sessió s’ha acabat. Torna a iniciar la sessió.',
+  'lumen.error.timeout':
+    'El servidor ha trigat massa a respondre. Torna-ho a provar.',
+  'lumen.pageBoundary.body':
+    'La resta de Lumen continua funcionant. Torna-ho a provar o tria una altra pàgina.',
+  'lumen.pageBoundary.reload': 'Torna a carregar',
+  'lumen.pageBoundary.title': 'Hi ha hagut un problema en aquesta pàgina',
+  'lumen.followButton.follow': 'Segueix',
+  'lumen.followButton.followFutureVolumes': 'Segueix els pròxims volums',
+  'lumen.followButton.followNarrator': 'Segueix {name}',
+  'lumen.followButton.followStoryExpansions':
+    'Segueix les expansions de la història',
+  'lumen.followButton.following': 'Seguint',
+  'lumen.followButton.confirmFailure':
+    'No s’ha pogut confirmar el canvi de seguiment. Torna a carregar la pàgina i torna-ho a provar.',
+  'lumen.followButton.statusRefreshed':
+    'S’ha actualitzat l’estat del seguiment. Revisa l’acció disponible ara.',
+  'lumen.followButton.retryStatus': 'Torna a comprovar el seguiment',
+  'lumen.followButton.updateFailed': 'No s’ha pogut actualitzar el seguiment',
+  'lumen.following.accessRequired':
+    'Per fer servir «Seguint», has de tenir permís per fer sol·licituds.',
+  'lumen.following.description':
+    'Novetats personalitzades sobre les persones, productores, cadenes, gèneres, narradors, sèries, jocs, artistes i projectes que segueixes. Cada novetat t’indica per què hi apareix.',
+  'lumen.following.from': 'De {subject}',
+  'lumen.following.howBody':
+    'Prem «Segueix» a la fitxa d’una persona, productora, cadena, gènere, narrador, sèrie, joc, artista o projecte de pedaç. La primera comprovació pot mostrar fins a tres títols de pròxima publicació per cada tipus de contingut. Les comprovacions següents hi afegeixen títols nous, tant recents com de pròxima publicació. SeerrNG ho comprova aproximadament cada 30 minuts. Que hi figuri una data de publicació no vol dir que el títol estigui disponible a la biblioteca. No es farà cap sol·licitud en nom teu tret que activis «Sol·licita automàticament», una opció que només està disponible per als llibres.',
+  'lumen.following.howHeading': 'Com funciona «Seguint»',
+  'lumen.following.loadingSubscriptions': 'S’estan carregant els seguiments…',
+  'lumen.following.loadingUpdates': 'S’estan carregant les novetats…',
+  'lumen.following.markAllSeen': 'Marca-ho tot com a vist ({count})',
+  'lumen.following.markSeen': 'Marca com a vist: {title}',
+  'lumen.following.markSeenButton': 'Marca com a vist',
+  'lumen.following.nextPage': 'Pàgina següent',
+  'lumen.following.noSubscriptions': 'Encara no segueixes res.',
+  'lumen.following.noUpdates': 'No hi ha novetats en aquesta pàgina.',
+  'lumen.following.empty': 'Encara no hi ha novetats del que segueixes.',
+  'lumen.following.notifyMe': 'Avisa’m',
+  'lumen.following.previousPage': 'Pàgina anterior',
+  'lumen.following.reason.collectorsAreSharing':
+    'Els col·leccionistes que segueixes comparteixen {title}.',
+  'lumen.following.reason.fullCastProduction':
+    'Hi ha una versió de {title} amb un repartiment complet.',
+  'lumen.following.reason.newArtistRelease': '{artist} ha publicat {title}.',
+  'lumen.following.reason.newBookByAuthor':
+    '{author} té una obra nova: {title}.',
+  'lumen.following.reason.newBookByNarrator':
+    '{narrator} narra un audiollibre nou: {title}.',
+  'lumen.following.reason.newExpansion': 'Contingut nou per a {game}: {title}.',
+  'lumen.following.reason.newFranchiseRelation':
+    'Nova relació dins de la franquícia {franchise}: {relation}.',
+  'lumen.following.reason.newNarrationAvailable':
+    'Hi ha una altra versió narrada de {title}: {narrators}.',
+  'lumen.following.reason.newPatchVersion':
+    '{project} {version} ja està disponible per a {game}.',
+  'lumen.following.reason.newVideoTitle':
+    'Nova pel·lícula o sèrie relacionada amb {subject}: {title} ({date}).',
+  'lumen.following.reason.newVolumeReleased':
+    'Ja ha sortit un nou volum de {series} en {language}: {title}.',
+  'lumen.following.reason.nextVolumeAnnounced':
+    'S’ha anunciat el proper volum de {series} en {language}: {title}.',
+  'lumen.following.reason.savedDiscoveryMatch':
+    'Nova coincidència amb «{discovery}»: {attributes}.',
+  'lumen.following.reason.upcomingVideoTitle':
+    'Pròxima pel·lícula o sèrie relacionada amb {subject}: {title} ({date}).',
+  'lumen.following.reason.videoReleaseDateReached':
+    'Ja ha passat la data de llançament indicada per a {title}, títol relacionat amb {subject} ({date}).',
+  'lumen.following.requestAutomatically': 'Sol·licita automàticament',
+  'lumen.following.saveFailure': 'No s’ha pogut desar el canvi',
+  'lumen.following.stopFollowing': 'Deixa de seguir',
+  'lumen.following.stopFollowingSubject': 'Deixa de seguir: {subject}',
+  'lumen.following.updates': 'Novetats per a tu',
+  'lumen.following.whatYouFollow': 'El que segueixes',
+  'lumen.franchise.addError': 'No s’ha pogut afegir la relació',
+  'lumen.franchise.addRelationship': 'Afegeix una relació',
+  'lumen.franchise.backToSeries': 'Torna a la sèrie',
+  'lumen.franchise.cancel': 'Cancel·la',
+  'lumen.franchise.catalogueId': 'ID del catàleg',
+  'lumen.franchise.confidence': 'confiança',
+  'lumen.franchise.confidence.high': 'confiança alta',
+  'lumen.franchise.confidence.low': 'confiança baixa',
+  'lumen.franchise.confidence.moderate': 'confiança moderada',
+  'lumen.franchise.confirm': 'Confirma',
+  'lumen.franchise.evidence': 'Proves',
+  'lumen.franchise.forTitle': 'Franquícia de {title}',
+  'lumen.franchise.format.audiobook': 'Audiollibre',
+  'lumen.franchise.format.ebook': 'Llibre electrònic',
+  'lumen.franchise.group.adaptation': 'Adaptacions',
+  'lumen.franchise.group.prequel': 'Preqüeles',
+  'lumen.franchise.group.related': 'Títols relacionats',
+  'lumen.franchise.group.sequel': 'Seqüeles',
+  'lumen.franchise.group.sideStory': 'Històries paral·leles',
+  'lumen.franchise.group.soundtracks': 'Bandes sonores',
+  'lumen.franchise.group.source': 'Obra original',
+  'lumen.franchise.hide': 'Amaga',
+  'lumen.franchise.invalid': 'El títol de la franquícia no és vàlid.',
+  'lumen.franchise.loading': "S'està carregant la franquícia…",
+  'lumen.franchise.mediaType': 'Tipus de contingut',
+  'lumen.franchise.noAniListMatch':
+    "No s'ha trobat cap coincidència a AniList. Pot ser que hi hagi enllaços seleccionats manualment.",
+  'lumen.franchise.noRelationships':
+    "No s'ha trobat cap relació dins la franquícia.",
+  'lumen.franchise.relatedTitle': 'Títol relacionat',
+  'lumen.franchise.relation.adaptation': 'Adaptació',
+  'lumen.franchise.relation.prequel': 'Preqüela',
+  'lumen.franchise.relation.sameFranchise': 'Mateixa franquícia',
+  'lumen.franchise.relation.sequel': 'Seqüela',
+  'lumen.franchise.relation.sideStory': 'Història paral·lela',
+  'lumen.franchise.relation.soundtrack': 'Banda sonora',
+  'lumen.franchise.relation.sourceMaterial': 'Obra original',
+  'lumen.franchise.relationship': 'Relació',
+  'lumen.franchise.saveRelationship': 'Desa la relació',
+  'lumen.franchise.target.album': 'Àlbum',
+  'lumen.franchise.target.anime': 'Anime',
+  'lumen.franchise.target.book': 'Llibre',
+  'lumen.franchise.target.game': 'Joc',
+  'lumen.franchise.target.manga': 'Manga',
+  'lumen.franchise.target.movie': 'Pel·lícula',
+  'lumen.franchise.target.novel': 'Novel·la',
+  'lumen.franchise.target.series': 'Sèrie',
+  'lumen.franchise.title': 'Franquícia',
+  'lumen.franchise.updateError': "No s'ha pogut actualitzar la relació",
+  'lumen.franchise.validationError':
+    "Tria una relació i introdueix el títol relacionat i l'identificador de catàleg.",
+  'lumen.franchise.verified': 'Verificat',
+  'lumen.franchise.what': 'franquícia',
+  'lumen.gameFinder.browseGames': 'Explora els jocs',
+  'lumen.gameFinder.commaSeparated': 'Separat per comes',
+  'lumen.gameFinder.deleteCancel': 'Conserva la cerca',
+  'lumen.gameFinder.deleteConfirm': 'Suprimeix la cerca',
+  'lumen.gameFinder.deleteFailure': "No s'ha pogut suprimir la cerca.",
+  'lumen.gameFinder.deleteNamedSearch': 'Suprimeix {name}',
+  'lumen.gameFinder.deleteTitle': 'Vols suprimir la cerca desada?',
+  'lumen.gameFinder.facet.excludeThemes': 'Exclou temes',
+  'lumen.gameFinder.facet.gameModes': 'Modes de joc',
+  'lumen.gameFinder.facet.genres': 'Gèneres',
+  'lumen.gameFinder.facet.languages': 'Idiomes',
+  'lumen.gameFinder.facet.perspectives': 'Perspectives',
+  'lumen.gameFinder.facet.themes': 'Temes',
+  'lumen.gameFinder.filter.maxHoursToBeat':
+    'Màxim d’hores per completar el joc',
+  'lumen.gameFinder.filter.minYear': 'Any mínim',
+  'lumen.gameFinder.invalidResponse':
+    'La resposta de la cerca de jocs no és vàlida.',
+  'lumen.gameFinder.invalidSaved':
+    'La resposta de les cerques desades no és vàlida.',
+  'lumen.gameFinder.keywords': 'Paraules clau',
+  'lumen.gameFinder.loadMore': 'Carrega més resultats',
+  'lumen.gameFinder.loadingSaved': 'S’estan carregant les cerques desades…',
+  'lumen.gameFinder.matches': 'Resultats',
+  'lumen.gameFinder.matchingGames': 'jocs que coincideixen',
+  'lumen.gameFinder.moreGames': 'jocs més',
+  'lumen.gameFinder.noMatches': 'Cap joc coincideix amb aquests filtres.',
+  'lumen.gameFinder.noSaved': 'Encara no hi ha cap cerca desada.',
+  'lumen.gameFinder.notify': 'Avisa’m si hi ha resultats nous',
+  'lumen.gameFinder.questarrUnavailable':
+    'El cercador de jocs no s’ha pogut connectar amb QuestarrNG.',
+  'lumen.gameFinder.runSearch': 'Executa {name}',
+  'lumen.gameFinder.saveFailure': 'No s’ha pogut desar la cerca.',
+  'lumen.gameFinder.saveSearch': 'Desa la cerca',
+  'lumen.gameFinder.saved': 'S’ha desat la cerca.',
+  'lumen.gameFinder.savedSearches': 'Cerques desades',
+  'lumen.gameFinder.savedSearchesLower': 'cerques desades',
+  'lumen.gameFinder.searchFailure': 'No s’ha pogut fer la cerca de jocs.',
+  'lumen.gameFinder.searchName': 'Nom de la cerca',
+  'lumen.gameFinder.showMatches': 'Mostra els resultats',
+  'lumen.gameFinder.showingPrevious':
+    '{error} Es mostren els resultats anteriors.',
+  'lumen.gameFinder.title': 'Cercador de jocs',
+  'lumen.gameLibrary.2Owners': '2 propietaris o més',
+  'lumen.gameLibrary.addAGame': 'Afegeix un joc',
+  'lumen.gameLibrary.addGame': 'Afegeix el joc',
+  'lumen.gameLibrary.addToMyGames': 'Afegeix a Els meus jocs',
+  'lumen.gameLibrary.addedAsPrivateBacklogGame':
+    'S’ha afegit a la llista privada de jocs pendents.',
+  'lumen.gameLibrary.addingToMyGames': 'S’està afegint…',
+  'lumen.gameLibrary.allProgress': 'Tots els estats de progrés',
+  'lumen.gameLibrary.allSharedGames': 'Tots els jocs compartits',
+  'lumen.gameLibrary.allTypes': 'Tots els tipus',
+  'lumen.gameLibrary.alreadyInMyGames': 'Ja és a Els meus jocs',
+  'lumen.gameLibrary.alsoOwnedOutsideSteam': 'També el tens fora de Steam',
+  'lumen.gameLibrary.applyFilters': 'Aplica els filtres',
+  'lumen.gameLibrary.backlog': 'Pendent de jugar',
+  'lumen.gameLibrary.browseGameCatalogue': 'Explora el catàleg de jocs',
+  'lumen.gameLibrary.cancel': 'Cancel·la',
+  'lumen.gameLibrary.checkingMyGames': "S'està consultant Els meus jocs…",
+  'lumen.gameLibrary.completed': 'Completat',
+  'lumen.gameLibrary.confirmRemoval': 'Confirma la retirada',
+  'lumen.gameLibrary.confirmUnlink': 'Confirma la desvinculació',
+  'lumen.gameLibrary.couldNotAddGameToMyGames':
+    "No s'ha pogut afegir aquest joc a Els meus jocs.",
+  'lumen.gameLibrary.couldnTLinkTheGame': "No s'ha pogut vincular el joc",
+  'lumen.gameLibrary.couldnTRemoveTheGame': "No s'ha pogut retirar el joc",
+  'lumen.gameLibrary.couldnTSaveTheGame': "No s'ha pogut desar el joc",
+  'lumen.gameLibrary.couldnTUpdateTheSteamLibrary':
+    "No s'ha pogut actualitzar la biblioteca de Steam",
+  'lumen.gameLibrary.dropped': 'Abandonat',
+  'lumen.gameLibrary.edit': 'Edita',
+  'lumen.gameLibrary.editNamed': 'Edita {name}',
+  'lumen.gameLibrary.gameCatalogue': 'catàleg de jocs',
+  'lumen.gameLibrary.gameLibraryPages': 'Pàgines de la biblioteca de jocs',
+  'lumen.gameLibrary.gameLibraryViews': 'Vistes de la biblioteca de jocs',
+  'lumen.gameLibrary.gameTitle': 'Títol del joc',
+  'lumen.gameLibrary.gameType': 'Tipus de joc',
+  'lumen.gameLibrary.householdGames': 'Jocs de la llar',
+  'lumen.gameLibrary.lastSynced':
+    'Darrera sincronització: {date} · {count} jocs',
+  'lumen.gameLibrary.linkACatalogueGame': 'Vincula un joc del catàleg',
+  'lumen.gameLibrary.linkGame': 'Vincula el joc',
+  'lumen.gameLibrary.linkNamed': 'Vincula {name}',
+  'lumen.gameLibrary.linkSteamAccount': 'Vincula el compte de Steam',
+  'lumen.gameLibrary.loadingGames': "S'estan carregant els jocs…",
+  'lumen.gameLibrary.loadingSteamAccountStatus':
+    "S'està carregant l'estat del compte de Steam…",
+  'lumen.gameLibrary.minutesPlayed': '{minutes} minuts de joc',
+  'lumen.gameLibrary.minutesPlayedTogether':
+    '{minutes} minuts de joc en companyia',
+  'lumen.gameLibrary.modernConsoles': 'Consoles modernes',
+  'lumen.gameLibrary.myGames': 'Els meus jocs',
+  'lumen.gameLibrary.myGamesLookupFailure':
+    "No s'ha pogut consultar Els meus jocs.",
+  'lumen.gameLibrary.nextPage': 'Pàgina següent',
+  'lumen.gameLibrary.noGamesFound': "No s'ha trobat cap joc.",
+  'lumen.gameLibrary.noLinkableGamesFound':
+    "No s'ha trobat cap joc que es pugui vincular.",
+  'lumen.gameLibrary.notMarkedOwned': 'No consta com a propi',
+  'lumen.gameLibrary.openMyGames': 'Obre Els meus jocs',
+  'lumen.gameLibrary.owned': 'En propietat',
+  'lumen.gameLibrary.ownedOnSteam': 'En propietat a Steam',
+  'lumen.gameLibrary.ownerCount': 'Nombre de propietaris',
+  'lumen.gameLibrary.paused': 'En pausa',
+  'lumen.gameLibrary.pcGames': 'Jocs de PC',
+  'lumen.gameLibrary.platform': 'Plataforma',
+  'lumen.gameLibrary.played': 'Jugat',
+  'lumen.gameLibrary.playing': 'En joc',
+  'lumen.gameLibrary.previousPage': 'Pàgina anterior',
+  'lumen.gameLibrary.private': 'Privat',
+  'lumen.gameLibrary.privateGameLibrary': 'Biblioteca privada de jocs',
+  'lumen.gameLibrary.privateGameLibraryDescription':
+    'Afegeix-lo a la teva biblioteca privada de jocs per fer el seguiment del progrés i decidir si el vols compartir amb els membres de casa.',
+  'lumen.gameLibrary.privateLibrary': 'Biblioteca privada',
+  'lumen.gameLibrary.progress': 'Progrés',
+  'lumen.gameLibrary.removeGame': 'Suprimeix el joc',
+  'lumen.gameLibrary.requestHistory': 'Historial de sol·licituds',
+  'lumen.gameLibrary.retroConsoles': 'Consoles retro',
+  'lumen.gameLibrary.retryMyGamesCheck': 'Torna a comprovar Els meus jocs',
+  'lumen.gameLibrary.saveChanges': 'Desa els canvis',
+  'lumen.gameLibrary.searchCatalogue': 'Cerca al catàleg',
+  'lumen.gameLibrary.searchGameCatalogue': 'Cerca al catàleg de jocs',
+  'lumen.gameLibrary.searchGames': 'Cerca jocs',
+  'lumen.gameLibrary.searchingCatalogue': 'S’està cercant al catàleg…',
+  'lumen.gameLibrary.shareWithHousehold': 'Comparteix amb els membres de casa',
+  'lumen.gameLibrary.sharedWithHousehold': 'Compartit amb els membres de casa',
+  'lumen.gameLibrary.steamAccountLinkedNoSyncRecordedYet':
+    'Compte de Steam vinculat. Encara no hi ha cap sincronització registrada.',
+  'lumen.gameLibrary.steamAccountLinkedSyncToImportYourGames':
+    'Compte de Steam vinculat. Sincronitza’l per importar els teus jocs.',
+  'lumen.gameLibrary.steamAccountStatus': 'Estat del compte de Steam',
+  'lumen.gameLibrary.steamAccountUnlinked':
+    'S’ha desvinculat el compte de Steam.',
+  'lumen.gameLibrary.steamCouldNotBeLinkedTryAgain':
+    'No s’ha pogut vincular el compte de Steam. Torna-ho a provar.',
+  'lumen.gameLibrary.steamImportIsUnavailableUntilAnAdministratorConfiguresIt':
+    'La importació de Steam no estarà disponible fins que un administrador la configuri.',
+  'lumen.gameLibrary.steamLibraryImport':
+    'Importació de la biblioteca de Steam',
+  'lumen.gameLibrary.steamSyncComplete':
+    'Sincronització amb Steam completada. Jocs afegits: {added}. Jocs actualitzats: {updated}.',
+  'lumen.gameLibrary.storeOrCopy': 'Botiga o còpia',
+  'lumen.gameLibrary.syncSteamLibrary': 'Sincronitza la biblioteca de Steam',
+  'lumen.gameLibrary.unlinkSteam': 'Desvincula Steam',
+  'lumen.games.completionist': 'Compleció al 100 %',
+  'lumen.games.developer': 'Desenvolupador',
+  'lumen.games.gameVideo': 'Vídeo del joc',
+  'lumen.games.hoursValue': '{hours} h',
+  'lumen.games.mainStory': 'Història principal',
+  'lumen.games.mainStoryEstimate': 'Història principal: {hours} h',
+  'lumen.games.platforms': 'Plataformes',
+  'lumen.games.publisher': 'Editora',
+  'lumen.games.quickFinish': 'Finalització ràpida',
+  'lumen.games.released': 'Data de llançament',
+  'lumen.games.screenshots': 'Captures de pantalla',
+  'lumen.games.steamLibrary': 'Biblioteca de Steam',
+  'lumen.games.systemAvailable': 'Disponible',
+  'lumen.games.systemTracked': 'En seguiment',
+  'lumen.games.videos': 'Vídeos',
+  'lumen.games.watchVideo': 'Mira {name}',
+  'lumen.genrePicker.all': 'Tots els gèneres',
+  'lumen.genrePicker.buttonLabel': '{title}: {summary}',
+  'lumen.genrePicker.count': '{count} gèneres',
+  'lumen.genrePicker.done': 'Fet',
+  'lumen.genrePicker.excludeSelected': 'Exclou els gèneres seleccionats',
+  'lumen.genrePicker.excludeSummary': 'Exclou {summary}',
+  'lumen.genrePicker.matchAll': 'Coincideix amb tots',
+  'lumen.genrePicker.matchAny': 'Coincideix amb algun',
+  'lumen.genrePicker.matchGroup': 'Gèneres que han de coincidir',
+  'lumen.genrePicker.oneGenre': '1 gènere',
+  'lumen.genrePicker.picked': '{count} de seleccionats',
+  'lumen.genrePicker.title': 'Gèneres',
+  'lumen.householdProfile.changePicture': 'Canvia la foto de perfil',
+  'lumen.householdProfile.editSettings': 'Edita la configuració',
+  'lumen.householdProfile.invalidPlayback':
+    "La resposta sobre l'activitat de reproducció no és vàlida.",
+  'lumen.householdProfile.invalidRequests':
+    'La resposta sobre les sol·licituds recents no és vàlida.',
+  'lumen.householdProfile.invalidUserId':
+    "L'identificador d'usuari no és vàlid.",
+  'lumen.householdProfile.invalidWatchlist':
+    'La resposta sobre la llista de seguiment no és vàlida.',
+  'lumen.householdProfile.joined': "Data d'alta: {date}",
+  'lumen.householdProfile.loadingPlayback':
+    "S'està carregant l'activitat de reproducció…",
+  'lumen.householdProfile.loadingRequests':
+    "S'estan carregant les sol·licituds…",
+  'lumen.householdProfile.loadingWatchlist':
+    "S'està carregant la llista de seguiment…",
+  'lumen.householdProfile.movie': 'Pel·lícula',
+  'lumen.householdProfile.noRecentlyWatched':
+    'No hi ha cap títol vist recentment per mostrar.',
+  'lumen.householdProfile.noRequests': 'Encara no hi ha cap sol·licitud.',
+  'lumen.householdProfile.noWatchlistTitles':
+    'No hi ha cap títol en aquesta llista de seguiment.',
+  'lumen.householdProfile.pictureFormatError':
+    'Tria una imatge en format JPEG, PNG o WebP.',
+  'lumen.householdProfile.pictureSizeError':
+    'Tria una imatge que no estigui buida i que no superi els 5 MB.',
+  'lumen.householdProfile.pictureUpdateError':
+    'No s’ha pogut actualitzar la imatge del perfil.',
+  'lumen.householdProfile.playbackActivity': 'Activitat de reproducció',
+  'lumen.householdProfile.playbackActivityLower': 'activitat de reproducció',
+  'lumen.householdProfile.playbackLoadError':
+    'No s’ha pogut carregar l’activitat de reproducció',
+  'lumen.householdProfile.profileLoadError':
+    'No s’ha pogut carregar el perfil de la llar',
+  'lumen.householdProfile.profileLower': 'perfil de la llar',
+  'lumen.householdProfile.recentRequests': 'Sol·licituds recents',
+  'lumen.householdProfile.recentRequestsLower': 'sol·licituds recents',
+  'lumen.householdProfile.recentlyWatched': 'Vist recentment',
+  'lumen.householdProfile.requestTitlesError':
+    'No s’han pogut carregar els títols sol·licitats.',
+  'lumen.householdProfile.requestsLoadError':
+    'No s’han pogut carregar les sol·licituds recents',
+  'lumen.householdProfile.series': 'Sèries',
+  'lumen.householdProfile.title': 'Perfil de la llar',
+  'lumen.householdProfile.totalPlays': 'Reproduccions totals: {count}',
+  'lumen.householdProfile.uploadingPicture': 'S’està pujant la imatge…',
+  'lumen.householdProfile.userId': 'ID d’usuari: {id}',
+  'lumen.householdProfile.viewWatchlist': 'Mostra la llista per veure',
+  'lumen.householdProfile.watchlist': 'Llista per veure',
+  'lumen.householdProfile.watchlistLoadError':
+    'No s’ha pogut carregar la llista per veure',
+  'lumen.householdProfile.watchlistLower': 'llista per veure',
+  'lumen.identityPacks.acknowledge':
+    'Entenc que aquest paquet s’aplica a tots els comptes.',
+  'lumen.identityPacks.choose': 'Tria el fitxer del paquet',
+  'lumen.identityPacks.clear': 'Desmarca el fitxer',
+  'lumen.identityPacks.confirmDelete': 'Suprimeix el paquet compartit',
+  'lumen.identityPacks.delete': 'Suprimeix el paquet',
+  'lumen.identityPacks.deleteFailure':
+    'No s’ha pogut suprimir el paquet. Torna-ho a provar.',
+  'lumen.identityPacks.deleteWarning':
+    'Si suprimeixes {name}, se n’eliminaran les coincidències compartides de tots els comptes.',
+  'lumen.identityPacks.deleted': 'S’ha suprimit {name} de tots els comptes.',
+  'lumen.identityPacks.download': 'Baixa el paquet',
+  'lumen.identityPacks.downloadFailure':
+    'No s’ha pogut baixar el paquet. Torna-ho a provar.',
+  'lumen.identityPacks.draftSummary':
+    '{name} ({id}) conté {count} coincidències de títols.',
+  'lumen.identityPacks.empty': 'No s’ha publicat cap paquet compartit.',
+  'lumen.identityPacks.fileTooLarge': 'El paquet no pot superar els 5 MiB.',
+  'lumen.identityPacks.help':
+    'Els paquets compartits s’apliquen a tots els comptes. Les coincidències privades de cada usuari tenen prioritat.',
+  'lumen.identityPacks.invalidFile':
+    'Tria un fitxer JSON de paquet de coincidències de títols compatible.',
+  'lumen.identityPacks.keep': 'Conserva el paquet compartit',
+  'lumen.identityPacks.loading': 'S’estan carregant els paquets compartits…',
+  'lumen.identityPacks.packCount': '{id} · {count} coincidències de títols',
+  'lumen.identityPacks.publish': 'Publica el paquet compartit',
+  'lumen.identityPacks.publishFailure':
+    'No s’ha pogut publicar el paquet. Comprova el fitxer i torna-ho a provar.',
+  'lumen.identityPacks.published':
+    'S’ha publicat {name}. Coincidències: {total} en total, {imported} de noves, {updated} de modificades, {unchanged} sense canvis i {removed} d’eliminades.',
+  'lumen.identityPacks.readFailure':
+    'No s’ha pogut llegir el fitxer seleccionat.',
+  'lumen.identityPacks.replace': 'Substitueix el paquet compartit',
+  'lumen.identityPacks.replaceWarning':
+    'En publicar el paquet, se substituiran totes les entrades de qualsevol paquet existent amb aquest ID.',
+  'lumen.identityPacks.title':
+    'Coincidències de títols compartides a Descobreix',
+  'lumen.identityPacks.what': 'paquets compartits de coincidències de títols',
+  'lumen.importMediaServerUsers.alreadyImported': 'Ja s’han importat',
+  'lumen.importMediaServerUsers.close': 'Tanca la importació',
+  'lumen.importMediaServerUsers.confirmTitle': '{action}?',
+  'lumen.importMediaServerUsers.failure':
+    'No s’han pogut importar els usuaris.',
+  'lumen.importMediaServerUsers.goBack': 'Torna enrere',
+  'lumen.importMediaServerUsers.importSelected':
+    'Importa els usuaris seleccionats',
+  'lumen.importMediaServerUsers.imported':
+    'Importats: {added}. Actualitzats: {refreshed}.',
+  'lumen.importMediaServerUsers.loading':
+    'S’estan carregant els usuaris del proveïdor…',
+  'lumen.importMediaServerUsers.noNewUsers':
+    'No hi ha usuaris nous per importar.',
+  'lumen.importMediaServerUsers.selectedBody':
+    'Has seleccionat {count} usuaris de {provider}.',
+  'lumen.importMediaServerUsers.sync': 'Sincronitza els usuaris existents',
+  'lumen.importMediaServerUsers.syncBody':
+    'Actualitza els comptes de Plex vinculats i importa els usuaris de Plex que ara compleixen els requisits.',
+  'lumen.importMediaServerUsers.syncExisting':
+    'Sincronitza els usuaris existents',
+  'lumen.importMediaServerUsers.title': 'Importa usuaris de {provider}',
+  'lumen.importMediaServerUsers.userGroup': 'usuaris de {provider}',
+  'lumen.importMediaServerUsers.what': 'usuaris de {provider}',
+  'lumen.indexerSearch.handoffUnconfirmed':
+    'No s’ha pogut confirmar l’enviament. Comprova el client abans de tornar a cercar i provar-ho de nou.',
+  'lumen.indexerSearch.noCategories':
+    'Aquest compte no té accés a cap categoria de contingut activada.',
+  'lumen.indexerSearch.resultsFound':
+    'Resultats retornats per Prowlarr: {count}.',
+  'lumen.issueReport.4k': '4K',
+  'lumen.issueReport.cancel': 'Cancel·la',
+  'lumen.issueReport.chooseEpisodes': 'Tria els episodis',
+  'lumen.issueReport.chooseScope':
+    'Tria les temporades o els episodis afectats.',
+  'lumen.issueReport.describe': 'Descriu la incidència',
+  'lumen.issueReport.description': 'Descripció de la incidència',
+  'lumen.issueReport.episode': 'Episodi {episode}',
+  'lumen.issueReport.episodes': 'episodis de la temporada',
+  'lumen.issueReport.hd': 'HD',
+  'lumen.issueReport.issueType': 'Tipus d’incidència',
+  'lumen.issueReport.loadingEpisodes': 'S’estan carregant els episodis…',
+  'lumen.issueReport.media': 'Contingut',
+  'lumen.issueReport.myAccount': 'El meu compte',
+  'lumen.issueReport.noSeasons':
+    'No es poden notificar incidències de cap temporada en aquesta qualitat.',
+  'lumen.issueReport.quality': 'Qualitat',
+  'lumen.issueReport.reason': 'Motiu',
+  'lumen.issueReport.reason.damaged_file': 'Fitxer malmès o il·legible',
+  'lumen.issueReport.reason.incorrect_metadata':
+    'Títol o metadades incorrectes',
+  'lumen.issueReport.reason.missing_content': 'Falta contingut',
+  'lumen.issueReport.reason.missing_issue': 'Falta un número',
+  'lumen.issueReport.reason.other': 'Altres',
+  'lumen.issueReport.reason.wrong_edition': 'Edició o variant incorrecta',
+  'lumen.issueReport.reason.wrong_issue': 'Número o data incorrectes',
+  'lumen.issueReport.reportFor': 'Notifica en nom de',
+  'lumen.issueReport.reportIssue': 'Notifica una incidència',
+  'lumen.issueReport.reporters': 'persones que han notificat la incidència',
+  'lumen.issueReport.search': 'Cerca',
+  'lumen.issueReport.searchUsers': 'Cerca usuaris',
+  'lumen.issueReport.season': 'Temporada {season}',
+  'lumen.issueReport.submit': 'Envia la notificació',
+  'lumen.issueReport.type.1': 'Vídeo',
+  'lumen.issueReport.type.2': 'Àudio',
+  'lumen.issueReport.type.3': 'Subtítols',
+  'lumen.issueReport.type.4': 'Altres',
+  'lumen.issueReport.unconfirmed':
+    "No s'ha pogut confirmar la notificació. Revisa l'apartat Incidències abans de tornar-la a enviar.",
+  'lumen.issueReport.userName': "Nom d'usuari",
+  'lumen.issueReport.wholeSeason': 'Selecciona tota la temporada',
+  'lumen.issues.addComment': 'Afegeix un comentari',
+  'lumen.issues.album': 'Àlbum',
+  'lumen.issues.allIssues': 'Totes les incidències',
+  'lumen.issues.anyAlbumType': "Qualsevol tipus d'àlbum",
+  'lumen.issues.backToIssues': 'Torna a Incidències',
+  'lumen.issues.cancelEdit': "Cancel·la l'edició",
+  'lumen.issues.comment': 'Comentari',
+  'lumen.issues.deleteComment': 'Suprimeix el comentari',
+  'lumen.issues.deleteCommentBody':
+    'Aquest comentari se suprimirà definitivament.',
+  'lumen.issues.deleteCommentQuestion': 'Vols suprimir aquest comentari?',
+  'lumen.issues.deleteIssue': 'Suprimeix la incidència',
+  'lumen.issues.deleteIssueBody':
+    'La notificació i la conversa associada se suprimiran definitivament.',
+  'lumen.issues.deleteIssueQuestion': 'Vols suprimir aquesta incidència?',
+  'lumen.issues.discussion': 'Conversa sobre la incidència',
+  'lumen.issues.editComment': 'Edita el comentari',
+  'lumen.issues.editDescription': 'Edita la descripció',
+  'lumen.issues.editIssueDescription': 'Edita la descripció de la incidència',
+  'lumen.issues.ep': 'EP',
+  'lumen.issues.episode': 'Episodi {episode}',
+  'lumen.issues.episodesLoadError':
+    'No s’han pogut carregar els detalls dels episodis.',
+  'lumen.issues.retryEpisodes': 'Torna-ho a provar',
+  'lumen.issues.loadingEpisodes':
+    'S’estan carregant els detalls dels episodis…',
+  'lumen.issues.untitledEpisode': 'Episodi sense títol',
+  'lumen.issues.noEpisodeDetails':
+    'No s’ha trobat cap episodi que coincideixi.',
+  'lumen.issues.allSeasons': 'Totes les temporades',
+  'lumen.issues.entireSeries': 'Sèrie sencera',
+  'lumen.issues.episodes': 'Episodis {episodes}',
+  'lumen.issues.filter.filter': 'Estat de la incidència',
+  'lumen.issues.filter.issueType': 'Tipus d’incidència',
+  'lumen.issues.filter.mediaType': 'Tipus de contingut',
+  'lumen.issues.filter.sort': 'Ordena les incidències',
+  'lumen.issues.filter.sortDirection': 'Sentit de l’ordenació',
+  'lumen.issues.filter.timeFrame': 'Període de notificació',
+  'lumen.issues.group.filters': 'Filtres',
+  'lumen.issues.group.media': 'Filtres de contingut',
+  'lumen.issues.group.sort': 'Ordena per',
+  'lumen.issues.pinSaveFailed':
+    'No s’ha pogut desar aquesta preferència de visualització del filtre. Torna-ho a provar.',
+  'lumen.issues.group.task': 'Filtres de tasques',
+  'lumen.issues.issue': 'Incidència',
+  'lumen.issues.issues': 'Incidències',
+  'lumen.issues.loadFailed': 'No s’han pogut carregar les incidències',
+  'lumen.issues.detailLoadFailed': 'No s’ha pogut carregar aquesta incidència',
+  'lumen.issues.loading': 'S’estan carregant les incidències…',
+  'lumen.issues.loadingIssue': 'S’està carregant la incidència…',
+  'lumen.issues.loadingTitle': 'S’està carregant el títol…',
+  'lumen.issues.runtimeMinutes': '{value} min',
+  'lumen.issues.pageCount': '{value} pàgines',
+  'lumen.issues.issueCount': '{value} incidències',
+  'lumen.issues.hideDetails': 'Amaga els detalls',
+  'lumen.issues.viewDetails': 'Mostra els detalls',
+  'lumen.issues.issueDetails': 'Detalls de la incidència',
+  'lumen.issues.media.album': 'Àlbum',
+  'lumen.issues.media.book': 'Llibre',
+  'lumen.issues.media.comic': 'Còmic',
+  'lumen.issues.media.magazine': 'Revista',
+  'lumen.issues.media.movie': 'Pel·lícula',
+  'lumen.issues.media.series': 'Sèries',
+  'lumen.issues.metadata.albumType': 'Tipus d’àlbum',
+  'lumen.issues.metadata.genre': 'Gènere',
+  'lumen.issues.metadata.network': 'Cadena',
+  'lumen.issues.metadata.releaseYear': 'Any de llançament',
+  'lumen.issues.metadata.studio': 'Estudi',
+  'lumen.issues.nextPage': 'Pàgina següent',
+  'lumen.issues.noMatches':
+    'No hi ha cap incidència que coincideixi amb aquesta vista.',
+  'lumen.issues.notFound': 'No s’ha trobat la incidència.',
+  'lumen.issues.open': 'Oberta',
+  'lumen.issues.openMedia': 'Obre {media}',
+  'lumen.issues.option.filter.all': 'Tots els estats',
+  'lumen.issues.option.filter.open': 'Obertes',
+  'lumen.issues.option.filter.resolved': 'Resoltes',
+  'lumen.issues.option.issueType.all': 'Tots els tipus d’incidència',
+  'lumen.issues.option.issueType.audio': 'Àudio',
+  'lumen.issues.option.issueType.other': 'Altres',
+  'lumen.issues.option.issueType.subtitle': 'Subtítols',
+  'lumen.issues.option.issueType.video': 'Vídeo',
+  'lumen.issues.option.mediaType.all': 'Tot el contingut',
+  'lumen.issues.option.mediaType.book': 'Llibres',
+  'lumen.issues.option.mediaType.comic': 'Còmics',
+  'lumen.issues.option.mediaType.magazine': 'Revistes',
+  'lumen.issues.option.mediaType.movie': 'Pel·lícules',
+  'lumen.issues.option.mediaType.music': 'Música',
+  'lumen.issues.option.mediaType.tv': 'Sèries',
+  'lumen.issues.option.sort.all': 'Data de notificació',
+  'lumen.issues.option.sort.modified': 'Darrera actualització',
+  'lumen.issues.option.sort.status': 'Estat',
+  'lumen.issues.option.sortDirection.all': 'Descendent',
+  'lumen.issues.option.sortDirection.asc': 'Ascendent',
+  'lumen.issues.option.timeFrame.14d': '14 dies',
+  'lumen.issues.option.timeFrame.30d': '30 dies',
+  'lumen.issues.option.timeFrame.6m': '6 mesos',
+  'lumen.issues.option.timeFrame.7d': '7 dies',
+  'lumen.issues.option.timeFrame.all': 'Qualsevol data',
+  'lumen.issues.page': 'Pàgina {page}',
+  'lumen.issues.pages': 'Pàgines d’incidències',
+  'lumen.issues.previousPage': 'Pàgina anterior',
+  'lumen.issues.reopenIssue': 'Reobre la incidència',
+  'lumen.issues.reporter': 'Notificada per',
+  'lumen.issues.resolveIssue': 'Resol la incidència',
+  'lumen.issues.resolved': 'Resolta',
+  'lumen.issues.saveEdit': 'Desa els canvis',
+  'lumen.issues.search': 'Cerca',
+  'lumen.issues.searchLabel': 'Cerca incidències',
+  'lumen.issues.searchPlaceholder': 'Cerca incidències',
+  'lumen.issues.season': 'Temporada {season}',
+  'lumen.issues.single': 'Únic',
+  'lumen.issues.type.0': 'Incidència',
+  'lumen.issues.type.1': 'Vídeo',
+  'lumen.issues.type.2': 'Àudio',
+  'lumen.issues.type.3': 'Subtítols',
+  'lumen.issues.type.4': 'Altres',
+  'lumen.issues.updateUnconfirmed':
+    'No s’ha pogut confirmar l’actualització. Revisa la conversa abans de tornar-ho a provar.',
+  'lumen.issues.yearPlaceholder': 'AAAA o before-1970',
+  'lumen.keywordResults.empty':
+    'No s’ha trobat cap etiqueta temàtica que coincideixi amb la cerca.',
+  'lumen.keywordResults.loading': 'S’estan cercant etiquetes temàtiques…',
+  'lumen.keywordResults.next': 'Pàgina següent d’etiquetes',
+  'lumen.keywordResults.page': 'Pàgina d’etiquetes {page}',
+  'lumen.keywordResults.pageTotal': ' de {total}',
+  'lumen.keywordResults.pages': 'Pàgines d’etiquetes temàtiques',
+  'lumen.keywordResults.previous': 'Pàgina anterior d’etiquetes',
+  'lumen.keywordResults.results': 'Resultats d’etiquetes temàtiques',
+  'lumen.keywordResults.what': 'etiquetes temàtiques',
+  'lumen.login.back': 'Enrere',
+  'lumen.login.cancel': 'Cancel·la',
+  'lumen.login.companion': 'Aplicació complementària de Lumen',
+  'lumen.login.continueLink': 'Continua amb un enllaç d’accés',
+  'lumen.login.continueServer': 'Continua amb {serverName}',
+  'lumen.login.disabled':
+    'L’inici de sessió està desactivat. Posa’t en contacte amb l’administrador.',
+  'lumen.login.email': 'Correu electrònic',
+  'lumen.login.errorConnection':
+    'No s’ha pogut connectar amb {serverName}. Torna-ho a provar d’aquí a un moment.',
+  'lumen.login.errorCredentials':
+    'El nom d’usuari o la contrasenya no són correctes.',
+  'lumen.login.errorEmail': 'Introdueix una adreça electrònica vàlida.',
+  'lumen.login.errorNoAccess':
+    'Aquest compte encara no té accés. Demana a qui administra el servidor que t’hi afegeixi.',
+  'lumen.login.errorTooMany':
+    'Hi ha hagut massa intents d’iniciar sessió. Espera uns minuts i torna-ho a provar.',
+  'lumen.login.errorUnknown':
+    'Hi ha hagut un problema en iniciar la sessió. Torna-ho a provar.',
+  'lumen.login.familySubtitle':
+    'Fes servir el nom d’usuari i la contrasenya que utilitzes per veure contingut.',
+  'lumen.login.forgotPassword': 'Has oblidat la contrasenya?',
+  'lumen.login.included': 'Lumen inclòs amb SeerrNG',
+  'lumen.login.moreOptions': 'Més opcions d’inici de sessió',
+  'lumen.login.oidcCallbackFailure':
+    'No s’ha pogut completar l’inici de sessió amb OpenID Connect. Torna a començar.',
+  'lumen.login.oidcStartFailure':
+    'No s’ha pogut iniciar la sessió amb OpenID Connect. Comprova la configuració del proveïdor i l’URL de l’aplicació SeerrNG.',
+  'lumen.login.openFullSeerr': 'Obre la interfície completa de SeerrNG',
+  'lumen.login.password': 'Contrasenya',
+  'lumen.login.plexLoading': 'S’està completant l’inici de sessió amb Plex…',
+  'lumen.login.quickGettingCode': 'S’està obtenint un codi…',
+  'lumen.login.quickInstructions':
+    'A {serverName}, ves a Configuració → Quick Connect i introdueix aquest codi.',
+  'lumen.login.quickWaiting': 'S’està esperant l’aprovació…',
+  'lumen.login.retry': 'Torna-ho a provar',
+  'lumen.login.serverSubtitle':
+    'Fes servir el mateix compte que utilitzes a {serverName}.',
+  'lumen.login.serverUnreachable':
+    'No es pot connectar amb el servidor. Comprova la connexió i torna-ho a provar.',
+  'lumen.login.serverUsername': 'Nom d’usuari de {serverName}',
+  'lumen.login.signIn': 'Inicia la sessió',
+  'lumen.login.signInProvider': 'Inicia la sessió amb {providerName}',
+  'lumen.login.signInServer': 'Inicia la sessió amb {serverName}',
+  'lumen.login.signInWithCode': 'Inicia la sessió amb un codi',
+  'lumen.login.titleBooks':
+    'Inicia la sessió per sol·licitar pel·lícules, sèries i llibres',
+  'lumen.login.titleVideo':
+    'Inicia la sessió per sol·licitar pel·lícules i sèries',
+  'lumen.login.useEmailInstead':
+    'Fes servir el correu electrònic i la contrasenya',
+  'lumen.login.useQuickConnect': 'Fes servir Quick Connect',
+  'lumen.login.useServerInstead': 'Fes servir el teu compte de {serverName}',
+  'lumen.login.username': 'Nom d’usuari',
+  'lumen.magazineRequest.alreadyAvailable': 'Ja és a la biblioteca',
+  'lumen.magazineRequest.alreadyRequested':
+    'Aquesta revista ja s’ha sol·licitat',
+  'lumen.magazineRequest.approval': 'Aprovació',
+  'lumen.magazineRequest.approvalRequired': 'Cal aprovació',
+  'lumen.magazineRequest.autoApproved': 'Aprovació automàtica',
+  'lumen.magazineRequest.backendFailure':
+    'No s’ha pogut sol·licitar la revista.',
+  'lumen.magazineRequest.blocklisted':
+    'Aquesta revista és a la llista de bloqueig',
+  'lumen.magazineRequest.cancel': 'Cancel·la',
+  'lumen.magazineRequest.defaultService': 'Per defecte ({name})',
+  'lumen.magazineRequest.latestIssue': 'Últim número',
+  'lumen.magazineRequest.noService':
+    'No hi ha cap servei de revistes configurat. No es poden sol·licitar revistes.',
+  'lumen.magazineRequest.notAvailable': 'No disponible',
+  'lumen.magazineRequest.quotaPeriod': 'Període de la quota: {days} dies.',
+  'lumen.magazineRequest.quotaReached':
+    'S’ha assolit la quota de sol·licituds de revistes.',
+  'lumen.magazineRequest.quotaRemaining':
+    'Queden {remaining} de {limit} sol·licituds de revistes.',
+  'lumen.magazineRequest.ready': 'Es pot sol·licitar',
+  'lumen.magazineRequest.recheckQuota': 'Torna a comprovar la quota',
+  'lumen.magazineRequest.requestFailure': "No s'ha pogut fer la sol·licitud",
+  'lumen.magazineRequest.requested': 'Revista sol·licitada',
+  'lumen.magazineRequest.send': 'Envia la sol·licitud',
+  'lumen.magazineRequest.service': 'Servei',
+  'lumen.magazineRequest.status': 'Estat',
+  'lumen.magazineRequest.title': 'Sol·licita la revista',
+  'lumen.magazineRequest.unavailable': 'No es pot sol·licitar aquesta revista',
+  'lumen.managedEpisodeQueue.confirmBody':
+    "Això s'aplica a les sol·licituds interactives de sèries actuals i futures. Els episodis que ja s'han sol·licitat es mantenen a la cua.",
+  'lumen.managedEpisodeQueue.confirmTitle':
+    "Vols desar la configuració predeterminada de la cua d'episodis per a {name}?",
+  'lumen.managedEpisodeQueue.episodesAhead': 'Episodis per endavant',
+  'lumen.managedEpisodeQueue.goBack': 'Torna enrere',
+  'lumen.managedEpisodeQueue.loading': "S'està carregant la cua d'episodis…",
+  'lumen.managedEpisodeQueue.off': 'Desactivada',
+  'lumen.managedEpisodeQueue.saveDefault': 'Desa com a predeterminada',
+  'lumen.managedEpisodeQueue.saveFailure':
+    "No s'ha pogut desar la configuració predeterminada de la cua d'episodis.",
+  'lumen.managedEpisodeQueue.saved':
+    "S'ha desat la configuració predeterminada de la cua d'episodis.",
+  'lumen.managedEpisodeQueue.title':
+    "Configuració predeterminada de la cua d'episodis",
+  'lumen.managedLinkedAccounts.confirm': 'Desvincula el compte',
+  'lumen.managedLinkedAccounts.confirmBody':
+    "Això elimina d'aquest compte el mètode vinculat per iniciar-hi sessió.",
+  'lumen.managedLinkedAccounts.confirmTitle': 'Vols desvincular {name}?',
+  'lumen.managedLinkedAccounts.empty': 'No hi ha cap compte vinculat.',
+  'lumen.managedLinkedAccounts.goBack': 'Torna enrere',
+  'lumen.managedLinkedAccounts.loading':
+    "S'estan carregant els comptes vinculats…",
+  'lumen.managedLinkedAccounts.passwordStatus': 'estat de la contrasenya',
+  'lumen.managedLinkedAccounts.unlink': 'Desvincula {name}',
+  'lumen.managedLinkedAccounts.unlinkFailure':
+    "No s'ha pogut desvincular el compte.",
+  'lumen.managedLinkedAccounts.unlinked': "S'ha desvinculat el compte.",
+  'lumen.managedLinkedAccounts.what': 'comptes vinculats',
+  'lumen.managedLoginLinks.copied': "S'ha copiat l'enllaç d'inici de sessió.",
+  'lumen.managedLoginLinks.copy': "Copia l'enllaç",
+  'lumen.managedLoginLinks.copyFallback':
+    "Selecciona l'enllaç del camp i copia'l.",
+  'lumen.managedLoginLinks.create': "Crea un enllaç d'inici de sessió",
+  'lumen.managedLoginLinks.description':
+    'Cada enllaç caduca al cap de 30 minuts o tan bon punt es fa servir.',
+  'lumen.managedLoginLinks.empty':
+    "Encara no hi ha cap enllaç d'inici de sessió.",
+  'lumen.managedLoginLinks.expires': 'Caduca: {date}',
+  'lumen.managedLoginLinks.loading':
+    "S'estan carregant els enllaços d'inici de sessió…",
+  'lumen.managedLoginLinks.newLink': "Enllaç d'inici de sessió nou",
+  'lumen.managedLoginLinks.revoke': "Revoca l'enllaç",
+  'lumen.managedLoginLinks.revoked': "S'ha revocat l'enllaç d'inici de sessió.",
+  'lumen.managedLoginLinks.status.active': 'Actiu',
+  'lumen.managedLoginLinks.status.expired': 'Caducat',
+  'lumen.managedLoginLinks.status.revoked': 'Revocat',
+  'lumen.managedLoginLinks.status.used': 'Utilitzat',
+  'lumen.managedLoginLinks.title': 'Enllaços d’inici de sessió d’un sol ús',
+  'lumen.managedLoginLinks.updateFailure':
+    'No s’han pogut actualitzar els enllaços d’inici de sessió.',
+  'lumen.managedLoginLinks.what': 'enllaços d’inici de sessió',
+  'lumen.managedMaturity.description':
+    'El límit s’aplica tant a l’exploració com a les sol·licituds. Si es fixa un límit, es bloquegen els títols sense una classificació per edats reconeguda als EUA.',
+  'lumen.managedMaturity.loading': 'S’estan carregant els límits d’edat…',
+  'lumen.managedMaturity.movieMaturityRatingLimit':
+    'Límit d’edat per a pel·lícules',
+  'lumen.managedMaturity.noLimit': 'Sense límit',
+  'lumen.managedMaturity.save': 'Desa els límits d’edat',
+  'lumen.managedMaturity.saveFailure':
+    'No s’han pogut desar els límits d’edat.',
+  'lumen.managedMaturity.saved': 'S’han desat els límits d’edat.',
+  'lumen.managedMaturity.tvMaturityRatingLimit': 'Límit d’edat per a sèries',
+  'lumen.managedMaturity.what': 'límits d’edat',
+  'lumen.managedMediaCategories.accountOverrides':
+    'S’aplica la configuració personalitzada del compte.',
+  'lumen.managedMediaCategories.confirmFailure':
+    'No s’ha pogut confirmar la configuració desada. Revisa els valors actuals i torna-ho a provar.',
+  'lumen.managedMediaCategories.hide': 'Amaga',
+  'lumen.managedMediaCategories.indexerDetails': 'Detalls de l’indexador',
+  'lumen.managedMediaCategories.indexerDisabled':
+    'El servidor ha desactivat els detalls de l’indexador.',
+  'lumen.managedMediaCategories.indexerFailure':
+    'No s’ha pogut desar la visibilitat de l’indexador.',
+  'lumen.managedMediaCategories.indexerSaved':
+    'S’ha desat la visibilitat de l’indexador.',
+  'lumen.managedMediaCategories.loading':
+    'S’estan carregant les categories de contingut…',
+  'lumen.managedMediaCategories.restore':
+    'Restaura els valors per defecte del servidor',
+  'lumen.managedMediaCategories.retry': 'Torna-ho a provar',
+  'lumen.managedMediaCategories.save': 'Desa les categories',
+  'lumen.managedMediaCategories.saveFailure':
+    'No s’han pogut desar les categories de contingut.',
+  'lumen.managedMediaCategories.saved':
+    'S’han desat les categories de contingut.',
+  'lumen.managedMediaCategories.serverDefaults':
+    'S’apliquen els valors per defecte del servidor.',
+  'lumen.managedMediaCategories.show': 'Mostra',
+  'lumen.managedMediaCategories.useDefault':
+    'Utilitza el valor per defecte del servidor',
+  'lumen.managedMediaCategories.what': 'categories de contingut',
+  'lumen.managedPassword.confirmPassword': 'Confirma la contrasenya local nova',
+  'lumen.managedPassword.description':
+    'Estableix una contrasenya nova per a l’accés local de {name} a SeerrNG.',
+  'lumen.managedPassword.mismatch':
+    'Introdueix la mateixa contrasenya als dos camps. Ha de tenir com a mínim 8 caràcters.',
+  'lumen.managedPassword.newPassword': 'Contrasenya local nova',
+  'lumen.managedPassword.save': 'Desa la contrasenya local',
+  'lumen.managedPassword.saveFailure':
+    'No s’ha pogut desar la contrasenya local.',
+  'lumen.managedPassword.saved': 'S’ha desat la contrasenya local.',
+  'lumen.managedQuotas.allTime': 'en tot l’historial',
+  'lumen.managedQuotas.bothValues':
+    'Introdueix tots dos valors o esborra’ls per fer servir el valor predeterminat del servidor.',
+  'lumen.managedQuotas.category.book': 'Llibres',
+  'lumen.managedQuotas.category.comic': 'Còmics',
+  'lumen.managedQuotas.category.magazine': 'Revistes',
+  'lumen.managedQuotas.category.movie': 'Pel·lícules',
+  'lumen.managedQuotas.category.music': 'Música',
+  'lumen.managedQuotas.category.software': 'Programari',
+  'lumen.managedQuotas.category.tv': 'Sèries',
+  'lumen.managedQuotas.confirmFailure':
+    'No s’ha pogut confirmar la quota de sol·licituds desada. Revisa els valors actuals i torna-ho a provar.',
+  'lumen.managedQuotas.days': 'Durada de la quota (dies)',
+  'lumen.managedQuotas.description':
+    'Deixa tots dos camps en blanc per fer servir el valor predeterminat del servidor.',
+  'lumen.managedQuotas.limit': 'Límit de sol·licituds',
+  'lumen.managedQuotas.loading':
+    'S’estan carregant les quotes de sol·licituds…',
+  'lumen.managedQuotas.mediaType': 'Tipus de contingut',
+  'lumen.managedQuotas.perDay': 'cada {count} dia',
+  'lumen.managedQuotas.perDays': 'cada {count} dies',
+  'lumen.managedQuotas.requestWindow': '{count} sol·licitud {window}',
+  'lumen.managedQuotas.requestsWindow': '{count} sol·licituds {window}',
+  'lumen.managedQuotas.save': 'Desa la quota',
+  'lumen.managedQuotas.saveFailure':
+    'No s’ha pogut desar la quota de sol·licituds.',
+  'lumen.managedQuotas.saved': 'S’ha desat la quota de sol·licituds.',
+  'lumen.managedQuotas.serverDefault':
+    'Valor predeterminat del servidor: {value}',
+  'lumen.managedQuotas.unlimited': 'sol·licituds il·limitades',
+  'lumen.managedQuotas.what': 'quotes de sol·licituds',
+  'lumen.managedTvAccess.everyone': 'Activat per a tothom',
+  'lumen.managedTvAccess.loading':
+    'S’està carregant l’accés a les sol·licituds de sèries…',
+  'lumen.managedTvAccess.refresh': 'Actualitza l’accés',
+  'lumen.managedTvAccess.requested': 'Sol·licitat el {date}',
+  'lumen.managedTvAccess.review': 'Revisa les peticions d’accés',
+  'lumen.managedTvAccess.status.approved': 'Aprovat · desactivat',
+  'lumen.managedTvAccess.status.denied': 'Petició denegada',
+  'lumen.managedTvAccess.status.enabled': 'Activat per a aquest compte',
+  'lumen.managedTvAccess.status.off': 'Cal aprovació',
+  'lumen.managedTvAccess.status.pending': 'Pendent d’aprovació',
+  'lumen.managedTvAccess.title': 'Accés per sol·licitar sèries',
+  'lumen.me.accountSettings': 'Configuració del compte',
+  'lumen.me.appearance': 'Aparença',
+  'lumen.me.darkDefault': 'El mode fosc és el predeterminat',
+  'lumen.me.discoverRows': 'Files de Descobreix',
+  'lumen.me.fullSeerrNG': 'SeerrNG complet',
+  'lumen.me.mediaServer': 'Servidor multimèdia: {name}',
+  'lumen.me.mediaServerAdmin':
+    'Configurat per l’administrador a lumen-config.json',
+  'lumen.me.mediaServerFollows':
+    'Utilitza el servidor multimèdia configurat a SeerrNG',
+  'lumen.me.more': 'Més',
+  'lumen.me.myProfile': 'El meu perfil',
+  'lumen.me.narratorHelp':
+    'Desactivat: un sol botó Sol·licita demana directament el millor enregistrament disponible',
+  'lumen.me.narratorTitle': 'Tria els narradors dels audiollibres',
+  'lumen.me.open': 'Obre',
+  'lumen.me.openLink': 'Obre {resource}',
+  'lumen.me.preferencesSaveFailure':
+    'No s’han pogut sincronitzar les preferències de Lumen amb el teu compte.',
+  'lumen.me.quickRequestHover':
+    "En passar el cursor per sobre d'un pòster, apareix el botó Sol·licita sense haver d'obrir-lo",
+  'lumen.me.quickRequestTitle': 'Sol·licitud ràpida als pòsters',
+  'lumen.me.quickRequestTouch':
+    'Toca el + de cada pòster per sol·licitar el títol sense obrir-lo',
+  'lumen.me.releaseCalendar': 'Calendari d’estrenes',
+  'lumen.me.requestOptionsHelp':
+    'Desactivat: els botons Sol·licita dels pòsters fan servir el servidor, la qualitat i la carpeta predeterminats',
+  'lumen.me.requestOptionsTitle':
+    'Tria el servidor i la carpeta en les sol·licituds ràpides',
+  'lumen.me.requesting': 'Sol·licituds',
+  'lumen.me.reset': 'Restableix',
+  'lumen.me.resetDefaults': 'Restableix els valors predeterminats',
+  'lumen.me.resetDefaultsQuestion': 'Vols restablir els valors predeterminats?',
+  'lumen.me.retry': 'Torna-ho a provar',
+  'lumen.me.row.audiobooks': 'Audiollibres populars',
+  'lumen.me.row.books': 'Llibres populars',
+  'lumen.me.row.comingSoon': 'Pròximament',
+  'lumen.me.row.genres': 'Explora per gènere',
+  'lumen.me.row.hero': 'El més popular del moment',
+  'lumen.me.row.newOnServer': 'Novetats a {server}',
+  'lumen.me.row.popularSeries': 'Sèries populars',
+  'lumen.me.row.trendingMovies': 'Pel·lícules de moda',
+  'lumen.me.setByAdmin': 'Configurat per l’administrador',
+  'lumen.admin.animeShortcut': 'Ofereix l’accés a Anime dins de Sèries',
+  'lumen.admin.animeShortcutHelp':
+    'Els membres poden amagar aquesta drecera a Tu. Això no afecta l’accés als títols.',
+  'lumen.me.showAnime': 'Mostra Anime dins de Sèries',
+  'lumen.me.showBooksHelp':
+    'Desactivat: Lumen només mostra pel·lícules i sèries',
+  'lumen.me.showBooksTitle': 'Mostra llibres i audiollibres',
+  'lumen.me.signOut': 'Tanca la sessió',
+  'lumen.me.signOutFailure':
+    'No s’ha pogut tancar la sessió. Torna-ho a provar.',
+  'lumen.me.signedInTo': 'Sessió iniciada a SeerrNG',
+  'lumen.me.theme': 'Tema',
+  'lumen.me.theme.dark': 'Fosc',
+  'lumen.me.theme.light': 'Clar',
+  'lumen.me.theme.system': 'Dispositiu',
+  'lumen.me.wholeSeriesHelp':
+    'Desactivat: tria les temporades manualment cada vegada',
+  'lumen.me.wholeSeriesTitle': 'Sol·licita la sèrie sencera per defecte',
+  'lumen.mediaCategory.sports': 'Esports',
+  'lumen.mediaServerConnection.analyzePlayback':
+    'Analitza el contingut en reproduir-lo',
+  'lumen.mediaServerConnection.bridgeFailed':
+    "No s'ha pogut canviar l'inici de sessió mitjançant el pont. Comprova que Jellyfin estigui connectat i que l'inici de sessió amb el servidor multimèdia estigui activat.",
+  'lumen.mediaServerConnection.bridgeSaved':
+    "S'ha desat la configuració de l'inici de sessió mitjançant el pont.",
+  'lumen.mediaServerConnection.chooseConnection': 'Tria una connexió',
+  'lumen.mediaServerConnection.connection': 'Connexió amb {provider}',
+  'lumen.mediaServerConnection.confirmFailure':
+    "No s'ha pogut confirmar la configuració de connexió desada.",
+  'lumen.mediaServerConnection.discover': 'Cerca servidors Plex',
+  'lumen.mediaServerConnection.discoverFailed':
+    "No s'han pogut detectar servidors Plex. Torna-ho a provar o introdueix l'adreça manualment.",
+  'lumen.mediaServerConnection.discoveredConnection':
+    'Connexió de Plex detectada',
+  'lumen.mediaServerConnection.enableBridge':
+    "Activa l'inici de sessió mitjançant el pont de Jellyfin",
+  'lumen.mediaServerConnection.enterAddress':
+    "Introdueix l'adreça manualment o torna a cercar servidors.",
+  'lumen.mediaServerConnection.field.apiKey': "Clau d'API del servidor",
+  'lumen.mediaServerConnection.field.externalHostname':
+    'URL extern del servidor',
+  'lumen.mediaServerConnection.field.ip': "Nom d'amfitrió del servidor",
+  'lumen.mediaServerConnection.field.jellyfinForgotPasswordUrl':
+    'URL de restabliment de la contrasenya',
+  'lumen.mediaServerConnection.field.port': 'Port del servidor',
+  'lumen.mediaServerConnection.field.urlBase': 'Camí base del servidor',
+  'lumen.mediaServerConnection.field.webAppUrl':
+    "URL de l'aplicació web de Plex",
+  'lumen.mediaServerConnection.local': 'Local',
+  'lumen.mediaServerConnection.noServers': "No s'ha trobat cap servidor Plex.",
+  'lumen.mediaServerConnection.recommended': 'Recomanada',
+  'lumen.mediaServerConnection.remote': 'Remota',
+  'lumen.mediaServerConnection.saveConnection':
+    'Desa la connexió amb {provider}',
+  'lumen.mediaServerConnection.saveFailed':
+    "No s'ha pogut desar la connexió amb {provider}. Comprova l'adreça i les credencials i torna-ho a provar.",
+  'lumen.mediaServerConnection.saved':
+    "S'ha desat la configuració de la connexió.",
+  'lumen.mediaServerConnection.savedKey': 'Clau desada',
+  'lumen.mediaServerConnection.tautulliField.apiKey': "Clau d'API de Tautulli",
+  'lumen.mediaServerConnection.tautulliField.externalHostname':
+    'URL extern de Tautulli',
+  'lumen.mediaServerConnection.tautulliField.ip': "Nom d'amfitrió de Tautulli",
+  'lumen.mediaServerConnection.tautulliField.port': 'Port de Tautulli',
+  'lumen.mediaServerConnection.tautulliField.urlBase': 'Camí base de Tautulli',
+  'lumen.mediaServerConnection.unreachable':
+    'No es pot accedir a cap de les connexions de Plex detectades.',
+  'lumen.mediaServerConnection.unreachableShort': 'Inaccessible',
+  'lumen.mediaServerConnection.useHttps': 'Utilitza HTTPS',
+  'lumen.mediaServerConnection.useHttpsTautulli':
+    'Utilitza HTTPS per a Tautulli',
+  'lumen.metadata.bookshelfCatalog': 'Catàleg de Bookshelf',
+  'lumen.metadata.bookshelfCatalogHelp':
+    "L'accés a Hardcover es configura al servidor BookshelfNG o rreading-glasses connectat. Els serveis allotjats compartits gestionen les seves pròpies credencials d'accés a Hardcover.",
+  'lumen.metadata.connected': 'Connectat',
+  'lumen.metadata.credentials': 'Credencials de metadades',
+  'lumen.metadata.credentialsSaveFailed':
+    "No s'han pogut desar les credencials de metadades.",
+  'lumen.metadata.credentialsSaved':
+    "S'han desat les credencials de metadades.",
+  'lumen.metadata.failed': 'Ha fallat',
+  'lumen.metadata.field.anime': 'Proveïdor de metadades d’anime',
+  'lumen.metadata.field.bookCatalogProvider': 'Catàleg principal de llibres',
+  'lumen.metadata.field.languages': 'Idiomes permesos per als llibres',
+  'lumen.metadata.field.maxConcurrentRequests':
+    'Màxim de peticions simultànies',
+  'lumen.metadata.field.maxRequestsPerSecond': 'Màxim de peticions per segon',
+  'lumen.metadata.field.tv': 'Proveïdor de metadades de sèries',
+  'lumen.metadata.invalidValues':
+    'Introdueix valors dins dels intervals admesos o amb el format d’idioma indicat.',
+  'lumen.metadata.loadingCredentials': 'S’estan carregant les credencials…',
+  'lumen.metadata.notTested': 'Sense provar',
+  'lumen.metadata.providers': 'Proveïdors',
+  'lumen.metadata.removeSaved': 'Elimina la credencial desada',
+  'lumen.metadata.save': 'Desa',
+  'lumen.metadata.saveCredentials': 'Desa les credencials de metadades',
+  'lumen.metadata.saveFailed':
+    'No s’ha pogut desar la configuració de metadades.',
+  'lumen.metadata.confirmFailed':
+    'No s’ha pogut confirmar la configuració de metadades desada.',
+  'lumen.metadata.saved': 'S’ha desat la configuració.',
+  'lumen.metadata.savedCredential': 'Credencial desada',
+  'lumen.metadata.section.books': 'Restriccions d’idioma dels llibres',
+  'lumen.metadata.section.music': 'Metadades de música',
+  'lumen.metadata.section.video': 'Sèries i anime',
+  'lumen.metadata.test': 'Prova',
+  'lumen.metadata.testFailed':
+    'No s’han pogut provar els proveïdors de metadades.',
+  'lumen.metadata.title': 'Proveïdors de metadades',
+  'lumen.metadata.help.video':
+    'Tria el proveïdor de metadades per a les sèries i l’anime.',
+  'lumen.metadata.help.music':
+    'Configura els límits de peticions a Cover Art Archive i prova tots dos proveïdors de música.',
+  'lumen.metadata.help.books':
+    'Introdueix fins a 50 codis d’idioma de tres lletres separats per comes, com ara eng, fre o ger. Deixa el camp en blanc per permetre tots els idiomes. Si hi ha restriccions, cal una edició verificada en un idioma permès per fer la sol·licitud.',
+  'lumen.metadata.credential.comicVineApiKey': 'Clau de l’API de ComicVine',
+  'lumen.metadata.credential.metronToken': 'Testimoni de l’API de Metron',
+  'lumen.metadata.credential.googleBooksApiKey':
+    'Clau de l’API de Google Books',
+  'lumen.metadata.credential.youtubeApiKey': 'Clau de l’API YouTube Data',
+  'lumen.metadata.loadingSettings': 'S’està carregant la configuració…',
+  'lumen.metadata.loadFailedTitle':
+    'No s’ha pogut carregar la configuració de metadades.',
+  'lumen.metadata.credentialsLoadFailedTitle':
+    'No s’han pogut carregar les credencials de metadades.',
+  'lumen.migration.addServiceFirst':
+    'Afegeix un servei BookshelfNG a la configuració de serveis de SeerrNG per migrar-ne la biblioteca.',
+  'lumen.migration.allCurrentFolders': 'Totes les carpetes actuals',
+  'lumen.migration.alreadyAtDestination': 'Ja és a la destinació',
+  'lumen.migration.audiobooks': 'Audiollibres',
+  'lumen.migration.authorFileCounts':
+    '{media} multimèdia · {sidecars} auxiliars · {missing} absents',
+  'lumen.migration.authorPages': 'Pàgines d’autors',
+  'lumen.migration.authors': 'Autors',
+  'lumen.migration.availableSpace': 'Espai disponible: {space}.',
+  'lumen.migration.books': 'Llibres',
+  'lumen.migration.bookshelfLibrary': 'Biblioteca de Bookshelf',
+  'lumen.migration.bookshelfService': 'Servei de Bookshelf',
+  'lumen.migration.bookshelfServices': 'Serveis de Bookshelf',
+  'lumen.migration.cannotStart':
+    'No es pot iniciar el trasllat amb aquesta previsualització. Revisa els conflictes i els avisos indicats.',
+  'lumen.migration.chooseRootFolder': 'Tria una carpeta arrel',
+  'lumen.migration.clearSelection': 'Esborra la selecció',
+  'lumen.migration.confirmMove':
+    'He revisat aquesta previsualització i vull que BookshelfNG mogui aquests fitxers.',
+  'lumen.migration.conflict': 'Conflicte: {message}',
+  'lumen.migration.contacting': 'S’està contactant amb BookshelfNG…',
+  'lumen.migration.currentFolder': 'Carpeta actual',
+  'lumen.migration.description':
+    'Mou fitxers de llibres o audiollibres entre carpetes arrel d’una mateixa base de dades de BookshelfNG. La previsualització comprova els fitxers, els conflictes i l’espai al disc abans que confirmis el trasllat.',
+  'lumen.migration.destinationRootFolder': 'Carpeta arrel de destinació',
+  'lumen.migration.filterAuthors': 'Filtra els autors',
+  'lumen.migration.libraryLoadFailed':
+    'No s’ha pogut carregar la biblioteca de Bookshelf',
+  'lumen.migration.libraryLoading':
+    'S’està carregant la biblioteca de Bookshelf…',
+  'lumen.migration.mediaFormat': 'Format del contingut',
+  'lumen.migration.movePreview': 'Previsualització del trasllat',
+  'lumen.migration.moveStatus': 'Trasllat {id}: {status}',
+  'lumen.migration.nextPage': 'Pàgina següent',
+  'lumen.migration.noAuthorsMatch':
+    'Cap autor no coincideix amb aquests filtres.',
+  'lumen.migration.noIndividualFiles':
+    'BookshelfNG no ha inclòs la llista de fitxers individuals.',
+  'lumen.migration.pageOf': 'Pàgina {page} de {total}',
+  'lumen.migration.previewCounts':
+    '{authors} autors · {media} fitxers multimèdia · {sidecars} fitxers auxiliars · {missing} fitxers que falten i que s’ometran',
+  'lumen.migration.previewFailed': 'No s’ha pogut previsualitzar el trasllat.',
+  'lumen.migration.previewMove': 'Previsualitza el trasllat',
+  'lumen.migration.previousPage': 'Pàgina anterior',
+  'lumen.migration.registeredFiles': '{count} fitxers registrats',
+  'lumen.migration.requiredSpace': 'Espai necessari per a la còpia: {space}.',
+  'lumen.migration.retry': 'Torna-ho a provar',
+  'lumen.migration.reviewAuthorsFiles': 'Revisa els autors i els fitxers',
+  'lumen.migration.selectAuthor': 'Selecciona {name}',
+  'lumen.migration.selectMatchingAuthors':
+    'Selecciona els autors que coincideixen amb els filtres',
+  'lumen.migration.selectedAuthors':
+    'Has seleccionat {count} autors. Cada lot pot incloure fins a 1.000 autors.',
+  'lumen.migration.servicesLoadFailed':
+    'No s’han pogut carregar els serveis de Bookshelf',
+  'lumen.migration.servicesLoading':
+    'S’estan carregant els serveis de Bookshelf…',
+  'lumen.migration.spaceUnavailable':
+    'No s’ha pogut determinar l’espai lliure a la destinació.',
+  'lumen.migration.startFailed':
+    'No s’ha pogut iniciar el trasllat. Comprova BookshelfNG abans de tornar a demanar una previsualització.',
+  'lumen.migration.startMove': 'Inicia el trasllat',
+  'lumen.migration.statusRefreshFailed':
+    'No s’ha pogut actualitzar l’estat. És possible que BookshelfNG encara estigui movent fitxers.',
+  'lumen.migration.title': 'Migració del camí de la biblioteca de Bookshelf',
+  'lumen.migration.tooManyAuthors':
+    'BookshelfNG ha retornat els primers 10.000 autors. Filtra la llista abans de seleccionar-ne un lot.',
+  'lumen.migration.warning': 'Avís: {message}',
+  'lumen.movie.action.request': 'Sol·licita',
+  'lumen.movie.action.request4k': 'Sol·licita en 4K',
+  'lumen.movie.action.request4kApproval': 'Demana l’aprovació per al 4K',
+  'lumen.movie.3d.available': '3D disponible a la biblioteca',
+  'lumen.movie.3d.downloading': '3D en descàrrega',
+  'lumen.movie.3d.request': 'Sol·licita en 3D',
+  'lumen.movie.3d.requested': '3D sol·licitat',
+  'lumen.movie.3d.sent': 'S’ha enviat la sol·licitud en 3D',
+  'lumen.movie.action.requestApproval': 'Demana l’aprovació',
+  'lumen.movie.action.requestOnRelease':
+    'Sol·licita · Es baixarà quan s’estreni',
+  'lumen.movie.fact.budget': 'Pressupost',
+  'lumen.movie.fact.collection': 'Col·lecció',
+  'lumen.movie.fact.director': 'Direcció',
+  'lumen.movie.fact.notYet': 'Encara no',
+  'lumen.movie.fact.originalLanguage': 'Idioma original',
+  'lumen.movie.fact.productionCountries': 'Països de producció',
+  'lumen.movie.fact.productionStudios': 'Estudis de producció',
+  'lumen.movie.fact.rated': 'Classificació per edats',
+  'lumen.movie.fact.releaseDates': 'Dates d’estrena',
+  'lumen.movie.fact.released': 'Estrena',
+  'lumen.movie.fact.requested': 'Sol·licitat',
+  'lumen.movie.fact.revenue': 'Recaptació',
+  'lumen.movie.fact.runtime': 'Durada',
+  'lumen.movie.fact.status': 'Estat',
+  'lumen.movie.fact.streamingProviders': 'Plataformes de reproducció en línia',
+  'lumen.movie.playbackUnavailable': 'La reproducció en 4K no està disponible.',
+  'lumen.movie.watch4kOn': 'Mira en 4K a {server}',
+  'lumen.movie.policy.cancel': 'Cancel·la',
+  'lumen.movie.policy.requestAnyway': 'Sol·licita igualment',
+  'lumen.movie.policy.title':
+    'Política de sol·licituds de contingut en reproducció en línia',
+  'lumen.movie.recommendations': 'Recomanacions',
+  'lumen.movie.relatedTitles': 'Títols relacionats',
+  'lumen.movie.similar': 'Pel·lícules similars',
+  'lumen.movie.theaters': 'Als cinemes: {date}',
+  'lumen.music.albumLoadFailure': 'No s’ha pogut carregar aquest àlbum',
+  'lumen.music.albums': 'Àlbums',
+  'lumen.music.anyQuality': 'Qualsevol qualitat',
+  'lumen.music.anyReleaseType': 'Qualsevol tipus de llançament',
+  'lumen.music.applyFilters': 'Aplica els filtres de música',
+  'lumen.music.artistLoadFailure': 'No s’ha pogut carregar aquest artista',
+  'lumen.music.similarArtists': 'Artistes similars',
+  'lumen.music.artistMatch': 'Coincidència d’artista',
+  'lumen.music.clearExactArtist': 'Treu el filtre d’artista exacte',
+  'lumen.music.clearFilters': 'Treu els filtres de música',
+  'lumen.music.clearGenre': 'Treu el filtre de gènere: {genre}',
+  'lumen.music.collectorPicks': 'Tria dels col·leccionistes',
+  'lumen.music.discoveryFilters': 'Filtres per descobrir música',
+  'lumen.music.durationMinutes': '{duration} min',
+  'lumen.music.eps': 'EP',
+  'lumen.music.fact.artist': 'Artista',
+  'lumen.music.fact.from': 'Origen',
+  'lumen.music.fact.label': 'Segell discogràfic',
+  'lumen.music.fact.released': 'Data de llançament',
+  'lumen.music.fact.type': 'Tipus',
+  'lumen.music.filter.artist': 'Artista',
+  'lumen.music.filter.genre': 'Gènere',
+  'lumen.music.filter.releasedFrom': 'Llançat a partir de',
+  'lumen.music.filter.releasedThrough': 'Llançat fins a',
+  'lumen.music.filterByArtist': 'Filtra la música per artista',
+  'lumen.music.importPlaylist': 'Importa una llista de reproducció',
+  'lumen.music.inLibrary': 'A la biblioteca',
+  'lumen.music.loadFailureTitle': 'No s’ha pogut carregar la música',
+  'lumen.music.loadMoreFailure': 'No s’han pogut carregar més resultats.',
+  'lumen.music.loading': 'S’està carregant…',
+  'lumen.music.loadingMore': 'S’estan carregant més resultats…',
+  'lumen.music.noMatchingArtists': 'Cap artista coincideix amb la cerca.',
+  'lumen.music.noReleases': 'No hi ha cap llançament a la llista',
+  'lumen.music.showAll': 'Mostra-ho tot',
+  'lumen.music.showLess': 'Mostra’n menys',
+  'lumen.music.nothingHere': 'Aquí no hi ha res',
+  'lumen.music.plays': '{count} reproduccions',
+  'lumen.music.releaseCountMany': '{count} llançaments',
+  'lumen.music.releaseCountOne': '{count} llançament',
+  'lumen.music.releaseType.album': 'Àlbum',
+  'lumen.music.releaseType.audio drama': 'Ficció sonora',
+  'lumen.music.releaseType.audiobook': 'Audiollibre',
+  'lumen.music.releaseType.broadcast': 'Emissió',
+  'lumen.music.releaseType.compilation': 'Recopilatori',
+  'lumen.music.releaseType.demo': 'Maqueta',
+  'lumen.music.releaseType.dj-mix': 'Mescla de DJ',
+  'lumen.music.releaseType.ep': 'EP',
+  'lumen.music.releaseType.field recording': 'Enregistrament de camp',
+  'lumen.music.releaseType.interview': 'Entrevista',
+  'lumen.music.releaseType.live': 'En directe',
+  'lumen.music.releaseType.mixtape/street': 'Mixtape / música de carrer',
+  'lumen.music.releaseType.other': 'Altres',
+  'lumen.music.releaseType.remix': 'Remescla',
+  'lumen.music.releaseType.single': 'Senzill',
+  'lumen.music.releaseType.soundtrack': 'Banda sonora',
+  'lumen.music.releaseType.spokenword': 'Paraula parlada',
+  'lumen.music.releaseTypeHint': 'Prova un altre tipus de llançament.',
+  'lumen.music.releaseTypes': 'Tipus de llançament',
+  'lumen.music.requestAlbum': 'Sol·licita l’àlbum',
+  'lumen.music.listenOn': 'Escolta a {server}',
+  'lumen.music.retry': 'Torna-ho a provar',
+  'lumen.music.retryArtistLookup': 'Torna a cercar l’artista',
+  'lumen.music.searchHint':
+    'Prova amb menys paraules o només amb el nom de l’artista.',
+  'lumen.music.searchPlaceholder': 'Cerca àlbums i artistes…',
+  'lumen.music.showMore': 'Mostra més música',
+  'lumen.music.sinceYear': 'Des de {year}',
+  'lumen.music.singles': 'Senzills',
+  'lumen.music.sort': 'Ordena',
+  'lumen.music.sort.leastPlayed': 'Menys reproduïts',
+  'lumen.music.sort.month': 'Aquest mes',
+  'lumen.music.sort.monthAscending': 'Aquest mes (ordre ascendent)',
+  'lumen.music.sort.mostPlayed': 'Més reproduïts',
+  'lumen.music.sort.newest': 'Més recents',
+  'lumen.music.sort.oldest': 'Més antics',
+  'lumen.music.sort.recommended': 'Recomanats',
+  'lumen.music.sort.recommendedAscending': 'Recomanats (ordre ascendent)',
+  'lumen.music.sort.week': 'Aquesta setmana',
+  'lumen.music.sort.weekAscending': 'Aquesta setmana (ordre ascendent)',
+  'lumen.music.sort.year': 'Aquest any',
+  'lumen.music.sort.yearAscending': 'Aquest any (ordre ascendent)',
+  'lumen.music.subtitle':
+    'Sol·licita un àlbum i s’afegirà a la teva biblioteca musical.',
+  'lumen.music.title': 'Música',
+  'lumen.music.oneSong': '1 cançó',
+  'lumen.music.playCount': '{count} reproduccions',
+  'lumen.music.playCount.zero': '{count} escoltes',
+  'lumen.music.playCount.one': '{count} escolta',
+  'lumen.music.playCount.two': '{count} escoltes',
+  'lumen.music.playCount.few': '{count} escoltes',
+  'lumen.music.playCount.many': '{count} escoltes',
+  'lumen.music.playCount.other': '{count} escoltes',
+  'lumen.music.trackCountMany': '{count} pistes',
+  'lumen.music.trackCountOne': '{count} pista',
+  'lumen.music.trackRequests': 'Sol·licituds de pistes',
+  'lumen.music.tracks': 'Pistes',
+  'lumen.music.useArtistText':
+    'Utilitza el nom de l’artista tal com està escrit',
+  'lumen.music.viewDiscography': 'Mostra la discografia',
+  'lumen.music.viewArtists': 'Mostra els artistes',
+  'lumen.music.albumArtist': 'Artista de l’àlbum',
+  'lumen.music.trackArtist': 'Artista de la pista',
+  'lumen.myMedia.catalogMatches': 'coincidències al catàleg',
+  'lumen.myMedia.couldNotLoad': 'No s’ha pogut carregar: {what}',
+  'lumen.myMedia.enableWrites':
+    'Vols actualitzar el seguiment des d’El meu contingut?',
+  'lumen.myMedia.enableWritesLink': 'Permet els canvis a Comptes vinculats',
+  'lumen.myMedia.invalidAccounts':
+    'La resposta dels comptes vinculats no és vàlida.',
+  'lumen.myMedia.invalidLibrary': 'La resposta de la biblioteca no és vàlida.',
+  'lumen.myMedia.manageAccounts': 'Gestiona els comptes vinculats',
+  'lumen.myMedia.noLibraries':
+    'No hi ha cap biblioteca de servidor multimèdia disponible.',
+  'lumen.myMedia.noSource':
+    'Vincula un servidor multimèdia o un compte de seguiment per explorar la teva biblioteca.',
+  'lumen.myMedia.pages': 'Pàgines de la biblioteca',
+  'lumen.myMedia.scan': 'Escaneja la biblioteca',
+  'lumen.myMedia.scanFailed':
+    'No s’ha pogut escanejar la biblioteca. Torna-ho a provar.',
+  'lumen.myMedia.scanInvalidNext':
+    'En escanejar la biblioteca, s’ha rebut una pàgina següent no vàlida.',
+  'lumen.myMedia.tracking.cancel': 'Cancel·la',
+  'lumen.myMedia.tracking.confirmBody':
+    'Vols actualitzar l’estat de visualització de {title} al teu compte de seguiment?',
+  'lumen.myMedia.tracking.confirmFailed':
+    'No s’ha pogut confirmar l’actualització del seguiment. Comprova el teu compte abans de tornar-ho a provar.',
+  'lumen.myMedia.tracking.episode': 'Episodi en seguiment',
+  'lumen.myMedia.tracking.episodeConfirmBody':
+    'Vols desmarcar com a vist l’episodi {episode} de la temporada {season} de {title}?',
+  'lumen.myMedia.tracking.episodeConfirmTitle':
+    'Vols marcar l’episodi com a no vist?',
+  'lumen.myMedia.tracking.episodesWatched': 'Episodis vistos',
+  'lumen.myMedia.tracking.individualEpisodes':
+    'Fes el seguiment episodi per episodi',
+  'lumen.myMedia.tracking.invalidEpisodes':
+    'La resposta dels episodis no és vàlida.',
+  'lumen.myMedia.tracking.invalidSeasons':
+    'La resposta sobre les temporades no és vàlida.',
+  'lumen.myMedia.tracking.invalidStatus':
+    'La resposta del proveïdor sobre l’estat de visualització no és vàlida.',
+  'lumen.myMedia.tracking.loadingEpisodes': 'S’estan carregant els episodis…',
+  'lumen.myMedia.tracking.loadingSeasons': 'S’estan carregant les temporades…',
+  'lumen.myMedia.tracking.loadingStatus':
+    'S’està carregant l’estat de l’episodi al proveïdor…',
+  'lumen.myMedia.tracking.markEpisodeUnwatched':
+    'Marca l’episodi com a no vist',
+  'lumen.myMedia.tracking.markEpisodeWatched': 'Marca l’episodi com a vist',
+  'lumen.myMedia.tracking.markUnwatched': 'Marca com a no vist',
+  'lumen.myMedia.tracking.markWatched': 'Marca com a vist',
+  'lumen.myMedia.tracking.noEpisodes': 'No hi ha cap episodi disponible.',
+  'lumen.myMedia.tracking.noSeasons': 'No hi ha cap temporada disponible.',
+  'lumen.myMedia.tracking.notConfirmed':
+    'El proveïdor no ha confirmat l’actualització. Comprova el teu compte abans de tornar-ho a provar.',
+  'lumen.myMedia.tracking.pending':
+    'El proveïdor encara està processant l’actualització. Comprova el teu compte abans de tornar-ho a provar.',
+  'lumen.myMedia.tracking.providerEpisodeStatus':
+    'estat de l’episodi al proveïdor',
+  'lumen.myMedia.tracking.rating': 'Puntuació (0–10)',
+  'lumen.myMedia.tracking.rejected':
+    'S’ha rebutjat l’actualització del seguiment.',
+  'lumen.myMedia.tracking.saveProgress': 'Desa el progrés',
+  'lumen.myMedia.tracking.saveRating': 'Desa la puntuació',
+  'lumen.myMedia.tracking.season': 'Temporada en seguiment',
+  'lumen.myMedia.tracking.seasonEpisodes': 'episodis de la temporada',
+  'lumen.myMedia.tracking.seriesSeasons': 'temporades de la sèrie',
+  'lumen.myMedia.tracking.unavailable':
+    'L’estat de visualització no està disponible.',
+  'lumen.myMedia.tracking.unwatched': 'Consta com a no vist al proveïdor.',
+  'lumen.myMedia.tracking.unwatchedConfirmTitle':
+    'Vols marcar-ho com a no vist?',
+  'lumen.myMedia.tracking.update': 'Actualitza el seguiment',
+  'lumen.myMedia.tracking.updated':
+    'S’ha actualitzat el seguiment al proveïdor.',
+  'lumen.myMedia.tracking.watched': 'Consta com a vist al proveïdor.',
+  'lumen.myMedia.tracking.watchedConfirmTitle': 'Vols marcar-ho com a vist?',
+  'lumen.myMedia.yourLibrary': 'la teva biblioteca',
+  'lumen.nav.administration': 'Administració',
+  'lumen.nav.comicsManga': 'Còmics i manga',
+  'lumen.nav.games': 'Jocs',
+  'lumen.manageVideo.open': 'Gestiona',
+  'lumen.manageVideo.title': 'Gestiona {title}',
+  'lumen.manageVideo.notAvailable': 'No disponible',
+  'lumen.manageVideo.mediaFormat': 'Contingut i format',
+  'lumen.manageVideo.movie': 'Pel·lícula',
+  'lumen.manageVideo.series': 'Sèrie',
+  'lumen.manageVideo.releaseDate': 'Data d’estrena',
+  'lumen.manageVideo.runtime': 'Durada',
+  'lumen.manageVideo.genres': 'Gèneres',
+  'lumen.manageVideo.director': 'Direcció',
+  'lumen.manageVideo.creator': 'Creació',
+  'lumen.manageVideo.studio': 'Estudi',
+  'lumen.manageVideo.network': 'Cadena',
+  'lumen.manageVideo.titleDetails': 'Detalls del títol',
+  'lumen.manageVideo.pending': 'Sol·licitat',
+  'lumen.manageVideo.processing': 'En procés',
+  'lumen.manageVideo.partial': 'Disponible parcialment',
+  'lumen.manageVideo.available': 'Disponible',
+  'lumen.manageVideo.blocklisted': 'A la llista de bloqueig',
+  'lumen.manageVideo.unknown': 'Desconegut',
+  'lumen.manageVideo.waitingApproval': 'Pendent d’aprovació',
+  'lumen.manageVideo.approved': 'Aprovat',
+  'lumen.manageVideo.declined': 'Rebutjat',
+  'lumen.manageVideo.failed': 'Ha fallat',
+  'lumen.manageVideo.completed': 'Completat',
+  'lumen.manageVideo.availability': 'Disponibilitat',
+  'lumen.manageVideo.requests': 'Sol·licituds',
+  'lumen.manageVideo.noRequests':
+    'No hi ha cap sol·licitud associada a aquest títol.',
+  'lumen.manageVideo.unknownUser': 'Usuari desconegut',
+  'lumen.manageVideo.openRequests': 'Obre les sol·licituds relacionades',
+  'lumen.manageVideo.downloads': 'Descàrregues',
+  'lumen.manageVideo.episodeDownloadTitle':
+    '{title}: temporada {seasonNumber}, episodi {episodeNumber}',
+  'lumen.manageVideo.services': 'Serveis',
+  'lumen.manageVideo.openService': 'Obre a {service}',
+  'lumen.manageVideo.library': 'Biblioteca verificada',
+  'lumen.manageVideo.libraryFailed':
+    'No s’han pogut verificar tots els serveis de biblioteca.',
+  'lumen.manageVideo.libraryLoading':
+    'S’estan comprovant els serveis de biblioteca configurats…',
+  'lumen.manageVideo.retry': 'Torna-ho a provar',
+  'lumen.manageVideo.copyCount': '{count} còpies verificades a la biblioteca',
+  'lumen.manageVideo.noCopies':
+    'No s’ha trobat cap còpia verificada a la biblioteca.',
+  'lumen.manageVideo.deleteFromLibrary': 'Suprimeix de la biblioteca',
+  'lumen.manageVideo.clearStale':
+    'Neteja la disponibilitat obsoleta en {quality}',
+  'lumen.manageVideo.confirmRemoveTitle':
+    'Vols suprimir el contingut de la biblioteca?',
+  'lumen.manageVideo.confirmRemoveBody':
+    'Se suprimiran definitivament les còpies verificades que es mostren a continuació, inclosos els fitxers. Aquesta acció no es pot desfer.',
+  'lumen.manageVideo.confirmClearTitle':
+    'Vols netejar la disponibilitat obsoleta?',
+  'lumen.manageVideo.confirmClearBody':
+    'Només es restableix l’estat de disponibilitat que s’ha confirmat que és obsolet. No se suprimeix cap fitxer multimèdia ni cap sol·licitud.',
+  'lumen.manageVideo.clearQuality':
+    'Vols netejar la disponibilitat de «{title}» en {quality}?',
+  'lumen.manageVideo.delete': 'Suprimeix les còpies verificades',
+  'lumen.manageVideo.clear': 'Neteja la disponibilitat',
+  'lumen.manageVideo.cancel': 'Cancel·la',
+  'lumen.manageVideo.working': 'En curs…',
+  'lumen.manageVideo.planChanged':
+    'L’estat verificat de la biblioteca ha canviat. Actualitza el pla i torna’l a revisar.',
+  'lumen.manageVideo.actionFailed':
+    'No s’ha pogut completar l’acció. Actualitza el pla de la biblioteca i torna-ho a provar.',
+  'lumen.manageVideo.deleteRequest': 'Suprimeix la sol·licitud',
+  'lumen.manageVideo.deleteRequestAction': 'Suprimeix la sol·licitud núm. {id}',
+  'lumen.manageVideo.confirmDeleteRequestTitle':
+    'Vols suprimir la sol·licitud?',
+  'lumen.manageVideo.confirmDeleteRequestBody':
+    'Se suprimiran la sol·licitud seleccionada i el seu historial, i es podrien cancel·lar les tasques d’adquisició en curs. Aquesta acció no es pot desfer.',
+  'lumen.manageVideo.deleteRequestFailed':
+    'No s’ha pogut suprimir la sol·licitud. Actualitza la pàgina i torna-ho a provar.',
+  'lumen.manageVideo.playbackHistory': 'Historial de reproducció',
+  'lumen.manageVideo.past7Days': 'Últims 7 dies',
+  'lumen.manageVideo.past30Days': 'Últims 30 dies',
+  'lumen.manageVideo.allTime': 'Tot el període',
+  'lumen.manageVideo.playCount': '{count} reproduccions',
+  'lumen.manageVideo.playCount.zero': '{count} reproduccions',
+  'lumen.manageVideo.playCount.one': '{count} reproducció',
+  'lumen.manageVideo.playCount.two': '{count} reproduccions',
+  'lumen.manageVideo.playCount.few': '{count} reproduccions',
+  'lumen.manageVideo.playCount.many': '{count} reproduccions',
+  'lumen.manageVideo.playCount.other': '{count} reproduccions',
+  'lumen.manageVideo.playedBy': 'Qui ho ha reproduït',
+  'lumen.manageVideo.playbackHours': '{hours} hores de reproducció',
+  'lumen.manageVideo.jellystatActivity':
+    'Activitat de visualització a Jellystat',
+  'lumen.manageVideo.openTautulli': 'Obre a Tautulli',
+  'lumen.manageVideo.close': 'Tanca',
+  'lumen.manageVideo.blocklist': 'Llista de bloqueig',
+  'lumen.manageVideo.issues': 'Incidències',
+  'lumen.manageVideo.noIssues': 'No hi ha cap incidència per a aquest títol.',
+  'lumen.manageVideo.openIssue': 'Oberta',
+  'lumen.manageVideo.resolved': 'Resolta',
+  'lumen.manageVideo.issueLink': 'Incidència núm. {id} · {status}',
+  'lumen.manageVideo.closeIssues': 'Tanca les incidències obertes',
+  'lumen.manageVideo.deleteIssues': 'Suprimeix totes les incidències',
+  'lumen.manageVideo.closeIssuesConfirm':
+    'Vols tancar les incidències obertes?',
+  'lumen.manageVideo.deleteIssuesConfirm':
+    'Vols suprimir totes les incidències?',
+  'lumen.manageVideo.closeIssuesBody':
+    'Les incidències obertes d’aquest títol es marcaran com a resoltes i se’n conservarà l’historial.',
+  'lumen.manageVideo.deleteIssuesBody':
+    'Se suprimiran definitivament totes les incidències i els comentaris d’aquest títol.',
+  'lumen.manageVideo.issueActionFailed':
+    'Pot ser que algunes incidències ja hagin canviat. Actualitza la pàgina del títol i revisa les incidències que queden.',
+  'lumen.manageVideo.issuesClosed':
+    'Les incidències obertes s’han marcat com a resoltes.',
+  'lumen.manageVideo.issuesDeleted': 'S’han suprimit totes les incidències.',
+  'lumen.nav.lumenSettings': 'Experiència dels membres',
+  'lumen.nav.more': 'Més',
+  'lumen.nav.pendingRequests': 'Sol·licituds pendents: {count}',
+  'lumen.nav.openIssues': 'Incidències obertes: {count}',
+  'lumen.nav.unreadFollowUpdates': 'Novetats sense llegir: {count}',
+  'lumen.nav.aboutVersionStatus': 'Quant a SeerrNG: {status}',
+  'lumen.nav.stableBuild': 'SeerrNG estable',
+  'lumen.nav.mainBuild': 'SeerrNG (branca principal)',
+  'lumen.nav.localBuild': 'Compilació local',
+  'lumen.nav.updateAvailable': 'Actualització disponible',
+  'lumen.nav.versionCheckUnavailable':
+    'No es pot comprovar si hi ha actualitzacions',
+  'lumen.nav.versionOutOfDate': 'Versió desactualitzada',
+  'lumen.nav.oneCommitBehind': 'Falta 1 commit',
+  'lumen.nav.commitsBehind': 'Falten {count} commits',
+  'lumen.nav.seerrAdministration': 'Administració',
+  'lumen.nav.signedIn': 'Sessió iniciada',
+  'lumen.notifications.accountSettings': 'Configuració del compte',
+  'lumen.notifications.addPublicKey':
+    'Afegeix una clau pública per xifrar les notificacions per correu electrònic.',
+  'lumen.notifications.allowBrowserNotifications':
+    'Permet les notificacions al navegador per registrar aquest dispositiu.',
+  'lumen.notifications.browserDeviceName': 'Dispositiu del navegador',
+  'lumen.notifications.browserDeviceRemoved':
+    "S'ha suprimit el dispositiu del navegador.",
+  'lumen.notifications.browserPushDisabled':
+    'El registre per a notificacions push del navegador està desactivat. Revisa les preferències de notificació.',
+  'lumen.notifications.browserRegisterFailure':
+    "No s'ha pogut registrar aquest navegador. Torna-ho a provar.",
+  'lumen.notifications.browserRegistered': 'Aquest navegador està registrat.',
+  'lumen.notifications.browserRegistrationRequirements':
+    'Per registrar el navegador, cal que sigui compatible i que la connexió sigui segura.',
+  'lumen.notifications.browserRemoveFailure':
+    "No s'ha pogut suprimir el dispositiu del navegador. Torna-ho a provar.",
+  'lumen.notifications.chooseEvents':
+    'Tria quins esdeveniments generen notificacions.',
+  'lumen.notifications.confirmPublicKeyFailure':
+    "No s'ha pogut confirmar la clau desada. Torna a carregar la configuració i prova-ho de nou.",
+  'lumen.notifications.confirmRemoveKey': 'Confirma que vols suprimir la clau',
+  'lumen.notifications.confirmRemovePublicKey':
+    'Vols suprimir la clau i desactivar el xifratge OpenPGP de les notificacions?',
+  'lumen.notifications.disableThisBrowser': 'Desactiva aquest navegador',
+  'lumen.notifications.discordIdLimit':
+    "Introdueix fins a deu identificadors d'usuari vàlids de Discord, un per línia.",
+  'lumen.notifications.discordIdRequired':
+    "Introdueix almenys un identificador d'usuari de Discord per rebre mencions.",
+  'lumen.notifications.discordIdTip':
+    "Introdueix un identificador d'usuari per línia. El servidor determina quins esdeveniments poden generar mencions.",
+  'lumen.notifications.emailDisabled':
+    'Les notificacions per correu electrònic estan desactivades en aquest servidor.',
+  'lumen.notifications.keepKey': 'Conserva la clau',
+  'lumen.notifications.keepPushbulletToken':
+    "Hi ha un testimoni d'accés configurat. Deixa el camp del nou testimoni buit per conservar l'actual.",
+  'lumen.notifications.keepPushoverCredentials':
+    'Deixa els camps de credencials buits per conservar les que ja estan configurades.',
+  'lumen.notifications.loadFailure':
+    "No s'ha pogut carregar la configuració de les notificacions.",
+  'lumen.notifications.loading':
+    "S'està carregant la configuració de les notificacions…",
+  'lumen.notifications.loadingBrowserDevices':
+    "S'estan carregant els dispositius del navegador…",
+  'lumen.notifications.openBot': 'Obre @{bot}',
+  'lumen.notifications.optionalForumTopic': 'Opcional per als temes del fòrum.',
+  'lumen.notifications.publicKeyConfigured':
+    'Hi ha una clau pública configurada per a les notificacions per correu electrònic.',
+  'lumen.notifications.publicKeyRemoved': "S'ha suprimit la clau pública.",
+  'lumen.notifications.publicKeySaveFailure':
+    "No s'ha pogut desar la clau pública. Torna-ho a provar.",
+  'lumen.notifications.publicKeySaved': "S'ha desat la clau pública.",
+  'lumen.notifications.pushoverSounds': 'Sons de Pushover',
+  'lumen.notifications.registerThisBrowser': 'Registra aquest navegador',
+  'lumen.notifications.registeredAt': 'Data de registre: {date}',
+  'lumen.notifications.removeBrowserBody':
+    '{device} deixarà de rebre notificacions push de SeerrNG.',
+  'lumen.notifications.removeBrowserTitle':
+    'Vols suprimir aquest dispositiu del navegador?',
+  'lumen.notifications.removePublicKey': 'Suprimeix la clau pública',
+  'lumen.notifications.removePushbulletToken':
+    'Suprimeix el testimoni i desactiva els esdeveniments de Pushbullet',
+  'lumen.notifications.removePushoverCredentials':
+    'Suprimeix les credencials i desactiva els esdeveniments de Pushover',
+  'lumen.notifications.replacementAccessToken': "Nou testimoni d'accés",
+  'lumen.notifications.replacementApplicationToken':
+    "Nou testimoni d'aplicació",
+  'lumen.notifications.replacementPublicKey': 'Nova clau pública OpenPGP',
+  'lumen.notifications.replacementUserKey': 'Nova clau d’usuari o de grup',
+  'lumen.notifications.saveDiscord': 'Desa la configuració de Discord',
+  'lumen.notifications.savePreferences': 'Desa les preferències de {label}',
+  'lumen.notifications.savePublicKey': 'Desa la clau pública',
+  'lumen.notifications.savePushbullet': 'Desa la configuració de Pushbullet',
+  'lumen.notifications.savePushover': 'Desa la configuració de Pushover',
+  'lumen.notifications.saveTelegram': 'Desa la configuració de Telegram',
+  'lumen.notifications.saving': 'S’està desant…',
+  'lumen.notifications.telegramEvents':
+    'Tria quins esdeveniments vols enviar a Telegram.',
+  'lumen.notifications.telegramStartChat':
+    'Inicia una conversa amb el bot de Telegram configurat abans d’activar les notificacions.',
+  'lumen.notifications.thisBrowser': 'Aquest navegador',
+  'lumen.notifications.validationPushoverCredentials':
+    'Introdueix un testimoni d’aplicació i una clau d’usuari o de grup, tots dos de 30 caràcters, per activar els esdeveniments de Pushover.',
+  'lumen.override.cancel': 'Cancel·la',
+  'lumen.override.choice.languageProfileId': 'Perfil d’idioma',
+  'lumen.override.choice.profileId': 'Perfil de qualitat',
+  'lumen.override.choice.rootFolder': 'Carpeta arrel',
+  'lumen.override.chooseAddRemove': 'Tria si vols afegir o suprimir',
+  'lumen.override.chooseService': 'Tria un servei',
+  'lumen.override.conditionHelp':
+    'S’han de complir totes les condicions que hagis emplenat. Separa els valors amb comes.',
+  'lumen.override.delete': 'Suprimeix la regla',
+  'lumen.override.deleteBody':
+    'Aquesta regla ja no s’aplicarà a les sol·licituds futures.',
+  'lumen.override.deleteFailed':
+    'No s’ha pogut suprimir la regla d’excepció per a sol·licituds.',
+  'lumen.override.deleteConfirmFailure':
+    'El servidor no ha confirmat que s’hagi suprimit la regla. Deixa aquest quadre de diàleg obert i torna-ho a provar.',
+  'lumen.override.deleteTitle': 'Suprimeix la regla d’excepció',
+  'lumen.override.destinationChoices': 'opcions de destinació',
+  'lumen.override.destinationLoadError':
+    'No s’han pogut carregar les opcions de destinació',
+  'lumen.override.edit': 'Edita la regla',
+  'lumen.override.editRuleId': 'Edita la regla {id}',
+  'lumen.override.empty':
+    'No s’ha configurat cap regla d’excepció per a sol·licituds.',
+  'lumen.override.field.genre': 'Gèneres',
+  'lumen.override.field.keywords': 'Paraules clau',
+  'lumen.override.field.language': 'Idiomes',
+  'lumen.override.field.languageProfileId': 'Identificador del perfil d’idioma',
+  'lumen.override.field.productionCountries': 'Països de producció',
+  'lumen.override.field.profileId': 'Identificador del perfil de qualitat',
+  'lumen.override.field.rootFolder': 'Carpeta arrel',
+  'lumen.override.field.tags': 'Identificadors de les etiquetes',
+  'lumen.override.field.users': 'Identificadors dels usuaris',
+  'lumen.override.findConditions': 'Cerca condicions pel nom',
+  'lumen.override.findKeywords': 'Cerca paraules clau',
+  'lumen.override.findUsers': 'Troba usuaris',
+  'lumen.override.genre': 'Gènere',
+  'lumen.override.language': 'Idioma',
+  'lumen.override.languageCodes': 'Codis d’idioma',
+  'lumen.override.loading':
+    'S’estan carregant les regles de personalització de sol·licituds…',
+  'lumen.override.lookupLoadError': 'No s’ha pogut carregar: {what}',
+  'lumen.override.newRule': 'Nova regla de personalització',
+  'lumen.override.previousService': 'Servei seleccionat anteriorment',
+  'lumen.override.productionCountries': 'països de producció',
+  'lumen.override.productionCountry': 'País de producció',
+  'lumen.override.productionCountryCodes': 'Codis de país de producció',
+  'lumen.override.requiredConditionSetting':
+    'Introdueix com a mínim una condició i un paràmetre per modificar.',
+  'lumen.override.retry': 'Torna-ho a provar',
+  'lumen.override.ruleTitle': '{service} · Regla {id}',
+  'lumen.override.rules': 'regles de personalització de sol·licituds',
+  'lumen.override.rulesLoadError':
+    'No s’han pogut carregar les regles de personalització de sol·licituds',
+  'lumen.override.saveFailed':
+    'No s’ha pogut desar la regla de personalització de sol·licituds.',
+  'lumen.override.saveConfirmFailure':
+    'El servidor no ha confirmat que s’hagi desat la regla. Deixa el formulari obert i torna-ho a provar.',
+  'lumen.override.saveRule': 'Desa la regla',
+  'lumen.override.savedValue': 'Valor desat ({value})',
+  'lumen.override.searchKeywords': 'Cerca paraules clau',
+  'lumen.override.searchUsers': 'Cerca usuaris',
+  'lumen.override.selected': 'seleccionat',
+  'lumen.override.service': 'Servei',
+  'lumen.override.service.lidarr': 'Lidarr',
+  'lumen.override.service.radarr': 'Radarr',
+  'lumen.override.service.readarr': 'Bookshelf',
+  'lumen.override.service.sonarr': 'Sonarr',
+  'lumen.override.serviceDefault':
+    'Fes servir el valor predeterminat del servei',
+  'lumen.override.serviceLoadError':
+    'No s’han pogut carregar els serveis de {service}',
+  'lumen.override.serviceNames': 'noms dels serveis de {service}',
+  'lumen.override.serviceTags': 'Etiquetes del servei',
+  'lumen.override.services': 'serveis de {service}',
+  'lumen.override.title': 'Regles de personalització de sol·licituds',
+  'lumen.override.tmdbGenreIds': 'Identificadors de gènere de TMDB',
+  'lumen.override.tmdbKeywordIds': 'Identificadors de paraules clau de TMDB',
+  'lumen.override.user': 'Usuari',
+  'lumen.permission.manageSettings': 'Gestiona la configuració',
+  'lumen.permission.vote': 'Vota',
+  'lumen.playlist.backToMusic': 'Torna a Música',
+  'lumen.playlist.connect': 'Connecta Spotify',
+  'lumen.playlist.connectFailure': "No s'ha pogut connectar Spotify.",
+  'lumen.playlist.connected': 'Spotify connectat.',
+  'lumen.playlist.disconnect': 'Desconnecta Spotify',
+  'lumen.playlist.disconnectFailure': "No s'ha pogut desconnectar Spotify.",
+  'lumen.playlist.disconnected': 'Spotify desconnectat.',
+  'lumen.playlist.match.ambiguous': 'Coincidència ambigua',
+  'lumen.playlist.match.matched': 'Amb coincidència',
+  'lumen.playlist.match.unmatched': 'Sense coincidència',
+  'lumen.playlist.noMatches': 'No hi ha coincidències per revisar.',
+  'lumen.playlist.preview': 'Previsualitza les coincidències',
+  'lumen.playlist.reconnect': 'Torna a connectar Spotify',
+  'lumen.playlist.requestAlbum': "Sol·licita l'àlbum",
+  'lumen.playlist.requestFailure': "No s'ha pogut enviar aquesta sol·licitud.",
+  'lumen.playlist.requestSelected': 'Sol·licita la selecció ({count})',
+  'lumen.playlist.requestTrack': 'Sol·licita la pista',
+  'lumen.playlist.requested': 'Sol·licitat',
+  'lumen.playlist.resolveFailure':
+    "No s'ha pogut identificar la llista de reproducció.",
+  'lumen.playlist.sourceCount':
+    "{count} pistes a la llista de reproducció d'origen",
+  'lumen.playlist.title': 'Importa una llista de reproducció',
+  'lumen.playlist.trackRequests': 'Sol·licituds de pistes',
+  'lumen.playlist.urlLabel':
+    'URL de la llista de reproducció de Spotify o YouTube',
+  'lumen.providerDiscovery.accessHelp':
+    'Comprova que aquest proveïdor estigui activat i vinculat al teu compte.',
+  'lumen.providerDiscovery.discover': 'Descobreix',
+  'lumen.providerDiscovery.exploreFranchise': 'Explora la franquícia',
+  'lumen.providerDiscovery.feed': 'Canal del proveïdor',
+  'lumen.providerDiscovery.feed.anilistLibrary': "Biblioteca d'AniList",
+  'lumen.providerDiscovery.feed.anilistNextSeason':
+    'Pròxima temporada a AniList',
+  'lumen.providerDiscovery.feed.anilistPopular': 'Populars a AniList',
+  'lumen.providerDiscovery.feed.anilistTop': 'Més ben valorats a AniList',
+  'lumen.providerDiscovery.feed.anilistTrending': 'Tendències a AniList',
+  'lumen.providerDiscovery.feed.mdblistPublicList': 'Llista pública de MDBList',
+  'lumen.providerDiscovery.feed.traktHistory': 'Historial de Trakt',
+  'lumen.providerDiscovery.feed.traktMovieRecommendations':
+    'Pel·lícules recomanades per Trakt',
+  'lumen.providerDiscovery.feed.traktSeriesRecommendations':
+    'Sèries recomanades per Trakt',
+  'lumen.providerDiscovery.feed.traktWatchlist': 'Llista per veure de Trakt',
+  'lumen.providerDiscovery.linkedAccounts': 'Comptes vinculats',
+  'lumen.providerDiscovery.listReference': 'Referència de MDBList',
+  'lumen.providerDiscovery.loading': "S'està carregant el canal…",
+  'lumen.providerDiscovery.match.curated': 'Coincidència seleccionada',
+  'lumen.providerDiscovery.match.externalId': 'Coincidència per ID de catàleg',
+  'lumen.providerDiscovery.match.personal': 'Coincidència personal',
+  'lumen.providerDiscovery.movie': 'Pel·lícula',
+  'lumen.providerDiscovery.nextPage': 'Pàgina següent',
+  'lumen.providerDiscovery.noCatalogueMatch': 'Cap coincidència al catàleg',
+  'lumen.providerDiscovery.noStableId':
+    'Aquest títol no té cap ID estable del proveïdor que permeti desar la coincidència.',
+  'lumen.providerDiscovery.noTitles': 'No hi ha cap títol en aquesta pàgina.',
+  'lumen.providerDiscovery.noUnmatchedTitles':
+    'No hi ha cap títol sense coincidència en aquesta pàgina.',
+  'lumen.providerDiscovery.openList': 'Obre la llista',
+  'lumen.providerDiscovery.pageNumber': 'Pàgina {page}',
+  'lumen.providerDiscovery.pages': 'Pàgines del llistat del proveïdor',
+  'lumen.providerDiscovery.previousPage': 'Pàgina anterior',
+  'lumen.providerDiscovery.reconnectProvider': 'Torna a connectar el proveïdor',
+  'lumen.providerDiscovery.retryCountdown':
+    "Torna-ho a provar d'aquí a {seconds} segons.",
+  'lumen.providerDiscovery.series': 'Sèries',
+  'lumen.providerDiscovery.title': 'Descobreix títols de proveïdors',
+  'lumen.providerDiscovery.unmatchedMany':
+    '{count} títols sense coincidència en aquesta pàgina',
+  'lumen.providerDiscovery.unmatchedOne':
+    '{count} títol sense coincidència en aquesta pàgina',
+  'lumen.providerDiscovery.unmatchedOnly': 'Només sense coincidència',
+  'lumen.providerDiscovery.what': 'llistat del proveïdor',
+  'lumen.providerFailure.reconnect': 'Torna a connectar el proveïdor',
+  'lumen.providerFailure.retryCountdown':
+    "Torna-ho a provar d'aquí a {seconds} segons.",
+  'lumen.recordings.active': 'En curs',
+  'lumen.recordings.allStatuses': 'Tots els estats',
+  'lumen.recordings.checking': "S'està comprovant la TV en directe…",
+  'lumen.recordings.countSummary':
+    '{completed} enregistraments completats · {failed} de fallits',
+  'lumen.recordings.emptyView':
+    "Cap enregistrament no coincideix amb els criteris d'aquesta vista.",
+  'lumen.recordings.followUpdateFailed':
+    "No s'ha pogut actualitzar el seguiment de l'equip.",
+  'lumen.recordings.keep': 'Continua enregistrant',
+  'lumen.recordings.liveTvStatus': 'Estat de la TV en directe',
+  'lumen.recordings.loading': "S'estan carregant els enregistraments…",
+  'lumen.recordings.statusLoadError':
+    "No s'ha pogut carregar l'estat de la TV en directe.",
+  'lumen.recordings.loadingSchedules':
+    "S'estan carregant els calendaris dels equips…",
+  'lumen.recordings.loadingTeams':
+    "S'estan carregant els equips que segueixes…",
+  'lumen.recordings.maxFollowedTeams': 'Pots seguir fins a 20 equips.',
+  'lumen.recordings.refresh': 'Actualitza els enregistraments',
+  'lumen.recordings.scope': 'Àmbit',
+  'lumen.recordings.statusFilter': 'Filtre per estat',
+  'lumen.recordings.teamSchedules': 'calendaris dels equips',
+  'lumen.recordings.updated': "S'ha actualitzat l'enregistrament.",
+  'lumen.relatedVideo.backToDetails': 'Torna als detalls',
+  'lumen.relatedVideo.empty': 'No s’ha trobat cap títol',
+  'lumen.relatedVideo.recommendations': 'Recomanacions',
+  'lumen.relatedVideo.similarMovies': 'Pel·lícules similars',
+  'lumen.relatedVideo.similarSeries': 'Sèries similars',
+  'lumen.relatedVideo.what': 'títols relacionats',
+  'lumen.requestHistory.attempt': 'Intent {count}',
+  'lumen.requestHistory.audiobook': 'Audiollibre',
+  'lumen.requestHistory.changeRequest': 'Canvia',
+  'lumen.requestHistory.currentStatus': 'Estat actual: {status}',
+  'lumen.requestHistory.downloadedSize':
+    'S’han descarregat {complete} de {total}',
+  'lumen.requestHistory.ebook': 'Llibre electrònic',
+  'lumen.requestHistory.episodes': 'Episodis {episodes}',
+  'lumen.requestHistory.estimatedCompletion': 'Finalització prevista',
+  'lumen.requestHistory.findDownloadFiles': 'Cerca els fitxers de descàrrega',
+  'lumen.requestHistory.importPending': 'pendent d’importació',
+  'lumen.requestHistory.invalid':
+    'La resposta del servidor per a l’historial de sol·licituds no és vàlida.',
+  'lumen.requestHistory.item': 'historial de sol·licituds',
+  'lumen.requestHistory.loading':
+    'S’està carregant l’historial de sol·licituds…',
+  'lumen.requestHistory.mediaRemoveFailed':
+    'No s’ha pogut eliminar la còpia gestionada.',
+  'lumen.requestHistory.mediaRemoved':
+    'S’ha eliminat la còpia gestionada. S’ha conservat l’historial de sol·licituds.',
+  'lumen.requestHistory.nextAttempt': 'Proper intent',
+  'lumen.requestHistory.noHistory':
+    'No s’ha registrat cap activitat per a aquesta sol·licitud.',
+  'lumen.requestHistory.ofAttempts': 'de {count}',
+  'lumen.requestHistory.openTitle': 'Obre el títol',
+  'lumen.requestHistory.overQuota': 'Quota superada',
+  'lumen.requestHistory.refresh': 'Actualitza l’estat',
+  'lumen.requestHistory.removeManagedCopy': 'Elimina del servei',
+  'lumen.requestHistory.removeRequest': 'Elimina',
+  'lumen.requestHistory.requestNumber': 'Sol·licitud núm. {id}',
+  'lumen.requestHistory.requestedSeasons': 'Temporades sol·licitades',
+  'lumen.requestHistory.showingLatest':
+    'Es mostren els {shown} esdeveniments més recents d’un total de {total}.',
+  'lumen.requestHistory.unknown': 'Desconegut',
+  'lumen.requestHistory.unknownTitle': 'aquest element',
+  'lumen.requestLimits.adult': 'Adults',
+  'lumen.requestLimits.book': 'Llibres',
+  'lumen.requestLimits.comic': 'Còmics',
+  'lumen.requestLimits.loadError':
+    'No s’han pogut carregar els límits de sol·licituds',
+  'lumen.requestLimits.loading':
+    'S’estan carregant els límits de sol·licituds…',
+  'lumen.requestLimits.lower': 'límits de sol·licituds',
+  'lumen.requestLimits.magazine': 'Revistes',
+  'lumen.requestLimits.movie': 'Pel·lícules',
+  'lumen.requestLimits.music': 'Música',
+  'lumen.requestLimits.noLimit': 'Sense límit',
+  'lumen.requestLimits.period': 'Cada {count} dies',
+  'lumen.requestLimits.remaining': 'de {count} disponibles',
+  'lumen.requestLimits.software': 'Programari',
+  'lumen.requestLimits.title': 'Límits de sol·licituds',
+  'lumen.requestLimits.tv': 'Temporades',
+  'lumen.requestMapping.cancel': 'Cancel·la',
+  'lumen.requestMapping.chooseSeason': 'Tria una temporada',
+  'lumen.requestMapping.chooseSeries': 'Tria una sèrie de Sonarr',
+  'lumen.requestMapping.explanation':
+    'Assigna a cada temporada sol·licitada de TMDB la temporada corresponent de TVDB o de l’ordre seleccionat a Sonarr.',
+  'lumen.requestMapping.lookupFailed':
+    'No s’han pogut carregar les sèries de Sonarr que hi coincideixen.',
+  'lumen.requestMapping.noSeries':
+    'No s’ha trobat cap sèrie de Sonarr que coincideixi amb aquesta sol·licitud.',
+  'lumen.requestMapping.numberedSeason': 'Temporada {season}',
+  'lumen.requestMapping.open': 'Assigna temporades',
+  'lumen.requestMapping.order': 'Ordre de Sonarr',
+  'lumen.requestMapping.saveFailed':
+    'No s’ha pogut desar l’assignació o tornar a enviar la sol·licitud.',
+  'lumen.requestMapping.seasonsFailed':
+    'No s’ha pogut verificar la llista de temporades de TVDB.',
+  'lumen.requestMapping.series': 'Sèrie de Sonarr',
+  'lumen.requestMapping.specials': 'Temporada 0 (especials)',
+  'lumen.requestMapping.submit': 'Assigna temporades i torna-ho a provar',
+  'lumen.requestMapping.success':
+    'S’ha desat l’assignació de temporades i s’ha tornat a enviar la sol·licitud.',
+  'lumen.requestMapping.title': 'Assignació de temporades de TV',
+  'lumen.requestMapping.tmdbSeason': 'TMDB T{season}',
+  'lumen.requestMapping.tmdbSeasonAccessible': 'Temporada {season} de TMDB',
+  'lumen.requestService.approvalConfirmFailed':
+    'No s’ha pogut confirmar l’actualització d’aquesta sol·licitud d’audiollibre. Comprova’n l’estat abans de tornar-ho a provar.',
+  'lumen.requestService.approvalFailed':
+    'No s’ha pogut actualitzar la sol·licitud d’audiollibre.',
+  'lumen.requestService.approvalLoadError':
+    'No s’han pogut carregar les aprovacions d’audiollibres',
+  'lumen.requestService.approvalWhat': 'aprovacions d’audiollibres',
+  'lumen.requestService.approvals':
+    'Sol·licituds d’audiollibres pendents d’aprovació',
+  'lumen.requestService.approve': 'Aprova',
+  'lumen.requestService.approveTitle': 'Aprova {title}',
+  'lumen.requestService.checkApprovalTitle': 'Comprova l’estat de {title}',
+  'lumen.requestService.checkStatus': 'Comprova l’estat',
+  'lumen.requestService.available': 'disponible',
+  'lumen.requestService.credentialsRequired':
+    'Per activar una connexió, cal un nom d’amfitrió i {credential}.',
+  'lumen.requestService.dashboard': 'Tauler d’adquisicions',
+  'lumen.requestService.dashboard.activeDownloads': 'Descàrregues actives',
+  'lumen.requestService.dashboard.metrics': 'Mètriques',
+  'lumen.requestService.dashboard.recentRequests': 'Sol·licituds recents',
+  'lumen.requestService.dashboardLoadError':
+    'No s’ha pogut carregar el tauler d’adquisicions',
+  'lumen.requestService.dashboardWhat': 'el tauler d’adquisicions',
+  'lumen.requestService.deny': 'Rebutja',
+  'lumen.requestService.denyTitle': 'Rebutja {title}',
+  'lumen.requestService.discard': 'Descarta els canvis',
+  'lumen.requestService.enableRequests': 'Activa les sol·licituds de {name}',
+  'lumen.requestService.feature.libraryHealth': 'Correccions d’àlbums',
+  'lumen.requestService.feature.songId': 'SongID',
+  'lumen.requestService.feature.wishlist': 'Sol·licituds de pistes',
+  'lumen.requestService.field.baseUrl': 'URL base',
+  'lumen.requestService.field.hostname': 'Nom d’amfitrió o adreça IP',
+  'lumen.requestService.field.searchFilter': 'Filtre de cerca',
+  'lumen.requestService.https': 'Fes servir HTTPS',
+  'lumen.requestService.loading': 'S’està carregant la configuració de {name}…',
+  'lumen.requestService.loadingApprovals':
+    'S’estan carregant les sol·licituds d’audiollibres…',
+  'lumen.requestService.loadingDashboard':
+    'S’està carregant el tauler d’adquisicions…',
+  'lumen.requestService.noApprovals':
+    'No hi ha cap sol·licitud d’audiollibres pendent d’aprovació.',
+  'lumen.requestService.port': 'Port',
+  'lumen.requestService.readmeConnected':
+    'S’ha establert la connexió amb ReadMeABook.',
+  'lumen.requestService.readmeConnection': 'Connexió amb ReadMeABook',
+  'lumen.requestService.removeSaved': 'Suprimeix la credencial desada',
+  'lumen.requestService.retry': 'Torna-ho a provar',
+  'lumen.requestService.save': 'Desa els canvis',
+  'lumen.requestService.saveFailed':
+    'No s’ha pogut desar la configuració de {name}.',
+  'lumen.requestService.saved': 'S’ha desat la configuració de {name}.',
+  'lumen.requestService.savedKey': 'Clau desada',
+  'lumen.requestService.secret.key': 'Clau d’API',
+  'lumen.requestService.secret.token': 'Testimoni d’API',
+  'lumen.requestService.settingsLoadError':
+    'No s’ha pogut carregar la configuració de {name}',
+  'lumen.requestService.settingsWhat': 'la configuració de {name}',
+  'lumen.requestService.soulseekConnected':
+    'S’ha establert la connexió amb slskdN {version}.',
+  'lumen.requestService.soulseekConnection': 'Connexió amb slskdN',
+  'lumen.requestService.soulseekHelp':
+    'Fes servir una clau d’API de slskdN amb permisos de lectura i escriptura per a les sol·licituds de pistes. SongID requereix una clau d’administració.',
+  'lumen.requestService.test': 'Prova la connexió',
+  'lumen.requestService.testFailed':
+    'No s’ha pogut provar la connexió amb {name}.',
+  'lumen.requestService.title': 'Configuració de {name}',
+  'lumen.requestService.unavailable': 'no disponible',
+  'lumen.resetPassword.backToSignIn': 'Torna a l’inici de sessió',
+  'lumen.resetPassword.confirmPassword': 'Confirma la contrasenya',
+  'lumen.resetPassword.email': 'Correu electrònic',
+  'lumen.resetPassword.emailUnavailable':
+    "El correu de recuperació de la contrasenya no està disponible. Contacta amb l'administrador.",
+  'lumen.resetPassword.newPassword': 'Contrasenya nova',
+  'lumen.resetPassword.passwordReset': "S'ha restablert la contrasenya.",
+  'lumen.resetPassword.passwordsMustMatch':
+    'Les contrasenyes han de coincidir.',
+  'lumen.resetPassword.requestAction':
+    "Envia l'enllaç de recuperació per correu",
+  'lumen.resetPassword.requestFailure':
+    "No s'ha pogut sol·licitar l'enllaç de restabliment. Torna-ho a provar.",
+  'lumen.resetPassword.requestNewLink': 'Sol·licita un enllaç nou',
+  'lumen.resetPassword.requested':
+    'Si aquesta adreça està associada a un compte, rebràs un enllaç per restablir la contrasenya.',
+  'lumen.resetPassword.resetAction': 'Restableix la contrasenya',
+  'lumen.resetPassword.resetFailure':
+    "No s'ha pogut restablir la contrasenya. Torna-ho a provar o sol·licita un enllaç nou.",
+  'lumen.resetPassword.title': 'Restableix la contrasenya',
+  'lumen.resetPassword.tooManyAttempts':
+    'Massa intents. Espera un moment i torna-ho a provar.',
+  'lumen.savedConnectionHost.choose': 'Tria un servidor desat',
+  'lumen.savedConnectionHost.label': 'Servidor de connexió desat',
+  'lumen.search.bestMatch': 'Més rellevant',
+  'lumen.search.bookSeries': 'Sèries de llibres',
+  'lumen.search.browse': 'Explora',
+  'lumen.search.clear': 'Esborra',
+  'lumen.search.clearFilters': 'Esborra els filtres de descoberta',
+  'lumen.search.comingSoon': 'Pròximament',
+  'lumen.search.failed': 'La cerca ha fallat',
+  'lumen.search.heading': 'Cerca',
+  'lumen.search.inScope': 'A {scope}',
+  'lumen.search.nextPage': 'Pàgina següent',
+  'lumen.search.noDiscoveryResults':
+    'Cap títol no coincideix amb aquests filtres de descoberta.',
+  'lumen.search.noMatches': 'Cap resultat per a «{term}»',
+  'lumen.search.noScopeMatches': 'Cap resultat a {scope} per a «{term}»',
+  'lumen.search.page': 'Pàgina {page}',
+  'lumen.search.placeholder.allBooksManga':
+    'Pel·lícules, sèries, llibres, manga…',
+  'lumen.search.placeholder.allBooksNarrators':
+    'Pel·lícules, sèries, llibres, narradors…',
+  'lumen.search.placeholder.allVideo': 'Pel·lícules i sèries…',
+  'lumen.search.placeholder.allVideoComics': 'Pel·lícules, sèries, còmics…',
+  'lumen.search.placeholder.comics': 'Cerca còmics i manga…',
+  'lumen.search.placeholder.scope': 'Cerca a {scope}…',
+  'lumen.search.previousPage': 'Pàgina anterior',
+  'lumen.search.providerFailed':
+    'Un proveïdor de cerca no ha respost. Torna-ho a provar.',
+  'lumen.search.recent': 'Cerques recents',
+  'lumen.search.resultPages': 'Pàgines de resultats de cerca',
+  'lumen.search.retry': 'Torna-ho a provar',
+  'lumen.search.scope.all': 'Tot',
+  'lumen.search.scope.audio': 'Audiollibres',
+  'lumen.search.scope.author': 'Autors',
+  'lumen.search.scope.comic': 'Còmics i manga',
+  'lumen.search.scope.ebook': 'Llibres',
+  'lumen.search.scope.magazine': 'Revistes',
+  'lumen.search.scope.movie': 'Pel·lícules',
+  'lumen.search.scope.music': 'Música',
+  'lumen.search.scope.sports': 'Esports',
+  'lumen.search.scope.tv': 'Sèries',
+  'lumen.search.searchEverything': 'Cerca a tot arreu',
+  'lumen.search.searchIn': 'Cerca a',
+  'lumen.search.searching': "S'està cercant…",
+  'lumen.search.section.albums': 'Àlbums',
+  'lumen.search.section.artists': 'Artistes',
+  'lumen.search.section.audiobooks': 'Audiollibres',
+  'lumen.search.section.authors': 'Autors',
+  'lumen.search.section.books': 'Llibres',
+  'lumen.search.section.booksAndAudiobooks': 'Llibres i audiollibres',
+  'lumen.search.section.collections': 'Col·leccions',
+  'lumen.search.section.comicsManga': 'Còmics i manga',
+  'lumen.search.section.leagues': 'Lligues',
+  'lumen.search.section.magazines': 'Revistes',
+  'lumen.search.section.movies': 'Pel·lícules',
+  'lumen.search.section.people': 'Persones',
+  'lumen.search.section.series': 'Sèries',
+  'lumen.search.software': 'Programari',
+  'lumen.search.sort.artist.asc': 'Artista A–Z',
+  'lumen.search.sort.artist.desc': 'Artista Z–A',
+  'lumen.search.sort.author.asc': 'Autor A–Z',
+  'lumen.search.sort.author.desc': 'Autor Z–A',
+  'lumen.search.sort.date.asc': 'Més antics primer',
+  'lumen.search.sort.date.desc': 'Més recents primer',
+  'lumen.search.sort.director.asc': 'Director A–Z',
+  'lumen.search.sort.director.desc': 'Director Z–A',
+  'lumen.search.sort.publisher.asc': 'Editorial A–Z',
+  'lumen.search.sort.publisher.desc': 'Editorial Z–A',
+  'lumen.search.sort.rating.asc': 'Pitjor valorats',
+  'lumen.search.sort.rating.desc': 'Més ben valorats',
+  'lumen.search.sort.title.asc': 'Títol A–Z',
+  'lumen.search.sort.title.desc': 'Títol Z–A',
+  'lumen.search.sort.writer.asc': 'Guionista A–Z',
+  'lumen.search.sort.writer.desc': 'Guionista Z–A',
+  'lumen.search.sortGroup.artist': 'Artista',
+  'lumen.search.sortGroup.author': 'Autor',
+  'lumen.search.sortGroup.date': 'Data',
+  'lumen.search.sortGroup.director': 'Director',
+  'lumen.search.sortGroup.publisher': 'Editorial',
+  'lumen.search.sortGroup.rating': 'Puntuació',
+  'lumen.search.sortGroup.title': 'Títol',
+  'lumen.search.sortGroup.writer': 'Guionista',
+  'lumen.search.sortResults': 'Ordena els resultats',
+  'lumen.search.trending': "Tendències d'aquesta setmana",
+  'lumen.search.tryFewerWords':
+    'Prova amb menys paraules o cerca per autor o narrador.',
+  'lumen.search.viewAllSeries': 'Mostra tots els resultats de sèries',
+  'lumen.servarr.addService': 'Afegeix {service}',
+  'lumen.servarr.addTitle': 'Afegeix el servei {service}',
+  'lumen.servarr.all': 'Tot',
+  'lumen.servarr.anime': 'Anime',
+  'lumen.servarr.animeLanguageProfile': "Perfil d'idioma per a l'anime",
+  'lumen.servarr.animeQualityProfile': "Perfil de qualitat per a l'anime",
+  'lumen.servarr.animeRequestTags': "Etiquetes de les sol·licituds d'anime",
+  'lumen.servarr.animeRootFolder': "Carpeta arrel de l'anime",
+  'lumen.servarr.animeSeriesType': "Tipus de sèrie d'anime",
+  'lumen.servarr.announced': 'Anunciat',
+  'lumen.servarr.audiobook': 'Audiollibre',
+  'lumen.servarr.automatic': 'Automàtic',
+  'lumen.servarr.backend': 'Servidor',
+  'lumen.servarr.bindery': 'Bindery',
+  'lumen.servarr.binderyMappings':
+    "Correspondències d'usuaris de Bindery (JSON)",
+  'lumen.servarr.bookFormat': 'Format del llibre',
+  'lumen.servarr.bookorbitPassword': 'Contrasenya de BookOrbit',
+  'lumen.servarr.bookorbitPasswordOrKey':
+    "Contrasenya o clau d'API de BookOrbit",
+  'lumen.servarr.bookorbitUsername': "Nom d'usuari de BookOrbit",
+  'lumen.servarr.bookorbitUsernameOptional':
+    "Nom d'usuari de BookOrbit (deixa'l en blanc si fas servir una clau d'API)",
+  'lumen.servarr.bothFormats': 'Tots dos formats',
+  'lumen.servarr.cancel': 'Cancel·la',
+  'lumen.servarr.chooseFolder': 'Tria una carpeta',
+  'lumen.servarr.chooseMetadataProfile': 'Tria un perfil de metadades',
+  'lumen.servarr.chooseProfile': 'Tria un perfil',
+  'lumen.servarr.configuredServices': 'Serveis configurats',
+  'lumen.servarr.confirmRemoval': 'Confirma la supressió',
+  'lumen.servarr.connection.apiKey': 'Clau d’API',
+  'lumen.servarr.connection.baseUrl': 'Camí base',
+  'lumen.servarr.connection.externalUrl': 'URL extern',
+  'lumen.servarr.connection.hostname': 'Nom de l’amfitrió',
+  'lumen.servarr.connection.name': 'Nom del servei',
+  'lumen.servarr.connection.port': 'Port',
+  'lumen.servarr.connectionVerified':
+    'S’ha verificat la connexió amb {service}.',
+  'lumen.servarr.daily': 'Cada dia',
+  'lumen.servarr.default': 'Per defecte',
+  'lumen.servarr.downloadQueueSize': 'Mida de la cua de descàrregues',
+  'lumen.servarr.ebook': 'Llibre electrònic',
+  'lumen.servarr.editTitle': 'Edita {service}',
+  'lumen.servarr.enableLibraryScan': 'Activa l’escaneig de la biblioteca',
+  'lumen.servarr.enableSeasonFolders': 'Activa les carpetes per temporada',
+  'lumen.servarr.excludeTagsFromSync': 'Exclou etiquetes de la sincronització',
+  'lumen.servarr.flag.is4k': 'Servidor 4K',
+  'lumen.servarr.flag.isDefault': 'Servidor per defecte',
+  'lumen.servarr.flag.preventSearch': 'Omet la cerca automàtica',
+  'lumen.servarr.flag.requestButtonAnimeOnly':
+    'Mostra el botó de sol·licitud només per a l’anime',
+  'lumen.servarr.flag.syncEnabled': 'Sincronitza la biblioteca',
+  'lumen.servarr.flag.tagRequests': 'Etiqueta les sol·licituds',
+  'lumen.servarr.flag.useSsl': 'Fes servir HTTPS',
+  'lumen.servarr.inCinemas': 'Als cinemes',
+  'lumen.servarr.keepService': 'Conserva el servei',
+  'lumen.servarr.latestSeason': 'Temporada més recent',
+  'lumen.servarr.lazyLibrarianApiKeyHelp':
+    'Fes servir una clau d’API amb permisos d’escriptura de LazyLibrarian, a Config → Interface.',
+  'lumen.servarr.loadingServices':
+    'S’estan carregant els serveis de {service}…',
+  'lumen.servarr.mappingHelp':
+    'Associa els identificadors d’usuari de SeerrNG amb els de Bindery.',
+  'lumen.servarr.mappingInstructions':
+    'Introdueix un objecte JSON amb els identificadors d’usuari de SeerrNG (enters positius) com a claus i els identificadors d’usuari de Bindery com a valors.',
+  'lumen.servarr.metadataDiagnosticFallback':
+    'No s’ha pogut executar el diagnòstic de les metadades del llibre. Torna-ho a provar.',
+  'lumen.servarr.metadataLanguage': 'Idioma de les metadades',
+  'lumen.servarr.metadataProfile': 'Perfil de metadades',
+  'lumen.servarr.metadataSource': 'Font de les metadades: {source}',
+  'lumen.servarr.minimumAvailability': 'Disponibilitat mínima',
+  'lumen.servarr.monitorNewItems': 'Fes el seguiment dels elements nous',
+  'lumen.servarr.noServices': 'No hi ha cap servei de {service} configurat.',
+  'lumen.servarr.none': 'Cap',
+  'lumen.servarr.official': 'Oficial',
+  'lumen.servarr.provider.backissue': 'BackIssue',
+  'lumen.servarr.provider.kapowarr': 'Kapowarr',
+  'lumen.servarr.provider.lazylibrarian': 'LazyLibrarian',
+  'lumen.servarr.provider.mylar': 'Mylar',
+  'lumen.servarr.provider.readarr': 'Llibres i audiollibres',
+  'lumen.servarr.provider.sportarr': 'Sportarr',
+  'lumen.servarr.providerLabel': 'Proveïdor: {provider}',
+  'lumen.servarr.qualityProfile': 'Perfil de qualitat',
+  'lumen.servarr.readarrBackend': 'ChaptarrNG o compatible amb Readarr',
+  'lumen.servarr.released': 'Publicat',
+  'lumen.servarr.removeConfirmation':
+    'Vols suprimir {service} com a destinació de les sol·licituds?',
+  'lumen.servarr.removeFallback': "No s'ha pogut suprimir el servei {service}.",
+  'lumen.servarr.removeConfirmFailure':
+    "El servidor no ha confirmat que s'hagi suprimit aquest servei {service}. Deixa el formulari obert i torna-ho a provar.",
+  'lumen.servarr.removeService': 'Suprimeix el servei',
+  'lumen.servarr.requestButtonLabel': 'Text del botó de sol·licitud',
+  'lumen.servarr.requestTags': 'Etiquetes de les sol·licituds',
+  'lumen.servarr.retry': 'Torna-ho a provar',
+  'lumen.servarr.rootFolder': 'Carpeta arrel',
+  'lumen.servarr.runMetadataDiagnostic': 'Executa el diagnòstic de metadades',
+  'lumen.servarr.saveConfirmFailure':
+    "El servidor no ha confirmat que s'hagi desat la configuració de {service}. Deixa el formulari obert i torna-ho a provar.",
+  'lumen.servarr.saveFallback': "No s'ha pogut desar el servei {service}.",
+  'lumen.servarr.saveService': 'Desa {service}',
+  'lumen.servarr.savedKey': 'Clau desada',
+  'lumen.servarr.searchOnApproval': 'Cerca en aprovar la sol·licitud',
+  'lumen.servarr.seasonOrder': 'Ordre de les temporades',
+  'lumen.servarr.seriesLanguageProfile': "Perfil d'idioma de les sèries",
+  'lumen.servarr.seriesType': 'Tipus de sèrie',
+  'lumen.servarr.services': 'Serveis de {service}',
+  'lumen.servarr.servicesLoadFailed':
+    "No s'han pogut carregar els serveis de {service}",
+  'lumen.servarr.servicesTitle': 'Serveis de {service}',
+  'lumen.servarr.standard': 'Estàndard',
+  'lumen.servarr.standardRootFolder': 'Fes servir la carpeta arrel estàndard',
+  'lumen.servarr.testFallback':
+    "No s'ha pogut provar {service}. Comprova l'adreça i la clau d'API.",
+  'lumen.servarr.testService': 'Prova {service}',
+  'lumen.servarr.useDefault': 'Fes servir el valor predeterminat',
+  'lumen.shell.back': 'Enrere',
+  'lumen.shell.backToDiscover': 'Torna a Descobreix',
+  'lumen.shell.mediaServerSignInRequired':
+    "Tanca la sessió a «Tu» i torna a iniciar-la amb el teu compte de Jellyfin o Emby per recuperar l'accés a la biblioteca i poder tornar a reproduir contingut.",
+  'lumen.shell.nothingHere': 'Aquí no hi ha res',
+  'lumen.shell.openFullSeerrNG': 'obre la versió completa de SeerrNG',
+  'lumen.shell.openYou': 'Obre «Tu»',
+  'lumen.shell.or': 'o',
+  'lumen.shell.pageMissing': 'Aquesta pàgina no existeix a Lumen.',
+  'lumen.shell.pageNotFound': 'No s’ha trobat la pàgina',
+  'lumen.shell.searchAll': 'Cerca pel·lícules, sèries, llibres i narradors…',
+  'lumen.shell.searchAllWithComics':
+    'Cerca pel·lícules, sèries, llibres i manga…',
+  'lumen.shell.searchAudio': 'Cerca audiollibres i narradors…',
+  'lumen.shell.searchBooks': 'Cerca llibres i autors…',
+  'lumen.shell.searchComics': 'Cerca còmics i manga…',
+  'lumen.shell.searchMovies': 'Cerca pel·lícules…',
+  'lumen.shell.searchSeries': 'Cerca sèries…',
+  'lumen.shell.searchVideo': 'Cerca pel·lícules i sèries…',
+  'lumen.shell.searchVideoWithComics': 'Cerca pel·lícules, sèries i còmics…',
+  'lumen.software.apiKey': 'Clau d’API',
+  'lumen.software.assignAll': 'Assigna-ho tot a',
+  'lumen.software.baseUrl': 'Camí base',
+  'lumen.software.catalog': 'Catàleg d’emulació',
+  'lumen.software.catalogSource': 'Origen del catàleg',
+  'lumen.software.connection': 'Connexió',
+  'lumen.software.datReady':
+    'El catàleg DAT està preparat per a {count} sistemes.',
+  'lumen.software.discard': 'Descarta els canvis',
+  'lumen.software.group': 'Grup',
+  'lumen.software.hostname': 'Nom de l’amfitrió',
+  'lumen.software.igdbReady': 'El catàleg d’IGDB està a punt.',
+  'lumen.software.loading':
+    'S’està carregant la configuració d’adquisició de programari…',
+  'lumen.software.loadingMatches':
+    'S’estan carregant les correspondències entre plataformes…',
+  'lumen.software.modern': 'Modern',
+  'lumen.software.noAutomaticMatch': 'Sense correspondència automàtica',
+  'lumen.software.operationFailed':
+    'Ha fallat l’operació d’adquisició de programari.',
+  'lumen.software.platform': 'Plataforma',
+  'lumen.software.platformMatching':
+    'Correspondències entre plataformes d’IGDB',
+  'lumen.software.port': 'Port',
+  'lumen.software.preview':
+    'Previsualitza les correspondències entre plataformes',
+  'lumen.software.removeSaved': 'Elimina la clau desada',
+  'lumen.software.removeSteamKey': 'Elimina la clau de Steam desada',
+  'lumen.software.retro': 'Retro',
+  'lumen.software.save': 'Desa els canvis',
+  'lumen.software.saved':
+    'S’ha desat la configuració d’adquisició de programari.',
+  'lumen.software.savedKey': 'Desada',
+  'lumen.software.savedPlatformUnavailable':
+    'La plataforma desada {id} no està disponible',
+  'lumen.software.settings': 'configuració de l’adquisició de programari',
+  'lumen.software.steamImport': 'Importació de la biblioteca de Steam',
+  'lumen.software.steamKey': 'Clau de l’API web de Steam',
+  'lumen.software.systems': 'sistemes compatibles',
+  'lumen.software.test': 'Prova',
+  'lumen.software.title': 'Adquisició de programari',
+  'lumen.software.unassigned': 'Sense assignar',
+  'lumen.software.unmatchedDat':
+    'Entre els noms DAT sense coincidència hi ha {names}.',
+  'lumen.software.useHttpsFor': 'Fes servir HTTPS per a',
+  'lumen.softwareHistory.confirmAction': 'Confirma: {action}',
+  'lumen.softwareHistory.confirmAfterNoDownload':
+    'No s’ha trobat cap descàrrega — {action}',
+  'lumen.softwareHistory.confirmCancel':
+    'Vols cancel·lar aquesta sol·licitud de programari?',
+  'lumen.softwareHistory.confirmDecline':
+    'Vols rebutjar aquesta sol·licitud de programari?',
+  'lumen.softwareHistory.confirmStopTracking':
+    'Vols eliminar aquesta sol·licitud i el seu historial de SeerrNG? La descàrrega del proveïdor continuarà.',
+  'lumen.softwareHistory.confirmWithdraw':
+    'Vols retirar aquesta sol·licitud de programari pendent?',
+  'lumen.softwareHistory.keepOriginal': 'Conserva l’original',
+  'lumen.softwareHistory.openPatchProject': 'Obre el projecte del pedaç',
+  'lumen.softwareHistory.openPatchVersion':
+    'Obre la versió sol·licitada del pedaç',
+  'lumen.softwareHistory.replaceOriginal': 'Substitueix l’original',
+  'lumen.softwareHistory.selectionAddons': 'Complements seleccionats',
+  'lumen.softwareHistory.selectionEdition': 'Edició completa',
+  'lumen.softwareHistory.selectionManyAddons': '{count} complements',
+  'lumen.softwareHistory.selectionOneAddon': '1 complement',
+  'lumen.songIdentify.albums': 'Àlbums',
+  'lumen.songIdentify.availability':
+    'disponibilitat de la identificació de cançons',
+  'lumen.songIdentify.availabilityFailure':
+    'No s’ha pogut comprovar si la identificació de cançons està disponible.',
+  'lumen.songIdentify.availabilityTitle':
+    'La identificació de cançons no està disponible',
+  'lumen.songIdentify.exactMatch': 'Coincidència exacta',
+  'lumen.songIdentify.failed': 'No s’ha pogut identificar la cançó.',
+  'lumen.songIdentify.identify': 'Identifica',
+  'lumen.songIdentify.identifying': 'S’està identificant…',
+  'lumen.songIdentify.noMatches':
+    'No s’ha trobat cap enregistrament que coincideixi.',
+  'lumen.songIdentify.openAlbum': 'Obre l’àlbum',
+  'lumen.songIdentify.pollFailure':
+    'No s’ha pogut consultar el progrés de la identificació.',
+  'lumen.songIdentify.progressName': 'progrés de la identificació',
+  'lumen.songIdentify.progressTitle':
+    'No s’ha pogut carregar el progrés de la identificació',
+  'lumen.songIdentify.queuePosition': 'En espera a la cua (posició {position})',
+  'lumen.songIdentify.requestFailure': 'No s’ha pogut sol·licitar la pista.',
+  'lumen.songIdentify.requestTrack': 'Sol·licita la pista',
+  'lumen.songIdentify.requiresAccess':
+    'Per identificar cançons, cal tenir permís per sol·licitar pistes.',
+  'lumen.songIdentify.requiresService':
+    'Per identificar cançons, cal que un administrador connecti slskdN.',
+  'lumen.songIdentify.retry': 'Torna-ho a provar',
+  'lumen.songIdentify.sourceLabel': 'Enllaç o descripció',
+  'lumen.songIdentify.startFailure': 'No s’ha pogut identificar la cançó.',
+  'lumen.songIdentify.title': 'Identifica una cançó',
+  'lumen.songIdentify.trackRequested': 'Pista sol·licitada',
+  'lumen.songIdentify.trackRequests': 'Sol·licituds de pistes',
+  'lumen.songIdentify.tracks': 'Pistes',
+  'lumen.soon.all': 'Tot',
+  'lumen.soon.approvalRequested': 'S’ha demanat l’aprovació per a {title}',
+  'lumen.soon.description':
+    'Sol·licita-ho amb antelació i es baixarà el dia de l’estrena.',
+  'lumen.soon.empty': 'No s’ha trobat cap títol que s’estreni pròximament.',
+  'lumen.soon.loading': 'S’estan carregant les pròximes estrenes…',
+  'lumen.soon.media': 'Pròximes estrenes',
+  'lumen.soon.movie': 'Pel·lícula',
+  'lumen.soon.movieTitle': 'Pel·lícules',
+  'lumen.soon.movies': 'pel·lícules de pròxima estrena',
+  'lumen.soon.request': 'Sol·licita',
+  'lumen.soon.requestFailed': 'No s’ha pogut enviar la sol·licitud',
+  'lumen.soon.requested': 'Sol·licitat',
+  'lumen.soon.requestedMovie':
+    'S’ha sol·licitat {title}. Es baixarà quan s’estreni.',
+  'lumen.soon.series': 'sèries de pròxima estrena',
+  'lumen.soon.seriesTitle': 'Sèries',
+  'lumen.soon.showMore': 'Mostra més {media}',
+  'lumen.soon.title': 'Pròximament',
+  'lumen.status.allInLibrary': 'Tots els {count} títols són a la biblioteca',
+  'lumen.status.blocklisted': 'A la llista de bloqueig',
+  'lumen.status.complete': 'Complet',
+  'lumen.status.downloading': 'S’està baixant',
+  'lumen.status.downloadingPercent': 'S’està baixant: {percent}%',
+  'lumen.status.inLibrary': 'A la biblioteca',
+  'lumen.status.onServer': 'A {server}',
+  'lumen.status.ownedInLibrary': '{owned} de {total} a la biblioteca',
+  'lumen.status.partlyInLibrary': 'Parcialment a la biblioteca',
+  'lumen.status.partlyOnServer': 'Parcialment a {server}',
+  'lumen.status.queued': 'En cua',
+  'lumen.status.requested': 'Sol·licitat',
+  'lumen.status.processing': 'S’està processant',
+  'lumen.status.shared': 'Disponible per a altres usuaris',
+  'lumen.streamingFilter.apply': 'Aplica el filtre de streaming',
+  'lumen.streamingFilter.clear': 'Esborra el filtre de streaming',
+  'lumen.streamingFilter.exclude': 'Exclou',
+  'lumen.streamingFilter.form': 'Filtre de serveis de streaming',
+  'lumen.streamingFilter.include': 'Inclou',
+  'lumen.streamingFilter.limit': 'Selecciona fins a 50 serveis.',
+  'lumen.streamingFilter.loading':
+    "S'estan carregant els serveis de streaming…",
+  'lumen.streamingFilter.match': 'Coincidència de proveïdors',
+  'lumen.streamingFilter.region': 'Regió dels serveis de streaming',
+  'lumen.streamingFilter.services': 'Serveis de streaming',
+  'lumen.streamingFilter.selectedCount': 'Seleccionats: {count}',
+  'lumen.streamingFilter.servicesLower': 'serveis de streaming',
+  'lumen.streamingPolicy.action': 'Acció per a la sol·licitud',
+  'lumen.streamingPolicy.allowOverride': 'Permet excepcions per usuari',
+  'lumen.streamingPolicy.approve': 'Aprova',
+  'lumen.streamingPolicy.available': 'Disponible amb les seves subscripcions',
+  'lumen.streamingPolicy.confirmFailure':
+    "No s'ha pogut confirmar la política de sol·licituds de streaming desada.",
+  'lumen.streamingPolicy.description':
+    'Aplica una acció en funció de les subscripcions a serveis de streaming de qui fa la sol·licitud.',
+  'lumen.streamingPolicy.enabled':
+    'Activa la política de sol·licituds de streaming',
+  'lumen.streamingPolicy.loading':
+    "S'està carregant la política de sol·licituds de streaming…",
+  'lumen.streamingPolicy.pending': 'Requereix aprovació',
+  'lumen.streamingPolicy.reject': 'Rebutja',
+  'lumen.streamingPolicy.rejectionMessage': 'Missatge de rebuig',
+  'lumen.streamingPolicy.save': 'Desa la política de sol·licituds de streaming',
+  'lumen.streamingPolicy.saveFailure':
+    "No s'ha pogut desar la política de sol·licituds de streaming.",
+  'lumen.streamingPolicy.saved':
+    "S'ha desat la política de sol·licituds de streaming.",
+  'lumen.streamingPolicy.title': 'Política de sol·licituds de streaming',
+  'lumen.streamingPolicy.unavailable':
+    'No disponible amb les seves subscripcions',
+  'lumen.streamingPolicy.what': 'política de sol·licituds de streaming',
+  'lumen.streamingPolicy.when': 'Quan el títol està',
+  'lumen.studioFilter.empty':
+    'Cap estudi de producció coincideix amb la cerca.',
+  'lumen.studioFilter.loading': "S'estan cercant estudis de producció…",
+  'lumen.studioFilter.next': "Pàgina següent d'estudis",
+  'lumen.studioFilter.pages': "Pàgines d'estudis",
+  'lumen.studioFilter.previous': "Pàgina anterior d'estudis",
+  'lumen.studioFilter.results': "Resultats de la cerca d'estudis",
+  'lumen.studioFilter.search': 'Cerca estudis',
+  'lumen.studioFilter.searchLabel': 'Cerca estudis de producció',
+  'lumen.studioFilter.what': 'estudis de producció',
+  'lumen.subjectTags.exclude': 'Exclou',
+  'lumen.subjectTags.include': 'Inclou',
+  'lumen.subjectTags.match': "Coincidència d'etiquetes",
+  'lumen.subjectTags.removeExcluded': 'Treu {name} de les etiquetes excloses',
+  'lumen.subjectTags.removeIncluded': 'Treu {name} de les etiquetes incloses',
+  'lumen.subjectTags.search': 'Cerca etiquetes',
+  'lumen.subjectTags.searchLabel': 'Cerca etiquetes temàtiques',
+  'lumen.subjectTags.selected': 'Etiquetes temàtiques seleccionades',
+  'lumen.swipeHistory.allCategories': 'Totes les categories',
+  'lumen.swipeHistory.cancel': 'Cancel·la',
+  'lumen.swipeHistory.category': "Categoria de l'historial",
+  'lumen.swipeHistory.category.adult': 'Adults',
+  'lumen.swipeHistory.category.apps': 'Aplicacions',
+  'lumen.swipeHistory.category.audiobooks': 'Audiollibres',
+  'lumen.swipeHistory.category.books': 'Llibres',
+  'lumen.swipeHistory.category.comics': 'Còmics',
+  'lumen.swipeHistory.category.games': 'Jocs',
+  'lumen.swipeHistory.category.magazines': 'Revistes',
+  'lumen.swipeHistory.category.movies': 'Pel·lícules',
+  'lumen.swipeHistory.category.music': 'Música',
+  'lumen.swipeHistory.category.retroGames': 'Jocs retro',
+  'lumen.swipeHistory.category.series': 'Sèries',
+  'lumen.swipeHistory.category.sports': 'Esports',
+  'lumen.swipeHistory.clearHistory': "Esborra l'historial",
+  'lumen.swipeHistory.clearedCount': "S'han esborrat {count} decisions.",
+  'lumen.swipeHistory.confirmClearAll':
+    "Vols esborrar de l'historial els títols descartats, vistos o llegits de totes les categories?",
+  'lumen.swipeHistory.confirmClearCategory':
+    "Vols esborrar de l'historial els títols descartats, vistos o llegits de la categoria {category}?",
+  'lumen.swipeHistory.confirmClearHistory':
+    "Confirma que vols esborrar l'historial",
+  'lumen.swipeHistory.empty': 'No hi ha cap decisió en aquesta categoria.',
+  'lumen.swipeHistory.latestLimit': 'Es mostren les 200 decisions més recents.',
+  'lumen.swipeHistory.loading':
+    "S'està carregant l'historial de «Fes lliscar»…",
+  'lumen.swipeHistory.passed': 'Descartat',
+  'lumen.swipeHistory.requested': 'Sol·licitat',
+  'lumen.swipeHistory.restore': 'Restaura',
+  'lumen.swipeHistory.restoreSuccess': "S'ha restaurat {title}.",
+  'lumen.swipeHistory.restoreTitle': 'Restaura {title}',
+  'lumen.swipeHistory.seenOrRead': 'Vist o llegit',
+  'lumen.swipeHistory.title': 'Historial de «Fes lliscar»',
+  'lumen.swipeHistory.updateError':
+    "No s'ha pogut actualitzar l'historial de «Fes lliscar».",
+  'lumen.swipeHistory.viewRequests': 'Mostra les sol·licituds',
+  'lumen.swipeHistory.what': 'Historial de «Fes lliscar»',
+  'lumen.tmdbList.discover': 'Descobreix',
+  'lumen.tmdbList.empty': 'No hi ha cap títol en aquesta pàgina.',
+  'lumen.tmdbList.invalidId':
+    "L'identificador de la llista de TMDB no és vàlid.",
+  'lumen.tmdbList.loadFailed': "No s'ha pogut carregar la llista de TMDB",
+  'lumen.tmdbList.nextPage': 'Pàgina següent',
+  'lumen.tmdbList.pageNumber': 'Pàgina {page}',
+  'lumen.tmdbList.pages': 'Pàgines de la llista de TMDB',
+  'lumen.tmdbList.previousPage': 'Pàgina anterior',
+  'lumen.tmdbList.retry': 'Torna-ho a provar',
+  'lumen.tmdbList.title': 'Llista de TMDB',
+  'lumen.tmdbList.what': 'llista de TMDB',
+  'lumen.trackRequests.activeOnly': 'Només les actives',
+  'lumen.trackRequests.allRequests': 'Totes les sol·licituds',
+  'lumen.trackRequests.approve': 'Aprova',
+  'lumen.trackRequests.availability':
+    'disponibilitat de les sol·licituds de pistes',
+  'lumen.trackRequests.backToMusic': 'Torna a Música',
+  'lumen.trackRequests.cancelRequest': 'Cancel·la la sol·licitud',
+  'lumen.trackRequests.confirmTitle': 'Vols confirmar aquesta acció: {action}?',
+  'lumen.trackRequests.decline': 'Rebutja',
+  'lumen.trackRequests.empty':
+    'Cap sol·licitud de pistes no coincideix amb aquests filtres.',
+  'lumen.trackRequests.goBack': 'Torna enrere',
+  'lumen.trackRequests.identifySong': 'Identifica una cançó',
+  'lumen.trackRequests.loadFailed':
+    "No s'han pogut carregar les sol·licituds de pistes",
+  'lumen.trackRequests.loading':
+    "S'estan carregant les sol·licituds de pistes…",
+  'lumen.trackRequests.myRequests': 'Les meves sol·licituds',
+  'lumen.trackRequests.nextPage': 'Pàgina següent',
+  'lumen.trackRequests.pageNumber': 'Pàgina {page}',
+  'lumen.trackRequests.pages': 'Pàgines de sol·licituds de pistes',
+  'lumen.trackRequests.previousPage': 'Pàgina anterior',
+  'lumen.trackRequests.requestedBy': 'Sol·licitud de {name}',
+  'lumen.trackRequests.requests': 'sol·licituds de pistes',
+  'lumen.trackRequests.retry': 'Torna-ho a provar',
+  'lumen.trackRequests.scope': 'Abast',
+  'lumen.trackRequests.searchCounts':
+    'Cerques: {searches} · Últimes coincidències: {matches}',
+  'lumen.trackRequests.showAll': 'Mostra-les totes',
+  'lumen.trackRequests.status': 'Estat',
+  'lumen.trackRequests.status.cancelled': 'Cancel·lada',
+  'lumen.trackRequests.status.completed': 'Descarregada',
+  'lumen.trackRequests.status.declined': 'Rebutjada',
+  'lumen.trackRequests.status.failed': 'Fallida',
+  'lumen.trackRequests.status.pending': "Pendent d'aprovació",
+  'lumen.trackRequests.status.searching': "S'està cercant",
+  'lumen.trackRequests.statusLoadFailed':
+    "No s'ha pogut carregar l'estat de la sol·licitud de pista",
+  'lumen.trackRequests.title': 'Sol·licituds de pistes',
+  'lumen.trackRequests.unconfigured':
+    'Les sol·licituds de pistes a Soulseek no estaran disponibles fins que un administrador connecti slskdN.',
+  'lumen.trackRequests.updateFailed':
+    "No s'ha pogut actualitzar la sol·licitud.",
+  'lumen.trending.all': 'Tot',
+  'lumen.trending.daily': 'Del dia',
+  'lumen.trending.loadError': "No s'han pogut carregar els títols en tendència",
+  'lumen.trending.loading': "S'està carregant…",
+  'lumen.trending.media': 'Contingut en tendència',
+  'lumen.trending.movies': 'Pel·lícules',
+  'lumen.trending.noTitles': "No s'ha trobat cap títol en tendència.",
+  'lumen.trending.series': 'Sèries',
+  'lumen.trending.showMore': 'Mostra més títols en tendència',
+  'lumen.trending.timeWindow': 'Període de les tendències',
+  'lumen.trending.title': 'Tendències',
+  'lumen.trending.weekly': 'De la setmana',
+  'lumen.tunerr.channels': '{count} canals',
+  'lumen.tunerr.checking': "S'està comprovant la integració amb Sportarr…",
+  'lumen.tunerr.connect': 'Connecta els canals de Sportarr',
+  'lumen.tunerr.connection': 'Connexió amb Tunerr',
+  'lumen.tunerr.deckConnected': 'Deck connectat.',
+  'lumen.tunerr.deckUnavailable': 'Deck no disponible.',
+  'lumen.tunerr.disabled': 'Desactivat',
+  'lumen.tunerr.discard': 'Descarta els canvis',
+  'lumen.tunerr.enable': 'Activa Tunerr',
+  'lumen.tunerr.enabled': 'Activat',
+  'lumen.tunerr.eventCount': '{matched} de {total}',
+  'lumen.tunerr.feedLink': 'Enllaç del canal',
+  'lumen.tunerr.feedsSynced': "S'han sincronitzat els canals de Sportarr.",
+  'lumen.tunerr.field.baseUrl': 'URL base',
+  'lumen.tunerr.field.deckPort': 'Port de Deck',
+  'lumen.tunerr.field.guideHours': 'Interval de la guia (hores)',
+  'lumen.tunerr.field.guideUrl': 'URL de la guia XMLTV',
+  'lumen.tunerr.field.hostname': "Nom de l'amfitrió",
+  'lumen.tunerr.field.sportarrBaseUrl':
+    'URL de Tunerr accessible des de Sportarr',
+  'lumen.tunerr.field.tunerPort': 'Port del sintonitzador',
+  'lumen.tunerr.field.username': "Nom d'usuari de Deck",
+  'lumen.tunerr.guideConnected': 'Guia connectada.',
+  'lumen.tunerr.guideUnavailable': 'La guia no està disponible.',
+  'lumen.tunerr.https': 'Utilitza HTTPS',
+  'lumen.tunerr.linked': 'Vinculat',
+  'lumen.tunerr.loading': "S'està carregant la configuració de Tunerr…",
+  'lumen.tunerr.matchedEvents': 'Esdeveniments coincidents',
+  'lumen.tunerr.missingFeatures':
+    'Entre les funcions de la consola que no estan disponibles hi ha',
+  'lumen.tunerr.needsAttention': 'Requereix atenció',
+  'lumen.tunerr.notConfigured': 'Sense configurar',
+  'lumen.tunerr.operationFailed': "L'operació de Tunerr ha fallat.",
+  'lumen.tunerr.password': 'Contrasenya de la consola',
+  'lumen.tunerr.programs': '{count} programes',
+  'lumen.tunerr.reachable': 'Accessible',
+  'lumen.tunerr.refresh': "Actualitza l'estat",
+  'lumen.tunerr.removePassword': 'Elimina la contrasenya desada',
+  'lumen.tunerr.running': 'Activat',
+  'lumen.tunerr.save': 'Desa els canvis',
+  'lumen.tunerr.saved': "S'ha desat la configuració de Tunerr.",
+  'lumen.tunerr.savedPassword': 'Desada',
+  'lumen.tunerr.settings': 'Configuració de Tunerr',
+  'lumen.tunerr.sportarrFeeds': 'Fonts de Sportarr',
+  'lumen.tunerr.sportsAutomation': "Automatització d'esports",
+  'lumen.tunerr.stopped': 'Desactivat',
+  'lumen.tunerr.sync': 'Sincronitza les fonts de Sportarr',
+  'lumen.tunerr.test': 'Comprova la consola i la guia',
+  'lumen.tunerr.title': 'Configuració de Tunerr',
+  'lumen.tunerr.tunerSource': 'Font del sintonitzador',
+  'lumen.tunerr.unavailable': 'No disponible',
+  'lumen.tunerr.unchecked': 'Sense comprovar',
+  'lumen.tunerr.unlinked': 'Sense vincular',
+  'lumen.tunerr.unreachable': 'Inaccessible',
+  'lumen.tunerr.xmltvGuide': 'Guia XMLTV',
+  'lumen.tv.allMissing': 'Falten tots ({count})',
+  'lumen.tv.approved': 'Aprovat',
+  'lumen.tv.availableOthers': 'Disponible per a altres usuaris',
+  'lumen.tv.blocklisted': 'A la llista de bloqueig',
+  'lumen.tv.cancel': 'Cancel·la',
+  'lumen.tv.clear': 'Neteja',
+  'lumen.tv.collections.empty':
+    'Aquesta sèrie no forma part de cap col·lecció del catàleg.',
+  'lumen.tv.collections.loading':
+    "S'estan carregant les col·leccions de la sèrie…",
+  'lumen.tv.collections.title': 'Col·leccions de la sèrie',
+  'lumen.tv.collections.what': 'col·leccions de sèries',
+  'lumen.tv.entireSeries': 'Sèrie completa',
+  'lumen.tv.episode': 'episodi',
+  'lumen.tv.episodes': 'episodis',
+  'lumen.tv.episodesDuration': '{duration} episodis',
+  'lumen.tv.everythingMissingTicked': 'S’ha marcat tot el que encara no tens.',
+  'lumen.tv.fact.createdBy': 'Creada per',
+  'lumen.tv.fact.episodeLength': 'Durada dels episodis',
+  'lumen.tv.fact.episodes': 'Episodis',
+  'lumen.tv.fact.firstAirDate': 'Data de la primera emissió',
+  'lumen.tv.fact.genres': 'Gèneres',
+  'lumen.tv.fact.lastAired': 'Última emissió',
+  'lumen.tv.fact.network': 'Cadena',
+  'lumen.tv.fact.nextEpisode': 'Pròxim episodi',
+  'lumen.tv.fact.originalLanguage': 'Llengua original',
+  'lumen.tv.fact.productionCountries': 'Països de producció',
+  'lumen.tv.fact.seriesType': 'Tipus de sèrie',
+  'lumen.tv.fact.status': 'Estat',
+  'lumen.tv.fact.stillAiring': 'En emissió',
+  'lumen.tv.fact.streamingProviders': 'Plataformes de reproducció en línia',
+  'lumen.tv.franchise': 'Franquícia',
+  'lumen.tv.in4k': ' en 4K',
+  'lumen.tv.laterSeasonNote':
+    'Per accedir a temporades posteriors, pot ser que hagis d’acabar de veure la temporada regular anterior al servidor multimèdia vinculat.',
+  'lumen.tv.latestSeasonOnly': 'Només l’última temporada',
+  'lumen.tv.oneSeason': '{count} temporada',
+  'lumen.tv.pickSeasons': 'Tria les temporades',
+  'lumen.tv.premieres': 'S’estrena el {date}',
+  'lumen.tv.recommendations': 'Recomanacions',
+  'lumen.tv.relatedTitles': 'Títols relacionats',
+  'lumen.tv.requestAnyway': 'Sol·licita igualment',
+  'lumen.tv.requestApproval': 'Aprovació de la sol·licitud',
+  'lumen.tv.requestEntireSeries': 'Sol·licita la sèrie completa',
+  'lumen.tv.selectEntireSeries': 'Selecciona la sèrie completa',
+  'lumen.tv.requestMissingSeasons': 'Sol·licita {count} temporades que falten',
+  'lumen.tv.requestMoreSeasons': 'Sol·licita {count} temporades més',
+  'lumen.tv.requestSeason': 'Sol·licita {count} temporada',
+  'lumen.tv.requestSeasons': 'Sol·licita {count} temporades',
+  'lumen.tv.requested': 'Sol·licitat',
+  'lumen.tv.requestedBy': 'sol·licitat per {name}',
+  'lumen.tv.requestedOn': 'el {date}',
+  'lumen.tv.seasonCount': '{count} temporades',
+  'lumen.tv.seasons': 'Temporades',
+  'lumen.tv.mediaServerDetails': 'Servidor multimèdia',
+  'lumen.tv.similar': 'Sèries similars',
+  'lumen.tv.specials': 'Especials',
+  'lumen.tv.status.everySeasonOn': 'Totes les temporades a {server}',
+  'lumen.tv.status.onServer': 'Disponible a {server}',
+  'lumen.tv.status.partlyOn': 'Disponible en part a {server}',
+  'lumen.tv.status.partlyOnServer': 'Disponible en part a {server}',
+  'lumen.tv.status.partlyRequestedOnServer':
+    'Disponible en part a {server} · Sol·licitud feta',
+  'lumen.tv.status.seasonRequested': "S'ha sol·licitat 1 temporada",
+  'lumen.tv.status.seasonsOn': '{have} de {total} temporades a {server}',
+  'lumen.tv.status.seasonsRequested': "S'han sol·licitat {count} temporades",
+  'lumen.tv.streamingPolicy':
+    'Política de sol·licituds de reproducció en línia',
+  'lumen.tv.tba': 'Per anunciar',
+  'lumen.tv.tickSeasons': 'Marca les temporades que vols.',
+  'lumen.tv.untickSeasons': 'Desmarca les temporades que no vols.',
+  'lumen.tv.waitingApproval': "Pendent d'aprovació",
+  'lumen.tv.waitingForApproval': "Pendent d'aprovació",
+  'lumen.tv.watchOn': 'Mira-ho a {server}',
+  'lumen.tv.wholeShowOnly':
+    'En aquest servidor només es poden sol·licitar sèries senceres.',
+  'lumen.tv.wholeShowTicked': 'La sèrie sencera està marcada.',
+  'lumen.tvEpisodeRequest.alreadyAvailable': 'Ja disponible o sol·licitat',
+  'lumen.tvEpisodeRequest.approvalAnyway': "Demana l'aprovació igualment",
+  'lumen.tvEpisodeRequest.clearSelection': 'Esborra la selecció',
+  'lumen.tvEpisodeRequest.close': 'Tanca',
+  'lumen.tvEpisodeRequest.collapseAll': 'Replega-ho tot',
+  'lumen.tvEpisodeRequest.deselectAll':
+    'Desmarca tots els episodis que es poden sol·licitar',
+  'lumen.tvEpisodeRequest.deselectSeason':
+    'Desmarca tots els episodis que es poden sol·licitar de {season}',
+  'lumen.tvEpisodeRequest.empty': "No s'ha trobat cap episodi.",
+  'lumen.tvEpisodeRequest.episodeCount': '{count} episodis',
+  'lumen.tvEpisodeRequest.episodes': 'episodis',
+  'lumen.tvEpisodeRequest.expandAll': 'Desplega-ho tot',
+  'lumen.tvEpisodeRequest.latestSeason': 'Temporada més recent',
+  'lumen.tvEpisodeRequest.loadFailure': "No s'han pogut carregar els episodis",
+  'lumen.tvEpisodeRequest.loadFailureBody':
+    "No s'han pogut carregar alguns detalls de les temporades.",
+  'lumen.tvEpisodeRequest.loadFailurePartialBody':
+    "Encara hi ha detalls de les temporades que no estan disponibles. Es continuen mostrant els episodis de les temporades que s'han carregat. Torna-ho a provar per carregar els detalls que falten.",
+  'lumen.tvEpisodeRequest.fullSeasonFallbackTitle':
+    'Sol·licita temporades senceres sense els detalls dels episodis',
+  'lumen.tvEpisodeRequest.fullSeasonFallbackHint':
+    'Selecciona una temporada per sol·licitar-la sencera. Torna-ho a provar més amunt per seleccionar episodis concrets.',
+  'lumen.tvEpisodeRequest.loading': "S'estan carregant els episodis…",
+  'lumen.tvEpisodeRequest.open': 'Sol·licita episodis',
+  'lumen.tvEpisodeRequest.requestAnyway': 'Sol·licita igualment',
+  'lumen.tvEpisodeRequest.requestApproval': "Demana l'aprovació",
+  'lumen.tvEpisodeRequest.requesting': "S'està enviant la sol·licitud…",
+  'lumen.tvEpisodeRequest.season': 'Temporada',
+  'lumen.tvEpisodeRequest.seasonNumber': 'Temporada {number}',
+  'lumen.tvEpisodeRequest.seasonSelected': '{count} en la selecció',
+  'lumen.tvEpisodeRequest.selectAll':
+    'Selecciona tots els episodis que es poden sol·licitar',
+  'lumen.tvEpisodeRequest.selectAllShort': 'Selecciona-ho tot',
+  'lumen.tvEpisodeRequest.selectLatestSeason':
+    "Selecciona tots els episodis de l'última temporada que es poden sol·licitar",
+  'lumen.tvEpisodeRequest.selectSeason':
+    'Selecciona tots els episodis de {season} que es poden sol·licitar',
+  'lumen.tvEpisodeRequest.selected': 'Selecció: {count}',
+  'lumen.tvEpisodeRequest.specials': 'Especials',
+  'lumen.tvEpisodeRequest.submit': 'Sol·licita la selecció',
+  'lumen.tvEpisodeRequest.title': 'Sol·licita episodis',
+  'lumen.tvEpisodeRequest.title4k': 'Sol·licita episodis en 4K',
+  'lumen.tvRequests.episodeAhead.few': '{count} episodis per endavant',
+  'lumen.tvRequests.episodeAhead.one': '{count} episodi per endavant',
+  'lumen.tvRequests.episodeAhead.other': '{count} episodis per endavant',
+  'lumen.tvRequests.episodeAhead.two': '{count} episodis per endavant',
+  'lumen.tvRequests.episodeOption.few': '{count} episodis',
+  'lumen.tvRequests.episodeOption.one': '{count} episodi',
+  'lumen.tvRequests.episodeOption.other': '{count} episodis',
+  'lumen.tvRequests.episodeOption.two': '{count} episodis',
+  'lumen.tvRequests.cancel': 'Cancel·la',
+  'lumen.tvRequests.loadingAccess':
+    "S'estan carregant els permisos per sol·licitar sèries…",
+  'lumen.videoCredits.backToDetails': 'Torna als detalls',
+  'lumen.videoCredits.cast': 'Repartiment',
+  'lumen.videoCredits.credits': 'Crèdits',
+  'lumen.videoCredits.crew': 'Equip tècnic',
+  'lumen.videoCredits.empty': 'No hi ha crèdits disponibles.',
+  'lumen.videoCredits.invalid': "L'enllaç als crèdits no és vàlid.",
+  'lumen.videoCredits.loading': "S'estan carregant els crèdits…",
+  'lumen.videoCredits.viewCast': 'Mostra el repartiment',
+  'lumen.videoCredits.viewCrew': "Mostra l'equip tècnic",
+  'lumen.videoCredits.what': 'crèdits del títol',
+  'lumen.watchSessions.active': 'Activa',
+  'lumen.watchSessions.activeSession': 'Sessió activa',
+  'lumen.watchSessions.backToSessions': 'Torna a les sessions de visualització',
+  'lumen.watchSessions.cancel': 'Cancel·la',
+  'lumen.watchSessions.cancelEditing': "Cancel·la l'edició",
+  'lumen.watchSessions.confirm': 'Confirma',
+  'lumen.watchSessions.contributeWatchlist': 'Aporta la meva llista per veure',
+  'lumen.watchSessions.copyInviteLink': "Copia l'enllaç d'invitació",
+  'lumen.watchSessions.copyLinkFromField':
+    "Copia l'enllaç d'invitació del camp.",
+  'lumen.watchSessions.createInviteLink': "Crea un enllaç d'invitació",
+  'lumen.watchSessions.createSection': 'Crea una sessió',
+  'lumen.watchSessions.createSession': 'Crea la sessió',
+  'lumen.watchSessions.draft': 'Esborrany',
+  'lumen.watchSessions.editSettings': 'Edita la configuració de la sessió',
+  'lumen.watchSessions.endPrompt':
+    'Vols finalitzar aquesta sessió per a tothom?',
+  'lumen.watchSessions.endSession': 'Finalitza la sessió',
+  'lumen.watchSessions.expires': 'Caduca el {date}',
+  'lumen.watchSessions.fromYear': "A partir de l'any",
+  'lumen.watchSessions.genresCount': 'Gèneres ({count} de 5)',
+  'lumen.watchSessions.genresLoadFailed':
+    "No s'han pogut carregar els gèneres de pel·lícules",
+  'lumen.watchSessions.genresLoading':
+    "S'estan carregant els gèneres de pel·lícules…",
+  'lumen.watchSessions.unknownGenre': 'Gènere {id}',
+  'lumen.watchSessions.groupMatches': 'Coincidències del grup',
+  'lumen.watchSessions.highestRated': 'Més ben valorades',
+  'lumen.watchSessions.host': 'Amfitrió',
+  'lumen.watchSessions.invalidInvite':
+    "L'enllaç d'invitació no és vàlid o ha caducat.",
+  'lumen.watchSessions.invitationId': 'Invitació {id}',
+  'lumen.watchSessions.invitations': 'Invitacions',
+  'lumen.watchSessions.invitationsLoadFailed':
+    "No s'han pogut carregar les invitacions",
+  'lumen.watchSessions.invitationsLoading':
+    "S'estan carregant les invitacions…",
+  'lumen.watchSessions.inviteLink': "Enllaç d'invitació",
+  'lumen.watchSessions.inviteLinkCopied': "S'ha copiat l'enllaç d'invitació.",
+  'lumen.watchSessions.inviteStatus.claimed': 'Acceptada',
+  'lumen.watchSessions.inviteStatus.expired': 'Caducada',
+  'lumen.watchSessions.inviteStatus.open': 'Oberta',
+  'lumen.watchSessions.inviteStatus.revoked': 'Revocada',
+  'lumen.watchSessions.inviteUpdateFailed':
+    "No s'ha pogut actualitzar la invitació.",
+  'lumen.watchSessions.joinFailed':
+    "No t'has pogut unir a la sessió de visualització. Torna a obrir la invitació per tornar-ho a provar.",
+  'lumen.watchSessions.joinTitle': 'Uneix-te a la sessió de visualització',
+  'lumen.watchSessions.joining': "T'estàs unint a la sessió de visualització…",
+  'lumen.watchSessions.leavePrompt':
+    "Vols sortir d'aquesta sessió? S'eliminaran els teus vots i la sala es tancarà si hi queden menys de dos membres.",
+  'lumen.watchSessions.leaveSession': 'Surt de la sessió',
+  'lumen.watchSessions.loadFailed':
+    "No s'han pogut carregar les sessions de visualització",
+  'lumen.watchSessions.loadMoreMovies': 'Carrega més pel·lícules',
+  'lumen.watchSessions.loading':
+    'S’estan carregant les sessions de visualització…',
+  'lumen.watchSessions.matchesLoadFailed':
+    'No s’han pogut carregar les coincidències del grup',
+  'lumen.watchSessions.matchesLoading':
+    'S’estan carregant les coincidències del grup…',
+  'lumen.watchSessions.memberCount': '{count} membres',
+  'lumen.watchSessions.minimumMembers':
+    'Cal que s’hi uneixin com a mínim dues persones abans de començar.',
+  'lumen.watchSessions.minimumRating': 'Puntuació mínima',
+  'lumen.watchSessions.mostPopular': 'Més populars',
+  'lumen.watchSessions.movieGenres': 'gèneres cinematogràfics',
+  'lumen.watchSessions.movieRanking': 'Classificació de pel·lícules',
+  'lumen.watchSessions.moviesLoadFailed':
+    'No s’han pogut carregar les pel·lícules de la sessió',
+  'lumen.watchSessions.moviesLoading':
+    'S’estan carregant les pel·lícules de la sessió…',
+  'lumen.watchSessions.newestReleases': 'Estrenes més recents',
+  'lumen.watchSessions.nextMatches': 'Coincidències següents',
+  'lumen.watchSessions.noInvitations': 'No s’ha creat cap invitació.',
+  'lumen.watchSessions.noMatches':
+    'No hi ha coincidències del grup en aquesta pàgina.',
+  'lumen.watchSessions.noMoviesBatch': 'No queden pel·lícules en aquest lot.',
+  'lumen.watchSessions.noVotes': 'Encara no has votat.',
+  'lumen.watchSessions.noneJoined':
+    'No t’has unit a cap sessió de visualització.',
+  'lumen.watchSessions.open': 'Obre',
+  'lumen.watchSessions.openMovie': 'Obre la pel·lícula',
+  'lumen.watchSessions.openMovieTitle': 'Obre {title}',
+  'lumen.watchSessions.openSession': 'Obre {title}',
+  'lumen.watchSessions.owner': 'Propietari',
+  'lumen.watchSessions.pass': 'Passa',
+  'lumen.watchSessions.passTitle': 'Passa de {title}',
+  'lumen.watchSessions.passed': 'Descartada',
+  'lumen.watchSessions.previousMatches': 'Coincidències anteriors',
+  'lumen.watchSessions.refreshMatches': 'Actualitza les coincidències',
+  'lumen.watchSessions.refreshRoom': 'Actualitza la sala',
+  'lumen.watchSessions.remove': 'Elimina',
+  'lumen.watchSessions.removeMember': 'Elimina {name}',
+  'lumen.watchSessions.removeMemberPrompt':
+    'Vols eliminar {name} d’aquesta sessió? La sala es tancarà si hi queden menys de dos membres.',
+  'lumen.watchSessions.retry': 'Torna-ho a provar',
+  'lumen.watchSessions.revoke': 'Revoca',
+  'lumen.watchSessions.revokeInvite': 'Revoca la invitació {id}',
+  'lumen.watchSessions.roomLoadFailed':
+    'No s’ha pogut carregar la sessió de visualització',
+  'lumen.watchSessions.roomLoading':
+    'S’està carregant la sessió de visualització…',
+  'lumen.watchSessions.saveFailed':
+    'No s’ha pogut desar la sessió de visualització.',
+  'lumen.watchSessions.saveSettings': 'Desa la configuració de la sessió',
+  'lumen.watchSessions.session': 'la sessió de visualització',
+  'lumen.watchSessions.sessionMovies': 'pel·lícules de la sessió',
+  'lumen.watchSessions.sessionSettings': 'Configuració de la sessió',
+  'lumen.watchSessions.sessionTitle': 'Títol de la sessió',
+  'lumen.watchSessions.sessions': 'sessions de visualització',
+  'lumen.watchSessions.startSession': 'Inicia la sessió',
+  'lumen.watchSessions.title': 'Sessions de visualització',
+  'lumen.watchSessions.toYear': 'Fins a l’any',
+  'lumen.watchSessions.updateFailed':
+    'No s’ha pogut actualitzar la sessió de visualització.',
+  'lumen.watchSessions.voteFailed': 'No s’ha pogut desar el teu vot.',
+  'lumen.watchSessions.voteOnMovies': 'Vota les pel·lícules',
+  'lumen.watchSessions.votes': 'els teus vots',
+  'lumen.watchSessions.votesLoadFailed':
+    'No s’han pogut carregar els teus vots',
+  'lumen.watchSessions.votesLoading': 'S’estan carregant els teus vots…',
+  'lumen.watchSessions.waitingToStart': 'Pendent d’iniciar',
+  'lumen.watchSessions.wantForTitle': 'Vull veure {title}',
+  'lumen.watchSessions.wantToWatch': 'Vull veure-la',
+  'lumen.watchSessions.yourSessions': 'Les teves sessions',
+  'lumen.watchSessions.yourVotes': 'Els teus vots',
+  'lumen.watchlist.actionAddTitle':
+    'Afegeix {title} a la teva llista de pendents',
+  'lumen.watchlist.actionAdded': 'S’ha afegit a la llista de pendents',
+  'lumen.watchlist.actionCheckAndToggle':
+    'Comprova si és a la llista de pendents i afegeix-l’hi o treu-l’en',
+  'lumen.watchlist.actionConfirmFailure':
+    'No s’ha pogut confirmar el canvi a la llista de pendents.',
+  'lumen.watchlist.actionFailure':
+    'No s’ha pogut actualitzar la teva llista de pendents',
+  'lumen.watchlist.actionRemoveTitle':
+    'Treu {title} de la teva llista de pendents',
+  'lumen.watchlist.actionRemoved': 'S’ha tret de la llista de pendents',
+  'lumen.watchlist.actionUnavailable':
+    'La llista de pendents no està disponible per a aquest títol.',
+  'lumen.watchlist.addedOrder': 'Ordre d’addició',
+  'lumen.watchlist.allTypes': 'Tots els tipus',
+  'lumen.watchlist.alreadySaved': 'Ja és a la llista de pendents',
+  'lumen.watchlist.apply': 'Aplica els filtres',
+  'lumen.watchlist.backToUser': 'Torna al perfil de l’usuari',
+  'lumen.watchlist.books': 'Llibres',
+  'lumen.watchlist.clear': 'Esborra els filtres',
+  'lumen.watchlist.comics': 'Còmics',
+  'lumen.watchlist.discoverTitle': 'Llista de pendents de Descobreix',
+  'lumen.watchlist.filters': 'Filtres de la llista de pendents',
+  'lumen.watchlist.filtersUnavailable':
+    'Aquesta llista aplega contingut de Plex i SeerrNG. En aquesta vista no es poden aplicar filtres.',
+  'lumen.watchlist.loading': 'S’està carregant {label}…',
+  'lumen.watchlist.magazines': 'Revistes',
+  'lumen.watchlist.mediaType': 'Tipus de contingut',
+  'lumen.watchlist.movies': 'Pel·lícules',
+  'lumen.watchlist.music': 'Música',
+  'lumen.watchlist.next': 'Pàgina següent',
+  'lumen.watchlist.noTitles': 'No hi ha cap títol en aquesta pàgina.',
+  'lumen.watchlist.empty': 'La teva llista de seguiment és buida.',
+  'lumen.watchlist.page': 'Pàgina {page}',
+  'lumen.watchlist.pages': 'Pàgines de la llista de seguiment',
+  'lumen.watchlist.personalTitle': 'Llista de seguiment personal',
+  'lumen.watchlist.previous': 'Pàgina anterior',
+  'lumen.watchlist.recentlyAdded': 'Afegits recentment',
+  'lumen.watchlist.remove': 'Treu',
+  'lumen.watchlist.removeFailure': 'No s’ha pogut treure aquest títol',
+  'lumen.watchlist.removeTitle': 'Treu {title} de la llista de seguiment',
+  'lumen.watchlist.removing': 'S’està traient…',
+  'lumen.watchlist.search': 'Cerca títols',
+  'lumen.watchlist.searchPlaceholder': 'Cerca títols…',
+  'lumen.watchlist.series': 'Sèries',
+  'lumen.watchlist.sortBy': 'Ordena per',
+  'lumen.watchlist.title': 'Llista de seguiment',
+  'lumen.watchlist.titleAZ': 'Títol (de la A a la Z)',
+  'lumen.watchlist.titleFallback': 'títol',
+  'lumen.watchlist.titleZA': 'Títol (de la Z a la A)',
+  'lumen.watchlist.unavailable':
+    'Aquesta llista de seguiment no està disponible.',
+  'lumen.watchlist.userTitle': 'Llista de seguiment de l’usuari',
+  'lumen.requests.filters.requester': 'Sol·licitant',
+  'lumen.requests.filters.previousUsers': 'Usuaris anteriors',
+  'lumen.requests.filters.moreUsers': 'Més usuaris',
+  'lumen.requests.filters.retryUsers': 'Torna a carregar els usuaris',
+  'lumen.requests.filters.booksAndAudiobooks': 'Llibres i audiollibres',
+  'lumen.requests.filters.allFormats': 'Tots els formats',
+  'lumen.requests.filters.audiobook': 'Audiollibre',
+  'lumen.requests.filters.dateAdded': 'Data d’addició',
+  'lumen.requests.sort.priority': 'Prioritat de la sol·licitud',
+  'lumen.requests.sort.newest': 'Més recents primer',
+  'lumen.requests.sort.oldest': 'Més antics primer',
+  'lumen.requests.sort.updated': 'Actualitzats recentment',
+  'lumen.requests.sort.titleAscending': 'Títol (A–Z)',
+  'lumen.requests.sort.titleDescending': 'Títol (Z–A)',
+  'lumen.requests.page.title': 'Sol·licituds',
+  'lumen.requests.page.bookSeries': 'Sol·licituds de sèries de llibres',
+  'lumen.requests.page.softwareSubtitle':
+    'Les teves sol·licituds de programari i jocs, de més recents a més antigues.',
+  'lumen.requests.page.softwareEveryoneSubtitle':
+    'Les sol·licituds de programari i jocs de tothom, de més recents a més antigues.',
+  'lumen.requests.page.selectedOrderSubtitle':
+    'Les sol·licituds de tothom en l’ordre seleccionat.',
+  'lumen.requests.page.prioritySubtitle':
+    'Les sol·licituds de tothom: primer les que estan en espera, després les que s’estan baixant i, finalment, les més recents.',
+  'lumen.requests.page.everyoneSubtitle':
+    'Les sol·licituds de tothom, de més recents a més antigues.',
+  'lumen.requests.page.ownSubtitle':
+    'Tot el que has demanat, de més recent a més antic.',
+  'lumen.requests.page.refreshing': 'S’està actualitzant…',
+  'lumen.requests.page.releaseToRefresh': 'Deixa anar per actualitzar',
+  'lumen.requests.page.pullToRefresh': 'Estira per actualitzar',
+  'lumen.requests.page.show': 'Mostra',
+  'lumen.requests.page.active': 'Actives',
+  'lumen.requests.page.ready': 'Disponibles',
+  'lumen.requests.page.all': 'Totes',
+  'lumen.requests.page.everyone': 'Tothom',
+  'lumen.requests.page.mySoftware': 'El meu programari',
+  'lumen.requests.page.loadingEveryone':
+    'S’estan carregant les sol·licituds de tothom…',
+  'lumen.requests.page.loadingOwn': 'S’estan carregant les teves sol·licituds…',
+  'lumen.requests.page.loadFailed': 'No s’han pogut carregar les sol·licituds',
+  'lumen.requests.page.loadEveryoneFailed':
+    'Torna-ho a provar per consultar l’historial de sol·licituds de tothom.',
+  'lumen.requests.page.loadOwnFailed':
+    'Torna-ho a provar per consultar el teu historial de sol·licituds.',
+  'lumen.requests.page.retry': 'Torna-ho a provar',
+  'lumen.requests.page.loadingMore': 'S’està carregant…',
+  'lumen.requests.page.showMore': 'Mostra’n més',
+  'lumen.requests.page.whichRequests': 'Quines sol·licituds',
+  'lumen.requests.page.softwareFilters':
+    'Filtres de sol·licituds de programari',
+  'lumen.requests.page.category': 'Categoria',
+  'lumen.requests.page.status': 'Estat',
+  'lumen.requests.page.noRequestsYet': 'Encara no hi ha cap sol·licitud',
+  'lumen.requests.page.nothingHere': 'Aquí no hi ha res',
+  'lumen.requests.page.nobodyRequested': 'Ningú no ha demanat res.',
+  'lumen.requests.page.noFilterMatches':
+    'Ara mateix no hi ha cap sol·licitud que coincideixi amb aquest filtre.',
+  'lumen.requests.page.nothingReady': 'Encara no hi ha res disponible',
+  'lumen.requests.page.noActiveRequests': 'No hi ha cap sol·licitud activa',
+  'lumen.requests.page.findSomething': 'Troba alguna cosa a',
+  'lumen.requests.page.discover': 'Descobreix',
+  'lumen.requests.page.period': '.',
+  'lumen.requests.filter.all': 'Totes',
+  'lumen.requests.filter.pending': 'En espera',
+  'lumen.requests.filter.processing': 'En descàrrega',
+  'lumen.requests.filter.incomplete': 'Incompletes',
+  'lumen.requests.filter.attention': 'Requereix atenció',
+  'lumen.requests.filter.unavailable': 'No disponible',
+  'lumen.requests.filter.failed': 'Amb errors',
+  'lumen.requests.filter.completed': 'Completades',
+  'lumen.requests.filter.available': 'Disponible',
+  'lumen.requests.filter.software': 'Programari',
+  'lumen.requests.actions.history': 'Historial',
+  'lumen.requests.actions.cancel': 'Cancel·la',
+  'lumen.requests.actions.cancelTitle': 'Vols cancel·lar aquesta sol·licitud?',
+  'lumen.requests.actions.cancelBody':
+    "No s'obtindrà {title}. Ho pots tornar a demanar més endavant.",
+  'lumen.requests.actions.confirmCancel': 'Cancel·la la sol·licitud',
+  'lumen.requests.actions.keep': 'Conserva-la',
+  'lumen.requests.actions.declineTitle': 'Vols rebutjar aquesta sol·licitud?',
+  'lumen.requests.actions.declineBody':
+    "No s'obtindrà {title} i qui ho ha demanat veurà que s'ha rebutjat la sol·licitud.",
+  'lumen.requests.actions.confirmDecline': 'Rebutja la sol·licitud',
+  'lumen.requests.actions.removeRequestTitle':
+    'Vols eliminar la sol·licitud de {title}?',
+  'lumen.requests.actions.removeRequestBody':
+    "La sol·licitud de {title} s'eliminarà definitivament. Aquesta acció no es pot desfer.",
+  'lumen.requests.actions.confirmRemoveRequest': 'Elimina la sol·licitud',
+  'lumen.requests.actions.removeMediaTitle':
+    'Vols eliminar {title} del servei?',
+  'lumen.requests.actions.removeMediaBody':
+    "S'eliminarà la còpia gestionada de {title}. La sol·licitud i l'historial es conservaran a SeerrNG.",
+  'lumen.requests.actions.confirmRemoveMedia': 'Elimina del servei',
+  'lumen.requests.actions.approvedToast': 'Sol·licitud aprovada',
+  'lumen.requests.actions.declinedToast': 'Sol·licitud rebutjada',
+  'lumen.requests.actions.retriedToast': 'Sol·licitud tornada a enviar',
+  'lumen.requests.actions.removedToast': 'Sol·licitud eliminada',
+  'lumen.requests.actions.cancelledToast': 'Sol·licitud cancel·lada',
+  'lumen.requests.actions.updateFailed':
+    "No s'ha pogut actualitzar la sol·licitud",
+  'lumen.requests.actions.cancelFailed': "No s'ha pogut cancel·lar",
+  'lumen.status.waitingApproval': "Pendent d'aprovació",
+  'lumen.status.approved': 'Aprovada',
+  'lumen.status.searching': 'En cerca',
+  'lumen.status.importing': "S'està important",
+  'lumen.status.checkingLibrary': "S'està comprovant la biblioteca",
+  'lumen.status.couldntGet': "No s'ha pogut obtenir",
+  'lumen.status.declined': 'Rebutjada',
+  'lumen.status.cancelled': 'Cancel·lada',
+  'lumen.status.unavailable': 'No disponible',
+  'lumen.status.statusUnavailable': 'Estat no disponible',
+  'lumen.status.differentEdition': 'Hi ha una altra edició a la biblioteca',
+  'lumen.status.on4kServer': '4K a {server}',
+  'lumen.status.overQuota': 'Quota superada',
+  'lumen.requests.row.autoQueued': 'Afegit automàticament a la cua',
+  'lumen.requests.row.differentEditionDetail':
+    'A la teva biblioteca hi ha una edició d’aquest llibre diferent de la que has sol·licitat.',
+  'lumen.requests.row.episodeQueueAhead': 'Cua d’episodis · {count} al davant',
+  'lumen.requests.row.etaAlmostDone': 'Gairebé enllestit',
+  'lumen.requests.row.etaHours': 'Queda aproximadament {count} h',
+  'lumen.requests.row.etaHoursPlural': 'Queden aproximadament {count} h',
+  'lumen.requests.row.etaMinutes': 'Queden aproximadament {count} min',
+  'lumen.requests.row.newEpisodesAsTheyAir':
+    'Els episodis nous s’afegeixen a mesura que s’emeten',
+  'lumen.requests.row.fewEpisodesMissing': 'Falten alguns episodis',
+  'lumen.requests.row.season': 'Temporada {seasons}',
+  'lumen.requests.row.seasons': 'Temporades {seasons}',
+  'lumen.requests.row.seasonsNotFound': 'Encara no s’han trobat: {seasons}',
+  'lumen.requests.row.seasonNotFound': 'Encara no s’ha trobat: {seasons}',
+  'lumen.requests.invalidLink': 'Aquest enllaç de sol·licitud no és vàlid.',
+  'lumen.collectionRequest.chooseDestination':
+    'Tria la destinació de la sol·licitud',
+  'lumen.collectionRequest.clearSelection': 'Esborra la selecció',
+  'lumen.collectionRequest.close': 'Tanca',
+  'lumen.collectionRequest.eligibility.alreadyRequested': 'Ja sol·licitada',
+  'lumen.collectionRequest.eligibility.blocklisted': 'A la llista de bloqueig',
+  'lumen.collectionRequest.eligibility.inLibrary': 'A la biblioteca',
+  'lumen.collectionRequest.eligibility.unavailable': 'No disponible',
+  'lumen.collectionRequest.noFilterMatches':
+    'Cap pel·lícula no coincideix amb aquests filtres.',
+  'lumen.collectionRequest.noLongerInCollection':
+    'Ja no forma part d’aquesta col·lecció',
+  'lumen.collectionRequest.quality': 'Qualitat',
+  'lumen.collectionRequest.requestAnyway': 'Sol·licita igualment ({count})',
+  'lumen.collectionRequest.requestRejected': 'Sol·licitud rebutjada',
+  'lumen.collectionRequest.requestSelected': 'Sol·licita la selecció ({count})',
+  'lumen.collectionRequest.requestSubmitted': 'Sol·licitud enviada',
+  'lumen.collectionRequest.resultReview':
+    'Revisa els resultats de cada sol·licitud i la col·lecció actualitzada abans de tornar-ho a provar.',
+  'lumen.collectionRequest.resultSummary':
+    'S’han enviat {accepted} de {total} sol·licituds.',
+  'lumen.collectionRequest.resultUnconfirmed': 'Resultat sense confirmar',
+  'lumen.collectionRequest.selectEligibleMovies':
+    'Selecciona les pel·lícules que es poden sol·licitar',
+  'lumen.collectionRequest.submitting': 'S’estan enviant les sol·licituds…',
+  'lumen.collectionRequest.title': 'Sol·licita la col·lecció',
+  'lumen.collectionRequest.verifyFailure':
+    'No s’ha pogut verificar la col·lecció. Torna-ho a provar abans d’enviar les sol·licituds.',
+  'lumen.videoCollectionFilters.any': 'Qualsevol',
+  'lumen.videoCollectionFilters.before1970': 'Abans de 1970',
+  'lumen.videoCollectionFilters.canceled': 'Cancel·lat',
+  'lumen.videoCollectionFilters.clear': 'Esborra els filtres',
+  'lumen.videoCollectionFilters.ended': 'Finalitzada',
+  'lumen.videoCollectionFilters.genre': 'Gènere',
+  'lumen.videoCollectionFilters.group': 'Filtres de la col·lecció',
+  'lumen.videoCollectionFilters.inProduction': 'En producció',
+  'lumen.videoCollectionFilters.language': 'Idioma',
+  'lumen.videoCollectionFilters.minimumRating': 'Puntuació mínima',
+  'lumen.videoCollectionFilters.pilot': 'Pilot',
+  'lumen.videoCollectionFilters.planned': 'Planificada',
+  'lumen.videoCollectionFilters.releaseYear': "Any d'estrena",
+  'lumen.videoCollectionFilters.returning': 'En emissió',
+  'lumen.videoCollectionFilters.seriesStatus': 'Estat de la sèrie',
+  'lumen.collectionRequest.streamingPolicyBlocked':
+    'Disponible al teu servei de reproducció en línia.',
+  'lumen.collectionQueue.title': 'Posa la col·lecció a la cua',
+  'lumen.collectionQueue.description':
+    "La cua sol·licita les pel·lícules per ordre d'estrena a mesura que les mires, amb la teva configuració habitual de sol·licituds. Les pel·lícules que ja has sol·licitat també compten com a pel·lícules per avançat.",
+  'lumen.collectionQueue.quality': 'Qualitat',
+  'lumen.collectionQueue.existing4k': '4K (cua existent)',
+  'lumen.collectionQueue.moviesAhead': 'Pel·lícules per avançat',
+  'lumen.collectionQueue.oneMovie': '1 pel·lícula',
+  'lumen.collectionQueue.twoMovies': '2 pel·lícules',
+  'lumen.collectionQueue.loading': "S'està carregant la cua de la col·lecció…",
+  'lumen.collectionQueue.refreshFailure':
+    "No s'ha pogut actualitzar l'estat de la cua. Es tornarà a provar…",
+  'lumen.collectionQueue.confirmFailure':
+    "No s'ha pogut confirmar el canvi. Comprova la cua abans de tornar-ho a provar.",
+  'lumen.collectionQueue.status.active': 'Cua activa',
+  'lumen.collectionQueue.status.waiting': 'En espera',
+  'lumen.collectionQueue.status.completed':
+    'Totes les pel·lícules són a la cua',
+  'lumen.collectionQueue.status.stopped': 'Cua aturada',
+  'lumen.collectionQueue.progress':
+    '{watched} vistes · {requested} sol·licitades per aquesta cua · {total} en total',
+  'lumen.collectionQueue.reason.playback-unlinked':
+    'Vincula el teu compte de Plex, Jellyfin o Emby per continuar.',
+  'lumen.collectionQueue.reason.request-policy':
+    "Revisa els permisos per fer sol·licituds, les quotes, les entrades de la Llista de bloqueig o la configuració del servei. Les sol·licituds pendents encara s'han d'aprovar.",
+  'lumen.collectionQueue.reason.provider-unavailable':
+    "L'historial de reproducció no està disponible. SeerrNG ho tornarà a provar automàticament.",
+  'lumen.collectionQueue.reason.request-cancelled':
+    "Falta una sol·licitud anterior o bé s'ha interromput. Reinicia la cua per tornar a sol·licitar les pel·lícules que falten.",
+  'lumen.collectionQueue.accessRequired':
+    'Per iniciar una cua, cal tenir permís per sol·licitar pel·lícules i tenir activada una qualitat.',
+  'lumen.collectionQueue.stopExplanation':
+    'Si atures la cua, no es faran més sol·licituds. Es conservaran les sol·licituds existents i els fitxers descarregats.',
+  'lumen.collectionQueue.start': 'Inicia la cua',
+  'lumen.collectionQueue.stop': 'Atura la cua',
+  'lumen.collectionQueue.restart': 'Reinicia la cua',
+  'lumen.collectionQueue.close': 'Tanca',
+  'lumen.collectionPlayback.chooseDevice': 'Tria…',
+  'lumen.collectionPlayback.close': 'Tanca',
+  'lumen.collectionPlayback.createPlaylist': 'Crea una llista de reproducció',
+  'lumen.collectionPlayback.device': 'Dispositiu',
+  'lumen.collectionPlayback.deviceFailure':
+    'No s’ha pogut confirmar la reproducció. Comprova el dispositiu seleccionat.',
+  'lumen.collectionPlayback.devices': 'Dispositius de reproducció',
+  'lumen.collectionPlayback.devicesFailure':
+    'No s’han pogut carregar els dispositius de reproducció',
+  'lumen.collectionPlayback.loadingDevices':
+    'S’estan carregant els dispositius de reproducció…',
+  'lumen.collectionPlayback.noDevices':
+    'No hi ha cap dispositiu actiu i autoritzat disponible.',
+  'lumen.collectionPlayback.openPlaylist': 'Obre la llista de reproducció',
+  'lumen.collectionPlayback.playOnDevice': 'Reprodueix al dispositiu',
+  'lumen.collectionPlayback.playableMovies':
+    'Pel·lícules que es poden reproduir',
+  'lumen.collectionPlayback.playbackDevice': 'Dispositiu de reproducció',
+  'lumen.collectionPlayback.playbackQuality': 'Qualitat de reproducció',
+  'lumen.collectionPlayback.playlistFailure':
+    'No s’ha pogut obrir cap llista de reproducció per a aquesta selecció.',
+  'lumen.collectionPlayback.playlistWarning':
+    'Si crees una llista de reproducció, substituiràs la llista «Selecció actual» del servidor multimèdia.',
+  'lumen.collectionPlayback.quality': 'Qualitat',
+  'lumen.collectionPlayback.retry': 'Torna-ho a provar',
+  'lumen.collectionPlayback.selectionLimit':
+    'Selecciona com a màxim 1.000 pel·lícules.',
+  'lumen.collectionPlayback.startedOn':
+    'La reproducció ha començat a {device}.',
+  'lumen.collectionPlayback.title': 'Reprodueix la col·lecció',
+  'lumen.requests.episodeQueue.retry': 'Torna a provar la cua d’episodis',
+  'lumen.requests.episodeQueue.identity':
+    'La cua d’episodis requereix una coincidència a TVDB.',
+  'lumen.requests.episodeQueue.start':
+    'Tria un episodi per iniciar la cua d’episodis. La cua avança quan reprodueixes episodis amb un compte de Plex, Jellyfin o Emby vinculat.',
+  'lumen.requests.episodeQueue.season': 'Temporada inicial',
+  'lumen.requests.episodeQueue.empty':
+    'No hi ha cap episodi d’aquesta temporada que es pugui sol·licitar.',
+  'lumen.requests.episodeQueue.episode': 'Episodi inicial',
+  'lumen.requests.episodeQueue.choose': 'Tria un episodi',
+  'lumen.requests.episodeQueue.defaultOption':
+    'Valor predeterminat del compte ({count})',
+  'lumen.requests.episodeQueue.cancel': 'Cancel·la',
+  'lumen.requests.episodeQueue.saveFailure':
+    'No s’ha pogut confirmar el canvi a la cua d’episodis. Comprova la sol·licitud abans de tornar-ho a provar.',
+  'lumen.requests.episodeQueue.title': 'Cua d’episodis',
+  'lumen.requests.episodeQueue.saved': 'S’ha desat la cua d’episodis.',
+  'lumen.requests.episodeQueue.pendingHelp':
+    'Si la sol·licitud és pendent, tria un episodi inicial abans que s’aprovi.',
+  'lumen.requests.episodeQueue.loading':
+    'S’està carregant el valor predeterminat del compte…',
+  'lumen.requests.episodeQueue.off': 'Desactivada',
+  'lumen.requests.episodeQueue.description':
+    'La llargada de la cua determina quants dels episodis següents es mantenen sol·licitats a mesura que avança la reproducció. Les sol·licituds i les descàrregues existents es mantenen.',
+  'lumen.requests.episodeQueue.length': 'Llargada de la cua',
+  'lumen.requests.episodeQueue.save': 'Desa la cua d’episodis',
+  'lumen.requests.episodeQueue.conflict':
+    'Aquesta opció de la cua ja no es pot aplicar a la sol·licitud. Torna a carregar la sol·licitud i prova-ho de nou.',
+  'lumen.requests.episodeQueue.accountDefault':
+    'el valor predeterminat del compte',
+  'lumen.requests.episodeQueue.oneEpisode': '1 episodi',
+  'lumen.requests.episodeQueue.multipleEpisodes': '{count} episodis',
+  'lumen.games.catalogTitle': 'Jocs',
+  'lumen.games.pcRequestHint':
+    'Jocs de PC. Tria el sistema quan facis la sol·licitud.',
+  'lumen.games.consoleRequestHint':
+    'Tria la consola quan facis la sol·licitud. El joc t’arribarà a punt per al teu emulador.',
+  'lumen.games.translationsAndHacks': 'Traduccions i modificacions',
+  'lumen.games.platformGroup': 'Plataforma',
+  'lumen.games.searchPc': 'Cerca jocs de PC…',
+  'lumen.games.searchRetro': 'Cerca jocs retro…',
+  'lumen.games.searchConsole': 'Cerca jocs de consola…',
+  'lumen.games.catalogueUnavailable': 'No ha respost cap catàleg de jocs.',
+  'lumen.games.catalogueWhat': 'jocs',
+  'lumen.games.availabilityUnknown': 'Disponibilitat desconeguda',
+  'lumen.games.ownedInQuestarr': 'A la biblioteca de QuestarrNG',
+  'lumen.games.tracked': 'En seguiment',
+  'lumen.games.noGamesFound': 'No s’ha trobat cap joc',
+  'lumen.games.tryFullTitle': 'Prova de cercar el títol complet del joc.',
+  'lumen.games.systemLabel': 'Sistema',
+  'lumen.games.buildLabel': 'Compilació',
+  'lumen.games.consoleLabel': 'Consola',
+  'lumen.games.chooseOption': 'Tria…',
+  'lumen.games.chooseConsole': 'Tria una consola',
+  'lumen.games.noRetroConsole':
+    'Aquest joc no figura al catàleg de cap consola retro compatible amb aquest servidor.',
+  'lumen.games.noModernConsole':
+    'Aquest joc no figura al catàleg de cap consola moderna compatible amb aquest servidor.',
+  'lumen.games.requestAction': 'Sol·licita',
+  'lumen.games.translationsForGame': 'Traduccions i modificacions d’aquest joc',
+  'lumen.games.waitingApproval': 'Pendent d’aprovació',
+  'lumen.games.requestedTitle': 'Has sol·licitat {title}',
+  'lumen.games.quotaReached': 'Has arribat al límit de sol·licituds de jocs.',
+  'lumen.games.softwareQuota': 'quota de sol·licituds de programari',
+  'lumen.games.softwareQuotaLoadFailure':
+    'No s’han pogut carregar els límits de sol·licituds de programari.',
+  'lumen.games.softwareQuotaReached':
+    'Has arribat al límit de sol·licituds de programari.',
+  'lumen.games.softwareQuotaRemaining':
+    'Et queden {remaining} de {limit} sol·licituds de programari.',
+  'lumen.games.recheckQuota': 'Torna a comprovar la quota',
+  'lumen.games.gameWhat': 'aquest joc',
+  'lumen.sports.followed': 'En seguiment',
+  'lumen.sports.catalogTitle': 'Esports',
+  'lumen.sports.catalogHint':
+    'Troba una lliga o competició i segueix-la. Els esdeveniments s’enregistren a mesura que tenen lloc.',
+  'lumen.sports.searchPlaceholder': 'Cerca lligues: Premier League, NFL, F1…',
+  'lumen.sports.teamFollows': 'Equips seguits i enregistraments',
+  'lumen.sports.catalogWhat': 'esports',
+  'lumen.sports.searchLeague': 'Cerca una lliga',
+  'lumen.sports.trySearch': 'Prova de cercar un esport, una lliga o un país.',
+  'lumen.sports.noLeagues': 'No s’ha trobat cap lliga',
+  'lumen.sports.tryFullName': 'Prova amb el nom complet de la lliga.',
+  'lumen.sports.sendRequest': 'Envia la sol·licitud',
+  'lumen.sports.autoApproved': 'S’aprova automàticament',
+  'lumen.sports.approvalRequired': 'Cal aprovació',
+  'lumen.sports.quotaReached':
+    'Has arribat al límit de sol·licituds de sèries.',
+  'lumen.sports.quotaRemaining':
+    'Et queden {remaining} de {limit} sol·licituds de sèries.',
+  'lumen.sports.recheckQuota': 'Torna a comprovar la quota',
+  'lumen.sports.defaultService': 'Servei predeterminat',
+  'lumen.sports.followLeague': 'Segueix la lliga',
+  'lumen.sports.chooseService': 'Tria un servei de Sportarr',
+  'components.SportarrDetails.previousPage': 'Pàgina anterior',
+  'components.SportarrDetails.page': 'Pàgina {page}',
+  'components.SportarrDetails.nextPage': 'Pàgina següent',
+  'lumen.sports.requestedToast': 'Lliga sol·licitada',
+  'lumen.sports.unmonitoredHint':
+    'Aquesta lliga és a Sportarr, però no se’n fa el seguiment. Activa’l a Sportarr per veure’n els esdeveniments aquí.',
+  'lumen.swipe.allSeasons': 'Totes les temporades',
+  'lumen.swipe.alreadyRead': 'Ja ho he llegit',
+  'lumen.swipe.alreadySeen': 'Ja ho he vist',
+  'lumen.swipe.applyFilters': 'Aplica els filtres',
+  'lumen.swipe.audiobook': 'Audiollibre',
+  'lumen.swipe.backToRecommendations': 'Torna a les recomanacions',
+  'lumen.swipe.bookRequestFormat': 'Format del llibre sol·licitat',
+  'lumen.swipe.cancel': 'Cancel·la',
+  'lumen.swipe.category.adult': 'Adults',
+  'lumen.swipe.category.audiobook': 'Audiollibres',
+  'lumen.swipe.category.book': 'Llibres',
+  'lumen.swipe.category.comic': 'Còmics',
+  'lumen.swipe.category.magazine': 'Revistes',
+  'lumen.swipe.category.movie': 'Pel·lícules',
+  'lumen.swipe.category.music': 'Música',
+  'lumen.swipe.category.software-game': 'Jocs de PC',
+  'lumen.swipe.category.software-modern': 'Aplicacions',
+  'lumen.swipe.category.software-retro': 'Jocs retro',
+  'lumen.swipe.category.sports': 'Esports',
+  'lumen.swipe.category.tv': 'Sèries',
+  'lumen.swipe.categoryLabel': 'Categoria',
+  'lumen.swipe.chooseTarget': 'Tria la destinació de la sol·licitud',
+  'lumen.swipe.deckFilters': 'Filtres de les targetes',
+  'lumen.swipe.ebook': 'Llibre electrònic',
+  'lumen.swipe.favoriteCategory': 'Categoria preferida',
+  'lumen.swipe.favoriteTitles': 'Títols preferits ({count} de 25)',
+  'lumen.swipe.favoriteTitlesLabel': 'títols preferits',
+  'lumen.swipe.firstSeason': 'Primera temporada',
+  'lumen.swipe.fromYear': 'Des de l’any',
+  'lumen.swipe.fullHistory': 'Historial complet',
+  'lumen.swipe.genreSubject': 'Gènere o tema',
+  'lumen.swipe.historySaveError':
+    'S’ha creat la sol·licitud, però no s’ha pogut desar a l’historial de Fes lliscar.',
+  'lumen.swipe.invalidYearRange':
+    'L’any inicial ha de ser anterior o igual a l’any final.',
+  'lumen.swipe.loadMore': 'Carrega més recomanacions',
+  'lumen.swipe.loading': 'S’està carregant Fes lliscar…',
+  'lumen.swipe.loadingFavorites': 'S’estan carregant els títols preferits…',
+  'lumen.swipe.loadingRecommendations': 'S’estan carregant les recomanacions…',
+  'lumen.swipe.magazineCatalog': 'Catàleg de revistes',
+  'lumen.swipe.minimumRating': 'Puntuació mínima',
+  'lumen.swipe.noCategories':
+    'No hi ha cap categoria de recomanacions disponible.',
+  'lumen.swipe.noFavorites':
+    'No hi ha cap títol disponible a la teva biblioteca ni a les teves sol·licituds.',
+  'lumen.swipe.noFilteredTitles':
+    'No hi ha més títols en aquesta pàgina que coincideixin amb els filtres.',
+  'lumen.swipe.noRecommendations':
+    'No queden més recomanacions en aquesta baralla.',
+  'lumen.swipe.pass': 'Passa',
+  'lumen.swipe.pcVariant': 'Variant per a PC',
+  'lumen.swipe.preferences': 'Preferències de Fes lliscar',
+  'lumen.swipe.preferencesSaveError':
+    'No s’han pogut desar les preferències de Fes lliscar.',
+  'lumen.swipe.preferencesSaved':
+    'S’han desat les preferències de Fes lliscar.',
+  'lumen.swipe.previousDecisions': 'decisions anteriors',
+  'lumen.swipe.publicCatalog': 'Catàleg públic',
+  'lumen.swipe.publisher': 'Editorial',
+  'lumen.swipe.ratedTitles': 'Títols valorats',
+  'lumen.swipe.recommendationSources': 'Fonts de recomanacions',
+  'lumen.swipe.recommendations': 'recomanacions',
+  'lumen.swipe.request': 'Sol·licita',
+  'lumen.swipe.requestAnyway': 'Sol·licita igualment',
+  'lumen.swipe.requestPreferences': 'preferències de sol·licitud',
+  'lumen.swipe.requestedTitle': 'S’ha sol·licitat {title}.',
+  'lumen.swipe.resetFilters': 'Restableix els filtres',
+  'lumen.swipe.savePreferences': 'Desa les preferències de Fes lliscar',
+  'lumen.swipe.searchDeck': 'Cerca a la baralla',
+  'lumen.swipe.searchTitles': 'Cerca títols',
+  'lumen.swipe.selectedFavorites': 'Preferits seleccionats',
+  'lumen.swipe.seriesRequestDefault':
+    'Opció predeterminada per sol·licitar sèries',
+  'lumen.swipe.shortcutHelp':
+    'Posa el focus aquí per fer servir les dreceres de teclat. La fletxa esquerra passa al següent títol, la dreta el sol·licita, la de dalt el marca com a vist o llegit i Backspace desfà l’última acció.',
+  'lumen.swipe.shortcuts': 'Dreceres de Fes lliscar',
+  'lumen.swipe.streamingPolicy':
+    'Política de sol·licituds de contingut en streaming',
+  'lumen.swipe.targetSystem': 'Sistema de destinació',
+  'lumen.swipe.tasteNotes': 'Notes sobre els teus gustos',
+  'lumen.swipe.title': 'Fes lliscar',
+  'lumen.swipe.toYear': 'Fins a l’any',
+  'lumen.swipe.trackedMagazines': 'Revistes que segueixes',
+  'lumen.swipe.unavailable':
+    'Fes lliscar no està disponible per al teu compte. Consulta-ho amb l’administrador.',
+  'lumen.swipe.undoDecision': 'Desfés l’última decisió',
+  'lumen.swipe.updateError':
+    'No s’ha pogut actualitzar Fes lliscar. Torna-ho a provar.',
+  'lumen.swipe.viewHistory': 'Mostra l’historial de Fes lliscar',
+  'lumen.adult.bookmarkedService': 'Servei desat als preferits',
+  'lumen.adult.serverFilter': 'Servei',
+  'lumen.adult.allServices': 'Tots',
+  'lumen.adult.sceneLoadFailed': 'No s’ha pogut carregar aquesta escena',
+  'lumen.adult.quota': 'Quota de sol·licituds d’Adults',
+  'lumen.adult.quotaLoadFailure':
+    'No s’ha pogut carregar la quota de sol·licituds d’Adults.',
+  'lumen.adult.quotaLoading':
+    'S’està comprovant la quota de sol·licituds d’Adults…',
+  'lumen.adult.quotaReached': 'Has arribat al límit de sol·licituds d’Adults.',
+  'lumen.adult.quotaRemaining':
+    'Et queden {remaining} de {limit} sol·licituds d’Adults.',
+  'lumen.adult.quotaPeriod': 'Període de la quota: {days} dies.',
+  'lumen.adult.recheckQuota': 'Torna a comprovar la quota',
+  'lumen.adult.requestTitle': 'Sol·licita una escena d’Adults',
+  'lumen.adult.requestBackendFailure':
+    'S’ha produït un error en processar la sol·licitud d’Adults.',
+  'lumen.adult.requestFailure': 'No s’ha pogut enviar la sol·licitud d’Adults.',
+  'lumen.adult.requestSubmitted': 'S’ha enviat la sol·licitud d’Adults.',
+  'lumen.comics.title': 'Còmics i manga',
+  'lumen.comics.guidance':
+    'Sol·licita una sèrie de manga o de còmics. Els volums i números nous s’afegeixen a mesura que es publiquen. Rebràs l’edició anglesa del manga, tret que en triïs una altra.',
+  'lumen.comics.search': 'Cerca còmics i manga…',
+  'lumen.comics.catalogue': 'Catàleg de còmics',
+  'lumen.comics.type': 'Tipus',
+  'lumen.comics.all': 'Tots',
+  'lumen.comics.manga': 'Manga',
+  'lumen.comics.library': 'Biblioteca',
+  'lumen.comics.inLibrary': 'A la biblioteca',
+  'lumen.comics.notYet': 'Encara no',
+  'lumen.comics.sort': 'Ordena',
+  'lumen.comics.status': 'Estat',
+  'lumen.comics.any': 'Qualsevol',
+  'lumen.comics.ongoing': 'En curs',
+  'lumen.comics.finished': 'Acabades',
+  'lumen.comics.searchCatalogue': 'Cerca al catàleg de còmics',
+  'lumen.comics.catalogueFilters': 'Filtres del catàleg de còmics',
+  'lumen.comics.back': 'Torna a Còmics i manga',
+  'lumen.comics.yourLibrary': 'Els teus còmics i manga',
+  'lumen.comics.seeAll': 'Mostra-ho tot',
+  'lumen.comics.trendingManga': 'Manga de moda',
+  'lumen.comics.newManga': 'Novetats de manga',
+  'lumen.comics.western': 'Còmics occidentals',
+  'lumen.comics.indexedOf': 'S’han indexat {indexed} de {expected} volums.',
+  'lumen.comics.indexed': 'Volums indexats: {indexed}.',
+  'lumen.comics.checkAgain': 'Torna-ho a comprovar',
+  'lumen.comics.noComics': 'No s’ha trobat cap còmic',
+  'lumen.comics.tryFilters':
+    'Prova altres filtres o comprova si s’ha acabat d’indexar el catàleg.',
+  'lumen.comics.libraryEmpty': 'La biblioteca encara és buida',
+  'lumen.comics.requestSeries': 'Sol·licita una sèrie i apareixerà aquí.',
+  'lumen.comics.allOwned': 'Ja les tens totes',
+  'lumen.comics.tryGenre': 'Prova un altre gènere o selecciona «Tots».',
+  'lumen.comics.cataloguing':
+    'Encara s’estan catalogant els còmics occidentals',
+  'lumen.comics.cataloguingHint':
+    'SeerrNG està llegint el catàleg de ComicVine en segon pla. Mentrestant, fes servir la cerca per trobar una sèrie.',
+  'lumen.comics.nothingHere': 'Aquí no hi ha res',
+  'lumen.comics.sort.popular': 'Popularitat',
+  'lumen.comics.sort.trending': 'Tendències',
+  'lumen.comics.sort.newest': 'Més recents',
+  'lumen.comics.sort.title': 'A–Z',
+  'lumen.comics.sort.issues': 'Més números',
+  'lumen.comics.libraryGrid': 'A la teva biblioteca',
+  'lumen.comics.notYetGrid': 'Encara no són a la teva biblioteca',
+  'lumen.comics.keyHelp':
+    'Un administrador en pot afegir una a SeerrNG, a Configuració › General. Pots continuar explorant el manga.',
+  'lumen.comics.popularManga': 'Manga popular',
+  'lumen.bookRecommendations.noToken':
+    'Afegeix un testimoni d’accés a l’API de Hardcover a una llista de Hardcover del teu perfil.',
+  'lumen.bookRecommendations.scope':
+    'El teu testimoni d’accés de Hardcover ha de tenir permís per llegir els canals de recomanacions.',
+  'lumen.bookRecommendations.rejected':
+    'Hardcover ha rebutjat el teu testimoni d’accés a l’API.',
+  'lumen.bookRecommendations.unavailable':
+    'Les recomanacions de Hardcover no estan disponibles.',
+  'lumen.bookRecommendations.standalones': 'Només llibres independents',
+  'lumen.bookRecommendations.firstInSeries':
+    'Llibres independents i primers volums de sèries',
+  'lumen.bookRecommendations.lessPopular': 'Descobertes menys populars',
+  'lumen.bookRecommendations.title': 'Recomanacions de llibres',
+  'lumen.bookRecommendations.feeds': 'canals de recomanacions',
+  'lumen.bookRecommendations.feedsHeading': 'Canals de Hardcover',
+  'lumen.bookRecommendations.yours': 'Els teus',
+  'lumen.bookRecommendations.featured': 'Destacats',
+  'lumen.bookRecommendations.popular': 'Populars',
+  'lumen.bookRecommendations.likes': "{count} m'agrada",
+  'lumen.bookRecommendations.showBooksFor': 'Mostra els llibres: {title}',
+  'lumen.bookRecommendations.showBooks': 'Mostra els llibres',
+  'lumen.bookRecommendations.feedUnavailable':
+    'Aquest canal de recomanacions no està disponible.',
+  'lumen.bookRecommendations.refreshFeeds': 'Actualitza els canals',
+  'lumen.bookRecommendations.clearFeed': 'Desmarca el canal',
+  'lumen.bookRecommendations.noFeeds':
+    "No s'ha trobat cap canal de recomanacions.",
+  'lumen.bookRecommendations.onlyAuthors': 'Només aquests autors',
+  'lumen.bookRecommendations.commaNames': 'Noms separats per comes',
+  'lumen.bookRecommendations.excludeAuthors': 'Exclou aquests autors',
+  'lumen.bookRecommendations.format': 'Format',
+  'lumen.bookRecommendations.ebook': 'Llibre electrònic',
+  'lumen.bookRecommendations.audiobook': 'Audiollibre',
+  'lumen.bookRecommendations.applyFilters': 'Aplica els filtres',
+  'lumen.bookRecommendations.showingBooks': 'Es mostren {shown} de {total}.',
+  'lumen.bookRecommendations.noBooksMatch':
+    'Cap llibre coincideix amb aquests filtres.',
+  'lumen.bookRecommendations.moreLike': 'Més llibres com aquest',
+  'lumen.bookRecommendations.lessLike': 'Menys llibres com aquest',
+  'lumen.bookRecommendations.openBook': 'Obre el llibre',
+  'lumen.bookRecommendations.createHeading': 'Crea un canal de recomanacions',
+  'lumen.bookRecommendations.titleField': 'Títol',
+  'lumen.bookRecommendations.mood': 'Ambient (opcional)',
+  'lumen.bookRecommendations.description': 'Descripció (opcional)',
+  'lumen.bookRecommendations.genresInclude': 'Gèneres que vols incloure',
+  'lumen.bookRecommendations.commaGenres': 'Gèneres separats per comes',
+  'lumen.bookRecommendations.genresAvoid': 'Gèneres que vols evitar',
+  'lumen.bookRecommendations.seriesPosition': 'Posició dins la sèrie',
+  'lumen.bookRecommendations.anyPosition': 'Qualsevol posició',
+  'lumen.bookRecommendations.firstOrStandalone':
+    'Llibres independents i primers de sèrie',
+  'lumen.bookRecommendations.preferLessPopular':
+    'Prioritza els llibres menys populars',
+  'lumen.bookRecommendations.createOnHardcover': 'Crea a Hardcover',
+  'lumen.bookRecommendations.created': "S'ha creat el canal de recomanacions.",
+  'lumen.bookRecommendations.loadError': "No s'ha pogut carregar aquest canal.",
+  'lumen.bookRecommendations.noMatch':
+    "No s'ha trobat cap coincidència al catàleg.",
+  'lumen.bookRecommendations.openError': "No s'ha pogut trobar aquest llibre.",
+  'lumen.bookRecommendations.createError': 'No s’ha pogut crear el canal.',
+  'lumen.comicDetail.cancelled': 'Cancel·lat',
+  'lumen.comicDetail.chooseEdition': 'Tria una edició',
+  'lumen.comicDetail.comic': 'Còmic',
+  'lumen.comicDetail.comicLanguageEdition': 'Còmic, edició en {language}',
+  'lumen.comicDetail.downloadProgress': 'Progrés de la descàrrega',
+  'lumen.comicDetail.edition': 'Edició',
+  'lumen.comicDetail.editionCount': '{count} edicions',
+  'lumen.comicDetail.editionLookupFailed':
+    'Ara mateix no s’han pogut cercar les edicions. Torna-ho a provar d’aquí a un minut.',
+  'lumen.comicDetail.editions': 'Edicions',
+  'lumen.comicDetail.configuredRootFolder':
+    'Per defecte segons la configuració ({path})',
+  'lumen.comicDetail.defaultService': 'Per defecte ({name})',
+  'lumen.comicDetail.finished': 'Finalitzat',
+  'lumen.comicDetail.inLibrary': 'A la biblioteca',
+  'lumen.comicDetail.issue': 'Número',
+  'lumen.comicDetail.issueCount': '{count} números',
+  'lumen.comicDetail.issueUnit': 'número',
+  'lumen.comicDetail.issueUnitPlural': 'números',
+  'lumen.comicDetail.issues': 'Números',
+  'lumen.comicDetail.lookingUpEditions': 'S’estan cercant les edicions…',
+  'lumen.comicDetail.manga': 'Manga',
+  'lumen.comicDetail.mangaLanguageEdition': 'Manga, edició en {language}',
+  'lumen.comicDetail.noComicService':
+    'No hi ha cap servei de còmics configurat. No es poden sol·licitar còmics.',
+  'lumen.comicDetail.quota': 'quota de sol·licituds de còmics',
+  'lumen.comicDetail.quotaLoadFailure':
+    'No s’han pogut carregar els límits de sol·licituds de còmics.',
+  'lumen.comicDetail.quotaReached':
+    'Has arribat al límit de sol·licituds de còmics.',
+  'lumen.comicDetail.quotaRemaining':
+    'Et queden {remaining} de {limit} sol·licituds de còmics.',
+  'lumen.comicDetail.quotaPeriod': 'Període de la quota: {days} dies.',
+  'lumen.comicDetail.quotaLoading':
+    'S’està comprovant la quota de sol·licituds de còmics…',
+  'lumen.comicDetail.recheckQuota': 'Torna a comprovar la quota',
+  'lumen.comicDetail.confirmRequestTitle': 'Sol·licita el còmic',
+  'lumen.comicDetail.confirmRequestHelp':
+    'Comprova la quota de còmics i confirma la sol·licitud.',
+  'lumen.comicDetail.noComicVineEdition':
+    'ComicVine encara no té cap edició d’aquesta sèrie, així que no es pot sol·licitar.',
+  'lumen.comicDetail.noEdition':
+    'Encara no hi ha cap edició que es pugui sol·licitar',
+  'lumen.comicDetail.onHiatus': 'En pausa',
+  'lumen.comicDetail.oneIssue': '1 número',
+  'lumen.comicDetail.oneVolume': '1 volum',
+  'lumen.comicDetail.ongoing': 'En publicació',
+  'lumen.comicDetail.publisher': 'Editorial',
+  'lumen.comicDetail.readInKavita': 'Llegeix a Kavita',
+  'lumen.comicDetail.recommended': 'Recomanat',
+  'lumen.comicDetail.requestEdition': 'Sol·licita · {edition}',
+  'lumen.comicDetail.requestFailed': "No s'ha pogut fer la sol·licitud",
+  'lumen.comicDetail.requestOptionsHelp':
+    'Tria un servei de còmics i, si és Kapowarr, una carpeta arrel.',
+  'lumen.comicDetail.requestOptionsTitle': 'Opcions de sol·licitud de còmics',
+  'lumen.comicDetail.requestManga': 'Sol·licita el manga',
+  'lumen.comicDetail.requestSeries': 'Sol·licita la sèrie',
+  'lumen.comicDetail.serviceFailure':
+    "La sol·licitud s'ha enviat, però el servei de còmics l'ha rebutjada en processar-la.",
+  'lumen.comicDetail.service': 'Servei de còmics',
+  'lumen.comicDetail.serviceLoadFailure':
+    "No s'han pogut carregar les opcions del servei de còmics. La sol·licitud es farà amb el servei predeterminat.",
+  'lumen.comicDetail.rootFolder': 'Carpeta arrel de Kapowarr',
+  'lumen.comicDetail.submitRequest': 'Envia la sol·licitud',
+  'lumen.comicDetail.started': 'Inici',
+  'lumen.comicDetail.status': 'Estat',
+  'lumen.comicDetail.theIssues': 'els números',
+  'lumen.comicDetail.theVolumes': 'els volums',
+  'lumen.comicDetail.thisComic': 'aquest còmic',
+  'lumen.comicDetail.type': 'Tipus',
+  'lumen.comicDetail.volUnit': 'vol.',
+  'lumen.comicDetail.volume': 'Volum',
+  'lumen.comicDetail.volumeCount': '{count} volums',
+  'lumen.comicDetail.volumeUnitPlural': 'vol.',
+  'lumen.comicDetail.volumes': 'Volums',
+  'lumen.readerShelf.manage': 'Gestiona la prestatgeria de lectura',
+  'lumen.readerShelf.title': 'Prestatgeria de lectura',
+  'lumen.readerShelf.connections': 'connexions a serveis de lectura',
+  'lumen.readerShelf.shelves': 'prestatgeries de lectura',
+  'lumen.readerShelf.loading': "S'està carregant la configuració de lectura…",
+  'lumen.readerShelf.description':
+    "Crea una prestatgeria que s'actualitzi a mesura que s'afegeixin a la biblioteca del servei de lectura títols que compleixin els criteris.",
+  'lumen.readerShelf.service': 'Servei de lectura',
+  'lumen.readerShelf.shareUsers':
+    'Comparteix amb altres usuaris del servei de lectura',
+  'lumen.readerShelf.visibilityLocked':
+    'BookOrbit no permet canviar la visibilitat un cop creada la prestatgeria.',
+  'lumen.readerShelf.syncKobo': 'Sincronitza amb Kobo',
+  'lumen.readerShelf.saved': "S'ha desat la prestatgeria de lectura",
+  'lumen.readerShelf.confirmedCount': 'Elements confirmats: {count}.',
+  'lumen.readerShelf.previewCount':
+    "La previsualització mostra {count} coincidències. El servei de lectura encara no n'ha confirmat el nombre definitiu.",
+  'lumen.readerShelf.openProvider': 'Obre {provider}',
+  'lumen.readerShelf.createShelf': 'Crea la prestatgeria',
+  'lumen.readerShelf.saveUpdates': 'Desa els canvis de la prestatgeria',
+  'lumen.readerShelf.currentMatches': 'Coincidències actuals: {count}',
+  'lumen.readerShelf.createEmpty':
+    'Crea un prestatge buit per a coincidències futures',
+  'lumen.readerShelf.previewMatches': 'Previsualitza les coincidències',
+  'lumen.readerShelf.close': 'Tanca',
+  'lumen.readerShelf.configure': 'Configura l’enviament al lector',
+  'lumen.readerShelf.saveFailed':
+    'No s’ha pogut desar el prestatge del lector.',
+  'lumen.readerShelf.previewFailed':
+    'No s’ha pogut consultar la biblioteca del lector.',
+  'lumen.magazines.title': 'Revistes',
+  'lumen.magazines.searchResultsGuidance':
+    'Resultats de la cerca. Sol·licita un títol per començar a rebre’n els números nous.',
+  'lumen.magazines.publicGuidance': 'Cerca títols de revistes a Google Books.',
+  'lumen.magazines.trackedGuidance': 'Títols que segueix la biblioteca.',
+  'lumen.magazines.search': 'Cerca revistes…',
+  'lumen.magazines.catalogue': 'Catàleg de revistes',
+  'lumen.magazines.trackedTitles': 'Títols en seguiment',
+  'lumen.magazines.publicCatalogue': 'Catàleg públic',
+  'lumen.magazines.suggestedSearches': 'Cerques de revistes suggerides',
+  'lumen.magazines.requestedTitle': 'Has sol·licitat «{title}»',
+  'lumen.magazines.requestTitle': 'Sol·licita «{title}»',
+  'lumen.magazines.magazines': 'revistes',
+  'lumen.magazines.noResults': 'No s’ha trobat cap revista',
+  'lumen.magazines.noTracked': 'Encara no hi ha cap revista',
+  'lumen.magazines.tryFullTitle': 'Prova amb el títol complet de la revista.',
+  'lumen.magazines.searchToRequest': 'Cerca un títol per sol·licitar-lo.',
+  'lumen.magazines.thisMagazine': 'aquesta revista',
+  'lumen.magazines.requestMagazine': 'Sol·licita la revista',
+  'lumen.magazines.issueCount': '{count} números',
+  'lumen.magazines.issuesInLibrary': '{count} números a la biblioteca',
+  'lumen.magazines.notYet': 'Encara no',
+  'lumen.magazines.latestIssue': 'Últim número',
+  'lumen.magazines.source': 'Font',
+  'lumen.bookGrouping.author': 'Autoria',
+  'lumen.bookGrouping.bibliography': 'Bibliografia',
+  'lumen.bookGrouping.bibliographyPages': 'Pàgines de la bibliografia',
+  'lumen.bookGrouping.previous': 'Anterior',
+  'lumen.bookGrouping.next': 'Següent',
+  'lumen.bookGrouping.format': 'Format',
+  'lumen.bookGrouping.ebooks': 'Llibres electrònics',
+  'lumen.bookGrouping.audiobooks': 'Audiollibres',
+  'lumen.bookGrouping.firstPublished': 'Primera publicació',
+  'lumen.bookGrouping.before1970': 'Abans de 1970',
+  'lumen.bookGrouping.subject': 'Tema',
+  'lumen.bookGrouping.minimumRating': 'Puntuació mínima',
+  'lumen.bookGrouping.language': 'Idioma',
+  'lumen.bookGrouping.filters': 'Filtres de sèries de llibres',
+  'lumen.bookGrouping.any': 'Qualsevol',
+  'lumen.bookGrouping.clearFilters': 'Esborra els filtres',
+  'lumen.bookGrouping.booksInSeries': "Llibres d'aquesta sèrie",
+  'lumen.bookGrouping.noFilterMatches':
+    'Cap llibre no coincideix amb aquests filtres.',
+  'lumen.bookGrouping.noBooks': "No s'ha trobat cap llibre.",
+  'lumen.bookGrouping.bookSeries': 'Sèries de llibres',
+  'lumen.bookGrouping.bookCountOne': '1 llibre',
+  'lumen.bookGrouping.bookCount': '{count} llibres',
+  'lumen.patches.title': 'Traduccions i modificacions',
+  'lumen.patches.filteredContext':
+    'Es mostren els projectes per al joc i la consola seleccionats.',
+  'lumen.patches.browseAll': 'Explora tots els projectes',
+  'lumen.patches.searchTitles': 'Cerca per títol',
+  'lumen.patches.kind': 'Tipus',
+  'lumen.patches.anyKind': 'Qualsevol tipus',
+  'lumen.patches.kind.translation': 'Traduccions',
+  'lumen.patches.kind.hack': 'Modificacions de ROM',
+  'lumen.patches.kind.improvement': 'Millores',
+  'lumen.patches.language': 'Idioma',
+  'lumen.patches.anyLanguage': 'Qualsevol idioma',
+  'lumen.patches.completeOnly': 'Només projectes completats',
+  'lumen.patches.applyFilters': 'Aplica els filtres',
+  'lumen.patches.catalog': 'catàleg de pedaços',
+  'lumen.patches.loadingProjects': "S'estan carregant els projectes…",
+  'lumen.patches.catalogUnavailable':
+    'Aquesta instància de SeerrNG no ha pogut carregar el catàleg de pedaços de ROMarrNG.',
+  'lumen.patches.noMatches':
+    "No s'ha trobat cap projecte que coincideixi amb la cerca.",
+  'lumen.patches.invalidCatalogResponse':
+    'La resposta del catàleg de pedaços no és vàlida.',
+  'lumen.patches.status.complete': 'Complet',
+  'lumen.patches.status.partial': 'Parcial',
+  'lumen.patches.status.in-progress': 'En curs',
+  'lumen.patches.status.abandoned': 'Abandonat',
+  'lumen.patches.status.unknown': 'No se sap si està complet',
+  'lumen.patches.latestVersion': 'Última versió: {version}',
+  'lumen.patches.chooseVersion': 'Tria una versió',
+  'lumen.patches.openGame': 'Obre el joc',
+  'lumen.patches.pages': 'Pàgines del catàleg de pedaços',
+  'lumen.patches.firstPage': 'Primera pàgina',
+  'lumen.patches.nextPage': 'Pàgina següent',
+  'lumen.patches.invalidProjectResponse':
+    'La resposta del projecte de pedaç no és vàlida.',
+  'lumen.patches.waitingApproval': "Pendent d'aprovació",
+  'lumen.patches.requested': 'Pedaç sol·licitat',
+  'lumen.patches.requestFailed': "No s'ha pogut sol·licitar aquest pedaç",
+  'lumen.patches.project': 'Projecte de pedaç',
+  'lumen.patches.browse': 'Explora els pedaços',
+  'lumen.patches.notFound': "No s'ha trobat el projecte de pedaç.",
+  'lumen.patches.loadingProject': "S'està carregant el projecte de pedaç…",
+  'lumen.patches.version': 'Versió del pedaç',
+  'lumen.patches.chooseVersionOption': 'Tria una versió',
+  'lumen.patches.gameType': 'Tipus de joc',
+  'lumen.patches.retroGames': 'Jocs retro',
+  'lumen.patches.modernGames': 'Jocs moderns',
+  'lumen.patches.system': 'Sistema',
+  'lumen.patches.chooseSystem': 'Tria un sistema',
+  'lumen.patches.versionRemoved':
+    "Aquesta versió del pedaç ja no apareix a la llista. Tria'n una altra.",
+  'lumen.patches.baseUnavailable':
+    'La revisió necessària del joc base no està disponible.',
+  'lumen.patches.gameIdentityUnavailable':
+    'Aquest projecte no té cap identificador de joc admès al catàleg.',
+  'lumen.patches.gameMismatch': 'El catàleg ha retornat un joc base diferent.',
+  'lumen.patches.associatedGame': 'joc associat',
+  'lumen.patches.noCompatibleSystem':
+    "No s'ha trobat cap sistema compatible per a aquest tipus de joc.",
+  'lumen.patches.systemIncompatible':
+    'La consola seleccionada no és compatible amb aquest pedaç. Tria un sistema compatible.',
+  'lumen.patches.keepOriginal': "Conserva l'original",
+  'lumen.patches.requestPatch': 'Sol·licita el pedaç',
+  'lumen.patches.requestHistory': 'Historial de sol·licituds',
+  'lumen.curatedCollection.albums': 'àlbums',
+  'lumen.curatedCollection.series': 'sèries',
+  'lumen.curatedCollection.blocklistResult':
+    'Afegits a la llista de bloqueig: {added}. Errors: {failed}.',
+  'lumen.curatedCollection.blocklistCollection': 'Bloqueja la col·lecció',
+  'lumen.curatedCollection.blocklistConfirmTitle':
+    'Vols afegir aquesta col·lecció a la llista de bloqueig?',
+  'lumen.curatedCollection.blocklistConfirmBody':
+    "Es bloquejaran les noves sol·licituds de {count} {noun} d'aquesta col·lecció que compleixen els requisits.",
+  'lumen.curatedCollection.releaseType': 'Tipus de llançament',
+  'lumen.curatedCollection.genre': 'Gènere',
+  'lumen.curatedCollection.releaseYear': 'Any de llançament',
+  'lumen.curatedCollection.unknown': 'Desconegut',
+  'lumen.curatedCollection.releases': 'Llançaments',
+  'lumen.curatedCollection.filters': 'Filtres de la col·lecció',
+  'lumen.curatedCollection.any': 'Qualsevol',
+  'lumen.curatedCollection.clearFilters': 'Esborra els filtres',
+  'lumen.curatedCollection.noReleaseMatches':
+    'Cap llançament no coincideix amb aquests filtres.',
+  'lumen.curatedCollection.noReleases':
+    'No hi ha cap llançament disponible en aquesta col·lecció.',
+  'lumen.curatedCollection.refreshFailed':
+    "No s'ha pogut actualitzar la disponibilitat de la col·lecció.",
+  'lumen.curatedCollection.discography': 'Discografia',
+  'lumen.curatedCollection.seriesCollection': 'Col·lecció de sèries',
+  'lumen.curatedCollection.thisCollection': 'aquesta col·lecció',
+  'lumen.curatedCollection.loading': "S'està carregant la col·lecció…",
+  'lumen.curatedCollection.releasesLower': 'llançaments',
+  'lumen.curatedCollection.memberCount': '{count} {noun}',
+  'lumen.curatedCollection.watchTrailer': 'Mira el tràiler',
+  'lumen.curatedCollection.backToAlbum': "Torna a l'àlbum",
+  'lumen.curatedCollection.checkingAvailability':
+    "S'està comprovant la disponibilitat…",
+  'lumen.curatedCollection.refreshAvailability': 'Actualitza la disponibilitat',
+  'lumen.curatedCollection.seriesInCollection': "Sèries d'aquesta col·lecció",
+  'lumen.curatedCollection.noTitles':
+    'No hi ha cap títol disponible en aquesta col·lecció.',
+  'lumen.curatedCollection.notFound': "No s'ha trobat la col·lecció.",
+  'lumen.collectionServer.add': 'Afegeix al servidor multimèdia',
+  'lumen.collectionServer.remove': 'Retira del servidor multimèdia',
+  'lumen.collectionServer.addTitle':
+    'Afegeix la col·lecció al servidor multimèdia',
+  'lumen.collectionServer.removeTitle':
+    'Retira la col·lecció del servidor multimèdia',
+  'lumen.collectionServer.verified':
+    "S'han verificat {verified} de {count} biblioteques.",
+  'lumen.collectionServer.verifyFailed':
+    "No s'ha pogut verificar el canvi a la col·lecció.",
+  'lumen.collectionServer.availableCount': '{count} disponibles',
+  'lumen.collectionServer.done': 'Fet',
+  'lumen.collectionServer.cancel': 'Cancel·la',
+  'lumen.musicCollectionRequests.submitFailed':
+    "No s'han pogut enviar les sol·licituds de música.",
+  'lumen.musicCollectionRequests.title': 'Sol·licita llançaments',
+  'lumen.musicCollectionRequests.services': 'serveis de música',
+  'lumen.musicCollectionRequests.loadingServices':
+    "S'estan carregant els serveis de música…",
+  'lumen.musicCollectionRequests.noServices':
+    'No hi ha cap servei de sol·licituds de música configurat.',
+  'lumen.musicCollectionRequests.result':
+    'Sol·licitats: {requested}; omesos: {skipped}; amb errors: {failed}.',
+  'lumen.musicCollectionRequests.quality': 'Qualitat',
+  'lumen.musicCollectionRequests.unavailable':
+    'Disponible en aquesta qualitat o a la llista de bloqueig',
+  'lumen.musicCollectionRequests.selected': '{count} de {limit} seleccionats',
+  'lumen.musicCollectionRequests.submit':
+    'Sol·licita els llançaments seleccionats',
+  'lumen.musicCollectionRequests.close': 'Tanca',
+  'lumen.tvCollectionRequests.sessionChanged': 'La sessió ha canviat',
+  'lumen.tvCollectionRequests.requestFailed': 'La sol·licitud ha fallat',
+  'lumen.tvCollectionRequests.title': 'Sol·licita sèries',
+  'lumen.tvCollectionRequests.result':
+    'Sol·licitades: {requested}; amb errors: {failed}.',
+  'lumen.tvCollectionRequests.quality': 'Qualitat',
+  'lumen.tvCollectionRequests.quota': 'quota de sol·licituds',
+  'lumen.tvCollectionRequests.loadingQuota':
+    "S'està carregant la quota de sol·licituds…",
+  'lumen.tvCollectionRequests.loadingSeries': "S'estan carregant les sèries…",
+  'lumen.tvCollectionRequests.noMatches':
+    'Cap sèrie no coincideix amb aquests filtres.',
+  'lumen.tvCollectionRequests.clearSelection': 'Esborra la selecció',
+  'lumen.tvCollectionRequests.selectAll': 'Selecciona-ho tot',
+  'lumen.tvCollectionRequests.detailsUnavailable':
+    'No es poden consultar els detalls de la sèrie',
+  'lumen.tvCollectionRequests.tvdbMatch':
+    'Sol·licita la sèrie per separat per triar una coincidència a TVDB',
+  'lumen.tvCollectionRequests.requestableOne':
+    '{count} temporada disponible per sol·licitar',
+  'lumen.tvCollectionRequests.requestableMany':
+    '{count} temporades disponibles per sol·licitar',
+  'lumen.tvCollectionRequests.noneRequestable':
+    'No hi ha cap temporada disponible per sol·licitar',
+  'lumen.tvCollectionRequests.retryDetails': 'Torna a carregar els detalls',
+  'lumen.tvCollectionRequests.selectedOne': '{count} temporada seleccionada',
+  'lumen.tvCollectionRequests.selectedMany': '{count} temporades seleccionades',
+  'lumen.tvCollectionRequests.quotaExceeded':
+    "S'ha superat la quota de sol·licituds",
+  'lumen.tvCollectionRequests.requesting': "S'està enviant la sol·licitud…",
+  'lumen.tvCollectionRequests.requestAnyway': 'Sol·licita igualment ({count})',
+  'lumen.tvCollectionRequests.submit': 'Sol·licita les sèries seleccionades',
+  'lumen.tvCollectionRequests.close': 'Tanca',
+  'lumen.people.unknown': 'Persona desconeguda',
+  'lumen.people.credits': 'Crèdits',
+  'lumen.people.cast': 'Repartiment',
+  'lumen.people.crew': 'Equip tècnic',
+  'lumen.people.mediaType': 'Tipus de contingut',
+  'lumen.people.all': 'Tot',
+  'lumen.people.movies': 'Pel·lícules',
+  'lumen.people.series': 'Sèries',
+  'lumen.people.sortCredits': 'Ordena els crèdits',
+  'lumen.people.votes': 'Vots',
+  'lumen.people.popularity': 'Popularitat',
+  'lumen.people.releaseDate': "Data d'estrena",
+  'lumen.people.rating': 'Valoració',
+  'lumen.people.title': 'Títol',
+  'lumen.people.zToA': 'Z–A',
+  'lumen.people.newest': 'Més recents primer',
+  'lumen.people.highToLow': 'De més a menys',
+  'lumen.people.aToZ': 'A–Z',
+  'lumen.people.oldest': 'Més antics primer',
+  'lumen.people.lowToHigh': 'De menys a més',
+  'lumen.people.noMatchingCredits': 'No hi ha cap crèdit que coincideixi.',
+  'lumen.people.submitted': '{count} enviades',
+  'lumen.people.skipped': '{count} omeses',
+  'lumen.people.failed': '{count} amb errors',
+  'lumen.people.unconfirmed': '{count} sense confirmar',
+  'lumen.people.notSubmitted': '{count} no enviades',
+  'lumen.people.requestAllMovies': 'Sol·licita totes les pel·lícules',
+  'lumen.people.requestMoviesBy': 'Sol·licita les pel·lícules de {name}',
+  'lumen.people.requestConfirmation':
+    'SeerrNG comprovarà quines de les {count} pel·lícules en què ha participat compleixen els requisits i les sol·licitarà amb la teva configuració predeterminada de pel·lícules.',
+  'lumen.people.requestAll': 'Sol·licita-les totes',
+  'lumen.people.cancel': 'Cancel·la',
+  'lumen.people.notFound': "No s'ha trobat la persona.",
+  'lumen.people.people': 'Persones',
+  'lumen.people.person': 'Persona',
+  'lumen.people.bornIn': 'Lloc de naixement: {place}',
+  'lumen.people.personDetails': 'detalls de la persona',
+  'lumen.people.loadingPerson': "S'està carregant la informació de la persona…",
+  'lumen.people.loadingCredits': "S'estan carregant els crèdits…",
+  'lumen.share.readableImage': "Tria un fitxer d'imatge que es pugui llegir.",
+  'lumen.share.imageTooLarge':
+    'Aquesta imatge supera el límit de pujada del servidor.',
+  'lumen.share.foundIsbn': "S'ha trobat l'ISBN {isbn}.",
+  'lumen.share.foundIsbnTooLong':
+    "S'ha trobat l'ISBN {isbn}. Escurça el text per afegir-hi l'ISBN.",
+  'lumen.share.noIsbn':
+    "No s'ha trobat cap codi de barres ISBN en aquesta imatge.",
+  'lumen.share.openFailed':
+    "No s'ha pogut obrir el contingut compartit. Torna'l a compartir o enganxa'l aquí.",
+  'lumen.share.sharedImageTooLarge':
+    'La imatge compartida supera el límit de pujada.',
+  'lumen.share.imageUnavailable':
+    "El reconeixement d'imatges no està disponible. Encara pots fer servir el text compartit.",
+  'lumen.share.imageReadFailed':
+    "No s'ha pogut llegir la imatge. Es mostren les coincidències del text.",
+  'lumen.share.readFailed': "No s'ha pogut llegir el contingut compartit.",
+  'lumen.share.requestFailed': "No s'ha pogut sol·licitar {title}.",
+  'lumen.share.submittedOne': "S'ha enviat 1 sol·licitud.",
+  'lumen.share.submittedMany': "S'han enviat {count} sol·licituds.",
+  'lumen.share.streamingPolicy':
+    'Política de sol·licituds de contingut en streaming',
+  'lumen.share.requestAnyway': 'Sol·licita-ho igualment',
+  'lumen.share.cancel': 'Cancel·la',
+  'lumen.share.title': 'Comparteix',
+  'lumen.share.recognitionSettings': 'configuració del reconeixement',
+  'lumen.share.disabled':
+    "El reconeixement d'enllaços i llistes està desactivat en aquest servidor.",
+  'lumen.share.input': 'Títols, enllaços o ISBN',
+  'lumen.share.image': 'Imatge',
+  'lumen.share.removeImage': 'Suprimeix la imatge',
+  'lumen.share.bookFormat': 'Format del llibre',
+  'lumen.share.ebook': 'Llibre electrònic',
+  'lumen.share.audiobook': 'Audiollibre',
+  'lumen.share.findMatches': 'Cerca coincidències',
+  'lumen.share.matches': 'Coincidències',
+  'lumen.share.noMatches': "No s'ha trobat cap coincidència.",
+  'lumen.share.requestSubmitted': 'Sol·licitud enviada',
+  'lumen.share.matchFor': 'Coincidència per a {input}',
+  'lumen.share.chooseMatch': 'Tria una coincidència',
+  'lumen.share.openTitle': 'Obre el títol',
+  'lumen.share.seriesSeasons': 'Temporades de la sèrie',
+  'lumen.share.firstSeason': 'Primera temporada',
+  'lumen.share.allSeasons': 'Totes les temporades',
+  'lumen.share.requestSelected': 'Sol·licita la selecció ({count})',
+  'lumen.setup.adminGuideOnly':
+    'Només els administradors poden obrir la guia de configuració.',
+  'lumen.setup.adminMustFinish':
+    "Un administrador ha d'acabar la configuració.",
+  'lumen.setup.allRequestServices': 'Tots els serveis de sol·licituds',
+  'lumen.setup.checking': "S'està comprovant…",
+  'lumen.setup.checkingLibraries':
+    "S'estan comprovant les biblioteques multimèdia desades…",
+  'lumen.setup.checkingServices': "S'estan comprovant els serveis desats…",
+  'lumen.setup.completionUnconfirmed':
+    "El servidor no ha confirmat que la configuració s'hagi completat.",
+  'lumen.setup.configureCategories': 'Configura les categories multimèdia',
+  'lumen.setup.configureDownloadClients': 'Configura els clients de descàrrega',
+  'lumen.setup.configureProwlarr': 'Configura Prowlarr',
+  'lumen.setup.configureRequestServices':
+    'Configura els serveis de sol·licituds',
+  'lumen.setup.configured': 'Configurat',
+  'lumen.setup.connectSignIn': 'Connecta i inicia la sessió',
+  'lumen.setup.couldNotContinue': "No s'ha pogut continuar la configuració.",
+  'lumen.setup.downloadClients': 'Clients de descàrrega',
+  'lumen.setup.email': 'Correu electrònic',
+  'lumen.setup.enabledCount': 'Activats: {count}',
+  'lumen.setup.enabledLibraries': 'Biblioteques multimèdia activades',
+  'lumen.setup.finishSetup': 'Acaba la configuració',
+  'lumen.setup.hostname': "Nom de l'amfitrió",
+  'lumen.setup.libraryRequired':
+    "Activa com a mínim una biblioteca multimèdia abans d'acabar la configuració.",
+  'lumen.setup.loadingServices': "S'estan carregant els serveis…",
+  'lumen.setup.mediaServer': 'Servidor multimèdia',
+  'lumen.setup.musicGroup': 'Música',
+  'lumen.setup.nextStep': 'Pas següent',
+  'lumen.setup.noServices': 'No hi ha cap servei configurat.',
+  'lumen.setup.notConfigured': 'Sense configurar',
+  'lumen.setup.optionalServices':
+    'Els serveis de sol·licituds, els clients de descàrrega i Prowlarr són opcionals.',
+  'lumen.setup.otherGroup': 'Esports i adults',
+  'lumen.setup.password': 'Contrasenya',
+  'lumen.setup.port': 'Port',
+  'lumen.setup.previousStep': 'Pas anterior',
+  'lumen.setup.prowlarr': 'Prowlarr',
+  'lumen.setup.readingGroup': 'Llibres, audiollibres, còmics i revistes',
+  'lumen.setup.recommendedFirst':
+    'Els serveis de les categories que has activat es mostren primer.',
+  'lumen.setup.returnToAdmin': "Torna a l'administració",
+  'lumen.setup.reviewRequestServices': 'Revisa els serveis de sol·licituds',
+  'lumen.setup.reviewSetup': 'Revisa la configuració',
+  'lumen.setup.saveOrDiscardDownloads':
+    'Desa o descarta els canvis als clients de descàrrega abans de continuar la configuració.',
+  'lumen.setup.savedDownloadClients': 'clients de descàrrega desats',
+  'lumen.setup.savedLibraries': 'biblioteques multimèdia desades',
+  'lumen.setup.savedProwlarr': 'configuració de Prowlarr desada',
+  'lumen.setup.savedServiceSettings': 'configuració de {service} desada',
+  'lumen.setup.serviceGroup': 'Grup de serveis',
+  'lumen.setup.setUpSeerrNG': 'Configura SeerrNG',
+  'lumen.setup.setupGuide': 'Guia de configuració',
+  'lumen.setup.setupSteps': 'Passos de configuració',
+  'lumen.setup.showAllOptions': 'Mostra totes les opcions de configuració',
+  'lumen.setup.signInPlex': 'Inicia la sessió amb Plex',
+  'lumen.setup.startGuided': 'Inicia la configuració guiada',
+  'lumen.setup.step.categories': 'Categories multimèdia',
+  'lumen.setup.step.downloads': 'Clients de descàrrega',
+  'lumen.setup.step.indexer': 'Prowlarr',
+  'lumen.setup.step.libraries': 'Biblioteques del servidor multimèdia',
+  'lumen.setup.step.review': 'Revisió',
+  'lumen.setup.step.services': 'Serveis de sol·licituds',
+  'lumen.setup.unavailable': 'No disponible',
+  'lumen.setup.urlBase': 'URL base',
+  'lumen.setup.useHttps': 'Utilitza HTTPS',
+  'lumen.setup.username': "Nom d'usuari",
+  'lumen.setup.videoGroup': 'Pel·lícules i sèries',
+  'lumen.account.themePreset': 'Preconfiguració de tema integrada',
+  'lumen.account.themePresetPlaceholder': 'Tria una preconfiguració',
+  'lumen.account.themePresetHelp':
+    'Quan apliques una preconfiguració, es desa al teu compte i es mantenen els valors personalitzats, que continuen tenint prioritat.',
+  'lumen.account.applyThemePreset': 'Aplica la preconfiguració del tema',
+  'lumen.account.resetThemeOverrides':
+    'Restableix els valors personalitzats del tema',
+  'lumen.account.themeOverridesReset':
+    "S'han eliminat els valors personalitzats del tema.",
+  'lumen.account.external.title': 'Llistes externes de sol·licituds',
+  'lumen.account.external.description':
+    'Connecta una llista de seguiment pública d’IMDb, un prestatge de llibres pendents de llegir de Goodreads o el prestatge «Want to Read» de Hardcover. Cada dia es comprova si hi ha títols nous i se sol·liciten d’acord amb els teus permisos i la configuració d’aprovació habitual. Si no es pot sincronitzar des del servidor, pots importar els fitxers CSV exportats d’IMDb.',
+  'lumen.account.external.url': 'URL de la llista pública',
+  'lumen.account.external.add': 'Afegeix una llista',
+  'lumen.account.external.token': 'Testimoni d’accés a l’API de Hardcover',
+  'lumen.account.external.connect': 'Connecta Hardcover',
+  'lumen.account.external.empty': 'No hi ha cap llista externa connectada.',
+  'lumen.account.external.error':
+    'No s’ha pogut actualitzar la llista externa. Torna-ho a provar.',
+  'lumen.account.external.added': 'S’ha afegit la llista externa.',
+  'lumen.account.external.connected':
+    'S’ha connectat Hardcover. Llibres trobats al teu prestatge: {count}.',
+  'lumen.account.external.removed': 'S’ha suprimit la llista externa.',
+  'lumen.account.external.summary':
+    'Sincronització completada: {requested} de sol·licitats, {already} que ja s’havien sol·licitat, {unmatched} que no s’han trobat i {failed} que han fallat.',
+  'lumen.account.external.tooLarge':
+    'El fitxer exportat d’IMDb no pot superar els 5 MB.',
+  'lumen.account.external.import': 'Importa un CSV d’IMDb',
+  'lumen.account.external.sync': 'Sincronitza ara',
+  'lumen.account.external.remove': 'Suprimeix',
+  'lumen.account.external.never': 'Encara no s’ha sincronitzat',
+  'lumen.account.external.imdb': 'Llista de seguiment d’IMDb',
+  'lumen.account.external.csv': 'Llista de seguiment d’IMDb (importació CSV)',
+  'lumen.account.external.goodreads':
+    'Prestatge de llibres pendents de llegir de Goodreads',
+  'lumen.account.external.hardcover': 'Prestatge «Want to Read» de Hardcover',
+  'lumen.account.bookSections.title':
+    'Seccions de llibres i audiollibres a l’inici',
+  'lumen.account.bookSections.description':
+    'Tria quines files de llibres i audiollibres vols mostrar a Descobreix, amaga les que no vulguis veure i ordena-les.',
+  'lumen.account.bookSections.add': 'Afegeix una secció',
+  'lumen.account.bookSections.choose': 'Tria una secció',
+  'lumen.account.bookSections.enabled': 'Mostra a l’inici',
+  'lumen.account.bookSections.up': 'Mou amunt',
+  'lumen.account.bookSections.down': 'Mou avall',
+  'lumen.account.bookSections.empty':
+    'No hi ha cap secció seleccionada. Afegeix-ne una per mostrar llibres a Descobreix.',
+  'lumen.account.bookSections.save': 'Desa les seccions',
+  'lumen.account.bookSections.saved':
+    'S’han desat les seccions de llibres de la pàgina d’inici.',
+  'lumen.account.bookSections.loadFailure':
+    'No s’han pogut carregar les seccions de llibres de la pàgina d’inici.',
+  'lumen.account.bookSections.saveFailure':
+    'No s’han pogut desar les seccions de llibres de la pàgina d’inici.',
+  'lumen.account.bookSections.mismatch':
+    'Les seccions desades no coincideixen amb les seleccionades. Revisa els valors actuals.',
+  'lumen.account.bookSections.option.popular:ebook': 'Llibres populars',
+  'lumen.account.bookSections.option.new:ebook': 'Llibres nous',
+  'lumen.account.bookSections.option.popular:audiobook':
+    'Audiollibres populars',
+  'lumen.account.bookSections.option.new:audiobook': 'Audiollibres nous',
+  'lumen.account.bookSections.option.subject:fantasy:ebook':
+    'Llibres de fantasia',
+  'lumen.account.bookSections.option.subject:mystery:ebook':
+    'Llibres de misteri',
+  'lumen.account.bookSections.option.subject:romance:ebook':
+    'Llibres de novel·la romàntica',
+  'lumen.account.bookSections.option.subject:science_fiction:ebook':
+    'Llibres de ciència-ficció',
+  'lumen.account.bookSections.option.subject:history:ebook':
+    'Llibres d’història',
+  'lumen.account.bookSections.option.subject:biography:ebook':
+    'Llibres de biografies',
+  'lumen.account.bookSections.option.subject:fantasy:audiobook':
+    'Audiollibres de fantasia',
+  'lumen.account.bookSections.option.subject:mystery:audiobook':
+    'Audiollibres de misteri',
+  'lumen.account.bookSections.option.subject:romance:audiobook':
+    'Audiollibres de novel·la romàntica',
+  'lumen.account.bookSections.option.subject:science_fiction:audiobook':
+    'Audiollibres de ciència-ficció',
+  'lumen.account.bookSections.option.subject:history:audiobook':
+    'Audiollibres d’història',
+  'lumen.account.bookSections.option.subject:biography:audiobook':
+    'Audiollibres de biografies',
+  'lumen.discover.audiobookRequested': 'S’ha sol·licitat {title}.',
+  'lumen.discover.audiobookRequestFailed':
+    'No s’ha pogut completar la sol·licitud de l’audiollibre.',
+  'lumen.discover.audiobookLoadFailed':
+    'No s’ha pogut carregar aquesta secció d’audiollibres.',
+  'lumen.discover.requesting': 'S’està sol·licitant…',
+  'lumen.discover.requested': 'Sol·licitat',
+  'lumen.discover.request': 'Sol·licita',
+  'lumen.discover.bookSectionsFailed':
+    'No s’han pogut carregar les prestatgeries personals.',
+  'lumen.tunerr.saveFailed': 'No s’ha pogut desar la configuració de Tunerr.',
+  'lumen.software.saveFailed':
+    'No s’ha pogut desar la configuració d’adquisició de programari.',
+  'lumen.automaticBlocklist.what':
+    'configuració de la llista de bloqueig automàtica',
+  'lumen.automaticBlocklist.keywordIds':
+    'Identificadors de paraules clau de TMDB a la llista de bloqueig',
+  'lumen.automaticBlocklist.find': 'Cerca paraules clau',
+  'lumen.automaticBlocklist.limit':
+    'Límit de pàgines per etiqueta o gènere de la llista de bloqueig',
+  'lumen.automaticBlocklist.limitHelp':
+    'Introdueix un nombre enter entre 0 i 250.',
+  'lumen.automaticBlocklist.genreWhat': 'gèneres',
+  'lumen.music.requestQuotaReached':
+    'Has arribat al límit de sol·licituds de música.',
+  'lumen.music.requestsRemaining':
+    'Et queden {remaining} de {limit} sol·licituds de música.',
+  'lumen.issues.field.releaseDate': 'Data de llançament',
+  'lumen.issues.field.runtime': 'Durada',
+  'lumen.issues.field.createdBy': 'Creat per',
+  'lumen.issues.field.createdDate': 'Data de creació',
+  'lumen.issues.field.description': 'Descripció',
+  'lumen.issues.field.type': 'Tipus',
+  'lumen.issues.field.affectedSeasons': 'Temporades afectades',
+  'lumen.issues.field.status': 'Estat',
+  'lumen.issues.field.details': 'Detalls',
+  'lumen.issues.unavailable': 'No disponible',
+  'lumen.issues.viewDiscussion': 'Mostra la conversa',
+  'lumen.issues.field.firstPublished': 'Primera publicació',
+  'lumen.issues.field.latestIssue': 'Últim número',
+  'lumen.issues.field.pages': 'Pàgines',
+  'lumen.issues.field.issues': 'Incidències',
+  'lumen.issues.mediaUnavailable': 'Informació del contingut no disponible',
+  'lumen.availabilitySubscription.subscribe': "Avisa'm quan estigui disponible",
+  'lumen.availabilitySubscription.unsubscribe':
+    'Desactiva els avisos de disponibilitat',
+  'lumen.availabilitySubscription.subscribed':
+    'Rebràs un avís quan aquest títol estigui disponible.',
+  'lumen.availabilitySubscription.unsubscribed':
+    'Els avisos de disponibilitat estan desactivats.',
+  'lumen.availabilitySubscription.requestEnded':
+    "Ja no hi ha cap sol·licitud activa d'un altre usuari per a aquest títol.",
+  'lumen.availabilitySubscription.updateFailed':
+    "No s'han pogut actualitzar els avisos de disponibilitat. Torna-ho a provar.",
+  'lumen.mediaServerCollections.title': 'Col·leccions de {server}',
+  'lumen.mediaServerCollections.add': 'Afegeix a {name}',
+  'lumen.mediaServerCollections.remove': 'Treu de {name}',
+  'lumen.mediaServerCollections.added': "S'ha afegit a {name}",
+  'lumen.mediaServerCollections.removed': "S'ha tret de {name}",
+  'lumen.mediaServerCollections.updateFailed':
+    "No s'ha pogut confirmar el canvi a la col·lecció. Torna a carregar la pàgina i prova-ho de nou.",
+  'lumen.mediaServerCollections.link':
+    'Primer enllaça el teu compte de {server}.',
+  'lumen.mediaServerCollections.permission':
+    'El teu compte de {server} no té permís per gestionar col·leccions.',
+  'lumen.mediaServerCollections.missing':
+    'Aquesta sèrie no és a la biblioteca de {server} a la qual tens accés.',
+  'lumen.mediaServerCollections.limit':
+    'La llista de col·leccions de {server} és massa llarga per mostrar-la amb seguretat.',
+  'lumen.mediaServerCollections.unavailable':
+    'Les col·leccions no estan disponibles en aquest servidor.',
+  'lumen.mediaServerCollections.empty':
+    'Primer crea una col·lecció a {server}.',
+  'lumen.mediaServerCollections.loading': "S'estan carregant les col·leccions…",
+  'lumen.mediaServerCollections.loadFailed':
+    "No s'han pogut carregar o confirmar les col·leccions.",
+  'lumen.mediaServerCollections.retry': 'Torna a carregar les col·leccions',
+  'lumen.tv.episodeQueue.off': "Cua d'episodis: desactivada",
+  'lumen.tv.episodeQueue.one': "Cua d'episodis: 1 episodi",
+  'lumen.tv.episodeQueue.many': "Cua d'episodis: {count} episodis",
+  'lumen.videoPlayback.open': 'Opcions de reproducció',
+  'lumen.videoPlayback.title': 'Reprodueix la pel·lícula',
+  'lumen.videoPlayback.quality4k': 'Qualitat de reproducció: 4K',
+  'lumen.videoPlayback.qualityHd': 'Qualitat de reproducció: HD',
+  'lumen.videoPlayback.catalog': 'Pel·lícula disponible per reproduir',
+  'lumen.videoPlayback.catalogFailure':
+    "No s'ha pogut carregar l'element per reproduir",
+  'lumen.videoPlayback.devices': 'Dispositius de reproducció',
+  'lumen.videoPlayback.devicesFailure':
+    "No s'han pogut carregar els dispositius de reproducció",
+  'lumen.videoPlayback.retry': 'Torna-ho a provar',
+  'lumen.videoPlayback.unavailable':
+    'No hi ha cap pel·lícula disponible per reproduir en aquesta qualitat.',
+  'lumen.videoPlayback.loadingDevices':
+    "S'estan carregant els dispositius de reproducció…",
+  'lumen.videoPlayback.device': 'Dispositiu',
+  'lumen.videoPlayback.chooseDevice': 'Tria…',
+  'lumen.videoPlayback.starting': 'S’està iniciant…',
+  'lumen.videoPlayback.playOnDevice': 'Reprodueix al dispositiu',
+  'lumen.videoPlayback.noDevices':
+    'No hi ha cap dispositiu de reproducció actiu i autoritzat disponible.',
+  'lumen.videoPlayback.deviceFailure':
+    'No s’ha pogut iniciar la reproducció. Comprova el dispositiu seleccionat.',
+  'lumen.videoPlayback.playlistFailure':
+    'No s’ha pogut crear la llista de reproducció.',
+  'lumen.videoPlayback.started': 'S’ha iniciat la reproducció a {device}.',
+  'lumen.videoPlayback.playlistWarning':
+    'En crear una llista de reproducció, se substituirà la llista «Selecció actual» del servidor multimèdia.',
+  'lumen.videoPlayback.creating': 'S’està creant…',
+  'lumen.videoPlayback.createPlaylist': 'Crea una llista de reproducció',
+  'lumen.videoPlayback.openPlaylist': 'Obre al servidor multimèdia',
+  'lumen.videoPlayback.close': 'Tanca',
+  'lumen.videoPlayback.invalidDevices':
+    'No s’han pogut verificar els dispositius de reproducció.',
+  'lumen.videoPlayback.seriesTitle': 'Reprodueix la sèrie',
+  'lumen.videoPlayback.catalogSeries': 'Episodis reproduïbles',
+  'lumen.videoPlayback.invalidCatalog':
+    'No s’han pogut verificar els elements per reproduir.',
+  'lumen.videoPlayback.episodes': 'Episodis',
+  'lumen.videoPlayback.episodesUnavailable':
+    'No hi ha cap episodi disponible per reproduir en aquesta qualitat.',
+  'lumen.videoPlayback.selectEpisode':
+    'Selecciona com a mínim un episodi que es pugui reproduir.',
+  'lumen.videoPlayback.selectSeason':
+    'Selecciona tots els episodis de {season}',
+  'lumen.issues.openIssues': 'Incidències obertes',
+  'lumen.tvAvailability.title': 'Disponibilitat dels episodis',
+  'lumen.tvAvailability.seasonLabel': 'Temporada per consultar',
+  'lumen.tvAvailability.what': 'disponibilitat dels episodis',
+  'lumen.tvAvailability.loadFailure':
+    'No s’ha pogut carregar la disponibilitat dels episodis',
+  'lumen.tvAvailability.retry': 'Torna-ho a provar',
+  'lumen.tvAvailability.loading': 'S’estan carregant els episodis…',
+  'lumen.tvAvailability.empty': 'No s’ha trobat cap episodi.',
+  'lumen.tvAvailability.noVisibleFile': 'No consta cap fitxer visible',
+  'lumen.tvAvailability.noFile': 'No consta cap fitxer',
+  'lumen.tvAvailability.sourceHd': '{source} HD',
+  'lumen.tvAvailability.source4k': '{source} 4K',
+  'lumen.tvAvailability.sharedHd': 'HD compartit',
+  'lumen.tvAvailability.shared4k': '4K compartit',
+  'lumen.quickRequest.chooseDestination': 'Tria la destinació',
+  'lumen.quickRequest.chooseQuality': 'Tria la qualitat',
+  'lumen.quickRequest.entireSeries': 'Tota la sèrie',
+  'lumen.quickRequest.quotaApproval':
+    'Aquesta sol·licitud supera la teva quota. Pots demanar a un gestor de sol·licituds que l’aprovi.',
+  'lumen.quickRequest.requestAnyway': 'Sol·licita igualment',
+  'lumen.quickRequest.requestApprovalAnyway': 'Demana l’aprovació igualment',
+  'lumen.quickRequest.title': 'Sol·licita {title}',
+  'lumen.gameContent.title': 'Contingut del joc',
+  'lumen.gameContent.contentToRequest': 'Contingut per sol·licitar',
+  'lumen.gameContent.baseGame': 'Joc base',
+  'lumen.gameContent.selectedAddons': 'Complements seleccionats',
+  'lumen.gameContent.completeEdition': 'Edició completa',
+  'lumen.gameContent.inLibrary': 'A la biblioteca',
+  'lumen.gameContent.storyContent': 'Contingut narratiu',
+  'lumen.gameContent.nonStoryContent': 'Contingut no narratiu',
+  'lumen.gameContent.contentTypeUnknown': 'Tipus de contingut desconegut',
+  'lumen.gameContent.itemsMissing':
+    'Falten {count} elements a la teva biblioteca',
+  'lumen.gameContent.itemMissing': 'Falta 1 element a la teva biblioteca.',
+  'lumen.gameContent.loading': 'S’estan comprovant les edicions…',
+  'lumen.gameContent.editionContentsUnknown': 'No se sap què inclou l’edició.',
+  'lumen.gameContent.baseOwned': 'Ja tens el joc base.',
+  'lumen.gameContent.baseNotOwned':
+    'El joc base encara no és a la teva biblioteca.',
+  'lumen.gameContent.requestSummary': 'Què inclou la sol·licitud',
+  'lumen.gameContent.summaryBase': 'Sol·licita el joc base.',
+  'lumen.gameContent.summaryAddons':
+    'Sol·licita el joc base si et falta i també: {titles}.',
+  'lumen.gameContent.summaryChooseAddons':
+    'Tria almenys un complement o selecciona el joc base.',
+  'lumen.gameContent.summaryEdition':
+    'Sol·licita {title} i el contingut que et falta d’aquesta edició.',
+  'lumen.cards.preferenceDescription':
+    'Mostra els títols sota els cartells de pel·lícules, sèries, música i llibres. A la configuració del compte hi ha una opció per a cada tipus de contingut.',
+  'lumen.requestEdit.title': 'Modifica la sol·licitud de {title}',
+  'lumen.requestEdit.askedBy': 'Sol·licitat per {name}',
+  'lumen.requestEdit.seasons': 'Temporades',
+  'lumen.requestEdit.requestedEpisodes': '{count} episodis sol·licitats',
+  'lumen.requestEdit.episodeCount': '{count} episodis',
+  'lumen.requestEdit.approve': 'Aprova',
+  'lumen.requestEdit.save': 'Desa',
+  'lumen.requestEdit.saveAndRetry': 'Desa i torna-ho a provar',
+  'lumen.requestEdit.approved': 'Sol·licitud aprovada',
+  'lumen.requestEdit.changedAndSent':
+    'Sol·licitud modificada i tornada a enviar',
+  'lumen.requestEdit.changed': 'Sol·licitud modificada',
+  'lumen.requestEdit.couldNotChange': 'No s’ha pogut modificar la sol·licitud',
+  'lumen.liveTv.airings': 'Emissions de TV en directe',
+  'lumen.liveTv.checkingGuide': 'S’està consultant la guia…',
+  'lumen.liveTv.unavailable': 'La TV en directe no està disponible.',
+  'lumen.liveTv.guideNotReady':
+    'La guia de TV en directe encara no està disponible.',
+  'lumen.liveTv.checkAgain': 'Torna-ho a comprovar',
+  'lumen.liveTv.noAirings': 'No hi ha cap emissió pròxima d’aquest títol.',
+  'lumen.liveTv.viewOnly':
+    'El teu compte et permet consultar les emissions, però no sol·licitar-ne la gravació.',
+  'lumen.liveTv.seriesSubmitted': 'Sol·licitud de sèrie enviada',
+  'lumen.liveTv.recordSeries': 'Grava la sèrie',
+  'lumen.liveTv.seasonEpisode': 'Temporada {season}, episodi {episode}',
+  'lumen.liveTv.requestSubmitted': 'Sol·licitud enviada',
+  'lumen.liveTv.recordAiring': "Grava l'emissió",
+  'lumen.liveTv.viewRecordings': 'Mostra les gravacions',
+  'lumen.liveTv.findAirings': 'Cerca emissions de TV en directe',
+  'lumen.liveTv.recordingPending':
+    "La sol·licitud de gravació està pendent d'aprovació.",
+  'lumen.liveTv.recordingScheduled': 'Gravació programada.',
+  'lumen.liveTv.recordingFailed': "No s'ha pogut sol·licitar la gravació.",
+  'lumen.continuation.title': 'Continuacions en manga i novel·la',
+  'lumen.continuation.hideSources': 'Amaga les obres originals',
+  'lumen.continuation.findSources': 'Cerca les obres originals',
+  'lumen.continuation.season': 'Temporada',
+  'lumen.continuation.seasonLabel': 'Temporada per trobar la continuació',
+  'lumen.continuation.thisEntry': "Aquesta fitxa d'anime",
+  'lumen.continuation.seasonNumber': 'Temporada {number}',
+  'lumen.continuation.sourceMaterial': 'obra original',
+  'lumen.continuation.searching': "S'està cercant l'obra original…",
+  'lumen.continuation.noSource':
+    "No s'ha trobat cap obra original per a aquesta temporada.",
+  'lumen.continuation.ordered':
+    "Les temporades es fan correspondre segons l'ordre d'estrena.",
+  'lumen.continuation.novel': 'Novel·la',
+  'lumen.continuation.manga': 'Manga',
+  'lumen.continuation.confidence': 'Grau de confiança: {confidence}',
+  'lumen.continuation.confidence.high': 'alt',
+  'lumen.continuation.confidence.moderate': 'moderat',
+  'lumen.continuation.confidence.low': 'baix',
+  'lumen.continuation.seasonEndsAt': 'La temporada acaba a {position}.',
+  'lumen.continuation.seasonEndUnknown': 'No se sap on acaba la temporada.',
+  'lumen.continuation.estimated': 'Punt de continuació estimat',
+  'lumen.continuation.continueAt': 'Continua a',
+  'lumen.continuation.estimateHint':
+    "L'estimació es basa en el punt on acaba la temporada. El catàleg no indica on comença la continuació.",
+  'lumen.continuation.volumeUnconfirmed':
+    "No s'ha confirmat en quin volum continua.",
+  'lumen.continuation.translationPending': 'Traducció pendent',
+  'lumen.continuation.available': 'Disponible',
+  'lumen.continuation.inLanguage': 'en {language}',
+  'lumen.continuation.evidence': 'Proves de la coincidència',
+  'lumen.continuation.searchFor': 'Cerca {title}',
+  'lumen.continuation.volume': 'Volum {number}',
+  'lumen.continuation.chapter': 'Capítol {number}',
+  'lumen.continuation.target.start': 'Comença pel principi',
+  'lumen.continuation.target.continuation': 'Obre el volum següent',
+  'lumen.continuation.target.series': 'Obre l’obra original',
+  'lumen.managedPermissions.adminWarning':
+    'Els administradors tenen tots els permisos.',
+  'lumen.managedPermissions.ageGate': 'Restricció d’edat',
+  'lumen.managedPermissions.ageGate.default':
+    'Fes servir el valor predeterminat del servidor',
+  'lumen.managedPermissions.ageGate.restricted': 'Amb restricció',
+  'lumen.managedPermissions.ageGate.unrestricted': 'Sense restricció',
+  'lumen.managedPermissions.confirmBody':
+    'Els permisos nous s’apliquen immediatament.',
+  'lumen.managedPermissions.confirmTitle': 'Vols desar els permisos de {name}?',
+  'lumen.managedPermissions.delegationWarning':
+    'Aquest compte té permisos que no formen part dels que t’han delegat.',
+  'lumen.managedPermissions.destinationsLabel':
+    'Destinacions de les sol·licituds',
+  'lumen.managedPermissions.goBack': 'Torna enrere',
+  'lumen.managedPermissions.groupLabel': 'Permisos explícits',
+  'lumen.managedPermissions.loadFailure':
+    'No s’han pogut carregar els permisos',
+  'lumen.managedPermissions.loading': 'S’estan carregant els permisos…',
+  'lumen.managedPermissions.radarrLoadFailure':
+    'No s’han pogut carregar les destinacions de Radarr',
+  'lumen.managedPermissions.retry': 'Torna-ho a provar',
+  'lumen.managedPermissions.save': 'Desa els permisos',
+  'lumen.managedPermissions.saveFailure': 'No s’han pogut desar els permisos.',
+  'lumen.managedPermissions.saved': 'S’han desat els permisos.',
+  'lumen.managedPermissions.sonarrLoadFailure':
+    'No s’han pogut carregar les destinacions de Sonarr',
+  'lumen.managedPermissions.title': 'Permisos explícits',
+  'lumen.permissions.group.4k': '4K',
+  'lumen.permissions.group.administration': 'Administració',
+  'lumen.permissions.group.auto-approve': 'Aprovació automàtica',
+  'lumen.permissions.group.auto-request-from-watchlists':
+    'Sol·licituds automàtiques des de les llistes de pendents',
+  'lumen.permissions.group.issues-and-visibility': 'Incidències i visibilitat',
+  'lumen.permissions.group.other': 'Altres',
+  'lumen.permissions.group.requests': 'Sol·licituds',
+  'lumen.accessibility.chooseEdition': 'Tria una edició',
+  'lumen.accessibility.chooseSeasons': 'Tria les temporades',
+  'lumen.accessibility.browseGenre': 'Explora {name}',
+  'lumen.accessibility.browseMoviesFromCompany':
+    'Explora les pel·lícules de {name}',
+  'lumen.accessibility.browseSeriesFromCompany': 'Explora les sèries de {name}',
+  'lumen.accessibility.loading': 'S’està carregant',
+  'lumen.accessibility.read': 'Llegeix',
+  'lumen.accessibility.readInKavita': 'Llegeix {title} a Kavita',
+  'lumen.accessibility.requestAnotherNarrator': 'Sol·licita un altre narrador',
+  'lumen.accessibility.scrollBack': 'Desplaça’t enrere',
+  'lumen.accessibility.scrollForward': "Desplaça't cap endavant",
+  'lumen.collectionDetail.added':
+    "S'ha afegit la col·lecció a la llista de bloqueig.",
+  'lumen.collectionDetail.blockedCount':
+    '{blocked} de {total} a la llista de bloqueig',
+  'lumen.collectionDetail.blocklist': 'Bloqueja la col·lecció',
+  'lumen.collectionDetail.blocklistExplanation':
+    "Es bloquejaran les noves sol·licituds de totes les pel·lícules d'aquesta col·lecció.",
+  'lumen.collectionDetail.changeUnconfirmed':
+    "No s'ha pogut confirmar el canvi. Comprova la col·lecció abans de tornar-ho a provar.",
+  'lumen.collectionDetail.checkFailure':
+    "No s'ha pogut comprovar el servidor multimèdia.",
+  'lumen.collectionDetail.checkingLibraries':
+    "S'estan comprovant les biblioteques del servidor multimèdia…",
+  'lumen.collectionDetail.confirmBlocklist':
+    'Vols afegir aquesta col·lecció a la llista de bloqueig?',
+  'lumen.collectionDetail.confirmUnblock':
+    'Vols desbloquejar aquesta col·lecció?',
+  'lumen.collectionDetail.item': 'aquesta col·lecció',
+  'lumen.collectionDetail.loadFailure':
+    "No s'ha pogut carregar aquesta col·lecció",
+  'lumen.collectionDetail.loading': "S'està carregant la col·lecció…",
+  'lumen.collectionDetail.mediaServerCollection':
+    'Col·lecció del servidor multimèdia',
+  'lumen.collectionDetail.mediaServerLibraries':
+    'biblioteques del servidor multimèdia',
+  'lumen.collectionDetail.movieCount': '{count} pel·lícules',
+  'lumen.collectionDetail.movies': 'Pel·lícules',
+  'lumen.collectionDetail.noMovies': 'No hi ha cap pel·lícula a la llista.',
+  'lumen.collectionDetail.notFound': "No s'ha trobat la col·lecció.",
+  'lumen.collectionDetail.oneMovie': '{count} pel·lícula',
+  'lumen.collectionDetail.removed':
+    "S'ha tret la col·lecció de la llista de bloqueig.",
+  'lumen.collectionDetail.retry': 'Torna-ho a provar',
+  'lumen.collectionDetail.serverUnsupported':
+    'Aquest servidor multimèdia no admet canvis a les col·leccions.',
+  'lumen.collectionDetail.unblock': 'Desbloqueja la col·lecció',
+  'lumen.collectionDetail.unblockExplanation':
+    "Es trauran de la llista de bloqueig totes les pel·lícules d'aquesta col·lecció, incloses les que s'han bloquejat individualment.",
+  'lumen.collectionDetail.verifyFailure':
+    "No s'ha pogut verificar aquesta col·lecció al servidor multimèdia.",
+  'lumen.collectionDetail.watchTrailer': 'Mira el tràiler',
+  'lumen.requestFiles.audiobook': 'Audiollibre',
+  'lumen.requestFiles.availableRequests': 'sol·licituds disponibles',
+  'lumen.requestFiles.checking':
+    "S'està comprovant si hi ha fitxers per descarregar…",
+  'lumen.requestFiles.checkingRequests':
+    "S'estan comprovant les teves sol·licituds…",
+  'lumen.requestFiles.close': 'Tanca',
+  'lumen.requestFiles.dialogLabel':
+    'Descarrega els fitxers de les sol·licituds',
+  'lumen.requestFiles.downloadAudiobook': "Descarrega l'audiollibre",
+  'lumen.requestFiles.downloadEbook': 'Descarrega el llibre electrònic',
+  'lumen.requestFiles.ebook': 'Llibre electrònic',
+  'lumen.requestFiles.item': 'fitxers de les sol·licituds',
+  'lumen.requestFiles.loadFailure':
+    "No s'han pogut carregar els fitxers de les sol·licituds",
+  'lumen.requestFiles.none': "No s'ha trobat cap fitxer per descarregar.",
+  'lumen.requestFiles.request': 'Sol·licitud',
+  'lumen.requestFiles.requestNumber': 'Sol·licitud núm. {id}',
+  'lumen.requestFiles.requestsLoadFailure':
+    "No s'han pogut carregar les sol·licituds disponibles",
+  'lumen.requestFiles.retry': 'Torna-ho a comprovar',
+  'lumen.requestFiles.sourcesFailed': "No s'han pogut comprovar algunes fonts.",
+  'lumen.requestFiles.title': 'Baixa els fitxers',
+  'lumen.detail.serverLoadFailed':
+    "No s'han pogut carregar els servidors de sol·licituds.",
+  'lumen.detail.serverSettingsFailed':
+    "No s'han pogut carregar les opcions de sol·licitud de {service}. Comprova el servei i torna-ho a provar.",
+  'lumen.requests.row.comicProgress': '{owned} de {total} a la biblioteca',
+  'lumen.requests.row.partlyInLibrary': 'Parcialment a la biblioteca',
+  'lumen.requests.row.complete': 'Complet',
+  'lumen.requests.row.inLibrary': 'A la biblioteca',
+  'lumen.requests.row.fourKOn': 'En 4K a {server}',
+  'lumen.requests.row.onServer': 'A {server}',
+  'lumen.requests.row.waitingApproval': "Pendent d'aprovació",
+  'lumen.requests.row.requested': 'Sol·licitat',
+  'lumen.requests.row.approved': 'Aprovat',
+  'lumen.requests.row.searching': "S'està cercant",
+  'lumen.requests.row.queued': 'En cua',
+  'lumen.requests.row.downloading': "S'està baixant",
+  'lumen.requests.row.downloadingPercent': "S'està baixant ({percent} %)",
+  'lumen.requests.row.importing': "S'està important",
+  'lumen.requests.row.differentEdition':
+    'Hi ha una altra edició a la biblioteca',
+  'lumen.requests.row.checkingLibrary': "S'està comprovant la biblioteca",
+  'lumen.requests.row.failed': "No s'ha pogut obtenir",
+  'lumen.requests.row.declined': 'Rebutjat',
+  'lumen.requests.row.cancelled': 'Cancel·lat',
+  'lumen.requests.row.unavailable': 'No disponible',
+  'lumen.requests.row.statusUnavailable': 'Estat no disponible',
+  'lumen.requests.row.partlyOnServer': 'Parcialment a {server}',
+  'lumen.people.externalLinks': 'Enllaços externs',
+  'lumen.people.showMoreBiography': 'Mostra més de la biografia',
+  'lumen.people.showLessBiography': 'Mostra menys de la biografia',
+  'lumen.collectionMetadata.cast': 'Repartiment',
+  'lumen.collectionMetadata.crew': 'Equip tècnic',
+  'lumen.collectionMetadata.subjectTags': 'Etiquetes temàtiques',
+  'lumen.collectionMetadata.loading':
+    "S'estan carregant els detalls de la col·lecció…",
+  'lumen.collectionMetadata.loadFailure':
+    "No s'han pogut carregar els detalls de la col·lecció.",
+  'lumen.collectionMetadata.partialFailure':
+    "No s'han pogut carregar alguns detalls de les pel·lícules.",
+  'lumen.collectionMetadata.retry': 'Torna-ho a provar',
+  'lumen.collectionMetadata.noCredits': 'No hi ha crèdits disponibles.',
+  'lumen.collectionMetadata.noTags':
+    'No hi ha etiquetes temàtiques disponibles.',
+  'lumen.music.ratings': 'Valoracions',
+  'lumen.music.ratingsFailed': "No s'han pogut carregar les valoracions.",
+  'lumen.music.ratingUnavailable': '{source}: no disponible temporalment',
+  'lumen.music.ratingScore': '{source}: {score}/{scale} amb {votes} vots',
+  'lumen.music.noRating': '{source}: cap valoració disponible',
+  'lumen.music.editionCompare': 'Compara edicions',
+  'lumen.music.editionRequested': "S'ha sol·licitat {title}.",
+  'lumen.music.editionRequestFailed':
+    "No s'ha pogut sol·licitar aquesta edició.",
+  'lumen.music.editionTrackCount': '{count} pistes',
+  'lumen.music.extraTracks': 'Pistes addicionals: {tracks}',
+  'lumen.music.missingTracks': 'Pistes que falten: {tracks}',
+  'lumen.music.requestEdition': 'Sol·licita aquesta edició',
+  'lumen.music.editionMasteringNote':
+    "La masterització pot variar d'una edició a una altra; la llista de pistes per si sola no determina la qualitat del so.",
+  'lumen.music.edition.standard': 'Estàndard',
+  'lumen.music.edition.deluxe': 'De luxe',
+  'lumen.music.edition.remaster': 'Remasteritzada',
+  'lumen.music.edition.expanded': 'Ampliada',
+  'lumen.music.edition.anniversary': "D'aniversari",
+  'lumen.music.edition.other': 'Altres',
+  'lumen.music.health.button': 'Estat de la biblioteca',
+  'lumen.music.health.title': 'Estat de la biblioteca',
+  'lumen.music.health.loading': "S'està comprovant la biblioteca musical…",
+  'lumen.music.health.loadFailed':
+    "No s'ha pogut carregar l'estat d'aquest àlbum a la biblioteca.",
+  'lumen.music.health.retry': 'Torna-ho a provar',
+  'lumen.music.health.none':
+    "No s'ha trobat cap incidència oberta per a aquest àlbum.",
+  'lumen.music.health.severity': 'Gravetat',
+  'lumen.music.health.status': 'Estat',
+  'lumen.music.health.fixable': 'Es pot corregir automàticament',
+  'lumen.music.health.starting': "S'està iniciant…",
+  'lumen.music.health.fixAll': 'Corregeix {count} incidències amb Soulseek',
+  'lumen.music.health.started':
+    "S'ha iniciat la correcció de {count} incidències.",
+  'lumen.music.health.failed':
+    "No s'ha pogut iniciar la reparació de la biblioteca.",
+  'lumen.music.health.SuspectedTranscode': 'Possible transcodificació',
+  'lumen.music.health.NonCanonicalVariant': 'Variant no canònica',
+  'lumen.music.health.TrackNotInTaggedRelease':
+    "La pista no forma part de l'edició indicada a les etiquetes",
+  'lumen.music.health.MissingTrackInRelease': 'Falta una pista',
+  'lumen.music.health.CorruptedFile': 'Fitxer malmès',
+  'lumen.music.health.MissingMetadata': 'Falten metadades',
+  'lumen.music.health.MultipleVariants': 'Diverses variants',
+  'lumen.music.health.WrongDuration': 'Durada incorrecta',
+  'lumen.music.health.fixOne': 'Resol 1 incidència amb Soulseek',
+  'lumen.videoRating.critics': 'Crítica de Rotten Tomatoes',
+  'lumen.videoRating.audience': 'Públic de Rotten Tomatoes',
+  'lumen.videoRating.imdb': 'IMDb',
+  'lumen.videoRating.metacritic': 'Metacritic',
+  'lumen.videoRating.trakt': 'Trakt',
+  'lumen.videoRating.tmdb': 'TMDB',
+  'lumen.videoRating.criticsShort': 'C',
+  'lumen.videoRating.audienceShort': 'P',
+  'lumen.videoRating.heading': 'Valoracions',
+  'lumen.videoRating.showForTitle': 'Mostra les valoracions de {title}',
+  'lumen.videoRating.close': 'Tanca les valoracions',
+  'lumen.videoRating.loading': "S'estan carregant les valoracions…",
+  'lumen.videoRating.unavailable': 'No hi ha valoracions disponibles',
+  'lumen.videoRating.loadFailed': "No s'han pogut carregar les valoracions.",
+  'lumen.manageVideo.downloadClient': 'Client: {name}',
+  'lumen.manageVideo.liveSeeds': 'Sembradors: {count}',
+  'lumen.admin.dest.aurral': "Serveis d'Aurral",
+  'lumen.collectors.unavailableSocial':
+    'Cal activar la federació social per accedir a les seleccions dels col·leccionistes.',
+  'lumen.music.all': 'Tot',
+  'lumen.music.artists': 'Artistes',
+  'lumen.music.browseCatalog': 'Explora el catàleg',
+  'lumen.music.genres': 'Gèneres',
+  'lumen.music.genresArtists': 'Artistes de {genre}',
+  'lumen.music.newReleases': 'Novetats discogràfiques',
+  'lumen.music.noGenreMatches': "No s'ha trobat cap artista d'aquest gènere.",
+  'lumen.music.noRequests': 'Encara no hi ha cap sol·licitud de música.',
+  'lumen.music.noResults': 'Prova amb un altre artista, àlbum o cançó.',
+  'lumen.music.noResultsTitle': 'Cap resultat',
+  'lumen.music.requestSong': 'Sol·licita la cançó',
+  'lumen.music.requestTrack': 'Sol·licita la pista',
+  'lumen.music.requestingTrack': "S'està enviant la sol·licitud…",
+  'lumen.music.requestedSongToast': "S'ha sol·licitat {title}",
+  'lumen.music.requestSongFailed': "No s'ha pogut sol·licitar aquesta cançó.",
+  'lumen.music.requestStatus.searching': 'En cerca',
+  'lumen.music.requestStatus.declined': 'Rebutjada',
+  'lumen.music.requestStatus.failed': 'Fallida',
+  'lumen.music.requestStatus.cancelled': 'Cancel·lada',
+  'lumen.music.searchPlaceholderAurral': 'Cerca cançons, àlbums i artistes…',
+  'lumen.music.seeAllSongs': 'Mostra totes les cançons',
+  'lumen.music.shortcuts': 'Dreceres de música',
+  'lumen.music.singlesEps': 'Senzills i EP',
+  'lumen.music.songs': 'Cançons',
+  'lumen.music.subtitleAurral':
+    "Sol·licita un àlbum i Aurral l'afegirà a la teva biblioteca musical.",
+  'lumen.music.topResult': 'Resultat principal',
+  'lumen.music.topSongs': 'Cançons més populars',
+  'lumen.music.trendingArtists': 'Artistes de moda',
+  'lumen.music.trendingSongs': 'Cançons de moda',
+  'lumen.music.type.album': 'Àlbum',
+  'lumen.music.type.artist': 'Artista',
+  'lumen.music.type.song': 'Cançó',
+  'lumen.music.viewAll': 'Mostra-ho tot',
+  'lumen.music.yourRequests': 'Les teves sol·licituds de música',
+  'lumen.requests.openInAurral': 'Obre a Aurral',
+  'lumen.requests.openTrackRequests': 'Obre les sol·licituds de cançons',
+  'lumen.shell.searchMusic': 'Cerca àlbums i artistes…',
+  'lumen.songIdentify.unavailable':
+    'Per identificar cançons, cal que un administrador connecti slskdN.',
+  'lumen.songIdentify.unavailableAurral':
+    'No es poden identificar cançons fins que un administrador activi les sol·licituds de cançons a Aurral.',
+  'lumen.trackRequests.unavailable':
+    'No es poden sol·licitar cançons fins que un administrador connecti Aurral o slskdN.',
+  'lumen.trackRequests.unavailableAurral':
+    'No es poden sol·licitar cançons fins que un administrador activi aquesta funció a Aurral.',
+  'lumen.podcasts.allCategories': 'Totes',
+  'lumen.podcasts.becauseGenre': 'Més pòdcasts de la categoria {genre}',
+  'lumen.podcasts.categories': 'Categories',
+  'lumen.podcasts.downloadingNow': "S'està descarregant",
+  'lumen.podcasts.downloads': 'Descàrregues',
+  'lumen.podcasts.followFailed': "No s'ha pogut seguir aquest pòdcast.",
+  'lumen.podcasts.followHelpPreview':
+    "Si segueixes el pòdcast, s'afegirà als teus pòdcasts i se'n descarregaran els 3 episodis més recents i els nous a mesura que es publiquin. També pots descarregar només els episodis que vulguis.",
+  'lumen.podcasts.followTitle': 'Vols seguir {title}?',
+  'lumen.podcasts.followedToast': 'Ara segueixes {title}',
+  'lumen.podcasts.inYourPodcasts': 'Als teus pòdcasts',
+  'lumen.podcasts.newEpisodes': 'Episodis nous',
+  'lumen.podcasts.notSetUp': 'Els pòdcasts encara no estan configurats',
+  'lumen.podcasts.notSetUpHelp':
+    'Cal una biblioteca de pòdcasts a Audiobookshelf.',
+  'lumen.podcasts.searchPlaceholder2': 'Cerca pòdcasts per nom o tema…',
+  'lumen.podcasts.sections': 'Seccions de pòdcasts',
+  'lumen.podcasts.subscribeBody':
+    'Ara es descarregaran els 3 episodis més recents. Els nous es descarregaran a mesura que es publiquin. Després podràs triar episodis més antics.',
+  'lumen.podcasts.title': 'Pòdcasts',
+  'lumen.podcasts.topInGenre': 'Els més populars de la categoria {genre}',
+  'lumen.podcasts.topPodcasts': 'Pòdcasts més populars',
+  'lumen.podcasts.unavailable': 'No s’han pogut carregar els pòdcasts',
+  'lumen.podcasts.waiting': 'En espera',
+  'lumen.podcasts.welcomeBody':
+    'Segueix un programa i els episodis nous es baixaran automàticament. Fes una cerca a dalt o comença per les classificacions de sota.',
+  'lumen.podcasts.welcomeTitle': 'Troba alguna cosa per escoltar',
+  'lumen.podcasts.yourShows': 'Els teus programes',
+  'lumen.music.discover': 'Descobreix',
+  'lumen.music.activity': 'Activitat',
+  'lumen.podcasts.openAbs': 'Obre Audiobookshelf',
+  'lumen.podcasts.inLibrary': 'Als teus pòdcasts',
+  'lumen.podcasts.episodeCount': '{count} episodis',
+  'lumen.podcasts.followingShort': 'Seguint',
+  'lumen.podcasts.downloadedShort': '{count} de baixats',
+  'lumen.podcasts.keepTyping': 'Continua escrivint per cercar pòdcasts.',
+  'lumen.podcasts.tryAnother': 'Prova amb un altre nom o tema.',
+  'lumen.podcasts.moreShows': 'Més programes',
+  'lumen.podcasts.shows': 'Programes',
+  'lumen.podcasts.openShow': 'Obre el programa',
+  'lumen.podcasts.openShowInAbs': 'Obre {title} a Audiobookshelf',
+  'lumen.podcasts.empty': 'Encara no tens cap pòdcast',
+  'lumen.podcasts.emptyHelp2':
+    'Troba un programa a Descobreix o fes una cerca. Si el segueixes, els episodis nous es baixaran automàticament.',
+  'lumen.podcasts.filterShows': 'Filtra els teus programes',
+  'lumen.podcasts.sortAdded': 'Afegits recentment',
+  'lumen.podcasts.sortTitle': 'Títol',
+  'lumen.podcasts.noShowMatch':
+    'Cap dels teus programes no coincideix amb el filtre.',
+  'lumen.podcasts.nothingDownloading': 'No hi ha cap descàrrega en curs',
+  'lumen.podcasts.nothingDownloadingHelp':
+    'Aquí hi veuràs els episodis que triïs baixar i els nous dels programes que segueixes mentre es baixen.',
+  'lumen.podcasts.downloadingCount': 'Baixant-ne {count}',
+  'lumen.podcasts.played': 'Escoltat',
+  'lumen.podcasts.moreFailed': 'No s’han pogut carregar més episodis.',
+  'lumen.podcasts.alreadyHaveAll': 'Ja tens tots els episodis',
+  'lumen.podcasts.queued': 'S’estan baixant {count} episodis',
+  'lumen.podcasts.getAllFailed': 'No s’han pogut baixar els episodis.',
+  'lumen.podcasts.notInFeed': 'Aquest episodi ja no és al canal',
+  'lumen.podcasts.alreadyHave': 'Ja tens aquest episodi',
+  'lumen.podcasts.queuedOne': 'S’està baixant 1 episodi',
+  'lumen.podcasts.getFailed': 'No s’ha pogut baixar aquest episodi.',
+  'lumen.podcasts.removePlayedOn':
+    'Els episodis escoltats se suprimiran quan hi hagi 4 episodis més nous, tret que algú encara els estigui escoltant',
+  'lumen.podcasts.removePlayedOff': 'Es conservaran els episodis escoltats',
+  'lumen.podcasts.autoFailed': 'No s’ha pogut canviar aquesta opció.',
+  'lumen.podcasts.removedShowToast': 'S’ha eliminat {title}',
+  'lumen.podcasts.unfollowedToast': 'Has deixat de seguir {title}',
+  'lumen.podcasts.removedFromShowsToast': 'Has suprimit {title}',
+  'lumen.podcasts.removeFailed': "No s'ha pogut suprimir el pòdcast.",
+  'lumen.podcasts.back': 'Torna als pòdcasts',
+  'lumen.podcasts.oneDownloaded': '1 episodi descarregat',
+  'lumen.podcasts.downloadedCount': '{count} episodis descarregats',
+  'lumen.podcasts.listen': 'Escolta a Audiobookshelf',
+  'lumen.podcasts.following': 'Seguint',
+  'lumen.podcasts.removeFromShows': 'Treu dels meus pòdcasts',
+  'lumen.podcasts.followHelpOn':
+    'Els episodis nous es descarreguen automàticament quan es publiquen. Prem «Seguint» per deixar de seguir el pòdcast.',
+  'lumen.podcasts.followHelpOff':
+    'Segueix el pòdcast per descarregar els episodis nous quan es publiquin.',
+  'lumen.podcasts.removePlayed': 'Suprimeix els episodis escoltats',
+  'lumen.podcasts.removePlayedHelp':
+    "Els episodis que algú ha acabat d'escoltar se suprimeixen quan ja s'han descarregat 4 episodis més nous. Es conserven els que ningú no ha acabat d'escoltar i els que algú encara està escoltant.",
+  'lumen.podcasts.episodes': 'Episodis',
+  'lumen.podcasts.noEpisodes':
+    "Encara no hi ha cap episodi descarregat. Tria'n a la llista de sota.",
+  'lumen.podcasts.moreEpisodes': 'Més episodis per descarregar',
+  'lumen.podcasts.getLatest': 'Descarrega els {count} més recents',
+  'lumen.podcasts.getAll': "Descarrega'ls tots ({count})",
+  'lumen.podcasts.removePlayedTitle':
+    'Vols suprimir els episodis escoltats de {title}?',
+  'lumen.podcasts.removePlayedBody':
+    "Els episodis que algú ha acabat d'escoltar se suprimeixen d'Audiobookshelf quan ja s'han descarregat 4 episodis més nous, tret que algú altre encara els estigui escoltant. Pots tornar a descarregar els episodis suprimits des de la llista de sota.",
+  'lumen.podcasts.turnOn': 'Activa',
+  'lumen.podcasts.getAllTitle': 'Vols descarregar tots els episodis ({count})?',
+  'lumen.podcasts.getAllBody':
+    "Tots els episodis de {title} que encara no hi són es descarregaran a Audiobookshelf, del més nou al més antic. Si el pòdcast té molts episodis, la descàrrega pot trigar força i ocupar molt d'espai.",
+  'lumen.podcasts.getAllConfirm': "Descarrega'ls tots",
+  'lumen.podcasts.unfollowTitle': 'Vols deixar de seguir {title}?',
+  'lumen.podcasts.unfollowLastBody':
+    "Com que ningú més segueix aquest pòdcast, se suprimirà d'Audiobookshelf per a tothom, juntament amb els episodis descarregats.",
+  'lumen.podcasts.unfollowSharedBody':
+    'El pòdcast desapareixerà de la teva llista, però es mantindrà a Audiobookshelf perquè altres persones encara el segueixen.',
+  'lumen.podcasts.unfollowRemove': 'Deixa de seguir i suprimeix',
+  'lumen.podcasts.removeFromShowsTitle':
+    'Vols treure {title} dels teus pòdcasts?',
+  'lumen.podcasts.removeLastBody':
+    "Com que ningú més té aquest pòdcast, se suprimirà d'Audiobookshelf per a tothom, juntament amb els episodis descarregats.",
+  'lumen.podcasts.removeSharedBody':
+    'Altres persones encara tenen el pòdcast a la seva llista, així que es mantindrà a Audiobookshelf.',
+  'lumen.podcasts.removeConfirm': 'Suprimeix',
+  'lumen.podcasts.noFeed': "Falta l'enllaç del pòdcast.",
+  'lumen.podcasts.notInLibraryAskAdmin':
+    'Aquest pòdcast encara no és a la teva llista. Algú que gestioni els pòdcasts el pot seguir per tu.',
+  'lumen.podcasts.feedFailed': "No s'ha pogut carregar el pòdcast.",
+  'lumen.podcasts.addedNoDownloads':
+    "S'ha afegit {title}, però no s'ha pogut iniciar la descàrrega dels episodis. Torna-ho a provar des de la pàgina del pòdcast.",
+  'lumen.podcasts.followedNoDownloads':
+    "Ara segueixes {title}, però no s'ha pogut iniciar la descàrrega dels primers episodis. Tria'ls a la llista.",
+  'lumen.podcasts.notInYourPodcasts': 'No és a la teva llista de pòdcasts',
+  'lumen.podcasts.cannotSubscribe':
+    'Demana a un administrador que afegeixi aquest pòdcast',
+  'lumen.podcasts.getAllEpisodes': 'Descarrega tots els episodis',
+  'lumen.podcasts.latestEpisodes': 'Últims episodis',
+  'lumen.podcasts.getAllPreviewBody':
+    'El pòdcast s’afegeix i tots els episodis es baixen a Audiobookshelf. Els episodis nous només es baixaran si segueixes el pòdcast. Si té molts episodis, la baixada pot trigar força i ocupar molt d’espai.',
+  'lumen.music.player.shelf': 'Aplicació Shelf',
+  'lumen.music.playOpensIn': 'La reproducció s’obre a: {app}',
+  'lumen.music.player.aurralHelp':
+    'Obre la cançó o l’àlbum a Aurral. Cada vegada que prems «Reprodueix», es fa servir la mateixa pestanya d’Aurral perquè la música continuï sonant mentre navegues.',
+  'lumen.music.player.aurralMissing':
+    'Encara no s’ha configurat l’adreça web d’Aurral a SeerrNG.',
+  'lumen.music.player.plexHelp':
+    'Fa la cerca a Plex reutilitzant la mateixa pestanya.',
+  'lumen.music.player.shelfHelp':
+    'L’aplicació mòbil de Shelf. Estarà disponible quan l’aplicació pugui obrir enllaços.',
+  'lumen.music.whenYouPressPlay': 'Quan prems «Reprodueix»',
+  'lumen.music.playHandoff':
+    'Lumen obre les cançons que ja tens a la teva aplicació de música. La tria es desa al teu compte.',
+  'lumen.music.musicApp': 'Aplicació de música',
+  'lumen.music.comingSoon': 'Pròximament',
+  'lumen.music.previews': 'Fragments de 30 segons',
+  'lumen.music.previewsHelp':
+    'Escolta un fragment de les cançons que encara no tens abans d’aconseguir-les.',
+  'lumen.music.pausePreview': 'Posa en pausa el fragment de «{title}»',
+  'lumen.music.playPreview': 'Escolta un fragment de «{title}»',
+  'lumen.music.noPreview': 'No hi ha cap fragment disponible d’aquesta cançó',
+  'lumen.music.preview30': 'Fragment de 30 segons',
+  'lumen.music.previewPlayer': 'Reproductor de fragments',
+  'lumen.music.previewWord': 'Fragment',
+  'lumen.music.previewProgress': 'Progrés de la reproducció del fragment',
+  'lumen.music.closePreview': 'Tanca el fragment',
+  'lumen.music.playIn': 'Reprodueix «{title}» a {app}',
+  'lumen.music.play': 'Reprodueix',
+  'lumen.common.done': 'Fet',
+  'lumen.music.downloaded': 'Baixat',
+  'lumen.music.queued': 'A la cua',
+  'lumen.music.yourRequest': 'Sol·licitat',
+  'lumen.music.sort.artist': 'Artista',
+  'lumen.music.sort.album': 'Àlbum',
+  'lumen.music.sort.released': 'Data de publicació',
+  'lumen.music.sort.plays': 'Més reproduïts',
+  'lumen.music.sortBy': 'Ordena',
+  'lumen.music.libraryFilter': 'Filtra',
+  'lumen.music.libraryFilterAlbums': 'Àlbum, artista o cançó',
+  'lumen.music.libraryFilterArtists': 'Nom de l’artista',
+  'lumen.music.albumTotal': '{count} àlbums',
+  'lumen.music.artistTotal': '{count} artistes',
+  'lumen.music.openInAurral': 'Obre a Aurral',
+  'lumen.music.libraryUnavailable': 'No s’ha pogut carregar la teva biblioteca',
+  'lumen.music.libraryNoMatch':
+    'No hi ha res a la teva biblioteca que coincideixi amb «{filter}».',
+  'lumen.music.libraryEmpty': 'Encara no hi ha res a la teva biblioteca.',
+  'lumen.music.activityUnavailable': "No s'han pogut carregar les descàrregues",
+  'lumen.music.downloadingNow': 'En curs',
+  'lumen.music.nothingDownloading': "Ara mateix no s'està baixant res.",
+  'lumen.music.upNext': 'A continuació ({count})',
+  'lumen.music.queueEmpty': 'No hi ha res a la cua.',
+  'lumen.music.moreQueued': 'Hi ha {count} descàrregues més a la cua.',
+  'lumen.music.failedDownloads': 'Descàrregues fallides ({count})',
+  'lumen.music.recentlyDownloaded': 'Descàrregues recents',
+  'lumen.music.showAllCount': "Mostra'n els {count}",
+  'lumen.music.nothingYet': 'Encara no hi ha res.',
+  'lumen.music.playlist': 'Llista de reproducció',
+  'lumen.music.ownedOfTotal': '{owned} de {total} cançons a la teva biblioteca',
+  'lumen.music.songsOwned': 'Cançons a la biblioteca',
+  'lumen.music.libraryMoreFailed': "No se n'han pogut carregar més.",
+  'lumen.music.getAlbumNamed': 'Obtén {title}',
+  'lumen.music.get': 'Obtén',
+  'lumen.music.searchResults': 'Resultats de la cerca',
+  'lumen.music.keepTyping': 'Continua escrivint per cercar…',
+  'lumen.music.noResultsFor': "No s'ha trobat cap resultat per a «{query}»",
+  'lumen.music.noResultsHelp':
+    "Comprova que ho hagis escrit bé o prova de cercar només l'artista o el títol de la cançó.",
+  'lumen.music.recentSearches': 'Cerques recents',
+  'lumen.music.showingResultsFor': 'Es mostren els resultats de «{query}»',
+  'lumen.music.searchDegraded':
+    "Ara mateix, la cerca d'artistes i àlbums és limitada i pot ser que hi faltin alguns resultats.",
+  'lumen.music.openPlaylist': 'Obre aquesta llista de reproducció',
+  'lumen.music.importThisPlaylist': 'Importa aquesta llista de reproducció',
+  'lumen.music.fromYourLink': 'Del teu enllaç',
+  'lumen.music.type.playlist': 'Llista de reproducció',
+  'lumen.music.moreSongs': 'Més cançons',
+  'lumen.music.inYourLibrary': 'A la teva biblioteca',
+  'lumen.music.sections': 'Seccions de música',
+  'lumen.music.library': 'Biblioteca',
+  'lumen.music.downloadingCount': 'En curs: {count}',
+  'lumen.music.clearRecent': 'Esborra',
+  'lumen.music.yourGenres': 'Els teus gèneres',
+  'lumen.music.madeForYou': 'Fet per a tu a Aurral',
+  'lumen.music.madeForYouHelp':
+    'Les teves mescles, Discover Weekly i Release Radar són a Aurral i descarreguen les seves pròpies cançons.',
+  'lumen.music.getMissingSongs': 'Obtén les {count} cançons que falten',
+  'lumen.music.getSingle': 'Obtén el senzill',
+  'lumen.music.getEp': 'Obtén l’EP',
+  'lumen.music.getAlbum': 'Obtén l’àlbum',
+  'lumen.music.trackAlreadyOwned': 'Ja tens {title} a la biblioteca.',
+  'lumen.music.trackRequested': 'Has sol·licitat {title}.',
+  'lumen.music.requestTrackFailed': 'No s’ha pogut sol·licitar aquesta cançó.',
+  'lumen.music.songCount': '{count} cançons',
+  'lumen.music.songIsOnAlbum': 'Aquesta cançó forma part de {album}',
+  'lumen.music.anotherEditionOf': 'Una altra edició de {album}',
+  'lumen.music.coveredPromptTitle':
+    'Ja tindràs aquestes cançons amb {album}. Vols obtenir aquesta edició igualment?',
+  'lumen.music.coveredPromptBody':
+    'Si l’obtens, es tornaran a baixar les mateixes cançons.',
+  'lumen.music.getAnyway': 'Obtén-la igualment',
+  'lumen.music.playAlbum': 'Reprodueix l’àlbum',
+  'lumen.music.partlyOwned': 'En part a la biblioteca',
+  'lumen.music.moreByArtist': 'Més de {name}',
+  'lumen.music.more': 'Més',
+  'lumen.music.getting': 'S’està obtenint…',
+  'lumen.music.getSong': 'Obtén la cançó',
+  'lumen.music.partOwned': '{owned} de {total} cançons',
+  'lumen.music.getSongOnlyHelp':
+    'Baixa aquesta cançó. Quan estigui disponible, el botó canviarà a «Reprodueix».',
+  'lumen.music.seeAlbumsAndSongs': 'Mostra els àlbums i les cançons',
+  'lumen.music.retryToast': 'S’està tornant a sol·licitar {title}',
+  'lumen.music.retryFailed':
+    'No s’ha pogut tornar a fer la sol·licitud. Torna-ho a provar més tard.',
+  'lumen.common.tryAgain': 'Torna-ho a provar',
+  'lumen.common.cancel': 'Cancel·la',
+  'lumen.music.readMore': 'Llegeix-ne més',
+  'lumen.music.unfollow': 'Deixa de seguir',
+  'lumen.music.follow': 'Segueix',
+  'lumen.music.fromPlaylist': 'De {name}',
+  'lumen.music.fromAMix': 'D’una selecció musical',
+  'lumen.music.playlistRequested': 'S’estan obtenint {count} cançons',
+  'lumen.music.playlistRequestFailed':
+    'No s’han pogut sol·licitar aquestes cançons.',
+  'lumen.music.playlistUnavailable':
+    'No s’ha pogut carregar aquesta llista de reproducció',
+  'lumen.music.getAllSongs': 'Obtén les {count} cançons',
+  'lumen.music.getMissingSong': 'Obtén la cançó que falta',
+  'lumen.music.playInAurral': 'Reprodueix a Aurral',
+  'lumen.music.playlistFilter': 'Mostra les cançons',
+  'lumen.music.notInLibrary': 'No és a la biblioteca',
+  'lumen.music.onTheWay': 'En camí',
+  'lumen.music.showMoreSongs': 'Mostra’n {count} més',
+  'lumen.music.getPlaylistTitleOne': 'Vols obtenir 1 cançó?',
+  'lumen.music.getPlaylistTitle': 'Vols descarregar {count} cançons?',
+  'lumen.music.getPlaylistSongsBody':
+    "Aurral descarrega les cançons d'una en una. En pots seguir el progrés a Activitat.",
+  'lumen.music.getThem': 'Descarrega-les',
+  'lumen.music.recommended': 'Recomanat per a tu',
+  'lumen.music.because': 'Perquè tens música de {artist}',
+  'lumen.music.becauseYouListen': 'Perquè escoltes {artist}',
+  'lumen.music.playlistsToExplore': 'Llistes de reproducció per explorar',
+  'lumen.music.playlistGenre': 'Gènere de la llista',
+  'lumen.music.since': 'Des de {year}',
+  'lumen.music.releaseCount': '{count} llançaments',
+  'lumen.music.ownedAlbumsPartly':
+    "Tens {owned} de {total} àlbums, amb {partly} d'incomplets",
+  'lumen.music.getMissingReleases':
+    'Descarrega els {count} llançaments que et falten',
+  'lumen.music.getAllReleasesTitle':
+    'Vols descarregar tots els llançaments de {name}?',
+  'lumen.music.getAllPlanBody':
+    'Se sol·licitarà el següent de {name}: {releases}.',
+  'lumen.music.aurralOneAfterAnother': "Aurral els descarrega d'un en un.",
+  'lumen.music.oneAlbum': '1 àlbum',
+  'lumen.music.albumCount': '{count} àlbums',
+  'lumen.music.oneSingleOrEp': '1 senzill o EP',
+  'lumen.music.singlesEpsCount': '{count} senzills i EP',
+  'lumen.music.albumsAndSmaller': '{albums} i {smaller}',
+  'lumen.music.followingToast':
+    'Ara segueixes {name}: els nous llançaments es descarregaran automàticament',
+  'lumen.music.followingHelp':
+    "Els nous àlbums i senzills de {name} es descarreguen automàticament. Toca «Seguint» per deixar de seguir l'artista.",
+  'lumen.music.followHelp2':
+    "Segueix l'artista per descarregar automàticament els nous àlbums i senzills tan bon punt surtin.",
+  'lumen.music.ownedAlbums': 'Tens {owned} de {total} àlbums',
+  'lumen.music.followingLabel': 'Seguint',
+  'lumen.music.onAlbumAndMoreReason': 'A {title} i en {count} més',
+  'lumen.music.onAlbumReason': 'A {title}',
+  'lumen.music.editionOfReason': 'Una altra edició de {title}',
+  'lumen.music.promoReason': 'Llançament promocional',
+  'lumen.music.openRelease': 'Obre {title}',
+  'lumen.music.otherReleases': 'Directes, recopilatoris i més',
+  'lumen.music.showOtherReleases': 'Mostra {count} edicions i senzills més',
+  'lumen.music.hideOtherReleases': 'Amaga les altres edicions i senzills',
+  'lumen.music.otherEditionsTitle': 'Altres edicions i senzills',
+  'lumen.music.hiddenEditions': 'Altres edicions',
+  'lumen.music.hiddenCovered': 'Cançons que ja són als àlbums',
+  'lumen.music.hiddenUnofficial': 'Llançaments promocionals i no oficials',
+  'lumen.music.failedNoGoodMatch': 'Cap coincidència adequada a {sources}',
+  'lumen.music.failedNotFound': "No s'ha trobat a {sources}",
+  'lumen.music.getAllFailed': "No s'han pogut sol·licitar els llançaments.",
+  'lumen.music.requestedSongs': "S'estan sol·licitant {count} cançons",
+  'lumen.music.requestedReleases': "S'estan sol·licitant {count} llançaments",
+  'lumen.music.someRequestsFailed':
+    "No s'han pogut sol·licitar {count} elements.",
+  'lumen.music.getAllPlanFailed':
+    "No s'ha pogut determinar quins llançaments cal sol·licitar. Torna-ho a provar.",
+  'lumen.music.getAllPlanning':
+    "S'està comprovant quins llançaments inclouen cançons que encara no tens…",
+  'lumen.music.skippedCoveredOrUnofficial':
+    "Se n'han omès {count}: les cançons ja estan cobertes o els llançaments no són oficials.",
+  'lumen.music.getAllNothingNew':
+    'No hi ha res de nou per sol·licitar: ja tindràs totes les cançons.',
+  'lumen.music.oneExtraSong': '1 cançó més',
+  'lumen.music.extraSongsCount': '{count} cançons més',
+  'lumen.music.listOfThree': '{first}, {second} i {third}',
+  'lumen.music.unfollowedToast': 'Has deixat de seguir {name}',
+  'lumen.music.followFailed': "No s'ha pogut canviar l'estat del seguiment.",
+  'lumen.music.getSinglesEps': 'Sol·licita {count} senzills i EP',
+  'lumen.music.getMoreSongs': 'Sol·licita {count} cançons més',
+  'lumen.music.artistUnavailable':
+    "No s'ha pogut carregar la fitxa de l'artista",
+  'lumen.music.unknownArtist': 'Artista desconegut',
+  'lumen.music.allAlbumsOwned': 'Tens tots els àlbums a la biblioteca',
+  'lumen.music.requestingProgress': "S'està sol·licitant: {done} de {total}",
+  'lumen.music.everythingHad':
+    'Tot el que hi ha de {name} és a la teva biblioteca o està de camí.',
+  'lumen.music.artistIncomplete':
+    "El catàleg encara no ha retornat dades d'aquest artista",
+  'lumen.music.artistIncompleteHelp':
+    "Els àlbums i les cançons solen aparèixer en menys d'un minut.",
+  'lumen.music.seeAllCount': "Mostra'ls tots ({count})",
+  'lumen.music.unfollowTitle': 'Vols deixar de seguir {name}?',
+  'lumen.music.unfollowBody':
+    'Els llançaments nous ja no es descarregaran. La música que ja tens es quedarà a la biblioteca.',
+  'lumen.music.getSongsTitle': 'Vols sol·licitar més cançons de {name}?',
+  'lumen.music.getSinglesTitle':
+    'Vols sol·licitar els senzills i els EP de {name}?',
+  'lumen.music.fansAlsoLike': 'Als fans també els agrada',
+  'lumen.common.loading': "S'està carregant…",
+  'lumen.quickRequest.cancel': 'Cancel·la',
+  'lumen.request.couldNotRequestTitle': "No s'ha pogut sol·licitar {title}.",
+  'lumen.request.failed': 'La sol·licitud ha fallat',
+  'lumen.collectors.offTitle':
+    'La selecció dels col·leccionistes no està activada aquí',
+  'lumen.collectors.backToMusic': 'Torna a Música',
+  'lumen.playlist.subtitle':
+    "Enganxa l'enllaç d'una llista de reproducció per veure quines cançons ja tens i sol·licitar les que et falten. Els enllaços de Deezer s'obren directament; per als de Spotify, primer has de connectar el compte una sola vegada.",
+  'lumen.playlist.connectFirst':
+    'Connecta Spotify amb el botó de dalt i torna-ho a provar.',
+  'lumen.playlist.linkPlaceholder':
+    'https://www.deezer.com/playlist/… o Spotify / YouTube',
+  'lumen.servarr.keepAvailabilityInSync':
+    'Mantén la disponibilitat sincronitzada',
+  'lumen.servarr.musicAndTracks': 'Música i pistes',
+  'lumen.nav.podcasts': 'Pòdcasts',
+  'lumen.shell.searchPodcasts': 'Cerca pòdcasts…',
+  'lumen.shell.searchSongs': 'Cerca cançons, àlbums i artistes…',
+  'lumen.admin.home.general': 'General',
+  'lumen.admin.home.requestsDiscovery': 'Sol·licituds i descoberta',
+  'lumen.admin.home.mediaServersReaders': 'Servidors multimèdia i lectors',
+  'lumen.admin.home.indexersDownloads': 'Indexadors i descàrregues',
+  'lumen.admin.home.booksAudiobooksComics': 'Llibres, audiollibres i còmics',
+  'lumen.admin.home.softwareGames': 'Programari i jocs',
+  'lumen.admin.home.system': 'Sistema',
+  'lumen.tv.monitorFutureSeasons': 'Obtén les temporades noves automàticament',
+  'lumen.tv.monitorFutureSeasonsHelp':
+    "Fes el seguiment de les temporades futures a Sonarr després d'aquesta sol·licitud.",
+  'lumen.bookDetail.quotaLoading':
+    "S'està comprovant el límit de sol·licituds de llibres…",
+  'lumen.bookDetail.quotaReached':
+    'Has arribat al límit de sol·licituds de llibres.',
+  'lumen.bookDetail.quotaRemaining':
+    'Et queden {remaining} de {limit} sol·licituds de llibres.',
+  'lumen.bookDetail.quotaPeriod': 'Període de la quota: {days} dies.',
+  'lumen.bookDetail.quotaLoadFailure':
+    "No s'ha pogut comprovar el límit de sol·licituds de llibres. Torna-ho a provar abans de fer una sol·licitud.",
+  'lumen.bookDetail.recheckQuota': 'Torna a comprovar la quota',
+  'lumen.bulkBooks.requestBibliography': 'Sol·licita la bibliografia',
+  'lumen.bookDetail.viewRequestFormat': 'Mostra la sol·licitud de {format}',
+  'lumen.manageBook.title': 'Gestiona el llibre',
+  'lumen.manageBook.requests': 'Sol·licituds',
+  'lumen.manageBook.bothFormats': 'Llibre electrònic i audiollibre',
+  'lumen.manageBook.unknownRequester': 'Sol·licitant desconegut',
+  'lumen.manageBook.viewRequest': 'Mostra la sol·licitud',
+  'lumen.manageBook.noRequests': 'No hi ha cap sol·licitud activa.',
+  'lumen.manageBook.downloads': 'Descàrregues',
+  'lumen.manageBook.downloading': "S'està baixant",
+  'lumen.manageBook.noDownloads': 'No hi ha cap descàrrega activa.',
+  'lumen.manageBook.openEbookService': 'Obre el llibre electrònic a Bookshelf',
+  'lumen.manageBook.openAudiobookService': "Obre l'audiollibre a Bookshelf",
+  'lumen.manageBook.services': 'Serveis',
+  'lumen.manageBook.library': 'Biblioteca verificada',
+  'lumen.manageBook.libraryPlan': 'pla de la biblioteca verificada',
+  'lumen.manageBook.libraryFailed':
+    "No s'han pogut verificar les còpies del llibre",
+  'lumen.manageBook.retry': 'Torna-ho a comprovar',
+  'lumen.manageBook.remove': 'Elimina de la biblioteca',
+  'lumen.manageBook.confirmRemove': 'Vols eliminar les còpies del llibre?',
+  'lumen.manageBook.confirmRemoveBody':
+    "S'eliminaran definitivament les còpies verificades del llibre i els fitxers corresponents. Aquesta acció no es pot desfer.",
+  'lumen.manageBook.keep': 'Conserva les còpies',
+  'lumen.manageBook.removed':
+    "S'han eliminat les còpies verificades del llibre.",
+  'lumen.manageBook.removeFailed':
+    "No s'han pogut eliminar les còpies verificades del llibre. Actualitza el pla i torna-ho a provar.",
+  'lumen.manageBook.noCopies':
+    "No s'ha trobat cap còpia verificada als serveis.",
+  'lumen.manageBook.checking':
+    "S'estan comprovant els serveis de llibres configurats…",
+  'lumen.manageBook.close': 'Tanca',
+  'lumen.manageMedia.type.book': 'Llibre',
+  'lumen.manageMedia.type.music': 'Música',
+  'lumen.manageMedia.type.comic': 'Còmic',
+  'lumen.manageMedia.type.magazine': 'Revista',
+  'lumen.manageMedia.title.book': 'Gestiona el llibre',
+  'lumen.manageMedia.title.music': 'Gestiona la música',
+  'lumen.manageMedia.title.comic': 'Gestiona el còmic',
+  'lumen.manageMedia.title.magazine': 'Gestiona la revista',
+  'lumen.manageMedia.openService': 'Obre el servei configurat',
+  'lumen.manageMedia.libraryPlan': 'pla de biblioteca verificat',
+  'lumen.manageMedia.libraryFailed':
+    "No s'han pogut verificar les còpies del contingut",
+  'lumen.manageMedia.remove': 'Suprimeix de la biblioteca',
+  'lumen.manageMedia.confirmRemove': 'Vols suprimir les còpies de «{media}»?',
+  'lumen.manageMedia.confirmRemoveBody':
+    'Se suprimiran definitivament les còpies verificades de «{media}» i els fitxers corresponents. Aquesta acció no es pot desfer.',
+  'lumen.manageMedia.keep': 'Conserva les còpies',
+  'lumen.manageMedia.removed':
+    "S'han suprimit les còpies verificades de «{media}».",
+  'lumen.manageMedia.removeFailed':
+    "No s'han pogut suprimir les còpies verificades de «{media}». Actualitza el pla i torna-ho a provar.",
+  'lumen.manageMedia.noCopies':
+    "No s'ha trobat cap còpia verificada als serveis.",
+  'lumen.manageMedia.checking':
+    "S'estan comprovant els serveis de contingut configurats…",
+  'lumen.manageMedia.close': 'Tanca',
+  'lumen.manageMedia.deleteRequest': 'Suprimeix la sol·licitud',
+  'lumen.manageMedia.deleteRequestTitle':
+    'Vols suprimir el registre de la sol·licitud?',
+  'lumen.manageMedia.deleteRequestBody':
+    "S'aturaran les tasques en curs sempre que sigui possible i se suprimiran definitivament el registre de la sol·licitud i el seu historial.",
+  'lumen.manageMedia.keepRequest': 'Conserva la sol·licitud',
+  'lumen.manageMedia.requestDeleted':
+    "S'ha suprimit el registre de la sol·licitud.",
+  'lumen.manageMedia.requestDeleteFailed':
+    "No s'ha pogut suprimir el registre d'aquesta sol·licitud.",
+  'lumen.bookRecommendations.seriesPart': '{series}, núm. {position}',
+  'lumen.setup.step.defaults': 'Valors predeterminats per als usuaris nous',
+  'lumen.setup.libraryCount': '{count} biblioteques',
+  'lumen.mediaServerSavedItem.addButton': 'Afegeix a «{list}» de {server}',
+  'lumen.mediaServerSavedItem.addLabel':
+    'Afegeix «{title}» a «{list}» de {server}',
+  'lumen.mediaServerSavedItem.added': "S'ha afegit a «{list}» de {server}",
+  'lumen.mediaServerSavedItem.changeNotConfirmed':
+    "No s'ha pogut confirmar el canvi desat.",
+  'lumen.mediaServerSavedItem.favorites': 'Preferits',
+  'lumen.mediaServerSavedItem.linkAccount': 'Vincula el compte de {server}',
+  'lumen.mediaServerSavedItem.linkHelp':
+    'Vincula el teu compte de {server} abans de desar aquesta sèrie.',
+  'lumen.mediaServerSavedItem.loadFailed':
+    "No s'ha pogut carregar l'estat desat a {server}.",
+  'lumen.mediaServerSavedItem.loadingButton': "S'està carregant «{list}»…",
+  'lumen.mediaServerSavedItem.loadingLabel':
+    "S'està carregant la llista «{list}» de {server}",
+  'lumen.mediaServerSavedItem.missingHelp':
+    'Aquesta sèrie no és al catàleg de {server} al qual tens accés.',
+  'lumen.mediaServerSavedItem.notInCatalog':
+    'No és al catàleg de {server} al qual tens accés.',
+  'lumen.mediaServerSavedItem.removeButton':
+    'Treu de la llista «{list}» de {server}',
+  'lumen.mediaServerSavedItem.removeLabel':
+    'Treu {title} de la llista «{list}» de {server}',
+  'lumen.mediaServerSavedItem.removed':
+    "S'ha tret de la llista «{list}» de {server}",
+  'lumen.mediaServerSavedItem.retryBeforeChange':
+    "No s'ha pogut confirmar si el títol està desat a {server}. Torna-ho a comprovar abans de fer cap canvi.",
+  'lumen.mediaServerSavedItem.retryButton': "Torna a comprovar l'estat",
+  'lumen.mediaServerSavedItem.retryHelp':
+    "Si ho tornes a comprovar, només es consultarà l'estat actual. No es tornarà a afegir ni a treure el títol.",
+  'lumen.mediaServerSavedItem.retryLabel':
+    "Torna a comprovar l'estat a la llista «{list}» de {server}",
+  'lumen.mediaServerSavedItem.saveHelp':
+    "Desa tota la sèrie a la teva llista «{list}» de {server}. Això no modifica ni la llista de seguiment de SeerrNG ni l'estat de la sol·licitud.",
+  'lumen.mediaServerSavedItem.unavailableButton':
+    'Llista «{list}» no disponible',
+  'lumen.mediaServerSavedItem.unavailableLabel':
+    'La llista «{list}» de {server} no està disponible',
+  'lumen.mediaServerSavedItem.updateFailed':
+    "No s'ha pogut actualitzar l'estat del títol a {server}.",
+  'lumen.mediaServerSavedItem.verifyFailed':
+    "No s'ha pogut verificar si el títol està desat.",
+  'lumen.mediaServerSavedItem.watchlist': 'Llista de seguiment',
+  'lumen.readerDelivery.browseIn': 'Explora {library} a {service}',
+  'lumen.readerDelivery.ebooks': 'Llibres electrònics',
+  'lumen.readerDelivery.audiobooks': 'Audiollibres',
+  'lumen.readerDelivery.comics': 'Còmics',
+  'lumen.readerDelivery.magazinePdfs': 'Revistes en PDF',
+  'lumen.category.disabledForServer':
+    'La categoria «{category}» està desactivada en aquest servidor.',
+  'lumen.settings.confirmFailed':
+    "El servidor ha acceptat el canvi, però Lumen no ha pogut confirmar que s'hagi desat. Deixa el formulari obert i torna-ho a provar.",
+  'components.Common.available': 'Disponible',
+  'lumen.music.allSongs': 'Totes les cançons ({count})',
+  'lumen.detail.discoverNavigation': 'Altres títols de «Descobreix»',
+  'lumen.videoRating.showAll': 'Mostra totes les valoracions ({count})',
+  'lumen.status.hdAnd4k': 'HD + 4K',
+  'lumen.detail.showAllCount': 'Mostra-ho tot ({count})',
+  'lumen.detail.cast': 'Repartiment',
+  'lumen.detail.fullCastCrew': 'Repartiment i equip complets',
+  'lumen.detail.allDetails': 'Tots els detalls',
+  'lumen.detail.fewerDetails': 'Menys detalls',
+  'lumen.movie.fact.release': 'Estrena',
+  'lumen.movie.fact.studio': 'Estudi',
+  'lumen.detail.castCrew': 'Repartiment i equip',
+  'lumen.detail.details': 'Detalls',
+  'lumen.music.creditsDetails': 'Crèdits i detalls',
+  'lumen.me.libraryTools': 'Biblioteca i eines',
+  'lumen.admin.home.mediaServices': 'Serveis multimèdia',
+  'lumen.detail.allEditions': 'Totes les edicions ({count})',
+  'lumen.detail.showFewer': "Mostra'n menys",
+  'lumen.bookDetail.allNarrations': 'Totes les narracions ({count})',
+  'lumen.bookDetail.edition': 'Edició',
+  'lumen.bookDetail.ebookEpub': 'Llibre electrònic · EPUB',
+  'lumen.bookDetail.pageCount': '{count} pàgines',
+  'lumen.search.suggest.queries': 'Cerques',
+  'lumen.search.suggest.recent': 'Recents',
+  'lumen.search.suggest.people': 'Persones',
+  'lumen.search.suggest.titles': 'Títols',
+  'lumen.search.suggest.didYouMean': 'Volies dir',
+  'lumen.search.suggest.owned': 'A la biblioteca',
+  'lumen.search.suggest.label': 'Suggeriments de cerca',
+  'lumen.search.suggest.artists': 'Artistes',
+  'lumen.search.suggest.albums': 'Àlbums',
+  'lumen.search.suggest.songs': 'Cançons',
+  'lumen.search.suggest.shows': 'Programes',
+  'lumen.search.top.heading': 'Resultat principal',
+  'lumen.search.top.person': 'Persona',
+  'lumen.search.top.series': 'Sèrie',
+  'lumen.search.top.movie': 'Pel·lícula',
+  'lumen.search.top.openSeason': 'Obre la temporada {season}',
+  'lumen.search.top.matches': 'Coincidències',
+  'lumen.search.top.knownFor': 'Obres destacades',
+  'lumen.search.showingResultsFor': 'Es mostren els resultats per a {term}',
+  'lumen.search.didYouMean': 'Volies dir',
+  'lumen.search.source.video': 'Pel·lícules i televisió',
+  'lumen.search.source.music': 'Música',
+  'lumen.search.source.authors': 'Autors',
+  'lumen.search.source.magazines': 'Revistes',
+  'lumen.search.section.podcasts': 'Pòdcasts',
+  'lumen.search.source.podcasts': 'Pòdcasts',
+  'lumen.member.adminOnlyTitle': 'Aquesta pàgina és per a administradors',
+  'lumen.member.adminOnlyBody':
+    'Només el teu administrador pot obrir aquesta pàgina. Tot el que pots fer servir és a Descobreix, Cerca, Sol·licituds i Tu.',
+  'lumen.member.notAvailable':
+    'Això no està disponible en aquest servidor. Consulta-ho amb el teu administrador.',
+  'lumen.member.askAdmin': "Si t'interessa, demana-ho al teu administrador.",
+  'lumen.bookRecommendations.memberUnavailable':
+    'Les recomanacions de llibres no estan configurades per al teu compte. Consulta-ho amb el teu administrador.',
+  'lumen.request.undo': 'Desfés',
+  'lumen.request.undone': "S'ha cancel·lat la sol·licitud.",
+  'lumen.request.undoFailed':
+    "No s'ha pogut cancel·lar la sol·licitud des d'aquí. La pots cancel·lar a Sol·licituds.",
+  'lumen.request.confirmMovieTitle': 'Vols sol·licitar {title}?',
+  'lumen.request.confirmMovieBody': 'La descàrrega començarà de seguida.',
+  'lumen.request.notNow': 'Ara no',
+  'lumen.detail.thisMovie': 'aquesta pel·lícula',
+  'lumen.tv.alsoGetNewSeasons':
+    'Baixa també les temporades noves quan s’emetin',
+  'lumen.tv.notAiredYet': 'Encara no s’ha emès',
+  'lumen.tv.nextEpisodes.one': 'Baixa l’episodi següent mentre mires la sèrie',
+  'lumen.tv.nextEpisodes.many':
+    'Baixa els {count} episodis següents mentre mires la sèrie',
+  'lumen.requests.row.nextEpisode':
+    'Baixa l’episodi següent mentre mires la sèrie',
+  'lumen.requests.row.episodesAhead':
+    'Manté {count} episodis descarregats per endavant mentre mires la sèrie',
+  'lumen.bulkBooks.inLibrary': 'A la biblioteca',
+  'lumen.bulkBooks.requested': 'Sol·licitat',
+  'lumen.bulkBooks.failedEarlier': 'La sol·licitud ha fallat',
+  'lumen.bulkBooks.blocked': 'No es pot sol·licitar',
+  'lumen.bulkBooks.outcome.created': 'Sol·licitat',
+  'lumen.bulkBooks.outcome.inLibrary': 'Ja és a la biblioteca',
+  'lumen.bulkBooks.outcome.alreadyRequested': 'Ja s’ha sol·licitat',
+  'lumen.bulkBooks.outcome.failedRequest':
+    'La teva sol·licitud anterior ha fallat',
+  'lumen.bulkBooks.outcome.blocklisted': 'No es pot sol·licitar',
+  'lumen.bulkBooks.outcome.editionUnavailable':
+    'Aquesta narració no està disponible. Prova «Qualsevol narrador en anglès».',
+  'lumen.bulkBooks.outcome.quota': 'Has superat el límit de sol·licituds',
+  'lumen.bulkBooks.outcome.notAllowed':
+    'El teu compte no permet sol·licitar aquest títol',
+  'lumen.bulkBooks.outcome.unavailable':
+    'No s’ha pogut sol·licitar aquest títol. Torna-ho a provar més tard.',
+  'lumen.bulkBooks.retryFailed':
+    'No s’ha pogut tornar a provar amb aquest títol',
+  'lumen.bulkBooks.retrying': 'S’està tornant a provar',
+  'lumen.bulkBooks.retry': 'Torna-ho a provar',
+  'lumen.bulkBooks.narrator': 'Narrador',
+  'lumen.bulkBooks.anyNarrator': 'Qualsevol narrador en anglès',
+  'lumen.bulkBooks.sameNarrator': 'El mateix narrador per a tota la sèrie',
+  'lumen.bulkBooks.narratorCoverage':
+    '{narrator} · {covered} de {total} llibres',
+  'lumen.bulkBooks.sameNarratorHelp':
+    'Per als llibres que aquest narrador no hagi enregistrat, es triarà un altre narrador en anglès.',
+  'lumen.cards.bookRetrying':
+    'Es torna a provar de sol·licitar {title} · {format}',
+  'lumen.cards.retryFailed':
+    'No s’ha pogut tornar a tramitar aquesta sol·licitud',
+  'lumen.cards.retryInstead':
+    'La teva sol·licitud anterior de {title} ha fallat. Fes servir «Torna-ho a provar» per repetir-la.',
+  'lumen.cards.retryBookLabel': 'Torna a sol·licitar {title} ({format})',
+  'lumen.cards.retry': 'Torna-ho a provar',
+  'lumen.bookDetail.retryInstead':
+    'La teva sol·licitud anterior d’aquest llibre ha fallat. Fes servir «Torna-ho a provar» per repetir-la.',
+  'lumen.bookDetail.retrying': 'Es torna a provar de sol·licitar {title}',
+  'lumen.bookDetail.retryFailed':
+    'No s’ha pogut tornar a tramitar aquesta sol·licitud',
+  'lumen.bookDetail.askForBookAccess':
+    'Demana a l’administrador accés als llibres',
+  'lumen.bookDetail.retryRequest': 'Reintenta la sol·licitud',
+  'lumen.bulkBooks.retryTitle': 'Torna a sol·licitar {title}',
+  'lumen.bulkBooks.outcome.editionUnavailableEbook':
+    'Aquesta edició no es pot sol·licitar.',
+  'lumen.requests.row.queuedDetail':
+    'És a la cua de descàrregues i es començarà a baixar aviat.',
+  'lumen.member.notOnAccount':
+    "Aquesta funció no està disponible al teu compte. Parla amb l'administrador.",
+  'lumen.collectors.unavailableMember':
+    "Si vols que s'activin, demana-ho a l'administrador.",
+  'lumen.swipe.turnedOff':
+    "Fes lliscar està desactivat en aquest servidor. Parla amb l'administrador.",
+  'lumen.requestHistory.downloads.one': '{count} descàrrega',
+  'lumen.requestHistory.downloads.two': '{count} descàrregues',
+  'lumen.requestHistory.downloads.few': '{count} descàrregues',
+  'lumen.requestHistory.downloads.many': '{count} descàrregues',
+  'lumen.requestHistory.downloads.other': '{count} descàrregues',
+  'lumen.requestFiles.notOffered':
+    'Aquest servidor no ofereix descàrregues. Pots continuar veient, llegint o escoltant el contingut de la biblioteca.',
+  'lumen.requestFiles.otherRequest':
+    "Aquest contingut és a la biblioteca perquè l'ha sol·licitat una altra persona. Només pots baixar el contingut que has sol·licitat tu, així que aquí no hi ha res per baixar.",
+  'lumen.detail.thisSeries': 'aquesta sèrie',
+  'lumen.requests.row.searchingDetail': "S'està cercant una còpia per baixar.",
+  'lumen.requests.row.searchingDelayedDetail':
+    "Encara no s'ha trobat cap còpia. La cerca continua automàticament: les novetats poden trigar dies o setmanes a aparèixer.",
+  'lumen.requests.row.searchingLongDelayedDetail':
+    "Encara no s'ha trobat cap còpia. La cerca continua automàticament: les novetats poden trigar dies o setmanes a aparèixer. Si ja fa tant de temps que esperes, en pots parlar amb un administrador.",
+  'lumen.request.confirmSeasonTitle':
+    'Vols sol·licitar la temporada {season} de {title}?',
+  'lumen.request.confirmAllSeasonsTitle':
+    'Vols sol·licitar totes les temporades de {title} ({count})?',
+  'lumen.request.confirmSeasonRangeTitle':
+    'Vols sol·licitar les temporades {start}-{end} de {title}?',
+  'lumen.request.confirmSeasonsListTitle':
+    'Vols sol·licitar les temporades {seasons} de {title}?',
+  'lumen.bookDetail.allNarrationsSearchingLong':
+    "S'han sol·licitat totes les narracions que es poden demanar, però encara no se n'ha trobat cap còpia.",
+  'lumen.search.top.author': 'Autor',
+  'lumen.bulkBooks.selectedOfTotal': 'Selecció: {selected} de {total}',
+  'lumen.bulkBooks.limitReached':
+    'Pots seleccionar un màxim de {limit} elements alhora.',
+  'lumen.bookDetail.hardcover': 'Tapa dura',
+  'lumen.me.resetPreferencesListHelp':
+    'Es restabliran els paràmetres següents:',
+  'lumen.account.resetThemeOverridesQuestion':
+    'Vols restablir les personalitzacions del tema?',
+  'lumen.account.resetThemeOverridesConfirmHelp':
+    'Es restabliran els paràmetres següents:',
+  'lumen.managedMediaCategories.restoreQuestion':
+    'Vols restaurar la configuració predeterminada del servidor?',
+  'lumen.managedMediaCategories.restoreConfirmHelp':
+    'Es restabliran els paràmetres següents:',
+  'lumen.permission.manageSettingsHelp':
+    "No dona accés a la configuració del servidor, que requereix permisos d'administració.",
+  'lumen.settingsSearch.placeholder': 'Cerca a la configuració…',
+  'lumen.settingsSearch.suggestions': 'Suggeriments de configuració',
+  'lumen.settingsSearch.matches': 'Configuració',
+  'lumen.settingsSearch.lookingFor': 'Estàs cercant',
+  'lumen.settingsSearch.noMatches':
+    "No s'ha trobat cap opció que coincideixi amb la cerca.",
+  'lumen.settingsSearch.clearRecent': 'Esborra',
+  'lumen.settingsSearch.section.overviewSetup': 'Vista general i configuració',
+  'lumen.settingsSearch.section.peopleAccess': 'Usuaris i accés',
+  'lumen.settingsSearch.section.requestsCategories':
+    'Sol·licituds i categories',
+  'lumen.settingsSearch.section.mediaServersPlayers':
+    'Servidors multimèdia i reproductors',
+  'lumen.settingsSearch.section.appsServices': 'Aplicacions i serveis',
+  'lumen.settingsSearch.section.downloadsIndexers': 'Descàrregues i indexadors',
+  'lumen.settingsSearch.section.discoveryMetadata': 'Descoberta i metadades',
+  'lumen.settingsSearch.section.memberExperience': 'Experiència dels membres',
+  'lumen.settingsSearch.section.notifications': 'Notificacions',
+  'lumen.settingsSearch.section.system': 'Sistema',
+  'lumen.settingsSearch.section.account': 'Compte',
+  'lumen.settingsSearch.section.lookLanguage': 'Aparença i idioma',
+  'lumen.settingsSearch.section.requests': 'Sol·licituds',
+  'lumen.settingsSearch.section.linkedAccounts': 'Comptes vinculats',
+  'lumen.settingsSearch.section.playback': 'Reproducció',
+  'lumen.settingsSearch.section.privacy': 'Privadesa',
+  'lumen.settingsSearch.title.you-preferred-language-overrides':
+    'Idiomes preferits per a cada contingut',
+  'lumen.settingsSearch.title.you-watchlist-sync':
+    'Sol·licituds automàtiques de les llistes de seguiment',
+  'lumen.settingsSearch.title.you-notification-discord':
+    'Notificacions de Discord',
+  'lumen.settingsSearch.title.you-notification-telegram':
+    'Notificacions de Telegram',
+  'lumen.settingsSearch.title.you-notification-pushbullet':
+    'Notificacions de Pushbullet',
+  'lumen.settingsSearch.title.you-notification-pushover':
+    'Notificacions de Pushover',
+  'lumen.settingsSearch.title.you-link-media-server':
+    'Vincula el compte del servidor multimèdia',
+  'lumen.settingsSearch.title.you-media-server-info':
+    'Servidor multimèdia connectat',
+  'lumen.settingsSearch.title.admin-user-actions':
+    'Importa o crea usuaris locals',
+  'lumen.settingsSearch.title.admin-lumen-discover-rows':
+    'Files predeterminades de Descobreix',
+  'lumen.settingsSearch.title.admin-lumen-config-json':
+    'Exportació i importació de lumen-config.json',
+  'lumen.settingsSearch.title.admin-notifications-email':
+    'Notificacions del servidor per correu electrònic',
+  'lumen.settingsSearch.title.admin-notifications-discord':
+    'Notificacions del servidor per Discord',
+  'lumen.settingsSearch.title.admin-notifications-slack':
+    'Notificacions del servidor per Slack',
+  'lumen.settingsSearch.title.admin-notifications-telegram':
+    'Notificacions del servidor per Telegram',
+  'lumen.settingsSearch.title.admin-notifications-pushbullet':
+    'Notificacions del servidor per Pushbullet',
+  'lumen.settingsSearch.title.admin-notifications-pushover':
+    'Notificacions del servidor per Pushover',
+  'lumen.settingsSearch.title.admin-notifications-gotify':
+    'Notificacions del servidor per Gotify',
+  'lumen.settingsSearch.title.admin-notifications-ntfy':
+    'Notificacions del servidor per ntfy',
+  'lumen.settingsSearch.title.admin-notifications-webhook':
+    'Notificacions del servidor per webhook',
+  'lumen.settingsSearch.title.admin-notifications-webpush':
+    'Notificacions web push del servidor',
+  'lumen.settingsSearch.help.you-my-profile':
+    'Consulta el perfil de la teva llar, els límits de sol·licituds i l’activitat de reproducció recent.',
+  'lumen.settingsSearch.help.you-account-settings':
+    'Obre la pàgina del compte per accedir al perfil complet, l’idioma, les carpetes de sol·licituds i la contrasenya.',
+  'lumen.settingsSearch.help.you-display-name':
+    'Canvia el nom que es mostra al teu perfil i a les teves sol·licituds.',
+  'lumen.settingsSearch.help.you-email':
+    'Actualitza l’adreça electrònica associada al teu compte local.',
+  'lumen.settingsSearch.help.you-theme':
+    'Tria el tema clar, el tema fosc o el tema del dispositiu per a Lumen.',
+  'lumen.settingsSearch.help.you-card-title-view':
+    'Tria si els títols dels pòsters es mostren sempre o només quan hi passes el cursor per sobre.',
+  'lumen.settingsSearch.help.you-display-language':
+    'Tria la llengua dels menús, els botons i els missatges de Lumen.',
+  'lumen.settingsSearch.help.you-metadata-language':
+    'Canvia el codi de llengua de les metadades que es fa servir per a les descripcions del contingut.',
+  'lumen.settingsSearch.help.you-regional-format':
+    'Indica un codi de país de dues lletres per personalitzar el format de les dates i els nombres.',
+  'lumen.settingsSearch.help.you-discover-region':
+    "Filtra les files de Descobreix segons els llançaments d'un país o d'una regió concrets.",
+  'lumen.settingsSearch.help.you-streaming-region':
+    'Tria el país que es té en compte per mostrar en quins serveis de reproducció en línia està disponible el contingut.',
+  'lumen.settingsSearch.help.you-discover-language':
+    'Filtra els títols de Descobreix per la llengua original dels diàlegs.',
+  'lumen.settingsSearch.help.you-preferred-language-all':
+    'Tria la llengua que vols fer servir per defecte per als títols i les descripcions.',
+  'lumen.settingsSearch.help.you-preferred-language-overrides':
+    'Canvia la llengua preferida de les metadades per separat per a pel·lícules, sèries, música o llibres.',
+  'lumen.settingsSearch.help.you-card-titles-detail':
+    'Tria per separat si es mostren els títols als pòsters de pel·lícules, sèries, àlbums i llibres.',
+  'lumen.settingsSearch.help.you-book-home-sections':
+    'Tria i reordena les files de llibres i audiollibres que es mostren a Descobreix.',
+  'lumen.settingsSearch.help.you-discover-rows':
+    'Mostra o amaga cada fila de la pantalla principal de Descobreix.',
+  'lumen.settingsSearch.help.you-reset-preferences':
+    'Restableix les preferències de tema, reproducció, sol·licituds i files de Descobreix de Lumen als valors predeterminats.',
+  'lumen.settingsSearch.help.you-advanced-theme-overrides':
+    'Personalitza els colors del tema per a cada testimoni CSS o aplica un tema predefinit.',
+  'lumen.settingsSearch.help.you-quick-request':
+    'Mostra un botó de sol·licitud ràpida als pòsters per fer sol·licituds sense obrir la pàgina de detalls.',
+  'lumen.settingsSearch.help.you-whole-series':
+    "Sol·licita per defecte totes les temporades d'una sèrie en lloc de triar-les manualment.",
+  'lumen.settingsSearch.help.you-narrator-choice':
+    'Demana que es triï el narrador preferit quan se sol·licita un audiollibre.',
+  'lumen.settingsSearch.help.you-request-options':
+    "Demana quin servidor, perfil de qualitat i carpeta arrel s'han de fer servir en les sol·licituds ràpides.",
+  'lumen.settingsSearch.help.you-show-books':
+    'Inclou llibres i audiollibres a Descobreix i a la cerca de Lumen.',
+  'lumen.settingsSearch.help.you-request-limits':
+    'Consulta quantes sol·licituds de pel·lícules, sèries i llibres et queden en el període de quota actual.',
+  'lumen.settingsSearch.help.you-streaming-subscriptions':
+    'Indica a quins serveis de reproducció en línia ja tens una subscripció per aplicar les regles de disponibilitat de les sol·licituds.',
+  'lumen.settingsSearch.help.you-request-root-folders':
+    'Tria la carpeta arrel de destinació preferida per a cada servei multimèdia.',
+  'lumen.settingsSearch.help.you-import-lists':
+    "Connecta llistes de seguiment d'IMDb, prestatgeries de Goodreads o llistes de Hardcover per sol·licitar-ne els títols automàticament.",
+  'lumen.settingsSearch.help.you-watchlist-sync':
+    'Sol·licita automàticament les pel·lícules, sèries, música, llibres, còmics o revistes que afegeixis a les llistes de seguiment.',
+  'lumen.settingsSearch.help.you-tv-watch-gate':
+    "Decideix si cal acabar les temporades anteriors d'una sèrie abans de poder veure les següents.",
+  'lumen.settingsSearch.help.you-tv-episode-queue':
+    'Indica quants episodis següents es mantenen automàticament a la cua mentre mires una sèrie.',
+  'lumen.settingsSearch.help.you-notifications':
+    "Tria quins avisos personals vols rebre i configura els canals d'enviament.",
+  'lumen.settingsSearch.help.you-notification-email':
+    'Tria quins esdeveniments relacionats amb les sol·licituds i el contingut generen notificacions per correu electrònic.',
+  'lumen.settingsSearch.help.you-notification-openpgp':
+    "Afegeix una clau pública OpenPGP per xifrar els correus de notificació que s'envien.",
+  'lumen.settingsSearch.help.you-notification-discord':
+    "Configura les mencions amb el teu identificador d'usuari de Discord i els esdeveniments que generen notificacions.",
+  'lumen.settingsSearch.help.you-notification-telegram':
+    'Enllaça el teu identificador de xat de Telegram i tria quines notificacions hi vols rebre.',
+  'lumen.settingsSearch.help.you-notification-pushbullet':
+    "Introdueix el teu testimoni d'accés de Pushbullet i tria quins esdeveniments generen notificacions.",
+  'lumen.settingsSearch.help.you-notification-pushover':
+    'Configura les claus de Pushover, el so dels avisos i els esdeveniments que generen notificacions.',
+  'lumen.settingsSearch.help.you-notification-webpush':
+    'Subscriu aquest navegador a les notificacions Web Push i gestiona els dispositius que les reben.',
+  'lumen.settingsSearch.help.you-linked-accounts':
+    'Consulta o desenllaça els proveïdors externs i els comptes de servidors multimèdia que tens vinculats per iniciar la sessió.',
+  'lumen.settingsSearch.help.you-link-media-server':
+    "Vincula el teu compte de Plex o Jellyfin a aquest perfil per fer servir l'inici de sessió únic.",
+  'lumen.settingsSearch.help.you-link-identity-provider':
+    "Vincula un proveïdor d'identitat OpenID Connect al teu compte.",
+  'lumen.settingsSearch.help.you-tracking-accounts':
+    "Connecta Trakt, AniList o Simkl per sincronitzar l'historial de visualització i les valoracions de Descobreix.",
+  'lumen.settingsSearch.help.you-music-player':
+    "Tria quina aplicació s'obre quan prems «Reprodueix» en una pista o un àlbum.",
+  'lumen.settingsSearch.help.you-music-previews':
+    "Activa les mostres d'àudio breus abans de sol·licitar àlbums de música.",
+  'lumen.settingsSearch.help.you-library-tools':
+    "Enllaços d'accés ràpid a El meu contingut, la Llista de seguiment, el Calendari, les Descàrregues i les Incidències.",
+  'lumen.settingsSearch.help.you-password':
+    'Defineix o canvia la contrasenya per iniciar sessió amb el teu compte local de SeerrNG.',
+  'lumen.settingsSearch.help.you-client-tokens':
+    "Genera testimonis personals d'API amb permisos limitats per a aplicacions complementàries o scripts.",
+  'lumen.settingsSearch.help.you-saved-client-tokens':
+    'Revisa els testimonis de client actius i revoca els que ja no consideris de confiança.',
+  'lumen.settingsSearch.help.you-permissions-view':
+    'Consulta els permisos que un administrador ha concedit al teu compte.',
+  'lumen.settingsSearch.help.you-maturity-controls':
+    "Configura les restriccions per edat i l'accés al contingut per a adults d'aquest compte.",
+  'lumen.settingsSearch.help.you-media-server-info':
+    'Consulta quina instància del servidor multimèdia està configurada per al teu compte.',
+  'lumen.settingsSearch.help.admin-setup-guide':
+    'Configura pas a pas el servidor multimèdia, la biblioteca, el client de descàrrega i els serveis.',
+  'lumen.settingsSearch.help.admin-general':
+    "Configura el títol de la instància, l'URL públic, els mètodes d'inici de sessió i els valors predeterminats de la interfície.",
+  'lumen.settingsSearch.help.admin-application-title':
+    'Defineix el nom del servidor que es mostra als títols, als correus electrònics i a les capçaleres.',
+  'lumen.settingsSearch.help.admin-application-url':
+    "Defineix l'URL base públic que s'inclou als correus electrònics, a les invitacions i als enllaços de les notificacions.",
+  'lumen.settingsSearch.help.admin-youtube-url':
+    "Fes que els enllaços dels tràilers passin per l'URL d'una interfície autoallotjada d'Invidious o YouTube.",
+  'lumen.settingsSearch.help.admin-default-interface':
+    'Tria quina interfície veuran els visitants quan hi accedeixin: SeerrNG complet, Lumen integrat o Lumen independent.',
+  'lumen.settingsSearch.help.admin-enforce-default-frontend':
+    "Redirigeix tots els visitants a la interfície predeterminada que hagis configurat, sense permetre'ls canviar-la.",
+  'lumen.settingsSearch.help.admin-lock-lumen-non-admins':
+    "Redirigeix els visitants sense sessió iniciada i els usuaris que no són administradors de les pàgines de SeerrNG clàssic a Lumen integrat, i amaga els enllaços a SeerrNG a la pàgina d'inici de sessió.",
+  'lumen.settingsSearch.help.admin-other-users-availability':
+    'Decideix si els membres poden veure la disponibilitat del contingut que han sol·licitat altres comptes.',
+  'lumen.settingsSearch.help.admin-cache-images':
+    'Fes que el servidor SeerrNG actuï com a servidor intermediari per als pòsters i avatars de TMDB i els desi a la memòria cau local.',
+  'lumen.settingsSearch.help.admin-version-check':
+    'Comprova periòdicament si hi ha versions més recents de SeerrNG a GitHub.',
+  'lumen.settingsSearch.help.admin-api-key':
+    "Consulta, copia o regenera la clau d'API de tot el servidor que fan servir les eines d'automatització.",
+  'lumen.settingsSearch.help.admin-spotify-import':
+    'Configura les credencials de client de Spotify perquè els usuaris puguin importar llistes de reproducció i àlbums de Spotify.',
+  'lumen.settingsSearch.help.admin-download-path-mappings':
+    'Associa els camins de les biblioteques remotes de Radarr, Sonarr, Lidarr o Bookshelf amb punts de muntatge locals de només lectura.',
+  'lumen.settingsSearch.help.admin-users':
+    'Consulta els comptes, modifica els permisos, les quotes i les categories de cada usuari o elimina usuaris.',
+  'lumen.settingsSearch.help.admin-user-actions':
+    'Importa usuaris directament del servidor multimèdia o crea comptes locals amb correu electrònic i contrasenya.',
+  'lumen.settingsSearch.help.admin-default-permissions':
+    "Defineix la màscara de permisos predeterminada que s'assigna als comptes d'usuari nous o importats.",
+  'lumen.settingsSearch.help.admin-local-login':
+    "Permet als usuaris iniciar sessió amb l'adreça electrònica o el nom d'usuari i una contrasenya de SeerrNG.",
+  'lumen.settingsSearch.help.admin-media-server-login':
+    'Permet iniciar sessió amb les credencials de Plex, Jellyfin o Emby.',
+  'lumen.settingsSearch.help.admin-new-plex-login':
+    'Crea un compte automàticament quan un amic del servidor Plex iniciï sessió per primer cop.',
+  'lumen.settingsSearch.help.admin-jellyfin-quick-connect':
+    'Obliga els usuaris de Jellyfin a iniciar sessió amb codis de Quick Connect en lloc de contrasenyes.',
+  'lumen.settingsSearch.help.admin-restrict-admin-signin':
+    "Limita l'inici de sessió dels administradors a subxarxes LAN de confiança o a intervals CIDR de la VPN.",
+  'lumen.settingsSearch.help.admin-allowed-admin-networks':
+    'Indica les adreces IP i els intervals CIDR des dels quals els administradors poden iniciar sessió.',
+  'lumen.settingsSearch.help.admin-age-gate':
+    "Amaga, al servidor, el contingut per a adults i els títols amb una classificació d'edat elevada als comptes amb restriccions.",
+  'lumen.settingsSearch.help.admin-age-gate-default':
+    'Aplica automàticament les restriccions per edat als comptes sense una configuració específica.',
+  'lumen.settingsSearch.help.admin-age-gate-country':
+    "Tria el país de l'organisme que determina la classificació per edats de les pel·lícules i les sèries.",
+  'lumen.settingsSearch.help.admin-request-defaults':
+    'Configura les regles generals per sol·licitar contingut en 4K, temporades per separat i episodis especials, i els requisits de visualització prèvia.',
+  'lumen.settingsSearch.help.admin-4k-requests':
+    'Activa o desactiva les sol·licituds de pel·lícules i sèries en 4K a tota la instància.',
+  'lumen.settingsSearch.help.admin-partial-requests':
+    'Permet als usuaris sol·licitar temporades per separat en lloc de tota la sèrie.',
+  'lumen.settingsSearch.help.admin-special-episodes':
+    'Permet sol·licitar els episodis especials de la temporada 0, a més de les temporades regulars de les sèries.',
+  'lumen.settingsSearch.help.admin-track-episode-availability':
+    'Fes un seguiment de la disponibilitat de cada episodi amb les dades sincronitzades del servidor multimèdia.',
+  'lumen.settingsSearch.help.admin-tv-watch-gate-global':
+    "Obliga els usuaris a acabar de veure la temporada anterior abans de sol·licitar temporades posteriors d'una sèrie.",
+  'lumen.settingsSearch.help.admin-person-bulk-requests':
+    'Permet sol·licitar totes les pel·lícules de la filmografia d’una persona en una sola acció.',
+  'lumen.settingsSearch.help.admin-default-quotas':
+    'Defineix els límits de sol·licituds i els períodes mòbils en dies per tipus de contingut a tota la instància.',
+  'lumen.settingsSearch.help.admin-available-categories':
+    'Activa o desactiva globalment les categories de pel·lícules, sèries, música, llibres, còmics, revistes, adults i programari.',
+  'lumen.settingsSearch.help.admin-default-user-categories':
+    'Tria quines categories de contingut s’activen per defecte per als usuaris nous.',
+  'lumen.settingsSearch.help.admin-override-rules':
+    'Adreça les sol·licituds que compleixin les regles a perfils i carpetes concrets de Radarr, Sonarr, Lidarr o Bookshelf.',
+  'lumen.settingsSearch.help.admin-media-libraries':
+    'Configura la connexió amb Plex, Jellyfin o Emby i tria quines biblioteques s’escanegen.',
+  'lumen.settingsSearch.help.admin-full-library-scan':
+    'Inicia o cancel·la una cerca completa de contingut disponible a totes les biblioteques activades dels servidors multimèdia.',
+  'lumen.settingsSearch.help.admin-jellystat':
+    'Connecta Jellystat per mostrar les estadístiques de reproducció i l’historial de visualització de Jellyfin i Emby.',
+  'lumen.settingsSearch.help.admin-navidrome':
+    'Connecta Navidrome per sincronitzar la disponibilitat del contingut de la biblioteca musical i les dades de reproducció.',
+  'lumen.settingsSearch.help.admin-audiobookshelf':
+    'Connecta Audiobookshelf per sincronitzar la biblioteca de llibres i audiollibres i oferir enllaços de reproducció.',
+  'lumen.settingsSearch.help.admin-kavita':
+    'Connecta Kavita per sincronitzar els llibres, el manga, els còmics i les revistes de la biblioteca.',
+  'lumen.settingsSearch.help.admin-readmeabook':
+    'Connecta ReadMeABook per fer un seguiment de la disponibilitat dels audiollibres o sol·licitar-los.',
+  'lumen.settingsSearch.help.admin-reader-delivery':
+    'Connecta instàncies de lectura de Grimmory o Bookorbit i gestiona les prestatgeries de Kobo o OPDS.',
+  'lumen.settingsSearch.help.admin-managed-shelves':
+    'Revisa i elimina les col·leccions gestionades de Kobo i les prestatgeries d’enviament a lectors electrònics.',
+  'lumen.settingsSearch.help.admin-library-migration':
+    'Previsualitza el trasllat de fitxers de llibres o audiollibres entre les carpetes arrel de BookshelfNG i mou-los amb seguretat.',
+  'lumen.settingsSearch.help.admin-radarr':
+    'Configura instàncies de Radarr per automatitzar l’obtenció de pel·lícules estàndard i en 4K.',
+  'lumen.settingsSearch.help.admin-sonarr':
+    'Configura instàncies de Sonarr per automatitzar l’obtenció de sèries de televisió i anime.',
+  'lumen.settingsSearch.help.admin-lidarr':
+    'Configura instàncies de Lidarr per automatitzar l’obtenció d’àlbums i música.',
+  'lumen.settingsSearch.help.admin-aurral':
+    'Configura les connexions amb Aurral per accedir a pistes de música i llistes de reproducció i reproduir-les al navegador.',
+  'lumen.settingsSearch.help.admin-books':
+    'Configura els serveis BookshelfNG, Readarr, Bindery o Bookorbit per gestionar les sol·licituds de llibres i audiollibres.',
+  'lumen.settingsSearch.help.admin-lazylibrarian':
+    'Configura instàncies de LazyLibrarian per automatitzar les sol·licituds de llibres electrònics i audiollibres.',
+  'lumen.settingsSearch.help.admin-mylar':
+    'Configura els serveis de Mylar3 per als números i les sèries de còmics.',
+  'lumen.settingsSearch.help.admin-kapowarr':
+    'Configura els serveis de Kapowarr per a les col·leccions de còmics digitals.',
+  'lumen.settingsSearch.help.admin-backissue':
+    'Configura instàncies de BackIssue per als números de còmics i revistes.',
+  'lumen.settingsSearch.help.admin-whisparr':
+    'Configura els serveis de Whisparr v3 per a les sol·licituds de contingut de la categoria Adults.',
+  'lumen.settingsSearch.help.admin-sportarr':
+    'Configura les connexions amb Sportarr per als esdeveniments esportius i l’enregistrament automàtic.',
+  'lumen.settingsSearch.help.admin-tunerr':
+    'Connecta Tunerr per obtenir fonts de programació de televisió en directe, fer coincidir els canals i sincronitzar la guia amb Sportarr.',
+  'lumen.settingsSearch.help.admin-soulseek':
+    'Configura la integració amb Soulseek per obtenir música.',
+  'lumen.settingsSearch.help.admin-software-acquisition':
+    'Configura Romarr, Questarr, els catàlegs d’emulació i les credencials per importar la biblioteca de Steam.',
+  'lumen.settingsSearch.help.admin-recognition':
+    'Activa l’opció de compartir per sol·licitar contingut, el reconeixement òptic de caràcters (OCR) local i la identificació amb IA visual a partir de les captures de pantalla que es pengin.',
+  'lumen.settingsSearch.help.admin-swipe':
+    'Activa el mode de recomanacions Fes lliscar i configura els models de recomanació d’Anthropic o OpenAI.',
+  'lumen.settingsSearch.help.admin-prowlarr':
+    'Connecta Prowlarr per fer cerques interactives als indexadors, assignar-hi categories i diagnosticar-ne el funcionament.',
+  'lumen.settingsSearch.help.admin-prowlarr-search-limits':
+    'Limita el nombre de cerques als indexadors de Prowlarr que cada usuari pot fer per minut.',
+  'lumen.settingsSearch.help.admin-download-clients':
+    'Connecta qBittorrent, Transmission, Deluge, rTorrent, SABnzbd o TorrentNG per veure l’estat de les descàrregues en temps real.',
+  'lumen.settingsSearch.help.admin-download-refresh':
+    'Defineix amb quina freqüència SeerrNG consulta el progrés de les descàrregues als clients connectats.',
+  'lumen.settingsSearch.help.admin-connection-hosts':
+    'Desa noms d’amfitrió i adreces IP reutilitzables per als URL dels serveis interns de Docker o de la xarxa local.',
+  'lumen.settingsSearch.help.admin-discovery-credentials':
+    'Configura les credencials d’API del servidor per a les integracions amb Trakt, AniList i Simkl.',
+  'lumen.settingsSearch.help.admin-discovery-regions':
+    'Configura les regions per defecte de Descobreix i dels serveis de reproducció en continu, i tria quins gèneres o regions s’hi mostren.',
+  'lumen.settingsSearch.help.admin-automatic-blocklist':
+    'Amaga automàticament de Descobreix els títols que coincideixin amb etiquetes o gèneres bloquejats de TMDB.',
+  'lumen.settingsSearch.help.admin-streaming-policy':
+    'Bloqueja les sol·licituds o mostra un avís quan els usuaris sol·licitin títols que ja estan disponibles als seus serveis de reproducció en continu.',
+  'lumen.settingsSearch.help.admin-curated-packs':
+    'Publica o retira paquets JSON compartits que corregeixen les coincidències de títols entre fonts de descoberta.',
+  'lumen.settingsSearch.help.admin-metadata-video':
+    'Tria si TMDB o TheTVDB proporciona les metadades de les sèries de televisió i d’anime.',
+  'lumen.settingsSearch.help.admin-metadata-music':
+    'Ajusta el nombre de peticions simultànies i de peticions per segon a MusicBrainz i Cover Art Archive.',
+  'lumen.settingsSearch.help.admin-metadata-books':
+    'Limita les sol·licituds de llibres a edicions verificades en els idiomes indicats amb codis de tres lletres.',
+  'lumen.settingsSearch.help.admin-metadata-credentials':
+    'Introdueix, si cal, els testimonis d’API o les dades de contacte per a TVDB, MusicBrainz i Cover Art Archive.',
+  'lumen.settingsSearch.help.admin-member-experience':
+    'Configura la marca de la instància, les preferències predeterminades dels membres, els bloquejos i la visibilitat de la pàgina Tu.',
+  'lumen.settingsSearch.help.admin-lumen-signin-server':
+    'Personalitza el nom del producte del servidor multimèdia, la disposició dels botons d’inici de sessió i els enllaços complementaris.',
+  'lumen.settingsSearch.help.admin-lumen-login-full-seerr':
+    'Mostra un botó a la pàgina d’inici de sessió que obre la interfície completa de SeerrNG. Desactiva’l perquè els usuaris es quedin a Lumen.',
+  'lumen.settingsSearch.help.admin-lumen-branding':
+    'Defineix el nom de marca de Lumen, puja un logotip i una icona de pestanya personalitzats i tria el marc del logotip.',
+  'lumen.settingsSearch.help.admin-lumen-defaults':
+    'Defineix el tema i les opcions de sol·licitud predeterminats per a tothom, o bloqueja la configuració perquè els membres no la puguin canviar.',
+  'lumen.settingsSearch.help.admin-lumen-discover-rows':
+    'Tria quines files de Descobreix es mostren per defecte als comptes dels membres i quines opcions de visibilitat queden bloquejades.',
+  'lumen.settingsSearch.help.admin-lumen-music-apps':
+    'Tria quins reproductors de música veuen els membres (Plex, Aurral i Hearth) i quin és el predeterminat.',
+  'lumen.settingsSearch.help.admin-lumen-you-page':
+    'Amaga seccions concretes de la pàgina Tu o tota la pàgina als membres que no són administradors.',
+  'lumen.settingsSearch.help.admin-lumen-config-json':
+    'Desa els canvis per a tothom, copia o baixa lumen-config.json o importa un fitxer de configuració existent.',
+  'lumen.settingsSearch.help.admin-notifications-email':
+    'Configura els paràmetres generals d’SMTP, la identitat del remitent, el xifratge i la signatura PGP dels avisos per correu electrònic.',
+  'lumen.settingsSearch.help.admin-notifications-discord':
+    'Connecta un URL de webhook de Discord i tria quins esdeveniments del servidor s’hi publiquen.',
+  'lumen.settingsSearch.help.admin-notifications-slack':
+    'Connecta un URL de webhook de Slack i configura els avisos interactius o informatius del canal.',
+  'lumen.settingsSearch.help.admin-notifications-telegram':
+    'Defineix el testimoni del bot de Telegram i l’ID del xat per a les notificacions automàtiques del servidor.',
+  'lumen.settingsSearch.help.admin-notifications-pushbullet':
+    'Configura un testimoni d’accés de Pushbullet i una etiqueta de canal per a tot el servidor.',
+  'lumen.settingsSearch.help.admin-notifications-pushover':
+    'Configura les claus d’aplicació i d’usuari de Pushover per enviar notificacions push al mòbil.',
+  'lumen.settingsSearch.help.admin-notifications-gotify':
+    'Configura l’URL i el testimoni d’aplicació d’un servidor Gotify autoallotjat.',
+  'lumen.settingsSearch.help.admin-notifications-ntfy':
+    'Envia avisos a un tema d’un servidor ntfy mitjançant el seu URL, amb autenticació opcional.',
+  'lumen.settingsSearch.help.admin-notifications-webhook':
+    'Envia dades JSON personalitzades a un punt de connexió de webhook HTTP amb capçaleres personalitzades.',
+  'lumen.settingsSearch.help.admin-notifications-webpush':
+    'Activa les notificacions Web Push al navegador per als usuaris de tota la instància.',
+  'lumen.settingsSearch.help.admin-network':
+    'Configura la protecció CSRF, la preferència per IPv4, els servidors intermediaris de confiança, els temps d’espera, el servidor intermediari de sortida i l’HTTPS.',
+  'lumen.settingsSearch.help.admin-csrf-protection':
+    'Rebutja les peticions del navegador procedents d’altres llocs que modifiquin l’estat quan es faci servir HTTPS.',
+  'lumen.settingsSearch.help.admin-force-ipv4':
+    'Resol les adreces IPv4 abans que les IPv6 quan et connectis a serveis externs.',
+  'lumen.settingsSearch.help.admin-trust-proxy':
+    'Tingues en compte les capçaleres de client reenviades quan SeerrNG estigui darrere de nginx, Caddy o Traefik.',
+  'lumen.settingsSearch.help.admin-api-timeout':
+    'Defineix el nombre màxim de segons que SeerrNG espera una resposta de les API externes.',
+  'lumen.settingsSearch.help.admin-dns-cache-settings':
+    'Activa la memòria cau de DNS en memòria i redefineix el TTL mínim o màxim.',
+  'lumen.settingsSearch.help.admin-outbound-proxy':
+    'Fes passar el trànsit HTTP i HTTPS sortint dels serveis per un servidor intermediari HTTP o SOCKS.',
+  'lumen.settingsSearch.help.admin-proxy-password':
+    'Actualitza o esborra la contrasenya d’autenticació del servidor intermediari de sortida.',
+  'lumen.settingsSearch.help.admin-proxy-bypass':
+    'Exclou les subxarxes locals o els noms d’amfitrió de la llista del servidor intermediari de sortida.',
+  'lumen.settingsSearch.help.admin-https-tls':
+    'Activa l’HTTPS directament al servidor SeerrNG amb un certificat autosignat o personalitzat.',
+  'lumen.settingsSearch.help.admin-jobs':
+    'Consulta la planificació de cron, executa tasques manualment, posa-les en pausa o cancel·la les que s’estiguin executant en segon pla.',
+  'lumen.settingsSearch.help.admin-logs':
+    'Cerca als registres del servidor en temps real, filtra’ls per nivell de gravetat i copia’n les entrades.',
+  'lumen.settingsSearch.help.admin-caches':
+    'Supervisa les taxes d’encert de la memòria cau de respostes de l’API i buida memòries cau concretes.',
+  'lumen.settingsSearch.help.admin-image-caches':
+    'Comprova quantes imatges de TMDB i quants avatars hi ha a la memòria cau i quant espai ocupen al disc.',
+  'lumen.settingsSearch.help.admin-dns-cache-stats':
+    'Consulta les mètriques i les taxes d’encert de la memòria cau de consultes DNS durant l’execució.',
+  'lumen.settingsSearch.help.admin-about':
+    'Consulta la versió del servidor, l’estat del commit, el fus horari, les notes de la versió i els crèdits.',
+  'lumen.adminSettings.lockNonAdminsTitle':
+    "Mantén a Lumen els usuaris sense permisos d'administració",
+  'lumen.adminSettings.lockNonAdminsHelp':
+    "Redirigeix els visitants sense sessió iniciada i els usuaris sense permisos d'administració de les pàgines clàssiques de SeerrNG a la versió integrada de Lumen i amaga els enllaços a SeerrNG de la pàgina d'inici de sessió.",
+  'lumen.adminSettings.generalSettingsLink': 'Configuració general',
+  'lumen.adminSettings.signInMethodsTitle': "Mètodes d'inici de sessió",
+  'lumen.adminSettings.signInMethodsHelp':
+    "Els mètodes d'inici de sessió (només Plex, local i OpenID) es defineixen a la configuració dels mètodes d'inici de sessió.",
+  'lumen.adminSettings.signInMethodsLink': "Mètodes d'inici de sessió",
+  'lumen.settingsSearch.help.admin-lumen-lock-non-admins':
+    "Redirigeix els visitants sense sessió iniciada i els usuaris sense permisos d'administració de les pàgines clàssiques de SeerrNG a la versió integrada de Lumen i amaga els enllaços a SeerrNG de la pàgina d'inici de sessió.",
+  'lumen.settingsSearch.help.admin-lumen-signin-methods':
+    "Els mètodes d'inici de sessió (només Plex, local i OpenID) es defineixen a la configuració dels mètodes d'inici de sessió.",
+  'lumen.experience.template.simple.name': 'Simple',
+  'lumen.experience.template.simple.description':
+    'Inclou Descobreix, Cerca, Sol·licituds i la configuració essencial de Tu. Amaga les eines avançades, els selectors, les finestres emergents de valoracions i les seccions addicionals.',
+  'lumen.experience.template.standard.name': 'Estàndard',
+  'lumen.experience.template.standard.description':
+    'Reprodueix el comportament predeterminat de Lumen, amb la personalització activada i sense restriccions addicionals.',
+  'lumen.experience.template.full.name': 'Complet',
+  'lumen.experience.template.full.description':
+    'Mostra tots els catàlegs, les files de Descobreix, els selectors i les seccions de Tu que el compte té permís per utilitzar.',
+  'lumen.experience.menu.discoverHelp':
+    "Pàgina d'inici amb files de contingut seleccionat i recomanacions.",
+  'lumen.experience.menu.searchHelp':
+    'Camp de cerca, pestanya Cerca als mòbils i pàgina /search.',
+  'lumen.experience.menu.moviesHelp':
+    'Opció Explora les pel·lícules a la barra lateral i botó de filtre a Descobreix.',
+  'lumen.experience.menu.seriesHelp':
+    'Opció Explora les sèries a la barra lateral i botó de filtre a Descobreix.',
+  'lumen.experience.menu.booksHelp':
+    'Categoria Llibres al menú de navegació, a Descobreix i a Cerca.',
+  'lumen.experience.menu.audiobooksHelp':
+    'Categoria Audiollibres al menú de navegació, a Descobreix i a Cerca.',
+  'lumen.experience.menu.musicHelp':
+    'Catàleg de música i pàgines de sol·licituds de música.',
+  'lumen.experience.menu.podcastsHelp':
+    'Catàleg de pòdcasts i pàgines de sol·licituds de pòdcasts.',
+  'lumen.experience.menu.comicsHelp':
+    'Catàleg de còmics i pàgines de sol·licituds de còmics.',
+  'lumen.experience.menu.magazinesHelp':
+    'Catàleg de revistes i pàgines de sol·licituds de revistes.',
+  'lumen.experience.menu.gamesHelp':
+    'Catàleg de jocs, cercador de jocs i Els meus jocs.',
+  'lumen.experience.menu.softwareHelp':
+    'Opció per sol·licitar programari dins de Jocs.',
+  'lumen.experience.menu.patchesHelp':
+    'Secció de traduccions de ROM i pedaços fets per aficionats.',
+  'lumen.experience.menu.sportsHelp':
+    "Catàleg d'esdeveniments esportius i sol·licituds.",
+  'lumen.experience.menu.adultHelp':
+    'Categoria Adults (també cal que el compte hi tingui permís).',
+  'lumen.experience.menu.bookRecommendationsHelp':
+    'Pàgina de recomanacions personalitzades de llibres amb IA o per similitud.',
+  'lumen.experience.menu.collectorPicksHelp':
+    "Selecció d'àlbums de música feta per la comunitat.",
+  'lumen.experience.menu.shareHelp':
+    "Enganxa un enllaç o el hash d'un fitxer per identificar el contingut.",
+  'lumen.experience.menu.requestsHelp':
+    'Pestanya de la safata de sol·licituds i accés des de la barra lateral.',
+  'lumen.experience.menu.followingHelp':
+    'Artistes i autors que segueixes, i avisos de pròxims llançaments.',
+  'lumen.experience.menu.downloadsHelp':
+    'Cua de descàrregues actives (també cal tenir permís).',
+  'lumen.experience.menu.indexerSearchHelp':
+    'Cerca directa de llançaments (també cal tenir permís).',
+  'lumen.experience.menu.issuesHelp':
+    "Llista d'incidències de reproducció i de fitxers que s'han notificat.",
+  'lumen.experience.menu.blocklistHelp':
+    'Llista de títols bloquejats (també cal tenir permís).',
+  'lumen.experience.menu.watchlistHelp':
+    'Pàgina de títols de la llista de seguiment sincronitzada.',
+  'lumen.experience.menu.myMediaHelp':
+    'Explora el contingut que ja està disponible a la biblioteca multimèdia.',
+  'lumen.experience.menu.swipeHelp':
+    'Llisca les targetes per triar pel·lícules i sèries de pressa.',
+  'lumen.experience.menu.watchSessionsHelp':
+    'Votació per a les sessions de visualització compartides a casa.',
+  'lumen.experience.menu.recordingsHelp':
+    'Gravacions del DVR quan la televisió en directe està configurada.',
+  'lumen.experience.menu.calendarHelp':
+    'Vista de calendari dels pròxims episodis i estrenes.',
+  'lumen.experience.menu.comingSoonHelp':
+    'Pàgina Pròximament a la barra lateral.',
+  'lumen.experience.menu.providersHelp':
+    'Explora el catàleg per servei de reproducció en línia.',
+  'lumen.experience.menu.youHelp':
+    "Espai de configuració personal (si l'amagues, l'avatar enllaça amb El meu perfil).",
+  'lumen.experience.area.menu': 'Menú',
+  'lumen.experience.area.discover': 'Descobreix',
+  'lumen.experience.area.requesting': 'Sol·licituds',
+  'lumen.experience.area.youPage': 'Pàgina Tu',
+  'lumen.experience.area.settings': 'Configuració',
+  'lumen.experience.membersSee': 'Visible per als membres',
+  'lumen.experience.hidden': 'Amagat',
+  'lumen.experience.changed': 'Modificat',
+  'lumen.experience.revertChoice': 'Desfés el canvi',
+  'lumen.experience.profileName': 'Nom del perfil',
+  'lumen.experience.basedOn': 'Basat en {template}',
+  'lumen.experience.previewAs': 'Previsualitza com a {name}',
+  'lumen.experience.resetToTemplate': 'Restableix a {template}',
+  'lumen.experience.overridesIntro':
+    "Els canvis només s'apliquen a aquesta persona i tenen prioritat sobre el perfil {profile}.",
+  'lumen.experience.clearChanges': 'Esborra els canvis',
+  'lumen.experience.areasLabel': "Àrees de l'experiència",
+  'lumen.experience.discover.configuredShelves':
+    'Prestatgeries personalitzades a Descobreix',
+  'lumen.experience.discover.configuredShelvesHelp':
+    "Files personalitzades que l'administració ha configurat a Descobreix.",
+  'lumen.experience.discover.bookShelves':
+    'Prestatgeries de llibres i audiollibres',
+  'lumen.experience.discover.bookShelvesHelp':
+    'Prestatgeries de lectura personals que es mostren a Descobreix.',
+  'lumen.experience.discover.ratingsPopover':
+    'Finestres emergents de valoracions a les targetes',
+  'lumen.experience.discover.ratingsPopoverHelp':
+    "Mostra els detalls de la puntuació quan passes el cursor per sobre de l'indicador o el toques a les targetes de pel·lícules i sèries.",
+  'lumen.experience.requesting.serverQualityPicker':
+    'Selectors de servidor, qualitat i 4K',
+  'lumen.experience.requesting.serverQualityPickerHelp':
+    'Permet als membres autoritzats triar servidors de Radarr, Sonarr o Readarr, 4K o HD, perfils de qualitat i carpetes arrel.',
+  'lumen.experience.requesting.seasonPicker':
+    'Selector de temporades i episodis',
+  'lumen.experience.requesting.seasonPickerHelp':
+    "Mostra les caselles de cada temporada i els botons Tria les temporades a les sèries de televisió (si s'amaga el selector, se sol·licita tota la sèrie).",
+  'lumen.experience.requesting.narratorChoice':
+    "Selector de narrador d'audiollibres",
+  'lumen.experience.requesting.narratorChoiceHelp':
+    'Demana als membres que triïn una edició segons el narrador abans de sol·licitar un audiollibre.',
+  'lumen.experience.requesting.quickRequest': 'Sol·licitud ràpida als pòsters',
+  'lumen.experience.requesting.quickRequestHelp':
+    'Mostra els botons de sol·licitud ràpida en passar el cursor per sobre dels pòsters i a les targetes tàctils.',
+  'lumen.experience.requesting.quickRequestOptions':
+    "Tauler d'opcions per a les sol·licituds ràpides",
+  'lumen.experience.requesting.quickRequestOptionsHelp':
+    "Demana el servidor i la carpeta en fer una sol·licitud ràpida des d'un pòster, en lloc d'aplicar els valors per defecte amb un sol toc.",
+  'lumen.experience.youPage.showPage': 'Pàgina i pestanya Tu',
+  'lumen.experience.youPage.showPageHelp':
+    'Si amagues la pestanya Tu, l’avatar obre El meu perfil.',
+  'lumen.experience.defaultTheme': 'Tema inicial',
+  'lumen.experience.defaultThemeHelp':
+    'S’aplica fins que cada membre tria el seu tema.',
+  'lumen.experience.filterSettings': 'Filtra la configuració personal',
+  'lumen.experience.sectionTitle': 'Perfils d’experiència',
+  'lumen.experience.sectionHelp':
+    'Tria què veuen els membres segons el perfil. Els administradors sempre ho veuen tot, tret de quan fan servir la previsualització.',
+  'lumen.experience.backToProfiles': 'Torna als perfils d’experiència',
+  'lumen.experience.resetDone':
+    'S’han restablert els valors predeterminats de {template}.',
+  'lumen.experience.customBase': 'Personalitzat',
+  'lumen.experience.onePerson': '1 persona',
+  'lumen.experience.peopleCount': '{count} persones',
+  'lumen.experience.defaultBadge': 'Predeterminat per a tothom',
+  'lumen.experience.edit': 'Edita',
+  'lumen.experience.makeDefault': 'Fes-lo predeterminat',
+  'lumen.experience.rename': 'Canvia el nom',
+  'lumen.experience.duplicate': 'Duplica',
+  'lumen.experience.copyName': 'Còpia de {name}',
+  'lumen.experience.delete': 'Suprimeix',
+  'lumen.experience.templatesHeading': 'Plantilles integrades',
+  'lumen.experience.templatesHelp':
+    'Les plantilles no es poden editar directament. Fes-ne servir una com a punt de partida per crear el teu perfil.',
+  'lumen.experience.useAsStartingPoint': 'Fes-la servir com a base',
+  'lumen.experience.newFromTemplateTitle': 'Crea un perfil',
+  'lumen.experience.renameTitle': 'Canvia el nom del perfil',
+  'lumen.experience.duplicateTitle': 'Duplica el perfil',
+  'lumen.experience.newFromTemplateBody':
+    'Posa al perfil nou un nom que puguis reconèixer a la pàgina Usuaris.',
+  'lumen.experience.renameBody':
+    'Els membres que ja tenen assignat aquest perfil el conservaran.',
+  'lumen.experience.duplicateBody':
+    'Crea una còpia editable amb la mateixa configuració.',
+  'lumen.experience.saveName': 'Desa el nom',
+  'lumen.experience.createProfile': 'Crea el perfil',
+  'lumen.experience.cancel': 'Cancel·la',
+  'lumen.experience.deleteTitle': 'Vols suprimir {name}?',
+  'lumen.experience.deleteMoveBody':
+    'Ara mateix, {count} persones fan servir {name}. Tria primer a quin perfil les vols moure.',
+  'lumen.experience.deleteEmptyBody': 'Això suprimirà {name} de Lumen.',
+  'lumen.experience.movePeopleTo': 'Mou les persones a',
+  'lumen.experience.assignmentsSaved':
+    'S’ha actualitzat la configuració de l’experiència.',
+  'lumen.experience.assignmentsSaveFailed':
+    'No s’ha pogut desar la configuració de l’experiència.',
+  'lumen.experience.bulkToolbarAria':
+    'Assignació de perfils d’experiència en bloc',
+  'lumen.experience.selectAll': 'Tothom',
+  'lumen.experience.selectJoinedMonth': 'S’han unit aquest mes',
+  'lumen.experience.selectHasChanges': 'Amb canvis',
+  'lumen.experience.onProfilePick': 'Amb el perfil',
+  'lumen.experience.selectOnProfileAria':
+    'Selecciona ràpidament les persones amb un perfil determinat',
+  'lumen.experience.chooseProfile': 'Tria un perfil…',
+  'lumen.experience.onProfileOption': 'Amb el perfil {name}',
+  'lumen.experience.clearSelection': 'Esborra la selecció',
+  'lumen.experience.setProfileAction': 'Assigna un perfil…',
+  'lumen.experience.profilePlusOneChange': '{name} + 1 canvi',
+  'lumen.experience.profilePlusChanges': '{name} + {count} canvis',
+  'lumen.experience.selectPerson': 'Selecciona {name}',
+  'lumen.experience.adminSeesAll': 'Administrador · ho veu tot',
+  'lumen.experience.personProfileAria': 'Perfil d’experiència de {name}',
+  'lumen.experience.customise': 'Personalitza',
+  'lumen.experience.bulkConfirmOne': 'Assigna el perfil {profile} a 1 persona',
+  'lumen.experience.bulkConfirm':
+    'Assigna el perfil {profile} a {count} persones',
+  'lumen.experience.bulkTitle': 'Assigna un perfil d’experiència',
+  'lumen.experience.bulkBodyOne':
+    'Tria el perfil d’experiència per a la persona seleccionada.',
+  'lumen.experience.bulkBody':
+    'Tria el perfil d’experiència per a les {count} persones seleccionades.',
+  'lumen.experience.targetProfile': 'Perfil',
+  'lumen.experience.keepCustomChanges': 'Conserva els canvis personalitzats',
+  'lumen.experience.keepCustomChangesHelp':
+    'Mantén al perfil nou els ajustos que s’han personalitzat per a cada persona.',
+  'lumen.experience.clearCustomChanges': 'Esborra els canvis personalitzats',
+  'lumen.experience.clearCustomChangesHelp':
+    'Aplica a les persones seleccionades tots els valors predeterminats del perfil nou, sense excepcions.',
+  'lumen.experience.preview.bannerAria':
+    'Controls de la previsualització de l’experiència',
+  'lumen.experience.preview.banner': 'Previsualització com a {name}',
+  'lumen.experience.preview.exit': 'Surt',
+  'lumen.experience.featureHidden':
+    'El teu perfil d’experiència amaga aquesta secció.',
+  'lumen.experience.migrationFailed':
+    'No s’han pogut importar els perfils d’experiència de lumen-config.json.',
+  'lumen.experience.loadFailed':
+    'No s’han pogut carregar els perfils d’experiència del servidor. Torna-ho a provar abans d’editar-los per no perdre les assignacions existents.',
+  'lumen.experience.maxProfilesReached': 'Pots crear fins a 50 perfils.',
+  'lumen.admin.nav.overviewHome': 'Visió general i configuració',
+  'lumen.admin.dest.requestRules':
+    'Regles i valors predeterminats de les sol·licituds',
+  'lumen.admin.dest.ageRating': 'Classificació per edats',
+  'lumen.admin.dest.aiProvider': 'Proveïdor d’IA',
+  'lumen.admin.dest.requestLimits': 'Límits de sol·licituds',
+  'lumen.adminRail.aria': 'Seccions d’administració',
+  'lumen.adminRail.sectionsButton': 'Seccions',
+  'lumen.adminRail.moreTools': 'Eines i pàgines relacionades',
+  'lumen.adminRail.canonical': 'Canònic',
+  'lumen.adminRail.summary.overview':
+    'Llista de comprovació de la configuració, estat general del servei, problemes recents i identitat del servidor.',
+  'lumen.adminRail.summary.people':
+    'Gestiona els comptes, els permisos, la classificació per edats predeterminada i els límits de sol·licituds predeterminats.',
+  'lumen.adminRail.summary.requests':
+    'Gestiona les regles de sol·licitud de la instància, les categories de contingut habilitades i les regles d’excepció de destinació.',
+  'lumen.adminRail.summary.mediaServers':
+    'Supervisa i configura Plex, Jellyfin, Emby i els servidors de lectura i de música.',
+  'lumen.adminRail.summary.apps':
+    'Estat en temps real i configuració de Radarr, Sonarr, Lidarr, Aurral, Bookshelf, còmics, televisió en directe, programari i eines.',
+  'lumen.adminRail.summary.downloads':
+    'Supervisa els clients de descàrrega, la cobertura dels indexadors de Prowlarr i els noms d’amfitrió reutilitzables de la xarxa local.',
+  'lumen.adminRail.summary.discovery':
+    'Configura les integracions amb Trakt, AniList i Simkl, les regions, els proveïdors de metadades i els paràmetres compartits dels proveïdors d’IA.',
+  'lumen.adminRail.summary.experience':
+    'Perfils d’experiència, visibilitat de les opcions de navegació per als membres, identitat visual, valors predeterminats i lumen-config.json.',
+  'lumen.adminRail.summary.notifications':
+    'Configura els agents de notificació globals, com ara el correu electrònic, Discord, Slack, Telegram i els canals de notificacions push.',
+  'lumen.adminRail.summary.system':
+    'Seguretat de la xarxa, servidor intermediari invers, HTTPS, tasques programades, registres, memòries cau i informació sobre la versió del servidor.',
+  'lumen.adminRail.page.overviewHome':
+    'Consulta la llista de comprovació de la configuració, el resum dels serveis en temps real i les incidències recents.',
+  'lumen.adminRail.page.setupGuide':
+    'Segueix la guia pas a pas per configurar el servidor per primera vegada.',
+  'lumen.adminRail.page.general':
+    'Títol de l’aplicació, URL pública, clau de l’API, importació de Spotify i correspondències de rutes.',
+  'lumen.adminRail.page.users':
+    'Gestiona els comptes d’usuari, els permisos i les quotes individuals, i els perfils d’experiència.',
+  'lumen.adminRail.page.ageRating':
+    'Secció principal per configurar les restriccions d’accés per edat, els límits de classificació per edats i la visibilitat del contingut per a adults de la instància.',
+  'lumen.adminRail.page.requestLimits':
+    'Secció principal per configurar les quotes de sol·licituds predeterminades de la instància per a totes les categories de contingut.',
+  'lumen.adminRail.page.requests':
+    'Secció principal per configurar el 4K, les sèries parcials, els especials, les condicions de visualització, la política de reproducció en continu i els valors predeterminats per als usuaris nous.',
+  'lumen.adminRail.page.categories':
+    'Activa o desactiva les categories de contingut a tot el servidor i per als comptes nous.',
+  'lumen.adminRail.page.overrideRules':
+    'Envia les sol·licituds que compleixin els criteris als perfils de qualitat, les carpetes i les etiquetes especificats.',
+  'lumen.adminRail.page.mediaLibraries':
+    'Configura les connexions amb Plex, Jellyfin, Emby i Tautulli, i l’escaneig de les biblioteques.',
+  'lumen.adminRail.page.jellystat':
+    'Connecta Jellystat per obtenir estadístiques de visualització de Jellyfin i Emby.',
+  'lumen.adminRail.page.navidrome':
+    'Connecta Navidrome per sincronitzar la disponibilitat de la música a la biblioteca i les dades de reproducció.',
+  'lumen.adminRail.page.audiobookshelf':
+    'Connecta Audiobookshelf per sincronitzar les biblioteques de llibres, audiollibres i pòdcasts.',
+  'lumen.adminRail.page.kavita':
+    'Connecta Kavita per sincronitzar les biblioteques de còmics, manga, revistes i llibres electrònics.',
+  'lumen.adminRail.page.readmeabook':
+    'Connecta ReadMeABook per fer el seguiment de les sol·licituds d’audiollibres i atendre-les.',
+  'lumen.adminRail.page.readerDelivery':
+    'Connecta Grimmory o BookOrbit i gestiona les prestatgeries dels lectors Kobo i OPDS.',
+  'lumen.adminRail.page.libraryMigration':
+    'Previsualitza i migra els directoris d’autors de BookshelfNG entre carpetes arrel.',
+  'lumen.adminRail.page.radarr':
+    'Instàncies per obtenir pel·lícules en qualitat estàndard i en 4K.',
+  'lumen.adminRail.page.sonarr':
+    'Instàncies per obtenir sèries de televisió i anime.',
+  'lumen.adminRail.page.lidarr':
+    'Instàncies per obtenir àlbums i música d’artistes.',
+  'lumen.adminRail.page.aurral':
+    'Sol·licituds de cançons, llistes de reproducció i reproducció al navegador.',
+  'lumen.adminRail.page.readarr':
+    'Destinacions de BookshelfNG, Readarr, Bindery i BookOrbit.',
+  'lumen.adminRail.page.lazylibrarian':
+    'Obtenció automàtica de llibres electrònics i audiollibres.',
+  'lumen.adminRail.page.mylar': 'Obtenció de sèries i números de còmics.',
+  'lumen.adminRail.page.kapowarr': 'Col·leccions de còmics digitals.',
+  'lumen.adminRail.page.backissue': 'Obtenció de números de revistes i còmics.',
+  'lumen.adminRail.page.whisparr':
+    'Servidors per obtenir contingut de la categoria Adults.',
+  'lumen.adminRail.page.sportarr':
+    'Programació i obtenció d’esdeveniments esportius.',
+  'lumen.adminRail.page.tunerr':
+    'Fonts de la guia de televisió en directe, canals i gravacions DVR.',
+  'lumen.adminRail.page.soulseek':
+    'Obtenció de música entre iguals amb slskdN.',
+  'lumen.adminRail.page.softwareAcquisition':
+    'Romarr, Questarr, catàlegs d’emulació i importació de Steam.',
+  'lumen.adminRail.page.recognition':
+    'Captura de contingut en compartir-lo per fer una sol·licitud, OCR local i límits de captures de pantalla.',
+  'lumen.adminRail.page.swipe':
+    'Opcions per activar o desactivar les recomanacions de Fes lliscar.',
+  'lumen.adminRail.page.downloadClients':
+    'Connecta qBittorrent, Transmission, Deluge, rTorrent, SABnzbd i TorrentNG.',
+  'lumen.adminRail.page.prowlarr':
+    "Connexió per a la cerca a l'indexador, límits de freqüència, correspondències de categories i diagnòstic.",
+  'lumen.adminRail.page.connectionHosts':
+    "Noms d'amfitrió interns de Docker i de la xarxa local que es poden reutilitzar per connectar serveis.",
+  'lumen.adminRail.page.discovery':
+    "Credencials de Trakt, AniList i Simkl, regions predeterminades, llistes de bloqueig i paquets d'identitat.",
+  'lumen.adminRail.page.metadata':
+    "TVDB, TMDB, MusicBrainz, Hardcover, polítiques d'idioma dels llibres i credencials.",
+  'lumen.adminRail.page.ai':
+    "Configuració central de la classificació i el reconeixement d'imatges amb IA d'Anthropic o compatible amb OpenAI.",
+  'lumen.adminRail.page.lumen':
+    "Gestiona els perfils d'experiència, la imatge de marca, els bloquejos d'inici de sessió, les aplicacions de música i els valors predeterminats.",
+  'lumen.adminRail.page.notifications':
+    'Configura el correu electrònic per SMTP, Discord, Slack, Telegram, Gotify, ntfy, Pushover i Web Push.',
+  'lumen.adminRail.page.network':
+    "Protecció contra CSRF, servidor intermediari de confiança, llistes de xarxes autoritzades per a l'administració, servidor intermediari de sortida i TLS.",
+  'lumen.adminRail.page.jobs':
+    'Consulta la programació de les tasques, executa-les manualment o posa en pausa les sincronitzacions en segon pla.',
+  'lumen.adminRail.page.logs':
+    'Cerca als registres del servidor i filtra per gravetat.',
+  'lumen.adminRail.page.caches':
+    "Consulta i buida les memòries cau de l'API, d'imatges i de DNS.",
+  'lumen.adminRail.page.about':
+    'Versió del servidor, estadístiques del directori de dades, notes de la versió i crèdits.',
+  'lumen.serviceStatus.heading': 'Serveis i estat en directe',
+  'lumen.serviceStatus.connected': 'Connectat',
+  'lumen.serviceStatus.needsAttention': 'Requereix atenció',
+  'lumen.serviceStatus.off': 'Desactivat',
+  'lumen.serviceStatus.checking': "S'està comprovant…",
+  'lumen.serviceStatus.refreshing': "S'estan comprovant els serveis…",
+  'lumen.serviceStatus.refresh': "Actualitza l'estat",
+  'lumen.serviceStatus.notChecked': "Encara no s'ha comprovat",
+  'lumen.serviceStatus.lastCheck': 'Darrera comprovació: {time}',
+  'lumen.serviceStatus.note.checking': "S'està comprovant l'estat…",
+  'lumen.serviceStatus.note.notSetUp': "Encara no s'ha configurat.",
+  'lumen.serviceStatus.note.disabled': "S'ha desactivat.",
+  'lumen.serviceStatus.note.configured': 'Configurat i a punt.',
+  'lumen.serviceStatus.note.instanceOne': '1 servidor configurat',
+  'lumen.serviceStatus.note.instancesMany': '{count} servidors configurats',
+  'lumen.serviceStatus.note.libraryOne': '1 biblioteca activada',
+  'lumen.serviceStatus.note.librariesMany': '{count} biblioteques activades',
+  'lumen.serviceStatus.note.noLibrariesEnabled':
+    "No s'ha trobat cap biblioteca activada.",
+  'lumen.serviceStatus.note.clientHealthyOne': '1 client actiu respon',
+  'lumen.serviceStatus.note.clientsHealthyMany':
+    '{count} clients actius responen',
+  'lumen.serviceStatus.note.clientFailing':
+    'Un o més clients de descàrrega no han superat la comprovació en directe.',
+  'lumen.serviceStatus.note.prowlarrHealthyOne':
+    '1 indexador actiu admet cerques',
+  'lumen.serviceStatus.note.prowlarrHealthyMany':
+    '{count} indexadors actius admeten cerques',
+  'lumen.serviceStatus.note.prowlarrIssue':
+    "El diagnòstic de l'indexador ha detectat un problema.",
+  'lumen.serviceStatus.note.needsConfig': 'Cal revisar la configuració.',
+  'lumen.serviceStatus.note.syncError':
+    "S'ha produït un error durant la sincronització.",
+  'lumen.serviceStatus.note.unreachable':
+    'Ara mateix no s’ha pogut comprovar l’estat.',
+  'lumen.serviceCard.mediaLibraries.name':
+    'Servidor multimèdia (Plex / Jellyfin / Emby)',
+  'lumen.serviceCard.mediaLibraries.summary':
+    'Biblioteques, estat de la sincronització i connexió amb Tautulli.',
+  'lumen.serviceCard.jellystat.name': 'Jellystat',
+  'lumen.serviceCard.jellystat.summary':
+    'Estadístiques de reproducció de Jellyfin i Emby.',
+  'lumen.serviceCard.navidrome.name': 'Navidrome',
+  'lumen.serviceCard.navidrome.summary':
+    'Sincronització de la biblioteca musical i disponibilitat per a la reproducció.',
+  'lumen.serviceCard.audiobookshelf.name': 'Audiobookshelf',
+  'lumen.serviceCard.audiobookshelf.summary':
+    'Sincronització de la biblioteca de llibres i audiollibres.',
+  'lumen.serviceCard.kavita.name': 'Kavita',
+  'lumen.serviceCard.kavita.summary':
+    'Sincronització de la biblioteca de còmics, manga i revistes.',
+  'lumen.serviceCard.readmeabook.name': 'ReadMeABook',
+  'lumen.serviceCard.readmeabook.summary':
+    'Gestió i seguiment de les sol·licituds d’audiollibres.',
+  'lumen.serviceCard.readerDelivery.name': 'Enviament a lectors electrònics',
+  'lumen.serviceCard.readerDelivery.summary':
+    'Grimmory, BookOrbit i prestatgeries gestionades de Kobo.',
+  'lumen.serviceCard.radarr.name': 'Radarr',
+  'lumen.serviceCard.radarr.summary': 'Servidors d’obtenció de pel·lícules.',
+  'lumen.serviceCard.sonarr.name': 'Sonarr',
+  'lumen.serviceCard.sonarr.summary': 'Servidors d’obtenció de sèries i anime.',
+  'lumen.serviceCard.lidarr.name': 'Lidarr',
+  'lumen.serviceCard.lidarr.summary': 'Servidors d’obtenció d’àlbums.',
+  'lumen.serviceCard.aurral.name': 'Aurral',
+  'lumen.serviceCard.aurral.summary':
+    'Pistes de música, llistes de reproducció i reproducció.',
+  'lumen.serviceCard.readarr.name':
+    'Llibres i audiollibres (Bookshelf / Readarr)',
+  'lumen.serviceCard.readarr.summary':
+    'Servidors d’automatització de llibres i audiollibres.',
+  'lumen.serviceCard.lazylibrarian.name': 'LazyLibrarian',
+  'lumen.serviceCard.lazylibrarian.summary':
+    'Obtenció automàtica de llibres i audiollibres.',
+  'lumen.serviceCard.mylar.name': 'Mylar',
+  'lumen.serviceCard.mylar.summary':
+    'Gestió automatitzada de sèries i números de còmics.',
+  'lumen.serviceCard.kapowarr.name': 'Kapowarr',
+  'lumen.serviceCard.kapowarr.summary': 'Volums de còmics digitals.',
+  'lumen.serviceCard.backissue.name': 'BackIssue',
+  'lumen.serviceCard.backissue.summary':
+    'Números de revistes i altres publicacions periòdiques.',
+  'lumen.serviceCard.whisparr.name': 'Whisparr',
+  'lumen.serviceCard.whisparr.summary':
+    'Servidors d’obtenció de contingut per a adults.',
+  'lumen.serviceCard.sportarr.name': 'Sportarr',
+  'lumen.serviceCard.sportarr.summary':
+    'Programació i enregistrament d’esdeveniments esportius.',
+  'lumen.serviceCard.tunerr.name': 'Tunerr',
+  'lumen.serviceCard.tunerr.summary':
+    'Fonts de dades de la guia de TV en directe i sintonitzador de canals.',
+  'lumen.serviceCard.soulseek.name': 'Soulseek (slskdN)',
+  'lumen.serviceCard.soulseek.summary':
+    'Sol·licituds de pistes entre iguals (P2P).',
+  'lumen.serviceCard.softwareAcquisition.name': 'Adquisició de programari',
+  'lumen.serviceCard.softwareAcquisition.summary':
+    'Romarr, Questarr, catàlegs d’emulació i importació des de Steam.',
+  'lumen.serviceCard.recognition.name': 'Compartició i reconeixement d’imatges',
+  'lumen.serviceCard.recognition.summary':
+    'Captura amb «Comparteix per sol·licitar» i OCR local.',
+  'lumen.serviceCard.swipe.name': 'Mode de lliscament',
+  'lumen.serviceCard.swipe.summary':
+    'Mode interactiu de recomanacions amb gestos de lliscament.',
+  'lumen.serviceCard.downloadClients.name': 'Clients de descàrrega',
+  'lumen.serviceCard.downloadClients.summary':
+    'Estat en directe de les cues dels clients de torrent i NZB configurats.',
+  'lumen.serviceCard.prowlarr.name': 'Prowlarr',
+  'lumen.serviceCard.prowlarr.summary':
+    'Cobertura de les cerques als indexadors i diagnòstic del seu estat.',
+  'lumen.adminOverview.title': 'Visió general i configuració',
+  'lumen.adminOverview.subtitle':
+    'Progrés de la configuració, estat dels serveis en directe i problemes recents del servidor.',
+  'lumen.adminOverview.checklistTitle':
+    'Llista de comprovació de la configuració',
+  'lumen.adminOverview.checklistProgress':
+    'S’han completat {done} de {total} passos de configuració',
+  'lumen.adminOverview.setUp': 'Configura',
+  'lumen.adminOverview.servicesTitle': 'Estat dels serveis',
+  'lumen.adminOverview.problemsTitle': 'Problemes recents',
+  'lumen.adminOverview.updateAvailable':
+    'Actualització del servidor disponible',
+  'lumen.adminOverview.updateHelp':
+    'Consulta els detalls de la versió a «Quant a SeerrNG».',
+  'lumen.adminOverview.serverError': 'Error del servidor',
+  'lumen.adminOverview.noProblems': 'No s’ha detectat cap problema recent.',
+  'lumen.adminOverview.checkingProblems':
+    'S’estan comprovant l’estat recent del servidor i els registres…',
+  'lumen.adminOverview.check.mediaServer':
+    'Connecta el servidor multimèdia i activa les biblioteques',
+  'lumen.adminOverview.check.general':
+    'Defineix el nom i l’adreça pública del servidor',
+  'lumen.adminOverview.check.categories':
+    'Tria les categories de contingut actives i les regles de sol·licitud',
+  'lumen.adminOverview.check.apps':
+    'Connecta com a mínim una aplicació d’adquisició',
+  'lumen.adminOverview.check.downloads':
+    'Connecta clients de descàrrega o indexadors de Prowlarr',
+  'lumen.ageRating.title': 'Classificació per edats',
+  'lumen.ageRating.subtitle':
+    'Un únic lloc per configurar els valors predeterminats del control d’accés per edat, les classificacions màximes permeses i la descoberta de contingut per a adults a TMDB per a tota la instància.',
+  'lumen.ageRating.what': 'configuració de la classificació per edats',
+  'lumen.ageRating.loading':
+    'S’està carregant la configuració de la classificació per edats…',
+  'lumen.ageRating.adultTitle':
+    'Contingut per a adults a la cerca i a Descobreix',
+  'lumen.ageRating.adultHelp':
+    'Determina si els títols per a adults poden aparèixer als resultats de cerca i de descoberta de TMDB. Les restriccions d’accés per edat continuen bloquejant aquests títols als comptes que hi estan subjectes.',
+  'lumen.ageRating.saveAdult': 'Desa l’opció de contingut per a adults',
+  'lumen.ageRating.adultSaved': 'S’ha desat l’opció de contingut per a adults.',
+  'lumen.ageRating.adultSaveFailure':
+    'No s’ha pogut desar l’opció de contingut per a adults.',
+  'lumen.ageRating.adultConfirmFailure':
+    'No s’ha pogut confirmar l’opció desada de contingut per a adults.',
+  'lumen.ageRating.overridesTitle': 'Excepcions per usuari',
+  'lumen.ageRating.overridesHelp':
+    'A Usuaris, el perfil de cada usuari permet personalitzar el control d’accés per edat i la classificació màxima permesa de les pel·lícules o les sèries.',
+  'lumen.ageRating.manageUsers': 'Gestiona les restriccions dels usuaris',
+  'lumen.ageRating.openCanonical': 'Gestiona-ho a Classificació per edats',
+  'lumen.ageRating.instanceDefaultsLink':
+    'Mostra la classificació per edats predeterminada de la instància',
+  'lumen.requestLimits.subtitle':
+    'Aquí es defineixen les quotes de sol·licituds predeterminades de la instància per a totes les categories de contingut.',
+  'lumen.requestLimits.what': 'límits de sol·licituds',
+  'lumen.requestLimits.overridesTitle': 'Quotes personalitzades per usuari',
+  'lumen.requestLimits.overridesHelp':
+    "Els comptes sense una quota personalitzada hereten automàticament aquests valors predeterminats del servidor. Pots canviar els límits d'una persona concreta des de la secció Usuaris.",
+  'lumen.requestLimits.manageUsers': 'Edita les quotes per usuari',
+  'lumen.requestLimits.openRules': 'Obre les regles de sol·licituds',
+  'lumen.requestLimits.openCanonical': 'Gestiona-ho a Límits de sol·licituds',
+  'lumen.requestLimits.instanceDefaultsLink':
+    'Gestiona els límits de sol·licituds predeterminats del servidor',
+  'lumen.aiProvider.title': "Proveïdor d'IA",
+  'lumen.aiProvider.subtitle':
+    "Aquí es configuren els proveïdors d'IA d'Anthropic i els compatibles amb OpenAI que s'utilitzen per ordenar les recomanacions de Fes lliscar i reconèixer captures de pantalla.",
+  'lumen.aiProvider.swipeTitle':
+    "Proveïdor d'IA per a Descobreix i Fes lliscar",
+  'lumen.aiProvider.saveSwipe': 'Desa la configuració de la IA de descoberta',
+  'lumen.aiProvider.visionTitle':
+    "Proveïdor d'IA de visió per al reconeixement d'imatges",
+  'lumen.aiProvider.visionHelp':
+    "Configura el proveïdor d'IA de visió que utilitza Comparteix per sol·licitar per analitzar les captures de pantalla que s'hi pengen.",
+  'lumen.aiProvider.saveVision': 'Desa la configuració de la IA de visió',
+  'lumen.aiProvider.swipeWhat': 'Configuració de la IA de descoberta',
+  'lumen.aiProvider.visionWhat': 'Configuració de la IA de visió',
+  'lumen.aiProvider.loadingSwipe':
+    "S'està carregant la configuració de la IA de descoberta…",
+  'lumen.aiProvider.loadingVision':
+    "S'està carregant la configuració de la IA de visió…",
+  'lumen.aiProvider.configure': "Configura el proveïdor d'IA",
+  'lumen.adminCategories.ageGateMoved':
+    "A Classificació per edats es gestionen les restriccions d'edat predeterminades de la instància, l'edat màxima permesa i les regles de descoberta de contingut per a adults.",
+  'lumen.discoveryRegions.adultMoved':
+    'La descoberta de contingut per a adults de TMDB i els límits de classificació per edats es gestionen a',
+  'lumen.adminRequests.subtitle':
+    'Aquí es configura com funcionen les sol·licituds a tota la instància, les regles de sol·licituds de contingut en reproducció en línia i els valors predeterminats per als usuaris nous.',
+  'lumen.adminRequests.quotasMoved':
+    'Els límits de sol·licituds i els períodes de quota predeterminats de totes les categories de contingut es configuren a Límits de sol·licituds.',
+  'lumen.adminRequests.overrideRulesHelp':
+    'Assigna perfils de qualitat, carpetes arrel i etiquetes de Radarr, Sonarr, Lidarr o Bookshelf a les sol·licituds que compleixin els criteris.',
+  'lumen.adminDiscovery.manageRequestRules':
+    'Gestiona-ho a Regles de sol·licituds',
+  'lumen.adminDiscovery.streamingPolicyMoved':
+    'Les regles i les polítiques de rebuig de sol·licituds de contingut en reproducció en línia es configuren juntament amb les regles generals a Regles i valors predeterminats de sol·licituds.',
+  'lumen.adminRecognition.aiMovedHelp':
+    "Gestiona en un sol lloc la configuració dels proveïdors d'IA i d'IA de visió.",
+  'lumen.adminSwipe.aiMovedHelp':
+    "Configura les credencials d'Anthropic o les compatibles amb OpenAI a Proveïdor d'IA.",
+  'lumen.settingsSearch.help.admin-include-adult':
+    'Tria si els títols per a adults de TMDB apareixen a la cerca i a Descobreix a tota la instància.',
+  'lumen.settingsSearch.help.admin-ai-provider':
+    "Configura els proveïdors d'IA d'Anthropic o compatibles amb OpenAI per a les recomanacions de Fes lliscar i el reconeixement d'imatges.",
+  'lumen.settingsSearch.help.admin-vision-ai':
+    "Configura el model d'IA de visió i el consentiment per a la identificació d'imatges a Comparteix per sol·licitar.",
+  'lumen.help.detail.you-my-profile':
+    "Obre el teu perfil de la llar, amb els límits de sol·licituds, les sol·licituds recents, la llista de pendents i l'historial de reproducció. No modifica la configuració del compte.",
+  'lumen.help.detail.you-account-settings':
+    "Obre la configuració completa del compte per gestionar el nom visible, el correu electrònic, els idiomes, els serveis de reproducció en línia, les carpetes, les llistes d'importació i la contrasenya.",
+  'lumen.help.detail.you-display-name':
+    "Defineix el nom visible al teu perfil, a les sol·licituds i a les llistes d'activitat. No es pot deixar en blanc.",
+  'lumen.help.detail.you-email':
+    "Defineix l'adreça electrònica que es fa servir per iniciar sessió localment i rebre notificacions per correu. En els comptes de Plex es gestiona automàticament.",
+  'lumen.help.detail.you-theme':
+    'Fosc aplica fons foscos, Clar aplica fons clars i Dispositiu segueix el tema del sistema operatiu. No es pot canviar si un administrador ha bloquejat aquesta opció.',
+  'lumen.help.detail.you-card-title-view':
+    "Si l'actives, els títols dels pòsters es mostren sempre. Si la desactives, a l'ordinador només es mostren quan hi passes el cursor o els selecciones amb el teclat. En dispositius tàctils, els títols sempre són visibles. Aquesta opció no canvia quan restableixes les preferències de Lumen.",
+  'lumen.help.detail.you-display-language':
+    "Canvia l'idioma de les etiquetes, les dates i els missatges de tot Lumen. Si tries «Utilitza l'idioma del navegador», Lumen seguirà la configuració d'idioma del navegador.",
+  'lumen.help.detail.you-metadata-language':
+    "Canvia l'idioma dels títols i les sinopsis de TMDB per al teu compte (per exemple, en o fr-FR). Deixa el camp buit per fer servir l'idioma predeterminat del servidor.",
+  'lumen.help.detail.you-regional-format':
+    "Introdueix un codi de país de dues lletres, com ara US o CA, per al format de les dates, els nombres i les unitats. Deixa el camp buit per fer servir el format predeterminat de l'idioma de la interfície.",
+  'lumen.help.detail.you-discover-region':
+    'Introdueix un codi de regió de dues lletres (com ara US), escriu «all» per mostrar totes les regions o deixa el camp buit per fer servir la regió predeterminada del servidor.',
+  'lumen.help.detail.you-streaming-region':
+    'Introdueix un codi de país de dues lletres per filtrar les plataformes i la disponibilitat en reproducció en línia al teu compte. Deixa el camp buit per fer servir la regió predeterminada del servidor.',
+  'lumen.help.detail.you-discover-language':
+    "Introdueix un codi d'idioma original de dues lletres (com ara ja o en), escriu «all» per admetre qualsevol idioma o deixa el camp buit per fer servir l'idioma predeterminat del servidor.",
+  'lumen.help.detail.you-preferred-language-all':
+    "Idioma preferit per defecte per a l'àudio o les metadades de pel·lícules, sèries, música i llibres. S'aplica a cada tipus de contingut si no hi has triat cap altre idioma.",
+  'lumen.help.detail.you-preferred-language-overrides':
+    'Tria un idioma preferit per a aquest tipus de contingut o mantén «Utilitza la preferència general» per aplicar-hi la teva tria global.',
+  'lumen.help.detail.you-card-titles-detail':
+    'Tria, per a cada tipus de contingut, si els títols dels pòsters es mostren sempre o només quan hi passes el cursor o els selecciones amb el teclat. En pantalles tàctils, els títols sempre són visibles.',
+  'lumen.help.detail.you-book-home-sections':
+    "Afegeix, mostra, amaga i reordena les files de llibres i audiollibres de la pàgina Descobreix. Els canvis s'apliquen quan fas clic a «Desa les seccions».",
+  'lumen.help.detail.you-discover-rows':
+    "Activa o desactiva les files de la pàgina Descobreix una per una. Desactivar una fila l'amaga sense suprimir cap sol·licitud ni cap element de la biblioteca.",
+  'lumen.help.detail.you-reset-preferences':
+    "Restableix els valors predeterminats del tema personal de Lumen, les opcions de sol·licitud, l'aplicació de música, les previsualitzacions, l'opció de mostrar llibres i les files de Descobreix. No restableix els títols dels pòsters.",
+  'lumen.help.detail.you-advanced-theme-overrides':
+    'Només per a administradors: aplica colors personalitzats en format hexadecimal o una configuració predefinida al tema actiu de Lumen per a cada compte.',
+  'lumen.help.detail.you-quick-request':
+    "Si l'actives, els pòsters mostren botons de sol·licitud ràpida sense haver d'obrir la pàgina de detalls. Si la desactives, toca o obre el títol per sol·licitar-lo.",
+  'lumen.help.detail.you-whole-series':
+    "Si l'actives, quan sol·licitis una sèrie se'n sol·licitaran totes les temporades disponibles en un sol pas. Si la desactives, hauràs de triar les temporades o els episodis cada vegada.",
+  'lumen.help.detail.you-narrator-choice':
+    "Si l'actives, quan sol·licitis un audiollibre amb diverses edicions, podràs triar l'edició segons qui la narra. Si la desactives, se sol·licitarà automàticament l'edició que més s'ajusti a la cerca.",
+  'lumen.help.detail.you-request-options':
+    "Si l'actives, les sol·licituds ràpides des dels pòsters et demanen el servidor, la qualitat i la carpeta abans d'enviar-se. Si la desactives, els botons dels pòsters envien les sol·licituds de seguida amb els valors predeterminats.",
+  'lumen.help.detail.you-show-books':
+    "Si l'actives, els llibres i els audiollibres apareixen a Descobreix, a la cerca i a les quotes. Si la desactives, les seccions de llibres i audiollibres s'amaguen al teu compte.",
+  'lumen.help.detail.you-request-limits':
+    'Mostra quantes sol·licituds et queden per categoria en el període mòbil actual de la quota. Un administrador configura les quotes.',
+  'lumen.help.detail.you-streaming-subscriptions':
+    'Selecciona les plataformes de reproducció en línia a què estàs subscrit a la teva regió. Així, les regles de sol·licitud et poden avisar si un títol ja hi està disponible o impedir que el sol·licitis.',
+  'lumen.help.detail.you-request-root-folders':
+    "Permet triar la carpeta arrel de destinació de les sol·licituds que s'envien a cada servei multimèdia. Mantén «Utilitza el valor predeterminat del servei» perquè ho decideixi el servidor.",
+  'lumen.help.detail.you-import-lists':
+    "Vincula llistes públiques d'IMDb, Goodreads o Hardcover per comprovar cada dia si hi ha títols nous i sol·licitar-los automàticament amb els teus permisos.",
+  'lumen.help.detail.you-watchlist-sync':
+    'Si ho actives per a un tipus de contingut, els títols que afegeixis a la llista sincronitzada se sol·licitaran automàticament, subjectes a la teva aprovació i als límits de la quota.',
+  'lumen.help.detail.you-tv-watch-gate':
+    "Si l'actives, hauràs d'haver vist la temporada anterior per sol·licitar-ne una de posterior. Els episodis especials no compten. Pot caldre l'aprovació d'un gestor per canviar aquesta opció.",
+  'lumen.help.detail.you-tv-episode-queue':
+    "Controla quants episodis següents es mantenen automàticament a la cua durant la reproducció en les sol·licituds interactives de sèries. Els canvis s'apliquen a les sol·licituds interactives actuals i futures.",
+  'lumen.help.detail.you-notifications':
+    'Obre la configuració personal de notificacions per gestionar els avisos per correu electrònic, OpenPGP, Discord, Telegram, Pushbullet, Pushover i notificacions automàtiques del navegador.',
+  'lumen.help.detail.you-notification-email':
+    "Activa o desactiva els avisos per correu electrònic per a cada tipus d'esdeveniment de sol·licitud o incidència. Els avisos s'envien a l'adreça del teu perfil.",
+  'lumen.help.detail.you-notification-openpgp':
+    'Enganxa una clau pública OpenPGP en format ASCII blindat perquè els correus de notificació que rebis estiguin xifrats. Si la suprimeixes, els correus es deixaran de xifrar.',
+  'lumen.help.detail.you-notification-discord':
+    "Indica fins a 10 identificadors numèrics d'usuari de Discord per mencionar-los en els avisos que permeti el servidor. A Discord, activa el mode de desenvolupador i tria «Copia l'identificador d'usuari».",
+  'lumen.help.detail.you-notification-telegram':
+    "Inicia un xat amb el bot de Telegram del servidor, introdueix l'identificador numèric del xat i, opcionalment, l'identificador del tema del fòrum. Després, tria de quins esdeveniments vols rebre avisos.",
+  'lumen.help.detail.you-notification-pushbullet':
+    "Introdueix el testimoni d'accés a l'API de Pushbullet per enviar-hi els avisos dels esdeveniments seleccionats. Si deses el camp buit, es conserva el testimoni actual.",
+  'lumen.help.detail.you-notification-pushover':
+    "Introdueix el testimoni d'aplicació de Pushover de 30 caràcters i la clau d'usuari o de grup. Tria un so d'avís i els esdeveniments que vols rebre.",
+  'lumen.help.detail.you-notification-webpush':
+    "Registra aquest navegador mitjançant HTTPS i tria quins esdeveniments han d'enviar notificacions automàtiques al navegador de l'ordinador o del mòbil.",
+  'lumen.help.detail.you-linked-accounts':
+    "Mostra els mètodes d'inici de sessió vinculats: contrasenya local, servidor multimèdia i OpenID. Si desvincules un proveïdor, ja no podràs iniciar-hi sessió.",
+  'lumen.help.detail.you-link-media-server':
+    'Vincula un compte de Plex, Jellyfin o Emby al teu compte de SeerrNG perquè puguis accedir al mateix perfil amb qualsevol dels dos comptes.',
+  'lumen.help.detail.you-link-identity-provider':
+    "Vincula un proveïdor d'OpenID Connect configurat en aquest servidor perquè puguis accedir-hi amb l'inici de sessió únic (SSO).",
+  'lumen.help.detail.you-tracking-accounts':
+    "Connecta Trakt, AniList o Simkl per millorar les recomanacions i la sincronització de les llistes de seguiment. L'opció «Permet l'escriptura» permet que SeerrNG actualitzi en aquest servei què has vist i l'estat de les llistes.",
+  'lumen.help.detail.you-music-player':
+    "Tria quina aplicació de música s'obre quan prems «Reprodueix» en un element musical. L'opció queda bloquejada si l'ha configurat un administrador.",
+  'lumen.help.detail.you-music-previews':
+    "Si l'actives, pots escoltar fragments de 30 segons directament a les targetes de les pistes. Si la desactives, la reproducció s'atura i l'opció d'escoltar els fragments s'amaga.",
+  'lumen.help.detail.you-password':
+    'Defineix o canvia la teva contrasenya local. Ha de tenir almenys 8 caràcters. Si la canvies, es revoquen tots els testimonis de client actius.',
+  'lumen.help.detail.you-client-tokens':
+    'Crea testimonis personals d’API amb permisos delimitats (fins a 10 d’actius). Només es mostren quan es creen i caduquen automàticament.',
+  'lumen.help.detail.you-saved-client-tokens':
+    'Mostra els teus testimonis de client actius, l’abast dels seus permisos i les dates de caducitat. Si revoques un testimoni, el client corresponent es desconnecta immediatament.',
+  'lumen.help.detail.you-permissions-view':
+    'Llista de només lectura dels permisos del teu compte. Només els administradors o els gestors d’usuaris els poden modificar.',
+  'lumen.help.detail.you-maturity-controls':
+    'Defineix la classificació per edats màxima de les pel·lícules i sèries que pots explorar i sol·licitar amb el teu compte. S’amaguen els títols que no tenen una classificació que compleixi el criteri.',
+  'lumen.help.detail.you-media-server-info':
+    'Mostra quin servidor multimèdia s’ha configurat per iniciar la sessió i generar els enllaços de reproducció.',
+  'lumen.help.summary.account-current-password':
+    'Verifica la contrasenya local actual abans de canviar-la.',
+  'lumen.help.detail.account-current-password':
+    'És obligatòria si el compte ja té una contrasenya local. Deixa el camp en blanc si és la primera vegada que en configures una.',
+  'lumen.help.summary.account-new-password':
+    'Almenys 8 caràcters. Invalida els testimonis de client existents.',
+  'lumen.help.detail.account-new-password':
+    'Introdueix una contrasenya local nova d’almenys 8 caràcters. Quan la desis, s’invalidaran immediatament tots els testimonis de client actius.',
+  'lumen.help.summary.account-confirm-password':
+    'Torna a introduir la contrasenya nova per comprovar que no hi ha cap error de tecleig.',
+  'lumen.help.detail.account-confirm-password':
+    'Ha de coincidir exactament amb el camp «Contrasenya nova» perquè s’activi el botó «Desa la contrasenya».',
+  'lumen.help.summary.external-list-url':
+    'URL públic d’una llista de seguiment d’IMDb o d’una prestatgeria de Goodreads.',
+  'lumen.help.detail.external-list-url':
+    'Enganxa l’URL d’una llista de seguiment pública o d’un canal RSS públic. Es comprova cada dia i se sol·liciten els títols que coincideixen d’acord amb les teves quotes i permisos habituals.',
+  'lumen.help.summary.external-list-token':
+    'Testimoni personal de l’API de Hardcover (16 caràcters o més).',
+  'lumen.help.detail.external-list-token':
+    'Obtén la teva clau d’API a hardcover.app/account/api. Només es fa servir per sincronitzar la prestatgeria «Vull llegir».',
+  'lumen.help.summary.book-section-add':
+    'Tria una fila de llibres o audiollibres per afegir-la a Descobreix.',
+  'lumen.help.detail.book-section-add':
+    'Afegeix la prestatgeria triada a la llista de seccions de la pàgina d’inici de Descobreix fins que desis els canvis.',
+  'lumen.help.summary.book-section-row':
+    'Mostra o amaga la fila a Descobreix o canvia’n l’ordre.',
+  'lumen.help.detail.book-section-row':
+    'Desmarca «Mostra a l’inici» per amagar la prestatgeria de la pantalla Descobreix sense perdre’n la configuració.',
+  'lumen.help.summary.card-title-kind':
+    'Mostra els títols sempre o només en passar-hi el cursor o en rebre el focus.',
+  'lumen.help.detail.card-title-kind':
+    'A l’ordinador, mostrar els títols només quan hi passes el cursor o hi arribes amb el teclat deixa els cartells lliures de text. L’opció «Sempre» mostra el títol sota cada targeta. Als dispositius tàctils, els títols es mostren sempre.',
+  'lumen.help.summary.theme-preset':
+    'Aplica una paleta predefinida al teu compte.',
+  'lumen.help.detail.theme-preset':
+    'Quan apliques una paleta predefinida, els seus colors es desen al teu compte sense substituir els colors que ja has personalitzat.',
+  'lumen.help.summary.theme-color':
+    'Color hexadecimal (#rrggbb). Deixa el camp en blanc per utilitzar el valor predeterminat.',
+  'lumen.help.detail.theme-color':
+    'Introdueix un color hexadecimal de 6 dígits, com ara #2950e0. Buida el camp i desa els canvis per tornar al color de la paleta activa o al del tema per defecte.',
+  'lumen.help.summary.theme-json':
+    'Mapa JSON que associa noms de variables CSS amb valors hexadecimals o numèrics.',
+  'lumen.help.detail.theme-json':
+    'Personalització avançada del tema per compte. Elimina una clau de l’objecte JSON per restablir-ne el valor predeterminat.',
+  'lumen.help.summary.telegram-chat-id':
+    'Identificador numèric d’un xat d’usuari o de grup de Telegram.',
+  'lumen.help.detail.telegram-chat-id':
+    'Primer inicia una conversa amb el bot i, després, introdueix l’identificador numèric del xat (per exemple, el que et dona @userinfobot). És obligatori per activar els avisos de Telegram.',
+  'lumen.help.summary.telegram-topic-id':
+    'Identificador numèric opcional del fil d’un tema del fòrum.',
+  'lumen.help.detail.telegram-topic-id':
+    'Introdueix el número del tema si vols enviar els missatges de Telegram a un tema concret d’un supergrup amb fòrum.',
+  'lumen.help.summary.telegram-silent':
+    'Envia els missatges de Telegram sense so de notificació.',
+  'lumen.help.detail.telegram-silent':
+    'Si actives aquesta opció, els avisos de Telegram arriben sense so. Si la desactives, Telegram reprodueix el teu so d’avís habitual.',
+  'lumen.help.summary.pushbullet-remove':
+    'Suprimeix el testimoni desat i desactiva els esdeveniments de Pushbullet.',
+  'lumen.help.detail.pushbullet-remove':
+    'Si marques aquesta opció i deses els canvis, se suprimeix el testimoni desat i es desactiven tots els esdeveniments de Pushbullet.',
+  'lumen.help.summary.pushover-app-token':
+    'Testimoni de 30 caràcters de l’API d’una aplicació de Pushover.',
+  'lumen.help.detail.pushover-app-token':
+    'Crea una aplicació a Pushover i enganxa-hi el testimoni de 30 caràcters. Per activar Pushover, cal introduir-lo juntament amb la clau d’usuari o de grup.',
+  'lumen.help.summary.pushover-user-key':
+    'Clau de 30 caràcters d’usuari o de grup de lliurament de Pushover.',
+  'lumen.help.detail.pushover-user-key':
+    'La trobaràs al tauler de Pushover. Un cop desada, deixa el camp en blanc per conservar la credencial actual.',
+  'lumen.help.summary.pushover-remove':
+    'Suprimeix les claus de Pushover i desactiva tots els esdeveniments de Pushover.',
+  'lumen.help.detail.pushover-remove':
+    'Si marques aquesta opció i deses els canvis, se suprimeixen les dues credencials desades de Pushover i es desactiven totes les notificacions de Pushover.',
+  'lumen.help.summary.pushover-sound':
+    "So de notificació que reprodueix l'aplicació Pushover.",
+  'lumen.help.detail.pushover-sound':
+    "Cal desar un testimoni d'aplicació de Pushover per carregar els sons disponibles. L'opció «Predeterminat del dispositiu» fa servir el so configurat a Pushover al mòbil.",
+  'lumen.help.summary.link-media-username':
+    "El teu nom d'usuari al servidor multimèdia connectat.",
+  'lumen.help.detail.link-media-username':
+    "Introdueix el nom d'usuari de Jellyfin o Emby que vols vincular a aquest compte de SeerrNG.",
+  'lumen.help.summary.link-media-password':
+    'Contrasenya del compte del servidor multimèdia.',
+  'lumen.help.detail.link-media-password':
+    "Només s'envia una vegada per comprovar que el compte és teu i vincular-lo. No es desa mai en text pla.",
+  'lumen.help.summary.client-token-name':
+    "Nom descriptiu per identificar l'aplicació o l'script que fa servir aquest testimoni.",
+  'lumen.help.detail.client-token-name':
+    'Només serveix per identificar aquest testimoni a «Els teus testimonis» i saber quin has de revocar més endavant. Màxim 80 caràcters.',
+  'lumen.help.summary.client-token-access':
+    "Limita els punts d'accés de l'API que pot utilitzar aquest testimoni.",
+  'lumen.help.detail.client-token-access':
+    "«Descobreix i sol·licita» permet explorar el catàleg i enviar sol·licituds; «Només descobreix» només permet la lectura; «Només sol·licita» restringeix l'exploració del catàleg.",
+  'lumen.help.summary.client-token-expiry':
+    'Nombre de dies fins que el testimoni deixa de funcionar.',
+  'lumen.help.detail.client-token-expiry':
+    'Tria 1, 7, 30 o 90 dies. Si canvies la contrasenya, tots els testimonis actius es revoquen immediatament, independentment de quan caduquin.',
+  'lumen.help.detail.admin-application-title':
+    'Es mostra a la barra de navegació, als títols de les pàgines del navegador i als correus electrònics. No es pot deixar en blanc.',
+  'lumen.help.detail.admin-application-url':
+    "Es fa servir per generar els enllaços d'invitació, de restabliment de contrasenya i de notificació (per exemple, https://requests.example.com).",
+  'lumen.help.detail.admin-youtube-url':
+    "URL base opcional d'Invidious o d'una interfície de YouTube autoallotjada. SeerrNG hi afegeix automàticament els identificadors dels vídeos.",
+  'lumen.help.detail.admin-default-interface':
+    "«SeerrNG complet» obre la interfície clàssica; «Lumen integrat» serveix Lumen al mateix port; «Lumen independent» redirigeix els visitants a l'URL de Lumen Companion.",
+  'lumen.help.summary.admin-companion-url':
+    "URL pública on s'allotja la teva interfície independent de Lumen.",
+  'lumen.help.detail.admin-companion-url':
+    'És obligatòria si la interfície predeterminada és «Lumen independent». Els visitants que fan servir la interfície predeterminada es redirigeixen a aquesta URL.',
+  'lumen.help.detail.admin-enforce-default-frontend':
+    "Si s'activa, redirigeix tots els visitants a la interfície predeterminada, encara que el navegador tingui una preferència desada. Si es desactiva, cadascú pot canviar d'interfície.",
+  'lumen.help.detail.admin-lock-lumen-non-admins':
+    "Si s'activa, redirigeix els convidats i els membres que no són administradors a Lumen integrat i amaga els enllaços a «SeerrNG complet». Els administradors encara poden obrir la interfície clàssica de SeerrNG.",
+  'lumen.help.detail.admin-other-users-availability':
+    "«Mostra per a tothom» considera disponibles totes les còpies; «Marca com a compartit» identifica les sol·licituds d'altres usuaris; «Amaga el contingut compartit» només mostra la disponibilitat de les teves sol·licituds completades.",
+  'lumen.help.detail.admin-cache-images':
+    "Si s'activa, desa els pòsters i els avatars de TMDB al disc de SeerrNG perquè es carreguin més de pressa i es redueixin les consultes externes. Si es desactiva, les imatges es carreguen directament de TMDB.",
+  'lumen.help.detail.admin-version-check':
+    "Si s'activa, consulta periòdicament les versions publicades a GitHub i mostra indicadors d'actualització als administradors. Si es desactiva, no es comprova si hi ha actualitzacions.",
+  'lumen.help.detail.admin-local-login':
+    "Si s'activa, els usuaris poden iniciar sessió amb l'adreça electrònica o el nom d'usuari del compte local i la contrasenya de SeerrNG. Mantén activat almenys un mètode d'inici de sessió per no perdre-hi l'accés.",
+  'lumen.help.detail.admin-media-server-login':
+    "Si s'activa, els usuaris poden iniciar sessió amb les credencials de Plex, Jellyfin o Emby. Si es desactiva, necessiten una contrasenya local o OpenID.",
+  'lumen.help.detail.admin-new-plex-login':
+    "Si s'activa, es crea automàticament un compte de SeerrNG amb els permisos d'usuari predeterminats quan un amic del servidor multimèdia que compleix els requisits inicia sessió per primera vegada.",
+  'lumen.help.detail.admin-jellyfin-quick-connect':
+    "Si s'activa, només es pot iniciar sessió a Jellyfin amb codis de Quick Connect i es bloqueja l'accés amb nom d'usuari i contrasenya. Cal tenir activat l'inici de sessió amb el servidor multimèdia.",
+  'lumen.help.detail.admin-api-key':
+    "Concedeix accés complet a l'API del servidor a scripts i integracions de tercers. Si regeneres la clau, l'anterior queda invalidada immediatament.",
+  'lumen.help.detail.admin-spotify-client-id':
+    "Crea una aplicació a developer.spotify.com i enganxa-hi l'identificador de client perquè els membres puguin importar llistes de reproducció públiques i àlbums de Spotify.",
+  'lumen.help.detail.admin-spotify-client-secret':
+    'Es desa xifrat al servidor i no es torna a mostrar després de desar-lo. Deixa el camp en blanc per conservar el secret actual.',
+  'lumen.help.summary.admin-spotify-remove-secret':
+    'Suprimeix el secret de client de Spotify desat i desactiva les importacions de Spotify.',
+  'lumen.help.detail.admin-spotify-remove-secret':
+    'Si marques aquesta opció i deses els canvis, el secret de client de Spotify desat se suprimeix immediatament.',
+  'lumen.help.detail.admin-download-path-mappings':
+    'Matriu JSON amb {serviceType, serviceId?, remoteRoot, localRoot}. Associa les rutes remotes de *arr a punts de muntatge de només lectura dins de SeerrNG per servir les descàrregues.',
+  'lumen.help.detail.admin-lumen-signin-server':
+    "Substitueix el nom del producte detectat per al servidor multimèdia o l'etiqueta personalitzada que es mostra als botons d'inici de sessió, als indicadors d'estat i als enllaços de Lumen Companion.",
+  'lumen.help.detail.admin-lumen-login-full-seerr':
+    "Activat per defecte. Desactiva-ho si vols que els membres només facin servir Lumen, per exemple, quan Lumen funciona com a interfície independent i l'opció «Mantén a Lumen els usuaris que no són administradors» no està disponible. Els administradors encara poden accedir a SeerrNG complet des del menú de Lumen.",
+  'lumen.help.summary.admin-lumen-login-style':
+    "Tria si vols mostrar botons per als proveïdors d'inici de sessió o obrir directament el formulari de credencials.",
+  'lumen.help.detail.admin-lumen-login-style':
+    "«Botons» mostra els botons dels proveïdors i recorda el darrer mètode d'inici de sessió de cada dispositiu; «Formulari» mostra directament els camps de nom d'usuari i contrasenya de Jellyfin o Emby.",
+  'lumen.help.summary.admin-lumen-seerr-url':
+    'URL pública que obren els enllaços a «SeerrNG complet» des de Lumen.',
+  'lumen.help.detail.admin-lumen-seerr-url':
+    'Configura aquest camp si el Lumen independent està allotjat per separat perquè els enllaços al SeerrNG complet apuntin a l’URL de la instància principal de SeerrNG.',
+  'lumen.help.summary.admin-lumen-audiobookshelf-url':
+    'URL públic que obren els botons «Escolta a Audiobookshelf».',
+  'lumen.help.detail.admin-lumen-audiobookshelf-url':
+    'Deixa el camp en blanc per fer servir l’URL extern configurat a Administració > Audiobookshelf.',
+  'lumen.help.summary.admin-lumen-kavita-url':
+    'URL públic que obren els botons «Llegeix a Kavita».',
+  'lumen.help.detail.admin-lumen-kavita-url':
+    'Deixa el camp en blanc per fer servir l’URL extern desat a la pàgina de connexió de Kavita.',
+  'lumen.help.summary.admin-lumen-branding-name':
+    'Títol que es mostra al costat del logotip i a les pestanyes del navegador.',
+  'lumen.help.detail.admin-lumen-branding-name':
+    'Substitueix SeerrNG a les capçaleres i als títols de pàgina de Lumen. Buida el camp per mostrar només el logotip.',
+  'lumen.help.summary.admin-lumen-branding-logo':
+    'URL o imatge pujada del logotip personalitzat de la capçalera (fins a 2 MB).',
+  'lumen.help.detail.admin-lumen-branding-logo':
+    'Puja fitxers PNG, JPEG o WebP a l’emmagatzematge de Lumen amb permisos d’escriptura, o indica un URL HTTPS o un recurs muntat a /branding/.',
+  'lumen.help.summary.admin-lumen-branding-icon':
+    'URL o imatge pujada de la icona personalitzada de la pestanya del navegador (fins a 2 MB).',
+  'lumen.help.detail.admin-lumen-branding-icon':
+    'Icona quadrada en format PNG, JPEG, WebP o SVG que es mostra a la pestanya del navegador a tot Lumen.',
+  'lumen.help.summary.admin-lumen-branding-shape':
+    'Màscara que dona forma al contorn del logotip de la capçalera.',
+  'lumen.help.detail.admin-lumen-branding-shape':
+    'Les opcions «Quadrat arrodonit» i «Cercle» retallen els logotips quadrats en forma d’emblema. L’opció «Sense retallar» manté intactes els logotips tipogràfics transparents o amples.',
+  'lumen.help.summary.admin-lumen-branding-preview':
+    'Previsualització en directe de com es veu el logotip a la navegació.',
+  'lumen.help.detail.admin-lumen-branding-preview':
+    'La previsualització s’actualitza immediatament quan canvies el nom, el logotip o la forma del logotip, abans de desar els canvis.',
+  'lumen.help.summary.admin-lumen-music-app':
+    'Permet que els membres obrin pistes i àlbums en aquest reproductor de música.',
+  'lumen.help.detail.admin-lumen-music-app':
+    'Si desactives una aplicació, deixarà d’aparèixer entre les opcions dels membres a Tu > Reproducció. Si les desactives totes, els botons «Reprodueix» s’amaguen i només es poden escoltar fragments de les pistes.',
+  'lumen.help.summary.admin-lumen-music-default':
+    'Reproductor de música predeterminat per als membres que no n’han triat cap.',
+  'lumen.help.detail.admin-lumen-music-default':
+    'Només es poden triar les aplicacions activades més amunt. Els membres fan servir aquest reproductor automàticament si no n’han triat cap.',
+  'lumen.help.detail.admin-4k-requests':
+    'Si s’activa, s’habiliten a tota la instància les opcions per sol·licitar pel·lícules i sèries en 4K i el seguiment per separat del contingut en 4K. Si es desactiva, les opcions de 4K s’amaguen a tot arreu. Cal un servei Radarr o Sonarr per a 4K.',
+  'lumen.help.detail.admin-partial-requests':
+    'Si s’activa, els membres poden triar temporades o episodis concrets quan sol·liciten sèries. Si es desactiva, només poden sol·licitar sèries completes.',
+  'lumen.help.detail.admin-special-episodes':
+    'Si s’activa, el selector de temporades inclou els episodis especials de la temporada 0. Si es desactiva, la temporada 0 no apareix a les sol·licituds.',
+  'lumen.help.detail.admin-track-episode-availability':
+    'Si s’activa, es comprova si hi ha fitxers de cada episodi a Sonarr i als servidors multimèdia. El seguiment a Sonarr requereix TheTVDB com a proveïdor de metadades perquè coincideixi la numeració dels episodis.',
+  'lumen.help.detail.admin-tv-watch-gate-global':
+    'Si s’activa, els usuaris no exempts han d’acabar de veure la temporada regular anterior abans de sol·licitar-ne de posteriors. Si es desactiva, cada compte pot demanar que se li apliqui aquest requisit.',
+  'lumen.help.detail.admin-person-bulk-requests':
+    'Si s’activa, les pàgines d’actors i directors inclouen una opció per enviar sol·licituds en lots de 100. Si es desactiva, cal sol·licitar les pel·lícules una per una.',
+  'lumen.help.summary.admin-quota-type':
+    'Tria la categoria de contingut de la qual vols consultar o desar la quota predeterminada.',
+  'lumen.help.detail.admin-quota-type':
+    'Quan canvies de categoria, l’editor mostra la quota corresponent. Si fas clic a «Desa la quota predeterminada», només es desa la quota del tipus de contingut seleccionat.',
+  'lumen.help.summary.admin-quota-limit':
+    'Nombre màxim de sol·licituds permeses durant el període (0 = sense límit).',
+  'lumen.help.detail.admin-quota-limit':
+    'S’aplica als usuaris que no tenen una quota personalitzada. Introdueix 0 per permetre sol·licituds il·limitades. El màxim és de 10.000 per a les quotes predeterminades i de 100.000 per usuari.',
+  'lumen.help.summary.admin-quota-days':
+    'Període mòbil, en dies, per al límit de sol·licituds (0 = tot l’historial).',
+  'lumen.help.detail.admin-quota-days':
+    'Si el límit de sol·licituds és superior a 0, el valor 0 compta totes les sol·licituds de l’historial. Un valor positiu compta només les dels darrers N dies.',
+  'lumen.help.detail.admin-age-gate-default':
+    'Si s’activa, els comptes sense una configuració explícita no poden accedir al contingut d’Adults ni als títols amb una classificació superior a la màxima permesa. Si es desactiva, els comptes nous no tenen restriccions per defecte. Els administradors sempre en queden exempts.',
+  'lumen.help.detail.admin-age-gate-country':
+    'Codi ISO de dues lletres del país (per exemple, US, GB o CA) del qual es fan servir les classificacions per filtrar el contingut dels comptes amb restriccions.',
+  'lumen.help.summary.admin-age-gate-movie-max':
+    'Classificació màxima de les pel·lícules que els comptes amb restriccions poden explorar o sol·licitar.',
+  'lumen.help.detail.admin-age-gate-movie-max':
+    'Els títols amb una classificació superior a aquest límit o sense una classificació reconeguda al país de classificació s’amaguen als comptes amb restriccions.',
+  'lumen.help.summary.admin-age-gate-tv-max':
+    'Classificació màxima de les sèries que els comptes amb restriccions poden explorar o sol·licitar.',
+  'lumen.help.detail.admin-age-gate-tv-max':
+    'El servidor bloqueja, per als comptes amb restriccions, les sèries que superen aquest límit o que no tenen classificació al país de classificació.',
+  'lumen.help.detail.admin-include-adult':
+    'Si s’activa, els usuaris sense restriccions poden veure els resultats que TMDB marca com a contingut per a adults a la cerca i a «Descobreix». Si es desactiva, aquests resultats s’amaguen a tota la instància.',
+  'lumen.help.detail.admin-category-adult':
+    'Cal tenir un servei Whisparr v3 configurat i concedir explícitament el permís «Adults» a cada usuari. Els comptes amb restriccions no veuen mai el contingut d’Adults.',
+  'lumen.help.summary.admin-category-sports':
+    'Permet descobrir esports en directe, consultar la guia de Tunerr i fer sol·licituds a Sportarr.',
+  'lumen.help.detail.admin-category-sports':
+    'Mostra la secció Esports al menú de navegació i habilita les sol·licituds d’esports amb Sportarr / Tunerr.',
+  'lumen.help.summary.managed-user-age-gate':
+    'Substitueix la restricció d’edat de la instància per a aquest compte.',
+  'lumen.help.detail.managed-user-age-gate':
+    '«Utilitza el valor predeterminat del servidor» respecta la configuració d’Administració > Classificació per edats; «Restringit» bloqueja el contingut per a públic madur o adult; «Sense restriccions» dona accés a tot el catàleg, subjecte al permís «Adults».',
+  'lumen.help.summary.managed-user-indexer-details':
+    'Controla si aquest usuari veu els noms dels indexadors de Prowlarr als resultats de cerca.',
+  'lumen.help.detail.managed-user-indexer-details':
+    'Cal activar els detalls dels indexadors a la configuració global de Prowlarr. La selecció es desa immediatament.',
+  'lumen.help.summary.managed-user-request-dest':
+    'Limita els serveis de Radarr o Sonarr als quals s’envien les sol·licituds d’aquest usuari.',
+  'lumen.help.detail.managed-user-request-dest':
+    'Selecciona una o més destinacions o deixa el camp sense seleccionar per fer servir la selecció predeterminada del servidor i les regles de substitució.',
+  'lumen.help.summary.managed-user-quota-limit':
+    'Nombre màxim de sol·licituds per a aquest usuari i aquesta categoria (en blanc: valor predeterminat del servidor).',
+  'lumen.help.detail.managed-user-quota-limit':
+    'Deixa «Límit» i «Dies» en blanc per heretar els valors predeterminats de la instància a «Límits de sol·licituds». Introdueix 0 al camp «Límit» per no aplicar-ne cap.',
+  'lumen.help.summary.managed-user-quota-days':
+    'Període mòbil, en dies, per calcular la quota d’aquest usuari (0 = tot el temps).',
+  'lumen.help.detail.managed-user-quota-days':
+    'Per personalitzar el període, cal indicar un límit de sol·licituds. Deixa tots dos camps en blanc per aplicar la quota predeterminada del servidor.',
+  'lumen.help.detail.admin-csrf-protection':
+    'Si s’activa, fa servir testimonis CSRF per bloquejar les peticions d’altres llocs web que modifiquen l’estat. Cal HTTPS perquè les galetes s’enviïn correctament. Si es desactiva, disminueix la protecció contra CSRF.',
+  'lumen.help.detail.admin-force-ipv4':
+    'Si s’activa, les connexions sortints proven les adreces IPv4 abans que les IPv6. És útil quan els contenidors de Docker no tenen un encaminament IPv6 operatiu.',
+  'lumen.help.detail.admin-trust-proxy':
+    'Si s’activa, llegeix l’adreça IP del client de les capçaleres X-Forwarded-* d’un únic servidor intermediari invers de confiança. Deixa-ho desactivat si el servei està exposat directament, sense intermediari.',
+  'lumen.help.detail.admin-restrict-admin-signin':
+    'Si s’activa, bloqueja els inicis de sessió d’administradors des de fora de les xarxes permeses per a administradors. Si hi ha un servidor intermediari invers, activa «Confia en el servidor intermediari invers» i saneja la capçalera X-Forwarded-For.',
+  'lumen.help.detail.admin-allowed-admin-networks':
+    'Fins a 100 adreces IPv4 o IPv6 o intervals CIDR (un per línia) des dels quals els administradors poden iniciar sessió quan la restricció de xarxa està activada.',
+  'lumen.help.detail.admin-dns-cache-settings':
+    'Si s’activa, desa les consultes DNS a la memòria cau segons els valors de TTL mínim i màxim indicats a sota. Desactiva-ho si estàs investigant problemes amb adreces IP de la LAN obsoletes o canviants.',
+  'lumen.help.detail.admin-api-timeout':
+    'Temps en segons que SeerrNG espera una resposta de les API externes abans de cancel·lar la petició (0 desactiva el temps d’espera). Un valor massa baix pot provocar errors intermitents en obtenir metadades.',
+  'lumen.help.detail.admin-outbound-proxy':
+    'Si s’activa, totes les peticions HTTP/HTTPS sortints de SeerrNG passen per l’amfitrió i el port del servidor intermediari configurat. No atén connexions HTTPS entrants.',
+  'lumen.help.detail.admin-proxy-password':
+    'Contrasenya opcional per a servidors intermediaris HTTP/HTTPS sortints amb autenticació. Un cop desada, deixa el camp en blanc per conservar-la.',
+  'lumen.help.detail.admin-proxy-bypass':
+    'Noms d’amfitrió o subdominis amb comodins (per exemple, *.local), separats per comes, als quals s’accedeix directament sense passar pel servidor intermediari de sortida.',
+  'lumen.help.detail.admin-https-tls':
+    '«Desactivat» només serveix HTTP; «Autosignat» genera un certificat local per al port HTTPS; «Proporcionat» fa servir els camins del teu certificat PEM i de la clau. Els canvis en l’escolta requereixen un reinici.',
+  'lumen.help.summary.network-dns-min-ttl':
+    'Temps mínim, en segons, que es desa un registre DNS a la memòria cau (tret que el DNS indiqui un temps més llarg).',
+  'lumen.help.detail.network-dns-min-ttl':
+    'Temps mínim opcional, en segons, per a les entrades DNS desades a la memòria cau en memòria. Introdueix 0 o deixa el camp en blanc per aplicar el comportament predeterminat del TTL.',
+  'lumen.help.summary.network-dns-max-ttl':
+    'Temps màxim, en segons, que es conserva una resposta DNS a la memòria cau.',
+  'lumen.help.detail.network-dns-max-ttl':
+    'Limita el temps que es conserven els resultats DNS a la memòria cau abans de tornar a fer la consulta. És útil quan les adreces IP de la LAN o dels contenidors canvien.',
+  'lumen.help.summary.network-proxy-host':
+    'Nom d’amfitrió o adreça IP del servidor intermediari HTTP/HTTPS de sortida.',
+  'lumen.help.detail.network-proxy-host':
+    'Obligatori si el servidor intermediari de sortida està activat. No hi incloguis http:// tret que la configuració del servidor intermediari només esperi un nom d’amfitrió o una adreça IP.',
+  'lumen.help.summary.network-proxy-port':
+    'Port TCP del servidor intermediari de sortida.',
+  'lumen.help.detail.network-proxy-port':
+    'Entre els ports habituals dels servidors intermediaris hi ha el 8080, el 3128 i el 8888.',
+  'lumen.help.summary.network-proxy-ssl':
+    'Connecta amb el servidor intermediari mateix mitjançant TLS/HTTPS.',
+  'lumen.help.detail.network-proxy-ssl':
+    'Activa-ho només si el servidor intermediari accepta directament connexions xifrades amb TLS.',
+  'lumen.help.summary.network-proxy-user':
+    'Nom d’usuari per a servidors intermediaris de sortida amb autenticació.',
+  'lumen.help.detail.network-proxy-user':
+    'Opcional, tret que el servidor intermediari requereixi autenticació bàsica.',
+  'lumen.help.summary.network-proxy-clear-password':
+    'Elimina la contrasenya desada del servidor intermediari de sortida quan desis els canvis.',
+  'lumen.help.detail.network-proxy-clear-password':
+    'Marca la casella i desa els canvis per esborrar la contrasenya desada del servidor intermediari. Mentre la casella estigui marcada, el camp de contrasenya estarà desactivat.',
+  'lumen.help.summary.network-proxy-bypass-local':
+    'No fa servir el servidor intermediari de sortida per a les adreces de bucle local ni per a les adreces privades de la LAN.',
+  'lumen.help.detail.network-proxy-bypass-local':
+    'Les peticions locals a Radarr, Sonarr, Plex i Prowlarr des de Docker, la LAN o el bucle local continuen sent directes.',
+  'lumen.help.summary.network-tls-port':
+    'Port TCP on el servidor HTTPS integrat de SeerrNG escolta les connexions.',
+  'lumen.help.detail.network-tls-port':
+    'Ha de ser diferent del port HTTP (5056 per defecte). Si canvies aquest port, cal reiniciar SeerrNG.',
+  'lumen.help.summary.network-tls-hostnames':
+    "Noms d'amfitrió i adreces IP inclosos al camp SAN del certificat autosignat.",
+  'lumen.help.detail.network-tls-hostnames':
+    'Noms DNS i adreces IP separats per comes (per defecte: localhost,127.0.0.1,::1) que els navegadors accepten quan verifiquen el certificat generat.',
+  'lumen.help.summary.network-tls-cert-file':
+    'Camí al fitxer PEM del certificat des del procés de SeerrNG.',
+  'lumen.help.detail.network-tls-cert-file':
+    "El contenidor o procés de SeerrNG ha de poder llegir el fitxer quan l'HTTPS integrat està en mode Proporcionat.",
+  'lumen.help.summary.network-tls-key-file':
+    'Camí a la clau privada sense xifrar des del procés de SeerrNG.',
+  'lumen.help.detail.network-tls-key-file':
+    "La clau ha de correspondre al fitxer del certificat i només l'usuari de SeerrNG l'ha de poder llegir.",
+  'lumen.help.summary.network-tls-ca-file':
+    'Camí opcional a un fitxer PEM amb la cadena de certificats de CA intermèdies.',
+  'lumen.help.detail.network-tls-ca-file':
+    "Només cal si els clients necessiten que els certificats intermedis s'incloguin amb el certificat proporcionat.",
+  'lumen.help.summary.network-tls-cert-notice':
+    "Mostra l'empremta SHA-256 del certificat a les pàgines d'inici de sessió.",
+  'lumen.help.detail.network-tls-cert-notice':
+    "Ajuda els membres de la llar a comprovar l'empremta d'un certificat autosignat o emès per una CA privada quan inicien la sessió.",
+  'lumen.help.summary.network-tls-redirect-http':
+    'Redirigeix automàticament el trànsit HTTP sense xifrar al port HTTPS.',
+  'lumen.help.detail.network-tls-redirect-http':
+    "Desa i prova la configuració d'HTTPS abans d'activar aquesta opció. Si l'HTTPS falla, és possible que els navegadors no puguin accedir a la interfície.",
+  'lumen.help.summary.network-tls-allow-http-auth':
+    'Permet enviar galetes de sessió autenticada del navegador per HTTP sense xifrar.',
+  'lumen.help.detail.network-tls-allow-http-auth':
+    "És més segur deixar aquesta opció desactivada. Activa-la només en xarxes locals aïllades on els clients no puguin verificar el TLS, ja que les galetes de sessió es poden interceptar si s'envien per HTTP.",
+  'lumen.help.summary.network-tls-http-ack':
+    "Confirma que acceptes el risc d'enviar galetes d'inici de sessió per HTTP sense xifrar.",
+  'lumen.help.detail.network-tls-http-ack':
+    "Cal confirmar-ho si s'han permès les sessions autenticades del navegador per HTTP i l'HTTPS integrat està desactivat.",
+  'lumen.help.summary.connection-host-name':
+    "Nom curt i fàcil de reconèixer que es mostra als desplegables d'amfitrions dels serveis.",
+  'lumen.help.detail.connection-host-name':
+    'Tria un nom fàcil de reconèixer, com ara Equip Unraid o Amfitrió Docker (fins a 64 caràcters; es poden desar com a màxim 16 amfitrions).',
+  'lumen.help.summary.connection-host-address':
+    "Nom d'amfitrió o adreça IP sense esquema ni port.",
+  'lumen.help.detail.connection-host-address':
+    "Introdueix només el nom d'amfitrió o l'adreça IP (p. ex., 192.168.1.20 o media-server). Quan selecciones un amfitrió desat, s'emplena el camp «Nom d'amfitrió» dels formularis de servei.",
+  'lumen.help.summary.saved-connection-host':
+    "Emplena automàticament el camp «Nom d'amfitrió» a partir de la llista d'amfitrions de connexió.",
+  'lumen.help.detail.saved-connection-host':
+    'Quan selecciones un amfitrió desat, el seu nom es copia al formulari de sota. Pots gestionar els amfitrions desats a /admin/connection-hosts.',
+  'lumen.help.summary.discovery-trakt-client-id':
+    "ID de client de l'aplicació de l'API de Trakt per vincular la llista de pendents i l'historial de visualització.",
+  'lumen.help.detail.discovery-trakt-client-id':
+    'Registra una aplicació a trakt.tv/oauth/applications perquè els usuaris puguin connectar Trakt des de «Comptes vinculats».',
+  'lumen.help.summary.discovery-anilist-client-id':
+    "ID de client OAuth d'AniList per sincronitzar les llistes d'anime.",
+  'lumen.help.detail.discovery-anilist-client-id':
+    "Crea un client OAuth a la configuració per a desenvolupadors d'AniList perquè els usuaris puguin autoritzar AniList des de «Comptes vinculats».",
+  'lumen.help.summary.discovery-anilist-client-secret':
+    "Secret de client OAuth d'AniList (s'amaga un cop desat).",
+  'lumen.help.detail.discovery-anilist-client-secret':
+    "Cal indicar-lo juntament amb l'ID de client per a l'intercanvi de testimonis OAuth d'AniList. Un cop desat, deixa el camp en blanc per conservar-lo.",
+  'lumen.help.summary.discovery-simkl-client-id':
+    "ID de client de l'API de Simkl per fer el seguiment de les visualitzacions amb un PIN.",
+  'lumen.help.detail.discovery-simkl-client-id':
+    'Crea una aplicació a simkl.com/settings/developer perquè els usuaris puguin vincular els comptes de Simkl amb un PIN.',
+  'lumen.help.summary.discovery-mdblist-api-key':
+    "Clau de l'API de MDBList que fa servir el servidor per obtenir puntuacions seleccionades i enriquir les llistes.",
+  'lumen.help.detail.discovery-mdblist-api-key':
+    "Genera una clau d'API a les preferències del teu compte de MDBList. Un cop desada, deixa el camp en blanc per conservar-la.",
+  'lumen.help.summary.discovery-region-discover':
+    "Filtre de país per defecte de les files de Descobreix, tret que l'usuari el canviï.",
+  'lumen.help.detail.discovery-region-discover':
+    "Deixa seleccionada l'opció «Qualsevol regió» per no limitar els resultats de Descobreix segons el país d'estrena.",
+  'lumen.help.summary.discovery-region-streaming':
+    'País per defecte per als proveïdors de visualització i la disponibilitat en línia.',
+  'lumen.help.detail.discovery-region-streaming':
+    "Determina quins catàlegs de reproducció en línia es consulten per comprovar la disponibilitat i les subscripcions, tret que l'usuari canviï el país.",
+  'lumen.help.summary.discovery-language-discover':
+    'Filtre per defecte de la llengua original parlada a Descobreix.',
+  'lumen.help.detail.discovery-language-discover':
+    "Deixa seleccionada l'opció «Qualsevol llengua» per mostrar títols en totes les llengües originals.",
+  'lumen.help.summary.discovery-language-blocklist':
+    "Llengua en què s'analitzen les etiquetes i els gèneres per afegir títols automàticament a la llista de bloqueig.",
+  'lumen.help.detail.discovery-language-blocklist':
+    "És independent de la llengua de Descobreix i determina quins noms d'etiquetes i de gèneres de TMDB i quins resultats de l'anàlisi avaluen les tasques de la llista de bloqueig.",
+  'lumen.help.summary.discovery-hide-available':
+    'Amaga de les files de Descobreix els títols que ja estan disponibles a les biblioteques.',
+  'lumen.help.detail.discovery-hide-available':
+    "S'aplica a les seccions de Descobreix de tota la instància. Els títols disponibles continuen apareixent als resultats de cerca.",
+  'lumen.help.summary.discovery-hide-blocklisted':
+    'Amaga els títols de la llista de bloqueig a Descobreix als usuaris que la gestionen.',
+  'lumen.help.detail.discovery-hide-blocklisted':
+    'Si està desactivat, els usuaris amb el permís «Gestiona la llista de bloqueig» poden continuar veient els títols bloquejats a Descobreix.',
+  'lumen.help.summary.discovery-blocklist-keywords':
+    'Identificadors de paraules clau de TMDB, separats per comes, que les tasques afegeixen automàticament a la llista de bloqueig.',
+  'lumen.help.detail.discovery-blocklist-keywords':
+    'Fins a 100 identificadors numèrics de paraules clau de TMDB. Fes servir «Cerca paraules clau» més avall per trobar els identificadors per nom.',
+  'lumen.help.summary.discovery-blocklist-pages':
+    'Nombre de pàgines de resultats de TMDB que es revisen per etiqueta o gènere (0–250).',
+  'lumen.help.detail.discovery-blocklist-pages':
+    "Un valor més alt permet que la tasca «Processa les regles de la llista de bloqueig» bloquegi títols de pàgines més avançades del catàleg, però requereix més crides a l'API (valor per defecte: 50).",
+  'lumen.help.summary.streaming-policy-enabled':
+    'Aplica regles per aprovar, deixar pendents o rebutjar sol·licituds automàticament segons les subscripcions a serveis de reproducció en continu.',
+  'lumen.help.detail.streaming-policy-enabled':
+    'Si està desactivat, les subscripcions dels usuaris a serveis de reproducció en continu són només informatives i no bloquegen ni modifiquen les sol·licituds.',
+  'lumen.help.summary.streaming-policy-when':
+    'Condició que es comprova a partir de les subscripcions desades de qui fa la sol·licitud.',
+  'lumen.help.detail.streaming-policy-when':
+    "Aplica l'acció de sol·licitud indicada més avall quan la pel·lícula o la sèrie sol·licitada compleix la condició «Disponible» o «No disponible» als serveis seleccionats per l'usuari.",
+  'lumen.help.summary.streaming-policy-action':
+    "Acció que s'aplica quan es compleix la condició de disponibilitat als serveis de reproducció en continu.",
+  'lumen.help.detail.streaming-policy-action':
+    "«Rebutja» bloqueja la sol·licitud i mostra el teu missatge; «Requereix aprovació» la deixa pendent; «Aprova» l'aprova automàticament.",
+  'lumen.help.summary.streaming-policy-rejection':
+    'Missatge que es mostra als usuaris quan aquesta política rebutja una sol·licitud.',
+  'lumen.help.detail.streaming-policy-rejection':
+    "Explicació en text pla (fins a 1.000 caràcters) que indica als membres per què s'ha rebutjat la sol·licitud.",
+  'lumen.help.summary.streaming-policy-override':
+    'Permet que determinats usuaris o els gestors de sol·licituds facin una excepció a aquesta regla.',
+  'lumen.help.detail.streaming-policy-override':
+    'Si està activat, les sol·licituds amb permís es poden tramitar encara que la política de reproducció en continu les rebutgi.',
+  'lumen.help.summary.identity-pack-ack':
+    "Confirma que vols publicar les coincidències compartides per a tots els usuaris d'aquest servidor.",
+  'lumen.help.detail.identity-pack-ack':
+    "Aquesta confirmació és obligatòria perquè els paquets compartits s'apliquen immediatament a tots els usuaris. Les coincidències de títols personals continuen tenint prioritat.",
+  'lumen.help.summary.metadata-tv-provider':
+    'Font principal de metadades per a les pàgines i les temporades de les sèries de televisió.',
+  'lumen.help.detail.metadata-tv-provider':
+    "L'opció TMDB fa servir The Movie Database. Si actives el seguiment de la disponibilitat per episodi amb Sonarr, cal fer servir TheTVDB. Comprova que funciona després de fer el canvi.",
+  'lumen.help.summary.metadata-anime-provider':
+    "Font principal de metadades per a les sèries i els episodis d'anime.",
+  'lumen.help.detail.metadata-anime-provider':
+    "Tria TMDB o TheTVDB per a la numeració de les temporades i els episodis d'anime.",
+  'lumen.help.summary.metadata-caa-concurrent':
+    'Nombre màxim de peticions simultànies a Cover Art Archive (1–5).',
+  'lumen.help.detail.metadata-caa-concurrent':
+    'Mantén un valor baix (1–2) per evitar que MusicBrainz o Cover Art Archive limitin les peticions.',
+  'lumen.help.summary.metadata-caa-rps':
+    'Nombre total de peticions per segon permeses a Cover Art Archive (1–50).',
+  'lumen.help.detail.metadata-caa-rps':
+    "El recompte inclou els salts de redirecció validats cap als servidors d'Internet Archive.",
+  'lumen.help.detail.admin-metadata-books':
+    'Codis ISO de tres lletres separats per comes (per exemple, eng, fre, ger; fins a 50). Deixa el camp en blanc per permetre qualsevol idioma.',
+  'lumen.help.summary.metadata-cred-comicvine':
+    "Clau d'API gratuïta de ComicVine que permet descobrir i cercar còmics.",
+  'lumen.help.detail.metadata-cred-comicvine':
+    "Registra't a comicvine.gamespot.com/api. Un cop desada la clau, deixa el camp en blanc per conservar-la.",
+  'lumen.help.summary.metadata-cred-metron':
+    'Testimoni opcional de Metron que es fa servir com a alternativa per trobar coincidències de còmics.',
+  'lumen.help.detail.metadata-cred-metron':
+    'Es consulta Metron quan la cerca a ComicVine no troba cap coincidència. Cal tenir un compte a Metron.',
+  'lumen.help.summary.metadata-cred-google-books':
+    "Clau de l'API de Google Books per fer cerques públiques de llibres i revistes.",
+  'lumen.help.detail.metadata-cred-google-books':
+    "Crea una clau de l'API de Google Books a Google Cloud Console per fer-la servir amb LazyLibrarian i descobrir revistes.",
+  'lumen.help.summary.metadata-cred-youtube':
+    "Clau de l'API YouTube Data v3 de Google per importar llistes de reproducció públiques de YouTube.",
+  'lumen.help.detail.metadata-cred-youtube':
+    'Cal per identificar els elements de les llistes de reproducció de YouTube, però no si només fas servir enllaços a tràilers.',
+  'lumen.help.summary.metadata-cred-remove':
+    'Marca la casella i desa els canvis per suprimir aquesta credencial de metadades.',
+  'lumen.help.detail.metadata-cred-remove':
+    'Mentre la casella estigui marcada, no es pot introduir cap clau nova. En desar els canvis, se suprimeix la credencial desada.',
+  'lumen.help.detail.admin-swipe':
+    "Si ho actives, les targetes de recomanacions de «Fes lliscar» apareixen al menú de navegació de Lumen. Si ho desactives, «Fes lliscar» s'amaga a tots els membres.",
+  'lumen.help.summary.ai-swipe-provider':
+    'Servei d’IA que ordena les targetes de Fes lliscar i explica les recomanacions.',
+  'lumen.help.detail.ai-swipe-provider':
+    'Si està desactivat, es manté l’ordre del catàleg sense fer consultes a serveis d’IA externs. Amb Anthropic o un servidor compatible amb OpenAI, s’envien els títols, les notes sobre preferències i l’historial de Fes lliscar per ordenar les targetes.',
+  'lumen.help.summary.ai-swipe-model':
+    'Identificador de model que espera el proveïdor d’IA.',
+  'lumen.help.detail.ai-swipe-model':
+    'En seleccionar Anthropic, s’omple automàticament el camp amb el model per defecte de Claude i se substitueix qualsevol model que hi hagis escrit. Per a Ollama o LM Studio, introdueix l’etiqueta del model baixat.',
+  'lumen.help.summary.ai-swipe-base-url':
+    'URL base de l’API d’OpenAI o d’un servidor local compatible.',
+  'lumen.help.detail.ai-swipe-base-url':
+    'Per exemple: https://api.openai.com/v1 o http://ollama:11434/v1. No es té en compte si fas servir Anthropic.',
+  'lumen.help.summary.ai-swipe-effort':
+    'Controla el nivell d’esforç de raonament que es demana al model d’IA.',
+  'lumen.help.detail.ai-swipe-effort':
+    'Un nivell d’esforç més alt pot millorar les recomanacions, però augmenta el temps de resposta i el cost en tokens de cada conjunt de targetes de Fes lliscar.',
+  'lumen.help.summary.ai-swipe-api-key':
+    'Clau secreta de l’API d’Anthropic o d’un proveïdor remot d’OpenAI.',
+  'lumen.help.detail.ai-swipe-api-key':
+    'És opcional per a servidors locals que no requereixen autenticació, com ara Ollama. Un cop desada la clau, deixa el camp en blanc per conservar-la.',
+  'lumen.help.summary.ai-swipe-clear-key':
+    'Suprimeix la clau d’API desada de la IA de Descobreix quan desis els canvis.',
+  'lumen.help.detail.ai-swipe-clear-key':
+    'Elimina la clau desada de la configuració del servidor. Si desactives el proveïdor d’IA, la clau es conserva tret que marquis aquesta casella.',
+  'lumen.help.detail.admin-recognition':
+    'Si ho actives, els usuaris poden compartir captures de pantalla, URL i ISBN per trobar i sol·licitar títols. Si ho desactives, es deshabilita la identificació de títols de Comparteix per sol·licitar.',
+  'lumen.help.summary.recognition-local-ocr':
+    'Extreu localment el text de les captures de pantalla pujades amb Tesseract.',
+  'lumen.help.detail.recognition-local-ocr':
+    'Si ho actives, el reconeixement de text es fa al servidor de SeerrNG, sense enviar imatges a cap servei d’IA de tercers.',
+  'lumen.help.summary.recognition-vision-provider':
+    'Model de visió d’IA extern opcional per a captures de pantalla difícils de llegir.',
+  'lumen.help.detail.recognition-vision-provider':
+    'Si està desactivat, només es fa servir l’OCR local. Important: si canvies el proveïdor de visió, es desmarca automàticament la casella de consentiment per enviar les imatges pujades fins que el tornis a confirmar.',
+  'lumen.help.summary.recognition-vision-base-url':
+    'URL base d’un servidor de visió compatible amb OpenAI.',
+  'lumen.help.detail.recognition-vision-base-url':
+    'Important: si edites l’URL base, es revoca automàticament el consentiment per enviar les imatges pujades. Cal aprovar explícitament la nova adreça.',
+  'lumen.help.summary.recognition-vision-model':
+    'Identificador d’un model amb capacitat de visió (per exemple, claude-sonnet o gpt-4o).',
+  'lumen.help.detail.recognition-vision-model':
+    'El model ha d’admetre imatges com a entrada amb el proveïdor seleccionat.',
+  'lumen.help.summary.recognition-vision-api-key':
+    'Clau secreta de l’API del proveïdor de visió.',
+  'lumen.help.detail.recognition-vision-api-key':
+    'Es desa de manera segura al servidor i no es torna a mostrar un cop desada.',
+  'lumen.help.summary.recognition-vision-clear-key':
+    'Suprimeix la clau d’API de visió desada quan desis els canvis.',
+  'lumen.help.detail.recognition-vision-clear-key':
+    'Elimina la clau d’API de visió desada en desar els canvis.',
+  'lumen.help.summary.recognition-external-consent':
+    'Cal el consentiment explícit abans d’enviar imatges dels usuaris a un servei d’IA.',
+  'lumen.help.detail.recognition-external-consent':
+    'Les captures de pantalla pujades es queden al servidor local tret que marquis aquesta casella. Si canvies el proveïdor de visió o l’URL base, es desmarca automàticament.',
+  'lumen.help.summary.recognition-max-image':
+    'Mida màxima de pujada per captura de pantalla, en MiB (0,0625–20 MiB).',
+  'lumen.help.detail.recognition-max-image':
+    'Un límit més alt permet pujar captures de pantalla sense comprimir, però consumeix més memòria durant la pujada. El límit per defecte és de 6 MiB.',
+  'lumen.help.summary.override-service':
+    'Servei *arr de destinació al qual s’aplica aquesta regla de configuració.',
+  'lumen.help.detail.override-service':
+    'Si canvies el tipus de servei, s’eliminen les condicions incompatibles i es recuperen els perfils de qualitat, les carpetes arrel i les etiquetes del servei seleccionat.',
+  'lumen.help.summary.override-condition':
+    'Filtre opcional: s’han de complir totes les condicions que no estiguin buides.',
+  'lumen.help.detail.override-condition':
+    'Introdueix identificadors numèrics o codis separats per comes, o fes servir «Cerca condicions per nom» més avall per seleccionar o deseleccionar els valors automàticament.',
+  'lumen.help.summary.override-setting':
+    'Valor que s’aplica a les sol·licituds que compleixen les condicions en lloc del valor per defecte del servei.',
+  'lumen.help.detail.override-setting':
+    'Substitueix el perfil, la carpeta arrel o les etiquetes per defecte del servei de destinació quan es compleixen totes les condicions de la regla.',
+  'lumen.help.summary.override-tag':
+    'Afegeix automàticament aquesta etiqueta a les sol·licituds que compleixen les condicions.',
+  'lumen.help.detail.override-tag':
+    'Afegeix o treu l’identificador d’aquesta etiqueta del servei de la llista d’identificadors d’etiqueta que estableix la regla.',
+  'lumen.help.summary.notify-enabled':
+    'Activa o desactiva aquest canal de notificacions per a tot el servidor.',
+  'lumen.help.detail.notify-enabled':
+    'Si està desactivat, no s’envien notificacions per aquest canal i, si escau, se n’amaguen les opcions individuals.',
+  'lumen.help.summary.notify-embed-poster':
+    'Inclou el cartell del títol a les notificacions que ho admeten.',
+  'lumen.help.detail.notify-embed-poster':
+    'Si es desactiva, les notificacions només contenen text. Alguns canals, com ara Apprise, no permeten incrustar pòsters.',
+  'lumen.help.summary.notify-field-default':
+    'Opció de connexió o de missatge específica del canal.',
+  'lumen.help.detail.notify-field-default':
+    'Quan es torna a carregar la pàgina, els camps de dades sensibles desades (servidor SMTP, nom d’usuari SMTP, testimonis i secrets de signatura) apareixen buits. Fes servir «Esborra» per suprimir un valor desat.',
+  'lumen.help.summary.notify-email-encryption':
+    'Mode TLS que es fa servir per connectar-se al servidor de correu SMTP.',
+  'lumen.help.detail.notify-email-encryption':
+    '«Automàtic» fa servir STARTTLS si el servidor l’ofereix; «TLS implícit» fa servir SMTPS (port 465); «Requereix STARTTLS» falla si no es pot xifrar la connexió; «Cap» fa servir SMTP sense xifrar.',
+  'lumen.help.summary.notify-email-switch':
+    'Opcions de format i d’enviament dels correus del servidor.',
+  'lumen.help.detail.notify-email-switch':
+    '«Requereix un correu electrònic d’usuari» exigeix que els destinataris tinguin una adreça vàlida; «Permet certificats autosignats» admet certificats SMTP privats; «Logotip públic» amaga el nom de la instància.',
+  'lumen.help.summary.notify-webhook-variables':
+    'Substitueix els {placeholders} als paràmetres de consulta o al camí de l’URL del webhook.',
+  'lumen.help.detail.notify-webhook-variables':
+    'Si s’activa, pots fer servir variables de plantilla tant a l’URL del webhook com al cos JSON.',
+  'lumen.help.summary.notify-discord-mentions':
+    'Menciona els usuaris de Discord i el rol de notificació en els esdeveniments seleccionats.',
+  'lumen.help.detail.notify-discord-mentions':
+    'Si es desactiva, els missatges s’envien sense mencions amb @. Si s’activa, es menciona el rol de notificació i els usuaris de Discord segons els ID configurats.',
+  'lumen.help.summary.notify-discord-user-locale':
+    'Envia els avisos en la llengua de la interfície de cada destinatari, sempre que sigui possible.',
+  'lumen.help.detail.notify-discord-user-locale':
+    'Si l’usuari no ha triat una llengua pròpia, es fa servir la del canal.',
+  'lumen.help.summary.notify-slack-actions':
+    'Afegeix els botons interactius «Aprova» i «Rebutja» als avisos de Slack.',
+  'lumen.help.detail.notify-slack-actions':
+    'Cal configurar a sota l’ID de l’espai de treball de l’aplicació de Slack, el secret de signatura i les correspondències entre els usuaris de Slack i els de SeerrNG.',
+  'lumen.help.summary.notify-auth-mode':
+    'Mètode d’autenticació per als enviaments a aquest servidor.',
+  'lumen.help.detail.notify-auth-mode':
+    '«Cap» envia sol·licituds sense autenticació; «Nom d’usuari i contrasenya» fa servir l’autenticació bàsica HTTP; «Testimoni d’accés» fa servir un testimoni de tipus bearer.',
+  'lumen.help.summary.notify-ntfy-priority':
+    'Nivell d’urgència dels avisos de ntfy (d’1, mínim, a 5, urgent).',
+  'lumen.help.detail.notify-ntfy-priority':
+    'Controla el so i la vibració del telèfon i la prioritat de les notificacions emergents a l’aplicació ntfy (3 per defecte).',
+  'lumen.help.summary.notify-telegram-silent':
+    'Envia els missatges de grup o de canal sense so.',
+  'lumen.help.detail.notify-telegram-silent':
+    'Correspon a l’opció disable_notification de Telegram per als avisos del servidor.',
+  'lumen.help.summary.notify-pushover-sound':
+    'So de notificació predeterminat dels avisos del servidor a Pushover.',
+  'lumen.help.detail.notify-pushover-sound':
+    'Aquest camp s’omple quan es desa un testimoni d’API vàlid de l’aplicació de Pushover.',
+  'lumen.help.summary.servarr-backend':
+    'Programari del servidor que gestiona les sol·licituds de llibres i audiollibres.',
+  'lumen.help.detail.servarr-backend':
+    'No es pot canviar en editar un servei existent. Per canviar de programari, elimina el servei i torna’l a afegir. El port per defecte és el 8787 per a ChaptarrNG i Bindery, o el 3000 per a BookOrbit.',
+  'lumen.help.summary.servarr-book-format':
+    'Tria si el servei gestiona llibres electrònics, audiollibres o tots dos formats.',
+  'lumen.help.detail.servarr-book-format':
+    'ChaptarrNG i Readarr requereixen connexions separades per als llibres electrònics i els audiollibres. Bindery i BookOrbit admeten tots dos formats en una sola connexió. Si canvies el format, es desmarquen el perfil i la carpeta seleccionats.',
+  'lumen.help.summary.servarr-bookorbit-user':
+    'Nom d’usuari opcional de BookOrbit per iniciar sessió amb credencials d’usuari.',
+  'lumen.help.detail.servarr-bookorbit-user':
+    'Deixa el camp buit si t’autentiques amb una clau d’API de BookOrbit en lloc d’un nom d’usuari i una contrasenya.',
+  'lumen.help.summary.servarr-conn-name':
+    'Nom que es mostra als registres i als selectors de sol·licituds de SeerrNG.',
+  'lumen.help.detail.servarr-conn-name':
+    'Es mostra als usuaris amb permís per fer sol·licituds quan hi ha més d’un servei per al mateix tipus de contingut.',
+  'lumen.help.summary.servarr-conn-hostname':
+    'Nom d’amfitrió o adreça IP (sense http:// ni port).',
+  'lumen.help.detail.servarr-conn-hostname':
+    'També pots triar un amfitrió de connexió desat a dalt per omplir aquest camp.',
+  'lumen.help.summary.servarr-conn-port': 'Port TCP on escolta el servei.',
+  'lumen.help.detail.servarr-conn-port':
+    'Ports estàndard per defecte: Radarr 7878, Sonarr 8989, Lidarr 8686, Readarr 8787, BookOrbit 3000, Mylar 8090 i Kapowarr 5656.',
+  'lumen.help.summary.servarr-conn-base-url':
+    'Camí base opcional de l’URL si el servei és accessible en un subcamí d’un servidor intermediari invers.',
+  'lumen.help.detail.servarr-conn-base-url':
+    'Per exemple, /radarr o /sonarr. Deixa el camp buit si el servei és a l’arrel (/).',
+  'lumen.help.summary.servarr-conn-external-url':
+    'URL opcional per obrir al navegador els enllaços d’administració «Obre al servei».',
+  'lumen.help.detail.servarr-conn-external-url':
+    'Només es fa servir als enllaços. El trànsit de l’API continua fent servir el nom d’amfitrió, el port i el camí base.',
+  'lumen.help.summary.servarr-conn-api-key':
+    'Clau d’API (o contrasenya o clau de BookOrbit) que trobaràs a la configuració del servei.',
+  'lumen.help.detail.servarr-conn-api-key':
+    'Cal una clau per provar i desar les connexions. Un cop desada, deixa el camp buit o amb el text «Clau desada» per conservar-la.',
+  'lumen.help.summary.servarr-root-folder':
+    'Camí de la carpeta del sistema de fitxers del servei on es desen les descàrregues.',
+  'lumen.help.detail.servarr-root-folder':
+    'Obligatori per a Kapowarr i opcional per a Mylar.',
+  'lumen.help.summary.servarr-use-ssl':
+    "Connecta't a aquest servei per HTTPS en lloc d'HTTP.",
+  'lumen.help.detail.servarr-use-ssl':
+    'Activa-ho només si el port del servei ofereix TLS/HTTPS directament.',
+  'lumen.help.summary.servarr-default':
+    "Fes que sigui la destinació predeterminada de les sol·licituds d'aquest tipus de contingut.",
+  'lumen.help.detail.servarr-default':
+    "Les sol·licituds s'envien aquí automàticament, tret que l'usuari triï una altra destinació o que una regla de substitució de sol·licituds n'indiqui una altra.",
+  'lumen.help.summary.servarr-4k':
+    'Reserva aquesta instància exclusivament per a sol·licituds en 4K/2160p.',
+  'lumen.help.detail.servarr-4k':
+    "Només hi envia sol·licituds en 4K. No activa el 4K globalment; configura'l a «Regles i valors predeterminats de les sol·licituds».",
+  'lumen.help.summary.servarr-sync':
+    'Sincronitza la disponibilitat de la biblioteca i de les sol·licituds amb aquest servei.',
+  'lumen.help.detail.servarr-sync':
+    "Amb «Mantén la disponibilitat sincronitzada» o «Activa l'escaneig de la biblioteca», SeerrNG consulta periòdicament aquest servei per actualitzar la disponibilitat dels elements.",
+  'lumen.help.summary.servarr-search':
+    "Controla si es fa una cerca automàtica als indexadors just després de l'aprovació.",
+  'lumen.help.detail.servarr-search':
+    "«Omet la cerca automàtica» evita que *arr cerqui els elements aprovats. Als serveis de recopilació, «Cerca en aprovar» inicia la cerca tan bon punt s'aproven.",
+  'lumen.help.summary.servarr-tag-requests':
+    "Crea i assigna automàticament etiquetes del sol·licitant als elements que s'envien.",
+  'lumen.help.detail.servarr-tag-requests':
+    "Etiqueta les entrades noves a Radarr/Sonarr/Lidarr/Whisparr amb el nom i l'identificador d'usuari del sol·licitant.",
+  'lumen.help.summary.servarr-anime-only':
+    "Mostra el botó d'aquesta destinació només als títols d'anime.",
+  'lumen.help.detail.servarr-anime-only':
+    "És útil per enviar pel·lícules o sèries d'anime a una instància dedicada.",
+  'lumen.help.summary.servarr-sonarr-option':
+    'Valors predeterminats de Sonarr per a les sèries que se sol·liciten.',
+  'lumen.help.detail.servarr-sonarr-option':
+    "Defineix el tipus de sèrie, el tipus de sèrie d'anime, l'ordre de les temporades (oficial o automàtic) i el mode de seguiment quan s'envien sèries noves a Sonarr.",
+  'lumen.help.summary.servarr-season-folders':
+    'Organitza els episodis descarregats de les sèries en subcarpetes per temporada.',
+  'lumen.help.detail.servarr-season-folders':
+    "Correspon directament a l'opció «Carpetes per temporada» de Sonarr quan es creen sèries.",
+  'lumen.help.summary.servarr-min-availability':
+    "Primera fase d'estrena a partir de la qual Radarr pot agafar una versió.",
+  'lumen.help.detail.servarr-min-availability':
+    '«Publicada» espera el llançament per al consum domèstic; «Als cinemes» permet agafar gravacions fetes al cinema; «Anunciada» inicia el seguiment immediatament.',
+  'lumen.help.summary.servarr-queue-size':
+    "Nombre màxim d'elements actius que es llegeixen de la cua de descàrregues d'aquest servei (1000 per defecte).",
+  'lumen.help.detail.servarr-queue-size':
+    "Limita el nombre d'elements de la cua que es consulten en cada escaneig perquè les cues llargues no alenteixin la sincronització dels estats.",
+  'lumen.help.summary.servarr-button-label':
+    "Text personalitzat opcional que es mostra al botó «Sol·licita» d'aquest servidor.",
+  'lumen.help.detail.servarr-button-label':
+    'Ajuda els membres a distingir els servidors Radarr/Sonarr (p. ex., «Anime 4K»).',
+  'lumen.help.summary.servarr-bindery-mappings':
+    "Mapa JSON que associa els identificadors numèrics d'usuari de SeerrNG amb els de Bindery.",
+  'lumen.help.detail.servarr-bindery-mappings':
+    'Associa l\'identificador de cada sol·licitant de SeerrNG amb un identificador d\'usuari de Bindery (per exemple, {"2": "user_abc"}) per atribuir-li les sol·licituds.',
+  'lumen.help.summary.servarr-tested-option':
+    'Perfil, carpeta o idioma del servei que es carrega després de fer la prova.',
+  'lumen.help.detail.servarr-tested-option':
+    'Fes clic a «Prova» més amunt per actualitzar, abans de desar, les opcions de perfil de qualitat, carpeta arrel, perfil de metadades i etiquetes que ofereix el servidor.',
+  'lumen.help.summary.request-service-enable':
+    "Activa o desactiva la integració i les sol·licituds a través d'aquest servei.",
+  'lumen.help.detail.request-service-enable':
+    "Si ho desactives, es deixen d'enviar sol·licituds noves i s'amaguen els taulers d'estat d'aquest proveïdor.",
+  'lumen.help.summary.request-service-search-filter':
+    'Cadena de text opcional per filtrar les exclusions de les cerques a Soulseek.',
+  'lumen.help.detail.request-service-search-filter':
+    'Exclou termes o tipus de fitxer no desitjats de les cerques de slskdN (fins a 512 caràcters).',
+  'lumen.help.summary.url-conn-server-url':
+    'URL base completa amb HTTP o HTTPS, inclosos el port i qualsevol subcamí.',
+  'lumen.help.detail.url-conn-server-url':
+    'Exemple: http://navidrome:4533 o https://jellystat.example.com.',
+  'lumen.help.summary.url-conn-scan':
+    'Sincronitza periòdicament la disponibilitat de la biblioteca de música amb Navidrome.',
+  'lumen.help.detail.url-conn-scan':
+    "Si ho desactives, es mantenen els enllaços de disponibilitat existents fins que s'esborrin, però no s'escanegen automàticament els àlbums nous.",
+  'lumen.help.summary.reader-abs-library':
+    "Biblioteca d'Audiobookshelf que s'escaneja per comprovar la disponibilitat i obtenir els enllaços de reproducció.",
+  'lumen.help.detail.reader-abs-library':
+    "Fes clic a «Prova la connexió» per carregar la llista de biblioteques. Si canvies el nom d'amfitrió, el port, el camí base, l'opció HTTPS o la clau d'API, es desmarcarà la biblioteca seleccionada.",
+  'lumen.help.summary.reader-delivery-opds':
+    "Punt d'accés de només lectura al catàleg OPDS, derivat de l'URL base.",
+  'lumen.help.detail.reader-delivery-opds':
+    "Copia'l a les aplicacions de lectura (com ara KOReader o PocketBook) que permeten explorar la biblioteca per OPDS.",
+  'lumen.help.summary.reader-delivery-komga':
+    "Punt d'accés d'API de només lectura, derivat de Grimmory i compatible amb Komga.",
+  'lumen.help.detail.reader-delivery-komga':
+    "Copia'l a les aplicacions de lectura de còmics compatibles amb l'API de Komga.",
+  'lumen.help.summary.reader-delivery-preferred':
+    'Aplicació de lectura predeterminada per enviar llibres electrònics o còmics.',
+  'lumen.help.detail.reader-delivery-preferred':
+    "Tria entre Grimmory i BookOrbit per enviar automàticament el contingut a la prestatgeria de l'aplicació de lectura.",
+  'lumen.help.summary.software-catalog-source':
+    'Base de dades principal per identificar plataformes emulades i títols.',
+  'lumen.help.detail.software-catalog-source':
+    "QuestarrNG, ROMarrNG IGDB o ROMarrNG DAT. Cal haver desat el nom d'amfitrió de ROMarrNG per llistar i classificar els sistemes.",
+  'lumen.help.summary.software-system-group':
+    'Classifica aquesta plataforma emulada com a Retro, Moderna o Sense assignar.',
+  'lumen.help.detail.software-system-group':
+    "Determina si els jocs d'aquesta consola apareixen a les categories Programari retro o Programari modern, o si queden ocults quan la plataforma està sense assignar.",
+  'lumen.help.summary.software-platform-match':
+    "Permet canviar la plataforma d'IGDB associada a aquest sistema de ROMarrNG.",
+  'lumen.help.detail.software-platform-match':
+    "Mantén l'opció «Automàtic» tret que ROMarrNG hagi assignat un identificador de consola d'IGDB incorrecte.",
+  'lumen.help.summary.software-steam-key':
+    "Clau de l'API web de Steam per importar els jocs que un usuari té a Steam.",
+  'lumen.help.detail.software-steam-key':
+    'Obtén una clau a steamcommunity.com/dev/apikey per activar la correspondència amb la biblioteca de Steam.',
+  'lumen.help.summary.tunerr-enable':
+    'Activa les fonts de la guia de TV en directe i les sol·licituds de gravació mitjançant Tunerr.',
+  'lumen.help.detail.tunerr-enable':
+    "Si es desactiva, s'amaguen les files de la guia de TV en directe i les accions de gravació de Tunerr a tot Lumen.",
+  'lumen.help.summary.tunerr-guide-window':
+    'Hores de programació futura que se sincronitzen amb la guia de TV (de 6 a 336 hores).',
+  'lumen.help.detail.tunerr-guide-window':
+    'Com més ampli sigui el període, més programació futura es mostrarà a la guia de TV en directe (màxim 14 dies, és a dir, 336 hores).',
+  'lumen.help.summary.download-client-type':
+    "Programari que fa servir aquest client de descàrrega. Si el canvies, es restableix el port i s'elimina la contrasenya desada.",
+  'lumen.help.detail.download-client-type':
+    'Avís: si canvies el tipus de client, el port es restableix automàticament al valor predeterminat del client i, si hi ha una contrasenya desada, es marca per suprimir-la.',
+  'lumen.help.summary.download-client-live':
+    'Consulta periòdicament aquest client per mostrar el percentatge de progrés de les descàrregues en temps real.',
+  'lumen.help.detail.download-client-live':
+    'SeerrNG només fa servir els clients de descàrrega per mostrar les barres de progrés de les descàrregues actives, no per iniciar descàrregues.',
+  'lumen.help.summary.download-client-interval':
+    'Cada quants segons SeerrNG actualitza el progrés de les descàrregues actives (entre 1 i 60).',
+  'lumen.help.detail.download-client-interval':
+    "S'aplica a tots els clients de descàrrega activats. Amb intervals més curts, les barres de progrés s'actualitzen més de pressa i es fan una mica més de consultes.",
+  'lumen.help.summary.prowlarr-connection-field':
+    "Adreça que SeerrNG fa servir per connectar-se a Prowlarr: nom d'amfitrió, port i camí base opcional.",
+  'lumen.help.detail.prowlarr-connection-field':
+    "Fes servir una adreça a la qual SeerrNG tingui accés, com ara el nom d'un contenidor o una adreça de la xarxa local. Prova la connexió abans de desar els canvis.",
+  'lumen.help.summary.prowlarr-search-rate':
+    "Nombre de cerques a l'indexador que pot fer cada persona per minut (1–60).",
+  'lumen.help.detail.prowlarr-search-rate':
+    "S'aplica a tothom. A «Límits de cerca» pots fixar un límit inferior per a cada indexador.",
+  'lumen.help.summary.prowlarr-api-key':
+    "Clau d'API que trobaràs a Configuració > General de Prowlarr.",
+  'lumen.help.detail.prowlarr-api-key':
+    'La clau desada no es torna a mostrar. Deixa el camp buit per conservar-la.',
+  'lumen.help.summary.prowlarr-clear-api-key':
+    "Elimina la clau d'API desada de Prowlarr quan desis els canvis.",
+  'lumen.help.detail.prowlarr-clear-api-key':
+    'Les cerques amb Prowlarr deixaran de funcionar fins que desis una clau nova.',
+  'lumen.help.summary.prowlarr-use-ssl': "Connecta't a Prowlarr per HTTPS.",
+  'lumen.help.detail.prowlarr-use-ssl':
+    'Activa aquesta opció només si Prowlarr és accessible per HTTPS en aquesta adreça.',
+  'lumen.help.summary.prowlarr-show-details':
+    'Permet mostrar als resultats de cerca de quin indexador prové cada publicació.',
+  'lumen.help.detail.prowlarr-show-details':
+    "Si l'opció està desactivada, ningú no veu els noms dels indexadors. Si està activada, els veu tothom tret dels comptes configurats a «Usuaris» per amagar-los.",
+  'lumen.help.summary.prowlarr-category-ids':
+    "Números de categoria de Prowlarr, separats per comes, que s'envien amb les cerques d'aquest tipus.",
+  'lumen.help.detail.prowlarr-category-ids':
+    'Trobaràs els números més amunt, a «Categories disponibles de Prowlarr». Deixa el camp buit per cercar sense filtrar per categoria.',
+  'lumen.help.summary.prowlarr-indexer-limit':
+    'Nombre de cerques per minut que pot fer cada persona en aquest indexador (1–60).',
+  'lumen.help.detail.prowlarr-indexer-limit':
+    'Deixa el camp en blanc per aplicar el límit general de cerques per usuari i minut.',
+  'lumen.help.summary.media-server-discovered':
+    'Connexions als teus servidors Plex que ha notificat Plex.tv.',
+  'lumen.help.detail.media-server-discovered':
+    'Quan en selecciones una, s’omplen els camps de sota amb el nom d’amfitrió, el port i la configuració d’HTTPS. No es poden seleccionar connexions que no són accessibles. Fes servir «Descobreix servidors Plex» per actualitzar la llista.',
+  'lumen.help.summary.media-server-address':
+    'Adreça que SeerrNG fa servir per connectar-se al servidor multimèdia.',
+  'lumen.help.detail.media-server-address':
+    'Fes servir una adreça accessible des de SeerrNG, com ara una adreça de la xarxa local o el nom d’un contenidor. Desa la connexió per aplicar el canvi.',
+  'lumen.help.summary.media-server-external-url':
+    'Adreça pública que es fa servir per obrir el servidor al navegador.',
+  'lumen.help.detail.media-server-external-url':
+    'Es fa servir als enllaços que obren el servidor multimèdia. Deixa el camp en blanc per fer servir el nom d’amfitrió de més amunt.',
+  'lumen.help.summary.media-server-api-key':
+    'Clau d’API creada a la configuració d’administració del servidor multimèdia.',
+  'lumen.help.detail.media-server-api-key':
+    'Un cop desada, la clau no es torna a mostrar. Deixa el camp en blanc per conservar la clau desada.',
+  'lumen.help.summary.media-server-password-reset':
+    'Pàgina opcional on es redirigeix qui ha oblidat la contrasenya de Jellyfin.',
+  'lumen.help.detail.media-server-password-reset':
+    'Deixa el camp en blanc per amagar l’enllaç de restabliment de la contrasenya a la pàgina d’inici de sessió.',
+  'lumen.help.summary.media-server-use-ssl':
+    'Connecta’t al servidor per HTTPS.',
+  'lumen.help.detail.media-server-use-ssl':
+    'Activa-ho només si el servidor ofereix connexió HTTPS en aquesta adreça i aquest port.',
+  'lumen.help.summary.media-server-web-app':
+    'Adreça opcional de l’aplicació web de Plex per als enllaços «Mira-ho a Plex».',
+  'lumen.help.detail.media-server-web-app':
+    'Deixa el camp en blanc per fer servir https://app.plex.tv/desktop.',
+  'lumen.help.summary.media-server-analyze-playback':
+    'Demana a Plex que analitzi una temporada d’una sèrie quan algú en reprodueix un episodi.',
+  'lumen.help.detail.media-server-analyze-playback':
+    'Només es tenen en compte les biblioteques de sèries activades. L’anàlisi de cada temporada es torna a demanar com a màxim un cop al dia. Quan Plex la posa a la cua, no es torna a demanar durant 30 dies.',
+  'lumen.help.summary.media-server-bridge':
+    'Permet als usuaris de Jellyfin iniciar sessió a SeerrNG directament des de Jellyfin.',
+  'lumen.help.detail.media-server-bridge':
+    'El canvi es desa immediatament. Si ho desactives, es tanquen les sessions iniciades d’aquesta manera. Cal que Jellyfin sigui el servidor multimèdia actiu i que l’inici de sessió amb el servidor multimèdia estigui activat.',
+  'lumen.help.summary.media-library-row':
+    'Tria quines biblioteques escaneja SeerrNG i com interpreta cadascuna.',
+  'lumen.help.detail.media-library-row':
+    'Les biblioteques desactivades no s’escanegen i, per tant, els seus títols no apareixen com a disponibles. «Ordre dels episodis» permet triar la numeració de TMDB o de TVDB per a una biblioteca de sèries (amb «Automàtic», SeerrNG ho decideix). «Tipus de biblioteca» permet classificar una biblioteca de música o de llibres de Plex com a «Música» o «Audiollibres».',
+  'lumen.help.summary.jobs-schedule-edit':
+    'Tria una freqüència predefinida o escriu una expressió cron de 6 camps.',
+  'lumen.help.detail.jobs-schedule-edit':
+    'Fa servir expressions cron de 6 camps, amb els segons al principi (per exemple, 0 */5 * * * *). Executar una tasca manualment no modifica mai la programació desada.',
+  'lumen.help.summary.managed-user-profile-field':
+    'Nom visible o adreça electrònica amb què aquest usuari inicia sessió.',
+  'lumen.help.detail.managed-user-profile-field':
+    'Els canvis es desen directament al perfil del compte de SeerrNG de l’usuari.',
+  'lumen.help.summary.managed-user-password':
+    'Defineix una nova contrasenya local de SeerrNG (com a mínim 8 caràcters).',
+  'lumen.help.detail.managed-user-password':
+    'Permet a l’usuari iniciar sessió localment amb l’adreça electrònica o el nom d’usuari. No modifica les contrasenyes de Plex ni de Jellyfin.',
+  'lumen.help.summary.download-setup-profile':
+    'Tipus de clients de descàrrega disponibles en aquest pas de la configuració.',
+  'lumen.help.detail.download-setup-profile':
+    'Només filtra la llista «Tipus de client» durant la configuració. No modifica els clients que ja has desat.',
+  'lumen.help.summary.setup-default-toggle':
+    'Opció inicial que es desa quan completes aquest pas de la configuració.',
+  'lumen.help.detail.setup-default-toggle':
+    'Pots canviar cada opció més endavant a Administració, a «Sol·licituds i categories» o «Persones i accés».',
+  'lumen.permissions.fallbackHelp':
+    'Dona aquest permís al compte quan s’hi activa.',
+  'lumen.experience.visibilityDefaultHelp':
+    'Determina si els membres que fan servir aquest perfil veuen aquest element.',
+  'lumen.experience.visibilityAdminNote':
+    'Els administradors sempre tenen accés complet, tret de quan previsualitzen un perfil.',
+  'lumen.experience.visibilityDefaultDetails':
+    '«Mostra» fa visible aquesta secció als membres que fan servir aquest perfil. «Ocult» l’amaga de la navegació i de les pàgines de Lumen sense canviar els permisos del servidor.',
+  'lumen.helpTip.aria': 'Més ajuda',
+  'lumen.helpTip.detailsAria': 'Detalls: {label}',
+  'lumen.helpTip.close': 'Tanca l’ajuda',
+  'lumen.helpTip.thisSetting': 'aquest paràmetre',
+  'lumen.experience.bulkPhoneSummary': 'Canvia el perfil de diverses persones',
+  'lumen.tvSettings.watchGateTitle': 'Restricció de visualització',
+  'lumen.help.summary.admin-category-adult':
+    'Permet descobrir escenes per a adults i fer sol·licituds amb Whisparr v3.',
+  'lumen.experience.template.kids.name': 'Infantil',
+  'lumen.experience.template.kids.description':
+    'Pel·lícules fins a PG, sèries fins a TV-PG, sense sol·licituds de contingut per a adults, esports ni programari, i amb el menú del perfil Simple.',
+  'lumen.experience.area.content': 'Contingut i sol·licituds',
+  'lumen.experience.content.help':
+    'El servidor aplica aquest límit. Els membres amb aquest perfil no poden veure ni sol·licitar contingut amb una classificació superior.',
+  'lumen.experience.content.maxMovie': 'Classificació màxima de pel·lícules',
+  'lumen.experience.content.maxMovieHelp':
+    'Es combina amb la restricció d’edat del servidor i el límit d’edat de cada persona. S’aplica el límit més restrictiu.',
+  'lumen.experience.content.maxTv': 'Classificació màxima de sèries',
+  'lumen.experience.content.maxTvHelp':
+    'Es combina amb la restricció d’edat del servidor i el límit d’edat de cada persona. S’aplica el límit més restrictiu.',
+  'lumen.experience.content.noLimit': 'Sense límit de perfil',
+  'lumen.experience.content.requestTypeHelp':
+    'El servidor aplica aquesta restricció. Si aquest tipus està bloquejat, els membres amb aquest perfil no poden fer sol·licituds d’aquest tipus.',
+  'lumen.experience.content.allowed': 'Permès',
+  'lumen.experience.content.blocked': 'Bloquejat',
+  'lumen.experience.requestType.movie': 'Pel·lícules',
+  'lumen.experience.requestType.tv': 'Sèries',
+  'lumen.experience.requestType.music': 'Música',
+  'lumen.experience.requestType.book': 'Llibres i audiollibres',
+  'lumen.experience.requestType.comic': 'Còmics i manga',
+  'lumen.experience.requestType.magazine': 'Revistes',
+  'lumen.experience.requestType.sports': 'Esports',
+  'lumen.experience.requestType.adult': 'Contingut per a adults',
+  'lumen.experience.requestType.software': 'Jocs i programari',
+  'lumen.experience.sourceInvite': 'Per invitació',
+  'lumen.settings.relatedLabel': 'Relacionat:',
+  'lumen.adminSettings.musicAppsDetails':
+    'Aurral només està disponible si hi ha un servei d’Aurral configurat, i Hearth només en telèfons Android. Si no n’hi ha cap d’activada, l’opció «Reprodueix» queda desactivada i les cançons conserven els fragments de preescolta.',
+  'lumen.adminSettings.musicAppsShortHelp':
+    'Tria quines aplicacions poden escollir els membres quan seleccionen «Reprodueix» a la secció de música.',
+  'lumen.adminOverview.check.requestServices':
+    'Connecta serveis de sol·licituds i gestors de descàrregues',
+  'lumen.adminOverview.check.usersPermissions':
+    'Gestiona els usuaris i els permisos predeterminats',
+  'lumen.adminOverview.check.memberExperience':
+    'Configura els perfils d’experiència dels membres',
+  'lumen.adminOverview.check.notifications':
+    'Configura els canals de notificació',
+  'lumen.adminGeneral.quotas.helpDetails':
+    'Un límit de 0 permet fer sol·licituds il·limitades. Si el límit és superior a 0 i el període de quota és de 0 dies, es compten totes les sol·licituds, sense límit de temps.',
+  'lumen.adminGeneral.quotas.shortHelp':
+    'Les quotes predeterminades s’apliquen als comptes que no tenen una quota personalitzada.',
+  'lumen.adminDiscovery.credentialsHeading': 'Credencials de descoberta',
+  'lumen.refusal.movie': 'El teu perfil no et permet sol·licitar pel·lícules.',
+  'lumen.refusal.tv': 'El teu perfil no et permet sol·licitar sèries.',
+  'lumen.refusal.music': 'El teu perfil no et permet sol·licitar música.',
+  'lumen.refusal.book':
+    'El teu perfil no et permet sol·licitar llibres ni audiollibres.',
+  'lumen.refusal.comic': 'El teu perfil no et permet sol·licitar còmics.',
+  'lumen.refusal.magazine': 'El teu perfil no et permet sol·licitar revistes.',
+  'lumen.refusal.sports': 'El teu perfil no et permet sol·licitar esports.',
+  'lumen.refusal.adult':
+    'El teu perfil no et permet sol·licitar contingut per a adults.',
+  'lumen.refusal.software':
+    'El teu perfil no et permet sol·licitar jocs ni programari.',
+  'lumen.refusal.recordingRating':
+    "La classificació per edats d'aquest enregistrament supera el límit del teu compte o no s'ha pogut comprovar.",
+  'lumen.refusal.maturity':
+    "Aquest títol supera el límit d'edat de l'usuari seleccionat o no té cap classificació reconeguda als Estats Units.",
+  'lumen.metadata.hardcoverTrending': 'Tendències de Hardcover',
+  'lumen.metadata.help.hardcoverToken':
+    "Testimoni opcional de l'API de Hardcover per a tot el servidor, que s'utilitza a les files de tendències de llibres i audiollibres. Deixa el camp en blanc per fer servir els resultats filtrats d'Open Library.",
+  'lumen.metadata.field.hardcoverToken': "Testimoni de l'API de Hardcover",
+  'lumen.metadata.removeSavedHardcoverToken':
+    "Elimina el testimoni desat de l'API de Hardcover",
+  'lumen.metadata.saveHardcoverToken': 'Desa el testimoni de Hardcover',
+  'lumen.metadata.hardcoverTokenSaved':
+    "S'ha desat el testimoni de l'API de Hardcover.",
+  'lumen.metadata.hardcoverTokenSaveFailed':
+    "No s'ha pogut desar el testimoni de l'API de Hardcover.",
+  'lumen.admin.setting.downloadInbox':
+    'Safata de descàrregues al menú dels membres',
+  'lumen.admin.setting.experiencePreview':
+    "Previsualitza l'experiència dels membres",
+  'lumen.experience.defaultPermissionsLink': 'Permisos per defecte ›',
+  'lumen.experience.permissionRequiredMissing':
+    'També cal el permís {permission}. Els membres nous no el tenen.',
+  'lumen.experience.permissionRequiredPresent':
+    'També cal el permís {permission}. Els membres nous el tenen.',
+  'lumen.experience.permissionRequiredUnknown':
+    'També cal el permís {permission}.',
+  'lumen.experience.preview.bannerDefaultPermissions':
+    'Previsualització com a {name} (amb els permisos per defecte dels membres)',
+  'lumen.experience.preview.bannerUserPermissions':
+    'Previsualització com a {name} (amb els seus permisos)',
+  'lumen.experience.preview.permissionsFallback':
+    "No s'han pogut carregar els permisos del membre. La previsualització es mostra sense permisos.",
+  'lumen.experience.preview.readOnly': 'Previsualització de només lectura',
+  'lumen.experience.profileVsPermissionNote':
+    "Els perfils determinen què veuen els membres. Els permisos determinen què poden fer, com ara consultar les sol·licituds d'altres persones.",
+  'lumen.tv.pickOrEntire': 'Tria temporades o sol·licita la sèrie sencera.',
+  'lumen.tv.requestSelectedSeasons': 'Sol·licita les temporades seleccionades',
+  'lumen.tv.requestMissingSeason': 'Sol·licita la temporada que falta',
+  'lumen.tv.pickSeasonsFirst': 'Tria primer les temporades',
+  'lumen.tv.requestSpecials': 'Sol·licita els especials',
+  'lumen.videoRating.criticsChip': 'Rotten Tomatoes',
+  'lumen.videoRating.audienceChip': 'Públic de RT',
+  'lumen.videoRating.moreCount': '+{count} més',
+  'lumen.mediaServerSavedItem.linkToUse':
+    'Vincula {server} per fer servir la llista {list}',
+  'lumen.tv.requestSeasonNamed': 'Sol·licita {season}',
+  'lumen.tv.showEpisodesOf': 'Mostra els episodis de {season}',
+  'lumen.tv.hideEpisodesOf': 'Amaga els episodis de {season}',
+  'lumen.tv.episodesLoadFailure': "No s'han pogut carregar els episodis",
+  'lumen.tv.episodeNumber': 'Episodi {number}',
+  'lumen.tv.minutes': '{count} min',
+  'components.Layout.Sidebar.browsegames': 'Jocs',
+  'i18n.password': 'Contrasenya',
+  'i18n.remove': 'Elimina',
+  'i18n.search': 'Cerca',
+  'i18n.username': 'Nom d’usuari',
+  'lumen.adminSettings.invalidNameColor':
+    'Introdueix un codi de color hexadecimal de sis dígits per a cada color del nom.',
+  'lumen.adminSettings.nameAccentColor': 'Color d’accent',
+  'lumen.adminSettings.nameAccentText': 'Text ressaltat',
+  'lumen.adminSettings.nameAccentTextHelp':
+    'Part del nom visible que es mostrarà en el color d’accent.',
+  'lumen.adminSettings.nameColor': 'Color del nom',
+  'lumen.adminSettings.nameColorHelp':
+    'Introdueix un codi de color hexadecimal de sis dígits o deixa el camp en blanc per fer servir el color predeterminat.',
+  'lumen.adminSettings.nameSize': 'Mida del nom',
+  'lumen.adminSettings.nameStyleDefault': 'Predeterminat',
+  'lumen.adminSettings.nameStyleReset': 'Restableix l’estil del nom',
+  'lumen.adminSettings.nameWeight': 'Gruix del nom',
+  'lumen.adminSettings.nameWeightBold': 'Negreta',
+  'lumen.adminSettings.nameWeightRegular': 'Normal',
+  'lumen.adminSettings.nameWeightSemibold': 'Seminegreta',
+  'lumen.adminSettings.nativeBranding':
+    'Identitat visual de la interfície nativa',
+  'lumen.adminSettings.nativeBrandingCustom': 'Fes servir imatges separades',
+  'lumen.adminSettings.nativeBrandingDefault': 'Identitat visual oficial',
+  'lumen.adminSettings.nativeBrandingHelp':
+    'Aplica la identitat visual a la barra lateral de la interfície nativa, a la pàgina d’inici de sessió i a la pestanya del navegador. Si comparteixes la identitat visual, es fan servir les imatges que s’han pujat a aquest servidor des de Lumen.',
+  'lumen.adminSettings.nativeBrandingIcon': 'Icona de la interfície nativa',
+  'lumen.adminSettings.nativeBrandingLogo': 'Logotip de la interfície nativa',
+  'lumen.adminSettings.nativeBrandingMode':
+    'Origen de la identitat visual de la interfície nativa',
+  'lumen.adminSettings.nativeBrandingResetImage': 'Restableix la imatge',
+  'lumen.adminSettings.nativeBrandingShared':
+    'Comparteix la identitat visual de Lumen',
+  'lumen.adminSettings.uploadNativeIcon':
+    'Puja la icona de la interfície nativa',
+  'lumen.adminSettings.uploadNativeLogo':
+    'Puja el logotip de la interfície nativa',
+  'lumen.librarySources.address': 'URL del servidor',
+  'lumen.librarySources.apiKey': 'Credencial de l’API',
+  'lumen.librarySources.category': 'Categoria',
+  'lumen.librarySources.empty': 'Cap títol coincideix amb la cerca.',
+  'lumen.librarySources.libraryId': 'ID de la biblioteca',
+  'lumen.librarySources.manage': 'Gestiona les fonts',
+  'lumen.librarySources.modern': 'Emulació moderna',
+  'lumen.librarySources.name': 'Nom de la biblioteca',
+  'lumen.librarySources.noSources':
+    'No hi ha cap biblioteca connectada disponible.',
+  'lumen.librarySources.path': 'Ruta de la carpeta',
+  'lumen.librarySources.provider': 'Proveïdor',
+  'lumen.librarySources.remove': 'Elimina la font de la biblioteca',
+  'lumen.librarySources.retro': 'Emulació retro',
+  'lumen.librarySources.savedCredential': 'Credencial desada',
+  'lumen.librarySources.saveError':
+    "No s'ha pogut desar la font de la biblioteca. Revisa'n la configuració.",
+  'lumen.librarySources.search': 'Cerca a la biblioteca connectada',
+  'lumen.librarySources.source': 'Font de la biblioteca',
+  'lumen.librarySources.title': 'Biblioteques connectades',
+  'lumen.myBooks.allFormats': 'Tots els formats',
+  'lumen.myBooks.catalogDetails': 'Detalls a SeerrNG',
+  'lumen.myBooks.connect': 'Connecta Audiobookshelf',
+  'lumen.myBooks.connectionError':
+    "No s'ha pogut actualitzar la connexió amb Audiobookshelf.",
+  'lumen.myBooks.declined':
+    'Audiobookshelf ha rebutjat aquest inici de sessió.',
+  'lumen.myBooks.disconnect': 'Desconnecta Audiobookshelf',
+  'lumen.myBooks.empty':
+    "Cap llibre d'aquesta pàgina coincideix amb els filtres.",
+  'lumen.myBooks.format': 'Format',
+  'lumen.myBooks.library': 'Biblioteca de llibres',
+  'lumen.myBooks.noLibraries':
+    "El teu compte d'Audiobookshelf no té accés a cap biblioteca de llibres.",
+  'lumen.myBooks.openTitle': 'Obre {title} a Audiobookshelf',
+  'lumen.myBooks.search': 'Cerca als meus llibres',
+  'lumen.myBooks.signInHelp':
+    "Connecta el teu compte d'Audiobookshelf per explorar els llibres a què tens accés.",
+  'lumen.myBooks.title': 'Els meus llibres',
+  'lumen.myBooks.unconfigured':
+    'Demana a un administrador que configuri Audiobookshelf a Configuració.',
+  'lumen.myBooks.untitled': 'Llibre sense títol',
+  'lumen.nav.browseGames': 'Explora els jocs',
+  'lumen.nav.browseMusic': 'Explora la música',
+  'lumen.nav.discoverCategories': 'Descobreix categories',
+  'lumen.search.audiobooks': 'Audiollibres',
+  'lumen.search.books': 'Llibres',
 } as const;

@@ -189,55 +189,56 @@ export const messages = {
     'Отримувати повідомлення, коли проблеми відкриті заново іншими користувачами.',
   'components.NotificationTypeSelector.adminissueresolvedDescription':
     'Отримувати повідомлення, коли проблеми вирішені іншими користувачами.',
-  'components.NotificationTypeSelector.issuecomment': 'Коментар до проблеми',
+  'components.NotificationTypeSelector.issuecomment':
+    'Додано коментар до проблеми',
   'components.NotificationTypeSelector.issuecommentDescription':
     "Надсилати повідомлення, коли до проблем з'являються нові коментарі.",
-  'components.NotificationTypeSelector.issuecreated': 'Проблема опублікована',
+  'components.NotificationTypeSelector.issuecreated':
+    'Повідомлено про проблему',
   'components.NotificationTypeSelector.issuecreatedDescription':
     "Надсилати повідомлення, коли з'являються повідомлення про проблеми.",
   'components.NotificationTypeSelector.issuereopened':
-    'Проблема відкрита знову',
+    'Проблему знову відкрито',
   'components.NotificationTypeSelector.issuereopenedDescription':
     'Надсилати повідомлення, коли проблеми відкриті заново.',
-  'components.NotificationTypeSelector.issueresolved': 'Проблема вирішена',
+  'components.NotificationTypeSelector.issueresolved': 'Проблему вирішено',
   'components.NotificationTypeSelector.issueresolvedDescription':
     'Надсилати повідомлення, коли проблеми отримують рішення.',
   'components.NotificationTypeSelector.mediaAutoApproved':
-    'Автоматичне схвалення медіазапитів',
+    'Запит схвалено автоматично',
   'components.NotificationTypeSelector.mediaAutoApprovedDescription':
     'Надсилати повідомлення, коли користувачі надсилають нові медіазапити, які схвалюються автоматично.',
   'components.NotificationTypeSelector.mediaPendingUpdated':
-    'Оновлення запиту в очікуванні',
+    'Оновлено запит на розгляді',
   'components.NotificationTypeSelector.mediaPendingUpdatedDescription':
     'Надсилати сповіщення, якщо в запиті, що очікує на розгляд, змінюються власник, вибрані позиції або параметри отримання.',
-  'components.NotificationTypeSelector.mediaapproved': 'Схвалення медіазапитів',
+  'components.NotificationTypeSelector.mediaapproved': 'Запит схвалено',
   'components.NotificationTypeSelector.mediaapprovedDescription':
     'Надсилати повідомлення, коли медіазапити схвалюються вручну.',
   'components.NotificationTypeSelector.mediaautorequested':
-    'Запит надіслано автоматично',
+    'Запит на медіа створено автоматично',
   'components.NotificationTypeSelector.mediaautorequestedDescription':
     'Отримуйте сповіщення, коли нові медіазапити автоматично надсилаються для елементів у вашому списку перегляду Plex.',
-  'components.NotificationTypeSelector.mediaavailable':
-    'Доступні нові медіафайли',
+  'components.NotificationTypeSelector.mediaavailable': 'Медіа доступні',
   'components.NotificationTypeSelector.mediaavailableDescription':
     'Надсилати повідомлення, коли запитані медіафайли стають доступними.',
-  'components.NotificationTypeSelector.mediadeclined':
-    'Відхилення медіазапитів',
+  'components.NotificationTypeSelector.mediadeclined': 'Запит відхилено',
   'components.NotificationTypeSelector.mediadeclinedDescription':
     'Надсилати повідомлення, коли медіазапити відхиляються.',
   'components.NotificationTypeSelector.mediafailed':
-    'Помилки при додаванні медіазапитів',
+    'Не вдалося виконати запит',
   'components.NotificationTypeSelector.mediafailedDescription':
     'Відправляти повідомлення, коли медіазапити не вдається додати до Radarr або Sonarr.',
-  'components.NotificationTypeSelector.mediarequested': 'Запити медіафайлів',
+  'components.NotificationTypeSelector.mediarequested':
+    'Запит очікує на схвалення',
   'components.NotificationTypeSelector.mediarequestedDescription':
     'Надсилати повідомлення, коли користувачі надсилають нові медіазапити, які вимагають схвалення.',
   'components.NotificationTypeSelector.notificationTypes': 'Типи повідомлень',
-  'components.NotificationTypeSelector.softwareStatus': 'Статуси запитів на ПЗ',
+  'components.NotificationTypeSelector.softwareStatus':
+    'Статус запиту на програму змінився',
   'components.NotificationTypeSelector.softwareStatusDescription':
     'Надсилати сповіщення, коли запит на ПЗ очікує на схвалення, його схвалено чи відхилено або не вдалося виконати.',
-  'components.NotificationTypeSelector.softwareavailable':
-    'Запитане ПЗ доступне',
+  'components.NotificationTypeSelector.softwareavailable': 'Програма доступна',
   'components.NotificationTypeSelector.softwareavailableDescription':
     'Надсилати сповіщення, коли запитані ROM-файли та ігри для ПК готові до завантаження.',
   'components.NotificationTypeSelector.userSoftwareStatusDescription':
@@ -329,12 +330,12 @@ export const messages = {
   'components.Persius.genres': 'Жанри',
   'components.Persius.loading': 'Завантаження…',
   'components.Persius.movies': 'Фільми',
-  'components.Persius.popularAudio': 'Популярні аудіокнижки',
+  'components.Persius.popularAudio': 'Популярні аудіокниги',
   'components.Persius.popularMovies': 'Популярні фільми',
   'components.Persius.popularNow': 'Популярне зараз',
   'components.Persius.popularSeries': 'Популярні серіали',
   'components.Persius.retry': 'Спробувати ще раз',
-  'components.Persius.searchAll': 'Шукати фільми, серіали, книжки, дикторів…',
+  'components.Persius.searchAll': 'Фільми, серіали, книжки, оповідачі…',
   'components.Persius.seeAll': 'Переглянути все',
   'components.Persius.series': 'Серіали',
   'components.RequestEpisodeQueueControl.watchAheadLoading':
@@ -937,14 +938,15 @@ export const messages = {
   'components.Settings.SettingsNetwork.proxyUser': "Ім'я користувача проксі",
   'components.Settings.SettingsNetwork.redirectHttpToHttps':
     'Перенаправляти з HTTP на HTTPS',
+  'components.Settings.SettingsNetwork.redirectHttpToHttpsTip':
+    'Не вмикайте цей параметр, доки перевіряєте URL з протоколом HTTPS. Через HTTP замість застосунку відображатиметься вказівка перейти на захищене з’єднання.',
   'components.Settings.SettingsNetwork.restrictAdministratorSignInToNetworks':
     'Дозволяти вхід адміністраторам лише з довірених мереж',
   'components.Settings.SettingsNetwork.showProvidedCertificateNotice':
     'Показувати повідомлення про сертифікат під час входу',
   'components.Settings.SettingsNetwork.showProvidedCertificateNoticeTip':
     'Показувати повідомлення з відбитком наданого сертифіката на сторінках входу й налаштування.',
-  'components.Settings.SettingsNetwork.tlsDisabled':
-    'Вимкнено (прямий вхід через HTTP або використання зворотного проксі)',
+  'components.Settings.SettingsNetwork.tlsDisabled': 'Вимкнено',
   'components.Settings.SettingsNetwork.tlsHosts':
     'Імена хостів та IP-адреси для самопідписаного сертифіката HTTPS',
   'components.Settings.SettingsNetwork.tlsHostsTip':
@@ -981,8 +983,7 @@ export const messages = {
   'components.Settings.SettingsSwipe.aiNone': 'Вимкнено (порядок за каталогом)',
   'components.Settings.SettingsSwipe.aiNote':
     'За бажанням підключіть сервіс ШІ, щоб він упорядковував кожну добірку й пояснював, чому вибрано ту чи іншу назву. Добірки й надалі формуватимуться лише з каталогів SeerrNG, а гортання працюватиме, навіть якщо сервіс ШІ недоступний. Якщо ввімкнути цю функцію, сервісу надсилатимуться назви, нотатки про вподобання та історія гортань.',
-  'components.Settings.SettingsSwipe.aiOpenAi':
-    'OpenAI або сумісний сервіс (Ollama, LM Studio)',
+  'components.Settings.SettingsSwipe.aiOpenAi': 'Сумісний з OpenAI',
   'components.Settings.SettingsSwipe.aiProvider':
     'Упорядкування за допомогою ШІ',
   'components.Settings.SettingsSwipe.apiKey': 'Ключ API Anthropic',
@@ -1930,4 +1931,9065 @@ export const messages = {
   'components.Layout.Sidebar.browsecomics': 'Комікси',
   'i18n.edit': 'Редагувати',
   'i18n.save': 'Зберегти зміни',
+  'lumen.account.administratorAccess':
+    'Цей обліковий запис має права адміністратора.',
+  'lumen.account.backToSettings': 'До налаштувань облікового запису',
+  'lumen.account.backToYou': 'Назад до розділу «Ви»',
+  'lumen.account.cardTitleOnHover':
+    'При наведенні курсора або фокусі з клавіатури',
+  'lumen.account.cardTitleSettingsLoading':
+    'Завантаження налаштувань заголовків карток…',
+  'lumen.account.cardTitleSettingsConfirmFailure':
+    'Не вдалося підтвердити збережені налаштування заголовків карток.',
+  'lumen.account.cardTitleSettingsSaveFailure':
+    'Не вдалося зберегти налаштування заголовків карток. Спробуйте ще раз.',
+  'lumen.account.cardTitleSettingsSaved':
+    'Налаштування заголовків карток збережено.',
+  'lumen.account.clearShown': 'Очистити показане',
+  'lumen.account.filterStreamingServices': 'Фільтрувати стримінгові сервіси',
+  'lumen.account.linked.authorizationStartFailure':
+    'Не вдалося розпочати авторизацію. Перевірте налаштування постачальника та URL-адресу застосунку SeerrNG.',
+  'lumen.account.linked.authorizePlex': 'Авторизувати Plex',
+  'lumen.account.linked.cancelAuthorization': 'Скасувати авторизацію',
+  'lumen.account.linked.linkAccount': 'Прив’язати обліковий запис',
+  'lumen.account.linked.linkFailure':
+    'Не вдалося прив’язати обліковий запис. Перевірте дані для входу на медіасервер і спробуйте ще раз.',
+  'lumen.account.linked.linkMediaServer': 'Прив’язати {provider}',
+  'lumen.account.linked.linkProvider': 'Прив’язати {provider}',
+  'lumen.account.linked.linkedNotice': 'Обліковий запис прив’язано.',
+  'lumen.account.linked.linkedProviders': 'прив’язані постачальники входу',
+  'lumen.account.linked.loading': 'Завантаження прив’язаних облікових записів…',
+  'lumen.account.linked.localPassword': 'Локальний пароль',
+  'lumen.account.linked.localSignInStatus': 'стан локального входу',
+  'lumen.account.linked.mediaServerPassword': 'Пароль медіасервера',
+  'lumen.account.linked.mediaServerUsername': 'Ім’я користувача медіасервера',
+  'lumen.account.linked.noProviders': 'Немає прив’язаних постачальників входу.',
+  'lumen.account.linked.oidcFailure':
+    'Не вдалося завершити прив’язування постачальника ідентифікації. Почніть знову в розділі «Прив’язані облікові записи».',
+  'lumen.account.linked.plexFailure':
+    'Не вдалося завершити авторизацію в Plex або прив’язати обліковий запис.',
+  'lumen.account.linked.quickConnect': 'Jellyfin Quick Connect',
+  'lumen.account.linked.quickConnectFailure':
+    'Не вдалося завершити Quick Connect. Почніть знову, щоб отримати новий код.',
+  'lumen.account.linked.quickConnectInstruction':
+    'Введіть {code} у застосунку Jellyfin, у якому ви вже ввійшли, щоб підтвердити прив’язування.',
+  'lumen.account.linked.signInMethods': 'Способи входу',
+  'lumen.account.linked.startQuickConnect': 'Запустити Quick Connect',
+  'lumen.account.linked.unlinkAccount': 'Відв’язати обліковий запис',
+  'lumen.account.linked.unlinkBlocked':
+    'SeerrNG заблокував відв’язування. Перевірте, чи маєте інший спосіб входу.',
+  'lumen.account.linked.unlinkBody':
+    'Ви більше не зможете входити в цей обліковий запис через {provider}.',
+  'lumen.account.linked.unlinkFailure':
+    'Не вдалося підтвердити відв’язування. Оновіть список прив’язаних облікових записів і спробуйте ще раз.',
+  'lumen.account.linked.unlinkProvider': 'Відв’язати {provider}',
+  'lumen.account.linked.unlinkTitle': 'Відв’язати цей обліковий запис?',
+  'lumen.account.linked.unlinkedNotice': 'Обліковий запис відв’язано.',
+  'lumen.account.linked.waitingAuthorization': 'Очікування авторизації…',
+  'lumen.account.loadForbidden':
+    'У вас немає дозволу на перегляд цієї інформації.',
+  'lumen.account.loadMediaLanguagesFailure':
+    'Не вдалося завантажити мови медіа',
+  'lumen.account.loadNetworkFailure':
+    'Не вдалося з’єднатися із сервером. Перевірте з’єднання та спробуйте ще раз.',
+  'lumen.account.loadOffline':
+    'Ви не в мережі. Перевірте з’єднання та спробуйте ще раз.',
+  'lumen.account.loadPasswordFailure':
+    'Не вдалося завантажити налаштування пароля',
+  'lumen.account.loadProfileFailure':
+    'Не вдалося завантажити налаштування профілю',
+  'lumen.account.loadRateLimited':
+    'Забагато запитів. Зачекайте хвилину та спробуйте ще раз.',
+  'lumen.account.loadServerFailure':
+    'На сервері виникла проблема. Спробуйте ще раз за мить.',
+  'lumen.account.loadSessionExpired': 'Ваш сеанс завершився. Увійдіть знову.',
+  'lumen.account.loadTimeout':
+    'Сервер надто довго не відповідав. Спробуйте ще раз.',
+  'lumen.account.loadUnknownFailure': 'Не вдалося завантажити цю інформацію.',
+  'lumen.account.loading': 'Завантаження…',
+  'lumen.account.loadingPasswordSettings': 'Завантаження налаштувань пароля…',
+  'lumen.account.loadingProfileSettings': 'Завантаження налаштувань профілю…',
+  'lumen.account.loadingStreamingProviders':
+    'Завантаження стримінгових сервісів…',
+  'lumen.account.managedByPlex': 'Керується через Plex.',
+  'lumen.account.maxStreamingServices': 'Виберіть не більше ніж 500 сервісів.',
+  'lumen.account.noAdditionalPermissions':
+    'Цьому обліковому запису не надано додаткових прав.',
+  'lumen.account.noLocalPassword':
+    'Цей обліковий запис не має локального пароля.',
+  'lumen.account.noMatchingStreamingServices':
+    'Не знайдено відповідних стримінгових сервісів.',
+  'lumen.account.passwordChangeForbidden':
+    'Перевірте поточний пароль і права доступу облікового запису.',
+  'lumen.account.passwordChangeUnconfirmed':
+    'Не вдалося підтвердити зміну пароля. Перш ніж спробувати ще раз, перевірте дані для входу.',
+  'lumen.account.plexWatchlistTip':
+    'Автоматично надсилати запити на додавання матеріалів зі списку перегляду Plex.',
+  'lumen.account.profileConfirmFailure':
+    'SeerrNG прийняв зміни, але не вдалося завантажити оновлений профіль.',
+  'lumen.account.profileSaveFailure':
+    'Не вдалося зберегти профіль. Перевірте введені значення й спробуйте ще раз.',
+  'lumen.account.profileSaveForbidden':
+    'У вас немає прав змінювати ці налаштування.',
+  'lumen.account.profileSaveMismatch':
+    'SeerrNG зберіг інші значення. Перегляньте оновлений профіль.',
+  'lumen.account.retry': 'Спробувати ще раз',
+  'lumen.account.selectedCount': 'Вибрано: {count}',
+  'lumen.account.saveCardTitles': 'Зберегти заголовки карток',
+  'lumen.account.savePassword': 'Зберегти пароль',
+  'lumen.account.saveStreamingSubscriptions': 'Зберегти підписки',
+  'lumen.account.saveThemeColors': 'Зберегти кольори теми',
+  'lumen.account.saving': 'Збереження…',
+  'lumen.account.rootFoldersTitle': 'Типові папки для запитів',
+  'lumen.account.rootFoldersDescription':
+    'Виберіть для кожного сервісу типову папку, куди додаватимуться матеріали за запитами. Якщо папку не вибрано, використовуватиметься типова папка сервісу.',
+  'lumen.account.rootFoldersLoadFailure':
+    'Не вдалося завантажити налаштування папок для запитів.',
+  'lumen.account.rootFoldersOptionsFailure':
+    'Не вдалося завантажити доступні папки сервісів.',
+  'lumen.account.rootFoldersMismatch':
+    'Збережені папки не збігаються з вибраними. Перевірте поточні значення.',
+  'lumen.account.rootFoldersSaveFailure':
+    'Не вдалося зберегти налаштування папок для запитів.',
+  'lumen.account.rootFolder.movie': 'Фільми',
+  'lumen.account.rootFolder.series': 'Серіали',
+  'lumen.account.rootFolder.music': 'Музика',
+  'lumen.account.rootFolder.books': 'Книжки',
+  'lumen.account.rootFolder.audiobooks': 'Аудіокниги',
+  'lumen.account.rootFolder.comics': 'Комікси',
+  'lumen.account.rootFolderDefault': 'Типова папка сервісу',
+  'lumen.account.rootFolderUnavailable':
+    'Збережена папка (зараз недоступна для вибору)',
+  'lumen.account.rootFolderServiceFailure':
+    'Не вдалося завантажити папки цього сервісу.',
+  'lumen.account.rootFolderNoServices':
+    'Не налаштовано жодного сервісу для запитів.',
+  'lumen.account.saveRootFolders': 'Зберегти папки для запитів',
+  'lumen.account.selectShown': 'Вибрати показані',
+  'lumen.account.streamingSubscriptions': 'Підписки на стримінгові сервіси',
+  'lumen.account.streamingSubscriptionsConfirmFailure':
+    'Не вдалося підтвердити збереження підписок. Спробуйте ще раз.',
+  'lumen.account.streamingSubscriptionsSaveFailure':
+    'Не вдалося зберегти підписки на стримінгові сервіси. Спробуйте ще раз.',
+  'lumen.account.streamingSubscriptionsSaved':
+    'Підписки на стримінгові сервіси збережено.',
+  'lumen.account.streamingSubscriptionsTip':
+    'Виберіть доступні в регіоні {region} сервіси, на які ви підписані. SeerrNG враховує їх у правилах доступності запитів.',
+  'lumen.account.themeColor.accent': 'Акцент',
+  'lumen.account.themeColor.border': 'Рамка',
+  'lumen.account.themeColor.menuDialogBackground':
+    'Тло меню й діалогових вікон',
+  'lumen.account.themeColor.pageBackground': 'Тло сторінки',
+  'lumen.account.themeColor.primaryText': 'Основний текст',
+  'lumen.account.themeColor.raisedSurface': 'Піднята поверхня',
+  'lumen.account.themeColor.scrolledSearchHeader':
+    'Заголовок пошуку після прокручування',
+  'lumen.account.themeColor.sidebarBackgroundEnd':
+    'Кінцевий колір тла бічної панелі',
+  'lumen.account.themeColor.sidebarBackgroundStart':
+    'Початковий колір тла бічної панелі',
+  'lumen.account.themeColor.sidebarBorder': 'Рамка бічної панелі',
+  'lumen.account.themeColor.sidebarHoverBackground':
+    'Тло бічної панелі при наведенні',
+  'lumen.account.themeColor.surface': 'Поверхня',
+  'lumen.account.themeColorHelp':
+    'Введіть колір у шістнадцятковому форматі, наприклад #2950e0, або очистьте поле, щоб використати типовий колір.',
+  'lumen.account.themeColorsSaveFailure': 'Не вдалося зберегти кольори теми.',
+  'lumen.account.themeColorsSaved': 'Кольори теми збережено.',
+  'lumen.account.themeEditAll': 'Змінити всі перевизначення',
+  'lumen.account.themeEditColors': 'Змінити кольори теми',
+  'lumen.account.themeJsonHelp':
+    'Відредагуйте об’єкт перевизначень облікового запису. Видаліть ключ, щоб відновити його типове значення.',
+  'lumen.account.themeOverrideConfirmFailure':
+    'Сервер прийняв зміни, але Lumen не вдалося підтвердити оновлення кольорів.',
+  'lumen.account.themeOverrideInvalidJson':
+    'Введіть об’єкт JSON із рядковими або числовими значеннями перевизначень.',
+  'lumen.account.themeOverrideJson': 'Перевизначення теми в JSON',
+  'lumen.account.tvRequestSettings': 'Налаштування запитів на серіали',
+  'lumen.actions.exploreAssociations': 'Переглянути зв’язки',
+  'lumen.actions.searchProwlarr': 'Шукати в Prowlarr',
+  'lumen.admin.administrationCategories': 'Категорії адміністрування',
+  'lumen.admin.allSettingsTools': 'Усі налаштування та інструменти',
+  'lumen.admin.back': 'Адміністрування',
+  'lumen.admin.dest.4k': 'Запити в 4K',
+  'lumen.admin.dest.about': 'Про SeerrNG',
+  'lumen.admin.dest.apiKey': 'Ключ API застосунку',
+  'lumen.admin.dest.audiobookshelf': 'Налаштування Audiobookshelf',
+  'lumen.admin.dest.backIssue': 'Сервіси BackIssue',
+  'lumen.admin.dest.books': 'Сервіси книжок і аудіокниг',
+  'lumen.admin.dest.caches': 'Системні кеші',
+  'lumen.admin.dest.categories': 'Категорії медіа',
+  'lumen.admin.dest.connectionHosts': 'Хости підключень',
+  'lumen.admin.dest.discovery': 'Інтеграції для пошуку контенту',
+  'lumen.admin.dest.downloadClients': 'Налаштування клієнтів завантаження',
+  'lumen.admin.dest.downloadRefresh':
+    'Інтервал оновлення даних клієнтів завантаження',
+  'lumen.admin.dest.general': 'Загальні налаштування',
+  'lumen.admin.dest.jellystat': 'Налаштування Jellystat',
+  'lumen.admin.dest.jobs': 'Заплановані завдання',
+  'lumen.admin.dest.kapowarr': 'Служби Kapowarr',
+  'lumen.admin.dest.kavita': 'Налаштування Kavita',
+  'lumen.admin.dest.lazyLibrarian': 'Служби LazyLibrarian',
+  'lumen.admin.dest.libraryMigration': 'Перенесення бібліотек',
+  'lumen.admin.dest.lidarr': 'Служби Lidarr',
+  'lumen.admin.dest.logs': 'Системні журнали',
+  'lumen.admin.dest.lumenSettings': 'Можливості для учасників',
+  'lumen.admin.dest.mediaLibraries': 'Бібліотеки медіасервера',
+  'lumen.admin.dest.metadata': 'Джерела метаданих',
+  'lumen.admin.dest.mylar': 'Служби Mylar',
+  'lumen.admin.dest.navidrome': 'Налаштування Navidrome',
+  'lumen.admin.dest.network': 'Налаштування мережі',
+  'lumen.admin.dest.notifications': 'Сповіщення екземпляра',
+  'lumen.admin.dest.overrideRules': 'Правила перевизначення запитів',
+  'lumen.admin.dest.prowlarr': 'Налаштування Prowlarr',
+  'lumen.admin.dest.quotas': 'Типові ліміти запитів',
+  'lumen.admin.dest.requestDefaults': 'Типові параметри запитів',
+  'lumen.admin.dest.defaultPermissions': 'Типові права користувачів',
+  'lumen.admin.dest.defaultCategories': 'Типові категорії користувачів',
+  'lumen.admin.dest.radarr': 'Служби Radarr',
+  'lumen.admin.dest.readerDelivery': 'Доставка на пристрої для читання',
+  'lumen.admin.dest.readmeabook': 'Налаштування ReadMeABook',
+  'lumen.admin.dest.setupGuide': 'Посібник із налаштування',
+  'lumen.admin.dest.shareRecognition': 'Поширення й розпізнавання зображень',
+  'lumen.admin.dest.softwareAcquisition': 'Отримання програм',
+  'lumen.admin.dest.sonarr': 'Служби Sonarr',
+  'lumen.admin.dest.soulseek': 'Налаштування Soulseek',
+  'lumen.admin.dest.sportarr': 'Служби Sportarr',
+  'lumen.admin.dest.spotifyImport': 'Імпорт списків відтворення зі Spotify',
+  'lumen.admin.dest.steamImport': 'Імпорт бібліотеки Steam',
+  'lumen.admin.dest.swipe': 'Налаштування гортання',
+  'lumen.admin.dest.tunerr': 'Налаштування Tunerr',
+  'lumen.admin.dest.users': 'Користувачі',
+  'lumen.admin.dest.whisparr': 'Служби Whisparr',
+  'lumen.admin.group.booksAudiobooks': 'Аудіокниги й книжки',
+  'lumen.admin.group.music': 'Музика',
+  'lumen.admin.group.systemServices': 'Системні служби',
+  'lumen.admin.group.tvMovies': 'Серіали й фільми',
+  'lumen.admin.noSettingsMatch': 'За цим запитом налаштувань не знайдено.',
+  'lumen.admin.open': 'Відкрити',
+  'lumen.admin.searchResults': 'Результати пошуку',
+  'lumen.admin.searchSettings': 'Пошук у налаштуваннях',
+  'lumen.admin.settingsTools': 'Налаштування й інструменти',
+  'lumen.admin.title': 'Адміністрування',
+  'lumen.adminAbout.backToAccount': 'Адміністрування',
+  'lumen.adminAbout.developmentBuild':
+    'На цьому сервері працює збірка для розробки.',
+  'lumen.adminAbout.discord': 'Discord',
+  'lumen.adminAbout.loadingServerInformation':
+    'Завантаження відомостей про сервер…',
+  'lumen.adminAbout.releaseHistory.failure':
+    'Не вдалося завантажити історію випусків.',
+  'lumen.adminAbout.releaseHistory.hide': 'Приховати випуски',
+  'lumen.adminAbout.releaseHistory.loading': 'Завантаження випусків…',
+  'lumen.adminAbout.releaseHistory.loadingNotes':
+    'Завантаження приміток до випуску…',
+  'lumen.adminAbout.releaseHistory.retry': 'Спробувати ще раз',
+  'lumen.adminAbout.releaseHistory.show': 'Показати випуски',
+  'lumen.adminAbout.releaseHistory.title': 'Історія випусків',
+  'lumen.adminAbout.releaseNotes': 'Примітки до випуску',
+  'lumen.adminAbout.serverInformation': 'відомості про сервер',
+  'lumen.adminAbout.serverInformationTitle': 'Відомості про сервер',
+  'lumen.adminAbout.supportAndReleases': 'Підтримка й випуски',
+  'lumen.adminAbout.unavailable': 'Недоступно',
+  'lumen.adminAbout.updateAvailable': 'Доступне оновлення',
+  'lumen.adminAbout.versionCheckDisabled': 'Перевірку версії вимкнено',
+  'lumen.adminCaches.apiCaches': 'Кеші API',
+  'lumen.adminCaches.apiDescription':
+    'SeerrNG кешує відповіді від зовнішніх точок доступу API, щоб пришвидшити роботу й зменшити кількість повторних запитів.',
+  'lumen.adminCaches.avatars': 'Аватари',
+  'lumen.adminCaches.cacheFlushed': 'Кеш «{name}» очищено.',
+  'lumen.adminCaches.confirmFlush': 'Очистити кеш?',
+  'lumen.adminCaches.diskLocation': 'Розташування кешу на диску',
+  'lumen.adminCaches.dnsFlushed': 'Запис «{name}» видалено з кешу.',
+  'lumen.adminCaches.dnsDescription':
+    'SeerrNG кешує результати DNS-запитів, щоб рідше надсилати повторні запити під час підключення до служб.',
+  'lumen.adminCaches.dnsStatsDescription':
+    'Це зведена статистика за всіма записами кешу DNS.',
+  'lumen.adminCaches.dnsUnavailable': 'Дані кешу DNS недоступні.',
+  'lumen.adminCaches.flush': 'Очистити',
+  'lumen.adminCaches.flushDnsEntry': 'Видалити запис із кешу DNS',
+  'lumen.adminCaches.flushFailure': 'Не вдалося очистити цей кеш.',
+  'lumen.adminCaches.imageCaches': 'Кеші зображень',
+  'lumen.adminCaches.imageDescription':
+    'Кешовані зображення зберігаються у сховищі застосунку SeerrNG.',
+  'lumen.adminCaches.loading': 'Завантаження системних кешів…',
+  'lumen.adminCaches.metric.size': 'Розмір',
+  'lumen.adminCaches.metric.cacheMaxEntries': 'Максимум записів',
+  'lumen.adminCaches.noApiCaches': 'Кешів API немає.',
+  'lumen.adminCaches.noDnsEntries': 'У кеші DNS немає записів.',
+  'lumen.adminCaches.refresh': 'Оновити',
+  'lumen.adminCaches.scheduledJobs': 'Заплановані завдання',
+  'lumen.adminCaches.systemCaches': 'системні кеші',
+  'lumen.adminCaches.title': 'Системні кеші',
+  'lumen.adminCaches.tmdbImages': 'Зображення TMDB',
+  'lumen.adminCategories.adultEnabledNote':
+    'Для огляду матеріалів для дорослих потрібні налаштований сервіс Whisparr v3 і відповідний дозвіл для облікового запису. Облікові записи з обмеженнями не мають доступу до цього розділу.',
+  'lumen.adminCategories.ageGateConfirmFailure':
+    'Сервер не підтвердив збереження налаштувань вікової перевірки.',
+  'lumen.adminCategories.ageGateSaveFailure':
+    'Не вдалося зберегти налаштування вікової перевірки.',
+  'lumen.adminCategories.ageGateSaved':
+    'Налаштування вікової перевірки збережено.',
+  'lumen.adminCategories.backToAccount': 'Адміністрування',
+  'lumen.adminCategories.categoriesWhat': 'категорії медіа',
+  'lumen.adminCategories.confirmFailure':
+    'Сервер не підтвердив збереження категорій.',
+  'lumen.adminCategories.defaultCategoriesSaved': 'Типові категорії збережено.',
+  'lumen.adminCategories.defaultUserCategories':
+    'Типові категорії користувачів',
+  'lumen.adminCategories.defaultsDescription':
+    'Ці категорії застосовуються до облікових записів, які успадковують типові налаштування. Загальні обмеження категорій для цього екземпляра залишаються чинними.',
+  'lumen.adminCategories.loading': 'Завантаження категорій медіа…',
+  'lumen.adminCategories.saveAgeGate': 'Зберегти вікову перевірку',
+  'lumen.adminCategories.saveCategories': 'Зберегти категорії',
+  'lumen.adminCategories.saveDefaultCategories': 'Зберегти типові категорії',
+  'lumen.adminCategories.unavailable': 'Налаштування категорій недоступні.',
+  'lumen.adminConnectionHosts.add': 'Додати хост',
+  'lumen.adminConnectionHosts.backToAccount': 'Адміністрування',
+  'lumen.adminConnectionHosts.description':
+    'Зберігайте імена хостів або IP-адреси, щоб повторно використовувати їх у налаштуваннях сервісів. Підстановка збереженої адреси змінює лише ім’я хоста або IP-адресу, не зачіпаючи схеми чи порту. При цьому хост не перевіряється і з’єднання з ним не встановлюється.',
+  'lumen.adminConnectionHosts.discard': 'Відкинути зміни',
+  'lumen.adminConnectionHosts.duplicateName':
+    'Назви збережених хостів не мають повторюватися.',
+  'lumen.adminConnectionHosts.empty':
+    'Немає збережених хостів для підключення.',
+  'lumen.adminConnectionHosts.hostname': 'Ім’я хоста',
+  'lumen.adminConnectionHosts.invalidAddress':
+    'Введіть дійсне ім’я збереженого хоста або IP-адресу.',
+  'lumen.adminConnectionHosts.invalidHost':
+    'Введіть назву хоста (до 64 символів) та ім’я хоста або IP-адресу без схеми й порту.',
+  'lumen.adminConnectionHosts.invalidPayload':
+    'Дані збережених хостів некоректні.',
+  'lumen.adminConnectionHosts.loadFailureTitle':
+    'Не вдалося завантажити хости для підключення',
+  'lumen.adminConnectionHosts.loading': 'Завантаження хостів для підключення…',
+  'lumen.adminConnectionHosts.maximumHosts':
+    'Можна зберегти не більше ніж 16 хостів для підключення.',
+  'lumen.adminConnectionHosts.name': 'Назва',
+  'lumen.adminConnectionHosts.portIncluded':
+    'Збережені імена хостів не мають містити порт.',
+  'lumen.adminConnectionHosts.remove': 'Видалити хост',
+  'lumen.adminConnectionHosts.removeHost': 'Видалити хост {index}',
+  'lumen.adminConnectionHosts.requiredFields':
+    'Для кожного збереженого хоста потрібні назва та ім’я хоста.',
+  'lumen.adminConnectionHosts.retry': 'Повторити',
+  'lumen.adminConnectionHosts.save': 'Зберегти зміни',
+  'lumen.adminConnectionHosts.saveFailure':
+    'Не вдалося зберегти хости підключення.',
+  'lumen.adminConnectionHosts.confirmFailure':
+    'Не вдалося підтвердити збереження хостів підключення.',
+  'lumen.adminConnectionHosts.saved': 'Хости підключення збережено.',
+  'lumen.adminConnectionHosts.sectionTitle': 'Збережені хости',
+  'lumen.adminConnectionHosts.title': 'Хости підключення',
+  'lumen.adminConnectionHosts.what': 'хости підключення',
+  'lumen.adminDiscovery.back': 'Адміністрування',
+  'lumen.adminDiscovery.clear': 'Очистити облікові дані {provider}',
+  'lumen.adminDiscovery.configured': 'Налаштовано',
+  'lumen.adminDiscovery.credentials': 'облікові дані сервісів огляду',
+  'lumen.adminDiscovery.field.apiKey': 'Ключ API',
+  'lumen.adminDiscovery.field.clientId': 'Ідентифікатор клієнта',
+  'lumen.adminDiscovery.field.clientSecret': 'Секрет клієнта',
+  'lumen.adminDiscovery.forbidden':
+    'У вас немає дозволу змінювати облікові дані інтеграцій.',
+  'lumen.adminDiscovery.help':
+    'Введіть нові облікові дані або натисніть «Очистити», щоб видалити збережені дані сервісу. Щоб застосувати зміни, натисніть «Зберегти».',
+  'lumen.adminDiscovery.loading':
+    'Завантаження облікових даних сервісів огляду…',
+  'lumen.adminDiscovery.provider.anilist': 'AniList',
+  'lumen.adminDiscovery.provider.mdblist': 'MDBList',
+  'lumen.adminDiscovery.provider.simkl': 'Simkl',
+  'lumen.adminDiscovery.provider.trakt': 'Trakt',
+  'lumen.adminDiscovery.save': 'Зберегти облікові дані сервісів огляду',
+  'lumen.adminDiscovery.confirmFailure':
+    'Не вдалося підтвердити збереження облікових даних сервісів огляду. Спробуйте ще раз.',
+  'lumen.adminDiscovery.saveFailure':
+    'Не вдалося зберегти облікові дані сервісів огляду. Спробуйте ще раз.',
+  'lumen.adminDiscovery.saved': 'Облікові дані сервісів огляду збережено.',
+  'lumen.adminDiscovery.saving': 'Збереження…',
+  'lumen.adminDiscovery.title': 'Інтеграції для огляду',
+  'lumen.adminDiscovery.unconfigured': 'Не налаштовано',
+  'lumen.adminDownloadClients.addDownload': 'Додати клієнт завантаження',
+  'lumen.adminDownloadClients.addTorrent': 'Додати торрент-клієнт',
+  'lumen.adminDownloadClients.addUsenet': 'Додати клієнт Usenet',
+  'lumen.adminDownloadClients.apiKey': 'Ключ API',
+  'lumen.adminDownloadClients.apiToken': 'Токен API',
+  'lumen.adminDownloadClients.clientType': 'Тип клієнта',
+  'lumen.adminDownloadClients.discardChanges': 'Скасувати зміни',
+  'lumen.adminDownloadClients.hostname': 'Ім’я хоста',
+  'lumen.adminDownloadClients.lastCheckFailed': 'Остання перевірка не пройшла.',
+  'lumen.adminDownloadClients.lastCheckPassed':
+    'Остання перевірка пройшла успішно.',
+  'lumen.adminDownloadClients.loadFailureTitle':
+    'Не вдалося завантажити налаштування клієнтів завантаження',
+  'lumen.adminDownloadClients.loading':
+    'Завантаження налаштувань клієнтів завантаження…',
+  'lumen.adminDownloadClients.name': 'Назва',
+  'lumen.adminDownloadClients.newClient': 'Новий клієнт завантаження',
+  'lumen.adminDownloadClients.noClients':
+    'Не налаштовано жодного клієнта завантаження.',
+  'lumen.adminDownloadClients.pageTitle': 'Налаштування клієнтів завантаження',
+  'lumen.adminDownloadClients.password': 'Пароль',
+  'lumen.adminDownloadClients.port': 'Порт',
+  'lumen.adminDownloadClients.profile.both': 'Usenet і торенти',
+  'lumen.adminDownloadClients.profile.torrent': 'Торенти',
+  'lumen.adminDownloadClients.profile.usenet': 'Usenet',
+  'lumen.adminDownloadClients.readLiveProgress':
+    'Відстежувати перебіг у реальному часі',
+  'lumen.adminDownloadClients.refreshInterval': 'Інтервал оновлення (секунди)',
+  'lumen.adminDownloadClients.removeClient': 'Видалити клієнт',
+  'lumen.adminDownloadClients.removeSavedCredential':
+    'Видалити збережені облікові дані',
+  'lumen.adminDownloadClients.saveChanges': 'Зберегти зміни',
+  'lumen.adminDownloadClients.saveFailure':
+    'Не вдалося оновити налаштування клієнтів завантаження.',
+  'lumen.adminDownloadClients.confirmFailure':
+    'Не вдалося підтвердити збережені налаштування клієнтів завантаження.',
+  'lumen.adminDownloadClients.savedCredential': 'Збережені облікові дані',
+  'lumen.adminDownloadClients.sectionTitle':
+    'Перебіг завантажень у реальному часі',
+  'lumen.adminDownloadClients.settingsSaved':
+    'Налаштування клієнтів завантаження збережено.',
+  'lumen.adminDownloadClients.setupProfile': 'Профіль налаштування завантажень',
+  'lumen.adminDownloadClients.testClient': 'Перевірити клієнт',
+  'lumen.adminDownloadClients.testConnected': 'Підключено до {client}.',
+  'lumen.adminDownloadClients.testConnectedVersion':
+    'Підключено до {client} ({version}).',
+  'lumen.adminDownloadClients.urlBase': 'Базова URL-адреса',
+  'lumen.adminDownloadClients.useHttps': 'Використовувати HTTPS',
+  'lumen.adminDownloadClients.username': 'Ім’я користувача',
+  'lumen.adminGeneral.apiKey.confirmBody':
+    'Поточний ключ одразу перестане працювати. Оновіть усі інтеграції, які його використовують.',
+  'lumen.adminGeneral.apiKey.confirmFailure':
+    'Не вдалося підтвердити новий ключ API.',
+  'lumen.adminGeneral.apiKey.confirmTitle':
+    'Згенерувати новий ключ API застосунку?',
+  'lumen.adminGeneral.apiKey.copied': 'Ключ API застосунку скопійовано.',
+  'lumen.adminGeneral.apiKey.copy': 'Копіювати ключ',
+  'lumen.adminGeneral.apiKey.copyFallback':
+    'Покажіть ключ, щоб скопіювати його вручну.',
+  'lumen.adminGeneral.apiKey.hide': 'Приховати ключ',
+  'lumen.adminGeneral.apiKey.keepCurrent': 'Залишити поточний ключ',
+  'lumen.adminGeneral.apiKey.label': 'Ключ API',
+  'lumen.adminGeneral.apiKey.regenerate': 'Згенерувати новий ключ',
+  'lumen.adminGeneral.apiKey.regenerateFailure':
+    'Не вдалося згенерувати новий ключ API.',
+  'lumen.adminGeneral.apiKey.regenerated':
+    'Згенеровано новий ключ API застосунку.',
+  'lumen.adminGeneral.apiKey.reveal': 'Показати ключ',
+  'lumen.adminGeneral.apiKey.title': 'Ключ API застосунку',
+  'lumen.adminGeneral.application': 'Застосунок',
+  'lumen.adminGeneral.applicationSettings': 'налаштування застосунку',
+  'lumen.adminGeneral.applicationUrlHelp':
+    'Публічна адреса, яку SeerrNG використовує в посиланнях, що надсилає.',
+  'lumen.adminGeneral.availabilityDistinguish': 'Позначати спільну доступність',
+  'lumen.adminGeneral.availabilityHide': 'Приховувати спільну доступність',
+  'lumen.adminGeneral.availabilityShow': 'Показувати доступність усім',
+  'lumen.adminGeneral.backToAccount': 'Адміністрування',
+  'lumen.adminGeneral.bundledLumen': 'Вбудований Lumen',
+  'lumen.adminGeneral.companionUrl': 'URL супутнього застосунку Lumen',
+  'lumen.adminGeneral.confirmFailure':
+    'Не вдалося підтвердити збережені налаштування застосунку.',
+  'lumen.adminGeneral.defaultInterface': 'Типовий інтерфейс',
+  'lumen.adminGeneral.downloadMappings.confirmFailure':
+    'Не вдалося підтвердити збережені зіставлення шляхів.',
+  'lumen.adminGeneral.downloadMappings.field': 'Зіставлення шляхів медіатеки',
+  'lumen.adminGeneral.downloadMappings.help':
+    'Введіть масив JSON. Кожне зіставлення має містити serviceType, remoteRoot і localRoot, а також може містити serviceId. Указуйте лише конкретні кореневі папки медіатеки: SeerrNG пропонує лише ті файли, кінцевий шлях до яких міститься в одній зі зіставлених папок.',
+  'lumen.adminGeneral.downloadMappings.jsonError':
+    'Введіть масив JSON, що містить не більше ніж 100 зіставлень шляхів.',
+  'lumen.adminGeneral.downloadMappings.saveButton':
+    'Зберегти зіставлення шляхів медіатеки',
+  'lumen.adminGeneral.downloadMappings.saveFailure':
+    'Не вдалося зберегти зіставлення шляхів медіатеки.',
+  'lumen.adminGeneral.downloadMappings.saved':
+    'Зіставлення шляхів медіатеки збережено.',
+  'lumen.adminGeneral.downloadMappings.title': 'Завантаження копій',
+  'lumen.adminGeneral.field.applicationTitle': 'Назва застосунку',
+  'lumen.adminGeneral.field.applicationUrl': 'URL застосунку',
+  'lumen.adminGeneral.field.youtubeUrl': 'URL трейлера на YouTube',
+  'lumen.adminGeneral.fullSeerr': 'Повний інтерфейс SeerrNG',
+  'lumen.adminGeneral.help.cacheImages':
+    'Проксіювати й кешувати підтримувані зображення на сервері SeerrNG.',
+  'lumen.adminGeneral.help.enforceDefaultFrontend':
+    'Використовувати типовий інтерфейс цього екземпляра, навіть якщо в браузері збережено інший вибір.',
+  'lumen.adminGeneral.help.jellyfinQuickConnectOnly':
+    'Використовувати Quick Connect для входу через Jellyfin і вимкнути вхід через Jellyfin за паролем або через плагін.',
+  'lumen.adminGeneral.help.localLogin':
+    'Дозволити користувачам входити за електронною адресою та паролем SeerrNG.',
+  'lumen.adminGeneral.help.lockLumenForNonAdmins':
+    'Переспрямовувати відвідувачів, які не ввійшли, і користувачів без прав адміністратора з класичних сторінок SeerrNG до вбудованого Lumen та приховувати посилання на SeerrNG на сторінці входу.',
+  'lumen.adminGeneral.help.mediaServerLogin':
+    'Дозволити користувачам входити через прив’язаний обліковий запис медіасервера.',
+  'lumen.adminGeneral.help.newPlexLogin':
+    'Дозволити користувачам медіасервера, які мають право на вхід, входити без попереднього імпорту їхніх облікових записів.',
+  'lumen.adminGeneral.help.versionCheck':
+    'Автоматично перевіряти наявність нових версій на GitHub.',
+  'lumen.adminGeneral.keepSignIn':
+    'Залиште ввімкненим принаймні один спосіб входу.',
+  'lumen.adminGeneral.loadFailure':
+    'Не вдалося завантажити налаштування застосунку.',
+  'lumen.adminGeneral.loading': 'Завантаження налаштувань застосунку…',
+  'lumen.adminGeneral.mediaCategories': 'Категорії медіа',
+  'lumen.adminGeneral.mediaServerPasswordNeeded':
+    'Користувачам, які входять через медіасервер, для входу знадобиться пароль SeerrNG.',
+  'lumen.adminGeneral.otherAvailability': 'Доступність для інших користувачів',
+  'lumen.adminGeneral.otherAvailabilityHelp':
+    'Виберіть, як показувати доступність, якщо користувач не має схваленого чи виконаного запиту на цю копію.',
+  'lumen.adminGeneral.permissions.adminWarning':
+    'Це налаштування за замовчуванням надає повний доступ адміністратора.',
+  'lumen.adminGeneral.permissions.confirmBody':
+    'Ці права отримають нові облікові записи, які використовують налаштування цього екземпляра за замовчуванням.',
+  'lumen.adminGeneral.permissions.confirmFailure':
+    'Не вдалося підтвердити збереження прав за замовчуванням.',
+  'lumen.adminGeneral.permissions.confirmTitle':
+    'Зберегти права за замовчуванням?',
+  'lumen.adminGeneral.permissions.edit': 'Змінити права за замовчуванням',
+  'lumen.adminGeneral.permissions.goBack': 'Назад',
+  'lumen.adminGeneral.permissions.group': 'Права за замовчуванням',
+  'lumen.adminGeneral.permissions.help':
+    'SeerrNG надає ці права новим обліковим записам, які використовують налаштування цього екземпляра за замовчуванням.',
+  'lumen.adminGeneral.permissions.save': 'Зберегти права за замовчуванням',
+  'lumen.adminGeneral.permissions.saveFailure':
+    'Не вдалося зберегти права за замовчуванням.',
+  'lumen.adminGeneral.permissions.saved': 'Права за замовчуванням збережено.',
+  'lumen.adminGeneral.permissions.title': 'Права користувачів за замовчуванням',
+  'lumen.adminGeneral.quotas.categoriesLink':
+    'Категорії для користувачів за замовчуванням',
+  'lumen.adminGeneral.quotas.category.adult': 'Для дорослих',
+  'lumen.adminGeneral.quotas.category.book': 'Книжки',
+  'lumen.adminGeneral.quotas.category.comic': 'Комікси',
+  'lumen.adminGeneral.quotas.category.magazine': 'Журнали',
+  'lumen.adminGeneral.quotas.category.movie': 'Фільми',
+  'lumen.adminGeneral.quotas.category.music': 'Музика',
+  'lumen.adminGeneral.quotas.category.software': 'Програми',
+  'lumen.adminGeneral.quotas.category.tv': 'Серіали',
+  'lumen.adminGeneral.quotas.categoryLabel': 'Тип медіа для квоти',
+  'lumen.adminGeneral.quotas.confirmFailure':
+    'Не вдалося підтвердити збереження квоти за замовчуванням.',
+  'lumen.adminGeneral.quotas.help':
+    'Квоти за замовчуванням діють для облікових записів, яким не задано окремих квот. Ліміт у 0 запитів означає, що кількість запитів не обмежена. Якщо ліміт більший за 0, період квоти в 0 днів означає, що враховуються запити за весь час.',
+  'lumen.adminGeneral.quotas.permissionsLink':
+    'Права користувачів за замовчуванням',
+  'lumen.adminGeneral.quotas.quotaDays': 'Період квоти (дні)',
+  'lumen.adminGeneral.quotas.quotaLimit': 'Ліміт запитів',
+  'lumen.adminGeneral.quotas.save': 'Зберегти квоту за замовчуванням',
+  'lumen.adminGeneral.quotas.saveFailure':
+    'Не вдалося зберегти квоту за замовчуванням.',
+  'lumen.adminGeneral.quotas.saved':
+    'Квоту запитів за замовчуванням збережено.',
+  'lumen.adminGeneral.quotas.title': 'Квоти запитів за замовчуванням',
+  'lumen.adminGeneral.requestDefaults.title':
+    'Налаштування запитів за замовчуванням',
+  'lumen.adminGeneral.requestSettings.confirmFailure':
+    'Не вдалося підтвердити збереження налаштувань запитів.',
+  'lumen.adminGeneral.requestSettings.enableSpecialEpisodes':
+    'Дозволити запити на спецвипуски',
+  'lumen.adminGeneral.requestSettings.enableSpecialEpisodesHelp':
+    'Показувати спецвипуски під час вибору сезонів для запиту.',
+  'lumen.adminGeneral.requestSettings.loading':
+    'Завантаження налаштувань запитів цього екземпляра…',
+  'lumen.adminGeneral.requestSettings.partialRequestsEnabled':
+    'Дозволити запити на окремі сезони',
+  'lumen.adminGeneral.requestSettings.partialRequestsEnabledHelp':
+    'Користувачі зможуть запитувати окремі сезони серіалу.',
+  'lumen.adminGeneral.requestSettings.saveButton':
+    'Зберегти налаштування запитів інстансу',
+  'lumen.adminGeneral.requestSettings.saveFailure':
+    'Не вдалося зберегти налаштування запитів інстансу. Спробуйте ще раз.',
+  'lumen.adminGeneral.requestSettings.saved':
+    'Налаштування запитів інстансу збережено.',
+  'lumen.adminGeneral.requestSettings.what': 'налаштування запитів',
+  'lumen.adminGeneral.requestSettings.title': 'Налаштування запитів інстансу',
+  'lumen.adminGeneral.requestSettings.trackEpisodeAvailability':
+    'Відстежувати наявність окремих епізодів',
+  'lumen.adminGeneral.requestSettings.trackEpisodeAvailabilityHelp':
+    'Фіксувати наявність файлів епізодів під час сканування в Sonarr, Plex, Jellyfin та Emby. Для відстеження в Sonarr потрібен TheTVDB. Нумерація епізодів у кожній бібліотеці серіалів має відповідати нумерації її постачальника метаданих.',
+  'lumen.adminGeneral.saveButton': 'Зберегти налаштування застосунку',
+  'lumen.adminGeneral.saveFailure':
+    'Не вдалося зберегти налаштування застосунку.',
+  'lumen.adminGeneral.saved': 'Налаштування застосунку збережено.',
+  'lumen.adminGeneral.spotify.clientIdHelp':
+    'Створіть застосунок на панелі розробника Spotify і скопіюйте його ідентифікатор клієнта.',
+  'lumen.adminGeneral.spotify.clientSecretHelp':
+    'Секрет клієнта Spotify зберігається в SeerrNG і після збереження ніколи не відображається повністю.',
+  'lumen.adminGeneral.spotify.confirmFailure':
+    'Не вдалося підтвердити збережені облікові дані Spotify.',
+  'lumen.adminGeneral.spotify.removeSecret':
+    'Видалити збережений секрет Spotify',
+  'lumen.adminGeneral.spotify.saveButton': 'Зберегти облікові дані Spotify',
+  'lumen.adminGeneral.spotify.saveFailure':
+    'Не вдалося зберегти облікові дані Spotify.',
+  'lumen.adminGeneral.spotify.saved': 'Облікові дані Spotify збережено.',
+  'lumen.adminGeneral.spotify.secretSaved':
+    'Секрет уже збережено. Залиште поле порожнім, щоб не змінювати його.',
+  'lumen.adminGeneral.spotify.title': 'Імпорт списків відтворення зі Spotify',
+  'lumen.adminGeneral.standaloneLumen': 'Автономний режим Lumen',
+  'lumen.adminGeneral.switch.cacheImages': 'Кешувати зображення',
+  'lumen.adminGeneral.switch.enforceDefaultFrontend':
+    'Дозволяти лише типовий інтерфейс',
+  'lumen.adminGeneral.switch.jellyfinQuickConnectOnly':
+    'Вимагати Jellyfin Quick Connect',
+  'lumen.adminGeneral.switch.localLogin': 'Локальний вхід',
+  'lumen.adminGeneral.switch.lockLumenForNonAdmins':
+    'Дозволяти неадміністраторам лише Lumen',
+  'lumen.adminGeneral.switch.mediaServerLogin': 'Вхід через медіасервер',
+  'lumen.adminGeneral.switch.newPlexLogin':
+    'Дозволити вхід новим користувачам медіасервера',
+  'lumen.adminGeneral.switch.versionCheck': 'Перевірка версії',
+  'lumen.adminGeneral.title': 'Загальні налаштування',
+  'lumen.adminGeneral.youtubeUrlHelp':
+    'Необов’язковий префікс URL-адреси програвача YouTube на власному сервері. SeerrNG додає до нього ідентифікатор відео.',
+  'lumen.adminJobs.backToAccount': 'Адміністрування',
+  'lumen.adminJobs.cancelEditing': 'Скасувати редагування',
+  'lumen.adminJobs.cancellationUnavailable': 'Скасування недоступне',
+  'lumen.adminJobs.cronSchedule': 'Розклад cron',
+  'lumen.adminJobs.disableSchedule': 'Вимкнути розклад',
+  'lumen.adminJobs.editSchedule': 'Редагувати розклад',
+  'lumen.adminJobs.empty': 'Немає запланованих завдань.',
+  'lumen.adminJobs.enableSchedule': 'Увімкнути розклад',
+  'lumen.adminJobs.frequency.atSeconds':
+    'На 0-й і 45-й секундах кожної хвилини',
+  'lumen.adminJobs.frequency.custom': 'Власний розклад',
+  'lumen.adminJobs.frequency.daily': 'Щодня о 01:00',
+  'lumen.adminJobs.frequency.days.few': 'Кожні {count} дні місяця',
+  'lumen.adminJobs.frequency.days.many': 'Кожні {count} днів місяця',
+  'lumen.adminJobs.frequency.days.one': 'Кожен {count} день місяця',
+  'lumen.adminJobs.frequency.days.other': 'Кожні {count} дня місяця',
+  'lumen.adminJobs.frequency.days.two': 'Кожні {count} дні місяця',
+  'lumen.adminJobs.frequency.hours.few': 'Кожні {count} години',
+  'lumen.adminJobs.frequency.hours.many': 'Кожні {count} годин',
+  'lumen.adminJobs.frequency.hours.one': 'Кожну {count} годину',
+  'lumen.adminJobs.frequency.hours.other': 'Кожні {count} години',
+  'lumen.adminJobs.frequency.hours.two': 'Кожні {count} години',
+  'lumen.adminJobs.frequency.label': 'Періодичність',
+  'lumen.adminJobs.frequency.minutes.few': 'Кожні {count} хвилини',
+  'lumen.adminJobs.frequency.minutes.many': 'Кожні {count} хвилин',
+  'lumen.adminJobs.frequency.minutes.one': 'Кожну {count} хвилину',
+  'lumen.adminJobs.frequency.minutes.other': 'Кожні {count} хвилини',
+  'lumen.adminJobs.frequency.minutes.two': 'Кожні {count} хвилини',
+  'lumen.adminJobs.frequency.seconds.few': 'Кожні {count} секунди',
+  'lumen.adminJobs.frequency.seconds.many': 'Кожні {count} секунд',
+  'lumen.adminJobs.frequency.seconds.one': 'Кожну {count} секунду',
+  'lumen.adminJobs.frequency.seconds.other': 'Кожні {count} секунди',
+  'lumen.adminJobs.frequency.seconds.two': 'Кожні {count} секунди',
+  'lumen.adminJobs.confirmFailure':
+    'Не вдалося підтвердити збережений розклад. Спробуйте ще раз.',
+  'lumen.adminJobs.goBack': 'Назад',
+  'lumen.adminJobs.idle': 'Очікує',
+  'lumen.adminJobs.loading': 'Завантаження запланованих завдань…',
+  'lumen.adminJobs.nextRun': 'Наступний запуск: {date}',
+  'lumen.adminJobs.refresh': 'Оновити',
+  'lumen.adminJobs.running': 'Виконується',
+  'lumen.adminJobs.saveSchedule': 'Зберегти розклад',
+  'lumen.adminJobs.scheduledJobs': 'заплановані завдання',
+  'lumen.adminJobs.scheduleSaved': 'Розклад збережено.',
+  'lumen.adminJobs.systemCaches': 'Системні кеші',
+  'lumen.adminJobs.title': 'Заплановані завдання',
+  'lumen.adminJobs.updateFailure': 'Не вдалося оновити завдання.',
+  'lumen.adminLogs.backToAccount': 'Адміністрування',
+  'lumen.adminLogs.copyFailure': 'Не вдалося скопіювати запис журналу.',
+  'lumen.adminLogs.level.debug': 'Налагодження й вище',
+  'lumen.adminLogs.level.error': 'Лише помилки',
+  'lumen.adminLogs.level.info': 'Інформація й вище',
+  'lumen.adminLogs.level.warn': 'Попередження й помилки',
+  'lumen.adminLogs.liveRefresh': 'Оновлення в реальному часі',
+  'lumen.adminLogs.loading': 'Завантаження системних журналів…',
+  'lumen.adminLogs.logLocation':
+    'Ці журнали також можна переглянути безпосередньо через stdout або у файлі журналу:',
+  'lumen.adminLogs.nextPage': 'Наступна сторінка',
+  'lumen.adminLogs.noResults': 'За цими фільтрами записів не знайдено.',
+  'lumen.adminLogs.showAll': 'Показати всі записи',
+  'lumen.adminLogs.page': 'Сторінка {page}',
+  'lumen.adminLogs.pageSize': 'Записів на сторінці',
+  'lumen.adminLogs.previousPage': 'Попередня сторінка',
+  'lumen.adminLogs.refresh': 'Оновити',
+  'lumen.adminLogs.search': 'Пошук',
+  'lumen.adminLogs.systemLogs': 'системні журнали',
+  'lumen.adminLogs.title': 'Системні журнали',
+  'lumen.adminMediaLibraries.administration': 'Адміністрування',
+  'lumen.adminMediaLibraries.audiobooks': 'Аудіокниги',
+  'lumen.adminMediaLibraries.automatic': 'Автоматично',
+  'lumen.adminMediaLibraries.cancelScan': 'Скасувати сканування',
+  'lumen.adminMediaLibraries.configureServer':
+    'Налаштуйте медіасервер, щоб керувати його бібліотеками.',
+  'lumen.adminMediaLibraries.disableAll': 'Вимкнути всі',
+  'lumen.adminMediaLibraries.enableAll': 'Увімкнути всі',
+  'lumen.adminMediaLibraries.enableLibrary': 'Увімкнути «{name}»',
+  'lumen.adminMediaLibraries.enabled': 'Увімкнено',
+  'lumen.adminMediaLibraries.episodeOrder': 'Порядок епізодів',
+  'lumen.adminMediaLibraries.episodeOrderFor': 'Порядок епізодів для «{name}»',
+  'lumen.adminMediaLibraries.fullScan': 'Повне сканування бібліотеки',
+  'lumen.adminMediaLibraries.libraries': 'бібліотеки медіасервера',
+  'lumen.adminMediaLibraries.libraryType': 'Тип бібліотеки',
+  'lumen.adminMediaLibraries.libraryTypeFor': 'Тип бібліотеки «{name}»',
+  'lumen.adminMediaLibraries.loadLibrariesFailure':
+    'Не вдалося завантажити бібліотеки медіасервера',
+  'lumen.adminMediaLibraries.loadSettingsFailure':
+    'Не вдалося завантажити налаштування медіасервера',
+  'lumen.adminMediaLibraries.loadingLibraries': 'Завантаження бібліотек…',
+  'lumen.adminMediaLibraries.loadingServer': 'Завантаження медіасервера…',
+  'lumen.adminMediaLibraries.noLibraries':
+    'Бібліотек не знайдено. Налаштуйте медіасервер, а потім оновіть список бібліотек.',
+  'lumen.adminMediaLibraries.noScan': 'Сканування не виконується.',
+  'lumen.adminMediaLibraries.pageTitle': 'Бібліотеки медіасервера',
+  'lumen.adminMediaLibraries.providerLibraries': 'Бібліотеки {provider}',
+  'lumen.adminMediaLibraries.refreshLibraries': 'Оновити бібліотеки',
+  'lumen.adminMediaLibraries.scanCancelRequested':
+    'Надіслано запит на скасування сканування.',
+  'lumen.adminMediaLibraries.scanStartRequested':
+    'Надіслано запит на запуск сканування.',
+  'lumen.adminMediaLibraries.scanStatus': 'стан сканування',
+  'lumen.adminMediaLibraries.scanStatusFailure':
+    'Не вдалося завантажити стан сканування',
+  'lumen.adminMediaLibraries.scanning':
+    'Сканування{library} · {progress} із {total}',
+  'lumen.adminMediaLibraries.settings': 'налаштування медіасервера',
+  'lumen.adminMediaLibraries.settingsUpdated':
+    'Налаштування бібліотеки оновлено.',
+  'lumen.adminMediaLibraries.confirmFailure':
+    'Не вдалося підтвердити збережені налаштування медіатеки. Залиште все як є та спробуйте ще раз.',
+  'lumen.adminMediaLibraries.startScan': 'Почати повне сканування',
+  'lumen.adminMediaLibraries.tautulliLoadFailure':
+    'Не вдалося завантажити налаштування Tautulli',
+  'lumen.adminMediaLibraries.tautulliSettings': 'Налаштування Tautulli',
+  'lumen.adminMediaLibraries.type.book': 'Книжки',
+  'lumen.adminMediaLibraries.type.movie': 'Фільми',
+  'lumen.adminMediaLibraries.type.music': 'Музика',
+  'lumen.adminMediaLibraries.type.show': 'Серіали',
+  'lumen.adminMediaLibraries.typeUpdated': 'Тип бібліотеки оновлено.',
+  'lumen.adminNetwork.ackRequired':
+    'Перш ніж дозволити вхід через HTTP, підтвердьте, що розумієте: сеанси входу через HTTP можна перехопити.',
+  'lumen.adminNetwork.clearProxyPassword': 'Видалити збережений пароль проксі',
+  'lumen.adminNetwork.confirmFailure':
+    'Не вдалося підтвердити збережені налаштування мережі.',
+  'lumen.adminNetwork.currentIpRequired':
+    'Перш ніж увімкнути або змінити це обмеження, переконайтеся, що дозволені мережі охоплюють поточну IP-адресу вашого клієнта.',
+  'lumen.adminNetwork.differentHttpsPort':
+    'Порт HTTPS має відрізнятися від порту HTTP.',
+  'lumen.adminNetwork.loadFailure':
+    'Не вдалося завантажити налаштування мережі',
+  'lumen.adminNetwork.loadTransportFailure':
+    'Не вдалося завантажити стан транспорту',
+  'lumen.adminNetwork.loading': 'Завантаження налаштувань мережі…',
+  'lumen.adminNetwork.outboundProxy': 'Проксі для вихідних з’єднань',
+  'lumen.adminNetwork.passwordHelp':
+    'Залиште поле порожнім, щоб зберегти поточний пароль.',
+  'lumen.adminNetwork.proxyRequired':
+    'Перш ніж увімкнути проксі, введіть ім’я його вузла та порт.',
+  'lumen.adminNetwork.retry': 'Спробувати ще раз',
+  'lumen.adminNetwork.save': 'Зберегти налаштування мережі',
+  'lumen.adminNetwork.saved':
+    'Налаштування мережі збережено. Перезапустіть SeerrNG, щоб застосувати зміни, які впливають на запуск сервера.',
+  'lumen.adminNetwork.tlsUnavailable':
+    'Керування транспортом недоступне, доки не завантажаться налаштування середовища виконання.',
+  'lumen.adminNetwork.whatNetwork': 'налаштування мережі',
+  'lumen.adminNetwork.whatTransport': 'стан транспорту',
+  'lumen.adminNotifications.allChannels': 'Усі канали',
+  'lumen.adminNotifications.authentication': 'Автентифікація',
+  'lumen.adminNotifications.backToAccount': 'Адміністрування',
+  'lumen.adminNotifications.channelCredentialsRequired':
+    'Перш ніж увімкнути або перевірити сповіщення, укажіть облікові дані каналу й куди надсилати сповіщення.',
+  'lumen.adminNotifications.channels': 'Канали сповіщень',
+  'lumen.adminNotifications.clearField': 'Очистити {field}',
+  'lumen.adminNotifications.credentialSaved':
+    'Облікові дані збережено. Введіть нові або видаліть збережені.',
+  'lumen.adminNotifications.headerName': 'Назва заголовка {number}',
+  'lumen.adminNotifications.headerValue': 'Значення заголовка {number}',
+  'lumen.adminNotifications.loadChannelFailure':
+    'Не вдалося завантажити налаштування каналу {channel}.',
+  'lumen.adminNotifications.loadPushoverSoundsFailure':
+    'Не вдалося завантажити звуки Pushover.',
+  'lumen.adminNotifications.none': 'Немає',
+  'lumen.adminNotifications.notificationEvents': 'Події для сповіщень',
+  'lumen.adminNotifications.notificationLocale': 'Мова сповіщень',
+  'lumen.adminNotifications.retry': 'Повторити',
+  'lumen.adminNotifications.saveChannel': 'Зберегти {channel}',
+  'lumen.adminNotifications.savedValue': 'Збережене значення',
+  'lumen.adminNotifications.confirmFailure':
+    'Не вдалося підтвердити збережені налаштування сповіщень. Спробуйте ще раз.',
+  'lumen.adminNotifications.sendTest': 'Надіслати тест через {channel}',
+  'lumen.adminNotifications.testDeliveryWebPush':
+    'Щоб отримати тестове сповіщення, потрібен браузер із підпискою на Web Push для вашого облікового запису.',
+  'lumen.adminNotifications.title': 'Сповіщення екземпляра',
+  'lumen.adminNotifications.unknownChannel': 'Невідомий канал сповіщень.',
+  'lumen.adminNotifications.validJson':
+    'Введіть дані в коректному форматі JSON.',
+  'lumen.adminProwlarr.assignedCount': '{category} · призначено: {count}',
+  'lumen.adminProwlarr.availableCategories': 'Доступні категорії Prowlarr',
+  'lumen.adminProwlarr.backToYou': 'Адміністрування',
+  'lumen.adminProwlarr.categoryIdsLabel':
+    'Ідентифікатори категорій для «{category}»',
+  'lumen.adminProwlarr.connectionHeading': 'Підключення',
+  'lumen.adminProwlarr.connectionTested': 'З’єднання з Prowlarr перевірено.',
+  'lumen.adminProwlarr.coverageSummary':
+    'Пошук доступний у {enabled} з {total} індексаторів.',
+  'lumen.adminProwlarr.disabled': 'Вимкнено',
+  'lumen.adminProwlarr.indexer': 'Індексатор {id}',
+  'lumen.adminProwlarr.indexerCount': 'Індексаторів: {count}',
+  'lumen.adminProwlarr.invalidSettings':
+    'Перевірте порт, ліміти пошуку, ідентифікатори категорій і призначення індексаторів.',
+  'lumen.adminProwlarr.loadingIndexers': 'Завантаження індексаторів…',
+  'lumen.adminProwlarr.loadingSettings': 'Завантаження налаштувань Prowlarr…',
+  'lumen.adminProwlarr.savedApiKeyPlaceholder': 'Збережений ключ',
+  'lumen.adminProwlarr.searchEnabled': 'Пошук увімкнено',
+  'lumen.adminProwlarr.searchLimitLabel': 'Ліміт пошуку для {indexer}',
+  'lumen.adminProwlarr.searchUnavailable': 'Пошук недоступний',
+  'lumen.adminProwlarr.version': 'Версія {version}.',
+  'lumen.adminReaderDelivery.connected':
+    'Підключено до {provider}. Знайдено наявних полиць: {count}.',
+  'lumen.adminReaderDelivery.discardChanges': 'Відхилити зміни',
+  'lumen.adminReaderDelivery.field.password': 'Пароль для {provider}',
+  'lumen.adminReaderDelivery.bookorbitApiKey': 'Ключ API BookOrbit',
+  'lumen.adminReaderDelivery.clearBookorbitApiKey':
+    'Очистити ключ API BookOrbit',
+  'lumen.adminReaderDelivery.field.url': 'URL сервісу {provider}',
+  'lumen.adminReaderDelivery.field.username': 'Ім’я користувача для {provider}',
+  'lumen.adminReaderDelivery.items': 'Елементи',
+  'lumen.adminReaderDelivery.keepShelf': 'Залишити',
+  'lumen.adminReaderDelivery.koboCollection': 'Колекція Kobo',
+  'lumen.adminReaderDelivery.koboShelf': 'Полиця Kobo',
+  'lumen.adminReaderDelivery.koboStatus.disabled': 'Вимкнено',
+  'lumen.adminReaderDelivery.koboStatus.error': 'Потребує уваги',
+  'lumen.adminReaderDelivery.koboStatus.pending': 'Оновлюється',
+  'lumen.adminReaderDelivery.koboStatus.ready': 'Готово',
+  'lumen.adminReaderDelivery.komgaReader': 'Читачка коміксів Komga',
+  'lumen.adminReaderDelivery.loadSettingsFailure':
+    'Не вдалося завантажити налаштування читання',
+  'lumen.adminReaderDelivery.loadShelvesFailure':
+    'Не вдалося завантажити керовані полиці',
+  'lumen.adminReaderDelivery.loadingSettings':
+    'Завантаження налаштувань читання…',
+  'lumen.adminReaderDelivery.loadingShelves': 'Завантаження полиць…',
+  'lumen.adminReaderDelivery.managedShelves': 'Керовані полиці',
+  'lumen.adminReaderDelivery.noShelves': 'Керованих полиць немає.',
+  'lumen.adminReaderDelivery.opdsCatalog': 'Каталог OPDS від {provider}',
+  'lumen.adminReaderDelivery.pageTitle': 'Доставка книжок',
+  'lumen.adminReaderDelivery.preferences': 'Параметри доставки',
+  'lumen.adminReaderDelivery.preferredApp': 'Бажаний застосунок для читання',
+  'lumen.adminReaderDelivery.previewMatches': 'Переглянути збіги',
+  'lumen.adminReaderDelivery.private': 'Приватна',
+  'lumen.adminReaderDelivery.removeSavedCredentials':
+    'Видалити збережені облікові дані для {provider}',
+  'lumen.adminReaderDelivery.removeShelf': 'Видалити полицю',
+  'lumen.adminReaderDelivery.removeShelfConfirmFailure':
+    'Не вдалося підтвердити видалення керованої полиці. Не закривайте це вікно й спробуйте ще раз.',
+  'lumen.adminReaderDelivery.removeShelfBody':
+    'Полицю буде видалено. Файли бібліотеки залишаться.',
+  'lumen.adminReaderDelivery.removeShelfTitle': 'Видалити «{name}»?',
+  'lumen.adminReaderDelivery.removeShelfWithKobo':
+    'Полицю та пов’язану з нею колекцію Kobo буде видалено. Файли бібліотеки залишаться.',
+  'lumen.adminReaderDelivery.saveFailure':
+    'Не вдалося зберегти налаштування читання.',
+  'lumen.adminReaderDelivery.saveSettings': 'Зберегти налаштування читання',
+  'lumen.adminReaderDelivery.savedCredential': 'Збережені облікові дані',
+  'lumen.adminReaderDelivery.settingsSaved': 'Налаштування читання збережено.',
+  'lumen.adminReaderDelivery.shared': 'Спільна',
+  'lumen.adminReaderDelivery.status.error': 'Потребує уваги',
+  'lumen.adminReaderDelivery.status.pending': 'Оновлюється',
+  'lumen.adminReaderDelivery.status.ready': 'Готово',
+  'lumen.adminReaderDelivery.testGroupingAccess':
+    'Перевірити доступ до групування в {provider}',
+  'lumen.adminReaders.actionFailed': 'Не вдалося виконати дію в {service}.',
+  'lumen.adminReaders.apiKey': 'Ключ API',
+  'lumen.adminReaders.audiobookLibrary': 'Бібліотека аудіокниг',
+  'lumen.adminReaders.basePath': 'Базовий шлях',
+  'lumen.adminReaders.chooseLibrary': 'Виберіть бібліотеку',
+  'lumen.adminReaders.confirmDisconnect': 'Від’єднати {service}?',
+  'lumen.adminReaders.confirmDisconnectAudiobookshelf':
+    'Від’єднати {service}? Відомості про доступність і посилання для відтворення з цієї бібліотеки буде видалено.',
+  'lumen.adminReaders.confirmDisconnectButton': 'Підтвердити від’єднання',
+  'lumen.adminReaders.connection': 'Підключення до {service}',
+  'lumen.adminReaders.connectionVerified':
+    'Підключення до {service} перевірено.',
+  'lumen.adminReaders.disconnect': 'Від’єднати',
+  'lumen.adminReaders.disconnected': 'Сервіс {service} від’єднано.',
+  'lumen.adminReaders.enableLibraryScan': 'Увімкнути сканування бібліотеки',
+  'lumen.adminReaders.externalUrl': 'Зовнішня URL-адреса',
+  'lumen.adminReaders.hostname': 'Ім’я хоста',
+  'lumen.adminReaders.keepConnection': 'Залишити підключення',
+  'lumen.adminReaders.loadFailed':
+    'Не вдалося завантажити підключення до {service}.',
+  'lumen.adminReaders.loadFailureTitle':
+    'Не вдалося завантажити налаштування {service}',
+  'lumen.adminReaders.loading': 'Завантаження налаштувань {service}…',
+  'lumen.adminReaders.noCompatibleLibraries': 'Сумісних бібліотек не знайдено.',
+  'lumen.adminReaders.port': 'Порт',
+  'lumen.adminReaders.saveChanges': 'Зберегти зміни',
+  'lumen.adminReaders.savedKey': 'Збережений ключ',
+  'lumen.adminReaders.selectLibraryToScan':
+    'Виберіть бібліотеку аудіокниг для сканування.',
+  'lumen.adminReaders.serviceName': 'Назва сервісу',
+  'lumen.adminReaders.settingsSaved': 'Налаштування {service} збережено.',
+  'lumen.adminReaders.testConnection': 'Перевірити підключення',
+  'lumen.adminReaders.testToLoadLibraries':
+    'Перевірте підключення, щоб завантажити список бібліотек аудіокниг.',
+  'lumen.adminReaders.title': 'Налаштування {service}',
+  'lumen.adminReaders.useHttps': 'Використовувати HTTPS',
+  'lumen.adminRecognition.apiKey': 'Ключ API',
+  'lumen.adminRecognition.baseUrl': 'Базова URL-адреса',
+  'lumen.adminRecognition.discardChanges': 'Відкинути зміни',
+  'lumen.adminRecognition.enabled':
+    'Дозволити створення запитів через поширення',
+  'lumen.adminRecognition.externalConsent':
+    'Дозволити надсилати завантажені зображення цьому постачальнику',
+  'lumen.adminRecognition.loadFailureTitle':
+    'Не вдалося завантажити налаштування розпізнавання',
+  'lumen.adminRecognition.loading': 'Завантаження налаштувань розпізнавання…',
+  'lumen.adminRecognition.localOcr':
+    'Розпізнавати текст на зображеннях локально',
+  'lumen.adminRecognition.maxImage': 'Максимальний розмір зображення (MiB)',
+  'lumen.adminRecognition.modelId': 'Ідентифікатор моделі',
+  'lumen.adminRecognition.ocrAvailable': 'Tesseract доступний.',
+  'lumen.adminRecognition.ocrUnavailable': 'Tesseract недоступний.',
+  'lumen.adminRecognition.pageTitle': 'Поширення та розпізнавання зображень',
+  'lumen.adminRecognition.provider': 'Постачальник розпізнавання зображень',
+  'lumen.adminRecognition.provider.off': 'Вимкнено (лише локально)',
+  'lumen.adminRecognition.provider.openai': 'Сервер, сумісний з OpenAI',
+  'lumen.adminRecognition.removeSavedKey': 'Видалити збережений ключ API',
+  'lumen.adminRecognition.saveChanges': 'Зберегти зміни',
+  'lumen.adminRecognition.saveFailure':
+    'Не вдалося зберегти налаштування розпізнавання.',
+  'lumen.adminRecognition.confirmFailure':
+    'Не вдалося підтвердити збережені налаштування розпізнавання.',
+  'lumen.adminRecognition.savedCredential': 'Збережено',
+  'lumen.adminRecognition.sectionTitle': 'Поділитися, щоб надіслати запит',
+  'lumen.adminRecognition.settingsSaved':
+    'Налаштування розпізнавання збережено.',
+  'lumen.adminSettings.adminsOnly': 'Лише для адміністраторів',
+  'lumen.adminSettings.adminsOnlyHelp':
+    'Ці налаштування змінюють роботу Lumen для всіх.',
+  'lumen.adminSettings.allowChange': 'Дозволити користувачам змінювати',
+  'lumen.adminSettings.alwaysOff': 'Завжди вимкнено',
+  'lumen.adminSettings.alwaysOn': 'Завжди ввімкнено',
+  'lumen.adminSettings.audiobookshelfAddress': 'Адреса Audiobookshelf',
+  'lumen.adminSettings.audiobookshelfAddressHelp':
+    'Куди веде посилання «Слухати в Audiobookshelf»',
+  'lumen.adminSettings.brandingSection': 'Логотип і значок вкладки',
+  'lumen.adminSettings.checkStorage': 'Перевірити сховище ще раз',
+  'lumen.adminSettings.composeMiddle': 'поруч із',
+  'lumen.adminSettings.composePrefix': 'У Compose розмістіть',
+  'lumen.adminSettings.composeSuffix':
+    ', з тим самим відступом. Це не змінна середовища.',
+  'lumen.adminSettings.containerIdentity':
+    'SeerrNG працює з UID {uid} і GID {gid}.',
+  'lumen.adminSettings.copied': 'lumen-config.json скопійовано',
+  'lumen.adminSettings.copy': 'Копіювати',
+  'lumen.adminSettings.copyFailed':
+    'Не вдалося скопіювати. Натомість виділіть текст нижче.',
+  'lumen.adminSettings.dark': 'Темна',
+  'lumen.adminSettings.defaultsSection': 'Типові налаштування для всіх',
+  'lumen.adminSettings.device': 'Пристрій',
+  'lumen.adminSettings.download': 'Завантажити lumen-config.json',
+  'lumen.adminSettings.draftRetained':
+    'Чернетка залишиться тут, поки триває перевірка.',
+  'lumen.adminSettings.fileReadFailed': 'Не вдалося прочитати файл.',
+  'lumen.adminSettings.followSeerr': 'Як у SeerrNG',
+  'lumen.adminSettings.fullSeerrAddress': 'Адреса повної версії SeerrNG',
+  'lumen.adminSettings.fullSeerrAddressHelp':
+    'Куди веде посилання «Відкрити повну версію SeerrNG»',
+  'lumen.adminSettings.iconManualHelp':
+    'PNG або SVG, наприклад /branding/icon.png',
+  'lumen.adminSettings.iconUploadCompanion':
+    'Квадратне зображення у форматі PNG або SVG: завантажте файл або вкажіть адресу, наприклад /branding/icon.png',
+  'lumen.adminSettings.iconUploadEmbedded':
+    'Квадратне зображення у форматі PNG, JPEG або WebP: завантажте файл або вкажіть адресу зображення',
+  'lumen.adminSettings.imageDraftAdded': 'Зображення додано до чернетки.',
+  'lumen.adminSettings.imageSaveSuccess':
+    '{asset} завантажено й збережено для всіх.',
+  'lumen.adminSettings.imageTooLarge': 'Виберіть зображення розміром до 2 МБ.',
+  'lumen.adminSettings.import': 'Імпортувати lumen-config.json',
+  'lumen.adminSettings.importLoaded':
+    'Конфігурацію завантажено в чернетку. Перевірте її перед збереженням.',
+  'lumen.adminSettings.importTooLarge':
+    'Виберіть файл конфігурації Lumen розміром до 64 КіБ.',
+  'lumen.adminSettings.introApply':
+    'Зміни набудуть чинності, коли користувачі наступного разу відкриють Lumen. Варіанти «Завжди ввімкнено» й «Завжди вимкнено» ніхто не зможе змінити на сторінці «Ви». Решта варіантів лише задають початкові налаштування для всіх.',
+  'lumen.adminSettings.introReadOnly':
+    'Для збереження й завантаження файлів потрібен доступ на запис до сховища. Ви все ще можете завантажити свої налаштування на пристрій.',
+  'lumen.adminSettings.introReady':
+    'Виберіть налаштування для всіх і натисніть',
+  'lumen.adminSettings.kavitaAddress': 'Адреса Kavita',
+  'lumen.adminSettings.kavitaAddressHelp':
+    'Адреса, за якою відкривається «Читати в Kavita». Залиште поле порожнім, щоб використовувати адресу Kavita з налаштувань SeerrNG',
+  'lumen.adminSettings.light': 'Світла',
+  'lumen.adminSettings.loadFailed':
+    'Не вдалося завантажити поточні налаштування, тому кнопки «Зберегти» й «Завантажити» недоступні: інакше можна було б перезаписати налаштування, які ця сторінка ще не отримала.',
+  'lumen.adminSettings.loading': 'Завантаження поточних налаштувань…',
+  'lumen.adminSettings.logo': 'Логотип',
+  'lumen.adminSettings.logoAddress': 'Адреса логотипа',
+  'lumen.adminSettings.logoManualHelp':
+    'Квадратне зображення, наприклад /branding/logo.png (підмонтуйте папку branding), або адреса https',
+  'lumen.adminSettings.logoPreview': 'Попередній перегляд логотипа',
+  'lumen.adminSettings.logoShape': 'Форма логотипа',
+  'lumen.adminSettings.logoShapeHelp':
+    'Як відображається логотип поруч із назвою. Варіант «Як у файлі» зберігає прозорість і початкову ширину та не обрізає зображення.',
+  'lumen.adminSettings.logoUploadHelp':
+    'Квадратне зображення: завантажте файл або вкажіть адресу, наприклад /branding/logo.png або https://…',
+  'lumen.adminSettings.mediaServer': 'Медіасервер',
+  'lumen.adminSettings.mediaServerHelp':
+    'Назва в усіх підписах і на кнопці входу. За даними SeerrNG: {server}.',
+  'lumen.adminSettings.mediaServerName': 'Назва медіасервера',
+  'lumen.adminSettings.mediaServerNameHelp':
+    'Замінює «{product}» всюди: у підписах «На …» і «Дивитися на …», у фільтрах і на кнопці входу. Залиште поле порожнім, щоб зберегти цю назву.',
+  'lumen.adminSettings.missingBrandingPrefix': 'Завантажте супровідний файл',
+  'lumen.adminSettings.missingBrandingSuffix':
+    'у форматі PNG, JPEG або WebP перед збереженням.',
+  'lumen.adminSettings.name': 'Назва',
+  'lumen.adminSettings.nameHelp':
+    'Поруч із логотипом і на вкладці браузера. Залиште поле порожнім, щоб приховати текст.',
+  'lumen.adminSettings.offCanChange': 'Вимкнено (можна ввімкнути)',
+  'lumen.adminSettings.onCanChange': 'Увімкнено (можна вимкнути)',
+  'lumen.adminSettings.preview': 'Попередній перегляд',
+  'lumen.adminSettings.requestDefaultsLink': 'Типові параметри запитів',
+  'lumen.adminSettings.requestSettingsHelp':
+    'Ці налаштування сервера SeerrNG діють для всіх.',
+  'lumen.adminSettings.requestSettingsSummary':
+    '4K, запити на частину серіалу й правила для епізодів',
+  'lumen.adminSettings.requestSettingsTitle':
+    'Налаштування запитів для цього екземпляра',
+  'lumen.adminSettings.reading': 'Зчитування…',
+  'lumen.adminSettings.saveFailed': 'Не вдалося зберегти',
+  'lumen.adminSettings.saveForEveryone': 'Зберегти для всіх',
+  'lumen.adminSettings.saveLoadTitle':
+    'Зберегти зміни можна лише після завантаження поточних налаштувань. Див. повідомлення вище.',
+  'lumen.adminSettings.saveStorageTitle':
+    'Для збереження потрібен доступ на запис до сховища. Див. повідомлення про сховище вище.',
+  'lumen.adminSettings.saveSuccess':
+    'Збережено. Зміни набудуть чинності, коли користувачі наступного разу відкриють Lumen.',
+  'lumen.adminSettings.saving': 'Збереження…',
+  'lumen.adminSettings.shape.asUploaded': 'Як у файлі',
+  'lumen.adminSettings.shape.circle': 'Коло',
+  'lumen.adminSettings.shape.roundedSquare': 'Квадрат із заокругленими кутами',
+  'lumen.adminSettings.signInButtons': 'Кнопки («Продовжити через …»)',
+  'lumen.adminSettings.signInForm':
+    'Форма входу з іменем користувача й паролем',
+  'lumen.adminSettings.signInHelp':
+    'Для Jellyfin і Emby поля імені користувача й пароля з’являються одразу, без назви медіасервера. Якщо вибрано кнопки, на кожному пристрої відкривається останній використаний спосіб входу.',
+  'lumen.adminSettings.signInPage': 'Сторінка входу',
+  'lumen.adminSettings.showFullSeerrHelp':
+    'Показує на сторінці входу кнопку, яка відкриває повний інтерфейс SeerrNG. Вимкніть цю опцію, щоб користувачі залишалися в Lumen.',
+  'lumen.adminSettings.showFullSeerr':
+    'Показувати кнопку «Відкрити повний SeerrNG»',
+  'lumen.adminSettings.signInSection': 'Вхід і медіасервер',
+  'lumen.adminSettings.storageIncluded':
+    'Вбудований Lumen не може зберегти налаштування. Перевірте, чи доступний для запису том конфігурації SeerrNG.',
+  'lumen.adminSettings.storageMissing':
+    'Підключіть доступну для запису папку хоста до /lumen-data, щоб увімкнути збереження й завантаження.',
+  'lumen.adminSettings.storageReadOnly':
+    'Lumen не може записувати в /lumen-data. Змонтуйте цей шлях у режимі читання й запису та призначте папці на хості власника й групу з UID:GID {uid}:{gid}.',
+  'lumen.adminSettings.storageUnknown':
+    'Не вдалося перевірити сховище Lumen. Перегляньте журнали контейнера й спробуйте ще раз.',
+  'lumen.adminSettings.switch.books': 'Показувати книжки й аудіокниги',
+  'lumen.adminSettings.switch.narrators': 'Вибирати читців аудіокниг',
+  'lumen.adminSettings.switch.quickRequest': 'Швидкий запит із постера',
+  'lumen.adminSettings.switch.requestOptions':
+    'Адміністратори вибирають сервер і папку для швидких запитів',
+  'lumen.adminSettings.switch.wholeSeries': 'Типово запитувати весь серіал',
+  'lumen.adminSettings.tabIcon': 'Значок вкладки',
+  'lumen.adminSettings.tabIconAddress': 'Адреса значка вкладки',
+  'lumen.adminSettings.theme': 'Тема',
+  'lumen.adminSettings.title': 'Можливості для учасників',
+  'lumen.adminSettings.tryAgain': 'Спробувати ще раз',
+  'lumen.adminSettings.upload': 'Завантажити',
+  'lumen.adminSettings.uploadFailed': 'Не вдалося завантажити',
+  'lumen.adminSettings.uploadLogo': 'Завантажити логотип',
+  'lumen.adminSettings.uploadTabIcon': 'Завантажити значок вкладки',
+  'lumen.adminSettings.uploadUnavailable':
+    'Для завантаження потрібні сховище з доступом на запис і поточні налаштування. Див. повідомлення вище.',
+  'lumen.adminSettings.uploading': 'Завантаження…',
+  'lumen.adminSettings.you': 'Ви',
+  'lumen.adminSwipe.pageTitle': 'Налаштування гортання',
+  'lumen.adminUrlConnection.actionFailure':
+    'Не вдалося виконати дію для {provider}.',
+  'lumen.adminUrlConnection.apiKey': 'Ключ API',
+  'lumen.adminUrlConnection.confirmDisconnect': 'Підтвердити від’єднання',
+  'lumen.adminUrlConnection.connectionVerified':
+    'Підключення до {provider} перевірено.',
+  'lumen.adminUrlConnection.disconnect': 'Від’єднати',
+  'lumen.adminUrlConnection.disconnectConfirm': 'Від’єднати {provider}?',
+  'lumen.adminUrlConnection.disconnectWithScans':
+    'Від’єднати {provider} і припинити подальші сканування медіатеки?',
+  'lumen.adminUrlConnection.disconnected': '{provider} від’єднано.',
+  'lumen.adminUrlConnection.enableLibraryScan':
+    'Увімкнути сканування медіатеки',
+  'lumen.adminUrlConnection.keepConnection': 'Зберегти підключення',
+  'lumen.adminUrlConnection.loadFailure':
+    'Не вдалося завантажити підключення до {provider}.',
+  'lumen.adminUrlConnection.loadFailureTitle':
+    'Не вдалося завантажити налаштування {provider}',
+  'lumen.adminUrlConnection.loading': 'Завантаження налаштувань {provider}…',
+  'lumen.adminUrlConnection.pageTitle': 'Налаштування {provider}',
+  'lumen.adminUrlConnection.password': 'Пароль',
+  'lumen.adminUrlConnection.saveChanges': 'Зберегти зміни',
+  'lumen.adminUrlConnection.savedCredential': 'Збережені дані для входу',
+  'lumen.adminUrlConnection.sectionTitle': 'Підключення до {provider}',
+  'lumen.adminUrlConnection.serverUrl': 'URL сервера',
+  'lumen.adminUrlConnection.settingsSaved':
+    'Налаштування {provider} збережено.',
+  'lumen.adminUrlConnection.testConnection': 'Перевірити підключення',
+  'lumen.adminUrlConnection.username': 'Ім’я користувача',
+  'lumen.adminUsers.allUsers': 'Усі користувачі',
+  'lumen.adminUsers.ascending': 'За зростанням',
+  'lumen.adminUsers.backToAccount': 'Адміністрування',
+  'lumen.adminUsers.cancel': 'Скасувати',
+  'lumen.adminUsers.createFailure': 'Не вдалося створити обліковий запис.',
+  'lumen.adminUsers.createConfirmFailure':
+    'Сервер не підтвердив створення облікового запису. Не закривайте форму й спробуйте ще раз.',
+  'lumen.adminUsers.createLocalUser': 'Створити локального користувача',
+  'lumen.adminUsers.createUser': 'Створити користувача',
+  'lumen.adminUsers.created': 'Користувача {name} створено.',
+  'lumen.adminUsers.creating': 'Створення…',
+  'lumen.adminUsers.deleteFailure': 'Не вдалося видалити обліковий запис.',
+  'lumen.adminUsers.deleteConfirmFailure':
+    'Сервер не підтвердив видалення облікового запису. Не закривайте це вікно й спробуйте ще раз.',
+  'lumen.adminUsers.deleteTitle': 'Видалити користувача {name}?',
+  'lumen.adminUsers.deleteUser': 'Видалити користувача',
+  'lumen.adminUsers.deleteWarning':
+    'Обліковий запис і всю історію його запитів буде видалено назавжди.',
+  'lumen.adminUsers.deleted': 'Користувача {name} видалено.',
+  'lumen.adminUsers.descending': 'За спаданням',
+  'lumen.adminUsers.editProfile': 'Редагувати профіль',
+  'lumen.adminUsers.email': 'Електронна пошта',
+  'lumen.adminUsers.emailRequired': 'Введіть адресу електронної пошти.',
+  'lumen.adminUsers.emailSetupLink':
+    'Надіслати посилання для встановлення пароля на пошту',
+  'lumen.adminUsers.empty': 'За цим запитом користувачів не знайдено.',
+  'lumen.adminUsers.episodeQueue': 'Черга епізодів',
+  'lumen.adminUsers.importUsers': 'Імпортувати користувачів із {provider}',
+  'lumen.adminUsers.invalidUserId': 'Недійсний ідентифікатор користувача.',
+  'lumen.adminUsers.keepUser': 'Не видаляти користувача',
+  'lumen.adminUsers.linkedAccounts': 'Пов’язані облікові записи',
+  'lumen.adminUsers.loading': 'Завантаження користувачів…',
+  'lumen.adminUsers.manage': 'Керувати',
+  'lumen.adminUsers.manageUser': 'Керувати профілем: {name}',
+  'lumen.adminUsers.maturityLimits': 'Вікові обмеження',
+  'lumen.adminUsers.mediaCategories': 'Категорії медіа',
+  'lumen.adminUsers.nextPage': 'Наступна сторінка',
+  'lumen.adminUsers.notificationSettings': 'Налаштування сповіщень',
+  'lumen.adminUsers.notificationsLoading':
+    'Завантаження налаштувань сповіщень…',
+  'lumen.adminUsers.page': 'Сторінка {page}',
+  'lumen.adminUsers.password': 'Пароль',
+  'lumen.adminUsers.permissions': 'Права доступу',
+  'lumen.adminUsers.previousPage': 'Попередня сторінка',
+  'lumen.adminUsers.profile': 'профіль',
+  'lumen.adminUsers.profileLoading': 'Завантаження профілю…',
+  'lumen.adminUsers.profileSaveFailure': 'Не вдалося зберегти профіль.',
+  'lumen.adminUsers.profileSaved': 'Профіль збережено.',
+  'lumen.adminUsers.refresh': 'Оновити',
+  'lumen.adminUsers.requestCount': 'Запитів: {count}',
+  'lumen.adminUsers.requestCount.zero': '{count} запитів',
+  'lumen.adminUsers.requestCount.one': '{count} запит',
+  'lumen.adminUsers.requestCount.two': '{count} запити',
+  'lumen.adminUsers.requestCount.few': '{count} запити',
+  'lumen.adminUsers.requestCount.many': '{count} запитів',
+  'lumen.adminUsers.requestCount.other': '{count} запиту',
+  'lumen.adminUsers.requestQuotas': 'Ліміти запитів',
+  'lumen.adminUsers.requests': 'Запити',
+  'lumen.adminUsers.role.administrator': 'Адміністратор',
+  'lumen.adminUsers.role.member': 'Учасник',
+  'lumen.adminUsers.role.owner': 'Власник',
+  'lumen.adminUsers.role.userManager': 'Менеджер користувачів',
+  'lumen.adminUsers.saveProfile': 'Зберегти профіль',
+  'lumen.adminUsers.search': 'Пошук',
+  'lumen.adminUsers.searchUsers': 'Пошук користувачів',
+  'lumen.adminUsers.setLocalPassword': 'Установити локальний пароль',
+  'lumen.adminUsers.setupLinkRequirement':
+    'Для посилань налаштування потрібні URL-адреса застосунку та сповіщення електронною поштою.',
+  'lumen.adminUsers.signInLinks': 'Посилання для входу',
+  'lumen.adminUsers.sort.created': 'Дата додавання',
+  'lumen.adminUsers.sort.displayname': 'Ім’я',
+  'lumen.adminUsers.sort.requests': 'Кількість запитів',
+  'lumen.adminUsers.sort.role': 'Роль',
+  'lumen.adminUsers.sort.updated': 'Останнє оновлення',
+  'lumen.adminUsers.sort.usertype': 'Тип облікового запису',
+  'lumen.adminUsers.sortBy': 'Сортувати за',
+  'lumen.adminUsers.sortDirection': 'Напрям сортування',
+  'lumen.adminUsers.title': 'Користувачі',
+  'lumen.adminUsers.tvRequestAccess': 'Право подавати запити на серіали',
+  'lumen.adminUsers.username': 'Ім’я користувача',
+  'lumen.adminUsers.usernameRequired': 'Введіть ім’я користувача.',
+  'lumen.adminUsers.users': 'користувачі',
+  'lumen.adminUsers.viewRequests': 'Переглянути запити користувача {name}',
+  'lumen.adminUsers.viewWatchlist':
+    'Переглянути список перегляду користувача {name}',
+  'lumen.adminUsers.watchlist': 'Список перегляду',
+  'lumen.associations.allRelationships': 'Усі зв’язки',
+  'lumen.associations.backToDetails': 'Назад до відомостей',
+  'lumen.associations.collectionPartial':
+    'Не вдалося перевірити деякі елементи колекції. Спробуйте ще раз.',
+  'lumen.associations.collectionPartialTitle':
+    'Не вдалося завантажити деякі зв’язки.',
+  'lumen.associations.collectionTitle': 'Зв’язки колекції',
+  'lumen.associations.collectionWhat': 'зв’язки колекції',
+  'lumen.associations.edge.recommended': 'Рекомендоване',
+  'lumen.associations.edge.sharedGenre': 'Спільні жанри',
+  'lumen.associations.edge.sharedPerson': 'Спільні учасники',
+  'lumen.associations.edge.similar': 'Схоже',
+  'lumen.associations.empty': 'Зв’язків не знайдено.',
+  'lumen.associations.graph': 'Граф',
+  'lumen.associations.graphFor': 'Зв’язки для «{title}»',
+  'lumen.associations.graphRegion': 'Граф зв’язків',
+  'lumen.associations.invalidTitle': 'Некоректна назва зв’язку.',
+  'lumen.associations.list': 'Список',
+  'lumen.associations.loadError':
+    'Не вдалося завантажити зв’язки. Спробуйте ще раз.',
+  'lumen.associations.loadFailed': 'Не вдалося завантажити зв’язки',
+  'lumen.associations.loading': 'Завантаження зв’язків…',
+  'lumen.associations.reason.alsoByAuthor': 'Також від автора {authorName}',
+  'lumen.associations.reason.nearbyListenerOverlap':
+    'Є спільні слухачі поблизу',
+  'lumen.associations.reason.oftenRecommended':
+    'Часто рекомендують разом із цим',
+  'lumen.associations.reason.personAlsoMakesMusic':
+    '{personName} також створює музику',
+  'lumen.associations.reason.personAppearsInThis':
+    'Тут з’являється {personName}',
+  'lumen.associations.reason.personConnectedToThis':
+    'Є зв’язок із {personName}',
+  'lumen.associations.reason.personScoredThis':
+    'Музика до цього твору — від {personName}',
+  'lumen.associations.reason.personWorkedOnSound':
+    'Робота над звуком — {personName}',
+  'lumen.associations.reason.personWorkedOnThis':
+    'Над цим твором — робота {personName}',
+  'lumen.associations.reason.sameAuthor': 'Той самий автор',
+  'lumen.associations.reason.sharesGenre': 'Спільний жанр: {genre}',
+  'lumen.associations.reason.similarArtist': 'Схожий виконавець',
+  'lumen.associations.reason.similarToneAudience': 'Схожі тон і аудиторія',
+  'lumen.associations.relationship': 'Зв’язок',
+  'lumen.associations.selectNode':
+    'Виберіть вузол, щоб дізнатися, у чому зв’язок.',
+  'lumen.associations.title': 'Зв’язки',
+  'lumen.associations.titleFor': 'Зв’язки для «{title}»',
+  'lumen.associations.view': 'Перегляд зв’язків',
+  'lumen.associations.what': 'зв’язки',
+  'lumen.automaticBlocklist.confirmFailure':
+    'Не вдалося підтвердити збережені налаштування списку блокування.',
+  'lumen.automaticBlocklist.findKeywords':
+    'Знайти ключові слова для блокування',
+  'lumen.automaticBlocklist.genreId': 'Жанр №{id}',
+  'lumen.automaticBlocklist.genres': 'жанри',
+  'lumen.automaticBlocklist.keywordHelp':
+    'Введіть до 100 ідентифікаторів через кому.',
+  'lumen.automaticBlocklist.keywordSearch':
+    'Знайти ключові слова для блокування',
+  'lumen.automaticBlocklist.keywords':
+    'Ідентифікатори ключових слів TMDB у списку блокування',
+  'lumen.automaticBlocklist.loading':
+    'Завантаження налаштувань автоматичного списку блокування…',
+  'lumen.automaticBlocklist.movieGenres': 'Жанри фільмів у списку блокування',
+  'lumen.automaticBlocklist.pageLimit':
+    'Ліміт сторінок на тег або жанр у списку блокування',
+  'lumen.automaticBlocklist.pageLimitHelp': 'Введіть ціле число від 0 до 250.',
+  'lumen.automaticBlocklist.save':
+    'Зберегти налаштування автоматичного списку блокування',
+  'lumen.automaticBlocklist.saveFailure':
+    'Не вдалося зберегти налаштування автоматичного списку блокування.',
+  'lumen.automaticBlocklist.saved':
+    'Налаштування автоматичного списку блокування збережено.',
+  'lumen.automaticBlocklist.settings':
+    'налаштування автоматичного списку блокування',
+  'lumen.automaticBlocklist.title': 'Автоматичний список блокування',
+  'lumen.automaticBlocklist.tvGenres': 'Жанри серіалів у списку блокування',
+  'lumen.blocklist.action.add': 'Додати до списку блокування',
+  'lumen.blocklist.action.addBody':
+    'Нові запити на «{title}» буде заблоковано.',
+  'lumen.blocklist.action.addQuestion': 'Додати до списку блокування?',
+  'lumen.blocklist.action.added': 'Додано до списку блокування.',
+  'lumen.blocklist.action.changeUnconfirmed':
+    'Не вдалося підтвердити зміну в списку блокування. Дані про цей матеріал буде оновлено.',
+  'lumen.blocklist.action.fallbackTitle': 'Цей матеріал',
+  'lumen.blocklist.action.remove': 'Вилучити зі списку блокування',
+  'lumen.blocklist.action.removeBody':
+    'Після вилучення можна буде знову подати запит на «{title}».',
+  'lumen.blocklist.action.removeQuestion': 'Вилучити зі списку блокування?',
+  'lumen.blocklist.action.removed': 'Вилучено зі списку блокування.',
+  'lumen.blocklist.action.retryCheck': 'Перевірити список блокування ще раз',
+  'lumen.blocklist.confirmRemove': 'Вилучити зі списку блокування',
+  'lumen.blocklist.label.filter': 'Джерело',
+  'lumen.blocklist.label.mediaType': 'Тип медіа',
+  'lumen.blocklist.label.sort': 'Сортувати за',
+  'lumen.blocklist.label.sortDirection': 'Порядок сортування',
+  'lumen.blocklist.label.timeFrame': 'Період',
+  'lumen.blocklist.loading': 'Завантаження списку блокування…',
+  'lumen.blocklist.media.book': 'Книжка',
+  'lumen.blocklist.media.comic': 'Комікс',
+  'lumen.blocklist.media.magazine': 'Журнал',
+  'lumen.blocklist.media.movie': 'Фільм',
+  'lumen.blocklist.media.music': 'Музика',
+  'lumen.blocklist.media.tv': 'Серіал',
+  'lumen.blocklist.nextPage': 'Наступна сторінка',
+  'lumen.blocklist.noMatches':
+    'Немає записів, що відповідають вибраним умовам.',
+  'lumen.blocklist.option.filter.all': 'Усі джерела',
+  'lumen.blocklist.option.filter.blocklistedGenres': 'Автоматично за жанрами',
+  'lumen.blocklist.option.filter.blocklistedTags': 'Автоматично за тегами',
+  'lumen.blocklist.option.filter.manual': 'Вручну',
+  'lumen.blocklist.option.mediaType.all': 'Усі типи медіа',
+  'lumen.blocklist.option.mediaType.book': 'Книжка',
+  'lumen.blocklist.option.mediaType.comic': 'Комікс',
+  'lumen.blocklist.option.mediaType.magazine': 'Журнал',
+  'lumen.blocklist.option.mediaType.movie': 'Фільм',
+  'lumen.blocklist.option.mediaType.music': 'Музика',
+  'lumen.blocklist.option.mediaType.tv': 'Серіал',
+  'lumen.blocklist.option.sort.date': 'Дата додавання',
+  'lumen.blocklist.option.sort.mediaType': 'Тип медіа',
+  'lumen.blocklist.option.sort.title': 'Назва',
+  'lumen.blocklist.option.sortDirection.asc': 'За зростанням',
+  'lumen.blocklist.option.sortDirection.desc': 'За спаданням',
+  'lumen.blocklist.option.timeFrame.14d': 'За останні 14 днів',
+  'lumen.blocklist.option.timeFrame.30d': 'За останні 30 днів',
+  'lumen.blocklist.option.timeFrame.6m': 'За останні 6 місяців',
+  'lumen.blocklist.option.timeFrame.7d': 'За останні 7 днів',
+  'lumen.blocklist.option.timeFrame.all': 'За весь час',
+  'lumen.blocklist.page': 'Сторінка {page}',
+  'lumen.blocklist.pages': 'Сторінки списку блокування',
+  'lumen.blocklist.previousPage': 'Попередня сторінка',
+  'lumen.blocklist.removalUnconfirmed':
+    'Не вдалося підтвердити вилучення. Перевірте список блокування, перш ніж повторити спробу.',
+  'lumen.blocklist.remove': 'Вилучити',
+  'lumen.blocklist.removeBody':
+    'Після вилучення можна буде знову надіслати запит на цей матеріал.',
+  'lumen.blocklist.removeBodyTitle':
+    'Після вилучення «{title}» можна буде знову запросити.',
+  'lumen.blocklist.removeEntry': 'Вилучити «{title}» зі списку блокування',
+  'lumen.blocklist.removeQuestion': 'Вилучити зі списку блокування?',
+  'lumen.blocklist.removed': 'Вилучено зі списку блокування.',
+  'lumen.blocklist.search': 'Пошук',
+  'lumen.blocklist.searchLabel': 'Пошук у списку блокування',
+  'lumen.blocklist.searchPlaceholder': 'Шукати в списку блокування',
+  'lumen.blocklist.serviceName': 'Список блокування',
+  'lumen.blocklist.source.genres': 'Автоматично за жанрами',
+  'lumen.blocklist.source.manual': 'Вручну',
+  'lumen.blocklist.source.tags': 'Автоматично за тегами',
+  'lumen.blocklist.title': 'Список блокування',
+  'lumen.bookDetail.allNarrationsOwned':
+    'Усі версії озвучення, які можна запросити, уже в бібліотеці або невдовзі там з’являться.',
+  'lumen.bookDetail.anyEnglishNarrator': 'Будь-хто з англомовних читців',
+  'lumen.bookDetail.approveFailed': 'Не вдалося схвалити запит',
+  'lumen.bookDetail.approveRequest': 'Схвалити запит',
+  'lumen.bookDetail.approving': 'Схвалюємо…',
+  'lumen.bookDetail.audiobook': 'Аудіокнижка',
+  'lumen.bookDetail.audiobookOnly':
+    'У ChaptarrNG ця книжка є лише в аудіоформаті.',
+  'lumen.bookDetail.bestUnabridgedRecording':
+    'Знайдемо найкращий доступний запис без скорочень.',
+  'lumen.bookDetail.blocklisted': 'У списку блокування',
+  'lumen.bookDetail.cannotRequestYet': 'Поки не можна запросити',
+  'lumen.bookDetail.chooseAdditionalNarrator':
+    'Ця аудіокнижка у вас уже є. Виберіть іншого читця, щоб додати окрему копію. Наявні копії залишаться без змін.',
+  'lumen.bookDetail.chooseNarrator': 'Вибрати читця',
+  'lumen.bookDetail.detailsUnknown': 'Подробиці невідомі',
+  'lumen.bookDetail.ebook': 'Електронна книжка',
+  'lumen.bookDetail.ebookFormatHelp': 'EPUB, сумісний із Kindle',
+  'lumen.bookDetail.ebookInAudiobookshelf':
+    'Електронна книжка з’явиться в Audiobookshelf у форматі EPUB. Її можна буде одразу читати або надіслати на Kindle.',
+  'lumen.bookDetail.englishRecordingOne': '{count} запис англійською',
+  'lumen.bookDetail.englishRecordings': 'Записів англійською: {count}',
+  'lumen.bookDetail.fastestRecording':
+    'Найшвидший варіант. Візьмемо найкращу копію, яку знайдемо.',
+  'lumen.bookDetail.firstPublished': 'Перша публікація',
+  'lumen.bookDetail.followNewReleases': 'Стежити за новинками',
+  'lumen.bookDetail.fullCast': 'Багатоголосе озвучення',
+  'lumen.bookDetail.inYourLibrary': 'У вашій бібліотеці',
+  'lumen.bookDetail.listenDuration': '{duration} прослуховування',
+  'lumen.bookDetail.listenInAudiobookshelf': 'Слухати в Audiobookshelf',
+  'lumen.bookDetail.listeningTime': 'Тривалість прослуховування',
+  'lumen.bookDetail.lookingUpRecordings': 'Шукаємо записи…',
+  'lumen.bookDetail.narrationCount': 'Варіантів озвучення: {count}{duration}',
+  'lumen.bookDetail.narrationCountOne': '{count} озвучення{duration}',
+  'lumen.bookDetail.narrations': 'Озвучення',
+  'lumen.bookDetail.narrator': 'Диктор',
+  'lumen.bookDetail.narratorLoadError':
+    'Не вдалося завантажити список дикторів ({error}). Ви все одно можете надіслати запит на найкращий доступний запис.',
+  'lumen.bookDetail.narratorNotListed': 'Диктора немає в списку',
+  'lumen.bookDetail.noEbookEdition': 'Електронного видання не знайдено',
+  'lumen.bookDetail.noEnglishNarrations':
+    'Не знайдено записів англійською із зазначеним диктором. За запитом буде додано найкращий доступний запис англійською.',
+  'lumen.bookDetail.noNarratorDetails':
+    'Для цього запису не вказано диктора. За запитом буде додано найкращий доступний запис англійською.',
+  'lumen.bookDetail.openLibrary': 'Open Library',
+  'lumen.bookDetail.playsInAudiobookshelf': 'Відтворюється в Audiobookshelf',
+  'lumen.bookDetail.readInAudiobookshelf': 'Читати в Audiobookshelf',
+  'lumen.bookDetail.recommended': 'Рекомендовано',
+  'lumen.bookDetail.requestAnotherNarrator':
+    'Запросити інше озвучення · {narrator}',
+  'lumen.bookDetail.requestApproved': 'Запит схвалено',
+  'lumen.bookDetail.requestAudiobook': 'Запросити аудіокнижку',
+  'lumen.bookDetail.requestEbook': 'Запросити електронну книжку',
+  'lumen.bookDetail.requestFailed': 'Не вдалося виконати запит',
+  'lumen.bookDetail.requestNarrator': 'Запросити · {narrator}',
+  'lumen.bookDetail.requested': 'Запит надіслано: {title} · {format}',
+  'lumen.bookDetail.requestedSeparateCopy':
+    'Запит надіслано: {title} · {narrator}. Запис буде додано окремою копією.',
+  'lumen.bookDetail.requestedStatus': 'Запит надіслано',
+  'lumen.bookDetail.seeAudiobook': 'Переглянути аудіокнижку',
+  'lumen.bookDetail.series': 'Серія',
+  'lumen.bookDetail.subjects': 'Теми',
+  'lumen.bookDetail.thisBook': 'ця книжка',
+  'lumen.bookSeries.allFormats': 'Усі формати',
+  'lumen.bookSeries.approve': 'Схвалити',
+  'lumen.bookSeries.audiobooks': 'Аудіокниги',
+  'lumen.bookSeries.backToRequests': 'Назад до запитів',
+  'lumen.bookSeries.catalog': 'Каталог',
+  'lumen.bookSeries.catalogLoadFailed':
+    'Не вдалося завантажити каталог книжкових серій',
+  'lumen.bookSeries.catalogLoading': 'Завантаження каталогу серій…',
+  'lumen.bookSeries.catalogTitle': 'Каталог книжкових серій',
+  'lumen.bookSeries.catalogTruncated':
+    'На збіги вдалося перевірити лише частину цього каталогу.',
+  'lumen.bookSeries.catalogWhat': 'каталог книжкових серій',
+  'lumen.bookSeries.decline': 'Відхилити',
+  'lumen.bookSeries.destinationUnavailable':
+    'Початкове місце призначення в сервісі недоступне.',
+  'lumen.bookSeries.disabled': 'Пошук книжкових серій вимкнено.',
+  'lumen.bookSeries.ebooks': 'Електронні книжки',
+  'lumen.bookSeries.findTitle': 'Знайти книжкову серію',
+  'lumen.bookSeries.format': 'Формат',
+  'lumen.bookSeries.goodreadsMonitoringNote':
+    'У Goodreads відстежуються всі пов’язані книжки, оскільки основні книжки не позначено окремо.',
+  'lumen.bookSeries.includeExtras':
+    'Включити супровідні книжки й додаткові матеріали',
+  'lumen.bookSeries.includesExtras': 'З додатковими матеріалами',
+  'lumen.bookSeries.invalidCatalogLink':
+    'Посилання на серію в каталозі неповне або недійсне.',
+  'lumen.bookSeries.library': 'Бібліотека',
+  'lumen.bookSeries.manageSeriesIn': 'Керувати серією в {service}',
+  'lumen.bookSeries.matchUnavailable': 'Зіставлення недоступне',
+  'lumen.bookSeries.monitorRequestFailed':
+    'Не вдалося надіслати запит на відстеження серії.',
+  'lumen.bookSeries.monitoring': 'Відстеження серії',
+  'lumen.bookSeries.monitoringDescription':
+    'Надішліть запит на постійне відстеження наявних і майбутніх книжок у цьому каталозі. Може знадобитися схвалення.',
+  'lumen.bookSeries.monitoringLoadFailed':
+    'Не вдалося завантажити дані про відстеження серії',
+  'lumen.bookSeries.monitoringStatus': 'Статус відстеження: {status}',
+  'lumen.bookSeries.monitoringUnsupported':
+    'Цей книжковий сервіс не підтримує відстеження серій.',
+  'lumen.bookSeries.multipleMatches': 'Кілька можливих збігів',
+  'lumen.bookSeries.noBooksPreview': 'У попередньому перегляді немає книжок.',
+  'lumen.bookSeries.noMatch': 'Збігів немає',
+  'lumen.bookSeries.noRequests': 'Запитів на книжкові серії немає.',
+  'lumen.bookSeries.noResults': 'Серій не знайдено.',
+  'lumen.bookSeries.open': 'Відкрити',
+  'lumen.bookSeries.openFromTitle': 'Відкрити «{title}» із сервісу {service}',
+  'lumen.bookSeries.partial':
+    'Не вдалося виконати пошук у деяких книжкових сервісах.',
+  'lumen.bookSeries.primaryBooksOnly': 'Лише основні книжки',
+  'lumen.bookSeries.requestMonitoring': 'Запросити відстеження',
+  'lumen.bookSeries.requests': 'Запити на книжкові серії',
+  'lumen.bookSeries.requestsLoadFailed':
+    'Не вдалося завантажити запити на книжкові серії',
+  'lumen.bookSeries.requestsLoading': 'Завантаження запитів на книжкові серії…',
+  'lumen.bookSeries.requestsWhat': 'запити на книжкові серії',
+  'lumen.bookSeries.retry': 'Спробувати ще раз',
+  'lumen.bookSeries.search': 'Пошук серій',
+  'lumen.bookSeries.searchLoadFailed':
+    'Не вдалося завантажити пошук книжкових серій',
+  'lumen.bookSeries.searchUnavailable': 'Пошук серій недоступний.',
+  'lumen.bookSeries.searchWhat': 'пошук книжкових серій',
+  'lumen.bookSeries.searching': 'Пошук серій…',
+  'lumen.bookSeries.seriesEntryCount': 'Записів у серії: {count}',
+  'lumen.bookSeries.seriesName': 'Назва серії',
+  'lumen.bookSeries.status.active': 'Активне',
+  'lumen.bookSeries.status.declined': 'Відхилено',
+  'lumen.bookSeries.status.failed': 'Помилка',
+  'lumen.bookSeries.status.pending': 'На розгляді',
+  'lumen.bookSeries.status.stopped': 'Зупинено',
+  'lumen.bookSeries.stopMonitoring': 'Припинити відстеження',
+  'lumen.bookSeries.stoppingKeepsBooks':
+    'Книжки, які вже додано до сервісу, залишаться в ньому після припинення відстеження.',
+  'lumen.bookSeries.truncated':
+    'Деякі результати не показано. Спробуйте ввести точнішу назву.',
+  'lumen.bookSeries.unsupported':
+    'Жоден із налаштованих сервісів не підтримує пошук книжкових серій.',
+  'lumen.bookSeries.updateFailed':
+    'Не вдалося оновити налаштування відстеження серії.',
+  'lumen.bookSeries.viewBook': 'Переглянути книжку',
+  'lumen.seriesNarrators.collect': 'Зібрати в озвученні {narrator}',
+  'lumen.seriesNarrators.complete': 'Повний комплект',
+  'lumen.seriesNarrators.covered': 'Томів: {covered} із {total}',
+  'lumen.seriesNarrators.description':
+    'Порівняйте, які томи доступні в озвученні кожного диктора, а тоді відстежуйте вибране озвучення або надайте йому перевагу.',
+  'lumen.seriesNarrators.follow': 'Відстежувати озвучення {narrator}',
+  'lumen.seriesNarrators.fullCast': 'Багатоголосе озвучення',
+  'lumen.seriesNarrators.heading': 'Зберіть серію в озвученні одного диктора',
+  'lumen.seriesNarrators.loadFailed':
+    'Не вдалося завантажити порівняння дикторів.',
+  'lumen.seriesNarrators.missing': 'Бракує томів: {count}',
+  'lumen.seriesNarrators.otherPerformance':
+    'Томів лише в озвученні іншого диктора: {count}',
+  'lumen.seriesNarrators.owned': 'Уже в колекції: {count}',
+  'lumen.seriesNarrators.saveFailed': 'Не вдалося зберегти вибір диктора.',
+  'lumen.seriesNarrators.saved':
+    'Для цієї серії тепер перевага надається озвученню {narrator}.',
+  'lumen.seriesNarrators.waitOrPrefer':
+    'Можна зачекати, поки відсутні томи з’являться в цьому озвученні, або вибрати для них іншого диктора.',
+  'lumen.seriesNarrators.what': 'порівняння дикторів',
+  'lumen.books.all': 'Усі',
+  'lumen.books.audiobookNarratorNote':
+    'Вказано тривалість повного запису без скорочень. Відкрийте книжку, щоб вибрати диктора.',
+  'lumen.books.audiobookRequestNote':
+    'Запит виконується одразу: вибирається найкращий із доступних записів.',
+  'lumen.books.audiobooks': 'Аудіокниги',
+  'lumen.books.bookSeries': 'Книжкові серії',
+  'lumen.books.books': 'Книжки',
+  'lumen.books.clearBookSearch': 'Очистити пошук книжок',
+  'lumen.books.clearSubject': 'Скинути тему',
+  'lumen.books.discoverySearch': 'Пошук в огляді книжок',
+  'lumen.books.ebookNote':
+    'Електронні книжки надходять у форматі EPUB і готові до надсилання через Send to Kindle.',
+  'lumen.books.ebooks': 'Електронні книжки',
+  'lumen.books.filter.author': 'Автор',
+  'lumen.books.filter.firstPublishYear': 'Рік першого видання',
+  'lumen.books.filter.firstPublishYearHint': 'Чотири цифри або before-1970',
+  'lumen.books.filter.language': 'Код мови книжки',
+  'lumen.books.filter.languageHint': 'Трилітерний код, наприклад eng',
+  'lumen.books.filter.minimumRating': 'Мінімальна оцінка книжки',
+  'lumen.books.filter.narrator': 'Диктор',
+  'lumen.books.filter.ratingHint': 'Від 1 до 5 із кроком у пів зірки',
+  'lumen.books.filter.title': 'Назва',
+  'lumen.books.findSeries': 'Знайти серію книжок',
+  'lumen.books.format': 'Формат',
+  'lumen.books.genre.biography': 'Біографії',
+  'lumen.books.genre.business': 'Бізнес',
+  'lumen.books.genre.fantasy': 'Фентезі',
+  'lumen.books.genre.historical-fiction': 'Історична проза',
+  'lumen.books.genre.history': 'Історія',
+  'lumen.books.genre.horror': 'Жахи',
+  'lumen.books.genre.mystery': 'Детективи',
+  'lumen.books.genre.poetry': 'Поезія',
+  'lumen.books.genre.romance': 'Любовні романи',
+  'lumen.books.genre.science-fiction': 'Наукова фантастика',
+  'lumen.books.genre.thriller': 'Трилери',
+  'lumen.books.genre.young-adult': 'Для молоді',
+  'lumen.books.genreSortHeading': 'Жанрів: {count} · {sort} {catalog}',
+  'lumen.books.headingSort.fewestEditionsHeading': 'Найменше видань',
+  'lumen.books.headingSort.leastPopularHeading': 'Найменш популярні',
+  'lumen.books.headingSort.lowestRatedHeading': 'З найнижчими оцінками',
+  'lumen.books.headingSort.mostEditionsHeading': 'Найбільше видань',
+  'lumen.books.headingSort.new': 'Нові',
+  'lumen.books.headingSort.oldest': 'Найстаріші',
+  'lumen.books.headingSort.popular': 'Популярні',
+  'lumen.books.headingSort.random': 'Випадкові',
+  'lumen.books.headingSort.topRated': 'З найвищими оцінками',
+  'lumen.books.headingSort.trending': 'У тренді',
+  'lumen.books.inLibrary': 'У бібліотеці',
+  'lumen.books.inYourLibrary': 'У вашій бібліотеці',
+  'lumen.books.library': 'Бібліотека',
+  'lumen.books.libraryCheckIncomplete': 'Перевірку бібліотеки не завершено',
+  'lumen.books.libraryCheckLimit':
+    'У бібліотеці більше книжок, ніж можна перевірити. Результати фільтра «Ще немає» приховано, щоб не позначити наявні книжки як відсутні.',
+  'lumen.books.libraryCheckRetry':
+    'Оновіть сторінку, щоб повторити перевірку бібліотеки.',
+  'lumen.books.libraryCheckUnavailable': 'Перевірка бібліотеки недоступна',
+  'lumen.books.libraryStatusUnknown':
+    'Деякі книжки на цій сторінці приховано, бо не вдалося перевірити, чи є вони в бібліотеці. Щоб їх переглянути, виберіть «Усі».',
+  'lumen.books.loadError': 'Не вдалося завантажити книжки',
+  'lumen.books.loadMoreBooks': 'Завантажити ще книжки',
+  'lumen.books.loadMoreError': 'Не вдалося завантажити більше книжок.',
+  'lumen.books.loadingMore': 'Завантажуємо ще…',
+  'lumen.books.newReleases': 'Книжкові новинки',
+  'lumen.books.noFormatInLibrary':
+    'У цій бібліотеці немає матеріалів формату «{format}».',
+  'lumen.books.noMatches': 'У цьому поданні немає відповідних книжок.',
+  'lumen.books.notYet': 'Поки ні',
+  'lumen.books.overview': 'Огляд',
+  'lumen.books.recommendations': 'Рекомендовані книжки',
+  'lumen.books.retry': 'Спробувати ще раз',
+  'lumen.books.rowLoadError': 'Не вдалося завантажити цей рядок',
+  'lumen.books.search': 'Шукати {catalog}…',
+  'lumen.books.searchAudiobooks': 'аудіокниги й дикторів',
+  'lumen.books.searchBooks': 'книжки й авторів',
+  'lumen.books.searchBooksButton': 'Шукати книжки',
+  'lumen.books.seeAll': 'Переглянути все',
+  'lumen.books.sort': 'Сортування',
+  'lumen.books.sort.fewestEditions': 'Найменше видань',
+  'lumen.books.sort.leastPopular': 'Найменш популярні',
+  'lumen.books.sort.lowestRated': 'З найнижчими оцінками',
+  'lumen.books.sort.mostEditions': 'Найбільше видань',
+  'lumen.books.sort.newest': 'Найновіші',
+  'lumen.books.sort.oldest': 'Найстаріші',
+  'lumen.books.sort.popular': 'Популярні',
+  'lumen.books.sort.random': 'У випадковому порядку',
+  'lumen.books.sort.rating': 'За оцінкою',
+  'lumen.books.sort.trending': 'У тренді',
+  'lumen.books.sortBy': 'Сортувати за…',
+  'lumen.books.topRated': 'З найвищими оцінками',
+  'lumen.books.viewAllSeriesResults': 'Усі результати для книжкових серій',
+  'lumen.browse.4k': '4K',
+  'lumen.browse.4kUnavailable': 'Огляд матеріалів у 4K недоступний',
+  'lumen.browse.all': 'Усі',
+  'lumen.browse.allLanguages': 'Усі мови',
+  'lumen.browse.allSoFar': 'Поки що це все',
+  'lumen.browse.any': 'Будь-які',
+  'lumen.browse.anyCountry': 'Будь-яка країна',
+  'lumen.browse.anyNetwork': 'Будь-яка телемережа',
+  'lumen.browse.anyRating': 'Будь-який рейтинг',
+  'lumen.browse.anyStatus': 'Будь-який статус',
+  'lumen.browse.applyFilters': 'Застосувати фільтри',
+  'lumen.browse.applyTitle': 'Застосувати назву',
+  'lumen.browse.availability': 'Доступність',
+  'lumen.browse.availabilityQuality': 'Доступна якість',
+  'lumen.browse.availabilitySettings': 'налаштування доступності',
+  'lumen.browse.browseBy': 'Перегляд за',
+  'lumen.browse.browseGenres': 'Огляд за жанрами',
+  'lumen.browse.checkedPopular':
+    'Перевірено найпопулярніші позиції в категорії «{media}»: {count}.',
+  'lumen.browse.clearFilters': 'Скинути фільтри огляду',
+  'lumen.browse.filters': 'Фільтри',
+  'lumen.browse.filtersDone': 'Показати результати',
+  'lumen.browse.removeFilter': 'Вилучити «{name}»',
+  'lumen.browse.notFilter': 'Без «{name}»',
+  'lumen.browse.activeFilters': 'Активні фільтри',
+  'lumen.filters.clearAll': 'Скинути все',
+  'lumen.search.someSourcesFailed': 'Деякі джерела не відповіли ({sources}).',
+  'lumen.search.source.books': 'Книжки',
+  'lumen.search.source.comics': 'Комікси',
+  'lumen.search.source.titles': 'Фільми, серіали й музика',
+  'lumen.search.source.some': 'деякі постачальники',
+  'lumen.detail.moreActions': 'Інші дії',
+  'lumen.detail.more': 'Більше',
+  'lumen.detail.close': 'Закрити',
+  'lumen.detail.showMore': 'Показати більше',
+  'lumen.detail.showLess': 'Показати менше',
+  'lumen.account.jumpTo': 'Перейти до',
+  'lumen.account.importLists': 'Імпортувати списки',
+  'lumen.me.importLists': 'Імпортувати списки',
+  'lumen.me.importListsHelp':
+    'Списки перегляду IMDb і полиці Goodreads та Hardcover',
+  'lumen.music.player.hearth': 'Застосунок Hearth',
+  'lumen.music.player.hearthHelp':
+    'Відкриває у застосунку Hearth на цьому телефоні.',
+  'lumen.music.backToDiscover': 'Назад до огляду',
+  'lumen.adminSettings.musicAppsTitle': 'Музичні застосунки',
+  'lumen.adminSettings.musicAppsHelp':
+    'Застосунки, які можна вибрати для відтворення музики. Aurral доступний лише за наявності налаштованого сервісу Aurral, а Hearth — лише на телефонах з Android. Якщо не ввімкнено жодного застосунку, кнопка «Відтворити» неактивна, але уривки пісень залишаються доступними.',
+  'lumen.adminSettings.musicDefaultApp': 'Типовий застосунок',
+  'lumen.adminSettings.youPageTitle': 'Сторінка «Ви»',
+  'lumen.adminSettings.youPageHelp':
+    'Визначає, що бачать на сторінці «Ви» користувачі без прав адміністратора. Адміністратори завжди бачать усе, тож ніхто не втратить доступ. Якщо приховати налаштування, для кожного користувача діятиме його збережений вибір, а якщо його немає — типове значення.',
+  'lumen.adminSettings.youPageHide': 'Приховати сторінку «Ви»',
+  'lumen.adminSettings.youPageHideHelp':
+    'На телефонах зникне вкладка «Ви». Пункти «Мій профіль» і «Вийти» залишаться в меню.',
+  'lumen.adminSettings.youPageShow': 'Показувати «{section}»',
+  'lumen.podcasts.followingFilter': 'Відстежуване',
+  'lumen.podcasts.filterAll': 'Усі',
+  'lumen.podcasts.filterFollowing': 'Відстежуване',
+  'lumen.podcasts.filterNotFollowing': 'Невідстежуване',
+  'lumen.podcasts.noneFollowed':
+    'Ви ще не відстежуєте жодного з цих подкастів.',
+  'lumen.podcasts.allFollowed': 'Ви вже відстежуєте всі подкасти тут.',
+  'lumen.browse.clearNetwork': 'Скинути фільтр «Телеканал: {name}»',
+  'lumen.browse.clearStudio': 'Скинути фільтр «Студія: {name}»',
+  'lumen.browse.clearSubjectTags': 'Скинути тематичні теги',
+  'lumen.browse.contentRating': 'Віковий рейтинг',
+  'lumen.browse.countries': 'країни',
+  'lumen.browse.countryOfOrigin': 'Країна походження',
+  'lumen.browse.excludeStatus': 'Виключити за статусом',
+  'lumen.browse.excludeStudio': 'Виключити студію',
+  'lumen.browse.filterByTitle': 'Фільтрувати за назвою',
+  'lumen.browse.follow': 'Відстежувати {name}',
+  'lumen.browse.genreArtwork': 'ілюстрації жанрів',
+  'lumen.browse.genres': 'жанри',
+  'lumen.browse.hd': 'HD',
+  'lumen.browse.libraryOrder': 'Порядок у медіатеці',
+  'lumen.browse.loadFailed': 'Не вдалося завантажити {what}',
+  'lumen.browse.loadMoreFailure': 'Не вдалося завантажити більше.',
+  'lumen.browse.loadingMore': 'Завантажуємо більше…',
+  'lumen.browse.loadingStreamingRegion': 'Завантажуємо регіон стримінгу…',
+  'lumen.browse.lookFurther': 'Шукати далі',
+  'lumen.browse.moreFilters': 'Більше фільтрів',
+  'lumen.browse.movieGenreHeading': 'Жанри фільмів',
+  'lumen.browse.movieHeading': 'Фільми',
+  'lumen.browse.network': 'Телеканал',
+  'lumen.browse.noGenres': 'Жанрів не знайдено.',
+  'lumen.browse.noneFoundYet': 'Поки нічого не знайдено',
+  'lumen.browse.notOnServer': 'Немає на {server}',
+  'lumen.browse.nothingHere': 'Тут нічого немає',
+  'lumen.browse.onServer': 'Є на {server}',
+  'lumen.browse.originalLanguage': 'Мова оригіналу',
+  'lumen.browse.originalLanguages': 'мови оригіналу',
+  'lumen.browse.productionStudios': 'Студії-виробники',
+  'lumen.browse.range.apply': 'Застосувати «{name}»',
+  'lumen.browse.range.clear': 'Скинути «{name}»',
+  'lumen.browse.range.dates.high': 'Вийшло не пізніше',
+  'lumen.browse.range.dates.label': 'Фільтр за датою виходу',
+  'lumen.browse.range.dates.low': 'Вийшло не раніше',
+  'lumen.browse.range.dates.name': 'Дати виходу',
+  'lumen.browse.range.from': 'Від',
+  'lumen.browse.range.invalidOrder': 'Нижня межа не може перевищувати верхню.',
+  'lumen.browse.range.invalidSavedDate':
+    'Збережений фільтр за датою містить некоректну дату. Введіть коректну дату або скиньте фільтр.',
+  'lumen.browse.range.rating.high': 'Максимальна оцінка',
+  'lumen.browse.range.rating.label': 'Фільтр за оцінкою TMDB',
+  'lumen.browse.range.rating.low': 'Мінімальна оцінка',
+  'lumen.browse.range.rating.name': 'Оцінка',
+  'lumen.browse.range.runtime.high': 'Максимальна тривалість (хв)',
+  'lumen.browse.range.runtime.label': 'Фільтр за тривалістю',
+  'lumen.browse.range.runtime.low': 'Мінімальна тривалість (хв)',
+  'lumen.browse.range.runtime.name': 'Тривалість',
+  'lumen.browse.range.to': 'до',
+  'lumen.browse.range.toPlaceholder': 'До',
+  'lumen.browse.range.votes.high': 'Максимальна кількість голосів',
+  'lumen.browse.range.votes.label': 'Фільтр за кількістю голосів у TMDB',
+  'lumen.browse.range.votes.low': 'Мінімальна кількість голосів',
+  'lumen.browse.range.votes.name': 'Кількість голосів',
+  'lumen.browse.ratingRange': 'Від {low} до {high}',
+  'lumen.browse.searchMovies': 'Шукати фільми…',
+  'lumen.browse.searchSeries': 'Шукати серіали…',
+  'lumen.browse.seriesGenreHeading': 'Жанри серіалів',
+  'lumen.browse.seriesHeading': 'Серіали',
+  'lumen.browse.seriesStatus': 'Статус серіалу',
+  'lumen.browse.seriesStatusOption.0': 'Продовжується',
+  'lumen.browse.seriesStatusOption.1': 'Заплановано',
+  'lumen.browse.seriesStatusOption.2': 'У виробництві',
+  'lumen.browse.seriesStatusOption.3': 'Завершено',
+  'lumen.browse.seriesStatusOption.4': 'Скасовано',
+  'lumen.browse.seriesStatusOption.5': 'Пілотний епізод',
+  'lumen.browse.showHdResults': 'Показувати результати в HD',
+  'lumen.browse.sort': 'Сортування',
+  'lumen.browse.sortOption.earliestReleaseDate': 'Від найранішої дати виходу',
+  'lumen.browse.sortOption.fewestVotes': 'Від найменшої кількості голосів',
+  'lumen.browse.sortOption.highestRevenue': 'Від найбільших зборів',
+  'lumen.browse.sortOption.latestReleaseDate': 'Від найпізнішої дати виходу',
+  'lumen.browse.sortOption.leastPopular': 'Від найменш популярних',
+  'lumen.browse.sortOption.lowestRated': 'Від найнижчої оцінки',
+  'lumen.browse.sortOption.lowestRevenue': 'Від найменших зборів',
+  'lumen.browse.sortOption.mostVotes': 'Від найбільшої кількості голосів',
+  'lumen.browse.sortOption.newest': 'Спочатку найновіші',
+  'lumen.browse.sortOption.oldest': 'Спочатку найстаріші',
+  'lumen.browse.sortOption.popular': 'Популярні',
+  'lumen.browse.sortOption.titleAZ': 'Оригінальна назва: A–Z',
+  'lumen.browse.sortOption.titleZA': 'Оригінальна назва: Z–A',
+  'lumen.browse.sortOption.topRated': 'Найвищий рейтинг',
+  'lumen.browse.streamingServices': 'Стримінгові сервіси',
+  'lumen.browse.subjectTags': 'Тематичні мітки',
+  'lumen.browse.subtitle.hoverOneClick':
+    'Наведіть курсор на постер, щоб надіслати запит одним кліком.',
+  'lumen.browse.subtitle.hoverRequest':
+    'Наведіть курсор на постер, щоб надіслати запит.',
+  'lumen.browse.subtitle.openPoster': 'Відкрийте постер, щоб надіслати запит.',
+  'lumen.browse.subtitle.selectedSeasons':
+    'Виберіть потрібні сезони на сторінці кожного серіалу.',
+  'lumen.browse.subtitle.serverAvailability':
+    'Усе, що є на {server}, позначено зеленою галочкою.',
+  'lumen.browse.subtitle.tapOneTap':
+    'Торкніться + на постері, щоб надіслати запит одним дотиком.',
+  'lumen.browse.subtitle.tapRequest':
+    'Торкніться + на постері, щоб надіслати запит.',
+  'lumen.browse.subtitle.wholeSeries':
+    'Запит охоплює весь серіал. Потрібні лише окремі сезони? Зніміть позначки з непотрібних сезонів на сторінці серіалу.',
+  'lumen.browse.title': 'Назва',
+  'lumen.browse.tryFilters': 'Спробуйте змінити фільтри.',
+  'lumen.browse.useSavedDefault': 'Застосувати збережене типове значення',
+  'lumen.bulkBooks.advancedOptions': 'Розширені параметри запиту',
+  'lumen.bulkBooks.audiobook': 'Аудіокнига',
+  'lumen.bulkBooks.bookService': 'Книжковий сервіс',
+  'lumen.bulkBooks.bookServices': 'книжкові сервіси',
+  'lumen.bulkBooks.close': 'Закрити',
+  'lumen.bulkBooks.ebook': 'Електронна книжка',
+  'lumen.bulkBooks.format': 'Формат',
+  'lumen.bulkBooks.ineligible': 'У бібліотеці, уже в запитах або заблоковано',
+  'lumen.bulkBooks.loadMore': 'Завантажити ще книжки',
+  'lumen.bulkBooks.loadMoreFailure': 'Не вдалося завантажити більше книжок.',
+  'lumen.bulkBooks.loadingServiceOptions':
+    'Завантаження параметрів книжкового сервісу…',
+  'lumen.bulkBooks.me': 'Я',
+  'lumen.bulkBooks.metadataProfile': 'Профіль метаданих',
+  'lumen.bulkBooks.optionsLoadFailed':
+    'Не вдалося завантажити параметри запиту на книжки.',
+  'lumen.bulkBooks.qualityProfile': 'Профіль якості',
+  'lumen.bulkBooks.requestAs': 'Запит від імені',
+  'lumen.bulkBooks.requestTags': 'Мітки запиту',
+  'lumen.bulkBooks.resultSummary':
+    'Запитано: {created}, пропущено: {skipped}, не вдалося запитати: {failed}.',
+  'lumen.bulkBooks.rootFolder': 'Коренева папка',
+  'lumen.bulkBooks.selectedCount': 'Вибрано {selected} з {limit}',
+  'lumen.bulkBooks.serviceOptions': 'параметри книжкового сервісу',
+  'lumen.bulkBooks.submit': 'Запитати вибрані книжки',
+  'lumen.bulkBooks.submitFailure': 'Не вдалося надіслати груповий запит.',
+  'lumen.bulkBooks.title': 'Запросити книжки',
+  'lumen.bulkBooks.useDefault': 'Використати типове значення',
+  'lumen.calendar.allMonitored': 'Усі відстежувані випуски',
+  'lumen.calendar.allSources': 'усі джерела випусків',
+  'lumen.calendar.audiobook': 'Аудіокнижка',
+  'lumen.calendar.available': 'Доступно',
+  'lumen.calendar.category.game': 'Гра для ПК',
+  'lumen.calendar.category.modern': 'Емуляція сучасних ігор',
+  'lumen.calendar.category.retro': 'Емуляція ретроігор',
+  'lumen.calendar.changedFrom':
+    'Дату змінено з {previous} на {date} ({changed}).',
+  'lumen.calendar.changedTo': 'на {date} ({changed})',
+  'lumen.calendar.dateType.albumRelease': 'Вихід альбому',
+  'lumen.calendar.dateType.bookRelease': 'Вихід книжки',
+  'lumen.calendar.dateType.digitalRelease': 'Цифровий випуск',
+  'lumen.calendar.dateType.episodeRelease': 'Вихід епізоду',
+  'lumen.calendar.dateType.gameRelease': 'Вихід гри',
+  'lumen.calendar.dateType.issueRelease': 'Вихід номера',
+  'lumen.calendar.dateType.physicalRelease': 'Випуск на фізичному носії',
+  'lumen.calendar.dateType.theatricalRelease': 'Вихід у кінотеатрах',
+  'lumen.calendar.description':
+    'Майбутні випуски фільмів, серіалів, музики, книжок, коміксів, журналів, ігор для ПК та ігор для емуляції за даними ваших сервісів завантаження.',
+  'lumen.calendar.episode': 'Сезон {season}, епізод {episode}',
+  'lumen.calendar.filters': 'Фільтри календаря',
+  'lumen.calendar.includeUnmonitored':
+    'Показувати також невідстежувані матеріали',
+  'lumen.calendar.invalidResponse':
+    'Некоректна відповідь від календаря випусків.',
+  'lumen.calendar.loading': 'Завантаження випусків…',
+  'lumen.calendar.media.albums': 'Музичні альбоми',
+  'lumen.calendar.media.allMedia': 'Усі медіа',
+  'lumen.calendar.media.books': 'Книжки',
+  'lumen.calendar.media.comics': 'Комікси',
+  'lumen.calendar.media.games': 'Ігри й емуляція',
+  'lumen.calendar.media.magazines': 'Журнали',
+  'lumen.calendar.media.movies': 'Фільми',
+  'lumen.calendar.media.series': 'Серіали',
+  'lumen.calendar.mediaType': 'Тип медіа',
+  'lumen.calendar.month': 'Місяць',
+  'lumen.calendar.myRequests': 'Мої запити',
+  'lumen.calendar.nextMonth': 'Наступний місяць',
+  'lumen.calendar.noMatches':
+    'За вибраний місяць і в межах вибірки випусків не знайдено.',
+  'lumen.calendar.noReturned':
+    'Джерела, які відповіли, не повернули жодного випуску.',
+  'lumen.calendar.partialSources':
+    'Не вдалося зв’язатися з деякими джерелами. Їхні випуски можуть не відображатися.',
+  'lumen.calendar.partialTitle':
+    'Не вдалося підключитися до деяких джерел релізів.',
+  'lumen.calendar.partialBody': 'Релізи з цих джерел можуть не відображатися.',
+  'lumen.calendar.previousMonth': 'Попередній місяць',
+  'lumen.calendar.releases': 'релізи',
+  'lumen.calendar.requestedFor': 'Запит для платформи {platform} надіслано',
+  'lumen.calendar.retryFailed':
+    'Не вдалося повторити спробу: {error} Показано попередні результати.',
+  'lumen.calendar.scope': 'Охоплення',
+  'lumen.calendar.showMore': 'Показати більше релізів',
+  'lumen.calendar.title': 'Календар релізів',
+  'lumen.calendar.truncated':
+    'Досягнуто ліміту результатів. Виберіть тип медіа, щоб побачити більше релізів.',
+  'lumen.calendar.upcoming': 'Майбутні релізи',
+  'lumen.cards.titleView': 'Показ назв',
+  'lumen.cards.titleViewAction': '{view}: {action}',
+  'lumen.cards.titleViewAlways': 'Завжди показувати назви на постерах',
+  'lumen.cards.titleViewOnHover':
+    'Показувати назви на постерах під час наведення або фокусування',
+  'lumen.cards.outOn': 'Вихід: {date}',
+  'lumen.cards.requestEarly': 'Запитати заздалегідь',
+  'lumen.cards.ebook': 'електронна книжка',
+  'lumen.cards.audiobook': 'аудіокнига',
+  'lumen.cards.requestFormat': 'Запитати: {format}',
+  'lumen.cards.requestAnyway': 'Усе одно надіслати запит',
+  'lumen.cards.bookRequested': 'Запит надіслано: {title} · {format}',
+  'lumen.cards.requestBookAnywayLabel':
+    'Усе одно надіслати запит на «{title}»: невідомо, чи є книжка в бібліотеці',
+  'lumen.cards.requestBookFormatLabel': 'Запитати «{title}» ({format})',
+  'lumen.cards.listen': 'Слухати',
+  'lumen.cards.read': 'Читати',
+  'lumen.cards.chooseNarrator': 'Вибрати читця',
+  'lumen.requestSummary.season': 'Сезон {numbers}',
+  'lumen.requestSummary.seasons': 'Сезони {numbers}',
+  'lumen.requestSummary.title4k': '{title} у 4K',
+  'lumen.requestSummary.requestedSeasons':
+    'Запит надіслано: {title} · {seasons}',
+  'lumen.requestSummary.submitted': 'Запит на «{title}» надіслано',
+  'lumen.requestSummary.approvalRequested':
+    'Надіслано запит на схвалення для «{title}»',
+  'lumen.requestSummary.movieRequested': 'Запит надіслано: {title}',
+  'lumen.requestSummary.movieRequested4k': 'Запит надіслано: {title} у 4K',
+  'lumen.requestSummary.episodesRequested':
+    'Надіслано запит на епізоди «{title}»',
+  'lumen.category.adminHelp':
+    'Адміністратор може ввімкнути цю категорію в SeerrNG: Налаштування › Загальні › Категорії медіа.',
+  'lumen.category.backDiscover': 'Назад до огляду',
+  'lumen.category.disabledForAccount':
+    'Цю категорію вимкнено для вашого облікового запису.',
+  'lumen.clientTokens.access': 'Доступ',
+  'lumen.clientTokens.copied': 'Токен скопійовано.',
+  'lumen.clientTokens.copyFailure': 'Скопіюйте токен із поля вручну.',
+  'lumen.clientTokens.copyToken': 'Скопіювати токен',
+  'lumen.clientTokens.createFailure':
+    'Не вдалося підтвердити створення токена. Перш ніж повторити спробу, перевірте список токенів.',
+  'lumen.clientTokens.createToken': 'Створити токен',
+  'lumen.clientTokens.day': '{count} день',
+  'lumen.clientTokens.days': '{count} дн.',
+  'lumen.clientTokens.description':
+    'Підключіть клієнт із правами вашого облікового запису на огляд або подання запитів. Можна мати до десяти токенів, термін дії яких ще не минув. Зміна пароля робить їх недійсними.',
+  'lumen.clientTokens.discover': 'Огляд',
+  'lumen.clientTokens.discoverAndRequest': 'Огляд і запити',
+  'lumen.clientTokens.discoverOnly': 'Лише огляд',
+  'lumen.clientTokens.dismissToken': 'Закрити',
+  'lumen.clientTokens.empty': 'Токенів клієнтів ще немає.',
+  'lumen.clientTokens.expired': 'Термін дії минув',
+  'lumen.clientTokens.expires': 'Дійсний до',
+  'lumen.clientTokens.expiresAfter': 'Термін дії',
+  'lumen.clientTokens.keepToken': 'Залишити токен',
+  'lumen.clientTokens.limitReached':
+    'Перш ніж створити новий токен, відкличте один із наявних токенів клієнтів.',
+  'lumen.clientTokens.loadFailureTitle':
+    'Не вдалося завантажити токени клієнтів',
+  'lumen.clientTokens.loadForbidden': 'У вас немає дозволу на цю дію.',
+  'lumen.clientTokens.loadNetworkFailure':
+    'Не вдалося з’єднатися із сервером. Перевірте з’єднання та спробуйте ще раз.',
+  'lumen.clientTokens.loadOffline':
+    'Ви не в мережі. Перевірте з’єднання та спробуйте ще раз.',
+  'lumen.clientTokens.loadRateLimited':
+    'Надто багато запитів до сервера. Зачекайте хвилину й спробуйте ще раз.',
+  'lumen.clientTokens.loadServerFailure':
+    'Сталася помилка на сервері. Спробуйте ще раз за мить.',
+  'lumen.clientTokens.loadSessionExpired':
+    'Ваш сеанс завершився. Увійдіть знову.',
+  'lumen.clientTokens.loadTimeout':
+    'Сервер не відповів вчасно. Спробуйте ще раз.',
+  'lumen.clientTokens.loadUnknownFailure': 'Не вдалося завантажити',
+  'lumen.clientTokens.loading': 'Завантаження токенів клієнтів…',
+  'lumen.clientTokens.newToken': 'Новий токен',
+  'lumen.clientTokens.newTokenLabel': 'Новий токен клієнта',
+  'lumen.clientTokens.request': 'Запити',
+  'lumen.clientTokens.requestOnly': 'Лише запити',
+  'lumen.clientTokens.retry': 'Спробувати ще раз',
+  'lumen.clientTokens.revoke': 'Відкликати',
+  'lumen.clientTokens.revokeBody':
+    'Доступ за токеном «{name}» буде негайно припинено.',
+  'lumen.clientTokens.revokeFailure':
+    'Не вдалося підтвердити відкликання. Перш ніж повторити спробу, оновіть список.',
+  'lumen.clientTokens.revokeNamed': 'Відкликати токен «{name}»',
+  'lumen.clientTokens.revokeTitle': 'Відкликати цей токен?',
+  'lumen.clientTokens.revokeToken': 'Відкликати токен',
+  'lumen.clientTokens.revoked': 'Токен відкликано.',
+  'lumen.clientTokens.secretShownOnce':
+    'Скопіюйте цей токен зараз. SeerrNG показує його лише раз.',
+  'lumen.clientTokens.title': 'Клієнтські токени',
+  'lumen.clientTokens.tokenName': 'Назва токена',
+  'lumen.clientTokens.yourTokens': 'Ваші токени',
+  'lumen.collectors.description':
+    'Релізи, якими діляться колекціонери, за якими ви стежите. Біля кожного релізу вказано, чому він тут з’явився.',
+  'lumen.collectors.empty':
+    'Колекціонери, за якими ви стежите, ще нічим не поділилися.',
+  'lumen.collectors.followArtist': 'Стежити за релізами виконавця',
+  'lumen.collectors.followFailed': 'Не вдалося почати стежити за виконавцем.',
+  'lumen.collectors.followNotConfirmed': 'Підписку не підтверджено.',
+  'lumen.collectors.followedNotice': 'Ви тепер стежите за виконавцем.',
+  'lumen.collectors.following': 'Відстежуване',
+  'lumen.collectors.followingProgress': 'Оформлюємо підписку…',
+  'lumen.collectors.noAlbum': 'Не знайдено відповідного альбому в каталозі',
+  'lumen.collectors.openAlbum': 'Відкрити альбом',
+  'lumen.collectors.openSettings': 'Відкрити налаштування Soulseek',
+  'lumen.collectors.sharedMany': 'Поділилися довірені колекціонери: {count}',
+  'lumen.collectors.sharedOne': 'Поділився {count} довірений колекціонер',
+  'lumen.collectors.title': 'Добірки колекціонерів',
+  'lumen.collectors.unavailable':
+    'Для добірок колекціонерів потрібен slskdN з увімкненою соціальною федерацією. Адміністратор може підключити його в розділі «Налаштування → Сервіси».',
+  'lumen.collectors.what': 'добірки колекціонерів',
+  'lumen.common.request': 'Запитати',
+  'lumen.common.requestFailed': 'Не вдалося надіслати запит.',
+  'lumen.common.requestSubmitted': 'Запит надіслано.',
+  'lumen.common.retry': 'Спробувати ще раз',
+  'lumen.detail.advancedOptions': 'Додаткові параметри запиту',
+  'lumen.detail.confirmPinFailure':
+    'Не вдалося підтвердити збережене налаштування «{preference}».',
+  'lumen.detail.creditPreference': 'титри',
+  'lumen.detail.crew': 'Знімальна група',
+  'lumen.detail.default': 'типово',
+  'lumen.detail.folder': 'Папка',
+  'lumen.detail.ignoreQuota': 'Ігнорувати ліміт запитів',
+  'lumen.detail.keepOpen': 'Не згортати «{label}»',
+  'lumen.detail.loadMovie': 'Не вдалося завантажити цей фільм',
+  'lumen.detail.loadSeries': 'Не вдалося завантажити цей серіал',
+  'lumen.detail.movieDetails': 'Відомості про фільм',
+  'lumen.detail.movieDetailsPreference': 'відомості про фільм',
+  'lumen.movie.collection': 'Колекція',
+  'lumen.movie.collectionSize': 'Фільмів у колекції: {count}',
+  'lumen.movie.collectionLoading': 'Завантажуємо відомості про колекцію…',
+  'lumen.movie.collectionLoadFailed':
+    'Не вдалося завантажити відомості про колекцію.',
+  'lumen.detail.tvDetails': 'Відомості про серіал',
+  'lumen.detail.tvDetailsPreference': 'відомості про серіал',
+  'lumen.detail.bookDetails': 'Відомості про книжку',
+  'lumen.detail.bookDetailsPreference': 'відомості про книжку',
+  'lumen.detail.albumDetails': 'Відомості про альбом',
+  'lumen.detail.albumDetailsPreference': 'відомості про альбом',
+  'lumen.detail.artistListPreference': 'список виконавців',
+  'lumen.detail.collectionPreference': 'колекція',
+  'lumen.bookDetail.collectionTitle': 'Колекція',
+  'lumen.bookDetail.collectionSize': 'Книжок у колекції: {count}',
+  'lumen.bookDetail.loadingCollection': 'Завантаження колекції…',
+  'lumen.detail.languageProfile': 'Мовний профіль',
+  'lumen.detail.loadingServers': 'Завантаження серверів…',
+  'lumen.detail.me': 'Я',
+  'lumen.detail.metadataLanguage': 'Мова метаданих',
+  'lumen.detail.noCredits': 'Немає відомостей про учасників.',
+  'lumen.detail.noServer':
+    'Немає доступного сервера {service}; SeerrNG використовує типові налаштування.',
+  'lumen.detail.noSubjectTags': 'Немає тематичних міток.',
+  'lumen.detail.overview': 'Опис',
+  'lumen.detail.overviewUnavailable': 'Опис недоступний',
+  'lumen.detail.overviewPreference': 'опис',
+  'lumen.detail.openFullCast': 'Усі актори',
+  'lumen.detail.openFullCrew': 'Уся знімальна група',
+  'lumen.detail.quality': 'Якість',
+  'lumen.detail.requestAs': 'Запит від імені',
+  'lumen.detail.requestTags': 'Мітки запиту',
+  'lumen.detail.savePinFailure':
+    'Не вдалося зберегти налаштування «{preference}». Спробуйте ще раз.',
+  'lumen.detail.seasonOrder': 'Порядок сезонів',
+  'lumen.detail.server': 'Сервер',
+  'lumen.detail.showAllCredits': 'Показати всіх учасників ({count})',
+  'lumen.detail.showFewerCredits': 'Показати менше учасників',
+  'lumen.detail.showSubjectTags': 'Показати тематичні мітки',
+  'lumen.detail.sonarrDefault': 'Типове значення Sonarr',
+  'lumen.detail.starring': 'У головних ролях',
+  'lumen.detail.subjectTagPreference': 'тематична мітка',
+  'lumen.detail.subjectTags': 'Тематичні мітки',
+  'lumen.detail.trailer': 'Трейлер',
+  'lumen.discover.added': 'Додано {date}',
+  'lumen.discover.browseByGenre': 'Огляд за жанрами',
+  'lumen.discover.discoverTitles': 'Знайти щось нове',
+  'lumen.discover.newOn': 'Новинки на {server}',
+  'lumen.discover.noPopularTitles': 'Немає доступних популярних матеріалів',
+  'lumen.discover.popularBooks': 'Популярні книжки',
+  'lumen.discover.searchVideo': 'Фільми й серіали…',
+  'lumen.discover.shelfLoadFailed': 'Не вдалося завантажити цю добірку',
+  'lumen.discover.trending': 'У тренді',
+  'lumen.discover.trendingThisWeek': 'У тренді цього тижня',
+  'lumen.discoveryAccounts.accountsWhat':
+    'облікові записи сервісів відстеження',
+  'lumen.discoveryAccounts.allowWrites': 'Дозволити запис даних у {provider}',
+  'lumen.discoveryAccounts.anilistIncomplete':
+    'Авторизацію в AniList не завершено.',
+  'lumen.discoveryAccounts.applicationUrl':
+    'Щоб підключити Trakt, відкрийте Lumen за URL-адресою, указаною для SeerrNG у налаштуваннях.',
+  'lumen.discoveryAccounts.askAdministrator':
+    'Попросіть адміністратора SeerrNG налаштувати інтеграцію.',
+  'lumen.discoveryAccounts.authorizationCode': 'Код авторизації {provider}',
+  'lumen.discoveryAccounts.authorizeProvider': 'Авторизуватися в {provider}',
+  'lumen.discoveryAccounts.cancel': 'Скасувати',
+  'lumen.discoveryAccounts.cancelConnection':
+    'Скасувати підключення до {provider}',
+  'lumen.discoveryAccounts.completeConnection':
+    'Завершити підключення до {provider}',
+  'lumen.discoveryAccounts.configurationWhat':
+    'налаштування сервісу відстеження',
+  'lumen.discoveryAccounts.connect': 'Підключити {provider}',
+  'lumen.discoveryAccounts.connectFailure': 'Не вдалося підключити {provider}.',
+  'lumen.discoveryAccounts.disconnectBody':
+    'SeerrNG більше не використовуватиме цей обліковий запис сервісу відстеження.',
+  'lumen.discoveryAccounts.disconnectConfirm': 'Від’єднати',
+  'lumen.discoveryAccounts.disconnectProvider': 'Від’єднати {provider}',
+  'lumen.discoveryAccounts.disconnectTitle': 'Від’єднати {provider}?',
+  'lumen.discoveryAccounts.empty':
+    'Жодного облікового запису сервісів відстеження не підключено.',
+  'lumen.discoveryAccounts.errorNetwork':
+    'Не вдалося з’єднатися із сервером. Перевірте підключення й спробуйте ще раз.',
+  'lumen.discoveryAccounts.errorOffline':
+    'Ви не в мережі. Перевірте підключення й спробуйте ще раз.',
+  'lumen.discoveryAccounts.errorPermission': 'У вас немає дозволу на цю дію.',
+  'lumen.discoveryAccounts.errorRateLimit':
+    'Забагато запитів. Зачекайте хвилину й спробуйте ще раз.',
+  'lumen.discoveryAccounts.errorServer':
+    'На сервері сталася помилка. Спробуйте ще раз за мить.',
+  'lumen.discoveryAccounts.errorSession': 'Сеанс завершився. Увійдіть знову.',
+  'lumen.discoveryAccounts.errorTimeout':
+    'Сервер не відповів вчасно. Спробуйте ще раз.',
+  'lumen.discoveryAccounts.heading': 'Облікові записи сервісів відстеження',
+  'lumen.discoveryAccounts.invalidAniListLink':
+    'Недійсне посилання для авторизації в AniList.',
+  'lumen.discoveryAccounts.invalidResponse':
+    'Некоректна відповідь щодо облікового запису сервісу відстеження.',
+  'lumen.discoveryAccounts.invalidSimklCode': 'Недійсний код пристрою Simkl.',
+  'lumen.discoveryAccounts.invalidTraktLink':
+    'Недійсне посилання для авторизації в Trakt.',
+  'lumen.discoveryAccounts.keepConnected': 'Не від’єднувати',
+  'lumen.discoveryAccounts.loading':
+    'Завантаження облікових записів сервісів відстеження…',
+  'lumen.discoveryAccounts.openDiscoverySettings':
+    'Відкрити налаштування огляду',
+  'lumen.discoveryAccounts.providerUpdateFailure':
+    'Не вдалося оновити обліковий запис для відстеження.',
+  'lumen.discoveryAccounts.reconnect': 'Підключити {provider} знову',
+  'lumen.discoveryAccounts.setupRequiredPlural':
+    'Перед підключенням потрібно налаштувати ці сервіси: {providers}.',
+  'lumen.discoveryAccounts.setupRequiredSingular':
+    'Перед підключенням потрібно налаштувати сервіс {providers}.',
+  'lumen.discoveryAccounts.simklExpired':
+    'Термін авторизації в Simkl минув. Почніть знову, щоб отримати новий код.',
+  'lumen.discoveryAccounts.simklInstruction':
+    'Введіть код {code} у Simkl. Він дійсний до {time}.',
+  'lumen.discoveryAccounts.startFailure':
+    'Не вдалося розпочати авторизацію в {provider}.',
+  'lumen.discoveryAccounts.traktDenied': 'Авторизацію в Trakt відхилено.',
+  'lumen.discoveryAccounts.traktExpired':
+    'Термін авторизації в Trakt минув. Почніть знову.',
+  'lumen.discoveryAccounts.traktIncomplete':
+    'Авторизацію в Trakt не завершено.',
+  'lumen.discoveryRegions.any.language': 'Будь-яка мова',
+  'lumen.discoveryRegions.any.region': 'Будь-який регіон',
+  'lumen.discoveryRegions.confirmFailure':
+    'Не вдалося підтвердити збережені налаштування огляду.',
+  'lumen.discoveryRegions.field.blocklistLanguage':
+    'Мова для списку блокування',
+  'lumen.discoveryRegions.field.blocklistRegion':
+    'Регіон для списку блокування',
+  'lumen.discoveryRegions.field.discoverRegion': 'Регіон огляду',
+  'lumen.discoveryRegions.field.originalLanguage': 'Мова оригіналу',
+  'lumen.discoveryRegions.field.streamingRegion': 'Регіон потокових сервісів',
+  'lumen.discoveryRegions.languages': 'мови',
+  'lumen.discoveryRegions.loading': 'Завантаження налаштувань регіонів огляду…',
+  'lumen.discoveryRegions.regions': 'Регіони',
+  'lumen.discoveryRegions.save': 'Зберегти налаштування регіонів огляду',
+  'lumen.discoveryRegions.saveFailure':
+    'Не вдалося зберегти налаштування регіонів огляду.',
+  'lumen.discoveryRegions.saved': 'Налаштування регіонів огляду збережено.',
+  'lumen.discoveryRegions.settings': 'налаштування регіонів огляду',
+  'lumen.discoveryRegions.title': 'Регіони й мови огляду',
+  'lumen.discoveryRegions.visibility.hideAvailable':
+    'Приховувати доступні матеріали',
+  'lumen.discoveryRegions.visibility.hideBlocklisted':
+    'Приховувати заблоковані матеріали від користувачів, які керують списком блокування',
+  'lumen.discoveryRegions.visibility.hideRequested':
+    'Приховувати матеріали, на які вже є запити',
+  'lumen.discoveryRegions.visibility.includeAdult':
+    'Показувати матеріали для дорослих у пошуку й огляді TMDB',
+  'lumen.downloads.actionFailed':
+    'Не вдалося підтвердити дію: {message} Перш ніж повторити спробу, перевірте поточне попередження.',
+  'lumen.downloads.page': 'Сторінка {page}',
+  'lumen.downloads.previewFailed':
+    'Не вдалося відкрити попередній перегляд цих файлів.',
+  'lumen.downloads.previewLoading':
+    'Завантаження попереднього перегляду файлів…',
+  'lumen.downloads.searchFailed':
+    'Не вдалося виконати пошук у бібліотеці цього сервісу.',
+  'lumen.error.loadFailed': 'Не вдалося завантажити цей вміст.',
+  'lumen.error.loadWhat': 'Не вдалося завантажити {what}',
+  'lumen.error.what.gameContent': 'видання ігор і доповнення до них',
+  'lumen.error.what.movieProviders': 'сервіси перегляду фільмів',
+  'lumen.error.what.seriesProviders': 'сервіси перегляду серіалів',
+  'lumen.error.what.thisPage': 'ця сторінка',
+  'lumen.error.what.platformMatches': 'збіги платформ',
+  'lumen.error.what.sportarrIntegration': 'інтеграція зі Sportarr',
+  'lumen.error.what.setupSettings': 'параметри налаштування',
+  'lumen.error.what.setup': 'налаштування',
+  'lumen.error.what.accessRequests': 'запити на доступ до ТБ',
+  'lumen.error.noPermission': 'У вас немає дозволу на цю дію.',
+  'lumen.error.offline':
+    'Ви не в мережі. Перевірте з’єднання й спробуйте ще раз.',
+  'lumen.error.rateLimited':
+    'Забагато запитів. Зачекайте хвилину й спробуйте ще раз.',
+  'lumen.error.requestFailed': 'Не вдалося виконати запит. Спробуйте ще раз.',
+  'lumen.error.serverProblem':
+    'На сервері виникла проблема. Спробуйте ще раз за мить.',
+  'lumen.error.serverUnreachable':
+    'Не вдалося з’єднатися із сервером. Перевірте з’єднання й спробуйте ще раз.',
+  'lumen.error.sessionEnded': 'Ваш сеанс завершився. Увійдіть знову.',
+  'lumen.error.timeout': 'Сервер не відповів вчасно. Спробуйте ще раз.',
+  'lumen.pageBoundary.body':
+    'Решта Lumen працює. Спробуйте ще раз або перейдіть на іншу сторінку.',
+  'lumen.pageBoundary.reload': 'Перезавантажити',
+  'lumen.pageBoundary.title': 'На цій сторінці щось пішло не так',
+  'lumen.followButton.follow': 'Відстежувати',
+  'lumen.followButton.followFutureVolumes': 'Відстежувати майбутні томи',
+  'lumen.followButton.followNarrator': 'Відстежувати: {name}',
+  'lumen.followButton.followStoryExpansions': 'Відстежувати сюжетні доповнення',
+  'lumen.followButton.following': 'Відстежуване',
+  'lumen.followButton.confirmFailure':
+    'Не вдалося підтвердити зміну статусу відстеження. Перезавантажте сторінку й спробуйте ще раз.',
+  'lumen.followButton.statusRefreshed':
+    'Статус відстеження оновлено. Перевірте, яка дія тепер доступна.',
+  'lumen.followButton.retryStatus': 'Перевірити статус відстеження ще раз',
+  'lumen.followButton.updateFailed': 'Не вдалося оновити статус відстеження',
+  'lumen.following.accessRequired':
+    'Щоб користуватися розділом «Відстежуване», потрібен дозвіл на створення запитів.',
+  'lumen.following.description':
+    'Персональна добірка новин про людей, продакшн-компанії, телемережі, жанри, оповідачів, серіали, ігри, виконавців і проєкти, які ви відстежуєте. У кожній новині зазначено, чому вона з’явилася.',
+  'lumen.following.from': 'Джерело: {subject}',
+  'lumen.following.howBody':
+    'Натисніть «Відстежувати» на сторінці людини, продакшн-компанії, телемережі, жанру, оповідача, серіалу, гри, виконавця або проєкту патчів. Під час першої перевірки може з’явитися до трьох майбутніх релізів кожного типу медіа. Наступні перевірки додають нові позиції, які нещодавно вийшли або ще готуються до випуску. SeerrNG перевіряє оновлення приблизно кожні 30 хвилин. Зазначена дата виходу не гарантує наявності в медіатеці. Запити від вашого імені створюються лише тоді, коли ввімкнено функцію «Запитувати автоматично», доступну лише для книжок.',
+  'lumen.following.howHeading': 'Як працює відстеження',
+  'lumen.following.loadingSubscriptions': 'Завантаження підписок…',
+  'lumen.following.loadingUpdates': 'Завантаження оновлень…',
+  'lumen.following.markAllSeen': 'Позначити всі як переглянуті ({count})',
+  'lumen.following.markSeen': 'Позначити як переглянуте: {title}',
+  'lumen.following.markSeenButton': 'Позначити як переглянуте',
+  'lumen.following.nextPage': 'Наступна сторінка',
+  'lumen.following.noSubscriptions': 'Ви ще нічого не відстежуєте.',
+  'lumen.following.noUpdates': 'На цій сторінці немає оновлень.',
+  'lumen.following.empty': 'Для відстежуваного поки немає оновлень.',
+  'lumen.following.notifyMe': 'Сповістити мене',
+  'lumen.following.previousPage': 'Попередня сторінка',
+  'lumen.following.reason.collectorsAreSharing':
+    'Колекціонери, яких ви відстежуєте, діляться твором «{title}».',
+  'lumen.following.reason.fullCastProduction':
+    'Є версія «{title}» у виконанні повного акторського складу.',
+  'lumen.following.reason.newArtistRelease':
+    'У виконавця {artist} вийшов реліз «{title}».',
+  'lumen.following.reason.newBookByAuthor':
+    'У автора {author} новий твір: «{title}».',
+  'lumen.following.reason.newBookByNarrator':
+    'Нову аудіокнигу «{title}» озвучує {narrator}.',
+  'lumen.following.reason.newExpansion':
+    'Новий вміст для гри «{game}»: «{title}».',
+  'lumen.following.reason.newFranchiseRelation':
+    'Новий зв’язок у франшизі «{franchise}»: {relation}.',
+  'lumen.following.reason.newNarrationAvailable':
+    'Є інша озвучка «{title}»: {narrators}.',
+  'lumen.following.reason.newPatchVersion':
+    '{project} {version} доступний для гри «{game}».',
+  'lumen.following.reason.newVideoTitle':
+    'Новий фільм або серіал, пов’язаний із «{subject}»: «{title}» ({date}).',
+  'lumen.following.reason.newVolumeReleased':
+    'Вийшов новий том серії «{series}» мовою {language}: «{title}».',
+  'lumen.following.reason.nextVolumeAnnounced':
+    'Анонсовано наступний том серії «{series}» мовою {language}: «{title}».',
+  'lumen.following.reason.savedDiscoveryMatch':
+    'Новий збіг за збереженим пошуком «{discovery}»: {attributes}.',
+  'lumen.following.reason.upcomingVideoTitle':
+    'Незабаром вийде фільм або серіал, пов’язаний із «{subject}»: «{title}» ({date}).',
+  'lumen.following.reason.videoReleaseDateReached':
+    'Зазначена дата виходу «{title}» ({date}) вже минула. Пов’язано з «{subject}».',
+  'lumen.following.requestAutomatically': 'Запитувати автоматично',
+  'lumen.following.saveFailure': 'Не вдалося зберегти зміну',
+  'lumen.following.stopFollowing': 'Припинити відстеження',
+  'lumen.following.stopFollowingSubject': 'Припинити відстеження: {subject}',
+  'lumen.following.updates': 'Нове для вас',
+  'lumen.following.whatYouFollow': 'Що ви відстежуєте',
+  'lumen.franchise.addError': 'Не вдалося додати зв’язок',
+  'lumen.franchise.addRelationship': 'Додати зв’язок',
+  'lumen.franchise.backToSeries': 'Назад до серії',
+  'lumen.franchise.cancel': 'Скасувати',
+  'lumen.franchise.catalogueId': 'Ідентифікатор у каталозі',
+  'lumen.franchise.confidence': 'рівень упевненості',
+  'lumen.franchise.confidence.high': 'високий рівень упевненості',
+  'lumen.franchise.confidence.low': 'низький рівень упевненості',
+  'lumen.franchise.confidence.moderate': 'середній рівень упевненості',
+  'lumen.franchise.confirm': 'Підтвердити',
+  'lumen.franchise.evidence': 'Підтвердження',
+  'lumen.franchise.forTitle': 'Франшиза твору «{title}»',
+  'lumen.franchise.format.audiobook': 'Аудіокнига',
+  'lumen.franchise.format.ebook': 'Електронна книжка',
+  'lumen.franchise.group.adaptation': 'Адаптації',
+  'lumen.franchise.group.prequel': 'Приквели',
+  'lumen.franchise.group.related': 'Пов’язані твори',
+  'lumen.franchise.group.sequel': 'Сиквели',
+  'lumen.franchise.group.sideStory': 'Побічні історії',
+  'lumen.franchise.group.soundtracks': 'Саундтреки',
+  'lumen.franchise.group.source': 'Першоджерела',
+  'lumen.franchise.hide': 'Приховати',
+  'lumen.franchise.invalid': 'Некоректна назва франшизи.',
+  'lumen.franchise.loading': 'Завантаження франшизи…',
+  'lumen.franchise.mediaType': 'Тип медіа',
+  'lumen.franchise.noAniListMatch':
+    'В AniList не знайдено збігів. Посилання, додані вручну, усе ще можуть бути доступні.',
+  'lumen.franchise.noRelationships':
+    'Не знайдено зв’язків між творами франшизи.',
+  'lumen.franchise.relatedTitle': 'Назва пов’язаного твору',
+  'lumen.franchise.relation.adaptation': 'Адаптація',
+  'lumen.franchise.relation.prequel': 'Приквел',
+  'lumen.franchise.relation.sameFranchise': 'Та сама франшиза',
+  'lumen.franchise.relation.sequel': 'Сиквел',
+  'lumen.franchise.relation.sideStory': 'Побічна історія',
+  'lumen.franchise.relation.soundtrack': 'Саундтрек',
+  'lumen.franchise.relation.sourceMaterial': 'Першоджерело',
+  'lumen.franchise.relationship': 'Зв’язок',
+  'lumen.franchise.saveRelationship': 'Зберегти зв’язок',
+  'lumen.franchise.target.album': 'Альбом',
+  'lumen.franchise.target.anime': 'Аніме',
+  'lumen.franchise.target.book': 'Книжка',
+  'lumen.franchise.target.game': 'Гра',
+  'lumen.franchise.target.manga': 'Манґа',
+  'lumen.franchise.target.movie': 'Фільм',
+  'lumen.franchise.target.novel': 'Роман',
+  'lumen.franchise.target.series': 'Серіал',
+  'lumen.franchise.title': 'Франшиза',
+  'lumen.franchise.updateError': 'Не вдалося оновити зв’язок',
+  'lumen.franchise.validationError':
+    'Виберіть тип зв’язку та введіть назву пов’язаного твору і його ідентифікатор у каталозі.',
+  'lumen.franchise.verified': 'Перевірено',
+  'lumen.franchise.what': 'франшиза',
+  'lumen.gameFinder.browseGames': 'Огляд ігор',
+  'lumen.gameFinder.commaSeparated': 'Через кому',
+  'lumen.gameFinder.deleteCancel': 'Не видаляти',
+  'lumen.gameFinder.deleteConfirm': 'Видалити пошук',
+  'lumen.gameFinder.deleteFailure': 'Не вдалося видалити пошук.',
+  'lumen.gameFinder.deleteNamedSearch': 'Видалити «{name}»',
+  'lumen.gameFinder.deleteTitle': 'Видалити збережений пошук?',
+  'lumen.gameFinder.facet.excludeThemes': 'Виключити теми',
+  'lumen.gameFinder.facet.gameModes': 'Режими гри',
+  'lumen.gameFinder.facet.genres': 'Жанри',
+  'lumen.gameFinder.facet.languages': 'Мови',
+  'lumen.gameFinder.facet.perspectives': 'Перспективи',
+  'lumen.gameFinder.facet.themes': 'Теми',
+  'lumen.gameFinder.filter.maxHoursToBeat': 'Макс. годин на проходження',
+  'lumen.gameFinder.filter.minYear': 'Рік випуску від',
+  'lumen.gameFinder.invalidResponse': 'Некоректна відповідь на пошук ігор.',
+  'lumen.gameFinder.invalidSaved':
+    'Некоректна відповідь на запит збережених пошуків.',
+  'lumen.gameFinder.keywords': 'Ключові слова',
+  'lumen.gameFinder.loadMore': 'Завантажити ще',
+  'lumen.gameFinder.loadingSaved': 'Завантаження збережених пошуків…',
+  'lumen.gameFinder.matches': 'Результати',
+  'lumen.gameFinder.matchingGames': 'ігор за фільтрами',
+  'lumen.gameFinder.moreGames': 'інших ігор',
+  'lumen.gameFinder.noMatches': 'За цими фільтрами ігор не знайдено.',
+  'lumen.gameFinder.noSaved': 'Збережених пошуків ще немає.',
+  'lumen.gameFinder.notify': 'Сповіщати про нові результати',
+  'lumen.gameFinder.questarrUnavailable':
+    'Не вдалося підключитися до QuestarrNG для пошуку ігор.',
+  'lumen.gameFinder.runSearch': 'Запустити «{name}»',
+  'lumen.gameFinder.saveFailure': 'Не вдалося зберегти пошук.',
+  'lumen.gameFinder.saveSearch': 'Зберегти пошук',
+  'lumen.gameFinder.saved': 'Пошук збережено.',
+  'lumen.gameFinder.savedSearches': 'Збережені пошуки',
+  'lumen.gameFinder.savedSearchesLower': 'збережених пошуків',
+  'lumen.gameFinder.searchFailure': 'Не вдалося виконати пошук ігор.',
+  'lumen.gameFinder.searchName': 'Назва пошуку',
+  'lumen.gameFinder.showMatches': 'Показати результати',
+  'lumen.gameFinder.showingPrevious': '{error} Показано попередні результати.',
+  'lumen.gameFinder.title': 'Пошук ігор',
+  'lumen.gameLibrary.2Owners': 'Від 2 власників',
+  'lumen.gameLibrary.addAGame': 'Додати гру',
+  'lumen.gameLibrary.addGame': 'Додати гру',
+  'lumen.gameLibrary.addToMyGames': 'Додати до моїх ігор',
+  'lumen.gameLibrary.addedAsPrivateBacklogGame':
+    'Гру додано до приватного списку на потім.',
+  'lumen.gameLibrary.addingToMyGames': 'Додавання…',
+  'lumen.gameLibrary.allProgress': 'Усі стани проходження',
+  'lumen.gameLibrary.allSharedGames': 'Усі спільні ігри',
+  'lumen.gameLibrary.allTypes': 'Усі типи',
+  'lumen.gameLibrary.alreadyInMyGames': 'Уже в розділі «Мої ігри»',
+  'lumen.gameLibrary.alsoOwnedOutsideSteam': 'Є також поза Steam',
+  'lumen.gameLibrary.applyFilters': 'Застосувати фільтри',
+  'lumen.gameLibrary.backlog': 'У планах',
+  'lumen.gameLibrary.browseGameCatalogue': 'Переглянути каталог ігор',
+  'lumen.gameLibrary.cancel': 'Скасувати',
+  'lumen.gameLibrary.checkingMyGames': 'Перевіряємо розділ «Мої ігри»…',
+  'lumen.gameLibrary.completed': 'Пройдено',
+  'lumen.gameLibrary.confirmRemoval': 'Підтвердити вилучення',
+  'lumen.gameLibrary.confirmUnlink': 'Підтвердити відв’язування',
+  'lumen.gameLibrary.couldNotAddGameToMyGames':
+    'Не вдалося додати цю гру до розділу «Мої ігри».',
+  'lumen.gameLibrary.couldnTLinkTheGame': 'Не вдалося прив’язати гру',
+  'lumen.gameLibrary.couldnTRemoveTheGame': 'Не вдалося вилучити гру',
+  'lumen.gameLibrary.couldnTSaveTheGame': 'Не вдалося зберегти гру',
+  'lumen.gameLibrary.couldnTUpdateTheSteamLibrary':
+    'Не вдалося оновити бібліотеку Steam',
+  'lumen.gameLibrary.dropped': 'Закинуто',
+  'lumen.gameLibrary.edit': 'Редагувати',
+  'lumen.gameLibrary.editNamed': 'Редагувати {name}',
+  'lumen.gameLibrary.gameCatalogue': 'каталог ігор',
+  'lumen.gameLibrary.gameLibraryPages': 'Сторінки бібліотеки ігор',
+  'lumen.gameLibrary.gameLibraryViews': 'Режими перегляду бібліотеки ігор',
+  'lumen.gameLibrary.gameTitle': 'Назва гри',
+  'lumen.gameLibrary.gameType': 'Тип гри',
+  'lumen.gameLibrary.householdGames': 'Ігри домогосподарства',
+  'lumen.gameLibrary.lastSynced':
+    'Остання синхронізація: {date} · Ігор: {count}',
+  'lumen.gameLibrary.linkACatalogueGame': 'Прив’язати гру з каталогу',
+  'lumen.gameLibrary.linkGame': 'Прив’язати гру',
+  'lumen.gameLibrary.linkNamed': 'Прив’язати {name}',
+  'lumen.gameLibrary.linkSteamAccount': 'Прив’язати обліковий запис Steam',
+  'lumen.gameLibrary.loadingGames': 'Завантажуємо ігри…',
+  'lumen.gameLibrary.loadingSteamAccountStatus':
+    'Завантажуємо статус облікового запису Steam…',
+  'lumen.gameLibrary.minutesPlayed': 'Зіграно хвилин: {minutes}',
+  'lumen.gameLibrary.minutesPlayedTogether': 'Зіграно разом хвилин: {minutes}',
+  'lumen.gameLibrary.modernConsoles': 'Сучасні консолі',
+  'lumen.gameLibrary.myGames': 'Мої ігри',
+  'lumen.gameLibrary.myGamesLookupFailure':
+    'Не вдалося перевірити розділ «Мої ігри».',
+  'lumen.gameLibrary.nextPage': 'Наступна сторінка',
+  'lumen.gameLibrary.noGamesFound': 'Ігор не знайдено.',
+  'lumen.gameLibrary.noLinkableGamesFound':
+    'Не знайдено ігор, які можна прив’язати.',
+  'lumen.gameLibrary.notMarkedOwned': 'Не позначено як наявну',
+  'lumen.gameLibrary.openMyGames': 'Відкрити «Мої ігри»',
+  'lumen.gameLibrary.owned': 'У власності',
+  'lumen.gameLibrary.ownedOnSteam': 'У власності в Steam',
+  'lumen.gameLibrary.ownerCount': 'Кількість власників',
+  'lumen.gameLibrary.paused': 'На паузі',
+  'lumen.gameLibrary.pcGames': 'Ігри для ПК',
+  'lumen.gameLibrary.platform': 'Платформа',
+  'lumen.gameLibrary.played': 'Вже грали',
+  'lumen.gameLibrary.playing': 'Зараз граєте',
+  'lumen.gameLibrary.previousPage': 'Попередня сторінка',
+  'lumen.gameLibrary.private': 'Приватна',
+  'lumen.gameLibrary.privateGameLibrary': 'Приватна бібліотека ігор',
+  'lumen.gameLibrary.privateGameLibraryDescription':
+    'Додайте гру до приватної бібліотеки, відстежуйте прогрес і вирішуйте, чи ділитися нею з домочадцями.',
+  'lumen.gameLibrary.privateLibrary': 'Приватна бібліотека',
+  'lumen.gameLibrary.progress': 'Прогрес',
+  'lumen.gameLibrary.removeGame': 'Вилучити гру',
+  'lumen.gameLibrary.requestHistory': 'Історія запитів',
+  'lumen.gameLibrary.retroConsoles': 'Ретроконсолі',
+  'lumen.gameLibrary.retryMyGamesCheck': 'Повторити перевірку «Моїх ігор»',
+  'lumen.gameLibrary.saveChanges': 'Зберегти зміни',
+  'lumen.gameLibrary.searchCatalogue': 'Пошук у каталозі',
+  'lumen.gameLibrary.searchGameCatalogue': 'Пошук у каталозі ігор',
+  'lumen.gameLibrary.searchGames': 'Шукати ігри',
+  'lumen.gameLibrary.searchingCatalogue': 'Пошук у каталозі…',
+  'lumen.gameLibrary.shareWithHousehold': 'Поділитися з домочадцями',
+  'lumen.gameLibrary.sharedWithHousehold': 'Доступно домочадцям',
+  'lumen.gameLibrary.steamAccountLinkedNoSyncRecordedYet':
+    'Обліковий запис Steam прив’язано. Записів про синхронізацію ще немає.',
+  'lumen.gameLibrary.steamAccountLinkedSyncToImportYourGames':
+    'Обліковий запис Steam прив’язано. Запустіть синхронізацію, щоб імпортувати свої ігри.',
+  'lumen.gameLibrary.steamAccountStatus': 'Стан облікового запису Steam',
+  'lumen.gameLibrary.steamAccountUnlinked': 'Обліковий запис Steam відв’язано.',
+  'lumen.gameLibrary.steamCouldNotBeLinkedTryAgain':
+    'Не вдалося прив’язати Steam. Спробуйте ще раз.',
+  'lumen.gameLibrary.steamImportIsUnavailableUntilAnAdministratorConfiguresIt':
+    'Імпорт зі Steam буде доступний після того, як адміністратор його налаштує.',
+  'lumen.gameLibrary.steamLibraryImport': 'Імпорт бібліотеки Steam',
+  'lumen.gameLibrary.steamSyncComplete':
+    'Синхронізацію зі Steam завершено. Додано: {added}, оновлено: {updated}.',
+  'lumen.gameLibrary.storeOrCopy': 'Магазин або копія',
+  'lumen.gameLibrary.syncSteamLibrary': 'Синхронізувати бібліотеку Steam',
+  'lumen.gameLibrary.unlinkSteam': 'Відв’язати Steam',
+  'lumen.games.completionist': 'Проходження на 100%',
+  'lumen.games.developer': 'Розробник',
+  'lumen.games.gameVideo': 'Відео гри',
+  'lumen.games.hoursValue': '{hours} год',
+  'lumen.games.mainStory': 'Основний сюжет',
+  'lumen.games.mainStoryEstimate': 'Основний сюжет: {hours} год',
+  'lumen.games.platforms': 'Платформи',
+  'lumen.games.publisher': 'Видавець',
+  'lumen.games.quickFinish': 'Швидке проходження',
+  'lumen.games.released': 'Дата виходу',
+  'lumen.games.screenshots': 'Знімки екрана',
+  'lumen.games.steamLibrary': 'Бібліотека Steam',
+  'lumen.games.systemAvailable': 'Доступно',
+  'lumen.games.systemTracked': 'Відстежується',
+  'lumen.games.videos': 'Відео',
+  'lumen.games.watchVideo': 'Дивитися «{name}»',
+  'lumen.genrePicker.all': 'Усі жанри',
+  'lumen.genrePicker.buttonLabel': '{title}: {summary}',
+  'lumen.genrePicker.count': 'Кількість жанрів: {count}',
+  'lumen.genrePicker.done': 'Готово',
+  'lumen.genrePicker.excludeSelected': 'Виключити вибрані жанри',
+  'lumen.genrePicker.excludeSummary': 'Виключити: {summary}',
+  'lumen.genrePicker.matchAll': 'Усі вибрані жанри',
+  'lumen.genrePicker.matchAny': 'Будь-який із вибраних жанрів',
+  'lumen.genrePicker.matchGroup': 'Жанри для пошуку',
+  'lumen.genrePicker.oneGenre': '1 жанр',
+  'lumen.genrePicker.picked': 'Вибрано: {count}',
+  'lumen.genrePicker.title': 'Жанри',
+  'lumen.householdProfile.changePicture': 'Змінити фото профілю',
+  'lumen.householdProfile.editSettings': 'Змінити налаштування',
+  'lumen.householdProfile.invalidPlayback':
+    'Некоректна відповідь із даними про перегляди.',
+  'lumen.householdProfile.invalidRequests':
+    'Некоректна відповідь із даними про останні запити.',
+  'lumen.householdProfile.invalidUserId':
+    'Недійсний ідентифікатор користувача.',
+  'lumen.householdProfile.invalidWatchlist':
+    'Некоректна відповідь із даними списку перегляду.',
+  'lumen.householdProfile.joined': 'Дата приєднання: {date}',
+  'lumen.householdProfile.loadingPlayback': 'Завантаження даних про перегляди…',
+  'lumen.householdProfile.loadingRequests': 'Завантаження запитів…',
+  'lumen.householdProfile.loadingWatchlist': 'Завантаження списку перегляду…',
+  'lumen.householdProfile.movie': 'Фільм',
+  'lumen.householdProfile.noRecentlyWatched':
+    'Немає нещодавно переглянутих матеріалів.',
+  'lumen.householdProfile.noRequests': 'Запитів ще немає.',
+  'lumen.householdProfile.noWatchlistTitles': 'Цей список перегляду порожній.',
+  'lumen.householdProfile.pictureFormatError':
+    'Виберіть зображення у форматі JPEG, PNG або WebP.',
+  'lumen.householdProfile.pictureSizeError':
+    'Виберіть непорожній файл зображення розміром до 5 МБ.',
+  'lumen.householdProfile.pictureUpdateError':
+    'Не вдалося оновити зображення профілю.',
+  'lumen.householdProfile.playbackActivity': 'Історія відтворення',
+  'lumen.householdProfile.playbackActivityLower': 'історія відтворення',
+  'lumen.householdProfile.playbackLoadError':
+    'Не вдалося завантажити історію відтворення',
+  'lumen.householdProfile.profileLoadError':
+    'Не вдалося завантажити профіль домогосподарства',
+  'lumen.householdProfile.profileLower': 'профіль домогосподарства',
+  'lumen.householdProfile.recentRequests': 'Нещодавні запити',
+  'lumen.householdProfile.recentRequestsLower': 'нещодавні запити',
+  'lumen.householdProfile.recentlyWatched': 'Нещодавно переглянуте',
+  'lumen.householdProfile.requestTitlesError':
+    'Не вдалося завантажити назви запитаних матеріалів.',
+  'lumen.householdProfile.requestsLoadError':
+    'Не вдалося завантажити нещодавні запити',
+  'lumen.householdProfile.series': 'Серіали',
+  'lumen.householdProfile.title': 'Профіль домогосподарства',
+  'lumen.householdProfile.totalPlays': 'Усього відтворень: {count}',
+  'lumen.householdProfile.uploadingPicture': 'Завантаження зображення…',
+  'lumen.householdProfile.userId': 'Ідентифікатор користувача: {id}',
+  'lumen.householdProfile.viewWatchlist': 'Переглянути список перегляду',
+  'lumen.householdProfile.watchlist': 'Список перегляду',
+  'lumen.householdProfile.watchlistLoadError':
+    'Не вдалося завантажити список перегляду',
+  'lumen.householdProfile.watchlistLower': 'список перегляду',
+  'lumen.identityPacks.acknowledge':
+    'Я розумію, що цей пакет застосовується до всіх облікових записів.',
+  'lumen.identityPacks.choose': 'Вибрати файл пакета',
+  'lumen.identityPacks.clear': 'Скасувати вибір файлу',
+  'lumen.identityPacks.confirmDelete': 'Видалити спільний пакет',
+  'lumen.identityPacks.delete': 'Видалити пакет',
+  'lumen.identityPacks.deleteFailure':
+    'Не вдалося видалити пакет. Спробуйте ще раз.',
+  'lumen.identityPacks.deleteWarning':
+    'Якщо видалити {name}, його спільні зіставлення зникнуть з усіх облікових записів.',
+  'lumen.identityPacks.deleted':
+    'Пакет {name} видалено для всіх облікових записів.',
+  'lumen.identityPacks.download': 'Завантажити пакет',
+  'lumen.identityPacks.downloadFailure':
+    'Не вдалося завантажити пакет. Спробуйте ще раз.',
+  'lumen.identityPacks.draftSummary':
+    'Кількість зіставлень назв у пакеті {name} ({id}): {count}.',
+  'lumen.identityPacks.empty': 'Ще не опубліковано жодного спільного пакета.',
+  'lumen.identityPacks.fileTooLarge':
+    'Розмір пакета не має перевищувати 5 МіБ.',
+  'lumen.identityPacks.help':
+    'Спільні пакети застосовуються до всіх облікових записів. Особисті зіставлення користувача мають пріоритет.',
+  'lumen.identityPacks.invalidFile':
+    'Виберіть JSON-файл пакета зіставлень назв у підтримуваному форматі.',
+  'lumen.identityPacks.keep': 'Залишити спільний пакет',
+  'lumen.identityPacks.loading': 'Завантаження спільних пакетів…',
+  'lumen.identityPacks.packCount': '{id} · зіставлень назв: {count}',
+  'lumen.identityPacks.publish': 'Опублікувати спільний пакет',
+  'lumen.identityPacks.publishFailure':
+    'Не вдалося опублікувати пакет. Перевірте файл і спробуйте ще раз.',
+  'lumen.identityPacks.published':
+    'Опубліковано пакет «{name}». Усього збігів: {total}, нових: {imported}, змінених: {updated}, без змін: {unchanged}, вилучених: {removed}.',
+  'lumen.identityPacks.readFailure': 'Не вдалося прочитати вибраний файл.',
+  'lumen.identityPacks.replace': 'Замінити спільний пакет',
+  'lumen.identityPacks.replaceWarning':
+    'Публікація замінить усі записи в наявному пакеті з цим ідентифікатором.',
+  'lumen.identityPacks.title': 'Спільні збіги назв для Огляду',
+  'lumen.identityPacks.what': 'спільні пакети збігів назв',
+  'lumen.importMediaServerUsers.alreadyImported': 'Уже імпортовано',
+  'lumen.importMediaServerUsers.close': 'Закрити імпорт',
+  'lumen.importMediaServerUsers.confirmTitle': '{action}?',
+  'lumen.importMediaServerUsers.failure':
+    'Не вдалося імпортувати користувачів.',
+  'lumen.importMediaServerUsers.goBack': 'Назад',
+  'lumen.importMediaServerUsers.importSelected':
+    'Імпортувати вибраних користувачів',
+  'lumen.importMediaServerUsers.imported':
+    'Імпортовано: {added}, оновлено: {refreshed}.',
+  'lumen.importMediaServerUsers.loading': 'Завантаження користувачів сервісу…',
+  'lumen.importMediaServerUsers.noNewUsers':
+    'Немає нових користувачів для імпорту.',
+  'lumen.importMediaServerUsers.selectedBody':
+    'Вибрано користувачів із {provider}: {count}.',
+  'lumen.importMediaServerUsers.sync': 'Синхронізувати наявних користувачів',
+  'lumen.importMediaServerUsers.syncBody':
+    'Оновіть прив’язані облікові записи Plex та імпортуйте користувачів Plex, які віднедавна відповідають умовам імпорту.',
+  'lumen.importMediaServerUsers.syncExisting':
+    'Синхронізувати наявних користувачів',
+  'lumen.importMediaServerUsers.title': 'Імпорт користувачів {provider}',
+  'lumen.importMediaServerUsers.userGroup': 'користувачі {provider}',
+  'lumen.importMediaServerUsers.what': 'користувачі {provider}',
+  'lumen.indexerSearch.handoffUnconfirmed':
+    'Не вдалося підтвердити передавання. Перш ніж шукати й повторювати спробу, перевірте клієнт.',
+  'lumen.indexerSearch.noCategories':
+    'Цьому обліковому запису не доступна жодна з увімкнених категорій медіа.',
+  'lumen.indexerSearch.resultsFound': 'Результатів від Prowlarr: {count}.',
+  'lumen.issueReport.4k': '4K',
+  'lumen.issueReport.cancel': 'Скасувати',
+  'lumen.issueReport.chooseEpisodes': 'Вибрати епізоди',
+  'lumen.issueReport.chooseScope':
+    'Виберіть сезони або епізоди, яких стосується проблема.',
+  'lumen.issueReport.describe': 'Опишіть проблему',
+  'lumen.issueReport.description': 'Опис проблеми',
+  'lumen.issueReport.episode': 'Епізод {episode}',
+  'lumen.issueReport.episodes': 'епізоди сезону',
+  'lumen.issueReport.hd': 'HD',
+  'lumen.issueReport.issueType': 'Тип проблеми',
+  'lumen.issueReport.loadingEpisodes': 'Завантаження епізодів…',
+  'lumen.issueReport.media': 'Медіа',
+  'lumen.issueReport.myAccount': 'Мій обліковий запис',
+  'lumen.issueReport.noSeasons':
+    'Немає сезонів, для яких можна повідомити про проблему в цій якості.',
+  'lumen.issueReport.quality': 'Якість',
+  'lumen.issueReport.reason': 'Причина',
+  'lumen.issueReport.reason.damaged_file': 'Файл пошкоджений або не читається',
+  'lumen.issueReport.reason.incorrect_metadata':
+    'Неправильна назва або метадані',
+  'lumen.issueReport.reason.missing_content': 'Бракує вмісту',
+  'lumen.issueReport.reason.missing_issue': 'Бракує випуску',
+  'lumen.issueReport.reason.other': 'Інше',
+  'lumen.issueReport.reason.wrong_edition': 'Не те видання або варіант',
+  'lumen.issueReport.reason.wrong_issue': 'Не той випуск або дата',
+  'lumen.issueReport.reportFor': 'Повідомлення для',
+  'lumen.issueReport.reportIssue': 'Повідомити про проблему',
+  'lumen.issueReport.reporters': 'користувачі, які повідомили',
+  'lumen.issueReport.search': 'Пошук',
+  'lumen.issueReport.searchUsers': 'Пошук користувачів',
+  'lumen.issueReport.season': 'Сезон {season}',
+  'lumen.issueReport.submit': 'Надіслати повідомлення',
+  'lumen.issueReport.type.1': 'Відео',
+  'lumen.issueReport.type.2': 'Аудіо',
+  'lumen.issueReport.type.3': 'Субтитри',
+  'lumen.issueReport.type.4': 'Інше',
+  'lumen.issueReport.unconfirmed':
+    'Не вдалося підтвердити надсилання повідомлення. Перевірте розділ «Проблеми», перш ніж надсилати його знову.',
+  'lumen.issueReport.userName': 'Ім’я користувача',
+  'lumen.issueReport.wholeSeason': 'Вибрати весь сезон',
+  'lumen.issues.addComment': 'Додати коментар',
+  'lumen.issues.album': 'Альбом',
+  'lumen.issues.allIssues': 'Усі проблеми',
+  'lumen.issues.anyAlbumType': 'Будь-який тип альбому',
+  'lumen.issues.backToIssues': 'Назад до проблем',
+  'lumen.issues.cancelEdit': 'Скасувати редагування',
+  'lumen.issues.comment': 'Коментар',
+  'lumen.issues.deleteComment': 'Видалити коментар',
+  'lumen.issues.deleteCommentBody': 'Цей коментар буде видалено назавжди.',
+  'lumen.issues.deleteCommentQuestion': 'Видалити цей коментар?',
+  'lumen.issues.deleteIssue': 'Видалити проблему',
+  'lumen.issues.deleteIssueBody':
+    'Повідомлення та його обговорення буде видалено назавжди.',
+  'lumen.issues.deleteIssueQuestion': 'Видалити цю проблему?',
+  'lumen.issues.discussion': 'Обговорення проблеми',
+  'lumen.issues.editComment': 'Редагувати коментар',
+  'lumen.issues.editDescription': 'Редагувати опис',
+  'lumen.issues.editIssueDescription': 'Редагувати опис проблеми',
+  'lumen.issues.ep': 'Еп.',
+  'lumen.issues.episode': 'Епізод {episode}',
+  'lumen.issues.episodesLoadError':
+    'Не вдалося завантажити відомості про епізоди.',
+  'lumen.issues.retryEpisodes': 'Спробувати ще раз',
+  'lumen.issues.loadingEpisodes': 'Завантаження відомостей про епізоди…',
+  'lumen.issues.untitledEpisode': 'Епізод без назви',
+  'lumen.issues.noEpisodeDetails':
+    'Не знайдено епізодів, що відповідають критеріям.',
+  'lumen.issues.allSeasons': 'Усі сезони',
+  'lumen.issues.entireSeries': 'Увесь серіал',
+  'lumen.issues.episodes': 'Епізоди {episodes}',
+  'lumen.issues.filter.filter': 'Статус проблеми',
+  'lumen.issues.filter.issueType': 'Тип проблеми',
+  'lumen.issues.filter.mediaType': 'Тип медіа',
+  'lumen.issues.filter.sort': 'Сортування проблем',
+  'lumen.issues.filter.sortDirection': 'Напрям сортування',
+  'lumen.issues.filter.timeFrame': 'Період подання повідомлень',
+  'lumen.issues.group.filters': 'Фільтри',
+  'lumen.issues.group.media': 'Фільтри медіа',
+  'lumen.issues.group.sort': 'Сортувати за',
+  'lumen.issues.pinSaveFailed':
+    'Не вдалося зберегти налаштування відображення цього фільтра. Спробуйте ще раз.',
+  'lumen.issues.group.task': 'Фільтри завдань',
+  'lumen.issues.issue': 'Проблема',
+  'lumen.issues.issues': 'Проблеми',
+  'lumen.issues.loadFailed': 'Не вдалося завантажити проблеми',
+  'lumen.issues.detailLoadFailed': 'Не вдалося завантажити цю проблему',
+  'lumen.issues.loading': 'Завантаження проблем…',
+  'lumen.issues.loadingIssue': 'Завантаження проблеми…',
+  'lumen.issues.loadingTitle': 'Завантаження назви…',
+  'lumen.issues.runtimeMinutes': '{value} хв',
+  'lumen.issues.pageCount': 'Сторінок: {value}',
+  'lumen.issues.issueCount': 'Проблем: {value}',
+  'lumen.issues.hideDetails': 'Приховати подробиці',
+  'lumen.issues.viewDetails': 'Переглянути подробиці',
+  'lumen.issues.issueDetails': 'Подробиці проблеми',
+  'lumen.issues.media.album': 'Альбом',
+  'lumen.issues.media.book': 'Книжка',
+  'lumen.issues.media.comic': 'Комікс',
+  'lumen.issues.media.magazine': 'Журнал',
+  'lumen.issues.media.movie': 'Фільм',
+  'lumen.issues.media.series': 'Серіал',
+  'lumen.issues.metadata.albumType': 'Тип альбому',
+  'lumen.issues.metadata.genre': 'Жанр',
+  'lumen.issues.metadata.network': 'Телеканал',
+  'lumen.issues.metadata.releaseYear': 'Рік випуску',
+  'lumen.issues.metadata.studio': 'Студія',
+  'lumen.issues.nextPage': 'Наступна сторінка',
+  'lumen.issues.noMatches': 'Немає проблем, які відповідають цим умовам.',
+  'lumen.issues.notFound': 'Проблему не знайдено.',
+  'lumen.issues.open': 'Відкрити',
+  'lumen.issues.openMedia': 'Відкрити {media}',
+  'lumen.issues.option.filter.all': 'Усі статуси',
+  'lumen.issues.option.filter.open': 'Відкриті',
+  'lumen.issues.option.filter.resolved': 'Вирішені',
+  'lumen.issues.option.issueType.all': 'Усі типи проблем',
+  'lumen.issues.option.issueType.audio': 'Звук',
+  'lumen.issues.option.issueType.other': 'Інше',
+  'lumen.issues.option.issueType.subtitle': 'Субтитри',
+  'lumen.issues.option.issueType.video': 'Відео',
+  'lumen.issues.option.mediaType.all': 'Усі медіа',
+  'lumen.issues.option.mediaType.book': 'Книжки',
+  'lumen.issues.option.mediaType.comic': 'Комікси',
+  'lumen.issues.option.mediaType.magazine': 'Журнали',
+  'lumen.issues.option.mediaType.movie': 'Фільми',
+  'lumen.issues.option.mediaType.music': 'Музика',
+  'lumen.issues.option.mediaType.tv': 'Серіали',
+  'lumen.issues.option.sort.all': 'Дата повідомлення',
+  'lumen.issues.option.sort.modified': 'Останнє оновлення',
+  'lumen.issues.option.sort.status': 'Статус',
+  'lumen.issues.option.sortDirection.all': 'За спаданням',
+  'lumen.issues.option.sortDirection.asc': 'За зростанням',
+  'lumen.issues.option.timeFrame.14d': '14 днів',
+  'lumen.issues.option.timeFrame.30d': '30 днів',
+  'lumen.issues.option.timeFrame.6m': '6 місяців',
+  'lumen.issues.option.timeFrame.7d': '7 днів',
+  'lumen.issues.option.timeFrame.all': 'За весь час',
+  'lumen.issues.page': 'Сторінка {page}',
+  'lumen.issues.pages': 'Сторінки списку проблем',
+  'lumen.issues.previousPage': 'Попередня сторінка',
+  'lumen.issues.reopenIssue': 'Відкрити проблему знову',
+  'lumen.issues.reporter': 'Хто повідомив',
+  'lumen.issues.resolveIssue': 'Вирішити проблему',
+  'lumen.issues.resolved': 'Вирішено',
+  'lumen.issues.saveEdit': 'Зберегти зміни',
+  'lumen.issues.search': 'Пошук',
+  'lumen.issues.searchLabel': 'Пошук проблем',
+  'lumen.issues.searchPlaceholder': 'Шукати проблеми',
+  'lumen.issues.season': 'Сезон {season}',
+  'lumen.issues.single': 'Окремий випуск',
+  'lumen.issues.type.0': 'Проблема',
+  'lumen.issues.type.1': 'Відео',
+  'lumen.issues.type.2': 'Аудіо',
+  'lumen.issues.type.3': 'Субтитри',
+  'lumen.issues.type.4': 'Інше',
+  'lumen.issues.updateUnconfirmed':
+    'Не вдалося підтвердити оновлення. Перевірте обговорення, перш ніж спробувати ще раз.',
+  'lumen.issues.yearPlaceholder': 'РРРР або before-1970',
+  'lumen.keywordResults.empty': 'Відповідних тематичних тегів не знайдено.',
+  'lumen.keywordResults.loading': 'Шукаємо тематичні теги…',
+  'lumen.keywordResults.next': 'Наступна сторінка тегів',
+  'lumen.keywordResults.page': 'Сторінка тегів {page}',
+  'lumen.keywordResults.pageTotal': ' з {total}',
+  'lumen.keywordResults.pages': 'Сторінки тематичних тегів',
+  'lumen.keywordResults.previous': 'Попередня сторінка тегів',
+  'lumen.keywordResults.results': 'Результати пошуку тематичних тегів',
+  'lumen.keywordResults.what': 'тематичні теги',
+  'lumen.login.back': 'Назад',
+  'lumen.login.cancel': 'Скасувати',
+  'lumen.login.companion': 'Супутник Lumen',
+  'lumen.login.continueLink': 'Увійти за посиланням',
+  'lumen.login.continueServer': 'Продовжити через {serverName}',
+  'lumen.login.disabled': 'Вхід вимкнено. Зверніться до адміністратора.',
+  'lumen.login.email': 'Електронна пошта',
+  'lumen.login.errorConnection':
+    'Не вдалося з’єднатися із сервером {serverName}. Спробуйте ще раз за мить.',
+  'lumen.login.errorCredentials': 'Неправильне ім’я користувача або пароль.',
+  'lumen.login.errorEmail': 'Введіть дійсну адресу електронної пошти.',
+  'lumen.login.errorNoAccess':
+    'Цей обліковий запис ще не має доступу. Попросіть адміністратора сервера додати вас.',
+  'lumen.login.errorTooMany':
+    'Забагато спроб входу. Зачекайте кілька хвилин і спробуйте ще раз.',
+  'lumen.login.errorUnknown': 'Не вдалося ввійти. Спробуйте ще раз.',
+  'lumen.login.familySubtitle':
+    'Введіть ім’я користувача й пароль, які використовуєте для перегляду.',
+  'lumen.login.forgotPassword': 'Забули пароль?',
+  'lumen.login.included': 'Lumen входить до складу SeerrNG',
+  'lumen.login.moreOptions': 'Інші способи входу',
+  'lumen.login.oidcCallbackFailure':
+    'Не вдалося завершити вхід через OpenID Connect. Почніть спочатку.',
+  'lumen.login.oidcStartFailure':
+    'Не вдалося розпочати вхід через OpenID Connect. Перевірте налаштування провайдера та URL застосунку SeerrNG.',
+  'lumen.login.openFullSeerr': 'Відкрити повну версію SeerrNG',
+  'lumen.login.password': 'Пароль',
+  'lumen.login.plexLoading': 'Завершуємо вхід через Plex…',
+  'lumen.login.quickGettingCode': 'Отримуємо код…',
+  'lumen.login.quickInstructions':
+    'На сервері {serverName} відкрийте «Налаштування → Quick Connect» і введіть цей код.',
+  'lumen.login.quickWaiting': 'Очікуємо підтвердження…',
+  'lumen.login.retry': 'Спробувати ще раз',
+  'lumen.login.serverSubtitle':
+    'Скористайтеся тим самим обліковим записом, що й на сервері {serverName}.',
+  'lumen.login.serverUnreachable':
+    'Не вдалося з’єднатися із сервером. Перевірте підключення й спробуйте ще раз.',
+  'lumen.login.serverUsername': 'Ім’я користувача на сервері {serverName}',
+  'lumen.login.signIn': 'Увійти',
+  'lumen.login.signInProvider': 'Увійти через {providerName}',
+  'lumen.login.signInServer': 'Увійти через {serverName}',
+  'lumen.login.signInWithCode': 'Увійти за кодом',
+  'lumen.login.titleBooks': 'Увійдіть, щоб запитувати фільми, серіали й книжки',
+  'lumen.login.titleVideo': 'Увійдіть, щоб запитувати фільми й серіали',
+  'lumen.login.useEmailInstead': 'Увійти за поштою та паролем',
+  'lumen.login.useQuickConnect': 'Увійти через Quick Connect',
+  'lumen.login.useServerInstead': 'Увійти з обліковим записом {serverName}',
+  'lumen.login.username': 'Ім’я користувача',
+  'lumen.magazineRequest.alreadyAvailable': 'Уже в бібліотеці',
+  'lumen.magazineRequest.alreadyRequested': 'Запит на цей журнал уже подано',
+  'lumen.magazineRequest.approval': 'Схвалення',
+  'lumen.magazineRequest.approvalRequired': 'Потрібне схвалення',
+  'lumen.magazineRequest.autoApproved': 'Схвалено автоматично',
+  'lumen.magazineRequest.backendFailure': 'Не вдалося подати запит на журнал.',
+  'lumen.magazineRequest.blocklisted': 'Цей журнал у списку блокування',
+  'lumen.magazineRequest.cancel': 'Скасувати',
+  'lumen.magazineRequest.defaultService': 'Типовий ({name})',
+  'lumen.magazineRequest.latestIssue': 'Найновіший випуск',
+  'lumen.magazineRequest.noService':
+    'Не налаштовано жодного сервісу для журналів. Запити на журнали недоступні.',
+  'lumen.magazineRequest.notAvailable': 'Недоступно',
+  'lumen.magazineRequest.quotaPeriod': 'Період дії ліміту (у днях): {days}.',
+  'lumen.magazineRequest.quotaReached': 'Досягнуто ліміту запитів на журнали.',
+  'lumen.magazineRequest.quotaRemaining':
+    'Залишок запитів на журнали: {remaining} із {limit}.',
+  'lumen.magazineRequest.ready': 'Можна подати запит',
+  'lumen.magazineRequest.recheckQuota': 'Перевірити ліміт ще раз',
+  'lumen.magazineRequest.requestFailure': 'Не вдалося надіслати запит',
+  'lumen.magazineRequest.requested': 'Запит на журнал надіслано',
+  'lumen.magazineRequest.send': 'Надіслати запит',
+  'lumen.magazineRequest.service': 'Сервіс',
+  'lumen.magazineRequest.status': 'Статус',
+  'lumen.magazineRequest.title': 'Запросити журнал',
+  'lumen.magazineRequest.unavailable': 'Цей журнал не можна запросити',
+  'lumen.managedEpisodeQueue.confirmBody':
+    'Це стосується наявних і майбутніх інтерактивних запитів на серіали. Епізоди, на які вже надіслано запит, залишаться без змін.',
+  'lumen.managedEpisodeQueue.confirmTitle':
+    'Зберегти для {name} типове налаштування черги епізодів?',
+  'lumen.managedEpisodeQueue.episodesAhead': 'Епізодів наперед',
+  'lumen.managedEpisodeQueue.goBack': 'Назад',
+  'lumen.managedEpisodeQueue.loading': 'Завантаження черги епізодів…',
+  'lumen.managedEpisodeQueue.off': 'Вимкнено',
+  'lumen.managedEpisodeQueue.saveDefault': 'Зберегти як типове',
+  'lumen.managedEpisodeQueue.saveFailure':
+    'Не вдалося зберегти типове налаштування черги епізодів.',
+  'lumen.managedEpisodeQueue.saved':
+    'Типове налаштування черги епізодів збережено.',
+  'lumen.managedEpisodeQueue.title': 'Типове налаштування черги епізодів',
+  'lumen.managedLinkedAccounts.confirm': 'Відв’язати обліковий запис',
+  'lumen.managedLinkedAccounts.confirmBody':
+    'Прив’язаний спосіб входу буде вилучено з цього облікового запису.',
+  'lumen.managedLinkedAccounts.confirmTitle': 'Відв’язати {name}?',
+  'lumen.managedLinkedAccounts.empty': 'Немає прив’язаних облікових записів.',
+  'lumen.managedLinkedAccounts.goBack': 'Назад',
+  'lumen.managedLinkedAccounts.loading':
+    'Завантаження прив’язаних облікових записів…',
+  'lumen.managedLinkedAccounts.passwordStatus': 'стан пароля',
+  'lumen.managedLinkedAccounts.unlink': 'Відв’язати {name}',
+  'lumen.managedLinkedAccounts.unlinkFailure':
+    'Не вдалося відв’язати обліковий запис.',
+  'lumen.managedLinkedAccounts.unlinked': 'Обліковий запис відв’язано.',
+  'lumen.managedLinkedAccounts.what': 'прив’язані облікові записи',
+  'lumen.managedLoginLinks.copied': 'Посилання для входу скопійовано.',
+  'lumen.managedLoginLinks.copy': 'Копіювати посилання',
+  'lumen.managedLoginLinks.copyFallback':
+    'Виділіть посилання в полі та скопіюйте його.',
+  'lumen.managedLoginLinks.create': 'Створити посилання для входу',
+  'lumen.managedLoginLinks.description':
+    'Кожне посилання діє 30 хвилин і придатне лише для одного входу.',
+  'lumen.managedLoginLinks.empty': 'Посилань для входу ще немає.',
+  'lumen.managedLoginLinks.expires': 'Діє до {date}',
+  'lumen.managedLoginLinks.loading': 'Завантаження посилань для входу…',
+  'lumen.managedLoginLinks.newLink': 'Нове посилання для входу',
+  'lumen.managedLoginLinks.revoke': 'Відкликати посилання',
+  'lumen.managedLoginLinks.revoked': 'Посилання для входу відкликано.',
+  'lumen.managedLoginLinks.status.active': 'Активне',
+  'lumen.managedLoginLinks.status.expired': 'Термін дії минув',
+  'lumen.managedLoginLinks.status.revoked': 'Відкликано',
+  'lumen.managedLoginLinks.status.used': 'Використано',
+  'lumen.managedLoginLinks.title': 'Одноразові посилання для входу',
+  'lumen.managedLoginLinks.updateFailure':
+    'Не вдалося оновити посилання для входу.',
+  'lumen.managedLoginLinks.what': 'посилання для входу',
+  'lumen.managedMaturity.description':
+    'Вікове обмеження діє під час перегляду каталогу й надсилання запитів. Якщо його встановлено, матеріали без визнаного вікового рейтингу США блокуються.',
+  'lumen.managedMaturity.loading': 'Завантаження вікових обмежень…',
+  'lumen.managedMaturity.movieMaturityRatingLimit':
+    'Граничний віковий рейтинг для фільмів',
+  'lumen.managedMaturity.noLimit': 'Без обмежень',
+  'lumen.managedMaturity.save': 'Зберегти вікові обмеження',
+  'lumen.managedMaturity.saveFailure': 'Не вдалося зберегти вікові обмеження.',
+  'lumen.managedMaturity.saved': 'Вікові обмеження збережено.',
+  'lumen.managedMaturity.tvMaturityRatingLimit':
+    'Граничний віковий рейтинг для серіалів',
+  'lumen.managedMaturity.what': 'вікові обмеження',
+  'lumen.managedMediaCategories.accountOverrides':
+    'Діють індивідуальні налаштування облікового запису.',
+  'lumen.managedMediaCategories.confirmFailure':
+    'Не вдалося підтвердити збережені налаштування. Перевірте поточні значення й повторіть спробу.',
+  'lumen.managedMediaCategories.hide': 'Приховати',
+  'lumen.managedMediaCategories.indexerDetails': 'Відомості про індексатори',
+  'lumen.managedMediaCategories.indexerDisabled':
+    'Показ відомостей про індексатори вимкнено на сервері.',
+  'lumen.managedMediaCategories.indexerFailure':
+    'Не вдалося зберегти налаштування показу відомостей про індексатори.',
+  'lumen.managedMediaCategories.indexerSaved':
+    'Налаштування показу відомостей про індексатори збережено.',
+  'lumen.managedMediaCategories.loading': 'Завантаження категорій медіа…',
+  'lumen.managedMediaCategories.restore':
+    'Відновити типові налаштування сервера',
+  'lumen.managedMediaCategories.retry': 'Повторити спробу',
+  'lumen.managedMediaCategories.save': 'Зберегти категорії',
+  'lumen.managedMediaCategories.saveFailure':
+    'Не вдалося зберегти категорії медіа.',
+  'lumen.managedMediaCategories.saved': 'Категорії медіа збережено.',
+  'lumen.managedMediaCategories.serverDefaults':
+    'Діють типові налаштування сервера.',
+  'lumen.managedMediaCategories.show': 'Показати',
+  'lumen.managedMediaCategories.useDefault': 'Як на сервері',
+  'lumen.managedMediaCategories.what': 'категорії медіа',
+  'lumen.managedPassword.confirmPassword': 'Підтвердьте новий локальний пароль',
+  'lumen.managedPassword.description':
+    'Установіть новий пароль для локального входу в SeerrNG для облікового запису {name}.',
+  'lumen.managedPassword.mismatch':
+    'Введіть однаковий пароль в обидва поля. Пароль має містити щонайменше 8 символів.',
+  'lumen.managedPassword.newPassword': 'Новий локальний пароль',
+  'lumen.managedPassword.save': 'Зберегти локальний пароль',
+  'lumen.managedPassword.saveFailure': 'Не вдалося зберегти локальний пароль.',
+  'lumen.managedPassword.saved': 'Локальний пароль збережено.',
+  'lumen.managedQuotas.allTime': 'за весь час',
+  'lumen.managedQuotas.bothValues':
+    'Введіть обидва значення або очистьте обидва поля, щоб застосувати налаштування сервера за замовчуванням.',
+  'lumen.managedQuotas.category.book': 'Книжки',
+  'lumen.managedQuotas.category.comic': 'Комікси',
+  'lumen.managedQuotas.category.magazine': 'Журнали',
+  'lumen.managedQuotas.category.movie': 'Фільми',
+  'lumen.managedQuotas.category.music': 'Музика',
+  'lumen.managedQuotas.category.software': 'Програми',
+  'lumen.managedQuotas.category.tv': 'Серіали',
+  'lumen.managedQuotas.confirmFailure':
+    'Не вдалося підтвердити збереження квоти на запити. Перевірте поточні значення й повторіть спробу.',
+  'lumen.managedQuotas.days': 'Період квоти (у днях)',
+  'lumen.managedQuotas.description':
+    'Залиште обидва поля порожніми, щоб застосувати налаштування сервера за замовчуванням.',
+  'lumen.managedQuotas.limit': 'Ліміт запитів',
+  'lumen.managedQuotas.loading': 'Завантаження квот на запити…',
+  'lumen.managedQuotas.mediaType': 'Тип медіа',
+  'lumen.managedQuotas.perDay': 'за {count} день',
+  'lumen.managedQuotas.perDays': 'за {count} дн.',
+  'lumen.managedQuotas.requestWindow': '{count} запит {window}',
+  'lumen.managedQuotas.requestsWindow': 'Запитів: {count} {window}',
+  'lumen.managedQuotas.save': 'Зберегти квоту',
+  'lumen.managedQuotas.saveFailure': 'Не вдалося зберегти квоту на запити.',
+  'lumen.managedQuotas.saved': 'Квоту на запити збережено.',
+  'lumen.managedQuotas.serverDefault': 'На сервері за замовчуванням: {value}',
+  'lumen.managedQuotas.unlimited': 'необмежена кількість запитів',
+  'lumen.managedQuotas.what': 'квоти на запити',
+  'lumen.managedTvAccess.everyone': 'Увімкнено для всіх',
+  'lumen.managedTvAccess.loading':
+    'Завантаження даних про доступ до запитів на серіали…',
+  'lumen.managedTvAccess.refresh': 'Оновити доступ',
+  'lumen.managedTvAccess.requested': 'Запит подано: {date}',
+  'lumen.managedTvAccess.review': 'Розглянути запити на доступ до серіалів',
+  'lumen.managedTvAccess.status.approved': 'Схвалено · вимкнено',
+  'lumen.managedTvAccess.status.denied': 'Запит відхилено',
+  'lumen.managedTvAccess.status.enabled':
+    'Увімкнено для цього облікового запису',
+  'lumen.managedTvAccess.status.off': 'Потрібне схвалення',
+  'lumen.managedTvAccess.status.pending': 'Очікує на схвалення',
+  'lumen.managedTvAccess.title': 'Доступ до запитів на серіали',
+  'lumen.me.accountSettings': 'Налаштування облікового запису',
+  'lumen.me.appearance': 'Вигляд',
+  'lumen.me.darkDefault': 'Темна тема за замовчуванням',
+  'lumen.me.discoverRows': 'Рядки в «Огляді»',
+  'lumen.me.fullSeerrNG': 'Повний інтерфейс SeerrNG',
+  'lumen.me.mediaServer': 'Медіасервер: {name}',
+  'lumen.me.mediaServerAdmin': 'Задано адміністратором у lumen-config.json',
+  'lumen.me.mediaServerFollows':
+    'Використовується медіасервер, заданий у SeerrNG',
+  'lumen.me.more': 'Більше',
+  'lumen.me.myProfile': 'Мій профіль',
+  'lumen.me.narratorHelp':
+    'Вимкнено: одна кнопка «Запросити» без додаткового вибору — буде використано найкращий доступний запис',
+  'lumen.me.narratorTitle': 'Вибирати читців аудіокнижок',
+  'lumen.me.open': 'Відкрити',
+  'lumen.me.openLink': 'Відкрити {resource}',
+  'lumen.me.preferencesSaveFailure':
+    'Не вдалося синхронізувати налаштування Lumen з вашим обліковим записом.',
+  'lumen.me.quickRequestHover':
+    'Наведіть курсор на постер, щоб побачити кнопку «Запросити», не відкриваючи його',
+  'lumen.me.quickRequestTitle': 'Швидкі запити з постерів',
+  'lumen.me.quickRequestTouch':
+    'Натисніть «+» на постері, щоб надіслати запит, не відкриваючи його',
+  'lumen.me.releaseCalendar': 'Календар прем’єр',
+  'lumen.me.requestOptionsHelp':
+    'Вимкнено: кнопки «Запросити» на постерах використовують типові сервер, якість і папку',
+  'lumen.me.requestOptionsTitle': 'Вибирати сервер і папку для швидких запитів',
+  'lumen.me.requesting': 'Подання запитів',
+  'lumen.me.reset': 'Скинути',
+  'lumen.me.resetDefaults': 'Відновити типові налаштування',
+  'lumen.me.resetDefaultsQuestion': 'Відновити типові налаштування?',
+  'lumen.me.retry': 'Повторити',
+  'lumen.me.row.audiobooks': 'Популярні аудіокниги',
+  'lumen.me.row.books': 'Популярні книжки',
+  'lumen.me.row.comingSoon': 'Незабаром',
+  'lumen.me.row.genres': 'Огляд за жанрами',
+  'lumen.me.row.hero': 'Популярне зараз',
+  'lumen.me.row.newOnServer': 'Новинки на {server}',
+  'lumen.me.row.popularSeries': 'Популярні серіали',
+  'lumen.me.row.trendingMovies': 'Фільми в тренді',
+  'lumen.me.setByAdmin': 'Задано адміністратором',
+  'lumen.admin.animeShortcut': 'Додати пункт «Аніме» до розділу «Серіали»',
+  'lumen.admin.animeShortcutHelp':
+    'Учасники можуть приховати цей пункт у розділі «Ви». Це не впливає на доступ до матеріалів.',
+  'lumen.me.showAnime': 'Показувати «Аніме» в розділі «Серіали»',
+  'lumen.me.showBooksHelp':
+    'Вимкнено: у Lumen відображаються лише фільми й серіали',
+  'lumen.me.showBooksTitle': 'Показувати книжки й аудіокнижки',
+  'lumen.me.signOut': 'Вийти',
+  'lumen.me.signOutFailure': 'Не вдалося вийти. Спробуйте ще раз.',
+  'lumen.me.signedInTo': 'Вхід до SeerrNG виконано',
+  'lumen.me.theme': 'Тема',
+  'lumen.me.theme.dark': 'Темна',
+  'lumen.me.theme.light': 'Світла',
+  'lumen.me.theme.system': 'Як на пристрої',
+  'lumen.me.wholeSeriesHelp': 'Вимкнено: щоразу вибирайте сезони самостійно',
+  'lumen.me.wholeSeriesTitle': 'Типово запитувати весь серіал',
+  'lumen.mediaCategory.sports': 'Спорт',
+  'lumen.mediaServerConnection.analyzePlayback':
+    'Аналізувати медіа під час відтворення',
+  'lumen.mediaServerConnection.bridgeFailed':
+    'Не вдалося змінити налаштування входу через міст. Перевірте, чи підключено Jellyfin і чи ввімкнено вхід через медіасервер.',
+  'lumen.mediaServerConnection.bridgeSaved':
+    'Налаштування входу через міст збережено.',
+  'lumen.mediaServerConnection.chooseConnection': 'Виберіть підключення',
+  'lumen.mediaServerConnection.connection': 'Підключення до {provider}',
+  'lumen.mediaServerConnection.confirmFailure':
+    'Не вдалося підтвердити збережені налаштування підключення.',
+  'lumen.mediaServerConnection.discover': 'Знайти сервери Plex',
+  'lumen.mediaServerConnection.discoverFailed':
+    'Не вдалося знайти сервери Plex. Повторіть пошук або введіть адресу вручну.',
+  'lumen.mediaServerConnection.discoveredConnection':
+    'Знайдене підключення до Plex',
+  'lumen.mediaServerConnection.enableBridge':
+    'Увімкнути вхід через міст Jellyfin',
+  'lumen.mediaServerConnection.enterAddress':
+    'Введіть адресу вручну або повторіть пошук.',
+  'lumen.mediaServerConnection.field.apiKey': 'Ключ API сервера',
+  'lumen.mediaServerConnection.field.externalHostname':
+    'Зовнішня URL-адреса сервера',
+  'lumen.mediaServerConnection.field.ip': 'Ім’я хоста сервера',
+  'lumen.mediaServerConnection.field.jellyfinForgotPasswordUrl':
+    'URL-адреса для скидання пароля',
+  'lumen.mediaServerConnection.field.port': 'Порт сервера',
+  'lumen.mediaServerConnection.field.urlBase': 'Базовий шлях сервера',
+  'lumen.mediaServerConnection.field.webAppUrl':
+    'URL-адреса вебзастосунку Plex',
+  'lumen.mediaServerConnection.local': 'Локальне',
+  'lumen.mediaServerConnection.noServers': 'Серверів Plex не знайдено.',
+  'lumen.mediaServerConnection.recommended': 'Рекомендоване',
+  'lumen.mediaServerConnection.remote': 'Віддалене',
+  'lumen.mediaServerConnection.saveConnection':
+    'Зберегти підключення до {provider}',
+  'lumen.mediaServerConnection.saveFailed':
+    'Не вдалося зберегти підключення до {provider}. Перевірте адресу й облікові дані та спробуйте ще раз.',
+  'lumen.mediaServerConnection.saved': 'Налаштування підключення збережено.',
+  'lumen.mediaServerConnection.savedKey': 'Збережений ключ',
+  'lumen.mediaServerConnection.tautulliField.apiKey': 'Ключ API Tautulli',
+  'lumen.mediaServerConnection.tautulliField.externalHostname':
+    'Зовнішня URL-адреса Tautulli',
+  'lumen.mediaServerConnection.tautulliField.ip': 'Ім’я хоста Tautulli',
+  'lumen.mediaServerConnection.tautulliField.port': 'Порт Tautulli',
+  'lumen.mediaServerConnection.tautulliField.urlBase': 'Базовий шлях Tautulli',
+  'lumen.mediaServerConnection.unreachable':
+    'Жодне зі знайдених підключень до Plex не доступне.',
+  'lumen.mediaServerConnection.unreachableShort': 'Недоступне',
+  'lumen.mediaServerConnection.useHttps': 'Використовувати HTTPS',
+  'lumen.mediaServerConnection.useHttpsTautulli':
+    'Використовувати HTTPS для Tautulli',
+  'lumen.metadata.bookshelfCatalog': 'Каталог Bookshelf',
+  'lumen.metadata.bookshelfCatalogHelp':
+    'Доступ до Hardcover налаштовують на підключеному сервері BookshelfNG або rreading-glasses. Спільні розміщені кінцеві точки самостійно керують своїми обліковими даними для доступу до джерела.',
+  'lumen.metadata.connected': 'Підключено',
+  'lumen.metadata.credentials': 'Облікові дані для доступу до метаданих',
+  'lumen.metadata.credentialsSaveFailed':
+    'Не вдалося зберегти облікові дані для доступу до метаданих.',
+  'lumen.metadata.credentialsSaved':
+    'Облікові дані для доступу до метаданих збережено.',
+  'lumen.metadata.failed': 'Не вдалося',
+  'lumen.metadata.field.anime': 'Джерело метаданих для аніме',
+  'lumen.metadata.field.bookCatalogProvider': 'Основний каталог книжок',
+  'lumen.metadata.field.languages': 'Дозволені мови книжок',
+  'lumen.metadata.field.maxConcurrentRequests': 'Максимум одночасних запитів',
+  'lumen.metadata.field.maxRequestsPerSecond': 'Максимум запитів за секунду',
+  'lumen.metadata.field.tv': 'Джерело метаданих для серіалів',
+  'lumen.metadata.invalidValues':
+    'Введіть значення в допустимих межах або вкажіть коди мов у правильному форматі.',
+  'lumen.metadata.loadingCredentials': 'Завантаження даних доступу…',
+  'lumen.metadata.notTested': 'Не перевірено',
+  'lumen.metadata.providers': 'Джерела',
+  'lumen.metadata.removeSaved': 'Видалити збережені дані',
+  'lumen.metadata.save': 'Зберегти',
+  'lumen.metadata.saveCredentials': 'Зберегти дані доступу до джерел метаданих',
+  'lumen.metadata.saveFailed': 'Не вдалося зберегти налаштування метаданих.',
+  'lumen.metadata.confirmFailed':
+    'Не вдалося підтвердити збереження налаштувань метаданих.',
+  'lumen.metadata.saved': 'Налаштування збережено.',
+  'lumen.metadata.savedCredential': 'Збережені дані доступу',
+  'lumen.metadata.section.books': 'Обмеження за мовою книжок',
+  'lumen.metadata.section.music': 'Метадані музики',
+  'lumen.metadata.section.video': 'Серіали й аніме',
+  'lumen.metadata.test': 'Перевірити',
+  'lumen.metadata.testFailed': 'Не вдалося перевірити джерела метаданих.',
+  'lumen.metadata.title': 'Джерела метаданих',
+  'lumen.metadata.help.video':
+    'Виберіть джерела метаданих для серіалів і аніме.',
+  'lumen.metadata.help.music':
+    'Установіть обмеження на кількість запитів до Cover Art Archive та перевірте обидва джерела метаданих музики.',
+  'lumen.metadata.help.books':
+    'Введіть до 50 трилітерних кодів мов через кому, наприклад eng, fre або ger. Залиште поле порожнім, щоб дозволити всі мови. Якщо діють обмеження, для запиту потрібне перевірене видання дозволеною мовою.',
+  'lumen.metadata.credential.comicVineApiKey': 'Ключ API ComicVine',
+  'lumen.metadata.credential.metronToken': 'Токен API Metron',
+  'lumen.metadata.credential.googleBooksApiKey': 'Ключ API Google Books',
+  'lumen.metadata.credential.youtubeApiKey': 'Ключ YouTube Data API',
+  'lumen.metadata.loadingSettings': 'Завантаження налаштувань…',
+  'lumen.metadata.loadFailedTitle':
+    'Не вдалося завантажити налаштування метаданих.',
+  'lumen.metadata.credentialsLoadFailedTitle':
+    'Не вдалося завантажити дані доступу до джерел метаданих.',
+  'lumen.migration.addServiceFirst':
+    'Додайте сервіс BookshelfNG у налаштуваннях сервісів SeerrNG, щоб перенести його бібліотеку.',
+  'lumen.migration.allCurrentFolders': 'Усі поточні папки',
+  'lumen.migration.alreadyAtDestination': 'Уже в папці призначення',
+  'lumen.migration.audiobooks': 'Аудіокниги',
+  'lumen.migration.authorFileCounts':
+    'Медіафайли: {media} · супровідні файли: {sidecars} · відсутні: {missing}',
+  'lumen.migration.authorPages': 'Сторінки авторів',
+  'lumen.migration.authors': 'Автори',
+  'lumen.migration.availableSpace': 'Доступно: {space}.',
+  'lumen.migration.books': 'Книжки',
+  'lumen.migration.bookshelfLibrary': 'Бібліотека Bookshelf',
+  'lumen.migration.bookshelfService': 'Сервіс Bookshelf',
+  'lumen.migration.bookshelfServices': 'Сервіси Bookshelf',
+  'lumen.migration.cannotStart':
+    'Не можна розпочати це переміщення. Перегляньте виявлені конфлікти й попередження.',
+  'lumen.migration.chooseRootFolder': 'Вибрати кореневу папку',
+  'lumen.migration.clearSelection': 'Скасувати вибір',
+  'lumen.migration.confirmMove':
+    'Я переглянув(-ла) результати перевірки й хочу, щоб BookshelfNG перемістив ці файли.',
+  'lumen.migration.conflict': 'Конфлікт: {message}',
+  'lumen.migration.contacting': 'З’єднання з BookshelfNG…',
+  'lumen.migration.currentFolder': 'Поточна папка',
+  'lumen.migration.description':
+    'Переміщуйте файли книжок чи аудіокнижок між кореневими папками в межах однієї бази даних BookshelfNG. Перед підтвердженням переміщення можна перевірити файли, наявність конфліктів і вільне місце на диску.',
+  'lumen.migration.destinationRootFolder': 'Цільова коренева папка',
+  'lumen.migration.filterAuthors': 'Фільтрувати авторів',
+  'lumen.migration.libraryLoadFailed':
+    'Не вдалося завантажити бібліотеку Bookshelf',
+  'lumen.migration.libraryLoading': 'Завантаження бібліотеки Bookshelf…',
+  'lumen.migration.mediaFormat': 'Формат медіа',
+  'lumen.migration.movePreview': 'Попередній перегляд переміщення',
+  'lumen.migration.moveStatus': 'Переміщення {id}: {status}',
+  'lumen.migration.nextPage': 'Наступна сторінка',
+  'lumen.migration.noAuthorsMatch':
+    'Немає авторів, які відповідають цим фільтрам.',
+  'lumen.migration.noIndividualFiles':
+    'BookshelfNG не надав списку окремих файлів.',
+  'lumen.migration.pageOf': 'Сторінка {page} з {total}',
+  'lumen.migration.previewCounts':
+    'Автори: {authors} · Медіафайли: {media} · Супровідні файли: {sidecars} · Відсутні файли, які буде пропущено: {missing}',
+  'lumen.migration.previewFailed':
+    'Не вдалося підготувати попередній перегляд переміщення.',
+  'lumen.migration.previewMove': 'Переглянути переміщення',
+  'lumen.migration.previousPage': 'Попередня сторінка',
+  'lumen.migration.registeredFiles': 'Зареєстровано файлів: {count}',
+  'lumen.migration.requiredSpace': 'Місце, потрібне для копіювання: {space}.',
+  'lumen.migration.retry': 'Повторити',
+  'lumen.migration.reviewAuthorsFiles': 'Переглянути авторів і файли',
+  'lumen.migration.selectAuthor': 'Вибрати автора: {name}',
+  'lumen.migration.selectMatchingAuthors': 'Вибрати авторів за фільтрами',
+  'lumen.migration.selectedAuthors':
+    'Вибрано авторів: {count}. У кожній групі може бути до 1 000 авторів.',
+  'lumen.migration.servicesLoadFailed':
+    'Не вдалося завантажити сервіси Bookshelf',
+  'lumen.migration.servicesLoading': 'Завантаження сервісів Bookshelf…',
+  'lumen.migration.spaceUnavailable':
+    'Не вдалося визначити, скільки вільного місця в цільовій папці.',
+  'lumen.migration.startFailed':
+    'Не вдалося розпочати переміщення. Перевірте BookshelfNG, перш ніж знову запитувати попередній перегляд.',
+  'lumen.migration.startMove': 'Почати перенесення',
+  'lumen.migration.statusRefreshFailed':
+    'Не вдалося оновити статус. Можливо, BookshelfNG ще переносить файли.',
+  'lumen.migration.title': 'Зміна шляху до бібліотеки Bookshelf',
+  'lumen.migration.tooManyAuthors':
+    'BookshelfNG повернув перші 10 000 авторів. Звузьте список, перш ніж вибирати групу авторів.',
+  'lumen.migration.warning': 'Попередження: {message}',
+  'lumen.movie.action.request': 'Запросити',
+  'lumen.movie.action.request4k': 'Запросити в 4K',
+  'lumen.movie.action.request4kApproval': 'Подати запит на 4K',
+  'lumen.movie.3d.available': '3D є в бібліотеці',
+  'lumen.movie.3d.downloading': '3D завантажується',
+  'lumen.movie.3d.request': 'Запросити в 3D',
+  'lumen.movie.3d.requested': '3D запитано',
+  'lumen.movie.3d.sent': 'Запит на 3D надіслано',
+  'lumen.movie.action.requestApproval': 'Подати запит на схвалення',
+  'lumen.movie.action.requestOnRelease':
+    'Запросити · завантажиться після виходу',
+  'lumen.movie.fact.budget': 'Бюджет',
+  'lumen.movie.fact.collection': 'Колекція',
+  'lumen.movie.fact.director': 'Режисер',
+  'lumen.movie.fact.notYet': 'Ще ні',
+  'lumen.movie.fact.originalLanguage': 'Мова оригіналу',
+  'lumen.movie.fact.productionCountries': 'Країни виробництва',
+  'lumen.movie.fact.productionStudios': 'Студії виробництва',
+  'lumen.movie.fact.rated': 'Віковий рейтинг',
+  'lumen.movie.fact.releaseDates': 'Дати виходу',
+  'lumen.movie.fact.released': 'Вийшов',
+  'lumen.movie.fact.requested': 'Запитано',
+  'lumen.movie.fact.revenue': 'Збори',
+  'lumen.movie.fact.runtime': 'Тривалість',
+  'lumen.movie.fact.status': 'Статус',
+  'lumen.movie.fact.streamingProviders': 'Стримінгові сервіси',
+  'lumen.movie.playbackUnavailable': 'Відтворення в 4K недоступне.',
+  'lumen.movie.watch4kOn': 'Дивитися в 4K на {server}',
+  'lumen.movie.policy.cancel': 'Скасувати',
+  'lumen.movie.policy.requestAnyway': 'Усе одно запросити',
+  'lumen.movie.policy.title':
+    'Правила запитів на контент зі стримінгових сервісів',
+  'lumen.movie.recommendations': 'Рекомендації',
+  'lumen.movie.relatedTitles': 'Пов’язані назви',
+  'lumen.movie.similar': 'Схожі фільми',
+  'lumen.movie.theaters': 'У кінотеатрах з {date}',
+  'lumen.music.albumLoadFailure': 'Не вдалося завантажити цей альбом',
+  'lumen.music.albums': 'Альбоми',
+  'lumen.music.anyQuality': 'Будь-яка якість',
+  'lumen.music.anyReleaseType': 'Будь-який тип релізу',
+  'lumen.music.applyFilters': 'Застосувати фільтри музики',
+  'lumen.music.artistLoadFailure': 'Не вдалося завантажити дані про виконавця',
+  'lumen.music.similarArtists': 'Схожі виконавці',
+  'lumen.music.artistMatch': 'Збіг за виконавцем',
+  'lumen.music.clearExactArtist': 'Скинути точний збіг за виконавцем',
+  'lumen.music.clearFilters': 'Скинути фільтри музики',
+  'lumen.music.clearGenre': 'Скинути жанр: {genre}',
+  'lumen.music.collectorPicks': 'Вибір колекціонерів',
+  'lumen.music.discoveryFilters': 'Фільтри огляду музики',
+  'lumen.music.durationMinutes': '{duration} хв',
+  'lumen.music.eps': 'Мініальбоми',
+  'lumen.music.fact.artist': 'Виконавець',
+  'lumen.music.fact.from': 'Звідки',
+  'lumen.music.fact.label': 'Лейбл',
+  'lumen.music.fact.released': 'Дата виходу',
+  'lumen.music.fact.type': 'Тип',
+  'lumen.music.filter.artist': 'Виконавець',
+  'lumen.music.filter.genre': 'Жанр',
+  'lumen.music.filter.releasedFrom': 'Дата виходу від',
+  'lumen.music.filter.releasedThrough': 'Дата виходу до (включно)',
+  'lumen.music.filterByArtist': 'Фільтрувати музику за виконавцем',
+  'lumen.music.importPlaylist': 'Імпортувати плейліст',
+  'lumen.music.inLibrary': 'У бібліотеці',
+  'lumen.music.loadFailureTitle': 'Не вдалося завантажити музику',
+  'lumen.music.loadMoreFailure': 'Не вдалося завантажити більше.',
+  'lumen.music.loading': 'Завантаження…',
+  'lumen.music.loadingMore': 'Завантаження інших результатів…',
+  'lumen.music.noMatchingArtists': 'Виконавців не знайдено.',
+  'lumen.music.noReleases': 'Немає релізів',
+  'lumen.music.showAll': 'Показати все',
+  'lumen.music.showLess': 'Показати менше',
+  'lumen.music.nothingHere': 'Тут нічого немає',
+  'lumen.music.plays': 'Прослуховувань: {count}',
+  'lumen.music.releaseCountMany': 'Релізів: {count}',
+  'lumen.music.releaseCountOne': '{count} реліз',
+  'lumen.music.releaseType.album': 'Альбом',
+  'lumen.music.releaseType.audio drama': 'Аудіовистава',
+  'lumen.music.releaseType.audiobook': 'Аудіокнига',
+  'lumen.music.releaseType.broadcast': 'Трансляція',
+  'lumen.music.releaseType.compilation': 'Збірка',
+  'lumen.music.releaseType.demo': 'Демозапис',
+  'lumen.music.releaseType.dj-mix': 'Діджейський мікс',
+  'lumen.music.releaseType.ep': 'EP',
+  'lumen.music.releaseType.field recording': 'Польовий запис',
+  'lumen.music.releaseType.interview': 'Інтерв’ю',
+  'lumen.music.releaseType.live': 'Концертний запис',
+  'lumen.music.releaseType.mixtape/street': 'Мікстейп / вуличний реліз',
+  'lumen.music.releaseType.other': 'Інше',
+  'lumen.music.releaseType.remix': 'Ремікс',
+  'lumen.music.releaseType.single': 'Сингл',
+  'lumen.music.releaseType.soundtrack': 'Саундтрек',
+  'lumen.music.releaseType.spokenword': 'Художня декламація',
+  'lumen.music.releaseTypeHint': 'Спробуйте інший тип релізу.',
+  'lumen.music.releaseTypes': 'Типи релізів',
+  'lumen.music.requestAlbum': 'Запросити альбом',
+  'lumen.music.listenOn': 'Слухати на {server}',
+  'lumen.music.retry': 'Повторити',
+  'lumen.music.retryArtistLookup': 'Повторити пошук виконавця',
+  'lumen.music.searchHint':
+    'Спробуйте ввести менше слів або лише ім’я виконавця.',
+  'lumen.music.searchPlaceholder': 'Пошук альбомів і виконавців…',
+  'lumen.music.showMore': 'Показати більше музики',
+  'lumen.music.sinceYear': 'З {year} року',
+  'lumen.music.singles': 'Сингли',
+  'lumen.music.sort': 'Сортування',
+  'lumen.music.sort.leastPlayed': 'Найрідше слухані',
+  'lumen.music.sort.month': 'Цього місяця',
+  'lumen.music.sort.monthAscending': 'Цього місяця (за зростанням)',
+  'lumen.music.sort.mostPlayed': 'Найчастіше слухані',
+  'lumen.music.sort.newest': 'Спочатку найновіші',
+  'lumen.music.sort.oldest': 'Спочатку найстаріші',
+  'lumen.music.sort.recommended': 'Рекомендовані',
+  'lumen.music.sort.recommendedAscending': 'Рекомендовані (за зростанням)',
+  'lumen.music.sort.week': 'Цього тижня',
+  'lumen.music.sort.weekAscending': 'Цього тижня (за зростанням)',
+  'lumen.music.sort.year': 'Цього року',
+  'lumen.music.sort.yearAscending': 'Цього року (за зростанням)',
+  'lumen.music.subtitle':
+    'Запросіть альбом, і він з’явиться у вашій музичній бібліотеці.',
+  'lumen.music.title': 'Музика',
+  'lumen.music.oneSong': '1 пісня',
+  'lumen.music.playCount': 'Відтворень: {count}',
+  'lumen.music.playCount.zero': '{count} прослуховувань',
+  'lumen.music.playCount.one': '{count} прослуховування',
+  'lumen.music.playCount.two': '{count} прослуховування',
+  'lumen.music.playCount.few': '{count} прослуховування',
+  'lumen.music.playCount.many': '{count} прослуховувань',
+  'lumen.music.playCount.other': '{count} прослуховування',
+  'lumen.music.trackCountMany': 'Треків: {count}',
+  'lumen.music.trackCountOne': '{count} трек',
+  'lumen.music.trackRequests': 'Запити на треки',
+  'lumen.music.tracks': 'Треки',
+  'lumen.music.useArtistText': 'Використати введене ім’я виконавця',
+  'lumen.music.viewDiscography': 'Переглянути дискографію',
+  'lumen.music.viewArtists': 'Переглянути виконавців',
+  'lumen.music.albumArtist': 'Виконавець альбому',
+  'lumen.music.trackArtist': 'Виконавець треку',
+  'lumen.myMedia.catalogMatches': 'збіги в каталозі',
+  'lumen.myMedia.couldNotLoad': 'Не вдалося завантажити: {what}',
+  'lumen.myMedia.enableWrites':
+    'Хочете оновлювати статуси перегляду в розділі «Мої медіа»?',
+  'lumen.myMedia.enableWritesLink':
+    'Дозволити зміни в розділі «Пов’язані облікові записи»',
+  'lumen.myMedia.invalidAccounts':
+    'Отримано некоректну відповідь щодо пов’язаних облікових записів.',
+  'lumen.myMedia.invalidLibrary':
+    'Отримано некоректну відповідь щодо бібліотеки.',
+  'lumen.myMedia.manageAccounts': 'Керувати пов’язаними обліковими записами',
+  'lumen.myMedia.noLibraries': 'Немає доступних бібліотек медіасервера.',
+  'lumen.myMedia.noSource':
+    'Підключіть медіасервер або обліковий запис сервісу відстеження, щоб переглядати свою бібліотеку.',
+  'lumen.myMedia.pages': 'Сторінки бібліотеки',
+  'lumen.myMedia.scan': 'Сканувати бібліотеку',
+  'lumen.myMedia.scanFailed':
+    'Не вдалося просканувати бібліотеку. Спробуйте ще раз.',
+  'lumen.myMedia.scanInvalidNext':
+    'Під час сканування бібліотеки отримано некоректну наступну сторінку.',
+  'lumen.myMedia.tracking.cancel': 'Скасувати',
+  'lumen.myMedia.tracking.confirmBody':
+    'Оновити статус перегляду «{title}» в обліковому записі сервісу відстеження?',
+  'lumen.myMedia.tracking.confirmFailed':
+    'Не вдалося підтвердити оновлення статусу перегляду. Перш ніж повторити спробу, перевірте свій обліковий запис.',
+  'lumen.myMedia.tracking.episode': 'Відстеження епізоду',
+  'lumen.myMedia.tracking.episodeConfirmBody':
+    'Зняти позначку про перегляд «{title}», сезон {season}, епізод {episode}?',
+  'lumen.myMedia.tracking.episodeConfirmTitle':
+    'Позначити епізод як непереглянутий?',
+  'lumen.myMedia.tracking.episodesWatched': 'Переглянуті епізоди',
+  'lumen.myMedia.tracking.individualEpisodes': 'Відстежувати епізоди окремо',
+  'lumen.myMedia.tracking.invalidEpisodes':
+    'Отримано некоректну відповідь щодо епізодів.',
+  'lumen.myMedia.tracking.invalidSeasons':
+    'Некоректна відповідь на запит сезонів.',
+  'lumen.myMedia.tracking.invalidStatus':
+    'Некоректна відповідь сервісу щодо статусу перегляду.',
+  'lumen.myMedia.tracking.loadingEpisodes': 'Завантаження епізодів…',
+  'lumen.myMedia.tracking.loadingSeasons': 'Завантаження сезонів…',
+  'lumen.myMedia.tracking.loadingStatus':
+    'Завантаження статусу перегляду епізоду із сервісу…',
+  'lumen.myMedia.tracking.markEpisodeUnwatched':
+    'Позначити епізод як непереглянутий',
+  'lumen.myMedia.tracking.markEpisodeWatched':
+    'Позначити епізод як переглянутий',
+  'lumen.myMedia.tracking.markUnwatched': 'Позначити як непереглянуте',
+  'lumen.myMedia.tracking.markWatched': 'Позначити як переглянуте',
+  'lumen.myMedia.tracking.noEpisodes': 'Немає доступних епізодів.',
+  'lumen.myMedia.tracking.noSeasons': 'Немає доступних сезонів.',
+  'lumen.myMedia.tracking.notConfirmed':
+    'Сервіс не підтвердив оновлення. Перш ніж повторити спробу, перевірте свій обліковий запис.',
+  'lumen.myMedia.tracking.pending':
+    'Сервіс ще обробляє оновлення. Перш ніж повторити спробу, перевірте свій обліковий запис.',
+  'lumen.myMedia.tracking.providerEpisodeStatus':
+    'статус перегляду епізоду в сервісі',
+  'lumen.myMedia.tracking.rating': 'Оцінка (0–10)',
+  'lumen.myMedia.tracking.rejected': 'Оновлення даних відстеження відхилено.',
+  'lumen.myMedia.tracking.saveProgress': 'Зберегти прогрес',
+  'lumen.myMedia.tracking.saveRating': 'Зберегти оцінку',
+  'lumen.myMedia.tracking.season': 'Сезон для відстеження',
+  'lumen.myMedia.tracking.seasonEpisodes': 'епізоди сезону',
+  'lumen.myMedia.tracking.seriesSeasons': 'сезони серіалу',
+  'lumen.myMedia.tracking.unavailable': 'Статус перегляду недоступний.',
+  'lumen.myMedia.tracking.unwatched': 'У сервісі позначено як непереглянуте.',
+  'lumen.myMedia.tracking.unwatchedConfirmTitle': 'Позначити як непереглянуте?',
+  'lumen.myMedia.tracking.update': 'Оновити дані відстеження',
+  'lumen.myMedia.tracking.updated': 'Дані відстеження в сервісі оновлено.',
+  'lumen.myMedia.tracking.watched': 'У сервісі позначено як переглянуте.',
+  'lumen.myMedia.tracking.watchedConfirmTitle': 'Позначити як переглянуте?',
+  'lumen.myMedia.yourLibrary': 'ваша медіатека',
+  'lumen.nav.administration': 'Адміністрування',
+  'lumen.nav.comicsManga': 'Комікси й манґа',
+  'lumen.nav.games': 'Ігри',
+  'lumen.manageVideo.open': 'Керувати',
+  'lumen.manageVideo.title': 'Керування: {title}',
+  'lumen.manageVideo.notAvailable': 'Недоступно',
+  'lumen.manageVideo.mediaFormat': 'Медіа й формат',
+  'lumen.manageVideo.movie': 'Фільм',
+  'lumen.manageVideo.series': 'Серіал',
+  'lumen.manageVideo.releaseDate': 'Дата виходу',
+  'lumen.manageVideo.runtime': 'Тривалість',
+  'lumen.manageVideo.genres': 'Жанри',
+  'lumen.manageVideo.director': 'Режисер',
+  'lumen.manageVideo.creator': 'Автор',
+  'lumen.manageVideo.studio': 'Студія',
+  'lumen.manageVideo.network': 'Телеканал',
+  'lumen.manageVideo.titleDetails': 'Відомості про тайтл',
+  'lumen.manageVideo.pending': 'Запит подано',
+  'lumen.manageVideo.processing': 'В обробці',
+  'lumen.manageVideo.partial': 'Частково доступно',
+  'lumen.manageVideo.available': 'Доступно',
+  'lumen.manageVideo.blocklisted': 'У списку блокування',
+  'lumen.manageVideo.unknown': 'Невідомо',
+  'lumen.manageVideo.waitingApproval': 'Очікує схвалення',
+  'lumen.manageVideo.approved': 'Схвалено',
+  'lumen.manageVideo.declined': 'Відхилено',
+  'lumen.manageVideo.failed': 'Не вдалося',
+  'lumen.manageVideo.completed': 'Завершено',
+  'lumen.manageVideo.availability': 'Доступність',
+  'lumen.manageVideo.requests': 'Запити',
+  'lumen.manageVideo.noRequests': 'Із цим тайтлом не пов’язано жодного запиту.',
+  'lumen.manageVideo.unknownUser': 'Невідомий користувач',
+  'lumen.manageVideo.openRequests': 'Відкрити відповідні запити',
+  'lumen.manageVideo.downloads': 'Завантаження',
+  'lumen.manageVideo.episodeDownloadTitle':
+    '{title}: сезон {seasonNumber}, серія {episodeNumber}',
+  'lumen.manageVideo.services': 'Сервіси',
+  'lumen.manageVideo.openService': 'Відкрити в {service}',
+  'lumen.manageVideo.library': 'Перевірена бібліотека',
+  'lumen.manageVideo.libraryFailed':
+    'Не вдалося перевірити всі сервіси бібліотеки.',
+  'lumen.manageVideo.libraryLoading':
+    'Перевіряємо налаштовані сервіси бібліотеки…',
+  'lumen.manageVideo.retry': 'Повторити',
+  'lumen.manageVideo.copyCount': 'Перевірені копії в бібліотеці: {count}',
+  'lumen.manageVideo.noCopies': 'Перевірених копій у бібліотеці не знайдено.',
+  'lumen.manageVideo.deleteFromLibrary': 'Видалити з бібліотеки',
+  'lumen.manageVideo.clearStale':
+    'Скинути застарілий статус доступності в якості {quality}',
+  'lumen.manageVideo.confirmRemoveTitle': 'Видалити з бібліотеки?',
+  'lumen.manageVideo.confirmRemoveBody':
+    'Перелічені нижче перевірені копії та їхні файли буде видалено назавжди. Цю дію не можна скасувати.',
+  'lumen.manageVideo.confirmClearTitle':
+    'Скинути застарілий статус доступності?',
+  'lumen.manageVideo.confirmClearBody':
+    'Буде скинуто лише статус доступності, застарілість якого підтверджено. Медіафайли й запити не буде видалено.',
+  'lumen.manageVideo.clearQuality':
+    'Скинути статус доступності «{title}» у якості {quality}?',
+  'lumen.manageVideo.delete': 'Видалити перевірені копії',
+  'lumen.manageVideo.clear': 'Скинути статус доступності',
+  'lumen.manageVideo.cancel': 'Скасувати',
+  'lumen.manageVideo.working': 'Виконуємо…',
+  'lumen.manageVideo.planChanged':
+    'Перевірений стан медіатеки змінився. Оновіть план і перегляньте його ще раз.',
+  'lumen.manageVideo.actionFailed':
+    'Не вдалося виконати дію. Оновіть план медіатеки й повторіть спробу.',
+  'lumen.manageVideo.deleteRequest': 'Видалити запит',
+  'lumen.manageVideo.deleteRequestAction': 'Видалити запит №{id}',
+  'lumen.manageVideo.confirmDeleteRequestTitle': 'Видалити запит?',
+  'lumen.manageVideo.confirmDeleteRequestBody':
+    'Вибраний запит і його історію буде видалено. Поточні завантаження за цим запитом може бути скасовано. Цю дію неможливо скасувати.',
+  'lumen.manageVideo.deleteRequestFailed':
+    'Не вдалося видалити запит. Оновіть сторінку й повторіть спробу.',
+  'lumen.manageVideo.playbackHistory': 'Історія відтворення',
+  'lumen.manageVideo.past7Days': 'Останні 7 днів',
+  'lumen.manageVideo.past30Days': 'Останні 30 днів',
+  'lumen.manageVideo.allTime': 'За весь час',
+  'lumen.manageVideo.playCount': 'Відтворень: {count}',
+  'lumen.manageVideo.playCount.zero': '{count} відтворень',
+  'lumen.manageVideo.playCount.one': '{count} відтворення',
+  'lumen.manageVideo.playCount.two': '{count} відтворення',
+  'lumen.manageVideo.playCount.few': '{count} відтворення',
+  'lumen.manageVideo.playCount.many': '{count} відтворень',
+  'lumen.manageVideo.playCount.other': '{count} відтворення',
+  'lumen.manageVideo.playedBy': 'Хто відтворював',
+  'lumen.manageVideo.playbackHours': 'Годин відтворення: {hours}',
+  'lumen.manageVideo.jellystatActivity': 'Дані про перегляди в Jellystat',
+  'lumen.manageVideo.openTautulli': 'Відкрити в Tautulli',
+  'lumen.manageVideo.close': 'Закрити',
+  'lumen.manageVideo.blocklist': 'Список блокування',
+  'lumen.manageVideo.issues': 'Проблеми',
+  'lumen.manageVideo.noIssues': 'Для цієї назви немає проблем.',
+  'lumen.manageVideo.openIssue': 'Відкрита',
+  'lumen.manageVideo.resolved': 'Вирішена',
+  'lumen.manageVideo.issueLink': 'Проблема №{id} · {status}',
+  'lumen.manageVideo.closeIssues': 'Закрити відкриті проблеми',
+  'lumen.manageVideo.deleteIssues': 'Видалити всі проблеми',
+  'lumen.manageVideo.closeIssuesConfirm': 'Закрити відкриті проблеми?',
+  'lumen.manageVideo.deleteIssuesConfirm': 'Видалити всі проблеми?',
+  'lumen.manageVideo.closeIssuesBody':
+    'Відкриті проблеми для цієї назви буде позначено як вирішені, а їхню історію буде збережено.',
+  'lumen.manageVideo.deleteIssuesBody':
+    'Усі проблеми й коментарі до цієї назви буде видалено назавжди.',
+  'lumen.manageVideo.issueActionFailed':
+    'Деякі проблеми могли вже змінитися. Оновіть сторінку цієї назви й перегляньте решту проблем.',
+  'lumen.manageVideo.issuesClosed': 'Відкриті проблеми позначено як вирішені.',
+  'lumen.manageVideo.issuesDeleted': 'Усі проблеми видалено.',
+  'lumen.nav.lumenSettings': 'Можливості для учасників',
+  'lumen.nav.more': 'Більше',
+  'lumen.nav.pendingRequests': 'Запити на розгляді: {count}',
+  'lumen.nav.openIssues': 'Відкриті проблеми: {count}',
+  'lumen.nav.unreadFollowUpdates': 'Непрочитані оновлення: {count}',
+  'lumen.nav.aboutVersionStatus': 'Про SeerrNG: {status}',
+  'lumen.nav.stableBuild': 'SeerrNG Stable',
+  'lumen.nav.mainBuild': 'SeerrNG Main',
+  'lumen.nav.localBuild': 'Локальна збірка',
+  'lumen.nav.updateAvailable': 'Доступне оновлення',
+  'lumen.nav.versionCheckUnavailable': 'Перевірка оновлень недоступна',
+  'lumen.nav.versionOutOfDate': 'Застаріла версія',
+  'lumen.nav.oneCommitBehind': 'Відставання на 1 коміт',
+  'lumen.nav.commitsBehind': 'Відставання в комітах: {count}',
+  'lumen.nav.seerrAdministration': 'Адміністрування',
+  'lumen.nav.signedIn': 'Вхід виконано',
+  'lumen.notifications.accountSettings': 'Налаштування облікового запису',
+  'lumen.notifications.addPublicKey':
+    'Додайте відкритий ключ, щоб шифрувати сповіщення електронною поштою.',
+  'lumen.notifications.allowBrowserNotifications':
+    'Дозвольте сповіщення в браузері, щоб зареєструвати цей пристрій.',
+  'lumen.notifications.browserDeviceName': 'Пристрій із браузером',
+  'lumen.notifications.browserDeviceRemoved': 'Пристрій із браузером вилучено.',
+  'lumen.notifications.browserPushDisabled':
+    'Реєстрацію браузера для push-сповіщень вимкнено. Перевірте налаштування сповіщень.',
+  'lumen.notifications.browserRegisterFailure':
+    'Не вдалося зареєструвати цей браузер. Спробуйте ще раз.',
+  'lumen.notifications.browserRegistered': 'Цей браузер зареєстровано.',
+  'lumen.notifications.browserRegistrationRequirements':
+    'Для реєстрації потрібні сумісний браузер і захищене з’єднання.',
+  'lumen.notifications.browserRemoveFailure':
+    'Не вдалося вилучити пристрій із браузером. Спробуйте ще раз.',
+  'lumen.notifications.chooseEvents':
+    'Виберіть, про які події отримувати сповіщення.',
+  'lumen.notifications.confirmPublicKeyFailure':
+    'Не вдалося підтвердити збережений ключ. Перезавантажте сторінку налаштувань і спробуйте ще раз.',
+  'lumen.notifications.confirmRemoveKey': 'Підтвердження видалення ключа',
+  'lumen.notifications.confirmRemovePublicKey':
+    'Видалити ключ і вимкнути шифрування OpenPGP для ваших сповіщень?',
+  'lumen.notifications.disableThisBrowser': 'Вимкнути цей браузер',
+  'lumen.notifications.discordIdLimit':
+    'Введіть до десяти дійсних ідентифікаторів користувачів Discord, по одному на рядок.',
+  'lumen.notifications.discordIdRequired':
+    'Щоб отримувати згадки, введіть принаймні один ідентифікатор користувача Discord.',
+  'lumen.notifications.discordIdTip':
+    'Вводьте по одному ідентифікатору користувача на рядок. Сервер визначає, для яких подій можна надсилати згадки.',
+  'lumen.notifications.emailDisabled':
+    'На цьому сервері вимкнено сповіщення електронною поштою.',
+  'lumen.notifications.keepKey': 'Залишити ключ',
+  'lumen.notifications.keepPushbulletToken':
+    'Токен доступу вже налаштовано. Щоб залишити його, не заповнюйте поле заміни.',
+  'lumen.notifications.keepPushoverCredentials':
+    'Не заповнюйте поля облікових даних, щоб залишити поточні дані.',
+  'lumen.notifications.loadFailure':
+    'Не вдалося завантажити налаштування сповіщень.',
+  'lumen.notifications.loading': 'Завантаження налаштувань сповіщень…',
+  'lumen.notifications.loadingBrowserDevices':
+    'Завантаження списку пристроїв із браузером…',
+  'lumen.notifications.openBot': 'Відкрити @{bot}',
+  'lumen.notifications.optionalForumTopic': 'Для тем форуму необов’язково.',
+  'lumen.notifications.publicKeyConfigured':
+    'Для сповіщень електронною поштою налаштовано відкритий ключ.',
+  'lumen.notifications.publicKeyRemoved': 'Відкритий ключ видалено.',
+  'lumen.notifications.publicKeySaveFailure':
+    'Не вдалося зберегти відкритий ключ. Спробуйте ще раз.',
+  'lumen.notifications.publicKeySaved': 'Відкритий ключ збережено.',
+  'lumen.notifications.pushoverSounds': 'Звуки Pushover',
+  'lumen.notifications.registerThisBrowser': 'Зареєструвати цей браузер',
+  'lumen.notifications.registeredAt': 'Дата реєстрації: {date}',
+  'lumen.notifications.removeBrowserBody':
+    'Пристрій {device} більше не отримуватиме push-сповіщення SeerrNG.',
+  'lumen.notifications.removeBrowserTitle':
+    'Вилучити цей пристрій із браузером?',
+  'lumen.notifications.removePublicKey': 'Видалити відкритий ключ',
+  'lumen.notifications.removePushbulletToken':
+    'Видалити токен і вимкнути сповіщення про події в Pushbullet',
+  'lumen.notifications.removePushoverCredentials':
+    'Видалити облікові дані й вимкнути сповіщення про події в Pushover',
+  'lumen.notifications.replacementAccessToken': 'Новий токен доступу',
+  'lumen.notifications.replacementApplicationToken': 'Новий токен застосунку',
+  'lumen.notifications.replacementPublicKey': 'Новий відкритий ключ OpenPGP',
+  'lumen.notifications.replacementUserKey': 'Новий ключ користувача або групи',
+  'lumen.notifications.saveDiscord': 'Зберегти налаштування Discord',
+  'lumen.notifications.savePreferences': 'Зберегти налаштування {label}',
+  'lumen.notifications.savePublicKey': 'Зберегти відкритий ключ',
+  'lumen.notifications.savePushbullet': 'Зберегти налаштування Pushbullet',
+  'lumen.notifications.savePushover': 'Зберегти налаштування Pushover',
+  'lumen.notifications.saveTelegram': 'Зберегти налаштування Telegram',
+  'lumen.notifications.saving': 'Збереження…',
+  'lumen.notifications.telegramEvents':
+    'Виберіть, про які події сповіщати в Telegram.',
+  'lumen.notifications.telegramStartChat':
+    'Перш ніж увімкнути сповіщення, почніть чат із налаштованим ботом у Telegram.',
+  'lumen.notifications.thisBrowser': 'Цей браузер',
+  'lumen.notifications.validationPushoverCredentials':
+    'Щоб увімкнути сповіщення про події в Pushover, введіть 30-символьний токен застосунку та ключ користувача або групи.',
+  'lumen.override.cancel': 'Скасувати',
+  'lumen.override.choice.languageProfileId': 'Мовний профіль',
+  'lumen.override.choice.profileId': 'Профіль якості',
+  'lumen.override.choice.rootFolder': 'Коренева папка',
+  'lumen.override.chooseAddRemove': 'Виберіть дію: додати чи вилучити',
+  'lumen.override.chooseService': 'Виберіть сервіс',
+  'lumen.override.conditionHelp':
+    'Усі заповнені умови мають виконуватися. Кілька значень вводьте через кому.',
+  'lumen.override.delete': 'Видалити правило',
+  'lumen.override.deleteBody':
+    'Це правило більше не застосовуватиметься до нових запитів.',
+  'lumen.override.deleteFailed':
+    'Не вдалося видалити правило перевизначення запитів.',
+  'lumen.override.deleteConfirmFailure':
+    'Сервер не підтвердив видалення правила. Не закривайте це вікно й спробуйте ще раз.',
+  'lumen.override.deleteTitle': 'Видалити правило перевизначення',
+  'lumen.override.destinationChoices': 'варіанти призначення',
+  'lumen.override.destinationLoadError':
+    'Не вдалося завантажити варіанти призначення',
+  'lumen.override.edit': 'Редагувати правило',
+  'lumen.override.editRuleId': 'Редагувати правило {id}',
+  'lumen.override.empty': 'Правила перевизначення запитів не налаштовано.',
+  'lumen.override.field.genre': 'Жанри',
+  'lumen.override.field.keywords': 'Ключові слова',
+  'lumen.override.field.language': 'Мови',
+  'lumen.override.field.languageProfileId': 'ID мовного профілю',
+  'lumen.override.field.productionCountries': 'Країни виробництва',
+  'lumen.override.field.profileId': 'ID профілю якості',
+  'lumen.override.field.rootFolder': 'Коренева папка',
+  'lumen.override.field.tags': 'ID міток',
+  'lumen.override.field.users': 'ID користувачів',
+  'lumen.override.findConditions': 'Пошук умов за назвою',
+  'lumen.override.findKeywords': 'Пошук ключових слів',
+  'lumen.override.findUsers': 'Знайти користувачів',
+  'lumen.override.genre': 'Жанр',
+  'lumen.override.language': 'Мова',
+  'lumen.override.languageCodes': 'Коди мов',
+  'lumen.override.loading': 'Завантаження правил перевизначення запитів…',
+  'lumen.override.lookupLoadError': 'Не вдалося завантажити {what}',
+  'lumen.override.newRule': 'Нове правило перевизначення',
+  'lumen.override.previousService': 'Раніше вибраний сервіс',
+  'lumen.override.productionCountries': 'країни виробництва',
+  'lumen.override.productionCountry': 'Країна виробництва',
+  'lumen.override.productionCountryCodes': 'Коди країн виробництва',
+  'lumen.override.requiredConditionSetting':
+    'Укажіть принаймні одну умову й один параметр для перевизначення.',
+  'lumen.override.retry': 'Повторити',
+  'lumen.override.ruleTitle': '{service} · Правило {id}',
+  'lumen.override.rules': 'правила перевизначення запитів',
+  'lumen.override.rulesLoadError':
+    'Не вдалося завантажити правила перевизначення запитів',
+  'lumen.override.saveFailed':
+    'Не вдалося зберегти правило перевизначення запитів.',
+  'lumen.override.saveConfirmFailure':
+    'Сервер не підтвердив збереження правила. Не закривайте цю форму й спробуйте ще раз.',
+  'lumen.override.saveRule': 'Зберегти правило',
+  'lumen.override.savedValue': 'Збережене значення ({value})',
+  'lumen.override.searchKeywords': 'Пошук ключових слів',
+  'lumen.override.searchUsers': 'Пошук користувачів',
+  'lumen.override.selected': 'вибрано',
+  'lumen.override.service': 'Сервіс',
+  'lumen.override.service.lidarr': 'Lidarr',
+  'lumen.override.service.radarr': 'Radarr',
+  'lumen.override.service.readarr': 'Bookshelf',
+  'lumen.override.service.sonarr': 'Sonarr',
+  'lumen.override.serviceDefault': 'Використати типове значення сервісу',
+  'lumen.override.serviceLoadError': 'Не вдалося завантажити сервіси {service}',
+  'lumen.override.serviceNames': 'назви сервісів {service}',
+  'lumen.override.serviceTags': 'Теги сервісу',
+  'lumen.override.services': 'сервіси {service}',
+  'lumen.override.title': 'Правила перевизначення запитів',
+  'lumen.override.tmdbGenreIds': 'Ідентифікатори жанрів TMDB',
+  'lumen.override.tmdbKeywordIds': 'Ідентифікатори ключових слів TMDB',
+  'lumen.override.user': 'Користувач',
+  'lumen.permission.manageSettings': 'Керування налаштуваннями',
+  'lumen.permission.vote': 'Голосувати',
+  'lumen.playlist.backToMusic': 'Назад до музики',
+  'lumen.playlist.connect': 'Підключити Spotify',
+  'lumen.playlist.connectFailure': 'Не вдалося підключити Spotify.',
+  'lumen.playlist.connected': 'Spotify підключено.',
+  'lumen.playlist.disconnect': 'Відключити Spotify',
+  'lumen.playlist.disconnectFailure': 'Не вдалося відключити Spotify.',
+  'lumen.playlist.disconnected': 'Spotify відключено.',
+  'lumen.playlist.match.ambiguous': 'Неоднозначний збіг',
+  'lumen.playlist.match.matched': 'Збіг знайдено',
+  'lumen.playlist.match.unmatched': 'Збігів немає',
+  'lumen.playlist.noMatches': 'Немає збігів для перевірки.',
+  'lumen.playlist.preview': 'Переглянути збіги',
+  'lumen.playlist.reconnect': 'Підключити Spotify знову',
+  'lumen.playlist.requestAlbum': 'Запросити альбом',
+  'lumen.playlist.requestFailure': 'Не вдалося надіслати цей запит.',
+  'lumen.playlist.requestSelected': 'Запросити вибране ({count})',
+  'lumen.playlist.requestTrack': 'Запросити трек',
+  'lumen.playlist.requested': 'Запит надіслано',
+  'lumen.playlist.resolveFailure': 'Не вдалося знайти плейліст за посиланням.',
+  'lumen.playlist.sourceCount': 'Треків у вихідному плейлісті: {count}',
+  'lumen.playlist.title': 'Імпорт плейліста',
+  'lumen.playlist.trackRequests': 'Запити на треки',
+  'lumen.playlist.urlLabel': 'URL плейліста Spotify або YouTube',
+  'lumen.providerDiscovery.accessHelp':
+    'Перевірте, чи цей сервіс увімкнено й підключено до вашого облікового запису.',
+  'lumen.providerDiscovery.discover': 'Огляд',
+  'lumen.providerDiscovery.exploreFranchise': 'Переглянути франшизу',
+  'lumen.providerDiscovery.feed': 'Стрічка сервісу',
+  'lumen.providerDiscovery.feed.anilistLibrary': 'Бібліотека AniList',
+  'lumen.providerDiscovery.feed.anilistNextSeason':
+    'Наступний сезон на AniList',
+  'lumen.providerDiscovery.feed.anilistPopular': 'Популярне на AniList',
+  'lumen.providerDiscovery.feed.anilistTop': 'Найвищі оцінки на AniList',
+  'lumen.providerDiscovery.feed.anilistTrending': 'У тренді на AniList',
+  'lumen.providerDiscovery.feed.mdblistPublicList': 'Публічний список MDBList',
+  'lumen.providerDiscovery.feed.traktHistory': 'Історія переглядів Trakt',
+  'lumen.providerDiscovery.feed.traktMovieRecommendations':
+    'Рекомендації фільмів від Trakt',
+  'lumen.providerDiscovery.feed.traktSeriesRecommendations':
+    'Рекомендації серіалів від Trakt',
+  'lumen.providerDiscovery.feed.traktWatchlist': 'Список до перегляду в Trakt',
+  'lumen.providerDiscovery.linkedAccounts': 'Підключені облікові записи',
+  'lumen.providerDiscovery.listReference': 'Посилання на список MDBList',
+  'lumen.providerDiscovery.loading': 'Завантаження стрічки…',
+  'lumen.providerDiscovery.match.curated': 'Збіг із добірки',
+  'lumen.providerDiscovery.match.externalId':
+    'Зіставлено за ідентифікатором каталогу',
+  'lumen.providerDiscovery.match.personal': 'Особисте зіставлення',
+  'lumen.providerDiscovery.movie': 'Фільм',
+  'lumen.providerDiscovery.nextPage': 'Наступна сторінка',
+  'lumen.providerDiscovery.noCatalogueMatch': 'Немає збігу в каталозі',
+  'lumen.providerDiscovery.noStableId':
+    'Ця назва не має сталого ідентифікатора в постачальника, тож зіставлення не можна зберегти.',
+  'lumen.providerDiscovery.noTitles': 'На цій сторінці немає назв.',
+  'lumen.providerDiscovery.noUnmatchedTitles':
+    'На цій сторінці немає назв без збігу.',
+  'lumen.providerDiscovery.openList': 'Відкрити список',
+  'lumen.providerDiscovery.pageNumber': 'Сторінка {page}',
+  'lumen.providerDiscovery.pages': 'Сторінки стрічки постачальника',
+  'lumen.providerDiscovery.previousPage': 'Попередня сторінка',
+  'lumen.providerDiscovery.reconnectProvider': 'Перепідключити постачальника',
+  'lumen.providerDiscovery.retryCountdown':
+    'Повторна спроба через {seconds} с.',
+  'lumen.providerDiscovery.series': 'Серіали',
+  'lumen.providerDiscovery.title': 'Огляд стрічки постачальника',
+  'lumen.providerDiscovery.unmatchedMany':
+    'Назв без збігу на цій сторінці: {count}',
+  'lumen.providerDiscovery.unmatchedOne':
+    'На цій сторінці {count} назва без збігу',
+  'lumen.providerDiscovery.unmatchedOnly': 'Лише без збігу',
+  'lumen.providerDiscovery.what': 'стрічка постачальника',
+  'lumen.providerFailure.reconnect': 'Перепідключити постачальника',
+  'lumen.providerFailure.retryCountdown': 'Повторна спроба через {seconds} с.',
+  'lumen.recordings.active': 'Активні',
+  'lumen.recordings.allStatuses': 'Усі статуси',
+  'lumen.recordings.checking': 'Перевірка прямого ефіру…',
+  'lumen.recordings.countSummary':
+    'Записано: {completed} · Не вдалося: {failed}',
+  'lumen.recordings.emptyView': 'Немає записів за вибраними умовами.',
+  'lumen.recordings.followUpdateFailed':
+    'Не вдалося оновити відстеження команди.',
+  'lumen.recordings.keep': 'Продовжити запис',
+  'lumen.recordings.liveTvStatus': 'Стан прямого ефіру',
+  'lumen.recordings.loading': 'Завантаження записів…',
+  'lumen.recordings.statusLoadError':
+    'Не вдалося завантажити стан прямого ефіру.',
+  'lumen.recordings.loadingSchedules': 'Завантаження розкладів команд…',
+  'lumen.recordings.loadingTeams': 'Завантаження відстежуваних команд…',
+  'lumen.recordings.maxFollowedTeams': 'Ви можете відстежувати до 20 команд.',
+  'lumen.recordings.refresh': 'Оновити записи',
+  'lumen.recordings.scope': 'Область перегляду',
+  'lumen.recordings.statusFilter': 'Фільтр за статусом',
+  'lumen.recordings.teamSchedules': 'розклади команд',
+  'lumen.recordings.updated': 'Запис оновлено.',
+  'lumen.relatedVideo.backToDetails': 'Назад до подробиць',
+  'lumen.relatedVideo.empty': 'Нічого не знайдено',
+  'lumen.relatedVideo.recommendations': 'Рекомендації',
+  'lumen.relatedVideo.similarMovies': 'Схожі фільми',
+  'lumen.relatedVideo.similarSeries': 'Схожі серіали',
+  'lumen.relatedVideo.what': 'пов’язані матеріали',
+  'lumen.requestHistory.attempt': 'Спроба {count}',
+  'lumen.requestHistory.audiobook': 'Аудіокнига',
+  'lumen.requestHistory.changeRequest': 'Змінити',
+  'lumen.requestHistory.currentStatus': 'Поточний статус: {status}',
+  'lumen.requestHistory.downloadedSize': 'Завантажено {complete} із {total}',
+  'lumen.requestHistory.ebook': 'Електронна книжка',
+  'lumen.requestHistory.episodes': 'Епізоди {episodes}',
+  'lumen.requestHistory.estimatedCompletion': 'Орієнтовний час завершення',
+  'lumen.requestHistory.findDownloadFiles': 'Знайти файли завантаження',
+  'lumen.requestHistory.importPending': 'очікує на імпорт',
+  'lumen.requestHistory.invalid': 'Некоректна відповідь на запит історії.',
+  'lumen.requestHistory.item': 'історія запиту',
+  'lumen.requestHistory.loading': 'Завантаження історії запиту…',
+  'lumen.requestHistory.mediaRemoveFailed':
+    'Не вдалося видалити копію із сервісу.',
+  'lumen.requestHistory.mediaRemoved':
+    'Копію видалено із сервісу. Історію запиту збережено.',
+  'lumen.requestHistory.nextAttempt': 'Наступна спроба',
+  'lumen.requestHistory.noHistory':
+    'Для цього запиту ще немає записів в історії.',
+  'lumen.requestHistory.ofAttempts': 'із {count}',
+  'lumen.requestHistory.openTitle': 'Відкрити сторінку',
+  'lumen.requestHistory.overQuota': 'Ліміт перевищено',
+  'lumen.requestHistory.refresh': 'Оновити статус',
+  'lumen.requestHistory.removeManagedCopy': 'Видалити із сервісу',
+  'lumen.requestHistory.removeRequest': 'Видалити',
+  'lumen.requestHistory.requestNumber': 'Запит №{id}',
+  'lumen.requestHistory.requestedSeasons': 'Запитані сезони',
+  'lumen.requestHistory.showingLatest':
+    'Показано останні {shown} із {total} подій.',
+  'lumen.requestHistory.unknown': 'Невідомо',
+  'lumen.requestHistory.unknownTitle': 'цей матеріал',
+  'lumen.requestLimits.adult': 'Для дорослих',
+  'lumen.requestLimits.book': 'Книжки',
+  'lumen.requestLimits.comic': 'Комікси',
+  'lumen.requestLimits.loadError': 'Не вдалося завантажити ліміти запитів',
+  'lumen.requestLimits.loading': 'Завантаження лімітів запитів…',
+  'lumen.requestLimits.lower': 'ліміти запитів',
+  'lumen.requestLimits.magazine': 'Журнали',
+  'lumen.requestLimits.movie': 'Фільми',
+  'lumen.requestLimits.music': 'Музика',
+  'lumen.requestLimits.noLimit': 'Без обмежень',
+  'lumen.requestLimits.period': 'Кожні {count} дн.',
+  'lumen.requestLimits.remaining': 'із {count} залишилося',
+  'lumen.requestLimits.software': 'Програми',
+  'lumen.requestLimits.title': 'Ліміти запитів',
+  'lumen.requestLimits.tv': 'Сезони',
+  'lumen.requestMapping.cancel': 'Скасувати',
+  'lumen.requestMapping.chooseSeason': 'Вибрати сезон',
+  'lumen.requestMapping.chooseSeries': 'Виберіть серіал у Sonarr',
+  'lumen.requestMapping.explanation':
+    'Зіставте кожен запитаний сезон у TMDB із відповідним сезоном у TVDB або у вибраному порядку Sonarr.',
+  'lumen.requestMapping.lookupFailed':
+    'Не вдалося завантажити відповідні серіали із Sonarr.',
+  'lumen.requestMapping.noSeries':
+    'У Sonarr не знайдено серіалу, що відповідає цьому запиту.',
+  'lumen.requestMapping.numberedSeason': 'Сезон {season}',
+  'lumen.requestMapping.open': 'Зіставити сезони',
+  'lumen.requestMapping.order': 'Порядок сезонів у Sonarr',
+  'lumen.requestMapping.saveFailed':
+    'Не вдалося зберегти відповідність сезонів або повторити запит.',
+  'lumen.requestMapping.seasonsFailed':
+    'Не вдалося перевірити список сезонів у TVDB.',
+  'lumen.requestMapping.series': 'Серіал у Sonarr',
+  'lumen.requestMapping.specials': 'Сезон 0 (спецвипуски)',
+  'lumen.requestMapping.submit': 'Зіставити сезони й повторити запит',
+  'lumen.requestMapping.success':
+    'Відповідність сезонів збережено, запит повторено.',
+  'lumen.requestMapping.title': 'Зіставлення сезонів серіалу',
+  'lumen.requestMapping.tmdbSeason': 'TMDB С{season}',
+  'lumen.requestMapping.tmdbSeasonAccessible': 'Сезон {season} у TMDB',
+  'lumen.requestService.approvalConfirmFailed':
+    'Не вдалося підтвердити оновлення запиту на аудіокнигу. Перш ніж повторити спробу, перевірте стан запиту.',
+  'lumen.requestService.approvalFailed':
+    'Не вдалося оновити запит на аудіокнигу.',
+  'lumen.requestService.approvalLoadError':
+    'Не вдалося завантажити запити на аудіокниги для схвалення',
+  'lumen.requestService.approvalWhat': 'запити на аудіокниги для схвалення',
+  'lumen.requestService.approvals':
+    'Запити на аудіокниги, що очікують на схвалення',
+  'lumen.requestService.approve': 'Схвалити',
+  'lumen.requestService.approveTitle': 'Схвалити запит: {title}',
+  'lumen.requestService.checkApprovalTitle': 'Перевірити стан запиту: {title}',
+  'lumen.requestService.checkStatus': 'Перевірити стан',
+  'lumen.requestService.available': 'доступно',
+  'lumen.requestService.credentialsRequired':
+    'Щоб увімкнути з’єднання, вкажіть ім’я хоста та {credential}.',
+  'lumen.requestService.dashboard': 'Панель додавання медіа',
+  'lumen.requestService.dashboard.activeDownloads': 'Активні завантаження',
+  'lumen.requestService.dashboard.metrics': 'Показники',
+  'lumen.requestService.dashboard.recentRequests': 'Останні запити',
+  'lumen.requestService.dashboardLoadError':
+    'Не вдалося завантажити панель додавання медіа',
+  'lumen.requestService.dashboardWhat': 'панель додавання медіа',
+  'lumen.requestService.deny': 'Відхилити',
+  'lumen.requestService.denyTitle': 'Відхилити «{title}»',
+  'lumen.requestService.discard': 'Скасувати зміни',
+  'lumen.requestService.enableRequests': 'Увімкнути запити через {name}',
+  'lumen.requestService.feature.libraryHealth': 'Виправлення альбомів',
+  'lumen.requestService.feature.songId': 'SongID',
+  'lumen.requestService.feature.wishlist': 'Запити на треки',
+  'lumen.requestService.field.baseUrl': 'Базова URL-адреса',
+  'lumen.requestService.field.hostname': 'Ім’я хоста або IP-адреса',
+  'lumen.requestService.field.searchFilter': 'Фільтр пошуку',
+  'lumen.requestService.https': 'Використовувати HTTPS',
+  'lumen.requestService.loading': 'Завантаження налаштувань {name}…',
+  'lumen.requestService.loadingApprovals':
+    'Завантаження запитів на аудіокниги…',
+  'lumen.requestService.loadingDashboard':
+    'Завантаження панелі додавання медіа…',
+  'lumen.requestService.noApprovals':
+    'Немає запитів на аудіокниги, які очікують на схвалення.',
+  'lumen.requestService.port': 'Порт',
+  'lumen.requestService.readmeConnected': 'Підключено до ReadMeABook.',
+  'lumen.requestService.readmeConnection': 'Підключення до ReadMeABook',
+  'lumen.requestService.removeSaved': 'Видалити збережене',
+  'lumen.requestService.retry': 'Спробувати ще раз',
+  'lumen.requestService.save': 'Зберегти зміни',
+  'lumen.requestService.saveFailed': 'Не вдалося зберегти налаштування {name}.',
+  'lumen.requestService.saved': 'Налаштування {name} збережено.',
+  'lumen.requestService.savedKey': 'Збережений ключ',
+  'lumen.requestService.secret.key': 'Ключ API',
+  'lumen.requestService.secret.token': 'Токен API',
+  'lumen.requestService.settingsLoadError':
+    'Не вдалося завантажити налаштування {name}',
+  'lumen.requestService.settingsWhat': 'налаштування {name}',
+  'lumen.requestService.soulseekConnected': 'Підключено до slskdN {version}.',
+  'lumen.requestService.soulseekConnection': 'Підключення до slskdN',
+  'lumen.requestService.soulseekHelp':
+    'Для запитів на треки використовуйте ключ API slskdN із правами читання й запису. Для SongID потрібен ключ адміністратора.',
+  'lumen.requestService.test': 'Перевірити підключення',
+  'lumen.requestService.testFailed':
+    'Не вдалося перевірити підключення до {name}.',
+  'lumen.requestService.title': 'Налаштування {name}',
+  'lumen.requestService.unavailable': 'недоступно',
+  'lumen.resetPassword.backToSignIn': 'Повернутися до входу',
+  'lumen.resetPassword.confirmPassword': 'Підтвердження пароля',
+  'lumen.resetPassword.email': 'Електронна пошта',
+  'lumen.resetPassword.emailUnavailable':
+    'Надіслати лист для відновлення пароля неможливо. Зверніться до адміністратора.',
+  'lumen.resetPassword.newPassword': 'Новий пароль',
+  'lumen.resetPassword.passwordReset': 'Ваш пароль скинуто.',
+  'lumen.resetPassword.passwordsMustMatch': 'Паролі мають збігатися.',
+  'lumen.resetPassword.requestAction': 'Надіслати посилання на пошту',
+  'lumen.resetPassword.requestFailure':
+    'Не вдалося запросити посилання для скидання пароля. Спробуйте ще раз.',
+  'lumen.resetPassword.requestNewLink': 'Запросити нове посилання',
+  'lumen.resetPassword.requested':
+    'Якщо з цією адресою пов’язано обліковий запис, ви отримаєте посилання для скидання пароля.',
+  'lumen.resetPassword.resetAction': 'Скинути пароль',
+  'lumen.resetPassword.resetFailure':
+    'Не вдалося скинути пароль. Спробуйте ще раз або запросіть нове посилання.',
+  'lumen.resetPassword.title': 'Скидання пароля',
+  'lumen.resetPassword.tooManyAttempts':
+    'Забагато спроб. Трохи зачекайте й спробуйте ще раз.',
+  'lumen.savedConnectionHost.choose': 'Виберіть збережений хост',
+  'lumen.savedConnectionHost.label': 'Збережений хост підключення',
+  'lumen.search.bestMatch': 'Найкращий збіг',
+  'lumen.search.bookSeries': 'Книжкові серії',
+  'lumen.search.browse': 'Огляд',
+  'lumen.search.clear': 'Очистити',
+  'lumen.search.clearFilters': 'Скинути фільтри огляду',
+  'lumen.search.comingSoon': 'Незабаром',
+  'lumen.search.failed': 'Не вдалося виконати пошук',
+  'lumen.search.heading': 'Пошук',
+  'lumen.search.inScope': 'Категорія: {scope}',
+  'lumen.search.nextPage': 'Наступна сторінка',
+  'lumen.search.noDiscoveryResults':
+    'За цими фільтрами огляду нічого не знайдено.',
+  'lumen.search.noMatches': 'Немає збігів за запитом «{term}»',
+  'lumen.search.noScopeMatches':
+    'У категорії «{scope}» нічого не знайдено за запитом «{term}»',
+  'lumen.search.page': 'Сторінка {page}',
+  'lumen.search.placeholder.allBooksManga': 'Фільми, серіали, книжки, манґа…',
+  'lumen.search.placeholder.allBooksNarrators':
+    'Фільми, серіали, книжки, диктори…',
+  'lumen.search.placeholder.allVideo': 'Фільми й серіали…',
+  'lumen.search.placeholder.allVideoComics': 'Фільми, серіали, комікси…',
+  'lumen.search.placeholder.comics': 'Пошук коміксів і манґи…',
+  'lumen.search.placeholder.scope': 'Пошук у категорії «{scope}»…',
+  'lumen.search.previousPage': 'Попередня сторінка',
+  'lumen.search.providerFailed':
+    'Одне з джерел пошуку не відповіло. Спробуйте ще раз.',
+  'lumen.search.recent': 'Нещодавні пошуки',
+  'lumen.search.resultPages': 'Сторінки результатів пошуку',
+  'lumen.search.retry': 'Спробувати ще раз',
+  'lumen.search.scope.all': 'Усе',
+  'lumen.search.scope.audio': 'Аудіокниги',
+  'lumen.search.scope.author': 'Автори',
+  'lumen.search.scope.comic': 'Комікси й манґа',
+  'lumen.search.scope.ebook': 'Книжки',
+  'lumen.search.scope.magazine': 'Журнали',
+  'lumen.search.scope.movie': 'Фільми',
+  'lumen.search.scope.music': 'Музика',
+  'lumen.search.scope.sports': 'Спорт',
+  'lumen.search.scope.tv': 'Серіали',
+  'lumen.search.searchEverything': 'Шукати всюди',
+  'lumen.search.searchIn': 'Шукати в',
+  'lumen.search.searching': 'Пошук…',
+  'lumen.search.section.albums': 'Альбоми',
+  'lumen.search.section.artists': 'Виконавці',
+  'lumen.search.section.audiobooks': 'Аудіокниги',
+  'lumen.search.section.authors': 'Автори',
+  'lumen.search.section.books': 'Книжки',
+  'lumen.search.section.booksAndAudiobooks': 'Книжки й аудіокниги',
+  'lumen.search.section.collections': 'Колекції',
+  'lumen.search.section.comicsManga': 'Комікси й манґа',
+  'lumen.search.section.leagues': 'Ліги',
+  'lumen.search.section.magazines': 'Журнали',
+  'lumen.search.section.movies': 'Фільми',
+  'lumen.search.section.people': 'Люди',
+  'lumen.search.section.series': 'Серіали',
+  'lumen.search.software': 'Програми',
+  'lumen.search.sort.artist.asc': 'Виконавець: А–Я',
+  'lumen.search.sort.artist.desc': 'Виконавець: Я–А',
+  'lumen.search.sort.author.asc': 'Автор: А–Я',
+  'lumen.search.sort.author.desc': 'Автор: Я–А',
+  'lumen.search.sort.date.asc': 'Спочатку найстаріші',
+  'lumen.search.sort.date.desc': 'Спочатку найновіші',
+  'lumen.search.sort.director.asc': 'Режисер: А–Я',
+  'lumen.search.sort.director.desc': 'Режисер: Я–А',
+  'lumen.search.sort.publisher.asc': 'Видавець: А–Я',
+  'lumen.search.sort.publisher.desc': 'Видавець: Я–А',
+  'lumen.search.sort.rating.asc': 'Від найнижчої оцінки',
+  'lumen.search.sort.rating.desc': 'Від найвищої оцінки',
+  'lumen.search.sort.title.asc': 'Назва: А–Я',
+  'lumen.search.sort.title.desc': 'Назва: Я–А',
+  'lumen.search.sort.writer.asc': 'Письменник: А–Я',
+  'lumen.search.sort.writer.desc': 'Письменник: Я–А',
+  'lumen.search.sortGroup.artist': 'Виконавець',
+  'lumen.search.sortGroup.author': 'Автор',
+  'lumen.search.sortGroup.date': 'Дата',
+  'lumen.search.sortGroup.director': 'Режисер',
+  'lumen.search.sortGroup.publisher': 'Видавець',
+  'lumen.search.sortGroup.rating': 'Рейтинг',
+  'lumen.search.sortGroup.title': 'Назва',
+  'lumen.search.sortGroup.writer': 'Письменник',
+  'lumen.search.sortResults': 'Сортувати результати',
+  'lumen.search.trending': 'Популярне цього тижня',
+  'lumen.search.tryFewerWords':
+    'Спробуйте ввести менше слів або вказати ім’я автора чи диктора.',
+  'lumen.search.viewAllSeries': 'Усі знайдені серіали',
+  'lumen.servarr.addService': 'Додати {service}',
+  'lumen.servarr.addTitle': 'Додати сервіс {service}',
+  'lumen.servarr.all': 'Усі',
+  'lumen.servarr.anime': 'Аніме',
+  'lumen.servarr.animeLanguageProfile': 'Мовний профіль аніме',
+  'lumen.servarr.animeQualityProfile': 'Профіль якості аніме',
+  'lumen.servarr.animeRequestTags': 'Теги запитів на аніме',
+  'lumen.servarr.animeRootFolder': 'Коренева папка для аніме',
+  'lumen.servarr.animeSeriesType': 'Тип серіалу для аніме',
+  'lumen.servarr.announced': 'Анонсовано',
+  'lumen.servarr.audiobook': 'Аудіокнига',
+  'lumen.servarr.automatic': 'Автоматично',
+  'lumen.servarr.backend': 'Серверна частина',
+  'lumen.servarr.bindery': 'Bindery',
+  'lumen.servarr.binderyMappings': 'Зіставлення користувачів Bindery (JSON)',
+  'lumen.servarr.bookFormat': 'Формат книжки',
+  'lumen.servarr.bookorbitPassword': 'Пароль BookOrbit',
+  'lumen.servarr.bookorbitPasswordOrKey': 'Пароль або ключ API BookOrbit',
+  'lumen.servarr.bookorbitUsername': 'Ім’я користувача BookOrbit',
+  'lumen.servarr.bookorbitUsernameOptional':
+    'Ім’я користувача BookOrbit (залиште поле порожнім, якщо використовуєте ключ API)',
+  'lumen.servarr.bothFormats': 'Обидва формати',
+  'lumen.servarr.cancel': 'Скасувати',
+  'lumen.servarr.chooseFolder': 'Вибрати папку',
+  'lumen.servarr.chooseMetadataProfile': 'Вибрати профіль метаданих',
+  'lumen.servarr.chooseProfile': 'Виберіть профіль',
+  'lumen.servarr.configuredServices': 'Налаштовані сервіси',
+  'lumen.servarr.confirmRemoval': 'Підтвердьте видалення',
+  'lumen.servarr.connection.apiKey': 'Ключ API',
+  'lumen.servarr.connection.baseUrl': 'Базовий шлях',
+  'lumen.servarr.connection.externalUrl': 'Зовнішня URL-адреса',
+  'lumen.servarr.connection.hostname': 'Ім’я хоста',
+  'lumen.servarr.connection.name': 'Назва сервісу',
+  'lumen.servarr.connection.port': 'Порт',
+  'lumen.servarr.connectionVerified': 'З’єднання з {service} перевірено.',
+  'lumen.servarr.daily': 'Щодня',
+  'lumen.servarr.default': 'За замовчуванням',
+  'lumen.servarr.downloadQueueSize': 'Розмір черги завантажень',
+  'lumen.servarr.ebook': 'Електронна книжка',
+  'lumen.servarr.editTitle': 'Редагувати {service}',
+  'lumen.servarr.enableLibraryScan': 'Увімкнути сканування бібліотеки',
+  'lumen.servarr.enableSeasonFolders': 'Увімкнути папки для сезонів',
+  'lumen.servarr.excludeTagsFromSync': 'Виключити теги із синхронізації',
+  'lumen.servarr.flag.is4k': 'Сервер 4K',
+  'lumen.servarr.flag.isDefault': 'Сервер за замовчуванням',
+  'lumen.servarr.flag.preventSearch': 'Пропускати автоматичний пошук',
+  'lumen.servarr.flag.requestButtonAnimeOnly':
+    'Показувати кнопку запиту лише для аніме',
+  'lumen.servarr.flag.syncEnabled': 'Синхронізувати бібліотеку',
+  'lumen.servarr.flag.tagRequests': 'Позначати запити тегами',
+  'lumen.servarr.flag.useSsl': 'Використовувати HTTPS',
+  'lumen.servarr.inCinemas': 'У кінотеатрах',
+  'lumen.servarr.keepService': 'Залишити сервіс',
+  'lumen.servarr.latestSeason': 'Найновіший сезон',
+  'lumen.servarr.lazyLibrarianApiKeyHelp':
+    'Використовуйте ключ API з правом запису з розділу Config → Interface у LazyLibrarian.',
+  'lumen.servarr.loadingServices': 'Завантаження сервісів {service}…',
+  'lumen.servarr.mappingHelp':
+    'Зіставте ідентифікатори користувачів SeerrNG з ідентифікаторами користувачів Bindery.',
+  'lumen.servarr.mappingInstructions':
+    'Введіть об’єкт JSON, у якому ключі — ідентифікатори користувачів SeerrNG (додатні цілі числа), а значення — ідентифікатори користувачів Bindery.',
+  'lumen.servarr.metadataDiagnosticFallback':
+    'Не вдалося запустити діагностику метаданих книжок. Спробуйте ще раз.',
+  'lumen.servarr.metadataLanguage': 'Мова метаданих',
+  'lumen.servarr.metadataProfile': 'Профіль метаданих',
+  'lumen.servarr.metadataSource': 'Джерело метаданих: {source}',
+  'lumen.servarr.minimumAvailability': 'Мінімальний рівень доступності',
+  'lumen.servarr.monitorNewItems': 'Відстежувати нові елементи',
+  'lumen.servarr.noServices': 'Не налаштовано жодного сервісу {service}.',
+  'lumen.servarr.none': 'Немає',
+  'lumen.servarr.official': 'Офіційний',
+  'lumen.servarr.provider.backissue': 'BackIssue',
+  'lumen.servarr.provider.kapowarr': 'Kapowarr',
+  'lumen.servarr.provider.lazylibrarian': 'LazyLibrarian',
+  'lumen.servarr.provider.mylar': 'Mylar',
+  'lumen.servarr.provider.readarr': 'Книжки й аудіокниги',
+  'lumen.servarr.provider.sportarr': 'Sportarr',
+  'lumen.servarr.providerLabel': 'Постачальник: {provider}',
+  'lumen.servarr.qualityProfile': 'Профіль якості',
+  'lumen.servarr.readarrBackend': 'ChaptarrNG або сервіс, сумісний із Readarr',
+  'lumen.servarr.released': 'Вийшло',
+  'lumen.servarr.removeConfirmation':
+    'Видалити {service} зі списку сервісів для запитів?',
+  'lumen.servarr.removeFallback': 'Не вдалося видалити сервіс {service}.',
+  'lumen.servarr.removeConfirmFailure':
+    'Сервер не підтвердив видалення сервісу {service}. Не закривайте цю форму й спробуйте ще раз.',
+  'lumen.servarr.removeService': 'Видалити сервіс',
+  'lumen.servarr.requestButtonLabel': 'Текст кнопки запиту',
+  'lumen.servarr.requestTags': 'Теги запитів',
+  'lumen.servarr.retry': 'Спробувати ще раз',
+  'lumen.servarr.rootFolder': 'Коренева папка',
+  'lumen.servarr.runMetadataDiagnostic': 'Запустити діагностику метаданих',
+  'lumen.servarr.saveConfirmFailure':
+    'Сервер не підтвердив збереження налаштувань {service}. Не закривайте цю форму й спробуйте ще раз.',
+  'lumen.servarr.saveFallback': 'Не вдалося зберегти сервіс {service}.',
+  'lumen.servarr.saveService': 'Зберегти {service}',
+  'lumen.servarr.savedKey': 'Збережений ключ',
+  'lumen.servarr.searchOnApproval': 'Шукати після схвалення',
+  'lumen.servarr.seasonOrder': 'Порядок сезонів',
+  'lumen.servarr.seriesLanguageProfile': 'Мовний профіль серіалу',
+  'lumen.servarr.seriesType': 'Тип серіалу',
+  'lumen.servarr.services': 'сервіси {service}',
+  'lumen.servarr.servicesLoadFailed':
+    'Не вдалося завантажити сервіси {service}',
+  'lumen.servarr.servicesTitle': 'Сервіси {service}',
+  'lumen.servarr.standard': 'Стандартний',
+  'lumen.servarr.standardRootFolder':
+    'Використовувати стандартну кореневу папку',
+  'lumen.servarr.testFallback':
+    'Не вдалося перевірити {service}. Перевірте адресу й ключ API.',
+  'lumen.servarr.testService': 'Перевірити {service}',
+  'lumen.servarr.useDefault': 'За замовчуванням',
+  'lumen.shell.back': 'Назад',
+  'lumen.shell.backToDiscover': 'До огляду',
+  'lumen.shell.mediaServerSignInRequired':
+    'Вийдіть з облікового запису в розділі «Ви», а потім знову ввійдіть через Jellyfin або Emby, щоб відновити доступ до бібліотеки й відтворення.',
+  'lumen.shell.nothingHere': 'Тут нічого немає',
+  'lumen.shell.openFullSeerrNG': 'відкрити повну версію SeerrNG',
+  'lumen.shell.openYou': 'Відкрити розділ «Ви»',
+  'lumen.shell.or': 'або',
+  'lumen.shell.pageMissing': 'У Lumen немає такої сторінки.',
+  'lumen.shell.pageNotFound': 'Сторінку не знайдено',
+  'lumen.shell.searchAll': 'Шукати фільми, серіали, книжки, оповідачів…',
+  'lumen.shell.searchAllWithComics': 'Шукати фільми, серіали, книжки, манґу…',
+  'lumen.shell.searchAudio': 'Шукати аудіокниги й оповідачів…',
+  'lumen.shell.searchBooks': 'Шукати книжки й авторів…',
+  'lumen.shell.searchComics': 'Шукати комікси й манґу…',
+  'lumen.shell.searchMovies': 'Шукати фільми…',
+  'lumen.shell.searchSeries': 'Шукати серіали…',
+  'lumen.shell.searchVideo': 'Шукати фільми й серіали…',
+  'lumen.shell.searchVideoWithComics': 'Шукати фільми, серіали, комікси…',
+  'lumen.software.apiKey': 'Ключ API',
+  'lumen.software.assignAll': 'Призначити всі до',
+  'lumen.software.baseUrl': 'Базовий шлях',
+  'lumen.software.catalog': 'Каталог для емуляції',
+  'lumen.software.catalogSource': 'Джерело каталогу',
+  'lumen.software.connection': 'Підключення',
+  'lumen.software.datReady': 'Каталог DAT готовий. Кількість систем: {count}.',
+  'lumen.software.discard': 'Скасувати зміни',
+  'lumen.software.group': 'Група',
+  'lumen.software.hostname': 'Ім’я хоста',
+  'lumen.software.igdbReady': 'Каталог IGDB готовий.',
+  'lumen.software.loading': 'Завантаження налаштувань отримання програм…',
+  'lumen.software.loadingMatches': 'Завантаження відповідностей платформ…',
+  'lumen.software.modern': 'Сучасні',
+  'lumen.software.noAutomaticMatch': 'Немає автоматичної відповідності',
+  'lumen.software.operationFailed':
+    'Не вдалося виконати операцію з отримання програм.',
+  'lumen.software.platform': 'Платформа',
+  'lumen.software.platformMatching': 'Зіставлення платформ з IGDB',
+  'lumen.software.port': 'Порт',
+  'lumen.software.preview': 'Переглянути відповідності платформ',
+  'lumen.software.removeSaved': 'Видалити збережений ключ',
+  'lumen.software.removeSteamKey': 'Видалити збережений ключ Steam',
+  'lumen.software.retro': 'Ретро',
+  'lumen.software.save': 'Зберегти зміни',
+  'lumen.software.saved': 'Налаштування отримання програм збережено.',
+  'lumen.software.savedKey': 'Збережено',
+  'lumen.software.savedPlatformUnavailable':
+    'Збережена платформа {id} недоступна',
+  'lumen.software.settings': 'налаштування отримання програм',
+  'lumen.software.steamImport': 'Імпорт бібліотеки Steam',
+  'lumen.software.steamKey': 'Ключ Steam Web API',
+  'lumen.software.systems': 'підтримувані системи',
+  'lumen.software.test': 'Перевірити',
+  'lumen.software.title': 'Отримання програм',
+  'lumen.software.unassigned': 'Не призначено',
+  'lumen.software.unmatchedDat':
+    'Серед назв DAT, для яких не знайдено збігів: {names}.',
+  'lumen.software.useHttpsFor': 'Використовувати HTTPS для',
+  'lumen.softwareHistory.confirmAction': 'Підтвердити: {action}',
+  'lumen.softwareHistory.confirmAfterNoDownload':
+    'Завантаження не знайдено — {action}',
+  'lumen.softwareHistory.confirmCancel': 'Скасувати цей запит на програму?',
+  'lumen.softwareHistory.confirmDecline': 'Відхилити цей запит на програму?',
+  'lumen.softwareHistory.confirmStopTracking':
+    'Видалити цей запит і його історію із SeerrNG? Завантаження в сервісі продовжиться.',
+  'lumen.softwareHistory.confirmWithdraw':
+    'Відкликати цей запит на програму, що очікує розгляду?',
+  'lumen.softwareHistory.keepOriginal': 'Зберегти оригінал',
+  'lumen.softwareHistory.openPatchProject': 'Відкрити проєкт патча',
+  'lumen.softwareHistory.openPatchVersion': 'Відкрити запитану версію патча',
+  'lumen.softwareHistory.replaceOriginal': 'Замінити оригінал',
+  'lumen.softwareHistory.selectionAddons': 'Вибрані доповнення',
+  'lumen.softwareHistory.selectionEdition': 'Повне видання',
+  'lumen.softwareHistory.selectionManyAddons': 'Доповнень: {count}',
+  'lumen.softwareHistory.selectionOneAddon': '1 доповнення',
+  'lumen.songIdentify.albums': 'Альбоми',
+  'lumen.songIdentify.availability': 'доступність розпізнавання пісень',
+  'lumen.songIdentify.availabilityFailure':
+    'Не вдалося перевірити доступність розпізнавання пісень.',
+  'lumen.songIdentify.availabilityTitle': 'Розпізнавання пісень недоступне',
+  'lumen.songIdentify.exactMatch': 'Точний збіг',
+  'lumen.songIdentify.failed': 'Не вдалося розпізнати пісню.',
+  'lumen.songIdentify.identify': 'Розпізнати',
+  'lumen.songIdentify.identifying': 'Розпізнавання…',
+  'lumen.songIdentify.noMatches': 'Не знайдено жодного запису, що збігається.',
+  'lumen.songIdentify.openAlbum': 'Відкрити альбом',
+  'lumen.songIdentify.pollFailure':
+    'Не вдалося отримати дані про перебіг розпізнавання.',
+  'lumen.songIdentify.progressName': 'перебіг розпізнавання',
+  'lumen.songIdentify.progressTitle':
+    'Не вдалося завантажити дані про перебіг розпізнавання',
+  'lumen.songIdentify.queuePosition': 'Очікування в черзі (позиція {position})',
+  'lumen.songIdentify.requestFailure': 'Не вдалося надіслати запит на трек.',
+  'lumen.songIdentify.requestTrack': 'Запросити трек',
+  'lumen.songIdentify.requiresAccess':
+    'Щоб розпізнавати пісні, потрібен дозвіл на створення запитів на треки.',
+  'lumen.songIdentify.requiresService':
+    'Щоб розпізнавати пісні, адміністратор має під’єднати slskdN.',
+  'lumen.songIdentify.retry': 'Спробувати ще раз',
+  'lumen.songIdentify.sourceLabel': 'Посилання або опис',
+  'lumen.songIdentify.startFailure': 'Не вдалося розпізнати пісню.',
+  'lumen.songIdentify.title': 'Розпізнати пісню',
+  'lumen.songIdentify.trackRequested': 'Запит на трек надіслано',
+  'lumen.songIdentify.trackRequests': 'Запити на треки',
+  'lumen.songIdentify.tracks': 'Треки',
+  'lumen.soon.all': 'Усі',
+  'lumen.soon.approvalRequested':
+    'Запит на додавання «{title}» надіслано на схвалення',
+  'lumen.soon.description':
+    'Надішліть запит заздалегідь, і вибране завантажиться в день виходу.',
+  'lumen.soon.empty': 'Майбутніх релізів не знайдено.',
+  'lumen.soon.loading': 'Завантажуємо список майбутніх релізів…',
+  'lumen.soon.media': 'Майбутні релізи',
+  'lumen.soon.movie': 'Фільм',
+  'lumen.soon.movieTitle': 'Фільми',
+  'lumen.soon.movies': 'майбутніх фільмів',
+  'lumen.soon.request': 'Запросити',
+  'lumen.soon.requestFailed': 'Не вдалося надіслати запит',
+  'lumen.soon.requested': 'Запит надіслано',
+  'lumen.soon.requestedMovie':
+    'Запит на додавання «{title}» надіслано. Завантаження почнеться після виходу.',
+  'lumen.soon.series': 'майбутніх серіалів',
+  'lumen.soon.seriesTitle': 'Серіали',
+  'lumen.soon.showMore': 'Показати більше {media}',
+  'lumen.soon.title': 'Незабаром',
+  'lumen.status.allInLibrary': 'Усі {count} у бібліотеці',
+  'lumen.status.blocklisted': 'У списку блокування',
+  'lumen.status.complete': 'Завершено',
+  'lumen.status.downloading': 'Завантажується',
+  'lumen.status.downloadingPercent': 'Завантажується: {percent}%',
+  'lumen.status.inLibrary': 'У бібліотеці',
+  'lumen.status.onServer': 'На сервері {server}',
+  'lumen.status.ownedInLibrary': 'У бібліотеці: {owned} із {total}',
+  'lumen.status.partlyInLibrary': 'Частково в бібліотеці',
+  'lumen.status.partlyOnServer': 'Частково на сервері {server}',
+  'lumen.status.queued': 'У черзі',
+  'lumen.status.requested': 'Запит надіслано',
+  'lumen.status.processing': 'Обробляється',
+  'lumen.status.shared': 'Доступно іншим користувачам',
+  'lumen.streamingFilter.apply': 'Застосувати фільтр',
+  'lumen.streamingFilter.clear': 'Скинути фільтр',
+  'lumen.streamingFilter.exclude': 'Виключити',
+  'lumen.streamingFilter.form': 'Фільтр за стримінговими сервісами',
+  'lumen.streamingFilter.include': 'Включити',
+  'lumen.streamingFilter.limit': 'Виберіть до 50 сервісів.',
+  'lumen.streamingFilter.loading': 'Завантаження стримінгових сервісів…',
+  'lumen.streamingFilter.match': 'Умова збігу за сервісами',
+  'lumen.streamingFilter.region': 'Регіон стримінгу',
+  'lumen.streamingFilter.services': 'Стримінгові сервіси',
+  'lumen.streamingFilter.selectedCount': 'Вибрано: {count}',
+  'lumen.streamingFilter.servicesLower': 'стримінгові сервіси',
+  'lumen.streamingPolicy.action': 'Дія із запитом',
+  'lumen.streamingPolicy.allowOverride':
+    'Дозволити винятки для окремих користувачів',
+  'lumen.streamingPolicy.approve': 'Схвалити',
+  'lumen.streamingPolicy.available': 'доступний за підписками користувача',
+  'lumen.streamingPolicy.confirmFailure':
+    'Не вдалося підтвердити збережені правила запитів для стримінгу.',
+  'lumen.streamingPolicy.description':
+    'Виконуйте дію із запитом залежно від того, на які стримінгові сервіси підписаний користувач.',
+  'lumen.streamingPolicy.enabled': 'Увімкнути правила запитів для стримінгу',
+  'lumen.streamingPolicy.loading': 'Завантаження правил запитів для стримінгу…',
+  'lumen.streamingPolicy.pending': 'Вимагати схвалення',
+  'lumen.streamingPolicy.reject': 'Відхилити',
+  'lumen.streamingPolicy.rejectionMessage': 'Повідомлення про відхилення',
+  'lumen.streamingPolicy.save': 'Зберегти правила запитів для стримінгу',
+  'lumen.streamingPolicy.saveFailure':
+    'Не вдалося зберегти правила запитів для стримінгу.',
+  'lumen.streamingPolicy.saved': 'Правила запитів для стримінгу збережено.',
+  'lumen.streamingPolicy.title': 'Правила запитів для стримінгу',
+  'lumen.streamingPolicy.unavailable': 'недоступний за підписками користувача',
+  'lumen.streamingPolicy.what': 'правила запитів для стримінгу',
+  'lumen.streamingPolicy.when': 'Якщо матеріал',
+  'lumen.studioFilter.empty': 'Немає студій, що відповідають пошуку.',
+  'lumen.studioFilter.loading': 'Пошук студій-виробників…',
+  'lumen.studioFilter.next': 'Наступна сторінка студій',
+  'lumen.studioFilter.pages': 'Сторінки списку студій',
+  'lumen.studioFilter.previous': 'Попередня сторінка студій',
+  'lumen.studioFilter.results': 'Результати пошуку студій',
+  'lumen.studioFilter.search': 'Знайти студії',
+  'lumen.studioFilter.searchLabel': 'Знайти студії-виробники',
+  'lumen.studioFilter.what': 'студії-виробники',
+  'lumen.subjectTags.exclude': 'Виключити',
+  'lumen.subjectTags.include': 'Включити',
+  'lumen.subjectTags.match': 'Збіг за тегами',
+  'lumen.subjectTags.removeExcluded':
+    'Вилучити {name} зі списку виключених тегів',
+  'lumen.subjectTags.removeIncluded':
+    'Вилучити {name} зі списку включених тегів',
+  'lumen.subjectTags.search': 'Знайти теги',
+  'lumen.subjectTags.searchLabel': 'Знайти тематичні теги',
+  'lumen.subjectTags.selected': 'Вибрані тематичні теги',
+  'lumen.swipeHistory.allCategories': 'Усі категорії',
+  'lumen.swipeHistory.cancel': 'Скасувати',
+  'lumen.swipeHistory.category': 'Категорія історії',
+  'lumen.swipeHistory.category.adult': 'Для дорослих',
+  'lumen.swipeHistory.category.apps': 'Застосунки',
+  'lumen.swipeHistory.category.audiobooks': 'Аудіокниги',
+  'lumen.swipeHistory.category.books': 'Книжки',
+  'lumen.swipeHistory.category.comics': 'Комікси',
+  'lumen.swipeHistory.category.games': 'Ігри',
+  'lumen.swipeHistory.category.magazines': 'Журнали',
+  'lumen.swipeHistory.category.movies': 'Фільми',
+  'lumen.swipeHistory.category.music': 'Музика',
+  'lumen.swipeHistory.category.retroGames': 'Ретроігри',
+  'lumen.swipeHistory.category.series': 'Серіали',
+  'lumen.swipeHistory.category.sports': 'Спорт',
+  'lumen.swipeHistory.clearHistory': 'Очистити історію',
+  'lumen.swipeHistory.clearedCount': 'Видалено рішень: {count}.',
+  'lumen.swipeHistory.confirmClearAll':
+    'Видалити з історії пропущені, переглянуті й прочитані назви з усіх категорій?',
+  'lumen.swipeHistory.confirmClearCategory':
+    'Видалити з історії пропущені, переглянуті й прочитані назви з категорії «{category}»?',
+  'lumen.swipeHistory.confirmClearHistory': 'Підтвердити очищення історії',
+  'lumen.swipeHistory.empty': 'У цій категорії ще немає рішень.',
+  'lumen.swipeHistory.latestLimit': 'Показано останні 200 рішень.',
+  'lumen.swipeHistory.loading': 'Завантаження історії гортання…',
+  'lumen.swipeHistory.passed': 'Пропущено',
+  'lumen.swipeHistory.requested': 'Запит надіслано',
+  'lumen.swipeHistory.restore': 'Відновити',
+  'lumen.swipeHistory.restoreSuccess': '«{title}» відновлено.',
+  'lumen.swipeHistory.restoreTitle': 'Відновити «{title}»',
+  'lumen.swipeHistory.seenOrRead': 'Переглянуто або прочитано',
+  'lumen.swipeHistory.title': 'Історія гортання',
+  'lumen.swipeHistory.updateError': 'Не вдалося оновити історію гортання.',
+  'lumen.swipeHistory.viewRequests': 'Переглянути запити',
+  'lumen.swipeHistory.what': 'Історія гортання',
+  'lumen.tmdbList.discover': 'Огляд',
+  'lumen.tmdbList.empty': 'На цій сторінці немає назв.',
+  'lumen.tmdbList.invalidId': 'Недійсний ідентифікатор списку TMDB.',
+  'lumen.tmdbList.loadFailed': 'Не вдалося завантажити список TMDB',
+  'lumen.tmdbList.nextPage': 'Наступна сторінка',
+  'lumen.tmdbList.pageNumber': 'Сторінка {page}',
+  'lumen.tmdbList.pages': 'Сторінки списку TMDB',
+  'lumen.tmdbList.previousPage': 'Попередня сторінка',
+  'lumen.tmdbList.retry': 'Спробувати ще раз',
+  'lumen.tmdbList.title': 'Список TMDB',
+  'lumen.tmdbList.what': 'список TMDB',
+  'lumen.trackRequests.activeOnly': 'Лише активні',
+  'lumen.trackRequests.allRequests': 'Усі запити',
+  'lumen.trackRequests.approve': 'Схвалити',
+  'lumen.trackRequests.availability': 'можливість запитувати треки',
+  'lumen.trackRequests.backToMusic': 'Назад до музики',
+  'lumen.trackRequests.cancelRequest': 'Скасувати запит',
+  'lumen.trackRequests.confirmTitle': 'Підтвердити дію «{action}»?',
+  'lumen.trackRequests.decline': 'Відхилити',
+  'lumen.trackRequests.empty':
+    'Немає запитів на треки, що відповідають цим фільтрам.',
+  'lumen.trackRequests.goBack': 'Назад',
+  'lumen.trackRequests.identifySong': 'Розпізнати пісню',
+  'lumen.trackRequests.loadFailed': 'Не вдалося завантажити запити на треки',
+  'lumen.trackRequests.loading': 'Завантаження запитів на треки…',
+  'lumen.trackRequests.myRequests': 'Мої запити',
+  'lumen.trackRequests.nextPage': 'Наступна сторінка',
+  'lumen.trackRequests.pageNumber': 'Сторінка {page}',
+  'lumen.trackRequests.pages': 'Сторінки запитів на треки',
+  'lumen.trackRequests.previousPage': 'Попередня сторінка',
+  'lumen.trackRequests.requestedBy': 'Запит від {name}',
+  'lumen.trackRequests.requests': 'запити на треки',
+  'lumen.trackRequests.retry': 'Спробувати ще раз',
+  'lumen.trackRequests.scope': 'Чиї запити',
+  'lumen.trackRequests.searchCounts':
+    'Пошуків: {searches} · Збігів за останнім пошуком: {matches}',
+  'lumen.trackRequests.showAll': 'Показати всі',
+  'lumen.trackRequests.status': 'Статус',
+  'lumen.trackRequests.status.cancelled': 'Скасовано',
+  'lumen.trackRequests.status.completed': 'Завантажено',
+  'lumen.trackRequests.status.declined': 'Відхилено',
+  'lumen.trackRequests.status.failed': 'Не вдалося',
+  'lumen.trackRequests.status.pending': 'Очікує схвалення',
+  'lumen.trackRequests.status.searching': 'Триває пошук',
+  'lumen.trackRequests.statusLoadFailed':
+    'Не вдалося завантажити статус запиту на трек',
+  'lumen.trackRequests.title': 'Запити на треки',
+  'lumen.trackRequests.unconfigured':
+    'Запити на треки через Soulseek недоступні, доки адміністратор не підключить slskdN.',
+  'lumen.trackRequests.updateFailed': 'Не вдалося оновити запит.',
+  'lumen.trending.all': 'Усе',
+  'lumen.trending.daily': 'За день',
+  'lumen.trending.loadError': 'Не вдалося завантажити популярні тайтли',
+  'lumen.trending.loading': 'Завантаження…',
+  'lumen.trending.media': 'Популярні медіа',
+  'lumen.trending.movies': 'Фільми',
+  'lumen.trending.noTitles': 'Популярних тайтлів не знайдено.',
+  'lumen.trending.series': 'Серіали',
+  'lumen.trending.showMore': 'Показати більше популярних тайтлів',
+  'lumen.trending.timeWindow': 'Період популярності',
+  'lumen.trending.title': 'Популярне',
+  'lumen.trending.weekly': 'За тиждень',
+  'lumen.tunerr.channels': 'Каналів: {count}',
+  'lumen.tunerr.checking': 'Перевірка інтеграції зі Sportarr…',
+  'lumen.tunerr.connect': 'Підключити потоки Sportarr',
+  'lumen.tunerr.connection': 'Підключення до Tunerr',
+  'lumen.tunerr.deckConnected': 'Deck підключено.',
+  'lumen.tunerr.deckUnavailable': 'Deck недоступний.',
+  'lumen.tunerr.disabled': 'Вимкнено',
+  'lumen.tunerr.discard': 'Відхилити зміни',
+  'lumen.tunerr.enable': 'Увімкнути Tunerr',
+  'lumen.tunerr.enabled': 'Увімкнено',
+  'lumen.tunerr.eventCount': '{matched} із {total}',
+  'lumen.tunerr.feedLink': 'Посилання на потік',
+  'lumen.tunerr.feedsSynced': 'Потоки Sportarr синхронізовано.',
+  'lumen.tunerr.field.baseUrl': 'Базова URL-адреса',
+  'lumen.tunerr.field.deckPort': 'Порт Deck',
+  'lumen.tunerr.field.guideHours': 'Період телепрограми (години)',
+  'lumen.tunerr.field.guideUrl': 'URL-адреса телепрограми XMLTV',
+  'lumen.tunerr.field.hostname': 'Ім’я хоста',
+  'lumen.tunerr.field.sportarrBaseUrl':
+    'URL-адреса Tunerr для доступу зі Sportarr',
+  'lumen.tunerr.field.tunerPort': 'Порт тюнера',
+  'lumen.tunerr.field.username': 'Ім’я користувача Deck',
+  'lumen.tunerr.guideConnected': 'Телепрограму підключено.',
+  'lumen.tunerr.guideUnavailable': 'Телепрограма недоступна.',
+  'lumen.tunerr.https': 'Використовувати HTTPS',
+  'lumen.tunerr.linked': 'Під’єднано',
+  'lumen.tunerr.loading': 'Завантаження налаштувань Tunerr…',
+  'lumen.tunerr.matchedEvents': 'Зіставлені події',
+  'lumen.tunerr.missingFeatures': 'Недоступні функції деки:',
+  'lumen.tunerr.needsAttention': 'Потребує уваги',
+  'lumen.tunerr.notConfigured': 'Не налаштовано',
+  'lumen.tunerr.operationFailed': 'Не вдалося виконати операцію Tunerr.',
+  'lumen.tunerr.password': 'Пароль деки',
+  'lumen.tunerr.programs': 'Передачі: {count}',
+  'lumen.tunerr.reachable': 'На зв’язку',
+  'lumen.tunerr.refresh': 'Оновити стан',
+  'lumen.tunerr.removePassword': 'Видалити збережений пароль',
+  'lumen.tunerr.running': 'Увімкнено',
+  'lumen.tunerr.save': 'Зберегти зміни',
+  'lumen.tunerr.saved': 'Налаштування Tunerr збережено.',
+  'lumen.tunerr.savedPassword': 'Збережено',
+  'lumen.tunerr.settings': 'Налаштування Tunerr',
+  'lumen.tunerr.sportarrFeeds': 'Стрічки Sportarr',
+  'lumen.tunerr.sportsAutomation': 'Автоматизація спортивних трансляцій',
+  'lumen.tunerr.stopped': 'Вимкнено',
+  'lumen.tunerr.sync': 'Синхронізувати стрічки Sportarr',
+  'lumen.tunerr.test': 'Перевірити деку й телепрограму',
+  'lumen.tunerr.title': 'Налаштування Tunerr',
+  'lumen.tunerr.tunerSource': 'Джерело тюнера',
+  'lumen.tunerr.unavailable': 'Недоступно',
+  'lumen.tunerr.unchecked': 'Не перевірено',
+  'lumen.tunerr.unlinked': 'Не під’єднано',
+  'lumen.tunerr.unreachable': 'Немає зв’язку',
+  'lumen.tunerr.xmltvGuide': 'Телепрограма XMLTV',
+  'lumen.tv.allMissing': 'Усі відсутні ({count})',
+  'lumen.tv.approved': 'Схвалено',
+  'lumen.tv.availableOthers': 'Доступно іншим користувачам',
+  'lumen.tv.blocklisted': 'У списку блокування',
+  'lumen.tv.cancel': 'Скасувати',
+  'lumen.tv.clear': 'Очистити',
+  'lumen.tv.collections.empty':
+    'Цей серіал не входить до жодної колекції в каталозі.',
+  'lumen.tv.collections.loading': 'Завантаження колекцій серіалу…',
+  'lumen.tv.collections.title': 'Колекції серіалу',
+  'lumen.tv.collections.what': 'добірки серіалів',
+  'lumen.tv.entireSeries': 'Увесь серіал',
+  'lumen.tv.episode': 'епізод',
+  'lumen.tv.episodes': 'епізоди',
+  'lumen.tv.episodesDuration': 'Епізодів: {duration}',
+  'lumen.tv.everythingMissingTicked':
+    'Усе, чого у вас ще немає, уже позначено.',
+  'lumen.tv.fact.createdBy': 'Автори серіалу',
+  'lumen.tv.fact.episodeLength': 'Тривалість епізоду',
+  'lumen.tv.fact.episodes': 'Епізоди',
+  'lumen.tv.fact.firstAirDate': 'Дата першого показу',
+  'lumen.tv.fact.genres': 'Жанри',
+  'lumen.tv.fact.lastAired': 'Останній показ',
+  'lumen.tv.fact.network': 'Телеканал',
+  'lumen.tv.fact.nextEpisode': 'Наступний епізод',
+  'lumen.tv.fact.originalLanguage': 'Мова оригіналу',
+  'lumen.tv.fact.productionCountries': 'Країни виробництва',
+  'lumen.tv.fact.seriesType': 'Тип серіалу',
+  'lumen.tv.fact.status': 'Статус',
+  'lumen.tv.fact.stillAiring': 'Ще виходить',
+  'lumen.tv.fact.streamingProviders': 'Стримінгові сервіси',
+  'lumen.tv.franchise': 'Франшиза',
+  'lumen.tv.in4k': ' у 4K',
+  'lumen.tv.laterSeasonNote':
+    'Для доступу до наступних сезонів може знадобитися додивитися попередній звичайний сезон на підключеному медіасервері.',
+  'lumen.tv.latestSeasonOnly': 'Лише найновіший сезон',
+  'lumen.tv.oneSeason': '{count} сезон',
+  'lumen.tv.pickSeasons': 'Вибрати сезони',
+  'lumen.tv.premieres': 'Прем’єра: {date}',
+  'lumen.tv.recommendations': 'Рекомендації',
+  'lumen.tv.relatedTitles': 'Пов’язані матеріали',
+  'lumen.tv.requestAnyway': 'Усе одно надіслати запит',
+  'lumen.tv.requestApproval': 'Схвалення запиту',
+  'lumen.tv.requestEntireSeries': 'Запросити весь серіал',
+  'lumen.tv.selectEntireSeries': 'Вибрати весь серіал',
+  'lumen.tv.requestMissingSeasons': 'Запросити відсутні сезони ({count})',
+  'lumen.tv.requestMoreSeasons': 'Запросити ще сезони ({count})',
+  'lumen.tv.requestSeason': 'Запросити {count} сезон',
+  'lumen.tv.requestSeasons': 'Запросити сезони ({count})',
+  'lumen.tv.requested': 'Запит надіслано',
+  'lumen.tv.requestedBy': 'запит від {name}',
+  'lumen.tv.requestedOn': 'від {date}',
+  'lumen.tv.seasonCount': 'Сезонів: {count}',
+  'lumen.tv.seasons': 'Сезони',
+  'lumen.tv.mediaServerDetails': 'Медіасервер',
+  'lumen.tv.similar': 'Схожі серіали',
+  'lumen.tv.specials': 'Спецвипуски',
+  'lumen.tv.status.everySeasonOn': 'Усі сезони на {server}',
+  'lumen.tv.status.onServer': 'На {server}',
+  'lumen.tv.status.partlyOn': 'Частково доступно на {server}',
+  'lumen.tv.status.partlyOnServer': 'Частково доступно на {server}',
+  'lumen.tv.status.partlyRequestedOnServer':
+    'Частково доступно на {server} · Запит надіслано',
+  'lumen.tv.status.seasonRequested': 'Запитано 1 сезон',
+  'lumen.tv.status.seasonsOn': 'На {server}: {have} з {total} сезонів',
+  'lumen.tv.status.seasonsRequested': 'Запитано сезонів: {count}',
+  'lumen.tv.streamingPolicy': 'Правила запитів на стримінг',
+  'lumen.tv.tba': 'Ще не оголошено',
+  'lumen.tv.tickSeasons': 'Позначте потрібні сезони.',
+  'lumen.tv.untickSeasons': 'Зніміть позначки з непотрібних сезонів.',
+  'lumen.tv.waitingApproval': 'Очікує схвалення',
+  'lumen.tv.waitingForApproval': 'Очікує схвалення',
+  'lumen.tv.watchOn': 'Дивитися на {server}',
+  'lumen.tv.wholeShowOnly':
+    'На цьому сервері можна запитувати лише серіали цілком.',
+  'lumen.tv.wholeShowTicked': 'Вибрано весь серіал.',
+  'lumen.tvEpisodeRequest.alreadyAvailable': 'Уже доступно або запитано',
+  'lumen.tvEpisodeRequest.approvalAnyway': 'Усе одно надіслати на схвалення',
+  'lumen.tvEpisodeRequest.clearSelection': 'Скасувати вибір',
+  'lumen.tvEpisodeRequest.close': 'Закрити',
+  'lumen.tvEpisodeRequest.collapseAll': 'Згорнути все',
+  'lumen.tvEpisodeRequest.deselectAll':
+    'Зняти позначки з усіх епізодів, які можна запитати',
+  'lumen.tvEpisodeRequest.deselectSeason':
+    'Зняти позначки з усіх епізодів, які можна запитати ({season})',
+  'lumen.tvEpisodeRequest.empty': 'Епізодів не знайдено.',
+  'lumen.tvEpisodeRequest.episodeCount': 'Епізодів: {count}',
+  'lumen.tvEpisodeRequest.episodes': 'епізоди',
+  'lumen.tvEpisodeRequest.expandAll': 'Розгорнути все',
+  'lumen.tvEpisodeRequest.latestSeason': 'Найновіший сезон',
+  'lumen.tvEpisodeRequest.loadFailure': 'Не вдалося завантажити епізоди',
+  'lumen.tvEpisodeRequest.loadFailureBody':
+    'Не вдалося завантажити відомості про деякі сезони.',
+  'lumen.tvEpisodeRequest.loadFailurePartialBody':
+    'Відомості про деякі сезони досі недоступні. Епізоди із завантажених сезонів і далі відображаються. Повторіть спробу, щоб завантажити відсутні відомості.',
+  'lumen.tvEpisodeRequest.fullSeasonFallbackTitle':
+    'Запит цілих сезонів без відомостей про епізоди',
+  'lumen.tvEpisodeRequest.fullSeasonFallbackHint':
+    'Виберіть сезон, щоб запитати його цілком. Щоб вибрати окремі епізоди, повторіть спробу завантаження вище.',
+  'lumen.tvEpisodeRequest.loading': 'Завантаження епізодів…',
+  'lumen.tvEpisodeRequest.open': 'Запросити епізоди',
+  'lumen.tvEpisodeRequest.requestAnyway': 'Усе одно надіслати запит',
+  'lumen.tvEpisodeRequest.requestApproval': 'Надіслати на схвалення',
+  'lumen.tvEpisodeRequest.requesting': 'Надсилання запиту…',
+  'lumen.tvEpisodeRequest.season': 'Сезон',
+  'lumen.tvEpisodeRequest.seasonNumber': 'Сезон {number}',
+  'lumen.tvEpisodeRequest.seasonSelected': 'Вибрано: {count}',
+  'lumen.tvEpisodeRequest.selectAll':
+    'Вибрати всі епізоди, доступні для запиту',
+  'lumen.tvEpisodeRequest.selectAllShort': 'Вибрати все',
+  'lumen.tvEpisodeRequest.selectLatestSeason':
+    'Вибрати всі епізоди останнього сезону, доступні для запиту',
+  'lumen.tvEpisodeRequest.selectSeason':
+    'Вибрати всі епізоди, доступні для запиту ({season})',
+  'lumen.tvEpisodeRequest.selected': 'Вибрано: {count}',
+  'lumen.tvEpisodeRequest.specials': 'Спецвипуски',
+  'lumen.tvEpisodeRequest.submit': 'Запросити вибране',
+  'lumen.tvEpisodeRequest.title': 'Запросити епізоди',
+  'lumen.tvEpisodeRequest.title4k': 'Запросити епізоди в 4K',
+  'lumen.tvRequests.episodeAhead.few': 'На {count} епізоди вперед',
+  'lumen.tvRequests.episodeAhead.one': 'На {count} епізод уперед',
+  'lumen.tvRequests.episodeAhead.other': 'На {count} епізодів уперед',
+  'lumen.tvRequests.episodeAhead.two': 'На {count} епізоди вперед',
+  'lumen.tvRequests.episodeOption.few': '{count} епізоди',
+  'lumen.tvRequests.episodeOption.one': '{count} епізод',
+  'lumen.tvRequests.episodeOption.other': '{count} епізодів',
+  'lumen.tvRequests.episodeOption.two': '{count} епізоди',
+  'lumen.tvRequests.cancel': 'Скасувати',
+  'lumen.tvRequests.loadingAccess': 'Перевірка доступу до запитів на серіали…',
+  'lumen.videoCredits.backToDetails': 'Назад до відомостей',
+  'lumen.videoCredits.cast': 'Акторський склад',
+  'lumen.videoCredits.credits': 'Учасники зйомок',
+  'lumen.videoCredits.crew': 'Знімальна група',
+  'lumen.videoCredits.empty': 'Відомостей про учасників зйомок немає.',
+  'lumen.videoCredits.invalid':
+    'Недійсне посилання на список учасників зйомок.',
+  'lumen.videoCredits.loading': 'Завантаження списку учасників зйомок…',
+  'lumen.videoCredits.viewCast': 'Переглянути акторський склад',
+  'lumen.videoCredits.viewCrew': 'Переглянути знімальну групу',
+  'lumen.videoCredits.what': 'список учасників зйомок',
+  'lumen.watchSessions.active': 'Активний',
+  'lumen.watchSessions.activeSession': 'Активний сеанс',
+  'lumen.watchSessions.backToSessions': 'Назад до сеансів перегляду',
+  'lumen.watchSessions.cancel': 'Скасувати',
+  'lumen.watchSessions.cancelEditing': 'Скасувати редагування',
+  'lumen.watchSessions.confirm': 'Підтвердити',
+  'lumen.watchSessions.contributeWatchlist': 'Додати мій список перегляду',
+  'lumen.watchSessions.copyInviteLink': 'Скопіювати посилання',
+  'lumen.watchSessions.copyLinkFromField':
+    'Скопіюйте посилання-запрошення з поля.',
+  'lumen.watchSessions.createInviteLink': 'Створити посилання-запрошення',
+  'lumen.watchSessions.createSection': 'Створення сеансу',
+  'lumen.watchSessions.createSession': 'Створити сеанс',
+  'lumen.watchSessions.draft': 'Чернетка',
+  'lumen.watchSessions.editSettings': 'Змінити налаштування сеансу',
+  'lumen.watchSessions.endPrompt': 'Завершити цей сеанс для всіх?',
+  'lumen.watchSessions.endSession': 'Завершити сеанс',
+  'lumen.watchSessions.expires': 'Дійсне до {date}',
+  'lumen.watchSessions.fromYear': 'Починаючи з року',
+  'lumen.watchSessions.genresCount': 'Жанри ({count} із 5)',
+  'lumen.watchSessions.genresLoadFailed':
+    'Не вдалося завантажити жанри фільмів',
+  'lumen.watchSessions.genresLoading': 'Завантаження жанрів фільмів…',
+  'lumen.watchSessions.unknownGenre': 'Жанр {id}',
+  'lumen.watchSessions.groupMatches': 'Збіги в групі',
+  'lumen.watchSessions.highestRated': 'Найвищі оцінки',
+  'lumen.watchSessions.host': 'Організатор',
+  'lumen.watchSessions.invalidInvite':
+    'Посилання-запрошення недійсне або вже прострочене.',
+  'lumen.watchSessions.invitationId': 'Запрошення {id}',
+  'lumen.watchSessions.invitations': 'Запрошення',
+  'lumen.watchSessions.invitationsLoadFailed':
+    'Не вдалося завантажити запрошення',
+  'lumen.watchSessions.invitationsLoading': 'Завантаження запрошень…',
+  'lumen.watchSessions.inviteLink': 'Посилання-запрошення',
+  'lumen.watchSessions.inviteLinkCopied': 'Посилання-запрошення скопійовано.',
+  'lumen.watchSessions.inviteStatus.claimed': 'Використано',
+  'lumen.watchSessions.inviteStatus.expired': 'Прострочено',
+  'lumen.watchSessions.inviteStatus.open': 'Відкрите',
+  'lumen.watchSessions.inviteStatus.revoked': 'Відкликано',
+  'lumen.watchSessions.inviteUpdateFailed': 'Не вдалося оновити запрошення.',
+  'lumen.watchSessions.joinFailed':
+    'Не вдалося приєднатися до сеансу перегляду. Відкрийте запрошення ще раз, щоб повторити спробу.',
+  'lumen.watchSessions.joinTitle': 'Приєднатися до сеансу перегляду',
+  'lumen.watchSessions.joining': 'Приєднання до сеансу перегляду…',
+  'lumen.watchSessions.leavePrompt':
+    'Вийти з цього сеансу? Ваші голоси буде видалено, а кімната закриється, якщо в ній залишиться менше двох учасників.',
+  'lumen.watchSessions.leaveSession': 'Вийти із сеансу',
+  'lumen.watchSessions.loadFailed': 'Не вдалося завантажити сеанси перегляду',
+  'lumen.watchSessions.loadMoreMovies': 'Завантажити ще фільми',
+  'lumen.watchSessions.loading': 'Завантаження сеансів перегляду…',
+  'lumen.watchSessions.matchesLoadFailed': 'Не вдалося завантажити збіги групи',
+  'lumen.watchSessions.matchesLoading': 'Завантаження збігів групи…',
+  'lumen.watchSessions.memberCount': 'Учасники: {count}',
+  'lumen.watchSessions.minimumMembers':
+    'Щоб почати, мають приєднатися щонайменше двоє.',
+  'lumen.watchSessions.minimumRating': 'Мінімальна оцінка',
+  'lumen.watchSessions.mostPopular': 'Найпопулярніші',
+  'lumen.watchSessions.movieGenres': 'жанри фільмів',
+  'lumen.watchSessions.movieRanking': 'Порядок фільмів',
+  'lumen.watchSessions.moviesLoadFailed':
+    'Не вдалося завантажити фільми сеансу',
+  'lumen.watchSessions.moviesLoading': 'Завантаження фільмів сеансу…',
+  'lumen.watchSessions.newestReleases': 'Найновіші релізи',
+  'lumen.watchSessions.nextMatches': 'Наступні збіги',
+  'lumen.watchSessions.noInvitations': 'Запрошень ще не створено.',
+  'lumen.watchSessions.noMatches': 'На цій сторінці немає збігів групи.',
+  'lumen.watchSessions.noMoviesBatch': 'У цій добірці більше немає фільмів.',
+  'lumen.watchSessions.noVotes': 'Ви ще не голосували.',
+  'lumen.watchSessions.noneJoined':
+    'Ви ще не приєдналися до жодного сеансу перегляду.',
+  'lumen.watchSessions.open': 'Відкрити',
+  'lumen.watchSessions.openMovie': 'Відкрити фільм',
+  'lumen.watchSessions.openMovieTitle': 'Відкрити «{title}»',
+  'lumen.watchSessions.openSession': 'Відкрити «{title}»',
+  'lumen.watchSessions.owner': 'Власник',
+  'lumen.watchSessions.pass': 'Пропустити',
+  'lumen.watchSessions.passTitle': 'Пропустити «{title}»',
+  'lumen.watchSessions.passed': 'Пропущено',
+  'lumen.watchSessions.previousMatches': 'Попередні збіги',
+  'lumen.watchSessions.refreshMatches': 'Оновити збіги',
+  'lumen.watchSessions.refreshRoom': 'Оновити кімнату',
+  'lumen.watchSessions.remove': 'Вилучити',
+  'lumen.watchSessions.removeMember': 'Вилучити {name}',
+  'lumen.watchSessions.removeMemberPrompt':
+    'Вилучити {name} із цього сеансу? Кімната закриється, якщо в ній залишиться менше двох учасників.',
+  'lumen.watchSessions.retry': 'Спробувати ще раз',
+  'lumen.watchSessions.revoke': 'Відкликати',
+  'lumen.watchSessions.revokeInvite': 'Відкликати запрошення {id}',
+  'lumen.watchSessions.roomLoadFailed':
+    'Не вдалося завантажити сеанс перегляду',
+  'lumen.watchSessions.roomLoading': 'Завантаження сеансу перегляду…',
+  'lumen.watchSessions.saveFailed': 'Не вдалося зберегти сеанс перегляду.',
+  'lumen.watchSessions.saveSettings': 'Зберегти налаштування сеансу',
+  'lumen.watchSessions.session': 'сеанс перегляду',
+  'lumen.watchSessions.sessionMovies': 'фільми сеансу',
+  'lumen.watchSessions.sessionSettings': 'Налаштування сеансу',
+  'lumen.watchSessions.sessionTitle': 'Назва сеансу',
+  'lumen.watchSessions.sessions': 'сеанси перегляду',
+  'lumen.watchSessions.startSession': 'Почати сеанс',
+  'lumen.watchSessions.title': 'Сеанси перегляду',
+  'lumen.watchSessions.toYear': 'До року',
+  'lumen.watchSessions.updateFailed': 'Не вдалося оновити сеанс перегляду.',
+  'lumen.watchSessions.voteFailed': 'Не вдалося зберегти ваш голос.',
+  'lumen.watchSessions.voteOnMovies': 'Голосувати за фільми',
+  'lumen.watchSessions.votes': 'ваші голоси',
+  'lumen.watchSessions.votesLoadFailed': 'Не вдалося завантажити ваші голоси',
+  'lumen.watchSessions.votesLoading': 'Завантаження ваших голосів…',
+  'lumen.watchSessions.waitingToStart': 'Очікує початку',
+  'lumen.watchSessions.wantForTitle': 'Хочу переглянути «{title}»',
+  'lumen.watchSessions.wantToWatch': 'Хочу переглянути',
+  'lumen.watchSessions.yourSessions': 'Ваші сеанси',
+  'lumen.watchSessions.yourVotes': 'Ваші голоси',
+  'lumen.watchlist.actionAddTitle': 'Додати «{title}» до списку перегляду',
+  'lumen.watchlist.actionAdded': 'Додано до списку перегляду',
+  'lumen.watchlist.actionCheckAndToggle':
+    'Перевірити список перегляду й змінити стан',
+  'lumen.watchlist.actionConfirmFailure':
+    'Не вдалося підтвердити зміну в списку перегляду.',
+  'lumen.watchlist.actionFailure': 'Не вдалося оновити ваш список перегляду',
+  'lumen.watchlist.actionRemoveTitle': 'Вилучити «{title}» зі списку перегляду',
+  'lumen.watchlist.actionRemoved': 'Вилучено зі списку перегляду',
+  'lumen.watchlist.actionUnavailable':
+    'Для цього матеріалу список перегляду недоступний.',
+  'lumen.watchlist.addedOrder': 'За порядком додавання',
+  'lumen.watchlist.allTypes': 'Усі типи',
+  'lumen.watchlist.alreadySaved': 'Уже в списку перегляду',
+  'lumen.watchlist.apply': 'Застосувати фільтри',
+  'lumen.watchlist.backToUser': 'Назад до профілю',
+  'lumen.watchlist.books': 'Книжки',
+  'lumen.watchlist.clear': 'Скинути фільтри',
+  'lumen.watchlist.comics': 'Комікси',
+  'lumen.watchlist.discoverTitle': 'Огляд списку перегляду',
+  'lumen.watchlist.filters': 'Фільтри списку перегляду',
+  'lumen.watchlist.filtersUnavailable':
+    'Матеріали з Plex і SeerrNG зібрано в одному списку. У цьому поданні фільтри недоступні.',
+  'lumen.watchlist.loading': 'Завантаження: {label}…',
+  'lumen.watchlist.magazines': 'Журнали',
+  'lumen.watchlist.mediaType': 'Тип медіа',
+  'lumen.watchlist.movies': 'Фільми',
+  'lumen.watchlist.music': 'Музика',
+  'lumen.watchlist.next': 'Наступна сторінка',
+  'lumen.watchlist.noTitles': 'На цій сторінці немає назв.',
+  'lumen.watchlist.empty': 'Ваш список перегляду порожній.',
+  'lumen.watchlist.page': 'Сторінка {page}',
+  'lumen.watchlist.pages': 'Сторінки списку перегляду',
+  'lumen.watchlist.personalTitle': 'Особистий список перегляду',
+  'lumen.watchlist.previous': 'Попередня сторінка',
+  'lumen.watchlist.recentlyAdded': 'Нещодавно додані',
+  'lumen.watchlist.remove': 'Вилучити',
+  'lumen.watchlist.removeFailure': 'Не вдалося вилучити цю назву',
+  'lumen.watchlist.removeTitle': 'Вилучити «{title}» зі списку перегляду',
+  'lumen.watchlist.removing': 'Вилучення…',
+  'lumen.watchlist.search': 'Пошук за назвою',
+  'lumen.watchlist.searchPlaceholder': 'Пошук за назвою…',
+  'lumen.watchlist.series': 'Серіали',
+  'lumen.watchlist.sortBy': 'Сортувати за',
+  'lumen.watchlist.title': 'Список перегляду',
+  'lumen.watchlist.titleAZ': 'За назвою (А–Я)',
+  'lumen.watchlist.titleFallback': 'назва',
+  'lumen.watchlist.titleZA': 'За назвою (Я–А)',
+  'lumen.watchlist.unavailable': 'Цей список перегляду недоступний.',
+  'lumen.watchlist.userTitle': 'Список перегляду користувача',
+  'lumen.requests.filters.requester': 'Автор запиту',
+  'lumen.requests.filters.previousUsers': 'Попередні користувачі',
+  'lumen.requests.filters.moreUsers': 'Більше користувачів',
+  'lumen.requests.filters.retryUsers': 'Завантажити користувачів повторно',
+  'lumen.requests.filters.booksAndAudiobooks': 'Книжки й аудіокниги',
+  'lumen.requests.filters.allFormats': 'Усі формати',
+  'lumen.requests.filters.audiobook': 'Аудіокнига',
+  'lumen.requests.filters.dateAdded': 'Дата додавання',
+  'lumen.requests.sort.priority': 'Пріоритет запиту',
+  'lumen.requests.sort.newest': 'Спочатку найновіші',
+  'lumen.requests.sort.oldest': 'Спочатку найстаріші',
+  'lumen.requests.sort.updated': 'Нещодавно оновлені',
+  'lumen.requests.sort.titleAscending': 'За назвою (А–Я)',
+  'lumen.requests.sort.titleDescending': 'За назвою (Я–А)',
+  'lumen.requests.page.title': 'Запити',
+  'lumen.requests.page.bookSeries': 'Запити на книжкові серії',
+  'lumen.requests.page.softwareSubtitle':
+    'Ваші запити на програми й ігри, спочатку найновіші.',
+  'lumen.requests.page.softwareEveryoneSubtitle':
+    'Запити всіх користувачів на програми й ігри, спочатку найновіші.',
+  'lumen.requests.page.selectedOrderSubtitle':
+    'Запити всіх користувачів у вибраному порядку.',
+  'lumen.requests.page.prioritySubtitle':
+    'Запити всіх користувачів: спочатку ті, що очікують, потім ті, що завантажуються, а далі — найновіші.',
+  'lumen.requests.page.everyoneSubtitle':
+    'Запити всіх користувачів, спочатку найновіші.',
+  'lumen.requests.page.ownSubtitle': 'Усі ваші запити, спочатку найновіші.',
+  'lumen.requests.page.refreshing': 'Оновлення…',
+  'lumen.requests.page.releaseToRefresh': 'Відпустіть, щоб оновити',
+  'lumen.requests.page.pullToRefresh': 'Потягніть, щоб оновити',
+  'lumen.requests.page.show': 'Показати',
+  'lumen.requests.page.active': 'Активні',
+  'lumen.requests.page.ready': 'Готові',
+  'lumen.requests.page.all': 'Усі',
+  'lumen.requests.page.everyone': 'Усі користувачі',
+  'lumen.requests.page.mySoftware': 'Мої програми',
+  'lumen.requests.page.loadingEveryone':
+    'Завантаження запитів усіх користувачів…',
+  'lumen.requests.page.loadingOwn': 'Завантаження ваших запитів…',
+  'lumen.requests.page.loadFailed': 'Не вдалося завантажити запити',
+  'lumen.requests.page.loadEveryoneFailed':
+    'Спробуйте ще раз, щоб переглянути історію запитів усіх користувачів.',
+  'lumen.requests.page.loadOwnFailed':
+    'Спробуйте ще раз, щоб переглянути історію своїх запитів.',
+  'lumen.requests.page.retry': 'Повторити',
+  'lumen.requests.page.loadingMore': 'Завантаження…',
+  'lumen.requests.page.showMore': 'Показати більше',
+  'lumen.requests.page.whichRequests': 'Які запити показати',
+  'lumen.requests.page.softwareFilters': 'Фільтри запитів на програми',
+  'lumen.requests.page.category': 'Категорія',
+  'lumen.requests.page.status': 'Статус',
+  'lumen.requests.page.noRequestsYet': 'Запитів ще немає',
+  'lumen.requests.page.nothingHere': 'Тут порожньо',
+  'lumen.requests.page.nobodyRequested': 'Ніхто ще нічого не запитував.',
+  'lumen.requests.page.noFilterMatches':
+    'Наразі немає запитів, що відповідають цьому фільтру.',
+  'lumen.requests.page.nothingReady': 'Готових запитів ще немає',
+  'lumen.requests.page.noActiveRequests': 'Активних запитів немає',
+  'lumen.requests.page.findSomething': 'Знайдіть щось у розділі',
+  'lumen.requests.page.discover': 'Огляд',
+  'lumen.requests.page.period': '.',
+  'lumen.requests.filter.all': 'Усі',
+  'lumen.requests.filter.pending': 'Очікують',
+  'lumen.requests.filter.processing': 'Завантажуються',
+  'lumen.requests.filter.incomplete': 'Незавершені',
+  'lumen.requests.filter.attention': 'Потребують уваги',
+  'lumen.requests.filter.unavailable': 'Недоступні',
+  'lumen.requests.filter.failed': 'З помилками',
+  'lumen.requests.filter.completed': 'Завершені',
+  'lumen.requests.filter.available': 'Доступні',
+  'lumen.requests.filter.software': 'Програми',
+  'lumen.requests.actions.history': 'Історія',
+  'lumen.requests.actions.cancel': 'Скасувати',
+  'lumen.requests.actions.cancelTitle': 'Скасувати цей запит?',
+  'lumen.requests.actions.cancelBody':
+    '«{title}» не буде завантажено. Ви зможете надіслати запит знову пізніше.',
+  'lumen.requests.actions.confirmCancel': 'Скасувати запит',
+  'lumen.requests.actions.keep': 'Залишити',
+  'lumen.requests.actions.declineTitle': 'Відхилити цей запит?',
+  'lumen.requests.actions.declineBody':
+    '«{title}» не буде завантажено, а автор запиту побачить, що його відхилено.',
+  'lumen.requests.actions.confirmDecline': 'Відхилити запит',
+  'lumen.requests.actions.removeRequestTitle': 'Видалити запит на «{title}»?',
+  'lumen.requests.actions.removeRequestBody':
+    'Запит на «{title}» буде видалено назавжди. Цю дію не можна скасувати.',
+  'lumen.requests.actions.confirmRemoveRequest': 'Видалити запит',
+  'lumen.requests.actions.removeMediaTitle': 'Видалити «{title}» із сервісу?',
+  'lumen.requests.actions.removeMediaBody':
+    'Копію «{title}», якою керує сервіс, буде видалено. Запит та історія залишаться в SeerrNG.',
+  'lumen.requests.actions.confirmRemoveMedia': 'Видалити із сервісу',
+  'lumen.requests.actions.approvedToast': 'Запит схвалено',
+  'lumen.requests.actions.declinedToast': 'Запит відхилено',
+  'lumen.requests.actions.retriedToast': 'Запит надіслано повторно',
+  'lumen.requests.actions.removedToast': 'Запит видалено',
+  'lumen.requests.actions.cancelledToast': 'Запит скасовано',
+  'lumen.requests.actions.updateFailed': 'Не вдалося оновити запит',
+  'lumen.requests.actions.cancelFailed': 'Не вдалося скасувати',
+  'lumen.status.waitingApproval': 'Очікує на схвалення',
+  'lumen.status.approved': 'Схвалено',
+  'lumen.status.searching': 'Триває пошук',
+  'lumen.status.importing': 'Триває імпорт',
+  'lumen.status.checkingLibrary': 'Перевіряємо бібліотеку',
+  'lumen.status.couldntGet': 'Не вдалося завантажити',
+  'lumen.status.declined': 'Відхилено',
+  'lumen.status.cancelled': 'Скасовано',
+  'lumen.status.unavailable': 'Недоступно',
+  'lumen.status.statusUnavailable': 'Статус недоступний',
+  'lumen.status.differentEdition': 'У бібліотеці є інше видання',
+  'lumen.status.on4kServer': '4K на {server}',
+  'lumen.status.overQuota': 'Ліміт перевищено',
+  'lumen.requests.row.autoQueued': 'Автоматично додано до черги',
+  'lumen.requests.row.differentEditionDetail':
+    'У вашій бібліотеці вже є ця книжка, але в іншому виданні, ніж у запиті.',
+  'lumen.requests.row.episodeQueueAhead': 'Черга епізодів · Попереду: {count}',
+  'lumen.requests.row.etaAlmostDone': 'Майже готово',
+  'lumen.requests.row.etaHours': 'Залишилося близько {count} год',
+  'lumen.requests.row.etaHoursPlural': 'Залишилося близько {count} год',
+  'lumen.requests.row.etaMinutes': 'Залишилося близько {count} хв',
+  'lumen.requests.row.newEpisodesAsTheyAir':
+    'Нові епізоди додаються в міру виходу',
+  'lumen.requests.row.fewEpisodesMissing': 'Бракує кількох епізодів',
+  'lumen.requests.row.season': 'Сезон {seasons}',
+  'lumen.requests.row.seasons': 'Сезони {seasons}',
+  'lumen.requests.row.seasonsNotFound': 'Ще не знайдено: {seasons}',
+  'lumen.requests.row.seasonNotFound': 'Ще не знайдено: {seasons}',
+  'lumen.requests.invalidLink': 'Посилання на запит недійсне.',
+  'lumen.collectionRequest.chooseDestination': 'Виберіть, куди надіслати запит',
+  'lumen.collectionRequest.clearSelection': 'Скасувати вибір',
+  'lumen.collectionRequest.close': 'Закрити',
+  'lumen.collectionRequest.eligibility.alreadyRequested': 'Запит уже надіслано',
+  'lumen.collectionRequest.eligibility.blocklisted': 'У списку блокування',
+  'lumen.collectionRequest.eligibility.inLibrary': 'У бібліотеці',
+  'lumen.collectionRequest.eligibility.unavailable': 'Недоступно',
+  'lumen.collectionRequest.noFilterMatches':
+    'Жоден фільм не відповідає цим фільтрам.',
+  'lumen.collectionRequest.noLongerInCollection': 'Більше немає в цій колекції',
+  'lumen.collectionRequest.quality': 'Якість',
+  'lumen.collectionRequest.requestAnyway':
+    'Усе одно надіслати запити ({count})',
+  'lumen.collectionRequest.requestRejected': 'Запит відхилено',
+  'lumen.collectionRequest.requestSelected': 'Запитати вибране ({count})',
+  'lumen.collectionRequest.requestSubmitted': 'Запит надіслано',
+  'lumen.collectionRequest.resultReview':
+    'Перш ніж повторити спробу, перегляньте результати окремих запитів і оновлену колекцію.',
+  'lumen.collectionRequest.resultSummary':
+    'Надіслано запитів: {accepted} із {total}.',
+  'lumen.collectionRequest.resultUnconfirmed': 'Результат не підтверджено',
+  'lumen.collectionRequest.selectEligibleMovies':
+    'Вибрати фільми, доступні для запиту',
+  'lumen.collectionRequest.submitting': 'Надсилання запитів…',
+  'lumen.collectionRequest.title': 'Запит на колекцію',
+  'lumen.collectionRequest.verifyFailure':
+    'Не вдалося перевірити колекцію. Повторіть спробу перед надсиланням.',
+  'lumen.videoCollectionFilters.any': 'Будь-які',
+  'lumen.videoCollectionFilters.before1970': 'До 1970 року',
+  'lumen.videoCollectionFilters.canceled': 'Скасовано',
+  'lumen.videoCollectionFilters.clear': 'Скинути фільтри',
+  'lumen.videoCollectionFilters.ended': 'Завершено',
+  'lumen.videoCollectionFilters.genre': 'Жанр',
+  'lumen.videoCollectionFilters.group': 'Фільтри колекції',
+  'lumen.videoCollectionFilters.inProduction': 'У виробництві',
+  'lumen.videoCollectionFilters.language': 'Мова',
+  'lumen.videoCollectionFilters.minimumRating': 'Мінімальна оцінка',
+  'lumen.videoCollectionFilters.pilot': 'Пілотний епізод',
+  'lumen.videoCollectionFilters.planned': 'Заплановано',
+  'lumen.videoCollectionFilters.releaseYear': 'Рік випуску',
+  'lumen.videoCollectionFilters.returning': 'Серіал продовжується',
+  'lumen.videoCollectionFilters.seriesStatus': 'Статус серіалу',
+  'lumen.collectionRequest.streamingPolicyBlocked':
+    'Доступно у вашому стримінговому сервісі.',
+  'lumen.collectionQueue.title': 'Черга колекції',
+  'lumen.collectionQueue.description':
+    'Запитуйте фільми в порядку їх виходу в міру перегляду, використовуючи звичні налаштування запитів. Уже запитані фільми зараховуються до запасу.',
+  'lumen.collectionQueue.quality': 'Якість',
+  'lumen.collectionQueue.existing4k': '4K (наявна черга)',
+  'lumen.collectionQueue.moviesAhead': 'Фільмів наперед',
+  'lumen.collectionQueue.oneMovie': '1 фільм',
+  'lumen.collectionQueue.twoMovies': '2 фільми',
+  'lumen.collectionQueue.loading': 'Завантаження черги колекції…',
+  'lumen.collectionQueue.refreshFailure':
+    'Не вдалося оновити статус черги. Повторюємо спробу…',
+  'lumen.collectionQueue.confirmFailure':
+    'Не вдалося підтвердити зміну. Перевірте чергу, перш ніж повторити спробу.',
+  'lumen.collectionQueue.status.active': 'Черга активна',
+  'lumen.collectionQueue.status.waiting': 'Очікування',
+  'lumen.collectionQueue.status.completed': 'Усі фільми в черзі',
+  'lumen.collectionQueue.status.stopped': 'Чергу зупинено',
+  'lumen.collectionQueue.progress':
+    'Переглянуто: {watched} · Запитано цією чергою: {requested} · Усього: {total}',
+  'lumen.collectionQueue.reason.playback-unlinked':
+    'Щоб продовжити, прив’яжіть свій обліковий запис Plex, Jellyfin або Emby.',
+  'lumen.collectionQueue.reason.request-policy':
+    'Перевірте права на запити, квоти, записи в Списку блокування або налаштування сервісу. Запити на розгляді все ще потребують схвалення.',
+  'lumen.collectionQueue.reason.provider-unavailable':
+    'Історія перегляду недоступна. SeerrNG автоматично повторить спробу.',
+  'lumen.collectionQueue.reason.request-cancelled':
+    'Попередній запит відсутній або його виконання перервано. Перезапустіть чергу, щоб знову запитати відсутні фільми.',
+  'lumen.collectionQueue.accessRequired':
+    'Щоб запустити чергу, потрібні дозвіл на запити фільмів і ввімкнений рівень якості.',
+  'lumen.collectionQueue.stopExplanation':
+    'Після зупинки нові запити не надсилатимуться. Наявні запити й завантажені файли залишаться на місці.',
+  'lumen.collectionQueue.start': 'Запустити чергу',
+  'lumen.collectionQueue.stop': 'Зупинити чергу',
+  'lumen.collectionQueue.restart': 'Перезапустити чергу',
+  'lumen.collectionQueue.close': 'Закрити',
+  'lumen.collectionPlayback.chooseDevice': 'Вибрати…',
+  'lumen.collectionPlayback.close': 'Закрити',
+  'lumen.collectionPlayback.createPlaylist': 'Створити список відтворення',
+  'lumen.collectionPlayback.device': 'Пристрій',
+  'lumen.collectionPlayback.deviceFailure':
+    'Не вдалося підтвердити відтворення. Перевірте вибраний пристрій.',
+  'lumen.collectionPlayback.devices': 'Пристрої відтворення',
+  'lumen.collectionPlayback.devicesFailure':
+    'Не вдалося завантажити пристрої відтворення',
+  'lumen.collectionPlayback.loadingDevices':
+    'Завантаження пристроїв відтворення…',
+  'lumen.collectionPlayback.noDevices':
+    'Немає доступних активних авторизованих пристроїв.',
+  'lumen.collectionPlayback.openPlaylist': 'Відкрити список відтворення',
+  'lumen.collectionPlayback.playOnDevice': 'Відтворити на пристрої',
+  'lumen.collectionPlayback.playableMovies': 'Фільми, доступні для відтворення',
+  'lumen.collectionPlayback.playbackDevice': 'Пристрій відтворення',
+  'lumen.collectionPlayback.playbackQuality': 'Якість відтворення',
+  'lumen.collectionPlayback.playlistFailure':
+    'Не вдалося відкрити список відтворення для вибраних фільмів.',
+  'lumen.collectionPlayback.playlistWarning':
+    'Створення списку відтворення замінить список «Поточна добірка» на медіасервері.',
+  'lumen.collectionPlayback.quality': 'Якість',
+  'lumen.collectionPlayback.retry': 'Спробувати ще раз',
+  'lumen.collectionPlayback.selectionLimit':
+    'Виберіть не більше ніж 1 000 фільмів.',
+  'lumen.collectionPlayback.startedOn':
+    'Відтворення почалося на пристрої {device}.',
+  'lumen.collectionPlayback.title': 'Відтворити колекцію',
+  'lumen.requests.episodeQueue.retry': 'Повторити налаштування черги епізодів',
+  'lumen.requests.episodeQueue.identity':
+    'Для черги епізодів потрібен відповідник у TVDB.',
+  'lumen.requests.episodeQueue.start':
+    'Виберіть один епізод, з якого почнеться черга. Коли ви переглядаєте епізоди через прив’язаний обліковий запис Plex, Jellyfin або Emby, черга просувається.',
+  'lumen.requests.episodeQueue.season': 'Початковий сезон',
+  'lumen.requests.episodeQueue.empty':
+    'У цьому сезоні немає епізодів, які можна запросити.',
+  'lumen.requests.episodeQueue.episode': 'Початковий епізод',
+  'lumen.requests.episodeQueue.choose': 'Вибрати епізод',
+  'lumen.requests.episodeQueue.defaultOption':
+    'Типове значення облікового запису ({count})',
+  'lumen.requests.episodeQueue.cancel': 'Скасувати',
+  'lumen.requests.episodeQueue.saveFailure':
+    'Не вдалося підтвердити зміну черги епізодів. Перш ніж спробувати ще раз, перевірте запит.',
+  'lumen.requests.episodeQueue.title': 'Черга епізодів',
+  'lumen.requests.episodeQueue.saved': 'Чергу епізодів збережено.',
+  'lumen.requests.episodeQueue.pendingHelp':
+    'Якщо запит ще на розгляді, виберіть один початковий епізод до схвалення.',
+  'lumen.requests.episodeQueue.loading':
+    'Завантаження типового значення облікового запису…',
+  'lumen.requests.episodeQueue.off': 'Вимкнено',
+  'lumen.requests.episodeQueue.description':
+    'Довжина черги визначає, на скільки наступних епізодів автоматично підтримуватимуться запити в міру перегляду. Наявні запити й завантаження залишаться без змін.',
+  'lumen.requests.episodeQueue.length': 'Довжина черги',
+  'lumen.requests.episodeQueue.save': 'Зберегти чергу епізодів',
+  'lumen.requests.episodeQueue.conflict':
+    'Це налаштування черги більше не можна застосувати до цього запиту. Перезавантажте запит і спробуйте ще раз.',
+  'lumen.requests.episodeQueue.accountDefault':
+    'типове значення облікового запису',
+  'lumen.requests.episodeQueue.oneEpisode': '1 епізод',
+  'lumen.requests.episodeQueue.multipleEpisodes': 'Епізоди: {count}',
+  'lumen.games.catalogTitle': 'Ігри',
+  'lumen.games.pcRequestHint': 'Ігри для ПК. Під час запиту виберіть систему.',
+  'lumen.games.consoleRequestHint':
+    'Під час запиту виберіть консоль — гра буде готова до запуску в емуляторі.',
+  'lumen.games.translationsAndHacks': 'Переклади й модифікації',
+  'lumen.games.platformGroup': 'Платформа',
+  'lumen.games.searchPc': 'Пошук ігор для ПК…',
+  'lumen.games.searchRetro': 'Пошук ретроігор…',
+  'lumen.games.searchConsole': 'Пошук ігор для консолей…',
+  'lumen.games.catalogueUnavailable': 'Жоден каталог ігор не відповів.',
+  'lumen.games.catalogueWhat': 'ігри',
+  'lumen.games.availabilityUnknown': 'Доступність невідома',
+  'lumen.games.ownedInQuestarr': 'Є в бібліотеці QuestarrNG',
+  'lumen.games.tracked': 'Відстежується',
+  'lumen.games.noGamesFound': 'Ігор не знайдено',
+  'lumen.games.tryFullTitle': 'Спробуйте ввести повну назву гри.',
+  'lumen.games.systemLabel': 'Система',
+  'lumen.games.buildLabel': 'Збірка',
+  'lumen.games.consoleLabel': 'Консоль',
+  'lumen.games.chooseOption': 'Виберіть…',
+  'lumen.games.chooseConsole': 'Виберіть консоль',
+  'lumen.games.noRetroConsole':
+    'Цієї гри немає в каталозі для жодної ретроконсолі, яку підтримує цей сервер.',
+  'lumen.games.noModernConsole':
+    'Цієї гри немає в каталозі для жодної сучасної консолі, яку підтримує цей сервер.',
+  'lumen.games.requestAction': 'Запросити',
+  'lumen.games.translationsForGame': 'Переклади й модифікації для цієї гри',
+  'lumen.games.waitingApproval': 'Очікує на схвалення',
+  'lumen.games.requestedTitle': 'Запит на «{title}» надіслано',
+  'lumen.games.quotaReached': 'Ви вичерпали ліміт запитів на ігри.',
+  'lumen.games.softwareQuota': 'ліміт запитів на програми',
+  'lumen.games.softwareQuotaLoadFailure':
+    'Не вдалося завантажити ліміти запитів на програми.',
+  'lumen.games.softwareQuotaReached': 'Ви вичерпали ліміт запитів на програми.',
+  'lumen.games.softwareQuotaRemaining':
+    'Залишок запитів на програми: {remaining} із {limit}.',
+  'lumen.games.recheckQuota': 'Перевірити ліміт ще раз',
+  'lumen.games.gameWhat': 'цю гру',
+  'lumen.sports.followed': 'Відстежується',
+  'lumen.sports.catalogTitle': 'Спорт',
+  'lumen.sports.catalogHint':
+    'Знайдіть лігу чи змагання й почніть відстежувати. Події записуватимуться в реальному часі.',
+  'lumen.sports.searchPlaceholder': 'Пошук ліг — Прем’єр-ліга, NFL, F1…',
+  'lumen.sports.teamFollows': 'Відстеження команд і записи',
+  'lumen.sports.catalogWhat': 'спорт',
+  'lumen.sports.searchLeague': 'Знайти лігу',
+  'lumen.sports.trySearch':
+    'Спробуйте пошукати за видом спорту, лігою або країною.',
+  'lumen.sports.noLeagues': 'Ліг не знайдено',
+  'lumen.sports.tryFullName': 'Спробуйте ввести повну назву ліги.',
+  'lumen.sports.sendRequest': 'Надіслати запит',
+  'lumen.sports.autoApproved': 'Схвалюється автоматично',
+  'lumen.sports.approvalRequired': 'Потрібне схвалення',
+  'lumen.sports.quotaReached': 'Ліміт запитів на серіали вичерпано.',
+  'lumen.sports.quotaRemaining':
+    'Залишилося запитів на серіали: {remaining} із {limit}.',
+  'lumen.sports.recheckQuota': 'Перевірити ліміт знову',
+  'lumen.sports.defaultService': 'Сервіс за замовчуванням',
+  'lumen.sports.followLeague': 'Стежити за лігою',
+  'lumen.sports.chooseService': 'Вибрати сервіс Sportarr',
+  'components.SportarrDetails.previousPage': 'Попередня сторінка',
+  'components.SportarrDetails.page': 'Сторінка {page}',
+  'components.SportarrDetails.nextPage': 'Наступна сторінка',
+  'lumen.sports.requestedToast': 'Запит на лігу надіслано',
+  'lumen.sports.unmonitoredHint':
+    'Цю лігу додано до Sportarr, але її відстеження вимкнено. Увімкніть відстеження в Sportarr, щоб бачити тут її події.',
+  'lumen.swipe.allSeasons': 'Усі сезони',
+  'lumen.swipe.alreadyRead': 'Уже прочитано',
+  'lumen.swipe.alreadySeen': 'Уже переглянуто',
+  'lumen.swipe.applyFilters': 'Застосувати фільтри',
+  'lumen.swipe.audiobook': 'Аудіокнига',
+  'lumen.swipe.backToRecommendations': 'Назад до рекомендацій',
+  'lumen.swipe.bookRequestFormat': 'Формат книжки для запиту',
+  'lumen.swipe.cancel': 'Скасувати',
+  'lumen.swipe.category.adult': 'Для дорослих',
+  'lumen.swipe.category.audiobook': 'Аудіокниги',
+  'lumen.swipe.category.book': 'Книжки',
+  'lumen.swipe.category.comic': 'Комікси',
+  'lumen.swipe.category.magazine': 'Журнали',
+  'lumen.swipe.category.movie': 'Фільми',
+  'lumen.swipe.category.music': 'Музика',
+  'lumen.swipe.category.software-game': 'Ігри для ПК',
+  'lumen.swipe.category.software-modern': 'Застосунки',
+  'lumen.swipe.category.software-retro': 'Ретроігри',
+  'lumen.swipe.category.sports': 'Спорт',
+  'lumen.swipe.category.tv': 'Серіали',
+  'lumen.swipe.categoryLabel': 'Категорія',
+  'lumen.swipe.chooseTarget': 'Вибрати, куди надіслати запит',
+  'lumen.swipe.deckFilters': 'Фільтри добірки',
+  'lumen.swipe.ebook': 'Електронна книжка',
+  'lumen.swipe.favoriteCategory': 'Улюблена категорія',
+  'lumen.swipe.favoriteTitles': 'Улюблені назви ({count} із 25)',
+  'lumen.swipe.favoriteTitlesLabel': 'улюблені назви',
+  'lumen.swipe.firstSeason': 'Перший сезон',
+  'lumen.swipe.fromYear': 'Від року',
+  'lumen.swipe.fullHistory': 'Уся історія',
+  'lumen.swipe.genreSubject': 'Жанр або тема',
+  'lumen.swipe.historySaveError':
+    'Запит створено, але не вдалося зберегти його в історії розділу «Гортати».',
+  'lumen.swipe.invalidYearRange':
+    'Початковий рік не може бути пізнішим за кінцевий.',
+  'lumen.swipe.loadMore': 'Завантажити ще рекомендації',
+  'lumen.swipe.loading': 'Завантажуємо розділ «Гортати»…',
+  'lumen.swipe.loadingFavorites': 'Завантажуємо улюблені назви…',
+  'lumen.swipe.loadingRecommendations': 'Завантажуємо рекомендації…',
+  'lumen.swipe.magazineCatalog': 'Каталог журналів',
+  'lumen.swipe.minimumRating': 'Мінімальна оцінка',
+  'lumen.swipe.noCategories': 'Немає доступних категорій рекомендацій.',
+  'lumen.swipe.noFavorites':
+    'Немає доступних назв із вашої бібліотеки чи запитів.',
+  'lumen.swipe.noFilteredTitles':
+    'На цій сторінці більше немає назв, що відповідають вибраним фільтрам.',
+  'lumen.swipe.noRecommendations': 'У цій добірці більше немає рекомендацій.',
+  'lumen.swipe.pass': 'Пропустити',
+  'lumen.swipe.pcVariant': 'Версія для ПК',
+  'lumen.swipe.preferences': 'Налаштування розділу «Гортати»',
+  'lumen.swipe.preferencesSaveError':
+    'Не вдалося зберегти налаштування розділу «Гортати».',
+  'lumen.swipe.preferencesSaved': 'Налаштування розділу «Гортати» збережено.',
+  'lumen.swipe.previousDecisions': 'попередні рішення',
+  'lumen.swipe.publicCatalog': 'Публічний каталог',
+  'lumen.swipe.publisher': 'Видавець',
+  'lumen.swipe.ratedTitles': 'Оцінені назви',
+  'lumen.swipe.recommendationSources': 'Джерела рекомендацій',
+  'lumen.swipe.recommendations': 'рекомендації',
+  'lumen.swipe.request': 'Запросити',
+  'lumen.swipe.requestAnyway': 'Усе одно запросити',
+  'lumen.swipe.requestPreferences': 'налаштування запитів',
+  'lumen.swipe.requestedTitle': 'Запит на «{title}» надіслано.',
+  'lumen.swipe.resetFilters': 'Скинути фільтри',
+  'lumen.swipe.savePreferences': 'Зберегти налаштування розділу «Гортати»',
+  'lumen.swipe.searchDeck': 'Пошук у добірці',
+  'lumen.swipe.searchTitles': 'Пошук за назвою',
+  'lumen.swipe.selectedFavorites': 'Вибрані улюблені назви',
+  'lumen.swipe.seriesRequestDefault': 'Типовий параметр запиту на серіал',
+  'lumen.swipe.shortcutHelp':
+    'Перемістіть фокус сюди, щоб скористатися клавіатурою. Стрілка ліворуч пропускає, праворуч — надсилає запит, угору — позначає як переглянуте або прочитане. Backspace скасовує останню дію.',
+  'lumen.swipe.shortcuts': 'Клавіші для гортання',
+  'lumen.swipe.streamingPolicy': 'Правила запитів для стримінгу',
+  'lumen.swipe.targetSystem': 'Цільова система',
+  'lumen.swipe.tasteNotes': 'Нотатки про вподобання',
+  'lumen.swipe.title': 'Гортати',
+  'lumen.swipe.toYear': 'До року',
+  'lumen.swipe.trackedMagazines': 'Відстежувані журнали',
+  'lumen.swipe.unavailable':
+    'Гортання недоступне для вашого облікового запису. Зверніться до адміністратора.',
+  'lumen.swipe.undoDecision': 'Скасувати останнє рішення',
+  'lumen.swipe.updateError': 'Не вдалося оновити гортання. Спробуйте ще раз.',
+  'lumen.swipe.viewHistory': 'Переглянути історію гортання',
+  'lumen.adult.bookmarkedService': 'Сервіс у закладках',
+  'lumen.adult.serverFilter': 'Сервіс',
+  'lumen.adult.allServices': 'Усі',
+  'lumen.adult.sceneLoadFailed': 'Не вдалося завантажити цю сцену',
+  'lumen.adult.quota': 'Квота запитів на вміст для дорослих',
+  'lumen.adult.quotaLoadFailure':
+    'Не вдалося завантажити квоту запитів на вміст для дорослих.',
+  'lumen.adult.quotaLoading':
+    'Перевіряємо квоту запитів на вміст для дорослих…',
+  'lumen.adult.quotaReached': 'Вичерпано квоту запитів на вміст для дорослих.',
+  'lumen.adult.quotaRemaining':
+    'Доступні запити на вміст для дорослих: {remaining} із {limit}.',
+  'lumen.adult.quotaPeriod': 'Період дії квоти (у днях): {days}.',
+  'lumen.adult.recheckQuota': 'Перевірити квоту ще раз',
+  'lumen.adult.requestTitle': 'Запросити сцену для дорослих',
+  'lumen.adult.requestBackendFailure':
+    'Не вдалося обробити запит на вміст для дорослих.',
+  'lumen.adult.requestFailure':
+    'Не вдалося надіслати запит на вміст для дорослих.',
+  'lumen.adult.requestSubmitted': 'Запит на вміст для дорослих надіслано.',
+  'lumen.comics.title': 'Комікси й манґа',
+  'lumen.comics.guidance':
+    'Надішліть запит на серію манґи чи коміксів. Нові томи й випуски додаватимуться в міру виходу. Манґа додаватиметься в англомовному виданні, якщо ви не виберете інше.',
+  'lumen.comics.search': 'Шукати комікси й манґу…',
+  'lumen.comics.catalogue': 'Каталог коміксів',
+  'lumen.comics.type': 'Тип',
+  'lumen.comics.all': 'Усі',
+  'lumen.comics.manga': 'Манґа',
+  'lumen.comics.library': 'Бібліотека',
+  'lumen.comics.inLibrary': 'У бібліотеці',
+  'lumen.comics.notYet': 'Ще немає',
+  'lumen.comics.sort': 'Сортування',
+  'lumen.comics.status': 'Стан',
+  'lumen.comics.any': 'Будь-який',
+  'lumen.comics.ongoing': 'Триває',
+  'lumen.comics.finished': 'Завершено',
+  'lumen.comics.searchCatalogue': 'Пошук у каталозі коміксів',
+  'lumen.comics.catalogueFilters': 'Фільтри каталогу коміксів',
+  'lumen.comics.back': 'Назад до коміксів і манґи',
+  'lumen.comics.yourLibrary': 'Ваші комікси й манґа',
+  'lumen.comics.seeAll': 'Переглянути все',
+  'lumen.comics.trendingManga': 'Манґа в тренді',
+  'lumen.comics.newManga': 'Нова манґа',
+  'lumen.comics.western': 'Західні комікси',
+  'lumen.comics.indexedOf': 'Проіндексовано томів: {indexed} із {expected}.',
+  'lumen.comics.indexed': 'Проіндексовано томів: {indexed}.',
+  'lumen.comics.checkAgain': 'Перевірити ще раз',
+  'lumen.comics.noComics': 'Коміксів не знайдено',
+  'lumen.comics.tryFilters':
+    'Спробуйте інші фільтри або перевірте, чи завершилося індексування каталогу.',
+  'lumen.comics.libraryEmpty': 'У бібліотеці поки нічого немає',
+  'lumen.comics.requestSeries': 'Подайте запит на серію, і вона з’явиться тут.',
+  'lumen.comics.allOwned': 'Усе це вже є у вашій бібліотеці',
+  'lumen.comics.tryGenre': 'Спробуйте інший жанр або виберіть «Усі».',
+  'lumen.comics.cataloguing': 'Каталогізація західних коміксів ще триває',
+  'lumen.comics.cataloguingHint':
+    'SeerrNG зчитує каталог ComicVine у фоновому режимі. Тим часом ви можете знайти серію через пошук.',
+  'lumen.comics.nothingHere': 'Тут нічого немає',
+  'lumen.comics.sort.popular': 'За популярністю',
+  'lumen.comics.sort.trending': 'У тренді',
+  'lumen.comics.sort.newest': 'Спочатку найновіші',
+  'lumen.comics.sort.title': 'За назвою',
+  'lumen.comics.sort.issues': 'За кількістю випусків',
+  'lumen.comics.libraryGrid': 'У вашій бібліотеці',
+  'lumen.comics.notYetGrid': 'Ще немає у вашій бібліотеці',
+  'lumen.comics.keyHelp':
+    'Адміністратор може додати ключ у SeerrNG у розділі «Налаштування › Загальні». Ви й далі можете переглядати манґу.',
+  'lumen.comics.popularManga': 'Популярна манґа',
+  'lumen.bookRecommendations.noToken':
+    'Додайте токен API Hardcover до списку Hardcover у своєму профілі.',
+  'lumen.bookRecommendations.scope':
+    'Ваш токен Hardcover має надавати дозвіл на читання стрічок рекомендацій.',
+  'lumen.bookRecommendations.rejected': 'Hardcover відхилив ваш токен API.',
+  'lumen.bookRecommendations.unavailable': 'Рекомендації Hardcover недоступні.',
+  'lumen.bookRecommendations.standalones': 'Лише книжки поза серіями',
+  'lumen.bookRecommendations.firstInSeries':
+    'Книжки поза серіями та перші книжки серій',
+  'lumen.bookRecommendations.lessPopular': 'Менш відомі знахідки',
+  'lumen.bookRecommendations.title': 'Книжкові рекомендації',
+  'lumen.bookRecommendations.feeds': 'стрічки рекомендацій',
+  'lumen.bookRecommendations.feedsHeading': 'Стрічки Hardcover',
+  'lumen.bookRecommendations.yours': 'Ваші',
+  'lumen.bookRecommendations.featured': 'Добірка',
+  'lumen.bookRecommendations.popular': 'Популярні',
+  'lumen.bookRecommendations.likes': 'Вподобань: {count}',
+  'lumen.bookRecommendations.showBooksFor': 'Показати книжки: {title}',
+  'lumen.bookRecommendations.showBooks': 'Показати книжки',
+  'lumen.bookRecommendations.feedUnavailable':
+    'Ця стрічка рекомендацій недоступна.',
+  'lumen.bookRecommendations.refreshFeeds': 'Оновити стрічки',
+  'lumen.bookRecommendations.clearFeed': 'Скинути вибір стрічки',
+  'lumen.bookRecommendations.noFeeds': 'Стрічок рекомендацій не знайдено.',
+  'lumen.bookRecommendations.onlyAuthors': 'Лише ці автори',
+  'lumen.bookRecommendations.commaNames': 'Імена через кому',
+  'lumen.bookRecommendations.excludeAuthors': 'Виключити цих авторів',
+  'lumen.bookRecommendations.format': 'Формат',
+  'lumen.bookRecommendations.ebook': 'Електронна книжка',
+  'lumen.bookRecommendations.audiobook': 'Аудіокнига',
+  'lumen.bookRecommendations.applyFilters': 'Застосувати фільтри',
+  'lumen.bookRecommendations.showingBooks': 'Показано {shown} із {total}.',
+  'lumen.bookRecommendations.noBooksMatch':
+    'Жодна книжка не відповідає цим фільтрам.',
+  'lumen.bookRecommendations.moreLike': 'Більше схожих',
+  'lumen.bookRecommendations.lessLike': 'Менше схожих',
+  'lumen.bookRecommendations.openBook': 'Відкрити книжку',
+  'lumen.bookRecommendations.createHeading': 'Створити стрічку рекомендацій',
+  'lumen.bookRecommendations.titleField': 'Назва',
+  'lumen.bookRecommendations.mood': 'Настрій (необов’язково)',
+  'lumen.bookRecommendations.description': 'Опис (необов’язково)',
+  'lumen.bookRecommendations.genresInclude': 'Включити жанри',
+  'lumen.bookRecommendations.commaGenres': 'Жанри через кому',
+  'lumen.bookRecommendations.genresAvoid': 'Виключити жанри',
+  'lumen.bookRecommendations.seriesPosition': 'Порядок у серії',
+  'lumen.bookRecommendations.anyPosition': 'Будь-яке місце в серії',
+  'lumen.bookRecommendations.firstOrStandalone':
+    'Книжки поза серіями й перші в серіях',
+  'lumen.bookRecommendations.preferLessPopular':
+    'Надавати перевагу менш популярним книжкам',
+  'lumen.bookRecommendations.createOnHardcover': 'Створити в Hardcover',
+  'lumen.bookRecommendations.created': 'Стрічку рекомендацій створено.',
+  'lumen.bookRecommendations.loadError': 'Не вдалося завантажити цю стрічку.',
+  'lumen.bookRecommendations.noMatch': 'У каталозі не знайдено збігів.',
+  'lumen.bookRecommendations.openError': 'Не вдалося знайти цю книжку.',
+  'lumen.bookRecommendations.createError': 'Не вдалося створити стрічку.',
+  'lumen.comicDetail.cancelled': 'Скасовано',
+  'lumen.comicDetail.chooseEdition': 'Виберіть видання',
+  'lumen.comicDetail.comic': 'Комікс',
+  'lumen.comicDetail.comicLanguageEdition': 'Комікс, мова видання: {language}',
+  'lumen.comicDetail.downloadProgress': 'Перебіг завантаження',
+  'lumen.comicDetail.edition': 'Видання',
+  'lumen.comicDetail.editionCount': 'Видань: {count}',
+  'lumen.comicDetail.editionLookupFailed':
+    'Зараз не вдалося знайти видання. Спробуйте ще раз за хвилину.',
+  'lumen.comicDetail.editions': 'Видання',
+  'lumen.comicDetail.configuredRootFolder': 'Налаштована типова папка ({path})',
+  'lumen.comicDetail.defaultService': 'Типовий сервіс ({name})',
+  'lumen.comicDetail.finished': 'Завершено',
+  'lumen.comicDetail.inLibrary': 'У бібліотеці',
+  'lumen.comicDetail.issue': 'Випуск',
+  'lumen.comicDetail.issueCount': 'Випусків: {count}',
+  'lumen.comicDetail.issueUnit': 'випуск',
+  'lumen.comicDetail.issueUnitPlural': 'випусків',
+  'lumen.comicDetail.issues': 'Випуски',
+  'lumen.comicDetail.lookingUpEditions': 'Шукаємо видання…',
+  'lumen.comicDetail.manga': 'Манґа',
+  'lumen.comicDetail.mangaLanguageEdition': 'Манґа, мова видання: {language}',
+  'lumen.comicDetail.noComicService':
+    'Сервіс коміксів не налаштовано. Запити на комікси недоступні.',
+  'lumen.comicDetail.quota': 'ліміт запитів на комікси',
+  'lumen.comicDetail.quotaLoadFailure':
+    'Не вдалося завантажити ліміти запитів на комікси.',
+  'lumen.comicDetail.quotaReached': 'Ви вичерпали ліміт запитів на комікси.',
+  'lumen.comicDetail.quotaRemaining':
+    'Залишилося запитів на комікси: {remaining} з {limit}.',
+  'lumen.comicDetail.quotaPeriod': 'Період дії ліміту (у днях): {days}.',
+  'lumen.comicDetail.quotaLoading': 'Перевіряємо ліміт запитів на комікси…',
+  'lumen.comicDetail.recheckQuota': 'Перевірити ліміт ще раз',
+  'lumen.comicDetail.confirmRequestTitle': 'Запит на комікс',
+  'lumen.comicDetail.confirmRequestHelp':
+    'Перевірте ліміт запитів на комікси й підтвердьте цей запит.',
+  'lumen.comicDetail.noComicVineEdition':
+    'У ComicVine ще немає жодного видання цієї серії, тому запит на неї подати не можна.',
+  'lumen.comicDetail.noEdition': 'Поки немає видання для запиту',
+  'lumen.comicDetail.onHiatus': 'На паузі',
+  'lumen.comicDetail.oneIssue': '1 випуск',
+  'lumen.comicDetail.oneVolume': '1 том',
+  'lumen.comicDetail.ongoing': 'Продовжує виходити',
+  'lumen.comicDetail.publisher': 'Видавець',
+  'lumen.comicDetail.readInKavita': 'Читати в Kavita',
+  'lumen.comicDetail.recommended': 'Рекомендоване',
+  'lumen.comicDetail.requestEdition': 'Запит · {edition}',
+  'lumen.comicDetail.requestFailed': 'Не вдалося надіслати запит',
+  'lumen.comicDetail.requestOptionsHelp':
+    'Виберіть сервіс коміксів, а для Kapowarr — ще й кореневу папку.',
+  'lumen.comicDetail.requestOptionsTitle': 'Параметри запиту на комікс',
+  'lumen.comicDetail.requestManga': 'Запросити манґу',
+  'lumen.comicDetail.requestSeries': 'Запросити серію',
+  'lumen.comicDetail.serviceFailure':
+    'Запит надіслано, але сервіс коміксів відхилив його під час обробки.',
+  'lumen.comicDetail.service': 'Сервіс коміксів',
+  'lumen.comicDetail.serviceLoadFailure':
+    'Не вдалося завантажити параметри сервісів коміксів. Для запиту буде використано типовий сервіс.',
+  'lumen.comicDetail.rootFolder': 'Коренева папка Kapowarr',
+  'lumen.comicDetail.submitRequest': 'Надіслати запит',
+  'lumen.comicDetail.started': 'Початок випуску',
+  'lumen.comicDetail.status': 'Статус',
+  'lumen.comicDetail.theIssues': 'випуски',
+  'lumen.comicDetail.theVolumes': 'томи',
+  'lumen.comicDetail.thisComic': 'цей комікс',
+  'lumen.comicDetail.type': 'Тип',
+  'lumen.comicDetail.volUnit': 'т.',
+  'lumen.comicDetail.volume': 'Том',
+  'lumen.comicDetail.volumeCount': 'Томів: {count}',
+  'lumen.comicDetail.volumeUnitPlural': 'т.',
+  'lumen.comicDetail.volumes': 'Томи',
+  'lumen.readerShelf.manage': 'Керувати полицею для читання',
+  'lumen.readerShelf.title': 'Полиця для читання',
+  'lumen.readerShelf.connections': 'підключення до сервісів читання',
+  'lumen.readerShelf.shelves': 'полиці для читання',
+  'lumen.readerShelf.loading': 'Завантаження налаштувань читання…',
+  'lumen.readerShelf.description':
+    'Створіть полицю, яка оновлюватиметься, коли до бібліотеки сервісу читання додаватимуться видання, що відповідають критеріям.',
+  'lumen.readerShelf.service': 'Сервіс читання',
+  'lumen.readerShelf.shareUsers':
+    'Поділитися з іншими користувачами сервісу читання',
+  'lumen.readerShelf.visibilityLocked':
+    'У BookOrbit після створення полиці не можна змінити її видимість.',
+  'lumen.readerShelf.syncKobo': 'Синхронізувати з Kobo',
+  'lumen.readerShelf.saved': 'Полицю для читання збережено',
+  'lumen.readerShelf.confirmedCount': 'Підтверджено позицій: {count}.',
+  'lumen.readerShelf.previewCount':
+    'Збігів за попереднім переглядом: {count}. Сервіс читання ще не підтвердив остаточну кількість.',
+  'lumen.readerShelf.openProvider': 'Відкрити {provider}',
+  'lumen.readerShelf.createShelf': 'Створити полицю',
+  'lumen.readerShelf.saveUpdates': 'Зберегти зміни полиці',
+  'lumen.readerShelf.currentMatches': 'Поточні збіги: {count}',
+  'lumen.readerShelf.createEmpty':
+    'Створити порожню полицю для майбутніх збігів',
+  'lumen.readerShelf.previewMatches': 'Переглянути збіги',
+  'lumen.readerShelf.close': 'Закрити',
+  'lumen.readerShelf.configure': 'Налаштувати доставку на читалку',
+  'lumen.readerShelf.saveFailed': 'Не вдалося зберегти полицю читалки.',
+  'lumen.readerShelf.previewFailed':
+    'Не вдалося перевірити бібліотеку читалки.',
+  'lumen.magazines.title': 'Журнали',
+  'lumen.magazines.searchResultsGuidance':
+    'Результати пошуку. Надішліть запит на журнал, щоб отримувати нові випуски.',
+  'lumen.magazines.publicGuidance': 'Шукайте журнали за назвою в Google Books.',
+  'lumen.magazines.trackedGuidance': 'Журнали, які відстежує бібліотека.',
+  'lumen.magazines.search': 'Пошук журналів…',
+  'lumen.magazines.catalogue': 'Каталог журналів',
+  'lumen.magazines.trackedTitles': 'Відстежувані журнали',
+  'lumen.magazines.publicCatalogue': 'Публічний каталог',
+  'lumen.magazines.suggestedSearches': 'Підказки для пошуку журналів',
+  'lumen.magazines.requestedTitle': 'Запит на «{title}» надіслано',
+  'lumen.magazines.requestTitle': 'Запросити «{title}»',
+  'lumen.magazines.magazines': 'журнали',
+  'lumen.magazines.noResults': 'Журналів не знайдено',
+  'lumen.magazines.noTracked': 'Журналів поки немає',
+  'lumen.magazines.tryFullTitle': 'Спробуйте ввести повну назву журналу.',
+  'lumen.magazines.searchToRequest':
+    'Знайдіть журнал за назвою, щоб надіслати запит.',
+  'lumen.magazines.thisMagazine': 'цей журнал',
+  'lumen.magazines.requestMagazine': 'Запросити журнал',
+  'lumen.magazines.issueCount': 'Випусків: {count}',
+  'lumen.magazines.issuesInLibrary': 'Випусків у бібліотеці: {count}',
+  'lumen.magazines.notYet': 'Ще ні',
+  'lumen.magazines.latestIssue': 'Останній випуск',
+  'lumen.magazines.source': 'Джерело',
+  'lumen.bookGrouping.author': 'Автор',
+  'lumen.bookGrouping.bibliography': 'Бібліографія',
+  'lumen.bookGrouping.bibliographyPages': 'Сторінки бібліографії',
+  'lumen.bookGrouping.previous': 'Назад',
+  'lumen.bookGrouping.next': 'Далі',
+  'lumen.bookGrouping.format': 'Формат',
+  'lumen.bookGrouping.ebooks': 'Електронні книжки',
+  'lumen.bookGrouping.audiobooks': 'Аудіокниги',
+  'lumen.bookGrouping.firstPublished': 'Перша публікація',
+  'lumen.bookGrouping.before1970': 'До 1970 року',
+  'lumen.bookGrouping.subject': 'Тема',
+  'lumen.bookGrouping.minimumRating': 'Мінімальна оцінка',
+  'lumen.bookGrouping.language': 'Мова',
+  'lumen.bookGrouping.filters': 'Фільтри книжкової серії',
+  'lumen.bookGrouping.any': 'Будь-яка',
+  'lumen.bookGrouping.clearFilters': 'Скинути фільтри',
+  'lumen.bookGrouping.booksInSeries': 'Книжки цієї серії',
+  'lumen.bookGrouping.noFilterMatches':
+    'Немає книжок, що відповідають цим фільтрам.',
+  'lumen.bookGrouping.noBooks': 'Книжок не знайдено.',
+  'lumen.bookGrouping.bookSeries': 'Книжкова серія',
+  'lumen.bookGrouping.bookCountOne': '1 книжка',
+  'lumen.bookGrouping.bookCount': 'Книжок: {count}',
+  'lumen.patches.title': 'Переклади й модифікації',
+  'lumen.patches.filteredContext':
+    'Показано проєкти для вибраної гри й консолі.',
+  'lumen.patches.browseAll': 'Переглянути всі проєкти',
+  'lumen.patches.searchTitles': 'Пошук за назвою',
+  'lumen.patches.kind': 'Тип',
+  'lumen.patches.anyKind': 'Будь-який тип',
+  'lumen.patches.kind.translation': 'Переклади',
+  'lumen.patches.kind.hack': 'Модифікації ROM',
+  'lumen.patches.kind.improvement': 'Поліпшення',
+  'lumen.patches.language': 'Мова',
+  'lumen.patches.anyLanguage': 'Будь-яка мова',
+  'lumen.patches.completeOnly': 'Лише завершені проєкти',
+  'lumen.patches.applyFilters': 'Застосувати фільтри',
+  'lumen.patches.catalog': 'каталог патчів',
+  'lumen.patches.loadingProjects': 'Завантаження проєктів…',
+  'lumen.patches.catalogUnavailable':
+    'Цей екземпляр SeerrNG не зміг завантажити каталог патчів ROMarrNG.',
+  'lumen.patches.noMatches': 'Відповідних проєктів не знайдено.',
+  'lumen.patches.invalidCatalogResponse':
+    'Некоректна відповідь каталогу патчів.',
+  'lumen.patches.status.complete': 'Завершено',
+  'lumen.patches.status.partial': 'Частково завершено',
+  'lumen.patches.status.in-progress': 'У роботі',
+  'lumen.patches.status.abandoned': 'Покинуто',
+  'lumen.patches.status.unknown': 'Ступінь завершеності невідомий',
+  'lumen.patches.latestVersion': 'Найновіша версія: {version}',
+  'lumen.patches.chooseVersion': 'Вибрати версію',
+  'lumen.patches.openGame': 'Відкрити гру',
+  'lumen.patches.pages': 'Сторінки каталогу патчів',
+  'lumen.patches.firstPage': 'Перша сторінка',
+  'lumen.patches.nextPage': 'Наступна сторінка',
+  'lumen.patches.invalidProjectResponse':
+    'Некоректна відповідь із даними про проєкт патча.',
+  'lumen.patches.waitingApproval': 'Очікує на схвалення',
+  'lumen.patches.requested': 'Запит на патч надіслано',
+  'lumen.patches.requestFailed': 'Не вдалося надіслати запит на цей патч',
+  'lumen.patches.project': 'Проєкт патча',
+  'lumen.patches.browse': 'Огляд патчів',
+  'lumen.patches.notFound': 'Проєкт патча не знайдено.',
+  'lumen.patches.loadingProject': 'Завантаження проєкту патча…',
+  'lumen.patches.version': 'Версія патча',
+  'lumen.patches.chooseVersionOption': 'Виберіть версію',
+  'lumen.patches.gameType': 'Тип ігор',
+  'lumen.patches.retroGames': 'Ретроігри',
+  'lumen.patches.modernGames': 'Сучасні ігри',
+  'lumen.patches.system': 'Платформа',
+  'lumen.patches.chooseSystem': 'Виберіть платформу',
+  'lumen.patches.versionRemoved':
+    'Цієї версії патча більше немає в списку. Виберіть іншу версію.',
+  'lumen.patches.baseUnavailable': 'Потрібна ревізія базової гри недоступна.',
+  'lumen.patches.gameIdentityUnavailable':
+    'Цей проєкт не має підтримуваного ідентифікатора гри в каталозі.',
+  'lumen.patches.gameMismatch': 'Каталог повернув іншу базову гру.',
+  'lumen.patches.associatedGame': 'пов’язана гра',
+  'lumen.patches.noCompatibleSystem':
+    'Для цього типу ігор не знайдено сумісної платформи.',
+  'lumen.patches.systemIncompatible':
+    'Вибрана консоль несумісна з цим патчем. Виберіть сумісну платформу.',
+  'lumen.patches.keepOriginal': 'Зберегти оригінал',
+  'lumen.patches.requestPatch': 'Запросити патч',
+  'lumen.patches.requestHistory': 'Історія запитів',
+  'lumen.curatedCollection.albums': 'альбоми',
+  'lumen.curatedCollection.series': 'серіали',
+  'lumen.curatedCollection.blocklistResult':
+    'Додано до списку блокування: {added}. Не вдалося додати: {failed}.',
+  'lumen.curatedCollection.blocklistCollection': 'Заблокувати колекцію',
+  'lumen.curatedCollection.blocklistConfirmTitle':
+    'Додати цю колекцію до списку блокування?',
+  'lumen.curatedCollection.blocklistConfirmBody':
+    'Нові запити буде заблоковано для позицій цієї колекції, які можна додати до списку блокування ({noun}: {count}).',
+  'lumen.curatedCollection.releaseType': 'Тип релізу',
+  'lumen.curatedCollection.genre': 'Жанр',
+  'lumen.curatedCollection.releaseYear': 'Рік випуску',
+  'lumen.curatedCollection.unknown': 'Невідомо',
+  'lumen.curatedCollection.releases': 'Релізи',
+  'lumen.curatedCollection.filters': 'Фільтри колекції',
+  'lumen.curatedCollection.any': 'Будь-який',
+  'lumen.curatedCollection.clearFilters': 'Скинути фільтри',
+  'lumen.curatedCollection.noReleaseMatches':
+    'Жоден реліз не відповідає цим фільтрам.',
+  'lumen.curatedCollection.noReleases':
+    'У цій колекції немає доступних релізів.',
+  'lumen.curatedCollection.refreshFailed':
+    'Не вдалося оновити дані про доступність колекції.',
+  'lumen.curatedCollection.discography': 'Дискографія',
+  'lumen.curatedCollection.seriesCollection': 'Колекція серіалів',
+  'lumen.curatedCollection.thisCollection': 'ця колекція',
+  'lumen.curatedCollection.loading': 'Завантаження колекції…',
+  'lumen.curatedCollection.releasesLower': 'релізи',
+  'lumen.curatedCollection.memberCount': '{count} {noun}',
+  'lumen.curatedCollection.watchTrailer': 'Дивитися трейлер',
+  'lumen.curatedCollection.backToAlbum': 'Назад до альбому',
+  'lumen.curatedCollection.checkingAvailability': 'Перевірка доступності…',
+  'lumen.curatedCollection.refreshAvailability': 'Оновити дані про доступність',
+  'lumen.curatedCollection.seriesInCollection': 'Серіали в цій колекції',
+  'lumen.curatedCollection.noTitles':
+    'У цій колекції немає доступних матеріалів.',
+  'lumen.curatedCollection.notFound': 'Колекцію не знайдено.',
+  'lumen.collectionServer.add': 'Додати на медіасервер',
+  'lumen.collectionServer.remove': 'Видалити з медіасервера',
+  'lumen.collectionServer.addTitle': 'Додати колекцію на медіасервер',
+  'lumen.collectionServer.removeTitle': 'Видалити колекцію з медіасервера',
+  'lumen.collectionServer.verified':
+    'Перевірено бібліотек: {verified} з {count}.',
+  'lumen.collectionServer.verifyFailed':
+    'Не вдалося підтвердити зміну в колекції.',
+  'lumen.collectionServer.availableCount': 'Доступно: {count}',
+  'lumen.collectionServer.done': 'Готово',
+  'lumen.collectionServer.cancel': 'Скасувати',
+  'lumen.musicCollectionRequests.submitFailed':
+    'Не вдалося надіслати запити на музику.',
+  'lumen.musicCollectionRequests.title': 'Запитати релізи',
+  'lumen.musicCollectionRequests.services': 'музичні сервіси',
+  'lumen.musicCollectionRequests.loadingServices':
+    'Завантаження музичних сервісів…',
+  'lumen.musicCollectionRequests.noServices':
+    'Не налаштовано жодного сервісу для запитів на музику.',
+  'lumen.musicCollectionRequests.result':
+    'Запитано: {requested}, пропущено: {skipped}, не вдалося запитати: {failed}.',
+  'lumen.musicCollectionRequests.quality': 'Якість',
+  'lumen.musicCollectionRequests.unavailable':
+    'Доступно в цій якості або внесено до списку блокування',
+  'lumen.musicCollectionRequests.selected': 'Вибрано: {count} з {limit}',
+  'lumen.musicCollectionRequests.submit': 'Запитати вибрані релізи',
+  'lumen.musicCollectionRequests.close': 'Закрити',
+  'lumen.tvCollectionRequests.sessionChanged': 'Сеанс змінився',
+  'lumen.tvCollectionRequests.requestFailed': 'Не вдалося виконати запит',
+  'lumen.tvCollectionRequests.title': 'Запитати серіали',
+  'lumen.tvCollectionRequests.result':
+    'Запитано: {requested}, не вдалося запитати: {failed}.',
+  'lumen.tvCollectionRequests.quality': 'Якість',
+  'lumen.tvCollectionRequests.quota': 'ліміт запитів',
+  'lumen.tvCollectionRequests.loadingQuota': 'Завантаження ліміту запитів…',
+  'lumen.tvCollectionRequests.loadingSeries': 'Завантаження серіалів…',
+  'lumen.tvCollectionRequests.noMatches':
+    'Жоден серіал не відповідає цим фільтрам.',
+  'lumen.tvCollectionRequests.clearSelection': 'Скасувати вибір',
+  'lumen.tvCollectionRequests.selectAll': 'Вибрати все',
+  'lumen.tvCollectionRequests.detailsUnavailable':
+    'Відомості про серіал недоступні',
+  'lumen.tvCollectionRequests.tvdbMatch':
+    'Надішліть окремий запит, щоб вибрати відповідний запис у TVDB',
+  'lumen.tvCollectionRequests.requestableOne':
+    'Доступний для запиту {count} сезон',
+  'lumen.tvCollectionRequests.requestableMany':
+    'Сезонів, доступних для запиту: {count}',
+  'lumen.tvCollectionRequests.noneRequestable':
+    'Немає сезонів, доступних для запиту',
+  'lumen.tvCollectionRequests.retryDetails':
+    'Повторити завантаження відомостей',
+  'lumen.tvCollectionRequests.selectedOne': 'Вибрано {count} сезон',
+  'lumen.tvCollectionRequests.selectedMany': 'Вибрано сезонів: {count}',
+  'lumen.tvCollectionRequests.quotaExceeded': 'Перевищено ліміт запитів',
+  'lumen.tvCollectionRequests.requesting': 'Надсилання запитів…',
+  'lumen.tvCollectionRequests.requestAnyway': 'Усе одно надіслати ({count})',
+  'lumen.tvCollectionRequests.submit': 'Запросити вибрані серіали',
+  'lumen.tvCollectionRequests.close': 'Закрити',
+  'lumen.people.unknown': 'Невідома особа',
+  'lumen.people.credits': 'Фільмографія',
+  'lumen.people.cast': 'Акторський склад',
+  'lumen.people.crew': 'Знімальна група',
+  'lumen.people.mediaType': 'Тип медіа',
+  'lumen.people.all': 'Усі',
+  'lumen.people.movies': 'Фільми',
+  'lumen.people.series': 'Серіали',
+  'lumen.people.sortCredits': 'Сортувати фільмографію',
+  'lumen.people.votes': 'Кількість голосів',
+  'lumen.people.popularity': 'Популярність',
+  'lumen.people.releaseDate': 'Дата виходу',
+  'lumen.people.rating': 'Оцінка',
+  'lumen.people.title': 'Назва',
+  'lumen.people.zToA': 'Я–А',
+  'lumen.people.newest': 'Спочатку найновіші',
+  'lumen.people.highToLow': 'За спаданням',
+  'lumen.people.aToZ': 'А–Я',
+  'lumen.people.oldest': 'Спочатку найдавніші',
+  'lumen.people.lowToHigh': 'За зростанням',
+  'lumen.people.noMatchingCredits': 'У фільмографії немає збігів.',
+  'lumen.people.submitted': 'Надіслано: {count}',
+  'lumen.people.skipped': 'Пропущено: {count}',
+  'lumen.people.failed': 'З помилкою: {count}',
+  'lumen.people.unconfirmed': 'Не підтверджено: {count}',
+  'lumen.people.notSubmitted': 'Не надіслано: {count}',
+  'lumen.people.requestAllMovies': 'Запросити всі фільми',
+  'lumen.people.requestMoviesBy': 'Запросити фільми за участю {name}',
+  'lumen.people.requestConfirmation':
+    'SeerrNG перевірить, які з фільмів ({count}) за участю цієї людини можна запросити, і надішле запити на них із вашими типовими налаштуваннями для фільмів.',
+  'lumen.people.requestAll': 'Запросити все',
+  'lumen.people.cancel': 'Скасувати',
+  'lumen.people.notFound': 'Людину не знайдено.',
+  'lumen.people.people': 'Люди',
+  'lumen.people.person': 'Людина',
+  'lumen.people.bornIn': 'Місце народження: {place}',
+  'lumen.people.personDetails': 'відомості про людину',
+  'lumen.people.loadingPerson': 'Завантаження відомостей про людину…',
+  'lumen.people.loadingCredits': 'Завантаження фільмографії…',
+  'lumen.share.readableImage':
+    'Виберіть файл зображення, який можна прочитати.',
+  'lumen.share.imageTooLarge':
+    'Розмір зображення перевищує обмеження сервера на завантаження.',
+  'lumen.share.foundIsbn': 'Знайдено ISBN {isbn}.',
+  'lumen.share.foundIsbnTooLong':
+    'Знайдено ISBN {isbn}. Скоротіть текст, щоб додати цей ISBN.',
+  'lumen.share.noIsbn': 'На цьому зображенні не знайдено штрихкоду ISBN.',
+  'lumen.share.openFailed':
+    'Не вдалося відкрити надісланий вміст. Поділіться ним ще раз або вставте його сюди.',
+  'lumen.share.sharedImageTooLarge':
+    'Розмір надісланого зображення перевищує обмеження на завантаження.',
+  'lumen.share.imageUnavailable':
+    'Розпізнавання зображень недоступне. Ви все ще можете скористатися надісланим текстом.',
+  'lumen.share.imageReadFailed':
+    'Не вдалося прочитати зображення. Показано збіги за текстом.',
+  'lumen.share.readFailed': 'Не вдалося прочитати надісланий вміст.',
+  'lumen.share.requestFailed': 'Не вдалося надіслати запит на «{title}».',
+  'lumen.share.submittedOne': 'Надіслано 1 запит.',
+  'lumen.share.submittedMany': 'Надіслано запитів: {count}.',
+  'lumen.share.streamingPolicy': 'Правила запитів для стримінгових сервісів',
+  'lumen.share.requestAnyway': 'Усе одно запросити',
+  'lumen.share.cancel': 'Скасувати',
+  'lumen.share.title': 'Поділитися',
+  'lumen.share.recognitionSettings': 'налаштування розпізнавання',
+  'lumen.share.disabled':
+    'На цьому сервері вимкнено розпізнавання посилань і списків.',
+  'lumen.share.input': 'Назви, посилання або ISBN',
+  'lumen.share.image': 'Зображення',
+  'lumen.share.removeImage': 'Видалити зображення',
+  'lumen.share.bookFormat': 'Формат книжки',
+  'lumen.share.ebook': 'Електронна книжка',
+  'lumen.share.audiobook': 'Аудіокнига',
+  'lumen.share.findMatches': 'Знайти збіги',
+  'lumen.share.matches': 'Збіги',
+  'lumen.share.noMatches': 'Збігів не знайдено.',
+  'lumen.share.requestSubmitted': 'Запит надіслано',
+  'lumen.share.matchFor': 'Збіг для {input}',
+  'lumen.share.chooseMatch': 'Виберіть збіг',
+  'lumen.share.openTitle': 'Відкрити сторінку',
+  'lumen.share.seriesSeasons': 'Сезони серіалу',
+  'lumen.share.firstSeason': 'Перший сезон',
+  'lumen.share.allSeasons': 'Усі сезони',
+  'lumen.share.requestSelected': 'Запросити вибране ({count})',
+  'lumen.setup.adminGuideOnly':
+    'Лише адміністратори можуть відкрити посібник із налаштування.',
+  'lumen.setup.adminMustFinish': 'Завершити налаштування має адміністратор.',
+  'lumen.setup.allRequestServices': 'Усі сервіси запитів',
+  'lumen.setup.checking': 'Перевірка…',
+  'lumen.setup.checkingLibraries': 'Перевіряємо збережені медіатеки…',
+  'lumen.setup.checkingServices': 'Перевіряємо збережені сервіси…',
+  'lumen.setup.completionUnconfirmed':
+    'Сервер не підтвердив завершення налаштування.',
+  'lumen.setup.configureCategories': 'Налаштувати категорії медіа',
+  'lumen.setup.configureDownloadClients': 'Налаштувати клієнти завантаження',
+  'lumen.setup.configureProwlarr': 'Налаштувати Prowlarr',
+  'lumen.setup.configureRequestServices': 'Налаштувати сервіси запитів',
+  'lumen.setup.configured': 'Налаштовано',
+  'lumen.setup.connectSignIn': 'Підключитися й увійти',
+  'lumen.setup.couldNotContinue': 'Не вдалося продовжити налаштування.',
+  'lumen.setup.downloadClients': 'Клієнти завантаження',
+  'lumen.setup.email': 'Електронна пошта',
+  'lumen.setup.enabledCount': 'Увімкнено: {count}',
+  'lumen.setup.enabledLibraries': 'Увімкнені медіатеки',
+  'lumen.setup.finishSetup': 'Завершити налаштування',
+  'lumen.setup.hostname': 'Ім’я хоста',
+  'lumen.setup.libraryRequired':
+    'Перш ніж завершити налаштування, увімкніть хоча б одну медіатеку.',
+  'lumen.setup.loadingServices': 'Завантажуємо сервіси…',
+  'lumen.setup.mediaServer': 'Медіасервер',
+  'lumen.setup.musicGroup': 'Музика',
+  'lumen.setup.nextStep': 'Наступний крок',
+  'lumen.setup.noServices': 'Жодного сервісу не налаштовано.',
+  'lumen.setup.notConfigured': 'Не налаштовано',
+  'lumen.setup.optionalServices':
+    'Сервіси запитів, клієнти завантаження та Prowlarr необов’язкові.',
+  'lumen.setup.otherGroup': 'Спорт і матеріали для дорослих',
+  'lumen.setup.password': 'Пароль',
+  'lumen.setup.port': 'Порт',
+  'lumen.setup.previousStep': 'Попередній крок',
+  'lumen.setup.prowlarr': 'Prowlarr',
+  'lumen.setup.readingGroup': 'Книжки, аудіокниги, комікси й журнали',
+  'lumen.setup.recommendedFirst':
+    'Спочатку показано сервіси для ввімкнених категорій.',
+  'lumen.setup.returnToAdmin': 'Повернутися до адміністрування',
+  'lumen.setup.reviewRequestServices': 'Перевірити сервіси запитів',
+  'lumen.setup.reviewSetup': 'Перевірити налаштування',
+  'lumen.setup.saveOrDiscardDownloads':
+    'Збережіть або скасуйте зміни в клієнтах завантаження, перш ніж продовжити налаштування.',
+  'lumen.setup.savedDownloadClients': 'збережені клієнти завантаження',
+  'lumen.setup.savedLibraries': 'збережені медіатеки',
+  'lumen.setup.savedProwlarr': 'збережені налаштування Prowlarr',
+  'lumen.setup.savedServiceSettings': 'збережені налаштування {service}',
+  'lumen.setup.serviceGroup': 'Група сервісів',
+  'lumen.setup.setUpSeerrNG': 'Налаштувати SeerrNG',
+  'lumen.setup.setupGuide': 'Посібник із налаштування',
+  'lumen.setup.setupSteps': 'Кроки налаштування',
+  'lumen.setup.showAllOptions': 'Показати всі параметри налаштування',
+  'lumen.setup.signInPlex': 'Увійти через Plex',
+  'lumen.setup.startGuided': 'Почати покрокове налаштування',
+  'lumen.setup.step.categories': 'Категорії медіа',
+  'lumen.setup.step.downloads': 'Клієнти завантаження',
+  'lumen.setup.step.indexer': 'Prowlarr',
+  'lumen.setup.step.libraries': 'Медіатеки медіасервера',
+  'lumen.setup.step.review': 'Перевірка',
+  'lumen.setup.step.services': 'Сервіси запитів',
+  'lumen.setup.unavailable': 'Недоступно',
+  'lumen.setup.urlBase': 'Базовий шлях URL',
+  'lumen.setup.useHttps': 'Використовувати HTTPS',
+  'lumen.setup.username': 'Ім’я користувача',
+  'lumen.setup.videoGroup': 'Фільми й серіали',
+  'lumen.account.themePreset': 'Вбудований шаблон теми',
+  'lumen.account.themePresetPlaceholder': 'Виберіть шаблон',
+  'lumen.account.themePresetHelp':
+    'Коли ви застосовуєте шаблон, він зберігається у вашому обліковому записі. Наявні власні налаштування теми зберігаються й надалі мають пріоритет.',
+  'lumen.account.applyThemePreset': 'Застосувати шаблон теми',
+  'lumen.account.resetThemeOverrides': 'Скинути власні налаштування теми',
+  'lumen.account.themeOverridesReset': 'Власні налаштування теми скинуто.',
+  'lumen.account.external.title': 'Зовнішні списки для запитів',
+  'lumen.account.external.description':
+    'Підключіть публічний список перегляду IMDb або полицю «Хочу прочитати» з Goodreads чи Hardcover. Нові позиції перевіряються щодня, а запити на них надсилаються з урахуванням ваших дозволів і налаштувань схвалення. Якщо синхронізація на сервері недоступна, можна імпортувати CSV-файл, експортований з IMDb.',
+  'lumen.account.external.url': 'URL публічного списку',
+  'lumen.account.external.add': 'Додати список',
+  'lumen.account.external.token': 'Токен API Hardcover',
+  'lumen.account.external.connect': 'Підключити Hardcover',
+  'lumen.account.external.empty': 'Немає підключених зовнішніх списків.',
+  'lumen.account.external.error':
+    'Не вдалося оновити зовнішній список. Спробуйте ще раз.',
+  'lumen.account.external.added': 'Зовнішній список додано.',
+  'lumen.account.external.connected':
+    'Hardcover підключено. Книжок на вашій полиці: {count}.',
+  'lumen.account.external.removed': 'Зовнішній список видалено.',
+  'lumen.account.external.summary':
+    'Синхронізацію завершено: нових запитів — {requested}, уже запитано — {already}, не знайдено — {unmatched}, не вдалося надіслати запит — {failed}.',
+  'lumen.account.external.tooLarge':
+    'Розмір файлу експорту IMDb не має перевищувати 5 МБ.',
+  'lumen.account.external.import': 'Імпортувати CSV з IMDb',
+  'lumen.account.external.sync': 'Синхронізувати зараз',
+  'lumen.account.external.remove': 'Видалити',
+  'lumen.account.external.never': 'Ще не синхронізовано',
+  'lumen.account.external.imdb': 'Список перегляду IMDb',
+  'lumen.account.external.csv': 'Список перегляду IMDb (імпорт CSV)',
+  'lumen.account.external.goodreads': 'Полиця «Хочу прочитати» в Goodreads',
+  'lumen.account.external.hardcover': 'Полиця «Хочу прочитати» в Hardcover',
+  'lumen.account.bookSections.title':
+    'Розділи з книжками й аудіокнижками на головній',
+  'lumen.account.bookSections.description':
+    'Вибирайте, які ряди з книжками й аудіокнижками показувати в «Огляді», приховуйте їх і змінюйте їхній порядок.',
+  'lumen.account.bookSections.add': 'Додати розділ',
+  'lumen.account.bookSections.choose': 'Виберіть розділ',
+  'lumen.account.bookSections.enabled': 'Показувати на головній',
+  'lumen.account.bookSections.up': 'Перемістити вгору',
+  'lumen.account.bookSections.down': 'Перемістити вниз',
+  'lumen.account.bookSections.empty':
+    'Не вибрано жодного розділу. Додайте розділ, щоб показувати книжки в «Огляді».',
+  'lumen.account.bookSections.save': 'Зберегти розділи',
+  'lumen.account.bookSections.saved':
+    'Розділи з книжками на головній збережено.',
+  'lumen.account.bookSections.loadFailure':
+    'Не вдалося завантажити розділи з книжками на головній.',
+  'lumen.account.bookSections.saveFailure':
+    'Не вдалося зберегти розділи з книжками на головній.',
+  'lumen.account.bookSections.mismatch':
+    'Збережений набір розділів не збігається з вибраним. Перевірте поточні налаштування.',
+  'lumen.account.bookSections.option.popular:ebook': 'Популярні книжки',
+  'lumen.account.bookSections.option.new:ebook': 'Нові книжки',
+  'lumen.account.bookSections.option.popular:audiobook': 'Популярні аудіокниги',
+  'lumen.account.bookSections.option.new:audiobook': 'Нові аудіокниги',
+  'lumen.account.bookSections.option.subject:fantasy:ebook': 'Фентезі',
+  'lumen.account.bookSections.option.subject:mystery:ebook': 'Детективи',
+  'lumen.account.bookSections.option.subject:romance:ebook': 'Любовні романи',
+  'lumen.account.bookSections.option.subject:science_fiction:ebook':
+    'Книжки з наукової фантастики',
+  'lumen.account.bookSections.option.subject:history:ebook': 'Книжки з історії',
+  'lumen.account.bookSections.option.subject:biography:ebook':
+    'Біографічні книжки',
+  'lumen.account.bookSections.option.subject:fantasy:audiobook':
+    'Аудіокниги в жанрі фентезі',
+  'lumen.account.bookSections.option.subject:mystery:audiobook':
+    'Детективні аудіокниги',
+  'lumen.account.bookSections.option.subject:romance:audiobook':
+    'Любовні романи в аудіоформаті',
+  'lumen.account.bookSections.option.subject:science_fiction:audiobook':
+    'Науково-фантастичні аудіокниги',
+  'lumen.account.bookSections.option.subject:history:audiobook':
+    'Аудіокниги з історії',
+  'lumen.account.bookSections.option.subject:biography:audiobook':
+    'Біографічні аудіокниги',
+  'lumen.discover.audiobookRequested': 'Запит на «{title}» надіслано.',
+  'lumen.discover.audiobookRequestFailed':
+    'Не вдалося надіслати запит на аудіокнигу.',
+  'lumen.discover.audiobookLoadFailed':
+    'Не вдалося завантажити цей розділ аудіокниг.',
+  'lumen.discover.requesting': 'Надсилання запиту…',
+  'lumen.discover.requested': 'Запит надіслано',
+  'lumen.discover.request': 'Запросити',
+  'lumen.discover.bookSectionsFailed':
+    'Не вдалося завантажити особисті книжкові полиці.',
+  'lumen.tunerr.saveFailed': 'Не вдалося зберегти налаштування Tunerr.',
+  'lumen.software.saveFailed':
+    'Не вдалося зберегти налаштування отримання програм.',
+  'lumen.automaticBlocklist.what':
+    'налаштування автоматичного списку блокування',
+  'lumen.automaticBlocklist.keywordIds':
+    'Ідентифікатори ключових слів TMDB у списку блокування',
+  'lumen.automaticBlocklist.find': 'Знайти ключові слова',
+  'lumen.automaticBlocklist.limit':
+    'Ліміт сторінок на тег або жанр у списку блокування',
+  'lumen.automaticBlocklist.limitHelp': 'Введіть ціле число від 0 до 250.',
+  'lumen.automaticBlocklist.genreWhat': 'жанри',
+  'lumen.music.requestQuotaReached': 'Досягнуто ліміту запитів на музику.',
+  'lumen.music.requestsRemaining':
+    'Залишилося запитів на музику: {remaining} із {limit}.',
+  'lumen.issues.field.releaseDate': 'Дата випуску',
+  'lumen.issues.field.runtime': 'Тривалість',
+  'lumen.issues.field.createdBy': 'Хто створив',
+  'lumen.issues.field.createdDate': 'Дата створення',
+  'lumen.issues.field.description': 'Опис',
+  'lumen.issues.field.type': 'Тип',
+  'lumen.issues.field.affectedSeasons': 'Сезони, яких стосується проблема',
+  'lumen.issues.field.status': 'Статус',
+  'lumen.issues.field.details': 'Подробиці',
+  'lumen.issues.unavailable': 'Недоступно',
+  'lumen.issues.viewDiscussion': 'Переглянути обговорення',
+  'lumen.issues.field.firstPublished': 'Перша публікація',
+  'lumen.issues.field.latestIssue': 'Останній випуск',
+  'lumen.issues.field.pages': 'Сторінки',
+  'lumen.issues.field.issues': 'Проблеми',
+  'lumen.issues.mediaUnavailable': 'Відомості про медіа недоступні',
+  'lumen.availabilitySubscription.subscribe': 'Сповістити, коли з’явиться',
+  'lumen.availabilitySubscription.unsubscribe':
+    'Вимкнути сповіщення про доступність',
+  'lumen.availabilitySubscription.subscribed':
+    'Ви отримаєте сповіщення, коли цей матеріал стане доступним.',
+  'lumen.availabilitySubscription.unsubscribed':
+    'Сповіщення про доступність вимкнено.',
+  'lumen.availabilitySubscription.requestEnded':
+    'На цей матеріал більше немає активного запиту від іншого користувача.',
+  'lumen.availabilitySubscription.updateFailed':
+    'Не вдалося оновити налаштування сповіщень про доступність. Спробуйте ще раз.',
+  'lumen.mediaServerCollections.title': 'Колекції в {server}',
+  'lumen.mediaServerCollections.add': 'Додати до «{name}»',
+  'lumen.mediaServerCollections.remove': 'Вилучити з «{name}»',
+  'lumen.mediaServerCollections.added': 'Додано до «{name}»',
+  'lumen.mediaServerCollections.removed': 'Вилучено з «{name}»',
+  'lumen.mediaServerCollections.updateFailed':
+    'Не вдалося підтвердити зміну в колекції. Перезавантажте й спробуйте ще раз.',
+  'lumen.mediaServerCollections.link':
+    'Спочатку прив’яжіть свій обліковий запис у {server}.',
+  'lumen.mediaServerCollections.permission':
+    'Ваш обліковий запис у {server} не має дозволу на керування колекціями.',
+  'lumen.mediaServerCollections.missing':
+    'Цього серіалу немає в доступній вам бібліотеці {server}.',
+  'lumen.mediaServerCollections.limit':
+    'Список колекцій у {server} завеликий, щоб його можна було безпечно показати.',
+  'lumen.mediaServerCollections.unavailable':
+    'На цьому сервері колекції недоступні.',
+  'lumen.mediaServerCollections.empty':
+    'Спочатку створіть колекцію в {server}.',
+  'lumen.mediaServerCollections.loading': 'Завантаження колекцій…',
+  'lumen.mediaServerCollections.loadFailed':
+    'Не вдалося завантажити або підтвердити колекції.',
+  'lumen.mediaServerCollections.retry': 'Перезавантажити колекції',
+  'lumen.tv.episodeQueue.off': 'Черга епізодів: вимкнено',
+  'lumen.tv.episodeQueue.one': 'Черга епізодів: 1 епізод',
+  'lumen.tv.episodeQueue.many': 'Епізодів у черзі: {count}',
+  'lumen.videoPlayback.open': 'Параметри відтворення',
+  'lumen.videoPlayback.title': 'Відтворити фільм',
+  'lumen.videoPlayback.quality4k': 'Якість відтворення: 4K',
+  'lumen.videoPlayback.qualityHd': 'Якість відтворення: HD',
+  'lumen.videoPlayback.catalog': 'Фільм, доступний для відтворення',
+  'lumen.videoPlayback.catalogFailure':
+    'Не вдалося завантажити матеріал для відтворення',
+  'lumen.videoPlayback.devices': 'Пристрої відтворення',
+  'lumen.videoPlayback.devicesFailure':
+    'Не вдалося завантажити список пристроїв відтворення',
+  'lumen.videoPlayback.retry': 'Спробувати ще раз',
+  'lumen.videoPlayback.unavailable':
+    'У цій якості немає фільму, доступного для відтворення.',
+  'lumen.videoPlayback.loadingDevices':
+    'Завантаження списку пристроїв відтворення…',
+  'lumen.videoPlayback.device': 'Пристрій',
+  'lumen.videoPlayback.chooseDevice': 'Вибрати…',
+  'lumen.videoPlayback.starting': 'Запуск…',
+  'lumen.videoPlayback.playOnDevice': 'Відтворити на пристрої',
+  'lumen.videoPlayback.noDevices':
+    'Немає активних авторизованих пристроїв для відтворення.',
+  'lumen.videoPlayback.deviceFailure':
+    'Не вдалося почати відтворення. Перевірте вибраний пристрій.',
+  'lumen.videoPlayback.playlistFailure':
+    'Не вдалося створити список відтворення.',
+  'lumen.videoPlayback.started': 'Відтворення почалося на пристрої {device}.',
+  'lumen.videoPlayback.playlistWarning':
+    'Новий список відтворення замінить список «Поточна добірка» на медіасервері.',
+  'lumen.videoPlayback.creating': 'Створення…',
+  'lumen.videoPlayback.createPlaylist': 'Створити список відтворення',
+  'lumen.videoPlayback.openPlaylist': 'Відкрити на медіасервері',
+  'lumen.videoPlayback.close': 'Закрити',
+  'lumen.videoPlayback.invalidDevices':
+    'Не вдалося перевірити пристрої для відтворення.',
+  'lumen.videoPlayback.seriesTitle': 'Відтворити серіал',
+  'lumen.videoPlayback.catalogSeries': 'Епізоди, доступні для відтворення',
+  'lumen.videoPlayback.invalidCatalog':
+    'Не вдалося перевірити матеріали для відтворення.',
+  'lumen.videoPlayback.episodes': 'Епізоди',
+  'lumen.videoPlayback.episodesUnavailable':
+    'Немає епізодів, доступних для відтворення в цій якості.',
+  'lumen.videoPlayback.selectEpisode':
+    'Виберіть принаймні один епізод, доступний для відтворення.',
+  'lumen.videoPlayback.selectSeason': 'Вибрати всі епізоди сезону {season}',
+  'lumen.issues.openIssues': 'Відкриті проблеми',
+  'lumen.tvAvailability.title': 'Доступність епізодів',
+  'lumen.tvAvailability.seasonLabel': 'Сезон для перевірки доступності',
+  'lumen.tvAvailability.what': 'доступність епізодів',
+  'lumen.tvAvailability.loadFailure':
+    'Не вдалося завантажити дані про доступність епізодів',
+  'lumen.tvAvailability.retry': 'Повторити',
+  'lumen.tvAvailability.loading': 'Завантаження епізодів…',
+  'lumen.tvAvailability.empty': 'Епізодів не знайдено.',
+  'lumen.tvAvailability.noVisibleFile': 'Немає відомостей про видимий файл',
+  'lumen.tvAvailability.noFile': 'Немає відомостей про файл',
+  'lumen.tvAvailability.sourceHd': '{source} HD',
+  'lumen.tvAvailability.source4k': '{source} 4K',
+  'lumen.tvAvailability.sharedHd': 'Спільний доступ у HD',
+  'lumen.tvAvailability.shared4k': 'Спільний доступ у 4K',
+  'lumen.quickRequest.chooseDestination': 'Виберіть, куди додати',
+  'lumen.quickRequest.chooseQuality': 'Виберіть якість',
+  'lumen.quickRequest.entireSeries': 'Увесь серіал',
+  'lumen.quickRequest.quotaApproval':
+    'Цей запит перевищує вашу квоту. Ви можете попросити відповідального за запити схвалити його.',
+  'lumen.quickRequest.requestAnyway': 'Усе одно надіслати запит',
+  'lumen.quickRequest.requestApprovalAnyway': 'Усе одно попросити схвалення',
+  'lumen.quickRequest.title': 'Запит на додавання «{title}»',
+  'lumen.gameContent.title': 'Вміст гри',
+  'lumen.gameContent.contentToRequest': 'Що запросити',
+  'lumen.gameContent.baseGame': 'Базова гра',
+  'lumen.gameContent.selectedAddons': 'Вибрані доповнення',
+  'lumen.gameContent.completeEdition': 'Повне видання',
+  'lumen.gameContent.inLibrary': 'У бібліотеці',
+  'lumen.gameContent.storyContent': 'Сюжетний вміст',
+  'lumen.gameContent.nonStoryContent': 'Несюжетний вміст',
+  'lumen.gameContent.contentTypeUnknown': 'Тип вмісту невідомий',
+  'lumen.gameContent.itemsMissing':
+    'Позицій, яких немає у вашій бібліотеці: {count}',
+  'lumen.gameContent.itemMissing': 'У вашій бібліотеці бракує однієї позиції.',
+  'lumen.gameContent.loading': 'Перевіряємо видання…',
+  'lumen.gameContent.editionContentsUnknown':
+    'Невідомо, що входить до видання.',
+  'lumen.gameContent.baseOwned': 'У вас уже є базова гра.',
+  'lumen.gameContent.baseNotOwned': 'Базової гри ще немає у вашій бібліотеці.',
+  'lumen.gameContent.requestSummary': 'Що входить до запиту',
+  'lumen.gameContent.summaryBase': 'Запит на базову гру.',
+  'lumen.gameContent.summaryAddons':
+    'Запит на базову гру, якщо її ще немає, а також на: {titles}.',
+  'lumen.gameContent.summaryChooseAddons':
+    'Виберіть принаймні одне доповнення або перейдіть до запиту на базову гру.',
+  'lumen.gameContent.summaryEdition':
+    'Запит на «{title}» і вміст із цього видання, якого ще немає в бібліотеці.',
+  'lumen.cards.preferenceDescription':
+    'Показувати назви під постерами фільмів, серіалів, музики й книжок. У налаштуваннях облікового запису це можна змінити окремо для кожного типу.',
+  'lumen.requestEdit.title': 'Змінити запит на «{title}»',
+  'lumen.requestEdit.askedBy': 'Хто надіслав запит: {name}',
+  'lumen.requestEdit.seasons': 'Сезони',
+  'lumen.requestEdit.requestedEpisodes': 'Епізодів у запиті: {count}',
+  'lumen.requestEdit.episodeCount': 'Епізодів: {count}',
+  'lumen.requestEdit.approve': 'Схвалити',
+  'lumen.requestEdit.save': 'Зберегти',
+  'lumen.requestEdit.saveAndRetry': 'Зберегти й повторити',
+  'lumen.requestEdit.approved': 'Запит схвалено',
+  'lumen.requestEdit.changedAndSent': 'Запит змінено й надіслано повторно',
+  'lumen.requestEdit.changed': 'Запит змінено',
+  'lumen.requestEdit.couldNotChange': 'Не вдалося змінити запит',
+  'lumen.liveTv.airings': 'Телеетер',
+  'lumen.liveTv.checkingGuide': 'Перевіряємо телепрограму…',
+  'lumen.liveTv.unavailable': 'Прямий телеефір недоступний.',
+  'lumen.liveTv.guideNotReady': 'Телепрограма ще не готова.',
+  'lumen.liveTv.checkAgain': 'Перевірити ще раз',
+  'lumen.liveTv.noAirings': 'Для цієї назви немає запланованих показів.',
+  'lumen.liveTv.viewOnly':
+    'Ви можете переглядати розклад показів, але не можете надсилати запити на запис.',
+  'lumen.liveTv.seriesSubmitted': 'Запит на запис серіалу надіслано',
+  'lumen.liveTv.recordSeries': 'Записати серіал',
+  'lumen.liveTv.seasonEpisode': 'Сезон {season}, епізод {episode}',
+  'lumen.liveTv.requestSubmitted': 'Запит надіслано',
+  'lumen.liveTv.recordAiring': 'Записати ефір',
+  'lumen.liveTv.viewRecordings': 'Переглянути записи',
+  'lumen.liveTv.findAirings': 'Знайти телевізійні ефіри',
+  'lumen.liveTv.recordingPending': 'Запит на запис надіслано на схвалення.',
+  'lumen.liveTv.recordingScheduled': 'Запис заплановано.',
+  'lumen.liveTv.recordingFailed': 'Не вдалося надіслати запит на запис.',
+  'lumen.continuation.title': 'Продовження в манзі й романах',
+  'lumen.continuation.hideSources': 'Приховати джерела',
+  'lumen.continuation.findSources': 'Знайти джерела',
+  'lumen.continuation.season': 'Сезон',
+  'lumen.continuation.seasonLabel': 'Сезон, для якого шукаємо продовження',
+  'lumen.continuation.thisEntry': 'Це аніме',
+  'lumen.continuation.seasonNumber': 'Сезон {number}',
+  'lumen.continuation.sourceMaterial': 'першоджерело',
+  'lumen.continuation.searching': 'Шукаємо першоджерело…',
+  'lumen.continuation.noSource': 'Для цього сезону не знайдено першоджерела.',
+  'lumen.continuation.ordered': 'Сезони зіставлено за порядком виходу.',
+  'lumen.continuation.novel': 'Роман',
+  'lumen.continuation.manga': 'Манґа',
+  'lumen.continuation.confidence': 'Упевненість: {confidence}',
+  'lumen.continuation.confidence.high': 'висока',
+  'lumen.continuation.confidence.moderate': 'помірна',
+  'lumen.continuation.confidence.low': 'низька',
+  'lumen.continuation.seasonEndsAt': 'Сезон закінчується тут: {position}.',
+  'lumen.continuation.seasonEndUnknown': 'Невідомо, де закінчується сезон.',
+  'lumen.continuation.estimated': 'Орієнтовний початок продовження',
+  'lumen.continuation.continueAt': 'Продовжити з',
+  'lumen.continuation.estimateHint':
+    'Визначено орієнтовно за тим, де закінчується сезон. У каталозі не вказано, звідки читати далі.',
+  'lumen.continuation.volumeUnconfirmed':
+    'Не підтверджено, у якому томі починається продовження.',
+  'lumen.continuation.translationPending': 'Очікується переклад',
+  'lumen.continuation.available': 'Доступно',
+  'lumen.continuation.inLanguage': 'Мова: {language}',
+  'lumen.continuation.evidence': 'Підстави для збігу',
+  'lumen.continuation.searchFor': 'Шукати «{title}»',
+  'lumen.continuation.volume': 'Том {number}',
+  'lumen.continuation.chapter': 'Розділ {number}',
+  'lumen.continuation.target.start': 'Почати з початку',
+  'lumen.continuation.target.continuation': 'Відкрити том-продовження',
+  'lumen.continuation.target.series': 'Відкрити джерело',
+  'lumen.managedPermissions.adminWarning': 'Адміністратори мають усі дозволи.',
+  'lumen.managedPermissions.ageGate': 'Вікові обмеження',
+  'lumen.managedPermissions.ageGate.default': 'За налаштуванням сервера',
+  'lumen.managedPermissions.ageGate.restricted': 'З обмеженнями',
+  'lumen.managedPermissions.ageGate.unrestricted': 'Без обмежень',
+  'lumen.managedPermissions.confirmBody':
+    'Нові дозволи набудуть чинності одразу.',
+  'lumen.managedPermissions.confirmTitle': 'Зберегти дозволи для {name}?',
+  'lumen.managedPermissions.delegationWarning':
+    'Цей обліковий запис має дозволи, що виходять за межі делегованого вам доступу.',
+  'lumen.managedPermissions.destinationsLabel': 'Куди надсилати запити',
+  'lumen.managedPermissions.goBack': 'Назад',
+  'lumen.managedPermissions.groupLabel': 'Явно надані дозволи',
+  'lumen.managedPermissions.loadFailure': 'Не вдалося завантажити дозволи',
+  'lumen.managedPermissions.loading': 'Завантаження дозволів…',
+  'lumen.managedPermissions.radarrLoadFailure':
+    'Не вдалося завантажити призначення Radarr',
+  'lumen.managedPermissions.retry': 'Спробувати знову',
+  'lumen.managedPermissions.save': 'Зберегти дозволи',
+  'lumen.managedPermissions.saveFailure': 'Не вдалося зберегти дозволи.',
+  'lumen.managedPermissions.saved': 'Дозволи збережено.',
+  'lumen.managedPermissions.sonarrLoadFailure':
+    'Не вдалося завантажити призначення Sonarr',
+  'lumen.managedPermissions.title': 'Явно надані дозволи',
+  'lumen.permissions.group.4k': '4K',
+  'lumen.permissions.group.administration': 'Адміністрування',
+  'lumen.permissions.group.auto-approve': 'Автоматичне схвалення',
+  'lumen.permissions.group.auto-request-from-watchlists':
+    'Автоматичні запити зі списків перегляду',
+  'lumen.permissions.group.issues-and-visibility': 'Проблеми й видимість',
+  'lumen.permissions.group.other': 'Інше',
+  'lumen.permissions.group.requests': 'Запити',
+  'lumen.accessibility.chooseEdition': 'Вибрати видання',
+  'lumen.accessibility.chooseSeasons': 'Вибрати сезони',
+  'lumen.accessibility.browseGenre': 'Переглянути жанр «{name}»',
+  'lumen.accessibility.browseMoviesFromCompany':
+    'Переглянути фільми від {name}',
+  'lumen.accessibility.browseSeriesFromCompany':
+    'Переглянути серіали від {name}',
+  'lumen.accessibility.loading': 'Завантаження',
+  'lumen.accessibility.read': 'Читати',
+  'lumen.accessibility.readInKavita': 'Читати «{title}» у Kavita',
+  'lumen.accessibility.requestAnotherNarrator':
+    'Запросити версію з іншим диктором',
+  'lumen.accessibility.scrollBack': 'Прокрутити назад',
+  'lumen.accessibility.scrollForward': 'Прокрутити вперед',
+  'lumen.collectionDetail.added': 'Колекцію додано до списку блокування.',
+  'lumen.collectionDetail.blockedCount':
+    'У списку блокування: {blocked} з {total}',
+  'lumen.collectionDetail.blocklist': 'Заблокувати колекцію',
+  'lumen.collectionDetail.blocklistExplanation':
+    'Нові запити на всі фільми з цієї колекції блокуватимуться.',
+  'lumen.collectionDetail.changeUnconfirmed':
+    'Не вдалося підтвердити зміну. Перевірте колекцію, перш ніж повторити спробу.',
+  'lumen.collectionDetail.checkFailure': 'Не вдалося перевірити медіасервер.',
+  'lumen.collectionDetail.checkingLibraries':
+    'Перевіряємо бібліотеки медіасервера…',
+  'lumen.collectionDetail.confirmBlocklist':
+    'Додати цю колекцію до списку блокування?',
+  'lumen.collectionDetail.confirmUnblock': 'Розблокувати цю колекцію?',
+  'lumen.collectionDetail.item': 'ця колекція',
+  'lumen.collectionDetail.loadFailure': 'Не вдалося завантажити цю колекцію',
+  'lumen.collectionDetail.loading': 'Завантажуємо колекцію…',
+  'lumen.collectionDetail.mediaServerCollection': 'Колекція медіасервера',
+  'lumen.collectionDetail.mediaServerLibraries': 'бібліотеки медіасервера',
+  'lumen.collectionDetail.movieCount': 'Фільмів: {count}',
+  'lumen.collectionDetail.movies': 'Фільми',
+  'lumen.collectionDetail.noMovies': 'У списку немає фільмів.',
+  'lumen.collectionDetail.notFound': 'Колекцію не знайдено.',
+  'lumen.collectionDetail.oneMovie': '{count} фільм',
+  'lumen.collectionDetail.removed': 'Колекцію вилучено зі списку блокування.',
+  'lumen.collectionDetail.retry': 'Повторити',
+  'lumen.collectionDetail.serverUnsupported':
+    'Цей медіасервер не підтримує зміни колекцій.',
+  'lumen.collectionDetail.unblock': 'Розблокувати колекцію',
+  'lumen.collectionDetail.unblockExplanation':
+    'Зі списку блокування буде вилучено всі фільми цієї колекції, зокрема й ті, які заблокували окремо.',
+  'lumen.collectionDetail.verifyFailure':
+    'Не вдалося перевірити цю колекцію на медіасервері.',
+  'lumen.collectionDetail.watchTrailer': 'Дивитися трейлер',
+  'lumen.requestFiles.audiobook': 'Аудіокнига',
+  'lumen.requestFiles.availableRequests': 'доступні запити',
+  'lumen.requestFiles.checking': 'Шукаємо файли для завантаження…',
+  'lumen.requestFiles.checkingRequests': 'Перевіряємо ваші запити…',
+  'lumen.requestFiles.close': 'Закрити',
+  'lumen.requestFiles.dialogLabel': 'Завантажити файли запитів',
+  'lumen.requestFiles.downloadAudiobook': 'Завантажити аудіокнигу',
+  'lumen.requestFiles.downloadEbook': 'Завантажити електронну книжку',
+  'lumen.requestFiles.ebook': 'Електронна книжка',
+  'lumen.requestFiles.item': 'файли запитів',
+  'lumen.requestFiles.loadFailure': 'Не вдалося завантажити файли запитів',
+  'lumen.requestFiles.none': 'Файлів для завантаження не знайдено.',
+  'lumen.requestFiles.request': 'Запит',
+  'lumen.requestFiles.requestNumber': 'Запит №{id}',
+  'lumen.requestFiles.requestsLoadFailure':
+    'Не вдалося завантажити доступні запити',
+  'lumen.requestFiles.retry': 'Перевірити ще раз',
+  'lumen.requestFiles.sourcesFailed': 'Не вдалося перевірити деякі джерела.',
+  'lumen.requestFiles.title': 'Завантажити файли',
+  'lumen.detail.serverLoadFailed':
+    'Не вдалося завантажити список серверів для запитів.',
+  'lumen.detail.serverSettingsFailed':
+    'Не вдалося завантажити параметри запиту для {service}. Перевірте сервіс і спробуйте ще раз.',
+  'lumen.requests.row.comicProgress': 'У бібліотеці: {owned} з {total}',
+  'lumen.requests.row.partlyInLibrary': 'Частково в бібліотеці',
+  'lumen.requests.row.complete': 'Повністю в бібліотеці',
+  'lumen.requests.row.inLibrary': 'У бібліотеці',
+  'lumen.requests.row.fourKOn': 'У 4K на {server}',
+  'lumen.requests.row.onServer': 'На {server}',
+  'lumen.requests.row.waitingApproval': 'Очікує схвалення',
+  'lumen.requests.row.requested': 'Запит надіслано',
+  'lumen.requests.row.approved': 'Схвалено',
+  'lumen.requests.row.searching': 'Пошук',
+  'lumen.requests.row.queued': 'У черзі',
+  'lumen.requests.row.downloading': 'Завантаження',
+  'lumen.requests.row.downloadingPercent': 'Завантаження: {percent}%',
+  'lumen.requests.row.importing': 'Імпортування',
+  'lumen.requests.row.differentEdition': 'У бібліотеці є інше видання',
+  'lumen.requests.row.checkingLibrary': 'Перевірка бібліотеки',
+  'lumen.requests.row.failed': 'Не вдалося отримати',
+  'lumen.requests.row.declined': 'Відхилено',
+  'lumen.requests.row.cancelled': 'Скасовано',
+  'lumen.requests.row.unavailable': 'Недоступно',
+  'lumen.requests.row.statusUnavailable': 'Статус недоступний',
+  'lumen.requests.row.partlyOnServer': 'Частково на {server}',
+  'lumen.people.externalLinks': 'Зовнішні посилання',
+  'lumen.people.showMoreBiography': 'Розгорнути біографію',
+  'lumen.people.showLessBiography': 'Згорнути біографію',
+  'lumen.collectionMetadata.cast': 'Акторський склад',
+  'lumen.collectionMetadata.crew': 'Знімальна група',
+  'lumen.collectionMetadata.subjectTags': 'Тематичні мітки',
+  'lumen.collectionMetadata.loading': 'Завантаження відомостей про колекцію…',
+  'lumen.collectionMetadata.loadFailure':
+    'Не вдалося завантажити відомості про колекцію.',
+  'lumen.collectionMetadata.partialFailure':
+    'Не вдалося завантажити деякі відомості про фільми.',
+  'lumen.collectionMetadata.retry': 'Спробувати ще раз',
+  'lumen.collectionMetadata.noCredits':
+    'Немає відомостей про акторів і знімальну групу.',
+  'lumen.collectionMetadata.noTags': 'Тематичних міток немає.',
+  'lumen.music.ratings': 'Оцінки',
+  'lumen.music.ratingsFailed': 'Не вдалося завантажити оцінки.',
+  'lumen.music.ratingUnavailable': '{source}: тимчасово недоступно',
+  'lumen.music.ratingScore': '{source}: {score}/{scale} (голосів: {votes})',
+  'lumen.music.noRating': '{source}: оцінки немає',
+  'lumen.music.editionCompare': 'Порівняти видання',
+  'lumen.music.editionRequested': 'Запит на «{title}» надіслано.',
+  'lumen.music.editionRequestFailed':
+    'Не вдалося надіслати запит на це видання.',
+  'lumen.music.editionTrackCount': 'Треків: {count}',
+  'lumen.music.extraTracks': 'Додаткові треки: {tracks}',
+  'lumen.music.missingTracks': 'Відсутні треки: {tracks}',
+  'lumen.music.requestEdition': 'Запитати це видання',
+  'lumen.music.editionMasteringNote':
+    'Мастеринг може відрізнятися від видання до видання. За самим лише списком треків не можна визначити якість звучання.',
+  'lumen.music.edition.standard': 'Стандартне',
+  'lumen.music.edition.deluxe': 'Делюкс',
+  'lumen.music.edition.remaster': 'Ремастер',
+  'lumen.music.edition.expanded': 'Розширене',
+  'lumen.music.edition.anniversary': 'Ювілейне',
+  'lumen.music.edition.other': 'Інше',
+  'lumen.music.health.button': 'Стан бібліотеки',
+  'lumen.music.health.title': 'Стан бібліотеки',
+  'lumen.music.health.loading': 'Перевіряємо музичну бібліотеку…',
+  'lumen.music.health.loadFailed':
+    'Не вдалося завантажити дані про стан альбому в бібліотеці.',
+  'lumen.music.health.retry': 'Спробувати ще раз',
+  'lumen.music.health.none': 'Для цього альбому не знайдено відкритих проблем.',
+  'lumen.music.health.severity': 'Серйозність',
+  'lumen.music.health.status': 'Статус',
+  'lumen.music.health.fixable': 'Можна виправити автоматично',
+  'lumen.music.health.starting': 'Запускаємо…',
+  'lumen.music.health.fixAll': 'Виправити проблеми через Soulseek ({count})',
+  'lumen.music.health.started': 'Розпочато виправлення проблем: {count}.',
+  'lumen.music.health.failed': 'Не вдалося розпочати відновлення бібліотеки.',
+  'lumen.music.health.SuspectedTranscode': 'Імовірне перекодування',
+  'lumen.music.health.NonCanonicalVariant': 'Неканонічний варіант',
+  'lumen.music.health.TrackNotInTaggedRelease':
+    'Треку немає у виданні, зазначеному в тегах',
+  'lumen.music.health.MissingTrackInRelease': 'Відсутній трек',
+  'lumen.music.health.CorruptedFile': 'Пошкоджений файл',
+  'lumen.music.health.MissingMetadata': 'Відсутні метадані',
+  'lumen.music.health.MultipleVariants': 'Кілька варіантів',
+  'lumen.music.health.WrongDuration': 'Неправильна тривалість',
+  'lumen.music.health.fixOne': 'Виправити 1 проблему через Soulseek',
+  'lumen.videoRating.critics': 'Оцінки критиків Rotten Tomatoes',
+  'lumen.videoRating.audience': 'Оцінки глядачів Rotten Tomatoes',
+  'lumen.videoRating.imdb': 'IMDb',
+  'lumen.videoRating.metacritic': 'Metacritic',
+  'lumen.videoRating.trakt': 'Trakt',
+  'lumen.videoRating.tmdb': 'TMDB',
+  'lumen.videoRating.criticsShort': 'К',
+  'lumen.videoRating.audienceShort': 'Г',
+  'lumen.videoRating.heading': 'Оцінки',
+  'lumen.videoRating.showForTitle': 'Показати оцінки для «{title}»',
+  'lumen.videoRating.close': 'Закрити оцінки',
+  'lumen.videoRating.loading': 'Завантаження оцінок…',
+  'lumen.videoRating.unavailable': 'Оцінок немає',
+  'lumen.videoRating.loadFailed': 'Не вдалося завантажити оцінки.',
+  'lumen.manageVideo.downloadClient': 'Клієнт: {name}',
+  'lumen.manageVideo.liveSeeds': 'Сіди: {count}',
+  'lumen.admin.dest.aurral': 'Сервіси Aurral',
+  'lumen.collectors.unavailableSocial':
+    'Добірки колекціонерів доступні лише за ввімкненої соціальної федерації.',
+  'lumen.music.all': 'Усі',
+  'lumen.music.artists': 'Виконавці',
+  'lumen.music.browseCatalog': 'Огляд каталогу',
+  'lumen.music.genres': 'Жанри',
+  'lumen.music.genresArtists': 'Виконавці в жанрі «{genre}»',
+  'lumen.music.newReleases': 'Нові релізи',
+  'lumen.music.noGenreMatches': 'У цьому жанрі не знайдено виконавців.',
+  'lumen.music.noRequests': 'Запитів на музику ще немає.',
+  'lumen.music.noResults':
+    'Спробуйте пошукати іншого виконавця, альбом або пісню.',
+  'lumen.music.noResultsTitle': 'Нічого не знайдено',
+  'lumen.music.requestSong': 'Запросити пісню',
+  'lumen.music.requestTrack': 'Запросити трек',
+  'lumen.music.requestingTrack': 'Надсилання запиту…',
+  'lumen.music.requestedSongToast': 'Запит на «{title}» надіслано',
+  'lumen.music.requestSongFailed': 'Не вдалося надіслати запит на цю пісню.',
+  'lumen.music.requestStatus.searching': 'Триває пошук',
+  'lumen.music.requestStatus.declined': 'Відхилено',
+  'lumen.music.requestStatus.failed': 'Не вдалося',
+  'lumen.music.requestStatus.cancelled': 'Скасовано',
+  'lumen.music.searchPlaceholderAurral': 'Шукати пісні, альбоми й виконавців…',
+  'lumen.music.seeAllSongs': 'Переглянути всі пісні',
+  'lumen.music.shortcuts': 'Швидкий доступ до музики',
+  'lumen.music.singlesEps': 'Сингли й мініальбоми',
+  'lumen.music.songs': 'Пісні',
+  'lumen.music.subtitleAurral':
+    'Надішліть запит на альбом, і Aurral додасть його до вашої музичної бібліотеки.',
+  'lumen.music.topResult': 'Найкращий збіг',
+  'lumen.music.topSongs': 'Найпопулярніші пісні',
+  'lumen.music.trendingArtists': 'Виконавці в тренді',
+  'lumen.music.trendingSongs': 'Пісні в тренді',
+  'lumen.music.type.album': 'Альбом',
+  'lumen.music.type.artist': 'Виконавець',
+  'lumen.music.type.song': 'Пісня',
+  'lumen.music.viewAll': 'Переглянути все',
+  'lumen.music.yourRequests': 'Ваші запити на музику',
+  'lumen.requests.openInAurral': 'Відкрити в Aurral',
+  'lumen.requests.openTrackRequests': 'Відкрити запити на треки',
+  'lumen.shell.searchMusic': 'Пошук альбомів і виконавців…',
+  'lumen.songIdentify.unavailable':
+    'Щоб розпізнавати пісні, адміністратор має під’єднати slskdN.',
+  'lumen.songIdentify.unavailableAurral':
+    'Розпізнавання пісень стане доступним, коли адміністратор увімкне запити на треки в Aurral.',
+  'lumen.trackRequests.unavailable':
+    'Запити на треки стануть доступними, коли адміністратор під’єднає Aurral або slskdN.',
+  'lumen.trackRequests.unavailableAurral':
+    'Запити на треки стануть доступними, коли адміністратор увімкне їх в Aurral.',
+  'lumen.podcasts.allCategories': 'Усі',
+  'lumen.podcasts.becauseGenre': 'Більше подкастів у категорії «{genre}»',
+  'lumen.podcasts.categories': 'Категорії',
+  'lumen.podcasts.downloadingNow': 'Завантажується',
+  'lumen.podcasts.downloads': 'Завантаження',
+  'lumen.podcasts.followFailed': 'Не вдалося підписатися на цей подкаст.',
+  'lumen.podcasts.followHelpPreview':
+    'Якщо підпишетеся, подкаст з’явиться у ваших подкастах, 3 найновіші випуски завантажаться одразу, а нові завантажуватимуться в міру виходу. Або можете завантажити лише потрібні випуски.',
+  'lumen.podcasts.followTitle': 'Підписатися на «{title}»?',
+  'lumen.podcasts.followedToast': 'Ви підписалися на «{title}»',
+  'lumen.podcasts.inYourPodcasts': 'У ваших подкастах',
+  'lumen.podcasts.newEpisodes': 'Нові випуски',
+  'lumen.podcasts.notSetUp': 'Подкасти ще не налаштовано',
+  'lumen.podcasts.notSetUpHelp':
+    'Для подкастів потрібна бібліотека подкастів в Audiobookshelf.',
+  'lumen.podcasts.searchPlaceholder2': 'Пошук подкастів за назвою або темою…',
+  'lumen.podcasts.sections': 'Розділи подкастів',
+  'lumen.podcasts.subscribeBody':
+    '3 найновіші випуски завантажаться одразу, а нові завантажуватимуться в міру виходу. Старіші випуски можна буде вибрати згодом.',
+  'lumen.podcasts.title': 'Подкасти',
+  'lumen.podcasts.topInGenre': 'Найпопулярніше в категорії «{genre}»',
+  'lumen.podcasts.topPodcasts': 'Найпопулярніші подкасти',
+  'lumen.podcasts.unavailable': 'Не вдалося завантажити подкасти',
+  'lumen.podcasts.waiting': 'Очікування',
+  'lumen.podcasts.welcomeBody':
+    'Підпишіться на подкаст, і нові випуски завантажуватимуться автоматично. Скористайтеся пошуком угорі або перегляньте рейтинги нижче.',
+  'lumen.podcasts.welcomeTitle': 'Знайдіть, що послухати',
+  'lumen.podcasts.yourShows': 'Ваші подкасти',
+  'lumen.music.discover': 'Огляд',
+  'lumen.music.activity': 'Активність',
+  'lumen.podcasts.openAbs': 'Відкрити Audiobookshelf',
+  'lumen.podcasts.inLibrary': 'У ваших подкастах',
+  'lumen.podcasts.episodeCount': 'Випусків: {count}',
+  'lumen.podcasts.followingShort': 'Відстежуване',
+  'lumen.podcasts.downloadedShort': 'Завантажено: {count}',
+  'lumen.podcasts.keepTyping':
+    'Продовжуйте вводити текст, щоб знайти подкасти.',
+  'lumen.podcasts.tryAnother': 'Спробуйте іншу назву або тему.',
+  'lumen.podcasts.moreShows': 'Більше подкастів',
+  'lumen.podcasts.shows': 'Подкасти',
+  'lumen.podcasts.openShow': 'Відкрити подкаст',
+  'lumen.podcasts.openShowInAbs': 'Відкрити «{title}» в Audiobookshelf',
+  'lumen.podcasts.empty': 'Поки що немає подкастів',
+  'lumen.podcasts.emptyHelp2':
+    'Знайдіть подкаст у розділі «Огляд» або скористайтеся пошуком. Підпишіться, щоб нові випуски завантажувалися автоматично.',
+  'lumen.podcasts.filterShows': 'Фільтрувати ваші подкасти',
+  'lumen.podcasts.sortAdded': 'Нещодавно додані',
+  'lumen.podcasts.sortTitle': 'Назва',
+  'lumen.podcasts.noShowMatch': 'Серед ваших подкастів збігів немає.',
+  'lumen.podcasts.nothingDownloading': 'Нічого не завантажується',
+  'lumen.podcasts.nothingDownloadingHelp':
+    'Тут під час завантаження з’являються вибрані вами випуски й нові випуски подкастів, на які ви підписані.',
+  'lumen.podcasts.downloadingCount': 'Завантажується: {count}',
+  'lumen.podcasts.played': 'Прослухано',
+  'lumen.podcasts.moreFailed': 'Не вдалося завантажити більше випусків.',
+  'lumen.podcasts.alreadyHaveAll': 'У вас уже є всі випуски',
+  'lumen.podcasts.queued': 'Завантаження випусків: {count}',
+  'lumen.podcasts.getAllFailed': 'Не вдалося завантажити випуски.',
+  'lumen.podcasts.notInFeed': 'Цього випуску вже немає у стрічці',
+  'lumen.podcasts.alreadyHave': 'У вас уже є цей випуск',
+  'lumen.podcasts.queuedOne': 'Завантажується 1 випуск',
+  'lumen.podcasts.getFailed': 'Не вдалося завантажити цей випуск.',
+  'lumen.podcasts.removePlayedOn':
+    'Прослухані випуски видалятимуться, щойно завантажаться 4 новіші, якщо їх ніхто ще не слухає',
+  'lumen.podcasts.removePlayedOff': 'Прослухані випуски залишатимуться',
+  'lumen.podcasts.autoFailed': 'Не вдалося змінити цей параметр.',
+  'lumen.podcasts.removedShowToast': 'Видалено «{title}»',
+  'lumen.podcasts.unfollowedToast': 'Ви більше не відстежуєте {title}',
+  'lumen.podcasts.removedFromShowsToast': 'Вилучено {title}',
+  'lumen.podcasts.removeFailed': 'Не вдалося вилучити подкаст.',
+  'lumen.podcasts.back': 'До подкастів',
+  'lumen.podcasts.oneDownloaded': 'Завантажено 1 епізод',
+  'lumen.podcasts.downloadedCount': 'Завантажено епізодів: {count}',
+  'lumen.podcasts.listen': 'Слухати в Audiobookshelf',
+  'lumen.podcasts.following': 'Відстежуване',
+  'lumen.podcasts.removeFromShows': 'Вилучити з моїх подкастів',
+  'lumen.podcasts.followHelpOn':
+    'Нові епізоди завантажуються автоматично, щойно виходять. Щоб припинити відстеження, натисніть «Відстежуване».',
+  'lumen.podcasts.followHelpOff':
+    'Почніть відстежувати подкаст, щоб нові епізоди завантажувалися одразу після виходу.',
+  'lumen.podcasts.removePlayed': 'Видаляти прослухані епізоди',
+  'lumen.podcasts.removePlayedHelp':
+    'Епізоди, які хтось дослухав до кінця, видаляються, щойно завантажено 4 новіші. Якщо епізод ще ніхто не дослухав або хтось іще його слухає, він залишається.',
+  'lumen.podcasts.episodes': 'Епізоди',
+  'lumen.podcasts.noEpisodes':
+    'Ще немає завантажених епізодів. Виберіть їх зі списку нижче.',
+  'lumen.podcasts.moreEpisodes': 'Інші епізоди для завантаження',
+  'lumen.podcasts.getLatest': 'Завантажити найновіші ({count})',
+  'lumen.podcasts.getAll': 'Завантажити всі ({count})',
+  'lumen.podcasts.removePlayedTitle':
+    'Видаляти прослухані епізоди подкасту {title}?',
+  'lumen.podcasts.removePlayedBody':
+    'Епізоди, які хтось дослухав до кінця, видаляються з Audiobookshelf, щойно завантажено 4 новіші, якщо їх іще не слухає хтось інший. Видалені епізоди можна знову завантажити зі списку нижче.',
+  'lumen.podcasts.turnOn': 'Увімкнути',
+  'lumen.podcasts.getAllTitle': 'Завантажити всі епізоди ({count})?',
+  'lumen.podcasts.getAllBody':
+    'Усі ще не завантажені епізоди подкасту {title} буде завантажено в Audiobookshelf, починаючи з найновіших. Якщо епізодів багато, це може зайняти чимало часу й місця.',
+  'lumen.podcasts.getAllConfirm': 'Завантажити всі',
+  'lumen.podcasts.unfollowTitle': 'Припинити відстеження подкасту {title}?',
+  'lumen.podcasts.unfollowLastBody':
+    'Більше ніхто не відстежує цей подкаст, тому його разом із завантаженими епізодами буде вилучено з Audiobookshelf для всіх.',
+  'lumen.podcasts.unfollowSharedBody':
+    'Подкаст зникне з вашого списку, але залишиться в Audiobookshelf, бо його ще відстежують інші.',
+  'lumen.podcasts.unfollowRemove': 'Припинити відстеження й вилучити',
+  'lumen.podcasts.removeFromShowsTitle': 'Вилучити {title} з ваших подкастів?',
+  'lumen.podcasts.removeLastBody':
+    'Цього подкасту більше ні в кого немає, тому його разом із завантаженими епізодами буде вилучено з Audiobookshelf для всіх.',
+  'lumen.podcasts.removeSharedBody':
+    'Цей подкаст ще є в інших, тому він залишиться в Audiobookshelf.',
+  'lumen.podcasts.removeConfirm': 'Вилучити',
+  'lumen.podcasts.noFeed': 'Немає посилання на цей подкаст.',
+  'lumen.podcasts.notInLibraryAskAdmin':
+    'Цього подкасту ще немає у вашому списку. Той, хто керує подкастами, може почати відстежувати його для вас.',
+  'lumen.podcasts.feedFailed': 'Не вдалося завантажити цей подкаст.',
+  'lumen.podcasts.addedNoDownloads':
+    'Подкаст {title} додано, але не вдалося почати завантаження епізодів. Спробуйте ще раз зі сторінки подкасту.',
+  'lumen.podcasts.followedNoDownloads':
+    'Ви відстежуєте {title}, але не вдалося почати завантаження перших епізодів. Виберіть їх зі списку.',
+  'lumen.podcasts.notInYourPodcasts': 'Немає у ваших подкастах',
+  'lumen.podcasts.cannotSubscribe':
+    'Попросіть адміністратора додати цей подкаст',
+  'lumen.podcasts.getAllEpisodes': 'Завантажити всі епізоди',
+  'lumen.podcasts.latestEpisodes': 'Найновіші випуски',
+  'lumen.podcasts.getAllPreviewBody':
+    'Подкаст буде додано, а всі його випуски завантажаться в Audiobookshelf. Нові випуски завантажуватимуться, лише якщо ви відстежуєте подкаст. Якщо випусків багато, завантаження може тривати довго й зайняти чимало місця.',
+  'lumen.music.player.shelf': 'Застосунок Shelf',
+  'lumen.music.playOpensIn': 'Відтворення відкривається в: {app}',
+  'lumen.music.player.aurralHelp':
+    'Відкриває пісню чи альбом в Aurral. Щоразу використовується та сама вкладка Aurral, тож музика не переривається, поки ви переглядаєте каталог.',
+  'lumen.music.player.aurralMissing':
+    'У SeerrNG ще не вказано вебадресу Aurral.',
+  'lumen.music.player.plexHelp':
+    'Шукає пісню чи альбом у Plex у тій самій вкладці.',
+  'lumen.music.player.shelfHelp':
+    'Мобільний застосунок Shelf. Стане доступним, коли застосунок зможе відкривати посилання.',
+  'lumen.music.whenYouPressPlay': 'Коли ви натискаєте «Відтворити»',
+  'lumen.music.playHandoff':
+    'Lumen відкриває пісні з вашої бібліотеки в музичному застосунку. Цей вибір зберігається у вашому обліковому записі.',
+  'lumen.music.musicApp': 'Музичний застосунок',
+  'lumen.music.comingSoon': 'Незабаром',
+  'lumen.music.previews': '30-секундні уривки',
+  'lumen.music.previewsHelp':
+    'Послухайте пісні, яких у вас ще немає, перш ніж додати їх.',
+  'lumen.music.pausePreview': 'Призупинити уривок «{title}»',
+  'lumen.music.playPreview': 'Послухати уривок «{title}»',
+  'lumen.music.noPreview': 'Для цієї пісні немає уривка',
+  'lumen.music.preview30': '30-секундний уривок',
+  'lumen.music.previewPlayer': 'Програвач уривків',
+  'lumen.music.previewWord': 'Уривок',
+  'lumen.music.previewProgress': 'Перебіг відтворення уривка',
+  'lumen.music.closePreview': 'Закрити уривок',
+  'lumen.music.playIn': 'Відтворити «{title}» у {app}',
+  'lumen.music.play': 'Відтворити',
+  'lumen.common.done': 'Готово',
+  'lumen.music.downloaded': 'Завантажено',
+  'lumen.music.queued': 'У черзі',
+  'lumen.music.yourRequest': 'Запит надіслано',
+  'lumen.music.sort.artist': 'Виконавець',
+  'lumen.music.sort.album': 'Альбом',
+  'lumen.music.sort.released': 'Дата випуску',
+  'lumen.music.sort.plays': 'Найчастіше відтворювані',
+  'lumen.music.sortBy': 'Сортувати',
+  'lumen.music.libraryFilter': 'Фільтр',
+  'lumen.music.libraryFilterAlbums': 'Альбом, виконавець або пісня',
+  'lumen.music.libraryFilterArtists': 'Ім’я виконавця',
+  'lumen.music.albumTotal': 'Альбомів: {count}',
+  'lumen.music.artistTotal': 'Виконавців: {count}',
+  'lumen.music.openInAurral': 'Відкрити в Aurral',
+  'lumen.music.libraryUnavailable': 'Не вдалося завантажити вашу бібліотеку',
+  'lumen.music.libraryNoMatch':
+    'У вашій бібліотеці нічого не відповідає фільтру «{filter}».',
+  'lumen.music.libraryEmpty': 'У вашій бібліотеці поки нічого немає.',
+  'lumen.music.activityUnavailable': 'Не вдалося відкрити список завантажень',
+  'lumen.music.downloadingNow': 'Завантажуються зараз',
+  'lumen.music.nothingDownloading': 'Зараз нічого не завантажується.',
+  'lumen.music.upNext': 'Далі в черзі ({count})',
+  'lumen.music.queueEmpty': 'У черзі нічого немає.',
+  'lumen.music.moreQueued': 'Далі в черзі ще {count}.',
+  'lumen.music.failedDownloads': 'Не вдалося завантажити ({count})',
+  'lumen.music.recentlyDownloaded': 'Нещодавно завантажені',
+  'lumen.music.showAllCount': 'Показати все ({count})',
+  'lumen.music.nothingYet': 'Поки нічого немає.',
+  'lumen.music.playlist': 'Плейліст',
+  'lumen.music.ownedOfTotal': 'У вашій бібліотеці {owned} із {total} пісень',
+  'lumen.music.songsOwned': 'Пісні в бібліотеці',
+  'lumen.music.libraryMoreFailed': 'Не вдалося завантажити решту.',
+  'lumen.music.getAlbumNamed': 'Отримати «{title}»',
+  'lumen.music.get': 'Отримати',
+  'lumen.music.searchResults': 'Результати пошуку',
+  'lumen.music.keepTyping': 'Продовжуйте вводити запит…',
+  'lumen.music.noResultsFor': 'За запитом «{query}» нічого не знайдено',
+  'lumen.music.noResultsHelp':
+    'Перевірте, чи немає помилок, або введіть лише ім’я виконавця чи назву пісні.',
+  'lumen.music.recentSearches': 'Нещодавні пошуки',
+  'lumen.music.showingResultsFor': 'Результати за запитом «{query}»',
+  'lumen.music.searchDegraded':
+    'Пошук виконавців і альбомів зараз обмежено, тому деяких результатів може не бути.',
+  'lumen.music.openPlaylist': 'Відкрити цей плейліст',
+  'lumen.music.importThisPlaylist': 'Імпортувати цей плейліст',
+  'lumen.music.fromYourLink': 'За вашим посиланням',
+  'lumen.music.type.playlist': 'Плейліст',
+  'lumen.music.moreSongs': 'Більше пісень',
+  'lumen.music.inYourLibrary': 'У вашій бібліотеці',
+  'lumen.music.sections': 'Розділи музики',
+  'lumen.music.library': 'Бібліотека',
+  'lumen.music.downloadingCount': 'Завантажуються: {count}',
+  'lumen.music.clearRecent': 'Очистити',
+  'lumen.music.yourGenres': 'Ваші жанри',
+  'lumen.music.madeForYou': 'Для вас в Aurral',
+  'lumen.music.madeForYouHelp':
+    'Ваші мікси, Discover Weekly та Release Radar доступні в Aurral і самі завантажують пісні.',
+  'lumen.music.getMissingSongs': 'Отримати пісні, яких бракує ({count})',
+  'lumen.music.getSingle': 'Отримати сингл',
+  'lumen.music.getEp': 'Завантажити EP',
+  'lumen.music.getAlbum': 'Завантажити альбом',
+  'lumen.music.trackAlreadyOwned': '«{title}» уже є в медіатеці.',
+  'lumen.music.trackRequested': 'Запит на «{title}» надіслано.',
+  'lumen.music.requestTrackFailed': 'Не вдалося надіслати запит на цю пісню.',
+  'lumen.music.songCount': 'Пісень: {count}',
+  'lumen.music.songIsOnAlbum': 'Ця пісня є в альбомі «{album}»',
+  'lumen.music.anotherEditionOf': 'Інше видання альбому «{album}»',
+  'lumen.music.coveredPromptTitle':
+    'Ці пісні вже будуть у вас з альбому «{album}». Усе одно завантажити?',
+  'lumen.music.coveredPromptBody': 'Ті самі пісні завантажаться вдруге.',
+  'lumen.music.getAnyway': 'Усе одно завантажити',
+  'lumen.music.playAlbum': 'Відтворити альбом',
+  'lumen.music.partlyOwned': 'Частково в медіатеці',
+  'lumen.music.moreByArtist': 'Більше від {name}',
+  'lumen.music.more': 'Більше',
+  'lumen.music.getting': 'Завантаження…',
+  'lumen.music.getSong': 'Завантажити пісню',
+  'lumen.music.partOwned': '{owned} з {total} пісень',
+  'lumen.music.getSongOnlyHelp':
+    'Завантажує цю пісню. Після завантаження кнопка зміниться на «Відтворити».',
+  'lumen.music.seeAlbumsAndSongs': 'Переглянути альбоми й пісні',
+  'lumen.music.retryToast': 'Повторно запитуємо «{title}»',
+  'lumen.music.retryFailed': 'Не вдалося повторити запит. Спробуйте пізніше.',
+  'lumen.common.tryAgain': 'Спробувати ще раз',
+  'lumen.common.cancel': 'Скасувати',
+  'lumen.music.readMore': 'Читати далі',
+  'lumen.music.unfollow': 'Не відстежувати',
+  'lumen.music.follow': 'Відстежувати',
+  'lumen.music.fromPlaylist': 'З добірки «{name}»',
+  'lumen.music.fromAMix': 'З міксу',
+  'lumen.music.playlistRequested': 'Завантажуємо пісні ({count})',
+  'lumen.music.playlistRequestFailed':
+    'Не вдалося надіслати запит на ці пісні.',
+  'lumen.music.playlistUnavailable':
+    'Не вдалося завантажити цей список відтворення',
+  'lumen.music.getAllSongs': 'Завантажити всі пісні ({count})',
+  'lumen.music.getMissingSong': 'Завантажити відсутню пісню',
+  'lumen.music.playInAurral': 'Відтворити в Aurral',
+  'lumen.music.playlistFilter': 'Показати пісні',
+  'lumen.music.notInLibrary': 'Немає в медіатеці',
+  'lumen.music.onTheWay': 'У дорозі',
+  'lumen.music.showMoreSongs': 'Показати ще {count}',
+  'lumen.music.getPlaylistTitleOne': 'Завантажити 1 пісню?',
+  'lumen.music.getPlaylistTitle': 'Завантажити пісні ({count})?',
+  'lumen.music.getPlaylistSongsBody':
+    'Aurral завантажить пісні по черзі. Стежити за перебігом завантажень можна в розділі «Активність».',
+  'lumen.music.getThem': 'Завантажити',
+  'lumen.music.recommended': 'Рекомендовано для вас',
+  'lumen.music.because': 'На основі вашої колекції: {artist}',
+  'lumen.music.becauseYouListen': 'На основі прослуховувань: {artist}',
+  'lumen.music.playlistsToExplore': 'Добірки для вас',
+  'lumen.music.playlistGenre': 'Жанр добірки',
+  'lumen.music.since': 'З {year} року',
+  'lumen.music.releaseCount': 'Релізів: {count}',
+  'lumen.music.ownedAlbumsPartly':
+    'У вас {owned} з {total} альбомів, з них не повністю: {partly}',
+  'lumen.music.getMissingReleases': 'Завантажити відсутні релізи ({count})',
+  'lumen.music.getAllReleasesTitle': 'Завантажити всі релізи виконавця {name}?',
+  'lumen.music.getAllPlanBody':
+    'Буде надіслано запит на релізи виконавця {name}: {releases}.',
+  'lumen.music.aurralOneAfterAnother': 'Aurral завантажить їх по черзі.',
+  'lumen.music.oneAlbum': '1 альбом',
+  'lumen.music.albumCount': 'Альбомів: {count}',
+  'lumen.music.oneSingleOrEp': '1 сингл або мініальбом',
+  'lumen.music.singlesEpsCount': 'Синглів і мініальбомів: {count}',
+  'lumen.music.albumsAndSmaller': '{albums} і {smaller}',
+  'lumen.music.followingToast':
+    'Ви відстежуєте виконавця {name}: нові релізи завантажуватимуться автоматично',
+  'lumen.music.followingHelp':
+    'Нові альбоми й сингли виконавця {name} завантажуватимуться автоматично. Щоб припинити відстеження, натисніть «Відстежуване».',
+  'lumen.music.followHelp2':
+    'Увімкніть відстеження, щоб нові альбоми й сингли завантажувалися автоматично одразу після виходу.',
+  'lumen.music.ownedAlbums': 'У вас {owned} з {total} альбомів',
+  'lumen.music.followingLabel': 'Відстежуване',
+  'lumen.music.onAlbumAndMoreReason':
+    'Є в «{title}» та інших релізах ({count})',
+  'lumen.music.onAlbumReason': 'Є в «{title}»',
+  'lumen.music.editionOfReason': 'Інше видання «{title}»',
+  'lumen.music.promoReason': 'Промореліз',
+  'lumen.music.openRelease': 'Відкрити «{title}»',
+  'lumen.music.otherReleases': 'Концертні записи, збірки та інше',
+  'lumen.music.showOtherReleases': 'Показати інші видання й сингли ({count})',
+  'lumen.music.hideOtherReleases': 'Приховати інші видання й сингли',
+  'lumen.music.otherEditionsTitle': 'Інші видання й сингли',
+  'lumen.music.hiddenEditions': 'Інші видання',
+  'lumen.music.hiddenCovered': 'Пісні, які вже є в альбомах',
+  'lumen.music.hiddenUnofficial': 'Проморелізи й неофіційні релізи',
+  'lumen.music.failedNoGoodMatch':
+    'Немає відповідних результатів у джерелах: {sources}',
+  'lumen.music.failedNotFound': 'Не знайдено в джерелах: {sources}',
+  'lumen.music.getAllFailed': 'Не вдалося надіслати запит на релізи.',
+  'lumen.music.requestedSongs': 'Запитуємо пісні: {count}',
+  'lumen.music.requestedReleases': 'Запитуємо релізи: {count}',
+  'lumen.music.someRequestsFailed': 'Не вдалося надіслати запити: {count}.',
+  'lumen.music.getAllPlanFailed':
+    'Не вдалося визначити, які релізи запросити. Спробуйте ще раз.',
+  'lumen.music.getAllPlanning':
+    'Визначаємо, у яких релізах є пісні, яких у вас ще немає…',
+  'lumen.music.skippedCoveredOrUnofficial':
+    'Пропущено релізів: {count} (пісні вже враховано або релізи неофіційні).',
+  'lumen.music.getAllNothingNew':
+    'Більше нічого запитувати: у вас і так будуть усі пісні.',
+  'lumen.music.oneExtraSong': 'Ще 1 пісня',
+  'lumen.music.extraSongsCount': 'Додаткові пісні: {count}',
+  'lumen.music.listOfThree': '{first}, {second} і {third}',
+  'lumen.music.unfollowedToast': 'Ви більше не відстежуєте {name}',
+  'lumen.music.followFailed': 'Не вдалося змінити стан відстеження.',
+  'lumen.music.getSinglesEps': 'Запросити сингли й мініальбоми ({count})',
+  'lumen.music.getMoreSongs': 'Запросити ще пісні ({count})',
+  'lumen.music.artistUnavailable': 'Не вдалося завантажити дані про виконавця',
+  'lumen.music.unknownArtist': 'Невідомий виконавець',
+  'lumen.music.allAlbumsOwned': 'Усі альбоми у вашій бібліотеці',
+  'lumen.music.requestingProgress': 'Надсилаємо запити: {done} із {total}',
+  'lumen.music.everythingHad':
+    'Уся музика від {name} уже у вашій бібліотеці або в дорозі.',
+  'lumen.music.artistIncomplete':
+    'Каталог ще не надав даних про цього виконавця',
+  'lumen.music.artistIncompleteHelp':
+    'Альбоми й пісні зазвичай з’являються протягом хвилини.',
+  'lumen.music.seeAllCount': 'Переглянути все ({count})',
+  'lumen.music.unfollowTitle': 'Припинити відстежувати {name}?',
+  'lumen.music.unfollowBody':
+    'Нові релізи більше не завантажуватимуться. Музика, яку ви вже маєте, залишиться у вашій бібліотеці.',
+  'lumen.music.getSongsTitle': 'Запросити ще пісні від {name}?',
+  'lumen.music.getSinglesTitle': 'Запросити сингли й мініальбоми від {name}?',
+  'lumen.music.fansAlsoLike': 'Шанувальникам також подобаються',
+  'lumen.common.loading': 'Завантаження…',
+  'lumen.quickRequest.cancel': 'Скасувати',
+  'lumen.request.couldNotRequestTitle':
+    'Не вдалося надіслати запит на «{title}».',
+  'lumen.request.failed': 'Не вдалося надіслати запит',
+  'lumen.collectors.offTitle': 'Добірки колекціонерів тут не ввімкнено',
+  'lumen.collectors.backToMusic': 'Назад до музики',
+  'lumen.playlist.subtitle':
+    'Вставте посилання на плейліст, щоб побачити, які пісні у вас уже є, і запросити решту. Посилання Deezer відкриваються одразу, а Spotify спочатку потрібно підключити один раз.',
+  'lumen.playlist.connectFirst':
+    'Спочатку підключіть Spotify кнопкою вище, а потім спробуйте ще раз.',
+  'lumen.playlist.linkPlaceholder':
+    'https://www.deezer.com/playlist/… або Spotify / YouTube',
+  'lumen.servarr.keepAvailabilityInSync': 'Синхронізувати дані про наявність',
+  'lumen.servarr.musicAndTracks': 'Музика й треки',
+  'lumen.nav.podcasts': 'Подкасти',
+  'lumen.shell.searchPodcasts': 'Шукати подкасти…',
+  'lumen.shell.searchSongs': 'Шукати пісні, альбоми й виконавців…',
+  'lumen.admin.home.general': 'Загальне',
+  'lumen.admin.home.requestsDiscovery': 'Запити й огляд',
+  'lumen.admin.home.mediaServersReaders': 'Медіасервери й читалки',
+  'lumen.admin.home.indexersDownloads': 'Індексатори й завантаження',
+  'lumen.admin.home.booksAudiobooksComics': 'Книжки, аудіокниги й комікси',
+  'lumen.admin.home.softwareGames': 'Програми й ігри',
+  'lumen.admin.home.system': 'Система',
+  'lumen.tv.monitorFutureSeasons': 'Автоматично отримувати нові сезони',
+  'lumen.tv.monitorFutureSeasonsHelp':
+    'Після цього запиту Sonarr відстежуватиме нові сезони.',
+  'lumen.bookDetail.quotaLoading': 'Перевіряємо ліміт запитів на книжки…',
+  'lumen.bookDetail.quotaReached': 'Ви вичерпали ліміт запитів на книжки.',
+  'lumen.bookDetail.quotaRemaining':
+    'Залишилося запитів на книжки: {remaining} із {limit}.',
+  'lumen.bookDetail.quotaPeriod': 'Період дії ліміту (у днях): {days}.',
+  'lumen.bookDetail.quotaLoadFailure':
+    'Не вдалося перевірити ліміт запитів на книжки. Повторіть перевірку, перш ніж надіслати запит.',
+  'lumen.bookDetail.recheckQuota': 'Перевірити ліміт ще раз',
+  'lumen.bulkBooks.requestBibliography': 'Запитати всю бібліографію',
+  'lumen.bookDetail.viewRequestFormat': 'Переглянути запит ({format})',
+  'lumen.manageBook.title': 'Керування книжкою',
+  'lumen.manageBook.requests': 'Запити',
+  'lumen.manageBook.bothFormats': 'Електронна книжка й аудіокнига',
+  'lumen.manageBook.unknownRequester': 'Автор запиту невідомий',
+  'lumen.manageBook.viewRequest': 'Переглянути запит',
+  'lumen.manageBook.noRequests': 'Немає активних запитів.',
+  'lumen.manageBook.downloads': 'Завантаження',
+  'lumen.manageBook.downloading': 'Завантажується',
+  'lumen.manageBook.noDownloads': 'Немає активних завантажень.',
+  'lumen.manageBook.openEbookService': 'Відкрити електронну книжку в Bookshelf',
+  'lumen.manageBook.openAudiobookService': 'Відкрити аудіокнигу в Bookshelf',
+  'lumen.manageBook.services': 'Сервіси',
+  'lumen.manageBook.library': 'Перевірена бібліотека',
+  'lumen.manageBook.libraryPlan': 'перевірений план бібліотеки',
+  'lumen.manageBook.libraryFailed': 'Не вдалося перевірити копії книжки',
+  'lumen.manageBook.retry': 'Перевірити ще раз',
+  'lumen.manageBook.remove': 'Видалити з бібліотеки',
+  'lumen.manageBook.confirmRemove': 'Видалити копії книжки?',
+  'lumen.manageBook.confirmRemoveBody':
+    'Перевірені копії книжки та їхні файли буде видалено назавжди. Цю дію не можна скасувати.',
+  'lumen.manageBook.keep': 'Залишити копії',
+  'lumen.manageBook.removed': 'Перевірені копії книжки видалено.',
+  'lumen.manageBook.removeFailed':
+    'Не вдалося видалити перевірені копії книжки. Оновіть план і спробуйте ще раз.',
+  'lumen.manageBook.noCopies': 'У сервісах не знайдено перевірених копій.',
+  'lumen.manageBook.checking': 'Перевіряємо налаштовані сервіси для книжок…',
+  'lumen.manageBook.close': 'Закрити',
+  'lumen.manageMedia.type.book': 'Книжка',
+  'lumen.manageMedia.type.music': 'Музика',
+  'lumen.manageMedia.type.comic': 'Комікс',
+  'lumen.manageMedia.type.magazine': 'Журнал',
+  'lumen.manageMedia.title.book': 'Керування книжкою',
+  'lumen.manageMedia.title.music': 'Керування музикою',
+  'lumen.manageMedia.title.comic': 'Керування коміксом',
+  'lumen.manageMedia.title.magazine': 'Керування журналом',
+  'lumen.manageMedia.openService': 'Відкрити налаштований сервіс',
+  'lumen.manageMedia.libraryPlan': 'перевірений план дій для бібліотеки',
+  'lumen.manageMedia.libraryFailed': 'Не вдалося перевірити копії медіа',
+  'lumen.manageMedia.remove': 'Видалити з бібліотеки',
+  'lumen.manageMedia.confirmRemove': 'Видалити копії «{media}»?',
+  'lumen.manageMedia.confirmRemoveBody':
+    'Перевірені копії «{media}» та їхні файли буде видалено назавжди. Цю дію неможливо скасувати.',
+  'lumen.manageMedia.keep': 'Залишити копії',
+  'lumen.manageMedia.removed': 'Перевірені копії «{media}» видалено.',
+  'lumen.manageMedia.removeFailed':
+    'Не вдалося видалити перевірені копії «{media}». Оновіть план і спробуйте ще раз.',
+  'lumen.manageMedia.noCopies': 'У сервісах не знайдено перевірених копій.',
+  'lumen.manageMedia.checking': 'Перевіряємо налаштовані медіасервіси…',
+  'lumen.manageMedia.close': 'Закрити',
+  'lumen.manageMedia.deleteRequest': 'Видалити запит',
+  'lumen.manageMedia.deleteRequestTitle': 'Видалити запис про запит?',
+  'lumen.manageMedia.deleteRequestBody':
+    'Поточні операції буде скасовано, якщо це можливо. Запис про запит і його історію буде видалено назавжди.',
+  'lumen.manageMedia.keepRequest': 'Залишити запит',
+  'lumen.manageMedia.requestDeleted': 'Запис про запит видалено.',
+  'lumen.manageMedia.requestDeleteFailed':
+    'Не вдалося видалити цей запис про запит.',
+  'lumen.bookRecommendations.seriesPart': '{series} № {position}',
+  'lumen.setup.step.defaults': 'Типові налаштування для нових користувачів',
+  'lumen.setup.libraryCount': 'Бібліотеки: {count}',
+  'lumen.mediaServerSavedItem.addButton':
+    'Додати до списку «{list}» на {server}',
+  'lumen.mediaServerSavedItem.addLabel':
+    'Додати «{title}» до списку «{list}» на {server}',
+  'lumen.mediaServerSavedItem.added': 'Додано до списку «{list}» на {server}',
+  'lumen.mediaServerSavedItem.changeNotConfirmed':
+    'Не вдалося підтвердити збереження зміни.',
+  'lumen.mediaServerSavedItem.favorites': 'Обране',
+  'lumen.mediaServerSavedItem.linkAccount':
+    'Прив’язати обліковий запис {server}',
+  'lumen.mediaServerSavedItem.linkHelp':
+    'Перш ніж зберегти цей серіал, прив’яжіть власний обліковий запис {server}.',
+  'lumen.mediaServerSavedItem.loadFailed':
+    'Не вдалося завантажити стан збереження з {server}.',
+  'lumen.mediaServerSavedItem.loadingButton': 'Завантажуємо список «{list}»…',
+  'lumen.mediaServerSavedItem.loadingLabel':
+    'Завантаження списку «{list}» на {server}',
+  'lumen.mediaServerSavedItem.missingHelp':
+    'Цього серіалу немає в доступному вам каталозі {server}.',
+  'lumen.mediaServerSavedItem.notInCatalog':
+    'Немає в доступному вам каталозі {server}.',
+  'lumen.mediaServerSavedItem.removeButton':
+    'Вилучити зі списку «{list}» на {server}',
+  'lumen.mediaServerSavedItem.removeLabel':
+    'Вилучити «{title}» зі списку «{list}» на {server}',
+  'lumen.mediaServerSavedItem.removed':
+    'Вилучено зі списку «{list}» на {server}',
+  'lumen.mediaServerSavedItem.retryBeforeChange':
+    'Не вдалося підтвердити, чи є серіал у списку на {server}. Повторіть перевірку, перш ніж щось змінювати.',
+  'lumen.mediaServerSavedItem.retryButton': 'Перевірити ще раз',
+  'lumen.mediaServerSavedItem.retryHelp':
+    'Повторна перевірка лише показує, чи є серіал у списку. Вона не додає й не вилучає його.',
+  'lumen.mediaServerSavedItem.retryLabel':
+    'Ще раз перевірити стан у списку «{list}» на {server}',
+  'lumen.mediaServerSavedItem.saveHelp':
+    'Збережіть увесь серіал у своєму списку «{list}» на {server}. Це не змінить ваш список перегляду в SeerrNG чи статус запиту.',
+  'lumen.mediaServerSavedItem.unavailableButton': 'Список «{list}» недоступний',
+  'lumen.mediaServerSavedItem.unavailableLabel':
+    'Список «{list}» на {server} недоступний',
+  'lumen.mediaServerSavedItem.updateFailed':
+    'Не вдалося оновити стан збереження на {server}.',
+  'lumen.mediaServerSavedItem.verifyFailed':
+    'Не вдалося перевірити стан збереження.',
+  'lumen.mediaServerSavedItem.watchlist': 'Список перегляду',
+  'lumen.readerDelivery.browseIn':
+    'Переглянути бібліотеку «{library}» у {service}',
+  'lumen.readerDelivery.ebooks': 'Електронні книжки',
+  'lumen.readerDelivery.audiobooks': 'Аудіокниги',
+  'lumen.readerDelivery.comics': 'Комікси',
+  'lumen.readerDelivery.magazinePdfs': 'Журнали у PDF',
+  'lumen.category.disabledForServer':
+    'Категорію «{category}» вимкнено на цьому сервері.',
+  'lumen.settings.confirmFailed':
+    'Сервер прийняв зміну, але Lumen не вдалося підтвердити, що її збережено. Не закривайте форму й повторіть перевірку.',
+  'components.Common.available': 'Доступно',
+  'lumen.music.allSongs': 'Усі пісні ({count})',
+  'lumen.detail.discoverNavigation': 'Інші назви з розділу «Огляд»',
+  'lumen.videoRating.showAll': 'Показати всі оцінки ({count})',
+  'lumen.status.hdAnd4k': 'HD + 4K',
+  'lumen.detail.showAllCount': 'Показати все ({count})',
+  'lumen.detail.cast': 'Акторський склад',
+  'lumen.detail.fullCastCrew': 'Усі актори й знімальна група',
+  'lumen.detail.allDetails': 'Усі подробиці',
+  'lumen.detail.fewerDetails': 'Менше подробиць',
+  'lumen.movie.fact.release': 'Дата виходу',
+  'lumen.movie.fact.studio': 'Студія',
+  'lumen.detail.castCrew': 'Актори й знімальна група',
+  'lumen.detail.details': 'Подробиці',
+  'lumen.music.creditsDetails': 'Учасники й подробиці',
+  'lumen.me.libraryTools': 'Бібліотека й інструменти',
+  'lumen.admin.home.mediaServices': 'Медіасервіси',
+  'lumen.detail.allEditions': 'Усі видання ({count})',
+  'lumen.detail.showFewer': 'Показати менше',
+  'lumen.bookDetail.allNarrations': 'Усі озвучення ({count})',
+  'lumen.bookDetail.edition': 'Видання',
+  'lumen.bookDetail.ebookEpub': 'Електронна книжка · EPUB',
+  'lumen.bookDetail.pageCount': 'Сторінок: {count}',
+  'lumen.search.suggest.queries': 'Пошукові запити',
+  'lumen.search.suggest.recent': 'Нещодавні',
+  'lumen.search.suggest.people': 'Люди',
+  'lumen.search.suggest.titles': 'Назви',
+  'lumen.search.suggest.didYouMean': 'Можливо, ви мали на увазі',
+  'lumen.search.suggest.owned': 'У медіатеці',
+  'lumen.search.suggest.label': 'Підказки пошуку',
+  'lumen.search.suggest.artists': 'Виконавці',
+  'lumen.search.suggest.albums': 'Альбоми',
+  'lumen.search.suggest.songs': 'Пісні',
+  'lumen.search.suggest.shows': 'Шоу',
+  'lumen.search.top.heading': 'Найкращий результат',
+  'lumen.search.top.person': 'Особа',
+  'lumen.search.top.series': 'Серіал',
+  'lumen.search.top.movie': 'Фільм',
+  'lumen.search.top.openSeason': 'Відкрити сезон {season}',
+  'lumen.search.top.matches': 'Збіги',
+  'lumen.search.top.knownFor': 'Відомі роботи',
+  'lumen.search.showingResultsFor': 'Результати пошуку за запитом «{term}»',
+  'lumen.search.didYouMean': 'Можливо, ви мали на увазі',
+  'lumen.search.source.video': 'Фільми й серіали',
+  'lumen.search.source.music': 'Музика',
+  'lumen.search.source.authors': 'Автори',
+  'lumen.search.source.magazines': 'Журнали',
+  'lumen.search.section.podcasts': 'Подкасти',
+  'lumen.search.source.podcasts': 'Подкасти',
+  'lumen.member.adminOnlyTitle': 'Ця сторінка лише для адміністраторів',
+  'lumen.member.adminOnlyBody':
+    'Її може відкрити лише ваш адміністратор. Усе, що вам доступно, є в розділах «Огляд», «Пошук», «Запити» та «Ви».',
+  'lumen.member.notAvailable':
+    'Це недоступно на цьому сервері. Зверніться до адміністратора.',
+  'lumen.member.askAdmin':
+    'Якщо вам це потрібно, зверніться до адміністратора.',
+  'lumen.bookRecommendations.memberUnavailable':
+    'Для вашого облікового запису не налаштовано рекомендації книжок. Зверніться до адміністратора.',
+  'lumen.request.undo': 'Скасувати',
+  'lumen.request.undone': 'Запит скасовано.',
+  'lumen.request.undoFailed':
+    'Тут не вдалося скасувати запит. Це можна зробити в розділі «Запити».',
+  'lumen.request.confirmMovieTitle': 'Запросити {title}?',
+  'lumen.request.confirmMovieBody': 'Завантаження почнеться одразу.',
+  'lumen.request.notNow': 'Не зараз',
+  'lumen.detail.thisMovie': 'цей фільм',
+  'lumen.tv.alsoGetNewSeasons':
+    'Також завантажувати нові сезони, щойно вони виходять',
+  'lumen.tv.notAiredYet': 'Ще не вийшло',
+  'lumen.tv.nextEpisodes.one': 'Завантажує наступну серію під час перегляду',
+  'lumen.tv.nextEpisodes.many':
+    'Завантажує наступні серії під час перегляду: {count}',
+  'lumen.requests.row.nextEpisode': 'Наступна серія під час перегляду',
+  'lumen.requests.row.episodesAhead':
+    'Завантажує серії наперед під час перегляду: {count}',
+  'lumen.bulkBooks.inLibrary': 'У бібліотеці',
+  'lumen.bulkBooks.requested': 'Запит надіслано',
+  'lumen.bulkBooks.failedEarlier': 'Запит не пройшов',
+  'lumen.bulkBooks.blocked': 'Не можна запросити',
+  'lumen.bulkBooks.outcome.created': 'Запит надіслано',
+  'lumen.bulkBooks.outcome.inLibrary': 'Уже в бібліотеці',
+  'lumen.bulkBooks.outcome.alreadyRequested': 'Запит уже надіслано',
+  'lumen.bulkBooks.outcome.failedRequest': 'Ваш попередній запит не пройшов',
+  'lumen.bulkBooks.outcome.blocklisted': 'Не можна запросити',
+  'lumen.bulkBooks.outcome.editionUnavailable':
+    'Це озвучення недоступне. Спробуйте вибрати «Будь-який диктор англійською».',
+  'lumen.bulkBooks.outcome.quota': 'Перевищено ваш ліміт запитів',
+  'lumen.bulkBooks.outcome.notAllowed':
+    'З вашого облікового запису не можна запросити цю книжку',
+  'lumen.bulkBooks.outcome.unavailable':
+    'Не вдалося запросити цю книжку. Спробуйте пізніше.',
+  'lumen.bulkBooks.retryFailed': 'Не вдалося повторити запит на цю книжку',
+  'lumen.bulkBooks.retrying': 'Повторюємо запит',
+  'lumen.bulkBooks.retry': 'Повторити',
+  'lumen.bulkBooks.narrator': 'Диктор',
+  'lumen.bulkBooks.anyNarrator': 'Будь-який диктор англійською',
+  'lumen.bulkBooks.sameNarrator': 'Один диктор для всієї серії',
+  'lumen.bulkBooks.narratorCoverage':
+    '{narrator} · {covered} із {total} книжок',
+  'lumen.bulkBooks.sameNarratorHelp':
+    'Для книжок, яких цей диктор не озвучував, буде вибрано іншого диктора англійською.',
+  'lumen.cards.bookRetrying': 'Повторюємо запит на {title} · {format}',
+  'lumen.cards.retryFailed': 'Не вдалося повторити цей запит',
+  'lumen.cards.retryInstead':
+    'Ваш попередній запит на {title} не пройшов. Натисніть «Повторити», щоб спробувати ще раз.',
+  'lumen.cards.retryBookLabel': 'Повторити запит на {title} ({format})',
+  'lumen.cards.retry': 'Повторити',
+  'lumen.bookDetail.retryInstead':
+    'Ваш попередній запит на цю книжку не пройшов. Натисніть «Повторити», щоб спробувати ще раз.',
+  'lumen.bookDetail.retrying': 'Повторюємо запит на {title}',
+  'lumen.bookDetail.retryFailed': 'Не вдалося повторити цей запит',
+  'lumen.bookDetail.askForBookAccess':
+    'Попросіть адміністратора надати доступ до книжок',
+  'lumen.bookDetail.retryRequest': 'Повторити запит',
+  'lumen.bulkBooks.retryTitle': 'Повторити запит на «{title}»',
+  'lumen.bulkBooks.outcome.editionUnavailableEbook':
+    'Це видання не можна замовити.',
+  'lumen.requests.row.queuedDetail':
+    'Завантаження в черзі й незабаром почнеться.',
+  'lumen.member.notOnAccount':
+    'Ця можливість недоступна для вашого облікового запису. Зверніться до адміністратора.',
+  'lumen.collectors.unavailableMember':
+    'Якщо хочете їх увімкнути, зверніться до адміністратора.',
+  'lumen.swipe.turnedOff':
+    'Функцію «Гортати» вимкнено на цьому сервері. Зверніться до адміністратора.',
+  'lumen.requestHistory.downloads.one': '{count} завантаження',
+  'lumen.requestHistory.downloads.two': '{count} завантаження',
+  'lumen.requestHistory.downloads.few': '{count} завантаження',
+  'lumen.requestHistory.downloads.many': '{count} завантажень',
+  'lumen.requestHistory.downloads.other': '{count} завантаження',
+  'lumen.requestFiles.notOffered':
+    'На цьому сервері завантаження недоступні. У бібліотеці й далі можна дивитися, читати й слухати.',
+  'lumen.requestFiles.otherRequest':
+    'Цей матеріал додано до бібліотеки за чужим запитом. Файли доступні лише за власними запитами, тож тут нічого завантажити.',
+  'lumen.detail.thisSeries': 'цей серіал',
+  'lumen.requests.row.searchingDetail': 'Шукаємо копію для завантаження.',
+  'lumen.requests.row.searchingDelayedDetail':
+    'Копію ще не знайдено. Пошук триває автоматично — пошук новинок може зайняти кілька днів або тижнів.',
+  'lumen.requests.row.searchingLongDelayedDetail':
+    'Копію ще не знайдено. Пошук триває автоматично — пошук новинок може зайняти кілька днів або тижнів. Якщо ви вже довго чекаєте, можете звернутися до адміністратора.',
+  'lumen.request.confirmSeasonTitle':
+    'Надіслати запит на сезон {season} серіалу «{title}»?',
+  'lumen.request.confirmAllSeasonsTitle':
+    'Надіслати запит на всі сезони ({count}) серіалу «{title}»?',
+  'lumen.request.confirmSeasonRangeTitle':
+    'Надіслати запит на сезони {start}–{end} серіалу «{title}»?',
+  'lumen.request.confirmSeasonsListTitle':
+    'Надіслати запит на сезони {seasons} серіалу «{title}»?',
+  'lumen.bookDetail.allNarrationsSearchingLong':
+    'Запити надіслано на всі доступні для замовлення версії озвучення, але поки не знайдено жодної копії.',
+  'lumen.search.top.author': 'Автор',
+  'lumen.bulkBooks.selectedOfTotal': 'Вибрано {selected} із {total}',
+  'lumen.bulkBooks.limitReached': 'За раз можна вибрати щонайбільше {limit}.',
+  'lumen.bookDetail.hardcover': 'Тверда палітурка',
+  'lumen.me.resetPreferencesListHelp': 'Буде скинуто такі налаштування:',
+  'lumen.account.resetThemeOverridesQuestion': 'Скинути зміни теми?',
+  'lumen.account.resetThemeOverridesConfirmHelp':
+    'Буде скинуто такі налаштування:',
+  'lumen.managedMediaCategories.restoreQuestion':
+    'Відновити типові налаштування сервера?',
+  'lumen.managedMediaCategories.restoreConfirmHelp':
+    'Буде скинуто такі налаштування:',
+  'lumen.permission.manageSettingsHelp':
+    'Не надає доступу до налаштувань сервера: для цього потрібні права адміністратора.',
+  'lumen.settingsSearch.placeholder': 'Пошук у налаштуваннях…',
+  'lumen.settingsSearch.suggestions': 'Пропоновані налаштування',
+  'lumen.settingsSearch.matches': 'Налаштування',
+  'lumen.settingsSearch.lookingFor': 'Шукаєте',
+  'lumen.settingsSearch.noMatches': 'Відповідних налаштувань не знайдено.',
+  'lumen.settingsSearch.clearRecent': 'Очистити',
+  'lumen.settingsSearch.section.overviewSetup': 'Огляд і налаштування',
+  'lumen.settingsSearch.section.peopleAccess': 'Користувачі й доступ',
+  'lumen.settingsSearch.section.requestsCategories': 'Запити й категорії',
+  'lumen.settingsSearch.section.mediaServersPlayers':
+    'Медіасервери й програвачі',
+  'lumen.settingsSearch.section.appsServices': 'Застосунки й сервіси',
+  'lumen.settingsSearch.section.downloadsIndexers':
+    'Завантаження й індексатори',
+  'lumen.settingsSearch.section.discoveryMetadata': 'Огляд і метадані',
+  'lumen.settingsSearch.section.memberExperience': 'Можливості для учасників',
+  'lumen.settingsSearch.section.notifications': 'Сповіщення',
+  'lumen.settingsSearch.section.system': 'Система',
+  'lumen.settingsSearch.section.account': 'Обліковий запис',
+  'lumen.settingsSearch.section.lookLanguage': 'Вигляд і мова',
+  'lumen.settingsSearch.section.requests': 'Запити',
+  'lumen.settingsSearch.section.linkedAccounts': 'Пов’язані облікові записи',
+  'lumen.settingsSearch.section.playback': 'Відтворення',
+  'lumen.settingsSearch.section.privacy': 'Конфіденційність',
+  'lumen.settingsSearch.title.you-preferred-language-overrides':
+    'Бажані мови для окремих медіа',
+  'lumen.settingsSearch.title.you-watchlist-sync':
+    'Автозапити зі списків перегляду',
+  'lumen.settingsSearch.title.you-notification-discord':
+    'Сповіщення через Discord',
+  'lumen.settingsSearch.title.you-notification-telegram':
+    'Сповіщення через Telegram',
+  'lumen.settingsSearch.title.you-notification-pushbullet':
+    'Сповіщення через Pushbullet',
+  'lumen.settingsSearch.title.you-notification-pushover':
+    'Сповіщення через Pushover',
+  'lumen.settingsSearch.title.you-link-media-server':
+    'Прив’язати обліковий запис медіасервера',
+  'lumen.settingsSearch.title.you-media-server-info': 'Підключений медіасервер',
+  'lumen.settingsSearch.title.admin-user-actions':
+    'Імпорт або створення локальних користувачів',
+  'lumen.settingsSearch.title.admin-lumen-discover-rows':
+    'Стандартні ряди в розділі «Огляд»',
+  'lumen.settingsSearch.title.admin-lumen-config-json':
+    'Експорт та імпорт lumen-config.json',
+  'lumen.settingsSearch.title.admin-notifications-email':
+    'Сповіщення сервера електронною поштою',
+  'lumen.settingsSearch.title.admin-notifications-discord':
+    'Сповіщення сервера через Discord',
+  'lumen.settingsSearch.title.admin-notifications-slack':
+    'Сповіщення сервера через Slack',
+  'lumen.settingsSearch.title.admin-notifications-telegram':
+    'Сповіщення сервера через Telegram',
+  'lumen.settingsSearch.title.admin-notifications-pushbullet':
+    'Сповіщення сервера через Pushbullet',
+  'lumen.settingsSearch.title.admin-notifications-pushover':
+    'Сповіщення сервера через Pushover',
+  'lumen.settingsSearch.title.admin-notifications-gotify':
+    'Сповіщення сервера через Gotify',
+  'lumen.settingsSearch.title.admin-notifications-ntfy':
+    'Сповіщення сервера через ntfy',
+  'lumen.settingsSearch.title.admin-notifications-webhook':
+    'Сповіщення сервера через вебхуки',
+  'lumen.settingsSearch.title.admin-notifications-webpush':
+    'Сповіщення сервера через Web Push',
+  'lumen.settingsSearch.help.you-my-profile':
+    'Перегляньте профіль свого домогосподарства, ліміти запитів і останні відтворення.',
+  'lumen.settingsSearch.help.you-account-settings':
+    'Відкрийте повні налаштування облікового запису: профіль, мова, папки запитів і пароль.',
+  'lumen.settingsSearch.help.you-display-name':
+    'Змініть ім’я, яке відображається у вашому профілі та запитах.',
+  'lumen.settingsSearch.help.you-email':
+    'Оновіть адресу електронної пошти, прив’язану до вашого локального облікового запису.',
+  'lumen.settingsSearch.help.you-theme':
+    'Виберіть темну чи світлу тему Lumen або використовуйте тему пристрою.',
+  'lumen.settingsSearch.help.you-card-title-view':
+    'Виберіть, коли показувати назви на картках із постерами: лише при наведенні курсора чи завжди.',
+  'lumen.settingsSearch.help.you-display-language':
+    'Виберіть мову меню, кнопок і повідомлень Lumen.',
+  'lumen.settingsSearch.help.you-metadata-language':
+    'Задайте інший код мови метаданих для описів медіа.',
+  'lumen.settingsSearch.help.you-regional-format':
+    'Укажіть дволітерний код країни, щоб налаштувати формат дат і чисел для свого профілю.',
+  'lumen.settingsSearch.help.you-discover-region':
+    'Фільтруйте добірки в розділі «Огляд» за країною чи регіоном випуску.',
+  'lumen.settingsSearch.help.you-streaming-region':
+    'Виберіть країну, для якої показувати, у яких стримінгових сервісах доступні медіа.',
+  'lumen.settingsSearch.help.you-discover-language':
+    'Фільтруйте матеріали в розділі «Огляд» за мовою оригінального озвучення.',
+  'lumen.settingsSearch.help.you-preferred-language-all':
+    'Виберіть бажану мову назв і описів за замовчуванням.',
+  'lumen.settingsSearch.help.you-preferred-language-overrides':
+    'Виберіть іншу бажану мову метаданих окремо для фільмів, серіалів, музики чи книжок.',
+  'lumen.settingsSearch.help.you-card-titles-detail':
+    'Налаштуйте показ назв на постерах окремо для фільмів, серіалів, альбомів і книжок.',
+  'lumen.settingsSearch.help.you-book-home-sections':
+    'Виберіть добірки книжок і аудіокнижок у розділі «Огляд» і змініть їх порядок.',
+  'lumen.settingsSearch.help.you-discover-rows':
+    'Показуйте або приховуйте окремі добірки на головній сторінці розділу «Огляд».',
+  'lumen.settingsSearch.help.you-reset-preferences':
+    'Відновіть стандартні налаштування теми Lumen, відтворення, запитів і добірок у розділі «Огляд».',
+  'lumen.settingsSearch.help.you-advanced-theme-overrides':
+    'Налаштуйте кольори окремих CSS-токенів теми або застосуйте одну з вбудованих тем.',
+  'lumen.settingsSearch.help.you-quick-request':
+    'Показуйте кнопку швидкого запиту просто на постерах, щоб не відкривати сторінку з подробицями.',
+  'lumen.settingsSearch.help.you-whole-series':
+    'Запитуйте всі сезони серіалу за замовчуванням, не вибираючи їх вручну.',
+  'lumen.settingsSearch.help.you-narrator-choice':
+    'Пропонуйте вибрати диктора під час запиту аудіокнижки.',
+  'lumen.settingsSearch.help.you-request-options':
+    'Пропонуйте вибрати сервер, профіль якості й кореневу папку під час швидкого запиту.',
+  'lumen.settingsSearch.help.you-show-books':
+    'Показуйте книжки й аудіокнижки в розділі «Огляд» і в результатах пошуку Lumen.',
+  'lumen.settingsSearch.help.you-request-limits':
+    'Перевірте, скільки запитів на фільми, серіали й книжки ще можна подати в поточному періоді дії ліміту.',
+  'lumen.settingsSearch.help.you-streaming-subscriptions':
+    'Виберіть стримінгові сервіси, на які ви вже підписані, щоб враховувати їх у правилах доступності запитів.',
+  'lumen.settingsSearch.help.you-request-root-folders':
+    'Виберіть бажану кореневу папку для збереження медіа в кожному сервісі.',
+  'lumen.settingsSearch.help.you-import-lists':
+    'Підʼєднайте списки перегляду IMDb, полиці Goodreads або списки Hardcover, щоб автоматично запитувати матеріали з них.',
+  'lumen.settingsSearch.help.you-watchlist-sync':
+    'Автоматично запитуйте фільми, серіали, музику, книжки, комікси й журнали, які додаєте до списків перегляду.',
+  'lumen.settingsSearch.help.you-tv-watch-gate':
+    'Визначте, чи потрібно завершити перегляд попередніх сезонів серіалу, перш ніж переходити до наступних.',
+  'lumen.settingsSearch.help.you-tv-episode-queue':
+    'Укажіть, скільки наступних епізодів автоматично тримати в черзі під час відтворення серіалу.',
+  'lumen.settingsSearch.help.you-notifications':
+    'Виберіть, які особисті сповіщення отримувати, і налаштуйте канали їх доставки.',
+  'lumen.settingsSearch.help.you-notification-email':
+    'Виберіть, про які події щодо запитів і медіа сповіщати електронною поштою.',
+  'lumen.settingsSearch.help.you-notification-openpgp':
+    'Додайте відкритий ключ OpenPGP для шифрування вихідних сповіщень електронною поштою.',
+  'lumen.settingsSearch.help.you-notification-discord':
+    'Укажіть свій ідентифікатор користувача Discord для згадок і виберіть, про які події отримувати сповіщення.',
+  'lumen.settingsSearch.help.you-notification-telegram':
+    'Привʼяжіть ідентифікатор свого чату в Telegram і виберіть, які сповіщення отримувати.',
+  'lumen.settingsSearch.help.you-notification-pushbullet':
+    'Введіть токен доступу Pushbullet і виберіть, про які події отримувати сповіщення.',
+  'lumen.settingsSearch.help.you-notification-pushover':
+    'Налаштуйте ключі Pushover, звук сповіщень і події, за яких вони надсилатимуться.',
+  'lumen.settingsSearch.help.you-notification-webpush':
+    'Підпишіться на сповіщення Web Push у цьому браузері й керуйте пристроями, що їх отримують.',
+  'lumen.settingsSearch.help.you-linked-accounts':
+    'Переглядайте або відʼєднуйте зовнішніх постачальників і облікові записи медіасерверів, підʼєднані для входу.',
+  'lumen.settingsSearch.help.you-link-media-server':
+    'Привʼяжіть обліковий запис Plex або Jellyfin до цього профілю для єдиного входу.',
+  'lumen.settingsSearch.help.you-link-identity-provider':
+    'Привʼяжіть постачальника ідентифікації OpenID Connect до свого облікового запису.',
+  'lumen.settingsSearch.help.you-tracking-accounts':
+    'Підʼєднайте Trakt, AniList або Simkl, щоб синхронізувати історію переглядів і оцінки з розділу «Огляд».',
+  'lumen.settingsSearch.help.you-music-player':
+    'Виберіть, яка програма відкриватиметься, коли ви натискаєте «Відтворити» для композиції чи альбому.',
+  'lumen.settingsSearch.help.you-music-previews':
+    'Увімкніть короткі аудіоуривки, щоб прослуховувати їх перед запитом на додавання альбому.',
+  'lumen.settingsSearch.help.you-library-tools':
+    'Швидкий доступ до розділів «Мої медіа», «Список перегляду», «Календар», «Завантаження» та «Проблеми».',
+  'lumen.settingsSearch.help.you-password':
+    'Установіть або змініть пароль для локального входу в SeerrNG.',
+  'lumen.settingsSearch.help.you-client-tokens':
+    'Створюйте персональні токени API з обмеженими дозволами для допоміжних застосунків або скриптів.',
+  'lumen.settingsSearch.help.you-saved-client-tokens':
+    'Переглядайте активні клієнтські токени й відкликайте ті, яким більше не довіряєте.',
+  'lumen.settingsSearch.help.you-permissions-view':
+    'Перегляньте дозволи, які адміністратор надав вашому обліковому запису.',
+  'lumen.settingsSearch.help.you-maturity-controls':
+    'Налаштуйте обмеження за віковим рейтингом і доступ до вмісту для дорослих для цього облікового запису.',
+  'lumen.settingsSearch.help.you-media-server-info':
+    'Дізнайтеся, який екземпляр медіасервера налаштовано для вашого облікового запису.',
+  'lumen.settingsSearch.help.admin-setup-guide':
+    'Крок за кроком налаштуйте медіасервер, медіатеку, клієнт завантаження та служби.',
+  'lumen.settingsSearch.help.admin-general':
+    'Налаштуйте назву екземпляра, публічну URL-адресу, способи входу й стандартні параметри інтерфейсу.',
+  'lumen.settingsSearch.help.admin-application-title':
+    'Укажіть назву сервера, яка відображатиметься в заголовках сторінок, електронних листах і шапках сторінок.',
+  'lumen.settingsSearch.help.admin-application-url':
+    'Укажіть базову публічну URL-адресу для посилань в електронних листах, запрошеннях і сповіщеннях.',
+  'lumen.settingsSearch.help.admin-youtube-url':
+    'Спрямовуйте посилання на трейлери через URL-адресу самостійно розгорнутого інтерфейсу Invidious або YouTube.',
+  'lumen.settingsSearch.help.admin-default-interface':
+    'Виберіть, куди потраплятимуть відвідувачі: у повний інтерфейс SeerrNG, вбудований Lumen чи окремий Lumen.',
+  'lumen.settingsSearch.help.admin-enforce-default-frontend':
+    'Переспрямовуйте всіх відвідувачів до налаштованого стандартного інтерфейсу без можливості перемикатися між інтерфейсами.',
+  'lumen.settingsSearch.help.admin-lock-lumen-non-admins':
+    'Переспрямовуйте відвідувачів, які не ввійшли в систему або не мають прав адміністратора, з класичних сторінок SeerrNG до вбудованого Lumen і приховуйте посилання на SeerrNG на сторінці входу.',
+  'lumen.settingsSearch.help.admin-other-users-availability':
+    'Визначте, чи можуть учасники бачити, що стало доступним за запитами інших облікових записів.',
+  'lumen.settingsSearch.help.admin-cache-images':
+    'Завантажуйте постери й аватари з TMDB через сервер SeerrNG і кешуйте їх на ньому.',
+  'lumen.settingsSearch.help.admin-version-check':
+    'Періодично перевіряйте, чи вийшли нові версії SeerrNG на GitHub.',
+  'lumen.settingsSearch.help.admin-api-key':
+    'Переглядайте, копіюйте або створюйте заново загальносерверний ключ API, яким користуються засоби автоматизації.',
+  'lumen.settingsSearch.help.admin-spotify-import':
+    'Налаштуйте облікові дані клієнта Spotify, щоб користувачі могли імпортувати списки відтворення й альбоми зі Spotify.',
+  'lumen.settingsSearch.help.admin-download-path-mappings':
+    'Зіставте віддалені шляхи до медіатек Radarr, Sonarr, Lidarr або Bookshelf із локальними точками монтування в режимі лише для читання.',
+  'lumen.settingsSearch.help.admin-users':
+    'Переглядайте облікові записи, змінюйте дозволи, квоти й категорії окремих користувачів або видаляйте користувачів.',
+  'lumen.settingsSearch.help.admin-user-actions':
+    'Імпортуйте користувачів безпосередньо з медіасервера або створюйте локальні облікові записи з електронною поштою й паролем.',
+  'lumen.settingsSearch.help.admin-default-permissions':
+    'Укажіть стандартну маску дозволів для нових та імпортованих облікових записів.',
+  'lumen.settingsSearch.help.admin-local-login':
+    'Дозвольте користувачам входити за адресою електронної пошти або іменем користувача й паролем SeerrNG.',
+  'lumen.settingsSearch.help.admin-media-server-login':
+    'Дозвольте вхід з обліковими даними Plex, Jellyfin або Emby.',
+  'lumen.settingsSearch.help.admin-new-plex-login':
+    'Автоматично створюйте облікові записи для друзів із сервера Plex під час їхнього першого входу.',
+  'lumen.settingsSearch.help.admin-jellyfin-quick-connect':
+    'Вимагайте, щоб користувачі Jellyfin входили за кодами Quick Connect замість паролів.',
+  'lumen.settingsSearch.help.admin-restrict-admin-signin':
+    'Дозвольте адміністраторам входити лише з довірених підмереж LAN або діапазонів CIDR мережі VPN.',
+  'lumen.settingsSearch.help.admin-allowed-admin-networks':
+    'Укажіть IP-адреси й діапазони CIDR, з яких адміністраторам дозволено входити.',
+  'lumen.settingsSearch.help.admin-age-gate':
+    'Приховуйте на рівні сервера вміст для дорослих і матеріали з високим віковим рейтингом від облікових записів з обмеженнями.',
+  'lumen.settingsSearch.help.admin-age-gate-default':
+    'Автоматично застосовуйте вікові обмеження до облікових записів, для яких не задано окремих налаштувань.',
+  'lumen.settingsSearch.help.admin-age-gate-country':
+    'Виберіть країну, за системою класифікації якої визначатимуться вікові рейтинги фільмів і серіалів.',
+  'lumen.settingsSearch.help.admin-request-defaults':
+    'Налаштуйте загальні правила запитів: підтримку 4K, запити на окремі сезони й спеціальні епізоди та вимоги щодо перегляду попереднього сезону.',
+  'lumen.settingsSearch.help.admin-4k-requests':
+    'Увімкніть або вимкніть підтримку запитів на фільми й серіали у 4K для всього екземпляра.',
+  'lumen.settingsSearch.help.admin-partial-requests':
+    'Дозвольте користувачам запитувати окремі сезони замість усього серіалу.',
+  'lumen.settingsSearch.help.admin-special-episodes':
+    'Дозвольте запитувати спеціальні епізоди сезону 0 разом зі звичайними сезонами серіалу.',
+  'lumen.settingsSearch.help.admin-track-episode-availability':
+    'Відстежуйте стан доступності кожного епізоду за даними, синхронізованими з медіасервером.',
+  'lumen.settingsSearch.help.admin-tv-watch-gate-global':
+    'Вимагайте від користувачів додивитися попередній сезон серіалу, перш ніж запитувати наступні сезони.',
+  'lumen.settingsSearch.help.admin-person-bulk-requests':
+    'Дозвольте надсилати запит на всі фільми з фільмографії людини за один раз.',
+  'lumen.settingsSearch.help.admin-default-quotas':
+    'Установіть загальні для інстансу ліміти запитів і тривалість ковзних періодів у днях для кожного типу медіа.',
+  'lumen.settingsSearch.help.admin-available-categories':
+    'Увімкніть або вимкніть фільми, серіали, музику, книжки, комікси, журнали, матеріали для дорослих чи програми для всіх користувачів.',
+  'lumen.settingsSearch.help.admin-default-user-categories':
+    'Виберіть, які категорії медіа будуть увімкнені для нових користувачів за замовчуванням.',
+  'lumen.settingsSearch.help.admin-override-rules':
+    'Спрямовуйте запити, що відповідають правилам, до визначених профілів і папок у Radarr, Sonarr, Lidarr або Bookshelf.',
+  'lumen.settingsSearch.help.admin-media-libraries':
+    'Налаштуйте підключення до Plex, Jellyfin або Emby й виберіть бібліотеки для сканування.',
+  'lumen.settingsSearch.help.admin-full-library-scan':
+    'Запустіть або скасуйте повну перевірку доступності медіа в усіх увімкнених бібліотеках медіасерверів.',
+  'lumen.settingsSearch.help.admin-jellystat':
+    'Підключіть Jellystat, щоб показувати статистику відтворення й історію переглядів із Jellyfin та Emby.',
+  'lumen.settingsSearch.help.admin-navidrome':
+    'Підключіть Navidrome, щоб синхронізувати дані про наявність музики в бібліотеці та її відтворення.',
+  'lumen.settingsSearch.help.admin-audiobookshelf':
+    'Підключіть Audiobookshelf, щоб синхронізувати бібліотеки книжок і аудіокнижок та отримувати посилання для відтворення.',
+  'lumen.settingsSearch.help.admin-kavita':
+    'Підключіть Kavita, щоб синхронізувати книжки, манґу, комікси й журнали у вашій бібліотеці.',
+  'lumen.settingsSearch.help.admin-readmeabook':
+    'Підключіть ReadMeABook, щоб відстежувати наявність аудіокнижок або надсилати запити на них.',
+  'lumen.settingsSearch.help.admin-reader-delivery':
+    'Підключіть інстанси Grimmory або Bookorbit для читання й керуйте полицями для Kobo або OPDS.',
+  'lumen.settingsSearch.help.admin-managed-shelves':
+    'Переглядайте й видаляйте керовані колекції Kobo та полиці для надсилання книжок на пристрої для читання.',
+  'lumen.settingsSearch.help.admin-library-migration':
+    'Переглядайте й безпечно переміщуйте файли книжок та аудіокнижок між кореневими папками BookshelfNG.',
+  'lumen.settingsSearch.help.admin-radarr':
+    'Налаштуйте інстанси Radarr для автоматичного додавання фільмів у стандартній якості та 4K.',
+  'lumen.settingsSearch.help.admin-sonarr':
+    'Налаштуйте інстанси Sonarr для автоматичного додавання серіалів та аніме.',
+  'lumen.settingsSearch.help.admin-lidarr':
+    'Налаштуйте інстанси Lidarr для автоматичного додавання альбомів та іншої музики.',
+  'lumen.settingsSearch.help.admin-aurral':
+    'Налаштуйте підключення до Aurral для роботи з музичними композиціями, списками відтворення та прослуховування в браузері.',
+  'lumen.settingsSearch.help.admin-books':
+    'Налаштуйте сервіси BookshelfNG, Readarr, Bindery або Bookorbit для запитів на книжки й аудіокнижки.',
+  'lumen.settingsSearch.help.admin-lazylibrarian':
+    'Налаштуйте інстанси LazyLibrarian для автоматизації запитів на електронні книжки й аудіокнижки.',
+  'lumen.settingsSearch.help.admin-mylar':
+    'Налаштуйте сервіси Mylar3 для окремих випусків і серій коміксів.',
+  'lumen.settingsSearch.help.admin-kapowarr':
+    'Налаштуйте сервіси Kapowarr для колекцій цифрових коміксів.',
+  'lumen.settingsSearch.help.admin-backissue':
+    'Налаштуйте інстанси BackIssue для коміксів і випусків журналів.',
+  'lumen.settingsSearch.help.admin-whisparr':
+    'Налаштуйте сервіси Whisparr v3 для запитів на медіа з категорії «Для дорослих».',
+  'lumen.settingsSearch.help.admin-sportarr':
+    'Налаштуйте підключення до Sportarr для спортивних подій та автоматичного запису.',
+  'lumen.settingsSearch.help.admin-tunerr':
+    'Підключіть Tunerr, щоб отримувати телепрограми для прямих ефірів, зіставляти канали й синхронізувати телепрограму зі Sportarr.',
+  'lumen.settingsSearch.help.admin-soulseek':
+    'Налаштуйте інтеграцію із Soulseek для отримання музики.',
+  'lumen.settingsSearch.help.admin-software-acquisition':
+    'Налаштуйте Romarr, Questarr, каталоги для емуляції та облікові дані для імпорту бібліотеки Steam.',
+  'lumen.settingsSearch.help.admin-recognition':
+    'Увімкніть функцію «Поділитися для запиту», локальне розпізнавання тексту (OCR) і зіставлення за допомогою ШІ із завантажених знімків екрана.',
+  'lumen.settingsSearch.help.admin-swipe':
+    'Увімкніть режим рекомендацій «Гортати» й налаштуйте моделі Anthropic або OpenAI для добору рекомендацій.',
+  'lumen.settingsSearch.help.admin-prowlarr':
+    'Підключіть Prowlarr для інтерактивного пошуку в індексаторах, зіставлення категорій і діагностики індексаторів.',
+  'lumen.settingsSearch.help.admin-prowlarr-search-limits':
+    'Обмежте кількість пошуків в індексаторах Prowlarr, які користувач може виконати за хвилину.',
+  'lumen.settingsSearch.help.admin-download-clients':
+    'Підключіть qBittorrent, Transmission, Deluge, rTorrent, SABnzbd або TorrentNG, щоб бачити стан завантажень у реальному часі.',
+  'lumen.settingsSearch.help.admin-download-refresh':
+    'Укажіть, як часто SeerrNG має перевіряти перебіг завантажень у підключених клієнтах.',
+  'lumen.settingsSearch.help.admin-connection-hosts':
+    'Зберігайте імена хостів та IP-адреси, щоб повторно використовувати їх в URL внутрішніх сервісів Docker або локальної мережі.',
+  'lumen.settingsSearch.help.admin-discovery-credentials':
+    'Налаштуйте облікові дані для доступу до API із сервера для інтеграцій із Trakt, AniList та Simkl.',
+  'lumen.settingsSearch.help.admin-discovery-regions':
+    'Налаштуйте типові регіони для розділу «Огляд» і стримінгу та виберіть, які жанри й регіони показувати.',
+  'lumen.settingsSearch.help.admin-automatic-blocklist':
+    'Автоматично приховуйте в розділі «Огляд» назви із заблокованими тегами або жанрами TMDB.',
+  'lumen.settingsSearch.help.admin-streaming-policy':
+    'Блокуйте запити або попереджайте користувачів, коли запитані назви вже доступні в їхніх стримінгових сервісах.',
+  'lumen.settingsSearch.help.admin-curated-packs':
+    'Публікуйте або видаляйте спільні пакети JSON, які виправляють зіставлення назв у різних джерелах Огляду.',
+  'lumen.settingsSearch.help.admin-metadata-video':
+    'Виберіть джерело метаданих для серіалів і аніме: TMDB чи TheTVDB.',
+  'lumen.settingsSearch.help.admin-metadata-music':
+    'Налаштуйте кількість одночасних запитів і запитів за секунду до MusicBrainz і Cover Art Archive.',
+  'lumen.settingsSearch.help.admin-metadata-books':
+    'Дозвольте запитувати лише перевірені видання книжок мовами, указаними трилітерними кодами.',
+  'lumen.settingsSearch.help.admin-metadata-credentials':
+    'За потреби введіть токени API або контактні дані для TVDB, MusicBrainz і Cover Art Archive.',
+  'lumen.settingsSearch.help.admin-member-experience':
+    'Налаштуйте оформлення інстансу, типові налаштування учасників, їх блокування та видимість сторінки «Ви».',
+  'lumen.settingsSearch.help.admin-lumen-signin-server':
+    'Налаштуйте назву медіасервера, розташування кнопок входу й супровідні посилання.',
+  'lumen.settingsSearch.help.admin-lumen-login-full-seerr':
+    'Показує на сторінці входу кнопку, яка відкриває повний інтерфейс SeerrNG. Вимкніть цю опцію, щоб користувачі залишалися в Lumen.',
+  'lumen.settingsSearch.help.admin-lumen-branding':
+    'Задайте назву Lumen, завантажте власний логотип і значок вкладки та виберіть обрамлення логотипа.',
+  'lumen.settingsSearch.help.admin-lumen-defaults':
+    'Задайте типову тему й параметри запитів для всіх або заблокуйте налаштування, щоб учасники не могли їх змінювати.',
+  'lumen.settingsSearch.help.admin-lumen-discover-rows':
+    'Виберіть, які добірки в Огляді учасники бачитимуть за замовчуванням і чи зможуть вони змінювати їхню видимість.',
+  'lumen.settingsSearch.help.admin-lumen-music-apps':
+    'Виберіть, які музичні програвачі (Plex, Aurral, Hearth) бачитимуть учасники та який із них буде типовим.',
+  'lumen.settingsSearch.help.admin-lumen-you-page':
+    'Приховайте окремі розділи або всю сторінку «Ви» від учасників без прав адміністратора.',
+  'lumen.settingsSearch.help.admin-lumen-config-json':
+    'Збережіть зміни для всіх, скопіюйте або завантажте lumen-config.json чи імпортуйте наявний файл конфігурації.',
+  'lumen.settingsSearch.help.admin-notifications-email':
+    'Налаштуйте загальні параметри SMTP, дані відправника, шифрування й підписування сповіщень електронною поштою за допомогою PGP.',
+  'lumen.settingsSearch.help.admin-notifications-discord':
+    'Укажіть URL вебхука Discord і виберіть, про які події сервера надсилати сповіщення.',
+  'lumen.settingsSearch.help.admin-notifications-slack':
+    'Укажіть URL вебхука Slack і налаштуйте інтерактивні або інформаційні сповіщення в каналі.',
+  'lumen.settingsSearch.help.admin-notifications-telegram':
+    'Укажіть токен бота Telegram та ідентифікатор чату для автоматичних сповіщень сервера.',
+  'lumen.settingsSearch.help.admin-notifications-pushbullet':
+    'Налаштуйте токен доступу Pushbullet і тег каналу для всього сервера.',
+  'lumen.settingsSearch.help.admin-notifications-pushover':
+    'Укажіть ключі застосунку й користувача Pushover для мобільних push-сповіщень.',
+  'lumen.settingsSearch.help.admin-notifications-gotify':
+    'Укажіть URL власного сервера Gotify і токен застосунку.',
+  'lumen.settingsSearch.help.admin-notifications-ntfy':
+    'Надсилайте сповіщення на вказану тему за URL сервера ntfy. За потреби налаштуйте автентифікацію.',
+  'lumen.settingsSearch.help.admin-notifications-webhook':
+    'Надсилайте власні дані у форматі JSON на кінцеву точку вебхука HTTP із власними заголовками.',
+  'lumen.settingsSearch.help.admin-notifications-webpush':
+    'Увімкніть браузерні сповіщення Web Push для користувачів усього інстансу.',
+  'lumen.settingsSearch.help.admin-network':
+    'Налаштуйте захист від CSRF, пріоритет IPv4, довірені проксі, час очікування, вихідний проксі та HTTPS.',
+  'lumen.settingsSearch.help.admin-csrf-protection':
+    'Відхиляйте запити з браузера, які надходять з інших сайтів і змінюють стан, коли використовується HTTPS.',
+  'lumen.settingsSearch.help.admin-force-ipv4':
+    'Під час підключення до зовнішніх сервісів визначайте адреси IPv4 перед адресами IPv6.',
+  'lumen.settingsSearch.help.admin-trust-proxy':
+    'Враховуйте перенаправлені заголовки клієнта, якщо SeerrNG працює за nginx, Caddy або Traefik.',
+  'lumen.settingsSearch.help.admin-api-timeout':
+    'Задайте максимальний час очікування відповідей від зовнішніх API в секундах.',
+  'lumen.settingsSearch.help.admin-dns-cache-settings':
+    'Увімкніть кешування DNS в оперативній пам’яті та перевизначте мінімальний або максимальний час життя записів (TTL).',
+  'lumen.settingsSearch.help.admin-outbound-proxy':
+    'Спрямовуйте вихідний трафік HTTP і HTTPS до сервісів через проксі HTTP або SOCKS.',
+  'lumen.settingsSearch.help.admin-proxy-password':
+    'Змініть або видаліть пароль для автентифікації на вихідному проксі.',
+  'lumen.settingsSearch.help.admin-proxy-bypass':
+    'Спрямовуйте трафік до локальних підмереж або вказаних імен хостів в обхід вихідного проксі.',
+  'lumen.settingsSearch.help.admin-https-tls':
+    'Увімкніть HTTPS із самопідписаним або власним сертифікатом безпосередньо на сервері SeerrNG.',
+  'lumen.settingsSearch.help.admin-jobs':
+    'Переглядайте розклади cron, запускайте завдання вручну, призупиняйте їх або скасовуйте фонові завдання, що виконуються.',
+  'lumen.settingsSearch.help.admin-logs':
+    'Шукайте в журналах сервера в реальному часі, фільтруйте записи за рівнем важливості та копіюйте їх.',
+  'lumen.settingsSearch.help.admin-caches':
+    'Відстежуйте частку влучань у кеші відповідей API та очищайте окремі кеші.',
+  'lumen.settingsSearch.help.admin-image-caches':
+    'Перевіряйте кількість кешованих зображень TMDB і аватарів, а також обсяг, який вони займають на диску.',
+  'lumen.settingsSearch.help.admin-dns-cache-stats':
+    'Переглядайте поточні показники кешу DNS-запитів і частку влучань у кеш.',
+  'lumen.settingsSearch.help.admin-about':
+    'Переглядайте версію сервера, стан комітів, часовий пояс, примітки до випуску й відомості про авторство.',
+  'lumen.adminSettings.lockNonAdminsTitle':
+    'Залишати користувачів без прав адміністратора в Lumen',
+  'lumen.adminSettings.lockNonAdminsHelp':
+    'Перенаправляє відвідувачів, які не ввійшли в обліковий запис, і користувачів без прав адміністратора з класичних сторінок SeerrNG до вбудованого Lumen та приховує посилання на SeerrNG на сторінці входу.',
+  'lumen.adminSettings.generalSettingsLink': 'Загальні налаштування',
+  'lumen.adminSettings.signInMethodsTitle': 'Способи входу',
+  'lumen.adminSettings.signInMethodsHelp':
+    'Способи входу (лише через Plex, локальний вхід і OpenID) можна налаштувати в розділі «Способи входу».',
+  'lumen.adminSettings.signInMethodsLink': 'Способи входу',
+  'lumen.settingsSearch.help.admin-lumen-lock-non-admins':
+    'Перенаправляє відвідувачів, які не ввійшли в обліковий запис, і користувачів без прав адміністратора з класичних сторінок SeerrNG до вбудованого Lumen та приховує посилання на SeerrNG на сторінці входу.',
+  'lumen.settingsSearch.help.admin-lumen-signin-methods':
+    'Способи входу (лише через Plex, локальний вхід і OpenID) можна налаштувати в розділі «Способи входу».',
+  'lumen.experience.template.simple.name': 'Спрощений',
+  'lumen.experience.template.simple.description':
+    'Огляд, пошук, запити й основні налаштування розділу «Ви». Приховує розширені інструменти, засоби вибору, спливні панелі оцінок і додаткові розділи.',
+  'lumen.experience.template.standard.name': 'Стандартний',
+  'lumen.experience.template.standard.description':
+    'Відповідає типовим налаштуванням Lumen: персоналізація доступна, додаткових обмежень немає.',
+  'lumen.experience.template.full.name': 'Повний',
+  'lumen.experience.template.full.description':
+    'Показує всі каталоги, добірки в «Огляді», засоби вибору й підрозділи розділу «Ви», доступні для облікового запису.',
+  'lumen.experience.menu.discoverHelp':
+    'Стрічка головної сторінки з тематичними добірками та рекомендаціями.',
+  'lumen.experience.menu.searchHelp':
+    'Поле пошуку, вкладка «Пошук» на телефонах і сторінка /search.',
+  'lumen.experience.menu.moviesHelp':
+    'Пункт «Огляд фільмів» у бічному меню та кнопка фільтра в «Огляді».',
+  'lumen.experience.menu.seriesHelp':
+    'Пункт «Огляд серіалів» у бічному меню та кнопка фільтра в «Огляді».',
+  'lumen.experience.menu.booksHelp':
+    'Категорія «Книжки» в меню навігації, «Огляді» та «Пошуку».',
+  'lumen.experience.menu.audiobooksHelp':
+    'Категорія «Аудіокниги» в меню навігації, «Огляді» та «Пошуку».',
+  'lumen.experience.menu.musicHelp':
+    'Каталог музики та сторінки запитів на її додавання.',
+  'lumen.experience.menu.podcastsHelp':
+    'Каталог подкастів і сторінки запитів на їх додавання.',
+  'lumen.experience.menu.comicsHelp':
+    'Каталог коміксів і сторінки запитів на їх додавання.',
+  'lumen.experience.menu.magazinesHelp':
+    'Каталог журналів і сторінки запитів на їх додавання.',
+  'lumen.experience.menu.gamesHelp': 'Каталог ігор, «Пошук ігор» і «Мої ігри».',
+  'lumen.experience.menu.softwareHelp':
+    'Пункт для запиту на додавання програм у розділі «Ігри».',
+  'lumen.experience.menu.patchesHelp':
+    'Розділ перекладів ROM і фанатських патчів.',
+  'lumen.experience.menu.sportsHelp':
+    'Каталог спортивних подій і запити на їх додавання.',
+  'lumen.experience.menu.adultHelp':
+    'Категорія «Для дорослих» (також потрібен дозвіл для облікового запису).',
+  'lumen.experience.menu.bookRecommendationsHelp':
+    'Сторінка персоналізованих рекомендацій книжок від ШІ та за схожістю.',
+  'lumen.experience.menu.collectorPicksHelp':
+    'Добірки музичних альбомів від спільноти.',
+  'lumen.experience.menu.shareHelp':
+    'Вставте посилання або хеш файлу, щоб знайти відповідний медіаматеріал.',
+  'lumen.experience.menu.requestsHelp':
+    'Вкладка вхідних запитів і пункт у бічному меню.',
+  'lumen.experience.menu.followingHelp':
+    'Відстежувані виконавці й автори та сповіщення про майбутні випуски.',
+  'lumen.experience.menu.downloadsHelp':
+    'Черга активних завантажень (також потрібен дозвіл).',
+  'lumen.experience.menu.indexerSearchHelp':
+    'Прямий пошук релізів (також потрібен дозвіл).',
+  'lumen.experience.menu.issuesHelp':
+    'Список повідомлень про проблеми з відтворенням і файлами.',
+  'lumen.experience.menu.blocklistHelp':
+    'Список заблокованих назв (також потрібен дозвіл).',
+  'lumen.experience.menu.watchlistHelp':
+    'Сторінка назв із синхронізованого списку перегляду.',
+  'lumen.experience.menu.myMediaHelp': 'Переглядайте те, що вже є в медіатеці.',
+  'lumen.experience.menu.swipeHelp':
+    'Картки, які можна гортати, щоб швидко вибрати фільм чи серіал.',
+  'lumen.experience.menu.watchSessionsHelp':
+    'Голосування за те, що дивитися разом удома.',
+  'lumen.experience.menu.recordingsHelp':
+    'Записи DVR, якщо налаштовано пряме телебачення.',
+  'lumen.experience.menu.calendarHelp':
+    'Календар майбутніх епізодів і релізів.',
+  'lumen.experience.menu.comingSoonHelp':
+    'Окрема сторінка «Незабаром» у бічному меню.',
+  'lumen.experience.menu.providersHelp':
+    'Перегляд каталогу з фільтром за стримінговим сервісом.',
+  'lumen.experience.menu.youHelp':
+    'Розділ особистих налаштувань. Якщо його приховати, натискання на аватар відкриватиме «Мій профіль».',
+  'lumen.experience.area.menu': 'Меню',
+  'lumen.experience.area.discover': 'Огляд',
+  'lumen.experience.area.requesting': 'Подання запитів',
+  'lumen.experience.area.youPage': 'Сторінка «Ви»',
+  'lumen.experience.area.settings': 'Налаштування',
+  'lumen.experience.membersSee': 'Учасники бачать',
+  'lumen.experience.hidden': 'Приховано',
+  'lumen.experience.changed': 'Змінено',
+  'lumen.experience.revertChoice': 'Скасувати зміну',
+  'lumen.experience.profileName': 'Назва профілю',
+  'lumen.experience.basedOn': 'На основі шаблону «{template}»',
+  'lumen.experience.previewAs': 'Переглянути від імені {name}',
+  'lumen.experience.resetToTemplate': 'Скинути до шаблону «{template}»',
+  'lumen.experience.overridesIntro':
+    'Ці зміни доповнюють профіль «{profile}» і діють лише для цієї людини.',
+  'lumen.experience.clearChanges': 'Скинути зміни',
+  'lumen.experience.areasLabel': 'Розділи інтерфейсу',
+  'lumen.experience.discover.configuredShelves': 'Налаштовані добірки в огляді',
+  'lumen.experience.discover.configuredShelvesHelp':
+    'Окремі ряди добірок, які адміністратор налаштував у розділі «Огляд».',
+  'lumen.experience.discover.bookShelves': 'Полиці з книжками й аудіокнигами',
+  'lumen.experience.discover.bookShelvesHelp':
+    'Особисті книжкові полиці в розділі «Огляд».',
+  'lumen.experience.discover.ratingsPopover':
+    'Спливні відомості про оцінки на картках',
+  'lumen.experience.discover.ratingsPopoverHelp':
+    'Відомості про оцінку, що з’являються, якщо навести курсор на позначку оцінки на картці фільму чи серіалу або торкнутися її.',
+  'lumen.experience.requesting.serverQualityPicker':
+    'Вибір сервера, якості та 4K',
+  'lumen.experience.requesting.serverQualityPickerHelp':
+    'Дозволити учасникам із відповідними правами вибирати сервери Radarr/Sonarr/Readarr, роздільність 4K або HD, профілі якості й кореневі папки.',
+  'lumen.experience.requesting.seasonPicker': 'Вибір сезонів і епізодів',
+  'lumen.experience.requesting.seasonPickerHelp':
+    'Показувати прапорці для окремих сезонів і кнопки «Вибрати сезони» на сторінках серіалів. Якщо ці елементи приховано, запит подається на весь серіал.',
+  'lumen.experience.requesting.narratorChoice': 'Вибір голосу для аудіокниги',
+  'lumen.experience.requesting.narratorChoiceHelp':
+    'Пропонувати учасникам вибрати версію озвучення, перш ніж подати запит на аудіокнигу.',
+  'lumen.experience.requesting.quickRequest': 'Швидкий запит із постера',
+  'lumen.experience.requesting.quickRequestHelp':
+    'Показувати кнопки швидкого запиту при наведенні курсора на постер і на картках на сенсорних екранах.',
+  'lumen.experience.requesting.quickRequestOptions':
+    'Панель параметрів швидкого запиту',
+  'lumen.experience.requesting.quickRequestOptionsHelp':
+    'Під час швидкого запиту з постера пропонувати вибрати сервер і папку замість того, щоб надсилати запит одним натисканням із типовими параметрами.',
+  'lumen.experience.youPage.showPage': 'Сторінка й вкладка «Ви»',
+  'lumen.experience.youPage.showPageHelp':
+    'Якщо вкладку «Ви» приховано, аватар відкриває «Мій профіль».',
+  'lumen.experience.defaultTheme': 'Початкова тема',
+  'lumen.experience.defaultThemeHelp':
+    'Діє, доки учасник не вибере власну тему.',
+  'lumen.experience.filterSettings': 'Фільтрувати особисті налаштування',
+  'lumen.experience.sectionTitle': 'Профілі можливостей',
+  'lumen.experience.sectionHelp':
+    'Визначте в профілі, що бачитимуть учасники. Адміністратори завжди бачать усе, крім випадків, коли користуються попереднім переглядом.',
+  'lumen.experience.backToProfiles': 'Назад до профілів можливостей',
+  'lumen.experience.resetDone':
+    'Відновлено типові налаштування шаблону «{template}».',
+  'lumen.experience.customBase': 'Власний',
+  'lumen.experience.onePerson': '1 особа',
+  'lumen.experience.peopleCount': 'Кількість учасників: {count}',
+  'lumen.experience.defaultBadge': 'Типовий для всіх',
+  'lumen.experience.edit': 'Редагувати',
+  'lumen.experience.makeDefault': 'Зробити типовим',
+  'lumen.experience.rename': 'Перейменувати',
+  'lumen.experience.duplicate': 'Дублювати',
+  'lumen.experience.copyName': '{name} (копія)',
+  'lumen.experience.delete': 'Видалити',
+  'lumen.experience.templatesHeading': 'Вбудовані шаблони',
+  'lumen.experience.templatesHelp':
+    'Шаблони не можна редагувати напряму. Скористайтеся одним із них як основою для власного профілю.',
+  'lumen.experience.useAsStartingPoint': 'Використати як основу',
+  'lumen.experience.newFromTemplateTitle': 'Створити профіль',
+  'lumen.experience.renameTitle': 'Перейменувати профіль',
+  'lumen.experience.duplicateTitle': 'Дублювати профіль',
+  'lumen.experience.newFromTemplateBody':
+    'Назвіть новий профіль так, щоб його було легко впізнати на сторінці «Користувачі».',
+  'lumen.experience.renameBody':
+    'Цей профіль і надалі буде призначений тим самим учасникам.',
+  'lumen.experience.duplicateBody':
+    'Буде створено копію з тими самими налаштуваннями, яку можна редагувати.',
+  'lumen.experience.saveName': 'Зберегти назву',
+  'lumen.experience.createProfile': 'Створити профіль',
+  'lumen.experience.cancel': 'Скасувати',
+  'lumen.experience.deleteTitle': 'Видалити «{name}»?',
+  'lumen.experience.deleteMoveBody':
+    'Кількість учасників, які зараз використовують «{name}»: {count}. Спочатку виберіть, на який профіль їх перевести.',
+  'lumen.experience.deleteEmptyBody': 'Профіль «{name}» буде видалено з Lumen.',
+  'lumen.experience.movePeopleTo': 'Перевести учасників на профіль',
+  'lumen.experience.assignmentsSaved': 'Налаштування можливостей оновлено.',
+  'lumen.experience.assignmentsSaveFailed':
+    'Не вдалося зберегти налаштування можливостей.',
+  'lumen.experience.bulkToolbarAria': 'Масове призначення профілів можливостей',
+  'lumen.experience.selectAll': 'Усі',
+  'lumen.experience.selectJoinedMonth': 'Приєдналися цього місяця',
+  'lumen.experience.selectHasChanges': 'Є зміни',
+  'lumen.experience.onProfilePick': 'За профілем',
+  'lumen.experience.selectOnProfileAria':
+    'Швидко вибрати користувачів із певним профілем',
+  'lumen.experience.chooseProfile': 'Вибрати профіль…',
+  'lumen.experience.onProfileOption': 'З профілем «{name}»',
+  'lumen.experience.clearSelection': 'Скасувати вибір',
+  'lumen.experience.setProfileAction': 'Призначити профіль…',
+  'lumen.experience.profilePlusOneChange': '{name} + 1 зміна',
+  'lumen.experience.profilePlusChanges': '{name} + зміни ({count})',
+  'lumen.experience.selectPerson': 'Вибрати {name}',
+  'lumen.experience.adminSeesAll': 'Адміністратор · бачить усе',
+  'lumen.experience.personProfileAria':
+    'Профіль можливостей користувача {name}',
+  'lumen.experience.customise': 'Налаштувати',
+  'lumen.experience.bulkConfirmOne':
+    'Призначити профіль «{profile}» 1 користувачу',
+  'lumen.experience.bulkConfirm':
+    'Призначити профіль «{profile}» (користувачів: {count})',
+  'lumen.experience.bulkTitle': 'Призначити профіль можливостей',
+  'lumen.experience.bulkBodyOne':
+    'Виберіть профіль можливостей для 1 вибраного користувача.',
+  'lumen.experience.bulkBody':
+    'Виберіть профіль можливостей для вибраних користувачів ({count}).',
+  'lumen.experience.targetProfile': 'Профіль',
+  'lumen.experience.keepCustomChanges': 'Зберегти індивідуальні зміни',
+  'lumen.experience.keepCustomChangesHelp':
+    'Перенести до нового профілю індивідуальні значення окремих параметрів кожного користувача.',
+  'lumen.experience.clearCustomChanges': 'Скинути індивідуальні зміни',
+  'lumen.experience.clearCustomChangesHelp':
+    'Застосувати до вибраних користувачів усі типові налаштування нового профілю без винятків.',
+  'lumen.experience.preview.bannerAria':
+    'Керування попереднім переглядом можливостей',
+  'lumen.experience.preview.banner': 'Перегляд від імені {name}',
+  'lumen.experience.preview.exit': 'Вийти',
+  'lumen.experience.featureHidden':
+    'Цей розділ приховано згідно з вашим профілем можливостей.',
+  'lumen.experience.migrationFailed':
+    'Не вдалося імпортувати профілі можливостей із lumen-config.json.',
+  'lumen.experience.loadFailed':
+    'Не вдалося завантажити профілі можливостей із сервера. Повторіть спробу перед редагуванням профілів, щоб не втратити чинні призначення.',
+  'lumen.experience.maxProfilesReached':
+    'Можна створити не більше 50 профілів.',
+  'lumen.admin.nav.overviewHome': 'Огляд і налаштування',
+  'lumen.admin.dest.requestRules': 'Правила й типові налаштування запитів',
+  'lumen.admin.dest.ageRating': 'Віковий рейтинг',
+  'lumen.admin.dest.aiProvider': 'Постачальник ШІ',
+  'lumen.admin.dest.requestLimits': 'Ліміти запитів',
+  'lumen.adminRail.aria': 'Розділи адміністрування',
+  'lumen.adminRail.sectionsButton': 'Розділи',
+  'lumen.adminRail.moreTools': 'Інструменти й пов’язані сторінки',
+  'lumen.adminRail.canonical': 'Канонічний',
+  'lumen.adminRail.summary.overview':
+    'Контрольний список налаштувань, загальний стан служб, нещодавні проблеми та ідентифікаційні дані сервера.',
+  'lumen.adminRail.summary.people':
+    'Керуйте обліковими записами, дозволами, типовими віковими рейтингами й типовими лімітами запитів.',
+  'lumen.adminRail.summary.requests':
+    'Керуйте правилами запитів на сервері, доступними категоріями медіа та правилами зміни місць призначення.',
+  'lumen.adminRail.summary.mediaServers':
+    'Стежте за станом і налаштовуйте Plex, Jellyfin, Emby, а також сервери для читання й музики.',
+  'lumen.adminRail.summary.apps':
+    'Поточний стан і налаштування Radarr, Sonarr, Lidarr, Aurral, Bookshelf, а також сервісів для коміксів, прямого ефіру, програм та інструментів.',
+  'lumen.adminRail.summary.downloads':
+    'Стежте за клієнтами завантажень, покриттям індексаторів Prowlarr та іменами вузлів локальної мережі для повторного використання.',
+  'lumen.adminRail.summary.discovery':
+    'Налаштуйте інтеграції з Trakt, AniList і Simkl, регіони, постачальників метаданих і спільні параметри постачальників ШІ.',
+  'lumen.adminRail.summary.experience':
+    'Профілі можливостей для учасників, видимість пунктів навігації, оформлення, типові налаштування й lumen-config.json.',
+  'lumen.adminRail.summary.notifications':
+    'Налаштуйте загальні канали сповіщень: електронну пошту, Discord, Slack, Telegram і push-сповіщення.',
+  'lumen.adminRail.summary.system':
+    'Мережева безпека, зворотний проксі, HTTPS, заплановані завдання, журнали, кеші та відомості про версію сервера.',
+  'lumen.adminRail.page.overviewHome':
+    'Перегляньте список кроків налаштування, поточний стан сервісів і нещодавні проблеми.',
+  'lumen.adminRail.page.setupGuide':
+    'Пройдіть покрокове початкове налаштування сервера.',
+  'lumen.adminRail.page.general':
+    'Назва застосунку, публічна URL-адреса, ключ API, імпорт зі Spotify і зіставлення шляхів.',
+  'lumen.adminRail.page.users':
+    'Керуйте обліковими записами, дозволами окремих користувачів, квотами та профілями можливостей для учасників.',
+  'lumen.adminRail.page.ageRating':
+    'Основний розділ для налаштування вікових обмежень сервера, допустимих рейтингів і видимості вмісту для дорослих.',
+  'lumen.adminRail.page.requestLimits':
+    'Основний розділ для налаштування типових квот на запити для всіх категорій медіа на сервері.',
+  'lumen.adminRail.page.requests':
+    'Основний розділ для налаштувань 4K, неповних серіалів, спеціальних випусків, умов доступу до перегляду, правил потокового відтворення й типових параметрів для нових користувачів.',
+  'lumen.adminRail.page.categories':
+    'Вмикайте або вимикайте категорії медіа для всього сервера й для нових облікових записів.',
+  'lumen.adminRail.page.overrideRules':
+    'Спрямовуйте запити, що відповідають умовам, до визначених папок і призначайте їм профілі якості й теги.',
+  'lumen.adminRail.page.mediaLibraries':
+    'Налаштуйте підключення до Plex, Jellyfin, Emby і Tautulli та сканування медіатек.',
+  'lumen.adminRail.page.jellystat':
+    'Підключіть Jellystat для збору статистики переглядів у Jellyfin і Emby.',
+  'lumen.adminRail.page.navidrome':
+    'Підключіть Navidrome, щоб синхронізувати дані про наявність музики в медіатеці та її відтворення.',
+  'lumen.adminRail.page.audiobookshelf':
+    'Підключіть Audiobookshelf, щоб синхронізувати бібліотеки книжок, аудіокнижок і подкастів.',
+  'lumen.adminRail.page.kavita':
+    'Підключіть Kavita, щоб синхронізувати бібліотеку коміксів, манґи, журналів та електронних книжок.',
+  'lumen.adminRail.page.readmeabook':
+    'Підключіть ReadMeABook, щоб відстежувати й виконувати запити на аудіокнижки.',
+  'lumen.adminRail.page.readerDelivery':
+    'Підключіть Grimmory або BookOrbit і керуйте полицями для читачів у Kobo та OPDS.',
+  'lumen.adminRail.page.libraryMigration':
+    'Переглядайте й переносьте папки авторів BookshelfNG між кореневими папками.',
+  'lumen.adminRail.page.radarr':
+    'Екземпляри сервісу для завантаження фільмів у стандартній якості та в 4K.',
+  'lumen.adminRail.page.sonarr':
+    'Екземпляри сервісу для завантаження серіалів та аніме.',
+  'lumen.adminRail.page.lidarr':
+    'Екземпляри сервісу для завантаження альбомів і музики за виконавцями.',
+  'lumen.adminRail.page.aurral':
+    'Запити на музичні композиції, списки відтворення й прослуховування в браузері.',
+  'lumen.adminRail.page.readarr':
+    'Місця призначення: BookshelfNG, Readarr, Bindery та BookOrbit.',
+  'lumen.adminRail.page.lazylibrarian':
+    'Автоматичне завантаження електронних книжок та аудіокнижок.',
+  'lumen.adminRail.page.mylar':
+    'Завантаження серій та окремих випусків коміксів.',
+  'lumen.adminRail.page.kapowarr': 'Колекції цифрових коміксів.',
+  'lumen.adminRail.page.backissue':
+    'Завантаження випусків журналів і коміксів.',
+  'lumen.adminRail.page.whisparr':
+    'Сервери для завантаження вмісту категорії «Для дорослих».',
+  'lumen.adminRail.page.sportarr':
+    'Планування й завантаження спортивних подій.',
+  'lumen.adminRail.page.tunerr':
+    'Джерела телепрограми для прямого ефіру, телеканали й записи DVR.',
+  'lumen.adminRail.page.soulseek':
+    'Однорангове завантаження музики через slskdN.',
+  'lumen.adminRail.page.softwareAcquisition':
+    'Romarr, Questarr, каталоги для емуляції та імпорт зі Steam.',
+  'lumen.adminRail.page.recognition':
+    'Приймання даних через «Поділитися для запиту», локальне розпізнавання тексту й обмеження для знімків екрана.',
+  'lumen.adminRail.page.swipe':
+    'Перемикачі добірок рекомендацій у розділі «Гортати».',
+  'lumen.adminRail.page.downloadClients':
+    'Підключення qBittorrent, Transmission, Deluge, rTorrent, SABnzbd і TorrentNG.',
+  'lumen.adminRail.page.prowlarr':
+    'Підключення пошуку в індексаторах, обмеження частоти запитів, зіставлення категорій і діагностика.',
+  'lumen.adminRail.page.connectionHosts':
+    'Внутрішні імена хостів Docker і локальної мережі для повторного використання в підключеннях до сервісів.',
+  'lumen.adminRail.page.discovery':
+    'Облікові дані Trakt, AniList і Simkl, регіони за замовчуванням, списки блокування й набори ідентичності.',
+  'lumen.adminRail.page.metadata':
+    'TVDB, TMDB, MusicBrainz, Hardcover, правила вибору мови книжок і облікові дані.',
+  'lumen.adminRail.page.ai':
+    'Єдине місце для налаштування ранжування за допомогою ШІ й розпізнавання зображень через Anthropic і сервіси, сумісні з OpenAI.',
+  'lumen.adminRail.page.lumen':
+    'Керування профілями можливостей, оформленням, блокуванням входу, музичними застосунками й типовими налаштуваннями.',
+  'lumen.adminRail.page.notifications':
+    'Налаштування пошти через SMTP, Discord, Slack, Telegram, Gotify, ntfy, Pushover і Web Push.',
+  'lumen.adminRail.page.network':
+    'Захист від CSRF, довірений проксі, списки дозволених мереж для доступу до адміністрування, проксі для вихідних з’єднань і TLS.',
+  'lumen.adminRail.page.jobs':
+    'Перегляд розкладів, запуск завдань вручну й призупинення фонової синхронізації.',
+  'lumen.adminRail.page.logs':
+    'Пошук у журналах сервера й фільтрування за рівнем важливості.',
+  'lumen.adminRail.page.caches':
+    'Перегляд і очищення кешів API, зображень і DNS.',
+  'lumen.adminRail.page.about':
+    'Версія сервера, статистика каталогу даних, примітки до випусків і подяки.',
+  'lumen.serviceStatus.heading': 'Сервіси та їхній поточний стан',
+  'lumen.serviceStatus.connected': 'Підключено',
+  'lumen.serviceStatus.needsAttention': 'Потребує уваги',
+  'lumen.serviceStatus.off': 'Вимкнено',
+  'lumen.serviceStatus.checking': 'Перевіряємо…',
+  'lumen.serviceStatus.refreshing': 'Перевіряємо сервіси…',
+  'lumen.serviceStatus.refresh': 'Оновити стан',
+  'lumen.serviceStatus.notChecked': 'Ще не перевірено',
+  'lumen.serviceStatus.lastCheck': 'Остання перевірка: {time}',
+  'lumen.serviceStatus.note.checking': 'Перевіряємо стан…',
+  'lumen.serviceStatus.note.notSetUp': 'Ще не налаштовано.',
+  'lumen.serviceStatus.note.disabled': 'Вимкнено.',
+  'lumen.serviceStatus.note.configured': 'Налаштовано й готово до роботи.',
+  'lumen.serviceStatus.note.instanceOne': 'Налаштовано 1 сервер',
+  'lumen.serviceStatus.note.instancesMany': 'Налаштовано серверів: {count}',
+  'lumen.serviceStatus.note.libraryOne': 'Увімкнено 1 медіатеку',
+  'lumen.serviceStatus.note.librariesMany': 'Увімкнено медіатек: {count}',
+  'lumen.serviceStatus.note.noLibrariesEnabled':
+    'Увімкнених медіатек не знайдено.',
+  'lumen.serviceStatus.note.clientHealthyOne': 'Відповідає 1 активний клієнт',
+  'lumen.serviceStatus.note.clientsHealthyMany':
+    'Активних клієнтів, що відповідають: {count}',
+  'lumen.serviceStatus.note.clientFailing':
+    'Принаймні один клієнт завантаження не пройшов поточну перевірку.',
+  'lumen.serviceStatus.note.prowlarrHealthyOne':
+    'Активний 1 індексатор із доступним пошуком',
+  'lumen.serviceStatus.note.prowlarrHealthyMany':
+    'Активних індексаторів із доступним пошуком: {count}',
+  'lumen.serviceStatus.note.prowlarrIssue':
+    'Діагностика індексаторів виявила проблему.',
+  'lumen.serviceStatus.note.needsConfig': 'Налаштування потребують уваги.',
+  'lumen.serviceStatus.note.syncError':
+    'Під час синхронізації виникла помилка.',
+  'lumen.serviceStatus.note.unreachable': 'Наразі не вдалося перевірити стан.',
+  'lumen.serviceCard.mediaLibraries.name':
+    'Медіасервер (Plex / Jellyfin / Emby)',
+  'lumen.serviceCard.mediaLibraries.summary':
+    'Бібліотеки, стан синхронізації та підключення до Tautulli.',
+  'lumen.serviceCard.jellystat.name': 'Jellystat',
+  'lumen.serviceCard.jellystat.summary':
+    'Статистика відтворення в Jellyfin та Emby.',
+  'lumen.serviceCard.navidrome.name': 'Navidrome',
+  'lumen.serviceCard.navidrome.summary':
+    'Синхронізація музичної бібліотеки й доступність відтворення.',
+  'lumen.serviceCard.audiobookshelf.name': 'Audiobookshelf',
+  'lumen.serviceCard.audiobookshelf.summary':
+    'Синхронізація бібліотеки книжок і аудіокниг.',
+  'lumen.serviceCard.kavita.name': 'Kavita',
+  'lumen.serviceCard.kavita.summary':
+    'Синхронізація бібліотеки коміксів, манґи й журналів.',
+  'lumen.serviceCard.readmeabook.name': 'ReadMeABook',
+  'lumen.serviceCard.readmeabook.summary':
+    'Обробка й відстеження запитів на аудіокниги.',
+  'lumen.serviceCard.readerDelivery.name': 'Надсилання на читалки',
+  'lumen.serviceCard.readerDelivery.summary':
+    'Grimmory, BookOrbit і керовані полиці Kobo.',
+  'lumen.serviceCard.radarr.name': 'Radarr',
+  'lumen.serviceCard.radarr.summary': 'Сервери для завантаження фільмів.',
+  'lumen.serviceCard.sonarr.name': 'Sonarr',
+  'lumen.serviceCard.sonarr.summary':
+    'Сервери для завантаження серіалів і аніме.',
+  'lumen.serviceCard.lidarr.name': 'Lidarr',
+  'lumen.serviceCard.lidarr.summary': 'Сервери для завантаження альбомів.',
+  'lumen.serviceCard.aurral.name': 'Aurral',
+  'lumen.serviceCard.aurral.summary':
+    'Музичні треки, списки відтворення й відтворення музики.',
+  'lumen.serviceCard.readarr.name': 'Книжки й аудіокниги (Bookshelf / Readarr)',
+  'lumen.serviceCard.readarr.summary':
+    'Сервери для автоматизації роботи з книжками й аудіокнигами.',
+  'lumen.serviceCard.lazylibrarian.name': 'LazyLibrarian',
+  'lumen.serviceCard.lazylibrarian.summary':
+    'Автоматичне завантаження книжок і аудіокниг.',
+  'lumen.serviceCard.mylar.name': 'Mylar',
+  'lumen.serviceCard.mylar.summary':
+    'Автоматизація роботи із серіями та випусками коміксів.',
+  'lumen.serviceCard.kapowarr.name': 'Kapowarr',
+  'lumen.serviceCard.kapowarr.summary': 'Цифрові томи коміксів.',
+  'lumen.serviceCard.backissue.name': 'BackIssue',
+  'lumen.serviceCard.backissue.summary':
+    'Випуски журналів та інших періодичних видань.',
+  'lumen.serviceCard.whisparr.name': 'Whisparr',
+  'lumen.serviceCard.whisparr.summary':
+    'Сервери для завантаження матеріалів для дорослих.',
+  'lumen.serviceCard.sportarr.name': 'Sportarr',
+  'lumen.serviceCard.sportarr.summary': 'Планування й запис спортивних подій.',
+  'lumen.serviceCard.tunerr.name': 'Tunerr',
+  'lumen.serviceCard.tunerr.summary':
+    'Джерела телепрограми для прямого ефіру й тюнер телеканалів.',
+  'lumen.serviceCard.soulseek.name': 'Soulseek (slskdN)',
+  'lumen.serviceCard.soulseek.summary': 'Запити на треки через P2P.',
+  'lumen.serviceCard.softwareAcquisition.name': 'Отримання програм',
+  'lumen.serviceCard.softwareAcquisition.summary':
+    'Romarr, Questarr, каталоги для емуляції та імпорт зі Steam.',
+  'lumen.serviceCard.recognition.name': 'Поширення й розпізнавання зображень',
+  'lumen.serviceCard.recognition.summary':
+    'Створення запитів через меню «Поділитися» й локальне розпізнавання тексту (OCR).',
+  'lumen.serviceCard.swipe.name': 'Режим гортання',
+  'lumen.serviceCard.swipe.summary':
+    'Інтерактивний перегляд рекомендацій гортанням.',
+  'lumen.serviceCard.downloadClients.name': 'Клієнти завантаження',
+  'lumen.serviceCard.downloadClients.summary':
+    'Стан черг налаштованих клієнтів торрентів і NZB у реальному часі.',
+  'lumen.serviceCard.prowlarr.name': 'Prowlarr',
+  'lumen.serviceCard.prowlarr.summary':
+    'Охоплення пошуку в індексаторах і діагностика їхньої роботи.',
+  'lumen.adminOverview.title': 'Огляд і налаштування',
+  'lumen.adminOverview.subtitle':
+    'Хід налаштування, поточний стан служб і нещодавні проблеми сервера.',
+  'lumen.adminOverview.checklistTitle': 'Список кроків налаштування',
+  'lumen.adminOverview.checklistProgress':
+    'Виконано {done} із {total} кроків налаштування',
+  'lumen.adminOverview.setUp': 'Налаштувати',
+  'lumen.adminOverview.servicesTitle': 'Стан служб',
+  'lumen.adminOverview.problemsTitle': 'Нещодавні проблеми',
+  'lumen.adminOverview.updateAvailable': 'Доступне оновлення сервера',
+  'lumen.adminOverview.updateHelp':
+    'Перегляньте відомості про випуск у розділі «Про SeerrNG».',
+  'lumen.adminOverview.serverError': 'Помилка сервера',
+  'lumen.adminOverview.noProblems': 'Нещодавніх проблем не виявлено.',
+  'lumen.adminOverview.checkingProblems':
+    'Перевіряємо поточний стан сервера й останні записи журналів…',
+  'lumen.adminOverview.check.mediaServer':
+    'Під’єднайте медіасервер і ввімкніть бібліотеки',
+  'lumen.adminOverview.check.general':
+    'Укажіть назву й публічну адресу сервера',
+  'lumen.adminOverview.check.categories':
+    'Виберіть активні категорії медіа й правила запитів',
+  'lumen.adminOverview.check.apps':
+    'Під’єднайте принаймні один застосунок для отримання медіа',
+  'lumen.adminOverview.check.downloads':
+    'Під’єднайте клієнти завантаження або індексатори Prowlarr',
+  'lumen.ageRating.title': 'Віковий рейтинг',
+  'lumen.ageRating.subtitle':
+    'Єдиний розділ для налаштування типових вікових обмежень, максимальних вікових рейтингів і показу матеріалів для дорослих в огляді TMDB для всього екземпляра.',
+  'lumen.ageRating.what': 'налаштування вікових рейтингів',
+  'lumen.ageRating.loading': 'Завантажуємо налаштування вікових рейтингів…',
+  'lumen.ageRating.adultTitle': 'Матеріали для дорослих у пошуку й огляді',
+  'lumen.ageRating.adultHelp':
+    'Визначає, чи можуть матеріали для дорослих з’являтися в результатах пошуку й огляду TMDB. Вікові обмеження для відповідних облікових записів і далі діятимуть.',
+  'lumen.ageRating.saveAdult': 'Зберегти налаштування',
+  'lumen.ageRating.adultSaved':
+    'Налаштування показу матеріалів для дорослих збережено.',
+  'lumen.ageRating.adultSaveFailure':
+    'Не вдалося зберегти налаштування показу матеріалів для дорослих.',
+  'lumen.ageRating.adultConfirmFailure':
+    'Не вдалося підтвердити збереження налаштування показу матеріалів для дорослих.',
+  'lumen.ageRating.overridesTitle': 'Індивідуальні налаштування',
+  'lumen.ageRating.overridesHelp':
+    'Вікові обмеження й максимальні вікові рейтинги для фільмів чи серіалів можна змінити для кожного облікового запису в його профілі в розділі «Користувачі».',
+  'lumen.ageRating.manageUsers': 'Керувати обмеженнями користувачів',
+  'lumen.ageRating.openCanonical': 'Керувати в розділі «Вікові рейтинги»',
+  'lumen.ageRating.instanceDefaultsLink':
+    'Переглянути типові налаштування вікових рейтингів сервера',
+  'lumen.requestLimits.subtitle':
+    'Єдиний розділ для налаштування типових квот на запити для всіх категорій медіа на сервері.',
+  'lumen.requestLimits.what': 'ліміти запитів',
+  'lumen.requestLimits.overridesTitle': 'Індивідуальні квоти',
+  'lumen.requestLimits.overridesHelp':
+    'Для облікових записів без індивідуальної квоти автоматично діють ці типові налаштування сервера. Змінити ліміти для конкретної людини можна в розділі «Користувачі».',
+  'lumen.requestLimits.manageUsers': 'Змінити індивідуальні квоти',
+  'lumen.requestLimits.openRules': 'Відкрити правила запитів',
+  'lumen.requestLimits.openCanonical': 'Керувати в розділі «Ліміти запитів»',
+  'lumen.requestLimits.instanceDefaultsLink':
+    'Керувати типовими лімітами запитів сервера',
+  'lumen.aiProvider.title': 'Постачальник ШІ',
+  'lumen.aiProvider.subtitle':
+    'Єдиний розділ для налаштування Anthropic і сумісних з OpenAI постачальників ШІ, які використовуються для ранжування рекомендацій у розділі «Гортати» й розпізнавання знімків екрана.',
+  'lumen.aiProvider.swipeTitle': 'Постачальник ШІ для огляду й гортання',
+  'lumen.aiProvider.saveSwipe': 'Зберегти налаштування ШІ для огляду',
+  'lumen.aiProvider.visionTitle': 'Постачальник ШІ для розпізнавання зображень',
+  'lumen.aiProvider.visionHelp':
+    'Налаштуйте постачальника ШІ, який аналізує завантажені знімки екрана у функції «Поділитися для запиту».',
+  'lumen.aiProvider.saveVision': 'Зберегти налаштування ШІ для розпізнавання',
+  'lumen.aiProvider.swipeWhat': 'налаштування ШІ для огляду',
+  'lumen.aiProvider.visionWhat': 'налаштування ШІ для розпізнавання зображень',
+  'lumen.aiProvider.loadingSwipe': 'Завантаження налаштувань ШІ для огляду…',
+  'lumen.aiProvider.loadingVision':
+    'Завантаження налаштувань ШІ для розпізнавання зображень…',
+  'lumen.aiProvider.configure': 'Налаштувати постачальника ШІ',
+  'lumen.adminCategories.ageGateMoved':
+    'Типові вікові обмеження сервера, максимальні вікові рейтинги та правила показу матеріалів для дорослих в огляді налаштовуються в розділі «Вікові рейтинги».',
+  'lumen.discoveryRegions.adultMoved':
+    'Показ матеріалів для дорослих із TMDB в огляді й обмеження за віковими рейтингами налаштовуються в розділі',
+  'lumen.adminRequests.subtitle':
+    'Єдиний розділ для загальносерверних налаштувань обробки запитів, правил запитів на потокове відтворення та типових налаштувань для нових користувачів.',
+  'lumen.adminRequests.quotasMoved':
+    'Типові ліміти запитів і періоди дії квот для всіх категорій медіа налаштовуються в розділі «Ліміти запитів».',
+  'lumen.adminRequests.overrideRulesHelp':
+    'Спрямовуйте запити, що відповідають умовам, до визначених профілів якості, кореневих тек і тегів у Radarr, Sonarr, Lidarr або Bookshelf.',
+  'lumen.adminDiscovery.manageRequestRules':
+    'Керувати в розділі «Правила запитів»',
+  'lumen.adminDiscovery.streamingPolicyMoved':
+    'Правила запитів на потокове відтворення та правила їх відхилення налаштовуються разом із загальними правилами запитів у розділі «Правила й типові налаштування запитів».',
+  'lumen.adminRecognition.aiMovedHelp':
+    'Налаштовуйте постачальників ШІ для огляду й розпізнавання зображень в одному розділі.',
+  'lumen.adminSwipe.aiMovedHelp':
+    'Налаштуйте дані доступу до Anthropic або сумісного з OpenAI постачальника ШІ в розділі «Постачальник ШІ».',
+  'lumen.settingsSearch.help.admin-include-adult':
+    'Визначте, чи показувати матеріали для дорослих із TMDB у пошуку й огляді на всьому сервері.',
+  'lumen.settingsSearch.help.admin-ai-provider':
+    'Налаштуйте Anthropic або сумісних з OpenAI постачальників ШІ для рекомендацій у розділі «Гортати» й розпізнавання зображень.',
+  'lumen.settingsSearch.help.admin-vision-ai':
+    'Налаштуйте модель ШІ та параметри згоди на зіставлення зображень у функції «Поділитися для запиту».',
+  'lumen.help.detail.you-my-profile':
+    'Відкриває сторінку вашого профілю в домогосподарстві з лімітами запитів, останніми запитами, списком перегляду й історією відтворення. Не змінює налаштувань облікового запису.',
+  'lumen.help.detail.you-account-settings':
+    'Відкриває сторінку всіх налаштувань облікового запису: відображуване ім’я, електронна пошта, мови, потокові сервіси, теки, списки імпорту й пароль.',
+  'lumen.help.detail.you-display-name':
+    'Задає ім’я, яке відображається у вашому профілі, запитах і списках активності. Це поле не можна залишити порожнім.',
+  'lumen.help.detail.you-email':
+    'Задає адресу електронної пошти для локального входу й сповіщень. Для облікових записів Plex адреса налаштовується автоматично.',
+  'lumen.help.detail.you-theme':
+    'Темна тема використовує темне тло, світла — світле, а тема пристрою відповідає темі операційної системи. Вибір недоступний, якщо його заблокував адміністратор.',
+  'lumen.help.detail.you-card-title-view':
+    'Якщо ввімкнено, назви на постерах видно завжди. Якщо вимкнено, на комп’ютері вони з’являються лише під час наведення курсора або переходу до картки з клавіатури. На сенсорних пристроях назви видно завжди. Скидання налаштувань Lumen не змінює цей параметр.',
+  'lumen.help.detail.you-display-language':
+    'Змінює мову підписів, дат і повідомлень у всьому Lumen. Якщо вибрати «Використовувати мову браузера», мова визначатиметься за налаштуваннями браузера.',
+  'lumen.help.detail.you-metadata-language':
+    'Дає змогу вибрати мову назв і описів із TMDB для вашого облікового запису (наприклад, en або fr-FR). Залиште поле порожнім, щоб використовувати налаштування сервера.',
+  'lumen.help.detail.you-regional-format':
+    'Введіть дволітерний код країни, наприклад US або CA, щоб налаштувати формати дат, чисел і одиниць вимірювання. Залиште поле порожнім, щоб використовувати стандартні формати для мови інтерфейсу.',
+  'lumen.help.detail.you-discover-region':
+    'Введіть дволітерний код регіону (наприклад, US) або all, щоб показати всі регіони. Залиште поле порожнім, щоб використовувати налаштування сервера.',
+  'lumen.help.detail.you-streaming-region':
+    'Введіть дволітерний код країни, щоб фільтрувати сервіси перегляду й доступність у них для вашого облікового запису. Залиште поле порожнім, щоб використовувати налаштування сервера.',
+  'lumen.help.detail.you-discover-language':
+    'Введіть дволітерний код мови оригіналу (наприклад, ja або en) або all, щоб дозволити всі мови. Залиште поле порожнім, щоб використовувати налаштування сервера.',
+  'lumen.help.detail.you-preferred-language-all':
+    'Бажана мова аудіо або метаданих для фільмів, серіалів, музики й книжок. Якщо для певного типу медіа не вибрано окрему мову, застосовується це налаштування.',
+  'lumen.help.detail.you-preferred-language-overrides':
+    'Виберіть бажану мову для цього типу медіа або залиште «Використовувати спільну мову», щоб застосувати загальне налаштування.',
+  'lumen.help.detail.you-card-titles-detail':
+    'Для кожного типу медіа виберіть, коли показувати назви на постерах: «Завжди» або «Лише при наведенні чи фокусі з клавіатури». На сенсорних екранах назви видно завжди.',
+  'lumen.help.detail.you-book-home-sections':
+    'Додавайте, показуйте, приховуйте й перевпорядковуйте ряди книжок і аудіокнижок на своїй сторінці «Огляд». Зміни набудуть чинності після натискання кнопки «Зберегти розділи».',
+  'lumen.help.detail.you-discover-rows':
+    'Показуйте або приховуйте окремі ряди на своїй сторінці «Огляд». Приховання ряду не видаляє запитів або матеріалів із медіатеки.',
+  'lumen.help.detail.you-reset-preferences':
+    'Відновлює типові значення для вашої теми Lumen, перемикачів запитів, музичного застосунку, попереднього прослуховування, показу книжок і рядів на сторінці «Огляд». Налаштування назв на постерах не змінюється.',
+  'lumen.help.detail.you-advanced-theme-overrides':
+    'Лише для адміністраторів: дає змогу змінити кольори активної теми Lumen для окремого облікового запису, вказавши шістнадцяткові коди кольорів або вибравши вбудований набір.',
+  'lumen.help.detail.you-quick-request':
+    'Якщо ввімкнено, можна надіслати запит кнопкою «Запитати» на постері, не відкриваючи сторінку з подробицями. Якщо вимкнено, торкніться постера або відкрийте сторінку, щоб надіслати запит.',
+  'lumen.help.detail.you-whole-series':
+    'Якщо ввімкнено, запит на серіал охоплює всі доступні сезони. Якщо вимкнено, щоразу потрібно вибирати сезони або епізоди.',
+  'lumen.help.detail.you-narrator-choice':
+    'Якщо ввімкнено й аудіокнижка має кілька версій озвучення, під час запиту можна вибрати, чию версію замовити. Якщо вимкнено, запит автоматично надсилається на найвідповіднішу версію.',
+  'lumen.help.detail.you-request-options':
+    'Якщо ввімкнено, перед надсиланням швидкого запиту з постера потрібно вибрати сервер, якість і папку. Якщо вимкнено, кнопка на постері одразу надсилає запит із типовими параметрами.',
+  'lumen.help.detail.you-show-books':
+    'Якщо ввімкнено, книжки й аудіокнижки відображаються в «Огляді», пошуку та квотах. Якщо вимкнено, відповідні розділи для вашого облікового запису приховано.',
+  'lumen.help.detail.you-request-limits':
+    'Показує, скільки запитів залишилося в кожній категорії за поточний рухомий період квоти. Квоти налаштовує адміністратор.',
+  'lumen.help.detail.you-streaming-subscriptions':
+    'Виберіть стримінгові сервіси, за які ви платите у своєму регіоні. Правила запитів зможуть попереджати про повторні запити або блокувати їх, якщо матеріал уже доступний у цих сервісах.',
+  'lumen.help.detail.you-request-root-folders':
+    'Задає іншу кореневу папку призначення для запитів, надісланих до кожного медіасервісу. Залиште «Використовувати налаштування сервісу», щоб папку визначав сервер.',
+  'lumen.help.detail.you-import-lists':
+    'Під’єднує публічні списки IMDb, Goodreads або Hardcover. Нові позиції в них автоматично перевіряються щодня, а запити на них надсилаються з урахуванням ваших дозволів.',
+  'lumen.help.detail.you-watchlist-sync':
+    'Якщо синхронізацію ввімкнено для певного типу медіа, запити на нові позиції в синхронізованому списку надсилаються автоматично з урахуванням ваших обмежень на схвалення та квот.',
+  'lumen.help.detail.you-tv-watch-gate':
+    'Якщо ввімкнено, щоб надіслати запит на наступний сезон, потрібно переглянути попередній звичайний сезон. Спецвипуски не враховуються. Для зміни цього налаштування може знадобитися дозвіл менеджера.',
+  'lumen.help.detail.you-tv-episode-queue':
+    'Визначає, скільки наступних епізодів автоматично залишаються в черзі під час відтворення за інтерактивними запитами на серіали. Зміна застосовується до наявних і майбутніх інтерактивних запитів.',
+  'lumen.help.detail.you-notifications':
+    'Відкриває особисті налаштування сповіщень електронною поштою, OpenPGP, Discord, Telegram, Pushbullet, Pushover і push-сповіщень у браузері.',
+  'lumen.help.detail.you-notification-email':
+    'Увімкніть або вимкніть сповіщення для окремих подій, пов’язаних із запитами та проблемами. Листи надходять на адресу з вашого профілю.',
+  'lumen.help.detail.you-notification-openpgp':
+    'Вставте відкритий ключ OpenPGP у форматі ASCII armor, щоб шифрувати листи зі сповіщеннями, які вам надсилаються. Якщо видалити ключ, листи більше не шифруватимуться.',
+  'lumen.help.detail.you-notification-discord':
+    'Укажіть до 10 числових ідентифікаторів користувачів Discord, яких потрібно згадувати в сповіщеннях, дозволених сервером. У Discord увімкніть режим розробника й виберіть «Копіювати ID користувача».',
+  'lumen.help.detail.you-notification-telegram':
+    'Почніть чат із ботом Telegram цього сервера, введіть числовий ID чату та, за потреби, ID теми форуму. Потім виберіть події, про які хочете отримувати сповіщення.',
+  'lumen.help.detail.you-notification-pushbullet':
+    'Введіть токен доступу до API Pushbullet, щоб отримувати там сповіщення про вибрані події. Якщо під час збереження залишити поле порожнім, чинний токен не зміниться.',
+  'lumen.help.detail.you-notification-pushover':
+    'Введіть 30-символьний токен застосунку Pushover і ключ користувача або групи, а потім виберіть звук сповіщення та події.',
+  'lumen.help.detail.you-notification-webpush':
+    'Зареєструйте цей браузер через HTTPS і виберіть, про які події отримувати push-сповіщення в браузері на комп’ютері чи мобільному пристрої.',
+  'lumen.help.detail.you-linked-accounts':
+    'Показує під’єднані способи входу: локальний пароль, медіасервер і OpenID. Якщо від’єднати постачальника входу, увійти через нього більше не можна.',
+  'lumen.help.detail.you-link-media-server':
+    'Прив’язує обліковий запис Plex, Jellyfin або Emby до вашого наявного облікового запису SeerrNG, щоб обома способами входу відкривався той самий профіль.',
+  'lumen.help.detail.you-link-identity-provider':
+    'Під’єднує постачальника OpenID Connect, налаштованого на цьому сервері, щоб ви могли користуватися єдиним входом (SSO).',
+  'lumen.help.detail.you-tracking-accounts':
+    'Під’єднує Trakt, AniList або Simkl, щоб покращити рекомендації та синхронізацію списків. Параметр «Дозволити запис» дає SeerrNG змогу оновлювати в цьому сервісі позначки про перегляд і статуси в списках.',
+  'lumen.help.detail.you-music-player':
+    'Визначає, який музичний застосунок відкривається, коли ви натискаєте «Відтворити» на музичному матеріалі. Якщо адміністратор задав застосунок, змінити його не можна.',
+  'lumen.help.detail.you-music-previews':
+    'Якщо ввімкнено, 30-секундні аудіоуривки можна слухати прямо на картках композицій. Якщо вимкнено, відтворення уривків припиняється, а елементи керування приховуються.',
+  'lumen.help.detail.you-password':
+    'Дає змогу встановити або змінити локальний пароль. Потрібно щонайменше 8 символів. Зміна пароля відкликає всі активні клієнтські токени.',
+  'lumen.help.detail.you-client-tokens':
+    'Створює персональні токени API з обмеженими правами доступу (до 10 активних токенів). Кожен токен показується лише під час створення, а строк його дії спливає автоматично.',
+  'lumen.help.detail.you-saved-client-tokens':
+    'Показує ваші активні клієнтські токени, їхні права доступу й дати закінчення строку дії. Якщо відкликати токен, відповідний клієнт одразу від’єднається.',
+  'lumen.help.detail.you-permissions-view':
+    'Список дозволів вашого облікового запису, доступний лише для перегляду. Змінювати дозволи можуть лише адміністратори або користувачі з правом керувати обліковими записами.',
+  'lumen.help.detail.you-maturity-controls':
+    'Визначає максимальні вікові рейтинги фільмів і серіалів, які можна переглядати в каталозі й запитувати з вашого облікового запису. Матеріали без відповідного рейтингу приховуються.',
+  'lumen.help.detail.you-media-server-info':
+    'Показує, який медіасервер налаштовано для посилань на вхід і відтворення.',
+  'lumen.help.summary.account-current-password':
+    'Підтвердьте поточний локальний пароль, перш ніж змінити його.',
+  'lumen.help.detail.account-current-password':
+    'Обов’язкове поле, якщо для цього облікового запису вже встановлено локальний пароль. Якщо встановлюєте його вперше, залиште поле порожнім.',
+  'lumen.help.summary.account-new-password':
+    'Щонайменше 8 символів. Наявні клієнтські токени стануть недійсними.',
+  'lumen.help.detail.account-new-password':
+    'Введіть новий локальний пароль довжиною щонайменше 8 символів. Після збереження нового пароля всі активні клієнтські токени одразу стануть недійсними.',
+  'lumen.help.summary.account-confirm-password':
+    'Введіть новий пароль ще раз, щоб переконатися, що в ньому немає помилок.',
+  'lumen.help.detail.account-confirm-password':
+    'Кнопка «Зберегти пароль» стане доступною, лише якщо введений пароль точно збігається з паролем у полі «Новий пароль».',
+  'lumen.help.summary.external-list-url':
+    'Публічна URL-адреса списку перегляду IMDb або полиці Goodreads.',
+  'lumen.help.detail.external-list-url':
+    'Вставте URL-адресу публічного списку перегляду або RSS-стрічки. Список або стрічка перевіряється щодня. Запити на знайдені матеріали надсилаються з урахуванням ваших звичайних квот і дозволів.',
+  'lumen.help.summary.external-list-token':
+    'Персональний токен API Hardcover (щонайменше 16 символів).',
+  'lumen.help.detail.external-list-token':
+    'Отримайте ключ API на hardcover.app/account/api. Він використовується лише для синхронізації полиці «Хочу прочитати».',
+  'lumen.help.summary.book-section-add':
+    'Виберіть рядок із книжками або аудіокнижками, щоб додати його до «Огляду».',
+  'lumen.help.detail.book-section-add':
+    'Додає вибрану полицю до списку розділів головної сторінки «Огляду». Додавання набуде чинності після збереження змін.',
+  'lumen.help.summary.book-section-row':
+    'Показуйте або приховуйте полицю в «Огляді» чи змінюйте порядок показу.',
+  'lumen.help.detail.book-section-row':
+    'Зніміть прапорець «Показувати на головній», щоб приховати полицю в «Огляді», не вилучаючи її з налаштувань.',
+  'lumen.help.summary.card-title-kind':
+    'Показувати назви завжди або лише під час наведення вказівника чи переходу до картки з клавіатури.',
+  'lumen.help.detail.card-title-kind':
+    'На комп’ютері режим «Під час наведення чи переходу з клавіатури» залишає постери без підписів, доки ви не наведете вказівник або не перейдете до картки з клавіатури. У режимі «Завжди» назва відображається під кожною карткою. На сенсорних пристроях назви видно завжди.',
+  'lumen.help.summary.theme-preset':
+    'Застосуйте одну з вбудованих палітр до свого облікового запису.',
+  'lumen.help.detail.theme-preset':
+    'Після застосування палітри її кольори зберігаються у вашому обліковому записі, а задані вручну кольори залишаються без змін.',
+  'lumen.help.summary.theme-color':
+    'Шістнадцятковий код кольору (#rrggbb). Залиште поле порожнім, щоб використовувати типовий колір.',
+  'lumen.help.detail.theme-color':
+    'Введіть шестизначний шістнадцятковий код кольору, наприклад #2950e0. Очистьте поле й збережіть зміни, щоб використовувати колір активної палітри або типовий колір теми.',
+  'lumen.help.summary.theme-json':
+    'Об’єкт JSON, у якому іменам змінних CSS відповідають шістнадцяткові або числові значення.',
+  'lumen.help.detail.theme-json':
+    'Розширені налаштування теми для вашого облікового запису. Видаліть ключ з об’єкта JSON, щоб відновити типове значення відповідного параметра.',
+  'lumen.help.summary.telegram-chat-id':
+    'Числовий ідентифікатор користувача або групового чату Telegram.',
+  'lumen.help.detail.telegram-chat-id':
+    'Спочатку розпочніть розмову з ботом, а потім введіть числовий ідентифікатор чату (його можна дізнатися, наприклад, через @userinfobot). Без нього сповіщення в Telegram не працюватимуть.',
+  'lumen.help.summary.telegram-topic-id':
+    'Числовий ідентифікатор гілки теми форуму (необов’язково).',
+  'lumen.help.detail.telegram-topic-id':
+    'Введіть номер теми, щоб повідомлення Telegram надходили до цієї теми в супергрупі з форумом.',
+  'lumen.help.summary.telegram-silent':
+    'Надсилати повідомлення в Telegram без звуку сповіщень.',
+  'lumen.help.detail.telegram-silent':
+    'Якщо ввімкнути цей параметр, сповіщення в Telegram надходитимуть без звуку. Якщо вимкнути, відтворюватиметься звичайний звук сповіщень.',
+  'lumen.help.summary.pushbullet-remove':
+    'Видаліть збережений токен і вимкніть надсилання сповіщень про події через Pushbullet.',
+  'lumen.help.detail.pushbullet-remove':
+    'Якщо встановити прапорець і зберегти зміни, збережений токен Pushbullet буде видалено, а всі сповіщення про події через Pushbullet — вимкнено.',
+  'lumen.help.summary.pushover-app-token':
+    'Токен API застосунку Pushover (30 символів).',
+  'lumen.help.detail.pushover-app-token':
+    'Створіть застосунок у Pushover і вставте його токен із 30 символів. Щоб увімкнути Pushover, потрібні і цей токен, і ключ користувача або групи.',
+  'lumen.help.summary.pushover-user-key':
+    'Ключ користувача або групи одержувачів Pushover (30 символів).',
+  'lumen.help.detail.pushover-user-key':
+    'Ключ можна знайти на панелі керування Pushover. Після збереження залишайте поле порожнім, щоб зберегти наявний ключ.',
+  'lumen.help.summary.pushover-remove':
+    'Видаліть ключі Pushover і вимкніть усі сповіщення Pushover.',
+  'lumen.help.detail.pushover-remove':
+    'Якщо встановити прапорець і зберегти зміни, обидва збережені ключі Pushover буде видалено, а всі сповіщення Pushover — вимкнено.',
+  'lumen.help.summary.pushover-sound':
+    'Звук, який відтворює застосунок Pushover під час сповіщення.',
+  'lumen.help.detail.pushover-sound':
+    'Щоб завантажити список доступних звуків, потрібен збережений токен застосунку Pushover. Варіант «За замовчуванням на пристрої» використовує налаштування Pushover на телефоні.',
+  'lumen.help.summary.link-media-username':
+    'Ваше ім’я користувача на підключеному медіасервері.',
+  'lumen.help.detail.link-media-username':
+    'Введіть ім’я користувача Jellyfin або Emby, щоб прив’язати відповідний обліковий запис до цього облікового запису SeerrNG.',
+  'lumen.help.summary.link-media-password':
+    'Пароль облікового запису на медіасервері.',
+  'lumen.help.detail.link-media-password':
+    'Пароль надсилається лише раз, щоб підтвердити, що обліковий запис належить вам, і прив’язати його. У відкритому вигляді пароль не зберігається.',
+  'lumen.help.summary.client-token-name':
+    'Зрозуміла назва застосунку чи скрипту, який використовує цей токен.',
+  'lumen.help.detail.client-token-name':
+    'Назва лише позначає токен у розділі «Ваші токени», щоб згодом ви знали, який токен відкликати. До 80 символів.',
+  'lumen.help.summary.client-token-access':
+    'Обмежте, до яких кінцевих точок API можна звертатися з цим токеном.',
+  'lumen.help.detail.client-token-access':
+    '«Огляд і запити» дозволяє переглядати каталог і надсилати запити; «Лише огляд» надає доступ лише для читання; «Лише запити» обмежує перегляд каталогу.',
+  'lumen.help.summary.client-token-expiry':
+    'Кількість днів, після яких токен перестане діяти.',
+  'lumen.help.detail.client-token-expiry':
+    'Виберіть 1, 7, 30 або 90 днів. Зміна пароля негайно відкликає всі активні токени незалежно від строку їхньої дії.',
+  'lumen.help.detail.admin-application-title':
+    'Відображається на панелі навігації, у заголовках сторінок браузера та в електронних листах. Поле не може бути порожнім.',
+  'lumen.help.detail.admin-application-url':
+    'На основі цієї адреси формуються посилання для запрошень, скидання пароля й сповіщень (наприклад, https://requests.example.com).',
+  'lumen.help.detail.admin-youtube-url':
+    'Необов’язкова базова URL-адреса Invidious або самостійно розгорнутого вебінтерфейсу YouTube. SeerrNG автоматично додає ідентифікатори відео.',
+  'lumen.help.detail.admin-default-interface':
+    '«Повний SeerrNG» відкриває класичний інтерфейс; «Вбудований Lumen» відкриває Lumen на тому самому порту; «Окремий Lumen» переспрямовує відвідувачів на URL-адресу Lumen Companion.',
+  'lumen.help.summary.admin-companion-url':
+    'Загальнодоступна URL-адреса, за якою розміщено окремий інтерфейс Lumen.',
+  'lumen.help.detail.admin-companion-url':
+    'Обов’язкова, якщо для параметра «Інтерфейс за замовчуванням» вибрано «Окремий Lumen». Відвідувачів, які користуються інтерфейсом за замовчуванням, буде переспрямовано на цю адресу.',
+  'lumen.help.detail.admin-enforce-default-frontend':
+    'Якщо ввімкнено, усіх відвідувачів буде переспрямовано до інтерфейсу за замовчуванням, навіть якщо в браузері збережено інший вибір. Якщо вимкнено, кожен може самостійно перемикати інтерфейси.',
+  'lumen.help.detail.admin-lock-lumen-non-admins':
+    'Якщо ввімкнено, гостей і учасників без прав адміністратора буде переспрямовано до вбудованого Lumen, а посилання на повний SeerrNG буде приховано. Адміністратори й надалі зможуть відкривати класичний SeerrNG.',
+  'lumen.help.detail.admin-other-users-availability':
+    '«Показувати всім» позначає всі копії як доступні; «Позначати спільні» додає позначку до запитів інших користувачів; «Приховувати спільні» показує доступність лише для ваших виконаних запитів.',
+  'lumen.help.detail.admin-cache-images':
+    'Якщо ввімкнено, постери й аватари з TMDB зберігаються на диску SeerrNG, щоб вони завантажувалися швидше й було менше зовнішніх запитів. Якщо вимкнено, зображення завантажуються безпосередньо з TMDB.',
+  'lumen.help.detail.admin-version-check':
+    'Якщо ввімкнено, SeerrNG періодично перевіряє випуски на GitHub і показує адміністраторам позначки оновлень. Якщо вимкнено, оновлення не перевіряються.',
+  'lumen.help.detail.admin-local-login':
+    'Якщо ввімкнено, користувачі можуть входити за локальною адресою електронної пошти або іменем користувача та паролем SeerrNG. Залиште принаймні один спосіб входу, щоб не втратити доступ.',
+  'lumen.help.detail.admin-media-server-login':
+    'Якщо ввімкнено, користувачі можуть входити з обліковими даними Plex, Jellyfin або Emby. Якщо вимкнути цей параметр, для входу знадобиться локальний пароль або OpenID.',
+  'lumen.help.detail.admin-new-plex-login':
+    'Якщо ввімкнено, під час першого входу друга з медіасервера, який має право на доступ, автоматично створюється обліковий запис SeerrNG із правами користувача за замовчуванням.',
+  'lumen.help.detail.admin-jellyfin-quick-connect':
+    'Якщо ввімкнено, увійти через Jellyfin можна лише за кодом Quick Connect, а вхід за іменем користувача й паролем заблоковано. Потрібно ввімкнути вхід через медіасервер.',
+  'lumen.help.detail.admin-api-key':
+    'Надає стороннім скриптам та інтеграціям повний доступ до API на рівні сервера. Після створення нового ключа попередній одразу стає недійсним.',
+  'lumen.help.detail.admin-spotify-client-id':
+    'Створіть застосунок на developer.spotify.com і вставте сюди його ідентифікатор клієнта, щоб учасники могли імпортувати загальнодоступні списки відтворення й альбоми зі Spotify.',
+  'lumen.help.detail.admin-spotify-client-secret':
+    'Секрет клієнта зберігається на сервері в зашифрованому вигляді й після збереження більше не відображається. Залиште поле порожнім, щоб не змінювати наявний секрет.',
+  'lumen.help.summary.admin-spotify-remove-secret':
+    'Видаліть збережений секрет клієнта Spotify і вимкніть імпорт зі Spotify.',
+  'lumen.help.detail.admin-spotify-remove-secret':
+    'Якщо встановити прапорець і зберегти зміни, збережений секрет клієнта Spotify буде негайно видалено.',
+  'lumen.help.detail.admin-download-path-mappings':
+    'Масив JSON з об’єктами {serviceType, serviceId?, remoteRoot, localRoot}. Зіставляє віддалені шляхи *arr з точками монтування в SeerrNG, доступними лише для читання, щоб надавати файли для завантаження.',
+  'lumen.help.detail.admin-lumen-signin-server':
+    'Замінює автоматично визначену назву медіасервера або власну назву, що відображається на кнопках входу, позначках стану й у посиланнях на Lumen Companion.',
+  'lumen.help.detail.admin-lumen-login-full-seerr':
+    'Увімкнено за замовчуванням. Вимкніть, якщо учасники мають користуватися лише Lumen, наприклад, коли Lumen працює окремо, а параметр «Залишати користувачів без прав адміністратора в Lumen» недоступний. Адміністратори й надалі можуть відкривати повний SeerrNG із меню Lumen.',
+  'lumen.help.summary.admin-lumen-login-style':
+    'Виберіть, що показувати: кнопки способів входу чи відразу форму для введення облікових даних.',
+  'lumen.help.detail.admin-lumen-login-style':
+    '«Кнопки» показує кнопки способів входу й запам’ятовує останній спосіб для кожного пристрою; «Форма» відразу показує поля імені користувача й пароля Jellyfin або Emby.',
+  'lumen.help.summary.admin-lumen-seerr-url':
+    'Загальнодоступна URL-адреса, яку відкривають посилання на повний SeerrNG у Lumen.',
+  'lumen.help.detail.admin-lumen-seerr-url':
+    'Укажіть цю адресу, якщо автономний Lumen розміщено окремо, щоб посилання «Повний SeerrNG» вели до основного екземпляра SeerrNG.',
+  'lumen.help.summary.admin-lumen-audiobookshelf-url':
+    'Публічна URL-адреса, яку відкривають кнопки «Слухати в Audiobookshelf».',
+  'lumen.help.detail.admin-lumen-audiobookshelf-url':
+    'Залиште поле порожнім, щоб використовувати зовнішню URL-адресу, налаштовану в розділі «Адміністрування > Audiobookshelf».',
+  'lumen.help.summary.admin-lumen-kavita-url':
+    'Публічна URL-адреса, яку відкривають кнопки «Читати в Kavita».',
+  'lumen.help.detail.admin-lumen-kavita-url':
+    'Залиште поле порожнім, щоб використовувати зовнішню URL-адресу, збережену на сторінці підключення Kavita.',
+  'lumen.help.summary.admin-lumen-branding-name':
+    'Назва, що відображається поруч із логотипом і на вкладках браузера.',
+  'lumen.help.detail.admin-lumen-branding-name':
+    'Замінює назву SeerrNG у шапці Lumen і в заголовках сторінок. Очистьте поле, щоб показувати лише логотип.',
+  'lumen.help.summary.admin-lumen-branding-logo':
+    'URL-адреса власного логотипа для шапки або завантажене зображення (до 2 МБ).',
+  'lumen.help.detail.admin-lumen-branding-logo':
+    'Завантажте файл PNG, JPEG або WebP у сховище Lumen із доступом на запис або вкажіть HTTPS-адресу чи файл у змонтованій папці /branding/.',
+  'lumen.help.summary.admin-lumen-branding-icon':
+    'URL-адреса власної піктограми вкладки браузера або завантажене зображення (до 2 МБ).',
+  'lumen.help.detail.admin-lumen-branding-icon':
+    'Квадратне зображення PNG, JPEG, WebP або SVG, яке слугує піктограмою вкладки браузера на всіх сторінках Lumen.',
+  'lumen.help.summary.admin-lumen-branding-shape':
+    'Маска, що визначає контур логотипа в шапці.',
+  'lumen.help.detail.admin-lumen-branding-shape':
+    'Варіанти «Заокруглений квадрат» і «Коло» обрізають квадратний логотип за формою значка, а «Як завантажено» залишає прозорі або широкі текстові логотипи без обрізання.',
+  'lumen.help.summary.admin-lumen-branding-preview':
+    'Попередній перегляд логотипа в меню навігації в реальному часі.',
+  'lumen.help.detail.admin-lumen-branding-preview':
+    'Перегляд оновлюється одразу, коли ви змінюєте назву, логотип або його форму, ще до збереження.',
+  'lumen.help.summary.admin-lumen-music-app':
+    'Дозволяє учасникам відкривати треки й альбоми в цьому музичному програвачі.',
+  'lumen.help.detail.admin-lumen-music-app':
+    'Якщо вимкнути програвач, він зникне зі списку варіантів у розділі «Ви > Відтворення». Якщо вимкнути всі програвачі, кнопки «Відтворити» зникнуть і для треків залишаться лише уривки для прослуховування.',
+  'lumen.help.summary.admin-lumen-music-default':
+    'Музичний програвач за замовчуванням для учасників, які ще не вибрали свій.',
+  'lumen.help.detail.admin-lumen-music-default':
+    'Вибрати можна лише програвачі, увімкнені вище. Якщо учасник не зробив вибору, автоматично використовується цей програвач.',
+  'lumen.help.detail.admin-4k-requests':
+    'Увімкніть, щоб дозволити запити на фільми й серіали у 4K та окремо відстежувати їх у всьому застосунку. Якщо вимкнути, варіанти 4K зникнуть усюди. Для роботи все одно потрібна служба Radarr або Sonarr для 4K.',
+  'lumen.help.detail.admin-partial-requests':
+    'Якщо ввімкнено, учасники можуть вибирати окремі сезони або епізоди в запитах на серіали. Якщо вимкнено, можна запитувати лише серіали цілком.',
+  'lumen.help.detail.admin-special-episodes':
+    'Якщо ввімкнено, у списку сезонів для запиту доступні спецвипуски із сезону 0. Якщо вимкнено, сезон 0 у запитах не відображається.',
+  'lumen.help.detail.admin-track-episode-availability':
+    'Якщо ввімкнено, система відстежує наявність файлів кожного епізоду в Sonarr і на медіасерверах. Для відстеження в Sonarr потрібен постачальник метаданих TheTVDB, щоб зіставляти номери епізодів.',
+  'lumen.help.detail.admin-tv-watch-gate-global':
+    'Якщо ввімкнено, усі користувачі без винятку з цього правила мають додивитися попередній звичайний сезон, перш ніж запитувати наступні. Якщо вимкнено, користувачі можуть попросити ввімкнути це правило для свого облікового запису.',
+  'lumen.help.detail.admin-person-bulk-requests':
+    'Якщо ввімкнено, на сторінках акторів і режисерів з’являється кнопка масового запиту. Запити надсилаються пакетами по 100. Якщо вимкнено, фільми потрібно запитувати по одному.',
+  'lumen.help.summary.admin-quota-type':
+    'Виберіть категорію медіа, щоб переглянути або зберегти її квоту за замовчуванням.',
+  'lumen.help.detail.admin-quota-type':
+    'Коли ви змінюєте категорію, редактор показує її налаштування. Кнопка «Зберегти квоту за замовчуванням» зберігає налаштування лише для вибраного типу медіа.',
+  'lumen.help.summary.admin-quota-limit':
+    'Максимальна кількість запитів за вказаний період (0 — без обмежень).',
+  'lumen.help.detail.admin-quota-limit':
+    'Діє для користувачів без індивідуальної квоти. Укажіть 0, щоб не обмежувати кількість запитів. Максимум для квоти за замовчуванням — 10 000, для індивідуальної — 100 000.',
+  'lumen.help.summary.admin-quota-days':
+    'Рухомий період для підрахунку запитів у днях (0 — за весь час).',
+  'lumen.help.detail.admin-quota-days':
+    'Якщо ліміт запитів більший за нуль, значення 0 враховує запити за весь час, а додатне значення N — за останні N днів.',
+  'lumen.help.detail.admin-age-gate-default':
+    'Якщо ввімкнено, облікові записи без явно заданого винятку не мають доступу до матеріалів категорії «Для дорослих» і матеріалів із віковим рейтингом вище дозволеного. Якщо вимкнено, нові облікові записи за замовчуванням не мають обмежень. На адміністраторів ці обмеження не поширюються.',
+  'lumen.help.detail.admin-age-gate-country':
+    'Дволітерний код країни за стандартом ISO (наприклад, US, GB, CA), чиї вікові рейтинги використовуються для фільтрування вмісту для облікових записів з обмеженнями.',
+  'lumen.help.summary.admin-age-gate-movie-max':
+    'Найвищий віковий рейтинг фільмів, доступних для перегляду в каталозі й запиту з облікових записів з обмеженнями.',
+  'lumen.help.detail.admin-age-gate-movie-max':
+    'Від облікових записів з обмеженнями приховуються фільми, рейтинг яких перевищує цю межу або які не мають визнаного рейтингу в країні, вибраній для оцінювання.',
+  'lumen.help.summary.admin-age-gate-tv-max':
+    'Найвищий віковий рейтинг серіалів, доступних для перегляду в каталозі й запиту з облікових записів з обмеженнями.',
+  'lumen.help.detail.admin-age-gate-tv-max':
+    'Для облікових записів з обмеженнями сервер блокує серіали, рейтинг яких перевищує цю межу або які не мають рейтингу в країні, вибраній для оцінювання.',
+  'lumen.help.detail.admin-include-adult':
+    'Якщо ввімкнено, користувачі без обмежень бачать матеріали, позначені в TMDB як «Для дорослих», у пошуку й розділі «Огляд». Якщо вимкнено, такі результати TMDB приховуються для всіх користувачів цього екземпляра.',
+  'lumen.help.detail.admin-category-adult':
+    'Потрібна налаштована служба Whisparr v3 і явно наданий кожному користувачу дозвіл на доступ до категорії «Для дорослих». Облікові записи з обмеженнями ніколи не бачать матеріалів цієї категорії.',
+  'lumen.help.summary.admin-category-sports':
+    'Дозволяє знаходити прямі спортивні трансляції, переглядати програму Tunerr і надсилати запити через Sportarr.',
+  'lumen.help.detail.admin-category-sports':
+    'Показує розділ «Спорт» у меню навігації та дає змогу подавати запити на спортивний контент через Sportarr / Tunerr.',
+  'lumen.help.summary.managed-user-age-gate':
+    'Змінити вікове обмеження сервера для цього облікового запису.',
+  'lumen.help.detail.managed-user-age-gate':
+    '«За налаштуваннями сервера» застосовує параметри з розділу «Адміністрування» > «Віковий рейтинг». «З обмеженнями» блокує контент для зрілої аудиторії та контент для дорослих. «Без обмежень» відкриває весь каталог з урахуванням дозволу «Для дорослих».',
+  'lumen.help.summary.managed-user-indexer-details':
+    'Виберіть, чи бачитиме цей користувач назви індексаторів Prowlarr у результатах пошуку.',
+  'lumen.help.detail.managed-user-indexer-details':
+    'Показ відомостей про індексатори має бути ввімкнено в загальних налаштуваннях Prowlarr. Вибір зберігається відразу.',
+  'lumen.help.summary.managed-user-request-dest':
+    'Обмежте перелік служб Radarr/Sonarr, до яких надсилаються запити цього користувача.',
+  'lumen.help.detail.managed-user-request-dest':
+    'Виберіть одну чи кілька служб або нічого не вибирайте, щоб застосувати стандартний вибір сервера та правила перевизначення.',
+  'lumen.help.summary.managed-user-quota-limit':
+    'Максимальна кількість запитів для цього користувача в цій категорії (порожнє поле — ліміт сервера).',
+  'lumen.help.detail.managed-user-quota-limit':
+    'Залиште поля «Ліміт» і «Дні» порожніми, щоб застосувати стандартні обмеження з розділу «Ліміти запитів». Введіть 0 у поле «Ліміт», щоб не обмежувати кількість запитів.',
+  'lumen.help.summary.managed-user-quota-days':
+    'Кількість останніх днів, за які враховуються запити цього користувача (0 — за весь час).',
+  'lumen.help.detail.managed-user-quota-days':
+    'Якщо змінюєте період, укажіть також ліміт запитів. Залиште обидва поля порожніми, щоб застосувати стандартний ліміт сервера.',
+  'lumen.help.detail.admin-csrf-protection':
+    'Увімкнений захист блокує міжсайтові запити, що змінюють стан, за допомогою токенів CSRF. Для коректного передавання файлів cookie потрібен HTTPS. Вимкнення послаблює захист від CSRF.',
+  'lumen.help.detail.admin-force-ipv4':
+    'Якщо ввімкнено, для вихідних з’єднань спочатку використовуються адреси IPv4, а потім IPv6. Це корисно, якщо маршрутизація IPv6 у контейнерах Docker не працює.',
+  'lumen.help.detail.admin-trust-proxy':
+    'Якщо ввімкнено, IP-адреса клієнта зчитується із заголовків X-Forwarded-* від одного довіреного зворотного проксі. Залиште вимкненим, якщо сервер доступний напряму, без проксі.',
+  'lumen.help.detail.admin-restrict-admin-signin':
+    'Якщо ввімкнено, адміністратори не можуть увійти з-поза дозволених мереж. Якщо використовується зворотний проксі, увімкніть параметр «Довіряти зворотному проксі» й очищайте заголовок X-Forwarded-For.',
+  'lumen.help.detail.admin-allowed-admin-networks':
+    'До 100 адрес IPv4/IPv6 або діапазонів CIDR (по одному запису на рядок), з яких адміністратори можуть входити, коли ввімкнено обмеження за мережею.',
+  'lumen.help.detail.admin-dns-cache-settings':
+    'Якщо ввімкнено, результати DNS-запитів кешуються в пам’яті відповідно до мінімального й максимального TTL, указаних нижче. Вимкніть цей параметр, якщо діагностуєте проблеми із застарілими або змінними IP-адресами локальної мережі.',
+  'lumen.help.detail.admin-api-timeout':
+    'Скільки секунд SeerrNG чекає на відповідь від зовнішнього API, перш ніж перервати запит (0 — без обмеження часу). Надто мале значення може спричиняти періодичні збої під час отримання метаданих.',
+  'lumen.help.detail.admin-outbound-proxy':
+    'Якщо ввімкнено, усі вихідні HTTP/HTTPS-запити SeerrNG до служб проходять через указаний вузол і порт проксі. Вхідні HTTPS-з’єднання не обслуговуються.',
+  'lumen.help.detail.admin-proxy-password':
+    'Необов’язковий пароль для вихідного HTTP/HTTPS-проксі з автентифікацією. Після збереження залишайте поле порожнім, щоб не змінювати збережений пароль.',
+  'lumen.help.detail.admin-proxy-bypass':
+    'Розділені комами імена хостів або шаблони піддоменів (наприклад, *.local), до яких можна звертатися напряму, без вихідного проксі.',
+  'lumen.help.detail.admin-https-tls':
+    '«Вимкнено» — лише HTTP. «Самопідписаний» — створює локальний сертифікат для порту HTTPS. «Власний» — використовує вказані шляхи до PEM-сертифіката й ключа. Зміни параметрів прослуховування набудуть чинності після перезапуску.',
+  'lumen.help.summary.network-dns-min-ttl':
+    'Мінімальний час кешування DNS-запису в секундах (якщо DNS не вказує довший термін).',
+  'lumen.help.detail.network-dns-min-ttl':
+    'Необов’язковий мінімальний час зберігання записів DNS у кеші пам’яті, у секундах. Укажіть 0 або залиште поле порожнім, щоб застосувати стандартну обробку TTL.',
+  'lumen.help.summary.network-dns-max-ttl':
+    'Максимальний час зберігання відповіді DNS у кеші, у секундах.',
+  'lumen.help.detail.network-dns-max-ttl':
+    'Обмежує час зберігання результатів DNS у кеші, після чого виконується новий запит. Це корисно, якщо IP-адреси в локальній мережі або в контейнерах змінюються.',
+  'lumen.help.summary.network-proxy-host':
+    'Ім’я хоста або IP-адреса вихідного HTTP/HTTPS-проксі.',
+  'lumen.help.detail.network-proxy-host':
+    'Обов’язкове поле, якщо ввімкнено вихідний проксі. Не додавайте http://, якщо конфігурація проксі не передбачає лише імені хоста або IP-адреси.',
+  'lumen.help.summary.network-proxy-port': 'TCP-порт вихідного проксі-сервера.',
+  'lumen.help.detail.network-proxy-port':
+    'Типові порти проксі: 8080, 3128 або 8888.',
+  'lumen.help.summary.network-proxy-ssl':
+    'Підключатися до самого проксі-сервера через TLS/HTTPS.',
+  'lumen.help.detail.network-proxy-ssl':
+    'Вмикайте лише тоді, коли проксі-сервер приймає зашифровані TLS-з’єднання напряму.',
+  'lumen.help.summary.network-proxy-user':
+    'Ім’я користувача для вихідного проксі з автентифікацією.',
+  'lumen.help.detail.network-proxy-user':
+    'Необов’язкове поле, якщо проксі не вимагає автентифікації Basic.',
+  'lumen.help.summary.network-proxy-clear-password':
+    'Видалити збережений пароль вихідного проксі під час збереження.',
+  'lumen.help.detail.network-proxy-clear-password':
+    'Позначте цей параметр і збережіть налаштування, щоб видалити збережений пароль проксі. Поки параметр позначено, поле пароля недоступне.',
+  'lumen.help.summary.network-proxy-bypass-local':
+    'Не використовувати вихідний проксі для адрес зворотної петлі та приватних адрес локальної мережі.',
+  'lumen.help.detail.network-proxy-bypass-local':
+    'Запити до Radarr, Sonarr, Plex і Prowlarr у локальній мережі, у Docker або через інтерфейс зворотної петлі надсилаються напряму.',
+  'lumen.help.summary.network-tls-port':
+    'TCP-порт, на якому вбудований сервер SeerrNG приймає HTTPS-з’єднання.',
+  'lumen.help.detail.network-tls-port':
+    'Має відрізнятися від порту HTTP (типове значення — 5056). Після зміни цього порту потрібно перезапустити SeerrNG.',
+  'lumen.help.summary.network-tls-hostnames':
+    'Імена хостів та IP-адреси в полі SAN самопідписаного сертифіката.',
+  'lumen.help.detail.network-tls-hostnames':
+    'Імена DNS та IP-адреси через кому (за замовчуванням localhost,127.0.0.1,::1), які браузери вважають дійсними під час перевірки згенерованого сертифіката.',
+  'lumen.help.summary.network-tls-cert-file':
+    'Шлях до файлу сертифіката PEM у середовищі процесу SeerrNG.',
+  'lumen.help.detail.network-tls-cert-file':
+    'Контейнер або процес SeerrNG повинен мати доступ до файлу на читання, якщо для вбудованого HTTPS вибрано режим «Власний сертифікат».',
+  'lumen.help.summary.network-tls-key-file':
+    'Шлях до незашифрованого приватного ключа у середовищі процесу SeerrNG.',
+  'lumen.help.detail.network-tls-key-file':
+    'Ключ має відповідати файлу сертифіката й бути доступним на читання лише користувачу SeerrNG.',
+  'lumen.help.summary.network-tls-ca-file':
+    'Необов’язковий шлях до файлу PEM із ланцюжком проміжних сертифікатів центру сертифікації.',
+  'lumen.help.detail.network-tls-ca-file':
+    'Потрібен лише тоді, коли клієнтам необхідно отримувати проміжні сертифікати разом із вашим сертифікатом.',
+  'lumen.help.summary.network-tls-cert-notice':
+    'Показувати відбиток SHA-256 сертифіката на сторінках входу.',
+  'lumen.help.detail.network-tls-cert-notice':
+    'Допомагає членам родини під час входу перевірити відбиток самопідписаного сертифіката або сертифіката приватного центру сертифікації.',
+  'lumen.help.summary.network-tls-redirect-http':
+    'Автоматично перенаправляти незашифрований HTTP-трафік на порт HTTPS.',
+  'lumen.help.detail.network-tls-redirect-http':
+    'Перш ніж увімкнути перенаправлення, збережіть налаштування й перевірте HTTPS. Якщо HTTPS не запрацює, інтерфейс може стати недоступним у браузері.',
+  'lumen.help.summary.network-tls-allow-http-auth':
+    'Дозволити передавання файлів cookie для входу в браузері через незашифрований HTTP.',
+  'lumen.help.detail.network-tls-allow-http-auth':
+    'Безпечніше залишити цей параметр вимкненим. Вмикайте його лише в ізольованих локальних мережах, де клієнти не можуть перевірити TLS, оскільки файли cookie сеансу можна перехопити під час передавання через HTTP.',
+  'lumen.help.summary.network-tls-http-ack':
+    'Підтвердьте, що приймаєте ризик передавання файлів cookie для входу через незашифрований HTTP.',
+  'lumen.help.detail.network-tls-http-ack':
+    'Підтвердження потрібне, якщо дозволено автентифіковані сеанси браузера через HTTP, а вбудований HTTPS вимкнено.',
+  'lumen.help.summary.connection-host-name':
+    'Коротка зрозуміла назва у списках вибору хоста для сервісів.',
+  'lumen.help.detail.connection-host-name':
+    'Виберіть зрозумілу назву, наприклад «Сервер Unraid» або «Хост Docker» (до 64 символів; можна зберегти до 16 хостів).',
+  'lumen.help.summary.connection-host-address':
+    'Ім’я хоста або IP-адреса без схеми й порту.',
+  'lumen.help.detail.connection-host-address':
+    'Введіть лише ім’я хоста або IP-адресу (наприклад, 192.168.1.20 або media-server). Вибір збереженого хоста заповнює поле «Ім’я хоста» у формах налаштування сервісів.',
+  'lumen.help.summary.saved-connection-host':
+    'Автоматично заповнювати поле «Ім’я хоста» зі списку хостів підключень.',
+  'lumen.help.detail.saved-connection-host':
+    'Коли ви вибираєте збережений хост, його ім’я підставляється у форму нижче. Керуйте збереженими хостами на сторінці /admin/connection-hosts.',
+  'lumen.help.summary.discovery-trakt-client-id':
+    'Ідентифікатор клієнта (Client ID) застосунку Trakt API для прив’язування списку до перегляду й історії переглядів.',
+  'lumen.help.detail.discovery-trakt-client-id':
+    'Зареєструйте застосунок на trakt.tv/oauth/applications, щоб користувачі могли підключити Trakt у розділі «Пов’язані облікові записи».',
+  'lumen.help.summary.discovery-anilist-client-id':
+    'Ідентифікатор клієнта OAuth (Client ID) для синхронізації списків аніме з AniList.',
+  'lumen.help.detail.discovery-anilist-client-id':
+    'Створіть клієнт OAuth у налаштуваннях розробника AniList, щоб користувачі могли надати доступ до AniList у розділі «Пов’язані облікові записи».',
+  'lumen.help.summary.discovery-anilist-client-secret':
+    'Секрет клієнта OAuth (Client Secret) для AniList. Після збереження його буде приховано.',
+  'lumen.help.detail.discovery-anilist-client-secret':
+    'Потрібен разом з ідентифікатором клієнта для обміну токенами OAuth в AniList. Після збереження залишайте поле порожнім, щоб не змінювати секрет.',
+  'lumen.help.summary.discovery-simkl-client-id':
+    'Ідентифікатор клієнта (Client ID) Simkl API для відстеження переглядів із підключенням за PIN-кодом.',
+  'lumen.help.detail.discovery-simkl-client-id':
+    'Створіть застосунок на simkl.com/settings/developer, щоб користувачі могли прив’язувати облікові записи Simkl за PIN-кодом.',
+  'lumen.help.summary.discovery-mdblist-api-key':
+    'Серверний ключ API MDBList для отримання добірних оцінок і доповнення списків.',
+  'lumen.help.detail.discovery-mdblist-api-key':
+    'Згенеруйте ключ API в налаштуваннях облікового запису MDBList. Після збереження залишайте поле порожнім, щоб не змінювати ключ.',
+  'lumen.help.summary.discovery-region-discover':
+    'Фільтр за країною за замовчуванням для добірок у розділі «Огляд», якщо користувачі не змінили його.',
+  'lumen.help.detail.discovery-region-discover':
+    'Залиште варіант «Будь-який регіон», щоб не обмежувати результати в розділі «Огляд» за країною випуску.',
+  'lumen.help.summary.discovery-region-streaming':
+    'Країна за замовчуванням для сервісів перегляду й перевірки доступності на стримінгових платформах.',
+  'lumen.help.detail.discovery-region-streaming':
+    'Визначає, у каталогах яких стримінгових сервісів перевіряється доступність і які підписки враховуються, якщо користувач не вибрав іншу країну.',
+  'lumen.help.summary.discovery-language-discover':
+    'Фільтр за мовою оригінального озвучення за замовчуванням для розділу «Огляд».',
+  'lumen.help.detail.discovery-language-discover':
+    'Залиште варіант «Будь-яка мова», щоб показувати випуски незалежно від мови оригіналу.',
+  'lumen.help.summary.discovery-language-blocklist':
+    'Мова перевірки тегів і жанрів для автоматичного додавання до списку блокування.',
+  'lumen.help.detail.discovery-language-blocklist':
+    'Не залежить від мови розділу «Огляд» і визначає, якою мовою завдання списку блокування аналізують назви тегів і жанрів TMDB та результати сканування.',
+  'lumen.help.summary.discovery-hide-available':
+    'Приховує в добірках «Огляду» назви, які вже є в бібліотеках.',
+  'lumen.help.detail.discovery-hide-available':
+    'Діє на всі добірки «Огляду» на цьому сервері. Доступні назви й далі відображаються в результатах пошуку.',
+  'lumen.help.summary.discovery-hide-blocklisted':
+    'Приховує в «Огляді» назви зі списку блокування для тих, хто керує цим списком.',
+  'lumen.help.detail.discovery-hide-blocklisted':
+    'Якщо вимкнено, користувачі з дозволом «Керувати списком блокування» й далі бачать в «Огляді» назви з цього списку.',
+  'lumen.help.summary.discovery-blocklist-keywords':
+    'Розділені комами ідентифікатори ключових слів TMDB, за якими завдання автоматично додають назви до списку блокування.',
+  'lumen.help.detail.discovery-blocklist-keywords':
+    'До 100 числових ідентифікаторів ключових слів TMDB. Скористайтеся кнопкою «Знайти ключові слова» нижче, щоб знайти ідентифікатори за назвою.',
+  'lumen.help.summary.discovery-blocklist-pages':
+    'Кількість сторінок результатів TMDB (0–250), які перевіряються для кожного тегу чи жанру.',
+  'lumen.help.detail.discovery-blocklist-pages':
+    'Що більше число, то далі в каталог заходить завдання «Застосувати правила списку блокування» й то більше викликів API воно робить. Типове значення — 50.',
+  'lumen.help.summary.streaming-policy-enabled':
+    'Автоматично схвалює, залишає на розгляді або відхиляє запити залежно від підписок на стримінгові сервіси.',
+  'lumen.help.detail.streaming-policy-enabled':
+    'Якщо вимкнено, підписки користувачів на стримінгові сервіси відображаються лише для довідки й не блокують і не змінюють запити.',
+  'lumen.help.summary.streaming-policy-when':
+    'Умова, яку перевіряють за збереженими підписками користувача, що подав запит.',
+  'lumen.help.detail.streaming-policy-when':
+    'Виконує вибрану нижче дію із запитом, якщо доступність запитаного фільму чи серіалу у вибраних користувачем сервісах відповідає умові «Доступно» або «Недоступно».',
+  'lumen.help.summary.streaming-policy-action':
+    'Дія, яку виконують, якщо виконується умова щодо стримінгу.',
+  'lumen.help.detail.streaming-policy-action':
+    '«Відхилити» блокує запит і показує ваше повідомлення; «Потрібне схвалення» залишає запит на розгляді; «Схвалити» автоматично схвалює запит.',
+  'lumen.help.summary.streaming-policy-rejection':
+    'Повідомлення, яке бачать користувачі, коли запит відхилено за цим правилом.',
+  'lumen.help.detail.streaming-policy-rejection':
+    'Пояснення для учасників, чому запит відхилено. Звичайний текст до 1 000 символів.',
+  'lumen.help.summary.streaming-policy-override':
+    'Дозволяє окремим користувачам або тим, хто керує запитами, робити винятки з цього правила.',
+  'lumen.help.detail.streaming-policy-override':
+    'Якщо ввімкнено, запити з відповідним дозволом можна пропустити, навіть якщо правило щодо стримінгу їх відхиляє.',
+  'lumen.help.summary.identity-pack-ack':
+    'Підтвердьте публікацію спільних зіставлень для всіх користувачів цього сервера.',
+  'lumen.help.detail.identity-pack-ack':
+    'Це підтвердження обов’язкове: спільні пакети одразу застосовуються до всіх користувачів, але особисті зіставлення назв і далі мають пріоритет.',
+  'lumen.help.summary.metadata-tv-provider':
+    'Основне джерело метаданих для сторінок серіалів і сезонів.',
+  'lumen.help.detail.metadata-tv-provider':
+    'TMDB бере дані з The Movie Database. Якщо ви ввімкнете відстеження доступності окремих епізодів через Sonarr, знадобиться TheTVDB. Після зміни перевірте, чи все працює.',
+  'lumen.help.summary.metadata-anime-provider':
+    'Основне джерело метаданих для аніме-серіалів та їхніх епізодів.',
+  'lumen.help.detail.metadata-anime-provider':
+    'Виберіть TMDB або TheTVDB як джерело нумерації сезонів та епізодів аніме.',
+  'lumen.help.summary.metadata-caa-concurrent':
+    'Максимальна кількість одночасних запитів до Cover Art Archive (1–5).',
+  'lumen.help.detail.metadata-caa-concurrent':
+    'Виберіть низьке значення (1–2), щоб MusicBrainz і Cover Art Archive не обмежували частоту запитів.',
+  'lumen.help.summary.metadata-caa-rps':
+    'Загальна дозволена кількість запитів до Cover Art Archive за секунду (1–50).',
+  'lumen.help.detail.metadata-caa-rps':
+    'Враховуються також перевірені переходи за переспрямуваннями на сервери Internet Archive.',
+  'lumen.help.detail.admin-metadata-books':
+    'Трилітерні коди ISO через кому (наприклад, eng, fre, ger; до 50 кодів). Залиште поле порожнім, щоб дозволити всі мови.',
+  'lumen.help.summary.metadata-cred-comicvine':
+    'Безплатний ключ API ComicVine для огляду й пошуку коміксів.',
+  'lumen.help.detail.metadata-cred-comicvine':
+    'Зареєструйтеся на comicvine.gamespot.com/api. Після збереження залиште поле порожнім, щоб не змінювати збережений ключ.',
+  'lumen.help.summary.metadata-cred-metron':
+    'Необов’язковий токен Metron для резервного пошуку збігів серед коміксів.',
+  'lumen.help.detail.metadata-cred-metron':
+    'Використовується, якщо пошук у ComicVine не знаходить збігів. Потрібен обліковий запис Metron.',
+  'lumen.help.summary.metadata-cred-google-books':
+    'Ключ Google Books API для пошуку журналів і книжок у відкритому каталозі.',
+  'lumen.help.detail.metadata-cred-google-books':
+    'Створіть ключ Books API в Google Cloud Console, щоб знаходити журнали разом із LazyLibrarian.',
+  'lumen.help.summary.metadata-cred-youtube':
+    'Ключ Google YouTube Data API v3 для імпорту публічних списків відтворення YouTube.',
+  'lumen.help.detail.metadata-cred-youtube':
+    'Потрібен для розпізнавання записів у списках відтворення YouTube, але не для самих лише посилань на трейлери.',
+  'lumen.help.summary.metadata-cred-remove':
+    'Установіть прапорець і збережіть зміни, щоб видалити ці збережені облікові дані для доступу до метаданих.',
+  'lumen.help.detail.metadata-cred-remove':
+    'Поки прапорець установлено, ввести новий ключ не можна. Після збереження наявний секрет буде видалено.',
+  'lumen.help.detail.admin-swipe':
+    'Якщо ввімкнено, у меню Lumen з’являється розділ «Гортати» з картками рекомендацій. Якщо вимкнено, розділ «Гортати» приховано для всіх учасників.',
+  'lumen.help.summary.ai-swipe-provider':
+    'Сервіс ШІ, який упорядковує картки в розділі «Гортати» й пояснює рекомендації.',
+  'lumen.help.detail.ai-swipe-provider':
+    'Якщо вибрати «Вимкнено», картки відображатимуться в порядку каталогу без звернень до зовнішнього ШІ. Якщо вибрати Anthropic або OpenAI-сумісний сервер, йому надсилатимуться назви, нотатки про вподобання та історія гортання, щоб визначити порядок карток у добірках.',
+  'lumen.help.summary.ai-swipe-model':
+    'Ідентифікатор моделі, який очікує ваш постачальник ШІ.',
+  'lumen.help.detail.ai-swipe-model':
+    'Якщо вибрати Anthropic, поле автоматично заповниться назвою типової моделі Claude, замінивши попереднє значення. Для Ollama або LM Studio введіть тег завантаженої моделі.',
+  'lumen.help.summary.ai-swipe-base-url':
+    'Базова URL-адреса API OpenAI або сумісного локального сервера.',
+  'lumen.help.detail.ai-swipe-base-url':
+    'Наприклад: https://api.openai.com/v1 або http://ollama:11434/v1. Не використовується з Anthropic.',
+  'lumen.help.summary.ai-swipe-effort':
+    'Визначає рівень міркувань, який задається моделі ШІ.',
+  'lumen.help.detail.ai-swipe-effort':
+    'Вищий рівень міркувань може покращити рекомендації, але збільшує час очікування й витрати токенів на кожну добірку в розділі «Гортати».',
+  'lumen.help.summary.ai-swipe-api-key':
+    'Секретний ключ API для Anthropic або віддаленого постачальника OpenAI.',
+  'lumen.help.detail.ai-swipe-api-key':
+    'Необов’язковий для локальних серверів, які не потребують автентифікації, як-от Ollama. Після збереження залишайте поле порожнім, щоб не змінювати ключ.',
+  'lumen.help.summary.ai-swipe-clear-key':
+    'Видалити збережений ключ API ШІ для розділу «Огляд» під час збереження.',
+  'lumen.help.detail.ai-swipe-clear-key':
+    'Видаляє ключ із конфігурації сервера. Якщо вимкнути постачальника ШІ, збережений ключ залишиться, доки не позначите цей прапорець.',
+  'lumen.help.detail.admin-recognition':
+    'Якщо ввімкнено, користувачі можуть ділитися знімками екрана, URL-адресами та ISBN, щоб знаходити й запитувати матеріали. Якщо вимкнено, функція «Поділитися й розпізнати» не розпізнаватиме надіслані матеріали.',
+  'lumen.help.summary.recognition-local-ocr':
+    'Видобувати текст із завантажених знімків екрана локально за допомогою Tesseract.',
+  'lumen.help.detail.recognition-local-ocr':
+    'Якщо ввімкнено, текст розпізнається на сервері SeerrNG без надсилання зображень стороннім сервісам ШІ.',
+  'lumen.help.summary.recognition-vision-provider':
+    'Необов’язкова зовнішня модель ШІ для розпізнавання знімків екрана, які важко прочитати.',
+  'lumen.help.detail.recognition-vision-provider':
+    'Якщо вимкнено, використовується лише локальне розпізнавання тексту. Важливо: після зміни постачальника розпізнавання зображень прапорець «Дозволити надсилання завантажених зображень» автоматично знімається. Підтвердьте згоду повторно.',
+  'lumen.help.summary.recognition-vision-base-url':
+    'Базова URL-адреса OpenAI-сумісного сервера розпізнавання зображень.',
+  'lumen.help.detail.recognition-vision-base-url':
+    'Важливо: зміна базової URL-адреси автоматично скидає згоду на надсилання завантажених зображень. Для нової адреси потрібно знову явно надати згоду.',
+  'lumen.help.summary.recognition-vision-model':
+    'Ідентифікатор моделі з підтримкою зображень (наприклад, claude-sonnet або gpt-4o).',
+  'lumen.help.detail.recognition-vision-model':
+    'Модель має приймати зображення в обраного постачальника.',
+  'lumen.help.summary.recognition-vision-api-key':
+    'Секретний ключ API постачальника розпізнавання зображень.',
+  'lumen.help.detail.recognition-vision-api-key':
+    'Ключ надійно зберігається на сервері й після збереження більше не відображається.',
+  'lumen.help.summary.recognition-vision-clear-key':
+    'Видалити збережений ключ API розпізнавання зображень під час збереження.',
+  'lumen.help.detail.recognition-vision-clear-key':
+    'Видаляє збережений ключ API розпізнавання зображень, коли ви зберігаєте зміни.',
+  'lumen.help.summary.recognition-external-consent':
+    'Щоб надсилати зображення користувачів до сервісу ШІ, потрібна явна згода.',
+  'lumen.help.detail.recognition-external-consent':
+    'Якщо прапорець не позначено, завантажені знімки екрана залишаються на локальному сервері. Зміна постачальника розпізнавання зображень або базової URL-адреси автоматично знімає цей прапорець.',
+  'lumen.help.summary.recognition-max-image':
+    'Максимальний розмір одного завантаженого знімка екрана в MiB (0,0625–20 MiB).',
+  'lumen.help.detail.recognition-max-image':
+    'Якщо збільшити ліміт (типово 6 MiB), можна завантажувати нестиснені знімки екрана, але для завантаження знадобиться більше оперативної пам’яті.',
+  'lumen.help.summary.override-service':
+    'Цільовий сервіс *arr, до якого застосовується це правило перевизначення.',
+  'lumen.help.detail.override-service':
+    'Зміна типу сервісу скидає несумісні умови й завантажує профілі якості, кореневі папки та мітки вибраного сервісу.',
+  'lumen.help.summary.override-condition':
+    'Необов’язковий фільтр: запит має відповідати всім заповненим умовам.',
+  'lumen.help.detail.override-condition':
+    'Введіть числові ідентифікатори або коди через кому чи скористайтеся функцією «Знайти умови за назвою» нижче, щоб автоматично додавати або вилучати значення.',
+  'lumen.help.summary.override-setting':
+    'Значення, яке застосовується до відповідних запитів замість типового значення сервісу.',
+  'lumen.help.detail.override-setting':
+    'Замінює типовий профіль, кореневу папку або мітки цільового сервісу, якщо запит відповідає всім умовам правила.',
+  'lumen.help.summary.override-tag':
+    'Автоматично додавати цю мітку до запитів, що відповідають умовам.',
+  'lumen.help.detail.override-tag':
+    'Додає ідентифікатор цієї мітки сервісу до списку перевизначених ідентифікаторів міток у правилі або вилучає його зі списку.',
+  'lumen.help.summary.notify-enabled':
+    'Увімкнути або вимкнути цей канал сповіщень для всього сервера.',
+  'lumen.help.detail.notify-enabled':
+    'Якщо канал вимкнено, сповіщення через нього не надсилаються, а його індивідуальні налаштування приховуються там, де вони доступні.',
+  'lumen.help.summary.notify-embed-poster':
+    'Додавати постери медіа до сповіщень, які підтримують зображення.',
+  'lumen.help.detail.notify-embed-poster':
+    'Якщо вимкнено, надсилаються лише текстові сповіщення. Деякі канали, як-от Apprise, не вбудовують постери.',
+  'lumen.help.summary.notify-field-default':
+    'Налаштування підключення або повідомлень для цього каналу.',
+  'lumen.help.detail.notify-field-default':
+    'Після перезавантаження сторінки поля зі збереженими секретами (хост SMTP, ім’я користувача SMTP, токени, секрети підпису) відображаються порожніми. Щоб видалити збережене значення, натисніть «Очистити».',
+  'lumen.help.summary.notify-email-encryption':
+    'Режим TLS для підключення до поштового сервера SMTP.',
+  'lumen.help.detail.notify-email-encryption':
+    '«Автоматично» використовує STARTTLS, якщо сервер його підтримує; «Неявний TLS» використовує SMTPS (порт 465); «Вимагати STARTTLS» не дозволяє підключення без шифрування; «Без шифрування» використовує звичайний SMTP.',
+  'lumen.help.summary.notify-email-switch':
+    'Додаткові налаштування оформлення й доставки листів із сервера.',
+  'lumen.help.detail.notify-email-switch':
+    '«Вимагати адресу електронної пошти» перевіряє, чи мають одержувачі дійсну адресу; «Дозволити самопідписані сертифікати» дозволяє використовувати приватні сертифікати SMTP; «Публічний логотип» приховує назву екземпляра.',
+  'lumen.help.summary.notify-webhook-variables':
+    'Підставляти значення замість {placeholders} у параметрах запиту або шляху URL вебхука.',
+  'lumen.help.detail.notify-webhook-variables':
+    'Якщо ввімкнено, змінні шаблону можна використовувати і в URL вебхука, і в тілі запиту JSON.',
+  'lumen.help.summary.notify-discord-mentions':
+    'Згадувати користувачів Discord і роль для сповіщень у повідомленнях про вибрані події.',
+  'lumen.help.detail.notify-discord-mentions':
+    'Якщо вимкнено, повідомлення надсилаються без @згадок. Якщо ввімкнено, у них згадуються роль для сповіщень і користувачі Discord за налаштованими ідентифікаторами.',
+  'lumen.help.summary.notify-discord-user-locale':
+    'За можливості надсилати сповіщення мовою інтерфейсу кожного одержувача.',
+  'lumen.help.detail.notify-discord-user-locale':
+    'Якщо користувач не вибрав власну мову, використовується мова каналу.',
+  'lumen.help.summary.notify-slack-actions':
+    'Додавати до сповіщень Slack інтерактивні кнопки «Схвалити» й «Відхилити».',
+  'lumen.help.detail.notify-slack-actions':
+    'Потрібні ідентифікатор робочого простору застосунку Slack, секрет підпису та налаштовані нижче відповідності між користувачами Slack і SeerrNG.',
+  'lumen.help.summary.notify-auth-mode':
+    'Спосіб автентифікації під час надсилання запитів до цього сервера.',
+  'lumen.help.detail.notify-auth-mode':
+    '«Без автентифікації» надсилає запити без облікових даних; «Ім’я користувача й пароль» використовує HTTP Basic; «Токен доступу» використовує токен типу Bearer.',
+  'lumen.help.summary.notify-ntfy-priority':
+    'Рівень терміновості сповіщень ntfy: від 1 (мінімальний) до 5 (терміновий).',
+  'lumen.help.detail.notify-ntfy-priority':
+    'Визначає, чи телефон відтворюватиме звук або вібруватиме, а також пріоритет банерів у застосунку ntfy (типово 3).',
+  'lumen.help.summary.notify-telegram-silent':
+    'Надсилати повідомлення в групи або канали без звукового сигналу.',
+  'lumen.help.detail.notify-telegram-silent':
+    'Для сповіщень сервера використовується параметр Telegram disable_notification.',
+  'lumen.help.summary.notify-pushover-sound':
+    'Типовий звук сповіщень сервера в Pushover.',
+  'lumen.help.detail.notify-pushover-sound':
+    'Список звуків з’явиться після збереження дійсного токена API застосунку Pushover.',
+  'lumen.help.summary.servarr-backend':
+    'Серверна програма, що обробляє запити на книжки й аудіокниги.',
+  'lumen.help.detail.servarr-backend':
+    'Під час редагування наявного сервісу цей параметр заблоковано. Щоб змінити серверну програму, видаліть сервіс і додайте його знову. Типовий порт — 8787 для ChaptarrNG або Bindery та 3000 для BookOrbit.',
+  'lumen.help.summary.servarr-book-format':
+    'Виберіть, що оброблятиме цей сервіс: електронні книжки, аудіокниги чи обидва формати.',
+  'lumen.help.detail.servarr-book-format':
+    'У ChaptarrNG і Readarr для електронних книжок та аудіокниг потрібні окремі підключення. Bindery і BookOrbit підтримують обидва формати в одному підключенні. Зміна формату скидає вибір профілю та папки.',
+  'lumen.help.summary.servarr-bookorbit-user':
+    'Необов’язкове ім’я користувача BookOrbit для входу з обліковими даними.',
+  'lumen.help.detail.servarr-bookorbit-user':
+    'Залиште поле порожнім, якщо використовуєте ключ API BookOrbit замість імені користувача й пароля.',
+  'lumen.help.summary.servarr-conn-name':
+    'Назва в журналах SeerrNG і списках вибору сервісу під час створення запиту.',
+  'lumen.help.detail.servarr-conn-name':
+    'Цю назву бачать користувачі з правом на запит, якщо для одного типу медіа налаштовано кілька сервісів.',
+  'lumen.help.summary.servarr-conn-hostname':
+    'Ім’я хоста або IP-адреса (без http:// і номера порту).',
+  'lumen.help.detail.servarr-conn-hostname':
+    'Щоб заповнити це поле, можна також вибрати хост збереженого підключення вище.',
+  'lumen.help.summary.servarr-conn-port':
+    'Порт TCP, на якому сервіс приймає підключення.',
+  'lumen.help.detail.servarr-conn-port':
+    'Типові порти: Radarr — 7878, Sonarr — 8989, Lidarr — 8686, Readarr — 8787, BookOrbit — 3000, Mylar — 8090, Kapowarr — 5656.',
+  'lumen.help.summary.servarr-conn-base-url':
+    'Необов’язковий базовий шлях URL, якщо сервіс доступний за підшляхом через зворотний проксі.',
+  'lumen.help.detail.servarr-conn-base-url':
+    'Наприклад, /radarr або /sonarr. Якщо сервіс доступний за кореневим шляхом /, залиште поле порожнім.',
+  'lumen.help.summary.servarr-conn-external-url':
+    'Необов’язкова URL-адреса для посилань «Відкрити в сервісі», доступних адміністраторам.',
+  'lumen.help.detail.servarr-conn-external-url':
+    'Ця адреса використовується лише в посиланнях. Запити до API й надалі використовують ім’я хоста, порт і базовий шлях.',
+  'lumen.help.summary.servarr-conn-api-key':
+    'Ключ API з налаштувань сервісу (або пароль чи ключ BookOrbit).',
+  'lumen.help.detail.servarr-conn-api-key':
+    'Ключ потрібен для перевірки й збереження підключень. Щоб надалі використовувати збережений ключ, залиште поле порожнім або не змінюйте підказку «Збережений ключ».',
+  'lumen.help.summary.servarr-root-folder':
+    'Шлях до папки на сервері служби, де зберігаються завантаження.',
+  'lumen.help.detail.servarr-root-folder':
+    'Обов’язково для Kapowarr, необов’язково для Mylar.',
+  'lumen.help.summary.servarr-use-ssl':
+    'Підключатися до цієї служби через HTTPS замість HTTP.',
+  'lumen.help.detail.servarr-use-ssl':
+    'Вмикайте, лише якщо порт самої служби підтримує TLS/HTTPS.',
+  'lumen.help.summary.servarr-default':
+    'Спрямовувати запити на медіа цього типу сюди за замовчуванням.',
+  'lumen.help.detail.servarr-default':
+    'Запити автоматично надходитимуть сюди, якщо користувач не вибере інше місце призначення або його не змінить правило перевизначення запитів.',
+  'lumen.help.summary.servarr-4k':
+    'Використовувати цей екземпляр лише для запитів у 4K/2160p.',
+  'lumen.help.detail.servarr-4k':
+    'Сюди надходитимуть лише запити у 4K. Цей параметр не вмикає 4K для всієї системи — це можна зробити в розділі «Правила й типові параметри запитів».',
+  'lumen.help.summary.servarr-sync':
+    'Синхронізувати дані цієї служби про доступність медіа з бібліотеки й запитів.',
+  'lumen.help.detail.servarr-sync':
+    'Параметр «Синхронізувати доступність» або «Увімкнути сканування бібліотеки» дає змогу періодично перевіряти цю службу й оновлювати дані про доступність медіа в SeerrNG.',
+  'lumen.help.summary.servarr-search':
+    'Налаштувати автоматичний пошук в індексаторах одразу після схвалення запиту.',
+  'lumen.help.detail.servarr-search':
+    'Якщо ввімкнути «Пропускати автоматичний пошук», служби *arr не шукатимуть схвалені позиції. У службах збирання медіа параметр «Шукати після схвалення» запускає пошук одразу після схвалення запиту.',
+  'lumen.help.summary.servarr-tag-requests':
+    'Автоматично створювати мітки користувачів і додавати їх до надісланих позицій.',
+  'lumen.help.detail.servarr-tag-requests':
+    'Додає до нових записів у Radarr/Sonarr/Lidarr/Whisparr мітки з іменем та ідентифікатором користувача, який подав запит.',
+  'lumen.help.summary.servarr-anime-only':
+    'Показувати кнопку надсилання запиту до цієї служби лише для аніме.',
+  'lumen.help.detail.servarr-anime-only':
+    'Зручно, якщо запити на аніме-фільми чи серіали потрібно спрямовувати до окремого екземпляра.',
+  'lumen.help.summary.servarr-sonarr-option':
+    'Типові параметри Sonarr для серіалів, на які щойно подано запит.',
+  'lumen.help.detail.servarr-sonarr-option':
+    'Під час надсилання нових серіалів до Sonarr задає тип серіалу, тип аніме-серіалу, порядок сезонів (офіційний або автоматичний) і режим відстеження.',
+  'lumen.help.summary.servarr-season-folders':
+    'Розкладати завантажені епізоди серіалів по окремих папках за сезонами.',
+  'lumen.help.detail.servarr-season-folders':
+    'Безпосередньо задає параметр Sonarr «Папки сезонів» під час створення запису про серіал.',
+  'lumen.help.summary.servarr-min-availability':
+    'Найраніший етап випуску, на якому Radarr вважає фільм доступним для завантаження.',
+  'lumen.help.detail.servarr-min-availability':
+    '«Випущено» — чекає на вихід для домашнього перегляду; «У кінотеатрах» — завантажує записи з кінозалу; «Анонсовано» — одразу починає відстеження.',
+  'lumen.help.summary.servarr-queue-size':
+    'Максимальна кількість активних позицій, які можна зчитати з черги завантажень цієї служби (за замовчуванням — 1000).',
+  'lumen.help.detail.servarr-queue-size':
+    'Обмежує кількість позицій черги, які перевіряються за одне сканування, щоб великі черги завантажень не сповільнювали синхронізацію статусів.',
+  'lumen.help.summary.servarr-button-label':
+    'Необов’язковий власний напис на кнопці «Запит» для цього сервера.',
+  'lumen.help.detail.servarr-button-label':
+    'Допомагає учасникам розрізняти сервери Radarr/Sonarr (наприклад, «Аніме 4K»).',
+  'lumen.help.summary.servarr-bindery-mappings':
+    'Зіставлення числових ідентифікаторів користувачів SeerrNG з ідентифікаторами користувачів Bindery у форматі JSON.',
+  'lumen.help.detail.servarr-bindery-mappings':
+    'Зіставляє ідентифікатор кожного користувача SeerrNG, який подав запит, з ідентифікатором користувача Bindery (наприклад, {"2": "user_abc"}), щоб зазначити автора запиту.',
+  'lumen.help.summary.servarr-tested-option':
+    'Профіль, папка або мова, отримані від служби після натискання кнопки «Перевірити».',
+  'lumen.help.detail.servarr-tested-option':
+    'Перш ніж зберігати, натисніть «Перевірити» вище, щоб оновити із сервера списки профілів якості, кореневих папок, профілів метаданих і міток.',
+  'lumen.help.summary.request-service-enable':
+    'Увімкнути або вимкнути інтеграцію та надсилання запитів через цю службу.',
+  'lumen.help.detail.request-service-enable':
+    'Якщо вимкнути цей параметр, нові запити не надсилатимуться, а панелі стану цієї служби буде приховано.',
+  'lumen.help.summary.request-service-search-filter':
+    'Необов’язковий рядок фільтра виключень для пошукових запитів Soulseek.',
+  'lumen.help.detail.request-service-search-filter':
+    'Виключає небажані слова або типи файлів із пошукових запитів slskdN (до 512 символів).',
+  'lumen.help.summary.url-conn-server-url':
+    'Повна базова URL-адреса з HTTP або HTTPS, портом і підшляхом, якщо він є.',
+  'lumen.help.detail.url-conn-server-url':
+    'Приклад: http://navidrome:4533 або https://jellystat.example.com.',
+  'lumen.help.summary.url-conn-scan':
+    'Періодично синхронізувати дані Navidrome про доступність музики в бібліотеці.',
+  'lumen.help.detail.url-conn-scan':
+    'Якщо вимкнути цей параметр, наявні зв’язки з доступними медіа зберігатимуться, доки їх не очистити, але нові альбоми не скануватимуться автоматично.',
+  'lumen.help.summary.reader-abs-library':
+    'Бібліотека Audiobookshelf, яку сканують, щоб перевірити доступність і отримати посилання для відтворення.',
+  'lumen.help.detail.reader-abs-library':
+    'Натисніть «Перевірити з’єднання», щоб завантажити список бібліотек. Зміна імені хоста, порту, базового шляху, параметра HTTPS або ключа API скидає вибір бібліотеки.',
+  'lumen.help.summary.reader-delivery-opds':
+    'Адреса каталогу OPDS лише для читання, сформована на основі базової URL-адреси.',
+  'lumen.help.detail.reader-delivery-opds':
+    'Скопіюйте цю адресу в застосунок для читання, який підтримує перегляд бібліотеки через OPDS, наприклад KOReader або PocketBook.',
+  'lumen.help.summary.reader-delivery-komga':
+    'Адреса сумісного з Komga API лише для читання, сформована на основі налаштувань Grimmory.',
+  'lumen.help.detail.reader-delivery-komga':
+    'Скопіюйте цю адресу в застосунок для читання коміксів із підтримкою API Komga.',
+  'lumen.help.summary.reader-delivery-preferred':
+    'Застосунок для читання, до якого за замовчуванням надсилаються електронні книжки й комікси.',
+  'lumen.help.detail.reader-delivery-preferred':
+    'Виберіть Grimmory або BookOrbit, щоб автоматично додавати матеріали на полицю вибраного застосунку.',
+  'lumen.help.summary.software-catalog-source':
+    'Основна база даних для розпізнавання платформ та ігор для емуляції.',
+  'lumen.help.detail.software-catalog-source':
+    'QuestarrNG, ROMarrNG IGDB або ROMarrNG DAT. Щоб переглядати список систем і розподіляти їх за категоріями, збережіть ім’я хоста ROMarrNG.',
+  'lumen.help.summary.software-system-group':
+    'Віднесіть цю емульовану платформу до групи «Ретро» або «Сучасні» чи залиште її без групи.',
+  'lumen.help.detail.software-system-group':
+    'Визначає, де відображатимуться ігри цієї консолі: у категорії «Ретропрограми» чи «Сучасні програми». Якщо групу не призначено, ігри буде приховано.',
+  'lumen.help.summary.software-platform-match':
+    'Виберіть вручну, яка платформа IGDB відповідає цій системі ROMarrNG.',
+  'lumen.help.detail.software-platform-match':
+    'Залиште значення «Автоматично», якщо ROMarrNG зіставив консоль із правильним ідентифікатором IGDB.',
+  'lumen.help.summary.software-steam-key':
+    'Ключ Steam Web API для імпорту ігор із бібліотеки користувача Steam.',
+  'lumen.help.detail.software-steam-key':
+    'Отримайте ключ на steamcommunity.com/dev/apikey, щоб увімкнути зіставлення ігор із бібліотекою Steam.',
+  'lumen.help.summary.tunerr-enable':
+    'Увімкніть отримання телепрограми та запити на запис ефіру через Tunerr.',
+  'lumen.help.detail.tunerr-enable':
+    'Якщо вимкнути, у всьому Lumen буде приховано рядки телепрограми й дії для запису через Tunerr.',
+  'lumen.help.summary.tunerr-guide-window':
+    'На скільки годин наперед синхронізувати телепрограму (від 6 до 336 годин).',
+  'lumen.help.detail.tunerr-guide-window':
+    'Що довший період, то далі наперед можна переглядати телепрограму (щонайбільше 14 днів, або 336 годин).',
+  'lumen.help.summary.download-client-type':
+    'Програма, що працює на цьому клієнті завантажень. Зміна типу скидає порт і видаляє збережений пароль.',
+  'lumen.help.detail.download-client-type':
+    'Увага: якщо змінити тип клієнта, порт автоматично набуде стандартного для нього значення, а збережений пароль буде позначено для видалення.',
+  'lumen.help.summary.download-client-live':
+    'Опитувати цей клієнт, щоб показувати поточний відсоток виконання завантажень.',
+  'lumen.help.detail.download-client-live':
+    'SeerrNG використовує клієнти завантажень лише для відображення перебігу активних завантажень, а не для їх запуску.',
+  'lumen.help.summary.download-client-interval':
+    'Як часто SeerrNG оновлює дані про перебіг активних завантажень (від 1 до 60 секунд).',
+  'lumen.help.detail.download-client-interval':
+    'Застосовується до всіх увімкнених клієнтів завантажень. Що коротший інтервал, то швидше оновлюються індикатори перебігу й дещо частіше надсилаються запити до клієнтів.',
+  'lumen.help.summary.prowlarr-connection-field':
+    'Адреса Prowlarr для підключення з SeerrNG: ім’я хоста, порт і, за потреби, базовий шлях.',
+  'lumen.help.detail.prowlarr-connection-field':
+    'Укажіть адресу, доступну самому SeerrNG, наприклад ім’я контейнера або адресу в локальній мережі. Перевірте з’єднання перед збереженням.',
+  'lumen.help.summary.prowlarr-search-rate':
+    'Скільки пошуків в індексаторах може виконати кожен користувач за хвилину (від 1 до 60).',
+  'lumen.help.detail.prowlarr-search-rate':
+    'Застосовується до всіх користувачів. Для кожного індексатора можна встановити нижчий ліміт у розділі «Обмеження пошуку».',
+  'lumen.help.summary.prowlarr-api-key':
+    'Ключ API зі сторінки «Налаштування > Загальні» у Prowlarr.',
+  'lumen.help.detail.prowlarr-api-key':
+    'Після збереження ключ більше не відображатиметься. Залиште поле порожнім, щоб зберегти чинний ключ.',
+  'lumen.help.summary.prowlarr-clear-api-key':
+    'Під час збереження налаштувань видаляє збережений ключ API Prowlarr.',
+  'lumen.help.detail.prowlarr-clear-api-key':
+    'Пошук через Prowlarr не працюватиме, доки ви не збережете новий ключ.',
+  'lumen.help.summary.prowlarr-use-ssl':
+    'Підключатися до Prowlarr через HTTPS.',
+  'lumen.help.detail.prowlarr-use-ssl':
+    'Вмикайте, лише якщо Prowlarr доступний за цією адресою через HTTPS.',
+  'lumen.help.summary.prowlarr-show-details':
+    'Дає змогу показувати в результатах пошуку, з якого індексатора отримано реліз.',
+  'lumen.help.detail.prowlarr-show-details':
+    'Якщо вимкнути, назви індексаторів не бачитиме ніхто. Якщо ввімкнути, їх бачитимуть усі, крім тих, для кого їх приховано в розділі «Користувачі».',
+  'lumen.help.summary.prowlarr-category-ids':
+    'Номери категорій Prowlarr, розділені комами, які передаються під час пошуку цього типу.',
+  'lumen.help.detail.prowlarr-category-ids':
+    'Номери наведено вище в розділі «Доступні категорії Prowlarr». Залиште поле порожнім, щоб шукати без фільтра за категоріями.',
+  'lumen.help.summary.prowlarr-indexer-limit':
+    'Кількість пошуків у цьому індексаторі за хвилину на одного користувача (від 1 до 60).',
+  'lumen.help.detail.prowlarr-indexer-limit':
+    'Залиште поле порожнім, щоб застосувати загальний ліміт пошуків на користувача за хвилину.',
+  'lumen.help.summary.media-server-discovered':
+    'Підключення до ваших серверів Plex, які повідомив Plex.tv.',
+  'lumen.help.detail.media-server-discovered':
+    'Виберіть підключення, щоб заповнити поля імені хоста й порту та встановити параметр HTTPS нижче. Недоступні підключення вибрати не можна. Щоб оновити список, скористайтеся дією «Знайти сервери Plex».',
+  'lumen.help.summary.media-server-address':
+    'Адреса, за якою SeerrNG підключається до вашого медіасервера.',
+  'lumen.help.detail.media-server-address':
+    'Укажіть адресу, доступну самому SeerrNG, наприклад адресу в локальній мережі або ім’я контейнера. Збережіть підключення, щоб застосувати зміни.',
+  'lumen.help.summary.media-server-external-url':
+    'Публічна адреса, за якою користувачі відкривають сервер у браузері.',
+  'lumen.help.detail.media-server-external-url':
+    'Ця адреса використовується в посиланнях на медіасервер. Якщо залишити поле порожнім, використовуватиметься ім’я хоста, указане вище.',
+  'lumen.help.summary.media-server-api-key':
+    'Ключ API, створений у налаштуваннях адміністратора медіасервера.',
+  'lumen.help.detail.media-server-api-key':
+    'Після збереження ключ більше не відображатиметься. Щоб зберегти чинний ключ, залиште поле порожнім.',
+  'lumen.help.summary.media-server-password-reset':
+    'Необов’язкова сторінка, на яку переспрямовуються користувачі, якщо забули пароль Jellyfin.',
+  'lumen.help.detail.media-server-password-reset':
+    'Залиште поле порожнім, щоб приховати посилання для скидання пароля на сторінці входу.',
+  'lumen.help.summary.media-server-use-ssl':
+    'Підключатися до сервера через HTTPS.',
+  'lumen.help.detail.media-server-use-ssl':
+    'Увімкніть, лише якщо сервер доступний через HTTPS за цією адресою й портом.',
+  'lumen.help.summary.media-server-web-app':
+    'Необов’язкова адреса вебзастосунку Plex для посилань «Дивитися в Plex».',
+  'lumen.help.detail.media-server-web-app':
+    'Залиште поле порожнім, щоб використовувати https://app.plex.tv/desktop.',
+  'lumen.help.summary.media-server-analyze-playback':
+    'Просить Plex проаналізувати сезон серіалу, коли хтось відтворює одну з його серій.',
+  'lumen.help.detail.media-server-analyze-playback':
+    'Враховуються лише ввімкнені бібліотеки серіалів. Для кожного сезону повторна спроба виконується не частіше ніж раз на добу. Після того як Plex поставить сезон у чергу, нових спроб не буде протягом 30 днів.',
+  'lumen.help.summary.media-server-bridge':
+    'Дає користувачам Jellyfin змогу входити в SeerrNG безпосередньо з Jellyfin.',
+  'lumen.help.detail.media-server-bridge':
+    'Зміна зберігається одразу. Вимкнення завершує всі активні сеанси входу через Jellyfin. Працює, лише якщо Jellyfin вибрано активним медіасервером і ввімкнено вхід через медіасервер.',
+  'lumen.help.summary.media-library-row':
+    'Виберіть, які бібліотеки SeerrNG скануватиме та як оброблятиме кожну з них.',
+  'lumen.help.detail.media-library-row':
+    'Вимкнені бібліотеки не скануються, тому їхні матеріали не позначаються як доступні. Параметр «Порядок серій» дає змогу вибрати нумерацію TMDB або TVDB для бібліотеки серіалів («Автоматично» — вибір за SeerrNG). Параметр «Тип бібліотеки» дає змогу враховувати музичну або книжкову бібліотеку Plex як «Музика» чи «Аудіокниги».',
+  'lumen.help.summary.jobs-schedule-edit':
+    'Виберіть готовий інтервал або введіть вираз cron із 6 полів.',
+  'lumen.help.detail.jobs-schedule-edit':
+    'Використовується вираз cron із 6 полів, де перше поле задає секунди (наприклад, 0 */5 * * * *). Запуск завдання вручну не змінює збережений розклад.',
+  'lumen.help.summary.managed-user-profile-field':
+    'Ім’я, що відображається, або адреса електронної пошти для входу цього користувача.',
+  'lumen.help.detail.managed-user-profile-field':
+    'Зміни зберігаються безпосередньо в профілі користувача SeerrNG.',
+  'lumen.help.summary.managed-user-password':
+    'Установіть новий локальний пароль SeerrNG (щонайменше 8 символів).',
+  'lumen.help.detail.managed-user-password':
+    'Дає користувачеві змогу входити локально за адресою електронної пошти або іменем користувача. Паролі Plex і Jellyfin не змінюються.',
+  'lumen.help.summary.download-setup-profile':
+    'Визначає, які типи клієнтів завантаження доступні на цьому кроці налаштування.',
+  'lumen.help.detail.download-setup-profile':
+    'Лише звужує список «Тип клієнта» під час налаштування. Уже збережені клієнти не змінюються.',
+  'lumen.help.summary.setup-default-toggle':
+    'Початкове налаштування, яке зберігається після завершення цього кроку.',
+  'lumen.help.detail.setup-default-toggle':
+    'Кожне налаштування можна змінити згодом у розділі «Адміністрування» → «Запити й категорії» або «Користувачі й доступ».',
+  'lumen.permissions.fallbackHelp':
+    'Надає обліковому запису цю можливість, якщо ввімкнено.',
+  'lumen.experience.visibilityDefaultHelp':
+    'Визначає, чи бачать цей елемент учасники з цим профілем.',
+  'lumen.experience.visibilityAdminNote':
+    'Адміністратори завжди мають повний доступ, крім режиму попереднього перегляду профілю.',
+  'lumen.experience.visibilityDefaultDetails':
+    '«Показувати» робить цей розділ видимим для учасників із цим профілем. «Приховано» прибирає його з меню та сторінок Lumen, не змінюючи дозволів на сервері.',
+  'lumen.helpTip.aria': 'Більше довідки',
+  'lumen.helpTip.detailsAria': 'Докладніше: {label}',
+  'lumen.helpTip.close': 'Закрити довідку',
+  'lumen.helpTip.thisSetting': 'це налаштування',
+  'lumen.experience.bulkPhoneSummary': 'Змінити профілі кількох користувачів',
+  'lumen.tvSettings.watchGateTitle': 'Обмеження перегляду',
+  'lumen.help.summary.admin-category-adult':
+    'Дозволити пошук сцен для дорослих і запити через Whisparr v3.',
+  'lumen.experience.template.kids.name': 'Діти',
+  'lumen.experience.template.kids.description':
+    'Фільми з рейтингом до PG включно, серіали — до TV-PG включно. Запити на контент для дорослих, спорт і програми недоступні. Меню — як у профілі Simple.',
+  'lumen.experience.area.content': 'Контент і запити',
+  'lumen.experience.content.help':
+    'Обмеження діє на сервері. Учасники з цим профілем не можуть бачити або запитувати контент із вищим рейтингом.',
+  'lumen.experience.content.maxMovie': 'Максимальний рейтинг фільмів',
+  'lumen.experience.content.maxMovieHelp':
+    'Застосовується разом із віковим обмеженням сервера й особистим віковим обмеженням учасника. Діє найсуворіше з них.',
+  'lumen.experience.content.maxTv': 'Максимальний рейтинг серіалів',
+  'lumen.experience.content.maxTvHelp':
+    'Застосовується разом із віковим обмеженням сервера й особистим віковим обмеженням учасника. Діє найсуворіше з них.',
+  'lumen.experience.content.noLimit': 'Без обмежень профілю',
+  'lumen.experience.content.requestTypeHelp':
+    'Обмеження діє на сервері. Якщо цей тип запитів заблоковано, учасники з цим профілем не можуть їх надсилати.',
+  'lumen.experience.content.allowed': 'Дозволено',
+  'lumen.experience.content.blocked': 'Заблоковано',
+  'lumen.experience.requestType.movie': 'Фільми',
+  'lumen.experience.requestType.tv': 'Серіали',
+  'lumen.experience.requestType.music': 'Музика',
+  'lumen.experience.requestType.book': 'Книжки й аудіокниги',
+  'lumen.experience.requestType.comic': 'Комікси й манґа',
+  'lumen.experience.requestType.magazine': 'Журнали',
+  'lumen.experience.requestType.sports': 'Спорт',
+  'lumen.experience.requestType.adult': 'Контент для дорослих',
+  'lumen.experience.requestType.software': 'Ігри й програми',
+  'lumen.experience.sourceInvite': 'Із запрошення',
+  'lumen.settings.relatedLabel': 'Пов’язане:',
+  'lumen.adminSettings.musicAppsDetails':
+    'Aurral доступний лише за наявності налаштованого сервісу Aurral, а Hearth — лише на телефонах з Android. Якщо не ввімкнено жодного застосунку, кнопка «Відтворити» недоступна, але уривки пісень можна прослуховувати.',
+  'lumen.adminSettings.musicAppsShortHelp':
+    'Виберіть, які застосунки учасники зможуть обрати, натиснувши «Відтворити» в розділі музики.',
+  'lumen.adminOverview.check.requestServices':
+    'Підключіть сервіси запитів і клієнти завантаження',
+  'lumen.adminOverview.check.usersPermissions':
+    'Керуйте користувачами й типовими дозволами',
+  'lumen.adminOverview.check.memberExperience':
+    'Налаштуйте профілі можливостей для учасників',
+  'lumen.adminOverview.check.notifications': 'Налаштуйте канали сповіщень',
+  'lumen.adminGeneral.quotas.helpDetails':
+    'Ліміт запитів 0 дозволяє надсилати необмежену кількість запитів. Якщо ліміт більший за нуль, а період квоти становить 0 днів, враховуються запити за весь час.',
+  'lumen.adminGeneral.quotas.shortHelp':
+    'Типові квоти діють для облікових записів, для яких не задано індивідуальних квот.',
+  'lumen.adminDiscovery.credentialsHeading':
+    'Облікові дані для пошуку контенту',
+  'lumen.refusal.movie': 'Ваш профіль не дозволяє запитувати фільми.',
+  'lumen.refusal.tv': 'Ваш профіль не дозволяє запитувати серіали.',
+  'lumen.refusal.music': 'Ваш профіль не дозволяє запитувати музику.',
+  'lumen.refusal.book':
+    'Ваш профіль не дозволяє запитувати книжки чи аудіокниги.',
+  'lumen.refusal.comic': 'Ваш профіль не дозволяє запитувати комікси.',
+  'lumen.refusal.magazine': 'Ваш профіль не дозволяє запитувати журнали.',
+  'lumen.refusal.sports':
+    'Ваш профіль не дозволяє надсилати запити на спортивний контент.',
+  'lumen.refusal.adult':
+    'Ваш профіль не дозволяє надсилати запити на контент для дорослих.',
+  'lumen.refusal.software':
+    'Ваш профіль не дозволяє надсилати запити на ігри чи програми.',
+  'lumen.refusal.recordingRating':
+    'Віковий рейтинг цього запису перевищує обмеження вашого облікового запису або його не вдалося перевірити.',
+  'lumen.refusal.maturity':
+    'Віковий рейтинг цього матеріалу перевищує обмеження вибраного користувача або матеріал не має визнаного в США вікового рейтингу.',
+  'lumen.metadata.hardcoverTrending': 'Популярне в Hardcover',
+  'lumen.metadata.help.hardcoverToken':
+    'Необов’язковий токен API Hardcover для всього сервера. Використовується в добірках популярних книжок і аудіокниг. Залиште поле порожнім, щоб використовувати відфільтровані результати Open Library.',
+  'lumen.metadata.field.hardcoverToken': 'Токен API Hardcover',
+  'lumen.metadata.removeSavedHardcoverToken':
+    'Видалити збережений токен API Hardcover',
+  'lumen.metadata.saveHardcoverToken': 'Зберегти токен Hardcover',
+  'lumen.metadata.hardcoverTokenSaved': 'Токен API Hardcover збережено.',
+  'lumen.metadata.hardcoverTokenSaveFailed':
+    'Не вдалося зберегти токен API Hardcover.',
+  'lumen.admin.setting.downloadInbox': '«Вхідні завантаження» в меню учасника',
+  'lumen.admin.setting.experiencePreview': 'Перегляд можливостей для учасників',
+  'lumen.experience.defaultPermissionsLink': 'Типові дозволи ›',
+  'lumen.experience.permissionRequiredMissing':
+    'Також потрібен дозвіл «{permission}». Нові учасники його не мають.',
+  'lumen.experience.permissionRequiredPresent':
+    'Також потрібен дозвіл «{permission}». Нові учасники його мають.',
+  'lumen.experience.permissionRequiredUnknown':
+    'Також потрібен дозвіл «{permission}».',
+  'lumen.experience.preview.bannerDefaultPermissions':
+    'Перегляд від імені {name} (з типовими дозволами учасника)',
+  'lumen.experience.preview.bannerUserPermissions':
+    'Перегляд від імені {name} (з дозволами цього учасника)',
+  'lumen.experience.preview.permissionsFallback':
+    'Не вдалося завантажити дозволи учасника. Попередній перегляд працює без дозволів.',
+  'lumen.experience.preview.readOnly': 'Перегляд без можливості змін',
+  'lumen.experience.profileVsPermissionNote':
+    'Профілі визначають, що учасники бачать. Дозволи визначають, що вони можуть робити, наприклад переглядати запити інших учасників.',
+  'lumen.tv.pickOrEntire':
+    'Виберіть сезони або надішліть запит на весь серіал.',
+  'lumen.tv.requestSelectedSeasons': 'Запитати вибрані сезони',
+  'lumen.tv.requestMissingSeason': 'Запитати 1 відсутній сезон',
+  'lumen.tv.pickSeasonsFirst': 'Спочатку виберіть сезони',
+  'lumen.tv.requestSpecials': 'Запитати спецвипуски',
+  'lumen.videoRating.criticsChip': 'Rotten Tomatoes',
+  'lumen.videoRating.audienceChip': 'Глядачі RT',
+  'lumen.videoRating.moreCount': 'Ще +{count}',
+  'lumen.mediaServerSavedItem.linkToUse':
+    'Підключіть {server}, щоб користуватися списком «{list}»',
+  'lumen.tv.requestSeasonNamed': 'Запитати: {season}',
+  'lumen.tv.showEpisodesOf': 'Показати епізоди: {season}',
+  'lumen.tv.hideEpisodesOf': 'Приховати епізоди: {season}',
+  'lumen.tv.episodesLoadFailure': 'Не вдалося завантажити епізоди',
+  'lumen.tv.episodeNumber': 'Епізод {number}',
+  'lumen.tv.minutes': '{count} хв',
+  'components.Layout.Sidebar.browsegames': 'Ігри',
+  'i18n.password': 'Пароль',
+  'i18n.remove': 'Видалити',
+  'i18n.search': 'Пошук',
+  'i18n.username': 'Ім’я користувача',
+  'lumen.adminSettings.invalidNameColor':
+    'Введіть шестизначний шістнадцятковий код для кожного кольору імені.',
+  'lumen.adminSettings.nameAccentColor': 'Акцентний колір',
+  'lumen.adminSettings.nameAccentText': 'Акцентний текст',
+  'lumen.adminSettings.nameAccentTextHelp':
+    'Частина відображуваного імені, яку буде виділено акцентним кольором.',
+  'lumen.adminSettings.nameColor': 'Колір імені',
+  'lumen.adminSettings.nameColorHelp':
+    'Введіть шестизначний шістнадцятковий код кольору або залиште поле порожнім, щоб використати типовий колір.',
+  'lumen.adminSettings.nameSize': 'Розмір шрифту імені',
+  'lumen.adminSettings.nameStyleDefault': 'Типове',
+  'lumen.adminSettings.nameStyleReset': 'Скинути оформлення імені',
+  'lumen.adminSettings.nameWeight': 'Насиченість шрифту імені',
+  'lumen.adminSettings.nameWeightBold': 'Жирний',
+  'lumen.adminSettings.nameWeightRegular': 'Звичайний',
+  'lumen.adminSettings.nameWeightSemibold': 'Напівжирний',
+  'lumen.adminSettings.nativeBranding':
+    'Фірмове оформлення основного інтерфейсу',
+  'lumen.adminSettings.nativeBrandingCustom':
+    'Використовувати окремі зображення',
+  'lumen.adminSettings.nativeBrandingDefault': 'Офіційне оформлення',
+  'lumen.adminSettings.nativeBrandingHelp':
+    'Застосуйте фірмове оформлення до бічної панелі, сторінки входу та вкладки браузера в основному інтерфейсі. Спільне оформлення використовує зображення, завантажені на цей сервер із Lumen.',
+  'lumen.adminSettings.nativeBrandingIcon': 'Піктограма основного інтерфейсу',
+  'lumen.adminSettings.nativeBrandingLogo': 'Логотип основного інтерфейсу',
+  'lumen.adminSettings.nativeBrandingMode':
+    'Джерело оформлення основного інтерфейсу',
+  'lumen.adminSettings.nativeBrandingResetImage': 'Скинути зображення',
+  'lumen.adminSettings.nativeBrandingShared':
+    'Використовувати оформлення Lumen',
+  'lumen.adminSettings.uploadNativeIcon':
+    'Завантажити піктограму основного інтерфейсу',
+  'lumen.adminSettings.uploadNativeLogo':
+    'Завантажити логотип основного інтерфейсу',
+  'lumen.librarySources.address': 'URL сервера',
+  'lumen.librarySources.apiKey': 'Облікові дані API',
+  'lumen.librarySources.category': 'Категорія',
+  'lumen.librarySources.empty': 'За цим запитом нічого не знайдено.',
+  'lumen.librarySources.libraryId': 'Ідентифікатор бібліотеки',
+  'lumen.librarySources.manage': 'Керувати джерелами',
+  'lumen.librarySources.modern': 'Емуляція сучасних систем',
+  'lumen.librarySources.name': 'Назва бібліотеки',
+  'lumen.librarySources.noSources': 'Немає доступних підключених бібліотек.',
+  'lumen.librarySources.path': 'Шлях до папки',
+  'lumen.librarySources.provider': 'Постачальник',
+  'lumen.librarySources.remove': 'Видалити джерело бібліотеки',
+  'lumen.librarySources.retro': 'Емуляція ретросистем',
+  'lumen.librarySources.savedCredential': 'Збережені облікові дані',
+  'lumen.librarySources.saveError':
+    'Не вдалося зберегти джерело бібліотеки. Перевірте його налаштування.',
+  'lumen.librarySources.search': 'Пошук у підключеній бібліотеці',
+  'lumen.librarySources.source': 'Джерело бібліотеки',
+  'lumen.librarySources.title': 'Підключені бібліотеки',
+  'lumen.myBooks.allFormats': 'Усі формати',
+  'lumen.myBooks.catalogDetails': 'Відомості в SeerrNG',
+  'lumen.myBooks.connect': 'Підключити Audiobookshelf',
+  'lumen.myBooks.connectionError':
+    'Не вдалося оновити підключення до Audiobookshelf.',
+  'lumen.myBooks.declined': 'Audiobookshelf відхилив спробу входу.',
+  'lumen.myBooks.disconnect': 'Відключити Audiobookshelf',
+  'lumen.myBooks.empty':
+    'На цій сторінці немає книжок, що відповідають вашим фільтрам.',
+  'lumen.myBooks.format': 'Формат',
+  'lumen.myBooks.library': 'Бібліотека книжок',
+  'lumen.myBooks.noLibraries':
+    'Ваш обліковий запис Audiobookshelf не має доступу до жодної бібліотеки книжок.',
+  'lumen.myBooks.openTitle': 'Відкрити «{title}» в Audiobookshelf',
+  'lumen.myBooks.search': 'Пошук у моїх книжках',
+  'lumen.myBooks.signInHelp':
+    'Підключіть свій обліковий запис Audiobookshelf, щоб переглядати доступні вам книжки.',
+  'lumen.myBooks.title': 'Мої книжки',
+  'lumen.myBooks.unconfigured':
+    'Попросіть адміністратора налаштувати Audiobookshelf у розділі «Налаштування».',
+  'lumen.myBooks.untitled': 'Книжка без назви',
+  'lumen.nav.browseGames': 'Огляд ігор',
+  'lumen.nav.browseMusic': 'Огляд музики',
+  'lumen.nav.discoverCategories': 'Категорії для пошуку',
+  'lumen.search.audiobooks': 'Аудіокниги',
+  'lumen.search.books': 'Книжки',
 } as const;

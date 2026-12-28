@@ -418,7 +418,7 @@
   "components.PermissionEdit.viewrecentDescription": "Anna oikeus tarkastella viimeksi lisättyä mediaa.",
   "components.PermissionEdit.viewrequests": "Näytä pyynnöt",
   "components.PermissionEdit.viewrequestsDescription": "Anna oikeus tarkastella muiden käyttäjien jättämiä pyyntöjä.",
-  "components.QuotaSelector.movieRequests": "{quotaLimit} <quotaUnits>{movies} per {quotaDays} {days}</quotaUnits>",
+  "components.QuotaSelector.movieRequests": "{quotaLimit} <quotaUnits>{movies} / {quotaDays} {days}</quotaUnits>",
   "components.QuotaSelector.movies": "{count, plural, one {elokuva} other {elokuvaa}}",
   "components.RequestModal.QuotaDisplay.movielimit": "{limit, plural, one {elokuva} other {elokuvaa}}",
   "components.RequestModal.QuotaDisplay.notenoughseasonrequests": "Ei tarpeeksi pyyntöjä jäljellä kausille",
@@ -675,11 +675,11 @@
   "components.Settings.RadarrModal.ssl": "Käytä SSL",
   "components.Settings.SettingsJobsCache.jobsandcache": "Tehtävät & Välimuisti",
   "components.QuotaSelector.seasons": "{count, plural, one {kausi} other {kautta}}",
-  "components.QuotaSelector.tvRequests": "{quotaLimit} <quotaUnits>{seasons} per {quotaDays} {days}</quotaUnits>",
+  "components.QuotaSelector.tvRequests": "{quotaLimit} <quotaUnits>{seasons} / {quotaDays} {days}</quotaUnits>",
   "components.RequestModal.AdvancedRequester.animenote": "* Tämä sarja on animea.",
   "components.RequestModal.AdvancedRequester.selecttags": "Valitse tägit",
-  "components.RequestModal.QuotaDisplay.allowedRequests": "Voit pyytää <strong>{limit}</strong> {type}{days, plural, =0 {} other { joka <strong>{days}</strong> päivä.}}",
-  "components.RequestModal.QuotaDisplay.allowedRequestsUser": "Tämä käyttäjä voi pyytää <strong>{limit}</strong> {type}{days, plural, =0 {} other { joka <strong>{days}</strong> päivä.}}",
+  "components.RequestModal.QuotaDisplay.allowedRequests": "Voit pyytää <strong>{limit}</strong> {type}{days, plural, =0 {} one { joka päivä} other { joka <strong>{days}</strong> päivä}}.",
+  "components.RequestModal.QuotaDisplay.allowedRequestsUser": "Tämä käyttäjä voi pyytää <strong>{limit}</strong> {type}{days, plural, =0 {} one { joka päivä} other { joka <strong>{days}</strong> päivä}}.",
   "components.RequestModal.QuotaDisplay.seasonlimit": "{limit, plural, one {kausi} other {kautta}}",
   "components.RequestModal.SearchByNameModal.nomatches": "Sarjalle ei löydy vastinetta.",
   "components.RequestModal.SearchByNameModal.notvdbiddescription": "Sarjalle ei löytynyt vastinetta automaattisesti. Valitse alta oikea vaihtoehto.",
@@ -10995,5 +10995,7 @@
   "utils.oidc.oidcLoginError": "Kirjautumisessa palvelulla {provider} tapahtui virhe.",
   "utils.oidc.oidcMissingEmail": "Tiliä ei voitu luoda. {provider} ei toimittanut sähköpostiosoitetta.",
   "utils.oidc.oidcProviderDiscoveryFailed": "Yhteyden muodostaminen palveluun {provider} epäonnistui. Yritä myöhemmin uudelleen.",
-  "utils.oidc.oidcUnauthorized": "Sinulla ei ole oikeutta kirjautua sisään palvelulla {provider}."
+  "utils.oidc.oidcUnauthorized": "Sinulla ei ole oikeutta kirjautua sisään palvelulla {provider}.",
+  "components.RequestModal.QuotaDisplay.requestsremaining": "{remaining, plural, =0 {Ei yhtään} one {#} other {<strong>#</strong>}} {type} {remaining, plural, one {pyyntö} other {pyyntöä}} jäljellä",
+  "components.Settings.SettingsNetwork.redirectHttpToHttpsTip": "Pidä tämä asetus pois päältä, kun tarkistat, että HTTPS toimii annetussa osoitteessa. HTTP näyttää sovelluksen sijaan ohjeen suojattuun yhteyteen siirtymisestä."
 }

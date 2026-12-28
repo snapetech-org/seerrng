@@ -134,7 +134,7 @@
   "components.RequestList.RequestItem.modified": "Променена",
   "components.Settings.RadarrModal.announced": "Обявен",
   "components.Settings.SettingsAbout.Releases.latestversion": "Най-нова",
-  "components.RequestModal.QuotaDisplay.requestsremaining": "Остават {remaining, plural, =0 {0} other {<strong>#</strong>}} {type} {remaining, plural, one {заявка} other {заявки}}",
+  "components.RequestModal.QuotaDisplay.requestsremaining": "Остават {remaining, plural, =0 {0} one {#} other {<strong>#</strong>}} {type} {remaining, plural, one {заявка} other {заявки}}",
   "components.PersonDetails.alsoknownas": "Познат(а) още като: {names}",
   "components.Settings.Notifications.toastEmailTestSuccess": "Тестовото известие по имейл е изпратено!",
   "components.Settings.Notifications.NotificationsGotify.gotifysettingsfailed": "Настройките за известия чрез Gotify не успяха да се запазят.",
@@ -1173,7 +1173,7 @@
   "components.Blocklist.filterBlocklistedTags": "Блокирани етикети",
   "components.Blocklist.filterManual": "Ръчно",
   "components.Blocklist.mediaName": "Заглавие",
-  "components.Blocklist.mediaTmdbId": "tmdb Id",
+  "components.Blocklist.mediaTmdbId": "Идентификатор в TMDB",
   "components.Blocklist.mediaType": "Тип",
   "components.Blocklist.showAllBlocklisted": "Покажи всички блокирани",
   "components.Discover.RecentRequestsSlider.unableToConnect": "Неуспешна връзка с {services}. Част от информацията може да не е налична.",
@@ -10996,5 +10996,6 @@
   "utils.oidc.oidcLoginError": "Възникна грешка при влизане чрез {provider}.",
   "utils.oidc.oidcMissingEmail": "Акаунтът не може да бъде създаден. {provider} не предостави имейл адрес.",
   "utils.oidc.oidcProviderDiscoveryFailed": "Неуспешно свързване с {provider}. Опитай отново по-късно.",
-  "utils.oidc.oidcUnauthorized": "Нямаш разрешение да влезеш чрез {provider}."
+  "utils.oidc.oidcUnauthorized": "Нямаш разрешение да влезеш чрез {provider}.",
+  "components.Settings.SettingsNetwork.redirectHttpToHttpsTip": "Оставете тази настройка изключена, докато проверявате HTTPS адреса. При достъп през HTTP ще се показва указание за преминаване към защитена връзка, вместо да се зарежда приложението."
 }

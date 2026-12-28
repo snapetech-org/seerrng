@@ -201,9 +201,10 @@ reviewed by native speakers.
 | English server messages | 55 | 119 |
 | Server languages at least 90% translated | 18 | 40 |
 
-Lumen, SeerrNG's second interface, has its own catalog of 8,094 messages. Arabic
-and French are close to complete. Its Lumen-only text is still English in every
-other language, which leaves them at about 16%. **That is the remaining gap.**
+Lumen, SeerrNG's second interface, has its own catalog of 8,288 messages. It
+is translated into all 40 other languages too: the typical language has 99% of
+them and the lowest has 96%. The text added on 2026-12-28 is machine-drafted and
+has not been reviewed by native speakers.
 
 A message counts as translated when it exists and differs from the English, so
 names that are spelled the same everywhere lower the score slightly.

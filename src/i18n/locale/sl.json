@@ -10993,5 +10993,9 @@
   "utils.oidc.oidcLoginError": "Pri prijavi prek ponudnika {provider} je prišlo do napake.",
   "utils.oidc.oidcMissingEmail": "Računa ni mogoče ustvariti. Ponudnik {provider} ni posredoval e-poštnega naslova.",
   "utils.oidc.oidcProviderDiscoveryFailed": "Povezava s ponudnikom {provider} ni uspela. Poskusi znova pozneje.",
-  "utils.oidc.oidcUnauthorized": "Nimaš dovoljenja za prijavo prek ponudnika {provider}."
+  "utils.oidc.oidcUnauthorized": "Nimaš dovoljenja za prijavo prek ponudnika {provider}.",
+  "components.Settings.SettingsNetwork.redirectHttpToHttpsTip": "Med preverjanjem naslova HTTPS naj ta možnost ostane izklopljena. Ob dostopu prek HTTP se namesto aplikacije prikaže navodilo za prehod na varno povezavo.",
+  "components.Settings.SettingsNetwork.tlsSaveRestart": "Shranite izbiro, znova zaženite SeerrNG in preverite delovanje prek HTTPS. Nato po želji omogočite preusmeritev za HTTP.",
+  "utils.ApiMessage.m2bdd0d34ba097b575f4b": "Podkast potrebuje URL vira s shemo http ali https.",
+  "utils.ApiMessage.mb36cbda040a73ae3cdf6": "Brati je mogoče le datoteke, dostopne prek http ali https."
 }

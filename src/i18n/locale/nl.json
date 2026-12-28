@@ -560,7 +560,7 @@
   "components.RequestModal.QuotaDisplay.seasonlimit": "{limit, plural, one {seizoen} other {seizoenen}}",
   "components.RequestModal.QuotaDisplay.season": "seizoen",
   "components.RequestModal.QuotaDisplay.requiredquota": "Je hebt nog minstens <strong>{seasons}</strong> {seasons, plural, one {seizoensaanvraag} other {seizoensaanvragen}} nodig om deze serie aan te vragen.",
-  "components.RequestModal.QuotaDisplay.requestsremaining": "{remaining, plural, =0 {Geen} other {<strong>#</strong>}} {type}{remaining, plural, one {aanvraag} other {aanvragen}} over",
+  "components.RequestModal.QuotaDisplay.requestsremaining": "{remaining, plural, =0 {Geen} one {#} other {<strong>#</strong>}} {type}{remaining, plural, one {aanvraag} other {aanvragen}} over",
   "components.RequestModal.QuotaDisplay.quotaLinkUser": "Je kunt een overzicht van de aanvraaglimieten van deze gebruiker bekijken op diens <ProfileLink>profielpagina</ProfileLink>.",
   "components.RequestModal.QuotaDisplay.quotaLink": "Je kan een overzicht van je aanvraaglimieten bekijken op jouw <ProfileLink>profielpagina</ProfileLink>.",
   "components.RequestModal.QuotaDisplay.notenoughseasonrequests": "Onvoldoende seizoensaanvragen over",
@@ -1338,7 +1338,7 @@
   "components.Settings.Notifications.NotificationsGotify.validationPriorityRequired": "Je moet een prioriteitsgetal instellen",
   "components.Settings.Notifications.NotificationsNtfy.agentenabled": "Agent inschakelen",
   "components.Settings.Notifications.NotificationsNtfy.embedPoster": "Poster insluiten",
-  "components.Settings.Notifications.NotificationsNtfy.url": "Server root URL",
+  "components.Settings.Notifications.NotificationsNtfy.url": "Basis-URL van de server",
   "components.Settings.Notifications.NotificationsPushover.embedPoster": "Poster insluiten",
   "components.Settings.Notifications.NotificationsSlack.embedPoster": "Poster insluiten",
   "components.Settings.Notifications.NotificationsWebhook.supportVariables": "URL-variabelen ondersteunen",
@@ -10993,5 +10993,9 @@
   "utils.oidc.oidcLoginError": "Er is een fout opgetreden bij het inloggen via {provider}.",
   "utils.oidc.oidcMissingEmail": "Het account kan niet worden aangemaakt. {provider} heeft geen e-mailadres doorgegeven.",
   "utils.oidc.oidcProviderDiscoveryFailed": "Verbinding maken met {provider} is mislukt. Probeer het later opnieuw.",
-  "utils.oidc.oidcUnauthorized": "Je hebt geen toestemming om via {provider} in te loggen."
+  "utils.oidc.oidcUnauthorized": "Je hebt geen toestemming om via {provider} in te loggen.",
+  "components.QuotaSelector.albums": "{count, plural, one {muziekalbum} other {muziekalbums}}",
+  "components.RequestModal.QuotaDisplay.musiclimit": "{limit, plural, one {muziekalbum} other {muziekalbums}}",
+  "components.Settings.SettingsNetwork.redirectHttpToHttpsTip": "Laat dit uitgeschakeld terwijl je de URL voor HTTPS controleert. Via HTTP krijg je in plaats van de app een instructie om over te schakelen.",
+  "utils.ApiMessage.mf74604d4d93c017c72cb": "De basis-URL van Vision moet een http- of https-adres zijn."
 }

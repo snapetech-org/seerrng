@@ -195,42 +195,42 @@ export const messages = {
     'Dostávať upozornenia, keď iní používatelia znova otvoria problémy.',
   'components.NotificationTypeSelector.adminissueresolvedDescription':
     'Dostávať upozornenia, keď iní používatelia vyriešia problémy.',
-  'components.NotificationTypeSelector.issuecomment': 'Komentár k problému',
+  'components.NotificationTypeSelector.issuecomment':
+    'K problému pribudol komentár',
   'components.NotificationTypeSelector.issuecommentDescription':
     'Odosielať upozornenia na nové komentáre k problémom.',
-  'components.NotificationTypeSelector.issuecreated': 'Nahlásený problém',
+  'components.NotificationTypeSelector.issuecreated': 'Problém nahlásený',
   'components.NotificationTypeSelector.issuecreatedDescription':
     'Odosielať upozornenia pri nahlásení problémov.',
-  'components.NotificationTypeSelector.issuereopened': 'Znova otvorený problém',
+  'components.NotificationTypeSelector.issuereopened': 'Problém znova otvorený',
   'components.NotificationTypeSelector.issuereopenedDescription':
     'Odosielať upozornenia pri opätovnom otvorení problémov.',
-  'components.NotificationTypeSelector.issueresolved': 'Vyriešený problém',
+  'components.NotificationTypeSelector.issueresolved': 'Problém vyriešený',
   'components.NotificationTypeSelector.issueresolvedDescription':
     'Odosielať upozornenia pri vyriešení problémov.',
   'components.NotificationTypeSelector.mediaAutoApproved':
-    'Automaticky schválená žiadosť',
+    'Žiadosť automaticky schválená',
   'components.NotificationTypeSelector.mediaAutoApprovedDescription':
     'Odosielať upozornenia, keď používatelia podajú nové žiadosti o médiá, ktoré sa automaticky schvália.',
   'components.NotificationTypeSelector.mediaPendingUpdated':
-    'Aktualizovaná čakajúca žiadosť',
+    'Čakajúca žiadosť aktualizovaná',
   'components.NotificationTypeSelector.mediaPendingUpdatedDescription':
     'Odosielať upozornenia, keď sa v čakajúcej žiadosti zmení jej vlastník, vybrané položky alebo možnosti získania.',
-  'components.NotificationTypeSelector.mediaapproved': 'Schválená žiadosť',
+  'components.NotificationTypeSelector.mediaapproved': 'Žiadosť schválená',
   'components.NotificationTypeSelector.mediaapprovedDescription':
     'Odosielať upozornenia pri manuálnom schválení žiadostí o médiá.',
   'components.NotificationTypeSelector.mediaautorequested':
-    'Automaticky podaná žiadosť',
+    'Žiadosť o médiá bola podaná automaticky',
   'components.NotificationTypeSelector.mediaautorequestedDescription':
     'Dostávať upozornenia, keď sa automaticky podajú nové žiadosti o položky z vášho zoznamu sledovaných.',
-  'components.NotificationTypeSelector.mediaavailable':
-    'Požadovaný titul je dostupný',
+  'components.NotificationTypeSelector.mediaavailable': 'Médiá sú dostupné',
   'components.NotificationTypeSelector.mediaavailableDescription':
     'Odosielať upozornenia, keď budú požadované tituly dostupné.',
-  'components.NotificationTypeSelector.mediadeclined': 'Zamietnutá žiadosť',
+  'components.NotificationTypeSelector.mediadeclined': 'Žiadosť zamietnutá',
   'components.NotificationTypeSelector.mediadeclinedDescription':
     'Odosielať upozornenia pri zamietnutí žiadostí o médiá.',
   'components.NotificationTypeSelector.mediafailed':
-    'Spracovanie žiadosti zlyhalo',
+    'Žiadosť sa nepodarilo spracovať',
   'components.NotificationTypeSelector.mediafailedDescription':
     'Odosielať upozornenia, keď sa žiadosti o médiá nepodarí pridať do služby Radarr, Sonarr, Lidarr alebo Bookshelf.',
   'components.NotificationTypeSelector.mediarequested':
@@ -239,11 +239,11 @@ export const messages = {
     'Odosielať upozornenia, keď používatelia podajú nové žiadosti o médiá, ktoré treba schváliť.',
   'components.NotificationTypeSelector.notificationTypes': 'Typy upozornení',
   'components.NotificationTypeSelector.softwareStatus':
-    'Zmeny stavu žiadostí o softvér',
+    'Stav žiadosti o softvér sa zmenil',
   'components.NotificationTypeSelector.softwareStatusDescription':
     'Odosielať upozornenia, keď žiadosti o softvér čakajú na schválenie, boli schválené či zamietnuté alebo zlyhali.',
   'components.NotificationTypeSelector.softwareavailable':
-    'Požadovaný softvér je dostupný',
+    'Softvér je dostupný',
   'components.NotificationTypeSelector.softwareavailableDescription':
     'Odosielať upozornenia, keď sú požadované ROM a počítačové hry pripravené na stiahnutie.',
   'components.NotificationTypeSelector.userSoftwareStatusDescription':
@@ -339,8 +339,7 @@ export const messages = {
   'components.Persius.popularNow': 'Práve teraz obľúbené',
   'components.Persius.popularSeries': 'Obľúbené seriály',
   'components.Persius.retry': 'Skúsiť znova',
-  'components.Persius.searchAll':
-    'Hľadať filmy, seriály, knihy, interpretov audiokníh…',
+  'components.Persius.searchAll': 'Filmy, seriály, knihy, rozprávači…',
   'components.Persius.seeAll': 'Zobraziť všetko',
   'components.Persius.series': 'Seriály',
   'components.RequestEpisodeQueueControl.watchAheadLoading':
@@ -949,14 +948,15 @@ export const messages = {
     'Používateľské meno pre proxy server',
   'components.Settings.SettingsNetwork.redirectHttpToHttps':
     'Presmerovať HTTP na HTTPS',
+  'components.Settings.SettingsNetwork.redirectHttpToHttpsTip':
+    'Počas overovania adresy HTTPS nechajte túto možnosť vypnutú. Cez HTTP sa namiesto aplikácie zobrazí pokyn na prechod na zabezpečené pripojenie.',
   'components.Settings.SettingsNetwork.restrictAdministratorSignInToNetworks':
     'Povoliť prihlásenie správcov len z dôveryhodných sietí',
   'components.Settings.SettingsNetwork.showProvidedCertificateNotice':
     'Zobraziť informáciu o certifikáte pri prihlásení',
   'components.Settings.SettingsNetwork.showProvidedCertificateNoticeTip':
     'Na prihlasovacej stránke a stránkach nastavenia zobrazí informáciu o odtlačku dodaného certifikátu.',
-  'components.Settings.SettingsNetwork.tlsDisabled':
-    'Vypnuté (priame prihlásenie cez HTTP alebo použitie reverzného proxy servera)',
+  'components.Settings.SettingsNetwork.tlsDisabled': 'Vypnuté',
   'components.Settings.SettingsNetwork.tlsHosts':
     'Názvy hostiteľov a IP adresy pre HTTPS s certifikátom s vlastným podpisom',
   'components.Settings.SettingsNetwork.tlsHostsTip':
@@ -994,8 +994,7 @@ export const messages = {
     'Vypnuté (poradie podľa katalógu)',
   'components.Settings.SettingsSwipe.aiNote':
     'Voliteľne môžete pripojiť poskytovateľa AI, ktorý zoradí tituly v každom balíku a vysvetlí, prečo bol konkrétny titul vybraný. Tituly do balíkov naďalej pochádzajú výhradne z katalógov SeerrNG a potiahnutia fungujú aj vtedy, keď je poskytovateľ AI nedostupný. Po zapnutí tejto funkcie sa poskytovateľovi odosielajú názvy titulov, poznámky o preferenciách a história potiahnutí.',
-  'components.Settings.SettingsSwipe.aiOpenAi':
-    'OpenAI alebo kompatibilná služba (Ollama, LM Studio)',
+  'components.Settings.SettingsSwipe.aiOpenAi': 'Kompatibilné s OpenAI',
   'components.Settings.SettingsSwipe.aiProvider': 'Zoradenie pomocou AI',
   'components.Settings.SettingsSwipe.apiKey': 'Kľúč API služby Anthropic',
   'components.Settings.SettingsSwipe.baseUrl': 'Základná URL',
@@ -1945,4 +1944,9127 @@ export const messages = {
   'components.Layout.Sidebar.browsecomics': 'Komiksy',
   'i18n.edit': 'Upraviť',
   'i18n.save': 'Uložiť zmeny',
+  'lumen.account.administratorAccess': 'Tento účet má oprávnenia správcu.',
+  'lumen.account.backToSettings': 'Späť do nastavení účtu',
+  'lumen.account.backToYou': 'Späť do sekcie Vy',
+  'lumen.account.cardTitleOnHover':
+    'Pri prejdení kurzorom alebo výbere klávesnicou',
+  'lumen.account.cardTitleSettingsLoading':
+    'Načítavajú sa nastavenia názvov na kartách…',
+  'lumen.account.cardTitleSettingsConfirmFailure':
+    'Uložené nastavenia názvov na kartách sa nepodarilo overiť.',
+  'lumen.account.cardTitleSettingsSaveFailure':
+    'Nastavenia názvov na kartách sa nepodarilo uložiť. Skúste to znova.',
+  'lumen.account.cardTitleSettingsSaved':
+    'Nastavenia názvov na kartách boli uložené.',
+  'lumen.account.clearShown': 'Vymazať zobrazené',
+  'lumen.account.filterStreamingServices': 'Filtrovať streamovacie služby',
+  'lumen.account.linked.authorizationStartFailure':
+    'Autorizáciu sa nepodarilo spustiť. Skontrolujte konfiguráciu poskytovateľa a adresu URL aplikácie SeerrNG.',
+  'lumen.account.linked.authorizePlex': 'Autorizovať Plex',
+  'lumen.account.linked.cancelAuthorization': 'Zrušiť autorizáciu',
+  'lumen.account.linked.linkAccount': 'Prepojiť účet',
+  'lumen.account.linked.linkFailure':
+    'Účet sa nepodarilo prepojiť. Skontrolujte prihlasovacie údaje k mediálnemu serveru a skúste to znova.',
+  'lumen.account.linked.linkMediaServer': 'Prepojiť s {provider}',
+  'lumen.account.linked.linkProvider': 'Prepojiť s {provider}',
+  'lumen.account.linked.linkedNotice': 'Účet bol prepojený.',
+  'lumen.account.linked.linkedProviders': 'prepojení poskytovatelia',
+  'lumen.account.linked.loading': 'Načítavajú sa prepojené účty…',
+  'lumen.account.linked.localPassword': 'Lokálne heslo',
+  'lumen.account.linked.localSignInStatus': 'stav lokálneho prihlásenia',
+  'lumen.account.linked.mediaServerPassword': 'Heslo k mediálnemu serveru',
+  'lumen.account.linked.mediaServerUsername':
+    'Používateľské meno na mediálnom serveri',
+  'lumen.account.linked.noProviders': 'Žiadni prepojení poskytovatelia.',
+  'lumen.account.linked.oidcFailure':
+    'Prepojenie s poskytovateľom identity sa nepodarilo dokončiť. Začnite znova v časti Prepojené účty.',
+  'lumen.account.linked.plexFailure':
+    'Nepodarilo sa dokončiť autorizáciu cez Plex alebo prepojiť účet.',
+  'lumen.account.linked.quickConnect': 'Jellyfin Quick Connect',
+  'lumen.account.linked.quickConnectFailure':
+    'Pripojenie cez Quick Connect sa nepodarilo dokončiť. Začnite znova a získate nový kód.',
+  'lumen.account.linked.quickConnectInstruction':
+    'Zadajte kód {code} v aplikácii Jellyfin, v ktorej ste prihlásení, a potvrďte prepojenie.',
+  'lumen.account.linked.signInMethods': 'Spôsoby prihlásenia',
+  'lumen.account.linked.startQuickConnect': 'Spustiť Quick Connect',
+  'lumen.account.linked.unlinkAccount': 'Odpojiť účet',
+  'lumen.account.linked.unlinkBlocked':
+    'SeerrNG zablokoval odpojenie. Skontrolujte, či máte iný spôsob prihlásenia.',
+  'lumen.account.linked.unlinkBody':
+    'Do tohto účtu sa už nebudete môcť prihlásiť cez {provider}.',
+  'lumen.account.linked.unlinkFailure':
+    'Odpojenie sa nepodarilo potvrdiť. Obnovte zoznam prepojených účtov a skúste to znova.',
+  'lumen.account.linked.unlinkProvider': 'Odpojiť {provider}',
+  'lumen.account.linked.unlinkTitle': 'Odpojiť tento účet?',
+  'lumen.account.linked.unlinkedNotice': 'Účet bol odpojený.',
+  'lumen.account.linked.waitingAuthorization': 'Čaká sa na autorizáciu…',
+  'lumen.account.loadForbidden': 'Nemáte oprávnenie zobraziť tieto informácie.',
+  'lumen.account.loadMediaLanguagesFailure':
+    'Jazyky médií sa nepodarilo načítať',
+  'lumen.account.loadNetworkFailure':
+    'So serverom sa nepodarilo spojiť. Skontrolujte pripojenie a skúste to znova.',
+  'lumen.account.loadOffline':
+    'Ste offline. Skontrolujte pripojenie a skúste to znova.',
+  'lumen.account.loadPasswordFailure': 'Nastavenia hesla sa nepodarilo načítať',
+  'lumen.account.loadProfileFailure':
+    'Nastavenia profilu sa nepodarilo načítať',
+  'lumen.account.loadRateLimited':
+    'Príliš veľa požiadaviek. Počkajte minútu a skúste to znova.',
+  'lumen.account.loadServerFailure':
+    'Na serveri nastal problém. Skúste to o chvíľu znova.',
+  'lumen.account.loadSessionExpired':
+    'Platnosť vašej relácie vypršala. Prihláste sa znova.',
+  'lumen.account.loadTimeout': 'Server neodpovedal včas. Skúste to znova.',
+  'lumen.account.loadUnknownFailure': 'Tieto informácie sa nepodarilo načítať.',
+  'lumen.account.loading': 'Načítava sa…',
+  'lumen.account.loadingPasswordSettings': 'Načítavajú sa nastavenia hesla…',
+  'lumen.account.loadingProfileSettings': 'Načítavajú sa nastavenia profilu…',
+  'lumen.account.loadingStreamingProviders':
+    'Načítavajú sa streamovacie služby…',
+  'lumen.account.managedByPlex': 'Spravuje Plex.',
+  'lumen.account.maxStreamingServices': 'Vyberte najviac 500 služieb.',
+  'lumen.account.noAdditionalPermissions':
+    'Tomuto účtu nie sú priradené žiadne ďalšie oprávnenia.',
+  'lumen.account.noLocalPassword': 'Tento účet nemá lokálne heslo.',
+  'lumen.account.noMatchingStreamingServices':
+    'Žiadna streamovacia služba nezodpovedá vyhľadávaniu.',
+  'lumen.account.passwordChangeForbidden':
+    'Skontrolujte aktuálne heslo a oprávnenia účtu.',
+  'lumen.account.passwordChangeUnconfirmed':
+    'Zmenu hesla sa nepodarilo potvrdiť. Pred ďalším pokusom skontrolujte prihlasovacie údaje.',
+  'lumen.account.plexWatchlistTip':
+    'Automaticky vytvárať žiadosti o tituly pridané do zoznamu na pozretie v Plexe.',
+  'lumen.account.profileConfirmFailure':
+    'SeerrNG prijal zmeny, ale aktualizovaný profil sa nepodarilo načítať.',
+  'lumen.account.profileSaveFailure':
+    'Profil sa nepodarilo uložiť. Skontrolujte údaje a skúste to znova.',
+  'lumen.account.profileSaveForbidden':
+    'Nemáte oprávnenie meniť tieto nastavenia.',
+  'lumen.account.profileSaveMismatch':
+    'SeerrNG uložil iné hodnoty. Skontrolujte aktualizovaný profil.',
+  'lumen.account.retry': 'Skúsiť znova',
+  'lumen.account.selectedCount': 'Počet vybraných: {count}',
+  'lumen.account.saveCardTitles': 'Uložiť názvy kariet',
+  'lumen.account.savePassword': 'Uložiť heslo',
+  'lumen.account.saveStreamingSubscriptions':
+    'Uložiť predplatné streamovacích služieb',
+  'lumen.account.saveThemeColors': 'Uložiť farby motívu',
+  'lumen.account.saving': 'Ukladá sa…',
+  'lumen.account.rootFoldersTitle': 'Predvolené priečinky pre žiadosti',
+  'lumen.account.rootFoldersDescription':
+    'Pre každú službu vyberte predvolený cieľový priečinok pre žiadosti. Ak priečinok nevyberiete, použije sa predvolený priečinok služby.',
+  'lumen.account.rootFoldersLoadFailure':
+    'Nastavenia priečinkov pre žiadosti sa nepodarilo načítať.',
+  'lumen.account.rootFoldersOptionsFailure':
+    'Ponuku priečinkov služieb sa nepodarilo načítať.',
+  'lumen.account.rootFoldersMismatch':
+    'Uložené priečinky sa nezhodujú s vybranými. Skontrolujte aktuálne nastavenia.',
+  'lumen.account.rootFoldersSaveFailure':
+    'Nastavenia priečinkov pre žiadosti sa nepodarilo uložiť.',
+  'lumen.account.rootFolder.movie': 'Filmy',
+  'lumen.account.rootFolder.series': 'Seriály',
+  'lumen.account.rootFolder.music': 'Hudba',
+  'lumen.account.rootFolder.books': 'Knihy',
+  'lumen.account.rootFolder.audiobooks': 'Audioknihy',
+  'lumen.account.rootFolder.comics': 'Komiksy',
+  'lumen.account.rootFolderDefault': 'Použiť predvolený priečinok služby',
+  'lumen.account.rootFolderUnavailable':
+    'Uložený priečinok (momentálne nie je v ponuke)',
+  'lumen.account.rootFolderServiceFailure':
+    'Priečinky tejto služby sa nepodarilo načítať.',
+  'lumen.account.rootFolderNoServices':
+    'Nie sú nastavené žiadne služby na spracovanie žiadostí.',
+  'lumen.account.saveRootFolders': 'Uložiť priečinky pre žiadosti',
+  'lumen.account.selectShown': 'Vybrať zobrazené',
+  'lumen.account.streamingSubscriptions': 'Predplatné streamovacích služieb',
+  'lumen.account.streamingSubscriptionsConfirmFailure':
+    'Uloženie predplatného sa nepodarilo overiť. Skúste to znova.',
+  'lumen.account.streamingSubscriptionsSaveFailure':
+    'Predplatné streamovacích služieb sa nepodarilo uložiť. Skúste to znova.',
+  'lumen.account.streamingSubscriptionsSaved':
+    'Predplatné streamovacích služieb bolo uložené.',
+  'lumen.account.streamingSubscriptionsTip':
+    'Vyberte služby dostupné v regióne {region}, ktoré máte predplatené. SeerrNG ich zohľadňuje v pravidlách dostupnosti pri žiadostiach.',
+  'lumen.account.themeColor.accent': 'Zvýrazňovacia farba',
+  'lumen.account.themeColor.border': 'Orámovanie',
+  'lumen.account.themeColor.menuDialogBackground': 'Pozadie ponúk a dialógov',
+  'lumen.account.themeColor.pageBackground': 'Pozadie stránky',
+  'lumen.account.themeColor.primaryText': 'Hlavný text',
+  'lumen.account.themeColor.raisedSurface': 'Vyvýšená plocha',
+  'lumen.account.themeColor.scrolledSearchHeader':
+    'Hlavička vyhľadávania po posunutí',
+  'lumen.account.themeColor.sidebarBackgroundEnd':
+    'Koncová farba pozadia bočného panela',
+  'lumen.account.themeColor.sidebarBackgroundStart':
+    'Počiatočná farba pozadia bočného panela',
+  'lumen.account.themeColor.sidebarBorder': 'Orámovanie bočného panela',
+  'lumen.account.themeColor.sidebarHoverBackground':
+    'Pozadie bočného panela pri prejdení kurzorom',
+  'lumen.account.themeColor.surface': 'Plocha',
+  'lumen.account.themeColorHelp':
+    'Zadajte farbu v hexadecimálnom formáte, napríklad #2950e0. Ak chcete použiť predvolenú farbu, nechajte pole prázdne.',
+  'lumen.account.themeColorsSaveFailure': 'Farby motívu sa nepodarilo uložiť.',
+  'lumen.account.themeColorsSaved': 'Farby motívu boli uložené.',
+  'lumen.account.themeEditAll': 'Upraviť všetky vlastné hodnoty',
+  'lumen.account.themeEditColors': 'Upraviť farby motívu',
+  'lumen.account.themeJsonHelp':
+    'Upravte objekt s vlastnými hodnotami účtu. Odstránením kľúča obnovíte jeho predvolenú hodnotu.',
+  'lumen.account.themeOverrideConfirmFailure':
+    'Server prijal požiadavku na uloženie, no Lumen nedokázal overiť aktualizované farby.',
+  'lumen.account.themeOverrideInvalidJson':
+    'Zadajte objekt JSON, v ktorom sú vlastné hodnoty textové reťazce alebo čísla.',
+  'lumen.account.themeOverrideJson': 'Vlastné hodnoty motívu (JSON)',
+  'lumen.account.tvRequestSettings': 'Nastavenia žiadostí o seriály',
+  'lumen.actions.exploreAssociations': 'Preskúmať súvislosti',
+  'lumen.actions.searchProwlarr': 'Hľadať v Prowlarr',
+  'lumen.admin.administrationCategories': 'Kategórie správy',
+  'lumen.admin.allSettingsTools': 'Všetky nastavenia a nástroje',
+  'lumen.admin.back': 'Správa',
+  'lumen.admin.dest.4k': 'Žiadosti o obsah v 4K',
+  'lumen.admin.dest.about': 'O aplikácii SeerrNG',
+  'lumen.admin.dest.apiKey': 'Kľúč API aplikácie',
+  'lumen.admin.dest.audiobookshelf': 'Nastavenia Audiobookshelf',
+  'lumen.admin.dest.backIssue': 'Služby BackIssue',
+  'lumen.admin.dest.books': 'Služby pre knihy a audioknihy',
+  'lumen.admin.dest.caches': 'Vyrovnávacie pamäte systému',
+  'lumen.admin.dest.categories': 'Kategórie médií',
+  'lumen.admin.dest.connectionHosts': 'Hostitelia pripojení',
+  'lumen.admin.dest.discovery': 'Integrácie na objavovanie',
+  'lumen.admin.dest.downloadClients': 'Nastavenia klientov na sťahovanie',
+  'lumen.admin.dest.downloadRefresh':
+    'Interval obnovovania údajov klientov na sťahovanie',
+  'lumen.admin.dest.general': 'Všeobecné nastavenia',
+  'lumen.admin.dest.jellystat': 'Nastavenia Jellystat',
+  'lumen.admin.dest.jobs': 'Naplánované úlohy',
+  'lumen.admin.dest.kapowarr': 'Služby Kapowarr',
+  'lumen.admin.dest.kavita': 'Nastavenia Kavita',
+  'lumen.admin.dest.lazyLibrarian': 'Služby LazyLibrarian',
+  'lumen.admin.dest.libraryMigration': 'Migrácia knižnice',
+  'lumen.admin.dest.lidarr': 'Služby Lidarr',
+  'lumen.admin.dest.logs': 'Systémové denníky',
+  'lumen.admin.dest.lumenSettings': 'Používateľské prostredie',
+  'lumen.admin.dest.mediaLibraries': 'Knižnice mediálneho servera',
+  'lumen.admin.dest.metadata': 'Poskytovatelia metadát',
+  'lumen.admin.dest.mylar': 'Služby Mylar',
+  'lumen.admin.dest.navidrome': 'Nastavenia Navidrome',
+  'lumen.admin.dest.network': 'Nastavenia siete',
+  'lumen.admin.dest.notifications': 'Oznámenia inštancie',
+  'lumen.admin.dest.overrideRules': 'Pravidlá výnimiek pre žiadosti',
+  'lumen.admin.dest.prowlarr': 'Nastavenia Prowlarr',
+  'lumen.admin.dest.quotas': 'Predvolené limity žiadostí',
+  'lumen.admin.dest.requestDefaults': 'Predvolené nastavenia žiadostí',
+  'lumen.admin.dest.defaultPermissions': 'Predvolené oprávnenia používateľov',
+  'lumen.admin.dest.defaultCategories': 'Predvolené kategórie používateľov',
+  'lumen.admin.dest.radarr': 'Služby Radarr',
+  'lumen.admin.dest.readerDelivery': 'Odosielanie do čítačky',
+  'lumen.admin.dest.readmeabook': 'Nastavenia ReadMeABook',
+  'lumen.admin.dest.setupGuide': 'Sprievodca nastavením',
+  'lumen.admin.dest.shareRecognition': 'Zdieľanie a rozpoznávanie obrázkov',
+  'lumen.admin.dest.softwareAcquisition': 'Získavanie softvéru',
+  'lumen.admin.dest.sonarr': 'Služby Sonarr',
+  'lumen.admin.dest.soulseek': 'Nastavenia Soulseek',
+  'lumen.admin.dest.sportarr': 'Služby Sportarr',
+  'lumen.admin.dest.spotifyImport': 'Import zoznamov skladieb zo Spotify',
+  'lumen.admin.dest.steamImport': 'Import knižnice zo Steamu',
+  'lumen.admin.dest.swipe': 'Nastavenia potiahnutia',
+  'lumen.admin.dest.tunerr': 'Nastavenia Tunerr',
+  'lumen.admin.dest.users': 'Používatelia',
+  'lumen.admin.dest.whisparr': 'Služby Whisparr',
+  'lumen.admin.group.booksAudiobooks': 'Audioknihy a knihy',
+  'lumen.admin.group.music': 'Hudba',
+  'lumen.admin.group.systemServices': 'Systémové služby',
+  'lumen.admin.group.tvMovies': 'Seriály a filmy',
+  'lumen.admin.noSettingsMatch':
+    'Vyhľadávaniu nezodpovedajú žiadne nastavenia.',
+  'lumen.admin.open': 'Otvoriť',
+  'lumen.admin.searchResults': 'Výsledky vyhľadávania',
+  'lumen.admin.searchSettings': 'Hľadať v nastaveniach',
+  'lumen.admin.settingsTools': 'Nastavenia a nástroje',
+  'lumen.admin.title': 'Správa',
+  'lumen.adminAbout.backToAccount': 'Správa',
+  'lumen.adminAbout.developmentBuild':
+    'Na tomto serveri beží vývojové zostavenie.',
+  'lumen.adminAbout.discord': 'Discord',
+  'lumen.adminAbout.loadingServerInformation':
+    'Načítavajú sa informácie o serveri…',
+  'lumen.adminAbout.releaseHistory.failure':
+    'Históriu vydaní sa nepodarilo načítať.',
+  'lumen.adminAbout.releaseHistory.hide': 'Skryť vydania',
+  'lumen.adminAbout.releaseHistory.loading': 'Načítavajú sa vydania…',
+  'lumen.adminAbout.releaseHistory.loadingNotes':
+    'Načítavajú sa poznámky k vydaniu…',
+  'lumen.adminAbout.releaseHistory.retry': 'Skúsiť znova',
+  'lumen.adminAbout.releaseHistory.show': 'Zobraziť vydania',
+  'lumen.adminAbout.releaseHistory.title': 'História vydaní',
+  'lumen.adminAbout.releaseNotes': 'Poznámky k vydaniu',
+  'lumen.adminAbout.serverInformation': 'informácie o serveri',
+  'lumen.adminAbout.serverInformationTitle': 'Informácie o serveri',
+  'lumen.adminAbout.supportAndReleases': 'Podpora a vydania',
+  'lumen.adminAbout.unavailable': 'Nedostupné',
+  'lumen.adminAbout.updateAvailable': 'K dispozícii je aktualizácia',
+  'lumen.adminAbout.versionCheckDisabled': 'Kontrola verzie je vypnutá',
+  'lumen.adminCaches.apiCaches': 'Vyrovnávacie pamäte API',
+  'lumen.adminCaches.apiDescription':
+    'SeerrNG ukladá odpovede z koncových bodov externých API do vyrovnávacej pamäte, aby zlepšil výkon a obmedzil opakované volania.',
+  'lumen.adminCaches.avatars': 'Avatary',
+  'lumen.adminCaches.cacheFlushed': 'Vymazané: {name}.',
+  'lumen.adminCaches.confirmFlush': 'Vymazať vyrovnávaciu pamäť?',
+  'lumen.adminCaches.diskLocation': 'Umiestnenie vyrovnávacej pamäte na disku',
+  'lumen.adminCaches.dnsFlushed': 'Vymazané: {name}.',
+  'lumen.adminCaches.dnsDescription':
+    'SeerrNG ukladá výsledky požiadaviek DNS do vyrovnávacej pamäte, aby pri pripájaní k službám obmedzil opakované požiadavky.',
+  'lumen.adminCaches.dnsStatsDescription':
+    'Tieto štatistiky zahŕňajú všetky záznamy vo vyrovnávacej pamäti DNS.',
+  'lumen.adminCaches.dnsUnavailable':
+    'Údaje z vyrovnávacej pamäte DNS nie sú dostupné.',
+  'lumen.adminCaches.flush': 'Vymazať',
+  'lumen.adminCaches.flushDnsEntry': 'Vymazať záznam DNS',
+  'lumen.adminCaches.flushFailure':
+    'Túto vyrovnávaciu pamäť sa nepodarilo vymazať.',
+  'lumen.adminCaches.imageCaches': 'Vyrovnávacie pamäte obrázkov',
+  'lumen.adminCaches.imageDescription':
+    'Obrázky z vyrovnávacej pamäte sa ukladajú do úložiska aplikácie SeerrNG.',
+  'lumen.adminCaches.loading': 'Načítavajú sa systémové vyrovnávacie pamäte…',
+  'lumen.adminCaches.metric.size': 'Veľkosť',
+  'lumen.adminCaches.metric.cacheMaxEntries': 'Maximálny počet záznamov',
+  'lumen.adminCaches.noApiCaches': 'Žiadne vyrovnávacie pamäte API.',
+  'lumen.adminCaches.noDnsEntries':
+    'Vo vyrovnávacej pamäti DNS nie sú žiadne záznamy.',
+  'lumen.adminCaches.refresh': 'Obnoviť',
+  'lumen.adminCaches.scheduledJobs': 'Naplánované úlohy',
+  'lumen.adminCaches.systemCaches': 'systémové vyrovnávacie pamäte',
+  'lumen.adminCaches.title': 'Systémové vyrovnávacie pamäte',
+  'lumen.adminCaches.tmdbImages': 'Obrázky z TMDB',
+  'lumen.adminCategories.adultEnabledNote':
+    'Na objavovanie obsahu pre dospelých musí byť služba Whisparr v3 nastavená a účet musí mať príslušné oprávnenie. Účty s obmedzeným prístupom túto funkciu nemôžu používať.',
+  'lumen.adminCategories.ageGateConfirmFailure':
+    'Server nepotvrdil uloženie nastavení overenia veku.',
+  'lumen.adminCategories.ageGateSaveFailure':
+    'Nastavenia overenia veku sa nepodarilo uložiť.',
+  'lumen.adminCategories.ageGateSaved':
+    'Nastavenia overenia veku boli uložené.',
+  'lumen.adminCategories.backToAccount': 'Správa',
+  'lumen.adminCategories.categoriesWhat': 'kategórie médií',
+  'lumen.adminCategories.confirmFailure':
+    'Server nepotvrdil uloženie kategórií.',
+  'lumen.adminCategories.defaultCategoriesSaved':
+    'Predvolené kategórie boli uložené.',
+  'lumen.adminCategories.defaultUserCategories':
+    'Predvolené kategórie používateľov',
+  'lumen.adminCategories.defaultsDescription':
+    'Tieto nastavenia platia pre účty, ktoré preberajú predvolené hodnoty. Obmedzenia kategórií pre celú inštanciu platia aj naďalej.',
+  'lumen.adminCategories.loading': 'Načítavajú sa kategórie médií…',
+  'lumen.adminCategories.saveAgeGate': 'Uložiť overenie veku',
+  'lumen.adminCategories.saveCategories': 'Uložiť kategórie',
+  'lumen.adminCategories.saveDefaultCategories': 'Uložiť predvolené kategórie',
+  'lumen.adminCategories.unavailable': 'Nastavenia kategórií nie sú dostupné.',
+  'lumen.adminConnectionHosts.add': 'Pridať hostiteľa',
+  'lumen.adminConnectionHosts.backToAccount': 'Správa',
+  'lumen.adminConnectionHosts.description':
+    'Uložte názvy hostiteľov alebo IP adresy, aby ste ich mohli opakovane použiť v nastaveniach služieb. Použitím uloženej adresy sa zmení iba názov hostiteľa alebo IP adresa, bez schémy a portu. Tým sa hostiteľ neotestuje ani sa k nemu nenadviaže spojenie.',
+  'lumen.adminConnectionHosts.discard': 'Zahodiť zmeny',
+  'lumen.adminConnectionHosts.duplicateName':
+    'Názvy uložených hostiteľov musia byť jedinečné.',
+  'lumen.adminConnectionHosts.empty':
+    'Nie sú uložené žiadne hostitele pripojenia.',
+  'lumen.adminConnectionHosts.hostname': 'Názov hostiteľa',
+  'lumen.adminConnectionHosts.invalidAddress':
+    'Zadajte platný uložený názov hostiteľa alebo IP adresu.',
+  'lumen.adminConnectionHosts.invalidHost':
+    'Zadajte názov položky s najviac 64 znakmi a názov hostiteľa alebo IP adresu bez schémy a portu.',
+  'lumen.adminConnectionHosts.invalidPayload':
+    'Uložené údaje o hostiteľoch sú neplatné.',
+  'lumen.adminConnectionHosts.loadFailureTitle':
+    'Nepodarilo sa načítať hostitele pripojenia',
+  'lumen.adminConnectionHosts.loading': 'Načítavajú sa hostitele pripojenia…',
+  'lumen.adminConnectionHosts.maximumHosts':
+    'Môžete uložiť najviac 16 hostiteľov pripojenia.',
+  'lumen.adminConnectionHosts.name': 'Názov',
+  'lumen.adminConnectionHosts.portIncluded':
+    'Uložené názvy hostiteľov nesmú obsahovať port.',
+  'lumen.adminConnectionHosts.remove': 'Odstrániť hostiteľa',
+  'lumen.adminConnectionHosts.removeHost': 'Odstrániť hostiteľa {index}',
+  'lumen.adminConnectionHosts.requiredFields':
+    'Každý uložený hostiteľ musí mať názov aj názov hostiteľa.',
+  'lumen.adminConnectionHosts.retry': 'Skúsiť znova',
+  'lumen.adminConnectionHosts.save': 'Uložiť zmeny',
+  'lumen.adminConnectionHosts.saveFailure':
+    'Hostiteľov pripojenia sa nepodarilo uložiť.',
+  'lumen.adminConnectionHosts.confirmFailure':
+    'Uložených hostiteľov pripojenia sa nepodarilo overiť.',
+  'lumen.adminConnectionHosts.saved': 'Hostitelia pripojenia boli uložení.',
+  'lumen.adminConnectionHosts.sectionTitle': 'Uložení hostitelia',
+  'lumen.adminConnectionHosts.title': 'Hostitelia pripojenia',
+  'lumen.adminConnectionHosts.what': 'hostitelia pripojenia',
+  'lumen.adminDiscovery.back': 'Správa',
+  'lumen.adminDiscovery.clear': 'Vymazať prístupové údaje pre {provider}',
+  'lumen.adminDiscovery.configured': 'Nastavené',
+  'lumen.adminDiscovery.credentials': 'prístupové údaje pre objavovanie',
+  'lumen.adminDiscovery.field.apiKey': 'Kľúč API',
+  'lumen.adminDiscovery.field.clientId': 'ID klienta',
+  'lumen.adminDiscovery.field.clientSecret': 'Tajný kľúč klienta',
+  'lumen.adminDiscovery.forbidden':
+    'Nemáte oprávnenie meniť prístupové údaje integrácií.',
+  'lumen.adminDiscovery.help':
+    'Zadajte nové prístupové údaje alebo tlačidlom Vymazať odstráňte uložené údaje poskytovateľa. Zmeny použijete výberom možnosti Uložiť.',
+  'lumen.adminDiscovery.loading':
+    'Načítavajú sa prístupové údaje pre objavovanie…',
+  'lumen.adminDiscovery.provider.anilist': 'AniList',
+  'lumen.adminDiscovery.provider.mdblist': 'MDBList',
+  'lumen.adminDiscovery.provider.simkl': 'Simkl',
+  'lumen.adminDiscovery.provider.trakt': 'Trakt',
+  'lumen.adminDiscovery.save': 'Uložiť prístupové údaje pre objavovanie',
+  'lumen.adminDiscovery.confirmFailure':
+    'Uložené prístupové údaje pre objavovanie sa nepodarilo overiť. Skúste to znova.',
+  'lumen.adminDiscovery.saveFailure':
+    'Prístupové údaje pre objavovanie sa nepodarilo uložiť. Skúste to znova.',
+  'lumen.adminDiscovery.saved':
+    'Prístupové údaje pre objavovanie boli uložené.',
+  'lumen.adminDiscovery.saving': 'Ukladá sa…',
+  'lumen.adminDiscovery.title': 'Integrácie pre objavovanie',
+  'lumen.adminDiscovery.unconfigured': 'Nenastavené',
+  'lumen.adminDownloadClients.addDownload': 'Pridať klienta na sťahovanie',
+  'lumen.adminDownloadClients.addTorrent': 'Pridať torrentového klienta',
+  'lumen.adminDownloadClients.addUsenet': 'Pridať klienta pre Usenet',
+  'lumen.adminDownloadClients.apiKey': 'Kľúč API',
+  'lumen.adminDownloadClients.apiToken': 'Token API',
+  'lumen.adminDownloadClients.clientType': 'Typ klienta',
+  'lumen.adminDownloadClients.discardChanges': 'Zahodiť zmeny',
+  'lumen.adminDownloadClients.hostname': 'Názov hostiteľa',
+  'lumen.adminDownloadClients.lastCheckFailed': 'Posledná kontrola zlyhala.',
+  'lumen.adminDownloadClients.lastCheckPassed':
+    'Posledná kontrola prebehla úspešne.',
+  'lumen.adminDownloadClients.loadFailureTitle':
+    'Nastavenia klientov na sťahovanie sa nepodarilo načítať',
+  'lumen.adminDownloadClients.loading':
+    'Načítavajú sa nastavenia klientov na sťahovanie…',
+  'lumen.adminDownloadClients.name': 'Názov',
+  'lumen.adminDownloadClients.newClient': 'Nový klient na sťahovanie',
+  'lumen.adminDownloadClients.noClients':
+    'Nie sú nastavení žiadni klienti na sťahovanie.',
+  'lumen.adminDownloadClients.pageTitle': 'Nastavenia klientov na sťahovanie',
+  'lumen.adminDownloadClients.password': 'Heslo',
+  'lumen.adminDownloadClients.port': 'Port',
+  'lumen.adminDownloadClients.profile.both': 'Usenet a torrenty',
+  'lumen.adminDownloadClients.profile.torrent': 'Torrenty',
+  'lumen.adminDownloadClients.profile.usenet': 'Usenet',
+  'lumen.adminDownloadClients.readLiveProgress': 'Sledovať priebeh naživo',
+  'lumen.adminDownloadClients.refreshInterval':
+    'Interval obnovovania (v sekundách)',
+  'lumen.adminDownloadClients.removeClient': 'Odstrániť klienta',
+  'lumen.adminDownloadClients.removeSavedCredential':
+    'Odstrániť uložený prihlasovací údaj',
+  'lumen.adminDownloadClients.saveChanges': 'Uložiť zmeny',
+  'lumen.adminDownloadClients.saveFailure':
+    'Nastavenia klientov na sťahovanie sa nepodarilo aktualizovať.',
+  'lumen.adminDownloadClients.confirmFailure':
+    'Uložené nastavenia klientov na sťahovanie sa nepodarilo overiť.',
+  'lumen.adminDownloadClients.savedCredential': 'Uložený prihlasovací údaj',
+  'lumen.adminDownloadClients.sectionTitle': 'Priebeh sťahovania naživo',
+  'lumen.adminDownloadClients.settingsSaved':
+    'Nastavenia klientov na sťahovanie boli uložené.',
+  'lumen.adminDownloadClients.setupProfile': 'Profil nastavenia sťahovania',
+  'lumen.adminDownloadClients.testClient': 'Otestovať klienta',
+  'lumen.adminDownloadClients.testConnected':
+    'Pripojenie ku klientovi {client} bolo úspešné.',
+  'lumen.adminDownloadClients.testConnectedVersion':
+    'Pripojenie ku klientovi {client} ({version}) bolo úspešné.',
+  'lumen.adminDownloadClients.urlBase': 'Základná cesta URL',
+  'lumen.adminDownloadClients.useHttps': 'Použiť HTTPS',
+  'lumen.adminDownloadClients.username': 'Používateľské meno',
+  'lumen.adminGeneral.apiKey.confirmBody':
+    'Aktuálny kľúč okamžite prestane fungovať. Aktualizujte všetky integrácie, ktoré ho používajú.',
+  'lumen.adminGeneral.apiKey.confirmFailure':
+    'Nový kľúč API sa nepodarilo overiť.',
+  'lumen.adminGeneral.apiKey.confirmTitle':
+    'Vygenerovať nový kľúč API aplikácie?',
+  'lumen.adminGeneral.apiKey.copied': 'Kľúč API aplikácie bol skopírovaný.',
+  'lumen.adminGeneral.apiKey.copy': 'Skopírovať kľúč',
+  'lumen.adminGeneral.apiKey.copyFallback':
+    'Zobrazte kľúč a skopírujte ho ručne.',
+  'lumen.adminGeneral.apiKey.hide': 'Skryť kľúč',
+  'lumen.adminGeneral.apiKey.keepCurrent': 'Ponechať aktuálny kľúč',
+  'lumen.adminGeneral.apiKey.label': 'Kľúč API',
+  'lumen.adminGeneral.apiKey.regenerate': 'Vygenerovať nový kľúč',
+  'lumen.adminGeneral.apiKey.regenerateFailure':
+    'Nepodarilo sa vygenerovať nový kľúč API.',
+  'lumen.adminGeneral.apiKey.regenerated':
+    'Nový kľúč API aplikácie bol vygenerovaný.',
+  'lumen.adminGeneral.apiKey.reveal': 'Zobraziť kľúč',
+  'lumen.adminGeneral.apiKey.title': 'Kľúč API aplikácie',
+  'lumen.adminGeneral.application': 'Aplikácia',
+  'lumen.adminGeneral.applicationSettings': 'nastavenia aplikácie',
+  'lumen.adminGeneral.applicationUrlHelp':
+    'Verejná adresa používaná v odkazoch, ktoré odosiela SeerrNG.',
+  'lumen.adminGeneral.availabilityDistinguish': 'Označiť zdieľanú dostupnosť',
+  'lumen.adminGeneral.availabilityHide': 'Skryť zdieľanú dostupnosť',
+  'lumen.adminGeneral.availabilityShow': 'Zobraziť dostupnosť pre všetkých',
+  'lumen.adminGeneral.backToAccount': 'Správa',
+  'lumen.adminGeneral.bundledLumen': 'Integrovaný Lumen',
+  'lumen.adminGeneral.companionUrl': 'URL sprievodnej aplikácie Lumen',
+  'lumen.adminGeneral.confirmFailure':
+    'Nepodarilo sa overiť uložené nastavenia aplikácie.',
+  'lumen.adminGeneral.defaultInterface': 'Predvolené rozhranie',
+  'lumen.adminGeneral.downloadMappings.confirmFailure':
+    'Nepodarilo sa overiť uložené mapovania ciest.',
+  'lumen.adminGeneral.downloadMappings.field': 'Mapovania ciest ku knižniciam',
+  'lumen.adminGeneral.downloadMappings.help':
+    'Zadajte pole JSON. Každé mapovanie obsahuje serviceType, voliteľné serviceId, remoteRoot a localRoot. Koreňové priečinky obmedzte na konkrétne knižnice. SeerrNG ponúkne len súbory, ktorých výsledná cesta je vnútri niektorého z namapovaných koreňových priečinkov.',
+  'lumen.adminGeneral.downloadMappings.jsonError':
+    'Zadajte pole JSON s najviac 100 mapovaniami ciest.',
+  'lumen.adminGeneral.downloadMappings.saveButton':
+    'Uložiť mapovania ciest ku knižniciam',
+  'lumen.adminGeneral.downloadMappings.saveFailure':
+    'Nepodarilo sa uložiť mapovania ciest ku knižniciam.',
+  'lumen.adminGeneral.downloadMappings.saved':
+    'Mapovania ciest ku knižniciam boli uložené.',
+  'lumen.adminGeneral.downloadMappings.title': 'Sťahovanie kópií',
+  'lumen.adminGeneral.field.applicationTitle': 'Názov aplikácie',
+  'lumen.adminGeneral.field.applicationUrl': 'URL aplikácie',
+  'lumen.adminGeneral.field.youtubeUrl': 'URL upútavky na YouTube',
+  'lumen.adminGeneral.fullSeerr': 'Plné rozhranie SeerrNG',
+  'lumen.adminGeneral.help.cacheImages':
+    'Načítavať podporované obrázky cez server SeerrNG a ukladať ich do jeho vyrovnávacej pamäte.',
+  'lumen.adminGeneral.help.enforceDefaultFrontend':
+    'Použiť predvolené rozhranie tejto inštancie, aj keď má prehliadač uloženú inú voľbu.',
+  'lumen.adminGeneral.help.jellyfinQuickConnectOnly':
+    'Na prihlásenie cez Jellyfin používať Quick Connect a vypnúť prihlasovanie heslom Jellyfin aj cez doplnok.',
+  'lumen.adminGeneral.help.localLogin':
+    'Povoliť používateľom prihlásenie e-mailom a heslom účtu SeerrNG.',
+  'lumen.adminGeneral.help.lockLumenForNonAdmins':
+    'Presmerovať neprihlásených návštevníkov a používateľov bez oprávnení správcu z klasických stránok SeerrNG do integrovaného rozhrania Lumen a skryť odkazy na SeerrNG na prihlasovacej stránke.',
+  'lumen.adminGeneral.help.mediaServerLogin':
+    'Povoliť používateľom prihlásenie prepojeným účtom mediálneho servera.',
+  'lumen.adminGeneral.help.newPlexLogin':
+    'Povoliť oprávneným používateľom mediálneho servera prihlásenie bez predchádzajúceho importu ich účtov.',
+  'lumen.adminGeneral.help.versionCheck':
+    'Automaticky kontrolovať dostupnosť nových verzií na GitHube.',
+  'lumen.adminGeneral.keepSignIn':
+    'Nechajte povolený aspoň jeden spôsob prihlásenia.',
+  'lumen.adminGeneral.loadFailure':
+    'Nepodarilo sa načítať nastavenia aplikácie.',
+  'lumen.adminGeneral.loading': 'Načítavajú sa nastavenia aplikácie…',
+  'lumen.adminGeneral.mediaCategories': 'Kategórie médií',
+  'lumen.adminGeneral.mediaServerPasswordNeeded':
+    'Používatelia, ktorí sa prihlasujú cez mediálny server, potrebujú na prihlásenie heslo účtu SeerrNG.',
+  'lumen.adminGeneral.otherAvailability': 'Dostupnosť pre iných používateľov',
+  'lumen.adminGeneral.otherAvailabilityHelp':
+    'Vyberte, ako sa zobrazí dostupnosť používateľovi, ktorý nemá schválenú ani vybavenú žiadosť o túto kópiu.',
+  'lumen.adminGeneral.permissions.adminWarning':
+    'Toto predvolené nastavenie udeľuje plný správcovský prístup.',
+  'lumen.adminGeneral.permissions.confirmBody':
+    'Nové účty, ktoré používajú predvolené nastavenia inštancie, získajú tieto oprávnenia.',
+  'lumen.adminGeneral.permissions.confirmFailure':
+    'Nepodarilo sa overiť uložené predvolené oprávnenia.',
+  'lumen.adminGeneral.permissions.confirmTitle':
+    'Uložiť predvolené oprávnenia?',
+  'lumen.adminGeneral.permissions.edit': 'Upraviť predvolené oprávnenia',
+  'lumen.adminGeneral.permissions.goBack': 'Späť',
+  'lumen.adminGeneral.permissions.group': 'Predvolené oprávnenia',
+  'lumen.adminGeneral.permissions.help':
+    'SeerrNG priradí tieto oprávnenia novým účtom, ktoré používajú predvolené nastavenia inštancie.',
+  'lumen.adminGeneral.permissions.save': 'Uložiť predvolené oprávnenia',
+  'lumen.adminGeneral.permissions.saveFailure':
+    'Nepodarilo sa uložiť predvolené oprávnenia.',
+  'lumen.adminGeneral.permissions.saved': 'Predvolené oprávnenia boli uložené.',
+  'lumen.adminGeneral.permissions.title': 'Predvolené oprávnenia používateľov',
+  'lumen.adminGeneral.quotas.categoriesLink':
+    'Predvolené kategórie používateľov',
+  'lumen.adminGeneral.quotas.category.adult': 'Pre dospelých',
+  'lumen.adminGeneral.quotas.category.book': 'Knihy',
+  'lumen.adminGeneral.quotas.category.comic': 'Komiksy',
+  'lumen.adminGeneral.quotas.category.magazine': 'Časopisy',
+  'lumen.adminGeneral.quotas.category.movie': 'Filmy',
+  'lumen.adminGeneral.quotas.category.music': 'Hudba',
+  'lumen.adminGeneral.quotas.category.software': 'Softvér',
+  'lumen.adminGeneral.quotas.category.tv': 'Seriály',
+  'lumen.adminGeneral.quotas.categoryLabel': 'Typ médií pre kvótu',
+  'lumen.adminGeneral.quotas.confirmFailure':
+    'Nepodarilo sa overiť uloženú predvolenú kvótu.',
+  'lumen.adminGeneral.quotas.help':
+    'Predvolené kvóty platia pre účty bez vlastného nastavenia kvóty. Limit 0 umožňuje neobmedzený počet žiadostí. Ak je limit vyšší ako 0 a počet dní je 0, započítavajú sa všetky doterajšie žiadosti.',
+  'lumen.adminGeneral.quotas.permissionsLink':
+    'Predvolené oprávnenia používateľov',
+  'lumen.adminGeneral.quotas.quotaDays': 'Počet dní kvóty',
+  'lumen.adminGeneral.quotas.quotaLimit': 'Limit žiadostí',
+  'lumen.adminGeneral.quotas.save': 'Uložiť predvolenú kvótu',
+  'lumen.adminGeneral.quotas.saveFailure':
+    'Nepodarilo sa uložiť predvolenú kvótu.',
+  'lumen.adminGeneral.quotas.saved': 'Predvolená kvóta žiadostí bola uložená.',
+  'lumen.adminGeneral.quotas.title': 'Predvolené kvóty žiadostí',
+  'lumen.adminGeneral.requestDefaults.title': 'Predvolené nastavenia žiadostí',
+  'lumen.adminGeneral.requestSettings.confirmFailure':
+    'Nepodarilo sa overiť uložené nastavenia žiadostí.',
+  'lumen.adminGeneral.requestSettings.enableSpecialEpisodes':
+    'Povoliť žiadosti o špeciálne epizódy',
+  'lumen.adminGeneral.requestSettings.enableSpecialEpisodesHelp':
+    'Pri výbere sérií do žiadosti sa zobrazia aj špeciálne epizódy.',
+  'lumen.adminGeneral.requestSettings.loading':
+    'Načítavajú sa nastavenia žiadostí pre túto inštanciu…',
+  'lumen.adminGeneral.requestSettings.partialRequestsEnabled':
+    'Povoliť žiadosti o jednotlivé série',
+  'lumen.adminGeneral.requestSettings.partialRequestsEnabledHelp':
+    'Používatelia môžu žiadať o jednotlivé série seriálu.',
+  'lumen.adminGeneral.requestSettings.saveButton':
+    'Uložiť nastavenia žiadostí inštancie',
+  'lumen.adminGeneral.requestSettings.saveFailure':
+    'Nastavenia žiadostí inštancie sa nepodarilo uložiť. Skúste to znova.',
+  'lumen.adminGeneral.requestSettings.saved':
+    'Nastavenia žiadostí inštancie boli uložené.',
+  'lumen.adminGeneral.requestSettings.what': 'nastavenia žiadostí',
+  'lumen.adminGeneral.requestSettings.title': 'Nastavenia žiadostí inštancie',
+  'lumen.adminGeneral.requestSettings.trackEpisodeAvailability':
+    'Sledovať dostupnosť jednotlivých epizód',
+  'lumen.adminGeneral.requestSettings.trackEpisodeAvailabilityHelp':
+    'Pri skenovaní v Sonarr, Plex, Jellyfin a Emby sa zaznamenávajú súbory epizód. Sledovanie v Sonarr vyžaduje TheTVDB. Číslovanie epizód v každej knižnici seriálov zosúlaďte s jej poskytovateľom metadát.',
+  'lumen.adminGeneral.saveButton': 'Uložiť nastavenia aplikácie',
+  'lumen.adminGeneral.saveFailure':
+    'Nastavenia aplikácie sa nepodarilo uložiť.',
+  'lumen.adminGeneral.saved': 'Nastavenia aplikácie boli uložené.',
+  'lumen.adminGeneral.spotify.clientIdHelp':
+    'Vytvorte aplikáciu v Spotify Developer Dashboard a skopírujte jej ID klienta.',
+  'lumen.adminGeneral.spotify.clientSecretHelp':
+    'Tajný kľúč klienta Spotify sa ukladá v SeerrNG a po uložení sa už nikdy nezobrazí celý.',
+  'lumen.adminGeneral.spotify.confirmFailure':
+    'Uložené prihlasovacie údaje Spotify sa nepodarilo overiť.',
+  'lumen.adminGeneral.spotify.removeSecret':
+    'Odstrániť uložený tajný kľúč Spotify',
+  'lumen.adminGeneral.spotify.saveButton': 'Uložiť prihlasovacie údaje Spotify',
+  'lumen.adminGeneral.spotify.saveFailure':
+    'Prihlasovacie údaje Spotify sa nepodarilo uložiť.',
+  'lumen.adminGeneral.spotify.saved':
+    'Prihlasovacie údaje Spotify boli uložené.',
+  'lumen.adminGeneral.spotify.secretSaved':
+    'Tajný kľúč je uložený. Ak ho chcete ponechať, nechajte pole prázdne.',
+  'lumen.adminGeneral.spotify.title': 'Import playlistov zo Spotify',
+  'lumen.adminGeneral.standaloneLumen': 'Samostatný Lumen',
+  'lumen.adminGeneral.switch.cacheImages':
+    'Ukladať obrázky do vyrovnávacej pamäte',
+  'lumen.adminGeneral.switch.enforceDefaultFrontend':
+    'Vynútiť predvolené rozhranie',
+  'lumen.adminGeneral.switch.jellyfinQuickConnectOnly':
+    'Vyžadovať Jellyfin Quick Connect',
+  'lumen.adminGeneral.switch.localLogin': 'Miestne prihlásenie',
+  'lumen.adminGeneral.switch.lockLumenForNonAdmins':
+    'Používateľom bez správcovských práv povoliť iba Lumen',
+  'lumen.adminGeneral.switch.mediaServerLogin':
+    'Prihlásenie cez mediálny server',
+  'lumen.adminGeneral.switch.newPlexLogin':
+    'Povoliť nových používateľov z mediálneho servera',
+  'lumen.adminGeneral.switch.versionCheck': 'Kontrola verzie',
+  'lumen.adminGeneral.title': 'Všeobecné nastavenia',
+  'lumen.adminGeneral.youtubeUrlHelp':
+    'Voliteľná predpona adresy URL pre prehrávač YouTube na vlastnom serveri. SeerrNG na koniec pridá ID videa.',
+  'lumen.adminJobs.backToAccount': 'Správa',
+  'lumen.adminJobs.cancelEditing': 'Zrušiť úpravy',
+  'lumen.adminJobs.cancellationUnavailable': 'Zrušenie nie je k dispozícii',
+  'lumen.adminJobs.cronSchedule': 'Plán cron',
+  'lumen.adminJobs.disableSchedule': 'Vypnúť plán',
+  'lumen.adminJobs.editSchedule': 'Upraviť plán',
+  'lumen.adminJobs.empty': 'Žiadne naplánované úlohy.',
+  'lumen.adminJobs.enableSchedule': 'Zapnúť plán',
+  'lumen.adminJobs.frequency.atSeconds': 'Každú minútu v 0. a 45. sekunde',
+  'lumen.adminJobs.frequency.custom': 'Vlastný plán',
+  'lumen.adminJobs.frequency.daily': 'Denne o 01:00',
+  'lumen.adminJobs.frequency.days.few': 'Každé {count} dni v mesiaci',
+  'lumen.adminJobs.frequency.days.many': 'Každých {count} dní v mesiaci',
+  'lumen.adminJobs.frequency.days.one': 'Každý {count} deň v mesiaci',
+  'lumen.adminJobs.frequency.days.other': 'Každých {count} dní v mesiaci',
+  'lumen.adminJobs.frequency.days.two': 'Každé {count} dni v mesiaci',
+  'lumen.adminJobs.frequency.hours.few': 'Každé {count} hodiny',
+  'lumen.adminJobs.frequency.hours.many': 'Každých {count} hodiny',
+  'lumen.adminJobs.frequency.hours.one': 'Každú {count} hodinu',
+  'lumen.adminJobs.frequency.hours.other': 'Každých {count} hodín',
+  'lumen.adminJobs.frequency.hours.two': 'Každé {count} hodiny',
+  'lumen.adminJobs.frequency.label': 'Frekvencia',
+  'lumen.adminJobs.frequency.minutes.few': 'Každé {count} minúty',
+  'lumen.adminJobs.frequency.minutes.many': 'Každých {count} minúty',
+  'lumen.adminJobs.frequency.minutes.one': 'Každú {count} minútu',
+  'lumen.adminJobs.frequency.minutes.other': 'Každých {count} minút',
+  'lumen.adminJobs.frequency.minutes.two': 'Každé {count} minúty',
+  'lumen.adminJobs.frequency.seconds.few': 'Každé {count} sekundy',
+  'lumen.adminJobs.frequency.seconds.many': 'Každých {count} sekundy',
+  'lumen.adminJobs.frequency.seconds.one': 'Každú {count} sekundu',
+  'lumen.adminJobs.frequency.seconds.other': 'Každých {count} sekúnd',
+  'lumen.adminJobs.frequency.seconds.two': 'Každé {count} sekundy',
+  'lumen.adminJobs.confirmFailure':
+    'Uložený plán sa nepodarilo potvrdiť. Skúste to znova.',
+  'lumen.adminJobs.goBack': 'Späť',
+  'lumen.adminJobs.idle': 'Nečinná',
+  'lumen.adminJobs.loading': 'Načítavajú sa naplánované úlohy…',
+  'lumen.adminJobs.nextRun': 'Ďalšie spustenie: {date}',
+  'lumen.adminJobs.refresh': 'Obnoviť',
+  'lumen.adminJobs.running': 'Prebieha',
+  'lumen.adminJobs.saveSchedule': 'Uložiť plán',
+  'lumen.adminJobs.scheduledJobs': 'naplánované úlohy',
+  'lumen.adminJobs.scheduleSaved': 'Plán bol uložený.',
+  'lumen.adminJobs.systemCaches': 'Systémové vyrovnávacie pamäte',
+  'lumen.adminJobs.title': 'Naplánované úlohy',
+  'lumen.adminJobs.updateFailure': 'Úlohu sa nepodarilo aktualizovať.',
+  'lumen.adminLogs.backToAccount': 'Správa',
+  'lumen.adminLogs.copyFailure': 'Záznam denníka sa nepodarilo skopírovať.',
+  'lumen.adminLogs.level.debug': 'Ladenie a vyššie úrovne',
+  'lumen.adminLogs.level.error': 'Len chyby',
+  'lumen.adminLogs.level.info': 'Informácie a vyššie úrovne',
+  'lumen.adminLogs.level.warn': 'Upozornenia a chyby',
+  'lumen.adminLogs.liveRefresh': 'Automatické obnovovanie',
+  'lumen.adminLogs.loading': 'Načítavajú sa systémové záznamy…',
+  'lumen.adminLogs.logLocation':
+    'Tieto záznamy nájdete aj priamo v štandardnom výstupe (stdout) alebo v súbore denníka:',
+  'lumen.adminLogs.nextPage': 'Ďalšia strana',
+  'lumen.adminLogs.noResults': 'Žiadne záznamy nezodpovedajú týmto filtrom.',
+  'lumen.adminLogs.showAll': 'Zobraziť všetky záznamy',
+  'lumen.adminLogs.page': 'Strana {page}',
+  'lumen.adminLogs.pageSize': 'Počet záznamov na strane',
+  'lumen.adminLogs.previousPage': 'Predchádzajúca strana',
+  'lumen.adminLogs.refresh': 'Obnoviť',
+  'lumen.adminLogs.search': 'Hľadať',
+  'lumen.adminLogs.systemLogs': 'systémové záznamy',
+  'lumen.adminLogs.title': 'Systémové záznamy',
+  'lumen.adminMediaLibraries.administration': 'Správa',
+  'lumen.adminMediaLibraries.audiobooks': 'Audioknihy',
+  'lumen.adminMediaLibraries.automatic': 'Automaticky',
+  'lumen.adminMediaLibraries.cancelScan': 'Zrušiť skenovanie',
+  'lumen.adminMediaLibraries.configureServer':
+    'Ak chcete spravovať knižnice, nastavte mediálny server.',
+  'lumen.adminMediaLibraries.disableAll': 'Zakázať všetky',
+  'lumen.adminMediaLibraries.enableAll': 'Povoliť všetky',
+  'lumen.adminMediaLibraries.enableLibrary': 'Povoliť {name}',
+  'lumen.adminMediaLibraries.enabled': 'Povolené',
+  'lumen.adminMediaLibraries.episodeOrder': 'Poradie epizód',
+  'lumen.adminMediaLibraries.episodeOrderFor': 'Poradie epizód pre {name}',
+  'lumen.adminMediaLibraries.fullScan': 'Úplné skenovanie knižnice',
+  'lumen.adminMediaLibraries.libraries': 'knižnice mediálneho servera',
+  'lumen.adminMediaLibraries.libraryType': 'Typ knižnice',
+  'lumen.adminMediaLibraries.libraryTypeFor': 'Typ knižnice pre {name}',
+  'lumen.adminMediaLibraries.loadLibrariesFailure':
+    'Knižnice mediálneho servera sa nepodarilo načítať',
+  'lumen.adminMediaLibraries.loadSettingsFailure':
+    'Nastavenia mediálneho servera sa nepodarilo načítať',
+  'lumen.adminMediaLibraries.loadingLibraries': 'Načítavajú sa knižnice…',
+  'lumen.adminMediaLibraries.loadingServer': 'Načítava sa mediálny server…',
+  'lumen.adminMediaLibraries.noLibraries':
+    'Nenašli sa žiadne knižnice. Po nastavení servera obnovte zoznam knižníc.',
+  'lumen.adminMediaLibraries.noScan': 'Neprebieha žiadne skenovanie.',
+  'lumen.adminMediaLibraries.pageTitle': 'Knižnice mediálneho servera',
+  'lumen.adminMediaLibraries.providerLibraries': 'Knižnice – {provider}',
+  'lumen.adminMediaLibraries.refreshLibraries': 'Obnoviť knižnice',
+  'lumen.adminMediaLibraries.scanCancelRequested':
+    'Žiadosť o zrušenie skenovania bola odoslaná.',
+  'lumen.adminMediaLibraries.scanStartRequested':
+    'Žiadosť o spustenie skenovania bola odoslaná.',
+  'lumen.adminMediaLibraries.scanStatus': 'stav skenovania',
+  'lumen.adminMediaLibraries.scanStatusFailure':
+    'Nepodarilo sa načítať stav skenovania',
+  'lumen.adminMediaLibraries.scanning':
+    'Prebieha skenovanie{library} · {progress} z {total}',
+  'lumen.adminMediaLibraries.settings': 'nastavenia mediálneho servera',
+  'lumen.adminMediaLibraries.settingsUpdated':
+    'Nastavenia knižnice boli aktualizované.',
+  'lumen.adminMediaLibraries.confirmFailure':
+    'Uložené nastavenia knižnice médií sa nepodarilo overiť. Ponechajte aktuálny stav a skúste to znova.',
+  'lumen.adminMediaLibraries.startScan': 'Spustiť úplné skenovanie',
+  'lumen.adminMediaLibraries.tautulliLoadFailure':
+    'Nepodarilo sa načítať nastavenia Tautulli',
+  'lumen.adminMediaLibraries.tautulliSettings': 'nastavenia Tautulli',
+  'lumen.adminMediaLibraries.type.book': 'Knihy',
+  'lumen.adminMediaLibraries.type.movie': 'Filmy',
+  'lumen.adminMediaLibraries.type.music': 'Hudba',
+  'lumen.adminMediaLibraries.type.show': 'Seriály',
+  'lumen.adminMediaLibraries.typeUpdated': 'Typ knižnice bol aktualizovaný.',
+  'lumen.adminNetwork.ackRequired':
+    'Pred povolením prihlasovania cez HTTP potvrďte, že beriete na vedomie možnosť zachytenia prihlasovacích relácií cez HTTP.',
+  'lumen.adminNetwork.clearProxyPassword':
+    'Vymazať uložené heslo proxy servera',
+  'lumen.adminNetwork.confirmFailure':
+    'Uložené nastavenia siete sa nepodarilo overiť.',
+  'lumen.adminNetwork.currentIpRequired':
+    'Pred zapnutím alebo zmenou tohto obmedzenia zahrňte aktuálnu IP adresu klienta medzi povolené siete.',
+  'lumen.adminNetwork.differentHttpsPort':
+    'Port HTTPS sa musí líšiť od portu HTTP.',
+  'lumen.adminNetwork.loadFailure': 'Nepodarilo sa načítať nastavenia siete',
+  'lumen.adminNetwork.loadTransportFailure':
+    'Nepodarilo sa načítať stav prenosu',
+  'lumen.adminNetwork.loading': 'Načítavajú sa nastavenia siete…',
+  'lumen.adminNetwork.outboundProxy': 'Proxy pre odchádzajúce pripojenia',
+  'lumen.adminNetwork.passwordHelp':
+    'Ak chcete ponechať uložené heslo, nechajte pole prázdne.',
+  'lumen.adminNetwork.proxyRequired':
+    'Pred zapnutím proxy zadajte názov hostiteľa a port proxy servera.',
+  'lumen.adminNetwork.retry': 'Skúsiť znova',
+  'lumen.adminNetwork.save': 'Uložiť nastavenia siete',
+  'lumen.adminNetwork.saved':
+    'Nastavenia siete boli uložené. Zmeny, ktoré ovplyvňujú spustenie servera, sa prejavia po reštartovaní aplikácie SeerrNG.',
+  'lumen.adminNetwork.tlsUnavailable':
+    'Ovládacie prvky prenosu budú dostupné až po načítaní prevádzkových nastavení.',
+  'lumen.adminNetwork.whatNetwork': 'nastavenia siete',
+  'lumen.adminNetwork.whatTransport': 'stav prenosu',
+  'lumen.adminNotifications.allChannels': 'Všetky kanály',
+  'lumen.adminNotifications.authentication': 'Overovanie totožnosti',
+  'lumen.adminNotifications.backToAccount': 'Správa',
+  'lumen.adminNotifications.channelCredentialsRequired':
+    'Pred zapnutím alebo otestovaním upozornení nastavte prístupové údaje a cieľ kanála.',
+  'lumen.adminNotifications.channels': 'Kanály upozornení',
+  'lumen.adminNotifications.clearField': 'Vymazať: {field}',
+  'lumen.adminNotifications.credentialSaved':
+    'Prístupový údaj je uložený. Zadajte nový alebo ho vymažte.',
+  'lumen.adminNotifications.headerName': 'Názov hlavičky {number}',
+  'lumen.adminNotifications.headerValue': 'Hodnota hlavičky {number}',
+  'lumen.adminNotifications.loadChannelFailure':
+    'Nastavenia kanála {channel} sa nepodarilo načítať.',
+  'lumen.adminNotifications.loadPushoverSoundsFailure':
+    'Zvuky služby Pushover sa nepodarilo načítať.',
+  'lumen.adminNotifications.none': 'Žiadne',
+  'lumen.adminNotifications.notificationEvents': 'Udalosti pre oznámenia',
+  'lumen.adminNotifications.notificationLocale': 'Jazyk oznámení',
+  'lumen.adminNotifications.retry': 'Skúsiť znova',
+  'lumen.adminNotifications.saveChannel': 'Uložiť nastavenia kanála {channel}',
+  'lumen.adminNotifications.savedValue': 'Uložená hodnota',
+  'lumen.adminNotifications.confirmFailure':
+    'Uložené nastavenia oznámení sa nepodarilo overiť. Skúste to znova.',
+  'lumen.adminNotifications.sendTest': 'Odoslať test cez {channel}',
+  'lumen.adminNotifications.testDeliveryWebPush':
+    'Na doručenie testovacieho oznámenia potrebujete prehliadač, ktorý je vo vašom účte prihlásený na odber oznámení Web Push.',
+  'lumen.adminNotifications.title': 'Oznámenia inštancie',
+  'lumen.adminNotifications.unknownChannel': 'Neznámy kanál oznámení.',
+  'lumen.adminNotifications.validJson': 'Zadajte platné údaje vo formáte JSON.',
+  'lumen.adminProwlarr.assignedCount':
+    '{category} · počet priradených: {count}',
+  'lumen.adminProwlarr.availableCategories': 'Dostupné kategórie v Prowlarr',
+  'lumen.adminProwlarr.backToYou': 'Správa',
+  'lumen.adminProwlarr.categoryIdsLabel': 'ID kategórií pre {category}',
+  'lumen.adminProwlarr.connectionHeading': 'Pripojenie',
+  'lumen.adminProwlarr.connectionTested':
+    'Pripojenie k Prowlarr bolo otestované.',
+  'lumen.adminProwlarr.coverageSummary':
+    'Vyhľadávať sa dá v {enabled} z {total} indexerov.',
+  'lumen.adminProwlarr.disabled': 'Vypnuté',
+  'lumen.adminProwlarr.indexer': 'Indexer {id}',
+  'lumen.adminProwlarr.indexerCount': 'Počet indexerov: {count}',
+  'lumen.adminProwlarr.invalidSettings':
+    'Skontrolujte port, limity vyhľadávania, ID kategórií a priradenie indexerov.',
+  'lumen.adminProwlarr.loadingIndexers': 'Načítavajú sa indexery…',
+  'lumen.adminProwlarr.loadingSettings': 'Načítavajú sa nastavenia Prowlarr…',
+  'lumen.adminProwlarr.savedApiKeyPlaceholder': 'Uložený kľúč',
+  'lumen.adminProwlarr.searchEnabled': 'Vyhľadávanie je povolené',
+  'lumen.adminProwlarr.searchLimitLabel': 'Limit vyhľadávania pre {indexer}',
+  'lumen.adminProwlarr.searchUnavailable': 'Vyhľadávanie nie je dostupné',
+  'lumen.adminProwlarr.version': 'Verzia {version}.',
+  'lumen.adminReaderDelivery.connected':
+    'Pripojenie k službe {provider} je aktívne. Počet nájdených políc: {count}.',
+  'lumen.adminReaderDelivery.discardChanges': 'Zahodiť zmeny',
+  'lumen.adminReaderDelivery.field.password': 'Heslo pre {provider}',
+  'lumen.adminReaderDelivery.bookorbitApiKey': 'Kľúč API pre BookOrbit',
+  'lumen.adminReaderDelivery.clearBookorbitApiKey':
+    'Odstrániť kľúč API pre BookOrbit',
+  'lumen.adminReaderDelivery.field.url': 'URL služby {provider}',
+  'lumen.adminReaderDelivery.field.username':
+    'Používateľské meno pre {provider}',
+  'lumen.adminReaderDelivery.items': 'Položky',
+  'lumen.adminReaderDelivery.keepShelf': 'Ponechať',
+  'lumen.adminReaderDelivery.koboCollection': 'Kolekcia Kobo',
+  'lumen.adminReaderDelivery.koboShelf': 'Polica Kobo',
+  'lumen.adminReaderDelivery.koboStatus.disabled': 'Vypnuté',
+  'lumen.adminReaderDelivery.koboStatus.error': 'Vyžaduje pozornosť',
+  'lumen.adminReaderDelivery.koboStatus.pending': 'Prebieha aktualizácia',
+  'lumen.adminReaderDelivery.koboStatus.ready': 'Pripravené',
+  'lumen.adminReaderDelivery.komgaReader': 'Čítačka komiksov Komga',
+  'lumen.adminReaderDelivery.loadSettingsFailure':
+    'Nepodarilo sa načítať nastavenia čítačky',
+  'lumen.adminReaderDelivery.loadShelvesFailure':
+    'Nepodarilo sa načítať spravované police čítačky',
+  'lumen.adminReaderDelivery.loadingSettings':
+    'Načítavajú sa nastavenia čítačky…',
+  'lumen.adminReaderDelivery.loadingShelves': 'Načítavajú sa police…',
+  'lumen.adminReaderDelivery.managedShelves': 'Spravované police čítačky',
+  'lumen.adminReaderDelivery.noShelves': 'Žiadne spravované police čítačky.',
+  'lumen.adminReaderDelivery.opdsCatalog': 'Katalóg OPDS služby {provider}',
+  'lumen.adminReaderDelivery.pageTitle': 'Doručovanie do čítačiek',
+  'lumen.adminReaderDelivery.preferences': 'Predvoľby doručovania',
+  'lumen.adminReaderDelivery.preferredApp': 'Preferovaná aplikácia na čítanie',
+  'lumen.adminReaderDelivery.previewMatches': 'Zobraziť náhľad zhôd',
+  'lumen.adminReaderDelivery.private': 'Súkromné',
+  'lumen.adminReaderDelivery.removeSavedCredentials':
+    'Odstrániť uložené prihlasovacie údaje služby {provider}',
+  'lumen.adminReaderDelivery.removeShelf': 'Odstrániť policu',
+  'lumen.adminReaderDelivery.removeShelfConfirmFailure':
+    'Nepodarilo sa overiť, či bola spravovaná polica odstránená. Nechajte toto okno otvorené a skúste to znova.',
+  'lumen.adminReaderDelivery.removeShelfBody':
+    'Polica sa z čítačky odstráni. Súbory v knižnici zostanú zachované.',
+  'lumen.adminReaderDelivery.removeShelfTitle': 'Odstrániť {name}?',
+  'lumen.adminReaderDelivery.removeShelfWithKobo':
+    'Polica sa z čítačky odstráni spolu s príslušnou kolekciou Kobo. Súbory v knižnici zostanú zachované.',
+  'lumen.adminReaderDelivery.saveFailure':
+    'Nepodarilo sa uložiť nastavenia čítačky.',
+  'lumen.adminReaderDelivery.saveSettings': 'Uložiť nastavenia čítačky',
+  'lumen.adminReaderDelivery.savedCredential': 'Uložený prihlasovací údaj',
+  'lumen.adminReaderDelivery.settingsSaved': 'Nastavenia čítačky boli uložené.',
+  'lumen.adminReaderDelivery.shared': 'Zdieľané',
+  'lumen.adminReaderDelivery.status.error': 'Vyžaduje pozornosť',
+  'lumen.adminReaderDelivery.status.pending': 'Prebieha aktualizácia',
+  'lumen.adminReaderDelivery.status.ready': 'Pripravené',
+  'lumen.adminReaderDelivery.testGroupingAccess':
+    'Overiť prístup k zoskupeniam v službe {provider}',
+  'lumen.adminReaders.actionFailed':
+    'Akciu v službe {service} sa nepodarilo dokončiť.',
+  'lumen.adminReaders.apiKey': 'Kľúč API',
+  'lumen.adminReaders.audiobookLibrary': 'Knižnica audiokníh',
+  'lumen.adminReaders.basePath': 'Základná cesta',
+  'lumen.adminReaders.chooseLibrary': 'Vybrať knižnicu',
+  'lumen.adminReaders.confirmDisconnect': 'Odpojiť službu {service}?',
+  'lumen.adminReaders.confirmDisconnectAudiobookshelf':
+    'Odpojiť službu {service}? Odstránia sa informácie o dostupnosti a odkazy na prehrávanie z tejto knižnice.',
+  'lumen.adminReaders.confirmDisconnectButton': 'Potvrdiť odpojenie',
+  'lumen.adminReaders.connection': 'Pripojenie k službe {service}',
+  'lumen.adminReaders.connectionVerified':
+    'Pripojenie k službe {service} bolo overené.',
+  'lumen.adminReaders.disconnect': 'Odpojiť',
+  'lumen.adminReaders.disconnected': 'Služba {service} bola odpojená.',
+  'lumen.adminReaders.enableLibraryScan': 'Povoliť skenovanie knižnice',
+  'lumen.adminReaders.externalUrl': 'Externá URL',
+  'lumen.adminReaders.hostname': 'Názov hostiteľa',
+  'lumen.adminReaders.keepConnection': 'Ponechať pripojenie',
+  'lumen.adminReaders.loadFailed':
+    'Nepodarilo sa načítať pripojenie k službe {service}.',
+  'lumen.adminReaders.loadFailureTitle':
+    'Nepodarilo sa načítať nastavenia služby {service}',
+  'lumen.adminReaders.loading': 'Načítavajú sa nastavenia služby {service}…',
+  'lumen.adminReaders.noCompatibleLibraries':
+    'Nenašli sa žiadne kompatibilné knižnice.',
+  'lumen.adminReaders.port': 'Port',
+  'lumen.adminReaders.saveChanges': 'Uložiť zmeny',
+  'lumen.adminReaders.savedKey': 'Uložený kľúč',
+  'lumen.adminReaders.selectLibraryToScan':
+    'Vyberte knižnicu audiokníh, ktorá sa má skenovať.',
+  'lumen.adminReaders.serviceName': 'Názov služby',
+  'lumen.adminReaders.settingsSaved':
+    'Nastavenia služby {service} boli uložené.',
+  'lumen.adminReaders.testConnection': 'Otestovať pripojenie',
+  'lumen.adminReaders.testToLoadLibraries':
+    'Otestujte pripojenie, aby sa načítali knižnice audiokníh.',
+  'lumen.adminReaders.title': 'Nastavenia služby {service}',
+  'lumen.adminReaders.useHttps': 'Použiť HTTPS',
+  'lumen.adminRecognition.apiKey': 'Kľúč API',
+  'lumen.adminRecognition.baseUrl': 'Základná URL',
+  'lumen.adminRecognition.discardChanges': 'Zahodiť zmeny',
+  'lumen.adminRecognition.enabled': 'Povoliť vytváranie žiadostí zdieľaním',
+  'lumen.adminRecognition.externalConsent':
+    'Povoliť odosielanie nahratých obrázkov tomuto poskytovateľovi',
+  'lumen.adminRecognition.loadFailureTitle':
+    'Nepodarilo sa načítať nastavenia rozpoznávania',
+  'lumen.adminRecognition.loading': 'Načítavajú sa nastavenia rozpoznávania…',
+  'lumen.adminRecognition.localOcr': 'Rozpoznávať text na obrázkoch lokálne',
+  'lumen.adminRecognition.maxImage': 'Maximálna veľkosť obrázka (MiB)',
+  'lumen.adminRecognition.modelId': 'ID modelu',
+  'lumen.adminRecognition.ocrAvailable': 'Tesseract je dostupný.',
+  'lumen.adminRecognition.ocrUnavailable': 'Tesseract nie je dostupný.',
+  'lumen.adminRecognition.pageTitle': 'Zdieľanie a rozpoznávanie obrázkov',
+  'lumen.adminRecognition.provider': 'Poskytovateľ rozpoznávania obrázkov',
+  'lumen.adminRecognition.provider.off': 'Vypnuté (iba lokálne)',
+  'lumen.adminRecognition.provider.openai': 'Server kompatibilný s OpenAI',
+  'lumen.adminRecognition.removeSavedKey': 'Odstrániť uložený kľúč API',
+  'lumen.adminRecognition.saveChanges': 'Uložiť zmeny',
+  'lumen.adminRecognition.saveFailure':
+    'Nastavenia rozpoznávania sa nepodarilo uložiť.',
+  'lumen.adminRecognition.confirmFailure':
+    'Uložené nastavenia rozpoznávania sa nepodarilo overiť.',
+  'lumen.adminRecognition.savedCredential': 'Uložený',
+  'lumen.adminRecognition.sectionTitle': 'Žiadosť cez zdieľanie',
+  'lumen.adminRecognition.settingsSaved':
+    'Nastavenia rozpoznávania boli uložené.',
+  'lumen.adminSettings.adminsOnly': 'Len pre správcov',
+  'lumen.adminSettings.adminsOnlyHelp':
+    'Tieto nastavenia ovplyvnia Lumen pre všetkých používateľov.',
+  'lumen.adminSettings.allowChange': 'Používatelia môžu nastavenie zmeniť',
+  'lumen.adminSettings.alwaysOff': 'Vždy vypnuté',
+  'lumen.adminSettings.alwaysOn': 'Vždy zapnuté',
+  'lumen.adminSettings.audiobookshelfAddress': 'Adresa Audiobookshelf',
+  'lumen.adminSettings.audiobookshelfAddressHelp':
+    'Cieľ odkazu „Počúvať v Audiobookshelf“',
+  'lumen.adminSettings.brandingSection': 'Logo a ikona karty',
+  'lumen.adminSettings.checkStorage': 'Znova skontrolovať úložisko',
+  'lumen.adminSettings.composeMiddle': 'vedľa',
+  'lumen.adminSettings.composePrefix': 'Compose: vložte',
+  'lumen.adminSettings.composeSuffix':
+    ', s rovnakým odsadením. Nejde o premennú prostredia.',
+  'lumen.adminSettings.containerIdentity':
+    'SeerrNG beží s UID {uid} a GID {gid}.',
+  'lumen.adminSettings.copied': 'Súbor lumen-config.json bol skopírovaný',
+  'lumen.adminSettings.copy': 'Kopírovať',
+  'lumen.adminSettings.copyFailed':
+    'Kopírovanie sa nepodarilo. Namiesto toho označte text nižšie.',
+  'lumen.adminSettings.dark': 'Tmavý',
+  'lumen.adminSettings.defaultsSection': 'Predvolené nastavenia pre všetkých',
+  'lumen.adminSettings.device': 'Zariadenie',
+  'lumen.adminSettings.download': 'Stiahnuť lumen-config.json',
+  'lumen.adminSettings.draftRetained':
+    'Rozpracované zmeny tu počas kontroly zostanú.',
+  'lumen.adminSettings.fileReadFailed': 'Súbor sa nepodarilo načítať.',
+  'lumen.adminSettings.followSeerr': 'Podľa SeerrNG',
+  'lumen.adminSettings.fullSeerrAddress': 'Adresa plnej verzie SeerrNG',
+  'lumen.adminSettings.fullSeerrAddressHelp':
+    'Cieľ odkazu „Otvoriť plnú verziu SeerrNG“',
+  'lumen.adminSettings.iconManualHelp':
+    'PNG alebo SVG, napr. /branding/icon.png',
+  'lumen.adminSettings.iconUploadCompanion':
+    'Štvorcový obrázok PNG alebo SVG: nahrajte súbor alebo zadajte adresu, napr. /branding/icon.png',
+  'lumen.adminSettings.iconUploadEmbedded':
+    'Štvorcový obrázok PNG, JPEG alebo WebP: nahrajte súbor alebo zadajte adresu obrázka',
+  'lumen.adminSettings.imageDraftAdded':
+    'Obrázok bol pridaný k rozpracovaným zmenám.',
+  'lumen.adminSettings.imageSaveSuccess':
+    '{asset}: nahratie a uloženie pre všetkých prebehlo úspešne.',
+  'lumen.adminSettings.imageTooLarge':
+    'Vyberte obrázok s veľkosťou najviac 2 MB.',
+  'lumen.adminSettings.import': 'Importovať lumen-config.json',
+  'lumen.adminSettings.importLoaded':
+    'Konfigurácia sa načítala do rozpracovaných nastavení. Pred uložením ju skontrolujte.',
+  'lumen.adminSettings.importTooLarge':
+    'Vyberte konfiguračný súbor Lumen s veľkosťou najviac 64 KiB.',
+  'lumen.adminSettings.introApply':
+    'Používatelia uvidia zmenu pri ďalšom otvorení Lumenu. Voľby „Vždy zapnuté“ a „Vždy vypnuté“ nikto nemôže zmeniť na svojej stránke Vy. Ostatné voľby určujú len predvolené nastavenia.',
+  'lumen.adminSettings.introReadOnly':
+    'Ukladanie a nahrávanie vyžadujú úložisko s povoleným zápisom. Nastavenia si aj tak môžete stiahnuť.',
+  'lumen.adminSettings.introReady':
+    'Vyberte nastavenia pre všetkých a potom kliknite na',
+  'lumen.adminSettings.kavitaAddress': 'Adresa Kavita',
+  'lumen.adminSettings.kavitaAddressHelp':
+    'Adresa, na ktorú vedie odkaz „Čítať v Kavite“. Ak pole necháte prázdne, použije sa adresa Kavita zo SeerrNG',
+  'lumen.adminSettings.light': 'Svetlý',
+  'lumen.adminSettings.loadFailed':
+    'Aktuálne nastavenia sa nepodarilo načítať. Ukladanie a nahrávanie sú preto vypnuté, aby neprepísali nastavenia, ktoré sa na tejto stránke nenačítali.',
+  'lumen.adminSettings.loading': 'Načítavajú sa aktuálne nastavenia…',
+  'lumen.adminSettings.logo': 'Logo',
+  'lumen.adminSettings.logoAddress': 'Adresa loga',
+  'lumen.adminSettings.logoManualHelp':
+    'Štvorcový obrázok, napr. /branding/logo.png (pripojte priečinok s grafikou), alebo adresa https',
+  'lumen.adminSettings.logoPreview': 'Náhľad loga',
+  'lumen.adminSettings.logoShape': 'Tvar loga',
+  'lumen.adminSettings.logoShapeHelp':
+    'Určuje, ako sa logo zobrazí vedľa názvu. Voľba „Bez úprav“ zachová priehľadnosť aj pôvodnú šírku a logo neoreže.',
+  'lumen.adminSettings.logoUploadHelp':
+    'Nahrajte štvorcový obrázok alebo zadajte jeho adresu, napr. /branding/logo.png alebo https://…',
+  'lumen.adminSettings.mediaServer': 'Mediálny server',
+  'lumen.adminSettings.mediaServerHelp':
+    'Určuje názov vo všetkých popisoch aj na prihlasovacom tlačidle. SeerrNG uvádza {server}.',
+  'lumen.adminSettings.mediaServerName': 'Názov mediálneho servera',
+  'lumen.adminSettings.mediaServerNameHelp':
+    'Nahradí názov „{product}“ všade: v textoch „Na …“ a „Pozerať na …“, vo filtroch aj pri prihlasovaní. Ak pole necháte prázdne, názov sa nezmení.',
+  'lumen.adminSettings.missingBrandingPrefix': 'Nahrajte súvisiaci súbor',
+  'lumen.adminSettings.missingBrandingSuffix':
+    'vo formáte PNG, JPEG alebo WebP ešte pred uložením.',
+  'lumen.adminSettings.name': 'Názov',
+  'lumen.adminSettings.nameHelp':
+    'Zobrazuje sa vedľa loga a na karte prehliadača. Ak pole necháte prázdne, text sa skryje.',
+  'lumen.adminSettings.offCanChange': 'Vypnuté (používatelia to môžu zapnúť)',
+  'lumen.adminSettings.onCanChange': 'Zapnuté (používatelia to môžu vypnúť)',
+  'lumen.adminSettings.preview': 'Náhľad',
+  'lumen.adminSettings.requestDefaultsLink': 'Predvolené nastavenia žiadostí',
+  'lumen.adminSettings.requestSettingsHelp':
+    'Tieto nastavenia servera SeerrNG platia pre všetkých.',
+  'lumen.adminSettings.requestSettingsSummary':
+    '4K, neúplné seriály a pravidlá pre epizódy',
+  'lumen.adminSettings.requestSettingsTitle':
+    'Nastavenia žiadostí pre túto inštanciu',
+  'lumen.adminSettings.reading': 'Číta sa súbor…',
+  'lumen.adminSettings.saveFailed': 'Uloženie sa nepodarilo',
+  'lumen.adminSettings.saveForEveryone': 'Uložiť pre všetkých',
+  'lumen.adminSettings.saveLoadTitle':
+    'Ukladať sa dá až po načítaní aktuálnych nastavení. Pozrite si správu vyššie.',
+  'lumen.adminSettings.saveStorageTitle':
+    'Ukladanie vyžaduje úložisko s povoleným zápisom. Pozrite si správu o úložisku vyššie.',
+  'lumen.adminSettings.saveSuccess':
+    'Uložené. Zmeny sa všetkým prejavia pri ďalšom otvorení Lumenu.',
+  'lumen.adminSettings.saving': 'Ukladá sa…',
+  'lumen.adminSettings.shape.asUploaded': 'Bez úprav',
+  'lumen.adminSettings.shape.circle': 'Kruh',
+  'lumen.adminSettings.shape.roundedSquare': 'Zaoblený štvorec',
+  'lumen.adminSettings.signInButtons': 'Tlačidlá (Pokračovať cez …)',
+  'lumen.adminSettings.signInForm': 'Formulár s používateľským menom a heslom',
+  'lumen.adminSettings.signInHelp':
+    'Pri Jellyfin a Emby sa polia na používateľské meno a heslo zobrazia hneď, bez názvu mediálneho servera. Pri použití tlačidiel sa na každom zariadení otvorí naposledy použitý spôsob prihlásenia.',
+  'lumen.adminSettings.signInPage': 'Prihlasovacia stránka',
+  'lumen.adminSettings.showFullSeerrHelp':
+    'Na prihlasovacej stránke zobrazí tlačidlo, ktoré otvorí plné rozhranie SeerrNG. Ak túto možnosť vypnete, používatelia zostanú v Lumene.',
+  'lumen.adminSettings.showFullSeerr':
+    'Zobraziť tlačidlo „Otvoriť plné rozhranie SeerrNG“',
+  'lumen.adminSettings.signInSection': 'Prihlásenie a mediálny server',
+  'lumen.adminSettings.storageIncluded':
+    'Lumen integrovaný v SeerrNG nemôže uložiť nastavenia. Skontrolujte, či sa dá zapisovať do konfiguračného zväzku SeerrNG.',
+  'lumen.adminSettings.storageMissing':
+    'Ak chcete ukladať a nahrávať, pripojte priečinok hostiteľa s povoleným zápisom do /lumen-data.',
+  'lumen.adminSettings.storageReadOnly':
+    'Lumen nemôže zapisovať do /lumen-data. Pripojte ho v režime čítania aj zápisu a nastavte vlastníka a skupinu priečinka na hostiteľovi podľa UID:GID {uid}:{gid}.',
+  'lumen.adminSettings.storageUnknown':
+    'Úložisko Lumenu sa nepodarilo skontrolovať. Pozrite si protokoly kontajnera a skúste to znova.',
+  'lumen.adminSettings.switch.books': 'Zobrazovať knihy a audioknihy',
+  'lumen.adminSettings.switch.narrators': 'Výber interpretov audiokníh',
+  'lumen.adminSettings.switch.quickRequest': 'Rýchla žiadosť priamo z plagátu',
+  'lumen.adminSettings.switch.requestOptions':
+    'Správcovia pri rýchlych žiadostiach vyberajú server a priečinok',
+  'lumen.adminSettings.switch.wholeSeries': 'Predvolene žiadať o celý seriál',
+  'lumen.adminSettings.tabIcon': 'Ikona karty',
+  'lumen.adminSettings.tabIconAddress': 'Adresa ikony karty',
+  'lumen.adminSettings.theme': 'Motív',
+  'lumen.adminSettings.title': 'Používateľské prostredie',
+  'lumen.adminSettings.tryAgain': 'Skúsiť znova',
+  'lumen.adminSettings.upload': 'Nahrať',
+  'lumen.adminSettings.uploadFailed': 'Nahrávanie sa nepodarilo',
+  'lumen.adminSettings.uploadLogo': 'Nahrať logo',
+  'lumen.adminSettings.uploadTabIcon': 'Nahrať ikonu karty',
+  'lumen.adminSettings.uploadUnavailable':
+    'Na nahrávanie potrebujete úložisko s povoleným zápisom a aktuálne nastavenia. Pozrite si správu vyššie.',
+  'lumen.adminSettings.uploading': 'Nahráva sa…',
+  'lumen.adminSettings.you': 'Vy',
+  'lumen.adminSwipe.pageTitle': 'Nastavenia potiahnutia',
+  'lumen.adminUrlConnection.actionFailure':
+    'Akciu pre {provider} sa nepodarilo dokončiť.',
+  'lumen.adminUrlConnection.apiKey': 'Kľúč API',
+  'lumen.adminUrlConnection.confirmDisconnect': 'Potvrdiť odpojenie',
+  'lumen.adminUrlConnection.connectionVerified':
+    'Pripojenie k {provider} bolo overené.',
+  'lumen.adminUrlConnection.disconnect': 'Odpojiť',
+  'lumen.adminUrlConnection.disconnectConfirm': 'Odpojiť {provider}?',
+  'lumen.adminUrlConnection.disconnectWithScans':
+    'Odpojiť {provider} a zastaviť ďalšie skenovanie knižnice?',
+  'lumen.adminUrlConnection.disconnected':
+    'Pripojenie k {provider} bolo ukončené.',
+  'lumen.adminUrlConnection.enableLibraryScan': 'Povoliť skenovanie knižnice',
+  'lumen.adminUrlConnection.keepConnection': 'Ponechať pripojenie',
+  'lumen.adminUrlConnection.loadFailure':
+    'Nepodarilo sa načítať pripojenie k službe {provider}.',
+  'lumen.adminUrlConnection.loadFailureTitle':
+    'Nastavenia služby {provider} sa nepodarilo načítať',
+  'lumen.adminUrlConnection.loading':
+    'Načítavajú sa nastavenia služby {provider}…',
+  'lumen.adminUrlConnection.pageTitle': 'Nastavenia služby {provider}',
+  'lumen.adminUrlConnection.password': 'Heslo',
+  'lumen.adminUrlConnection.saveChanges': 'Uložiť zmeny',
+  'lumen.adminUrlConnection.savedCredential': 'Uložený prihlasovací údaj',
+  'lumen.adminUrlConnection.sectionTitle': 'Pripojenie k službe {provider}',
+  'lumen.adminUrlConnection.serverUrl': 'URL servera',
+  'lumen.adminUrlConnection.settingsSaved':
+    'Nastavenia služby {provider} boli uložené.',
+  'lumen.adminUrlConnection.testConnection': 'Otestovať pripojenie',
+  'lumen.adminUrlConnection.username': 'Používateľské meno',
+  'lumen.adminUsers.allUsers': 'Všetci používatelia',
+  'lumen.adminUsers.ascending': 'Vzostupne',
+  'lumen.adminUsers.backToAccount': 'Správa',
+  'lumen.adminUsers.cancel': 'Zrušiť',
+  'lumen.adminUsers.createFailure': 'Účet sa nepodarilo vytvoriť.',
+  'lumen.adminUsers.createConfirmFailure':
+    'Server nepotvrdil vytvorenie účtu. Nechajte tento formulár otvorený a skúste to znova.',
+  'lumen.adminUsers.createLocalUser': 'Vytvoriť lokálneho používateľa',
+  'lumen.adminUsers.createUser': 'Vytvoriť používateľa',
+  'lumen.adminUsers.created': 'Účet {name} bol vytvorený.',
+  'lumen.adminUsers.creating': 'Vytvára sa…',
+  'lumen.adminUsers.deleteFailure': 'Účet sa nepodarilo odstrániť.',
+  'lumen.adminUsers.deleteConfirmFailure':
+    'Server nepotvrdil odstránenie tohto účtu. Nechajte toto okno otvorené a skúste to znova.',
+  'lumen.adminUsers.deleteTitle': 'Odstrániť účet {name}?',
+  'lumen.adminUsers.deleteUser': 'Odstrániť používateľa',
+  'lumen.adminUsers.deleteWarning':
+    'Účet aj história jeho žiadostí sa natrvalo odstránia.',
+  'lumen.adminUsers.deleted': 'Účet {name} bol odstránený.',
+  'lumen.adminUsers.descending': 'Zostupne',
+  'lumen.adminUsers.editProfile': 'Upraviť profil',
+  'lumen.adminUsers.email': 'E-mail',
+  'lumen.adminUsers.emailRequired': 'Zadajte e-mailovú adresu.',
+  'lumen.adminUsers.emailSetupLink':
+    'Poslať e-mailom odkaz na nastavenie hesla',
+  'lumen.adminUsers.empty': 'Vyhľadávaniu nezodpovedá žiadny používateľ.',
+  'lumen.adminUsers.episodeQueue': 'Front epizód',
+  'lumen.adminUsers.importUsers':
+    'Importovať používateľov zo služby {provider}',
+  'lumen.adminUsers.invalidUserId': 'Neplatné ID používateľa.',
+  'lumen.adminUsers.keepUser': 'Ponechať používateľa',
+  'lumen.adminUsers.linkedAccounts': 'Prepojené účty',
+  'lumen.adminUsers.loading': 'Načítavajú sa používatelia…',
+  'lumen.adminUsers.manage': 'Spravovať',
+  'lumen.adminUsers.manageUser': 'Spravovať používateľa {name}',
+  'lumen.adminUsers.maturityLimits': 'Vekové obmedzenia',
+  'lumen.adminUsers.mediaCategories': 'Kategórie médií',
+  'lumen.adminUsers.nextPage': 'Nasledujúca strana',
+  'lumen.adminUsers.notificationSettings': 'Nastavenia upozornení',
+  'lumen.adminUsers.notificationsLoading':
+    'Načítavajú sa nastavenia upozornení…',
+  'lumen.adminUsers.page': 'Strana {page}',
+  'lumen.adminUsers.password': 'Heslo',
+  'lumen.adminUsers.permissions': 'Oprávnenia',
+  'lumen.adminUsers.previousPage': 'Predchádzajúca strana',
+  'lumen.adminUsers.profile': 'profil',
+  'lumen.adminUsers.profileLoading': 'Načítava sa profil…',
+  'lumen.adminUsers.profileSaveFailure': 'Profil sa nepodarilo uložiť.',
+  'lumen.adminUsers.profileSaved': 'Profil bol uložený.',
+  'lumen.adminUsers.refresh': 'Obnoviť',
+  'lumen.adminUsers.requestCount': 'Počet žiadostí: {count}',
+  'lumen.adminUsers.requestCount.zero': '{count} žiadostí',
+  'lumen.adminUsers.requestCount.one': '{count} žiadosť',
+  'lumen.adminUsers.requestCount.two': '{count} žiadosti',
+  'lumen.adminUsers.requestCount.few': '{count} žiadosti',
+  'lumen.adminUsers.requestCount.many': '{count} žiadosti',
+  'lumen.adminUsers.requestCount.other': '{count} žiadostí',
+  'lumen.adminUsers.requestQuotas': 'Limity žiadostí',
+  'lumen.adminUsers.requests': 'Žiadosti',
+  'lumen.adminUsers.role.administrator': 'Administrátor',
+  'lumen.adminUsers.role.member': 'Člen',
+  'lumen.adminUsers.role.owner': 'Vlastník',
+  'lumen.adminUsers.role.userManager': 'Správca používateľov',
+  'lumen.adminUsers.saveProfile': 'Uložiť profil',
+  'lumen.adminUsers.search': 'Hľadať',
+  'lumen.adminUsers.searchUsers': 'Hľadať používateľov',
+  'lumen.adminUsers.setLocalPassword': 'Nastaviť lokálne heslo',
+  'lumen.adminUsers.setupLinkRequirement':
+    'Odkazy na nastavenie vyžadujú URL aplikácie a e-mailové upozornenia.',
+  'lumen.adminUsers.signInLinks': 'Prihlasovacie odkazy',
+  'lumen.adminUsers.sort.created': 'Dátum pridania',
+  'lumen.adminUsers.sort.displayname': 'Meno',
+  'lumen.adminUsers.sort.requests': 'Počet žiadostí',
+  'lumen.adminUsers.sort.role': 'Rola',
+  'lumen.adminUsers.sort.updated': 'Posledná aktualizácia',
+  'lumen.adminUsers.sort.usertype': 'Typ účtu',
+  'lumen.adminUsers.sortBy': 'Zoradiť podľa',
+  'lumen.adminUsers.sortDirection': 'Smer zoradenia',
+  'lumen.adminUsers.title': 'Používatelia',
+  'lumen.adminUsers.tvRequestAccess': 'Právo žiadať o seriály',
+  'lumen.adminUsers.username': 'Používateľské meno',
+  'lumen.adminUsers.usernameRequired': 'Zadajte používateľské meno.',
+  'lumen.adminUsers.users': 'používatelia',
+  'lumen.adminUsers.viewRequests': 'Zobraziť žiadosti používateľa {name}',
+  'lumen.adminUsers.viewWatchlist':
+    'Zobraziť zoznam na pozretie používateľa {name}',
+  'lumen.adminUsers.watchlist': 'Zoznam na pozretie',
+  'lumen.associations.allRelationships': 'Všetky súvislosti',
+  'lumen.associations.backToDetails': 'Späť na podrobnosti',
+  'lumen.associations.collectionPartial':
+    'Niektoré položky kolekcie sa nepodarilo skontrolovať. Skúste to znova.',
+  'lumen.associations.collectionPartialTitle':
+    'Niektoré súvislosti sa nepodarilo načítať.',
+  'lumen.associations.collectionTitle': 'Súvislosti v kolekcii',
+  'lumen.associations.collectionWhat': 'súvislosti v kolekcii',
+  'lumen.associations.edge.recommended': 'Odporúčané',
+  'lumen.associations.edge.sharedGenre': 'Spoločné žánre',
+  'lumen.associations.edge.sharedPerson': 'Spoločné osobnosti',
+  'lumen.associations.edge.similar': 'Podobné',
+  'lumen.associations.empty': 'Nenašli sa žiadne súvislosti.',
+  'lumen.associations.graph': 'Graf',
+  'lumen.associations.graphFor': 'Súvislosti pre titul {title}',
+  'lumen.associations.graphRegion': 'Graf súvislostí',
+  'lumen.associations.invalidTitle': 'Neplatný názov súvislosti.',
+  'lumen.associations.list': 'Zoznam',
+  'lumen.associations.loadError':
+    'Súvislosti sa nepodarilo načítať. Skúste to znova.',
+  'lumen.associations.loadFailed': 'Súvislosti sa nepodarilo načítať',
+  'lumen.associations.loading': 'Načítavajú sa súvislosti…',
+  'lumen.associations.reason.alsoByAuthor':
+    'Ďalšie dielo od autora {authorName}',
+  'lumen.associations.reason.nearbyListenerOverlap':
+    'Spoloční poslucháči v okolí',
+  'lumen.associations.reason.oftenRecommended':
+    'Často sa odporúča spolu s týmto titulom',
+  'lumen.associations.reason.personAlsoMakesMusic':
+    '{personName} tvorí aj hudbu',
+  'lumen.associations.reason.personAppearsInThis':
+    'V tomto titule účinkuje {personName}',
+  'lumen.associations.reason.personConnectedToThis':
+    '{personName} má súvis s týmto titulom',
+  'lumen.associations.reason.personScoredThis':
+    'Hudbu k tomuto titulu zložil(a) {personName}',
+  'lumen.associations.reason.personWorkedOnSound':
+    'Na zvuku sa podieľal(a) {personName}',
+  'lumen.associations.reason.personWorkedOnThis':
+    'Na tomto titule sa podieľal(a) {personName}',
+  'lumen.associations.reason.sameAuthor': 'Rovnaký autor',
+  'lumen.associations.reason.sharesGenre': 'Spoločný žáner: {genre}',
+  'lumen.associations.reason.similarArtist': 'Podobný interpret',
+  'lumen.associations.reason.similarToneAudience':
+    'Podobné ladenie a cieľové publikum',
+  'lumen.associations.relationship': 'Súvislosť',
+  'lumen.associations.selectNode':
+    'Vyberte uzol a zistite, prečo súvisí s titulom.',
+  'lumen.associations.title': 'Súvislosti',
+  'lumen.associations.titleFor': 'Súvislosti pre titul „{title}“',
+  'lumen.associations.view': 'Zobrazenie súvislostí',
+  'lumen.associations.what': 'súvislosti',
+  'lumen.automaticBlocklist.confirmFailure':
+    'Nepodarilo sa overiť uložené nastavenia skrytých titulov.',
+  'lumen.automaticBlocklist.findKeywords':
+    'Vyhľadať kľúčové slová na skrývanie',
+  'lumen.automaticBlocklist.genreId': 'Žáner č. {id}',
+  'lumen.automaticBlocklist.genres': 'žánre',
+  'lumen.automaticBlocklist.keywordHelp':
+    'Zadajte najviac 100 identifikátorov oddelených čiarkami.',
+  'lumen.automaticBlocklist.keywordSearch':
+    'Vyhľadať kľúčové slová na skrývanie',
+  'lumen.automaticBlocklist.keywords':
+    'ID kľúčových slov TMDB na skrývanie titulov',
+  'lumen.automaticBlocklist.loading':
+    'Načítavajú sa nastavenia automatického skrývania titulov…',
+  'lumen.automaticBlocklist.movieGenres': 'Filmové žánre na skrývanie',
+  'lumen.automaticBlocklist.pageLimit':
+    'Limit strán na jednu značku alebo žáner pri skrývaní',
+  'lumen.automaticBlocklist.pageLimitHelp': 'Zadajte celé číslo od 0 do 250.',
+  'lumen.automaticBlocklist.save': 'Uložiť nastavenia automatického skrývania',
+  'lumen.automaticBlocklist.saveFailure':
+    'Nepodarilo sa uložiť nastavenia automatického skrývania titulov.',
+  'lumen.automaticBlocklist.saved':
+    'Nastavenia automatického skrývania titulov sa uložili.',
+  'lumen.automaticBlocklist.settings':
+    'nastavenia automatického skrývania titulov',
+  'lumen.automaticBlocklist.title': 'Automatické skrývanie titulov',
+  'lumen.automaticBlocklist.tvGenres': 'Seriálové žánre na skrývanie',
+  'lumen.blocklist.action.add': 'Pridať medzi skryté tituly',
+  'lumen.blocklist.action.addBody':
+    'Nové žiadosti o titul „{title}“ budú zablokované.',
+  'lumen.blocklist.action.addQuestion': 'Pridať medzi skryté tituly?',
+  'lumen.blocklist.action.added': 'Titul bol pridaný medzi skryté tituly.',
+  'lumen.blocklist.action.changeUnconfirmed':
+    'Zmenu v zozname skrytých titulov sa nepodarilo overiť. Údaje o titule sa znova načítajú.',
+  'lumen.blocklist.action.fallbackTitle': 'Tento titul',
+  'lumen.blocklist.action.remove': 'Odstrániť zo skrytých titulov',
+  'lumen.blocklist.action.removeBody':
+    'Po odstránení zo skrytých titulov bude možné znova požiadať o titul „{title}“.',
+  'lumen.blocklist.action.removeQuestion': 'Odstrániť zo skrytých titulov?',
+  'lumen.blocklist.action.removed': 'Titul bol odstránený zo skrytých titulov.',
+  'lumen.blocklist.action.retryCheck': 'Znova skontrolovať skryté tituly',
+  'lumen.blocklist.confirmRemove': 'Odstrániť zo skrytých titulov',
+  'lumen.blocklist.label.filter': 'Zdroj',
+  'lumen.blocklist.label.mediaType': 'Typ média',
+  'lumen.blocklist.label.sort': 'Zoradiť podľa',
+  'lumen.blocklist.label.sortDirection': 'Smer zoradenia',
+  'lumen.blocklist.label.timeFrame': 'Obdobie',
+  'lumen.blocklist.loading': 'Načítavajú sa skryté tituly…',
+  'lumen.blocklist.media.book': 'Kniha',
+  'lumen.blocklist.media.comic': 'Komiks',
+  'lumen.blocklist.media.magazine': 'Časopis',
+  'lumen.blocklist.media.movie': 'Film',
+  'lumen.blocklist.media.music': 'Hudba',
+  'lumen.blocklist.media.tv': 'Seriál',
+  'lumen.blocklist.nextPage': 'Nasledujúca strana',
+  'lumen.blocklist.noMatches':
+    'Tomuto zobrazeniu nezodpovedajú žiadne položky.',
+  'lumen.blocklist.option.filter.all': 'Všetky zdroje',
+  'lumen.blocklist.option.filter.blocklistedGenres': 'Automaticky podľa žánrov',
+  'lumen.blocklist.option.filter.blocklistedTags': 'Automaticky podľa štítkov',
+  'lumen.blocklist.option.filter.manual': 'Ručne',
+  'lumen.blocklist.option.mediaType.all': 'Všetky médiá',
+  'lumen.blocklist.option.mediaType.book': 'Kniha',
+  'lumen.blocklist.option.mediaType.comic': 'Komiks',
+  'lumen.blocklist.option.mediaType.magazine': 'Časopis',
+  'lumen.blocklist.option.mediaType.movie': 'Film',
+  'lumen.blocklist.option.mediaType.music': 'Hudba',
+  'lumen.blocklist.option.mediaType.tv': 'Seriál',
+  'lumen.blocklist.option.sort.date': 'Dátum pridania',
+  'lumen.blocklist.option.sort.mediaType': 'Typ média',
+  'lumen.blocklist.option.sort.title': 'Názov',
+  'lumen.blocklist.option.sortDirection.asc': 'Vzostupne',
+  'lumen.blocklist.option.sortDirection.desc': 'Zostupne',
+  'lumen.blocklist.option.timeFrame.14d': 'Posledných 14 dní',
+  'lumen.blocklist.option.timeFrame.30d': 'Posledných 30 dní',
+  'lumen.blocklist.option.timeFrame.6m': 'Posledných 6 mesiacov',
+  'lumen.blocklist.option.timeFrame.7d': 'Posledných 7 dní',
+  'lumen.blocklist.option.timeFrame.all': 'Bez časového obmedzenia',
+  'lumen.blocklist.page': 'Strana {page}',
+  'lumen.blocklist.pages': 'Strany zoznamu skrytých titulov',
+  'lumen.blocklist.previousPage': 'Predchádzajúca strana',
+  'lumen.blocklist.removalUnconfirmed':
+    'Odstránenie sa nepodarilo potvrdiť. Pred ďalším pokusom skontrolujte zoznam skrytých titulov.',
+  'lumen.blocklist.remove': 'Odstrániť',
+  'lumen.blocklist.removeBody':
+    'Po odstránení môžete o tento titul znova požiadať.',
+  'lumen.blocklist.removeBodyTitle':
+    'Po odstránení zo zoznamu môžete o „{title}“ znova požiadať.',
+  'lumen.blocklist.removeEntry': 'Odstrániť {title} zo skrytých titulov',
+  'lumen.blocklist.removeQuestion': 'Odstrániť zo skrytých titulov?',
+  'lumen.blocklist.removed': 'Odstránené zo skrytých titulov.',
+  'lumen.blocklist.search': 'Hľadať',
+  'lumen.blocklist.searchLabel': 'Hľadať v skrytých tituloch',
+  'lumen.blocklist.searchPlaceholder': 'Hľadať v skrytých tituloch',
+  'lumen.blocklist.serviceName': 'Skryté tituly',
+  'lumen.blocklist.source.genres': 'Automaticky podľa žánrov',
+  'lumen.blocklist.source.manual': 'Ručne',
+  'lumen.blocklist.source.tags': 'Automaticky podľa značiek',
+  'lumen.blocklist.title': 'Skryté tituly',
+  'lumen.bookDetail.allNarrationsOwned':
+    'Všetky nahrávky, o ktoré možno požiadať, už sú v knižnici alebo na ceste.',
+  'lumen.bookDetail.anyEnglishNarrator': 'Ľubovoľný interpret v angličtine',
+  'lumen.bookDetail.approveFailed': 'Žiadosť sa nepodarilo schváliť',
+  'lumen.bookDetail.approveRequest': 'Schváliť žiadosť',
+  'lumen.bookDetail.approving': 'Schvaľuje sa…',
+  'lumen.bookDetail.audiobook': 'Audiokniha',
+  'lumen.bookDetail.audiobookOnly':
+    'ChaptarrNG eviduje túto knihu iba ako audioknihu.',
+  'lumen.bookDetail.bestUnabridgedRecording':
+    'Pridáme najlepšiu dostupnú neskrátenú nahrávku.',
+  'lumen.bookDetail.blocklisted': 'Skrytý titul',
+  'lumen.bookDetail.cannotRequestYet': 'Zatiaľ sa nedá požiadať',
+  'lumen.bookDetail.chooseAdditionalNarrator':
+    'Túto audioknihu už máte. Vyberte iného interpreta a jeho nahrávku pridáme ako samostatnú verziu. Nič z toho, čo už máte, sa nenahradí.',
+  'lumen.bookDetail.chooseNarrator': 'Vyberte interpreta',
+  'lumen.bookDetail.detailsUnknown': 'Podrobnosti nie sú známe',
+  'lumen.bookDetail.ebook': 'E-kniha',
+  'lumen.bookDetail.ebookFormatHelp': 'EPUB, kompatibilný s Kindle',
+  'lumen.bookDetail.ebookInAudiobookshelf':
+    'E-knihu dostanete v aplikácii Audiobookshelf vo formáte EPUB. Môžete ju rovno čítať alebo odoslať do svojho Kindle.',
+  'lumen.bookDetail.englishRecordingOne': '{count} nahrávka v angličtine',
+  'lumen.bookDetail.englishRecordings': 'Počet nahrávok v angličtine: {count}',
+  'lumen.bookDetail.fastestRecording':
+    'Najrýchlejšia možnosť. Pridáme najlepšiu verziu, akú nájdeme.',
+  'lumen.bookDetail.firstPublished': 'Prvé vydanie',
+  'lumen.bookDetail.followNewReleases': 'Sledovať nové vydania',
+  'lumen.bookDetail.fullCast': 'Plné herecké obsadenie',
+  'lumen.bookDetail.inYourLibrary': 'Vo vašej knižnici',
+  'lumen.bookDetail.listenDuration': 'Dĺžka počúvania: {duration}',
+  'lumen.bookDetail.listenInAudiobookshelf':
+    'Počúvať v aplikácii Audiobookshelf',
+  'lumen.bookDetail.listeningTime': 'Dĺžka počúvania',
+  'lumen.bookDetail.lookingUpRecordings': 'Vyhľadávajú sa nahrávky…',
+  'lumen.bookDetail.narrationCount': 'Počet nahrávok: {count}{duration}',
+  'lumen.bookDetail.narrationCountOne': '{count} nahrávka{duration}',
+  'lumen.bookDetail.narrations': 'Nahrávky',
+  'lumen.bookDetail.narrator': 'Interpret',
+  'lumen.bookDetail.narratorLoadError':
+    'Nepodarilo sa načítať interpretov ({error}). Stále môžete požiadať o najlepšiu dostupnú nahrávku.',
+  'lumen.bookDetail.narratorNotListed': 'Interpret nie je uvedený',
+  'lumen.bookDetail.noEbookEdition': 'Nenašlo sa žiadne elektronické vydanie',
+  'lumen.bookDetail.noEnglishNarrations':
+    'Nenašli sa žiadne nahrávky v angličtine s uvedeným interpretom. Na požiadanie sa pridá najlepšia dostupná nahrávka v angličtine.',
+  'lumen.bookDetail.noNarratorDetails':
+    'Pri tomto titule nie je uvedený interpret. Na požiadanie sa pridá najlepšia dostupná nahrávka v angličtine.',
+  'lumen.bookDetail.openLibrary': 'Open Library',
+  'lumen.bookDetail.playsInAudiobookshelf': 'Dá sa prehrať v Audiobookshelf',
+  'lumen.bookDetail.readInAudiobookshelf': 'Čítať v Audiobookshelf',
+  'lumen.bookDetail.recommended': 'Odporúčané',
+  'lumen.bookDetail.requestAnotherNarrator':
+    'Požiadať o iného interpreta · {narrator}',
+  'lumen.bookDetail.requestApproved': 'Žiadosť bola schválená',
+  'lumen.bookDetail.requestAudiobook': 'Požiadať o audioknihu',
+  'lumen.bookDetail.requestEbook': 'Požiadať o e-knihu',
+  'lumen.bookDetail.requestFailed': 'Žiadosť sa nepodarilo odoslať',
+  'lumen.bookDetail.requestNarrator': 'Požiadať · {narrator}',
+  'lumen.bookDetail.requested': 'Vyžiadané: {title} · {format}',
+  'lumen.bookDetail.requestedSeparateCopy':
+    'Vyžiadané: {title} · {narrator}. Nahrávka sa pridá ako samostatná kópia.',
+  'lumen.bookDetail.requestedStatus': 'Vyžiadané',
+  'lumen.bookDetail.seeAudiobook': 'Zobraziť audioknihu',
+  'lumen.bookDetail.series': 'Knižná séria',
+  'lumen.bookDetail.subjects': 'Témy',
+  'lumen.bookDetail.thisBook': 'táto kniha',
+  'lumen.bookSeries.allFormats': 'Všetky formáty',
+  'lumen.bookSeries.approve': 'Schváliť',
+  'lumen.bookSeries.audiobooks': 'Audioknihy',
+  'lumen.bookSeries.backToRequests': 'Späť na žiadosti',
+  'lumen.bookSeries.catalog': 'Katalóg',
+  'lumen.bookSeries.catalogLoadFailed':
+    'Nepodarilo sa načítať katalóg knižných sérií',
+  'lumen.bookSeries.catalogLoading': 'Načítava sa katalóg sérií…',
+  'lumen.bookSeries.catalogTitle': 'Katalóg knižných sérií',
+  'lumen.bookSeries.catalogTruncated':
+    'Zhody sa dali overiť len v časti tohto katalógu.',
+  'lumen.bookSeries.catalogWhat': 'katalóg knižných sérií',
+  'lumen.bookSeries.decline': 'Zamietnuť',
+  'lumen.bookSeries.destinationUnavailable':
+    'Pôvodne zvolená cieľová služba nie je dostupná.',
+  'lumen.bookSeries.disabled': 'Vyhľadávanie knižných sérií je vypnuté.',
+  'lumen.bookSeries.ebooks': 'E-knihy',
+  'lumen.bookSeries.findTitle': 'Nájsť knižnú sériu',
+  'lumen.bookSeries.format': 'Formát',
+  'lumen.bookSeries.goodreadsMonitoringNote':
+    'Sledovanie cez Goodreads zahŕňa všetky prepojené knihy, pretože Goodreads nerozlišuje hlavné knihy od ostatných.',
+  'lumen.bookSeries.includeExtras': 'Zahrnúť sprievodné knihy a doplnky',
+  'lumen.bookSeries.includesExtras': 'Vrátane doplnkov',
+  'lumen.bookSeries.invalidCatalogLink':
+    'Odkaz na katalóg série je neúplný alebo neplatný.',
+  'lumen.bookSeries.library': 'Knižnica',
+  'lumen.bookSeries.manageSeriesIn': 'Spravovať sériu v službe {service}',
+  'lumen.bookSeries.matchUnavailable': 'Zhoda nie je dostupná',
+  'lumen.bookSeries.monitorRequestFailed':
+    'Nepodarilo sa požiadať o sledovanie série.',
+  'lumen.bookSeries.monitoring': 'Sledovanie série',
+  'lumen.bookSeries.monitoringDescription':
+    'Požiadajte o priebežné sledovanie súčasných aj budúcich kníh v tomto katalógu. Žiadosť môže vyžadovať schválenie.',
+  'lumen.bookSeries.monitoringLoadFailed':
+    'Nepodarilo sa načítať sledovanie série',
+  'lumen.bookSeries.monitoringStatus': 'Stav sledovania: {status}',
+  'lumen.bookSeries.monitoringUnsupported':
+    'Táto knižná služba nepodporuje sledovanie sérií.',
+  'lumen.bookSeries.multipleMatches': 'Viacero možných zhôd',
+  'lumen.bookSeries.noBooksPreview': 'V tomto náhľade nie sú žiadne knihy.',
+  'lumen.bookSeries.noMatch': 'Žiadna zhoda',
+  'lumen.bookSeries.noRequests': 'Žiadne žiadosti o knižné série.',
+  'lumen.bookSeries.noResults': 'Nenašli sa žiadne série.',
+  'lumen.bookSeries.open': 'Otvoriť',
+  'lumen.bookSeries.openFromTitle': 'Otvoriť {title} zo služby {service}',
+  'lumen.bookSeries.partial':
+    'V niektorých knižných službách sa nepodarilo vyhľadať výsledky.',
+  'lumen.bookSeries.primaryBooksOnly': 'Len hlavné knihy',
+  'lumen.bookSeries.requestMonitoring': 'Požiadať o sledovanie',
+  'lumen.bookSeries.requests': 'Žiadosti o knižné série',
+  'lumen.bookSeries.requestsLoadFailed':
+    'Nepodarilo sa načítať žiadosti o knižné série',
+  'lumen.bookSeries.requestsLoading': 'Načítavajú sa žiadosti o knižné série…',
+  'lumen.bookSeries.requestsWhat': 'žiadosti o knižné série',
+  'lumen.bookSeries.retry': 'Skúsiť znova',
+  'lumen.bookSeries.search': 'Hľadať série',
+  'lumen.bookSeries.searchLoadFailed':
+    'Nepodarilo sa načítať vyhľadávanie knižných sérií',
+  'lumen.bookSeries.searchUnavailable': 'Vyhľadávanie sérií nie je dostupné.',
+  'lumen.bookSeries.searchWhat': 'vyhľadávanie knižných sérií',
+  'lumen.bookSeries.searching': 'Vyhľadávajú sa série…',
+  'lumen.bookSeries.seriesEntryCount': 'Počet položiek série: {count}',
+  'lumen.bookSeries.seriesName': 'Názov série',
+  'lumen.bookSeries.status.active': 'Aktívne',
+  'lumen.bookSeries.status.declined': 'Zamietnuté',
+  'lumen.bookSeries.status.failed': 'Zlyhalo',
+  'lumen.bookSeries.status.pending': 'Čaká na schválenie',
+  'lumen.bookSeries.status.stopped': 'Sledovanie vypnuté',
+  'lumen.bookSeries.stopMonitoring': 'Prestať sledovať',
+  'lumen.bookSeries.stoppingKeepsBooks':
+    'Knihy, ktoré už boli pridané do služby, v nej zostanú aj po vypnutí sledovania.',
+  'lumen.bookSeries.truncated':
+    'Niektoré výsledky sa nezobrazili. Skúste zadať presnejší názov.',
+  'lumen.bookSeries.unsupported':
+    'Žiadna z nastavených služieb nepodporuje vyhľadávanie knižných sérií.',
+  'lumen.bookSeries.updateFailed':
+    'Sledovanie série sa nepodarilo aktualizovať.',
+  'lumen.bookSeries.viewBook': 'Zobraziť knihu',
+  'lumen.seriesNarrators.collect': 'Zbierať v podaní: {narrator}',
+  'lumen.seriesNarrators.complete': 'Kompletná séria',
+  'lumen.seriesNarrators.covered':
+    'Počet dostupných zväzkov: {covered} z {total}',
+  'lumen.seriesNarrators.description':
+    'Porovnajte, ktoré zväzky sú dostupné v podaní jednotlivých interpretov, a vybrané podanie začnite sledovať alebo ho nastavte ako preferované.',
+  'lumen.seriesNarrators.follow': 'Sledovať: {narrator}',
+  'lumen.seriesNarrators.fullCast': 'Viacero interpretov',
+  'lumen.seriesNarrators.heading':
+    'Zbierajte sériu v podaní jedného interpreta',
+  'lumen.seriesNarrators.loadFailed':
+    'Porovnanie interpretov sa nepodarilo načítať.',
+  'lumen.seriesNarrators.missing': 'Počet chýbajúcich zväzkov: {count}',
+  'lumen.seriesNarrators.otherPerformance':
+    'Počet zväzkov dostupných len v podaní iného interpreta: {count}',
+  'lumen.seriesNarrators.owned': 'Už máte: {count}',
+  'lumen.seriesNarrators.saveFailed':
+    'Preferovaného interpreta sa nepodarilo uložiť.',
+  'lumen.seriesNarrators.saved': 'Preferovaný interpret série: {narrator}.',
+  'lumen.seriesNarrators.waitOrPrefer':
+    'Môžete počkať na chýbajúce zväzky v tomto podaní alebo ich prijať v podaní iného interpreta.',
+  'lumen.seriesNarrators.what': 'porovnanie interpretov',
+  'lumen.books.all': 'Všetko',
+  'lumen.books.audiobookNarratorNote':
+    'Uvedená dĺžka zodpovedá celej neskrátenej nahrávke. Interpreta si vyberiete po otvorení knihy.',
+  'lumen.books.audiobookRequestNote':
+    'Žiadosť sa vybaví priamo a použije sa najlepšia dostupná nahrávka.',
+  'lumen.books.audiobooks': 'Audioknihy',
+  'lumen.books.bookSeries': 'Knižné série',
+  'lumen.books.books': 'Knihy',
+  'lumen.books.clearBookSearch': 'Vymazať vyhľadávanie kníh',
+  'lumen.books.clearSubject': 'Zrušiť výber témy',
+  'lumen.books.discoverySearch': 'Vyhľadávanie v katalógu kníh',
+  'lumen.books.ebookNote':
+    'E-knihy dostanete vo formáte EPUB, pripravené na odoslanie cez Send to Kindle.',
+  'lumen.books.ebooks': 'E-knihy',
+  'lumen.books.filter.author': 'Autor',
+  'lumen.books.filter.firstPublishYear': 'Rok prvého vydania',
+  'lumen.books.filter.firstPublishYearHint': 'Štyri číslice alebo before-1970',
+  'lumen.books.filter.language': 'Kód jazyka knihy',
+  'lumen.books.filter.languageHint': 'Trojpísmenový kód, napríklad eng',
+  'lumen.books.filter.minimumRating': 'Minimálne hodnotenie knihy',
+  'lumen.books.filter.narrator': 'Interpret',
+  'lumen.books.filter.ratingHint': 'Od 1 do 5 po pol hviezdičke',
+  'lumen.books.filter.title': 'Názov',
+  'lumen.books.findSeries': 'Nájsť knižnú sériu',
+  'lumen.books.format': 'Formát',
+  'lumen.books.genre.biography': 'Životopisy',
+  'lumen.books.genre.business': 'Podnikanie',
+  'lumen.books.genre.fantasy': 'Fantasy',
+  'lumen.books.genre.historical-fiction': 'Historická beletria',
+  'lumen.books.genre.history': 'História',
+  'lumen.books.genre.horror': 'Horor',
+  'lumen.books.genre.mystery': 'Mysteriózne príbehy',
+  'lumen.books.genre.poetry': 'Poézia',
+  'lumen.books.genre.romance': 'Romantika',
+  'lumen.books.genre.science-fiction': 'Sci-fi',
+  'lumen.books.genre.thriller': 'Triler',
+  'lumen.books.genre.young-adult': 'Pre mladých dospelých',
+  'lumen.books.genreSortHeading': 'Počet žánrov: {count} · {sort} {catalog}',
+  'lumen.books.headingSort.fewestEditionsHeading': 'S najmenším počtom vydaní',
+  'lumen.books.headingSort.leastPopularHeading': 'Najmenej obľúbené',
+  'lumen.books.headingSort.lowestRatedHeading': 'Najhoršie hodnotené',
+  'lumen.books.headingSort.mostEditionsHeading': 'S najväčším počtom vydaní',
+  'lumen.books.headingSort.new': 'Nové',
+  'lumen.books.headingSort.oldest': 'Najstaršie',
+  'lumen.books.headingSort.popular': 'Obľúbené',
+  'lumen.books.headingSort.random': 'Náhodný výber',
+  'lumen.books.headingSort.topRated': 'Najlepšie hodnotené',
+  'lumen.books.headingSort.trending': 'Práve v kurze',
+  'lumen.books.inLibrary': 'V knižnici',
+  'lumen.books.inYourLibrary': 'Vo vašej knižnici',
+  'lumen.books.library': 'Knižnica',
+  'lumen.books.libraryCheckIncomplete': 'Kontrola knižnice nie je úplná',
+  'lumen.books.libraryCheckLimit':
+    'Knižnica presahuje limit kontroly. Výsledky filtra „Zatiaľ nie“ sú skryté, aby sa knihy z knižnice nesprávne neoznačili ako chýbajúce.',
+  'lumen.books.libraryCheckRetry':
+    'Obnovte stránku a skúste knižnicu skontrolovať znova.',
+  'lumen.books.libraryCheckUnavailable': 'Knižnicu sa nedá skontrolovať',
+  'lumen.books.libraryStatusUnknown':
+    'Niektoré knihy na tejto stránke sú skryté, pretože sa nepodarilo overiť, či sú v knižnici. Ak si ich chcete pozrieť, prepnite na „Všetky“.',
+  'lumen.books.loadError': 'Knihy sa nepodarilo načítať',
+  'lumen.books.loadMoreBooks': 'Načítať ďalšie knihy',
+  'lumen.books.loadMoreError': 'Ďalšie knihy sa nepodarilo načítať.',
+  'lumen.books.loadingMore': 'Načítavajú sa ďalšie…',
+  'lumen.books.newReleases': 'Knižné novinky',
+  'lumen.books.noFormatInLibrary':
+    'V tejto knižnici nie sú k dispozícii žiadne položky typu {format}.',
+  'lumen.books.noMatches': 'V tomto zobrazení sa nenašli žiadne knihy.',
+  'lumen.books.notYet': 'Zatiaľ nie',
+  'lumen.books.overview': 'Prehľad',
+  'lumen.books.recommendations': 'Odporúčané knihy',
+  'lumen.books.retry': 'Skúsiť znova',
+  'lumen.books.rowLoadError': 'Tento riadok sa nepodarilo načítať',
+  'lumen.books.search': 'Hľadať {catalog}…',
+  'lumen.books.searchAudiobooks': 'audioknihy a interpretov',
+  'lumen.books.searchBooks': 'knihy a autorov',
+  'lumen.books.searchBooksButton': 'Hľadať knihy',
+  'lumen.books.seeAll': 'Zobraziť všetko',
+  'lumen.books.sort': 'Zoradiť',
+  'lumen.books.sort.fewestEditions': 'Najmenej vydaní',
+  'lumen.books.sort.leastPopular': 'Najmenej obľúbené',
+  'lumen.books.sort.lowestRated': 'Najhoršie hodnotené',
+  'lumen.books.sort.mostEditions': 'Najviac vydaní',
+  'lumen.books.sort.newest': 'Najnovšie',
+  'lumen.books.sort.oldest': 'Najstaršie',
+  'lumen.books.sort.popular': 'Obľúbené',
+  'lumen.books.sort.random': 'Náhodne',
+  'lumen.books.sort.rating': 'Hodnotenie',
+  'lumen.books.sort.trending': 'Práve letí',
+  'lumen.books.sortBy': 'Zoradiť podľa…',
+  'lumen.books.topRated': 'Najlepšie hodnotené',
+  'lumen.books.viewAllSeriesResults':
+    'Zobraziť všetky výsledky pre knižné série',
+  'lumen.browse.4k': '4K',
+  'lumen.browse.4kUnavailable': 'Prehliadanie obsahu v 4K nie je dostupné',
+  'lumen.browse.all': 'Všetko',
+  'lumen.browse.allLanguages': 'Všetky jazyky',
+  'lumen.browse.allSoFar': 'To je zatiaľ všetko',
+  'lumen.browse.any': 'Ľubovoľné',
+  'lumen.browse.anyCountry': 'Ľubovoľná krajina',
+  'lumen.browse.anyNetwork': 'Ľubovoľná televízna sieť',
+  'lumen.browse.anyRating': 'Ľubovoľné hodnotenie',
+  'lumen.browse.anyStatus': 'Ľubovoľný stav',
+  'lumen.browse.applyFilters': 'Použiť filtre',
+  'lumen.browse.applyTitle': 'Použiť názov',
+  'lumen.browse.availability': 'Dostupnosť',
+  'lumen.browse.availabilityQuality': 'Kvalita dostupného obsahu',
+  'lumen.browse.availabilitySettings': 'nastavenia dostupnosti',
+  'lumen.browse.browseBy': 'Prehliadať podľa',
+  'lumen.browse.browseGenres': 'Prehliadať žánre',
+  'lumen.browse.checkedPopular':
+    'Skontrolovali sme najobľúbenejšie položky z kategórie {media} (počet: {count}).',
+  'lumen.browse.clearFilters': 'Zrušiť filtre objavovania',
+  'lumen.browse.filters': 'Filtre',
+  'lumen.browse.filtersDone': 'Zobraziť výsledky',
+  'lumen.browse.removeFilter': 'Odstrániť {name}',
+  'lumen.browse.notFilter': 'Bez: {name}',
+  'lumen.browse.activeFilters': 'Aktívne filtre',
+  'lumen.filters.clearAll': 'Zrušiť všetky',
+  'lumen.search.someSourcesFailed': 'Niektoré zdroje neodpovedali ({sources}).',
+  'lumen.search.source.books': 'Knihy',
+  'lumen.search.source.comics': 'Komiksy',
+  'lumen.search.source.titles': 'Filmy, seriály a hudba',
+  'lumen.search.source.some': 'niektorí poskytovatelia',
+  'lumen.detail.moreActions': 'Ďalšie akcie',
+  'lumen.detail.more': 'Viac',
+  'lumen.detail.close': 'Zavrieť',
+  'lumen.detail.showMore': 'Zobraziť viac',
+  'lumen.detail.showLess': 'Zobraziť menej',
+  'lumen.account.jumpTo': 'Prejsť na',
+  'lumen.account.importLists': 'Importovať zoznamy',
+  'lumen.me.importLists': 'Importovať zoznamy',
+  'lumen.me.importListsHelp':
+    'Zoznamy na pozretie z IMDb a poličky z Goodreads a Hardcover',
+  'lumen.music.player.hearth': 'Aplikácia Hearth',
+  'lumen.music.player.hearthHelp':
+    'Otvorí obsah v aplikácii Hearth v tomto telefóne.',
+  'lumen.music.backToDiscover': 'Späť na Objavovať',
+  'lumen.adminSettings.musicAppsTitle': 'Hudobné aplikácie',
+  'lumen.adminSettings.musicAppsHelp':
+    'Aplikácie, ktoré si používatelia môžu vybrať pri prehrávaní hudby. Aurral je k dispozícii iba vtedy, ak je nastavená služba Aurral, a Hearth iba na telefónoch s Androidom. Ak nie je povolená žiadna aplikácia, prehrávanie je vypnuté, no ukážky skladieb zostanú dostupné.',
+  'lumen.adminSettings.musicDefaultApp': 'Predvolená aplikácia',
+  'lumen.adminSettings.youPageTitle': 'Stránka Vy',
+  'lumen.adminSettings.youPageHelp':
+    'Určuje, čo sa na stránke Vy zobrazí používateľom bez oprávnení správcu. Správcovia vždy vidia všetko, aby nikto neprišiel o prístup. Aj po skrytí nastavenia sa každému používateľovi zachová uložená voľba, prípadne predvolená hodnota.',
+  'lumen.adminSettings.youPageHide': 'Skryť stránku Vy',
+  'lumen.adminSettings.youPageHideHelp':
+    'Na telefónoch skryje kartu Vy. Položky Môj profil a Odhlásiť sa zostanú v ponuke.',
+  'lumen.adminSettings.youPageShow': 'Zobraziť: {section}',
+  'lumen.podcasts.followingFilter': 'Sledované',
+  'lumen.podcasts.filterAll': 'Všetky',
+  'lumen.podcasts.filterFollowing': 'Sledované',
+  'lumen.podcasts.filterNotFollowing': 'Nesledované',
+  'lumen.podcasts.noneFollowed':
+    'Zatiaľ nesledujete žiadny z týchto podcastov.',
+  'lumen.podcasts.allFollowed': 'Všetky podcasty v tomto zozname už sledujete.',
+  'lumen.browse.clearNetwork': 'Zrušiť filter stanice {name}',
+  'lumen.browse.clearStudio': 'Zrušiť filter štúdia {name}',
+  'lumen.browse.clearSubjectTags': 'Zrušiť výber tematických štítkov',
+  'lumen.browse.contentRating': 'Veková klasifikácia',
+  'lumen.browse.countries': 'krajiny',
+  'lumen.browse.countryOfOrigin': 'Krajina pôvodu',
+  'lumen.browse.excludeStatus': 'Vylúčiť stav',
+  'lumen.browse.excludeStudio': 'Vylúčiť štúdio',
+  'lumen.browse.filterByTitle': 'Filtrovať podľa názvu',
+  'lumen.browse.follow': 'Sledovať {name}',
+  'lumen.browse.genreArtwork': 'ilustrácie žánrov',
+  'lumen.browse.genres': 'žánre',
+  'lumen.browse.hd': 'HD',
+  'lumen.browse.libraryOrder': 'Poradie v knižnici',
+  'lumen.browse.loadFailed': 'Nepodarilo sa načítať: {what}',
+  'lumen.browse.loadMoreFailure': 'Ďalšie položky sa nepodarilo načítať.',
+  'lumen.browse.loadingMore': 'Načítavajú sa ďalšie položky…',
+  'lumen.browse.loadingStreamingRegion': 'Načítava sa región streamovania…',
+  'lumen.browse.lookFurther': 'Hľadať ďalej',
+  'lumen.browse.moreFilters': 'Ďalšie filtre',
+  'lumen.browse.movieGenreHeading': 'Filmové žánre',
+  'lumen.browse.movieHeading': 'Filmy',
+  'lumen.browse.network': 'Televízna stanica',
+  'lumen.browse.noGenres': 'Nenašli sa žiadne žánre.',
+  'lumen.browse.noneFoundYet': 'Zatiaľ sa nič nenašlo',
+  'lumen.browse.notOnServer': 'Nie je na serveri {server}',
+  'lumen.browse.nothingHere': 'Tu nič nie je',
+  'lumen.browse.onServer': 'Na serveri {server}',
+  'lumen.browse.originalLanguage': 'Pôvodný jazyk',
+  'lumen.browse.originalLanguages': 'pôvodné jazyky',
+  'lumen.browse.productionStudios': 'Produkčné štúdiá',
+  'lumen.browse.range.apply': 'Použiť: {name}',
+  'lumen.browse.range.clear': 'Vymazať: {name}',
+  'lumen.browse.range.dates.high': 'Vydané najneskôr',
+  'lumen.browse.range.dates.label': 'Filter podľa dátumu vydania',
+  'lumen.browse.range.dates.low': 'Vydané najskôr',
+  'lumen.browse.range.dates.name': 'Dátumy vydania',
+  'lumen.browse.range.from': 'Od',
+  'lumen.browse.range.invalidOrder':
+    'Dolná hranica nesmie byť vyššia ako horná.',
+  'lumen.browse.range.invalidSavedDate':
+    'Uložený filter dátumu obsahuje neplatný dátum. Zadajte platný dátum alebo zrušte filter.',
+  'lumen.browse.range.rating.high': 'Maximálne hodnotenie',
+  'lumen.browse.range.rating.label': 'Filter podľa hodnotenia na TMDB',
+  'lumen.browse.range.rating.low': 'Minimálne hodnotenie',
+  'lumen.browse.range.rating.name': 'Hodnotenie',
+  'lumen.browse.range.runtime.high': 'Maximálna dĺžka (v minútach)',
+  'lumen.browse.range.runtime.label': 'Filter podľa dĺžky',
+  'lumen.browse.range.runtime.low': 'Minimálna dĺžka (v minútach)',
+  'lumen.browse.range.runtime.name': 'Dĺžka',
+  'lumen.browse.range.to': 'až',
+  'lumen.browse.range.toPlaceholder': 'Do',
+  'lumen.browse.range.votes.high': 'Maximálny počet hlasov',
+  'lumen.browse.range.votes.label': 'Filter podľa počtu hlasov na TMDB',
+  'lumen.browse.range.votes.low': 'Minimálny počet hlasov',
+  'lumen.browse.range.votes.name': 'Počet hlasov',
+  'lumen.browse.ratingRange': '{low} až {high}',
+  'lumen.browse.searchMovies': 'Hľadať filmy…',
+  'lumen.browse.searchSeries': 'Hľadať seriály…',
+  'lumen.browse.seriesGenreHeading': 'Žánre seriálov',
+  'lumen.browse.seriesHeading': 'Seriály',
+  'lumen.browse.seriesStatus': 'Stav seriálu',
+  'lumen.browse.seriesStatusOption.0': 'Pokračuje',
+  'lumen.browse.seriesStatusOption.1': 'Plánovaný',
+  'lumen.browse.seriesStatusOption.2': 'Vo výrobe',
+  'lumen.browse.seriesStatusOption.3': 'Ukončený',
+  'lumen.browse.seriesStatusOption.4': 'Zrušený',
+  'lumen.browse.seriesStatusOption.5': 'Pilotná epizóda',
+  'lumen.browse.showHdResults': 'Zobraziť výsledky v HD',
+  'lumen.browse.sort': 'Zoradiť',
+  'lumen.browse.sortOption.earliestReleaseDate': 'Najskorší dátum vydania',
+  'lumen.browse.sortOption.fewestVotes': 'Najmenej hlasov',
+  'lumen.browse.sortOption.highestRevenue': 'Najvyššie tržby',
+  'lumen.browse.sortOption.latestReleaseDate': 'Najneskorší dátum vydania',
+  'lumen.browse.sortOption.leastPopular': 'Najmenej obľúbené',
+  'lumen.browse.sortOption.lowestRated': 'Najhoršie hodnotené',
+  'lumen.browse.sortOption.lowestRevenue': 'Najnižšie tržby',
+  'lumen.browse.sortOption.mostVotes': 'Najviac hlasov',
+  'lumen.browse.sortOption.newest': 'Najnovšie',
+  'lumen.browse.sortOption.oldest': 'Najstaršie',
+  'lumen.browse.sortOption.popular': 'Obľúbené',
+  'lumen.browse.sortOption.titleAZ': 'Pôvodný názov A–Z',
+  'lumen.browse.sortOption.titleZA': 'Pôvodný názov Z–A',
+  'lumen.browse.sortOption.topRated': 'Najlepšie hodnotené',
+  'lumen.browse.streamingServices': 'Streamovacie služby',
+  'lumen.browse.subjectTags': 'Tematické štítky',
+  'lumen.browse.subtitle.hoverOneClick':
+    'Prejdite kurzorom na plagát a jedným kliknutím odošlite žiadosť.',
+  'lumen.browse.subtitle.hoverRequest':
+    'Prejdite kurzorom na plagát a požiadajte o pridanie titulu.',
+  'lumen.browse.subtitle.openPoster':
+    'Otvorte plagát a požiadajte o pridanie titulu.',
+  'lumen.browse.subtitle.selectedSeasons':
+    'Na stránke každého seriálu vyberte série, ktoré chcete.',
+  'lumen.browse.subtitle.serverAvailability':
+    'Všetky tituly na serveri {server} sú označené zelenou fajkou.',
+  'lumen.browse.subtitle.tapOneTap':
+    'Ťuknutím na + na plagáte odošlete žiadosť jediným ťuknutím.',
+  'lumen.browse.subtitle.tapRequest':
+    'Ťuknutím na + na plagáte požiadate o pridanie titulu.',
+  'lumen.browse.subtitle.wholeSeries':
+    'Žiadosť sa týka celého seriálu. Chcete len niektoré série? Na stránke seriálu zrušte výber tých, ktoré nechcete.',
+  'lumen.browse.title': 'Názov',
+  'lumen.browse.tryFilters': 'Skúste upraviť filtre.',
+  'lumen.browse.useSavedDefault': 'Použiť uložené predvolené nastavenie',
+  'lumen.bulkBooks.advancedOptions': 'Rozšírené možnosti žiadosti',
+  'lumen.bulkBooks.audiobook': 'Audiokniha',
+  'lumen.bulkBooks.bookService': 'Knižná služba',
+  'lumen.bulkBooks.bookServices': 'knižné služby',
+  'lumen.bulkBooks.close': 'Zavrieť',
+  'lumen.bulkBooks.ebook': 'E-kniha',
+  'lumen.bulkBooks.format': 'Formát',
+  'lumen.bulkBooks.ineligible': 'V knižnici, vyžiadané alebo zablokované',
+  'lumen.bulkBooks.loadMore': 'Načítať ďalšie knihy',
+  'lumen.bulkBooks.loadMoreFailure': 'Ďalšie knihy sa nepodarilo načítať.',
+  'lumen.bulkBooks.loadingServiceOptions':
+    'Načítavajú sa možnosti knižnej služby…',
+  'lumen.bulkBooks.me': 'Ja',
+  'lumen.bulkBooks.metadataProfile': 'Profil metadát',
+  'lumen.bulkBooks.optionsLoadFailed':
+    'Možnosti žiadosti o knihy sa nepodarilo načítať.',
+  'lumen.bulkBooks.qualityProfile': 'Profil kvality',
+  'lumen.bulkBooks.requestAs': 'Požiadať v mene',
+  'lumen.bulkBooks.requestTags': 'Štítky žiadosti',
+  'lumen.bulkBooks.resultSummary':
+    'Vyžiadané: {created}, preskočené: {skipped}, neúspešné: {failed}.',
+  'lumen.bulkBooks.rootFolder': 'Koreňový priečinok',
+  'lumen.bulkBooks.selectedCount': 'Vybrané: {selected} z {limit}',
+  'lumen.bulkBooks.serviceOptions': 'možnosti knižnej služby',
+  'lumen.bulkBooks.submit': 'Požiadať o vybrané knihy',
+  'lumen.bulkBooks.submitFailure': 'Hromadnú žiadosť sa nepodarilo odoslať.',
+  'lumen.bulkBooks.title': 'Požiadať o knihy',
+  'lumen.bulkBooks.useDefault': 'Použiť predvolené',
+  'lumen.calendar.allMonitored': 'Všetky sledované vydania',
+  'lumen.calendar.allSources': 'všetky zdroje vydaní',
+  'lumen.calendar.audiobook': 'Audiokniha',
+  'lumen.calendar.available': 'Dostupné',
+  'lumen.calendar.category.game': 'PC hra',
+  'lumen.calendar.category.modern': 'Moderná emulácia',
+  'lumen.calendar.category.retro': 'Retro emulácia',
+  'lumen.calendar.changedFrom':
+    'Dátum sa dňa {changed} zmenil z {previous} na {date}.',
+  'lumen.calendar.changedTo': 'na {date} dňa {changed}',
+  'lumen.calendar.dateType.albumRelease': 'Vydanie albumu',
+  'lumen.calendar.dateType.bookRelease': 'Vydanie knihy',
+  'lumen.calendar.dateType.digitalRelease': 'Digitálne vydanie',
+  'lumen.calendar.dateType.episodeRelease': 'Vydanie epizódy',
+  'lumen.calendar.dateType.gameRelease': 'Vydanie hry',
+  'lumen.calendar.dateType.issueRelease': 'Vydanie čísla',
+  'lumen.calendar.dateType.physicalRelease': 'Vydanie na fyzickom nosiči',
+  'lumen.calendar.dateType.theatricalRelease': 'Premiéra v kinách',
+  'lumen.calendar.description':
+    'Chystané vydania filmov, seriálov, hudby, kníh, komiksov, časopisov, PC hier a hier pre emulátory z vašich služieb na získavanie obsahu.',
+  'lumen.calendar.episode': 'Séria {season}, epizóda {episode}',
+  'lumen.calendar.filters': 'Filtre kalendára',
+  'lumen.calendar.includeUnmonitored': 'Zahrnúť nesledované tituly',
+  'lumen.calendar.invalidResponse': 'Neplatná odpoveď kalendára vydaní.',
+  'lumen.calendar.loading': 'Načítavajú sa vydania…',
+  'lumen.calendar.media.albums': 'Hudobné albumy',
+  'lumen.calendar.media.allMedia': 'Všetky médiá',
+  'lumen.calendar.media.books': 'Knihy',
+  'lumen.calendar.media.comics': 'Komiksy',
+  'lumen.calendar.media.games': 'Hry a emulácia',
+  'lumen.calendar.media.magazines': 'Časopisy',
+  'lumen.calendar.media.movies': 'Filmy',
+  'lumen.calendar.media.series': 'Seriály',
+  'lumen.calendar.mediaType': 'Typ média',
+  'lumen.calendar.month': 'Mesiac',
+  'lumen.calendar.myRequests': 'Moje žiadosti',
+  'lumen.calendar.nextMonth': 'Nasledujúci mesiac',
+  'lumen.calendar.noMatches':
+    'Pre vybraný mesiac a rozsah sa nenašli žiadne vydania.',
+  'lumen.calendar.noReturned':
+    'Zdroje, ktoré odpovedali, neposkytli žiadne vydania.',
+  'lumen.calendar.partialSources':
+    'Niektoré zdroje vydaní sa nepodarilo kontaktovať. Ich vydania môžu chýbať.',
+  'lumen.calendar.partialTitle':
+    'Niektoré zdroje informácií o vydaniach sú nedostupné.',
+  'lumen.calendar.partialBody': 'Vydania z týchto zdrojov môžu chýbať.',
+  'lumen.calendar.previousMonth': 'Predchádzajúci mesiac',
+  'lumen.calendar.releases': 'vydania',
+  'lumen.calendar.requestedFor': 'Vyžiadané pre platformu {platform}',
+  'lumen.calendar.retryFailed':
+    'Opakovaný pokus zlyhal: {error} Zobrazujú sa predchádzajúce výsledky.',
+  'lumen.calendar.scope': 'Rozsah',
+  'lumen.calendar.showMore': 'Zobraziť ďalšie vydania',
+  'lumen.calendar.title': 'Kalendár vydaní',
+  'lumen.calendar.truncated':
+    'Dosiahol sa limit výsledkov. Ak chcete vidieť ďalšie vydania, vyberte typ médií.',
+  'lumen.calendar.upcoming': 'Nadchádzajúce',
+  'lumen.cards.titleView': 'Zobrazenie názvov',
+  'lumen.cards.titleViewAction': '{view}: {action}',
+  'lumen.cards.titleViewAlways': 'Vždy zobrazovať názvy na plagátoch',
+  'lumen.cards.titleViewOnHover':
+    'Zobrazovať názvy na plagátoch po prejdení kurzorom alebo pri zameraní',
+  'lumen.cards.outOn': 'Vychádza {date}',
+  'lumen.cards.requestEarly': 'Požiadať vopred',
+  'lumen.cards.ebook': 'elektronická kniha',
+  'lumen.cards.audiobook': 'audiokniha',
+  'lumen.cards.requestFormat': 'Požiadať o formát {format}',
+  'lumen.cards.requestAnyway': 'Napriek tomu požiadať',
+  'lumen.cards.bookRequested': 'Vyžiadané: {title} · {format}',
+  'lumen.cards.requestBookAnywayLabel':
+    'Napriek tomu požiadať o {title}; stav v knižnici nie je známy',
+  'lumen.cards.requestBookFormatLabel': 'Požiadať o {title} ({format})',
+  'lumen.cards.listen': 'Počúvať',
+  'lumen.cards.read': 'Čítať',
+  'lumen.cards.chooseNarrator': 'Vybrať interpreta',
+  'lumen.requestSummary.season': 'Séria {numbers}',
+  'lumen.requestSummary.seasons': 'Série {numbers}',
+  'lumen.requestSummary.title4k': '{title} v 4K',
+  'lumen.requestSummary.requestedSeasons': 'Vyžiadané: {title} · {seasons}',
+  'lumen.requestSummary.submitted': 'Žiadosť o {title} bola odoslaná',
+  'lumen.requestSummary.approvalRequested':
+    'Žiadosť o schválenie titulu {title} bola odoslaná',
+  'lumen.requestSummary.movieRequested': 'Vyžiadané: {title}',
+  'lumen.requestSummary.movieRequested4k': 'Vyžiadané: {title} v 4K',
+  'lumen.requestSummary.episodesRequested': 'Vyžiadané epizódy titulu {title}',
+  'lumen.category.adminHelp':
+    'Správca ju môže zapnúť v SeerrNG v časti Nastavenia › Všeobecné › Kategórie médií.',
+  'lumen.category.backDiscover': 'Späť do sekcie Objavovať',
+  'lumen.category.disabledForAccount':
+    'Táto kategória je pre váš účet vypnutá.',
+  'lumen.clientTokens.access': 'Prístup',
+  'lumen.clientTokens.copied': 'Token bol skopírovaný.',
+  'lumen.clientTokens.copyFailure': 'Skopírujte token z poľa ručne.',
+  'lumen.clientTokens.copyToken': 'Skopírovať token',
+  'lumen.clientTokens.createFailure':
+    'Vytvorenie tokenu sa nepodarilo potvrdiť. Pred ďalším pokusom skontrolujte zoznam tokenov.',
+  'lumen.clientTokens.createToken': 'Vytvoriť token',
+  'lumen.clientTokens.day': '{count} deň',
+  'lumen.clientTokens.days': '{count} dní',
+  'lumen.clientTokens.description':
+    'Pripojte klienta s oprávneniami svojho účtu na objavovanie alebo žiadanie o pridanie titulov. Naraz môžete mať najviac desať tokenov s neuplynutou platnosťou. Zmenou hesla ich zneplatníte.',
+  'lumen.clientTokens.discover': 'Objavovať',
+  'lumen.clientTokens.discoverAndRequest': 'Objavovať a žiadať',
+  'lumen.clientTokens.discoverOnly': 'Len objavovať',
+  'lumen.clientTokens.dismissToken': 'Skryť token',
+  'lumen.clientTokens.empty': 'Zatiaľ nemáte žiadne klientske tokeny.',
+  'lumen.clientTokens.expired': 'Platnosť vypršala',
+  'lumen.clientTokens.expires': 'Platí do',
+  'lumen.clientTokens.expiresAfter': 'Platnosť vyprší o',
+  'lumen.clientTokens.keepToken': 'Ponechať token',
+  'lumen.clientTokens.limitReached':
+    'Pred vytvorením ďalšieho klientskeho tokenu zrušte platnosť niektorého z existujúcich.',
+  'lumen.clientTokens.loadFailureTitle':
+    'Klientske tokeny sa nepodarilo načítať',
+  'lumen.clientTokens.loadForbidden': 'Na túto akciu nemáte oprávnenie.',
+  'lumen.clientTokens.loadNetworkFailure':
+    'Nepodarilo sa pripojiť k serveru. Skontrolujte pripojenie a skúste to znova.',
+  'lumen.clientTokens.loadOffline':
+    'Ste offline. Skontrolujte pripojenie a skúste to znova.',
+  'lumen.clientTokens.loadRateLimited':
+    'Odoslali ste príliš veľa požiadaviek. Počkajte minútu a skúste to znova.',
+  'lumen.clientTokens.loadServerFailure':
+    'Na serveri nastal problém. O chvíľu to skúste znova.',
+  'lumen.clientTokens.loadSessionExpired':
+    'Vaša relácia sa skončila. Prihláste sa znova.',
+  'lumen.clientTokens.loadTimeout': 'Server neodpovedal včas. Skúste to znova.',
+  'lumen.clientTokens.loadUnknownFailure': 'Načítanie sa nepodarilo',
+  'lumen.clientTokens.loading': 'Načítavajú sa klientske tokeny…',
+  'lumen.clientTokens.newToken': 'Nový token',
+  'lumen.clientTokens.newTokenLabel': 'Nový klientsky token',
+  'lumen.clientTokens.request': 'Žiadať',
+  'lumen.clientTokens.requestOnly': 'Len žiadať',
+  'lumen.clientTokens.retry': 'Skúsiť znova',
+  'lumen.clientTokens.revoke': 'Zrušiť platnosť',
+  'lumen.clientTokens.revokeBody': '„{name}“ okamžite stratí prístup.',
+  'lumen.clientTokens.revokeFailure':
+    'Zrušenie platnosti sa nepodarilo potvrdiť. Pred ďalším pokusom obnovte zoznam.',
+  'lumen.clientTokens.revokeNamed': 'Zrušiť platnosť tokenu {name}',
+  'lumen.clientTokens.revokeTitle': 'Zrušiť platnosť tohto tokenu?',
+  'lumen.clientTokens.revokeToken': 'Zrušiť platnosť tokenu',
+  'lumen.clientTokens.revoked': 'Platnosť tokenu bola zrušená.',
+  'lumen.clientTokens.secretShownOnce':
+    'Skopírujte si tento token teraz. SeerrNG ho zobrazí iba raz.',
+  'lumen.clientTokens.title': 'Klientske tokeny',
+  'lumen.clientTokens.tokenName': 'Názov tokenu',
+  'lumen.clientTokens.yourTokens': 'Vaše tokeny',
+  'lumen.collectors.description':
+    'Vydania, ktoré zdieľajú zberatelia, ktorých sledujete. Pri každom vidíte, prečo sa tu zobrazuje.',
+  'lumen.collectors.empty':
+    'Zberatelia, ktorých sledujete, zatiaľ nič nezdieľajú.',
+  'lumen.collectors.followArtist': 'Sledovať vydania interpreta',
+  'lumen.collectors.followFailed': 'Interpreta sa nepodarilo začať sledovať.',
+  'lumen.collectors.followNotConfirmed': 'Sledovanie sa nepotvrdilo.',
+  'lumen.collectors.followedNotice': 'Interpreta už sledujete.',
+  'lumen.collectors.following': 'Sledované',
+  'lumen.collectors.followingProgress': 'Zapína sa sledovanie…',
+  'lumen.collectors.noAlbum': 'Bez zhody s albumom v katalógu',
+  'lumen.collectors.openAlbum': 'Otvoriť album',
+  'lumen.collectors.openSettings': 'Otvoriť nastavenia Soulseek',
+  'lumen.collectors.sharedMany':
+    'Počet dôveryhodných zberateľov, ktorí zdieľajú toto vydanie: {count}',
+  'lumen.collectors.sharedOne': 'Zdieľa {count} dôveryhodný zberateľ',
+  'lumen.collectors.title': 'Tipy od zberateľov',
+  'lumen.collectors.unavailable':
+    'Tipy od zberateľov vyžadujú slskdN so zapnutou sociálnou federáciou. Správca ho môže pripojiť v časti Nastavenia → Služby.',
+  'lumen.collectors.what': 'tipy od zberateľov',
+  'lumen.common.request': 'Požiadať',
+  'lumen.common.requestFailed': 'Žiadosť sa nepodarilo odoslať.',
+  'lumen.common.requestSubmitted': 'Žiadosť bola odoslaná.',
+  'lumen.common.retry': 'Skúsiť znova',
+  'lumen.detail.advancedOptions': 'Rozšírené možnosti žiadosti',
+  'lumen.detail.confirmPinFailure':
+    'Uloženú predvoľbu „{preference}“ sa nepodarilo potvrdiť.',
+  'lumen.detail.creditPreference': 'tvorcovia',
+  'lumen.detail.crew': 'Tvorcovia',
+  'lumen.detail.default': 'predvolené',
+  'lumen.detail.folder': 'Priečinok',
+  'lumen.detail.ignoreQuota': 'Ignorovať limit žiadostí',
+  'lumen.detail.keepOpen': 'Ponechať „{label}“ otvorené',
+  'lumen.detail.loadMovie': 'Film sa nepodarilo načítať',
+  'lumen.detail.loadSeries': 'Seriál sa nepodarilo načítať',
+  'lumen.detail.movieDetails': 'Podrobnosti o filme',
+  'lumen.detail.movieDetailsPreference': 'podrobnosti o filme',
+  'lumen.movie.collection': 'Kolekcia',
+  'lumen.movie.collectionSize': 'Počet filmov v kolekcii: {count}',
+  'lumen.movie.collectionLoading': 'Načítavajú sa podrobnosti o kolekcii…',
+  'lumen.movie.collectionLoadFailed':
+    'Podrobnosti o kolekcii sa nepodarilo načítať.',
+  'lumen.detail.tvDetails': 'Podrobnosti o seriáli',
+  'lumen.detail.tvDetailsPreference': 'podrobnosti o seriáli',
+  'lumen.detail.bookDetails': 'Podrobnosti o knihe',
+  'lumen.detail.bookDetailsPreference': 'podrobnosti o knihe',
+  'lumen.detail.albumDetails': 'Podrobnosti o albume',
+  'lumen.detail.albumDetailsPreference': 'podrobnosti o albume',
+  'lumen.detail.artistListPreference': 'zoznam interpretov',
+  'lumen.detail.collectionPreference': 'kolekcia',
+  'lumen.bookDetail.collectionTitle': 'Kolekcia',
+  'lumen.bookDetail.collectionSize': 'Počet kníh v kolekcii: {count}',
+  'lumen.bookDetail.loadingCollection': 'Načítava sa kolekcia…',
+  'lumen.detail.languageProfile': 'Jazykový profil',
+  'lumen.detail.loadingServers': 'Načítavajú sa servery…',
+  'lumen.detail.me': 'Ja',
+  'lumen.detail.metadataLanguage': 'Jazyk metadát',
+  'lumen.detail.noCredits':
+    'Údaje o účinkujúcich a tvorcoch nie sú k dispozícii.',
+  'lumen.detail.noServer':
+    'Nie je k dispozícii žiadny server služby {service}. SeerrNG použije predvolené nastavenia.',
+  'lumen.detail.noSubjectTags': 'Žiadne tematické štítky.',
+  'lumen.detail.overview': 'Prehľad',
+  'lumen.detail.overviewUnavailable': 'Prehľad nie je k dispozícii',
+  'lumen.detail.overviewPreference': 'prehľad',
+  'lumen.detail.openFullCast': 'Zobraziť celé obsadenie',
+  'lumen.detail.openFullCrew': 'Zobraziť celý štáb',
+  'lumen.detail.quality': 'Kvalita',
+  'lumen.detail.requestAs': 'Požiadať v mene',
+  'lumen.detail.requestTags': 'Štítky žiadosti',
+  'lumen.detail.savePinFailure':
+    'Nastavenie „{preference}“ sa nepodarilo uložiť. Skúste to znova.',
+  'lumen.detail.seasonOrder': 'Poradie sérií',
+  'lumen.detail.server': 'Server',
+  'lumen.detail.showAllCredits':
+    'Zobraziť celý zoznam účinkujúcich a tvorcov ({count})',
+  'lumen.detail.showFewerCredits': 'Zobraziť menej účinkujúcich a tvorcov',
+  'lumen.detail.showSubjectTags': 'Zobraziť tematické štítky',
+  'lumen.detail.sonarrDefault': 'Predvolené nastavenie Sonarru',
+  'lumen.detail.starring': 'Hrajú',
+  'lumen.detail.subjectTagPreference': 'tematický štítok',
+  'lumen.detail.subjectTags': 'Tematické štítky',
+  'lumen.detail.trailer': 'Upútavka',
+  'lumen.discover.added': 'Pridané: {date}',
+  'lumen.discover.browseByGenre': 'Prehliadať podľa žánru',
+  'lumen.discover.discoverTitles': 'Objavovať tituly',
+  'lumen.discover.newOn': 'Novinky na serveri {server}',
+  'lumen.discover.noPopularTitles': 'Nie sú dostupné žiadne populárne tituly',
+  'lumen.discover.popularBooks': 'Populárne knihy',
+  'lumen.discover.searchVideo': 'Filmy a seriály…',
+  'lumen.discover.shelfLoadFailed': 'Túto sekciu sa nepodarilo načítať',
+  'lumen.discover.trending': 'V trende',
+  'lumen.discover.trendingThisWeek': 'V trende tento týždeň',
+  'lumen.discoveryAccounts.accountsWhat': 'účty na sledovanie',
+  'lumen.discoveryAccounts.allowWrites': 'Povoliť zápis do služby {provider}',
+  'lumen.discoveryAccounts.anilistIncomplete':
+    'Autorizácia v službe AniList sa nedokončila.',
+  'lumen.discoveryAccounts.applicationUrl':
+    'Ak chcete pripojiť Trakt, otvorte Lumen na adrese URL nastavenej pre aplikáciu SeerrNG.',
+  'lumen.discoveryAccounts.askAdministrator':
+    'Požiadajte správcu SeerrNG, aby nastavil integráciu.',
+  'lumen.discoveryAccounts.authorizationCode':
+    'Autorizačný kód služby {provider}',
+  'lumen.discoveryAccounts.authorizeProvider':
+    'Autorizovať v službe {provider}',
+  'lumen.discoveryAccounts.cancel': 'Zrušiť',
+  'lumen.discoveryAccounts.cancelConnection':
+    'Zrušiť pripájanie služby {provider}',
+  'lumen.discoveryAccounts.completeConnection':
+    'Dokončiť pripojenie služby {provider}',
+  'lumen.discoveryAccounts.configurationWhat':
+    'nastavenia služby na sledovanie',
+  'lumen.discoveryAccounts.connect': 'Pripojiť {provider}',
+  'lumen.discoveryAccounts.connectFailure':
+    'Službu {provider} sa nepodarilo pripojiť.',
+  'lumen.discoveryAccounts.disconnectBody':
+    'SeerrNG prestane používať tento účet na sledovanie.',
+  'lumen.discoveryAccounts.disconnectConfirm': 'Odpojiť',
+  'lumen.discoveryAccounts.disconnectProvider': 'Odpojiť {provider}',
+  'lumen.discoveryAccounts.disconnectTitle': 'Odpojiť službu {provider}?',
+  'lumen.discoveryAccounts.empty':
+    'Nie sú pripojené žiadne účty na sledovanie.',
+  'lumen.discoveryAccounts.errorNetwork':
+    'Nepodarilo sa spojiť so serverom. Skontrolujte pripojenie a skúste to znova.',
+  'lumen.discoveryAccounts.errorOffline':
+    'Ste offline. Skontrolujte pripojenie a skúste to znova.',
+  'lumen.discoveryAccounts.errorPermission': 'Na túto akciu nemáte oprávnenie.',
+  'lumen.discoveryAccounts.errorRateLimit':
+    'Príliš veľa požiadaviek. Počkajte minútu a skúste to znova.',
+  'lumen.discoveryAccounts.errorServer':
+    'Na serveri nastal problém. Skúste to o chvíľu znova.',
+  'lumen.discoveryAccounts.errorSession':
+    'Platnosť relácie sa skončila. Prihláste sa znova.',
+  'lumen.discoveryAccounts.errorTimeout':
+    'Server neodpovedal včas. Skúste to znova.',
+  'lumen.discoveryAccounts.heading': 'Účty na sledovanie',
+  'lumen.discoveryAccounts.invalidAniListLink':
+    'Neplatný autorizačný odkaz pre AniList.',
+  'lumen.discoveryAccounts.invalidResponse':
+    'Neplatná odpoveď pre účet na sledovanie.',
+  'lumen.discoveryAccounts.invalidSimklCode':
+    'Neplatný kód zariadenia pre Simkl.',
+  'lumen.discoveryAccounts.invalidTraktLink':
+    'Neplatný autorizačný odkaz pre Trakt.',
+  'lumen.discoveryAccounts.keepConnected': 'Ponechať pripojenie',
+  'lumen.discoveryAccounts.loading': 'Načítavajú sa účty na sledovanie…',
+  'lumen.discoveryAccounts.openDiscoverySettings':
+    'Otvoriť nastavenia objavovania',
+  'lumen.discoveryAccounts.providerUpdateFailure':
+    'Účet na sledovanie sa nepodarilo aktualizovať.',
+  'lumen.discoveryAccounts.reconnect': 'Znova pripojiť {provider}',
+  'lumen.discoveryAccounts.setupRequiredPlural':
+    'Služby {providers} treba pred pripojením nastaviť.',
+  'lumen.discoveryAccounts.setupRequiredSingular':
+    'Službu {providers} treba pred pripojením nastaviť.',
+  'lumen.discoveryAccounts.simklExpired':
+    'Platnosť autorizácie pre Simkl vypršala. Začnite znova a získate nový kód.',
+  'lumen.discoveryAccounts.simklInstruction':
+    'Zadajte kód {code} na stránke Simkl. Platnosť kódu vyprší o {time}.',
+  'lumen.discoveryAccounts.startFailure':
+    'Autorizáciu pre {provider} sa nepodarilo spustiť.',
+  'lumen.discoveryAccounts.traktDenied':
+    'Autorizácia pre Trakt bola zamietnutá.',
+  'lumen.discoveryAccounts.traktExpired':
+    'Platnosť autorizácie pre Trakt vypršala. Začnite znova.',
+  'lumen.discoveryAccounts.traktIncomplete':
+    'Autorizácia pre Trakt sa nedokončila.',
+  'lumen.discoveryRegions.any.language': 'Ľubovoľný jazyk',
+  'lumen.discoveryRegions.any.region': 'Ľubovoľný región',
+  'lumen.discoveryRegions.confirmFailure':
+    'Uložené nastavenia objavovania sa nepodarilo overiť.',
+  'lumen.discoveryRegions.field.blocklistLanguage': 'Jazyk skrytých titulov',
+  'lumen.discoveryRegions.field.blocklistRegion': 'Región skrytých titulov',
+  'lumen.discoveryRegions.field.discoverRegion': 'Región objavovania',
+  'lumen.discoveryRegions.field.originalLanguage': 'Pôvodný jazyk',
+  'lumen.discoveryRegions.field.streamingRegion': 'Región streamovania',
+  'lumen.discoveryRegions.languages': 'jazyky',
+  'lumen.discoveryRegions.loading':
+    'Načítavajú sa nastavenia regiónov pre objavovanie…',
+  'lumen.discoveryRegions.regions': 'Regióny',
+  'lumen.discoveryRegions.save': 'Uložiť nastavenia regiónov',
+  'lumen.discoveryRegions.saveFailure':
+    'Nastavenia regiónov pre objavovanie sa nepodarilo uložiť.',
+  'lumen.discoveryRegions.saved':
+    'Nastavenia regiónov pre objavovanie boli uložené.',
+  'lumen.discoveryRegions.settings': 'nastavenia regiónov pre objavovanie',
+  'lumen.discoveryRegions.title': 'Regióny a jazyky pre objavovanie',
+  'lumen.discoveryRegions.visibility.hideAvailable': 'Skryť dostupné tituly',
+  'lumen.discoveryRegions.visibility.hideBlocklisted':
+    'Nezobrazovať skryté tituly ani správcom zoznamu skrytých titulov',
+  'lumen.discoveryRegions.visibility.hideRequested': 'Skryť vyžiadané tituly',
+  'lumen.discoveryRegions.visibility.includeAdult':
+    'Zahrnúť obsah pre dospelých do vyhľadávania a objavovania cez TMDB',
+  'lumen.downloads.actionFailed':
+    'Akciu sa nepodarilo potvrdiť: {message} Pred ďalším pokusom si prečítajte aktuálne upozornenie.',
+  'lumen.downloads.page': 'Strana {page}',
+  'lumen.downloads.previewFailed':
+    'Náhľad týchto súborov sa nepodarilo zobraziť.',
+  'lumen.downloads.previewLoading': 'Načítava sa náhľad súborov…',
+  'lumen.downloads.searchFailed':
+    'V knižnici tejto služby sa nepodarilo vyhľadávať.',
+  'lumen.error.loadFailed': 'Tento obsah sa nepodarilo načítať.',
+  'lumen.error.loadWhat': 'Nepodarilo sa načítať {what}',
+  'lumen.error.what.gameContent': 'edície a doplnky hier',
+  'lumen.error.what.movieProviders': 'poskytovateľov filmov',
+  'lumen.error.what.seriesProviders': 'poskytovateľov seriálov',
+  'lumen.error.what.thisPage': 'túto stránku',
+  'lumen.error.what.platformMatches': 'zhody platforiem',
+  'lumen.error.what.sportarrIntegration': 'integráciu so Sportarr',
+  'lumen.error.what.setupSettings': 'nastavenia úvodnej konfigurácie',
+  'lumen.error.what.setup': 'úvodnú konfiguráciu',
+  'lumen.error.what.accessRequests': 'žiadosti o prístup k TV',
+  'lumen.error.noPermission': 'Na túto akciu nemáte oprávnenie.',
+  'lumen.error.offline':
+    'Ste offline. Skontrolujte pripojenie a skúste to znova.',
+  'lumen.error.rateLimited':
+    'Príliš veľa požiadaviek. Počkajte minútu a skúste to znova.',
+  'lumen.error.requestFailed': 'Požiadavka zlyhala. Skúste to znova.',
+  'lumen.error.serverProblem':
+    'Na serveri nastal problém. Skúste to o chvíľu znova.',
+  'lumen.error.serverUnreachable':
+    'Nepodarilo sa pripojiť k serveru. Skontrolujte pripojenie a skúste to znova.',
+  'lumen.error.sessionEnded': 'Vaša relácia sa skončila. Prihláste sa znova.',
+  'lumen.error.timeout': 'Server neodpovedal včas. Skúste to znova.',
+  'lumen.pageBoundary.body':
+    'Ostatné časti Lumenu fungujú. Skúste to znova alebo prejdite na inú stránku.',
+  'lumen.pageBoundary.reload': 'Načítať znova',
+  'lumen.pageBoundary.title': 'Na tejto stránke nastal problém',
+  'lumen.followButton.follow': 'Sledovať',
+  'lumen.followButton.followFutureVolumes': 'Sledovať ďalšie zväzky',
+  'lumen.followButton.followNarrator': 'Sledovať: {name}',
+  'lumen.followButton.followStoryExpansions': 'Sledovať rozšírenia príbehu',
+  'lumen.followButton.following': 'Sledované',
+  'lumen.followButton.confirmFailure':
+    'Zmenu sledovania sa nepodarilo potvrdiť. Načítajte stránku znova a skúste to ešte raz.',
+  'lumen.followButton.statusRefreshed':
+    'Stav sledovania sa obnovil. Skontrolujte, aká akcia je teraz k dispozícii.',
+  'lumen.followButton.retryStatus': 'Znova overiť stav sledovania',
+  'lumen.followButton.updateFailed': 'Sledovanie sa nepodarilo aktualizovať',
+  'lumen.following.accessRequired':
+    'Na používanie sekcie Sledované potrebujete oprávnenie podávať žiadosti.',
+  'lumen.following.description':
+    'Novinky podľa toho, ktoré osoby, produkčné spoločnosti, televízne siete, žánre, rozprávačov, série, hry, interpretov a projekty sledujete. Pri každej novinke sa dozviete, prečo sa vám zobrazila.',
+  'lumen.following.from': 'Zdroj: {subject}',
+  'lumen.following.howBody':
+    'Vyberte možnosť Sledovať pri osobe, produkčnej spoločnosti, televíznej sieti, žánri, rozprávačovi, sérii, hre, interpretovi alebo projekte úprav. Pri prvej kontrole sa môžu zobraziť až tri aktuálne pripravované tituly z každého typu médií. Pri ďalších kontrolách pribúdajú novinky o nedávnych alebo pripravovaných tituloch. SeerrNG kontroluje novinky približne každých 30 minút. Uvedený dátum vydania nezaručuje dostupnosť v knižnici. Žiadosti sa za vás odošlú len vtedy, ak zapnete možnosť Žiadať automaticky, ktorá je dostupná iba pre knihy.',
+  'lumen.following.howHeading': 'Ako funguje sledovanie',
+  'lumen.following.loadingSubscriptions':
+    'Načítava sa zoznam sledovaných položiek…',
+  'lumen.following.loadingUpdates': 'Načítavajú sa novinky…',
+  'lumen.following.markAllSeen': 'Označiť všetko ako prečítané ({count})',
+  'lumen.following.markSeen': 'Označiť ako prečítané: {title}',
+  'lumen.following.markSeenButton': 'Označiť ako prečítané',
+  'lumen.following.nextPage': 'Ďalšia stránka',
+  'lumen.following.noSubscriptions': 'Zatiaľ nič nesledujete.',
+  'lumen.following.noUpdates': 'Na tejto stránke nie sú žiadne novinky.',
+  'lumen.following.empty':
+    'Z toho, čo sledujete, zatiaľ nie sú žiadne novinky.',
+  'lumen.following.notifyMe': 'Upozorniť ma',
+  'lumen.following.previousPage': 'Predchádzajúca strana',
+  'lumen.following.reason.collectorsAreSharing':
+    'Zberatelia, ktorých sledujete, zdieľajú titul {title}.',
+  'lumen.following.reason.fullCastProduction':
+    'Titul {title} má aj verziu s kompletným hereckým obsadením.',
+  'lumen.following.reason.newArtistRelease':
+    'Od interpreta {artist} vyšiel titul {title}.',
+  'lumen.following.reason.newBookByAuthor':
+    'Od autora {author} je k dispozícii nové dielo: {title}.',
+  'lumen.following.reason.newBookByNarrator':
+    'Novú audioknihu {title} číta {narrator}.',
+  'lumen.following.reason.newExpansion': 'Nový obsah pre hru {game}: {title}.',
+  'lumen.following.reason.newFranchiseRelation':
+    'Nová súvislosť v rámci franšízy {franchise}: {relation}.',
+  'lumen.following.reason.newNarrationAvailable':
+    'Titul {title} je dostupný aj v inom podaní. Čítajú: {narrators}.',
+  'lumen.following.reason.newPatchVersion':
+    'Pre hru {game} je k dispozícii {project} vo verzii {version}.',
+  'lumen.following.reason.newVideoTitle':
+    'Nový film alebo seriál súvisiaci s položkou {subject}: {title} ({date}).',
+  'lumen.following.reason.newVolumeReleased':
+    'Vyšiel nový zväzok série {series} v jazyku {language}: {title}.',
+  'lumen.following.reason.nextVolumeAnnounced':
+    'Bol oznámený ďalší zväzok série {series} v jazyku {language}: {title}.',
+  'lumen.following.reason.savedDiscoveryMatch':
+    'Nová zhoda pre „{discovery}“: {attributes}.',
+  'lumen.following.reason.upcomingVideoTitle':
+    'Pripravovaný film alebo seriál súvisiaci s položkou {subject}: {title} ({date}).',
+  'lumen.following.reason.videoReleaseDateReached':
+    'Uvádzaný dátum vydania titulu {title} ({date}), ktorý súvisí s položkou {subject}, už uplynul.',
+  'lumen.following.requestAutomatically': 'Žiadať automaticky',
+  'lumen.following.saveFailure': 'Zmenu sa nepodarilo uložiť',
+  'lumen.following.stopFollowing': 'Prestať sledovať',
+  'lumen.following.stopFollowingSubject': 'Prestať sledovať: {subject}',
+  'lumen.following.updates': 'Novinky pre vás',
+  'lumen.following.whatYouFollow': 'Čo sledujete',
+  'lumen.franchise.addError': 'Súvislosť sa nepodarilo pridať',
+  'lumen.franchise.addRelationship': 'Pridať súvislosť',
+  'lumen.franchise.backToSeries': 'Späť na sériu',
+  'lumen.franchise.cancel': 'Zrušiť',
+  'lumen.franchise.catalogueId': 'ID v katalógu',
+  'lumen.franchise.confidence': 'miera istoty',
+  'lumen.franchise.confidence.high': 'vysoká istota',
+  'lumen.franchise.confidence.low': 'nízka istota',
+  'lumen.franchise.confidence.moderate': 'stredná istota',
+  'lumen.franchise.confirm': 'Potvrdiť',
+  'lumen.franchise.evidence': 'Dôkazy',
+  'lumen.franchise.forTitle': 'Franšíza titulu {title}',
+  'lumen.franchise.format.audiobook': 'Audiokniha',
+  'lumen.franchise.format.ebook': 'E-kniha',
+  'lumen.franchise.group.adaptation': 'Adaptácie',
+  'lumen.franchise.group.prequel': 'Prequely',
+  'lumen.franchise.group.related': 'Súvisiace tituly',
+  'lumen.franchise.group.sequel': 'Pokračovania',
+  'lumen.franchise.group.sideStory': 'Vedľajšie príbehy',
+  'lumen.franchise.group.soundtracks': 'Soundtracky',
+  'lumen.franchise.group.source': 'Predlohy',
+  'lumen.franchise.hide': 'Skryť',
+  'lumen.franchise.invalid': 'Neplatný názov franšízy.',
+  'lumen.franchise.loading': 'Načítava sa franšíza…',
+  'lumen.franchise.mediaType': 'Typ média',
+  'lumen.franchise.noAniListMatch':
+    'V AniListe sa nenašla zhoda. Ručne vybrané odkazy môžu byť aj tak k dispozícii.',
+  'lumen.franchise.noRelationships':
+    'Nenašli sa žiadne prepojenia v rámci franšízy.',
+  'lumen.franchise.relatedTitle': 'Súvisiaci titul',
+  'lumen.franchise.relation.adaptation': 'Adaptácia',
+  'lumen.franchise.relation.prequel': 'Prequel',
+  'lumen.franchise.relation.sameFranchise': 'Rovnaká franšíza',
+  'lumen.franchise.relation.sequel': 'Pokračovanie',
+  'lumen.franchise.relation.sideStory': 'Vedľajší príbeh',
+  'lumen.franchise.relation.soundtrack': 'Soundtrack',
+  'lumen.franchise.relation.sourceMaterial': 'Predloha',
+  'lumen.franchise.relationship': 'Prepojenie',
+  'lumen.franchise.saveRelationship': 'Uložiť prepojenie',
+  'lumen.franchise.target.album': 'Album',
+  'lumen.franchise.target.anime': 'Anime',
+  'lumen.franchise.target.book': 'Kniha',
+  'lumen.franchise.target.game': 'Hra',
+  'lumen.franchise.target.manga': 'Manga',
+  'lumen.franchise.target.movie': 'Film',
+  'lumen.franchise.target.novel': 'Román',
+  'lumen.franchise.target.series': 'Seriál',
+  'lumen.franchise.title': 'Franšíza',
+  'lumen.franchise.updateError': 'Prepojenie sa nepodarilo aktualizovať',
+  'lumen.franchise.validationError':
+    'Vyberte typ prepojenia a zadajte názov súvisiaceho titulu a jeho ID v katalógu.',
+  'lumen.franchise.verified': 'Overené',
+  'lumen.franchise.what': 'franšíza',
+  'lumen.gameFinder.browseGames': 'Prehliadať hry',
+  'lumen.gameFinder.commaSeparated': 'Oddelené čiarkami',
+  'lumen.gameFinder.deleteCancel': 'Ponechať vyhľadávanie',
+  'lumen.gameFinder.deleteConfirm': 'Odstrániť vyhľadávanie',
+  'lumen.gameFinder.deleteFailure': 'Vyhľadávanie sa nepodarilo odstrániť.',
+  'lumen.gameFinder.deleteNamedSearch': 'Odstrániť {name}',
+  'lumen.gameFinder.deleteTitle': 'Odstrániť uložené vyhľadávanie?',
+  'lumen.gameFinder.facet.excludeThemes': 'Vylúčiť témy',
+  'lumen.gameFinder.facet.gameModes': 'Herné režimy',
+  'lumen.gameFinder.facet.genres': 'Žánre',
+  'lumen.gameFinder.facet.languages': 'Jazyky',
+  'lumen.gameFinder.facet.perspectives': 'Perspektívy',
+  'lumen.gameFinder.facet.themes': 'Témy',
+  'lumen.gameFinder.filter.maxHoursToBeat': 'Maximálny počet hodín na dohranie',
+  'lumen.gameFinder.filter.minYear': 'Najskorší rok vydania',
+  'lumen.gameFinder.invalidResponse':
+    'Vyhľadávač hier vrátil neplatnú odpoveď.',
+  'lumen.gameFinder.invalidSaved':
+    'Odpoveď pri načítaní uložených vyhľadávaní je neplatná.',
+  'lumen.gameFinder.keywords': 'Kľúčové slová',
+  'lumen.gameFinder.loadMore': 'Načítať ďalšie výsledky',
+  'lumen.gameFinder.loadingSaved': 'Načítavajú sa uložené vyhľadávania…',
+  'lumen.gameFinder.matches': 'Výsledky',
+  'lumen.gameFinder.matchingGames': 'zodpovedajúcich hier',
+  'lumen.gameFinder.moreGames': 'ďalších hier',
+  'lumen.gameFinder.noMatches': 'Žiadna hra nezodpovedá týmto filtrom.',
+  'lumen.gameFinder.noSaved': 'Zatiaľ tu nie sú žiadne uložené vyhľadávania.',
+  'lumen.gameFinder.notify': 'Upozorniť ma na nové výsledky',
+  'lumen.gameFinder.questarrUnavailable':
+    'Vyhľadávač hier sa nepodarilo pripojiť k službe QuestarrNG.',
+  'lumen.gameFinder.runSearch': 'Spustiť {name}',
+  'lumen.gameFinder.saveFailure': 'Vyhľadávanie sa nepodarilo uložiť.',
+  'lumen.gameFinder.saveSearch': 'Uložiť vyhľadávanie',
+  'lumen.gameFinder.saved': 'Vyhľadávanie sa uložilo.',
+  'lumen.gameFinder.savedSearches': 'Uložené vyhľadávania',
+  'lumen.gameFinder.savedSearchesLower': 'uložených vyhľadávaní',
+  'lumen.gameFinder.searchFailure': 'Vyhľadávanie hier sa nepodarilo spustiť.',
+  'lumen.gameFinder.searchName': 'Názov vyhľadávania',
+  'lumen.gameFinder.showMatches': 'Zobraziť výsledky',
+  'lumen.gameFinder.showingPrevious':
+    '{error} Zobrazujú sa predchádzajúce výsledky.',
+  'lumen.gameFinder.title': 'Vyhľadávač hier',
+  'lumen.gameLibrary.2Owners': 'Aspoň 2 vlastníci',
+  'lumen.gameLibrary.addAGame': 'Pridať hru',
+  'lumen.gameLibrary.addGame': 'Pridať hru',
+  'lumen.gameLibrary.addToMyGames': 'Pridať do mojich hier',
+  'lumen.gameLibrary.addedAsPrivateBacklogGame':
+    'Hra bola pridaná do súkromného zoznamu hier na neskôr.',
+  'lumen.gameLibrary.addingToMyGames': 'Pridáva sa…',
+  'lumen.gameLibrary.allProgress': 'Všetky stavy hrania',
+  'lumen.gameLibrary.allSharedGames': 'Všetky zdieľané hry',
+  'lumen.gameLibrary.allTypes': 'Všetky typy',
+  'lumen.gameLibrary.alreadyInMyGames': 'Už v zbierke Moje hry',
+  'lumen.gameLibrary.alsoOwnedOutsideSteam': 'Vlastnené aj mimo Steamu',
+  'lumen.gameLibrary.applyFilters': 'Použiť filtre',
+  'lumen.gameLibrary.backlog': 'Na neskôr',
+  'lumen.gameLibrary.browseGameCatalogue': 'Prehliadať katalóg hier',
+  'lumen.gameLibrary.cancel': 'Zrušiť',
+  'lumen.gameLibrary.checkingMyGames': 'Kontroluje sa zbierka Moje hry…',
+  'lumen.gameLibrary.completed': 'Dokončené',
+  'lumen.gameLibrary.confirmRemoval': 'Potvrdiť odstránenie',
+  'lumen.gameLibrary.confirmUnlink': 'Potvrdiť zrušenie prepojenia',
+  'lumen.gameLibrary.couldNotAddGameToMyGames':
+    'Túto hru sa nepodarilo pridať do zbierky Moje hry.',
+  'lumen.gameLibrary.couldnTLinkTheGame': 'Hru sa nepodarilo prepojiť',
+  'lumen.gameLibrary.couldnTRemoveTheGame': 'Hru sa nepodarilo odstrániť',
+  'lumen.gameLibrary.couldnTSaveTheGame': 'Hru sa nepodarilo uložiť',
+  'lumen.gameLibrary.couldnTUpdateTheSteamLibrary':
+    'Knižnicu Steamu sa nepodarilo aktualizovať',
+  'lumen.gameLibrary.dropped': 'Nedokončené',
+  'lumen.gameLibrary.edit': 'Upraviť',
+  'lumen.gameLibrary.editNamed': 'Upraviť {name}',
+  'lumen.gameLibrary.gameCatalogue': 'katalóg hier',
+  'lumen.gameLibrary.gameLibraryPages': 'Stránky knižnice hier',
+  'lumen.gameLibrary.gameLibraryViews': 'Zobrazenia knižnice hier',
+  'lumen.gameLibrary.gameTitle': 'Názov hry',
+  'lumen.gameLibrary.gameType': 'Typ hry',
+  'lumen.gameLibrary.householdGames': 'Hry domácnosti',
+  'lumen.gameLibrary.lastSynced':
+    'Posledná synchronizácia: {date} · počet hier: {count}',
+  'lumen.gameLibrary.linkACatalogueGame': 'Prepojiť hru z katalógu',
+  'lumen.gameLibrary.linkGame': 'Prepojiť hru',
+  'lumen.gameLibrary.linkNamed': 'Prepojiť {name}',
+  'lumen.gameLibrary.linkSteamAccount': 'Prepojiť účet Steam',
+  'lumen.gameLibrary.loadingGames': 'Načítavajú sa hry…',
+  'lumen.gameLibrary.loadingSteamAccountStatus': 'Načítava sa stav účtu Steam…',
+  'lumen.gameLibrary.minutesPlayed': 'Odohrané minúty: {minutes}',
+  'lumen.gameLibrary.minutesPlayedTogether':
+    'Spoločne odohrané minúty: {minutes}',
+  'lumen.gameLibrary.modernConsoles': 'Moderné konzoly',
+  'lumen.gameLibrary.myGames': 'Moje hry',
+  'lumen.gameLibrary.myGamesLookupFailure':
+    'Zbierku Moje hry sa nepodarilo skontrolovať.',
+  'lumen.gameLibrary.nextPage': 'Ďalšia stránka',
+  'lumen.gameLibrary.noGamesFound': 'Nenašli sa žiadne hry.',
+  'lumen.gameLibrary.noLinkableGamesFound':
+    'Nenašli sa žiadne hry na prepojenie.',
+  'lumen.gameLibrary.notMarkedOwned': 'Neoznačené ako vlastnené',
+  'lumen.gameLibrary.openMyGames': 'Otvoriť Moje hry',
+  'lumen.gameLibrary.owned': 'Vlastnené',
+  'lumen.gameLibrary.ownedOnSteam': 'Vlastnené v službe Steam',
+  'lumen.gameLibrary.ownerCount': 'Počet vlastníkov',
+  'lumen.gameLibrary.paused': 'Pozastavené',
+  'lumen.gameLibrary.pcGames': 'Hry pre PC',
+  'lumen.gameLibrary.platform': 'Platforma',
+  'lumen.gameLibrary.played': 'Už hrané',
+  'lumen.gameLibrary.playing': 'Práve hrám',
+  'lumen.gameLibrary.previousPage': 'Predchádzajúca stránka',
+  'lumen.gameLibrary.private': 'Súkromné',
+  'lumen.gameLibrary.privateGameLibrary': 'Súkromná knižnica hier',
+  'lumen.gameLibrary.privateGameLibraryDescription':
+    'Pridajte si hru do súkromnej knižnice hier. Potom môžete sledovať svoj postup a rozhodnúť sa, či ju chcete zdieľať s domácnosťou.',
+  'lumen.gameLibrary.privateLibrary': 'Súkromná knižnica',
+  'lumen.gameLibrary.progress': 'Postup',
+  'lumen.gameLibrary.removeGame': 'Odstrániť hru',
+  'lumen.gameLibrary.requestHistory': 'História žiadostí',
+  'lumen.gameLibrary.retroConsoles': 'Retro konzoly',
+  'lumen.gameLibrary.retryMyGamesCheck': 'Znova skontrolovať Moje hry',
+  'lumen.gameLibrary.saveChanges': 'Uložiť zmeny',
+  'lumen.gameLibrary.searchCatalogue': 'Hľadať v katalógu',
+  'lumen.gameLibrary.searchGameCatalogue': 'Hľadať v katalógu hier',
+  'lumen.gameLibrary.searchGames': 'Hľadať hry',
+  'lumen.gameLibrary.searchingCatalogue': 'Vyhľadáva sa v katalógu…',
+  'lumen.gameLibrary.shareWithHousehold': 'Zdieľať s domácnosťou',
+  'lumen.gameLibrary.sharedWithHousehold': 'Zdieľané s domácnosťou',
+  'lumen.gameLibrary.steamAccountLinkedNoSyncRecordedYet':
+    'Účet Steam je prepojený. Zatiaľ nie je zaznamenaná žiadna synchronizácia.',
+  'lumen.gameLibrary.steamAccountLinkedSyncToImportYourGames':
+    'Účet Steam je prepojený. Spustite synchronizáciu a importujte svoje hry.',
+  'lumen.gameLibrary.steamAccountStatus': 'Stav účtu Steam',
+  'lumen.gameLibrary.steamAccountUnlinked':
+    'Prepojenie s účtom Steam bolo zrušené.',
+  'lumen.gameLibrary.steamCouldNotBeLinkedTryAgain':
+    'Účet Steam sa nepodarilo prepojiť. Skúste to znova.',
+  'lumen.gameLibrary.steamImportIsUnavailableUntilAnAdministratorConfiguresIt':
+    'Import zo služby Steam nebude dostupný, kým ho správca nenastaví.',
+  'lumen.gameLibrary.steamLibraryImport': 'Import knižnice zo služby Steam',
+  'lumen.gameLibrary.steamSyncComplete':
+    'Synchronizácia so službou Steam je dokončená. Pridané: {added}, aktualizované: {updated}.',
+  'lumen.gameLibrary.storeOrCopy': 'Obchod alebo kópia',
+  'lumen.gameLibrary.syncSteamLibrary': 'Synchronizovať knižnicu Steam',
+  'lumen.gameLibrary.unlinkSteam': 'Zrušiť prepojenie so službou Steam',
+  'lumen.games.completionist': 'Dokončenie na 100 %',
+  'lumen.games.developer': 'Vývojár',
+  'lumen.games.gameVideo': 'Video z hry',
+  'lumen.games.hoursValue': '{hours} h',
+  'lumen.games.mainStory': 'Hlavný príbeh',
+  'lumen.games.mainStoryEstimate': 'Hlavný príbeh: {hours} h',
+  'lumen.games.platforms': 'Platformy',
+  'lumen.games.publisher': 'Vydavateľ',
+  'lumen.games.quickFinish': 'Rýchle dohranie',
+  'lumen.games.released': 'Dátum vydania',
+  'lumen.games.screenshots': 'Snímky obrazovky',
+  'lumen.games.steamLibrary': 'Knižnica Steam',
+  'lumen.games.systemAvailable': 'K dispozícii',
+  'lumen.games.systemTracked': 'Sledované',
+  'lumen.games.videos': 'Videá',
+  'lumen.games.watchVideo': 'Prehrať {name}',
+  'lumen.genrePicker.all': 'Všetky žánre',
+  'lumen.genrePicker.buttonLabel': '{title}: {summary}',
+  'lumen.genrePicker.count': 'Počet žánrov: {count}',
+  'lumen.genrePicker.done': 'Hotovo',
+  'lumen.genrePicker.excludeSelected': 'Vylúčiť vybrané žánre',
+  'lumen.genrePicker.excludeSummary': 'Vylúčiť: {summary}',
+  'lumen.genrePicker.matchAll': 'Všetky vybrané',
+  'lumen.genrePicker.matchAny': 'Aspoň jeden vybraný',
+  'lumen.genrePicker.matchGroup': 'Žánre na filtrovanie',
+  'lumen.genrePicker.oneGenre': '1 žáner',
+  'lumen.genrePicker.picked': 'Počet vybraných: {count}',
+  'lumen.genrePicker.title': 'Žánre',
+  'lumen.householdProfile.changePicture': 'Zmeniť profilový obrázok',
+  'lumen.householdProfile.editSettings': 'Upraviť nastavenia',
+  'lumen.householdProfile.invalidPlayback':
+    'Neplatná odpoveď s údajmi o prehrávaní.',
+  'lumen.householdProfile.invalidRequests':
+    'Neplatná odpoveď s nedávnymi žiadosťami.',
+  'lumen.householdProfile.invalidUserId': 'Neplatné ID používateľa.',
+  'lumen.householdProfile.invalidWatchlist':
+    'Neplatná odpoveď so zoznamom na pozretie.',
+  'lumen.householdProfile.joined': 'Členstvo od {date}',
+  'lumen.householdProfile.loadingPlayback': 'Načítavajú sa údaje o prehrávaní…',
+  'lumen.householdProfile.loadingRequests': 'Načítavajú sa žiadosti…',
+  'lumen.householdProfile.loadingWatchlist': 'Načítava sa zoznam na pozretie…',
+  'lumen.householdProfile.movie': 'Film',
+  'lumen.householdProfile.noRecentlyWatched':
+    'Nie sú tu žiadne nedávno pozreté tituly.',
+  'lumen.householdProfile.noRequests': 'Zatiaľ žiadne žiadosti.',
+  'lumen.householdProfile.noWatchlistTitles':
+    'V tomto zozname na pozretie nie sú žiadne tituly.',
+  'lumen.householdProfile.pictureFormatError':
+    'Vyberte obrázok vo formáte JPEG, PNG alebo WebP.',
+  'lumen.householdProfile.pictureSizeError':
+    'Vyberte obrázok, ktorý nie je prázdny a nemá viac ako 5 MB.',
+  'lumen.householdProfile.pictureUpdateError':
+    'Profilový obrázok sa nepodarilo aktualizovať.',
+  'lumen.householdProfile.playbackActivity': 'História prehrávania',
+  'lumen.householdProfile.playbackActivityLower': 'história prehrávania',
+  'lumen.householdProfile.playbackLoadError':
+    'Nepodarilo sa načítať históriu prehrávania',
+  'lumen.householdProfile.profileLoadError':
+    'Nepodarilo sa načítať profil domácnosti',
+  'lumen.householdProfile.profileLower': 'profil domácnosti',
+  'lumen.householdProfile.recentRequests': 'Nedávne žiadosti',
+  'lumen.householdProfile.recentRequestsLower': 'nedávne žiadosti',
+  'lumen.householdProfile.recentlyWatched': 'Nedávno sledované',
+  'lumen.householdProfile.requestTitlesError':
+    'Nepodarilo sa načítať názvy požadovaných titulov.',
+  'lumen.householdProfile.requestsLoadError':
+    'Nepodarilo sa načítať nedávne žiadosti',
+  'lumen.householdProfile.series': 'Seriály',
+  'lumen.householdProfile.title': 'Profil domácnosti',
+  'lumen.householdProfile.totalPlays': 'Celkový počet prehraní: {count}',
+  'lumen.householdProfile.uploadingPicture': 'Nahráva sa obrázok…',
+  'lumen.householdProfile.userId': 'ID používateľa: {id}',
+  'lumen.householdProfile.viewWatchlist': 'Zobraziť zoznam na pozretie',
+  'lumen.householdProfile.watchlist': 'Zoznam na pozretie',
+  'lumen.householdProfile.watchlistLoadError':
+    'Nepodarilo sa načítať zoznam na pozretie',
+  'lumen.householdProfile.watchlistLower': 'zoznam na pozretie',
+  'lumen.identityPacks.acknowledge':
+    'Rozumiem, že tento balík platí pre všetky účty.',
+  'lumen.identityPacks.choose': 'Vybrať súbor balíka',
+  'lumen.identityPacks.clear': 'Zrušiť výber súboru',
+  'lumen.identityPacks.confirmDelete': 'Odstrániť zdieľaný balík',
+  'lumen.identityPacks.delete': 'Odstrániť balík',
+  'lumen.identityPacks.deleteFailure':
+    'Balík sa nepodarilo odstrániť. Skúste to znova.',
+  'lumen.identityPacks.deleteWarning':
+    'Odstránením balíka {name} sa jeho zdieľané priradenia titulov odstránia zo všetkých účtov.',
+  'lumen.identityPacks.deleted':
+    'Balík {name} bol odstránený zo všetkých účtov.',
+  'lumen.identityPacks.download': 'Stiahnuť balík',
+  'lumen.identityPacks.downloadFailure':
+    'Balík sa nepodarilo stiahnuť. Skúste to znova.',
+  'lumen.identityPacks.draftSummary':
+    'Počet priradení titulov v balíku {name} ({id}): {count}.',
+  'lumen.identityPacks.empty': 'Zatiaľ nebol zverejnený žiadny zdieľaný balík.',
+  'lumen.identityPacks.fileTooLarge': 'Balík môže mať najviac 5 MiB.',
+  'lumen.identityPacks.help':
+    'Zdieľané balíky platia pre všetky účty. Vlastné priradenie používateľa má prednosť.',
+  'lumen.identityPacks.invalidFile':
+    'Vyberte podporovaný súbor JSON s balíkom priradení titulov.',
+  'lumen.identityPacks.keep': 'Ponechať zdieľaný balík',
+  'lumen.identityPacks.loading': 'Načítavajú sa zdieľané balíky…',
+  'lumen.identityPacks.packCount': '{id} · Počet priradení titulov: {count}',
+  'lumen.identityPacks.publish': 'Zverejniť zdieľaný balík',
+  'lumen.identityPacks.publishFailure':
+    'Balík sa nepodarilo zverejniť. Skontrolujte súbor a skúste to znova.',
+  'lumen.identityPacks.published':
+    'Balík {name} bol zverejnený. Zhody: {total} celkovo, {imported} nových, {updated} zmenených, {unchanged} nezmenených, {removed} odstránených.',
+  'lumen.identityPacks.readFailure': 'Vybraný súbor sa nepodarilo prečítať.',
+  'lumen.identityPacks.replace': 'Nahradiť zdieľaný balík',
+  'lumen.identityPacks.replaceWarning':
+    'Zverejnením sa nahradia všetky položky v prípadnom existujúcom balíku s týmto ID.',
+  'lumen.identityPacks.title': 'Zdieľané zhody titulov pri objavovaní',
+  'lumen.identityPacks.what': 'zdieľané balíky zhôd titulov',
+  'lumen.importMediaServerUsers.alreadyImported': 'Už importované',
+  'lumen.importMediaServerUsers.close': 'Zavrieť import',
+  'lumen.importMediaServerUsers.confirmTitle': '{action}?',
+  'lumen.importMediaServerUsers.failure':
+    'Používateľov sa nepodarilo importovať.',
+  'lumen.importMediaServerUsers.goBack': 'Späť',
+  'lumen.importMediaServerUsers.importSelected':
+    'Importovať vybraných používateľov',
+  'lumen.importMediaServerUsers.imported':
+    'Importovaní používatelia: {added}, aktualizovaní: {refreshed}.',
+  'lumen.importMediaServerUsers.loading':
+    'Načítavajú sa používatelia poskytovateľa…',
+  'lumen.importMediaServerUsers.noNewUsers':
+    'Nie sú k dispozícii žiadni noví používatelia na import.',
+  'lumen.importMediaServerUsers.selectedBody':
+    'Počet vybraných používateľov zo služby {provider}: {count}.',
+  'lumen.importMediaServerUsers.sync':
+    'Synchronizovať existujúcich používateľov',
+  'lumen.importMediaServerUsers.syncBody':
+    'Aktualizovať prepojené účty Plex a importovať používateľov Plex, ktorí po novom spĺňajú podmienky.',
+  'lumen.importMediaServerUsers.syncExisting':
+    'Synchronizovať existujúcich používateľov',
+  'lumen.importMediaServerUsers.title':
+    'Importovať používateľov zo služby {provider}',
+  'lumen.importMediaServerUsers.userGroup': 'používatelia služby {provider}',
+  'lumen.importMediaServerUsers.what': 'používatelia služby {provider}',
+  'lumen.indexerSearch.handoffUnconfirmed':
+    'Odovzdanie klientovi sa nepodarilo potvrdiť. Skontrolujte klienta, potom znova vyhľadajte položku a skúste ju odovzdať.',
+  'lumen.indexerSearch.noCategories':
+    'Pre tento účet nie sú dostupné žiadne povolené kategórie médií.',
+  'lumen.indexerSearch.resultsFound':
+    'Počet výsledkov z aplikácie Prowlarr: {count}.',
+  'lumen.issueReport.4k': '4K',
+  'lumen.issueReport.cancel': 'Zrušiť',
+  'lumen.issueReport.chooseEpisodes': 'Vybrať epizódy',
+  'lumen.issueReport.chooseScope':
+    'Vyberte série alebo epizódy, ktorých sa problém týka.',
+  'lumen.issueReport.describe': 'Opíšte problém',
+  'lumen.issueReport.description': 'Opis problému',
+  'lumen.issueReport.episode': 'Epizóda {episode}',
+  'lumen.issueReport.episodes': 'epizódy série',
+  'lumen.issueReport.hd': 'HD',
+  'lumen.issueReport.issueType': 'Typ problému',
+  'lumen.issueReport.loadingEpisodes': 'Načítavajú sa epizódy…',
+  'lumen.issueReport.media': 'Médiá',
+  'lumen.issueReport.myAccount': 'Môj účet',
+  'lumen.issueReport.noSeasons':
+    'Pri tejto kvalite nie je možné nahlásiť problém so žiadnou sériou.',
+  'lumen.issueReport.quality': 'Kvalita',
+  'lumen.issueReport.reason': 'Dôvod',
+  'lumen.issueReport.reason.damaged_file': 'Poškodený alebo nečitateľný súbor',
+  'lumen.issueReport.reason.incorrect_metadata':
+    'Nesprávny názov alebo metadáta',
+  'lumen.issueReport.reason.missing_content': 'Chýbajúci obsah',
+  'lumen.issueReport.reason.missing_issue': 'Chýbajúce číslo',
+  'lumen.issueReport.reason.other': 'Iné',
+  'lumen.issueReport.reason.wrong_edition': 'Nesprávne vydanie alebo variant',
+  'lumen.issueReport.reason.wrong_issue': 'Nesprávne číslo alebo dátum',
+  'lumen.issueReport.reportFor': 'Nahlásiť v mene',
+  'lumen.issueReport.reportIssue': 'Nahlásiť problém',
+  'lumen.issueReport.reporters': 'nahlasovatelia',
+  'lumen.issueReport.search': 'Hľadať',
+  'lumen.issueReport.searchUsers': 'Hľadať používateľov',
+  'lumen.issueReport.season': 'Séria {season}',
+  'lumen.issueReport.submit': 'Odoslať hlásenie',
+  'lumen.issueReport.type.1': 'Obraz',
+  'lumen.issueReport.type.2': 'Zvuk',
+  'lumen.issueReport.type.3': 'Titulky',
+  'lumen.issueReport.type.4': 'Iné',
+  'lumen.issueReport.unconfirmed':
+    'Hlásenie sa nepodarilo potvrdiť. Pred opätovným odoslaním skontrolujte zoznam problémov.',
+  'lumen.issueReport.userName': 'Používateľské meno',
+  'lumen.issueReport.wholeSeason': 'Vybrať celú sériu',
+  'lumen.issues.addComment': 'Pridať komentár',
+  'lumen.issues.album': 'Album',
+  'lumen.issues.allIssues': 'Všetky problémy',
+  'lumen.issues.anyAlbumType': 'Ľubovoľný typ albumu',
+  'lumen.issues.backToIssues': 'Späť na zoznam problémov',
+  'lumen.issues.cancelEdit': 'Zrušiť úpravy',
+  'lumen.issues.comment': 'Komentár',
+  'lumen.issues.deleteComment': 'Odstrániť komentár',
+  'lumen.issues.deleteCommentBody': 'Tento komentár sa natrvalo odstráni.',
+  'lumen.issues.deleteCommentQuestion': 'Odstrániť tento komentár?',
+  'lumen.issues.deleteIssue': 'Odstrániť problém',
+  'lumen.issues.deleteIssueBody':
+    'Hlásenie aj diskusia k nemu sa natrvalo odstránia.',
+  'lumen.issues.deleteIssueQuestion': 'Odstrániť tento problém?',
+  'lumen.issues.discussion': 'Diskusia k problému',
+  'lumen.issues.editComment': 'Upraviť komentár',
+  'lumen.issues.editDescription': 'Upraviť popis',
+  'lumen.issues.editIssueDescription': 'Upraviť popis problému',
+  'lumen.issues.ep': 'EP',
+  'lumen.issues.episode': 'Epizóda {episode}',
+  'lumen.issues.episodesLoadError':
+    'Podrobnosti o epizódach sa nepodarilo načítať.',
+  'lumen.issues.retryEpisodes': 'Skúsiť znova',
+  'lumen.issues.loadingEpisodes': 'Načítavajú sa podrobnosti o epizódach…',
+  'lumen.issues.untitledEpisode': 'Epizóda bez názvu',
+  'lumen.issues.noEpisodeDetails': 'Nenašli sa žiadne zodpovedajúce epizódy.',
+  'lumen.issues.allSeasons': 'Všetky série',
+  'lumen.issues.entireSeries': 'Celý seriál',
+  'lumen.issues.episodes': 'Epizódy {episodes}',
+  'lumen.issues.filter.filter': 'Stav problému',
+  'lumen.issues.filter.issueType': 'Typ problému',
+  'lumen.issues.filter.mediaType': 'Typ média',
+  'lumen.issues.filter.sort': 'Zoradenie problémov',
+  'lumen.issues.filter.sortDirection': 'Smer zoradenia',
+  'lumen.issues.filter.timeFrame': 'Obdobie nahlásenia',
+  'lumen.issues.group.filters': 'Filtre',
+  'lumen.issues.group.media': 'Filtre médií',
+  'lumen.issues.group.sort': 'Zoradiť podľa',
+  'lumen.issues.pinSaveFailed':
+    'Nastavenie zobrazenia filtra sa nepodarilo uložiť. Skúste to znova.',
+  'lumen.issues.group.task': 'Filtre úloh',
+  'lumen.issues.issue': 'Problém',
+  'lumen.issues.issues': 'Problémy',
+  'lumen.issues.loadFailed': 'Problémy sa nepodarilo načítať',
+  'lumen.issues.detailLoadFailed': 'Tento problém sa nepodarilo načítať',
+  'lumen.issues.loading': 'Načítavajú sa problémy…',
+  'lumen.issues.loadingIssue': 'Načítava sa problém…',
+  'lumen.issues.loadingTitle': 'Načítava sa titul…',
+  'lumen.issues.runtimeMinutes': '{value} min',
+  'lumen.issues.pageCount': 'Počet strán: {value}',
+  'lumen.issues.issueCount': 'Počet problémov: {value}',
+  'lumen.issues.hideDetails': 'Skryť podrobnosti',
+  'lumen.issues.viewDetails': 'Zobraziť podrobnosti',
+  'lumen.issues.issueDetails': 'Podrobnosti o probléme',
+  'lumen.issues.media.album': 'Album',
+  'lumen.issues.media.book': 'Kniha',
+  'lumen.issues.media.comic': 'Komiks',
+  'lumen.issues.media.magazine': 'Časopis',
+  'lumen.issues.media.movie': 'Film',
+  'lumen.issues.media.series': 'Seriál',
+  'lumen.issues.metadata.albumType': 'Typ albumu',
+  'lumen.issues.metadata.genre': 'Žáner',
+  'lumen.issues.metadata.network': 'Televízna stanica',
+  'lumen.issues.metadata.releaseYear': 'Rok vydania',
+  'lumen.issues.metadata.studio': 'Štúdio',
+  'lumen.issues.nextPage': 'Ďalšia strana',
+  'lumen.issues.noMatches': 'Tomuto zobrazeniu nezodpovedajú žiadne problémy.',
+  'lumen.issues.notFound': 'Problém sa nenašiel.',
+  'lumen.issues.open': 'Otvoriť',
+  'lumen.issues.openMedia': 'Otvoriť {media}',
+  'lumen.issues.option.filter.all': 'Všetky stavy',
+  'lumen.issues.option.filter.open': 'Otvorené',
+  'lumen.issues.option.filter.resolved': 'Vyriešené',
+  'lumen.issues.option.issueType.all': 'Všetky typy problémov',
+  'lumen.issues.option.issueType.audio': 'Zvuk',
+  'lumen.issues.option.issueType.other': 'Iné',
+  'lumen.issues.option.issueType.subtitle': 'Titulky',
+  'lumen.issues.option.issueType.video': 'Video',
+  'lumen.issues.option.mediaType.all': 'Všetky médiá',
+  'lumen.issues.option.mediaType.book': 'Knihy',
+  'lumen.issues.option.mediaType.comic': 'Komiksy',
+  'lumen.issues.option.mediaType.magazine': 'Časopisy',
+  'lumen.issues.option.mediaType.movie': 'Filmy',
+  'lumen.issues.option.mediaType.music': 'Hudba',
+  'lumen.issues.option.mediaType.tv': 'Seriály',
+  'lumen.issues.option.sort.all': 'Dátum nahlásenia',
+  'lumen.issues.option.sort.modified': 'Posledná aktualizácia',
+  'lumen.issues.option.sort.status': 'Stav',
+  'lumen.issues.option.sortDirection.all': 'Zostupne',
+  'lumen.issues.option.sortDirection.asc': 'Vzostupne',
+  'lumen.issues.option.timeFrame.14d': '14 dní',
+  'lumen.issues.option.timeFrame.30d': '30 dní',
+  'lumen.issues.option.timeFrame.6m': '6 mesiacov',
+  'lumen.issues.option.timeFrame.7d': '7 dní',
+  'lumen.issues.option.timeFrame.all': 'Bez časového obmedzenia',
+  'lumen.issues.page': 'Strana {page}',
+  'lumen.issues.pages': 'Stránkovanie zoznamu problémov',
+  'lumen.issues.previousPage': 'Predchádzajúca strana',
+  'lumen.issues.reopenIssue': 'Znovu otvoriť problém',
+  'lumen.issues.reporter': 'Nahlásil',
+  'lumen.issues.resolveIssue': 'Vyriešiť problém',
+  'lumen.issues.resolved': 'Vyriešené',
+  'lumen.issues.saveEdit': 'Uložiť úpravu',
+  'lumen.issues.search': 'Hľadať',
+  'lumen.issues.searchLabel': 'Hľadať problémy',
+  'lumen.issues.searchPlaceholder': 'Hľadať problémy',
+  'lumen.issues.season': 'Séria {season}',
+  'lumen.issues.single': 'Samostatné',
+  'lumen.issues.type.0': 'Problém',
+  'lumen.issues.type.1': 'Video',
+  'lumen.issues.type.2': 'Zvuk',
+  'lumen.issues.type.3': 'Titulky',
+  'lumen.issues.type.4': 'Iné',
+  'lumen.issues.updateUnconfirmed':
+    'Zmenu sa nepodarilo potvrdiť. Pred ďalším pokusom skontrolujte diskusiu.',
+  'lumen.issues.yearPlaceholder': 'RRRR alebo before-1970',
+  'lumen.keywordResults.empty':
+    'Nenašli sa žiadne zodpovedajúce tematické štítky.',
+  'lumen.keywordResults.loading': 'Hľadajú sa tematické štítky…',
+  'lumen.keywordResults.next': 'Ďalšia strana štítkov',
+  'lumen.keywordResults.page': 'Strana štítkov {page}',
+  'lumen.keywordResults.pageTotal': ' z {total}',
+  'lumen.keywordResults.pages': 'Strany tematických štítkov',
+  'lumen.keywordResults.previous': 'Predchádzajúca strana štítkov',
+  'lumen.keywordResults.results': 'Výsledky vyhľadávania tematických štítkov',
+  'lumen.keywordResults.what': 'tematické štítky',
+  'lumen.login.back': 'Späť',
+  'lumen.login.cancel': 'Zrušiť',
+  'lumen.login.companion': 'Sprievodca Lumen',
+  'lumen.login.continueLink': 'Pokračovať cez prihlasovací odkaz',
+  'lumen.login.continueServer': 'Pokračovať cez {serverName}',
+  'lumen.login.disabled': 'Prihlasovanie je vypnuté. Obráťte sa na správcu.',
+  'lumen.login.email': 'E-mail',
+  'lumen.login.errorConnection':
+    'Nepodarilo sa pripojiť k serveru {serverName}. Skúste to o chvíľu znova.',
+  'lumen.login.errorCredentials':
+    'Používateľské meno alebo heslo nie je správne.',
+  'lumen.login.errorEmail': 'Zadajte platnú e-mailovú adresu.',
+  'lumen.login.errorNoAccess':
+    'Tento účet zatiaľ nemá prístup. Požiadajte správcu servera, aby vás pridal.',
+  'lumen.login.errorTooMany':
+    'Príliš veľa pokusov o prihlásenie. Počkajte pár minút a skúste to znova.',
+  'lumen.login.errorUnknown':
+    'Pri prihlasovaní nastala chyba. Skúste to znova.',
+  'lumen.login.familySubtitle':
+    'Použite používateľské meno a heslo, ktorými sa prihlasujete na sledovanie.',
+  'lumen.login.forgotPassword': 'Zabudli ste heslo?',
+  'lumen.login.included': 'Lumen je súčasťou SeerrNG',
+  'lumen.login.moreOptions': 'Ďalšie možnosti prihlásenia',
+  'lumen.login.oidcCallbackFailure':
+    'Prihlásenie cez OpenID Connect sa nepodarilo dokončiť. Začnite odznova.',
+  'lumen.login.oidcStartFailure':
+    'Prihlásenie cez OpenID Connect sa nepodarilo spustiť. Skontrolujte nastavenia poskytovateľa a URL adresu aplikácie SeerrNG.',
+  'lumen.login.openFullSeerr': 'Otvoriť plné rozhranie SeerrNG',
+  'lumen.login.password': 'Heslo',
+  'lumen.login.plexLoading': 'Dokončuje sa prihlásenie cez Plex…',
+  'lumen.login.quickGettingCode': 'Získava sa kód…',
+  'lumen.login.quickInstructions':
+    'Na serveri {serverName} otvorte Nastavenia → Quick Connect a zadajte tento kód.',
+  'lumen.login.quickWaiting': 'Čaká sa na schválenie…',
+  'lumen.login.retry': 'Skúsiť znova',
+  'lumen.login.serverSubtitle':
+    'Použite rovnaký účet ako na serveri {serverName}.',
+  'lumen.login.serverUnreachable':
+    'Nepodarilo sa pripojiť k serveru. Skontrolujte pripojenie a skúste to znova.',
+  'lumen.login.serverUsername': 'Používateľské meno na serveri {serverName}',
+  'lumen.login.signIn': 'Prihlásiť sa',
+  'lumen.login.signInProvider': 'Prihlásiť sa cez {providerName}',
+  'lumen.login.signInServer': 'Prihlásiť sa cez {serverName}',
+  'lumen.login.signInWithCode': 'Prihlásiť sa kódom',
+  'lumen.login.titleBooks':
+    'Prihláste sa a požiadajte o filmy, seriály a knihy',
+  'lumen.login.titleVideo': 'Prihláste sa a požiadajte o filmy a seriály',
+  'lumen.login.useEmailInstead': 'Radšej použiť e-mail a heslo',
+  'lumen.login.useQuickConnect': 'Radšej použiť Quick Connect',
+  'lumen.login.useServerInstead': 'Radšej použiť účet zo servera {serverName}',
+  'lumen.login.username': 'Používateľské meno',
+  'lumen.magazineRequest.alreadyAvailable': 'Už je v knižnici',
+  'lumen.magazineRequest.alreadyRequested':
+    'O tento časopis už niekto požiadal',
+  'lumen.magazineRequest.approval': 'Schválenie',
+  'lumen.magazineRequest.approvalRequired': 'Vyžaduje sa schválenie',
+  'lumen.magazineRequest.autoApproved': 'Schválené automaticky',
+  'lumen.magazineRequest.backendFailure':
+    'Žiadosť o časopis sa nepodarilo odoslať.',
+  'lumen.magazineRequest.blocklisted':
+    'Tento časopis je v zozname skrytých titulov',
+  'lumen.magazineRequest.cancel': 'Zrušiť',
+  'lumen.magazineRequest.defaultService': 'Predvolená služba ({name})',
+  'lumen.magazineRequest.latestIssue': 'Najnovšie číslo',
+  'lumen.magazineRequest.noService':
+    'Nie je nastavená žiadna služba pre časopisy. O časopisy sa nedá požiadať.',
+  'lumen.magazineRequest.notAvailable': 'Nedostupné',
+  'lumen.magazineRequest.quotaPeriod': 'Obdobie pre limit: {days} dní.',
+  'lumen.magazineRequest.quotaReached':
+    'Limit žiadostí o časopisy bol vyčerpaný.',
+  'lumen.magazineRequest.quotaRemaining':
+    'Zostávajúci počet žiadostí o časopisy: {remaining} z {limit}.',
+  'lumen.magazineRequest.ready': 'Možno požiadať',
+  'lumen.magazineRequest.recheckQuota': 'Znova overiť limit',
+  'lumen.magazineRequest.requestFailure': 'Žiadosť sa nepodarilo odoslať',
+  'lumen.magazineRequest.requested': 'Žiadosť o časopis bola odoslaná',
+  'lumen.magazineRequest.send': 'Odoslať žiadosť',
+  'lumen.magazineRequest.service': 'Služba',
+  'lumen.magazineRequest.status': 'Stav',
+  'lumen.magazineRequest.title': 'Požiadať o časopis',
+  'lumen.magazineRequest.unavailable': 'O tento časopis sa nedá požiadať',
+  'lumen.managedEpisodeQueue.confirmBody':
+    'Táto zmena sa vzťahuje na existujúce aj budúce interaktívne žiadosti o seriály. Už vyžiadané epizódy zostanú vo fronte.',
+  'lumen.managedEpisodeQueue.confirmTitle':
+    'Uložiť predvolené nastavenie frontu epizód pre {name}?',
+  'lumen.managedEpisodeQueue.episodesAhead': 'Počet epizód vopred',
+  'lumen.managedEpisodeQueue.goBack': 'Späť',
+  'lumen.managedEpisodeQueue.loading': 'Načítava sa front epizód…',
+  'lumen.managedEpisodeQueue.off': 'Vypnuté',
+  'lumen.managedEpisodeQueue.saveDefault': 'Uložiť ako predvolené',
+  'lumen.managedEpisodeQueue.saveFailure':
+    'Predvolené nastavenie frontu epizód sa nepodarilo uložiť.',
+  'lumen.managedEpisodeQueue.saved':
+    'Predvolené nastavenie frontu epizód bolo uložené.',
+  'lumen.managedEpisodeQueue.title': 'Predvolené nastavenie frontu epizód',
+  'lumen.managedLinkedAccounts.confirm': 'Odpojiť účet',
+  'lumen.managedLinkedAccounts.confirmBody':
+    'Z tohto účtu sa odstráni prepojený spôsob prihlásenia.',
+  'lumen.managedLinkedAccounts.confirmTitle': 'Odpojiť {name}?',
+  'lumen.managedLinkedAccounts.empty': 'Žiadne prepojené účty.',
+  'lumen.managedLinkedAccounts.goBack': 'Späť',
+  'lumen.managedLinkedAccounts.loading': 'Načítavajú sa prepojené účty…',
+  'lumen.managedLinkedAccounts.passwordStatus': 'stav hesla',
+  'lumen.managedLinkedAccounts.unlink': 'Odpojiť {name}',
+  'lumen.managedLinkedAccounts.unlinkFailure': 'Účet sa nepodarilo odpojiť.',
+  'lumen.managedLinkedAccounts.unlinked': 'Účet bol odpojený.',
+  'lumen.managedLinkedAccounts.what': 'prepojené účty',
+  'lumen.managedLoginLinks.copied': 'Prihlasovací odkaz bol skopírovaný.',
+  'lumen.managedLoginLinks.copy': 'Skopírovať odkaz',
+  'lumen.managedLoginLinks.copyFallback':
+    'Označte odkaz v poli a skopírujte ho.',
+  'lumen.managedLoginLinks.create': 'Vytvoriť prihlasovací odkaz',
+  'lumen.managedLoginLinks.description':
+    'Každý odkaz platí 30 minút alebo do prvého použitia.',
+  'lumen.managedLoginLinks.empty': 'Zatiaľ žiadne prihlasovacie odkazy.',
+  'lumen.managedLoginLinks.expires': 'Platí do {date}',
+  'lumen.managedLoginLinks.loading': 'Načítavajú sa prihlasovacie odkazy…',
+  'lumen.managedLoginLinks.newLink': 'Nový prihlasovací odkaz',
+  'lumen.managedLoginLinks.revoke': 'Zneplatniť odkaz',
+  'lumen.managedLoginLinks.revoked': 'Prihlasovací odkaz bol zneplatnený.',
+  'lumen.managedLoginLinks.status.active': 'Aktívny',
+  'lumen.managedLoginLinks.status.expired': 'Platnosť vypršala',
+  'lumen.managedLoginLinks.status.revoked': 'Zrušený',
+  'lumen.managedLoginLinks.status.used': 'Použitý',
+  'lumen.managedLoginLinks.title': 'Jednorazové prihlasovacie odkazy',
+  'lumen.managedLoginLinks.updateFailure':
+    'Prihlasovacie odkazy sa nepodarilo aktualizovať.',
+  'lumen.managedLoginLinks.what': 'prihlasovacie odkazy',
+  'lumen.managedMaturity.description':
+    'Obmedzenie platí pri prehliadaní aj pri žiadostiach. Ak je nastavené, tituly bez uznávanej americkej vekovej klasifikácie sú blokované.',
+  'lumen.managedMaturity.loading': 'Načítavajú sa vekové obmedzenia…',
+  'lumen.managedMaturity.movieMaturityRatingLimit':
+    'Vekové obmedzenie pre filmy',
+  'lumen.managedMaturity.noLimit': 'Bez obmedzenia',
+  'lumen.managedMaturity.save': 'Uložiť vekové obmedzenia',
+  'lumen.managedMaturity.saveFailure':
+    'Vekové obmedzenia sa nepodarilo uložiť.',
+  'lumen.managedMaturity.saved': 'Vekové obmedzenia boli uložené.',
+  'lumen.managedMaturity.tvMaturityRatingLimit':
+    'Vekové obmedzenie pre seriály',
+  'lumen.managedMaturity.what': 'vekové obmedzenia',
+  'lumen.managedMediaCategories.accountOverrides':
+    'Používajú sa vlastné nastavenia účtu.',
+  'lumen.managedMediaCategories.confirmFailure':
+    'Uložené nastavenia sa nepodarilo overiť. Skontrolujte aktuálne hodnoty a skúste to znova.',
+  'lumen.managedMediaCategories.hide': 'Skryť',
+  'lumen.managedMediaCategories.indexerDetails': 'Podrobnosti o indexeroch',
+  'lumen.managedMediaCategories.indexerDisabled':
+    'Zobrazovanie podrobností o indexeroch je na serveri vypnuté.',
+  'lumen.managedMediaCategories.indexerFailure':
+    'Nastavenie viditeľnosti indexerov sa nepodarilo uložiť.',
+  'lumen.managedMediaCategories.indexerSaved':
+    'Nastavenie viditeľnosti indexerov bolo uložené.',
+  'lumen.managedMediaCategories.loading': 'Načítavajú sa kategórie médií…',
+  'lumen.managedMediaCategories.restore':
+    'Obnoviť predvolené nastavenia servera',
+  'lumen.managedMediaCategories.retry': 'Skúsiť znova',
+  'lumen.managedMediaCategories.save': 'Uložiť kategórie',
+  'lumen.managedMediaCategories.saveFailure':
+    'Kategórie médií sa nepodarilo uložiť.',
+  'lumen.managedMediaCategories.saved': 'Kategórie médií boli uložené.',
+  'lumen.managedMediaCategories.serverDefaults':
+    'Používajú sa predvolené nastavenia servera.',
+  'lumen.managedMediaCategories.show': 'Zobraziť',
+  'lumen.managedMediaCategories.useDefault':
+    'Použiť predvolenú hodnotu servera',
+  'lumen.managedMediaCategories.what': 'kategórie médií',
+  'lumen.managedPassword.confirmPassword': 'Potvrďte nové lokálne heslo',
+  'lumen.managedPassword.description':
+    'Nastavte nové heslo na lokálne prihlásenie do aplikácie SeerrNG pre účet {name}.',
+  'lumen.managedPassword.mismatch':
+    'Zadajte dvakrát rovnaké heslo s aspoň 8 znakmi.',
+  'lumen.managedPassword.newPassword': 'Nové lokálne heslo',
+  'lumen.managedPassword.save': 'Uložiť lokálne heslo',
+  'lumen.managedPassword.saveFailure': 'Lokálne heslo sa nepodarilo uložiť.',
+  'lumen.managedPassword.saved': 'Lokálne heslo bolo uložené.',
+  'lumen.managedQuotas.allTime': 'za celé obdobie',
+  'lumen.managedQuotas.bothValues':
+    'Zadajte obe hodnoty alebo obe polia vymažte, ak chcete použiť predvolené nastavenie servera.',
+  'lumen.managedQuotas.category.book': 'Knihy',
+  'lumen.managedQuotas.category.comic': 'Komiksy',
+  'lumen.managedQuotas.category.magazine': 'Časopisy',
+  'lumen.managedQuotas.category.movie': 'Filmy',
+  'lumen.managedQuotas.category.music': 'Hudba',
+  'lumen.managedQuotas.category.software': 'Softvér',
+  'lumen.managedQuotas.category.tv': 'Seriály',
+  'lumen.managedQuotas.confirmFailure':
+    'Uložený limit žiadostí sa nepodarilo overiť. Skontrolujte aktuálne hodnoty a skúste to znova.',
+  'lumen.managedQuotas.days': 'Obdobie limitu (dni)',
+  'lumen.managedQuotas.description':
+    'Ak chcete použiť predvolené nastavenie servera, nechajte obe polia prázdne.',
+  'lumen.managedQuotas.limit': 'Limit žiadostí',
+  'lumen.managedQuotas.loading': 'Načítavajú sa limity žiadostí…',
+  'lumen.managedQuotas.mediaType': 'Typ média',
+  'lumen.managedQuotas.perDay': 'za {count} deň',
+  'lumen.managedQuotas.perDays': 'za {count} dní',
+  'lumen.managedQuotas.requestWindow': '{count} žiadosť {window}',
+  'lumen.managedQuotas.requestsWindow': 'Počet žiadostí: {count} {window}',
+  'lumen.managedQuotas.save': 'Uložiť limit',
+  'lumen.managedQuotas.saveFailure': 'Limit žiadostí sa nepodarilo uložiť.',
+  'lumen.managedQuotas.saved': 'Limit žiadostí bol uložený.',
+  'lumen.managedQuotas.serverDefault': 'Predvolené nastavenie servera: {value}',
+  'lumen.managedQuotas.unlimited': 'neobmedzený počet žiadostí',
+  'lumen.managedQuotas.what': 'limity žiadostí',
+  'lumen.managedTvAccess.everyone': 'Povolené pre všetkých',
+  'lumen.managedTvAccess.loading':
+    'Načítavajú sa oprávnenia na žiadanie o seriály…',
+  'lumen.managedTvAccess.refresh': 'Obnoviť stav prístupu',
+  'lumen.managedTvAccess.requested': 'Dátum podania žiadosti: {date}',
+  'lumen.managedTvAccess.review':
+    'Posúdiť žiadosti o prístup k žiadaniu o seriály',
+  'lumen.managedTvAccess.status.approved': 'Schválené · vypnuté',
+  'lumen.managedTvAccess.status.denied': 'Žiadosť zamietnutá',
+  'lumen.managedTvAccess.status.enabled': 'Povolené pre tento účet',
+  'lumen.managedTvAccess.status.off': 'Vyžaduje sa schválenie',
+  'lumen.managedTvAccess.status.pending': 'Čaká na schválenie',
+  'lumen.managedTvAccess.title': 'Oprávnenie žiadať o seriály',
+  'lumen.me.accountSettings': 'Nastavenia účtu',
+  'lumen.me.appearance': 'Vzhľad',
+  'lumen.me.darkDefault': 'Predvolený je tmavý motív',
+  'lumen.me.discoverRows': 'Riadky v sekcii Objavovať',
+  'lumen.me.fullSeerrNG': 'Plná verzia SeerrNG',
+  'lumen.me.mediaServer': 'Mediálny server: {name}',
+  'lumen.me.mediaServerAdmin': 'Nastavil správca v súbore lumen-config.json',
+  'lumen.me.mediaServerFollows':
+    'Preberá nastavenie mediálneho servera zo SeerrNG',
+  'lumen.me.more': 'Viac',
+  'lumen.me.myProfile': 'Môj profil',
+  'lumen.me.narratorHelp':
+    'Vypnuté: Tlačidlo Požiadať hneď odošle žiadosť o najlepšiu dostupnú nahrávku',
+  'lumen.me.narratorTitle': 'Vyberať interpretov audiokníh',
+  'lumen.me.open': 'Otvoriť',
+  'lumen.me.openLink': 'Otvoriť {resource}',
+  'lumen.me.preferencesSaveFailure':
+    'Nastavenia Lumen sa nepodarilo zosynchronizovať s vaším účtom.',
+  'lumen.me.quickRequestHover':
+    'Keď prejdete kurzorom nad plagát, zobrazí sa tlačidlo Požiadať bez otvorenia detailov',
+  'lumen.me.quickRequestTitle': 'Rýchle žiadosti z plagátov',
+  'lumen.me.quickRequestTouch':
+    'Ťuknutím na + na plagáte požiadate o titul bez otvorenia detailov',
+  'lumen.me.releaseCalendar': 'Kalendár vydaní',
+  'lumen.me.requestOptionsHelp':
+    'Vypnuté: Tlačidlá Požiadať na plagátoch použijú predvolený server, kvalitu a priečinok',
+  'lumen.me.requestOptionsTitle':
+    'Vyberať server a priečinok pri rýchlych žiadostiach',
+  'lumen.me.requesting': 'Žiadosti',
+  'lumen.me.reset': 'Obnoviť',
+  'lumen.me.resetDefaults': 'Obnoviť predvolené nastavenia',
+  'lumen.me.resetDefaultsQuestion': 'Obnoviť predvolené nastavenia?',
+  'lumen.me.retry': 'Skúsiť znova',
+  'lumen.me.row.audiobooks': 'Obľúbené audioknihy',
+  'lumen.me.row.books': 'Obľúbené knihy',
+  'lumen.me.row.comingSoon': 'Už čoskoro',
+  'lumen.me.row.genres': 'Prehliadať podľa žánru',
+  'lumen.me.row.hero': 'Práve obľúbené',
+  'lumen.me.row.newOnServer': 'Novinky na serveri {server}',
+  'lumen.me.row.popularSeries': 'Obľúbené seriály',
+  'lumen.me.row.trendingMovies': 'Filmy v trende',
+  'lumen.me.setByAdmin': 'Nastavil správca',
+  'lumen.admin.animeShortcut': 'Pridať odkaz na anime do sekcie Seriály',
+  'lumen.admin.animeShortcutHelp':
+    'Členovia môžu tento odkaz skryť v sekcii Vy. Prístup k titulom sa tým nezmení.',
+  'lumen.me.showAnime': 'Zobraziť anime v sekcii Seriály',
+  'lumen.me.showBooksHelp': 'Vypnuté: Lumen zobrazuje iba filmy a seriály',
+  'lumen.me.showBooksTitle': 'Zobrazovať knihy a audioknihy',
+  'lumen.me.signOut': 'Odhlásiť sa',
+  'lumen.me.signOutFailure': 'Odhlásenie sa nepodarilo. Skúste to znova.',
+  'lumen.me.signedInTo': 'Prihlásenie do SeerrNG je aktívne',
+  'lumen.me.theme': 'Motív',
+  'lumen.me.theme.dark': 'Tmavý',
+  'lumen.me.theme.light': 'Svetlý',
+  'lumen.me.theme.system': 'Podľa zariadenia',
+  'lumen.me.wholeSeriesHelp': 'Vypnuté: Série vyberáte zakaždým ručne',
+  'lumen.me.wholeSeriesTitle': 'Predvolene žiadať o celý seriál',
+  'lumen.mediaCategory.sports': 'Šport',
+  'lumen.mediaServerConnection.analyzePlayback':
+    'Analyzovať médiá pri prehrávaní',
+  'lumen.mediaServerConnection.bridgeFailed':
+    'Prihlasovanie cez most sa nepodarilo zmeniť. Skontrolujte, či je Jellyfin pripojený a či je prihlasovanie cez mediálny server povolené.',
+  'lumen.mediaServerConnection.bridgeSaved':
+    'Nastavenia prihlasovania cez most boli uložené.',
+  'lumen.mediaServerConnection.chooseConnection': 'Vyberte pripojenie',
+  'lumen.mediaServerConnection.connection': 'Pripojenie k {provider}',
+  'lumen.mediaServerConnection.confirmFailure':
+    'Uložené nastavenia pripojenia sa nepodarilo overiť.',
+  'lumen.mediaServerConnection.discover': 'Vyhľadať servery Plex',
+  'lumen.mediaServerConnection.discoverFailed':
+    'Servery Plex sa nepodarilo vyhľadať. Skúste to znova alebo zadajte adresu ručne.',
+  'lumen.mediaServerConnection.discoveredConnection':
+    'Nájdené pripojenie k Plexu',
+  'lumen.mediaServerConnection.enableBridge':
+    'Povoliť prihlasovanie cez most Jellyfin',
+  'lumen.mediaServerConnection.enterAddress':
+    'Zadajte adresu ručne alebo zopakujte vyhľadávanie.',
+  'lumen.mediaServerConnection.field.apiKey': 'Kľúč API servera',
+  'lumen.mediaServerConnection.field.externalHostname':
+    'Externá URL adresa servera',
+  'lumen.mediaServerConnection.field.ip': 'Názov hostiteľa servera',
+  'lumen.mediaServerConnection.field.jellyfinForgotPasswordUrl':
+    'URL adresa na obnovenie hesla',
+  'lumen.mediaServerConnection.field.port': 'Port servera',
+  'lumen.mediaServerConnection.field.urlBase': 'Základná cesta servera',
+  'lumen.mediaServerConnection.field.webAppUrl':
+    'URL adresa webovej aplikácie Plex',
+  'lumen.mediaServerConnection.local': 'Lokálne',
+  'lumen.mediaServerConnection.noServers': 'Nenašli sa žiadne servery Plex.',
+  'lumen.mediaServerConnection.recommended': 'Odporúčané',
+  'lumen.mediaServerConnection.remote': 'Vzdialené',
+  'lumen.mediaServerConnection.saveConnection':
+    'Uložiť pripojenie k {provider}',
+  'lumen.mediaServerConnection.saveFailed':
+    'Pripojenie k {provider} sa nepodarilo uložiť. Skontrolujte adresu a prístupové údaje a skúste to znova.',
+  'lumen.mediaServerConnection.saved': 'Nastavenia pripojenia boli uložené.',
+  'lumen.mediaServerConnection.savedKey': 'Uložený kľúč',
+  'lumen.mediaServerConnection.tautulliField.apiKey':
+    'Kľúč API služby Tautulli',
+  'lumen.mediaServerConnection.tautulliField.externalHostname':
+    'Externá URL adresa služby Tautulli',
+  'lumen.mediaServerConnection.tautulliField.ip':
+    'Názov hostiteľa služby Tautulli',
+  'lumen.mediaServerConnection.tautulliField.port': 'Port služby Tautulli',
+  'lumen.mediaServerConnection.tautulliField.urlBase':
+    'Základná cesta služby Tautulli',
+  'lumen.mediaServerConnection.unreachable':
+    'Žiadne z nájdených pripojení k Plexu nie je dostupné.',
+  'lumen.mediaServerConnection.unreachableShort': 'Nedostupné',
+  'lumen.mediaServerConnection.useHttps': 'Použiť HTTPS',
+  'lumen.mediaServerConnection.useHttpsTautulli': 'Použiť HTTPS pre Tautulli',
+  'lumen.metadata.bookshelfCatalog': 'Katalóg Bookshelf',
+  'lumen.metadata.bookshelfCatalogHelp':
+    'Prístup k službe Hardcover sa nastavuje na pripojenom serveri BookshelfNG alebo rreading-glasses. Zdieľané hostované služby si prístupové údaje k zdrojovej službe spravujú samy.',
+  'lumen.metadata.connected': 'Pripojené',
+  'lumen.metadata.credentials': 'Prístupové údaje k metadátam',
+  'lumen.metadata.credentialsSaveFailed':
+    'Prístupové údaje k metadátam sa nepodarilo uložiť.',
+  'lumen.metadata.credentialsSaved':
+    'Prístupové údaje k metadátam boli uložené.',
+  'lumen.metadata.failed': 'Zlyhalo',
+  'lumen.metadata.field.anime': 'Poskytovateľ metadát pre anime',
+  'lumen.metadata.field.bookCatalogProvider': 'Hlavný katalóg kníh',
+  'lumen.metadata.field.languages': 'Povolené jazyky kníh',
+  'lumen.metadata.field.maxConcurrentRequests':
+    'Maximálny počet súbežných požiadaviek',
+  'lumen.metadata.field.maxRequestsPerSecond':
+    'Maximálny počet požiadaviek za sekundu',
+  'lumen.metadata.field.tv': 'Poskytovateľ metadát pre seriály',
+  'lumen.metadata.invalidValues':
+    'Zadajte hodnoty v povolených rozsahoch alebo kódy jazykov v správnom formáte.',
+  'lumen.metadata.loadingCredentials': 'Načítavajú sa prístupové údaje…',
+  'lumen.metadata.notTested': 'Netestované',
+  'lumen.metadata.providers': 'Poskytovatelia',
+  'lumen.metadata.removeSaved': 'Odstrániť uložený údaj',
+  'lumen.metadata.save': 'Uložiť',
+  'lumen.metadata.saveCredentials': 'Uložiť prístupové údaje k metadátam',
+  'lumen.metadata.saveFailed': 'Nastavenia metadát sa nepodarilo uložiť.',
+  'lumen.metadata.confirmFailed':
+    'Uložené nastavenia metadát sa nepodarilo overiť.',
+  'lumen.metadata.saved': 'Nastavenia boli uložené.',
+  'lumen.metadata.savedCredential': 'Uložený prístupový údaj',
+  'lumen.metadata.section.books': 'Jazykové obmedzenia pre knihy',
+  'lumen.metadata.section.music': 'Hudobné metadáta',
+  'lumen.metadata.section.video': 'Seriály a anime',
+  'lumen.metadata.test': 'Otestovať',
+  'lumen.metadata.testFailed':
+    'Poskytovateľov metadát sa nepodarilo otestovať.',
+  'lumen.metadata.title': 'Poskytovatelia metadát',
+  'lumen.metadata.help.video':
+    'Vyberte poskytovateľov metadát pre seriály a anime.',
+  'lumen.metadata.help.music':
+    'Nastavte limity požiadaviek pre Cover Art Archive a otestujte oboch poskytovateľov hudobných metadát.',
+  'lumen.metadata.help.books':
+    'Zadajte najviac 50 trojpísmenových kódov jazykov oddelených čiarkami, napríklad eng, fre alebo ger. Ak chcete povoliť všetky jazyky, nechajte pole prázdne. Pri jazykovom obmedzení musí mať požadovaná kniha overené vydanie v niektorom z povolených jazykov.',
+  'lumen.metadata.credential.comicVineApiKey': 'Kľúč API pre ComicVine',
+  'lumen.metadata.credential.metronToken': 'Token API pre Metron',
+  'lumen.metadata.credential.googleBooksApiKey': 'Kľúč API pre Google Books',
+  'lumen.metadata.credential.youtubeApiKey': 'Kľúč pre YouTube Data API',
+  'lumen.metadata.loadingSettings': 'Načítavajú sa nastavenia…',
+  'lumen.metadata.loadFailedTitle': 'Nastavenia metadát sa nepodarilo načítať.',
+  'lumen.metadata.credentialsLoadFailedTitle':
+    'Prístupové údaje k metadátam sa nepodarilo načítať.',
+  'lumen.migration.addServiceFirst':
+    'Ak chcete migrovať knižnicu služby BookshelfNG, pridajte túto službu v nastaveniach služieb v SeerrNG.',
+  'lumen.migration.allCurrentFolders': 'Všetky aktuálne priečinky',
+  'lumen.migration.alreadyAtDestination': 'Už v cieľovom umiestnení',
+  'lumen.migration.audiobooks': 'Audioknihy',
+  'lumen.migration.authorFileCounts':
+    'Médiá: {media} · sprievodné súbory: {sidecars} · chýbajúce súbory: {missing}',
+  'lumen.migration.authorPages': 'Stránky autorov',
+  'lumen.migration.authors': 'Autori',
+  'lumen.migration.availableSpace': 'Voľné miesto: {space}.',
+  'lumen.migration.books': 'Knihy',
+  'lumen.migration.bookshelfLibrary': 'Knižnica Bookshelf',
+  'lumen.migration.bookshelfService': 'Služba Bookshelf',
+  'lumen.migration.bookshelfServices': 'Služby Bookshelf',
+  'lumen.migration.cannotStart':
+    'Presun podľa tohto náhľadu sa nedá spustiť. Skontrolujte hlásené konflikty a upozornenia.',
+  'lumen.migration.chooseRootFolder': 'Vybrať koreňový priečinok',
+  'lumen.migration.clearSelection': 'Zrušiť výber',
+  'lumen.migration.confirmMove':
+    'Náhľad som skontroloval(a) a chcem, aby BookshelfNG presunul tieto súbory.',
+  'lumen.migration.conflict': 'Konflikt: {message}',
+  'lumen.migration.contacting': 'Pripája sa k BookshelfNG…',
+  'lumen.migration.currentFolder': 'Aktuálny priečinok',
+  'lumen.migration.description':
+    'Presúvajte súbory kníh alebo audiokníh medzi koreňovými priečinkami v rámci jednej databázy BookshelfNG. Pred potvrdením presunu sa pri vytváraní náhľadu skontrolujú súbory, konflikty a voľné miesto na disku.',
+  'lumen.migration.destinationRootFolder': 'Cieľový koreňový priečinok',
+  'lumen.migration.filterAuthors': 'Filtrovať autorov',
+  'lumen.migration.libraryLoadFailed':
+    'Knižnicu Bookshelf sa nepodarilo načítať',
+  'lumen.migration.libraryLoading': 'Načítava sa knižnica Bookshelf…',
+  'lumen.migration.mediaFormat': 'Formát média',
+  'lumen.migration.movePreview': 'Náhľad presunu',
+  'lumen.migration.moveStatus': 'Presun {id}: {status}',
+  'lumen.migration.nextPage': 'Nasledujúca strana',
+  'lumen.migration.noAuthorsMatch':
+    'Žiadni autori nezodpovedajú týmto filtrom.',
+  'lumen.migration.noIndividualFiles':
+    'BookshelfNG neposkytol zoznam jednotlivých súborov.',
+  'lumen.migration.pageOf': 'Strana {page} z {total}',
+  'lumen.migration.previewCounts':
+    'Autori: {authors} · Mediálne súbory: {media} · Sprievodné súbory: {sidecars} · Chýbajúce súbory na preskočenie: {missing}',
+  'lumen.migration.previewFailed': 'Náhľad presunu sa nepodarilo vytvoriť.',
+  'lumen.migration.previewMove': 'Zobraziť náhľad presunu',
+  'lumen.migration.previousPage': 'Predchádzajúca strana',
+  'lumen.migration.registeredFiles': 'Evidované súbory: {count}',
+  'lumen.migration.requiredSpace': 'Miesto potrebné na kopírovanie: {space}.',
+  'lumen.migration.retry': 'Skúsiť znova',
+  'lumen.migration.reviewAuthorsFiles': 'Skontrolovať autorov a súbory',
+  'lumen.migration.selectAuthor': 'Vybrať: {name}',
+  'lumen.migration.selectMatchingAuthors': 'Vybrať autorov podľa filtrov',
+  'lumen.migration.selectedAuthors':
+    'Počet vybraných autorov: {count}. V jednej dávke môže byť najviac 1 000 autorov.',
+  'lumen.migration.servicesLoadFailed':
+    'Služby Bookshelf sa nepodarilo načítať',
+  'lumen.migration.servicesLoading': 'Načítavajú sa služby Bookshelf…',
+  'lumen.migration.spaceUnavailable':
+    'Voľné miesto v cieľovom priečinku sa nepodarilo zistiť.',
+  'lumen.migration.startFailed':
+    'Presun sa nepodarilo spustiť. Pred vytvorením nového náhľadu skontrolujte BookshelfNG.',
+  'lumen.migration.startMove': 'Spustiť presun',
+  'lumen.migration.statusRefreshFailed':
+    'Stav sa nepodarilo obnoviť. BookshelfNG možno stále presúva súbory.',
+  'lumen.migration.title': 'Zmena cesty ku knižnici Bookshelf',
+  'lumen.migration.tooManyAuthors':
+    'BookshelfNG vrátil prvých 10 000 autorov. Pred hromadným výberom zúžte zoznam.',
+  'lumen.migration.warning': 'Upozornenie: {message}',
+  'lumen.movie.action.request': 'Požiadať o pridanie',
+  'lumen.movie.action.request4k': 'Požiadať o 4K',
+  'lumen.movie.action.request4kApproval': 'Požiadať o schválenie 4K',
+  'lumen.movie.3d.available': '3D je v knižnici',
+  'lumen.movie.3d.downloading': 'Sťahuje sa v 3D',
+  'lumen.movie.3d.request': 'Požiadať o 3D',
+  'lumen.movie.3d.requested': 'Vyžiadané v 3D',
+  'lumen.movie.3d.sent': 'Žiadosť o 3D bola odoslaná',
+  'lumen.movie.action.requestApproval': 'Požiadať o schválenie',
+  'lumen.movie.action.requestOnRelease': 'Požiadať · stiahne sa po vydaní',
+  'lumen.movie.fact.budget': 'Rozpočet',
+  'lumen.movie.fact.collection': 'Kolekcia',
+  'lumen.movie.fact.director': 'Réžia',
+  'lumen.movie.fact.notYet': 'Zatiaľ nie',
+  'lumen.movie.fact.originalLanguage': 'Pôvodný jazyk',
+  'lumen.movie.fact.productionCountries': 'Krajiny produkcie',
+  'lumen.movie.fact.productionStudios': 'Produkčné štúdiá',
+  'lumen.movie.fact.rated': 'Veková klasifikácia',
+  'lumen.movie.fact.releaseDates': 'Dátumy uvedenia',
+  'lumen.movie.fact.released': 'Uvedené',
+  'lumen.movie.fact.requested': 'Vyžiadané',
+  'lumen.movie.fact.revenue': 'Tržby',
+  'lumen.movie.fact.runtime': 'Dĺžka',
+  'lumen.movie.fact.status': 'Stav',
+  'lumen.movie.fact.streamingProviders': 'Streamovacie služby',
+  'lumen.movie.playbackUnavailable': 'Prehrávanie v 4K nie je dostupné.',
+  'lumen.movie.watch4kOn': 'Prehrať v 4K na {server}',
+  'lumen.movie.policy.cancel': 'Zrušiť',
+  'lumen.movie.policy.requestAnyway': 'Napriek tomu požiadať',
+  'lumen.movie.policy.title': 'Pravidlá žiadostí o streamované tituly',
+  'lumen.movie.recommendations': 'Odporúčania',
+  'lumen.movie.relatedTitles': 'Súvisiace tituly',
+  'lumen.movie.similar': 'Podobné filmy',
+  'lumen.movie.theaters': 'V kinách {date}',
+  'lumen.music.albumLoadFailure': 'Tento album sa nepodarilo načítať',
+  'lumen.music.albums': 'Albumy',
+  'lumen.music.anyQuality': 'Ľubovoľná kvalita',
+  'lumen.music.anyReleaseType': 'Ľubovoľný typ vydania',
+  'lumen.music.applyFilters': 'Použiť filtre hudby',
+  'lumen.music.artistLoadFailure': 'Interpreta sa nepodarilo načítať',
+  'lumen.music.similarArtists': 'Podobní interpreti',
+  'lumen.music.artistMatch': 'Zhoda interpreta',
+  'lumen.music.clearExactArtist': 'Zrušiť presný výber interpreta',
+  'lumen.music.clearFilters': 'Zrušiť filtre hudby',
+  'lumen.music.clearGenre': 'Zrušiť filter žánru: {genre}',
+  'lumen.music.collectorPicks': 'Výber zberateľov',
+  'lumen.music.discoveryFilters': 'Filtre na objavovanie hudby',
+  'lumen.music.durationMinutes': '{duration} min',
+  'lumen.music.eps': 'EP',
+  'lumen.music.fact.artist': 'Interpret',
+  'lumen.music.fact.from': 'Pôvod',
+  'lumen.music.fact.label': 'Vydavateľstvo',
+  'lumen.music.fact.released': 'Dátum vydania',
+  'lumen.music.fact.type': 'Typ',
+  'lumen.music.filter.artist': 'Interpret',
+  'lumen.music.filter.genre': 'Žáner',
+  'lumen.music.filter.releasedFrom': 'Dátum vydania od',
+  'lumen.music.filter.releasedThrough': 'Dátum vydania do',
+  'lumen.music.filterByArtist': 'Filtrovať hudbu podľa interpreta',
+  'lumen.music.importPlaylist': 'Importovať zoznam skladieb',
+  'lumen.music.inLibrary': 'V knižnici',
+  'lumen.music.loadFailureTitle': 'Hudbu sa nepodarilo načítať',
+  'lumen.music.loadMoreFailure': 'Ďalšie položky sa nepodarilo načítať.',
+  'lumen.music.loading': 'Načítava sa…',
+  'lumen.music.loadingMore': 'Načítavajú sa ďalšie položky…',
+  'lumen.music.noMatchingArtists':
+    'Nenašli sa žiadni zodpovedajúci interpreti.',
+  'lumen.music.noReleases': 'Nie sú uvedené žiadne vydania',
+  'lumen.music.showAll': 'Zobraziť všetko',
+  'lumen.music.showLess': 'Zobraziť menej',
+  'lumen.music.nothingHere': 'Nič tu nie je',
+  'lumen.music.plays': 'Počet prehraní: {count}',
+  'lumen.music.releaseCountMany': 'Počet vydaní: {count}',
+  'lumen.music.releaseCountOne': '{count} vydanie',
+  'lumen.music.releaseType.album': 'Album',
+  'lumen.music.releaseType.audio drama': 'Rozhlasová hra',
+  'lumen.music.releaseType.audiobook': 'Audiokniha',
+  'lumen.music.releaseType.broadcast': 'Vysielanie',
+  'lumen.music.releaseType.compilation': 'Kompilácia',
+  'lumen.music.releaseType.demo': 'Demo',
+  'lumen.music.releaseType.dj-mix': 'DJ mix',
+  'lumen.music.releaseType.ep': 'EP',
+  'lumen.music.releaseType.field recording': 'Terénna nahrávka',
+  'lumen.music.releaseType.interview': 'Rozhovor',
+  'lumen.music.releaseType.live': 'Živá nahrávka',
+  'lumen.music.releaseType.mixtape/street': 'Mixtape/street',
+  'lumen.music.releaseType.other': 'Iné',
+  'lumen.music.releaseType.remix': 'Remix',
+  'lumen.music.releaseType.single': 'Singel',
+  'lumen.music.releaseType.soundtrack': 'Soundtrack',
+  'lumen.music.releaseType.spokenword': 'Hovorené slovo',
+  'lumen.music.releaseTypeHint': 'Skúste iný typ vydania.',
+  'lumen.music.releaseTypes': 'Typy vydaní',
+  'lumen.music.requestAlbum': 'Požiadať o album',
+  'lumen.music.listenOn': 'Počúvať na {server}',
+  'lumen.music.retry': 'Skúsiť znova',
+  'lumen.music.retryArtistLookup': 'Znova vyhľadať interpreta',
+  'lumen.music.searchHint':
+    'Skúste zadať menej slov alebo len meno interpreta.',
+  'lumen.music.searchPlaceholder': 'Hľadať albumy a interpretov…',
+  'lumen.music.showMore': 'Zobraziť viac hudby',
+  'lumen.music.sinceYear': 'Od roku {year}',
+  'lumen.music.singles': 'Single',
+  'lumen.music.sort': 'Zoradiť',
+  'lumen.music.sort.leastPlayed': 'Najmenej prehrávané',
+  'lumen.music.sort.month': 'Tento mesiac',
+  'lumen.music.sort.monthAscending': 'Tento mesiac (vzostupne)',
+  'lumen.music.sort.mostPlayed': 'Najviac prehrávané',
+  'lumen.music.sort.newest': 'Najnovšie',
+  'lumen.music.sort.oldest': 'Najstaršie',
+  'lumen.music.sort.recommended': 'Odporúčané',
+  'lumen.music.sort.recommendedAscending': 'Odporúčané (vzostupne)',
+  'lumen.music.sort.week': 'Tento týždeň',
+  'lumen.music.sort.weekAscending': 'Tento týždeň (vzostupne)',
+  'lumen.music.sort.year': 'Tento rok',
+  'lumen.music.sort.yearAscending': 'Tento rok (vzostupne)',
+  'lumen.music.subtitle':
+    'Požiadajte o album a pribudne do vašej hudobnej knižnice.',
+  'lumen.music.title': 'Hudba',
+  'lumen.music.oneSong': '1 skladba',
+  'lumen.music.playCount': 'Počet prehraní: {count}',
+  'lumen.music.playCount.zero': '{count} vypočutí',
+  'lumen.music.playCount.one': '{count} vypočutie',
+  'lumen.music.playCount.two': '{count} vypočutia',
+  'lumen.music.playCount.few': '{count} vypočutia',
+  'lumen.music.playCount.many': '{count} vypočutia',
+  'lumen.music.playCount.other': '{count} vypočutí',
+  'lumen.music.trackCountMany': 'Počet skladieb: {count}',
+  'lumen.music.trackCountOne': '{count} skladba',
+  'lumen.music.trackRequests': 'Žiadosti o skladby',
+  'lumen.music.tracks': 'Skladby',
+  'lumen.music.useArtistText': 'Použiť zadané meno interpreta',
+  'lumen.music.viewDiscography': 'Zobraziť diskografiu',
+  'lumen.music.viewArtists': 'Zobraziť interpretov',
+  'lumen.music.albumArtist': 'Interpret albumu',
+  'lumen.music.trackArtist': 'Interpret skladby',
+  'lumen.myMedia.catalogMatches': 'zhody v katalógu',
+  'lumen.myMedia.couldNotLoad': 'Nepodarilo sa načítať: {what}',
+  'lumen.myMedia.enableWrites':
+    'Chcete meniť stav pozretia priamo v sekcii Moje médiá?',
+  'lumen.myMedia.enableWritesLink': 'Povoľte zápis v prepojených účtoch',
+  'lumen.myMedia.invalidAccounts':
+    'Odpoveď s údajmi o prepojených účtoch je neplatná.',
+  'lumen.myMedia.invalidLibrary': 'Odpoveď s údajmi o knižnici je neplatná.',
+  'lumen.myMedia.manageAccounts': 'Spravovať prepojené účty',
+  'lumen.myMedia.noLibraries':
+    'Nie sú k dispozícii žiadne knižnice z mediálneho servera.',
+  'lumen.myMedia.noSource':
+    'Ak chcete prehliadať svoju knižnicu, prepojte mediálny server alebo účet na evidenciu pozretých titulov.',
+  'lumen.myMedia.pages': 'Stránky knižnice',
+  'lumen.myMedia.scan': 'Preskenovať knižnicu',
+  'lumen.myMedia.scanFailed':
+    'Knižnicu sa nepodarilo preskenovať. Skúste to znova.',
+  'lumen.myMedia.scanInvalidNext':
+    'Pri skenovaní knižnice sa vrátila neplatná ďalšia stránka.',
+  'lumen.myMedia.tracking.cancel': 'Zrušiť',
+  'lumen.myMedia.tracking.confirmBody':
+    'Chcete zmeniť stav pozretia titulu {title} vo svojom účte na evidenciu pozretých titulov?',
+  'lumen.myMedia.tracking.confirmFailed':
+    'Zmenu stavu pozretia sa nepodarilo potvrdiť. Skôr než to skúsite znova, skontrolujte svoj účet.',
+  'lumen.myMedia.tracking.episode': 'Evidencia pozretia epizódy',
+  'lumen.myMedia.tracking.episodeConfirmBody':
+    'Chcete zrušiť označenie epizódy ako pozretej ({title}, séria {season}, epizóda {episode})?',
+  'lumen.myMedia.tracking.episodeConfirmTitle':
+    'Označiť epizódu ako nepozretú?',
+  'lumen.myMedia.tracking.episodesWatched': 'Pozreté epizódy',
+  'lumen.myMedia.tracking.individualEpisodes':
+    'Evidovať pozretie jednotlivých epizód',
+  'lumen.myMedia.tracking.invalidEpisodes':
+    'Odpoveď s údajmi o epizódach je neplatná.',
+  'lumen.myMedia.tracking.invalidSeasons':
+    'Neplatná odpoveď s údajmi o sériách.',
+  'lumen.myMedia.tracking.invalidStatus':
+    'Poskytovateľ vrátil neplatné údaje o stave sledovania.',
+  'lumen.myMedia.tracking.loadingEpisodes': 'Načítavajú sa epizódy…',
+  'lumen.myMedia.tracking.loadingSeasons': 'Načítavajú sa série…',
+  'lumen.myMedia.tracking.loadingStatus':
+    'Načítava sa stav sledovania epizód u poskytovateľa…',
+  'lumen.myMedia.tracking.markEpisodeUnwatched':
+    'Označiť epizódu ako nepozretú',
+  'lumen.myMedia.tracking.markEpisodeWatched': 'Označiť epizódu ako pozretú',
+  'lumen.myMedia.tracking.markUnwatched': 'Označiť ako nepozreté',
+  'lumen.myMedia.tracking.markWatched': 'Označiť ako pozreté',
+  'lumen.myMedia.tracking.noEpisodes': 'Nie sú dostupné žiadne epizódy.',
+  'lumen.myMedia.tracking.noSeasons': 'Nie sú dostupné žiadne série.',
+  'lumen.myMedia.tracking.notConfirmed':
+    'Poskytovateľ aktualizáciu nepotvrdil. Pred ďalším pokusom si skontrolujte účet.',
+  'lumen.myMedia.tracking.pending':
+    'Poskytovateľ aktualizáciu ešte spracúva. Pred ďalším pokusom si skontrolujte účet.',
+  'lumen.myMedia.tracking.providerEpisodeStatus':
+    'stav sledovania epizód u poskytovateľa',
+  'lumen.myMedia.tracking.rating': 'Hodnotenie (0–10)',
+  'lumen.myMedia.tracking.rejected':
+    'Aktualizácia údajov o sledovaní bola zamietnutá.',
+  'lumen.myMedia.tracking.saveProgress': 'Uložiť priebeh',
+  'lumen.myMedia.tracking.saveRating': 'Uložiť hodnotenie',
+  'lumen.myMedia.tracking.season': 'Séria na sledovanie',
+  'lumen.myMedia.tracking.seasonEpisodes': 'epizódy série',
+  'lumen.myMedia.tracking.seriesSeasons': 'série seriálu',
+  'lumen.myMedia.tracking.unavailable': 'Stav sledovania nie je dostupný.',
+  'lumen.myMedia.tracking.unwatched': 'U poskytovateľa označené ako nepozreté.',
+  'lumen.myMedia.tracking.unwatchedConfirmTitle': 'Označiť ako nepozreté?',
+  'lumen.myMedia.tracking.update': 'Aktualizovať údaje o sledovaní',
+  'lumen.myMedia.tracking.updated':
+    'Údaje o sledovaní u poskytovateľa sa aktualizovali.',
+  'lumen.myMedia.tracking.watched': 'U poskytovateľa označené ako pozreté.',
+  'lumen.myMedia.tracking.watchedConfirmTitle': 'Označiť ako pozreté?',
+  'lumen.myMedia.yourLibrary': 'vaša knižnica',
+  'lumen.nav.administration': 'Správa',
+  'lumen.nav.comicsManga': 'Komiksy a manga',
+  'lumen.nav.games': 'Hry',
+  'lumen.manageVideo.open': 'Spravovať',
+  'lumen.manageVideo.title': 'Spravovať: {title}',
+  'lumen.manageVideo.notAvailable': 'Nedostupné',
+  'lumen.manageVideo.mediaFormat': 'Médiá a formát',
+  'lumen.manageVideo.movie': 'Film',
+  'lumen.manageVideo.series': 'Seriál',
+  'lumen.manageVideo.releaseDate': 'Dátum vydania',
+  'lumen.manageVideo.runtime': 'Dĺžka',
+  'lumen.manageVideo.genres': 'Žánre',
+  'lumen.manageVideo.director': 'Réžia',
+  'lumen.manageVideo.creator': 'Tvorca',
+  'lumen.manageVideo.studio': 'Štúdio',
+  'lumen.manageVideo.network': 'Televízna stanica',
+  'lumen.manageVideo.titleDetails': 'Podrobnosti o titule',
+  'lumen.manageVideo.pending': 'Vyžiadané',
+  'lumen.manageVideo.processing': 'Spracúva sa',
+  'lumen.manageVideo.partial': 'Čiastočne dostupné',
+  'lumen.manageVideo.available': 'Dostupné',
+  'lumen.manageVideo.blocklisted': 'Skryté',
+  'lumen.manageVideo.unknown': 'Neznáme',
+  'lumen.manageVideo.waitingApproval': 'Čaká na schválenie',
+  'lumen.manageVideo.approved': 'Schválené',
+  'lumen.manageVideo.declined': 'Zamietnuté',
+  'lumen.manageVideo.failed': 'Zlyhalo',
+  'lumen.manageVideo.completed': 'Dokončené',
+  'lumen.manageVideo.availability': 'Dostupnosť',
+  'lumen.manageVideo.requests': 'Žiadosti',
+  'lumen.manageVideo.noRequests':
+    'K tomuto titulu nie sú priradené žiadne žiadosti.',
+  'lumen.manageVideo.unknownUser': 'Neznámy používateľ',
+  'lumen.manageVideo.openRequests': 'Otvoriť súvisiace žiadosti',
+  'lumen.manageVideo.downloads': 'Stiahnutia',
+  'lumen.manageVideo.episodeDownloadTitle':
+    '{title}: {seasonNumber}. séria, {episodeNumber}. epizóda',
+  'lumen.manageVideo.services': 'Služby',
+  'lumen.manageVideo.openService': 'Otvoriť v službe {service}',
+  'lumen.manageVideo.library': 'Overená knižnica',
+  'lumen.manageVideo.libraryFailed':
+    'Nepodarilo sa overiť všetky služby knižnice.',
+  'lumen.manageVideo.libraryLoading': 'Overujú sa nastavené služby knižnice…',
+  'lumen.manageVideo.retry': 'Skúsiť znova',
+  'lumen.manageVideo.copyCount': 'Počet overených kópií v knižnici: {count}',
+  'lumen.manageVideo.noCopies': 'V knižnici sa nenašli žiadne overené kópie.',
+  'lumen.manageVideo.deleteFromLibrary': 'Odstrániť z knižnice',
+  'lumen.manageVideo.clearStale':
+    'Vymazať neaktuálnu dostupnosť v kvalite {quality}',
+  'lumen.manageVideo.confirmRemoveTitle': 'Odstrániť z knižnice?',
+  'lumen.manageVideo.confirmRemoveBody':
+    'Overené kópie uvedené nižšie sa natrvalo odstránia aj so súbormi. Tento krok sa nedá vrátiť späť.',
+  'lumen.manageVideo.confirmClearTitle': 'Vymazať neaktuálnu dostupnosť?',
+  'lumen.manageVideo.confirmClearBody':
+    'Vymaže sa len údaj o dostupnosti, pri ktorom sa overilo, že je neaktuálny. Súbory médií ani žiadosti sa neodstránia.',
+  'lumen.manageVideo.clearQuality':
+    'Vymazať dostupnosť titulu {title} v kvalite {quality}?',
+  'lumen.manageVideo.delete': 'Odstrániť overené kópie',
+  'lumen.manageVideo.clear': 'Vymazať dostupnosť',
+  'lumen.manageVideo.cancel': 'Zrušiť',
+  'lumen.manageVideo.working': 'Spracúva sa…',
+  'lumen.manageVideo.planChanged':
+    'Overený stav knižnice sa zmenil. Obnovte plán a znova ho skontrolujte.',
+  'lumen.manageVideo.actionFailed':
+    'Akcia zlyhala. Obnovte plán knižnice a skúste to znova.',
+  'lumen.manageVideo.deleteRequest': 'Odstrániť žiadosť',
+  'lumen.manageVideo.deleteRequestAction': 'Odstrániť žiadosť č. {id}',
+  'lumen.manageVideo.confirmDeleteRequestTitle': 'Odstrániť žiadosť?',
+  'lumen.manageVideo.confirmDeleteRequestBody':
+    'Vybraná žiadosť aj jej história sa odstránia a prebiehajúce získavanie titulu sa môže zrušiť. Tento krok sa nedá vrátiť späť.',
+  'lumen.manageVideo.deleteRequestFailed':
+    'Žiadosť sa nepodarilo odstrániť. Obnovte stránku a skúste to znova.',
+  'lumen.manageVideo.playbackHistory': 'História prehrávania',
+  'lumen.manageVideo.past7Days': 'Posledných 7 dní',
+  'lumen.manageVideo.past30Days': 'Posledných 30 dní',
+  'lumen.manageVideo.allTime': 'Za celé obdobie',
+  'lumen.manageVideo.playCount': 'Počet prehraní: {count}',
+  'lumen.manageVideo.playCount.zero': '{count} prehraní',
+  'lumen.manageVideo.playCount.one': '{count} prehratie',
+  'lumen.manageVideo.playCount.two': '{count} prehratia',
+  'lumen.manageVideo.playCount.few': '{count} prehratia',
+  'lumen.manageVideo.playCount.many': '{count} prehratia',
+  'lumen.manageVideo.playCount.other': '{count} prehraní',
+  'lumen.manageVideo.playedBy': 'Kto prehrával',
+  'lumen.manageVideo.playbackHours': 'Čas prehrávania v hodinách: {hours}',
+  'lumen.manageVideo.jellystatActivity': 'Aktivita sledovania v Jellystat',
+  'lumen.manageVideo.openTautulli': 'Otvoriť v Tautulli',
+  'lumen.manageVideo.close': 'Zavrieť',
+  'lumen.manageVideo.blocklist': 'Skryté tituly',
+  'lumen.manageVideo.issues': 'Problémy',
+  'lumen.manageVideo.noIssues':
+    'Pri tomto titule nie sú nahlásené žiadne problémy.',
+  'lumen.manageVideo.openIssue': 'Otvorený',
+  'lumen.manageVideo.resolved': 'Vyriešený',
+  'lumen.manageVideo.issueLink': 'Problém č. {id} · {status}',
+  'lumen.manageVideo.closeIssues': 'Uzavrieť otvorené problémy',
+  'lumen.manageVideo.deleteIssues': 'Odstrániť všetky problémy',
+  'lumen.manageVideo.closeIssuesConfirm': 'Uzavrieť otvorené problémy?',
+  'lumen.manageVideo.deleteIssuesConfirm': 'Odstrániť všetky problémy?',
+  'lumen.manageVideo.closeIssuesBody':
+    'Otvorené problémy pri tomto titule sa označia ako vyriešené. Ich história sa zachová.',
+  'lumen.manageVideo.deleteIssuesBody':
+    'Všetky problémy a komentáre k tomuto titulu sa natrvalo odstránia.',
+  'lumen.manageVideo.issueActionFailed':
+    'Niektoré problémy sa už mohli zmeniť. Obnovte stránku titulu a skontrolujte zostávajúce problémy.',
+  'lumen.manageVideo.issuesClosed':
+    'Otvorené problémy boli označené ako vyriešené.',
+  'lumen.manageVideo.issuesDeleted': 'Všetky problémy boli odstránené.',
+  'lumen.nav.lumenSettings': 'Používateľské prostredie',
+  'lumen.nav.more': 'Viac',
+  'lumen.nav.pendingRequests': 'Čakajúce žiadosti: {count}',
+  'lumen.nav.openIssues': 'Otvorené problémy: {count}',
+  'lumen.nav.unreadFollowUpdates': 'Neprečítané novinky: {count}',
+  'lumen.nav.aboutVersionStatus': 'O aplikácii SeerrNG: {status}',
+  'lumen.nav.stableBuild': 'SeerrNG (stabilná verzia)',
+  'lumen.nav.mainBuild': 'SeerrNG (hlavná vetva)',
+  'lumen.nav.localBuild': 'Lokálne zostavenie',
+  'lumen.nav.updateAvailable': 'K dispozícii je aktualizácia',
+  'lumen.nav.versionCheckUnavailable': 'Dostupnosť aktualizácií sa nedá overiť',
+  'lumen.nav.versionOutOfDate': 'Neaktuálna verzia',
+  'lumen.nav.oneCommitBehind': 'Chýba 1 commit',
+  'lumen.nav.commitsBehind': 'Počet chýbajúcich commitov: {count}',
+  'lumen.nav.seerrAdministration': 'Správa',
+  'lumen.nav.signedIn': 'Prihlásenie je aktívne',
+  'lumen.notifications.accountSettings': 'Nastavenia účtu',
+  'lumen.notifications.addPublicKey':
+    'Pridajte verejný kľúč na šifrovanie e-mailových oznámení.',
+  'lumen.notifications.allowBrowserNotifications':
+    'Ak chcete toto zariadenie zaregistrovať, povoľte upozornenia v prehliadači.',
+  'lumen.notifications.browserDeviceName': 'Zariadenie prehliadača',
+  'lumen.notifications.browserDeviceRemoved':
+    'Zariadenie prehliadača bolo odstránené.',
+  'lumen.notifications.browserPushDisabled':
+    'Registrácia prehliadača na odber push upozornení je vypnutá. Skontrolujte nastavenia upozornení.',
+  'lumen.notifications.browserRegisterFailure':
+    'Tento prehliadač sa nepodarilo zaregistrovať. Skúste to znova.',
+  'lumen.notifications.browserRegistered':
+    'Tento prehliadač je zaregistrovaný.',
+  'lumen.notifications.browserRegistrationRequirements':
+    'Na registráciu potrebujete kompatibilný prehliadač a zabezpečené pripojenie.',
+  'lumen.notifications.browserRemoveFailure':
+    'Zariadenie prehliadača sa nepodarilo odstrániť. Skúste to znova.',
+  'lumen.notifications.chooseEvents':
+    'Vyberte, pri ktorých udalostiach chcete dostávať upozornenia.',
+  'lumen.notifications.confirmPublicKeyFailure':
+    'Uložený kľúč sa nepodarilo overiť. Znova načítajte nastavenia a skúste to ešte raz.',
+  'lumen.notifications.confirmRemoveKey': 'Potvrdiť odstránenie kľúča',
+  'lumen.notifications.confirmRemovePublicKey':
+    'Chcete odstrániť kľúč a vypnúť šifrovanie upozornení pomocou OpenPGP?',
+  'lumen.notifications.disableThisBrowser': 'Vypnúť tento prehliadač',
+  'lumen.notifications.discordIdLimit':
+    'Zadajte najviac desať platných ID používateľov služby Discord, každé na samostatný riadok.',
+  'lumen.notifications.discordIdRequired':
+    'Ak chcete dostávať zmienky, zadajte aspoň jedno ID používateľa služby Discord.',
+  'lumen.notifications.discordIdTip':
+    'Na každý riadok zadajte jedno ID používateľa. Server určuje, pri ktorých udalostiach sa môžu odosielať zmienky.',
+  'lumen.notifications.emailDisabled':
+    'E-mailové upozornenia sú na tomto serveri vypnuté.',
+  'lumen.notifications.keepKey': 'Ponechať kľúč',
+  'lumen.notifications.keepPushbulletToken':
+    'Prístupový token je nastavený. Ak ho chcete ponechať, pole pre nový token nechajte prázdne.',
+  'lumen.notifications.keepPushoverCredentials':
+    'Ak chcete ponechať nastavené prihlasovacie údaje, príslušné polia nechajte prázdne.',
+  'lumen.notifications.loadFailure':
+    'Nastavenia upozornení sa nepodarilo načítať.',
+  'lumen.notifications.loading': 'Načítavajú sa nastavenia upozornení…',
+  'lumen.notifications.loadingBrowserDevices':
+    'Načítavajú sa zariadenia prehliadača…',
+  'lumen.notifications.openBot': 'Otvoriť @{bot}',
+  'lumen.notifications.optionalForumTopic':
+    'Pri témach fóra je tento údaj voliteľný.',
+  'lumen.notifications.publicKeyConfigured':
+    'Pre e-mailové upozornenia je nastavený verejný kľúč.',
+  'lumen.notifications.publicKeyRemoved': 'Verejný kľúč bol odstránený.',
+  'lumen.notifications.publicKeySaveFailure':
+    'Verejný kľúč sa nepodarilo uložiť. Skúste to znova.',
+  'lumen.notifications.publicKeySaved': 'Verejný kľúč bol uložený.',
+  'lumen.notifications.pushoverSounds': 'Zvuky služby Pushover',
+  'lumen.notifications.registerThisBrowser': 'Zaregistrovať tento prehliadač',
+  'lumen.notifications.registeredAt': 'Dátum registrácie: {date}',
+  'lumen.notifications.removeBrowserBody':
+    'Zariadenie {device} už nebude dostávať push upozornenia zo SeerrNG.',
+  'lumen.notifications.removeBrowserTitle':
+    'Odstrániť toto zariadenie prehliadača?',
+  'lumen.notifications.removePublicKey': 'Odstrániť verejný kľúč',
+  'lumen.notifications.removePushbulletToken':
+    'Odstrániť token a vypnúť upozornenia na udalosti cez Pushbullet',
+  'lumen.notifications.removePushoverCredentials':
+    'Odstrániť prihlasovacie údaje a vypnúť upozornenia na udalosti cez Pushover',
+  'lumen.notifications.replacementAccessToken': 'Nový prístupový token',
+  'lumen.notifications.replacementApplicationToken': 'Nový token aplikácie',
+  'lumen.notifications.replacementPublicKey': 'Nový verejný kľúč OpenPGP',
+  'lumen.notifications.replacementUserKey':
+    'Nový kľúč používateľa alebo skupiny',
+  'lumen.notifications.saveDiscord': 'Uložiť nastavenia pre Discord',
+  'lumen.notifications.savePreferences': 'Uložiť predvoľby pre {label}',
+  'lumen.notifications.savePublicKey': 'Uložiť verejný kľúč',
+  'lumen.notifications.savePushbullet': 'Uložiť nastavenia pre Pushbullet',
+  'lumen.notifications.savePushover': 'Uložiť nastavenia pre Pushover',
+  'lumen.notifications.saveTelegram': 'Uložiť nastavenia pre Telegram',
+  'lumen.notifications.saving': 'Ukladá sa…',
+  'lumen.notifications.telegramEvents':
+    'Vyberte udalosti, o ktorých chcete dostávať oznámenia v Telegrame.',
+  'lumen.notifications.telegramStartChat':
+    'Pred zapnutím oznámení začnite konverzáciu s nastaveným botom v Telegrame.',
+  'lumen.notifications.thisBrowser': 'Tento prehliadač',
+  'lumen.notifications.validationPushoverCredentials':
+    'Ak chcete zapnúť oznámenia o udalostiach cez Pushover, zadajte 30-znakový token aplikácie a kľúč používateľa alebo skupiny.',
+  'lumen.override.cancel': 'Zrušiť',
+  'lumen.override.choice.languageProfileId': 'Jazykový profil',
+  'lumen.override.choice.profileId': 'Profil kvality',
+  'lumen.override.choice.rootFolder': 'Koreňový priečinok',
+  'lumen.override.chooseAddRemove': 'Vyberte, či chcete pridať alebo odstrániť',
+  'lumen.override.chooseService': 'Vyberte službu',
+  'lumen.override.conditionHelp':
+    'Musia byť splnené všetky vyplnené podmienky. Viaceré hodnoty oddeľte čiarkami.',
+  'lumen.override.delete': 'Odstrániť pravidlo',
+  'lumen.override.deleteBody':
+    'Toto pravidlo sa už nebude uplatňovať na nové žiadosti.',
+  'lumen.override.deleteFailed':
+    'Pravidlo na prepísanie nastavení žiadostí sa nepodarilo odstrániť.',
+  'lumen.override.deleteConfirmFailure':
+    'Server nepotvrdil odstránenie pravidla. Nechajte toto okno otvorené a skúste to znova.',
+  'lumen.override.deleteTitle': 'Odstrániť pravidlo prepísania',
+  'lumen.override.destinationChoices': 'možnosti cieľa',
+  'lumen.override.destinationLoadError': 'Možnosti cieľa sa nepodarilo načítať',
+  'lumen.override.edit': 'Upraviť pravidlo',
+  'lumen.override.editRuleId': 'Upraviť pravidlo {id}',
+  'lumen.override.empty':
+    'Nie sú nastavené žiadne pravidlá na prepísanie nastavení žiadostí.',
+  'lumen.override.field.genre': 'Žánre',
+  'lumen.override.field.keywords': 'Kľúčové slová',
+  'lumen.override.field.language': 'Jazyky',
+  'lumen.override.field.languageProfileId': 'ID jazykového profilu',
+  'lumen.override.field.productionCountries': 'Krajiny produkcie',
+  'lumen.override.field.profileId': 'ID profilu kvality',
+  'lumen.override.field.rootFolder': 'Koreňový priečinok',
+  'lumen.override.field.tags': 'ID značiek',
+  'lumen.override.field.users': 'ID používateľov',
+  'lumen.override.findConditions': 'Hľadať podmienky podľa názvu',
+  'lumen.override.findKeywords': 'Hľadať kľúčové slová',
+  'lumen.override.findUsers': 'Nájsť používateľov',
+  'lumen.override.genre': 'Žáner',
+  'lumen.override.language': 'Jazyk',
+  'lumen.override.languageCodes': 'Kódy jazykov',
+  'lumen.override.loading': 'Načítavajú sa pravidlá úprav nastavení žiadostí…',
+  'lumen.override.lookupLoadError': 'Nepodarilo sa načítať {what}',
+  'lumen.override.newRule': 'Nové pravidlo úpravy nastavení',
+  'lumen.override.previousService': 'Predtým vybraná služba',
+  'lumen.override.productionCountries': 'krajiny produkcie',
+  'lumen.override.productionCountry': 'Krajina produkcie',
+  'lumen.override.productionCountryCodes': 'Kódy krajín produkcie',
+  'lumen.override.requiredConditionSetting':
+    'Zadajte aspoň jednu podmienku a jedno nastavenie, ktoré sa má zmeniť.',
+  'lumen.override.retry': 'Skúsiť znova',
+  'lumen.override.ruleTitle': '{service} · Pravidlo {id}',
+  'lumen.override.rules': 'pravidlá úprav nastavení žiadostí',
+  'lumen.override.rulesLoadError':
+    'Nepodarilo sa načítať pravidlá úprav nastavení žiadostí',
+  'lumen.override.saveFailed':
+    'Nepodarilo sa uložiť pravidlo úpravy nastavení žiadostí.',
+  'lumen.override.saveConfirmFailure':
+    'Server nepotvrdil uloženie pravidla. Nechajte tento formulár otvorený a skúste to znova.',
+  'lumen.override.saveRule': 'Uložiť pravidlo',
+  'lumen.override.savedValue': 'Uložená hodnota ({value})',
+  'lumen.override.searchKeywords': 'Hľadať kľúčové slová',
+  'lumen.override.searchUsers': 'Hľadať používateľov',
+  'lumen.override.selected': 'vybrané',
+  'lumen.override.service': 'Služba',
+  'lumen.override.service.lidarr': 'Lidarr',
+  'lumen.override.service.radarr': 'Radarr',
+  'lumen.override.service.readarr': 'Bookshelf',
+  'lumen.override.service.sonarr': 'Sonarr',
+  'lumen.override.serviceDefault': 'Použiť predvolené nastavenie služby',
+  'lumen.override.serviceLoadError': 'Nepodarilo sa načítať služby {service}',
+  'lumen.override.serviceNames': 'názvy služieb {service}',
+  'lumen.override.serviceTags': 'Štítky služby',
+  'lumen.override.services': 'služby {service}',
+  'lumen.override.title': 'Pravidlá úprav nastavení žiadostí',
+  'lumen.override.tmdbGenreIds': 'ID žánrov v TMDB',
+  'lumen.override.tmdbKeywordIds': 'ID kľúčových slov v TMDB',
+  'lumen.override.user': 'Používateľ',
+  'lumen.permission.manageSettings': 'Spravovať nastavenia',
+  'lumen.permission.vote': 'Hlasovať',
+  'lumen.playlist.backToMusic': 'Späť na hudbu',
+  'lumen.playlist.connect': 'Prepojiť Spotify',
+  'lumen.playlist.connectFailure': 'Spotify sa nepodarilo prepojiť.',
+  'lumen.playlist.connected': 'Spotify je prepojené.',
+  'lumen.playlist.disconnect': 'Odpojiť Spotify',
+  'lumen.playlist.disconnectFailure': 'Spotify sa nepodarilo odpojiť.',
+  'lumen.playlist.disconnected': 'Spotify je odpojené.',
+  'lumen.playlist.match.ambiguous': 'Nejednoznačná zhoda',
+  'lumen.playlist.match.matched': 'Zhoda nájdená',
+  'lumen.playlist.match.unmatched': 'Bez zhody',
+  'lumen.playlist.noMatches': 'Žiadne zhody na kontrolu.',
+  'lumen.playlist.preview': 'Zobraziť náhľad zhôd',
+  'lumen.playlist.reconnect': 'Znova prepojiť Spotify',
+  'lumen.playlist.requestAlbum': 'Požiadať o album',
+  'lumen.playlist.requestFailure': 'Žiadosť sa nepodarilo odoslať.',
+  'lumen.playlist.requestSelected': 'Požiadať o vybrané ({count})',
+  'lumen.playlist.requestTrack': 'Požiadať o skladbu',
+  'lumen.playlist.requested': 'Vyžiadané',
+  'lumen.playlist.resolveFailure':
+    'Zoznam skladieb sa nepodarilo identifikovať.',
+  'lumen.playlist.sourceCount': 'Počet skladieb v zdrojovom zozname: {count}',
+  'lumen.playlist.title': 'Importovať zoznam skladieb',
+  'lumen.playlist.trackRequests': 'Žiadosti o skladby',
+  'lumen.playlist.urlLabel': 'URL zoznamu skladieb na Spotify alebo YouTube',
+  'lumen.providerDiscovery.accessHelp':
+    'Skontrolujte, či je tento poskytovateľ povolený a prepojený s vaším účtom.',
+  'lumen.providerDiscovery.discover': 'Objavovať',
+  'lumen.providerDiscovery.exploreFranchise': 'Preskúmať franšízu',
+  'lumen.providerDiscovery.feed': 'Prehľad od poskytovateľa',
+  'lumen.providerDiscovery.feed.anilistLibrary': 'Knižnica na AniList',
+  'lumen.providerDiscovery.feed.anilistNextSeason': 'Budúca sezóna na AniList',
+  'lumen.providerDiscovery.feed.anilistPopular': 'Populárne na AniList',
+  'lumen.providerDiscovery.feed.anilistTop': 'Najlepšie hodnotené na AniList',
+  'lumen.providerDiscovery.feed.anilistTrending': 'Trendy na AniList',
+  'lumen.providerDiscovery.feed.mdblistPublicList': 'Verejný zoznam na MDBList',
+  'lumen.providerDiscovery.feed.traktHistory': 'História sledovania na Trakt',
+  'lumen.providerDiscovery.feed.traktMovieRecommendations':
+    'Odporúčané filmy na Trakt',
+  'lumen.providerDiscovery.feed.traktSeriesRecommendations':
+    'Odporúčané seriály na Trakt',
+  'lumen.providerDiscovery.feed.traktWatchlist': 'Zoznam na pozretie na Trakt',
+  'lumen.providerDiscovery.linkedAccounts': 'Prepojené účty',
+  'lumen.providerDiscovery.listReference': 'Odkaz na zoznam MDBList',
+  'lumen.providerDiscovery.loading': 'Načítava sa prehľad…',
+  'lumen.providerDiscovery.match.curated': 'Ručne vybraná zhoda',
+  'lumen.providerDiscovery.match.externalId': 'Spárované podľa ID v katalógu',
+  'lumen.providerDiscovery.match.personal': 'Osobné párovanie',
+  'lumen.providerDiscovery.movie': 'Film',
+  'lumen.providerDiscovery.nextPage': 'Ďalšia strana',
+  'lumen.providerDiscovery.noCatalogueMatch': 'Bez zhody v katalógu',
+  'lumen.providerDiscovery.noStableId':
+    'Tento titul nemá u poskytovateľa stabilné ID, takže párovanie sa nedá uložiť.',
+  'lumen.providerDiscovery.noTitles': 'Na tejto strane nie sú žiadne tituly.',
+  'lumen.providerDiscovery.noUnmatchedTitles':
+    'Na tejto strane nie sú žiadne nespárované tituly.',
+  'lumen.providerDiscovery.openList': 'Otvoriť zoznam',
+  'lumen.providerDiscovery.pageNumber': 'Strana {page}',
+  'lumen.providerDiscovery.pages': 'Strany ponuky poskytovateľa',
+  'lumen.providerDiscovery.previousPage': 'Predchádzajúca strana',
+  'lumen.providerDiscovery.reconnectProvider': 'Znova pripojiť poskytovateľa',
+  'lumen.providerDiscovery.retryCountdown': 'Ďalší pokus o {seconds} s.',
+  'lumen.providerDiscovery.series': 'Seriály',
+  'lumen.providerDiscovery.title': 'Ponuka poskytovateľa',
+  'lumen.providerDiscovery.unmatchedMany':
+    'Nespárované tituly na tejto strane: {count}',
+  'lumen.providerDiscovery.unmatchedOne':
+    '{count} nespárovaný titul na tejto strane',
+  'lumen.providerDiscovery.unmatchedOnly': 'Len nespárované',
+  'lumen.providerDiscovery.what': 'ponuka poskytovateľa',
+  'lumen.providerFailure.reconnect': 'Znova pripojiť poskytovateľa',
+  'lumen.providerFailure.retryCountdown': 'Ďalší pokus o {seconds} s.',
+  'lumen.recordings.active': 'Aktívne',
+  'lumen.recordings.allStatuses': 'Všetky stavy',
+  'lumen.recordings.checking': 'Overuje sa stav živého vysielania…',
+  'lumen.recordings.countSummary': 'Nahraté: {completed} · Neúspešné: {failed}',
+  'lumen.recordings.emptyView':
+    'Tomuto zobrazeniu nezodpovedajú žiadne nahrávky.',
+  'lumen.recordings.followUpdateFailed':
+    'Sledovanie tímu sa nepodarilo aktualizovať.',
+  'lumen.recordings.keep': 'Pokračovať v nahrávaní',
+  'lumen.recordings.liveTvStatus': 'Stav živého vysielania',
+  'lumen.recordings.loading': 'Načítavajú sa nahrávky…',
+  'lumen.recordings.statusLoadError':
+    'Stav živého vysielania sa nepodarilo načítať.',
+  'lumen.recordings.loadingSchedules': 'Načítavajú sa rozpisy zápasov tímov…',
+  'lumen.recordings.loadingTeams': 'Načítavajú sa sledované tímy…',
+  'lumen.recordings.maxFollowedTeams': 'Môžete sledovať najviac 20 tímov.',
+  'lumen.recordings.refresh': 'Obnoviť nahrávky',
+  'lumen.recordings.scope': 'Rozsah',
+  'lumen.recordings.statusFilter': 'Filtrovať podľa stavu',
+  'lumen.recordings.teamSchedules': 'rozpisy zápasov tímov',
+  'lumen.recordings.updated': 'Nahrávka bola aktualizovaná.',
+  'lumen.relatedVideo.backToDetails': 'Späť na podrobnosti',
+  'lumen.relatedVideo.empty': 'Nenašli sa žiadne tituly',
+  'lumen.relatedVideo.recommendations': 'Odporúčania',
+  'lumen.relatedVideo.similarMovies': 'Podobné filmy',
+  'lumen.relatedVideo.similarSeries': 'Podobné seriály',
+  'lumen.relatedVideo.what': 'súvisiace tituly',
+  'lumen.requestHistory.attempt': 'Pokus {count}',
+  'lumen.requestHistory.audiobook': 'Audiokniha',
+  'lumen.requestHistory.changeRequest': 'Zmeniť',
+  'lumen.requestHistory.currentStatus': 'Aktuálny stav: {status}',
+  'lumen.requestHistory.downloadedSize': 'Stiahnuté: {complete} z {total}',
+  'lumen.requestHistory.ebook': 'Elektronická kniha',
+  'lumen.requestHistory.episodes': 'Epizódy {episodes}',
+  'lumen.requestHistory.estimatedCompletion': 'Odhadovaný čas dokončenia',
+  'lumen.requestHistory.findDownloadFiles': 'Nájsť súbory na stiahnutie',
+  'lumen.requestHistory.importPending': 'čaká na import',
+  'lumen.requestHistory.invalid':
+    'Neplatná odpoveď pri načítaní histórie žiadosti.',
+  'lumen.requestHistory.item': 'história žiadosti',
+  'lumen.requestHistory.loading': 'Načítava sa história žiadosti…',
+  'lumen.requestHistory.mediaRemoveFailed':
+    'Nepodarilo sa odstrániť spravovanú kópiu.',
+  'lumen.requestHistory.mediaRemoved':
+    'Spravovaná kópia bola odstránená. História žiadosti zostala zachovaná.',
+  'lumen.requestHistory.nextAttempt': 'Ďalší pokus',
+  'lumen.requestHistory.noHistory':
+    'Táto žiadosť zatiaľ nemá žiadne záznamy v histórii.',
+  'lumen.requestHistory.ofAttempts': 'z {count}',
+  'lumen.requestHistory.openTitle': 'Otvoriť titul',
+  'lumen.requestHistory.overQuota': 'Prekročený limit',
+  'lumen.requestHistory.refresh': 'Aktualizovať stav',
+  'lumen.requestHistory.removeManagedCopy': 'Odstrániť zo služby',
+  'lumen.requestHistory.removeRequest': 'Odstrániť',
+  'lumen.requestHistory.requestNumber': 'Žiadosť č. {id}',
+  'lumen.requestHistory.requestedSeasons': 'Požadované série',
+  'lumen.requestHistory.showingLatest':
+    'Zobrazuje sa {shown} najnovších udalostí z celkového počtu {total}.',
+  'lumen.requestHistory.unknown': 'Neznáme',
+  'lumen.requestHistory.unknownTitle': 'táto položka',
+  'lumen.requestLimits.adult': 'Pre dospelých',
+  'lumen.requestLimits.book': 'Knihy',
+  'lumen.requestLimits.comic': 'Komiksy',
+  'lumen.requestLimits.loadError': 'Nepodarilo sa načítať limity žiadostí',
+  'lumen.requestLimits.loading': 'Načítavajú sa limity žiadostí…',
+  'lumen.requestLimits.lower': 'limity žiadostí',
+  'lumen.requestLimits.magazine': 'Časopisy',
+  'lumen.requestLimits.movie': 'Filmy',
+  'lumen.requestLimits.music': 'Hudba',
+  'lumen.requestLimits.noLimit': 'Bez limitu',
+  'lumen.requestLimits.period': 'Každých {count} dní',
+  'lumen.requestLimits.remaining': 'z {count} zostáva',
+  'lumen.requestLimits.software': 'Softvér',
+  'lumen.requestLimits.title': 'Limity žiadostí',
+  'lumen.requestLimits.tv': 'Série',
+  'lumen.requestMapping.cancel': 'Zrušiť',
+  'lumen.requestMapping.chooseSeason': 'Vybrať sériu',
+  'lumen.requestMapping.chooseSeries': 'Vyberte seriál v Sonarre',
+  'lumen.requestMapping.explanation':
+    'Ku každej požadovanej sérii z TMDB priraďte zodpovedajúcu sériu podľa TVDB alebo podľa vybraného poradia v Sonarre.',
+  'lumen.requestMapping.lookupFailed':
+    'Nepodarilo sa načítať zodpovedajúce seriály zo Sonarru.',
+  'lumen.requestMapping.noSeries':
+    'Pre túto žiadosť sa v Sonarre nenašiel zodpovedajúci seriál.',
+  'lumen.requestMapping.numberedSeason': '{season}. séria',
+  'lumen.requestMapping.open': 'Priradiť série',
+  'lumen.requestMapping.order': 'Poradie v Sonarre',
+  'lumen.requestMapping.saveFailed':
+    'Priradenie sa nepodarilo uložiť alebo sa žiadosť nepodarilo zopakovať.',
+  'lumen.requestMapping.seasonsFailed':
+    'Nepodarilo sa overiť zoznam sérií v TVDB.',
+  'lumen.requestMapping.series': 'Seriál v Sonarre',
+  'lumen.requestMapping.specials': '0. séria (špeciály)',
+  'lumen.requestMapping.submit': 'Priradiť série a zopakovať žiadosť',
+  'lumen.requestMapping.success':
+    'Priradenie sérií sa uložilo a žiadosť sa zopakovala.',
+  'lumen.requestMapping.title': 'Priradenie sérií seriálu',
+  'lumen.requestMapping.tmdbSeason': 'TMDB S{season}',
+  'lumen.requestMapping.tmdbSeasonAccessible': '{season}. séria v TMDB',
+  'lumen.requestService.approvalConfirmFailed':
+    'Nepodarilo sa potvrdiť aktualizáciu tejto žiadosti o audioknihu. Pred ďalším pokusom skontrolujte jej stav.',
+  'lumen.requestService.approvalFailed':
+    'Nepodarilo sa aktualizovať žiadosť o audioknihu.',
+  'lumen.requestService.approvalLoadError':
+    'Nepodarilo sa načítať žiadosti o audioknihy na schválenie',
+  'lumen.requestService.approvalWhat': 'žiadosti o audioknihy na schválenie',
+  'lumen.requestService.approvals':
+    'Žiadosti o audioknihy čakajúce na schválenie',
+  'lumen.requestService.approve': 'Schváliť',
+  'lumen.requestService.approveTitle': 'Schváliť {title}',
+  'lumen.requestService.checkApprovalTitle': 'Skontrolovať stav: {title}',
+  'lumen.requestService.checkStatus': 'Skontrolovať stav',
+  'lumen.requestService.available': 'k dispozícii',
+  'lumen.requestService.credentialsRequired':
+    'Na zapnutie pripojenia treba zadať názov hostiteľa a {credential}.',
+  'lumen.requestService.dashboard': 'Prehľad získavania médií',
+  'lumen.requestService.dashboard.activeDownloads': 'Prebiehajúce sťahovania',
+  'lumen.requestService.dashboard.metrics': 'Štatistiky',
+  'lumen.requestService.dashboard.recentRequests': 'Nedávne žiadosti',
+  'lumen.requestService.dashboardLoadError':
+    'Prehľad získavania médií sa nepodarilo načítať',
+  'lumen.requestService.dashboardWhat': 'prehľad získavania médií',
+  'lumen.requestService.deny': 'Zamietnuť',
+  'lumen.requestService.denyTitle': 'Zamietnuť žiadosť o {title}',
+  'lumen.requestService.discard': 'Zahodiť zmeny',
+  'lumen.requestService.enableRequests': 'Povoliť žiadosti cez {name}',
+  'lumen.requestService.feature.libraryHealth': 'Opravy albumov',
+  'lumen.requestService.feature.songId': 'SongID',
+  'lumen.requestService.feature.wishlist': 'Žiadosti o skladby',
+  'lumen.requestService.field.baseUrl': 'Základná cesta URL',
+  'lumen.requestService.field.hostname': 'Názov hostiteľa alebo IP adresa',
+  'lumen.requestService.field.searchFilter': 'Filter vyhľadávania',
+  'lumen.requestService.https': 'Použiť HTTPS',
+  'lumen.requestService.loading': 'Načítavajú sa nastavenia služby {name}…',
+  'lumen.requestService.loadingApprovals':
+    'Načítavajú sa žiadosti o audioknihy…',
+  'lumen.requestService.loadingDashboard':
+    'Načítava sa prehľad získavania médií…',
+  'lumen.requestService.noApprovals':
+    'Na schválenie nečakajú žiadne žiadosti o audioknihy.',
+  'lumen.requestService.port': 'Port',
+  'lumen.requestService.readmeConnected':
+    'Pripojenie k službe ReadMeABook bolo nadviazané.',
+  'lumen.requestService.readmeConnection': 'Pripojenie k službe ReadMeABook',
+  'lumen.requestService.removeSaved': 'Odstrániť uložený údaj',
+  'lumen.requestService.retry': 'Skúsiť znova',
+  'lumen.requestService.save': 'Uložiť zmeny',
+  'lumen.requestService.saveFailed':
+    'Nastavenia služby {name} sa nepodarilo uložiť.',
+  'lumen.requestService.saved': 'Nastavenia služby {name} boli uložené.',
+  'lumen.requestService.savedKey': 'Uložený kľúč',
+  'lumen.requestService.secret.key': 'Kľúč API',
+  'lumen.requestService.secret.token': 'Token API',
+  'lumen.requestService.settingsLoadError':
+    'Nastavenia služby {name} sa nepodarilo načítať',
+  'lumen.requestService.settingsWhat': 'nastavenia služby {name}',
+  'lumen.requestService.soulseekConnected':
+    'Pripojenie k službe slskdN {version} bolo nadviazané.',
+  'lumen.requestService.soulseekConnection': 'Pripojenie k službe slskdN',
+  'lumen.requestService.soulseekHelp':
+    'Na žiadosti o skladby použite kľúč API služby slskdN s oprávnením na čítanie aj zápis. SongID vyžaduje správcovský kľúč.',
+  'lumen.requestService.test': 'Otestovať pripojenie',
+  'lumen.requestService.testFailed':
+    'Pripojenie k službe {name} sa nepodarilo otestovať.',
+  'lumen.requestService.title': 'Nastavenia služby {name}',
+  'lumen.requestService.unavailable': 'nedostupné',
+  'lumen.resetPassword.backToSignIn': 'Späť na prihlásenie',
+  'lumen.resetPassword.confirmPassword': 'Potvrďte heslo',
+  'lumen.resetPassword.email': 'E-mail',
+  'lumen.resetPassword.emailUnavailable':
+    'E-mail na obnovenie hesla nie je k dispozícii. Obráťte sa na správcu.',
+  'lumen.resetPassword.newPassword': 'Nové heslo',
+  'lumen.resetPassword.passwordReset': 'Heslo bolo obnovené.',
+  'lumen.resetPassword.passwordsMustMatch': 'Heslá sa musia zhodovať.',
+  'lumen.resetPassword.requestAction': 'Poslať odkaz e-mailom',
+  'lumen.resetPassword.requestFailure':
+    'Nepodarilo sa vyžiadať odkaz na obnovenie hesla. Skúste to znova.',
+  'lumen.resetPassword.requestNewLink': 'Vyžiadať nový odkaz',
+  'lumen.resetPassword.requested':
+    'Ak je s touto adresou prepojený účet, dostanete odkaz na obnovenie hesla.',
+  'lumen.resetPassword.resetAction': 'Obnoviť heslo',
+  'lumen.resetPassword.resetFailure':
+    'Heslo sa nepodarilo obnoviť. Skúste to znova alebo si vyžiadajte nový odkaz.',
+  'lumen.resetPassword.title': 'Obnovenie hesla',
+  'lumen.resetPassword.tooManyAttempts':
+    'Príliš veľa pokusov. Chvíľu počkajte a skúste to znova.',
+  'lumen.savedConnectionHost.choose': 'Vyberte uloženého hostiteľa',
+  'lumen.savedConnectionHost.label': 'Uložený hostiteľ pripojenia',
+  'lumen.search.bestMatch': 'Najlepšia zhoda',
+  'lumen.search.bookSeries': 'Knižné série',
+  'lumen.search.browse': 'Prehliadať',
+  'lumen.search.clear': 'Vymazať',
+  'lumen.search.clearFilters': 'Zrušiť filtre objavovania',
+  'lumen.search.comingSoon': 'Už čoskoro',
+  'lumen.search.failed': 'Vyhľadávanie zlyhalo',
+  'lumen.search.heading': 'Vyhľadávanie',
+  'lumen.search.inScope': 'V kategórii {scope}',
+  'lumen.search.nextPage': 'Nasledujúca strana',
+  'lumen.search.noDiscoveryResults':
+    'Týmto filtrom objavovania nezodpovedajú žiadne tituly.',
+  'lumen.search.noMatches': 'Pre „{term}“ sa nenašli žiadne výsledky',
+  'lumen.search.noScopeMatches':
+    'Pre „{term}“ sa v kategórii {scope} nenašli žiadne výsledky',
+  'lumen.search.page': 'Strana {page}',
+  'lumen.search.placeholder.allBooksManga': 'Filmy, seriály, knihy, manga…',
+  'lumen.search.placeholder.allBooksNarrators':
+    'Filmy, seriály, knihy, interpreti audiokníh…',
+  'lumen.search.placeholder.allVideo': 'Filmy a seriály…',
+  'lumen.search.placeholder.allVideoComics': 'Filmy, seriály, komiksy…',
+  'lumen.search.placeholder.comics': 'Hľadať komiksy a mangu…',
+  'lumen.search.placeholder.scope': 'Hľadať v kategórii {scope}…',
+  'lumen.search.previousPage': 'Predchádzajúca strana',
+  'lumen.search.providerFailed':
+    'Jeden z poskytovateľov vyhľadávania neodpovedal. Skúste to znova.',
+  'lumen.search.recent': 'Nedávne vyhľadávania',
+  'lumen.search.resultPages': 'Strany výsledkov vyhľadávania',
+  'lumen.search.retry': 'Skúsiť znova',
+  'lumen.search.scope.all': 'Všetko',
+  'lumen.search.scope.audio': 'Audioknihy',
+  'lumen.search.scope.author': 'Autori',
+  'lumen.search.scope.comic': 'Komiksy a manga',
+  'lumen.search.scope.ebook': 'Knihy',
+  'lumen.search.scope.magazine': 'Časopisy',
+  'lumen.search.scope.movie': 'Filmy',
+  'lumen.search.scope.music': 'Hudba',
+  'lumen.search.scope.sports': 'Šport',
+  'lumen.search.scope.tv': 'Seriály',
+  'lumen.search.searchEverything': 'Hľadať vo všetkom',
+  'lumen.search.searchIn': 'Hľadať v',
+  'lumen.search.searching': 'Vyhľadáva sa…',
+  'lumen.search.section.albums': 'Albumy',
+  'lumen.search.section.artists': 'Interpreti',
+  'lumen.search.section.audiobooks': 'Audioknihy',
+  'lumen.search.section.authors': 'Autori',
+  'lumen.search.section.books': 'Knihy',
+  'lumen.search.section.booksAndAudiobooks': 'Knihy a audioknihy',
+  'lumen.search.section.collections': 'Kolekcie',
+  'lumen.search.section.comicsManga': 'Komiksy a manga',
+  'lumen.search.section.leagues': 'Ligy',
+  'lumen.search.section.magazines': 'Časopisy',
+  'lumen.search.section.movies': 'Filmy',
+  'lumen.search.section.people': 'Osoby',
+  'lumen.search.section.series': 'Seriály',
+  'lumen.search.software': 'Softvér',
+  'lumen.search.sort.artist.asc': 'Interpret A–Z',
+  'lumen.search.sort.artist.desc': 'Interpret Z–A',
+  'lumen.search.sort.author.asc': 'Autor A–Z',
+  'lumen.search.sort.author.desc': 'Autor Z–A',
+  'lumen.search.sort.date.asc': 'Od najstarších',
+  'lumen.search.sort.date.desc': 'Od najnovších',
+  'lumen.search.sort.director.asc': 'Režisér A–Z',
+  'lumen.search.sort.director.desc': 'Režisér Z–A',
+  'lumen.search.sort.publisher.asc': 'Vydavateľ A–Z',
+  'lumen.search.sort.publisher.desc': 'Vydavateľ Z–A',
+  'lumen.search.sort.rating.asc': 'Od najnižšieho hodnotenia',
+  'lumen.search.sort.rating.desc': 'Od najvyššieho hodnotenia',
+  'lumen.search.sort.title.asc': 'Názov A–Z',
+  'lumen.search.sort.title.desc': 'Názov Z–A',
+  'lumen.search.sort.writer.asc': 'Scenárista A–Z',
+  'lumen.search.sort.writer.desc': 'Scenárista Z–A',
+  'lumen.search.sortGroup.artist': 'Interpret',
+  'lumen.search.sortGroup.author': 'Autor',
+  'lumen.search.sortGroup.date': 'Dátum',
+  'lumen.search.sortGroup.director': 'Režisér',
+  'lumen.search.sortGroup.publisher': 'Vydavateľ',
+  'lumen.search.sortGroup.rating': 'Hodnotenie',
+  'lumen.search.sortGroup.title': 'Názov',
+  'lumen.search.sortGroup.writer': 'Scenárista',
+  'lumen.search.sortResults': 'Zoradiť výsledky',
+  'lumen.search.trending': 'Populárne tento týždeň',
+  'lumen.search.tryFewerWords':
+    'Skúste zadať menej slov, meno autora alebo rozprávača.',
+  'lumen.search.viewAllSeries': 'Zobraziť všetky výsledky pre seriály',
+  'lumen.servarr.addService': 'Pridať {service}',
+  'lumen.servarr.addTitle': 'Pridať službu {service}',
+  'lumen.servarr.all': 'Všetky',
+  'lumen.servarr.anime': 'Anime',
+  'lumen.servarr.animeLanguageProfile': 'Jazykový profil pre anime',
+  'lumen.servarr.animeQualityProfile': 'Profil kvality pre anime',
+  'lumen.servarr.animeRequestTags': 'Štítky žiadostí o anime',
+  'lumen.servarr.animeRootFolder': 'Koreňový priečinok pre anime',
+  'lumen.servarr.animeSeriesType': 'Typ seriálu pre anime',
+  'lumen.servarr.announced': 'Oznámené',
+  'lumen.servarr.audiobook': 'Audiokniha',
+  'lumen.servarr.automatic': 'Automaticky',
+  'lumen.servarr.backend': 'Backend',
+  'lumen.servarr.bindery': 'Bindery',
+  'lumen.servarr.binderyMappings': 'Mapovanie používateľov Bindery (JSON)',
+  'lumen.servarr.bookFormat': 'Formát knihy',
+  'lumen.servarr.bookorbitPassword': 'Heslo pre BookOrbit',
+  'lumen.servarr.bookorbitPasswordOrKey': 'Heslo alebo kľúč API pre BookOrbit',
+  'lumen.servarr.bookorbitUsername': 'Používateľské meno pre BookOrbit',
+  'lumen.servarr.bookorbitUsernameOptional':
+    'Používateľské meno pre BookOrbit (pri použití kľúča API nechajte pole prázdne)',
+  'lumen.servarr.bothFormats': 'Oba formáty',
+  'lumen.servarr.cancel': 'Zrušiť',
+  'lumen.servarr.chooseFolder': 'Vybrať priečinok',
+  'lumen.servarr.chooseMetadataProfile': 'Vybrať profil metadát',
+  'lumen.servarr.chooseProfile': 'Vyberte profil',
+  'lumen.servarr.configuredServices': 'Nastavené služby',
+  'lumen.servarr.confirmRemoval': 'Potvrdiť odstránenie',
+  'lumen.servarr.connection.apiKey': 'Kľúč API',
+  'lumen.servarr.connection.baseUrl': 'Základná cesta',
+  'lumen.servarr.connection.externalUrl': 'Externá adresa URL',
+  'lumen.servarr.connection.hostname': 'Názov hostiteľa',
+  'lumen.servarr.connection.name': 'Názov služby',
+  'lumen.servarr.connection.port': 'Port',
+  'lumen.servarr.connectionVerified':
+    'Pripojenie k službe {service} bolo overené.',
+  'lumen.servarr.daily': 'Denne',
+  'lumen.servarr.default': 'Predvolené',
+  'lumen.servarr.downloadQueueSize': 'Veľkosť frontu sťahovania',
+  'lumen.servarr.ebook': 'E-kniha',
+  'lumen.servarr.editTitle': 'Upraviť službu {service}',
+  'lumen.servarr.enableLibraryScan': 'Povoliť skenovanie knižnice',
+  'lumen.servarr.enableSeasonFolders': 'Povoliť priečinky pre jednotlivé série',
+  'lumen.servarr.excludeTagsFromSync': 'Vylúčiť značky zo synchronizácie',
+  'lumen.servarr.flag.is4k': 'Server 4K',
+  'lumen.servarr.flag.isDefault': 'Predvolený server',
+  'lumen.servarr.flag.preventSearch': 'Preskočiť automatické vyhľadávanie',
+  'lumen.servarr.flag.requestButtonAnimeOnly':
+    'Zobrazovať tlačidlo žiadosti len pri anime',
+  'lumen.servarr.flag.syncEnabled': 'Synchronizovať knižnicu',
+  'lumen.servarr.flag.tagRequests': 'Označovať žiadosti značkami',
+  'lumen.servarr.flag.useSsl': 'Použiť HTTPS',
+  'lumen.servarr.inCinemas': 'V kinách',
+  'lumen.servarr.keepService': 'Ponechať službu',
+  'lumen.servarr.latestSeason': 'Najnovšia séria',
+  'lumen.servarr.lazyLibrarianApiKeyHelp':
+    'Použite kľúč API s oprávnením na zápis zo sekcie Config → Interface v aplikácii LazyLibrarian.',
+  'lumen.servarr.loadingServices': 'Načítavajú sa služby {service}…',
+  'lumen.servarr.mappingHelp':
+    'Priraďte ID používateľov v SeerrNG k ID používateľov v Bindery.',
+  'lumen.servarr.mappingInstructions':
+    'Zadajte objekt JSON, ktorého kľúčmi sú ID používateľov v SeerrNG (kladné celé čísla) a hodnotami sú ID používateľov v Bindery.',
+  'lumen.servarr.metadataDiagnosticFallback':
+    'Diagnostiku metadát kníh sa nepodarilo spustiť. Skúste to znova.',
+  'lumen.servarr.metadataLanguage': 'Jazyk metadát',
+  'lumen.servarr.metadataProfile': 'Profil metadát',
+  'lumen.servarr.metadataSource': 'Zdroj metadát: {source}',
+  'lumen.servarr.minimumAvailability': 'Minimálna dostupnosť',
+  'lumen.servarr.monitorNewItems': 'Sledovať nové položky',
+  'lumen.servarr.noServices': 'Nie sú nastavené žiadne služby {service}.',
+  'lumen.servarr.none': 'Žiadne',
+  'lumen.servarr.official': 'Oficiálne',
+  'lumen.servarr.provider.backissue': 'BackIssue',
+  'lumen.servarr.provider.kapowarr': 'Kapowarr',
+  'lumen.servarr.provider.lazylibrarian': 'LazyLibrarian',
+  'lumen.servarr.provider.mylar': 'Mylar',
+  'lumen.servarr.provider.readarr': 'Knihy a audioknihy',
+  'lumen.servarr.provider.sportarr': 'Sportarr',
+  'lumen.servarr.providerLabel': 'Poskytovateľ: {provider}',
+  'lumen.servarr.qualityProfile': 'Profil kvality',
+  'lumen.servarr.readarrBackend':
+    'ChaptarrNG alebo služba kompatibilná s Readarr',
+  'lumen.servarr.released': 'Vydané',
+  'lumen.servarr.removeConfirmation':
+    'Odstrániť službu {service} ako cieľ žiadostí?',
+  'lumen.servarr.removeFallback': 'Službu {service} sa nepodarilo odstrániť.',
+  'lumen.servarr.removeConfirmFailure':
+    'Server nepotvrdil odstránenie služby {service}. Nechajte tento formulár otvorený a skúste to znova.',
+  'lumen.servarr.removeService': 'Odstrániť službu',
+  'lumen.servarr.requestButtonLabel': 'Text tlačidla žiadosti',
+  'lumen.servarr.requestTags': 'Značky žiadostí',
+  'lumen.servarr.retry': 'Skúsiť znova',
+  'lumen.servarr.rootFolder': 'Koreňový priečinok',
+  'lumen.servarr.runMetadataDiagnostic': 'Spustiť diagnostiku metadát',
+  'lumen.servarr.saveConfirmFailure':
+    'Server nepotvrdil uloženie nastavení služby {service}. Nechajte tento formulár otvorený a skúste to znova.',
+  'lumen.servarr.saveFallback': 'Službu {service} sa nepodarilo uložiť.',
+  'lumen.servarr.saveService': 'Uložiť {service}',
+  'lumen.servarr.savedKey': 'Uložený kľúč',
+  'lumen.servarr.searchOnApproval': 'Vyhľadať po schválení',
+  'lumen.servarr.seasonOrder': 'Poradie sezón',
+  'lumen.servarr.seriesLanguageProfile': 'Jazykový profil seriálu',
+  'lumen.servarr.seriesType': 'Typ seriálu',
+  'lumen.servarr.services': 'Služby {service}',
+  'lumen.servarr.servicesLoadFailed': 'Služby {service} sa nepodarilo načítať',
+  'lumen.servarr.servicesTitle': 'Služby {service}',
+  'lumen.servarr.standard': 'Štandardný',
+  'lumen.servarr.standardRootFolder': 'Použiť štandardný koreňový priečinok',
+  'lumen.servarr.testFallback':
+    'Službu {service} sa nepodarilo otestovať. Skontrolujte adresu a kľúč API.',
+  'lumen.servarr.testService': 'Otestovať {service}',
+  'lumen.servarr.useDefault': 'Použiť predvolenú hodnotu',
+  'lumen.shell.back': 'Späť',
+  'lumen.shell.backToDiscover': 'Späť do sekcie Objavovať',
+  'lumen.shell.mediaServerSignInRequired':
+    'V sekcii Vy sa odhláste a potom sa znova prihláste účtom Jellyfin alebo Emby. Tým obnovíte prístup ku knižnici a prehrávanie.',
+  'lumen.shell.nothingHere': 'Nič tu nie je',
+  'lumen.shell.openFullSeerrNG': 'otvoriť plnú verziu SeerrNG',
+  'lumen.shell.openYou': 'Otvoriť sekciu Vy',
+  'lumen.shell.or': 'alebo',
+  'lumen.shell.pageMissing': 'Táto stránka v Lumene neexistuje.',
+  'lumen.shell.pageNotFound': 'Stránka sa nenašla',
+  'lumen.shell.searchAll':
+    'Hľadať filmy, seriály, knihy, interpretov audiokníh…',
+  'lumen.shell.searchAllWithComics': 'Hľadať filmy, seriály, knihy, mangu…',
+  'lumen.shell.searchAudio': 'Hľadať audioknihy a ich interpretov…',
+  'lumen.shell.searchBooks': 'Hľadať knihy a autorov…',
+  'lumen.shell.searchComics': 'Hľadať komiksy a mangu…',
+  'lumen.shell.searchMovies': 'Hľadať filmy…',
+  'lumen.shell.searchSeries': 'Hľadať seriály…',
+  'lumen.shell.searchVideo': 'Hľadať filmy a seriály…',
+  'lumen.shell.searchVideoWithComics': 'Hľadať filmy, seriály, komiksy…',
+  'lumen.software.apiKey': 'Kľúč API',
+  'lumen.software.assignAll': 'Priradiť všetko k',
+  'lumen.software.baseUrl': 'Základná cesta',
+  'lumen.software.catalog': 'Katalóg emulácie',
+  'lumen.software.catalogSource': 'Zdroj katalógu',
+  'lumen.software.connection': 'Pripojenie',
+  'lumen.software.datReady':
+    'Katalóg DAT je pripravený. Počet systémov: {count}.',
+  'lumen.software.discard': 'Zahodiť zmeny',
+  'lumen.software.group': 'Skupina',
+  'lumen.software.hostname': 'Názov hostiteľa',
+  'lumen.software.igdbReady': 'Katalóg IGDB je pripravený.',
+  'lumen.software.loading': 'Načítavajú sa nastavenia získavania softvéru…',
+  'lumen.software.loadingMatches': 'Načítavajú sa zhody platforiem…',
+  'lumen.software.modern': 'Moderné',
+  'lumen.software.noAutomaticMatch': 'Bez automatickej zhody',
+  'lumen.software.operationFailed': 'Operácia pri získavaní softvéru zlyhala.',
+  'lumen.software.platform': 'Platforma',
+  'lumen.software.platformMatching': 'Párovanie platforiem s IGDB',
+  'lumen.software.port': 'Port',
+  'lumen.software.preview': 'Zobraziť náhľad zhôd platforiem',
+  'lumen.software.removeSaved': 'Odstrániť uložený kľúč',
+  'lumen.software.removeSteamKey': 'Odstrániť uložený kľúč Steam',
+  'lumen.software.retro': 'Retro',
+  'lumen.software.save': 'Uložiť zmeny',
+  'lumen.software.saved': 'Nastavenia získavania softvéru sa uložili.',
+  'lumen.software.savedKey': 'Uložený',
+  'lumen.software.savedPlatformUnavailable':
+    'Uložená platforma {id} nie je dostupná',
+  'lumen.software.settings': 'nastavenia získavania softvéru',
+  'lumen.software.steamImport': 'Import knižnice Steam',
+  'lumen.software.steamKey': 'Kľúč k Steam Web API',
+  'lumen.software.systems': 'podporované systémy',
+  'lumen.software.test': 'Otestovať',
+  'lumen.software.title': 'Získavanie softvéru',
+  'lumen.software.unassigned': 'Nepriradené',
+  'lumen.software.unmatchedDat': 'Medzi názvy DAT bez zhody patria {names}.',
+  'lumen.software.useHttpsFor': 'Použiť HTTPS pre',
+  'lumen.softwareHistory.confirmAction': 'Potvrdiť: {action}',
+  'lumen.softwareHistory.confirmAfterNoDownload':
+    'Nenašlo sa žiadne sťahovanie — {action}',
+  'lumen.softwareHistory.confirmCancel': 'Zrušiť túto žiadosť o softvér?',
+  'lumen.softwareHistory.confirmDecline': 'Zamietnuť túto žiadosť o softvér?',
+  'lumen.softwareHistory.confirmStopTracking':
+    'Odstrániť túto žiadosť aj s jej históriou z aplikácie SeerrNG? Sťahovanie u poskytovateľa bude pokračovať.',
+  'lumen.softwareHistory.confirmWithdraw':
+    'Stiahnuť túto čakajúcu žiadosť o softvér?',
+  'lumen.softwareHistory.keepOriginal': 'Ponechať pôvodný súbor',
+  'lumen.softwareHistory.openPatchProject': 'Otvoriť projekt záplaty',
+  'lumen.softwareHistory.openPatchVersion': 'Otvoriť požadovanú verziu záplaty',
+  'lumen.softwareHistory.replaceOriginal': 'Nahradiť pôvodný súbor',
+  'lumen.softwareHistory.selectionAddons': 'Vybrané doplnky',
+  'lumen.softwareHistory.selectionEdition': 'Kompletná edícia',
+  'lumen.softwareHistory.selectionManyAddons': 'Počet doplnkov: {count}',
+  'lumen.softwareHistory.selectionOneAddon': '1 doplnok',
+  'lumen.songIdentify.albums': 'Albumy',
+  'lumen.songIdentify.availability': 'dostupnosť identifikácie skladieb',
+  'lumen.songIdentify.availabilityFailure':
+    'Nepodarilo sa načítať informácie o dostupnosti identifikácie skladieb.',
+  'lumen.songIdentify.availabilityTitle':
+    'Identifikácia skladieb nie je dostupná',
+  'lumen.songIdentify.exactMatch': 'Presná zhoda',
+  'lumen.songIdentify.failed': 'Skladbu sa nepodarilo identifikovať.',
+  'lumen.songIdentify.identify': 'Identifikovať',
+  'lumen.songIdentify.identifying': 'Prebieha identifikácia…',
+  'lumen.songIdentify.noMatches': 'Nenašli sa žiadne zodpovedajúce nahrávky.',
+  'lumen.songIdentify.openAlbum': 'Otvoriť album',
+  'lumen.songIdentify.pollFailure': 'Nepodarilo sa zistiť stav identifikácie.',
+  'lumen.songIdentify.progressName': 'priebeh identifikácie',
+  'lumen.songIdentify.progressTitle':
+    'Nepodarilo sa načítať priebeh identifikácie',
+  'lumen.songIdentify.queuePosition': 'Čaká vo fronte (pozícia {position})',
+  'lumen.songIdentify.requestFailure': 'O skladbu sa nepodarilo požiadať.',
+  'lumen.songIdentify.requestTrack': 'Požiadať o skladbu',
+  'lumen.songIdentify.requiresAccess':
+    'Na identifikáciu skladieb potrebujete oprávnenie žiadať o ich pridanie.',
+  'lumen.songIdentify.requiresService':
+    'Na identifikáciu skladieb musí správca pripojiť slskdN.',
+  'lumen.songIdentify.retry': 'Skúsiť znova',
+  'lumen.songIdentify.sourceLabel': 'Odkaz alebo opis',
+  'lumen.songIdentify.startFailure': 'Skladbu sa nepodarilo identifikovať.',
+  'lumen.songIdentify.title': 'Identifikovať skladbu',
+  'lumen.songIdentify.trackRequested': 'Žiadosť o skladbu odoslaná',
+  'lumen.songIdentify.trackRequests': 'Žiadosti o skladby',
+  'lumen.songIdentify.tracks': 'Skladby',
+  'lumen.soon.all': 'Všetko',
+  'lumen.soon.approvalRequested':
+    'Žiadosť o schválenie titulu {title} bola odoslaná',
+  'lumen.soon.description':
+    'Požiadajte o titul vopred a stiahne sa v deň vydania.',
+  'lumen.soon.empty': 'Nenašli sa žiadne pripravované tituly.',
+  'lumen.soon.loading': 'Načítavajú sa pripravované tituly…',
+  'lumen.soon.media': 'Pripravované tituly',
+  'lumen.soon.movie': 'Film',
+  'lumen.soon.movieTitle': 'Filmy',
+  'lumen.soon.movies': 'pripravovaných filmov',
+  'lumen.soon.request': 'Požiadať',
+  'lumen.soon.requestFailed': 'Žiadosť sa nepodarilo odoslať',
+  'lumen.soon.requested': 'Vyžiadané',
+  'lumen.soon.requestedMovie':
+    'Žiadosť o titul {title} bola odoslaná. Stiahne sa po vydaní.',
+  'lumen.soon.series': 'pripravovaných seriálov',
+  'lumen.soon.seriesTitle': 'Seriály',
+  'lumen.soon.showMore': 'Zobraziť viac {media}',
+  'lumen.soon.title': 'Už čoskoro',
+  'lumen.status.allInLibrary': 'Všetky položky ({count}) sú v knižnici',
+  'lumen.status.blocklisted': 'Skryté',
+  'lumen.status.complete': 'Dokončené',
+  'lumen.status.downloading': 'Sťahuje sa',
+  'lumen.status.downloadingPercent': 'Sťahuje sa ({percent}%)',
+  'lumen.status.inLibrary': 'V knižnici',
+  'lumen.status.onServer': 'Na serveri {server}',
+  'lumen.status.ownedInLibrary': 'V knižnici: {owned} z {total}',
+  'lumen.status.partlyInLibrary': 'Čiastočne v knižnici',
+  'lumen.status.partlyOnServer': 'Čiastočne na serveri {server}',
+  'lumen.status.queued': 'Vo fronte',
+  'lumen.status.requested': 'Vyžiadané',
+  'lumen.status.processing': 'Spracúva sa',
+  'lumen.status.shared': 'Dostupné pre ostatných používateľov',
+  'lumen.streamingFilter.apply': 'Použiť filter streamovacích služieb',
+  'lumen.streamingFilter.clear': 'Zrušiť filter streamovacích služieb',
+  'lumen.streamingFilter.exclude': 'Vylúčiť',
+  'lumen.streamingFilter.form': 'Filter streamovacích služieb',
+  'lumen.streamingFilter.include': 'Zahrnúť',
+  'lumen.streamingFilter.limit': 'Vyberte najviac 50 služieb.',
+  'lumen.streamingFilter.loading': 'Načítavajú sa streamovacie služby…',
+  'lumen.streamingFilter.match': 'Zhoda poskytovateľov',
+  'lumen.streamingFilter.region': 'Región streamovania',
+  'lumen.streamingFilter.services': 'Streamovacie služby',
+  'lumen.streamingFilter.selectedCount': 'Vybrané: {count}',
+  'lumen.streamingFilter.servicesLower': 'streamovacie služby',
+  'lumen.streamingPolicy.action': 'Akcia pri žiadosti',
+  'lumen.streamingPolicy.allowOverride':
+    'Povoliť výnimky pre jednotlivých používateľov',
+  'lumen.streamingPolicy.approve': 'Schváliť',
+  'lumen.streamingPolicy.available': 'dostupný v rámci predplatného žiadateľa',
+  'lumen.streamingPolicy.confirmFailure':
+    'Uloženie pravidiel pre žiadosti podľa predplatného sa nepodarilo overiť.',
+  'lumen.streamingPolicy.description':
+    'Vykonajte akciu podľa toho, ktoré streamovacie služby má žiadateľ predplatené.',
+  'lumen.streamingPolicy.enabled':
+    'Zapnúť pravidlá pre žiadosti podľa predplatného',
+  'lumen.streamingPolicy.loading':
+    'Načítavajú sa pravidlá pre žiadosti podľa predplatného…',
+  'lumen.streamingPolicy.pending': 'Vyžadovať schválenie',
+  'lumen.streamingPolicy.reject': 'Zamietnuť',
+  'lumen.streamingPolicy.rejectionMessage': 'Správa pri zamietnutí',
+  'lumen.streamingPolicy.save':
+    'Uložiť pravidlá pre žiadosti podľa predplatného',
+  'lumen.streamingPolicy.saveFailure':
+    'Pravidlá pre žiadosti podľa predplatného sa nepodarilo uložiť.',
+  'lumen.streamingPolicy.saved':
+    'Pravidlá pre žiadosti podľa predplatného boli uložené.',
+  'lumen.streamingPolicy.title': 'Pravidlá pre žiadosti podľa predplatného',
+  'lumen.streamingPolicy.unavailable':
+    'nedostupný v rámci predplatného žiadateľa',
+  'lumen.streamingPolicy.what': 'pravidlá pre žiadosti podľa predplatného',
+  'lumen.streamingPolicy.when': 'Keď je titul',
+  'lumen.studioFilter.empty':
+    'Nenašli sa žiadne zodpovedajúce produkčné štúdiá.',
+  'lumen.studioFilter.loading': 'Vyhľadávajú sa produkčné štúdiá…',
+  'lumen.studioFilter.next': 'Ďalšia stránka štúdií',
+  'lumen.studioFilter.pages': 'Stránky štúdií',
+  'lumen.studioFilter.previous': 'Predchádzajúca stránka štúdií',
+  'lumen.studioFilter.results': 'Výsledky vyhľadávania štúdií',
+  'lumen.studioFilter.search': 'Hľadať štúdiá',
+  'lumen.studioFilter.searchLabel': 'Hľadať produkčné štúdiá',
+  'lumen.studioFilter.what': 'produkčné štúdiá',
+  'lumen.subjectTags.exclude': 'Vylúčiť',
+  'lumen.subjectTags.include': 'Zahrnúť',
+  'lumen.subjectTags.match': 'Zhoda značiek',
+  'lumen.subjectTags.removeExcluded': 'Odstrániť značku {name} z vylúčených',
+  'lumen.subjectTags.removeIncluded': 'Odstrániť značku {name} zo zahrnutých',
+  'lumen.subjectTags.search': 'Hľadať značky',
+  'lumen.subjectTags.searchLabel': 'Hľadať tematické značky',
+  'lumen.subjectTags.selected': 'Vybrané tematické značky',
+  'lumen.swipeHistory.allCategories': 'Všetky kategórie',
+  'lumen.swipeHistory.cancel': 'Zrušiť',
+  'lumen.swipeHistory.category': 'Kategória histórie',
+  'lumen.swipeHistory.category.adult': 'Pre dospelých',
+  'lumen.swipeHistory.category.apps': 'Aplikácie',
+  'lumen.swipeHistory.category.audiobooks': 'Audioknihy',
+  'lumen.swipeHistory.category.books': 'Knihy',
+  'lumen.swipeHistory.category.comics': 'Komiksy',
+  'lumen.swipeHistory.category.games': 'Hry',
+  'lumen.swipeHistory.category.magazines': 'Časopisy',
+  'lumen.swipeHistory.category.movies': 'Filmy',
+  'lumen.swipeHistory.category.music': 'Hudba',
+  'lumen.swipeHistory.category.retroGames': 'Retro hry',
+  'lumen.swipeHistory.category.series': 'Seriály',
+  'lumen.swipeHistory.category.sports': 'Šport',
+  'lumen.swipeHistory.clearHistory': 'Vymazať históriu',
+  'lumen.swipeHistory.clearedCount': 'Počet vymazaných rozhodnutí: {count}.',
+  'lumen.swipeHistory.confirmClearAll':
+    'Vymazať z histórie preskočené, pozreté a prečítané tituly zo všetkých kategórií?',
+  'lumen.swipeHistory.confirmClearCategory':
+    'Vymazať z histórie preskočené, pozreté a prečítané tituly z kategórie {category}?',
+  'lumen.swipeHistory.confirmClearHistory': 'Potvrdiť vymazanie histórie',
+  'lumen.swipeHistory.empty': 'V tejto kategórii nie sú žiadne rozhodnutia.',
+  'lumen.swipeHistory.latestLimit': 'Zobrazuje sa posledných 200 rozhodnutí.',
+  'lumen.swipeHistory.loading': 'Načítava sa história potiahnutí…',
+  'lumen.swipeHistory.passed': 'Preskočené',
+  'lumen.swipeHistory.requested': 'Vyžiadané',
+  'lumen.swipeHistory.restore': 'Obnoviť',
+  'lumen.swipeHistory.restoreSuccess': 'Titul {title} bol obnovený.',
+  'lumen.swipeHistory.restoreTitle': 'Obnoviť titul {title}',
+  'lumen.swipeHistory.seenOrRead': 'Pozreté alebo prečítané',
+  'lumen.swipeHistory.title': 'História potiahnutí',
+  'lumen.swipeHistory.updateError':
+    'Históriu potiahnutí sa nepodarilo aktualizovať.',
+  'lumen.swipeHistory.viewRequests': 'Zobraziť žiadosti',
+  'lumen.swipeHistory.what': 'História potiahnutí',
+  'lumen.tmdbList.discover': 'Objavovať',
+  'lumen.tmdbList.empty': 'Na tejto stránke nie sú žiadne tituly.',
+  'lumen.tmdbList.invalidId': 'Neplatné ID zoznamu TMDB.',
+  'lumen.tmdbList.loadFailed': 'Zoznam TMDB sa nepodarilo načítať',
+  'lumen.tmdbList.nextPage': 'Nasledujúca stránka',
+  'lumen.tmdbList.pageNumber': 'Stránka {page}',
+  'lumen.tmdbList.pages': 'Stránky zoznamu TMDB',
+  'lumen.tmdbList.previousPage': 'Predchádzajúca stránka',
+  'lumen.tmdbList.retry': 'Skúsiť znova',
+  'lumen.tmdbList.title': 'Zoznam TMDB',
+  'lumen.tmdbList.what': 'zoznam TMDB',
+  'lumen.trackRequests.activeOnly': 'Len aktívne',
+  'lumen.trackRequests.allRequests': 'Všetky žiadosti',
+  'lumen.trackRequests.approve': 'Schváliť',
+  'lumen.trackRequests.availability': 'dostupnosť žiadostí o skladby',
+  'lumen.trackRequests.backToMusic': 'Späť na hudbu',
+  'lumen.trackRequests.cancelRequest': 'Zrušiť žiadosť',
+  'lumen.trackRequests.confirmTitle': 'Potvrdiť: {action}?',
+  'lumen.trackRequests.decline': 'Zamietnuť',
+  'lumen.trackRequests.empty':
+    'Týmto filtrom nezodpovedajú žiadne žiadosti o skladby.',
+  'lumen.trackRequests.goBack': 'Späť',
+  'lumen.trackRequests.identifySong': 'Identifikovať skladbu',
+  'lumen.trackRequests.loadFailed': 'Žiadosti o skladby sa nepodarilo načítať',
+  'lumen.trackRequests.loading': 'Načítavajú sa žiadosti o skladby…',
+  'lumen.trackRequests.myRequests': 'Moje žiadosti',
+  'lumen.trackRequests.nextPage': 'Nasledujúca stránka',
+  'lumen.trackRequests.pageNumber': 'Stránka {page}',
+  'lumen.trackRequests.pages': 'Stránky žiadostí o skladby',
+  'lumen.trackRequests.previousPage': 'Predchádzajúca stránka',
+  'lumen.trackRequests.requestedBy': 'Žiadosť od: {name}',
+  'lumen.trackRequests.requests': 'žiadosti o skladby',
+  'lumen.trackRequests.retry': 'Skúsiť znova',
+  'lumen.trackRequests.scope': 'Rozsah',
+  'lumen.trackRequests.searchCounts':
+    'Počet vyhľadávaní: {searches} · Zhody pri poslednom vyhľadávaní: {matches}',
+  'lumen.trackRequests.showAll': 'Zobraziť všetky',
+  'lumen.trackRequests.status': 'Stav',
+  'lumen.trackRequests.status.cancelled': 'Zrušená',
+  'lumen.trackRequests.status.completed': 'Stiahnutá',
+  'lumen.trackRequests.status.declined': 'Zamietnutá',
+  'lumen.trackRequests.status.failed': 'Neúspešná',
+  'lumen.trackRequests.status.pending': 'Čaká na schválenie',
+  'lumen.trackRequests.status.searching': 'Vyhľadáva sa',
+  'lumen.trackRequests.statusLoadFailed':
+    'Stav žiadosti o skladbu sa nepodarilo načítať',
+  'lumen.trackRequests.title': 'Žiadosti o skladby',
+  'lumen.trackRequests.unconfigured':
+    'Žiadosti o skladby cez Soulseek budú dostupné až po tom, čo správca pripojí slskdN.',
+  'lumen.trackRequests.updateFailed': 'Žiadosť sa nepodarilo aktualizovať.',
+  'lumen.trending.all': 'Všetko',
+  'lumen.trending.daily': 'Denne',
+  'lumen.trending.loadError': 'Populárne tituly sa nepodarilo načítať',
+  'lumen.trending.loading': 'Načítava sa…',
+  'lumen.trending.media': 'Populárne médiá',
+  'lumen.trending.movies': 'Filmy',
+  'lumen.trending.noTitles': 'Nenašli sa žiadne populárne tituly.',
+  'lumen.trending.series': 'Seriály',
+  'lumen.trending.showMore': 'Zobraziť viac populárnych titulov',
+  'lumen.trending.timeWindow': 'Obdobie popularity',
+  'lumen.trending.title': 'Populárne',
+  'lumen.trending.weekly': 'Týždenne',
+  'lumen.tunerr.channels': 'Počet kanálov: {count}',
+  'lumen.tunerr.checking': 'Overuje sa integrácia so Sportarr…',
+  'lumen.tunerr.connect': 'Pripojiť zdroje Sportarr',
+  'lumen.tunerr.connection': 'Pripojenie k Tunerr',
+  'lumen.tunerr.deckConnected': 'Deck je pripojený.',
+  'lumen.tunerr.deckUnavailable': 'Deck nie je dostupný.',
+  'lumen.tunerr.disabled': 'Vypnuté',
+  'lumen.tunerr.discard': 'Zahodiť zmeny',
+  'lumen.tunerr.enable': 'Zapnúť Tunerr',
+  'lumen.tunerr.enabled': 'Zapnuté',
+  'lumen.tunerr.eventCount': '{matched} z {total}',
+  'lumen.tunerr.feedLink': 'Odkaz na zdroj',
+  'lumen.tunerr.feedsSynced': 'Zdroje Sportarr sú synchronizované.',
+  'lumen.tunerr.field.baseUrl': 'Základná URL',
+  'lumen.tunerr.field.deckPort': 'Port služby Deck',
+  'lumen.tunerr.field.guideHours': 'Rozsah TV programu (v hodinách)',
+  'lumen.tunerr.field.guideUrl': 'URL TV programu vo formáte XMLTV',
+  'lumen.tunerr.field.hostname': 'Názov hostiteľa',
+  'lumen.tunerr.field.sportarrBaseUrl': 'URL služby Tunerr z pohľadu Sportarr',
+  'lumen.tunerr.field.tunerPort': 'Port tunera',
+  'lumen.tunerr.field.username': 'Používateľské meno pre Deck',
+  'lumen.tunerr.guideConnected': 'TV program je pripojený.',
+  'lumen.tunerr.guideUnavailable': 'Programový sprievodca nie je dostupný.',
+  'lumen.tunerr.https': 'Použiť HTTPS',
+  'lumen.tunerr.linked': 'Prepojené',
+  'lumen.tunerr.loading': 'Načítavajú sa nastavenia Tunerr…',
+  'lumen.tunerr.matchedEvents': 'Spárované udalosti',
+  'lumen.tunerr.missingFeatures': 'Medzi nedostupné funkcie zariadenia patria',
+  'lumen.tunerr.needsAttention': 'Vyžaduje pozornosť',
+  'lumen.tunerr.notConfigured': 'Nenastavené',
+  'lumen.tunerr.operationFailed': 'Operácia v Tunerr zlyhala.',
+  'lumen.tunerr.password': 'Heslo zariadenia',
+  'lumen.tunerr.programs': 'Počet relácií: {count}',
+  'lumen.tunerr.reachable': 'Pripojenie je možné',
+  'lumen.tunerr.refresh': 'Obnoviť stav',
+  'lumen.tunerr.removePassword': 'Odstrániť uložené heslo',
+  'lumen.tunerr.running': 'Zapnuté',
+  'lumen.tunerr.save': 'Uložiť zmeny',
+  'lumen.tunerr.saved': 'Nastavenia Tunerr boli uložené.',
+  'lumen.tunerr.savedPassword': 'Uložené',
+  'lumen.tunerr.settings': 'Nastavenia Tunerr',
+  'lumen.tunerr.sportarrFeeds': 'Kanály Sportarr',
+  'lumen.tunerr.sportsAutomation': 'Automatizácia športového obsahu',
+  'lumen.tunerr.stopped': 'Vypnuté',
+  'lumen.tunerr.sync': 'Synchronizovať kanály Sportarr',
+  'lumen.tunerr.test': 'Otestovať zariadenie a programového sprievodcu',
+  'lumen.tunerr.title': 'Nastavenia Tunerr',
+  'lumen.tunerr.tunerSource': 'Zdroj tunera',
+  'lumen.tunerr.unavailable': 'Nedostupné',
+  'lumen.tunerr.unchecked': 'Neoverené',
+  'lumen.tunerr.unlinked': 'Neprepojené',
+  'lumen.tunerr.unreachable': 'Pripojenie nie je možné',
+  'lumen.tunerr.xmltvGuide': 'Programový sprievodca XMLTV',
+  'lumen.tv.allMissing': 'Chýbajú všetky ({count})',
+  'lumen.tv.approved': 'Schválené',
+  'lumen.tv.availableOthers': 'Dostupné pre ostatných používateľov',
+  'lumen.tv.blocklisted': 'Medzi skrytými titulmi',
+  'lumen.tv.cancel': 'Zrušiť',
+  'lumen.tv.clear': 'Vymazať',
+  'lumen.tv.collections.empty':
+    'Tento seriál nie je súčasťou žiadnej katalógovej kolekcie.',
+  'lumen.tv.collections.loading': 'Načítavajú sa kolekcie seriálu…',
+  'lumen.tv.collections.title': 'Kolekcie seriálu',
+  'lumen.tv.collections.what': 'kolekcie seriálov',
+  'lumen.tv.entireSeries': 'Celý seriál',
+  'lumen.tv.episode': 'epizóda',
+  'lumen.tv.episodes': 'epizódy',
+  'lumen.tv.episodesDuration': 'Počet epizód: {duration}',
+  'lumen.tv.everythingMissingTicked': 'Všetko, čo ešte nemáte, je začiarknuté.',
+  'lumen.tv.fact.createdBy': 'Tvorcovia',
+  'lumen.tv.fact.episodeLength': 'Dĺžka epizódy',
+  'lumen.tv.fact.episodes': 'Epizódy',
+  'lumen.tv.fact.firstAirDate': 'Dátum prvého vysielania',
+  'lumen.tv.fact.genres': 'Žánre',
+  'lumen.tv.fact.lastAired': 'Naposledy odvysielané',
+  'lumen.tv.fact.network': 'Televízna stanica',
+  'lumen.tv.fact.nextEpisode': 'Ďalšia epizóda',
+  'lumen.tv.fact.originalLanguage': 'Pôvodný jazyk',
+  'lumen.tv.fact.productionCountries': 'Krajiny produkcie',
+  'lumen.tv.fact.seriesType': 'Typ seriálu',
+  'lumen.tv.fact.status': 'Stav',
+  'lumen.tv.fact.stillAiring': 'Stále sa vysiela',
+  'lumen.tv.fact.streamingProviders': 'Streamovacie služby',
+  'lumen.tv.franchise': 'Franšíza',
+  'lumen.tv.in4k': ' v 4K',
+  'lumen.tv.laterSeasonNote':
+    'Na sprístupnenie neskorších sérií môže byť potrebné dopozerať predchádzajúcu riadnu sériu na prepojenom mediálnom serveri.',
+  'lumen.tv.latestSeasonOnly': 'Len najnovšia séria',
+  'lumen.tv.oneSeason': '{count} séria',
+  'lumen.tv.pickSeasons': 'Vybrať série',
+  'lumen.tv.premieres': 'Premiéra: {date}',
+  'lumen.tv.recommendations': 'Odporúčania',
+  'lumen.tv.relatedTitles': 'Súvisiace tituly',
+  'lumen.tv.requestAnyway': 'Napriek tomu požiadať',
+  'lumen.tv.requestApproval': 'Požiadať o schválenie',
+  'lumen.tv.requestEntireSeries': 'Požiadať o celý seriál',
+  'lumen.tv.selectEntireSeries': 'Vybrať celý seriál',
+  'lumen.tv.requestMissingSeasons': 'Požiadať o chýbajúce série ({count})',
+  'lumen.tv.requestMoreSeasons': 'Požiadať o ďalšie série ({count})',
+  'lumen.tv.requestSeason': 'Požiadať o {count} sériu',
+  'lumen.tv.requestSeasons': 'Požiadať o série ({count})',
+  'lumen.tv.requested': 'Vyžiadané',
+  'lumen.tv.requestedBy': 'požiadal používateľ {name}',
+  'lumen.tv.requestedOn': 'dňa {date}',
+  'lumen.tv.seasonCount': 'Počet sérií: {count}',
+  'lumen.tv.seasons': 'Série',
+  'lumen.tv.mediaServerDetails': 'Mediálny server',
+  'lumen.tv.similar': 'Podobné seriály',
+  'lumen.tv.specials': 'Špeciály',
+  'lumen.tv.status.everySeasonOn': 'Všetky série na serveri {server}',
+  'lumen.tv.status.onServer': 'Na serveri {server}',
+  'lumen.tv.status.partlyOn': 'Čiastočne dostupné na serveri {server}',
+  'lumen.tv.status.partlyOnServer': 'Čiastočne dostupné na serveri {server}',
+  'lumen.tv.status.partlyRequestedOnServer':
+    'Čiastočne dostupné na serveri {server} · Vyžiadané',
+  'lumen.tv.status.seasonRequested': 'Vyžiadaná 1 séria',
+  'lumen.tv.status.seasonsOn': 'Na serveri {server}: {have} z {total} sérií',
+  'lumen.tv.status.seasonsRequested': 'Počet vyžiadaných sérií: {count}',
+  'lumen.tv.streamingPolicy': 'Pravidlá žiadostí o streamovanie',
+  'lumen.tv.tba': 'Bude oznámené',
+  'lumen.tv.tickSeasons': 'Začiarknite série, ktoré chcete.',
+  'lumen.tv.untickSeasons': 'Zrušte začiarknutie sérií, ktoré nechcete.',
+  'lumen.tv.waitingApproval': 'Čaká na schválenie',
+  'lumen.tv.waitingForApproval': 'Čaká na schválenie',
+  'lumen.tv.watchOn': 'Pozerať na serveri {server}',
+  'lumen.tv.wholeShowOnly':
+    'Na tomto serveri sa dajú vyžiadať len celé seriály.',
+  'lumen.tv.wholeShowTicked': 'Je začiarknutý celý seriál.',
+  'lumen.tvEpisodeRequest.alreadyAvailable': 'Už dostupné alebo vyžiadané',
+  'lumen.tvEpisodeRequest.approvalAnyway': 'Aj tak požiadať o schválenie',
+  'lumen.tvEpisodeRequest.clearSelection': 'Zrušiť výber',
+  'lumen.tvEpisodeRequest.close': 'Zavrieť',
+  'lumen.tvEpisodeRequest.collapseAll': 'Zbaliť všetko',
+  'lumen.tvEpisodeRequest.deselectAll':
+    'Zrušiť výber všetkých epizód, ktoré sa dajú vyžiadať',
+  'lumen.tvEpisodeRequest.deselectSeason':
+    'Zrušiť výber všetkých epizód, ktoré sa dajú vyžiadať, v sérii {season}',
+  'lumen.tvEpisodeRequest.empty': 'Nenašli sa žiadne epizódy.',
+  'lumen.tvEpisodeRequest.episodeCount': 'Počet epizód: {count}',
+  'lumen.tvEpisodeRequest.episodes': 'epizódy',
+  'lumen.tvEpisodeRequest.expandAll': 'Rozbaliť všetko',
+  'lumen.tvEpisodeRequest.latestSeason': 'Najnovšia séria',
+  'lumen.tvEpisodeRequest.loadFailure': 'Epizódy sa nepodarilo načítať',
+  'lumen.tvEpisodeRequest.loadFailureBody':
+    'Niektoré podrobnosti o sériách sa nepodarilo načítať.',
+  'lumen.tvEpisodeRequest.loadFailurePartialBody':
+    'Niektoré podrobnosti o sériách sú stále nedostupné. Epizódy z načítaných sérií sa naďalej zobrazujú. Skúste znova načítať chýbajúce podrobnosti.',
+  'lumen.tvEpisodeRequest.fullSeasonFallbackTitle':
+    'Vyžiadať celé série bez podrobností o epizódach',
+  'lumen.tvEpisodeRequest.fullSeasonFallbackHint':
+    'Vyberte sériu, ktorú chcete vyžiadať celú. Ak chcete vybrať jednotlivé epizódy, skúste ich znova načítať vyššie.',
+  'lumen.tvEpisodeRequest.loading': 'Načítavajú sa epizódy…',
+  'lumen.tvEpisodeRequest.open': 'Požiadať o epizódy',
+  'lumen.tvEpisodeRequest.requestAnyway': 'Aj tak požiadať',
+  'lumen.tvEpisodeRequest.requestApproval': 'Požiadať o schválenie',
+  'lumen.tvEpisodeRequest.requesting': 'Odosiela sa žiadosť…',
+  'lumen.tvEpisodeRequest.season': 'Séria',
+  'lumen.tvEpisodeRequest.seasonNumber': 'Séria {number}',
+  'lumen.tvEpisodeRequest.seasonSelected': 'Počet vybraných: {count}',
+  'lumen.tvEpisodeRequest.selectAll':
+    'Vybrať všetky epizódy, o ktoré možno požiadať',
+  'lumen.tvEpisodeRequest.selectAllShort': 'Vybrať všetko',
+  'lumen.tvEpisodeRequest.selectLatestSeason':
+    'Vybrať všetky epizódy z najnovšej série, o ktoré možno požiadať',
+  'lumen.tvEpisodeRequest.selectSeason':
+    'Vybrať všetky epizódy, o ktoré možno požiadať ({season})',
+  'lumen.tvEpisodeRequest.selected': 'Vybrané: {count}',
+  'lumen.tvEpisodeRequest.specials': 'Špeciály',
+  'lumen.tvEpisodeRequest.submit': 'Požiadať o vybrané položky',
+  'lumen.tvEpisodeRequest.title': 'Požiadať o epizódy',
+  'lumen.tvEpisodeRequest.title4k': 'Požiadať o epizódy v 4K',
+  'lumen.tvRequests.episodeAhead.few': '{count} epizódy dopredu',
+  'lumen.tvRequests.episodeAhead.one': '{count} epizóda dopredu',
+  'lumen.tvRequests.episodeAhead.other': '{count} epizód dopredu',
+  'lumen.tvRequests.episodeAhead.two': '{count} epizódy dopredu',
+  'lumen.tvRequests.episodeOption.few': '{count} epizódy',
+  'lumen.tvRequests.episodeOption.one': '{count} epizóda',
+  'lumen.tvRequests.episodeOption.other': '{count} epizód',
+  'lumen.tvRequests.episodeOption.two': '{count} epizódy',
+  'lumen.tvRequests.cancel': 'Zrušiť',
+  'lumen.tvRequests.loadingAccess':
+    'Overujú sa oprávnenia na žiadosti o seriály…',
+  'lumen.videoCredits.backToDetails': 'Späť na podrobnosti',
+  'lumen.videoCredits.cast': 'Obsadenie',
+  'lumen.videoCredits.credits': 'Titulky',
+  'lumen.videoCredits.crew': 'Tvorcovia',
+  'lumen.videoCredits.empty':
+    'Údaje o obsadení a tvorcoch nie sú k dispozícii.',
+  'lumen.videoCredits.invalid': 'Odkaz na obsadenie a tvorcov je neplatný.',
+  'lumen.videoCredits.loading': 'Načítavajú sa údaje o obsadení a tvorcoch…',
+  'lumen.videoCredits.viewCast': 'Zobraziť obsadenie',
+  'lumen.videoCredits.viewCrew': 'Zobraziť tvorcov',
+  'lumen.videoCredits.what': 'obsadenie a tvorcovia titulu',
+  'lumen.watchSessions.active': 'Aktívne',
+  'lumen.watchSessions.activeSession': 'Aktívna relácia',
+  'lumen.watchSessions.backToSessions': 'Späť na relácie sledovania',
+  'lumen.watchSessions.cancel': 'Zrušiť',
+  'lumen.watchSessions.cancelEditing': 'Zrušiť úpravy',
+  'lumen.watchSessions.confirm': 'Potvrdiť',
+  'lumen.watchSessions.contributeWatchlist': 'Pridať môj zoznam na pozretie',
+  'lumen.watchSessions.copyInviteLink': 'Skopírovať odkaz na pozvánku',
+  'lumen.watchSessions.copyLinkFromField':
+    'Skopírujte odkaz na pozvánku z poľa.',
+  'lumen.watchSessions.createInviteLink': 'Vytvoriť odkaz na pozvánku',
+  'lumen.watchSessions.createSection': 'Vytvoriť reláciu',
+  'lumen.watchSessions.createSession': 'Vytvoriť reláciu',
+  'lumen.watchSessions.draft': 'Koncept',
+  'lumen.watchSessions.editSettings': 'Upraviť nastavenia relácie',
+  'lumen.watchSessions.endPrompt': 'Ukončiť reláciu pre všetkých?',
+  'lumen.watchSessions.endSession': 'Ukončiť reláciu',
+  'lumen.watchSessions.expires': 'Platnosť vyprší: {date}',
+  'lumen.watchSessions.fromYear': 'Od roku',
+  'lumen.watchSessions.genresCount': 'Žánre ({count} z 5)',
+  'lumen.watchSessions.genresLoadFailed': 'Nepodarilo sa načítať filmové žánre',
+  'lumen.watchSessions.genresLoading': 'Načítavajú sa filmové žánre…',
+  'lumen.watchSessions.unknownGenre': 'Žáner {id}',
+  'lumen.watchSessions.groupMatches': 'Zhody v skupine',
+  'lumen.watchSessions.highestRated': 'Najlepšie hodnotené',
+  'lumen.watchSessions.host': 'Hostiteľ',
+  'lumen.watchSessions.invalidInvite':
+    'Odkaz na pozvánku je neplatný alebo jeho platnosť vypršala.',
+  'lumen.watchSessions.invitationId': 'Pozvánka {id}',
+  'lumen.watchSessions.invitations': 'Pozvánky',
+  'lumen.watchSessions.invitationsLoadFailed': 'Nepodarilo sa načítať pozvánky',
+  'lumen.watchSessions.invitationsLoading': 'Načítavajú sa pozvánky…',
+  'lumen.watchSessions.inviteLink': 'Odkaz na pozvánku',
+  'lumen.watchSessions.inviteLinkCopied': 'Odkaz na pozvánku bol skopírovaný.',
+  'lumen.watchSessions.inviteStatus.claimed': 'Využitá',
+  'lumen.watchSessions.inviteStatus.expired': 'Platnosť vypršala',
+  'lumen.watchSessions.inviteStatus.open': 'Otvorená',
+  'lumen.watchSessions.inviteStatus.revoked': 'Zrušená',
+  'lumen.watchSessions.inviteUpdateFailed':
+    'Nepodarilo sa aktualizovať pozvánku.',
+  'lumen.watchSessions.joinFailed':
+    'Nepodarilo sa pripojiť k relácii sledovania. Skúste pozvánku otvoriť znova.',
+  'lumen.watchSessions.joinTitle': 'Pripojiť sa k relácii sledovania',
+  'lumen.watchSessions.joining': 'Pripájate sa k relácii sledovania…',
+  'lumen.watchSessions.leavePrompt':
+    'Opustiť reláciu? Vaše hlasy sa odstránia a miestnosť sa zatvorí, ak v nej zostanú menej ako dvaja členovia.',
+  'lumen.watchSessions.leaveSession': 'Opustiť reláciu',
+  'lumen.watchSessions.loadFailed': 'Nepodarilo sa načítať relácie sledovania',
+  'lumen.watchSessions.loadMoreMovies': 'Načítať ďalšie filmy',
+  'lumen.watchSessions.loading': 'Načítavajú sa relácie sledovania…',
+  'lumen.watchSessions.matchesLoadFailed':
+    'Nepodarilo sa načítať zhody v skupine',
+  'lumen.watchSessions.matchesLoading': 'Načítavajú sa zhody v skupine…',
+  'lumen.watchSessions.memberCount': 'Počet členov: {count}',
+  'lumen.watchSessions.minimumMembers':
+    'Pred spustením sa musia pripojiť aspoň dvaja ľudia.',
+  'lumen.watchSessions.minimumRating': 'Minimálne hodnotenie',
+  'lumen.watchSessions.mostPopular': 'Najobľúbenejšie',
+  'lumen.watchSessions.movieGenres': 'filmové žánre',
+  'lumen.watchSessions.movieRanking': 'Poradie filmov',
+  'lumen.watchSessions.moviesLoadFailed':
+    'Nepodarilo sa načítať filmy v relácii',
+  'lumen.watchSessions.moviesLoading': 'Načítavajú sa filmy v relácii…',
+  'lumen.watchSessions.newestReleases': 'Najnovšie filmy',
+  'lumen.watchSessions.nextMatches': 'Ďalšie zhody',
+  'lumen.watchSessions.noInvitations':
+    'Zatiaľ neboli vytvorené žiadne pozvánky.',
+  'lumen.watchSessions.noMatches':
+    'Na tejto stránke nie sú žiadne zhody v skupine.',
+  'lumen.watchSessions.noMoviesBatch':
+    'V tejto dávke už nezostali žiadne filmy.',
+  'lumen.watchSessions.noVotes': 'Zatiaľ ste nehlasovali.',
+  'lumen.watchSessions.noneJoined':
+    'Nie ste členom žiadnej relácie sledovania.',
+  'lumen.watchSessions.open': 'Otvoriť',
+  'lumen.watchSessions.openMovie': 'Otvoriť film',
+  'lumen.watchSessions.openMovieTitle': 'Otvoriť {title}',
+  'lumen.watchSessions.openSession': 'Otvoriť {title}',
+  'lumen.watchSessions.owner': 'Vlastník',
+  'lumen.watchSessions.pass': 'Preskočiť',
+  'lumen.watchSessions.passTitle': 'Preskočiť {title}',
+  'lumen.watchSessions.passed': 'Preskočené',
+  'lumen.watchSessions.previousMatches': 'Predchádzajúce zhody',
+  'lumen.watchSessions.refreshMatches': 'Obnoviť zhody',
+  'lumen.watchSessions.refreshRoom': 'Obnoviť miestnosť',
+  'lumen.watchSessions.remove': 'Odstrániť',
+  'lumen.watchSessions.removeMember': 'Odstrániť: {name}',
+  'lumen.watchSessions.removeMemberPrompt':
+    'Odstrániť z tejto relácie člena s menom {name}? Ak zostanú menej než dvaja členovia, miestnosť sa zatvorí.',
+  'lumen.watchSessions.retry': 'Skúsiť znova',
+  'lumen.watchSessions.revoke': 'Zrušiť',
+  'lumen.watchSessions.revokeInvite': 'Zrušiť pozvánku {id}',
+  'lumen.watchSessions.roomLoadFailed':
+    'Nepodarilo sa načítať reláciu sledovania',
+  'lumen.watchSessions.roomLoading': 'Načítava sa relácia sledovania…',
+  'lumen.watchSessions.saveFailed': 'Nepodarilo sa uložiť reláciu sledovania.',
+  'lumen.watchSessions.saveSettings': 'Uložiť nastavenia relácie',
+  'lumen.watchSessions.session': 'relácia sledovania',
+  'lumen.watchSessions.sessionMovies': 'filmy v relácii',
+  'lumen.watchSessions.sessionSettings': 'Nastavenia relácie',
+  'lumen.watchSessions.sessionTitle': 'Názov relácie',
+  'lumen.watchSessions.sessions': 'relácie sledovania',
+  'lumen.watchSessions.startSession': 'Spustiť reláciu',
+  'lumen.watchSessions.title': 'Relácie sledovania',
+  'lumen.watchSessions.toYear': 'Do roku',
+  'lumen.watchSessions.updateFailed':
+    'Reláciu sledovania sa nepodarilo aktualizovať.',
+  'lumen.watchSessions.voteFailed': 'Váš hlas sa nepodarilo uložiť.',
+  'lumen.watchSessions.voteOnMovies': 'Hlasovať o filmoch',
+  'lumen.watchSessions.votes': 'vaše hlasy',
+  'lumen.watchSessions.votesLoadFailed': 'Vaše hlasy sa nepodarilo načítať',
+  'lumen.watchSessions.votesLoading': 'Načítavajú sa vaše hlasy…',
+  'lumen.watchSessions.waitingToStart': 'Čaká sa na spustenie',
+  'lumen.watchSessions.wantForTitle': 'Chcem si pozrieť {title}',
+  'lumen.watchSessions.wantToWatch': 'Chcem si pozrieť',
+  'lumen.watchSessions.yourSessions': 'Vaše relácie',
+  'lumen.watchSessions.yourVotes': 'Vaše hlasy',
+  'lumen.watchlist.actionAddTitle': 'Pridať {title} do zoznamu na pozretie',
+  'lumen.watchlist.actionAdded': 'Pridané do zoznamu na pozretie',
+  'lumen.watchlist.actionCheckAndToggle':
+    'Skontrolovať zoznam na pozretie a zmeniť stav',
+  'lumen.watchlist.actionConfirmFailure':
+    'Zmenu v zozname na pozretie sa nepodarilo potvrdiť.',
+  'lumen.watchlist.actionFailure':
+    'Váš zoznam na pozretie sa nepodarilo aktualizovať',
+  'lumen.watchlist.actionRemoveTitle':
+    'Odstrániť {title} zo zoznamu na pozretie',
+  'lumen.watchlist.actionRemoved': 'Odstránené zo zoznamu na pozretie',
+  'lumen.watchlist.actionUnavailable':
+    'Zoznam na pozretie nie je pre tento titul dostupný.',
+  'lumen.watchlist.addedOrder': 'Poradie pridania',
+  'lumen.watchlist.allTypes': 'Všetky typy',
+  'lumen.watchlist.alreadySaved': 'Už v zozname na pozretie',
+  'lumen.watchlist.apply': 'Použiť filtre',
+  'lumen.watchlist.backToUser': 'Späť na profil používateľa',
+  'lumen.watchlist.books': 'Knihy',
+  'lumen.watchlist.clear': 'Vymazať filtre',
+  'lumen.watchlist.comics': 'Komiksy',
+  'lumen.watchlist.discoverTitle': 'Zoznam na pozretie v sekcii Objavovať',
+  'lumen.watchlist.filters': 'Filtre zoznamu na pozretie',
+  'lumen.watchlist.filtersUnavailable':
+    'Položky z Plex a SeerrNG sú v spoločnom zozname. V tomto zobrazení nie sú filtre dostupné.',
+  'lumen.watchlist.loading': 'Načítava sa {label}…',
+  'lumen.watchlist.magazines': 'Časopisy',
+  'lumen.watchlist.mediaType': 'Typ média',
+  'lumen.watchlist.movies': 'Filmy',
+  'lumen.watchlist.music': 'Hudba',
+  'lumen.watchlist.next': 'Nasledujúca strana',
+  'lumen.watchlist.noTitles': 'Na tejto strane nie sú žiadne tituly.',
+  'lumen.watchlist.empty': 'Váš zoznam na pozretie je prázdny.',
+  'lumen.watchlist.page': 'Strana {page}',
+  'lumen.watchlist.pages': 'Strany zoznamu na pozretie',
+  'lumen.watchlist.personalTitle': 'Osobný zoznam na pozretie',
+  'lumen.watchlist.previous': 'Predchádzajúca strana',
+  'lumen.watchlist.recentlyAdded': 'Nedávno pridané',
+  'lumen.watchlist.remove': 'Odstrániť',
+  'lumen.watchlist.removeFailure': 'Titul sa nepodarilo odstrániť',
+  'lumen.watchlist.removeTitle':
+    'Odstrániť titul {title} zo zoznamu na pozretie',
+  'lumen.watchlist.removing': 'Odstraňuje sa…',
+  'lumen.watchlist.search': 'Hľadať tituly',
+  'lumen.watchlist.searchPlaceholder': 'Hľadať tituly…',
+  'lumen.watchlist.series': 'Seriály',
+  'lumen.watchlist.sortBy': 'Zoradiť podľa',
+  'lumen.watchlist.title': 'Zoznam na pozretie',
+  'lumen.watchlist.titleAZ': 'Názov (A–Z)',
+  'lumen.watchlist.titleFallback': 'titul',
+  'lumen.watchlist.titleZA': 'Názov (Z–A)',
+  'lumen.watchlist.unavailable': 'Tento zoznam na pozretie nie je dostupný.',
+  'lumen.watchlist.userTitle': 'Zoznam používateľa na pozretie',
+  'lumen.requests.filters.requester': 'Žiadateľ',
+  'lumen.requests.filters.previousUsers': 'Predchádzajúci používatelia',
+  'lumen.requests.filters.moreUsers': 'Ďalší používatelia',
+  'lumen.requests.filters.retryUsers': 'Znova načítať používateľov',
+  'lumen.requests.filters.booksAndAudiobooks': 'Knihy a audioknihy',
+  'lumen.requests.filters.allFormats': 'Všetky formáty',
+  'lumen.requests.filters.audiobook': 'Audiokniha',
+  'lumen.requests.filters.dateAdded': 'Dátum pridania',
+  'lumen.requests.sort.priority': 'Priorita žiadosti',
+  'lumen.requests.sort.newest': 'Od najnovších',
+  'lumen.requests.sort.oldest': 'Od najstarších',
+  'lumen.requests.sort.updated': 'Nedávno aktualizované',
+  'lumen.requests.sort.titleAscending': 'Názov A–Z',
+  'lumen.requests.sort.titleDescending': 'Názov Z–A',
+  'lumen.requests.page.title': 'Žiadosti',
+  'lumen.requests.page.bookSeries': 'Žiadosti o knižné série',
+  'lumen.requests.page.softwareSubtitle':
+    'Vaše žiadosti o softvér a hry, od najnovších.',
+  'lumen.requests.page.softwareEveryoneSubtitle':
+    'Žiadosti všetkých používateľov o softvér a hry, od najnovších.',
+  'lumen.requests.page.selectedOrderSubtitle':
+    'Žiadosti všetkých používateľov vo vybranom poradí.',
+  'lumen.requests.page.prioritySubtitle':
+    'Žiadosti všetkých používateľov: najprv čakajúce, potom sťahované a nakoniec najnovšie.',
+  'lumen.requests.page.everyoneSubtitle':
+    'Žiadosti všetkých používateľov, od najnovších.',
+  'lumen.requests.page.ownSubtitle': 'Všetky vaše žiadosti, od najnovších.',
+  'lumen.requests.page.refreshing': 'Obnovuje sa…',
+  'lumen.requests.page.releaseToRefresh': 'Uvoľnením obnovíte',
+  'lumen.requests.page.pullToRefresh': 'Potiahnutím obnovíte',
+  'lumen.requests.page.show': 'Zobraziť',
+  'lumen.requests.page.active': 'Aktívne',
+  'lumen.requests.page.ready': 'Pripravené',
+  'lumen.requests.page.all': 'Všetky',
+  'lumen.requests.page.everyone': 'Všetci',
+  'lumen.requests.page.mySoftware': 'Môj softvér',
+  'lumen.requests.page.loadingEveryone':
+    'Načítavajú sa žiadosti všetkých používateľov…',
+  'lumen.requests.page.loadingOwn': 'Načítavajú sa vaše žiadosti…',
+  'lumen.requests.page.loadFailed': 'Žiadosti sa nepodarilo načítať',
+  'lumen.requests.page.loadEveryoneFailed':
+    'Skúste znova načítať históriu žiadostí všetkých používateľov.',
+  'lumen.requests.page.loadOwnFailed':
+    'Skúste znova načítať históriu svojich žiadostí.',
+  'lumen.requests.page.retry': 'Skúsiť znova',
+  'lumen.requests.page.loadingMore': 'Načítava sa…',
+  'lumen.requests.page.showMore': 'Zobraziť viac',
+  'lumen.requests.page.whichRequests': 'Výber žiadostí',
+  'lumen.requests.page.softwareFilters': 'Filtre žiadostí o softvér',
+  'lumen.requests.page.category': 'Kategória',
+  'lumen.requests.page.status': 'Stav',
+  'lumen.requests.page.noRequestsYet': 'Zatiaľ žiadne žiadosti',
+  'lumen.requests.page.nothingHere': 'Nič tu nie je',
+  'lumen.requests.page.nobodyRequested': 'Zatiaľ nikto o nič nepožiadal.',
+  'lumen.requests.page.noFilterMatches':
+    'Tomuto filtru momentálne nezodpovedá žiadna žiadosť.',
+  'lumen.requests.page.nothingReady': 'Zatiaľ nič nie je pripravené',
+  'lumen.requests.page.noActiveRequests': 'Žiadne aktívne žiadosti',
+  'lumen.requests.page.findSomething': 'Nájdite si niečo v sekcii',
+  'lumen.requests.page.discover': 'Objavovať',
+  'lumen.requests.page.period': '.',
+  'lumen.requests.filter.all': 'Všetky',
+  'lumen.requests.filter.pending': 'Čakajúce',
+  'lumen.requests.filter.processing': 'Sťahujú sa',
+  'lumen.requests.filter.incomplete': 'Neúplné',
+  'lumen.requests.filter.attention': 'Vyžadujú pozornosť',
+  'lumen.requests.filter.unavailable': 'Nedostupné',
+  'lumen.requests.filter.failed': 'Neúspešné',
+  'lumen.requests.filter.completed': 'Dokončené',
+  'lumen.requests.filter.available': 'Dostupné',
+  'lumen.requests.filter.software': 'Softvér',
+  'lumen.requests.actions.history': 'História',
+  'lumen.requests.actions.cancel': 'Zrušiť',
+  'lumen.requests.actions.cancelTitle': 'Zrušiť túto žiadosť?',
+  'lumen.requests.actions.cancelBody':
+    'Titul {title} sa nezíska. Neskôr oň môžete požiadať znova.',
+  'lumen.requests.actions.confirmCancel': 'Zrušiť žiadosť',
+  'lumen.requests.actions.keep': 'Ponechať žiadosť',
+  'lumen.requests.actions.declineTitle': 'Zamietnuť túto žiadosť?',
+  'lumen.requests.actions.declineBody':
+    'Titul {title} sa nezíska a žiadateľ uvidí, že žiadosť bola zamietnutá.',
+  'lumen.requests.actions.confirmDecline': 'Zamietnuť žiadosť',
+  'lumen.requests.actions.removeRequestTitle': 'Odstrániť žiadosť o {title}?',
+  'lumen.requests.actions.removeRequestBody':
+    'Žiadosť o titul {title} sa natrvalo odstráni. Tento krok sa nedá vrátiť späť.',
+  'lumen.requests.actions.confirmRemoveRequest': 'Odstrániť žiadosť',
+  'lumen.requests.actions.removeMediaTitle': 'Odstrániť {title} zo služby?',
+  'lumen.requests.actions.removeMediaBody':
+    'Spravovaná kópia titulu {title} sa odstráni. Žiadosť aj jej história v SeerrNG zostanú zachované.',
+  'lumen.requests.actions.confirmRemoveMedia': 'Odstrániť zo služby',
+  'lumen.requests.actions.approvedToast': 'Žiadosť bola schválená',
+  'lumen.requests.actions.declinedToast': 'Žiadosť bola zamietnutá',
+  'lumen.requests.actions.retriedToast': 'Žiadosť bola odoslaná znova',
+  'lumen.requests.actions.removedToast': 'Žiadosť bola odstránená',
+  'lumen.requests.actions.cancelledToast': 'Žiadosť bola zrušená',
+  'lumen.requests.actions.updateFailed': 'Žiadosť sa nepodarilo aktualizovať',
+  'lumen.requests.actions.cancelFailed': 'Žiadosť sa nepodarilo zrušiť',
+  'lumen.status.waitingApproval': 'Čaká na schválenie',
+  'lumen.status.approved': 'Schválené',
+  'lumen.status.searching': 'Prebieha vyhľadávanie',
+  'lumen.status.importing': 'Prebieha import',
+  'lumen.status.checkingLibrary': 'Prebieha kontrola knižnice',
+  'lumen.status.couldntGet': 'Titul sa nepodarilo získať',
+  'lumen.status.declined': 'Zamietnuté',
+  'lumen.status.cancelled': 'Zrušené',
+  'lumen.status.unavailable': 'Nedostupné',
+  'lumen.status.statusUnavailable': 'Stav nie je dostupný',
+  'lumen.status.differentEdition': 'V knižnici je iné vydanie',
+  'lumen.status.on4kServer': 'V 4K na serveri {server}',
+  'lumen.status.overQuota': 'Prekročený limit',
+  'lumen.requests.row.autoQueued': 'Automaticky zaradené do poradia',
+  'lumen.requests.row.differentEditionDetail':
+    'V knižnici máte iné vydanie tejto knihy, než o aké ste požiadali.',
+  'lumen.requests.row.episodeQueueAhead': 'Poradie epizód · pred vami: {count}',
+  'lumen.requests.row.etaAlmostDone': 'Takmer hotovo',
+  'lumen.requests.row.etaHours': 'Zostáva asi {count} h',
+  'lumen.requests.row.etaHoursPlural': 'Zostáva asi {count} h',
+  'lumen.requests.row.etaMinutes': 'Zostáva asi {count} min',
+  'lumen.requests.row.newEpisodesAsTheyAir':
+    'Nové epizódy sa pridávajú po odvysielaní',
+  'lumen.requests.row.fewEpisodesMissing': 'Chýba pár epizód',
+  'lumen.requests.row.season': 'Séria {seasons}',
+  'lumen.requests.row.seasons': 'Série {seasons}',
+  'lumen.requests.row.seasonsNotFound': 'Zatiaľ sa nenašli: {seasons}',
+  'lumen.requests.row.seasonNotFound': 'Zatiaľ sa nenašla: {seasons}',
+  'lumen.requests.invalidLink': 'Odkaz na žiadosť je neplatný.',
+  'lumen.collectionRequest.chooseDestination': 'Vyberte cieľ žiadosti',
+  'lumen.collectionRequest.clearSelection': 'Zrušiť výber',
+  'lumen.collectionRequest.close': 'Zavrieť',
+  'lumen.collectionRequest.eligibility.alreadyRequested': 'Žiadosť už existuje',
+  'lumen.collectionRequest.eligibility.blocklisted': 'Medzi skrytými titulmi',
+  'lumen.collectionRequest.eligibility.inLibrary': 'V knižnici',
+  'lumen.collectionRequest.eligibility.unavailable': 'Nedostupné',
+  'lumen.collectionRequest.noFilterMatches':
+    'Týmto filtrom nevyhovujú žiadne filmy.',
+  'lumen.collectionRequest.noLongerInCollection': 'Už nie je v tejto kolekcii',
+  'lumen.collectionRequest.quality': 'Kvalita',
+  'lumen.collectionRequest.requestAnyway': 'Napriek tomu požiadať ({count})',
+  'lumen.collectionRequest.requestRejected': 'Žiadosť zamietnutá',
+  'lumen.collectionRequest.requestSelected':
+    'Požiadať o vybrané filmy ({count})',
+  'lumen.collectionRequest.requestSubmitted': 'Žiadosť odoslaná',
+  'lumen.collectionRequest.resultReview':
+    'Pred ďalším pokusom skontrolujte jednotlivé výsledky a aktualizovanú kolekciu.',
+  'lumen.collectionRequest.resultSummary':
+    'Odoslané žiadosti: {accepted} z {total}.',
+  'lumen.collectionRequest.resultUnconfirmed': 'Výsledok nepotvrdený',
+  'lumen.collectionRequest.selectEligibleMovies':
+    'Vybrať filmy, o ktoré možno požiadať',
+  'lumen.collectionRequest.submitting': 'Odosielajú sa žiadosti…',
+  'lumen.collectionRequest.title': 'Požiadať o kolekciu',
+  'lumen.collectionRequest.verifyFailure':
+    'Kolekciu sa nepodarilo overiť. Pred odoslaním skúste overenie zopakovať.',
+  'lumen.videoCollectionFilters.any': 'Bez obmedzenia',
+  'lumen.videoCollectionFilters.before1970': 'Pred rokom 1970',
+  'lumen.videoCollectionFilters.canceled': 'Zrušené',
+  'lumen.videoCollectionFilters.clear': 'Vymazať filtre',
+  'lumen.videoCollectionFilters.ended': 'Ukončený',
+  'lumen.videoCollectionFilters.genre': 'Žáner',
+  'lumen.videoCollectionFilters.group': 'Filtre kolekcie',
+  'lumen.videoCollectionFilters.inProduction': 'Vo výrobe',
+  'lumen.videoCollectionFilters.language': 'Jazyk',
+  'lumen.videoCollectionFilters.minimumRating': 'Minimálne hodnotenie',
+  'lumen.videoCollectionFilters.pilot': 'Pilotná epizóda',
+  'lumen.videoCollectionFilters.planned': 'Plánovaný',
+  'lumen.videoCollectionFilters.releaseYear': 'Rok vydania',
+  'lumen.videoCollectionFilters.returning': 'Pokračuje',
+  'lumen.videoCollectionFilters.seriesStatus': 'Stav seriálu',
+  'lumen.collectionRequest.streamingPolicyBlocked':
+    'K dispozícii vo vašej streamovacej službe.',
+  'lumen.collectionQueue.title': 'Zaradiť kolekciu do frontu',
+  'lumen.collectionQueue.description':
+    'Počas sledovania sa žiadosti o ďalšie filmy odosielajú v poradí podľa vydania a podľa vašich bežných nastavení. Do rezervy sa započítavajú aj filmy, o ktoré ste už požiadali.',
+  'lumen.collectionQueue.quality': 'Kvalita',
+  'lumen.collectionQueue.existing4k': '4K (existujúci front)',
+  'lumen.collectionQueue.moviesAhead': 'Filmy v predstihu',
+  'lumen.collectionQueue.oneMovie': '1 film',
+  'lumen.collectionQueue.twoMovies': '2 filmy',
+  'lumen.collectionQueue.loading': 'Načítava sa front kolekcie…',
+  'lumen.collectionQueue.refreshFailure':
+    'Stav frontu sa nepodarilo aktualizovať. Skúšame to znova…',
+  'lumen.collectionQueue.confirmFailure':
+    'Zmenu sa nepodarilo potvrdiť. Skôr než to skúsite znova, skontrolujte front.',
+  'lumen.collectionQueue.status.active': 'Front je aktívny',
+  'lumen.collectionQueue.status.waiting': 'Čaká sa',
+  'lumen.collectionQueue.status.completed':
+    'Všetky filmy sú zaradené do frontu',
+  'lumen.collectionQueue.status.stopped': 'Front je zastavený',
+  'lumen.collectionQueue.progress':
+    'Pozreté: {watched} · Vyžiadané cez tento front: {requested} · Celkom: {total}',
+  'lumen.collectionQueue.reason.playback-unlinked':
+    'Ak chcete pokračovať, prepojte svoj účet Plex, Jellyfin alebo Emby.',
+  'lumen.collectionQueue.reason.request-policy':
+    'Skontrolujte oprávnenia na odosielanie žiadostí, kvóty, položky v zozname Skryté tituly alebo nastavenia služby. Čakajúce žiadosti stále vyžadujú schválenie.',
+  'lumen.collectionQueue.reason.provider-unavailable':
+    'História prehrávania nie je dostupná. SeerrNG to skúsi znova automaticky.',
+  'lumen.collectionQueue.reason.request-cancelled':
+    'Skoršia žiadosť chýba alebo bola prerušená. Reštartovaním frontu znova požiadate o chýbajúce filmy.',
+  'lumen.collectionQueue.accessRequired':
+    'Na spustenie frontu potrebujete oprávnenie žiadať o filmy a povolenú kvalitu.',
+  'lumen.collectionQueue.stopExplanation':
+    'Po zastavení sa ďalšie žiadosti neodošlú. Existujúce žiadosti a stiahnuté súbory zostanú zachované.',
+  'lumen.collectionQueue.start': 'Spustiť front',
+  'lumen.collectionQueue.stop': 'Zastaviť front',
+  'lumen.collectionQueue.restart': 'Reštartovať front',
+  'lumen.collectionQueue.close': 'Zavrieť',
+  'lumen.collectionPlayback.chooseDevice': 'Vybrať…',
+  'lumen.collectionPlayback.close': 'Zavrieť',
+  'lumen.collectionPlayback.createPlaylist': 'Vytvoriť zoznam na prehrávanie',
+  'lumen.collectionPlayback.device': 'Zariadenie',
+  'lumen.collectionPlayback.deviceFailure':
+    'Prehrávanie sa nepodarilo potvrdiť. Skontrolujte vybrané zariadenie.',
+  'lumen.collectionPlayback.devices': 'Zariadenia na prehrávanie',
+  'lumen.collectionPlayback.devicesFailure':
+    'Zariadenia na prehrávanie sa nepodarilo načítať',
+  'lumen.collectionPlayback.loadingDevices':
+    'Načítavajú sa zariadenia na prehrávanie…',
+  'lumen.collectionPlayback.noDevices':
+    'Nie sú dostupné žiadne aktívne zariadenia s povoleným prístupom.',
+  'lumen.collectionPlayback.openPlaylist': 'Otvoriť zoznam na prehrávanie',
+  'lumen.collectionPlayback.playOnDevice': 'Prehrať na zariadení',
+  'lumen.collectionPlayback.playableMovies': 'Filmy dostupné na prehratie',
+  'lumen.collectionPlayback.playbackDevice': 'Zariadenie na prehrávanie',
+  'lumen.collectionPlayback.playbackQuality': 'Kvalita prehrávania',
+  'lumen.collectionPlayback.playlistFailure':
+    'Pre tento výber sa nepodarilo otvoriť zoznam na prehrávanie.',
+  'lumen.collectionPlayback.playlistWarning':
+    'Vytvorením zoznamu na prehrávanie sa na mediálnom serveri nahradí zoznam „Aktuálny výber“.',
+  'lumen.collectionPlayback.quality': 'Kvalita',
+  'lumen.collectionPlayback.retry': 'Skúsiť znova',
+  'lumen.collectionPlayback.selectionLimit': 'Vyberte najviac 1 000 filmov.',
+  'lumen.collectionPlayback.startedOn':
+    'Prehrávanie sa spustilo na zariadení {device}.',
+  'lumen.collectionPlayback.title': 'Prehrať kolekciu',
+  'lumen.requests.episodeQueue.retry': 'Znova skúsiť rad epizód',
+  'lumen.requests.episodeQueue.identity':
+    'Rad epizód vyžaduje zhodu s titulom v TVDB.',
+  'lumen.requests.episodeQueue.start':
+    'Vyberte jednu epizódu, od ktorej sa má rad epizód začať. Prehrávaním cez prepojený účet Plex, Jellyfin alebo Emby sa rad posúva.',
+  'lumen.requests.episodeQueue.season': 'Počiatočná séria',
+  'lumen.requests.episodeQueue.empty':
+    'Z tejto série sa nedá vyžiadať žiadna epizóda.',
+  'lumen.requests.episodeQueue.episode': 'Počiatočná epizóda',
+  'lumen.requests.episodeQueue.choose': 'Vyberte epizódu',
+  'lumen.requests.episodeQueue.defaultOption':
+    'Predvolená hodnota účtu ({count})',
+  'lumen.requests.episodeQueue.cancel': 'Zrušiť',
+  'lumen.requests.episodeQueue.saveFailure':
+    'Zmenu radu epizód sa nepodarilo potvrdiť. Pred ďalším pokusom skontrolujte žiadosť.',
+  'lumen.requests.episodeQueue.title': 'Rad epizód',
+  'lumen.requests.episodeQueue.saved': 'Rad epizód bol uložený.',
+  'lumen.requests.episodeQueue.pendingHelp':
+    'Pri čakajúcej žiadosti vyberte pred jej schválením jednu počiatočnú epizódu.',
+  'lumen.requests.episodeQueue.loading': 'Načítava sa predvolená hodnota účtu…',
+  'lumen.requests.episodeQueue.off': 'Vypnuté',
+  'lumen.requests.episodeQueue.description':
+    'Dĺžka radu určuje, koľko nasledujúcich epizód bude pri prehrávaní priebežne vyžiadaných. Existujúce žiadosti ani stiahnutia sa nezmenia.',
+  'lumen.requests.episodeQueue.length': 'Dĺžka radu',
+  'lumen.requests.episodeQueue.save': 'Uložiť rad epizód',
+  'lumen.requests.episodeQueue.conflict':
+    'Toto nastavenie radu už nie je pre túto žiadosť dostupné. Načítajte žiadosť znova a skúste to ešte raz.',
+  'lumen.requests.episodeQueue.accountDefault': 'predvolená hodnota účtu',
+  'lumen.requests.episodeQueue.oneEpisode': '1 epizóda',
+  'lumen.requests.episodeQueue.multipleEpisodes': 'Počet epizód: {count}',
+  'lumen.games.catalogTitle': 'Hry',
+  'lumen.games.pcRequestHint': 'Hry pre PC. Pri žiadosti vyberte systém.',
+  'lumen.games.consoleRequestHint':
+    'Pri žiadosti vyberte konzolu. Hru dostanete pripravenú na spustenie v emulátore.',
+  'lumen.games.translationsAndHacks': 'Preklady a úpravy hier',
+  'lumen.games.platformGroup': 'Platforma',
+  'lumen.games.searchPc': 'Hľadať hry pre PC…',
+  'lumen.games.searchRetro': 'Hľadať retro hry…',
+  'lumen.games.searchConsole': 'Hľadať konzolové hry…',
+  'lumen.games.catalogueUnavailable': 'Žiadny z katalógov hier neodpovedal.',
+  'lumen.games.catalogueWhat': 'hry',
+  'lumen.games.availabilityUnknown': 'Dostupnosť neznáma',
+  'lumen.games.ownedInQuestarr': 'V knižnici QuestarrNG',
+  'lumen.games.tracked': 'Sledované',
+  'lumen.games.noGamesFound': 'Nenašli sa žiadne hry',
+  'lumen.games.tryFullTitle': 'Skúste zadať celý názov hry.',
+  'lumen.games.systemLabel': 'Systém',
+  'lumen.games.buildLabel': 'Zostavenie',
+  'lumen.games.consoleLabel': 'Konzola',
+  'lumen.games.chooseOption': 'Vyberte…',
+  'lumen.games.chooseConsole': 'Vyberte konzolu',
+  'lumen.games.noRetroConsole':
+    'Táto hra nie je v katalógu pre žiadnu retro konzolu, ktorú tento server podporuje.',
+  'lumen.games.noModernConsole':
+    'Táto hra nie je v katalógu pre žiadnu modernú konzolu, ktorú tento server podporuje.',
+  'lumen.games.requestAction': 'Požiadať',
+  'lumen.games.translationsForGame': 'Preklady a úpravy tejto hry',
+  'lumen.games.waitingApproval': 'Čaká na schválenie',
+  'lumen.games.requestedTitle': 'Žiadosť o titul {title} bola odoslaná',
+  'lumen.games.quotaReached': 'Dosiahli ste limit žiadostí o hry.',
+  'lumen.games.softwareQuota': 'limit žiadostí o softvér',
+  'lumen.games.softwareQuotaLoadFailure':
+    'Limity žiadostí o softvér sa nepodarilo načítať.',
+  'lumen.games.softwareQuotaReached': 'Dosiahli ste limit žiadostí o softvér.',
+  'lumen.games.softwareQuotaRemaining':
+    'Zostáva {remaining} z {limit} žiadostí o softvér.',
+  'lumen.games.recheckQuota': 'Znova overiť limit',
+  'lumen.games.gameWhat': 'túto hru',
+  'lumen.sports.followed': 'Sledované',
+  'lumen.sports.catalogTitle': 'Šport',
+  'lumen.sports.catalogHint':
+    'Nájdite si ligu alebo súťaž a začnite ju sledovať. Podujatia sa nahrávajú počas ich priebehu.',
+  'lumen.sports.searchPlaceholder': 'Hľadať ligy – Premier League, NFL, F1…',
+  'lumen.sports.teamFollows': 'Sledované tímy a nahrávky',
+  'lumen.sports.catalogWhat': 'šport',
+  'lumen.sports.searchLeague': 'Vyhľadať ligu',
+  'lumen.sports.trySearch': 'Skúste vyhľadať šport, ligu alebo krajinu.',
+  'lumen.sports.noLeagues': 'Nenašli sa žiadne ligy',
+  'lumen.sports.tryFullName': 'Skúste zadať celý názov ligy.',
+  'lumen.sports.sendRequest': 'Odoslať žiadosť',
+  'lumen.sports.autoApproved': 'Automaticky schválené',
+  'lumen.sports.approvalRequired': 'Vyžaduje schválenie',
+  'lumen.sports.quotaReached': 'Dosiahli ste limit žiadostí o seriály.',
+  'lumen.sports.quotaRemaining':
+    'Zostávajúce žiadosti o seriály: {remaining} z {limit}.',
+  'lumen.sports.recheckQuota': 'Znova overiť limit',
+  'lumen.sports.defaultService': 'Predvolená služba',
+  'lumen.sports.followLeague': 'Sledovať ligu',
+  'lumen.sports.chooseService': 'Vybrať službu Sportarr',
+  'components.SportarrDetails.previousPage': 'Predchádzajúca strana',
+  'components.SportarrDetails.page': 'Strana {page}',
+  'components.SportarrDetails.nextPage': 'Nasledujúca strana',
+  'lumen.sports.requestedToast': 'Žiadosť o ligu bola odoslaná',
+  'lumen.sports.unmonitoredHint':
+    'Táto liga je v službe Sportarr, ale nie je sledovaná. Ak tu chcete vidieť jej podujatia, zapnite sledovanie v službe Sportarr.',
+  'lumen.swipe.allSeasons': 'Všetky série',
+  'lumen.swipe.alreadyRead': 'Už prečítané',
+  'lumen.swipe.alreadySeen': 'Už pozreté',
+  'lumen.swipe.applyFilters': 'Použiť filtre',
+  'lumen.swipe.audiobook': 'Audiokniha',
+  'lumen.swipe.backToRecommendations': 'Späť na odporúčania',
+  'lumen.swipe.bookRequestFormat': 'Formát požadovanej knihy',
+  'lumen.swipe.cancel': 'Zrušiť',
+  'lumen.swipe.category.adult': 'Pre dospelých',
+  'lumen.swipe.category.audiobook': 'Audioknihy',
+  'lumen.swipe.category.book': 'Knihy',
+  'lumen.swipe.category.comic': 'Komiksy',
+  'lumen.swipe.category.magazine': 'Časopisy',
+  'lumen.swipe.category.movie': 'Filmy',
+  'lumen.swipe.category.music': 'Hudba',
+  'lumen.swipe.category.software-game': 'Hry pre PC',
+  'lumen.swipe.category.software-modern': 'Aplikácie',
+  'lumen.swipe.category.software-retro': 'Retro hry',
+  'lumen.swipe.category.sports': 'Šport',
+  'lumen.swipe.category.tv': 'Seriály',
+  'lumen.swipe.categoryLabel': 'Kategória',
+  'lumen.swipe.chooseTarget': 'Vyberte cieľ žiadosti',
+  'lumen.swipe.deckFilters': 'Filtre kariet',
+  'lumen.swipe.ebook': 'E-kniha',
+  'lumen.swipe.favoriteCategory': 'Obľúbená kategória',
+  'lumen.swipe.favoriteTitles': 'Obľúbené tituly ({count} z 25)',
+  'lumen.swipe.favoriteTitlesLabel': 'obľúbené tituly',
+  'lumen.swipe.firstSeason': 'Prvá séria',
+  'lumen.swipe.fromYear': 'Od roku',
+  'lumen.swipe.fullHistory': 'Celá história',
+  'lumen.swipe.genreSubject': 'Žáner alebo téma',
+  'lumen.swipe.historySaveError':
+    'Žiadosť sa vytvorila, ale nepodarilo sa ju uložiť do histórie Potiahnutia.',
+  'lumen.swipe.invalidYearRange':
+    'Počiatočný rok nesmie byť neskorší ako koncový rok.',
+  'lumen.swipe.loadMore': 'Načítať ďalšie odporúčania',
+  'lumen.swipe.loading': 'Načítava sa Potiahnutie…',
+  'lumen.swipe.loadingFavorites': 'Načítavajú sa obľúbené tituly…',
+  'lumen.swipe.loadingRecommendations': 'Načítavajú sa odporúčania…',
+  'lumen.swipe.magazineCatalog': 'Katalóg časopisov',
+  'lumen.swipe.minimumRating': 'Minimálne hodnotenie',
+  'lumen.swipe.noCategories': 'Nie sú dostupné žiadne kategórie odporúčaní.',
+  'lumen.swipe.noFavorites':
+    'Z vašej knižnice ani zo žiadostí nie sú dostupné žiadne tituly.',
+  'lumen.swipe.noFilteredTitles':
+    'Na tejto stránke už týmto filtrom nevyhovujú žiadne ďalšie tituly.',
+  'lumen.swipe.noRecommendations':
+    'V tomto balíčku už nie sú žiadne ďalšie odporúčania.',
+  'lumen.swipe.pass': 'Preskočiť',
+  'lumen.swipe.pcVariant': 'Verzia pre PC',
+  'lumen.swipe.preferences': 'Predvoľby Potiahnutia',
+  'lumen.swipe.preferencesSaveError':
+    'Predvoľby Potiahnutia sa nepodarilo uložiť.',
+  'lumen.swipe.preferencesSaved': 'Predvoľby Potiahnutia sa uložili.',
+  'lumen.swipe.previousDecisions': 'predchádzajúce rozhodnutia',
+  'lumen.swipe.publicCatalog': 'Verejný katalóg',
+  'lumen.swipe.publisher': 'Vydavateľ',
+  'lumen.swipe.ratedTitles': 'Ohodnotené tituly',
+  'lumen.swipe.recommendationSources': 'Zdroje odporúčaní',
+  'lumen.swipe.recommendations': 'odporúčania',
+  'lumen.swipe.request': 'Požiadať o pridanie',
+  'lumen.swipe.requestAnyway': 'Napriek tomu požiadať',
+  'lumen.swipe.requestPreferences': 'predvoľby žiadostí',
+  'lumen.swipe.requestedTitle':
+    'Žiadosť o pridanie titulu {title} bola odoslaná.',
+  'lumen.swipe.resetFilters': 'Obnoviť filtre',
+  'lumen.swipe.savePreferences': 'Uložiť predvoľby Potiahnutia',
+  'lumen.swipe.searchDeck': 'Hľadať v balíčku',
+  'lumen.swipe.searchTitles': 'Hľadať tituly',
+  'lumen.swipe.selectedFavorites': 'Vybrané obľúbené tituly',
+  'lumen.swipe.seriesRequestDefault':
+    'Predvolené nastavenie žiadostí o seriály',
+  'lumen.swipe.shortcutHelp':
+    'Ak chcete použiť klávesové skratky, presuňte sem fokus. Šípka doľava preskočí titul, doprava odošle žiadosť, nahor označí titul ako pozretý alebo prečítaný a Backspace vráti poslednú akciu.',
+  'lumen.swipe.shortcuts': 'Klávesové skratky pre Potiahnutie',
+  'lumen.swipe.streamingPolicy':
+    'Pravidlá žiadostí pri dostupnosti na streamovacích službách',
+  'lumen.swipe.targetSystem': 'Cieľový systém',
+  'lumen.swipe.tasteNotes': 'Poznámky k vkusu',
+  'lumen.swipe.title': 'Potiahnutie',
+  'lumen.swipe.toYear': 'Do roku',
+  'lumen.swipe.trackedMagazines': 'Sledované časopisy',
+  'lumen.swipe.unavailable':
+    'Funkcia Potiahnutie nie je pre váš účet dostupná. Obráťte sa na správcu.',
+  'lumen.swipe.undoDecision': 'Vrátiť posledné rozhodnutie',
+  'lumen.swipe.updateError':
+    'Funkciu Potiahnutie sa nepodarilo aktualizovať. Skúste to znova.',
+  'lumen.swipe.viewHistory': 'Zobraziť históriu potiahnutí',
+  'lumen.adult.bookmarkedService': 'Služba v záložkách',
+  'lumen.adult.serverFilter': 'Služba',
+  'lumen.adult.allServices': 'Všetky',
+  'lumen.adult.sceneLoadFailed': 'Túto scénu sa nepodarilo načítať',
+  'lumen.adult.quota': 'Limit žiadostí v sekcii Pre dospelých',
+  'lumen.adult.quotaLoadFailure':
+    'Nepodarilo sa načítať limit žiadostí v sekcii Pre dospelých.',
+  'lumen.adult.quotaLoading':
+    'Overuje sa limit žiadostí v sekcii Pre dospelých…',
+  'lumen.adult.quotaReached':
+    'Dosiahli ste limit žiadostí v sekcii Pre dospelých.',
+  'lumen.adult.quotaRemaining':
+    'V sekcii Pre dospelých zostáva {remaining} z {limit} žiadostí.',
+  'lumen.adult.quotaPeriod': 'Obdobie platnosti limitu (v dňoch): {days}.',
+  'lumen.adult.recheckQuota': 'Znova overiť limit',
+  'lumen.adult.requestTitle': 'Požiadať o scénu pre dospelých',
+  'lumen.adult.requestBackendFailure':
+    'Pri spracovaní žiadosti v sekcii Pre dospelých nastala chyba.',
+  'lumen.adult.requestFailure':
+    'Žiadosť v sekcii Pre dospelých sa nepodarilo odoslať.',
+  'lumen.adult.requestSubmitted':
+    'Žiadosť v sekcii Pre dospelých bola odoslaná.',
+  'lumen.comics.title': 'Komiksy a manga',
+  'lumen.comics.guidance':
+    'Požiadajte o sériu mangy alebo komiksov. Nové zväzky a čísla pribúdajú hneď, ako vyjdú. Manga sa pridáva v anglickom vydaní, ak si nevyberiete iné.',
+  'lumen.comics.search': 'Hľadať komiksy a mangu…',
+  'lumen.comics.catalogue': 'Katalóg komiksov',
+  'lumen.comics.type': 'Typ',
+  'lumen.comics.all': 'Všetky',
+  'lumen.comics.manga': 'Manga',
+  'lumen.comics.library': 'Knižnica',
+  'lumen.comics.inLibrary': 'V knižnici',
+  'lumen.comics.notYet': 'Zatiaľ nie',
+  'lumen.comics.sort': 'Zoradiť',
+  'lumen.comics.status': 'Stav',
+  'lumen.comics.any': 'Ľubovoľný',
+  'lumen.comics.ongoing': 'Vychádza',
+  'lumen.comics.finished': 'Ukončené',
+  'lumen.comics.searchCatalogue': 'Hľadať v katalógu komiksov',
+  'lumen.comics.catalogueFilters': 'Filtre katalógu komiksov',
+  'lumen.comics.back': 'Späť na komiksy a mangu',
+  'lumen.comics.yourLibrary': 'Vaše komiksy a manga',
+  'lumen.comics.seeAll': 'Zobraziť všetko',
+  'lumen.comics.trendingManga': 'Manga v trende',
+  'lumen.comics.newManga': 'Nová manga',
+  'lumen.comics.western': 'Západné komiksy',
+  'lumen.comics.indexedOf': 'Zaindexované zväzky: {indexed} z {expected}.',
+  'lumen.comics.indexed': 'Zaindexované zväzky: {indexed}.',
+  'lumen.comics.checkAgain': 'Skontrolovať znova',
+  'lumen.comics.noComics': 'Nenašli sa žiadne komiksy',
+  'lumen.comics.tryFilters':
+    'Skúste iné filtre alebo skontrolujte, či sa už dokončilo indexovanie katalógu.',
+  'lumen.comics.libraryEmpty': 'Knižnica je zatiaľ prázdna',
+  'lumen.comics.requestSeries': 'Požiadajte o sériu a zobrazí sa tu.',
+  'lumen.comics.allOwned': 'Všetky tieto tituly už máte',
+  'lumen.comics.tryGenre': 'Skúste iný žáner alebo vyberte možnosť Všetky.',
+  'lumen.comics.cataloguing': 'Západné komiksy sa ešte pridávajú do katalógu',
+  'lumen.comics.cataloguingHint':
+    'SeerrNG na pozadí načítava katalóg ComicVine. Kým sa načíta, môžete sériu nájsť vyhľadávaním.',
+  'lumen.comics.nothingHere': 'Nič tu nie je',
+  'lumen.comics.sort.popular': 'Obľúbené',
+  'lumen.comics.sort.trending': 'V trende',
+  'lumen.comics.sort.newest': 'Najnovšie',
+  'lumen.comics.sort.title': 'A–Z',
+  'lumen.comics.sort.issues': 'Najviac čísel',
+  'lumen.comics.libraryGrid': 'Vo vašej knižnici',
+  'lumen.comics.notYetGrid': 'Zatiaľ nie je vo vašej knižnici',
+  'lumen.comics.keyHelp':
+    'Správca ho môže pridať v aplikácii SeerrNG v časti Nastavenia › Všeobecné. Mangu môžete prehliadať aj bez neho.',
+  'lumen.comics.popularManga': 'Obľúbená manga',
+  'lumen.bookRecommendations.noToken':
+    'V profile pridajte token API služby Hardcover k zoznamu z tejto služby.',
+  'lumen.bookRecommendations.scope':
+    'Váš token Hardcover musí mať oprávnenie na čítanie kanálov odporúčaní.',
+  'lumen.bookRecommendations.rejected': 'Hardcover odmietol váš token API.',
+  'lumen.bookRecommendations.unavailable':
+    'Odporúčania zo služby Hardcover nie sú dostupné.',
+  'lumen.bookRecommendations.standalones': 'Len samostatné knihy',
+  'lumen.bookRecommendations.firstInSeries':
+    'Samostatné knihy a prvé diely sérií',
+  'lumen.bookRecommendations.lessPopular': 'Menej známe knižné tipy',
+  'lumen.bookRecommendations.title': 'Odporúčania kníh',
+  'lumen.bookRecommendations.feeds': 'kanály odporúčaní',
+  'lumen.bookRecommendations.feedsHeading': 'Kanály na Hardcover',
+  'lumen.bookRecommendations.yours': 'Vaše',
+  'lumen.bookRecommendations.featured': 'Vybrané',
+  'lumen.bookRecommendations.popular': 'Obľúbené',
+  'lumen.bookRecommendations.likes': 'Počet označení Páči sa mi: {count}',
+  'lumen.bookRecommendations.showBooksFor': 'Zobraziť knihy: {title}',
+  'lumen.bookRecommendations.showBooks': 'Zobraziť knihy',
+  'lumen.bookRecommendations.feedUnavailable':
+    'Tento kanál odporúčaní nie je dostupný.',
+  'lumen.bookRecommendations.refreshFeeds': 'Obnoviť kanály',
+  'lumen.bookRecommendations.clearFeed': 'Zrušiť výber kanála',
+  'lumen.bookRecommendations.noFeeds': 'Nenašli sa žiadne kanály odporúčaní.',
+  'lumen.bookRecommendations.onlyAuthors': 'Iba títo autori',
+  'lumen.bookRecommendations.commaNames': 'Mená oddelené čiarkami',
+  'lumen.bookRecommendations.excludeAuthors': 'Vynechať týchto autorov',
+  'lumen.bookRecommendations.format': 'Formát',
+  'lumen.bookRecommendations.ebook': 'Elektronická kniha',
+  'lumen.bookRecommendations.audiobook': 'Audiokniha',
+  'lumen.bookRecommendations.applyFilters': 'Použiť filtre',
+  'lumen.bookRecommendations.showingBooks': 'Zobrazených: {shown} z {total}.',
+  'lumen.bookRecommendations.noBooksMatch':
+    'Týmto filtrom nezodpovedajú žiadne knihy.',
+  'lumen.bookRecommendations.moreLike': 'Viac podobných',
+  'lumen.bookRecommendations.lessLike': 'Menej podobných',
+  'lumen.bookRecommendations.openBook': 'Otvoriť knihu',
+  'lumen.bookRecommendations.createHeading': 'Vytvoriť kanál odporúčaní',
+  'lumen.bookRecommendations.titleField': 'Názov',
+  'lumen.bookRecommendations.mood': 'Nálada (voliteľné)',
+  'lumen.bookRecommendations.description': 'Opis (voliteľné)',
+  'lumen.bookRecommendations.genresInclude': 'Zahrnúť žánre',
+  'lumen.bookRecommendations.commaGenres': 'Žánre oddelené čiarkami',
+  'lumen.bookRecommendations.genresAvoid': 'Vynechať žánre',
+  'lumen.bookRecommendations.seriesPosition': 'Poradie v knižnej sérii',
+  'lumen.bookRecommendations.anyPosition': 'Ľubovoľné poradie',
+  'lumen.bookRecommendations.firstOrStandalone':
+    'Samostatné knihy a prvé diely',
+  'lumen.bookRecommendations.preferLessPopular':
+    'Uprednostniť menej populárne knihy',
+  'lumen.bookRecommendations.createOnHardcover': 'Vytvoriť na Hardcover',
+  'lumen.bookRecommendations.created': 'Kanál odporúčaní bol vytvorený.',
+  'lumen.bookRecommendations.loadError': 'Tento kanál sa nepodarilo načítať.',
+  'lumen.bookRecommendations.noMatch': 'V katalógu sa nenašla žiadna zhoda.',
+  'lumen.bookRecommendations.openError': 'Túto knihu sa nepodarilo nájsť.',
+  'lumen.bookRecommendations.createError':
+    'Informačný kanál sa nepodarilo vytvoriť.',
+  'lumen.comicDetail.cancelled': 'Zrušené',
+  'lumen.comicDetail.chooseEdition': 'Vyberte vydanie',
+  'lumen.comicDetail.comic': 'Komiks',
+  'lumen.comicDetail.comicLanguageEdition': 'Komiks, jazyk vydania: {language}',
+  'lumen.comicDetail.downloadProgress': 'Priebeh sťahovania',
+  'lumen.comicDetail.edition': 'Vydanie',
+  'lumen.comicDetail.editionCount': 'Počet vydaní: {count}',
+  'lumen.comicDetail.editionLookupFailed':
+    'Vydania sa momentálne nepodarilo vyhľadať. Skúste to znova o minútu.',
+  'lumen.comicDetail.editions': 'Vydania',
+  'lumen.comicDetail.configuredRootFolder':
+    'Nastavený predvolený priečinok ({path})',
+  'lumen.comicDetail.defaultService': 'Predvolená služba ({name})',
+  'lumen.comicDetail.finished': 'Dokončené',
+  'lumen.comicDetail.inLibrary': 'V knižnici',
+  'lumen.comicDetail.issue': 'Číslo',
+  'lumen.comicDetail.issueCount': 'Počet čísel: {count}',
+  'lumen.comicDetail.issueUnit': 'číslo',
+  'lumen.comicDetail.issueUnitPlural': 'čísel',
+  'lumen.comicDetail.issues': 'Čísla',
+  'lumen.comicDetail.lookingUpEditions': 'Vyhľadávajú sa vydania…',
+  'lumen.comicDetail.manga': 'Manga',
+  'lumen.comicDetail.mangaLanguageEdition': 'Manga, jazyk vydania: {language}',
+  'lumen.comicDetail.noComicService':
+    'Nie je nastavená žiadna služba pre komiksy. O komiksy sa nedá požiadať.',
+  'lumen.comicDetail.quota': 'limit žiadostí o komiksy',
+  'lumen.comicDetail.quotaLoadFailure':
+    'Limity žiadostí o komiksy sa nepodarilo načítať.',
+  'lumen.comicDetail.quotaReached': 'Dosiahli ste limit žiadostí o komiksy.',
+  'lumen.comicDetail.quotaRemaining':
+    'Zostávajúce žiadosti o komiksy: {remaining} z {limit}.',
+  'lumen.comicDetail.quotaPeriod': 'Obdobie limitu (v dňoch): {days}.',
+  'lumen.comicDetail.quotaLoading': 'Overuje sa limit žiadostí o komiksy…',
+  'lumen.comicDetail.recheckQuota': 'Overiť limit znova',
+  'lumen.comicDetail.confirmRequestTitle': 'Požiadať o komiks',
+  'lumen.comicDetail.confirmRequestHelp':
+    'Skontrolujte limit žiadostí o komiksy a potvrďte túto žiadosť.',
+  'lumen.comicDetail.noComicVineEdition':
+    'V ComicVine zatiaľ nie je žiadne vydanie tejto série, preto o ňu nemožno požiadať.',
+  'lumen.comicDetail.noEdition': 'Zatiaľ nie je o ktoré vydanie požiadať',
+  'lumen.comicDetail.onHiatus': 'Vydávanie je pozastavené',
+  'lumen.comicDetail.oneIssue': '1 číslo',
+  'lumen.comicDetail.oneVolume': '1 zväzok',
+  'lumen.comicDetail.ongoing': 'Vydávanie pokračuje',
+  'lumen.comicDetail.publisher': 'Vydavateľ',
+  'lumen.comicDetail.readInKavita': 'Čítať v aplikácii Kavita',
+  'lumen.comicDetail.recommended': 'Odporúčané',
+  'lumen.comicDetail.requestEdition': 'Požiadať · {edition}',
+  'lumen.comicDetail.requestFailed': 'Žiadosť zlyhala',
+  'lumen.comicDetail.requestOptionsHelp':
+    'Vyberte službu pre komiksy. Ak vyberiete Kapowarr, vyberte aj koreňový priečinok.',
+  'lumen.comicDetail.requestOptionsTitle': 'Možnosti žiadosti o komiks',
+  'lumen.comicDetail.requestManga': 'Požiadať o mangu',
+  'lumen.comicDetail.requestSeries': 'Požiadať o sériu',
+  'lumen.comicDetail.serviceFailure':
+    'Žiadosť bola odoslaná, ale služba pre komiksy ju pri spracovaní zamietla.',
+  'lumen.comicDetail.service': 'Služba pre komiksy',
+  'lumen.comicDetail.serviceLoadFailure':
+    'Možnosti služby pre komiksy sa nepodarilo načítať. Žiadosť sa odošle cez predvolenú službu.',
+  'lumen.comicDetail.rootFolder': 'Koreňový priečinok Kapowarr',
+  'lumen.comicDetail.submitRequest': 'Odoslať žiadosť',
+  'lumen.comicDetail.started': 'Začiatok vydávania',
+  'lumen.comicDetail.status': 'Stav',
+  'lumen.comicDetail.theIssues': 'jednotlivé čísla',
+  'lumen.comicDetail.theVolumes': 'jednotlivé zväzky',
+  'lumen.comicDetail.thisComic': 'tento komiks',
+  'lumen.comicDetail.type': 'Typ',
+  'lumen.comicDetail.volUnit': 'zv.',
+  'lumen.comicDetail.volume': 'Zväzok',
+  'lumen.comicDetail.volumeCount': 'Počet zväzkov: {count}',
+  'lumen.comicDetail.volumeUnitPlural': 'zv.',
+  'lumen.comicDetail.volumes': 'Zväzky',
+  'lumen.readerShelf.manage': 'Spravovať čitateľskú poličku',
+  'lumen.readerShelf.title': 'Čitateľská polička',
+  'lumen.readerShelf.connections': 'pripojenia k čitateľským službám',
+  'lumen.readerShelf.shelves': 'čitateľské poličky',
+  'lumen.readerShelf.loading': 'Načítavajú sa nastavenia čitateľskej služby…',
+  'lumen.readerShelf.description':
+    'Vytvorte poličku, ktorá sa automaticky doplní, keď do knižnice čitateľskej služby pribudnú tituly spĺňajúce podmienky.',
+  'lumen.readerShelf.service': 'Čitateľská služba',
+  'lumen.readerShelf.shareUsers':
+    'Zdieľať s ostatnými používateľmi čitateľskej služby',
+  'lumen.readerShelf.visibilityLocked':
+    'BookOrbit po vytvorení poličky neumožňuje zmeniť jej viditeľnosť.',
+  'lumen.readerShelf.syncKobo': 'Synchronizovať s Kobo',
+  'lumen.readerShelf.saved': 'Čitateľská polička bola uložená',
+  'lumen.readerShelf.confirmedCount': 'Potvrdené položky: {count}.',
+  'lumen.readerShelf.previewCount':
+    'Počet zodpovedajúcich titulov v náhľade: {count}. Čitateľská služba ešte nepotvrdila konečný počet.',
+  'lumen.readerShelf.openProvider': 'Otvoriť {provider}',
+  'lumen.readerShelf.createShelf': 'Vytvoriť poličku',
+  'lumen.readerShelf.saveUpdates': 'Uložiť zmeny poličky',
+  'lumen.readerShelf.currentMatches':
+    'Aktuálny počet zodpovedajúcich titulov: {count}',
+  'lumen.readerShelf.createEmpty': 'Vytvoriť prázdnu poličku pre budúce zhody',
+  'lumen.readerShelf.previewMatches': 'Zobraziť zhody',
+  'lumen.readerShelf.close': 'Zavrieť',
+  'lumen.readerShelf.configure': 'Nastaviť doručovanie do čítačky',
+  'lumen.readerShelf.saveFailed': 'Poličku v čítačke sa nepodarilo uložiť.',
+  'lumen.readerShelf.previewFailed':
+    'Knižnicu v čítačke sa nepodarilo skontrolovať.',
+  'lumen.magazines.title': 'Časopisy',
+  'lumen.magazines.searchResultsGuidance':
+    'Výsledky vyhľadávania. Požiadajte o titul a začnete dostávať nové čísla.',
+  'lumen.magazines.publicGuidance':
+    'Vyhľadajte časopisy v službe Google Books.',
+  'lumen.magazines.trackedGuidance': 'Tituly, ktoré knižnica sleduje.',
+  'lumen.magazines.search': 'Hľadať časopisy…',
+  'lumen.magazines.catalogue': 'Katalóg časopisov',
+  'lumen.magazines.trackedTitles': 'Sledované tituly',
+  'lumen.magazines.publicCatalogue': 'Verejný katalóg',
+  'lumen.magazines.suggestedSearches': 'Tipy na vyhľadávanie časopisov',
+  'lumen.magazines.requestedTitle': 'Žiadosť o titul „{title}“ bola odoslaná',
+  'lumen.magazines.requestTitle': 'Požiadať o „{title}“',
+  'lumen.magazines.magazines': 'časopisy',
+  'lumen.magazines.noResults': 'Nenašli sa žiadne časopisy',
+  'lumen.magazines.noTracked': 'Zatiaľ žiadne časopisy',
+  'lumen.magazines.tryFullTitle': 'Skúste zadať celý názov časopisu.',
+  'lumen.magazines.searchToRequest':
+    'Vyhľadajte titul, o ktorý chcete požiadať.',
+  'lumen.magazines.thisMagazine': 'tento časopis',
+  'lumen.magazines.requestMagazine': 'Požiadať o časopis',
+  'lumen.magazines.issueCount': 'Počet čísel: {count}',
+  'lumen.magazines.issuesInLibrary': 'Počet čísel v knižnici: {count}',
+  'lumen.magazines.notYet': 'Zatiaľ nie',
+  'lumen.magazines.latestIssue': 'Najnovšie číslo',
+  'lumen.magazines.source': 'Zdroj',
+  'lumen.bookGrouping.author': 'Autor',
+  'lumen.bookGrouping.bibliography': 'Bibliografia',
+  'lumen.bookGrouping.bibliographyPages': 'Strany bibliografie',
+  'lumen.bookGrouping.previous': 'Predchádzajúca',
+  'lumen.bookGrouping.next': 'Ďalšia',
+  'lumen.bookGrouping.format': 'Formát',
+  'lumen.bookGrouping.ebooks': 'E-knihy',
+  'lumen.bookGrouping.audiobooks': 'Audioknihy',
+  'lumen.bookGrouping.firstPublished': 'Prvé vydanie',
+  'lumen.bookGrouping.before1970': 'Pred rokom 1970',
+  'lumen.bookGrouping.subject': 'Téma',
+  'lumen.bookGrouping.minimumRating': 'Minimálne hodnotenie',
+  'lumen.bookGrouping.language': 'Jazyk',
+  'lumen.bookGrouping.filters': 'Filtre knižnej série',
+  'lumen.bookGrouping.any': 'Ľubovoľné',
+  'lumen.bookGrouping.clearFilters': 'Zrušiť filtre',
+  'lumen.bookGrouping.booksInSeries': 'Knihy v tejto sérii',
+  'lumen.bookGrouping.noFilterMatches':
+    'Týmto filtrom nevyhovujú žiadne knihy.',
+  'lumen.bookGrouping.noBooks': 'Nenašli sa žiadne knihy.',
+  'lumen.bookGrouping.bookSeries': 'Knižná séria',
+  'lumen.bookGrouping.bookCountOne': '1 kniha',
+  'lumen.bookGrouping.bookCount': 'Počet kníh: {count}',
+  'lumen.patches.title': 'Preklady a úpravy hier',
+  'lumen.patches.filteredContext':
+    'Zobrazujú sa projekty pre vybranú hru a konzolu.',
+  'lumen.patches.browseAll': 'Prehliadať všetky projekty',
+  'lumen.patches.searchTitles': 'Hľadať podľa názvu',
+  'lumen.patches.kind': 'Typ',
+  'lumen.patches.anyKind': 'Ľubovoľný typ',
+  'lumen.patches.kind.translation': 'Preklady',
+  'lumen.patches.kind.hack': 'Úpravy ROM',
+  'lumen.patches.kind.improvement': 'Vylepšenia',
+  'lumen.patches.language': 'Jazyk',
+  'lumen.patches.anyLanguage': 'Ľubovoľný jazyk',
+  'lumen.patches.completeOnly': 'Len dokončené projekty',
+  'lumen.patches.applyFilters': 'Použiť filtre',
+  'lumen.patches.catalog': 'katalóg záplat',
+  'lumen.patches.loadingProjects': 'Načítavajú sa projekty…',
+  'lumen.patches.catalogUnavailable':
+    'Táto inštancia SeerrNG nedokázala načítať katalóg záplat ROMarrNG.',
+  'lumen.patches.noMatches': 'Zadaným kritériám nevyhovuje žiadny projekt.',
+  'lumen.patches.invalidCatalogResponse': 'Neplatná odpoveď katalógu záplat.',
+  'lumen.patches.status.complete': 'Dokončené',
+  'lumen.patches.status.partial': 'Čiastočne dokončené',
+  'lumen.patches.status.in-progress': 'Vo vývoji',
+  'lumen.patches.status.abandoned': 'Opustené',
+  'lumen.patches.status.unknown': 'Stav dokončenia neznámy',
+  'lumen.patches.latestVersion': 'Najnovšia verzia: {version}',
+  'lumen.patches.chooseVersion': 'Vybrať verziu',
+  'lumen.patches.openGame': 'Otvoriť hru',
+  'lumen.patches.pages': 'Stránky katalógu záplat',
+  'lumen.patches.firstPage': 'Prvá stránka',
+  'lumen.patches.nextPage': 'Nasledujúca stránka',
+  'lumen.patches.invalidProjectResponse':
+    'Neplatná odpoveď s údajmi o projekte záplaty.',
+  'lumen.patches.waitingApproval': 'Čaká na schválenie',
+  'lumen.patches.requested': 'Žiadosť o záplatu bola odoslaná',
+  'lumen.patches.requestFailed': 'O túto záplatu sa nepodarilo požiadať',
+  'lumen.patches.project': 'Projekt záplaty',
+  'lumen.patches.browse': 'Prehliadať záplaty',
+  'lumen.patches.notFound': 'Projekt záplaty sa nenašiel.',
+  'lumen.patches.loadingProject': 'Načítava sa projekt záplaty…',
+  'lumen.patches.version': 'Verzia záplaty',
+  'lumen.patches.chooseVersionOption': 'Vyberte verziu',
+  'lumen.patches.gameType': 'Typ hry',
+  'lumen.patches.retroGames': 'Retro hry',
+  'lumen.patches.modernGames': 'Moderné hry',
+  'lumen.patches.system': 'Systém',
+  'lumen.patches.chooseSystem': 'Vyberte systém',
+  'lumen.patches.versionRemoved':
+    'Táto verzia záplaty už nie je v zozname. Vyberte inú verziu.',
+  'lumen.patches.baseUnavailable':
+    'Požadovaná revízia pôvodnej hry nie je dostupná.',
+  'lumen.patches.gameIdentityUnavailable':
+    'Tento projekt nemá podporovaný identifikátor hry v katalógu.',
+  'lumen.patches.gameMismatch': 'Katalóg vrátil inú základnú hru.',
+  'lumen.patches.associatedGame': 'priradená hra',
+  'lumen.patches.noCompatibleSystem':
+    'Pre tento typ hry sa nenašiel žiadny kompatibilný systém.',
+  'lumen.patches.systemIncompatible':
+    'Vybraná konzola nie je kompatibilná s touto záplatou. Vyberte kompatibilný systém.',
+  'lumen.patches.keepOriginal': 'Ponechať originál',
+  'lumen.patches.requestPatch': 'Požiadať o záplatu',
+  'lumen.patches.requestHistory': 'História žiadostí',
+  'lumen.curatedCollection.albums': 'albumov',
+  'lumen.curatedCollection.series': 'seriálov',
+  'lumen.curatedCollection.blocklistResult':
+    'Pridané medzi skryté tituly: {added}. Nepodarilo sa pridať: {failed}.',
+  'lumen.curatedCollection.blocklistCollection': 'Skryť kolekciu',
+  'lumen.curatedCollection.blocklistConfirmTitle': 'Skryť túto kolekciu?',
+  'lumen.curatedCollection.blocklistConfirmBody':
+    'V tejto kolekcii sa zablokujú nové žiadosti o {count} {noun}, ktoré spĺňajú podmienky.',
+  'lumen.curatedCollection.releaseType': 'Typ vydania',
+  'lumen.curatedCollection.genre': 'Žáner',
+  'lumen.curatedCollection.releaseYear': 'Rok vydania',
+  'lumen.curatedCollection.unknown': 'Neznáme',
+  'lumen.curatedCollection.releases': 'Vydania',
+  'lumen.curatedCollection.filters': 'Filtre kolekcie',
+  'lumen.curatedCollection.any': 'Bez obmedzenia',
+  'lumen.curatedCollection.clearFilters': 'Zrušiť filtre',
+  'lumen.curatedCollection.noReleaseMatches':
+    'Týmto filtrom nezodpovedajú žiadne vydania.',
+  'lumen.curatedCollection.noReleases':
+    'V tejto kolekcii nie sú dostupné žiadne vydania.',
+  'lumen.curatedCollection.refreshFailed':
+    'Dostupnosť kolekcie sa nepodarilo aktualizovať.',
+  'lumen.curatedCollection.discography': 'Diskografia',
+  'lumen.curatedCollection.seriesCollection': 'Kolekcia seriálov',
+  'lumen.curatedCollection.thisCollection': 'táto kolekcia',
+  'lumen.curatedCollection.loading': 'Načítava sa kolekcia…',
+  'lumen.curatedCollection.releasesLower': 'vydania',
+  'lumen.curatedCollection.memberCount': '{count} {noun}',
+  'lumen.curatedCollection.watchTrailer': 'Prehrať upútavku',
+  'lumen.curatedCollection.backToAlbum': 'Späť na album',
+  'lumen.curatedCollection.checkingAvailability': 'Overuje sa dostupnosť…',
+  'lumen.curatedCollection.refreshAvailability': 'Aktualizovať dostupnosť',
+  'lumen.curatedCollection.seriesInCollection': 'Seriály v tejto kolekcii',
+  'lumen.curatedCollection.noTitles':
+    'V tejto kolekcii nie sú dostupné žiadne tituly.',
+  'lumen.curatedCollection.notFound': 'Kolekcia sa nenašla.',
+  'lumen.collectionServer.add': 'Pridať na mediálny server',
+  'lumen.collectionServer.remove': 'Odstrániť z mediálneho servera',
+  'lumen.collectionServer.addTitle': 'Pridať kolekciu na mediálny server',
+  'lumen.collectionServer.removeTitle':
+    'Odstrániť kolekciu z mediálneho servera',
+  'lumen.collectionServer.verified': 'Overené knižnice: {verified} z {count}.',
+  'lumen.collectionServer.verifyFailed': 'Zmenu kolekcie sa nepodarilo overiť.',
+  'lumen.collectionServer.availableCount': 'Dostupné: {count}',
+  'lumen.collectionServer.done': 'Hotovo',
+  'lumen.collectionServer.cancel': 'Zrušiť',
+  'lumen.musicCollectionRequests.submitFailed':
+    'Žiadosti o hudbu sa nepodarilo odoslať.',
+  'lumen.musicCollectionRequests.title': 'Požiadať o vydania',
+  'lumen.musicCollectionRequests.services': 'hudobné služby',
+  'lumen.musicCollectionRequests.loadingServices':
+    'Načítavajú sa hudobné služby…',
+  'lumen.musicCollectionRequests.noServices':
+    'Nie sú nastavené žiadne služby na vybavovanie žiadostí o hudbu.',
+  'lumen.musicCollectionRequests.result':
+    'Vyžiadané: {requested}, preskočené: {skipped}, neúspešné: {failed}.',
+  'lumen.musicCollectionRequests.quality': 'Kvalita',
+  'lumen.musicCollectionRequests.unavailable':
+    'Dostupné v tejto kvalite alebo medzi skrytými titulmi',
+  'lumen.musicCollectionRequests.selected': 'Vybrané: {count} z {limit}',
+  'lumen.musicCollectionRequests.submit': 'Požiadať o vybrané vydania',
+  'lumen.musicCollectionRequests.close': 'Zavrieť',
+  'lumen.tvCollectionRequests.sessionChanged': 'Relácia sa zmenila',
+  'lumen.tvCollectionRequests.requestFailed': 'Žiadosť zlyhala',
+  'lumen.tvCollectionRequests.title': 'Požiadať o seriály',
+  'lumen.tvCollectionRequests.result':
+    'Vyžiadané: {requested}, neúspešné: {failed}.',
+  'lumen.tvCollectionRequests.quality': 'Kvalita',
+  'lumen.tvCollectionRequests.quota': 'limit žiadostí',
+  'lumen.tvCollectionRequests.loadingQuota': 'Načítava sa limit žiadostí…',
+  'lumen.tvCollectionRequests.loadingSeries': 'Načítavajú sa seriály…',
+  'lumen.tvCollectionRequests.noMatches':
+    'Žiadny seriál nezodpovedá týmto filtrom.',
+  'lumen.tvCollectionRequests.clearSelection': 'Zrušiť výber',
+  'lumen.tvCollectionRequests.selectAll': 'Vybrať všetko',
+  'lumen.tvCollectionRequests.detailsUnavailable':
+    'Podrobnosti o seriáli nie sú dostupné',
+  'lumen.tvCollectionRequests.tvdbMatch':
+    'Ak chcete vybrať zodpovedajúci seriál v TVDB, požiadajte oň samostatne',
+  'lumen.tvCollectionRequests.requestableOne': 'Možno požiadať o {count} sériu',
+  'lumen.tvCollectionRequests.requestableMany':
+    'Počet sérií, o ktoré možno požiadať: {count}',
+  'lumen.tvCollectionRequests.noneRequestable':
+    'Nemožno požiadať o žiadnu sériu',
+  'lumen.tvCollectionRequests.retryDetails': 'Znova načítať podrobnosti',
+  'lumen.tvCollectionRequests.selectedOne': 'Vybraná {count} séria',
+  'lumen.tvCollectionRequests.selectedMany': 'Počet vybraných sérií: {count}',
+  'lumen.tvCollectionRequests.quotaExceeded': 'Limit žiadostí bol prekročený',
+  'lumen.tvCollectionRequests.requesting': 'Odosielajú sa žiadosti…',
+  'lumen.tvCollectionRequests.requestAnyway': 'Napriek tomu požiadať ({count})',
+  'lumen.tvCollectionRequests.submit': 'Požiadať o vybrané seriály',
+  'lumen.tvCollectionRequests.close': 'Zavrieť',
+  'lumen.people.unknown': 'Neznáma osoba',
+  'lumen.people.credits': 'Filmografia',
+  'lumen.people.cast': 'Obsadenie',
+  'lumen.people.crew': 'Štáb',
+  'lumen.people.mediaType': 'Typ média',
+  'lumen.people.all': 'Všetko',
+  'lumen.people.movies': 'Filmy',
+  'lumen.people.series': 'Seriály',
+  'lumen.people.sortCredits': 'Zoradiť filmografiu',
+  'lumen.people.votes': 'Počet hlasov',
+  'lumen.people.popularity': 'Popularita',
+  'lumen.people.releaseDate': 'Dátum vydania',
+  'lumen.people.rating': 'Hodnotenie',
+  'lumen.people.title': 'Názov',
+  'lumen.people.zToA': 'Z–A',
+  'lumen.people.newest': 'Od najnovších',
+  'lumen.people.highToLow': 'Od najvyššej hodnoty',
+  'lumen.people.aToZ': 'A–Z',
+  'lumen.people.oldest': 'Od najstarších',
+  'lumen.people.lowToHigh': 'Od najnižšej hodnoty',
+  'lumen.people.noMatchingCredits':
+    'Žiadny titul vo filmografii nezodpovedá výberu.',
+  'lumen.people.submitted': 'Odoslané: {count}',
+  'lumen.people.skipped': 'Preskočené: {count}',
+  'lumen.people.failed': 'Neúspešné: {count}',
+  'lumen.people.unconfirmed': 'Nepotvrdené: {count}',
+  'lumen.people.notSubmitted': 'Neodoslané: {count}',
+  'lumen.people.requestAllMovies': 'Požiadať o všetky filmy',
+  'lumen.people.requestMoviesBy': 'Požiadať o filmy – {name}',
+  'lumen.people.requestConfirmation':
+    'SeerrNG overí, ktoré z filmov v zozname (celkový počet: {count}) spĺňajú podmienky, a požiada o ne podľa vašich predvolených nastavení pre filmy.',
+  'lumen.people.requestAll': 'Požiadať o všetky',
+  'lumen.people.cancel': 'Zrušiť',
+  'lumen.people.notFound': 'Osoba sa nenašla.',
+  'lumen.people.people': 'Osoby',
+  'lumen.people.person': 'Osoba',
+  'lumen.people.bornIn': 'Miesto narodenia: {place}',
+  'lumen.people.personDetails': 'podrobnosti o osobe',
+  'lumen.people.loadingPerson': 'Načítavajú sa údaje o osobe…',
+  'lumen.people.loadingCredits': 'Načítava sa filmografia…',
+  'lumen.share.readableImage': 'Vyberte súbor s obrázkom, ktorý sa dá otvoriť.',
+  'lumen.share.imageTooLarge':
+    'Tento obrázok prekračuje limit nahrávania na server.',
+  'lumen.share.foundIsbn': 'Našlo sa ISBN {isbn}.',
+  'lumen.share.foundIsbnTooLong':
+    'Našlo sa ISBN {isbn}. Ak ho chcete pridať, skráťte text.',
+  'lumen.share.noIsbn': 'Na tomto obrázku sa nenašiel čiarový kód ISBN.',
+  'lumen.share.openFailed':
+    'Zdieľaný obsah sa nepodarilo otvoriť. Skúste ho znova zdieľať alebo ho sem vložte.',
+  'lumen.share.sharedImageTooLarge':
+    'Zdieľaný obrázok prekračuje limit nahrávania.',
+  'lumen.share.imageUnavailable':
+    'Rozpoznávanie obrázkov nie je dostupné. Zdieľaný text môžete použiť aj naďalej.',
+  'lumen.share.imageReadFailed':
+    'Obrázok sa nepodarilo prečítať. Zobrazujú sa výsledky podľa textu.',
+  'lumen.share.readFailed': 'Zdieľaný obsah sa nepodarilo prečítať.',
+  'lumen.share.requestFailed': 'Žiadosť o titul {title} sa nepodarilo odoslať.',
+  'lumen.share.submittedOne': 'Odoslala sa 1 žiadosť.',
+  'lumen.share.submittedMany': 'Počet odoslaných žiadostí: {count}.',
+  'lumen.share.streamingPolicy':
+    'Pravidlá pre žiadosti o tituly zo streamovacích služieb',
+  'lumen.share.requestAnyway': 'Požiadať aj tak',
+  'lumen.share.cancel': 'Zrušiť',
+  'lumen.share.title': 'Zdieľanie',
+  'lumen.share.recognitionSettings': 'nastavenia rozpoznávania',
+  'lumen.share.disabled':
+    'Rozpoznávanie odkazov a zoznamov je na tomto serveri vypnuté.',
+  'lumen.share.input': 'Názvy, odkazy alebo ISBN',
+  'lumen.share.image': 'Obrázok',
+  'lumen.share.removeImage': 'Odstrániť obrázok',
+  'lumen.share.bookFormat': 'Formát knihy',
+  'lumen.share.ebook': 'E-kniha',
+  'lumen.share.audiobook': 'Audiokniha',
+  'lumen.share.findMatches': 'Nájsť zhody',
+  'lumen.share.matches': 'Zhody',
+  'lumen.share.noMatches': 'Nenašli sa žiadne zhody.',
+  'lumen.share.requestSubmitted': 'Žiadosť bola odoslaná',
+  'lumen.share.matchFor': 'Zhoda pre {input}',
+  'lumen.share.chooseMatch': 'Vyberte zhodu',
+  'lumen.share.openTitle': 'Otvoriť titul',
+  'lumen.share.seriesSeasons': 'Série seriálu',
+  'lumen.share.firstSeason': 'Prvá séria',
+  'lumen.share.allSeasons': 'Všetky série',
+  'lumen.share.requestSelected': 'Požiadať o vybrané ({count})',
+  'lumen.setup.adminGuideOnly':
+    'Sprievodcu nastavením môžu otvoriť iba správcovia.',
+  'lumen.setup.adminMustFinish': 'Nastavenie musí dokončiť správca.',
+  'lumen.setup.allRequestServices': 'Všetky služby na správu žiadostí',
+  'lumen.setup.checking': 'Prebieha kontrola…',
+  'lumen.setup.checkingLibraries': 'Kontrolujú sa uložené knižnice médií…',
+  'lumen.setup.checkingServices': 'Kontrolujú sa uložené služby…',
+  'lumen.setup.completionUnconfirmed':
+    'Server nepotvrdil dokončenie nastavenia.',
+  'lumen.setup.configureCategories': 'Nastaviť kategórie médií',
+  'lumen.setup.configureDownloadClients': 'Nastaviť klienty na sťahovanie',
+  'lumen.setup.configureProwlarr': 'Nastaviť Prowlarr',
+  'lumen.setup.configureRequestServices': 'Nastaviť služby na správu žiadostí',
+  'lumen.setup.configured': 'Nastavené',
+  'lumen.setup.connectSignIn': 'Pripojiť sa a prihlásiť',
+  'lumen.setup.couldNotContinue': 'V nastavení sa nepodarilo pokračovať.',
+  'lumen.setup.downloadClients': 'Klienty na sťahovanie',
+  'lumen.setup.email': 'E-mail',
+  'lumen.setup.enabledCount': 'Počet povolených: {count}',
+  'lumen.setup.enabledLibraries': 'Povolené knižnice médií',
+  'lumen.setup.finishSetup': 'Dokončiť nastavenie',
+  'lumen.setup.hostname': 'Názov hostiteľa',
+  'lumen.setup.libraryRequired':
+    'Pred dokončením nastavenia povoľte aspoň jednu knižnicu médií.',
+  'lumen.setup.loadingServices': 'Načítavajú sa služby…',
+  'lumen.setup.mediaServer': 'Mediálny server',
+  'lumen.setup.musicGroup': 'Hudba',
+  'lumen.setup.nextStep': 'Ďalší krok',
+  'lumen.setup.noServices': 'Nie sú nastavené žiadne služby.',
+  'lumen.setup.notConfigured': 'Nenastavené',
+  'lumen.setup.optionalServices':
+    'Služby pre žiadosti, klienti na sťahovanie a Prowlarr sú voliteľné.',
+  'lumen.setup.otherGroup': 'Šport a obsah pre dospelých',
+  'lumen.setup.password': 'Heslo',
+  'lumen.setup.port': 'Port',
+  'lumen.setup.previousStep': 'Predchádzajúci krok',
+  'lumen.setup.prowlarr': 'Prowlarr',
+  'lumen.setup.readingGroup': 'Knihy, audioknihy, komiksy a časopisy',
+  'lumen.setup.recommendedFirst':
+    'Služby pre povolené kategórie sa zobrazujú ako prvé.',
+  'lumen.setup.returnToAdmin': 'Späť do správy',
+  'lumen.setup.reviewRequestServices': 'Skontrolovať služby pre žiadosti',
+  'lumen.setup.reviewSetup': 'Skontrolovať nastavenie',
+  'lumen.setup.saveOrDiscardDownloads':
+    'Pred pokračovaním v nastavení uložte alebo zahoďte zmeny v klientoch na sťahovanie.',
+  'lumen.setup.savedDownloadClients': 'uložení klienti na sťahovanie',
+  'lumen.setup.savedLibraries': 'uložené knižnice médií',
+  'lumen.setup.savedProwlarr': 'uložené nastavenia služby Prowlarr',
+  'lumen.setup.savedServiceSettings': 'uložené nastavenia služby {service}',
+  'lumen.setup.serviceGroup': 'Skupina služieb',
+  'lumen.setup.setUpSeerrNG': 'Nastaviť SeerrNG',
+  'lumen.setup.setupGuide': 'Sprievodca nastavením',
+  'lumen.setup.setupSteps': 'Kroky nastavenia',
+  'lumen.setup.showAllOptions': 'Zobraziť všetky možnosti nastavenia',
+  'lumen.setup.signInPlex': 'Prihlásiť sa cez Plex',
+  'lumen.setup.startGuided': 'Spustiť sprievodcu nastavením',
+  'lumen.setup.step.categories': 'Kategórie médií',
+  'lumen.setup.step.downloads': 'Klienti na sťahovanie',
+  'lumen.setup.step.indexer': 'Prowlarr',
+  'lumen.setup.step.libraries': 'Knižnice mediálneho servera',
+  'lumen.setup.step.review': 'Kontrola',
+  'lumen.setup.step.services': 'Služby pre žiadosti',
+  'lumen.setup.unavailable': 'Nedostupné',
+  'lumen.setup.urlBase': 'Základná cesta URL',
+  'lumen.setup.useHttps': 'Použiť HTTPS',
+  'lumen.setup.username': 'Používateľské meno',
+  'lumen.setup.videoGroup': 'Filmy a seriály',
+  'lumen.account.themePreset': 'Vstavaná predvoľba vzhľadu',
+  'lumen.account.themePresetPlaceholder': 'Vyberte predvoľbu',
+  'lumen.account.themePresetHelp':
+    'Použitím predvoľby ju uložíte do svojho účtu. Existujúce vlastné nastavenia zostanú zachované a budú mať aj naďalej prednosť.',
+  'lumen.account.applyThemePreset': 'Použiť predvoľbu vzhľadu',
+  'lumen.account.resetThemeOverrides': 'Zrušiť vlastné úpravy vzhľadu',
+  'lumen.account.themeOverridesReset':
+    'Vlastné úpravy vzhľadu boli odstránené.',
+  'lumen.account.external.title': 'Externé zoznamy pre žiadosti',
+  'lumen.account.external.description':
+    'Pripojte verejný zoznam na sledovanie z IMDb alebo poličku kníh na prečítanie z Goodreads či Hardcover. Nové položky sa kontrolujú denne a žiadosti o ne sa podávajú podľa vašich bežných oprávnení a nastavení schvaľovania. Ak synchronizácia na serveri nie je dostupná, môžete importovať exporty z IMDb vo formáte CSV.',
+  'lumen.account.external.url': 'URL verejného zoznamu',
+  'lumen.account.external.add': 'Pridať zoznam',
+  'lumen.account.external.token': 'Token API služby Hardcover',
+  'lumen.account.external.connect': 'Pripojiť Hardcover',
+  'lumen.account.external.empty': 'Nie sú pripojené žiadne externé zoznamy.',
+  'lumen.account.external.error':
+    'Externý zoznam sa nepodarilo aktualizovať. Skúste to znova.',
+  'lumen.account.external.added': 'Externý zoznam bol pridaný.',
+  'lumen.account.external.connected':
+    'Hardcover je pripojený. Počet kníh nájdených na vašej poličke: {count}.',
+  'lumen.account.external.removed': 'Externý zoznam bol odstránený.',
+  'lumen.account.external.summary':
+    'Synchronizácia dokončená: nové žiadosti: {requested}, už vyžiadané položky: {already}, nenájdené položky: {unmatched}, neúspešné položky: {failed}.',
+  'lumen.account.external.tooLarge':
+    'Súbor exportovaný z IMDb môže mať najviac 5 MB.',
+  'lumen.account.external.import': 'Importovať CSV z IMDb',
+  'lumen.account.external.sync': 'Synchronizovať teraz',
+  'lumen.account.external.remove': 'Odstrániť',
+  'lumen.account.external.never': 'Zatiaľ nesynchronizované',
+  'lumen.account.external.imdb': 'Zoznam na sledovanie z IMDb',
+  'lumen.account.external.csv': 'Zoznam na sledovanie z IMDb (import CSV)',
+  'lumen.account.external.goodreads': 'Polička Na prečítanie z Goodreads',
+  'lumen.account.external.hardcover': 'Polička Chcem si prečítať z Hardcover',
+  'lumen.account.bookSections.title':
+    'Sekcie kníh a audiokníh na úvodnej stránke',
+  'lumen.account.bookSections.description':
+    'Vyberte, ktoré riadky s knihami a audioknihami sa zobrazia na stránke Objavovať, skryte tie, ktoré nechcete vidieť, a upravte ich poradie.',
+  'lumen.account.bookSections.add': 'Pridať sekciu',
+  'lumen.account.bookSections.choose': 'Vyberte sekciu',
+  'lumen.account.bookSections.enabled': 'Zobraziť na úvodnej stránke',
+  'lumen.account.bookSections.up': 'Posunúť nahor',
+  'lumen.account.bookSections.down': 'Posunúť nadol',
+  'lumen.account.bookSections.empty':
+    'Nie sú vybrané žiadne sekcie. Pridajte sekciu, aby sa na stránke Objavovať zobrazili knihy.',
+  'lumen.account.bookSections.save': 'Uložiť sekcie',
+  'lumen.account.bookSections.saved':
+    'Sekcie kníh na úvodnej stránke boli uložené.',
+  'lumen.account.bookSections.loadFailure':
+    'Sekcie kníh na úvodnej stránke sa nepodarilo načítať.',
+  'lumen.account.bookSections.saveFailure':
+    'Sekcie kníh na úvodnej stránke sa nepodarilo uložiť.',
+  'lumen.account.bookSections.mismatch':
+    'Uložené sekcie nezodpovedajú výberu. Skontrolujte aktuálne nastavenia.',
+  'lumen.account.bookSections.option.popular:ebook': 'Obľúbené knihy',
+  'lumen.account.bookSections.option.new:ebook': 'Nové knihy',
+  'lumen.account.bookSections.option.popular:audiobook': 'Obľúbené audioknihy',
+  'lumen.account.bookSections.option.new:audiobook': 'Nové audioknihy',
+  'lumen.account.bookSections.option.subject:fantasy:ebook': 'Fantasy knihy',
+  'lumen.account.bookSections.option.subject:mystery:ebook': 'Detektívky',
+  'lumen.account.bookSections.option.subject:romance:ebook': 'Romantické knihy',
+  'lumen.account.bookSections.option.subject:science_fiction:ebook':
+    'Sci-fi knihy',
+  'lumen.account.bookSections.option.subject:history:ebook': 'Knihy o histórii',
+  'lumen.account.bookSections.option.subject:biography:ebook':
+    'Životopisné knihy',
+  'lumen.account.bookSections.option.subject:fantasy:audiobook':
+    'Fantasy audioknihy',
+  'lumen.account.bookSections.option.subject:mystery:audiobook':
+    'Detektívne audioknihy',
+  'lumen.account.bookSections.option.subject:romance:audiobook':
+    'Romantické audioknihy',
+  'lumen.account.bookSections.option.subject:science_fiction:audiobook':
+    'Sci-fi audioknihy',
+  'lumen.account.bookSections.option.subject:history:audiobook':
+    'Audioknihy o histórii',
+  'lumen.account.bookSections.option.subject:biography:audiobook':
+    'Životopisné audioknihy',
+  'lumen.discover.audiobookRequested': 'Žiadosť o titul {title} bola odoslaná.',
+  'lumen.discover.audiobookRequestFailed':
+    'Žiadosť o audioknihu sa nepodarilo odoslať.',
+  'lumen.discover.audiobookLoadFailed':
+    'Túto sekciu audiokníh sa nepodarilo načítať.',
+  'lumen.discover.requesting': 'Odosiela sa žiadosť…',
+  'lumen.discover.requested': 'Vyžiadané',
+  'lumen.discover.request': 'Vyžiadať',
+  'lumen.discover.bookSectionsFailed':
+    'Osobné knižné poličky sa nepodarilo načítať.',
+  'lumen.tunerr.saveFailed': 'Nastavenia Tunerr sa nepodarilo uložiť.',
+  'lumen.software.saveFailed':
+    'Nastavenia získavania softvéru sa nepodarilo uložiť.',
+  'lumen.automaticBlocklist.what': 'nastavenia automatického skrývania titulov',
+  'lumen.automaticBlocklist.keywordIds':
+    'ID kľúčových slov TMDB na skrývanie titulov',
+  'lumen.automaticBlocklist.find': 'Nájsť kľúčové slová',
+  'lumen.automaticBlocklist.limit':
+    'Limit stránok na jednu značku alebo žáner pri skrývaní titulov',
+  'lumen.automaticBlocklist.limitHelp': 'Zadajte celé číslo od 0 do 250.',
+  'lumen.automaticBlocklist.genreWhat': 'žánre',
+  'lumen.music.requestQuotaReached': 'Dosiahli ste limit žiadostí o hudbu.',
+  'lumen.music.requestsRemaining':
+    'Zostáva {remaining} z {limit} žiadostí o hudbu.',
+  'lumen.issues.field.releaseDate': 'Dátum vydania',
+  'lumen.issues.field.runtime': 'Dĺžka',
+  'lumen.issues.field.createdBy': 'Vytvoril',
+  'lumen.issues.field.createdDate': 'Dátum vytvorenia',
+  'lumen.issues.field.description': 'Opis',
+  'lumen.issues.field.type': 'Typ',
+  'lumen.issues.field.affectedSeasons': 'Dotknuté série',
+  'lumen.issues.field.status': 'Stav',
+  'lumen.issues.field.details': 'Podrobnosti',
+  'lumen.issues.unavailable': 'Nedostupné',
+  'lumen.issues.viewDiscussion': 'Zobraziť diskusiu',
+  'lumen.issues.field.firstPublished': 'Prvé vydanie',
+  'lumen.issues.field.latestIssue': 'Najnovšie číslo',
+  'lumen.issues.field.pages': 'Strany',
+  'lumen.issues.field.issues': 'Problémy',
+  'lumen.issues.mediaUnavailable': 'Informácie o médiu nie sú dostupné',
+  'lumen.availabilitySubscription.subscribe': 'Upozorniť ma po sprístupnení',
+  'lumen.availabilitySubscription.unsubscribe':
+    'Vypnúť upozornenia na dostupnosť',
+  'lumen.availabilitySubscription.subscribed':
+    'Keď bude tento titul dostupný, dostanete upozornenie.',
+  'lumen.availabilitySubscription.unsubscribed':
+    'Upozornenia na dostupnosť sú vypnuté.',
+  'lumen.availabilitySubscription.requestEnded':
+    'Na tento titul už nie je aktívna žiadosť od iného používateľa.',
+  'lumen.availabilitySubscription.updateFailed':
+    'Upozornenia na dostupnosť sa nepodarilo aktualizovať. Skúste to znova.',
+  'lumen.mediaServerCollections.title': 'Kolekcie na serveri {server}',
+  'lumen.mediaServerCollections.add': 'Pridať do kolekcie {name}',
+  'lumen.mediaServerCollections.remove': 'Odstrániť z kolekcie {name}',
+  'lumen.mediaServerCollections.added': 'Pridané do kolekcie {name}',
+  'lumen.mediaServerCollections.removed': 'Odstránené z kolekcie {name}',
+  'lumen.mediaServerCollections.updateFailed':
+    'Zmenu v kolekcii sa nepodarilo potvrdiť. Obnovte stránku a skúste to znova.',
+  'lumen.mediaServerCollections.link':
+    'Najprv prepojte svoj účet na serveri {server}.',
+  'lumen.mediaServerCollections.permission':
+    'Váš účet na serveri {server} nemá oprávnenie spravovať kolekcie.',
+  'lumen.mediaServerCollections.missing':
+    'Tento seriál nie je v knižnici, ku ktorej máte na serveri {server} prístup.',
+  'lumen.mediaServerCollections.limit':
+    'Zoznam kolekcií na serveri {server} je príliš veľký na bezpečné zobrazenie.',
+  'lumen.mediaServerCollections.unavailable':
+    'Kolekcie na tomto serveri nie sú dostupné.',
+  'lumen.mediaServerCollections.empty':
+    'Najprv vytvorte kolekciu na serveri {server}.',
+  'lumen.mediaServerCollections.loading': 'Načítavajú sa kolekcie…',
+  'lumen.mediaServerCollections.loadFailed':
+    'Kolekcie sa nepodarilo načítať alebo potvrdiť.',
+  'lumen.mediaServerCollections.retry': 'Znova načítať kolekcie',
+  'lumen.tv.episodeQueue.off': 'Front epizód: vypnutý',
+  'lumen.tv.episodeQueue.one': 'Front epizód: 1 epizóda',
+  'lumen.tv.episodeQueue.many': 'Front epizód: počet epizód: {count}',
+  'lumen.videoPlayback.open': 'Možnosti prehrávania',
+  'lumen.videoPlayback.title': 'Prehrať film',
+  'lumen.videoPlayback.quality4k': 'Kvalita prehrávania: 4K',
+  'lumen.videoPlayback.qualityHd': 'Kvalita prehrávania: HD',
+  'lumen.videoPlayback.catalog': 'Film dostupný na prehratie',
+  'lumen.videoPlayback.catalogFailure':
+    'Položku na prehratie sa nepodarilo načítať',
+  'lumen.videoPlayback.devices': 'Zariadenia na prehrávanie',
+  'lumen.videoPlayback.devicesFailure':
+    'Zariadenia na prehrávanie sa nepodarilo načítať',
+  'lumen.videoPlayback.retry': 'Skúsiť znova',
+  'lumen.videoPlayback.unavailable':
+    'V tejto kvalite nie je dostupný žiadny film na prehratie.',
+  'lumen.videoPlayback.loadingDevices':
+    'Načítavajú sa zariadenia na prehrávanie…',
+  'lumen.videoPlayback.device': 'Zariadenie',
+  'lumen.videoPlayback.chooseDevice': 'Vyberte…',
+  'lumen.videoPlayback.starting': 'Spúšťa sa…',
+  'lumen.videoPlayback.playOnDevice': 'Prehrať na zariadení',
+  'lumen.videoPlayback.noDevices':
+    'Nie sú dostupné žiadne aktívne zariadenia s povolením na prehrávanie.',
+  'lumen.videoPlayback.deviceFailure':
+    'Prehrávanie sa nepodarilo spustiť. Skontrolujte vybrané zariadenie.',
+  'lumen.videoPlayback.playlistFailure':
+    'Zoznam na prehrávanie sa nepodarilo vytvoriť.',
+  'lumen.videoPlayback.started':
+    'Prehrávanie sa spustilo na zariadení {device}.',
+  'lumen.videoPlayback.playlistWarning':
+    'Vytvorením zoznamu na prehrávanie nahradíte zoznam Aktuálny výber na mediálnom serveri.',
+  'lumen.videoPlayback.creating': 'Vytvára sa…',
+  'lumen.videoPlayback.createPlaylist': 'Vytvoriť zoznam na prehrávanie',
+  'lumen.videoPlayback.openPlaylist': 'Otvoriť na mediálnom serveri',
+  'lumen.videoPlayback.close': 'Zavrieť',
+  'lumen.videoPlayback.invalidDevices':
+    'Zariadenia na prehrávanie sa nepodarilo overiť.',
+  'lumen.videoPlayback.seriesTitle': 'Prehrať seriál',
+  'lumen.videoPlayback.catalogSeries': 'Epizódy na prehratie',
+  'lumen.videoPlayback.invalidCatalog':
+    'Položky na prehrávanie sa nepodarilo overiť.',
+  'lumen.videoPlayback.episodes': 'Epizódy',
+  'lumen.videoPlayback.episodesUnavailable':
+    'V tejto kvalite sa nedá prehrať žiadna epizóda.',
+  'lumen.videoPlayback.selectEpisode':
+    'Vyberte aspoň jednu epizódu, ktorú možno prehrať.',
+  'lumen.videoPlayback.selectSeason': 'Vybrať všetky epizódy zo série {season}',
+  'lumen.issues.openIssues': 'Otvorené problémy',
+  'lumen.tvAvailability.title': 'Dostupnosť epizód',
+  'lumen.tvAvailability.seasonLabel': 'Séria na zobrazenie dostupnosti',
+  'lumen.tvAvailability.what': 'dostupnosť epizód',
+  'lumen.tvAvailability.loadFailure': 'Nepodarilo sa načítať dostupnosť epizód',
+  'lumen.tvAvailability.retry': 'Skúsiť znova',
+  'lumen.tvAvailability.loading': 'Načítavajú sa epizódy…',
+  'lumen.tvAvailability.empty': 'Nenašli sa žiadne epizódy.',
+  'lumen.tvAvailability.noVisibleFile':
+    'Nie je evidovaný žiadny viditeľný súbor',
+  'lumen.tvAvailability.noFile': 'Nie je evidovaný žiadny súbor',
+  'lumen.tvAvailability.sourceHd': '{source} HD',
+  'lumen.tvAvailability.source4k': '{source} 4K',
+  'lumen.tvAvailability.sharedHd': 'Zdieľané HD',
+  'lumen.tvAvailability.shared4k': 'Zdieľané 4K',
+  'lumen.quickRequest.chooseDestination': 'Vyberte cieľové umiestnenie',
+  'lumen.quickRequest.chooseQuality': 'Vyberte kvalitu',
+  'lumen.quickRequest.entireSeries': 'Celý seriál',
+  'lumen.quickRequest.quotaApproval':
+    'Táto žiadosť prekračuje váš limit. O jej schválenie môžete požiadať správcu žiadostí.',
+  'lumen.quickRequest.requestAnyway': 'Aj tak požiadať',
+  'lumen.quickRequest.requestApprovalAnyway': 'Aj tak požiadať o schválenie',
+  'lumen.quickRequest.title': 'Požiadať o pridanie: {title}',
+  'lumen.gameContent.title': 'Obsah hry',
+  'lumen.gameContent.contentToRequest': 'Obsah na vyžiadanie',
+  'lumen.gameContent.baseGame': 'Základná hra',
+  'lumen.gameContent.selectedAddons': 'Vybrané doplnky',
+  'lumen.gameContent.completeEdition': 'Kompletná edícia',
+  'lumen.gameContent.inLibrary': 'V knižnici',
+  'lumen.gameContent.storyContent': 'Príbehový obsah',
+  'lumen.gameContent.nonStoryContent': 'Nepríbehový obsah',
+  'lumen.gameContent.contentTypeUnknown': 'Neznámy typ obsahu',
+  'lumen.gameContent.itemsMissing':
+    'Počet položiek, ktoré vám chýbajú v knižnici: {count}',
+  'lumen.gameContent.itemMissing': 'V knižnici vám chýba 1 položka.',
+  'lumen.gameContent.loading': 'Overujú sa edície…',
+  'lumen.gameContent.editionContentsUnknown':
+    'Nie je známe, čo edícia obsahuje.',
+  'lumen.gameContent.baseOwned': 'Základnú hru už máte.',
+  'lumen.gameContent.baseNotOwned': 'Základnú hru ešte nemáte v knižnici.',
+  'lumen.gameContent.requestSummary': 'Čo zahŕňa táto žiadosť',
+  'lumen.gameContent.summaryBase': 'Požiadajte o základnú hru.',
+  'lumen.gameContent.summaryAddons':
+    'Požiadajte o tieto doplnky a v prípade potreby aj o základnú hru: {titles}.',
+  'lumen.gameContent.summaryChooseAddons':
+    'Vyberte aspoň jeden doplnok alebo prepnite na základnú hru.',
+  'lumen.gameContent.summaryEdition':
+    'Požiadajte o edíciu {title} a jej chýbajúci obsah.',
+  'lumen.cards.preferenceDescription':
+    'Zobrazí názvy pod plagátmi filmov, seriálov, hudby a kníh. V nastaveniach účtu sa to dá nastaviť pre každý typ zvlášť.',
+  'lumen.requestEdit.title': 'Upraviť žiadosť o titul {title}',
+  'lumen.requestEdit.askedBy': 'Žiadosť od: {name}',
+  'lumen.requestEdit.seasons': 'Série',
+  'lumen.requestEdit.requestedEpisodes': 'Počet vyžiadaných epizód: {count}',
+  'lumen.requestEdit.episodeCount': 'Počet epizód: {count}',
+  'lumen.requestEdit.approve': 'Schváliť',
+  'lumen.requestEdit.save': 'Uložiť',
+  'lumen.requestEdit.saveAndRetry': 'Uložiť a skúsiť znova',
+  'lumen.requestEdit.approved': 'Žiadosť bola schválená',
+  'lumen.requestEdit.changedAndSent': 'Žiadosť bola upravená a znova odoslaná',
+  'lumen.requestEdit.changed': 'Žiadosť bola upravená',
+  'lumen.requestEdit.couldNotChange': 'Žiadosť sa nepodarilo upraviť',
+  'lumen.liveTv.airings': 'Vysielanie v TV',
+  'lumen.liveTv.checkingGuide': 'Overuje sa TV program…',
+  'lumen.liveTv.unavailable': 'Živé TV vysielanie nie je dostupné.',
+  'lumen.liveTv.guideNotReady': 'TV program ešte nie je pripravený.',
+  'lumen.liveTv.checkAgain': 'Overiť znova',
+  'lumen.liveTv.noAirings': 'Tento titul nie je v pláne vysielania.',
+  'lumen.liveTv.viewOnly':
+    'S týmto účtom si môžete prezerať plán vysielania, ale nemôžete žiadať o nahrávky.',
+  'lumen.liveTv.seriesSubmitted': 'Žiadosť o nahrávanie seriálu bola odoslaná',
+  'lumen.liveTv.recordSeries': 'Nahrávať seriál',
+  'lumen.liveTv.seasonEpisode': 'Séria {season}, epizóda {episode}',
+  'lumen.liveTv.requestSubmitted': 'Žiadosť bola odoslaná',
+  'lumen.liveTv.recordAiring': 'Nahrať vysielanie',
+  'lumen.liveTv.viewRecordings': 'Zobraziť nahrávky',
+  'lumen.liveTv.findAirings': 'Nájsť termíny TV vysielania',
+  'lumen.liveTv.recordingPending': 'Žiadosť o nahrávanie čaká na schválenie.',
+  'lumen.liveTv.recordingScheduled': 'Nahrávanie je naplánované.',
+  'lumen.liveTv.recordingFailed': 'Žiadosť o nahrávanie sa nepodarilo odoslať.',
+  'lumen.continuation.title': 'Pokračovanie v mange a románoch',
+  'lumen.continuation.hideSources': 'Skryť predlohy',
+  'lumen.continuation.findSources': 'Nájsť predlohy',
+  'lumen.continuation.season': 'Séria',
+  'lumen.continuation.seasonLabel': 'Séria, ku ktorej hľadáte pokračovanie',
+  'lumen.continuation.thisEntry': 'Táto položka anime',
+  'lumen.continuation.seasonNumber': 'Séria {number}',
+  'lumen.continuation.sourceMaterial': 'predloha',
+  'lumen.continuation.searching': 'Hľadá sa predloha…',
+  'lumen.continuation.noSource': 'Pre túto sériu sa nenašla žiadna predloha.',
+  'lumen.continuation.ordered': 'Série sa priraďujú podľa poradia vydania.',
+  'lumen.continuation.novel': 'Román',
+  'lumen.continuation.manga': 'Manga',
+  'lumen.continuation.confidence': 'Miera istoty: {confidence}',
+  'lumen.continuation.confidence.high': 'vysoká',
+  'lumen.continuation.confidence.moderate': 'stredná',
+  'lumen.continuation.confidence.low': 'nízka',
+  'lumen.continuation.seasonEndsAt': 'Séria sa končí tu: {position}.',
+  'lumen.continuation.seasonEndUnknown':
+    'Nie je známe, kde v predlohe sa séria končí.',
+  'lumen.continuation.estimated': 'Odhadovaný začiatok pokračovania',
+  'lumen.continuation.continueAt': 'Pokračovať od',
+  'lumen.continuation.estimateHint':
+    'Odhad vychádza z miesta, kde sa séria končí. Katalóg neuvádza, kde sa začína pokračovanie.',
+  'lumen.continuation.volumeUnconfirmed':
+    'Nie je potvrdené, v ktorom zväzku príbeh pokračuje.',
+  'lumen.continuation.translationPending': 'Čaká sa na preklad',
+  'lumen.continuation.available': 'K dispozícii',
+  'lumen.continuation.inLanguage': 'v jazyku {language}',
+  'lumen.continuation.evidence': 'Podklady k zhode',
+  'lumen.continuation.searchFor': 'Vyhľadať {title}',
+  'lumen.continuation.volume': 'Zväzok {number}',
+  'lumen.continuation.chapter': 'Kapitola {number}',
+  'lumen.continuation.target.start': 'Začať od začiatku',
+  'lumen.continuation.target.continuation': 'Otvoriť nadväzujúci zväzok',
+  'lumen.continuation.target.series': 'Otvoriť zdroj',
+  'lumen.managedPermissions.adminWarning': 'Správcovia majú všetky oprávnenia.',
+  'lumen.managedPermissions.ageGate': 'Vekové obmedzenie',
+  'lumen.managedPermissions.ageGate.default':
+    'Použiť predvolené nastavenie servera',
+  'lumen.managedPermissions.ageGate.restricted': 'S obmedzením',
+  'lumen.managedPermissions.ageGate.unrestricted': 'Bez obmedzenia',
+  'lumen.managedPermissions.confirmBody':
+    'Nové oprávnenia začnú platiť okamžite.',
+  'lumen.managedPermissions.confirmTitle': 'Uložiť oprávnenia pre účet {name}?',
+  'lumen.managedPermissions.delegationWarning':
+    'Tento účet má aj oprávnenia, ktoré vám neboli delegované.',
+  'lumen.managedPermissions.destinationsLabel': 'Ciele žiadostí',
+  'lumen.managedPermissions.goBack': 'Späť',
+  'lumen.managedPermissions.groupLabel': 'Výslovne pridelené oprávnenia',
+  'lumen.managedPermissions.loadFailure': 'Nepodarilo sa načítať oprávnenia',
+  'lumen.managedPermissions.loading': 'Načítavajú sa oprávnenia…',
+  'lumen.managedPermissions.radarrLoadFailure':
+    'Nepodarilo sa načítať ciele služby Radarr',
+  'lumen.managedPermissions.retry': 'Skúsiť znova',
+  'lumen.managedPermissions.save': 'Uložiť oprávnenia',
+  'lumen.managedPermissions.saveFailure': 'Nepodarilo sa uložiť oprávnenia.',
+  'lumen.managedPermissions.saved': 'Oprávnenia boli uložené.',
+  'lumen.managedPermissions.sonarrLoadFailure':
+    'Nepodarilo sa načítať ciele služby Sonarr',
+  'lumen.managedPermissions.title': 'Výslovne pridelené oprávnenia',
+  'lumen.permissions.group.4k': '4K',
+  'lumen.permissions.group.administration': 'Správa',
+  'lumen.permissions.group.auto-approve': 'Automatické schvaľovanie',
+  'lumen.permissions.group.auto-request-from-watchlists':
+    'Automatické žiadosti zo zoznamov na pozretie',
+  'lumen.permissions.group.issues-and-visibility': 'Problémy a viditeľnosť',
+  'lumen.permissions.group.other': 'Ostatné',
+  'lumen.permissions.group.requests': 'Žiadosti',
+  'lumen.accessibility.chooseEdition': 'Vybrať vydanie',
+  'lumen.accessibility.chooseSeasons': 'Vybrať série',
+  'lumen.accessibility.browseGenre': 'Prehliadať žáner {name}',
+  'lumen.accessibility.browseMoviesFromCompany':
+    'Prehliadať filmy od spoločnosti {name}',
+  'lumen.accessibility.browseSeriesFromCompany':
+    'Prehliadať seriály od spoločnosti {name}',
+  'lumen.accessibility.loading': 'Načítava sa',
+  'lumen.accessibility.read': 'Čítať',
+  'lumen.accessibility.readInKavita': 'Čítať {title} v aplikácii Kavita',
+  'lumen.accessibility.requestAnotherNarrator': 'Požiadať o iného rozprávača',
+  'lumen.accessibility.scrollBack': 'Posunúť späť',
+  'lumen.accessibility.scrollForward': 'Posunúť dopredu',
+  'lumen.collectionDetail.added':
+    'Kolekcia bola pridaná do zoznamu skrytých titulov.',
+  'lumen.collectionDetail.blockedCount': 'Skryté: {blocked} z {total}',
+  'lumen.collectionDetail.blocklist': 'Skryť kolekciu',
+  'lumen.collectionDetail.blocklistExplanation':
+    'Nové žiadosti o ktorýkoľvek film z tejto kolekcie budú zablokované.',
+  'lumen.collectionDetail.changeUnconfirmed':
+    'Zmenu sa nepodarilo potvrdiť. Pred ďalším pokusom skontrolujte kolekciu.',
+  'lumen.collectionDetail.checkFailure':
+    'Mediálny server sa nepodarilo skontrolovať.',
+  'lumen.collectionDetail.checkingLibraries':
+    'Kontrolujú sa knižnice mediálneho servera…',
+  'lumen.collectionDetail.confirmBlocklist': 'Skryť túto kolekciu?',
+  'lumen.collectionDetail.confirmUnblock': 'Zrušiť skrytie tejto kolekcie?',
+  'lumen.collectionDetail.item': 'táto kolekcia',
+  'lumen.collectionDetail.loadFailure': 'Túto kolekciu sa nepodarilo načítať',
+  'lumen.collectionDetail.loading': 'Načítava sa kolekcia…',
+  'lumen.collectionDetail.mediaServerCollection':
+    'Kolekcia na mediálnom serveri',
+  'lumen.collectionDetail.mediaServerLibraries': 'knižnice mediálneho servera',
+  'lumen.collectionDetail.movieCount': 'Počet filmov: {count}',
+  'lumen.collectionDetail.movies': 'Filmy',
+  'lumen.collectionDetail.noMovies': 'Nie sú tu uvedené žiadne filmy.',
+  'lumen.collectionDetail.notFound': 'Kolekcia sa nenašla.',
+  'lumen.collectionDetail.oneMovie': '{count} film',
+  'lumen.collectionDetail.removed':
+    'Kolekcia bola odstránená zo zoznamu skrytých titulov.',
+  'lumen.collectionDetail.retry': 'Skúsiť znova',
+  'lumen.collectionDetail.serverUnsupported':
+    'Tento mediálny server nepodporuje zmeny kolekcií.',
+  'lumen.collectionDetail.unblock': 'Zrušiť skrytie kolekcie',
+  'lumen.collectionDetail.unblockExplanation':
+    'Zo zoznamu skrytých titulov sa odstránia všetky filmy z tejto kolekcie vrátane tých, ktoré boli skryté samostatne.',
+  'lumen.collectionDetail.verifyFailure':
+    'Túto kolekciu sa na mediálnom serveri nepodarilo overiť.',
+  'lumen.collectionDetail.watchTrailer': 'Pozrieť si upútavku',
+  'lumen.requestFiles.audiobook': 'Audiokniha',
+  'lumen.requestFiles.availableRequests': 'dostupné žiadosti',
+  'lumen.requestFiles.checking': 'Hľadajú sa súbory na stiahnutie…',
+  'lumen.requestFiles.checkingRequests': 'Kontrolujú sa vaše žiadosti…',
+  'lumen.requestFiles.close': 'Zavrieť',
+  'lumen.requestFiles.dialogLabel': 'Stiahnuť súbory zo žiadostí',
+  'lumen.requestFiles.downloadAudiobook': 'Stiahnuť audioknihu',
+  'lumen.requestFiles.downloadEbook': 'Stiahnuť e-knihu',
+  'lumen.requestFiles.ebook': 'E-kniha',
+  'lumen.requestFiles.item': 'súbory zo žiadostí',
+  'lumen.requestFiles.loadFailure': 'Súbory zo žiadostí sa nepodarilo načítať',
+  'lumen.requestFiles.none': 'Nenašli sa žiadne súbory na stiahnutie.',
+  'lumen.requestFiles.request': 'Žiadosť',
+  'lumen.requestFiles.requestNumber': 'Žiadosť č. {id}',
+  'lumen.requestFiles.requestsLoadFailure':
+    'Dostupné žiadosti sa nepodarilo načítať',
+  'lumen.requestFiles.retry': 'Skontrolovať znova',
+  'lumen.requestFiles.sourcesFailed':
+    'Niektoré zdroje sa nepodarilo skontrolovať.',
+  'lumen.requestFiles.title': 'Stiahnuť súbory',
+  'lumen.detail.serverLoadFailed':
+    'Servery na spracovanie žiadostí sa nepodarilo načítať.',
+  'lumen.detail.serverSettingsFailed':
+    'Možnosti žiadosti pre službu {service} sa nepodarilo načítať. Skontrolujte službu a skúste to znova.',
+  'lumen.requests.row.comicProgress': 'V knižnici: {owned} z {total}',
+  'lumen.requests.row.partlyInLibrary': 'Čiastočne v knižnici',
+  'lumen.requests.row.complete': 'Kompletné',
+  'lumen.requests.row.inLibrary': 'V knižnici',
+  'lumen.requests.row.fourKOn': 'V 4K na serveri {server}',
+  'lumen.requests.row.onServer': 'Na serveri {server}',
+  'lumen.requests.row.waitingApproval': 'Čaká na schválenie',
+  'lumen.requests.row.requested': 'Vyžiadané',
+  'lumen.requests.row.approved': 'Schválené',
+  'lumen.requests.row.searching': 'Vyhľadáva sa',
+  'lumen.requests.row.queued': 'Vo fronte',
+  'lumen.requests.row.downloading': 'Sťahuje sa',
+  'lumen.requests.row.downloadingPercent': 'Sťahuje sa: {percent} %',
+  'lumen.requests.row.importing': 'Importuje sa',
+  'lumen.requests.row.differentEdition': 'V knižnici je iné vydanie',
+  'lumen.requests.row.checkingLibrary': 'Kontroluje sa knižnica',
+  'lumen.requests.row.failed': 'Nepodarilo sa získať',
+  'lumen.requests.row.declined': 'Zamietnuté',
+  'lumen.requests.row.cancelled': 'Zrušené',
+  'lumen.requests.row.unavailable': 'Nedostupné',
+  'lumen.requests.row.statusUnavailable': 'Stav nie je dostupný',
+  'lumen.requests.row.partlyOnServer': 'Čiastočne na serveri {server}',
+  'lumen.people.externalLinks': 'Externé odkazy',
+  'lumen.people.showMoreBiography': 'Rozbaliť životopis',
+  'lumen.people.showLessBiography': 'Zbaliť životopis',
+  'lumen.collectionMetadata.cast': 'Obsadenie',
+  'lumen.collectionMetadata.crew': 'Štáb',
+  'lumen.collectionMetadata.subjectTags': 'Tematické značky',
+  'lumen.collectionMetadata.loading': 'Načítavajú sa podrobnosti o kolekcii…',
+  'lumen.collectionMetadata.loadFailure':
+    'Podrobnosti o kolekcii sa nepodarilo načítať.',
+  'lumen.collectionMetadata.partialFailure':
+    'Niektoré podrobnosti o filmoch sa nepodarilo načítať.',
+  'lumen.collectionMetadata.retry': 'Skúsiť znova',
+  'lumen.collectionMetadata.noCredits':
+    'Údaje o obsadení a štábe nie sú k dispozícii.',
+  'lumen.collectionMetadata.noTags':
+    'Nie sú k dispozícii žiadne tematické štítky.',
+  'lumen.music.ratings': 'Hodnotenia',
+  'lumen.music.ratingsFailed': 'Hodnotenia sa nepodarilo načítať.',
+  'lumen.music.ratingUnavailable': '{source}: dočasne nedostupné',
+  'lumen.music.ratingScore':
+    '{source}: {score}/{scale} (počet hlasov: {votes})',
+  'lumen.music.noRating': '{source}: hodnotenie nie je k dispozícii',
+  'lumen.music.editionCompare': 'Porovnať vydania',
+  'lumen.music.editionRequested': 'Žiadosť o vydanie {title} bola odoslaná.',
+  'lumen.music.editionRequestFailed': 'O toto vydanie sa nepodarilo požiadať.',
+  'lumen.music.editionTrackCount': 'Počet skladieb: {count}',
+  'lumen.music.extraTracks': 'Skladby navyše: {tracks}',
+  'lumen.music.missingTracks': 'Chýbajúce skladby: {tracks}',
+  'lumen.music.requestEdition': 'Požiadať o toto vydanie',
+  'lumen.music.editionMasteringNote':
+    'Mastering zvuku sa môže líšiť podľa vydania. Samotný zoznam skladieb neurčuje kvalitu zvuku.',
+  'lumen.music.edition.standard': 'Štandardné',
+  'lumen.music.edition.deluxe': 'Deluxe',
+  'lumen.music.edition.remaster': 'Remastrované',
+  'lumen.music.edition.expanded': 'Rozšírené',
+  'lumen.music.edition.anniversary': 'Výročné',
+  'lumen.music.edition.other': 'Iné',
+  'lumen.music.health.button': 'Stav knižnice',
+  'lumen.music.health.title': 'Stav knižnice',
+  'lumen.music.health.loading': 'Kontroluje sa hudobná knižnica…',
+  'lumen.music.health.loadFailed':
+    'Stav tohto albumu v knižnici sa nepodarilo načítať.',
+  'lumen.music.health.retry': 'Skúsiť znova',
+  'lumen.music.health.none':
+    'Pri tomto albume sa nenašli žiadne otvorené problémy.',
+  'lumen.music.health.severity': 'Závažnosť',
+  'lumen.music.health.status': 'Stav',
+  'lumen.music.health.fixable': 'Dá sa opraviť automaticky',
+  'lumen.music.health.starting': 'Spúšťa sa…',
+  'lumen.music.health.fixAll': 'Opraviť problémy ({count}) cez Soulseek',
+  'lumen.music.health.started':
+    'Spustila sa oprava problémov (počet: {count}).',
+  'lumen.music.health.failed': 'Opravu knižnice sa nepodarilo spustiť.',
+  'lumen.music.health.SuspectedTranscode': 'Pravdepodobne prekódovaný súbor',
+  'lumen.music.health.NonCanonicalVariant': 'Neštandardný variant',
+  'lumen.music.health.TrackNotInTaggedRelease':
+    'Skladba nie je súčasťou vydania uvedeného v metadátach',
+  'lumen.music.health.MissingTrackInRelease': 'Chýbajúca skladba',
+  'lumen.music.health.CorruptedFile': 'Poškodený súbor',
+  'lumen.music.health.MissingMetadata': 'Chýbajúce metadáta',
+  'lumen.music.health.MultipleVariants': 'Viacero variantov',
+  'lumen.music.health.WrongDuration': 'Nesprávna dĺžka',
+  'lumen.music.health.fixOne': 'Opraviť 1 problém cez Soulseek',
+  'lumen.videoRating.critics': 'Kritici na Rotten Tomatoes',
+  'lumen.videoRating.audience': 'Diváci na Rotten Tomatoes',
+  'lumen.videoRating.imdb': 'IMDb',
+  'lumen.videoRating.metacritic': 'Metacritic',
+  'lumen.videoRating.trakt': 'Trakt',
+  'lumen.videoRating.tmdb': 'TMDB',
+  'lumen.videoRating.criticsShort': 'K',
+  'lumen.videoRating.audienceShort': 'D',
+  'lumen.videoRating.heading': 'Hodnotenia',
+  'lumen.videoRating.showForTitle': 'Zobraziť hodnotenia pre {title}',
+  'lumen.videoRating.close': 'Zavrieť hodnotenia',
+  'lumen.videoRating.loading': 'Načítavajú sa hodnotenia…',
+  'lumen.videoRating.unavailable': 'Nie sú k dispozícii žiadne hodnotenia',
+  'lumen.videoRating.loadFailed': 'Hodnotenia sa nepodarilo načítať.',
+  'lumen.manageVideo.downloadClient': 'Klient: {name}',
+  'lumen.manageVideo.liveSeeds': 'Seedujúci: {count}',
+  'lumen.admin.dest.aurral': 'Služby Aurral',
+  'lumen.collectors.unavailableSocial':
+    'Na zobrazenie tipov od zberateľov musí byť zapnutá sociálna federácia.',
+  'lumen.music.all': 'Všetko',
+  'lumen.music.artists': 'Interpreti',
+  'lumen.music.browseCatalog': 'Prehliadať katalóg',
+  'lumen.music.genres': 'Žánre',
+  'lumen.music.genresArtists': 'Interpreti žánru {genre}',
+  'lumen.music.newReleases': 'Nové vydania',
+  'lumen.music.noGenreMatches': 'V tomto žánri sa nenašli žiadni interpreti.',
+  'lumen.music.noRequests': 'Zatiaľ nie sú žiadne žiadosti o hudbu.',
+  'lumen.music.noResults':
+    'Skúste iného interpreta, iný album alebo inú skladbu.',
+  'lumen.music.noResultsTitle': 'Nič sa nenašlo',
+  'lumen.music.requestSong': 'Požiadať o skladbu',
+  'lumen.music.requestTrack': 'Požiadať o skladbu',
+  'lumen.music.requestingTrack': 'Odosiela sa žiadosť…',
+  'lumen.music.requestedSongToast': 'Žiadosť o skladbu {title} bola odoslaná',
+  'lumen.music.requestSongFailed':
+    'Žiadosť o túto skladbu sa nepodarilo odoslať.',
+  'lumen.music.requestStatus.searching': 'Vyhľadáva sa',
+  'lumen.music.requestStatus.declined': 'Zamietnuté',
+  'lumen.music.requestStatus.failed': 'Zlyhalo',
+  'lumen.music.requestStatus.cancelled': 'Zrušené',
+  'lumen.music.searchPlaceholderAurral':
+    'Hľadať skladby, albumy a interpretov…',
+  'lumen.music.seeAllSongs': 'Zobraziť všetky skladby',
+  'lumen.music.shortcuts': 'Rýchle odkazy na hudbu',
+  'lumen.music.singlesEps': 'Single a EP',
+  'lumen.music.songs': 'Skladby',
+  'lumen.music.subtitleAurral':
+    'Požiadajte o album a Aurral ho pridá do vašej hudobnej knižnice.',
+  'lumen.music.topResult': 'Najlepší výsledok',
+  'lumen.music.topSongs': 'Najlepšie skladby',
+  'lumen.music.trendingArtists': 'Interpreti v kurze',
+  'lumen.music.trendingSongs': 'Skladby v kurze',
+  'lumen.music.type.album': 'Album',
+  'lumen.music.type.artist': 'Interpret',
+  'lumen.music.type.song': 'Skladba',
+  'lumen.music.viewAll': 'Zobraziť všetko',
+  'lumen.music.yourRequests': 'Vaše žiadosti o hudbu',
+  'lumen.requests.openInAurral': 'Otvoriť v Aurral',
+  'lumen.requests.openTrackRequests': 'Otvoriť žiadosti o skladby',
+  'lumen.shell.searchMusic': 'Hľadať albumy a interpretov…',
+  'lumen.songIdentify.unavailable':
+    'Na identifikáciu skladieb musí správca pripojiť slskdN.',
+  'lumen.songIdentify.unavailableAurral':
+    'Identifikácia skladieb bude dostupná, až keď správca v Aurral povolí žiadosti o skladby.',
+  'lumen.trackRequests.unavailable':
+    'Žiadosti o skladby budú dostupné, až keď správca pripojí Aurral alebo slskdN.',
+  'lumen.trackRequests.unavailableAurral':
+    'Žiadosti o skladby budú dostupné, až keď ich správca povolí v Aurral.',
+  'lumen.podcasts.allCategories': 'Všetky',
+  'lumen.podcasts.becauseGenre': 'Ďalšie podcasty v kategórii {genre}',
+  'lumen.podcasts.categories': 'Kategórie',
+  'lumen.podcasts.downloadingNow': 'Prebieha sťahovanie',
+  'lumen.podcasts.downloads': 'Stiahnuté súbory',
+  'lumen.podcasts.followFailed': 'Podcast sa nepodarilo začať sledovať.',
+  'lumen.podcasts.followHelpPreview':
+    'Keď začnete podcast sledovať, pridá sa medzi vaše podcasty, stiahnu sa 3 najnovšie epizódy a ďalšie sa budú sťahovať hneď po vydaní. Môžete si tiež stiahnuť len epizódy, ktoré chcete.',
+  'lumen.podcasts.followTitle': 'Začať sledovať {title}?',
+  'lumen.podcasts.followedToast': 'Sledujete {title}',
+  'lumen.podcasts.inYourPodcasts': 'Vo vašich podcastoch',
+  'lumen.podcasts.newEpisodes': 'Nové epizódy',
+  'lumen.podcasts.notSetUp': 'Podcasty ešte nie sú nastavené',
+  'lumen.podcasts.notSetUpHelp':
+    'Na používanie podcastov potrebujete knižnicu podcastov v Audiobookshelf.',
+  'lumen.podcasts.searchPlaceholder2':
+    'Hľadať podcasty podľa názvu alebo témy…',
+  'lumen.podcasts.sections': 'Sekcie podcastov',
+  'lumen.podcasts.subscribeBody':
+    'Teraz sa stiahnu 3 najnovšie epizódy. Ďalšie sa budú sťahovať hneď po vydaní. Staršie epizódy si môžete vybrať neskôr.',
+  'lumen.podcasts.title': 'Podcasty',
+  'lumen.podcasts.topInGenre': 'Najlepšie v kategórii {genre}',
+  'lumen.podcasts.topPodcasts': 'Najlepšie podcasty',
+  'lumen.podcasts.unavailable': 'Podcasty sa nepodarilo načítať',
+  'lumen.podcasts.waiting': 'Čaká sa',
+  'lumen.podcasts.welcomeBody':
+    'Keď začnete sledovať podcast, nové epizódy sa budú sťahovať automaticky. Vyhľadajte si podcast vyššie alebo si pozrite rebríčky nižšie.',
+  'lumen.podcasts.welcomeTitle': 'Nájdite si niečo na počúvanie',
+  'lumen.podcasts.yourShows': 'Vaše podcasty',
+  'lumen.music.discover': 'Objavovať',
+  'lumen.music.activity': 'Aktivita',
+  'lumen.podcasts.openAbs': 'Otvoriť Audiobookshelf',
+  'lumen.podcasts.inLibrary': 'Vo vašich podcastoch',
+  'lumen.podcasts.episodeCount': 'Počet epizód: {count}',
+  'lumen.podcasts.followingShort': 'Sledované',
+  'lumen.podcasts.downloadedShort': 'Stiahnuté: {count}',
+  'lumen.podcasts.keepTyping': 'Pokračujte v písaní a vyhľadajte podcasty.',
+  'lumen.podcasts.tryAnother': 'Skúste iný názov alebo tému.',
+  'lumen.podcasts.moreShows': 'Ďalšie podcasty',
+  'lumen.podcasts.shows': 'Podcasty',
+  'lumen.podcasts.openShow': 'Otvoriť podcast',
+  'lumen.podcasts.openShowInAbs': 'Otvoriť {title} v Audiobookshelf',
+  'lumen.podcasts.empty': 'Zatiaľ tu nie sú žiadne podcasty',
+  'lumen.podcasts.emptyHelp2':
+    'Nájdite si podcast v sekcii Objavovať alebo ho vyhľadajte. Nové epizódy sledovaných podcastov sa sťahujú automaticky.',
+  'lumen.podcasts.filterShows': 'Filtrovať vaše podcasty',
+  'lumen.podcasts.sortAdded': 'Nedávno pridané',
+  'lumen.podcasts.sortTitle': 'Názov',
+  'lumen.podcasts.noShowMatch': 'Žiadny z vašich podcastov nezodpovedá filtru.',
+  'lumen.podcasts.nothingDownloading': 'Nič sa nesťahuje',
+  'lumen.podcasts.nothingDownloadingHelp':
+    'Počas sťahovania sa tu zobrazujú epizódy, ktoré ste si vybrali, aj nové epizódy sledovaných podcastov.',
+  'lumen.podcasts.downloadingCount': 'Sťahuje sa: {count}',
+  'lumen.podcasts.played': 'Prehrané',
+  'lumen.podcasts.moreFailed': 'Ďalšie epizódy sa nepodarilo načítať.',
+  'lumen.podcasts.alreadyHaveAll': 'Už máte všetky epizódy',
+  'lumen.podcasts.queued': 'Počet sťahovaných epizód: {count}',
+  'lumen.podcasts.getAllFailed': 'Epizódy sa nepodarilo stiahnuť.',
+  'lumen.podcasts.notInFeed': 'Táto epizóda už nie je v kanáli podcastu',
+  'lumen.podcasts.alreadyHave': 'Túto epizódu už máte',
+  'lumen.podcasts.queuedOne': 'Sťahuje sa 1 epizóda',
+  'lumen.podcasts.getFailed': 'Túto epizódu sa nepodarilo stiahnuť.',
+  'lumen.podcasts.removePlayedOn':
+    'Každá prehran á epizóda sa odstráni, keď pribudnú 4 novšie epizódy, pokiaľ ju ešte niekto nepočúva',
+  'lumen.podcasts.removePlayedOff': 'Prehrané epizódy zostanú',
+  'lumen.podcasts.autoFailed': 'Nastavenie sa nepodarilo zmeniť.',
+  'lumen.podcasts.removedShowToast': 'Odstránené: {title}',
+  'lumen.podcasts.unfollowedToast': 'Už nesledujete {title}',
+  'lumen.podcasts.removedFromShowsToast': 'Odstránené: {title}',
+  'lumen.podcasts.removeFailed': 'Podcast sa nepodarilo odstrániť.',
+  'lumen.podcasts.back': 'Späť na podcasty',
+  'lumen.podcasts.oneDownloaded': 'Stiahnutá 1 epizóda',
+  'lumen.podcasts.downloadedCount': 'Počet stiahnutých epizód: {count}',
+  'lumen.podcasts.listen': 'Počúvať v Audiobookshelf',
+  'lumen.podcasts.following': 'Sledované',
+  'lumen.podcasts.removeFromShows': 'Odstrániť z mojich podcastov',
+  'lumen.podcasts.followHelpOn':
+    'Nové epizódy sa po vydaní sťahujú automaticky. Sledovanie zrušíte tlačidlom Sledované.',
+  'lumen.podcasts.followHelpOff':
+    'Ak budete podcast sledovať, nové epizódy sa stiahnu hneď po vydaní.',
+  'lumen.podcasts.removePlayed': 'Odstraňovať vypočuté epizódy',
+  'lumen.podcasts.removePlayedHelp':
+    'Epizóda, ktorú už niekto dopočúval, sa odstráni, keď sa stiahnu 4 novšie. Epizódy, ktoré ešte nikto nedopočúval alebo ich niekto stále počúva, zostanú.',
+  'lumen.podcasts.episodes': 'Epizódy',
+  'lumen.podcasts.noEpisodes':
+    'Zatiaľ nie sú stiahnuté žiadne epizódy. Vyberte si zo zoznamu nižšie.',
+  'lumen.podcasts.moreEpisodes': 'Ďalšie epizódy na stiahnutie',
+  'lumen.podcasts.getLatest': 'Stiahnuť najnovšie ({count})',
+  'lumen.podcasts.getAll': 'Stiahnuť všetky ({count})',
+  'lumen.podcasts.removePlayedTitle':
+    'Odstraňovať vypočuté epizódy podcastu {title}?',
+  'lumen.podcasts.removePlayedBody':
+    'Epizóda, ktorú už niekto dopočúval, sa z Audiobookshelf odstráni, keď sa stiahnu 4 novšie epizódy, pokiaľ ju ešte nepočúva niekto iný. Odstránené epizódy si môžete znova stiahnuť zo zoznamu nižšie.',
+  'lumen.podcasts.turnOn': 'Zapnúť',
+  'lumen.podcasts.getAllTitle': 'Stiahnuť všetky epizódy ({count})?',
+  'lumen.podcasts.getAllBody':
+    'Do Audiobookshelf sa stiahnu všetky chýbajúce epizódy podcastu {title}, od najnovšej po najstaršiu. Ak má podcast veľa epizód, sťahovanie môže trvať dlho a zabrať veľa miesta.',
+  'lumen.podcasts.getAllConfirm': 'Stiahnuť všetky',
+  'lumen.podcasts.unfollowTitle': 'Prestať sledovať {title}?',
+  'lumen.podcasts.unfollowLastBody':
+    'Tento podcast nikto iný nesleduje, preto sa z Audiobookshelf odstráni pre všetkých aj so stiahnutými epizódami.',
+  'lumen.podcasts.unfollowSharedBody':
+    'Podcast zmizne z vašich podcastov. Ostatní ho stále sledujú, preto zostane v Audiobookshelf.',
+  'lumen.podcasts.unfollowRemove': 'Zrušiť sledovanie a odstrániť',
+  'lumen.podcasts.removeFromShowsTitle':
+    'Odstrániť {title} z vašich podcastov?',
+  'lumen.podcasts.removeLastBody':
+    'Tento podcast nikto iný nemá medzi svojimi podcastmi, preto sa z Audiobookshelf odstráni pre všetkých aj so stiahnutými epizódami.',
+  'lumen.podcasts.removeSharedBody':
+    'Ostatní ho stále majú medzi svojimi podcastmi, preto zostane v Audiobookshelf.',
+  'lumen.podcasts.removeConfirm': 'Odstrániť',
+  'lumen.podcasts.noFeed': 'Chýba odkaz na podcast.',
+  'lumen.podcasts.notInLibraryAskAdmin':
+    'Tento podcast zatiaľ nemáte medzi svojimi podcastmi. Niekto, kto spravuje podcasty, ho môže začať sledovať za vás.',
+  'lumen.podcasts.feedFailed': 'Podcast sa nepodarilo načítať.',
+  'lumen.podcasts.addedNoDownloads':
+    'Podcast {title} bol pridaný, ale sťahovanie epizód sa nepodarilo spustiť. Skúste to znova na stránke podcastu.',
+  'lumen.podcasts.followedNoDownloads':
+    'Sledujete {title}, ale sťahovanie prvých epizód sa nepodarilo spustiť. Vyberte ich zo zoznamu.',
+  'lumen.podcasts.notInYourPodcasts': 'Nie je medzi vašimi podcastmi',
+  'lumen.podcasts.cannotSubscribe': 'Požiadať správcu o pridanie podcastu',
+  'lumen.podcasts.getAllEpisodes': 'Stiahnuť všetky epizódy',
+  'lumen.podcasts.latestEpisodes': 'Najnovšie epizódy',
+  'lumen.podcasts.getAllPreviewBody':
+    'Podcast sa pridá a všetky jeho epizódy sa stiahnu do Audiobookshelf. Nové epizódy sa budú sťahovať len vtedy, ak podcast sledujete. Pri podcaste s množstvom epizód môže sťahovanie trvať dlhšie a zabrať veľa miesta.',
+  'lumen.music.player.shelf': 'Aplikácia Shelf',
+  'lumen.music.playOpensIn': 'Prehrávanie sa otvorí v aplikácii: {app}',
+  'lumen.music.player.aurralHelp':
+    'Skladba alebo album sa otvorí v Aurral. Pri každom prehrávaní sa použije tá istá karta Aurral, takže hudba hrá ďalej aj počas prehliadania.',
+  'lumen.music.player.aurralMissing':
+    'V SeerrNG zatiaľ nie je nastavená webová adresa aplikácie Aurral.',
+  'lumen.music.player.plexHelp':
+    'Vyhľadá skladbu alebo album v Plexe, vždy na tej istej karte.',
+  'lumen.music.player.shelfHelp':
+    'Mobilná aplikácia Shelf. Bude dostupná, keď bude vedieť otvárať odkazy.',
+  'lumen.music.whenYouPressPlay': 'Po stlačení tlačidla Prehrať',
+  'lumen.music.playHandoff':
+    'Lumen otvorí skladby z vašej knižnice vo vybranej hudobnej aplikácii. Výber sa uloží vo vašom účte.',
+  'lumen.music.musicApp': 'Hudobná aplikácia',
+  'lumen.music.comingSoon': 'Už čoskoro',
+  'lumen.music.previews': '30-sekundové ukážky',
+  'lumen.music.previewsHelp':
+    'Vypočujte si ukážky skladieb, ktoré ešte nemáte, skôr než si ich pridáte.',
+  'lumen.music.pausePreview': 'Pozastaviť ukážku: {title}',
+  'lumen.music.playPreview': 'Prehrať ukážku: {title}',
+  'lumen.music.noPreview': 'Pre túto skladbu nie je dostupná ukážka',
+  'lumen.music.preview30': '30-sekundová ukážka',
+  'lumen.music.previewPlayer': 'Prehrávač ukážok',
+  'lumen.music.previewWord': 'Ukážka',
+  'lumen.music.previewProgress': 'Priebeh prehrávania ukážky',
+  'lumen.music.closePreview': 'Zavrieť ukážku',
+  'lumen.music.playIn': 'Prehrať {title} v aplikácii {app}',
+  'lumen.music.play': 'Prehrať',
+  'lumen.common.done': 'Hotovo',
+  'lumen.music.downloaded': 'Stiahnuté',
+  'lumen.music.queued': 'Vo fronte',
+  'lumen.music.yourRequest': 'Vyžiadané',
+  'lumen.music.sort.artist': 'Interpret',
+  'lumen.music.sort.album': 'Album',
+  'lumen.music.sort.released': 'Dátum vydania',
+  'lumen.music.sort.plays': 'Najhranejšie',
+  'lumen.music.sortBy': 'Zoradiť',
+  'lumen.music.libraryFilter': 'Filtrovať',
+  'lumen.music.libraryFilterAlbums': 'Album, interpret alebo skladba',
+  'lumen.music.libraryFilterArtists': 'Meno interpreta',
+  'lumen.music.albumTotal': 'Počet albumov: {count}',
+  'lumen.music.artistTotal': 'Počet interpretov: {count}',
+  'lumen.music.openInAurral': 'Otvoriť v Aurral',
+  'lumen.music.libraryUnavailable': 'Vašu knižnicu sa nepodarilo načítať',
+  'lumen.music.libraryNoMatch':
+    'V knižnici sa nenašlo nič, čo zodpovedá filtru „{filter}“.',
+  'lumen.music.libraryEmpty': 'Vaša knižnica je zatiaľ prázdna.',
+  'lumen.music.activityUnavailable': 'Stiahnutia sa nepodarilo načítať',
+  'lumen.music.downloadingNow': 'Práve sa sťahuje',
+  'lumen.music.nothingDownloading': 'Momentálne sa nič nesťahuje.',
+  'lumen.music.upNext': 'Čaká na stiahnutie ({count})',
+  'lumen.music.queueEmpty': 'V poradí nič nečaká.',
+  'lumen.music.moreQueued': 'Za nimi čakajú ďalšie položky: {count}.',
+  'lumen.music.failedDownloads': 'Neúspešné stiahnutia ({count})',
+  'lumen.music.recentlyDownloaded': 'Nedávno stiahnuté',
+  'lumen.music.showAllCount': 'Zobraziť všetko ({count})',
+  'lumen.music.nothingYet': 'Zatiaľ nič.',
+  'lumen.music.playlist': 'Playlist',
+  'lumen.music.ownedOfTotal': 'Vo vašej knižnici: {owned} z {total} skladieb',
+  'lumen.music.songsOwned': 'Skladby v knižnici',
+  'lumen.music.libraryMoreFailed': 'Ďalšie položky sa nepodarilo načítať.',
+  'lumen.music.getAlbumNamed': 'Získať {title}',
+  'lumen.music.get': 'Získať',
+  'lumen.music.searchResults': 'Výsledky vyhľadávania',
+  'lumen.music.keepTyping': 'Pokračujte v písaní…',
+  'lumen.music.noResultsFor': 'Pre „{query}“ sa nič nenašlo',
+  'lumen.music.noResultsHelp':
+    'Skontrolujte pravopis alebo skúste zadať len meno interpreta či názov skladby.',
+  'lumen.music.recentSearches': 'Nedávne vyhľadávania',
+  'lumen.music.showingResultsFor': 'Výsledky pre „{query}“',
+  'lumen.music.searchDegraded':
+    'Vyhľadávanie interpretov a albumov je momentálne obmedzené, preto môžu niektoré výsledky chýbať.',
+  'lumen.music.openPlaylist': 'Otvoriť tento playlist',
+  'lumen.music.importThisPlaylist': 'Importovať tento playlist',
+  'lumen.music.fromYourLink': 'Z vášho odkazu',
+  'lumen.music.type.playlist': 'Playlist',
+  'lumen.music.moreSongs': 'Ďalšie skladby',
+  'lumen.music.inYourLibrary': 'Vo vašej knižnici',
+  'lumen.music.sections': 'Sekcie hudby',
+  'lumen.music.library': 'Knižnica',
+  'lumen.music.downloadingCount': 'Sťahuje sa: {count}',
+  'lumen.music.clearRecent': 'Vymazať',
+  'lumen.music.yourGenres': 'Vaše žánre',
+  'lumen.music.madeForYou': 'Pre vás v Aurral',
+  'lumen.music.madeForYouHelp':
+    'Vaše mixy, Discover Weekly a Release Radar nájdete v Aurral. Skladby sa do nich sťahujú automaticky.',
+  'lumen.music.getMissingSongs': 'Získať chýbajúce skladby ({count})',
+  'lumen.music.getSingle': 'Získať singel',
+  'lumen.music.getEp': 'Získať EP',
+  'lumen.music.getAlbum': 'Získať album',
+  'lumen.music.trackAlreadyOwned': '{title} už máte v knižnici.',
+  'lumen.music.trackRequested': 'Žiadosť o skladbu {title} bola odoslaná.',
+  'lumen.music.requestTrackFailed': 'O túto skladbu sa nepodarilo požiadať.',
+  'lumen.music.songCount': 'Počet skladieb: {count}',
+  'lumen.music.songIsOnAlbum': 'Táto skladba je na albume {album}',
+  'lumen.music.anotherEditionOf': 'Iné vydanie albumu {album}',
+  'lumen.music.coveredPromptTitle':
+    'Tieto skladby už budete mať z albumu {album}. Chcete aj tak získať toto vydanie?',
+  'lumen.music.coveredPromptBody': 'Stiahnu sa tým tie isté skladby ešte raz.',
+  'lumen.music.getAnyway': 'Aj tak získať',
+  'lumen.music.playAlbum': 'Prehrať album',
+  'lumen.music.partlyOwned': 'Čiastočne v knižnici',
+  'lumen.music.moreByArtist': 'Ďalšia tvorba: {name}',
+  'lumen.music.more': 'Viac',
+  'lumen.music.getting': 'Získava sa…',
+  'lumen.music.getSong': 'Získať skladbu',
+  'lumen.music.partOwned': '{owned} z {total} skladieb',
+  'lumen.music.getSongOnlyHelp':
+    'Stiahne túto skladbu. Po stiahnutí sa tlačidlo zmení na Prehrať.',
+  'lumen.music.seeAlbumsAndSongs': 'Zobraziť albumy a skladby',
+  'lumen.music.retryToast': 'Opätovne sa odosiela žiadosť o {title}',
+  'lumen.music.retryFailed':
+    'Žiadosť sa nepodarilo odoslať znova. Skúste to neskôr.',
+  'lumen.common.tryAgain': 'Skúsiť znova',
+  'lumen.common.cancel': 'Zrušiť',
+  'lumen.music.readMore': 'Čítať viac',
+  'lumen.music.unfollow': 'Prestať sledovať',
+  'lumen.music.follow': 'Sledovať',
+  'lumen.music.fromPlaylist': 'Zo zoznamu {name}',
+  'lumen.music.fromAMix': 'Z mixu',
+  'lumen.music.playlistRequested': 'Získavajú sa skladby ({count})',
+  'lumen.music.playlistRequestFailed':
+    'O tieto skladby sa nepodarilo požiadať.',
+  'lumen.music.playlistUnavailable':
+    'Tento zoznam skladieb sa nepodarilo načítať',
+  'lumen.music.getAllSongs': 'Získať všetky skladby ({count})',
+  'lumen.music.getMissingSong': 'Získať chýbajúcu skladbu',
+  'lumen.music.playInAurral': 'Prehrať v Aurral',
+  'lumen.music.playlistFilter': 'Zobraziť skladby',
+  'lumen.music.notInLibrary': 'Nie je v knižnici',
+  'lumen.music.onTheWay': 'Na ceste',
+  'lumen.music.showMoreSongs': 'Zobraziť ďalšie ({count})',
+  'lumen.music.getPlaylistTitleOne': 'Získať 1 skladbu?',
+  'lumen.music.getPlaylistTitle': 'Stiahnuť skladby ({count})?',
+  'lumen.music.getPlaylistSongsBody':
+    'Aurral sťahuje skladby jednu po druhej. Priebeh môžete sledovať v sekcii Aktivita.',
+  'lumen.music.getThem': 'Stiahnuť',
+  'lumen.music.recommended': 'Odporúčané pre vás',
+  'lumen.music.because': 'Pretože máte v knižnici hudbu od {artist}',
+  'lumen.music.becauseYouListen': 'Pretože počúvate hudbu od {artist}',
+  'lumen.music.playlistsToExplore': 'Playlisty na objavovanie',
+  'lumen.music.playlistGenre': 'Žáner playlistu',
+  'lumen.music.since': 'Od roku {year}',
+  'lumen.music.releaseCount': 'Počet vydaní: {count}',
+  'lumen.music.ownedAlbumsPartly':
+    'Máte {owned} z {total} albumov, z toho neúplných: {partly}',
+  'lumen.music.getMissingReleases': 'Získať chýbajúce vydania ({count})',
+  'lumen.music.getAllReleasesTitle': 'Získať všetky vydania od {name}?',
+  'lumen.music.getAllPlanBody':
+    'Odošle sa žiadosť o tieto vydania od {name}: {releases}.',
+  'lumen.music.aurralOneAfterAnother': 'Aurral ich stiahne jedno po druhom.',
+  'lumen.music.oneAlbum': '1 album',
+  'lumen.music.albumCount': 'albumy ({count})',
+  'lumen.music.oneSingleOrEp': '1 singel alebo EP',
+  'lumen.music.singlesEpsCount': 'single a EP ({count})',
+  'lumen.music.albumsAndSmaller': '{albums} a {smaller}',
+  'lumen.music.followingToast':
+    'Sledujete {name}: nové vydania sa budú sťahovať automaticky',
+  'lumen.music.followingHelp':
+    'Nové albumy a single od {name} sa sťahujú automaticky. Ak chcete sledovanie ukončiť, ťuknite na „Sledované“.',
+  'lumen.music.followHelp2':
+    'Zapnite sledovanie a nové albumy a single sa stiahnu automaticky hneď po vydaní.',
+  'lumen.music.ownedAlbums': 'Máte {owned} z {total} albumov',
+  'lumen.music.followingLabel': 'Sledované',
+  'lumen.music.onAlbumAndMoreReason': 'Na vydaní {title} a ďalších ({count})',
+  'lumen.music.onAlbumReason': 'Na vydaní {title}',
+  'lumen.music.editionOfReason': 'Iné vydanie titulu {title}',
+  'lumen.music.promoReason': 'Propagačné vydanie',
+  'lumen.music.openRelease': 'Otvoriť {title}',
+  'lumen.music.otherReleases': 'Koncertné nahrávky, kompilácie a ďalšie',
+  'lumen.music.showOtherReleases': 'Zobraziť ďalšie vydania a single ({count})',
+  'lumen.music.hideOtherReleases': 'Skryť ďalšie vydania a single',
+  'lumen.music.otherEditionsTitle': 'Ďalšie vydania a single',
+  'lumen.music.hiddenEditions': 'Ďalšie vydania',
+  'lumen.music.hiddenCovered': 'Skladby, ktoré už sú na albumoch',
+  'lumen.music.hiddenUnofficial': 'Propagačné a neoficiálne vydania',
+  'lumen.music.failedNoGoodMatch':
+    'V zdrojoch {sources} sa nenašla vhodná zhoda',
+  'lumen.music.failedNotFound': 'V zdrojoch {sources} sa nič nenašlo',
+  'lumen.music.getAllFailed': 'Žiadosť o vydania sa nepodarilo odoslať.',
+  'lumen.music.requestedSongs': 'Počet skladieb, o ktoré žiadate: {count}',
+  'lumen.music.requestedReleases': 'Počet vydaní, o ktoré žiadate: {count}',
+  'lumen.music.someRequestsFailed':
+    'Počet položiek, o ktoré sa nepodarilo požiadať: {count}.',
+  'lumen.music.getAllPlanFailed':
+    'Nepodarilo sa určiť, ktoré vydania pridať. Skúste to znova.',
+  'lumen.music.getAllPlanning':
+    'Zisťujeme, ktoré vydania obsahujú skladby, ktoré ešte nemáte…',
+  'lumen.music.skippedCoveredOrUnofficial':
+    'Vynechané vydania: {count} (už pokryté inými vydaniami alebo neoficiálne).',
+  'lumen.music.getAllNothingNew':
+    'Nie je o čo žiadať: všetky skladby už máte alebo sú na ceste.',
+  'lumen.music.oneExtraSong': '1 skladba navyše',
+  'lumen.music.extraSongsCount': 'Počet skladieb navyše: {count}',
+  'lumen.music.listOfThree': '{first}, {second} a {third}',
+  'lumen.music.unfollowedToast': 'Už nesledujete: {name}',
+  'lumen.music.followFailed': 'Nepodarilo sa zmeniť stav sledovania.',
+  'lumen.music.getSinglesEps': 'Vyžiadať single a EP ({count})',
+  'lumen.music.getMoreSongs': 'Vyžiadať ďalšie skladby ({count})',
+  'lumen.music.artistUnavailable': 'Interpreta sa nepodarilo načítať',
+  'lumen.music.unknownArtist': 'Neznámy interpret',
+  'lumen.music.allAlbumsOwned': 'Všetky albumy sú vo vašej knižnici',
+  'lumen.music.requestingProgress': 'Odosielajú sa žiadosti: {done} z {total}',
+  'lumen.music.everythingHad':
+    'Všetka hudba od interpreta {name} je vo vašej knižnici alebo na ceste.',
+  'lumen.music.artistIncomplete':
+    'Katalóg zatiaľ neposkytol údaje o tomto interpretovi',
+  'lumen.music.artistIncompleteHelp':
+    'Albumy a skladby sa zvyčajne zobrazia do minúty.',
+  'lumen.music.seeAllCount': 'Zobraziť všetko ({count})',
+  'lumen.music.unfollowTitle': 'Prestať sledovať interpreta {name}?',
+  'lumen.music.unfollowBody':
+    'Nové vydania sa už nebudú sťahovať. Hudba, ktorú už máte, zostane vo vašej knižnici.',
+  'lumen.music.getSongsTitle': 'Vyžiadať ďalšie skladby od interpreta {name}?',
+  'lumen.music.getSinglesTitle': 'Vyžiadať single a EP od interpreta {name}?',
+  'lumen.music.fansAlsoLike': 'Fanúšikovia majú radi aj',
+  'lumen.common.loading': 'Načítava sa…',
+  'lumen.quickRequest.cancel': 'Zrušiť',
+  'lumen.request.couldNotRequestTitle':
+    'Nepodarilo sa požiadať o pridanie titulu {title}.',
+  'lumen.request.failed': 'Žiadosť sa nepodarilo odoslať',
+  'lumen.collectors.offTitle': 'Výber zberateľov tu nie je zapnutý',
+  'lumen.collectors.backToMusic': 'Späť na hudbu',
+  'lumen.playlist.subtitle':
+    'Vložte odkaz na playlist a zistite, ktoré skladby už máte, a vyžiadajte si zvyšné. Odkazy z Deezeru sa otvoria hneď, Spotify stačí najprv raz prepojiť.',
+  'lumen.playlist.connectFirst':
+    'Najprv prepojte Spotify tlačidlom vyššie a potom to skúste znova.',
+  'lumen.playlist.linkPlaceholder':
+    'https://www.deezer.com/playlist/… alebo Spotify / YouTube',
+  'lumen.servarr.keepAvailabilityInSync': 'Synchronizovať dostupnosť',
+  'lumen.servarr.musicAndTracks': 'Hudba a skladby',
+  'lumen.nav.podcasts': 'Podcasty',
+  'lumen.shell.searchPodcasts': 'Hľadať podcasty…',
+  'lumen.shell.searchSongs': 'Hľadať skladby, albumy a interpretov…',
+  'lumen.admin.home.general': 'Všeobecné',
+  'lumen.admin.home.requestsDiscovery': 'Žiadosti a objavovanie',
+  'lumen.admin.home.mediaServersReaders': 'Mediálne servery a čítačky',
+  'lumen.admin.home.indexersDownloads': 'Indexery a sťahovanie',
+  'lumen.admin.home.booksAudiobooksComics': 'Knihy, audioknihy a komiksy',
+  'lumen.admin.home.softwareGames': 'Softvér a hry',
+  'lumen.admin.home.system': 'Systém',
+  'lumen.tv.monitorFutureSeasons': 'Získavať nové série automaticky',
+  'lumen.tv.monitorFutureSeasonsHelp':
+    'Po tejto žiadosti bude Sonarr sledovať aj budúce série.',
+  'lumen.bookDetail.quotaLoading': 'Kontroluje sa limit žiadostí o knihy…',
+  'lumen.bookDetail.quotaReached': 'Dosiahli ste limit žiadostí o knihy.',
+  'lumen.bookDetail.quotaRemaining':
+    'Zostávajúce žiadosti o knihy: {remaining} z {limit}.',
+  'lumen.bookDetail.quotaPeriod': 'Obdobie platnosti limitu (v dňoch): {days}.',
+  'lumen.bookDetail.quotaLoadFailure':
+    'Limit žiadostí o knihy sa nepodarilo overiť. Pred odoslaním žiadosti skúste kontrolu zopakovať.',
+  'lumen.bookDetail.recheckQuota': 'Znova overiť limit',
+  'lumen.bulkBooks.requestBibliography': 'Požiadať o bibliografiu',
+  'lumen.bookDetail.viewRequestFormat': 'Zobraziť žiadosť ({format})',
+  'lumen.manageBook.title': 'Správa knihy',
+  'lumen.manageBook.requests': 'Žiadosti',
+  'lumen.manageBook.bothFormats': 'E-kniha a audiokniha',
+  'lumen.manageBook.unknownRequester': 'Neznámy žiadateľ',
+  'lumen.manageBook.viewRequest': 'Zobraziť žiadosť',
+  'lumen.manageBook.noRequests': 'Žiadne aktívne žiadosti.',
+  'lumen.manageBook.downloads': 'Sťahovania',
+  'lumen.manageBook.downloading': 'Sťahuje sa',
+  'lumen.manageBook.noDownloads': 'Žiadne aktívne sťahovania.',
+  'lumen.manageBook.openEbookService': 'Otvoriť e-knihu v Bookshelf',
+  'lumen.manageBook.openAudiobookService': 'Otvoriť audioknihu v Bookshelf',
+  'lumen.manageBook.services': 'Služby',
+  'lumen.manageBook.library': 'Overená knižnica',
+  'lumen.manageBook.libraryPlan': 'overený plán knižnice',
+  'lumen.manageBook.libraryFailed': 'Kópie knihy sa nepodarilo overiť',
+  'lumen.manageBook.retry': 'Skontrolovať znova',
+  'lumen.manageBook.remove': 'Odstrániť z knižnice',
+  'lumen.manageBook.confirmRemove': 'Odstrániť kópie knihy?',
+  'lumen.manageBook.confirmRemoveBody':
+    'Overené kópie knihy aj ich súbory sa natrvalo odstránia. Tento krok sa nedá vrátiť späť.',
+  'lumen.manageBook.keep': 'Ponechať kópie',
+  'lumen.manageBook.removed': 'Overené kópie knihy boli odstránené.',
+  'lumen.manageBook.removeFailed':
+    'Overené kópie knihy sa nepodarilo odstrániť. Obnovte plán a skúste to znova.',
+  'lumen.manageBook.noCopies': 'V službách sa nenašli žiadne overené kópie.',
+  'lumen.manageBook.checking': 'Kontrolujú sa nastavené služby pre knihy…',
+  'lumen.manageBook.close': 'Zavrieť',
+  'lumen.manageMedia.type.book': 'Kniha',
+  'lumen.manageMedia.type.music': 'Hudba',
+  'lumen.manageMedia.type.comic': 'Komiks',
+  'lumen.manageMedia.type.magazine': 'Časopis',
+  'lumen.manageMedia.title.book': 'Správa knihy',
+  'lumen.manageMedia.title.music': 'Správa hudby',
+  'lumen.manageMedia.title.comic': 'Správa komiksu',
+  'lumen.manageMedia.title.magazine': 'Správa časopisu',
+  'lumen.manageMedia.openService': 'Otvoriť nastavenú službu',
+  'lumen.manageMedia.libraryPlan': 'overený plán pre knižnicu',
+  'lumen.manageMedia.libraryFailed': 'Kópie médií sa nepodarilo overiť',
+  'lumen.manageMedia.remove': 'Odstrániť z knižnice',
+  'lumen.manageMedia.confirmRemove': 'Odstrániť kópie ({media})?',
+  'lumen.manageMedia.confirmRemoveBody':
+    'Overené kópie ({media}) aj ich súbory sa natrvalo odstránia. Tento krok sa nedá vrátiť späť.',
+  'lumen.manageMedia.keep': 'Ponechať kópie',
+  'lumen.manageMedia.removed': 'Overené kópie ({media}) boli odstránené.',
+  'lumen.manageMedia.removeFailed':
+    'Overené kópie ({media}) sa nepodarilo odstrániť. Obnovte plán a skúste to znova.',
+  'lumen.manageMedia.noCopies': 'V službách sa nenašli žiadne overené kópie.',
+  'lumen.manageMedia.checking': 'Kontrolujú sa nastavené služby pre médiá…',
+  'lumen.manageMedia.close': 'Zavrieť',
+  'lumen.manageMedia.deleteRequest': 'Odstrániť žiadosť',
+  'lumen.manageMedia.deleteRequestTitle': 'Odstrániť záznam žiadosti?',
+  'lumen.manageMedia.deleteRequestBody':
+    'Prebiehajúce úlohy sa podľa možností zrušia a záznam žiadosti aj jeho história sa natrvalo odstránia.',
+  'lumen.manageMedia.keepRequest': 'Ponechať žiadosť',
+  'lumen.manageMedia.requestDeleted': 'Záznam žiadosti bol odstránený.',
+  'lumen.manageMedia.requestDeleteFailed':
+    'Tento záznam žiadosti sa nepodarilo odstrániť.',
+  'lumen.bookRecommendations.seriesPart': '{series} č. {position}',
+  'lumen.setup.step.defaults': 'Predvolené nastavenia pre nových používateľov',
+  'lumen.setup.libraryCount': 'Počet knižníc: {count}',
+  'lumen.mediaServerSavedItem.addButton':
+    'Pridať do zoznamu {list} na serveri {server}',
+  'lumen.mediaServerSavedItem.addLabel':
+    'Pridať {title} do zoznamu {list} na serveri {server}',
+  'lumen.mediaServerSavedItem.added':
+    'Pridané do zoznamu {list} na serveri {server}',
+  'lumen.mediaServerSavedItem.changeNotConfirmed':
+    'Uloženú zmenu sa nepodarilo potvrdiť.',
+  'lumen.mediaServerSavedItem.favorites': 'Obľúbené',
+  'lumen.mediaServerSavedItem.linkAccount': 'Prepojiť účet na serveri {server}',
+  'lumen.mediaServerSavedItem.linkHelp':
+    'Pred uložením tohto seriálu prepojte svoj účet na serveri {server}.',
+  'lumen.mediaServerSavedItem.loadFailed':
+    'Nepodarilo sa zistiť stav uloženia na serveri {server}.',
+  'lumen.mediaServerSavedItem.loadingButton': 'Načítava sa zoznam {list}…',
+  'lumen.mediaServerSavedItem.loadingLabel':
+    'Načítava sa zoznam {list} na serveri {server}',
+  'lumen.mediaServerSavedItem.missingHelp':
+    'Tento seriál nie je v katalógu servera {server}, ku ktorému máte prístup.',
+  'lumen.mediaServerSavedItem.notInCatalog':
+    'Nie je v katalógu servera {server}, ku ktorému máte prístup.',
+  'lumen.mediaServerSavedItem.removeButton':
+    'Odstrániť zo zoznamu {list} na serveri {server}',
+  'lumen.mediaServerSavedItem.removeLabel':
+    'Odstrániť {title} zo zoznamu {list} na serveri {server}',
+  'lumen.mediaServerSavedItem.removed':
+    'Odstránené zo zoznamu {list} na serveri {server}',
+  'lumen.mediaServerSavedItem.retryBeforeChange':
+    'Nepodarilo sa overiť stav uloženia na serveri {server}. Pred zmenou skúste overenie zopakovať.',
+  'lumen.mediaServerSavedItem.retryButton': 'Znova overiť stav uloženia',
+  'lumen.mediaServerSavedItem.retryHelp':
+    'Opätovným overením sa len zistí aktuálny stav uloženia. Pridanie ani odstránenie sa nezopakuje.',
+  'lumen.mediaServerSavedItem.retryLabel':
+    'Znova overiť stav v zozname {list} na serveri {server}',
+  'lumen.mediaServerSavedItem.saveHelp':
+    'Uložte celý seriál do svojho zoznamu {list} na serveri {server}. V aplikácii SeerrNG sa tým nezmení zoznam na pozretie ani stav žiadosti.',
+  'lumen.mediaServerSavedItem.unavailableButton':
+    'Zoznam {list} nie je dostupný',
+  'lumen.mediaServerSavedItem.unavailableLabel':
+    'Zoznam {list} na serveri {server} nie je dostupný',
+  'lumen.mediaServerSavedItem.updateFailed':
+    'Stav uloženia na serveri {server} sa nepodarilo aktualizovať.',
+  'lumen.mediaServerSavedItem.verifyFailed':
+    'Stav uloženia sa nepodarilo overiť.',
+  'lumen.mediaServerSavedItem.watchlist': 'Zoznam na pozretie',
+  'lumen.readerDelivery.browseIn':
+    'Prehliadať knižnicu {library} v službe {service}',
+  'lumen.readerDelivery.ebooks': 'E-knihy',
+  'lumen.readerDelivery.audiobooks': 'Audioknihy',
+  'lumen.readerDelivery.comics': 'Komiksy',
+  'lumen.readerDelivery.magazinePdfs': 'Časopisy vo formáte PDF',
+  'lumen.category.disabledForServer':
+    'Kategória {category} je na tomto serveri vypnutá.',
+  'lumen.settings.confirmFailed':
+    'Server prijal zmenu, no aplikácii Lumen sa nepodarilo overiť stav uloženia. Nechajte formulár otvorený a skúste overenie zopakovať.',
+  'components.Common.available': 'Dostupné',
+  'lumen.music.allSongs': 'Všetky skladby ({count})',
+  'lumen.detail.discoverNavigation': 'Ďalšie tituly zo sekcie Objavovať',
+  'lumen.videoRating.showAll': 'Zobraziť všetky hodnotenia ({count})',
+  'lumen.status.hdAnd4k': 'HD + 4K',
+  'lumen.detail.showAllCount': 'Zobraziť všetko ({count})',
+  'lumen.detail.cast': 'Obsadenie',
+  'lumen.detail.fullCastCrew': 'Úplné obsadenie a štáb',
+  'lumen.detail.allDetails': 'Všetky podrobnosti',
+  'lumen.detail.fewerDetails': 'Menej podrobností',
+  'lumen.movie.fact.release': 'Dátum vydania',
+  'lumen.movie.fact.studio': 'Štúdio',
+  'lumen.detail.castCrew': 'Obsadenie a štáb',
+  'lumen.detail.details': 'Podrobnosti',
+  'lumen.music.creditsDetails': 'Tvorcovia a podrobnosti',
+  'lumen.me.libraryTools': 'Knižnica a nástroje',
+  'lumen.admin.home.mediaServices': 'Mediálne služby',
+  'lumen.detail.allEditions': 'Všetky vydania ({count})',
+  'lumen.detail.showFewer': 'Zobraziť menej',
+  'lumen.bookDetail.allNarrations': 'Všetky načítania ({count})',
+  'lumen.bookDetail.edition': 'Vydanie',
+  'lumen.bookDetail.ebookEpub': 'E-kniha · EPUB',
+  'lumen.bookDetail.pageCount': 'Počet strán: {count}',
+  'lumen.search.suggest.queries': 'Vyhľadávania',
+  'lumen.search.suggest.recent': 'Nedávne',
+  'lumen.search.suggest.people': 'Osoby',
+  'lumen.search.suggest.titles': 'Tituly',
+  'lumen.search.suggest.didYouMean': 'Nemali ste na mysli',
+  'lumen.search.suggest.owned': 'V knižnici',
+  'lumen.search.suggest.label': 'Návrhy vyhľadávania',
+  'lumen.search.suggest.artists': 'Interpreti',
+  'lumen.search.suggest.albums': 'Albumy',
+  'lumen.search.suggest.songs': 'Skladby',
+  'lumen.search.suggest.shows': 'Relácie',
+  'lumen.search.top.heading': 'Najlepší výsledok',
+  'lumen.search.top.person': 'Osoba',
+  'lumen.search.top.series': 'Seriál',
+  'lumen.search.top.movie': 'Film',
+  'lumen.search.top.openSeason': 'Otvoriť sériu {season}',
+  'lumen.search.top.matches': 'Zhody',
+  'lumen.search.top.knownFor': 'Známe tituly',
+  'lumen.search.showingResultsFor': 'Výsledky pre „{term}“',
+  'lumen.search.didYouMean': 'Nemali ste na mysli',
+  'lumen.search.source.video': 'Filmy a seriály',
+  'lumen.search.source.music': 'Hudba',
+  'lumen.search.source.authors': 'Autori',
+  'lumen.search.source.magazines': 'Časopisy',
+  'lumen.search.section.podcasts': 'Podcasty',
+  'lumen.search.source.podcasts': 'Podcasty',
+  'lumen.member.adminOnlyTitle': 'Táto stránka je len pre správcov',
+  'lumen.member.adminOnlyBody':
+    'Otvoriť ju môže len správca. Všetko, čo môžete používať, nájdete v sekciách Objavovať, Vyhľadávanie, Žiadosti a Vy.',
+  'lumen.member.notAvailable':
+    'Na tomto serveri to nie je dostupné. Obráťte sa na správcu.',
+  'lumen.member.askAdmin': 'Ak máte záujem, obráťte sa na správcu.',
+  'lumen.bookRecommendations.memberUnavailable':
+    'Odporúčania kníh nie sú pre váš účet nastavené. Obráťte sa na správcu.',
+  'lumen.request.undo': 'Späť',
+  'lumen.request.undone': 'Žiadosť bola zrušená.',
+  'lumen.request.undoFailed':
+    'Tu sa žiadosť nepodarilo zrušiť. Môžete ju zrušiť v sekcii Žiadosti.',
+  'lumen.request.confirmMovieTitle': 'Požiadať o pridanie titulu {title}?',
+  'lumen.request.confirmMovieBody': 'Sťahovanie sa spustí hneď.',
+  'lumen.request.notNow': 'Teraz nie',
+  'lumen.detail.thisMovie': 'tento film',
+  'lumen.tv.alsoGetNewSeasons':
+    'Pridávať aj nové série, hneď ako sa začnú vysielať',
+  'lumen.tv.notAiredYet': 'Zatiaľ neodvysielané',
+  'lumen.tv.nextEpisodes.one': 'Počas sledovania stiahne ďalšiu epizódu',
+  'lumen.tv.nextEpisodes.many':
+    'Počas sledovania stiahne ďalšie epizódy (počet: {count})',
+  'lumen.requests.row.nextEpisode': 'Ďalšia epizóda počas sledovania',
+  'lumen.requests.row.episodesAhead':
+    'Počas sledovania udržiava náskok: {count} ep.',
+  'lumen.bulkBooks.inLibrary': 'V knižnici',
+  'lumen.bulkBooks.requested': 'Žiadosť odoslaná',
+  'lumen.bulkBooks.failedEarlier': 'Žiadosť neprešla',
+  'lumen.bulkBooks.blocked': 'Nedá sa požiadať o pridanie',
+  'lumen.bulkBooks.outcome.created': 'Žiadosť odoslaná',
+  'lumen.bulkBooks.outcome.inLibrary': 'Už je v knižnici',
+  'lumen.bulkBooks.outcome.alreadyRequested': 'Žiadosť už bola odoslaná',
+  'lumen.bulkBooks.outcome.failedRequest':
+    'Vaša predchádzajúca žiadosť neprešla',
+  'lumen.bulkBooks.outcome.blocklisted': 'Nedá sa požiadať o pridanie',
+  'lumen.bulkBooks.outcome.editionUnavailable':
+    'Táto interpretácia nie je dostupná. Skúste možnosť „Ľubovoľný interpret v angličtine“.',
+  'lumen.bulkBooks.outcome.quota': 'Prekročený limit žiadostí',
+  'lumen.bulkBooks.outcome.notAllowed':
+    'Z vášho účtu sa o tento titul nedá požiadať',
+  'lumen.bulkBooks.outcome.unavailable':
+    'Žiadosť o tento titul sa nepodarilo odoslať. Skúste to neskôr.',
+  'lumen.bulkBooks.retryFailed':
+    'Žiadosť o tento titul sa nepodarilo zopakovať',
+  'lumen.bulkBooks.retrying': 'Prebieha ďalší pokus',
+  'lumen.bulkBooks.retry': 'Skúsiť znova',
+  'lumen.bulkBooks.narrator': 'Interpret',
+  'lumen.bulkBooks.anyNarrator': 'Ľubovoľný interpret v angličtine',
+  'lumen.bulkBooks.sameNarrator': 'Rovnaký interpret pre celú sériu',
+  'lumen.bulkBooks.narratorCoverage': '{narrator} · {covered} z {total} kníh',
+  'lumen.bulkBooks.sameNarratorHelp':
+    'Pri knihách, ktoré tento interpret nenahral, sa vyberie iný interpret v angličtine.',
+  'lumen.cards.bookRetrying': 'Opakujeme žiadosť o {title} · {format}',
+  'lumen.cards.retryFailed': 'Žiadosť sa nepodarilo zopakovať',
+  'lumen.cards.retryInstead':
+    'Vaša predchádzajúca žiadosť o {title} neprešla. Vyberte možnosť „Skúsiť znova“.',
+  'lumen.cards.retryBookLabel': 'Znova požiadať o {title} ({format})',
+  'lumen.cards.retry': 'Skúsiť znova',
+  'lumen.bookDetail.retryInstead':
+    'Vaša predchádzajúca žiadosť o túto knihu neprešla. Vyberte možnosť „Skúsiť znova“.',
+  'lumen.bookDetail.retrying': 'Opakujeme žiadosť o {title}',
+  'lumen.bookDetail.retryFailed': 'Žiadosť sa nepodarilo zopakovať',
+  'lumen.bookDetail.askForBookAccess': 'Požiadajte správcu o prístup ku knihám',
+  'lumen.bookDetail.retryRequest': 'Zopakovať žiadosť',
+  'lumen.bulkBooks.retryTitle': 'Znova požiadať o {title}',
+  'lumen.bulkBooks.outcome.editionUnavailableEbook':
+    'O toto vydanie sa nedá požiadať.',
+  'lumen.requests.row.queuedDetail':
+    'Sťahovanie je v poradí a čoskoro sa začne.',
+  'lumen.member.notOnAccount':
+    'Táto funkcia nie je pre váš účet dostupná. Obráťte sa na správcu.',
+  'lumen.collectors.unavailableMember':
+    'Ak ich chcete zapnúť, obráťte sa na správcu.',
+  'lumen.swipe.turnedOff':
+    'Funkcia Potiahnutie je na tomto serveri vypnutá. Obráťte sa na správcu.',
+  'lumen.requestHistory.downloads.one': '{count} stiahnutie',
+  'lumen.requestHistory.downloads.two': '{count} stiahnutia',
+  'lumen.requestHistory.downloads.few': '{count} stiahnutia',
+  'lumen.requestHistory.downloads.many': '{count} stiahnutia',
+  'lumen.requestHistory.downloads.other': '{count} stiahnutí',
+  'lumen.requestFiles.notOffered':
+    'Tento server neumožňuje sťahovanie. Obsah v knižnici však môžete naďalej sledovať, čítať alebo počúvať.',
+  'lumen.requestFiles.otherRequest':
+    'Tento titul je v knižnici na základe žiadosti iného používateľa. Sťahovať môžete len tituly z vlastných žiadostí, takže tu nie je čo stiahnuť.',
+  'lumen.detail.thisSeries': 'tento seriál',
+  'lumen.requests.row.searchingDetail': 'Hľadá sa kópia na stiahnutie.',
+  'lumen.requests.row.searchingDelayedDetail':
+    'Zatiaľ sa nenašla žiadna kópia. Vyhľadávanie automaticky pokračuje. Pri novinkách to môže trvať aj niekoľko dní či týždňov.',
+  'lumen.requests.row.searchingLongDelayedDetail':
+    'Zatiaľ sa nenašla žiadna kópia. Vyhľadávanie automaticky pokračuje. Pri novinkách to môže trvať aj niekoľko dní či týždňov. Ak už čakáte takto dlho, môžete sa obrátiť na správcu.',
+  'lumen.request.confirmSeasonTitle':
+    'Požiadať o {season}. sériu seriálu {title}?',
+  'lumen.request.confirmAllSeasonsTitle':
+    'Požiadať o všetky série seriálu {title} (spolu {count})?',
+  'lumen.request.confirmSeasonRangeTitle':
+    'Požiadať o série {start} – {end} seriálu {title}?',
+  'lumen.request.confirmSeasonsListTitle':
+    'Požiadať o série {seasons} seriálu {title}?',
+  'lumen.bookDetail.allNarrationsSearchingLong':
+    'Žiadosť bola odoslaná pre všetky verzie načítania, o ktoré sa dá požiadať, no zatiaľ sa nenašla žiadna kópia.',
+  'lumen.search.top.author': 'Autor',
+  'lumen.bulkBooks.selectedOfTotal': 'Vybrané: {selected} z {total}',
+  'lumen.bulkBooks.limitReached':
+    'Naraz možno vybrať najviac {limit} položiek.',
+  'lumen.bookDetail.hardcover': 'Pevná väzba',
+  'lumen.me.resetPreferencesListHelp': 'Obnovia sa tieto nastavenia:',
+  'lumen.account.resetThemeOverridesQuestion': 'Zrušiť vlastné úpravy motívu?',
+  'lumen.account.resetThemeOverridesConfirmHelp':
+    'Obnovia sa tieto nastavenia:',
+  'lumen.managedMediaCategories.restoreQuestion':
+    'Obnoviť predvolené nastavenia servera?',
+  'lumen.managedMediaCategories.restoreConfirmHelp':
+    'Obnovia sa tieto nastavenia:',
+  'lumen.permission.manageSettingsHelp':
+    'Toto oprávnenie neumožňuje prístup k nastaveniam servera. Na tie je potrebná rola správcu.',
+  'lumen.settingsSearch.placeholder': 'Hľadať v nastaveniach…',
+  'lumen.settingsSearch.suggestions': 'Navrhované nastavenia',
+  'lumen.settingsSearch.matches': 'Nastavenia',
+  'lumen.settingsSearch.lookingFor': 'Hľadáte',
+  'lumen.settingsSearch.noMatches':
+    'Nenašli sa žiadne zodpovedajúce nastavenia.',
+  'lumen.settingsSearch.clearRecent': 'Vymazať',
+  'lumen.settingsSearch.section.overviewSetup': 'Prehľad a konfigurácia',
+  'lumen.settingsSearch.section.peopleAccess': 'Používatelia a prístup',
+  'lumen.settingsSearch.section.requestsCategories': 'Žiadosti a kategórie',
+  'lumen.settingsSearch.section.mediaServersPlayers':
+    'Mediálne servery a prehrávače',
+  'lumen.settingsSearch.section.appsServices': 'Aplikácie a služby',
+  'lumen.settingsSearch.section.downloadsIndexers': 'Sťahovanie a indexery',
+  'lumen.settingsSearch.section.discoveryMetadata': 'Objavovanie a metadáta',
+  'lumen.settingsSearch.section.memberExperience': 'Používateľské prostredie',
+  'lumen.settingsSearch.section.notifications': 'Oznámenia',
+  'lumen.settingsSearch.section.system': 'Systém',
+  'lumen.settingsSearch.section.account': 'Účet',
+  'lumen.settingsSearch.section.lookLanguage': 'Vzhľad a jazyk',
+  'lumen.settingsSearch.section.requests': 'Žiadosti',
+  'lumen.settingsSearch.section.linkedAccounts': 'Prepojené účty',
+  'lumen.settingsSearch.section.playback': 'Prehrávanie',
+  'lumen.settingsSearch.section.privacy': 'Súkromie',
+  'lumen.settingsSearch.title.you-preferred-language-overrides':
+    'Preferované jazyky podľa typu médií',
+  'lumen.settingsSearch.title.you-watchlist-sync':
+    'Automatické žiadosti zo zoznamov na pozretie',
+  'lumen.settingsSearch.title.you-notification-discord':
+    'Oznámenia cez Discord',
+  'lumen.settingsSearch.title.you-notification-telegram':
+    'Oznámenia cez Telegram',
+  'lumen.settingsSearch.title.you-notification-pushbullet':
+    'Oznámenia cez Pushbullet',
+  'lumen.settingsSearch.title.you-notification-pushover':
+    'Oznámenia cez Pushover',
+  'lumen.settingsSearch.title.you-link-media-server':
+    'Prepojiť účet mediálneho servera',
+  'lumen.settingsSearch.title.you-media-server-info':
+    'Pripojený mediálny server',
+  'lumen.settingsSearch.title.admin-user-actions':
+    'Importovať alebo vytvoriť miestnych používateľov',
+  'lumen.settingsSearch.title.admin-lumen-discover-rows':
+    'Predvolené riadky v sekcii Objavovať',
+  'lumen.settingsSearch.title.admin-lumen-config-json':
+    'Export a import súboru lumen-config.json',
+  'lumen.settingsSearch.title.admin-notifications-email':
+    'Oznámenia servera e-mailom',
+  'lumen.settingsSearch.title.admin-notifications-discord':
+    'Oznámenia servera cez Discord',
+  'lumen.settingsSearch.title.admin-notifications-slack':
+    'Oznámenia servera cez Slack',
+  'lumen.settingsSearch.title.admin-notifications-telegram':
+    'Oznámenia servera cez Telegram',
+  'lumen.settingsSearch.title.admin-notifications-pushbullet':
+    'Oznámenia servera cez Pushbullet',
+  'lumen.settingsSearch.title.admin-notifications-pushover':
+    'Oznámenia servera cez Pushover',
+  'lumen.settingsSearch.title.admin-notifications-gotify':
+    'Oznámenia servera cez Gotify',
+  'lumen.settingsSearch.title.admin-notifications-ntfy':
+    'Oznámenia servera cez ntfy',
+  'lumen.settingsSearch.title.admin-notifications-webhook':
+    'Oznámenia servera cez webhook',
+  'lumen.settingsSearch.title.admin-notifications-webpush':
+    'Oznámenia servera cez Web Push',
+  'lumen.settingsSearch.help.you-my-profile':
+    'Pozrite si profil svojej domácnosti, limity žiadostí a nedávne prehrávania.',
+  'lumen.settingsSearch.help.you-account-settings':
+    'Otvorte stránku s úplným profilom účtu a nastaveniami jazyka, priečinkov žiadostí a hesla.',
+  'lumen.settingsSearch.help.you-display-name':
+    'Zmeňte meno, ktoré sa zobrazuje vo vašom profile a pri vašich žiadostiach.',
+  'lumen.settingsSearch.help.you-email':
+    'Aktualizujte e-mailovú adresu priradenú k vášmu miestnemu účtu.',
+  'lumen.settingsSearch.help.you-theme':
+    'Vyberte pre Lumen tmavý alebo svetlý motív, prípadne použite motív zariadenia.',
+  'lumen.settingsSearch.help.you-card-title-view':
+    'Vyberte, či sa názvy na kartách s plagátmi zobrazia vždy alebo len po prejdení kurzorom.',
+  'lumen.settingsSearch.help.you-display-language':
+    'Vyberte jazyk ponúk, tlačidiel a hlásení v aplikácii Lumen.',
+  'lumen.settingsSearch.help.you-metadata-language':
+    'Zmeňte kód jazyka metadát používaný pre opisy médií.',
+  'lumen.settingsSearch.help.you-regional-format':
+    'Zadajte dvojpísmenový kód krajiny pre formát dátumov a čísel vo svojom profile.',
+  'lumen.settingsSearch.help.you-discover-region':
+    'V sekcii Objavovať filtrujte riadky podľa toho, v ktorej krajine alebo regióne tituly vyšli.',
+  'lumen.settingsSearch.help.you-streaming-region':
+    'Vyberte krajinu, pre ktorú sa má zobrazovať dostupnosť titulov v streamovacích službách.',
+  'lumen.settingsSearch.help.you-discover-language':
+    'V sekcii Objavovať filtrujte tituly podľa pôvodného jazyka hovoreného slova.',
+  'lumen.settingsSearch.help.you-preferred-language-all':
+    'Nastavte predvolený preferovaný jazyk názvov a opisov.',
+  'lumen.settingsSearch.help.you-preferred-language-overrides':
+    'Zmeňte preferovaný jazyk metadát samostatne pre filmy, seriály, hudbu alebo knihy.',
+  'lumen.settingsSearch.help.you-card-titles-detail':
+    'Nastavte zobrazovanie názvov na plagátoch samostatne pre filmy, seriály, albumy a knihy.',
+  'lumen.settingsSearch.help.you-book-home-sections':
+    'Vyberte, ktoré riadky s knihami a audioknihami sa zobrazia v sekcii Objavovať, a upravte ich poradie.',
+  'lumen.settingsSearch.help.you-discover-rows':
+    'Zobrazte alebo skryte jednotlivé riadky na úvodnej obrazovke sekcie Objavovať.',
+  'lumen.settingsSearch.help.you-reset-preferences':
+    'Obnovte predvolené nastavenia motívu, prehrávania, podávania žiadostí a riadkov v sekcii Objavovať.',
+  'lumen.settingsSearch.help.you-advanced-theme-overrides':
+    'Upravte farby jednotlivých CSS tokenov motívu alebo použite vstavanú predvoľbu motívu.',
+  'lumen.settingsSearch.help.you-quick-request':
+    'Zobrazte tlačidlo na rýchlu žiadosť priamo na plagátoch, aby ste nemuseli otvárať podrobnosti titulu.',
+  'lumen.settingsSearch.help.you-whole-series':
+    'Predvolene žiadajte o všetky série seriálu bez toho, aby ste ich museli vyberať ručne.',
+  'lumen.settingsSearch.help.you-narrator-choice':
+    'Pri žiadosti o audioknihu sa zobrazí výzva na výber preferovaného interpreta.',
+  'lumen.settingsSearch.help.you-request-options':
+    'Pri rýchlej žiadosti sa zobrazí výzva na výber servera, profilu kvality a koreňového priečinka.',
+  'lumen.settingsSearch.help.you-show-books':
+    'Zahrňte knihy a audioknihy do sekcie Objavovať aj do vyhľadávania v aplikácii Lumen.',
+  'lumen.settingsSearch.help.you-request-limits':
+    'Zistite, koľko žiadostí o filmy, seriály a knihy môžete ešte podať v aktuálnom období.',
+  'lumen.settingsSearch.help.you-streaming-subscriptions':
+    'Vyberte streamovacie služby, ktoré si už predplácate, aby sa zohľadnili v pravidlách dostupnosti žiadostí.',
+  'lumen.settingsSearch.help.you-request-root-folders':
+    'Vyberte preferovaný cieľový koreňový priečinok pre každú mediálnu službu.',
+  'lumen.settingsSearch.help.you-import-lists':
+    'Prepojte zoznamy na sledovanie z IMDb, poličky z Goodreads alebo zoznamy z Hardcover, aby sa o tituly žiadalo automaticky.',
+  'lumen.settingsSearch.help.you-watchlist-sync':
+    'Automaticky žiadajte o filmy, seriály, hudbu, knihy, komiksy alebo časopisy, ktoré pridáte do zoznamov na sledovanie.',
+  'lumen.settingsSearch.help.you-tv-watch-gate':
+    'Nastavte, či pred sledovaním ďalšej série musíte dopozerať predchádzajúce série.',
+  'lumen.settingsSearch.help.you-tv-episode-queue':
+    'Nastavte, koľko nasledujúcich epizód sa pri sledovaní seriálu automaticky udržiava vo fronte prehrávania.',
+  'lumen.settingsSearch.help.you-notifications':
+    'Vyberte, ktoré osobné upozornenia chcete dostávať, a nastavte spôsob ich doručovania.',
+  'lumen.settingsSearch.help.you-notification-email':
+    'Vyberte, pri ktorých udalostiach týkajúcich sa žiadostí a médií sa odošle e-mailové upozornenie.',
+  'lumen.settingsSearch.help.you-notification-openpgp':
+    'Pridajte verejný kľúč OpenPGP na šifrovanie odosielaných e-mailových upozornení.',
+  'lumen.settingsSearch.help.you-notification-discord':
+    'Nastavte zmienky pomocou svojho používateľského ID v službe Discord a vyberte udalosti, na ktoré chcete dostávať upozornenia.',
+  'lumen.settingsSearch.help.you-notification-telegram':
+    'Prepojte svoje ID chatu v Telegrame a vyberte, ktoré upozornenia chcete dostávať.',
+  'lumen.settingsSearch.help.you-notification-pushbullet':
+    'Zadajte prístupový token služby Pushbullet a vyberte udalosti, na ktoré chcete dostávať upozornenia.',
+  'lumen.settingsSearch.help.you-notification-pushover':
+    'Nastavte kľúče služby Pushover, zvuk upozornení a udalosti, pri ktorých sa majú odosielať.',
+  'lumen.settingsSearch.help.you-notification-webpush':
+    'Zapnite upozornenia Web Push v tomto prehliadači a spravujte zariadenia, ktoré ich dostávajú.',
+  'lumen.settingsSearch.help.you-linked-accounts':
+    'Zobrazte alebo odpojte externých poskytovateľov a účty mediálnych serverov prepojené na prihlasovanie.',
+  'lumen.settingsSearch.help.you-link-media-server':
+    'Prepojte s týmto profilom svoj účet Plex alebo Jellyfin na jednotné prihlásenie.',
+  'lumen.settingsSearch.help.you-link-identity-provider':
+    'Prepojte svoj účet s poskytovateľom identity cez OpenID Connect.',
+  'lumen.settingsSearch.help.you-tracking-accounts':
+    'Prepojte Trakt, AniList alebo Simkl a synchronizujte históriu sledovania a hodnotenia zo sekcie Objavovať.',
+  'lumen.settingsSearch.help.you-music-player':
+    'Vyberte aplikáciu, ktorá sa otvorí, keď pri skladbe alebo albume stlačíte Prehrať.',
+  'lumen.settingsSearch.help.you-music-previews':
+    'Povoľte krátke zvukové ukážky pred vyžiadaním hudobných albumov.',
+  'lumen.settingsSearch.help.you-library-tools':
+    'Rýchle odkazy na sekcie Moje médiá, Zoznam na pozretie, Kalendár, Stiahnuté súbory a Problémy.',
+  'lumen.settingsSearch.help.you-password':
+    'Nastavte alebo zmeňte heslo na lokálne prihlásenie do SeerrNG.',
+  'lumen.settingsSearch.help.you-client-tokens':
+    'Vytvorte osobné tokeny API s obmedzenými oprávneniami pre doplnkové aplikácie alebo skripty.',
+  'lumen.settingsSearch.help.you-saved-client-tokens':
+    'Skontrolujte aktívne tokeny klientov a zrušte platnosť tých, ktorým už nedôverujete.',
+  'lumen.settingsSearch.help.you-permissions-view':
+    'Pozrite si oprávnenia, ktoré vášmu účtu pridelil správca.',
+  'lumen.settingsSearch.help.you-maturity-controls':
+    'Nastavte pre tento účet obmedzenia podľa vekového hodnotenia a prístup k obsahu pre dospelých.',
+  'lumen.settingsSearch.help.you-media-server-info':
+    'Pozrite sa, ktorá inštancia mediálneho servera je nastavená pre váš účet.',
+  'lumen.settingsSearch.help.admin-setup-guide':
+    'Prejdite krok za krokom úvodným nastavením mediálneho servera, knižnice, klienta na sťahovanie a služieb.',
+  'lumen.settingsSearch.help.admin-general':
+    'Nastavte názov inštancie, verejnú URL adresu, spôsoby prihlásenia a predvolené nastavenia rozhrania.',
+  'lumen.settingsSearch.help.admin-application-title':
+    'Nastavte názov servera, ktorý sa zobrazuje v názvoch stránok, e-mailoch a hlavičkách.',
+  'lumen.settingsSearch.help.admin-application-url':
+    'Nastavte verejnú základnú URL adresu, ktorá sa používa v e-mailoch, pozvánkach a odkazoch v upozorneniach.',
+  'lumen.settingsSearch.help.admin-youtube-url':
+    'Presmerujte odkazy na upútavky cez URL adresu rozhrania Invidious alebo YouTube, ktoré prevádzkujete na vlastnom serveri.',
+  'lumen.settingsSearch.help.admin-default-interface':
+    'Vyberte, či sa návštevníkom zobrazí plné rozhranie SeerrNG, vstavané rozhranie Lumen alebo samostatné rozhranie Lumen.',
+  'lumen.settingsSearch.help.admin-enforce-default-frontend':
+    'Presmerujte všetkých návštevníkov na nastavené predvolené rozhranie bez možnosti prepnúť na iné.',
+  'lumen.settingsSearch.help.admin-lock-lumen-non-admins':
+    'Presmerujte neprihlásených návštevníkov a používateľov bez oprávnení správcu zo stránok klasického SeerrNG do vstavaného rozhrania Lumen a skryte odkazy na SeerrNG na prihlasovacej stránke.',
+  'lumen.settingsSearch.help.admin-other-users-availability':
+    'Určte, či členovia uvidia dostupnosť titulov, o ktoré požiadali iné účty.',
+  'lumen.settingsSearch.help.admin-cache-images':
+    'Načítavajte plagáty a avatary z TMDB cez server SeerrNG a ukladajte ich do jeho lokálnej vyrovnávacej pamäte.',
+  'lumen.settingsSearch.help.admin-version-check':
+    'Pravidelne kontrolujte, či na GitHube nevyšla novšia verzia SeerrNG.',
+  'lumen.settingsSearch.help.admin-api-key':
+    'Zobrazte, skopírujte alebo znova vygenerujte kľúč API, ktorý automatizačné nástroje používajú pre celý server.',
+  'lumen.settingsSearch.help.admin-spotify-import':
+    'Nastavte prihlasovacie údaje klienta Spotify, aby používatelia mohli importovať zoznamy skladieb a albumy zo Spotify.',
+  'lumen.settingsSearch.help.admin-download-path-mappings':
+    'Priraďte vzdialené cesty ku knižniciam v službách Radarr, Sonarr, Lidarr alebo Bookshelf k lokálne pripojeným úložiskám určeným len na čítanie.',
+  'lumen.settingsSearch.help.admin-users':
+    'Prezerajte si účty, upravujte oprávnenia, kvóty a kategórie jednotlivých používateľov alebo používateľov odstráňte.',
+  'lumen.settingsSearch.help.admin-user-actions':
+    'Importujte používateľov priamo z mediálneho servera alebo vytvorte lokálne účty s e-mailom a heslom.',
+  'lumen.settingsSearch.help.admin-default-permissions':
+    'Nastavte predvolenú masku oprávnení pre novovytvorené alebo importované používateľské účty.',
+  'lumen.settingsSearch.help.admin-local-login':
+    'Umožnite používateľom prihlásiť sa e-mailom alebo používateľským menom a heslom do SeerrNG.',
+  'lumen.settingsSearch.help.admin-media-server-login':
+    'Povoľte prihlásenie pomocou prihlasovacích údajov zo služieb Plex, Jellyfin alebo Emby.',
+  'lumen.settingsSearch.help.admin-new-plex-login':
+    'Automaticky vytvorte účty priateľom zo servera Plex pri ich prvom prihlásení.',
+  'lumen.settingsSearch.help.admin-jellyfin-quick-connect':
+    'Vyžadujte, aby sa používatelia Jellyfin prihlasovali kódmi Quick Connect namiesto hesiel.',
+  'lumen.settingsSearch.help.admin-restrict-admin-signin':
+    'Obmedzte prihlasovanie správcov na dôveryhodné podsiete LAN alebo rozsahy VPN vo formáte CIDR.',
+  'lumen.settingsSearch.help.admin-allowed-admin-networks':
+    'Zadajte IP adresy a rozsahy CIDR, z ktorých sa správcovia môžu prihlasovať.',
+  'lumen.settingsSearch.help.admin-age-gate':
+    'Na strane servera skryte pred účtami s obmedzeniami obsah pre dospelých a tituly s vyšším vekovým hodnotením.',
+  'lumen.settingsSearch.help.admin-age-gate-default':
+    'Automaticky uplatňujte vekové obmedzenia na účty, pre ktoré nie je výslovne nastavená výnimka.',
+  'lumen.settingsSearch.help.admin-age-gate-country':
+    'Vyberte krajinu, podľa ktorej klasifikačného orgánu sa určí veková vhodnosť filmov a seriálov.',
+  'lumen.settingsSearch.help.admin-request-defaults':
+    'Nastavte všeobecné pravidlá pre žiadosti o obsah v 4K, jednotlivé sezóny, špeciálne epizódy a žiadosti podmienené dopozeraním predchádzajúcej sezóny.',
+  'lumen.settingsSearch.help.admin-4k-requests':
+    'Povoľte alebo zakážte žiadosti o filmy a seriály v 4K v celej inštancii.',
+  'lumen.settingsSearch.help.admin-partial-requests':
+    'Umožnite používateľom požiadať o jednotlivé sezóny namiesto celého seriálu.',
+  'lumen.settingsSearch.help.admin-special-episodes':
+    'Povoľte žiadosti o špeciálne epizódy zo sezóny 0 popri bežných sezónach seriálov.',
+  'lumen.settingsSearch.help.admin-track-episode-availability':
+    'Sledujte dostupnosť jednotlivých epizód podľa údajov synchronizovaných z mediálneho servera.',
+  'lumen.settingsSearch.help.admin-tv-watch-gate-global':
+    'Používatelia môžu požiadať o ďalšie sezóny seriálu až po dopozeraní predchádzajúcej sezóny.',
+  'lumen.settingsSearch.help.admin-person-bulk-requests':
+    'Umožnite požiadať o všetky filmy z filmografie jednej osoby naraz.',
+  'lumen.settingsSearch.help.admin-default-quotas':
+    'Nastavte pre celú inštanciu limity žiadostí a dĺžku posuvného obdobia v dňoch podľa typu médií.',
+  'lumen.settingsSearch.help.admin-available-categories':
+    'Zapnite alebo vypnite pre celú inštanciu kategórie Filmy, Seriály, Hudba, Knihy, Komiksy, Časopisy, Pre dospelých alebo Softvér.',
+  'lumen.settingsSearch.help.admin-default-user-categories':
+    'Vyberte, ktoré kategórie médií budú predvolene zapnuté pre nových používateľov.',
+  'lumen.settingsSearch.help.admin-override-rules':
+    'Smerujte žiadosti, ktoré spĺňajú pravidlá, do konkrétnych profilov a priečinkov v službách Radarr, Sonarr, Lidarr alebo Bookshelf.',
+  'lumen.settingsSearch.help.admin-media-libraries':
+    'Nastavte pripojenie k serverom Plex, Jellyfin alebo Emby a vyberte knižnice, ktoré sa majú kontrolovať.',
+  'lumen.settingsSearch.help.admin-full-library-scan':
+    'Spustite alebo zrušte úplnú kontrolu dostupnosti vo všetkých povolených knižniciach mediálnych serverov.',
+  'lumen.settingsSearch.help.admin-jellystat':
+    'Pripojte Jellystat na zobrazenie štatistík prehrávania a histórie sledovania zo serverov Jellyfin a Emby.',
+  'lumen.settingsSearch.help.admin-navidrome':
+    'Pripojte Navidrome na synchronizáciu dostupnosti hudby v knižnici a údajov o prehrávaní.',
+  'lumen.settingsSearch.help.admin-audiobookshelf':
+    'Pripojte Audiobookshelf na synchronizáciu knižnice kníh a audiokníh a získavanie odkazov na prehrávanie.',
+  'lumen.settingsSearch.help.admin-kavita':
+    'Pripojte Kavita na synchronizáciu kníh, mangy, komiksov a časopisov vo vašej knižnici.',
+  'lumen.settingsSearch.help.admin-readmeabook':
+    'Pripojte ReadMeABook, aby ste mohli sledovať dostupnosť audiokníh alebo o ne požiadať.',
+  'lumen.settingsSearch.help.admin-reader-delivery':
+    'Pripojte inštancie čítačiek Grimmory alebo Bookorbit a spravujte poličky čítačiek Kobo alebo OPDS.',
+  'lumen.settingsSearch.help.admin-managed-shelves':
+    'Skontrolujte a odstráňte spravované kolekcie Kobo a poličky na doručovanie do elektronických čítačiek.',
+  'lumen.settingsSearch.help.admin-library-migration':
+    'Pozrite si náhľad presunu súborov kníh alebo audiokníh medzi koreňovými priečinkami BookshelfNG a bezpečne ich presuňte.',
+  'lumen.settingsSearch.help.admin-radarr':
+    'Nastavte inštancie Radarr na automatizáciu pridávania filmov v bežnom rozlíšení aj v 4K.',
+  'lumen.settingsSearch.help.admin-sonarr':
+    'Nastavte inštancie Sonarr na automatizáciu pridávania seriálov a anime.',
+  'lumen.settingsSearch.help.admin-lidarr':
+    'Nastavte inštancie Lidarr na automatizáciu pridávania albumov a ďalšej hudby.',
+  'lumen.settingsSearch.help.admin-aurral':
+    'Nastavte pripojenia k službe Aurral pre hudobné skladby, zoznamy skladieb a prehrávanie v prehliadači.',
+  'lumen.settingsSearch.help.admin-books':
+    'Nastavte služby BookshelfNG, Readarr, Bindery alebo Bookorbit na spracovanie žiadostí o knihy a audioknihy.',
+  'lumen.settingsSearch.help.admin-lazylibrarian':
+    'Nastavte inštancie LazyLibrarian na automatizované spracovanie žiadostí o e-knihy a audioknihy.',
+  'lumen.settingsSearch.help.admin-mylar':
+    'Nastavte služby Mylar3 pre jednotlivé čísla a série komiksov.',
+  'lumen.settingsSearch.help.admin-kapowarr':
+    'Nastavte služby Kapowarr pre zbierky digitálnych komiksov.',
+  'lumen.settingsSearch.help.admin-backissue':
+    'Nastavte inštancie BackIssue pre jednotlivé čísla komiksov a časopisov.',
+  'lumen.settingsSearch.help.admin-whisparr':
+    'Nastavte služby Whisparr v3 na spracovanie žiadostí o médiá z kategórie Pre dospelých.',
+  'lumen.settingsSearch.help.admin-sportarr':
+    'Nastavte pripojenia k službe Sportarr pre športové podujatia a automatické nahrávanie.',
+  'lumen.settingsSearch.help.admin-tunerr':
+    'Pripojte Tunerr na načítavanie TV programu pre živé vysielanie, párovanie kanálov a synchronizáciu programu so službou Sportarr.',
+  'lumen.settingsSearch.help.admin-soulseek':
+    'Nastavte integráciu so službou Soulseek na získavanie hudby.',
+  'lumen.settingsSearch.help.admin-software-acquisition':
+    'Nastavte služby Romarr a Questarr, katalógy pre emuláciu a prihlasovacie údaje na import knižnice zo služby Steam.',
+  'lumen.settingsSearch.help.admin-recognition':
+    'Zapnite zdieľanie na vytváranie žiadostí, lokálne rozpoznávanie textu pomocou OCR a identifikáciu titulov z nahratých snímok obrazovky pomocou obrazovej AI.',
+  'lumen.settingsSearch.help.admin-swipe':
+    'Zapnite režim odporúčaní Potiahnutie a nastavte modely odporúčaní od Anthropic alebo OpenAI.',
+  'lumen.settingsSearch.help.admin-prowlarr':
+    'Pripojte Prowlarr na interaktívne vyhľadávanie v indexeroch, mapovanie kategórií a diagnostiku indexerov.',
+  'lumen.settingsSearch.help.admin-prowlarr-search-limits':
+    'Obmedzte počet vyhľadávaní v indexeroch Prowlarr na používateľa za minútu.',
+  'lumen.settingsSearch.help.admin-download-clients':
+    'Pripojte qBittorrent, Transmission, Deluge, rTorrent, SABnzbd alebo TorrentNG na sledovanie stavu sťahovania v reálnom čase.',
+  'lumen.settingsSearch.help.admin-download-refresh':
+    'Nastavte, ako často má SeerrNG zisťovať priebeh sťahovania v pripojených klientoch.',
+  'lumen.settingsSearch.help.admin-connection-hosts':
+    'Uložte názvy hostiteľov a IP adresy na opakované použitie v adresách URL interných služieb v Dockeri alebo lokálnej sieti.',
+  'lumen.settingsSearch.help.admin-discovery-credentials':
+    'Nastavte serverové prístupové údaje k API pre integrácie so službami Trakt, AniList a Simkl.',
+  'lumen.settingsSearch.help.admin-discovery-regions':
+    'Nastavte predvolené regióny pre sekciu Objavovať a streamovanie a vyberte, ktoré žánre alebo regióny sa majú zobrazovať.',
+  'lumen.settingsSearch.help.admin-automatic-blocklist':
+    'V sekcii Objavovať automaticky skryte tituly, ktoré zodpovedajú blokovaným značkám alebo žánrom TMDB.',
+  'lumen.settingsSearch.help.admin-streaming-policy':
+    'Zablokujte žiadosť alebo upozornite používateľa, ak je požadovaný titul už dostupný v niektorej z jeho streamovacích služieb.',
+  'lumen.settingsSearch.help.admin-curated-packs':
+    'Zverejnite alebo odstráňte zdieľané balíky JSON, ktoré opravujú párovanie titulov medzi zdrojmi v sekcii Objavovať.',
+  'lumen.settingsSearch.help.admin-metadata-video':
+    'Vyberte, či sa majú metadáta seriálov a anime získavať z TMDB alebo TheTVDB.',
+  'lumen.settingsSearch.help.admin-metadata-music':
+    'Nastavte počet súbežných požiadaviek a počet požiadaviek za sekundu pre MusicBrainz a Cover Art Archive.',
+  'lumen.settingsSearch.help.admin-metadata-books':
+    'Povoľte žiadosti o knihy len pre overené vydania v jazykoch určených trojpísmenovými kódmi.',
+  'lumen.settingsSearch.help.admin-metadata-credentials':
+    'Zadajte voliteľné tokeny API alebo kontaktné údaje pre TVDB, MusicBrainz a Cover Art Archive.',
+  'lumen.settingsSearch.help.admin-member-experience':
+    'Nastavte značku inštancie, predvolené nastavenia členov, ich uzamknutie a viditeľnosť stránky Vy.',
+  'lumen.settingsSearch.help.admin-lumen-signin-server':
+    'Upravte názov produktu mediálneho servera, rozloženie prihlasovacích tlačidiel a súvisiace odkazy.',
+  'lumen.settingsSearch.help.admin-lumen-login-full-seerr':
+    'Na prihlasovacej stránke zobrazí tlačidlo, ktoré otvorí plné rozhranie SeerrNG. Ak chcete, aby používatelia zostali v Lumene, túto možnosť vypnite.',
+  'lumen.settingsSearch.help.admin-lumen-branding':
+    'Nastavte názov značky Lumen, nahrajte vlastné logo a ikonu karty a vyberte orámovanie loga.',
+  'lumen.settingsSearch.help.admin-lumen-defaults':
+    'Nastavte predvolený motív a predvolené prepínače žiadostí pre všetkých alebo nastavenia uzamknite, aby ich členovia nemohli meniť.',
+  'lumen.settingsSearch.help.admin-lumen-discover-rows':
+    'Nastavte predvolenú viditeľnosť a uzamknutie riadkov v sekcii Objavovať pre účty členov.',
+  'lumen.settingsSearch.help.admin-lumen-music-apps':
+    'Vyberte, ktoré hudobné prehrávače (Plex, Aurral, Hearth) členovia uvidia a ktorý bude predvolený.',
+  'lumen.settingsSearch.help.admin-lumen-you-page':
+    'Skryte jednotlivé sekcie alebo celú stránku Vy pred členmi bez oprávnení správcu.',
+  'lumen.settingsSearch.help.admin-lumen-config-json':
+    'Uložte zmeny pre všetkých, skopírujte alebo stiahnite súbor lumen-config.json alebo importujte existujúci konfiguračný súbor.',
+  'lumen.settingsSearch.help.admin-notifications-email':
+    'Nastavte globálnu konfiguráciu SMTP, identitu odosielateľa, šifrovanie a podpisovanie pomocou PGP pre e-mailové upozornenia.',
+  'lumen.settingsSearch.help.admin-notifications-discord':
+    'Zadajte URL webhooku Discordu a vyberte udalosti servera, ktoré sa majú zverejňovať.',
+  'lumen.settingsSearch.help.admin-notifications-slack':
+    'Zadajte URL webhooku Slacku a nastavte interaktívne alebo informačné upozornenia v kanáli.',
+  'lumen.settingsSearch.help.admin-notifications-telegram':
+    'Zadajte token bota Telegramu a ID chatu pre automatické upozornenia zo servera.',
+  'lumen.settingsSearch.help.admin-notifications-pushbullet':
+    'Nastavte prístupový token a značku kanála Pushbullet pre celý server.',
+  'lumen.settingsSearch.help.admin-notifications-pushover':
+    'Nastavte aplikačný a používateľský kľúč Pushover pre mobilné upozornenia push.',
+  'lumen.settingsSearch.help.admin-notifications-gotify':
+    'Zadajte URL vlastného servera Gotify a token aplikácie.',
+  'lumen.settingsSearch.help.admin-notifications-ntfy':
+    'Odosielajte upozornenia na zadanú URL servera ntfy a do vybranej témy s voliteľným overením totožnosti.',
+  'lumen.settingsSearch.help.admin-notifications-webhook':
+    'Odosielajte vlastné údaje vo formáte JSON na koncový bod webhooku HTTP s vlastnými hlavičkami.',
+  'lumen.settingsSearch.help.admin-notifications-webpush':
+    'Povoľte upozornenia Web Push v prehliadači pre používateľov celej inštancie.',
+  'lumen.settingsSearch.help.admin-network':
+    'Nastavte ochranu CSRF, uprednostňovanie IPv4, dôveryhodné proxy servery, časové limity, odchádzajúci proxy server a HTTPS.',
+  'lumen.settingsSearch.help.admin-csrf-protection':
+    'Pri používaní HTTPS odmietajte požiadavky prehliadača z iných webov, ktoré menia stav.',
+  'lumen.settingsSearch.help.admin-force-ipv4':
+    'Pri pripájaní k externým službám prekladajte adresy IPv4 pred adresami IPv6.',
+  'lumen.settingsSearch.help.admin-trust-proxy':
+    'Používajte preposlané hlavičky klienta, keď je SeerrNG za proxy serverom nginx, Caddy alebo Traefik.',
+  'lumen.settingsSearch.help.admin-api-timeout':
+    'Nastavte, koľko sekúnd má SeerrNG najviac čakať na odpoveď externého API.',
+  'lumen.settingsSearch.help.admin-dns-cache-settings':
+    'Zapnite ukladanie záznamov DNS do vyrovnávacej pamäte a upravte minimálnu alebo maximálnu platnosť záznamov (TTL).',
+  'lumen.settingsSearch.help.admin-outbound-proxy':
+    'Smerujte odchádzajúcu prevádzku služieb cez HTTP a HTTPS prostredníctvom proxy servera HTTP alebo SOCKS.',
+  'lumen.settingsSearch.help.admin-proxy-password':
+    'Zmeňte alebo odstráňte heslo na overenie prístupu k odchádzajúcemu proxy serveru.',
+  'lumen.settingsSearch.help.admin-proxy-bypass':
+    'Vynechajte odchádzajúci proxy server pri spojeniach s lokálnymi podsieťami alebo uvedenými názvami hostiteľov.',
+  'lumen.settingsSearch.help.admin-https-tls':
+    'Zapnite HTTPS priamo na serveri SeerrNG s certifikátom podpísaným vlastným kľúčom alebo s vlastným certifikátom.',
+  'lumen.settingsSearch.help.admin-jobs':
+    'Skontrolujte plány cron, spustite úlohy ručne, pozastavte ich alebo zrušte prebiehajúce úlohy na pozadí.',
+  'lumen.settingsSearch.help.admin-logs':
+    'Vyhľadávajte v živých denníkoch servera, filtrujte záznamy podľa závažnosti a kopírujte ich.',
+  'lumen.settingsSearch.help.admin-caches':
+    'Sledujte úspešnosť vyhľadávania odpovedí API vo vyrovnávacej pamäti a vyprázdňujte jednotlivé vyrovnávacie pamäte.',
+  'lumen.settingsSearch.help.admin-image-caches':
+    'Skontrolujte počet obrázkov TMDB a avatarov vo vyrovnávacej pamäti a miesto, ktoré zaberajú na disku.',
+  'lumen.settingsSearch.help.admin-dns-cache-stats':
+    'Skontrolujte aktuálne štatistiky vyrovnávacej pamäte DNS a podiel dopytov vybavených z pamäte.',
+  'lumen.settingsSearch.help.admin-about':
+    'Skontrolujte verziu servera, stav commitov, časové pásmo, poznámky k vydaniu a informácie o autorstve.',
+  'lumen.adminSettings.lockNonAdminsTitle':
+    'Ponechať používateľov bez práv správcu v Lumene',
+  'lumen.adminSettings.lockNonAdminsHelp':
+    'Neprihlásených návštevníkov a používateľov bez práv správcu presmeruje z klasických stránok SeerrNG do integrovaného Lumenu a na prihlasovacej stránke skryje odkazy na SeerrNG.',
+  'lumen.adminSettings.generalSettingsLink': 'Všeobecné nastavenia',
+  'lumen.adminSettings.signInMethodsTitle': 'Spôsoby prihlásenia',
+  'lumen.adminSettings.signInMethodsHelp':
+    'Spôsoby prihlásenia (iba cez Plex, lokálne a cez OpenID) sa konfigurujú v nastaveniach prihlásenia.',
+  'lumen.adminSettings.signInMethodsLink': 'Spôsoby prihlásenia',
+  'lumen.settingsSearch.help.admin-lumen-lock-non-admins':
+    'Neprihlásených návštevníkov a používateľov bez práv správcu presmeruje z klasických stránok SeerrNG do integrovaného Lumenu a na prihlasovacej stránke skryje odkazy na SeerrNG.',
+  'lumen.settingsSearch.help.admin-lumen-signin-methods':
+    'Spôsoby prihlásenia (iba cez Plex, lokálne a cez OpenID) sa konfigurujú v nastaveniach prihlásenia.',
+  'lumen.experience.template.simple.name': 'Jednoduché',
+  'lumen.experience.template.simple.description':
+    'Objavovať, vyhľadávanie, Žiadosti a základné nastavenia v sekcii Vy. Skryje pokročilé nástroje, ponuky výberu, vyskakovacie okná s hodnoteniami a ďalšie sekcie.',
+  'lumen.experience.template.standard.name': 'Štandardné',
+  'lumen.experience.template.standard.description':
+    'Zachováva predvolené správanie Lumenu, umožňuje osobné prispôsobenie a nepridáva žiadne obmedzenia.',
+  'lumen.experience.template.full.name': 'Úplné',
+  'lumen.experience.template.full.description':
+    'Zobrazí všetky katalógy, pásy s obsahom v sekcii Objavovať, ponuky výberu a časti sekcie Vy, ku ktorým má účet prístup.',
+  'lumen.experience.menu.discoverHelp':
+    'Hlavný prehľad na domovskej stránke s tematickými výbermi a odporúčaniami.',
+  'lumen.experience.menu.searchHelp':
+    'Vyhľadávacie pole, karta vyhľadávania v telefónoch a stránka /search.',
+  'lumen.experience.menu.moviesHelp':
+    'Položka Prehliadať filmy v bočnom paneli a filter v sekcii Objavovať.',
+  'lumen.experience.menu.seriesHelp':
+    'Položka Prehliadať seriály v bočnom paneli a filter v sekcii Objavovať.',
+  'lumen.experience.menu.booksHelp':
+    'Kategória Knihy v navigácii, v sekcii Objavovať a vo vyhľadávaní.',
+  'lumen.experience.menu.audiobooksHelp':
+    'Kategória Audioknihy v navigácii, v sekcii Objavovať a vo vyhľadávaní.',
+  'lumen.experience.menu.musicHelp':
+    'Katalóg hudby a stránky so žiadosťami o hudbu.',
+  'lumen.experience.menu.podcastsHelp':
+    'Katalóg podcastov a stránky so žiadosťami o podcasty.',
+  'lumen.experience.menu.comicsHelp':
+    'Katalóg komiksov a stránky so žiadosťami o komiksy.',
+  'lumen.experience.menu.magazinesHelp':
+    'Katalóg časopisov a stránky so žiadosťami o časopisy.',
+  'lumen.experience.menu.gamesHelp':
+    'Katalóg hier, vyhľadávač hier a sekcia Moje hry.',
+  'lumen.experience.menu.softwareHelp':
+    'Možnosť požiadať o softvér v sekcii Hry.',
+  'lumen.experience.menu.patchesHelp':
+    'Sekcia s prekladmi ROM a fanúšikovskými úpravami hier.',
+  'lumen.experience.menu.sportsHelp':
+    'Katalóg športových podujatí a žiadosti o ne.',
+  'lumen.experience.menu.adultHelp':
+    'Kategória Pre dospelých (vyžaduje aj príslušné oprávnenie účtu).',
+  'lumen.experience.menu.bookRecommendationsHelp':
+    'Stránka s personalizovanými odporúčaniami kníh od AI alebo podľa podobnosti.',
+  'lumen.experience.menu.collectorPicksHelp':
+    'Hudobné albumy vybrané komunitou.',
+  'lumen.experience.menu.shareHelp':
+    'Vložte odkaz alebo hash súboru a vyhľadajte zodpovedajúce médium.',
+  'lumen.experience.menu.requestsHelp':
+    'Karta s doručenými žiadosťami a položka Žiadosti v bočnom paneli.',
+  'lumen.experience.menu.followingHelp':
+    'Sledovaní umelci a autori a upozornenia na pripravované vydania.',
+  'lumen.experience.menu.downloadsHelp':
+    'Front aktívnych sťahovaní (vyžaduje aj príslušné oprávnenie).',
+  'lumen.experience.menu.indexerSearchHelp':
+    'Priame vyhľadávanie vydaní (vyžaduje aj príslušné oprávnenie).',
+  'lumen.experience.menu.issuesHelp':
+    'Zoznam nahlásených problémov s prehrávaním a súbormi.',
+  'lumen.experience.menu.blocklistHelp':
+    'Zoznam skrytých titulov (vyžaduje aj príslušné oprávnenie).',
+  'lumen.experience.menu.watchlistHelp':
+    'Stránka s titulmi zo synchronizovaného zoznamu na pozretie.',
+  'lumen.experience.menu.myMediaHelp':
+    'Prehliadajte obsah, ktorý už máte v knižnici médií.',
+  'lumen.experience.menu.swipeHelp':
+    'Karty na rýchly výber filmov a seriálov potiahnutím.',
+  'lumen.experience.menu.watchSessionsHelp':
+    'Hlasovanie domácnosti pri spoločných reláciách sledovania.',
+  'lumen.experience.menu.recordingsHelp':
+    'Záznamy DVR z televízneho vysielania, ak je živá TV nastavená.',
+  'lumen.experience.menu.calendarHelp':
+    'Kalendár nadchádzajúcich epizód a vydaní.',
+  'lumen.experience.menu.comingSoonHelp':
+    'Samostatná stránka Už čoskoro v bočnom paneli.',
+  'lumen.experience.menu.providersHelp':
+    'Prehliadanie katalógu podľa streamovacej služby.',
+  'lumen.experience.menu.youHelp':
+    'Centrum osobných nastavení (po skrytí avatar otvorí Môj profil).',
+  'lumen.experience.area.menu': 'Ponuka',
+  'lumen.experience.area.discover': 'Objavovať',
+  'lumen.experience.area.requesting': 'Podávanie žiadostí',
+  'lumen.experience.area.youPage': 'Stránka Vy',
+  'lumen.experience.area.settings': 'Nastavenia',
+  'lumen.experience.membersSee': 'Členovia vidia',
+  'lumen.experience.hidden': 'Skryté',
+  'lumen.experience.changed': 'Zmenené',
+  'lumen.experience.revertChoice': 'Vrátiť zmenu',
+  'lumen.experience.profileName': 'Názov profilu',
+  'lumen.experience.basedOn': 'Podľa šablóny {template}',
+  'lumen.experience.previewAs': 'Zobraziť náhľad ako {name}',
+  'lumen.experience.resetToTemplate': 'Obnoviť podľa šablóny {template}',
+  'lumen.experience.overridesIntro':
+    'Zmeny sa použijú len pre túto osobu a upravia nastavenia profilu {profile}.',
+  'lumen.experience.clearChanges': 'Odstrániť zmeny',
+  'lumen.experience.areasLabel': 'Oblasti používateľského prostredia',
+  'lumen.experience.discover.configuredShelves':
+    'Nastavené sekcie na stránke Objavovať',
+  'lumen.experience.discover.configuredShelvesHelp':
+    'Vlastné riadky na stránke Objavovať, ktoré nastavil správca.',
+  'lumen.experience.discover.bookShelves': 'Sekcie s knihami a audioknihami',
+  'lumen.experience.discover.bookShelvesHelp':
+    'Osobné čitateľské sekcie na stránke Objavovať.',
+  'lumen.experience.discover.ratingsPopover':
+    'Vyskakovacie detaily hodnotení na kartách',
+  'lumen.experience.discover.ratingsPopoverHelp':
+    'Podrobnosti o hodnotení na kartách filmov a seriálov po podržaní kurzora nad odznakom alebo ťuknutí naň.',
+  'lumen.experience.requesting.serverQualityPicker':
+    'Výber servera, kvality a 4K',
+  'lumen.experience.requesting.serverQualityPickerHelp':
+    'Umožní členom s oprávnením vybrať server Radarr, Sonarr alebo Readarr, rozlíšenie 4K alebo HD, profil kvality a koreňový priečinok.',
+  'lumen.experience.requesting.seasonPicker': 'Výber sérií a epizód',
+  'lumen.experience.requesting.seasonPickerHelp':
+    'Pri seriáloch zobrazí začiarkavacie políčka pre jednotlivé série a tlačidlá Vybrať série (ak sú skryté, žiadosť sa týka celého seriálu).',
+  'lumen.experience.requesting.narratorChoice': 'Výber interpreta audioknihy',
+  'lumen.experience.requesting.narratorChoiceHelp':
+    'Pred odoslaním žiadosti o audioknihu vyzve členov, aby si vybrali vydanie podľa interpreta.',
+  'lumen.experience.requesting.quickRequest': 'Rýchla žiadosť z plagátu',
+  'lumen.experience.requesting.quickRequestHelp':
+    'Zobrazí tlačidlá rýchlej žiadosti po podržaní kurzora nad plagátom a na kartách v dotykovom rozhraní.',
+  'lumen.experience.requesting.quickRequestOptions':
+    'Panel možností pri rýchlych žiadostiach',
+  'lumen.experience.requesting.quickRequestOptionsHelp':
+    'Pri rýchlej žiadosti z plagátu ponúkne výber servera a priečinka namiesto použitia predvolených nastavení jedným ťuknutím.',
+  'lumen.experience.youPage.showPage': 'Stránka a karta Vy',
+  'lumen.experience.youPage.showPageHelp':
+    'Ak kartu Vy skryjete, kliknutím na avatar sa otvorí Môj profil.',
+  'lumen.experience.defaultTheme': 'Počiatočný motív',
+  'lumen.experience.defaultThemeHelp':
+    'Používa sa, kým si člen nevyberie vlastný motív.',
+  'lumen.experience.filterSettings': 'Filtrovať osobné nastavenia',
+  'lumen.experience.sectionTitle': 'Profily používateľského prostredia',
+  'lumen.experience.sectionHelp':
+    'Podľa profilu určíte, čo členovia uvidia. Správcovia vidia všetko okrem prípadu, keď používajú Náhľad.',
+  'lumen.experience.backToProfiles':
+    'Späť na profily používateľského prostredia',
+  'lumen.experience.resetDone':
+    'Obnovili sa predvolené nastavenia šablóny {template}.',
+  'lumen.experience.customBase': 'Vlastný',
+  'lumen.experience.onePerson': '1 osoba',
+  'lumen.experience.peopleCount': 'Počet osôb: {count}',
+  'lumen.experience.defaultBadge': 'Predvolený pre všetkých',
+  'lumen.experience.edit': 'Upraviť',
+  'lumen.experience.makeDefault': 'Nastaviť ako predvolený',
+  'lumen.experience.rename': 'Premenovať',
+  'lumen.experience.duplicate': 'Duplikovať',
+  'lumen.experience.copyName': '{name} (kópia)',
+  'lumen.experience.delete': 'Odstrániť',
+  'lumen.experience.templatesHeading': 'Vstavané šablóny',
+  'lumen.experience.templatesHelp':
+    'Šablóny nemôžete upravovať priamo. Použite niektorú ako základ vlastného profilu.',
+  'lumen.experience.useAsStartingPoint': 'Použiť ako základ',
+  'lumen.experience.newFromTemplateTitle': 'Vytvoriť profil',
+  'lumen.experience.renameTitle': 'Premenovať profil',
+  'lumen.experience.duplicateTitle': 'Duplikovať profil',
+  'lumen.experience.newFromTemplateBody':
+    'Nový profil pomenujte tak, aby ste ho na stránke Používatelia ľahko spoznali.',
+  'lumen.experience.renameBody':
+    'Členovia, ktorí už majú tento profil priradený, ho budú používať aj naďalej.',
+  'lumen.experience.duplicateBody':
+    'Vytvorí sa kópia s rovnakými nastaveniami, ktorú môžete upraviť.',
+  'lumen.experience.saveName': 'Uložiť názov',
+  'lumen.experience.createProfile': 'Vytvoriť profil',
+  'lumen.experience.cancel': 'Zrušiť',
+  'lumen.experience.deleteTitle': 'Odstrániť profil {name}?',
+  'lumen.experience.deleteMoveBody':
+    'Profil {name} momentálne používa tento počet osôb: {count}. Najprv vyberte profil, do ktorého ich presuniete.',
+  'lumen.experience.deleteEmptyBody':
+    'Profil {name} sa odstráni z rozhrania Lumen.',
+  'lumen.experience.movePeopleTo': 'Presunúť používateľov do profilu',
+  'lumen.experience.assignmentsSaved':
+    'Nastavenia používateľského prostredia sa aktualizovali.',
+  'lumen.experience.assignmentsSaveFailed':
+    'Nastavenia používateľského prostredia sa nepodarilo uložiť.',
+  'lumen.experience.bulkToolbarAria':
+    'Hromadné priradenie profilov používateľského prostredia',
+  'lumen.experience.selectAll': 'Všetci',
+  'lumen.experience.selectJoinedMonth': 'Pridali sa tento mesiac',
+  'lumen.experience.selectHasChanges': 'So zmenami',
+  'lumen.experience.onProfilePick': 'Podľa profilu',
+  'lumen.experience.selectOnProfileAria':
+    'Rýchlo vybrať používateľov podľa profilu',
+  'lumen.experience.chooseProfile': 'Vybrať profil…',
+  'lumen.experience.onProfileOption': 'S profilom {name}',
+  'lumen.experience.clearSelection': 'Zrušiť výber',
+  'lumen.experience.setProfileAction': 'Nastaviť profil…',
+  'lumen.experience.profilePlusOneChange': '{name} + 1 zmena',
+  'lumen.experience.profilePlusChanges': '{name} + zmeny: {count}',
+  'lumen.experience.selectPerson': 'Vybrať používateľa {name}',
+  'lumen.experience.adminSeesAll': 'Správca · vidí všetko',
+  'lumen.experience.personProfileAria':
+    'Profil používateľského prostredia pre {name}',
+  'lumen.experience.customise': 'Prispôsobiť',
+  'lumen.experience.bulkConfirmOne':
+    'Priradiť profil {profile} 1 používateľovi',
+  'lumen.experience.bulkConfirm':
+    'Priradiť profil {profile} (počet používateľov: {count})',
+  'lumen.experience.bulkTitle': 'Priradiť profil používateľského prostredia',
+  'lumen.experience.bulkBodyOne':
+    'Vyberte profil používateľského prostredia pre 1 vybraného používateľa.',
+  'lumen.experience.bulkBody':
+    'Vyberte profil používateľského prostredia. Počet vybraných používateľov: {count}.',
+  'lumen.experience.targetProfile': 'Profil',
+  'lumen.experience.keepCustomChanges': 'Zachovať vlastné úpravy',
+  'lumen.experience.keepCustomChangesHelp':
+    'Pri prechode na nový profil sa každému používateľovi zachovajú jeho vlastné úpravy jednotlivých nastavení.',
+  'lumen.experience.clearCustomChanges': 'Odstrániť vlastné úpravy',
+  'lumen.experience.clearCustomChangesHelp':
+    'Pre vybraných používateľov sa použijú presne predvolené nastavenia nového profilu bez vlastných úprav.',
+  'lumen.experience.preview.bannerAria':
+    'Ovládanie náhľadu používateľského prostredia',
+  'lumen.experience.preview.banner': 'Náhľad z pohľadu používateľa {name}',
+  'lumen.experience.preview.exit': 'Ukončiť',
+  'lumen.experience.featureHidden':
+    'Váš profil používateľského prostredia túto sekciu skrýva.',
+  'lumen.experience.migrationFailed':
+    'Profily používateľského prostredia sa nepodarilo importovať zo súboru lumen-config.json.',
+  'lumen.experience.loadFailed':
+    'Profily používateľského prostredia sa nepodarilo načítať zo servera. Pred úpravou profilov skúste načítanie zopakovať, aby sa existujúce priradenia nestratili.',
+  'lumen.experience.maxProfilesReached': 'Môžete vytvoriť najviac 50 profilov.',
+  'lumen.admin.nav.overviewHome': 'Prehľad a nastavenie',
+  'lumen.admin.dest.requestRules': 'Pravidlá a predvolené nastavenia žiadostí',
+  'lumen.admin.dest.ageRating': 'Veková klasifikácia',
+  'lumen.admin.dest.aiProvider': 'Poskytovateľ AI',
+  'lumen.admin.dest.requestLimits': 'Limity žiadostí',
+  'lumen.adminRail.aria': 'Sekcie správy',
+  'lumen.adminRail.sectionsButton': 'Sekcie',
+  'lumen.adminRail.moreTools': 'Nástroje a súvisiace stránky',
+  'lumen.adminRail.canonical': 'Kanonické',
+  'lumen.adminRail.summary.overview':
+    'Kontrolný zoznam nastavenia, celkový stav služieb, nedávne problémy a identita servera.',
+  'lumen.adminRail.summary.people':
+    'Správa účtov, oprávnení, predvolených nastavení vekovej klasifikácie a predvolených limitov žiadostí.',
+  'lumen.adminRail.summary.requests':
+    'Spravujte pravidlá žiadostí pre túto inštanciu, povolené kategórie médií a pravidlá na zmenu cieľa.',
+  'lumen.adminRail.summary.mediaServers':
+    'Monitorujte a konfigurujte servery Plex, Jellyfin a Emby, ako aj servery pre čítačky a hudbu.',
+  'lumen.adminRail.summary.apps':
+    'Aktuálny stav a nastavenia služieb Radarr, Sonarr, Lidarr, Aurral a Bookshelf, ako aj komiksov, živej TV, softvéru a nástrojov.',
+  'lumen.adminRail.summary.downloads':
+    'Monitorujte klientov na sťahovanie, pokrytie indexermi v Prowlarr a opakovane použiteľné názvy hostiteľov v lokálnej sieti.',
+  'lumen.adminRail.summary.discovery':
+    'Nastavte integrácie s Trakt, AniList a Simkl, regióny, poskytovateľov metadát a spoločné nastavenia poskytovateľov AI.',
+  'lumen.adminRail.summary.experience':
+    'Profily používateľského prostredia, viditeľnosť položiek navigácie pre členov, vizuálna identita, predvolené nastavenia a lumen-config.json.',
+  'lumen.adminRail.summary.notifications':
+    'Nastavte globálne kanály upozornení vrátane e-mailu, Discordu, Slacku, Telegramu a push upozornení.',
+  'lumen.adminRail.summary.system':
+    'Zabezpečenie siete, reverzný proxy server, HTTPS, naplánované úlohy, denníky, vyrovnávacie pamäte a informácie o verzii servera.',
+  'lumen.adminRail.page.overviewHome':
+    'Pozrite si kontrolný zoznam nastavenia, aktuálny stav služieb a nedávne problémy.',
+  'lumen.adminRail.page.setupGuide':
+    'Prejdite si prvotné nastavenie servera krok za krokom.',
+  'lumen.adminRail.page.general':
+    'Názov aplikácie, verejná URL adresa, kľúč API, import zo Spotify a mapovanie ciest.',
+  'lumen.adminRail.page.users':
+    'Spravujte používateľské účty, individuálne oprávnenia, kvóty a profily používateľského prostredia.',
+  'lumen.adminRail.page.ageRating':
+    'Hlavné nastavenia kontroly veku, limitov vekového hodnotenia a viditeľnosti obsahu pre dospelých v tejto inštancii.',
+  'lumen.adminRail.page.requestLimits':
+    'Hlavné nastavenia predvolených kvót žiadostí pre všetky kategórie médií v tejto inštancii.',
+  'lumen.adminRail.page.requests':
+    'Hlavné nastavenia pre 4K, neúplné seriály, špeciálne epizódy, podmienky sledovania, pravidlá streamovania a predvoľby pre nových používateľov.',
+  'lumen.adminRail.page.categories':
+    'Povoľte alebo zakážte kategórie médií na celom serveri aj pre nové účty.',
+  'lumen.adminRail.page.overrideRules':
+    'Smerujte žiadosti, ktoré spĺňajú pravidlá, na určené profily kvality, priečinky a štítky.',
+  'lumen.adminRail.page.mediaLibraries':
+    'Nastavte pripojenia k službám Plex, Jellyfin, Emby a Tautulli a skenovanie knižníc.',
+  'lumen.adminRail.page.jellystat':
+    'Pripojte Jellystat a získajte štatistiky sledovania zo služieb Jellyfin a Emby.',
+  'lumen.adminRail.page.navidrome':
+    'Pripojte Navidrome a synchronizujte údaje o dostupnosti hudby v knižnici a jej prehrávaní.',
+  'lumen.adminRail.page.audiobookshelf':
+    'Pripojte Audiobookshelf a synchronizujte knižnice kníh, audiokníh a podcastov.',
+  'lumen.adminRail.page.kavita':
+    'Pripojte Kavita a synchronizujte knižnicu komiksov, mangy, časopisov a e-kníh.',
+  'lumen.adminRail.page.readmeabook':
+    'Pripojte ReadMeABook na sledovanie a vybavovanie žiadostí o audioknihy.',
+  'lumen.adminRail.page.readerDelivery':
+    'Pripojte Grimmory alebo BookOrbit a spravujte police pre čítačky Kobo a OPDS.',
+  'lumen.adminRail.page.libraryMigration':
+    'Zobrazte náhľad presunu priečinkov autorov v BookshelfNG medzi koreňovými priečinkami a vykonajte presun.',
+  'lumen.adminRail.page.radarr':
+    'Inštancie na získavanie filmov v štandardnej kvalite a v 4K.',
+  'lumen.adminRail.page.sonarr': 'Inštancie na získavanie seriálov a anime.',
+  'lumen.adminRail.page.lidarr':
+    'Inštancie na získavanie albumov a diskografií interpretov.',
+  'lumen.adminRail.page.aurral':
+    'Žiadosti o skladby, zoznamy skladieb a prehrávanie v prehliadači.',
+  'lumen.adminRail.page.readarr':
+    'Ciele v službách BookshelfNG, Readarr, Bindery a BookOrbit.',
+  'lumen.adminRail.page.lazylibrarian':
+    'Automatické získavanie e-kníh a audiokníh.',
+  'lumen.adminRail.page.mylar':
+    'Získavanie komiksových sérií a jednotlivých zošitov.',
+  'lumen.adminRail.page.kapowarr': 'Zbierky digitálnych komiksov.',
+  'lumen.adminRail.page.backissue':
+    'Získavanie jednotlivých čísel časopisov a komiksových zošitov.',
+  'lumen.adminRail.page.whisparr':
+    'Servery na získavanie obsahu pre dospelých.',
+  'lumen.adminRail.page.sportarr':
+    'Plánovanie a získavanie športových podujatí.',
+  'lumen.adminRail.page.tunerr':
+    'Zdroje televízneho programu, kanály živej TV a nahrávky DVR.',
+  'lumen.adminRail.page.soulseek':
+    'Získavanie hudby cez sieť peer-to-peer pomocou slskdN.',
+  'lumen.adminRail.page.softwareAcquisition':
+    'Romarr, Questarr, katalógy pre emulátory a import zo služby Steam.',
+  'lumen.adminRail.page.recognition':
+    'Zachytávanie obsahu pri zdieľaní do žiadosti, lokálne OCR a limity snímok obrazovky.',
+  'lumen.adminRail.page.swipe': 'Prepínače balíčka odporúčaní pre Potiahnutie.',
+  'lumen.adminRail.page.downloadClients':
+    'Pripojte qBittorrent, Transmission, Deluge, rTorrent, SABnzbd a TorrentNG.',
+  'lumen.adminRail.page.prowlarr':
+    'Pripojenie vyhľadávania v indexeroch, limity frekvencie požiadaviek, mapovanie kategórií a diagnostika.',
+  'lumen.adminRail.page.connectionHosts':
+    'Opakovane použiteľné interné názvy hostiteľov v Dockeri a sieti LAN na pripájanie služieb.',
+  'lumen.adminRail.page.discovery':
+    'Prístupové údaje pre Trakt, AniList a Simkl, predvolené regióny, zoznamy skrytých titulov a balíčky identít.',
+  'lumen.adminRail.page.metadata':
+    'TVDB, TMDB, MusicBrainz, Hardcover, pravidlá pre jazyky kníh a prístupové údaje.',
+  'lumen.adminRail.page.ai':
+    'Centrálne nastavenia hodnotenia a rozpoznávania obrázkov pomocou AI od Anthropic a služieb kompatibilných s OpenAI.',
+  'lumen.adminRail.page.lumen':
+    'Spravujte profily používateľského prostredia, vizuálnu identitu, zámky prihlásenia, hudobné aplikácie a predvolené nastavenia.',
+  'lumen.adminRail.page.notifications':
+    'Nastavte e-mail cez SMTP, Discord, Slack, Telegram, Gotify, ntfy, Pushover a Web Push.',
+  'lumen.adminRail.page.network':
+    'Ochrana pred CSRF, dôveryhodný proxy server, zoznamy povolených sietí pre správu, odchádzajúci proxy server a TLS.',
+  'lumen.adminRail.page.jobs':
+    'Skontrolujte plány, spustite úlohy ručne alebo pozastavte synchronizáciu na pozadí.',
+  'lumen.adminRail.page.logs':
+    'Vyhľadávajte v denníkoch servera a filtrujte záznamy podľa závažnosti.',
+  'lumen.adminRail.page.caches':
+    'Skontrolujte a vyprázdnite vyrovnávacie pamäte API, obrázkov a DNS.',
+  'lumen.adminRail.page.about':
+    'Verzia servera, štatistiky dátového adresára, poznámky k vydaniu a autori.',
+  'lumen.serviceStatus.heading': 'Služby a ich aktuálny stav',
+  'lumen.serviceStatus.connected': 'Pripojené',
+  'lumen.serviceStatus.needsAttention': 'Vyžaduje pozornosť',
+  'lumen.serviceStatus.off': 'Vypnuté',
+  'lumen.serviceStatus.checking': 'Kontroluje sa…',
+  'lumen.serviceStatus.refreshing': 'Kontrolujú sa služby…',
+  'lumen.serviceStatus.refresh': 'Obnoviť stav',
+  'lumen.serviceStatus.notChecked': 'Zatiaľ bez kontroly',
+  'lumen.serviceStatus.lastCheck': 'Posledná kontrola: {time}',
+  'lumen.serviceStatus.note.checking': 'Kontroluje sa stav…',
+  'lumen.serviceStatus.note.notSetUp': 'Zatiaľ nenastavené.',
+  'lumen.serviceStatus.note.disabled': 'Vypnuté.',
+  'lumen.serviceStatus.note.configured': 'Nastavené a pripravené.',
+  'lumen.serviceStatus.note.instanceOne': 'Nastavený 1 server',
+  'lumen.serviceStatus.note.instancesMany':
+    'Počet nastavených serverov: {count}',
+  'lumen.serviceStatus.note.libraryOne': 'Povolená 1 knižnica',
+  'lumen.serviceStatus.note.librariesMany': 'Počet povolených knižníc: {count}',
+  'lumen.serviceStatus.note.noLibrariesEnabled':
+    'Nenašli sa žiadne povolené knižnice.',
+  'lumen.serviceStatus.note.clientHealthyOne': 'Odpovedá 1 aktívny klient',
+  'lumen.serviceStatus.note.clientsHealthyMany':
+    'Počet aktívnych klientov, ktorí odpovedajú: {count}',
+  'lumen.serviceStatus.note.clientFailing':
+    'Najmenej jeden klient na sťahovanie neprešiel kontrolou dostupnosti.',
+  'lumen.serviceStatus.note.prowlarrHealthyOne':
+    '1 aktívny indexer s podporou vyhľadávania',
+  'lumen.serviceStatus.note.prowlarrHealthyMany':
+    'Počet aktívnych indexerov s podporou vyhľadávania: {count}',
+  'lumen.serviceStatus.note.prowlarrIssue':
+    'Diagnostika indexerov zistila problém.',
+  'lumen.serviceStatus.note.needsConfig': 'Treba skontrolovať nastavenia.',
+  'lumen.serviceStatus.note.syncError': 'Pri synchronizácii sa vyskytla chyba.',
+  'lumen.serviceStatus.note.unreachable': 'Stav sa momentálne nedá overiť.',
+  'lumen.serviceCard.mediaLibraries.name':
+    'Mediálny server (Plex / Jellyfin / Emby)',
+  'lumen.serviceCard.mediaLibraries.summary':
+    'Knižnice, stav synchronizácie a pripojenie k Tautulli.',
+  'lumen.serviceCard.jellystat.name': 'Jellystat',
+  'lumen.serviceCard.jellystat.summary':
+    'Štatistiky prehrávania v Jellyfin a Emby.',
+  'lumen.serviceCard.navidrome.name': 'Navidrome',
+  'lumen.serviceCard.navidrome.summary':
+    'Synchronizácia hudobnej knižnice a dostupnosť prehrávania.',
+  'lumen.serviceCard.audiobookshelf.name': 'Audiobookshelf',
+  'lumen.serviceCard.audiobookshelf.summary':
+    'Synchronizácia knižnice kníh a audiokníh.',
+  'lumen.serviceCard.kavita.name': 'Kavita',
+  'lumen.serviceCard.kavita.summary':
+    'Synchronizácia knižnice komiksov, mangy a časopisov.',
+  'lumen.serviceCard.readmeabook.name': 'ReadMeABook',
+  'lumen.serviceCard.readmeabook.summary':
+    'Spracovanie a sledovanie žiadostí o audioknihy.',
+  'lumen.serviceCard.readerDelivery.name': 'Doručovanie do čítačiek',
+  'lumen.serviceCard.readerDelivery.summary':
+    'Grimmory, BookOrbit a spravované police Kobo.',
+  'lumen.serviceCard.radarr.name': 'Radarr',
+  'lumen.serviceCard.radarr.summary': 'Servery na získavanie filmov.',
+  'lumen.serviceCard.sonarr.name': 'Sonarr',
+  'lumen.serviceCard.sonarr.summary': 'Servery na získavanie seriálov a anime.',
+  'lumen.serviceCard.lidarr.name': 'Lidarr',
+  'lumen.serviceCard.lidarr.summary': 'Servery na získavanie albumov.',
+  'lumen.serviceCard.aurral.name': 'Aurral',
+  'lumen.serviceCard.aurral.summary':
+    'Hudobné skladby, zoznamy skladieb a prehrávanie.',
+  'lumen.serviceCard.readarr.name': 'Knihy a audioknihy (Bookshelf / Readarr)',
+  'lumen.serviceCard.readarr.summary':
+    'Servery na automatizovanú správu kníh a audiokníh.',
+  'lumen.serviceCard.lazylibrarian.name': 'LazyLibrarian',
+  'lumen.serviceCard.lazylibrarian.summary':
+    'Automatické získavanie kníh a audiokníh.',
+  'lumen.serviceCard.mylar.name': 'Mylar',
+  'lumen.serviceCard.mylar.summary':
+    'Automatizovaná správa komiksových sérií a vydaní.',
+  'lumen.serviceCard.kapowarr.name': 'Kapowarr',
+  'lumen.serviceCard.kapowarr.summary': 'Digitálne zväzky komiksov.',
+  'lumen.serviceCard.backissue.name': 'BackIssue',
+  'lumen.serviceCard.backissue.summary': 'Vydania časopisov a periodík.',
+  'lumen.serviceCard.whisparr.name': 'Whisparr',
+  'lumen.serviceCard.whisparr.summary':
+    'Servery na získavanie obsahu pre dospelých.',
+  'lumen.serviceCard.sportarr.name': 'Sportarr',
+  'lumen.serviceCard.sportarr.summary':
+    'Plánovanie a nahrávanie športových podujatí.',
+  'lumen.serviceCard.tunerr.name': 'Tunerr',
+  'lumen.serviceCard.tunerr.summary':
+    'Zdroje programu živého televízneho vysielania a tuner staníc.',
+  'lumen.serviceCard.soulseek.name': 'Soulseek (slskdN)',
+  'lumen.serviceCard.soulseek.summary': 'Žiadosti o skladby cez sieť P2P.',
+  'lumen.serviceCard.softwareAcquisition.name': 'Získavanie softvéru',
+  'lumen.serviceCard.softwareAcquisition.summary':
+    'Romarr, Questarr, katalógy na emuláciu a import zo Steamu.',
+  'lumen.serviceCard.recognition.name': 'Zdieľanie a rozpoznávanie obrázkov',
+  'lumen.serviceCard.recognition.summary':
+    'Vytváranie žiadostí zo zdieľaného obsahu a lokálne rozpoznávanie textu (OCR).',
+  'lumen.serviceCard.swipe.name': 'Režim potiahnutia',
+  'lumen.serviceCard.swipe.summary':
+    'Interaktívne prehliadanie odporúčaní potiahnutím.',
+  'lumen.serviceCard.downloadClients.name': 'Klienti na sťahovanie',
+  'lumen.serviceCard.downloadClients.summary':
+    'Aktuálny stav frontu v nastavených torrentových a NZB klientoch.',
+  'lumen.serviceCard.prowlarr.name': 'Prowlarr',
+  'lumen.serviceCard.prowlarr.summary':
+    'Rozsah vyhľadávania v indexeroch a diagnostika ich stavu.',
+  'lumen.adminOverview.title': 'Prehľad a nastavenie',
+  'lumen.adminOverview.subtitle':
+    'Priebeh nastavenia, aktuálny stav služieb a nedávne problémy so serverom.',
+  'lumen.adminOverview.checklistTitle': 'Kroky nastavenia',
+  'lumen.adminOverview.checklistProgress':
+    'Dokončené kroky nastavenia: {done} z {total}',
+  'lumen.adminOverview.setUp': 'Nastaviť',
+  'lumen.adminOverview.servicesTitle': 'Stav služieb',
+  'lumen.adminOverview.problemsTitle': 'Nedávne problémy',
+  'lumen.adminOverview.updateAvailable': 'K dispozícii je aktualizácia servera',
+  'lumen.adminOverview.updateHelp':
+    'Podrobnosti o vydaní nájdete v časti O aplikácii SeerrNG.',
+  'lumen.adminOverview.serverError': 'Chyba servera',
+  'lumen.adminOverview.noProblems':
+    'Za posledné obdobie sa nezistili žiadne problémy.',
+  'lumen.adminOverview.checkingProblems':
+    'Kontroluje sa nedávny stav servera a jeho záznamy…',
+  'lumen.adminOverview.check.mediaServer':
+    'Pripojte mediálny server a povoľte knižnice',
+  'lumen.adminOverview.check.general':
+    'Nastavte názov a verejnú adresu servera',
+  'lumen.adminOverview.check.categories':
+    'Vyberte povolené kategórie médií a pravidlá pre žiadosti',
+  'lumen.adminOverview.check.apps':
+    'Pripojte aspoň jednu aplikáciu na získavanie obsahu',
+  'lumen.adminOverview.check.downloads':
+    'Pripojte klientov na sťahovanie alebo indexery Prowlarr',
+  'lumen.ageRating.title': 'Veková klasifikácia',
+  'lumen.ageRating.subtitle':
+    'Centrálne nastavenia predvolených vekových obmedzení, najvyššej povolenej vekovej klasifikácie a objavovania titulov pre dospelých v TMDB pre celú inštanciu.',
+  'lumen.ageRating.what': 'nastavenia vekovej klasifikácie',
+  'lumen.ageRating.loading': 'Načítavajú sa nastavenia vekovej klasifikácie…',
+  'lumen.ageRating.adultTitle':
+    'Obsah pre dospelých vo vyhľadávaní a objavovaní',
+  'lumen.ageRating.adultHelp':
+    'Určuje, či sa tituly pre dospelých môžu zobrazovať vo výsledkoch vyhľadávania a objavovania v TMDB. Pre účty s vekovým obmedzením zostane tento obsah nedostupný.',
+  'lumen.ageRating.saveAdult': 'Uložiť nastavenie obsahu pre dospelých',
+  'lumen.ageRating.adultSaved': 'Nastavenie obsahu pre dospelých sa uložilo.',
+  'lumen.ageRating.adultSaveFailure':
+    'Nastavenie obsahu pre dospelých sa nepodarilo uložiť.',
+  'lumen.ageRating.adultConfirmFailure':
+    'Nepodarilo sa overiť uložené nastavenie obsahu pre dospelých.',
+  'lumen.ageRating.overridesTitle': 'Výnimky pre jednotlivých používateľov',
+  'lumen.ageRating.overridesHelp':
+    'Vekové obmedzenia a najvyššiu povolenú vekovú klasifikáciu filmov či seriálov môžete pre jednotlivé účty upraviť v profile používateľa v časti Používatelia.',
+  'lumen.ageRating.manageUsers': 'Spravovať obmedzenia používateľov',
+  'lumen.ageRating.openCanonical': 'Spravovať vo Vekovej klasifikácii',
+  'lumen.ageRating.instanceDefaultsLink':
+    'Zobraziť predvolenú vekovú klasifikáciu servera',
+  'lumen.requestLimits.subtitle':
+    'Centrálne nastavenie predvolených kvót žiadostí pre všetky kategórie médií na serveri.',
+  'lumen.requestLimits.what': 'limity žiadostí',
+  'lumen.requestLimits.overridesTitle': 'Individuálne kvóty používateľov',
+  'lumen.requestLimits.overridesHelp':
+    'Účty bez vlastnej kvóty automaticky preberajú predvolené nastavenia servera. Limity konkrétneho používateľa môžete zmeniť v zozname používateľov.',
+  'lumen.requestLimits.manageUsers': 'Upraviť kvóty používateľov',
+  'lumen.requestLimits.openRules': 'Otvoriť pravidlá žiadostí',
+  'lumen.requestLimits.openCanonical': 'Spravovať v Limitoch žiadostí',
+  'lumen.requestLimits.instanceDefaultsLink':
+    'Spravovať predvolené limity žiadostí na serveri',
+  'lumen.aiProvider.title': 'Poskytovateľ AI',
+  'lumen.aiProvider.subtitle':
+    'Centrálne nastavenie poskytovateľov AI od spoločnosti Anthropic alebo kompatibilných s OpenAI na zoraďovanie odporúčaní pri objavovaní cez Potiahnutie a na rozpoznávanie snímok obrazovky.',
+  'lumen.aiProvider.swipeTitle':
+    'Poskytovateľ AI pre objavovanie a Potiahnutie',
+  'lumen.aiProvider.saveSwipe': 'Uložiť AI pre objavovanie',
+  'lumen.aiProvider.visionTitle': 'Poskytovateľ AI na rozpoznávanie obrázkov',
+  'lumen.aiProvider.visionHelp':
+    'Nastavte poskytovateľa AI, ktorý analyzuje nahrané snímky obrazovky vo funkcii Zdieľaním požiadať.',
+  'lumen.aiProvider.saveVision': 'Uložiť AI na rozpoznávanie obrázkov',
+  'lumen.aiProvider.swipeWhat': 'nastavenia AI pre objavovanie',
+  'lumen.aiProvider.visionWhat': 'nastavenia AI na rozpoznávanie obrázkov',
+  'lumen.aiProvider.loadingSwipe':
+    'Načítavajú sa nastavenia AI pre objavovanie…',
+  'lumen.aiProvider.loadingVision':
+    'Načítavajú sa nastavenia AI na rozpoznávanie obrázkov…',
+  'lumen.aiProvider.configure': 'Nastaviť poskytovateľa AI',
+  'lumen.adminCategories.ageGateMoved':
+    'Predvolené vekové obmedzenia servera, najvyššia povolená veková klasifikácia a pravidlá objavovania titulov pre dospelých sa nastavujú v časti Veková klasifikácia.',
+  'lumen.discoveryRegions.adultMoved':
+    'Objavovanie titulov pre dospelých z TMDB a limity vekovej klasifikácie sa nastavujú v časti',
+  'lumen.adminRequests.subtitle':
+    'Centrálne nastavenie spracovania žiadostí na celom serveri, pravidiel žiadostí týkajúcich sa streamovania a predvolených nastavení pre nových používateľov.',
+  'lumen.adminRequests.quotasMoved':
+    'Predvolené limity žiadostí a obdobia, za ktoré sa kvóty počítajú, sa pre všetky kategórie médií nastavujú v časti Limity žiadostí.',
+  'lumen.adminRequests.overrideRulesHelp':
+    'Priraďte žiadostiam, ktoré spĺňajú podmienky, konkrétne profily kvality, koreňové priečinky a značky v službách Radarr, Sonarr, Lidarr alebo Bookshelf.',
+  'lumen.adminDiscovery.manageRequestRules': 'Spravovať v Pravidlách žiadostí',
+  'lumen.adminDiscovery.streamingPolicyMoved':
+    'Pravidlá žiadostí týkajúcich sa streamovania a podmienky ich zamietania sa nastavujú spolu so všeobecnými pravidlami žiadostí v časti Pravidlá a predvolené nastavenia žiadostí.',
+  'lumen.adminRecognition.aiMovedHelp':
+    'Spravujte nastavenia poskytovateľov AI vrátane rozpoznávania obrázkov na jednom mieste.',
+  'lumen.adminSwipe.aiMovedHelp':
+    'Prístupové údaje pre Anthropic alebo poskytovateľa kompatibilného s OpenAI nastavíte v časti Poskytovateľ AI.',
+  'lumen.settingsSearch.help.admin-include-adult':
+    'Určite, či sa majú tituly pre dospelých z TMDB zobrazovať pri vyhľadávaní a objavovaní na celom serveri.',
+  'lumen.settingsSearch.help.admin-ai-provider':
+    'Nastavte poskytovateľov AI od spoločnosti Anthropic alebo kompatibilných s OpenAI na objavovanie cez Potiahnutie a rozpoznávanie obrázkov.',
+  'lumen.settingsSearch.help.admin-vision-ai':
+    'Nastavte model AI a súhlas s rozpoznávaním titulov podľa obrázkov vo funkcii Zdieľaním požiadať.',
+  'lumen.help.detail.you-my-profile':
+    'Otvorí váš profil v domácnosti, kde nájdete limity žiadostí, nedávne žiadosti, zoznam na pozretie a históriu prehrávania. Nastavenia účtu sa nezmenia.',
+  'lumen.help.detail.you-account-settings':
+    'Otvorí úplné nastavenia účtu, kde môžete upraviť zobrazované meno, e-mail, jazyky, streamovacie služby, priečinky, zoznamy na import a heslo.',
+  'lumen.help.detail.you-display-name':
+    'Nastaví meno, ktoré sa zobrazuje vo vašom profile, pri žiadostiach a v zoznamoch aktivít. Meno nesmie zostať prázdne.',
+  'lumen.help.detail.you-email':
+    'Nastaví e-mailovú adresu na miestne prihlásenie a e-mailové upozornenia. Pri účtoch Plex sa nastavuje automaticky.',
+  'lumen.help.detail.you-theme':
+    'Tmavý motív používa tmavé plochy, svetlý motív svetlé a možnosť Podľa zariadenia preberá motív operačného systému. Ak správca nastavenie uzamkne, nedá sa zmeniť.',
+  'lumen.help.detail.you-card-title-view':
+    'Pri zapnutom nastavení sa názvy na plagátoch zobrazujú stále. Pri vypnutom nastavení sa na počítači zobrazia len po prejdení kurzorom alebo pri zameraní klávesnicou. Na dotykových zariadeniach sú názvy viditeľné vždy. Obnovenie predvolieb Lumenu toto nastavenie nezmení.',
+  'lumen.help.detail.you-display-language':
+    'Zmení jazyk popisov, dátumov a správ v celom rozhraní Lumenu. Ak vyberiete možnosť Použiť jazyk prehliadača, Lumen sa bude riadiť jazykovým nastavením prehliadača.',
+  'lumen.help.detail.you-metadata-language':
+    'Určuje jazyk názvov a popisov z TMDB pre váš účet (napríklad en alebo fr-FR). Ak pole necháte prázdne, použije sa predvolené nastavenie servera.',
+  'lumen.help.detail.you-regional-format':
+    'Zadajte dvojpísmenový kód krajiny, napríklad US alebo CA, pre formát dátumov, čísel a jednotiek. Ak pole necháte prázdne, použije sa predvolený formát jazyka rozhrania.',
+  'lumen.help.detail.you-discover-region':
+    'Zadajte dvojpísmenový kód regiónu (napríklad US) alebo all, ak chcete zobraziť všetky regióny. Ak pole necháte prázdne, použije sa predvolené nastavenie servera.',
+  'lumen.help.detail.you-streaming-region':
+    'Zadajte dvojpísmenový kód krajiny, podľa ktorého sa vo vašom účte vyfiltrujú poskytovatelia a dostupnosť titulov na streamovanie. Ak pole necháte prázdne, použije sa predvolené nastavenie servera.',
+  'lumen.help.detail.you-discover-language':
+    'Zadajte dvojpísmenový kód pôvodného jazyka (napríklad ja alebo en) alebo all, ak chcete zahrnúť všetky jazyky. Ak pole necháte prázdne, použije sa predvolené nastavenie servera.',
+  'lumen.help.detail.you-preferred-language-all':
+    'Predvolený preferovaný jazyk zvuku alebo metadát pre filmy, seriály, hudbu a knihy. Ak pre daný typ médií neurčíte iný jazyk, použije sa toto nastavenie.',
+  'lumen.help.detail.you-preferred-language-overrides':
+    'Vyberte preferovaný jazyk pre tento typ médií alebo ponechajte možnosť Použiť spoločnú predvoľbu, ak chcete použiť jazyk nastavený pre všetky médiá.',
+  'lumen.help.detail.you-card-titles-detail':
+    'Pre každý typ médií nastavte, či sa názvy na plagátových kartách zobrazujú vždy alebo len po prejdení kurzorom či pri zameraní klávesnicou. Na dotykových obrazovkách sú názvy viditeľné vždy.',
+  'lumen.help.detail.you-book-home-sections':
+    'V časti Objavovať môžete pridávať, zobrazovať, skrývať a presúvať riadky s knihami a audioknihami. Zmeny sa prejavia po kliknutí na Uložiť sekcie.',
+  'lumen.help.detail.you-discover-rows':
+    'Zapnite alebo vypnite jednotlivé riadky v časti Objavovať. Vypnutím sa riadok skryje bez odstránenia žiadostí alebo položiek z knižnice.',
+  'lumen.help.detail.you-reset-preferences':
+    'Obnoví predvolené nastavenia vašej témy Lumenu, možností žiadostí, hudobnej aplikácie, ukážok, zobrazovania kníh a riadkov v časti Objavovať. Nastavenie názvov na kartách sa nezmení.',
+  'lumen.help.detail.you-advanced-theme-overrides':
+    'Len pre správcov: pre jednotlivé účty upraví aktívnu tému Lumenu pomocou hexadecimálnych kódov farieb alebo vstavanej predvoľby.',
+  'lumen.help.detail.you-quick-request':
+    'Po zapnutí sa na plagátoch zobrazia tlačidlá na rýchle podanie žiadosti bez otvárania podrobností. Ak je nastavenie vypnuté, o titul požiadate po ťuknutí naň alebo po jeho otvorení.',
+  'lumen.help.detail.you-whole-series':
+    'Ak je nastavenie zapnuté, žiadosť o seriál zahŕňa všetky dostupné série naraz. Ak je vypnuté, pri každej žiadosti si vyberiete série alebo epizódy.',
+  'lumen.help.detail.you-narrator-choice':
+    'Ak je nastavenie zapnuté a audiokniha je dostupná s viacerými interpretmi, pri podávaní žiadosti si vyberiete verziu podľa interpreta. Ak je vypnuté, automaticky sa odošle žiadosť o najvhodnejšiu verziu.',
+  'lumen.help.detail.you-request-options':
+    'Ak je nastavenie zapnuté, pri rýchlej žiadosti z plagátu pred odoslaním vyberiete server, kvalitu a priečinok. Ak je vypnuté, kliknutím na tlačidlo na plagáte sa žiadosť hneď odošle s predvolenými nastaveniami.',
+  'lumen.help.detail.you-show-books':
+    'Ak je nastavenie zapnuté, knihy a audioknihy sa zobrazujú v časti Objavovať, vo vyhľadávaní aj v prehľade limitov. Ak je vypnuté, sekcie kníh a audiokníh sa vo vašom účte skryjú.',
+  'lumen.help.detail.you-request-limits':
+    'Zobrazuje, koľko žiadostí vám v každej kategórii zostáva v aktuálnom pohyblivom období. Limity nastavuje správca.',
+  'lumen.help.detail.you-streaming-subscriptions':
+    'Vyberte streamovacie služby, ktoré si vo svojom regióne predplácate. Pravidlá žiadostí vás potom môžu upozorniť na žiadosť o titul, ktorý už na svojej službe máte, alebo ju zablokovať.',
+  'lumen.help.detail.you-request-root-folders':
+    'Určuje cieľový koreňový priečinok pre žiadosti odosielané do jednotlivých mediálnych služieb. Ponechajte možnosť Použiť predvolené nastavenie služby, ak má priečinok určiť server.',
+  'lumen.help.detail.you-import-lists':
+    'Prepojí verejné zoznamy titulov z IMDb, Goodreads alebo Hardcover. Nové položky sa každý deň automaticky skontrolujú a žiadosti o ne sa podajú podľa vašich oprávnení.',
+  'lumen.help.detail.you-watchlist-sync':
+    'Ak je nastavenie pre daný typ médií zapnuté, o tituly pridané do synchronizovaného zoznamu sa požiada automaticky podľa vašich pravidiel schvaľovania a limitov žiadostí.',
+  'lumen.help.detail.you-tv-watch-gate':
+    'Ak je nastavenie zapnuté, o ďalšiu sériu môžete požiadať až po pozretí predchádzajúcej riadnej série. Špeciálne epizódy sa nepočítajú. Zmena nastavenia môže vyžadovať schválenie správcom.',
+  'lumen.help.detail.you-tv-episode-queue':
+    'Určuje, koľko nasledujúcich epizód zostane počas prehrávania automaticky vo fronte pri interaktívnych žiadostiach o seriály. Zmena platí pre existujúce aj budúce interaktívne žiadosti.',
+  'lumen.help.detail.you-notifications':
+    'Otvorte osobné nastavenia upozornení, kde môžete spravovať e-mail, OpenPGP, Discord, Telegram, Pushbullet, Pushover a push upozornenia prehliadača.',
+  'lumen.help.detail.you-notification-email':
+    'Pre jednotlivé udalosti týkajúce sa žiadostí a problémov zapnite alebo vypnite doručovanie upozornení na e-mailovú adresu vo svojom profile.',
+  'lumen.help.detail.you-notification-openpgp':
+    'Vložte verejný kľúč OpenPGP v textovom formáte ASCII, aby sa e-mailové upozornenia pre vás šifrovali. Po odstránení kľúča sa e-maily prestanú šifrovať.',
+  'lumen.help.detail.you-notification-discord':
+    'Zadajte najviac 10 číselných ID používateľov Discordu, ktorých chcete označiť v upozorneniach povolených serverom. V Discorde zapnite režim pre vývojárov a vyberte Kopírovať ID používateľa.',
+  'lumen.help.detail.you-notification-telegram':
+    'Začnite chat s botom tohto servera v Telegrame, zadajte číselné ID chatu, prípadne ID témy fóra, a vyberte udalosti, o ktorých chcete dostávať upozornenia.',
+  'lumen.help.detail.you-notification-pushbullet':
+    'Zadajte prístupový token API služby Pushbullet, aby sa do nej odosielali upozornenia na vybrané udalosti. Ak pole pri ukladaní necháte prázdne, aktuálny token zostane zachovaný.',
+  'lumen.help.detail.you-notification-pushover':
+    'Zadajte 30-znakový token aplikácie Pushover a kľúč používateľa alebo skupiny. Potom vyberte zvuk upozornenia a udalosti, o ktorých chcete dostávať upozornenia.',
+  'lumen.help.detail.you-notification-webpush':
+    'Zaregistrujte tento prehliadač cez HTTPS a vyberte udalosti, pri ktorých má prehliadač posielať push upozornenia na počítači alebo mobile.',
+  'lumen.help.detail.you-linked-accounts':
+    'Zobrazuje prepojené spôsoby prihlásenia: lokálnym heslom, cez mediálny server alebo cez OpenID. Po zrušení prepojenia sa cez daného poskytovateľa už neprihlásite.',
+  'lumen.help.detail.you-link-media-server':
+    'Prepojí prihlasovacie konto Plex, Jellyfin alebo Emby s vaším existujúcim účtom SeerrNG, aby ste sa oboma spôsobmi prihlásili do rovnakého profilu.',
+  'lumen.help.detail.you-link-identity-provider':
+    'Prepojí poskytovateľa OpenID Connect nastaveného na tomto serveri, aby ste sa mohli prihlásiť cez jednotné prihlásenie (SSO).',
+  'lumen.help.detail.you-tracking-accounts':
+    'Prepojí Trakt, AniList alebo Simkl na lepšie objavovanie titulov a synchronizáciu zoznamov. Ak zapnete možnosť Povoliť zápis, SeerrNG môže v danej službe aktualizovať stav sledovania a položky v zoznamoch.',
+  'lumen.help.detail.you-music-player':
+    'Určuje, ktorá hudobná aplikácia sa otvorí po stlačení tlačidla Prehrať pri hudobnej položke. Ak ju nastavil správca, toto nastavenie nemôžete zmeniť.',
+  'lumen.help.detail.you-music-previews':
+    'Ak je nastavenie zapnuté, 30-sekundové zvukové ukážky sa prehrávajú priamo na kartách skladieb. Po vypnutí sa prehrávanie ukážok zastaví a možnosť ich prehrávania sa skryje.',
+  'lumen.help.detail.you-password':
+    'Nastaví alebo zmení vaše miestne heslo. Heslo musí mať aspoň 8 znakov. Zmenou hesla sa zrušia všetky aktívne klientske tokeny.',
+  'lumen.help.detail.you-client-tokens':
+    'Vytvára osobné tokeny API s určeným rozsahom prístupu (najviac 10 aktívnych naraz). Každý token sa zobrazí iba raz pri vytvorení a jeho platnosť vyprší automaticky.',
+  'lumen.help.detail.you-saved-client-tokens':
+    'Zobrazuje vaše aktívne klientske tokeny, rozsahy prístupu a dátumy skončenia platnosti. Zrušením tokenu sa príslušný klient okamžite odpojí.',
+  'lumen.help.detail.you-permissions-view':
+    'Zoznam oprávnení vášho účtu je len na čítanie. Oprávnenia môžu meniť len administrátori alebo správcovia používateľov.',
+  'lumen.help.detail.you-maturity-controls':
+    'Určuje najvyššiu povolenú vekovú kategóriu filmov a seriálov pri prehliadaní a podávaní žiadostí vo vašom účte. Tituly bez vyhovujúcej vekovej kategórie sa nezobrazia.',
+  'lumen.help.detail.you-media-server-info':
+    'Zobrazuje názov mediálneho servera nastaveného na prihlasovanie a odkazy na prehrávanie.',
+  'lumen.help.summary.account-current-password':
+    'Pred zmenou hesla overte svoje aktuálne miestne heslo.',
+  'lumen.help.detail.account-current-password':
+    'Povinné, ak už má tento účet miestne heslo. Pri prvom nastavení miestneho hesla nechajte pole prázdne.',
+  'lumen.help.summary.account-new-password':
+    'Aspoň 8 znakov. Zneplatní existujúce klientske tokeny.',
+  'lumen.help.detail.account-new-password':
+    'Zadajte nové miestne heslo s aspoň 8 znakmi. Uložením nového hesla sa okamžite zneplatnia všetky aktívne klientske tokeny.',
+  'lumen.help.summary.account-confirm-password':
+    'Zadajte nové heslo ešte raz, aby ste vylúčili preklep.',
+  'lumen.help.detail.account-confirm-password':
+    'Heslá sa musia presne zhodovať, inak tlačidlo „Uložiť heslo“ nebude dostupné.',
+  'lumen.help.summary.external-list-url':
+    'Verejná adresa URL zoznamu na pozretie v IMDb alebo police v Goodreads.',
+  'lumen.help.detail.external-list-url':
+    'Vložte verejnú adresu URL zoznamu na pozretie alebo kanála RSS. Zoznam sa kontroluje denne a žiadosti o nájdené tituly sa podávajú podľa vašich bežných kvót a oprávnení.',
+  'lumen.help.summary.external-list-token':
+    'Osobný token API služby Hardcover (aspoň 16 znakov).',
+  'lumen.help.detail.external-list-token':
+    'Kľúč API získate na hardcover.app/account/api. Používa sa len na synchronizáciu police „Chcem si prečítať“.',
+  'lumen.help.summary.book-section-add':
+    'Vyberte riadok s knihami alebo audioknihami, ktorý chcete pridať do sekcie Objavovať.',
+  'lumen.help.detail.book-section-add':
+    'Pridá vybranú policu do zoznamu sekcií na úvodnej obrazovke Objavovať. Zmena sa použije až po uložení.',
+  'lumen.help.summary.book-section-row':
+    'Zmeňte viditeľnosť v sekcii Objavovať alebo poradie zobrazenia.',
+  'lumen.help.detail.book-section-row':
+    'Zrušte začiarknutie možnosti „Zobraziť na úvodnej obrazovke“. Polica zostane nastavená, ale v sekcii Objavovať sa nezobrazí.',
+  'lumen.help.summary.card-title-kind':
+    'Zobrazujte názvy vždy alebo len pri prejdení kurzorom či výbere klávesnicou.',
+  'lumen.help.detail.card-title-kind':
+    'Pri zobrazení názvov len po prejdení kurzorom alebo výbere klávesnicou zostanú plagáty na počítači bez rušivých nápisov. Možnosť „Vždy“ zobrazí názov pod každou kartou. Na dotykových zariadeniach sa názvy zobrazujú vždy.',
+  'lumen.help.summary.theme-preset':
+    'Použite vo svojom účte jednu zo vstavaných farebných paliet.',
+  'lumen.help.detail.theme-preset':
+    'Použitím predvoľby sa jej farby uložia do vášho účtu. Farby, ktoré ste nastavili ručne, sa nezmenia.',
+  'lumen.help.summary.theme-color':
+    'Hexadecimálny kód farby (#rrggbb). Prázdne pole použije predvolenú farbu.',
+  'lumen.help.detail.theme-color':
+    'Zadajte šesťmiestny hexadecimálny kód farby, napríklad #2950e0. Ak chcete použiť farbu z aktívnej predvoľby alebo predvolenú farbu motívu, vymažte obsah poľa a zmeny uložte.',
+  'lumen.help.summary.theme-json':
+    'Objekt JSON, ktorý názvom premenných CSS priraďuje hexadecimálne alebo číselné hodnoty.',
+  'lumen.help.detail.theme-json':
+    'Rozšírené úpravy motívu pre váš účet. Ak chcete obnoviť predvolenú hodnotu niektorého nastavenia, odstráňte jeho kľúč z objektu JSON.',
+  'lumen.help.summary.telegram-chat-id':
+    'Číselné ID používateľa alebo skupinového chatu v Telegrame.',
+  'lumen.help.detail.telegram-chat-id':
+    'Najprv začnite konverzáciu s botom a potom zadajte číselné ID chatu (získate ho napríklad od @userinfobot). Bez neho upozornenia v Telegrame nezapnete.',
+  'lumen.help.summary.telegram-topic-id':
+    'Nepovinné číselné ID vlákna témy vo fóre.',
+  'lumen.help.detail.telegram-topic-id':
+    'Ak chcete správy z Telegramu smerovať do konkrétnej témy vo fórovej superskupine, zadajte číslo témy.',
+  'lumen.help.summary.telegram-silent':
+    'Doručujte správy v Telegrame bez zvuku upozornenia.',
+  'lumen.help.detail.telegram-silent':
+    'Keď je táto možnosť zapnutá, upozornenia v Telegrame prichádzajú potichu. Keď je vypnutá, Telegram prehrá bežný zvuk upozornenia.',
+  'lumen.help.summary.pushbullet-remove':
+    'Odstráňte uložený token a vypnite upozornenia na udalosti cez Pushbullet.',
+  'lumen.help.detail.pushbullet-remove':
+    'Začiarknutím tejto možnosti a uložením zmien odstránite uložený token Pushbullet a vypnete všetky upozornenia na udalosti cez Pushbullet.',
+  'lumen.help.summary.pushover-app-token':
+    '30-znakový token API aplikácie v službe Pushover.',
+  'lumen.help.detail.pushover-app-token':
+    'Vytvorte aplikáciu v službe Pushover a vložte jej 30-znakový token. Na zapnutie služby Pushover potrebujete aj kľúč používateľa alebo skupiny.',
+  'lumen.help.summary.pushover-user-key':
+    '30-znakový kľúč používateľa alebo skupiny príjemcov v službe Pushover.',
+  'lumen.help.detail.pushover-user-key':
+    'Kľúč nájdete na svojom paneli v službe Pushover. Po uložení nechajte pole prázdne, ak chcete ponechať uložený kľúč.',
+  'lumen.help.summary.pushover-remove':
+    'Odstráni kľúče Pushover a vypne všetky udalosti Pushover.',
+  'lumen.help.detail.pushover-remove':
+    'Začiarknutím a uložením odstránite oba uložené prihlasovacie údaje Pushover a vypnete všetky oznámenia Pushover.',
+  'lumen.help.summary.pushover-sound':
+    'Zvuk oznámenia, ktorý prehrá aplikácia Pushover.',
+  'lumen.help.detail.pushover-sound':
+    'Na načítanie dostupných zvukov je potrebný uložený token aplikácie Pushover. Predvolený zvuk zariadenia sa riadi nastavením aplikácie Pushover v telefóne.',
+  'lumen.help.summary.link-media-username':
+    'Vaše používateľské meno na pripojenom mediálnom serveri.',
+  'lumen.help.detail.link-media-username':
+    'Zadajte používateľské meno z Jellyfinu alebo Emby, ktoré chcete prepojiť s týmto účtom SeerrNG.',
+  'lumen.help.summary.link-media-password':
+    'Heslo k účtu na mediálnom serveri.',
+  'lumen.help.detail.link-media-password':
+    'Heslo sa odošle iba raz na overenie vlastníctva a prepojenie účtu. Nikdy sa neukladá v nešifrovanej podobe.',
+  'lumen.help.summary.client-token-name':
+    'Zrozumiteľný názov aplikácie alebo skriptu, ktorý používa tento token.',
+  'lumen.help.detail.client-token-name':
+    'Slúži len ako názov tokenu v časti Vaše tokeny, aby ste neskôr vedeli, ktorý token zrušiť. Najviac 80 znakov.',
+  'lumen.help.summary.client-token-access':
+    'Obmedzí, ktoré koncové body API môže tento token volať.',
+  'lumen.help.detail.client-token-access':
+    'Objavovať a žiadať umožňuje prehliadať obsah a odosielať žiadosti. Iba objavovať povoľuje len čítanie. Iba žiadať obmedzuje prehliadanie.',
+  'lumen.help.summary.client-token-expiry':
+    'Počet dní, po ktorých token prestane fungovať.',
+  'lumen.help.detail.client-token-expiry':
+    'Vyberte 1, 7, 30 alebo 90 dní. Zmena hesla okamžite zruší všetky aktívne tokeny bez ohľadu na ich platnosť.',
+  'lumen.help.detail.admin-application-title':
+    'Zobrazuje sa na navigačnej lište, v názvoch stránok v prehliadači a v e-mailoch. Nesmie zostať prázdny.',
+  'lumen.help.detail.admin-application-url':
+    'Používa sa na vytváranie odkazov v pozvánkach, pri obnove hesla a v oznámeniach (napríklad https://requests.example.com).',
+  'lumen.help.detail.admin-youtube-url':
+    'Voliteľná základná URL adresa Invidious alebo rozhrania YouTube na vlastnom serveri. SeerrNG automaticky dopĺňa identifikátory videí.',
+  'lumen.help.detail.admin-default-interface':
+    'Plné rozhranie SeerrNG otvorí klasické rozhranie. Integrovaný Lumen sprístupní Lumen na rovnakom porte. Samostatný Lumen presmeruje návštevníkov na URL adresu sprievodného rozhrania Lumen.',
+  'lumen.help.summary.admin-companion-url':
+    'Verejná URL adresa, na ktorej je dostupné samostatné rozhranie Lumen.',
+  'lumen.help.detail.admin-companion-url':
+    'Povinné, ak je ako predvolené rozhranie nastavený Samostatný Lumen. Návštevníci, ktorí používajú predvolené rozhranie, budú presmerovaní na túto adresu.',
+  'lumen.help.detail.admin-enforce-default-frontend':
+    'Po zapnutí sa každý návštevník presmeruje na predvolené rozhranie, aj keď má v prehliadači uloženú inú voľbu. Po vypnutí si používatelia môžu rozhranie prepínať.',
+  'lumen.help.detail.admin-lock-lumen-non-admins':
+    'Po zapnutí sa hostia a členovia bez oprávnení správcu presmerujú do integrovaného Lumenu a odkazy na plné rozhranie SeerrNG sa im skryjú. Správcovia môžu naďalej otvoriť klasické rozhranie SeerrNG.',
+  'lumen.help.detail.admin-other-users-availability':
+    'Zobraziť všetkým označuje všetky kópie ako dostupné. Označiť zdieľané označuje žiadosti iných používateľov. Skryť zdieľané zobrazuje dostupnosť len pri vašich vlastných dokončených žiadostiach.',
+  'lumen.help.detail.admin-cache-images':
+    'Po zapnutí SeerrNG ukladá plagáty a avatary z TMDB na disk, aby sa načítavali rýchlejšie a znížil sa počet externých volaní. Po vypnutí načítava obrázky priamo z TMDB.',
+  'lumen.help.detail.admin-version-check':
+    'Po zapnutí sa pravidelne kontrolujú vydania na GitHube a správcom sa zobrazujú odznaky aktualizácií. Po vypnutí sa aktualizácie nekontrolujú.',
+  'lumen.help.detail.admin-local-login':
+    'Po zapnutí sa používatelia môžu prihlasovať lokálnym e-mailom alebo používateľským menom a heslom SeerrNG. Nechajte zapnutý aspoň jeden spôsob prihlásenia, aby nikto nestratil prístup.',
+  'lumen.help.detail.admin-media-server-login':
+    'Po zapnutí sa používatelia môžu prihlasovať údajmi z Plexu, Jellyfinu alebo Emby. Po vypnutí budú potrebovať lokálne heslo alebo OpenID.',
+  'lumen.help.detail.admin-new-plex-login':
+    'Po zapnutí sa oprávnenému priateľovi z mediálneho servera pri prvom prihlásení automaticky vytvorí účet SeerrNG s predvolenými používateľskými oprávneniami.',
+  'lumen.help.detail.admin-jellyfin-quick-connect':
+    'Po zapnutí je prihlásenie do Jellyfinu možné len pomocou kódov Quick Connect, nie používateľským menom a heslom. Vyžaduje zapnuté prihlasovanie cez mediálny server.',
+  'lumen.help.detail.admin-api-key':
+    'Poskytuje skriptom a integráciám tretích strán plný prístup k API na úrovni servera. Vygenerovaním nového kľúča sa predchádzajúci okamžite zneplatní.',
+  'lumen.help.detail.admin-spotify-client-id':
+    'Vytvorte aplikáciu na developer.spotify.com a sem vložte jej Client ID, aby členovia mohli importovať verejné playlisty a albumy zo Spotify.',
+  'lumen.help.detail.admin-spotify-client-secret':
+    'Ukladá sa na serveri v zašifrovanej podobe a po uložení sa už nezobrazí. Ak chcete ponechať existujúci tajný kľúč, nechajte pole prázdne.',
+  'lumen.help.summary.admin-spotify-remove-secret':
+    'Odstráni uložený tajný kľúč klienta Spotify a vypne import zo Spotify.',
+  'lumen.help.detail.admin-spotify-remove-secret':
+    'Začiarknutím a uložením sa uložený tajný kľúč klienta Spotify okamžite odstráni.',
+  'lumen.help.detail.admin-download-path-mappings':
+    'Pole JSON s položkami {serviceType, serviceId?, remoteRoot, localRoot}. Mapuje vzdialené cesty služieb *arr na umiestnenia pripojené v SeerrNG len na čítanie, aby bolo možné poskytovať súbory na stiahnutie.',
+  'lumen.help.detail.admin-lumen-signin-server':
+    'Nahrádza zistený názov produktu mediálneho servera alebo vlastný zobrazovaný názov v prihlasovacích tlačidlách Lumenu, stavových odznakoch a odkazoch na sprievodné rozhranie.',
+  'lumen.help.detail.admin-lumen-login-full-seerr':
+    'Predvolene zapnuté. Vypnite túto možnosť, ak majú členovia používať iba Lumen, napríklad keď beží ako samostatné sprievodné rozhranie a možnosť Ponechať používateľov bez oprávnení správcu v Lumene nie je dostupná. Správcovia majú naďalej prístup k plnému rozhraniu SeerrNG z ponuky Lumenu.',
+  'lumen.help.summary.admin-lumen-login-style':
+    'Vyberte, či sa zobrazia tlačidlá poskytovateľov prihlásenia alebo sa rovno otvorí prihlasovací formulár.',
+  'lumen.help.detail.admin-lumen-login-style':
+    'Možnosť Tlačidlá zobrazí tlačidlá poskytovateľov a zapamätá si posledný spôsob prihlásenia na každom zariadení. Možnosť Formulár hneď zobrazí polia na používateľské meno a heslo pre Jellyfin alebo Emby.',
+  'lumen.help.summary.admin-lumen-seerr-url':
+    'Verejná URL adresa, ktorú otvárajú odkazy na plné rozhranie SeerrNG v Lumene.',
+  'lumen.help.detail.admin-lumen-seerr-url':
+    'Ak je Lumen nasadený samostatne, nastavte túto adresu, aby odkazy na plné rozhranie SeerrNG smerovali na vašu hlavnú inštanciu SeerrNG.',
+  'lumen.help.summary.admin-lumen-audiobookshelf-url':
+    'Verejná adresa URL, ktorú otvárajú tlačidlá Počúvať v Audiobookshelf.',
+  'lumen.help.detail.admin-lumen-audiobookshelf-url':
+    'Ak pole necháte prázdne, použije sa externá adresa URL nastavená v časti Správa > Audiobookshelf.',
+  'lumen.help.summary.admin-lumen-kavita-url':
+    'Verejná adresa URL, ktorú otvárajú tlačidlá Čítať v Kavita.',
+  'lumen.help.detail.admin-lumen-kavita-url':
+    'Ak pole necháte prázdne, použije sa externá adresa URL uložená na stránke pripojenia služby Kavita.',
+  'lumen.help.summary.admin-lumen-branding-name':
+    'Názov zobrazovaný vedľa loga a na kartách prehliadača.',
+  'lumen.help.detail.admin-lumen-branding-name':
+    'Nahradí názov SeerrNG v hlavičkách a názvoch stránok rozhrania Lumen. Ak pole vymažete, zobrazí sa iba logo.',
+  'lumen.help.summary.admin-lumen-branding-logo':
+    'Adresa URL vlastného loga v hlavičke alebo nahratý obrázok (do 2 MB).',
+  'lumen.help.detail.admin-lumen-branding-logo':
+    'Nahrajte súbor PNG, JPEG alebo WebP do úložiska Lumen s povoleným zápisom alebo zadajte adresu HTTPS či cestu k súboru v pripojenom adresári /branding/.',
+  'lumen.help.summary.admin-lumen-branding-icon':
+    'Adresa URL vlastnej ikony karty prehliadača alebo nahratý obrázok (do 2 MB).',
+  'lumen.help.detail.admin-lumen-branding-icon':
+    'Štvorcový obrázok vo formáte PNG, JPEG, WebP alebo SVG, ktorý sa používa ako ikona karty prehliadača v celom rozhraní Lumen.',
+  'lumen.help.summary.admin-lumen-branding-shape':
+    'Tvar orezania loga v hlavičke.',
+  'lumen.help.detail.admin-lumen-branding-shape':
+    'Možnosti Zaoblený štvorec a Kruh orežú štvorcové logo do tvaru odznaku. Možnosť Bez úprav ponechá priehľadné alebo široké textové logá bez orezania.',
+  'lumen.help.summary.admin-lumen-branding-preview':
+    'Živý náhľad loga v navigácii.',
+  'lumen.help.detail.admin-lumen-branding-preview':
+    'Náhľad sa aktualizuje hneď pri zmene názvu, loga alebo tvaru loga, ešte pred uložením.',
+  'lumen.help.summary.admin-lumen-music-app':
+    'Umožní používateľom otvárať skladby a albumy v tomto hudobnom prehrávači.',
+  'lumen.help.detail.admin-lumen-music-app':
+    'Vypnutý prehrávač zmizne z ponuky Vy > Prehrávanie. Ak vypnete všetky prehrávače, tlačidlá Prehrať sa skryjú a pri skladbách zostanú len ukážky.',
+  'lumen.help.summary.admin-lumen-music-default':
+    'Predvolený hudobný prehrávač pre používateľov, ktorí si žiadny nevybrali.',
+  'lumen.help.detail.admin-lumen-music-default':
+    'Vybrať sa dajú len prehrávače povolené vyššie. Používateľom bez vlastného výberu sa automaticky použije tento prehrávač.',
+  'lumen.help.detail.admin-4k-requests':
+    'Zapnutím sprístupníte v celej inštancii žiadosti o filmy a seriály v 4K aj samostatné sledovanie ich dostupnosti. Vypnutím sa možnosti 4K všade skryjú. Naďalej je potrebná služba Radarr alebo Sonarr pre 4K.',
+  'lumen.help.detail.admin-partial-requests':
+    'Zapnutím umožníte používateľom žiadať o jednotlivé série alebo epizódy. Po vypnutí môžu žiadať len o celé seriály.',
+  'lumen.help.detail.admin-special-episodes':
+    'Zapnutím pridáte špeciálne epizódy zo série 0 do výberu sérií pri žiadosti. Vypnutím sériu 0 z výberu skryjete.',
+  'lumen.help.detail.admin-track-episode-availability':
+    'Zapnutím sa bude sledovať dostupnosť súborov jednotlivých epizód v službe Sonarr a na mediálnych serveroch. Na správne priradenie čísel epizód v službe Sonarr je potrebný poskytovateľ metadát TheTVDB.',
+  'lumen.help.detail.admin-tv-watch-gate-global':
+    'Po zapnutí musia všetci používatelia bez výnimky dopozerať predchádzajúcu bežnú sériu, až potom môžu požiadať o ďalšie série. Po vypnutí môžu jednotliví používatelia požiadať o zapnutie tohto obmedzenia pre svoj účet.',
+  'lumen.help.detail.admin-person-bulk-requests':
+    'Zapnutím pridáte na stránky hercov a režisérov možnosť hromadne požiadať o filmy. Žiadosti sa odosielajú v dávkach po 100. Po vypnutí treba žiadať o každý film zvlášť.',
+  'lumen.help.summary.admin-quota-type':
+    'Vyberte kategóriu médií, ktorej predvolenú kvótu chcete zobraziť alebo uložiť.',
+  'lumen.help.detail.admin-quota-type':
+    'Po zmene kategórie sa zobrazia jej nastavenia. Tlačidlo Uložiť predvolenú kvótu uloží kvótu iba pre aktuálne vybraný typ médií.',
+  'lumen.help.summary.admin-quota-limit':
+    'Maximálny počet žiadostí za dané obdobie (0 = bez obmedzenia).',
+  'lumen.help.detail.admin-quota-limit':
+    'Platí pre používateľov bez vlastnej kvóty. Hodnota 0 umožňuje neobmedzený počet žiadostí. Maximum je 10 000 pre predvolenú kvótu a 100 000 pre kvótu konkrétneho používateľa.',
+  'lumen.help.summary.admin-quota-days':
+    'Počet dní v posuvnom období, za ktoré sa počítajú žiadosti (0 = za celý čas).',
+  'lumen.help.detail.admin-quota-days':
+    'Ak je limit žiadostí vyšší ako 0, hodnota 0 započítava všetky doterajšie žiadosti. Kladná hodnota započítava žiadosti za posledných N dní.',
+  'lumen.help.detail.admin-age-gate-default':
+    'Po zapnutí účty bez výslovne nastaveného odlišného pravidla nemajú prístup k obsahu v kategórii Pre dospelých ani k titulom nad povolenou vekovou hranicou. Po vypnutí sú nové účty predvolene bez obmedzení. Na správcov sa obmedzenia nikdy nevzťahujú.',
+  'lumen.help.detail.admin-age-gate-country':
+    'Dvojpísmenový kód krajiny podľa normy ISO (napríklad US, GB, CA), ktorej vekové klasifikácie sa používajú na filtrovanie obsahu pre účty s obmedzením.',
+  'lumen.help.summary.admin-age-gate-movie-max':
+    'Najvyššia veková klasifikácia filmov, ktoré môžu používatelia s obmedzeným účtom prehliadať alebo si ich vyžiadať.',
+  'lumen.help.detail.admin-age-gate-movie-max':
+    'Používateľom s obmedzeným účtom sa nezobrazia tituly nad touto hranicou ani tituly bez uznávanej vekovej klasifikácie vo vybranej krajine.',
+  'lumen.help.summary.admin-age-gate-tv-max':
+    'Najvyššia veková klasifikácia seriálov, ktoré môžu používatelia s obmedzeným účtom prehliadať alebo si ich vyžiadať.',
+  'lumen.help.detail.admin-age-gate-tv-max':
+    'Server používateľom s obmedzeným účtom zablokuje prístup k seriálom nad touto hranicou alebo bez vekovej klasifikácie vo vybranej krajine.',
+  'lumen.help.detail.admin-include-adult':
+    'Zapnutím povolíte používateľom bez obmedzení pri vyhľadávaní a objavovaní zobrazovať aj výsledky TMDB označené ako obsah pre dospelých. Vypnutím sa tieto výsledky skryjú v celej inštancii.',
+  'lumen.help.detail.admin-category-adult':
+    'Vyžaduje nastavenú službu Whisparr v3 a výslovne udelené oprávnenie Pre dospelých pre každého používateľa. Používateľom s obmedzeným účtom sa obsah v kategórii Pre dospelých nikdy nezobrazí.',
+  'lumen.help.summary.admin-category-sports':
+    'Povolí objavovanie živých športových prenosov, program Tunerr a žiadosti cez Sportarr.',
+  'lumen.help.detail.admin-category-sports':
+    'Zobrazí sekciu Šport v navigácii a umožní zadávať žiadosti o športový obsah cez Sportarr / Tunerr.',
+  'lumen.help.summary.managed-user-age-gate':
+    'Zmeňte vekové obmedzenie servera pre tento účet.',
+  'lumen.help.detail.managed-user-age-gate':
+    'Možnosť Použiť predvolené nastavenie servera sa riadi nastavením Správa > Veková klasifikácia. Možnosť S obmedzením blokuje obsah pre zrelé publikum a dospelých. Možnosť Bez obmedzenia sprístupní celý katalóg, pričom na obsah pre dospelých je potrebné oprávnenie Pre dospelých.',
+  'lumen.help.summary.managed-user-indexer-details':
+    'Určuje, či sa používateľovi vo výsledkoch vyhľadávania zobrazia názvy indexerov Prowlarr.',
+  'lumen.help.detail.managed-user-indexer-details':
+    'V nastaveniach Prowlarr musí byť globálne povolené zobrazovanie podrobností o indexeroch. Výber sa uloží okamžite.',
+  'lumen.help.summary.managed-user-request-dest':
+    'Obmedzte, do ktorých služieb Radarr/Sonarr môžu smerovať žiadosti tohto používateľa.',
+  'lumen.help.detail.managed-user-request-dest':
+    'Vyberte jeden alebo viac cieľov. Ak nevyberiete žiadny, použije sa predvolený výber servera a pravidlá prepisovania.',
+  'lumen.help.summary.managed-user-quota-limit':
+    'Maximálny počet žiadostí pre tohto používateľa v tejto kategórii (prázdne pole = predvolené nastavenie servera).',
+  'lumen.help.detail.managed-user-quota-limit':
+    'Ak necháte polia Limit a Dni prázdne, použije sa predvolená hodnota z nastavení Limity žiadostí. Ak nechcete počet žiadostí obmedziť, zadajte limit 0.',
+  'lumen.help.summary.managed-user-quota-days':
+    'Počet dní v pohyblivom období, za ktoré sa počítajú žiadosti tohto používateľa (0 = celé obdobie).',
+  'lumen.help.detail.managed-user-quota-days':
+    'Ak nastavíte vlastné obdobie, zadajte aj limit žiadostí. Ak necháte obe polia prázdne, použije sa predvolená kvóta servera.',
+  'lumen.help.detail.admin-csrf-protection':
+    'Po zapnutí sa pomocou tokenov CSRF blokujú požiadavky z iných webov, ktoré menia stav aplikácie. Na správne odosielanie súborov cookie je potrebné HTTPS. Vypnutie oslabí ochranu pred CSRF.',
+  'lumen.help.detail.admin-force-ipv4':
+    'Po zapnutí sa pri odchádzajúcich spojeniach skúšajú najprv adresy IPv4 a až potom IPv6. Užitočné, ak v kontajneroch Docker nefunguje smerovanie IPv6.',
+  'lumen.help.detail.admin-trust-proxy':
+    'Po zapnutí sa IP adresa klienta preberá z hlavičiek X-Forwarded-* od jediného dôveryhodného reverzného proxy servera. Ak je aplikácia dostupná priamo bez proxy servera, nechajte túto možnosť vypnutú.',
+  'lumen.help.detail.admin-restrict-admin-signin':
+    'Po zapnutí sa správcovia nemôžu prihlásiť mimo povolených sietí pre správcov. Ak používate reverzný proxy server, zapnite možnosť Dôverovať reverznému proxy serveru a zabezpečte, aby hlavička X-Forwarded-For neobsahovala nedôveryhodné údaje.',
+  'lumen.help.detail.admin-allowed-admin-networks':
+    'Ak je zapnuté obmedzenie podľa siete, správcovia sa môžu prihlasovať najviac zo 100 adries IPv4/IPv6 alebo rozsahov CIDR. Každú adresu alebo rozsah zadajte na samostatný riadok.',
+  'lumen.help.detail.admin-dns-cache-settings':
+    'Po zapnutí sa výsledky vyhľadávania DNS ukladajú do pamäte podľa minimálnej a maximálnej hodnoty TTL uvedenej nižšie. Pri riešení problémov s neaktuálnymi alebo meniacimi sa IP adresami v lokálnej sieti túto možnosť vypnite.',
+  'lumen.help.detail.admin-api-timeout':
+    'Počet sekúnd, ktoré SeerrNG čaká na odpoveď externého API, kým požiadavku ukončí (0 = bez časového limitu). Príliš nízka hodnota môže spôsobovať občasné zlyhania pri načítavaní metadát.',
+  'lumen.help.detail.admin-outbound-proxy':
+    'Po zapnutí sa všetky odchádzajúce požiadavky HTTP/HTTPS zo SeerrNG na služby smerujú cez nastavený proxy server a port. Prichádzajúce pripojenia HTTPS neobsluhuje.',
+  'lumen.help.detail.admin-proxy-password':
+    'Voliteľné heslo pre odchádzajúci proxy server HTTP/HTTPS s overovaním. Po uložení nechajte pole prázdne, ak chcete uložené heslo zachovať.',
+  'lumen.help.detail.admin-proxy-bypass':
+    'Názvy hostiteľov alebo zástupné vzory pre subdomény (napríklad *.local), oddelené čiarkami. Pripojenia k nim obídu odchádzajúci proxy server.',
+  'lumen.help.detail.admin-https-tls':
+    'Možnosť Vypnuté povoľuje iba HTTP. Možnosť Certifikát s vlastným podpisom vytvorí lokálny certifikát pre port HTTPS. Možnosť Vlastný certifikát použije zadané cesty k certifikátu a kľúču vo formáte PEM. Zmeny nastavení prichádzajúcich spojení vyžadujú reštart.',
+  'lumen.help.summary.network-dns-min-ttl':
+    'Minimálny čas uloženia záznamu DNS v sekundách (ak DNS neurčuje dlhší čas).',
+  'lumen.help.detail.network-dns-min-ttl':
+    'Voliteľný minimálny čas uloženia záznamov DNS v pamäti v sekundách. Ak zadáte 0 alebo necháte pole prázdne, použije sa predvolené spracovanie TTL.',
+  'lumen.help.summary.network-dns-max-ttl':
+    'Maximálny čas uloženia odpovede DNS v sekundách.',
+  'lumen.help.detail.network-dns-max-ttl':
+    'Určuje, ako dlho môže výsledok DNS zostať vo vyrovnávacej pamäti, kým sa musí vyhľadať znova. Užitočné pri dynamických IP adresách v lokálnej sieti alebo v kontajneroch.',
+  'lumen.help.summary.network-proxy-host':
+    'Názov hostiteľa alebo IP adresa odchádzajúceho proxy servera HTTP/HTTPS.',
+  'lumen.help.detail.network-proxy-host':
+    'Povinné, ak je zapnutý odchádzajúci proxy server. Neuvádzajte http://, pokiaľ nastavenie proxy servera neočakáva iba názov hostiteľa alebo IP adresu.',
+  'lumen.help.summary.network-proxy-port':
+    'Port TCP odchádzajúceho proxy servera.',
+  'lumen.help.detail.network-proxy-port':
+    'Medzi bežné porty proxy serverov patria 8080, 3128 a 8888.',
+  'lumen.help.summary.network-proxy-ssl':
+    'Pripája sa k samotnému proxy serveru cez TLS/HTTPS.',
+  'lumen.help.detail.network-proxy-ssl':
+    'Zapnite len vtedy, ak proxy server priamo prijíma šifrované pripojenia TLS.',
+  'lumen.help.summary.network-proxy-user':
+    'Používateľské meno pre odchádzajúci proxy server s overovaním.',
+  'lumen.help.detail.network-proxy-user':
+    'Voliteľné, pokiaľ proxy server nevyžaduje základné overovanie (Basic).',
+  'lumen.help.summary.network-proxy-clear-password':
+    'Pri uložení odstráni uložené heslo odchádzajúceho proxy servera.',
+  'lumen.help.detail.network-proxy-clear-password':
+    'Ak chcete odstrániť uložené heslo proxy servera, začiarknite túto možnosť a uložte nastavenia. Kým je začiarknutá, pole hesla sa nedá upraviť.',
+  'lumen.help.summary.network-proxy-bypass-local':
+    'Pri pripojení na adresy spätnej slučky a súkromné adresy v lokálnej sieti sa odchádzajúci proxy server nepoužije.',
+  'lumen.help.detail.network-proxy-bypass-local':
+    'Požiadavky na Radarr, Sonarr, Plex a Prowlarr v lokálnom prostredí Docker, v lokálnej sieti alebo cez spätnú slučku sa odosielajú priamo.',
+  'lumen.help.summary.network-tls-port':
+    'Port TCP, na ktorom vstavaný server HTTPS aplikácie SeerrNG prijíma pripojenia.',
+  'lumen.help.detail.network-tls-port':
+    'Musí sa líšiť od portu HTTP (predvolená hodnota je 5056). Zmena tohto portu vyžaduje reštart SeerrNG.',
+  'lumen.help.summary.network-tls-hostnames':
+    'Názvy hostiteľov a IP adresy uvedené v poli SAN certifikátu s vlastným podpisom.',
+  'lumen.help.detail.network-tls-hostnames':
+    'Názvy DNS a IP adresy oddelené čiarkami (predvolené: localhost,127.0.0.1,::1), ktoré prehliadače akceptujú pri overovaní vygenerovaného certifikátu.',
+  'lumen.help.summary.network-tls-cert-file':
+    'Cesta k súboru certifikátu vo formáte PEM z pohľadu procesu SeerrNG.',
+  'lumen.help.detail.network-tls-cert-file':
+    'Ak je vstavané HTTPS nastavené na režim Vlastný certifikát, kontajner alebo proces SeerrNG musí mať k súboru prístup na čítanie.',
+  'lumen.help.summary.network-tls-key-file':
+    'Cesta k nešifrovanému súkromnému kľúču z pohľadu procesu SeerrNG.',
+  'lumen.help.detail.network-tls-key-file':
+    'Kľúč musí zodpovedať súboru certifikátu a smie ho čítať iba používateľ, pod ktorým beží SeerrNG.',
+  'lumen.help.summary.network-tls-ca-file':
+    'Voliteľná cesta k súboru PEM s reťazcom medziľahlých certifikátov CA.',
+  'lumen.help.detail.network-tls-ca-file':
+    'Potrebné len vtedy, ak klienti vyžadujú, aby sa spolu s vlastným certifikátom poskytovali aj medziľahlé certifikáty.',
+  'lumen.help.summary.network-tls-cert-notice':
+    'Zobrazí odtlačok certifikátu SHA-256 na prihlasovacích stránkach.',
+  'lumen.help.detail.network-tls-cert-notice':
+    'Členovia domácnosti si pri prihlasovaní môžu overiť odtlačok certifikátu s vlastným podpisom alebo certifikátu od súkromnej CA.',
+  'lumen.help.summary.network-tls-redirect-http':
+    'Automaticky presmeruje nešifrovanú prevádzku HTTP na port HTTPS.',
+  'lumen.help.detail.network-tls-redirect-http':
+    'Pred zapnutím uložte nastavenia HTTPS a otestujte pripojenie. Ak HTTPS nebude fungovať, rozhranie môže byť v prehliadači nedostupné.',
+  'lumen.help.summary.network-tls-allow-http-auth':
+    'Povolí používanie prihlasovacích súborov cookie prehliadača cez nešifrované HTTP.',
+  'lumen.help.detail.network-tls-allow-http-auth':
+    'Bezpečnejšie je nechať túto možnosť vypnutú. Zapínajte ju len v izolovaných lokálnych sieťach, kde klienti nedokážu overiť TLS. Súbory cookie relácie sa cez HTTP dajú zachytiť.',
+  'lumen.help.summary.network-tls-http-ack':
+    'Potvrďte, že prijímate riziko prenosu prihlasovacích súborov cookie cez nešifrované HTTP.',
+  'lumen.help.detail.network-tls-http-ack':
+    'Potvrdenie je povinné, ak povolíte prihlásené relácie prehliadača cez HTTP a zároveň vypnete vstavané HTTPS.',
+  'lumen.help.summary.connection-host-name':
+    'Krátky, ľahko rozpoznateľný názov v rozbaľovacích zoznamoch hostiteľov služieb.',
+  'lumen.help.detail.connection-host-name':
+    'Vyberte ľahko rozpoznateľný názov, napríklad Server Unraid alebo Hostiteľ Docker (najviac 64 znakov; uložiť možno najviac 16 hostiteľov).',
+  'lumen.help.summary.connection-host-address':
+    'Názov hostiteľa alebo IP adresa bez schémy a portu.',
+  'lumen.help.detail.connection-host-address':
+    'Zadajte len názov hostiteľa alebo IP adresu (napr. 192.168.1.20 alebo media-server). Výberom uloženého hostiteľa vyplníte pole Názov hostiteľa vo formulároch služieb.',
+  'lumen.help.summary.saved-connection-host':
+    'Automaticky vyplní pole Názov hostiteľa zo zoznamu hostiteľov pripojení.',
+  'lumen.help.detail.saved-connection-host':
+    'Výberom uloženého hostiteľa skopírujete jeho názov do formulára nižšie. Uložených hostiteľov spravujte na stránke /admin/connection-hosts.',
+  'lumen.help.summary.discovery-trakt-client-id':
+    'ID klienta aplikácie v Trakt API na prepojenie zoznamu na pozretie a histórie sledovania.',
+  'lumen.help.detail.discovery-trakt-client-id':
+    'Zaregistrujte aplikáciu na trakt.tv/oauth/applications, aby si používatelia mohli pripojiť Trakt v sekcii Prepojené účty.',
+  'lumen.help.summary.discovery-anilist-client-id':
+    'ID klienta AniList OAuth na synchronizáciu zoznamov anime.',
+  'lumen.help.detail.discovery-anilist-client-id':
+    'V nastaveniach pre vývojárov v AniList vytvorte klienta OAuth, aby používatelia mohli v sekcii Prepojené účty udeliť prístup k svojmu účtu AniList.',
+  'lumen.help.summary.discovery-anilist-client-secret':
+    'Tajný kľúč klienta AniList OAuth (po uložení sa nezobrazuje).',
+  'lumen.help.detail.discovery-anilist-client-secret':
+    'Na výmenu tokenov cez AniList OAuth je potrebný spolu s ID klienta. Ak chcete uložený kľúč ponechať, nechajte pole prázdne.',
+  'lumen.help.summary.discovery-simkl-client-id':
+    'ID klienta Simkl API na evidenciu sledovania s prepojením cez PIN.',
+  'lumen.help.detail.discovery-simkl-client-id':
+    'Vytvorte aplikáciu na simkl.com/settings/developer, aby si používatelia mohli prepojiť účty Simkl pomocou kódu PIN.',
+  'lumen.help.summary.discovery-mdblist-api-key':
+    'Kľúč MDBList API pre server na získavanie vybraných hodnotení a dopĺňanie údajov v zoznamoch.',
+  'lumen.help.detail.discovery-mdblist-api-key':
+    'Vygenerujte kľúč API v nastaveniach účtu MDBList. Ak chcete uložený kľúč ponechať, nechajte pole prázdne.',
+  'lumen.help.summary.discovery-region-discover':
+    'Predvolený filter krajiny pre riadky v sekcii Objavovať, pokiaľ si ho používatelia nezmenia.',
+  'lumen.help.detail.discovery-region-discover':
+    'Ponechajte možnosť Ľubovoľný región, ak výsledky v sekcii Objavovať nechcete obmedziť podľa krajiny vydania.',
+  'lumen.help.summary.discovery-region-streaming':
+    'Predvolená krajina pre poskytovateľov obsahu a dostupnosť streamovania.',
+  'lumen.help.detail.discovery-region-streaming':
+    'Určuje, v ktorých katalógoch streamovacích služieb sa overuje dostupnosť a predplatné používateľov, pokiaľ si používateľ nenastaví inú krajinu.',
+  'lumen.help.summary.discovery-language-discover':
+    'Predvolený filter pôvodného hovoreného jazyka v sekcii Objavovať.',
+  'lumen.help.detail.discovery-language-discover':
+    'Ponechajte možnosť Ľubovoľný jazyk, ak chcete zobraziť tituly vo všetkých pôvodných jazykoch.',
+  'lumen.help.summary.discovery-language-blocklist':
+    'Jazyk používaný pri kontrole štítkov a žánrov na automatické skrývanie titulov.',
+  'lumen.help.detail.discovery-language-blocklist':
+    'Nezávisí od nastavenia jazyka v sekcii Objavovať. Určuje, ktoré názvy štítkov a žánrov z TMDB a ktoré výsledky kontroly sa vyhodnocujú pri automatickom skrývaní titulov.',
+  'lumen.help.summary.discovery-hide-available':
+    'Skryje v riadkoch sekcie Objavovať tituly, ktoré už sú dostupné v knižniciach.',
+  'lumen.help.detail.discovery-hide-available':
+    'Ovplyvní riadky v sekcii Objavovať na celom serveri. Dostupné tituly sa naďalej zobrazujú vo výsledkoch vyhľadávania.',
+  'lumen.help.summary.discovery-hide-blocklisted':
+    'Skryje v sekcii Objavovať tituly zo zoznamu Skryté tituly aj pred jeho správcami.',
+  'lumen.help.detail.discovery-hide-blocklisted':
+    'Ak je táto možnosť vypnutá, používatelia s oprávnením Spravovať skryté tituly ich v sekcii Objavovať naďalej uvidia.',
+  'lumen.help.summary.discovery-blocklist-keywords':
+    'ID kľúčových slov TMDB oddelené čiarkami. Úlohy podľa nich automaticky pridávajú tituly do zoznamu Skryté tituly.',
+  'lumen.help.detail.discovery-blocklist-keywords':
+    'Najviac 100 číselných ID kľúčových slov TMDB. Ak chcete nájsť ID podľa názvu, použite možnosť Nájsť kľúčové slová nižšie.',
+  'lumen.help.summary.discovery-blocklist-pages':
+    'Počet strán výsledkov TMDB (0–250), ktoré sa prehľadajú pre každý štítok alebo žáner.',
+  'lumen.help.detail.discovery-blocklist-pages':
+    'Pri vyššej hodnote úloha Spracovať pravidlá pre skryté tituly zahrnie aj ďalšie strany katalógu, ale vykoná viac volaní API (predvolená hodnota: 50).',
+  'lumen.help.summary.streaming-policy-enabled':
+    'Uplatňuje pravidlá na automatické schvaľovanie, ponechanie na schválenie alebo zamietanie žiadostí podľa predplatného streamovacích služieb.',
+  'lumen.help.detail.streaming-policy-enabled':
+    'Ak je táto možnosť vypnutá, predplatné streamovacích služieb slúži len na informáciu a žiadosti neblokuje ani nemení.',
+  'lumen.help.summary.streaming-policy-when':
+    'Podmienka, ktorá sa vyhodnocuje podľa uložených predplatných žiadateľa.',
+  'lumen.help.detail.streaming-policy-when':
+    'Vykoná akciu so žiadosťou uvedenú nižšie, ak dostupnosť požadovaného filmu alebo seriálu vo vybraných službách zodpovedá nastaveniu Dostupné alebo Nedostupné.',
+  'lumen.help.summary.streaming-policy-action':
+    'Akcia, ktorá sa vykoná, keď je splnená podmienka dostupnosti v streamovacích službách.',
+  'lumen.help.detail.streaming-policy-action':
+    'Zamietnuť zablokuje žiadosť a zobrazí vašu správu. Vyžadovať schválenie ponechá žiadosť čakať na schválenie. Schváliť ju automaticky schváli.',
+  'lumen.help.summary.streaming-policy-rejection':
+    'Správa, ktorá sa zobrazí používateľom, keď sa žiadosť zamietne podľa tohto pravidla.',
+  'lumen.help.detail.streaming-policy-rejection':
+    'Vysvetlenie v obyčajnom texte (najviac 1 000 znakov), ktoré členom objasní, prečo bola žiadosť zamietnutá.',
+  'lumen.help.summary.streaming-policy-override':
+    'Umožní jednotlivým používateľom alebo správcom žiadostí obísť toto pravidlo.',
+  'lumen.help.detail.streaming-policy-override':
+    'Ak je táto možnosť zapnutá, pri žiadostiach s príslušným oprávnením možno zrušiť zamietnutie podľa pravidla pre streamovacie služby.',
+  'lumen.help.summary.identity-pack-ack':
+    'Potvrďte zverejnenie zdieľaných priradení pre všetkých používateľov tohto servera.',
+  'lumen.help.detail.identity-pack-ack':
+    'Toto potvrdenie je povinné, pretože zdieľané balíky sa okamžite použijú pre všetkých používateľov (osobné priradenia titulov majú naďalej prednosť).',
+  'lumen.help.summary.metadata-tv-provider':
+    'Hlavný zdroj metadát pre stránky seriálov a ich sérií.',
+  'lumen.help.detail.metadata-tv-provider':
+    'TMDB používa databázu The Movie Database. Ak v Sonarr zapnete sledovanie dostupnosti jednotlivých epizód, potrebujete TheTVDB. Po zmene nastavenie otestujte.',
+  'lumen.help.summary.metadata-anime-provider':
+    'Hlavný zdroj metadát pre anime seriály a ich epizódy.',
+  'lumen.help.detail.metadata-anime-provider':
+    'Vyberte, či sa majú série a epizódy anime číslovať podľa TMDB alebo TheTVDB.',
+  'lumen.help.summary.metadata-caa-concurrent':
+    'Maximálny počet súbežných požiadaviek na Cover Art Archive (1–5).',
+  'lumen.help.detail.metadata-caa-concurrent':
+    'Nastavte nízku hodnotu (1–2), aby služby MusicBrainz a Cover Art Archive neobmedzovali požiadavky.',
+  'lumen.help.summary.metadata-caa-rps':
+    'Celkový povolený počet požiadaviek na Cover Art Archive za sekundu (1–50).',
+  'lumen.help.detail.metadata-caa-rps':
+    'Do limitu sa započítavajú aj overené kroky presmerovania na servery Internet Archive.',
+  'lumen.help.detail.admin-metadata-books':
+    'Trojpísmenové kódy ISO oddelené čiarkami (napríklad eng, fre, ger; najviac 50). Ak chcete povoliť všetky jazyky, nechajte pole prázdne.',
+  'lumen.help.summary.metadata-cred-comicvine':
+    'Bezplatný kľúč API služby ComicVine na objavovanie a vyhľadávanie komiksov.',
+  'lumen.help.detail.metadata-cred-comicvine':
+    'Zaregistrujte sa na comicvine.gamespot.com/api. Po uložení nechajte pole prázdne, ak chcete ponechať uložený kľúč.',
+  'lumen.help.summary.metadata-cred-metron':
+    'Voliteľný token služby Metron na náhradné vyhľadávanie zhôd pri komiksoch.',
+  'lumen.help.detail.metadata-cred-metron':
+    'Použije sa, keď vyhľadávanie v ComicVine nenájde zhodu. Vyžaduje účet v službe Metron.',
+  'lumen.help.summary.metadata-cred-google-books':
+    'Kľúč API služby Google Books na vyhľadávanie verejne dostupných časopisov a kníh.',
+  'lumen.help.detail.metadata-cred-google-books':
+    'V Google Cloud Console vytvorte kľúč Books API, ktorý sa pri objavovaní časopisov používa spolu s LazyLibrarian.',
+  'lumen.help.summary.metadata-cred-youtube':
+    'Kľúč rozhrania Google YouTube Data API v3 na import verejných zoznamov prehrávania z YouTube.',
+  'lumen.help.detail.metadata-cred-youtube':
+    'Kľúč je potrebný na identifikáciu položiek v zoznamoch prehrávania na YouTube. Na samotné odkazy na upútavky ho nepotrebujete.',
+  'lumen.help.summary.metadata-cred-remove':
+    'Začiarknutím tejto možnosti a uložením odstránite uložený prístupový údaj k zdroju metadát.',
+  'lumen.help.detail.metadata-cred-remove':
+    'Kým je možnosť začiarknutá, náhradný kľúč nemožno zadať. Po uložení sa uložený tajný údaj odstráni.',
+  'lumen.help.detail.admin-swipe':
+    'Po zapnutí sa v navigácii Lumenu zobrazí sekcia Potiahnutie s kartami odporúčaní. Po vypnutí sa sekcia Potiahnutie skryje všetkým členom.',
+  'lumen.help.summary.ai-swipe-provider':
+    'Služba AI, ktorá zoraďuje karty v sekcii Potiahnutie a vysvetľuje výber titulov.',
+  'lumen.help.detail.ai-swipe-provider':
+    'Pri nastavení Vypnuté sa zachová poradie katalógu a externá AI sa nepoužíva. Pri použití Anthropic alebo servera kompatibilného s OpenAI sa na zoradenie kariet odosielajú názvy titulov, poznámky o preferenciách a história potiahnutí.',
+  'lumen.help.summary.ai-swipe-model':
+    'Identifikátor modelu, ktorý vyžaduje váš poskytovateľ AI.',
+  'lumen.help.detail.ai-swipe-model':
+    'Výberom Anthropic sa automaticky vyplní predvolený model Claude a prepíše sa predtým zadaný model. Pri Ollama alebo LM Studio zadajte značku stiahnutého modelu.',
+  'lumen.help.summary.ai-swipe-base-url':
+    'Základná URL adresa API služby OpenAI alebo kompatibilného lokálneho servera.',
+  'lumen.help.detail.ai-swipe-base-url':
+    'Príklad: https://api.openai.com/v1 alebo http://ollama:11434/v1. Pri použití Anthropic sa toto nastavenie ignoruje.',
+  'lumen.help.summary.ai-swipe-effort':
+    'Určuje mieru úsilia pri uvažovaní, ktorú má model AI vynaložiť.',
+  'lumen.help.detail.ai-swipe-effort':
+    'Vyššia miera úsilia môže zlepšiť odporúčania, no predĺži odozvu a zvýši náklady na tokeny pri každej sade kariet v sekcii Potiahnutie.',
+  'lumen.help.summary.ai-swipe-api-key':
+    'Tajný kľúč API pre Anthropic alebo vzdialených poskytovateľov kompatibilných s OpenAI.',
+  'lumen.help.detail.ai-swipe-api-key':
+    'Pri lokálnych serveroch, ktoré nevyžadujú overenie (napríklad Ollama), je kľúč voliteľný. Ak chcete uložený kľúč ponechať, nechajte pole prázdne.',
+  'lumen.help.summary.ai-swipe-clear-key':
+    'Pri uložení zmien odstráni uložený kľúč API pre AI v sekcii Objavovať.',
+  'lumen.help.detail.ai-swipe-clear-key':
+    'Odstráni uložený kľúč z konfigurácie servera. Samotné vypnutie poskytovateľa AI uložený kľúč neodstráni, ak toto políčko nezačiarknete.',
+  'lumen.help.detail.admin-recognition':
+    'Po zapnutí môžu používatelia zdieľať snímky obrazovky, URL adresy a kódy ISBN, aby našli tituly a požiadali o ich pridanie. Vypnutím sa deaktivuje vyhľadávanie titulov zo zdieľaného obsahu.',
+  'lumen.help.summary.recognition-local-ocr':
+    'Lokálne extrahuje text z nahratých snímok obrazovky pomocou Tesseractu.',
+  'lumen.help.detail.recognition-local-ocr':
+    'Po zapnutí sa text rozpoznáva na serveri SeerrNG a snímky sa neposielajú žiadnej službe AI tretej strany.',
+  'lumen.help.summary.recognition-vision-provider':
+    'Voliteľný externý model AI na spracovanie ťažko čitateľných snímok obrazovky.',
+  'lumen.help.detail.recognition-vision-provider':
+    'Pri nastavení Vypnuté sa používa iba lokálne OCR. Dôležité: zmena poskytovateľa rozpoznávania obrázkov automaticky zruší začiarknutie súhlasu s odosielaním nahratých obrázkov. Súhlas musíte potvrdiť znova.',
+  'lumen.help.summary.recognition-vision-base-url':
+    'Základná URL adresa servera na rozpoznávanie obrázkov kompatibilného s OpenAI.',
+  'lumen.help.detail.recognition-vision-base-url':
+    'Dôležité: úpravou základnej URL adresy sa automaticky zruší súhlas s odosielaním nahratých obrázkov. Novú adresu musíte výslovne schváliť.',
+  'lumen.help.summary.recognition-vision-model':
+    'ID modelu s podporou obrázkov (napríklad claude-sonnet alebo gpt-4o).',
+  'lumen.help.detail.recognition-vision-model':
+    'Model musí u vybraného poskytovateľa podporovať obrázky na vstupe.',
+  'lumen.help.summary.recognition-vision-api-key':
+    'Tajný kľúč API poskytovateľa rozpoznávania obrázkov.',
+  'lumen.help.detail.recognition-vision-api-key':
+    'Kľúč sa bezpečne uloží na serveri a po uložení sa už nezobrazí.',
+  'lumen.help.summary.recognition-vision-clear-key':
+    'Pri uložení zmien odstráni uložený kľúč API na rozpoznávanie obrázkov.',
+  'lumen.help.detail.recognition-vision-clear-key':
+    'Pri uložení zmien sa uložený kľúč API na rozpoznávanie obrázkov odstráni.',
+  'lumen.help.summary.recognition-external-consent':
+    'Na odosielanie obrázkov používateľov do služby AI je potrebný výslovný súhlas.',
+  'lumen.help.detail.recognition-external-consent':
+    'Nahraté snímky obrazovky zostanú na lokálnom serveri, ak toto políčko nezačiarknete. Zmenou poskytovateľa rozpoznávania obrázkov alebo základnej URL adresy sa začiarknutie automaticky zruší.',
+  'lumen.help.summary.recognition-max-image':
+    'Maximálna veľkosť jednej nahrávanej snímky obrazovky v MiB (0,0625–20 MiB).',
+  'lumen.help.detail.recognition-max-image':
+    'Vyšší limit umožňuje nahrávať nekomprimované snímky obrazovky, no pri nahrávaní sa využije viac pamäte. Predvolený limit je 6 MiB.',
+  'lumen.help.summary.override-service':
+    'Cieľová služba *arr, pre ktorú platí toto pravidlo prepísania nastavení.',
+  'lumen.help.detail.override-service':
+    'Zmena typu služby odstráni nekompatibilné podmienky a načíta profily kvality, koreňové priečinky a značky vybranej služby.',
+  'lumen.help.summary.override-condition':
+    'Voliteľný filter. Musia byť splnené všetky vyplnené podmienky.',
+  'lumen.help.detail.override-condition':
+    'Zadajte číselné ID alebo kódy oddelené čiarkami, prípadne nižšie použite možnosť Vyhľadať podmienky podľa názvu na automatické pridávanie alebo odoberanie hodnôt.',
+  'lumen.help.summary.override-setting':
+    'Hodnota, ktorá sa pri žiadostiach spĺňajúcich podmienky použije namiesto predvolenej hodnoty služby.',
+  'lumen.help.detail.override-setting':
+    'Ak sú splnené všetky podmienky pravidla, nahradí predvolený profil, koreňový priečinok alebo značky cieľovej služby.',
+  'lumen.help.summary.override-tag':
+    'Automaticky pridá túto značku k žiadostiam, ktoré spĺňajú podmienky.',
+  'lumen.help.detail.override-tag':
+    'Pridá ID tejto značky služby do zoznamu ID značiek v pravidle alebo ho zo zoznamu odoberie.',
+  'lumen.help.summary.notify-enabled':
+    'Zapne alebo vypne tento kanál oznámení pre celý server.',
+  'lumen.help.detail.notify-enabled':
+    'Po vypnutí sa prostredníctvom tohto kanála neposielajú žiadne oznámenia a príslušné možnosti pre jednotlivých používateľov sa skryjú, ak sú k dispozícii.',
+  'lumen.help.summary.notify-embed-poster':
+    'Pridá plagát titulu do oznámení, ktoré to podporujú.',
+  'lumen.help.detail.notify-embed-poster':
+    'Po vypnutí sa odosielajú iba textové oznámenia. Niektoré kanály (napríklad Apprise) plagáty nevkladajú.',
+  'lumen.help.summary.notify-field-default':
+    'Nastavenie pripojenia alebo správ pre konkrétny kanál.',
+  'lumen.help.detail.notify-field-default':
+    'Uložené citlivé údaje (hostiteľ SMTP, používateľské meno SMTP, tokeny a podpisové kľúče) sa po opätovnom načítaní nezobrazia. Uloženú hodnotu odstránite tlačidlom Vymazať.',
+  'lumen.help.summary.notify-email-encryption':
+    'Režim TLS pri pripájaní k poštovému serveru SMTP.',
+  'lumen.help.detail.notify-email-encryption':
+    'Automatický režim použije STARTTLS, ak ho server ponúka. Implicitné TLS používa SMTPS (port 465). Pri voľbe Vyžadovať STARTTLS sa nešifrované pripojenie odmietne. Voľba Žiadne používa nešifrované SMTP.',
+  'lumen.help.summary.notify-email-switch':
+    'Voliteľné nastavenia formátu a doručovania e-mailov zo servera.',
+  'lumen.help.detail.notify-email-switch':
+    'Voľba Vyžadovať e-mail používateľa vyžaduje od príjemcov platnú e-mailovú adresu. Voľba Povoliť certifikáty s vlastným podpisom umožňuje použiť súkromné certifikáty SMTP. Voľba Verejné logo skryje názov inštancie.',
+  'lumen.help.summary.notify-webhook-variables':
+    'Nahradí {placeholders} v parametroch alebo ceste adresy URL webhooku.',
+  'lumen.help.detail.notify-webhook-variables':
+    'Po zapnutí môžete premenné šablóny používať v adrese URL webhooku aj v tele požiadavky vo formáte JSON.',
+  'lumen.help.summary.notify-discord-mentions':
+    'Pri vybraných udalostiach označí používateľov a rolu pre oznámenia v službe Discord.',
+  'lumen.help.detail.notify-discord-mentions':
+    'Po vypnutí sa správy odosielajú bez @zmienok. Po zapnutí sa podľa nastavených identifikátorov označí rola pre oznámenia aj používatelia služby Discord.',
+  'lumen.help.summary.notify-discord-user-locale':
+    'Ak je to možné, odosiela oznámenia v jazyku rozhrania každého príjemcu.',
+  'lumen.help.detail.notify-discord-user-locale':
+    'Ak používateľ nemá nastavený vlastný jazyk, použije sa jazyk kanála.',
+  'lumen.help.summary.notify-slack-actions':
+    'Pridá do oznámení v službe Slack interaktívne tlačidlá Schváliť a Zamietnuť.',
+  'lumen.help.detail.notify-slack-actions':
+    'Vyžaduje ID pracovného priestoru aplikácie Slack, tajný podpisový kľúč a prepojenia účtov Slack s účtami SeerrNG uvedené nižšie.',
+  'lumen.help.summary.notify-auth-mode':
+    'Spôsob overovania pri odosielaní na tento server.',
+  'lumen.help.detail.notify-auth-mode':
+    'Voľba Žiadne odosiela požiadavky bez overenia. Voľba Používateľské meno a heslo používa overovanie HTTP Basic. Voľba Prístupový token používa token typu Bearer.',
+  'lumen.help.summary.notify-ntfy-priority':
+    'Úroveň naliehavosti oznámení ntfy (od 1 – najnižšia po 5 – naliehavá).',
+  'lumen.help.detail.notify-ntfy-priority':
+    'Určuje, či telefón vydá zvuk alebo zavibruje, a nastavuje prioritu bannerov v aplikácii ntfy (predvolene 3).',
+  'lumen.help.summary.notify-telegram-silent':
+    'Doručuje správy do skupiny alebo kanála bez zvukového upozornenia.',
+  'lumen.help.detail.notify-telegram-silent':
+    'Pri oznámeniach zo servera zodpovedá príznaku disable_notification v službe Telegram.',
+  'lumen.help.summary.notify-pushover-sound':
+    'Predvolený zvuk oznámení zo servera v službe Pushover.',
+  'lumen.help.detail.notify-pushover-sound':
+    'Ponuka sa vyplní po uložení platného tokenu API aplikácie Pushover.',
+  'lumen.help.summary.servarr-backend':
+    'Serverový softvér, ktorý spracúva žiadosti o knihy a audioknihy.',
+  'lumen.help.detail.servarr-backend':
+    'Pri úprave existujúcej služby sa toto nastavenie nedá zmeniť. Ak chcete zmeniť serverový softvér, službu odstráňte a znova pridajte. Predvolený port je 8787 pre ChaptarrNG a Bindery alebo 3000 pre BookOrbit.',
+  'lumen.help.summary.servarr-book-format':
+    'Vyberte, či má služba spracúvať e-knihy, audioknihy alebo oba formáty.',
+  'lumen.help.detail.servarr-book-format':
+    'ChaptarrNG a Readarr vyžadujú samostatné pripojenia pre e-knihy a audioknihy. Bindery a BookOrbit podporujú oba formáty v jednom pripojení. Zmenou sa zruší výber profilu a priečinka.',
+  'lumen.help.summary.servarr-bookorbit-user':
+    'Voliteľné používateľské meno pre prihlásenie do BookOrbit.',
+  'lumen.help.detail.servarr-bookorbit-user':
+    'Ak namiesto používateľského mena a hesla používate kľúč API služby BookOrbit, nechajte pole prázdne.',
+  'lumen.help.summary.servarr-conn-name':
+    'Názov zobrazovaný v záznamoch SeerrNG a pri výbere služby počas zadávania žiadosti.',
+  'lumen.help.detail.servarr-conn-name':
+    'Zobrazí sa používateľom s oprávnením zadávať žiadosti, ak je pre rovnaký typ médií dostupných viac služieb.',
+  'lumen.help.summary.servarr-conn-hostname':
+    'Názov hostiteľa alebo IP adresa (bez http:// a čísla portu).',
+  'lumen.help.detail.servarr-conn-hostname':
+    'Pole môžete vyplniť aj výberom hostiteľa uloženého pripojenia vyššie.',
+  'lumen.help.summary.servarr-conn-port': 'Port TCP, na ktorom služba počúva.',
+  'lumen.help.detail.servarr-conn-port':
+    'Predvolené porty: Radarr 7878, Sonarr 8989, Lidarr 8686, Readarr 8787, BookOrbit 3000, Mylar 8090, Kapowarr 5656.',
+  'lumen.help.summary.servarr-conn-base-url':
+    'Voliteľná základná cesta URL, ak je služba dostupná na podriadenej ceste reverzného proxy servera.',
+  'lumen.help.detail.servarr-conn-base-url':
+    'Napríklad /radarr alebo /sonarr. Ak je služba dostupná priamo na koreňovej ceste /, nechajte pole prázdne.',
+  'lumen.help.summary.servarr-conn-external-url':
+    'Voliteľná adresa URL, ktorú odkaz Otvoriť v službe otvorí správcom v prehliadači.',
+  'lumen.help.detail.servarr-conn-external-url':
+    'Táto adresa sa používa iba v odkazoch. Požiadavky API naďalej používajú názov hostiteľa, port a základnú cestu.',
+  'lumen.help.summary.servarr-conn-api-key':
+    'Kľúč API (alebo heslo či kľúč pre BookOrbit) z nastavení služby.',
+  'lumen.help.detail.servarr-conn-api-key':
+    'Kľúč je potrebný na otestovanie a uloženie pripojení. Ak ho po uložení chcete ponechať, nechajte pole prázdne alebo sa riaďte zástupným textom „Uložený kľúč“.',
+  'lumen.help.summary.servarr-root-folder':
+    'Cesta k priečinku v súborovom systéme služby, do ktorého sa ukladajú stiahnuté súbory.',
+  'lumen.help.detail.servarr-root-folder':
+    'Povinné pre Kapowarr, voliteľné pre Mylar.',
+  'lumen.help.summary.servarr-use-ssl':
+    'Pripájať sa k tejto službe cez HTTPS namiesto HTTP.',
+  'lumen.help.detail.servarr-use-ssl':
+    'Zapnite len vtedy, ak port služby priamo podporuje TLS/HTTPS.',
+  'lumen.help.summary.servarr-default':
+    'Nastaviť ako predvolený cieľ žiadostí pre tento typ médií.',
+  'lumen.help.detail.servarr-default':
+    'Žiadosti sa sem smerujú automaticky, pokiaľ používateľ nevyberie iný cieľ alebo smerovanie nezmení pravidlo pre žiadosti.',
+  'lumen.help.summary.servarr-4k':
+    'Vyhradiť túto inštanciu výlučne pre žiadosti v rozlíšení 4K/2160p.',
+  'lumen.help.detail.servarr-4k':
+    'Sem sa smerujú len žiadosti v rozlíšení 4K. Táto voľba nezapína 4K pre celú aplikáciu (globálne nastavenie 4K nájdete v časti Pravidlá a predvolené nastavenia žiadostí).',
+  'lumen.help.summary.servarr-sync':
+    'Synchronizovať dostupnosť položiek v knižnici a žiadostiach podľa tejto služby.',
+  'lumen.help.detail.servarr-sync':
+    'Voľba „Synchronizovať dostupnosť“ alebo „Zapnúť skenovanie knižnice“ pravidelne kontroluje túto službu a aktualizuje dostupnosť položiek v SeerrNG.',
+  'lumen.help.summary.servarr-search':
+    'Určuje, či sa hneď po schválení automaticky spustí vyhľadávanie v indexeroch.',
+  'lumen.help.detail.servarr-search':
+    'Pri voľbe „Preskočiť automatické vyhľadávanie“ sa v službách *arr schválené položky nevyhľadajú. V zberných službách voľba „Vyhľadať po schválení“ spustí vyhľadávanie okamžite po schválení.',
+  'lumen.help.summary.servarr-tag-requests':
+    'Automaticky vytvárať štítky žiadateľov a pridávať ich k odoslaným položkám.',
+  'lumen.help.detail.servarr-tag-requests':
+    'Nové položky v službách Radarr/Sonarr/Lidarr/Whisparr označí štítkami s používateľským menom a ID žiadateľa.',
+  'lumen.help.summary.servarr-anime-only':
+    'Zobrazovať tlačidlo pre tento cieľ iba pri anime tituloch.',
+  'lumen.help.detail.servarr-anime-only':
+    'Užitočné na smerovanie anime filmov alebo seriálov do vyhradenej inštancie.',
+  'lumen.help.summary.servarr-sonarr-option':
+    'Predvolené nastavenia Sonarr pre nové žiadosti o seriály.',
+  'lumen.help.detail.servarr-sonarr-option':
+    'Pri odosielaní nového seriálu do Sonarr nastavuje typ seriálu, typ anime seriálu, poradie sérií (oficiálne alebo automatické) a režim monitorovania.',
+  'lumen.help.summary.servarr-season-folders':
+    'Ukladať stiahnuté epizódy seriálov do podpriečinkov podľa série.',
+  'lumen.help.detail.servarr-season-folders':
+    'Pri vytváraní seriálu priamo nastavuje voľbu „Priečinky sérií“ v Sonarr.',
+  'lumen.help.summary.servarr-min-availability':
+    'Najskoršia fáza vydania, od ktorej Radarr považuje titul za dostupný na stiahnutie.',
+  'lumen.help.detail.servarr-min-availability':
+    'Voľba „Vydané“ čaká na vydanie na domáce sledovanie, „V kinách“ umožňuje sťahovať aj záznamy z kina a „Oznámené“ spustí monitorovanie okamžite.',
+  'lumen.help.summary.servarr-queue-size':
+    'Maximálny počet položiek, ktoré sa z tejto služby načítajú z aktívneho frontu sťahovania (predvolene 1000).',
+  'lumen.help.detail.servarr-queue-size':
+    'Obmedzuje počet položiek načítaných pri jednej kontrole frontu, aby dlhé fronty sťahovania nespomaľovali synchronizáciu stavu.',
+  'lumen.help.summary.servarr-button-label':
+    'Voliteľný vlastný text tlačidla „Požiadať“ pre tento server.',
+  'lumen.help.detail.servarr-button-label':
+    'Pomáha používateľom rozlíšiť jednotlivé servery Radarr/Sonarr (napr. „Anime 4K“).',
+  'lumen.help.summary.servarr-bindery-mappings':
+    'Mapovanie číselných ID používateľov SeerrNG na ID používateľov Bindery vo formáte JSON.',
+  'lumen.help.detail.servarr-bindery-mappings':
+    'Priraďuje ID každého žiadateľa v SeerrNG k ID používateľa v Bindery (napríklad {"2": "user_abc"}), aby sa žiadosť pripísala správnemu používateľovi.',
+  'lumen.help.summary.servarr-tested-option':
+    'Profil, priečinok alebo jazyk služby načítaný po kliknutí na „Otestovať“.',
+  'lumen.help.detail.servarr-tested-option':
+    'Pred uložením kliknite vyššie na „Otestovať“, aby sa zo servera načítali aktuálne možnosti pre profil kvality, koreňový priečinok, profil metadát a štítky.',
+  'lumen.help.summary.request-service-enable':
+    'Zapnúť alebo vypnúť integráciu s touto službou a odosielanie žiadostí cez ňu.',
+  'lumen.help.detail.request-service-enable':
+    'Po vypnutí sa prestanú odosielať nové žiadosti a prehľady stavu tejto služby sa skryjú.',
+  'lumen.help.summary.request-service-search-filter':
+    'Voliteľný textový filter na vylúčenie výsledkov pri vyhľadávaní v Soulseek.',
+  'lumen.help.detail.request-service-search-filter':
+    'Vylučuje nežiaduce výrazy alebo typy súborov z vyhľadávacích dopytov slskdN (najviac 512 znakov).',
+  'lumen.help.summary.url-conn-server-url':
+    'Úplná základná adresa URL s protokolom HTTP alebo HTTPS vrátane portu a prípadnej podcesty.',
+  'lumen.help.detail.url-conn-server-url':
+    'Príklad: http://navidrome:4533 alebo https://jellystat.example.com.',
+  'lumen.help.summary.url-conn-scan':
+    'Pravidelne synchronizovať dostupnosť položiek v hudobnej knižnici podľa údajov z Navidrome.',
+  'lumen.help.detail.url-conn-scan':
+    'Po vypnutí zostanú existujúce prepojenia na dostupné položky zachované, kým ich nevymažete. Nové albumy sa už nebudú automaticky skenovať.',
+  'lumen.help.summary.reader-abs-library':
+    'Knižnica Audiobookshelf, v ktorej sa zisťuje dostupnosť titulov a vyhľadávajú odkazy na prehrávanie.',
+  'lumen.help.detail.reader-abs-library':
+    'Kliknutím na „Otestovať pripojenie“ načítate zoznam knižníc. Zmena názvu hostiteľa, portu, základnej cesty, nastavenia HTTPS alebo kľúča API zruší výber knižnice.',
+  'lumen.help.summary.reader-delivery-opds':
+    'Adresa katalógu OPDS odvodená zo základnej URL. Katalóg je len na čítanie.',
+  'lumen.help.detail.reader-delivery-opds':
+    'Skopírujte adresu do aplikácie na čítanie, ktorá umožňuje prehliadať knižnicu cez OPDS (napríklad KOReader alebo PocketBook).',
+  'lumen.help.summary.reader-delivery-komga':
+    'Adresa rozhrania API odvodená z Grimmory. Rozhranie je kompatibilné s Komga a slúži len na čítanie.',
+  'lumen.help.detail.reader-delivery-komga':
+    'Skopírujte adresu do aplikácie na čítanie komiksov, ktorá podporuje rozhranie Komga API.',
+  'lumen.help.summary.reader-delivery-preferred':
+    'Predvolená aplikácia, do ktorej sa odosielajú elektronické knihy alebo komiksy.',
+  'lumen.help.detail.reader-delivery-preferred':
+    'Vyberte, či sa majú tituly automaticky pridávať do knižnice v Grimmory alebo BookOrbit.',
+  'lumen.help.summary.software-catalog-source':
+    'Hlavná databáza na identifikáciu emulovaných platforiem a titulov.',
+  'lumen.help.detail.software-catalog-source':
+    'QuestarrNG, ROMarrNG IGDB alebo ROMarrNG DAT. Na zobrazenie zoznamu systémov a ich zaradenie je potrebné uložiť názov hostiteľa ROMarrNG.',
+  'lumen.help.summary.software-system-group':
+    'Zaraďte túto emulovanú platformu do skupiny Retro, Moderné alebo Nezaradené.',
+  'lumen.help.detail.software-system-group':
+    'Určuje, či sa hry pre túto konzolu zobrazia v kategórii Retro softvér alebo Moderný softvér. Ak konzola nie je zaradená, hry sa nezobrazia.',
+  'lumen.help.summary.software-platform-match':
+    'Umožňuje ručne určiť, ktorá platforma v IGDB zodpovedá tomuto systému v ROMarrNG.',
+  'lumen.help.detail.software-platform-match':
+    'Ponechajte možnosť „Automaticky“, pokiaľ ROMarrNG nepriradil nesprávne ID konzoly v IGDB.',
+  'lumen.help.summary.software-steam-key':
+    'Kľúč rozhrania Steam Web API na import hier, ktoré používateľ vlastní v službe Steam.',
+  'lumen.help.detail.software-steam-key':
+    'Na párovanie hier s knižnicou služby Steam si zaobstarajte kľúč na steamcommunity.com/dev/apikey.',
+  'lumen.help.summary.tunerr-enable':
+    'Zapne načítavanie TV programu a umožní posielať žiadosti o nahrávanie cez Tunerr.',
+  'lumen.help.detail.tunerr-enable':
+    'Po vypnutí sa v celom rozhraní Lumen skryjú riadky TV programu aj možnosti nahrávania cez Tunerr.',
+  'lumen.help.summary.tunerr-guide-window':
+    'Koľko hodín TV programu dopredu sa má synchronizovať (6 až 336 hodín).',
+  'lumen.help.detail.tunerr-guide-window':
+    'Pri dlhšom časovom rozsahu uvidíte TV program na viac dní dopredu (najviac 14 dní, teda 336 hodín).',
+  'lumen.help.summary.download-client-type':
+    'Softvér, ktorý používa tento klient na sťahovanie. Zmena typu obnoví predvolený port a odstráni uložené heslo.',
+  'lumen.help.detail.download-client-type':
+    'Upozornenie: Zmena typu klienta automaticky nastaví jeho predvolený port a označí prípadné uložené heslo na odstránenie.',
+  'lumen.help.summary.download-client-live':
+    'Pravidelne zisťuje aktuálny priebeh sťahovania v tomto klientovi v percentách.',
+  'lumen.help.detail.download-client-live':
+    'Klienti na sťahovanie slúžia v SeerrNG len na zobrazovanie ukazovateľov priebehu prebiehajúcich sťahovaní. SeerrNG im neposiela úlohy na stiahnutie.',
+  'lumen.help.summary.download-client-interval':
+    'Interval, v ktorom SeerrNG aktualizuje priebeh prebiehajúcich sťahovaní (1–60 sekúnd).',
+  'lumen.help.detail.download-client-interval':
+    'Platí pre všetkých zapnutých klientov na sťahovanie. Pri kratšom intervale sa ukazovatele priebehu aktualizujú rýchlejšie, no klienti dostávajú o niečo viac dotazov.',
+  'lumen.help.summary.prowlarr-connection-field':
+    'Údaje na pripojenie SeerrNG k Prowlarr: názov hostiteľa, port a voliteľná základná cesta.',
+  'lumen.help.detail.prowlarr-connection-field':
+    'Použite adresu dostupnú priamo zo SeerrNG, napríklad názov kontajnera alebo adresu v miestnej sieti. Pred uložením pripojenie otestujte.',
+  'lumen.help.summary.prowlarr-search-rate':
+    'Koľkokrát za minútu môže každý používateľ vyhľadávať v indexeroch (1–60).',
+  'lumen.help.detail.prowlarr-search-rate':
+    'Platí pre všetkých. V časti „Limity vyhľadávania“ môžete pre každý indexer nastaviť nižší limit.',
+  'lumen.help.summary.prowlarr-api-key':
+    'Kľúč API zo stránky Nastavenia > Všeobecné v Prowlarr.',
+  'lumen.help.detail.prowlarr-api-key':
+    'Uložený kľúč sa už nezobrazí. Ak ho chcete ponechať, nechajte pole prázdne.',
+  'lumen.help.summary.prowlarr-clear-api-key':
+    'Pri uložení odstráni uložený kľúč API pre Prowlarr.',
+  'lumen.help.detail.prowlarr-clear-api-key':
+    'Vyhľadávanie cez Prowlarr nebude fungovať, kým neuložíte nový kľúč.',
+  'lumen.help.summary.prowlarr-use-ssl': 'Pripojí sa k Prowlarr cez HTTPS.',
+  'lumen.help.detail.prowlarr-use-ssl':
+    'Zapnite len vtedy, ak je Prowlarr na tejto adrese dostupný cez HTTPS.',
+  'lumen.help.summary.prowlarr-show-details':
+    'Vo výsledkoch vyhľadávania umožní zobraziť, z ktorého indexera pochádza dané vydanie.',
+  'lumen.help.detail.prowlarr-show-details':
+    'Ak je táto možnosť vypnutá, názvy indexerov neuvidí nikto. Ak je zapnutá, názvy uvidia všetci okrem používateľov, ktorí ich majú v časti „Používatelia“ pre svoj účet skryté.',
+  'lumen.help.summary.prowlarr-category-ids':
+    'Čísla kategórií Prowlarr oddelené čiarkami, ktoré sa odosielajú pri tomto type vyhľadávania.',
+  'lumen.help.detail.prowlarr-category-ids':
+    'Čísla nájdete vyššie v časti „Dostupné kategórie Prowlarr“. Ak chcete vyhľadávať bez filtra kategórií, nechajte pole prázdne.',
+  'lumen.help.summary.prowlarr-indexer-limit':
+    'Počet vyhľadávaní za minútu v tomto indexeri na jedného používateľa (1–60).',
+  'lumen.help.detail.prowlarr-indexer-limit':
+    'Nechajte pole prázdne, ak chcete použiť všeobecný limit vyhľadávaní na používateľa za minútu.',
+  'lumen.help.summary.media-server-discovered':
+    'Pripojenia k vašim serverom Plex nahlásené službou Plex.tv.',
+  'lumen.help.detail.media-server-discovered':
+    'Výberom pripojenia sa nižšie vyplní názov hostiteľa, port a nastavenie HTTPS. Nedostupné pripojenia sa nedajú vybrať. Zoznam obnovíte voľbou Vyhľadať servery Plex.',
+  'lumen.help.summary.media-server-address':
+    'Adresa, na ktorej sa SeerrNG pripája k vášmu mediálnemu serveru.',
+  'lumen.help.detail.media-server-address':
+    'Použite adresu dostupnú priamo z aplikácie SeerrNG, napríklad adresu v lokálnej sieti alebo názov kontajnera. Nastavenie použijete uložením pripojenia.',
+  'lumen.help.summary.media-server-external-url':
+    'Verejná adresa, na ktorej používatelia otvárajú server v prehliadači.',
+  'lumen.help.detail.media-server-external-url':
+    'Používa sa v odkazoch na otvorenie mediálneho servera. Ak pole necháte prázdne, použije sa názov hostiteľa uvedený vyššie.',
+  'lumen.help.summary.media-server-api-key':
+    'Kľúč API vytvorený v nastaveniach správy mediálneho servera.',
+  'lumen.help.detail.media-server-api-key':
+    'Uložený kľúč sa už nezobrazí. Ak ho chcete ponechať, nechajte pole prázdne.',
+  'lumen.help.summary.media-server-password-reset':
+    'Voliteľná stránka, na ktorú sa používatelia presmerujú, keď zabudnú heslo do Jellyfinu.',
+  'lumen.help.detail.media-server-password-reset':
+    'Ak pole necháte prázdne, odkaz na obnovenie hesla sa na prihlasovacej stránke nezobrazí.',
+  'lumen.help.summary.media-server-use-ssl': 'Pripája sa k serveru cez HTTPS.',
+  'lumen.help.detail.media-server-use-ssl':
+    'Zapnite len vtedy, ak je server na tejto adrese a porte dostupný cez HTTPS.',
+  'lumen.help.summary.media-server-web-app':
+    'Voliteľná adresa webovej aplikácie Plex pre odkazy Pozerať v Plexe.',
+  'lumen.help.detail.media-server-web-app':
+    'Ak pole necháte prázdne, použije sa https://app.plex.tv/desktop.',
+  'lumen.help.summary.media-server-analyze-playback':
+    'Požiada Plex o analýzu série, keď niekto prehrá niektorú z jej epizód.',
+  'lumen.help.detail.media-server-analyze-playback':
+    'Používajú sa len zapnuté knižnice seriálov. Pri každej sérii sa pokus zopakuje najviac raz denne. Keď ju Plex zaradí do frontu, ďalší pokus sa nevykoná 30 dní.',
+  'lumen.help.summary.media-server-bridge':
+    'Umožňuje používateľom Jellyfinu prihlásiť sa do SeerrNG priamo z Jellyfinu.',
+  'lumen.help.detail.media-server-bridge':
+    'Zmena sa uloží okamžite. Vypnutím sa ukončia existujúce relácie prihlásené cez prepojenie. Jellyfin musí byť aktívnym mediálnym serverom a prihlásenie cez mediálny server musí byť povolené.',
+  'lumen.help.summary.media-library-row':
+    'Vyberte, ktoré knižnice má SeerrNG prehľadávať a ako má každú z nich spracovať.',
+  'lumen.help.detail.media-library-row':
+    'Vypnuté knižnice sa pri prehľadávaní preskočia, takže ich tituly sa nezobrazia ako dostupné. V nastavení Poradie epizód vyberiete pre knižnicu seriálov číslovanie podľa TMDB alebo TVDB (pri voľbe Automaticky rozhodne SeerrNG). Nastavením Typ knižnice môžete hudobnú alebo knižnú knižnicu z Plexu zaradiť ako Hudba alebo Audioknihy.',
+  'lumen.help.summary.jobs-schedule-edit':
+    'Vyberte prednastavenú frekvenciu alebo zadajte výraz cron so 6 poľami.',
+  'lumen.help.detail.jobs-schedule-edit':
+    'Používa výraz cron so 6 poľami, pričom prvé pole určuje sekundy (napríklad 0 */5 * * * *). Ručné spustenie úlohy nikdy nezmení jej uložený plán.',
+  'lumen.help.summary.managed-user-profile-field':
+    'Zobrazované meno alebo prihlasovací e-mail tohto používateľa.',
+  'lumen.help.detail.managed-user-profile-field':
+    'Zmeny sa ukladajú priamo do profilu používateľa v SeerrNG.',
+  'lumen.help.summary.managed-user-password':
+    'Nastavte nové lokálne heslo pre SeerrNG (aspoň 8 znakov).',
+  'lumen.help.detail.managed-user-password':
+    'Používateľ sa môže prihlásiť lokálne pomocou e-mailu alebo používateľského mena. Heslá v Plexe ani Jellyfine sa nezmenia.',
+  'lumen.help.summary.download-setup-profile':
+    'Typy klientov na sťahovanie, ktoré sú dostupné v tomto kroku nastavenia.',
+  'lumen.help.detail.download-setup-profile':
+    'Pri nastavovaní len zúži zoznam v poli Typ klienta. Už uložených klientov nezmení.',
+  'lumen.help.summary.setup-default-toggle':
+    'Počiatočná voľba, ktorá sa uloží po dokončení tohto kroku nastavenia.',
+  'lumen.help.detail.setup-default-toggle':
+    'Každú voľbu môžete neskôr zmeniť v časti Správa, v sekcii Žiadosti a kategórie alebo Používatelia a prístup.',
+  'lumen.permissions.fallbackHelp':
+    'Zapnutím tejto možnosti udelíte účtu príslušné oprávnenie.',
+  'lumen.experience.visibilityDefaultHelp':
+    'Určuje, či sa táto položka zobrazí členom s týmto profilom.',
+  'lumen.experience.visibilityAdminNote':
+    'Správcovia majú vždy plný prístup, okrem režimu ukážky profilu.',
+  'lumen.experience.visibilityDefaultDetails':
+    'Voľba Zobrazené sprístupní túto oblasť členom s týmto profilom. Voľba Skryté ju skryje z navigácie a stránok rozhrania Lumen bez zmeny oprávnení na serveri.',
+  'lumen.helpTip.aria': 'Ďalšia pomoc',
+  'lumen.helpTip.detailsAria': 'Podrobnosti: {label}',
+  'lumen.helpTip.close': 'Zavrieť pomocníka',
+  'lumen.helpTip.thisSetting': 'toto nastavenie',
+  'lumen.experience.bulkPhoneSummary': 'Zmeniť profily viacerým používateľom',
+  'lumen.tvSettings.watchGateTitle': 'Obmedzenie sledovania',
+  'lumen.help.summary.admin-category-adult':
+    'Umožnite objavovať scény pre dospelých a zadávať žiadosti cez Whisparr v3.',
+  'lumen.experience.template.kids.name': 'Deti',
+  'lumen.experience.template.kids.description':
+    'Filmy najviac s hodnotením PG, seriály najviac s hodnotením TV-PG, bez žiadostí o obsah pre dospelých, šport či softvér, s ponukou profilu Simple.',
+  'lumen.experience.area.content': 'Obsah a žiadosti',
+  'lumen.experience.content.help':
+    'Obmedzenie uplatňuje server. Členovia s týmto profilom nemôžu vidieť obsah s vyšším hodnotením ani oň žiadať.',
+  'lumen.experience.content.maxMovie': 'Najvyššie povolené hodnotenie filmov',
+  'lumen.experience.content.maxMovieHelp':
+    'Zohľadňuje sa aj vekové obmedzenie servera a osobný limit hodnotenia obsahu. Platí najprísnejší limit.',
+  'lumen.experience.content.maxTv': 'Najvyššie povolené hodnotenie seriálov',
+  'lumen.experience.content.maxTvHelp':
+    'Zohľadňuje sa aj vekové obmedzenie servera a osobný limit hodnotenia obsahu. Platí najprísnejší limit.',
+  'lumen.experience.content.noLimit': 'Bez obmedzenia profilu',
+  'lumen.experience.content.requestTypeHelp':
+    'Obmedzenie uplatňuje server. Ak je tento typ žiadostí zablokovaný, členovia s týmto profilom ich nemôžu zadávať.',
+  'lumen.experience.content.allowed': 'Povolené',
+  'lumen.experience.content.blocked': 'Zablokované',
+  'lumen.experience.requestType.movie': 'Filmy',
+  'lumen.experience.requestType.tv': 'Seriály',
+  'lumen.experience.requestType.music': 'Hudba',
+  'lumen.experience.requestType.book': 'Knihy a audioknihy',
+  'lumen.experience.requestType.comic': 'Komiksy a manga',
+  'lumen.experience.requestType.magazine': 'Časopisy',
+  'lumen.experience.requestType.sports': 'Šport',
+  'lumen.experience.requestType.adult': 'Obsah pre dospelých',
+  'lumen.experience.requestType.software': 'Hry a softvér',
+  'lumen.experience.sourceInvite': 'Z pozvánky',
+  'lumen.settings.relatedLabel': 'Súvisiace:',
+  'lumen.adminSettings.musicAppsDetails':
+    'Aurral je k dispozícii len vtedy, keď je služba Aurral nastavená, a Hearth len na telefónoch s Androidom. Ak nie je povolená žiadna aplikácia, možnosť Prehrať je vypnutá, no ukážky skladieb zostanú dostupné.',
+  'lumen.adminSettings.musicAppsShortHelp':
+    'Vyberte aplikácie, ktoré si členovia môžu zvoliť po kliknutí na možnosť Prehrať pri hudbe.',
+  'lumen.adminOverview.check.requestServices':
+    'Pripojiť služby na spracovanie žiadostí a sťahovanie',
+  'lumen.adminOverview.check.usersPermissions':
+    'Spravovať používateľov a predvolené oprávnenia',
+  'lumen.adminOverview.check.memberExperience':
+    'Nastaviť profily používateľského prostredia',
+  'lumen.adminOverview.check.notifications': 'Nastaviť kanály upozornení',
+  'lumen.adminGeneral.quotas.helpDetails':
+    'Limit 0 povoľuje neobmedzený počet žiadostí. Pri kladnom limite a období 0 dní sa započítavajú všetky doterajšie žiadosti.',
+  'lumen.adminGeneral.quotas.shortHelp':
+    'Predvolené kvóty platia pre účty bez individuálne nastavenej kvóty.',
+  'lumen.adminDiscovery.credentialsHeading': 'Prístupové údaje pre objavovanie',
+  'lumen.refusal.movie': 'Váš profil neumožňuje žiadať o filmy.',
+  'lumen.refusal.tv': 'Váš profil neumožňuje žiadať o seriály.',
+  'lumen.refusal.music': 'Váš profil neumožňuje žiadať o hudbu.',
+  'lumen.refusal.book': 'Váš profil neumožňuje žiadať o knihy ani audioknihy.',
+  'lumen.refusal.comic': 'Váš profil neumožňuje žiadať o komiksy.',
+  'lumen.refusal.magazine': 'Váš profil neumožňuje žiadať o časopisy.',
+  'lumen.refusal.sports':
+    'Váš profil neumožňuje žiadať o pridanie športového obsahu.',
+  'lumen.refusal.adult':
+    'Váš profil neumožňuje žiadať o pridanie obsahu pre dospelých.',
+  'lumen.refusal.software':
+    'Váš profil neumožňuje žiadať o pridanie hier ani softvéru.',
+  'lumen.refusal.recordingRating':
+    'Táto nahrávka prekračuje vekový limit vášho účtu alebo sa jej vekové hodnotenie nepodarilo overiť.',
+  'lumen.refusal.maturity':
+    'Tento titul prekračuje vekový limit vybraného používateľa alebo nemá uznávané americké vekové hodnotenie.',
+  'lumen.metadata.hardcoverTrending': 'Populárne na Hardcover',
+  'lumen.metadata.help.hardcoverToken':
+    'Voliteľný token API služby Hardcover pre celý server, ktorý sa používa v sekciách populárnych kníh a audiokníh. Ak pole necháte prázdne, použijú sa filtrované výsledky z Open Library.',
+  'lumen.metadata.field.hardcoverToken': 'Token API služby Hardcover',
+  'lumen.metadata.removeSavedHardcoverToken':
+    'Odstrániť uložený token API služby Hardcover',
+  'lumen.metadata.saveHardcoverToken': 'Uložiť token Hardcover',
+  'lumen.metadata.hardcoverTokenSaved':
+    'Token API služby Hardcover bol uložený.',
+  'lumen.metadata.hardcoverTokenSaveFailed':
+    'Token API služby Hardcover sa nepodarilo uložiť.',
+  'lumen.admin.setting.downloadInbox':
+    'Prijaté stiahnutia v ponuke používateľa',
+  'lumen.admin.setting.experiencePreview': 'Náhľad používateľského prostredia',
+  'lumen.experience.defaultPermissionsLink': 'Predvolené oprávnenia ›',
+  'lumen.experience.permissionRequiredMissing':
+    'Vyžaduje sa aj oprávnenie {permission}. Noví používatelia ho nemajú.',
+  'lumen.experience.permissionRequiredPresent':
+    'Vyžaduje sa aj oprávnenie {permission}. Noví používatelia ho majú.',
+  'lumen.experience.permissionRequiredUnknown':
+    'Vyžaduje sa aj oprávnenie {permission}.',
+  'lumen.experience.preview.bannerDefaultPermissions':
+    'Náhľad pre používateľa {name} (s predvolenými oprávneniami)',
+  'lumen.experience.preview.bannerUserPermissions':
+    'Náhľad pre používateľa {name} (s jeho oprávneniami)',
+  'lumen.experience.preview.permissionsFallback':
+    'Oprávnenia používateľa sa nepodarilo načítať. Náhľad sa zobrazuje bez oprávnení.',
+  'lumen.experience.preview.readOnly': 'Náhľad len na čítanie',
+  'lumen.experience.profileVsPermissionNote':
+    'Profily určujú, čo používatelia vidia. Oprávnenia určujú, čo môžu robiť, napríklad či si môžu zobraziť žiadosti ostatných.',
+  'lumen.tv.pickOrEntire': 'Vyberte série alebo požiadajte o celý seriál.',
+  'lumen.tv.requestSelectedSeasons': 'Požiadať o vybrané série',
+  'lumen.tv.requestMissingSeason': 'Požiadať o 1 chýbajúcu sériu',
+  'lumen.tv.pickSeasonsFirst': 'Najprv vyberte série',
+  'lumen.tv.requestSpecials': 'Požiadať o špeciály',
+  'lumen.videoRating.criticsChip': 'Rotten Tomatoes',
+  'lumen.videoRating.audienceChip': 'Diváci (RT)',
+  'lumen.videoRating.moreCount': '+{count} ďalších',
+  'lumen.mediaServerSavedItem.linkToUse':
+    'Ak chcete používať zoznam {list}, prepojte {server}',
+  'lumen.tv.requestSeasonNamed': 'Požiadať o pridanie: {season}',
+  'lumen.tv.showEpisodesOf': 'Zobraziť epizódy: {season}',
+  'lumen.tv.hideEpisodesOf': 'Skryť epizódy: {season}',
+  'lumen.tv.episodesLoadFailure': 'Epizódy sa nepodarilo načítať',
+  'lumen.tv.episodeNumber': 'Epizóda {number}',
+  'lumen.tv.minutes': '{count} min',
+  'components.Layout.Sidebar.browsegames': 'Hry',
+  'i18n.password': 'Heslo',
+  'i18n.remove': 'Odstrániť',
+  'i18n.search': 'Hľadať',
+  'i18n.username': 'Používateľské meno',
+  'lumen.adminSettings.invalidNameColor':
+    'Pre každú farbu mena zadajte šesťmiestny hexadecimálny kód.',
+  'lumen.adminSettings.nameAccentColor': 'Farba zvýraznenia',
+  'lumen.adminSettings.nameAccentText': 'Zvýraznený text',
+  'lumen.adminSettings.nameAccentTextHelp':
+    'Časť zobrazovaného mena, ktorá sa zobrazí farbou zvýraznenia.',
+  'lumen.adminSettings.nameColor': 'Farba mena',
+  'lumen.adminSettings.nameColorHelp':
+    'Zadajte šesťmiestny hexadecimálny kód farby alebo nechajte pole prázdne, ak chcete použiť predvolenú farbu.',
+  'lumen.adminSettings.nameSize': 'Veľkosť písma mena',
+  'lumen.adminSettings.nameStyleDefault': 'Predvolené',
+  'lumen.adminSettings.nameStyleReset': 'Obnoviť štýl mena',
+  'lumen.adminSettings.nameWeight': 'Hrúbka písma mena',
+  'lumen.adminSettings.nameWeightBold': 'Tučné',
+  'lumen.adminSettings.nameWeightRegular': 'Bežné',
+  'lumen.adminSettings.nameWeightSemibold': 'Polotučné',
+  'lumen.adminSettings.nativeBranding': 'Vizuál pôvodného rozhrania',
+  'lumen.adminSettings.nativeBrandingCustom': 'Použiť samostatné obrázky',
+  'lumen.adminSettings.nativeBrandingDefault': 'Oficiálny vizuál',
+  'lumen.adminSettings.nativeBrandingHelp':
+    'Vizuál sa použije v bočnom paneli pôvodného rozhrania, na prihlasovacej stránke a na karte prehliadača. Pri zdieľanom vizuále sa použijú obrázky nahraté z Lumenu na tento server.',
+  'lumen.adminSettings.nativeBrandingIcon': 'Ikona pôvodného rozhrania',
+  'lumen.adminSettings.nativeBrandingLogo': 'Logo pôvodného rozhrania',
+  'lumen.adminSettings.nativeBrandingMode': 'Zdroj vizuálu pôvodného rozhrania',
+  'lumen.adminSettings.nativeBrandingResetImage': 'Obnoviť obrázok',
+  'lumen.adminSettings.nativeBrandingShared': 'Zdieľať vizuál Lumenu',
+  'lumen.adminSettings.uploadNativeIcon': 'Nahrať ikonu pôvodného rozhrania',
+  'lumen.adminSettings.uploadNativeLogo': 'Nahrať logo pôvodného rozhrania',
+  'lumen.librarySources.address': 'URL servera',
+  'lumen.librarySources.apiKey': 'Prístupový údaj API',
+  'lumen.librarySources.category': 'Kategória',
+  'lumen.librarySources.empty': 'Vyhľadávaniu nezodpovedajú žiadne tituly.',
+  'lumen.librarySources.libraryId': 'ID knižnice',
+  'lumen.librarySources.manage': 'Spravovať zdroje',
+  'lumen.librarySources.modern': 'Moderná emulácia',
+  'lumen.librarySources.name': 'Názov knižnice',
+  'lumen.librarySources.noSources':
+    'Nie sú k dispozícii žiadne pripojené knižnice.',
+  'lumen.librarySources.path': 'Cesta k priečinku',
+  'lumen.librarySources.provider': 'Poskytovateľ',
+  'lumen.librarySources.remove': 'Odstrániť zdroj knižnice',
+  'lumen.librarySources.retro': 'Retro emulácia',
+  'lumen.librarySources.savedCredential': 'Uložený prístupový údaj',
+  'lumen.librarySources.saveError':
+    'Zdroj knižnice sa nepodarilo uložiť. Skontrolujte jeho nastavenia.',
+  'lumen.librarySources.search': 'Hľadať v pripojenej knižnici',
+  'lumen.librarySources.source': 'Zdroj knižnice',
+  'lumen.librarySources.title': 'Pripojené knižnice',
+  'lumen.myBooks.allFormats': 'Všetky formáty',
+  'lumen.myBooks.catalogDetails': 'Podrobnosti v SeerrNG',
+  'lumen.myBooks.connect': 'Pripojiť Audiobookshelf',
+  'lumen.myBooks.connectionError':
+    'Pripojenie k Audiobookshelf sa nepodarilo aktualizovať.',
+  'lumen.myBooks.declined': 'Audiobookshelf zamietol toto prihlásenie.',
+  'lumen.myBooks.disconnect': 'Odpojiť Audiobookshelf',
+  'lumen.myBooks.empty':
+    'Na tejto stránke nie sú žiadne knihy, ktoré zodpovedajú vašim filtrom.',
+  'lumen.myBooks.format': 'Formát',
+  'lumen.myBooks.library': 'Knižnica kníh',
+  'lumen.myBooks.noLibraries':
+    'Cez svoj účet v Audiobookshelf nemáte prístup k žiadnej knižnici kníh.',
+  'lumen.myBooks.openTitle': 'Otvoriť {title} v Audiobookshelf',
+  'lumen.myBooks.search': 'Hľadať v mojich knihách',
+  'lumen.myBooks.signInHelp':
+    'Pripojte svoj účet v Audiobookshelf a prehliadajte knihy, ku ktorým máte prístup.',
+  'lumen.myBooks.title': 'Moje knihy',
+  'lumen.myBooks.unconfigured':
+    'Požiadajte správcu, aby v nastaveniach nakonfiguroval Audiobookshelf.',
+  'lumen.myBooks.untitled': 'Kniha bez názvu',
+  'lumen.nav.browseGames': 'Prehliadať hry',
+  'lumen.nav.browseMusic': 'Prehliadať hudbu',
+  'lumen.nav.discoverCategories': 'Objavovať kategórie',
+  'lumen.search.audiobooks': 'Audioknihy',
+  'lumen.search.books': 'Knihy',
 } as const;

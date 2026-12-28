@@ -191,10 +191,11 @@ export const messages = {
     'Få meddelanden när ärenden återöppnas av andra användare.',
   'components.NotificationTypeSelector.adminissueresolvedDescription':
     'Få meddelanden när ärenden blir lösta av andra användare.',
-  'components.NotificationTypeSelector.issuecomment': 'Ärendekommentar',
+  'components.NotificationTypeSelector.issuecomment':
+    'Kommentar tillagd i ärendet',
   'components.NotificationTypeSelector.issuecommentDescription':
     'Skicka meddelanden när ärenden får nya kommentarer.',
-  'components.NotificationTypeSelector.issuecreated': 'Ärende skapat',
+  'components.NotificationTypeSelector.issuecreated': 'Ärende rapporterat',
   'components.NotificationTypeSelector.issuecreatedDescription':
     'Skicka meddelanden när ärenden skapas.',
   'components.NotificationTypeSelector.issuereopened': 'Ärende återöppnat',
@@ -204,7 +205,7 @@ export const messages = {
   'components.NotificationTypeSelector.issueresolvedDescription':
     'Skicka meddelanden när ärenden blir lösta.',
   'components.NotificationTypeSelector.mediaAutoApproved':
-    'Förfrågan automatiskt godkänd',
+    'Förfrågan godkändes automatiskt',
   'components.NotificationTypeSelector.mediaAutoApprovedDescription':
     'Skicka meddelanden när användare skickar in nya medieförfrågningar som godkänns automatiskt.',
   'components.NotificationTypeSelector.mediaPendingUpdated':
@@ -215,17 +216,17 @@ export const messages = {
   'components.NotificationTypeSelector.mediaapprovedDescription':
     'Skicka meddelanden när medieförfrågningar godkänns manuellt.',
   'components.NotificationTypeSelector.mediaautorequested':
-    'Förfrågan automatiskt skickad',
+    'Mediet efterfrågades automatiskt',
   'components.NotificationTypeSelector.mediaautorequestedDescription':
     'Få meddelanden när nya medieförfrågningar automatiskt skickas för objekt på din bevakningslista.',
-  'components.NotificationTypeSelector.mediaavailable': 'Förfrågan tillgänglig',
+  'components.NotificationTypeSelector.mediaavailable':
+    'Mediet är tillgängligt',
   'components.NotificationTypeSelector.mediaavailableDescription':
     'Skicka meddelanden när medieförfrågningar blir tillgängliga.',
   'components.NotificationTypeSelector.mediadeclined': 'Förfrågan nekad',
   'components.NotificationTypeSelector.mediadeclinedDescription':
     'Skicka meddelanden när medieförfrågningar nekas.',
-  'components.NotificationTypeSelector.mediafailed':
-    'Bearbetning av förfrågan misslyckades',
+  'components.NotificationTypeSelector.mediafailed': 'Förfrågan misslyckades',
   'components.NotificationTypeSelector.mediafailedDescription':
     'Skicka meddelanden när medieförfrågningar misslyckas att läggas till i Radarr eller Sonarr.',
   'components.NotificationTypeSelector.mediarequested':
@@ -234,11 +235,11 @@ export const messages = {
     'Skicka meddelanden när användare skickar nya medieförfrågningar som kräver godkännande.',
   'components.NotificationTypeSelector.notificationTypes': 'Meddelandetyper',
   'components.NotificationTypeSelector.softwareStatus':
-    'Statusuppdateringar för programförfrågningar',
+    'Status för programvaruförfrågan ändrad',
   'components.NotificationTypeSelector.softwareStatusDescription':
     'Skicka meddelanden när programförfrågningar väntar på godkännande, godkänns, avslås eller misslyckas.',
   'components.NotificationTypeSelector.softwareavailable':
-    'Begärd programvara tillgänglig',
+    'Programvaran är tillgänglig',
   'components.NotificationTypeSelector.softwareavailableDescription':
     'Skicka meddelanden när begärda ROM-filer och PC-spel är redo att laddas ner.',
   'components.NotificationTypeSelector.userSoftwareStatusDescription':
@@ -332,8 +333,7 @@ export const messages = {
   'components.Persius.popularNow': 'Populärt just nu',
   'components.Persius.popularSeries': 'Populära serier',
   'components.Persius.retry': 'Försök igen',
-  'components.Persius.searchAll':
-    'Sök efter filmer, serier, böcker, uppläsare…',
+  'components.Persius.searchAll': 'Filmer, serier, böcker, uppläsare…',
   'components.Persius.seeAll': 'Visa alla',
   'components.Persius.series': 'Serier',
   'components.RequestEpisodeQueueControl.watchAheadLoading':
@@ -930,14 +930,15 @@ export const messages = {
   'components.Settings.SettingsNetwork.proxyUser': 'Proxy-användarnamn',
   'components.Settings.SettingsNetwork.redirectHttpToHttps':
     'Omdirigera HTTP till HTTPS',
+  'components.Settings.SettingsNetwork.redirectHttpToHttpsTip':
+    'Låt inställningen vara avstängd medan du kontrollerar webbadressen för HTTPS. Anslutningar via HTTP visar en uppmaning att byta till en säker anslutning i stället för att öppna appen.',
   'components.Settings.SettingsNetwork.restrictAdministratorSignInToNetworks':
     'Begränsa administratörsinloggning till betrodda nätverk',
   'components.Settings.SettingsNetwork.showProvidedCertificateNotice':
     'Visa certifikatinformation vid inloggning',
   'components.Settings.SettingsNetwork.showProvidedCertificateNoticeTip':
     'Visa information om det egna certifikatets fingeravtryck på inloggnings- och konfigurationssidorna.',
-  'components.Settings.SettingsNetwork.tlsDisabled':
-    'Av (logga in direkt via HTTP eller använd en omvänd proxy)',
+  'components.Settings.SettingsNetwork.tlsDisabled': 'Inaktiverat',
   'components.Settings.SettingsNetwork.tlsHosts':
     'Värdnamn och IP-adresser för självsignerad HTTPS',
   'components.Settings.SettingsNetwork.tlsHostsTip':
@@ -973,8 +974,7 @@ export const messages = {
   'components.Settings.SettingsSwipe.aiNone': 'Av (katalogordning)',
   'components.Settings.SettingsSwipe.aiNote':
     'Valfritt: Anslut en AI-leverantör för att rangordna titlarna i varje kortlek och förklara varför en titel valdes. Kortlekarna hämtas fortfarande enbart från SeerrNG:s kataloger, och det går att fortsätta svepa även om AI-leverantören inte är tillgänglig. När funktionen är aktiverad skickas titlar, anteckningar om smak och svephistorik till leverantören.',
-  'components.Settings.SettingsSwipe.aiOpenAi':
-    'OpenAI eller kompatibel tjänst (Ollama, LM Studio)',
+  'components.Settings.SettingsSwipe.aiOpenAi': 'OpenAI-kompatibel',
   'components.Settings.SettingsSwipe.aiProvider': 'AI-rangordning',
   'components.Settings.SettingsSwipe.apiKey': 'API-nyckel för Anthropic',
   'components.Settings.SettingsSwipe.baseUrl': 'Bas-URL',
@@ -1914,4 +1914,9077 @@ export const messages = {
   'components.Layout.Sidebar.browsecomics': 'Tecknade serier',
   'i18n.edit': 'Redigera',
   'i18n.save': 'Spara ändringar',
+  'lumen.account.administratorAccess':
+    'Det här kontot har administratörsbehörighet.',
+  'lumen.account.backToSettings': 'Tillbaka till kontoinställningarna',
+  'lumen.account.backToYou': 'Tillbaka till Du',
+  'lumen.account.cardTitleOnHover':
+    'När pekaren är över kortet eller kortet får tangentbordsfokus',
+  'lumen.account.cardTitleSettingsLoading':
+    'Läser in inställningar för kortrubriker…',
+  'lumen.account.cardTitleSettingsConfirmFailure':
+    'Det gick inte att bekräfta de sparade inställningarna för kortrubriker.',
+  'lumen.account.cardTitleSettingsSaveFailure':
+    'Det gick inte att spara inställningarna för kortrubriker. Försök igen.',
+  'lumen.account.cardTitleSettingsSaved':
+    'Inställningarna för kortrubriker har sparats.',
+  'lumen.account.clearShown': 'Rensa det som visas',
+  'lumen.account.filterStreamingServices': 'Filtrera streamingtjänster',
+  'lumen.account.linked.authorizationStartFailure':
+    'Det gick inte att starta auktoriseringen. Kontrollera leverantörens inställningar och webbadressen till SeerrNG.',
+  'lumen.account.linked.authorizePlex': 'Auktorisera Plex',
+  'lumen.account.linked.cancelAuthorization': 'Avbryt auktoriseringen',
+  'lumen.account.linked.linkAccount': 'Koppla konto',
+  'lumen.account.linked.linkFailure':
+    'Det gick inte att koppla kontot. Kontrollera dina inloggningsuppgifter till medieservern och försök igen.',
+  'lumen.account.linked.linkMediaServer': 'Koppla {provider}',
+  'lumen.account.linked.linkProvider': 'Koppla {provider}',
+  'lumen.account.linked.linkedNotice': 'Kontot har kopplats.',
+  'lumen.account.linked.linkedProviders': 'kopplade leverantörer',
+  'lumen.account.linked.loading': 'Läser in kopplade konton…',
+  'lumen.account.linked.localPassword': 'Lokalt lösenord',
+  'lumen.account.linked.localSignInStatus': 'status för lokal inloggning',
+  'lumen.account.linked.mediaServerPassword': 'Medieserverns lösenord',
+  'lumen.account.linked.mediaServerUsername': 'Medieserverns användarnamn',
+  'lumen.account.linked.noProviders': 'Inga kopplade leverantörer.',
+  'lumen.account.linked.oidcFailure':
+    'Det gick inte att slutföra kopplingen till identitetsleverantören. Börja om under Kopplade konton.',
+  'lumen.account.linked.plexFailure':
+    'Det gick inte att slutföra auktoriseringen hos Plex eller koppla kontot.',
+  'lumen.account.linked.quickConnect': 'Jellyfin Quick Connect',
+  'lumen.account.linked.quickConnectFailure':
+    'Det gick inte att slutföra Quick Connect. Börja om för att få en ny kod.',
+  'lumen.account.linked.quickConnectInstruction':
+    'Ange {code} i en Jellyfin-app där du är inloggad för att godkänna kopplingen.',
+  'lumen.account.linked.signInMethods': 'Inloggningsmetoder',
+  'lumen.account.linked.startQuickConnect': 'Starta Quick Connect',
+  'lumen.account.linked.unlinkAccount': 'Koppla bort kontot',
+  'lumen.account.linked.unlinkBlocked':
+    'SeerrNG hindrade bortkopplingen. Kontrollera att du har ett annat sätt att logga in.',
+  'lumen.account.linked.unlinkBody':
+    'Du kommer inte längre att kunna logga in på det här kontot via {provider}.',
+  'lumen.account.linked.unlinkFailure':
+    'Det gick inte att bekräfta bortkopplingen. Läs in listan över kopplade konton på nytt innan du försöker igen.',
+  'lumen.account.linked.unlinkProvider': 'Koppla bort {provider}',
+  'lumen.account.linked.unlinkTitle': 'Vill du koppla bort det här kontot?',
+  'lumen.account.linked.unlinkedNotice': 'Kontot har kopplats bort.',
+  'lumen.account.linked.waitingAuthorization': 'Väntar på godkännande…',
+  'lumen.account.loadForbidden':
+    'Du har inte behörighet att se den här informationen.',
+  'lumen.account.loadMediaLanguagesFailure':
+    'Det gick inte att läsa in mediespråk',
+  'lumen.account.loadNetworkFailure':
+    'Det gick inte att nå servern. Kontrollera anslutningen och försök igen.',
+  'lumen.account.loadOffline':
+    'Du är offline. Kontrollera anslutningen och försök igen.',
+  'lumen.account.loadPasswordFailure':
+    'Det gick inte att läsa in lösenordsinställningarna',
+  'lumen.account.loadProfileFailure':
+    'Det gick inte att läsa in profilinställningarna',
+  'lumen.account.loadRateLimited':
+    'För många förfrågningar till servern. Vänta en minut och försök igen.',
+  'lumen.account.loadServerFailure':
+    'Ett fel uppstod på servern. Försök igen om en stund.',
+  'lumen.account.loadSessionExpired':
+    'Din session har avslutats. Logga in igen.',
+  'lumen.account.loadTimeout':
+    'Servern tog för lång tid på sig att svara. Försök igen.',
+  'lumen.account.loadUnknownFailure':
+    'Det gick inte att läsa in den här informationen.',
+  'lumen.account.loading': 'Läser in…',
+  'lumen.account.loadingPasswordSettings': 'Läser in lösenordsinställningarna…',
+  'lumen.account.loadingProfileSettings': 'Läser in profilinställningarna…',
+  'lumen.account.loadingStreamingProviders': 'Läser in streamingtjänster…',
+  'lumen.account.managedByPlex': 'Hanteras av Plex.',
+  'lumen.account.maxStreamingServices': 'Välj högst 500 tjänster.',
+  'lumen.account.noAdditionalPermissions':
+    'Kontot har inga extra behörigheter.',
+  'lumen.account.noLocalPassword': 'Kontot har inget lokalt lösenord.',
+  'lumen.account.noMatchingStreamingServices':
+    'Inga matchande streamingtjänster.',
+  'lumen.account.passwordChangeForbidden':
+    'Kontrollera ditt nuvarande lösenord och kontots behörigheter.',
+  'lumen.account.passwordChangeUnconfirmed':
+    'Det gick inte att bekräfta lösenordsbytet. Kontrollera dina inloggningsuppgifter innan du försöker igen.',
+  'lumen.account.plexWatchlistTip':
+    'Skicka automatiskt förfrågningar för titlar som läggs till i Plex bevakningslista.',
+  'lumen.account.profileConfirmFailure':
+    'SeerrNG tog emot ändringarna, men det gick inte att läsa in den uppdaterade profilen.',
+  'lumen.account.profileSaveFailure':
+    'Det gick inte att spara profilen. Kontrollera värdena och försök igen.',
+  'lumen.account.profileSaveForbidden':
+    'Du har inte behörighet att ändra de här inställningarna.',
+  'lumen.account.profileSaveMismatch':
+    'SeerrNG sparade andra värden. Kontrollera den uppdaterade profilen.',
+  'lumen.account.retry': 'Försök igen',
+  'lumen.account.selectedCount': '{count} valda',
+  'lumen.account.saveCardTitles': 'Spara korttitlar',
+  'lumen.account.savePassword': 'Spara lösenord',
+  'lumen.account.saveStreamingSubscriptions': 'Spara streamingabonnemang',
+  'lumen.account.saveThemeColors': 'Spara temafärger',
+  'lumen.account.saving': 'Sparar…',
+  'lumen.account.rootFoldersTitle': 'Standardmappar för förfrågningar',
+  'lumen.account.rootFoldersDescription':
+    'Välj en standardmapp för förfrågningar i varje tjänst. Om du inte väljer någon mapp används tjänstens standardmapp.',
+  'lumen.account.rootFoldersLoadFailure':
+    'Det gick inte att läsa in mappinställningarna för förfrågningar.',
+  'lumen.account.rootFoldersOptionsFailure':
+    'Det gick inte att läsa in tjänsternas mappalternativ.',
+  'lumen.account.rootFoldersMismatch':
+    'De sparade mapparna stämde inte överens med dina val. Kontrollera de aktuella inställningarna.',
+  'lumen.account.rootFoldersSaveFailure':
+    'Det gick inte att spara mappinställningarna för förfrågningar.',
+  'lumen.account.rootFolder.movie': 'Filmer',
+  'lumen.account.rootFolder.series': 'Serier',
+  'lumen.account.rootFolder.music': 'Musik',
+  'lumen.account.rootFolder.books': 'Böcker',
+  'lumen.account.rootFolder.audiobooks': 'Ljudböcker',
+  'lumen.account.rootFolder.comics': 'Tecknade serier',
+  'lumen.account.rootFolderDefault': 'Använd tjänstens standardmapp',
+  'lumen.account.rootFolderUnavailable': 'Sparad mapp (inte valbar just nu)',
+  'lumen.account.rootFolderServiceFailure':
+    'Det gick inte att läsa in mapparna för den här tjänsten.',
+  'lumen.account.rootFolderNoServices':
+    'Inga tjänster för förfrågningar har konfigurerats.',
+  'lumen.account.saveRootFolders': 'Spara mappar för förfrågningar',
+  'lumen.account.selectShown': 'Markera alla som visas',
+  'lumen.account.streamingSubscriptions': 'Streamingabonnemang',
+  'lumen.account.streamingSubscriptionsConfirmFailure':
+    'Det gick inte att bekräfta de sparade abonnemangen. Försök igen.',
+  'lumen.account.streamingSubscriptionsSaveFailure':
+    'Det gick inte att spara streamingabonnemangen. Försök igen.',
+  'lumen.account.streamingSubscriptionsSaved':
+    'Streamingabonnemangen har sparats.',
+  'lumen.account.streamingSubscriptionsTip':
+    'Välj de tjänster som finns i {region} och som du prenumererar på. SeerrNG använder dem för att avgöra när förfrågningar kan göras.',
+  'lumen.account.themeColor.accent': 'Accentfärg',
+  'lumen.account.themeColor.border': 'Kantlinje',
+  'lumen.account.themeColor.menuDialogBackground':
+    'Bakgrund för menyer och dialogrutor',
+  'lumen.account.themeColor.pageBackground': 'Sidbakgrund',
+  'lumen.account.themeColor.primaryText': 'Primär text',
+  'lumen.account.themeColor.raisedSurface': 'Upphöjd yta',
+  'lumen.account.themeColor.scrolledSearchHeader': 'Sökhuvud efter rullning',
+  'lumen.account.themeColor.sidebarBackgroundEnd':
+    'Slutfärg för sidopanelens bakgrund',
+  'lumen.account.themeColor.sidebarBackgroundStart':
+    'Startfärg för sidopanelens bakgrund',
+  'lumen.account.themeColor.sidebarBorder': 'Sidopanelens kantlinje',
+  'lumen.account.themeColor.sidebarHoverBackground':
+    'Sidopanelens bakgrund vid hovring',
+  'lumen.account.themeColor.surface': 'Yta',
+  'lumen.account.themeColorHelp':
+    'Ange en hexkod för färgen, till exempel #2950e0, eller töm fältet för att använda standardfärgen.',
+  'lumen.account.themeColorsSaveFailure':
+    'Det gick inte att spara temafärgerna.',
+  'lumen.account.themeColorsSaved': 'Temafärgerna har sparats.',
+  'lumen.account.themeEditAll': 'Redigera alla anpassningar',
+  'lumen.account.themeEditColors': 'Redigera temafärger',
+  'lumen.account.themeJsonHelp':
+    'Redigera objektet med kontots anpassningar. Ta bort en nyckel för att återställa standardvärdet.',
+  'lumen.account.themeOverrideConfirmFailure':
+    'Servern sparade ändringarna, men Lumen kunde inte bekräfta de uppdaterade färgerna.',
+  'lumen.account.themeOverrideInvalidJson':
+    'Ange ett JSON-objekt där de anpassade värdena är textsträngar eller tal.',
+  'lumen.account.themeOverrideJson': 'Temaanpassningar i JSON',
+  'lumen.account.tvRequestSettings': 'Inställningar för serieförfrågningar',
+  'lumen.actions.exploreAssociations': 'Utforska kopplingar',
+  'lumen.actions.searchProwlarr': 'Sök i Prowlarr',
+  'lumen.admin.administrationCategories': 'Administrationskategorier',
+  'lumen.admin.allSettingsTools': 'Alla inställningar och verktyg',
+  'lumen.admin.back': 'Administration',
+  'lumen.admin.dest.4k': '4K-förfrågningar',
+  'lumen.admin.dest.about': 'Om SeerrNG',
+  'lumen.admin.dest.apiKey': 'Appens API-nyckel',
+  'lumen.admin.dest.audiobookshelf': 'Inställningar för Audiobookshelf',
+  'lumen.admin.dest.backIssue': 'BackIssue-tjänster',
+  'lumen.admin.dest.books': 'Tjänster för böcker och ljudböcker',
+  'lumen.admin.dest.caches': 'Systemets cacheminnen',
+  'lumen.admin.dest.categories': 'Mediekategorier',
+  'lumen.admin.dest.connectionHosts': 'Anslutningsvärdar',
+  'lumen.admin.dest.discovery': 'Integrationer för Upptäck',
+  'lumen.admin.dest.downloadClients': 'Inställningar för nedladdningsklienter',
+  'lumen.admin.dest.downloadRefresh':
+    'Uppdateringsintervall för nedladdningsklienter',
+  'lumen.admin.dest.general': 'Allmänna inställningar',
+  'lumen.admin.dest.jellystat': 'Inställningar för Jellystat',
+  'lumen.admin.dest.jobs': 'Schemalagda jobb',
+  'lumen.admin.dest.kapowarr': 'Kapowarr-tjänster',
+  'lumen.admin.dest.kavita': 'Inställningar för Kavita',
+  'lumen.admin.dest.lazyLibrarian': 'LazyLibrarian-tjänster',
+  'lumen.admin.dest.libraryMigration': 'Biblioteksmigrering',
+  'lumen.admin.dest.lidarr': 'Lidarr-tjänster',
+  'lumen.admin.dest.logs': 'Systemloggar',
+  'lumen.admin.dest.lumenSettings': 'Medlemsupplevelse',
+  'lumen.admin.dest.mediaLibraries': 'Medieserverns bibliotek',
+  'lumen.admin.dest.metadata': 'Metadataleverantörer',
+  'lumen.admin.dest.mylar': 'Mylar-tjänster',
+  'lumen.admin.dest.navidrome': 'Inställningar för Navidrome',
+  'lumen.admin.dest.network': 'Nätverksinställningar',
+  'lumen.admin.dest.notifications': 'Instansaviseringar',
+  'lumen.admin.dest.overrideRules': 'Undantagsregler för förfrågningar',
+  'lumen.admin.dest.prowlarr': 'Inställningar för Prowlarr',
+  'lumen.admin.dest.quotas': 'Standardkvoter för förfrågningar',
+  'lumen.admin.dest.requestDefaults': 'Standardinställningar för förfrågningar',
+  'lumen.admin.dest.defaultPermissions': 'Standardbehörigheter för användare',
+  'lumen.admin.dest.defaultCategories': 'Standardkategorier för användare',
+  'lumen.admin.dest.radarr': 'Radarr-tjänster',
+  'lumen.admin.dest.readerDelivery': 'Leverans till läsplattor',
+  'lumen.admin.dest.readmeabook': 'Inställningar för ReadMeABook',
+  'lumen.admin.dest.setupGuide': 'Konfigurationsguide',
+  'lumen.admin.dest.shareRecognition': 'Delning och bildigenkänning',
+  'lumen.admin.dest.softwareAcquisition': 'Hämtning av programvara',
+  'lumen.admin.dest.sonarr': 'Sonarr-tjänster',
+  'lumen.admin.dest.soulseek': 'Inställningar för Soulseek',
+  'lumen.admin.dest.sportarr': 'Sportarr-tjänster',
+  'lumen.admin.dest.spotifyImport': 'Import av Spotify-spellistor',
+  'lumen.admin.dest.steamImport': 'Import av Steam-bibliotek',
+  'lumen.admin.dest.swipe': 'Svepinställningar',
+  'lumen.admin.dest.tunerr': 'Inställningar för Tunerr',
+  'lumen.admin.dest.users': 'Användare',
+  'lumen.admin.dest.whisparr': 'Whisparr-tjänster',
+  'lumen.admin.group.booksAudiobooks': 'Ljudböcker och böcker',
+  'lumen.admin.group.music': 'Musik',
+  'lumen.admin.group.systemServices': 'Systemtjänster',
+  'lumen.admin.group.tvMovies': 'Serier och filmer',
+  'lumen.admin.noSettingsMatch': 'Inga inställningar matchar sökningen.',
+  'lumen.admin.open': 'Öppna',
+  'lumen.admin.searchResults': 'Sökresultat',
+  'lumen.admin.searchSettings': 'Sök bland inställningar',
+  'lumen.admin.settingsTools': 'Inställningar och verktyg',
+  'lumen.admin.title': 'Administration',
+  'lumen.adminAbout.backToAccount': 'Administration',
+  'lumen.adminAbout.developmentBuild':
+    'Den här servern kör ett utvecklingsbygge.',
+  'lumen.adminAbout.discord': 'Discord',
+  'lumen.adminAbout.loadingServerInformation': 'Läser in serverinformation…',
+  'lumen.adminAbout.releaseHistory.failure':
+    'Det gick inte att läsa in versionshistoriken.',
+  'lumen.adminAbout.releaseHistory.hide': 'Dölj versioner',
+  'lumen.adminAbout.releaseHistory.loading': 'Läser in versioner…',
+  'lumen.adminAbout.releaseHistory.loadingNotes':
+    'Läser in versionsanteckningar…',
+  'lumen.adminAbout.releaseHistory.retry': 'Försök igen',
+  'lumen.adminAbout.releaseHistory.show': 'Visa versioner',
+  'lumen.adminAbout.releaseHistory.title': 'Versionshistorik',
+  'lumen.adminAbout.releaseNotes': 'Versionsanteckningar',
+  'lumen.adminAbout.serverInformation': 'serverinformation',
+  'lumen.adminAbout.serverInformationTitle': 'Serverinformation',
+  'lumen.adminAbout.supportAndReleases': 'Support och versioner',
+  'lumen.adminAbout.unavailable': 'Inte tillgänglig',
+  'lumen.adminAbout.updateAvailable': 'Uppdatering tillgänglig',
+  'lumen.adminAbout.versionCheckDisabled': 'Versionskontrollen är avstängd',
+  'lumen.adminCaches.apiCaches': 'API-cachar',
+  'lumen.adminCaches.apiDescription':
+    'SeerrNG sparar svar från externa API-slutpunkter i cachen för att förbättra prestandan och minska antalet upprepade anrop.',
+  'lumen.adminCaches.avatars': 'Profilbilder',
+  'lumen.adminCaches.cacheFlushed': 'Tömde {name}.',
+  'lumen.adminCaches.confirmFlush': 'Tömma cachen?',
+  'lumen.adminCaches.diskLocation': 'Diskcachens plats',
+  'lumen.adminCaches.dnsFlushed': 'Tömde {name}.',
+  'lumen.adminCaches.dnsDescription':
+    'SeerrNG cachar DNS-uppslag för att minska antalet upprepade förfrågningar vid anslutning till tjänster.',
+  'lumen.adminCaches.dnsStatsDescription':
+    'Statistiken gäller samtliga poster i DNS-cachen.',
+  'lumen.adminCaches.dnsUnavailable':
+    'Data från DNS-cachen är inte tillgängliga.',
+  'lumen.adminCaches.flush': 'Töm',
+  'lumen.adminCaches.flushDnsEntry': 'Rensa DNS-post',
+  'lumen.adminCaches.flushFailure': 'Det gick inte att tömma den här cachen.',
+  'lumen.adminCaches.imageCaches': 'Bildcachar',
+  'lumen.adminCaches.imageDescription':
+    'Cachade bilder sparas i SeerrNG:s applagring.',
+  'lumen.adminCaches.loading': 'Läser in systemcachar…',
+  'lumen.adminCaches.metric.size': 'Storlek',
+  'lumen.adminCaches.metric.cacheMaxEntries': 'Maximalt antal poster',
+  'lumen.adminCaches.noApiCaches': 'Inga API-cachar.',
+  'lumen.adminCaches.noDnsEntries': 'Inga poster i DNS-cachen.',
+  'lumen.adminCaches.refresh': 'Uppdatera',
+  'lumen.adminCaches.scheduledJobs': 'Schemalagda jobb',
+  'lumen.adminCaches.systemCaches': 'systemcachar',
+  'lumen.adminCaches.title': 'Systemcachar',
+  'lumen.adminCaches.tmdbImages': 'TMDB-bilder',
+  'lumen.adminCategories.adultEnabledNote':
+    'För att kunna upptäcka vuxeninnehåll måste Whisparr v3 vara konfigurerat och kontot ha rätt behörighet. Begränsade konton har inte tillgång till funktionen.',
+  'lumen.adminCategories.ageGateConfirmFailure':
+    'Servern bekräftade inte att inställningarna för åldersspärren sparades.',
+  'lumen.adminCategories.ageGateSaveFailure':
+    'Det gick inte att spara inställningarna för åldersspärren.',
+  'lumen.adminCategories.ageGateSaved':
+    'Inställningarna för åldersspärren har sparats.',
+  'lumen.adminCategories.backToAccount': 'Administration',
+  'lumen.adminCategories.categoriesWhat': 'mediekategorier',
+  'lumen.adminCategories.confirmFailure':
+    'Servern bekräftade inte att kategorierna sparades.',
+  'lumen.adminCategories.defaultCategoriesSaved':
+    'Standardkategorierna har sparats.',
+  'lumen.adminCategories.defaultUserCategories':
+    'Standardkategorier för användare',
+  'lumen.adminCategories.defaultsDescription':
+    'De här valen gäller för konton som ärver standardinställningarna. Kategoribegränsningar för hela instansen gäller fortfarande.',
+  'lumen.adminCategories.loading': 'Läser in mediekategorier…',
+  'lumen.adminCategories.saveAgeGate': 'Spara åldersspärr',
+  'lumen.adminCategories.saveCategories': 'Spara kategorier',
+  'lumen.adminCategories.saveDefaultCategories': 'Spara standardkategorier',
+  'lumen.adminCategories.unavailable':
+    'Kategoriinställningarna är inte tillgängliga.',
+  'lumen.adminConnectionHosts.add': 'Lägg till värd',
+  'lumen.adminConnectionHosts.backToAccount': 'Administration',
+  'lumen.adminConnectionHosts.description':
+    'Spara värdnamn eller IP-adresser för återanvändning i tjänsteinställningarna. När du återanvänder en sparad adress ändras bara värdnamnet eller IP-adressen, inte URL-schemat eller porten. Värden testas inte och ingen anslutning upprättas.',
+  'lumen.adminConnectionHosts.discard': 'Ignorera ändringar',
+  'lumen.adminConnectionHosts.duplicateName':
+    'Namnen på sparade värdar måste vara unika.',
+  'lumen.adminConnectionHosts.empty': 'Inga anslutningsvärdar har sparats.',
+  'lumen.adminConnectionHosts.hostname': 'Värdnamn',
+  'lumen.adminConnectionHosts.invalidAddress':
+    'Ange ett giltigt sparat värdnamn eller en giltig sparad IP-adress.',
+  'lumen.adminConnectionHosts.invalidHost':
+    'Ange ett namn på högst 64 tecken för värden och ett värdnamn eller en IP-adress utan URL-schema eller port.',
+  'lumen.adminConnectionHosts.invalidPayload':
+    'De sparade värdarna är ogiltiga.',
+  'lumen.adminConnectionHosts.loadFailureTitle':
+    'Det gick inte att läsa in anslutningsvärdarna',
+  'lumen.adminConnectionHosts.loading': 'Läser in anslutningsvärdar…',
+  'lumen.adminConnectionHosts.maximumHosts':
+    'Du kan spara högst 16 anslutningsvärdar.',
+  'lumen.adminConnectionHosts.name': 'Namn',
+  'lumen.adminConnectionHosts.portIncluded':
+    'Sparade värdnamn får inte innehålla något portnummer.',
+  'lumen.adminConnectionHosts.remove': 'Ta bort värd',
+  'lumen.adminConnectionHosts.removeHost': 'Ta bort värd {index}',
+  'lumen.adminConnectionHosts.requiredFields':
+    'Varje sparad värd måste ha ett namn och ett värdnamn.',
+  'lumen.adminConnectionHosts.retry': 'Försök igen',
+  'lumen.adminConnectionHosts.save': 'Spara ändringar',
+  'lumen.adminConnectionHosts.saveFailure':
+    'Det gick inte att spara anslutningsvärdarna.',
+  'lumen.adminConnectionHosts.confirmFailure':
+    'Det gick inte att bekräfta vilka anslutningsvärdar som sparades.',
+  'lumen.adminConnectionHosts.saved': 'Anslutningsvärdarna har sparats.',
+  'lumen.adminConnectionHosts.sectionTitle': 'Sparade värdar',
+  'lumen.adminConnectionHosts.title': 'Anslutningsvärdar',
+  'lumen.adminConnectionHosts.what': 'anslutningsvärdar',
+  'lumen.adminDiscovery.back': 'Administration',
+  'lumen.adminDiscovery.clear': 'Rensa uppgifter för {provider}',
+  'lumen.adminDiscovery.configured': 'Konfigurerad',
+  'lumen.adminDiscovery.credentials': 'åtkomstuppgifter för Upptäck',
+  'lumen.adminDiscovery.field.apiKey': 'API-nyckel',
+  'lumen.adminDiscovery.field.clientId': 'Klient-ID',
+  'lumen.adminDiscovery.field.clientSecret': 'Klienthemlighet',
+  'lumen.adminDiscovery.forbidden':
+    'Du har inte behörighet att ändra åtkomstuppgifterna för integrationer.',
+  'lumen.adminDiscovery.help':
+    'Ange nya åtkomstuppgifter eller välj Rensa för att ta bort en leverantörs sparade uppgifter. Välj Spara för att tillämpa ändringarna.',
+  'lumen.adminDiscovery.loading': 'Läser in åtkomstuppgifter för Upptäck…',
+  'lumen.adminDiscovery.provider.anilist': 'AniList',
+  'lumen.adminDiscovery.provider.mdblist': 'MDBList',
+  'lumen.adminDiscovery.provider.simkl': 'Simkl',
+  'lumen.adminDiscovery.provider.trakt': 'Trakt',
+  'lumen.adminDiscovery.save': 'Spara åtkomstuppgifter för Upptäck',
+  'lumen.adminDiscovery.confirmFailure':
+    'Det gick inte att bekräfta att åtkomstuppgifterna för Upptäck sparades. Försök igen.',
+  'lumen.adminDiscovery.saveFailure':
+    'Det gick inte att spara åtkomstuppgifterna för Upptäck. Försök igen.',
+  'lumen.adminDiscovery.saved': 'Åtkomstuppgifterna för Upptäck har sparats.',
+  'lumen.adminDiscovery.saving': 'Sparar…',
+  'lumen.adminDiscovery.title': 'Integrationer för Upptäck',
+  'lumen.adminDiscovery.unconfigured': 'Inte konfigurerad',
+  'lumen.adminDownloadClients.addDownload': 'Lägg till nedladdningsklient',
+  'lumen.adminDownloadClients.addTorrent': 'Lägg till torrentklient',
+  'lumen.adminDownloadClients.addUsenet': 'Lägg till Usenet-klient',
+  'lumen.adminDownloadClients.apiKey': 'API-nyckel',
+  'lumen.adminDownloadClients.apiToken': 'API-token',
+  'lumen.adminDownloadClients.clientType': 'Klienttyp',
+  'lumen.adminDownloadClients.discardChanges': 'Förkasta ändringar',
+  'lumen.adminDownloadClients.hostname': 'Värdnamn',
+  'lumen.adminDownloadClients.lastCheckFailed':
+    'Den senaste kontrollen misslyckades.',
+  'lumen.adminDownloadClients.lastCheckPassed':
+    'Den senaste kontrollen lyckades.',
+  'lumen.adminDownloadClients.loadFailureTitle':
+    'Det gick inte att läsa in inställningarna för nedladdningsklienter',
+  'lumen.adminDownloadClients.loading':
+    'Läser in inställningarna för nedladdningsklienter…',
+  'lumen.adminDownloadClients.name': 'Namn',
+  'lumen.adminDownloadClients.newClient': 'Ny nedladdningsklient',
+  'lumen.adminDownloadClients.noClients':
+    'Inga nedladdningsklienter har konfigurerats.',
+  'lumen.adminDownloadClients.pageTitle':
+    'Inställningar för nedladdningsklienter',
+  'lumen.adminDownloadClients.password': 'Lösenord',
+  'lumen.adminDownloadClients.port': 'Port',
+  'lumen.adminDownloadClients.profile.both': 'Usenet och torrenter',
+  'lumen.adminDownloadClients.profile.torrent': 'Torrenter',
+  'lumen.adminDownloadClients.profile.usenet': 'Usenet',
+  'lumen.adminDownloadClients.readLiveProgress': 'Hämta status i realtid',
+  'lumen.adminDownloadClients.refreshInterval':
+    'Uppdateringsintervall (sekunder)',
+  'lumen.adminDownloadClients.removeClient': 'Ta bort klient',
+  'lumen.adminDownloadClients.removeSavedCredential':
+    'Ta bort sparad inloggningsuppgift',
+  'lumen.adminDownloadClients.saveChanges': 'Spara ändringar',
+  'lumen.adminDownloadClients.saveFailure':
+    'Det gick inte att uppdatera inställningarna för nedladdningsklienter.',
+  'lumen.adminDownloadClients.confirmFailure':
+    'Det gick inte att bekräfta de sparade inställningarna för nedladdningsklienter.',
+  'lumen.adminDownloadClients.savedCredential': 'Sparad inloggningsuppgift',
+  'lumen.adminDownloadClients.sectionTitle': 'Nedladdningsstatus i realtid',
+  'lumen.adminDownloadClients.settingsSaved':
+    'Inställningarna för nedladdningsklienter har sparats.',
+  'lumen.adminDownloadClients.setupProfile':
+    'Profil för nedladdningskonfiguration',
+  'lumen.adminDownloadClients.testClient': 'Testa klient',
+  'lumen.adminDownloadClients.testConnected': 'Ansluten till {client}.',
+  'lumen.adminDownloadClients.testConnectedVersion':
+    'Ansluten till {client} ({version}).',
+  'lumen.adminDownloadClients.urlBase': 'Bas-URL',
+  'lumen.adminDownloadClients.useHttps': 'Använd HTTPS',
+  'lumen.adminDownloadClients.username': 'Användarnamn',
+  'lumen.adminGeneral.apiKey.confirmBody':
+    'Den nuvarande nyckeln slutar fungera direkt. Uppdatera alla integrationer som använder den.',
+  'lumen.adminGeneral.apiKey.confirmFailure':
+    'Det gick inte att bekräfta den nya API-nyckeln.',
+  'lumen.adminGeneral.apiKey.confirmTitle':
+    'Vill du skapa en ny API-nyckel för appen?',
+  'lumen.adminGeneral.apiKey.copied': 'Appens API-nyckel har kopierats.',
+  'lumen.adminGeneral.apiKey.copy': 'Kopiera nyckel',
+  'lumen.adminGeneral.apiKey.copyFallback':
+    'Visa nyckeln för att kopiera den manuellt.',
+  'lumen.adminGeneral.apiKey.hide': 'Dölj nyckel',
+  'lumen.adminGeneral.apiKey.keepCurrent': 'Behåll nuvarande nyckel',
+  'lumen.adminGeneral.apiKey.label': 'API-nyckel',
+  'lumen.adminGeneral.apiKey.regenerate': 'Skapa ny nyckel',
+  'lumen.adminGeneral.apiKey.regenerateFailure':
+    'Det gick inte att skapa en ny API-nyckel.',
+  'lumen.adminGeneral.apiKey.regenerated':
+    'En ny API-nyckel har skapats för appen.',
+  'lumen.adminGeneral.apiKey.reveal': 'Visa nyckel',
+  'lumen.adminGeneral.apiKey.title': 'Appens API-nyckel',
+  'lumen.adminGeneral.application': 'App',
+  'lumen.adminGeneral.applicationSettings': 'appinställningar',
+  'lumen.adminGeneral.applicationUrlHelp':
+    'Publik adress som används i länkar som SeerrNG skickar.',
+  'lumen.adminGeneral.availabilityDistinguish': 'Markera delad tillgänglighet',
+  'lumen.adminGeneral.availabilityHide': 'Dölj delad tillgänglighet',
+  'lumen.adminGeneral.availabilityShow': 'Visa tillgänglighet för alla',
+  'lumen.adminGeneral.backToAccount': 'Administration',
+  'lumen.adminGeneral.bundledLumen': 'Integrerat Lumen',
+  'lumen.adminGeneral.companionUrl': 'URL för Lumen Companion',
+  'lumen.adminGeneral.confirmFailure':
+    'Det gick inte att bekräfta de sparade appinställningarna.',
+  'lumen.adminGeneral.defaultInterface': 'Standardgränssnitt',
+  'lumen.adminGeneral.downloadMappings.confirmFailure':
+    'Det gick inte att bekräfta de sparade sökvägsmappningarna.',
+  'lumen.adminGeneral.downloadMappings.field':
+    'Sökvägsmappningar för bibliotek',
+  'lumen.adminGeneral.downloadMappings.help':
+    'Ange en JSON-array. Varje mappning innehåller serviceType, valfritt serviceId, remoteRoot och localRoot. Välj så specifika rotmappar som möjligt för biblioteken. SeerrNG erbjuder bara filer vars slutliga sökväg ligger inom en mappad rotmapp.',
+  'lumen.adminGeneral.downloadMappings.jsonError':
+    'Ange en JSON-array med högst 100 sökvägsmappningar.',
+  'lumen.adminGeneral.downloadMappings.saveButton':
+    'Spara sökvägsmappningar för bibliotek',
+  'lumen.adminGeneral.downloadMappings.saveFailure':
+    'Det gick inte att spara sökvägsmappningarna för biblioteken.',
+  'lumen.adminGeneral.downloadMappings.saved':
+    'Sökvägsmappningarna för biblioteken har sparats.',
+  'lumen.adminGeneral.downloadMappings.title': 'Ladda ner kopior',
+  'lumen.adminGeneral.field.applicationTitle': 'Appens namn',
+  'lumen.adminGeneral.field.applicationUrl': 'Appens URL',
+  'lumen.adminGeneral.field.youtubeUrl': 'URL till trailer på YouTube',
+  'lumen.adminGeneral.fullSeerr': 'Fullständigt SeerrNG',
+  'lumen.adminGeneral.help.cacheImages':
+    'Förmedla bilder som stöds via SeerrNG-servern och cachelagra dem där.',
+  'lumen.adminGeneral.help.enforceDefaultFrontend':
+    'Använd instansens standardgränssnitt även om webbläsaren har sparat ett annat val.',
+  'lumen.adminGeneral.help.jellyfinQuickConnectOnly':
+    'Använd Quick Connect för inloggning med Jellyfin och inaktivera inloggning med Jellyfin-lösenord och via insticksprogram.',
+  'lumen.adminGeneral.help.localLogin':
+    'Låt användare logga in med sin e-postadress och sitt lösenord för SeerrNG.',
+  'lumen.adminGeneral.help.lockLumenForNonAdmins':
+    'Omdirigera utloggade besökare och användare som inte är administratörer från de klassiska SeerrNG-sidorna till integrerat Lumen och dölj länkarna till SeerrNG på inloggningssidan.',
+  'lumen.adminGeneral.help.mediaServerLogin':
+    'Låt användare logga in med sitt länkade medieserverkonto.',
+  'lumen.adminGeneral.help.newPlexLogin':
+    'Låt behöriga medieserveranvändare logga in utan att deras konton först behöver importeras.',
+  'lumen.adminGeneral.help.versionCheck':
+    'Sök automatiskt efter nya versioner på GitHub.',
+  'lumen.adminGeneral.keepSignIn':
+    'Minst en inloggningsmetod måste vara aktiverad.',
+  'lumen.adminGeneral.loadFailure':
+    'Det gick inte att läsa in appinställningarna.',
+  'lumen.adminGeneral.loading': 'Läser in appinställningarna…',
+  'lumen.adminGeneral.mediaCategories': 'Mediekategorier',
+  'lumen.adminGeneral.mediaServerPasswordNeeded':
+    'Användare som loggar in via medieservern behöver ett SeerrNG-lösenord för att kunna logga in.',
+  'lumen.adminGeneral.otherAvailability': 'Tillgänglighet för andra användare',
+  'lumen.adminGeneral.otherAvailabilityHelp':
+    'Välj hur tillgängligheten visas för användare som inte har någon godkänd eller slutförd förfrågan för det exemplaret.',
+  'lumen.adminGeneral.permissions.adminWarning':
+    'Den här standardinställningen ger fullständig administratörsåtkomst.',
+  'lumen.adminGeneral.permissions.confirmBody':
+    'Nya konton som använder instansens standardinställningar får de här behörigheterna.',
+  'lumen.adminGeneral.permissions.confirmFailure':
+    'Det gick inte att bekräfta de sparade standardbehörigheterna.',
+  'lumen.adminGeneral.permissions.confirmTitle':
+    'Vill du spara standardbehörigheterna?',
+  'lumen.adminGeneral.permissions.edit': 'Redigera standardbehörigheter',
+  'lumen.adminGeneral.permissions.goBack': 'Gå tillbaka',
+  'lumen.adminGeneral.permissions.group': 'Standardbehörigheter',
+  'lumen.adminGeneral.permissions.help':
+    'SeerrNG ger de här behörigheterna till nya konton som använder instansens standardinställningar.',
+  'lumen.adminGeneral.permissions.save': 'Spara standardbehörigheter',
+  'lumen.adminGeneral.permissions.saveFailure':
+    'Det gick inte att spara standardbehörigheterna.',
+  'lumen.adminGeneral.permissions.saved': 'Standardbehörigheterna har sparats.',
+  'lumen.adminGeneral.permissions.title': 'Standardbehörigheter för användare',
+  'lumen.adminGeneral.quotas.categoriesLink':
+    'Standardkategorier för användare',
+  'lumen.adminGeneral.quotas.category.adult': 'Vuxeninnehåll',
+  'lumen.adminGeneral.quotas.category.book': 'Böcker',
+  'lumen.adminGeneral.quotas.category.comic': 'Tecknade serier',
+  'lumen.adminGeneral.quotas.category.magazine': 'Tidskrifter',
+  'lumen.adminGeneral.quotas.category.movie': 'Filmer',
+  'lumen.adminGeneral.quotas.category.music': 'Musik',
+  'lumen.adminGeneral.quotas.category.software': 'Programvara',
+  'lumen.adminGeneral.quotas.category.tv': 'Serier',
+  'lumen.adminGeneral.quotas.categoryLabel': 'Medietyp för kvoten',
+  'lumen.adminGeneral.quotas.confirmFailure':
+    'Det gick inte att bekräfta den sparade standardkvoten.',
+  'lumen.adminGeneral.quotas.help':
+    'Standardkvoter gäller för konton utan en egen kvotinställning. Med gränsen 0 kan användare göra obegränsat många förfrågningar. Om gränsen är högre än 0 och kvotperioden är 0 dagar räknas alla förfrågningar, oavsett när de gjordes.',
+  'lumen.adminGeneral.quotas.permissionsLink':
+    'Standardbehörigheter för användare',
+  'lumen.adminGeneral.quotas.quotaDays': 'Kvotperiod (dagar)',
+  'lumen.adminGeneral.quotas.quotaLimit': 'Max antal förfrågningar',
+  'lumen.adminGeneral.quotas.save': 'Spara standardkvot',
+  'lumen.adminGeneral.quotas.saveFailure':
+    'Det gick inte att spara standardkvoten.',
+  'lumen.adminGeneral.quotas.saved':
+    'Standardkvoten för förfrågningar har sparats.',
+  'lumen.adminGeneral.quotas.title': 'Standardkvoter för förfrågningar',
+  'lumen.adminGeneral.requestDefaults.title':
+    'Standardinställningar för förfrågningar',
+  'lumen.adminGeneral.requestSettings.confirmFailure':
+    'Det gick inte att bekräfta de sparade inställningarna för förfrågningar.',
+  'lumen.adminGeneral.requestSettings.enableSpecialEpisodes':
+    'Tillåt förfrågningar om specialavsnitt',
+  'lumen.adminGeneral.requestSettings.enableSpecialEpisodesHelp':
+    'Visa specialavsnitt bland alternativen när användare väljer vilka säsonger de vill begära.',
+  'lumen.adminGeneral.requestSettings.loading':
+    'Läser in instansens inställningar för förfrågningar…',
+  'lumen.adminGeneral.requestSettings.partialRequestsEnabled':
+    'Tillåt förfrågningar om enskilda säsonger',
+  'lumen.adminGeneral.requestSettings.partialRequestsEnabledHelp':
+    'Låt användare begära enskilda säsonger av en serie.',
+  'lumen.adminGeneral.requestSettings.saveButton':
+    'Spara instansens förfrågningsinställningar',
+  'lumen.adminGeneral.requestSettings.saveFailure':
+    'Det gick inte att spara instansens förfrågningsinställningar. Försök igen.',
+  'lumen.adminGeneral.requestSettings.saved':
+    'Instansens förfrågningsinställningar har sparats.',
+  'lumen.adminGeneral.requestSettings.what': 'förfrågningsinställningar',
+  'lumen.adminGeneral.requestSettings.title':
+    'Instansens förfrågningsinställningar',
+  'lumen.adminGeneral.requestSettings.trackEpisodeAvailability':
+    'Håll koll på vilka avsnitt som finns',
+  'lumen.adminGeneral.requestSettings.trackEpisodeAvailabilityHelp':
+    'Registrera avsnittsfiler när Sonarr, Plex, Jellyfin och Emby genomsöks. För Sonarr krävs TheTVDB. Se till att avsnittsnumreringen i varje tv-bibliotek stämmer överens med metadataleverantörens.',
+  'lumen.adminGeneral.saveButton': 'Spara appinställningar',
+  'lumen.adminGeneral.saveFailure':
+    'Det gick inte att spara appinställningarna.',
+  'lumen.adminGeneral.saved': 'Appinställningarna har sparats.',
+  'lumen.adminGeneral.spotify.clientIdHelp':
+    'Skapa en app i Spotify Developer Dashboard och kopiera dess klient-ID.',
+  'lumen.adminGeneral.spotify.clientSecretHelp':
+    'Spotifys klienthemlighet lagras i SeerrNG och visas aldrig i sin helhet efter att den har sparats.',
+  'lumen.adminGeneral.spotify.confirmFailure':
+    'Det gick inte att bekräfta de sparade Spotify-uppgifterna.',
+  'lumen.adminGeneral.spotify.removeSecret': 'Ta bort sparad Spotify-hemlighet',
+  'lumen.adminGeneral.spotify.saveButton': 'Spara Spotify-uppgifter',
+  'lumen.adminGeneral.spotify.saveFailure':
+    'Det gick inte att spara Spotify-uppgifterna.',
+  'lumen.adminGeneral.spotify.saved': 'Spotify-uppgifterna har sparats.',
+  'lumen.adminGeneral.spotify.secretSaved':
+    'En klienthemlighet finns sparad. Lämna fältet tomt för att behålla den.',
+  'lumen.adminGeneral.spotify.title': 'Import av Spotify-spellistor',
+  'lumen.adminGeneral.standaloneLumen': 'Fristående Lumen',
+  'lumen.adminGeneral.switch.cacheImages': 'Cachelagra bilder',
+  'lumen.adminGeneral.switch.enforceDefaultFrontend':
+    'Tvinga användning av standardgränssnittet',
+  'lumen.adminGeneral.switch.jellyfinQuickConnectOnly':
+    'Kräv Jellyfin Quick Connect',
+  'lumen.adminGeneral.switch.localLogin': 'Lokal inloggning',
+  'lumen.adminGeneral.switch.lockLumenForNonAdmins':
+    'Begränsa andra än administratörer till Lumen',
+  'lumen.adminGeneral.switch.mediaServerLogin': 'Inloggning via medieservern',
+  'lumen.adminGeneral.switch.newPlexLogin': 'Tillåt nya medieserveranvändare',
+  'lumen.adminGeneral.switch.versionCheck': 'Versionskontroll',
+  'lumen.adminGeneral.title': 'Allmänna inställningar',
+  'lumen.adminGeneral.youtubeUrlHelp':
+    'Valfritt URL-prefix för en YouTube-spelare på egen server. SeerrNG lägger till videons ID i slutet.',
+  'lumen.adminJobs.backToAccount': 'Administration',
+  'lumen.adminJobs.cancelEditing': 'Avbryt redigering',
+  'lumen.adminJobs.cancellationUnavailable': 'Det går inte att avbryta',
+  'lumen.adminJobs.cronSchedule': 'Cron-schema',
+  'lumen.adminJobs.disableSchedule': 'Inaktivera schemat',
+  'lumen.adminJobs.editSchedule': 'Redigera schemat',
+  'lumen.adminJobs.empty': 'Inga schemalagda jobb.',
+  'lumen.adminJobs.enableSchedule': 'Aktivera schemat',
+  'lumen.adminJobs.frequency.atSeconds': 'Vid sekund 0 och 45 varje minut',
+  'lumen.adminJobs.frequency.custom': 'Anpassat schema',
+  'lumen.adminJobs.frequency.daily': 'Varje dag kl. 01:00',
+  'lumen.adminJobs.frequency.days.few': 'Var {count}:e dag i månaden',
+  'lumen.adminJobs.frequency.days.many': 'Var {count}:e dag i månaden',
+  'lumen.adminJobs.frequency.days.one': 'Var {count}:a dag i månaden',
+  'lumen.adminJobs.frequency.days.other': 'Var {count}:e dag i månaden',
+  'lumen.adminJobs.frequency.days.two': 'Var {count}:a dag i månaden',
+  'lumen.adminJobs.frequency.hours.few': 'Var {count}:e timme',
+  'lumen.adminJobs.frequency.hours.many': 'Var {count}:e timme',
+  'lumen.adminJobs.frequency.hours.one': 'Varje timme ({count} timme)',
+  'lumen.adminJobs.frequency.hours.other': 'Var {count}:e timme',
+  'lumen.adminJobs.frequency.hours.two': 'Var {count}:a timme',
+  'lumen.adminJobs.frequency.label': 'Frekvens',
+  'lumen.adminJobs.frequency.minutes.few': 'Var {count}:e minut',
+  'lumen.adminJobs.frequency.minutes.many': 'Var {count}:e minut',
+  'lumen.adminJobs.frequency.minutes.one': 'Varje minut ({count} minut)',
+  'lumen.adminJobs.frequency.minutes.other': 'Var {count}:e minut',
+  'lumen.adminJobs.frequency.minutes.two': 'Var {count}:a minut',
+  'lumen.adminJobs.frequency.seconds.few': 'Var {count}:e sekund',
+  'lumen.adminJobs.frequency.seconds.many': 'Var {count}:e sekund',
+  'lumen.adminJobs.frequency.seconds.one': 'Varje sekund ({count} sekund)',
+  'lumen.adminJobs.frequency.seconds.other': 'Var {count}:e sekund',
+  'lumen.adminJobs.frequency.seconds.two': 'Var {count}:a sekund',
+  'lumen.adminJobs.confirmFailure':
+    'Det gick inte att bekräfta det sparade schemat. Försök igen.',
+  'lumen.adminJobs.goBack': 'Gå tillbaka',
+  'lumen.adminJobs.idle': 'Väntar',
+  'lumen.adminJobs.loading': 'Läser in schemalagda jobb…',
+  'lumen.adminJobs.nextRun': 'Nästa körning: {date}',
+  'lumen.adminJobs.refresh': 'Uppdatera',
+  'lumen.adminJobs.running': 'Körs',
+  'lumen.adminJobs.saveSchedule': 'Spara schema',
+  'lumen.adminJobs.scheduledJobs': 'schemalagda jobb',
+  'lumen.adminJobs.scheduleSaved': 'Schemat har sparats.',
+  'lumen.adminJobs.systemCaches': 'Systemcachar',
+  'lumen.adminJobs.title': 'Schemalagda jobb',
+  'lumen.adminJobs.updateFailure': 'Det gick inte att uppdatera jobbet.',
+  'lumen.adminLogs.backToAccount': 'Administration',
+  'lumen.adminLogs.copyFailure': 'Det gick inte att kopiera loggposten.',
+  'lumen.adminLogs.level.debug': 'Felsökning och högre',
+  'lumen.adminLogs.level.error': 'Endast fel',
+  'lumen.adminLogs.level.info': 'Info och högre',
+  'lumen.adminLogs.level.warn': 'Varningar och fel',
+  'lumen.adminLogs.liveRefresh': 'Uppdatera i realtid',
+  'lumen.adminLogs.loading': 'Läser in systemloggar…',
+  'lumen.adminLogs.logLocation':
+    'Du kan också läsa loggarna direkt via stdout eller i loggfilen:',
+  'lumen.adminLogs.nextPage': 'Nästa sida',
+  'lumen.adminLogs.noResults': 'Inga loggposter matchar filtren.',
+  'lumen.adminLogs.showAll': 'Visa alla loggar',
+  'lumen.adminLogs.page': 'Sida {page}',
+  'lumen.adminLogs.pageSize': 'Poster per sida',
+  'lumen.adminLogs.previousPage': 'Föregående sida',
+  'lumen.adminLogs.refresh': 'Uppdatera',
+  'lumen.adminLogs.search': 'Sök',
+  'lumen.adminLogs.systemLogs': 'systemloggar',
+  'lumen.adminLogs.title': 'Systemloggar',
+  'lumen.adminMediaLibraries.administration': 'Administration',
+  'lumen.adminMediaLibraries.audiobooks': 'Ljudböcker',
+  'lumen.adminMediaLibraries.automatic': 'Automatiskt',
+  'lumen.adminMediaLibraries.cancelScan': 'Avbryt genomsökning',
+  'lumen.adminMediaLibraries.configureServer':
+    'Konfigurera en medieserver för att hantera dess bibliotek.',
+  'lumen.adminMediaLibraries.disableAll': 'Inaktivera alla',
+  'lumen.adminMediaLibraries.enableAll': 'Aktivera alla',
+  'lumen.adminMediaLibraries.enableLibrary': 'Aktivera {name}',
+  'lumen.adminMediaLibraries.enabled': 'Aktiverat',
+  'lumen.adminMediaLibraries.episodeOrder': 'Avsnittsordning',
+  'lumen.adminMediaLibraries.episodeOrderFor': 'Avsnittsordning för {name}',
+  'lumen.adminMediaLibraries.fullScan':
+    'Fullständig genomsökning av biblioteket',
+  'lumen.adminMediaLibraries.libraries': 'medieserverns bibliotek',
+  'lumen.adminMediaLibraries.libraryType': 'Bibliotekstyp',
+  'lumen.adminMediaLibraries.libraryTypeFor': 'Bibliotekstyp för {name}',
+  'lumen.adminMediaLibraries.loadLibrariesFailure':
+    'Det gick inte att läsa in medieserverns bibliotek',
+  'lumen.adminMediaLibraries.loadSettingsFailure':
+    'Det gick inte att läsa in medieserverns inställningar',
+  'lumen.adminMediaLibraries.loadingLibraries': 'Läser in bibliotek…',
+  'lumen.adminMediaLibraries.loadingServer': 'Läser in medieservern…',
+  'lumen.adminMediaLibraries.noLibraries':
+    'Inga bibliotek hittades. Uppdatera bibliotekslistan när du har konfigurerat servern.',
+  'lumen.adminMediaLibraries.noScan': 'Ingen genomsökning pågår.',
+  'lumen.adminMediaLibraries.pageTitle': 'Medieserverns bibliotek',
+  'lumen.adminMediaLibraries.providerLibraries': 'Bibliotek från {provider}',
+  'lumen.adminMediaLibraries.refreshLibraries': 'Uppdatera bibliotekslistan',
+  'lumen.adminMediaLibraries.scanCancelRequested':
+    'Begäran om att avbryta genomsökningen har skickats.',
+  'lumen.adminMediaLibraries.scanStartRequested':
+    'Begäran om att starta genomsökningen har skickats.',
+  'lumen.adminMediaLibraries.scanStatus': 'genomsökningsstatus',
+  'lumen.adminMediaLibraries.scanStatusFailure':
+    'Det gick inte att läsa in genomsökningsstatus',
+  'lumen.adminMediaLibraries.scanning':
+    'Genomsöker{library} · {progress} av {total}',
+  'lumen.adminMediaLibraries.settings': 'medieserverinställningar',
+  'lumen.adminMediaLibraries.settingsUpdated':
+    'Biblioteksinställningarna har uppdaterats.',
+  'lumen.adminMediaLibraries.confirmFailure':
+    'Det gick inte att bekräfta de sparade mediebiblioteksinställningarna. Behåll de nuvarande inställningarna och försök igen.',
+  'lumen.adminMediaLibraries.startScan': 'Starta fullständig genomsökning',
+  'lumen.adminMediaLibraries.tautulliLoadFailure':
+    'Det gick inte att läsa in inställningarna för Tautulli',
+  'lumen.adminMediaLibraries.tautulliSettings': 'inställningar för Tautulli',
+  'lumen.adminMediaLibraries.type.book': 'Böcker',
+  'lumen.adminMediaLibraries.type.movie': 'Filmer',
+  'lumen.adminMediaLibraries.type.music': 'Musik',
+  'lumen.adminMediaLibraries.type.show': 'Serier',
+  'lumen.adminMediaLibraries.typeUpdated': 'Bibliotekstypen har uppdaterats.',
+  'lumen.adminNetwork.ackRequired':
+    'Bekräfta att du förstår att inloggningssessioner via HTTP kan avlyssnas innan du aktiverar inloggning via HTTP.',
+  'lumen.adminNetwork.clearProxyPassword': 'Ta bort sparat proxylösenord',
+  'lumen.adminNetwork.confirmFailure':
+    'Det gick inte att bekräfta de sparade nätverksinställningarna.',
+  'lumen.adminNetwork.currentIpRequired':
+    'Se till att din nuvarande IP-adress ingår i de tillåtna nätverken innan du aktiverar eller ändrar den här begränsningen.',
+  'lumen.adminNetwork.differentHttpsPort':
+    'HTTPS-porten får inte vara densamma som HTTP-porten.',
+  'lumen.adminNetwork.loadFailure':
+    'Det gick inte att läsa in nätverksinställningarna',
+  'lumen.adminNetwork.loadTransportFailure':
+    'Det gick inte att läsa in transportstatus',
+  'lumen.adminNetwork.loading': 'Läser in nätverksinställningarna…',
+  'lumen.adminNetwork.outboundProxy': 'Proxy för utgående trafik',
+  'lumen.adminNetwork.passwordHelp':
+    'Lämna fältet tomt för att behålla det sparade lösenordet.',
+  'lumen.adminNetwork.proxyRequired':
+    'Ange proxyns värdnamn och port innan du aktiverar den.',
+  'lumen.adminNetwork.retry': 'Försök igen',
+  'lumen.adminNetwork.save': 'Spara nätverksinställningar',
+  'lumen.adminNetwork.saved':
+    'Nätverksinställningarna har sparats. Starta om SeerrNG för att tillämpa ändringar som påverkar serverstarten.',
+  'lumen.adminNetwork.tlsUnavailable':
+    'Transportinställningarna är inte tillgängliga förrän körningsinställningarna har lästs in.',
+  'lumen.adminNetwork.whatNetwork': 'nätverksinställningar',
+  'lumen.adminNetwork.whatTransport': 'transportstatus',
+  'lumen.adminNotifications.allChannels': 'Alla kanaler',
+  'lumen.adminNotifications.authentication': 'Autentisering',
+  'lumen.adminNotifications.backToAccount': 'Administration',
+  'lumen.adminNotifications.channelCredentialsRequired':
+    'Ange kanalens autentiseringsuppgifter och mottagare innan du aktiverar eller testar aviseringar.',
+  'lumen.adminNotifications.channels': 'Aviseringskanaler',
+  'lumen.adminNotifications.clearField': 'Rensa {field}',
+  'lumen.adminNotifications.credentialSaved':
+    'Autentiseringsuppgiften har sparats. Ange en ny eller ta bort den sparade.',
+  'lumen.adminNotifications.headerName': 'Namn på huvud {number}',
+  'lumen.adminNotifications.headerValue': 'Värde för huvud {number}',
+  'lumen.adminNotifications.loadChannelFailure':
+    'Det gick inte att läsa in inställningarna för {channel}.',
+  'lumen.adminNotifications.loadPushoverSoundsFailure':
+    'Det gick inte att läsa in ljuden för Pushover.',
+  'lumen.adminNotifications.none': 'Inget',
+  'lumen.adminNotifications.notificationEvents':
+    'Händelser som utlöser aviseringar',
+  'lumen.adminNotifications.notificationLocale': 'Språk för aviseringar',
+  'lumen.adminNotifications.retry': 'Försök igen',
+  'lumen.adminNotifications.saveChannel': 'Spara {channel}',
+  'lumen.adminNotifications.savedValue': 'Sparat värde',
+  'lumen.adminNotifications.confirmFailure':
+    'Det gick inte att bekräfta de sparade aviseringsinställningarna. Försök igen.',
+  'lumen.adminNotifications.sendTest': 'Skicka test via {channel}',
+  'lumen.adminNotifications.testDeliveryWebPush':
+    'För att skicka en testavisering måste en webbläsare prenumerera på Web Push för ditt konto.',
+  'lumen.adminNotifications.title': 'Aviseringar för instansen',
+  'lumen.adminNotifications.unknownChannel': 'Okänd aviseringskanal.',
+  'lumen.adminNotifications.validJson': 'Ange giltiga JSON-data.',
+  'lumen.adminProwlarr.assignedCount': '{category} · {count} tilldelade',
+  'lumen.adminProwlarr.availableCategories':
+    'Tillgängliga kategorier i Prowlarr',
+  'lumen.adminProwlarr.backToYou': 'Administration',
+  'lumen.adminProwlarr.categoryIdsLabel': 'Kategori-ID:n för {category}',
+  'lumen.adminProwlarr.connectionHeading': 'Anslutning',
+  'lumen.adminProwlarr.connectionTested':
+    'Anslutningen till Prowlarr har testats.',
+  'lumen.adminProwlarr.coverageSummary':
+    '{enabled} av {total} indexerare är sökbara.',
+  'lumen.adminProwlarr.disabled': 'Inaktiverad',
+  'lumen.adminProwlarr.indexer': 'Indexerare {id}',
+  'lumen.adminProwlarr.indexerCount': '{count} indexerare',
+  'lumen.adminProwlarr.invalidSettings':
+    'Kontrollera porten, sökgränserna, kategori-ID:n och tilldelningen av indexerare.',
+  'lumen.adminProwlarr.loadingIndexers': 'Läser in indexerare…',
+  'lumen.adminProwlarr.loadingSettings':
+    'Läser in inställningarna för Prowlarr…',
+  'lumen.adminProwlarr.savedApiKeyPlaceholder': 'Sparad nyckel',
+  'lumen.adminProwlarr.searchEnabled': 'Sökning aktiverad',
+  'lumen.adminProwlarr.searchLimitLabel': 'Sökgräns för {indexer}',
+  'lumen.adminProwlarr.searchUnavailable': 'Sökning inte tillgänglig',
+  'lumen.adminProwlarr.version': 'Version {version}.',
+  'lumen.adminReaderDelivery.connected':
+    '{provider} är ansluten. Befintliga hyllor som hittades: {count}.',
+  'lumen.adminReaderDelivery.discardChanges': 'Förkasta ändringar',
+  'lumen.adminReaderDelivery.field.password': 'Lösenord för {provider}',
+  'lumen.adminReaderDelivery.bookorbitApiKey': 'API-nyckel för BookOrbit',
+  'lumen.adminReaderDelivery.clearBookorbitApiKey':
+    'Ta bort API-nyckeln för BookOrbit',
+  'lumen.adminReaderDelivery.field.url': 'URL för {provider}',
+  'lumen.adminReaderDelivery.field.username': 'Användarnamn för {provider}',
+  'lumen.adminReaderDelivery.items': 'Objekt',
+  'lumen.adminReaderDelivery.keepShelf': 'Behåll',
+  'lumen.adminReaderDelivery.koboCollection': 'Kobo-samling',
+  'lumen.adminReaderDelivery.koboShelf': 'Kobo-hylla',
+  'lumen.adminReaderDelivery.koboStatus.disabled': 'Inaktiverad',
+  'lumen.adminReaderDelivery.koboStatus.error': 'Kräver åtgärd',
+  'lumen.adminReaderDelivery.koboStatus.pending': 'Uppdateras',
+  'lumen.adminReaderDelivery.koboStatus.ready': 'Klar',
+  'lumen.adminReaderDelivery.komgaReader': 'Komga serieläsare',
+  'lumen.adminReaderDelivery.loadSettingsFailure':
+    'Det gick inte att läsa in läsarinställningarna',
+  'lumen.adminReaderDelivery.loadShelvesFailure':
+    'Det gick inte att läsa in de hanterade läshyllorna',
+  'lumen.adminReaderDelivery.loadingSettings': 'Läser in läsarinställningarna…',
+  'lumen.adminReaderDelivery.loadingShelves': 'Läser in hyllorna…',
+  'lumen.adminReaderDelivery.managedShelves': 'Hanterade läshyllor',
+  'lumen.adminReaderDelivery.noShelves': 'Det finns inga hanterade läshyllor.',
+  'lumen.adminReaderDelivery.opdsCatalog': 'OPDS-katalog för {provider}',
+  'lumen.adminReaderDelivery.pageTitle': 'Leverans till läsappar',
+  'lumen.adminReaderDelivery.preferences': 'Leveransinställningar',
+  'lumen.adminReaderDelivery.preferredApp': 'Önskad läsapp',
+  'lumen.adminReaderDelivery.previewMatches': 'Förhandsvisa matchningar',
+  'lumen.adminReaderDelivery.private': 'Privat',
+  'lumen.adminReaderDelivery.removeSavedCredentials':
+    'Ta bort sparade uppgifter för {provider}',
+  'lumen.adminReaderDelivery.removeShelf': 'Ta bort hyllan',
+  'lumen.adminReaderDelivery.removeShelfConfirmFailure':
+    'Det gick inte att bekräfta att den hanterade hyllan togs bort. Låt dialogrutan vara öppen och försök igen.',
+  'lumen.adminReaderDelivery.removeShelfBody':
+    'Läshyllan tas bort. Filerna i biblioteket behålls.',
+  'lumen.adminReaderDelivery.removeShelfTitle': 'Ta bort {name}?',
+  'lumen.adminReaderDelivery.removeShelfWithKobo':
+    'Läshyllan och dess Kobo-samling tas bort. Filerna i biblioteket behålls.',
+  'lumen.adminReaderDelivery.saveFailure':
+    'Det gick inte att spara läsarinställningarna.',
+  'lumen.adminReaderDelivery.saveSettings': 'Spara läsarinställningarna',
+  'lumen.adminReaderDelivery.savedCredential': 'Sparad autentiseringsuppgift',
+  'lumen.adminReaderDelivery.settingsSaved':
+    'Läsarinställningarna har sparats.',
+  'lumen.adminReaderDelivery.shared': 'Delad',
+  'lumen.adminReaderDelivery.status.error': 'Kräver åtgärd',
+  'lumen.adminReaderDelivery.status.pending': 'Uppdateras',
+  'lumen.adminReaderDelivery.status.ready': 'Klar',
+  'lumen.adminReaderDelivery.testGroupingAccess':
+    'Testa åtkomsten till grupper i {provider}',
+  'lumen.adminReaders.actionFailed':
+    'Det gick inte att slutföra åtgärden för {service}.',
+  'lumen.adminReaders.apiKey': 'API-nyckel',
+  'lumen.adminReaders.audiobookLibrary': 'Ljudboksbibliotek',
+  'lumen.adminReaders.basePath': 'Bassökväg',
+  'lumen.adminReaders.chooseLibrary': 'Välj ett bibliotek',
+  'lumen.adminReaders.confirmDisconnect': 'Koppla från {service}?',
+  'lumen.adminReaders.confirmDisconnectAudiobookshelf':
+    'Koppla från {service}? Då tas information om tillgänglighet och uppspelningslänkar från det här biblioteket bort.',
+  'lumen.adminReaders.confirmDisconnectButton': 'Bekräfta frånkoppling',
+  'lumen.adminReaders.connection': 'Anslutning till {service}',
+  'lumen.adminReaders.connectionVerified':
+    'Anslutningen till {service} har verifierats.',
+  'lumen.adminReaders.disconnect': 'Koppla från',
+  'lumen.adminReaders.disconnected': '{service} har kopplats från.',
+  'lumen.adminReaders.enableLibraryScan': 'Aktivera biblioteksskanning',
+  'lumen.adminReaders.externalUrl': 'Extern URL',
+  'lumen.adminReaders.hostname': 'Värdnamn',
+  'lumen.adminReaders.keepConnection': 'Behåll anslutningen',
+  'lumen.adminReaders.loadFailed':
+    'Det gick inte att läsa in anslutningen till {service}.',
+  'lumen.adminReaders.loadFailureTitle':
+    'Det gick inte att läsa in inställningarna för {service}',
+  'lumen.adminReaders.loading': 'Läser in inställningarna för {service}…',
+  'lumen.adminReaders.noCompatibleLibraries':
+    'Inga kompatibla bibliotek hittades.',
+  'lumen.adminReaders.port': 'Port',
+  'lumen.adminReaders.saveChanges': 'Spara ändringar',
+  'lumen.adminReaders.savedKey': 'Sparad nyckel',
+  'lumen.adminReaders.selectLibraryToScan':
+    'Välj vilket ljudboksbibliotek som ska skannas.',
+  'lumen.adminReaders.serviceName': 'Tjänstens namn',
+  'lumen.adminReaders.settingsSaved':
+    'Inställningarna för {service} har sparats.',
+  'lumen.adminReaders.testConnection': 'Testa anslutningen',
+  'lumen.adminReaders.testToLoadLibraries':
+    'Testa anslutningen för att läsa in ljudboksbiblioteken.',
+  'lumen.adminReaders.title': 'Inställningar för {service}',
+  'lumen.adminReaders.useHttps': 'Använd HTTPS',
+  'lumen.adminRecognition.apiKey': 'API-nyckel',
+  'lumen.adminRecognition.baseUrl': 'Bas-URL',
+  'lumen.adminRecognition.discardChanges': 'Förkasta ändringar',
+  'lumen.adminRecognition.enabled':
+    'Aktivera delning för att göra förfrågningar',
+  'lumen.adminRecognition.externalConsent':
+    'Tillåt att uppladdade bilder skickas till den här leverantören',
+  'lumen.adminRecognition.loadFailureTitle':
+    'Det gick inte att läsa in inställningarna för igenkänning',
+  'lumen.adminRecognition.loading': 'Läser in inställningarna för igenkänning…',
+  'lumen.adminRecognition.localOcr':
+    'Läs text i bilder med lokal textigenkänning',
+  'lumen.adminRecognition.maxImage': 'Maximal bildstorlek (MiB)',
+  'lumen.adminRecognition.modelId': 'Modell-ID',
+  'lumen.adminRecognition.ocrAvailable': 'Tesseract är tillgängligt.',
+  'lumen.adminRecognition.ocrUnavailable': 'Tesseract är inte tillgängligt.',
+  'lumen.adminRecognition.pageTitle': 'Delning och bildigenkänning',
+  'lumen.adminRecognition.provider': 'Leverantör av bildanalys',
+  'lumen.adminRecognition.provider.off': 'Av (endast lokalt)',
+  'lumen.adminRecognition.provider.openai': 'OpenAI-kompatibel server',
+  'lumen.adminRecognition.removeSavedKey': 'Ta bort sparad API-nyckel',
+  'lumen.adminRecognition.saveChanges': 'Spara ändringar',
+  'lumen.adminRecognition.saveFailure':
+    'Det gick inte att spara inställningarna för identifiering.',
+  'lumen.adminRecognition.confirmFailure':
+    'Det gick inte att bekräfta de sparade inställningarna för identifiering.',
+  'lumen.adminRecognition.savedCredential': 'Sparad',
+  'lumen.adminRecognition.sectionTitle': 'Dela för att skicka en förfrågan',
+  'lumen.adminRecognition.settingsSaved':
+    'Inställningarna för identifiering har sparats.',
+  'lumen.adminSettings.adminsOnly': 'Endast administratörer',
+  'lumen.adminSettings.adminsOnlyHelp':
+    'De här inställningarna påverkar Lumen för alla.',
+  'lumen.adminSettings.allowChange': 'Låt användarna ändra',
+  'lumen.adminSettings.alwaysOff': 'Alltid av',
+  'lumen.adminSettings.alwaysOn': 'Alltid på',
+  'lumen.adminSettings.audiobookshelfAddress': 'Adress till Audiobookshelf',
+  'lumen.adminSettings.audiobookshelfAddressHelp':
+    'Vart länken ”Lyssna i Audiobookshelf” leder',
+  'lumen.adminSettings.brandingSection': 'Logotyp och flikikon',
+  'lumen.adminSettings.checkStorage': 'Kontrollera lagringen igen',
+  'lumen.adminSettings.composeMiddle': 'bredvid',
+  'lumen.adminSettings.composePrefix': 'Compose: placera',
+  'lumen.adminSettings.composeSuffix':
+    ', med samma indrag. Det är inte en miljövariabel.',
+  'lumen.adminSettings.containerIdentity':
+    'SeerrNG körs med UID {uid} och GID {gid}.',
+  'lumen.adminSettings.copied': 'lumen-config.json har kopierats',
+  'lumen.adminSettings.copy': 'Kopiera',
+  'lumen.adminSettings.copyFailed':
+    'Det gick inte att kopiera. Markera texten nedan i stället.',
+  'lumen.adminSettings.dark': 'Mörkt',
+  'lumen.adminSettings.defaultsSection': 'Standardinställningar för alla',
+  'lumen.adminSettings.device': 'Enhet',
+  'lumen.adminSettings.download': 'Ladda ner lumen-config.json',
+  'lumen.adminSettings.draftRetained':
+    'Ditt utkast finns kvar här medan du kontrollerar.',
+  'lumen.adminSettings.fileReadFailed': 'Det gick inte att läsa filen.',
+  'lumen.adminSettings.followSeerr': 'Följ SeerrNG',
+  'lumen.adminSettings.fullSeerrAddress': 'Adress till fullständiga SeerrNG',
+  'lumen.adminSettings.fullSeerrAddressHelp':
+    'Vart länken ”Öppna fullständiga SeerrNG” leder',
+  'lumen.adminSettings.iconManualHelp':
+    'PNG eller SVG, t.ex. /branding/icon.png',
+  'lumen.adminSettings.iconUploadCompanion':
+    'Kvadratisk bild i PNG- eller SVG-format: ladda upp en bild eller ange en adress som /branding/icon.png',
+  'lumen.adminSettings.iconUploadEmbedded':
+    'Kvadratisk bild i PNG-, JPEG- eller WebP-format: ladda upp en bild eller ange en bildadress',
+  'lumen.adminSettings.imageDraftAdded': 'Bilden har lagts till i ditt utkast.',
+  'lumen.adminSettings.imageSaveSuccess':
+    '{asset} har laddats upp och sparats för alla.',
+  'lumen.adminSettings.imageTooLarge': 'Välj en bild på högst 2 MB.',
+  'lumen.adminSettings.import': 'Importera lumen-config.json',
+  'lumen.adminSettings.importLoaded':
+    'Konfigurationen har lästs in i utkastet. Granska den innan du sparar.',
+  'lumen.adminSettings.importTooLarge':
+    'Välj en Lumen-konfigurationsfil på högst 64 KiB.',
+  'lumen.adminSettings.introApply':
+    'Ändringen visas nästa gång användarna öppnar Lumen. ”Alltid på” och ”Alltid av” går inte att ändra på sidan Du. Övriga alternativ är bara standardval.',
+  'lumen.adminSettings.introReadOnly':
+    'Spara och Ladda upp kräver skrivbar lagring. Du kan fortfarande ladda ner dina inställningar.',
+  'lumen.adminSettings.introReady':
+    'Välj vad som ska gälla för alla och välj sedan',
+  'lumen.adminSettings.kavitaAddress': 'Kavita-adress',
+  'lumen.adminSettings.kavitaAddressHelp':
+    'Adressen som ”Läs i Kavita” leder till. Lämna tomt för att använda Kavita-adressen i SeerrNG',
+  'lumen.adminSettings.light': 'Ljust',
+  'lumen.adminSettings.loadFailed':
+    'Det gick inte att läsa in de aktuella inställningarna. Spara och Ladda upp är därför inaktiverade, eftersom de annars skulle skriva över inställningar som inte har lästs in.',
+  'lumen.adminSettings.loading': 'Läser in aktuella inställningar…',
+  'lumen.adminSettings.logo': 'Logotyp',
+  'lumen.adminSettings.logoAddress': 'Logotypens adress',
+  'lumen.adminSettings.logoManualHelp':
+    'Kvadratisk bild, till exempel /branding/logo.png (montera en mapp för profilbilder), eller en https-adress',
+  'lumen.adminSettings.logoPreview': 'Förhandsvisning av logotyp',
+  'lumen.adminSettings.logoShape': 'Logotypens form',
+  'lumen.adminSettings.logoShapeHelp':
+    'Så ramas logotypen in bredvid namnet. ”Som uppladdad” behåller bilden som den är: genomskinlig, obeskuren och med bibehållen bredd.',
+  'lumen.adminSettings.logoUploadHelp':
+    'Använd en kvadratisk bild. Ladda upp den eller ange en adress, till exempel /branding/logo.png eller https://…',
+  'lumen.adminSettings.mediaServer': 'Medieserver',
+  'lumen.adminSettings.mediaServerHelp':
+    'Namnet som används i alla etiketter och på inloggningsknappen. SeerrNG anger {server}.',
+  'lumen.adminSettings.mediaServerName': 'Medieserverns namn',
+  'lumen.adminSettings.mediaServerNameHelp':
+    'Ersätter ”{product}” överallt: i ”På …”, ”Titta på …”, i filter och vid inloggning. Lämna tomt för att behålla namnet.',
+  'lumen.adminSettings.missingBrandingPrefix':
+    'Ladda upp den tillhörande filen',
+  'lumen.adminSettings.missingBrandingSuffix':
+    'i formatet PNG, JPEG eller WebP innan du sparar.',
+  'lumen.adminSettings.name': 'Namn',
+  'lumen.adminSettings.nameHelp':
+    'Visas bredvid logotypen och på webbläsarfliken. Lämna tomt för att dölja texten.',
+  'lumen.adminSettings.offCanChange': 'Av (kan slås på av användaren)',
+  'lumen.adminSettings.onCanChange': 'På (kan stängas av av användaren)',
+  'lumen.adminSettings.preview': 'Förhandsvisa',
+  'lumen.adminSettings.requestDefaultsLink': 'Standardval för förfrågningar',
+  'lumen.adminSettings.requestSettingsHelp':
+    'De här serverinställningarna i SeerrNG gäller alla.',
+  'lumen.adminSettings.requestSettingsSummary':
+    '4K, delar av serier och regler för avsnitt',
+  'lumen.adminSettings.requestSettingsTitle':
+    'Instansens inställningar för förfrågningar',
+  'lumen.adminSettings.reading': 'Läser…',
+  'lumen.adminSettings.saveFailed': 'Det gick inte att spara',
+  'lumen.adminSettings.saveForEveryone': 'Spara för alla',
+  'lumen.adminSettings.saveLoadTitle':
+    'Du kan spara när de aktuella inställningarna har lästs in. Se meddelandet ovan.',
+  'lumen.adminSettings.saveStorageTitle':
+    'Skrivbar lagring krävs för att spara. Se meddelandet om lagring ovan.',
+  'lumen.adminSettings.saveSuccess':
+    'Sparat. Ändringen gäller för alla nästa gång de öppnar Lumen.',
+  'lumen.adminSettings.saving': 'Sparar…',
+  'lumen.adminSettings.shape.asUploaded': 'Som uppladdad',
+  'lumen.adminSettings.shape.circle': 'Cirkel',
+  'lumen.adminSettings.shape.roundedSquare': 'Kvadrat med rundade hörn',
+  'lumen.adminSettings.signInButtons': 'Knappar (Fortsätt med …)',
+  'lumen.adminSettings.signInForm': 'Formulär för användarnamn och lösenord',
+  'lumen.adminSettings.signInHelp':
+    'För Jellyfin och Emby visas fälten för användarnamn och lösenord direkt, utan att medieserverns namn visas. Med knappar visas det inloggningssätt som senast användes på varje enhet.',
+  'lumen.adminSettings.signInPage': 'Inloggningssida',
+  'lumen.adminSettings.showFullSeerrHelp':
+    'Visar en knapp på inloggningssidan som öppnar hela SeerrNG. Stäng av alternativet om du vill att användarna ska stanna i Lumen.',
+  'lumen.adminSettings.showFullSeerr': 'Visa knappen Öppna hela SeerrNG',
+  'lumen.adminSettings.signInSection': 'Inloggning och medieserver',
+  'lumen.adminSettings.storageIncluded':
+    'Den inbyggda versionen av Lumen kan inte spara sina inställningar. Kontrollera att SeerrNG:s konfigurationsvolym är skrivbar.',
+  'lumen.adminSettings.storageMissing':
+    'Montera en skrivbar värdmapp på /lumen-data för att kunna spara och ladda upp.',
+  'lumen.adminSettings.storageReadOnly':
+    'Lumen kan inte skriva till /lumen-data. Montera mappen med läs- och skrivbehörighet och ange UID:GID {uid}:{gid} som ägare och grupp för värdmappen.',
+  'lumen.adminSettings.storageUnknown':
+    'Det gick inte att kontrollera Lumens lagring. Kontrollera containerloggarna och försök igen.',
+  'lumen.adminSettings.switch.books': 'Visa böcker och ljudböcker',
+  'lumen.adminSettings.switch.narrators': 'Välj uppläsare för ljudböcker',
+  'lumen.adminSettings.switch.quickRequest':
+    'Snabbförfrågningar direkt från affischen',
+  'lumen.adminSettings.switch.requestOptions':
+    'Administratörer väljer server och mapp vid snabbförfrågningar',
+  'lumen.adminSettings.switch.wholeSeries':
+    'Förfråga om hela serien som standard',
+  'lumen.adminSettings.tabIcon': 'Flikikon',
+  'lumen.adminSettings.tabIconAddress': 'Adress till flikikonen',
+  'lumen.adminSettings.theme': 'Tema',
+  'lumen.adminSettings.title': 'Medlemsupplevelse',
+  'lumen.adminSettings.tryAgain': 'Försök igen',
+  'lumen.adminSettings.upload': 'Ladda upp',
+  'lumen.adminSettings.uploadFailed': 'Det gick inte att ladda upp',
+  'lumen.adminSettings.uploadLogo': 'Ladda upp logotyp',
+  'lumen.adminSettings.uploadTabIcon': 'Ladda upp flikikon',
+  'lumen.adminSettings.uploadUnavailable':
+    'Uppladdning kräver skrivbar lagring och tillgång till de aktuella inställningarna. Se meddelandet ovan.',
+  'lumen.adminSettings.uploading': 'Laddar upp…',
+  'lumen.adminSettings.you': 'Du',
+  'lumen.adminSwipe.pageTitle': 'Inställningar för Svep',
+  'lumen.adminUrlConnection.actionFailure':
+    'Det gick inte att slutföra åtgärden för {provider}.',
+  'lumen.adminUrlConnection.apiKey': 'API-nyckel',
+  'lumen.adminUrlConnection.confirmDisconnect': 'Bekräfta frånkoppling',
+  'lumen.adminUrlConnection.connectionVerified':
+    'Anslutningen till {provider} har verifierats.',
+  'lumen.adminUrlConnection.disconnect': 'Koppla från',
+  'lumen.adminUrlConnection.disconnectConfirm': 'Koppla från {provider}?',
+  'lumen.adminUrlConnection.disconnectWithScans':
+    'Koppla från {provider} och stoppa framtida biblioteksskanningar?',
+  'lumen.adminUrlConnection.disconnected': '{provider} har kopplats från.',
+  'lumen.adminUrlConnection.enableLibraryScan': 'Aktivera biblioteksskanning',
+  'lumen.adminUrlConnection.keepConnection': 'Behåll anslutningen',
+  'lumen.adminUrlConnection.loadFailure':
+    'Det gick inte att läsa in anslutningen till {provider}.',
+  'lumen.adminUrlConnection.loadFailureTitle':
+    'Det gick inte att läsa in inställningarna för {provider}',
+  'lumen.adminUrlConnection.loading':
+    'Läser in inställningarna för {provider}…',
+  'lumen.adminUrlConnection.pageTitle': 'Inställningar för {provider}',
+  'lumen.adminUrlConnection.password': 'Lösenord',
+  'lumen.adminUrlConnection.saveChanges': 'Spara ändringar',
+  'lumen.adminUrlConnection.savedCredential': 'Sparad inloggningsuppgift',
+  'lumen.adminUrlConnection.sectionTitle': 'Anslutning till {provider}',
+  'lumen.adminUrlConnection.serverUrl': 'Serverns URL',
+  'lumen.adminUrlConnection.settingsSaved':
+    'Inställningarna för {provider} har sparats.',
+  'lumen.adminUrlConnection.testConnection': 'Testa anslutningen',
+  'lumen.adminUrlConnection.username': 'Användarnamn',
+  'lumen.adminUsers.allUsers': 'Alla användare',
+  'lumen.adminUsers.ascending': 'Stigande',
+  'lumen.adminUsers.backToAccount': 'Administration',
+  'lumen.adminUsers.cancel': 'Avbryt',
+  'lumen.adminUsers.createFailure': 'Det gick inte att skapa kontot.',
+  'lumen.adminUsers.createConfirmFailure':
+    'Servern bekräftade inte att kontot skapades. Låt formuläret vara öppet och försök igen.',
+  'lumen.adminUsers.createLocalUser': 'Skapa lokal användare',
+  'lumen.adminUsers.createUser': 'Skapa användare',
+  'lumen.adminUsers.created': '{name} har skapats.',
+  'lumen.adminUsers.creating': 'Skapar…',
+  'lumen.adminUsers.deleteFailure': 'Det gick inte att ta bort kontot.',
+  'lumen.adminUsers.deleteConfirmFailure':
+    'Servern bekräftade inte att kontot togs bort. Låt dialogrutan vara öppen och försök igen.',
+  'lumen.adminUsers.deleteTitle': 'Ta bort {name}?',
+  'lumen.adminUsers.deleteUser': 'Ta bort användare',
+  'lumen.adminUsers.deleteWarning':
+    'Kontot och dess förfrågningshistorik tas bort permanent.',
+  'lumen.adminUsers.deleted': '{name} har tagits bort.',
+  'lumen.adminUsers.descending': 'Fallande',
+  'lumen.adminUsers.editProfile': 'Redigera profil',
+  'lumen.adminUsers.email': 'E-postadress',
+  'lumen.adminUsers.emailRequired': 'Ange en e-postadress.',
+  'lumen.adminUsers.emailSetupLink': 'Mejla en länk för att välja lösenord',
+  'lumen.adminUsers.empty': 'Inga användare matchar sökningen.',
+  'lumen.adminUsers.episodeQueue': 'Avsnittskö',
+  'lumen.adminUsers.importUsers': 'Importera användare från {provider}',
+  'lumen.adminUsers.invalidUserId': 'Ogiltigt användar-ID.',
+  'lumen.adminUsers.keepUser': 'Behåll användaren',
+  'lumen.adminUsers.linkedAccounts': 'Länkade konton',
+  'lumen.adminUsers.loading': 'Läser in användare…',
+  'lumen.adminUsers.manage': 'Hantera',
+  'lumen.adminUsers.manageUser': 'Hantera {name}',
+  'lumen.adminUsers.maturityLimits': 'Åldersgränser',
+  'lumen.adminUsers.mediaCategories': 'Mediekategorier',
+  'lumen.adminUsers.nextPage': 'Nästa sida',
+  'lumen.adminUsers.notificationSettings': 'Aviseringsinställningar',
+  'lumen.adminUsers.notificationsLoading': 'Läser in aviseringsinställningar…',
+  'lumen.adminUsers.page': 'Sida {page}',
+  'lumen.adminUsers.password': 'Lösenord',
+  'lumen.adminUsers.permissions': 'Behörigheter',
+  'lumen.adminUsers.previousPage': 'Föregående sida',
+  'lumen.adminUsers.profile': 'profil',
+  'lumen.adminUsers.profileLoading': 'Läser in profilen…',
+  'lumen.adminUsers.profileSaveFailure': 'Det gick inte att spara profilen.',
+  'lumen.adminUsers.profileSaved': 'Profilen har sparats.',
+  'lumen.adminUsers.refresh': 'Uppdatera',
+  'lumen.adminUsers.requestCount': '{count} förfrågningar',
+  'lumen.adminUsers.requestCount.zero': '{count} förfrågningar',
+  'lumen.adminUsers.requestCount.one': '{count} förfrågan',
+  'lumen.adminUsers.requestCount.two': '{count} förfrågningar',
+  'lumen.adminUsers.requestCount.few': '{count} förfrågningar',
+  'lumen.adminUsers.requestCount.many': '{count} förfrågningar',
+  'lumen.adminUsers.requestCount.other': '{count} förfrågningar',
+  'lumen.adminUsers.requestQuotas': 'Kvoter för förfrågningar',
+  'lumen.adminUsers.requests': 'Förfrågningar',
+  'lumen.adminUsers.role.administrator': 'Administratör',
+  'lumen.adminUsers.role.member': 'Medlem',
+  'lumen.adminUsers.role.owner': 'Ägare',
+  'lumen.adminUsers.role.userManager': 'Användaransvarig',
+  'lumen.adminUsers.saveProfile': 'Spara profil',
+  'lumen.adminUsers.search': 'Sök',
+  'lumen.adminUsers.searchUsers': 'Sök efter användare',
+  'lumen.adminUsers.setLocalPassword': 'Ange lokalt lösenord',
+  'lumen.adminUsers.setupLinkRequirement':
+    'Konfigurationslänkar kräver en webbadress till appen och e-postaviseringar.',
+  'lumen.adminUsers.signInLinks': 'Inloggningslänkar',
+  'lumen.adminUsers.sort.created': 'Tillagd den',
+  'lumen.adminUsers.sort.displayname': 'Namn',
+  'lumen.adminUsers.sort.requests': 'Antal förfrågningar',
+  'lumen.adminUsers.sort.role': 'Roll',
+  'lumen.adminUsers.sort.updated': 'Senast uppdaterad',
+  'lumen.adminUsers.sort.usertype': 'Kontotyp',
+  'lumen.adminUsers.sortBy': 'Sortera efter',
+  'lumen.adminUsers.sortDirection': 'Sorteringsriktning',
+  'lumen.adminUsers.title': 'Användare',
+  'lumen.adminUsers.tvRequestAccess': 'Behörighet att begära tv-serier',
+  'lumen.adminUsers.username': 'Användarnamn',
+  'lumen.adminUsers.usernameRequired': 'Ange ett användarnamn.',
+  'lumen.adminUsers.users': 'användare',
+  'lumen.adminUsers.viewRequests': 'Visa förfrågningar för {name}',
+  'lumen.adminUsers.viewWatchlist': 'Visa visningslistan för {name}',
+  'lumen.adminUsers.watchlist': 'Visningslista',
+  'lumen.associations.allRelationships': 'Alla kopplingar',
+  'lumen.associations.backToDetails': 'Tillbaka till detaljer',
+  'lumen.associations.collectionPartial':
+    'Vissa objekt i samlingen kunde inte kontrolleras. Försök igen.',
+  'lumen.associations.collectionPartialTitle':
+    'Vissa kopplingar kunde inte läsas in.',
+  'lumen.associations.collectionTitle': 'Samlingens kopplingar',
+  'lumen.associations.collectionWhat': 'samlingens kopplingar',
+  'lumen.associations.edge.recommended': 'Rekommenderat',
+  'lumen.associations.edge.sharedGenre': 'Gemensamma genrer',
+  'lumen.associations.edge.sharedPerson': 'Gemensamma personer',
+  'lumen.associations.edge.similar': 'Liknande',
+  'lumen.associations.empty': 'Inga kopplingar hittades.',
+  'lumen.associations.graph': 'Graf',
+  'lumen.associations.graphFor': 'Kopplingar för {title}',
+  'lumen.associations.graphRegion': 'Graf över kopplingar',
+  'lumen.associations.invalidTitle': 'Ogiltig titel för kopplingen.',
+  'lumen.associations.list': 'Lista',
+  'lumen.associations.loadError':
+    'Det gick inte att läsa in kopplingarna. Försök igen.',
+  'lumen.associations.loadFailed': 'Det gick inte att läsa in kopplingarna',
+  'lumen.associations.loading': 'Läser in kopplingar…',
+  'lumen.associations.reason.alsoByAuthor': 'Också av {authorName}',
+  'lumen.associations.reason.nearbyListenerOverlap':
+    'Gemensamma lyssnare i närheten',
+  'lumen.associations.reason.oftenRecommended':
+    'Rekommenderas ofta tillsammans med den här titeln',
+  'lumen.associations.reason.personAlsoMakesMusic':
+    '{personName} gör också musik',
+  'lumen.associations.reason.personAppearsInThis':
+    '{personName} medverkar i den här titeln',
+  'lumen.associations.reason.personConnectedToThis':
+    '{personName} har en koppling till den här titeln',
+  'lumen.associations.reason.personScoredThis':
+    '{personName} komponerade musiken till den här titeln',
+  'lumen.associations.reason.personWorkedOnSound':
+    '{personName} arbetade med ljudet',
+  'lumen.associations.reason.personWorkedOnThis':
+    '{personName} arbetade med den här titeln',
+  'lumen.associations.reason.sameAuthor': 'Samma författare',
+  'lumen.associations.reason.sharesGenre': 'Gemensam genre: {genre}',
+  'lumen.associations.reason.similarArtist': 'Liknande artist',
+  'lumen.associations.reason.similarToneAudience': 'Liknande ton och målgrupp',
+  'lumen.associations.relationship': 'Koppling',
+  'lumen.associations.selectNode':
+    'Välj en nod för att se hur den hänger ihop med titeln.',
+  'lumen.associations.title': 'Kopplingar',
+  'lumen.associations.titleFor': 'Kopplingar för {title}',
+  'lumen.associations.view': 'Kopplingsvy',
+  'lumen.associations.what': 'kopplingar',
+  'lumen.automaticBlocklist.confirmFailure':
+    'Det gick inte att bekräfta de sparade inställningarna för blocklistan.',
+  'lumen.automaticBlocklist.findKeywords':
+    'Sök efter nyckelord till blocklistan',
+  'lumen.automaticBlocklist.genreId': 'Genre #{id}',
+  'lumen.automaticBlocklist.genres': 'genrer',
+  'lumen.automaticBlocklist.keywordHelp':
+    'Ange upp till 100 ID:n, åtskilda med kommatecken.',
+  'lumen.automaticBlocklist.keywordSearch':
+    'Sök efter nyckelord till blocklistan',
+  'lumen.automaticBlocklist.keywords': 'ID:n för blockerade TMDB-nyckelord',
+  'lumen.automaticBlocklist.loading':
+    'Läser in inställningar för den automatiska blocklistan…',
+  'lumen.automaticBlocklist.movieGenres': 'Blockerade filmgenrer',
+  'lumen.automaticBlocklist.pageLimit':
+    'Max antal sidor per blockerad tagg eller genre',
+  'lumen.automaticBlocklist.pageLimitHelp': 'Ange ett heltal mellan 0 och 250.',
+  'lumen.automaticBlocklist.save':
+    'Spara inställningar för den automatiska blocklistan',
+  'lumen.automaticBlocklist.saveFailure':
+    'Det gick inte att spara inställningarna för den automatiska blocklistan.',
+  'lumen.automaticBlocklist.saved':
+    'Inställningarna för den automatiska blocklistan har sparats.',
+  'lumen.automaticBlocklist.settings':
+    'inställningar för den automatiska blocklistan',
+  'lumen.automaticBlocklist.title': 'Automatisk blocklista',
+  'lumen.automaticBlocklist.tvGenres': 'Blockerade tv-genrer',
+  'lumen.blocklist.action.add': 'Lägg till i blocklistan',
+  'lumen.blocklist.action.addBody': 'Nya förfrågningar om ”{title}” blockeras.',
+  'lumen.blocklist.action.addQuestion':
+    'Vill du lägga till titeln i blocklistan?',
+  'lumen.blocklist.action.added': 'Titeln har lagts till i blocklistan.',
+  'lumen.blocklist.action.changeUnconfirmed':
+    'Det gick inte att bekräfta ändringen i blocklistan. Titeln läses in på nytt.',
+  'lumen.blocklist.action.fallbackTitle': 'Den här titeln',
+  'lumen.blocklist.action.remove': 'Ta bort från blocklistan',
+  'lumen.blocklist.action.removeBody':
+    'När ”{title}” har tagits bort från blocklistan går det att skicka en förfrågan om titeln igen.',
+  'lumen.blocklist.action.removeQuestion':
+    'Vill du ta bort titeln från blocklistan?',
+  'lumen.blocklist.action.removed': 'Titeln har tagits bort från blocklistan.',
+  'lumen.blocklist.action.retryCheck': 'Kontrollera blocklistan igen',
+  'lumen.blocklist.confirmRemove': 'Ta bort från blocklistan',
+  'lumen.blocklist.label.filter': 'Källa',
+  'lumen.blocklist.label.mediaType': 'Medietyp',
+  'lumen.blocklist.label.sort': 'Sortera efter',
+  'lumen.blocklist.label.sortDirection': 'Sorteringsriktning',
+  'lumen.blocklist.label.timeFrame': 'Tidsperiod',
+  'lumen.blocklist.loading': 'Läser in blocklistan…',
+  'lumen.blocklist.media.book': 'Bok',
+  'lumen.blocklist.media.comic': 'Tecknad serie',
+  'lumen.blocklist.media.magazine': 'Tidskrift',
+  'lumen.blocklist.media.movie': 'Film',
+  'lumen.blocklist.media.music': 'Musik',
+  'lumen.blocklist.media.tv': 'Serie',
+  'lumen.blocklist.nextPage': 'Nästa sida',
+  'lumen.blocklist.noMatches': 'Inga poster matchar den här vyn.',
+  'lumen.blocklist.option.filter.all': 'Alla källor',
+  'lumen.blocklist.option.filter.blocklistedGenres': 'Automatiskt via genrer',
+  'lumen.blocklist.option.filter.blocklistedTags': 'Automatiskt via taggar',
+  'lumen.blocklist.option.filter.manual': 'Manuellt',
+  'lumen.blocklist.option.mediaType.all': 'Alla medietyper',
+  'lumen.blocklist.option.mediaType.book': 'Bok',
+  'lumen.blocklist.option.mediaType.comic': 'Tecknad serie',
+  'lumen.blocklist.option.mediaType.magazine': 'Tidskrift',
+  'lumen.blocklist.option.mediaType.movie': 'Film',
+  'lumen.blocklist.option.mediaType.music': 'Musik',
+  'lumen.blocklist.option.mediaType.tv': 'Serie',
+  'lumen.blocklist.option.sort.date': 'Tillagd den',
+  'lumen.blocklist.option.sort.mediaType': 'Medietyp',
+  'lumen.blocklist.option.sort.title': 'Titel',
+  'lumen.blocklist.option.sortDirection.asc': 'Stigande',
+  'lumen.blocklist.option.sortDirection.desc': 'Fallande',
+  'lumen.blocklist.option.timeFrame.14d': 'Senaste 14 dagarna',
+  'lumen.blocklist.option.timeFrame.30d': 'Senaste 30 dagarna',
+  'lumen.blocklist.option.timeFrame.6m': 'Senaste 6 månaderna',
+  'lumen.blocklist.option.timeFrame.7d': 'Senaste 7 dagarna',
+  'lumen.blocklist.option.timeFrame.all': 'Alla tider',
+  'lumen.blocklist.page': 'Sida {page}',
+  'lumen.blocklist.pages': 'Sidor i blocklistan',
+  'lumen.blocklist.previousPage': 'Föregående sida',
+  'lumen.blocklist.removalUnconfirmed':
+    'Det gick inte att bekräfta att titeln togs bort. Kontrollera blocklistan innan du försöker igen.',
+  'lumen.blocklist.remove': 'Ta bort',
+  'lumen.blocklist.removeBody':
+    'När titeln har tagits bort går det att skicka en förfrågan om den igen.',
+  'lumen.blocklist.removeBodyTitle':
+    'Du kan be om ”{title}” igen när titeln har tagits bort från blocklistan.',
+  'lumen.blocklist.removeEntry': 'Ta bort {title} från blocklistan',
+  'lumen.blocklist.removeQuestion': 'Ta bort från blocklistan?',
+  'lumen.blocklist.removed': 'Borttagen från blocklistan.',
+  'lumen.blocklist.search': 'Sök',
+  'lumen.blocklist.searchLabel': 'Sök i blocklistan',
+  'lumen.blocklist.searchPlaceholder': 'Sök i blocklistan',
+  'lumen.blocklist.serviceName': 'blocklistan',
+  'lumen.blocklist.source.genres': 'Automatiskt efter genre',
+  'lumen.blocklist.source.manual': 'Manuellt',
+  'lumen.blocklist.source.tags': 'Automatiskt efter tagg',
+  'lumen.blocklist.title': 'Blocklista',
+  'lumen.bookDetail.allNarrationsOwned':
+    'Alla inläsningar som går att be om finns redan i biblioteket eller är på väg dit.',
+  'lumen.bookDetail.anyEnglishNarrator': 'Valfri engelskspråkig inläsare',
+  'lumen.bookDetail.approveFailed': 'Det gick inte att godkänna förfrågan',
+  'lumen.bookDetail.approveRequest': 'Godkänn förfrågan',
+  'lumen.bookDetail.approving': 'Godkänner…',
+  'lumen.bookDetail.audiobook': 'Ljudbok',
+  'lumen.bookDetail.audiobookOnly':
+    'ChaptarrNG känner bara till den här boken som ljudbok.',
+  'lumen.bookDetail.bestUnabridgedRecording':
+    'Vi hämtar den bästa tillgängliga oavkortade inläsningen.',
+  'lumen.bookDetail.blocklisted': 'På blocklistan',
+  'lumen.bookDetail.cannotRequestYet': 'Går inte att be om än',
+  'lumen.bookDetail.chooseAdditionalNarrator':
+    'Du har redan den här ljudboken. Välj en annan inläsare för att lägga till ett separat exemplar. Inget du redan har ersätts.',
+  'lumen.bookDetail.chooseNarrator': 'Välj inläsare',
+  'lumen.bookDetail.detailsUnknown': 'Okända uppgifter',
+  'lumen.bookDetail.ebook': 'E-bok',
+  'lumen.bookDetail.ebookFormatHelp': 'EPUB, fungerar med Kindle',
+  'lumen.bookDetail.ebookInAudiobookshelf':
+    'E-boken läggs till som EPUB i Audiobookshelf. Där kan du läsa den eller skicka den till din Kindle.',
+  'lumen.bookDetail.englishRecordingOne': '{count} engelsk inläsning',
+  'lumen.bookDetail.englishRecordings': '{count} engelska inläsningar',
+  'lumen.bookDetail.fastestRecording':
+    'Snabbast. Vi hämtar det bästa exemplaret vi hittar.',
+  'lumen.bookDetail.firstPublished': 'Först utgiven',
+  'lumen.bookDetail.followNewReleases': 'Följ nya utgåvor',
+  'lumen.bookDetail.fullCast': 'Rollbesättning med flera röster',
+  'lumen.bookDetail.inYourLibrary': 'I ditt bibliotek',
+  'lumen.bookDetail.listenDuration': '{duration} lyssningstid',
+  'lumen.bookDetail.listenInAudiobookshelf': 'Lyssna i Audiobookshelf',
+  'lumen.bookDetail.listeningTime': 'Lyssningstid',
+  'lumen.bookDetail.lookingUpRecordings': 'Söker efter inläsningar…',
+  'lumen.bookDetail.narrationCount': '{count} inläsningar{duration}',
+  'lumen.bookDetail.narrationCountOne': '{count} inläsning{duration}',
+  'lumen.bookDetail.narrations': 'Inläsningar',
+  'lumen.bookDetail.narrator': 'Inläsare',
+  'lumen.bookDetail.narratorLoadError':
+    'Det gick inte att läsa in inläsarna ({error}). Du kan fortfarande be om den bästa tillgängliga inspelningen.',
+  'lumen.bookDetail.narratorNotListed': 'Inläsaren finns inte i listan',
+  'lumen.bookDetail.noEbookEdition': 'Ingen e-boksutgåva hittades',
+  'lumen.bookDetail.noEnglishNarrations':
+    'Inga engelska inspelningar med uppgift om inläsare hittades. Om du skickar en förfrågan får du den bästa tillgängliga engelska inspelningen.',
+  'lumen.bookDetail.noNarratorDetails':
+    'Det saknas uppgift om inläsare för den här posten. Om du skickar en förfrågan får du den bästa tillgängliga engelska inspelningen.',
+  'lumen.bookDetail.openLibrary': 'Open Library',
+  'lumen.bookDetail.playsInAudiobookshelf': 'Spelas upp i Audiobookshelf',
+  'lumen.bookDetail.readInAudiobookshelf': 'Läs i Audiobookshelf',
+  'lumen.bookDetail.recommended': 'Rekommenderad',
+  'lumen.bookDetail.requestAnotherNarrator':
+    'Be om en annan inläsare · {narrator}',
+  'lumen.bookDetail.requestApproved': 'Förfrågan godkänd',
+  'lumen.bookDetail.requestAudiobook': 'Be om ljudboken',
+  'lumen.bookDetail.requestEbook': 'Be om e-boken',
+  'lumen.bookDetail.requestFailed': 'Förfrågan misslyckades',
+  'lumen.bookDetail.requestNarrator': 'Be om inläsningen · {narrator}',
+  'lumen.bookDetail.requested': 'Förfrågan skickad för {title} · {format}',
+  'lumen.bookDetail.requestedSeparateCopy':
+    'Förfrågan skickad för {title} · {narrator}. Den läggs till som ett separat exemplar.',
+  'lumen.bookDetail.requestedStatus': 'Förfrågan skickad',
+  'lumen.bookDetail.seeAudiobook': 'Visa ljudboken',
+  'lumen.bookDetail.series': 'Serier',
+  'lumen.bookDetail.subjects': 'Ämnen',
+  'lumen.bookDetail.thisBook': 'den här boken',
+  'lumen.bookSeries.allFormats': 'Alla format',
+  'lumen.bookSeries.approve': 'Godkänn',
+  'lumen.bookSeries.audiobooks': 'Ljudböcker',
+  'lumen.bookSeries.backToRequests': 'Tillbaka till förfrågningar',
+  'lumen.bookSeries.catalog': 'Katalog',
+  'lumen.bookSeries.catalogLoadFailed':
+    'Det gick inte att läsa in katalogen över bokserier',
+  'lumen.bookSeries.catalogLoading': 'Läser in katalogen över bokserier…',
+  'lumen.bookSeries.catalogTitle': 'Katalog över bokserier',
+  'lumen.bookSeries.catalogTruncated':
+    'Det gick bara att söka efter träffar i en del av katalogen.',
+  'lumen.bookSeries.catalogWhat': 'katalog över bokserier',
+  'lumen.bookSeries.decline': 'Avslå',
+  'lumen.bookSeries.destinationUnavailable':
+    'Det ursprungliga målet för tjänsten är inte tillgängligt.',
+  'lumen.bookSeries.disabled': 'Sökning efter bokserier är avstängd.',
+  'lumen.bookSeries.ebooks': 'E-böcker',
+  'lumen.bookSeries.findTitle': 'Sök efter en bokserie',
+  'lumen.bookSeries.format': 'Format',
+  'lumen.bookSeries.goodreadsMonitoringNote':
+    'Bevakning via Goodreads omfattar alla länkade böcker eftersom huvudböckerna inte är markerade som sådana.',
+  'lumen.bookSeries.includeExtras':
+    'Ta med följeslagarböcker och extramaterial',
+  'lumen.bookSeries.includesExtras': 'Med extramaterial',
+  'lumen.bookSeries.invalidCatalogLink':
+    'Länken till serien i katalogen är ofullständig eller ogiltig.',
+  'lumen.bookSeries.library': 'Bibliotek',
+  'lumen.bookSeries.manageSeriesIn': 'Hantera serien i {service}',
+  'lumen.bookSeries.matchUnavailable': 'Matchning inte tillgänglig',
+  'lumen.bookSeries.monitorRequestFailed':
+    'Det gick inte att begära bevakning av serien.',
+  'lumen.bookSeries.monitoring': 'Seriebevakning',
+  'lumen.bookSeries.monitoringDescription':
+    'Begär löpande bevakning av befintliga och framtida böcker i den här katalogen. Förfrågan kan behöva godkännas.',
+  'lumen.bookSeries.monitoringLoadFailed':
+    'Det gick inte att läsa in seriebevakningen',
+  'lumen.bookSeries.monitoringStatus': 'Bevakningsstatus: {status}',
+  'lumen.bookSeries.monitoringUnsupported':
+    'Den här boktjänsten stöder inte seriebevakning.',
+  'lumen.bookSeries.multipleMatches': 'Flera möjliga matchningar',
+  'lumen.bookSeries.noBooksPreview':
+    'Det finns inga böcker i den här förhandsvisningen.',
+  'lumen.bookSeries.noMatch': 'Ingen matchning',
+  'lumen.bookSeries.noRequests': 'Inga förfrågningar om bokserier.',
+  'lumen.bookSeries.noResults': 'Inga serier hittades.',
+  'lumen.bookSeries.open': 'Öppna',
+  'lumen.bookSeries.openFromTitle': 'Öppna {title} från {service}',
+  'lumen.bookSeries.partial': 'Det gick inte att söka i vissa boktjänster.',
+  'lumen.bookSeries.primaryBooksOnly': 'Endast huvudböcker',
+  'lumen.bookSeries.requestMonitoring': 'Begär bevakning',
+  'lumen.bookSeries.requests': 'Förfrågningar om bokserier',
+  'lumen.bookSeries.requestsLoadFailed':
+    'Det gick inte att läsa in förfrågningarna om bokserier',
+  'lumen.bookSeries.requestsLoading': 'Läser in förfrågningar om bokserier…',
+  'lumen.bookSeries.requestsWhat': 'förfrågningar om bokserier',
+  'lumen.bookSeries.retry': 'Försök igen',
+  'lumen.bookSeries.search': 'Sök efter serier',
+  'lumen.bookSeries.searchLoadFailed':
+    'Det gick inte att läsa in sökningen efter bokserier',
+  'lumen.bookSeries.searchUnavailable': 'Det går inte att söka efter serier.',
+  'lumen.bookSeries.searchWhat': 'sökning efter bokserier',
+  'lumen.bookSeries.searching': 'Söker efter serier…',
+  'lumen.bookSeries.seriesEntryCount': '{count} poster i serien',
+  'lumen.bookSeries.seriesName': 'Seriens namn',
+  'lumen.bookSeries.status.active': 'Aktiv',
+  'lumen.bookSeries.status.declined': 'Avslagen',
+  'lumen.bookSeries.status.failed': 'Misslyckad',
+  'lumen.bookSeries.status.pending': 'Väntar',
+  'lumen.bookSeries.status.stopped': 'Stoppad',
+  'lumen.bookSeries.stopMonitoring': 'Sluta bevaka',
+  'lumen.bookSeries.stoppingKeepsBooks':
+    'Böcker som redan har lagts till i tjänsten finns kvar när du slutar bevaka serien.',
+  'lumen.bookSeries.truncated':
+    'Alla resultat visas inte. Prova att ange en mer specifik titel.',
+  'lumen.bookSeries.unsupported':
+    'Ingen av de konfigurerade tjänsterna stöder sökning efter bokserier.',
+  'lumen.bookSeries.updateFailed':
+    'Det gick inte att uppdatera bevakningen av serien.',
+  'lumen.bookSeries.viewBook': 'Visa boken',
+  'lumen.seriesNarrators.collect': 'Samla med {narrator}',
+  'lumen.seriesNarrators.complete': 'Komplett serie',
+  'lumen.seriesNarrators.covered': '{covered} av {total} delar',
+  'lumen.seriesNarrators.description':
+    'Jämför vilka delar som finns med varje uppläsare. Sedan kan du följa eller välja en viss uppläsning som förstahandsval.',
+  'lumen.seriesNarrators.follow': 'Följ {narrator}',
+  'lumen.seriesNarrators.fullCast': 'Ensembleinläsning',
+  'lumen.seriesNarrators.heading': 'Samla serien med samma uppläsare',
+  'lumen.seriesNarrators.loadFailed':
+    'Det gick inte att läsa in jämförelsen av uppläsare.',
+  'lumen.seriesNarrators.missing': '{count} delar saknas',
+  'lumen.seriesNarrators.otherPerformance':
+    '{count} delar finns bara med en annan uppläsare',
+  'lumen.seriesNarrators.owned': '{count} finns redan i din samling',
+  'lumen.seriesNarrators.saveFailed':
+    'Det gick inte att spara valet av uppläsare.',
+  'lumen.seriesNarrators.saved':
+    '{narrator} är nu förstahandsvalet för serien.',
+  'lumen.seriesNarrators.waitOrPrefer':
+    'Du kan vänta på att de saknade delarna kommer med samma uppläsare eller godta en annan uppläsare för dem.',
+  'lumen.seriesNarrators.what': 'jämförelse av uppläsare',
+  'lumen.books.all': 'Alla',
+  'lumen.books.audiobookNarratorNote':
+    'Speltiden gäller den fullständiga, oavkortade inspelningen. Öppna en bok för att välja uppläsare.',
+  'lumen.books.audiobookRequestNote':
+    'Förfrågan går igenom direkt och den bästa tillgängliga inspelningen används.',
+  'lumen.books.audiobooks': 'Ljudböcker',
+  'lumen.books.bookSeries': 'Bokserier',
+  'lumen.books.books': 'Böcker',
+  'lumen.books.clearBookSearch': 'Rensa boksökningen',
+  'lumen.books.clearSubject': 'Rensa ämnesfiltret',
+  'lumen.books.discoverySearch': 'Sök bland böcker',
+  'lumen.books.ebookNote':
+    'E-böcker levereras i EPUB-format, redo att skickas med Send to Kindle.',
+  'lumen.books.ebooks': 'E-böcker',
+  'lumen.books.filter.author': 'Författare',
+  'lumen.books.filter.firstPublishYear': 'Första utgivningsår',
+  'lumen.books.filter.firstPublishYearHint': 'Fyra siffror eller before-1970',
+  'lumen.books.filter.language': 'Språkkod för boken',
+  'lumen.books.filter.languageHint': 'Kod med tre bokstäver, till exempel eng',
+  'lumen.books.filter.minimumRating': 'Lägsta bokbetyg',
+  'lumen.books.filter.narrator': 'Uppläsare',
+  'lumen.books.filter.ratingHint': '1 till 5 i steg om en halv stjärna',
+  'lumen.books.filter.title': 'Titel',
+  'lumen.books.findSeries': 'Hitta en bokserie',
+  'lumen.books.format': 'Format',
+  'lumen.books.genre.biography': 'Biografi',
+  'lumen.books.genre.business': 'Företagande',
+  'lumen.books.genre.fantasy': 'Fantasy',
+  'lumen.books.genre.historical-fiction': 'Historiska romaner',
+  'lumen.books.genre.history': 'Historia',
+  'lumen.books.genre.horror': 'Skräck',
+  'lumen.books.genre.mystery': 'Mysterier',
+  'lumen.books.genre.poetry': 'Poesi',
+  'lumen.books.genre.romance': 'Romantik',
+  'lumen.books.genre.science-fiction': 'Science fiction',
+  'lumen.books.genre.thriller': 'Thriller',
+  'lumen.books.genre.young-adult': 'Ungdomsböcker',
+  'lumen.books.genreSortHeading': '{count} genrer · {sort} {catalog}',
+  'lumen.books.headingSort.fewestEditionsHeading': 'Färst utgåvor',
+  'lumen.books.headingSort.leastPopularHeading': 'Minst populära',
+  'lumen.books.headingSort.lowestRatedHeading': 'Lägst betyg',
+  'lumen.books.headingSort.mostEditionsHeading': 'Flest utgåvor',
+  'lumen.books.headingSort.new': 'Nya',
+  'lumen.books.headingSort.oldest': 'Äldsta',
+  'lumen.books.headingSort.popular': 'Populära',
+  'lumen.books.headingSort.random': 'Slumpmässiga',
+  'lumen.books.headingSort.topRated': 'Högst betyg',
+  'lumen.books.headingSort.trending': 'Trendande',
+  'lumen.books.inLibrary': 'I biblioteket',
+  'lumen.books.inYourLibrary': 'I ditt bibliotek',
+  'lumen.books.library': 'Bibliotek',
+  'lumen.books.libraryCheckIncomplete': 'Ofullständig bibliotekskontroll',
+  'lumen.books.libraryCheckLimit':
+    'Biblioteket är för stort för att kontrolleras helt. Resultaten under ”Inte än” döljs för att böcker som redan finns i biblioteket inte ska märkas fel.',
+  'lumen.books.libraryCheckRetry':
+    'Ladda om sidan för att försöka kontrollera biblioteket igen.',
+  'lumen.books.libraryCheckUnavailable': 'Biblioteket kan inte kontrolleras',
+  'lumen.books.libraryStatusUnknown':
+    'Vissa böcker på den här sidan döljs eftersom det inte gick att bekräfta om de finns i biblioteket. Växla till ”Alla” för att se dem.',
+  'lumen.books.loadError': 'Det gick inte att läsa in böckerna',
+  'lumen.books.loadMoreBooks': 'Visa fler böcker',
+  'lumen.books.loadMoreError': 'Det gick inte att läsa in fler.',
+  'lumen.books.loadingMore': 'Läser in fler…',
+  'lumen.books.newReleases': 'Nyutgivna böcker',
+  'lumen.books.noFormatInLibrary':
+    'Det finns inga {format} i det här biblioteket.',
+  'lumen.books.noMatches': 'Inga böcker matchar den här vyn.',
+  'lumen.books.notYet': 'Inte än',
+  'lumen.books.overview': 'Översikt',
+  'lumen.books.recommendations': 'Boktips',
+  'lumen.books.retry': 'Försök igen',
+  'lumen.books.rowLoadError': 'Det gick inte att läsa in den här raden',
+  'lumen.books.search': 'Sök bland {catalog}…',
+  'lumen.books.searchAudiobooks': 'ljudböcker och uppläsare',
+  'lumen.books.searchBooks': 'böcker och författare',
+  'lumen.books.searchBooksButton': 'Sök efter böcker',
+  'lumen.books.seeAll': 'Visa alla',
+  'lumen.books.sort': 'Sortera',
+  'lumen.books.sort.fewestEditions': 'Färst utgåvor',
+  'lumen.books.sort.leastPopular': 'Minst populära',
+  'lumen.books.sort.lowestRated': 'Lägst betyg',
+  'lumen.books.sort.mostEditions': 'Flest utgåvor',
+  'lumen.books.sort.newest': 'Nyast',
+  'lumen.books.sort.oldest': 'Äldst',
+  'lumen.books.sort.popular': 'Populära',
+  'lumen.books.sort.random': 'Slumpmässigt',
+  'lumen.books.sort.rating': 'Betyg',
+  'lumen.books.sort.trending': 'Trendar',
+  'lumen.books.sortBy': 'Sortera efter…',
+  'lumen.books.topRated': 'Högst betyg',
+  'lumen.books.viewAllSeriesResults': 'Visa alla träffar för serier',
+  'lumen.browse.4k': '4K',
+  'lumen.browse.4kUnavailable': 'Det går inte att bläddra bland titlar i 4K',
+  'lumen.browse.all': 'Alla',
+  'lumen.browse.allLanguages': 'Alla språk',
+  'lumen.browse.allSoFar': 'Det var allt för tillfället',
+  'lumen.browse.any': 'Valfritt',
+  'lumen.browse.anyCountry': 'Alla länder',
+  'lumen.browse.anyNetwork': 'Alla tv-nätverk',
+  'lumen.browse.anyRating': 'Alla betyg',
+  'lumen.browse.anyStatus': 'Alla statusar',
+  'lumen.browse.applyFilters': 'Tillämpa filter',
+  'lumen.browse.applyTitle': 'Använd titel',
+  'lumen.browse.availability': 'Tillgänglighet',
+  'lumen.browse.availabilityQuality': 'Tillgänglig kvalitet',
+  'lumen.browse.availabilitySettings': 'tillgänglighetsinställningar',
+  'lumen.browse.browseBy': 'Bläddra efter',
+  'lumen.browse.browseGenres': 'Bläddra bland genrer',
+  'lumen.browse.checkedPopular':
+    'Kontrollerade de {count} mest populära titlarna inom {media}.',
+  'lumen.browse.clearFilters': 'Rensa filtren i Upptäck',
+  'lumen.browse.filters': 'Filter',
+  'lumen.browse.filtersDone': 'Visa resultat',
+  'lumen.browse.removeFilter': 'Ta bort {name}',
+  'lumen.browse.notFilter': 'Inte {name}',
+  'lumen.browse.activeFilters': 'Aktiva filter',
+  'lumen.filters.clearAll': 'Rensa alla',
+  'lumen.search.someSourcesFailed': 'Vissa källor svarade inte ({sources}).',
+  'lumen.search.source.books': 'Böcker',
+  'lumen.search.source.comics': 'Tecknade serier',
+  'lumen.search.source.titles': 'Filmer, serier och musik',
+  'lumen.search.source.some': 'vissa leverantörer',
+  'lumen.detail.moreActions': 'Fler åtgärder',
+  'lumen.detail.more': 'Mer',
+  'lumen.detail.close': 'Stäng',
+  'lumen.detail.showMore': 'Visa mer',
+  'lumen.detail.showLess': 'Visa mindre',
+  'lumen.account.jumpTo': 'Hoppa till',
+  'lumen.account.importLists': 'Importera listor',
+  'lumen.me.importLists': 'Importera listor',
+  'lumen.me.importListsHelp':
+    'Bevakningslistor från IMDb och bokhyllor från Goodreads och Hardcover',
+  'lumen.music.player.hearth': 'Hearth-appen',
+  'lumen.music.player.hearthHelp':
+    'Öppnar den i Hearth-appen på den här telefonen.',
+  'lumen.music.backToDiscover': 'Tillbaka till Upptäck',
+  'lumen.adminSettings.musicAppsTitle': 'Musikappar',
+  'lumen.adminSettings.musicAppsHelp':
+    'Apparna som användare kan välja när de trycker på Spela upp för musik. Aurral visas bara om en Aurral-tjänst har konfigurerats, och Hearth visas bara på Androidtelefoner. Om ingen app är aktiverad går det inte att spela upp hela låtar, men förhandslyssningen finns kvar.',
+  'lumen.adminSettings.musicDefaultApp': 'Standardapp',
+  'lumen.adminSettings.youPageTitle': 'Sidan Du',
+  'lumen.adminSettings.youPageHelp':
+    'Det här styr vad användare som inte är administratörer ser på sidan Du. Administratörer ser alltid allt, så att ingen blir utelåst. När en inställning döljs behålls varje användares sparade val eller, om inget val har sparats, standardvärdet.',
+  'lumen.adminSettings.youPageHide': 'Dölj sidan Du',
+  'lumen.adminSettings.youPageHideHelp':
+    'Tar bort fliken Du på telefoner. Min profil och Logga ut finns kvar i menyn.',
+  'lumen.adminSettings.youPageShow': 'Visa {section}',
+  'lumen.podcasts.followingFilter': 'Följer',
+  'lumen.podcasts.filterAll': 'Alla',
+  'lumen.podcasts.filterFollowing': 'Följer',
+  'lumen.podcasts.filterNotFollowing': 'Följer inte',
+  'lumen.podcasts.noneFollowed': 'Du följer inga av de här poddarna än.',
+  'lumen.podcasts.allFollowed': 'Du följer redan alla poddar här.',
+  'lumen.browse.clearNetwork': 'Ta bort nätverksfiltret {name}',
+  'lumen.browse.clearStudio': 'Ta bort studiofiltret {name}',
+  'lumen.browse.clearSubjectTags': 'Rensa ämnestaggar',
+  'lumen.browse.contentRating': 'Åldersgräns',
+  'lumen.browse.countries': 'länder',
+  'lumen.browse.countryOfOrigin': 'Ursprungsland',
+  'lumen.browse.excludeStatus': 'Uteslut status',
+  'lumen.browse.excludeStudio': 'Uteslut studio',
+  'lumen.browse.filterByTitle': 'Filtrera efter titel',
+  'lumen.browse.follow': 'Följ {name}',
+  'lumen.browse.genreArtwork': 'genrebilder',
+  'lumen.browse.genres': 'genrer',
+  'lumen.browse.hd': 'HD',
+  'lumen.browse.libraryOrder': 'Biblioteksordning',
+  'lumen.browse.loadFailed': 'Det gick inte att läsa in {what}',
+  'lumen.browse.loadMoreFailure': 'Det gick inte att läsa in fler.',
+  'lumen.browse.loadingMore': 'Läser in fler…',
+  'lumen.browse.loadingStreamingRegion': 'Läser in streamingregion…',
+  'lumen.browse.lookFurther': 'Leta vidare',
+  'lumen.browse.moreFilters': 'Fler filter',
+  'lumen.browse.movieGenreHeading': 'Filmgenrer',
+  'lumen.browse.movieHeading': 'Filmer',
+  'lumen.browse.network': 'TV-nätverk',
+  'lumen.browse.noGenres': 'Inga genrer hittades.',
+  'lumen.browse.noneFoundYet': 'Inga träffar än',
+  'lumen.browse.notOnServer': 'Finns inte på {server}',
+  'lumen.browse.nothingHere': 'Här finns inget',
+  'lumen.browse.onServer': 'Finns på {server}',
+  'lumen.browse.originalLanguage': 'Originalspråk',
+  'lumen.browse.originalLanguages': 'originalspråk',
+  'lumen.browse.productionStudios': 'Produktionsstudior',
+  'lumen.browse.range.apply': 'Använd {name}',
+  'lumen.browse.range.clear': 'Rensa {name}',
+  'lumen.browse.range.dates.high': 'Utgiven senast',
+  'lumen.browse.range.dates.label': 'Filter för utgivningsdatum',
+  'lumen.browse.range.dates.low': 'Utgiven tidigast',
+  'lumen.browse.range.dates.name': 'Utgivningsdatum',
+  'lumen.browse.range.from': 'Från',
+  'lumen.browse.range.invalidOrder':
+    'Det lägsta värdet får inte vara högre än det högsta.',
+  'lumen.browse.range.invalidSavedDate':
+    'Det sparade datumfiltret innehåller ett ogiltigt datum. Ange ett giltigt datum eller rensa filtret.',
+  'lumen.browse.range.rating.high': 'Högsta betyg',
+  'lumen.browse.range.rating.label': 'Filter för TMDB-betyg',
+  'lumen.browse.range.rating.low': 'Lägsta betyg',
+  'lumen.browse.range.rating.name': 'Betyg',
+  'lumen.browse.range.runtime.high': 'Längsta speltid (minuter)',
+  'lumen.browse.range.runtime.label': 'Filter för speltid',
+  'lumen.browse.range.runtime.low': 'Kortaste speltid (minuter)',
+  'lumen.browse.range.runtime.name': 'Speltid',
+  'lumen.browse.range.to': 'till',
+  'lumen.browse.range.toPlaceholder': 'Till',
+  'lumen.browse.range.votes.high': 'Högsta antal röster',
+  'lumen.browse.range.votes.label': 'Filter för antal röster på TMDB',
+  'lumen.browse.range.votes.low': 'Lägsta antal röster',
+  'lumen.browse.range.votes.name': 'Antal röster',
+  'lumen.browse.ratingRange': '{low} till {high}',
+  'lumen.browse.searchMovies': 'Sök efter filmer…',
+  'lumen.browse.searchSeries': 'Sök efter serier…',
+  'lumen.browse.seriesGenreHeading': 'Seriegenrer',
+  'lumen.browse.seriesHeading': 'Serier',
+  'lumen.browse.seriesStatus': 'Seriestatus',
+  'lumen.browse.seriesStatusOption.0': 'Återkommande serie',
+  'lumen.browse.seriesStatusOption.1': 'Planerad',
+  'lumen.browse.seriesStatusOption.2': 'Under produktion',
+  'lumen.browse.seriesStatusOption.3': 'Avslutad',
+  'lumen.browse.seriesStatusOption.4': 'Nedlagd',
+  'lumen.browse.seriesStatusOption.5': 'Pilotavsnitt',
+  'lumen.browse.showHdResults': 'Visa HD-resultat',
+  'lumen.browse.sort': 'Sortera',
+  'lumen.browse.sortOption.earliestReleaseDate': 'Tidigaste premiärdatum',
+  'lumen.browse.sortOption.fewestVotes': 'Minst antal röster',
+  'lumen.browse.sortOption.highestRevenue': 'Högst intäkter',
+  'lumen.browse.sortOption.latestReleaseDate': 'Senaste premiärdatum',
+  'lumen.browse.sortOption.leastPopular': 'Minst populära',
+  'lumen.browse.sortOption.lowestRated': 'Lägst betyg',
+  'lumen.browse.sortOption.lowestRevenue': 'Lägst intäkter',
+  'lumen.browse.sortOption.mostVotes': 'Flest röster',
+  'lumen.browse.sortOption.newest': 'Nyast',
+  'lumen.browse.sortOption.oldest': 'Äldst',
+  'lumen.browse.sortOption.popular': 'Populärt',
+  'lumen.browse.sortOption.titleAZ': 'Originaltitel A–Z',
+  'lumen.browse.sortOption.titleZA': 'Originaltitel Z–A',
+  'lumen.browse.sortOption.topRated': 'Högst betyg',
+  'lumen.browse.streamingServices': 'Streamingtjänster',
+  'lumen.browse.subjectTags': 'Ämnestaggar',
+  'lumen.browse.subtitle.hoverOneClick':
+    'Håll muspekaren över en affisch för att skicka en förfrågan med ett klick.',
+  'lumen.browse.subtitle.hoverRequest':
+    'Håll muspekaren över en affisch för att kunna skicka en förfrågan.',
+  'lumen.browse.subtitle.openPoster':
+    'Öppna en affisch för att skicka en förfrågan.',
+  'lumen.browse.subtitle.selectedSeasons':
+    'Välj vilka säsonger du vill ha på respektive seriesida.',
+  'lumen.browse.subtitle.serverAvailability':
+    'Allt som finns på {server} har en grön bock.',
+  'lumen.browse.subtitle.tapOneTap':
+    'Skicka en förfrågan med ett enda tryck på + på affischen.',
+  'lumen.browse.subtitle.tapRequest':
+    'Tryck på + på affischen för att skicka en förfrågan.',
+  'lumen.browse.subtitle.wholeSeries':
+    'Förfrågan gäller hela serien. Vill du bara ha vissa säsonger? Avmarkera resten på seriens sida.',
+  'lumen.browse.title': 'Titel',
+  'lumen.browse.tryFilters': 'Prova att ändra filtren.',
+  'lumen.browse.useSavedDefault': 'Använd sparat standardval',
+  'lumen.bulkBooks.advancedOptions': 'Avancerade alternativ för förfrågningar',
+  'lumen.bulkBooks.audiobook': 'Ljudbok',
+  'lumen.bulkBooks.bookService': 'Boktjänst',
+  'lumen.bulkBooks.bookServices': 'boktjänster',
+  'lumen.bulkBooks.close': 'Stäng',
+  'lumen.bulkBooks.ebook': 'E-bok',
+  'lumen.bulkBooks.format': 'Format',
+  'lumen.bulkBooks.ineligible':
+    'Finns i biblioteket, har redan efterfrågats eller är blockerad',
+  'lumen.bulkBooks.loadMore': 'Läs in fler böcker',
+  'lumen.bulkBooks.loadMoreFailure': 'Det gick inte att läsa in fler böcker.',
+  'lumen.bulkBooks.loadingServiceOptions':
+    'Läser in alternativ för boktjänsten…',
+  'lumen.bulkBooks.me': 'Jag',
+  'lumen.bulkBooks.metadataProfile': 'Metadataprofil',
+  'lumen.bulkBooks.optionsLoadFailed':
+    'Det gick inte att läsa in alternativen för bokförfrågningar.',
+  'lumen.bulkBooks.qualityProfile': 'Kvalitetsprofil',
+  'lumen.bulkBooks.requestAs': 'Skicka förfrågan som',
+  'lumen.bulkBooks.requestTags': 'Taggar för förfrågan',
+  'lumen.bulkBooks.resultSummary':
+    '{created} förfrågningar skickades, {skipped} hoppades över och {failed} misslyckades.',
+  'lumen.bulkBooks.rootFolder': 'Rotmapp',
+  'lumen.bulkBooks.selectedCount': '{selected} av {limit} valda',
+  'lumen.bulkBooks.serviceOptions': 'alternativ för boktjänsten',
+  'lumen.bulkBooks.submit': 'Efterfråga valda böcker',
+  'lumen.bulkBooks.submitFailure':
+    'Det gick inte att skicka den samlade förfrågan.',
+  'lumen.bulkBooks.title': 'Förfrågan om böcker',
+  'lumen.bulkBooks.useDefault': 'Använd standard',
+  'lumen.calendar.allMonitored': 'Alla bevakade släpp',
+  'lumen.calendar.allSources': 'alla släppkällor',
+  'lumen.calendar.audiobook': 'Ljudbok',
+  'lumen.calendar.available': 'Tillgänglig',
+  'lumen.calendar.category.game': 'PC-spel',
+  'lumen.calendar.category.modern': 'Modern emulering',
+  'lumen.calendar.category.retro': 'Retroemulering',
+  'lumen.calendar.changedFrom':
+    'Datumet ändrades från {previous} till {date} den {changed}.',
+  'lumen.calendar.changedTo': 'till {date} den {changed}',
+  'lumen.calendar.dateType.albumRelease': 'Albumsläpp',
+  'lumen.calendar.dateType.bookRelease': 'Boksläpp',
+  'lumen.calendar.dateType.digitalRelease': 'Digitalt släpp',
+  'lumen.calendar.dateType.episodeRelease': 'Avsnittssläpp',
+  'lumen.calendar.dateType.gameRelease': 'Spelsläpp',
+  'lumen.calendar.dateType.issueRelease': 'Utgivning av nummer',
+  'lumen.calendar.dateType.physicalRelease': 'Fysiskt släpp',
+  'lumen.calendar.dateType.theatricalRelease': 'Biopremiär',
+  'lumen.calendar.description':
+    'Kommande släpp av filmer, serier, musik, böcker, tecknade serier, tidskrifter och PC-spel samt släpp för emulering, från dina hämtningstjänster.',
+  'lumen.calendar.episode': 'Säsong {season}, avsnitt {episode}',
+  'lumen.calendar.filters': 'Kalenderfilter',
+  'lumen.calendar.includeUnmonitored': 'Inkludera obevakade titlar',
+  'lumen.calendar.invalidResponse': 'Ogiltigt svar från släppkalendern.',
+  'lumen.calendar.loading': 'Läser in släpp…',
+  'lumen.calendar.media.albums': 'Musikalbum',
+  'lumen.calendar.media.allMedia': 'Alla medier',
+  'lumen.calendar.media.books': 'Böcker',
+  'lumen.calendar.media.comics': 'Tecknade serier',
+  'lumen.calendar.media.games': 'Spel och emulering',
+  'lumen.calendar.media.magazines': 'Tidskrifter',
+  'lumen.calendar.media.movies': 'Filmer',
+  'lumen.calendar.media.series': 'Serier',
+  'lumen.calendar.mediaType': 'Medietyp',
+  'lumen.calendar.month': 'Månad',
+  'lumen.calendar.myRequests': 'Mina förfrågningar',
+  'lumen.calendar.nextMonth': 'Nästa månad',
+  'lumen.calendar.noMatches': 'Inga släpp matchar urvalet för den här månaden.',
+  'lumen.calendar.noReturned':
+    'Ingen av källorna som svarade returnerade några släpp.',
+  'lumen.calendar.partialSources':
+    'Vissa släppkällor gick inte att nå. Deras släpp kan saknas.',
+  'lumen.calendar.partialTitle':
+    'Det gick inte att nå vissa källor till premiär- och släppdatum.',
+  'lumen.calendar.partialBody':
+    'Premiärer och släpp från de källorna kan saknas.',
+  'lumen.calendar.previousMonth': 'Föregående månad',
+  'lumen.calendar.releases': 'premiärer och släpp',
+  'lumen.calendar.requestedFor': 'Förfrågan gjord för {platform}',
+  'lumen.calendar.retryFailed':
+    'Det gick inte att försöka igen: {error} Visar tidigare resultat.',
+  'lumen.calendar.scope': 'Omfattning',
+  'lumen.calendar.showMore': 'Visa fler premiärer och släpp',
+  'lumen.calendar.title': 'Premiär- och släppkalender',
+  'lumen.calendar.truncated':
+    'Max antal resultat har nåtts. Välj en medietyp för att se fler premiärer och släpp.',
+  'lumen.calendar.upcoming': 'Kommande',
+  'lumen.cards.titleView': 'Titelvisning',
+  'lumen.cards.titleViewAction': '{view}: {action}',
+  'lumen.cards.titleViewAlways': 'Visa alltid titlar på affischer',
+  'lumen.cards.titleViewOnHover':
+    'Visa titlar när affischer får fokus eller muspekaren förs över dem',
+  'lumen.cards.outOn': 'Släpps {date}',
+  'lumen.cards.requestEarly': 'Förfråga i förväg',
+  'lumen.cards.ebook': 'e-bok',
+  'lumen.cards.audiobook': 'ljudbok',
+  'lumen.cards.requestFormat': 'Förfråga om {format}',
+  'lumen.cards.requestAnyway': 'Förfråga ändå',
+  'lumen.cards.bookRequested': 'Förfrågan gjord: {title} · {format}',
+  'lumen.cards.requestBookAnywayLabel':
+    'Förfråga ändå om {title}. Det är okänt om titeln finns i biblioteket',
+  'lumen.cards.requestBookFormatLabel': 'Förfråga om {title} ({format})',
+  'lumen.cards.listen': 'Lyssna',
+  'lumen.cards.read': 'Läs',
+  'lumen.cards.chooseNarrator': 'Välj uppläsare',
+  'lumen.requestSummary.season': 'Säsong {numbers}',
+  'lumen.requestSummary.seasons': 'Säsonger {numbers}',
+  'lumen.requestSummary.title4k': '{title} i 4K',
+  'lumen.requestSummary.requestedSeasons':
+    'Förfrågan gjord: {title} · {seasons}',
+  'lumen.requestSummary.submitted': 'Förfrågan om {title} har skickats',
+  'lumen.requestSummary.approvalRequested':
+    'Godkännande har begärts för {title}',
+  'lumen.requestSummary.movieRequested': 'Förfrågan gjord: {title}',
+  'lumen.requestSummary.movieRequested4k': 'Förfrågan gjord: {title} i 4K',
+  'lumen.requestSummary.episodesRequested':
+    'Förfrågan gjord om avsnitt av {title}',
+  'lumen.category.adminHelp':
+    'En administratör kan aktivera kategorin i SeerrNG under Inställningar › Allmänt › Mediekategorier.',
+  'lumen.category.backDiscover': 'Tillbaka till Upptäck',
+  'lumen.category.disabledForAccount':
+    'Den här kategorin är avstängd för ditt konto.',
+  'lumen.clientTokens.access': 'Åtkomst',
+  'lumen.clientTokens.copied': 'Token kopierad.',
+  'lumen.clientTokens.copyFailure': 'Kopiera token manuellt från fältet.',
+  'lumen.clientTokens.copyToken': 'Kopiera token',
+  'lumen.clientTokens.createFailure':
+    'Det gick inte att bekräfta att token skapades. Kontrollera listan över dina token innan du försöker igen.',
+  'lumen.clientTokens.createToken': 'Skapa token',
+  'lumen.clientTokens.day': '{count} dag',
+  'lumen.clientTokens.days': '{count} dagar',
+  'lumen.clientTokens.description':
+    'Anslut en klient med ditt kontos behörighet att upptäcka eller göra förfrågningar. Du kan ha högst tio giltiga token samtidigt. Om du byter lösenord blir de ogiltiga.',
+  'lumen.clientTokens.discover': 'Upptäck',
+  'lumen.clientTokens.discoverAndRequest': 'Upptäck och gör förfrågningar',
+  'lumen.clientTokens.discoverOnly': 'Bara upptäcka',
+  'lumen.clientTokens.dismissToken': 'Stäng tokenvyn',
+  'lumen.clientTokens.empty': 'Inga klienttoken än.',
+  'lumen.clientTokens.expired': 'Utgången',
+  'lumen.clientTokens.expires': 'Går ut',
+  'lumen.clientTokens.expiresAfter': 'Går ut efter',
+  'lumen.clientTokens.keepToken': 'Behåll token',
+  'lumen.clientTokens.limitReached':
+    'Återkalla en befintlig klienttoken innan du skapar en ny.',
+  'lumen.clientTokens.loadFailureTitle':
+    'Det gick inte att läsa in klienttoken',
+  'lumen.clientTokens.loadForbidden': 'Du har inte behörighet att göra det.',
+  'lumen.clientTokens.loadNetworkFailure':
+    'Det gick inte att nå servern. Kontrollera din anslutning och försök igen.',
+  'lumen.clientTokens.loadOffline':
+    'Du är offline. Kontrollera din anslutning och försök igen.',
+  'lumen.clientTokens.loadRateLimited':
+    'För många anrop. Vänta en minut och försök igen.',
+  'lumen.clientTokens.loadServerFailure':
+    'Ett fel uppstod på servern. Försök igen om en stund.',
+  'lumen.clientTokens.loadSessionExpired':
+    'Din session har avslutats. Logga in igen.',
+  'lumen.clientTokens.loadTimeout':
+    'Servern tog för lång tid på sig att svara. Försök igen.',
+  'lumen.clientTokens.loadUnknownFailure': 'Det gick inte att läsa in',
+  'lumen.clientTokens.loading': 'Läser in klienttoken…',
+  'lumen.clientTokens.newToken': 'Ny token',
+  'lumen.clientTokens.newTokenLabel': 'Ny klienttoken',
+  'lumen.clientTokens.request': 'Gör en förfrågan',
+  'lumen.clientTokens.requestOnly': 'Bara göra förfrågningar',
+  'lumen.clientTokens.retry': 'Försök igen',
+  'lumen.clientTokens.revoke': 'Återkalla',
+  'lumen.clientTokens.revokeBody': '”{name}” förlorar åtkomsten direkt.',
+  'lumen.clientTokens.revokeFailure':
+    'Det gick inte att bekräfta att token återkallades. Uppdatera listan innan du försöker igen.',
+  'lumen.clientTokens.revokeNamed': 'Återkalla token {name}',
+  'lumen.clientTokens.revokeTitle': 'Vill du återkalla denna token?',
+  'lumen.clientTokens.revokeToken': 'Återkalla token',
+  'lumen.clientTokens.revoked': 'Token återkallad.',
+  'lumen.clientTokens.secretShownOnce':
+    'Kopiera token nu. SeerrNG visar den bara en gång.',
+  'lumen.clientTokens.title': 'Klienttoken',
+  'lumen.clientTokens.tokenName': 'Tokennamn',
+  'lumen.clientTokens.yourTokens': 'Dina token',
+  'lumen.collectors.description':
+    'Utgåvor som delas av samlare du följer. För varje utgåva ser du varför den visas.',
+  'lumen.collectors.empty': 'Samlare du följer delar inget än.',
+  'lumen.collectors.followArtist': 'Följ artistens utgåvor',
+  'lumen.collectors.followFailed': 'Det gick inte att följa artisten.',
+  'lumen.collectors.followNotConfirmed':
+    'Det gick inte att bekräfta att du följer artisten.',
+  'lumen.collectors.followedNotice': 'Du följer nu artisten.',
+  'lumen.collectors.following': 'Följer',
+  'lumen.collectors.followingProgress': 'Börjar följa…',
+  'lumen.collectors.noAlbum': 'Ingen matchning mot något album i katalogen',
+  'lumen.collectors.openAlbum': 'Öppna album',
+  'lumen.collectors.openSettings': 'Öppna Soulseek-inställningar',
+  'lumen.collectors.sharedMany': 'Delas av {count} betrodda samlare',
+  'lumen.collectors.sharedOne': 'Delas av {count} betrodd samlare',
+  'lumen.collectors.title': 'Samlarnas tips',
+  'lumen.collectors.unavailable':
+    'Samlarnas tips kräver slskdN med social federation aktiverad. En administratör kan ansluta slskdN under Inställningar → Tjänster.',
+  'lumen.collectors.what': 'samlarnas tips',
+  'lumen.common.request': 'Förfrågan',
+  'lumen.common.requestFailed': 'Det gick inte att skicka förfrågan.',
+  'lumen.common.requestSubmitted': 'Förfrågan har skickats.',
+  'lumen.common.retry': 'Försök igen',
+  'lumen.detail.advancedOptions': 'Avancerade alternativ för förfrågan',
+  'lumen.detail.confirmPinFailure':
+    'Det gick inte att bekräfta den sparade inställningen för {preference}.',
+  'lumen.detail.creditPreference': 'medverkande',
+  'lumen.detail.crew': 'Produktionsteam',
+  'lumen.detail.default': 'standard',
+  'lumen.detail.folder': 'Mapp',
+  'lumen.detail.ignoreQuota': 'Ignorera förfrågningskvoten',
+  'lumen.detail.keepOpen': 'Låt {label} vara öppet',
+  'lumen.detail.loadMovie': 'Det gick inte att läsa in filmen',
+  'lumen.detail.loadSeries': 'Det gick inte att läsa in serien',
+  'lumen.detail.movieDetails': 'Filmdetaljer',
+  'lumen.detail.movieDetailsPreference': 'filmdetaljer',
+  'lumen.movie.collection': 'Samling',
+  'lumen.movie.collectionSize': 'Samlingen innehåller {count} filmer',
+  'lumen.movie.collectionLoading': 'Läser in samlingsdetaljer…',
+  'lumen.movie.collectionLoadFailed':
+    'Det gick inte att läsa in samlingsdetaljerna.',
+  'lumen.detail.tvDetails': 'Seriedetaljer',
+  'lumen.detail.tvDetailsPreference': 'seriedetaljer',
+  'lumen.detail.bookDetails': 'Bokdetaljer',
+  'lumen.detail.bookDetailsPreference': 'bokdetaljer',
+  'lumen.detail.albumDetails': 'Albumdetaljer',
+  'lumen.detail.albumDetailsPreference': 'albumdetaljer',
+  'lumen.detail.artistListPreference': 'artistlista',
+  'lumen.detail.collectionPreference': 'samling',
+  'lumen.bookDetail.collectionTitle': 'Samling',
+  'lumen.bookDetail.collectionSize': 'Antal böcker i samlingen: {count}',
+  'lumen.bookDetail.loadingCollection': 'Laddar samlingen…',
+  'lumen.detail.languageProfile': 'Språkprofil',
+  'lumen.detail.loadingServers': 'Laddar servrar…',
+  'lumen.detail.me': 'Jag',
+  'lumen.detail.metadataLanguage': 'Språk för metadata',
+  'lumen.detail.noCredits': 'Inga medverkande att visa.',
+  'lumen.detail.noServer':
+    'Det finns ingen {service}-server att välja. SeerrNG använder sina standardinställningar.',
+  'lumen.detail.noSubjectTags': 'Inga ämnestaggar.',
+  'lumen.detail.overview': 'Översikt',
+  'lumen.detail.overviewUnavailable': 'Ingen översikt tillgänglig',
+  'lumen.detail.overviewPreference': 'översikt',
+  'lumen.detail.openFullCast': 'Visa hela rollistan',
+  'lumen.detail.openFullCrew': 'Visa hela produktionsteamet',
+  'lumen.detail.quality': 'Kvalitet',
+  'lumen.detail.requestAs': 'Skicka förfrågan som',
+  'lumen.detail.requestTags': 'Taggar för förfrågan',
+  'lumen.detail.savePinFailure':
+    'Det gick inte att spara inställningen för {preference}. Försök igen.',
+  'lumen.detail.seasonOrder': 'Säsongsordning',
+  'lumen.detail.server': 'Server',
+  'lumen.detail.showAllCredits': 'Visa alla {count} medverkande',
+  'lumen.detail.showFewerCredits': 'Visa färre medverkande',
+  'lumen.detail.showSubjectTags': 'Visa ämnestaggar',
+  'lumen.detail.sonarrDefault': 'Sonarrs standardinställning',
+  'lumen.detail.starring': 'I rollerna',
+  'lumen.detail.subjectTagPreference': 'ämnestagg',
+  'lumen.detail.subjectTags': 'Ämnestaggar',
+  'lumen.detail.trailer': 'Trailer',
+  'lumen.discover.added': 'Tillagd {date}',
+  'lumen.discover.browseByGenre': 'Bläddra efter genre',
+  'lumen.discover.discoverTitles': 'Upptäck titlar',
+  'lumen.discover.newOn': 'Nytt på {server}',
+  'lumen.discover.noPopularTitles': 'Inga populära titlar tillgängliga',
+  'lumen.discover.popularBooks': 'Populära böcker',
+  'lumen.discover.searchVideo': 'Filmer och serier…',
+  'lumen.discover.shelfLoadFailed': 'Det gick inte att läsa in den här hyllan',
+  'lumen.discover.trending': 'Trendar',
+  'lumen.discover.trendingThisWeek': 'Trendar den här veckan',
+  'lumen.discoveryAccounts.accountsWhat': 'spårningskonton',
+  'lumen.discoveryAccounts.allowWrites': 'Tillåt skrivning till {provider}',
+  'lumen.discoveryAccounts.anilistIncomplete':
+    'Auktoriseringen för AniList slutfördes inte.',
+  'lumen.discoveryAccounts.applicationUrl':
+    'Öppna Lumen på den konfigurerade appadressen för SeerrNG för att ansluta Trakt.',
+  'lumen.discoveryAccounts.askAdministrator':
+    'Be din SeerrNG-administratör att konfigurera integrationen.',
+  'lumen.discoveryAccounts.authorizationCode':
+    'Auktoriseringskod för {provider}',
+  'lumen.discoveryAccounts.authorizeProvider': 'Auktorisera hos {provider}',
+  'lumen.discoveryAccounts.cancel': 'Avbryt',
+  'lumen.discoveryAccounts.cancelConnection':
+    'Avbryt anslutningen till {provider}',
+  'lumen.discoveryAccounts.completeConnection':
+    'Slutför anslutningen till {provider}',
+  'lumen.discoveryAccounts.configurationWhat':
+    'inställningar för spårningstjänster',
+  'lumen.discoveryAccounts.connect': 'Anslut {provider}',
+  'lumen.discoveryAccounts.connectFailure':
+    'Det gick inte att ansluta {provider}.',
+  'lumen.discoveryAccounts.disconnectBody':
+    'SeerrNG kommer inte längre att använda det här spårningskontot.',
+  'lumen.discoveryAccounts.disconnectConfirm': 'Koppla från',
+  'lumen.discoveryAccounts.disconnectProvider': 'Koppla från {provider}',
+  'lumen.discoveryAccounts.disconnectTitle': 'Vill du koppla från {provider}?',
+  'lumen.discoveryAccounts.empty': 'Inga spårningskonton är anslutna.',
+  'lumen.discoveryAccounts.errorNetwork':
+    'Det gick inte att nå servern. Kontrollera anslutningen och försök igen.',
+  'lumen.discoveryAccounts.errorOffline':
+    'Du är offline. Kontrollera anslutningen och försök igen.',
+  'lumen.discoveryAccounts.errorPermission':
+    'Du har inte behörighet att göra det.',
+  'lumen.discoveryAccounts.errorRateLimit':
+    'För många anrop. Vänta en minut och försök igen.',
+  'lumen.discoveryAccounts.errorServer':
+    'Ett fel uppstod på servern. Försök igen om en stund.',
+  'lumen.discoveryAccounts.errorSession':
+    'Din session har avslutats. Logga in igen.',
+  'lumen.discoveryAccounts.errorTimeout':
+    'Servern tog för lång tid på sig att svara. Försök igen.',
+  'lumen.discoveryAccounts.heading': 'Spårningskonton',
+  'lumen.discoveryAccounts.invalidAniListLink':
+    'Ogiltig auktoriseringslänk för AniList.',
+  'lumen.discoveryAccounts.invalidResponse':
+    'Ogiltigt svar för spårningskontot.',
+  'lumen.discoveryAccounts.invalidSimklCode': 'Ogiltig enhetskod för Simkl.',
+  'lumen.discoveryAccounts.invalidTraktLink':
+    'Ogiltig auktoriseringslänk för Trakt.',
+  'lumen.discoveryAccounts.keepConnected': 'Behåll anslutningen',
+  'lumen.discoveryAccounts.loading': 'Läser in spårningskonton…',
+  'lumen.discoveryAccounts.openDiscoverySettings':
+    'Öppna inställningarna för Upptäck',
+  'lumen.discoveryAccounts.providerUpdateFailure':
+    'Det gick inte att uppdatera spårningskontot.',
+  'lumen.discoveryAccounts.reconnect': 'Återanslut {provider}',
+  'lumen.discoveryAccounts.setupRequiredPlural':
+    '{providers} måste konfigureras innan de kan anslutas.',
+  'lumen.discoveryAccounts.setupRequiredSingular':
+    '{providers} måste konfigureras innan tjänsten kan anslutas.',
+  'lumen.discoveryAccounts.simklExpired':
+    'Auktoriseringen för Simkl har löpt ut. Börja om för att få en ny kod.',
+  'lumen.discoveryAccounts.simklInstruction':
+    'Ange {code} på Simkl. Koden går ut kl. {time}.',
+  'lumen.discoveryAccounts.startFailure':
+    'Det gick inte att påbörja auktoriseringen för {provider}.',
+  'lumen.discoveryAccounts.traktDenied': 'Auktoriseringen för Trakt nekades.',
+  'lumen.discoveryAccounts.traktExpired':
+    'Auktoriseringen för Trakt har löpt ut. Börja om.',
+  'lumen.discoveryAccounts.traktIncomplete':
+    'Auktoriseringen för Trakt slutfördes inte.',
+  'lumen.discoveryRegions.any.language': 'Alla språk',
+  'lumen.discoveryRegions.any.region': 'Alla regioner',
+  'lumen.discoveryRegions.confirmFailure':
+    'Det gick inte att bekräfta de sparade inställningarna för Upptäck.',
+  'lumen.discoveryRegions.field.blocklistLanguage': 'Språk för blocklistan',
+  'lumen.discoveryRegions.field.blocklistRegion': 'Region för blocklistan',
+  'lumen.discoveryRegions.field.discoverRegion': 'Region för Upptäck',
+  'lumen.discoveryRegions.field.originalLanguage': 'Originalspråk',
+  'lumen.discoveryRegions.field.streamingRegion': 'Streamningsregion',
+  'lumen.discoveryRegions.languages': 'språk',
+  'lumen.discoveryRegions.loading':
+    'Läser in regioninställningarna för Upptäck…',
+  'lumen.discoveryRegions.regions': 'Regioner',
+  'lumen.discoveryRegions.save': 'Spara regioninställningar för Upptäck',
+  'lumen.discoveryRegions.saveFailure':
+    'Det gick inte att spara regioninställningarna för Upptäck.',
+  'lumen.discoveryRegions.saved':
+    'Regioninställningarna för Upptäck har sparats.',
+  'lumen.discoveryRegions.settings': 'regioninställningar för Upptäck',
+  'lumen.discoveryRegions.title': 'Regioner och språk för Upptäck',
+  'lumen.discoveryRegions.visibility.hideAvailable': 'Dölj tillgängliga titlar',
+  'lumen.discoveryRegions.visibility.hideBlocklisted':
+    'Dölj titlar på blocklistan för dem som hanterar den',
+  'lumen.discoveryRegions.visibility.hideRequested': 'Dölj efterfrågade titlar',
+  'lumen.discoveryRegions.visibility.includeAdult':
+    'Inkludera vuxeninnehåll i sökningar och Upptäck via TMDB',
+  'lumen.downloads.actionFailed':
+    'Det gick inte att bekräfta åtgärden: {message} Kontrollera den aktuella varningen innan du försöker igen.',
+  'lumen.downloads.page': 'Sida {page}',
+  'lumen.downloads.previewFailed':
+    'Det gick inte att förhandsvisa de här filerna.',
+  'lumen.downloads.previewLoading': 'Läser in förhandsvisningen…',
+  'lumen.downloads.searchFailed':
+    'Det gick inte att söka i tjänstens bibliotek.',
+  'lumen.error.loadFailed': 'Det gick inte att läsa in innehållet.',
+  'lumen.error.loadWhat': 'Det gick inte att läsa in {what}',
+  'lumen.error.what.gameContent': 'spelutgåvor och tillägg',
+  'lumen.error.what.movieProviders': 'filmleverantörer',
+  'lumen.error.what.seriesProviders': 'serieleverantörer',
+  'lumen.error.what.thisPage': 'den här sidan',
+  'lumen.error.what.platformMatches': 'plattformsmatchningar',
+  'lumen.error.what.sportarrIntegration': 'Sportarr-integrationen',
+  'lumen.error.what.setupSettings': 'konfigurationsinställningarna',
+  'lumen.error.what.setup': 'konfigurationen',
+  'lumen.error.what.accessRequests': 'förfrågningar om TV-åtkomst',
+  'lumen.error.noPermission': 'Du har inte behörighet att göra det.',
+  'lumen.error.offline':
+    'Du är offline. Kontrollera anslutningen och försök igen.',
+  'lumen.error.rateLimited': 'För många anrop. Vänta en minut och försök igen.',
+  'lumen.error.requestFailed': 'Anropet misslyckades. Försök igen.',
+  'lumen.error.serverProblem':
+    'Ett fel uppstod på servern. Försök igen om en stund.',
+  'lumen.error.serverUnreachable':
+    'Det gick inte att nå servern. Kontrollera anslutningen och försök igen.',
+  'lumen.error.sessionEnded': 'Din session har avslutats. Logga in igen.',
+  'lumen.error.timeout':
+    'Servern tog för lång tid på sig att svara. Försök igen.',
+  'lumen.pageBoundary.body':
+    'Resten av Lumen fungerar fortfarande. Försök igen eller välj en annan sida.',
+  'lumen.pageBoundary.reload': 'Ladda om',
+  'lumen.pageBoundary.title': 'Något gick fel på den här sidan',
+  'lumen.followButton.follow': 'Följ',
+  'lumen.followButton.followFutureVolumes': 'Följ kommande volymer',
+  'lumen.followButton.followNarrator': 'Följ {name}',
+  'lumen.followButton.followStoryExpansions': 'Följ berättelsetillägg',
+  'lumen.followButton.following': 'Följer',
+  'lumen.followButton.confirmFailure':
+    'Det gick inte att bekräfta ändringen i Följer. Ladda om och försök igen.',
+  'lumen.followButton.statusRefreshed':
+    'Följstatusen har uppdaterats. Kontrollera vad knappen visar nu.',
+  'lumen.followButton.retryStatus': 'Kontrollera följstatus igen',
+  'lumen.followButton.updateFailed': 'Det gick inte att uppdatera Följer',
+  'lumen.following.accessRequired':
+    'Du behöver behörighet att göra förfrågningar för att använda Följer.',
+  'lumen.following.description':
+    'Nyheter om de personer, produktionsbolag, TV-nätverk, genrer, uppläsare, serier, spel, artister och projekt du följer. För varje uppdatering ser du varför den visas.',
+  'lumen.following.from': 'Från {subject}',
+  'lumen.following.howBody':
+    'Välj Följ för en person, ett produktionsbolag, ett TV-nätverk, en genre, en uppläsare, en serie, ett spel, en artist eller ett patchprojekt. Vid den första kontrollen kan upp till tre titlar som är på väg att släppas visas per medietyp. Senare kontroller lägger till nya titlar som nyligen har släppts eller är på väg att släppas. SeerrNG kontrollerar ungefär var 30:e minut. Att ett släppdatum visas betyder inte att titeln finns i biblioteket. Inga förfrågningar skickas åt dig om du inte aktiverar Skicka förfrågningar automatiskt, som bara gäller böcker.',
+  'lumen.following.howHeading': 'Så fungerar Följer',
+  'lumen.following.loadingSubscriptions': 'Laddar det du följer…',
+  'lumen.following.loadingUpdates': 'Laddar uppdateringar…',
+  'lumen.following.markAllSeen': 'Markera alla som sedda ({count})',
+  'lumen.following.markSeen': 'Markera som sedd: {title}',
+  'lumen.following.markSeenButton': 'Markera som sedd',
+  'lumen.following.nextPage': 'Nästa sida',
+  'lumen.following.noSubscriptions': 'Du följer inget än.',
+  'lumen.following.noUpdates': 'Inga uppdateringar på den här sidan.',
+  'lumen.following.empty': 'Inga uppdateringar från det du följer än.',
+  'lumen.following.notifyMe': 'Meddela mig',
+  'lumen.following.previousPage': 'Föregående sida',
+  'lumen.following.reason.collectorsAreSharing':
+    'Samlare du följer delar {title}.',
+  'lumen.following.reason.fullCastProduction':
+    'Det finns en version av {title} med full rollbesättning.',
+  'lumen.following.reason.newArtistRelease': '{artist} har släppt {title}.',
+  'lumen.following.reason.newBookByAuthor':
+    '{author} har ett nytt verk: {title}.',
+  'lumen.following.reason.newBookByNarrator':
+    '{narrator} läser en ny ljudbok: {title}.',
+  'lumen.following.reason.newExpansion': 'Nytt innehåll till {game}: {title}.',
+  'lumen.following.reason.newFranchiseRelation':
+    'Ny koppling i {franchise}: {relation}.',
+  'lumen.following.reason.newNarrationAvailable':
+    'Det finns en annan inläsning av {title}: {narrators}.',
+  'lumen.following.reason.newPatchVersion':
+    '{project} {version} är tillgänglig för {game}.',
+  'lumen.following.reason.newVideoTitle':
+    'Ny film eller serie med koppling till {subject}: {title} ({date}).',
+  'lumen.following.reason.newVolumeReleased':
+    'En ny volym i {series} har kommit ut på {language}: {title}.',
+  'lumen.following.reason.nextVolumeAnnounced':
+    'Nästa volym i {series} har aviserats på {language}: {title}.',
+  'lumen.following.reason.savedDiscoveryMatch':
+    'Ny träff för ”{discovery}”: {attributes}.',
+  'lumen.following.reason.upcomingVideoTitle':
+    'Kommande film eller serie med koppling till {subject}: {title} ({date}).',
+  'lumen.following.reason.videoReleaseDateReached':
+    'Det angivna premiärdatumet för {title} ({date}) har passerat. Titeln har en koppling till {subject}.',
+  'lumen.following.requestAutomatically': 'Begär automatiskt',
+  'lumen.following.saveFailure': 'Det gick inte att spara ändringen',
+  'lumen.following.stopFollowing': 'Sluta följa',
+  'lumen.following.stopFollowingSubject': 'Sluta följa: {subject}',
+  'lumen.following.updates': 'Nytt för dig',
+  'lumen.following.whatYouFollow': 'Det du följer',
+  'lumen.franchise.addError': 'Det gick inte att lägga till kopplingen',
+  'lumen.franchise.addRelationship': 'Lägg till koppling',
+  'lumen.franchise.backToSeries': 'Tillbaka till serien',
+  'lumen.franchise.cancel': 'Avbryt',
+  'lumen.franchise.catalogueId': 'Katalog-ID',
+  'lumen.franchise.confidence': 'tillförlitlighet',
+  'lumen.franchise.confidence.high': 'hög tillförlitlighet',
+  'lumen.franchise.confidence.low': 'låg tillförlitlighet',
+  'lumen.franchise.confidence.moderate': 'måttlig tillförlitlighet',
+  'lumen.franchise.confirm': 'Bekräfta',
+  'lumen.franchise.evidence': 'Underlag',
+  'lumen.franchise.forTitle': 'Franchise för {title}',
+  'lumen.franchise.format.audiobook': 'Ljudbok',
+  'lumen.franchise.format.ebook': 'E-bok',
+  'lumen.franchise.group.adaptation': 'Adaptioner',
+  'lumen.franchise.group.prequel': 'Föregångare',
+  'lumen.franchise.group.related': 'Relaterade titlar',
+  'lumen.franchise.group.sequel': 'Uppföljare',
+  'lumen.franchise.group.sideStory': 'Sidoberättelser',
+  'lumen.franchise.group.soundtracks': 'Soundtrack',
+  'lumen.franchise.group.source': 'Förlagor',
+  'lumen.franchise.hide': 'Dölj',
+  'lumen.franchise.invalid': 'Ogiltig titel för franchisen.',
+  'lumen.franchise.loading': 'Läser in franchisen…',
+  'lumen.franchise.mediaType': 'Medietyp',
+  'lumen.franchise.noAniListMatch':
+    'Ingen matchning hittades på AniList. Utvalda länkar kan ändå finnas.',
+  'lumen.franchise.noRelationships':
+    'Inga kopplingar inom franchisen hittades.',
+  'lumen.franchise.relatedTitle': 'Relaterad titel',
+  'lumen.franchise.relation.adaptation': 'Adaption',
+  'lumen.franchise.relation.prequel': 'Föregångare',
+  'lumen.franchise.relation.sameFranchise': 'Samma franchise',
+  'lumen.franchise.relation.sequel': 'Uppföljare',
+  'lumen.franchise.relation.sideStory': 'Sidoberättelse',
+  'lumen.franchise.relation.soundtrack': 'Soundtrack',
+  'lumen.franchise.relation.sourceMaterial': 'Förlaga',
+  'lumen.franchise.relationship': 'Koppling',
+  'lumen.franchise.saveRelationship': 'Spara kopplingen',
+  'lumen.franchise.target.album': 'Album',
+  'lumen.franchise.target.anime': 'Anime',
+  'lumen.franchise.target.book': 'Bok',
+  'lumen.franchise.target.game': 'Spel',
+  'lumen.franchise.target.manga': 'Manga',
+  'lumen.franchise.target.movie': 'Film',
+  'lumen.franchise.target.novel': 'Roman',
+  'lumen.franchise.target.series': 'Serier',
+  'lumen.franchise.title': 'Franchise',
+  'lumen.franchise.updateError': 'Det gick inte att uppdatera kopplingen',
+  'lumen.franchise.validationError':
+    'Välj en koppling och ange den relaterade titeln och dess katalog-ID.',
+  'lumen.franchise.verified': 'Verifierad',
+  'lumen.franchise.what': 'franchise',
+  'lumen.gameFinder.browseGames': 'Bläddra bland spel',
+  'lumen.gameFinder.commaSeparated': 'Kommaseparerat',
+  'lumen.gameFinder.deleteCancel': 'Behåll sökningen',
+  'lumen.gameFinder.deleteConfirm': 'Ta bort sökningen',
+  'lumen.gameFinder.deleteFailure': 'Det gick inte att ta bort sökningen.',
+  'lumen.gameFinder.deleteNamedSearch': 'Ta bort {name}',
+  'lumen.gameFinder.deleteTitle': 'Ta bort den sparade sökningen?',
+  'lumen.gameFinder.facet.excludeThemes': 'Uteslut teman',
+  'lumen.gameFinder.facet.gameModes': 'Spellägen',
+  'lumen.gameFinder.facet.genres': 'Genrer',
+  'lumen.gameFinder.facet.languages': 'Språk',
+  'lumen.gameFinder.facet.perspectives': 'Perspektiv',
+  'lumen.gameFinder.facet.themes': 'Teman',
+  'lumen.gameFinder.filter.maxHoursToBeat': 'Max antal timmar',
+  'lumen.gameFinder.filter.minYear': 'Tidigaste utgivningsår',
+  'lumen.gameFinder.invalidResponse': 'Ogiltigt svar från spelsökningen.',
+  'lumen.gameFinder.invalidSaved':
+    'Ogiltigt svar vid hämtning av sparade sökningar.',
+  'lumen.gameFinder.keywords': 'Nyckelord',
+  'lumen.gameFinder.loadMore': 'Visa fler träffar',
+  'lumen.gameFinder.loadingSaved': 'Laddar sparade sökningar…',
+  'lumen.gameFinder.matches': 'Träffar',
+  'lumen.gameFinder.matchingGames': 'spel som matchar',
+  'lumen.gameFinder.moreGames': 'spel till',
+  'lumen.gameFinder.noMatches': 'Inga spel matchar de här filtren.',
+  'lumen.gameFinder.noSaved': 'Inga sparade sökningar än.',
+  'lumen.gameFinder.notify': 'Meddela mig om nya träffar',
+  'lumen.gameFinder.questarrUnavailable':
+    'Spelsökaren kunde inte nå QuestarrNG.',
+  'lumen.gameFinder.runSearch': 'Kör {name}',
+  'lumen.gameFinder.saveFailure': 'Det gick inte att spara sökningen.',
+  'lumen.gameFinder.saveSearch': 'Spara sökning',
+  'lumen.gameFinder.saved': 'Sökningen har sparats.',
+  'lumen.gameFinder.savedSearches': 'Sparade sökningar',
+  'lumen.gameFinder.savedSearchesLower': 'sparade sökningar',
+  'lumen.gameFinder.searchFailure': 'Det gick inte att söka efter spel.',
+  'lumen.gameFinder.searchName': 'Sökningens namn',
+  'lumen.gameFinder.showMatches': 'Visa träffar',
+  'lumen.gameFinder.showingPrevious': '{error} Visar föregående sökresultat.',
+  'lumen.gameFinder.title': 'Spelsökaren',
+  'lumen.gameLibrary.2Owners': 'Minst 2 ägare',
+  'lumen.gameLibrary.addAGame': 'Lägg till ett spel',
+  'lumen.gameLibrary.addGame': 'Lägg till spel',
+  'lumen.gameLibrary.addToMyGames': 'Lägg till i Mina spel',
+  'lumen.gameLibrary.addedAsPrivateBacklogGame':
+    'Spelet har lagts till i din privata lista över spel att spela.',
+  'lumen.gameLibrary.addingToMyGames': 'Lägger till…',
+  'lumen.gameLibrary.allProgress': 'Alla spelstatusar',
+  'lumen.gameLibrary.allSharedGames': 'Alla delade spel',
+  'lumen.gameLibrary.allTypes': 'Alla typer',
+  'lumen.gameLibrary.alreadyInMyGames': 'Finns redan i Mina spel',
+  'lumen.gameLibrary.alsoOwnedOutsideSteam': 'Ägs även utanför Steam',
+  'lumen.gameLibrary.applyFilters': 'Använd filter',
+  'lumen.gameLibrary.backlog': 'Att spela',
+  'lumen.gameLibrary.browseGameCatalogue': 'Bläddra i spelkatalogen',
+  'lumen.gameLibrary.cancel': 'Avbryt',
+  'lumen.gameLibrary.checkingMyGames': 'Kontrollerar Mina spel…',
+  'lumen.gameLibrary.completed': 'Slutfört',
+  'lumen.gameLibrary.confirmRemoval': 'Bekräfta borttagning',
+  'lumen.gameLibrary.confirmUnlink': 'Bekräfta frånkoppling',
+  'lumen.gameLibrary.couldNotAddGameToMyGames':
+    'Det gick inte att lägga till spelet i Mina spel.',
+  'lumen.gameLibrary.couldnTLinkTheGame': 'Det gick inte att länka spelet',
+  'lumen.gameLibrary.couldnTRemoveTheGame': 'Det gick inte att ta bort spelet',
+  'lumen.gameLibrary.couldnTSaveTheGame': 'Det gick inte att spara spelet',
+  'lumen.gameLibrary.couldnTUpdateTheSteamLibrary':
+    'Det gick inte att uppdatera Steam-biblioteket',
+  'lumen.gameLibrary.dropped': 'Avbrutet',
+  'lumen.gameLibrary.edit': 'Redigera',
+  'lumen.gameLibrary.editNamed': 'Redigera {name}',
+  'lumen.gameLibrary.gameCatalogue': 'spelkatalog',
+  'lumen.gameLibrary.gameLibraryPages': 'Spelbibliotekets sidor',
+  'lumen.gameLibrary.gameLibraryViews': 'Spelbibliotekets vyer',
+  'lumen.gameLibrary.gameTitle': 'Speltitel',
+  'lumen.gameLibrary.gameType': 'Speltyp',
+  'lumen.gameLibrary.householdGames': 'Hushållets spel',
+  'lumen.gameLibrary.lastSynced': 'Senast synkat {date} · {count} spel',
+  'lumen.gameLibrary.linkACatalogueGame': 'Länka ett spel från katalogen',
+  'lumen.gameLibrary.linkGame': 'Länka spel',
+  'lumen.gameLibrary.linkNamed': 'Länka {name}',
+  'lumen.gameLibrary.linkSteamAccount': 'Länka Steam-konto',
+  'lumen.gameLibrary.loadingGames': 'Läser in spel…',
+  'lumen.gameLibrary.loadingSteamAccountStatus':
+    'Läser in status för Steam-kontot…',
+  'lumen.gameLibrary.minutesPlayed': '{minutes} minuters speltid',
+  'lumen.gameLibrary.minutesPlayedTogether':
+    '{minutes} minuters gemensam speltid',
+  'lumen.gameLibrary.modernConsoles': 'Moderna konsoler',
+  'lumen.gameLibrary.myGames': 'Mina spel',
+  'lumen.gameLibrary.myGamesLookupFailure':
+    'Det gick inte att kontrollera Mina spel.',
+  'lumen.gameLibrary.nextPage': 'Nästa sida',
+  'lumen.gameLibrary.noGamesFound': 'Inga spel hittades.',
+  'lumen.gameLibrary.noLinkableGamesFound':
+    'Inga spel som kan länkas hittades.',
+  'lumen.gameLibrary.notMarkedOwned': 'Inte markerat som ägt',
+  'lumen.gameLibrary.openMyGames': 'Öppna Mina spel',
+  'lumen.gameLibrary.owned': 'Ägs',
+  'lumen.gameLibrary.ownedOnSteam': 'Ägs på Steam',
+  'lumen.gameLibrary.ownerCount': 'Antal ägare',
+  'lumen.gameLibrary.paused': 'Pausat',
+  'lumen.gameLibrary.pcGames': 'PC-spel',
+  'lumen.gameLibrary.platform': 'Plattform',
+  'lumen.gameLibrary.played': 'Spelat',
+  'lumen.gameLibrary.playing': 'Spelar',
+  'lumen.gameLibrary.previousPage': 'Föregående sida',
+  'lumen.gameLibrary.private': 'Privat',
+  'lumen.gameLibrary.privateGameLibrary': 'Privat spelbibliotek',
+  'lumen.gameLibrary.privateGameLibraryDescription':
+    'Lägg till spelet i ditt privata spelbibliotek. Där kan du följa dina framsteg och välja om du vill dela spelet med hushållet.',
+  'lumen.gameLibrary.privateLibrary': 'Privat bibliotek',
+  'lumen.gameLibrary.progress': 'Framsteg',
+  'lumen.gameLibrary.removeGame': 'Ta bort spel',
+  'lumen.gameLibrary.requestHistory': 'Förfrågningshistorik',
+  'lumen.gameLibrary.retroConsoles': 'Retrokonsoler',
+  'lumen.gameLibrary.retryMyGamesCheck': 'Kontrollera Mina spel igen',
+  'lumen.gameLibrary.saveChanges': 'Spara ändringar',
+  'lumen.gameLibrary.searchCatalogue': 'Sök i katalogen',
+  'lumen.gameLibrary.searchGameCatalogue': 'Sök i spelkatalogen',
+  'lumen.gameLibrary.searchGames': 'Sök efter spel',
+  'lumen.gameLibrary.searchingCatalogue': 'Söker i katalogen…',
+  'lumen.gameLibrary.shareWithHousehold': 'Dela med hushållet',
+  'lumen.gameLibrary.sharedWithHousehold': 'Delas med hushållet',
+  'lumen.gameLibrary.steamAccountLinkedNoSyncRecordedYet':
+    'Steam-kontot är länkat. Ingen synkronisering har registrerats än.',
+  'lumen.gameLibrary.steamAccountLinkedSyncToImportYourGames':
+    'Steam-kontot är länkat. Synkronisera för att importera dina spel.',
+  'lumen.gameLibrary.steamAccountStatus': 'Status för Steam-kontot',
+  'lumen.gameLibrary.steamAccountUnlinked': 'Steam-kontot har kopplats bort.',
+  'lumen.gameLibrary.steamCouldNotBeLinkedTryAgain':
+    'Det gick inte att länka Steam. Försök igen.',
+  'lumen.gameLibrary.steamImportIsUnavailableUntilAnAdministratorConfiguresIt':
+    'Import från Steam är inte tillgänglig förrän en administratör har konfigurerat funktionen.',
+  'lumen.gameLibrary.steamLibraryImport': 'Import av Steam-bibliotek',
+  'lumen.gameLibrary.steamSyncComplete':
+    'Synkroniseringen med Steam är klar. {added} tillagda, {updated} uppdaterade.',
+  'lumen.gameLibrary.storeOrCopy': 'Butik eller exemplar',
+  'lumen.gameLibrary.syncSteamLibrary': 'Synkronisera Steam-biblioteket',
+  'lumen.gameLibrary.unlinkSteam': 'Koppla bort Steam',
+  'lumen.games.completionist': 'Klara allt',
+  'lumen.games.developer': 'Utvecklare',
+  'lumen.games.gameVideo': 'Spelvideo',
+  'lumen.games.hoursValue': '{hours} h',
+  'lumen.games.mainStory': 'Huvudberättelse',
+  'lumen.games.mainStoryEstimate': 'Huvudberättelse: {hours} h',
+  'lumen.games.platforms': 'Plattformar',
+  'lumen.games.publisher': 'Utgivare',
+  'lumen.games.quickFinish': 'Snabb genomspelning',
+  'lumen.games.released': 'Släpptes',
+  'lumen.games.screenshots': 'Skärmbilder',
+  'lumen.games.steamLibrary': 'Steam-bibliotek',
+  'lumen.games.systemAvailable': 'Tillgängligt',
+  'lumen.games.systemTracked': 'Bevakas',
+  'lumen.games.videos': 'Videor',
+  'lumen.games.watchVideo': 'Titta på {name}',
+  'lumen.genrePicker.all': 'Alla genrer',
+  'lumen.genrePicker.buttonLabel': '{title}: {summary}',
+  'lumen.genrePicker.count': '{count} genrer',
+  'lumen.genrePicker.done': 'Klar',
+  'lumen.genrePicker.excludeSelected': 'Uteslut valda genrer',
+  'lumen.genrePicker.excludeSummary': 'Uteslut {summary}',
+  'lumen.genrePicker.matchAll': 'Matcha alla',
+  'lumen.genrePicker.matchAny': 'Matcha minst en',
+  'lumen.genrePicker.matchGroup': 'Genrer att matcha',
+  'lumen.genrePicker.oneGenre': '1 genre',
+  'lumen.genrePicker.picked': '{count} valda',
+  'lumen.genrePicker.title': 'Genrer',
+  'lumen.householdProfile.changePicture': 'Byt profilbild',
+  'lumen.householdProfile.editSettings': 'Ändra inställningar',
+  'lumen.householdProfile.invalidPlayback':
+    'Ogiltigt svar för visningsaktivitet.',
+  'lumen.householdProfile.invalidRequests':
+    'Ogiltigt svar för senaste förfrågningar.',
+  'lumen.householdProfile.invalidUserId': 'Ogiltigt användar-ID.',
+  'lumen.householdProfile.invalidWatchlist':
+    'Ogiltigt svar för visningslistan.',
+  'lumen.householdProfile.joined': 'Gick med {date}',
+  'lumen.householdProfile.loadingPlayback': 'Läser in visningsaktivitet…',
+  'lumen.householdProfile.loadingRequests': 'Läser in förfrågningar…',
+  'lumen.householdProfile.loadingWatchlist': 'Läser in visningslistan…',
+  'lumen.householdProfile.movie': 'Film',
+  'lumen.householdProfile.noRecentlyWatched':
+    'Inga nyligen visade titlar att visa.',
+  'lumen.householdProfile.noRequests': 'Inga förfrågningar än.',
+  'lumen.householdProfile.noWatchlistTitles':
+    'Det finns inga titlar på den här visningslistan.',
+  'lumen.householdProfile.pictureFormatError':
+    'Välj en bild i JPEG-, PNG- eller WebP-format.',
+  'lumen.householdProfile.pictureSizeError':
+    'Välj en bildfil som inte är tom och som är högst 5 MB.',
+  'lumen.householdProfile.pictureUpdateError':
+    'Det gick inte att uppdatera profilbilden.',
+  'lumen.householdProfile.playbackActivity': 'Uppspelningsaktivitet',
+  'lumen.householdProfile.playbackActivityLower': 'uppspelningsaktivitet',
+  'lumen.householdProfile.playbackLoadError':
+    'Det gick inte att läsa in uppspelningsaktiviteten',
+  'lumen.householdProfile.profileLoadError':
+    'Det gick inte att läsa in hushållsprofilen',
+  'lumen.householdProfile.profileLower': 'hushållsprofil',
+  'lumen.householdProfile.recentRequests': 'Senaste förfrågningar',
+  'lumen.householdProfile.recentRequestsLower': 'senaste förfrågningar',
+  'lumen.householdProfile.recentlyWatched': 'Nyligen tittat på',
+  'lumen.householdProfile.requestTitlesError':
+    'Det gick inte att läsa in titlarna för förfrågningarna.',
+  'lumen.householdProfile.requestsLoadError':
+    'Det gick inte att läsa in de senaste förfrågningarna',
+  'lumen.householdProfile.series': 'Serier',
+  'lumen.householdProfile.title': 'Hushållsprofil',
+  'lumen.householdProfile.totalPlays': 'Totalt antal uppspelningar: {count}',
+  'lumen.householdProfile.uploadingPicture': 'Laddar upp bild…',
+  'lumen.householdProfile.userId': 'Användar-ID: {id}',
+  'lumen.householdProfile.viewWatchlist': 'Visa tittarlistan',
+  'lumen.householdProfile.watchlist': 'Tittarlista',
+  'lumen.householdProfile.watchlistLoadError':
+    'Det gick inte att läsa in tittarlistan',
+  'lumen.householdProfile.watchlistLower': 'tittarlista',
+  'lumen.identityPacks.acknowledge':
+    'Jag förstår att paketet gäller för alla konton.',
+  'lumen.identityPacks.choose': 'Välj paketfil',
+  'lumen.identityPacks.clear': 'Rensa filvalet',
+  'lumen.identityPacks.confirmDelete': 'Ta bort delat paket',
+  'lumen.identityPacks.delete': 'Ta bort paket',
+  'lumen.identityPacks.deleteFailure':
+    'Det gick inte att ta bort paketet. Försök igen.',
+  'lumen.identityPacks.deleteWarning':
+    'Om du tar bort {name} försvinner paketets delade titelmatchningar för alla konton.',
+  'lumen.identityPacks.deleted': '{name} har tagits bort för alla konton.',
+  'lumen.identityPacks.download': 'Ladda ner paket',
+  'lumen.identityPacks.downloadFailure':
+    'Det gick inte att ladda ner paketet. Försök igen.',
+  'lumen.identityPacks.draftSummary':
+    '{name} ({id}) innehåller {count} titelmatchningar.',
+  'lumen.identityPacks.empty': 'Inga delade paket har publicerats.',
+  'lumen.identityPacks.fileTooLarge': 'Paketet får vara högst 5 MiB.',
+  'lumen.identityPacks.help':
+    'Delade paket gäller för alla konton. Användarens privata matchning har företräde.',
+  'lumen.identityPacks.invalidFile':
+    'Välj en JSON-fil med ett titelmatchningspaket som stöds.',
+  'lumen.identityPacks.keep': 'Behåll delat paket',
+  'lumen.identityPacks.loading': 'Läser in delade paket…',
+  'lumen.identityPacks.packCount': '{id} · {count} titelmatchningar',
+  'lumen.identityPacks.publish': 'Publicera delat paket',
+  'lumen.identityPacks.publishFailure':
+    'Det gick inte att publicera paketet. Kontrollera filen och försök igen.',
+  'lumen.identityPacks.published':
+    '{name} har publicerats. {total} matchningar: {imported} nya, {updated} ändrade, {unchanged} oförändrade och {removed} borttagna.',
+  'lumen.identityPacks.readFailure': 'Det gick inte att läsa den valda filen.',
+  'lumen.identityPacks.replace': 'Ersätt delat paket',
+  'lumen.identityPacks.replaceWarning':
+    'När du publicerar ersätts alla poster i ett eventuellt befintligt paket med detta ID.',
+  'lumen.identityPacks.title': 'Delade titelmatchningar i Upptäck',
+  'lumen.identityPacks.what': 'delade paket med titelmatchningar',
+  'lumen.importMediaServerUsers.alreadyImported': 'Redan importerade',
+  'lumen.importMediaServerUsers.close': 'Stäng importen',
+  'lumen.importMediaServerUsers.confirmTitle': '{action}?',
+  'lumen.importMediaServerUsers.failure':
+    'Det gick inte att importera användarna.',
+  'lumen.importMediaServerUsers.goBack': 'Gå tillbaka',
+  'lumen.importMediaServerUsers.importSelected': 'Importera valda användare',
+  'lumen.importMediaServerUsers.imported':
+    '{added} importerade, {refreshed} uppdaterade.',
+  'lumen.importMediaServerUsers.loading':
+    'Läser in användare från leverantören…',
+  'lumen.importMediaServerUsers.noNewUsers':
+    'Inga nya användare att importera.',
+  'lumen.importMediaServerUsers.selectedBody': '{count} valda från {provider}.',
+  'lumen.importMediaServerUsers.sync': 'Synkronisera befintliga användare',
+  'lumen.importMediaServerUsers.syncBody':
+    'Uppdatera länkade Plex-konton och importera Plex-användare som nu uppfyller kraven.',
+  'lumen.importMediaServerUsers.syncExisting':
+    'Synkronisera befintliga användare',
+  'lumen.importMediaServerUsers.title': 'Importera användare från {provider}',
+  'lumen.importMediaServerUsers.userGroup': 'användare från {provider}',
+  'lumen.importMediaServerUsers.what': 'användare från {provider}',
+  'lumen.indexerSearch.handoffUnconfirmed':
+    'Det gick inte att bekräfta överföringen. Kontrollera klienten innan du söker och försöker igen.',
+  'lumen.indexerSearch.noCategories':
+    'Det finns inga aktiverade mediekategorier som är tillgängliga för det här kontot.',
+  'lumen.indexerSearch.resultsFound': 'Resultat från Prowlarr: {count}.',
+  'lumen.issueReport.4k': '4K',
+  'lumen.issueReport.cancel': 'Avbryt',
+  'lumen.issueReport.chooseEpisodes': 'Välj avsnitt',
+  'lumen.issueReport.chooseScope': 'Välj de säsonger eller avsnitt som berörs.',
+  'lumen.issueReport.describe': 'Beskriv problemet',
+  'lumen.issueReport.description': 'Problembeskrivning',
+  'lumen.issueReport.episode': 'Avsnitt {episode}',
+  'lumen.issueReport.episodes': 'säsongens avsnitt',
+  'lumen.issueReport.hd': 'HD',
+  'lumen.issueReport.issueType': 'Ärendetyp',
+  'lumen.issueReport.loadingEpisodes': 'Läser in avsnitt…',
+  'lumen.issueReport.media': 'Medier',
+  'lumen.issueReport.myAccount': 'Mitt konto',
+  'lumen.issueReport.noSeasons':
+    'Det finns inga säsonger att rapportera i den här kvaliteten.',
+  'lumen.issueReport.quality': 'Kvalitet',
+  'lumen.issueReport.reason': 'Orsak',
+  'lumen.issueReport.reason.damaged_file': 'Skadad eller oläsbar fil',
+  'lumen.issueReport.reason.incorrect_metadata':
+    'Felaktig titel eller metadata',
+  'lumen.issueReport.reason.missing_content': 'Innehåll saknas',
+  'lumen.issueReport.reason.missing_issue': 'Nummer saknas',
+  'lumen.issueReport.reason.other': 'Annat',
+  'lumen.issueReport.reason.wrong_edition': 'Fel utgåva eller variant',
+  'lumen.issueReport.reason.wrong_issue': 'Fel nummer eller datum',
+  'lumen.issueReport.reportFor': 'Rapporten gäller',
+  'lumen.issueReport.reportIssue': 'Rapportera ett problem',
+  'lumen.issueReport.reporters': 'rapportörer',
+  'lumen.issueReport.search': 'Sök',
+  'lumen.issueReport.searchUsers': 'Sök användare',
+  'lumen.issueReport.season': 'Säsong {season}',
+  'lumen.issueReport.submit': 'Skicka rapport',
+  'lumen.issueReport.type.1': 'Video',
+  'lumen.issueReport.type.2': 'Ljud',
+  'lumen.issueReport.type.3': 'Undertexter',
+  'lumen.issueReport.type.4': 'Annat',
+  'lumen.issueReport.unconfirmed':
+    'Det gick inte att bekräfta rapporten. Kontrollera under Ärenden innan du skickar den igen.',
+  'lumen.issueReport.userName': 'Användarnamn',
+  'lumen.issueReport.wholeSeason': 'Använd hela säsongen',
+  'lumen.issues.addComment': 'Lägg till kommentar',
+  'lumen.issues.album': 'Album',
+  'lumen.issues.allIssues': 'Alla ärenden',
+  'lumen.issues.anyAlbumType': 'Alla albumtyper',
+  'lumen.issues.backToIssues': 'Tillbaka till ärenden',
+  'lumen.issues.cancelEdit': 'Avbryt redigering',
+  'lumen.issues.comment': 'Kommentar',
+  'lumen.issues.deleteComment': 'Ta bort kommentar',
+  'lumen.issues.deleteCommentBody': 'Kommentaren tas bort permanent.',
+  'lumen.issues.deleteCommentQuestion': 'Vill du ta bort kommentaren?',
+  'lumen.issues.deleteIssue': 'Ta bort ärende',
+  'lumen.issues.deleteIssueBody':
+    'Rapporten och diskussionen tas bort permanent.',
+  'lumen.issues.deleteIssueQuestion': 'Vill du ta bort ärendet?',
+  'lumen.issues.discussion': 'Diskussion om ärendet',
+  'lumen.issues.editComment': 'Redigera kommentar',
+  'lumen.issues.editDescription': 'Redigera beskrivning',
+  'lumen.issues.editIssueDescription': 'Redigera ärendebeskrivning',
+  'lumen.issues.ep': 'AVS',
+  'lumen.issues.episode': 'Avsnitt {episode}',
+  'lumen.issues.episodesLoadError':
+    'Det gick inte att läsa in avsnittsdetaljerna.',
+  'lumen.issues.retryEpisodes': 'Försök igen',
+  'lumen.issues.loadingEpisodes': 'Läser in avsnittsdetaljer…',
+  'lumen.issues.untitledEpisode': 'Avsnitt utan titel',
+  'lumen.issues.noEpisodeDetails': 'Inga matchande avsnitt hittades.',
+  'lumen.issues.allSeasons': 'Alla säsonger',
+  'lumen.issues.entireSeries': 'Hela serien',
+  'lumen.issues.episodes': 'Avsnitt {episodes}',
+  'lumen.issues.filter.filter': 'Ärendestatus',
+  'lumen.issues.filter.issueType': 'Ärendetyp',
+  'lumen.issues.filter.mediaType': 'Medietyp',
+  'lumen.issues.filter.sort': 'Sortera ärenden',
+  'lumen.issues.filter.sortDirection': 'Sorteringsriktning',
+  'lumen.issues.filter.timeFrame': 'Rapporterat inom',
+  'lumen.issues.group.filters': 'Filter',
+  'lumen.issues.group.media': 'Mediefilter',
+  'lumen.issues.group.sort': 'Sortera efter',
+  'lumen.issues.pinSaveFailed':
+    'Det gick inte att spara inställningen för hur filtret visas. Försök igen.',
+  'lumen.issues.group.task': 'Uppgiftsfilter',
+  'lumen.issues.issue': 'Ärende',
+  'lumen.issues.issues': 'Ärenden',
+  'lumen.issues.loadFailed': 'Det gick inte att läsa in ärendena',
+  'lumen.issues.detailLoadFailed': 'Det gick inte att läsa in det här ärendet',
+  'lumen.issues.loading': 'Läser in ärenden…',
+  'lumen.issues.loadingIssue': 'Läser in ärendet…',
+  'lumen.issues.loadingTitle': 'Läser in titeln…',
+  'lumen.issues.runtimeMinutes': '{value} min',
+  'lumen.issues.pageCount': '{value} sidor',
+  'lumen.issues.issueCount': '{value} ärenden',
+  'lumen.issues.hideDetails': 'Dölj detaljer',
+  'lumen.issues.viewDetails': 'Visa detaljer',
+  'lumen.issues.issueDetails': 'Ärendedetaljer',
+  'lumen.issues.media.album': 'Album',
+  'lumen.issues.media.book': 'Bok',
+  'lumen.issues.media.comic': 'Tecknad serie',
+  'lumen.issues.media.magazine': 'Tidskrift',
+  'lumen.issues.media.movie': 'Film',
+  'lumen.issues.media.series': 'Serie',
+  'lumen.issues.metadata.albumType': 'Albumtyp',
+  'lumen.issues.metadata.genre': 'Genre',
+  'lumen.issues.metadata.network': 'TV-bolag',
+  'lumen.issues.metadata.releaseYear': 'Utgivningsår',
+  'lumen.issues.metadata.studio': 'Studio',
+  'lumen.issues.nextPage': 'Nästa sida',
+  'lumen.issues.noMatches': 'Inga ärenden matchar den här vyn.',
+  'lumen.issues.notFound': 'Ärendet hittades inte.',
+  'lumen.issues.open': 'Öppet',
+  'lumen.issues.openMedia': 'Öppna {media}',
+  'lumen.issues.option.filter.all': 'Alla statusar',
+  'lumen.issues.option.filter.open': 'Öppna',
+  'lumen.issues.option.filter.resolved': 'Lösta',
+  'lumen.issues.option.issueType.all': 'Alla ärendetyper',
+  'lumen.issues.option.issueType.audio': 'Ljud',
+  'lumen.issues.option.issueType.other': 'Övrigt',
+  'lumen.issues.option.issueType.subtitle': 'Undertexter',
+  'lumen.issues.option.issueType.video': 'Video',
+  'lumen.issues.option.mediaType.all': 'Alla medier',
+  'lumen.issues.option.mediaType.book': 'Böcker',
+  'lumen.issues.option.mediaType.comic': 'Tecknade serier',
+  'lumen.issues.option.mediaType.magazine': 'Tidskrifter',
+  'lumen.issues.option.mediaType.movie': 'Filmer',
+  'lumen.issues.option.mediaType.music': 'Musik',
+  'lumen.issues.option.mediaType.tv': 'Serier',
+  'lumen.issues.option.sort.all': 'Rapporteringsdatum',
+  'lumen.issues.option.sort.modified': 'Senast uppdaterat',
+  'lumen.issues.option.sort.status': 'Status',
+  'lumen.issues.option.sortDirection.all': 'Fallande',
+  'lumen.issues.option.sortDirection.asc': 'Stigande',
+  'lumen.issues.option.timeFrame.14d': '14 dagar',
+  'lumen.issues.option.timeFrame.30d': '30 dagar',
+  'lumen.issues.option.timeFrame.6m': '6 månader',
+  'lumen.issues.option.timeFrame.7d': '7 dagar',
+  'lumen.issues.option.timeFrame.all': 'Alla datum',
+  'lumen.issues.page': 'Sida {page}',
+  'lumen.issues.pages': 'Sidor med ärenden',
+  'lumen.issues.previousPage': 'Föregående sida',
+  'lumen.issues.reopenIssue': 'Öppna ärendet igen',
+  'lumen.issues.reporter': 'Rapporterat av',
+  'lumen.issues.resolveIssue': 'Markera som löst',
+  'lumen.issues.resolved': 'Löst',
+  'lumen.issues.saveEdit': 'Spara ändring',
+  'lumen.issues.search': 'Sök',
+  'lumen.issues.searchLabel': 'Sök bland ärenden',
+  'lumen.issues.searchPlaceholder': 'Sök bland ärenden',
+  'lumen.issues.season': 'Säsong {season}',
+  'lumen.issues.single': 'Singel',
+  'lumen.issues.type.0': 'Ärende',
+  'lumen.issues.type.1': 'Video',
+  'lumen.issues.type.2': 'Ljud',
+  'lumen.issues.type.3': 'Undertexter',
+  'lumen.issues.type.4': 'Övrigt',
+  'lumen.issues.updateUnconfirmed':
+    'Det gick inte att bekräfta uppdateringen. Kontrollera diskussionen innan du försöker igen.',
+  'lumen.issues.yearPlaceholder': 'ÅÅÅÅ eller before-1970',
+  'lumen.keywordResults.empty': 'Inga matchande ämnestaggar.',
+  'lumen.keywordResults.loading': 'Söker efter ämnestaggar…',
+  'lumen.keywordResults.next': 'Nästa taggsida',
+  'lumen.keywordResults.page': 'Taggsida {page}',
+  'lumen.keywordResults.pageTotal': ' av {total}',
+  'lumen.keywordResults.pages': 'Sidor med ämnestaggar',
+  'lumen.keywordResults.previous': 'Föregående taggsida',
+  'lumen.keywordResults.results': 'Sökresultat för ämnestaggar',
+  'lumen.keywordResults.what': 'ämnestaggar',
+  'lumen.login.back': 'Tillbaka',
+  'lumen.login.cancel': 'Avbryt',
+  'lumen.login.companion': 'Lumen Companion',
+  'lumen.login.continueLink': 'Fortsätt med inloggningslänk',
+  'lumen.login.continueServer': 'Fortsätt med {serverName}',
+  'lumen.login.disabled':
+    'Inloggning är inaktiverad. Kontakta administratören.',
+  'lumen.login.email': 'E-postadress',
+  'lumen.login.errorConnection':
+    'Det gick inte att nå {serverName}. Försök igen om en stund.',
+  'lumen.login.errorCredentials': 'Användarnamnet eller lösenordet är fel.',
+  'lumen.login.errorEmail': 'Ange en giltig e-postadress.',
+  'lumen.login.errorNoAccess':
+    'Det här kontot har inte åtkomst ännu. Be den som sköter servern att lägga till dig.',
+  'lumen.login.errorTooMany':
+    'För många inloggningsförsök. Vänta några minuter och försök igen.',
+  'lumen.login.errorUnknown': 'Något gick fel vid inloggningen. Försök igen.',
+  'lumen.login.familySubtitle':
+    'Använd samma användarnamn och lösenord som när du tittar.',
+  'lumen.login.forgotPassword': 'Glömt lösenordet?',
+  'lumen.login.included': 'Lumen ingår i SeerrNG',
+  'lumen.login.moreOptions': 'Fler inloggningsalternativ',
+  'lumen.login.oidcCallbackFailure':
+    'Det gick inte att slutföra inloggningen med OpenID Connect. Börja om.',
+  'lumen.login.oidcStartFailure':
+    'Det gick inte att starta inloggningen med OpenID Connect. Kontrollera leverantörens konfiguration och webbadressen till SeerrNG.',
+  'lumen.login.openFullSeerr': 'Öppna fullständiga SeerrNG',
+  'lumen.login.password': 'Lösenord',
+  'lumen.login.plexLoading': 'Slutför inloggningen med Plex…',
+  'lumen.login.quickGettingCode': 'Hämtar en kod…',
+  'lumen.login.quickInstructions':
+    'Öppna Inställningar → Snabbanslutning på {serverName} och ange den här koden.',
+  'lumen.login.quickWaiting': 'Väntar på godkännande…',
+  'lumen.login.retry': 'Försök igen',
+  'lumen.login.serverSubtitle':
+    'Använd samma konto som du använder på {serverName}.',
+  'lumen.login.serverUnreachable':
+    'Det går inte att nå servern. Kontrollera anslutningen och försök igen.',
+  'lumen.login.serverUsername': 'Användarnamn på {serverName}',
+  'lumen.login.signIn': 'Logga in',
+  'lumen.login.signInProvider': 'Logga in med {providerName}',
+  'lumen.login.signInServer': 'Logga in med {serverName}',
+  'lumen.login.signInWithCode': 'Logga in med kod',
+  'lumen.login.titleBooks': 'Logga in för att be om filmer, serier och böcker',
+  'lumen.login.titleVideo': 'Logga in för att be om filmer och serier',
+  'lumen.login.useEmailInstead': 'Använd e-postadress och lösenord i stället',
+  'lumen.login.useQuickConnect': 'Använd snabbanslutning i stället',
+  'lumen.login.useServerInstead': 'Använd ditt konto på {serverName} i stället',
+  'lumen.login.username': 'Användarnamn',
+  'lumen.magazineRequest.alreadyAvailable': 'Finns redan i biblioteket',
+  'lumen.magazineRequest.alreadyRequested':
+    'Det finns redan en förfrågan om den här tidskriften',
+  'lumen.magazineRequest.approval': 'Godkännande',
+  'lumen.magazineRequest.approvalRequired': 'Godkännande krävs',
+  'lumen.magazineRequest.autoApproved': 'Godkänns automatiskt',
+  'lumen.magazineRequest.backendFailure':
+    'Det gick inte att skicka förfrågan om tidskriften.',
+  'lumen.magazineRequest.blocklisted':
+    'Den här tidskriften finns på blocklistan',
+  'lumen.magazineRequest.cancel': 'Avbryt',
+  'lumen.magazineRequest.defaultService': 'Standard ({name})',
+  'lumen.magazineRequest.latestIssue': 'Senaste numret',
+  'lumen.magazineRequest.noService':
+    'Ingen tidskriftstjänst har konfigurerats. Det går inte att skicka förfrågningar om tidskrifter.',
+  'lumen.magazineRequest.notAvailable': 'Inte tillgänglig',
+  'lumen.magazineRequest.quotaPeriod': 'Kvotperiod: {days} dagar.',
+  'lumen.magazineRequest.quotaReached':
+    'Kvoten för tidskriftsförfrågningar är uppnådd.',
+  'lumen.magazineRequest.quotaRemaining':
+    '{remaining} av {limit} tidskriftsförfrågningar kvar.',
+  'lumen.magazineRequest.ready': 'Redo att skicka förfrågan',
+  'lumen.magazineRequest.recheckQuota': 'Kontrollera kvoten igen',
+  'lumen.magazineRequest.requestFailure': 'Det gick inte att skicka förfrågan',
+  'lumen.magazineRequest.requested': 'Förfrågan om tidskriften skickad',
+  'lumen.magazineRequest.send': 'Skicka förfrågan',
+  'lumen.magazineRequest.service': 'Tjänst',
+  'lumen.magazineRequest.status': 'Status',
+  'lumen.magazineRequest.title': 'Efterfråga tidskrift',
+  'lumen.magazineRequest.unavailable':
+    'Det går inte att efterfråga den här tidskriften',
+  'lumen.managedEpisodeQueue.confirmBody':
+    'Det här gäller befintliga och framtida interaktiva förfrågningar om tv-serier. Avsnitt som redan har efterfrågats ligger kvar.',
+  'lumen.managedEpisodeQueue.confirmTitle':
+    'Spara standardinställningen för avsnittskön för {name}?',
+  'lumen.managedEpisodeQueue.episodesAhead': 'Avsnitt i förväg',
+  'lumen.managedEpisodeQueue.goBack': 'Gå tillbaka',
+  'lumen.managedEpisodeQueue.loading': 'Läser in avsnittskön…',
+  'lumen.managedEpisodeQueue.off': 'Av',
+  'lumen.managedEpisodeQueue.saveDefault': 'Spara som standard',
+  'lumen.managedEpisodeQueue.saveFailure':
+    'Det gick inte att spara standardinställningen för avsnittskön.',
+  'lumen.managedEpisodeQueue.saved':
+    'Standardinställningen för avsnittskön har sparats.',
+  'lumen.managedEpisodeQueue.title': 'Standardinställning för avsnittskön',
+  'lumen.managedLinkedAccounts.confirm': 'Koppla från kontot',
+  'lumen.managedLinkedAccounts.confirmBody':
+    'Det här tar bort den länkade inloggningsmetoden från kontot.',
+  'lumen.managedLinkedAccounts.confirmTitle': 'Koppla från {name}?',
+  'lumen.managedLinkedAccounts.empty': 'Inga länkade konton.',
+  'lumen.managedLinkedAccounts.goBack': 'Gå tillbaka',
+  'lumen.managedLinkedAccounts.loading': 'Läser in länkade konton…',
+  'lumen.managedLinkedAccounts.passwordStatus': 'lösenordsstatus',
+  'lumen.managedLinkedAccounts.unlink': 'Koppla från {name}',
+  'lumen.managedLinkedAccounts.unlinkFailure':
+    'Det gick inte att koppla från kontot.',
+  'lumen.managedLinkedAccounts.unlinked': 'Kontot har kopplats från.',
+  'lumen.managedLinkedAccounts.what': 'länkade konton',
+  'lumen.managedLoginLinks.copied': 'Inloggningslänken har kopierats.',
+  'lumen.managedLoginLinks.copy': 'Kopiera länk',
+  'lumen.managedLoginLinks.copyFallback':
+    'Markera länken i fältet och kopiera den.',
+  'lumen.managedLoginLinks.create': 'Skapa inloggningslänk',
+  'lumen.managedLoginLinks.description':
+    'Varje länk upphör att gälla efter 30 minuter eller så snart den har använts.',
+  'lumen.managedLoginLinks.empty': 'Inga inloggningslänkar ännu.',
+  'lumen.managedLoginLinks.expires': 'Upphör att gälla {date}',
+  'lumen.managedLoginLinks.loading': 'Läser in inloggningslänkar…',
+  'lumen.managedLoginLinks.newLink': 'Ny inloggningslänk',
+  'lumen.managedLoginLinks.revoke': 'Återkalla länk',
+  'lumen.managedLoginLinks.revoked': 'Inloggningslänken har återkallats.',
+  'lumen.managedLoginLinks.status.active': 'Aktiv',
+  'lumen.managedLoginLinks.status.expired': 'Utgången',
+  'lumen.managedLoginLinks.status.revoked': 'Återkallad',
+  'lumen.managedLoginLinks.status.used': 'Använd',
+  'lumen.managedLoginLinks.title': 'Inloggningslänkar för engångsbruk',
+  'lumen.managedLoginLinks.updateFailure':
+    'Det gick inte att uppdatera inloggningslänkarna.',
+  'lumen.managedLoginLinks.what': 'inloggningslänkar',
+  'lumen.managedMaturity.description':
+    'Gränsen gäller när du bläddrar bland titlar och gör förfrågningar. När en gräns är inställd blockeras titlar som saknar en erkänd amerikansk åldersklassificering.',
+  'lumen.managedMaturity.loading': 'Läser in åldersgränser…',
+  'lumen.managedMaturity.movieMaturityRatingLimit': 'Åldersgräns för filmer',
+  'lumen.managedMaturity.noLimit': 'Ingen gräns',
+  'lumen.managedMaturity.save': 'Spara åldersgränser',
+  'lumen.managedMaturity.saveFailure':
+    'Det gick inte att spara åldersgränserna.',
+  'lumen.managedMaturity.saved': 'Åldersgränserna har sparats.',
+  'lumen.managedMaturity.tvMaturityRatingLimit': 'Åldersgräns för serier',
+  'lumen.managedMaturity.what': 'åldersgränser',
+  'lumen.managedMediaCategories.accountOverrides':
+    'Kontots egna inställningar används.',
+  'lumen.managedMediaCategories.confirmFailure':
+    'Det gick inte att bekräfta de sparade inställningarna. Kontrollera de aktuella värdena och försök igen.',
+  'lumen.managedMediaCategories.hide': 'Dölj',
+  'lumen.managedMediaCategories.indexerDetails': 'Indexerardetaljer',
+  'lumen.managedMediaCategories.indexerDisabled':
+    'Visning av indexerardetaljer är avstängd på servern.',
+  'lumen.managedMediaCategories.indexerFailure':
+    'Det gick inte att spara inställningen för visning av indexerardetaljer.',
+  'lumen.managedMediaCategories.indexerSaved':
+    'Inställningen för visning av indexerardetaljer har sparats.',
+  'lumen.managedMediaCategories.loading': 'Läser in mediekategorier…',
+  'lumen.managedMediaCategories.restore':
+    'Återställ serverns standardinställningar',
+  'lumen.managedMediaCategories.retry': 'Försök igen',
+  'lumen.managedMediaCategories.save': 'Spara kategorier',
+  'lumen.managedMediaCategories.saveFailure':
+    'Det gick inte att spara mediekategorierna.',
+  'lumen.managedMediaCategories.saved': 'Mediekategorierna har sparats.',
+  'lumen.managedMediaCategories.serverDefaults':
+    'Serverns standardinställningar används.',
+  'lumen.managedMediaCategories.show': 'Visa',
+  'lumen.managedMediaCategories.useDefault':
+    'Använd serverns standardinställning',
+  'lumen.managedMediaCategories.what': 'mediekategorier',
+  'lumen.managedPassword.confirmPassword': 'Bekräfta nytt lokalt lösenord',
+  'lumen.managedPassword.description':
+    'Ange ett nytt lösenord för {name}s lokala inloggning i SeerrNG.',
+  'lumen.managedPassword.mismatch':
+    'Ange samma lösenord på minst 8 tecken i båda fälten.',
+  'lumen.managedPassword.newPassword': 'Nytt lokalt lösenord',
+  'lumen.managedPassword.save': 'Spara lokalt lösenord',
+  'lumen.managedPassword.saveFailure':
+    'Det gick inte att spara det lokala lösenordet.',
+  'lumen.managedPassword.saved': 'Det lokala lösenordet har sparats.',
+  'lumen.managedQuotas.allTime': 'för hela perioden',
+  'lumen.managedQuotas.bothValues':
+    'Fyll i båda värdena eller rensa båda fälten för att använda serverns standardinställning.',
+  'lumen.managedQuotas.category.book': 'Böcker',
+  'lumen.managedQuotas.category.comic': 'Tecknade serier',
+  'lumen.managedQuotas.category.magazine': 'Tidskrifter',
+  'lumen.managedQuotas.category.movie': 'Filmer',
+  'lumen.managedQuotas.category.music': 'Musik',
+  'lumen.managedQuotas.category.software': 'Programvara',
+  'lumen.managedQuotas.category.tv': 'Serier',
+  'lumen.managedQuotas.confirmFailure':
+    'Det gick inte att bekräfta att kvoten sparades. Kontrollera de aktuella värdena och försök igen.',
+  'lumen.managedQuotas.days': 'Kvotperiod i dagar',
+  'lumen.managedQuotas.description':
+    'Lämna båda fälten tomma för att använda serverns standardinställning.',
+  'lumen.managedQuotas.limit': 'Max antal förfrågningar',
+  'lumen.managedQuotas.loading': 'Läser in förfrågningskvoter…',
+  'lumen.managedQuotas.mediaType': 'Medietyp',
+  'lumen.managedQuotas.perDay': 'per {count} dag',
+  'lumen.managedQuotas.perDays': 'per {count} dagar',
+  'lumen.managedQuotas.requestWindow': '{count} förfrågan {window}',
+  'lumen.managedQuotas.requestsWindow': '{count} förfrågningar {window}',
+  'lumen.managedQuotas.save': 'Spara kvot',
+  'lumen.managedQuotas.saveFailure':
+    'Det gick inte att spara förfrågningskvoten.',
+  'lumen.managedQuotas.saved': 'Förfrågningskvoten har sparats.',
+  'lumen.managedQuotas.serverDefault': 'Serverns standardinställning: {value}',
+  'lumen.managedQuotas.unlimited': 'obegränsat antal förfrågningar',
+  'lumen.managedQuotas.what': 'förfrågningskvoter',
+  'lumen.managedTvAccess.everyone': 'Aktiverat för alla',
+  'lumen.managedTvAccess.loading':
+    'Läser in behörighet för serieförfrågningar…',
+  'lumen.managedTvAccess.refresh': 'Uppdatera behörighet',
+  'lumen.managedTvAccess.requested': 'Begärd {date}',
+  'lumen.managedTvAccess.review': 'Granska ansökningar om seriebehörighet',
+  'lumen.managedTvAccess.status.approved': 'Godkänd · avstängd',
+  'lumen.managedTvAccess.status.denied': 'Ansökan avslagen',
+  'lumen.managedTvAccess.status.enabled': 'Aktiverat för det här kontot',
+  'lumen.managedTvAccess.status.off': 'Godkännande krävs',
+  'lumen.managedTvAccess.status.pending': 'Väntar på godkännande',
+  'lumen.managedTvAccess.title': 'Behörighet att önska serier',
+  'lumen.me.accountSettings': 'Kontoinställningar',
+  'lumen.me.appearance': 'Utseende',
+  'lumen.me.darkDefault': 'Mörkt läge är standard',
+  'lumen.me.discoverRows': 'Rader i Upptäck',
+  'lumen.me.fullSeerrNG': 'Fullständiga SeerrNG',
+  'lumen.me.mediaServer': 'Medieserver: {name}',
+  'lumen.me.mediaServerAdmin': 'Anges av din administratör i lumen-config.json',
+  'lumen.me.mediaServerFollows': 'Följer SeerrNG:s inställning för medieserver',
+  'lumen.me.more': 'Mer',
+  'lumen.me.myProfile': 'Min profil',
+  'lumen.me.narratorHelp':
+    'Av: en enda knapp för att begära den bästa tillgängliga inspelningen',
+  'lumen.me.narratorTitle': 'Välj uppläsare för ljudböcker',
+  'lumen.me.open': 'Öppna',
+  'lumen.me.openLink': 'Öppna {resource}',
+  'lumen.me.preferencesSaveFailure':
+    'Det gick inte att synkronisera dina Lumen-inställningar med ditt konto.',
+  'lumen.me.quickRequestHover':
+    'Håll muspekaren över en affisch för att visa knappen Begär utan att öppna affischen',
+  'lumen.me.quickRequestTitle': 'Snabbförfrågningar på affischer',
+  'lumen.me.quickRequestTouch':
+    'Tryck på + på en affisch för att begära titeln utan att öppna affischen',
+  'lumen.me.releaseCalendar': 'Premiärkalender',
+  'lumen.me.requestOptionsHelp':
+    'Av: knappen Begär på affischer använder standardinställningarna för server, kvalitet och mapp',
+  'lumen.me.requestOptionsTitle': 'Välj server och mapp vid snabbförfrågningar',
+  'lumen.me.requesting': 'Förfrågningar',
+  'lumen.me.reset': 'Återställ',
+  'lumen.me.resetDefaults': 'Återställ standardinställningarna',
+  'lumen.me.resetDefaultsQuestion': 'Återställa standardinställningarna?',
+  'lumen.me.retry': 'Försök igen',
+  'lumen.me.row.audiobooks': 'Populära ljudböcker',
+  'lumen.me.row.books': 'Populära böcker',
+  'lumen.me.row.comingSoon': 'Kommer snart',
+  'lumen.me.row.genres': 'Bläddra efter genre',
+  'lumen.me.row.hero': 'Populärt just nu',
+  'lumen.me.row.newOnServer': 'Nytt på {server}',
+  'lumen.me.row.popularSeries': 'Populära serier',
+  'lumen.me.row.trendingMovies': 'Trendande filmer',
+  'lumen.me.setByAdmin': 'Anges av din administratör',
+  'lumen.admin.animeShortcut': 'Erbjud en genväg till Anime under Serier',
+  'lumen.admin.animeShortcutHelp':
+    'Medlemmar kan dölja genvägen under Du. Det påverkar inte åtkomsten till titlar.',
+  'lumen.me.showAnime': 'Visa Anime under Serier',
+  'lumen.me.showBooksHelp': 'Av: Lumen visar bara filmer och serier',
+  'lumen.me.showBooksTitle': 'Visa böcker och ljudböcker',
+  'lumen.me.signOut': 'Logga ut',
+  'lumen.me.signOutFailure': 'Det gick inte att logga ut. Försök igen.',
+  'lumen.me.signedInTo': 'Inloggad på SeerrNG',
+  'lumen.me.theme': 'Tema',
+  'lumen.me.theme.dark': 'Mörkt',
+  'lumen.me.theme.light': 'Ljust',
+  'lumen.me.theme.system': 'Enhetens tema',
+  'lumen.me.wholeSeriesHelp':
+    'Av: välj själv vilka säsonger du vill ha varje gång',
+  'lumen.me.wholeSeriesTitle': 'Begär hela serien som standard',
+  'lumen.mediaCategory.sports': 'Sport',
+  'lumen.mediaServerConnection.analyzePlayback':
+    'Analysera medier vid uppspelning',
+  'lumen.mediaServerConnection.bridgeFailed':
+    'Det gick inte att ändra brygginloggningen. Kontrollera att Jellyfin är anslutet och att inloggning via medieservern är aktiverad.',
+  'lumen.mediaServerConnection.bridgeSaved':
+    'Inställningarna för brygginloggning har sparats.',
+  'lumen.mediaServerConnection.chooseConnection': 'Välj en anslutning',
+  'lumen.mediaServerConnection.connection': '{provider}-anslutning',
+  'lumen.mediaServerConnection.confirmFailure':
+    'Det gick inte att bekräfta de sparade anslutningsinställningarna.',
+  'lumen.mediaServerConnection.discover': 'Sök efter Plex-servrar',
+  'lumen.mediaServerConnection.discoverFailed':
+    'Det gick inte att söka efter Plex-servrar. Försök igen eller ange adressen manuellt.',
+  'lumen.mediaServerConnection.discoveredConnection': 'Hittad Plex-anslutning',
+  'lumen.mediaServerConnection.enableBridge':
+    'Aktivera brygginloggning via Jellyfin',
+  'lumen.mediaServerConnection.enterAddress':
+    'Ange adressen manuellt eller sök igen.',
+  'lumen.mediaServerConnection.field.apiKey': 'Serverns API-nyckel',
+  'lumen.mediaServerConnection.field.externalHostname': 'Serverns externa URL',
+  'lumen.mediaServerConnection.field.ip': 'Serverns värdnamn',
+  'lumen.mediaServerConnection.field.jellyfinForgotPasswordUrl':
+    'URL för lösenordsåterställning',
+  'lumen.mediaServerConnection.field.port': 'Serverns port',
+  'lumen.mediaServerConnection.field.urlBase': 'Serverns bassökväg',
+  'lumen.mediaServerConnection.field.webAppUrl': 'URL till Plex webbapp',
+  'lumen.mediaServerConnection.local': 'Lokal',
+  'lumen.mediaServerConnection.noServers': 'Inga Plex-servrar hittades.',
+  'lumen.mediaServerConnection.recommended': 'Rekommenderad',
+  'lumen.mediaServerConnection.remote': 'Extern',
+  'lumen.mediaServerConnection.saveConnection': 'Spara {provider}-anslutningen',
+  'lumen.mediaServerConnection.saveFailed':
+    'Det gick inte att spara {provider}-anslutningen. Kontrollera adressen och inloggningsuppgifterna och försök igen.',
+  'lumen.mediaServerConnection.saved':
+    'Anslutningsinställningarna har sparats.',
+  'lumen.mediaServerConnection.savedKey': 'Sparad nyckel',
+  'lumen.mediaServerConnection.tautulliField.apiKey': 'API-nyckel för Tautulli',
+  'lumen.mediaServerConnection.tautulliField.externalHostname':
+    'Extern URL för Tautulli',
+  'lumen.mediaServerConnection.tautulliField.ip': 'Värdnamn för Tautulli',
+  'lumen.mediaServerConnection.tautulliField.port': 'Port för Tautulli',
+  'lumen.mediaServerConnection.tautulliField.urlBase': 'Bassökväg för Tautulli',
+  'lumen.mediaServerConnection.unreachable':
+    'Ingen av de hittade Plex-anslutningarna går att nå.',
+  'lumen.mediaServerConnection.unreachableShort': 'Går inte att nå',
+  'lumen.mediaServerConnection.useHttps': 'Använd HTTPS',
+  'lumen.mediaServerConnection.useHttpsTautulli': 'Använd HTTPS för Tautulli',
+  'lumen.metadata.bookshelfCatalog': 'Bookshelf-katalog',
+  'lumen.metadata.bookshelfCatalogHelp':
+    'Åtkomsten till Hardcover ställs in på den anslutna BookshelfNG- eller rreading-glasses-servern. Delade värdbaserade slutpunkter hanterar själva sina åtkomstuppgifter till den bakomliggande tjänsten.',
+  'lumen.metadata.connected': 'Ansluten',
+  'lumen.metadata.credentials': 'Åtkomstuppgifter för metadatatjänster',
+  'lumen.metadata.credentialsSaveFailed':
+    'Det gick inte att spara åtkomstuppgifterna för metadatatjänsterna.',
+  'lumen.metadata.credentialsSaved':
+    'Åtkomstuppgifterna för metadatatjänsterna har sparats.',
+  'lumen.metadata.failed': 'Misslyckades',
+  'lumen.metadata.field.anime': 'Metadataleverantör för anime',
+  'lumen.metadata.field.bookCatalogProvider': 'Primär bokkatalog',
+  'lumen.metadata.field.languages': 'Tillåtna bokspråk',
+  'lumen.metadata.field.maxConcurrentRequests':
+    'Maximalt antal samtidiga anrop',
+  'lumen.metadata.field.maxRequestsPerSecond':
+    'Maximalt antal anrop per sekund',
+  'lumen.metadata.field.tv': 'Metadataleverantör för tv-serier',
+  'lumen.metadata.invalidValues':
+    'Ange värden inom de tillåtna intervallen eller använd rätt format för språkkoder.',
+  'lumen.metadata.loadingCredentials': 'Läser in autentiseringsuppgifter…',
+  'lumen.metadata.notTested': 'Inte testad',
+  'lumen.metadata.providers': 'Leverantörer',
+  'lumen.metadata.removeSaved': 'Ta bort sparad uppgift',
+  'lumen.metadata.save': 'Spara',
+  'lumen.metadata.saveCredentials':
+    'Spara autentiseringsuppgifter för metadata',
+  'lumen.metadata.saveFailed':
+    'Det gick inte att spara metadatainställningarna.',
+  'lumen.metadata.confirmFailed':
+    'Det gick inte att bekräfta de sparade metadatainställningarna.',
+  'lumen.metadata.saved': 'Inställningarna har sparats.',
+  'lumen.metadata.savedCredential': 'Sparad autentiseringsuppgift',
+  'lumen.metadata.section.books': 'Språkbegränsningar för böcker',
+  'lumen.metadata.section.music': 'Musikmetadata',
+  'lumen.metadata.section.video': 'Tv-serier och anime',
+  'lumen.metadata.test': 'Testa',
+  'lumen.metadata.testFailed':
+    'Det gick inte att testa metadataleverantörerna.',
+  'lumen.metadata.title': 'Metadataleverantörer',
+  'lumen.metadata.help.video':
+    'Välj metadataleverantör för tv-serier och anime.',
+  'lumen.metadata.help.music':
+    'Ange gränser för anrop till Cover Art Archive och testa båda musikleverantörerna.',
+  'lumen.metadata.help.books':
+    'Ange upp till 50 språkkoder med tre bokstäver, åtskilda med kommatecken, till exempel eng, fre eller ger. Lämna fältet tomt för att tillåta alla språk. När språkbegränsningar gäller krävs en verifierad utgåva på ett tillåtet språk för att göra en förfrågan.',
+  'lumen.metadata.credential.comicVineApiKey': 'API-nyckel för ComicVine',
+  'lumen.metadata.credential.metronToken': 'API-token för Metron',
+  'lumen.metadata.credential.googleBooksApiKey': 'API-nyckel för Google Books',
+  'lumen.metadata.credential.youtubeApiKey': 'API-nyckel för YouTube Data API',
+  'lumen.metadata.loadingSettings': 'Läser in inställningar…',
+  'lumen.metadata.loadFailedTitle':
+    'Det gick inte att läsa in metadatainställningarna.',
+  'lumen.metadata.credentialsLoadFailedTitle':
+    'Det gick inte att läsa in autentiseringsuppgifterna för metadata.',
+  'lumen.migration.addServiceFirst':
+    'Lägg till en BookshelfNG-tjänst i tjänsteinställningarna i SeerrNG för att migrera dess bibliotek.',
+  'lumen.migration.allCurrentFolders': 'Alla nuvarande mappar',
+  'lumen.migration.alreadyAtDestination': 'Finns redan på målplatsen',
+  'lumen.migration.audiobooks': 'Ljudböcker',
+  'lumen.migration.authorFileCounts':
+    '{media} mediefiler · {sidecars} sidofiler · {missing} saknas',
+  'lumen.migration.authorPages': 'Författarsidor',
+  'lumen.migration.authors': 'Författare',
+  'lumen.migration.availableSpace': 'Ledigt utrymme: {space}.',
+  'lumen.migration.books': 'Böcker',
+  'lumen.migration.bookshelfLibrary': 'Bookshelf-bibliotek',
+  'lumen.migration.bookshelfService': 'Bookshelf-tjänst',
+  'lumen.migration.bookshelfServices': 'Bookshelf-tjänster',
+  'lumen.migration.cannotStart':
+    'Flytten kan inte startas utifrån den här förhandsgranskningen. Gå igenom de rapporterade konflikterna och varningarna.',
+  'lumen.migration.chooseRootFolder': 'Välj en rotmapp',
+  'lumen.migration.clearSelection': 'Rensa markeringen',
+  'lumen.migration.confirmMove':
+    'Jag har gått igenom förhandsgranskningen och vill att BookshelfNG flyttar de här filerna.',
+  'lumen.migration.conflict': 'Konflikt: {message}',
+  'lumen.migration.contacting': 'Ansluter till BookshelfNG…',
+  'lumen.migration.currentFolder': 'Nuvarande mapp',
+  'lumen.migration.description':
+    'Flytta bok- eller ljudboksfiler mellan rotmappar i samma BookshelfNG-databas. Förhandsgranskningen kontrollerar filer, konflikter och diskutrymme innan du bekräftar flytten.',
+  'lumen.migration.destinationRootFolder': 'Rotmapp för flytten',
+  'lumen.migration.filterAuthors': 'Filtrera författare',
+  'lumen.migration.libraryLoadFailed':
+    'Kunde inte läsa in Bookshelf-biblioteket',
+  'lumen.migration.libraryLoading': 'Läser in Bookshelf-biblioteket…',
+  'lumen.migration.mediaFormat': 'Medieformat',
+  'lumen.migration.movePreview': 'Förhandsgranskning av flytten',
+  'lumen.migration.moveStatus': 'Flytt {id}: {status}',
+  'lumen.migration.nextPage': 'Nästa sida',
+  'lumen.migration.noAuthorsMatch': 'Inga författare matchar filtren.',
+  'lumen.migration.noIndividualFiles':
+    'BookshelfNG listade inga enskilda filer.',
+  'lumen.migration.pageOf': 'Sida {page} av {total}',
+  'lumen.migration.previewCounts':
+    '{authors} författare · {media} mediefiler · {sidecars} sidofiler · {missing} saknade filer som hoppas över',
+  'lumen.migration.previewFailed': 'Kunde inte förhandsgranska flytten.',
+  'lumen.migration.previewMove': 'Förhandsgranska flytten',
+  'lumen.migration.previousPage': 'Föregående sida',
+  'lumen.migration.registeredFiles': '{count} registrerade filer',
+  'lumen.migration.requiredSpace': 'Utrymme som krävs för kopiering: {space}.',
+  'lumen.migration.retry': 'Försök igen',
+  'lumen.migration.reviewAuthorsFiles': 'Granska författare och filer',
+  'lumen.migration.selectAuthor': 'Välj {name}',
+  'lumen.migration.selectMatchingAuthors': 'Välj matchande författare',
+  'lumen.migration.selectedAuthors':
+    '{count} författare valda. Du kan flytta upp till 1 000 författare åt gången.',
+  'lumen.migration.servicesLoadFailed':
+    'Kunde inte läsa in Bookshelf-tjänsterna',
+  'lumen.migration.servicesLoading': 'Läser in Bookshelf-tjänster…',
+  'lumen.migration.spaceUnavailable':
+    'Det gick inte att få fram hur mycket utrymme som är ledigt på målet.',
+  'lumen.migration.startFailed':
+    'Kunde inte starta flytten. Kontrollera BookshelfNG innan du begär en ny förhandsgranskning.',
+  'lumen.migration.startMove': 'Starta flytten',
+  'lumen.migration.statusRefreshFailed':
+    'Det gick inte att uppdatera statusen. BookshelfNG kan fortfarande hålla på att flytta filer.',
+  'lumen.migration.title': 'Flytt av bibliotekssökväg i Bookshelf',
+  'lumen.migration.tooManyAuthors':
+    'BookshelfNG returnerade de första 10 000 författarna. Begränsa listan innan du väljer en grupp.',
+  'lumen.migration.warning': 'Varning: {message}',
+  'lumen.movie.action.request': 'Skicka förfrågan',
+  'lumen.movie.action.request4k': 'Begär i 4K',
+  'lumen.movie.action.request4kApproval': 'Be om godkännande för 4K',
+  'lumen.movie.3d.available': '3D finns i biblioteket',
+  'lumen.movie.3d.downloading': '3D laddas ner',
+  'lumen.movie.3d.request': 'Begär i 3D',
+  'lumen.movie.3d.requested': '3D har begärts',
+  'lumen.movie.3d.sent': 'Förfrågan om 3D skickad',
+  'lumen.movie.action.requestApproval': 'Be om godkännande',
+  'lumen.movie.action.requestOnRelease':
+    'Skicka förfrågan · laddas ner vid släpp',
+  'lumen.movie.fact.budget': 'Budget',
+  'lumen.movie.fact.collection': 'Samling',
+  'lumen.movie.fact.director': 'Regissör',
+  'lumen.movie.fact.notYet': 'Inte än',
+  'lumen.movie.fact.originalLanguage': 'Originalspråk',
+  'lumen.movie.fact.productionCountries': 'Produktionsländer',
+  'lumen.movie.fact.productionStudios': 'Produktionsbolag',
+  'lumen.movie.fact.rated': 'Åldersgräns',
+  'lumen.movie.fact.releaseDates': 'Premiärdatum',
+  'lumen.movie.fact.released': 'Släppt',
+  'lumen.movie.fact.requested': 'Begärd',
+  'lumen.movie.fact.revenue': 'Intäkter',
+  'lumen.movie.fact.runtime': 'Speltid',
+  'lumen.movie.fact.status': 'Status',
+  'lumen.movie.fact.streamingProviders': 'Streamingtjänster',
+  'lumen.movie.playbackUnavailable': 'Uppspelning i 4K är inte tillgänglig.',
+  'lumen.movie.watch4kOn': 'Titta i 4K på {server}',
+  'lumen.movie.policy.cancel': 'Avbryt',
+  'lumen.movie.policy.requestAnyway': 'Skicka förfrågan ändå',
+  'lumen.movie.policy.title': 'Regler för förfrågningar om strömmat innehåll',
+  'lumen.movie.recommendations': 'Rekommendationer',
+  'lumen.movie.relatedTitles': 'Relaterade titlar',
+  'lumen.movie.similar': 'Liknande filmer',
+  'lumen.movie.theaters': 'På bio {date}',
+  'lumen.music.albumLoadFailure': 'Det gick inte att läsa in albumet',
+  'lumen.music.albums': 'Album',
+  'lumen.music.anyQuality': 'Alla kvaliteter',
+  'lumen.music.anyReleaseType': 'Alla utgivningstyper',
+  'lumen.music.applyFilters': 'Använd musikfilter',
+  'lumen.music.artistLoadFailure': 'Det gick inte att läsa in artisten',
+  'lumen.music.similarArtists': 'Liknande artister',
+  'lumen.music.artistMatch': 'Artistmatchning',
+  'lumen.music.clearExactArtist': 'Ta bort exakt artistfilter',
+  'lumen.music.clearFilters': 'Rensa musikfilter',
+  'lumen.music.clearGenre': 'Ta bort genrefiltret: {genre}',
+  'lumen.music.collectorPicks': 'Samlarnas tips',
+  'lumen.music.discoveryFilters': 'Filter för att upptäcka musik',
+  'lumen.music.durationMinutes': '{duration} min',
+  'lumen.music.eps': 'EP-skivor',
+  'lumen.music.fact.artist': 'Artist',
+  'lumen.music.fact.from': 'Från',
+  'lumen.music.fact.label': 'Skivbolag',
+  'lumen.music.fact.released': 'Utgiven',
+  'lumen.music.fact.type': 'Typ',
+  'lumen.music.filter.artist': 'Artist',
+  'lumen.music.filter.genre': 'Genre',
+  'lumen.music.filter.releasedFrom': 'Utgiven från och med',
+  'lumen.music.filter.releasedThrough': 'Utgiven till och med',
+  'lumen.music.filterByArtist': 'Filtrera musik efter artist',
+  'lumen.music.importPlaylist': 'Importera spellista',
+  'lumen.music.inLibrary': 'Finns i biblioteket',
+  'lumen.music.loadFailureTitle': 'Det gick inte att läsa in musiken',
+  'lumen.music.loadMoreFailure': 'Det gick inte att läsa in fler resultat.',
+  'lumen.music.loading': 'Läser in…',
+  'lumen.music.loadingMore': 'Läser in fler resultat…',
+  'lumen.music.noMatchingArtists': 'Inga matchande artister.',
+  'lumen.music.noReleases': 'Inga utgåvor listade',
+  'lumen.music.showAll': 'Visa alla',
+  'lumen.music.showLess': 'Visa färre',
+  'lumen.music.nothingHere': 'Inget här',
+  'lumen.music.plays': '{count} uppspelningar',
+  'lumen.music.releaseCountMany': '{count} utgåvor',
+  'lumen.music.releaseCountOne': '{count} utgåva',
+  'lumen.music.releaseType.album': 'Album',
+  'lumen.music.releaseType.audio drama': 'Ljuddrama',
+  'lumen.music.releaseType.audiobook': 'Ljudbok',
+  'lumen.music.releaseType.broadcast': 'Sändning',
+  'lumen.music.releaseType.compilation': 'Samling',
+  'lumen.music.releaseType.demo': 'Demo',
+  'lumen.music.releaseType.dj-mix': 'DJ-mix',
+  'lumen.music.releaseType.ep': 'EP',
+  'lumen.music.releaseType.field recording': 'Fältinspelning',
+  'lumen.music.releaseType.interview': 'Intervju',
+  'lumen.music.releaseType.live': 'Live',
+  'lumen.music.releaseType.mixtape/street': 'Mixtape/street',
+  'lumen.music.releaseType.other': 'Övrigt',
+  'lumen.music.releaseType.remix': 'Remix',
+  'lumen.music.releaseType.single': 'Singel',
+  'lumen.music.releaseType.soundtrack': 'Soundtrack',
+  'lumen.music.releaseType.spokenword': 'Talat ord',
+  'lumen.music.releaseTypeHint': 'Prova en annan utgivningstyp.',
+  'lumen.music.releaseTypes': 'Utgivningstyper',
+  'lumen.music.requestAlbum': 'Begär album',
+  'lumen.music.listenOn': 'Lyssna på {server}',
+  'lumen.music.retry': 'Försök igen',
+  'lumen.music.retryArtistLookup': 'Sök efter artisten igen',
+  'lumen.music.searchHint': 'Prova med färre ord eller bara artistnamnet.',
+  'lumen.music.searchPlaceholder': 'Sök efter album och artister…',
+  'lumen.music.showMore': 'Visa mer musik',
+  'lumen.music.sinceYear': 'Sedan {year}',
+  'lumen.music.singles': 'Singlar',
+  'lumen.music.sort': 'Sortera',
+  'lumen.music.sort.leastPlayed': 'Minst spelade',
+  'lumen.music.sort.month': 'Den här månaden',
+  'lumen.music.sort.monthAscending': 'Den här månaden (stigande)',
+  'lumen.music.sort.mostPlayed': 'Mest spelade',
+  'lumen.music.sort.newest': 'Nyast',
+  'lumen.music.sort.oldest': 'Äldst',
+  'lumen.music.sort.recommended': 'Rekommenderat',
+  'lumen.music.sort.recommendedAscending': 'Rekommenderat (stigande)',
+  'lumen.music.sort.week': 'Den här veckan',
+  'lumen.music.sort.weekAscending': 'Den här veckan (stigande)',
+  'lumen.music.sort.year': 'I år',
+  'lumen.music.sort.yearAscending': 'I år (stigande)',
+  'lumen.music.subtitle':
+    'Begär ett album så hamnar det i ditt musikbibliotek.',
+  'lumen.music.title': 'Musik',
+  'lumen.music.oneSong': '1 låt',
+  'lumen.music.playCount': '{count} uppspelningar',
+  'lumen.music.playCount.zero': '{count} lyssningar',
+  'lumen.music.playCount.one': '{count} lyssning',
+  'lumen.music.playCount.two': '{count} lyssningar',
+  'lumen.music.playCount.few': '{count} lyssningar',
+  'lumen.music.playCount.many': '{count} lyssningar',
+  'lumen.music.playCount.other': '{count} lyssningar',
+  'lumen.music.trackCountMany': '{count} spår',
+  'lumen.music.trackCountOne': '{count} spår',
+  'lumen.music.trackRequests': 'Spårförfrågningar',
+  'lumen.music.tracks': 'Spår',
+  'lumen.music.useArtistText': 'Använd artistnamnet som text',
+  'lumen.music.viewDiscography': 'Visa diskografi',
+  'lumen.music.viewArtists': 'Visa artister',
+  'lumen.music.albumArtist': 'Albumartist',
+  'lumen.music.trackArtist': 'Spårartist',
+  'lumen.myMedia.catalogMatches': 'katalogträffar',
+  'lumen.myMedia.couldNotLoad': 'Det gick inte att läsa in {what}',
+  'lumen.myMedia.enableWrites':
+    'Vill du uppdatera visningsstatus från Mina medier?',
+  'lumen.myMedia.enableWritesLink': 'Tillåt ändringar under Länkade konton',
+  'lumen.myMedia.invalidAccounts': 'Ogiltigt svar för länkade konton.',
+  'lumen.myMedia.invalidLibrary': 'Ogiltigt svar för biblioteket.',
+  'lumen.myMedia.manageAccounts': 'Hantera länkade konton',
+  'lumen.myMedia.noLibraries':
+    'Det finns inga bibliotek från någon medieserver.',
+  'lumen.myMedia.noSource':
+    'Länka en medieserver eller ett spårningskonto för att bläddra i ditt bibliotek.',
+  'lumen.myMedia.pages': 'Bibliotekssidor',
+  'lumen.myMedia.scan': 'Skanna biblioteket',
+  'lumen.myMedia.scanFailed':
+    'Det gick inte att skanna biblioteket. Försök igen.',
+  'lumen.myMedia.scanInvalidNext':
+    'Biblioteksskanningen returnerade en ogiltig nästa sida.',
+  'lumen.myMedia.tracking.cancel': 'Avbryt',
+  'lumen.myMedia.tracking.confirmBody':
+    'Vill du uppdatera visningsstatusen för {title} på ditt spårningskonto?',
+  'lumen.myMedia.tracking.confirmFailed':
+    'Det gick inte att bekräfta uppdateringen. Kontrollera ditt konto innan du försöker igen.',
+  'lumen.myMedia.tracking.episode': 'Spåra avsnitt',
+  'lumen.myMedia.tracking.episodeConfirmBody':
+    'Vill du markera {title}, säsong {season}, avsnitt {episode}, som osedd?',
+  'lumen.myMedia.tracking.episodeConfirmTitle': 'Markera avsnittet som osedd?',
+  'lumen.myMedia.tracking.episodesWatched': 'Sedda avsnitt',
+  'lumen.myMedia.tracking.individualEpisodes': 'Spåra enskilda avsnitt',
+  'lumen.myMedia.tracking.invalidEpisodes': 'Ogiltigt svar för avsnitten.',
+  'lumen.myMedia.tracking.invalidSeasons': 'Ogiltigt svar med säsongsdata.',
+  'lumen.myMedia.tracking.invalidStatus':
+    'Ogiltigt svar från leverantören om visningsstatus.',
+  'lumen.myMedia.tracking.loadingEpisodes': 'Läser in avsnitt…',
+  'lumen.myMedia.tracking.loadingSeasons': 'Läser in säsonger…',
+  'lumen.myMedia.tracking.loadingStatus':
+    'Läser in avsnittets visningsstatus från leverantören…',
+  'lumen.myMedia.tracking.markEpisodeUnwatched': 'Markera avsnittet som osett',
+  'lumen.myMedia.tracking.markEpisodeWatched': 'Markera avsnittet som sett',
+  'lumen.myMedia.tracking.markUnwatched': 'Markera som osett',
+  'lumen.myMedia.tracking.markWatched': 'Markera som sett',
+  'lumen.myMedia.tracking.noEpisodes': 'Inga avsnitt finns tillgängliga.',
+  'lumen.myMedia.tracking.noSeasons': 'Inga säsonger finns tillgängliga.',
+  'lumen.myMedia.tracking.notConfirmed':
+    'Leverantören bekräftade inte uppdateringen. Kontrollera ditt konto innan du försöker igen.',
+  'lumen.myMedia.tracking.pending':
+    'Leverantören bearbetar fortfarande uppdateringen. Kontrollera ditt konto innan du försöker igen.',
+  'lumen.myMedia.tracking.providerEpisodeStatus':
+    'avsnittets visningsstatus hos leverantören',
+  'lumen.myMedia.tracking.rating': 'Betyg (0–10)',
+  'lumen.myMedia.tracking.rejected':
+    'Uppdateringen av visningsloggen avvisades.',
+  'lumen.myMedia.tracking.saveProgress': 'Spara visningsförlopp',
+  'lumen.myMedia.tracking.saveRating': 'Spara betyg',
+  'lumen.myMedia.tracking.season': 'Säsong att följa',
+  'lumen.myMedia.tracking.seasonEpisodes': 'säsongens avsnitt',
+  'lumen.myMedia.tracking.seriesSeasons': 'seriens säsonger',
+  'lumen.myMedia.tracking.unavailable': 'Visningsstatus är inte tillgänglig.',
+  'lumen.myMedia.tracking.unwatched': 'Markerat som osett hos leverantören.',
+  'lumen.myMedia.tracking.unwatchedConfirmTitle': 'Markera som osett?',
+  'lumen.myMedia.tracking.update': 'Uppdatera visningsloggen',
+  'lumen.myMedia.tracking.updated':
+    'Visningsloggen hos leverantören har uppdaterats.',
+  'lumen.myMedia.tracking.watched': 'Markerat som sett hos leverantören.',
+  'lumen.myMedia.tracking.watchedConfirmTitle': 'Markera som sett?',
+  'lumen.myMedia.yourLibrary': 'ditt bibliotek',
+  'lumen.nav.administration': 'Administration',
+  'lumen.nav.comicsManga': 'Serier/manga',
+  'lumen.nav.games': 'Spel',
+  'lumen.manageVideo.open': 'Hantera',
+  'lumen.manageVideo.title': 'Hantera {title}',
+  'lumen.manageVideo.notAvailable': 'Inte tillgänglig',
+  'lumen.manageVideo.mediaFormat': 'Media och format',
+  'lumen.manageVideo.movie': 'Film',
+  'lumen.manageVideo.series': 'Serie',
+  'lumen.manageVideo.releaseDate': 'Premiärdatum',
+  'lumen.manageVideo.runtime': 'Speltid',
+  'lumen.manageVideo.genres': 'Genrer',
+  'lumen.manageVideo.director': 'Regissör',
+  'lumen.manageVideo.creator': 'Skapare',
+  'lumen.manageVideo.studio': 'Studio',
+  'lumen.manageVideo.network': 'TV-bolag',
+  'lumen.manageVideo.titleDetails': 'Titeldetaljer',
+  'lumen.manageVideo.pending': 'Efterfrågad',
+  'lumen.manageVideo.processing': 'Bearbetas',
+  'lumen.manageVideo.partial': 'Delvis tillgänglig',
+  'lumen.manageVideo.available': 'Tillgänglig',
+  'lumen.manageVideo.blocklisted': 'Blocklistad',
+  'lumen.manageVideo.unknown': 'Okänd',
+  'lumen.manageVideo.waitingApproval': 'Väntar på godkännande',
+  'lumen.manageVideo.approved': 'Godkänd',
+  'lumen.manageVideo.declined': 'Avslagen',
+  'lumen.manageVideo.failed': 'Misslyckades',
+  'lumen.manageVideo.completed': 'Slutförd',
+  'lumen.manageVideo.availability': 'Tillgänglighet',
+  'lumen.manageVideo.requests': 'Förfrågningar',
+  'lumen.manageVideo.noRequests':
+    'Inga förfrågningar är kopplade till den här titeln.',
+  'lumen.manageVideo.unknownUser': 'Okänd användare',
+  'lumen.manageVideo.openRequests': 'Öppna matchande förfrågningar',
+  'lumen.manageVideo.downloads': 'Nedladdningar',
+  'lumen.manageVideo.episodeDownloadTitle':
+    '{title}: Säsong {seasonNumber}, avsnitt {episodeNumber}',
+  'lumen.manageVideo.services': 'Tjänster',
+  'lumen.manageVideo.openService': 'Öppna i {service}',
+  'lumen.manageVideo.library': 'Verifierat bibliotek',
+  'lumen.manageVideo.libraryFailed':
+    'Det gick inte att verifiera alla bibliotekstjänster.',
+  'lumen.manageVideo.libraryLoading':
+    'Kontrollerar konfigurerade bibliotekstjänster…',
+  'lumen.manageVideo.retry': 'Försök igen',
+  'lumen.manageVideo.copyCount': '{count} verifierade bibliotekskopior',
+  'lumen.manageVideo.noCopies': 'Inga verifierade bibliotekskopior hittades.',
+  'lumen.manageVideo.deleteFromLibrary': 'Ta bort från biblioteket',
+  'lumen.manageVideo.clearStale':
+    'Rensa inaktuell tillgänglighet för {quality}',
+  'lumen.manageVideo.confirmRemoveTitle': 'Ta bort från biblioteket?',
+  'lumen.manageVideo.confirmRemoveBody':
+    'De verifierade kopiorna nedan tas bort permanent, inklusive deras filer. Det går inte att ångra.',
+  'lumen.manageVideo.confirmClearTitle': 'Rensa inaktuell tillgänglighet?',
+  'lumen.manageVideo.confirmClearBody':
+    'Det här återställer bara den tillgänglighetsstatus som har bekräftats vara inaktuell. Inga mediefiler eller förfrågningar tas bort.',
+  'lumen.manageVideo.clearQuality':
+    'Rensa tillgängligheten för {title} i {quality}?',
+  'lumen.manageVideo.delete': 'Ta bort verifierade kopior',
+  'lumen.manageVideo.clear': 'Rensa tillgänglighet',
+  'lumen.manageVideo.cancel': 'Avbryt',
+  'lumen.manageVideo.working': 'Arbetar…',
+  'lumen.manageVideo.planChanged':
+    'Bibliotekets verifierade status har ändrats. Uppdatera planen och granska den igen.',
+  'lumen.manageVideo.actionFailed':
+    'Åtgärden misslyckades. Uppdatera biblioteksplanen och försök igen.',
+  'lumen.manageVideo.deleteRequest': 'Ta bort förfrågan',
+  'lumen.manageVideo.deleteRequestAction': 'Ta bort förfrågan #{id}',
+  'lumen.manageVideo.confirmDeleteRequestTitle': 'Ta bort förfrågan?',
+  'lumen.manageVideo.confirmDeleteRequestBody':
+    'Den valda förfrågan och dess historik tas bort. Pågående hämtning kan avbrytas. Det går inte att ångra.',
+  'lumen.manageVideo.deleteRequestFailed':
+    'Det gick inte att ta bort förfrågan. Uppdatera och försök igen.',
+  'lumen.manageVideo.playbackHistory': 'Uppspelningshistorik',
+  'lumen.manageVideo.past7Days': 'Senaste 7 dagarna',
+  'lumen.manageVideo.past30Days': 'Senaste 30 dagarna',
+  'lumen.manageVideo.allTime': 'Hela perioden',
+  'lumen.manageVideo.playCount': '{count} uppspelningar',
+  'lumen.manageVideo.playCount.zero': '{count} uppspelningar',
+  'lumen.manageVideo.playCount.one': '{count} uppspelning',
+  'lumen.manageVideo.playCount.two': '{count} uppspelningar',
+  'lumen.manageVideo.playCount.few': '{count} uppspelningar',
+  'lumen.manageVideo.playCount.many': '{count} uppspelningar',
+  'lumen.manageVideo.playCount.other': '{count} uppspelningar',
+  'lumen.manageVideo.playedBy': 'Spelad av',
+  'lumen.manageVideo.playbackHours': '{hours} timmars uppspelning',
+  'lumen.manageVideo.jellystatActivity': 'Visningsaktivitet i Jellystat',
+  'lumen.manageVideo.openTautulli': 'Öppna i Tautulli',
+  'lumen.manageVideo.close': 'Stäng',
+  'lumen.manageVideo.blocklist': 'Blocklista',
+  'lumen.manageVideo.issues': 'Ärenden',
+  'lumen.manageVideo.noIssues': 'Det finns inga ärenden för den här titeln.',
+  'lumen.manageVideo.openIssue': 'Öppet',
+  'lumen.manageVideo.resolved': 'Löst',
+  'lumen.manageVideo.issueLink': 'Ärende #{id} · {status}',
+  'lumen.manageVideo.closeIssues': 'Stäng öppna ärenden',
+  'lumen.manageVideo.deleteIssues': 'Ta bort alla ärenden',
+  'lumen.manageVideo.closeIssuesConfirm': 'Stänga öppna ärenden?',
+  'lumen.manageVideo.deleteIssuesConfirm': 'Ta bort alla ärenden?',
+  'lumen.manageVideo.closeIssuesBody':
+    'Öppna ärenden för den här titeln markeras som lösta och deras historik sparas.',
+  'lumen.manageVideo.deleteIssuesBody':
+    'Alla ärenden och kommentarer för den här titeln tas bort permanent.',
+  'lumen.manageVideo.issueActionFailed':
+    'Vissa ärenden kan redan ha ändrats. Uppdatera titelns sida och granska de återstående ärendena.',
+  'lumen.manageVideo.issuesClosed': 'Öppna ärenden har markerats som lösta.',
+  'lumen.manageVideo.issuesDeleted': 'Alla ärenden har tagits bort.',
+  'lumen.nav.lumenSettings': 'Medlemsupplevelse',
+  'lumen.nav.more': 'Mer',
+  'lumen.nav.pendingRequests': 'Väntande förfrågningar: {count}',
+  'lumen.nav.openIssues': 'Öppna ärenden: {count}',
+  'lumen.nav.unreadFollowUpdates': 'Olästa uppdateringar: {count}',
+  'lumen.nav.aboutVersionStatus': 'Om SeerrNG: {status}',
+  'lumen.nav.stableBuild': 'SeerrNG Stable',
+  'lumen.nav.mainBuild': 'SeerrNG Main',
+  'lumen.nav.localBuild': 'Lokalt bygge',
+  'lumen.nav.updateAvailable': 'Uppdatering tillgänglig',
+  'lumen.nav.versionCheckUnavailable':
+    'Det går inte att söka efter uppdateringar',
+  'lumen.nav.versionOutOfDate': 'Inaktuell version',
+  'lumen.nav.oneCommitBehind': '1 ändring efter',
+  'lumen.nav.commitsBehind': '{count} ändringar efter',
+  'lumen.nav.seerrAdministration': 'Administration',
+  'lumen.nav.signedIn': 'Inloggad',
+  'lumen.notifications.accountSettings': 'Kontoinställningar',
+  'lumen.notifications.addPublicKey':
+    'Lägg till en publik nyckel för att kryptera e-postaviseringar.',
+  'lumen.notifications.allowBrowserNotifications':
+    'Tillåt aviseringar i webbläsaren för att registrera den här enheten.',
+  'lumen.notifications.browserDeviceName': 'Webbläsarenhet',
+  'lumen.notifications.browserDeviceRemoved':
+    'Webbläsarenheten har tagits bort.',
+  'lumen.notifications.browserPushDisabled':
+    'Registrering för pushaviseringar i webbläsaren är inaktiverad. Kontrollera dina aviseringsinställningar.',
+  'lumen.notifications.browserRegisterFailure':
+    'Det gick inte att registrera webbläsaren. Försök igen.',
+  'lumen.notifications.browserRegistered':
+    'Den här webbläsaren är registrerad.',
+  'lumen.notifications.browserRegistrationRequirements':
+    'För att registrera webbläsaren krävs en kompatibel webbläsare och en säker anslutning.',
+  'lumen.notifications.browserRemoveFailure':
+    'Det gick inte att ta bort webbläsarenheten. Försök igen.',
+  'lumen.notifications.chooseEvents':
+    'Välj vilka händelser som ska utlösa aviseringar.',
+  'lumen.notifications.confirmPublicKeyFailure':
+    'Det gick inte att bekräfta den sparade nyckeln. Läs in inställningarna igen och försök på nytt.',
+  'lumen.notifications.confirmRemoveKey': 'Bekräfta borttagning av nyckeln',
+  'lumen.notifications.confirmRemovePublicKey':
+    'Vill du ta bort nyckeln och stänga av OpenPGP-kryptering för dina aviseringar?',
+  'lumen.notifications.disableThisBrowser': 'Inaktivera den här webbläsaren',
+  'lumen.notifications.discordIdLimit':
+    'Ange högst tio giltiga Discord-användar-ID:n, ett per rad.',
+  'lumen.notifications.discordIdRequired':
+    'Ange minst ett Discord-användar-ID för att få omnämnanden.',
+  'lumen.notifications.discordIdTip':
+    'Ange ett användar-ID per rad. Servern styr vilka händelser som kan utlösa omnämnanden.',
+  'lumen.notifications.emailDisabled':
+    'E-postaviseringar är inaktiverade på den här servern.',
+  'lumen.notifications.keepKey': 'Behåll nyckeln',
+  'lumen.notifications.keepPushbulletToken':
+    'En åtkomsttoken är konfigurerad. Lämna fältet för ny token tomt om du vill behålla den.',
+  'lumen.notifications.keepPushoverCredentials':
+    'Lämna fälten för autentiseringsuppgifter tomma om du vill behålla de befintliga uppgifterna.',
+  'lumen.notifications.loadFailure':
+    'Det gick inte att läsa in aviseringsinställningarna.',
+  'lumen.notifications.loading': 'Läser in aviseringsinställningar…',
+  'lumen.notifications.loadingBrowserDevices': 'Läser in webbläsarenheter…',
+  'lumen.notifications.openBot': 'Öppna @{bot}',
+  'lumen.notifications.optionalForumTopic': 'Valfritt för forumämnen.',
+  'lumen.notifications.publicKeyConfigured':
+    'En offentlig nyckel är konfigurerad för e-postaviseringar.',
+  'lumen.notifications.publicKeyRemoved':
+    'Den offentliga nyckeln har tagits bort.',
+  'lumen.notifications.publicKeySaveFailure':
+    'Det gick inte att spara den offentliga nyckeln. Försök igen.',
+  'lumen.notifications.publicKeySaved': 'Den offentliga nyckeln har sparats.',
+  'lumen.notifications.pushoverSounds': 'Pushover-ljud',
+  'lumen.notifications.registerThisBrowser': 'Registrera den här webbläsaren',
+  'lumen.notifications.registeredAt': 'Registrerad {date}',
+  'lumen.notifications.removeBrowserBody':
+    '{device} kommer inte längre att få pushaviseringar från SeerrNG.',
+  'lumen.notifications.removeBrowserTitle':
+    'Vill du ta bort den här webbläsarenheten?',
+  'lumen.notifications.removePublicKey': 'Ta bort offentlig nyckel',
+  'lumen.notifications.removePushbulletToken':
+    'Ta bort token och stäng av Pushbullet-händelser',
+  'lumen.notifications.removePushoverCredentials':
+    'Ta bort autentiseringsuppgifter och stäng av Pushover-händelser',
+  'lumen.notifications.replacementAccessToken': 'Ny åtkomsttoken',
+  'lumen.notifications.replacementApplicationToken': 'Ny applikationstoken',
+  'lumen.notifications.replacementPublicKey': 'Ny offentlig OpenPGP-nyckel',
+  'lumen.notifications.replacementUserKey': 'Ny användar- eller gruppnyckel',
+  'lumen.notifications.saveDiscord': 'Spara Discord-inställningar',
+  'lumen.notifications.savePreferences': 'Spara inställningar för {label}',
+  'lumen.notifications.savePublicKey': 'Spara publik nyckel',
+  'lumen.notifications.savePushbullet': 'Spara Pushbullet-inställningar',
+  'lumen.notifications.savePushover': 'Spara Pushover-inställningar',
+  'lumen.notifications.saveTelegram': 'Spara Telegram-inställningar',
+  'lumen.notifications.saving': 'Sparar…',
+  'lumen.notifications.telegramEvents':
+    'Välj vilka händelser som ska skickas till Telegram.',
+  'lumen.notifications.telegramStartChat':
+    'Starta en chatt med den konfigurerade Telegram-botten innan du aktiverar aviseringar.',
+  'lumen.notifications.thisBrowser': 'Den här webbläsaren',
+  'lumen.notifications.validationPushoverCredentials':
+    'Ange en applikationstoken på 30 tecken och en användar- eller gruppnyckel för att aktivera händelser i Pushover.',
+  'lumen.override.cancel': 'Avbryt',
+  'lumen.override.choice.languageProfileId': 'Språkprofil',
+  'lumen.override.choice.profileId': 'Kvalitetsprofil',
+  'lumen.override.choice.rootFolder': 'Rotmapp',
+  'lumen.override.chooseAddRemove': 'Välj om du vill lägga till eller ta bort',
+  'lumen.override.chooseService': 'Välj en tjänst',
+  'lumen.override.conditionHelp':
+    'Alla ifyllda villkor måste uppfyllas. Använd kommatecken för att skilja flera värden åt.',
+  'lumen.override.delete': 'Ta bort regel',
+  'lumen.override.deleteBody':
+    'Regeln kommer inte längre att tillämpas på nya förfrågningar.',
+  'lumen.override.deleteFailed':
+    'Det gick inte att ta bort undantagsregeln för förfrågningar.',
+  'lumen.override.deleteConfirmFailure':
+    'Servern bekräftade inte att regeln togs bort. Låt dialogrutan vara öppen och försök igen.',
+  'lumen.override.deleteTitle': 'Ta bort undantagsregel',
+  'lumen.override.destinationChoices': 'målalternativ',
+  'lumen.override.destinationLoadError':
+    'Det gick inte att läsa in målalternativen',
+  'lumen.override.edit': 'Redigera regel',
+  'lumen.override.editRuleId': 'Redigera regel {id}',
+  'lumen.override.empty':
+    'Inga undantagsregler för förfrågningar har konfigurerats.',
+  'lumen.override.field.genre': 'Genrer',
+  'lumen.override.field.keywords': 'Nyckelord',
+  'lumen.override.field.language': 'Språk',
+  'lumen.override.field.languageProfileId': 'Språkprofilens ID',
+  'lumen.override.field.productionCountries': 'Produktionsländer',
+  'lumen.override.field.profileId': 'Kvalitetsprofilens ID',
+  'lumen.override.field.rootFolder': 'Rotmapp',
+  'lumen.override.field.tags': 'Tagg-ID:n',
+  'lumen.override.field.users': 'Användar-ID:n',
+  'lumen.override.findConditions': 'Sök villkor efter namn',
+  'lumen.override.findKeywords': 'Sök efter nyckelord',
+  'lumen.override.findUsers': 'Hitta användare',
+  'lumen.override.genre': 'Genre',
+  'lumen.override.language': 'Språk',
+  'lumen.override.languageCodes': 'Språkkoder',
+  'lumen.override.loading': 'Läser in åsidosättningsregler för förfrågningar…',
+  'lumen.override.lookupLoadError': 'Det gick inte att läsa in {what}',
+  'lumen.override.newRule': 'Ny åsidosättningsregel',
+  'lumen.override.previousService': 'Tidigare vald tjänst',
+  'lumen.override.productionCountries': 'produktionsländer',
+  'lumen.override.productionCountry': 'Produktionsland',
+  'lumen.override.productionCountryCodes': 'Landskoder för produktionsländer',
+  'lumen.override.requiredConditionSetting':
+    'Ange minst ett villkor och en inställning att åsidosätta.',
+  'lumen.override.retry': 'Försök igen',
+  'lumen.override.ruleTitle': '{service} · Regel {id}',
+  'lumen.override.rules': 'åsidosättningsregler för förfrågningar',
+  'lumen.override.rulesLoadError':
+    'Det gick inte att läsa in åsidosättningsreglerna för förfrågningar',
+  'lumen.override.saveFailed':
+    'Det gick inte att spara åsidosättningsregeln för förfrågningar.',
+  'lumen.override.saveConfirmFailure':
+    'Servern bekräftade inte att regeln sparades. Låt formuläret vara öppet och försök igen.',
+  'lumen.override.saveRule': 'Spara regel',
+  'lumen.override.savedValue': 'Sparat värde ({value})',
+  'lumen.override.searchKeywords': 'Sök efter nyckelord',
+  'lumen.override.searchUsers': 'Sök efter användare',
+  'lumen.override.selected': 'valda',
+  'lumen.override.service': 'Tjänst',
+  'lumen.override.service.lidarr': 'Lidarr',
+  'lumen.override.service.radarr': 'Radarr',
+  'lumen.override.service.readarr': 'Bookshelf',
+  'lumen.override.service.sonarr': 'Sonarr',
+  'lumen.override.serviceDefault': 'Använd tjänstens standardvärde',
+  'lumen.override.serviceLoadError':
+    'Det gick inte att läsa in {service}-tjänsterna',
+  'lumen.override.serviceNames': 'Namn på {service}-tjänster',
+  'lumen.override.serviceTags': 'Tjänsttaggar',
+  'lumen.override.services': '{service}-tjänster',
+  'lumen.override.title': 'Åsidosättningsregler för förfrågningar',
+  'lumen.override.tmdbGenreIds': 'TMDB:s genre-ID:n',
+  'lumen.override.tmdbKeywordIds': 'TMDB:s nyckelords-ID:n',
+  'lumen.override.user': 'Användare',
+  'lumen.permission.manageSettings': 'Hantera inställningar',
+  'lumen.permission.vote': 'Rösta',
+  'lumen.playlist.backToMusic': 'Tillbaka till musik',
+  'lumen.playlist.connect': 'Anslut Spotify',
+  'lumen.playlist.connectFailure': 'Det gick inte att ansluta Spotify.',
+  'lumen.playlist.connected': 'Spotify har anslutits.',
+  'lumen.playlist.disconnect': 'Koppla från Spotify',
+  'lumen.playlist.disconnectFailure': 'Det gick inte att koppla från Spotify.',
+  'lumen.playlist.disconnected': 'Spotify har kopplats från.',
+  'lumen.playlist.match.ambiguous': 'Osäker matchning',
+  'lumen.playlist.match.matched': 'Matchad',
+  'lumen.playlist.match.unmatched': 'Ingen matchning',
+  'lumen.playlist.noMatches': 'Det finns inga matchningar att granska.',
+  'lumen.playlist.preview': 'Förhandsvisa matchningar',
+  'lumen.playlist.reconnect': 'Anslut Spotify igen',
+  'lumen.playlist.requestAlbum': 'Begär album',
+  'lumen.playlist.requestFailure': 'Det gick inte att skicka förfrågan.',
+  'lumen.playlist.requestSelected': 'Begär valda ({count})',
+  'lumen.playlist.requestTrack': 'Begär låt',
+  'lumen.playlist.requested': 'Begärd',
+  'lumen.playlist.resolveFailure': 'Det gick inte att hitta spellistan.',
+  'lumen.playlist.sourceCount': '{count} låtar i den ursprungliga spellistan',
+  'lumen.playlist.title': 'Importera spellista',
+  'lumen.playlist.trackRequests': 'Låtförfrågningar',
+  'lumen.playlist.urlLabel': 'Länk till spellista på Spotify eller YouTube',
+  'lumen.providerDiscovery.accessHelp':
+    'Kontrollera att tjänsten är aktiverad och länkad till ditt konto.',
+  'lumen.providerDiscovery.discover': 'Upptäck',
+  'lumen.providerDiscovery.exploreFranchise': 'Utforska franchisen',
+  'lumen.providerDiscovery.feed': 'Tjänstens flöde',
+  'lumen.providerDiscovery.feed.anilistLibrary': 'Bibliotek på AniList',
+  'lumen.providerDiscovery.feed.anilistNextSeason': 'Nästa säsong på AniList',
+  'lumen.providerDiscovery.feed.anilistPopular': 'Populärt på AniList',
+  'lumen.providerDiscovery.feed.anilistTop': 'Högst betyg på AniList',
+  'lumen.providerDiscovery.feed.anilistTrending': 'Trendar på AniList',
+  'lumen.providerDiscovery.feed.mdblistPublicList':
+    'Offentlig lista på MDBList',
+  'lumen.providerDiscovery.feed.traktHistory': 'Visningshistorik på Trakt',
+  'lumen.providerDiscovery.feed.traktMovieRecommendations':
+    'Filmrekommendationer från Trakt',
+  'lumen.providerDiscovery.feed.traktSeriesRecommendations':
+    'Serierekommendationer från Trakt',
+  'lumen.providerDiscovery.feed.traktWatchlist': 'Bevakningslista på Trakt',
+  'lumen.providerDiscovery.linkedAccounts': 'Länkade konton',
+  'lumen.providerDiscovery.listReference': 'Referens till MDBList-lista',
+  'lumen.providerDiscovery.loading': 'Läser in flödet…',
+  'lumen.providerDiscovery.match.curated': 'Handplockad matchning',
+  'lumen.providerDiscovery.match.externalId': 'Matchad via katalog-ID',
+  'lumen.providerDiscovery.match.personal': 'Personlig matchning',
+  'lumen.providerDiscovery.movie': 'Film',
+  'lumen.providerDiscovery.nextPage': 'Nästa sida',
+  'lumen.providerDiscovery.noCatalogueMatch': 'Ingen matchning i katalogen',
+  'lumen.providerDiscovery.noStableId':
+    'Den här titeln saknar ett stabilt leverantörs-ID, så matchningen kan inte sparas.',
+  'lumen.providerDiscovery.noTitles': 'Det finns inga titlar på den här sidan.',
+  'lumen.providerDiscovery.noUnmatchedTitles':
+    'Det finns inga omatchade titlar på den här sidan.',
+  'lumen.providerDiscovery.openList': 'Öppna listan',
+  'lumen.providerDiscovery.pageNumber': 'Sida {page}',
+  'lumen.providerDiscovery.pages': 'Sidor i leverantörsflödet',
+  'lumen.providerDiscovery.previousPage': 'Föregående sida',
+  'lumen.providerDiscovery.reconnectProvider': 'Återanslut leverantören',
+  'lumen.providerDiscovery.retryCountdown':
+    'Försök igen om {seconds} sekunder.',
+  'lumen.providerDiscovery.series': 'Serier',
+  'lumen.providerDiscovery.title': 'Upptäck hos leverantörer',
+  'lumen.providerDiscovery.unmatchedMany':
+    '{count} omatchade titlar på den här sidan',
+  'lumen.providerDiscovery.unmatchedOne':
+    '{count} omatchad titel på den här sidan',
+  'lumen.providerDiscovery.unmatchedOnly': 'Bara omatchade',
+  'lumen.providerDiscovery.what': 'leverantörsflöde',
+  'lumen.providerFailure.reconnect': 'Återanslut leverantören',
+  'lumen.providerFailure.retryCountdown': 'Försök igen om {seconds} sekunder.',
+  'lumen.recordings.active': 'Aktiva',
+  'lumen.recordings.allStatuses': 'Alla statusar',
+  'lumen.recordings.checking': 'Kontrollerar direktsänd tv…',
+  'lumen.recordings.countSummary':
+    '{completed} inspelade · {failed} misslyckade',
+  'lumen.recordings.emptyView': 'Inga inspelningar matchar den här vyn.',
+  'lumen.recordings.followUpdateFailed':
+    'Det gick inte att uppdatera om du följer laget.',
+  'lumen.recordings.keep': 'Fortsätt spela in',
+  'lumen.recordings.liveTvStatus': 'Status för direktsänd tv',
+  'lumen.recordings.loading': 'Läser in inspelningar…',
+  'lumen.recordings.statusLoadError':
+    'Det gick inte att läsa in status för direktsänd tv.',
+  'lumen.recordings.loadingSchedules': 'Läser in lagens spelscheman…',
+  'lumen.recordings.loadingTeams': 'Läser in lag du följer…',
+  'lumen.recordings.maxFollowedTeams': 'Du kan följa upp till 20 lag.',
+  'lumen.recordings.refresh': 'Uppdatera inspelningar',
+  'lumen.recordings.scope': 'Omfattning',
+  'lumen.recordings.statusFilter': 'Statusfilter',
+  'lumen.recordings.teamSchedules': 'lagens spelscheman',
+  'lumen.recordings.updated': 'Inspelningen har uppdaterats.',
+  'lumen.relatedVideo.backToDetails': 'Tillbaka till detaljerna',
+  'lumen.relatedVideo.empty': 'Inga titlar hittades',
+  'lumen.relatedVideo.recommendations': 'Rekommendationer',
+  'lumen.relatedVideo.similarMovies': 'Liknande filmer',
+  'lumen.relatedVideo.similarSeries': 'Liknande serier',
+  'lumen.relatedVideo.what': 'relaterade titlar',
+  'lumen.requestHistory.attempt': 'Försök {count}',
+  'lumen.requestHistory.audiobook': 'Ljudbok',
+  'lumen.requestHistory.changeRequest': 'Ändra',
+  'lumen.requestHistory.currentStatus': 'Aktuell status: {status}',
+  'lumen.requestHistory.downloadedSize':
+    '{complete} av {total} har laddats ner',
+  'lumen.requestHistory.ebook': 'E-bok',
+  'lumen.requestHistory.episodes': 'Avsnitt {episodes}',
+  'lumen.requestHistory.estimatedCompletion': 'Beräknas vara klart',
+  'lumen.requestHistory.findDownloadFiles': 'Hitta nedladdningsfiler',
+  'lumen.requestHistory.importPending': 'väntar på import',
+  'lumen.requestHistory.invalid': 'Ogiltigt svar för förfrågningshistoriken.',
+  'lumen.requestHistory.item': 'förfrågningshistorik',
+  'lumen.requestHistory.loading': 'Laddar förfrågningshistorik…',
+  'lumen.requestHistory.mediaRemoveFailed':
+    'Det gick inte att ta bort kopian från tjänsten.',
+  'lumen.requestHistory.mediaRemoved':
+    'Kopian togs bort från tjänsten. Förfrågningshistoriken sparades.',
+  'lumen.requestHistory.nextAttempt': 'Nästa försök',
+  'lumen.requestHistory.noHistory':
+    'Ingen historik har registrerats för den här förfrågan.',
+  'lumen.requestHistory.ofAttempts': 'av {count}',
+  'lumen.requestHistory.openTitle': 'Öppna titeln',
+  'lumen.requestHistory.overQuota': 'Kvoten överskriden',
+  'lumen.requestHistory.refresh': 'Uppdatera status',
+  'lumen.requestHistory.removeManagedCopy': 'Ta bort från tjänsten',
+  'lumen.requestHistory.removeRequest': 'Ta bort',
+  'lumen.requestHistory.requestNumber': 'Förfrågan #{id}',
+  'lumen.requestHistory.requestedSeasons': 'Efterfrågade säsonger',
+  'lumen.requestHistory.showingLatest':
+    'Visar de {shown} senaste av {total} händelser.',
+  'lumen.requestHistory.unknown': 'Okänd',
+  'lumen.requestHistory.unknownTitle': 'det här objektet',
+  'lumen.requestLimits.adult': 'Vuxeninnehåll',
+  'lumen.requestLimits.book': 'Böcker',
+  'lumen.requestLimits.comic': 'Tecknade serier',
+  'lumen.requestLimits.loadError':
+    'Det gick inte att läsa in förfrågningsgränserna',
+  'lumen.requestLimits.loading': 'Laddar förfrågningsgränser…',
+  'lumen.requestLimits.lower': 'förfrågningsgränser',
+  'lumen.requestLimits.magazine': 'Tidskrifter',
+  'lumen.requestLimits.movie': 'Filmer',
+  'lumen.requestLimits.music': 'Musik',
+  'lumen.requestLimits.noLimit': 'Ingen gräns',
+  'lumen.requestLimits.period': 'Var {count}:e dag',
+  'lumen.requestLimits.remaining': 'av {count} kvar',
+  'lumen.requestLimits.software': 'Programvara',
+  'lumen.requestLimits.title': 'Gränser för förfrågningar',
+  'lumen.requestLimits.tv': 'Säsonger',
+  'lumen.requestMapping.cancel': 'Avbryt',
+  'lumen.requestMapping.chooseSeason': 'Välj säsong',
+  'lumen.requestMapping.chooseSeries': 'Välj en serie i Sonarr',
+  'lumen.requestMapping.explanation':
+    'Matcha varje efterfrågad TMDB-säsong med motsvarande säsong i TVDB eller i den valda Sonarr-ordningen.',
+  'lumen.requestMapping.lookupFailed':
+    'Det gick inte att läsa in matchande serier från Sonarr.',
+  'lumen.requestMapping.noSeries':
+    'Ingen matchande serie hittades i Sonarr för den här förfrågan.',
+  'lumen.requestMapping.numberedSeason': 'Säsong {season}',
+  'lumen.requestMapping.open': 'Matcha säsonger',
+  'lumen.requestMapping.order': 'Sonarr-ordning',
+  'lumen.requestMapping.saveFailed':
+    'Det gick inte att spara matchningen eller försöka skicka förfrågan igen.',
+  'lumen.requestMapping.seasonsFailed':
+    'Det gick inte att verifiera säsongslistan i TVDB.',
+  'lumen.requestMapping.series': 'Serie i Sonarr',
+  'lumen.requestMapping.specials': 'Säsong 0 (specialavsnitt)',
+  'lumen.requestMapping.submit': 'Matcha säsonger och försök igen',
+  'lumen.requestMapping.success':
+    'Säsongsmatchningen sparades och förfrågan skickades på nytt.',
+  'lumen.requestMapping.title': 'Matcha tv-säsonger',
+  'lumen.requestMapping.tmdbSeason': 'TMDB S{season}',
+  'lumen.requestMapping.tmdbSeasonAccessible': 'TMDB-säsong {season}',
+  'lumen.requestService.approvalConfirmFailed':
+    'Det gick inte att bekräfta att ljudboksförfrågan uppdaterades. Kontrollera statusen innan du försöker igen.',
+  'lumen.requestService.approvalFailed':
+    'Det gick inte att uppdatera ljudboksförfrågan.',
+  'lumen.requestService.approvalLoadError':
+    'Det gick inte att läsa in ljudboksförfrågningar för godkännande',
+  'lumen.requestService.approvalWhat': 'ljudboksförfrågningar för godkännande',
+  'lumen.requestService.approvals':
+    'Ljudboksförfrågningar som väntar på godkännande',
+  'lumen.requestService.approve': 'Godkänn',
+  'lumen.requestService.approveTitle': 'Godkänn {title}',
+  'lumen.requestService.checkApprovalTitle': 'Kontrollera status för {title}',
+  'lumen.requestService.checkStatus': 'Kontrollera status',
+  'lumen.requestService.available': 'tillgänglig',
+  'lumen.requestService.credentialsRequired':
+    'För att aktivera anslutningen krävs ett värdnamn och {credential}.',
+  'lumen.requestService.dashboard': 'Översikt över hämtningar',
+  'lumen.requestService.dashboard.activeDownloads': 'Aktiva nedladdningar',
+  'lumen.requestService.dashboard.metrics': 'Nyckeltal',
+  'lumen.requestService.dashboard.recentRequests': 'Senaste förfrågningar',
+  'lumen.requestService.dashboardLoadError':
+    'Det gick inte att läsa in översikten för medieanskaffning',
+  'lumen.requestService.dashboardWhat': 'översikten för medieanskaffning',
+  'lumen.requestService.deny': 'Avslå',
+  'lumen.requestService.denyTitle': 'Avslå {title}',
+  'lumen.requestService.discard': 'Förkasta ändringar',
+  'lumen.requestService.enableRequests': 'Aktivera förfrågningar via {name}',
+  'lumen.requestService.feature.libraryHealth': 'Albumkorrigeringar',
+  'lumen.requestService.feature.songId': 'SongID',
+  'lumen.requestService.feature.wishlist': 'Låtförfrågningar',
+  'lumen.requestService.field.baseUrl': 'Bas-URL',
+  'lumen.requestService.field.hostname': 'Värdnamn eller IP-adress',
+  'lumen.requestService.field.searchFilter': 'Sökfilter',
+  'lumen.requestService.https': 'Använd HTTPS',
+  'lumen.requestService.loading': 'Läser in inställningarna för {name}…',
+  'lumen.requestService.loadingApprovals': 'Läser in ljudboksförfrågningar…',
+  'lumen.requestService.loadingDashboard':
+    'Läser in översikten för medieanskaffning…',
+  'lumen.requestService.noApprovals':
+    'Inga ljudboksförfrågningar väntar på godkännande.',
+  'lumen.requestService.port': 'Port',
+  'lumen.requestService.readmeConnected': 'Ansluten till ReadMeABook.',
+  'lumen.requestService.readmeConnection': 'Anslutning till ReadMeABook',
+  'lumen.requestService.removeSaved': 'Ta bort sparad',
+  'lumen.requestService.retry': 'Försök igen',
+  'lumen.requestService.save': 'Spara ändringar',
+  'lumen.requestService.saveFailed':
+    'Det gick inte att spara inställningarna för {name}.',
+  'lumen.requestService.saved': 'Inställningarna för {name} har sparats.',
+  'lumen.requestService.savedKey': 'Sparad nyckel',
+  'lumen.requestService.secret.key': 'API-nyckel',
+  'lumen.requestService.secret.token': 'API-token',
+  'lumen.requestService.settingsLoadError':
+    'Det gick inte att läsa in inställningarna för {name}',
+  'lumen.requestService.settingsWhat': 'inställningarna för {name}',
+  'lumen.requestService.soulseekConnected': 'Ansluten till slskdN {version}.',
+  'lumen.requestService.soulseekConnection': 'Anslutning till slskdN',
+  'lumen.requestService.soulseekHelp':
+    'Använd en API-nyckel för slskdN med läs- och skrivbehörighet för låtförfrågningar. SongID kräver en administratörsnyckel.',
+  'lumen.requestService.test': 'Testa anslutningen',
+  'lumen.requestService.testFailed':
+    'Det gick inte att testa anslutningen till {name}.',
+  'lumen.requestService.title': 'Inställningar för {name}',
+  'lumen.requestService.unavailable': 'inte tillgänglig',
+  'lumen.resetPassword.backToSignIn': 'Tillbaka till inloggningen',
+  'lumen.resetPassword.confirmPassword': 'Bekräfta lösenordet',
+  'lumen.resetPassword.email': 'E-postadress',
+  'lumen.resetPassword.emailUnavailable':
+    'Det går inte att skicka e-post för lösenordsåterställning. Kontakta din administratör.',
+  'lumen.resetPassword.newPassword': 'Nytt lösenord',
+  'lumen.resetPassword.passwordReset': 'Ditt lösenord har återställts.',
+  'lumen.resetPassword.passwordsMustMatch': 'Lösenorden måste matcha.',
+  'lumen.resetPassword.requestAction': 'Skicka återställningslänk',
+  'lumen.resetPassword.requestFailure':
+    'Det gick inte att begära en återställningslänk. Försök igen.',
+  'lumen.resetPassword.requestNewLink': 'Begär en ny länk',
+  'lumen.resetPassword.requested':
+    'Om adressen är kopplad till ett konto får du en länk för att återställa lösenordet.',
+  'lumen.resetPassword.resetAction': 'Återställ lösenordet',
+  'lumen.resetPassword.resetFailure':
+    'Det gick inte att återställa lösenordet. Försök igen eller begär en ny länk.',
+  'lumen.resetPassword.title': 'Återställ ditt lösenord',
+  'lumen.resetPassword.tooManyAttempts':
+    'För många försök. Vänta en stund och försök igen.',
+  'lumen.savedConnectionHost.choose': 'Välj en sparad värd',
+  'lumen.savedConnectionHost.label': 'Sparad anslutningsvärd',
+  'lumen.search.bestMatch': 'Bästa träff',
+  'lumen.search.bookSeries': 'Bokserier',
+  'lumen.search.browse': 'Bläddra',
+  'lumen.search.clear': 'Rensa',
+  'lumen.search.clearFilters': 'Rensa upptäcktsfilter',
+  'lumen.search.comingSoon': 'Kommer snart',
+  'lumen.search.failed': 'Sökningen misslyckades',
+  'lumen.search.heading': 'Sök',
+  'lumen.search.inScope': 'I {scope}',
+  'lumen.search.nextPage': 'Nästa sida',
+  'lumen.search.noDiscoveryResults':
+    'Inga titlar matchar de här upptäcktsfiltren.',
+  'lumen.search.noMatches': 'Inga träffar för ”{term}”',
+  'lumen.search.noScopeMatches': 'Inga träffar för ”{term}” i {scope}',
+  'lumen.search.page': 'Sida {page}',
+  'lumen.search.placeholder.allBooksManga': 'Filmer, serier, böcker, manga…',
+  'lumen.search.placeholder.allBooksNarrators':
+    'Filmer, serier, böcker, uppläsare…',
+  'lumen.search.placeholder.allVideo': 'Filmer och serier…',
+  'lumen.search.placeholder.allVideoComics': 'Filmer, serier, tecknade serier…',
+  'lumen.search.placeholder.comics': 'Sök bland tecknade serier och manga…',
+  'lumen.search.placeholder.scope': 'Sök i {scope}…',
+  'lumen.search.previousPage': 'Föregående sida',
+  'lumen.search.providerFailed': 'En söktjänst svarade inte. Försök igen.',
+  'lumen.search.recent': 'Senaste sökningar',
+  'lumen.search.resultPages': 'Sidor med sökresultat',
+  'lumen.search.retry': 'Försök igen',
+  'lumen.search.scope.all': 'Alla',
+  'lumen.search.scope.audio': 'Ljudböcker',
+  'lumen.search.scope.author': 'Författare',
+  'lumen.search.scope.comic': 'Serier/manga',
+  'lumen.search.scope.ebook': 'Böcker',
+  'lumen.search.scope.magazine': 'Tidskrifter',
+  'lumen.search.scope.movie': 'Filmer',
+  'lumen.search.scope.music': 'Musik',
+  'lumen.search.scope.sports': 'Sport',
+  'lumen.search.scope.tv': 'Serier',
+  'lumen.search.searchEverything': 'Sök i allt',
+  'lumen.search.searchIn': 'Sök i',
+  'lumen.search.searching': 'Söker…',
+  'lumen.search.section.albums': 'Album',
+  'lumen.search.section.artists': 'Artister',
+  'lumen.search.section.audiobooks': 'Ljudböcker',
+  'lumen.search.section.authors': 'Författare',
+  'lumen.search.section.books': 'Böcker',
+  'lumen.search.section.booksAndAudiobooks': 'Böcker och ljudböcker',
+  'lumen.search.section.collections': 'Samlingar',
+  'lumen.search.section.comicsManga': 'Tecknade serier och manga',
+  'lumen.search.section.leagues': 'Ligor',
+  'lumen.search.section.magazines': 'Tidskrifter',
+  'lumen.search.section.movies': 'Filmer',
+  'lumen.search.section.people': 'Personer',
+  'lumen.search.section.series': 'Serier',
+  'lumen.search.software': 'Programvara',
+  'lumen.search.sort.artist.asc': 'Artist A–Ö',
+  'lumen.search.sort.artist.desc': 'Artist Ö–A',
+  'lumen.search.sort.author.asc': 'Författare A–Ö',
+  'lumen.search.sort.author.desc': 'Författare Ö–A',
+  'lumen.search.sort.date.asc': 'Äldst först',
+  'lumen.search.sort.date.desc': 'Nyast först',
+  'lumen.search.sort.director.asc': 'Regissör A–Ö',
+  'lumen.search.sort.director.desc': 'Regissör Ö–A',
+  'lumen.search.sort.publisher.asc': 'Förlag A–Ö',
+  'lumen.search.sort.publisher.desc': 'Förlag Ö–A',
+  'lumen.search.sort.rating.asc': 'Lägst betyg först',
+  'lumen.search.sort.rating.desc': 'Högst betyg först',
+  'lumen.search.sort.title.asc': 'Titel A–Ö',
+  'lumen.search.sort.title.desc': 'Titel Ö–A',
+  'lumen.search.sort.writer.asc': 'Manusförfattare A–Ö',
+  'lumen.search.sort.writer.desc': 'Manusförfattare Ö–A',
+  'lumen.search.sortGroup.artist': 'Artist',
+  'lumen.search.sortGroup.author': 'Författare',
+  'lumen.search.sortGroup.date': 'Datum',
+  'lumen.search.sortGroup.director': 'Regissör',
+  'lumen.search.sortGroup.publisher': 'Utgivare',
+  'lumen.search.sortGroup.rating': 'Betyg',
+  'lumen.search.sortGroup.title': 'Titel',
+  'lumen.search.sortGroup.writer': 'Manusförfattare',
+  'lumen.search.sortResults': 'Sortera resultat',
+  'lumen.search.trending': 'Populärt den här veckan',
+  'lumen.search.tryFewerWords':
+    'Prova med färre ord eller sök på en författare eller uppläsare.',
+  'lumen.search.viewAllSeries': 'Visa alla träffar för serier',
+  'lumen.servarr.addService': 'Lägg till {service}',
+  'lumen.servarr.addTitle': 'Lägg till en {service}-tjänst',
+  'lumen.servarr.all': 'Alla',
+  'lumen.servarr.anime': 'Anime',
+  'lumen.servarr.animeLanguageProfile': 'Språkprofil för anime',
+  'lumen.servarr.animeQualityProfile': 'Kvalitetsprofil för anime',
+  'lumen.servarr.animeRequestTags': 'Taggar för animeförfrågningar',
+  'lumen.servarr.animeRootFolder': 'Rotmapp för anime',
+  'lumen.servarr.animeSeriesType': 'Serietyp för anime',
+  'lumen.servarr.announced': 'Tillkännagiven',
+  'lumen.servarr.audiobook': 'Ljudbok',
+  'lumen.servarr.automatic': 'Automatiskt',
+  'lumen.servarr.backend': 'Backend',
+  'lumen.servarr.bindery': 'Bindery',
+  'lumen.servarr.binderyMappings': 'Användarkopplingar för Bindery (JSON)',
+  'lumen.servarr.bookFormat': 'Bokformat',
+  'lumen.servarr.bookorbitPassword': 'Lösenord för BookOrbit',
+  'lumen.servarr.bookorbitPasswordOrKey':
+    'Lösenord eller API-nyckel för BookOrbit',
+  'lumen.servarr.bookorbitUsername': 'Användarnamn för BookOrbit',
+  'lumen.servarr.bookorbitUsernameOptional':
+    'Användarnamn för BookOrbit (lämna tomt om du använder en API-nyckel)',
+  'lumen.servarr.bothFormats': 'Båda formaten',
+  'lumen.servarr.cancel': 'Avbryt',
+  'lumen.servarr.chooseFolder': 'Välj en mapp',
+  'lumen.servarr.chooseMetadataProfile': 'Välj en metadataprofil',
+  'lumen.servarr.chooseProfile': 'Välj en profil',
+  'lumen.servarr.configuredServices': 'Konfigurerade tjänster',
+  'lumen.servarr.confirmRemoval': 'Bekräfta borttagning',
+  'lumen.servarr.connection.apiKey': 'API-nyckel',
+  'lumen.servarr.connection.baseUrl': 'Bassökväg',
+  'lumen.servarr.connection.externalUrl': 'Extern URL',
+  'lumen.servarr.connection.hostname': 'Värdnamn',
+  'lumen.servarr.connection.name': 'Tjänstens namn',
+  'lumen.servarr.connection.port': 'Port',
+  'lumen.servarr.connectionVerified':
+    'Anslutningen till {service} har verifierats.',
+  'lumen.servarr.daily': 'Dagligen',
+  'lumen.servarr.default': 'Standard',
+  'lumen.servarr.downloadQueueSize': 'Storlek på nedladdningskön',
+  'lumen.servarr.ebook': 'E-bok',
+  'lumen.servarr.editTitle': 'Redigera {service}',
+  'lumen.servarr.enableLibraryScan': 'Aktivera biblioteksskanning',
+  'lumen.servarr.enableSeasonFolders': 'Använd säsongsmappar',
+  'lumen.servarr.excludeTagsFromSync': 'Undanta taggar från synkronisering',
+  'lumen.servarr.flag.is4k': '4K-server',
+  'lumen.servarr.flag.isDefault': 'Standardserver',
+  'lumen.servarr.flag.preventSearch': 'Hoppa över automatisk sökning',
+  'lumen.servarr.flag.requestButtonAnimeOnly':
+    'Visa förfrågningsknappen bara för anime',
+  'lumen.servarr.flag.syncEnabled': 'Synkronisera biblioteket',
+  'lumen.servarr.flag.tagRequests': 'Tagga förfrågningar',
+  'lumen.servarr.flag.useSsl': 'Använd HTTPS',
+  'lumen.servarr.inCinemas': 'På bio',
+  'lumen.servarr.keepService': 'Behåll tjänsten',
+  'lumen.servarr.latestSeason': 'Senaste säsongen',
+  'lumen.servarr.lazyLibrarianApiKeyHelp':
+    'Använd en API-nyckel med skrivbehörighet från LazyLibrarian under Config → Interface.',
+  'lumen.servarr.loadingServices': 'Läser in tjänster för {service}…',
+  'lumen.servarr.mappingHelp':
+    'Koppla användar-ID:n i SeerrNG till användar-ID:n i Bindery.',
+  'lumen.servarr.mappingInstructions':
+    'Ange ett JSON-objekt med positiva heltal som nycklar (användar-ID:n i SeerrNG) och användar-ID:n i Bindery som värden.',
+  'lumen.servarr.metadataDiagnosticFallback':
+    'Det gick inte att köra diagnostiken för bokmetadata. Försök igen.',
+  'lumen.servarr.metadataLanguage': 'Språk för metadata',
+  'lumen.servarr.metadataProfile': 'Metadataprofil',
+  'lumen.servarr.metadataSource': 'Metadatakälla: {source}',
+  'lumen.servarr.minimumAvailability': 'Lägsta tillgänglighetsnivå',
+  'lumen.servarr.monitorNewItems': 'Bevaka nya objekt',
+  'lumen.servarr.noServices': 'Inga tjänster för {service} har konfigurerats.',
+  'lumen.servarr.none': 'Ingen',
+  'lumen.servarr.official': 'Officiell',
+  'lumen.servarr.provider.backissue': 'BackIssue',
+  'lumen.servarr.provider.kapowarr': 'Kapowarr',
+  'lumen.servarr.provider.lazylibrarian': 'LazyLibrarian',
+  'lumen.servarr.provider.mylar': 'Mylar',
+  'lumen.servarr.provider.readarr': 'Böcker och ljudböcker',
+  'lumen.servarr.provider.sportarr': 'Sportarr',
+  'lumen.servarr.providerLabel': 'Leverantör: {provider}',
+  'lumen.servarr.qualityProfile': 'Kvalitetsprofil',
+  'lumen.servarr.readarrBackend': 'ChaptarrNG eller Readarr-kompatibel tjänst',
+  'lumen.servarr.released': 'Släppt',
+  'lumen.servarr.removeConfirmation':
+    'Vill du sluta skicka förfrågningar till {service}?',
+  'lumen.servarr.removeFallback':
+    'Det gick inte att ta bort tjänsten {service}.',
+  'lumen.servarr.removeConfirmFailure':
+    'Servern bekräftade inte att {service} togs bort. Låt formuläret vara öppet och försök igen.',
+  'lumen.servarr.removeService': 'Ta bort tjänst',
+  'lumen.servarr.requestButtonLabel': 'Text på förfrågningsknappen',
+  'lumen.servarr.requestTags': 'Taggar för förfrågningar',
+  'lumen.servarr.retry': 'Försök igen',
+  'lumen.servarr.rootFolder': 'Rotmapp',
+  'lumen.servarr.runMetadataDiagnostic': 'Kör metadatadiagnostik',
+  'lumen.servarr.saveConfirmFailure':
+    'Servern bekräftade inte att inställningarna för {service} sparades. Låt formuläret vara öppet och försök igen.',
+  'lumen.servarr.saveFallback': 'Det gick inte att spara tjänsten {service}.',
+  'lumen.servarr.saveService': 'Spara {service}',
+  'lumen.servarr.savedKey': 'Sparad nyckel',
+  'lumen.servarr.searchOnApproval': 'Sök vid godkännande',
+  'lumen.servarr.seasonOrder': 'Säsongsordning',
+  'lumen.servarr.seriesLanguageProfile': 'Språkprofil för serier',
+  'lumen.servarr.seriesType': 'Typ av serie',
+  'lumen.servarr.services': 'Tjänster för {service}',
+  'lumen.servarr.servicesLoadFailed':
+    'Det gick inte att läsa in tjänster för {service}',
+  'lumen.servarr.servicesTitle': 'Tjänster för {service}',
+  'lumen.servarr.standard': 'Standard',
+  'lumen.servarr.standardRootFolder': 'Använd standardrotmappen',
+  'lumen.servarr.testFallback':
+    'Det gick inte att testa {service}. Kontrollera adressen och API-nyckeln.',
+  'lumen.servarr.testService': 'Testa {service}',
+  'lumen.servarr.useDefault': 'Använd standardvärdet',
+  'lumen.shell.back': 'Tillbaka',
+  'lumen.shell.backToDiscover': 'Tillbaka till Upptäck',
+  'lumen.shell.mediaServerSignInRequired':
+    'Logga ut under Du och logga sedan in igen med ditt Jellyfin- eller Emby-konto för att återfå åtkomst till biblioteket och kunna spela upp innehåll.',
+  'lumen.shell.nothingHere': 'Inget här',
+  'lumen.shell.openFullSeerrNG': 'öppna fullständiga SeerrNG',
+  'lumen.shell.openYou': 'Öppna Du',
+  'lumen.shell.or': 'eller',
+  'lumen.shell.pageMissing': 'Den här sidan finns inte i Lumen.',
+  'lumen.shell.pageNotFound': 'Sidan hittades inte',
+  'lumen.shell.searchAll': 'Sök efter filmer, serier, böcker, uppläsare…',
+  'lumen.shell.searchAllWithComics': 'Sök efter filmer, serier, böcker, manga…',
+  'lumen.shell.searchAudio': 'Sök efter ljudböcker och uppläsare…',
+  'lumen.shell.searchBooks': 'Sök efter böcker och författare…',
+  'lumen.shell.searchComics': 'Sök efter tecknade serier och manga…',
+  'lumen.shell.searchMovies': 'Sök efter filmer…',
+  'lumen.shell.searchSeries': 'Sök efter serier…',
+  'lumen.shell.searchVideo': 'Sök efter filmer och serier…',
+  'lumen.shell.searchVideoWithComics':
+    'Sök efter filmer, serier, tecknade serier…',
+  'lumen.software.apiKey': 'API-nyckel',
+  'lumen.software.assignAll': 'Tilldela alla till',
+  'lumen.software.baseUrl': 'Bassökväg',
+  'lumen.software.catalog': 'Emuleringskatalog',
+  'lumen.software.catalogSource': 'Katalogkälla',
+  'lumen.software.connection': 'Anslutning',
+  'lumen.software.datReady': 'DAT-katalogen är klar för {count} system.',
+  'lumen.software.discard': 'Förkasta ändringar',
+  'lumen.software.group': 'Grupp',
+  'lumen.software.hostname': 'Värdnamn',
+  'lumen.software.igdbReady': 'IGDB-katalogen är klar.',
+  'lumen.software.loading':
+    'Läser in inställningar för hämtning av programvara…',
+  'lumen.software.loadingMatches': 'Läser in plattformsmatchningar…',
+  'lumen.software.modern': 'Modern',
+  'lumen.software.noAutomaticMatch': 'Ingen automatisk matchning',
+  'lumen.software.operationFailed':
+    'Åtgärden för att hämta programvara misslyckades.',
+  'lumen.software.platform': 'Plattform',
+  'lumen.software.platformMatching': 'Plattformsmatchning med IGDB',
+  'lumen.software.port': 'Port',
+  'lumen.software.preview': 'Förhandsvisa plattformsmatchningar',
+  'lumen.software.removeSaved': 'Ta bort sparad nyckel',
+  'lumen.software.removeSteamKey': 'Ta bort sparad Steam-nyckel',
+  'lumen.software.retro': 'Retro',
+  'lumen.software.save': 'Spara ändringar',
+  'lumen.software.saved':
+    'Inställningarna för hämtning av programvara har sparats.',
+  'lumen.software.savedKey': 'Sparad',
+  'lumen.software.savedPlatformUnavailable':
+    'Den sparade plattformen {id} är inte tillgänglig',
+  'lumen.software.settings': 'inställningar för hämtning av programvara',
+  'lumen.software.steamImport': 'Importera Steam-bibliotek',
+  'lumen.software.steamKey': 'Webb-API-nyckel för Steam',
+  'lumen.software.systems': 'system som stöds',
+  'lumen.software.test': 'Testa',
+  'lumen.software.title': 'Hämtning av programvara',
+  'lumen.software.unassigned': 'Ej tilldelad',
+  'lumen.software.unmatchedDat':
+    'Bland DAT-namnen utan matchning finns {names}.',
+  'lumen.software.useHttpsFor': 'Använd HTTPS för',
+  'lumen.softwareHistory.confirmAction': 'Bekräfta {action}',
+  'lumen.softwareHistory.confirmAfterNoDownload':
+    'Ingen nedladdning hittades — {action}',
+  'lumen.softwareHistory.confirmCancel':
+    'Vill du avbryta den här programvaruförfrågan?',
+  'lumen.softwareHistory.confirmDecline':
+    'Vill du avslå den här programvaruförfrågan?',
+  'lumen.softwareHistory.confirmStopTracking':
+    'Vill du ta bort förfrågan och dess historik från SeerrNG? Nedladdningen fortsätter hos leverantören.',
+  'lumen.softwareHistory.confirmWithdraw':
+    'Vill du dra tillbaka den här väntande programvaruförfrågan?',
+  'lumen.softwareHistory.keepOriginal': 'Behåll originalet',
+  'lumen.softwareHistory.openPatchProject': 'Öppna patchprojektet',
+  'lumen.softwareHistory.openPatchVersion': 'Öppna den begärda patchversionen',
+  'lumen.softwareHistory.replaceOriginal': 'Ersätt originalet',
+  'lumen.softwareHistory.selectionAddons': 'Valda tillägg',
+  'lumen.softwareHistory.selectionEdition': 'Komplett utgåva',
+  'lumen.softwareHistory.selectionManyAddons': '{count} tillägg',
+  'lumen.softwareHistory.selectionOneAddon': '1 tillägg',
+  'lumen.songIdentify.albums': 'Album',
+  'lumen.songIdentify.availability': 'tillgänglighet för låtidentifiering',
+  'lumen.songIdentify.availabilityFailure':
+    'Det gick inte att läsa in information om låtidentifieringens tillgänglighet.',
+  'lumen.songIdentify.availabilityTitle':
+    'Låtidentifiering är inte tillgänglig',
+  'lumen.songIdentify.exactMatch': 'Exakt matchning',
+  'lumen.songIdentify.failed': 'Det gick inte att identifiera låten.',
+  'lumen.songIdentify.identify': 'Identifiera',
+  'lumen.songIdentify.identifying': 'Identifierar…',
+  'lumen.songIdentify.noMatches': 'Inga matchande inspelningar hittades.',
+  'lumen.songIdentify.openAlbum': 'Öppna album',
+  'lumen.songIdentify.pollFailure':
+    'Det gick inte att läsa av identifieringens förlopp.',
+  'lumen.songIdentify.progressName': 'identifieringens förlopp',
+  'lumen.songIdentify.progressTitle':
+    'Det gick inte att läsa in identifieringens förlopp',
+  'lumen.songIdentify.queuePosition': 'Väntar i kön (plats {position})',
+  'lumen.songIdentify.requestFailure':
+    'Det gick inte att skicka en förfrågan om spåret.',
+  'lumen.songIdentify.requestTrack': 'Efterfråga spåret',
+  'lumen.songIdentify.requiresAccess':
+    'För att identifiera låtar behöver du behörighet att skicka låtförfrågningar.',
+  'lumen.songIdentify.requiresService':
+    'En administratör måste ansluta slskdN för att du ska kunna identifiera låtar.',
+  'lumen.songIdentify.retry': 'Försök igen',
+  'lumen.songIdentify.sourceLabel': 'Länk eller beskrivning',
+  'lumen.songIdentify.startFailure': 'Det gick inte att identifiera låten.',
+  'lumen.songIdentify.title': 'Identifiera en låt',
+  'lumen.songIdentify.trackRequested': 'Låtförfrågan skickad',
+  'lumen.songIdentify.trackRequests': 'Låtförfrågningar',
+  'lumen.songIdentify.tracks': 'Låtar',
+  'lumen.soon.all': 'Alla',
+  'lumen.soon.approvalRequested': 'Godkännande begärt för {title}',
+  'lumen.soon.description':
+    'Skicka en förfrågan i förväg så laddas titeln ner samma dag som den släpps.',
+  'lumen.soon.empty': 'Inga kommande titlar hittades.',
+  'lumen.soon.loading': 'Läser in kommande titlar…',
+  'lumen.soon.media': 'Kommande titlar',
+  'lumen.soon.movie': 'Film',
+  'lumen.soon.movieTitle': 'Filmer',
+  'lumen.soon.movies': 'kommande filmer',
+  'lumen.soon.request': 'Förfråga',
+  'lumen.soon.requestFailed': 'Förfrågan misslyckades',
+  'lumen.soon.requested': 'Förfrågan skickad',
+  'lumen.soon.requestedMovie':
+    'Förfrågan för {title} har skickats. Titeln laddas ner när den släpps.',
+  'lumen.soon.series': 'kommande serier',
+  'lumen.soon.seriesTitle': 'Serier',
+  'lumen.soon.showMore': 'Visa fler {media}',
+  'lumen.soon.title': 'Kommer snart',
+  'lumen.status.allInLibrary': 'Alla {count} finns i biblioteket',
+  'lumen.status.blocklisted': 'Blocklistad',
+  'lumen.status.complete': 'Klar',
+  'lumen.status.downloading': 'Laddar ner',
+  'lumen.status.downloadingPercent': 'Laddar ner {percent} %',
+  'lumen.status.inLibrary': 'Finns i biblioteket',
+  'lumen.status.onServer': 'Finns på {server}',
+  'lumen.status.ownedInLibrary': '{owned} av {total} finns i biblioteket',
+  'lumen.status.partlyInLibrary': 'Finns delvis i biblioteket',
+  'lumen.status.partlyOnServer': 'Finns delvis på {server}',
+  'lumen.status.queued': 'I kö',
+  'lumen.status.requested': 'Förfrågan skickad',
+  'lumen.status.processing': 'Bearbetas',
+  'lumen.status.shared': 'Tillgänglig för andra användare',
+  'lumen.streamingFilter.apply': 'Använd streamingfiltret',
+  'lumen.streamingFilter.clear': 'Rensa streamingfiltret',
+  'lumen.streamingFilter.exclude': 'Uteslut',
+  'lumen.streamingFilter.form': 'Filter för streamingtjänster',
+  'lumen.streamingFilter.include': 'Inkludera',
+  'lumen.streamingFilter.limit': 'Välj upp till 50 tjänster.',
+  'lumen.streamingFilter.loading': 'Läser in streamingtjänster…',
+  'lumen.streamingFilter.match': 'Matchning av streamingtjänster',
+  'lumen.streamingFilter.region': 'Streamingregion',
+  'lumen.streamingFilter.services': 'Streamingtjänster',
+  'lumen.streamingFilter.selectedCount': 'Valda: {count}',
+  'lumen.streamingFilter.servicesLower': 'streamingtjänster',
+  'lumen.streamingPolicy.action': 'Åtgärd för förfrågan',
+  'lumen.streamingPolicy.allowOverride': 'Tillåt undantag per användare',
+  'lumen.streamingPolicy.approve': 'Godkänn',
+  'lumen.streamingPolicy.available': 'Tillgänglig med användarens abonnemang',
+  'lumen.streamingPolicy.confirmFailure':
+    'Det gick inte att bekräfta den sparade policyn för streamingförfrågningar.',
+  'lumen.streamingPolicy.description':
+    'Välj hur förfrågan ska hanteras utifrån användarens streamingabonnemang.',
+  'lumen.streamingPolicy.enabled':
+    'Aktivera policyn för streamingförfrågningar',
+  'lumen.streamingPolicy.loading':
+    'Läser in policyn för streamingförfrågningar…',
+  'lumen.streamingPolicy.pending': 'Kräv godkännande',
+  'lumen.streamingPolicy.reject': 'Avslå',
+  'lumen.streamingPolicy.rejectionMessage': 'Avslagsmeddelande',
+  'lumen.streamingPolicy.save': 'Spara policyn för streamingförfrågningar',
+  'lumen.streamingPolicy.saveFailure':
+    'Det gick inte att spara policyn för streamingförfrågningar.',
+  'lumen.streamingPolicy.saved':
+    'Policyn för streamingförfrågningar har sparats.',
+  'lumen.streamingPolicy.title': 'Policy för streamingförfrågningar',
+  'lumen.streamingPolicy.unavailable':
+    'Inte tillgänglig med användarens abonnemang',
+  'lumen.streamingPolicy.what': 'policy för streamingförfrågningar',
+  'lumen.streamingPolicy.when': 'När titeln är',
+  'lumen.studioFilter.empty': 'Inga matchande produktionsstudior.',
+  'lumen.studioFilter.loading': 'Söker efter produktionsstudior…',
+  'lumen.studioFilter.next': 'Nästa sida med studior',
+  'lumen.studioFilter.pages': 'Sidor med studior',
+  'lumen.studioFilter.previous': 'Föregående sida med studior',
+  'lumen.studioFilter.results': 'Sökresultat för studior',
+  'lumen.studioFilter.search': 'Sök efter studior',
+  'lumen.studioFilter.searchLabel': 'Sök efter produktionsstudior',
+  'lumen.studioFilter.what': 'produktionsstudior',
+  'lumen.subjectTags.exclude': 'Uteslut',
+  'lumen.subjectTags.include': 'Inkludera',
+  'lumen.subjectTags.match': 'Taggmatchning',
+  'lumen.subjectTags.removeExcluded': 'Ta bort den uteslutna taggen {name}',
+  'lumen.subjectTags.removeIncluded': 'Ta bort den inkluderade taggen {name}',
+  'lumen.subjectTags.search': 'Sök efter taggar',
+  'lumen.subjectTags.searchLabel': 'Sök efter ämnestaggar',
+  'lumen.subjectTags.selected': 'Valda ämnestaggar',
+  'lumen.swipeHistory.allCategories': 'Alla kategorier',
+  'lumen.swipeHistory.cancel': 'Avbryt',
+  'lumen.swipeHistory.category': 'Historikkategori',
+  'lumen.swipeHistory.category.adult': 'Vuxeninnehåll',
+  'lumen.swipeHistory.category.apps': 'Appar',
+  'lumen.swipeHistory.category.audiobooks': 'Ljudböcker',
+  'lumen.swipeHistory.category.books': 'Böcker',
+  'lumen.swipeHistory.category.comics': 'Tecknade serier',
+  'lumen.swipeHistory.category.games': 'Spel',
+  'lumen.swipeHistory.category.magazines': 'Tidskrifter',
+  'lumen.swipeHistory.category.movies': 'Filmer',
+  'lumen.swipeHistory.category.music': 'Musik',
+  'lumen.swipeHistory.category.retroGames': 'Retrospel',
+  'lumen.swipeHistory.category.series': 'Serier',
+  'lumen.swipeHistory.category.sports': 'Sport',
+  'lumen.swipeHistory.clearHistory': 'Rensa historik',
+  'lumen.swipeHistory.clearedCount': '{count} beslut rensades.',
+  'lumen.swipeHistory.confirmClearAll':
+    'Vill du rensa överhoppade, sedda och lästa titlar från alla kategorier?',
+  'lumen.swipeHistory.confirmClearCategory':
+    'Vill du rensa överhoppade, sedda och lästa titlar från kategorin {category}?',
+  'lumen.swipeHistory.confirmClearHistory': 'Bekräfta rensning av historiken',
+  'lumen.swipeHistory.empty': 'Inga beslut i den här kategorin.',
+  'lumen.swipeHistory.latestLimit': 'Visar de 200 senaste besluten.',
+  'lumen.swipeHistory.loading': 'Läser in svephistoriken…',
+  'lumen.swipeHistory.passed': 'Hoppat över',
+  'lumen.swipeHistory.requested': 'Begärt',
+  'lumen.swipeHistory.restore': 'Återställ',
+  'lumen.swipeHistory.restoreSuccess': '{title} har återställts.',
+  'lumen.swipeHistory.restoreTitle': 'Återställ {title}',
+  'lumen.swipeHistory.seenOrRead': 'Sett eller läst',
+  'lumen.swipeHistory.title': 'Svephistorik',
+  'lumen.swipeHistory.updateError':
+    'Det gick inte att uppdatera svephistoriken.',
+  'lumen.swipeHistory.viewRequests': 'Visa förfrågningar',
+  'lumen.swipeHistory.what': 'Svephistorik',
+  'lumen.tmdbList.discover': 'Upptäck',
+  'lumen.tmdbList.empty': 'Det finns inga titlar på den här sidan.',
+  'lumen.tmdbList.invalidId': 'Ogiltigt ID för TMDB-listan.',
+  'lumen.tmdbList.loadFailed': 'Det gick inte att läsa in TMDB-listan',
+  'lumen.tmdbList.nextPage': 'Nästa sida',
+  'lumen.tmdbList.pageNumber': 'Sida {page}',
+  'lumen.tmdbList.pages': 'Sidor i TMDB-listan',
+  'lumen.tmdbList.previousPage': 'Föregående sida',
+  'lumen.tmdbList.retry': 'Försök igen',
+  'lumen.tmdbList.title': 'TMDB-lista',
+  'lumen.tmdbList.what': 'TMDB-lista',
+  'lumen.trackRequests.activeOnly': 'Bara aktiva',
+  'lumen.trackRequests.allRequests': 'Alla förfrågningar',
+  'lumen.trackRequests.approve': 'Godkänn',
+  'lumen.trackRequests.availability': 'möjlighet att begära låtar',
+  'lumen.trackRequests.backToMusic': 'Tillbaka till musik',
+  'lumen.trackRequests.cancelRequest': 'Avbryt förfrågan',
+  'lumen.trackRequests.confirmTitle': 'Bekräfta {action}?',
+  'lumen.trackRequests.decline': 'Avslå',
+  'lumen.trackRequests.empty': 'Inga låtförfrågningar matchar filtren.',
+  'lumen.trackRequests.goBack': 'Gå tillbaka',
+  'lumen.trackRequests.identifySong': 'Identifiera en låt',
+  'lumen.trackRequests.loadFailed':
+    'Det gick inte att läsa in låtförfrågningarna',
+  'lumen.trackRequests.loading': 'Läser in låtförfrågningar…',
+  'lumen.trackRequests.myRequests': 'Mina förfrågningar',
+  'lumen.trackRequests.nextPage': 'Nästa sida',
+  'lumen.trackRequests.pageNumber': 'Sida {page}',
+  'lumen.trackRequests.pages': 'Sidor med låtförfrågningar',
+  'lumen.trackRequests.previousPage': 'Föregående sida',
+  'lumen.trackRequests.requestedBy': 'Begärd av {name}',
+  'lumen.trackRequests.requests': 'låtförfrågningar',
+  'lumen.trackRequests.retry': 'Försök igen',
+  'lumen.trackRequests.scope': 'Omfattning',
+  'lumen.trackRequests.searchCounts':
+    'Sökningar: {searches} · Senaste träffar: {matches}',
+  'lumen.trackRequests.showAll': 'Visa alla',
+  'lumen.trackRequests.status': 'Status',
+  'lumen.trackRequests.status.cancelled': 'Avbruten',
+  'lumen.trackRequests.status.completed': 'Nedladdad',
+  'lumen.trackRequests.status.declined': 'Avslagen',
+  'lumen.trackRequests.status.failed': 'Misslyckad',
+  'lumen.trackRequests.status.pending': 'Väntar på godkännande',
+  'lumen.trackRequests.status.searching': 'Söker',
+  'lumen.trackRequests.statusLoadFailed':
+    'Kunde inte läsa in status för låtförfrågan',
+  'lumen.trackRequests.title': 'Låtförfrågningar',
+  'lumen.trackRequests.unconfigured':
+    'Låtförfrågningar via Soulseek är inte tillgängliga förrän en administratör ansluter slskdN.',
+  'lumen.trackRequests.updateFailed': 'Förfrågan kunde inte uppdateras.',
+  'lumen.trending.all': 'Alla',
+  'lumen.trending.daily': 'Dagligen',
+  'lumen.trending.loadError': 'Kunde inte läsa in trendande titlar',
+  'lumen.trending.loading': 'Läser in…',
+  'lumen.trending.media': 'Trendande medier',
+  'lumen.trending.movies': 'Filmer',
+  'lumen.trending.noTitles': 'Inga trendande titlar hittades.',
+  'lumen.trending.series': 'Serier',
+  'lumen.trending.showMore': 'Visa fler trendande titlar',
+  'lumen.trending.timeWindow': 'Tidsperiod för trender',
+  'lumen.trending.title': 'Trendande',
+  'lumen.trending.weekly': 'Veckovis',
+  'lumen.tunerr.channels': '{count} kanaler',
+  'lumen.tunerr.checking': 'Kontrollerar Sportarr-integrationen…',
+  'lumen.tunerr.connect': 'Anslut Sportarr-flöden',
+  'lumen.tunerr.connection': 'Tunerr-anslutning',
+  'lumen.tunerr.deckConnected': 'Deck är anslutet.',
+  'lumen.tunerr.deckUnavailable': 'Deck är inte tillgängligt.',
+  'lumen.tunerr.disabled': 'Inaktiverad',
+  'lumen.tunerr.discard': 'Förkasta ändringar',
+  'lumen.tunerr.enable': 'Aktivera Tunerr',
+  'lumen.tunerr.enabled': 'Aktiverad',
+  'lumen.tunerr.eventCount': '{matched} av {total}',
+  'lumen.tunerr.feedLink': 'Flödeslänk',
+  'lumen.tunerr.feedsSynced': 'Sportarr-flödena har synkroniserats.',
+  'lumen.tunerr.field.baseUrl': 'Bas-URL',
+  'lumen.tunerr.field.deckPort': 'Port för Deck',
+  'lumen.tunerr.field.guideHours': 'Programguidens tidsintervall (timmar)',
+  'lumen.tunerr.field.guideUrl': 'URL till XMLTV-guiden',
+  'lumen.tunerr.field.hostname': 'Värdnamn',
+  'lumen.tunerr.field.sportarrBaseUrl': 'URL till Tunerr från Sportarr',
+  'lumen.tunerr.field.tunerPort': 'Port för mottagaren',
+  'lumen.tunerr.field.username': 'Användarnamn för Deck',
+  'lumen.tunerr.guideConnected': 'Programguiden är ansluten.',
+  'lumen.tunerr.guideUnavailable': 'Programguiden är inte tillgänglig.',
+  'lumen.tunerr.https': 'Använd HTTPS',
+  'lumen.tunerr.linked': 'Länkad',
+  'lumen.tunerr.loading': 'Läser in Tunerr-inställningar…',
+  'lumen.tunerr.matchedEvents': 'Matchade evenemang',
+  'lumen.tunerr.missingFeatures':
+    'Följande Deck-funktioner är inte tillgängliga',
+  'lumen.tunerr.needsAttention': 'Kräver åtgärd',
+  'lumen.tunerr.notConfigured': 'Inte konfigurerad',
+  'lumen.tunerr.operationFailed': 'Åtgärden i Tunerr misslyckades.',
+  'lumen.tunerr.password': 'Lösenord för Deck',
+  'lumen.tunerr.programs': '{count} program',
+  'lumen.tunerr.reachable': 'Kan nås',
+  'lumen.tunerr.refresh': 'Uppdatera status',
+  'lumen.tunerr.removePassword': 'Ta bort sparat lösenord',
+  'lumen.tunerr.running': 'Aktiverad',
+  'lumen.tunerr.save': 'Spara ändringar',
+  'lumen.tunerr.saved': 'Tunerr-inställningarna har sparats.',
+  'lumen.tunerr.savedPassword': 'Sparat',
+  'lumen.tunerr.settings': 'Tunerr-inställningar',
+  'lumen.tunerr.sportarrFeeds': 'Sportarr-flöden',
+  'lumen.tunerr.sportsAutomation': 'Sportautomatisering',
+  'lumen.tunerr.stopped': 'Inaktiverad',
+  'lumen.tunerr.sync': 'Synka Sportarr-flöden',
+  'lumen.tunerr.test': 'Testa Deck och programguiden',
+  'lumen.tunerr.title': 'Tunerr-inställningar',
+  'lumen.tunerr.tunerSource': 'Mottagarkälla',
+  'lumen.tunerr.unavailable': 'Inte tillgänglig',
+  'lumen.tunerr.unchecked': 'Inte kontrollerad',
+  'lumen.tunerr.unlinked': 'Inte länkad',
+  'lumen.tunerr.unreachable': 'Kan inte nås',
+  'lumen.tunerr.xmltvGuide': 'XMLTV-programguide',
+  'lumen.tv.allMissing': 'Alla saknas ({count})',
+  'lumen.tv.approved': 'Godkänd',
+  'lumen.tv.availableOthers': 'Tillgänglig för andra användare',
+  'lumen.tv.blocklisted': 'På blocklistan',
+  'lumen.tv.cancel': 'Avbryt',
+  'lumen.tv.clear': 'Rensa',
+  'lumen.tv.collections.empty':
+    'Den här serien ingår inte i några katalogsamlingar.',
+  'lumen.tv.collections.loading': 'Läser in seriesamlingar…',
+  'lumen.tv.collections.title': 'Seriesamlingar',
+  'lumen.tv.collections.what': 'seriesamlingar',
+  'lumen.tv.entireSeries': 'Hela serien',
+  'lumen.tv.episode': 'avsnitt',
+  'lumen.tv.episodes': 'avsnitt',
+  'lumen.tv.episodesDuration': '{duration} avsnitt',
+  'lumen.tv.everythingMissingTicked': 'Allt du inte redan har är markerat.',
+  'lumen.tv.fact.createdBy': 'Skapad av',
+  'lumen.tv.fact.episodeLength': 'Avsnittslängd',
+  'lumen.tv.fact.episodes': 'Avsnitt',
+  'lumen.tv.fact.firstAirDate': 'Första sändningsdatum',
+  'lumen.tv.fact.genres': 'Genrer',
+  'lumen.tv.fact.lastAired': 'Senast sänt',
+  'lumen.tv.fact.network': 'TV-kanal',
+  'lumen.tv.fact.nextEpisode': 'Nästa avsnitt',
+  'lumen.tv.fact.originalLanguage': 'Originalspråk',
+  'lumen.tv.fact.productionCountries': 'Produktionsländer',
+  'lumen.tv.fact.seriesType': 'Typ av serie',
+  'lumen.tv.fact.status': 'Status',
+  'lumen.tv.fact.stillAiring': 'Sänds fortfarande',
+  'lumen.tv.fact.streamingProviders': 'Streamingtjänster',
+  'lumen.tv.franchise': 'Franchise',
+  'lumen.tv.in4k': ' i 4K',
+  'lumen.tv.laterSeasonNote':
+    'För senare säsonger kan du behöva se klart föregående ordinarie säsong på din anslutna medieserver.',
+  'lumen.tv.latestSeasonOnly': 'Bara senaste säsongen',
+  'lumen.tv.oneSeason': '{count} säsong',
+  'lumen.tv.pickSeasons': 'Välj säsonger',
+  'lumen.tv.premieres': 'Premiär {date}',
+  'lumen.tv.recommendations': 'Rekommendationer',
+  'lumen.tv.relatedTitles': 'Relaterade titlar',
+  'lumen.tv.requestAnyway': 'Skicka förfrågan ändå',
+  'lumen.tv.requestApproval': 'Be om godkännande',
+  'lumen.tv.requestEntireSeries': 'Be om hela serien',
+  'lumen.tv.selectEntireSeries': 'Välj hela serien',
+  'lumen.tv.requestMissingSeasons': 'Be om {count} säsonger som saknas',
+  'lumen.tv.requestMoreSeasons': 'Be om {count} säsonger till',
+  'lumen.tv.requestSeason': 'Be om {count} säsong',
+  'lumen.tv.requestSeasons': 'Be om {count} säsonger',
+  'lumen.tv.requested': 'Efterfrågad',
+  'lumen.tv.requestedBy': 'efterfrågad av {name}',
+  'lumen.tv.requestedOn': 'den {date}',
+  'lumen.tv.seasonCount': '{count} säsonger',
+  'lumen.tv.seasons': 'Säsonger',
+  'lumen.tv.mediaServerDetails': 'Medieserver',
+  'lumen.tv.similar': 'Liknande serier',
+  'lumen.tv.specials': 'Specialavsnitt',
+  'lumen.tv.status.everySeasonOn': 'Alla säsonger finns på {server}',
+  'lumen.tv.status.onServer': 'Finns på {server}',
+  'lumen.tv.status.partlyOn': 'Finns delvis på {server}',
+  'lumen.tv.status.partlyOnServer': 'Finns delvis på {server}',
+  'lumen.tv.status.partlyRequestedOnServer':
+    'Finns delvis på {server} · Förfrågan skickad',
+  'lumen.tv.status.seasonRequested': '1 säsong efterfrågad',
+  'lumen.tv.status.seasonsOn': '{have} av {total} säsonger finns på {server}',
+  'lumen.tv.status.seasonsRequested': '{count} säsonger efterfrågade',
+  'lumen.tv.streamingPolicy': 'Regler för streamingförfrågningar',
+  'lumen.tv.tba': 'Meddelas senare',
+  'lumen.tv.tickSeasons': 'Markera de säsonger du vill ha.',
+  'lumen.tv.untickSeasons': 'Avmarkera de säsonger du inte vill ha.',
+  'lumen.tv.waitingApproval': 'Väntar på godkännande',
+  'lumen.tv.waitingForApproval': 'Väntar på godkännande',
+  'lumen.tv.watchOn': 'Titta på {server}',
+  'lumen.tv.wholeShowOnly': 'På den här servern kan du bara be om hela serier.',
+  'lumen.tv.wholeShowTicked': 'Hela serien är markerad.',
+  'lumen.tvEpisodeRequest.alreadyAvailable':
+    'Finns redan eller har efterfrågats',
+  'lumen.tvEpisodeRequest.approvalAnyway': 'Be om godkännande ändå',
+  'lumen.tvEpisodeRequest.clearSelection': 'Rensa markeringar',
+  'lumen.tvEpisodeRequest.close': 'Stäng',
+  'lumen.tvEpisodeRequest.collapseAll': 'Fäll ihop alla',
+  'lumen.tvEpisodeRequest.deselectAll':
+    'Avmarkera alla avsnitt som går att be om',
+  'lumen.tvEpisodeRequest.deselectSeason':
+    'Avmarkera alla avsnitt som går att be om i {season}',
+  'lumen.tvEpisodeRequest.empty': 'Inga avsnitt hittades.',
+  'lumen.tvEpisodeRequest.episodeCount': '{count} avsnitt',
+  'lumen.tvEpisodeRequest.episodes': 'avsnitt',
+  'lumen.tvEpisodeRequest.expandAll': 'Fäll ut alla',
+  'lumen.tvEpisodeRequest.latestSeason': 'Senaste säsongen',
+  'lumen.tvEpisodeRequest.loadFailure': 'Det gick inte att läsa in avsnitten',
+  'lumen.tvEpisodeRequest.loadFailureBody':
+    'Vissa säsongsuppgifter kunde inte läsas in.',
+  'lumen.tvEpisodeRequest.loadFailurePartialBody':
+    'Vissa säsongsuppgifter är fortfarande inte tillgängliga. Avsnitt från de säsonger som lästs in visas ändå. Försök igen för att läsa in uppgifterna som saknas.',
+  'lumen.tvEpisodeRequest.fullSeasonFallbackTitle':
+    'Be om hela säsonger utan avsnittsinformation',
+  'lumen.tvEpisodeRequest.fullSeasonFallbackHint':
+    'Välj en säsong för att be om hela säsongen. Försök igen ovan för att kunna välja enskilda avsnitt.',
+  'lumen.tvEpisodeRequest.loading': 'Läser in avsnitt…',
+  'lumen.tvEpisodeRequest.open': 'Begär avsnitt',
+  'lumen.tvEpisodeRequest.requestAnyway': 'Skicka förfrågan ändå',
+  'lumen.tvEpisodeRequest.requestApproval': 'Be om godkännande',
+  'lumen.tvEpisodeRequest.requesting': 'Skickar förfrågan…',
+  'lumen.tvEpisodeRequest.season': 'Säsong',
+  'lumen.tvEpisodeRequest.seasonNumber': 'Säsong {number}',
+  'lumen.tvEpisodeRequest.seasonSelected': '{count} valda',
+  'lumen.tvEpisodeRequest.selectAll': 'Välj alla avsnitt som kan begäras',
+  'lumen.tvEpisodeRequest.selectAllShort': 'Välj alla',
+  'lumen.tvEpisodeRequest.selectLatestSeason':
+    'Välj alla avsnitt som kan begäras i den senaste säsongen',
+  'lumen.tvEpisodeRequest.selectSeason':
+    'Välj alla avsnitt som kan begäras i {season}',
+  'lumen.tvEpisodeRequest.selected': 'Valda: {count}',
+  'lumen.tvEpisodeRequest.specials': 'Specialavsnitt',
+  'lumen.tvEpisodeRequest.submit': 'Begär valda avsnitt',
+  'lumen.tvEpisodeRequest.title': 'Begär avsnitt',
+  'lumen.tvEpisodeRequest.title4k': 'Begär avsnitt i 4K',
+  'lumen.tvRequests.episodeAhead.few': '{count} avsnitt framåt',
+  'lumen.tvRequests.episodeAhead.one': '{count} avsnitt framåt',
+  'lumen.tvRequests.episodeAhead.other': '{count} avsnitt framåt',
+  'lumen.tvRequests.episodeAhead.two': '{count} avsnitt framåt',
+  'lumen.tvRequests.episodeOption.few': '{count} avsnitt',
+  'lumen.tvRequests.episodeOption.one': '{count} avsnitt',
+  'lumen.tvRequests.episodeOption.other': '{count} avsnitt',
+  'lumen.tvRequests.episodeOption.two': '{count} avsnitt',
+  'lumen.tvRequests.cancel': 'Avbryt',
+  'lumen.tvRequests.loadingAccess':
+    'Läser in behörighet för serieförfrågningar…',
+  'lumen.videoCredits.backToDetails': 'Tillbaka till detaljer',
+  'lumen.videoCredits.cast': 'Rollista',
+  'lumen.videoCredits.credits': 'Medverkande',
+  'lumen.videoCredits.crew': 'Produktionsteam',
+  'lumen.videoCredits.empty': 'Det finns inga uppgifter om medverkande.',
+  'lumen.videoCredits.invalid':
+    'Länken till listan över medverkande är ogiltig.',
+  'lumen.videoCredits.loading': 'Läser in medverkande…',
+  'lumen.videoCredits.viewCast': 'Visa rollista',
+  'lumen.videoCredits.viewCrew': 'Visa produktionsteam',
+  'lumen.videoCredits.what': 'titelns medverkande',
+  'lumen.watchSessions.active': 'Aktiv',
+  'lumen.watchSessions.activeSession': 'Aktiv session',
+  'lumen.watchSessions.backToSessions': 'Tillbaka till visningssessioner',
+  'lumen.watchSessions.cancel': 'Avbryt',
+  'lumen.watchSessions.cancelEditing': 'Avbryt redigering',
+  'lumen.watchSessions.confirm': 'Bekräfta',
+  'lumen.watchSessions.contributeWatchlist': 'Bidra med min visningslista',
+  'lumen.watchSessions.copyInviteLink': 'Kopiera inbjudningslänk',
+  'lumen.watchSessions.copyLinkFromField':
+    'Kopiera inbjudningslänken från fältet.',
+  'lumen.watchSessions.createInviteLink': 'Skapa inbjudningslänk',
+  'lumen.watchSessions.createSection': 'Skapa en session',
+  'lumen.watchSessions.createSession': 'Skapa session',
+  'lumen.watchSessions.draft': 'Utkast',
+  'lumen.watchSessions.editSettings': 'Ändra sessionsinställningar',
+  'lumen.watchSessions.endPrompt': 'Vill du avsluta sessionen för alla?',
+  'lumen.watchSessions.endSession': 'Avsluta session',
+  'lumen.watchSessions.expires': 'Går ut {date}',
+  'lumen.watchSessions.fromYear': 'Från och med år',
+  'lumen.watchSessions.genresCount': 'Genrer ({count} av 5)',
+  'lumen.watchSessions.genresLoadFailed':
+    'Det gick inte att läsa in filmgenrer',
+  'lumen.watchSessions.genresLoading': 'Läser in filmgenrer…',
+  'lumen.watchSessions.unknownGenre': 'Genre {id}',
+  'lumen.watchSessions.groupMatches': 'Gruppens matchningar',
+  'lumen.watchSessions.highestRated': 'Högst betyg',
+  'lumen.watchSessions.host': 'Värd',
+  'lumen.watchSessions.invalidInvite':
+    'Inbjudningslänken är ogiltig eller har gått ut.',
+  'lumen.watchSessions.invitationId': 'Inbjudan {id}',
+  'lumen.watchSessions.invitations': 'Inbjudningar',
+  'lumen.watchSessions.invitationsLoadFailed':
+    'Det gick inte att läsa in inbjudningar',
+  'lumen.watchSessions.invitationsLoading': 'Läser in inbjudningar…',
+  'lumen.watchSessions.inviteLink': 'Inbjudningslänk',
+  'lumen.watchSessions.inviteLinkCopied': 'Inbjudningslänken har kopierats.',
+  'lumen.watchSessions.inviteStatus.claimed': 'Använd',
+  'lumen.watchSessions.inviteStatus.expired': 'Utgången',
+  'lumen.watchSessions.inviteStatus.open': 'Öppen',
+  'lumen.watchSessions.inviteStatus.revoked': 'Återkallad',
+  'lumen.watchSessions.inviteUpdateFailed':
+    'Det gick inte att uppdatera inbjudan.',
+  'lumen.watchSessions.joinFailed':
+    'Det gick inte att gå med i visningssessionen. Öppna inbjudan igen för att försöka på nytt.',
+  'lumen.watchSessions.joinTitle': 'Gå med i visningssessionen',
+  'lumen.watchSessions.joining': 'Ansluter till visningssessionen…',
+  'lumen.watchSessions.leavePrompt':
+    'Vill du lämna sessionen? Dina röster tas bort, och rummet stängs om färre än två deltagare är kvar.',
+  'lumen.watchSessions.leaveSession': 'Lämna sessionen',
+  'lumen.watchSessions.loadFailed':
+    'Det gick inte att läsa in visningssessionerna',
+  'lumen.watchSessions.loadMoreMovies': 'Läs in fler filmer',
+  'lumen.watchSessions.loading': 'Läser in visningssessioner…',
+  'lumen.watchSessions.matchesLoadFailed':
+    'Det gick inte att läsa in gruppens matchningar',
+  'lumen.watchSessions.matchesLoading': 'Läser in gruppens matchningar…',
+  'lumen.watchSessions.memberCount': '{count} medlemmar',
+  'lumen.watchSessions.minimumMembers':
+    'Minst två personer måste gå med innan sessionen kan starta.',
+  'lumen.watchSessions.minimumRating': 'Lägsta betyg',
+  'lumen.watchSessions.mostPopular': 'Populärast',
+  'lumen.watchSessions.movieGenres': 'filmgenrer',
+  'lumen.watchSessions.movieRanking': 'Filmrangordning',
+  'lumen.watchSessions.moviesLoadFailed':
+    'Det gick inte att läsa in sessionens filmer',
+  'lumen.watchSessions.moviesLoading': 'Läser in sessionens filmer…',
+  'lumen.watchSessions.newestReleases': 'Senaste släppen',
+  'lumen.watchSessions.nextMatches': 'Nästa matchningar',
+  'lumen.watchSessions.noInvitations': 'Inga inbjudningar har skapats.',
+  'lumen.watchSessions.noMatches': 'Inga gruppmatchningar på den här sidan.',
+  'lumen.watchSessions.noMoviesBatch': 'Inga filmer kvar i den här omgången.',
+  'lumen.watchSessions.noVotes': 'Du har inte röstat än.',
+  'lumen.watchSessions.noneJoined':
+    'Du har inte gått med i någon visningssession.',
+  'lumen.watchSessions.open': 'Öppna',
+  'lumen.watchSessions.openMovie': 'Öppna filmen',
+  'lumen.watchSessions.openMovieTitle': 'Öppna {title}',
+  'lumen.watchSessions.openSession': 'Öppna {title}',
+  'lumen.watchSessions.owner': 'Ägare',
+  'lumen.watchSessions.pass': 'Hoppa över',
+  'lumen.watchSessions.passTitle': 'Hoppa över {title}',
+  'lumen.watchSessions.passed': 'Överhoppad',
+  'lumen.watchSessions.previousMatches': 'Föregående matchningar',
+  'lumen.watchSessions.refreshMatches': 'Uppdatera matchningar',
+  'lumen.watchSessions.refreshRoom': 'Uppdatera rummet',
+  'lumen.watchSessions.remove': 'Ta bort',
+  'lumen.watchSessions.removeMember': 'Ta bort {name}',
+  'lumen.watchSessions.removeMemberPrompt':
+    'Vill du ta bort {name} från den här sessionen? Rummet stängs om färre än två medlemmar är kvar.',
+  'lumen.watchSessions.retry': 'Försök igen',
+  'lumen.watchSessions.revoke': 'Återkalla',
+  'lumen.watchSessions.revokeInvite': 'Återkalla inbjudan {id}',
+  'lumen.watchSessions.roomLoadFailed':
+    'Det gick inte att läsa in visningssessionen',
+  'lumen.watchSessions.roomLoading': 'Läser in visningssessionen…',
+  'lumen.watchSessions.saveFailed':
+    'Det gick inte att spara visningssessionen.',
+  'lumen.watchSessions.saveSettings': 'Spara sessionsinställningar',
+  'lumen.watchSessions.session': 'visningssessionen',
+  'lumen.watchSessions.sessionMovies': 'filmer i sessionen',
+  'lumen.watchSessions.sessionSettings': 'Sessionsinställningar',
+  'lumen.watchSessions.sessionTitle': 'Sessionens titel',
+  'lumen.watchSessions.sessions': 'visningssessioner',
+  'lumen.watchSessions.startSession': 'Starta session',
+  'lumen.watchSessions.title': 'Visningssessioner',
+  'lumen.watchSessions.toYear': 'Till och med år',
+  'lumen.watchSessions.updateFailed':
+    'Det gick inte att uppdatera visningssessionen.',
+  'lumen.watchSessions.voteFailed': 'Det gick inte att spara din röst.',
+  'lumen.watchSessions.voteOnMovies': 'Rösta på filmer',
+  'lumen.watchSessions.votes': 'dina röster',
+  'lumen.watchSessions.votesLoadFailed':
+    'Det gick inte att läsa in dina röster',
+  'lumen.watchSessions.votesLoading': 'Läser in dina röster…',
+  'lumen.watchSessions.waitingToStart': 'Väntar på start',
+  'lumen.watchSessions.wantForTitle': 'Vill se {title}',
+  'lumen.watchSessions.wantToWatch': 'Vill se',
+  'lumen.watchSessions.yourSessions': 'Dina sessioner',
+  'lumen.watchSessions.yourVotes': 'Dina röster',
+  'lumen.watchlist.actionAddTitle': 'Lägg till {title} i din bevakningslista',
+  'lumen.watchlist.actionAdded': 'Tillagd i bevakningslistan',
+  'lumen.watchlist.actionCheckAndToggle':
+    'Kontrollera bevakningslistan och lägg till eller ta bort',
+  'lumen.watchlist.actionConfirmFailure':
+    'Det gick inte att bekräfta ändringen i bevakningslistan.',
+  'lumen.watchlist.actionFailure':
+    'Det gick inte att uppdatera din bevakningslista',
+  'lumen.watchlist.actionRemoveTitle':
+    'Ta bort {title} från din bevakningslista',
+  'lumen.watchlist.actionRemoved': 'Borttagen från bevakningslistan',
+  'lumen.watchlist.actionUnavailable':
+    'Bevakningslistan är inte tillgänglig för den här titeln.',
+  'lumen.watchlist.addedOrder': 'I tilläggsordning',
+  'lumen.watchlist.allTypes': 'Alla typer',
+  'lumen.watchlist.alreadySaved': 'Finns redan i bevakningslistan',
+  'lumen.watchlist.apply': 'Använd filter',
+  'lumen.watchlist.backToUser': 'Tillbaka till användaren',
+  'lumen.watchlist.books': 'Böcker',
+  'lumen.watchlist.clear': 'Rensa filter',
+  'lumen.watchlist.comics': 'Tecknade serier',
+  'lumen.watchlist.discoverTitle': 'Upptäck bevakningslistan',
+  'lumen.watchlist.filters': 'Filter för bevakningslistan',
+  'lumen.watchlist.filtersUnavailable':
+    'Objekt från Plex och SeerrNG visas i samma lista. Filter är inte tillgängliga i den här vyn.',
+  'lumen.watchlist.loading': 'Läser in {label}…',
+  'lumen.watchlist.magazines': 'Tidskrifter',
+  'lumen.watchlist.mediaType': 'Medietyp',
+  'lumen.watchlist.movies': 'Filmer',
+  'lumen.watchlist.music': 'Musik',
+  'lumen.watchlist.next': 'Nästa sida',
+  'lumen.watchlist.noTitles': 'Det finns inga titlar på den här sidan.',
+  'lumen.watchlist.empty': 'Din bevakningslista är tom.',
+  'lumen.watchlist.page': 'Sida {page}',
+  'lumen.watchlist.pages': 'Sidor i bevakningslistan',
+  'lumen.watchlist.personalTitle': 'Min bevakningslista',
+  'lumen.watchlist.previous': 'Föregående sida',
+  'lumen.watchlist.recentlyAdded': 'Nyligen tillagda',
+  'lumen.watchlist.remove': 'Ta bort',
+  'lumen.watchlist.removeFailure': 'Det gick inte att ta bort titeln',
+  'lumen.watchlist.removeTitle': 'Ta bort {title} från bevakningslistan',
+  'lumen.watchlist.removing': 'Tar bort…',
+  'lumen.watchlist.search': 'Sök efter titlar',
+  'lumen.watchlist.searchPlaceholder': 'Sök efter titlar…',
+  'lumen.watchlist.series': 'Serier',
+  'lumen.watchlist.sortBy': 'Sortera efter',
+  'lumen.watchlist.title': 'Bevakningslista',
+  'lumen.watchlist.titleAZ': 'Titel (A–Ö)',
+  'lumen.watchlist.titleFallback': 'titel',
+  'lumen.watchlist.titleZA': 'Titel (Ö–A)',
+  'lumen.watchlist.unavailable':
+    'Den här bevakningslistan är inte tillgänglig.',
+  'lumen.watchlist.userTitle': 'Användarens bevakningslista',
+  'lumen.requests.filters.requester': 'Begärd av',
+  'lumen.requests.filters.previousUsers': 'Föregående användare',
+  'lumen.requests.filters.moreUsers': 'Fler användare',
+  'lumen.requests.filters.retryUsers': 'Försök läsa in användare igen',
+  'lumen.requests.filters.booksAndAudiobooks': 'Böcker och ljudböcker',
+  'lumen.requests.filters.allFormats': 'Alla format',
+  'lumen.requests.filters.audiobook': 'Ljudbok',
+  'lumen.requests.filters.dateAdded': 'Tillagd den',
+  'lumen.requests.sort.priority': 'Förfrågans prioritet',
+  'lumen.requests.sort.newest': 'Nyast först',
+  'lumen.requests.sort.oldest': 'Äldst först',
+  'lumen.requests.sort.updated': 'Nyligen uppdaterade',
+  'lumen.requests.sort.titleAscending': 'Titel A–Ö',
+  'lumen.requests.sort.titleDescending': 'Titel Ö–A',
+  'lumen.requests.page.title': 'Förfrågningar',
+  'lumen.requests.page.bookSeries': 'Förfrågningar om bokserier',
+  'lumen.requests.page.softwareSubtitle':
+    'Dina förfrågningar om programvara och spel, nyast först.',
+  'lumen.requests.page.softwareEveryoneSubtitle':
+    'Allas förfrågningar om programvara och spel, nyast först.',
+  'lumen.requests.page.selectedOrderSubtitle':
+    'Allas förfrågningar i vald ordning.',
+  'lumen.requests.page.prioritySubtitle':
+    'Allas förfrågningar: väntande först, sedan nedladdningar och därefter de nyaste.',
+  'lumen.requests.page.everyoneSubtitle': 'Allas förfrågningar, nyast först.',
+  'lumen.requests.page.ownSubtitle': 'Allt du har bett om, nyast först.',
+  'lumen.requests.page.refreshing': 'Uppdaterar…',
+  'lumen.requests.page.releaseToRefresh': 'Släpp för att uppdatera',
+  'lumen.requests.page.pullToRefresh': 'Dra för att uppdatera',
+  'lumen.requests.page.show': 'Visa',
+  'lumen.requests.page.active': 'Aktiva',
+  'lumen.requests.page.ready': 'Klara',
+  'lumen.requests.page.all': 'Alla',
+  'lumen.requests.page.everyone': 'Alla användare',
+  'lumen.requests.page.mySoftware': 'Min programvara',
+  'lumen.requests.page.loadingEveryone': 'Läser in allas förfrågningar…',
+  'lumen.requests.page.loadingOwn': 'Läser in dina förfrågningar…',
+  'lumen.requests.page.loadFailed': 'Det gick inte att läsa in förfrågningarna',
+  'lumen.requests.page.loadEveryoneFailed':
+    'Försök igen för att se allas förfrågningshistorik.',
+  'lumen.requests.page.loadOwnFailed':
+    'Försök igen för att se din förfrågningshistorik.',
+  'lumen.requests.page.retry': 'Försök igen',
+  'lumen.requests.page.loadingMore': 'Läser in…',
+  'lumen.requests.page.showMore': 'Visa fler',
+  'lumen.requests.page.whichRequests': 'Vilka förfrågningar',
+  'lumen.requests.page.softwareFilters': 'Filter för programvaruförfrågningar',
+  'lumen.requests.page.category': 'Kategori',
+  'lumen.requests.page.status': 'Status',
+  'lumen.requests.page.noRequestsYet': 'Inga förfrågningar än',
+  'lumen.requests.page.nothingHere': 'Inget här',
+  'lumen.requests.page.nobodyRequested': 'Ingen har bett om något.',
+  'lumen.requests.page.noFilterMatches':
+    'Inga förfrågningar matchar filtret just nu.',
+  'lumen.requests.page.nothingReady': 'Inget är klart än',
+  'lumen.requests.page.noActiveRequests': 'Inga aktiva förfrågningar',
+  'lumen.requests.page.findSomething': 'Hitta något under',
+  'lumen.requests.page.discover': 'Upptäck',
+  'lumen.requests.page.period': '.',
+  'lumen.requests.filter.all': 'Alla',
+  'lumen.requests.filter.pending': 'Väntar',
+  'lumen.requests.filter.processing': 'Laddas ner',
+  'lumen.requests.filter.incomplete': 'Ofullständiga',
+  'lumen.requests.filter.attention': 'Behöver åtgärdas',
+  'lumen.requests.filter.unavailable': 'Inte tillgänglig',
+  'lumen.requests.filter.failed': 'Misslyckad',
+  'lumen.requests.filter.completed': 'Slutförd',
+  'lumen.requests.filter.available': 'Tillgänglig',
+  'lumen.requests.filter.software': 'Programvara',
+  'lumen.requests.actions.history': 'Historik',
+  'lumen.requests.actions.cancel': 'Avbryt',
+  'lumen.requests.actions.cancelTitle': 'Vill du avbryta förfrågan?',
+  'lumen.requests.actions.cancelBody':
+    '{title} hämtas inte. Du kan skicka en ny förfrågan senare.',
+  'lumen.requests.actions.confirmCancel': 'Avbryt förfrågan',
+  'lumen.requests.actions.keep': 'Behåll',
+  'lumen.requests.actions.declineTitle': 'Vill du avslå förfrågan?',
+  'lumen.requests.actions.declineBody':
+    '{title} hämtas inte, och den som skickade förfrågan ser att den har avslagits.',
+  'lumen.requests.actions.confirmDecline': 'Avslå förfrågan',
+  'lumen.requests.actions.removeRequestTitle':
+    'Vill du ta bort förfrågan för {title}?',
+  'lumen.requests.actions.removeRequestBody':
+    'Förfrågan för {title} tas bort permanent. Det går inte att ångra.',
+  'lumen.requests.actions.confirmRemoveRequest': 'Ta bort förfrågan',
+  'lumen.requests.actions.removeMediaTitle':
+    'Vill du ta bort {title} från tjänsten?',
+  'lumen.requests.actions.removeMediaBody':
+    'Kopian av {title} som tjänsten hanterar tas bort. Förfrågan och historiken finns kvar i SeerrNG.',
+  'lumen.requests.actions.confirmRemoveMedia': 'Ta bort från tjänsten',
+  'lumen.requests.actions.approvedToast': 'Förfrågan godkändes',
+  'lumen.requests.actions.declinedToast': 'Förfrågan avslogs',
+  'lumen.requests.actions.retriedToast': 'Förfrågan skickades igen',
+  'lumen.requests.actions.removedToast': 'Förfrågan togs bort',
+  'lumen.requests.actions.cancelledToast': 'Förfrågan avbröts',
+  'lumen.requests.actions.updateFailed':
+    'Det gick inte att uppdatera förfrågan',
+  'lumen.requests.actions.cancelFailed': 'Det gick inte att avbryta',
+  'lumen.status.waitingApproval': 'Väntar på godkännande',
+  'lumen.status.approved': 'Godkänd',
+  'lumen.status.searching': 'Söker',
+  'lumen.status.importing': 'Importerar',
+  'lumen.status.checkingLibrary': 'Kontrollerar biblioteket',
+  'lumen.status.couldntGet': 'Gick inte att hämta',
+  'lumen.status.declined': 'Avslagen',
+  'lumen.status.cancelled': 'Avbruten',
+  'lumen.status.unavailable': 'Inte tillgänglig',
+  'lumen.status.statusUnavailable': 'Status inte tillgänglig',
+  'lumen.status.differentEdition': 'Annan utgåva i biblioteket',
+  'lumen.status.on4kServer': '4K på {server}',
+  'lumen.status.overQuota': 'Kvoten överskriden',
+  'lumen.requests.row.autoQueued': 'Automatiskt köad',
+  'lumen.requests.row.differentEditionDetail':
+    'Boken finns redan i ditt bibliotek, men i en annan utgåva än den du bad om.',
+  'lumen.requests.row.episodeQueueAhead': 'Avsnittskö · {count} före',
+  'lumen.requests.row.etaAlmostDone': 'Nästan klart',
+  'lumen.requests.row.etaHours': 'Cirka {count} tim kvar',
+  'lumen.requests.row.etaHoursPlural': 'Cirka {count} tim kvar',
+  'lumen.requests.row.etaMinutes': 'Cirka {count} min kvar',
+  'lumen.requests.row.newEpisodesAsTheyAir':
+    'Nya avsnitt läggs till när de sänds',
+  'lumen.requests.row.fewEpisodesMissing': 'Några avsnitt saknas',
+  'lumen.requests.row.season': 'Säsong {seasons}',
+  'lumen.requests.row.seasons': 'Säsonger {seasons}',
+  'lumen.requests.row.seasonsNotFound': '{seasons} har inte hittats än',
+  'lumen.requests.row.seasonNotFound': '{seasons} har inte hittats än',
+  'lumen.requests.invalidLink': 'Länken till förfrågan är ogiltig.',
+  'lumen.collectionRequest.chooseDestination':
+    'Välj vart förfrågan ska skickas',
+  'lumen.collectionRequest.clearSelection': 'Rensa urval',
+  'lumen.collectionRequest.close': 'Stäng',
+  'lumen.collectionRequest.eligibility.alreadyRequested':
+    'Förfrågan finns redan',
+  'lumen.collectionRequest.eligibility.blocklisted': 'På blocklistan',
+  'lumen.collectionRequest.eligibility.inLibrary': 'Finns i biblioteket',
+  'lumen.collectionRequest.eligibility.unavailable': 'Inte tillgänglig',
+  'lumen.collectionRequest.noFilterMatches':
+    'Inga filmer matchar de här filtren.',
+  'lumen.collectionRequest.noLongerInCollection':
+    'Ingår inte längre i samlingen',
+  'lumen.collectionRequest.quality': 'Kvalitet',
+  'lumen.collectionRequest.requestAnyway': 'Skicka ändå ({count})',
+  'lumen.collectionRequest.requestRejected': 'Förfrågan avvisades',
+  'lumen.collectionRequest.requestSelected':
+    'Skicka förfrågningar för valda ({count})',
+  'lumen.collectionRequest.requestSubmitted': 'Förfrågan skickad',
+  'lumen.collectionRequest.resultReview':
+    'Gå igenom resultatet för varje förfrågan och den uppdaterade samlingen innan du försöker igen.',
+  'lumen.collectionRequest.resultSummary':
+    '{accepted} av {total} förfrågningar skickades.',
+  'lumen.collectionRequest.resultUnconfirmed': 'Obekräftat resultat',
+  'lumen.collectionRequest.selectEligibleMovies':
+    'Välj filmer som kan efterfrågas',
+  'lumen.collectionRequest.submitting': 'Skickar förfrågningar…',
+  'lumen.collectionRequest.title': 'Skicka förfrågan om samlingen',
+  'lumen.collectionRequest.verifyFailure':
+    'Det gick inte att verifiera samlingen. Försök igen innan du skickar förfrågningarna.',
+  'lumen.videoCollectionFilters.any': 'Alla',
+  'lumen.videoCollectionFilters.before1970': 'Före 1970',
+  'lumen.videoCollectionFilters.canceled': 'Avbruten',
+  'lumen.videoCollectionFilters.clear': 'Rensa filter',
+  'lumen.videoCollectionFilters.ended': 'Avslutad',
+  'lumen.videoCollectionFilters.genre': 'Genre',
+  'lumen.videoCollectionFilters.group': 'Samlingsfilter',
+  'lumen.videoCollectionFilters.inProduction': 'Under produktion',
+  'lumen.videoCollectionFilters.language': 'Språk',
+  'lumen.videoCollectionFilters.minimumRating': 'Lägsta betyg',
+  'lumen.videoCollectionFilters.pilot': 'Pilotavsnitt',
+  'lumen.videoCollectionFilters.planned': 'Planerad',
+  'lumen.videoCollectionFilters.releaseYear': 'Utgivningsår',
+  'lumen.videoCollectionFilters.returning': 'Återkommande serie',
+  'lumen.videoCollectionFilters.seriesStatus': 'Seriestatus',
+  'lumen.collectionRequest.streamingPolicyBlocked':
+    'Finns på din streamingtjänst.',
+  'lumen.collectionQueue.title': 'Köa samlingen',
+  'lumen.collectionQueue.description':
+    'Förfrågningar skickas i filmernas utgivningsordning i takt med att du tittar, med dina vanliga förfrågningsinställningar. Filmer som redan har efterfrågats räknas in i bufferten.',
+  'lumen.collectionQueue.quality': 'Kvalitet',
+  'lumen.collectionQueue.existing4k': '4K (befintlig kö)',
+  'lumen.collectionQueue.moviesAhead': 'Filmer i förväg',
+  'lumen.collectionQueue.oneMovie': '1 film',
+  'lumen.collectionQueue.twoMovies': '2 filmer',
+  'lumen.collectionQueue.loading': 'Läser in samlingens kö…',
+  'lumen.collectionQueue.refreshFailure':
+    'Det gick inte att uppdatera köns status. Försöker igen…',
+  'lumen.collectionQueue.confirmFailure':
+    'Det gick inte att bekräfta ändringen. Kontrollera kön innan du försöker igen.',
+  'lumen.collectionQueue.status.active': 'Kön är aktiv',
+  'lumen.collectionQueue.status.waiting': 'Väntar',
+  'lumen.collectionQueue.status.completed': 'Alla filmer har köats',
+  'lumen.collectionQueue.status.stopped': 'Kön har stoppats',
+  'lumen.collectionQueue.progress':
+    '{watched} sedda · {requested} efterfrågade via den här kön · {total} totalt',
+  'lumen.collectionQueue.reason.playback-unlinked':
+    'Koppla ditt Plex-, Jellyfin- eller Emby-konto för att fortsätta.',
+  'lumen.collectionQueue.reason.request-policy':
+    'Kontrollera behörigheten att skicka förfrågningar, kvoterna, posterna i blocklistan eller tjänsteinställningarna. Väntande förfrågningar behöver fortfarande godkännas.',
+  'lumen.collectionQueue.reason.provider-unavailable':
+    'Visningshistoriken är inte tillgänglig. SeerrNG försöker igen automatiskt.',
+  'lumen.collectionQueue.reason.request-cancelled':
+    'En tidigare förfrågan saknas eller har avbrutits. Starta om kön för att skicka nya förfrågningar för de filmer som saknas.',
+  'lumen.collectionQueue.accessRequired':
+    'För att starta en kö måste du ha behörighet att skicka filmförfrågningar och minst en kvalitetsnivå måste vara aktiverad.',
+  'lumen.collectionQueue.stopExplanation':
+    'När du stoppar kön skickas inga nya förfrågningar. Befintliga förfrågningar och nedladdade filer finns kvar.',
+  'lumen.collectionQueue.start': 'Starta kön',
+  'lumen.collectionQueue.stop': 'Stoppa kön',
+  'lumen.collectionQueue.restart': 'Starta om kön',
+  'lumen.collectionQueue.close': 'Stäng',
+  'lumen.collectionPlayback.chooseDevice': 'Välj…',
+  'lumen.collectionPlayback.close': 'Stäng',
+  'lumen.collectionPlayback.createPlaylist': 'Skapa spellista för uppspelning',
+  'lumen.collectionPlayback.device': 'Enhet',
+  'lumen.collectionPlayback.deviceFailure':
+    'Det gick inte att bekräfta uppspelningen. Kontrollera den valda enheten.',
+  'lumen.collectionPlayback.devices': 'Uppspelningsenheter',
+  'lumen.collectionPlayback.devicesFailure':
+    'Det gick inte att läsa in uppspelningsenheterna',
+  'lumen.collectionPlayback.loadingDevices': 'Läser in uppspelningsenheter…',
+  'lumen.collectionPlayback.noDevices':
+    'Det finns inga tillgängliga enheter som är både aktiva och behöriga.',
+  'lumen.collectionPlayback.openPlaylist': 'Öppna spellista',
+  'lumen.collectionPlayback.playOnDevice': 'Spela upp på enhet',
+  'lumen.collectionPlayback.playableMovies': 'Spelbara filmer',
+  'lumen.collectionPlayback.playbackDevice': 'Uppspelningsenhet',
+  'lumen.collectionPlayback.playbackQuality': 'Uppspelningskvalitet',
+  'lumen.collectionPlayback.playlistFailure':
+    'Det gick inte att öppna en spellista för det här urvalet.',
+  'lumen.collectionPlayback.playlistWarning':
+    'När du skapar en spellista ersätter den medieserverns spellista Aktuellt urval.',
+  'lumen.collectionPlayback.quality': 'Kvalitet',
+  'lumen.collectionPlayback.retry': 'Försök igen',
+  'lumen.collectionPlayback.selectionLimit': 'Välj högst 1 000 filmer.',
+  'lumen.collectionPlayback.startedOn': 'Uppspelningen startade på {device}.',
+  'lumen.collectionPlayback.title': 'Spela upp samling',
+  'lumen.requests.episodeQueue.retry': 'Försök igen med avsnittskön',
+  'lumen.requests.episodeQueue.identity':
+    'Avsnittskön kräver en matchning i TVDB.',
+  'lumen.requests.episodeQueue.start':
+    'Välj ett avsnitt att starta avsnittskön med. Kön går vidare när du spelar upp avsnitt via ett länkat konto i Plex, Jellyfin eller Emby.',
+  'lumen.requests.episodeQueue.season': 'Startsäsong',
+  'lumen.requests.episodeQueue.empty':
+    'Det finns inga avsnitt att begära i den här säsongen.',
+  'lumen.requests.episodeQueue.episode': 'Startavsnitt',
+  'lumen.requests.episodeQueue.choose': 'Välj avsnitt',
+  'lumen.requests.episodeQueue.defaultOption':
+    'Kontots standardinställning ({count})',
+  'lumen.requests.episodeQueue.cancel': 'Avbryt',
+  'lumen.requests.episodeQueue.saveFailure':
+    'Det gick inte att bekräfta ändringen av avsnittskön. Kontrollera förfrågan innan du försöker igen.',
+  'lumen.requests.episodeQueue.title': 'Avsnittskö',
+  'lumen.requests.episodeQueue.saved': 'Avsnittskön har sparats.',
+  'lumen.requests.episodeQueue.pendingHelp':
+    'Om förfrågan väntar på godkännande väljer du ett startavsnitt innan den godkänns.',
+  'lumen.requests.episodeQueue.loading':
+    'Läser in kontots standardinställning…',
+  'lumen.requests.episodeQueue.off': 'Av',
+  'lumen.requests.episodeQueue.description':
+    'Kölängden styr hur många kommande avsnitt som hålls begärda när du tittar vidare. Befintliga förfrågningar och nedladdningar påverkas inte.',
+  'lumen.requests.episodeQueue.length': 'Kölängd',
+  'lumen.requests.episodeQueue.save': 'Spara avsnittskön',
+  'lumen.requests.episodeQueue.conflict':
+    'Den här köinställningen kan inte längre användas för förfrågan. Läs in förfrågan på nytt och försök igen.',
+  'lumen.requests.episodeQueue.accountDefault': 'kontots standardinställning',
+  'lumen.requests.episodeQueue.oneEpisode': '1 avsnitt',
+  'lumen.requests.episodeQueue.multipleEpisodes': '{count} avsnitt',
+  'lumen.games.catalogTitle': 'Spel',
+  'lumen.games.pcRequestHint':
+    'PC-spel. Välj system när du skickar en förfrågan.',
+  'lumen.games.consoleRequestHint':
+    'Välj konsol när du skickar en förfrågan, så levereras spelet redo att köras i din emulator.',
+  'lumen.games.translationsAndHacks': 'Översättningar och hack',
+  'lumen.games.platformGroup': 'Plattform',
+  'lumen.games.searchPc': 'Sök efter PC-spel…',
+  'lumen.games.searchRetro': 'Sök efter retrospel…',
+  'lumen.games.searchConsole': 'Sök efter konsolspel…',
+  'lumen.games.catalogueUnavailable': 'Ingen av spelkatalogerna svarade.',
+  'lumen.games.catalogueWhat': 'spel',
+  'lumen.games.availabilityUnknown': 'Okänd tillgänglighet',
+  'lumen.games.ownedInQuestarr': 'Ägs i QuestarrNG',
+  'lumen.games.tracked': 'Bevakas',
+  'lumen.games.noGamesFound': 'Inga spel hittades',
+  'lumen.games.tryFullTitle': 'Prova att söka på spelets fullständiga titel.',
+  'lumen.games.systemLabel': 'System',
+  'lumen.games.buildLabel': 'Bygge',
+  'lumen.games.consoleLabel': 'Konsol',
+  'lumen.games.chooseOption': 'Välj…',
+  'lumen.games.chooseConsole': 'Välj en konsol',
+  'lumen.games.noRetroConsole':
+    'Spelet finns inte listat för någon retrokonsol som den här servern stöder.',
+  'lumen.games.noModernConsole':
+    'Spelet finns inte listat för någon modern konsol som den här servern stöder.',
+  'lumen.games.requestAction': 'Skicka förfrågan',
+  'lumen.games.translationsForGame':
+    'Översättningar och hack för det här spelet',
+  'lumen.games.waitingApproval': 'Väntar på godkännande',
+  'lumen.games.requestedTitle': 'Förfrågan om {title} skickad',
+  'lumen.games.quotaReached': 'Du har nått gränsen för spelförfrågningar.',
+  'lumen.games.softwareQuota': 'kvot för programvaruförfrågningar',
+  'lumen.games.softwareQuotaLoadFailure':
+    'Det gick inte att läsa in gränserna för programvaruförfrågningar.',
+  'lumen.games.softwareQuotaReached':
+    'Du har nått gränsen för programvaruförfrågningar.',
+  'lumen.games.softwareQuotaRemaining':
+    '{remaining} av {limit} programvaruförfrågningar kvar.',
+  'lumen.games.recheckQuota': 'Kontrollera kvoten igen',
+  'lumen.games.gameWhat': 'det här spelet',
+  'lumen.sports.followed': 'Följer',
+  'lumen.sports.catalogTitle': 'Sport',
+  'lumen.sports.catalogHint':
+    'Hitta en liga eller tävling att följa. Evenemangen spelas in när de äger rum.',
+  'lumen.sports.searchPlaceholder':
+    'Sök efter ligor – Premier League, NFL, F1…',
+  'lumen.sports.teamFollows': 'Följda lag och inspelningar',
+  'lumen.sports.catalogWhat': 'sport',
+  'lumen.sports.searchLeague': 'Sök efter en liga',
+  'lumen.sports.trySearch': 'Sök på en sport, en liga eller ett land.',
+  'lumen.sports.noLeagues': 'Inga ligor hittades',
+  'lumen.sports.tryFullName': 'Prova att söka på ligans fullständiga namn.',
+  'lumen.sports.sendRequest': 'Skicka förfrågan',
+  'lumen.sports.autoApproved': 'Godkänns automatiskt',
+  'lumen.sports.approvalRequired': 'Kräver godkännande',
+  'lumen.sports.quotaReached': 'Gränsen för tv-förfrågningar har nåtts.',
+  'lumen.sports.quotaRemaining':
+    '{remaining} av {limit} tv-förfrågningar kvar.',
+  'lumen.sports.recheckQuota': 'Kontrollera kvoten igen',
+  'lumen.sports.defaultService': 'Standardtjänst',
+  'lumen.sports.followLeague': 'Följ ligan',
+  'lumen.sports.chooseService': 'Välj Sportarr-tjänst',
+  'components.SportarrDetails.previousPage': 'Föregående sida',
+  'components.SportarrDetails.page': 'Sida {page}',
+  'components.SportarrDetails.nextPage': 'Nästa sida',
+  'lumen.sports.requestedToast': 'Förfrågan om ligan skickad',
+  'lumen.sports.unmonitoredHint':
+    'Ligan finns i Sportarr men bevakas inte. Aktivera bevakning i Sportarr för att se ligans evenemang här.',
+  'lumen.swipe.allSeasons': 'Alla säsonger',
+  'lumen.swipe.alreadyRead': 'Redan läst',
+  'lumen.swipe.alreadySeen': 'Redan sett',
+  'lumen.swipe.applyFilters': 'Använd filter',
+  'lumen.swipe.audiobook': 'Ljudbok',
+  'lumen.swipe.backToRecommendations': 'Tillbaka till rekommendationerna',
+  'lumen.swipe.bookRequestFormat': 'Format för bokförfrågan',
+  'lumen.swipe.cancel': 'Avbryt',
+  'lumen.swipe.category.adult': 'Vuxeninnehåll',
+  'lumen.swipe.category.audiobook': 'Ljudböcker',
+  'lumen.swipe.category.book': 'Böcker',
+  'lumen.swipe.category.comic': 'Tecknade serier',
+  'lumen.swipe.category.magazine': 'Tidskrifter',
+  'lumen.swipe.category.movie': 'Filmer',
+  'lumen.swipe.category.music': 'Musik',
+  'lumen.swipe.category.software-game': 'PC-spel',
+  'lumen.swipe.category.software-modern': 'Appar',
+  'lumen.swipe.category.software-retro': 'Retrospel',
+  'lumen.swipe.category.sports': 'Sport',
+  'lumen.swipe.category.tv': 'Serier',
+  'lumen.swipe.categoryLabel': 'Kategori',
+  'lumen.swipe.chooseTarget': 'Välj mål för förfrågan',
+  'lumen.swipe.deckFilters': 'Filter för kortleken',
+  'lumen.swipe.ebook': 'E-bok',
+  'lumen.swipe.favoriteCategory': 'Favoritkategori',
+  'lumen.swipe.favoriteTitles': 'Favorittitlar ({count} av 25)',
+  'lumen.swipe.favoriteTitlesLabel': 'favorittitlar',
+  'lumen.swipe.firstSeason': 'Första säsongen',
+  'lumen.swipe.fromYear': 'Från år',
+  'lumen.swipe.fullHistory': 'Hela historiken',
+  'lumen.swipe.genreSubject': 'Genre eller ämne',
+  'lumen.swipe.historySaveError':
+    'Förfrågan skapades, men historiken i Svep kunde inte sparas.',
+  'lumen.swipe.invalidYearRange': 'Startåret får inte vara senare än slutåret.',
+  'lumen.swipe.loadMore': 'Ladda fler rekommendationer',
+  'lumen.swipe.loading': 'Laddar Svep…',
+  'lumen.swipe.loadingFavorites': 'Laddar favorittitlar…',
+  'lumen.swipe.loadingRecommendations': 'Laddar rekommendationer…',
+  'lumen.swipe.magazineCatalog': 'Tidskriftskatalog',
+  'lumen.swipe.minimumRating': 'Lägsta betyg',
+  'lumen.swipe.noCategories': 'Det finns inga rekommendationskategorier.',
+  'lumen.swipe.noFavorites':
+    'Det finns inga titlar från ditt bibliotek eller dina förfrågningar.',
+  'lumen.swipe.noFilteredTitles':
+    'Inga fler titlar på den här sidan matchar filtren.',
+  'lumen.swipe.noRecommendations':
+    'Det finns inga fler rekommendationer i den här kortleken.',
+  'lumen.swipe.pass': 'Hoppa över',
+  'lumen.swipe.pcVariant': 'PC-version',
+  'lumen.swipe.preferences': 'Inställningar för Svep',
+  'lumen.swipe.preferencesSaveError':
+    'Det gick inte att spara inställningarna för Svep.',
+  'lumen.swipe.preferencesSaved': 'Inställningarna för Svep har sparats.',
+  'lumen.swipe.previousDecisions': 'tidigare val',
+  'lumen.swipe.publicCatalog': 'Offentlig katalog',
+  'lumen.swipe.publisher': 'Utgivare',
+  'lumen.swipe.ratedTitles': 'Betygsatta titlar',
+  'lumen.swipe.recommendationSources': 'Källor till rekommendationer',
+  'lumen.swipe.recommendations': 'rekommendationer',
+  'lumen.swipe.request': 'Skicka förfrågan',
+  'lumen.swipe.requestAnyway': 'Skicka förfrågan ändå',
+  'lumen.swipe.requestPreferences': 'inställningar för förfrågningar',
+  'lumen.swipe.requestedTitle': 'Förfrågan om {title} har skickats.',
+  'lumen.swipe.resetFilters': 'Återställ filter',
+  'lumen.swipe.savePreferences': 'Spara inställningar för Svep',
+  'lumen.swipe.searchDeck': 'Sök i kortleken',
+  'lumen.swipe.searchTitles': 'Sök efter titlar',
+  'lumen.swipe.selectedFavorites': 'Valda favoriter',
+  'lumen.swipe.seriesRequestDefault': 'Standardval för serieförfrågningar',
+  'lumen.swipe.shortcutHelp':
+    'Sätt fokus här för att använda kortkommandon. Vänster hoppar över, höger skickar en förfrågan, upp markerar som sett eller läst och Backspace ångrar.',
+  'lumen.swipe.shortcuts': 'Kortkommandon för Svep',
+  'lumen.swipe.streamingPolicy': 'Regler för streamingförfrågningar',
+  'lumen.swipe.targetSystem': 'Målsystem',
+  'lumen.swipe.tasteNotes': 'Anteckningar om din smak',
+  'lumen.swipe.title': 'Svep',
+  'lumen.swipe.toYear': 'Till och med år',
+  'lumen.swipe.trackedMagazines': 'Bevakade tidskrifter',
+  'lumen.swipe.unavailable':
+    'Svep är inte tillgängligt för ditt konto. Fråga administratören.',
+  'lumen.swipe.undoDecision': 'Ångra senaste valet',
+  'lumen.swipe.updateError': 'Det gick inte att uppdatera Svep. Försök igen.',
+  'lumen.swipe.viewHistory': 'Visa svephistorik',
+  'lumen.adult.bookmarkedService': 'Bokmärkt tjänst',
+  'lumen.adult.serverFilter': 'Tjänst',
+  'lumen.adult.allServices': 'Alla',
+  'lumen.adult.sceneLoadFailed': 'Det gick inte att läsa in scenen',
+  'lumen.adult.quota': 'Förfrågningskvot för vuxeninnehåll',
+  'lumen.adult.quotaLoadFailure':
+    'Det gick inte att läsa in förfrågningskvoten för vuxeninnehåll.',
+  'lumen.adult.quotaLoading':
+    'Kontrollerar förfrågningskvoten för vuxeninnehåll…',
+  'lumen.adult.quotaReached':
+    'Förfrågningskvoten för vuxeninnehåll är uppnådd.',
+  'lumen.adult.quotaRemaining':
+    '{remaining} av {limit} förfrågningar om vuxeninnehåll återstår.',
+  'lumen.adult.quotaPeriod': 'Kvotperiod: {days} dagar.',
+  'lumen.adult.recheckQuota': 'Kontrollera kvoten igen',
+  'lumen.adult.requestTitle': 'Begär en scen med vuxeninnehåll',
+  'lumen.adult.requestBackendFailure':
+    'Ett fel uppstod när förfrågan om vuxeninnehåll behandlades.',
+  'lumen.adult.requestFailure':
+    'Det gick inte att skicka förfrågan om vuxeninnehåll.',
+  'lumen.adult.requestSubmitted': 'Förfrågan om vuxeninnehåll har skickats.',
+  'lumen.comics.title': 'Serier/manga',
+  'lumen.comics.guidance':
+    'Be om att få en manga eller tecknad serie tillagd. Nya volymer och nummer läggs till när de ges ut. Manga läggs till i engelsk utgåva om du inte väljer en annan.',
+  'lumen.comics.search': 'Sök efter tecknade serier och manga…',
+  'lumen.comics.catalogue': 'Katalog över tecknade serier',
+  'lumen.comics.type': 'Typ',
+  'lumen.comics.all': 'Alla',
+  'lumen.comics.manga': 'Manga',
+  'lumen.comics.library': 'Bibliotek',
+  'lumen.comics.inLibrary': 'Finns i biblioteket',
+  'lumen.comics.notYet': 'Inte än',
+  'lumen.comics.sort': 'Sortera',
+  'lumen.comics.status': 'Status',
+  'lumen.comics.any': 'Alla',
+  'lumen.comics.ongoing': 'Pågående',
+  'lumen.comics.finished': 'Avslutade',
+  'lumen.comics.searchCatalogue': 'Sök i seriekatalogen',
+  'lumen.comics.catalogueFilters': 'Filter för seriekatalogen',
+  'lumen.comics.back': 'Tillbaka till serier och manga',
+  'lumen.comics.yourLibrary': 'Dina serier och din manga',
+  'lumen.comics.seeAll': 'Visa alla',
+  'lumen.comics.trendingManga': 'Trendande manga',
+  'lumen.comics.newManga': 'Ny manga',
+  'lumen.comics.western': 'Västerländska serier',
+  'lumen.comics.indexedOf': '{indexed} av {expected} volymer har indexerats.',
+  'lumen.comics.indexed': '{indexed} volymer har indexerats.',
+  'lumen.comics.checkAgain': 'Kontrollera igen',
+  'lumen.comics.noComics': 'Inga tecknade serier hittades',
+  'lumen.comics.tryFilters':
+    'Prova andra filter eller kontrollera om katalogen har indexerats klart.',
+  'lumen.comics.libraryEmpty': 'Biblioteket är tomt än så länge',
+  'lumen.comics.requestSeries':
+    'Be om att få en serie tillagd så dyker den upp här.',
+  'lumen.comics.allOwned': 'Du har redan alla de här',
+  'lumen.comics.tryGenre': 'Prova en annan genre eller välj Alla.',
+  'lumen.comics.cataloguing': 'Västerländska serier katalogiseras fortfarande',
+  'lumen.comics.cataloguingHint':
+    'SeerrNG läser in ComicVines katalog i bakgrunden. Under tiden kan du söka efter en serie.',
+  'lumen.comics.nothingHere': 'Inget här',
+  'lumen.comics.sort.popular': 'Populära',
+  'lumen.comics.sort.trending': 'Trendande',
+  'lumen.comics.sort.newest': 'Nyast',
+  'lumen.comics.sort.title': 'A–Ö',
+  'lumen.comics.sort.issues': 'Flest nummer',
+  'lumen.comics.libraryGrid': 'I ditt bibliotek',
+  'lumen.comics.notYetGrid': 'Inte i ditt bibliotek än',
+  'lumen.comics.keyHelp':
+    'En administratör kan lägga till en i SeerrNG under Inställningar › Allmänt. Du kan fortfarande bläddra bland manga.',
+  'lumen.comics.popularManga': 'Populär manga',
+  'lumen.bookRecommendations.noToken':
+    'Lägg till en API-token för Hardcover i en Hardcover-lista i din profil.',
+  'lumen.bookRecommendations.scope':
+    'Din Hardcover-token behöver behörighet att läsa rekommendationsflöden.',
+  'lumen.bookRecommendations.rejected': 'Hardcover avvisade din API-token.',
+  'lumen.bookRecommendations.unavailable':
+    'Rekommendationer från Hardcover är inte tillgängliga.',
+  'lumen.bookRecommendations.standalones': 'Endast fristående böcker',
+  'lumen.bookRecommendations.firstInSeries':
+    'Fristående böcker och första boken i en serie',
+  'lumen.bookRecommendations.lessPopular': 'Mindre populära fynd',
+  'lumen.bookRecommendations.title': 'Bokrekommendationer',
+  'lumen.bookRecommendations.feeds': 'rekommendationsflöden',
+  'lumen.bookRecommendations.feedsHeading': 'Flöden från Hardcover',
+  'lumen.bookRecommendations.yours': 'Dina',
+  'lumen.bookRecommendations.featured': 'Utvalda',
+  'lumen.bookRecommendations.popular': 'Populära',
+  'lumen.bookRecommendations.likes': '{count} gilla-markeringar',
+  'lumen.bookRecommendations.showBooksFor': 'Visa böcker: {title}',
+  'lumen.bookRecommendations.showBooks': 'Visa böcker',
+  'lumen.bookRecommendations.feedUnavailable':
+    'Det här rekommendationsflödet är inte tillgängligt.',
+  'lumen.bookRecommendations.refreshFeeds': 'Uppdatera flöden',
+  'lumen.bookRecommendations.clearFeed': 'Rensa flödesval',
+  'lumen.bookRecommendations.noFeeds': 'Inga rekommendationsflöden hittades.',
+  'lumen.bookRecommendations.onlyAuthors': 'Endast dessa författare',
+  'lumen.bookRecommendations.commaNames': 'Ange namn åtskilda med kommatecken',
+  'lumen.bookRecommendations.excludeAuthors': 'Uteslut dessa författare',
+  'lumen.bookRecommendations.format': 'Format',
+  'lumen.bookRecommendations.ebook': 'E-bok',
+  'lumen.bookRecommendations.audiobook': 'Ljudbok',
+  'lumen.bookRecommendations.applyFilters': 'Använd filter',
+  'lumen.bookRecommendations.showingBooks': 'Visar {shown} av {total}.',
+  'lumen.bookRecommendations.noBooksMatch': 'Inga böcker matchar filtren.',
+  'lumen.bookRecommendations.moreLike': 'Mer sånt här',
+  'lumen.bookRecommendations.lessLike': 'Mindre sånt här',
+  'lumen.bookRecommendations.openBook': 'Öppna bok',
+  'lumen.bookRecommendations.createHeading': 'Skapa ett rekommendationsflöde',
+  'lumen.bookRecommendations.titleField': 'Titel',
+  'lumen.bookRecommendations.mood': 'Stämning (valfritt)',
+  'lumen.bookRecommendations.description': 'Beskrivning (valfritt)',
+  'lumen.bookRecommendations.genresInclude': 'Genrer att ta med',
+  'lumen.bookRecommendations.commaGenres':
+    'Ange genrer åtskilda med kommatecken',
+  'lumen.bookRecommendations.genresAvoid': 'Genrer att undvika',
+  'lumen.bookRecommendations.seriesPosition': 'Plats i serien',
+  'lumen.bookRecommendations.anyPosition': 'Valfri plats',
+  'lumen.bookRecommendations.firstOrStandalone':
+    'Fristående böcker och första delen i serier',
+  'lumen.bookRecommendations.preferLessPopular':
+    'Prioritera mindre populära böcker',
+  'lumen.bookRecommendations.createOnHardcover': 'Skapa på Hardcover',
+  'lumen.bookRecommendations.created': 'Rekommendationsflödet har skapats.',
+  'lumen.bookRecommendations.loadError': 'Det gick inte att läsa in flödet.',
+  'lumen.bookRecommendations.noMatch': 'Ingen matchning hittades i katalogen.',
+  'lumen.bookRecommendations.openError': 'Det gick inte att hitta boken.',
+  'lumen.bookRecommendations.createError': 'Det gick inte att skapa flödet.',
+  'lumen.comicDetail.cancelled': 'Avbruten',
+  'lumen.comicDetail.chooseEdition': 'Välj en utgåva',
+  'lumen.comicDetail.comic': 'Tecknad serie',
+  'lumen.comicDetail.comicLanguageEdition':
+    'Tecknad serie, utgåva på {language}',
+  'lumen.comicDetail.downloadProgress': 'Nedladdningsstatus',
+  'lumen.comicDetail.edition': 'Utgåva',
+  'lumen.comicDetail.editionCount': '{count} utgåvor',
+  'lumen.comicDetail.editionLookupFailed':
+    'Det gick inte att hämta utgåvorna just nu. Försök igen om en minut.',
+  'lumen.comicDetail.editions': 'Utgåvor',
+  'lumen.comicDetail.configuredRootFolder': 'Inställt standardval ({path})',
+  'lumen.comicDetail.defaultService': 'Standard ({name})',
+  'lumen.comicDetail.finished': 'Klar',
+  'lumen.comicDetail.inLibrary': 'Finns i biblioteket',
+  'lumen.comicDetail.issue': 'Nummer',
+  'lumen.comicDetail.issueCount': '{count} nummer',
+  'lumen.comicDetail.issueUnit': 'nummer',
+  'lumen.comicDetail.issueUnitPlural': 'nummer',
+  'lumen.comicDetail.issues': 'Nummer',
+  'lumen.comicDetail.lookingUpEditions': 'Söker efter utgåvor…',
+  'lumen.comicDetail.manga': 'Manga',
+  'lumen.comicDetail.mangaLanguageEdition': 'Manga, utgåva på {language}',
+  'lumen.comicDetail.noComicService':
+    'Ingen tjänst för tecknade serier är konfigurerad. Det går inte att begära serier.',
+  'lumen.comicDetail.quota': 'kvot för serieförfrågningar',
+  'lumen.comicDetail.quotaLoadFailure':
+    'Det gick inte att hämta gränserna för serieförfrågningar.',
+  'lumen.comicDetail.quotaReached':
+    'Du har nått gränsen för hur många serier du kan begära.',
+  'lumen.comicDetail.quotaRemaining':
+    '{remaining} av {limit} serieförfrågningar kvar.',
+  'lumen.comicDetail.quotaPeriod': 'Kvotperiod: {days} dagar.',
+  'lumen.comicDetail.quotaLoading':
+    'Kontrollerar kvoten för serieförfrågningar…',
+  'lumen.comicDetail.recheckQuota': 'Kontrollera kvoten igen',
+  'lumen.comicDetail.confirmRequestTitle': 'Begär serie',
+  'lumen.comicDetail.confirmRequestHelp':
+    'Kontrollera kvoten för serieförfrågningar och bekräfta förfrågan.',
+  'lumen.comicDetail.noComicVineEdition':
+    'ComicVine har ännu ingen utgåva av den här serien, så den går inte att begära.',
+  'lumen.comicDetail.noEdition': 'Ingen utgåva att begära än',
+  'lumen.comicDetail.onHiatus': 'Pausad',
+  'lumen.comicDetail.oneIssue': '1 nummer',
+  'lumen.comicDetail.oneVolume': '1 volym',
+  'lumen.comicDetail.ongoing': 'Pågående',
+  'lumen.comicDetail.publisher': 'Förlag',
+  'lumen.comicDetail.readInKavita': 'Läs i Kavita',
+  'lumen.comicDetail.recommended': 'Rekommenderat',
+  'lumen.comicDetail.requestEdition': 'Begär · {edition}',
+  'lumen.comicDetail.requestFailed': 'Förfrågan misslyckades',
+  'lumen.comicDetail.requestOptionsHelp':
+    'Välj en serietjänst. Om du väljer Kapowarr behöver du också välja en rotmapp.',
+  'lumen.comicDetail.requestOptionsTitle': 'Alternativ för serieförfrågan',
+  'lumen.comicDetail.requestManga': 'Begär manga',
+  'lumen.comicDetail.requestSeries': 'Begär serie',
+  'lumen.comicDetail.serviceFailure':
+    'Förfrågan skickades, men serietjänsten avvisade den vid bearbetningen.',
+  'lumen.comicDetail.service': 'Serietjänst',
+  'lumen.comicDetail.serviceLoadFailure':
+    'Det gick inte att läsa in alternativen för serietjänsten. Förfrågan använder standardtjänsten.',
+  'lumen.comicDetail.rootFolder': 'Rotmapp för Kapowarr',
+  'lumen.comicDetail.submitRequest': 'Skicka förfrågan',
+  'lumen.comicDetail.started': 'Startade',
+  'lumen.comicDetail.status': 'Status',
+  'lumen.comicDetail.theIssues': 'numren',
+  'lumen.comicDetail.theVolumes': 'volymerna',
+  'lumen.comicDetail.thisComic': 'den här serien',
+  'lumen.comicDetail.type': 'Typ',
+  'lumen.comicDetail.volUnit': 'vol.',
+  'lumen.comicDetail.volume': 'Volym',
+  'lumen.comicDetail.volumeCount': '{count} volymer',
+  'lumen.comicDetail.volumeUnitPlural': 'vol.',
+  'lumen.comicDetail.volumes': 'Volymer',
+  'lumen.readerShelf.manage': 'Hantera läshylla',
+  'lumen.readerShelf.title': 'Läshylla',
+  'lumen.readerShelf.connections': 'anslutningar till lästjänster',
+  'lumen.readerShelf.shelves': 'läshyllor',
+  'lumen.readerShelf.loading': 'Läser in inställningar för lästjänsten…',
+  'lumen.readerShelf.description':
+    'Skapa en hylla som uppdateras när matchande titlar läggs till i lästjänstens bibliotek.',
+  'lumen.readerShelf.service': 'Lästjänst',
+  'lumen.readerShelf.shareUsers': 'Dela med andra användare av lästjänsten',
+  'lumen.readerShelf.visibilityLocked':
+    'I BookOrbit går det inte att ändra synligheten när hyllan väl har skapats.',
+  'lumen.readerShelf.syncKobo': 'Synka till Kobo',
+  'lumen.readerShelf.saved': 'Läshyllan sparades',
+  'lumen.readerShelf.confirmedCount': 'Bekräftade titlar: {count}.',
+  'lumen.readerShelf.previewCount':
+    'Förhandsvisningen visar {count} träffar. Lästjänsten har ännu inte bekräftat det slutliga antalet.',
+  'lumen.readerShelf.openProvider': 'Öppna {provider}',
+  'lumen.readerShelf.createShelf': 'Skapa hylla',
+  'lumen.readerShelf.saveUpdates': 'Spara ändringar',
+  'lumen.readerShelf.currentMatches': 'Aktuella träffar: {count}',
+  'lumen.readerShelf.createEmpty': 'Skapa en tom hylla för framtida träffar',
+  'lumen.readerShelf.previewMatches': 'Förhandsvisa träffar',
+  'lumen.readerShelf.close': 'Stäng',
+  'lumen.readerShelf.configure': 'Ställ in leverans till läsaren',
+  'lumen.readerShelf.saveFailed': 'Det gick inte att spara läshyllan.',
+  'lumen.readerShelf.previewFailed':
+    'Det gick inte att kontrollera läsbiblioteket.',
+  'lumen.magazines.title': 'Tidskrifter',
+  'lumen.magazines.searchResultsGuidance':
+    'Sökresultat. Skicka en förfrågan om en titel för att börja få nya nummer.',
+  'lumen.magazines.publicGuidance':
+    'Sök efter tidskriftstitlar i Google Books.',
+  'lumen.magazines.trackedGuidance': 'Titlar som biblioteket följer.',
+  'lumen.magazines.search': 'Sök efter tidskrifter…',
+  'lumen.magazines.catalogue': 'Tidskriftskatalog',
+  'lumen.magazines.trackedTitles': 'Titlar som följs',
+  'lumen.magazines.publicCatalogue': 'Offentlig katalog',
+  'lumen.magazines.suggestedSearches': 'Sökförslag för tidskrifter',
+  'lumen.magazines.requestedTitle': 'Förfrågan om {title} skickad',
+  'lumen.magazines.requestTitle': 'Efterfråga ”{title}”',
+  'lumen.magazines.magazines': 'tidskrifter',
+  'lumen.magazines.noResults': 'Inga tidskrifter hittades',
+  'lumen.magazines.noTracked': 'Inga tidskrifter än',
+  'lumen.magazines.tryFullTitle':
+    'Prova att söka på tidskriftens fullständiga titel.',
+  'lumen.magazines.searchToRequest':
+    'Sök efter en titel för att skicka en förfrågan.',
+  'lumen.magazines.thisMagazine': 'den här tidskriften',
+  'lumen.magazines.requestMagazine': 'Efterfråga tidskrift',
+  'lumen.magazines.issueCount': '{count} nummer',
+  'lumen.magazines.issuesInLibrary': '{count} nummer i biblioteket',
+  'lumen.magazines.notYet': 'Inte än',
+  'lumen.magazines.latestIssue': 'Senaste numret',
+  'lumen.magazines.source': 'Källa',
+  'lumen.bookGrouping.author': 'Författare',
+  'lumen.bookGrouping.bibliography': 'Bibliografi',
+  'lumen.bookGrouping.bibliographyPages': 'Bibliografisidor',
+  'lumen.bookGrouping.previous': 'Föregående',
+  'lumen.bookGrouping.next': 'Nästa',
+  'lumen.bookGrouping.format': 'Format',
+  'lumen.bookGrouping.ebooks': 'E-böcker',
+  'lumen.bookGrouping.audiobooks': 'Ljudböcker',
+  'lumen.bookGrouping.firstPublished': 'Första utgivning',
+  'lumen.bookGrouping.before1970': 'Före 1970',
+  'lumen.bookGrouping.subject': 'Ämne',
+  'lumen.bookGrouping.minimumRating': 'Lägsta betyg',
+  'lumen.bookGrouping.language': 'Språk',
+  'lumen.bookGrouping.filters': 'Filter för bokserier',
+  'lumen.bookGrouping.any': 'Alla',
+  'lumen.bookGrouping.clearFilters': 'Rensa filter',
+  'lumen.bookGrouping.booksInSeries': 'Böcker i serien',
+  'lumen.bookGrouping.noFilterMatches': 'Inga böcker matchar de valda filtren.',
+  'lumen.bookGrouping.noBooks': 'Inga böcker hittades.',
+  'lumen.bookGrouping.bookSeries': 'Bokserier',
+  'lumen.bookGrouping.bookCountOne': '1 bok',
+  'lumen.bookGrouping.bookCount': '{count} böcker',
+  'lumen.patches.title': 'Översättningar och hack',
+  'lumen.patches.filteredContext':
+    'Visar projekt för det valda spelet och den valda konsolen.',
+  'lumen.patches.browseAll': 'Bläddra bland alla projekt',
+  'lumen.patches.searchTitles': 'Sök efter titlar',
+  'lumen.patches.kind': 'Typ',
+  'lumen.patches.anyKind': 'Alla typer',
+  'lumen.patches.kind.translation': 'Översättningar',
+  'lumen.patches.kind.hack': 'ROM-hack',
+  'lumen.patches.kind.improvement': 'Förbättringar',
+  'lumen.patches.language': 'Språk',
+  'lumen.patches.anyLanguage': 'Alla språk',
+  'lumen.patches.completeOnly': 'Endast slutförda projekt',
+  'lumen.patches.applyFilters': 'Tillämpa filter',
+  'lumen.patches.catalog': 'patchkatalog',
+  'lumen.patches.loadingProjects': 'Läser in projekt…',
+  'lumen.patches.catalogUnavailable':
+    'Den här SeerrNG-instansen kunde inte läsa in patchkatalogen från ROMarrNG.',
+  'lumen.patches.noMatches': 'Inga matchande projekt.',
+  'lumen.patches.invalidCatalogResponse': 'Ogiltigt svar från patchkatalogen.',
+  'lumen.patches.status.complete': 'Slutfört',
+  'lumen.patches.status.partial': 'Delvis färdigt',
+  'lumen.patches.status.in-progress': 'Pågår',
+  'lumen.patches.status.abandoned': 'Nedlagt',
+  'lumen.patches.status.unknown': 'Okänt hur färdigt projektet är',
+  'lumen.patches.latestVersion': 'Senaste version: {version}',
+  'lumen.patches.chooseVersion': 'Välj version',
+  'lumen.patches.openGame': 'Öppna spelet',
+  'lumen.patches.pages': 'Sidor i patchkatalogen',
+  'lumen.patches.firstPage': 'Första sidan',
+  'lumen.patches.nextPage': 'Nästa sida',
+  'lumen.patches.invalidProjectResponse': 'Ogiltigt svar för patchprojektet.',
+  'lumen.patches.waitingApproval': 'Väntar på godkännande',
+  'lumen.patches.requested': 'Patchen har begärts',
+  'lumen.patches.requestFailed': 'Det gick inte att begära patchen',
+  'lumen.patches.project': 'Patchprojekt',
+  'lumen.patches.browse': 'Bläddra bland patchar',
+  'lumen.patches.notFound': 'Patchprojektet hittades inte.',
+  'lumen.patches.loadingProject': 'Läser in patchprojektet…',
+  'lumen.patches.version': 'Patchversion',
+  'lumen.patches.chooseVersionOption': 'Välj en version',
+  'lumen.patches.gameType': 'Speltyp',
+  'lumen.patches.retroGames': 'Retrospel',
+  'lumen.patches.modernGames': 'Moderna spel',
+  'lumen.patches.system': 'System',
+  'lumen.patches.chooseSystem': 'Välj ett system',
+  'lumen.patches.versionRemoved':
+    'Den här patchversionen finns inte längre i listan. Välj en annan version.',
+  'lumen.patches.baseUnavailable':
+    'Den version av grundspelet som krävs är inte tillgänglig.',
+  'lumen.patches.gameIdentityUnavailable':
+    'Projektet saknar ett spel-ID som stöds av spelkatalogen.',
+  'lumen.patches.gameMismatch': 'Katalogen returnerade ett annat grundspel.',
+  'lumen.patches.associatedGame': 'kopplat spel',
+  'lumen.patches.noCompatibleSystem':
+    'Inget kompatibelt system hittades för den här speltypen.',
+  'lumen.patches.systemIncompatible':
+    'Den valda konsolen är inte kompatibel med patchen. Välj ett kompatibelt system.',
+  'lumen.patches.keepOriginal': 'Behåll originalet',
+  'lumen.patches.requestPatch': 'Begär patch',
+  'lumen.patches.requestHistory': 'Förfrågningshistorik',
+  'lumen.curatedCollection.albums': 'album',
+  'lumen.curatedCollection.series': 'serier',
+  'lumen.curatedCollection.blocklistResult':
+    '{added} lades till i blocklistan, {failed} misslyckades.',
+  'lumen.curatedCollection.blocklistCollection': 'Blocklista samlingen',
+  'lumen.curatedCollection.blocklistConfirmTitle':
+    'Vill du blocklista samlingen?',
+  'lumen.curatedCollection.blocklistConfirmBody':
+    'Nya förfrågningar blockeras för de {count} {noun} i samlingen som kan blocklistas.',
+  'lumen.curatedCollection.releaseType': 'Utgivningstyp',
+  'lumen.curatedCollection.genre': 'Genre',
+  'lumen.curatedCollection.releaseYear': 'Utgivningsår',
+  'lumen.curatedCollection.unknown': 'Okänt',
+  'lumen.curatedCollection.releases': 'Utgåvor',
+  'lumen.curatedCollection.filters': 'Samlingsfilter',
+  'lumen.curatedCollection.any': 'Alla',
+  'lumen.curatedCollection.clearFilters': 'Rensa filter',
+  'lumen.curatedCollection.noReleaseMatches': 'Inga utgåvor matchar filtren.',
+  'lumen.curatedCollection.noReleases':
+    'Det finns inga tillgängliga utgåvor i den här samlingen.',
+  'lumen.curatedCollection.refreshFailed':
+    'Det gick inte att uppdatera samlingens tillgänglighet.',
+  'lumen.curatedCollection.discography': 'Diskografi',
+  'lumen.curatedCollection.seriesCollection': 'Seriesamling',
+  'lumen.curatedCollection.thisCollection': 'den här samlingen',
+  'lumen.curatedCollection.loading': 'Läser in samlingen…',
+  'lumen.curatedCollection.releasesLower': 'utgåvor',
+  'lumen.curatedCollection.memberCount': '{count} {noun}',
+  'lumen.curatedCollection.watchTrailer': 'Se trailern',
+  'lumen.curatedCollection.backToAlbum': 'Tillbaka till albumet',
+  'lumen.curatedCollection.checkingAvailability':
+    'Kontrollerar tillgänglighet…',
+  'lumen.curatedCollection.refreshAvailability': 'Uppdatera tillgänglighet',
+  'lumen.curatedCollection.seriesInCollection': 'Serier i den här samlingen',
+  'lumen.curatedCollection.noTitles':
+    'Det finns inga tillgängliga titlar i den här samlingen.',
+  'lumen.curatedCollection.notFound': 'Samlingen hittades inte.',
+  'lumen.collectionServer.add': 'Lägg till på medieservern',
+  'lumen.collectionServer.remove': 'Ta bort från medieservern',
+  'lumen.collectionServer.addTitle': 'Lägg till samlingen på medieservern',
+  'lumen.collectionServer.removeTitle': 'Ta bort samlingen från medieservern',
+  'lumen.collectionServer.verified':
+    '{verified} av {count} bibliotek verifierade.',
+  'lumen.collectionServer.verifyFailed':
+    'Det gick inte att verifiera ändringen av samlingen.',
+  'lumen.collectionServer.availableCount': '{count} tillgängliga',
+  'lumen.collectionServer.done': 'Klart',
+  'lumen.collectionServer.cancel': 'Avbryt',
+  'lumen.musicCollectionRequests.submitFailed':
+    'Det gick inte att skicka musikförfrågningarna.',
+  'lumen.musicCollectionRequests.title': 'Efterfråga utgåvor',
+  'lumen.musicCollectionRequests.services': 'musiktjänster',
+  'lumen.musicCollectionRequests.loadingServices': 'Läser in musiktjänster…',
+  'lumen.musicCollectionRequests.noServices':
+    'Inga tjänster för musikförfrågningar har konfigurerats.',
+  'lumen.musicCollectionRequests.result':
+    '{requested} efterfrågade, {skipped} överhoppade, {failed} misslyckade.',
+  'lumen.musicCollectionRequests.quality': 'Kvalitet',
+  'lumen.musicCollectionRequests.unavailable':
+    'Tillgänglig i den här kvaliteten eller på blocklistan',
+  'lumen.musicCollectionRequests.selected': '{count} av {limit} valda',
+  'lumen.musicCollectionRequests.submit': 'Efterfråga valda utgåvor',
+  'lumen.musicCollectionRequests.close': 'Stäng',
+  'lumen.tvCollectionRequests.sessionChanged': 'Sessionen har ändrats',
+  'lumen.tvCollectionRequests.requestFailed': 'Förfrågan misslyckades',
+  'lumen.tvCollectionRequests.title': 'Efterfråga serier',
+  'lumen.tvCollectionRequests.result':
+    '{requested} efterfrågade, {failed} misslyckade.',
+  'lumen.tvCollectionRequests.quality': 'Kvalitet',
+  'lumen.tvCollectionRequests.quota': 'förfrågningskvot',
+  'lumen.tvCollectionRequests.loadingQuota': 'Läser in förfrågningskvoten…',
+  'lumen.tvCollectionRequests.loadingSeries': 'Läser in serier…',
+  'lumen.tvCollectionRequests.noMatches': 'Inga serier matchar de här filtren.',
+  'lumen.tvCollectionRequests.clearSelection': 'Avmarkera alla',
+  'lumen.tvCollectionRequests.selectAll': 'Markera alla',
+  'lumen.tvCollectionRequests.detailsUnavailable': 'Serieuppgifter saknas',
+  'lumen.tvCollectionRequests.tvdbMatch':
+    'Gör en separat förfrågan för att välja en träff i TVDB',
+  'lumen.tvCollectionRequests.requestableOne': '{count} säsong kan begäras',
+  'lumen.tvCollectionRequests.requestableMany': '{count} säsonger kan begäras',
+  'lumen.tvCollectionRequests.noneRequestable': 'Inga säsonger kan begäras',
+  'lumen.tvCollectionRequests.retryDetails': 'Läs in serieuppgifterna igen',
+  'lumen.tvCollectionRequests.selectedOne': '{count} säsong vald',
+  'lumen.tvCollectionRequests.selectedMany': '{count} säsonger valda',
+  'lumen.tvCollectionRequests.quotaExceeded':
+    'Förfrågningskvoten har överskridits',
+  'lumen.tvCollectionRequests.requesting': 'Skickar förfrågningar…',
+  'lumen.tvCollectionRequests.requestAnyway': 'Skicka ändå ({count})',
+  'lumen.tvCollectionRequests.submit': 'Begär valda serier',
+  'lumen.tvCollectionRequests.close': 'Stäng',
+  'lumen.people.unknown': 'Okänd person',
+  'lumen.people.credits': 'Medverkan',
+  'lumen.people.cast': 'Roller',
+  'lumen.people.crew': 'Produktionsteam',
+  'lumen.people.mediaType': 'Medietyp',
+  'lumen.people.all': 'Alla',
+  'lumen.people.movies': 'Filmer',
+  'lumen.people.series': 'Serier',
+  'lumen.people.sortCredits': 'Sortera medverkan',
+  'lumen.people.votes': 'Antal röster',
+  'lumen.people.popularity': 'Popularitet',
+  'lumen.people.releaseDate': 'Utgivningsdatum',
+  'lumen.people.rating': 'Betyg',
+  'lumen.people.title': 'Titel',
+  'lumen.people.zToA': 'Ö–A',
+  'lumen.people.newest': 'Nyast först',
+  'lumen.people.highToLow': 'Högst först',
+  'lumen.people.aToZ': 'A–Ö',
+  'lumen.people.oldest': 'Äldst först',
+  'lumen.people.lowToHigh': 'Lägst först',
+  'lumen.people.noMatchingCredits': 'Ingen medverkan matchar.',
+  'lumen.people.submitted': '{count} skickade',
+  'lumen.people.skipped': '{count} överhoppade',
+  'lumen.people.failed': '{count} misslyckades',
+  'lumen.people.unconfirmed': '{count} obekräftade',
+  'lumen.people.notSubmitted': '{count} inte skickade',
+  'lumen.people.requestAllMovies': 'Begär alla filmer',
+  'lumen.people.requestMoviesBy': 'Begär filmer av {name}',
+  'lumen.people.requestConfirmation':
+    'SeerrNG kontrollerar vilka av de {count} filmer som personen är krediterad för som kan begäras och använder dina standardinställningar för film för att begära dem.',
+  'lumen.people.requestAll': 'Begär alla',
+  'lumen.people.cancel': 'Avbryt',
+  'lumen.people.notFound': 'Personen hittades inte.',
+  'lumen.people.people': 'Personer',
+  'lumen.people.person': 'Person',
+  'lumen.people.bornIn': 'Född i {place}',
+  'lumen.people.personDetails': 'personuppgifter',
+  'lumen.people.loadingPerson': 'Läser in personuppgifter…',
+  'lumen.people.loadingCredits': 'Läser in medverkan…',
+  'lumen.share.readableImage': 'Välj en bildfil som går att läsa.',
+  'lumen.share.imageTooLarge':
+    'Bilden är större än vad servern tillåter för uppladdningar.',
+  'lumen.share.foundIsbn': 'Hittade ISBN {isbn}.',
+  'lumen.share.foundIsbnTooLong':
+    'Hittade ISBN {isbn}. Korta ned texten för att lägga till det.',
+  'lumen.share.noIsbn': 'Ingen ISBN-streckkod hittades i bilden.',
+  'lumen.share.openFailed':
+    'Det gick inte att öppna det delade innehållet. Dela det igen eller klistra in det här.',
+  'lumen.share.sharedImageTooLarge':
+    'Den delade bilden är för stor för att laddas upp.',
+  'lumen.share.imageUnavailable':
+    'Bildigenkänning är inte tillgänglig. Du kan fortfarande använda delad text.',
+  'lumen.share.imageReadFailed':
+    'Det gick inte att läsa bilden. Visar träffar från texten.',
+  'lumen.share.readFailed': 'Det gick inte att läsa det delade innehållet.',
+  'lumen.share.requestFailed': 'Det gick inte att begära {title}.',
+  'lumen.share.submittedOne': '1 förfrågan skickades.',
+  'lumen.share.submittedMany': '{count} förfrågningar skickades.',
+  'lumen.share.streamingPolicy':
+    'Regler för förfrågningar om strömmat innehåll',
+  'lumen.share.requestAnyway': 'Begär ändå',
+  'lumen.share.cancel': 'Avbryt',
+  'lumen.share.title': 'Dela',
+  'lumen.share.recognitionSettings': 'inställningar för igenkänning',
+  'lumen.share.disabled':
+    'Igenkänning av länkar och listor är avstängd på den här servern.',
+  'lumen.share.input': 'Titlar, länkar eller ISBN',
+  'lumen.share.image': 'Bild',
+  'lumen.share.removeImage': 'Ta bort bilden',
+  'lumen.share.bookFormat': 'Bokformat',
+  'lumen.share.ebook': 'E-bok',
+  'lumen.share.audiobook': 'Ljudbok',
+  'lumen.share.findMatches': 'Sök efter träffar',
+  'lumen.share.matches': 'Träffar',
+  'lumen.share.noMatches': 'Inga träffar hittades.',
+  'lumen.share.requestSubmitted': 'Förfrågan skickad',
+  'lumen.share.matchFor': 'Träff för {input}',
+  'lumen.share.chooseMatch': 'Välj en träff',
+  'lumen.share.openTitle': 'Öppna titeln',
+  'lumen.share.seriesSeasons': 'Säsonger',
+  'lumen.share.firstSeason': 'Första säsongen',
+  'lumen.share.allSeasons': 'Alla säsonger',
+  'lumen.share.requestSelected': 'Begär valda ({count})',
+  'lumen.setup.adminGuideOnly':
+    'Bara administratörer kan öppna installationsguiden.',
+  'lumen.setup.adminMustFinish':
+    'En administratör måste slutföra installationen.',
+  'lumen.setup.allRequestServices': 'Alla förfrågningstjänster',
+  'lumen.setup.checking': 'Kontrollerar…',
+  'lumen.setup.checkingLibraries': 'Kontrollerar sparade mediebibliotek…',
+  'lumen.setup.checkingServices': 'Kontrollerar sparade tjänster…',
+  'lumen.setup.completionUnconfirmed':
+    'Servern bekräftade inte att installationen var slutförd.',
+  'lumen.setup.configureCategories': 'Konfigurera mediekategorier',
+  'lumen.setup.configureDownloadClients': 'Konfigurera nedladdningsklienter',
+  'lumen.setup.configureProwlarr': 'Konfigurera Prowlarr',
+  'lumen.setup.configureRequestServices': 'Konfigurera förfrågningstjänster',
+  'lumen.setup.configured': 'Konfigurerad',
+  'lumen.setup.connectSignIn': 'Anslut och logga in',
+  'lumen.setup.couldNotContinue': 'Det gick inte att fortsätta installationen.',
+  'lumen.setup.downloadClients': 'Nedladdningsklienter',
+  'lumen.setup.email': 'E-postadress',
+  'lumen.setup.enabledCount': '{count} aktiverade',
+  'lumen.setup.enabledLibraries': 'Aktiverade mediebibliotek',
+  'lumen.setup.finishSetup': 'Slutför installationen',
+  'lumen.setup.hostname': 'Värdnamn',
+  'lumen.setup.libraryRequired':
+    'Aktivera minst ett mediebibliotek innan du slutför installationen.',
+  'lumen.setup.loadingServices': 'Läser in tjänster…',
+  'lumen.setup.mediaServer': 'Medieserver',
+  'lumen.setup.musicGroup': 'Musik',
+  'lumen.setup.nextStep': 'Nästa steg',
+  'lumen.setup.noServices': 'Inga tjänster har konfigurerats.',
+  'lumen.setup.notConfigured': 'Inte konfigurerad',
+  'lumen.setup.optionalServices':
+    'Tjänster för förfrågningar, nedladdningsklienter och Prowlarr är valfria.',
+  'lumen.setup.otherGroup': 'Sport och vuxeninnehåll',
+  'lumen.setup.password': 'Lösenord',
+  'lumen.setup.port': 'Port',
+  'lumen.setup.previousStep': 'Föregående steg',
+  'lumen.setup.prowlarr': 'Prowlarr',
+  'lumen.setup.readingGroup':
+    'Böcker, ljudböcker, tecknade serier och tidskrifter',
+  'lumen.setup.recommendedFirst':
+    'Tjänster för dina aktiverade kategorier visas först.',
+  'lumen.setup.returnToAdmin': 'Tillbaka till administration',
+  'lumen.setup.reviewRequestServices': 'Granska tjänster för förfrågningar',
+  'lumen.setup.reviewSetup': 'Granska konfigurationen',
+  'lumen.setup.saveOrDiscardDownloads':
+    'Spara eller förkasta ändringarna i nedladdningsklienterna innan du fortsätter med konfigurationen.',
+  'lumen.setup.savedDownloadClients': 'sparade nedladdningsklienter',
+  'lumen.setup.savedLibraries': 'sparade mediebibliotek',
+  'lumen.setup.savedProwlarr': 'sparade inställningar för Prowlarr',
+  'lumen.setup.savedServiceSettings': 'sparade inställningar för {service}',
+  'lumen.setup.serviceGroup': 'Tjänstegrupp',
+  'lumen.setup.setUpSeerrNG': 'Konfigurera SeerrNG',
+  'lumen.setup.setupGuide': 'Konfigurationsguide',
+  'lumen.setup.setupSteps': 'Konfigurationssteg',
+  'lumen.setup.showAllOptions': 'Visa alla konfigurationsalternativ',
+  'lumen.setup.signInPlex': 'Logga in med Plex',
+  'lumen.setup.startGuided': 'Starta konfigurationsguiden',
+  'lumen.setup.step.categories': 'Mediekategorier',
+  'lumen.setup.step.downloads': 'Nedladdningsklienter',
+  'lumen.setup.step.indexer': 'Prowlarr',
+  'lumen.setup.step.libraries': 'Medieserverns bibliotek',
+  'lumen.setup.step.review': 'Granska',
+  'lumen.setup.step.services': 'Tjänster för förfrågningar',
+  'lumen.setup.unavailable': 'Inte tillgänglig',
+  'lumen.setup.urlBase': 'Bas-URL',
+  'lumen.setup.useHttps': 'Använd HTTPS',
+  'lumen.setup.username': 'Användarnamn',
+  'lumen.setup.videoGroup': 'Filmer och serier',
+  'lumen.account.themePreset': 'Inbyggd temaförinställning',
+  'lumen.account.themePresetPlaceholder': 'Välj en förinställning',
+  'lumen.account.themePresetHelp':
+    'När du tillämpar en förinställning sparas den på ditt konto. Befintliga anpassningar behålls och har fortfarande företräde.',
+  'lumen.account.applyThemePreset': 'Tillämpa temaförinställning',
+  'lumen.account.resetThemeOverrides': 'Återställ temaanpassningar',
+  'lumen.account.themeOverridesReset': 'Temaanpassningarna har tagits bort.',
+  'lumen.account.external.title': 'Externa förfrågningslistor',
+  'lumen.account.external.description':
+    'Anslut en offentlig bevakningslista på IMDb, en läslista på Goodreads eller listan Vill läsa på Hardcover. Listan kontrolleras dagligen, och förfrågningar om nya titlar följer dina vanliga behörigheter och inställningar för godkännande. Om servern inte kan synkronisera listan kan du importera en CSV-export från IMDb.',
+  'lumen.account.external.url': 'URL till offentlig lista',
+  'lumen.account.external.add': 'Lägg till lista',
+  'lumen.account.external.token': 'API-token för Hardcover',
+  'lumen.account.external.connect': 'Anslut Hardcover',
+  'lumen.account.external.empty': 'Inga externa listor är anslutna.',
+  'lumen.account.external.error':
+    'Det gick inte att uppdatera den externa listan. Försök igen.',
+  'lumen.account.external.added': 'Den externa listan har lagts till.',
+  'lumen.account.external.connected':
+    'Hardcover har anslutits. Böcker på din lista: {count}.',
+  'lumen.account.external.removed': 'Den externa listan har tagits bort.',
+  'lumen.account.external.summary':
+    'Synkroniseringen är klar: {requested} nya förfrågningar, {already} redan efterfrågade, {unmatched} hittades inte, {failed} misslyckades.',
+  'lumen.account.external.tooLarge':
+    'Exportfilen från IMDb får vara högst 5 MB.',
+  'lumen.account.external.import': 'Importera CSV från IMDb',
+  'lumen.account.external.sync': 'Synkronisera nu',
+  'lumen.account.external.remove': 'Ta bort',
+  'lumen.account.external.never': 'Inte synkroniserad än',
+  'lumen.account.external.imdb': 'IMDb-bevakningslista',
+  'lumen.account.external.csv': 'IMDb-bevakningslista (CSV-import)',
+  'lumen.account.external.goodreads': 'Goodreads-läslista',
+  'lumen.account.external.hardcover': 'Vill läsa på Hardcover',
+  'lumen.account.bookSections.title':
+    'Bok- och ljudbokssektioner på startsidan',
+  'lumen.account.bookSections.description':
+    'Välj vilka rader med böcker och ljudböcker som ska visas på Upptäck. Du kan dölja rader och ändra deras ordning.',
+  'lumen.account.bookSections.add': 'Lägg till sektion',
+  'lumen.account.bookSections.choose': 'Välj en sektion',
+  'lumen.account.bookSections.enabled': 'Visa på startsidan',
+  'lumen.account.bookSections.up': 'Flytta upp',
+  'lumen.account.bookSections.down': 'Flytta ned',
+  'lumen.account.bookSections.empty':
+    'Inga sektioner har valts. Lägg till en för att visa böcker på Upptäck.',
+  'lumen.account.bookSections.save': 'Spara sektioner',
+  'lumen.account.bookSections.saved':
+    'Boksektionerna på startsidan har sparats.',
+  'lumen.account.bookSections.loadFailure':
+    'Det gick inte att läsa in boksektionerna på startsidan.',
+  'lumen.account.bookSections.saveFailure':
+    'Det gick inte att spara boksektionerna på startsidan.',
+  'lumen.account.bookSections.mismatch':
+    'De sparade sektionerna stämde inte överens med dina val. Kontrollera de aktuella inställningarna.',
+  'lumen.account.bookSections.option.popular:ebook': 'Populära böcker',
+  'lumen.account.bookSections.option.new:ebook': 'Nya böcker',
+  'lumen.account.bookSections.option.popular:audiobook': 'Populära ljudböcker',
+  'lumen.account.bookSections.option.new:audiobook': 'Nya ljudböcker',
+  'lumen.account.bookSections.option.subject:fantasy:ebook': 'Fantasyböcker',
+  'lumen.account.bookSections.option.subject:mystery:ebook': 'Deckare',
+  'lumen.account.bookSections.option.subject:romance:ebook': 'Kärleksromaner',
+  'lumen.account.bookSections.option.subject:science_fiction:ebook':
+    'Science fiction-böcker',
+  'lumen.account.bookSections.option.subject:history:ebook': 'Historieböcker',
+  'lumen.account.bookSections.option.subject:biography:ebook': 'Biografier',
+  'lumen.account.bookSections.option.subject:fantasy:audiobook':
+    'Ljudböcker inom fantasy',
+  'lumen.account.bookSections.option.subject:mystery:audiobook':
+    'Deckare som ljudböcker',
+  'lumen.account.bookSections.option.subject:romance:audiobook':
+    'Kärleksromaner som ljudböcker',
+  'lumen.account.bookSections.option.subject:science_fiction:audiobook':
+    'Ljudböcker inom science fiction',
+  'lumen.account.bookSections.option.subject:history:audiobook':
+    'Ljudböcker om historia',
+  'lumen.account.bookSections.option.subject:biography:audiobook':
+    'Biografier som ljudböcker',
+  'lumen.discover.audiobookRequested': 'Förfrågan om {title} har skickats.',
+  'lumen.discover.audiobookRequestFailed':
+    'Det gick inte att skicka förfrågan om ljudboken.',
+  'lumen.discover.audiobookLoadFailed':
+    'Det gick inte att läsa in den här ljudbokssektionen.',
+  'lumen.discover.requesting': 'Skickar förfrågan…',
+  'lumen.discover.requested': 'Förfrågan skickad',
+  'lumen.discover.request': 'Skicka förfrågan',
+  'lumen.discover.bookSectionsFailed':
+    'Det gick inte att läsa in de personliga bokhyllorna.',
+  'lumen.tunerr.saveFailed':
+    'Det gick inte att spara inställningarna för Tunerr.',
+  'lumen.software.saveFailed':
+    'Det gick inte att spara inställningarna för hämtning av programvara.',
+  'lumen.automaticBlocklist.what': 'inställningar för automatisk blocklista',
+  'lumen.automaticBlocklist.keywordIds': 'ID:n för blockerade TMDB-nyckelord',
+  'lumen.automaticBlocklist.find': 'Sök efter nyckelord',
+  'lumen.automaticBlocklist.limit':
+    'Max antal sidor per tagg eller genre i blocklistan',
+  'lumen.automaticBlocklist.limitHelp': 'Ange ett heltal mellan 0 och 250.',
+  'lumen.automaticBlocklist.genreWhat': 'genrer',
+  'lumen.music.requestQuotaReached':
+    'Du har nått gränsen för musikförfrågningar.',
+  'lumen.music.requestsRemaining':
+    '{remaining} av {limit} musikförfrågningar kvar.',
+  'lumen.issues.field.releaseDate': 'Utgivningsdatum',
+  'lumen.issues.field.runtime': 'Speltid',
+  'lumen.issues.field.createdBy': 'Skapad av',
+  'lumen.issues.field.createdDate': 'Skapad den',
+  'lumen.issues.field.description': 'Beskrivning',
+  'lumen.issues.field.type': 'Typ',
+  'lumen.issues.field.affectedSeasons': 'Berörda säsonger',
+  'lumen.issues.field.status': 'Status',
+  'lumen.issues.field.details': 'Detaljer',
+  'lumen.issues.unavailable': 'Inte tillgängligt',
+  'lumen.issues.viewDiscussion': 'Visa diskussionen',
+  'lumen.issues.field.firstPublished': 'Först publicerad',
+  'lumen.issues.field.latestIssue': 'Senaste numret',
+  'lumen.issues.field.pages': 'Sidor',
+  'lumen.issues.field.issues': 'Ärenden',
+  'lumen.issues.mediaUnavailable': 'Medieinformation saknas',
+  'lumen.availabilitySubscription.subscribe':
+    'Meddela mig när titeln finns tillgänglig',
+  'lumen.availabilitySubscription.unsubscribe':
+    'Stäng av tillgänglighetsaviseringar',
+  'lumen.availabilitySubscription.subscribed':
+    'Du får en avisering när titeln finns tillgänglig.',
+  'lumen.availabilitySubscription.unsubscribed':
+    'Tillgänglighetsaviseringar är avstängda.',
+  'lumen.availabilitySubscription.requestEnded':
+    'Det finns inte längre någon aktiv förfrågan från en annan användare för den här titeln.',
+  'lumen.availabilitySubscription.updateFailed':
+    'Det gick inte att uppdatera tillgänglighetsaviseringarna. Försök igen.',
+  'lumen.mediaServerCollections.title': 'Samlingar i {server}',
+  'lumen.mediaServerCollections.add': 'Lägg till i {name}',
+  'lumen.mediaServerCollections.remove': 'Ta bort från {name}',
+  'lumen.mediaServerCollections.added': 'Tillagd i {name}',
+  'lumen.mediaServerCollections.removed': 'Borttagen från {name}',
+  'lumen.mediaServerCollections.updateFailed':
+    'Det gick inte att bekräfta ändringen i samlingen. Ladda om och försök igen.',
+  'lumen.mediaServerCollections.link': 'Koppla först ditt konto på {server}.',
+  'lumen.mediaServerCollections.permission':
+    'Ditt konto på {server} har inte behörighet att hantera samlingar.',
+  'lumen.mediaServerCollections.missing':
+    'Serien finns inte i det bibliotek på {server} som du har tillgång till.',
+  'lumen.mediaServerCollections.limit':
+    'Listan över samlingar i {server} är för stor för att visas på ett säkert sätt.',
+  'lumen.mediaServerCollections.unavailable':
+    'Samlingar är inte tillgängliga på den här servern.',
+  'lumen.mediaServerCollections.empty': 'Skapa först en samling i {server}.',
+  'lumen.mediaServerCollections.loading': 'Läser in samlingar…',
+  'lumen.mediaServerCollections.loadFailed':
+    'Det gick inte att läsa in eller bekräfta samlingarna.',
+  'lumen.mediaServerCollections.retry': 'Läs in samlingarna igen',
+  'lumen.tv.episodeQueue.off': 'Avsnittskö: av',
+  'lumen.tv.episodeQueue.one': 'Avsnittskö: 1 avsnitt',
+  'lumen.tv.episodeQueue.many': 'Avsnittskö: {count} avsnitt',
+  'lumen.videoPlayback.open': 'Uppspelningsalternativ',
+  'lumen.videoPlayback.title': 'Spela upp film',
+  'lumen.videoPlayback.quality4k': 'Uppspelningskvalitet: 4K',
+  'lumen.videoPlayback.qualityHd': 'Uppspelningskvalitet: HD',
+  'lumen.videoPlayback.catalog': 'Film som kan spelas upp',
+  'lumen.videoPlayback.catalogFailure':
+    'Det gick inte att läsa in filmen för uppspelning',
+  'lumen.videoPlayback.devices': 'Uppspelningsenheter',
+  'lumen.videoPlayback.devicesFailure':
+    'Det gick inte att läsa in uppspelningsenheterna',
+  'lumen.videoPlayback.retry': 'Försök igen',
+  'lumen.videoPlayback.unavailable':
+    'Ingen film kan spelas upp i den här kvaliteten.',
+  'lumen.videoPlayback.loadingDevices': 'Läser in uppspelningsenheter…',
+  'lumen.videoPlayback.device': 'Enhet',
+  'lumen.videoPlayback.chooseDevice': 'Välj…',
+  'lumen.videoPlayback.starting': 'Startar…',
+  'lumen.videoPlayback.playOnDevice': 'Spela upp på enhet',
+  'lumen.videoPlayback.noDevices':
+    'Inga aktiva, behöriga uppspelningsenheter är tillgängliga.',
+  'lumen.videoPlayback.deviceFailure':
+    'Det gick inte att starta uppspelningen. Kontrollera den valda enheten.',
+  'lumen.videoPlayback.playlistFailure':
+    'Det gick inte att skapa en spellista.',
+  'lumen.videoPlayback.started': 'Uppspelningen har startat på {device}.',
+  'lumen.videoPlayback.playlistWarning':
+    'När du skapar en spellista ersätts mediaserverns spellista ”Aktuellt urval”.',
+  'lumen.videoPlayback.creating': 'Skapar…',
+  'lumen.videoPlayback.createPlaylist': 'Skapa spellista',
+  'lumen.videoPlayback.openPlaylist': 'Öppna på mediaservern',
+  'lumen.videoPlayback.close': 'Stäng',
+  'lumen.videoPlayback.invalidDevices':
+    'Det gick inte att verifiera uppspelningsenheterna.',
+  'lumen.videoPlayback.seriesTitle': 'Spela upp serien',
+  'lumen.videoPlayback.catalogSeries': 'Spelbara avsnitt',
+  'lumen.videoPlayback.invalidCatalog':
+    'Det gick inte att verifiera innehållet för uppspelning.',
+  'lumen.videoPlayback.episodes': 'Avsnitt',
+  'lumen.videoPlayback.episodesUnavailable':
+    'Det finns inga spelbara avsnitt i den här kvaliteten.',
+  'lumen.videoPlayback.selectEpisode': 'Välj minst ett spelbart avsnitt.',
+  'lumen.videoPlayback.selectSeason': 'Välj alla avsnitt från {season}',
+  'lumen.issues.openIssues': 'Öppna ärenden',
+  'lumen.tvAvailability.title': 'Avsnittens tillgänglighet',
+  'lumen.tvAvailability.seasonLabel': 'Säsong att visa tillgänglighet för',
+  'lumen.tvAvailability.what': 'avsnittens tillgänglighet',
+  'lumen.tvAvailability.loadFailure':
+    'Det gick inte att läsa in avsnittens tillgänglighet',
+  'lumen.tvAvailability.retry': 'Försök igen',
+  'lumen.tvAvailability.loading': 'Läser in avsnitt…',
+  'lumen.tvAvailability.empty': 'Inga avsnitt hittades.',
+  'lumen.tvAvailability.noVisibleFile': 'Ingen synlig fil rapporterad',
+  'lumen.tvAvailability.noFile': 'Ingen fil rapporterad',
+  'lumen.tvAvailability.sourceHd': '{source} HD',
+  'lumen.tvAvailability.source4k': '{source} 4K',
+  'lumen.tvAvailability.sharedHd': 'Delad HD',
+  'lumen.tvAvailability.shared4k': 'Delad 4K',
+  'lumen.quickRequest.chooseDestination': 'Välj var det ska läggas till',
+  'lumen.quickRequest.chooseQuality': 'Välj kvalitet',
+  'lumen.quickRequest.entireSeries': 'Hela serien',
+  'lumen.quickRequest.quotaApproval':
+    'Den här förfrågan överskrider din kvot. Du kan be en förfrågningsansvarig att godkänna den.',
+  'lumen.quickRequest.requestAnyway': 'Skicka förfrågan ändå',
+  'lumen.quickRequest.requestApprovalAnyway': 'Be om godkännande ändå',
+  'lumen.quickRequest.title': 'Be om att lägga till {title}',
+  'lumen.gameContent.title': 'Spelinnehåll',
+  'lumen.gameContent.contentToRequest': 'Innehåll att begära',
+  'lumen.gameContent.baseGame': 'Grundspel',
+  'lumen.gameContent.selectedAddons': 'Valda tillägg',
+  'lumen.gameContent.completeEdition': 'Komplett utgåva',
+  'lumen.gameContent.inLibrary': 'I biblioteket',
+  'lumen.gameContent.storyContent': 'Berättelseinnehåll',
+  'lumen.gameContent.nonStoryContent':
+    'Innehåll utan koppling till berättelsen',
+  'lumen.gameContent.contentTypeUnknown': 'Okänd innehållstyp',
+  'lumen.gameContent.itemsMissing': '{count} objekt saknas i ditt bibliotek',
+  'lumen.gameContent.itemMissing': '1 objekt saknas i ditt bibliotek.',
+  'lumen.gameContent.loading': 'Kontrollerar utgåvor…',
+  'lumen.gameContent.editionContentsUnknown':
+    'Det är okänt vad som ingår i utgåvan.',
+  'lumen.gameContent.baseOwned': 'Du har redan grundspelet.',
+  'lumen.gameContent.baseNotOwned':
+    'Grundspelet finns inte i ditt bibliotek än.',
+  'lumen.gameContent.requestSummary': 'Det här ingår i förfrågan',
+  'lumen.gameContent.summaryBase': 'Begär grundspelet.',
+  'lumen.gameContent.summaryAddons':
+    'Begär grundspelet om det saknas, samt: {titles}.',
+  'lumen.gameContent.summaryChooseAddons':
+    'Välj minst ett tillägg eller byt till grundspelet.',
+  'lumen.gameContent.summaryEdition':
+    'Begär {title} och det innehåll som saknas.',
+  'lumen.cards.preferenceDescription':
+    'Visa titlar under affischer för filmer, serier, musik och böcker. I kontoinställningarna kan du välja för varje typ.',
+  'lumen.requestEdit.title': 'Ändra förfrågan för {title}',
+  'lumen.requestEdit.askedBy': 'Begärd av {name}',
+  'lumen.requestEdit.seasons': 'Säsonger',
+  'lumen.requestEdit.requestedEpisodes': '{count} begärda avsnitt',
+  'lumen.requestEdit.episodeCount': '{count} avsnitt',
+  'lumen.requestEdit.approve': 'Godkänn',
+  'lumen.requestEdit.save': 'Spara',
+  'lumen.requestEdit.saveAndRetry': 'Spara och försök igen',
+  'lumen.requestEdit.approved': 'Förfrågan godkändes',
+  'lumen.requestEdit.changedAndSent':
+    'Förfrågan ändrades och skickades på nytt',
+  'lumen.requestEdit.changed': 'Förfrågan ändrades',
+  'lumen.requestEdit.couldNotChange': 'Det gick inte att ändra förfrågan',
+  'lumen.liveTv.airings': 'TV-sändningar',
+  'lumen.liveTv.checkingGuide': 'Kontrollerar TV-tablån…',
+  'lumen.liveTv.unavailable': 'Linjär-TV är inte tillgänglig.',
+  'lumen.liveTv.guideNotReady': 'TV-tablån är inte klar än.',
+  'lumen.liveTv.checkAgain': 'Kontrollera igen',
+  'lumen.liveTv.noAirings': 'Inga kommande sändningar matchar den här titeln.',
+  'lumen.liveTv.viewOnly':
+    'Du kan se sändningstider med ditt konto, men inte begära inspelningar.',
+  'lumen.liveTv.seriesSubmitted': 'Serieförfrågan skickad',
+  'lumen.liveTv.recordSeries': 'Spela in serien',
+  'lumen.liveTv.seasonEpisode': 'Säsong {season}, avsnitt {episode}',
+  'lumen.liveTv.requestSubmitted': 'Förfrågan skickad',
+  'lumen.liveTv.recordAiring': 'Spela in sändningen',
+  'lumen.liveTv.viewRecordings': 'Visa inspelningar',
+  'lumen.liveTv.findAirings': 'Hitta tv-sändningar',
+  'lumen.liveTv.recordingPending':
+    'Inspelningsförfrågan väntar på godkännande.',
+  'lumen.liveTv.recordingScheduled': 'Inspelningen har schemalagts.',
+  'lumen.liveTv.recordingFailed': 'Det gick inte att begära inspelningen.',
+  'lumen.continuation.title': 'Fortsätt läsa i manga och romaner',
+  'lumen.continuation.hideSources': 'Dölj källor',
+  'lumen.continuation.findSources': 'Hitta källor',
+  'lumen.continuation.season': 'Säsong',
+  'lumen.continuation.seasonLabel': 'Säsong att fortsätta från',
+  'lumen.continuation.thisEntry': 'Den här animetiteln',
+  'lumen.continuation.seasonNumber': 'Säsong {number}',
+  'lumen.continuation.sourceMaterial': 'originalmaterial',
+  'lumen.continuation.searching': 'Söker efter originalmaterial…',
+  'lumen.continuation.noSource':
+    'Inget originalmaterial hittades för den här säsongen.',
+  'lumen.continuation.ordered':
+    'Säsongerna matchas utifrån utgivningsordningen.',
+  'lumen.continuation.novel': 'Roman',
+  'lumen.continuation.manga': 'Manga',
+  'lumen.continuation.confidence': 'Säkerhet: {confidence}',
+  'lumen.continuation.confidence.high': 'hög',
+  'lumen.continuation.confidence.moderate': 'måttlig',
+  'lumen.continuation.confidence.low': 'låg',
+  'lumen.continuation.seasonEndsAt': 'Säsongen slutar vid {position}.',
+  'lumen.continuation.seasonEndUnknown': 'Det är okänt var säsongen slutar.',
+  'lumen.continuation.estimated': 'Uppskattad startpunkt',
+  'lumen.continuation.continueAt': 'Fortsätt från',
+  'lumen.continuation.estimateHint':
+    'Uppskattningen utgår från var säsongen slutar. Det framgår inte av katalogen var fortsättningen börjar.',
+  'lumen.continuation.volumeUnconfirmed':
+    'Det är inte bekräftat i vilken volym fortsättningen börjar.',
+  'lumen.continuation.translationPending': 'Översättning saknas ännu',
+  'lumen.continuation.available': 'Tillgänglig',
+  'lumen.continuation.inLanguage': 'på {language}',
+  'lumen.continuation.evidence': 'Underlag för matchningen',
+  'lumen.continuation.searchFor': 'Sök efter {title}',
+  'lumen.continuation.volume': 'Volym {number}',
+  'lumen.continuation.chapter': 'Kapitel {number}',
+  'lumen.continuation.target.start': 'Börja från början',
+  'lumen.continuation.target.continuation': 'Öppna fortsättningsvolymen',
+  'lumen.continuation.target.series': 'Öppna källan',
+  'lumen.managedPermissions.adminWarning':
+    'Administratörer har alla behörigheter.',
+  'lumen.managedPermissions.ageGate': 'Åldersgräns',
+  'lumen.managedPermissions.ageGate.default':
+    'Använd serverns standardinställning',
+  'lumen.managedPermissions.ageGate.restricted': 'Begränsad',
+  'lumen.managedPermissions.ageGate.unrestricted': 'Obegränsad',
+  'lumen.managedPermissions.confirmBody':
+    'De nya behörigheterna gäller direkt.',
+  'lumen.managedPermissions.confirmTitle':
+    'Vill du spara behörigheterna för {name}?',
+  'lumen.managedPermissions.delegationWarning':
+    'Det här kontot har behörigheter som du inte har fått rätt att hantera.',
+  'lumen.managedPermissions.destinationsLabel': 'Mål för förfrågningar',
+  'lumen.managedPermissions.goBack': 'Gå tillbaka',
+  'lumen.managedPermissions.groupLabel': 'Uttryckliga behörigheter',
+  'lumen.managedPermissions.loadFailure':
+    'Det gick inte att läsa in behörigheterna',
+  'lumen.managedPermissions.loading': 'Läser in behörigheter…',
+  'lumen.managedPermissions.radarrLoadFailure':
+    'Det gick inte att läsa in målen för Radarr',
+  'lumen.managedPermissions.retry': 'Försök igen',
+  'lumen.managedPermissions.save': 'Spara behörigheter',
+  'lumen.managedPermissions.saveFailure':
+    'Det gick inte att spara behörigheterna.',
+  'lumen.managedPermissions.saved': 'Behörigheterna har sparats.',
+  'lumen.managedPermissions.sonarrLoadFailure':
+    'Det gick inte att läsa in målen för Sonarr',
+  'lumen.managedPermissions.title': 'Uttryckliga behörigheter',
+  'lumen.permissions.group.4k': '4K',
+  'lumen.permissions.group.administration': 'Administration',
+  'lumen.permissions.group.auto-approve': 'Automatiskt godkännande',
+  'lumen.permissions.group.auto-request-from-watchlists':
+    'Automatiska förfrågningar från visningslistor',
+  'lumen.permissions.group.issues-and-visibility': 'Ärenden och synlighet',
+  'lumen.permissions.group.other': 'Övrigt',
+  'lumen.permissions.group.requests': 'Förfrågningar',
+  'lumen.accessibility.chooseEdition': 'Välj utgåva',
+  'lumen.accessibility.chooseSeasons': 'Välj säsonger',
+  'lumen.accessibility.browseGenre': 'Bläddra bland titlar i {name}',
+  'lumen.accessibility.browseMoviesFromCompany':
+    'Bläddra bland filmer från {name}',
+  'lumen.accessibility.browseSeriesFromCompany':
+    'Bläddra bland serier från {name}',
+  'lumen.accessibility.loading': 'Läser in',
+  'lumen.accessibility.read': 'Läs',
+  'lumen.accessibility.readInKavita': 'Läs {title} i Kavita',
+  'lumen.accessibility.requestAnotherNarrator': 'Be om en annan uppläsare',
+  'lumen.accessibility.scrollBack': 'Rulla bakåt',
+  'lumen.accessibility.scrollForward': 'Rulla framåt',
+  'lumen.collectionDetail.added': 'Samlingen har lagts till i blocklistan.',
+  'lumen.collectionDetail.blockedCount': '{blocked} av {total} på blocklistan',
+  'lumen.collectionDetail.blocklist': 'Blockera samlingen',
+  'lumen.collectionDetail.blocklistExplanation':
+    'Nya förfrågningar om filmer i samlingen blockeras.',
+  'lumen.collectionDetail.changeUnconfirmed':
+    'Det gick inte att bekräfta ändringen. Kontrollera samlingen innan du försöker igen.',
+  'lumen.collectionDetail.checkFailure':
+    'Det gick inte att kontrollera medieservern.',
+  'lumen.collectionDetail.checkingLibraries':
+    'Kontrollerar medieserverns bibliotek…',
+  'lumen.collectionDetail.confirmBlocklist': 'Vill du blockera samlingen?',
+  'lumen.collectionDetail.confirmUnblock':
+    'Vill du ta bort samlingen från blocklistan?',
+  'lumen.collectionDetail.item': 'den här samlingen',
+  'lumen.collectionDetail.loadFailure': 'Det gick inte att läsa in samlingen',
+  'lumen.collectionDetail.loading': 'Läser in samlingen…',
+  'lumen.collectionDetail.mediaServerCollection': 'Samling på medieservern',
+  'lumen.collectionDetail.mediaServerLibraries': 'medieserverns bibliotek',
+  'lumen.collectionDetail.movieCount': '{count} filmer',
+  'lumen.collectionDetail.movies': 'Filmer',
+  'lumen.collectionDetail.noMovies': 'Inga filmer visas.',
+  'lumen.collectionDetail.notFound': 'Samlingen hittades inte.',
+  'lumen.collectionDetail.oneMovie': '{count} film',
+  'lumen.collectionDetail.removed':
+    'Samlingen har tagits bort från blocklistan.',
+  'lumen.collectionDetail.retry': 'Försök igen',
+  'lumen.collectionDetail.serverUnsupported':
+    'Den här medieservern stöder inte ändringar av samlingar.',
+  'lumen.collectionDetail.unblock': 'Avblockera samlingen',
+  'lumen.collectionDetail.unblockExplanation':
+    'Alla filmer i samlingen tas bort från blocklistan, även de som blockerats separat.',
+  'lumen.collectionDetail.verifyFailure':
+    'Det gick inte att verifiera samlingen på medieservern.',
+  'lumen.collectionDetail.watchTrailer': 'Se trailern',
+  'lumen.requestFiles.audiobook': 'Ljudbok',
+  'lumen.requestFiles.availableRequests': 'tillgängliga förfrågningar',
+  'lumen.requestFiles.checking': 'Letar efter filer att ladda ner…',
+  'lumen.requestFiles.checkingRequests': 'Kontrollerar dina förfrågningar…',
+  'lumen.requestFiles.close': 'Stäng',
+  'lumen.requestFiles.dialogLabel': 'Ladda ner filer från förfrågningar',
+  'lumen.requestFiles.downloadAudiobook': 'Ladda ner ljudbok',
+  'lumen.requestFiles.downloadEbook': 'Ladda ner e-bok',
+  'lumen.requestFiles.ebook': 'E-bok',
+  'lumen.requestFiles.item': 'filer från förfrågningar',
+  'lumen.requestFiles.loadFailure':
+    'Det gick inte att läsa in filer från förfrågningar',
+  'lumen.requestFiles.none': 'Inga nedladdningsbara filer hittades.',
+  'lumen.requestFiles.request': 'Förfrågan',
+  'lumen.requestFiles.requestNumber': 'Förfrågan #{id}',
+  'lumen.requestFiles.requestsLoadFailure':
+    'Det gick inte att läsa in tillgängliga förfrågningar',
+  'lumen.requestFiles.retry': 'Kontrollera igen',
+  'lumen.requestFiles.sourcesFailed':
+    'Det gick inte att kontrollera alla källor.',
+  'lumen.requestFiles.title': 'Ladda ner filer',
+  'lumen.detail.serverLoadFailed':
+    'Det gick inte att läsa in servrar för förfrågningar.',
+  'lumen.detail.serverSettingsFailed':
+    'Det gick inte att läsa in alternativen för förfrågningar i {service}. Kontrollera tjänsten och försök igen.',
+  'lumen.requests.row.comicProgress': '{owned} av {total} i biblioteket',
+  'lumen.requests.row.partlyInLibrary': 'Finns delvis i biblioteket',
+  'lumen.requests.row.complete': 'Komplett',
+  'lumen.requests.row.inLibrary': 'Finns i biblioteket',
+  'lumen.requests.row.fourKOn': 'I 4K på {server}',
+  'lumen.requests.row.onServer': 'Finns på {server}',
+  'lumen.requests.row.waitingApproval': 'Väntar på godkännande',
+  'lumen.requests.row.requested': 'Efterfrågad',
+  'lumen.requests.row.approved': 'Godkänd',
+  'lumen.requests.row.searching': 'Söker',
+  'lumen.requests.row.queued': 'I kö',
+  'lumen.requests.row.downloading': 'Laddar ner',
+  'lumen.requests.row.downloadingPercent': 'Laddar ner {percent} %',
+  'lumen.requests.row.importing': 'Importerar',
+  'lumen.requests.row.differentEdition': 'En annan utgåva finns i biblioteket',
+  'lumen.requests.row.checkingLibrary': 'Kontrollerar biblioteket',
+  'lumen.requests.row.failed': 'Gick inte att hämta',
+  'lumen.requests.row.declined': 'Avslagen',
+  'lumen.requests.row.cancelled': 'Avbruten',
+  'lumen.requests.row.unavailable': 'Inte tillgänglig',
+  'lumen.requests.row.statusUnavailable': 'Status inte tillgänglig',
+  'lumen.requests.row.partlyOnServer': 'Finns delvis på {server}',
+  'lumen.people.externalLinks': 'Externa länkar',
+  'lumen.people.showMoreBiography': 'Visa mer av biografin',
+  'lumen.people.showLessBiography': 'Visa mindre av biografin',
+  'lumen.collectionMetadata.cast': 'Rollista',
+  'lumen.collectionMetadata.crew': 'Filmteam',
+  'lumen.collectionMetadata.subjectTags': 'Ämnestaggar',
+  'lumen.collectionMetadata.loading': 'Läser in samlingsdetaljer…',
+  'lumen.collectionMetadata.loadFailure':
+    'Det gick inte att läsa in samlingsdetaljerna.',
+  'lumen.collectionMetadata.partialFailure':
+    'Det gick inte att läsa in alla filmdetaljer.',
+  'lumen.collectionMetadata.retry': 'Försök igen',
+  'lumen.collectionMetadata.noCredits':
+    'Inga uppgifter om medverkande finns tillgängliga.',
+  'lumen.collectionMetadata.noTags': 'Det finns inga ämnestaggar.',
+  'lumen.music.ratings': 'Betyg',
+  'lumen.music.ratingsFailed': 'Det gick inte att läsa in betygen.',
+  'lumen.music.ratingUnavailable': '{source}: tillfälligt otillgängligt',
+  'lumen.music.ratingScore':
+    '{source}: {score}/{scale} baserat på {votes} röster',
+  'lumen.music.noRating': '{source}: inget betyg tillgängligt',
+  'lumen.music.editionCompare': 'Jämför utgåvor',
+  'lumen.music.editionRequested': 'Förfrågan om {title} har skickats.',
+  'lumen.music.editionRequestFailed':
+    'Det gick inte att skicka en förfrågan om den här utgåvan.',
+  'lumen.music.editionTrackCount': '{count} spår',
+  'lumen.music.extraTracks': 'Extra spår: {tracks}',
+  'lumen.music.missingTracks': 'Saknade spår: {tracks}',
+  'lumen.music.requestEdition': 'Efterfråga utgåvan',
+  'lumen.music.editionMasteringNote':
+    'Masteringen kan skilja sig mellan utgåvor. Spårlistorna i sig avgör inte ljudkvaliteten.',
+  'lumen.music.edition.standard': 'Standard',
+  'lumen.music.edition.deluxe': 'Deluxe',
+  'lumen.music.edition.remaster': 'Remastrad',
+  'lumen.music.edition.expanded': 'Utökad',
+  'lumen.music.edition.anniversary': 'Jubileumsutgåva',
+  'lumen.music.edition.other': 'Övrigt',
+  'lumen.music.health.button': 'Bibliotekets skick',
+  'lumen.music.health.title': 'Bibliotekets skick',
+  'lumen.music.health.loading': 'Kontrollerar musikbiblioteket…',
+  'lumen.music.health.loadFailed':
+    'Det gick inte att läsa in uppgifter om albumets skick i biblioteket.',
+  'lumen.music.health.retry': 'Försök igen',
+  'lumen.music.health.none': 'Inga öppna ärenden hittades för det här albumet.',
+  'lumen.music.health.severity': 'Allvarlighetsgrad',
+  'lumen.music.health.status': 'Status',
+  'lumen.music.health.fixable': 'Kan åtgärdas automatiskt',
+  'lumen.music.health.starting': 'Startar…',
+  'lumen.music.health.fixAll': 'Åtgärda {count} ärenden med Soulseek',
+  'lumen.music.health.started': 'Åtgärder har påbörjats för {count} ärenden.',
+  'lumen.music.health.failed':
+    'Det gick inte att starta reparationen av biblioteket.',
+  'lumen.music.health.SuspectedTranscode': 'Misstänkt omkodning',
+  'lumen.music.health.NonCanonicalVariant': 'Avvikande variant',
+  'lumen.music.health.TrackNotInTaggedRelease':
+    'Spåret ingår inte i utgåvan som anges i taggarna',
+  'lumen.music.health.MissingTrackInRelease': 'Spår saknas',
+  'lumen.music.health.CorruptedFile': 'Skadad fil',
+  'lumen.music.health.MissingMetadata': 'Metadata saknas',
+  'lumen.music.health.MultipleVariants': 'Flera varianter',
+  'lumen.music.health.WrongDuration': 'Fel speltid',
+  'lumen.music.health.fixOne': 'Åtgärda 1 problem med Soulseek',
+  'lumen.videoRating.critics': 'Kritikerbetyg på Rotten Tomatoes',
+  'lumen.videoRating.audience': 'Publikbetyg på Rotten Tomatoes',
+  'lumen.videoRating.imdb': 'IMDb',
+  'lumen.videoRating.metacritic': 'Metacritic',
+  'lumen.videoRating.trakt': 'Trakt',
+  'lumen.videoRating.tmdb': 'TMDB',
+  'lumen.videoRating.criticsShort': 'K',
+  'lumen.videoRating.audienceShort': 'P',
+  'lumen.videoRating.heading': 'Betyg',
+  'lumen.videoRating.showForTitle': 'Visa betyg för {title}',
+  'lumen.videoRating.close': 'Stäng betygsvyn',
+  'lumen.videoRating.loading': 'Läser in betyg…',
+  'lumen.videoRating.unavailable': 'Inga betyg tillgängliga',
+  'lumen.videoRating.loadFailed': 'Det gick inte att läsa in betygen.',
+  'lumen.manageVideo.downloadClient': 'Klient: {name}',
+  'lumen.manageVideo.liveSeeds': 'Distributörer: {count}',
+  'lumen.admin.dest.aurral': 'Aurral-tjänster',
+  'lumen.collectors.unavailableSocial':
+    'För att visa samlarnas tips måste social federation vara aktiverad.',
+  'lumen.music.all': 'Alla',
+  'lumen.music.artists': 'Artister',
+  'lumen.music.browseCatalog': 'Bläddra i katalogen',
+  'lumen.music.genres': 'Genrer',
+  'lumen.music.genresArtists': 'Artister inom {genre}',
+  'lumen.music.newReleases': 'Nya släpp',
+  'lumen.music.noGenreMatches': 'Inga artister hittades i den här genren.',
+  'lumen.music.noRequests': 'Inga musikförfrågningar än.',
+  'lumen.music.noResults':
+    'Prova en annan artist, ett annat album eller en annan låt.',
+  'lumen.music.noResultsTitle': 'Inga träffar',
+  'lumen.music.requestSong': 'Önska låt',
+  'lumen.music.requestTrack': 'Önska spår',
+  'lumen.music.requestingTrack': 'Skickar förfrågan…',
+  'lumen.music.requestedSongToast': 'Förfrågan om {title} skickad',
+  'lumen.music.requestSongFailed':
+    'Det gick inte att skicka en förfrågan om den här låten.',
+  'lumen.music.requestStatus.searching': 'Söker',
+  'lumen.music.requestStatus.declined': 'Avslagen',
+  'lumen.music.requestStatus.failed': 'Misslyckad',
+  'lumen.music.requestStatus.cancelled': 'Avbruten',
+  'lumen.music.searchPlaceholderAurral': 'Sök efter låtar, album och artister…',
+  'lumen.music.seeAllSongs': 'Visa alla låtar',
+  'lumen.music.shortcuts': 'Genvägar till musik',
+  'lumen.music.singlesEps': 'Singlar och EP-skivor',
+  'lumen.music.songs': 'Låtar',
+  'lumen.music.subtitleAurral':
+    'Be om ett album så lägger Aurral till det i ditt musikbibliotek.',
+  'lumen.music.topResult': 'Bästa träff',
+  'lumen.music.topSongs': 'Populäraste låtarna',
+  'lumen.music.trendingArtists': 'Trendande artister',
+  'lumen.music.trendingSongs': 'Trendande låtar',
+  'lumen.music.type.album': 'Album',
+  'lumen.music.type.artist': 'Artist',
+  'lumen.music.type.song': 'Låt',
+  'lumen.music.viewAll': 'Visa alla',
+  'lumen.music.yourRequests': 'Dina musikförfrågningar',
+  'lumen.requests.openInAurral': 'Öppna i Aurral',
+  'lumen.requests.openTrackRequests': 'Öppna låtförfrågningar',
+  'lumen.shell.searchMusic': 'Sök efter album och artister…',
+  'lumen.songIdentify.unavailable':
+    'För att kunna identifiera låtar behöver en administratör ansluta slskdN.',
+  'lumen.songIdentify.unavailableAurral':
+    'Det går inte att identifiera låtar förrän en administratör aktiverar låtförfrågningar i Aurral.',
+  'lumen.trackRequests.unavailable':
+    'Det går inte att skicka låtförfrågningar förrän en administratör ansluter Aurral eller slskdN.',
+  'lumen.trackRequests.unavailableAurral':
+    'Det går inte att skicka låtförfrågningar förrän en administratör aktiverar dem i Aurral.',
+  'lumen.podcasts.allCategories': 'Alla',
+  'lumen.podcasts.becauseGenre': 'Fler poddar inom {genre}',
+  'lumen.podcasts.categories': 'Kategorier',
+  'lumen.podcasts.downloadingNow': 'Laddar ner',
+  'lumen.podcasts.downloads': 'Nedladdningar',
+  'lumen.podcasts.followFailed': 'Det gick inte att följa podden.',
+  'lumen.podcasts.followHelpPreview':
+    'När du följer podden läggs den till bland dina poddar. De tre senaste avsnitten laddas ner, liksom nya avsnitt när de släpps. Du kan också välja att bara ladda ner de avsnitt du vill ha.',
+  'lumen.podcasts.followTitle': 'Vill du följa {title}?',
+  'lumen.podcasts.followedToast': 'Du följer nu {title}',
+  'lumen.podcasts.inYourPodcasts': 'Bland dina poddar',
+  'lumen.podcasts.newEpisodes': 'Nya avsnitt',
+  'lumen.podcasts.notSetUp': 'Poddar har inte konfigurerats än',
+  'lumen.podcasts.notSetUpHelp':
+    'För att använda poddar behövs ett poddbibliotek i Audiobookshelf.',
+  'lumen.podcasts.searchPlaceholder2': 'Sök efter poddar med namn eller ämne…',
+  'lumen.podcasts.sections': 'Poddavsnitt i gränssnittet',
+  'lumen.podcasts.subscribeBody':
+    'De tre senaste avsnitten laddas ner nu, och nya avsnitt laddas ner när de släpps. Du kan välja äldre avsnitt efteråt.',
+  'lumen.podcasts.title': 'Poddar',
+  'lumen.podcasts.topInGenre': 'Populärast inom {genre}',
+  'lumen.podcasts.topPodcasts': 'Populäraste poddarna',
+  'lumen.podcasts.unavailable': 'Det gick inte att läsa in poddarna',
+  'lumen.podcasts.waiting': 'Väntar',
+  'lumen.podcasts.welcomeBody':
+    'När du följer en podd laddas nya avsnitt ner automatiskt. Sök ovan eller börja med topplistorna nedan.',
+  'lumen.podcasts.welcomeTitle': 'Hitta något att lyssna på',
+  'lumen.podcasts.yourShows': 'Dina poddar',
+  'lumen.music.discover': 'Upptäck',
+  'lumen.music.activity': 'Aktivitet',
+  'lumen.podcasts.openAbs': 'Öppna Audiobookshelf',
+  'lumen.podcasts.inLibrary': 'Bland dina poddar',
+  'lumen.podcasts.episodeCount': '{count} avsnitt',
+  'lumen.podcasts.followingShort': 'Följer',
+  'lumen.podcasts.downloadedShort': '{count} nedladdade',
+  'lumen.podcasts.keepTyping': 'Fortsätt skriva för att söka efter poddar.',
+  'lumen.podcasts.tryAnother': 'Prova ett annat namn eller ämne.',
+  'lumen.podcasts.moreShows': 'Fler poddar',
+  'lumen.podcasts.shows': 'Poddar',
+  'lumen.podcasts.openShow': 'Öppna podden',
+  'lumen.podcasts.openShowInAbs': 'Öppna {title} i Audiobookshelf',
+  'lumen.podcasts.empty': 'Inga poddar än',
+  'lumen.podcasts.emptyHelp2':
+    'Hitta en podd under Upptäck eller sök efter en. När du följer en podd laddas nya avsnitt ner automatiskt.',
+  'lumen.podcasts.filterShows': 'Filtrera dina poddar',
+  'lumen.podcasts.sortAdded': 'Senast tillagda',
+  'lumen.podcasts.sortTitle': 'Titel',
+  'lumen.podcasts.noShowMatch': 'Ingen av dina poddar matchar filtret.',
+  'lumen.podcasts.nothingDownloading': 'Inga pågående nedladdningar',
+  'lumen.podcasts.nothingDownloadingHelp':
+    'Här visas avsnitt medan de laddas ner, både de du själv väljer och nya avsnitt från poddar du följer.',
+  'lumen.podcasts.downloadingCount': 'Laddar ner {count}',
+  'lumen.podcasts.played': 'Spelat',
+  'lumen.podcasts.moreFailed': 'Det gick inte att läsa in fler avsnitt.',
+  'lumen.podcasts.alreadyHaveAll': 'Du har redan alla avsnitt',
+  'lumen.podcasts.queued': 'Laddar ner {count} avsnitt',
+  'lumen.podcasts.getAllFailed': 'Det gick inte att ladda ner avsnitten.',
+  'lumen.podcasts.notInFeed': 'Avsnittet finns inte längre i flödet',
+  'lumen.podcasts.alreadyHave': 'Du har redan det avsnittet',
+  'lumen.podcasts.queuedOne': 'Laddar ner 1 avsnitt',
+  'lumen.podcasts.getFailed': 'Det gick inte att ladda ner avsnittet.',
+  'lumen.podcasts.removePlayedOn':
+    'Spelade avsnitt tas bort när 4 nyare avsnitt har laddats ner, om ingen fortfarande lyssnar på dem',
+  'lumen.podcasts.removePlayedOff': 'Spelade avsnitt behålls',
+  'lumen.podcasts.autoFailed': 'Det gick inte att ändra inställningen.',
+  'lumen.podcasts.removedShowToast': 'Tog bort {title}',
+  'lumen.podcasts.unfollowedToast': 'Slutade följa {title}',
+  'lumen.podcasts.removedFromShowsToast': 'Tog bort {title}',
+  'lumen.podcasts.removeFailed': 'Det gick inte att ta bort podden.',
+  'lumen.podcasts.back': 'Tillbaka till poddar',
+  'lumen.podcasts.oneDownloaded': '1 avsnitt nedladdat',
+  'lumen.podcasts.downloadedCount': '{count} avsnitt nedladdade',
+  'lumen.podcasts.listen': 'Lyssna i Audiobookshelf',
+  'lumen.podcasts.following': 'Följer',
+  'lumen.podcasts.removeFromShows': 'Ta bort från mina poddar',
+  'lumen.podcasts.followHelpOn':
+    'Nya avsnitt laddas ner automatiskt när de släpps. Tryck på Följer för att sluta följa podden.',
+  'lumen.podcasts.followHelpOff':
+    'Följ podden för att ladda ner nya avsnitt när de släpps.',
+  'lumen.podcasts.removePlayed': 'Ta bort färdiglyssnade avsnitt',
+  'lumen.podcasts.removePlayedHelp':
+    'Avsnitt som någon har lyssnat klart på tas bort när 4 nyare avsnitt har laddats ner. Avsnitt som ingen har lyssnat klart på eller som någon fortfarande lyssnar på behålls.',
+  'lumen.podcasts.episodes': 'Avsnitt',
+  'lumen.podcasts.noEpisodes':
+    'Inga avsnitt har laddats ner än. Välj avsnitt nedan.',
+  'lumen.podcasts.moreEpisodes': 'Fler avsnitt att ladda ner',
+  'lumen.podcasts.getLatest': 'Ladda ner de {count} senaste',
+  'lumen.podcasts.getAll': 'Ladda ner alla {count}',
+  'lumen.podcasts.removePlayedTitle':
+    'Ta bort färdiglyssnade avsnitt av {title}?',
+  'lumen.podcasts.removePlayedBody':
+    'Avsnitt som någon har lyssnat klart på tas bort från Audiobookshelf när 4 nyare avsnitt har laddats ner, såvida ingen annan fortfarande lyssnar på dem. Borttagna avsnitt kan laddas ner igen från listan nedan.',
+  'lumen.podcasts.turnOn': 'Aktivera',
+  'lumen.podcasts.getAllTitle': 'Ladda ner alla {count} avsnitt?',
+  'lumen.podcasts.getAllBody':
+    'Alla avsnitt av {title} som saknas laddas ner till Audiobookshelf, med de äldsta sist. Om podden har många avsnitt kan det ta tid och kräva mycket utrymme.',
+  'lumen.podcasts.getAllConfirm': 'Ladda ner alla',
+  'lumen.podcasts.unfollowTitle': 'Sluta följa {title}?',
+  'lumen.podcasts.unfollowLastBody':
+    'Ingen annan följer podden, så den och alla nedladdade avsnitt tas bort från Audiobookshelf för alla.',
+  'lumen.podcasts.unfollowSharedBody':
+    'Podden tas bort från dina poddar. Andra följer den fortfarande, så den finns kvar i Audiobookshelf.',
+  'lumen.podcasts.unfollowRemove': 'Sluta följa och ta bort',
+  'lumen.podcasts.removeFromShowsTitle': 'Ta bort {title} från dina poddar?',
+  'lumen.podcasts.removeLastBody':
+    'Ingen annan har podden bland sina poddar, så den och alla nedladdade avsnitt tas bort från Audiobookshelf för alla.',
+  'lumen.podcasts.removeSharedBody':
+    'Andra har fortfarande podden bland sina poddar, så den finns kvar i Audiobookshelf.',
+  'lumen.podcasts.removeConfirm': 'Ta bort',
+  'lumen.podcasts.noFeed': 'Länken till podden saknas.',
+  'lumen.podcasts.notInLibraryAskAdmin':
+    'Podden finns inte bland dina poddar än. Någon som hanterar poddar kan börja följa den åt dig.',
+  'lumen.podcasts.feedFailed': 'Det gick inte att läsa in podden.',
+  'lumen.podcasts.addedNoDownloads':
+    '{title} har lagts till, men det gick inte att börja ladda ner avsnitten. Försök igen från poddens sida.',
+  'lumen.podcasts.followedNoDownloads':
+    'Du följer nu {title}, men det gick inte att börja ladda ner de första avsnitten. Välj dem i listan.',
+  'lumen.podcasts.notInYourPodcasts': 'Finns inte bland dina poddar',
+  'lumen.podcasts.cannotSubscribe': 'Be en administratör lägga till podden',
+  'lumen.podcasts.getAllEpisodes': 'Ladda ner alla avsnitt',
+  'lumen.podcasts.latestEpisodes': 'Senaste avsnitten',
+  'lumen.podcasts.getAllPreviewBody':
+    'Podden läggs till och alla avsnitt laddas ner till Audiobookshelf. Nya avsnitt laddas bara ner om du följer podden. En podd med många avsnitt kan ta lång tid att ladda ner och ta upp mycket utrymme.',
+  'lumen.music.player.shelf': 'Shelf-appen',
+  'lumen.music.playOpensIn': 'Uppspelning öppnas i: {app}',
+  'lumen.music.player.aurralHelp':
+    'Öppnar låten eller albumet i Aurral. Samma Aurral-flik används varje gång du trycker på Spela, så musiken fortsätter medan du bläddrar vidare.',
+  'lumen.music.player.aurralMissing':
+    'Aurral har ännu ingen webbadress i SeerrNG.',
+  'lumen.music.player.plexHelp':
+    'Söker efter låten eller albumet i Plex. Samma flik används varje gång.',
+  'lumen.music.player.shelfHelp':
+    'Mobilappen Shelf. Blir tillgänglig när appen kan öppna länkar.',
+  'lumen.music.whenYouPressPlay': 'När du trycker på Spela',
+  'lumen.music.playHandoff':
+    'Lumen öppnar låtar du redan har i din musikapp. Inställningen sparas för ditt konto.',
+  'lumen.music.musicApp': 'Musikapp',
+  'lumen.music.comingSoon': 'Kommer snart',
+  'lumen.music.previews': '30 sekunders provlyssning',
+  'lumen.music.previewsHelp':
+    'Provlyssna på låtar du inte har än innan du skaffar dem.',
+  'lumen.music.pausePreview': 'Pausa provlyssningen av {title}',
+  'lumen.music.playPreview': 'Provlyssna på {title}',
+  'lumen.music.noPreview': 'Den här låten går inte att provlyssna på',
+  'lumen.music.preview30': '30 sekunders provlyssning',
+  'lumen.music.previewPlayer': 'Spelare för provlyssning',
+  'lumen.music.previewWord': 'Provlyssna',
+  'lumen.music.previewProgress': 'Förlopp för provlyssning',
+  'lumen.music.closePreview': 'Stäng provlyssningen',
+  'lumen.music.playIn': 'Spela {title} i {app}',
+  'lumen.music.play': 'Spela',
+  'lumen.common.done': 'Klar',
+  'lumen.music.downloaded': 'Nedladdad',
+  'lumen.music.queued': 'I kö',
+  'lumen.music.yourRequest': 'Efterfrågad',
+  'lumen.music.sort.artist': 'Artist',
+  'lumen.music.sort.album': 'Album',
+  'lumen.music.sort.released': 'Utgivningsdatum',
+  'lumen.music.sort.plays': 'Mest spelade',
+  'lumen.music.sortBy': 'Sortera',
+  'lumen.music.libraryFilter': 'Filtrera',
+  'lumen.music.libraryFilterAlbums': 'Album, artist eller låt',
+  'lumen.music.libraryFilterArtists': 'Artistnamn',
+  'lumen.music.albumTotal': '{count} album',
+  'lumen.music.artistTotal': '{count} artister',
+  'lumen.music.openInAurral': 'Öppna i Aurral',
+  'lumen.music.libraryUnavailable': 'Det gick inte att läsa in ditt bibliotek',
+  'lumen.music.libraryNoMatch': 'Inget i ditt bibliotek matchar ”{filter}”.',
+  'lumen.music.libraryEmpty': 'Ditt bibliotek är fortfarande tomt.',
+  'lumen.music.activityUnavailable':
+    'Det gick inte att läsa in nedladdningarna',
+  'lumen.music.downloadingNow': 'Laddas ner nu',
+  'lumen.music.nothingDownloading': 'Inget laddas ner just nu.',
+  'lumen.music.upNext': 'Näst på tur ({count})',
+  'lumen.music.queueEmpty': 'Inget i kön.',
+  'lumen.music.moreQueued': 'Ytterligare {count} väntar längre bak i kön.',
+  'lumen.music.failedDownloads': 'Misslyckade nedladdningar ({count})',
+  'lumen.music.recentlyDownloaded': 'Nyligen nedladdat',
+  'lumen.music.showAllCount': 'Visa alla {count}',
+  'lumen.music.nothingYet': 'Inget ännu.',
+  'lumen.music.playlist': 'Spellista',
+  'lumen.music.ownedOfTotal': '{owned} av {total} låtar i ditt bibliotek',
+  'lumen.music.songsOwned': 'Låtar du har',
+  'lumen.music.libraryMoreFailed': 'Det gick inte att läsa in fler.',
+  'lumen.music.getAlbumNamed': 'Hämta {title}',
+  'lumen.music.get': 'Hämta',
+  'lumen.music.searchResults': 'Sökresultat',
+  'lumen.music.keepTyping': 'Fortsätt skriva för att söka…',
+  'lumen.music.noResultsFor': 'Inga träffar för ”{query}”',
+  'lumen.music.noResultsHelp':
+    'Kontrollera stavningen eller sök bara på artisten eller låttiteln.',
+  'lumen.music.recentSearches': 'Senaste sökningar',
+  'lumen.music.showingResultsFor': 'Visar resultat för ”{query}”',
+  'lumen.music.searchDegraded':
+    'Sökning efter artister och album är begränsad just nu, så vissa resultat kan saknas.',
+  'lumen.music.openPlaylist': 'Öppna spellistan',
+  'lumen.music.importThisPlaylist': 'Importera spellistan',
+  'lumen.music.fromYourLink': 'Från din länk',
+  'lumen.music.type.playlist': 'Spellista',
+  'lumen.music.moreSongs': 'Fler låtar',
+  'lumen.music.inYourLibrary': 'I ditt bibliotek',
+  'lumen.music.sections': 'Musiksektioner',
+  'lumen.music.library': 'Bibliotek',
+  'lumen.music.downloadingCount': '{count} laddas ner',
+  'lumen.music.clearRecent': 'Rensa',
+  'lumen.music.yourGenres': 'Dina genrer',
+  'lumen.music.madeForYou': 'Skapat för dig i Aurral',
+  'lumen.music.madeForYouHelp':
+    'Dina mixar, Discover Weekly och Release Radar finns i Aurral och laddar själva ner sina låtar.',
+  'lumen.music.getMissingSongs': 'Hämta de {count} låtar som saknas',
+  'lumen.music.getSingle': 'Hämta singeln',
+  'lumen.music.getEp': 'Hämta EP',
+  'lumen.music.getAlbum': 'Hämta album',
+  'lumen.music.trackAlreadyOwned': '{title} finns redan i biblioteket.',
+  'lumen.music.trackRequested': 'Förfrågan om {title} skickad.',
+  'lumen.music.requestTrackFailed':
+    'Det gick inte att skicka en förfrågan om låten.',
+  'lumen.music.songCount': '{count} låtar',
+  'lumen.music.songIsOnAlbum': 'Låten finns på {album}',
+  'lumen.music.anotherEditionOf': 'En annan utgåva av {album}',
+  'lumen.music.coveredPromptTitle':
+    'De här låtarna får du redan med {album}. Hämta ändå?',
+  'lumen.music.coveredPromptBody':
+    'Om du hämtar den laddas samma låtar ner en gång till.',
+  'lumen.music.getAnyway': 'Hämta ändå',
+  'lumen.music.playAlbum': 'Spela album',
+  'lumen.music.partlyOwned': 'Delvis i biblioteket',
+  'lumen.music.moreByArtist': 'Mer av {name}',
+  'lumen.music.more': 'Mer',
+  'lumen.music.getting': 'Hämtar…',
+  'lumen.music.getSong': 'Hämta låt',
+  'lumen.music.partOwned': '{owned} av {total} låtar',
+  'lumen.music.getSongOnlyHelp':
+    'Laddar ner låten. När den är klar ändras knappen till Spela.',
+  'lumen.music.seeAlbumsAndSongs': 'Visa album och låtar',
+  'lumen.music.retryToast': 'Skickar en ny förfrågan om {title}',
+  'lumen.music.retryFailed':
+    'Det gick inte att skicka en ny förfrågan. Försök senare.',
+  'lumen.common.tryAgain': 'Försök igen',
+  'lumen.common.cancel': 'Avbryt',
+  'lumen.music.readMore': 'Läs mer',
+  'lumen.music.unfollow': 'Sluta följa',
+  'lumen.music.follow': 'Följ',
+  'lumen.music.fromPlaylist': 'Från {name}',
+  'lumen.music.fromAMix': 'Från en mix',
+  'lumen.music.playlistRequested': 'Hämtar {count} låtar',
+  'lumen.music.playlistRequestFailed':
+    'Det gick inte att skicka en förfrågan om låtarna.',
+  'lumen.music.playlistUnavailable': 'Det gick inte att läsa in spellistan',
+  'lumen.music.getAllSongs': 'Hämta alla {count} låtar',
+  'lumen.music.getMissingSong': 'Hämta låten som saknas',
+  'lumen.music.playInAurral': 'Spela i Aurral',
+  'lumen.music.playlistFilter': 'Visa låtar',
+  'lumen.music.notInLibrary': 'Finns inte i biblioteket',
+  'lumen.music.onTheWay': 'På väg',
+  'lumen.music.showMoreSongs': 'Visa {count} till',
+  'lumen.music.getPlaylistTitleOne': 'Hämta 1 låt?',
+  'lumen.music.getPlaylistTitle': 'Hämta {count} låtar?',
+  'lumen.music.getPlaylistSongsBody':
+    'Aurral laddar ner låtarna en i taget. Du kan följa nedladdningarna under Aktivitet.',
+  'lumen.music.getThem': 'Hämta låtarna',
+  'lumen.music.recommended': 'Rekommenderat för dig',
+  'lumen.music.because': 'Eftersom du har musik av {artist}',
+  'lumen.music.becauseYouListen': 'Eftersom du lyssnar på {artist}',
+  'lumen.music.playlistsToExplore': 'Spellistor att utforska',
+  'lumen.music.playlistGenre': 'Spellistans genre',
+  'lumen.music.since': 'Sedan {year}',
+  'lumen.music.releaseCount': '{count} utgåvor',
+  'lumen.music.ownedAlbumsPartly':
+    'Du har {owned} av {total} album, varav {partly} är ofullständiga',
+  'lumen.music.getMissingReleases': 'Hämta de {count} utgåvor som saknas',
+  'lumen.music.getAllReleasesTitle': 'Hämta alla utgåvor av {name}?',
+  'lumen.music.getAllPlanBody': 'En förfrågan skickas om {releases} av {name}.',
+  'lumen.music.aurralOneAfterAnother': 'Aurral laddar ner dem en i taget.',
+  'lumen.music.oneAlbum': '1 album',
+  'lumen.music.albumCount': '{count} album',
+  'lumen.music.oneSingleOrEp': '1 singel eller EP',
+  'lumen.music.singlesEpsCount': '{count} singlar och EP-skivor',
+  'lumen.music.albumsAndSmaller': '{albums} och {smaller}',
+  'lumen.music.followingToast':
+    'Du följer {name}: nya utgåvor laddas ner automatiskt',
+  'lumen.music.followingHelp':
+    'Nya album och singlar av {name} laddas ner automatiskt. Tryck på Följer för att sluta följa.',
+  'lumen.music.followHelp2':
+    'Följ för att automatiskt få nya album och singlar när de släpps.',
+  'lumen.music.ownedAlbums': 'Du har {owned} av {total} album',
+  'lumen.music.followingLabel': 'Följer',
+  'lumen.music.onAlbumAndMoreReason': 'Finns på {title} och {count} till',
+  'lumen.music.onAlbumReason': 'Finns på {title}',
+  'lumen.music.editionOfReason': 'En annan utgåva av {title}',
+  'lumen.music.promoReason': 'Promoutgåva',
+  'lumen.music.openRelease': 'Öppna {title}',
+  'lumen.music.otherReleases': 'Liveinspelningar, samlingar och mer',
+  'lumen.music.showOtherReleases': 'Visa {count} andra utgåvor och singlar',
+  'lumen.music.hideOtherReleases': 'Dölj andra utgåvor och singlar',
+  'lumen.music.otherEditionsTitle': 'Andra utgåvor och singlar',
+  'lumen.music.hiddenEditions': 'Andra utgåvor',
+  'lumen.music.hiddenCovered': 'Låtar som redan finns på albumen',
+  'lumen.music.hiddenUnofficial': 'Promoutgåvor och inofficiella utgåvor',
+  'lumen.music.failedNoGoodMatch': 'Ingen bra träff hos {sources}',
+  'lumen.music.failedNotFound': 'Hittades inte hos {sources}',
+  'lumen.music.getAllFailed':
+    'Det gick inte att skicka en förfrågan om utgåvorna.',
+  'lumen.music.requestedSongs': 'Begär {count} låtar',
+  'lumen.music.requestedReleases': 'Begär {count} utgåvor',
+  'lumen.music.someRequestsFailed':
+    'Det gick inte att skicka {count} förfrågningar.',
+  'lumen.music.getAllPlanFailed':
+    'Det gick inte att avgöra vilka utgåvor som ska hämtas. Försök igen.',
+  'lumen.music.getAllPlanning': 'Letar efter utgåvor med låtar du inte har än…',
+  'lumen.music.skippedCoveredOrUnofficial':
+    '{count} utgåvor hoppades över: redan täckta av andra utgåvor eller inofficiella.',
+  'lumen.music.getAllNothingNew':
+    'Inget nytt att begära: du kommer redan att ha alla låtar.',
+  'lumen.music.oneExtraSong': '1 extra låt',
+  'lumen.music.extraSongsCount': '{count} extra låtar',
+  'lumen.music.listOfThree': '{first}, {second} och {third}',
+  'lumen.music.unfollowedToast': 'Du följer inte längre {name}',
+  'lumen.music.followFailed': 'Det gick inte att ändra vem du följer.',
+  'lumen.music.getSinglesEps': 'Hämta {count} singlar och EP-skivor',
+  'lumen.music.getMoreSongs': 'Hämta {count} låtar till',
+  'lumen.music.artistUnavailable': 'Det gick inte att läsa in artisten',
+  'lumen.music.unknownArtist': 'Okänd artist',
+  'lumen.music.allAlbumsOwned': 'Alla album finns i ditt bibliotek',
+  'lumen.music.requestingProgress': 'Skickar förfrågningar: {done} av {total}',
+  'lumen.music.everythingHad':
+    'Allt av {name} finns i ditt bibliotek eller är på väg.',
+  'lumen.music.artistIncomplete':
+    'Katalogen har inte svarat för den här artisten än',
+  'lumen.music.artistIncompleteHelp':
+    'Album och låtar brukar visas inom en minut.',
+  'lumen.music.seeAllCount': 'Visa alla {count}',
+  'lumen.music.unfollowTitle': 'Sluta följa {name}?',
+  'lumen.music.unfollowBody':
+    'Nya utgåvor laddas inte längre ner. Musiken du redan har finns kvar i ditt bibliotek.',
+  'lumen.music.getSongsTitle': 'Hämta fler låtar av {name}?',
+  'lumen.music.getSinglesTitle': 'Hämta singlarna och EP-skivorna av {name}?',
+  'lumen.music.fansAlsoLike': 'Fans gillar också',
+  'lumen.common.loading': 'Läser in…',
+  'lumen.quickRequest.cancel': 'Avbryt',
+  'lumen.request.couldNotRequestTitle': 'Det gick inte att begära {title}.',
+  'lumen.request.failed': 'Förfrågan misslyckades',
+  'lumen.collectors.offTitle': 'Samlarfavoriter är inte aktiverade här',
+  'lumen.collectors.backToMusic': 'Tillbaka till Musik',
+  'lumen.playlist.subtitle':
+    'Klistra in en länk till en spellista för att se vilka låtar du redan har och hämta resten. Deezer-länkar öppnas direkt. För Spotify behöver du först koppla ditt konto en gång.',
+  'lumen.playlist.connectFirst':
+    'Anslut Spotify först med knappen ovan och försök sedan igen.',
+  'lumen.playlist.linkPlaceholder':
+    'https://www.deezer.com/playlist/… eller Spotify / YouTube',
+  'lumen.servarr.keepAvailabilityInSync': 'Synkronisera tillgänglighet löpande',
+  'lumen.servarr.musicAndTracks': 'Musik och låtar',
+  'lumen.nav.podcasts': 'Poddar',
+  'lumen.shell.searchPodcasts': 'Sök efter poddar…',
+  'lumen.shell.searchSongs': 'Sök efter låtar, album och artister…',
+  'lumen.admin.home.general': 'Allmänt',
+  'lumen.admin.home.requestsDiscovery': 'Förfrågningar och upptäckt',
+  'lumen.admin.home.mediaServersReaders': 'Medieservrar och läsare',
+  'lumen.admin.home.indexersDownloads': 'Indexerare och nedladdningar',
+  'lumen.admin.home.booksAudiobooksComics':
+    'Böcker, ljudböcker och tecknade serier',
+  'lumen.admin.home.softwareGames': 'Programvara och spel',
+  'lumen.admin.home.system': 'System',
+  'lumen.tv.monitorFutureSeasons': 'Hämta nya säsonger automatiskt',
+  'lumen.tv.monitorFutureSeasonsHelp':
+    'Bevaka kommande säsonger i Sonarr efter den här förfrågan.',
+  'lumen.bookDetail.quotaLoading': 'Kontrollerar kvoten för bokförfrågningar…',
+  'lumen.bookDetail.quotaReached':
+    'Du har nått gränsen för antal bokförfrågningar.',
+  'lumen.bookDetail.quotaRemaining':
+    '{remaining} av {limit} bokförfrågningar återstår.',
+  'lumen.bookDetail.quotaPeriod': 'Kvotperiod: {days} dagar.',
+  'lumen.bookDetail.quotaLoadFailure':
+    'Det gick inte att kontrollera kvoten för bokförfrågningar. Försök igen innan du skickar en förfrågan.',
+  'lumen.bookDetail.recheckQuota': 'Kontrollera kvoten igen',
+  'lumen.bulkBooks.requestBibliography': 'Begär hela bibliografin',
+  'lumen.bookDetail.viewRequestFormat': 'Visa förfrågan ({format})',
+  'lumen.manageBook.title': 'Hantera bok',
+  'lumen.manageBook.requests': 'Förfrågningar',
+  'lumen.manageBook.bothFormats': 'E-bok och ljudbok',
+  'lumen.manageBook.unknownRequester': 'Okänd avsändare',
+  'lumen.manageBook.viewRequest': 'Visa förfrågan',
+  'lumen.manageBook.noRequests': 'Inga aktiva förfrågningar.',
+  'lumen.manageBook.downloads': 'Nedladdningar',
+  'lumen.manageBook.downloading': 'Laddar ner',
+  'lumen.manageBook.noDownloads': 'Inga aktiva nedladdningar.',
+  'lumen.manageBook.openEbookService': 'Öppna e-boken i Bookshelf',
+  'lumen.manageBook.openAudiobookService': 'Öppna ljudboken i Bookshelf',
+  'lumen.manageBook.services': 'Tjänster',
+  'lumen.manageBook.library': 'Verifierat bibliotek',
+  'lumen.manageBook.libraryPlan': 'verifierad biblioteksplan',
+  'lumen.manageBook.libraryFailed': 'Det gick inte att verifiera bokexemplaren',
+  'lumen.manageBook.retry': 'Kontrollera igen',
+  'lumen.manageBook.remove': 'Ta bort från biblioteket',
+  'lumen.manageBook.confirmRemove': 'Ta bort bokexemplaren?',
+  'lumen.manageBook.confirmRemoveBody':
+    'De verifierade bokexemplaren och deras filer tas bort permanent. Det går inte att ångra.',
+  'lumen.manageBook.keep': 'Behåll exemplaren',
+  'lumen.manageBook.removed': 'De verifierade bokexemplaren har tagits bort.',
+  'lumen.manageBook.removeFailed':
+    'Det gick inte att ta bort de verifierade bokexemplaren. Uppdatera planen och försök igen.',
+  'lumen.manageBook.noCopies':
+    'Inga verifierade exemplar hittades i tjänsterna.',
+  'lumen.manageBook.checking': 'Kontrollerar konfigurerade boktjänster…',
+  'lumen.manageBook.close': 'Stäng',
+  'lumen.manageMedia.type.book': 'Bok',
+  'lumen.manageMedia.type.music': 'Musik',
+  'lumen.manageMedia.type.comic': 'Tecknad serie',
+  'lumen.manageMedia.type.magazine': 'Tidskrift',
+  'lumen.manageMedia.title.book': 'Hantera bok',
+  'lumen.manageMedia.title.music': 'Hantera musik',
+  'lumen.manageMedia.title.comic': 'Hantera tecknad serie',
+  'lumen.manageMedia.title.magazine': 'Hantera tidskrift',
+  'lumen.manageMedia.openService': 'Öppna konfigurerad tjänst',
+  'lumen.manageMedia.libraryPlan': 'verifierad biblioteksplan',
+  'lumen.manageMedia.libraryFailed':
+    'Det gick inte att verifiera mediekopiorna',
+  'lumen.manageMedia.remove': 'Radera från biblioteket',
+  'lumen.manageMedia.confirmRemove': 'Radera kopior av typen {media}?',
+  'lumen.manageMedia.confirmRemoveBody':
+    'De verifierade kopiorna av typen {media} och deras filer raderas permanent. Det går inte att ångra.',
+  'lumen.manageMedia.keep': 'Behåll kopiorna',
+  'lumen.manageMedia.removed':
+    'De verifierade kopiorna av typen {media} har raderats.',
+  'lumen.manageMedia.removeFailed':
+    'Det gick inte att radera de verifierade kopiorna av typen {media}. Uppdatera planen och försök igen.',
+  'lumen.manageMedia.noCopies':
+    'Inga verifierade kopior hittades i tjänsterna.',
+  'lumen.manageMedia.checking': 'Kontrollerar konfigurerade medietjänster…',
+  'lumen.manageMedia.close': 'Stäng',
+  'lumen.manageMedia.deleteRequest': 'Radera förfrågan',
+  'lumen.manageMedia.deleteRequestTitle': 'Radera förfrågan?',
+  'lumen.manageMedia.deleteRequestBody':
+    'Pågående arbete avbryts där det är möjligt, och förfrågan och dess historik raderas permanent.',
+  'lumen.manageMedia.keepRequest': 'Behåll förfrågan',
+  'lumen.manageMedia.requestDeleted': 'Förfrågan har raderats.',
+  'lumen.manageMedia.requestDeleteFailed':
+    'Det gick inte att radera förfrågan.',
+  'lumen.bookRecommendations.seriesPart': '{series} nr {position}',
+  'lumen.setup.step.defaults': 'Standardinställningar för nya användare',
+  'lumen.setup.libraryCount': '{count} bibliotek',
+  'lumen.mediaServerSavedItem.addButton': 'Lägg till i {list} på {server}',
+  'lumen.mediaServerSavedItem.addLabel':
+    'Lägg till {title} i {list} på {server}',
+  'lumen.mediaServerSavedItem.added': 'Tillagt i {list} på {server}',
+  'lumen.mediaServerSavedItem.changeNotConfirmed':
+    'Det gick inte att bekräfta den sparade ändringen.',
+  'lumen.mediaServerSavedItem.favorites': 'Favoriter',
+  'lumen.mediaServerSavedItem.linkAccount': 'Koppla konto på {server}',
+  'lumen.mediaServerSavedItem.linkHelp':
+    'Koppla ditt eget konto på {server} innan du sparar serien.',
+  'lumen.mediaServerSavedItem.loadFailed':
+    'Det gick inte att läsa in sparstatus från {server}.',
+  'lumen.mediaServerSavedItem.loadingButton': 'Läser in {list}…',
+  'lumen.mediaServerSavedItem.loadingLabel': 'Läser in {list} på {server}',
+  'lumen.mediaServerSavedItem.missingHelp':
+    'Den här serien finns inte i den katalog du har tillgång till på {server}.',
+  'lumen.mediaServerSavedItem.notInCatalog':
+    'Finns inte i den katalog du har tillgång till på {server}.',
+  'lumen.mediaServerSavedItem.removeButton': 'Ta bort från {list} på {server}',
+  'lumen.mediaServerSavedItem.removeLabel':
+    'Ta bort {title} från {list} på {server}',
+  'lumen.mediaServerSavedItem.removed': 'Borttagen från {list} på {server}',
+  'lumen.mediaServerSavedItem.retryBeforeChange':
+    'Det gick inte att bekräfta om titeln är sparad på {server}. Försök igen innan du ändrar något.',
+  'lumen.mediaServerSavedItem.retryButton': 'Kontrollera status igen',
+  'lumen.mediaServerSavedItem.retryHelp':
+    'Ett nytt försök kontrollerar bara om titeln är sparad. Inget läggs till eller tas bort igen.',
+  'lumen.mediaServerSavedItem.retryLabel':
+    'Kontrollera status för {list} på {server} igen',
+  'lumen.mediaServerSavedItem.saveHelp':
+    'Spara hela serien i din {list} på {server}. Det påverkar varken din bevakningslista i SeerrNG eller förfrågans status.',
+  'lumen.mediaServerSavedItem.unavailableButton': '{list} är inte tillgänglig',
+  'lumen.mediaServerSavedItem.unavailableLabel':
+    '{list} på {server} är inte tillgänglig',
+  'lumen.mediaServerSavedItem.updateFailed':
+    'Det gick inte att uppdatera sparstatusen på {server}.',
+  'lumen.mediaServerSavedItem.verifyFailed':
+    'Det gick inte att verifiera sparstatusen.',
+  'lumen.mediaServerSavedItem.watchlist': 'Bevakningslista',
+  'lumen.readerDelivery.browseIn': 'Bläddra i {library} i {service}',
+  'lumen.readerDelivery.ebooks': 'E-böcker',
+  'lumen.readerDelivery.audiobooks': 'Ljudböcker',
+  'lumen.readerDelivery.comics': 'Tecknade serier',
+  'lumen.readerDelivery.magazinePdfs': 'Tidskrifter i PDF-format',
+  'lumen.category.disabledForServer':
+    '{category} är inaktiverat på den här servern.',
+  'lumen.settings.confirmFailed':
+    'Servern tog emot ändringen, men Lumen kunde inte bekräfta att den sparades. Låt formuläret vara öppet och försök igen.',
+  'components.Common.available': 'Tillgänglig',
+  'lumen.music.allSongs': 'Alla {count} låtar',
+  'lumen.detail.discoverNavigation': 'Andra titlar från Upptäck',
+  'lumen.videoRating.showAll': 'Visa alla {count} betyg',
+  'lumen.status.hdAnd4k': 'HD + 4K',
+  'lumen.detail.showAllCount': 'Visa alla ({count})',
+  'lumen.detail.cast': 'Rollista',
+  'lumen.detail.fullCastCrew': 'Hela rollistan och filmteamet',
+  'lumen.detail.allDetails': 'Alla detaljer',
+  'lumen.detail.fewerDetails': 'Färre detaljer',
+  'lumen.movie.fact.release': 'Premiär',
+  'lumen.movie.fact.studio': 'Studio',
+  'lumen.detail.castCrew': 'Rollista och filmteam',
+  'lumen.detail.details': 'Detaljer',
+  'lumen.music.creditsDetails': 'Medverkande och detaljer',
+  'lumen.me.libraryTools': 'Bibliotek och verktyg',
+  'lumen.admin.home.mediaServices': 'Medietjänster',
+  'lumen.detail.allEditions': 'Alla {count} utgåvor',
+  'lumen.detail.showFewer': 'Visa färre',
+  'lumen.bookDetail.allNarrations': 'Alla {count} inläsningar',
+  'lumen.bookDetail.edition': 'Utgåva',
+  'lumen.bookDetail.ebookEpub': 'E-bok · EPUB',
+  'lumen.bookDetail.pageCount': '{count} sidor',
+  'lumen.search.suggest.queries': 'Sökningar',
+  'lumen.search.suggest.recent': 'Senaste',
+  'lumen.search.suggest.people': 'Personer',
+  'lumen.search.suggest.titles': 'Titlar',
+  'lumen.search.suggest.didYouMean': 'Menade du',
+  'lumen.search.suggest.owned': 'Finns i biblioteket',
+  'lumen.search.suggest.label': 'Sökförslag',
+  'lumen.search.suggest.artists': 'Artister',
+  'lumen.search.suggest.albums': 'Album',
+  'lumen.search.suggest.songs': 'Låtar',
+  'lumen.search.suggest.shows': 'Program',
+  'lumen.search.top.heading': 'Bästa träff',
+  'lumen.search.top.person': 'Person',
+  'lumen.search.top.series': 'Serier',
+  'lumen.search.top.movie': 'Film',
+  'lumen.search.top.openSeason': 'Öppna säsong {season}',
+  'lumen.search.top.matches': 'Träffar',
+  'lumen.search.top.knownFor': 'Känd för',
+  'lumen.search.showingResultsFor': 'Visar resultat för {term}',
+  'lumen.search.didYouMean': 'Menade du',
+  'lumen.search.source.video': 'Filmer och tv',
+  'lumen.search.source.music': 'Musik',
+  'lumen.search.source.authors': 'Författare',
+  'lumen.search.source.magazines': 'Tidskrifter',
+  'lumen.search.section.podcasts': 'Poddar',
+  'lumen.search.source.podcasts': 'Poddar',
+  'lumen.member.adminOnlyTitle': 'Den här sidan är bara för administratörer',
+  'lumen.member.adminOnlyBody':
+    'Bara din administratör kan öppna sidan. Allt du har tillgång till finns under Upptäck, Sök, Förfrågningar och Du.',
+  'lumen.member.notAvailable':
+    'Det här är inte tillgängligt på den här servern. Fråga din administratör.',
+  'lumen.member.askAdmin': 'Fråga din administratör om du vill ha det.',
+  'lumen.bookRecommendations.memberUnavailable':
+    'Bokrekommendationer har inte ställts in för ditt konto. Fråga din administratör.',
+  'lumen.request.undo': 'Ångra',
+  'lumen.request.undone': 'Förfrågan har avbrutits.',
+  'lumen.request.undoFailed':
+    'Det gick inte att avbryta förfrågan här. Du kan avbryta den under Förfrågningar.',
+  'lumen.request.confirmMovieTitle': 'Be om {title}?',
+  'lumen.request.confirmMovieBody': 'Nedladdningen startar direkt.',
+  'lumen.request.notNow': 'Inte nu',
+  'lumen.detail.thisMovie': 'den här filmen',
+  'lumen.tv.alsoGetNewSeasons': 'Hämta även nya säsonger när de börjar sändas',
+  'lumen.tv.notAiredYet': 'Har inte sänts än',
+  'lumen.tv.nextEpisodes.one': 'Hämtar nästa avsnitt medan du tittar',
+  'lumen.tv.nextEpisodes.many':
+    'Hämtar de följande {count} avsnitten medan du tittar',
+  'lumen.requests.row.nextEpisode': 'Hämtar nästa avsnitt medan du tittar',
+  'lumen.requests.row.episodesAhead':
+    'Håller {count} avsnitt redo framför dig medan du tittar',
+  'lumen.bulkBooks.inLibrary': 'Finns i biblioteket',
+  'lumen.bulkBooks.requested': 'Förfrågan skickad',
+  'lumen.bulkBooks.failedEarlier': 'Förfrågan gick inte igenom',
+  'lumen.bulkBooks.blocked': 'Går inte att be om',
+  'lumen.bulkBooks.outcome.created': 'Förfrågan skickad',
+  'lumen.bulkBooks.outcome.inLibrary': 'Finns redan i biblioteket',
+  'lumen.bulkBooks.outcome.alreadyRequested': 'Förfrågan har redan skickats',
+  'lumen.bulkBooks.outcome.failedRequest':
+    'Din tidigare förfrågan gick inte igenom',
+  'lumen.bulkBooks.outcome.blocklisted': 'Går inte att be om',
+  'lumen.bulkBooks.outcome.editionUnavailable':
+    'Den inläsningen finns inte tillgänglig. Prova ”Valfri engelsk uppläsare”.',
+  'lumen.bulkBooks.outcome.quota': 'Du har nått gränsen för dina förfrågningar',
+  'lumen.bulkBooks.outcome.notAllowed':
+    'Ditt konto har inte behörighet att be om den här titeln',
+  'lumen.bulkBooks.outcome.unavailable':
+    'Det gick inte att skicka en förfrågan för den här titeln. Försök igen senare.',
+  'lumen.bulkBooks.retryFailed':
+    'Det gick inte att försöka igen med den här titeln',
+  'lumen.bulkBooks.retrying': 'Försöker igen',
+  'lumen.bulkBooks.retry': 'Försök igen',
+  'lumen.bulkBooks.narrator': 'Uppläsare',
+  'lumen.bulkBooks.anyNarrator': 'Valfri engelsk uppläsare',
+  'lumen.bulkBooks.sameNarrator': 'Samma uppläsare för hela serien',
+  'lumen.bulkBooks.narratorCoverage':
+    '{narrator} · {covered} av {total} böcker',
+  'lumen.bulkBooks.sameNarratorHelp':
+    'Böcker som den här uppläsaren inte har läst in får en annan engelsk uppläsare.',
+  'lumen.cards.bookRetrying': 'Försöker igen med {title} · {format}',
+  'lumen.cards.retryFailed':
+    'Det gick inte att försöka igen med den här förfrågan',
+  'lumen.cards.retryInstead':
+    'Din tidigare förfrågan om {title} gick inte igenom. Välj ”Försök igen” för att göra ett nytt försök.',
+  'lumen.cards.retryBookLabel': 'Försök igen med {title} ({format})',
+  'lumen.cards.retry': 'Försök igen',
+  'lumen.bookDetail.retryInstead':
+    'Din tidigare förfrågan om den här boken gick inte igenom. Välj ”Försök igen” för att göra ett nytt försök.',
+  'lumen.bookDetail.retrying': 'Försöker igen med {title}',
+  'lumen.bookDetail.retryFailed':
+    'Det gick inte att försöka igen med den här förfrågan',
+  'lumen.bookDetail.askForBookAccess':
+    'Be administratören om tillgång till böcker',
+  'lumen.bookDetail.retryRequest': 'Försök igen',
+  'lumen.bulkBooks.retryTitle': 'Försök igen med {title}',
+  'lumen.bulkBooks.outcome.editionUnavailableEbook':
+    'Den utgåvan går inte att begära.',
+  'lumen.requests.row.queuedDetail':
+    'Nedladdningen ligger i kö och startar snart.',
+  'lumen.member.notOnAccount':
+    'Det här är inte tillgängligt för ditt konto. Fråga din administratör.',
+  'lumen.collectors.unavailableMember':
+    'Fråga din administratör om du vill att de ska aktiveras.',
+  'lumen.swipe.turnedOff':
+    'Svep är avstängt på den här servern. Fråga din administratör.',
+  'lumen.requestHistory.downloads.one': '{count} nedladdning',
+  'lumen.requestHistory.downloads.two': '{count} nedladdningar',
+  'lumen.requestHistory.downloads.few': '{count} nedladdningar',
+  'lumen.requestHistory.downloads.many': '{count} nedladdningar',
+  'lumen.requestHistory.downloads.other': '{count} nedladdningar',
+  'lumen.requestFiles.notOffered':
+    'Det går inte att ladda ner från den här servern. Du kan fortfarande titta, läsa eller lyssna i biblioteket.',
+  'lumen.requestFiles.otherRequest':
+    'Det här finns i biblioteket tack vare någon annans förfrågan. Du kan bara ladda ner det du själv har begärt, så här finns inget att ladda ner.',
+  'lumen.detail.thisSeries': 'den här serien',
+  'lumen.requests.row.searchingDetail': 'Letar efter en kopia att ladda ner.',
+  'lumen.requests.row.searchingDelayedDetail':
+    'Ingen kopia har hittats än. Sökningen fortsätter automatiskt – för nya titlar kan det ta dagar eller veckor.',
+  'lumen.requests.row.searchingLongDelayedDetail':
+    'Ingen kopia har hittats än. Sökningen fortsätter automatiskt – för nya titlar kan det ta dagar eller veckor. När det har dröjt så här länge kan du fråga en administratör.',
+  'lumen.request.confirmSeasonTitle':
+    'Vill du begära säsong {season} av {title}?',
+  'lumen.request.confirmAllSeasonsTitle':
+    'Vill du begära alla {count} säsonger av {title}?',
+  'lumen.request.confirmSeasonRangeTitle':
+    'Vill du begära säsong {start}–{end} av {title}?',
+  'lumen.request.confirmSeasonsListTitle':
+    'Vill du begära säsongerna {seasons} av {title}?',
+  'lumen.bookDetail.allNarrationsSearchingLong':
+    'Alla inläsningar som går att begära har begärts, men ingen kopia har hittats än.',
+  'lumen.search.top.author': 'Författare',
+  'lumen.bulkBooks.selectedOfTotal': '{selected} av {total} valda',
+  'lumen.bulkBooks.limitReached': 'Du kan välja högst {limit} åt gången.',
+  'lumen.bookDetail.hardcover': 'Inbunden',
+  'lumen.me.resetPreferencesListHelp': 'Följande inställningar återställs:',
+  'lumen.account.resetThemeOverridesQuestion': 'Återställa temaanpassningarna?',
+  'lumen.account.resetThemeOverridesConfirmHelp':
+    'Följande inställningar återställs:',
+  'lumen.managedMediaCategories.restoreQuestion':
+    'Återställa serverns standardinställningar?',
+  'lumen.managedMediaCategories.restoreConfirmHelp':
+    'Följande inställningar återställs:',
+  'lumen.permission.manageSettingsHelp':
+    'Ger inte åtkomst till serverinställningarna. De kräver administratörsbehörighet.',
+  'lumen.settingsSearch.placeholder': 'Sök bland inställningar…',
+  'lumen.settingsSearch.suggestions': 'Föreslagna inställningar',
+  'lumen.settingsSearch.matches': 'Inställningar',
+  'lumen.settingsSearch.lookingFor': 'Letar du efter',
+  'lumen.settingsSearch.noMatches': 'Inga matchande inställningar hittades.',
+  'lumen.settingsSearch.clearRecent': 'Rensa',
+  'lumen.settingsSearch.section.overviewSetup': 'Översikt och konfiguration',
+  'lumen.settingsSearch.section.peopleAccess': 'Användare och åtkomst',
+  'lumen.settingsSearch.section.requestsCategories':
+    'Förfrågningar och kategorier',
+  'lumen.settingsSearch.section.mediaServersPlayers':
+    'Medieservrar och spelare',
+  'lumen.settingsSearch.section.appsServices': 'Appar och tjänster',
+  'lumen.settingsSearch.section.downloadsIndexers':
+    'Nedladdningar och indexerare',
+  'lumen.settingsSearch.section.discoveryMetadata': 'Upptäck och metadata',
+  'lumen.settingsSearch.section.memberExperience': 'Medlemsupplevelse',
+  'lumen.settingsSearch.section.notifications': 'Aviseringar',
+  'lumen.settingsSearch.section.system': 'System',
+  'lumen.settingsSearch.section.account': 'Konto',
+  'lumen.settingsSearch.section.lookLanguage': 'Utseende och språk',
+  'lumen.settingsSearch.section.requests': 'Förfrågningar',
+  'lumen.settingsSearch.section.linkedAccounts': 'Länkade konton',
+  'lumen.settingsSearch.section.playback': 'Uppspelning',
+  'lumen.settingsSearch.section.privacy': 'Integritet',
+  'lumen.settingsSearch.title.you-preferred-language-overrides':
+    'Språkpreferenser per titel',
+  'lumen.settingsSearch.title.you-watchlist-sync':
+    'Automatiska förfrågningar från bevakningslistor',
+  'lumen.settingsSearch.title.you-notification-discord':
+    'Aviseringar via Discord',
+  'lumen.settingsSearch.title.you-notification-telegram':
+    'Aviseringar via Telegram',
+  'lumen.settingsSearch.title.you-notification-pushbullet':
+    'Aviseringar via Pushbullet',
+  'lumen.settingsSearch.title.you-notification-pushover':
+    'Aviseringar via Pushover',
+  'lumen.settingsSearch.title.you-link-media-server': 'Länka medieserverkonto',
+  'lumen.settingsSearch.title.you-media-server-info': 'Ansluten medieserver',
+  'lumen.settingsSearch.title.admin-user-actions':
+    'Importera eller skapa lokala användare',
+  'lumen.settingsSearch.title.admin-lumen-discover-rows':
+    'Standardrader på sidan Upptäck',
+  'lumen.settingsSearch.title.admin-lumen-config-json':
+    'Exportera och importera lumen-config.json',
+  'lumen.settingsSearch.title.admin-notifications-email':
+    'Serveraviseringar via e-post',
+  'lumen.settingsSearch.title.admin-notifications-discord':
+    'Serveraviseringar via Discord',
+  'lumen.settingsSearch.title.admin-notifications-slack':
+    'Serveraviseringar via Slack',
+  'lumen.settingsSearch.title.admin-notifications-telegram':
+    'Serveraviseringar via Telegram',
+  'lumen.settingsSearch.title.admin-notifications-pushbullet':
+    'Serveraviseringar via Pushbullet',
+  'lumen.settingsSearch.title.admin-notifications-pushover':
+    'Serveraviseringar via Pushover',
+  'lumen.settingsSearch.title.admin-notifications-gotify':
+    'Serveraviseringar via Gotify',
+  'lumen.settingsSearch.title.admin-notifications-ntfy':
+    'Serveraviseringar via ntfy',
+  'lumen.settingsSearch.title.admin-notifications-webhook':
+    'Serveraviseringar via webhooks',
+  'lumen.settingsSearch.title.admin-notifications-webpush':
+    'Serveraviseringar via webbpush',
+  'lumen.settingsSearch.help.you-my-profile':
+    'Visa din hushållsprofil, dina förfrågningsgränser och den senaste uppspelningsaktiviteten.',
+  'lumen.settingsSearch.help.you-account-settings':
+    'Öppna kontosidan med din fullständiga profil och inställningar för språk, förfrågningsmappar och lösenord.',
+  'lumen.settingsSearch.help.you-display-name':
+    'Ändra visningsnamnet som visas i din profil och på dina förfrågningar.',
+  'lumen.settingsSearch.help.you-email':
+    'Uppdatera e-postadressen som är kopplad till ditt lokala konto.',
+  'lumen.settingsSearch.help.you-theme':
+    'Välj om Lumen ska använda mörkt tema, ljust tema eller följa enhetens temainställning.',
+  'lumen.settingsSearch.help.you-card-title-view':
+    'Välj om titlar på affischkort alltid ska visas eller bara när du för muspekaren över dem.',
+  'lumen.settingsSearch.help.you-display-language':
+    'Välj språk för menyer, knappar och meddelanden i Lumen.',
+  'lumen.settingsSearch.help.you-metadata-language':
+    'Ange en annan språkkod för mediebeskrivningar i metadata.',
+  'lumen.settingsSearch.help.you-regional-format':
+    'Ange en landskod på två bokstäver för hur datum och tal visas för dig.',
+  'lumen.settingsSearch.help.you-discover-region':
+    'Filtrera raderna på Upptäck efter vad som släppts i ett visst land eller en viss region.',
+  'lumen.settingsSearch.help.you-streaming-region':
+    'Välj vilket land som används för att visa vilka streamingtjänster som erbjuder titeln.',
+  'lumen.settingsSearch.help.you-discover-language':
+    'Filtrera titlar på Upptäck efter vilket språk som talas i originalet.',
+  'lumen.settingsSearch.help.you-preferred-language-all':
+    'Välj vilket språk du helst vill se titlar och beskrivningar på som standard.',
+  'lumen.settingsSearch.help.you-preferred-language-overrides':
+    'Välj ett annat språk för metadata separat för filmer, serier, musik eller böcker.',
+  'lumen.settingsSearch.help.you-card-titles-detail':
+    'Ställ in hur titlar på affischer visas separat för filmer, serier, album och böcker.',
+  'lumen.settingsSearch.help.you-book-home-sections':
+    'Välj vilka rader med böcker och ljudböcker som visas på Upptäck och ändra deras ordning.',
+  'lumen.settingsSearch.help.you-discover-rows':
+    'Visa eller dölj enskilda hyllor på startsidan i Upptäck.',
+  'lumen.settingsSearch.help.you-reset-preferences':
+    'Återställ dina inställningar i Lumen för tema, uppspelning, förfrågningar och rader på Upptäck till standardvärdena.',
+  'lumen.settingsSearch.help.you-advanced-theme-overrides':
+    'Anpassa temafärgerna för enskilda CSS-token eller använd en inbyggd temaförinställning.',
+  'lumen.settingsSearch.help.you-quick-request':
+    'Visa en knapp för snabba förfrågningar direkt på affischen så att du slipper öppna informationssidan.',
+  'lumen.settingsSearch.help.you-whole-series':
+    'Begär alla säsonger av en tv-serie som standard i stället för att välja säsonger manuellt.',
+  'lumen.settingsSearch.help.you-narrator-choice':
+    'Visa ett val av uppläsare när du begär en ljudbok.',
+  'lumen.settingsSearch.help.you-request-options':
+    'Fråga vilken server, kvalitetsprofil och rotmapp som ska användas för snabba förfrågningar.',
+  'lumen.settingsSearch.help.you-show-books':
+    'Visa böcker och ljudböcker på Upptäck och i sökresultaten i Lumen.',
+  'lumen.settingsSearch.help.you-request-limits':
+    'Se hur många förfrågningar om filmer, tv-serier och böcker du har kvar under den aktuella kvotperioden.',
+  'lumen.settingsSearch.help.you-streaming-subscriptions':
+    'Välj vilka streamingtjänster du redan prenumererar på så att de beaktas när Lumen avgör vilka titlar du kan begära.',
+  'lumen.settingsSearch.help.you-request-root-folders':
+    'Välj vilken rotmapp som ska användas för varje medietjänst.',
+  'lumen.settingsSearch.help.you-import-lists':
+    'Anslut bevakningslistor från IMDb, hyllor från Goodreads eller listor från Hardcover för att automatiskt begära titlar.',
+  'lumen.settingsSearch.help.you-watchlist-sync':
+    'Begär automatiskt filmer, tv-serier, musik, böcker, tecknade serier eller tidskrifter som du lägger till i bevakningslistor.',
+  'lumen.settingsSearch.help.you-tv-watch-gate':
+    'Välj om du måste se klart tidigare säsonger innan du kan titta på senare säsonger av en tv-serie.',
+  'lumen.settingsSearch.help.you-tv-episode-queue':
+    'Ange hur många kommande avsnitt som automatiskt ska ligga kvar i kön när du tittar på en tv-serie.',
+  'lumen.settingsSearch.help.you-notifications':
+    'Välj vilka personliga aviseringar du får och ställ in hur de skickas.',
+  'lumen.settingsSearch.help.you-notification-email':
+    'Välj vilka händelser för förfrågningar och medier som ska ge aviseringar via e-post.',
+  'lumen.settingsSearch.help.you-notification-openpgp':
+    'Lägg till en offentlig OpenPGP-nyckel för att kryptera utgående e-postaviseringar.',
+  'lumen.settingsSearch.help.you-notification-discord':
+    'Ange ditt användar-ID för omnämnanden i Discord och välj vilka händelser du vill få aviseringar om.',
+  'lumen.settingsSearch.help.you-notification-telegram':
+    'Koppla ditt chatt-ID för Telegram och välj vilka aviseringar som ska skickas dit.',
+  'lumen.settingsSearch.help.you-notification-pushbullet':
+    'Ange din åtkomsttoken för Pushbullet och välj vilka händelser du vill få aviseringar om.',
+  'lumen.settingsSearch.help.you-notification-pushover':
+    'Ange dina Pushover-nycklar och välj aviseringsljud och vilka händelser som ska ge aviseringar.',
+  'lumen.settingsSearch.help.you-notification-webpush':
+    'Aktivera Web Push-aviseringar i den här webbläsaren och hantera vilka enheter som tar emot dem.',
+  'lumen.settingsSearch.help.you-linked-accounts':
+    'Visa eller koppla bort externa leverantörer och medieserverkonton som är kopplade till din inloggning.',
+  'lumen.settingsSearch.help.you-link-media-server':
+    'Koppla ditt Plex- eller Jellyfin-konto till den här profilen för enkel inloggning (SSO).',
+  'lumen.settingsSearch.help.you-link-identity-provider':
+    'Koppla en OpenID Connect-identitetsleverantör till ditt konto.',
+  'lumen.settingsSearch.help.you-tracking-accounts':
+    'Anslut Trakt, AniList eller Simkl för att synkronisera visningshistorik och betyg på Upptäck.',
+  'lumen.settingsSearch.help.you-music-player':
+    'Välj vilken app som öppnas när du trycker på Spela upp för låtar och album.',
+  'lumen.settingsSearch.help.you-music-previews':
+    'Aktivera korta ljudförhandslyssningar innan du skickar en förfrågan om ett musikalbum.',
+  'lumen.settingsSearch.help.you-library-tools':
+    'Snabblänkar till Mina medier, Visningslistan, Kalender, Nedladdningar och Ärenden.',
+  'lumen.settingsSearch.help.you-password':
+    'Ange eller ändra ditt lokala lösenord för inloggning i SeerrNG.',
+  'lumen.settingsSearch.help.you-client-tokens':
+    'Skapa personliga API-token med avgränsade behörigheter för kompletterande appar eller skript.',
+  'lumen.settingsSearch.help.you-saved-client-tokens':
+    'Granska aktiva klienttoken och återkalla dem du inte längre litar på.',
+  'lumen.settingsSearch.help.you-permissions-view':
+    'Se vilka behörigheter en administratör har tilldelat ditt konto.',
+  'lumen.settingsSearch.help.you-maturity-controls':
+    'Ställ in åldersgränser och åtkomst till vuxeninnehåll för det här kontot.',
+  'lumen.settingsSearch.help.you-media-server-info':
+    'Se vilken medieserverinstans som är konfigurerad för ditt konto.',
+  'lumen.settingsSearch.help.admin-setup-guide':
+    'Följ guiden steg för steg för att konfigurera medieservern, biblioteket, nedladdningsklienten och tjänsterna för första gången.',
+  'lumen.settingsSearch.help.admin-general':
+    'Ställ in instansens namn, publika webbadress, inloggningsmetoder och standardinställningar för gränssnittet.',
+  'lumen.settingsSearch.help.admin-application-title':
+    'Ange servernamnet som visas i titlar, e-postmeddelanden och sidhuvuden.',
+  'lumen.settingsSearch.help.admin-application-url':
+    'Ange den publika basadressen som används i e-postmeddelanden, inbjudningar och aviseringslänkar.',
+  'lumen.settingsSearch.help.admin-youtube-url':
+    'Låt länkar till trailrar gå via webbadressen till ett eget Invidious- eller YouTube-gränssnitt.',
+  'lumen.settingsSearch.help.admin-default-interface':
+    'Välj om besökare ska komma till fullständiga SeerrNG, inbyggda Lumen eller fristående Lumen.',
+  'lumen.settingsSearch.help.admin-enforce-default-frontend':
+    'Omdirigera alla besökare till det valda standardgränssnittet utan att låta dem byta.',
+  'lumen.settingsSearch.help.admin-lock-lumen-non-admins':
+    'Omdirigera besökare som inte är inloggade eller inte är administratörer från klassiska SeerrNG-sidor till inbyggda Lumen och dölj SeerrNG-länkarna på inloggningssidan.',
+  'lumen.settingsSearch.help.admin-other-users-availability':
+    'Styr om medlemmar kan se tillgängligheten för titlar som andra konton har skickat förfrågningar om.',
+  'lumen.settingsSearch.help.admin-cache-images':
+    'Förmedla affischer och profilbilder från TMDB via SeerrNG-servern och cachelagra dem lokalt.',
+  'lumen.settingsSearch.help.admin-version-check':
+    'Kontrollera regelbundet om nyare versioner av SeerrNG har publicerats på GitHub.',
+  'lumen.settingsSearch.help.admin-api-key':
+    'Visa, kopiera eller skapa om den servergemensamma API-nyckeln som används av automatiseringsverktyg.',
+  'lumen.settingsSearch.help.admin-spotify-import':
+    'Ange klientuppgifter för Spotify så att användare kan importera spellistor och album från Spotify.',
+  'lumen.settingsSearch.help.admin-download-path-mappings':
+    'Koppla fjärrsökvägar till bibliotek i Radarr, Sonarr, Lidarr eller Bookshelf till lokala monteringspunkter med skrivskydd.',
+  'lumen.settingsSearch.help.admin-users':
+    'Bläddra bland konton, ändra behörigheter, kvoter och kategorier per användare eller ta bort användare.',
+  'lumen.settingsSearch.help.admin-user-actions':
+    'Importera användare direkt från medieservern eller skapa lokala konton med e-postadress och lösenord.',
+  'lumen.settingsSearch.help.admin-default-permissions':
+    'Ange standardmasken för behörigheter som tilldelas nya eller importerade användarkonton.',
+  'lumen.settingsSearch.help.admin-local-login':
+    'Låt användare logga in med e-postadress eller användarnamn och ett SeerrNG-lösenord.',
+  'lumen.settingsSearch.help.admin-media-server-login':
+    'Tillåt inloggning med inloggningsuppgifter för Plex, Jellyfin eller Emby.',
+  'lumen.settingsSearch.help.admin-new-plex-login':
+    'Skapa automatiskt konton när vänner på Plex-servern loggar in för första gången.',
+  'lumen.settingsSearch.help.admin-jellyfin-quick-connect':
+    'Kräv att Jellyfin-användare loggar in med Quick Connect-koder i stället för lösenord.',
+  'lumen.settingsSearch.help.admin-restrict-admin-signin':
+    'Begränsa administratörers inloggning till betrodda LAN-undernät eller VPN-intervall i CIDR-format.',
+  'lumen.settingsSearch.help.admin-allowed-admin-networks':
+    'Ange vilka IP-adresser och CIDR-intervall som tillåts för administratörsinloggning.',
+  'lumen.settingsSearch.help.admin-age-gate':
+    'Dölj vuxeninnehåll och titlar med hög åldersgräns på serversidan för konton med begränsningar.',
+  'lumen.settingsSearch.help.admin-age-gate-default':
+    'Tillämpa åldersbegränsningar automatiskt på konton som inte har en uttryckligen avvikande inställning.',
+  'lumen.settingsSearch.help.admin-age-gate-country':
+    'Välj vilket lands granskningsorgan som ska avgöra vilka åldersgränser som gäller för filmer och tv-serier.',
+  'lumen.settingsSearch.help.admin-request-defaults':
+    'Ställ in gemensamma regler för förfrågningar om 4K, enskilda säsonger och specialavsnitt samt krav på att ha sett föregående säsong.',
+  'lumen.settingsSearch.help.admin-4k-requests':
+    'Aktivera eller inaktivera förfrågningar om filmer och serier i 4K för hela instansen.',
+  'lumen.settingsSearch.help.admin-partial-requests':
+    'Låt användare skicka förfrågningar om enskilda säsonger i stället för hela tv-serien.',
+  'lumen.settingsSearch.help.admin-special-episodes':
+    'Tillåt förfrågningar om specialavsnitt i säsong 0 utöver ordinarie säsonger.',
+  'lumen.settingsSearch.help.admin-track-episode-availability':
+    'Håll reda på vilka avsnitt som är tillgängliga genom att synkronisera statusen från medieservern.',
+  'lumen.settingsSearch.help.admin-tv-watch-gate-global':
+    'Kräv att användare ser klart föregående säsong innan de kan skicka förfrågningar om senare säsonger av serien.',
+  'lumen.settingsSearch.help.admin-person-bulk-requests':
+    'Tillåt att alla filmer i en persons filmografi efterfrågas på en gång.',
+  'lumen.settingsSearch.help.admin-default-quotas':
+    'Ange gemensamma förfrågningsgränser och rullande tidsperioder i dagar per medietyp för hela instansen.',
+  'lumen.settingsSearch.help.admin-available-categories':
+    'Aktivera eller inaktivera filmer, tv, musik, böcker, tecknade serier, tidskrifter, vuxeninnehåll eller programvara för hela instansen.',
+  'lumen.settingsSearch.help.admin-default-user-categories':
+    'Välj vilka mediekategorier som är aktiverade som standard för nya användare.',
+  'lumen.settingsSearch.help.admin-override-rules':
+    'Styr förfrågningar som matchar reglerna till specifika profiler och mappar i Radarr, Sonarr, Lidarr eller Bookshelf.',
+  'lumen.settingsSearch.help.admin-media-libraries':
+    'Konfigurera anslutningar till Plex, Jellyfin eller Emby och välj vilka bibliotek som ska genomsökas.',
+  'lumen.settingsSearch.help.admin-full-library-scan':
+    'Starta eller avbryt en fullständig kontroll av tillgängligheten i alla aktiverade medieserverbibliotek.',
+  'lumen.settingsSearch.help.admin-jellystat':
+    'Anslut Jellystat för att visa uppspelningsstatistik och visningshistorik från Jellyfin och Emby.',
+  'lumen.settingsSearch.help.admin-navidrome':
+    'Anslut Navidrome för att synka information om vad som finns i musikbiblioteket och vad som har spelats upp.',
+  'lumen.settingsSearch.help.admin-audiobookshelf':
+    'Anslut Audiobookshelf för att synka bibliotek med böcker och ljudböcker och få uppspelningslänkar.',
+  'lumen.settingsSearch.help.admin-kavita':
+    'Anslut Kavita för att synka böcker, manga, tecknade serier och tidskrifter i ditt bibliotek.',
+  'lumen.settingsSearch.help.admin-readmeabook':
+    'Anslut ReadMeABook för att följa vilka ljudböcker som finns tillgängliga eller skicka förfrågningar om dem.',
+  'lumen.settingsSearch.help.admin-reader-delivery':
+    'Anslut läsarinstanser av Grimmory eller Bookorbit och hantera läshyllor för Kobo eller OPDS.',
+  'lumen.settingsSearch.help.admin-managed-shelves':
+    'Granska och ta bort hanterade Kobo-samlingar och hyllor för leverans till läsplattor.',
+  'lumen.settingsSearch.help.admin-library-migration':
+    'Förhandsgranska och flytta filer för böcker eller ljudböcker på ett säkert sätt mellan rotmappar i BookshelfNG.',
+  'lumen.settingsSearch.help.admin-radarr':
+    'Konfigurera Radarr-instanser för automatiserad hantering av filmer i standardkvalitet och 4K.',
+  'lumen.settingsSearch.help.admin-sonarr':
+    'Konfigurera Sonarr-instanser för automatiserad hantering av tv-serier och anime.',
+  'lumen.settingsSearch.help.admin-lidarr':
+    'Konfigurera Lidarr-instanser för automatiserad hantering av album och musik.',
+  'lumen.settingsSearch.help.admin-aurral':
+    'Konfigurera Aurral-anslutningar för musikspår, spellistor och uppspelning i webbläsaren.',
+  'lumen.settingsSearch.help.admin-books':
+    'Konfigurera tjänster i BookshelfNG, Readarr, Bindery eller Bookorbit för förfrågningar om böcker och ljudböcker.',
+  'lumen.settingsSearch.help.admin-lazylibrarian':
+    'Konfigurera LazyLibrarian-instanser för automatiska förfrågningar om e-böcker och ljudböcker.',
+  'lumen.settingsSearch.help.admin-mylar':
+    'Konfigurera Mylar3-tjänster för enskilda serienummer och hela serietitlar.',
+  'lumen.settingsSearch.help.admin-kapowarr':
+    'Konfigurera Kapowarr-tjänster för samlingar av digitala tecknade serier.',
+  'lumen.settingsSearch.help.admin-backissue':
+    'Konfigurera BackIssue-instanser för nummer av serietidningar och tidskrifter.',
+  'lumen.settingsSearch.help.admin-whisparr':
+    'Konfigurera Whisparr v3-tjänster för förfrågningar om medier i kategorin Vuxeninnehåll.',
+  'lumen.settingsSearch.help.admin-sportarr':
+    'Konfigurera Sportarr-anslutningar för sportevenemang och automatiska inspelningar.',
+  'lumen.settingsSearch.help.admin-tunerr':
+    'Anslut Tunerr för tv-tablåflöden, kanalmatchning och synkning av tv-tablåer med Sportarr.',
+  'lumen.settingsSearch.help.admin-soulseek':
+    'Konfigurera Soulseek-integrationen för att hämta musik.',
+  'lumen.settingsSearch.help.admin-software-acquisition':
+    'Konfigurera Romarr, Questarr, emuleringskataloger och autentiseringsuppgifter för import av Steam-bibliotek.',
+  'lumen.settingsSearch.help.admin-recognition':
+    'Aktivera delning för att skapa förfrågningar, lokal textigenkänning (OCR) och matchning med bild-AI utifrån uppladdade skärmbilder.',
+  'lumen.settingsSearch.help.admin-swipe':
+    'Aktivera rekommendationsläget Svep och konfigurera rekommendationsmodeller från Anthropic eller OpenAI.',
+  'lumen.settingsSearch.help.admin-prowlarr':
+    'Anslut Prowlarr för interaktiv sökning i indexerare, kategorimappning och felsökning av indexerare.',
+  'lumen.settingsSearch.help.admin-prowlarr-search-limits':
+    'Begränsa hur många sökningar en användare kan göra i Prowlarrs indexerare per minut.',
+  'lumen.settingsSearch.help.admin-download-clients':
+    'Anslut qBittorrent, Transmission, Deluge, rTorrent, SABnzbd eller TorrentNG för att visa nedladdningsstatus i realtid.',
+  'lumen.settingsSearch.help.admin-download-refresh':
+    'Ange hur ofta SeerrNG hämtar statusuppdateringar från anslutna nedladdningsklienter.',
+  'lumen.settingsSearch.help.admin-connection-hosts':
+    'Spara värdnamn och IP-adresser som kan återanvändas i webbadresser till interna tjänster i Docker eller på det lokala nätverket.',
+  'lumen.settingsSearch.help.admin-discovery-credentials':
+    'Konfigurera serverns API-autentiseringsuppgifter för integrationerna med Trakt, AniList och Simkl.',
+  'lumen.settingsSearch.help.admin-discovery-regions':
+    'Ange standardregioner för Upptäck och streaming och välj vilka genrer eller regioner som ska visas.',
+  'lumen.settingsSearch.help.admin-automatic-blocklist':
+    'Dölj automatiskt titlar i Upptäck som matchar blockerade TMDB-taggar eller genrer.',
+  'lumen.settingsSearch.help.admin-streaming-policy':
+    'Blockera förfrågningar eller visa en varning när användare efterfrågar titlar som redan finns på deras streamingtjänster.',
+  'lumen.settingsSearch.help.admin-curated-packs':
+    'Publicera eller ta bort delade JSON-paket som korrigerar titelmatchningen mellan källorna i Upptäck.',
+  'lumen.settingsSearch.help.admin-metadata-video':
+    'Välj om TMDB eller TheTVDB ska tillhandahålla metadata för tv-serier och anime.',
+  'lumen.settingsSearch.help.admin-metadata-music':
+    'Justera antalet samtidiga anrop och antalet anrop per sekund för MusicBrainz och Cover Art Archive.',
+  'lumen.settingsSearch.help.admin-metadata-books':
+    'Begränsa bokförfrågningar till verifierade utgåvor på språk som anges med trebokstavskoder.',
+  'lumen.settingsSearch.help.admin-metadata-credentials':
+    'Ange valfria API-token eller kontaktsträngar för TVDB, MusicBrainz och Cover Art Archive.',
+  'lumen.settingsSearch.help.admin-member-experience':
+    'Anpassa instansens profil, ange standardvärden och lås för medlemsinställningar och styr synligheten för sidan Du.',
+  'lumen.settingsSearch.help.admin-lumen-signin-server':
+    'Anpassa medieserverns produktnamn, inloggningsknapparnas layout och tillhörande länkar.',
+  'lumen.settingsSearch.help.admin-lumen-login-full-seerr':
+    'Visar en knapp på inloggningssidan som öppnar hela SeerrNG. Stäng av den för att hålla användarna kvar i Lumen.',
+  'lumen.settingsSearch.help.admin-lumen-branding':
+    'Ange visningsnamnet för Lumen, ladda upp en egen logotyp och flikikon och välj hur logotypen ska ramas in.',
+  'lumen.settingsSearch.help.admin-lumen-defaults':
+    'Välj standardtema och standardlägen för förfrågningsreglagen för alla, eller lås inställningarna så att medlemmarna inte kan ändra dem.',
+  'lumen.settingsSearch.help.admin-lumen-discover-rows':
+    'Välj vilka hyllor som visas som standard i Upptäck och vilka synlighetsinställningar som ska låsas för medlemmarna.',
+  'lumen.settingsSearch.help.admin-lumen-music-apps':
+    'Välj vilka musikspelare (Plex, Aurral, Hearth) som visas för medlemmarna och vilken som ska användas som standard.',
+  'lumen.settingsSearch.help.admin-lumen-you-page':
+    'Dölj enskilda avsnitt eller hela sidan Du för medlemmar som inte är administratörer.',
+  'lumen.settingsSearch.help.admin-lumen-config-json':
+    'Spara ändringarna för alla, kopiera eller ladda ner lumen-config.json eller importera en befintlig konfigurationsfil.',
+  'lumen.settingsSearch.help.admin-notifications-email':
+    'Ange globala SMTP-inställningar, avsändaridentitet, kryptering och PGP-signering för e-postaviseringar.',
+  'lumen.settingsSearch.help.admin-notifications-discord':
+    'Ange en webhook-URL för Discord och välj vilka serverhändelser som ska publiceras.',
+  'lumen.settingsSearch.help.admin-notifications-slack':
+    'Ange en webhook-URL för Slack och konfigurera interaktiva eller informativa kanalaviseringar.',
+  'lumen.settingsSearch.help.admin-notifications-telegram':
+    'Ange en Telegram-bottoken och ett chatt-ID för automatiska serveraviseringar.',
+  'lumen.settingsSearch.help.admin-notifications-pushbullet':
+    'Ange en åtkomsttoken och en kanaltagg för Pushbullet som gäller hela servern.',
+  'lumen.settingsSearch.help.admin-notifications-pushover':
+    'Ange app- och användarnycklar för Pushover för att skicka pushaviseringar till mobilen.',
+  'lumen.settingsSearch.help.admin-notifications-gotify':
+    'Ange URL och apptoken för en Gotify-server som du driver själv.',
+  'lumen.settingsSearch.help.admin-notifications-ntfy':
+    'Skicka aviseringar till ett ämne på en ntfy-server. Ange serverns URL och använd autentisering om det behövs.',
+  'lumen.settingsSearch.help.admin-notifications-webhook':
+    'Skicka anpassade JSON-data till en HTTP-webhook med egna HTTP-rubriker.',
+  'lumen.settingsSearch.help.admin-notifications-webpush':
+    'Aktivera Web Push-aviseringar i webbläsaren för användare i hela instansen.',
+  'lumen.settingsSearch.help.admin-network':
+    'Konfigurera CSRF-skydd, IPv4-prioritering, betrodda proxyservrar, tidsgränser, utgående proxy och HTTPS.',
+  'lumen.settingsSearch.help.admin-csrf-protection':
+    'Avvisa webbläsarbegäranden från andra webbplatser som ändrar tillstånd när HTTPS används.',
+  'lumen.settingsSearch.help.admin-force-ipv4':
+    'Slå upp IPv4-adresser före IPv6-adresser vid anslutning till externa tjänster.',
+  'lumen.settingsSearch.help.admin-trust-proxy':
+    'Lita på vidarebefordrade klienthuvuden när SeerrNG körs bakom nginx, Caddy eller Traefik.',
+  'lumen.settingsSearch.help.admin-api-timeout':
+    'Ange hur många sekunder SeerrNG som längst väntar på svar från externa API:er.',
+  'lumen.settingsSearch.help.admin-dns-cache-settings':
+    'Aktivera DNS-cache i minnet och åsidosätt den lägsta eller högsta TTL-gränsen.',
+  'lumen.settingsSearch.help.admin-outbound-proxy':
+    'Dirigera utgående HTTP- och HTTPS-trafik till tjänster via en HTTP- eller SOCKS-proxy.',
+  'lumen.settingsSearch.help.admin-proxy-password':
+    'Ändra eller ta bort lösenordet för autentisering mot den utgående proxyn.',
+  'lumen.settingsSearch.help.admin-proxy-bypass':
+    'Låt trafik till lokala undernät eller angivna värdnamn gå förbi den utgående proxyn.',
+  'lumen.settingsSearch.help.admin-https-tls':
+    'Aktivera HTTPS direkt i SeerrNG-servern med ett självsignerat eller eget certifikat.',
+  'lumen.settingsSearch.help.admin-jobs':
+    'Granska cron-scheman, starta körningar manuellt, pausa jobb eller avbryt pågående bakgrundsuppgifter.',
+  'lumen.settingsSearch.help.admin-logs':
+    'Sök i serverloggen i realtid, filtrera efter allvarlighetsgrad och kopiera loggposter.',
+  'lumen.settingsSearch.help.admin-caches':
+    'Följ träffgraden för cachade API-svar och töm enskilda cacheminnen.',
+  'lumen.settingsSearch.help.admin-image-caches':
+    'Se hur många TMDB-bilder och profilbilder som finns i cachen och hur mycket diskutrymme de tar.',
+  'lumen.settingsSearch.help.admin-dns-cache-stats':
+    'Granska aktuell statistik och träffgrad för DNS-cachen.',
+  'lumen.settingsSearch.help.admin-about':
+    'Kontrollera serverversion, status för kodändringar, tidszon, versionsinformation och källhänvisningar.',
+  'lumen.adminSettings.lockNonAdminsTitle':
+    'Begränsa användare utan administratörsbehörighet till Lumen',
+  'lumen.adminSettings.lockNonAdminsHelp':
+    'Omdirigerar utloggade besökare och användare utan administratörsbehörighet från klassiska SeerrNG-sidor till den medföljande Lumen-vyn och döljer SeerrNG-länkarna på inloggningssidan.',
+  'lumen.adminSettings.generalSettingsLink': 'Allmänna inställningar',
+  'lumen.adminSettings.signInMethodsTitle': 'Inloggningsmetoder',
+  'lumen.adminSettings.signInMethodsHelp':
+    'Inloggningsmetoderna (endast Plex, lokal inloggning och OpenID) ställs in under Inloggningsmetoder.',
+  'lumen.adminSettings.signInMethodsLink': 'Inloggningsmetoder',
+  'lumen.settingsSearch.help.admin-lumen-lock-non-admins':
+    'Omdirigerar utloggade besökare och användare utan administratörsbehörighet från klassiska SeerrNG-sidor till den medföljande Lumen-vyn och döljer SeerrNG-länkarna på inloggningssidan.',
+  'lumen.settingsSearch.help.admin-lumen-signin-methods':
+    'Inloggningsmetoderna (endast Plex, lokal inloggning och OpenID) ställs in under Inloggningsmetoder.',
+  'lumen.experience.template.simple.name': 'Enkel',
+  'lumen.experience.template.simple.description':
+    'Visar Upptäck, Sök, Förfrågningar och de viktigaste inställningarna under Du. Döljer avancerade verktyg, valdialoger, popupfönster för betyg och extra avsnitt.',
+  'lumen.experience.template.standard.name': 'Standard',
+  'lumen.experience.template.standard.description':
+    'Fungerar som Lumen gör som standard, med personlig anpassning aktiverad och utan extra begränsningar.',
+  'lumen.experience.template.full.name': 'Komplett',
+  'lumen.experience.template.full.description':
+    'Visar alla kataloger, innehållsrader i Upptäck, valdialoger och avsnitt under Du som kontot har behörighet att använda.',
+  'lumen.experience.menu.discoverHelp':
+    'Startsidans huvudflöde med utvalda innehållsrader och rekommendationer.',
+  'lumen.experience.menu.searchHelp':
+    'Sökrutan, fliken Sök på mobiler och sidan /search.',
+  'lumen.experience.menu.moviesHelp':
+    'Bläddra bland filmer i sidomenyn och filterknappen i Upptäck.',
+  'lumen.experience.menu.seriesHelp':
+    'Bläddra bland serier i sidomenyn och filterknappen i Upptäck.',
+  'lumen.experience.menu.booksHelp':
+    'Kategorin Böcker i navigeringen, Upptäck och Sök.',
+  'lumen.experience.menu.audiobooksHelp':
+    'Kategorin Ljudböcker i navigeringen, Upptäck och Sök.',
+  'lumen.experience.menu.musicHelp':
+    'Musikkatalogen och sidorna för musikförfrågningar.',
+  'lumen.experience.menu.podcastsHelp':
+    'Poddkatalogen och sidorna för poddförfrågningar.',
+  'lumen.experience.menu.comicsHelp':
+    'Katalogen och sidorna för förfrågningar om tecknade serier.',
+  'lumen.experience.menu.magazinesHelp':
+    'Tidskriftskatalogen och sidorna för tidskriftsförfrågningar.',
+  'lumen.experience.menu.gamesHelp':
+    'Spelkatalogen, Spelsökaren och Mina spel.',
+  'lumen.experience.menu.softwareHelp':
+    'Alternativet för att begära programvara under Spel.',
+  'lumen.experience.menu.patchesHelp':
+    'Avsnittet för ROM-översättningar och patchar från fans.',
+  'lumen.experience.menu.sportsHelp':
+    'Katalogen och förfrågningar för sportevenemang.',
+  'lumen.experience.menu.adultHelp':
+    'Kategorin Vuxeninnehåll (kräver även att kontot har behörighet).',
+  'lumen.experience.menu.bookRecommendationsHelp':
+    'Sidan med personliga boktips från AI och tips på liknande böcker.',
+  'lumen.experience.menu.collectorPicksHelp':
+    'Utvalda albumtips från communityn.',
+  'lumen.experience.menu.shareHelp':
+    'Klistra in en länk eller en fils hashvärde för att hitta matchande medier.',
+  'lumen.experience.menu.requestsHelp':
+    'Inkorgsfliken för förfrågningar och länken till Förfrågningar i sidomenyn.',
+  'lumen.experience.menu.followingHelp':
+    'Artister och författare du följer samt aviseringar om kommande släpp.',
+  'lumen.experience.menu.downloadsHelp':
+    'Den aktiva nedladdningskön (kräver även behörighet).',
+  'lumen.experience.menu.indexerSearchHelp':
+    'Direktsökning efter utgåvor (kräver även behörighet).',
+  'lumen.experience.menu.issuesHelp':
+    'Listan över rapporterade uppspelnings- och filproblem.',
+  'lumen.experience.menu.blocklistHelp':
+    'Listan över blockerade titlar (kräver även behörighet).',
+  'lumen.experience.menu.watchlistHelp':
+    'Sidan med titlar från synkroniserade bevakningslistor.',
+  'lumen.experience.menu.myMediaHelp':
+    'Bläddra bland det som redan finns i mediebiblioteket.',
+  'lumen.experience.menu.swipeHelp':
+    'Svep bland kort för att snabbt välja filmer och serier.',
+  'lumen.experience.menu.watchSessionsHelp':
+    'Rösta tillsammans i hushållets gemensamma visningssessioner.',
+  'lumen.experience.menu.recordingsHelp':
+    'DVR-inspelningar när live-tv är konfigurerad.',
+  'lumen.experience.menu.calendarHelp':
+    'Kalendervy över kommande avsnitt och släpp.',
+  'lumen.experience.menu.comingSoonHelp':
+    'En egen sida för Kommer snart i sidomenyn.',
+  'lumen.experience.menu.providersHelp':
+    'Bläddra i katalogen efter streamingtjänst.',
+  'lumen.experience.menu.youHelp':
+    'Samlar dina personliga inställningar. Om sidan döljs leder profilbilden till Min profil.',
+  'lumen.experience.area.menu': 'Meny',
+  'lumen.experience.area.discover': 'Upptäck',
+  'lumen.experience.area.requesting': 'Förfrågningar',
+  'lumen.experience.area.youPage': 'Sidan Du',
+  'lumen.experience.area.settings': 'Inställningar',
+  'lumen.experience.membersSee': 'Medlemmar ser',
+  'lumen.experience.hidden': 'Dolt',
+  'lumen.experience.changed': 'Ändrat',
+  'lumen.experience.revertChoice': 'Ångra ändring',
+  'lumen.experience.profileName': 'Profilnamn',
+  'lumen.experience.basedOn': 'Baserad på {template}',
+  'lumen.experience.previewAs': 'Förhandsvisa som {name}',
+  'lumen.experience.resetToTemplate': 'Återställ till {template}',
+  'lumen.experience.overridesIntro':
+    'Ändringarna kompletterar {profile} och gäller bara den här personen.',
+  'lumen.experience.clearChanges': 'Rensa ändringar',
+  'lumen.experience.areasLabel': 'Delar av medlemsupplevelsen',
+  'lumen.experience.discover.configuredShelves': 'Anpassade hyllor på Upptäck',
+  'lumen.experience.discover.configuredShelvesHelp':
+    'Anpassade rader på Upptäck som administratören har ställt in.',
+  'lumen.experience.discover.bookShelves': 'Hyllor för böcker och ljudböcker',
+  'lumen.experience.discover.bookShelvesHelp':
+    'Personliga läshyllor som visas på Upptäck.',
+  'lumen.experience.discover.ratingsPopover': 'Betygsdetaljer på kort',
+  'lumen.experience.discover.ratingsPopoverHelp':
+    'Visa betygsdetaljer genom att hålla pekaren över eller trycka på betygsmärket på film- och seriekort.',
+  'lumen.experience.requesting.serverQualityPicker':
+    'Val av server, kvalitet och 4K',
+  'lumen.experience.requesting.serverQualityPickerHelp':
+    'Låt behöriga medlemmar välja Radarr-, Sonarr- och Readarr-servrar, 4K eller HD, kvalitetsprofiler och rotmappar.',
+  'lumen.experience.requesting.seasonPicker': 'Val av säsong och avsnitt',
+  'lumen.experience.requesting.seasonPickerHelp':
+    'Visa kryssrutor för varje säsong och knapparna Välj säsonger på tv-serier (om valet är dolt gäller förfrågan hela serien).',
+  'lumen.experience.requesting.narratorChoice':
+    'Val av uppläsare för ljudböcker',
+  'lumen.experience.requesting.narratorChoiceHelp':
+    'Be medlemmar välja en utgåva med önskad uppläsare innan de begär en ljudbok.',
+  'lumen.experience.requesting.quickRequest': 'Snabbförfrågningar på affischer',
+  'lumen.experience.requesting.quickRequestHelp':
+    'Visa knappar för snabbförfrågningar när pekaren hålls över en affisch och på kort på pekskärmar.',
+  'lumen.experience.requesting.quickRequestOptions':
+    'Alternativpanel för snabbförfrågningar',
+  'lumen.experience.requesting.quickRequestOptionsHelp':
+    'Be om val av server och mapp vid snabbförfrågningar från affischer i stället för att använda standardvalen med ett tryck.',
+  'lumen.experience.youPage.showPage': 'Sidan och fliken Du',
+  'lumen.experience.youPage.showPageHelp':
+    'När fliken Du är dold öppnas Min profil när du klickar på profilbilden.',
+  'lumen.experience.defaultTheme': 'Starttema',
+  'lumen.experience.defaultThemeHelp':
+    'Används tills medlemmen väljer ett eget tema.',
+  'lumen.experience.filterSettings': 'Filtrera personliga inställningar',
+  'lumen.experience.sectionTitle': 'Profiler för medlemsupplevelsen',
+  'lumen.experience.sectionHelp':
+    'Välj vad medlemmarna ser utifrån sin profil. Administratörer ser alltid allt, utom i förhandsvisningen.',
+  'lumen.experience.backToProfiles': 'Tillbaka till profilerna',
+  'lumen.experience.resetDone':
+    'Standardinställningarna för {template} har återställts.',
+  'lumen.experience.customBase': 'Anpassad',
+  'lumen.experience.onePerson': '1 person',
+  'lumen.experience.peopleCount': '{count} personer',
+  'lumen.experience.defaultBadge': 'Standard för alla',
+  'lumen.experience.edit': 'Redigera',
+  'lumen.experience.makeDefault': 'Gör till standard',
+  'lumen.experience.rename': 'Byt namn',
+  'lumen.experience.duplicate': 'Duplicera',
+  'lumen.experience.copyName': '{name} (kopia)',
+  'lumen.experience.delete': 'Ta bort',
+  'lumen.experience.templatesHeading': 'Inbyggda mallar',
+  'lumen.experience.templatesHelp':
+    'Mallarna kan inte redigeras direkt. Utgå från en mall för att skapa en egen profil.',
+  'lumen.experience.useAsStartingPoint': 'Utgå från mallen',
+  'lumen.experience.newFromTemplateTitle': 'Skapa profil',
+  'lumen.experience.renameTitle': 'Byt namn på profilen',
+  'lumen.experience.duplicateTitle': 'Duplicera profilen',
+  'lumen.experience.newFromTemplateBody':
+    'Ge den nya profilen ett namn som du känner igen på sidan Användare.',
+  'lumen.experience.renameBody':
+    'Medlemmar som har tilldelats profilen behåller den.',
+  'lumen.experience.duplicateBody':
+    'Skapar en redigerbar kopia med samma inställningar.',
+  'lumen.experience.saveName': 'Spara namnet',
+  'lumen.experience.createProfile': 'Skapa profil',
+  'lumen.experience.cancel': 'Avbryt',
+  'lumen.experience.deleteTitle': 'Ta bort {name}?',
+  'lumen.experience.deleteMoveBody':
+    '{count} personer använder {name} just nu. Välj först vilken profil de ska flyttas till.',
+  'lumen.experience.deleteEmptyBody': '{name} tas bort från Lumen.',
+  'lumen.experience.movePeopleTo': 'Flytta personer till',
+  'lumen.experience.assignmentsSaved':
+    'Inställningarna för medlemsupplevelsen har uppdaterats.',
+  'lumen.experience.assignmentsSaveFailed':
+    'Det gick inte att spara inställningarna för medlemsupplevelsen.',
+  'lumen.experience.bulkToolbarAria': 'Tilldela profiler till flera medlemmar',
+  'lumen.experience.selectAll': 'Alla',
+  'lumen.experience.selectJoinedMonth': 'Gick med den här månaden',
+  'lumen.experience.selectHasChanges': 'Har ändringar',
+  'lumen.experience.onProfilePick': 'Med profil',
+  'lumen.experience.selectOnProfileAria':
+    'Snabbvälj personer med en viss profil',
+  'lumen.experience.chooseProfile': 'Välj profil…',
+  'lumen.experience.onProfileOption': 'Med {name}',
+  'lumen.experience.clearSelection': 'Rensa markering',
+  'lumen.experience.setProfileAction': 'Tilldela profil…',
+  'lumen.experience.profilePlusOneChange': '{name} + 1 ändring',
+  'lumen.experience.profilePlusChanges': '{name} + {count} ändringar',
+  'lumen.experience.selectPerson': 'Markera {name}',
+  'lumen.experience.adminSeesAll': 'Administratör · ser allt',
+  'lumen.experience.personProfileAria': 'Upplevelseprofil för {name}',
+  'lumen.experience.customise': 'Anpassa',
+  'lumen.experience.bulkConfirmOne': 'Tilldela {profile} till 1 person',
+  'lumen.experience.bulkConfirm': 'Tilldela {profile} till {count} personer',
+  'lumen.experience.bulkTitle': 'Tilldela upplevelseprofil',
+  'lumen.experience.bulkBodyOne':
+    'Välj upplevelseprofil för den markerade personen.',
+  'lumen.experience.bulkBody':
+    'Välj upplevelseprofil för de {count} markerade personerna.',
+  'lumen.experience.targetProfile': 'Profil',
+  'lumen.experience.keepCustomChanges': 'Behåll anpassningar',
+  'lumen.experience.keepCustomChangesHelp':
+    'Behåll varje persons individuella inställningar när den nya profilen tilldelas.',
+  'lumen.experience.clearCustomChanges': 'Rensa anpassningar',
+  'lumen.experience.clearCustomChangesHelp':
+    'Återställ alla inställningar för de markerade personerna till den nya profilens standardvärden.',
+  'lumen.experience.preview.bannerAria':
+    'Kontroller för förhandsvisning av medlemsupplevelsen',
+  'lumen.experience.preview.banner': 'Förhandsvisar som {name}',
+  'lumen.experience.preview.exit': 'Avsluta',
+  'lumen.experience.featureHidden':
+    'Din upplevelseprofil döljer det här avsnittet.',
+  'lumen.experience.migrationFailed':
+    'Det gick inte att importera upplevelseprofiler från lumen-config.json.',
+  'lumen.experience.loadFailed':
+    'Det gick inte att läsa in upplevelseprofilerna från servern. Försök igen innan du redigerar profilerna så att befintliga profiltilldelningar inte går förlorade.',
+  'lumen.experience.maxProfilesReached': 'Du kan skapa högst 50 profiler.',
+  'lumen.admin.nav.overviewHome': 'Översikt och konfiguration',
+  'lumen.admin.dest.requestRules':
+    'Regler och standardvärden för förfrågningar',
+  'lumen.admin.dest.ageRating': 'Åldersgräns',
+  'lumen.admin.dest.aiProvider': 'AI-leverantör',
+  'lumen.admin.dest.requestLimits': 'Gränser för förfrågningar',
+  'lumen.adminRail.aria': 'Administrationsavsnitt',
+  'lumen.adminRail.sectionsButton': 'Avsnitt',
+  'lumen.adminRail.moreTools': 'Verktyg och relaterade sidor',
+  'lumen.adminRail.canonical': 'Kanonisk',
+  'lumen.adminRail.summary.overview':
+    'Checklista för konfiguration, övergripande driftstatus, senaste problem och serverns identitet.',
+  'lumen.adminRail.summary.people':
+    'Hantera konton, behörigheter, förvalda åldersgränser och standardgränser för förfrågningar.',
+  'lumen.adminRail.summary.requests':
+    'Hantera instansens regler för förfrågningar, aktiverade mediekategorier och regler för alternativa mål.',
+  'lumen.adminRail.summary.mediaServers':
+    'Övervaka och konfigurera Plex, Jellyfin, Emby, lässervrar och musikservrar.',
+  'lumen.adminRail.summary.apps':
+    'Realtidsstatus och inställningar för Radarr, Sonarr, Lidarr, Aurral, Bookshelf, tecknade serier, direktsänd tv, programvara och verktyg.',
+  'lumen.adminRail.summary.downloads':
+    'Håll koll på nedladdningsklienter, vilka indexerare Prowlarr täcker och värdnamn som kan återanvändas i det lokala nätverket.',
+  'lumen.adminRail.summary.discovery':
+    'Konfigurera integrationer med Trakt, AniList och Simkl, regioner, metadataleverantörer och gemensamma inställningar för AI-leverantörer.',
+  'lumen.adminRail.summary.experience':
+    'Upplevelseprofiler, synlighet i medlemsmenyn, visuell profil, standardinställningar och lumen-config.json.',
+  'lumen.adminRail.summary.notifications':
+    'Konfigurera globala aviseringstjänster för bland annat e-post, Discord, Slack, Telegram och pushaviseringar.',
+  'lumen.adminRail.summary.system':
+    'Nätverkssäkerhet, omvänd proxy, HTTPS, schemalagda jobb, loggar, cacheminnen och serverversion.',
+  'lumen.adminRail.page.overviewHome':
+    'Visa checklistan för konfiguration, aktuell tjänstestatus och de senaste ärendena.',
+  'lumen.adminRail.page.setupGuide':
+    'Följ guiden för att konfigurera servern för första gången.',
+  'lumen.adminRail.page.general':
+    'Appens namn, publik URL, API-nyckel, Spotify-import och sökvägsmappningar.',
+  'lumen.adminRail.page.users':
+    'Hantera användarkonton, individuella behörigheter, kvoter och upplevelseprofiler.',
+  'lumen.adminRail.page.ageRating':
+    'Här hanterar du instansens åldersspärrar, åldersklassningsgränser och synlighet för vuxeninnehåll.',
+  'lumen.adminRail.page.requestLimits':
+    'Här ställer du in instansens standardkvoter för förfrågningar i alla mediekategorier.',
+  'lumen.adminRail.page.requests':
+    'Här ställer du in regler för 4K, delar av serier, specialavsnitt, visningskrav och strömning samt standardinställningar för nya användare.',
+  'lumen.adminRail.page.categories':
+    'Aktivera eller inaktivera mediekategorier för hela servern och för nya konton.',
+  'lumen.adminRail.page.overrideRules':
+    'Styr förfrågningar som matchar reglerna till specifika kvalitetsprofiler, mappar och taggar.',
+  'lumen.adminRail.page.mediaLibraries':
+    'Konfigurera anslutningar till Plex, Jellyfin, Emby och Tautulli samt genomsökning av bibliotek.',
+  'lumen.adminRail.page.jellystat':
+    'Anslut Jellystat för visningsstatistik från Jellyfin och Emby.',
+  'lumen.adminRail.page.navidrome':
+    'Anslut Navidrome för att synka tillgänglighet i musikbiblioteket och uppspelningsdata.',
+  'lumen.adminRail.page.audiobookshelf':
+    'Anslut Audiobookshelf för att synka bibliotek med böcker, ljudböcker och poddar.',
+  'lumen.adminRail.page.kavita':
+    'Anslut Kavita för att synka bibliotek med tecknade serier, manga, tidskrifter och e-böcker.',
+  'lumen.adminRail.page.readmeabook':
+    'Anslut ReadMeABook för att följa upp och uppfylla förfrågningar om ljudböcker.',
+  'lumen.adminRail.page.readerDelivery':
+    'Anslut Grimmory eller BookOrbit och hantera bokhyllor för Kobo och OPDS-läsare.',
+  'lumen.adminRail.page.libraryMigration':
+    'Förhandsgranska flyttar av författarmappar i BookshelfNG och flytta dem mellan rotmappar.',
+  'lumen.adminRail.page.radarr':
+    'Instanser för att hämta filmer i standardkvalitet och 4K.',
+  'lumen.adminRail.page.sonarr': 'Instanser för att hämta tv-serier och anime.',
+  'lumen.adminRail.page.lidarr':
+    'Instanser för att hämta album och artisters musik.',
+  'lumen.adminRail.page.aurral':
+    'Förfrågningar om låtar, spellistor och uppspelning i webbläsaren.',
+  'lumen.adminRail.page.readarr':
+    'Mål för BookshelfNG, Readarr, Bindery och BookOrbit.',
+  'lumen.adminRail.page.lazylibrarian':
+    'Automatisk hämtning av e-böcker och ljudböcker.',
+  'lumen.adminRail.page.mylar':
+    'Hämtning av tecknade serier och enskilda nummer.',
+  'lumen.adminRail.page.kapowarr': 'Digitala samlingar med tecknade serier.',
+  'lumen.adminRail.page.backissue': 'Hämtning av tidskrifts- och serienummer.',
+  'lumen.adminRail.page.whisparr': 'Servrar för att hämta vuxeninnehåll.',
+  'lumen.adminRail.page.sportarr':
+    'Schemaläggning och hämtning av sportevenemang.',
+  'lumen.adminRail.page.tunerr':
+    'Programguideflöden, kanaler och DVR-inspelningar för direktsänd tv.',
+  'lumen.adminRail.page.soulseek':
+    'Hämtning av musik via peer-to-peer med slskdN.',
+  'lumen.adminRail.page.softwareAcquisition':
+    'Romarr, Questarr, emuleringskataloger och Steam-import.',
+  'lumen.adminRail.page.recognition':
+    'Insamling via Dela till förfrågan, lokal textigenkänning (OCR) och gränser för skärmbilder.',
+  'lumen.adminRail.page.swipe': 'Slå på eller av rekommendationskort i Svep.',
+  'lumen.adminRail.page.downloadClients':
+    'Anslut qBittorrent, Transmission, Deluge, rTorrent, SABnzbd och TorrentNG.',
+  'lumen.adminRail.page.prowlarr':
+    'Anslutning för sökning i indexerare, anropsgränser, kategorimappningar och diagnostik.',
+  'lumen.adminRail.page.connectionHosts':
+    'Återanvändbara interna värdnamn i Docker och det lokala nätverket för anslutning till tjänster.',
+  'lumen.adminRail.page.discovery':
+    'Inloggningsuppgifter för Trakt, AniList och Simkl, standardregioner, blocklistor och identitetspaket.',
+  'lumen.adminRail.page.metadata':
+    'TVDB, TMDB, MusicBrainz, Hardcover, språkregler för böcker och inloggningsuppgifter.',
+  'lumen.adminRail.page.ai':
+    'Den centrala platsen för Anthropic- och OpenAI-kompatibel AI-rangordning och bildigenkänning.',
+  'lumen.adminRail.page.lumen':
+    'Hantera upplevelseprofiler, varumärkesprofilering, inloggningsspärrar, musikappar och standardinställningar.',
+  'lumen.adminRail.page.notifications':
+    'Konfigurera e-post via SMTP, Discord, Slack, Telegram, Gotify, ntfy, Pushover och Web Push.',
+  'lumen.adminRail.page.network':
+    'CSRF-skydd, betrodd proxy, listor över tillåtna administratörsnätverk, proxy för utgående trafik och TLS.',
+  'lumen.adminRail.page.jobs':
+    'Granska scheman, kör jobb manuellt eller pausa synkroniseringar i bakgrunden.',
+  'lumen.adminRail.page.logs':
+    'Sök i serverloggarna och filtrera efter allvarlighetsgrad.',
+  'lumen.adminRail.page.caches':
+    'Granska och töm API-, bild- och DNS-cacheminnen.',
+  'lumen.adminRail.page.about':
+    'Serverversion, statistik för datakatalogen, versionsinformation och medverkande.',
+  'lumen.serviceStatus.heading': 'Tjänster och aktuell status',
+  'lumen.serviceStatus.connected': 'Ansluten',
+  'lumen.serviceStatus.needsAttention': 'Behöver ses över',
+  'lumen.serviceStatus.off': 'Av',
+  'lumen.serviceStatus.checking': 'Kontrollerar…',
+  'lumen.serviceStatus.refreshing': 'Kontrollerar tjänsterna…',
+  'lumen.serviceStatus.refresh': 'Uppdatera status',
+  'lumen.serviceStatus.notChecked': 'Inte kontrollerad än',
+  'lumen.serviceStatus.lastCheck': 'Senaste kontroll: {time}',
+  'lumen.serviceStatus.note.checking': 'Kontrollerar status…',
+  'lumen.serviceStatus.note.notSetUp': 'Inte konfigurerad än.',
+  'lumen.serviceStatus.note.disabled': 'Avstängd.',
+  'lumen.serviceStatus.note.configured': 'Konfigurerad och klar.',
+  'lumen.serviceStatus.note.instanceOne': '1 konfigurerad server',
+  'lumen.serviceStatus.note.instancesMany': '{count} konfigurerade servrar',
+  'lumen.serviceStatus.note.libraryOne': '1 aktiverat bibliotek',
+  'lumen.serviceStatus.note.librariesMany': '{count} aktiverade bibliotek',
+  'lumen.serviceStatus.note.noLibrariesEnabled':
+    'Inga aktiverade bibliotek hittades.',
+  'lumen.serviceStatus.note.clientHealthyOne': '1 aktiv klient svarar',
+  'lumen.serviceStatus.note.clientsHealthyMany':
+    '{count} aktiva klienter svarar',
+  'lumen.serviceStatus.note.clientFailing':
+    'En eller flera nedladdningsklienter klarade inte statuskontrollen.',
+  'lumen.serviceStatus.note.prowlarrHealthyOne': '1 aktiv, sökbar indexerare',
+  'lumen.serviceStatus.note.prowlarrHealthyMany':
+    '{count} aktiva, sökbara indexerare',
+  'lumen.serviceStatus.note.prowlarrIssue':
+    'Diagnostiken för indexerare rapporterade ett problem.',
+  'lumen.serviceStatus.note.needsConfig': 'Konfigurationen behöver ses över.',
+  'lumen.serviceStatus.note.syncError':
+    'Ett fel rapporterades vid synkroniseringen.',
+  'lumen.serviceStatus.note.unreachable':
+    'Det gick inte att kontrollera statusen just nu.',
+  'lumen.serviceCard.mediaLibraries.name':
+    'Medieserver (Plex / Jellyfin / Emby)',
+  'lumen.serviceCard.mediaLibraries.summary':
+    'Bibliotek, synkroniseringsstatus och anslutning till Tautulli.',
+  'lumen.serviceCard.jellystat.name': 'Jellystat',
+  'lumen.serviceCard.jellystat.summary':
+    'Uppspelningsstatistik för Jellyfin och Emby.',
+  'lumen.serviceCard.navidrome.name': 'Navidrome',
+  'lumen.serviceCard.navidrome.summary':
+    'Synkronisering av musikbibliotek och tillgänglighet för uppspelning.',
+  'lumen.serviceCard.audiobookshelf.name': 'Audiobookshelf',
+  'lumen.serviceCard.audiobookshelf.summary':
+    'Synkronisering av bibliotek för böcker och ljudböcker.',
+  'lumen.serviceCard.kavita.name': 'Kavita',
+  'lumen.serviceCard.kavita.summary':
+    'Synkronisering av bibliotek för tecknade serier, manga och tidskrifter.',
+  'lumen.serviceCard.readmeabook.name': 'ReadMeABook',
+  'lumen.serviceCard.readmeabook.summary':
+    'Hantering och uppföljning av förfrågningar om ljudböcker.',
+  'lumen.serviceCard.readerDelivery.name': 'Leverans till läsplattor',
+  'lumen.serviceCard.readerDelivery.summary':
+    'Grimmory, BookOrbit och hanterade Kobo-hyllor.',
+  'lumen.serviceCard.radarr.name': 'Radarr',
+  'lumen.serviceCard.radarr.summary': 'Servrar för att hämta filmer.',
+  'lumen.serviceCard.sonarr.name': 'Sonarr',
+  'lumen.serviceCard.sonarr.summary': 'Servrar för att hämta serier och anime.',
+  'lumen.serviceCard.lidarr.name': 'Lidarr',
+  'lumen.serviceCard.lidarr.summary': 'Servrar för att hämta album.',
+  'lumen.serviceCard.aurral.name': 'Aurral',
+  'lumen.serviceCard.aurral.summary': 'Musikspår, spellistor och uppspelning.',
+  'lumen.serviceCard.readarr.name':
+    'Böcker och ljudböcker (Bookshelf / Readarr)',
+  'lumen.serviceCard.readarr.summary':
+    'Servrar för automatiserad hantering av böcker och ljudböcker.',
+  'lumen.serviceCard.lazylibrarian.name': 'LazyLibrarian',
+  'lumen.serviceCard.lazylibrarian.summary':
+    'Automatisk hämtning av böcker och ljudböcker.',
+  'lumen.serviceCard.mylar.name': 'Mylar',
+  'lumen.serviceCard.mylar.summary':
+    'Automatiserad hantering av tecknade serier och enskilda nummer.',
+  'lumen.serviceCard.kapowarr.name': 'Kapowarr',
+  'lumen.serviceCard.kapowarr.summary': 'Digitala serievolymer.',
+  'lumen.serviceCard.backissue.name': 'BackIssue',
+  'lumen.serviceCard.backissue.summary':
+    'Nummer av tidskrifter och andra periodiska publikationer.',
+  'lumen.serviceCard.whisparr.name': 'Whisparr',
+  'lumen.serviceCard.whisparr.summary': 'Servrar för att hämta vuxeninnehåll.',
+  'lumen.serviceCard.sportarr.name': 'Sportarr',
+  'lumen.serviceCard.sportarr.summary':
+    'Schemaläggning och inspelning av sportevenemang.',
+  'lumen.serviceCard.tunerr.name': 'Tunerr',
+  'lumen.serviceCard.tunerr.summary':
+    'Programguideflöden och kanalväljare för direktsänd tv.',
+  'lumen.serviceCard.soulseek.name': 'Soulseek (slskdN)',
+  'lumen.serviceCard.soulseek.summary': 'Låtförfrågningar via P2P.',
+  'lumen.serviceCard.softwareAcquisition.name': 'Programvaruhämtning',
+  'lumen.serviceCard.softwareAcquisition.summary':
+    'Romarr, Questarr, emuleringskataloger och import från Steam.',
+  'lumen.serviceCard.recognition.name': 'Delning och bildigenkänning',
+  'lumen.serviceCard.recognition.summary':
+    'Skapa förfrågningar genom att dela, med lokal textigenkänning (OCR).',
+  'lumen.serviceCard.swipe.name': 'Svepläge',
+  'lumen.serviceCard.swipe.summary':
+    'Svep bland rekommendationer i ett interaktivt läge.',
+  'lumen.serviceCard.downloadClients.name': 'Nedladdningsklienter',
+  'lumen.serviceCard.downloadClients.summary':
+    'Köstatus i realtid för konfigurerade torrent- och NZB-klienter.',
+  'lumen.serviceCard.prowlarr.name': 'Prowlarr',
+  'lumen.serviceCard.prowlarr.summary':
+    'Indexerarnas söktäckning och driftdiagnostik.',
+  'lumen.adminOverview.title': 'Översikt och konfiguration',
+  'lumen.adminOverview.subtitle':
+    'Konfigurationsstatus, aktuell driftstatus för tjänster och de senaste serverproblemen.',
+  'lumen.adminOverview.checklistTitle': 'Checklista för konfiguration',
+  'lumen.adminOverview.checklistProgress':
+    '{done} av {total} konfigurationssteg klara',
+  'lumen.adminOverview.setUp': 'Konfigurera',
+  'lumen.adminOverview.servicesTitle': 'Tjänsternas driftstatus',
+  'lumen.adminOverview.problemsTitle': 'Senaste problemen',
+  'lumen.adminOverview.updateAvailable': 'Serveruppdatering tillgänglig',
+  'lumen.adminOverview.updateHelp':
+    'Se versionsinformationen under Om SeerrNG.',
+  'lumen.adminOverview.serverError': 'Serverfel',
+  'lumen.adminOverview.noProblems': 'Inga problem har upptäckts på senare tid.',
+  'lumen.adminOverview.checkingProblems':
+    'Kontrollerar senaste serverstatus och loggar…',
+  'lumen.adminOverview.check.mediaServer':
+    'Anslut en medieserver och aktivera bibliotek',
+  'lumen.adminOverview.check.general': 'Ange serverns namn och publika adress',
+  'lumen.adminOverview.check.categories':
+    'Välj vilka mediekategorier som ska vara aktiva och vilka regler som gäller för förfrågningar',
+  'lumen.adminOverview.check.apps': 'Anslut minst en app för mediehämtning',
+  'lumen.adminOverview.check.downloads':
+    'Anslut nedladdningsklienter eller Prowlarr-indexerare',
+  'lumen.ageRating.title': 'Åldersklassificering',
+  'lumen.ageRating.subtitle':
+    'Här samlas instansens standardinställningar för åldersspärrar, högsta tillåtna åldersklassificeringar och visning av vuxeninnehåll i TMDB:s upptäcktsfunktion.',
+  'lumen.ageRating.what': 'inställningar för åldersklassificering',
+  'lumen.ageRating.loading': 'Läser in inställningar för åldersklassificering…',
+  'lumen.ageRating.adultTitle': 'Vuxeninnehåll i Sök och Upptäck',
+  'lumen.ageRating.adultHelp':
+    'Styr om titlar med vuxeninnehåll kan visas i sök- och upptäcktsresultat från TMDB. Åldersspärrar blockerar fortfarande sådana titlar för konton med begränsningar.',
+  'lumen.ageRating.saveAdult': 'Spara inställning för vuxeninnehåll',
+  'lumen.ageRating.adultSaved': 'Inställningen för vuxeninnehåll har sparats.',
+  'lumen.ageRating.adultSaveFailure':
+    'Det gick inte att spara inställningen för vuxeninnehåll.',
+  'lumen.ageRating.adultConfirmFailure':
+    'Det gick inte att bekräfta den sparade inställningen för vuxeninnehåll.',
+  'lumen.ageRating.overridesTitle': 'Undantag per användare',
+  'lumen.ageRating.overridesHelp':
+    'Du kan ändra åldersspärren och den högsta tillåtna åldersklassificeringen för filmer eller serier på respektive användares profil under Användare.',
+  'lumen.ageRating.manageUsers': 'Hantera användarbegränsningar',
+  'lumen.ageRating.openCanonical': 'Hantera under Åldersgränser',
+  'lumen.ageRating.instanceDefaultsLink':
+    'Visa serverns standardinställningar för åldersgränser',
+  'lumen.requestLimits.subtitle':
+    'Här ställer du in serverns standardkvoter för förfrågningar i alla mediekategorier.',
+  'lumen.requestLimits.what': 'förfrågningsgränser',
+  'lumen.requestLimits.overridesTitle': 'Anpassade kvoter per användare',
+  'lumen.requestLimits.overridesHelp':
+    'Konton utan en egen kvot använder automatiskt serverns standardvärden. Du kan ändra gränserna för en enskild person under Användare.',
+  'lumen.requestLimits.manageUsers': 'Ändra användarkvoter',
+  'lumen.requestLimits.openRules': 'Öppna Förfrågningsregler',
+  'lumen.requestLimits.openCanonical': 'Hantera under Förfrågningsgränser',
+  'lumen.requestLimits.instanceDefaultsLink':
+    'Hantera serverns standardgränser för förfrågningar',
+  'lumen.aiProvider.title': 'AI-leverantör',
+  'lumen.aiProvider.subtitle':
+    'Här konfigurerar du Anthropic och OpenAI-kompatibla AI-leverantörer för rangordning av upptäcktsförslag i Svep och igenkänning av skärmbilder.',
+  'lumen.aiProvider.swipeTitle': 'AI-leverantör för Upptäck och Svep',
+  'lumen.aiProvider.saveSwipe': 'Spara AI för Upptäck',
+  'lumen.aiProvider.visionTitle': 'AI-leverantör för bildigenkänning',
+  'lumen.aiProvider.visionHelp':
+    'Välj vilken AI-leverantör som ska analysera uppladdade skärmbilder i Dela för att förfråga.',
+  'lumen.aiProvider.saveVision': 'Spara AI för bildigenkänning',
+  'lumen.aiProvider.swipeWhat': 'AI-inställningar för Upptäck',
+  'lumen.aiProvider.visionWhat': 'AI-inställningar för bildigenkänning',
+  'lumen.aiProvider.loadingSwipe': 'Läser in AI-inställningar för Upptäck…',
+  'lumen.aiProvider.loadingVision':
+    'Läser in AI-inställningar för bildigenkänning…',
+  'lumen.aiProvider.configure': 'Konfigurera AI-leverantör',
+  'lumen.adminCategories.ageGateMoved':
+    'Serverns standardinställningar för åldersspärrar, högsta tillåtna åldersklassning och regler för vuxeninnehåll i Upptäck hanteras under Åldersgränser.',
+  'lumen.discoveryRegions.adultMoved':
+    'Visning av vuxeninnehåll från TMDB i Upptäck och gränser för åldersklassning hanteras under',
+  'lumen.adminRequests.subtitle':
+    'Här hanterar du serverns gemensamma inställningar för förfrågningar, regler för streamingförfrågningar och standardinställningar för nya användare.',
+  'lumen.adminRequests.quotasMoved':
+    'Standardgränser och kvotperioder för förfrågningar i alla mediekategorier ställs in under Förfrågningsgränser.',
+  'lumen.adminRequests.overrideRulesHelp':
+    'Styr matchande förfrågningar till specifika kvalitetsprofiler, rotmappar och taggar i Radarr, Sonarr, Lidarr eller Bookshelf.',
+  'lumen.adminDiscovery.manageRequestRules': 'Hantera under Förfrågningsregler',
+  'lumen.adminDiscovery.streamingPolicyMoved':
+    'Regler för streamingförfrågningar och villkor för avslag ställs in tillsammans med serverns gemensamma förfrågningsregler under Förfrågningsregler och standardinställningar.',
+  'lumen.adminRecognition.aiMovedHelp':
+    'Hantera leverantörsinställningarna för AI och bildigenkänning på ett och samma ställe.',
+  'lumen.adminSwipe.aiMovedHelp':
+    'Ange autentiseringsuppgifter för Anthropic eller en OpenAI-kompatibel AI-leverantör under AI-leverantör.',
+  'lumen.settingsSearch.help.admin-include-adult':
+    'Styr om titlar med vuxeninnehåll från TMDB visas i sökresultat och i Upptäck på hela servern.',
+  'lumen.settingsSearch.help.admin-ai-provider':
+    'Konfigurera Anthropic eller OpenAI-kompatibla AI-leverantörer för upptäcktsförslag i Svep och bildigenkänning.',
+  'lumen.settingsSearch.help.admin-vision-ai':
+    'Ställ in AI-modellen och samtycket för bildmatchning i Dela för att förfråga.',
+  'lumen.help.detail.you-my-profile':
+    'Öppnar din hushållsprofil med förfrågningsgränser, senaste förfrågningar, bevakningslista och uppspelningshistorik. Inga kontoinställningar ändras.',
+  'lumen.help.detail.you-account-settings':
+    'Öppnar sidan med alla dina kontoinställningar: visningsnamn, e-postadress, språk, streamingtjänster, mappar, importlistor och lösenord.',
+  'lumen.help.detail.you-display-name':
+    'Anger namnet som visas på din profil, på dina förfrågningar och i aktivitetslistor. Får inte lämnas tomt.',
+  'lumen.help.detail.you-email':
+    'Anger e-postadressen för lokal inloggning och e-postaviseringar. Hanteras automatiskt för Plex-konton.',
+  'lumen.help.detail.you-theme':
+    'Mörkt använder mörka ytor, Ljust använder ljusa ytor och Enhet följer operativsystemets tema. Inställningen kan inte ändras om en administratör har låst den.',
+  'lumen.help.detail.you-card-title-view':
+    'På visar alltid titlar på affischerna. Av visar dem bara när du för muspekaren över affischen eller markerar den med tangentbordet på datorn. På pekskärmar visas titlarna alltid. Inställningen påverkas inte när du återställer Lumen-inställningarna.',
+  'lumen.help.detail.you-display-language':
+    'Ändrar språk för etiketter, datum och meddelanden i hela Lumen. Välj Använd webbläsarens språk för att följa webbläsarens språkinställningar.',
+  'lumen.help.detail.you-metadata-language':
+    'Anger vilket språk som används för titlar och beskrivningar från TMDB på ditt konto, till exempel en eller fr-FR. Lämna fältet tomt för att använda serverns standardinställning.',
+  'lumen.help.detail.you-regional-format':
+    'Ange en landskod med två bokstäver, till exempel US eller CA, för datum, tal och måttenheter. Lämna fältet tomt för att använda visningsspråkets standardformat.',
+  'lumen.help.detail.you-discover-region':
+    'Ange en regionkod med två bokstäver, till exempel US, eller ange all för att visa alla regioner. Lämna fältet tomt för att använda serverns standardinställning.',
+  'lumen.help.detail.you-streaming-region':
+    'Ange en landskod med två bokstäver för att filtrera vilka streamingtjänster och vilket utbud som visas för ditt konto. Lämna fältet tomt för att använda serverns standardinställning.',
+  'lumen.help.detail.you-discover-language':
+    'Ange en språkkod med två bokstäver för originalspråket, till exempel ja eller en, eller ange all för att visa alla språk. Lämna fältet tomt för att använda serverns standardinställning.',
+  'lumen.help.detail.you-preferred-language-all':
+    'Förvalt språk för ljud eller metadata för filmer, serier, musik och böcker. Inställningen gäller för medietyper där du inte har valt ett annat språk.',
+  'lumen.help.detail.you-preferred-language-overrides':
+    'Välj ett språk för den här medietypen eller behåll Använd gemensamt språkval för att följa inställningen för alla medier.',
+  'lumen.help.detail.you-card-titles-detail':
+    'Välj för varje medietyp om titlar på affischkorten ska visas alltid eller bara när du för muspekaren över kortet eller markerar det med tangentbordet. På pekskärmar visas titlarna alltid.',
+  'lumen.help.detail.you-book-home-sections':
+    'Lägg till, visa, dölj och ändra ordning på rader för böcker och ljudböcker på sidan Upptäck. Ändringarna börjar gälla när du klickar på Spara avsnitt.',
+  'lumen.help.detail.you-discover-rows':
+    'Visa eller dölj enskilda rader på sidan Upptäck. När du döljer en rad tas inga förfrågningar eller biblioteksobjekt bort.',
+  'lumen.help.detail.you-reset-preferences':
+    'Återställer dina personliga Lumen-inställningar för tema, förfrågningar, musikapp, förhandslyssning, bokvisning och rader på Upptäck till standardvärdena. Inställningen för korttitlar påverkas inte.',
+  'lumen.help.detail.you-advanced-theme-overrides':
+    'Endast för administratörer: anpassa färgerna i det aktiva Lumen-temat för det enskilda kontot med hexkoder eller en inbyggd förinställning.',
+  'lumen.help.detail.you-quick-request':
+    'När inställningen är på kan du skicka förfrågningar direkt från affischerna utan att öppna detaljsidan. När den är av trycker du på eller öppnar en titel för att skicka en förfrågan.',
+  'lumen.help.detail.you-whole-series':
+    'När inställningen är på omfattar en förfrågan om en tv-serie alla tillgängliga säsonger. När den är av väljer du säsonger eller avsnitt varje gång.',
+  'lumen.help.detail.you-narrator-choice':
+    'När inställningen är på får du välja uppläsare om ljudboken finns med flera uppläsare. När den är av skickas en förfrågan automatiskt för den utgåva som passar bäst.',
+  'lumen.help.detail.you-request-options':
+    'När inställningen är på får du välja server, kvalitet och mapp innan du skickar en snabbförfrågan från en affisch. När den är av skickas förfrågan direkt med standardinställningarna.',
+  'lumen.help.detail.you-show-books':
+    'När inställningen är på visas böcker och ljudböcker i Upptäck, i sökresultaten och bland förfrågningskvoterna. När den är av döljs avsnitten för böcker och ljudböcker på ditt konto.',
+  'lumen.help.detail.you-request-limits':
+    'Visar hur många förfrågningar du har kvar per kategori under den aktuella rullande kvotperioden. Kvoterna ställs in av en administratör.',
+  'lumen.help.detail.you-streaming-subscriptions':
+    'Välj de streamingtjänster du betalar för i din region. Då kan förfrågningsreglerna varna eller stoppa förfrågningar om titlar som redan finns på dina tjänster.',
+  'lumen.help.detail.you-request-root-folders':
+    'Ändrar vilken rotmapp som används när dina förfrågningar skickas till respektive medietjänst. Behåll Använd tjänstens standardinställning om du vill låta servern välja.',
+  'lumen.help.detail.you-import-lists':
+    'Koppla offentliga listor från IMDb, Goodreads eller Hardcover. Nytillagda titlar kontrolleras automatiskt varje dag och förfrågningar skickas enligt dina behörigheter.',
+  'lumen.help.detail.you-watchlist-sync':
+    'När synkronisering är aktiverad för en medietyp skickas automatiskt förfrågningar för titlar som läggs till i din synkroniserade lista, inom dina godkännande- och kvotgränser.',
+  'lumen.help.detail.you-tv-watch-gate':
+    'När inställningen är på måste du ha sett föregående ordinarie säsong innan du kan skicka en förfrågan om en senare säsong. Specialavsnitt räknas inte. Du kan behöva godkännande från en ansvarig för att ändra inställningen.',
+  'lumen.help.detail.you-tv-episode-queue':
+    'Styr hur många kommande avsnitt som automatiskt hålls i kö under uppspelning för interaktiva tv-förfrågningar. Ändringen gäller både befintliga och framtida interaktiva förfrågningar.',
+  'lumen.help.detail.you-notifications':
+    'Öppna dina aviseringsinställningar för att hantera aviseringar via e-post, OpenPGP, Discord, Telegram, Pushbullet, Pushover och pushaviseringar i webbläsaren.',
+  'lumen.help.detail.you-notification-email':
+    'Aktivera eller inaktivera e-postaviseringar för varje typ av händelse som rör förfrågningar och ärenden. Aviseringarna skickas till e-postadressen i din profil.',
+  'lumen.help.detail.you-notification-openpgp':
+    'Klistra in en offentlig OpenPGP-nyckel i ASCII-format för att kryptera e-postaviseringar som skickas till dig. Om du tar bort nyckeln skickas de utan kryptering.',
+  'lumen.help.detail.you-notification-discord':
+    'Ange upp till 10 numeriska Discord-användar-ID:n som ska omnämnas i de aviseringar servern tillåter. Aktivera utvecklarläget i Discord och välj Kopiera användar-ID.',
+  'lumen.help.detail.you-notification-telegram':
+    'Starta en chatt med serverns Telegram-bot, ange ditt numeriska chatt-ID och vid behov ett ID för forumämnet. Välj sedan vilka händelser du vill få aviseringar om.',
+  'lumen.help.detail.you-notification-pushbullet':
+    'Ange din API-åtkomsttoken för Pushbullet för att få aviseringar om de händelser du väljer. Om du sparar utan att ange en ny token behålls den nuvarande.',
+  'lumen.help.detail.you-notification-pushover':
+    'Ange din Pushover-apptoken på 30 tecken och din användar- eller gruppnyckel. Välj sedan aviseringsljud och vilka händelser du vill få aviseringar om.',
+  'lumen.help.detail.you-notification-webpush':
+    'Registrera den här webbläsaren via HTTPS och välj vilka händelser som ska ge pushaviseringar i webbläsaren på datorn eller mobilen.',
+  'lumen.help.detail.you-linked-accounts':
+    'Visar vilka inloggningsmetoder som är kopplade: lokalt lösenord, medieserver och OpenID. Om du tar bort en koppling kan du inte längre logga in via den leverantören.',
+  'lumen.help.detail.you-link-media-server':
+    'Koppla en inloggning från Plex, Jellyfin eller Emby till ditt befintliga SeerrNG-konto så att du kan använda båda inloggningarna för samma profil.',
+  'lumen.help.detail.you-link-identity-provider':
+    'Koppla en OpenID Connect-leverantör som är konfigurerad på servern så att du kan logga in via SSO.',
+  'lumen.help.detail.you-tracking-accounts':
+    'Koppla Trakt, AniList eller Simkl för att förbättra innehållet i Upptäck och synkroniseringen av dina listor. Med Tillåt ändringar kan SeerrNG uppdatera vad som är sett och vilka titlar som finns i listorna på tjänsten.',
+  'lumen.help.detail.you-music-player':
+    'Styr vilken musikapp som öppnas när du väljer Spela upp för musik. Inställningen är låst om administratören har valt en app.',
+  'lumen.help.detail.you-music-previews':
+    'När inställningen är på kan du förhandslyssna på 30 sekunder direkt på låtkorten. När den är av stoppas förhandslyssningen och spelaren döljs.',
+  'lumen.help.detail.you-password':
+    'Ställer in eller ändrar ditt lokala lösenord. Minst 8 tecken krävs. När du byter lösenord återkallas alla aktiva klienttoken.',
+  'lumen.help.detail.you-client-tokens':
+    'Skapar personliga API-token med avgränsade behörigheter (högst 10 aktiva åt gången). Varje token visas bara när den skapas och upphör automatiskt att gälla.',
+  'lumen.help.detail.you-saved-client-tokens':
+    'Visar dina aktiva klienttoken, deras behörigheter och utgångsdatum. När du återkallar en token kopplas klienten genast från.',
+  'lumen.help.detail.you-permissions-view':
+    'Visar vilka behörigheter ditt konto har. Endast administratörer och användaransvariga kan ändra dem.',
+  'lumen.help.detail.you-maturity-controls':
+    'Anger högsta tillåtna åldersgräns för filmer och serier när du bläddrar och gör förfrågningar på ditt konto. Titlar utan en matchande åldersklassificering döljs.',
+  'lumen.help.detail.you-media-server-info':
+    'Visar vilken medieserverprodukt som är konfigurerad för dina inloggnings- och uppspelningslänkar.',
+  'lumen.help.summary.account-current-password':
+    'Bekräfta ditt nuvarande lokala lösenord innan du ändrar det.',
+  'lumen.help.detail.account-current-password':
+    'Krävs om kontot redan har ett lokalt lösenord. Lämna fältet tomt om du ställer in ett lokalt lösenord för första gången.',
+  'lumen.help.summary.account-new-password':
+    'Minst 8 tecken. Befintliga klienttoken blir ogiltiga.',
+  'lumen.help.detail.account-new-password':
+    'Ange ett nytt lokalt lösenord med minst 8 tecken. När du sparar det blir alla aktiva klienttoken genast ogiltiga.',
+  'lumen.help.summary.account-confirm-password':
+    'Skriv det nya lösenordet igen för att kontrollera att du inte har skrivit fel.',
+  'lumen.help.detail.account-confirm-password':
+    'Måste stämma exakt med Nytt lösenord för att du ska kunna välja Spara lösenord.',
+  'lumen.help.summary.external-list-url':
+    'Offentlig webbadress till en bevakningslista på IMDb eller en bokhylla på Goodreads.',
+  'lumen.help.detail.external-list-url':
+    'Klistra in en offentlig webbadress till en bevakningslista eller ett RSS-flöde. Listan eller flödet kontrolleras dagligen. Förfrågningar om matchande titlar följer dina vanliga kvoter och behörigheter.',
+  'lumen.help.summary.external-list-token':
+    'Personlig API-token för Hardcover (minst 16 tecken).',
+  'lumen.help.detail.external-list-token':
+    'Hämta din API-nyckel på hardcover.app/account/api. Nyckeln används bara för att synka bokhyllan Vill läsa.',
+  'lumen.help.summary.book-section-add':
+    'Välj en rad med böcker eller ljudböcker att lägga till i Upptäck.',
+  'lumen.help.detail.book-section-add':
+    'Lägger till den valda bokhyllan i listan över startsideavsnitt i Upptäck i väntan på att du sparar ändringarna.',
+  'lumen.help.summary.book-section-row':
+    'Visa eller dölj raden i Upptäck, eller ändra visningsordningen.',
+  'lumen.help.detail.book-section-row':
+    'Avmarkera Visa på startsidan om du vill dölja bokhyllan i Upptäck utan att ta bort den från inställningarna.',
+  'lumen.help.summary.card-title-kind':
+    'Visa titlar alltid eller bara när du för muspekaren över kortet eller ger det fokus.',
+  'lumen.help.detail.card-title-kind':
+    'Med alternativet Vid muspekare eller tangentbordsfokus visas affischerna utan titlar på datorn tills du för muspekaren över ett kort eller ger det fokus med tangentbordet. Med Alltid visas titeln under varje kort. På pekskärmar visas titlarna alltid.',
+  'lumen.help.summary.theme-preset':
+    'Använd en inbyggd färgpalett för ditt konto.',
+  'lumen.help.detail.theme-preset':
+    'När du väljer en förinställning sparas dess färger på ditt konto, men färger du själv har angett behålls.',
+  'lumen.help.summary.theme-color':
+    'Hexadecimal färgkod (#rrggbb). Lämna tomt för standardfärgen.',
+  'lumen.help.detail.theme-color':
+    'Ange en sexsiffrig hexadecimal färgkod, till exempel #2950e0. Töm fältet och spara för att återgå till färgen i den aktiva förinställningen eller temats standardfärg.',
+  'lumen.help.summary.theme-json':
+    'JSON-objekt som kopplar CSS-variablernas namn till hexadecimala eller numeriska värden.',
+  'lumen.help.detail.theme-json':
+    'Avancerade temaanpassningar för ditt konto. Ta bort en nyckel från JSON-objektet för att återställa dess standardvärde.',
+  'lumen.help.summary.telegram-chat-id':
+    'Numeriskt chatt-ID för en Telegram-användare eller grupp.',
+  'lumen.help.detail.telegram-chat-id':
+    'Starta först en konversation med boten och ange sedan ditt numeriska chatt-ID, som du till exempel kan få från @userinfobot. Chatt-ID krävs för att aktivera Telegram-aviseringar.',
+  'lumen.help.summary.telegram-topic-id':
+    'Valfritt numeriskt tråd-ID för ett forumämne.',
+  'lumen.help.detail.telegram-topic-id':
+    'Ange ämnesnumret om Telegram-meddelanden ska skickas till ett visst ämne i en supergrupp med forum.',
+  'lumen.help.summary.telegram-silent':
+    'Skicka Telegram-meddelanden utan aviseringsljud.',
+  'lumen.help.detail.telegram-silent':
+    'När inställningen är på kommer aviseringarna ljudlöst i Telegram. När den är av spelar Telegram upp ditt vanliga aviseringsljud.',
+  'lumen.help.summary.pushbullet-remove':
+    'Ta bort din sparade token och stäng av Pushbullet-aviseringar för alla händelser.',
+  'lumen.help.detail.pushbullet-remove':
+    'Om du markerar alternativet och sparar tas din sparade Pushbullet-token bort och alla händelseaviseringar för Pushbullet stängs av.',
+  'lumen.help.summary.pushover-app-token':
+    'API-token på 30 tecken för en Pushover-app.',
+  'lumen.help.detail.pushover-app-token':
+    'Skapa en app i Pushover och klistra in dess token på 30 tecken. Både denna token och en användar- eller gruppnyckel krävs för att aktivera Pushover.',
+  'lumen.help.summary.pushover-user-key':
+    'Nyckel på 30 tecken för en Pushover-användare eller mottagargrupp.',
+  'lumen.help.detail.pushover-user-key':
+    'Nyckeln finns på din kontrollpanel i Pushover. När du har sparat nyckeln kan du lämna fältet tomt för att behålla den.',
+  'lumen.help.summary.pushover-remove':
+    'Ta bort Pushover-nycklarna och stäng av alla Pushover-händelser.',
+  'lumen.help.detail.pushover-remove':
+    'Markera rutan och spara för att ta bort båda de sparade Pushover-uppgifterna och stänga av alla Pushover-aviseringar.',
+  'lumen.help.summary.pushover-sound':
+    'Aviseringsljud som spelas upp i Pushover-appen.',
+  'lumen.help.detail.pushover-sound':
+    'En sparad apptoken för Pushover krävs för att läsa in tillgängliga ljud. Enhetens standard använder Pushover-inställningen på din telefon.',
+  'lumen.help.summary.link-media-username':
+    'Ditt användarnamn på den anslutna medieservern.',
+  'lumen.help.detail.link-media-username':
+    'Ange användarnamnet i Jellyfin eller Emby som du vill koppla till det här SeerrNG-kontot.',
+  'lumen.help.summary.link-media-password':
+    'Lösenordet till kontot på medieservern.',
+  'lumen.help.detail.link-media-password':
+    'Lösenordet skickas en gång för att verifiera att kontot är ditt och koppla det. Det lagras aldrig i klartext.',
+  'lumen.help.summary.client-token-name':
+    'Ett namn som gör det lätt att se vilken app eller vilket skript som använder denna token.',
+  'lumen.help.detail.client-token-name':
+    'Namnet visas bara under Dina token, så att du vet vilken token du ska återkalla senare. Högst 80 tecken.',
+  'lumen.help.summary.client-token-access':
+    'Begränsa vilka API-slutpunkter denna token kan anropa.',
+  'lumen.help.detail.client-token-access':
+    'Upptäck och skicka förfrågningar låter dig bläddra och skicka förfrågningar. Endast upptäckt ger bara läsåtkomst. Endast förfrågningar begränsar möjligheten att bläddra.',
+  'lumen.help.summary.client-token-expiry':
+    'Antal dagar innan denna token slutar gälla.',
+  'lumen.help.detail.client-token-expiry':
+    'Välj 1, 7, 30 eller 90 dagar. Om du byter lösenord återkallas alla aktiva token direkt, oavsett giltighetstid.',
+  'lumen.help.detail.admin-application-title':
+    'Visas i navigeringsfältet, i webbläsarens sidtitlar och i e-postmeddelanden. Får inte vara tomt.',
+  'lumen.help.detail.admin-application-url':
+    'Används för att skapa länkar för inbjudningar, lösenordsåterställning och aviseringar (till exempel https://requests.example.com).',
+  'lumen.help.detail.admin-youtube-url':
+    'Valfri basadress till Invidious eller ett eget webbgränssnitt för YouTube. SeerrNG lägger automatiskt till video-ID:n.',
+  'lumen.help.detail.admin-default-interface':
+    'Fullständiga SeerrNG öppnar det klassiska gränssnittet. Inbyggda Lumen körs på samma port. Fristående Lumen skickar besökarna vidare till adressen för Lumen Companion.',
+  'lumen.help.summary.admin-companion-url':
+    'Den publika adressen till ditt fristående Lumen-gränssnitt.',
+  'lumen.help.detail.admin-companion-url':
+    'Krävs när Standardgränssnitt är inställt på Fristående Lumen. Besökare som använder standardgränssnittet skickas vidare hit.',
+  'lumen.help.detail.admin-enforce-default-frontend':
+    'På: Alla besökare skickas vidare till standardgränssnittet även om webbläsaren har sparat ett annat val. Av: Var och en kan byta gränssnitt.',
+  'lumen.help.detail.admin-lock-lumen-non-admins':
+    'På: Gäster och medlemmar utan administratörsbehörighet skickas vidare till inbyggda Lumen, och länkar till fullständiga SeerrNG döljs. Administratörer kan fortfarande öppna det klassiska SeerrNG-gränssnittet.',
+  'lumen.help.detail.admin-other-users-availability':
+    'Visa för alla räknar alla exemplar som tillgängliga. Märk delat innehåll markerar förfrågningar från andra. Dölj delat innehåll visar bara tillgänglighet för dina egna slutförda förfrågningar.',
+  'lumen.help.detail.admin-cache-images':
+    'På: SeerrNG sparar affischer och profilbilder från TMDB på disken så att de läses in snabbare och färre externa anrop behövs. Av: Bilderna hämtas direkt från TMDB.',
+  'lumen.help.detail.admin-version-check':
+    'På: SeerrNG söker regelbundet efter nya versioner på GitHub och visar uppdateringsmärken för administratörer. Av: Inga uppdateringskontroller görs.',
+  'lumen.help.detail.admin-local-login':
+    'På: Användare kan logga in med en lokal e-postadress eller ett lokalt användarnamn samt sitt SeerrNG-lösenord. Låt minst en inloggningsmetod vara aktiverad så att ingen blir utelåst.',
+  'lumen.help.detail.admin-media-server-login':
+    'På: Användare kan logga in med sina inloggningsuppgifter för Plex, Jellyfin eller Emby. Om du stänger av det behöver användarna lokala lösenord eller OpenID.',
+  'lumen.help.detail.admin-new-plex-login':
+    'På: Ett SeerrNG-konto skapas automatiskt med standardbehörigheter för användare när en vän med behörighet på medieservern loggar in för första gången.',
+  'lumen.help.detail.admin-jellyfin-quick-connect':
+    'På: Det går bara att logga in med Jellyfin via Quick Connect-koder, inte med användarnamn och lösenord. Kräver att inloggning via medieserver är aktiverad.',
+  'lumen.help.detail.admin-api-key':
+    'Ger externa skript och integrationer fullständig API-åtkomst på servernivå. När du skapar en ny nyckel upphör den gamla att gälla direkt.',
+  'lumen.help.detail.admin-spotify-client-id':
+    'Skapa en app på developer.spotify.com och klistra in dess klient-ID här så att medlemmar kan importera offentliga Spotify-spellistor och album.',
+  'lumen.help.detail.admin-spotify-client-secret':
+    'Klienthemligheten lagras krypterad på servern och visas inte igen efter att du har sparat. Lämna fältet tomt om du vill behålla den befintliga hemligheten.',
+  'lumen.help.summary.admin-spotify-remove-secret':
+    'Ta bort den sparade klienthemligheten för Spotify och stäng av Spotify-import.',
+  'lumen.help.detail.admin-spotify-remove-secret':
+    'Markera rutan och spara för att ta bort den sparade klienthemligheten för Spotify direkt.',
+  'lumen.help.detail.admin-download-path-mappings':
+    'JSON-array med {serviceType, serviceId?, remoteRoot, localRoot}. Kopplar fjärrsökvägar från *arr till skrivskyddade monteringar i SeerrNG så att nedladdningar kan tillhandahållas.',
+  'lumen.help.detail.admin-lumen-signin-server':
+    'Ersätter namnet på den identifierade medieserverprodukten eller det anpassade visningsnamnet i Lumens inloggningsknappar, statusmärken och Companion-länkar.',
+  'lumen.help.detail.admin-lumen-login-full-seerr':
+    'På som standard. Stäng av om medlemmarna bara ska använda Lumen, till exempel när Lumen körs som ett separat gränssnitt och inställningen Behåll icke-administratörer i Lumen inte är tillgänglig. Administratörer kan fortfarande öppna fullständiga SeerrNG från Lumen-menyn.',
+  'lumen.help.summary.admin-lumen-login-style':
+    'Välj om du vill visa knappar för olika inloggningstjänster eller visa inloggningsformuläret direkt.',
+  'lumen.help.detail.admin-lumen-login-style':
+    'Knappar visar de olika inloggningstjänsterna och kommer ihåg den senast använda inloggningsmetoden på varje enhet. Formulär visar direkt fält för användarnamn och lösenord för Jellyfin eller Emby.',
+  'lumen.help.summary.admin-lumen-seerr-url':
+    'Den publika adress som länkar till fullständiga SeerrNG i Lumen öppnar.',
+  'lumen.help.detail.admin-lumen-seerr-url':
+    'Ange den här webbadressen när Lumen körs fristående, så att länkarna till fullständiga SeerrNG leder till din huvudsakliga SeerrNG-instans.',
+  'lumen.help.summary.admin-lumen-audiobookshelf-url':
+    'Publik webbadress som öppnas med knapparna Lyssna i Audiobookshelf.',
+  'lumen.help.detail.admin-lumen-audiobookshelf-url':
+    'Lämna fältet tomt för att använda den externa webbadressen som angetts under Administration > Audiobookshelf.',
+  'lumen.help.summary.admin-lumen-kavita-url':
+    'Publik webbadress som öppnas med knapparna Läs i Kavita.',
+  'lumen.help.detail.admin-lumen-kavita-url':
+    'Lämna fältet tomt för att använda den externa webbadressen som sparats på sidan för Kavita-anslutningen.',
+  'lumen.help.summary.admin-lumen-branding-name':
+    'Titel som visas bredvid logotypen och i webbläsarens flikar.',
+  'lumen.help.detail.admin-lumen-branding-name':
+    'Ersätter SeerrNG i Lumens sidhuvuden och sidtitlar. Töm fältet om du bara vill visa logotypen.',
+  'lumen.help.summary.admin-lumen-branding-logo':
+    'Webbadress till en egen logotyp för sidhuvudet eller en uppladdad bild (upp till 2 MB).',
+  'lumen.help.detail.admin-lumen-branding-logo':
+    'Ladda upp en PNG-, JPEG- eller WebP-fil till Lumens skrivbara lagringsutrymme, eller ange en HTTPS-adress eller en monterad fil under /branding/.',
+  'lumen.help.summary.admin-lumen-branding-icon':
+    'Webbadress till en egen flikikon för webbläsaren eller en uppladdad bild (upp till 2 MB).',
+  'lumen.help.detail.admin-lumen-branding-icon':
+    'Kvadratisk ikon i PNG-, JPEG-, WebP- eller SVG-format som används i webbläsarflikarna i hela Lumen.',
+  'lumen.help.summary.admin-lumen-branding-shape':
+    'Mask som formar logotypen i sidhuvudet.',
+  'lumen.help.detail.admin-lumen-branding-shape':
+    'Rundad kvadrat och Cirkel beskär kvadratiska logotyper till märken. Som uppladdad visar genomskinliga eller breda ordmärken utan beskärning.',
+  'lumen.help.summary.admin-lumen-branding-preview':
+    'Förhandsvisning i realtid av hur din logotyp ser ut i navigeringen.',
+  'lumen.help.detail.admin-lumen-branding-preview':
+    'Uppdateras direkt när du ändrar Namn, Logotyp eller Logotypens form, innan du sparar.',
+  'lumen.help.summary.admin-lumen-music-app':
+    'Låt medlemmar öppna låtar och album i den här musikspelaren.',
+  'lumen.help.detail.admin-lumen-music-app':
+    'När en app stängs av visas den inte längre bland medlemmarnas val under Du > Uppspelning. Om alla appar är avstängda döljs knapparna Spela upp och låtarna kan bara förhandslyssnas.',
+  'lumen.help.summary.admin-lumen-music-default':
+    'Standardspelare för medlemmar som inte har valt någon musikspelare.',
+  'lumen.help.detail.admin-lumen-music-default':
+    'Bara appar som är aktiverade ovan kan väljas. Medlemmar som inte valt någon spelare använder automatiskt den här.',
+  'lumen.help.detail.admin-4k-requests':
+    'På gör det möjligt att efterfråga filmer och serier i 4K och följa upp 4K separat i hela instansen. Av döljer 4K-alternativen överallt. En Radarr- eller Sonarr-tjänst för 4K krävs fortfarande.',
+  'lumen.help.detail.admin-partial-requests':
+    'På låter medlemmar välja enskilda säsonger eller avsnitt när de efterfrågar tv-serier. Av innebär att bara hela serier kan efterfrågas.',
+  'lumen.help.detail.admin-special-episodes':
+    'På visar specialavsnitten från säsong 0 i säsongsväljaren för serieförfrågningar. Av döljer säsong 0 i förfrågningar.',
+  'lumen.help.detail.admin-track-episode-availability':
+    'På följer upp om det finns en fil för varje avsnitt i Sonarr och på medieservrarna. Uppföljning i Sonarr kräver TheTVDB som metadatakälla för att avsnittsnumren ska matcha.',
+  'lumen.help.detail.admin-tv-watch-gate-global':
+    'På kräver att alla användare som inte är undantagna ser klart föregående ordinarie säsong innan de kan efterfråga senare säsonger. Av låter enskilda konton be om att omfattas av kravet.',
+  'lumen.help.detail.admin-person-bulk-requests':
+    'På lägger till ett alternativ på skådespelar- och regissörssidor för att efterfråga flera filmer samtidigt. Förfrågningarna skickas i omgångar om 100. Av innebär att filmer måste efterfrågas en i taget.',
+  'lumen.help.summary.admin-quota-type':
+    'Välj vilken mediekategoris standardkvot du vill visa eller spara.',
+  'lumen.help.detail.admin-quota-type':
+    'När du byter kategori visas inställningarna för den nya kategorin. Spara standardkvot sparar bara kvoten för den medietyp som är vald.',
+  'lumen.help.summary.admin-quota-limit':
+    'Högsta antal förfrågningar under perioden (0 = obegränsat).',
+  'lumen.help.detail.admin-quota-limit':
+    'Gäller användare som inte har en egen kvot. Ange 0 för obegränsat antal förfrågningar. Högsta värde är 10 000 för standardkvoten och 100 000 för en enskild användare.',
+  'lumen.help.summary.admin-quota-days':
+    'Rullande period i dagar för förfrågningsgränsen (0 = hela historiken).',
+  'lumen.help.detail.admin-quota-days':
+    'När förfrågningsgränsen är större än 0 räknas alla förfrågningar sedan starten om perioden är 0. Ett positivt värde räknar förfrågningarna under så många dagar bakåt.',
+  'lumen.help.detail.admin-age-gate-default':
+    'På spärrar vuxeninnehåll och titlar över åldersgränsen för konton utan en uttrycklig egen inställning. Av innebär att nya konton som standard inte har några begränsningar. Administratörer är alltid undantagna.',
+  'lumen.help.detail.admin-age-gate-country':
+    'ISO-landskod med två bokstäver (till exempel US, GB eller CA) för det land vars åldersklassningar används vid filtrering för begränsade konton.',
+  'lumen.help.summary.admin-age-gate-movie-max':
+    'Högsta tillåtna åldersklassning för filmer som begränsade konton kan bläddra bland eller efterfråga.',
+  'lumen.help.detail.admin-age-gate-movie-max':
+    'Titlar med högre åldersklassning än den här gränsen eller utan en erkänd klassning i det valda klassningslandet döljs för begränsade konton.',
+  'lumen.help.summary.admin-age-gate-tv-max':
+    'Högsta tillåtna åldersklassning för tv-serier som begränsade konton kan bläddra bland eller efterfråga.',
+  'lumen.help.detail.admin-age-gate-tv-max':
+    'Serier med högre åldersklassning än den här gränsen eller utan klassning i det valda klassningslandet blockeras på servern för begränsade konton.',
+  'lumen.help.detail.admin-include-adult':
+    'På visar TMDB-resultat markerade som vuxeninnehåll i sökresultaten och under Upptäck för användare utan begränsningar. Av döljer sådana resultat i hela instansen.',
+  'lumen.help.detail.admin-category-adult':
+    'Kräver en konfigurerad Whisparr v3-tjänst och uttrycklig behörighet till Vuxeninnehåll för varje användare. Begränsade konton ser aldrig vuxeninnehåll.',
+  'lumen.help.summary.admin-category-sports':
+    'Gör det möjligt att hitta direktsänd sport, använda Tunerrs programguide och skicka förfrågningar via Sportarr.',
+  'lumen.help.detail.admin-category-sports':
+    'Visar avsnittet Sport i navigeringen och aktiverar sportförfrågningar via Sportarr/Tunerr.',
+  'lumen.help.summary.managed-user-age-gate':
+    'Åsidosätt instansens åldersbegränsning för det här kontot.',
+  'lumen.help.detail.managed-user-age-gate':
+    'Använd serverns standard följer Administration > Åldersgräns. Begränsad spärrar innehåll för äldre tittare och vuxeninnehåll. Obegränsad ger tillgång till hela katalogen (med förbehåll för behörigheten Vuxeninnehåll).',
+  'lumen.help.summary.managed-user-indexer-details':
+    'Styr om användaren ser namnen på Prowlarr-indexerare i sökresultaten.',
+  'lumen.help.detail.managed-user-indexer-details':
+    'Kräver att indexerarinformation är aktiverad globalt i Prowlarr-inställningarna. Valet sparas direkt.',
+  'lumen.help.summary.managed-user-request-dest':
+    'Begränsa vilka Radarr- eller Sonarr-tjänster som tar emot användarens förfrågningar.',
+  'lumen.help.detail.managed-user-request-dest':
+    'Välj ett eller flera mål, eller lämna valet tomt för att använda serverns standardval och åsidosättningsregler.',
+  'lumen.help.summary.managed-user-quota-limit':
+    'Högsta antal förfrågningar för användaren i den här kategorin (tomt = serverns standard).',
+  'lumen.help.detail.managed-user-quota-limit':
+    'Lämna både Gräns och Dagar tomma för att ärva instansens standardvärden från Förfrågningsgränser. Ange 0 som gräns för obegränsat antal förfrågningar.',
+  'lumen.help.summary.managed-user-quota-days':
+    'Antal dagar i den rullande perioden för användarens kvot (0 = hela tiden).',
+  'lumen.help.detail.managed-user-quota-days':
+    'Om du åsidosätter standardvärdet måste du också ange en förfrågningsgräns. Lämna båda fälten tomma för att använda serverns standardkvot.',
+  'lumen.help.detail.admin-csrf-protection':
+    'När skyddet är på blockeras begäranden från andra webbplatser som ändrar tillstånd, med hjälp av CSRF-token. HTTPS krävs för att kakor ska skickas korrekt. Om skyddet stängs av försämras skyddet mot CSRF.',
+  'lumen.help.detail.admin-force-ipv4':
+    'När inställningen är på provas IPv4-adresser före IPv6-adresser vid utgående anrop. Det är användbart när Docker-containrar saknar fungerande IPv6-routning.',
+  'lumen.help.detail.admin-trust-proxy':
+    'När inställningen är på hämtas klientens IP-adress från X-Forwarded-*-huvudena från en enda betrodd omvänd proxy. Låt inställningen vara av om tjänsten är direkt åtkomlig utan proxy.',
+  'lumen.help.detail.admin-restrict-admin-signin':
+    'När inställningen är på blockeras administratörsinloggningar från nätverk som inte finns i Tillåtna administratörsnätverk. Om tjänsten ligger bakom en omvänd proxy ska du aktivera Lita på omvänd proxy och rensa X-Forwarded-For från obetrodda värden.',
+  'lumen.help.detail.admin-allowed-admin-networks':
+    'Upp till 100 IPv4- eller IPv6-adresser eller CIDR-intervall (ett per rad) som administratörer får logga in från när nätverksbegränsningen är aktiverad.',
+  'lumen.help.detail.admin-dns-cache-settings':
+    'När inställningen är på cachelagras DNS-uppslag i minnet enligt lägsta och högsta TTL nedan. Stäng av vid felsökning av inaktuella eller föränderliga IP-adresser i det lokala nätverket.',
+  'lumen.help.detail.admin-api-timeout':
+    'Antal sekunder som SeerrNG väntar på svar från externa API:er innan anropet avbryts (0 inaktiverar tidsgränsen). Ett för lågt värde kan leda till sporadiska fel när metadata hämtas.',
+  'lumen.help.detail.admin-outbound-proxy':
+    'När inställningen är på går alla utgående HTTP- och HTTPS-anrop från SeerrNG via den angivna proxyvärden och porten. Proxyn hanterar inte inkommande HTTPS-trafik.',
+  'lumen.help.detail.admin-proxy-password':
+    'Valfritt lösenord för utgående HTTP- eller HTTPS-proxyer med autentisering. Lämna fältet tomt efter att du har sparat för att behålla det sparade lösenordet.',
+  'lumen.help.detail.admin-proxy-bypass':
+    'Kommaseparerade värdnamn eller underdomäner med jokertecken (till exempel *.local) som nås direkt utan den utgående proxyn.',
+  'lumen.help.detail.admin-https-tls':
+    'Av använder endast HTTP. Självsignerat skapar ett lokalt certifikat för HTTPS-porten. Eget certifikat använder de angivna sökvägarna till certifikatet och nyckeln i PEM-format. Ändringar av lyssnaren kräver omstart.',
+  'lumen.help.summary.network-dns-min-ttl':
+    'Kortaste tid i sekunder som en DNS-post cachelagras (om inte DNS anger en längre tid).',
+  'lumen.help.detail.network-dns-min-ttl':
+    'Valfri minimitid i sekunder för DNS-poster i minnescachen. Ange 0 eller lämna fältet tomt för att använda standardhanteringen av TTL.',
+  'lumen.help.summary.network-dns-max-ttl':
+    'Längsta tid i sekunder som ett DNS-svar cachelagras.',
+  'lumen.help.detail.network-dns-max-ttl':
+    'Begränsar hur länge DNS-svar cachelagras innan ett nytt uppslag krävs. Användbart när IP-adresser i det lokala nätverket eller i containrar ändras.',
+  'lumen.help.summary.network-proxy-host':
+    'Värdnamn eller IP-adress för den utgående HTTP- eller HTTPS-proxyn.',
+  'lumen.help.detail.network-proxy-host':
+    'Krävs när Utgående proxy är aktiverad. Ange inte http:// såvida inte proxykonfigurationen förväntar sig enbart ett värdnamn eller en IP-adress.',
+  'lumen.help.summary.network-proxy-port':
+    'TCP-port för den utgående proxyservern.',
+  'lumen.help.detail.network-proxy-port':
+    'Vanliga proxyportar är 8080, 3128 och 8888.',
+  'lumen.help.summary.network-proxy-ssl':
+    'Anslut till själva proxyservern via TLS/HTTPS.',
+  'lumen.help.detail.network-proxy-ssl':
+    'Aktivera bara om proxyn tar emot krypterade TLS-anslutningar direkt.',
+  'lumen.help.summary.network-proxy-user':
+    'Användarnamn för utgående proxyer med autentisering.',
+  'lumen.help.detail.network-proxy-user':
+    'Valfritt om inte proxyn kräver Basic-autentisering.',
+  'lumen.help.summary.network-proxy-clear-password':
+    'Ta bort det sparade lösenordet för den utgående proxyn när du sparar.',
+  'lumen.help.detail.network-proxy-clear-password':
+    'Markera rutan och spara för att ta bort det sparade proxylösenordet. Lösenordsfältet är inaktiverat så länge rutan är markerad.',
+  'lumen.help.summary.network-proxy-bypass-local':
+    'Använd inte den utgående proxyn för loopback-adresser eller privata adresser i det lokala nätverket.',
+  'lumen.help.detail.network-proxy-bypass-local':
+    'Låter anrop till Radarr, Sonarr, Plex och Prowlarr gå direkt via det lokala Docker-nätverket, det lokala nätverket eller loopback.',
+  'lumen.help.summary.network-tls-port':
+    'TCP-port som SeerrNG:s inbyggda HTTPS-lyssnare använder.',
+  'lumen.help.detail.network-tls-port':
+    'Måste skilja sig från HTTP-porten (standard: 5056). Om du ändrar porten måste du starta om SeerrNG.',
+  'lumen.help.summary.network-tls-hostnames':
+    'Värdnamn och IP-adresser som anges i det självsignerade certifikatets SAN-fält.',
+  'lumen.help.detail.network-tls-hostnames':
+    'Kommaseparerade DNS-namn och IP-adresser (standard: localhost,127.0.0.1,::1) som webbläsare godtar när de verifierar det genererade certifikatet.',
+  'lumen.help.summary.network-tls-cert-file':
+    'Sökväg till PEM-certifikatfilen som SeerrNG-processen ser den.',
+  'lumen.help.detail.network-tls-cert-file':
+    'Filen måste kunna läsas av SeerrNG-containern eller SeerrNG-processen när Inbyggd HTTPS är inställt på Eget certifikat.',
+  'lumen.help.summary.network-tls-key-file':
+    'Sökväg till den okrypterade privata nyckeln som SeerrNG-processen ser den.',
+  'lumen.help.detail.network-tls-key-file':
+    'Nyckeln måste höra till certifikatet i Certifikatfil och får bara kunna läsas av SeerrNG-användaren.',
+  'lumen.help.summary.network-tls-ca-file':
+    'Valfri sökväg till en PEM-fil med kedjan av mellanliggande CA-certifikat.',
+  'lumen.help.detail.network-tls-ca-file':
+    'Behövs bara om klienterna kräver att mellanliggande certifikat skickas med ditt eget certifikat.',
+  'lumen.help.summary.network-tls-cert-notice':
+    'Visa certifikatets SHA-256-fingeravtryck på inloggningssidorna.',
+  'lumen.help.detail.network-tls-cert-notice':
+    'Hjälper hushållets medlemmar att kontrollera fingeravtrycket för ett självsignerat certifikat eller ett certifikat från en privat CA vid inloggning.',
+  'lumen.help.summary.network-tls-redirect-http':
+    'Omdirigera okrypterad HTTP-trafik automatiskt till HTTPS-porten.',
+  'lumen.help.detail.network-tls-redirect-http':
+    'Spara och testa HTTPS innan du aktiverar omdirigeringen. Om HTTPS inte fungerar kan webbläsaren annars förlora åtkomsten till gränssnittet.',
+  'lumen.help.summary.network-tls-allow-http-auth':
+    'Tillåt att webbläsaren skickar inloggningskakor över okrypterad HTTP.',
+  'lumen.help.detail.network-tls-allow-http-auth':
+    'Det är säkrare att låta inställningen vara avstängd. Aktivera den bara på isolerade lokala nätverk där klienterna inte kan verifiera TLS, eftersom sessionskakor som skickas över HTTP kan fångas upp.',
+  'lumen.help.summary.network-tls-http-ack':
+    'Bekräfta att du accepterar risken med att skicka inloggningskakor över okrypterad HTTP.',
+  'lumen.help.detail.network-tls-http-ack':
+    'Krävs när Tillåt inloggade webbläsarsessioner över HTTP är aktiverat och Inbyggd HTTPS är avstängt.',
+  'lumen.help.summary.connection-host-name':
+    'Kort, lättbegripligt namn i listrutorna för tjänsternas värdar.',
+  'lumen.help.detail.connection-host-name':
+    'Välj ett namn som är lätt att känna igen, till exempel Unraid Box eller Docker Host (högst 64 tecken och högst 16 sparade värdar).',
+  'lumen.help.summary.connection-host-address':
+    'Värdnamn eller IP-adress utan protokoll eller port.',
+  'lumen.help.detail.connection-host-address':
+    'Ange bara värdnamnet eller IP-adressen (t.ex. 192.168.1.20 eller media-server). När du väljer en sparad värd fylls fältet Värdnamn i i tjänsteformulären.',
+  'lumen.help.summary.saved-connection-host':
+    'Fyll i fältet Värdnamn automatiskt från listan Anslutningsvärdar.',
+  'lumen.help.detail.saved-connection-host':
+    'När du väljer en sparad värd kopieras dess värdnamn till formuläret nedan. Hantera sparade värdar på /admin/connection-hosts.',
+  'lumen.help.summary.discovery-trakt-client-id':
+    'Klient-ID för Trakt API-appen som används för att länka bevakningslistan och visningshistoriken.',
+  'lumen.help.detail.discovery-trakt-client-id':
+    'Registrera en app på trakt.tv/oauth/applications så att användarna kan ansluta Trakt under Länkade konton.',
+  'lumen.help.summary.discovery-anilist-client-id':
+    'OAuth-klient-ID för AniList, för synkronisering av animelistor.',
+  'lumen.help.detail.discovery-anilist-client-id':
+    'Skapa en OAuth-klient i AniLists utvecklarinställningar så att användarna kan ge AniList åtkomst under Länkade konton.',
+  'lumen.help.summary.discovery-anilist-client-secret':
+    'OAuth-klienthemlighet för AniList (döljs när den har sparats).',
+  'lumen.help.detail.discovery-anilist-client-secret':
+    'Krävs tillsammans med klient-ID:t för AniLists OAuth-tokenutbyte. Lämna fältet tomt efter att du har sparat för att behålla det sparade värdet.',
+  'lumen.help.summary.discovery-simkl-client-id':
+    'Klient-ID för Simkls API, för visningsspårning via PIN-kod.',
+  'lumen.help.detail.discovery-simkl-client-id':
+    'Skapa en app på simkl.com/settings/developer så att användarna kan länka sina Simkl-konton med en PIN-kod.',
+  'lumen.help.summary.discovery-mdblist-api-key':
+    'Serverns API-nyckel för MDBList, för utvalda betyg och kompletterande listinformation.',
+  'lumen.help.detail.discovery-mdblist-api-key':
+    'Skapa en API-nyckel i kontoinställningarna för MDBList. Lämna fältet tomt efter att du har sparat för att behålla nyckeln.',
+  'lumen.help.summary.discovery-region-discover':
+    'Standardfilter för land på raderna i Upptäck, om användaren inte väljer något annat.',
+  'lumen.help.detail.discovery-region-discover':
+    'Behåll Alla regioner för att inte begränsa resultaten i Upptäck efter utgivningsland.',
+  'lumen.help.summary.discovery-region-streaming':
+    'Standardland för visningstjänster och tillgänglighet för streaming.',
+  'lumen.help.detail.discovery-region-streaming':
+    'Avgör vilka streamingkataloger som kontrolleras för tillgänglighet och användarnas abonnemang, om användaren inte väljer något annat.',
+  'lumen.help.summary.discovery-language-discover':
+    'Standardfilter i Upptäck för vilket språk som talas i originalversionen.',
+  'lumen.help.detail.discovery-language-discover':
+    'Behåll Alla språk för att visa titlar på alla originalspråk.',
+  'lumen.help.summary.discovery-language-blocklist':
+    'Språk som används när taggar och genrer kontrolleras för automatisk blocklistning.',
+  'lumen.help.detail.discovery-language-blocklist':
+    'Påverkas inte av språkinställningen för Upptäck. Styr vilka namn på TMDB-taggar och -genrer och vilka sökresultat som blocklistans jobb utvärderar.',
+  'lumen.help.summary.discovery-hide-available':
+    'Dölj titlar som redan finns i biblioteken från raderna på Upptäck.',
+  'lumen.help.detail.discovery-hide-available':
+    'Gäller alla rader på Upptäck för hela instansen. Sökresultaten visar fortfarande tillgängliga titlar.',
+  'lumen.help.summary.discovery-hide-blocklisted':
+    'Dölj blockerade titlar på Upptäck för användare som hanterar blocklistan.',
+  'lumen.help.detail.discovery-hide-blocklisted':
+    'När inställningen är av kan användare med behörigheten Hantera blocklistan fortfarande se blockerade titlar på Upptäck.',
+  'lumen.help.summary.discovery-blocklist-keywords':
+    'Kommaseparerade TMDB-nyckelords-ID:n som schemalagda jobb automatiskt lägger till i blocklistan.',
+  'lumen.help.detail.discovery-blocklist-keywords':
+    'Högst 100 numeriska TMDB-nyckelords-ID:n. Använd Sök nyckelord nedan för att slå upp ID:n efter namn.',
+  'lumen.help.summary.discovery-blocklist-pages':
+    'Antal sidor med TMDB-resultat (0–250) som genomsöks per tagg eller genre.',
+  'lumen.help.detail.discovery-blocklist-pages':
+    'Ett högre värde gör att jobbet Bearbeta blocklistans regler kan blockera titlar längre ner i katalogen, men kräver fler API-anrop (standard: 50).',
+  'lumen.help.summary.streaming-policy-enabled':
+    'Använd streamingabonnemang för att automatiskt godkänna, hålla kvar för godkännande eller avslå förfrågningar.',
+  'lumen.help.detail.streaming-policy-enabled':
+    'När inställningen är av visas användarnas streamingabonnemang bara som information. De blockerar eller ändrar inga förfrågningar.',
+  'lumen.help.summary.streaming-policy-when':
+    'Villkor som kontrolleras mot de abonnemang som användaren har sparat.',
+  'lumen.help.detail.streaming-policy-when':
+    'Åtgärden för förfrågningar nedan utförs när filmen eller serien som efterfrågas uppfyller villkoret Tillgänglig eller Inte tillgänglig på de tjänster användaren har valt.',
+  'lumen.help.summary.streaming-policy-action':
+    'Åtgärd som utförs när streamingvillkoret är uppfyllt.',
+  'lumen.help.detail.streaming-policy-action':
+    'Avslå stoppar förfrågan och visar ditt meddelande. Kräv godkännande låter den vänta på godkännande. Godkänn godkänner den automatiskt.',
+  'lumen.help.summary.streaming-policy-rejection':
+    'Meddelande som visas för användare när regeln leder till att en förfrågan avslås.',
+  'lumen.help.detail.streaming-policy-rejection':
+    'Förklaring i oformaterad text (högst 1 000 tecken) som berättar för medlemmarna varför förfrågan avslogs.',
+  'lumen.help.summary.streaming-policy-override':
+    'Låt enskilda användare eller de som hanterar förfrågningar göra undantag från regeln.',
+  'lumen.help.detail.streaming-policy-override':
+    'När inställningen är på kan förfrågningar som omfattas av undantaget gå igenom även om streamingregeln annars skulle avslå dem.',
+  'lumen.help.summary.identity-pack-ack':
+    'Bekräfta att de delade matchningarna ska publiceras för alla användare på den här servern.',
+  'lumen.help.detail.identity-pack-ack':
+    'Bekräftelsen krävs eftersom delade paket börjar gälla för alla användare direkt. Personliga titelmatchningar har fortfarande företräde.',
+  'lumen.help.summary.metadata-tv-provider':
+    'Huvudkälla för metadata om tv-serier och deras säsonger.',
+  'lumen.help.detail.metadata-tv-provider':
+    'TMDB använder The Movie Database. TheTVDB krävs om du aktiverar uppföljning av tillgänglighet per avsnitt med Sonarr. Testa efter ändringen.',
+  'lumen.help.summary.metadata-anime-provider':
+    'Huvudkälla för metadata om animeserier och deras avsnitt.',
+  'lumen.help.detail.metadata-anime-provider':
+    'Välj TMDB eller TheTVDB för numrering av säsonger och avsnitt i anime.',
+  'lumen.help.summary.metadata-caa-concurrent':
+    'Högsta antal samtidiga anrop till Cover Art Archive (1–5).',
+  'lumen.help.detail.metadata-caa-concurrent':
+    'Välj ett lågt värde (1–2) för att undvika att MusicBrainz eller Cover Art Archive begränsar anropen.',
+  'lumen.help.summary.metadata-caa-rps':
+    'Totalt antal anrop till Cover Art Archive som tillåts per sekund (1–50).',
+  'lumen.help.detail.metadata-caa-rps':
+    'Varje verifierat omdirigeringssteg till Internet Archives servrar räknas med.',
+  'lumen.help.detail.admin-metadata-books':
+    'Kommaseparerade ISO-koder på tre bokstäver (till exempel eng, fre, ger; högst 50). Lämna tomt för att tillåta alla språk.',
+  'lumen.help.summary.metadata-cred-comicvine':
+    'Kostnadsfri API-nyckel för ComicVine som gör det möjligt att upptäcka och söka efter tecknade serier.',
+  'lumen.help.detail.metadata-cred-comicvine':
+    'Registrera dig på comicvine.gamespot.com/api. Lämna fältet tomt efter att du har sparat för att behålla den sparade nyckeln.',
+  'lumen.help.summary.metadata-cred-metron':
+    'Valfri Metron-token som används som reserv vid matchning av tecknade serier.',
+  'lumen.help.detail.metadata-cred-metron':
+    'Metron används när sökningen i ComicVine inte ger någon träff. Kräver ett Metron-konto.',
+  'lumen.help.summary.metadata-cred-google-books':
+    'API-nyckel för Google Books för sökning bland offentligt tillgängliga tidskrifter och böcker.',
+  'lumen.help.detail.metadata-cred-google-books':
+    'Skapa en Books API-nyckel i Google Cloud Console och använd den tillsammans med LazyLibrarian för att upptäcka tidskrifter.',
+  'lumen.help.summary.metadata-cred-youtube':
+    'API-nyckel för Google YouTube Data API v3 för import av offentliga spellistor från YouTube.',
+  'lumen.help.detail.metadata-cred-youtube':
+    'Krävs för att identifiera spåren i YouTube-spellistor, men inte för att enbart länka till trailrar.',
+  'lumen.help.summary.metadata-cred-remove':
+    'Markera rutan och spara för att ta bort den sparade inloggningsuppgiften för metadatakällan.',
+  'lumen.help.detail.metadata-cred-remove':
+    'När rutan är markerad går det inte att ange en ny nyckel. Den sparade hemligheten tas bort när du sparar.',
+  'lumen.help.detail.admin-swipe':
+    'När inställningen är på visas rekommendationskorten i Svep via Lumens navigering. När den är av döljs Svep för alla medlemmar.',
+  'lumen.help.summary.ai-swipe-provider':
+    'AI-tjänst som rangordnar kort i Svep och förklarar urvalet.',
+  'lumen.help.detail.ai-swipe-provider':
+    'Av visar titlarna i katalogordning utan externa AI-anrop. Med Anthropic eller OpenAI-kompatibla servrar skickas titlar, smakanteckningar och svephistorik för att ordna kortlekarna.',
+  'lumen.help.summary.ai-swipe-model':
+    'Modell-ID som AI-leverantören förväntar sig.',
+  'lumen.help.detail.ai-swipe-model':
+    'När du väljer Anthropic fylls standardmodellen från Claude i automatiskt och ersätter eventuell tidigare angiven modell. För Ollama eller LM Studio anger du taggen för modellen du har hämtat.',
+  'lumen.help.summary.ai-swipe-base-url':
+    'Bas-URL för API:et hos OpenAI eller en kompatibel lokal server.',
+  'lumen.help.detail.ai-swipe-base-url':
+    'Exempel: https://api.openai.com/v1 eller http://ollama:11434/v1. Används inte med Anthropic.',
+  'lumen.help.summary.ai-swipe-effort':
+    'Anger vilken nivå av resonemang AI-modellen ska använda.',
+  'lumen.help.detail.ai-swipe-effort':
+    'En högre nivå kan ge bättre rekommendationer, men ökar svarstiden och tokenkostnaden per kortlek i Svep.',
+  'lumen.help.summary.ai-swipe-api-key':
+    'Hemlig API-nyckel för Anthropic eller externa OpenAI-leverantörer.',
+  'lumen.help.detail.ai-swipe-api-key':
+    'Valfritt för lokala servrar (som Ollama) som inte kräver autentisering. När nyckeln har sparats kan du lämna fältet tomt för att behålla den.',
+  'lumen.help.summary.ai-swipe-clear-key':
+    'Ta bort den sparade API-nyckeln för AI i Upptäck när du sparar.',
+  'lumen.help.detail.ai-swipe-clear-key':
+    'Tar bort nyckeln från serverkonfigurationen. Om du ställer in AI-leverantör på Av behålls den sparade nyckeln så länge den här rutan inte är markerad.',
+  'lumen.help.detail.admin-recognition':
+    'Med På kan användare dela skärmbilder, webbadresser och ISBN för att hitta och efterfråga titlar. Av inaktiverar titelidentifieringen i Dela för att efterfråga.',
+  'lumen.help.summary.recognition-local-ocr':
+    'Extrahera text från uppladdade skärmbilder lokalt med Tesseract.',
+  'lumen.help.detail.recognition-local-ocr':
+    'När funktionen är på körs textigenkänningen på SeerrNG-servern utan att bilder skickas till någon extern AI-tjänst.',
+  'lumen.help.summary.recognition-vision-provider':
+    'Valfri extern AI-modell för bildanalys av svårlästa skärmbilder.',
+  'lumen.help.detail.recognition-vision-provider':
+    'Av använder bara lokal textigenkänning. Viktigt: Om du byter leverantör för bildanalys avmarkeras samtycket till att skicka uppladdade bilder automatiskt tills du bekräftar det på nytt.',
+  'lumen.help.summary.recognition-vision-base-url':
+    'Bas-URL för en OpenAI-kompatibel bildanalysserver.',
+  'lumen.help.detail.recognition-vision-base-url':
+    'Viktigt: Om du ändrar bas-URL:en återkallas samtycket till att skicka uppladdade bilder automatiskt. Du måste uttryckligen godkänna den nya adressen.',
+  'lumen.help.summary.recognition-vision-model':
+    'ID för en modell med stöd för bildanalys (till exempel claude-sonnet eller gpt-4o).',
+  'lumen.help.detail.recognition-vision-model':
+    'Modellen måste kunna ta emot bilder hos den valda leverantören.',
+  'lumen.help.summary.recognition-vision-api-key':
+    'Hemlig API-nyckel för leverantören av bildanalys.',
+  'lumen.help.detail.recognition-vision-api-key':
+    'Nyckeln lagras säkert på servern och visas inte igen efter att den har sparats.',
+  'lumen.help.summary.recognition-vision-clear-key':
+    'Ta bort den sparade API-nyckeln för bildanalys när du sparar.',
+  'lumen.help.detail.recognition-vision-clear-key':
+    'Tar bort den lagrade API-nyckeln för bildanalys när ändringarna sparas.',
+  'lumen.help.summary.recognition-external-consent':
+    'Uttryckligt samtycke krävs innan användarnas bilder skickas till AI.',
+  'lumen.help.detail.recognition-external-consent':
+    'Uppladdade skärmbilder stannar lokalt om rutan inte är markerad. Rutan avmarkeras automatiskt om du ändrar leverantören för bildanalys eller bas-URL:en.',
+  'lumen.help.summary.recognition-max-image':
+    'Högsta uppladdningsstorlek per skärmbild i MiB (0,0625–20 MiB).',
+  'lumen.help.detail.recognition-max-image':
+    'En högre gräns gör det möjligt att ladda upp okomprimerade skärmbilder, men kräver mer minne vid uppladdning. Standardgränsen är 6 MiB.',
+  'lumen.help.summary.override-service':
+    'Den *arr-tjänst som den här åsidosättningsregeln gäller för.',
+  'lumen.help.detail.override-service':
+    'När du byter tjänstetyp tas inkompatibla villkor bort och kvalitetsprofiler, rotmappar och taggar hämtas för den valda tjänsten.',
+  'lumen.help.summary.override-condition':
+    'Valfritt filter. Alla ifyllda villkor måste uppfyllas.',
+  'lumen.help.detail.override-condition':
+    'Ange numeriska ID:n eller koder separerade med kommatecken, eller använd Sök villkor efter namn nedan för att markera eller avmarkera värden automatiskt.',
+  'lumen.help.summary.override-setting':
+    'Värde som används för matchande förfrågningar i stället för tjänstens standardvärde.',
+  'lumen.help.detail.override-setting':
+    'Åsidosätter måltjänstens standardprofil, rotmapp eller taggar när alla regelns villkor uppfylls.',
+  'lumen.help.summary.override-tag':
+    'Lägg automatiskt till den här taggen för matchande förfrågningar.',
+  'lumen.help.detail.override-tag':
+    'Lägger till eller tar bort tjänstens tagg-ID i regelns lista över åsidosatta tagg-ID:n.',
+  'lumen.help.summary.notify-enabled':
+    'Slå på eller av den här aviseringskanalen för hela servern.',
+  'lumen.help.detail.notify-enabled':
+    'När kanalen är avstängd skickas inga aviseringar via den, och användarnas individuella inställningar för kanalen döljs där det är tillämpligt.',
+  'lumen.help.summary.notify-embed-poster':
+    'Bädda in medieaffischer i aviseringar som stöder det.',
+  'lumen.help.detail.notify-embed-poster':
+    'När inställningen är av skickas endast text. Vissa kanaler, som Apprise, bäddar inte in affischer.',
+  'lumen.help.summary.notify-field-default':
+    'Kanalunik inställning för anslutningen eller meddelandet.',
+  'lumen.help.detail.notify-field-default':
+    'Sparade hemligheter (SMTP-värd, SMTP-användarnamn, token och signeringshemligheter) visas som tomma fält när sidan läses in på nytt. Använd Rensa för att ta bort ett sparat värde.',
+  'lumen.help.summary.notify-email-encryption':
+    'TLS-läge för anslutningen till SMTP-servern.',
+  'lumen.help.detail.notify-email-encryption':
+    'Automatiskt använder STARTTLS om servern erbjuder det. Implicit TLS använder SMTPS (port 465). Kräv STARTTLS avbryter om anslutningen inte kan krypteras. Ingen använder okrypterad SMTP.',
+  'lumen.help.summary.notify-email-switch':
+    'Valfria inställningar för formatering och leverans av serverns e-post.',
+  'lumen.help.detail.notify-email-switch':
+    'Kräv e-postadress kräver att mottagarna har en giltig adress. Tillåt självsignerade certifikat godkänner privata SMTP-certifikat. Offentlig logotyp döljer instansens namn.',
+  'lumen.help.summary.notify-webhook-variables':
+    'Ersätt {placeholders} i webhook-URL:ens sökväg eller frågesträng.',
+  'lumen.help.detail.notify-webhook-variables':
+    'När inställningen är på kan du använda mallvariabler både i webhook-URL:en och i JSON-innehållet.',
+  'lumen.help.summary.notify-discord-mentions':
+    'Nämn Discord-användare och aviseringsrollen vid valda händelser.',
+  'lumen.help.detail.notify-discord-mentions':
+    'Av skickar meddelanden utan @-omnämnanden. På nämner aviseringsrollen och användarna utifrån deras angivna Discord-ID:n.',
+  'lumen.help.summary.notify-discord-user-locale':
+    'Skicka om möjligt aviseringar på varje mottagares visningsspråk.',
+  'lumen.help.detail.notify-discord-user-locale':
+    'Kanalens språk används om användaren inte har valt ett eget språk.',
+  'lumen.help.summary.notify-slack-actions':
+    'Lägg till interaktiva knappar för att godkänna och avslå i Slack-aviseringar.',
+  'lumen.help.detail.notify-slack-actions':
+    'Kräver Slack-appens arbetsyte-ID, en signeringshemlighet och kopplingar mellan Slack- och SeerrNG-användare nedan.',
+  'lumen.help.summary.notify-auth-mode':
+    'Autentiseringsmetod för utskick till den här servern.',
+  'lumen.help.detail.notify-auth-mode':
+    'Ingen skickar förfrågningar utan autentisering. Användarnamn och lösenord använder grundläggande HTTP-autentisering. Åtkomsttoken använder en Bearer-token.',
+  'lumen.help.summary.notify-ntfy-priority':
+    'Prioritet för ntfy-aviseringar (från 1 Lägsta till 5 Brådskande).',
+  'lumen.help.detail.notify-ntfy-priority':
+    'Styr ljud och vibration på telefonen samt aviseringsbannerns prioritet i ntfy-appen (standard: 3).',
+  'lumen.help.summary.notify-telegram-silent':
+    'Skicka meddelanden till grupper eller kanaler utan aviseringsljud.',
+  'lumen.help.detail.notify-telegram-silent':
+    'Motsvarar Telegrams flagga disable_notification för serveraviseringar.',
+  'lumen.help.summary.notify-pushover-sound':
+    'Standardljud för serveraviseringar via Pushover.',
+  'lumen.help.detail.notify-pushover-sound':
+    'Fylls i när en giltig API-token för Pushover-appen har sparats.',
+  'lumen.help.summary.servarr-backend':
+    'Serverprogramvara som hanterar förfrågningar om böcker och ljudböcker.',
+  'lumen.help.detail.servarr-backend':
+    'Kan inte ändras för en befintlig tjänst. Ta bort tjänsten och lägg till den igen för att byta serverprogramvara. Standardporten är 8787 för ChaptarrNG och Bindery, eller 3000 för BookOrbit.',
+  'lumen.help.summary.servarr-book-format':
+    'Välj om tjänsten ska hantera e-böcker, ljudböcker eller båda.',
+  'lumen.help.detail.servarr-book-format':
+    'ChaptarrNG och Readarr kräver separata anslutningar för e-böcker och ljudböcker. Bindery och BookOrbit stöder båda formaten. Om du byter format nollställs valet av profil och mapp.',
+  'lumen.help.summary.servarr-bookorbit-user':
+    'Valfritt användarnamn för inloggning med användaruppgifter i BookOrbit.',
+  'lumen.help.detail.servarr-bookorbit-user':
+    'Lämna tomt om du använder en API-nyckel för BookOrbit i stället för användarnamn och lösenord.',
+  'lumen.help.summary.servarr-conn-name':
+    'Visningsnamn i SeerrNG:s loggar och i tjänsteväljaren för förfrågningar.',
+  'lumen.help.detail.servarr-conn-name':
+    'Visas för behöriga användare som gör en förfrågan när flera tjänster finns för samma medietyp.',
+  'lumen.help.summary.servarr-conn-hostname':
+    'Värdnamn eller IP-adress (utan http:// eller portnummer).',
+  'lumen.help.detail.servarr-conn-hostname':
+    'Du kan också välja en sparad anslutningsvärd ovan för att fylla i fältet.',
+  'lumen.help.summary.servarr-conn-port': 'TCP-porten som tjänsten lyssnar på.',
+  'lumen.help.detail.servarr-conn-port':
+    'Standardportar: Radarr 7878, Sonarr 8989, Lidarr 8686, Readarr 8787, BookOrbit 3000, Mylar 8090, Kapowarr 5656.',
+  'lumen.help.summary.servarr-conn-base-url':
+    'Valfri bassökväg i URL:en om tjänsten ligger på en undersökväg bakom en omvänd proxy.',
+  'lumen.help.detail.servarr-conn-base-url':
+    'Till exempel /radarr eller /sonarr. Lämna tomt om tjänsten ligger på rotsökvägen /.',
+  'lumen.help.summary.servarr-conn-external-url':
+    'Valfri webbadress för administratörens länkar av typen Öppna i tjänsten.',
+  'lumen.help.detail.servarr-conn-external-url':
+    'Används bara för klickbara länkar. API-trafiken använder fortfarande värdnamn, port och bassökväg.',
+  'lumen.help.summary.servarr-conn-api-key':
+    'API-nyckel (eller lösenord eller nyckel för BookOrbit) från tjänstens inställningar.',
+  'lumen.help.detail.servarr-conn-api-key':
+    'Krävs för att testa och spara anslutningar. När nyckeln har sparats kan du behålla den genom att lämna fältet tomt eller låta platshållaren ”Sparad nyckel” stå kvar.',
+  'lumen.help.summary.servarr-root-folder':
+    'Sökväg till mappen i tjänstens filsystem där nedladdningar sparas.',
+  'lumen.help.detail.servarr-root-folder':
+    'Obligatoriskt för Kapowarr, valfritt för Mylar.',
+  'lumen.help.summary.servarr-use-ssl':
+    'Anslut till tjänsten via HTTPS i stället för HTTP.',
+  'lumen.help.detail.servarr-use-ssl':
+    'Aktivera bara om tjänsten använder TLS/HTTPS direkt på den angivna porten.',
+  'lumen.help.summary.servarr-default':
+    'Använd som standarddestination för förfrågningar om den här medietypen.',
+  'lumen.help.detail.servarr-default':
+    'Förfrågningar skickas hit automatiskt om inte användaren väljer en annan destination eller en regel för förfrågningar åsidosätter standardvalet.',
+  'lumen.help.summary.servarr-4k':
+    'Använd den här instansen enbart för förfrågningar om 4K/2160p.',
+  'lumen.help.detail.servarr-4k':
+    'Skickar bara 4K-förfrågningar hit. Det aktiverar inte 4K för hela appen. Det gör du under Regler och standardinställningar för förfrågningar.',
+  'lumen.help.summary.servarr-sync':
+    'Synka tillgängligheten för biblioteket och förfrågningarna med den här tjänsten.',
+  'lumen.help.detail.servarr-sync':
+    'Håll tillgängligheten synkad / Aktivera biblioteksskanning kontrollerar regelbundet tjänsten och uppdaterar titlarnas tillgänglighet i SeerrNG.',
+  'lumen.help.summary.servarr-search':
+    'Styr om en sökning i indexerare startar automatiskt direkt efter godkännande.',
+  'lumen.help.detail.servarr-search':
+    'Hoppa över automatisk sökning gör att *arr inte söker efter godkända titlar. För insamlingstjänster startar Sök vid godkännande en sökning direkt när förfrågan godkänns.',
+  'lumen.help.summary.servarr-tag-requests':
+    'Skapa och lägg automatiskt till taggar för den som skickade förfrågan på titlar som skickas till tjänsten.',
+  'lumen.help.detail.servarr-tag-requests':
+    'Taggar nya poster i Radarr/Sonarr/Lidarr/Whisparr med användarnamn och användar-ID för den som skickade förfrågan.',
+  'lumen.help.summary.servarr-anime-only':
+    'Visa knappen för den här destinationen bara på animetitlar.',
+  'lumen.help.detail.servarr-anime-only':
+    'Praktiskt om du vill skicka animefilmer eller animeserier till en separat instans.',
+  'lumen.help.summary.servarr-sonarr-option':
+    'Standardinställningar i Sonarr för serier som efterfrågas.',
+  'lumen.help.detail.servarr-sonarr-option':
+    'Anger serietyp, serietyp för anime, säsongsordning (officiell eller automatisk) och bevakningsläge när nya serier skickas till Sonarr.',
+  'lumen.help.summary.servarr-season-folders':
+    'Sortera nedladdade serieavsnitt i undermappar per säsong.',
+  'lumen.help.detail.servarr-season-folders':
+    'Motsvarar inställningen Säsongsmappar i Sonarr när en serie skapas.',
+  'lumen.help.summary.servarr-min-availability':
+    'Det tidigaste utgivningsstadiet då Radarr kan hämta en film.',
+  'lumen.help.detail.servarr-min-availability':
+    'Utgiven väntar på hemvideoutgåvan, På bio kan hämta bioinspelningar och Tillkännagiven börjar bevaka direkt.',
+  'lumen.help.summary.servarr-queue-size':
+    'Högsta antal aktiva poster som läses från tjänstens nedladdningskö (standard: 1000).',
+  'lumen.help.detail.servarr-queue-size':
+    'Begränsar antalet köposter som läses vid varje skanning så att långa nedladdningsköer inte gör statussynkningen långsammare.',
+  'lumen.help.summary.servarr-button-label':
+    'Valfri egen text på knappen för att skicka en förfrågan till den här servern.',
+  'lumen.help.detail.servarr-button-label':
+    'Hjälper medlemmar att skilja mellan olika Radarr/Sonarr-servrar (t.ex. ”Anime 4K”).',
+  'lumen.help.summary.servarr-bindery-mappings':
+    'JSON-mappning från numeriska användar-ID:n i SeerrNG till användar-ID:n i Bindery.',
+  'lumen.help.detail.servarr-bindery-mappings':
+    'Kopplar varje användar-ID i SeerrNG till ett användar-ID i Bindery (till exempel {"2": "user_abc"}) så att förfrågan registreras på rätt användare.',
+  'lumen.help.summary.servarr-tested-option':
+    'Profil, mapp eller språk som hämtas från tjänsten efter ett klick på Testa.',
+  'lumen.help.detail.servarr-tested-option':
+    'Klicka på Testa ovan för att hämta aktuella alternativ för kvalitetsprofil, rotmapp, metadataprofil och taggar från servern innan du sparar.',
+  'lumen.help.summary.request-service-enable':
+    'Aktivera eller inaktivera integrationen och förfrågningar via den här tjänsten.',
+  'lumen.help.detail.request-service-enable':
+    'Om du stänger av tjänsten stoppas nya förfrågningar och tjänstens statusöversikter döljs.',
+  'lumen.help.summary.request-service-search-filter':
+    'Valfri filtersträng för att utesluta sökresultat i Soulseek.',
+  'lumen.help.detail.request-service-search-filter':
+    'Filtrerar bort oönskade sökord eller filtyper från sökningar i slskdN (upp till 512 tecken).',
+  'lumen.help.summary.url-conn-server-url':
+    'Fullständig bas-URL med HTTP eller HTTPS, inklusive port och eventuell undersökväg.',
+  'lumen.help.detail.url-conn-server-url':
+    'Exempel: http://navidrome:4533 eller https://jellystat.example.com.',
+  'lumen.help.summary.url-conn-scan':
+    'Synka regelbundet musikbibliotekets tillgänglighet med Navidrome.',
+  'lumen.help.detail.url-conn-scan':
+    'När funktionen är avstängd finns befintliga tillgänglighetslänkar kvar tills de rensas, men nya album skannas inte automatiskt.',
+  'lumen.help.summary.reader-abs-library':
+    'Bibliotek i Audiobookshelf som skannas för att kontrollera tillgänglighet och hämta uppspelningslänkar.',
+  'lumen.help.detail.reader-abs-library':
+    'Klicka på Testa anslutning för att läsa in biblioteken. Om du ändrar värdnamn, port, bassökväg, HTTPS eller API-nyckel nollställs biblioteksvalet.',
+  'lumen.help.summary.reader-delivery-opds':
+    'Skrivskyddad slutpunkt för OPDS-katalogen, baserad på basadressen.',
+  'lumen.help.detail.reader-delivery-opds':
+    'Kopiera adressen till en läsapp som kan bläddra i biblioteket via OPDS, till exempel KOReader eller PocketBook.',
+  'lumen.help.summary.reader-delivery-komga':
+    'Skrivskyddad Komga-kompatibel API-slutpunkt baserad på Grimmory.',
+  'lumen.help.detail.reader-delivery-komga':
+    'Kopiera adressen till en app för tecknade serier som stöder Komga API.',
+  'lumen.help.summary.reader-delivery-preferred':
+    'Förvald läsapp för leverans av e-böcker och tecknade serier.',
+  'lumen.help.detail.reader-delivery-preferred':
+    'Välj Grimmory eller BookOrbit för automatisk leverans till läsappens bokhylla.',
+  'lumen.help.summary.software-catalog-source':
+    'Primär databas för att identifiera emuleringsplattformar och speltitlar.',
+  'lumen.help.detail.software-catalog-source':
+    'QuestarrNG, ROMarrNG IGDB eller ROMarrNG DAT. Ett sparat värdnamn för ROMarrNG krävs för att lista och klassificera system.',
+  'lumen.help.summary.software-system-group':
+    'Klassificera den emulerade plattformen som Retro, Modern eller Ej tilldelad.',
+  'lumen.help.detail.software-system-group':
+    'Avgör om konsolens spel visas under Retroprogramvara eller Modern programvara. Spelen döljs om du väljer Ej tilldelad.',
+  'lumen.help.summary.software-platform-match':
+    'Välj manuellt vilken IGDB-plattform som motsvarar det här ROMarrNG-systemet.',
+  'lumen.help.detail.software-platform-match':
+    'Behåll Automatiskt om inte ROMarrNG har matchat systemet med fel konsol-ID i IGDB.',
+  'lumen.help.summary.software-steam-key':
+    'Nyckel till Steam Web API för att importera spel som en användare äger på Steam.',
+  'lumen.help.detail.software-steam-key':
+    'Hämta en nyckel från steamcommunity.com/dev/apikey för att aktivera matchning mot Steam-biblioteket.',
+  'lumen.help.summary.tunerr-enable':
+    'Aktivera programguide för live-tv och inspelningsförfrågningar via Tunerr.',
+  'lumen.help.detail.tunerr-enable':
+    'När funktionen är avstängd döljs raderna i programguiden för live-tv och inspelningsåtgärderna för Tunerr i hela Lumen.',
+  'lumen.help.summary.tunerr-guide-window':
+    'Antal timmar framåt som programguiden synkroniseras för (6–336 timmar).',
+  'lumen.help.detail.tunerr-guide-window':
+    'Ett längre intervall visar program längre fram i tablån för live-tv (högst 14 dagar = 336 timmar).',
+  'lumen.help.summary.download-client-type':
+    'Programvaran som körs på nedladdningsklienten. Ett byte återställer porten och tar bort det sparade lösenordet.',
+  'lumen.help.detail.download-client-type':
+    'Varning: Om du byter klienttyp återställs porten automatiskt till klientens standardport och ett eventuellt sparat lösenord markeras för borttagning.',
+  'lumen.help.summary.download-client-live':
+    'Hämta löpande uppgifter från klienten om hur många procent som har laddats ned.',
+  'lumen.help.detail.download-client-live':
+    'Nedladdningsklienter används bara för att visa förloppsindikatorer för pågående nedladdningar i SeerrNG. De används inte för att starta nedladdningar.',
+  'lumen.help.summary.download-client-interval':
+    'Hur ofta SeerrNG uppdaterar förloppet för pågående nedladdningar (1–60 sekunder).',
+  'lumen.help.detail.download-client-interval':
+    'Gäller alla aktiverade nedladdningsklienter. Kortare intervall uppdaterar förloppsindikatorerna snabbare men innebär något fler statusförfrågningar.',
+  'lumen.help.summary.prowlarr-connection-field':
+    'Så når SeerrNG Prowlarr: värdnamn, port och eventuell bassökväg.',
+  'lumen.help.detail.prowlarr-connection-field':
+    'Använd en adress som SeerrNG kan nå, till exempel ett containernamn eller en adress i det lokala nätverket. Testa anslutningen innan du sparar.',
+  'lumen.help.summary.prowlarr-search-rate':
+    'Antal sökningar i indexerare som varje person får göra per minut (1–60).',
+  'lumen.help.detail.prowlarr-search-rate':
+    'Gäller alla. Varje indexerare kan ha en egen, lägre gräns under Sökgränser.',
+  'lumen.help.summary.prowlarr-api-key':
+    'API-nyckeln från Inställningar > Allmänt i Prowlarr.',
+  'lumen.help.detail.prowlarr-api-key':
+    'Den sparade nyckeln visas inte igen. Lämna fältet tomt för att behålla den.',
+  'lumen.help.summary.prowlarr-clear-api-key':
+    'Tar bort den sparade API-nyckeln för Prowlarr när du sparar.',
+  'lumen.help.detail.prowlarr-clear-api-key':
+    'Sökningar via Prowlarr fungerar inte förrän du sparar en ny nyckel.',
+  'lumen.help.summary.prowlarr-use-ssl': 'Anslut till Prowlarr via HTTPS.',
+  'lumen.help.detail.prowlarr-use-ssl':
+    'Aktivera bara om Prowlarr nås via HTTPS på den här adressen.',
+  'lumen.help.summary.prowlarr-show-details':
+    'Visar i sökresultaten vilken indexerare varje utgåva kommer från.',
+  'lumen.help.detail.prowlarr-show-details':
+    'När alternativet är avstängt ser ingen indexerarnas namn. När det är på visas namnen för alla utom dem vars konton är inställda på att dölja dem under Användare.',
+  'lumen.help.summary.prowlarr-category-ids':
+    'Kommaseparerade kategorinummer från Prowlarr som skickas med vid sökningar av den här typen.',
+  'lumen.help.detail.prowlarr-category-ids':
+    'Se Tillgängliga Prowlarr-kategorier ovan för kategorinumren. Lämna fältet tomt för att söka utan kategorifilter.',
+  'lumen.help.summary.prowlarr-indexer-limit':
+    'Antal sökningar per person och minut för den här indexeraren (1–60).',
+  'lumen.help.detail.prowlarr-indexer-limit':
+    'Lämna fältet tomt för att använda den övergripande gränsen för sökningar per användare och minut.',
+  'lumen.help.summary.media-server-discovered':
+    'Anslutningar som Plex.tv har rapporterat för dina Plex-servrar.',
+  'lumen.help.detail.media-server-discovered':
+    'När du väljer en anslutning fylls värdnamn, port och HTTPS-inställning i nedan. Anslutningar som inte kan nås går inte att välja. Använd Upptäck Plex-servrar för att uppdatera listan.',
+  'lumen.help.summary.media-server-address':
+    'Adressen som SeerrNG använder för att nå medieservern.',
+  'lumen.help.detail.media-server-address':
+    'Använd en adress som SeerrNG kan nå, till exempel en lokal nätverksadress eller ett containernamn. Spara anslutningen för att börja använda adressen.',
+  'lumen.help.summary.media-server-external-url':
+    'Den publika adress som används för att öppna servern i en webbläsare.',
+  'lumen.help.detail.media-server-external-url':
+    'Används för länkar som öppnar medieservern. Lämna fältet tomt för att använda värdnamnet ovan.',
+  'lumen.help.summary.media-server-api-key':
+    'En API-nyckel som skapas i medieserverns administratörsinställningar.',
+  'lumen.help.detail.media-server-api-key':
+    'Den sparade nyckeln visas inte igen. Lämna fältet tomt för att behålla den sparade nyckeln.',
+  'lumen.help.summary.media-server-password-reset':
+    'Valfri sida dit användare skickas om de glömmer sitt Jellyfin-lösenord.',
+  'lumen.help.detail.media-server-password-reset':
+    'Lämna fältet tomt för att dölja länken för lösenordsåterställning på inloggningssidan.',
+  'lumen.help.summary.media-server-use-ssl': 'Anslut till servern via HTTPS.',
+  'lumen.help.detail.media-server-use-ssl':
+    'Aktivera bara om servern använder HTTPS på den här adressen och porten.',
+  'lumen.help.summary.media-server-web-app':
+    'Valfri adress till Plex webbapp som används för länkar av typen Titta i Plex.',
+  'lumen.help.detail.media-server-web-app':
+    'Lämna fältet tomt för att använda https://app.plex.tv/desktop.',
+  'lumen.help.summary.media-server-analyze-playback':
+    'Ber Plex analysera en tv-säsong när någon spelar upp ett av dess avsnitt.',
+  'lumen.help.detail.media-server-analyze-playback':
+    'Endast aktiverade tv-bibliotek används. För varje säsong görs högst ett nytt försök per dag. När Plex har lagt säsongen i kön väntar SeerrNG i 30 dagar innan nästa försök.',
+  'lumen.help.summary.media-server-bridge':
+    'Låter Jellyfin-användare logga in i SeerrNG direkt från Jellyfin.',
+  'lumen.help.detail.media-server-bridge':
+    'Ändringen sparas direkt. Om du stänger av funktionen avslutas pågående inloggningar via bryggan. Jellyfin måste vara den aktiva medieservern och inloggning via medieservern måste vara aktiverad.',
+  'lumen.help.summary.media-library-row':
+    'Välj vilka bibliotek SeerrNG ska skanna och hur de ska läsas in.',
+  'lumen.help.detail.media-library-row':
+    'Inaktiverade bibliotek hoppas över vid skanning, så deras titlar visas inte som tillgängliga. Med Avsnittsordning väljer du avsnittsnumrering från TMDB eller TVDB för ett tv-bibliotek (med Automatiskt väljer SeerrNG). Med Bibliotekstyp kan ett musik- eller bokbibliotek i Plex räknas som Musik eller Ljudböcker.',
+  'lumen.help.summary.jobs-schedule-edit':
+    'Välj ett förinställt intervall eller skriv ett cron-uttryck med sex fält.',
+  'lumen.help.detail.jobs-schedule-edit':
+    'Cron-uttrycket har sex fält, med sekunder först (till exempel 0 */5 * * * *). Att köra ett jobb manuellt ändrar aldrig det sparade schemat.',
+  'lumen.help.summary.managed-user-profile-field':
+    'Användarens visningsnamn eller e-postadress för inloggning.',
+  'lumen.help.detail.managed-user-profile-field':
+    'Ändringarna sparas direkt i användarens SeerrNG-profil.',
+  'lumen.help.summary.managed-user-password':
+    'Ange ett nytt lokalt lösenord för SeerrNG (minst 8 tecken).',
+  'lumen.help.detail.managed-user-password':
+    'Låter användaren logga in lokalt med sin e-postadress eller sitt användarnamn. Lösenordet i Plex eller Jellyfin ändras inte.',
+  'lumen.help.summary.download-setup-profile':
+    'Vilka typer av nedladdningsklienter som erbjuds i det här konfigurationssteget.',
+  'lumen.help.detail.download-setup-profile':
+    'Filtrerar bara listan Klienttyp under konfigurationen. Klienter som du redan har sparat ändras inte.',
+  'lumen.help.summary.setup-default-toggle':
+    'Ett förval som sparas när du slutför det här konfigurationssteget.',
+  'lumen.help.detail.setup-default-toggle':
+    'Du kan ändra varje val senare i Administration, under Förfrågningar och kategorier eller Personer och åtkomst.',
+  'lumen.permissions.fallbackHelp':
+    'Ger kontot den här behörigheten när den aktiveras.',
+  'lumen.experience.visibilityDefaultHelp':
+    'Styr om medlemmar med den här profilen ser det här alternativet.',
+  'lumen.experience.visibilityAdminNote':
+    'Administratörer har alltid full åtkomst, utom när de förhandsgranskar en profil.',
+  'lumen.experience.visibilityDefaultDetails':
+    'Visa gör området synligt för medlemmar med den här profilen. Dolt döljer det i Lumens navigering och på dess sidor utan att ändra behörigheterna på servern.',
+  'lumen.helpTip.aria': 'Mer hjälp',
+  'lumen.helpTip.detailsAria': 'Detaljer om {label}',
+  'lumen.helpTip.close': 'Stäng hjälpen',
+  'lumen.helpTip.thisSetting': 'den här inställningen',
+  'lumen.experience.bulkPhoneSummary': 'Ändra profiler för flera personer',
+  'lumen.tvSettings.watchGateTitle': 'Visningsspärr',
+  'lumen.help.summary.admin-category-adult':
+    'Tillåt upptäckt av vuxenscener och förfrågningar via Whisparr v3.',
+  'lumen.experience.template.kids.name': 'Barn',
+  'lumen.experience.template.kids.description':
+    'Filmer upp till PG och tv-serier upp till TV-PG, inga förfrågningar om vuxeninnehåll, sport eller programvara, samt samma meny som i profilen Enkel.',
+  'lumen.experience.area.content': 'Innehåll och förfrågningar',
+  'lumen.experience.content.help':
+    'Gränsen tillämpas av servern. Medlemmar med den här profilen kan varken se eller efterfråga innehåll med högre åldersklassning.',
+  'lumen.experience.content.maxMovie': 'Högsta åldersklassning för film',
+  'lumen.experience.content.maxMovieHelp':
+    'Jämförs med serverns åldersspärr och användarens egen åldersgräns. Den striktaste gränsen gäller.',
+  'lumen.experience.content.maxTv': 'Högsta åldersklassning för tv-serier',
+  'lumen.experience.content.maxTvHelp':
+    'Jämförs med serverns åldersspärr och användarens egen åldersgräns. Den striktaste gränsen gäller.',
+  'lumen.experience.content.noLimit': 'Ingen profilgräns',
+  'lumen.experience.content.requestTypeHelp':
+    'Spärren tillämpas av servern. Om den här typen av förfrågan är blockerad kan medlemmar med den här profilen inte skicka sådana förfrågningar.',
+  'lumen.experience.content.allowed': 'Tillåtet',
+  'lumen.experience.content.blocked': 'Blockerat',
+  'lumen.experience.requestType.movie': 'Filmer',
+  'lumen.experience.requestType.tv': 'Tv-serier',
+  'lumen.experience.requestType.music': 'Musik',
+  'lumen.experience.requestType.book': 'Böcker och ljudböcker',
+  'lumen.experience.requestType.comic': 'Serier/manga',
+  'lumen.experience.requestType.magazine': 'Tidskrifter',
+  'lumen.experience.requestType.sports': 'Sport',
+  'lumen.experience.requestType.adult': 'Vuxeninnehåll',
+  'lumen.experience.requestType.software': 'Spel och programvara',
+  'lumen.experience.sourceInvite': 'Från inbjudan',
+  'lumen.settings.relatedLabel': 'Relaterat:',
+  'lumen.adminSettings.musicAppsDetails':
+    'Aurral visas bara om en Aurral-tjänst har konfigurerats, och Hearth visas bara på Android-telefoner. Om ingen app är aktiverad är Spela upp inaktiverat, men låtarna går fortfarande att förhandslyssna på.',
+  'lumen.adminSettings.musicAppsShortHelp':
+    'Välj vilka appar medlemmarna kan välja mellan när de trycker på Spela upp för musik.',
+  'lumen.adminOverview.check.requestServices':
+    'Anslut förfrågningstjänster och nedladdningsklienter',
+  'lumen.adminOverview.check.usersPermissions':
+    'Hantera användare och standardbehörigheter',
+  'lumen.adminOverview.check.memberExperience':
+    'Konfigurera profiler för medlemsupplevelsen',
+  'lumen.adminOverview.check.notifications': 'Konfigurera aviseringskanaler',
+  'lumen.adminGeneral.quotas.helpDetails':
+    'En gräns på 0 tillåter obegränsat antal förfrågningar. Om gränsen är högre än 0 innebär 0 dagar att alla förfrågningar räknas, oavsett när de gjordes.',
+  'lumen.adminGeneral.quotas.shortHelp':
+    'Standardkvoterna gäller för konton utan egna kvotinställningar.',
+  'lumen.adminDiscovery.credentialsHeading': 'Åtkomstuppgifter för upptäckt',
+  'lumen.refusal.movie': 'Din profil tillåter inte förfrågningar om filmer.',
+  'lumen.refusal.tv': 'Din profil tillåter inte förfrågningar om tv-serier.',
+  'lumen.refusal.music': 'Din profil tillåter inte förfrågningar om musik.',
+  'lumen.refusal.book':
+    'Din profil tillåter inte förfrågningar om böcker eller ljudböcker.',
+  'lumen.refusal.comic':
+    'Din profil tillåter inte förfrågningar om tecknade serier.',
+  'lumen.refusal.magazine':
+    'Din profil tillåter inte förfrågningar om tidskrifter.',
+  'lumen.refusal.sports': 'Din profil tillåter inte förfrågningar om sport.',
+  'lumen.refusal.adult':
+    'Din profil tillåter inte förfrågningar om vuxeninnehåll.',
+  'lumen.refusal.software':
+    'Din profil tillåter inte förfrågningar om spel eller programvara.',
+  'lumen.refusal.recordingRating':
+    'Inspelningen har en högre åldersgräns än ditt konto tillåter, eller så gick det inte att kontrollera åldersgränsen.',
+  'lumen.refusal.maturity':
+    'Titeln överskrider den valda användarens åldersgräns eller saknar en erkänd amerikansk åldersklassificering.',
+  'lumen.metadata.hardcoverTrending': 'Trendar på Hardcover',
+  'lumen.metadata.help.hardcoverToken':
+    'Valfri API-token för Hardcover som gäller hela servern och används i trendraderna för böcker och ljudböcker. Lämna fältet tomt för att använda filtrerade resultat från Open Library.',
+  'lumen.metadata.field.hardcoverToken': 'API-token för Hardcover',
+  'lumen.metadata.removeSavedHardcoverToken':
+    'Ta bort sparad API-token för Hardcover',
+  'lumen.metadata.saveHardcoverToken': 'Spara token för Hardcover',
+  'lumen.metadata.hardcoverTokenSaved': 'API-token för Hardcover har sparats.',
+  'lumen.metadata.hardcoverTokenSaveFailed':
+    'Det gick inte att spara API-token för Hardcover.',
+  'lumen.admin.setting.downloadInbox':
+    'Inkorg för nedladdningar i medlemsmenyn',
+  'lumen.admin.setting.experiencePreview': 'Förhandsvisa medlemsupplevelsen',
+  'lumen.experience.defaultPermissionsLink': 'Standardbehörigheter ›',
+  'lumen.experience.permissionRequiredMissing':
+    'Kräver även behörigheten {permission}. Nya medlemmar har den inte.',
+  'lumen.experience.permissionRequiredPresent':
+    'Kräver även behörigheten {permission}. Nya medlemmar har den.',
+  'lumen.experience.permissionRequiredUnknown':
+    'Kräver även behörigheten {permission}.',
+  'lumen.experience.preview.bannerDefaultPermissions':
+    'Förhandsvisar som {name} (med standardbehörigheter för medlemmar)',
+  'lumen.experience.preview.bannerUserPermissions':
+    'Förhandsvisar som {name} (med användarens behörigheter)',
+  'lumen.experience.preview.permissionsFallback':
+    'Det gick inte att läsa in medlemmens behörigheter. Förhandsvisningen visas utan behörigheter.',
+  'lumen.experience.preview.readOnly': 'Förhandsvisning utan redigering',
+  'lumen.experience.profileVsPermissionNote':
+    'Profiler styr vad medlemmar ser. Behörigheter styr vad de får göra, till exempel se andras förfrågningar.',
+  'lumen.tv.pickOrEntire': 'Välj säsonger eller begär hela serien.',
+  'lumen.tv.requestSelectedSeasons': 'Begär valda säsonger',
+  'lumen.tv.requestMissingSeason': 'Begär 1 saknad säsong',
+  'lumen.tv.pickSeasonsFirst': 'Välj säsonger först',
+  'lumen.tv.requestSpecials': 'Begär specialavsnitt',
+  'lumen.videoRating.criticsChip': 'Rotten Tomatoes',
+  'lumen.videoRating.audienceChip': 'RT-publikbetyg',
+  'lumen.videoRating.moreCount': '+{count} till',
+  'lumen.mediaServerSavedItem.linkToUse':
+    'Anslut {server} för att använda {list}',
+  'lumen.tv.requestSeasonNamed': 'Begär {season}',
+  'lumen.tv.showEpisodesOf': 'Visa avsnitt för {season}',
+  'lumen.tv.hideEpisodesOf': 'Dölj avsnitt för {season}',
+  'lumen.tv.episodesLoadFailure': 'Det gick inte att läsa in avsnitten',
+  'lumen.tv.episodeNumber': 'Avsnitt {number}',
+  'lumen.tv.minutes': '{count} min',
+  'components.Layout.Sidebar.browsegames': 'Spel',
+  'i18n.password': 'Lösenord',
+  'i18n.remove': 'Ta bort',
+  'i18n.search': 'Sök',
+  'i18n.username': 'Användarnamn',
+  'lumen.adminSettings.invalidNameColor':
+    'Ange en sexsiffrig hexkod för varje namnfärg.',
+  'lumen.adminSettings.nameAccentColor': 'Accentfärg',
+  'lumen.adminSettings.nameAccentText': 'Accenttext',
+  'lumen.adminSettings.nameAccentTextHelp':
+    'Den del av visningsnamnet som ska visas i accentfärgen.',
+  'lumen.adminSettings.nameColor': 'Namnfärg',
+  'lumen.adminSettings.nameColorHelp':
+    'Ange en sexsiffrig hexkod eller lämna fältet tomt för att använda standardfärgen.',
+  'lumen.adminSettings.nameSize': 'Textstorlek för namn',
+  'lumen.adminSettings.nameStyleDefault': 'Standard',
+  'lumen.adminSettings.nameStyleReset': 'Återställ namnformat',
+  'lumen.adminSettings.nameWeight': 'Teckenvikt för namn',
+  'lumen.adminSettings.nameWeightBold': 'Fet',
+  'lumen.adminSettings.nameWeightRegular': 'Normal',
+  'lumen.adminSettings.nameWeightSemibold': 'Halvfet',
+  'lumen.adminSettings.nativeBranding': 'Profilering för originalgränssnittet',
+  'lumen.adminSettings.nativeBrandingCustom': 'Använd separata bilder',
+  'lumen.adminSettings.nativeBrandingDefault': 'Officiell profilering',
+  'lumen.adminSettings.nativeBrandingHelp':
+    'Använd profileringen i originalgränssnittets sidopanel, på inloggningssidan och i webbläsarfliken. Vid delad profilering används de bilder som laddats upp till den här servern från Lumen.',
+  'lumen.adminSettings.nativeBrandingIcon': 'Ikon för originalgränssnittet',
+  'lumen.adminSettings.nativeBrandingLogo': 'Logotyp för originalgränssnittet',
+  'lumen.adminSettings.nativeBrandingMode':
+    'Källa för originalgränssnittets profilering',
+  'lumen.adminSettings.nativeBrandingResetImage': 'Återställ bild',
+  'lumen.adminSettings.nativeBrandingShared': 'Dela Lumens profilering',
+  'lumen.adminSettings.uploadNativeIcon':
+    'Ladda upp ikon för originalgränssnittet',
+  'lumen.adminSettings.uploadNativeLogo':
+    'Ladda upp logotyp för originalgränssnittet',
+  'lumen.librarySources.address': 'Serverns URL',
+  'lumen.librarySources.apiKey': 'API-uppgift',
+  'lumen.librarySources.category': 'Kategori',
+  'lumen.librarySources.empty': 'Inga titlar matchar sökningen.',
+  'lumen.librarySources.libraryId': 'Biblioteks-ID',
+  'lumen.librarySources.manage': 'Hantera källor',
+  'lumen.librarySources.modern': 'Modern emulering',
+  'lumen.librarySources.name': 'Bibliotekets namn',
+  'lumen.librarySources.noSources': 'Inga anslutna bibliotek är tillgängliga.',
+  'lumen.librarySources.path': 'Mappsökväg',
+  'lumen.librarySources.provider': 'Leverantör',
+  'lumen.librarySources.remove': 'Ta bort bibliotekskälla',
+  'lumen.librarySources.retro': 'Retroemulering',
+  'lumen.librarySources.savedCredential': 'Sparad åtkomstuppgift',
+  'lumen.librarySources.saveError':
+    'Det gick inte att spara bibliotekskällan. Kontrollera dess inställningar.',
+  'lumen.librarySources.search': 'Sök i anslutet bibliotek',
+  'lumen.librarySources.source': 'Bibliotekskälla',
+  'lumen.librarySources.title': 'Anslutna bibliotek',
+  'lumen.myBooks.allFormats': 'Alla format',
+  'lumen.myBooks.catalogDetails': 'Detaljer i SeerrNG',
+  'lumen.myBooks.connect': 'Anslut Audiobookshelf',
+  'lumen.myBooks.connectionError':
+    'Det gick inte att uppdatera anslutningen till Audiobookshelf.',
+  'lumen.myBooks.declined': 'Audiobookshelf nekade inloggningen.',
+  'lumen.myBooks.disconnect': 'Koppla från Audiobookshelf',
+  'lumen.myBooks.empty': 'Inga böcker på den här sidan matchar dina filter.',
+  'lumen.myBooks.format': 'Format',
+  'lumen.myBooks.library': 'Bokbibliotek',
+  'lumen.myBooks.noLibraries':
+    'Ditt Audiobookshelf-konto har inte tillgång till något bokbibliotek.',
+  'lumen.myBooks.openTitle': 'Öppna {title} i Audiobookshelf',
+  'lumen.myBooks.search': 'Sök i mina böcker',
+  'lumen.myBooks.signInHelp':
+    'Anslut ditt eget Audiobookshelf-konto för att bläddra bland de böcker du har tillgång till.',
+  'lumen.myBooks.title': 'Mina böcker',
+  'lumen.myBooks.unconfigured':
+    'Be en administratör att konfigurera Audiobookshelf i Inställningar.',
+  'lumen.myBooks.untitled': 'Bok utan titel',
+  'lumen.nav.browseGames': 'Bläddra bland spel',
+  'lumen.nav.browseMusic': 'Bläddra bland musik',
+  'lumen.nav.discoverCategories': 'Upptäck kategorier',
+  'lumen.search.audiobooks': 'Ljudböcker',
+  'lumen.search.books': 'Böcker',
 } as const;

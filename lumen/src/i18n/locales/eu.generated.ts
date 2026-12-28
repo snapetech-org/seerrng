@@ -199,43 +199,44 @@ export const messages = {
   'components.NotificationTypeSelector.adminissueresolvedDescription':
     'Jakinarazi beste erabiltzaile batzuek intzidentziak konpontzen dituztenean.',
   'components.NotificationTypeSelector.issuecomment':
-    'Intzidentziaren iruzkina',
+    'Iruzkina gehitu da intzidentzian',
   'components.NotificationTypeSelector.issuecommentDescription':
     'Bidali jakinarazpenak intzidentziak iruzkin berriak jasotzen dituztenean.',
-  'components.NotificationTypeSelector.issuecreated': 'Intzidentzia bidalita',
+  'components.NotificationTypeSelector.issuecreated':
+    'Intzidentziaren berri eman da',
   'components.NotificationTypeSelector.issuecreatedDescription':
     'Bidali jakinarazpenak intzidentziak sortzen direnean.',
   'components.NotificationTypeSelector.issuereopened':
-    'Intzidentzia berriro irekita',
+    'Intzidentzia berriro ireki da',
   'components.NotificationTypeSelector.issuereopenedDescription':
     'Bidali jakinarazpenak intzidentziak berriro irekitzen direnean.',
   'components.NotificationTypeSelector.issueresolved':
-    'Intzidentzia konponduta',
+    'Intzidentzia konpondu da',
   'components.NotificationTypeSelector.issueresolvedDescription':
     'Bidali jakinarazpenak intzidentziak konpontzen direnean.',
   'components.NotificationTypeSelector.mediaAutoApproved':
-    'Eskaera automatikoki onartuta',
+    'Eskaera automatikoki onartu da',
   'components.NotificationTypeSelector.mediaAutoApprovedDescription':
     'Bidali jakinarazpenak erabiltzaileek automatikoki onartzen diren multimedia eskaera berriak bidaltzen dituztenean.',
   'components.NotificationTypeSelector.mediaPendingUpdated':
     'Zain dagoen eskaera eguneratu da',
   'components.NotificationTypeSelector.mediaPendingUpdatedDescription':
     'Bidali jakinarazpenak zain dagoen eskaera baten jabea, hautapenak edo eskuratze-aukerak aldatzen direnean.',
-  'components.NotificationTypeSelector.mediaapproved': 'Eskaera onartuta',
+  'components.NotificationTypeSelector.mediaapproved': 'Eskaera onartu da',
   'components.NotificationTypeSelector.mediaapprovedDescription':
     'Bidali jakinarazpenak multimedia eskaerak eskuz onartzen direnean.',
   'components.NotificationTypeSelector.mediaautorequested':
-    'Eskaera automatikoki bidalita',
+    'Edukia automatikoki eskatu da',
   'components.NotificationTypeSelector.mediaautorequestedDescription':
     'Jakinarazi multimedia eskaera berriak automatikoki bidaltzen direnean zure jarraipen-zerrendan.',
-  'components.NotificationTypeSelector.mediaavailable': 'Eskaera eskuragarri',
+  'components.NotificationTypeSelector.mediaavailable':
+    'Edukia eskuragarri dago',
   'components.NotificationTypeSelector.mediaavailableDescription':
     'Bidali jakinarazpenak multimedia eskaerak eskuragarri daudenean.',
-  'components.NotificationTypeSelector.mediadeclined': 'Eskaera ukatuta',
+  'components.NotificationTypeSelector.mediadeclined': 'Eskaera baztertu da',
   'components.NotificationTypeSelector.mediadeclinedDescription':
     'Bidali jakinarazpenak multimedia eskaerak ukatzen direnean.',
-  'components.NotificationTypeSelector.mediafailed':
-    'Eskaera prozesatzeak huts egin du',
+  'components.NotificationTypeSelector.mediafailed': 'Eskaerak huts egin du',
   'components.NotificationTypeSelector.mediafailedDescription':
     'Bidali jakinarazpenak multimedia eskaerak Radarr eta Sonarr-en gehitzeak huts egiten badu.',
   'components.NotificationTypeSelector.mediarequested':
@@ -244,11 +245,11 @@ export const messages = {
     'Bidali jakinarazpenak erabiltzaileek onarpena behar duten multimedia eskaera berriak bidaltzen dituztenean.',
   'components.NotificationTypeSelector.notificationTypes': 'Jakinarazpen motak',
   'components.NotificationTypeSelector.softwareStatus':
-    'Software-eskaeren eguneraketak',
+    'Software-eskaeraren egoera aldatu da',
   'components.NotificationTypeSelector.softwareStatusDescription':
     'Bidali jakinarazpenak software-eskaerak onarpenaren zain daudenean edo onartu, baztertu edo huts egiten dutenean.',
   'components.NotificationTypeSelector.softwareavailable':
-    'Software-eskaera eskuragarri',
+    'Softwarea eskuragarri dago',
   'components.NotificationTypeSelector.softwareavailableDescription':
     'Bidali jakinarazpenak eskatutako ROMak eta PC jokoak deskargatzeko prest daudenean.',
   'components.NotificationTypeSelector.userSoftwareStatusDescription':
@@ -322,6 +323,7 @@ export const messages = {
   'components.PermissionEdit.viewissues': 'Ikusi intzidentziak',
   'components.PermissionEdit.viewrecent': 'Ikusi berriki gehituta',
   'components.PermissionEdit.viewrequests': 'Ikusi eskaerak',
+  'components.PermissionEdit.viewwatchlists': 'Ikusteko zerrendak ikusi',
   'components.Persius.audiobooks': 'Audioliburuak',
   'components.Persius.books': 'Liburuak',
   'components.Persius.comingSoon': 'Laster',
@@ -331,14 +333,14 @@ export const messages = {
   'components.Persius.genres': 'Generoak',
   'components.Persius.loading': 'Kargatzen…',
   'components.Persius.movies': 'Filmak',
-  'components.Persius.popularAudio': 'Audio-liburu ezagunak',
+  'components.Persius.popularAudio': 'Audioliburu ezagunak',
   'components.Persius.popularMovies': 'Film ezagunak',
-  'components.Persius.popularNow': 'Oraintxe ezagunak',
+  'components.Persius.popularNow': 'Une honetan ezagunenak',
   'components.Persius.popularSeries': 'Telesail ezagunak',
   'components.Persius.retry': 'Saiatu berriro',
   'components.Persius.searchAll':
-    'Bilatu filmak, telesailak, liburuak, narratzaileak…',
-  'components.Persius.seeAll': 'Ikusi guztiak',
+    'Filmak, telesailak, liburuak, narratzaileak…',
+  'components.Persius.seeAll': 'Ikusi denak',
   'components.Persius.series': 'Serieak',
   'components.RequestEpisodeQueueControl.watchAheadLoading':
     'Atal-ilararen ezarpenak kargatzen…',
@@ -935,14 +937,17 @@ export const messages = {
   'components.Settings.SettingsNetwork.proxyPort': 'Proxy ataka',
   'components.Settings.SettingsNetwork.proxySsl': 'Erabili SSL proxyrako',
   'components.Settings.SettingsNetwork.proxyUser': 'Proxy erabiltzaile-izena',
+  'components.Settings.SettingsNetwork.redirectHttpToHttps':
+    'HTTP trafikoa HTTPS bidez birbideratu',
+  'components.Settings.SettingsNetwork.redirectHttpToHttpsTip':
+    'Utzi aukera hau desaktibatuta HTTPS URLa egiaztatu bitartean. HTTP bidez, aplikazioa erakutsi beharrean, HTTPSra aldatzeko jarraibidea agertuko da.',
   'components.Settings.SettingsNetwork.restrictAdministratorSignInToNetworks':
     'Mugatu administratzaileen saio-hasiera sare fidagarrietara',
   'components.Settings.SettingsNetwork.showProvidedCertificateNotice':
     'Erakutsi ziurtagiriaren oharra saioa hastean',
   'components.Settings.SettingsNetwork.showProvidedCertificateNoticeTip':
     'Erakutsi emandako ziurtagiriaren hatz-markari buruzko oharra saioa hasteko eta konfiguratzeko orrietan.',
-  'components.Settings.SettingsNetwork.tlsDisabled':
-    'Desgaituta (hasi saioa zuzenean HTTP bidez edo erabili alderantzizko proxy bat)',
+  'components.Settings.SettingsNetwork.tlsDisabled': 'Desaktibatuta',
   'components.Settings.SettingsNetwork.tlsHosts':
     'Autosinatutako HTTPS ostalari-izenak eta IP helbideak',
   'components.Settings.SettingsNetwork.tlsHostsTip':
@@ -979,8 +984,7 @@ export const messages = {
     'Desaktibatuta (katalogoko ordena)',
   'components.Settings.SettingsSwipe.aiNote':
     'Aukerakoa: konektatu AA hornitzaile bat karta sorta bakoitza ordenatzeko eta titulu bakoitza zergatik aukeratu den azaltzeko. Karta sortak SeerrNG-ren katalogoetatik soilik datoz, eta irristatzeak funtzionatzen jarraitzen du AA hornitzailea erabilgarri ez badago ere. Aukera hau aktibatuta dagoenean, tituluak, gustuei buruzko oharrak eta irristatzeen historia hornitzaileari bidaltzen zaizkio.',
-  'components.Settings.SettingsSwipe.aiOpenAi':
-    'OpenAI edo bateragarria (Ollama, LM Studio)',
+  'components.Settings.SettingsSwipe.aiOpenAi': 'OpenAIrekin bateragarria',
   'components.Settings.SettingsSwipe.aiProvider': 'AA bidezko ordena',
   'components.Settings.SettingsSwipe.apiKey': 'Anthropic API gakoa',
   'components.Settings.SettingsSwipe.baseUrl': 'Oinarrizko URLa',
@@ -1933,4 +1937,9188 @@ export const messages = {
   'components.Layout.Sidebar.browsecomics': 'Komikiak',
   'i18n.edit': 'Editatu',
   'i18n.save': 'Gorde aldaketak',
+  'lumen.account.administratorAccess':
+    'Kontu honek administratzaile-baimenak ditu.',
+  'lumen.account.backToSettings': 'Itzuli kontuaren ezarpenetara',
+  'lumen.account.backToYou': 'Itzuli «Zu» atalera',
+  'lumen.account.cardTitleOnHover':
+    'Kurtsorea gainean jartzean edo teklatuarekin fokua ematean',
+  'lumen.account.cardTitleSettingsLoading':
+    'Txartelen izenburuen ezarpenak kargatzen…',
+  'lumen.account.cardTitleSettingsConfirmFailure':
+    'Ezin izan dira egiaztatu txartelen izenburuen gordetako ezarpenak.',
+  'lumen.account.cardTitleSettingsSaveFailure':
+    'Ezin izan dira gorde txartelen izenburuen ezarpenak. Saiatu berriro.',
+  'lumen.account.cardTitleSettingsSaved':
+    'Txartelen izenburuen ezarpenak gorde dira.',
+  'lumen.account.clearShown': 'Garbitu bistaratutakoak',
+  'lumen.account.filterStreamingServices': 'Iragazi streaming zerbitzuak',
+  'lumen.account.linked.authorizationStartFailure':
+    'Ezin izan da baimen-prozesua hasi. Egiaztatu hornitzailearen konfigurazioa eta SeerrNG aplikazioaren URLa.',
+  'lumen.account.linked.authorizePlex': 'Eman baimena Plexi',
+  'lumen.account.linked.cancelAuthorization': 'Utzi baimen-prozesua',
+  'lumen.account.linked.linkAccount': 'Lotu kontua',
+  'lumen.account.linked.linkFailure':
+    'Ezin izan da kontua lotu. Egiaztatu multimedia-zerbitzariaren saio-hasierako datuak eta saiatu berriro.',
+  'lumen.account.linked.linkMediaServer': 'Lotu {provider}',
+  'lumen.account.linked.linkProvider': 'Lotu {provider}',
+  'lumen.account.linked.linkedNotice': 'Kontua lotu da.',
+  'lumen.account.linked.linkedProviders': 'lotutako hornitzaileak',
+  'lumen.account.linked.loading': 'Lotutako kontuak kargatzen…',
+  'lumen.account.linked.localPassword': 'Tokiko pasahitza',
+  'lumen.account.linked.localSignInStatus': 'tokiko saio-hasieraren egoera',
+  'lumen.account.linked.mediaServerPassword':
+    'Multimedia-zerbitzariaren pasahitza',
+  'lumen.account.linked.mediaServerUsername':
+    'Multimedia-zerbitzariaren erabiltzaile-izena',
+  'lumen.account.linked.noProviders': 'Ez dago lotutako hornitzailerik.',
+  'lumen.account.linked.oidcFailure':
+    'Ezin izan da identitate-hornitzailea lotu. Hasi berriro «Lotutako kontuak» ataletik.',
+  'lumen.account.linked.plexFailure':
+    'Ezin izan da Plex-en baimentze-prozesua amaitu edo kontua lotu.',
+  'lumen.account.linked.quickConnect': 'Jellyfin Quick Connect',
+  'lumen.account.linked.quickConnectFailure':
+    'Ezin izan da Quick Connect prozesua amaitu. Hasi berriro kode berri bat lortzeko.',
+  'lumen.account.linked.quickConnectInstruction':
+    'Kontua lotzea onartzeko, sartu {code} saioa hasita duzun Jellyfin aplikazio batean.',
+  'lumen.account.linked.signInMethods': 'Saioa hasteko moduak',
+  'lumen.account.linked.startQuickConnect': 'Hasi Quick Connect',
+  'lumen.account.linked.unlinkAccount': 'Deslotu kontua',
+  'lumen.account.linked.unlinkBlocked':
+    'SeerrNGk kontua deslotzea eragotzi du. Egiaztatu saioa hasteko beste modurik baduzun.',
+  'lumen.account.linked.unlinkBody':
+    'Aurrerantzean ezingo duzu kontu honetan saioa hasi {provider} bidez.',
+  'lumen.account.linked.unlinkFailure':
+    'Ezin izan da kontua deslotu den baieztatu. Freskatu lotutako kontuen zerrenda berriro saiatu aurretik.',
+  'lumen.account.linked.unlinkProvider': 'Deslotu {provider}',
+  'lumen.account.linked.unlinkTitle': 'Kontu hau deslotu nahi duzu?',
+  'lumen.account.linked.unlinkedNotice': 'Kontua deslotu da.',
+  'lumen.account.linked.waitingAuthorization': 'Baimenaren zain…',
+  'lumen.account.loadForbidden': 'Ez duzu informazio hau ikusteko baimenik.',
+  'lumen.account.loadMediaLanguagesFailure':
+    'Ezin izan dira edukiaren hizkuntzak kargatu',
+  'lumen.account.loadNetworkFailure':
+    'Ezin izan da zerbitzariarekin konektatu. Egiaztatu konexioa eta saiatu berriro.',
+  'lumen.account.loadOffline':
+    'Konexiorik gabe zaude. Egiaztatu konexioa eta saiatu berriro.',
+  'lumen.account.loadPasswordFailure':
+    'Ezin izan dira pasahitzaren ezarpenak kargatu',
+  'lumen.account.loadProfileFailure':
+    'Ezin izan dira profilaren ezarpenak kargatu',
+  'lumen.account.loadRateLimited':
+    'Eskaera gehiegi egin dira. Itxaron minutu bat eta saiatu berriro.',
+  'lumen.account.loadServerFailure':
+    'Arazo bat izan da zerbitzarian. Saiatu berriro une bat barru.',
+  'lumen.account.loadSessionExpired': 'Saioa amaitu da. Hasi saioa berriro.',
+  'lumen.account.loadTimeout':
+    'Zerbitzariak denbora gehiegi behar izan du erantzuteko. Saiatu berriro.',
+  'lumen.account.loadUnknownFailure': 'Ezin izan da informazio hau kargatu.',
+  'lumen.account.loading': 'Kargatzen…',
+  'lumen.account.loadingPasswordSettings': 'Pasahitzaren ezarpenak kargatzen…',
+  'lumen.account.loadingProfileSettings': 'Profilaren ezarpenak kargatzen…',
+  'lumen.account.loadingStreamingProviders':
+    'Streaming-hornitzaileak kargatzen…',
+  'lumen.account.managedByPlex': 'Plex-ek kudeatzen du.',
+  'lumen.account.maxStreamingServices': 'Hautatu gehienez 500 zerbitzu.',
+  'lumen.account.noAdditionalPermissions':
+    'Kontu honek ez du baimen gehigarririk.',
+  'lumen.account.noLocalPassword': 'Kontu honek ez du pasahitz lokalik.',
+  'lumen.account.noMatchingStreamingServices':
+    'Ez da aurkitu bilaketarekin bat datorren streaming-zerbitzurik.',
+  'lumen.account.passwordChangeForbidden':
+    'Egiaztatu uneko pasahitza eta kontuaren baimenak.',
+  'lumen.account.passwordChangeUnconfirmed':
+    'Ezin izan da baieztatu pasahitza aldatu denik. Egiaztatu saio-hasierako datuak berriro saiatu aurretik.',
+  'lumen.account.plexWatchlistTip':
+    'Eskatu automatikoki Plex-en ikusteko zerrendara gehitutako tituluak.',
+  'lumen.account.profileConfirmFailure':
+    'SeerrNG-k gordetzeko eragiketa onartu du, baina ezin izan da profil eguneratua kargatu.',
+  'lumen.account.profileSaveFailure':
+    'Ezin izan da profila gorde. Egiaztatu balioak eta saiatu berriro.',
+  'lumen.account.profileSaveForbidden':
+    'Ez duzu ezarpen hauek aldatzeko baimenik.',
+  'lumen.account.profileSaveMismatch':
+    'SeerrNG-k bestelako balioak gorde ditu. Berrikusi profil eguneratua.',
+  'lumen.account.retry': 'Saiatu berriro',
+  'lumen.account.selectedCount': '{count} hautatuta',
+  'lumen.account.saveCardTitles': 'Gorde txartelen izenburuak',
+  'lumen.account.savePassword': 'Gorde pasahitza',
+  'lumen.account.saveStreamingSubscriptions': 'Gorde streaming-harpidetzak',
+  'lumen.account.saveThemeColors': 'Gorde gaiaren koloreak',
+  'lumen.account.saving': 'Gordetzen…',
+  'lumen.account.rootFoldersTitle': 'Eskaeren karpeta lehenetsiak',
+  'lumen.account.rootFoldersDescription':
+    'Aukeratu zerbitzu bakoitzeko eskaeren helburuko karpeta lehenetsia. Karpetarik aukeratzen ez baduzu, zerbitzuaren karpeta lehenetsia erabiliko da.',
+  'lumen.account.rootFoldersLoadFailure':
+    'Ezin izan dira eskaeren karpeten ezarpenak kargatu.',
+  'lumen.account.rootFoldersOptionsFailure':
+    'Ezin izan dira kargatu zerbitzuetan aukeran dauden karpetak.',
+  'lumen.account.rootFoldersMismatch':
+    'Gordetako karpetak ez datoz bat hautatutakoekin. Berrikusi uneko balioak.',
+  'lumen.account.rootFoldersSaveFailure':
+    'Ezin izan dira eskaeren karpeten ezarpenak gorde.',
+  'lumen.account.rootFolder.movie': 'Filmak',
+  'lumen.account.rootFolder.series': 'Telesailak',
+  'lumen.account.rootFolder.music': 'Musika',
+  'lumen.account.rootFolder.books': 'Liburuak',
+  'lumen.account.rootFolder.audiobooks': 'Audioliburuak',
+  'lumen.account.rootFolder.comics': 'Komikiak',
+  'lumen.account.rootFolderDefault': 'Erabili zerbitzuaren karpeta lehenetsia',
+  'lumen.account.rootFolderUnavailable':
+    'Gordetako karpeta (oraingoz ez dago aukeran)',
+  'lumen.account.rootFolderServiceFailure':
+    'Ezin izan dira zerbitzu honen karpetak kargatu.',
+  'lumen.account.rootFolderNoServices':
+    'Ez dago eskaeretarako zerbitzurik konfiguratuta.',
+  'lumen.account.saveRootFolders': 'Gorde eskaeren karpetak',
+  'lumen.account.selectShown': 'Hautatu ikusgai daudenak',
+  'lumen.account.streamingSubscriptions': 'Streaming-harpidetzak',
+  'lumen.account.streamingSubscriptionsConfirmFailure':
+    'Ezin izan dira gordetako harpidetzak egiaztatu. Saiatu berriro.',
+  'lumen.account.streamingSubscriptionsSaveFailure':
+    'Ezin izan dira streaming-harpidetzak gorde. Saiatu berriro.',
+  'lumen.account.streamingSubscriptionsSaved':
+    'Streaming-harpidetzak gorde dira.',
+  'lumen.account.streamingSubscriptionsTip':
+    'Hautatu {region} eskualdean erabilgarri dauden eta harpidetuta dituzun zerbitzuak. SeerrNGk eskaerak egin daitezkeen zehazteko arauetan erabiltzen ditu.',
+  'lumen.account.themeColor.accent': 'Nabarmentze-kolorea',
+  'lumen.account.themeColor.border': 'Ertza',
+  'lumen.account.themeColor.menuDialogBackground':
+    'Menuen eta elkarrizketa-koadroen atzeko planoa',
+  'lumen.account.themeColor.pageBackground': 'Orriaren atzeko planoa',
+  'lumen.account.themeColor.primaryText': 'Testu nagusia',
+  'lumen.account.themeColor.raisedSurface': 'Gainazal goratua',
+  'lumen.account.themeColor.scrolledSearchHeader':
+    'Bilaketaren goiburua orria desplazatzean',
+  'lumen.account.themeColor.sidebarBackgroundEnd':
+    'Alboko barraren atzeko planoaren amaierako kolorea',
+  'lumen.account.themeColor.sidebarBackgroundStart':
+    'Alboko barraren atzeko planoaren hasierako kolorea',
+  'lumen.account.themeColor.sidebarBorder': 'Alboko barraren ertza',
+  'lumen.account.themeColor.sidebarHoverBackground':
+    'Alboko barraren atzeko planoa kurtsorea gainean dagoenean',
+  'lumen.account.themeColor.surface': 'Gainazala',
+  'lumen.account.themeColorHelp':
+    'Idatzi kolore-kode hamaseitar bat, adibidez #2950e0, edo utzi eremua hutsik balio lehenetsia erabiltzeko.',
+  'lumen.account.themeColorsSaveFailure':
+    'Ezin izan dira gaiaren koloreak gorde.',
+  'lumen.account.themeColorsSaved': 'Gaiaren koloreak gorde dira.',
+  'lumen.account.themeEditAll': 'Editatu balio pertsonalizatu guztiak',
+  'lumen.account.themeEditColors': 'Editatu gaiaren koloreak',
+  'lumen.account.themeJsonHelp':
+    'Editatu kontuko balio pertsonalizatuen objektua. Kendu gako bat haren balio lehenetsia berrezartzeko.',
+  'lumen.account.themeOverrideConfirmFailure':
+    'Zerbitzariak gordetzea onartu du, baina Lumenek ezin izan ditu kolore berriak egiaztatu.',
+  'lumen.account.themeOverrideInvalidJson':
+    'Idatzi JSON objektu bat, balio pertsonalizatuak testu-kateak edo zenbakiak direla.',
+  'lumen.account.themeOverrideJson': 'Gaiaren balio pertsonalizatuen JSONa',
+  'lumen.account.tvRequestSettings': 'Telesailen eskaeren ezarpenak',
+  'lumen.actions.exploreAssociations': 'Arakatu loturak',
+  'lumen.actions.searchProwlarr': 'Bilatu Prowlarr-en',
+  'lumen.admin.administrationCategories': 'Administrazio-kategoriak',
+  'lumen.admin.allSettingsTools': 'Ezarpen eta tresna guztiak',
+  'lumen.admin.back': 'Administrazioa',
+  'lumen.admin.dest.4k': '4K eskaerak',
+  'lumen.admin.dest.about': 'SeerrNGri buruz',
+  'lumen.admin.dest.apiKey': 'Aplikazioaren API gakoa',
+  'lumen.admin.dest.audiobookshelf': 'Audiobookshelf-en ezarpenak',
+  'lumen.admin.dest.backIssue': 'BackIssue zerbitzuak',
+  'lumen.admin.dest.books': 'Liburu- eta audioliburu-zerbitzuak',
+  'lumen.admin.dest.caches': 'Sistemaren cacheak',
+  'lumen.admin.dest.categories': 'Eduki-kategoriak',
+  'lumen.admin.dest.connectionHosts': 'Konexioen ostalariak',
+  'lumen.admin.dest.discovery': 'Edukiak ezagutzeko integrazioak',
+  'lumen.admin.dest.downloadClients': 'Deskarga-bezeroen ezarpenak',
+  'lumen.admin.dest.downloadRefresh': 'Deskarga-bezeroak freskatzeko tartea',
+  'lumen.admin.dest.general': 'Ezarpen orokorrak',
+  'lumen.admin.dest.jellystat': 'Jellystat-en ezarpenak',
+  'lumen.admin.dest.jobs': 'Programatutako zereginak',
+  'lumen.admin.dest.kapowarr': 'Kapowarr zerbitzuak',
+  'lumen.admin.dest.kavita': 'Kavitaren ezarpenak',
+  'lumen.admin.dest.lazyLibrarian': 'LazyLibrarian zerbitzuak',
+  'lumen.admin.dest.libraryMigration': 'Liburutegien migrazioa',
+  'lumen.admin.dest.lidarr': 'Lidarr zerbitzuak',
+  'lumen.admin.dest.logs': 'Sistemaren erregistroak',
+  'lumen.admin.dest.lumenSettings': 'Kideen esperientzia',
+  'lumen.admin.dest.mediaLibraries': 'Multimedia-zerbitzariaren liburutegiak',
+  'lumen.admin.dest.metadata': 'Metadatu-hornitzaileak',
+  'lumen.admin.dest.mylar': 'Mylar zerbitzuak',
+  'lumen.admin.dest.navidrome': 'Navidromeren ezarpenak',
+  'lumen.admin.dest.network': 'Sarearen ezarpenak',
+  'lumen.admin.dest.notifications': 'Instantziaren jakinarazpenak',
+  'lumen.admin.dest.overrideRules': 'Eskaeren ezarpenak gainidazteko arauak',
+  'lumen.admin.dest.prowlarr': 'Prowlarr-en ezarpenak',
+  'lumen.admin.dest.quotas': 'Eskaeren kuota lehenetsiak',
+  'lumen.admin.dest.requestDefaults': 'Eskaeren ezarpen lehenetsiak',
+  'lumen.admin.dest.defaultPermissions': 'Erabiltzaileen baimen lehenetsiak',
+  'lumen.admin.dest.defaultCategories': 'Erabiltzaileen kategoria lehenetsiak',
+  'lumen.admin.dest.radarr': 'Radarr zerbitzuak',
+  'lumen.admin.dest.readerDelivery': 'Irakurgailura bidaltzea',
+  'lumen.admin.dest.readmeabook': 'ReadMeABook-en ezarpenak',
+  'lumen.admin.dest.setupGuide': 'Konfigurazio-gida',
+  'lumen.admin.dest.shareRecognition': 'Partekatzea eta irudiak ezagutzea',
+  'lumen.admin.dest.softwareAcquisition': 'Softwarea eskuratzea',
+  'lumen.admin.dest.sonarr': 'Sonarr zerbitzuak',
+  'lumen.admin.dest.soulseek': 'Soulseek-en ezarpenak',
+  'lumen.admin.dest.sportarr': 'Sportarr zerbitzuak',
+  'lumen.admin.dest.spotifyImport':
+    'Spotifyko erreprodukzio-zerrendak inportatzea',
+  'lumen.admin.dest.steamImport': 'Steameko liburutegia inportatzea',
+  'lumen.admin.dest.swipe': 'Irristatzearen ezarpenak',
+  'lumen.admin.dest.tunerr': 'Tunerr-en ezarpenak',
+  'lumen.admin.dest.users': 'Erabiltzaileak',
+  'lumen.admin.dest.whisparr': 'Whisparr zerbitzuak',
+  'lumen.admin.group.booksAudiobooks': 'Audioliburuak eta liburuak',
+  'lumen.admin.group.music': 'Musika',
+  'lumen.admin.group.systemServices': 'Sistemaren zerbitzuak',
+  'lumen.admin.group.tvMovies': 'Telesailak eta filmak',
+  'lumen.admin.noSettingsMatch':
+    'Ez da bilaketarekin bat datorren ezarpenik aurkitu.',
+  'lumen.admin.open': 'Ireki',
+  'lumen.admin.searchResults': 'Bilaketaren emaitzak',
+  'lumen.admin.searchSettings': 'Bilatu ezarpenetan',
+  'lumen.admin.settingsTools': 'Ezarpenak eta tresnak',
+  'lumen.admin.title': 'Administrazioa',
+  'lumen.adminAbout.backToAccount': 'Administrazioa',
+  'lumen.adminAbout.developmentBuild':
+    'Zerbitzari hau garapen-konpilazio batekin ari da martxan.',
+  'lumen.adminAbout.discord': 'Discord',
+  'lumen.adminAbout.loadingServerInformation':
+    'Zerbitzariaren informazioa kargatzen…',
+  'lumen.adminAbout.releaseHistory.failure':
+    'Ezin izan da bertsioen historia kargatu.',
+  'lumen.adminAbout.releaseHistory.hide': 'Ezkutatu bertsioak',
+  'lumen.adminAbout.releaseHistory.loading': 'Bertsioak kargatzen…',
+  'lumen.adminAbout.releaseHistory.loadingNotes': 'Bertsio-oharrak kargatzen…',
+  'lumen.adminAbout.releaseHistory.retry': 'Saiatu berriro',
+  'lumen.adminAbout.releaseHistory.show': 'Erakutsi bertsioak',
+  'lumen.adminAbout.releaseHistory.title': 'Bertsioen historia',
+  'lumen.adminAbout.releaseNotes': 'Bertsio-oharrak',
+  'lumen.adminAbout.serverInformation': 'zerbitzariaren informazioa',
+  'lumen.adminAbout.serverInformationTitle': 'Zerbitzariaren informazioa',
+  'lumen.adminAbout.supportAndReleases': 'Laguntza eta bertsioak',
+  'lumen.adminAbout.unavailable': 'Ez dago eskuragarri',
+  'lumen.adminAbout.updateAvailable': 'Eguneraketa eskuragarri',
+  'lumen.adminAbout.versionCheckDisabled': 'Bertsio-egiaztapena desgaituta',
+  'lumen.adminCaches.apiCaches': 'APIen cacheak',
+  'lumen.adminCaches.apiDescription':
+    'SeerrNGk kanpoko APIen amaiera-puntuen erantzunak cachean gordetzen ditu, errendimendua hobetzeko eta dei errepikatuak gutxitzeko.',
+  'lumen.adminCaches.avatars': 'Abatarrak',
+  'lumen.adminCaches.cacheFlushed': 'Hustu da: {name}.',
+  'lumen.adminCaches.confirmFlush': 'Cachea hustu?',
+  'lumen.adminCaches.diskLocation': 'Diskoko cachearen kokalekua',
+  'lumen.adminCaches.dnsFlushed': 'Hustu da: {name}.',
+  'lumen.adminCaches.dnsDescription':
+    'SeerrNGk DNS kontsulten emaitzak cachean gordetzen ditu, zerbitzuetara konektatzean eskaera errepikatuak gutxitzeko.',
+  'lumen.adminCaches.dnsStatsDescription':
+    'Estatistika hauek DNS cacheko sarrera guztien datuak biltzen dituzte.',
+  'lumen.adminCaches.dnsUnavailable':
+    'DNS cachearen datuak ez daude eskuragarri.',
+  'lumen.adminCaches.flush': 'Hustu',
+  'lumen.adminCaches.flushDnsEntry': 'Ezabatu DNS sarrera',
+  'lumen.adminCaches.flushFailure': 'Ezin izan da cache hau hustu.',
+  'lumen.adminCaches.imageCaches': 'Irudien cacheak',
+  'lumen.adminCaches.imageDescription':
+    'Cacheko irudiak SeerrNG aplikazioaren biltegian gordetzen dira.',
+  'lumen.adminCaches.loading': 'Sistemaren cacheak kargatzen…',
+  'lumen.adminCaches.metric.size': 'Tamaina',
+  'lumen.adminCaches.metric.cacheMaxEntries': 'Gehieneko sarrera kopurua',
+  'lumen.adminCaches.noApiCaches': 'Ez dago API cacherik.',
+  'lumen.adminCaches.noDnsEntries': 'Ez dago sarrerarik DNS cachean.',
+  'lumen.adminCaches.refresh': 'Freskatu',
+  'lumen.adminCaches.scheduledJobs': 'Programatutako atazak',
+  'lumen.adminCaches.systemCaches': 'sistemaren cacheak',
+  'lumen.adminCaches.title': 'Sistemaren cacheak',
+  'lumen.adminCaches.tmdbImages': 'TMDBko irudiak',
+  'lumen.adminCategories.adultEnabledNote':
+    'Helduentzako edukia arakatzeko, Whisparr v3 zerbitzua konfiguratuta egon behar da, eta kontuak baimena izan behar du. Kontu mugatuek ezin dute eduki hori arakatu.',
+  'lumen.adminCategories.ageGateConfirmFailure':
+    'Zerbitzariak ez du baieztatu adin-kontrolaren ezarpenak gorde direnik.',
+  'lumen.adminCategories.ageGateSaveFailure':
+    'Ezin izan dira adin-kontrolaren ezarpenak gorde.',
+  'lumen.adminCategories.ageGateSaved':
+    'Adin-kontrolaren ezarpenak gorde dira.',
+  'lumen.adminCategories.backToAccount': 'Administrazioa',
+  'lumen.adminCategories.categoriesWhat': 'eduki-kategoriak',
+  'lumen.adminCategories.confirmFailure':
+    'Zerbitzariak ez du baieztatu kategoriak gorde direnik.',
+  'lumen.adminCategories.defaultCategoriesSaved':
+    'Kategoriak lehenetsiak gorde dira.',
+  'lumen.adminCategories.defaultUserCategories':
+    'Erabiltzaileen kategoria lehenetsiak',
+  'lumen.adminCategories.defaultsDescription':
+    'Aukera hauek ezarpen lehenetsiak heredatzen dituzten kontuei aplikatzen zaizkie. Instantzia osoko kategoria-murrizketek indarrean jarraitzen dute.',
+  'lumen.adminCategories.loading': 'Eduki-kategoriak kargatzen…',
+  'lumen.adminCategories.saveAgeGate': 'Gorde adin-kontrola',
+  'lumen.adminCategories.saveCategories': 'Gorde kategoriak',
+  'lumen.adminCategories.saveDefaultCategories': 'Gorde kategoria lehenetsiak',
+  'lumen.adminCategories.unavailable':
+    'Kategorien ezarpenak ez daude erabilgarri.',
+  'lumen.adminConnectionHosts.add': 'Gehitu ostalaria',
+  'lumen.adminConnectionHosts.backToAccount': 'Administrazioa',
+  'lumen.adminConnectionHosts.description':
+    'Gorde ostalari-izenak edo IP helbideak zerbitzuen ezarpenetan berrerabiltzeko. Gordetako helbide bat berrerabiltzean, ostalari-izena edo IP helbidea bakarrik aldatzen da, eskemarik edo atakarik gehitu gabe. Ez da ostalaria probatzen, ezta harekin konexiorik ezartzen ere.',
+  'lumen.adminConnectionHosts.discard': 'Baztertu aldaketak',
+  'lumen.adminConnectionHosts.duplicateName':
+    'Gordetako ostalariek izen desberdinak izan behar dituzte.',
+  'lumen.adminConnectionHosts.empty': 'Ez da konexio-ostalaririk gorde.',
+  'lumen.adminConnectionHosts.hostname': 'Ostalari-izena',
+  'lumen.adminConnectionHosts.invalidAddress':
+    'Sartu gordetako ostalari-izen edo IP helbide baliodun bat.',
+  'lumen.adminConnectionHosts.invalidHost':
+    'Sartu ostalariarentzako izen bat (gehienez 64 karaktere) eta ostalari-izen edo IP helbide bat, eskemarik eta atakarik gabe.',
+  'lumen.adminConnectionHosts.invalidPayload':
+    'Gordetako ostalariak ez dira baliozkoak.',
+  'lumen.adminConnectionHosts.loadFailureTitle':
+    'Ezin izan dira konexio-ostalariak kargatu',
+  'lumen.adminConnectionHosts.loading': 'Konexio-ostalariak kargatzen…',
+  'lumen.adminConnectionHosts.maximumHosts':
+    'Gehienez 16 konexio-ostalari gorde daitezke.',
+  'lumen.adminConnectionHosts.name': 'Izena',
+  'lumen.adminConnectionHosts.portIncluded':
+    'Gordetako ostalari-izenek ezin dute atakarik izan.',
+  'lumen.adminConnectionHosts.remove': 'Kendu ostalaria',
+  'lumen.adminConnectionHosts.removeHost': 'Kendu {index}. ostalaria',
+  'lumen.adminConnectionHosts.requiredFields':
+    'Gordetako ostalari bakoitzak izena eta ostalari-izena behar ditu.',
+  'lumen.adminConnectionHosts.retry': 'Saiatu berriro',
+  'lumen.adminConnectionHosts.save': 'Gorde aldaketak',
+  'lumen.adminConnectionHosts.saveFailure':
+    'Ezin izan dira konexio-ostalariak gorde.',
+  'lumen.adminConnectionHosts.confirmFailure':
+    'Ezin izan da egiaztatu konexio-ostalariak gorde direnik.',
+  'lumen.adminConnectionHosts.saved': 'Konexio-ostalariak gorde dira.',
+  'lumen.adminConnectionHosts.sectionTitle': 'Gordetako ostalariak',
+  'lumen.adminConnectionHosts.title': 'Konexio-ostalariak',
+  'lumen.adminConnectionHosts.what': 'konexio-ostalariak',
+  'lumen.adminDiscovery.back': 'Administrazioa',
+  'lumen.adminDiscovery.clear':
+    'Ezabatu {provider} hornitzailearen kredentzialak',
+  'lumen.adminDiscovery.configured': 'Konfiguratuta',
+  'lumen.adminDiscovery.credentials': 'edukia aurkitzeko kredentzialak',
+  'lumen.adminDiscovery.field.apiKey': 'API gakoa',
+  'lumen.adminDiscovery.field.clientId': 'Bezeroaren IDa',
+  'lumen.adminDiscovery.field.clientSecret': 'Bezeroaren sekretua',
+  'lumen.adminDiscovery.forbidden':
+    'Ez duzu integrazioen kredentzialak aldatzeko baimenik.',
+  'lumen.adminDiscovery.help':
+    'Sartu kredentzial berriak edo erabili Ezabatu aukera hornitzaile baten gordetako kredentzialak kentzeko. Hautatu Gorde aldaketak aplikatzeko.',
+  'lumen.adminDiscovery.loading': 'Edukia aurkitzeko kredentzialak kargatzen…',
+  'lumen.adminDiscovery.provider.anilist': 'AniList',
+  'lumen.adminDiscovery.provider.mdblist': 'MDBList',
+  'lumen.adminDiscovery.provider.simkl': 'Simkl',
+  'lumen.adminDiscovery.provider.trakt': 'Trakt',
+  'lumen.adminDiscovery.save': 'Gorde edukia aurkitzeko kredentzialak',
+  'lumen.adminDiscovery.confirmFailure':
+    'Ezin izan da egiaztatu edukia aurkitzeko kredentzialak gorde direnik. Saiatu berriro.',
+  'lumen.adminDiscovery.saveFailure':
+    'Ezin izan dira edukia aurkitzeko kredentzialak gorde. Saiatu berriro.',
+  'lumen.adminDiscovery.saved': 'Edukia aurkitzeko kredentzialak gorde dira.',
+  'lumen.adminDiscovery.saving': 'Gordetzen…',
+  'lumen.adminDiscovery.title': 'Edukia aurkitzeko integrazioak',
+  'lumen.adminDiscovery.unconfigured': 'Konfiguratu gabe',
+  'lumen.adminDownloadClients.addDownload': 'Gehitu deskarga-bezeroa',
+  'lumen.adminDownloadClients.addTorrent': 'Gehitu torrent-bezeroa',
+  'lumen.adminDownloadClients.addUsenet': 'Gehitu Usenet bezeroa',
+  'lumen.adminDownloadClients.apiKey': 'API gakoa',
+  'lumen.adminDownloadClients.apiToken': 'API tokena',
+  'lumen.adminDownloadClients.clientType': 'Bezero mota',
+  'lumen.adminDownloadClients.discardChanges': 'Baztertu aldaketak',
+  'lumen.adminDownloadClients.hostname': 'Ostalari-izena',
+  'lumen.adminDownloadClients.lastCheckFailed':
+    'Azken egiaztapenak huts egin du.',
+  'lumen.adminDownloadClients.lastCheckPassed':
+    'Azken egiaztapena ondo joan da.',
+  'lumen.adminDownloadClients.loadFailureTitle':
+    'Ezin izan dira deskarga-bezeroen ezarpenak kargatu',
+  'lumen.adminDownloadClients.loading':
+    'Deskarga-bezeroen ezarpenak kargatzen…',
+  'lumen.adminDownloadClients.name': 'Izena',
+  'lumen.adminDownloadClients.newClient': 'Deskarga-bezero berria',
+  'lumen.adminDownloadClients.noClients':
+    'Ez dago deskarga-bezerorik konfiguratuta.',
+  'lumen.adminDownloadClients.pageTitle': 'Deskarga-bezeroen ezarpenak',
+  'lumen.adminDownloadClients.password': 'Pasahitza',
+  'lumen.adminDownloadClients.port': 'Ataka',
+  'lumen.adminDownloadClients.profile.both': 'Usenet eta torrentak',
+  'lumen.adminDownloadClients.profile.torrent': 'Torrentak',
+  'lumen.adminDownloadClients.profile.usenet': 'Usenet',
+  'lumen.adminDownloadClients.readLiveProgress':
+    'Irakurri aurrerapena denbora errealean',
+  'lumen.adminDownloadClients.refreshInterval': 'Freskatze-tartea (segundotan)',
+  'lumen.adminDownloadClients.removeClient': 'Kendu bezeroa',
+  'lumen.adminDownloadClients.removeSavedCredential':
+    'Kendu gordetako kredentziala',
+  'lumen.adminDownloadClients.saveChanges': 'Gorde aldaketak',
+  'lumen.adminDownloadClients.saveFailure':
+    'Ezin izan dira deskarga-bezeroen ezarpenak eguneratu.',
+  'lumen.adminDownloadClients.confirmFailure':
+    'Ezin izan dira gordetako deskarga-bezeroen ezarpenak egiaztatu.',
+  'lumen.adminDownloadClients.savedCredential': 'Gordetako kredentziala',
+  'lumen.adminDownloadClients.sectionTitle':
+    'Deskargen aurrerapena denbora errealean',
+  'lumen.adminDownloadClients.settingsSaved':
+    'Deskarga-bezeroen ezarpenak gorde dira.',
+  'lumen.adminDownloadClients.setupProfile': 'Deskargen konfigurazio-profila',
+  'lumen.adminDownloadClients.testClient': 'Probatu bezeroa',
+  'lumen.adminDownloadClients.testConnected': 'Konexioa ezarri da: {client}.',
+  'lumen.adminDownloadClients.testConnectedVersion':
+    'Konexioa ezarri da: {client} ({version}).',
+  'lumen.adminDownloadClients.urlBase': 'Oinarrizko URLa',
+  'lumen.adminDownloadClients.useHttps': 'Erabili HTTPS',
+  'lumen.adminDownloadClients.username': 'Erabiltzaile-izena',
+  'lumen.adminGeneral.apiKey.confirmBody':
+    'Uneko gakoak berehala utziko dio funtzionatzeari. Eguneratu hura erabiltzen duten integrazioak.',
+  'lumen.adminGeneral.apiKey.confirmFailure':
+    'Ezin izan da API gako berria egiaztatu.',
+  'lumen.adminGeneral.apiKey.confirmTitle':
+    'Aplikazioaren API gakoa berriro sortu nahi duzu?',
+  'lumen.adminGeneral.apiKey.copied': 'Aplikazioaren API gakoa kopiatu da.',
+  'lumen.adminGeneral.apiKey.copy': 'Kopiatu gakoa',
+  'lumen.adminGeneral.apiKey.copyFallback': 'Erakutsi gakoa eskuz kopiatzeko.',
+  'lumen.adminGeneral.apiKey.hide': 'Ezkutatu gakoa',
+  'lumen.adminGeneral.apiKey.keepCurrent': 'Mantendu uneko gakoa',
+  'lumen.adminGeneral.apiKey.label': 'API gakoa',
+  'lumen.adminGeneral.apiKey.regenerate': 'Sortu gako berria',
+  'lumen.adminGeneral.apiKey.regenerateFailure':
+    'Ezin izan da API gako berria sortu.',
+  'lumen.adminGeneral.apiKey.regenerated':
+    'Aplikazioaren API gako berria sortu da.',
+  'lumen.adminGeneral.apiKey.reveal': 'Erakutsi gakoa',
+  'lumen.adminGeneral.apiKey.title': 'Aplikazioaren API gakoa',
+  'lumen.adminGeneral.application': 'Aplikazioa',
+  'lumen.adminGeneral.applicationSettings': 'aplikazioaren ezarpenak',
+  'lumen.adminGeneral.applicationUrlHelp':
+    'SeerrNGk bidaltzen dituen esteketan erabiltzen den helbide publikoa.',
+  'lumen.adminGeneral.availabilityDistinguish':
+    'Markatu partekatutako edukia eskuragarri dagoela',
+  'lumen.adminGeneral.availabilityHide':
+    'Ezkutatu partekatutako edukiaren eskuragarritasuna',
+  'lumen.adminGeneral.availabilityShow': 'Erakutsi eskuragarritasuna guztiei',
+  'lumen.adminGeneral.backToAccount': 'Administrazioa',
+  'lumen.adminGeneral.bundledLumen': 'Lumen integratua',
+  'lumen.adminGeneral.companionUrl': 'Lumen osagarriaren URLa',
+  'lumen.adminGeneral.confirmFailure':
+    'Ezin izan dira gordetako aplikazio-ezarpenak egiaztatu.',
+  'lumen.adminGeneral.defaultInterface': 'Interfaze lehenetsia',
+  'lumen.adminGeneral.downloadMappings.confirmFailure':
+    'Ezin izan dira gordetako bide-parekatzeak egiaztatu.',
+  'lumen.adminGeneral.downloadMappings.field':
+    'Liburutegiko bideen parekatzeak',
+  'lumen.adminGeneral.downloadMappings.help':
+    'Sartu JSON array bat. Parekatze bakoitzak serviceType, aukerako serviceId, remoteRoot eta localRoot ditu. Erabili liburutegiko erro zehatzak: SeerrNGk parekatutako erro baten barruan ebazten diren bideetako fitxategiak soilik eskaintzen ditu.',
+  'lumen.adminGeneral.downloadMappings.jsonError':
+    'Sartu gehienez 100 bide-parekatze dituen JSON array bat.',
+  'lumen.adminGeneral.downloadMappings.saveButton':
+    'Gorde liburutegiko bideen parekatzeak',
+  'lumen.adminGeneral.downloadMappings.saveFailure':
+    'Ezin izan dira liburutegiko bideen parekatzeak gorde.',
+  'lumen.adminGeneral.downloadMappings.saved':
+    'Liburutegiko bideen parekatzeak gorde dira.',
+  'lumen.adminGeneral.downloadMappings.title': 'Deskargatu kopiak',
+  'lumen.adminGeneral.field.applicationTitle': 'Aplikazioaren izenburua',
+  'lumen.adminGeneral.field.applicationUrl': 'Aplikazioaren URLa',
+  'lumen.adminGeneral.field.youtubeUrl': 'YouTubeko trailerraren URLa',
+  'lumen.adminGeneral.fullSeerr': 'SeerrNG osoa',
+  'lumen.adminGeneral.help.cacheImages':
+    'Bideratu onartutako irudiak SeerrNG zerbitzariaren bidez eta gorde cachean.',
+  'lumen.adminGeneral.help.enforceDefaultFrontend':
+    'Erabili instantziaren aukera lehenetsia, nabigatzaileak beste aukera bat gogoratzen badu ere.',
+  'lumen.adminGeneral.help.jellyfinQuickConnectOnly':
+    'Erabili Quick Connect Jellyfinen saioa hasteko, eta desgaitu pasahitz bidezko eta plugin bidezko saio-hasiera.',
+  'lumen.adminGeneral.help.localLogin':
+    'Utzi erabiltzaileei SeerrNGko helbide elektronikoarekin eta pasahitzarekin saioa hasten.',
+  'lumen.adminGeneral.help.lockLumenForNonAdmins':
+    'Birbideratu saiorik hasi ez duten bisitariak eta administratzaile ez diren erabiltzaileak SeerrNGren orri klasikoetatik Lumen integratura, eta ezkutatu SeerrNGren estekak saioa hasteko orrian.',
+  'lumen.adminGeneral.help.mediaServerLogin':
+    'Utzi erabiltzaileei lotutako multimedia-zerbitzariko kontuarekin saioa hasten.',
+  'lumen.adminGeneral.help.newPlexLogin':
+    'Utzi baldintzak betetzen dituzten multimedia-zerbitzariko erabiltzaileei saioa hasten, aurrez haien kontuak inportatu gabe.',
+  'lumen.adminGeneral.help.versionCheck':
+    'Egiaztatu automatikoki GitHuben bertsio berririk dagoen.',
+  'lumen.adminGeneral.keepSignIn':
+    'Utzi gaituta gutxienez saioa hasteko metodo bat.',
+  'lumen.adminGeneral.loadFailure':
+    'Ezin izan dira aplikazioaren ezarpenak kargatu.',
+  'lumen.adminGeneral.loading': 'Aplikazioaren ezarpenak kargatzen…',
+  'lumen.adminGeneral.mediaCategories': 'Eduki-kategoriak',
+  'lumen.adminGeneral.mediaServerPasswordNeeded':
+    'Multimedia-zerbitzariaren bidez saioa hasten duten erabiltzaileek SeerrNGko pasahitza behar dute saioa hasteko.',
+  'lumen.adminGeneral.otherAvailability':
+    'Beste erabiltzaileen eskuragarritasuna',
+  'lumen.adminGeneral.otherAvailabilityHelp':
+    'Aukeratu eskuragarritasuna nola erakutsi erabiltzaileak kopia horretarako eskaera onarturik edo osaturik ez duenean.',
+  'lumen.adminGeneral.permissions.adminWarning':
+    'Ezarpen lehenetsi honek administratzaile-baimen guztiak ematen ditu.',
+  'lumen.adminGeneral.permissions.confirmBody':
+    'Instantziako ezarpen lehenetsiak erabiltzen dituzten kontu berriek baimen hauek jasoko dituzte.',
+  'lumen.adminGeneral.permissions.confirmFailure':
+    'Ezin izan dira gordetako baimen lehenetsiak egiaztatu.',
+  'lumen.adminGeneral.permissions.confirmTitle': 'Baimen lehenetsiak gorde?',
+  'lumen.adminGeneral.permissions.edit': 'Editatu baimen lehenetsiak',
+  'lumen.adminGeneral.permissions.goBack': 'Itzuli',
+  'lumen.adminGeneral.permissions.group': 'Baimen lehenetsiak',
+  'lumen.adminGeneral.permissions.help':
+    'SeerrNGk baimen hauek esleitzen dizkie instantziako ezarpen lehenetsiak erabiltzen dituzten kontu berriei.',
+  'lumen.adminGeneral.permissions.save': 'Gorde baimen lehenetsiak',
+  'lumen.adminGeneral.permissions.saveFailure':
+    'Ezin izan dira baimen lehenetsiak gorde.',
+  'lumen.adminGeneral.permissions.saved': 'Baimen lehenetsiak gorde dira.',
+  'lumen.adminGeneral.permissions.title': 'Erabiltzaileen baimen lehenetsiak',
+  'lumen.adminGeneral.quotas.categoriesLink':
+    'Erabiltzaileen kategoria lehenetsiak',
+  'lumen.adminGeneral.quotas.category.adult': 'Helduentzako edukia',
+  'lumen.adminGeneral.quotas.category.book': 'Liburuak',
+  'lumen.adminGeneral.quotas.category.comic': 'Komikiak',
+  'lumen.adminGeneral.quotas.category.magazine': 'Aldizkariak',
+  'lumen.adminGeneral.quotas.category.movie': 'Filmak',
+  'lumen.adminGeneral.quotas.category.music': 'Musika',
+  'lumen.adminGeneral.quotas.category.software': 'Softwarea',
+  'lumen.adminGeneral.quotas.category.tv': 'Telesailak',
+  'lumen.adminGeneral.quotas.categoryLabel': 'Kuotaren eduki mota',
+  'lumen.adminGeneral.quotas.confirmFailure':
+    'Ezin izan da gordetako kuota lehenetsia egiaztatu.',
+  'lumen.adminGeneral.quotas.help':
+    'Kuota lehenetsiak berariazko kuotarik ez duten kontuei aplikatzen zaizkie. Eskaeren muga 0 bada, eskaera kopurua mugagabea da. Muga 0 baino handiagoa bada eta kuotaren egun kopurua 0 bada, eskaera guztiak zenbatzen dira, noiz egin diren kontuan hartu gabe.',
+  'lumen.adminGeneral.quotas.permissionsLink':
+    'Erabiltzaileen baimen lehenetsiak',
+  'lumen.adminGeneral.quotas.quotaDays': 'Kuotaren egun kopurua',
+  'lumen.adminGeneral.quotas.quotaLimit': 'Eskaeren muga',
+  'lumen.adminGeneral.quotas.save': 'Gorde kuota lehenetsia',
+  'lumen.adminGeneral.quotas.saveFailure':
+    'Ezin izan da kuota lehenetsia gorde.',
+  'lumen.adminGeneral.quotas.saved': 'Eskaeren kuota lehenetsia gorde da.',
+  'lumen.adminGeneral.quotas.title': 'Eskaeren kuota lehenetsiak',
+  'lumen.adminGeneral.requestDefaults.title': 'Eskaeren ezarpen lehenetsiak',
+  'lumen.adminGeneral.requestSettings.confirmFailure':
+    'Ezin izan dira gordetako eskaera-ezarpenak egiaztatu.',
+  'lumen.adminGeneral.requestSettings.enableSpecialEpisodes':
+    'Baimendu atal bereziak eskatzea',
+  'lumen.adminGeneral.requestSettings.enableSpecialEpisodesHelp':
+    'Erakutsi atal bereziak erabiltzaileek eskatu nahi dituzten denboraldiak hautatzean.',
+  'lumen.adminGeneral.requestSettings.loading':
+    'Instantziako eskaera-ezarpenak kargatzen…',
+  'lumen.adminGeneral.requestSettings.partialRequestsEnabled':
+    'Onartu telesailen eskaera partzialak',
+  'lumen.adminGeneral.requestSettings.partialRequestsEnabledHelp':
+    'Utzi erabiltzaileei telesail baten denboraldiak banaka eskatzen.',
+  'lumen.adminGeneral.requestSettings.saveButton':
+    'Gorde instantziako eskaeren ezarpenak',
+  'lumen.adminGeneral.requestSettings.saveFailure':
+    'Ezin izan dira instantziako eskaeren ezarpenak gorde. Saiatu berriro.',
+  'lumen.adminGeneral.requestSettings.saved':
+    'Instantziako eskaeren ezarpenak gorde dira.',
+  'lumen.adminGeneral.requestSettings.what': 'eskaeren ezarpenak',
+  'lumen.adminGeneral.requestSettings.title': 'Instantziako eskaeren ezarpenak',
+  'lumen.adminGeneral.requestSettings.trackEpisodeAvailability':
+    'Jarraitu atalen erabilgarritasuna banaka',
+  'lumen.adminGeneral.requestSettings.trackEpisodeAvailabilityHelp':
+    'Erregistratu atalen fitxategiak Sonarr, Plex, Jellyfin eta Emby eskaneatzean. Sonarr bidezko jarraipenak TheTVDB behar du. Doitu telesail-liburutegi bakoitzeko atalen zenbakitzea haren metadatu-hornitzailearen arabera.',
+  'lumen.adminGeneral.saveButton': 'Gorde aplikazioaren ezarpenak',
+  'lumen.adminGeneral.saveFailure':
+    'Ezin izan dira aplikazioaren ezarpenak gorde.',
+  'lumen.adminGeneral.saved': 'Aplikazioaren ezarpenak gorde dira.',
+  'lumen.adminGeneral.spotify.clientIdHelp':
+    'Sortu aplikazio bat Spotify garatzaileen panelean eta kopiatu haren bezero-IDa.',
+  'lumen.adminGeneral.spotify.clientSecretHelp':
+    'Spotifyren bezero-sekretua SeerrNGn gordetzen da, eta gorde ondoren ez da inoiz osorik erakusten.',
+  'lumen.adminGeneral.spotify.confirmFailure':
+    'Ezin izan dira gordetako Spotify kredentzialak egiaztatu.',
+  'lumen.adminGeneral.spotify.removeSecret':
+    'Ezabatu gordetako Spotify sekretua',
+  'lumen.adminGeneral.spotify.saveButton': 'Gorde Spotify kredentzialak',
+  'lumen.adminGeneral.spotify.saveFailure':
+    'Ezin izan dira Spotify kredentzialak gorde.',
+  'lumen.adminGeneral.spotify.saved': 'Spotify kredentzialak gorde dira.',
+  'lumen.adminGeneral.spotify.secretSaved':
+    'Sekretu bat gordeta dago. Utzi eremua hutsik hura mantentzeko.',
+  'lumen.adminGeneral.spotify.title':
+    'Spotifyko erreprodukzio-zerrenden inportazioa',
+  'lumen.adminGeneral.standaloneLumen': 'Lumen autonomoa',
+  'lumen.adminGeneral.switch.cacheImages': 'Gorde irudiak cachean',
+  'lumen.adminGeneral.switch.enforceDefaultFrontend':
+    'Behartu interfaze lehenetsia erabiltzera',
+  'lumen.adminGeneral.switch.jellyfinQuickConnectOnly':
+    'Eskatu Jellyfin Quick Connect erabiltzea',
+  'lumen.adminGeneral.switch.localLogin': 'Saio-hasiera lokala',
+  'lumen.adminGeneral.switch.lockLumenForNonAdmins':
+    'Mantendu administratzaile ez direnak Lumenen',
+  'lumen.adminGeneral.switch.mediaServerLogin':
+    'Hasi saioa multimedia-zerbitzariaren bidez',
+  'lumen.adminGeneral.switch.newPlexLogin':
+    'Onartu multimedia-zerbitzariko erabiltzaile berriak',
+  'lumen.adminGeneral.switch.versionCheck': 'Bertsioaren egiaztapena',
+  'lumen.adminGeneral.title': 'Ezarpen orokorrak',
+  'lumen.adminGeneral.youtubeUrlHelp':
+    'Norberak ostatatutako YouTube erreproduzigailu baterako aukerako URL aurrizkia. SeerrNGk bideoaren IDa eransten dio amaieran.',
+  'lumen.adminJobs.backToAccount': 'Administrazioa',
+  'lumen.adminJobs.cancelEditing': 'Utzi editatzeari',
+  'lumen.adminJobs.cancellationUnavailable': 'Ezin da bertan behera utzi',
+  'lumen.adminJobs.cronSchedule': 'Cron programazioa',
+  'lumen.adminJobs.disableSchedule': 'Desgaitu programazioa',
+  'lumen.adminJobs.editSchedule': 'Editatu programazioa',
+  'lumen.adminJobs.empty': 'Ez dago programatutako atazarik.',
+  'lumen.adminJobs.enableSchedule': 'Gaitu programazioa',
+  'lumen.adminJobs.frequency.atSeconds':
+    'Minutu bakoitzeko 0. eta 45. segundoetan',
+  'lumen.adminJobs.frequency.custom': 'Programazio pertsonalizatua',
+  'lumen.adminJobs.frequency.daily': 'Egunero, 01:00etan',
+  'lumen.adminJobs.frequency.days.few': 'Hileko {count} egunean behin',
+  'lumen.adminJobs.frequency.days.many': 'Hileko {count} egunean behin',
+  'lumen.adminJobs.frequency.days.one': 'Hileko {count} egunean behin',
+  'lumen.adminJobs.frequency.days.other': 'Hileko {count} egunean behin',
+  'lumen.adminJobs.frequency.days.two': 'Hileko {count} egunean behin',
+  'lumen.adminJobs.frequency.hours.few': '{count} orduan behin',
+  'lumen.adminJobs.frequency.hours.many': '{count} orduan behin',
+  'lumen.adminJobs.frequency.hours.one': '{count} orduan behin',
+  'lumen.adminJobs.frequency.hours.other': '{count} orduan behin',
+  'lumen.adminJobs.frequency.hours.two': '{count} orduan behin',
+  'lumen.adminJobs.frequency.label': 'Maiztasuna',
+  'lumen.adminJobs.frequency.minutes.few': '{count} minutuan behin',
+  'lumen.adminJobs.frequency.minutes.many': '{count} minutuan behin',
+  'lumen.adminJobs.frequency.minutes.one': '{count} minutuan behin',
+  'lumen.adminJobs.frequency.minutes.other': '{count} minutuan behin',
+  'lumen.adminJobs.frequency.minutes.two': '{count} minutuan behin',
+  'lumen.adminJobs.frequency.seconds.few': '{count} segundoan behin',
+  'lumen.adminJobs.frequency.seconds.many': '{count} segundoan behin',
+  'lumen.adminJobs.frequency.seconds.one': '{count} segundoan behin',
+  'lumen.adminJobs.frequency.seconds.other': '{count} segundoan behin',
+  'lumen.adminJobs.frequency.seconds.two': '{count} segundoan behin',
+  'lumen.adminJobs.confirmFailure':
+    'Ezin izan da gordetako programazioa berretsi. Saiatu berriro.',
+  'lumen.adminJobs.goBack': 'Itzuli',
+  'lumen.adminJobs.idle': 'Inaktibo',
+  'lumen.adminJobs.loading': 'Programatutako zereginak kargatzen…',
+  'lumen.adminJobs.nextRun': 'Hurrengo exekuzioa: {date}',
+  'lumen.adminJobs.refresh': 'Freskatu',
+  'lumen.adminJobs.running': 'Martxan',
+  'lumen.adminJobs.saveSchedule': 'Gorde programazioa',
+  'lumen.adminJobs.scheduledJobs': 'programatutako zereginak',
+  'lumen.adminJobs.scheduleSaved': 'Programazioa gorde da.',
+  'lumen.adminJobs.systemCaches': 'Sistemaren cacheak',
+  'lumen.adminJobs.title': 'Programatutako zereginak',
+  'lumen.adminJobs.updateFailure': 'Ezin izan da zeregina eguneratu.',
+  'lumen.adminLogs.backToAccount': 'Administrazioa',
+  'lumen.adminLogs.copyFailure': 'Ezin izan da erregistroko sarrera kopiatu.',
+  'lumen.adminLogs.level.debug': 'Arazketa-maila eta goragokoak',
+  'lumen.adminLogs.level.error': 'Erroreak soilik',
+  'lumen.adminLogs.level.info': 'Informazio-mailatik gora',
+  'lumen.adminLogs.level.warn': 'Abisuak eta erroreak',
+  'lumen.adminLogs.liveRefresh': 'Eguneratu zuzenean',
+  'lumen.adminLogs.loading': 'Sistemaren erregistroak kargatzen…',
+  'lumen.adminLogs.logLocation':
+    'Erregistro hauek stdout irteeran edo erregistro-fitxategi honetan ere ikus ditzakezu zuzenean:',
+  'lumen.adminLogs.nextPage': 'Hurrengo orria',
+  'lumen.adminLogs.noResults':
+    'Ez dago iragazki hauekin bat datorren erregistrorik.',
+  'lumen.adminLogs.showAll': 'Erakutsi erregistro guztiak',
+  'lumen.adminLogs.page': '{page}. orria',
+  'lumen.adminLogs.pageSize': 'Orrialdearen tamaina',
+  'lumen.adminLogs.previousPage': 'Aurreko orria',
+  'lumen.adminLogs.refresh': 'Eguneratu',
+  'lumen.adminLogs.search': 'Bilatu',
+  'lumen.adminLogs.systemLogs': 'sistemaren erregistroak',
+  'lumen.adminLogs.title': 'Sistemaren erregistroak',
+  'lumen.adminMediaLibraries.administration': 'Administrazioa',
+  'lumen.adminMediaLibraries.audiobooks': 'Audioliburuak',
+  'lumen.adminMediaLibraries.automatic': 'Automatikoa',
+  'lumen.adminMediaLibraries.cancelScan': 'Utzi eskaneatzea',
+  'lumen.adminMediaLibraries.configureServer':
+    'Konfiguratu multimedia-zerbitzari bat haren liburutegiak kudeatzeko.',
+  'lumen.adminMediaLibraries.disableAll': 'Desgaitu guztiak',
+  'lumen.adminMediaLibraries.enableAll': 'Gaitu guztiak',
+  'lumen.adminMediaLibraries.enableLibrary': 'Gaitu {name}',
+  'lumen.adminMediaLibraries.enabled': 'Gaituta',
+  'lumen.adminMediaLibraries.episodeOrder': 'Atalen ordena',
+  'lumen.adminMediaLibraries.episodeOrderFor': 'Atalen ordena ({name})',
+  'lumen.adminMediaLibraries.fullScan': 'Eskaneatu liburutegi osoa',
+  'lumen.adminMediaLibraries.libraries':
+    'multimedia-zerbitzariaren liburutegiak',
+  'lumen.adminMediaLibraries.libraryType': 'Liburutegi mota',
+  'lumen.adminMediaLibraries.libraryTypeFor': 'Liburutegi mota ({name})',
+  'lumen.adminMediaLibraries.loadLibrariesFailure':
+    'Ezin izan dira multimedia-zerbitzariaren liburutegiak kargatu',
+  'lumen.adminMediaLibraries.loadSettingsFailure':
+    'Ezin izan dira multimedia-zerbitzariaren ezarpenak kargatu',
+  'lumen.adminMediaLibraries.loadingLibraries': 'Liburutegiak kargatzen…',
+  'lumen.adminMediaLibraries.loadingServer':
+    'Multimedia-zerbitzaria kargatzen…',
+  'lumen.adminMediaLibraries.noLibraries':
+    'Ez da liburutegirik aurkitu. Zerbitzaria konfiguratu ondoren, eguneratu liburutegien zerrenda.',
+  'lumen.adminMediaLibraries.noScan': 'Ez da ezer eskaneatzen ari.',
+  'lumen.adminMediaLibraries.pageTitle':
+    'Multimedia-zerbitzariaren liburutegiak',
+  'lumen.adminMediaLibraries.providerLibraries':
+    '{provider} zerbitzuaren liburutegiak',
+  'lumen.adminMediaLibraries.refreshLibraries': 'Eguneratu liburutegiak',
+  'lumen.adminMediaLibraries.scanCancelRequested':
+    'Eskaneatzea bertan behera uzteko eskaera bidali da.',
+  'lumen.adminMediaLibraries.scanStartRequested':
+    'Eskaneatzea hasteko eskaera bidali da.',
+  'lumen.adminMediaLibraries.scanStatus': 'eskaneatzearen egoera',
+  'lumen.adminMediaLibraries.scanStatusFailure':
+    'Ezin izan da eskaneatzearen egoera kargatu',
+  'lumen.adminMediaLibraries.scanning':
+    'Eskaneatzen{library} · {progress} / {total}',
+  'lumen.adminMediaLibraries.settings': 'multimedia-zerbitzariaren ezarpenak',
+  'lumen.adminMediaLibraries.settingsUpdated':
+    'Liburutegiaren ezarpenak eguneratu dira.',
+  'lumen.adminMediaLibraries.confirmFailure':
+    'Ezin izan dira egiaztatu multimedia-liburutegian gordetako ezarpenak. Mantendu uneko egoera eta saiatu berriro.',
+  'lumen.adminMediaLibraries.startScan': 'Hasi eskaneatze osoa',
+  'lumen.adminMediaLibraries.tautulliLoadFailure':
+    'Ezin izan dira Tautulliren ezarpenak kargatu',
+  'lumen.adminMediaLibraries.tautulliSettings': 'Tautulliren ezarpenak',
+  'lumen.adminMediaLibraries.type.book': 'Liburuak',
+  'lumen.adminMediaLibraries.type.movie': 'Filmak',
+  'lumen.adminMediaLibraries.type.music': 'Musika',
+  'lumen.adminMediaLibraries.type.show': 'Telesailak',
+  'lumen.adminMediaLibraries.typeUpdated': 'Liburutegi mota eguneratu da.',
+  'lumen.adminNetwork.ackRequired':
+    'HTTP bidezko saio-hasiera gaitu aurretik, berretsi badakizula HTTP bidez hasitako saioak atzeman daitezkeela.',
+  'lumen.adminNetwork.clearProxyPassword':
+    'Ezabatu proxyaren gordetako pasahitza',
+  'lumen.adminNetwork.confirmFailure':
+    'Ezin izan dira egiaztatu gordetako sare-ezarpenak.',
+  'lumen.adminNetwork.currentIpRequired':
+    'Sartu bezeroaren uneko IP helbidea baimendutako sareen zerrendan, murrizketa hau gaitu edo aldatu aurretik.',
+  'lumen.adminNetwork.differentHttpsPort':
+    'HTTPS eta HTTP atakek desberdinak izan behar dute.',
+  'lumen.adminNetwork.loadFailure': 'Ezin izan dira sare-ezarpenak kargatu',
+  'lumen.adminNetwork.loadTransportFailure':
+    'Ezin izan da garraioaren egoera kargatu',
+  'lumen.adminNetwork.loading': 'Sare-ezarpenak kargatzen…',
+  'lumen.adminNetwork.outboundProxy': 'Irteerako proxya',
+  'lumen.adminNetwork.passwordHelp':
+    'Utzi hutsik gordetako pasahitza mantentzeko.',
+  'lumen.adminNetwork.proxyRequired':
+    'Idatzi proxyaren ostalari-izena eta ataka proxya gaitu aurretik.',
+  'lumen.adminNetwork.retry': 'Saiatu berriro',
+  'lumen.adminNetwork.save': 'Gorde sare-ezarpenak',
+  'lumen.adminNetwork.saved':
+    'Sare-ezarpenak gorde dira. Berrabiarazi SeerrNG zerbitzariaren abioari eragiten dioten aldaketak aplikatzeko.',
+  'lumen.adminNetwork.tlsUnavailable':
+    'Garraio-kontrolak ez daude erabilgarri exekuzio-ezarpenak kargatu arte.',
+  'lumen.adminNetwork.whatNetwork': 'sare-ezarpenak',
+  'lumen.adminNetwork.whatTransport': 'garraioaren egoera',
+  'lumen.adminNotifications.allChannels': 'Kanal guztiak',
+  'lumen.adminNotifications.authentication': 'Autentifikazioa',
+  'lumen.adminNotifications.backToAccount': 'Administrazioa',
+  'lumen.adminNotifications.channelCredentialsRequired':
+    'Konfiguratu kanalaren kredentzialak eta helmuga jakinarazpenak gaitu edo probatu aurretik.',
+  'lumen.adminNotifications.channels': 'Jakinarazpen-kanalak',
+  'lumen.adminNotifications.clearField': 'Ezabatu {field}',
+  'lumen.adminNotifications.credentialSaved':
+    'Kredentziala gorde da. Sartu beste bat edo ezabatu gordetakoa.',
+  'lumen.adminNotifications.headerName': '{number}. goiburuaren izena',
+  'lumen.adminNotifications.headerValue': '{number}. goiburuaren balioa',
+  'lumen.adminNotifications.loadChannelFailure':
+    'Ezin izan dira {channel} kanalaren ezarpenak kargatu.',
+  'lumen.adminNotifications.loadPushoverSoundsFailure':
+    'Ezin izan dira Pushover-en soinuak kargatu.',
+  'lumen.adminNotifications.none': 'Bat ere ez',
+  'lumen.adminNotifications.notificationEvents':
+    'Jakinarazpenak eragiten dituzten gertaerak',
+  'lumen.adminNotifications.notificationLocale': 'Jakinarazpenen hizkuntza',
+  'lumen.adminNotifications.retry': 'Saiatu berriro',
+  'lumen.adminNotifications.saveChannel': 'Gorde {channel}',
+  'lumen.adminNotifications.savedValue': 'Gordetako balioa',
+  'lumen.adminNotifications.confirmFailure':
+    'Ezin izan dira gordetako jakinarazpen-ezarpenak egiaztatu. Saiatu berriro.',
+  'lumen.adminNotifications.sendTest': 'Bidali proba {channel} bidez',
+  'lumen.adminNotifications.testDeliveryWebPush':
+    'Proba bidaltzeko, zure kontuan Web Push-era harpidetutako arakatzaile bat behar da.',
+  'lumen.adminNotifications.title': 'Instantziaren jakinarazpenak',
+  'lumen.adminNotifications.unknownChannel': 'Jakinarazpen-kanal ezezaguna.',
+  'lumen.adminNotifications.validJson': 'Sartu baliozko JSON edukia.',
+  'lumen.adminProwlarr.assignedCount': '{category} · {count} esleituta',
+  'lumen.adminProwlarr.availableCategories':
+    'Prowlarr-en kategoria erabilgarriak',
+  'lumen.adminProwlarr.backToYou': 'Administrazioa',
+  'lumen.adminProwlarr.categoryIdsLabel': '{category} kategoriaren IDak',
+  'lumen.adminProwlarr.connectionHeading': 'Konexioa',
+  'lumen.adminProwlarr.connectionTested': 'Prowlarr-ekiko konexioa probatu da.',
+  'lumen.adminProwlarr.coverageSummary':
+    '{total} indexatzailetik {enabled} erabil daitezke bilaketak egiteko.',
+  'lumen.adminProwlarr.disabled': 'Desgaituta',
+  'lumen.adminProwlarr.indexer': '{id} indexatzailea',
+  'lumen.adminProwlarr.indexerCount': '{count} indexatzaile',
+  'lumen.adminProwlarr.invalidSettings':
+    'Egiaztatu ataka, bilaketa-mugak, kategorien IDak eta indexatzaileen esleipenak.',
+  'lumen.adminProwlarr.loadingIndexers': 'Indexatzaileak kargatzen…',
+  'lumen.adminProwlarr.loadingSettings': 'Prowlarr-en ezarpenak kargatzen…',
+  'lumen.adminProwlarr.savedApiKeyPlaceholder': 'Gordetako gakoa',
+  'lumen.adminProwlarr.searchEnabled': 'Bilaketa gaituta',
+  'lumen.adminProwlarr.searchLimitLabel':
+    '{indexer} indexatzailearen bilaketa-muga',
+  'lumen.adminProwlarr.searchUnavailable': 'Bilaketa ez dago erabilgarri',
+  'lumen.adminProwlarr.version': '{version} bertsioa.',
+  'lumen.adminReaderDelivery.connected':
+    '{provider} konektatuta. Aurkitutako apalategiak: {count}.',
+  'lumen.adminReaderDelivery.discardChanges': 'Baztertu aldaketak',
+  'lumen.adminReaderDelivery.field.password':
+    '{provider} zerbitzuaren pasahitza',
+  'lumen.adminReaderDelivery.bookorbitApiKey': 'BookOrbit-en API gakoa',
+  'lumen.adminReaderDelivery.clearBookorbitApiKey':
+    'Ezabatu BookOrbit-en API gakoa',
+  'lumen.adminReaderDelivery.field.url': '{provider} zerbitzuaren URLa',
+  'lumen.adminReaderDelivery.field.username':
+    '{provider} zerbitzuko erabiltzaile-izena',
+  'lumen.adminReaderDelivery.items': 'Elementuak',
+  'lumen.adminReaderDelivery.keepShelf': 'Mantendu',
+  'lumen.adminReaderDelivery.koboCollection': 'Kobo bilduma',
+  'lumen.adminReaderDelivery.koboShelf': 'Kobo apala',
+  'lumen.adminReaderDelivery.koboStatus.disabled': 'Desgaituta',
+  'lumen.adminReaderDelivery.koboStatus.error': 'Berrikusi beharrekoa',
+  'lumen.adminReaderDelivery.koboStatus.pending': 'Eguneratzen',
+  'lumen.adminReaderDelivery.koboStatus.ready': 'Prest',
+  'lumen.adminReaderDelivery.komgaReader': 'Komga komiki-irakurgailua',
+  'lumen.adminReaderDelivery.loadSettingsFailure':
+    'Ezin izan dira irakurgailuaren ezarpenak kargatu',
+  'lumen.adminReaderDelivery.loadShelvesFailure':
+    'Ezin izan dira kudeatutako irakurgailu-apalak kargatu',
+  'lumen.adminReaderDelivery.loadingSettings':
+    'Irakurgailuaren ezarpenak kargatzen…',
+  'lumen.adminReaderDelivery.loadingShelves': 'Apalak kargatzen…',
+  'lumen.adminReaderDelivery.managedShelves': 'Kudeatutako irakurgailu-apalak',
+  'lumen.adminReaderDelivery.noShelves':
+    'Ez dago kudeatutako irakurgailu-apalik.',
+  'lumen.adminReaderDelivery.opdsCatalog':
+    '{provider} zerbitzuko OPDS katalogoa',
+  'lumen.adminReaderDelivery.pageTitle': 'Irakurgailuetarako bidalketa',
+  'lumen.adminReaderDelivery.preferences': 'Bidalketa-hobespenak',
+  'lumen.adminReaderDelivery.preferredApp': 'Irakurketa-aplikazio hobetsia',
+  'lumen.adminReaderDelivery.previewMatches': 'Ikusi bat datozen elementuak',
+  'lumen.adminReaderDelivery.private': 'Pribatua',
+  'lumen.adminReaderDelivery.removeSavedCredentials':
+    'Kendu {provider} zerbitzurako gordetako kredentzialak',
+  'lumen.adminReaderDelivery.removeShelf': 'Kendu apala',
+  'lumen.adminReaderDelivery.removeShelfConfirmFailure':
+    'Ezin izan da egiaztatu kudeatutako apala kendu denik. Ez itxi leiho hau eta saiatu berriro.',
+  'lumen.adminReaderDelivery.removeShelfBody':
+    'Irakurgailuko apala kenduko da, baina liburutegiko fitxategiak mantenduko dira.',
+  'lumen.adminReaderDelivery.removeShelfTitle': '{name} kendu?',
+  'lumen.adminReaderDelivery.removeShelfWithKobo':
+    'Irakurgailuko apala eta haren Kobo bilduma kenduko dira, baina liburutegiko fitxategiak mantenduko dira.',
+  'lumen.adminReaderDelivery.saveFailure':
+    'Ezin izan dira irakurgailuaren ezarpenak gorde.',
+  'lumen.adminReaderDelivery.saveSettings': 'Gorde irakurgailuaren ezarpenak',
+  'lumen.adminReaderDelivery.savedCredential': 'Gordetako kredentziala',
+  'lumen.adminReaderDelivery.settingsSaved':
+    'Irakurgailuaren ezarpenak gorde dira.',
+  'lumen.adminReaderDelivery.shared': 'Partekatua',
+  'lumen.adminReaderDelivery.status.error': 'Berrikusi beharrekoa',
+  'lumen.adminReaderDelivery.status.pending': 'Eguneratzen',
+  'lumen.adminReaderDelivery.status.ready': 'Prest',
+  'lumen.adminReaderDelivery.testGroupingAccess':
+    'Probatu {provider} zerbitzuan elementuak taldekatzeko sarbidea',
+  'lumen.adminReaders.actionFailed':
+    'Ezin izan da {service} zerbitzuko ekintza osatu.',
+  'lumen.adminReaders.apiKey': 'API gakoa',
+  'lumen.adminReaders.audiobookLibrary': 'Audioliburuen liburutegia',
+  'lumen.adminReaders.basePath': 'Oinarrizko bide-izena',
+  'lumen.adminReaders.chooseLibrary': 'Aukeratu liburutegi bat',
+  'lumen.adminReaders.confirmDisconnect': '{service} deskonektatu nahi duzu?',
+  'lumen.adminReaders.confirmDisconnectAudiobookshelf':
+    '{service} deskonektatu nahi duzu? Liburutegi honek emandako erabilgarritasun-informazioa eta erreprodukzio-estekak kenduko dira.',
+  'lumen.adminReaders.confirmDisconnectButton': 'Berretsi deskonexioa',
+  'lumen.adminReaders.connection': '{service} zerbitzuarekiko konexioa',
+  'lumen.adminReaders.connectionVerified':
+    '{service} zerbitzuarekiko konexioa egiaztatu da.',
+  'lumen.adminReaders.disconnect': 'Deskonektatu',
+  'lumen.adminReaders.disconnected': '{service} deskonektatu da.',
+  'lumen.adminReaders.enableLibraryScan': 'Gaitu liburutegiaren eskaneatzea',
+  'lumen.adminReaders.externalUrl': 'Kanpoko URLa',
+  'lumen.adminReaders.hostname': 'Ostalari-izena',
+  'lumen.adminReaders.keepConnection': 'Mantendu konexioa',
+  'lumen.adminReaders.loadFailed':
+    'Ezin izan da {service} zerbitzuarekiko konexioa kargatu.',
+  'lumen.adminReaders.loadFailureTitle':
+    'Ezin izan dira {service} zerbitzuaren ezarpenak kargatu',
+  'lumen.adminReaders.loading': '{service} zerbitzuaren ezarpenak kargatzen…',
+  'lumen.adminReaders.noCompatibleLibraries':
+    'Ez da liburutegi bateragarririk aurkitu.',
+  'lumen.adminReaders.port': 'Ataka',
+  'lumen.adminReaders.saveChanges': 'Gorde aldaketak',
+  'lumen.adminReaders.savedKey': 'Gordetako gakoa',
+  'lumen.adminReaders.selectLibraryToScan':
+    'Hautatu eskaneatu nahi duzun audioliburuen liburutegia.',
+  'lumen.adminReaders.serviceName': 'Zerbitzuaren izena',
+  'lumen.adminReaders.settingsSaved':
+    '{service} zerbitzuaren ezarpenak gorde dira.',
+  'lumen.adminReaders.testConnection': 'Probatu konexioa',
+  'lumen.adminReaders.testToLoadLibraries':
+    'Probatu konexioa audioliburuen liburutegiak kargatzeko.',
+  'lumen.adminReaders.title': '{service} zerbitzuaren ezarpenak',
+  'lumen.adminReaders.useHttps': 'Erabili HTTPS',
+  'lumen.adminRecognition.apiKey': 'API gakoa',
+  'lumen.adminRecognition.baseUrl': 'Oinarrizko URLa',
+  'lumen.adminRecognition.discardChanges': 'Baztertu aldaketak',
+  'lumen.adminRecognition.enabled': 'Gaitu partekatuz eskatzeko aukera',
+  'lumen.adminRecognition.externalConsent':
+    'Baimendu igotako irudiak hornitzaile honi bidaltzea',
+  'lumen.adminRecognition.loadFailureTitle':
+    'Ezin izan dira ezagutze-ezarpenak kargatu',
+  'lumen.adminRecognition.loading': 'Ezagutze-ezarpenak kargatzen…',
+  'lumen.adminRecognition.localOcr':
+    'Irakurri irudietako testua tokiko testu-ezagutzaren bidez',
+  'lumen.adminRecognition.maxImage': 'Irudien gehieneko tamaina (MiB)',
+  'lumen.adminRecognition.modelId': 'Modeloaren IDa',
+  'lumen.adminRecognition.ocrAvailable': 'Tesseract erabilgarri dago.',
+  'lumen.adminRecognition.ocrUnavailable': 'Tesseract ez dago erabilgarri.',
+  'lumen.adminRecognition.pageTitle': 'Partekatzea eta irudien ezagutza',
+  'lumen.adminRecognition.provider': 'Irudiak ezagutzeko hornitzailea',
+  'lumen.adminRecognition.provider.off': 'Desaktibatuta (lokalean soilik)',
+  'lumen.adminRecognition.provider.openai':
+    'OpenAIrekin bateragarria den zerbitzaria',
+  'lumen.adminRecognition.removeSavedKey': 'Kendu gordetako API gakoa',
+  'lumen.adminRecognition.saveChanges': 'Gorde aldaketak',
+  'lumen.adminRecognition.saveFailure':
+    'Ezin izan dira ezagutze-ezarpenak gorde.',
+  'lumen.adminRecognition.confirmFailure':
+    'Ezin izan dira gordetako ezagutze-ezarpenak berretsi.',
+  'lumen.adminRecognition.savedCredential': 'Gordeta',
+  'lumen.adminRecognition.sectionTitle': 'Partekatu eskatzeko',
+  'lumen.adminRecognition.settingsSaved': 'Ezagutze-ezarpenak gordeta.',
+  'lumen.adminSettings.adminsOnly': 'Administratzaileentzat soilik',
+  'lumen.adminSettings.adminsOnlyHelp':
+    'Ezarpen hauek Lumen aldatzen dute erabiltzaile guztientzat.',
+  'lumen.adminSettings.allowChange': 'Utzi erabiltzaileei aldatzen',
+  'lumen.adminSettings.alwaysOff': 'Beti desaktibatuta',
+  'lumen.adminSettings.alwaysOn': 'Beti aktibatuta',
+  'lumen.adminSettings.audiobookshelfAddress': 'Audiobookshelf-en helbidea',
+  'lumen.adminSettings.audiobookshelfAddressHelp':
+    '«Entzun Audiobookshelf-en» estekaren helmuga',
+  'lumen.adminSettings.brandingSection': 'Logotipoa eta fitxaren ikonoa',
+  'lumen.adminSettings.checkStorage': 'Egiaztatu biltegiratzea berriro',
+  'lumen.adminSettings.composeMiddle': 'honen ondoan:',
+  'lumen.adminSettings.composePrefix': 'Compose: jarri',
+  'lumen.adminSettings.composeSuffix':
+    ', koska berarekin. Ez da ingurune-aldagaia.',
+  'lumen.adminSettings.containerIdentity':
+    'SeerrNG {uid} UIDarekin eta {gid} GIDarekin exekutatzen da.',
+  'lumen.adminSettings.copied': 'lumen-config.json kopiatu da',
+  'lumen.adminSettings.copy': 'Kopiatu',
+  'lumen.adminSettings.copyFailed':
+    'Ezin izan da kopiatu. Hautatu beheko testua.',
+  'lumen.adminSettings.dark': 'Iluna',
+  'lumen.adminSettings.defaultsSection': 'Guztientzako ezarpen lehenetsiak',
+  'lumen.adminSettings.device': 'Gailua',
+  'lumen.adminSettings.download': 'Deskargatu lumen-config.json',
+  'lumen.adminSettings.draftRetained':
+    'Zirriborroa hemen geratuko da egiaztatzen duzun bitartean.',
+  'lumen.adminSettings.fileReadFailed': 'Ezin izan da fitxategia irakurri.',
+  'lumen.adminSettings.followSeerr': 'Erabili SeerrNGren ezarpena',
+  'lumen.adminSettings.fullSeerrAddress': 'SeerrNG osoaren helbidea',
+  'lumen.adminSettings.fullSeerrAddressHelp':
+    '«Ireki SeerrNG osoa» estekaren helmuga',
+  'lumen.adminSettings.iconManualHelp':
+    'PNG edo SVG, adibidez: /branding/icon.png',
+  'lumen.adminSettings.iconUploadCompanion':
+    'PNG edo SVG karratua: igo irudi bat edo erabili /branding/icon.png bezalako helbide bat',
+  'lumen.adminSettings.iconUploadEmbedded':
+    'PNG, JPEG edo WebP karratua: igo irudi bat edo erabili irudiaren helbidea',
+  'lumen.adminSettings.imageDraftAdded': 'Irudia zirriborrora gehitu da.',
+  'lumen.adminSettings.imageSaveSuccess':
+    '{asset} igo eta gorde da erabiltzaile guztientzat.',
+  'lumen.adminSettings.imageTooLarge': 'Aukeratu gehienez 2 MB-ko irudi bat.',
+  'lumen.adminSettings.import': 'Inportatu lumen-config.json',
+  'lumen.adminSettings.importLoaded':
+    'Konfigurazioa zirriborroan kargatu da. Berrikusi gorde aurretik.',
+  'lumen.adminSettings.importTooLarge':
+    'Aukeratu gehienez 64 KiB-ko Lumen konfigurazio-fitxategi bat.',
+  'lumen.adminSettings.introApply':
+    'Erabiltzaile bakoitzak Lumen berriz irekitzen duenean ikusiko du aldaketa. Inork ezin ditu «Beti aktibatuta» eta «Beti desaktibatuta» aukerak aldatu bere «Zu» orrian; gainerako aukerek hasierako ezarpena baino ez dute zehazten.',
+  'lumen.adminSettings.introReadOnly':
+    'Gordetzeko eta igotzeko, biltegian idazteko aukera behar da. Ezarpenak deskarga ditzakezu hala ere.',
+  'lumen.adminSettings.introReady':
+    'Aukeratu zer ezarpen izango dituzten denek, eta hautatu',
+  'lumen.adminSettings.kavitaAddress': 'Kavitaren helbidea',
+  'lumen.adminSettings.kavitaAddressHelp':
+    '«Irakurri Kavitan» aukerak irekitzen duen helbidea. Utzi hutsik SeerrNGn ezarritako Kavitaren helbidea erabiltzeko',
+  'lumen.adminSettings.light': 'Argia',
+  'lumen.adminSettings.loadFailed':
+    'Ezin izan dira uneko ezarpenak kargatu. Horregatik, «Gorde» eta «Igo» aukerak desgaituta daude: orri honetan kargatu ez diren ezarpenak ordezkatuko lituzkete.',
+  'lumen.adminSettings.loading': 'Uneko ezarpenak kargatzen…',
+  'lumen.adminSettings.logo': 'Logotipoa',
+  'lumen.adminSettings.logoAddress': 'Logotipoaren helbidea',
+  'lumen.adminSettings.logoManualHelp':
+    'Irudi karratua; adibidez, /branding/logo.png (muntatu markaren karpeta bat) edo https helbide bat',
+  'lumen.adminSettings.logoPreview': 'Logotipoaren aurrebista',
+  'lumen.adminSettings.logoShape': 'Logotipoaren forma',
+  'lumen.adminSettings.logoShapeHelp':
+    'Izenaren ondoan logotipoari ematen zaion forma. «Igotako moduan» aukerak fitxategia bere horretan uzten du: gardentasuna mantenduta, moztu gabe eta jatorrizko zabalerarekin.',
+  'lumen.adminSettings.logoUploadHelp':
+    'Irudi karratua: igo irudi bat edo sartu helbide bat, hala nola /branding/logo.png edo https://…',
+  'lumen.adminSettings.mediaServer': 'Multimedia-zerbitzaria',
+  'lumen.adminSettings.mediaServerHelp':
+    'Etiketa guztietan eta saioa hasteko botoian agertzen den izena. SeerrNGk {server} adierazten du.',
+  'lumen.adminSettings.mediaServerName': 'Multimedia-zerbitzariaren izena',
+  'lumen.adminSettings.mediaServerNameHelp':
+    '«{product}» ordezkatzen du toki guztietan: «…(e)n», «Ikusi …(e)n», iragazkietan eta saioa hasteko aukeran. Utzi hutsik izenari eusteko.',
+  'lumen.adminSettings.missingBrandingPrefix': 'Igo harekin batera doan',
+  'lumen.adminSettings.missingBrandingSuffix':
+    'PNG, JPEG edo WebP formatuan, gorde aurretik.',
+  'lumen.adminSettings.name': 'Izena',
+  'lumen.adminSettings.nameHelp':
+    'Logotipoaren ondoan eta arakatzailearen fitxan agertzen da. Utzi hutsik testua ezkutatzeko.',
+  'lumen.adminSettings.offCanChange':
+    'Desaktibatuta (erabiltzaileek aktiba dezakete)',
+  'lumen.adminSettings.onCanChange':
+    'Aktibatuta (erabiltzaileek desaktiba dezakete)',
+  'lumen.adminSettings.preview': 'Aurrebista',
+  'lumen.adminSettings.requestDefaultsLink': 'Eskaeren ezarpen lehenetsiak',
+  'lumen.adminSettings.requestSettingsHelp':
+    'SeerrNG zerbitzariko ezarpen hauek erabiltzaile guztiei aplikatzen zaizkie.',
+  'lumen.adminSettings.requestSettingsSummary':
+    '4K, telesailen zatiak eta atalen arauak',
+  'lumen.adminSettings.requestSettingsTitle': 'Instantziaren eskaera-ezarpenak',
+  'lumen.adminSettings.reading': 'Irakurtzen…',
+  'lumen.adminSettings.saveFailed': 'Ezin izan da gorde',
+  'lumen.adminSettings.saveForEveryone': 'Gorde denentzat',
+  'lumen.adminSettings.saveLoadTitle':
+    'Uneko ezarpenak kargatu arte ezin da gorde. Ikusi goiko mezua.',
+  'lumen.adminSettings.saveStorageTitle':
+    'Gordetzeko, biltegian idazteko aukera behar da. Ikusi biltegiari buruzko goiko mezua.',
+  'lumen.adminSettings.saveSuccess':
+    'Gordeta. Erabiltzaile bakoitzak Lumen berriz irekitzean jasoko ditu ezarpenak.',
+  'lumen.adminSettings.saving': 'Gordetzen…',
+  'lumen.adminSettings.shape.asUploaded': 'Igo bezala',
+  'lumen.adminSettings.shape.circle': 'Zirkulua',
+  'lumen.adminSettings.shape.roundedSquare': 'Karratua, ertz biribilduekin',
+  'lumen.adminSettings.signInButtons': 'Botoiak (Jarraitu honekin: …)',
+  'lumen.adminSettings.signInForm':
+    'Erabiltzaile-izenaren eta pasahitzaren inprimakia',
+  'lumen.adminSettings.signInHelp':
+    'Jellyfin eta Emby: erakutsi zuzenean erabiltzaile-izena eta pasahitza sartzeko eremuak, multimedia-zerbitzariaren izena aipatu gabe. Botoiak erabiliz gero, gailu bakoitzak azken saio-hasierako modua irekiko du.',
+  'lumen.adminSettings.signInPage': 'Saioa hasteko orria',
+  'lumen.adminSettings.showFullSeerrHelp':
+    'Saioa hasteko orrian SeerrNG osoa irekitzeko botoia erakusten du. Desaktibatu aukera erabiltzaileak Lumen-en gera daitezen.',
+  'lumen.adminSettings.showFullSeerr': 'Erakutsi «Ireki SeerrNG osoa»',
+  'lumen.adminSettings.signInSection':
+    'Saio-hasiera eta multimedia-zerbitzaria',
+  'lumen.adminSettings.storageIncluded':
+    'SeerrNGrekin batera datorren Lumen-ek ezin ditu ezarpenak gorde. Egiaztatu SeerrNGren konfigurazio-bolumenean idatz daitekeela.',
+  'lumen.adminSettings.storageMissing':
+    'Muntatu ostalariko karpeta idazgarri bat /lumen-data bide-izenean, gordetzeko eta igotzeko aukerak gaitzeko.',
+  'lumen.adminSettings.storageReadOnly':
+    'Lumen-ek ezin du /lumen-data bide-izenean idatzi. Muntatu irakurtzeko eta idazteko baimenekin, eta ezarri ostalariko karpetaren jabea eta taldea UID:GID {uid}:{gid} balioen arabera.',
+  'lumen.adminSettings.storageUnknown':
+    'Ezin izan da Lumen-en biltegiratzea egiaztatu. Begiratu edukiontziaren erregistroak eta saiatu berriro.',
+  'lumen.adminSettings.switch.books': 'Erakutsi liburuak eta audioliburuak',
+  'lumen.adminSettings.switch.narrators':
+    'Aukeratu audioliburuen narratzaileak',
+  'lumen.adminSettings.switch.quickRequest': 'Eskaera azkarrak karteletatik',
+  'lumen.adminSettings.switch.requestOptions':
+    'Administratzaileek zerbitzaria eta karpeta aukeratzen dituzte eskaera azkarretan',
+  'lumen.adminSettings.switch.wholeSeries': 'Eskatu telesail osoa lehenespenez',
+  'lumen.adminSettings.tabIcon': 'Fitxaren ikonoa',
+  'lumen.adminSettings.tabIconAddress': 'Fitxaren ikonoaren helbidea',
+  'lumen.adminSettings.theme': 'Gaia',
+  'lumen.adminSettings.title': 'Kideen esperientzia',
+  'lumen.adminSettings.tryAgain': 'Saiatu berriro',
+  'lumen.adminSettings.upload': 'Igo',
+  'lumen.adminSettings.uploadFailed': 'Ezin izan da igo',
+  'lumen.adminSettings.uploadLogo': 'Igo logotipoa',
+  'lumen.adminSettings.uploadTabIcon': 'Igo fitxaren ikonoa',
+  'lumen.adminSettings.uploadUnavailable':
+    'Fitxategiak igotzeko, biltegiratzean idatzi ahal izan behar da, eta uneko ezarpenak behar dira. Ikusi goiko mezua.',
+  'lumen.adminSettings.uploading': 'Igotzen…',
+  'lumen.adminSettings.you': 'Zu',
+  'lumen.adminSwipe.pageTitle': 'Irristatzeko ezarpenak',
+  'lumen.adminUrlConnection.actionFailure':
+    'Ezin izan da {provider} zerbitzuaren ekintza osatu.',
+  'lumen.adminUrlConnection.apiKey': 'API gakoa',
+  'lumen.adminUrlConnection.confirmDisconnect': 'Berretsi deskonexioa',
+  'lumen.adminUrlConnection.connectionVerified':
+    '{provider} zerbitzuarekiko konexioa egiaztatu da.',
+  'lumen.adminUrlConnection.disconnect': 'Deskonektatu',
+  'lumen.adminUrlConnection.disconnectConfirm':
+    '{provider} deskonektatu nahi duzu?',
+  'lumen.adminUrlConnection.disconnectWithScans':
+    '{provider} deskonektatu eta hemendik aurrera liburutegia eskaneatzeari utzi nahi diozu?',
+  'lumen.adminUrlConnection.disconnected': '{provider} deskonektatu da.',
+  'lumen.adminUrlConnection.enableLibraryScan':
+    'Gaitu liburutegiaren eskaneatzea',
+  'lumen.adminUrlConnection.keepConnection': 'Mantendu konexioa',
+  'lumen.adminUrlConnection.loadFailure':
+    'Ezin izan da {provider}(e)ko konexioa kargatu.',
+  'lumen.adminUrlConnection.loadFailureTitle':
+    'Ezin izan dira {provider}(e)ko ezarpenak kargatu',
+  'lumen.adminUrlConnection.loading': '{provider}(e)ko ezarpenak kargatzen…',
+  'lumen.adminUrlConnection.pageTitle': '{provider}(e)ko ezarpenak',
+  'lumen.adminUrlConnection.password': 'Pasahitza',
+  'lumen.adminUrlConnection.saveChanges': 'Gorde aldaketak',
+  'lumen.adminUrlConnection.savedCredential': 'Gordetako kredentziala',
+  'lumen.adminUrlConnection.sectionTitle': '{provider}(e)ko konexioa',
+  'lumen.adminUrlConnection.serverUrl': 'Zerbitzariaren URLa',
+  'lumen.adminUrlConnection.settingsSaved':
+    '{provider}(e)ko ezarpenak gorde dira.',
+  'lumen.adminUrlConnection.testConnection': 'Probatu konexioa',
+  'lumen.adminUrlConnection.username': 'Erabiltzaile-izena',
+  'lumen.adminUsers.allUsers': 'Erabiltzaile guztiak',
+  'lumen.adminUsers.ascending': 'Goranzkoa',
+  'lumen.adminUsers.backToAccount': 'Administrazioa',
+  'lumen.adminUsers.cancel': 'Utzi',
+  'lumen.adminUsers.createFailure': 'Ezin izan da kontua sortu.',
+  'lumen.adminUsers.createConfirmFailure':
+    'Zerbitzariak ez du baieztatu kontu berria sortu denik. Utzi inprimaki hau irekita eta saiatu berriro.',
+  'lumen.adminUsers.createLocalUser': 'Sortu erabiltzaile lokala',
+  'lumen.adminUsers.createUser': 'Sortu erabiltzailea',
+  'lumen.adminUsers.created': '{name} sortu da.',
+  'lumen.adminUsers.creating': 'Sortzen…',
+  'lumen.adminUsers.deleteFailure': 'Ezin izan da kontua ezabatu.',
+  'lumen.adminUsers.deleteConfirmFailure':
+    'Zerbitzariak ez du baieztatu kontu hau ezabatu denik. Utzi elkarrizketa-koadro hau irekita eta saiatu berriro.',
+  'lumen.adminUsers.deleteTitle': '{name} ezabatu nahi duzu?',
+  'lumen.adminUsers.deleteUser': 'Ezabatu erabiltzailea',
+  'lumen.adminUsers.deleteWarning':
+    'Kontua eta haren eskaeren historia behin betiko ezabatuko dira.',
+  'lumen.adminUsers.deleted': '{name} ezabatu da.',
+  'lumen.adminUsers.descending': 'Beheranzkoa',
+  'lumen.adminUsers.editProfile': 'Editatu profila',
+  'lumen.adminUsers.email': 'Helbide elektronikoa',
+  'lumen.adminUsers.emailRequired': 'Sartu helbide elektroniko bat.',
+  'lumen.adminUsers.emailSetupLink':
+    'Bidali pasahitza ezartzeko esteka posta elektronikoz',
+  'lumen.adminUsers.empty':
+    'Ez da bilaketarekin bat datorren erabiltzailerik aurkitu.',
+  'lumen.adminUsers.episodeQueue': 'Atalen ilara',
+  'lumen.adminUsers.importUsers': 'Inportatu {provider}(e)ko erabiltzaileak',
+  'lumen.adminUsers.invalidUserId': 'Erabiltzailearen IDa ez da baliozkoa.',
+  'lumen.adminUsers.keepUser': 'Mantendu erabiltzailea',
+  'lumen.adminUsers.linkedAccounts': 'Lotutako kontuak',
+  'lumen.adminUsers.loading': 'Erabiltzaileak kargatzen…',
+  'lumen.adminUsers.manage': 'Kudeatu',
+  'lumen.adminUsers.manageUser': 'Kudeatu {name}',
+  'lumen.adminUsers.maturityLimits': 'Adin-mugak',
+  'lumen.adminUsers.mediaCategories': 'Eduki-kategoriak',
+  'lumen.adminUsers.nextPage': 'Hurrengo orria',
+  'lumen.adminUsers.notificationSettings': 'Jakinarazpenen ezarpenak',
+  'lumen.adminUsers.notificationsLoading':
+    'Jakinarazpenen ezarpenak kargatzen…',
+  'lumen.adminUsers.page': '{page}. orria',
+  'lumen.adminUsers.password': 'Pasahitza',
+  'lumen.adminUsers.permissions': 'Baimenak',
+  'lumen.adminUsers.previousPage': 'Aurreko orria',
+  'lumen.adminUsers.profile': 'profila',
+  'lumen.adminUsers.profileLoading': 'Profila kargatzen…',
+  'lumen.adminUsers.profileSaveFailure': 'Ezin izan da profila gorde.',
+  'lumen.adminUsers.profileSaved': 'Profila gorde da.',
+  'lumen.adminUsers.refresh': 'Freskatu',
+  'lumen.adminUsers.requestCount': '{count} eskaera',
+  'lumen.adminUsers.requestCount.zero': '{count} eskaera',
+  'lumen.adminUsers.requestCount.one': '{count} eskaera',
+  'lumen.adminUsers.requestCount.two': '{count} eskaera',
+  'lumen.adminUsers.requestCount.few': '{count} eskaera',
+  'lumen.adminUsers.requestCount.many': '{count} eskaera',
+  'lumen.adminUsers.requestCount.other': '{count} eskaera',
+  'lumen.adminUsers.requestQuotas': 'Eskaera-kuotak',
+  'lumen.adminUsers.requests': 'Eskaerak',
+  'lumen.adminUsers.role.administrator': 'Administratzailea',
+  'lumen.adminUsers.role.member': 'Kidea',
+  'lumen.adminUsers.role.owner': 'Jabea',
+  'lumen.adminUsers.role.userManager': 'Erabiltzaileen kudeatzailea',
+  'lumen.adminUsers.saveProfile': 'Gorde profila',
+  'lumen.adminUsers.search': 'Bilatu',
+  'lumen.adminUsers.searchUsers': 'Bilatu erabiltzaileak',
+  'lumen.adminUsers.setLocalPassword': 'Ezarri pasahitz lokala',
+  'lumen.adminUsers.setupLinkRequirement':
+    'Konfigurazio-estekak erabiltzeko, aplikazioaren URLa eta posta bidezko jakinarazpenak behar dira.',
+  'lumen.adminUsers.signInLinks': 'Saioa hasteko estekak',
+  'lumen.adminUsers.sort.created': 'Gehitze-data',
+  'lumen.adminUsers.sort.displayname': 'Izena',
+  'lumen.adminUsers.sort.requests': 'Eskaera kopurua',
+  'lumen.adminUsers.sort.role': 'Rola',
+  'lumen.adminUsers.sort.updated': 'Azken eguneraketa',
+  'lumen.adminUsers.sort.usertype': 'Kontu mota',
+  'lumen.adminUsers.sortBy': 'Ordenatzeko irizpidea',
+  'lumen.adminUsers.sortDirection': 'Ordenaren noranzkoa',
+  'lumen.adminUsers.title': 'Erabiltzaileak',
+  'lumen.adminUsers.tvRequestAccess': 'Telesailak eskatzeko baimena',
+  'lumen.adminUsers.username': 'Erabiltzaile-izena',
+  'lumen.adminUsers.usernameRequired': 'Sartu erabiltzaile-izen bat.',
+  'lumen.adminUsers.users': 'erabiltzaile',
+  'lumen.adminUsers.viewRequests': 'Ikusi {name}(r)en eskaerak',
+  'lumen.adminUsers.viewWatchlist': 'Ikusi {name}(r)en ikusteko zerrenda',
+  'lumen.adminUsers.watchlist': 'Ikusteko zerrenda',
+  'lumen.associations.allRelationships': 'Lotura guztiak',
+  'lumen.associations.backToDetails': 'Itzuli xehetasunetara',
+  'lumen.associations.collectionPartial':
+    'Bildumako zenbait elementu ezin izan dira egiaztatu. Saiatu berriro.',
+  'lumen.associations.collectionPartialTitle':
+    'Zenbait lotura ezin izan dira kargatu.',
+  'lumen.associations.collectionTitle': 'Bildumaren loturak',
+  'lumen.associations.collectionWhat': 'bildumaren loturak',
+  'lumen.associations.edge.recommended': 'Gomendatua',
+  'lumen.associations.edge.sharedGenre': 'Genero berak',
+  'lumen.associations.edge.sharedPerson': 'Pertsona berak',
+  'lumen.associations.edge.similar': 'Antzekoa',
+  'lumen.associations.empty': 'Ez da loturarik aurkitu.',
+  'lumen.associations.graph': 'Grafoa',
+  'lumen.associations.graphFor': '{title}: loturak',
+  'lumen.associations.graphRegion': 'Loturen grafoa',
+  'lumen.associations.invalidTitle': 'Loturaren izenburua ez da baliozkoa.',
+  'lumen.associations.list': 'Zerrenda',
+  'lumen.associations.loadError':
+    'Ezin izan dira loturak kargatu. Saiatu berriro.',
+  'lumen.associations.loadFailed': 'Ezin izan dira loturak kargatu',
+  'lumen.associations.loading': 'Loturak kargatzen…',
+  'lumen.associations.reason.alsoByAuthor': '{authorName}(r)ena ere bada',
+  'lumen.associations.reason.nearbyListenerOverlap':
+    'Inguruko entzuleak komunean',
+  'lumen.associations.reason.oftenRecommended':
+    'Honekin batera gomendatu ohi da',
+  'lumen.associations.reason.personAlsoMakesMusic':
+    '{personName}(e)k musika ere egiten du',
+  'lumen.associations.reason.personAppearsInThis':
+    '{personName} honetan agertzen da',
+  'lumen.associations.reason.personConnectedToThis':
+    '{personName} honekin lotuta dago',
+  'lumen.associations.reason.personScoredThis':
+    '{personName}(e)k sortu du honen soinu-banda',
+  'lumen.associations.reason.personWorkedOnSound':
+    '{personName} soinuaz arduratu da',
+  'lumen.associations.reason.personWorkedOnThis':
+    '{personName} lan honetan aritu da',
+  'lumen.associations.reason.sameAuthor': 'Egile bera',
+  'lumen.associations.reason.sharesGenre': 'Genero bera: {genre}',
+  'lumen.associations.reason.similarArtist': 'Antzeko artista',
+  'lumen.associations.reason.similarToneAudience': 'Antzeko tonua eta publikoa',
+  'lumen.associations.relationship': 'Harremana',
+  'lumen.associations.selectNode':
+    'Hautatu nodo bat loturaren arrazoia ikusteko.',
+  'lumen.associations.title': 'Loturak',
+  'lumen.associations.titleFor': '«{title}» izenburuaren loturak',
+  'lumen.associations.view': 'Loturen ikuspegia',
+  'lumen.associations.what': 'loturak',
+  'lumen.automaticBlocklist.confirmFailure':
+    'Ezin izan dira gordetako blokeo-zerrendaren ezarpenak egiaztatu.',
+  'lumen.automaticBlocklist.findKeywords':
+    'Bilatu blokeo-zerrendarako gako-hitzak',
+  'lumen.automaticBlocklist.genreId': 'Generoa #{id}',
+  'lumen.automaticBlocklist.genres': 'generoak',
+  'lumen.automaticBlocklist.keywordHelp':
+    'Sartu gehienez 100 ID, komaz bereizita.',
+  'lumen.automaticBlocklist.keywordSearch':
+    'Bilatu blokeo-zerrendarako gako-hitzak',
+  'lumen.automaticBlocklist.keywords':
+    'Blokeo-zerrendako TMDB gako-hitzen IDak',
+  'lumen.automaticBlocklist.loading':
+    'Blokeo-zerrenda automatikoaren ezarpenak kargatzen…',
+  'lumen.automaticBlocklist.movieGenres': 'Blokeo-zerrendako film-generoak',
+  'lumen.automaticBlocklist.pageLimit':
+    'Blokeo-zerrendako etiketa edo genero bakoitzeko orri-muga',
+  'lumen.automaticBlocklist.pageLimitHelp':
+    'Sartu 0 eta 250 arteko zenbaki oso bat.',
+  'lumen.automaticBlocklist.save':
+    'Gorde blokeo-zerrenda automatikoaren ezarpenak',
+  'lumen.automaticBlocklist.saveFailure':
+    'Ezin izan dira blokeo-zerrenda automatikoaren ezarpenak gorde.',
+  'lumen.automaticBlocklist.saved':
+    'Blokeo-zerrenda automatikoaren ezarpenak gorde dira.',
+  'lumen.automaticBlocklist.settings':
+    'blokeo-zerrenda automatikoaren ezarpenak',
+  'lumen.automaticBlocklist.title': 'Blokeo-zerrenda automatikoa',
+  'lumen.automaticBlocklist.tvGenres': 'Blokeo-zerrendako telesail-generoak',
+  'lumen.blocklist.action.add': 'Gehitu blokeo-zerrendara',
+  'lumen.blocklist.action.addBody':
+    '«{title}» izenbururako eskaera berriak blokeatuko dira.',
+  'lumen.blocklist.action.addQuestion': 'Blokeo-zerrendara gehitu?',
+  'lumen.blocklist.action.added': 'Blokeo-zerrendara gehitu da.',
+  'lumen.blocklist.action.changeUnconfirmed':
+    'Ezin izan da blokeo-zerrendako aldaketa egiaztatu. Izenburuaren datuak berriro kargatuko dira.',
+  'lumen.blocklist.action.fallbackTitle': 'Izenburu hau',
+  'lumen.blocklist.action.remove': 'Kendu blokeo-zerrendatik',
+  'lumen.blocklist.action.removeBody':
+    'Zerrendatik kendu ondoren, «{title}» berriro eskatu ahal izango da.',
+  'lumen.blocklist.action.removeQuestion': 'Blokeo-zerrendatik kendu?',
+  'lumen.blocklist.action.removed': 'Blokeo-zerrendatik kendu da.',
+  'lumen.blocklist.action.retryCheck': 'Egiaztatu berriro blokeo-zerrenda',
+  'lumen.blocklist.confirmRemove': 'Kendu blokeo-zerrendatik',
+  'lumen.blocklist.label.filter': 'Jatorria',
+  'lumen.blocklist.label.mediaType': 'Eduki mota',
+  'lumen.blocklist.label.sort': 'Ordenatzeko irizpidea',
+  'lumen.blocklist.label.sortDirection': 'Ordenaren noranzkoa',
+  'lumen.blocklist.label.timeFrame': 'Denbora-tartea',
+  'lumen.blocklist.loading': 'Blokeo-zerrenda kargatzen…',
+  'lumen.blocklist.media.book': 'Liburua',
+  'lumen.blocklist.media.comic': 'Komikia',
+  'lumen.blocklist.media.magazine': 'Aldizkaria',
+  'lumen.blocklist.media.movie': 'Filma',
+  'lumen.blocklist.media.music': 'Musika',
+  'lumen.blocklist.media.tv': 'Telesaila',
+  'lumen.blocklist.nextPage': 'Hurrengo orria',
+  'lumen.blocklist.noMatches':
+    'Ez dago ikuspegi honen irizpideak betetzen dituen sarrerarik.',
+  'lumen.blocklist.option.filter.all': 'Jatorri guztiak',
+  'lumen.blocklist.option.filter.blocklistedGenres':
+    'Generoen arabera (automatikoa)',
+  'lumen.blocklist.option.filter.blocklistedTags':
+    'Etiketen arabera (automatikoa)',
+  'lumen.blocklist.option.filter.manual': 'Eskuz',
+  'lumen.blocklist.option.mediaType.all': 'Eduki mota guztiak',
+  'lumen.blocklist.option.mediaType.book': 'Liburua',
+  'lumen.blocklist.option.mediaType.comic': 'Komikia',
+  'lumen.blocklist.option.mediaType.magazine': 'Aldizkaria',
+  'lumen.blocklist.option.mediaType.movie': 'Filma',
+  'lumen.blocklist.option.mediaType.music': 'Musika',
+  'lumen.blocklist.option.mediaType.tv': 'Telesaila',
+  'lumen.blocklist.option.sort.date': 'Gehitze-data',
+  'lumen.blocklist.option.sort.mediaType': 'Eduki mota',
+  'lumen.blocklist.option.sort.title': 'Izenburua',
+  'lumen.blocklist.option.sortDirection.asc': 'Goranzkoa',
+  'lumen.blocklist.option.sortDirection.desc': 'Beheranzkoa',
+  'lumen.blocklist.option.timeFrame.14d': 'Azken 14 egunak',
+  'lumen.blocklist.option.timeFrame.30d': 'Azken 30 egunak',
+  'lumen.blocklist.option.timeFrame.6m': 'Azken 6 hilabeteak',
+  'lumen.blocklist.option.timeFrame.7d': 'Azken 7 egunak',
+  'lumen.blocklist.option.timeFrame.all': 'Denbora-mugarik gabe',
+  'lumen.blocklist.page': '{page}. orria',
+  'lumen.blocklist.pages': 'Blokeo-zerrendako orriak',
+  'lumen.blocklist.previousPage': 'Aurreko orria',
+  'lumen.blocklist.removalUnconfirmed':
+    'Ezin izan da egiaztatu sarrera kendu den. Begiratu blokeo-zerrenda berriro saiatu aurretik.',
+  'lumen.blocklist.remove': 'Kendu',
+  'lumen.blocklist.removeBody':
+    'Zerrendatik kendu ondoren, berriro eskatu ahal izango da.',
+  'lumen.blocklist.removeBodyTitle':
+    'Zerrendatik kendu ondoren, «{title}» berriro eskatu ahal izango da.',
+  'lumen.blocklist.removeEntry': 'Kendu {title} blokeo-zerrendatik',
+  'lumen.blocklist.removeQuestion': 'Blokeo-zerrendatik kendu?',
+  'lumen.blocklist.removed': 'Blokeo-zerrendatik kendu da.',
+  'lumen.blocklist.search': 'Bilatu',
+  'lumen.blocklist.searchLabel': 'Bilatu blokeo-zerrendan',
+  'lumen.blocklist.searchPlaceholder': 'Bilatu blokeo-zerrendan',
+  'lumen.blocklist.serviceName': 'blokeo-zerrenda',
+  'lumen.blocklist.source.genres': 'Generoaren arabera (automatikoa)',
+  'lumen.blocklist.source.manual': 'Eskuz',
+  'lumen.blocklist.source.tags': 'Etiketaren arabera (automatikoa)',
+  'lumen.blocklist.title': 'Blokeo-zerrenda',
+  'lumen.bookDetail.allNarrationsOwned':
+    'Eska ditzakegun grabazio guztiak liburutegian daude dagoeneko edo bidean dira.',
+  'lumen.bookDetail.anyEnglishNarrator': 'Ingelesezko edozein narratzaile',
+  'lumen.bookDetail.approveFailed': 'Ezin izan da eskaera onartu',
+  'lumen.bookDetail.approveRequest': 'Onartu eskaera',
+  'lumen.bookDetail.approving': 'Onartzen…',
+  'lumen.bookDetail.audiobook': 'Audioliburua',
+  'lumen.bookDetail.audiobookOnly':
+    'ChaptarrNGk liburu honen audioliburuaren berri baino ez du.',
+  'lumen.bookDetail.bestUnabridgedRecording':
+    'Eskuragarri dagoen grabazio laburtu gaberik onena eskuratuko dugu.',
+  'lumen.bookDetail.blocklisted': 'Blokeo-zerrendan',
+  'lumen.bookDetail.cannotRequestYet': 'Oraindik ezin da eskatu',
+  'lumen.bookDetail.chooseAdditionalNarrator':
+    'Audioliburu hau baduzu dagoeneko. Aukeratu beste narratzaile bat beste kopia bat gehitzeko; ez da lehendik duzun ezer ordezkatuko.',
+  'lumen.bookDetail.chooseNarrator': 'Aukeratu narratzailea',
+  'lumen.bookDetail.detailsUnknown': 'Xehetasunik ez',
+  'lumen.bookDetail.ebook': 'Liburu elektronikoa',
+  'lumen.bookDetail.ebookFormatHelp': 'EPUB, Kindlerekin bateragarria',
+  'lumen.bookDetail.ebookInAudiobookshelf':
+    'Liburu elektronikoa EPUB formatuan iritsiko da Audiobookshelfera, irakurtzeko edo zure Kindlera bidaltzeko prest.',
+  'lumen.bookDetail.englishRecordingOne': '{count} grabazio ingelesez',
+  'lumen.bookDetail.englishRecordings': '{count} grabazio ingelesez',
+  'lumen.bookDetail.fastestRecording':
+    'Aukerarik azkarrena. Aurki dezakegun kopiarik onena eskuratuko dugu.',
+  'lumen.bookDetail.firstPublished': 'Lehen argitalpena',
+  'lumen.bookDetail.followNewReleases': 'Jarraitu argitalpen berriei',
+  'lumen.bookDetail.fullCast': 'Antzezle talde osoa',
+  'lumen.bookDetail.inYourLibrary': 'Zure liburutegian',
+  'lumen.bookDetail.listenDuration': '{duration} entzuteko',
+  'lumen.bookDetail.listenInAudiobookshelf': 'Entzun Audiobookshelfen',
+  'lumen.bookDetail.listeningTime': 'Entzuteko iraupena',
+  'lumen.bookDetail.lookingUpRecordings': 'Grabazioak bilatzen…',
+  'lumen.bookDetail.narrationCount': '{count} narrazio{duration}',
+  'lumen.bookDetail.narrationCountOne': '{count} narrazio{duration}',
+  'lumen.bookDetail.narrations': 'Narrazioak',
+  'lumen.bookDetail.narrator': 'Narratzailea',
+  'lumen.bookDetail.narratorLoadError':
+    'Ezin izan dira narratzaileak kargatu ({error}). Hala ere, eskuragarri dagoen grabaziorik onena eska dezakezu.',
+  'lumen.bookDetail.narratorNotListed': 'Narratzailea ez da ageri',
+  'lumen.bookDetail.noEbookEdition':
+    'Ez da liburu elektronikoaren ediziorik aurkitu',
+  'lumen.bookDetail.noEnglishNarrations':
+    'Ez da aurkitu narratzaileari buruzko informaziorik duen ingelesezko grabaziorik. Eskaera eginez gero, eskuragarri dagoen ingelesezko grabaziorik onena jasoko duzu.',
+  'lumen.bookDetail.noNarratorDetails':
+    'Fitxa honetan ez dago narratzaileari buruzko informaziorik. Eskaera eginez gero, eskuragarri dagoen ingelesezko grabaziorik onena jasoko duzu.',
+  'lumen.bookDetail.openLibrary': 'Open Library',
+  'lumen.bookDetail.playsInAudiobookshelf':
+    'Audiobookshelf-en erreproduzitzen da',
+  'lumen.bookDetail.readInAudiobookshelf': 'Irakurri Audiobookshelf-en',
+  'lumen.bookDetail.recommended': 'Gomendatua',
+  'lumen.bookDetail.requestAnotherNarrator':
+    'Eskatu beste narratzaile bat · {narrator}',
+  'lumen.bookDetail.requestApproved': 'Eskaera onartuta',
+  'lumen.bookDetail.requestAudiobook': 'Eskatu audioliburua',
+  'lumen.bookDetail.requestEbook': 'Eskatu liburu elektronikoa',
+  'lumen.bookDetail.requestFailed': 'Eskaerak huts egin du',
+  'lumen.bookDetail.requestNarrator': 'Eskatu · {narrator}',
+  'lumen.bookDetail.requested': 'Eskaera eginda: {title} · {format}',
+  'lumen.bookDetail.requestedSeparateCopy':
+    'Eskaera eginda: {title} · {narrator}. Aparteko kopia gisa jasoko duzu.',
+  'lumen.bookDetail.requestedStatus': 'Eskatuta',
+  'lumen.bookDetail.seeAudiobook': 'Ikusi audioliburua',
+  'lumen.bookDetail.series': 'Liburu-saila',
+  'lumen.bookDetail.subjects': 'Gaiak',
+  'lumen.bookDetail.thisBook': 'liburu hau',
+  'lumen.bookSeries.allFormats': 'Formatu guztiak',
+  'lumen.bookSeries.approve': 'Onartu',
+  'lumen.bookSeries.audiobooks': 'Audioliburuak',
+  'lumen.bookSeries.backToRequests': 'Itzuli eskaeretara',
+  'lumen.bookSeries.catalog': 'Katalogoa',
+  'lumen.bookSeries.catalogLoadFailed':
+    'Ezin izan da liburu-sailen katalogoa kargatu',
+  'lumen.bookSeries.catalogLoading': 'Liburu-sailen katalogoa kargatzen…',
+  'lumen.bookSeries.catalogTitle': 'Liburu-sailen katalogoa',
+  'lumen.bookSeries.catalogTruncated':
+    'Katalogoaren zati batean bakarrik bilatu ahal izan dira bat-etortzeak.',
+  'lumen.bookSeries.catalogWhat': 'liburu-sailen katalogoa',
+  'lumen.bookSeries.decline': 'Baztertu',
+  'lumen.bookSeries.destinationUnavailable':
+    'Zerbitzuaren jatorrizko helburua ez dago erabilgarri.',
+  'lumen.bookSeries.disabled': 'Liburu-sailen bilaketa desgaituta dago.',
+  'lumen.bookSeries.ebooks': 'Liburu elektronikoak',
+  'lumen.bookSeries.findTitle': 'Bilatu liburu-sail bat',
+  'lumen.bookSeries.format': 'Formatua',
+  'lumen.bookSeries.goodreadsMonitoringNote':
+    'Goodreads-eko jarraipenak estekatutako liburu guztiak hartzen ditu barne, liburu nagusiak ez baitaude sailkatuta.',
+  'lumen.bookSeries.includeExtras': 'Sartu liburu osagarriak eta gehigarriak',
+  'lumen.bookSeries.includesExtras': 'Gehigarriak barne',
+  'lumen.bookSeries.invalidCatalogLink':
+    'Sailaren katalogorako esteka osatu gabe dago edo baliogabea da.',
+  'lumen.bookSeries.library': 'Liburutegia',
+  'lumen.bookSeries.manageSeriesIn': 'Kudeatu saila hemen: {service}',
+  'lumen.bookSeries.matchUnavailable': 'Bat-etortzea ez dago eskuragarri',
+  'lumen.bookSeries.monitorRequestFailed':
+    'Ezin izan da sailaren jarraipena eskatu.',
+  'lumen.bookSeries.monitoring': 'Sailaren jarraipena',
+  'lumen.bookSeries.monitoringDescription':
+    'Eskatu katalogo honetako oraingo eta etorkizuneko liburuen etengabeko jarraipena. Baliteke eskaera onartu behar izatea.',
+  'lumen.bookSeries.monitoringLoadFailed':
+    'Ezin izan da sailaren jarraipena kargatu',
+  'lumen.bookSeries.monitoringStatus': 'Jarraipenaren egoera: {status}',
+  'lumen.bookSeries.monitoringUnsupported':
+    'Liburu-zerbitzu honek ez du sailen jarraipena onartzen.',
+  'lumen.bookSeries.multipleMatches': 'Bat-etortze posible bat baino gehiago',
+  'lumen.bookSeries.noBooksPreview': 'Aurrebista honetan ez dago libururik.',
+  'lumen.bookSeries.noMatch': 'Ez dator bat',
+  'lumen.bookSeries.noRequests': 'Ez dago liburu-sailen eskaerarik.',
+  'lumen.bookSeries.noResults': 'Ez da sailik aurkitu.',
+  'lumen.bookSeries.open': 'Ireki',
+  'lumen.bookSeries.openFromTitle':
+    'Ireki {title} zerbitzu honetatik: {service}',
+  'lumen.bookSeries.partial': 'Ezin izan da bilatu liburu-zerbitzu batzuetan.',
+  'lumen.bookSeries.primaryBooksOnly': 'Liburu nagusiak soilik',
+  'lumen.bookSeries.requestMonitoring': 'Eskatu jarraipena',
+  'lumen.bookSeries.requests': 'Liburu-sailen eskaerak',
+  'lumen.bookSeries.requestsLoadFailed':
+    'Ezin izan dira liburu-sailen eskaerak kargatu',
+  'lumen.bookSeries.requestsLoading': 'Liburu-sailen eskaerak kargatzen…',
+  'lumen.bookSeries.requestsWhat': 'liburu-sailen eskaerak',
+  'lumen.bookSeries.retry': 'Saiatu berriro',
+  'lumen.bookSeries.search': 'Bilatu sailak',
+  'lumen.bookSeries.searchLoadFailed':
+    'Ezin izan da liburu-sailen bilaketa kargatu',
+  'lumen.bookSeries.searchUnavailable': 'Sailen bilaketa ez dago eskuragarri.',
+  'lumen.bookSeries.searchWhat': 'liburu-sailen bilaketa',
+  'lumen.bookSeries.searching': 'Sailak bilatzen…',
+  'lumen.bookSeries.seriesEntryCount': '{count} sarrera sailean',
+  'lumen.bookSeries.seriesName': 'Sailaren izena',
+  'lumen.bookSeries.status.active': 'Aktibo',
+  'lumen.bookSeries.status.declined': 'Baztertua',
+  'lumen.bookSeries.status.failed': 'Huts egin du',
+  'lumen.bookSeries.status.pending': 'Zain',
+  'lumen.bookSeries.status.stopped': 'Geldituta',
+  'lumen.bookSeries.stopMonitoring': 'Utzi jarraitzeari',
+  'lumen.bookSeries.stoppingKeepsBooks':
+    'Jarraipenari uzteak ez ditu zerbitzura gehitutako liburuak kentzen.',
+  'lumen.bookSeries.truncated':
+    'Emaitza batzuk ez dira erakutsi. Saiatu izenburu zehatzago batekin.',
+  'lumen.bookSeries.unsupported':
+    'Konfiguratutako zerbitzuetako batek ere ez du liburu-sailak bilatzeko aukerarik.',
+  'lumen.bookSeries.updateFailed':
+    'Ezin izan da sailaren jarraipena eguneratu.',
+  'lumen.bookSeries.viewBook': 'Ikusi liburua',
+  'lumen.seriesNarrators.collect': 'Bildu {narrator} narratzailearekin',
+  'lumen.seriesNarrators.complete': 'Bilduma osoa',
+  'lumen.seriesNarrators.covered': '{covered} liburuki, guztira {total}',
+  'lumen.seriesNarrators.description':
+    'Alderatu narratzaile bakoitzarekin zer liburuki dauden eskuragarri, eta aukeratu zein narrazio jarraitu edo lehenetsi.',
+  'lumen.seriesNarrators.follow': 'Jarraitu {narrator} narratzaileari',
+  'lumen.seriesNarrators.fullCast': 'Narratzaile-talde osoa',
+  'lumen.seriesNarrators.heading': 'Bildu sail hau narratzaile bakarrarekin',
+  'lumen.seriesNarrators.loadFailed':
+    'Ezin izan da narratzaileen alderaketa kargatu.',
+  'lumen.seriesNarrators.missing': '{count} liburuki falta dira',
+  'lumen.seriesNarrators.otherPerformance':
+    '{count} liburuki beste narratzaile batekin baino ez daude',
+  'lumen.seriesNarrators.owned': '{count} badituzu jada',
+  'lumen.seriesNarrators.saveFailed':
+    'Ezin izan da narratzailearen hobespena gorde.',
+  'lumen.seriesNarrators.saved':
+    'Sail honetan {narrator} narratzailea lehenetsiko da.',
+  'lumen.seriesNarrators.waitOrPrefer':
+    'Falta diren liburukiak narratzaile honekin egon arte itxaron dezakezu, edo beste narratzaile bat onartu liburuki horietarako.',
+  'lumen.seriesNarrators.what': 'narratzaileen alderaketa',
+  'lumen.books.all': 'Guztiak',
+  'lumen.books.audiobookNarratorNote':
+    'Adierazitako iraupenak grabazio osoenak dira, laburtu gabe. Ireki liburu bat narratzailea aukeratzeko.',
+  'lumen.books.audiobookRequestNote':
+    'Eskaera zuzenean tramitatzen da, eskuragarri dagoen grabaziorik onena erabilita.',
+  'lumen.books.audiobooks': 'Audioliburuak',
+  'lumen.books.bookSeries': 'Liburu-sailak',
+  'lumen.books.books': 'Liburuak',
+  'lumen.books.clearBookSearch': 'Garbitu liburu-bilaketa',
+  'lumen.books.clearSubject': 'Kendu gaia',
+  'lumen.books.discoverySearch': 'Bilatu liburu berriak',
+  'lumen.books.ebookNote':
+    'Liburu elektronikoak EPUB formatuan jasotzen dira, Send to Kindle bidez bidaltzeko prest.',
+  'lumen.books.ebooks': 'Liburu elektronikoak',
+  'lumen.books.filter.author': 'Egilea',
+  'lumen.books.filter.firstPublishYear': 'Lehen argitalpenaren urtea',
+  'lumen.books.filter.firstPublishYearHint': 'Lau digitu edo before-1970',
+  'lumen.books.filter.language': 'Liburuaren hizkuntza-kodea',
+  'lumen.books.filter.languageHint': 'Hiru letrako kodea, adibidez eng',
+  'lumen.books.filter.minimumRating': 'Liburuen gutxieneko balorazioa',
+  'lumen.books.filter.narrator': 'Narratzailea',
+  'lumen.books.filter.ratingHint': '1etik 5era, izar erdiko jauzietan',
+  'lumen.books.filter.title': 'Izenburua',
+  'lumen.books.findSeries': 'Bilatu liburu-sail bat',
+  'lumen.books.format': 'Formatua',
+  'lumen.books.genre.biography': 'Biografia',
+  'lumen.books.genre.business': 'Negozioak',
+  'lumen.books.genre.fantasy': 'Fantasia',
+  'lumen.books.genre.historical-fiction': 'Fikzio historikoa',
+  'lumen.books.genre.history': 'Historia',
+  'lumen.books.genre.horror': 'Beldurra',
+  'lumen.books.genre.mystery': 'Misterioa',
+  'lumen.books.genre.poetry': 'Poesia',
+  'lumen.books.genre.romance': 'Erromantikoa',
+  'lumen.books.genre.science-fiction': 'Zientzia-fikzioa',
+  'lumen.books.genre.thriller': 'Thrillerra',
+  'lumen.books.genre.young-adult': 'Gazte literatura',
+  'lumen.books.genreSortHeading': '{count} genero · {catalog}: {sort}',
+  'lumen.books.headingSort.fewestEditionsHeading': 'Edizio gutxien dituztenak',
+  'lumen.books.headingSort.leastPopularHeading': 'Ospe gutxien dutenak',
+  'lumen.books.headingSort.lowestRatedHeading': 'Balorazio txikiena dutenak',
+  'lumen.books.headingSort.mostEditionsHeading': 'Edizio gehien dituztenak',
+  'lumen.books.headingSort.new': 'Berriak',
+  'lumen.books.headingSort.oldest': 'Zaharrenak',
+  'lumen.books.headingSort.popular': 'Ezagunak',
+  'lumen.books.headingSort.random': 'Ausaz',
+  'lumen.books.headingSort.topRated': 'Balorazio onena dutenak',
+  'lumen.books.headingSort.trending': 'Joeran',
+  'lumen.books.inLibrary': 'Liburutegian',
+  'lumen.books.inYourLibrary': 'Zure liburutegian',
+  'lumen.books.library': 'Liburutegia',
+  'lumen.books.libraryCheckIncomplete': 'Liburutegiaren egiaztapena osatu gabe',
+  'lumen.books.libraryCheckLimit':
+    'Liburutegiak egiaztapen-muga gainditzen du. «Oraindik ez» ataleko emaitzak ezkutatu egin dira, liburutegian dauden liburuak gaizki ez etiketatzeko.',
+  'lumen.books.libraryCheckRetry':
+    'Freskatu orria liburutegia berriro egiaztatzeko.',
+  'lumen.books.libraryCheckUnavailable': 'Ezin da liburutegia egiaztatu',
+  'lumen.books.libraryStatusUnknown':
+    'Orri honetako liburu batzuk ezkutatu egin dira, ezin izan delako egiaztatu liburutegian dauden. Ikusteko, hautatu «Guztiak».',
+  'lumen.books.loadError': 'Ezin izan dira liburuak kargatu',
+  'lumen.books.loadMoreBooks': 'Kargatu liburu gehiago',
+  'lumen.books.loadMoreError': 'Ezin izan da gehiago kargatu.',
+  'lumen.books.loadingMore': 'Gehiago kargatzen…',
+  'lumen.books.newReleases': 'Argitalpen berriak',
+  'lumen.books.noFormatInLibrary':
+    'Liburutegi honetan ez dago {format} eskuragarri.',
+  'lumen.books.noMatches':
+    'Ez dago ikuspegi honetako irizpideekin bat datorren libururik.',
+  'lumen.books.notYet': 'Oraindik ez',
+  'lumen.books.overview': 'Ikuspegi orokorra',
+  'lumen.books.recommendations': 'Liburu-gomendioak',
+  'lumen.books.retry': 'Saiatu berriro',
+  'lumen.books.rowLoadError': 'Ezin izan da errenkada hau kargatu',
+  'lumen.books.search': 'Bilatu {catalog}…',
+  'lumen.books.searchAudiobooks': 'audioliburuak eta narratzaileak',
+  'lumen.books.searchBooks': 'liburuak eta egileak',
+  'lumen.books.searchBooksButton': 'Bilatu liburuak',
+  'lumen.books.seeAll': 'Ikusi dena',
+  'lumen.books.sort': 'Ordenatu',
+  'lumen.books.sort.fewestEditions': 'Edizio gutxien dituztenak',
+  'lumen.books.sort.leastPopular': 'Ospe txikienekoak',
+  'lumen.books.sort.lowestRated': 'Balorazio txarrenekoak',
+  'lumen.books.sort.mostEditions': 'Edizio gehien dituztenak',
+  'lumen.books.sort.newest': 'Berrienak',
+  'lumen.books.sort.oldest': 'Zaharrenak',
+  'lumen.books.sort.popular': 'Ezagunenak',
+  'lumen.books.sort.random': 'Ausaz',
+  'lumen.books.sort.rating': 'Balorazioa',
+  'lumen.books.sort.trending': 'Modan',
+  'lumen.books.sortBy': 'Ordenatu honen arabera…',
+  'lumen.books.topRated': 'Balorazio onenekoak',
+  'lumen.books.viewAllSeriesResults': 'Ikusi liburu-sailen emaitza guztiak',
+  'lumen.browse.4k': '4K',
+  'lumen.browse.4kUnavailable': 'Ezin da 4K edukia arakatu',
+  'lumen.browse.all': 'Guztiak',
+  'lumen.browse.allLanguages': 'Hizkuntza guztiak',
+  'lumen.browse.allSoFar': 'Oraingoz, besterik ez',
+  'lumen.browse.any': 'Edozein',
+  'lumen.browse.anyCountry': 'Edozein herrialde',
+  'lumen.browse.anyNetwork': 'Edozein kate',
+  'lumen.browse.anyRating': 'Edozein balorazio',
+  'lumen.browse.anyStatus': 'Edozein egoera',
+  'lumen.browse.applyFilters': 'Aplikatu iragazkiak',
+  'lumen.browse.applyTitle': 'Aplikatu izenburua',
+  'lumen.browse.availability': 'Eskuragarritasuna',
+  'lumen.browse.availabilityQuality': 'Eskuragarri dagoen edukien kalitatea',
+  'lumen.browse.availabilitySettings': 'eskuragarritasun-ezarpenak',
+  'lumen.browse.browseBy': 'Arakatu honen arabera',
+  'lumen.browse.browseGenres': 'Arakatu generoak',
+  'lumen.browse.checkedPopular':
+    '{media} ezagunenen artean {count} egiaztatu dira.',
+  'lumen.browse.clearFilters': 'Garbitu Ezagutu ataleko iragazkiak',
+  'lumen.browse.filters': 'Iragazkiak',
+  'lumen.browse.filtersDone': 'Erakutsi emaitzak',
+  'lumen.browse.removeFilter': 'Kendu {name}',
+  'lumen.browse.notFilter': '{name} izan ezik',
+  'lumen.browse.activeFilters': 'Iragazki aktiboak',
+  'lumen.filters.clearAll': 'Garbitu guztiak',
+  'lumen.search.someSourcesFailed':
+    'Iturri batzuek ez dute erantzun ({sources}).',
+  'lumen.search.source.books': 'Liburuak',
+  'lumen.search.source.comics': 'Komikiak',
+  'lumen.search.source.titles': 'Filmak, telesailak eta musika',
+  'lumen.search.source.some': 'hornitzaile batzuk',
+  'lumen.detail.moreActions': 'Ekintza gehiago',
+  'lumen.detail.more': 'Gehiago',
+  'lumen.detail.close': 'Itxi',
+  'lumen.detail.showMore': 'Erakutsi gehiago',
+  'lumen.detail.showLess': 'Erakutsi gutxiago',
+  'lumen.account.jumpTo': 'Joan hona',
+  'lumen.account.importLists': 'Inportatu zerrendak',
+  'lumen.me.importLists': 'Inportatu zerrendak',
+  'lumen.me.importListsHelp':
+    'IMDb-ko ikusteko zerrendak eta Goodreads-eko eta Hardcover-eko apalak',
+  'lumen.music.player.hearth': 'Hearth aplikazioa',
+  'lumen.music.player.hearthHelp':
+    'Telefono honetako Hearth aplikazioan irekitzen du.',
+  'lumen.music.backToDiscover': 'Itzuli Ezagutu atalera',
+  'lumen.adminSettings.musicAppsTitle': 'Musika-aplikazioak',
+  'lumen.adminSettings.musicAppsHelp':
+    'Erabiltzaileek musika erreproduzitzeko aukera ditzaketen aplikazioak. Aurral zerbitzu bat konfiguratuta badago soilik eskaintzen da Aurral, eta Hearth Android telefonoetan soilik. Bat ere gaituta ez badago, Erreproduzitu aukera desgaituta egongo da, baina abestien laginak entzungai egongo dira.',
+  'lumen.adminSettings.musicDefaultApp': 'Aplikazio lehenetsia',
+  'lumen.adminSettings.youPageTitle': 'Zu orria',
+  'lumen.adminSettings.youPageHelp':
+    'Administratzaile ez diren erabiltzaileek Zu orrian zer ikusten duten. Administratzaileek beti ikusten dute dena, inor sarbiderik gabe gera ez dadin. Ezarpen bat ezkutatzean, erabiltzaile bakoitzaren gordetako aukera mantentzen da, edo aukera lehenetsia, besterik ezean.',
+  'lumen.adminSettings.youPageHide': 'Ezkutatu Zu orria',
+  'lumen.adminSettings.youPageHideHelp':
+    'Telefonoetan Zu fitxa kentzen du. Nire profila eta Amaitu saioa aukerak menuan geratzen dira.',
+  'lumen.adminSettings.youPageShow': 'Erakutsi {section}',
+  'lumen.podcasts.followingFilter': 'Jarraitzen',
+  'lumen.podcasts.filterAll': 'Guztiak',
+  'lumen.podcasts.filterFollowing': 'Jarraitzen',
+  'lumen.podcasts.filterNotFollowing': 'Jarraitzen ez dituzunak',
+  'lumen.podcasts.noneFollowed':
+    'Oraindik ez duzu podcast hauetako bat ere jarraitzen.',
+  'lumen.podcasts.allFollowed':
+    'Hemengo podcast guztiak jarraitzen dituzu dagoeneko.',
+  'lumen.browse.clearNetwork': 'Kendu {name} katea',
+  'lumen.browse.clearStudio': 'Kendu {name} estudioa',
+  'lumen.browse.clearSubjectTags': 'Kendu gai-etiketak',
+  'lumen.browse.contentRating': 'Adin-sailkapena',
+  'lumen.browse.countries': 'herrialdeak',
+  'lumen.browse.countryOfOrigin': 'Jatorrizko herrialdea',
+  'lumen.browse.excludeStatus': 'Baztertu egoeraren arabera',
+  'lumen.browse.excludeStudio': 'Baztertu estudioaren arabera',
+  'lumen.browse.filterByTitle': 'Iragazi izenburuaren arabera',
+  'lumen.browse.follow': 'Jarraitu {name}',
+  'lumen.browse.genreArtwork': 'generoen irudiak',
+  'lumen.browse.genres': 'generoak',
+  'lumen.browse.hd': 'HD',
+  'lumen.browse.libraryOrder': 'Liburutegiko ordena',
+  'lumen.browse.loadFailed': 'Ezin izan da kargatu: {what}',
+  'lumen.browse.loadMoreFailure': 'Ezin izan da eduki gehiago kargatu.',
+  'lumen.browse.loadingMore': 'Eduki gehiago kargatzen…',
+  'lumen.browse.loadingStreamingRegion': 'Streaming-eskualdea kargatzen…',
+  'lumen.browse.lookFurther': 'Bilatu gehiago',
+  'lumen.browse.moreFilters': 'Iragazki gehiago',
+  'lumen.browse.movieGenreHeading': 'Filmen generoak',
+  'lumen.browse.movieHeading': 'Filmak',
+  'lumen.browse.network': 'Katea',
+  'lumen.browse.noGenres': 'Ez da generorik aurkitu.',
+  'lumen.browse.noneFoundYet': 'Oraindik ez da ezer aurkitu',
+  'lumen.browse.notOnServer': '{server} zerbitzarian ez dago',
+  'lumen.browse.nothingHere': 'Ez dago ezer hemen',
+  'lumen.browse.onServer': '{server} zerbitzarian dago',
+  'lumen.browse.originalLanguage': 'Jatorrizko hizkuntza',
+  'lumen.browse.originalLanguages': 'jatorrizko hizkuntzak',
+  'lumen.browse.productionStudios': 'Ekoizpen-estudioak',
+  'lumen.browse.range.apply': 'Aplikatu {name}',
+  'lumen.browse.range.clear': 'Kendu {name}',
+  'lumen.browse.range.dates.high': 'Data horretan edo lehenago estreinatua',
+  'lumen.browse.range.dates.label': 'Estreinaldi-dataren iragazkia',
+  'lumen.browse.range.dates.low': 'Data horretan edo geroago estreinatua',
+  'lumen.browse.range.dates.name': 'Estreinaldi-datak',
+  'lumen.browse.range.from': 'Noiztik',
+  'lumen.browse.range.invalidOrder':
+    'Beheko mugak goiko mugaren berdina edo txikiagoa izan behar du.',
+  'lumen.browse.range.invalidSavedDate':
+    'Gordetako data-iragazkiak data baliogabe bat du. Sartu baliozko data bat edo garbitu iragazkia.',
+  'lumen.browse.range.rating.high': 'Gehieneko balorazioa',
+  'lumen.browse.range.rating.label': 'TMDBko balorazioaren iragazkia',
+  'lumen.browse.range.rating.low': 'Gutxieneko balorazioa',
+  'lumen.browse.range.rating.name': 'Balorazioa',
+  'lumen.browse.range.runtime.high': 'Gehieneko iraupena (minututan)',
+  'lumen.browse.range.runtime.label': 'Iraupenaren iragazkia',
+  'lumen.browse.range.runtime.low': 'Gutxieneko iraupena (minututan)',
+  'lumen.browse.range.runtime.name': 'Iraupena',
+  'lumen.browse.range.to': 'eta',
+  'lumen.browse.range.toPlaceholder': 'Noiz arte',
+  'lumen.browse.range.votes.high': 'Gehieneko boto kopurua',
+  'lumen.browse.range.votes.label': 'TMDBko boto kopuruaren iragazkia',
+  'lumen.browse.range.votes.low': 'Gutxieneko boto kopurua',
+  'lumen.browse.range.votes.name': 'Boto kopurua',
+  'lumen.browse.ratingRange': '{low} eta {high} artean',
+  'lumen.browse.searchMovies': 'Bilatu filmak…',
+  'lumen.browse.searchSeries': 'Bilatu telesailak…',
+  'lumen.browse.seriesGenreHeading': 'Telesail-generoak',
+  'lumen.browse.seriesHeading': 'Telesailak',
+  'lumen.browse.seriesStatus': 'Telesailaren egoera',
+  'lumen.browse.seriesStatusOption.0': 'Jarraituko du',
+  'lumen.browse.seriesStatusOption.1': 'Aurreikusita',
+  'lumen.browse.seriesStatusOption.2': 'Ekoizpenean',
+  'lumen.browse.seriesStatusOption.3': 'Amaituta',
+  'lumen.browse.seriesStatusOption.4': 'Bertan behera utzita',
+  'lumen.browse.seriesStatusOption.5': 'Atal pilotua',
+  'lumen.browse.showHdResults': 'Erakutsi HDko emaitzak',
+  'lumen.browse.sort': 'Ordenatu',
+  'lumen.browse.sortOption.earliestReleaseDate': 'Estreinaldi zaharrenak',
+  'lumen.browse.sortOption.fewestVotes': 'Boto gutxien',
+  'lumen.browse.sortOption.highestRevenue': 'Diru-sarrera handienak',
+  'lumen.browse.sortOption.latestReleaseDate': 'Estreinaldi berrienak',
+  'lumen.browse.sortOption.leastPopular': 'Ospe txikienekoak',
+  'lumen.browse.sortOption.lowestRated': 'Balorazio txikienekoak',
+  'lumen.browse.sortOption.lowestRevenue': 'Diru-sarrera txikienak',
+  'lumen.browse.sortOption.mostVotes': 'Boto gehien',
+  'lumen.browse.sortOption.newest': 'Berrienak',
+  'lumen.browse.sortOption.oldest': 'Zaharrenak',
+  'lumen.browse.sortOption.popular': 'Ezagunenak',
+  'lumen.browse.sortOption.titleAZ': 'Jatorrizko titulua (A–Z)',
+  'lumen.browse.sortOption.titleZA': 'Jatorrizko titulua (Z–A)',
+  'lumen.browse.sortOption.topRated': 'Baloraziorik onenak',
+  'lumen.browse.streamingServices': 'Streaming-zerbitzuak',
+  'lumen.browse.subjectTags': 'Gaien etiketak',
+  'lumen.browse.subtitle.hoverOneClick':
+    'Jarri kurtsorea kartelaren gainean klik bakarrez eskatzeko.',
+  'lumen.browse.subtitle.hoverRequest':
+    'Jarri kurtsorea kartelaren gainean eskatzeko.',
+  'lumen.browse.subtitle.openPoster': 'Ireki kartela eskatzeko.',
+  'lumen.browse.subtitle.selectedSeasons':
+    'Aukeratu nahi dituzun denboraldiak telesail bakoitzaren orrian.',
+  'lumen.browse.subtitle.serverAvailability':
+    '{server} zerbitzarian dagoen eduki guztiak marka berdea du.',
+  'lumen.browse.subtitle.tapOneTap':
+    'Ukitu karteleko + ikurra ukitu bakarrez eskatzeko.',
+  'lumen.browse.subtitle.tapRequest': 'Ukitu karteleko + ikurra eskatzeko.',
+  'lumen.browse.subtitle.wholeSeries':
+    'Eskaerak telesail osoa hartzen du. Denboraldi batzuk bakarrik nahi dituzu? Desmarkatu nahi ez dituzunak telesailaren orrian.',
+  'lumen.browse.title': 'Titulua',
+  'lumen.browse.tryFilters': 'Saiatu iragazkiak aldatzen.',
+  'lumen.browse.useSavedDefault': 'Erabili gordetako lehenespena',
+  'lumen.bulkBooks.advancedOptions': 'Eskaera-aukera aurreratuak',
+  'lumen.bulkBooks.audiobook': 'Audioliburua',
+  'lumen.bulkBooks.bookService': 'Liburu-zerbitzua',
+  'lumen.bulkBooks.bookServices': 'liburu-zerbitzuak',
+  'lumen.bulkBooks.close': 'Itxi',
+  'lumen.bulkBooks.ebook': 'Liburu elektronikoa',
+  'lumen.bulkBooks.format': 'Formatua',
+  'lumen.bulkBooks.ineligible': 'Liburutegian, eskatuta edo blokeatuta',
+  'lumen.bulkBooks.loadMore': 'Kargatu liburu gehiago',
+  'lumen.bulkBooks.loadMoreFailure': 'Ezin izan dira liburu gehiago kargatu.',
+  'lumen.bulkBooks.loadingServiceOptions':
+    'Liburu-zerbitzuaren aukerak kargatzen…',
+  'lumen.bulkBooks.me': 'Ni',
+  'lumen.bulkBooks.metadataProfile': 'Metadatuen profila',
+  'lumen.bulkBooks.optionsLoadFailed':
+    'Ezin izan dira liburuak eskatzeko aukerak kargatu.',
+  'lumen.bulkBooks.qualityProfile': 'Kalitate-profila',
+  'lumen.bulkBooks.requestAs': 'Eskatu honen izenean',
+  'lumen.bulkBooks.requestTags': 'Eskaera-etiketak',
+  'lumen.bulkBooks.resultSummary':
+    '{created} eskatuta, {skipped} saltatuta eta {failed} huts eginda.',
+  'lumen.bulkBooks.rootFolder': 'Erroko karpeta',
+  'lumen.bulkBooks.selectedCount': '{selected} hautatuta ({limit} gehienez)',
+  'lumen.bulkBooks.serviceOptions': 'liburu-zerbitzuaren aukerak',
+  'lumen.bulkBooks.submit': 'Eskatu hautatutako liburuak',
+  'lumen.bulkBooks.submitFailure': 'Ezin izan da eskaera bateratua bidali.',
+  'lumen.bulkBooks.title': 'Eskatu liburuak',
+  'lumen.bulkBooks.useDefault': 'Erabili lehenetsia',
+  'lumen.calendar.allMonitored':
+    'Jarraipenean dauden estreinaldi eta argitalpen guztiak',
+  'lumen.calendar.allSources': 'estreinaldi eta argitalpenen iturri guztiak',
+  'lumen.calendar.audiobook': 'Audioliburua',
+  'lumen.calendar.available': 'Eskuragarri',
+  'lumen.calendar.category.game': 'PCrako jokoa',
+  'lumen.calendar.category.modern': 'Emulazio modernoa',
+  'lumen.calendar.category.retro': 'Atzerako emulazioa',
+  'lumen.calendar.changedFrom':
+    'Data {previous}(e)tik {date}(e)ra aldatu zen {changed}(e)an.',
+  'lumen.calendar.changedTo': '{date}(e)ra, {changed}(e)an',
+  'lumen.calendar.dateType.albumRelease': 'Albumaren argitalpena',
+  'lumen.calendar.dateType.bookRelease': 'Liburuaren argitalpena',
+  'lumen.calendar.dateType.digitalRelease': 'Argitalpen digitala',
+  'lumen.calendar.dateType.episodeRelease': 'Atalaren estreinaldia',
+  'lumen.calendar.dateType.gameRelease': 'Jokoaren argitalpena',
+  'lumen.calendar.dateType.issueRelease': 'Alearen argitalpena',
+  'lumen.calendar.dateType.physicalRelease': 'Argitalpen fisikoa',
+  'lumen.calendar.dateType.theatricalRelease': 'Zinema-aretoetako estreinaldia',
+  'lumen.calendar.description':
+    'Zure eskuratze-zerbitzuen bidez laster datozen filmak, telesailak, musika, liburuak, komikiak, aldizkariak, PCrako jokoak eta emulaziorako jokoak.',
+  'lumen.calendar.episode': '{season}. denboraldia, {episode}. atala',
+  'lumen.calendar.filters': 'Egutegiaren iragazkiak',
+  'lumen.calendar.includeUnmonitored': 'Sartu jarraipenik gabeko tituluak',
+  'lumen.calendar.invalidResponse': 'Egutegiaren erantzuna ez da baliozkoa.',
+  'lumen.calendar.loading': 'Estreinaldiak eta argitalpenak kargatzen…',
+  'lumen.calendar.media.albums': 'Musika-albumak',
+  'lumen.calendar.media.allMedia': 'Eduki guztiak',
+  'lumen.calendar.media.books': 'Liburuak',
+  'lumen.calendar.media.comics': 'Komikiak',
+  'lumen.calendar.media.games': 'Jokoak eta emulazioa',
+  'lumen.calendar.media.magazines': 'Aldizkariak',
+  'lumen.calendar.media.movies': 'Filmak',
+  'lumen.calendar.media.series': 'Telesailak',
+  'lumen.calendar.mediaType': 'Eduki mota',
+  'lumen.calendar.month': 'Hilabetea',
+  'lumen.calendar.myRequests': 'Nire eskaerak',
+  'lumen.calendar.nextMonth': 'Hurrengo hilabetea',
+  'lumen.calendar.noMatches':
+    'Ez dago estreinaldirik edo argitalpenik hautatutako hilabetean eta esparruan.',
+  'lumen.calendar.noReturned':
+    'Erantzun duten iturriek ez dute estreinaldirik itzuli.',
+  'lumen.calendar.partialSources':
+    'Ezin izan da estreinaldi-iturburu batzuetara konektatu. Baliteke iturburu horietako estreinaldiak ez agertzea.',
+  'lumen.calendar.partialTitle':
+    'Ezin izan da estreinaldi-iturburu batzuetara konektatu.',
+  'lumen.calendar.partialBody':
+    'Baliteke iturburu horietako estreinaldiak ez agertzea.',
+  'lumen.calendar.previousMonth': 'Aurreko hilabetea',
+  'lumen.calendar.releases': 'estreinaldi',
+  'lumen.calendar.requestedFor': 'Plataforma honetarako eskatuta: {platform}',
+  'lumen.calendar.retryFailed':
+    'Berriro saiatzean huts egin du: {error} Aurreko emaitzak erakusten ari dira.',
+  'lumen.calendar.scope': 'Esparrua',
+  'lumen.calendar.showMore': 'Erakutsi estreinaldi gehiago',
+  'lumen.calendar.title': 'Estreinaldien egutegia',
+  'lumen.calendar.truncated':
+    'Emaitza-mugara iritsi zara. Aukeratu eduki mota bat estreinaldi gehiago ikusteko.',
+  'lumen.calendar.upcoming': 'Datozenak',
+  'lumen.cards.titleView': 'Izenburuen bistaratzea',
+  'lumen.cards.titleViewAction': '{view}: {action}',
+  'lumen.cards.titleViewAlways': 'Erakutsi beti karteletako izenburuak',
+  'lumen.cards.titleViewOnHover':
+    'Erakutsi karteletako izenburuak kurtsorea gainean jartzean edo fokua hartzean',
+  'lumen.cards.outOn': 'Argitaratze-data: {date}',
+  'lumen.cards.requestEarly': 'Eskatu aldez aurretik',
+  'lumen.cards.ebook': 'liburu elektronikoa',
+  'lumen.cards.audiobook': 'audioliburua',
+  'lumen.cards.requestFormat': 'Eskatu {format}',
+  'lumen.cards.requestAnyway': 'Eskatu hala ere',
+  'lumen.cards.bookRequested': '{title} eskatuta · {format}',
+  'lumen.cards.requestBookAnywayLabel':
+    'Eskatu {title} hala ere; ez dakigu liburutegian dagoen',
+  'lumen.cards.requestBookFormatLabel': 'Eskatu {title} ({format})',
+  'lumen.cards.listen': 'Entzun',
+  'lumen.cards.read': 'Irakurri',
+  'lumen.cards.chooseNarrator': 'Aukeratu narratzailea',
+  'lumen.requestSummary.season': 'Denboraldia: {numbers}',
+  'lumen.requestSummary.seasons': 'Denboraldiak: {numbers}',
+  'lumen.requestSummary.title4k': '{title} 4Kn',
+  'lumen.requestSummary.requestedSeasons': '{title} eskatuta · {seasons}',
+  'lumen.requestSummary.submitted': '{title} izenburuaren eskaera bidali da',
+  'lumen.requestSummary.approvalRequested':
+    '{title} izenbururako onespena eskatu da',
+  'lumen.requestSummary.movieRequested': '{title} eskatuta',
+  'lumen.requestSummary.movieRequested4k': '{title} 4Kn eskatuta',
+  'lumen.requestSummary.episodesRequested':
+    '{title} telesailaren atalak eskatu dira',
+  'lumen.category.adminHelp':
+    'Administratzaile batek SeerrNGn gaitu dezake: Ezarpenak › Orokorra › Eduki-kategoriak.',
+  'lumen.category.backDiscover': 'Itzuli Ezagutu atalera',
+  'lumen.category.disabledForAccount':
+    'Kategoria hau desgaituta dago zure kontuan.',
+  'lumen.clientTokens.access': 'Sarbidea',
+  'lumen.clientTokens.copied': 'Tokena kopiatu da.',
+  'lumen.clientTokens.copyFailure': 'Kopiatu tokena eskuz eremutik.',
+  'lumen.clientTokens.copyToken': 'Kopiatu tokena',
+  'lumen.clientTokens.createFailure':
+    'Ezin izan da baieztatu tokena sortu denik. Begiratu tokenen zerrenda berriro saiatu aurretik.',
+  'lumen.clientTokens.createToken': 'Sortu tokena',
+  'lumen.clientTokens.day': 'Egun {count}',
+  'lumen.clientTokens.days': '{count} egun',
+  'lumen.clientTokens.description':
+    'Konektatu bezero bat zure kontuko «Ezagutu» edo «Eskatu» baimenarekin. Iraungi gabeko hamar token izan ditzakezu gehienez. Pasahitza aldatzen baduzu, tokenak baliogabetu egingo dira.',
+  'lumen.clientTokens.discover': 'Ezagutu',
+  'lumen.clientTokens.discoverAndRequest': 'Ezagutu eta eskatu',
+  'lumen.clientTokens.discoverOnly': 'Ezagutu soilik',
+  'lumen.clientTokens.dismissToken': 'Baztertu tokena',
+  'lumen.clientTokens.empty': 'Oraindik ez dago bezero-tokenik.',
+  'lumen.clientTokens.expired': 'Iraungita',
+  'lumen.clientTokens.expires': 'Iraungitze-data',
+  'lumen.clientTokens.expiresAfter': 'Indarraldia',
+  'lumen.clientTokens.keepToken': 'Mantendu tokena',
+  'lumen.clientTokens.limitReached':
+    'Baliogabetu lehendik duzun bezero-token bat beste bat sortu aurretik.',
+  'lumen.clientTokens.loadFailureTitle':
+    'Ezin izan dira bezero-tokenak kargatu',
+  'lumen.clientTokens.loadForbidden': 'Ez duzu hori egiteko baimenik.',
+  'lumen.clientTokens.loadNetworkFailure':
+    'Ezin izan da zerbitzarira konektatu. Egiaztatu konexioa eta saiatu berriro.',
+  'lumen.clientTokens.loadOffline':
+    'Konexiorik gabe zaude. Egiaztatu konexioa eta saiatu berriro.',
+  'lumen.clientTokens.loadRateLimited':
+    'Zerbitzarira eskaera gehiegi bidali dira. Itxaron minutu bat eta saiatu berriro.',
+  'lumen.clientTokens.loadServerFailure':
+    'Zerbitzarian arazo bat gertatu da. Saiatu berriro une bat barru.',
+  'lumen.clientTokens.loadSessionExpired':
+    'Saioa amaitu da. Hasi saioa berriro.',
+  'lumen.clientTokens.loadTimeout':
+    'Zerbitzariak denbora gehiegi behar izan du erantzuteko. Saiatu berriro.',
+  'lumen.clientTokens.loadUnknownFailure': 'Ezin izan da kargatu',
+  'lumen.clientTokens.loading': 'Bezero-tokenak kargatzen…',
+  'lumen.clientTokens.newToken': 'Token berria',
+  'lumen.clientTokens.newTokenLabel': 'Bezero-token berria',
+  'lumen.clientTokens.request': 'Eskatu',
+  'lumen.clientTokens.requestOnly': 'Eskatu soilik',
+  'lumen.clientTokens.retry': 'Saiatu berriro',
+  'lumen.clientTokens.revoke': 'Baliogabetu',
+  'lumen.clientTokens.revokeBody':
+    '«{name}» tokenak berehala galduko du sarbidea.',
+  'lumen.clientTokens.revokeFailure':
+    'Ezin izan da baieztatu tokena baliogabetu denik. Freskatu zerrenda berriro saiatu aurretik.',
+  'lumen.clientTokens.revokeNamed': 'Baliogabetu «{name}» tokena',
+  'lumen.clientTokens.revokeTitle': 'Token hau baliogabetu nahi duzu?',
+  'lumen.clientTokens.revokeToken': 'Baliogabetu tokena',
+  'lumen.clientTokens.revoked': 'Tokena baliogabetu da.',
+  'lumen.clientTokens.secretShownOnce':
+    'Kopiatu token hau orain. SeerrNGk behin bakarrik erakusten du.',
+  'lumen.clientTokens.title': 'Bezero-tokenak',
+  'lumen.clientTokens.tokenName': 'Tokenaren izena',
+  'lumen.clientTokens.yourTokens': 'Zure tokenak',
+  'lumen.collectors.description':
+    'Jarraitzen dituzun bildumazaleek partekatzen dituzten argitalpenak. Bakoitzean azaltzen da zergatik agertu den.',
+  'lumen.collectors.empty':
+    'Jarraitzen dituzun bildumazaleek ez dute ezer partekatzen oraindik.',
+  'lumen.collectors.followArtist': 'Jarraitu artistaren argitalpenak',
+  'lumen.collectors.followFailed': 'Ezin izan da artista jarraitu.',
+  'lumen.collectors.followNotConfirmed':
+    'Ez da baieztatu artista jarraitzen ari zarenik.',
+  'lumen.collectors.followedNotice': 'Artista jarraitzen hasi zara.',
+  'lumen.collectors.following': 'Jarraitzen',
+  'lumen.collectors.followingProgress': 'Jarraitzen hasten…',
+  'lumen.collectors.noAlbum': 'Ez dator bat katalogoko ezein albumekin',
+  'lumen.collectors.openAlbum': 'Ireki albuma',
+  'lumen.collectors.openSettings': 'Ireki Soulseek-en ezarpenak',
+  'lumen.collectors.sharedMany':
+    'Konfiantzazko {count} bildumazalek partekatua',
+  'lumen.collectors.sharedOne': 'Konfiantzazko {count} bildumazalek partekatua',
+  'lumen.collectors.title': 'Bildumazaleen hautuak',
+  'lumen.collectors.unavailable':
+    'Bildumazaleen hautuak ikusteko, slskdN behar da, federazio soziala aktibatuta duela. Administratzaile batek Ezarpenak → Zerbitzuak atalean konekta dezake.',
+  'lumen.collectors.what': 'bildumazaleen hautuak',
+  'lumen.common.request': 'Eskatu',
+  'lumen.common.requestFailed': 'Ezin izan da eskaera bidali.',
+  'lumen.common.requestSubmitted': 'Eskaera bidali da.',
+  'lumen.common.retry': 'Saiatu berriro',
+  'lumen.detail.advancedOptions': 'Eskaeraren aukera aurreratuak',
+  'lumen.detail.confirmPinFailure':
+    'Ezin izan da berretsi gordetako hobespena ({preference}).',
+  'lumen.detail.creditPreference': 'kredituak',
+  'lumen.detail.crew': 'Lantaldea',
+  'lumen.detail.default': 'lehenetsia',
+  'lumen.detail.folder': 'Karpeta',
+  'lumen.detail.ignoreQuota': 'Ez kontuan hartu eskaera-kuota',
+  'lumen.detail.keepOpen': 'Mantendu irekita: {label}',
+  'lumen.detail.loadMovie': 'Ezin izan da film hau kargatu',
+  'lumen.detail.loadSeries': 'Ezin izan da telesail hau kargatu',
+  'lumen.detail.movieDetails': 'Filmaren xehetasunak',
+  'lumen.detail.movieDetailsPreference': 'filmaren xehetasunak',
+  'lumen.movie.collection': 'Bilduma',
+  'lumen.movie.collectionSize': 'Bildumaren tamaina: {count} film',
+  'lumen.movie.collectionLoading': 'Bildumaren xehetasunak kargatzen…',
+  'lumen.movie.collectionLoadFailed':
+    'Ezin izan dira bildumaren xehetasunak kargatu.',
+  'lumen.detail.tvDetails': 'Telesailaren xehetasunak',
+  'lumen.detail.tvDetailsPreference': 'telesailaren xehetasunak',
+  'lumen.detail.bookDetails': 'Liburuaren xehetasunak',
+  'lumen.detail.bookDetailsPreference': 'liburuaren xehetasunak',
+  'lumen.detail.albumDetails': 'Albumaren xehetasunak',
+  'lumen.detail.albumDetailsPreference': 'albumaren xehetasunak',
+  'lumen.detail.artistListPreference': 'artisten zerrenda',
+  'lumen.detail.collectionPreference': 'bilduma',
+  'lumen.bookDetail.collectionTitle': 'Bilduma',
+  'lumen.bookDetail.collectionSize': 'Bildumaren tamaina: {count} liburu',
+  'lumen.bookDetail.loadingCollection': 'Bilduma kargatzen…',
+  'lumen.detail.languageProfile': 'Hizkuntza-profila',
+  'lumen.detail.loadingServers': 'Zerbitzariak kargatzen…',
+  'lumen.detail.me': 'Ni',
+  'lumen.detail.metadataLanguage': 'Metadatuen hizkuntza',
+  'lumen.detail.noCredits': 'Ez dago krediturik eskuragarri.',
+  'lumen.detail.noServer':
+    'Ez dago {service} zerbitzaririk aukeran; SeerrNGk ezarpen lehenetsiak erabiliko ditu.',
+  'lumen.detail.noSubjectTags': 'Ez dago gai-etiketarik.',
+  'lumen.detail.overview': 'Laburpena',
+  'lumen.detail.overviewUnavailable': 'Laburpena ez dago eskuragarri',
+  'lumen.detail.overviewPreference': 'laburpena',
+  'lumen.detail.openFullCast': 'Ikusi aktore guztiak',
+  'lumen.detail.openFullCrew': 'Ikusi lantalde osoa',
+  'lumen.detail.quality': 'Kalitatea',
+  'lumen.detail.requestAs': 'Eskatu honen izenean',
+  'lumen.detail.requestTags': 'Eskaeraren etiketak',
+  'lumen.detail.savePinFailure':
+    'Ezin izan da «{preference}» hobespena gorde. Saiatu berriro.',
+  'lumen.detail.seasonOrder': 'Denboraldien ordena',
+  'lumen.detail.server': 'Zerbitzaria',
+  'lumen.detail.showAllCredits': 'Erakutsi {count} kredituak',
+  'lumen.detail.showFewerCredits': 'Erakutsi kreditu gutxiago',
+  'lumen.detail.showSubjectTags': 'Erakutsi gai-etiketak',
+  'lumen.detail.sonarrDefault': 'Sonarren ezarpen lehenetsia',
+  'lumen.detail.starring': 'Aktore nagusiak',
+  'lumen.detail.subjectTagPreference': 'gai-etiketa',
+  'lumen.detail.subjectTags': 'Gai-etiketak',
+  'lumen.detail.trailer': 'Trailerra',
+  'lumen.discover.added': 'Gehituta: {date}',
+  'lumen.discover.browseByGenre': 'Arakatu generoaren arabera',
+  'lumen.discover.discoverTitles': 'Ezagutu tituluak',
+  'lumen.discover.newOn': 'Nobedadeak {server} zerbitzarian',
+  'lumen.discover.noPopularTitles': 'Ez dago titulu ezagunik',
+  'lumen.discover.popularBooks': 'Liburu ezagunak',
+  'lumen.discover.searchVideo': 'Filmak eta telesailak…',
+  'lumen.discover.shelfLoadFailed': 'Ezin izan da apal hau kargatu',
+  'lumen.discover.trending': 'Joeran',
+  'lumen.discover.trendingThisWeek': 'Aste honetako joerak',
+  'lumen.discoveryAccounts.accountsWhat': 'jarraipen-kontuak',
+  'lumen.discoveryAccounts.allowWrites':
+    'Baimendu {provider} zerbitzuan idaztea',
+  'lumen.discoveryAccounts.anilistIncomplete':
+    'Ez da osatu AniList-en baimentze-prozesua.',
+  'lumen.discoveryAccounts.applicationUrl':
+    'Trakt konektatzeko, ireki Lumen SeerrNG aplikaziorako konfiguratutako URLan.',
+  'lumen.discoveryAccounts.askAdministrator':
+    'Eskatu SeerrNGko administratzaileari integrazioa konfiguratzeko.',
+  'lumen.discoveryAccounts.authorizationCode':
+    '{provider} zerbitzuaren baimen-kodea',
+  'lumen.discoveryAccounts.authorizeProvider':
+    'Eman baimena {provider} zerbitzuan',
+  'lumen.discoveryAccounts.cancel': 'Utzi',
+  'lumen.discoveryAccounts.cancelConnection':
+    'Utzi bertan behera {provider} zerbitzuarekiko konexioa',
+  'lumen.discoveryAccounts.completeConnection':
+    'Osatu {provider} zerbitzuarekiko konexioa',
+  'lumen.discoveryAccounts.configurationWhat':
+    'jarraipen-zerbitzuaren konfigurazioa',
+  'lumen.discoveryAccounts.connect': 'Konektatu {provider}',
+  'lumen.discoveryAccounts.connectFailure':
+    'Ezin izan da {provider} konektatu.',
+  'lumen.discoveryAccounts.disconnectBody':
+    'SeerrNGk ez du aurrerantzean jarraipen-kontu hau erabiliko.',
+  'lumen.discoveryAccounts.disconnectConfirm': 'Deskonektatu',
+  'lumen.discoveryAccounts.disconnectProvider': 'Deskonektatu {provider}',
+  'lumen.discoveryAccounts.disconnectTitle':
+    '{provider} deskonektatu nahi duzu?',
+  'lumen.discoveryAccounts.empty': 'Ez dago jarraipen-konturik konektatuta.',
+  'lumen.discoveryAccounts.errorNetwork':
+    'Ezin izan da zerbitzarira konektatu. Egiaztatu konexioa eta saiatu berriro.',
+  'lumen.discoveryAccounts.errorOffline':
+    'Lineaz kanpo zaude. Egiaztatu konexioa eta saiatu berriro.',
+  'lumen.discoveryAccounts.errorPermission': 'Ez duzu hori egiteko baimenik.',
+  'lumen.discoveryAccounts.errorRateLimit':
+    'Eskaera gehiegi. Itxaron minutu bat eta saiatu berriro.',
+  'lumen.discoveryAccounts.errorServer':
+    'Arazo bat izan da zerbitzarian. Saiatu berriro une bat barru.',
+  'lumen.discoveryAccounts.errorSession':
+    'Saioa amaitu da. Hasi saioa berriro.',
+  'lumen.discoveryAccounts.errorTimeout':
+    'Zerbitzariak denbora gehiegi behar izan du erantzuteko. Saiatu berriro.',
+  'lumen.discoveryAccounts.heading': 'Jarraipen-kontuak',
+  'lumen.discoveryAccounts.invalidAniListLink':
+    'AniList-en baimen-estekak ez du balio.',
+  'lumen.discoveryAccounts.invalidResponse':
+    'Jarraipen-kontuaren erantzunak ez du balio.',
+  'lumen.discoveryAccounts.invalidSimklCode':
+    'Simkl-en gailu-kodeak ez du balio.',
+  'lumen.discoveryAccounts.invalidTraktLink':
+    'Trakt-en baimen-estekak ez du balio.',
+  'lumen.discoveryAccounts.keepConnected': 'Mantendu konektatuta',
+  'lumen.discoveryAccounts.loading': 'Jarraipen-kontuak kargatzen…',
+  'lumen.discoveryAccounts.openDiscoverySettings':
+    'Ireki Ezagutu ataleko ezarpenak',
+  'lumen.discoveryAccounts.providerUpdateFailure':
+    'Ezin izan da jarraipen-kontua eguneratu.',
+  'lumen.discoveryAccounts.reconnect': 'Konektatu berriro {provider}',
+  'lumen.discoveryAccounts.setupRequiredPlural':
+    '{providers} konektatu aurretik konfiguratu behar dira.',
+  'lumen.discoveryAccounts.setupRequiredSingular':
+    '{providers} konektatu aurretik konfiguratu behar da.',
+  'lumen.discoveryAccounts.simklExpired':
+    'Simkl-en baimenak iraungi egin du. Hasi berriro kode berri bat lortzeko.',
+  'lumen.discoveryAccounts.simklInstruction':
+    'Sartu {code} kodea Simkl-en. Kodea {time} orduan iraungiko da.',
+  'lumen.discoveryAccounts.startFailure':
+    'Ezin izan da {provider} zerbitzuaren baimen-prozesua hasi.',
+  'lumen.discoveryAccounts.traktDenied':
+    'Trakt-en baimen-eskaera ukatu egin da.',
+  'lumen.discoveryAccounts.traktExpired':
+    'Trakt-en baimenak iraungi egin du. Hasi berriro.',
+  'lumen.discoveryAccounts.traktIncomplete':
+    'Trakt-en baimen-prozesua ez da osatu.',
+  'lumen.discoveryRegions.any.language': 'Edozein hizkuntza',
+  'lumen.discoveryRegions.any.region': 'Edozein eskualde',
+  'lumen.discoveryRegions.confirmFailure':
+    'Ezin izan da egiaztatu Ezagutu ataleko ezarpenak gorde direnik.',
+  'lumen.discoveryRegions.field.blocklistLanguage':
+    'Blokeo-zerrendako hizkuntza',
+  'lumen.discoveryRegions.field.blocklistRegion': 'Blokeo-zerrendako eskualdea',
+  'lumen.discoveryRegions.field.discoverRegion': 'Ezagutu ataleko eskualdea',
+  'lumen.discoveryRegions.field.originalLanguage': 'Jatorrizko hizkuntza',
+  'lumen.discoveryRegions.field.streamingRegion': 'Streaming-eskualdea',
+  'lumen.discoveryRegions.languages': 'hizkuntzak',
+  'lumen.discoveryRegions.loading':
+    'Ezagutu ataleko eskualde-ezarpenak kargatzen…',
+  'lumen.discoveryRegions.regions': 'Eskualdeak',
+  'lumen.discoveryRegions.save': 'Gorde Ezagutu ataleko eskualde-ezarpenak',
+  'lumen.discoveryRegions.saveFailure':
+    'Ezin izan dira gorde Ezagutu ataleko eskualde-ezarpenak.',
+  'lumen.discoveryRegions.saved':
+    'Ezagutu ataleko eskualde-ezarpenak gorde dira.',
+  'lumen.discoveryRegions.settings': 'Ezagutu ataleko eskualde-ezarpenak',
+  'lumen.discoveryRegions.title': 'Ezagutu ataleko eskualdeak eta hizkuntzak',
+  'lumen.discoveryRegions.visibility.hideAvailable':
+    'Ezkutatu eskuragarri dauden tituluak',
+  'lumen.discoveryRegions.visibility.hideBlocklisted':
+    'Ezkutatu blokeo-zerrendako tituluak zerrenda kudeatzen dutenei',
+  'lumen.discoveryRegions.visibility.hideRequested':
+    'Ezkutatu eskatutako tituluak',
+  'lumen.discoveryRegions.visibility.includeAdult':
+    'Erakutsi helduentzako edukia TMDBko bilaketetan eta Ezagutu atalean',
+  'lumen.downloads.actionFailed':
+    'Ezin izan da ekintza berretsi: {message} Berriro saiatu aurretik, begiratu uneko abisua.',
+  'lumen.downloads.page': '{page}. orria',
+  'lumen.downloads.previewFailed':
+    'Ezin izan da fitxategi hauen aurrebista erakutsi.',
+  'lumen.downloads.previewLoading': 'Fitxategien aurrebista kargatzen…',
+  'lumen.downloads.searchFailed':
+    'Ezin izan da bilatu zerbitzu honen liburutegian.',
+  'lumen.error.loadFailed': 'Ezin izan da eduki hau kargatu.',
+  'lumen.error.loadWhat': 'Ezin izan da kargatu: {what}',
+  'lumen.error.what.gameContent': 'jokoen edizioak eta gehigarriak',
+  'lumen.error.what.movieProviders': 'film-hornitzaileak',
+  'lumen.error.what.seriesProviders': 'telesail-hornitzaileak',
+  'lumen.error.what.thisPage': 'orri hau',
+  'lumen.error.what.platformMatches': 'plataformen bat-etortzeak',
+  'lumen.error.what.sportarrIntegration': 'Sportarr-en integrazioa',
+  'lumen.error.what.setupSettings': 'hasierako konfigurazioaren ezarpenak',
+  'lumen.error.what.setup': 'hasierako konfigurazioa',
+  'lumen.error.what.accessRequests': 'telebistarako sarbide-eskaerak',
+  'lumen.error.noPermission': 'Ez duzu hori egiteko baimenik.',
+  'lumen.error.offline':
+    'Konexiorik gabe zaude. Egiaztatu konexioa eta saiatu berriro.',
+  'lumen.error.rateLimited':
+    'Eskaera gehiegi egin dira. Itxaron minutu bat eta saiatu berriro.',
+  'lumen.error.requestFailed': 'Eskaerak huts egin du. Saiatu berriro.',
+  'lumen.error.serverProblem':
+    'Zerbitzarian arazo bat izan da. Saiatu berriro une bat barru.',
+  'lumen.error.serverUnreachable':
+    'Ezin izan da zerbitzariarekin konektatu. Egiaztatu konexioa eta saiatu berriro.',
+  'lumen.error.sessionEnded': 'Saioa amaitu da. Hasi saioa berriro.',
+  'lumen.error.timeout':
+    'Zerbitzariak denbora gehiegi behar izan du erantzuteko. Saiatu berriro.',
+  'lumen.pageBoundary.body':
+    'Lumeneko gainerako atalek funtzionatzen jarraitzen dute. Saiatu berriro edo aukeratu beste orri bat.',
+  'lumen.pageBoundary.reload': 'Kargatu berriro',
+  'lumen.pageBoundary.title': 'Arazo bat izan da orri honetan',
+  'lumen.followButton.follow': 'Jarraitu',
+  'lumen.followButton.followFutureVolumes': 'Jarraitu hurrengo liburukiei',
+  'lumen.followButton.followNarrator': 'Jarraitu honi: {name}',
+  'lumen.followButton.followStoryExpansions': 'Jarraitu istorioaren hedapenei',
+  'lumen.followButton.following': 'Jarraitzen',
+  'lumen.followButton.confirmFailure':
+    'Ezin izan da jarraipen-aldaketa berretsi. Kargatu berriro eta saiatu berriz.',
+  'lumen.followButton.statusRefreshed':
+    'Jarraipen-egoera eguneratu da. Berrikusi orain agertzen den ekintza.',
+  'lumen.followButton.retryStatus': 'Egiaztatu berriro jarraipen-egoera',
+  'lumen.followButton.updateFailed': 'Ezin izan da jarraipen-egoera eguneratu',
+  'lumen.following.accessRequired':
+    'Jarraitzen atala erabiltzeko, eskaerak egiteko baimena behar duzu.',
+  'lumen.following.description':
+    'Jarraitzen dituzun pertsona, ekoiztetxe, telebista-kate, genero, narratzaile, telesail, joko, artista eta proiektuei buruzko berriak, zuretzat hautatuak. Berri bakoitzean, zergatik agertu den azaltzen da.',
+  'lumen.following.from': 'Iturria: {subject}',
+  'lumen.following.howBody':
+    'Pertsona, ekoiztetxe, telebista-kate, genero, narratzaile, telesail, joko, artista edo adabaki-proiektu baten fitxan, sakatu «Jarraitu». Lehen egiaztapenean, laster kaleratuko diren hiru titulu ager daitezke gehienez eduki mota bakoitzeko. Hurrengo egiaztapenetan, kaleratu berri diren edo laster kaleratuko diren titulu berriak gehitzen dira. SeerrNGk 30 minutuan behin egiten du egiaztapena, gutxi gorabehera. Kaleratze-data agertzeak ez du esan nahi titulua mediatekan eskuragarri dagoenik. Ez da ezer eskatuko zure izenean, «Eskatu automatikoki» aktibatu ezean. Aukera hori liburuetarako soilik dago erabilgarri.',
+  'lumen.following.howHeading': 'Nola funtzionatzen du Jarraitzen atalak?',
+  'lumen.following.loadingSubscriptions': 'Harpidetzak kargatzen…',
+  'lumen.following.loadingUpdates': 'Berriak kargatzen…',
+  'lumen.following.markAllSeen': 'Markatu denak ikusita ({count})',
+  'lumen.following.markSeen': 'Markatu ikusita: {title}',
+  'lumen.following.markSeenButton': 'Markatu ikusita',
+  'lumen.following.nextPage': 'Hurrengo orria',
+  'lumen.following.noSubscriptions': 'Oraindik ez diozu ezeri jarraitzen.',
+  'lumen.following.noUpdates': 'Ez dago berririk orri honetan.',
+  'lumen.following.empty':
+    'Oraindik ez dago berririk jarraitzen duzunari buruz.',
+  'lumen.following.notifyMe': 'Abisatu',
+  'lumen.following.previousPage': 'Aurreko orria',
+  'lumen.following.reason.collectorsAreSharing':
+    'Jarraitzen dituzun bildumazaleak {title} partekatzen ari dira.',
+  'lumen.following.reason.fullCastProduction':
+    '{title} lanaren bertsio bat dago, pertsonaia bakoitzak bere ahotsa duena.',
+  'lumen.following.reason.newArtistRelease':
+    '{artist} artistak {title} kaleratu du.',
+  'lumen.following.reason.newBookByAuthor':
+    '{author} egileak lan berri bat du: {title}.',
+  'lumen.following.reason.newBookByNarrator':
+    '{narrator} narratzaileak audioliburu berri bat kontatzen du: {title}.',
+  'lumen.following.reason.newExpansion':
+    '{game} jokorako eduki berria: {title}.',
+  'lumen.following.reason.newFranchiseRelation':
+    'Lotura berria {franchise} frankizian: {relation}.',
+  'lumen.following.reason.newNarrationAvailable':
+    '{title} lanak beste narrazio bat du: {narrators}.',
+  'lumen.following.reason.newPatchVersion':
+    '{project} {version} eskuragarri dago {game} jokorako.',
+  'lumen.following.reason.newVideoTitle':
+    '{subject} gaiari lotutako film edo telesail berria: {title} ({date}).',
+  'lumen.following.reason.newVolumeReleased':
+    '{series} saileko liburuki berri bat argitaratu da {language} hizkuntzan: {title}.',
+  'lumen.following.reason.nextVolumeAnnounced':
+    '{series} saileko hurrengo liburukia {language} hizkuntzan argitaratuko dela iragarri dute: {title}.',
+  'lumen.following.reason.savedDiscoveryMatch':
+    '«{discovery}» bilaketarekin bat datorren emaitza berria: {attributes}.',
+  'lumen.following.reason.upcomingVideoTitle':
+    '{subject} gaiari lotutako film edo telesaila, laster: {title} ({date}).',
+  'lumen.following.reason.videoReleaseDateReached':
+    '{subject} gaiari lotutako {title} lanaren kaleratze-data ({date}) igaro da.',
+  'lumen.following.requestAutomatically': 'Eskatu automatikoki',
+  'lumen.following.saveFailure': 'Ezin izan da aldaketa gorde',
+  'lumen.following.stopFollowing': 'Utzi jarraitzeari',
+  'lumen.following.stopFollowingSubject': 'Utzi jarraitzeari: {subject}',
+  'lumen.following.updates': 'Zuretzako berriak',
+  'lumen.following.whatYouFollow': 'Jarraitzen duzuna',
+  'lumen.franchise.addError': 'Ezin izan da lotura gehitu',
+  'lumen.franchise.addRelationship': 'Gehitu lotura',
+  'lumen.franchise.backToSeries': 'Itzuli sailera',
+  'lumen.franchise.cancel': 'Utzi',
+  'lumen.franchise.catalogueId': 'Katalogoko IDa',
+  'lumen.franchise.confidence': 'ziurtasuna',
+  'lumen.franchise.confidence.high': 'ziurtasun handia',
+  'lumen.franchise.confidence.low': 'ziurtasun txikia',
+  'lumen.franchise.confidence.moderate': 'ziurtasun ertaina',
+  'lumen.franchise.confirm': 'Berretsi',
+  'lumen.franchise.evidence': 'Frogak',
+  'lumen.franchise.forTitle': '{title} lanaren frankizia',
+  'lumen.franchise.format.audiobook': 'Audioliburua',
+  'lumen.franchise.format.ebook': 'Liburu elektronikoa',
+  'lumen.franchise.group.adaptation': 'Egokitzapenak',
+  'lumen.franchise.group.prequel': 'Aurreko istorioak',
+  'lumen.franchise.group.related': 'Lotutako tituluak',
+  'lumen.franchise.group.sequel': 'Jarraipenak',
+  'lumen.franchise.group.sideStory': 'Alboko istorioak',
+  'lumen.franchise.group.soundtracks': 'Soinu-bandak',
+  'lumen.franchise.group.source': 'Jatorrizko lanak',
+  'lumen.franchise.hide': 'Ezkutatu',
+  'lumen.franchise.invalid': 'Frankiziaren titulua ez da baliozkoa.',
+  'lumen.franchise.loading': 'Frankizia kargatzen…',
+  'lumen.franchise.mediaType': 'Eduki mota',
+  'lumen.franchise.noAniListMatch':
+    'Ez da bat-etortzerik aurkitu AniListen. Baliteke eskuz hautatutako estekak eskuragarri egotea.',
+  'lumen.franchise.noRelationships': 'Ez da loturarik aurkitu frankizian.',
+  'lumen.franchise.relatedTitle': 'Lotutako titulua',
+  'lumen.franchise.relation.adaptation': 'Egokitzapena',
+  'lumen.franchise.relation.prequel': 'Aurreko istorioa',
+  'lumen.franchise.relation.sameFranchise': 'Frankizia berekoa',
+  'lumen.franchise.relation.sequel': 'Jarraipena',
+  'lumen.franchise.relation.sideStory': 'Alboko istorioa',
+  'lumen.franchise.relation.soundtrack': 'Soinu-banda',
+  'lumen.franchise.relation.sourceMaterial': 'Jatorrizko lana',
+  'lumen.franchise.relationship': 'Lotura',
+  'lumen.franchise.saveRelationship': 'Gorde lotura',
+  'lumen.franchise.target.album': 'Albuma',
+  'lumen.franchise.target.anime': 'Animea',
+  'lumen.franchise.target.book': 'Liburua',
+  'lumen.franchise.target.game': 'Jokoa',
+  'lumen.franchise.target.manga': 'Manga',
+  'lumen.franchise.target.movie': 'Filma',
+  'lumen.franchise.target.novel': 'Eleberria',
+  'lumen.franchise.target.series': 'Telesaila',
+  'lumen.franchise.title': 'Frankizia',
+  'lumen.franchise.updateError': 'Ezin izan da lotura eguneratu',
+  'lumen.franchise.validationError':
+    'Aukeratu lotura mota, eta sartu lotutako titulua eta katalogoko IDa.',
+  'lumen.franchise.verified': 'Egiaztatuta',
+  'lumen.franchise.what': 'frankizia',
+  'lumen.gameFinder.browseGames': 'Arakatu jokoak',
+  'lumen.gameFinder.commaSeparated': 'Komaz bereizita',
+  'lumen.gameFinder.deleteCancel': 'Mantendu bilaketa',
+  'lumen.gameFinder.deleteConfirm': 'Ezabatu bilaketa',
+  'lumen.gameFinder.deleteFailure': 'Ezin izan da bilaketa ezabatu.',
+  'lumen.gameFinder.deleteNamedSearch': 'Ezabatu {name}',
+  'lumen.gameFinder.deleteTitle': 'Gordetako bilaketa ezabatu?',
+  'lumen.gameFinder.facet.excludeThemes': 'Baztertu gaiak',
+  'lumen.gameFinder.facet.gameModes': 'Joko moduak',
+  'lumen.gameFinder.facet.genres': 'Generoak',
+  'lumen.gameFinder.facet.languages': 'Hizkuntzak',
+  'lumen.gameFinder.facet.perspectives': 'Ikuspegiak',
+  'lumen.gameFinder.facet.themes': 'Gaiak',
+  'lumen.gameFinder.filter.maxHoursToBeat': 'Gehienezko orduak',
+  'lumen.gameFinder.filter.minYear': 'Urterik zaharrena',
+  'lumen.gameFinder.invalidResponse':
+    'Joko-bilatzailearen erantzuna baliogabea da.',
+  'lumen.gameFinder.invalidSaved':
+    'Gordetako bilaketen erantzuna baliogabea da.',
+  'lumen.gameFinder.keywords': 'Gako-hitzak',
+  'lumen.gameFinder.loadMore': 'Kargatu emaitza gehiago',
+  'lumen.gameFinder.loadingSaved': 'Gordetako bilaketak kargatzen…',
+  'lumen.gameFinder.matches': 'Emaitzak',
+  'lumen.gameFinder.matchingGames': 'iragazkiekin bat datozen joko',
+  'lumen.gameFinder.moreGames': 'joko gehiago',
+  'lumen.gameFinder.noMatches':
+    'Ez dago iragazki hauekin bat datorren jokorik.',
+  'lumen.gameFinder.noSaved': 'Oraindik ez dago gordetako bilaketarik.',
+  'lumen.gameFinder.notify': 'Abisatu emaitza berriak daudenean',
+  'lumen.gameFinder.questarrUnavailable':
+    'Joko-bilatzaileak ezin izan du QuestarrNGrekin konektatu.',
+  'lumen.gameFinder.runSearch': 'Exekutatu {name}',
+  'lumen.gameFinder.saveFailure': 'Ezin izan da bilaketa gorde.',
+  'lumen.gameFinder.saveSearch': 'Gorde bilaketa',
+  'lumen.gameFinder.saved': 'Bilaketa gorde da.',
+  'lumen.gameFinder.savedSearches': 'Gordetako bilaketak',
+  'lumen.gameFinder.savedSearchesLower': 'gordetako bilaketa',
+  'lumen.gameFinder.searchFailure': 'Ezin izan da jokoen bilaketa egin.',
+  'lumen.gameFinder.searchName': 'Bilaketaren izena',
+  'lumen.gameFinder.showMatches': 'Erakutsi emaitzak',
+  'lumen.gameFinder.showingPrevious':
+    '{error} Aurreko emaitzak erakusten ari dira.',
+  'lumen.gameFinder.title': 'Joko-bilatzailea',
+  'lumen.gameLibrary.2Owners': '2 jabe edo gehiago',
+  'lumen.gameLibrary.addAGame': 'Gehitu joko bat',
+  'lumen.gameLibrary.addGame': 'Gehitu jokoa',
+  'lumen.gameLibrary.addToMyGames': 'Gehitu nire jokoetara',
+  'lumen.gameLibrary.addedAsPrivateBacklogGame':
+    'Jokatzeko dauzkazun jokoen zerrenda pribatuan gehitu da.',
+  'lumen.gameLibrary.addingToMyGames': 'Gehitzen…',
+  'lumen.gameLibrary.allProgress': 'Aurrerapen-egoera guztiak',
+  'lumen.gameLibrary.allSharedGames': 'Partekatutako joko guztiak',
+  'lumen.gameLibrary.allTypes': 'Mota guztiak',
+  'lumen.gameLibrary.alreadyInMyGames': 'Dagoeneko Nire jokoak atalean',
+  'lumen.gameLibrary.alsoOwnedOutsideSteam': 'Steametik kanpo ere badut',
+  'lumen.gameLibrary.applyFilters': 'Aplikatu iragazkiak',
+  'lumen.gameLibrary.backlog': 'Jokatzeko zain',
+  'lumen.gameLibrary.browseGameCatalogue': 'Arakatu jokoen katalogoa',
+  'lumen.gameLibrary.cancel': 'Utzi',
+  'lumen.gameLibrary.checkingMyGames': 'Nire jokoak atala egiaztatzen…',
+  'lumen.gameLibrary.completed': 'Amaituta',
+  'lumen.gameLibrary.confirmRemoval': 'Berretsi kentzea',
+  'lumen.gameLibrary.confirmUnlink': 'Berretsi lotura kentzea',
+  'lumen.gameLibrary.couldNotAddGameToMyGames':
+    'Ezin izan da joko hau Nire jokoak atalera gehitu.',
+  'lumen.gameLibrary.couldnTLinkTheGame': 'Ezin izan da jokoa lotu',
+  'lumen.gameLibrary.couldnTRemoveTheGame': 'Ezin izan da jokoa kendu',
+  'lumen.gameLibrary.couldnTSaveTheGame': 'Ezin izan da jokoa gorde',
+  'lumen.gameLibrary.couldnTUpdateTheSteamLibrary':
+    'Ezin izan da Steameko liburutegia eguneratu',
+  'lumen.gameLibrary.dropped': 'Bertan behera utzita',
+  'lumen.gameLibrary.edit': 'Editatu',
+  'lumen.gameLibrary.editNamed': 'Editatu {name}',
+  'lumen.gameLibrary.gameCatalogue': 'jokoen katalogoa',
+  'lumen.gameLibrary.gameLibraryPages': 'Joko-liburutegiko orriak',
+  'lumen.gameLibrary.gameLibraryViews': 'Joko-liburutegiaren ikuspegiak',
+  'lumen.gameLibrary.gameTitle': 'Jokoaren izenburua',
+  'lumen.gameLibrary.gameType': 'Joko mota',
+  'lumen.gameLibrary.householdGames': 'Etxeko jokoak',
+  'lumen.gameLibrary.lastSynced': 'Azken sinkronizazioa: {date} · {count} joko',
+  'lumen.gameLibrary.linkACatalogueGame': 'Lotu katalogoko joko bat',
+  'lumen.gameLibrary.linkGame': 'Lotu jokoa',
+  'lumen.gameLibrary.linkNamed': 'Lotu {name}',
+  'lumen.gameLibrary.linkSteamAccount': 'Lotu Steameko kontua',
+  'lumen.gameLibrary.loadingGames': 'Jokoak kargatzen…',
+  'lumen.gameLibrary.loadingSteamAccountStatus':
+    'Steameko kontuaren egoera kargatzen…',
+  'lumen.gameLibrary.minutesPlayed': '{minutes} minutu jokatuta',
+  'lumen.gameLibrary.minutesPlayedTogether':
+    '{minutes} minutu elkarrekin jokatuta',
+  'lumen.gameLibrary.modernConsoles': 'Kontsola modernoak',
+  'lumen.gameLibrary.myGames': 'Nire jokoak',
+  'lumen.gameLibrary.myGamesLookupFailure':
+    'Ezin izan da Nire jokoak atala egiaztatu.',
+  'lumen.gameLibrary.nextPage': 'Hurrengo orria',
+  'lumen.gameLibrary.noGamesFound': 'Ez da jokorik aurkitu.',
+  'lumen.gameLibrary.noLinkableGamesFound':
+    'Ez da lotu daitekeen jokorik aurkitu.',
+  'lumen.gameLibrary.notMarkedOwned': 'Ez dago jabetzan duzula markatuta',
+  'lumen.gameLibrary.openMyGames': 'Ireki Nire jokoak',
+  'lumen.gameLibrary.owned': 'Jabetzan',
+  'lumen.gameLibrary.ownedOnSteam': 'Steamen jabetzan',
+  'lumen.gameLibrary.ownerCount': 'Jabe kopurua',
+  'lumen.gameLibrary.paused': 'Etenda',
+  'lumen.gameLibrary.pcGames': 'PCrako jokoak',
+  'lumen.gameLibrary.platform': 'Plataforma',
+  'lumen.gameLibrary.played': 'Jokatuta',
+  'lumen.gameLibrary.playing': 'Jokatzen',
+  'lumen.gameLibrary.previousPage': 'Aurreko orria',
+  'lumen.gameLibrary.private': 'Pribatua',
+  'lumen.gameLibrary.privateGameLibrary': 'Joko-liburutegi pribatua',
+  'lumen.gameLibrary.privateGameLibraryDescription':
+    'Gehitu jokoa zure joko-liburutegi pribatura. Gero, egin aurrerapenaren jarraipena eta erabaki etxekoekin partekatu nahi duzun.',
+  'lumen.gameLibrary.privateLibrary': 'Liburutegi pribatua',
+  'lumen.gameLibrary.progress': 'Aurrerapena',
+  'lumen.gameLibrary.removeGame': 'Kendu jokoa',
+  'lumen.gameLibrary.requestHistory': 'Eskaeren historia',
+  'lumen.gameLibrary.retroConsoles': 'Retro kontsolak',
+  'lumen.gameLibrary.retryMyGamesCheck': 'Egiaztatu berriro Nire jokoak',
+  'lumen.gameLibrary.saveChanges': 'Gorde aldaketak',
+  'lumen.gameLibrary.searchCatalogue': 'Bilatu katalogoan',
+  'lumen.gameLibrary.searchGameCatalogue': 'Bilatu jokoen katalogoan',
+  'lumen.gameLibrary.searchGames': 'Bilatu jokoak',
+  'lumen.gameLibrary.searchingCatalogue': 'Katalogoan bilatzen…',
+  'lumen.gameLibrary.shareWithHousehold': 'Partekatu etxekoekin',
+  'lumen.gameLibrary.sharedWithHousehold': 'Etxekoekin partekatuta',
+  'lumen.gameLibrary.steamAccountLinkedNoSyncRecordedYet':
+    'Steam kontua lotuta dago. Oraindik ez da sinkronizaziorik erregistratu.',
+  'lumen.gameLibrary.steamAccountLinkedSyncToImportYourGames':
+    'Steam kontua lotuta dago. Sinkronizatu zure jokoak inportatzeko.',
+  'lumen.gameLibrary.steamAccountStatus': 'Steam kontuaren egoera',
+  'lumen.gameLibrary.steamAccountUnlinked': 'Steam kontuaren lotura kendu da.',
+  'lumen.gameLibrary.steamCouldNotBeLinkedTryAgain':
+    'Ezin izan da Steam lotu. Saiatu berriro.',
+  'lumen.gameLibrary.steamImportIsUnavailableUntilAnAdministratorConfiguresIt':
+    'Ezin da Steametik inportatu administratzaile batek aukera hori konfiguratu arte.',
+  'lumen.gameLibrary.steamLibraryImport': 'Steam liburutegiaren inportazioa',
+  'lumen.gameLibrary.steamSyncComplete':
+    'Steameko sinkronizazioa amaitu da. {added} gehitu dira eta {updated} eguneratu.',
+  'lumen.gameLibrary.storeOrCopy': 'Denda edo kopia',
+  'lumen.gameLibrary.syncSteamLibrary': 'Sinkronizatu Steam liburutegia',
+  'lumen.gameLibrary.unlinkSteam': 'Kendu Steam lotura',
+  'lumen.games.completionist': 'Jokoa % 100 osatzea',
+  'lumen.games.developer': 'Garatzailea',
+  'lumen.games.gameVideo': 'Jokoaren bideoa',
+  'lumen.games.hoursValue': '{hours} h',
+  'lumen.games.mainStory': 'Istorio nagusia',
+  'lumen.games.mainStoryEstimate': 'Istorio nagusia: {hours} h',
+  'lumen.games.platforms': 'Plataformak',
+  'lumen.games.publisher': 'Argitaratzailea',
+  'lumen.games.quickFinish': 'Azkar amaitzeko',
+  'lumen.games.released': 'Argitaratze-data',
+  'lumen.games.screenshots': 'Pantaila-argazkiak',
+  'lumen.games.steamLibrary': 'Steam liburutegia',
+  'lumen.games.systemAvailable': 'Eskuragarri',
+  'lumen.games.systemTracked': 'Jarraipenean',
+  'lumen.games.videos': 'Bideoak',
+  'lumen.games.watchVideo': 'Ikusi {name}',
+  'lumen.genrePicker.all': 'Genero guztiak',
+  'lumen.genrePicker.buttonLabel': '{title}: {summary}',
+  'lumen.genrePicker.count': '{count} genero',
+  'lumen.genrePicker.done': 'Eginda',
+  'lumen.genrePicker.excludeSelected': 'Baztertu hautatutako generoak',
+  'lumen.genrePicker.excludeSummary': 'Baztertu {summary}',
+  'lumen.genrePicker.matchAll': 'Genero guztiak bete',
+  'lumen.genrePicker.matchAny': 'Generoren bat bete',
+  'lumen.genrePicker.matchGroup': 'Kontuan hartzeko generoak',
+  'lumen.genrePicker.oneGenre': 'Genero 1',
+  'lumen.genrePicker.picked': '{count} hautatuta',
+  'lumen.genrePicker.title': 'Generoak',
+  'lumen.householdProfile.changePicture': 'Aldatu profileko argazkia',
+  'lumen.householdProfile.editSettings': 'Editatu ezarpenak',
+  'lumen.householdProfile.invalidPlayback':
+    'Erreprodukzio-jardueraren erantzuna baliogabea da.',
+  'lumen.householdProfile.invalidRequests':
+    'Azken eskaeren erantzuna baliogabea da.',
+  'lumen.householdProfile.invalidUserId': 'Erabiltzailearen IDa baliogabea da.',
+  'lumen.householdProfile.invalidWatchlist':
+    'Ikusteko zerrendaren erantzuna baliogabea da.',
+  'lumen.householdProfile.joined': 'Izena eman zuen: {date}',
+  'lumen.householdProfile.loadingPlayback': 'Erreprodukzio-jarduera kargatzen…',
+  'lumen.householdProfile.loadingRequests': 'Eskaerak kargatzen…',
+  'lumen.householdProfile.loadingWatchlist': 'Ikusteko zerrenda kargatzen…',
+  'lumen.householdProfile.movie': 'Filma',
+  'lumen.householdProfile.noRecentlyWatched':
+    'Ez dago erakusteko duela gutxi ikusitako titulurik.',
+  'lumen.householdProfile.noRequests': 'Ez dago eskaerarik oraindik.',
+  'lumen.householdProfile.noWatchlistTitles':
+    'Ikusteko zerrenda honetan ez dago titulurik.',
+  'lumen.householdProfile.pictureFormatError':
+    'Aukeratu JPEG, PNG edo WebP formatuko irudi bat.',
+  'lumen.householdProfile.pictureSizeError':
+    'Aukeratu hutsik ez dagoen eta gehienez 5 MB dituen irudi bat.',
+  'lumen.householdProfile.pictureUpdateError':
+    'Ezin izan da profileko irudia eguneratu.',
+  'lumen.householdProfile.playbackActivity': 'Erreprodukzio-jarduera',
+  'lumen.householdProfile.playbackActivityLower': 'erreprodukzio-jarduera',
+  'lumen.householdProfile.playbackLoadError':
+    'Ezin izan da erreprodukzio-jarduera kargatu',
+  'lumen.householdProfile.profileLoadError':
+    'Ezin izan da etxeko profila kargatu',
+  'lumen.householdProfile.profileLower': 'etxeko profila',
+  'lumen.householdProfile.recentRequests': 'Azken eskaerak',
+  'lumen.householdProfile.recentRequestsLower': 'azken eskaerak',
+  'lumen.householdProfile.recentlyWatched': 'Duela gutxi ikusitakoak',
+  'lumen.householdProfile.requestTitlesError':
+    'Ezin izan dira eskatutako tituluak kargatu.',
+  'lumen.householdProfile.requestsLoadError':
+    'Ezin izan dira azken eskaerak kargatu',
+  'lumen.householdProfile.series': 'Telesailak',
+  'lumen.householdProfile.title': 'Etxeko profila',
+  'lumen.householdProfile.totalPlays': 'Erreprodukzioak guztira: {count}',
+  'lumen.householdProfile.uploadingPicture': 'Irudia igotzen…',
+  'lumen.householdProfile.userId': 'Erabiltzailearen IDa: {id}',
+  'lumen.householdProfile.viewWatchlist': 'Ikusteko zerrenda ikusi',
+  'lumen.householdProfile.watchlist': 'Ikusteko zerrenda',
+  'lumen.householdProfile.watchlistLoadError':
+    'Ezin izan da ikusteko zerrenda kargatu',
+  'lumen.householdProfile.watchlistLower': 'ikusteko zerrenda',
+  'lumen.identityPacks.acknowledge':
+    'Ulertzen dut pakete hau kontu guztiei aplikatzen zaiela.',
+  'lumen.identityPacks.choose': 'Aukeratu pakete-fitxategia',
+  'lumen.identityPacks.clear': 'Kendu hautatutako fitxategia',
+  'lumen.identityPacks.confirmDelete': 'Ezabatu partekatutako paketea',
+  'lumen.identityPacks.delete': 'Ezabatu paketea',
+  'lumen.identityPacks.deleteFailure':
+    'Ezin izan da paketea ezabatu. Saiatu berriro.',
+  'lumen.identityPacks.deleteWarning':
+    '{name} ezabatuz gero, paketeko bat-etortze partekatuak kontu guztietatik kenduko dira.',
+  'lumen.identityPacks.deleted': '{name} kontu guztietatik ezabatu da.',
+  'lumen.identityPacks.download': 'Deskargatu paketea',
+  'lumen.identityPacks.downloadFailure':
+    'Ezin izan da paketea deskargatu. Saiatu berriro.',
+  'lumen.identityPacks.draftSummary':
+    '{name} ({id}): {count} titulu-parekaketa.',
+  'lumen.identityPacks.empty': 'Ez da partekatutako paketerik argitaratu.',
+  'lumen.identityPacks.fileTooLarge': 'Paketeak gehienez 5 MiB izan ditzake.',
+  'lumen.identityPacks.help':
+    'Partekatutako paketeak kontu guztiei aplikatzen zaizkie. Erabiltzailearen parekaketa pribatuak lehentasuna du.',
+  'lumen.identityPacks.invalidFile':
+    'Aukeratu titulu-parekatzeen pakete bateragarri baten JSON fitxategia.',
+  'lumen.identityPacks.keep': 'Mantendu partekatutako paketea',
+  'lumen.identityPacks.loading': 'Partekatutako paketeak kargatzen…',
+  'lumen.identityPacks.packCount': '{id} · {count} titulu-parekatze',
+  'lumen.identityPacks.publish': 'Argitaratu pakete partekatua',
+  'lumen.identityPacks.publishFailure':
+    'Ezin izan da paketea argitaratu. Egiaztatu fitxategia eta saiatu berriro.',
+  'lumen.identityPacks.published':
+    '{name} argitaratu da. {total} parekatze: {imported} berri, {updated} aldatu, {unchanged} aldatu gabe eta {removed} kendu.',
+  'lumen.identityPacks.readFailure':
+    'Ezin izan da hautatutako fitxategia irakurri.',
+  'lumen.identityPacks.replace': 'Ordeztu pakete partekatua',
+  'lumen.identityPacks.replaceWarning':
+    'Argitaratzean, ID hori duen paketerik badago, haren sarrera guztiak ordeztuko dira.',
+  'lumen.identityPacks.title': 'Ezagutu ataleko titulu-parekatze partekatuak',
+  'lumen.identityPacks.what': 'titulu-parekatzeen pakete partekatuak',
+  'lumen.importMediaServerUsers.alreadyImported': 'Jada inportatuta',
+  'lumen.importMediaServerUsers.close': 'Itxi inportazioa',
+  'lumen.importMediaServerUsers.confirmTitle': '{action}?',
+  'lumen.importMediaServerUsers.failure':
+    'Ezin izan dira erabiltzaileak inportatu.',
+  'lumen.importMediaServerUsers.goBack': 'Itzuli',
+  'lumen.importMediaServerUsers.importSelected':
+    'Inportatu hautatutako erabiltzaileak',
+  'lumen.importMediaServerUsers.imported':
+    '{added} inportatu dira eta {refreshed} eguneratu.',
+  'lumen.importMediaServerUsers.loading':
+    'Hornitzailearen erabiltzaileak kargatzen…',
+  'lumen.importMediaServerUsers.noNewUsers':
+    'Ez dago inportatzeko erabiltzaile berririk.',
+  'lumen.importMediaServerUsers.selectedBody':
+    '{provider}: {count} erabiltzaile hautatuta.',
+  'lumen.importMediaServerUsers.sync':
+    'Sinkronizatu lehendik dauden erabiltzaileak',
+  'lumen.importMediaServerUsers.syncBody':
+    'Eguneratu lotutako Plex kontuak eta inportatu orain baldintzak betetzen dituzten Plex erabiltzaileak.',
+  'lumen.importMediaServerUsers.syncExisting':
+    'Sinkronizatu lehendik dauden erabiltzaileak',
+  'lumen.importMediaServerUsers.title':
+    'Inportatu {provider} hornitzailearen erabiltzaileak',
+  'lumen.importMediaServerUsers.userGroup':
+    '{provider} hornitzailearen erabiltzaileak',
+  'lumen.importMediaServerUsers.what':
+    '{provider} hornitzailearen erabiltzaileak',
+  'lumen.indexerSearch.handoffUnconfirmed':
+    'Ezin izan da baieztatu bezeroari bidali zaionik. Egiaztatu bezeroa bilatu eta berriro saiatu aurretik.',
+  'lumen.indexerSearch.noCategories':
+    'Kontu honek ez du gaitutako eduki-kategoriarik eskuragarri.',
+  'lumen.indexerSearch.resultsFound': 'Prowlarr-ek emandako emaitzak: {count}.',
+  'lumen.issueReport.4k': '4K',
+  'lumen.issueReport.cancel': 'Utzi',
+  'lumen.issueReport.chooseEpisodes': 'Aukeratu atalak',
+  'lumen.issueReport.chooseScope':
+    'Aukeratu arazoa duten denboraldiak edo atalak.',
+  'lumen.issueReport.describe': 'Deskribatu arazoa',
+  'lumen.issueReport.description': 'Arazoaren deskribapena',
+  'lumen.issueReport.episode': '{episode}. atala',
+  'lumen.issueReport.episodes': 'denboraldiko atalak',
+  'lumen.issueReport.hd': 'HD',
+  'lumen.issueReport.issueType': 'Arazo mota',
+  'lumen.issueReport.loadingEpisodes': 'Atalak kargatzen…',
+  'lumen.issueReport.media': 'Edukia',
+  'lumen.issueReport.myAccount': 'Nire kontua',
+  'lumen.issueReport.noSeasons':
+    'Kalitate honetan ez dago intzidentzia jakinarazteko denboraldirik.',
+  'lumen.issueReport.quality': 'Kalitatea',
+  'lumen.issueReport.reason': 'Arrazoia',
+  'lumen.issueReport.reason.damaged_file':
+    'Fitxategia hondatuta dago edo ezin da irakurri',
+  'lumen.issueReport.reason.incorrect_metadata':
+    'Izenburua edo metadatuak oker daude',
+  'lumen.issueReport.reason.missing_content': 'Edukia falta da',
+  'lumen.issueReport.reason.missing_issue': 'Ale bat falta da',
+  'lumen.issueReport.reason.other': 'Beste bat',
+  'lumen.issueReport.reason.wrong_edition': 'Edizioa edo aldaera okerra da',
+  'lumen.issueReport.reason.wrong_issue': 'Alea edo data okerra da',
+  'lumen.issueReport.reportFor': 'Noren izenean',
+  'lumen.issueReport.reportIssue': 'Jakinarazi intzidentzia',
+  'lumen.issueReport.reporters': 'jakinarazle',
+  'lumen.issueReport.search': 'Bilatu',
+  'lumen.issueReport.searchUsers': 'Bilatu erabiltzaileak',
+  'lumen.issueReport.season': '{season}. denboraldia',
+  'lumen.issueReport.submit': 'Bidali jakinarazpena',
+  'lumen.issueReport.type.1': 'Bideoa',
+  'lumen.issueReport.type.2': 'Audioa',
+  'lumen.issueReport.type.3': 'Azpitituluak',
+  'lumen.issueReport.type.4': 'Beste bat',
+  'lumen.issueReport.unconfirmed':
+    'Ezin izan da jakinarazpena baieztatu. Begiratu Intzidentziak atalean berriro bidali aurretik.',
+  'lumen.issueReport.userName': 'Erabiltzaile-izena',
+  'lumen.issueReport.wholeSeason': 'Hautatu denboraldi osoa',
+  'lumen.issues.addComment': 'Gehitu iruzkina',
+  'lumen.issues.album': 'Albuma',
+  'lumen.issues.allIssues': 'Intzidentzia guztiak',
+  'lumen.issues.anyAlbumType': 'Album mota guztiak',
+  'lumen.issues.backToIssues': 'Itzuli intzidentzietara',
+  'lumen.issues.cancelEdit': 'Utzi editatzeari',
+  'lumen.issues.comment': 'Iruzkina',
+  'lumen.issues.deleteComment': 'Ezabatu iruzkina',
+  'lumen.issues.deleteCommentBody': 'Iruzkin hau behin betiko ezabatuko da.',
+  'lumen.issues.deleteCommentQuestion': 'Iruzkin hau ezabatu?',
+  'lumen.issues.deleteIssue': 'Ezabatu intzidentzia',
+  'lumen.issues.deleteIssueBody':
+    'Jakinarazpena eta hari buruzko eztabaida behin betiko ezabatuko dira.',
+  'lumen.issues.deleteIssueQuestion': 'Intzidentzia hau ezabatu?',
+  'lumen.issues.discussion': 'Intzidentziari buruzko eztabaida',
+  'lumen.issues.editComment': 'Editatu iruzkina',
+  'lumen.issues.editDescription': 'Editatu deskribapena',
+  'lumen.issues.editIssueDescription': 'Editatu intzidentziaren deskribapena',
+  'lumen.issues.ep': 'AT',
+  'lumen.issues.episode': '{episode}. atala',
+  'lumen.issues.episodesLoadError':
+    'Ezin izan dira atalen xehetasunak kargatu.',
+  'lumen.issues.retryEpisodes': 'Saiatu berriro',
+  'lumen.issues.loadingEpisodes': 'Atalen xehetasunak kargatzen…',
+  'lumen.issues.untitledEpisode': 'Izenbururik gabeko atala',
+  'lumen.issues.noEpisodeDetails': 'Ez da bat datorren atalik aurkitu.',
+  'lumen.issues.allSeasons': 'Denboraldi guztiak',
+  'lumen.issues.entireSeries': 'Telesail osoa',
+  'lumen.issues.episodes': 'Atalak: {episodes}',
+  'lumen.issues.filter.filter': 'Intzidentziaren egoera',
+  'lumen.issues.filter.issueType': 'Intzidentzia mota',
+  'lumen.issues.filter.mediaType': 'Eduki mota',
+  'lumen.issues.filter.sort': 'Ordenatu intzidentziak',
+  'lumen.issues.filter.sortDirection': 'Ordenatzeko noranzkoa',
+  'lumen.issues.filter.timeFrame': 'Jakinarazpen-epea',
+  'lumen.issues.group.filters': 'Iragazkiak',
+  'lumen.issues.group.media': 'Eduki-iragazkiak',
+  'lumen.issues.group.sort': 'Ordenatzeko irizpidea',
+  'lumen.issues.pinSaveFailed':
+    'Ezin izan da gorde iragazki hau bistaratzeko hobespena. Saiatu berriro.',
+  'lumen.issues.group.task': 'Zereginen iragazkiak',
+  'lumen.issues.issue': 'Intzidentzia',
+  'lumen.issues.issues': 'Intzidentziak',
+  'lumen.issues.loadFailed': 'Ezin izan dira intzidentziak kargatu',
+  'lumen.issues.detailLoadFailed': 'Ezin izan da intzidentzia hau kargatu',
+  'lumen.issues.loading': 'Intzidentziak kargatzen…',
+  'lumen.issues.loadingIssue': 'Intzidentzia kargatzen…',
+  'lumen.issues.loadingTitle': 'Titulua kargatzen…',
+  'lumen.issues.runtimeMinutes': '{value} min',
+  'lumen.issues.pageCount': '{value} orri',
+  'lumen.issues.issueCount': '{value} intzidentzia',
+  'lumen.issues.hideDetails': 'Ezkutatu xehetasunak',
+  'lumen.issues.viewDetails': 'Ikusi xehetasunak',
+  'lumen.issues.issueDetails': 'Intzidentziaren xehetasunak',
+  'lumen.issues.media.album': 'Albuma',
+  'lumen.issues.media.book': 'Liburua',
+  'lumen.issues.media.comic': 'Komikia',
+  'lumen.issues.media.magazine': 'Aldizkaria',
+  'lumen.issues.media.movie': 'Filma',
+  'lumen.issues.media.series': 'Telesaila',
+  'lumen.issues.metadata.albumType': 'Album mota',
+  'lumen.issues.metadata.genre': 'Generoa',
+  'lumen.issues.metadata.network': 'Telebista-katea',
+  'lumen.issues.metadata.releaseYear': 'Estreinaldi-urtea',
+  'lumen.issues.metadata.studio': 'Estudioa',
+  'lumen.issues.nextPage': 'Hurrengo orria',
+  'lumen.issues.noMatches': 'Ez dago intzidentziarik ikuspegi honetan.',
+  'lumen.issues.notFound': 'Ez da intzidentzia aurkitu.',
+  'lumen.issues.open': 'Ireki',
+  'lumen.issues.openMedia': 'Ireki {media}',
+  'lumen.issues.option.filter.all': 'Egoera guztiak',
+  'lumen.issues.option.filter.open': 'Irekiak',
+  'lumen.issues.option.filter.resolved': 'Konponduta',
+  'lumen.issues.option.issueType.all': 'Intzidentzia mota guztiak',
+  'lumen.issues.option.issueType.audio': 'Audioa',
+  'lumen.issues.option.issueType.other': 'Bestelakoak',
+  'lumen.issues.option.issueType.subtitle': 'Azpitituluak',
+  'lumen.issues.option.issueType.video': 'Bideoa',
+  'lumen.issues.option.mediaType.all': 'Eduki guztiak',
+  'lumen.issues.option.mediaType.book': 'Liburuak',
+  'lumen.issues.option.mediaType.comic': 'Komikiak',
+  'lumen.issues.option.mediaType.magazine': 'Aldizkariak',
+  'lumen.issues.option.mediaType.movie': 'Filmak',
+  'lumen.issues.option.mediaType.music': 'Musika',
+  'lumen.issues.option.mediaType.tv': 'Telesailak',
+  'lumen.issues.option.sort.all': 'Jakinarazpen-data',
+  'lumen.issues.option.sort.modified': 'Azken eguneraketa',
+  'lumen.issues.option.sort.status': 'Egoera',
+  'lumen.issues.option.sortDirection.all': 'Beheranzko ordenan',
+  'lumen.issues.option.sortDirection.asc': 'Goranzko ordenan',
+  'lumen.issues.option.timeFrame.14d': '14 egun',
+  'lumen.issues.option.timeFrame.30d': '30 egun',
+  'lumen.issues.option.timeFrame.6m': '6 hilabete',
+  'lumen.issues.option.timeFrame.7d': '7 egun',
+  'lumen.issues.option.timeFrame.all': 'Denbora-mugarik gabe',
+  'lumen.issues.page': '{page}. orria',
+  'lumen.issues.pages': 'Intzidentzien orriak',
+  'lumen.issues.previousPage': 'Aurreko orria',
+  'lumen.issues.reopenIssue': 'Ireki berriro intzidentzia',
+  'lumen.issues.reporter': 'Berriemailea',
+  'lumen.issues.resolveIssue': 'Ebatzi intzidentzia',
+  'lumen.issues.resolved': 'Ebatzita',
+  'lumen.issues.saveEdit': 'Gorde aldaketa',
+  'lumen.issues.search': 'Bilatu',
+  'lumen.issues.searchLabel': 'Bilatu intzidentziak',
+  'lumen.issues.searchPlaceholder': 'Bilatu intzidentziak',
+  'lumen.issues.season': '{season}. denboraldia',
+  'lumen.issues.single': 'Bakuna',
+  'lumen.issues.type.0': 'Intzidentzia',
+  'lumen.issues.type.1': 'Bideoa',
+  'lumen.issues.type.2': 'Audioa',
+  'lumen.issues.type.3': 'Azpitituluak',
+  'lumen.issues.type.4': 'Bestelakoa',
+  'lumen.issues.updateUnconfirmed':
+    'Ezin izan da eguneraketa baieztatu. Begiratu eztabaida berriro saiatu aurretik.',
+  'lumen.issues.yearPlaceholder': 'UUUU edo before-1970',
+  'lumen.keywordResults.empty': 'Ez da bat datorren gai-etiketarik aurkitu.',
+  'lumen.keywordResults.loading': 'Gai-etiketak bilatzen…',
+  'lumen.keywordResults.next': 'Etiketen hurrengo orria',
+  'lumen.keywordResults.page': 'Etiketen {page}. orria',
+  'lumen.keywordResults.pageTotal': ' / {total}',
+  'lumen.keywordResults.pages': 'Gai-etiketen orriak',
+  'lumen.keywordResults.previous': 'Etiketen aurreko orria',
+  'lumen.keywordResults.results': 'Gai-etiketen bilaketaren emaitzak',
+  'lumen.keywordResults.what': 'gai-etiketak',
+  'lumen.login.back': 'Atzera',
+  'lumen.login.cancel': 'Utzi',
+  'lumen.login.companion': 'Lumen Companion',
+  'lumen.login.continueLink': 'Jarraitu saioa hasteko estekarekin',
+  'lumen.login.continueServer': 'Jarraitu {serverName} erabiliz',
+  'lumen.login.disabled':
+    'Saioa hasteko aukera desgaituta dago. Jarri harremanetan administratzailearekin.',
+  'lumen.login.email': 'Helbide elektronikoa',
+  'lumen.login.errorConnection':
+    'Ezin izan da {serverName} zerbitzariarekin konektatu. Saiatu berriro une bat barru.',
+  'lumen.login.errorCredentials':
+    'Erabiltzaile-izena edo pasahitza ez da zuzena.',
+  'lumen.login.errorEmail': 'Sartu baliozko helbide elektroniko bat.',
+  'lumen.login.errorNoAccess':
+    'Kontu honek ez du oraindik sarbiderik. Eskatu zerbitzaria kudeatzen duenari zu gehitzeko.',
+  'lumen.login.errorTooMany':
+    'Saioa hasteko saiakera gehiegi egin dituzu. Itxaron minutu batzuk eta saiatu berriro.',
+  'lumen.login.errorUnknown':
+    'Errore bat gertatu da saioa hastean. Saiatu berriro.',
+  'lumen.login.familySubtitle':
+    'Erabili edukia ikusteko erabiltzen dituzun erabiltzaile-izena eta pasahitza.',
+  'lumen.login.forgotPassword': 'Pasahitza ahaztu duzu?',
+  'lumen.login.included': 'Lumen SeerrNGrekin dator',
+  'lumen.login.moreOptions': 'Saioa hasteko aukera gehiago',
+  'lumen.login.oidcCallbackFailure':
+    'Ezin izan da saioa OpenID Connect bidez hasi. Hasi berriro.',
+  'lumen.login.oidcStartFailure':
+    'Ezin izan da OpenID Connect bidezko saio-hasiera abiarazi. Egiaztatu hornitzailearen konfigurazioa eta SeerrNG aplikazioaren URLa.',
+  'lumen.login.openFullSeerr': 'Ireki SeerrNG osoa',
+  'lumen.login.password': 'Pasahitza',
+  'lumen.login.plexLoading': 'Plex bidezko saio-hasiera osatzen…',
+  'lumen.login.quickGettingCode': 'Kodea eskuratzen…',
+  'lumen.login.quickInstructions':
+    '{serverName} zerbitzarian, ireki Ezarpenak → Quick Connect eta sartu kode hau.',
+  'lumen.login.quickWaiting': 'Onarpenaren zain…',
+  'lumen.login.retry': 'Saiatu berriro',
+  'lumen.login.serverSubtitle':
+    'Erabili {serverName} zerbitzarian erabiltzen duzun kontu bera.',
+  'lumen.login.serverUnreachable':
+    'Ezin da zerbitzariarekin konektatu. Egiaztatu konexioa eta saiatu berriro.',
+  'lumen.login.serverUsername': '{serverName} zerbitzariko erabiltzaile-izena',
+  'lumen.login.signIn': 'Hasi saioa',
+  'lumen.login.signInProvider': 'Hasi saioa {providerName} bidez',
+  'lumen.login.signInServer': 'Hasi saioa {serverName} bidez',
+  'lumen.login.signInWithCode': 'Hasi saioa kode batekin',
+  'lumen.login.titleBooks':
+    'Hasi saioa filmak, telesailak eta liburuak eskatzeko',
+  'lumen.login.titleVideo': 'Hasi saioa filmak eta telesailak eskatzeko',
+  'lumen.login.useEmailInstead': 'Erabili helbide elektronikoa eta pasahitza',
+  'lumen.login.useQuickConnect': 'Erabili Quick Connect',
+  'lumen.login.useServerInstead': 'Erabili zure {serverName} kontua',
+  'lumen.login.username': 'Erabiltzaile-izena',
+  'lumen.magazineRequest.alreadyAvailable': 'Dagoeneko liburutegian',
+  'lumen.magazineRequest.alreadyRequested': 'Aldizkari hau dagoeneko eskatu da',
+  'lumen.magazineRequest.approval': 'Onarpena',
+  'lumen.magazineRequest.approvalRequired': 'Onarpena behar da',
+  'lumen.magazineRequest.autoApproved': 'Automatikoki onartuta',
+  'lumen.magazineRequest.backendFailure': 'Ezin izan da aldizkaria eskatu.',
+  'lumen.magazineRequest.blocklisted': 'Aldizkari hau blokeo-zerrendan dago',
+  'lumen.magazineRequest.cancel': 'Utzi',
+  'lumen.magazineRequest.defaultService': 'Lehenetsia ({name})',
+  'lumen.magazineRequest.latestIssue': 'Azken alea',
+  'lumen.magazineRequest.noService':
+    'Ez dago aldizkari-zerbitzurik konfiguratuta. Ezin da aldizkaririk eskatu.',
+  'lumen.magazineRequest.notAvailable': 'Ez dago eskuragarri',
+  'lumen.magazineRequest.quotaPeriod': 'Kuotaren epea: {days} egun.',
+  'lumen.magazineRequest.quotaReached':
+    'Aldizkariak eskatzeko kuota agortu da.',
+  'lumen.magazineRequest.quotaRemaining':
+    'Aldizkari-eskaerak: {limit} eskaeratik {remaining} geratzen dira.',
+  'lumen.magazineRequest.ready': 'Eskatzeko prest',
+  'lumen.magazineRequest.recheckQuota': 'Egiaztatu berriro kuota',
+  'lumen.magazineRequest.requestFailure': 'Eskaerak huts egin du',
+  'lumen.magazineRequest.requested': 'Aldizkaria eskatuta',
+  'lumen.magazineRequest.send': 'Bidali eskaera',
+  'lumen.magazineRequest.service': 'Zerbitzua',
+  'lumen.magazineRequest.status': 'Egoera',
+  'lumen.magazineRequest.title': 'Eskatu aldizkaria',
+  'lumen.magazineRequest.unavailable': 'Ezin da aldizkari hau eskatu',
+  'lumen.managedEpisodeQueue.confirmBody':
+    'Hau lehendik dauden eta etorkizuneko telesail-eskaera interaktiboei aplikatzen zaie. Dagoeneko eskatutako atalak bere horretan geratuko dira.',
+  'lumen.managedEpisodeQueue.confirmTitle':
+    'Atalen ilararen ezarpen lehenetsia gorde {name} erabiltzailearentzat?',
+  'lumen.managedEpisodeQueue.episodesAhead': 'Aurrez eskatzeko atalak',
+  'lumen.managedEpisodeQueue.goBack': 'Itzuli',
+  'lumen.managedEpisodeQueue.loading': 'Atalen ilara kargatzen…',
+  'lumen.managedEpisodeQueue.off': 'Desaktibatuta',
+  'lumen.managedEpisodeQueue.saveDefault': 'Gorde lehenetsi gisa',
+  'lumen.managedEpisodeQueue.saveFailure':
+    'Ezin izan da atalen ilararen ezarpen lehenetsia gorde.',
+  'lumen.managedEpisodeQueue.saved':
+    'Atalen ilararen ezarpen lehenetsia gorde da.',
+  'lumen.managedEpisodeQueue.title': 'Atalen ilararen ezarpen lehenetsia',
+  'lumen.managedLinkedAccounts.confirm': 'Deslotu kontua',
+  'lumen.managedLinkedAccounts.confirmBody':
+    'Kontu honi lotutako saioa hasteko metodoa kenduko da.',
+  'lumen.managedLinkedAccounts.confirmTitle': '{name} deslotu?',
+  'lumen.managedLinkedAccounts.empty': 'Ez dago lotutako konturik.',
+  'lumen.managedLinkedAccounts.goBack': 'Itzuli',
+  'lumen.managedLinkedAccounts.loading': 'Lotutako kontuak kargatzen…',
+  'lumen.managedLinkedAccounts.passwordStatus': 'pasahitzaren egoera',
+  'lumen.managedLinkedAccounts.unlink': 'Deslotu {name}',
+  'lumen.managedLinkedAccounts.unlinkFailure': 'Ezin izan da kontua deslotu.',
+  'lumen.managedLinkedAccounts.unlinked': 'Kontua deslotu da.',
+  'lumen.managedLinkedAccounts.what': 'lotutako kontuak',
+  'lumen.managedLoginLinks.copied': 'Saioa hasteko esteka kopiatu da.',
+  'lumen.managedLoginLinks.copy': 'Kopiatu esteka',
+  'lumen.managedLoginLinks.copyFallback': 'Hautatu eremuko esteka eta kopiatu.',
+  'lumen.managedLoginLinks.create': 'Sortu saioa hasteko esteka',
+  'lumen.managedLoginLinks.description':
+    'Esteka bakoitza 30 minutu igarotakoan edo behin erabilitakoan iraungitzen da.',
+  'lumen.managedLoginLinks.empty': 'Oraindik ez dago saioa hasteko estekarik.',
+  'lumen.managedLoginLinks.expires': 'Iraungitze-data: {date}',
+  'lumen.managedLoginLinks.loading': 'Saioa hasteko estekak kargatzen…',
+  'lumen.managedLoginLinks.newLink': 'Saioa hasteko esteka berria',
+  'lumen.managedLoginLinks.revoke': 'Baliogabetu esteka',
+  'lumen.managedLoginLinks.revoked': 'Saioa hasteko esteka baliogabetu da.',
+  'lumen.managedLoginLinks.status.active': 'Aktibo',
+  'lumen.managedLoginLinks.status.expired': 'Iraungita',
+  'lumen.managedLoginLinks.status.revoked': 'Baliogabetuta',
+  'lumen.managedLoginLinks.status.used': 'Erabilita',
+  'lumen.managedLoginLinks.title': 'Saioa hasteko erabilera bakarreko estekak',
+  'lumen.managedLoginLinks.updateFailure':
+    'Ezin izan dira saioa hasteko estekak eguneratu.',
+  'lumen.managedLoginLinks.what': 'saioa hasteko estekak',
+  'lumen.managedMaturity.description':
+    'Muga arakatzeari eta eskaerei aplikatzen zaie. Muga bat ezarrita dagoenean, AEBetan onartutako adin-sailkapenik ez duten tituluak blokeatzen dira.',
+  'lumen.managedMaturity.loading': 'Adin-mugak kargatzen…',
+  'lumen.managedMaturity.movieMaturityRatingLimit': 'Filmen adin-muga',
+  'lumen.managedMaturity.noLimit': 'Mugarik ez',
+  'lumen.managedMaturity.save': 'Gorde adin-mugak',
+  'lumen.managedMaturity.saveFailure': 'Ezin izan dira adin-mugak gorde.',
+  'lumen.managedMaturity.saved': 'Adin-mugak gorde dira.',
+  'lumen.managedMaturity.tvMaturityRatingLimit': 'Telesailen adin-muga',
+  'lumen.managedMaturity.what': 'adin-mugak',
+  'lumen.managedMediaCategories.accountOverrides':
+    'Kontuko ezarpen pertsonalizatuak erabiltzen ari dira.',
+  'lumen.managedMediaCategories.confirmFailure':
+    'Ezin izan dira gordetako ezarpenak egiaztatu. Berrikusi uneko balioak eta saiatu berriro.',
+  'lumen.managedMediaCategories.hide': 'Ezkutatu',
+  'lumen.managedMediaCategories.indexerDetails': 'Indexatzaileen xehetasunak',
+  'lumen.managedMediaCategories.indexerDisabled':
+    'Zerbitzariak indexatzaileen xehetasunak desgaitu ditu.',
+  'lumen.managedMediaCategories.indexerFailure':
+    'Ezin izan da indexatzaileen ikusgaitasun-ezarpena gorde.',
+  'lumen.managedMediaCategories.indexerSaved':
+    'Indexatzaileen ikusgaitasun-ezarpena gorde da.',
+  'lumen.managedMediaCategories.loading': 'Eduki-kategoriak kargatzen…',
+  'lumen.managedMediaCategories.restore':
+    'Leheneratu zerbitzariaren balio lehenetsiak',
+  'lumen.managedMediaCategories.retry': 'Saiatu berriro',
+  'lumen.managedMediaCategories.save': 'Gorde kategoriak',
+  'lumen.managedMediaCategories.saveFailure':
+    'Ezin izan dira eduki-kategoriak gorde.',
+  'lumen.managedMediaCategories.saved': 'Eduki-kategoriak gorde dira.',
+  'lumen.managedMediaCategories.serverDefaults':
+    'Zerbitzariaren balio lehenetsiak erabiltzen ari dira.',
+  'lumen.managedMediaCategories.show': 'Erakutsi',
+  'lumen.managedMediaCategories.useDefault':
+    'Erabili zerbitzariaren balio lehenetsia',
+  'lumen.managedMediaCategories.what': 'eduki-kategoriak',
+  'lumen.managedPassword.confirmPassword': 'Berretsi pasahitz lokal berria',
+  'lumen.managedPassword.description':
+    'Ezarri pasahitz berria {name} erabiltzaileak SeerrNGn saioa modu lokalean hasteko.',
+  'lumen.managedPassword.mismatch':
+    'Idatzi pasahitz bera bi eremuetan, gutxienez 8 karakterekoa.',
+  'lumen.managedPassword.newPassword': 'Pasahitz lokal berria',
+  'lumen.managedPassword.save': 'Gorde pasahitz lokala',
+  'lumen.managedPassword.saveFailure': 'Ezin izan da pasahitz lokala gorde.',
+  'lumen.managedPassword.saved': 'Pasahitz lokala gorde da.',
+  'lumen.managedQuotas.allTime': 'denbora-mugarik gabe',
+  'lumen.managedQuotas.bothValues':
+    'Sartu bi balioak edo utzi bi eremuak hutsik zerbitzariaren ezarpen lehenetsia erabiltzeko.',
+  'lumen.managedQuotas.category.book': 'Liburuak',
+  'lumen.managedQuotas.category.comic': 'Komikiak',
+  'lumen.managedQuotas.category.magazine': 'Aldizkariak',
+  'lumen.managedQuotas.category.movie': 'Filmak',
+  'lumen.managedQuotas.category.music': 'Musika',
+  'lumen.managedQuotas.category.software': 'Softwarea',
+  'lumen.managedQuotas.category.tv': 'Telesailak',
+  'lumen.managedQuotas.confirmFailure':
+    'Ezin izan da egiaztatu eskaera-kuota gorde den. Berrikusi uneko balioak eta saiatu berriro.',
+  'lumen.managedQuotas.days': 'Kuotaren iraupena (egunetan)',
+  'lumen.managedQuotas.description':
+    'Utzi bi eremuak hutsik zerbitzariaren ezarpen lehenetsia erabiltzeko.',
+  'lumen.managedQuotas.limit': 'Gehieneko eskaera kopurua',
+  'lumen.managedQuotas.loading': 'Eskaera-kuotak kargatzen…',
+  'lumen.managedQuotas.mediaType': 'Eduki mota',
+  'lumen.managedQuotas.perDay': '{count} eguneko',
+  'lumen.managedQuotas.perDays': '{count} eguneko',
+  'lumen.managedQuotas.requestWindow': '{count} eskaera {window}',
+  'lumen.managedQuotas.requestsWindow': '{count} eskaera {window}',
+  'lumen.managedQuotas.save': 'Gorde kuota',
+  'lumen.managedQuotas.saveFailure': 'Ezin izan da eskaera-kuota gorde.',
+  'lumen.managedQuotas.saved': 'Eskaera-kuota gorde da.',
+  'lumen.managedQuotas.serverDefault':
+    'Zerbitzariaren balio lehenetsia: {value}',
+  'lumen.managedQuotas.unlimited': 'eskaera kopuru mugagabea',
+  'lumen.managedQuotas.what': 'eskaera-kuotak',
+  'lumen.managedTvAccess.everyone': 'Guztientzat gaituta',
+  'lumen.managedTvAccess.loading': 'Telesailak eskatzeko baimena kargatzen…',
+  'lumen.managedTvAccess.refresh': 'Freskatu baimena',
+  'lumen.managedTvAccess.requested': 'Eskaeraren data: {date}',
+  'lumen.managedTvAccess.review':
+    'Berrikusi telesailak eskatzeko baimen-eskaerak',
+  'lumen.managedTvAccess.status.approved': 'Onartuta · desgaituta',
+  'lumen.managedTvAccess.status.denied': 'Eskaera baztertuta',
+  'lumen.managedTvAccess.status.enabled': 'Kontu honetarako gaituta',
+  'lumen.managedTvAccess.status.off': 'Onarpena behar da',
+  'lumen.managedTvAccess.status.pending': 'Onarpenaren zain',
+  'lumen.managedTvAccess.title': 'Telesailak eskatzeko baimena',
+  'lumen.me.accountSettings': 'Kontuaren ezarpenak',
+  'lumen.me.appearance': 'Itxura',
+  'lumen.me.darkDefault': 'Gai iluna da lehenetsia',
+  'lumen.me.discoverRows': 'Ezagutu ataleko errenkadak',
+  'lumen.me.fullSeerrNG': 'SeerrNG osoa',
+  'lumen.me.mediaServer': 'Multimedia-zerbitzaria: {name}',
+  'lumen.me.mediaServerAdmin':
+    'Administratzaileak lumen-config.json fitxategian ezarria',
+  'lumen.me.mediaServerFollows':
+    'SeerrNGko multimedia-zerbitzariaren ezarpena erabiltzen du',
+  'lumen.me.more': 'Gehiago',
+  'lumen.me.myProfile': 'Nire profila',
+  'lumen.me.narratorHelp':
+    'Desaktibatuta: Eskatu botoi bakarra, eskuragarri dagoen grabaziorik onena eskatzeko',
+  'lumen.me.narratorTitle': 'Aukeratu audioliburuen narratzaileak',
+  'lumen.me.open': 'Ireki',
+  'lumen.me.openLink': 'Ireki {resource}',
+  'lumen.me.preferencesSaveFailure':
+    'Ezin izan dira Lumeneko hobespenak zure kontuarekin sinkronizatu.',
+  'lumen.me.quickRequestHover':
+    'Sagua kartelaren gainetik pasatzean, Eskatu botoia agertzen da, kartela ireki gabe',
+  'lumen.me.quickRequestTitle': 'Eskaera azkarrak karteletatik',
+  'lumen.me.quickRequestTouch':
+    'Kartel bakoitzeko + ikurra sakatuta, edukia kartela ireki gabe eska dezakezu',
+  'lumen.me.releaseCalendar': 'Estreinaldien egutegia',
+  'lumen.me.requestOptionsHelp':
+    'Desaktibatuta: karteletako Eskatu botoiek zerbitzari, kalitate eta karpeta lehenetsiak erabiltzen dituzte',
+  'lumen.me.requestOptionsTitle':
+    'Aukeratu zerbitzaria eta karpeta eskaera azkarretan',
+  'lumen.me.requesting': 'Eskaerak',
+  'lumen.me.reset': 'Berrezarri',
+  'lumen.me.resetDefaults': 'Berrezarri ezarpen lehenetsiak',
+  'lumen.me.resetDefaultsQuestion': 'Ezarpen lehenetsiak berrezarri?',
+  'lumen.me.retry': 'Saiatu berriro',
+  'lumen.me.row.audiobooks': 'Audioliburu ezagunak',
+  'lumen.me.row.books': 'Liburu ezagunak',
+  'lumen.me.row.comingSoon': 'Laster',
+  'lumen.me.row.genres': 'Arakatu generoka',
+  'lumen.me.row.hero': 'Orain pil-pilean',
+  'lumen.me.row.newOnServer': 'Eduki berria: {server}',
+  'lumen.me.row.popularSeries': 'Telesail ezagunak',
+  'lumen.me.row.trendingMovies': 'Pil-pilean dauden filmak',
+  'lumen.me.setByAdmin': 'Administratzaileak ezarria',
+  'lumen.admin.animeShortcut': 'Jarri Animerako lasterbidea Telesailak atalean',
+  'lumen.admin.animeShortcutHelp':
+    'Kideek lasterbide hau ezkuta dezakete Zu atalean. Horrek ez du aldatzen tituluetarako sarbidea.',
+  'lumen.me.showAnime': 'Erakutsi Anime Telesailak atalean',
+  'lumen.me.showBooksHelp':
+    'Desaktibatuta: Lumenek filmak eta telesailak soilik erakusten ditu',
+  'lumen.me.showBooksTitle': 'Erakutsi liburuak eta audioliburuak',
+  'lumen.me.signOut': 'Itxi saioa',
+  'lumen.me.signOutFailure': 'Ezin izan da saioa itxi. Saiatu berriro.',
+  'lumen.me.signedInTo': 'Saioa hasita SeerrNGn',
+  'lumen.me.theme': 'Gaia',
+  'lumen.me.theme.dark': 'Iluna',
+  'lumen.me.theme.light': 'Argia',
+  'lumen.me.theme.system': 'Gailuarena',
+  'lumen.me.wholeSeriesHelp':
+    'Desaktibatuta: aukeratu denboraldiak eskuz aldiz aldi',
+  'lumen.me.wholeSeriesTitle': 'Eskatu telesail osoa lehenespenez',
+  'lumen.mediaCategory.sports': 'Kirolak',
+  'lumen.mediaServerConnection.analyzePlayback':
+    'Aztertu edukia erreproduzitzean',
+  'lumen.mediaServerConnection.bridgeFailed':
+    'Ezin izan da zubi bidezko saio-hasiera aldatu. Egiaztatu Jellyfin konektatuta dagoela eta multimedia-zerbitzari bidezko saio-hasiera gaituta dagoela.',
+  'lumen.mediaServerConnection.bridgeSaved':
+    'Zubi bidezko saio-hasieraren ezarpenak gorde dira.',
+  'lumen.mediaServerConnection.chooseConnection': 'Aukeratu konexio bat',
+  'lumen.mediaServerConnection.connection': '{provider} konexioa',
+  'lumen.mediaServerConnection.confirmFailure':
+    'Ezin izan dira gordetako konexio-ezarpenak berretsi.',
+  'lumen.mediaServerConnection.discover': 'Bilatu Plex zerbitzariak',
+  'lumen.mediaServerConnection.discoverFailed':
+    'Ezin izan dira Plex zerbitzariak aurkitu. Saiatu berriro edo sartu helbidea eskuz.',
+  'lumen.mediaServerConnection.discoveredConnection':
+    'Aurkitutako Plex konexioa',
+  'lumen.mediaServerConnection.enableBridge':
+    'Gaitu Jellyfin zubi bidezko saio-hasiera',
+  'lumen.mediaServerConnection.enterAddress':
+    'Sartu helbidea eskuz edo saiatu berriro bilatzen.',
+  'lumen.mediaServerConnection.field.apiKey': 'Zerbitzariaren API gakoa',
+  'lumen.mediaServerConnection.field.externalHostname':
+    'Zerbitzariaren kanpoko URLa',
+  'lumen.mediaServerConnection.field.ip': 'Zerbitzariaren ostalari-izena',
+  'lumen.mediaServerConnection.field.jellyfinForgotPasswordUrl':
+    'Pasahitza berrezartzeko URLa',
+  'lumen.mediaServerConnection.field.port': 'Zerbitzariaren ataka',
+  'lumen.mediaServerConnection.field.urlBase':
+    'Zerbitzariaren oinarrizko bidea',
+  'lumen.mediaServerConnection.field.webAppUrl': 'Plex web-aplikazioaren URLa',
+  'lumen.mediaServerConnection.local': 'Lokala',
+  'lumen.mediaServerConnection.noServers': 'Ez da Plex zerbitzaririk aurkitu.',
+  'lumen.mediaServerConnection.recommended': 'Gomendatua',
+  'lumen.mediaServerConnection.remote': 'Urrunekoa',
+  'lumen.mediaServerConnection.saveConnection': 'Gorde {provider} konexioa',
+  'lumen.mediaServerConnection.saveFailed':
+    'Ezin izan da {provider} konexioa gorde. Egiaztatu helbidea eta kredentzialak, eta saiatu berriro.',
+  'lumen.mediaServerConnection.saved': 'Konexio-ezarpenak gorde dira.',
+  'lumen.mediaServerConnection.savedKey': 'Gordetako gakoa',
+  'lumen.mediaServerConnection.tautulliField.apiKey': 'Tautulliren API gakoa',
+  'lumen.mediaServerConnection.tautulliField.externalHostname':
+    'Tautulliren kanpoko URLa',
+  'lumen.mediaServerConnection.tautulliField.ip': 'Tautulliren ostalari-izena',
+  'lumen.mediaServerConnection.tautulliField.port': 'Tautulliren ataka',
+  'lumen.mediaServerConnection.tautulliField.urlBase':
+    'Tautulliren oinarrizko bidea',
+  'lumen.mediaServerConnection.unreachable':
+    'Ezin da aurkitutako Plex konexioetako bat bera ere atzitu.',
+  'lumen.mediaServerConnection.unreachableShort': 'Eskuraezina',
+  'lumen.mediaServerConnection.useHttps': 'Erabili HTTPS',
+  'lumen.mediaServerConnection.useHttpsTautulli': 'Erabili HTTPS Tautullirako',
+  'lumen.metadata.bookshelfCatalog': 'Bookshelf katalogoa',
+  'lumen.metadata.bookshelfCatalogHelp':
+    'Hardcover-erako sarbidea konektatutako BookshelfNG edo rreading-glasses zerbitzarian konfiguratzen da. Ostatatutako sarbide-puntu partekatuek jatorrizko zerbitzurako kredentzialak kudeatzen dituzte.',
+  'lumen.metadata.connected': 'Konektatuta',
+  'lumen.metadata.credentials': 'Metadatuetarako kredentzialak',
+  'lumen.metadata.credentialsSaveFailed':
+    'Ezin izan dira metadatuen kredentzialak gorde.',
+  'lumen.metadata.credentialsSaved': 'Metadatuen kredentzialak gorde dira.',
+  'lumen.metadata.failed': 'Huts egin du',
+  'lumen.metadata.field.anime': 'Animearen metadatu-hornitzailea',
+  'lumen.metadata.field.bookCatalogProvider': 'Liburu-katalogo nagusia',
+  'lumen.metadata.field.languages': 'Liburuetarako baimendutako hizkuntzak',
+  'lumen.metadata.field.maxConcurrentRequests':
+    'Aldi bereko eskaeren gehieneko kopurua',
+  'lumen.metadata.field.maxRequestsPerSecond':
+    'Segundoko eskaeren gehieneko kopurua',
+  'lumen.metadata.field.tv': 'Telesailen metadatu-hornitzailea',
+  'lumen.metadata.invalidValues':
+    'Sartu onartutako tarteetako balioak edo erabili hizkuntza-kodeen formatua.',
+  'lumen.metadata.loadingCredentials': 'Kredentzialak kargatzen…',
+  'lumen.metadata.notTested': 'Probatu gabe',
+  'lumen.metadata.providers': 'Hornitzaileak',
+  'lumen.metadata.removeSaved': 'Kendu gordetakoa',
+  'lumen.metadata.save': 'Gorde',
+  'lumen.metadata.saveCredentials': 'Gorde metadatuen kredentzialak',
+  'lumen.metadata.saveFailed': 'Ezin izan dira metadatuen ezarpenak gorde.',
+  'lumen.metadata.confirmFailed':
+    'Ezin izan dira gordetako metadatuen ezarpenak berretsi.',
+  'lumen.metadata.saved': 'Ezarpenak gorde dira.',
+  'lumen.metadata.savedCredential': 'Gordetako kredentziala',
+  'lumen.metadata.section.books': 'Liburuen hizkuntza-murrizketak',
+  'lumen.metadata.section.music': 'Musikaren metadatuak',
+  'lumen.metadata.section.video': 'Telesailak eta animea',
+  'lumen.metadata.test': 'Probatu',
+  'lumen.metadata.testFailed': 'Ezin izan dira metadatu-hornitzaileak probatu.',
+  'lumen.metadata.title': 'Metadatu-hornitzaileak',
+  'lumen.metadata.help.video':
+    'Aukeratu telesailen eta animearen metadatu-hornitzailea.',
+  'lumen.metadata.help.music':
+    'Ezarri Cover Art Archive-ko eskaeren mugak eta probatu bi musika-hornitzaileak.',
+  'lumen.metadata.help.books':
+    'Sartu gehienez hiru letrako 50 hizkuntza-kode, komaz bereizita (adibidez, eng, fre edo ger). Utzi hutsik hizkuntza guztiak onartzeko. Hizkuntza-murrizketak dituzten eskaeretarako, baimendutako hizkuntza bateko edizio egiaztatu bat behar da.',
+  'lumen.metadata.credential.comicVineApiKey': 'ComicVine-ren API gakoa',
+  'lumen.metadata.credential.metronToken': 'Metronen API tokena',
+  'lumen.metadata.credential.googleBooksApiKey': 'Google Books-en API gakoa',
+  'lumen.metadata.credential.youtubeApiKey': 'YouTube Data APIaren gakoa',
+  'lumen.metadata.loadingSettings': 'Ezarpenak kargatzen…',
+  'lumen.metadata.loadFailedTitle':
+    'Ezin izan dira metadatuen ezarpenak kargatu.',
+  'lumen.metadata.credentialsLoadFailedTitle':
+    'Ezin izan dira metadatuen kredentzialak kargatu.',
+  'lumen.migration.addServiceFirst':
+    'Gehitu BookshelfNG zerbitzu bat SeerrNGren zerbitzu-ezarpenetan, haren liburutegia migratzeko.',
+  'lumen.migration.allCurrentFolders': 'Uneko karpeta guztiak',
+  'lumen.migration.alreadyAtDestination': 'Dagoeneko helmugan',
+  'lumen.migration.audiobooks': 'Audioliburuak',
+  'lumen.migration.authorFileCounts':
+    '{media} multimedia-fitxategi · {sidecars} fitxategi osagarri · {missing} falta dira',
+  'lumen.migration.authorPages': 'Egileen orriak',
+  'lumen.migration.authors': 'Egileak',
+  'lumen.migration.availableSpace': 'Leku erabilgarria: {space}.',
+  'lumen.migration.books': 'Liburuak',
+  'lumen.migration.bookshelfLibrary': 'Bookshelf liburutegia',
+  'lumen.migration.bookshelfService': 'Bookshelf zerbitzua',
+  'lumen.migration.bookshelfServices': 'Bookshelf zerbitzuak',
+  'lumen.migration.cannotStart':
+    'Ezin da lekualdaketa hasi aurrebista honetatik. Berrikusi jakinarazitako gatazkak eta abisuak.',
+  'lumen.migration.chooseRootFolder': 'Aukeratu erroko karpeta',
+  'lumen.migration.clearSelection': 'Garbitu hautapena',
+  'lumen.migration.confirmMove':
+    'Aurrebista berrikusi dut, eta BookshelfNG-k fitxategi hauek lekuz aldatzea nahi dut.',
+  'lumen.migration.conflict': 'Gatazka: {message}',
+  'lumen.migration.contacting': 'BookshelfNG-rekin konektatzen…',
+  'lumen.migration.currentFolder': 'Uneko karpeta',
+  'lumen.migration.description':
+    'Aldatu liburu- edo audioliburu-fitxategiak erroko karpeta batetik bestera, BookshelfNG-ren datu-base berean. Lekualdaketa berretsi aurretik, aurrebistak fitxategiak, gatazkak eta diskoko lekua egiaztatzen ditu.',
+  'lumen.migration.destinationRootFolder': 'Helburuko erroko karpeta',
+  'lumen.migration.filterAuthors': 'Iragazi egileak',
+  'lumen.migration.libraryLoadFailed':
+    'Ezin izan da Bookshelf liburutegia kargatu',
+  'lumen.migration.libraryLoading': 'Bookshelf liburutegia kargatzen…',
+  'lumen.migration.mediaFormat': 'Multimedia-formatua',
+  'lumen.migration.movePreview': 'Lekualdaketaren aurrebista',
+  'lumen.migration.moveStatus': '{id} lekualdaketa: {status}',
+  'lumen.migration.nextPage': 'Hurrengo orria',
+  'lumen.migration.noAuthorsMatch':
+    'Ez dago iragazki hauekin bat datorren egilerik.',
+  'lumen.migration.noIndividualFiles':
+    'BookshelfNG-k ez du fitxategien banakako zerrendarik eman.',
+  'lumen.migration.pageOf': '{page}. orria ({total} guztira)',
+  'lumen.migration.previewCounts':
+    '{authors} egile · {media} multimedia-fitxategi · {sidecars} fitxategi osagarri · falta diren {missing} fitxategi saltatzeko',
+  'lumen.migration.previewFailed':
+    'Ezin izan da lekualdaketaren aurrebista sortu.',
+  'lumen.migration.previewMove': 'Ikusi lekualdaketaren aurrebista',
+  'lumen.migration.previousPage': 'Aurreko orria',
+  'lumen.migration.registeredFiles': 'Erregistratutako {count} fitxategi',
+  'lumen.migration.requiredSpace': 'Kopiatzeko behar den lekua: {space}.',
+  'lumen.migration.retry': 'Saiatu berriro',
+  'lumen.migration.reviewAuthorsFiles': 'Berrikusi egileak eta fitxategiak',
+  'lumen.migration.selectAuthor': 'Hautatu {name}',
+  'lumen.migration.selectMatchingAuthors':
+    'Hautatu iragazkiekin bat datozen egileak',
+  'lumen.migration.selectedAuthors':
+    '{count} egile hautatuta. Sorta bakoitzak gehienez 1.000 egile izan ditzake.',
+  'lumen.migration.servicesLoadFailed':
+    'Ezin izan dira Bookshelf zerbitzuak kargatu',
+  'lumen.migration.servicesLoading': 'Bookshelf zerbitzuak kargatzen…',
+  'lumen.migration.spaceUnavailable':
+    'Ezin izan da jakin helmugan zenbat leku libre dagoen.',
+  'lumen.migration.startFailed':
+    'Ezin izan da lekualdaketa hasi. Begiratu BookshelfNGn beste aurrebista bat bidali aurretik.',
+  'lumen.migration.startMove': 'Hasi lekualdaketa',
+  'lumen.migration.statusRefreshFailed':
+    'Ezin izan da egoera freskatu. Baliteke BookshelfNG oraindik fitxategiak lekuz aldatzen aritzea.',
+  'lumen.migration.title': 'Bookshelf-eko liburutegiaren bide-izena aldatzea',
+  'lumen.migration.tooManyAuthors':
+    'BookshelfNGk lehen 10.000 egileak itzuli ditu. Murriztu zerrenda multzo bat hautatu aurretik.',
+  'lumen.migration.warning': 'Abisua: {message}',
+  'lumen.movie.action.request': 'Eskatu',
+  'lumen.movie.action.request4k': 'Eskatu 4Kn',
+  'lumen.movie.action.request4kApproval': 'Eskatu 4Krako onespena',
+  'lumen.movie.3d.available': '3D bertsioa liburutegian',
+  'lumen.movie.3d.downloading': '3D bertsioa deskargatzen',
+  'lumen.movie.3d.request': 'Eskatu 3Dn',
+  'lumen.movie.3d.requested': '3D bertsioa eskatuta',
+  'lumen.movie.3d.sent': '3D eskaera bidalita',
+  'lumen.movie.action.requestApproval': 'Eskatu onespena',
+  'lumen.movie.action.requestOnRelease':
+    'Eskatu · estreinatzean deskargatuko da',
+  'lumen.movie.fact.budget': 'Aurrekontua',
+  'lumen.movie.fact.collection': 'Bilduma',
+  'lumen.movie.fact.director': 'Zuzendaria',
+  'lumen.movie.fact.notYet': 'Oraindik ez',
+  'lumen.movie.fact.originalLanguage': 'Jatorrizko hizkuntza',
+  'lumen.movie.fact.productionCountries': 'Ekoizpen-herrialdeak',
+  'lumen.movie.fact.productionStudios': 'Ekoizpen-estudioak',
+  'lumen.movie.fact.rated': 'Adin-sailkapena',
+  'lumen.movie.fact.releaseDates': 'Estreinaldi-datak',
+  'lumen.movie.fact.released': 'Estreinatuta',
+  'lumen.movie.fact.requested': 'Eskatuta',
+  'lumen.movie.fact.revenue': 'Diru-sarrerak',
+  'lumen.movie.fact.runtime': 'Iraupena',
+  'lumen.movie.fact.status': 'Egoera',
+  'lumen.movie.fact.streamingProviders': 'Streaming-plataformak',
+  'lumen.movie.playbackUnavailable': 'Ezin da 4Kn erreproduzitu.',
+  'lumen.movie.watch4kOn': 'Ikusi 4Kn ({server})',
+  'lumen.movie.policy.cancel': 'Utzi',
+  'lumen.movie.policy.requestAnyway': 'Eskatu hala ere',
+  'lumen.movie.policy.title': 'Streamingeko eskaeren politika',
+  'lumen.movie.recommendations': 'Gomendioak',
+  'lumen.movie.relatedTitles': 'Lotutako tituluak',
+  'lumen.movie.similar': 'Antzeko filmak',
+  'lumen.movie.theaters': 'Zinemetan {date}',
+  'lumen.music.albumLoadFailure': 'Ezin izan da album hau kargatu',
+  'lumen.music.albums': 'Albumak',
+  'lumen.music.anyQuality': 'Edozein kalitate',
+  'lumen.music.anyReleaseType': 'Edozein argitalpen mota',
+  'lumen.music.applyFilters': 'Aplikatu musika-iragazkiak',
+  'lumen.music.artistLoadFailure': 'Ezin izan da artista hau kargatu',
+  'lumen.music.similarArtists': 'Antzeko artistak',
+  'lumen.music.artistMatch': 'Artista-parekotasuna',
+  'lumen.music.clearExactArtist': 'Kendu artista zehatzaren iragazkia',
+  'lumen.music.clearFilters': 'Kendu musika-iragazkiak',
+  'lumen.music.clearGenre': 'Kendu generoa: {genre}',
+  'lumen.music.collectorPicks': 'Bildumazaleen hautuak',
+  'lumen.music.discoveryFilters': 'Musika ezagutzeko iragazkiak',
+  'lumen.music.durationMinutes': '{duration} min',
+  'lumen.music.eps': 'EPak',
+  'lumen.music.fact.artist': 'Artista',
+  'lumen.music.fact.from': 'Jatorria',
+  'lumen.music.fact.label': 'Diskoetxea',
+  'lumen.music.fact.released': 'Argitalpen-data',
+  'lumen.music.fact.type': 'Mota',
+  'lumen.music.filter.artist': 'Artista',
+  'lumen.music.filter.genre': 'Generoa',
+  'lumen.music.filter.releasedFrom': 'Argitaratze-data (noiztik)',
+  'lumen.music.filter.releasedThrough': 'Argitaratze-data (noiz arte)',
+  'lumen.music.filterByArtist': 'Iragazi musika artistaren arabera',
+  'lumen.music.importPlaylist': 'Inportatu erreprodukzio-zerrenda',
+  'lumen.music.inLibrary': 'Liburutegian',
+  'lumen.music.loadFailureTitle': 'Ezin izan da musika kargatu',
+  'lumen.music.loadMoreFailure': 'Ezin izan da gehiago kargatu.',
+  'lumen.music.loading': 'Kargatzen…',
+  'lumen.music.loadingMore': 'Gehiago kargatzen…',
+  'lumen.music.noMatchingArtists': 'Ez da bat datorren artistarik aurkitu.',
+  'lumen.music.noReleases': 'Ez dago argitalpenik zerrendan',
+  'lumen.music.showAll': 'Erakutsi dena',
+  'lumen.music.showLess': 'Erakutsi gutxiago',
+  'lumen.music.nothingHere': 'Ez dago ezer hemen',
+  'lumen.music.plays': '{count} erreprodukzio',
+  'lumen.music.releaseCountMany': '{count} argitalpen',
+  'lumen.music.releaseCountOne': '{count} argitalpen',
+  'lumen.music.releaseType.album': 'Albuma',
+  'lumen.music.releaseType.audio drama': 'Audiofikzioa',
+  'lumen.music.releaseType.audiobook': 'Audioliburua',
+  'lumen.music.releaseType.broadcast': 'Emankizuna',
+  'lumen.music.releaseType.compilation': 'Bilduma',
+  'lumen.music.releaseType.demo': 'Maketa',
+  'lumen.music.releaseType.dj-mix': 'DJ nahasketa',
+  'lumen.music.releaseType.ep': 'EP',
+  'lumen.music.releaseType.field recording': 'Landa-grabazioa',
+  'lumen.music.releaseType.interview': 'Elkarrizketa',
+  'lumen.music.releaseType.live': 'Zuzenean',
+  'lumen.music.releaseType.mixtape/street': 'Mixtapea / kaleko argitalpena',
+  'lumen.music.releaseType.other': 'Bestelakoa',
+  'lumen.music.releaseType.remix': 'Berrnahasketa',
+  'lumen.music.releaseType.single': 'Singlea',
+  'lumen.music.releaseType.soundtrack': 'Soinu-banda',
+  'lumen.music.releaseType.spokenword': 'Hitz egina',
+  'lumen.music.releaseTypeHint': 'Probatu beste argitalpen mota bat.',
+  'lumen.music.releaseTypes': 'Argitalpen motak',
+  'lumen.music.requestAlbum': 'Eskatu albuma',
+  'lumen.music.listenOn': 'Entzun hemen: {server}',
+  'lumen.music.retry': 'Saiatu berriro',
+  'lumen.music.retryArtistLookup': 'Bilatu artista berriro',
+  'lumen.music.searchHint':
+    'Saiatu hitz gutxiagorekin edo artistaren izenarekin bakarrik.',
+  'lumen.music.searchPlaceholder': 'Bilatu albumak eta artistak…',
+  'lumen.music.showMore': 'Erakutsi musika gehiago',
+  'lumen.music.sinceYear': '{year}(e)tik',
+  'lumen.music.singles': 'Singleak',
+  'lumen.music.sort': 'Ordenatu',
+  'lumen.music.sort.leastPlayed': 'Gutxien entzundakoak',
+  'lumen.music.sort.month': 'Hilabete honetan',
+  'lumen.music.sort.monthAscending': 'Hilabete honetan (goranzko ordenan)',
+  'lumen.music.sort.mostPlayed': 'Gehien entzundakoak',
+  'lumen.music.sort.newest': 'Berrienak',
+  'lumen.music.sort.oldest': 'Zaharrenak',
+  'lumen.music.sort.recommended': 'Gomendatuak',
+  'lumen.music.sort.recommendedAscending': 'Gomendatuak (goranzko ordenan)',
+  'lumen.music.sort.week': 'Aste honetan',
+  'lumen.music.sort.weekAscending': 'Aste honetan (goranzko ordenan)',
+  'lumen.music.sort.year': 'Aurten',
+  'lumen.music.sort.yearAscending': 'Aurten (goranzko ordenan)',
+  'lumen.music.subtitle':
+    'Eskatu album bat, eta zure musika-liburutegian agertuko da.',
+  'lumen.music.title': 'Musika',
+  'lumen.music.oneSong': 'Abesti 1',
+  'lumen.music.playCount': '{count} erreprodukzio',
+  'lumen.music.playCount.zero': '{count} entzunaldi',
+  'lumen.music.playCount.one': '{count} entzunaldi',
+  'lumen.music.playCount.two': '{count} entzunaldi',
+  'lumen.music.playCount.few': '{count} entzunaldi',
+  'lumen.music.playCount.many': '{count} entzunaldi',
+  'lumen.music.playCount.other': '{count} entzunaldi',
+  'lumen.music.trackCountMany': '{count} pista',
+  'lumen.music.trackCountOne': '{count} pista',
+  'lumen.music.trackRequests': 'Pista-eskaerak',
+  'lumen.music.tracks': 'Pistak',
+  'lumen.music.useArtistText': 'Erabili artistaren testua',
+  'lumen.music.viewDiscography': 'Ikusi diskografia',
+  'lumen.music.viewArtists': 'Ikusi artistak',
+  'lumen.music.albumArtist': 'Albumaren artista',
+  'lumen.music.trackArtist': 'Pistaren artista',
+  'lumen.myMedia.catalogMatches': 'katalogoko bat-etortzeak',
+  'lumen.myMedia.couldNotLoad': 'Ezin izan da kargatu: {what}',
+  'lumen.myMedia.enableWrites':
+    'Jarraipena Nire edukia ataletik eguneratu nahi duzu?',
+  'lumen.myMedia.enableWritesLink':
+    'Baimendu aldaketak Lotutako kontuak atalean',
+  'lumen.myMedia.invalidAccounts': 'Lotutako kontuen erantzuna baliogabea da.',
+  'lumen.myMedia.invalidLibrary': 'Liburutegiaren erantzuna baliogabea da.',
+  'lumen.myMedia.manageAccounts': 'Kudeatu lotutako kontuak',
+  'lumen.myMedia.noLibraries':
+    'Ez dago multimedia-zerbitzariko liburutegirik eskuragarri.',
+  'lumen.myMedia.noSource':
+    'Lotu multimedia-zerbitzari bat edo jarraipen-kontu bat zure liburutegia arakatzeko.',
+  'lumen.myMedia.pages': 'Liburutegiko orriak',
+  'lumen.myMedia.scan': 'Eskaneatu liburutegia',
+  'lumen.myMedia.scanFailed':
+    'Ezin izan da liburutegia eskaneatu. Saiatu berriro.',
+  'lumen.myMedia.scanInvalidNext':
+    'Liburutegia eskaneatzean, hurrengo orri baliogabe bat jaso da.',
+  'lumen.myMedia.tracking.cancel': 'Utzi',
+  'lumen.myMedia.tracking.confirmBody':
+    '{title} edukiaren ikuste-egoera eguneratu nahi duzu jarraipen-kontuan?',
+  'lumen.myMedia.tracking.confirmFailed':
+    'Ezin izan da jarraipenaren eguneraketa berretsi. Egiaztatu kontua berriro saiatu aurretik.',
+  'lumen.myMedia.tracking.episode': 'Jarraipeneko atala',
+  'lumen.myMedia.tracking.episodeConfirmBody':
+    'Kendu ikusitakoaren marka? {title} — {season}. denboraldia, {episode}. atala',
+  'lumen.myMedia.tracking.episodeConfirmTitle':
+    'Markatu atala ikusi gabe gisa?',
+  'lumen.myMedia.tracking.episodesWatched': 'Ikusitako atalak',
+  'lumen.myMedia.tracking.individualEpisodes': 'Jarraitu atalak banan-banan',
+  'lumen.myMedia.tracking.invalidEpisodes': 'Atalen erantzuna baliogabea da.',
+  'lumen.myMedia.tracking.invalidSeasons':
+    'Denboraldien erantzuna baliogabea da.',
+  'lumen.myMedia.tracking.invalidStatus':
+    'Hornitzaileak ikuspen-egoerari buruz emandako erantzuna baliogabea da.',
+  'lumen.myMedia.tracking.loadingEpisodes': 'Atalak kargatzen…',
+  'lumen.myMedia.tracking.loadingSeasons': 'Denboraldiak kargatzen…',
+  'lumen.myMedia.tracking.loadingStatus':
+    'Atalaren ikuspen-egoera hornitzailetik kargatzen…',
+  'lumen.myMedia.tracking.markEpisodeUnwatched':
+    'Markatu atala ikusi gabe gisa',
+  'lumen.myMedia.tracking.markEpisodeWatched': 'Markatu atala ikusita gisa',
+  'lumen.myMedia.tracking.markUnwatched': 'Markatu ikusi gabe gisa',
+  'lumen.myMedia.tracking.markWatched': 'Markatu ikusita gisa',
+  'lumen.myMedia.tracking.noEpisodes': 'Ez dago atalik eskuragarri.',
+  'lumen.myMedia.tracking.noSeasons': 'Ez dago denboraldirik eskuragarri.',
+  'lumen.myMedia.tracking.notConfirmed':
+    'Hornitzaileak ez du eguneraketa berretsi. Egiaztatu zure kontua berriro saiatu aurretik.',
+  'lumen.myMedia.tracking.pending':
+    'Hornitzailea eguneraketa prozesatzen ari da oraindik. Egiaztatu zure kontua berriro saiatu aurretik.',
+  'lumen.myMedia.tracking.providerEpisodeStatus':
+    'atalaren ikuspen-egoera hornitzailean',
+  'lumen.myMedia.tracking.rating': 'Balorazioa (0–10)',
+  'lumen.myMedia.tracking.rejected':
+    'Jarraipenaren eguneraketa baztertu egin da.',
+  'lumen.myMedia.tracking.saveProgress': 'Gorde aurrerapena',
+  'lumen.myMedia.tracking.saveRating': 'Gorde balorazioa',
+  'lumen.myMedia.tracking.season': 'Jarraipeneko denboraldia',
+  'lumen.myMedia.tracking.seasonEpisodes': 'denboraldiko atalak',
+  'lumen.myMedia.tracking.seriesSeasons': 'telesaileko denboraldiak',
+  'lumen.myMedia.tracking.unavailable': 'Ikuspen-egoera ez dago eskuragarri.',
+  'lumen.myMedia.tracking.unwatched': 'Ikusi gabe hornitzailean.',
+  'lumen.myMedia.tracking.unwatchedConfirmTitle': 'Ikusi gabe gisa markatu?',
+  'lumen.myMedia.tracking.update': 'Eguneratu jarraipena',
+  'lumen.myMedia.tracking.updated': 'Jarraipena eguneratu da hornitzailean.',
+  'lumen.myMedia.tracking.watched': 'Ikusita hornitzailean.',
+  'lumen.myMedia.tracking.watchedConfirmTitle': 'Ikusita gisa markatu?',
+  'lumen.myMedia.yourLibrary': 'zure liburutegia',
+  'lumen.nav.administration': 'Administrazioa',
+  'lumen.nav.comicsManga': 'Komikiak eta manga',
+  'lumen.nav.games': 'Jokoak',
+  'lumen.manageVideo.open': 'Kudeatu',
+  'lumen.manageVideo.title': 'Kudeatu {title}',
+  'lumen.manageVideo.notAvailable': 'Ez dago eskuragarri',
+  'lumen.manageVideo.mediaFormat': 'Edukia eta formatua',
+  'lumen.manageVideo.movie': 'Filma',
+  'lumen.manageVideo.series': 'Telesaila',
+  'lumen.manageVideo.releaseDate': 'Estreinaldi-data',
+  'lumen.manageVideo.runtime': 'Iraupena',
+  'lumen.manageVideo.genres': 'Generoak',
+  'lumen.manageVideo.director': 'Zuzendaria',
+  'lumen.manageVideo.creator': 'Sortzailea',
+  'lumen.manageVideo.studio': 'Estudioa',
+  'lumen.manageVideo.network': 'Telebista-katea',
+  'lumen.manageVideo.titleDetails': 'Tituluaren xehetasunak',
+  'lumen.manageVideo.pending': 'Eskatuta',
+  'lumen.manageVideo.processing': 'Prozesatzen',
+  'lumen.manageVideo.partial': 'Zati bat eskuragarri',
+  'lumen.manageVideo.available': 'Eskuragarri',
+  'lumen.manageVideo.blocklisted': 'Blokeo-zerrendan',
+  'lumen.manageVideo.unknown': 'Ezezaguna',
+  'lumen.manageVideo.waitingApproval': 'Onarpenaren zain',
+  'lumen.manageVideo.approved': 'Onartuta',
+  'lumen.manageVideo.declined': 'Baztertuta',
+  'lumen.manageVideo.failed': 'Huts egin du',
+  'lumen.manageVideo.completed': 'Osatuta',
+  'lumen.manageVideo.availability': 'Eskuragarritasuna',
+  'lumen.manageVideo.requests': 'Eskaerak',
+  'lumen.manageVideo.noRequests': 'Ez dago titulu honi lotutako eskaerarik.',
+  'lumen.manageVideo.unknownUser': 'Erabiltzaile ezezaguna',
+  'lumen.manageVideo.openRequests': 'Ireki titulu honen eskaerak',
+  'lumen.manageVideo.downloads': 'Deskargak',
+  'lumen.manageVideo.episodeDownloadTitle':
+    '{title}: {seasonNumber}. denboraldia, {episodeNumber}. atala',
+  'lumen.manageVideo.services': 'Zerbitzuak',
+  'lumen.manageVideo.openService': 'Ireki {service} zerbitzuan',
+  'lumen.manageVideo.library': 'Egiaztatutako mediateka',
+  'lumen.manageVideo.libraryFailed':
+    'Ezin izan dira mediatekako zerbitzu guztiak egiaztatu.',
+  'lumen.manageVideo.libraryLoading':
+    'Konfiguratutako mediateka-zerbitzuak egiaztatzen…',
+  'lumen.manageVideo.retry': 'Saiatu berriro',
+  'lumen.manageVideo.copyCount': 'Mediatekan egiaztatutako {count} kopia',
+  'lumen.manageVideo.noCopies':
+    'Ez da egiaztatutako kopiarik aurkitu mediatekan.',
+  'lumen.manageVideo.deleteFromLibrary': 'Ezabatu mediatekatik',
+  'lumen.manageVideo.clearStale':
+    'Garbitu {quality} kalitatearen eskuragarritasun zaharkitua',
+  'lumen.manageVideo.confirmRemoveTitle': 'Mediatekatik ezabatu?',
+  'lumen.manageVideo.confirmRemoveBody':
+    'Behean zerrendatutako egiaztatutako kopiak eta haien fitxategiak behin betiko ezabatuko dira. Ekintza hau ezin da desegin.',
+  'lumen.manageVideo.confirmClearTitle': 'Eskuragarritasun zaharkitua garbitu?',
+  'lumen.manageVideo.confirmClearBody':
+    'Zaharkituta dagoela egiaztatu den eskuragarritasun-egoera baino ez da berrezarriko. Ez da multimedia-fitxategirik edo eskaerarik ezabatuko.',
+  'lumen.manageVideo.clearQuality':
+    '{title} tituluaren {quality} kalitateko eskuragarritasuna garbitu?',
+  'lumen.manageVideo.delete': 'Ezabatu egiaztatutako kopiak',
+  'lumen.manageVideo.clear': 'Garbitu eskuragarritasuna',
+  'lumen.manageVideo.cancel': 'Utzi',
+  'lumen.manageVideo.working': 'Prozesatzen…',
+  'lumen.manageVideo.planChanged':
+    'Liburutegiaren egoera aldatu egin da egiaztatu zenetik. Freskatu plana eta berrikusi.',
+  'lumen.manageVideo.actionFailed':
+    'Ekintzak huts egin du. Freskatu liburutegiaren plana eta saiatu berriro.',
+  'lumen.manageVideo.deleteRequest': 'Ezabatu eskaera',
+  'lumen.manageVideo.deleteRequestAction': 'Ezabatu #{id} eskaera',
+  'lumen.manageVideo.confirmDeleteRequestTitle': 'Eskaera ezabatu?',
+  'lumen.manageVideo.confirmDeleteRequestBody':
+    'Hautatutako eskaera eta haren historia ezabatuko dira, eta edukia eskuratzeko abian diren lanak bertan behera gera daitezke. Ekintza hau ezin da desegin.',
+  'lumen.manageVideo.deleteRequestFailed':
+    'Ezin izan da eskaera ezabatu. Freskatu eta saiatu berriro.',
+  'lumen.manageVideo.playbackHistory': 'Erreprodukzio-historia',
+  'lumen.manageVideo.past7Days': 'Azken 7 egunak',
+  'lumen.manageVideo.past30Days': 'Azken 30 egunak',
+  'lumen.manageVideo.allTime': 'Denbora guztia',
+  'lumen.manageVideo.playCount': '{count} erreprodukzio',
+  'lumen.manageVideo.playCount.zero': '{count} erreprodukzio',
+  'lumen.manageVideo.playCount.one': '{count} erreprodukzio',
+  'lumen.manageVideo.playCount.two': '{count} erreprodukzio',
+  'lumen.manageVideo.playCount.few': '{count} erreprodukzio',
+  'lumen.manageVideo.playCount.many': '{count} erreprodukzio',
+  'lumen.manageVideo.playCount.other': '{count} erreprodukzio',
+  'lumen.manageVideo.playedBy': 'Nork erreproduzitu du',
+  'lumen.manageVideo.playbackHours': '{hours} erreprodukzio-ordu',
+  'lumen.manageVideo.jellystatActivity': 'Jellystat-eko ikustaldiak',
+  'lumen.manageVideo.openTautulli': 'Ireki Tautullin',
+  'lumen.manageVideo.close': 'Itxi',
+  'lumen.manageVideo.blocklist': 'Blokeo-zerrenda',
+  'lumen.manageVideo.issues': 'Intzidentziak',
+  'lumen.manageVideo.noIssues': 'Titulu honek ez du intzidentziarik.',
+  'lumen.manageVideo.openIssue': 'Irekita',
+  'lumen.manageVideo.resolved': 'Konponduta',
+  'lumen.manageVideo.issueLink': '#{id} intzidentzia · {status}',
+  'lumen.manageVideo.closeIssues': 'Itxi intzidentzia irekiak',
+  'lumen.manageVideo.deleteIssues': 'Ezabatu intzidentzia guztiak',
+  'lumen.manageVideo.closeIssuesConfirm': 'Intzidentzia irekiak itxi?',
+  'lumen.manageVideo.deleteIssuesConfirm': 'Intzidentzia guztiak ezabatu?',
+  'lumen.manageVideo.closeIssuesBody':
+    'Titulu honen intzidentzia irekiak konpondutzat joko dira, eta haien historia gordeko da.',
+  'lumen.manageVideo.deleteIssuesBody':
+    'Titulu honen intzidentzia eta iruzkin guztiak behin betiko ezabatuko dira.',
+  'lumen.manageVideo.issueActionFailed':
+    'Baliteke intzidentzia batzuk dagoeneko aldatu izana. Freskatu tituluaren orria eta berrikusi geratzen diren intzidentziak.',
+  'lumen.manageVideo.issuesClosed':
+    'Intzidentzia irekiak konpondutzat jo dira.',
+  'lumen.manageVideo.issuesDeleted': 'Intzidentzia guztiak ezabatu dira.',
+  'lumen.nav.lumenSettings': 'Kideen esperientzia',
+  'lumen.nav.more': 'Gehiago',
+  'lumen.nav.pendingRequests': 'Eskaerak zain: {count}',
+  'lumen.nav.openIssues': 'Arazo irekiak: {count}',
+  'lumen.nav.unreadFollowUpdates': 'Irakurri gabeko berriak: {count}',
+  'lumen.nav.aboutVersionStatus': 'SeerrNGri buruz: {status}',
+  'lumen.nav.stableBuild': 'SeerrNG egonkorra',
+  'lumen.nav.mainBuild': 'SeerrNG nagusia',
+  'lumen.nav.localBuild': 'Konpilazio lokala',
+  'lumen.nav.updateAvailable': 'Eguneraketa eskuragarri',
+  'lumen.nav.versionCheckUnavailable':
+    'Ezin da egiaztatu eguneraketarik dagoen',
+  'lumen.nav.versionOutOfDate': 'Eguneratu gabe',
+  'lumen.nav.oneCommitBehind': 'Commit 1 atzetik',
+  'lumen.nav.commitsBehind': '{count} commit atzetik',
+  'lumen.nav.seerrAdministration': 'Administrazioa',
+  'lumen.nav.signedIn': 'Saioa hasita',
+  'lumen.notifications.accountSettings': 'Kontuaren ezarpenak',
+  'lumen.notifications.addPublicKey':
+    'Gehitu gako publiko bat jakinarazpen-mezuak zifratzeko.',
+  'lumen.notifications.allowBrowserNotifications':
+    'Baimendu jakinarazpenak arakatzailean gailu hau erregistratzeko.',
+  'lumen.notifications.browserDeviceName': 'Arakatzaile-gailua',
+  'lumen.notifications.browserDeviceRemoved': 'Arakatzaile-gailua kendu da.',
+  'lumen.notifications.browserPushDisabled':
+    'Arakatzailea push jakinarazpenetarako erregistratzeko aukera desgaituta dago. Begiratu jakinarazpenen hobespenak.',
+  'lumen.notifications.browserRegisterFailure':
+    'Ezin izan da arakatzaile hau erregistratu. Saiatu berriro.',
+  'lumen.notifications.browserRegistered':
+    'Arakatzaile hau erregistratuta dago.',
+  'lumen.notifications.browserRegistrationRequirements':
+    'Erregistratzeko, arakatzaile bateragarri bat eta konexio segurua behar dira.',
+  'lumen.notifications.browserRemoveFailure':
+    'Ezin izan da arakatzaile-gailua kendu. Saiatu berriro.',
+  'lumen.notifications.chooseEvents':
+    'Aukeratu zein gertaerak bidaliko dituzten jakinarazpenak.',
+  'lumen.notifications.confirmPublicKeyFailure':
+    'Ezin izan da gordetako gakoa berretsi. Kargatu berriro ezarpenak eta saiatu berriro.',
+  'lumen.notifications.confirmRemoveKey': 'Berretsi gakoa kentzea',
+  'lumen.notifications.confirmRemovePublicKey':
+    'Gakoa kendu eta jakinarazpenen OpenPGP zifratzea desgaitu nahi duzu?',
+  'lumen.notifications.disableThisBrowser': 'Desgaitu arakatzaile hau',
+  'lumen.notifications.discordIdLimit':
+    'Sartu baliozko hamar Discord erabiltzaile-ID gehienez, lerro bakoitzean bat.',
+  'lumen.notifications.discordIdRequired':
+    'Sartu gutxienez Discord erabiltzaile-ID bat aipamenak jasotzeko.',
+  'lumen.notifications.discordIdTip':
+    'Sartu erabiltzaile-ID bat lerro bakoitzean. Zerbitzariak erabakitzen du zein gertaerak bidal ditzaketen aipamenak.',
+  'lumen.notifications.emailDisabled':
+    'Posta bidezko jakinarazpenak desgaituta daude zerbitzari honetan.',
+  'lumen.notifications.keepKey': 'Mantendu gakoa',
+  'lumen.notifications.keepPushbulletToken':
+    'Sarbide-token bat konfiguratuta dago. Hura mantentzeko, utzi token berriaren eremua hutsik.',
+  'lumen.notifications.keepPushoverCredentials':
+    'Utzi kredentzialen eremuak hutsik lehendik konfiguratutakoak mantentzeko.',
+  'lumen.notifications.loadFailure':
+    'Ezin izan dira jakinarazpenen ezarpenak kargatu.',
+  'lumen.notifications.loading': 'Jakinarazpenen ezarpenak kargatzen…',
+  'lumen.notifications.loadingBrowserDevices': 'Arakatzaile-gailuak kargatzen…',
+  'lumen.notifications.openBot': 'Ireki @{bot}',
+  'lumen.notifications.optionalForumTopic': 'Aukerakoa foroetako gaietarako.',
+  'lumen.notifications.publicKeyConfigured':
+    'Gako publiko bat konfiguratuta dago posta bidezko jakinarazpenetarako.',
+  'lumen.notifications.publicKeyRemoved': 'Gako publikoa kendu da.',
+  'lumen.notifications.publicKeySaveFailure':
+    'Ezin izan da gako publikoa gorde. Saiatu berriro.',
+  'lumen.notifications.publicKeySaved': 'Gako publikoa gorde da.',
+  'lumen.notifications.pushoverSounds': 'Pushover soinuak',
+  'lumen.notifications.registerThisBrowser': 'Erregistratu arakatzaile hau',
+  'lumen.notifications.registeredAt': 'Erregistro-data: {date}',
+  'lumen.notifications.removeBrowserBody':
+    '{device} gailuak ez du aurrerantzean SeerrNGren push jakinarazpenik jasoko.',
+  'lumen.notifications.removeBrowserTitle':
+    'Arakatzaile-gailu hau kendu nahi duzu?',
+  'lumen.notifications.removePublicKey': 'Kendu gako publikoa',
+  'lumen.notifications.removePushbulletToken':
+    'Kendu tokena eta desgaitu Pushbullet gertaerak',
+  'lumen.notifications.removePushoverCredentials':
+    'Kendu kredentzialak eta desgaitu Pushover gertaerak',
+  'lumen.notifications.replacementAccessToken': 'Sarbide-token berria',
+  'lumen.notifications.replacementApplicationToken': 'Ordezko aplikazio-tokena',
+  'lumen.notifications.replacementPublicKey': 'Ordezko OpenPGP gako publikoa',
+  'lumen.notifications.replacementUserKey':
+    'Ordezko erabiltzaile- edo talde-gakoa',
+  'lumen.notifications.saveDiscord': 'Gorde Discord-en ezarpenak',
+  'lumen.notifications.savePreferences': 'Gorde {label} hobespenak',
+  'lumen.notifications.savePublicKey': 'Gorde gako publikoa',
+  'lumen.notifications.savePushbullet': 'Gorde Pushbullet-en ezarpenak',
+  'lumen.notifications.savePushover': 'Gorde Pushover-en ezarpenak',
+  'lumen.notifications.saveTelegram': 'Gorde Telegram-en ezarpenak',
+  'lumen.notifications.saving': 'Gordetzen…',
+  'lumen.notifications.telegramEvents':
+    'Aukeratu Telegram-era bidali nahi dituzun gertaerak.',
+  'lumen.notifications.telegramStartChat':
+    'Jakinarazpenak gaitu aurretik, hasi elkarrizketa bat konfiguratutako Telegram botarekin.',
+  'lumen.notifications.thisBrowser': 'Arakatzaile hau',
+  'lumen.notifications.validationPushoverCredentials':
+    'Pushover-eko gertaerak gaitzeko, sartu 30 karaktereko aplikazio-tokena eta erabiltzaile- edo talde-gakoa.',
+  'lumen.override.cancel': 'Utzi',
+  'lumen.override.choice.languageProfileId': 'Hizkuntza-profila',
+  'lumen.override.choice.profileId': 'Kalitate-profila',
+  'lumen.override.choice.rootFolder': 'Erroko karpeta',
+  'lumen.override.chooseAddRemove': 'Aukeratu gehitu edo kendu',
+  'lumen.override.chooseService': 'Aukeratu zerbitzu bat',
+  'lumen.override.conditionHelp':
+    'Betetako baldintza guztiak bete behar dira. Erabili komak balio bat baino gehiago sartzeko.',
+  'lumen.override.delete': 'Ezabatu araua',
+  'lumen.override.deleteBody':
+    'Aurrerantzean, arau hau ez da eskaeretan erabiliko.',
+  'lumen.override.deleteFailed':
+    'Ezin izan da eskaerak gainidazteko araua ezabatu.',
+  'lumen.override.deleteConfirmFailure':
+    'Zerbitzariak ez du baieztatu araua ezabatu denik. Utzi elkarrizketa-koadro hau irekita eta saiatu berriro.',
+  'lumen.override.deleteTitle': 'Ezabatu gainidazteko araua',
+  'lumen.override.destinationChoices': 'helburuko aukerak',
+  'lumen.override.destinationLoadError':
+    'Ezin izan dira helburuko aukerak kargatu',
+  'lumen.override.edit': 'Editatu araua',
+  'lumen.override.editRuleId': 'Editatu {id} araua',
+  'lumen.override.empty':
+    'Ez dago eskaerak gainidazteko araurik konfiguratuta.',
+  'lumen.override.field.genre': 'Generoak',
+  'lumen.override.field.keywords': 'Gako-hitzak',
+  'lumen.override.field.language': 'Hizkuntzak',
+  'lumen.override.field.languageProfileId': 'Hizkuntza-profilaren IDa',
+  'lumen.override.field.productionCountries': 'Ekoizpen-herrialdeak',
+  'lumen.override.field.profileId': 'Kalitate-profilaren IDa',
+  'lumen.override.field.rootFolder': 'Erroko karpeta',
+  'lumen.override.field.tags': 'Etiketen IDak',
+  'lumen.override.field.users': 'Erabiltzaileen IDak',
+  'lumen.override.findConditions': 'Bilatu baldintzak izenaren arabera',
+  'lumen.override.findKeywords': 'Bilatu gako-hitzak',
+  'lumen.override.findUsers': 'Bilatu erabiltzaileak',
+  'lumen.override.genre': 'Generoa',
+  'lumen.override.language': 'Hizkuntza',
+  'lumen.override.languageCodes': 'Hizkuntza-kodeak',
+  'lumen.override.loading': 'Eskaeren ezarpenak gainidazteko arauak kargatzen…',
+  'lumen.override.lookupLoadError': 'Ezin izan da kargatu: {what}',
+  'lumen.override.newRule': 'Gainidazteko arau berria',
+  'lumen.override.previousService': 'Aurretik hautatutako zerbitzua',
+  'lumen.override.productionCountries': 'ekoizpen-herrialdeak',
+  'lumen.override.productionCountry': 'Ekoizpen-herrialdea',
+  'lumen.override.productionCountryCodes': 'Ekoizpen-herrialdeen kodeak',
+  'lumen.override.requiredConditionSetting':
+    'Sartu gutxienez baldintza bat eta gainidatzi beharreko ezarpen bat.',
+  'lumen.override.retry': 'Saiatu berriro',
+  'lumen.override.ruleTitle': '{service} · {id} araua',
+  'lumen.override.rules': 'eskaeren ezarpenak gainidazteko arauak',
+  'lumen.override.rulesLoadError':
+    'Ezin izan dira kargatu eskaeren ezarpenak gainidazteko arauak',
+  'lumen.override.saveFailed':
+    'Ezin izan da gorde eskaeren ezarpenak gainidazteko araua.',
+  'lumen.override.saveConfirmFailure':
+    'Zerbitzariak ez du baieztatu araua gorde denik. Utzi inprimaki hau irekita eta saiatu berriro.',
+  'lumen.override.saveRule': 'Gorde araua',
+  'lumen.override.savedValue': 'Gordetako balioa ({value})',
+  'lumen.override.searchKeywords': 'Bilatu gako-hitzak',
+  'lumen.override.searchUsers': 'Bilatu erabiltzaileak',
+  'lumen.override.selected': 'hautatuta',
+  'lumen.override.service': 'Zerbitzua',
+  'lumen.override.service.lidarr': 'Lidarr',
+  'lumen.override.service.radarr': 'Radarr',
+  'lumen.override.service.readarr': 'Bookshelf',
+  'lumen.override.service.sonarr': 'Sonarr',
+  'lumen.override.serviceDefault': 'Erabili zerbitzuaren balio lehenetsia',
+  'lumen.override.serviceLoadError':
+    'Ezin izan dira kargatu {service} motako zerbitzuak',
+  'lumen.override.serviceNames': '{service} motako zerbitzuen izenak',
+  'lumen.override.serviceTags': 'Zerbitzuaren etiketak',
+  'lumen.override.services': '{service} motako zerbitzuak',
+  'lumen.override.title': 'Eskaeren ezarpenak gainidazteko arauak',
+  'lumen.override.tmdbGenreIds': 'TMDBko generoen IDak',
+  'lumen.override.tmdbKeywordIds': 'TMDBko gako-hitzen IDak',
+  'lumen.override.user': 'Erabiltzailea',
+  'lumen.permission.manageSettings': 'Kudeatu ezarpenak',
+  'lumen.permission.vote': 'Bozkatu',
+  'lumen.playlist.backToMusic': 'Itzuli musikara',
+  'lumen.playlist.connect': 'Konektatu Spotify',
+  'lumen.playlist.connectFailure': 'Ezin izan da Spotify konektatu.',
+  'lumen.playlist.connected': 'Spotify konektatu da.',
+  'lumen.playlist.disconnect': 'Deskonektatu Spotify',
+  'lumen.playlist.disconnectFailure': 'Ezin izan da Spotify deskonektatu.',
+  'lumen.playlist.disconnected': 'Spotify deskonektatu da.',
+  'lumen.playlist.match.ambiguous': 'Zalantzazko bat-etortzea',
+  'lumen.playlist.match.matched': 'Bat dator',
+  'lumen.playlist.match.unmatched': 'Ez dator bat',
+  'lumen.playlist.noMatches': 'Ez dago berrikusteko bat-etortzerik.',
+  'lumen.playlist.preview': 'Ikusi bat-etortzeen aurrebista',
+  'lumen.playlist.reconnect': 'Konektatu berriro Spotify',
+  'lumen.playlist.requestAlbum': 'Eskatu albuma',
+  'lumen.playlist.requestFailure': 'Ezin izan da eskaera bidali.',
+  'lumen.playlist.requestSelected': 'Eskatu hautatutakoak ({count})',
+  'lumen.playlist.requestTrack': 'Eskatu pista',
+  'lumen.playlist.requested': 'Eskatuta',
+  'lumen.playlist.resolveFailure':
+    'Ezin izan da erreprodukzio-zerrenda identifikatu.',
+  'lumen.playlist.sourceCount':
+    '{count} pista jatorrizko erreprodukzio-zerrendan',
+  'lumen.playlist.title': 'Inportatu erreprodukzio-zerrenda',
+  'lumen.playlist.trackRequests': 'Pista-eskaerak',
+  'lumen.playlist.urlLabel':
+    'Spotify edo YouTubeko erreprodukzio-zerrendaren URLa',
+  'lumen.providerDiscovery.accessHelp':
+    'Egiaztatu hornitzaile hau gaituta eta zure kontuari lotuta dagoela.',
+  'lumen.providerDiscovery.discover': 'Ezagutu',
+  'lumen.providerDiscovery.exploreFranchise': 'Arakatu frankizia',
+  'lumen.providerDiscovery.feed': 'Hornitzailearen jarioa',
+  'lumen.providerDiscovery.feed.anilistLibrary': 'AniList-eko liburutegia',
+  'lumen.providerDiscovery.feed.anilistNextSeason':
+    'AniList: hurrengo denboraldia',
+  'lumen.providerDiscovery.feed.anilistPopular': 'AniList: ezagunenak',
+  'lumen.providerDiscovery.feed.anilistTop': 'AniList: balorazio onenekoak',
+  'lumen.providerDiscovery.feed.anilistTrending': 'AniList: puri-purian',
+  'lumen.providerDiscovery.feed.mdblistPublicList':
+    'MDBList-eko zerrenda publikoa',
+  'lumen.providerDiscovery.feed.traktHistory': 'Trakt-eko historia',
+  'lumen.providerDiscovery.feed.traktMovieRecommendations':
+    'Trakt-en film-gomendioak',
+  'lumen.providerDiscovery.feed.traktSeriesRecommendations':
+    'Trakt-en telesail-gomendioak',
+  'lumen.providerDiscovery.feed.traktWatchlist': 'Trakt-en ikustekoen zerrenda',
+  'lumen.providerDiscovery.linkedAccounts': 'Lotutako kontuak',
+  'lumen.providerDiscovery.listReference': 'MDBList-en erreferentzia',
+  'lumen.providerDiscovery.loading': 'Jarioa kargatzen…',
+  'lumen.providerDiscovery.match.curated': 'Eskuz hautatutako parekatzea',
+  'lumen.providerDiscovery.match.externalId':
+    'Katalogoko IDaren bidez parekatuta',
+  'lumen.providerDiscovery.match.personal': 'Parekatze pertsonala',
+  'lumen.providerDiscovery.movie': 'Filma',
+  'lumen.providerDiscovery.nextPage': 'Hurrengo orria',
+  'lumen.providerDiscovery.noCatalogueMatch': 'Ez dago parekorik katalogoan',
+  'lumen.providerDiscovery.noStableId':
+    'Titulu honek ez du hornitzailearen ID egonkorrik parekatzea gordetzeko.',
+  'lumen.providerDiscovery.noTitles': 'Ez dago titulurik orri honetan.',
+  'lumen.providerDiscovery.noUnmatchedTitles':
+    'Ez dago parekatu gabeko titulurik orri honetan.',
+  'lumen.providerDiscovery.openList': 'Ireki zerrenda',
+  'lumen.providerDiscovery.pageNumber': '{page}. orria',
+  'lumen.providerDiscovery.pages': 'Hornitzailearen jarioaren orriak',
+  'lumen.providerDiscovery.previousPage': 'Aurreko orria',
+  'lumen.providerDiscovery.reconnectProvider': 'Konektatu berriro hornitzailea',
+  'lumen.providerDiscovery.retryCountdown':
+    'Saiatu berriro {seconds} segundo barru.',
+  'lumen.providerDiscovery.series': 'Telesailak',
+  'lumen.providerDiscovery.title': 'Arakatu hornitzailea',
+  'lumen.providerDiscovery.unmatchedMany':
+    'Parekatu gabeko {count} titulu orri honetan',
+  'lumen.providerDiscovery.unmatchedOne':
+    'Parekatu gabeko titulu {count} orri honetan',
+  'lumen.providerDiscovery.unmatchedOnly': 'Parekatu gabekoak soilik',
+  'lumen.providerDiscovery.what': 'hornitzailearen jarioa',
+  'lumen.providerFailure.reconnect': 'Konektatu berriro hornitzailea',
+  'lumen.providerFailure.retryCountdown':
+    'Saiatu berriro {seconds} segundo barru.',
+  'lumen.recordings.active': 'Aktiboak',
+  'lumen.recordings.allStatuses': 'Egoera guztiak',
+  'lumen.recordings.checking': 'Zuzeneko telebista egiaztatzen…',
+  'lumen.recordings.countSummary':
+    '{completed} grabatuta · {failed} huts eginda',
+  'lumen.recordings.emptyView': 'Ez dago grabaziorik ikuspegi honetan.',
+  'lumen.recordings.followUpdateFailed':
+    'Ezin izan da taldearen jarraipena eguneratu.',
+  'lumen.recordings.keep': 'Jarraitu grabatzen',
+  'lumen.recordings.liveTvStatus': 'Zuzeneko telebistaren egoera',
+  'lumen.recordings.loading': 'Grabazioak kargatzen…',
+  'lumen.recordings.statusLoadError':
+    'Ezin izan da zuzeneko telebistaren egoera kargatu.',
+  'lumen.recordings.loadingSchedules': 'Taldeen egutegiak kargatzen…',
+  'lumen.recordings.loadingTeams': 'Jarraitzen dituzun taldeak kargatzen…',
+  'lumen.recordings.maxFollowedTeams': 'Gehienez 20 talde jarrai ditzakezu.',
+  'lumen.recordings.refresh': 'Freskatu grabazioak',
+  'lumen.recordings.scope': 'Esparrua',
+  'lumen.recordings.statusFilter': 'Egoeraren araberako iragazkia',
+  'lumen.recordings.teamSchedules': 'taldeen egutegiak',
+  'lumen.recordings.updated': 'Grabazioa eguneratu da.',
+  'lumen.relatedVideo.backToDetails': 'Itzuli xehetasunetara',
+  'lumen.relatedVideo.empty': 'Ez da titulurik aurkitu',
+  'lumen.relatedVideo.recommendations': 'Gomendioak',
+  'lumen.relatedVideo.similarMovies': 'Antzeko filmak',
+  'lumen.relatedVideo.similarSeries': 'Antzeko telesailak',
+  'lumen.relatedVideo.what': 'erlazionatutako tituluak',
+  'lumen.requestHistory.attempt': '{count}. saiakera',
+  'lumen.requestHistory.audiobook': 'Audioliburua',
+  'lumen.requestHistory.changeRequest': 'Aldatu',
+  'lumen.requestHistory.currentStatus': 'Uneko egoera: {status}',
+  'lumen.requestHistory.downloadedSize':
+    '{complete} deskargatuta, guztira {total}',
+  'lumen.requestHistory.ebook': 'Liburu elektronikoa',
+  'lumen.requestHistory.episodes': 'Atalak: {episodes}',
+  'lumen.requestHistory.estimatedCompletion': 'Amaitzeko aurreikusitako ordua',
+  'lumen.requestHistory.findDownloadFiles': 'Bilatu deskargatutako fitxategiak',
+  'lumen.requestHistory.importPending': 'inportatzeko zain',
+  'lumen.requestHistory.invalid':
+    'Eskaeren historiaren erantzuna ez da baliozkoa.',
+  'lumen.requestHistory.item': 'eskaeren historia',
+  'lumen.requestHistory.loading': 'Eskaeren historia kargatzen…',
+  'lumen.requestHistory.mediaRemoveFailed':
+    'Ezin izan da kudeatutako kopia kendu.',
+  'lumen.requestHistory.mediaRemoved':
+    'Kudeatutako kopia kendu da. Eskaeren historia mantendu da.',
+  'lumen.requestHistory.nextAttempt': 'Hurrengo saiakera',
+  'lumen.requestHistory.noHistory':
+    'Ez da eskaera honen historiarik erregistratu.',
+  'lumen.requestHistory.ofAttempts': '{count}(e)tik',
+  'lumen.requestHistory.openTitle': 'Ireki titulua',
+  'lumen.requestHistory.overQuota': 'Kuota gaindituta',
+  'lumen.requestHistory.refresh': 'Eguneratu egoera',
+  'lumen.requestHistory.removeManagedCopy': 'Kendu zerbitzutik',
+  'lumen.requestHistory.removeRequest': 'Kendu',
+  'lumen.requestHistory.requestNumber': '#{id} eskaera',
+  'lumen.requestHistory.requestedSeasons': 'Eskatutako denboraldiak',
+  'lumen.requestHistory.showingLatest':
+    'Guztira {total} gertaera daude; azken {shown} erakusten dira.',
+  'lumen.requestHistory.unknown': 'Ezezaguna',
+  'lumen.requestHistory.unknownTitle': 'elementu hau',
+  'lumen.requestLimits.adult': 'Helduentzako edukia',
+  'lumen.requestLimits.book': 'Liburuak',
+  'lumen.requestLimits.comic': 'Komikiak',
+  'lumen.requestLimits.loadError': 'Ezin izan dira eskaeren mugak kargatu',
+  'lumen.requestLimits.loading': 'Eskaeren mugak kargatzen…',
+  'lumen.requestLimits.lower': 'eskaeren mugak',
+  'lumen.requestLimits.magazine': 'Aldizkariak',
+  'lumen.requestLimits.movie': 'Filmak',
+  'lumen.requestLimits.music': 'Musika',
+  'lumen.requestLimits.noLimit': 'Mugarik gabe',
+  'lumen.requestLimits.period': '{count} egunetik behin',
+  'lumen.requestLimits.remaining': '{count} eskaeratik geratzen dira',
+  'lumen.requestLimits.software': 'Softwarea',
+  'lumen.requestLimits.title': 'Eskaeren mugak',
+  'lumen.requestLimits.tv': 'Denboraldiak',
+  'lumen.requestMapping.cancel': 'Utzi',
+  'lumen.requestMapping.chooseSeason': 'Aukeratu denboraldia',
+  'lumen.requestMapping.chooseSeries': 'Aukeratu Sonarreko telesail bat',
+  'lumen.requestMapping.explanation':
+    'Parekatu eskatutako TMDBko denboraldi bakoitza TVDBko edo Sonarren hautatutako ordenako denboraldi baliokidearekin.',
+  'lumen.requestMapping.lookupFailed':
+    'Ezin izan dira Sonarreko telesail baliokideak kargatu.',
+  'lumen.requestMapping.noSeries':
+    'Ez da eskaera honi dagokion telesailik aurkitu Sonarren.',
+  'lumen.requestMapping.numberedSeason': '{season}. denboraldia',
+  'lumen.requestMapping.open': 'Parekatu denboraldiak',
+  'lumen.requestMapping.order': 'Sonarreko ordena',
+  'lumen.requestMapping.saveFailed':
+    'Ezin izan da parekatzea gorde edo eskaera berriro egin.',
+  'lumen.requestMapping.seasonsFailed':
+    'Ezin izan da TVDBko denboraldien zerrenda egiaztatu.',
+  'lumen.requestMapping.series': 'Sonarreko telesaila',
+  'lumen.requestMapping.specials': '0. denboraldia (atal bereziak)',
+  'lumen.requestMapping.submit': 'Parekatu denboraldiak eta saiatu berriro',
+  'lumen.requestMapping.success':
+    'Denboraldien parekatzea gorde da, eta eskaera berriro egin da.',
+  'lumen.requestMapping.title': 'Parekatu telesailaren denboraldiak',
+  'lumen.requestMapping.tmdbSeason': 'TMDB S{season}',
+  'lumen.requestMapping.tmdbSeasonAccessible': 'TMDBko {season}. denboraldia',
+  'lumen.requestService.approvalConfirmFailed':
+    'Ezin izan da baieztatu audioliburuaren eskaera eguneratu denik. Egiaztatu haren egoera berriro saiatu aurretik.',
+  'lumen.requestService.approvalFailed':
+    'Ezin izan da audioliburuaren eskaera eguneratu.',
+  'lumen.requestService.approvalLoadError':
+    'Ezin izan dira onarpenaren zain dauden audioliburu-eskaerak kargatu',
+  'lumen.requestService.approvalWhat':
+    'onarpenaren zain dauden audioliburu-eskaerak',
+  'lumen.requestService.approvals':
+    'Onarpenaren zain dauden audioliburu-eskaerak',
+  'lumen.requestService.approve': 'Onartu',
+  'lumen.requestService.approveTitle': 'Onartu {title}',
+  'lumen.requestService.checkApprovalTitle':
+    'Egiaztatu {title} tituluaren egoera',
+  'lumen.requestService.checkStatus': 'Egiaztatu egoera',
+  'lumen.requestService.available': 'eskuragarri',
+  'lumen.requestService.credentialsRequired':
+    'Konexioa gaituta badago, ostalari-izena eta {credential} behar dira.',
+  'lumen.requestService.dashboard': 'Eskuratze-panela',
+  'lumen.requestService.dashboard.activeDownloads': 'Deskarga aktiboak',
+  'lumen.requestService.dashboard.metrics': 'Metrikak',
+  'lumen.requestService.dashboard.recentRequests': 'Azken eskaerak',
+  'lumen.requestService.dashboardLoadError':
+    'Ezin izan da eskuratze-panela kargatu',
+  'lumen.requestService.dashboardWhat': 'eskuratze-panela',
+  'lumen.requestService.deny': 'Ukatu',
+  'lumen.requestService.denyTitle': 'Ukatu {title}',
+  'lumen.requestService.discard': 'Baztertu aldaketak',
+  'lumen.requestService.enableRequests': 'Gaitu {name} zerbitzuko eskaerak',
+  'lumen.requestService.feature.libraryHealth': 'Albumen konponketak',
+  'lumen.requestService.feature.songId': 'SongID',
+  'lumen.requestService.feature.wishlist': 'Abesti-eskaerak',
+  'lumen.requestService.field.baseUrl': 'Oinarrizko URLa',
+  'lumen.requestService.field.hostname': 'Ostalari-izena edo IP helbidea',
+  'lumen.requestService.field.searchFilter': 'Bilaketa-iragazkia',
+  'lumen.requestService.https': 'Erabili HTTPS',
+  'lumen.requestService.loading': '{name} zerbitzuaren ezarpenak kargatzen…',
+  'lumen.requestService.loadingApprovals': 'Audioliburuen eskaerak kargatzen…',
+  'lumen.requestService.loadingDashboard': 'Eskuratze-panela kargatzen…',
+  'lumen.requestService.noApprovals':
+    'Ez dago onartzeko zain dagoen audioliburu-eskaerarik.',
+  'lumen.requestService.port': 'Ataka',
+  'lumen.requestService.readmeConnected': 'ReadMeABook zerbitzura konektatuta.',
+  'lumen.requestService.readmeConnection':
+    'ReadMeABook zerbitzuarekiko konexioa',
+  'lumen.requestService.removeSaved': 'Kendu gordetakoa',
+  'lumen.requestService.retry': 'Saiatu berriro',
+  'lumen.requestService.save': 'Gorde aldaketak',
+  'lumen.requestService.saveFailed':
+    'Ezin izan dira {name} zerbitzuaren ezarpenak gorde.',
+  'lumen.requestService.saved': '{name} zerbitzuaren ezarpenak gorde dira.',
+  'lumen.requestService.savedKey': 'Gordetako gakoa',
+  'lumen.requestService.secret.key': 'APIaren gakoa',
+  'lumen.requestService.secret.token': 'APIaren tokena',
+  'lumen.requestService.settingsLoadError':
+    'Ezin izan dira {name} zerbitzuaren ezarpenak kargatu',
+  'lumen.requestService.settingsWhat': '{name} zerbitzuaren ezarpenak',
+  'lumen.requestService.soulseekConnected':
+    'slskdN {version} bertsiora konektatuta.',
+  'lumen.requestService.soulseekConnection': 'slskdN zerbitzuarekiko konexioa',
+  'lumen.requestService.soulseekHelp':
+    'Abestiak eskatzeko, erabili irakurtzeko eta idazteko baimenak dituen slskdN APIaren gako bat. SongID erabiltzeko, administratzaile-gakoa behar da.',
+  'lumen.requestService.test': 'Probatu konexioa',
+  'lumen.requestService.testFailed':
+    'Ezin izan da {name} zerbitzuarekiko konexioa probatu.',
+  'lumen.requestService.title': '{name} zerbitzuaren ezarpenak',
+  'lumen.requestService.unavailable': 'ez dago eskuragarri',
+  'lumen.resetPassword.backToSignIn': 'Itzuli saioa hasteko orrira',
+  'lumen.resetPassword.confirmPassword': 'Berretsi pasahitza',
+  'lumen.resetPassword.email': 'Helbide elektronikoa',
+  'lumen.resetPassword.emailUnavailable':
+    'Ezin da pasahitza berrezartzeko mezu elektronikorik bidali. Jarri harremanetan administratzailearekin.',
+  'lumen.resetPassword.newPassword': 'Pasahitz berria',
+  'lumen.resetPassword.passwordReset': 'Pasahitza berrezarri da.',
+  'lumen.resetPassword.passwordsMustMatch':
+    'Bi pasahitzek berdinak izan behar dute.',
+  'lumen.resetPassword.requestAction': 'Bidali esteka posta elektronikoz',
+  'lumen.resetPassword.requestFailure':
+    'Ezin izan da pasahitza berrezartzeko esteka eskatu. Saiatu berriro.',
+  'lumen.resetPassword.requestNewLink': 'Eskatu esteka berria',
+  'lumen.resetPassword.requested':
+    'Helbide hori kontu bati lotuta badago, pasahitza berrezartzeko esteka jasoko duzu.',
+  'lumen.resetPassword.resetAction': 'Berrezarri pasahitza',
+  'lumen.resetPassword.resetFailure':
+    'Ezin izan da pasahitza berrezarri. Saiatu berriro edo eskatu esteka berria.',
+  'lumen.resetPassword.title': 'Berrezarri pasahitza',
+  'lumen.resetPassword.tooManyAttempts':
+    'Saiakera gehiegi egin dituzu. Itxaron pixka bat eta saiatu berriro.',
+  'lumen.savedConnectionHost.choose': 'Aukeratu gordetako ostalari bat',
+  'lumen.savedConnectionHost.label': 'Konexiorako gordetako ostalaria',
+  'lumen.search.bestMatch': 'Bat-etortze onena',
+  'lumen.search.bookSeries': 'Liburu-sailak',
+  'lumen.search.browse': 'Arakatu',
+  'lumen.search.clear': 'Garbitu',
+  'lumen.search.clearFilters': 'Kendu Ezagutu ataleko iragazkiak',
+  'lumen.search.comingSoon': 'Laster',
+  'lumen.search.failed': 'Bilaketak huts egin du',
+  'lumen.search.heading': 'Bilaketa',
+  'lumen.search.inScope': '{scope} atalean',
+  'lumen.search.nextPage': 'Hurrengo orria',
+  'lumen.search.noDiscoveryResults':
+    'Ez dago Ezagutu ataleko iragazki horiekin bat datorren titulurik.',
+  'lumen.search.noMatches': 'Ez da “{term}” bilaketarako emaitzarik aurkitu',
+  'lumen.search.noScopeMatches':
+    'Ez da “{term}” bilaketarako emaitzarik aurkitu ({scope})',
+  'lumen.search.page': '{page}. orria',
+  'lumen.search.placeholder.allBooksManga':
+    'Filmak, telesailak, liburuak, manga…',
+  'lumen.search.placeholder.allBooksNarrators':
+    'Filmak, telesailak, liburuak, narratzaileak…',
+  'lumen.search.placeholder.allVideo': 'Filmak eta telesailak…',
+  'lumen.search.placeholder.allVideoComics': 'Filmak, telesailak, komikiak…',
+  'lumen.search.placeholder.comics': 'Bilatu komikiak eta manga…',
+  'lumen.search.placeholder.scope': 'Bilatu atal honetan: {scope}…',
+  'lumen.search.previousPage': 'Aurreko orria',
+  'lumen.search.providerFailed':
+    'Bilaketa-hornitzaile batek ez du erantzun. Saiatu berriro.',
+  'lumen.search.recent': 'Azken bilaketak',
+  'lumen.search.resultPages': 'Bilaketa-emaitzen orriak',
+  'lumen.search.retry': 'Saiatu berriro',
+  'lumen.search.scope.all': 'Guztiak',
+  'lumen.search.scope.audio': 'Audioliburuak',
+  'lumen.search.scope.author': 'Egileak',
+  'lumen.search.scope.comic': 'Komikiak eta manga',
+  'lumen.search.scope.ebook': 'Liburuak',
+  'lumen.search.scope.magazine': 'Aldizkariak',
+  'lumen.search.scope.movie': 'Filmak',
+  'lumen.search.scope.music': 'Musika',
+  'lumen.search.scope.sports': 'Kirolak',
+  'lumen.search.scope.tv': 'Telesailak',
+  'lumen.search.searchEverything': 'Bilatu denetan',
+  'lumen.search.searchIn': 'Non bilatu',
+  'lumen.search.searching': 'Bilatzen…',
+  'lumen.search.section.albums': 'Albumak',
+  'lumen.search.section.artists': 'Artistak',
+  'lumen.search.section.audiobooks': 'Audioliburuak',
+  'lumen.search.section.authors': 'Egileak',
+  'lumen.search.section.books': 'Liburuak',
+  'lumen.search.section.booksAndAudiobooks': 'Liburuak eta audioliburuak',
+  'lumen.search.section.collections': 'Bildumak',
+  'lumen.search.section.comicsManga': 'Komikiak eta manga',
+  'lumen.search.section.leagues': 'Ligak',
+  'lumen.search.section.magazines': 'Aldizkariak',
+  'lumen.search.section.movies': 'Filmak',
+  'lumen.search.section.people': 'Pertsonak',
+  'lumen.search.section.series': 'Telesailak',
+  'lumen.search.software': 'Softwarea',
+  'lumen.search.sort.artist.asc': 'Artista (A–Z)',
+  'lumen.search.sort.artist.desc': 'Artista (Z–A)',
+  'lumen.search.sort.author.asc': 'Egilea (A–Z)',
+  'lumen.search.sort.author.desc': 'Egilea (Z–A)',
+  'lumen.search.sort.date.asc': 'Zaharrenak lehenik',
+  'lumen.search.sort.date.desc': 'Berrienak lehenik',
+  'lumen.search.sort.director.asc': 'Zuzendaria (A–Z)',
+  'lumen.search.sort.director.desc': 'Zuzendaria (Z–A)',
+  'lumen.search.sort.publisher.asc': 'Argitaletxea (A–Z)',
+  'lumen.search.sort.publisher.desc': 'Argitaletxea (Z–A)',
+  'lumen.search.sort.rating.asc': 'Balorazio txikienetik',
+  'lumen.search.sort.rating.desc': 'Balorazio handienetik',
+  'lumen.search.sort.title.asc': 'Izenburua A–Z',
+  'lumen.search.sort.title.desc': 'Izenburua Z–A',
+  'lumen.search.sort.writer.asc': 'Gidoilaria A–Z',
+  'lumen.search.sort.writer.desc': 'Gidoilaria Z–A',
+  'lumen.search.sortGroup.artist': 'Artista',
+  'lumen.search.sortGroup.author': 'Egilea',
+  'lumen.search.sortGroup.date': 'Data',
+  'lumen.search.sortGroup.director': 'Zuzendaria',
+  'lumen.search.sortGroup.publisher': 'Argitaletxea',
+  'lumen.search.sortGroup.rating': 'Balorazioa',
+  'lumen.search.sortGroup.title': 'Izenburua',
+  'lumen.search.sortGroup.writer': 'Gidoilaria',
+  'lumen.search.sortResults': 'Ordenatu emaitzak',
+  'lumen.search.trending': 'Aste honetako joerak',
+  'lumen.search.tryFewerWords':
+    'Saiatu hitz gutxiagorekin edo bilatu egilearen edo narratzailearen izena.',
+  'lumen.search.viewAllSeries': 'Ikusi telesailen emaitza guztiak',
+  'lumen.servarr.addService': 'Gehitu {service}',
+  'lumen.servarr.addTitle': 'Gehitu {service} zerbitzua',
+  'lumen.servarr.all': 'Guztiak',
+  'lumen.servarr.anime': 'Animea',
+  'lumen.servarr.animeLanguageProfile': 'Animerako hizkuntza-profila',
+  'lumen.servarr.animeQualityProfile': 'Animerako kalitate-profila',
+  'lumen.servarr.animeRequestTags': 'Anime-eskaeren etiketak',
+  'lumen.servarr.animeRootFolder': 'Animerako erro-karpeta',
+  'lumen.servarr.animeSeriesType': 'Animeko telesail mota',
+  'lumen.servarr.announced': 'Iragarrita',
+  'lumen.servarr.audiobook': 'Audioliburua',
+  'lumen.servarr.automatic': 'Automatikoa',
+  'lumen.servarr.backend': 'Backend-a',
+  'lumen.servarr.bindery': 'Bindery',
+  'lumen.servarr.binderyMappings':
+    'Binderyko erabiltzaileen parekatzeak (JSON)',
+  'lumen.servarr.bookFormat': 'Liburuaren formatua',
+  'lumen.servarr.bookorbitPassword': 'BookOrbit-eko pasahitza',
+  'lumen.servarr.bookorbitPasswordOrKey':
+    'BookOrbit-eko pasahitza edo API gakoa',
+  'lumen.servarr.bookorbitUsername': 'BookOrbit-eko erabiltzaile-izena',
+  'lumen.servarr.bookorbitUsernameOptional':
+    'BookOrbit-eko erabiltzaile-izena (utzi hutsik API gakoa erabiltzeko)',
+  'lumen.servarr.bothFormats': 'Bi formatuak',
+  'lumen.servarr.cancel': 'Utzi',
+  'lumen.servarr.chooseFolder': 'Aukeratu karpeta bat',
+  'lumen.servarr.chooseMetadataProfile': 'Aukeratu metadatu-profil bat',
+  'lumen.servarr.chooseProfile': 'Aukeratu profil bat',
+  'lumen.servarr.configuredServices': 'Konfiguratutako zerbitzuak',
+  'lumen.servarr.confirmRemoval': 'Berretsi kentzea',
+  'lumen.servarr.connection.apiKey': 'API gakoa',
+  'lumen.servarr.connection.baseUrl': 'Oinarrizko bide-izena',
+  'lumen.servarr.connection.externalUrl': 'Kanpoko URLa',
+  'lumen.servarr.connection.hostname': 'Ostalari-izena',
+  'lumen.servarr.connection.name': 'Zerbitzuaren izena',
+  'lumen.servarr.connection.port': 'Ataka',
+  'lumen.servarr.connectionVerified':
+    '{service} zerbitzurako konexioa egiaztatu da.',
+  'lumen.servarr.daily': 'Egunero',
+  'lumen.servarr.default': 'Lehenetsia',
+  'lumen.servarr.downloadQueueSize': 'Deskarga-ilararen tamaina',
+  'lumen.servarr.ebook': 'Liburu elektronikoa',
+  'lumen.servarr.editTitle': 'Editatu {service}',
+  'lumen.servarr.enableLibraryScan': 'Gaitu liburutegiaren eskaneatzea',
+  'lumen.servarr.enableSeasonFolders': 'Gaitu denboraldikako karpetak',
+  'lumen.servarr.excludeTagsFromSync': 'Utzi etiketak sinkronizaziotik kanpo',
+  'lumen.servarr.flag.is4k': '4K zerbitzaria',
+  'lumen.servarr.flag.isDefault': 'Zerbitzari lehenetsia',
+  'lumen.servarr.flag.preventSearch': 'Saltatu bilaketa automatikoa',
+  'lumen.servarr.flag.requestButtonAnimeOnly':
+    'Erakutsi eskaera-botoia animean soilik',
+  'lumen.servarr.flag.syncEnabled': 'Sinkronizatu liburutegia',
+  'lumen.servarr.flag.tagRequests': 'Etiketatu eskaerak',
+  'lumen.servarr.flag.useSsl': 'Erabili HTTPS',
+  'lumen.servarr.inCinemas': 'Zinemetan',
+  'lumen.servarr.keepService': 'Mantendu zerbitzua',
+  'lumen.servarr.latestSeason': 'Azken denboraldia',
+  'lumen.servarr.lazyLibrarianApiKeyHelp':
+    'Erabili idazteko baimena duen LazyLibrarian API gako bat, Config → Interface atalean eskuratutakoa.',
+  'lumen.servarr.loadingServices': '{service} zerbitzuak kargatzen…',
+  'lumen.servarr.mappingHelp':
+    'Lotu SeerrNGko erabiltzaile-IDak Binderyko erabiltzaile-IDekin.',
+  'lumen.servarr.mappingInstructions':
+    'Sartu JSON objektu bat: erabili SeerrNGko erabiltzaile-IDak (zenbaki oso positiboak) gako gisa, eta Binderyko erabiltzaile-IDak balio gisa.',
+  'lumen.servarr.metadataDiagnosticFallback':
+    'Ezin izan da liburuen metadatuen diagnostikoa egin. Saiatu berriro.',
+  'lumen.servarr.metadataLanguage': 'Metadatuen hizkuntza',
+  'lumen.servarr.metadataProfile': 'Metadatuen profila',
+  'lumen.servarr.metadataSource': 'Metadatuen iturria: {source}',
+  'lumen.servarr.minimumAvailability': 'Gutxieneko eskuragarritasuna',
+  'lumen.servarr.monitorNewItems': 'Jarraitu elementu berriei',
+  'lumen.servarr.noServices': 'Ez dago {service} zerbitzurik konfiguratuta.',
+  'lumen.servarr.none': 'Bat ere ez',
+  'lumen.servarr.official': 'Ofiziala',
+  'lumen.servarr.provider.backissue': 'BackIssue',
+  'lumen.servarr.provider.kapowarr': 'Kapowarr',
+  'lumen.servarr.provider.lazylibrarian': 'LazyLibrarian',
+  'lumen.servarr.provider.mylar': 'Mylar',
+  'lumen.servarr.provider.readarr': 'Liburuak eta audioliburuak',
+  'lumen.servarr.provider.sportarr': 'Sportarr',
+  'lumen.servarr.providerLabel': 'Hornitzailea: {provider}',
+  'lumen.servarr.qualityProfile': 'Kalitate-profila',
+  'lumen.servarr.readarrBackend': 'ChaptarrNG edo Readarr-ekin bateragarria',
+  'lumen.servarr.released': 'Argitaratuta',
+  'lumen.servarr.removeConfirmation': 'Kendu {service} eskaeren helmuga gisa?',
+  'lumen.servarr.removeFallback': 'Ezin izan da {service} zerbitzua kendu.',
+  'lumen.servarr.removeConfirmFailure':
+    'Zerbitzariak ez du baieztatu {service} kendu denik. Utzi inprimaki hau irekita eta saiatu berriro.',
+  'lumen.servarr.removeService': 'Kendu zerbitzua',
+  'lumen.servarr.requestButtonLabel': 'Eskaera-botoiaren etiketa',
+  'lumen.servarr.requestTags': 'Eskaeren etiketak',
+  'lumen.servarr.retry': 'Saiatu berriro',
+  'lumen.servarr.rootFolder': 'Erroko karpeta',
+  'lumen.servarr.runMetadataDiagnostic': 'Egin metadatuen diagnostikoa',
+  'lumen.servarr.saveConfirmFailure':
+    'Zerbitzariak ez du baieztatu {service} zerbitzuaren ezarpenak gorde direnik. Utzi inprimaki hau irekita eta saiatu berriro.',
+  'lumen.servarr.saveFallback': 'Ezin izan da {service} zerbitzua gorde.',
+  'lumen.servarr.saveService': 'Gorde {service}',
+  'lumen.servarr.savedKey': 'Gordetako gakoa',
+  'lumen.servarr.searchOnApproval': 'Bilatu eskaera onartzean',
+  'lumen.servarr.seasonOrder': 'Denboraldien ordena',
+  'lumen.servarr.seriesLanguageProfile': 'Telesailen hizkuntza-profila',
+  'lumen.servarr.seriesType': 'Telesail mota',
+  'lumen.servarr.services': '{service} zerbitzuak',
+  'lumen.servarr.servicesLoadFailed':
+    'Ezin izan dira {service} zerbitzuak kargatu',
+  'lumen.servarr.servicesTitle': '{service} zerbitzuak',
+  'lumen.servarr.standard': 'Estandarra',
+  'lumen.servarr.standardRootFolder': 'Erabili erroko karpeta estandarra',
+  'lumen.servarr.testFallback':
+    'Ezin izan da {service} probatu. Egiaztatu helbidea eta API gakoa.',
+  'lumen.servarr.testService': 'Probatu {service}',
+  'lumen.servarr.useDefault': 'Erabili lehenetsia',
+  'lumen.shell.back': 'Atzera',
+  'lumen.shell.backToDiscover': 'Itzuli Ezagutu atalera',
+  'lumen.shell.mediaServerSignInRequired':
+    'Itxi saioa Zu atalean, eta hasi saioa berriro Jellyfin edo Emby kontuarekin, liburutegia atzitu eta edukia erreproduzitu ahal izateko.',
+  'lumen.shell.nothingHere': 'Ez dago ezer hemen',
+  'lumen.shell.openFullSeerrNG': 'ireki SeerrNG osoa',
+  'lumen.shell.openYou': 'Ireki Zu atala',
+  'lumen.shell.or': 'edo',
+  'lumen.shell.pageMissing': 'Orri hau ez dago Lumen-en.',
+  'lumen.shell.pageNotFound': 'Ez da orria aurkitu',
+  'lumen.shell.searchAll':
+    'Bilatu filmak, telesailak, liburuak, narratzaileak…',
+  'lumen.shell.searchAllWithComics':
+    'Bilatu filmak, telesailak, liburuak, manga…',
+  'lumen.shell.searchAudio': 'Bilatu audioliburuak eta narratzaileak…',
+  'lumen.shell.searchBooks': 'Bilatu liburuak eta egileak…',
+  'lumen.shell.searchComics': 'Bilatu komikiak eta manga…',
+  'lumen.shell.searchMovies': 'Bilatu filmak…',
+  'lumen.shell.searchSeries': 'Bilatu telesailak…',
+  'lumen.shell.searchVideo': 'Bilatu filmak eta telesailak…',
+  'lumen.shell.searchVideoWithComics': 'Bilatu filmak, telesailak, komikiak…',
+  'lumen.software.apiKey': 'API gakoa',
+  'lumen.software.assignAll': 'Esleitu guztiak honi',
+  'lumen.software.baseUrl': 'Oinarrizko bide-izena',
+  'lumen.software.catalog': 'Emulazio-katalogoa',
+  'lumen.software.catalogSource': 'Katalogoaren iturria',
+  'lumen.software.connection': 'Konexioa',
+  'lumen.software.datReady': 'DAT katalogoa prest dago {count} sistematarako.',
+  'lumen.software.discard': 'Baztertu aldaketak',
+  'lumen.software.group': 'Taldea',
+  'lumen.software.hostname': 'Ostalari-izena',
+  'lumen.software.igdbReady': 'IGDB katalogoa prest dago.',
+  'lumen.software.loading': 'Softwarea eskuratzeko ezarpenak kargatzen…',
+  'lumen.software.loadingMatches': 'Plataformen parekatzeak kargatzen…',
+  'lumen.software.modern': 'Modernoa',
+  'lumen.software.noAutomaticMatch': 'Parekatze automatikorik ez',
+  'lumen.software.operationFailed':
+    'Ezin izan da softwarea eskuratzeko eragiketa burutu.',
+  'lumen.software.platform': 'Plataforma',
+  'lumen.software.platformMatching': 'Plataformak IGDBrekin parekatzea',
+  'lumen.software.port': 'Ataka',
+  'lumen.software.preview': 'Aurreikusi plataformen parekatzeak',
+  'lumen.software.removeSaved': 'Kendu gordetakoa',
+  'lumen.software.removeSteamKey': 'Kendu gordetako Steam gakoa',
+  'lumen.software.retro': 'Retroa',
+  'lumen.software.save': 'Gorde aldaketak',
+  'lumen.software.saved': 'Softwarea eskuratzeko ezarpenak gorde dira.',
+  'lumen.software.savedKey': 'Gordeta',
+  'lumen.software.savedPlatformUnavailable':
+    'Gordetako {id} plataforma ez dago erabilgarri',
+  'lumen.software.settings': 'softwarea eskuratzeko ezarpenak',
+  'lumen.software.steamImport': 'Steam liburutegia inportatu',
+  'lumen.software.steamKey': 'Steam Web APIaren gakoa',
+  'lumen.software.systems': 'sistema bateragarriak',
+  'lumen.software.test': 'Probatu',
+  'lumen.software.title': 'Softwarea eskuratzea',
+  'lumen.software.unassigned': 'Esleitu gabe',
+  'lumen.software.unmatchedDat':
+    'Bat ez datozen DAT izenen artean daude {names}.',
+  'lumen.software.useHttpsFor': 'Erabili HTTPS honetarako:',
+  'lumen.softwareHistory.confirmAction': 'Berretsi: {action}',
+  'lumen.softwareHistory.confirmAfterNoDownload':
+    'Ez da deskargarik aurkitu — {action}',
+  'lumen.softwareHistory.confirmCancel':
+    'Software-eskaera hau bertan behera utzi nahi duzu?',
+  'lumen.softwareHistory.confirmDecline':
+    'Software-eskaera hau baztertu nahi duzu?',
+  'lumen.softwareHistory.confirmStopTracking':
+    'Eskaera hau eta haren historia SeerrNGtik kendu nahi dituzu? Hornitzailearen deskargak aurrera jarraituko du.',
+  'lumen.softwareHistory.confirmWithdraw':
+    'Zain dagoen software-eskaera hau erretiratu nahi duzu?',
+  'lumen.softwareHistory.keepOriginal': 'Mantendu jatorrizkoa',
+  'lumen.softwareHistory.openPatchProject': 'Ireki adabakiaren proiektua',
+  'lumen.softwareHistory.openPatchVersion': 'Ireki eskatutako adabaki-bertsioa',
+  'lumen.softwareHistory.replaceOriginal': 'Ordeztu jatorrizkoa',
+  'lumen.softwareHistory.selectionAddons': 'Hautatutako gehigarriak',
+  'lumen.softwareHistory.selectionEdition': 'Edizio osoa',
+  'lumen.softwareHistory.selectionManyAddons': '{count} gehigarri',
+  'lumen.softwareHistory.selectionOneAddon': 'Gehigarri 1',
+  'lumen.songIdentify.albums': 'Albumak',
+  'lumen.songIdentify.availability':
+    'abestiak identifikatzeko aukeraren erabilgarritasuna',
+  'lumen.songIdentify.availabilityFailure':
+    'Ezin izan da egiaztatu abestiak identifikatzeko aukera erabilgarri dagoen.',
+  'lumen.songIdentify.availabilityTitle':
+    'Abestiak identifikatzeko aukera ez dago erabilgarri',
+  'lumen.songIdentify.exactMatch': 'Bat-etortze zehatza',
+  'lumen.songIdentify.failed': 'Ezin izan da abestia identifikatu.',
+  'lumen.songIdentify.identify': 'Identifikatu',
+  'lumen.songIdentify.identifying': 'Identifikatzen…',
+  'lumen.songIdentify.noMatches': 'Ez da bat datorren grabaziorik aurkitu.',
+  'lumen.songIdentify.openAlbum': 'Ireki albuma',
+  'lumen.songIdentify.pollFailure':
+    'Ezin izan da identifikazioaren aurrerapena irakurri.',
+  'lumen.songIdentify.progressName': 'identifikazioaren aurrerapena',
+  'lumen.songIdentify.progressTitle':
+    'Ezin izan da identifikazioaren aurrerapena kargatu',
+  'lumen.songIdentify.queuePosition': 'Ilaran zain ({position}. postuan)',
+  'lumen.songIdentify.requestFailure': 'Ezin izan da pista eskatu.',
+  'lumen.songIdentify.requestTrack': 'Eskatu pista',
+  'lumen.songIdentify.requiresAccess':
+    'Abestiak identifikatzeko, pistak eskatzeko baimena behar duzu.',
+  'lumen.songIdentify.requiresService':
+    'Abestiak identifikatzeko, administratzaile batek slskdN konektatu behar du.',
+  'lumen.songIdentify.retry': 'Saiatu berriro',
+  'lumen.songIdentify.sourceLabel': 'Esteka edo deskribapena',
+  'lumen.songIdentify.startFailure': 'Ezin izan da abestia identifikatu.',
+  'lumen.songIdentify.title': 'Identifikatu abesti bat',
+  'lumen.songIdentify.trackRequested': 'Pista eskatuta',
+  'lumen.songIdentify.trackRequests': 'Pista-eskaerak',
+  'lumen.songIdentify.tracks': 'Pistak',
+  'lumen.soon.all': 'Guztiak',
+  'lumen.soon.approvalRequested': '{title} onartzeko eskaera bidali da',
+  'lumen.soon.description':
+    'Eskatu aldez aurretik eta estreinaldiaren egunean deskargatuko da.',
+  'lumen.soon.empty': 'Ez da aurkitu laster estreinatuko den titulurik.',
+  'lumen.soon.loading': 'Laster estreinatuko diren tituluak kargatzen…',
+  'lumen.soon.media': 'Laster estreinatuko den edukia',
+  'lumen.soon.movie': 'Filma',
+  'lumen.soon.movieTitle': 'Filmak',
+  'lumen.soon.movies': 'laster estreinatuko diren filmak',
+  'lumen.soon.request': 'Eskatu',
+  'lumen.soon.requestFailed': 'Ezin izan da eskaera egin',
+  'lumen.soon.requested': 'Eskatuta',
+  'lumen.soon.requestedMovie':
+    '{title} eskatu da. Estreinatzean deskargatuko da.',
+  'lumen.soon.series': 'laster estreinatuko diren telesailak',
+  'lumen.soon.seriesTitle': 'Telesailak',
+  'lumen.soon.showMore': 'Erakutsi gehiago: {media}',
+  'lumen.soon.title': 'Laster',
+  'lumen.status.allInLibrary': '{count} guztiak liburutegian',
+  'lumen.status.blocklisted': 'Blokeo-zerrendan',
+  'lumen.status.complete': 'Osatuta',
+  'lumen.status.downloading': 'Deskargatzen',
+  'lumen.status.downloadingPercent': 'Deskargatzen: {percent}%',
+  'lumen.status.inLibrary': 'Liburutegian',
+  'lumen.status.onServer': 'Zerbitzarian: {server}',
+  'lumen.status.ownedInLibrary': '{owned} liburutegian, guztira {total}',
+  'lumen.status.partlyInLibrary': 'Zati bat liburutegian',
+  'lumen.status.partlyOnServer': 'Zati bat zerbitzarian: {server}',
+  'lumen.status.queued': 'Ilaran',
+  'lumen.status.requested': 'Eskatuta',
+  'lumen.status.processing': 'Prozesatzen',
+  'lumen.status.shared': 'Beste erabiltzaileentzat eskuragarri',
+  'lumen.streamingFilter.apply': 'Aplikatu streaming-iragazkia',
+  'lumen.streamingFilter.clear': 'Garbitu streaming-iragazkia',
+  'lumen.streamingFilter.exclude': 'Baztertu',
+  'lumen.streamingFilter.form': 'Streaming-zerbitzuen iragazkia',
+  'lumen.streamingFilter.include': 'Sartu',
+  'lumen.streamingFilter.limit': 'Hautatu gehienez 50 zerbitzu.',
+  'lumen.streamingFilter.loading': 'Streaming-zerbitzuak kargatzen…',
+  'lumen.streamingFilter.match': 'Hornitzaileen bat-etortzea',
+  'lumen.streamingFilter.region': 'Streaming-eskualdea',
+  'lumen.streamingFilter.services': 'Streaming-zerbitzuak',
+  'lumen.streamingFilter.selectedCount': 'Hautatuta: {count}',
+  'lumen.streamingFilter.servicesLower': 'streaming-zerbitzuak',
+  'lumen.streamingPolicy.action': 'Eskaerarekin egin beharrekoa',
+  'lumen.streamingPolicy.allowOverride':
+    'Baimendu erabiltzaile bakoitzarentzako salbuespenak',
+  'lumen.streamingPolicy.approve': 'Onartu',
+  'lumen.streamingPolicy.available': 'Eskatzailearen harpidetzetan eskuragarri',
+  'lumen.streamingPolicy.confirmFailure':
+    'Ezin izan da egiaztatu gordetako streaming-eskaeren politika.',
+  'lumen.streamingPolicy.description':
+    'Aplikatu ekintza bat eskatzailearen streaming-harpidetzen arabera.',
+  'lumen.streamingPolicy.enabled': 'Aktibatu streaming-eskaeren politika',
+  'lumen.streamingPolicy.loading': 'Streaming-eskaeren politika kargatzen…',
+  'lumen.streamingPolicy.pending': 'Onarpena eskatu',
+  'lumen.streamingPolicy.reject': 'Baztertu',
+  'lumen.streamingPolicy.rejectionMessage': 'Eskaera baztertzeko mezua',
+  'lumen.streamingPolicy.save': 'Gorde streaming-eskaeren politika',
+  'lumen.streamingPolicy.saveFailure':
+    'Ezin izan da gorde streaming-eskaeren politika.',
+  'lumen.streamingPolicy.saved': 'Streaming-eskaeren politika gorde da.',
+  'lumen.streamingPolicy.title': 'Streaming-eskaeren politika',
+  'lumen.streamingPolicy.unavailable':
+    'Eskatzailearen harpidetzetan eskuragarri ez',
+  'lumen.streamingPolicy.what': 'streaming-eskaeren politika',
+  'lumen.streamingPolicy.when': 'Titulua egoera honetan dagoenean',
+  'lumen.studioFilter.empty': 'Ez da bat datorren ekoizpen-estudiorik aurkitu.',
+  'lumen.studioFilter.loading': 'Ekoizpen-estudioak bilatzen…',
+  'lumen.studioFilter.next': 'Estudioen hurrengo orria',
+  'lumen.studioFilter.pages': 'Estudioen orriak',
+  'lumen.studioFilter.previous': 'Estudioen aurreko orria',
+  'lumen.studioFilter.results': 'Estudioen bilaketa-emaitzak',
+  'lumen.studioFilter.search': 'Bilatu estudioak',
+  'lumen.studioFilter.searchLabel': 'Bilatu ekoizpen-estudioak',
+  'lumen.studioFilter.what': 'ekoizpen-estudioak',
+  'lumen.subjectTags.exclude': 'Baztertu',
+  'lumen.subjectTags.include': 'Sartu',
+  'lumen.subjectTags.match': 'Etiketen bat-etortzea',
+  'lumen.subjectTags.removeExcluded': 'Kendu {name} baztertutako etiketetatik',
+  'lumen.subjectTags.removeIncluded': 'Kendu {name} sartutako etiketetatik',
+  'lumen.subjectTags.search': 'Bilatu etiketak',
+  'lumen.subjectTags.searchLabel': 'Bilatu gai-etiketak',
+  'lumen.subjectTags.selected': 'Hautatutako gai-etiketak',
+  'lumen.swipeHistory.allCategories': 'Kategoria guztiak',
+  'lumen.swipeHistory.cancel': 'Utzi',
+  'lumen.swipeHistory.category': 'Historiaren kategoria',
+  'lumen.swipeHistory.category.adult': 'Helduentzako edukia',
+  'lumen.swipeHistory.category.apps': 'Aplikazioak',
+  'lumen.swipeHistory.category.audiobooks': 'Audioliburuak',
+  'lumen.swipeHistory.category.books': 'Liburuak',
+  'lumen.swipeHistory.category.comics': 'Komikiak',
+  'lumen.swipeHistory.category.games': 'Jokoak',
+  'lumen.swipeHistory.category.magazines': 'Aldizkariak',
+  'lumen.swipeHistory.category.movies': 'Filmak',
+  'lumen.swipeHistory.category.music': 'Musika',
+  'lumen.swipeHistory.category.retroGames': 'Retro jokoak',
+  'lumen.swipeHistory.category.series': 'Telesailak',
+  'lumen.swipeHistory.category.sports': 'Kirolak',
+  'lumen.swipeHistory.clearHistory': 'Ezabatu historia',
+  'lumen.swipeHistory.clearedCount': '{count} erabaki ezabatu dira.',
+  'lumen.swipeHistory.confirmClearAll':
+    'Kategoria guztietan saltatutako, ikusitako eta irakurritako tituluak historiatik kendu?',
+  'lumen.swipeHistory.confirmClearCategory':
+    'Saltatutako, ikusitako eta irakurritako tituluak {category} kategoriako historiatik kendu?',
+  'lumen.swipeHistory.confirmClearHistory': 'Berretsi historia ezabatzea',
+  'lumen.swipeHistory.empty': 'Ez dago erabakirik kategoria honetan.',
+  'lumen.swipeHistory.latestLimit': 'Azken 200 erabakiak ageri dira.',
+  'lumen.swipeHistory.loading': 'Irristatu ataleko historia kargatzen…',
+  'lumen.swipeHistory.passed': 'Saltatuta',
+  'lumen.swipeHistory.requested': 'Eskatuta',
+  'lumen.swipeHistory.restore': 'Leheneratu',
+  'lumen.swipeHistory.restoreSuccess': '{title} leheneratu da.',
+  'lumen.swipeHistory.restoreTitle': 'Leheneratu {title}',
+  'lumen.swipeHistory.seenOrRead': 'Ikusita edo irakurrita',
+  'lumen.swipeHistory.title': 'Irristatu ataleko historia',
+  'lumen.swipeHistory.updateError':
+    'Ezin izan da Irristatu ataleko historia eguneratu.',
+  'lumen.swipeHistory.viewRequests': 'Ikusi eskaerak',
+  'lumen.swipeHistory.what': 'Irristatzeen historia',
+  'lumen.tmdbList.discover': 'Ezagutu',
+  'lumen.tmdbList.empty': 'Ez dago titulurik orri honetan.',
+  'lumen.tmdbList.invalidId': 'TMDB zerrendaren IDa baliogabea da.',
+  'lumen.tmdbList.loadFailed': 'Ezin izan da TMDB zerrenda kargatu',
+  'lumen.tmdbList.nextPage': 'Hurrengo orria',
+  'lumen.tmdbList.pageNumber': '{page}. orria',
+  'lumen.tmdbList.pages': 'TMDB zerrendaren orriak',
+  'lumen.tmdbList.previousPage': 'Aurreko orria',
+  'lumen.tmdbList.retry': 'Saiatu berriro',
+  'lumen.tmdbList.title': 'TMDB zerrenda',
+  'lumen.tmdbList.what': 'TMDB zerrenda',
+  'lumen.trackRequests.activeOnly': 'Aktiboak soilik',
+  'lumen.trackRequests.allRequests': 'Eskaera guztiak',
+  'lumen.trackRequests.approve': 'Onartu',
+  'lumen.trackRequests.availability': 'abesti-eskaeren erabilgarritasuna',
+  'lumen.trackRequests.backToMusic': 'Itzuli musikara',
+  'lumen.trackRequests.cancelRequest': 'Utzi eskaera bertan behera',
+  'lumen.trackRequests.confirmTitle': 'Berretsi ekintza: {action}?',
+  'lumen.trackRequests.decline': 'Baztertu',
+  'lumen.trackRequests.empty':
+    'Ez dago iragazki hauekin bat datorren abesti-eskaerarik.',
+  'lumen.trackRequests.goBack': 'Itzuli',
+  'lumen.trackRequests.identifySong': 'Identifikatu abesti bat',
+  'lumen.trackRequests.loadFailed': 'Ezin izan dira abesti-eskaerak kargatu',
+  'lumen.trackRequests.loading': 'Abesti-eskaerak kargatzen…',
+  'lumen.trackRequests.myRequests': 'Nire eskaerak',
+  'lumen.trackRequests.nextPage': 'Hurrengo orria',
+  'lumen.trackRequests.pageNumber': '{page}. orria',
+  'lumen.trackRequests.pages': 'Abesti-eskaeren orriak',
+  'lumen.trackRequests.previousPage': 'Aurreko orria',
+  'lumen.trackRequests.requestedBy': 'Eskatzailea: {name}',
+  'lumen.trackRequests.requests': 'abesti-eskaerak',
+  'lumen.trackRequests.retry': 'Saiatu berriro',
+  'lumen.trackRequests.scope': 'Esparrua',
+  'lumen.trackRequests.searchCounts':
+    'Bilaketak: {searches} · Azken bat-etortzeak: {matches}',
+  'lumen.trackRequests.showAll': 'Erakutsi guztiak',
+  'lumen.trackRequests.status': 'Egoera',
+  'lumen.trackRequests.status.cancelled': 'Bertan behera utzita',
+  'lumen.trackRequests.status.completed': 'Deskargatuta',
+  'lumen.trackRequests.status.declined': 'Baztertuta',
+  'lumen.trackRequests.status.failed': 'Huts egin du',
+  'lumen.trackRequests.status.pending': 'Onarpenaren zain',
+  'lumen.trackRequests.status.searching': 'Bilatzen',
+  'lumen.trackRequests.statusLoadFailed':
+    'Ezin izan da pistaren eskaeraren egoera kargatu',
+  'lumen.trackRequests.title': 'Pista-eskaerak',
+  'lumen.trackRequests.unconfigured':
+    'Soulseek bidezko pista-eskaerak ez dira erabilgarri egongo administratzaile batek slskdN konektatu arte.',
+  'lumen.trackRequests.updateFailed': 'Ezin izan da eskaera eguneratu.',
+  'lumen.trending.all': 'Guztiak',
+  'lumen.trending.daily': 'Egunekoa',
+  'lumen.trending.loadError': 'Ezin izan dira modako tituluak kargatu',
+  'lumen.trending.loading': 'Kargatzen…',
+  'lumen.trending.media': 'Modako edukia',
+  'lumen.trending.movies': 'Filmak',
+  'lumen.trending.noTitles': 'Ez da modako titulurik aurkitu.',
+  'lumen.trending.series': 'Telesailak',
+  'lumen.trending.showMore': 'Erakutsi modako titulu gehiago',
+  'lumen.trending.timeWindow': 'Joerak neurtzeko aldia',
+  'lumen.trending.title': 'Modan',
+  'lumen.trending.weekly': 'Astekoak',
+  'lumen.tunerr.channels': '{count} kanal',
+  'lumen.tunerr.checking': 'Sportarr integrazioa egiaztatzen…',
+  'lumen.tunerr.connect': 'Konektatu Sportarr-en jarioak',
+  'lumen.tunerr.connection': 'Tunerr-en konexioa',
+  'lumen.tunerr.deckConnected': 'Deck konektatuta.',
+  'lumen.tunerr.deckUnavailable': 'Deck ez dago erabilgarri.',
+  'lumen.tunerr.disabled': 'Desgaituta',
+  'lumen.tunerr.discard': 'Baztertu aldaketak',
+  'lumen.tunerr.enable': 'Gaitu Tunerr',
+  'lumen.tunerr.enabled': 'Gaituta',
+  'lumen.tunerr.eventCount': '{matched} / {total}',
+  'lumen.tunerr.feedLink': 'Jarioaren esteka',
+  'lumen.tunerr.feedsSynced': 'Sportarr-en jarioak sinkronizatu dira.',
+  'lumen.tunerr.field.baseUrl': 'Oinarrizko URLa',
+  'lumen.tunerr.field.deckPort': 'Deck-en ataka',
+  'lumen.tunerr.field.guideHours': 'Gidaren denbora-tartea (orduak)',
+  'lumen.tunerr.field.guideUrl': 'XMLTV gidaren URLa',
+  'lumen.tunerr.field.hostname': 'Ostalari-izena',
+  'lumen.tunerr.field.sportarrBaseUrl':
+    'Sportarr-ek erabiltzen duen Tunerr-en URLa',
+  'lumen.tunerr.field.tunerPort': 'Sintonizagailuaren ataka',
+  'lumen.tunerr.field.username': 'Deck-eko erabiltzaile-izena',
+  'lumen.tunerr.guideConnected': 'Gida konektatuta dago.',
+  'lumen.tunerr.guideUnavailable': 'Gida ez dago erabilgarri.',
+  'lumen.tunerr.https': 'Erabili HTTPS',
+  'lumen.tunerr.linked': 'Lotuta',
+  'lumen.tunerr.loading': 'Tunerr-en ezarpenak kargatzen…',
+  'lumen.tunerr.matchedEvents': 'Bat datozen ekitaldiak',
+  'lumen.tunerr.missingFeatures':
+    'Erabilgarri ez dauden Deck-eko funtzioen artean daude',
+  'lumen.tunerr.needsAttention': 'Arreta behar du',
+  'lumen.tunerr.notConfigured': 'Konfiguratu gabe',
+  'lumen.tunerr.operationFailed': 'Tunerr-en eragiketak huts egin du.',
+  'lumen.tunerr.password': 'Deck-eko pasahitza',
+  'lumen.tunerr.programs': '{count} programa',
+  'lumen.tunerr.reachable': 'Atzigarri',
+  'lumen.tunerr.refresh': 'Eguneratu egoera',
+  'lumen.tunerr.removePassword': 'Ezabatu gordetako pasahitza',
+  'lumen.tunerr.running': 'Gaituta',
+  'lumen.tunerr.save': 'Gorde aldaketak',
+  'lumen.tunerr.saved': 'Tunerr-en ezarpenak gorde dira.',
+  'lumen.tunerr.savedPassword': 'Gordeta',
+  'lumen.tunerr.settings': 'Tunerr-en ezarpenak',
+  'lumen.tunerr.sportarrFeeds': 'Sportarr-en jarioak',
+  'lumen.tunerr.sportsAutomation': 'Kirolen automatizazioa',
+  'lumen.tunerr.stopped': 'Desgaituta',
+  'lumen.tunerr.sync': 'Sinkronizatu Sportarr-en jarioak',
+  'lumen.tunerr.test': 'Probatu Deck eta gida',
+  'lumen.tunerr.title': 'Tunerr-en ezarpenak',
+  'lumen.tunerr.tunerSource': 'Sintonizagailuaren iturria',
+  'lumen.tunerr.unavailable': 'Ez dago erabilgarri',
+  'lumen.tunerr.unchecked': 'Egiaztatu gabe',
+  'lumen.tunerr.unlinked': 'Lotu gabe',
+  'lumen.tunerr.unreachable': 'Ezin da atzitu',
+  'lumen.tunerr.xmltvGuide': 'XMLTV gida',
+  'lumen.tv.allMissing': 'Denak falta dira ({count})',
+  'lumen.tv.approved': 'Onartuta',
+  'lumen.tv.availableOthers': 'Beste erabiltzaileentzat eskuragarri',
+  'lumen.tv.blocklisted': 'Blokeo-zerrendan',
+  'lumen.tv.cancel': 'Utzi',
+  'lumen.tv.clear': 'Garbitu',
+  'lumen.tv.collections.empty':
+    'Telesail hau ez dago katalogoko bilduma batean ere.',
+  'lumen.tv.collections.loading': 'Telesail-bildumak kargatzen…',
+  'lumen.tv.collections.title': 'Telesail-bildumak',
+  'lumen.tv.collections.what': 'telesail-bildumak',
+  'lumen.tv.entireSeries': 'Telesail osoa',
+  'lumen.tv.episode': 'atal',
+  'lumen.tv.episodes': 'atalak',
+  'lumen.tv.episodesDuration': '{duration} atal',
+  'lumen.tv.everythingMissingTicked':
+    'Oraindik ez duzun guztia markatuta dago.',
+  'lumen.tv.fact.createdBy': 'Sortzailea',
+  'lumen.tv.fact.episodeLength': 'Atalaren iraupena',
+  'lumen.tv.fact.episodes': 'Atalak',
+  'lumen.tv.fact.firstAirDate': 'Lehen emanaldiaren data',
+  'lumen.tv.fact.genres': 'Generoak',
+  'lumen.tv.fact.lastAired': 'Azken emanaldia',
+  'lumen.tv.fact.network': 'Kateak',
+  'lumen.tv.fact.nextEpisode': 'Hurrengo atala',
+  'lumen.tv.fact.originalLanguage': 'Jatorrizko hizkuntza',
+  'lumen.tv.fact.productionCountries': 'Ekoizpen-herrialdeak',
+  'lumen.tv.fact.seriesType': 'Telesail mota',
+  'lumen.tv.fact.status': 'Egoera',
+  'lumen.tv.fact.stillAiring': 'Oraindik ematen ari da',
+  'lumen.tv.fact.streamingProviders': 'Streaming-plataformak',
+  'lumen.tv.franchise': 'Frankizia',
+  'lumen.tv.in4k': ' 4Kn',
+  'lumen.tv.laterSeasonNote':
+    'Ondorengo denboraldiak eskatzeko, baliteke lotutako multimedia-zerbitzarian aurreko denboraldi arrunta ikusten amaitu behar izatea.',
+  'lumen.tv.latestSeasonOnly': 'Azken denboraldia soilik',
+  'lumen.tv.oneSeason': '{count} denboraldi',
+  'lumen.tv.pickSeasons': 'Aukeratu denboraldiak',
+  'lumen.tv.premieres': 'Estreinaldia: {date}',
+  'lumen.tv.recommendations': 'Gomendioak',
+  'lumen.tv.relatedTitles': 'Lotutako tituluak',
+  'lumen.tv.requestAnyway': 'Eskatu hala ere',
+  'lumen.tv.requestApproval': 'Onarpena eskatu',
+  'lumen.tv.requestEntireSeries': 'Eskatu telesail osoa',
+  'lumen.tv.selectEntireSeries': 'Hautatu telesail osoa',
+  'lumen.tv.requestMissingSeasons': 'Eskatu falta diren {count} denboraldiak',
+  'lumen.tv.requestMoreSeasons': 'Eskatu beste {count} denboraldi',
+  'lumen.tv.requestSeason': 'Eskatu {count} denboraldi',
+  'lumen.tv.requestSeasons': 'Eskatu {count} denboraldi',
+  'lumen.tv.requested': 'Eskatuta',
+  'lumen.tv.requestedBy': '{name}(e)k eskatua',
+  'lumen.tv.requestedOn': '{date}(e)an',
+  'lumen.tv.seasonCount': '{count} denboraldi',
+  'lumen.tv.seasons': 'Denboraldiak',
+  'lumen.tv.mediaServerDetails': 'Multimedia-zerbitzaria',
+  'lumen.tv.similar': 'Antzeko telesailak',
+  'lumen.tv.specials': 'Atal bereziak',
+  'lumen.tv.status.everySeasonOn': 'Denboraldi guztiak {server}(e)n',
+  'lumen.tv.status.onServer': '{server}(e)n eskuragarri',
+  'lumen.tv.status.partlyOn': 'Zati bat {server}(e)n',
+  'lumen.tv.status.partlyOnServer': 'Zati bat {server}(e)n',
+  'lumen.tv.status.partlyRequestedOnServer': 'Zati bat {server}(e)n · Eskatuta',
+  'lumen.tv.status.seasonRequested': 'Denboraldi 1 eskatuta',
+  'lumen.tv.status.seasonsOn':
+    '{have} denboraldi {server}(e)n, guztira {total}',
+  'lumen.tv.status.seasonsRequested': '{count} denboraldi eskatuta',
+  'lumen.tv.streamingPolicy': 'Streaming-eskaeren politika',
+  'lumen.tv.tba': 'Iragartzeke',
+  'lumen.tv.tickSeasons': 'Markatu nahi dituzun denboraldiak.',
+  'lumen.tv.untickSeasons': 'Kendu marka nahi ez dituzun denboraldiei.',
+  'lumen.tv.waitingApproval': 'Onarpenaren zain',
+  'lumen.tv.waitingForApproval': 'Onarpenaren zain',
+  'lumen.tv.watchOn': 'Ikusi {server}(e)n',
+  'lumen.tv.wholeShowOnly':
+    'Zerbitzari honetan telesail osoak baino ezin dira eskatu.',
+  'lumen.tv.wholeShowTicked': 'Telesail osoa markatuta dago.',
+  'lumen.tvEpisodeRequest.alreadyAvailable':
+    'Dagoeneko eskuragarri edo eskatuta',
+  'lumen.tvEpisodeRequest.approvalAnyway': 'Eskatu onarpena hala ere',
+  'lumen.tvEpisodeRequest.clearSelection': 'Garbitu hautapena',
+  'lumen.tvEpisodeRequest.close': 'Itxi',
+  'lumen.tvEpisodeRequest.collapseAll': 'Tolestu dena',
+  'lumen.tvEpisodeRequest.deselectAll':
+    'Kendu hautapena eska daitezkeen atal guztiei',
+  'lumen.tvEpisodeRequest.deselectSeason':
+    'Kendu hautapena {season} denboraldian eska daitezkeen atal guztiei',
+  'lumen.tvEpisodeRequest.empty': 'Ez da atalik aurkitu.',
+  'lumen.tvEpisodeRequest.episodeCount': '{count} atal',
+  'lumen.tvEpisodeRequest.episodes': 'atalak',
+  'lumen.tvEpisodeRequest.expandAll': 'Zabaldu dena',
+  'lumen.tvEpisodeRequest.latestSeason': 'Azken denboraldia',
+  'lumen.tvEpisodeRequest.loadFailure': 'Ezin izan dira atalak kargatu',
+  'lumen.tvEpisodeRequest.loadFailureBody':
+    'Ezin izan dira denboraldi batzuen xehetasunak kargatu.',
+  'lumen.tvEpisodeRequest.loadFailurePartialBody':
+    'Denboraldi batzuen xehetasunak oraindik ez daude eskuragarri. Kargatutako denboraldien atalak ikusgai daude; saiatu berriro falta diren xehetasunak kargatzen.',
+  'lumen.tvEpisodeRequest.fullSeasonFallbackTitle':
+    'Eskatu denboraldi osoak atalen xehetasunik gabe',
+  'lumen.tvEpisodeRequest.fullSeasonFallbackHint':
+    'Hautatu denboraldi bat osorik eskatzeko. Saiatu berriro goian atalak banan-banan hautatzeko.',
+  'lumen.tvEpisodeRequest.loading': 'Atalak kargatzen…',
+  'lumen.tvEpisodeRequest.open': 'Eskatu atalak',
+  'lumen.tvEpisodeRequest.requestAnyway': 'Eskatu hala ere',
+  'lumen.tvEpisodeRequest.requestApproval': 'Eskatu onespena',
+  'lumen.tvEpisodeRequest.requesting': 'Eskaera bidaltzen…',
+  'lumen.tvEpisodeRequest.season': 'Denboraldia',
+  'lumen.tvEpisodeRequest.seasonNumber': '{number}. denboraldia',
+  'lumen.tvEpisodeRequest.seasonSelected': '{count} hautatuta',
+  'lumen.tvEpisodeRequest.selectAll': 'Hautatu eska daitezkeen atal guztiak',
+  'lumen.tvEpisodeRequest.selectAllShort': 'Hautatu dena',
+  'lumen.tvEpisodeRequest.selectLatestSeason':
+    'Hautatu azken denboraldian eska daitezkeen atal guztiak',
+  'lumen.tvEpisodeRequest.selectSeason':
+    'Hautatu {season} denboraldian eska daitezkeen atal guztiak',
+  'lumen.tvEpisodeRequest.selected': 'Hautatuta: {count}',
+  'lumen.tvEpisodeRequest.specials': 'Atal bereziak',
+  'lumen.tvEpisodeRequest.submit': 'Eskatu hautatutakoak',
+  'lumen.tvEpisodeRequest.title': 'Eskatu atalak',
+  'lumen.tvEpisodeRequest.title4k': 'Eskatu atalak 4Kn',
+  'lumen.tvRequests.episodeAhead.few': '{count} atal aurrerago',
+  'lumen.tvRequests.episodeAhead.one': '{count} atal aurrerago',
+  'lumen.tvRequests.episodeAhead.other': '{count} atal aurrerago',
+  'lumen.tvRequests.episodeAhead.two': '{count} atal aurrerago',
+  'lumen.tvRequests.episodeOption.few': '{count} atal',
+  'lumen.tvRequests.episodeOption.one': '{count} atal',
+  'lumen.tvRequests.episodeOption.other': '{count} atal',
+  'lumen.tvRequests.episodeOption.two': '{count} atal',
+  'lumen.tvRequests.cancel': 'Utzi',
+  'lumen.tvRequests.loadingAccess': 'Telesailak eskatzeko baimenak kargatzen…',
+  'lumen.videoCredits.backToDetails': 'Itzuli xehetasunetara',
+  'lumen.videoCredits.cast': 'Aktoreak',
+  'lumen.videoCredits.credits': 'Kredituak',
+  'lumen.videoCredits.crew': 'Lantaldea',
+  'lumen.videoCredits.empty': 'Ez dago krediturik eskuragarri.',
+  'lumen.videoCredits.invalid': 'Kredituetarako esteka hau ez da baliozkoa.',
+  'lumen.videoCredits.loading': 'Kredituak kargatzen…',
+  'lumen.videoCredits.viewCast': 'Ikusi aktoreak',
+  'lumen.videoCredits.viewCrew': 'Ikusi lantaldea',
+  'lumen.videoCredits.what': 'izenburuaren kredituak',
+  'lumen.watchSessions.active': 'Aktibo',
+  'lumen.watchSessions.activeSession': 'Saio aktiboa',
+  'lumen.watchSessions.backToSessions': 'Itzuli ikustaldietara',
+  'lumen.watchSessions.cancel': 'Utzi',
+  'lumen.watchSessions.cancelEditing': 'Utzi editatzeari',
+  'lumen.watchSessions.confirm': 'Berretsi',
+  'lumen.watchSessions.contributeWatchlist': 'Partekatu nire ikusteko zerrenda',
+  'lumen.watchSessions.copyInviteLink': 'Kopiatu gonbidapen-esteka',
+  'lumen.watchSessions.copyLinkFromField':
+    'Kopiatu gonbidapen-esteka eremutik.',
+  'lumen.watchSessions.createInviteLink': 'Sortu gonbidapen-esteka',
+  'lumen.watchSessions.createSection': 'Sortu ikustaldi bat',
+  'lumen.watchSessions.createSession': 'Sortu ikustaldia',
+  'lumen.watchSessions.draft': 'Zirriborroa',
+  'lumen.watchSessions.editSettings': 'Editatu ikustaldiaren ezarpenak',
+  'lumen.watchSessions.endPrompt': 'Ikustaldia denentzat amaitu nahi duzu?',
+  'lumen.watchSessions.endSession': 'Amaitu ikustaldia',
+  'lumen.watchSessions.expires': 'Iraungitze-data: {date}',
+  'lumen.watchSessions.fromYear': 'Hasierako urtea',
+  'lumen.watchSessions.genresCount': 'Generoak ({count}/5)',
+  'lumen.watchSessions.genresLoadFailed':
+    'Ezin izan dira filmen generoak kargatu',
+  'lumen.watchSessions.genresLoading': 'Filmen generoak kargatzen…',
+  'lumen.watchSessions.unknownGenre': '{id} generoa',
+  'lumen.watchSessions.groupMatches': 'Taldearen bat-etortzeak',
+  'lumen.watchSessions.highestRated': 'Balorazio onenak',
+  'lumen.watchSessions.host': 'Anfitrioia',
+  'lumen.watchSessions.invalidInvite':
+    'Gonbidapen-esteka baliogabea da edo iraungi egin da.',
+  'lumen.watchSessions.invitationId': '{id} gonbidapena',
+  'lumen.watchSessions.invitations': 'Gonbidapenak',
+  'lumen.watchSessions.invitationsLoadFailed':
+    'Ezin izan dira gonbidapenak kargatu',
+  'lumen.watchSessions.invitationsLoading': 'Gonbidapenak kargatzen…',
+  'lumen.watchSessions.inviteLink': 'Gonbidapen-esteka',
+  'lumen.watchSessions.inviteLinkCopied': 'Gonbidapen-esteka kopiatu da.',
+  'lumen.watchSessions.inviteStatus.claimed': 'Erabilia',
+  'lumen.watchSessions.inviteStatus.expired': 'Iraungita',
+  'lumen.watchSessions.inviteStatus.open': 'Irekita',
+  'lumen.watchSessions.inviteStatus.revoked': 'Baliogabetuta',
+  'lumen.watchSessions.inviteUpdateFailed':
+    'Ezin izan da gonbidapena eguneratu.',
+  'lumen.watchSessions.joinFailed':
+    'Ezin izan zara ikustaldira batu. Ireki berriro gonbidapena, berriz saiatzeko.',
+  'lumen.watchSessions.joinTitle': 'Batu ikustaldira',
+  'lumen.watchSessions.joining': 'Ikustaldira batzen…',
+  'lumen.watchSessions.leavePrompt':
+    'Ikustalditik irten nahi duzu? Zure botoak ezabatuko dira, eta gela itxi egingo da bi kide baino gutxiago geratzen badira.',
+  'lumen.watchSessions.leaveSession': 'Irten ikustalditik',
+  'lumen.watchSessions.loadFailed': 'Ezin izan dira ikustaldiak kargatu',
+  'lumen.watchSessions.loadMoreMovies': 'Kargatu film gehiago',
+  'lumen.watchSessions.loading': 'Ikustaldiak kargatzen…',
+  'lumen.watchSessions.matchesLoadFailed':
+    'Ezin izan dira taldearen bat-etortzeak kargatu',
+  'lumen.watchSessions.matchesLoading': 'Taldearen bat-etortzeak kargatzen…',
+  'lumen.watchSessions.memberCount': '{count} kide',
+  'lumen.watchSessions.minimumMembers':
+    'Hasi aurretik, gutxienez bi lagunek batu behar dute.',
+  'lumen.watchSessions.minimumRating': 'Gutxieneko balorazioa',
+  'lumen.watchSessions.mostPopular': 'Ezagunenak',
+  'lumen.watchSessions.movieGenres': 'film-generoak',
+  'lumen.watchSessions.movieRanking': 'Filmen sailkapena',
+  'lumen.watchSessions.moviesLoadFailed':
+    'Ezin izan dira ikustaldiko filmak kargatu',
+  'lumen.watchSessions.moviesLoading': 'Ikustaldiko filmak kargatzen…',
+  'lumen.watchSessions.newestReleases': 'Estreinaldi berrienak',
+  'lumen.watchSessions.nextMatches': 'Hurrengo bat-etortzeak',
+  'lumen.watchSessions.noInvitations': 'Ez da gonbidapenik sortu.',
+  'lumen.watchSessions.noMatches':
+    'Ez dago taldearen bat-etortzerik orri honetan.',
+  'lumen.watchSessions.noMoviesBatch': 'Multzo honetan ez da filmik geratzen.',
+  'lumen.watchSessions.noVotes': 'Oraindik ez duzu botorik eman.',
+  'lumen.watchSessions.noneJoined': 'Ez zara inongo ikustalditara batu.',
+  'lumen.watchSessions.open': 'Ireki',
+  'lumen.watchSessions.openMovie': 'Ireki filma',
+  'lumen.watchSessions.openMovieTitle': 'Ireki {title}',
+  'lumen.watchSessions.openSession': 'Ireki {title}',
+  'lumen.watchSessions.owner': 'Jabea',
+  'lumen.watchSessions.pass': 'Saltatu',
+  'lumen.watchSessions.passTitle': 'Saltatu {title}',
+  'lumen.watchSessions.passed': 'Saltatuta',
+  'lumen.watchSessions.previousMatches': 'Aurreko bat-etortzeak',
+  'lumen.watchSessions.refreshMatches': 'Eguneratu bat-etortzeak',
+  'lumen.watchSessions.refreshRoom': 'Eguneratu gela',
+  'lumen.watchSessions.remove': 'Kendu',
+  'lumen.watchSessions.removeMember': 'Kendu {name}',
+  'lumen.watchSessions.removeMemberPrompt':
+    'Ikustalditik kendu nahi duzu kide hau: {name}? Bi kide baino gutxiago geratzen badira, gela itxi egingo da.',
+  'lumen.watchSessions.retry': 'Saiatu berriro',
+  'lumen.watchSessions.revoke': 'Baliogabetu',
+  'lumen.watchSessions.revokeInvite': 'Baliogabetu {id} gonbidapena',
+  'lumen.watchSessions.roomLoadFailed': 'Ezin izan da ikustaldia kargatu',
+  'lumen.watchSessions.roomLoading': 'Ikustaldia kargatzen…',
+  'lumen.watchSessions.saveFailed': 'Ezin izan da ikustaldia gorde.',
+  'lumen.watchSessions.saveSettings': 'Gorde ikustaldiaren ezarpenak',
+  'lumen.watchSessions.session': 'ikustaldia',
+  'lumen.watchSessions.sessionMovies': 'ikustaldiko filmak',
+  'lumen.watchSessions.sessionSettings': 'Ikustaldiaren ezarpenak',
+  'lumen.watchSessions.sessionTitle': 'Ikustaldiaren izenburua',
+  'lumen.watchSessions.sessions': 'ikustaldiak',
+  'lumen.watchSessions.startSession': 'Hasi ikustaldia',
+  'lumen.watchSessions.title': 'Ikustaldiak',
+  'lumen.watchSessions.toYear': 'Amaierako urtea',
+  'lumen.watchSessions.updateFailed': 'Ezin izan da ikustaldia eguneratu.',
+  'lumen.watchSessions.voteFailed': 'Ezin izan da zure botoa gorde.',
+  'lumen.watchSessions.voteOnMovies': 'Bozkatu filmak',
+  'lumen.watchSessions.votes': 'zure botoak',
+  'lumen.watchSessions.votesLoadFailed': 'Ezin izan dira zure botoak kargatu',
+  'lumen.watchSessions.votesLoading': 'Zure botoak kargatzen…',
+  'lumen.watchSessions.waitingToStart': 'Hasteko zain',
+  'lumen.watchSessions.wantForTitle': '{title} ikusi nahi dut',
+  'lumen.watchSessions.wantToWatch': 'Ikusi nahi dut',
+  'lumen.watchSessions.yourSessions': 'Zure ikustaldiak',
+  'lumen.watchSessions.yourVotes': 'Zure botoak',
+  'lumen.watchlist.actionAddTitle': 'Gehitu {title} zure ikustekoen zerrendara',
+  'lumen.watchlist.actionAdded': 'Ikustekoen zerrendara gehitu da',
+  'lumen.watchlist.actionCheckAndToggle':
+    'Begiratu zerrendan eta gehitu edo kendu',
+  'lumen.watchlist.actionConfirmFailure':
+    'Ezin izan da ikustekoen zerrendako aldaketa berretsi.',
+  'lumen.watchlist.actionFailure':
+    'Ezin izan da zure ikustekoen zerrenda eguneratu',
+  'lumen.watchlist.actionRemoveTitle':
+    'Kendu {title} zure ikustekoen zerrendatik',
+  'lumen.watchlist.actionRemoved': 'Ikustekoen zerrendatik kendu da',
+  'lumen.watchlist.actionUnavailable':
+    'Ikustekoen zerrenda ez dago erabilgarri izenburu honetarako.',
+  'lumen.watchlist.addedOrder': 'Gehitze-ordena',
+  'lumen.watchlist.allTypes': 'Mota guztiak',
+  'lumen.watchlist.alreadySaved': 'Dagoeneko ikustekoen zerrendan',
+  'lumen.watchlist.apply': 'Aplikatu iragazkiak',
+  'lumen.watchlist.backToUser': 'Itzuli erabiltzailearen orrira',
+  'lumen.watchlist.books': 'Liburuak',
+  'lumen.watchlist.clear': 'Garbitu iragazkiak',
+  'lumen.watchlist.comics': 'Komikiak',
+  'lumen.watchlist.discoverTitle': 'Ezagutu ataleko ikustekoen zerrenda',
+  'lumen.watchlist.filters': 'Ikustekoen zerrendako iragazkiak',
+  'lumen.watchlist.filtersUnavailable':
+    'Plex eta SeerrNG zerbitzuetako elementuak zerrenda berean daude. Ikuspegi honetan ezin da iragazkirik erabili.',
+  'lumen.watchlist.loading': '{label} kargatzen…',
+  'lumen.watchlist.magazines': 'Aldizkariak',
+  'lumen.watchlist.mediaType': 'Eduki mota',
+  'lumen.watchlist.movies': 'Filmak',
+  'lumen.watchlist.music': 'Musika',
+  'lumen.watchlist.next': 'Hurrengo orria',
+  'lumen.watchlist.noTitles': 'Ez dago titulurik orri honetan.',
+  'lumen.watchlist.empty': 'Zure ikusteko zerrenda hutsik dago.',
+  'lumen.watchlist.page': '{page}. orria',
+  'lumen.watchlist.pages': 'Ikusteko zerrendaren orriak',
+  'lumen.watchlist.personalTitle': 'Ikusteko zerrenda pertsonala',
+  'lumen.watchlist.previous': 'Aurreko orria',
+  'lumen.watchlist.recentlyAdded': 'Duela gutxi gehituak',
+  'lumen.watchlist.remove': 'Kendu',
+  'lumen.watchlist.removeFailure': 'Ezin izan da titulu hau kendu',
+  'lumen.watchlist.removeTitle': 'Kendu {title} ikusteko zerrendatik',
+  'lumen.watchlist.removing': 'Kentzen…',
+  'lumen.watchlist.search': 'Bilatu tituluak',
+  'lumen.watchlist.searchPlaceholder': 'Bilatu tituluak…',
+  'lumen.watchlist.series': 'Telesailak',
+  'lumen.watchlist.sortBy': 'Ordenatzeko irizpidea',
+  'lumen.watchlist.title': 'Ikusteko zerrenda',
+  'lumen.watchlist.titleAZ': 'Titulua (Atik Zra)',
+  'lumen.watchlist.titleFallback': 'titulua',
+  'lumen.watchlist.titleZA': 'Titulua (Ztik Ara)',
+  'lumen.watchlist.unavailable': 'Ikusteko zerrenda hau ez dago eskuragarri.',
+  'lumen.watchlist.userTitle': 'Erabiltzailearen ikusteko zerrenda',
+  'lumen.requests.filters.requester': 'Eskatzailea',
+  'lumen.requests.filters.previousUsers': 'Aurreko erabiltzaileak',
+  'lumen.requests.filters.moreUsers': 'Erabiltzaile gehiago',
+  'lumen.requests.filters.retryUsers':
+    'Saiatu erabiltzaileak berriro kargatzen',
+  'lumen.requests.filters.booksAndAudiobooks': 'Liburuak eta audioliburuak',
+  'lumen.requests.filters.allFormats': 'Formatu guztiak',
+  'lumen.requests.filters.audiobook': 'Audioliburua',
+  'lumen.requests.filters.dateAdded': 'Gehitze-data',
+  'lumen.requests.sort.priority': 'Eskaeraren lehentasuna',
+  'lumen.requests.sort.newest': 'Berrienak lehenik',
+  'lumen.requests.sort.oldest': 'Zaharrenak lehenik',
+  'lumen.requests.sort.updated': 'Duela gutxi eguneratuak',
+  'lumen.requests.sort.titleAscending': 'Titulua (A–Z)',
+  'lumen.requests.sort.titleDescending': 'Titulua (Z–A)',
+  'lumen.requests.page.title': 'Eskaerak',
+  'lumen.requests.page.bookSeries': 'Liburu-sailen eskaerak',
+  'lumen.requests.page.softwareSubtitle':
+    'Zure software- eta joko-eskaerak, berrienak lehenik.',
+  'lumen.requests.page.softwareEveryoneSubtitle':
+    'Erabiltzaile guztien software- eta joko-eskaerak, berrienak lehenik.',
+  'lumen.requests.page.selectedOrderSubtitle':
+    'Erabiltzaile guztien eskaerak, hautatutako ordenan.',
+  'lumen.requests.page.prioritySubtitle':
+    'Erabiltzaile guztien eskaerak: lehenik zain daudenak, gero deskargak eta, azkenik, berrienak.',
+  'lumen.requests.page.everyoneSubtitle':
+    'Erabiltzaile guztien eskaerak, berrienak lehenik.',
+  'lumen.requests.page.ownSubtitle': 'Eskatu duzun guztia, berriena lehenik.',
+  'lumen.requests.page.refreshing': 'Freskatzen…',
+  'lumen.requests.page.releaseToRefresh': 'Askatu freskatzeko',
+  'lumen.requests.page.pullToRefresh': 'Tiratu freskatzeko',
+  'lumen.requests.page.show': 'Erakutsi',
+  'lumen.requests.page.active': 'Aktiboak',
+  'lumen.requests.page.ready': 'Prest',
+  'lumen.requests.page.all': 'Guztiak',
+  'lumen.requests.page.everyone': 'Denak',
+  'lumen.requests.page.mySoftware': 'Nire softwarea',
+  'lumen.requests.page.loadingEveryone':
+    'Erabiltzaile guztien eskaerak kargatzen…',
+  'lumen.requests.page.loadingOwn': 'Zure eskaerak kargatzen…',
+  'lumen.requests.page.loadFailed': 'Ezin izan dira eskaerak kargatu',
+  'lumen.requests.page.loadEveryoneFailed':
+    'Saiatu berriro erabiltzaile guztien eskaera-historia ikusteko.',
+  'lumen.requests.page.loadOwnFailed':
+    'Saiatu berriro zure eskaera-historia ikusteko.',
+  'lumen.requests.page.retry': 'Saiatu berriro',
+  'lumen.requests.page.loadingMore': 'Kargatzen…',
+  'lumen.requests.page.showMore': 'Erakutsi gehiago',
+  'lumen.requests.page.whichRequests': 'Zein eskaera erakutsi',
+  'lumen.requests.page.softwareFilters': 'Software-eskaeren iragazkiak',
+  'lumen.requests.page.category': 'Kategoria',
+  'lumen.requests.page.status': 'Egoera',
+  'lumen.requests.page.noRequestsYet': 'Oraindik ez dago eskaerarik',
+  'lumen.requests.page.nothingHere': 'Hemen ez dago ezer',
+  'lumen.requests.page.nobodyRequested': 'Inork ez du ezer eskatu.',
+  'lumen.requests.page.noFilterMatches':
+    'Une honetan ez dago iragazki honekin bat datorren eskaerarik.',
+  'lumen.requests.page.nothingReady': 'Oraindik ez dago ezer prest',
+  'lumen.requests.page.noActiveRequests': 'Ez dago eskaera aktiborik',
+  'lumen.requests.page.findSomething': 'Bilatu zerbait hemen:',
+  'lumen.requests.page.discover': 'Ezagutu',
+  'lumen.requests.page.period': '.',
+  'lumen.requests.filter.all': 'Guztiak',
+  'lumen.requests.filter.pending': 'Zain',
+  'lumen.requests.filter.processing': 'Deskargatzen',
+  'lumen.requests.filter.incomplete': 'Osatu gabe',
+  'lumen.requests.filter.attention': 'Arreta behar du',
+  'lumen.requests.filter.unavailable': 'Ez dago eskuragarri',
+  'lumen.requests.filter.failed': 'Huts egin du',
+  'lumen.requests.filter.completed': 'Osatuta',
+  'lumen.requests.filter.available': 'Eskuragarri',
+  'lumen.requests.filter.software': 'Softwarea',
+  'lumen.requests.actions.history': 'Historia',
+  'lumen.requests.actions.cancel': 'Utzi',
+  'lumen.requests.actions.cancelTitle':
+    'Eskaera hau bertan behera utzi nahi duzu?',
+  'lumen.requests.actions.cancelBody':
+    'Ez da {title} eskuratuko. Geroago berriro eska dezakezu.',
+  'lumen.requests.actions.confirmCancel': 'Utzi eskaera bertan behera',
+  'lumen.requests.actions.keep': 'Mantendu',
+  'lumen.requests.actions.declineTitle': 'Eskaera hau baztertu nahi duzu?',
+  'lumen.requests.actions.declineBody':
+    'Ez da {title} eskuratuko, eta eskaera egin duenak baztertu egin dela ikusiko du.',
+  'lumen.requests.actions.confirmDecline': 'Baztertu eskaera',
+  'lumen.requests.actions.removeRequestTitle': '{title} kendu nahi duzu?',
+  'lumen.requests.actions.removeRequestBody':
+    '{title} eskuratzeko eskaera behin betiko ezabatuko da. Ezin da desegin.',
+  'lumen.requests.actions.confirmRemoveRequest': 'Kendu eskaera',
+  'lumen.requests.actions.removeMediaTitle':
+    '{title} zerbitzutik kendu nahi duzu?',
+  'lumen.requests.actions.removeMediaBody':
+    'Zerbitzuak kudeatzen duen {title} edukiko kopia kenduko da. Eskaera eta haren historia SeerrNGn gordeko dira.',
+  'lumen.requests.actions.confirmRemoveMedia': 'Kendu zerbitzutik',
+  'lumen.requests.actions.approvedToast': 'Eskaera onartu da',
+  'lumen.requests.actions.declinedToast': 'Eskaera baztertu da',
+  'lumen.requests.actions.retriedToast': 'Eskaera berriro bidali da',
+  'lumen.requests.actions.removedToast': 'Eskaera kendu da',
+  'lumen.requests.actions.cancelledToast': 'Eskaera bertan behera utzi da',
+  'lumen.requests.actions.updateFailed': 'Ezin izan da eskaera eguneratu',
+  'lumen.requests.actions.cancelFailed': 'Ezin izan da bertan behera utzi',
+  'lumen.status.waitingApproval': 'Onarpenaren zain',
+  'lumen.status.approved': 'Onartuta',
+  'lumen.status.searching': 'Bilatzen',
+  'lumen.status.importing': 'Inportatzen',
+  'lumen.status.checkingLibrary': 'Liburutegia egiaztatzen',
+  'lumen.status.couldntGet': 'Ezin izan da eskuratu',
+  'lumen.status.declined': 'Baztertuta',
+  'lumen.status.cancelled': 'Bertan behera utzita',
+  'lumen.status.unavailable': 'Ez dago eskuragarri',
+  'lumen.status.statusUnavailable': 'Egoera ez dago eskuragarri',
+  'lumen.status.differentEdition': 'Beste edizio bat liburutegian',
+  'lumen.status.on4kServer': '4K zerbitzari honetan: {server}',
+  'lumen.status.overQuota': 'Kuota gaindituta',
+  'lumen.requests.row.autoQueued': 'Ilaran automatikoki gehituta',
+  'lumen.requests.row.differentEditionDetail':
+    'Liburu hau zure liburutegian dago, baina ez eskatu duzun edizioan.',
+  'lumen.requests.row.episodeQueueAhead': 'Atalen ilara · {count} aurretik',
+  'lumen.requests.row.etaAlmostDone': 'Ia amaituta',
+  'lumen.requests.row.etaHours': '{count} ordu inguru falta da',
+  'lumen.requests.row.etaHoursPlural': '{count} ordu inguru falta dira',
+  'lumen.requests.row.etaMinutes': '{count} min inguru falta dira',
+  'lumen.requests.row.newEpisodesAsTheyAir':
+    'Atal berriak emititu ahala gehitzen dira',
+  'lumen.requests.row.fewEpisodesMissing': 'Atal gutxi batzuk falta dira',
+  'lumen.requests.row.season': '{seasons}. denboraldia',
+  'lumen.requests.row.seasons': 'Denboraldiak: {seasons}',
+  'lumen.requests.row.seasonsNotFound': 'Oraindik ez dira aurkitu: {seasons}',
+  'lumen.requests.row.seasonNotFound': 'Oraindik ez da aurkitu: {seasons}',
+  'lumen.requests.invalidLink': 'Eskaera-esteka hau ez da baliozkoa.',
+  'lumen.collectionRequest.chooseDestination': 'Aukeratu eskaeraren helmuga',
+  'lumen.collectionRequest.clearSelection': 'Garbitu hautapena',
+  'lumen.collectionRequest.close': 'Itxi',
+  'lumen.collectionRequest.eligibility.alreadyRequested': 'Dagoeneko eskatuta',
+  'lumen.collectionRequest.eligibility.blocklisted': 'Blokeo-zerrendan',
+  'lumen.collectionRequest.eligibility.inLibrary': 'Liburutegian',
+  'lumen.collectionRequest.eligibility.unavailable': 'Ez dago eskuragarri',
+  'lumen.collectionRequest.noFilterMatches':
+    'Ez dago iragazki hauekin bat datorren filmik.',
+  'lumen.collectionRequest.noLongerInCollection':
+    'Jada ez dago bilduma honetan',
+  'lumen.collectionRequest.quality': 'Kalitatea',
+  'lumen.collectionRequest.requestAnyway': 'Eskatu hala ere ({count})',
+  'lumen.collectionRequest.requestRejected': 'Eskaera baztertuta',
+  'lumen.collectionRequest.requestSelected': 'Eskatu hautatutakoak ({count})',
+  'lumen.collectionRequest.requestSubmitted': 'Eskaera bidalita',
+  'lumen.collectionRequest.resultReview':
+    'Saiatu berriro aurretik, berrikusi eskaera bakoitzaren emaitza eta eguneratutako bilduma.',
+  'lumen.collectionRequest.resultSummary':
+    '{total} eskaeretatik {accepted} bidali dira.',
+  'lumen.collectionRequest.resultUnconfirmed': 'Emaitza baieztatu gabe',
+  'lumen.collectionRequest.selectEligibleMovies':
+    'Hautatu eska daitezkeen filmak',
+  'lumen.collectionRequest.submitting': 'Eskaerak bidaltzen…',
+  'lumen.collectionRequest.title': 'Eskatu bilduma',
+  'lumen.collectionRequest.verifyFailure':
+    'Ezin izan da bilduma egiaztatu. Saiatu berriro eskaera bidali aurretik.',
+  'lumen.videoCollectionFilters.any': 'Edozein',
+  'lumen.videoCollectionFilters.before1970': '1970 baino lehen',
+  'lumen.videoCollectionFilters.canceled': 'Bertan behera utzita',
+  'lumen.videoCollectionFilters.clear': 'Garbitu iragazkiak',
+  'lumen.videoCollectionFilters.ended': 'Amaituta',
+  'lumen.videoCollectionFilters.genre': 'Generoa',
+  'lumen.videoCollectionFilters.group': 'Bildumaren iragazkiak',
+  'lumen.videoCollectionFilters.inProduction': 'Ekoizten',
+  'lumen.videoCollectionFilters.language': 'Hizkuntza',
+  'lumen.videoCollectionFilters.minimumRating': 'Gutxieneko balorazioa',
+  'lumen.videoCollectionFilters.pilot': 'Atal pilotua',
+  'lumen.videoCollectionFilters.planned': 'Aurreikusita',
+  'lumen.videoCollectionFilters.releaseYear': 'Estreinaldi-urtea',
+  'lumen.videoCollectionFilters.returning': 'Denboraldi berria izango du',
+  'lumen.videoCollectionFilters.seriesStatus': 'Telesailaren egoera',
+  'lumen.collectionRequest.streamingPolicyBlocked':
+    'Zure streaming-zerbitzuan eskuragarri dago.',
+  'lumen.collectionQueue.title': 'Gehitu bilduma ilarara',
+  'lumen.collectionQueue.description':
+    'Filmak ikusi ahala, eskatu hurrengoak estreinaldi-hurrenkeran, ohiko eskaera-ezarpen lehenetsiak erabiliz. Dagoeneko eskatutako filmak ere kontuan hartzen dira aurrez eskatu beharrekoak zenbatzean.',
+  'lumen.collectionQueue.quality': 'Kalitatea',
+  'lumen.collectionQueue.existing4k': '4K (dagoeneko ilaran)',
+  'lumen.collectionQueue.moviesAhead': 'Aurrez eskatu beharreko filmak',
+  'lumen.collectionQueue.oneMovie': 'Film 1',
+  'lumen.collectionQueue.twoMovies': '2 film',
+  'lumen.collectionQueue.loading': 'Bildumaren ilara kargatzen…',
+  'lumen.collectionQueue.refreshFailure':
+    'Ezin izan da ilararen egoera eguneratu. Berriro saiatzen…',
+  'lumen.collectionQueue.confirmFailure':
+    'Ezin izan da aldaketa berretsi. Begiratu ilara berriro saiatu aurretik.',
+  'lumen.collectionQueue.status.active': 'Ilara aktibo',
+  'lumen.collectionQueue.status.waiting': 'Zain',
+  'lumen.collectionQueue.status.completed': 'Film guztiak ilaran',
+  'lumen.collectionQueue.status.stopped': 'Ilara geldituta',
+  'lumen.collectionQueue.progress':
+    '{watched} ikusita · {requested} ilara honek eskatuta · {total} guztira',
+  'lumen.collectionQueue.reason.playback-unlinked':
+    'Jarraitzeko, lotu zure Plex, Jellyfin edo Emby kontua.',
+  'lumen.collectionQueue.reason.request-policy':
+    'Berrikusi eskaerak egiteko baimenak, kuotak, Blokeo-zerrendako sarrerak edo zerbitzuaren ezarpenak. Zain dauden eskaerak onartu egin behar dira oraindik.',
+  'lumen.collectionQueue.reason.provider-unavailable':
+    'Ikustaldien historia ez dago eskuragarri. SeerrNG berriro saiatuko da automatikoki.',
+  'lumen.collectionQueue.reason.request-cancelled':
+    'Aurreko eskaera bat falta da edo eten egin da. Berrabiarazi ilara falta diren filmak berriro eskatzeko.',
+  'lumen.collectionQueue.accessRequired':
+    'Ilara abiarazteko, filmak eskatzeko baimena behar duzu, eta gutxienez kalitate-aukera batek gaituta egon behar du.',
+  'lumen.collectionQueue.stopExplanation':
+    'Ilara geldituz gero, ez da eskaera berririk egingo. Lehendik egindako eskaerak eta deskargatutako fitxategiak bere horretan geratuko dira.',
+  'lumen.collectionQueue.start': 'Abiarazi ilara',
+  'lumen.collectionQueue.stop': 'Gelditu ilara',
+  'lumen.collectionQueue.restart': 'Berrabiarazi ilara',
+  'lumen.collectionQueue.close': 'Itxi',
+  'lumen.collectionPlayback.chooseDevice': 'Aukeratu…',
+  'lumen.collectionPlayback.close': 'Itxi',
+  'lumen.collectionPlayback.createPlaylist': 'Sortu erreprodukzio-zerrenda',
+  'lumen.collectionPlayback.device': 'Gailua',
+  'lumen.collectionPlayback.deviceFailure':
+    'Ezin izan da erreprodukzioa baieztatu. Egiaztatu hautatutako gailua.',
+  'lumen.collectionPlayback.devices': 'Erreprodukzio-gailuak',
+  'lumen.collectionPlayback.devicesFailure':
+    'Ezin izan dira erreprodukzio-gailuak kargatu',
+  'lumen.collectionPlayback.loadingDevices': 'Erreprodukzio-gailuak kargatzen…',
+  'lumen.collectionPlayback.noDevices':
+    'Ez dago baimendutako gailu aktiborik erabilgarri.',
+  'lumen.collectionPlayback.openPlaylist': 'Ireki erreprodukzio-zerrenda',
+  'lumen.collectionPlayback.playOnDevice': 'Erreproduzitu gailuan',
+  'lumen.collectionPlayback.playableMovies': 'Erreproduzi daitezkeen filmak',
+  'lumen.collectionPlayback.playbackDevice': 'Erreprodukzio-gailua',
+  'lumen.collectionPlayback.playbackQuality': 'Erreprodukzio-kalitatea',
+  'lumen.collectionPlayback.playlistFailure':
+    'Ezin izan da hautapen honetarako erreprodukzio-zerrendarik ireki.',
+  'lumen.collectionPlayback.playlistWarning':
+    'Erreprodukzio-zerrenda sortzean, multimedia-zerbitzariko «Uneko hautapena» zerrenda ordeztuko da.',
+  'lumen.collectionPlayback.quality': 'Kalitatea',
+  'lumen.collectionPlayback.retry': 'Saiatu berriro',
+  'lumen.collectionPlayback.selectionLimit': 'Hautatu gehienez 1.000 film.',
+  'lumen.collectionPlayback.startedOn':
+    'Erreprodukzioa hasi da gailu honetan: {device}.',
+  'lumen.collectionPlayback.title': 'Erreproduzitu bilduma',
+  'lumen.requests.episodeQueue.retry': 'Saiatu berriro atalen ilararekin',
+  'lumen.requests.episodeQueue.identity':
+    'Atalen ilara erabiltzeko, bat-etortze bat behar da TVDBn.',
+  'lumen.requests.episodeQueue.start':
+    'Aukeratu atal bat atalen ilara abiarazteko. Lotutako Plex, Jellyfin edo Emby kontu batean atalak erreproduzitu ahala, ilarak aurrera egiten du.',
+  'lumen.requests.episodeQueue.season': 'Hasierako denboraldia',
+  'lumen.requests.episodeQueue.empty':
+    'Denboraldi honetan ez dago eskatzeko moduko atalik.',
+  'lumen.requests.episodeQueue.episode': 'Hasierako atala',
+  'lumen.requests.episodeQueue.choose': 'Aukeratu atala',
+  'lumen.requests.episodeQueue.defaultOption':
+    'Kontuaren balio lehenetsia ({count})',
+  'lumen.requests.episodeQueue.cancel': 'Utzi',
+  'lumen.requests.episodeQueue.saveFailure':
+    'Ezin izan da atalen ilarako aldaketa baieztatu. Egiaztatu eskaera berriro saiatu aurretik.',
+  'lumen.requests.episodeQueue.title': 'Atalen ilara',
+  'lumen.requests.episodeQueue.saved': 'Atalen ilara gorde da.',
+  'lumen.requests.episodeQueue.pendingHelp':
+    'Eskaera onartzeko zain badago, aukeratu hasierako atal bat eskaera onartu aurretik.',
+  'lumen.requests.episodeQueue.loading':
+    'Kontuaren balio lehenetsia kargatzen…',
+  'lumen.requests.episodeQueue.off': 'Desaktibatuta',
+  'lumen.requests.episodeQueue.description':
+    'Ilararen luzerak zehazten du erreprodukzioak aurrera egin ahala hurrengo zenbat atal egongo diren eskatuta. Lehendik dauden eskaerak eta deskargak ez dira aldatuko.',
+  'lumen.requests.episodeQueue.length': 'Ilararen luzera',
+  'lumen.requests.episodeQueue.save': 'Gorde atalen ilara',
+  'lumen.requests.episodeQueue.conflict':
+    'Ilararen ezarpen hori ezin da jada eskaera honetan erabili. Kargatu berriro eskaera eta saiatu berriro.',
+  'lumen.requests.episodeQueue.accountDefault': 'kontuaren balio lehenetsia',
+  'lumen.requests.episodeQueue.oneEpisode': 'Atal 1',
+  'lumen.requests.episodeQueue.multipleEpisodes': '{count} atal',
+  'lumen.games.catalogTitle': 'Jokoak',
+  'lumen.games.pcRequestHint':
+    'PCrako jokoak. Aukeratu sistema eskaera egitean.',
+  'lumen.games.consoleRequestHint':
+    'Aukeratu kontsola eskaera egitean; jokoa emuladorean erabiltzeko prest jasoko duzu.',
+  'lumen.games.translationsAndHacks': 'Itzulpenak eta hack-ak',
+  'lumen.games.platformGroup': 'Plataforma',
+  'lumen.games.searchPc': 'Bilatu PCrako jokoak…',
+  'lumen.games.searchRetro': 'Bilatu retro jokoak…',
+  'lumen.games.searchConsole': 'Bilatu kontsoletarako jokoak…',
+  'lumen.games.catalogueUnavailable':
+    'Jokoen katalogoetako batek ere ez du erantzun.',
+  'lumen.games.catalogueWhat': 'jokoak',
+  'lumen.games.availabilityUnknown': 'Ez dakigu eskuragarri dagoen',
+  'lumen.games.ownedInQuestarr': 'QuestarrNGko bilduman',
+  'lumen.games.tracked': 'Jarraipenean',
+  'lumen.games.noGamesFound': 'Ez da jokorik aurkitu',
+  'lumen.games.tryFullTitle': 'Saiatu jokoaren izenburu osoarekin.',
+  'lumen.games.systemLabel': 'Sistema',
+  'lumen.games.buildLabel': 'Konpilazioa',
+  'lumen.games.consoleLabel': 'Kontsola',
+  'lumen.games.chooseOption': 'Aukeratu…',
+  'lumen.games.chooseConsole': 'Aukeratu kontsola bat',
+  'lumen.games.noRetroConsole':
+    'Joko hau ez dago zerbitzari honek onartzen duen retro kontsoletako bakar baterako ere zerrendatuta.',
+  'lumen.games.noModernConsole':
+    'Joko hau ez dago zerbitzari honek onartzen duen kontsola modernoetako bakar baterako ere zerrendatuta.',
+  'lumen.games.requestAction': 'Eskatu',
+  'lumen.games.translationsForGame': 'Joko honen itzulpenak eta hack-ak',
+  'lumen.games.waitingApproval': 'Onarpenaren zain',
+  'lumen.games.requestedTitle': 'Eskaera eginda: {title}',
+  'lumen.games.quotaReached': 'Jokoak eskatzeko mugara iritsi zara.',
+  'lumen.games.softwareQuota': 'softwarea eskatzeko kuota',
+  'lumen.games.softwareQuotaLoadFailure':
+    'Ezin izan dira kargatu softwarea eskatzeko mugak.',
+  'lumen.games.softwareQuotaReached': 'Softwarea eskatzeko mugara iritsi zara.',
+  'lumen.games.softwareQuotaRemaining':
+    'Softwarea eskatzeko {limit} aukeretatik {remaining} geratzen zaizkizu.',
+  'lumen.games.recheckQuota': 'Egiaztatu kuota berriro',
+  'lumen.games.gameWhat': 'joko hau',
+  'lumen.sports.followed': 'Jarraitzen',
+  'lumen.sports.catalogTitle': 'Kirolak',
+  'lumen.sports.catalogHint':
+    'Bilatu liga edo lehiaketa bat eta jarraitu; ekitaldiak gertatu ahala grabatzen dira.',
+  'lumen.sports.searchPlaceholder': 'Bilatu ligak — Premier League, NFL, F1…',
+  'lumen.sports.teamFollows': 'Taldeen jarraipena eta grabazioak',
+  'lumen.sports.catalogWhat': 'kirolak',
+  'lumen.sports.searchLeague': 'Bilatu liga bat',
+  'lumen.sports.trySearch':
+    'Saiatu kirol, liga edo herrialde baten izenarekin.',
+  'lumen.sports.noLeagues': 'Ez da ligar​​ik aurkitu',
+  'lumen.sports.tryFullName': 'Saiatu ligaren izen osoarekin.',
+  'lumen.sports.sendRequest': 'Bidali eskaera',
+  'lumen.sports.autoApproved': 'Automatikoki onartua',
+  'lumen.sports.approvalRequired': 'Onarpena behar da',
+  'lumen.sports.quotaReached': 'Telesailen eskaera-mugara iritsi zara.',
+  'lumen.sports.quotaRemaining':
+    '{limit} telesail-eskaeratik {remaining} geratzen zaizkizu.',
+  'lumen.sports.recheckQuota': 'Egiaztatu berriro kuota',
+  'lumen.sports.defaultService': 'Zerbitzu lehenetsia',
+  'lumen.sports.followLeague': 'Jarraitu liga',
+  'lumen.sports.chooseService': 'Aukeratu Sportarr zerbitzua',
+  'components.SportarrDetails.previousPage': 'Aurreko orria',
+  'components.SportarrDetails.page': '{page}. orria',
+  'components.SportarrDetails.nextPage': 'Hurrengo orria',
+  'lumen.sports.requestedToast': 'Ligaren eskaera bidali da',
+  'lumen.sports.unmonitoredHint':
+    'Liga hau Sportarr-en dago, baina monitorizazioa ez dago aktibatuta. Aktibatu monitorizazioa Sportarr-en ligako ekitaldiak hemen ikusteko.',
+  'lumen.swipe.allSeasons': 'Denboraldi guztiak',
+  'lumen.swipe.alreadyRead': 'Irakurrita',
+  'lumen.swipe.alreadySeen': 'Ikusita',
+  'lumen.swipe.applyFilters': 'Aplikatu iragazkiak',
+  'lumen.swipe.audiobook': 'Audioliburua',
+  'lumen.swipe.backToRecommendations': 'Itzuli gomendioetara',
+  'lumen.swipe.bookRequestFormat': 'Eskatu nahi duzun liburu-formatua',
+  'lumen.swipe.cancel': 'Utzi',
+  'lumen.swipe.category.adult': 'Helduentzako edukia',
+  'lumen.swipe.category.audiobook': 'Audioliburuak',
+  'lumen.swipe.category.book': 'Liburuak',
+  'lumen.swipe.category.comic': 'Komikiak',
+  'lumen.swipe.category.magazine': 'Aldizkariak',
+  'lumen.swipe.category.movie': 'Filmak',
+  'lumen.swipe.category.music': 'Musika',
+  'lumen.swipe.category.software-game': 'PCrako jokoak',
+  'lumen.swipe.category.software-modern': 'Aplikazioak',
+  'lumen.swipe.category.software-retro': 'Retro jokoak',
+  'lumen.swipe.category.sports': 'Kirolak',
+  'lumen.swipe.category.tv': 'Telesailak',
+  'lumen.swipe.categoryLabel': 'Kategoria',
+  'lumen.swipe.chooseTarget': 'Aukeratu eskaeraren helmuga',
+  'lumen.swipe.deckFilters': 'Sortaren iragazkiak',
+  'lumen.swipe.ebook': 'Liburu elektronikoa',
+  'lumen.swipe.favoriteCategory': 'Kategoria gogokoena',
+  'lumen.swipe.favoriteTitles': 'Izenburu gogokoenak ({count}/25)',
+  'lumen.swipe.favoriteTitlesLabel': 'izenburu gogokoenak',
+  'lumen.swipe.firstSeason': 'Lehen denboraldia',
+  'lumen.swipe.fromYear': 'Hasierako urtea',
+  'lumen.swipe.fullHistory': 'Historia osoa',
+  'lumen.swipe.genreSubject': 'Generoa edo gaia',
+  'lumen.swipe.historySaveError':
+    'Eskaera sortu da, baina Irristatu atalak ezin izan du historian gorde.',
+  'lumen.swipe.invalidYearRange':
+    'Hasierako urteak amaierako urtearen berdina edo lehenagokoa izan behar du.',
+  'lumen.swipe.loadMore': 'Kargatu gomendio gehiago',
+  'lumen.swipe.loading': 'Irristatu kargatzen…',
+  'lumen.swipe.loadingFavorites': 'Izenburu gogokoenak kargatzen…',
+  'lumen.swipe.loadingRecommendations': 'Gomendioak kargatzen…',
+  'lumen.swipe.magazineCatalog': 'Aldizkarien katalogoa',
+  'lumen.swipe.minimumRating': 'Gutxieneko balorazioa',
+  'lumen.swipe.noCategories': 'Ez dago gomendio-kategoriarik eskuragarri.',
+  'lumen.swipe.noFavorites':
+    'Ez dago izenbururik eskuragarri zure liburutegian edo eskaeretan.',
+  'lumen.swipe.noFilteredTitles':
+    'Orri honetan ez dago iragazki horiekin bat datorren izenburu gehiagorik.',
+  'lumen.swipe.noRecommendations': 'Ez dago gomendio gehiagorik sorta honetan.',
+  'lumen.swipe.pass': 'Saltatu',
+  'lumen.swipe.pcVariant': 'PCrako aldaera',
+  'lumen.swipe.preferences': 'Irristatu ataleko hobespenak',
+  'lumen.swipe.preferencesSaveError':
+    'Ezin izan dira Irristatu ataleko hobespenak gorde.',
+  'lumen.swipe.preferencesSaved': 'Irristatu ataleko hobespenak gorde dira.',
+  'lumen.swipe.previousDecisions': 'aurreko erabakiak',
+  'lumen.swipe.publicCatalog': 'Katalogo publikoa',
+  'lumen.swipe.publisher': 'Argitaletxea',
+  'lumen.swipe.ratedTitles': 'Baloratutako izenburuak',
+  'lumen.swipe.recommendationSources': 'Gomendioen iturriak',
+  'lumen.swipe.recommendations': 'gomendioak',
+  'lumen.swipe.request': 'Eskatu',
+  'lumen.swipe.requestAnyway': 'Eskatu hala ere',
+  'lumen.swipe.requestPreferences': 'eskaeren hobespenak',
+  'lumen.swipe.requestedTitle': 'Eskaera eginda: {title}.',
+  'lumen.swipe.resetFilters': 'Berrezarri iragazkiak',
+  'lumen.swipe.savePreferences': 'Gorde Irristatu ataleko hobespenak',
+  'lumen.swipe.searchDeck': 'Bilatu sortan',
+  'lumen.swipe.searchTitles': 'Bilatu izenburuak',
+  'lumen.swipe.selectedFavorites': 'Hautatutako gogokoak',
+  'lumen.swipe.seriesRequestDefault': 'Telesailak eskatzeko aukera lehenetsia',
+  'lumen.swipe.shortcutHelp':
+    'Jarri fokua hemen teklatuko lasterbideak erabiltzeko. Ezkerrera, baztertu; eskuinera, eskatu; gora, markatu ikusita edo irakurrita; eta Backspace teklaz, desegin.',
+  'lumen.swipe.shortcuts': 'Irristatu ataleko lasterbideak',
+  'lumen.swipe.streamingPolicy': 'Streaming-edukia eskatzeko politika',
+  'lumen.swipe.targetSystem': 'Helburuko sistema',
+  'lumen.swipe.tasteNotes': 'Zure gustuei buruzko oharrak',
+  'lumen.swipe.title': 'Irristatu',
+  'lumen.swipe.toYear': 'Amaierako urtea',
+  'lumen.swipe.trackedMagazines': 'Jarraitzen dituzun aldizkariak',
+  'lumen.swipe.unavailable':
+    'Irristatu ez dago erabilgarri zure kontuan. Galdetu administratzaileari.',
+  'lumen.swipe.undoDecision': 'Desegin azken erabakia',
+  'lumen.swipe.updateError':
+    'Ezin izan da Irristatu eguneratu. Saiatu berriro.',
+  'lumen.swipe.viewHistory': 'Ikusi Irristatu ataleko historia',
+  'lumen.adult.bookmarkedService': 'Laster-marketan gordetako zerbitzua',
+  'lumen.adult.serverFilter': 'Zerbitzua',
+  'lumen.adult.allServices': 'Guztiak',
+  'lumen.adult.sceneLoadFailed': 'Ezin izan da eszena hau kargatu',
+  'lumen.adult.quota': 'Helduentzako edukiaren eskaera-kuota',
+  'lumen.adult.quotaLoadFailure':
+    'Ezin izan da helduentzako edukiaren eskaera-kuota kargatu.',
+  'lumen.adult.quotaLoading':
+    'Helduentzako edukiaren eskaera-kuota egiaztatzen…',
+  'lumen.adult.quotaReached': 'Helduentzako edukiaren eskaera-kuota agortu da.',
+  'lumen.adult.quotaRemaining':
+    'Helduentzako edukirako {limit} eskaeretatik {remaining} geratzen dira.',
+  'lumen.adult.quotaPeriod': 'Kuotaren aldia: {days} egun.',
+  'lumen.adult.recheckQuota': 'Egiaztatu berriro kuota',
+  'lumen.adult.requestTitle': 'Eskatu helduentzako eszena',
+  'lumen.adult.requestBackendFailure':
+    'Errorea gertatu da helduentzako edukiaren eskaera prozesatzean.',
+  'lumen.adult.requestFailure':
+    'Ezin izan da helduentzako edukiaren eskaera bidali.',
+  'lumen.adult.requestSubmitted': 'Helduentzako edukiaren eskaera bidali da.',
+  'lumen.comics.title': 'Komikiak eta manga',
+  'lumen.comics.guidance':
+    'Eskatu manga- edo komiki-sail bat. Liburuki eta ale berriak argitaratu ahala iritsiko dira. Manga ingelesezko edizioan iritsiko da, besterik aukeratu ezean.',
+  'lumen.comics.search': 'Bilatu komikiak eta manga…',
+  'lumen.comics.catalogue': 'Komikien katalogoa',
+  'lumen.comics.type': 'Mota',
+  'lumen.comics.all': 'Guztiak',
+  'lumen.comics.manga': 'Manga',
+  'lumen.comics.library': 'Liburutegia',
+  'lumen.comics.inLibrary': 'Liburutegian',
+  'lumen.comics.notYet': 'Oraindik ez',
+  'lumen.comics.sort': 'Ordenatu',
+  'lumen.comics.status': 'Egoera',
+  'lumen.comics.any': 'Edozein',
+  'lumen.comics.ongoing': 'Abian',
+  'lumen.comics.finished': 'Amaituta',
+  'lumen.comics.searchCatalogue': 'Bilatu komikien katalogoan',
+  'lumen.comics.catalogueFilters': 'Komikien katalogoko iragazkiak',
+  'lumen.comics.back': 'Itzuli Komikiak eta manga atalera',
+  'lumen.comics.yourLibrary': 'Zure komikiak eta mangak',
+  'lumen.comics.seeAll': 'Ikusi denak',
+  'lumen.comics.trendingManga': 'Modan dauden mangak',
+  'lumen.comics.newManga': 'Manga berriak',
+  'lumen.comics.western': 'Mendebaldeko komikiak',
+  'lumen.comics.indexedOf': '{expected} liburukitik {indexed} indexatu dira.',
+  'lumen.comics.indexed': '{indexed} liburuki indexatu dira.',
+  'lumen.comics.checkAgain': 'Egiaztatu berriro',
+  'lumen.comics.noComics': 'Ez da komikirik aurkitu',
+  'lumen.comics.tryFilters':
+    'Probatu beste iragazki batzuk edo egiaztatu katalogoa guztiz indexatuta dagoen.',
+  'lumen.comics.libraryEmpty': 'Liburutegia hutsik dago oraindik',
+  'lumen.comics.requestSeries': 'Eskatu sail bat, eta hemen agertuko da.',
+  'lumen.comics.allOwned': 'Hauek guztiak badituzu',
+  'lumen.comics.tryGenre': 'Probatu beste genero bat edo hautatu «Guztiak».',
+  'lumen.comics.cataloguing':
+    'Mendebaldeko komikiak katalogatzen ari dira oraindik',
+  'lumen.comics.cataloguingHint':
+    'SeerrNG ComicVine-ren katalogoa irakurtzen ari da atzeko planoan. Bitartean, erabili bilatzailea sail bat aurkitzeko.',
+  'lumen.comics.nothingHere': 'Ez dago ezer hemen',
+  'lumen.comics.sort.popular': 'Ezagunenak',
+  'lumen.comics.sort.trending': 'Modan',
+  'lumen.comics.sort.newest': 'Berrienak',
+  'lumen.comics.sort.title': 'A–Z',
+  'lumen.comics.sort.issues': 'Ale gehien dituztenak',
+  'lumen.comics.libraryGrid': 'Zure liburutegian',
+  'lumen.comics.notYetGrid': 'Oraindik ez dago zure liburutegian',
+  'lumen.comics.keyHelp':
+    'Administratzaile batek bat gehi dezake SeerrNG-n, Ezarpenak › Orokorra atalean. Bitartean, mangak arakatzen jarrai dezakezu.',
+  'lumen.comics.popularManga': 'Manga ezagunenak',
+  'lumen.bookRecommendations.noToken':
+    'Gehitu Hardcover API token bat zure profileko Hardcover zerrenda bati.',
+  'lumen.bookRecommendations.scope':
+    'Zure Hardcover tokenak gomendioen jarioak irakurtzeko baimena behar du.',
+  'lumen.bookRecommendations.rejected':
+    'Hardcover-ek zure API tokena baztertu du.',
+  'lumen.bookRecommendations.unavailable':
+    'Hardcover-en gomendioak ez daude eskuragarri.',
+  'lumen.bookRecommendations.standalones': 'Sailetik kanpoko liburuak soilik',
+  'lumen.bookRecommendations.firstInSeries':
+    'Sailetik kanpoko liburuak eta sailetako lehen liburuak',
+  'lumen.bookRecommendations.lessPopular': 'Aurkikuntza ez hain ezagunak',
+  'lumen.bookRecommendations.title': 'Liburu-gomendioak',
+  'lumen.bookRecommendations.feeds': 'gomendio-jarioak',
+  'lumen.bookRecommendations.feedsHeading': 'Hardcover-eko jarioak',
+  'lumen.bookRecommendations.yours': 'Zureak',
+  'lumen.bookRecommendations.featured': 'Nabarmenduak',
+  'lumen.bookRecommendations.popular': 'Ezagunak',
+  'lumen.bookRecommendations.likes': '{count} atsegin',
+  'lumen.bookRecommendations.showBooksFor': 'Erakutsi liburuak: {title}',
+  'lumen.bookRecommendations.showBooks': 'Erakutsi liburuak',
+  'lumen.bookRecommendations.feedUnavailable':
+    'Gomendio-jario hau ez dago eskuragarri.',
+  'lumen.bookRecommendations.refreshFeeds': 'Freskatu jarioak',
+  'lumen.bookRecommendations.clearFeed': 'Kendu jarioaren hautapena',
+  'lumen.bookRecommendations.noFeeds': 'Ez da gomendio-jariorik aurkitu.',
+  'lumen.bookRecommendations.onlyAuthors': 'Egile hauek bakarrik',
+  'lumen.bookRecommendations.commaNames': 'Izenak, komaz bereizita',
+  'lumen.bookRecommendations.excludeAuthors': 'Baztertu egile hauek',
+  'lumen.bookRecommendations.format': 'Formatua',
+  'lumen.bookRecommendations.ebook': 'Liburu elektronikoa',
+  'lumen.bookRecommendations.audiobook': 'Audioliburua',
+  'lumen.bookRecommendations.applyFilters': 'Aplikatu iragazkiak',
+  'lumen.bookRecommendations.showingBooks':
+    '{shown} liburu ikusgai, guztira {total}.',
+  'lumen.bookRecommendations.noBooksMatch':
+    'Ez dago iragazki hauekin bat datorren libururik.',
+  'lumen.bookRecommendations.moreLike': 'Antzeko gehiago',
+  'lumen.bookRecommendations.lessLike': 'Antzeko gutxiago',
+  'lumen.bookRecommendations.openBook': 'Ireki liburua',
+  'lumen.bookRecommendations.createHeading': 'Sortu gomendio-jario bat',
+  'lumen.bookRecommendations.titleField': 'Izenburua',
+  'lumen.bookRecommendations.mood': 'Giroa (aukerakoa)',
+  'lumen.bookRecommendations.description': 'Deskribapena (aukerakoa)',
+  'lumen.bookRecommendations.genresInclude': 'Sartu beharreko generoak',
+  'lumen.bookRecommendations.commaGenres': 'Generoak, komaz bereizita',
+  'lumen.bookRecommendations.genresAvoid': 'Baztertu beharreko generoak',
+  'lumen.bookRecommendations.seriesPosition': 'Saga barruko hurrenkera',
+  'lumen.bookRecommendations.anyPosition': 'Edozein posizio',
+  'lumen.bookRecommendations.firstOrStandalone':
+    'Liburu independenteak eta sagetako lehen liburuak',
+  'lumen.bookRecommendations.preferLessPopular':
+    'Lehenetsi hain ezagunak ez diren liburuak',
+  'lumen.bookRecommendations.createOnHardcover': 'Sortu Hardcover-en',
+  'lumen.bookRecommendations.created': 'Gomendio-jarioa sortu da.',
+  'lumen.bookRecommendations.loadError': 'Ezin izan da jario hau kargatu.',
+  'lumen.bookRecommendations.noMatch':
+    'Ez da bat datorren emaitzarik aurkitu katalogoan.',
+  'lumen.bookRecommendations.openError': 'Ezin izan da liburu hau aurkitu.',
+  'lumen.bookRecommendations.createError': 'Ezin izan da jarioa sortu.',
+  'lumen.comicDetail.cancelled': 'Bertan behera utzita',
+  'lumen.comicDetail.chooseEdition': 'Aukeratu edizio bat',
+  'lumen.comicDetail.comic': 'Komikia',
+  'lumen.comicDetail.comicLanguageEdition':
+    'Komikia ({language} hizkuntzako edizioa)',
+  'lumen.comicDetail.downloadProgress': 'Deskargaren aurrerapena',
+  'lumen.comicDetail.edition': 'Edizioa',
+  'lumen.comicDetail.editionCount': '{count} edizio',
+  'lumen.comicDetail.editionLookupFailed':
+    'Une honetan ezin izan dira edizioak bilatu. Saiatu berriro minutu barru.',
+  'lumen.comicDetail.editions': 'Edizioak',
+  'lumen.comicDetail.configuredRootFolder':
+    'Konfiguratutako balio lehenetsia ({path})',
+  'lumen.comicDetail.defaultService': 'Lehenetsia ({name})',
+  'lumen.comicDetail.finished': 'Amaituta',
+  'lumen.comicDetail.inLibrary': 'Liburutegian',
+  'lumen.comicDetail.issue': 'Alea',
+  'lumen.comicDetail.issueCount': '{count} ale',
+  'lumen.comicDetail.issueUnit': 'ale',
+  'lumen.comicDetail.issueUnitPlural': 'ale',
+  'lumen.comicDetail.issues': 'Aleak',
+  'lumen.comicDetail.lookingUpEditions': 'Edizioak bilatzen…',
+  'lumen.comicDetail.manga': 'Manga',
+  'lumen.comicDetail.mangaLanguageEdition':
+    'Manga ({language} hizkuntzako edizioa)',
+  'lumen.comicDetail.noComicService':
+    'Ez dago komiki-zerbitzurik konfiguratuta. Ezin da komikirik eskatu.',
+  'lumen.comicDetail.quota': 'komiki-eskaeren kuota',
+  'lumen.comicDetail.quotaLoadFailure':
+    'Ezin izan dira komiki-eskaeren mugak kargatu.',
+  'lumen.comicDetail.quotaReached': 'Komiki-eskaeren mugara iritsi zara.',
+  'lumen.comicDetail.quotaRemaining':
+    '{limit} komiki-eskaeratik {remaining} geratzen zaizkizu.',
+  'lumen.comicDetail.quotaPeriod': 'Kuotaren aldia: {days} egun.',
+  'lumen.comicDetail.quotaLoading': 'Komiki-eskaeren kuota egiaztatzen…',
+  'lumen.comicDetail.recheckQuota': 'Egiaztatu berriro kuota',
+  'lumen.comicDetail.confirmRequestTitle': 'Eskatu komikia',
+  'lumen.comicDetail.confirmRequestHelp':
+    'Begiratu komiki-eskaeren kuota eta berretsi eskaera hau.',
+  'lumen.comicDetail.noComicVineEdition':
+    'ComicVine-k ez du oraindik komiki-sail honen ediziorik; beraz, ezin da eskatu.',
+  'lumen.comicDetail.noEdition': 'Oraindik ez dago eskatzeko moduko ediziorik',
+  'lumen.comicDetail.onHiatus': 'Aldi baterako etenda',
+  'lumen.comicDetail.oneIssue': 'Ale 1',
+  'lumen.comicDetail.oneVolume': 'Liburuki 1',
+  'lumen.comicDetail.ongoing': 'Argitaratzen',
+  'lumen.comicDetail.publisher': 'Argitaletxea',
+  'lumen.comicDetail.readInKavita': 'Irakurri Kavitan',
+  'lumen.comicDetail.recommended': 'Gomendatua',
+  'lumen.comicDetail.requestEdition': 'Eskatu · {edition}',
+  'lumen.comicDetail.requestFailed': 'Eskaerak huts egin du',
+  'lumen.comicDetail.requestOptionsHelp':
+    'Aukeratu komiki-zerbitzu bat eta, Kapowarr aukeratuz gero, erro-karpeta bat.',
+  'lumen.comicDetail.requestOptionsTitle': 'Komiki-eskaeraren aukerak',
+  'lumen.comicDetail.requestManga': 'Eskatu manga',
+  'lumen.comicDetail.requestSeries': 'Eskatu komiki-saila',
+  'lumen.comicDetail.serviceFailure':
+    'Eskaera bidali da, baina komiki-zerbitzuak ezetsi egin du prozesatzean.',
+  'lumen.comicDetail.service': 'Komiki-zerbitzua',
+  'lumen.comicDetail.serviceLoadFailure':
+    'Ezin izan dira komiki-zerbitzuaren aukerak kargatu. Eskaerak zerbitzu lehenetsia erabiliko du.',
+  'lumen.comicDetail.rootFolder': 'Kapowarr-en erro-karpeta',
+  'lumen.comicDetail.submitRequest': 'Bidali eskaera',
+  'lumen.comicDetail.started': 'Hasita',
+  'lumen.comicDetail.status': 'Egoera',
+  'lumen.comicDetail.theIssues': 'aleak',
+  'lumen.comicDetail.theVolumes': 'liburukiak',
+  'lumen.comicDetail.thisComic': 'komiki hau',
+  'lumen.comicDetail.type': 'Mota',
+  'lumen.comicDetail.volUnit': 'libk.',
+  'lumen.comicDetail.volume': 'Liburukia',
+  'lumen.comicDetail.volumeCount': '{count} liburuki',
+  'lumen.comicDetail.volumeUnitPlural': 'libk.',
+  'lumen.comicDetail.volumes': 'Liburukiak',
+  'lumen.readerShelf.manage': 'Kudeatu irakurgailuko apala',
+  'lumen.readerShelf.title': 'Irakurgailuko apala',
+  'lumen.readerShelf.connections': 'irakurgailu-konexioak',
+  'lumen.readerShelf.shelves': 'irakurgailuko apalak',
+  'lumen.readerShelf.loading': 'Irakurgailuaren ezarpenak kargatzen…',
+  'lumen.readerShelf.description':
+    'Sortu apal bat, irakurgailuko liburutegian irizpideekin bat datozen tituluak gehitu ahala eguneratuko dena.',
+  'lumen.readerShelf.service': 'Irakurgailu-zerbitzua',
+  'lumen.readerShelf.shareUsers':
+    'Partekatu irakurgailuko beste erabiltzaileekin',
+  'lumen.readerShelf.visibilityLocked':
+    'BookOrbit-en, apala sortu ondoren ezin da haren ikusgaitasuna aldatu.',
+  'lumen.readerShelf.syncKobo': 'Sinkronizatu Koborekin',
+  'lumen.readerShelf.saved': 'Irakurgailuko apala gorde da',
+  'lumen.readerShelf.confirmedCount': 'Berretsitako elementuak: {count}.',
+  'lumen.readerShelf.previewCount':
+    'Aurrebistan, {count} titulu datoz bat. Irakurgailuak oraindik ez du behin betiko kopurua berretsi.',
+  'lumen.readerShelf.openProvider': 'Ireki {provider}',
+  'lumen.readerShelf.createShelf': 'Sortu apala',
+  'lumen.readerShelf.saveUpdates': 'Gorde apaleko aldaketak',
+  'lumen.readerShelf.currentMatches': 'Uneko emaitzak: {count}',
+  'lumen.readerShelf.createEmpty':
+    'Sortu apal huts bat etorkizuneko emaitzetarako',
+  'lumen.readerShelf.previewMatches': 'Aurreikusi emaitzak',
+  'lumen.readerShelf.close': 'Itxi',
+  'lumen.readerShelf.configure': 'Konfiguratu irakurgailurako bidalketa',
+  'lumen.readerShelf.saveFailed': 'Ezin izan da irakurgailuko apala gorde.',
+  'lumen.readerShelf.previewFailed':
+    'Ezin izan da irakurgailuko liburutegia egiaztatu.',
+  'lumen.magazines.title': 'Aldizkariak',
+  'lumen.magazines.searchResultsGuidance':
+    'Bilaketaren emaitzak. Eskatu aldizkari bat ale berriak jasotzen hasteko.',
+  'lumen.magazines.publicGuidance':
+    'Bilatu aldizkarien izenburuak Google Books-en.',
+  'lumen.magazines.trackedGuidance':
+    'Liburutegiak jarraitzen dituen aldizkariak.',
+  'lumen.magazines.search': 'Bilatu aldizkariak…',
+  'lumen.magazines.catalogue': 'Aldizkarien katalogoa',
+  'lumen.magazines.trackedTitles': 'Jarraitutako aldizkariak',
+  'lumen.magazines.publicCatalogue': 'Katalogo publikoa',
+  'lumen.magazines.suggestedSearches': 'Aldizkariak bilatzeko iradokizunak',
+  'lumen.magazines.requestedTitle': '«{title}» eskatu da',
+  'lumen.magazines.requestTitle': 'Eskatu «{title}»',
+  'lumen.magazines.magazines': 'aldizkari',
+  'lumen.magazines.noResults': 'Ez da aldizkaririk aurkitu',
+  'lumen.magazines.noTracked': 'Oraindik ez dago aldizkaririk',
+  'lumen.magazines.tryFullTitle': 'Saiatu aldizkariaren izenburu osoarekin.',
+  'lumen.magazines.searchToRequest': 'Bilatu aldizkari bat eskatzeko.',
+  'lumen.magazines.thisMagazine': 'aldizkari hau',
+  'lumen.magazines.requestMagazine': 'Eskatu aldizkaria',
+  'lumen.magazines.issueCount': '{count} ale',
+  'lumen.magazines.issuesInLibrary': '{count} ale liburutegian',
+  'lumen.magazines.notYet': 'Oraindik ez',
+  'lumen.magazines.latestIssue': 'Azken alea',
+  'lumen.magazines.source': 'Iturria',
+  'lumen.bookGrouping.author': 'Egilea',
+  'lumen.bookGrouping.bibliography': 'Bibliografia',
+  'lumen.bookGrouping.bibliographyPages': 'Bibliografiaren orriak',
+  'lumen.bookGrouping.previous': 'Aurrekoa',
+  'lumen.bookGrouping.next': 'Hurrengoa',
+  'lumen.bookGrouping.format': 'Formatua',
+  'lumen.bookGrouping.ebooks': 'Liburu elektronikoak',
+  'lumen.bookGrouping.audiobooks': 'Audioliburuak',
+  'lumen.bookGrouping.firstPublished': 'Lehen argitalpena',
+  'lumen.bookGrouping.before1970': '1970 baino lehen',
+  'lumen.bookGrouping.subject': 'Gaia',
+  'lumen.bookGrouping.minimumRating': 'Gutxieneko balorazioa',
+  'lumen.bookGrouping.language': 'Hizkuntza',
+  'lumen.bookGrouping.filters': 'Liburu-sailen iragazkiak',
+  'lumen.bookGrouping.any': 'Edozein',
+  'lumen.bookGrouping.clearFilters': 'Garbitu iragazkiak',
+  'lumen.bookGrouping.booksInSeries': 'Sail honetako liburuak',
+  'lumen.bookGrouping.noFilterMatches':
+    'Ez dago iragazki hauekin bat datorren libururik.',
+  'lumen.bookGrouping.noBooks': 'Ez da libururik aurkitu.',
+  'lumen.bookGrouping.bookSeries': 'Liburu-sailak',
+  'lumen.bookGrouping.bookCountOne': 'Liburu 1',
+  'lumen.bookGrouping.bookCount': '{count} liburu',
+  'lumen.patches.title': 'Itzulpenak eta hack-ak',
+  'lumen.patches.filteredContext':
+    'Hautatutako jokoaren eta kontsolaren proiektuak erakusten ari dira.',
+  'lumen.patches.browseAll': 'Arakatu proiektu guztiak',
+  'lumen.patches.searchTitles': 'Bilatu izenburuak',
+  'lumen.patches.kind': 'Mota',
+  'lumen.patches.anyKind': 'Edozein mota',
+  'lumen.patches.kind.translation': 'Itzulpenak',
+  'lumen.patches.kind.hack': 'ROM hack-ak',
+  'lumen.patches.kind.improvement': 'Hobekuntzak',
+  'lumen.patches.language': 'Hizkuntza',
+  'lumen.patches.anyLanguage': 'Edozein hizkuntza',
+  'lumen.patches.completeOnly': 'Amaitutako proiektuak bakarrik',
+  'lumen.patches.applyFilters': 'Aplikatu iragazkiak',
+  'lumen.patches.catalog': 'adabakien katalogoa',
+  'lumen.patches.loadingProjects': 'Proiektuak kargatzen…',
+  'lumen.patches.catalogUnavailable':
+    'SeerrNG instantzia honek ezin izan du ROMarrNGren adabakien katalogoa kargatu.',
+  'lumen.patches.noMatches': 'Ez da bat datorren proiekturik aurkitu.',
+  'lumen.patches.invalidCatalogResponse':
+    'Adabakien katalogoaren erantzuna baliogabea da.',
+  'lumen.patches.status.complete': 'Amaituta',
+  'lumen.patches.status.partial': 'Partziala',
+  'lumen.patches.status.in-progress': 'Bidean',
+  'lumen.patches.status.abandoned': 'Bertan behera utzita',
+  'lumen.patches.status.unknown': 'Ez dakigu amaituta dagoen',
+  'lumen.patches.latestVersion': 'Azken bertsioa: {version}',
+  'lumen.patches.chooseVersion': 'Aukeratu bertsioa',
+  'lumen.patches.openGame': 'Ireki jokoa',
+  'lumen.patches.pages': 'Adabakien katalogoko orriak',
+  'lumen.patches.firstPage': 'Lehen orria',
+  'lumen.patches.nextPage': 'Hurrengo orria',
+  'lumen.patches.invalidProjectResponse':
+    'Adabaki-proiektuaren erantzuna ez da baliozkoa.',
+  'lumen.patches.waitingApproval': 'Onarpenaren zain',
+  'lumen.patches.requested': 'Adabakia eskatuta',
+  'lumen.patches.requestFailed': 'Ezin izan da adabaki hau eskatu',
+  'lumen.patches.project': 'Adabaki-proiektua',
+  'lumen.patches.browse': 'Arakatu adabakiak',
+  'lumen.patches.notFound': 'Ez da adabaki-proiektua aurkitu.',
+  'lumen.patches.loadingProject': 'Adabaki-proiektua kargatzen…',
+  'lumen.patches.version': 'Adabakiaren bertsioa',
+  'lumen.patches.chooseVersionOption': 'Aukeratu bertsio bat',
+  'lumen.patches.gameType': 'Joko mota',
+  'lumen.patches.retroGames': 'Retro jokoak',
+  'lumen.patches.modernGames': 'Joko modernoak',
+  'lumen.patches.system': 'Sistema',
+  'lumen.patches.chooseSystem': 'Aukeratu sistema bat',
+  'lumen.patches.versionRemoved':
+    'Adabakiaren bertsio hau ez dago jada zerrendan. Aukeratu beste bertsio bat.',
+  'lumen.patches.baseUnavailable':
+    'Behar den oinarrizko bertsioa ez dago eskuragarri.',
+  'lumen.patches.gameIdentityUnavailable':
+    'Proiektu honek ez du onartutako joko-identifikatzailerik katalogoan.',
+  'lumen.patches.gameMismatch':
+    'Katalogoak beste oinarrizko joko bat itzuli du.',
+  'lumen.patches.associatedGame': 'lotutako jokoa',
+  'lumen.patches.noCompatibleSystem':
+    'Ez da sistema bateragarririk aurkitu joko mota honetan.',
+  'lumen.patches.systemIncompatible':
+    'Hautatutako kontsola ez da bateragarria adabaki honekin. Aukeratu sistema bateragarri bat.',
+  'lumen.patches.keepOriginal': 'Mantendu jatorrizkoa',
+  'lumen.patches.requestPatch': 'Eskatu adabakia',
+  'lumen.patches.requestHistory': 'Eskaeren historia',
+  'lumen.curatedCollection.albums': 'album',
+  'lumen.curatedCollection.series': 'telesail',
+  'lumen.curatedCollection.blocklistResult':
+    '{added} gehitu dira blokeo-zerrendara; {failed} ezin izan dira gehitu.',
+  'lumen.curatedCollection.blocklistCollection':
+    'Gehitu bilduma blokeo-zerrendara',
+  'lumen.curatedCollection.blocklistConfirmTitle':
+    'Bilduma hau blokeo-zerrendara gehitu nahi duzu?',
+  'lumen.curatedCollection.blocklistConfirmBody':
+    'Bilduma honetako {count} {noun} hautagarriren eskaera berriak blokeatuko dira.',
+  'lumen.curatedCollection.releaseType': 'Argitalpen mota',
+  'lumen.curatedCollection.genre': 'Generoa',
+  'lumen.curatedCollection.releaseYear': 'Argitalpen-urtea',
+  'lumen.curatedCollection.unknown': 'Ezezaguna',
+  'lumen.curatedCollection.releases': 'Argitalpenak',
+  'lumen.curatedCollection.filters': 'Bildumaren iragazkiak',
+  'lumen.curatedCollection.any': 'Edozein',
+  'lumen.curatedCollection.clearFilters': 'Garbitu iragazkiak',
+  'lumen.curatedCollection.noReleaseMatches':
+    'Ez dago iragazki hauekin bat datorren argitalpenik.',
+  'lumen.curatedCollection.noReleases':
+    'Bilduma honetan ez dago argitalpenik eskuragarri.',
+  'lumen.curatedCollection.refreshFailed':
+    'Ezin izan da bildumaren eskuragarritasuna eguneratu.',
+  'lumen.curatedCollection.discography': 'Diskografia',
+  'lumen.curatedCollection.seriesCollection': 'Telesail-bilduma',
+  'lumen.curatedCollection.thisCollection': 'bilduma hau',
+  'lumen.curatedCollection.loading': 'Bilduma kargatzen…',
+  'lumen.curatedCollection.releasesLower': 'argitalpen',
+  'lumen.curatedCollection.memberCount': '{count} {noun}',
+  'lumen.curatedCollection.watchTrailer': 'Ikusi trailerra',
+  'lumen.curatedCollection.backToAlbum': 'Itzuli albumera',
+  'lumen.curatedCollection.checkingAvailability':
+    'Eskuragarritasuna egiaztatzen…',
+  'lumen.curatedCollection.refreshAvailability': 'Eguneratu eskuragarritasuna',
+  'lumen.curatedCollection.seriesInCollection': 'Bilduma honetako telesailak',
+  'lumen.curatedCollection.noTitles':
+    'Bilduma honetan ez dago titulurik eskuragarri.',
+  'lumen.curatedCollection.notFound': 'Ez da bilduma aurkitu.',
+  'lumen.collectionServer.add': 'Gehitu multimedia-zerbitzarira',
+  'lumen.collectionServer.remove': 'Kendu multimedia-zerbitzaritik',
+  'lumen.collectionServer.addTitle': 'Gehitu bilduma multimedia-zerbitzarira',
+  'lumen.collectionServer.removeTitle':
+    'Kendu bilduma multimedia-zerbitzaritik',
+  'lumen.collectionServer.verified':
+    '{count} liburutegitik {verified} egiaztatu dira.',
+  'lumen.collectionServer.verifyFailed':
+    'Ezin izan da bildumaren aldaketa egiaztatu.',
+  'lumen.collectionServer.availableCount': '{count} eskuragarri',
+  'lumen.collectionServer.done': 'Amaitu',
+  'lumen.collectionServer.cancel': 'Utzi',
+  'lumen.musicCollectionRequests.submitFailed':
+    'Ezin izan dira musika-eskaerak bidali.',
+  'lumen.musicCollectionRequests.title': 'Eskatu argitalpenak',
+  'lumen.musicCollectionRequests.services': 'musika-zerbitzuak',
+  'lumen.musicCollectionRequests.loadingServices':
+    'Musika-zerbitzuak kargatzen…',
+  'lumen.musicCollectionRequests.noServices':
+    'Ez dago musika eskatzeko zerbitzurik konfiguratuta.',
+  'lumen.musicCollectionRequests.result':
+    '{requested} eskatuta, {skipped} saltatuta, {failed} huts eginda.',
+  'lumen.musicCollectionRequests.quality': 'Kalitatea',
+  'lumen.musicCollectionRequests.unavailable':
+    'Kalitate honetan eskuragarri edo blokeo-zerrendan',
+  'lumen.musicCollectionRequests.selected': '{limit}(e)tik {count} hautatuta',
+  'lumen.musicCollectionRequests.submit': 'Eskatu hautatutako argitalpenak',
+  'lumen.musicCollectionRequests.close': 'Itxi',
+  'lumen.tvCollectionRequests.sessionChanged': 'Saioa aldatu da',
+  'lumen.tvCollectionRequests.requestFailed': 'Eskaerak huts egin du',
+  'lumen.tvCollectionRequests.title': 'Eskatu telesailak',
+  'lumen.tvCollectionRequests.result':
+    '{requested} eskatuta, {failed} huts eginda.',
+  'lumen.tvCollectionRequests.quality': 'Kalitatea',
+  'lumen.tvCollectionRequests.quota': 'eskaera-kuota',
+  'lumen.tvCollectionRequests.loadingQuota': 'Eskaera-kuota kargatzen…',
+  'lumen.tvCollectionRequests.loadingSeries': 'Telesailak kargatzen…',
+  'lumen.tvCollectionRequests.noMatches':
+    'Ez dago iragazki hauekin bat datorren telesailik.',
+  'lumen.tvCollectionRequests.clearSelection': 'Garbitu hautapena',
+  'lumen.tvCollectionRequests.selectAll': 'Hautatu denak',
+  'lumen.tvCollectionRequests.detailsUnavailable':
+    'Telesailaren xehetasunak ez daude eskuragarri',
+  'lumen.tvCollectionRequests.tvdbMatch':
+    'Eskatu telesailak banan-banan, TVDBko bat-etortzea hautatzeko',
+  'lumen.tvCollectionRequests.requestableOne':
+    '{count} denboraldi eska daiteke',
+  'lumen.tvCollectionRequests.requestableMany':
+    '{count} denboraldi eska daitezke',
+  'lumen.tvCollectionRequests.noneRequestable': 'Ezin da denboraldirik eskatu',
+  'lumen.tvCollectionRequests.retryDetails':
+    'Saiatu berriro xehetasunak kargatzen',
+  'lumen.tvCollectionRequests.selectedOne': 'Denboraldi {count} hautatuta',
+  'lumen.tvCollectionRequests.selectedMany': '{count} denboraldi hautatuta',
+  'lumen.tvCollectionRequests.quotaExceeded': 'Eskaera-kuota gainditu da',
+  'lumen.tvCollectionRequests.requesting': 'Eskaerak bidaltzen…',
+  'lumen.tvCollectionRequests.requestAnyway': 'Eskatu hala ere ({count})',
+  'lumen.tvCollectionRequests.submit': 'Eskatu hautatutako telesailak',
+  'lumen.tvCollectionRequests.close': 'Itxi',
+  'lumen.people.unknown': 'Pertsona ezezaguna',
+  'lumen.people.credits': 'Kredituak',
+  'lumen.people.cast': 'Aktoreak',
+  'lumen.people.crew': 'Lantaldea',
+  'lumen.people.mediaType': 'Eduki mota',
+  'lumen.people.all': 'Guztiak',
+  'lumen.people.movies': 'Filmak',
+  'lumen.people.series': 'Telesailak',
+  'lumen.people.sortCredits': 'Ordenatu kredituak',
+  'lumen.people.votes': 'Botoak',
+  'lumen.people.popularity': 'Ospea',
+  'lumen.people.releaseDate': 'Estreinaldi-data',
+  'lumen.people.rating': 'Balorazioa',
+  'lumen.people.title': 'Izenburua',
+  'lumen.people.zToA': 'Z–A',
+  'lumen.people.newest': 'Berrienak lehenik',
+  'lumen.people.highToLow': 'Handienetik txikienera',
+  'lumen.people.aToZ': 'A–Z',
+  'lumen.people.oldest': 'Zaharrenak lehenik',
+  'lumen.people.lowToHigh': 'Txikienetik handienera',
+  'lumen.people.noMatchingCredits': 'Ez dago bat datorren krediturik.',
+  'lumen.people.submitted': '{count} bidalita',
+  'lumen.people.skipped': '{count} saltatuta',
+  'lumen.people.failed': '{count} huts eginda',
+  'lumen.people.unconfirmed': '{count} baieztatu gabe',
+  'lumen.people.notSubmitted': '{count} bidali gabe',
+  'lumen.people.requestAllMovies': 'Eskatu film guztiak',
+  'lumen.people.requestMoviesBy': 'Eskatu {name}(r)en filmak',
+  'lumen.people.requestConfirmation':
+    'SeerrNGk pertsona horren kredituetan ageri diren {count} filmak aztertuko ditu, eta eska daitezkeenak eskatuko ditu, filmetarako zure ezarpen lehenetsiak erabilita.',
+  'lumen.people.requestAll': 'Eskatu guztiak',
+  'lumen.people.cancel': 'Utzi',
+  'lumen.people.notFound': 'Ez da pertsona aurkitu.',
+  'lumen.people.people': 'Pertsonak',
+  'lumen.people.person': 'Pertsona',
+  'lumen.people.bornIn': 'Jaioterria: {place}',
+  'lumen.people.personDetails': 'pertsonaren xehetasunak',
+  'lumen.people.loadingPerson': 'Pertsonaren datuak kargatzen…',
+  'lumen.people.loadingCredits': 'Kredituak kargatzen…',
+  'lumen.share.readableImage': 'Aukeratu irakur daitekeen irudi-fitxategi bat.',
+  'lumen.share.imageTooLarge':
+    'Irudiak zerbitzariaren igoera-muga gainditzen du.',
+  'lumen.share.foundIsbn': '{isbn} ISBNa aurkitu da.',
+  'lumen.share.foundIsbnTooLong':
+    '{isbn} ISBNa aurkitu da. Laburtu testua ISBN hori gehitzeko.',
+  'lumen.share.noIsbn': 'Ez da ISBN barra-koderik aurkitu irudi honetan.',
+  'lumen.share.openFailed':
+    'Ezin izan da partekatutako edukia ireki. Saiatu berriro partekatzen edo itsatsi hemen.',
+  'lumen.share.sharedImageTooLarge':
+    'Partekatutako irudiak igoera-muga gainditzen du.',
+  'lumen.share.imageUnavailable':
+    'Irudiak ezagutzeko funtzioa ez dago erabilgarri. Hala ere, partekatutako testua erabil dezakezu.',
+  'lumen.share.imageReadFailed':
+    'Ezin izan da irudia irakurri. Testuan aurkitutako bat-etortzeak erakusten dira.',
+  'lumen.share.readFailed': 'Ezin izan da partekatutako edukia irakurri.',
+  'lumen.share.requestFailed': 'Ezin izan da {title} eskatu.',
+  'lumen.share.submittedOne': 'Eskaera 1 bidali da.',
+  'lumen.share.submittedMany': '{count} eskaera bidali dira.',
+  'lumen.share.streamingPolicy': 'Streaming bidezko edukia eskatzeko politika',
+  'lumen.share.requestAnyway': 'Eskatu hala ere',
+  'lumen.share.cancel': 'Utzi',
+  'lumen.share.title': 'Partekatu',
+  'lumen.share.recognitionSettings': 'ezagutze-ezarpenak',
+  'lumen.share.disabled':
+    'Estekak eta zerrendak ezagutzeko funtzioa desgaituta dago zerbitzari honetan.',
+  'lumen.share.input': 'Izenburuak, estekak edo ISBNak',
+  'lumen.share.image': 'Irudia',
+  'lumen.share.removeImage': 'Kendu irudia',
+  'lumen.share.bookFormat': 'Liburuaren formatua',
+  'lumen.share.ebook': 'Liburu elektronikoa',
+  'lumen.share.audiobook': 'Audioliburua',
+  'lumen.share.findMatches': 'Bilatu bat-etortzeak',
+  'lumen.share.matches': 'Bat-etortzeak',
+  'lumen.share.noMatches': 'Ez da bat-etortzerik aurkitu.',
+  'lumen.share.requestSubmitted': 'Eskaera bidali da',
+  'lumen.share.matchFor': '{input}: bat-etortzea',
+  'lumen.share.chooseMatch': 'Aukeratu bat-etortze bat',
+  'lumen.share.openTitle': 'Ireki titulua',
+  'lumen.share.seriesSeasons': 'Telesailaren denboraldiak',
+  'lumen.share.firstSeason': 'Lehen denboraldia',
+  'lumen.share.allSeasons': 'Denboraldi guztiak',
+  'lumen.share.requestSelected': 'Eskatu hautatutakoak ({count})',
+  'lumen.setup.adminGuideOnly':
+    'Administratzaileek bakarrik ireki dezakete konfigurazio-gida.',
+  'lumen.setup.adminMustFinish':
+    'Administratzaile batek amaitu behar du konfigurazioa.',
+  'lumen.setup.allRequestServices': 'Eskaera-zerbitzu guztiak',
+  'lumen.setup.checking': 'Egiaztatzen…',
+  'lumen.setup.checkingLibraries':
+    'Gordetako multimedia-liburutegiak egiaztatzen…',
+  'lumen.setup.checkingServices': 'Gordetako zerbitzuak egiaztatzen…',
+  'lumen.setup.completionUnconfirmed':
+    'Zerbitzariak ez du baieztatu konfigurazioa amaitu denik.',
+  'lumen.setup.configureCategories': 'Konfiguratu multimedia-kategoriak',
+  'lumen.setup.configureDownloadClients': 'Konfiguratu deskarga-bezeroak',
+  'lumen.setup.configureProwlarr': 'Konfiguratu Prowlarr',
+  'lumen.setup.configureRequestServices': 'Konfiguratu eskaera-zerbitzuak',
+  'lumen.setup.configured': 'Konfiguratuta',
+  'lumen.setup.connectSignIn': 'Konektatu eta hasi saioa',
+  'lumen.setup.couldNotContinue': 'Ezin izan da konfigurazioarekin jarraitu.',
+  'lumen.setup.downloadClients': 'Deskarga-bezeroak',
+  'lumen.setup.email': 'Helbide elektronikoa',
+  'lumen.setup.enabledCount': '{count} gaituta',
+  'lumen.setup.enabledLibraries': 'Gaitutako multimedia-liburutegiak',
+  'lumen.setup.finishSetup': 'Amaitu konfigurazioa',
+  'lumen.setup.hostname': 'Ostalari-izena',
+  'lumen.setup.libraryRequired':
+    'Gaitu gutxienez multimedia-liburutegi bat konfigurazioa amaitu aurretik.',
+  'lumen.setup.loadingServices': 'Zerbitzuak kargatzen…',
+  'lumen.setup.mediaServer': 'Multimedia-zerbitzaria',
+  'lumen.setup.musicGroup': 'Musika',
+  'lumen.setup.nextStep': 'Hurrengo urratsa',
+  'lumen.setup.noServices': 'Ez dago zerbitzurik konfiguratuta.',
+  'lumen.setup.notConfigured': 'Konfiguratu gabe',
+  'lumen.setup.optionalServices':
+    'Eskaera-zerbitzuak, deskarga-bezeroak eta Prowlarr aukerakoak dira.',
+  'lumen.setup.otherGroup': 'Kirolak eta helduentzako edukia',
+  'lumen.setup.password': 'Pasahitza',
+  'lumen.setup.port': 'Ataka',
+  'lumen.setup.previousStep': 'Aurreko urratsa',
+  'lumen.setup.prowlarr': 'Prowlarr',
+  'lumen.setup.readingGroup':
+    'Liburuak, audioliburuak, komikiak eta aldizkariak',
+  'lumen.setup.recommendedFirst':
+    'Gaitutako kategorietako zerbitzuak agertzen dira lehenik.',
+  'lumen.setup.returnToAdmin': 'Itzuli administraziora',
+  'lumen.setup.reviewRequestServices': 'Berrikusi eskaera-zerbitzuak',
+  'lumen.setup.reviewSetup': 'Berrikusi konfigurazioa',
+  'lumen.setup.saveOrDiscardDownloads':
+    'Gorde edo baztertu deskarga-bezeroetan egindako aldaketak konfigurazioarekin jarraitu aurretik.',
+  'lumen.setup.savedDownloadClients': 'gordetako deskarga-bezeroak',
+  'lumen.setup.savedLibraries': 'gordetako multimedia-liburutegiak',
+  'lumen.setup.savedProwlarr': 'Prowlarr-en gordetako ezarpenak',
+  'lumen.setup.savedServiceSettings':
+    '{service} zerbitzuaren gordetako ezarpenak',
+  'lumen.setup.serviceGroup': 'Zerbitzu-taldea',
+  'lumen.setup.setUpSeerrNG': 'Konfiguratu SeerrNG',
+  'lumen.setup.setupGuide': 'Konfigurazio-gida',
+  'lumen.setup.setupSteps': 'Konfigurazio-urratsak',
+  'lumen.setup.showAllOptions': 'Erakutsi konfigurazio-aukera guztiak',
+  'lumen.setup.signInPlex': 'Hasi saioa Plex bidez',
+  'lumen.setup.startGuided': 'Hasi konfigurazio gidatua',
+  'lumen.setup.step.categories': 'Multimedia-kategoriak',
+  'lumen.setup.step.downloads': 'Deskarga-bezeroak',
+  'lumen.setup.step.indexer': 'Prowlarr',
+  'lumen.setup.step.libraries': 'Multimedia-zerbitzariaren liburutegiak',
+  'lumen.setup.step.review': 'Berrikuspena',
+  'lumen.setup.step.services': 'Eskaera-zerbitzuak',
+  'lumen.setup.unavailable': 'Ez dago eskuragarri',
+  'lumen.setup.urlBase': 'Oinarrizko URLa',
+  'lumen.setup.useHttps': 'Erabili HTTPS',
+  'lumen.setup.username': 'Erabiltzaile-izena',
+  'lumen.setup.videoGroup': 'Filmak eta telesailak',
+  'lumen.account.themePreset': 'Gaiaren aurrezarpen integratua',
+  'lumen.account.themePresetPlaceholder': 'Aukeratu aurrezarpen bat',
+  'lumen.account.themePresetHelp':
+    'Aurrezarpena aplikatzean, zure kontuan gordeko da. Lehendik eskuz ezarritako balioak mantenduko dira eta lehentasuna izaten jarraituko dute.',
+  'lumen.account.applyThemePreset': 'Aplikatu gaiaren aurrezarpena',
+  'lumen.account.resetThemeOverrides':
+    'Berrezarri gaiaren ezarpen pertsonalizatuak',
+  'lumen.account.themeOverridesReset':
+    'Gaiaren ezarpen pertsonalizatuak kendu dira.',
+  'lumen.account.external.title': 'Kanpoko eskaera-zerrendak',
+  'lumen.account.external.description':
+    'Konektatu IMDb-ko ikustekoen zerrenda publiko bat, Goodreads-eko irakurtzekoen apal bat edo Hardcover-eko irakurri nahi dituzunen apal bat. Elementu berriak egunero egiaztatzen dira, eta zure ohiko baimenen eta onarpen-ezarpenen arabera eskatzen dira. Zerbitzarian sinkronizatu ezin denean, IMDb-tik esportatutako CSV fitxategiak inporta daitezke.',
+  'lumen.account.external.url': 'Zerrenda publikoaren URLa',
+  'lumen.account.external.add': 'Gehitu zerrenda',
+  'lumen.account.external.token': 'Hardcover-en API tokena',
+  'lumen.account.external.connect': 'Konektatu Hardcover',
+  'lumen.account.external.empty': 'Ez dago kanpoko zerrendarik konektatuta.',
+  'lumen.account.external.error':
+    'Ezin izan da kanpoko zerrenda eguneratu. Saiatu berriro.',
+  'lumen.account.external.added': 'Kanpoko zerrenda gehitu da.',
+  'lumen.account.external.connected':
+    'Hardcover konektatu da. Zure apalean aurkitutako liburuak: {count}.',
+  'lumen.account.external.removed': 'Kanpoko zerrenda kendu da.',
+  'lumen.account.external.summary':
+    'Sinkronizazioa amaitu da: {requested} eskatu dira, {already} lehendik eskatuta zeuden, {unmatched} ez dira aurkitu eta {failed} kasutan huts egin du.',
+  'lumen.account.external.tooLarge':
+    'IMDb-tik esportatutako fitxategiak gehienez 5 MB izan ditzake.',
+  'lumen.account.external.import': 'Inportatu IMDb-ko CSV fitxategia',
+  'lumen.account.external.sync': 'Sinkronizatu orain',
+  'lumen.account.external.remove': 'Kendu',
+  'lumen.account.external.never': 'Oraindik sinkronizatu gabe',
+  'lumen.account.external.imdb': 'IMDb-ko ikustekoen zerrenda',
+  'lumen.account.external.csv': 'IMDb-ko ikustekoen zerrenda (CSV inportazioa)',
+  'lumen.account.external.goodreads': 'Goodreads-eko irakurtzekoen apala',
+  'lumen.account.external.hardcover':
+    'Hardcover-eko irakurri nahi dituzunen apala',
+  'lumen.account.bookSections.title':
+    'Hasierako liburu- eta audioliburu-atalak',
+  'lumen.account.bookSections.description':
+    'Aukeratu Ezagutu orrian agertuko diren liburu- eta audioliburu-errenkadak, ezkutatu nahi dituzunak eta antolatu haien hurrenkera.',
+  'lumen.account.bookSections.add': 'Gehitu atala',
+  'lumen.account.bookSections.choose': 'Aukeratu atal bat',
+  'lumen.account.bookSections.enabled': 'Erakutsi hasieran',
+  'lumen.account.bookSections.up': 'Mugitu gora',
+  'lumen.account.bookSections.down': 'Mugitu behera',
+  'lumen.account.bookSections.empty':
+    'Ez da atalik hautatu. Gehitu bat Ezagutu orrian liburuak erakusteko.',
+  'lumen.account.bookSections.save': 'Gorde atalak',
+  'lumen.account.bookSections.saved': 'Hasierako liburu-atalak gorde dira.',
+  'lumen.account.bookSections.loadFailure':
+    'Ezin izan dira hasierako liburu-atalak kargatu.',
+  'lumen.account.bookSections.saveFailure':
+    'Ezin izan dira hasierako liburu-atalak gorde.',
+  'lumen.account.bookSections.mismatch':
+    'Gordetako atalak ez datoz bat. Berrikusi uneko balioak.',
+  'lumen.account.bookSections.option.popular:ebook': 'Liburu ezagunak',
+  'lumen.account.bookSections.option.new:ebook': 'Liburu berriak',
+  'lumen.account.bookSections.option.popular:audiobook': 'Audioliburu ezagunak',
+  'lumen.account.bookSections.option.new:audiobook': 'Audioliburu berriak',
+  'lumen.account.bookSections.option.subject:fantasy:ebook':
+    'Fantasiazko liburuak',
+  'lumen.account.bookSections.option.subject:mystery:ebook':
+    'Misteriozko liburuak',
+  'lumen.account.bookSections.option.subject:romance:ebook':
+    'Liburu erromantikoak',
+  'lumen.account.bookSections.option.subject:science_fiction:ebook':
+    'Zientzia-fikziozko liburuak',
+  'lumen.account.bookSections.option.subject:history:ebook':
+    'Historia-liburuak',
+  'lumen.account.bookSections.option.subject:biography:ebook':
+    'Biografia-liburuak',
+  'lumen.account.bookSections.option.subject:fantasy:audiobook':
+    'Fantasiazko audioliburuak',
+  'lumen.account.bookSections.option.subject:mystery:audiobook':
+    'Misteriozko audioliburuak',
+  'lumen.account.bookSections.option.subject:romance:audiobook':
+    'Audioliburu erromantikoak',
+  'lumen.account.bookSections.option.subject:science_fiction:audiobook':
+    'Zientzia-fikziozko audioliburuak',
+  'lumen.account.bookSections.option.subject:history:audiobook':
+    'Historiako audioliburuak',
+  'lumen.account.bookSections.option.subject:biography:audiobook':
+    'Audioliburu biografikoak',
+  'lumen.discover.audiobookRequested': '{title} eskatu da.',
+  'lumen.discover.audiobookRequestFailed':
+    'Ezin izan da audioliburuaren eskaera osatu.',
+  'lumen.discover.audiobookLoadFailed':
+    'Ezin izan da audioliburuen atal hau kargatu.',
+  'lumen.discover.requesting': 'Eskatzen…',
+  'lumen.discover.requested': 'Eskatuta',
+  'lumen.discover.request': 'Eskatu',
+  'lumen.discover.bookSectionsFailed':
+    'Ezin izan dira liburu-apal pertsonalak kargatu.',
+  'lumen.tunerr.saveFailed': 'Ezin izan dira Tunerr-en ezarpenak gorde.',
+  'lumen.software.saveFailed':
+    'Ezin izan dira softwarea eskuratzeko ezarpenak gorde.',
+  'lumen.automaticBlocklist.what': 'blokeo-zerrenda automatikoaren ezarpenak',
+  'lumen.automaticBlocklist.keywordIds':
+    'Blokeo-zerrendako TMDB gako-hitzen IDak',
+  'lumen.automaticBlocklist.find': 'Bilatu gako-hitzak',
+  'lumen.automaticBlocklist.limit':
+    'Orrialde-muga blokeo-zerrendako etiketa edo genero bakoitzeko',
+  'lumen.automaticBlocklist.limitHelp':
+    'Sartu 0 eta 250 arteko zenbaki oso bat.',
+  'lumen.automaticBlocklist.genreWhat': 'generoak',
+  'lumen.music.requestQuotaReached': 'Musika-eskaeren muga bete da.',
+  'lumen.music.requestsRemaining':
+    '{limit} musika-eskaeratik {remaining} geratzen dira.',
+  'lumen.issues.field.releaseDate': 'Argitaratze-data',
+  'lumen.issues.field.runtime': 'Iraupena',
+  'lumen.issues.field.createdBy': 'Sortzailea',
+  'lumen.issues.field.createdDate': 'Sortze-data',
+  'lumen.issues.field.description': 'Deskribapena',
+  'lumen.issues.field.type': 'Mota',
+  'lumen.issues.field.affectedSeasons': 'Eragindako denboraldiak',
+  'lumen.issues.field.status': 'Egoera',
+  'lumen.issues.field.details': 'Xehetasunak',
+  'lumen.issues.unavailable': 'Ez dago eskuragarri',
+  'lumen.issues.viewDiscussion': 'Ikusi eztabaida',
+  'lumen.issues.field.firstPublished': 'Lehen argitalpena',
+  'lumen.issues.field.latestIssue': 'Azken alea',
+  'lumen.issues.field.pages': 'Orrialdeak',
+  'lumen.issues.field.issues': 'Aleak',
+  'lumen.issues.mediaUnavailable':
+    'Edukiari buruzko informazioa ez dago eskuragarri',
+  'lumen.availabilitySubscription.subscribe': 'Abisatu eskuragarri dagoenean',
+  'lumen.availabilitySubscription.unsubscribe':
+    'Desaktibatu eskuragarritasun-abisuak',
+  'lumen.availabilitySubscription.subscribed':
+    'Eduki hau eskuragarri dagoenean, abisua jasoko duzu.',
+  'lumen.availabilitySubscription.unsubscribed':
+    'Eskuragarritasun-abisuak desaktibatuta daude.',
+  'lumen.availabilitySubscription.requestEnded':
+    'Beste erabiltzaile baten eskaera ez dago jada aktibo eduki honetarako.',
+  'lumen.availabilitySubscription.updateFailed':
+    'Ezin izan dira eskuragarritasun-abisuak eguneratu. Saiatu berriro.',
+  'lumen.mediaServerCollections.title': '{server} zerbitzariko bildumak',
+  'lumen.mediaServerCollections.add': 'Gehitu {name} bildumara',
+  'lumen.mediaServerCollections.remove': 'Kendu {name} bildumatik',
+  'lumen.mediaServerCollections.added': '{name} bildumara gehitu da',
+  'lumen.mediaServerCollections.removed': '{name} bildumatik kendu da',
+  'lumen.mediaServerCollections.updateFailed':
+    'Ezin izan da bildumako aldaketa baieztatu. Kargatu berriro eta saiatu berriz.',
+  'lumen.mediaServerCollections.link':
+    'Lotu lehenik {server} zerbitzariko kontua.',
+  'lumen.mediaServerCollections.permission':
+    'Zure {server} zerbitzariko kontuak ez du bildumak kudeatzeko baimenik.',
+  'lumen.mediaServerCollections.missing':
+    'Telesail hau ez dago sarbidea duzun {server} zerbitzariko liburutegian.',
+  'lumen.mediaServerCollections.limit':
+    '{server} zerbitzariko bildumen zerrenda luzeegia da modu seguruan erakusteko.',
+  'lumen.mediaServerCollections.unavailable':
+    'Bildumak ez daude eskuragarri zerbitzari honetan.',
+  'lumen.mediaServerCollections.empty':
+    'Sortu lehenik bilduma bat {server} zerbitzarian.',
+  'lumen.mediaServerCollections.loading': 'Bildumak kargatzen…',
+  'lumen.mediaServerCollections.loadFailed':
+    'Ezin izan dira bildumak kargatu edo baieztatu.',
+  'lumen.mediaServerCollections.retry': 'Kargatu berriro bildumak',
+  'lumen.tv.episodeQueue.off': 'Atalen ilara: desaktibatuta',
+  'lumen.tv.episodeQueue.one': 'Atalen ilara: atal 1',
+  'lumen.tv.episodeQueue.many': 'Atalen ilara: {count} atal',
+  'lumen.videoPlayback.open': 'Erreprodukzio-aukerak',
+  'lumen.videoPlayback.title': 'Erreproduzitu filma',
+  'lumen.videoPlayback.quality4k': 'Erreprodukzio-kalitatea: 4K',
+  'lumen.videoPlayback.qualityHd': 'Erreprodukzio-kalitatea: HD',
+  'lumen.videoPlayback.catalog': 'Erreproduzitzeko moduko filma',
+  'lumen.videoPlayback.catalogFailure':
+    'Ezin izan da erreproduzitzeko elementua kargatu',
+  'lumen.videoPlayback.devices': 'Erreprodukzio-gailuak',
+  'lumen.videoPlayback.devicesFailure':
+    'Ezin izan dira erreprodukzio-gailuak kargatu',
+  'lumen.videoPlayback.retry': 'Saiatu berriro',
+  'lumen.videoPlayback.unavailable':
+    'Ez dago kalitate honetan erreproduzitzeko moduko filmik.',
+  'lumen.videoPlayback.loadingDevices': 'Erreprodukzio-gailuak kargatzen…',
+  'lumen.videoPlayback.device': 'Gailua',
+  'lumen.videoPlayback.chooseDevice': 'Aukeratu…',
+  'lumen.videoPlayback.starting': 'Abiarazten…',
+  'lumen.videoPlayback.playOnDevice': 'Erreproduzitu gailuan',
+  'lumen.videoPlayback.noDevices':
+    'Ez dago erreproduzitzeko baimena duen gailu aktiborik erabilgarri.',
+  'lumen.videoPlayback.deviceFailure':
+    'Ezin izan da erreprodukzioa hasi. Egiaztatu hautatutako gailua.',
+  'lumen.videoPlayback.playlistFailure':
+    'Ezin izan da erreprodukzio-zerrenda sortu.',
+  'lumen.videoPlayback.started':
+    'Erreprodukzioa hasi da gailu honetan: {device}.',
+  'lumen.videoPlayback.playlistWarning':
+    'Erreprodukzio-zerrenda sortzean, multimedia-zerbitzariko «Uneko hautapena» zerrenda ordeztuko da.',
+  'lumen.videoPlayback.creating': 'Sortzen…',
+  'lumen.videoPlayback.createPlaylist': 'Sortu erreprodukzio-zerrenda',
+  'lumen.videoPlayback.openPlaylist': 'Ireki multimedia-zerbitzarian',
+  'lumen.videoPlayback.close': 'Itxi',
+  'lumen.videoPlayback.invalidDevices':
+    'Ezin izan dira erreprodukzio-gailuak egiaztatu.',
+  'lumen.videoPlayback.seriesTitle': 'Erreproduzitu telesaila',
+  'lumen.videoPlayback.catalogSeries': 'Erreproduzi daitezkeen atalak',
+  'lumen.videoPlayback.invalidCatalog':
+    'Ezin izan dira erreproduzitzeko elementuak egiaztatu.',
+  'lumen.videoPlayback.episodes': 'Atalak',
+  'lumen.videoPlayback.episodesUnavailable':
+    'Ez dago kalitate honetan erreproduzi daitekeen atalik.',
+  'lumen.videoPlayback.selectEpisode':
+    'Hautatu gutxienez erreproduzi daitekeen atal bat.',
+  'lumen.videoPlayback.selectSeason':
+    'Hautatu denboraldiko atal guztiak: {season}',
+  'lumen.issues.openIssues': 'Arazo irekiak',
+  'lumen.tvAvailability.title': 'Atalen erabilgarritasuna',
+  'lumen.tvAvailability.seasonLabel': 'Erabilgarritasuna ikusteko denboraldia',
+  'lumen.tvAvailability.what': 'atalen erabilgarritasuna',
+  'lumen.tvAvailability.loadFailure':
+    'Ezin izan da atalen erabilgarritasuna kargatu',
+  'lumen.tvAvailability.retry': 'Saiatu berriro',
+  'lumen.tvAvailability.loading': 'Atalak kargatzen…',
+  'lumen.tvAvailability.empty': 'Ez da atalik aurkitu.',
+  'lumen.tvAvailability.noVisibleFile':
+    'Ez da ikusgai dagoen fitxategirik jakinarazi',
+  'lumen.tvAvailability.noFile': 'Ez da fitxategirik jakinarazi',
+  'lumen.tvAvailability.sourceHd': '{source} HD',
+  'lumen.tvAvailability.source4k': '{source} 4K',
+  'lumen.tvAvailability.sharedHd': 'HD partekatua',
+  'lumen.tvAvailability.shared4k': '4K partekatua',
+  'lumen.quickRequest.chooseDestination': 'Aukeratu helmuga',
+  'lumen.quickRequest.chooseQuality': 'Aukeratu kalitatea',
+  'lumen.quickRequest.entireSeries': 'Telesail osoa',
+  'lumen.quickRequest.quotaApproval':
+    'Eskaera honek zure kuota gainditzen du. Eskaeren kudeatzaile bati onar dezala eska diezaiokezu.',
+  'lumen.quickRequest.requestAnyway': 'Eskatu hala ere',
+  'lumen.quickRequest.requestApprovalAnyway': 'Eskatu onespena hala ere',
+  'lumen.quickRequest.title': 'Eskatu {title}',
+  'lumen.gameContent.title': 'Jokoaren edukia',
+  'lumen.gameContent.contentToRequest': 'Eskatu beharreko edukia',
+  'lumen.gameContent.baseGame': 'Oinarrizko jokoa',
+  'lumen.gameContent.selectedAddons': 'Hautatutako gehigarriak',
+  'lumen.gameContent.completeEdition': 'Edizio osoa',
+  'lumen.gameContent.inLibrary': 'Liburutegian',
+  'lumen.gameContent.storyContent': 'Istorioko edukia',
+  'lumen.gameContent.nonStoryContent': 'Istoriotik kanpoko edukia',
+  'lumen.gameContent.contentTypeUnknown': 'Eduki mota ezezaguna',
+  'lumen.gameContent.itemsMissing':
+    '{count} elementu falta dira zure liburutegian',
+  'lumen.gameContent.itemMissing': 'Elementu bat falta da zure liburutegian.',
+  'lumen.gameContent.loading': 'Edizioak egiaztatzen…',
+  'lumen.gameContent.editionContentsUnknown':
+    'Ez dakigu edizioak zer eduki duen.',
+  'lumen.gameContent.baseOwned': 'Oinarrizko jokoa baduzu jada.',
+  'lumen.gameContent.baseNotOwned':
+    'Oinarrizko jokoa ez dago oraindik zure liburutegian.',
+  'lumen.gameContent.requestSummary': 'Eskaera honekin zer eskuratuko duzun',
+  'lumen.gameContent.summaryBase': 'Eskatu oinarrizko jokoa.',
+  'lumen.gameContent.summaryAddons':
+    'Eskatu gehigarri hauek: {titles}. Beharrezkoa bada, eskatu oinarrizko jokoa ere.',
+  'lumen.gameContent.summaryChooseAddons':
+    'Hautatu gutxienez gehigarri bat edo aukeratu oinarrizko jokoa.',
+  'lumen.gameContent.summaryEdition': 'Eskatu {title} eta falta zaizun edukia.',
+  'lumen.cards.preferenceDescription':
+    'Erakutsi izenburuak filmen, telesailen, musikaren eta liburuen kartelen azpian. Kontuaren ezarpenetan, mota bakoitzerako aukera bat dago.',
+  'lumen.requestEdit.title': 'Aldatu {title} izenbururako eskaera',
+  'lumen.requestEdit.askedBy': 'Eskatzailea: {name}',
+  'lumen.requestEdit.seasons': 'Denboraldiak',
+  'lumen.requestEdit.requestedEpisodes': 'Eskatutako atalak: {count}',
+  'lumen.requestEdit.episodeCount': '{count} atal',
+  'lumen.requestEdit.approve': 'Onetsi',
+  'lumen.requestEdit.save': 'Gorde',
+  'lumen.requestEdit.saveAndRetry': 'Gorde eta saiatu berriro',
+  'lumen.requestEdit.approved': 'Eskaera onetsi da',
+  'lumen.requestEdit.changedAndSent': 'Eskaera aldatu eta berriro bidali da',
+  'lumen.requestEdit.changed': 'Eskaera aldatu da',
+  'lumen.requestEdit.couldNotChange': 'Ezin izan da eskaera aldatu',
+  'lumen.liveTv.airings': 'Zuzeneko telebistako emanaldiak',
+  'lumen.liveTv.checkingGuide': 'Programazio-gida egiaztatzen…',
+  'lumen.liveTv.unavailable': 'Zuzeneko telebista ez dago erabilgarri.',
+  'lumen.liveTv.guideNotReady':
+    'Zuzeneko telebistaren programazio-gida ez dago prest oraindik.',
+  'lumen.liveTv.checkAgain': 'Egiaztatu berriro',
+  'lumen.liveTv.noAirings': 'Izenburu hau ez dago datozen emankizunen artean.',
+  'lumen.liveTv.viewOnly':
+    'Zure kontuarekin emankizunak ikus ditzakezu, baina ezin duzu grabaziorik eskatu.',
+  'lumen.liveTv.seriesSubmitted': 'Telesaila grabatzeko eskaera bidalita',
+  'lumen.liveTv.recordSeries': 'Grabatu telesaila',
+  'lumen.liveTv.seasonEpisode': '{season}. denboraldia, {episode}. atala',
+  'lumen.liveTv.requestSubmitted': 'Eskaera bidalita',
+  'lumen.liveTv.recordAiring': 'Grabatu emankizuna',
+  'lumen.liveTv.viewRecordings': 'Ikusi grabazioak',
+  'lumen.liveTv.findAirings': 'Bilatu zuzeneko telebista-emankizunak',
+  'lumen.liveTv.recordingPending': 'Grabazio-eskaera onarpenaren zain dago.',
+  'lumen.liveTv.recordingScheduled': 'Grabazioa programatu da.',
+  'lumen.liveTv.recordingFailed': 'Ezin izan da grabazioa eskatu.',
+  'lumen.continuation.title': 'Jarraipena mangan eta eleberrian',
+  'lumen.continuation.hideSources': 'Ezkutatu iturriak',
+  'lumen.continuation.findSources': 'Bilatu iturriak',
+  'lumen.continuation.season': 'Denboraldia',
+  'lumen.continuation.seasonLabel': 'Jarraipena bilatzeko denboraldia',
+  'lumen.continuation.thisEntry': 'Anime-sarrera hau',
+  'lumen.continuation.seasonNumber': '{number}. denboraldia',
+  'lumen.continuation.sourceMaterial': 'jatorrizko materiala',
+  'lumen.continuation.searching': 'Jatorrizko materiala bilatzen…',
+  'lumen.continuation.noSource':
+    'Ez da denboraldi honen jatorrizko materialik aurkitu.',
+  'lumen.continuation.ordered':
+    'Denboraldiak estreinaldi-hurrenkeraren arabera parekatzen dira.',
+  'lumen.continuation.novel': 'Eleberria',
+  'lumen.continuation.manga': 'Manga',
+  'lumen.continuation.confidence': 'Fidagarritasuna: {confidence}',
+  'lumen.continuation.confidence.high': 'handia',
+  'lumen.continuation.confidence.moderate': 'ertaina',
+  'lumen.continuation.confidence.low': 'txikia',
+  'lumen.continuation.seasonEndsAt': 'Denboraldiaren amaiera: {position}.',
+  'lumen.continuation.seasonEndUnknown':
+    'Ez dakigu denboraldia non amaitzen den.',
+  'lumen.continuation.estimated': 'Jarraitzeko gutxi gorabeherako puntua',
+  'lumen.continuation.continueAt': 'Jarraitu hemendik',
+  'lumen.continuation.estimateHint':
+    'Denboraldia non amaitzen den kontuan hartuta kalkulatu da. Katalogoak ez du zehazten nondik jarraitu.',
+  'lumen.continuation.volumeUnconfirmed':
+    'Ez dago baieztatuta jarraipena zein liburukitan dagoen.',
+  'lumen.continuation.translationPending': 'Itzulpenaren zain',
+  'lumen.continuation.available': 'Eskuragarri',
+  'lumen.continuation.inLanguage': '{language} hizkuntzan',
+  'lumen.continuation.evidence': 'Bat-etortzearen frogak',
+  'lumen.continuation.searchFor': 'Bilatu {title}',
+  'lumen.continuation.volume': '{number}. liburukia',
+  'lumen.continuation.chapter': '{number}. kapitulua',
+  'lumen.continuation.target.start': 'Hasi hasieratik',
+  'lumen.continuation.target.continuation': 'Ireki jarraipeneko liburukia',
+  'lumen.continuation.target.series': 'Ireki jatorrizkoa',
+  'lumen.managedPermissions.adminWarning':
+    'Administratzaileek baimen guztiak dituzte.',
+  'lumen.managedPermissions.ageGate': 'Adin-murrizketa',
+  'lumen.managedPermissions.ageGate.default':
+    'Erabili zerbitzariaren ezarpen lehenetsia',
+  'lumen.managedPermissions.ageGate.restricted': 'Murrizketarekin',
+  'lumen.managedPermissions.ageGate.unrestricted': 'Murrizketarik gabe',
+  'lumen.managedPermissions.confirmBody':
+    'Baimen berriak berehala jarriko dira indarrean.',
+  'lumen.managedPermissions.confirmTitle': '{name} kontuaren baimenak gorde?',
+  'lumen.managedPermissions.delegationWarning':
+    'Kontu honek zuri eskuordetutako baimenez bestelakoak ere baditu.',
+  'lumen.managedPermissions.destinationsLabel': 'Eskaeren helmugak',
+  'lumen.managedPermissions.goBack': 'Itzuli',
+  'lumen.managedPermissions.groupLabel': 'Baimen esplizituak',
+  'lumen.managedPermissions.loadFailure': 'Ezin izan dira baimenak kargatu',
+  'lumen.managedPermissions.loading': 'Baimenak kargatzen…',
+  'lumen.managedPermissions.radarrLoadFailure':
+    'Ezin izan dira Radarr zerbitzuko helmugak kargatu',
+  'lumen.managedPermissions.retry': 'Saiatu berriro',
+  'lumen.managedPermissions.save': 'Gorde baimenak',
+  'lumen.managedPermissions.saveFailure': 'Ezin izan dira baimenak gorde.',
+  'lumen.managedPermissions.saved': 'Baimenak gorde dira.',
+  'lumen.managedPermissions.sonarrLoadFailure':
+    'Ezin izan dira Sonarr zerbitzuko helmugak kargatu',
+  'lumen.managedPermissions.title': 'Baimen esplizituak',
+  'lumen.permissions.group.4k': '4K',
+  'lumen.permissions.group.administration': 'Administrazioa',
+  'lumen.permissions.group.auto-approve': 'Onarpen automatikoa',
+  'lumen.permissions.group.auto-request-from-watchlists':
+    'Ikusteko zerrendetatik automatikoki eskatu',
+  'lumen.permissions.group.issues-and-visibility':
+    'Intzidentziak eta ikusgaitasuna',
+  'lumen.permissions.group.other': 'Bestelakoak',
+  'lumen.permissions.group.requests': 'Eskaerak',
+  'lumen.accessibility.chooseEdition': 'Aukeratu edizioa',
+  'lumen.accessibility.chooseSeasons': 'Aukeratu denboraldiak',
+  'lumen.accessibility.browseGenre': 'Arakatu {name} generoko edukia',
+  'lumen.accessibility.browseMoviesFromCompany':
+    'Arakatu {name} konpainiaren filmak',
+  'lumen.accessibility.browseSeriesFromCompany':
+    'Arakatu {name} konpainiaren telesailak',
+  'lumen.accessibility.loading': 'Kargatzen',
+  'lumen.accessibility.read': 'Irakurri',
+  'lumen.accessibility.readInKavita': 'Irakurri {title} Kavita aplikazioan',
+  'lumen.accessibility.requestAnotherNarrator': 'Eskatu beste narratzaile bat',
+  'lumen.accessibility.scrollBack': 'Joan atzera',
+  'lumen.accessibility.scrollForward': 'Joan aurrera',
+  'lumen.collectionDetail.added': 'Bilduma blokeo-zerrendara gehitu da.',
+  'lumen.collectionDetail.blockedCount':
+    '{total} filmetatik {blocked} blokeo-zerrendan',
+  'lumen.collectionDetail.blocklist': 'Gehitu blokeo-zerrendara',
+  'lumen.collectionDetail.blocklistExplanation':
+    'Bilduma honetako film guztien eskaera berriak blokeatuko dira.',
+  'lumen.collectionDetail.changeUnconfirmed':
+    'Ezin izan da aldaketa baieztatu. Begiratu bilduma berriro saiatu aurretik.',
+  'lumen.collectionDetail.checkFailure':
+    'Ezin izan da multimedia-zerbitzaria egiaztatu.',
+  'lumen.collectionDetail.checkingLibraries':
+    'Multimedia-zerbitzariko liburutegiak egiaztatzen…',
+  'lumen.collectionDetail.confirmBlocklist':
+    'Bilduma hau blokeo-zerrendara gehitu nahi duzu?',
+  'lumen.collectionDetail.confirmUnblock': 'Bilduma hau desblokeatu nahi duzu?',
+  'lumen.collectionDetail.item': 'bilduma hau',
+  'lumen.collectionDetail.loadFailure': 'Ezin izan da bilduma hau kargatu',
+  'lumen.collectionDetail.loading': 'Bilduma kargatzen…',
+  'lumen.collectionDetail.mediaServerCollection':
+    'Multimedia-zerbitzariko bilduma',
+  'lumen.collectionDetail.mediaServerLibraries':
+    'multimedia-zerbitzariko liburutegiak',
+  'lumen.collectionDetail.movieCount': '{count} film',
+  'lumen.collectionDetail.movies': 'Filmak',
+  'lumen.collectionDetail.noMovies': 'Ez dago filmik zerrendan.',
+  'lumen.collectionDetail.notFound': 'Ez da bilduma aurkitu.',
+  'lumen.collectionDetail.oneMovie': '{count} film',
+  'lumen.collectionDetail.removed': 'Bilduma blokeo-zerrendatik kendu da.',
+  'lumen.collectionDetail.retry': 'Saiatu berriro',
+  'lumen.collectionDetail.serverUnsupported':
+    'Multimedia-zerbitzari honek ez du bildumak aldatzeko aukerarik ematen.',
+  'lumen.collectionDetail.unblock': 'Desblokeatu bilduma',
+  'lumen.collectionDetail.unblockExplanation':
+    'Bilduma honetako film guztiak kenduko dira blokeo-zerrendatik, baita banaka blokeatutakoak ere.',
+  'lumen.collectionDetail.verifyFailure':
+    'Ezin izan da bilduma hau multimedia-zerbitzarian egiaztatu.',
+  'lumen.collectionDetail.watchTrailer': 'Ikusi trailerra',
+  'lumen.requestFiles.audiobook': 'Audioliburua',
+  'lumen.requestFiles.availableRequests': 'eskaera eskuragarriak',
+  'lumen.requestFiles.checking':
+    'Deskargatzeko fitxategirik dagoen egiaztatzen…',
+  'lumen.requestFiles.checkingRequests': 'Zure eskaerak egiaztatzen…',
+  'lumen.requestFiles.close': 'Itxi',
+  'lumen.requestFiles.dialogLabel': 'Deskargatu eskaeraren fitxategiak',
+  'lumen.requestFiles.downloadAudiobook': 'Deskargatu audioliburua',
+  'lumen.requestFiles.downloadEbook': 'Deskargatu liburu elektronikoa',
+  'lumen.requestFiles.ebook': 'Liburu elektronikoa',
+  'lumen.requestFiles.item': 'eskaeraren fitxategiak',
+  'lumen.requestFiles.loadFailure':
+    'Ezin izan dira eskaeraren fitxategiak kargatu',
+  'lumen.requestFiles.none': 'Ez da deskargatzeko fitxategirik aurkitu.',
+  'lumen.requestFiles.request': 'Eskaera',
+  'lumen.requestFiles.requestNumber': '#{id} eskaera',
+  'lumen.requestFiles.requestsLoadFailure':
+    'Ezin izan dira eskuragarri dauden eskaerak kargatu',
+  'lumen.requestFiles.retry': 'Egiaztatu berriro',
+  'lumen.requestFiles.sourcesFailed': 'Ezin izan dira iturri batzuk egiaztatu.',
+  'lumen.requestFiles.title': 'Deskargatu fitxategiak',
+  'lumen.detail.serverLoadFailed':
+    'Ezin izan dira eskaeren zerbitzariak kargatu.',
+  'lumen.detail.serverSettingsFailed':
+    'Ezin izan dira {service} zerbitzuko eskaera-aukerak kargatu. Egiaztatu zerbitzua eta saiatu berriro.',
+  'lumen.requests.row.comicProgress': '{owned}/{total} liburutegian',
+  'lumen.requests.row.partlyInLibrary': 'Zati bat liburutegian',
+  'lumen.requests.row.complete': 'Osatuta',
+  'lumen.requests.row.inLibrary': 'Liburutegian',
+  'lumen.requests.row.fourKOn': '4K, {server} zerbitzarian',
+  'lumen.requests.row.onServer': '{server} zerbitzarian',
+  'lumen.requests.row.waitingApproval': 'Onarpenaren zain',
+  'lumen.requests.row.requested': 'Eskatuta',
+  'lumen.requests.row.approved': 'Onartuta',
+  'lumen.requests.row.searching': 'Bilatzen',
+  'lumen.requests.row.queued': 'Ilaran',
+  'lumen.requests.row.downloading': 'Deskargatzen',
+  'lumen.requests.row.downloadingPercent': 'Deskargatzen (%{percent})',
+  'lumen.requests.row.importing': 'Inportatzen',
+  'lumen.requests.row.differentEdition': 'Beste edizio bat liburutegian',
+  'lumen.requests.row.checkingLibrary': 'Liburutegia egiaztatzen',
+  'lumen.requests.row.failed': 'Ezin izan da eskuratu',
+  'lumen.requests.row.declined': 'Baztertuta',
+  'lumen.requests.row.cancelled': 'Bertan behera utzita',
+  'lumen.requests.row.unavailable': 'Ez dago eskuragarri',
+  'lumen.requests.row.statusUnavailable': 'Egoera ez dago eskuragarri',
+  'lumen.requests.row.partlyOnServer': 'Zati bat {server} zerbitzarian',
+  'lumen.people.externalLinks': 'Kanpoko estekak',
+  'lumen.people.showMoreBiography': 'Erakutsi biografia gehiago',
+  'lumen.people.showLessBiography': 'Erakutsi biografia gutxiago',
+  'lumen.collectionMetadata.cast': 'Aktoreak',
+  'lumen.collectionMetadata.crew': 'Lantaldea',
+  'lumen.collectionMetadata.subjectTags': 'Gaien etiketak',
+  'lumen.collectionMetadata.loading': 'Bildumaren xehetasunak kargatzen…',
+  'lumen.collectionMetadata.loadFailure':
+    'Ezin izan dira bildumaren xehetasunak kargatu.',
+  'lumen.collectionMetadata.partialFailure':
+    'Ezin izan dira filmen xehetasun batzuk kargatu.',
+  'lumen.collectionMetadata.retry': 'Saiatu berriro',
+  'lumen.collectionMetadata.noCredits': 'Ez dago krediturik eskuragarri.',
+  'lumen.collectionMetadata.noTags': 'Ez dago gai-etiketarik eskuragarri.',
+  'lumen.music.ratings': 'Balorazioak',
+  'lumen.music.ratingsFailed': 'Ezin izan dira balorazioak kargatu.',
+  'lumen.music.ratingUnavailable':
+    '{source}: aldi baterako ez dago erabilgarri',
+  'lumen.music.ratingScore':
+    '{source}: {score}/{scale}, {votes} botoren arabera',
+  'lumen.music.noRating': '{source}: ez dago baloraziorik',
+  'lumen.music.editionCompare': 'Alderatu edizioak',
+  'lumen.music.editionRequested': '{title} eskatu da.',
+  'lumen.music.editionRequestFailed': 'Ezin izan da edizio hau eskatu.',
+  'lumen.music.editionTrackCount': '{count} pista',
+  'lumen.music.extraTracks': 'Pista gehigarriak: {tracks}',
+  'lumen.music.missingTracks': 'Falta diren pistak: {tracks}',
+  'lumen.music.requestEdition': 'Eskatu edizio hau',
+  'lumen.music.editionMasteringNote':
+    'Audioaren masterizazioa edizio batetik bestera alda daiteke; pista-zerrendek bakarrik ez dute soinuaren kalitatea zehazten.',
+  'lumen.music.edition.standard': 'Estandarra',
+  'lumen.music.edition.deluxe': 'Luxuzkoa',
+  'lumen.music.edition.remaster': 'Birmasterizatua',
+  'lumen.music.edition.expanded': 'Zabaldua',
+  'lumen.music.edition.anniversary': 'Urteurrenekoa',
+  'lumen.music.edition.other': 'Bestelakoa',
+  'lumen.music.health.button': 'Liburutegiaren osasuna',
+  'lumen.music.health.title': 'Liburutegiaren osasuna',
+  'lumen.music.health.loading': 'Musika-liburutegia egiaztatzen…',
+  'lumen.music.health.loadFailed':
+    'Ezin izan da albumari dagokion liburutegiaren osasun-informazioa kargatu.',
+  'lumen.music.health.retry': 'Saiatu berriro',
+  'lumen.music.health.none': 'Ez da arazo irekirik aurkitu album honetan.',
+  'lumen.music.health.severity': 'Larritasuna',
+  'lumen.music.health.status': 'Egoera',
+  'lumen.music.health.fixable': 'Automatikoki konpon daiteke',
+  'lumen.music.health.starting': 'Abiarazten…',
+  'lumen.music.health.fixAll': 'Konpondu {count} arazo Soulseek erabiliz',
+  'lumen.music.health.started': '{count} arazo konpontzen hasi da.',
+  'lumen.music.health.failed': 'Ezin izan da liburutegia konpontzen hasi.',
+  'lumen.music.health.SuspectedTranscode': 'Transkodetze-zantzuak',
+  'lumen.music.health.NonCanonicalVariant': 'Aldaera ez-kanonikoa',
+  'lumen.music.health.TrackNotInTaggedRelease':
+    'Pista ez dago etiketan adierazitako edizioan',
+  'lumen.music.health.MissingTrackInRelease': 'Pista falta da',
+  'lumen.music.health.CorruptedFile': 'Fitxategia hondatuta',
+  'lumen.music.health.MissingMetadata': 'Metadatuak falta dira',
+  'lumen.music.health.MultipleVariants': 'Hainbat aldaera',
+  'lumen.music.health.WrongDuration': 'Iraupen okerra',
+  'lumen.music.health.fixOne': 'Konpondu arazo 1 Soulseek erabiliz',
+  'lumen.videoRating.critics': 'Rotten Tomatoes: kritikariak',
+  'lumen.videoRating.audience': 'Rotten Tomatoes: ikusleak',
+  'lumen.videoRating.imdb': 'IMDb',
+  'lumen.videoRating.metacritic': 'Metacritic',
+  'lumen.videoRating.trakt': 'Trakt',
+  'lumen.videoRating.tmdb': 'TMDB',
+  'lumen.videoRating.criticsShort': 'K',
+  'lumen.videoRating.audienceShort': 'I',
+  'lumen.videoRating.heading': 'Balorazioak',
+  'lumen.videoRating.showForTitle': 'Ikusi {title} tituluaren balorazioak',
+  'lumen.videoRating.close': 'Itxi balorazioak',
+  'lumen.videoRating.loading': 'Balorazioak kargatzen…',
+  'lumen.videoRating.unavailable': 'Ez dago baloraziorik eskuragarri',
+  'lumen.videoRating.loadFailed': 'Ezin izan dira balorazioak kargatu.',
+  'lumen.manageVideo.downloadClient': 'Bezeroa: {name}',
+  'lumen.manageVideo.liveSeeds': 'Partekatzaileak: {count}',
+  'lumen.admin.dest.aurral': 'Aurral zerbitzuak',
+  'lumen.collectors.unavailableSocial':
+    'Bildumagileen hautaketak ikusteko, federazio soziala gaituta egon behar da.',
+  'lumen.music.all': 'Guztiak',
+  'lumen.music.artists': 'Artistak',
+  'lumen.music.browseCatalog': 'Arakatu katalogoa',
+  'lumen.music.genres': 'Generoak',
+  'lumen.music.genresArtists': '{genre} generoko artistak',
+  'lumen.music.newReleases': 'Argitalpen berriak',
+  'lumen.music.noGenreMatches': 'Ez da genero horretako artistarik aurkitu.',
+  'lumen.music.noRequests': 'Oraindik ez dago musika-eskaerarik.',
+  'lumen.music.noResults': 'Saiatu beste artista, album edo abesti batekin.',
+  'lumen.music.noResultsTitle': 'Ez da ezer aurkitu',
+  'lumen.music.requestSong': 'Eskatu abestia',
+  'lumen.music.requestTrack': 'Eskatu pista',
+  'lumen.music.requestingTrack': 'Eskaera bidaltzen…',
+  'lumen.music.requestedSongToast': '{title} eskatu da',
+  'lumen.music.requestSongFailed': 'Ezin izan da abesti hau eskatu.',
+  'lumen.music.requestStatus.searching': 'Bilatzen',
+  'lumen.music.requestStatus.declined': 'Baztertuta',
+  'lumen.music.requestStatus.failed': 'Huts egin du',
+  'lumen.music.requestStatus.cancelled': 'Bertan behera utzita',
+  'lumen.music.searchPlaceholderAurral':
+    'Bilatu abestiak, albumak eta artistak…',
+  'lumen.music.seeAllSongs': 'Ikusi abesti guztiak',
+  'lumen.music.shortcuts': 'Musikarako lasterbideak',
+  'lumen.music.singlesEps': 'Singleak eta EPak',
+  'lumen.music.songs': 'Abestiak',
+  'lumen.music.subtitleAurral':
+    'Eskatu album bat, eta Aurralek zure musika-liburutegira gehituko du.',
+  'lumen.music.topResult': 'Emaitza nagusia',
+  'lumen.music.topSongs': 'Abesti nagusiak',
+  'lumen.music.trendingArtists': 'Gori-gorian dauden artistak',
+  'lumen.music.trendingSongs': 'Gori-gorian dauden abestiak',
+  'lumen.music.type.album': 'Albuma',
+  'lumen.music.type.artist': 'Artista',
+  'lumen.music.type.song': 'Abestia',
+  'lumen.music.viewAll': 'Ikusi guztiak',
+  'lumen.music.yourRequests': 'Zure musika-eskaerak',
+  'lumen.requests.openInAurral': 'Ireki Aurralen',
+  'lumen.requests.openTrackRequests': 'Ireki abesti-eskaerak',
+  'lumen.shell.searchMusic': 'Bilatu albumak eta artistak…',
+  'lumen.songIdentify.unavailable':
+    'Abestiak identifikatzeko, administratzaile batek slskdN konektatu behar du.',
+  'lumen.songIdentify.unavailableAurral':
+    'Ezin da abestirik identifikatu administratzaile batek Aurralen abesti-eskaerak gaitu arte.',
+  'lumen.trackRequests.unavailable':
+    'Ezin da abestirik eskatu administratzaile batek Aurral edo slskdN konektatu arte.',
+  'lumen.trackRequests.unavailableAurral':
+    'Ezin da abestirik eskatu administratzaile batek Aurralen abesti-eskaerak gaitu arte.',
+  'lumen.podcasts.allCategories': 'Guztiak',
+  'lumen.podcasts.becauseGenre': '{genre} generoko podcast gehiago',
+  'lumen.podcasts.categories': 'Kategoriak',
+  'lumen.podcasts.downloadingNow': 'Deskargatzen',
+  'lumen.podcasts.downloads': 'Deskargak',
+  'lumen.podcasts.followFailed': 'Ezin izan da podcast hau jarraitu.',
+  'lumen.podcasts.followHelpPreview':
+    'Podcasta jarraitzen baduzu, zure podcastetara gehituko da, azken 3 atalak deskargatuko dira eta atal berriak argitaratu ahala deskargatuko dira. Bestela, nahi dituzun atalak bakarrik deskarga ditzakezu.',
+  'lumen.podcasts.followTitle': '{title} jarraitu nahi duzu?',
+  'lumen.podcasts.followedToast': '{title} jarraitzen',
+  'lumen.podcasts.inYourPodcasts': 'Zure podcastetan',
+  'lumen.podcasts.newEpisodes': 'Atal berriak',
+  'lumen.podcasts.notSetUp': 'Podcastak ez daude konfiguratuta oraindik',
+  'lumen.podcasts.notSetUpHelp':
+    'Podcastak erabiltzeko, podcast-liburutegi bat behar da Audiobookshelf-en.',
+  'lumen.podcasts.searchPlaceholder2':
+    'Bilatu podcastak izenaren edo gaiaren arabera…',
+  'lumen.podcasts.sections': 'Podcasten atalak',
+  'lumen.podcasts.subscribeBody':
+    'Azken 3 atalak orain deskargatuko dira, eta atal berriak, argitaratu ahala. Gero, aurreko atalak aukeratu ahal izango dituzu.',
+  'lumen.podcasts.title': 'Podcastak',
+  'lumen.podcasts.topInGenre': '{genre} generoko podcast nagusiak',
+  'lumen.podcasts.topPodcasts': 'Podcast nagusiak',
+  'lumen.podcasts.unavailable': 'Ezin izan dira podcastak kargatu',
+  'lumen.podcasts.waiting': 'Zain',
+  'lumen.podcasts.welcomeBody':
+    'Podcast bat jarraitzen baduzu, haren atal berriak automatikoki deskargatuko dira. Bilatu goian edo hasi beheko sailkapenak arakatzen.',
+  'lumen.podcasts.welcomeTitle': 'Aurkitu entzuteko zerbait',
+  'lumen.podcasts.yourShows': 'Zure podcastak',
+  'lumen.music.discover': 'Ezagutu',
+  'lumen.music.activity': 'Jarduera',
+  'lumen.podcasts.openAbs': 'Ireki Audiobookshelf',
+  'lumen.podcasts.inLibrary': 'Zure podcasten artean',
+  'lumen.podcasts.episodeCount': '{count} atal',
+  'lumen.podcasts.followingShort': 'Jarraitzen',
+  'lumen.podcasts.downloadedShort': '{count} deskargatuta',
+  'lumen.podcasts.keepTyping': 'Jarraitu idazten podcastak bilatzeko.',
+  'lumen.podcasts.tryAnother': 'Saiatu beste izen edo gai batekin.',
+  'lumen.podcasts.moreShows': 'Podcast gehiago',
+  'lumen.podcasts.shows': 'Podcastak',
+  'lumen.podcasts.openShow': 'Ireki podcasta',
+  'lumen.podcasts.openShowInAbs': 'Ireki {title} Audiobookshelf-en',
+  'lumen.podcasts.empty': 'Oraindik ez dago podcastik',
+  'lumen.podcasts.emptyHelp2':
+    'Aurkitu podcast bat Ezagutu atalean edo erabili bilaketa. Podcast bat jarraitzen baduzu, atal berriak automatikoki deskargatuko dira.',
+  'lumen.podcasts.filterShows': 'Iragazi zure podcastak',
+  'lumen.podcasts.sortAdded': 'Gehitu berriak',
+  'lumen.podcasts.sortTitle': 'Izenburua',
+  'lumen.podcasts.noShowMatch': 'Zure podcastetako bat ere ez dator bat.',
+  'lumen.podcasts.nothingDownloading': 'Ez da ezer deskargatzen ari',
+  'lumen.podcasts.nothingDownloadingHelp':
+    'Deskargatzeko aukeratzen dituzun atalak eta jarraitzen dituzun podcasten atal berriak hemen agertuko dira deskargatu bitartean.',
+  'lumen.podcasts.downloadingCount': '{count} deskargatzen',
+  'lumen.podcasts.played': 'Entzunda',
+  'lumen.podcasts.moreFailed': 'Ezin izan dira atal gehiago kargatu.',
+  'lumen.podcasts.alreadyHaveAll': 'Atal guztiak badituzu jada',
+  'lumen.podcasts.queued': '{count} atal deskargatzen',
+  'lumen.podcasts.getAllFailed': 'Ezin izan dira atalak deskargatu.',
+  'lumen.podcasts.notInFeed': 'Atal hori jada ez dago RSS jarioan',
+  'lumen.podcasts.alreadyHave': 'Atal hori baduzu jada',
+  'lumen.podcasts.queuedOne': 'Atal 1 deskargatzen',
+  'lumen.podcasts.getFailed': 'Ezin izan da atal hori deskargatu.',
+  'lumen.podcasts.removePlayedOn':
+    'Entzundako atalak ezabatu egingo dira haiek baino 4 atal berriago eskuragarri egon bezain laster, norbait oraindik entzuten ari ez bada',
+  'lumen.podcasts.removePlayedOff': 'Entzundako atalak ez dira ezabatuko',
+  'lumen.podcasts.autoFailed': 'Ezin izan da ezarpen hori aldatu.',
+  'lumen.podcasts.removedShowToast': '{title} kendu da',
+  'lumen.podcasts.unfollowedToast': 'Jada ez duzu {title} jarraitzen',
+  'lumen.podcasts.removedFromShowsToast': '{title} kendu da',
+  'lumen.podcasts.removeFailed': 'Ezin izan da podcasta kendu.',
+  'lumen.podcasts.back': 'Itzuli podcastetara',
+  'lumen.podcasts.oneDownloaded': 'Atal 1 deskargatuta',
+  'lumen.podcasts.downloadedCount': '{count} atal deskargatuta',
+  'lumen.podcasts.listen': 'Entzun Audiobookshelf-en',
+  'lumen.podcasts.following': 'Jarraitzen',
+  'lumen.podcasts.removeFromShows': 'Kendu nire podcastetatik',
+  'lumen.podcasts.followHelpOn':
+    'Atal berriak argitaratu ahala deskargatzen dira automatikoki. Sakatu «Jarraitzen» jarraitzeari uzteko.',
+  'lumen.podcasts.followHelpOff':
+    'Jarraitu podcasta atal berriak argitaratu ahala deskargatzeko.',
+  'lumen.podcasts.removePlayed': 'Ezabatu entzundako atalak',
+  'lumen.podcasts.removePlayedHelp':
+    'Norbaitek osorik entzundako atalak ezabatu egiten dira 4 atal berriago deskargatutakoan. Inork osorik entzun ez dituenak edo norbait oraindik entzuten ari denak ez dira ezabatzen.',
+  'lumen.podcasts.episodes': 'Atalak',
+  'lumen.podcasts.noEpisodes':
+    'Oraindik ez da atalik deskargatu. Aukeratu batzuk beheko zerrendan.',
+  'lumen.podcasts.moreEpisodes': 'Deskargatzeko atal gehiago',
+  'lumen.podcasts.getLatest': 'Deskargatu azken {count} atalak',
+  'lumen.podcasts.getAll': 'Deskargatu {count} atalak',
+  'lumen.podcasts.removePlayedTitle':
+    '{title} podcastaren entzundako atalak ezabatu?',
+  'lumen.podcasts.removePlayedBody':
+    'Norbaitek osorik entzundako atalak Audiobookshelf-etik ezabatzen dira 4 atal berriago deskargatutakoan, beste norbait oraindik entzuten ari ez bada. Ezabatutako atalak berriro deskarga daitezke beheko zerrendatik.',
+  'lumen.podcasts.turnOn': 'Aktibatu',
+  'lumen.podcasts.getAllTitle': '{count} atalak deskargatu?',
+  'lumen.podcasts.getAllBody':
+    'Audiobookshelf-en oraindik ez dauden {title} podcastaren atal guztiak deskargatuko dira, berrienetik zaharrenera. Atal asko baditu, baliteke deskargak denbora luzea behar izatea eta leku asko hartzea.',
+  'lumen.podcasts.getAllConfirm': 'Deskargatu guztiak',
+  'lumen.podcasts.unfollowTitle': '{title} jarraitzeari utzi?',
+  'lumen.podcasts.unfollowLastBody':
+    'Beste inork ez du podcast hau jarraitzen. Horregatik, guztientzat kenduko dira Audiobookshelf-etik bai podcasta, bai deskargatutako atalak.',
+  'lumen.podcasts.unfollowSharedBody':
+    'Zure podcastetatik kenduko da. Beste batzuek oraindik jarraitzen dutenez, Audiobookshelf-en geratuko da.',
+  'lumen.podcasts.unfollowRemove': 'Utzi jarraitzeari eta kendu',
+  'lumen.podcasts.removeFromShowsTitle': '{title} zure podcastetatik kendu?',
+  'lumen.podcasts.removeLastBody':
+    'Beste inork ez du podcast hau bere zerrendan. Horregatik, guztientzat kenduko dira Audiobookshelf-etik bai podcasta, bai deskargatutako atalak.',
+  'lumen.podcasts.removeSharedBody':
+    'Beste batzuek oraindik beren zerrendan dutenez, Audiobookshelf-en geratuko da.',
+  'lumen.podcasts.removeConfirm': 'Kendu',
+  'lumen.podcasts.noFeed': 'Podcast horren esteka falta da.',
+  'lumen.podcasts.notInLibraryAskAdmin':
+    'Podcast hau ez dago oraindik zure podcasten artean. Podcastak kudeatzen dituen norbaitek zure ordez jarrai dezake.',
+  'lumen.podcasts.feedFailed': 'Ezin izan da podcast hori kargatu.',
+  'lumen.podcasts.addedNoDownloads':
+    '{title} gehitu da, baina ezin izan da atalen deskarga hasi. Saiatu berriro podcastaren orritik.',
+  'lumen.podcasts.followedNoDownloads':
+    '{title} jarraitzen ari zara, baina ezin izan da lehen atalen deskarga hasi. Aukeratu atalak zerrendan.',
+  'lumen.podcasts.notInYourPodcasts': 'Ez dago zure podcasten artean',
+  'lumen.podcasts.cannotSubscribe':
+    'Eskatu administratzaile bati podcast hau gehitzeko',
+  'lumen.podcasts.getAllEpisodes': 'Deskargatu atal guztiak',
+  'lumen.podcasts.latestEpisodes': 'Azken atalak',
+  'lumen.podcasts.getAllPreviewBody':
+    'Podcasta gehituko da eta atal guztiak Audiobookshelf-era deskargatuko dira. Atal berriak podcasta jarraitzen baduzu soilik deskargatuko dira. Atal asko baditu, deskargak denbora luzea eta biltegiratze-leku handia har ditzake.',
+  'lumen.music.player.shelf': 'Shelf aplikazioa',
+  'lumen.music.playOpensIn': 'Erreproduzitzeko aplikazioa: {app}',
+  'lumen.music.player.aurralHelp':
+    'Abestia edo albuma Aurralen irekitzen du. Erreproduzitzeko botoiak Aurralen fitxa bera erabiltzen du beti, arakatzen duzun bitartean musikak jotzen jarrai dezan.',
+  'lumen.music.player.aurralMissing':
+    'Aurralek oraindik ez du web-helbiderik SeerrNGn.',
+  'lumen.music.player.plexHelp':
+    'Plexen bilatzen du, beti fitxa bera erabiliz.',
+  'lumen.music.player.shelfHelp':
+    'Shelf mugikorrerako aplikazioa. Estekak ireki ahal dituenean egongo da erabilgarri.',
+  'lumen.music.whenYouPressPlay': 'Erreproduzitzeko botoia sakatzean',
+  'lumen.music.playHandoff':
+    'Lumenek dituzun abestiak zure musika-aplikazioan irekitzen ditu. Ezarpen hau zure kontuan gordetzen da.',
+  'lumen.music.musicApp': 'Musika-aplikazioa',
+  'lumen.music.comingSoon': 'Laster',
+  'lumen.music.previews': '30 segundoko laginak',
+  'lumen.music.previewsHelp':
+    'Entzun oraindik ez dituzun abestiak eskuratu aurretik.',
+  'lumen.music.pausePreview': 'Pausatu {title} abestiaren lagina',
+  'lumen.music.playPreview': 'Entzun {title} abestiaren lagina',
+  'lumen.music.noPreview': 'Abesti honek ez du laginik',
+  'lumen.music.preview30': '30 segundoko lagina',
+  'lumen.music.previewPlayer': 'Lagin-erreproduzigailua',
+  'lumen.music.previewWord': 'Lagina',
+  'lumen.music.previewProgress': 'Laginaren erreprodukzioaren aurrerapena',
+  'lumen.music.closePreview': 'Itxi lagina',
+  'lumen.music.playIn': 'Erreproduzitu {title} hemen: {app}',
+  'lumen.music.play': 'Erreproduzitu',
+  'lumen.common.done': 'Eginda',
+  'lumen.music.downloaded': 'Deskargatuta',
+  'lumen.music.queued': 'Ilaran',
+  'lumen.music.yourRequest': 'Eskatuta',
+  'lumen.music.sort.artist': 'Artista',
+  'lumen.music.sort.album': 'Albuma',
+  'lumen.music.sort.released': 'Argitaratze-data',
+  'lumen.music.sort.plays': 'Gehien erreproduzituak',
+  'lumen.music.sortBy': 'Ordenatu',
+  'lumen.music.libraryFilter': 'Iragazi',
+  'lumen.music.libraryFilterAlbums': 'Albuma, artista edo abestia',
+  'lumen.music.libraryFilterArtists': 'Artistaren izena',
+  'lumen.music.albumTotal': '{count} album',
+  'lumen.music.artistTotal': '{count} artista',
+  'lumen.music.openInAurral': 'Ireki Aurralen',
+  'lumen.music.libraryUnavailable': 'Ezin izan da zure liburutegia kargatu',
+  'lumen.music.libraryNoMatch':
+    'Zure liburutegian ez dago «{filter}» iragazkiarekin bat datorren ezer.',
+  'lumen.music.libraryEmpty': 'Zure liburutegia hutsik dago oraindik.',
+  'lumen.music.activityUnavailable': 'Ezin izan dira deskargak kargatu',
+  'lumen.music.downloadingNow': 'Deskargatzen',
+  'lumen.music.nothingDownloading': 'Ez da ezer deskargatzen ari une honetan.',
+  'lumen.music.upNext': 'Hurrengoak ({count})',
+  'lumen.music.queueEmpty': 'Ez dago ezer zain.',
+  'lumen.music.moreQueued': 'Beste {count} daude zain hauen atzetik.',
+  'lumen.music.failedDownloads': 'Deskarga hutsak ({count})',
+  'lumen.music.recentlyDownloaded': 'Duela gutxi deskargatutakoak',
+  'lumen.music.showAllCount': 'Erakutsi {count} guztiak',
+  'lumen.music.nothingYet': 'Ezer ez oraindik.',
+  'lumen.music.playlist': 'Erreprodukzio-zerrenda',
+  'lumen.music.ownedOfTotal': '{total} abestitik {owned} zure liburutegian',
+  'lumen.music.songsOwned': 'Liburutegiko abestiak',
+  'lumen.music.libraryMoreFailed': 'Ezin izan da gehiago kargatu.',
+  'lumen.music.getAlbumNamed': 'Eskuratu {title}',
+  'lumen.music.get': 'Eskuratu',
+  'lumen.music.searchResults': 'Bilaketaren emaitzak',
+  'lumen.music.keepTyping': 'Jarraitu idazten bilatzeko…',
+  'lumen.music.noResultsFor': 'Ez da «{query}» bilaketarako emaitzarik aurkitu',
+  'lumen.music.noResultsHelp':
+    'Egiaztatu ondo idatzi duzula, edo saiatu artistaren edo abestiaren izena bakarrik bilatzen.',
+  'lumen.music.recentSearches': 'Azken bilaketak',
+  'lumen.music.showingResultsFor': '«{query}» bilaketaren emaitzak',
+  'lumen.music.searchDegraded':
+    'Artisten eta albumen bilaketa mugatuta dago une honetan; baliteke emaitza batzuk ez agertzea.',
+  'lumen.music.openPlaylist': 'Ireki erreprodukzio-zerrenda hau',
+  'lumen.music.importThisPlaylist': 'Inportatu erreprodukzio-zerrenda hau',
+  'lumen.music.fromYourLink': 'Zure estekatik',
+  'lumen.music.type.playlist': 'Erreprodukzio-zerrenda',
+  'lumen.music.moreSongs': 'Abesti gehiago',
+  'lumen.music.inYourLibrary': 'Zure liburutegian',
+  'lumen.music.sections': 'Musika-atalak',
+  'lumen.music.library': 'Liburutegia',
+  'lumen.music.downloadingCount': '{count} deskargatzen',
+  'lumen.music.clearRecent': 'Garbitu',
+  'lumen.music.yourGenres': 'Zure musika-generoak',
+  'lumen.music.madeForYou': 'Zuretzat egina Aurralen',
+  'lumen.music.madeForYouHelp':
+    'Zure mixak, Discover Weekly eta Release Radar Aurralen daude, eta bakoitzak bere abestiak deskargatzen ditu.',
+  'lumen.music.getMissingSongs': 'Eskuratu falta diren {count} abestiak',
+  'lumen.music.getSingle': 'Eskuratu singlea',
+  'lumen.music.getEp': 'Eskuratu EPa',
+  'lumen.music.getAlbum': 'Eskuratu albuma',
+  'lumen.music.trackAlreadyOwned': '{title} dagoeneko liburutegian dago.',
+  'lumen.music.trackRequested': '{title} eskatu da.',
+  'lumen.music.requestTrackFailed': 'Ezin izan da abesti hau eskatu.',
+  'lumen.music.songCount': '{count} abesti',
+  'lumen.music.songIsOnAlbum': 'Abesti hau {album} albumean dago',
+  'lumen.music.anotherEditionOf': '{album} albumaren beste edizio bat',
+  'lumen.music.coveredPromptTitle':
+    '{album} albumarekin abesti hauek izango dituzu dagoeneko. Hala ere eskuratu nahi duzu?',
+  'lumen.music.coveredPromptBody':
+    'Eskuratuz gero, abesti berak bigarren aldiz deskargatuko dira.',
+  'lumen.music.getAnyway': 'Eskuratu hala ere',
+  'lumen.music.playAlbum': 'Erreproduzitu albuma',
+  'lumen.music.partlyOwned': 'Zati bat liburutegian',
+  'lumen.music.moreByArtist': '{name} artistaren lan gehiago',
+  'lumen.music.more': 'Gehiago',
+  'lumen.music.getting': 'Eskuratzen…',
+  'lumen.music.getSong': 'Eskuratu abestia',
+  'lumen.music.partOwned': '{total} abestitik {owned}',
+  'lumen.music.getSongOnlyHelp':
+    'Abesti hau deskargatzen du. Prest dagoenean, botoiak «Erreproduzitu» esango du.',
+  'lumen.music.seeAlbumsAndSongs': 'Ikusi albumak eta abestiak',
+  'lumen.music.retryToast': '{title} berriro eskatzen',
+  'lumen.music.retryFailed': 'Ezin izan da berriro eskatu. Saiatu geroago.',
+  'lumen.common.tryAgain': 'Saiatu berriro',
+  'lumen.common.cancel': 'Utzi',
+  'lumen.music.readMore': 'Irakurri gehiago',
+  'lumen.music.unfollow': 'Utzi jarraitzeari',
+  'lumen.music.follow': 'Jarraitu',
+  'lumen.music.fromPlaylist': '{name} zerrendatik',
+  'lumen.music.fromAMix': 'Nahasketa batetik',
+  'lumen.music.playlistRequested': '{count} abesti eskuratzen',
+  'lumen.music.playlistRequestFailed': 'Ezin izan dira abesti hauek eskatu.',
+  'lumen.music.playlistUnavailable':
+    'Ezin izan da erreprodukzio-zerrenda hau kargatu',
+  'lumen.music.getAllSongs': 'Eskuratu {count} abestiak',
+  'lumen.music.getMissingSong': 'Eskuratu falta den abestia',
+  'lumen.music.playInAurral': 'Erreproduzitu Aurral-en',
+  'lumen.music.playlistFilter': 'Erakutsi abestiak',
+  'lumen.music.notInLibrary': 'Ez dago liburutegian',
+  'lumen.music.onTheWay': 'Bidean',
+  'lumen.music.showMoreSongs': 'Erakutsi beste {count}',
+  'lumen.music.getPlaylistTitleOne': 'Kanta bat eskuratu?',
+  'lumen.music.getPlaylistTitle': '{count} kanta eskuratu?',
+  'lumen.music.getPlaylistSongsBody':
+    'Aurralek kantak banan-banan deskargatzen ditu. Deskargen jarraipena Jardueran egin dezakezu.',
+  'lumen.music.getThem': 'Eskuratu',
+  'lumen.music.recommended': 'Zuretzako gomendioak',
+  'lumen.music.because': 'Zure liburutegian {artist} duzulako',
+  'lumen.music.becauseYouListen': '{artist} entzuten duzulako',
+  'lumen.music.playlistsToExplore': 'Arakatzeko erreprodukzio-zerrendak',
+  'lumen.music.playlistGenre': 'Erreprodukzio-zerrendaren generoa',
+  'lumen.music.since': '{year}(e)tik',
+  'lumen.music.releaseCount': '{count} argitalpen',
+  'lumen.music.ownedAlbumsPartly':
+    '{total} albumetatik {owned} osorik dituzu, eta {partly} zati batean',
+  'lumen.music.getMissingReleases': 'Eskuratu falta diren {count} argitalpenak',
+  'lumen.music.getAllReleasesTitle': '{name}: argitalpen guztiak eskuratu?',
+  'lumen.music.getAllPlanBody':
+    '{name} artistaren argitalpen hauek eskatuko dira: {releases}.',
+  'lumen.music.aurralOneAfterAnother':
+    'Aurralek banan-banan deskargatuko ditu.',
+  'lumen.music.oneAlbum': 'Album bat',
+  'lumen.music.albumCount': '{count} album',
+  'lumen.music.oneSingleOrEp': 'Single edo EP bat',
+  'lumen.music.singlesEpsCount': '{count} single eta EP',
+  'lumen.music.albumsAndSmaller': '{albums} eta {smaller}',
+  'lumen.music.followingToast':
+    '{name} jarraitzen ari zara: argitalpen berriak deskargatuko dira',
+  'lumen.music.followingHelp':
+    '{name} artistaren album eta single berriak automatikoki deskargatuko dira. Jarraitzeari uzteko, sakatu «Jarraitzen».',
+  'lumen.music.followHelp2':
+    'Jarraitu artista, album eta single berriak atera bezain laster automatikoki eskuratzeko.',
+  'lumen.music.ownedAlbums': '{total} albumetatik {owned} dituzu',
+  'lumen.music.followingLabel': 'Jarraitzen',
+  'lumen.music.onAlbumAndMoreReason':
+    '{title} argitalpenean eta beste {count} argitalpenetan',
+  'lumen.music.onAlbumReason': '{title} argitalpenean',
+  'lumen.music.editionOfReason': '{title} argitalpenaren beste edizio bat',
+  'lumen.music.promoReason': 'Promozio-argitalpena',
+  'lumen.music.openRelease': 'Ireki {title}',
+  'lumen.music.otherReleases': 'Zuzenekoak, bildumak eta gehiago',
+  'lumen.music.showOtherReleases': 'Erakutsi beste {count} edizio eta single',
+  'lumen.music.hideOtherReleases': 'Ezkutatu beste edizio eta singleak',
+  'lumen.music.otherEditionsTitle': 'Beste edizio eta singleak',
+  'lumen.music.hiddenEditions': 'Beste edizio batzuk',
+  'lumen.music.hiddenCovered': 'Albumetan jada dauden kantak',
+  'lumen.music.hiddenUnofficial':
+    'Promozio-argitalpenak eta argitalpen ez-ofizialak',
+  'lumen.music.failedNoGoodMatch':
+    'Ez da emaitza egokirik aurkitu iturri hauetan: {sources}',
+  'lumen.music.failedNotFound': 'Ez da aurkitu iturri hauetan: {sources}',
+  'lumen.music.getAllFailed': 'Ezin izan dira argitalpenak eskatu.',
+  'lumen.music.requestedSongs': '{count} abesti eskatzen',
+  'lumen.music.requestedReleases': '{count} argitalpen eskatzen',
+  'lumen.music.someRequestsFailed': 'Ezin izan dira {count} eskatu.',
+  'lumen.music.getAllPlanFailed':
+    'Ezin izan da zehaztu zein argitalpen eskatu. Saiatu berriro.',
+  'lumen.music.getAllPlanning':
+    'Oraindik ez dituzun abestiak zein argitalpenetan dauden aztertzen…',
+  'lumen.music.skippedCoveredOrUnofficial':
+    '{count} baztertu dira: dagoeneko kontuan hartuta daude edo ez dira ofizialak.',
+  'lumen.music.getAllNothingNew':
+    'Ez dago ezer berririk eskatzeko: abesti guztiak izango dituzu.',
+  'lumen.music.oneExtraSong': 'Abesti bat gehiago',
+  'lumen.music.extraSongsCount': '{count} abesti gehiago',
+  'lumen.music.listOfThree': '{first}, {second} eta {third}',
+  'lumen.music.unfollowedToast': 'Jada ez duzu {name} jarraitzen',
+  'lumen.music.followFailed': 'Ezin izan da jarraipen-egoera aldatu.',
+  'lumen.music.getSinglesEps': 'Eskatu {count} single eta EP',
+  'lumen.music.getMoreSongs': 'Eskatu beste {count} abesti',
+  'lumen.music.artistUnavailable': 'Ezin izan da artista hau kargatu',
+  'lumen.music.unknownArtist': 'Artista ezezaguna',
+  'lumen.music.allAlbumsOwned': 'Album guztiak zure liburutegian daude',
+  'lumen.music.requestingProgress': 'Eskaerak bidaltzen: {done}/{total}',
+  'lumen.music.everythingHad':
+    '{name}(r)en musika guztia zure liburutegian edo bidean dago.',
+  'lumen.music.artistIncomplete':
+    'Katalogoak ez du oraindik artista honi buruzko erantzunik eman',
+  'lumen.music.artistIncompleteHelp':
+    'Albumak eta abestiak minutu bat baino lehen agertu ohi dira.',
+  'lumen.music.seeAllCount': 'Ikusi {count} guztiak',
+  'lumen.music.unfollowTitle': '{name} jarraitzeari utzi nahi diozu?',
+  'lumen.music.unfollowBody':
+    'Aurrerantzean ez dira argitalpen berriak deskargatuko. Dagoeneko duzun musika zure liburutegian geratuko da.',
+  'lumen.music.getSongsTitle': '{name}(r)en abesti gehiago eskatu nahi dituzu?',
+  'lumen.music.getSinglesTitle':
+    '{name}(r)en singleak eta EPak eskatu nahi dituzu?',
+  'lumen.music.fansAlsoLike': 'Zaleei hauek ere gustatzen zaizkie',
+  'lumen.common.loading': 'Kargatzen…',
+  'lumen.quickRequest.cancel': 'Utzi',
+  'lumen.request.couldNotRequestTitle': 'Ezin izan da {title} eskatu.',
+  'lumen.request.failed': 'Eskaerak huts egin du',
+  'lumen.collectors.offTitle':
+    'Bildumagileen hautaketak ez daude hemen gaituta',
+  'lumen.collectors.backToMusic': 'Itzuli Musika atalera',
+  'lumen.playlist.subtitle':
+    'Itsatsi erreprodukzio-zerrenda baten esteka, zein abesti dituzun ikusteko eta gainerakoak eskatzeko. Deezer estekak zuzenean irekitzen dira; Spotify, berriz, lehen aldian konektatu behar duzu.',
+  'lumen.playlist.connectFirst':
+    'Konektatu Spotify goiko botoiarekin, eta saiatu berriro.',
+  'lumen.playlist.linkPlaceholder':
+    'https://www.deezer.com/playlist/… edo Spotify / YouTube',
+  'lumen.servarr.keepAvailabilityInSync':
+    'Mantendu erabilgarritasuna sinkronizatuta',
+  'lumen.servarr.musicAndTracks': 'Musika eta pistak',
+  'lumen.nav.podcasts': 'Podcastak',
+  'lumen.shell.searchPodcasts': 'Bilatu podcastak…',
+  'lumen.shell.searchSongs': 'Bilatu abestiak, albumak eta artistak…',
+  'lumen.admin.home.general': 'Orokorra',
+  'lumen.admin.home.requestsDiscovery': 'Eskaerak eta aurkikuntza',
+  'lumen.admin.home.mediaServersReaders':
+    'Multimedia-zerbitzariak eta irakurgailuak',
+  'lumen.admin.home.indexersDownloads': 'Indexatzaileak eta deskargak',
+  'lumen.admin.home.booksAudiobooksComics':
+    'Liburuak, audioliburuak eta komikiak',
+  'lumen.admin.home.softwareGames': 'Softwarea eta jokoak',
+  'lumen.admin.home.system': 'Sistema',
+  'lumen.tv.monitorFutureSeasons': 'Eskuratu denboraldi berriak automatikoki',
+  'lumen.tv.monitorFutureSeasonsHelp':
+    'Jarraitu hurrengo denboraldiak Sonarr-en eskaera honen ondoren.',
+  'lumen.bookDetail.quotaLoading': 'Liburu-eskaeren muga egiaztatzen…',
+  'lumen.bookDetail.quotaReached': 'Liburu-eskaeren mugara iritsi zara.',
+  'lumen.bookDetail.quotaRemaining':
+    '{limit} liburu-eskaeratik {remaining} geratzen zaizkizu.',
+  'lumen.bookDetail.quotaPeriod': 'Kuotaren epea: {days} egun.',
+  'lumen.bookDetail.quotaLoadFailure':
+    'Ezin izan da liburu-eskaeren muga egiaztatu. Saiatu berriro eskaera egin aurretik.',
+  'lumen.bookDetail.recheckQuota': 'Egiaztatu berriro kuota',
+  'lumen.bulkBooks.requestBibliography': 'Eskatu bibliografia',
+  'lumen.bookDetail.viewRequestFormat': 'Ikusi {format} formatuko eskaera',
+  'lumen.manageBook.title': 'Kudeatu liburua',
+  'lumen.manageBook.requests': 'Eskaerak',
+  'lumen.manageBook.bothFormats': 'Liburu elektronikoa eta audioliburua',
+  'lumen.manageBook.unknownRequester': 'Eskatzaile ezezaguna',
+  'lumen.manageBook.viewRequest': 'Ikusi eskaera',
+  'lumen.manageBook.noRequests': 'Ez dago eskaera aktiborik.',
+  'lumen.manageBook.downloads': 'Deskargak',
+  'lumen.manageBook.downloading': 'Deskargatzen',
+  'lumen.manageBook.noDownloads': 'Ez dago deskarga aktiborik.',
+  'lumen.manageBook.openEbookService': 'Ireki liburu elektronikoa Bookshelf-en',
+  'lumen.manageBook.openAudiobookService': 'Ireki audioliburua Bookshelf-en',
+  'lumen.manageBook.services': 'Zerbitzuak',
+  'lumen.manageBook.library': 'Liburutegi egiaztatua',
+  'lumen.manageBook.libraryPlan': 'liburutegi egiaztatuaren plana',
+  'lumen.manageBook.libraryFailed': 'Ezin izan dira liburuaren aleak egiaztatu',
+  'lumen.manageBook.retry': 'Egiaztatu berriro',
+  'lumen.manageBook.remove': 'Ezabatu liburutegitik',
+  'lumen.manageBook.confirmRemove': 'Liburuaren aleak ezabatu?',
+  'lumen.manageBook.confirmRemoveBody':
+    'Liburuaren ale egiaztatuak eta haien fitxategiak behin betiko ezabatuko dira. Ezin da desegin.',
+  'lumen.manageBook.keep': 'Mantendu aleak',
+  'lumen.manageBook.removed': 'Liburuaren ale egiaztatuak ezabatu dira.',
+  'lumen.manageBook.removeFailed':
+    'Ezin izan dira egiaztatutako liburuaren kopiak ezabatu. Freskatu plana eta saiatu berriro.',
+  'lumen.manageBook.noCopies': 'Ez da kopia egiaztaturik aurkitu zerbitzuetan.',
+  'lumen.manageBook.checking': 'Konfiguratutako liburu-zerbitzuak egiaztatzen…',
+  'lumen.manageBook.close': 'Itxi',
+  'lumen.manageMedia.type.book': 'Liburua',
+  'lumen.manageMedia.type.music': 'Musika',
+  'lumen.manageMedia.type.comic': 'Komikia',
+  'lumen.manageMedia.type.magazine': 'Aldizkaria',
+  'lumen.manageMedia.title.book': 'Kudeatu liburua',
+  'lumen.manageMedia.title.music': 'Kudeatu musika',
+  'lumen.manageMedia.title.comic': 'Kudeatu komikia',
+  'lumen.manageMedia.title.magazine': 'Kudeatu aldizkaria',
+  'lumen.manageMedia.openService': 'Ireki konfiguratutako zerbitzua',
+  'lumen.manageMedia.libraryPlan': 'liburutegiko plan egiaztatua',
+  'lumen.manageMedia.libraryFailed':
+    'Ezin izan dira edukiaren kopiak egiaztatu',
+  'lumen.manageMedia.remove': 'Ezabatu liburutegitik',
+  'lumen.manageMedia.confirmRemove': '{media}: kopiak ezabatu?',
+  'lumen.manageMedia.confirmRemoveBody':
+    'Ekintza honek {media} edukiaren kopia egiaztatuak eta haien fitxategiak behin betiko ezabatzen ditu. Ezin da desegin.',
+  'lumen.manageMedia.keep': 'Mantendu kopiak',
+  'lumen.manageMedia.removed':
+    '{media} edukiaren kopia egiaztatuak ezabatu dira.',
+  'lumen.manageMedia.removeFailed':
+    'Ezin izan dira {media} edukiaren kopia egiaztatuak ezabatu. Freskatu plana eta saiatu berriro.',
+  'lumen.manageMedia.noCopies':
+    'Ez da kopia egiaztaturik aurkitu zerbitzuetan.',
+  'lumen.manageMedia.checking': 'Konfiguratutako eduki-zerbitzuak egiaztatzen…',
+  'lumen.manageMedia.close': 'Itxi',
+  'lumen.manageMedia.deleteRequest': 'Ezabatu eskaera',
+  'lumen.manageMedia.deleteRequestTitle': 'Eskaeraren erregistroa ezabatu?',
+  'lumen.manageMedia.deleteRequestBody':
+    'Ekintza honek abian dauden lanak bertan behera uzten ditu, ahal den neurrian, eta eskaeraren erregistroa eta haren historia behin betiko ezabatzen ditu.',
+  'lumen.manageMedia.keepRequest': 'Mantendu eskaera',
+  'lumen.manageMedia.requestDeleted': 'Eskaeraren erregistroa ezabatu da.',
+  'lumen.manageMedia.requestDeleteFailed':
+    'Ezin izan da eskaera honen erregistroa ezabatu.',
+  'lumen.bookRecommendations.seriesPart': '{series} #{position}',
+  'lumen.setup.step.defaults': 'Erabiltzaile berrientzako ezarpen lehenetsiak',
+  'lumen.setup.libraryCount': '{count} liburutegi',
+  'lumen.mediaServerSavedItem.addButton':
+    'Gehitu {server} zerbitzuko {list} zerrendara',
+  'lumen.mediaServerSavedItem.addLabel':
+    'Gehitu {title} {server} zerbitzuko {list} zerrendara',
+  'lumen.mediaServerSavedItem.added':
+    '{server} zerbitzuko {list} zerrendara gehitu da',
+  'lumen.mediaServerSavedItem.changeNotConfirmed':
+    'Ezin izan da berretsi gordetako aldaketa.',
+  'lumen.mediaServerSavedItem.favorites': 'Gogokoak',
+  'lumen.mediaServerSavedItem.linkAccount': 'Lotu {server} zerbitzuko kontua',
+  'lumen.mediaServerSavedItem.linkHelp':
+    'Lotu zeure {server} kontua telesail hau gorde aurretik.',
+  'lumen.mediaServerSavedItem.loadFailed':
+    'Ezin izan da {server} zerbitzariko gordetze-egoera kargatu.',
+  'lumen.mediaServerSavedItem.loadingButton': '{list} kargatzen…',
+  'lumen.mediaServerSavedItem.loadingLabel':
+    '{server} zerbitzariko {list} kargatzen',
+  'lumen.mediaServerSavedItem.missingHelp':
+    'Telesail hau ez dago {server} zerbitzarian eskura duzun katalogoan.',
+  'lumen.mediaServerSavedItem.notInCatalog':
+    'Ez dago {server} zerbitzarian eskura duzun katalogoan.',
+  'lumen.mediaServerSavedItem.removeButton':
+    'Kendu {server} zerbitzariko {list} zerrendatik',
+  'lumen.mediaServerSavedItem.removeLabel':
+    'Kendu {title} {server} zerbitzariko {list} zerrendatik',
+  'lumen.mediaServerSavedItem.removed':
+    '{server} zerbitzariko {list} zerrendatik kendu da',
+  'lumen.mediaServerSavedItem.retryBeforeChange':
+    'Ezin izan da {server} zerbitzariko gordetze-egoera baieztatu. Saiatu berriro aldatu aurretik.',
+  'lumen.mediaServerSavedItem.retryButton': 'Egiaztatu berriro egoera',
+  'lumen.mediaServerSavedItem.retryHelp':
+    'Berriro saiatzean, uneko gordetze-egoera irakurtzen da. Ez da gehitzeko edo kentzeko ekintzarik errepikatzen.',
+  'lumen.mediaServerSavedItem.retryLabel':
+    'Egiaztatu berriro {server} zerbitzariko {list} zerrendaren egoera',
+  'lumen.mediaServerSavedItem.saveHelp':
+    'Gorde telesail osoa {server} zerbitzariko zure {list} zerrendan. Horrek ez du aldatzen ez SeerrNGko ikusteko zerrenda, ez eskaeraren egoera.',
+  'lumen.mediaServerSavedItem.unavailableButton': '{list} ez dago erabilgarri',
+  'lumen.mediaServerSavedItem.unavailableLabel':
+    '{server} zerbitzariko {list} ez dago erabilgarri',
+  'lumen.mediaServerSavedItem.updateFailed':
+    'Ezin izan da {server} zerbitzariko gordetze-egoera eguneratu.',
+  'lumen.mediaServerSavedItem.verifyFailed':
+    'Ezin izan da gordetze-egoera egiaztatu.',
+  'lumen.mediaServerSavedItem.watchlist': 'Ikusteko zerrenda',
+  'lumen.readerDelivery.browseIn':
+    'Arakatu {library} liburutegia {service} zerbitzuan',
+  'lumen.readerDelivery.ebooks': 'Liburu elektronikoak',
+  'lumen.readerDelivery.audiobooks': 'Audioliburuak',
+  'lumen.readerDelivery.comics': 'Komikiak',
+  'lumen.readerDelivery.magazinePdfs': 'Aldizkariak PDF formatuan',
+  'lumen.category.disabledForServer':
+    '{category} kategoria desaktibatuta dago zerbitzari honetan.',
+  'lumen.settings.confirmFailed':
+    'Zerbitzariak aldaketa onartu du, baina Lumenek ezin izan du gordetze-egoera baieztatu. Utzi inprimaki hau irekita eta saiatu berriro.',
+  'components.Common.available': 'Eskuragarri',
+  'lumen.music.allSongs': '{count} abestiak',
+  'lumen.detail.discoverNavigation': 'Ezagutu ataleko beste titulu batzuk',
+  'lumen.videoRating.showAll': 'Erakutsi {count} balorazioak',
+  'lumen.status.hdAnd4k': 'HD + 4K',
+  'lumen.detail.showAllCount': 'Erakutsi guztiak ({count})',
+  'lumen.detail.cast': 'Aktoreak',
+  'lumen.detail.fullCastCrew': 'Aktore eta lantalde osoa',
+  'lumen.detail.allDetails': 'Xehetasun guztiak',
+  'lumen.detail.fewerDetails': 'Xehetasun gutxiago',
+  'lumen.movie.fact.release': 'Estreinaldia',
+  'lumen.movie.fact.studio': 'Estudioa',
+  'lumen.detail.castCrew': 'Aktoreak eta lantaldea',
+  'lumen.detail.details': 'Xehetasunak',
+  'lumen.music.creditsDetails': 'Kredituak eta xehetasunak',
+  'lumen.me.libraryTools': 'Mediateka eta tresnak',
+  'lumen.admin.home.mediaServices': 'Multimedia-zerbitzuak',
+  'lumen.detail.allEditions': '{count} edizioak',
+  'lumen.detail.showFewer': 'Erakutsi gutxiago',
+  'lumen.bookDetail.allNarrations': '{count} narrazioak',
+  'lumen.bookDetail.edition': 'Edizioa',
+  'lumen.bookDetail.ebookEpub': 'Liburu elektronikoa · EPUB',
+  'lumen.bookDetail.pageCount': '{count} orri',
+  'lumen.search.suggest.queries': 'Bilaketak',
+  'lumen.search.suggest.recent': 'Azkenak',
+  'lumen.search.suggest.people': 'Pertsonak',
+  'lumen.search.suggest.titles': 'Izenburuak',
+  'lumen.search.suggest.didYouMean': 'Hau esan nahi zenuen?',
+  'lumen.search.suggest.owned': 'Mediatekan',
+  'lumen.search.suggest.label': 'Bilaketa-iradokizunak',
+  'lumen.search.suggest.artists': 'Artistak',
+  'lumen.search.suggest.albums': 'Albumak',
+  'lumen.search.suggest.songs': 'Abestiak',
+  'lumen.search.suggest.shows': 'Telesailak',
+  'lumen.search.top.heading': 'Emaitza nagusia',
+  'lumen.search.top.person': 'Pertsona',
+  'lumen.search.top.series': 'Telesaila',
+  'lumen.search.top.movie': 'Filma',
+  'lumen.search.top.openSeason': 'Ireki {season}. denboraldia',
+  'lumen.search.top.matches': 'Bat datozenak',
+  'lumen.search.top.knownFor': 'Lan ezagunenak',
+  'lumen.search.showingResultsFor': '«{term}» bilaketaren emaitzak',
+  'lumen.search.didYouMean': 'Hau esan nahi zenuen?',
+  'lumen.search.source.video': 'Filmak eta telesailak',
+  'lumen.search.source.music': 'Musika',
+  'lumen.search.source.authors': 'Egileak',
+  'lumen.search.source.magazines': 'Aldizkariak',
+  'lumen.search.section.podcasts': 'Podcastak',
+  'lumen.search.source.podcasts': 'Podcastak',
+  'lumen.member.adminOnlyTitle': 'Orri hau administratzaileentzat da',
+  'lumen.member.adminOnlyBody':
+    'Administratzaileak bakarrik ireki dezake. Erabil ditzakezun aukera guztiak «Ezagutu», «Bilatu», «Eskaerak» eta «Zu» ataletan daude.',
+  'lumen.member.notAvailable':
+    'Hau ez dago erabilgarri zerbitzari honetan. Galdetu administratzaileari.',
+  'lumen.member.askAdmin': 'Nahi baduzu, eskatu administratzaileari.',
+  'lumen.bookRecommendations.memberUnavailable':
+    'Liburu-gomendioak ez daude konfiguratuta zure kontuan. Galdetu administratzaileari.',
+  'lumen.request.undo': 'Desegin',
+  'lumen.request.undone': 'Eskaera bertan behera utzi da.',
+  'lumen.request.undoFailed':
+    'Ezin izan da hemen bertan behera utzi. Eskaerak atalean utz dezakezu bertan behera.',
+  'lumen.request.confirmMovieTitle': '{title} eskatu nahi duzu?',
+  'lumen.request.confirmMovieBody': 'Deskarga berehala hasiko da.',
+  'lumen.request.notNow': 'Orain ez',
+  'lumen.detail.thisMovie': 'film hau',
+  'lumen.tv.alsoGetNewSeasons':
+    'Eskuratu denboraldi berriak ere, estreinatzen direnean',
+  'lumen.tv.notAiredYet': 'Oraindik ez da emititu',
+  'lumen.tv.nextEpisodes.one': 'Ikusi ahala, hurrengo atala eskuratzen du',
+  'lumen.tv.nextEpisodes.many':
+    'Ikusi ahala, hurrengo {count} atalak eskuratzen ditu',
+  'lumen.requests.row.nextEpisode': 'Hurrengo atala, ikusi ahala',
+  'lumen.requests.row.episodesAhead':
+    'Ikusi ahala, hurrengo {count} atalak prest mantentzen ditu',
+  'lumen.bulkBooks.inLibrary': 'Liburutegian',
+  'lumen.bulkBooks.requested': 'Eskatuta',
+  'lumen.bulkBooks.failedEarlier': 'Eskaerak huts egin du',
+  'lumen.bulkBooks.blocked': 'Ezin da eskatu',
+  'lumen.bulkBooks.outcome.created': 'Eskatuta',
+  'lumen.bulkBooks.outcome.inLibrary': 'Dagoeneko liburutegian',
+  'lumen.bulkBooks.outcome.alreadyRequested': 'Dagoeneko eskatuta',
+  'lumen.bulkBooks.outcome.failedRequest': 'Aurreko eskaerak huts egin du',
+  'lumen.bulkBooks.outcome.blocklisted': 'Ezin da eskatu',
+  'lumen.bulkBooks.outcome.editionUnavailable':
+    'Narrazio hori ez dago eskuragarri. Probatu «Ingelesezko edozein narratzaile».',
+  'lumen.bulkBooks.outcome.quota': 'Eskaeren muga gainditu duzu',
+  'lumen.bulkBooks.outcome.notAllowed': 'Zure kontuak ezin du hau eskatu',
+  'lumen.bulkBooks.outcome.unavailable':
+    'Ezin izan da hau eskatu. Saiatu berriro geroago.',
+  'lumen.bulkBooks.retryFailed': 'Ezin izan da hau berriro eskatu',
+  'lumen.bulkBooks.retrying': 'Berriro saiatzen',
+  'lumen.bulkBooks.retry': 'Saiatu berriro',
+  'lumen.bulkBooks.narrator': 'Narratzailea',
+  'lumen.bulkBooks.anyNarrator': 'Ingelesezko edozein narratzaile',
+  'lumen.bulkBooks.sameNarrator': 'Narratzaile bera sail osorako',
+  'lumen.bulkBooks.narratorCoverage':
+    '{narrator} · {total} liburutik {covered}',
+  'lumen.bulkBooks.sameNarratorHelp':
+    'Narratzaile honek grabatu ez dituen liburuetarako, ingelesezko beste narratzaile bat erabiliko da.',
+  'lumen.cards.bookRetrying': '{title} berriro eskatzen · {format}',
+  'lumen.cards.retryFailed': 'Ezin izan da eskaera berriro bidali',
+  'lumen.cards.retryInstead':
+    '{title} eskatzeko aurreko saiakerak huts egin du. Hautatu «Saiatu berriro» beste saiakera bat egiteko.',
+  'lumen.cards.retryBookLabel': 'Eskatu berriro: {title} ({format})',
+  'lumen.cards.retry': 'Saiatu berriro',
+  'lumen.bookDetail.retryInstead':
+    'Liburu hau eskatzeko aurreko saiakerak huts egin du. Hautatu «Saiatu berriro» beste saiakera bat egiteko.',
+  'lumen.bookDetail.retrying': '{title} berriro eskatzen',
+  'lumen.bookDetail.retryFailed': 'Ezin izan da eskaera berriro egin',
+  'lumen.bookDetail.askForBookAccess':
+    'Eskatu administratzaileari liburuetarako sarbidea',
+  'lumen.bookDetail.retryRequest': 'Saiatu berriro',
+  'lumen.bulkBooks.retryTitle': 'Saiatu berriro: {title}',
+  'lumen.bulkBooks.outcome.editionUnavailableEbook':
+    'Ezin da edizio hori eskatu.',
+  'lumen.requests.row.queuedDetail':
+    'Deskarga ilaran dago eta laster hasiko da.',
+  'lumen.member.notOnAccount':
+    'Ez dago erabilgarri zure kontuan. Galdetu administratzaileari.',
+  'lumen.collectors.unavailableMember':
+    'Aktibatzea nahi baduzu, eskatu administratzaileari.',
+  'lumen.swipe.turnedOff':
+    'Irristatu desaktibatuta dago zerbitzari honetan. Galdetu administratzaileari.',
+  'lumen.requestHistory.downloads.one': '{count} deskarga',
+  'lumen.requestHistory.downloads.two': '{count} deskarga',
+  'lumen.requestHistory.downloads.few': '{count} deskarga',
+  'lumen.requestHistory.downloads.many': '{count} deskarga',
+  'lumen.requestHistory.downloads.other': '{count} deskarga',
+  'lumen.requestFiles.notOffered':
+    'Zerbitzari honetan ezin da deskargatu. Liburutegian, hala ere, edukia ikusi, irakurri edo entzun dezakezu.',
+  'lumen.requestFiles.otherRequest':
+    'Beste norbaitek eskatu zuelako dago liburutegian. Zuk eskatutakoa baino ezin duzu deskargatu; beraz, hemen ez dago ezer deskargatzeko.',
+  'lumen.detail.thisSeries': 'telesail hau',
+  'lumen.requests.row.searchingDetail': 'Deskargatzeko kopia baten bila.',
+  'lumen.requests.row.searchingDelayedDetail':
+    'Oraindik ez da kopiarik aurkitu. Bilaketa automatikoki jarraituko du: estreinaldiak eta argitalpen berriak aurkitzeko egunak edo asteak behar izan daitezke.',
+  'lumen.requests.row.searchingLongDelayedDetail':
+    'Oraindik ez da kopiarik aurkitu. Bilaketa automatikoki jarraituko du: estreinaldiak eta argitalpen berriak aurkitzeko egunak edo asteak behar izan daitezke. Hainbeste denbora igaro bada, administratzaile bati galde diezaiokezu.',
+  'lumen.request.confirmSeasonTitle': '{title}: {season}. denboraldia eskatu?',
+  'lumen.request.confirmAllSeasonsTitle':
+    '{title}: {count} denboraldiak eskatu?',
+  'lumen.request.confirmSeasonRangeTitle':
+    '{title}: {start}-{end} denboraldiak eskatu?',
+  'lumen.request.confirmSeasonsListTitle':
+    '{title}: denboraldi hauek eskatu: {seasons}?',
+  'lumen.bookDetail.allNarrationsSearchingLong':
+    'Eska daitezkeen narrazio guztiak eskatu dira, baina oraindik ez da kopiarik aurkitu.',
+  'lumen.search.top.author': 'Egilea',
+  'lumen.bulkBooks.selectedOfTotal': '{selected} hautatuta, guztira {total}',
+  'lumen.bulkBooks.limitReached':
+    'Gehienez {limit} hauta ditzakezu aldi berean.',
+  'lumen.bookDetail.hardcover': 'Azal gogorra',
+  'lumen.me.resetPreferencesListHelp': 'Ezarpen hauek berrezarriko dira:',
+  'lumen.account.resetThemeOverridesQuestion':
+    'Gaiaren aldaketa pertsonalizatuak berrezarri?',
+  'lumen.account.resetThemeOverridesConfirmHelp':
+    'Ezarpen hauek berrezarriko dira:',
+  'lumen.managedMediaCategories.restoreQuestion':
+    'Zerbitzariaren ezarpen lehenetsiak berrezarri?',
+  'lumen.managedMediaCategories.restoreConfirmHelp':
+    'Ezarpen hauek berrezarriko dira:',
+  'lumen.permission.manageSettingsHelp':
+    'Ez du zerbitzariaren ezarpenetarako sarbiderik ematen. Horretarako, administratzailea izan behar duzu.',
+  'lumen.settingsSearch.placeholder': 'Bilatu ezarpenetan…',
+  'lumen.settingsSearch.suggestions': 'Ezarpen-iradokizunak',
+  'lumen.settingsSearch.matches': 'Ezarpenak',
+  'lumen.settingsSearch.lookingFor': 'Bilatzen ari zarena',
+  'lumen.settingsSearch.noMatches':
+    'Ez da bilaketarekin bat datorren ezarpenik aurkitu.',
+  'lumen.settingsSearch.clearRecent': 'Garbitu',
+  'lumen.settingsSearch.section.overviewSetup':
+    'Ikuspegi orokorra eta konfigurazioa',
+  'lumen.settingsSearch.section.peopleAccess': 'Pertsonak eta sarbidea',
+  'lumen.settingsSearch.section.requestsCategories': 'Eskaerak eta kategoriak',
+  'lumen.settingsSearch.section.mediaServersPlayers':
+    'Multimedia-zerbitzariak eta erreproduzigailuak',
+  'lumen.settingsSearch.section.appsServices': 'Aplikazioak eta zerbitzuak',
+  'lumen.settingsSearch.section.downloadsIndexers':
+    'Deskargak eta indexatzaileak',
+  'lumen.settingsSearch.section.discoveryMetadata':
+    'Aurkikuntza eta metadatuak',
+  'lumen.settingsSearch.section.memberExperience': 'Kideen esperientzia',
+  'lumen.settingsSearch.section.notifications': 'Jakinarazpenak',
+  'lumen.settingsSearch.section.system': 'Sistema',
+  'lumen.settingsSearch.section.account': 'Kontua',
+  'lumen.settingsSearch.section.lookLanguage': 'Itxura eta hizkuntza',
+  'lumen.settingsSearch.section.requests': 'Eskaerak',
+  'lumen.settingsSearch.section.linkedAccounts': 'Lotutako kontuak',
+  'lumen.settingsSearch.section.playback': 'Erreprodukzioa',
+  'lumen.settingsSearch.section.privacy': 'Pribatutasuna',
+  'lumen.settingsSearch.title.you-preferred-language-overrides':
+    'Eduki bakoitzerako hobetsitako hizkuntzak',
+  'lumen.settingsSearch.title.you-watchlist-sync':
+    'Ikusteko zerrendetako eskaera automatikoak',
+  'lumen.settingsSearch.title.you-notification-discord':
+    'Discord bidezko jakinarazpenak',
+  'lumen.settingsSearch.title.you-notification-telegram':
+    'Telegram bidezko jakinarazpenak',
+  'lumen.settingsSearch.title.you-notification-pushbullet':
+    'Pushbullet bidezko jakinarazpenak',
+  'lumen.settingsSearch.title.you-notification-pushover':
+    'Pushover bidezko jakinarazpenak',
+  'lumen.settingsSearch.title.you-link-media-server':
+    'Lotu multimedia-zerbitzariko kontua',
+  'lumen.settingsSearch.title.you-media-server-info':
+    'Konektatutako multimedia-zerbitzaria',
+  'lumen.settingsSearch.title.admin-user-actions':
+    'Inportatu edo sortu erabiltzaile lokalak',
+  'lumen.settingsSearch.title.admin-lumen-discover-rows':
+    'Ezagutu ataleko errenkada lehenetsiak',
+  'lumen.settingsSearch.title.admin-lumen-config-json':
+    'lumen-config.json esportatu eta inportatu',
+  'lumen.settingsSearch.title.admin-notifications-email':
+    'Zerbitzariaren posta elektronikozko jakinarazpenak',
+  'lumen.settingsSearch.title.admin-notifications-discord':
+    'Zerbitzariaren Discord bidezko jakinarazpenak',
+  'lumen.settingsSearch.title.admin-notifications-slack':
+    'Zerbitzariaren Slack bidezko jakinarazpenak',
+  'lumen.settingsSearch.title.admin-notifications-telegram':
+    'Zerbitzariaren Telegram bidezko jakinarazpenak',
+  'lumen.settingsSearch.title.admin-notifications-pushbullet':
+    'Zerbitzariaren Pushbullet bidezko jakinarazpenak',
+  'lumen.settingsSearch.title.admin-notifications-pushover':
+    'Zerbitzariaren Pushover bidezko jakinarazpenak',
+  'lumen.settingsSearch.title.admin-notifications-gotify':
+    'Zerbitzariaren Gotify bidezko jakinarazpenak',
+  'lumen.settingsSearch.title.admin-notifications-ntfy':
+    'Zerbitzariaren ntfy bidezko jakinarazpenak',
+  'lumen.settingsSearch.title.admin-notifications-webhook':
+    'Zerbitzariaren webhook bidezko jakinarazpenak',
+  'lumen.settingsSearch.title.admin-notifications-webpush':
+    'Zerbitzariaren web push bidezko jakinarazpenak',
+  'lumen.settingsSearch.help.you-my-profile':
+    'Ikusi etxeko profila, eskaeren mugak eta azken erreprodukzio-jarduera.',
+  'lumen.settingsSearch.help.you-account-settings':
+    'Ireki kontuaren orria profil osoa, hizkuntza, eskaeren karpetak eta pasahitza kudeatzeko.',
+  'lumen.settingsSearch.help.you-display-name':
+    'Aldatu zure profilean eta eskaeretan agertzen den izena.',
+  'lumen.settingsSearch.help.you-email':
+    'Eguneratu zure kontu lokalari lotutako helbide elektronikoa.',
+  'lumen.settingsSearch.help.you-theme':
+    'Aukeratu Lumeneko gai iluna, argia edo zure gailuan ezarritakoa.',
+  'lumen.settingsSearch.help.you-card-title-view':
+    'Aukeratu poster-txarteletako izenburuak beti agertzea edo kurtsorea gainean jartzean bakarrik agertzea.',
+  'lumen.settingsSearch.help.you-display-language':
+    'Aukeratu Lumeneko menu, botoi eta mezuen hizkuntza.',
+  'lumen.settingsSearch.help.you-metadata-language':
+    'Ordeztu edukien deskribapenetarako erabiltzen den metadatuen hizkuntza-kodea.',
+  'lumen.settingsSearch.help.you-regional-format':
+    'Ezarri bi letrako herrialde-kodea, datak eta zenbakiak zure formatuan bistaratzeko.',
+  'lumen.settingsSearch.help.you-discover-region':
+    'Iragazi Ezagutu ataleko errenkadak herrialde edo eskualde jakin batean estreinatutako edukien arabera.',
+  'lumen.settingsSearch.help.you-streaming-region':
+    'Aukeratu zein herrialdetako streaming-zerbitzuen erabilgarritasuna erakutsi.',
+  'lumen.settingsSearch.help.you-discover-language':
+    'Iragazi Ezagutu ataleko edukiak jatorrizko ahozko hizkuntzaren arabera.',
+  'lumen.settingsSearch.help.you-preferred-language-all':
+    'Ezarri izenburu eta deskribapenetarako lehenetsitako hizkuntza.',
+  'lumen.settingsSearch.help.you-preferred-language-overrides':
+    'Aldatu metadatuetarako lehenetsitako hizkuntza bereizita filmetarako, telesailetarako, musikarako edo liburuetarako.',
+  'lumen.settingsSearch.help.you-card-titles-detail':
+    'Ezarri bereizita filmen, telesailen, albumen eta liburuen posterretan izenburuak erakutsi ala ez.',
+  'lumen.settingsSearch.help.you-book-home-sections':
+    'Aukeratu Ezagutu atalean agertuko diren liburuen eta audioliburuen errenkadak, eta antolatu nahi duzun ordenan.',
+  'lumen.settingsSearch.help.you-discover-rows':
+    'Erakutsi edo ezkutatu banan-banan Ezagutu ataleko hasierako pantailako apalak.',
+  'lumen.settingsSearch.help.you-reset-preferences':
+    'Berrezarri Lumeneko gaiaren, erreprodukzioaren, eskaeren eta Ezagutu ataleko errenkaden ezarpen lehenetsiak.',
+  'lumen.settingsSearch.help.you-advanced-theme-overrides':
+    'Pertsonalizatu gaiaren koloreak CSS token bakoitzerako, edo aplikatu prest dagoen gai bat.',
+  'lumen.settingsSearch.help.you-quick-request':
+    'Erakutsi eskaera azkarra egiteko botoia zuzenean edukien posterretan, xehetasunen orria ireki beharrik gabe.',
+  'lumen.settingsSearch.help.you-whole-series':
+    'Eskatu telesailaren denboraldi guztiak lehenespenez, banan-banan aukeratu beharrean.',
+  'lumen.settingsSearch.help.you-narrator-choice':
+    'Eskatu narratzailea aukeratzeko audioliburu bat eskatzean.',
+  'lumen.settingsSearch.help.you-request-options':
+    'Galdetu zer zerbitzari, kalitate-profil eta erro-karpeta erabili eskaera azkarretan.',
+  'lumen.settingsSearch.help.you-show-books':
+    'Sartu liburuak eta audioliburuak Lumeneko Ezagutu atalean eta bilaketetan.',
+  'lumen.settingsSearch.help.you-request-limits':
+    'Ikusi zenbat film, telesail eta liburu eska ditzakezun oraindik uneko kuota-aldian.',
+  'lumen.settingsSearch.help.you-streaming-subscriptions':
+    'Aukeratu harpidetuta zauden streaming-zerbitzuak, eskaeren erabilgarritasun-arauek kontuan har ditzaten.',
+  'lumen.settingsSearch.help.you-request-root-folders':
+    'Aukeratu helmugako erro-karpeta lehenetsia multimedia-zerbitzu bakoitzerako.',
+  'lumen.settingsSearch.help.you-import-lists':
+    'Lotu IMDbko ikusteko zerrendak, Goodreadseko apalak edo Hardcoverreko zerrendak, haietako edukiak automatikoki eskatzeko.',
+  'lumen.settingsSearch.help.you-watchlist-sync':
+    'Eskatu automatikoki jarraipen-zerrendetara gehitzen dituzun filmak, telesailak, musika, liburuak, komikiak edo aldizkariak.',
+  'lumen.settingsSearch.help.you-tv-watch-gate':
+    'Ezarri telesail baten denboraldi bat ikusteko aurreko denboraldiak amaitu behar diren.',
+  'lumen.settingsSearch.help.you-tv-episode-queue':
+    'Ezarri hurrengo zenbat atal mantenduko diren automatikoki ilaran telesail bat erreproduzitzean.',
+  'lumen.settingsSearch.help.you-notifications':
+    'Aukeratu zer abisu pertsonal jaso nahi dituzun eta konfiguratu bidalketa-kanalak.',
+  'lumen.settingsSearch.help.you-notification-email':
+    'Aukeratu eskaerekin eta edukiekin lotutako zer gertaerak bidaliko dituzten jakinarazpenak posta elektronikoz.',
+  'lumen.settingsSearch.help.you-notification-openpgp':
+    'Gehitu OpenPGP gako publiko bat bidaltzen diren jakinarazpen-mezuak zifratzeko.',
+  'lumen.settingsSearch.help.you-notification-discord':
+    'Konfiguratu zure Discord erabiltzaile-IDaren bidezko aipamenak eta jakinarazpenak eragingo dituzten gertaerak.',
+  'lumen.settingsSearch.help.you-notification-telegram':
+    'Lotu zure Telegrameko txataren IDa eta aukeratu zer jakinarazpen jaso nahi dituzun.',
+  'lumen.settingsSearch.help.you-notification-pushbullet':
+    'Sartu zure Pushbullet sarbide-tokena eta aukeratu zer gertaeraren jakinarazpenak jaso nahi dituzun.',
+  'lumen.settingsSearch.help.you-notification-pushover':
+    'Konfiguratu zure Pushover gakoak, abisuen soinua eta jakinarazpenak eragingo dituzten gertaerak.',
+  'lumen.settingsSearch.help.you-notification-webpush':
+    'Harpidetu arakatzaile hau eta kudeatu Web Push abisuak jasotzen dituzten gailuak.',
+  'lumen.settingsSearch.help.you-linked-accounts':
+    'Ikusi edo deslotu saioa hasteko lotu dituzun kanpoko hornitzaileak eta multimedia-zerbitzarietako kontuak.',
+  'lumen.settingsSearch.help.you-link-media-server':
+    'Lotu zure Plex edo Jellyfin kontua profil honi, saio-hasiera bakarra erabiltzeko.',
+  'lumen.settingsSearch.help.you-link-identity-provider':
+    'Lotu OpenID Connect identitate-hornitzaile bat zure kontuari.',
+  'lumen.settingsSearch.help.you-tracking-accounts':
+    'Konektatu Trakt, AniList edo Simkl, ikustaldien historia eta Ezagutu ataleko balorazioak sinkronizatzeko.',
+  'lumen.settingsSearch.help.you-music-player':
+    'Aukeratu zer aplikazio irekiko den pista edo album batean Erreproduzitu sakatzean.',
+  'lumen.settingsSearch.help.you-music-previews':
+    'Gaitu audio-lagin laburrak, albumak eskatu aurretik entzuteko.',
+  'lumen.settingsSearch.help.you-library-tools':
+    'Nire edukia, Ikusteko zerrenda, Egutegia, Deskargak eta Intzidentziak ataletara azkar joateko estekak.',
+  'lumen.settingsSearch.help.you-password':
+    'Ezarri edo aldatu SeerrNGn tokiko saioa hasteko pasahitza.',
+  'lumen.settingsSearch.help.you-client-tokens':
+    'Sortu baimen mugatuko API token pertsonalak, aplikazio osagarrietan edo scriptetan erabiltzeko.',
+  'lumen.settingsSearch.help.you-saved-client-tokens':
+    'Berrikusi bezero-token aktiboak eta baliogabetu fidagarritzat jotzen ez dituzunak.',
+  'lumen.settingsSearch.help.you-permissions-view':
+    'Ikusi administratzaile batek zure kontuari emandako baimenak.',
+  'lumen.settingsSearch.help.you-maturity-controls':
+    'Ezarri adin-sailkapenaren araberako mugak eta helduentzako edukirako sarbidea kontu honetan.',
+  'lumen.settingsSearch.help.you-media-server-info':
+    'Ikusi multimedia-zerbitzariaren zer instantzia dagoen konfiguratuta zure konturako.',
+  'lumen.settingsSearch.help.admin-setup-guide':
+    'Konfiguratu lehen aldiz, urratsez urrats, multimedia-zerbitzaria, liburutegia, deskarga-bezeroa eta zerbitzuak.',
+  'lumen.settingsSearch.help.admin-general':
+    'Konfiguratu instantziaren izenburua, URL publikoa, saioa hasteko moduak eta interfazearen ezarpen lehenetsiak.',
+  'lumen.settingsSearch.help.admin-application-title':
+    'Ezarri izenburuetan, mezu elektronikoetan eta goiburuetan agertuko den zerbitzariaren izena.',
+  'lumen.settingsSearch.help.admin-application-url':
+    'Ezarri mezu elektronikoetan, gonbidapenetan eta jakinarazpen-esteketan erabiliko den oinarrizko URL publikoa.',
+  'lumen.settingsSearch.help.admin-youtube-url':
+    'Bideratu trailerren estekak zuk ostatatutako Invidious edo YouTube interfaze baten URLaren bidez.',
+  'lumen.settingsSearch.help.admin-default-interface':
+    'Aukeratu bisitariek hasieran zer interfaze ikusiko duten: SeerrNG osoa, Lumen integratua edo Lumen autonomoa.',
+  'lumen.settingsSearch.help.admin-enforce-default-frontend':
+    'Birbideratu bisitari guztiak ezarritako interfaze lehenetsira, beste interfaze batera aldatzeko aukerarik eman gabe.',
+  'lumen.settingsSearch.help.admin-lock-lumen-non-admins':
+    'Birbideratu saioa hasi ez duten bisitariak eta administratzaile ez diren erabiltzaileak SeerrNG klasikoaren orrietatik Lumen integratura, eta ezkutatu SeerrNGren estekak saioa hasteko orrian.',
+  'lumen.settingsSearch.help.admin-other-users-availability':
+    'Zehaztu kideek ikus dezaketen beste kontu batzuek eskatutako edukia eskuragarri dagoen.',
+  'lumen.settingsSearch.help.admin-cache-images':
+    'Zerbitzatu TMDBko kartelak eta abatarrak SeerrNG zerbitzariaren bidez, eta gorde haren cache lokalean.',
+  'lumen.settingsSearch.help.admin-version-check':
+    'Egiaztatu aldian-aldian GitHuben SeerrNGren bertsio berririk argitaratu den.',
+  'lumen.settingsSearch.help.admin-api-key':
+    'Ikusi, kopiatu edo berritu automatizazio-tresnek erabiltzen duten zerbitzari osorako API gakoa.',
+  'lumen.settingsSearch.help.admin-spotify-import':
+    'Konfiguratu Spotify bezeroaren kredentzialak, erabiltzaileek Spotifyko erreprodukzio-zerrendak eta albumak inporta ditzaten.',
+  'lumen.settingsSearch.help.admin-download-path-mappings':
+    'Lotu urruneko Radarr, Sonarr, Lidarr edo Bookshelf liburutegien bideak irakurtzeko soilik muntatutako tokiko kokalekuekin.',
+  'lumen.settingsSearch.help.admin-users':
+    'Arakatu kontuak, aldatu erabiltzaile bakoitzaren baimenak, kuotak eta kategoriak, edo kendu erabiltzaileak.',
+  'lumen.settingsSearch.help.admin-user-actions':
+    'Inportatu erabiltzaileak zuzenean multimedia-zerbitzaritik, edo sortu tokiko kontuak helbide elektronikoarekin eta pasahitzarekin.',
+  'lumen.settingsSearch.help.admin-default-permissions':
+    'Ezarri sortu edo inportatu berri diren kontuei esleituko zaien baimen-maskara lehenetsia.',
+  'lumen.settingsSearch.help.admin-local-login':
+    'Utzi erabiltzaileei saioa hasten helbide elektronikoarekin edo erabiltzaile-izenarekin eta SeerrNGko pasahitzarekin.',
+  'lumen.settingsSearch.help.admin-media-server-login':
+    'Baimendu saioa Plex, Jellyfin edo Embyko kredentzialekin hastea.',
+  'lumen.settingsSearch.help.admin-new-plex-login':
+    'Sortu automatikoki kontuak Plex zerbitzariko lagunek lehen aldiz saioa hasten dutenean.',
+  'lumen.settingsSearch.help.admin-jellyfin-quick-connect':
+    'Eskatu Jellyfineko erabiltzaileei saioa Quick Connect kodeekin hasteko, pasahitzen ordez.',
+  'lumen.settingsSearch.help.admin-restrict-admin-signin':
+    'Mugatu administratzaileen saio-hasierak konfiantzazko LAN azpisareetara edo VPNaren CIDR barrutietara.',
+  'lumen.settingsSearch.help.admin-allowed-admin-networks':
+    'Zerrendatu administratzaileek saioa hasteko erabil ditzaketen IP helbideak eta CIDR barrutiak.',
+  'lumen.settingsSearch.help.admin-age-gate':
+    'Ezkutatu zerbitzarian bertan helduentzako edukia eta adin-sailkapen altuko tituluak kontu mugatuentzat.',
+  'lumen.settingsSearch.help.admin-age-gate-default':
+    'Aplikatu automatikoki adinagatiko mugak bestelako ezarpenik berariaz ezarri ez zaien kontuei.',
+  'lumen.settingsSearch.help.admin-age-gate-country':
+    'Aukeratu zer herrialdetako sailkapen-erakundeak zehaztuko duen filmen eta telesailen adin-sailkapena.',
+  'lumen.settingsSearch.help.admin-request-defaults':
+    'Ezarri instantzia osorako eskaera-arauak: 4K edukia, telesailen zatiak, atal bereziak eta ikustaldien araberako mugak.',
+  'lumen.settingsSearch.help.admin-4k-requests':
+    'Gaitu edo desgaitu filmak eta telesailak 4Kn eskatzeko aukera instantzia osoan.',
+  'lumen.settingsSearch.help.admin-partial-requests':
+    'Utzi erabiltzaileei denboraldiak banaka eskatzen, telesail osoa eskatu beharrean.',
+  'lumen.settingsSearch.help.admin-special-episodes':
+    'Baimendu 0. denboraldiko atal bereziak denboraldi arruntekin batera eskatzea.',
+  'lumen.settingsSearch.help.admin-track-episode-availability':
+    'Egin atal bakoitzaren erabilgarritasun-egoeraren jarraipena, multimedia-zerbitzaritik sinkronizatutako datuekin.',
+  'lumen.settingsSearch.help.admin-tv-watch-gate-global':
+    'Eskatu erabiltzaileei aurreko denboraldia amaitzeko, telesailaren ondorengo denboraldiak eskatu ahal izateko.',
+  'lumen.settingsSearch.help.admin-person-bulk-requests':
+    'Baimendu pertsona baten filmografiako film guztiak batera eskatzea.',
+  'lumen.settingsSearch.help.admin-default-quotas':
+    'Ezarri instantzia osorako eskaera-mugak eta egun kopuru jakin bateko aldi mugikorrak, eduki motaren arabera.',
+  'lumen.settingsSearch.help.admin-available-categories':
+    'Gaitu edo desgaitu instantzia osoan filmak, telesailak, musika, liburuak, komikiak, aldizkariak, helduentzako edukia edo softwarea.',
+  'lumen.settingsSearch.help.admin-default-user-categories':
+    'Aukeratu erabiltzaile berrientzat lehenespenez gaituko diren eduki-kategoriak.',
+  'lumen.settingsSearch.help.admin-override-rules':
+    'Bideratu arauekin bat datozen eskaerak Radarr, Sonarr, Lidarr edo Bookshelf zerbitzuetako profil eta karpeta jakinetara.',
+  'lumen.settingsSearch.help.admin-media-libraries':
+    'Konfiguratu Plex, Jellyfin edo Emby zerbitzuetarako konexioak eta aukeratu zein liburutegi eskaneatuko diren.',
+  'lumen.settingsSearch.help.admin-full-library-scan':
+    'Hasi edo bertan behera utzi multimedia-zerbitzarietan gaitutako liburutegi guztien erabilgarritasun-eskaneatze osoa.',
+  'lumen.settingsSearch.help.admin-jellystat':
+    'Konektatu Jellystat, Jellyfin eta Emby zerbitzuetako erreprodukzio-estatistikak eta ikustaldi-historia erakusteko.',
+  'lumen.settingsSearch.help.admin-navidrome':
+    'Konektatu Navidrome, musika-liburutegiko edukien erabilgarritasuna eta erreprodukzio-datuak sinkronizatzeko.',
+  'lumen.settingsSearch.help.admin-audiobookshelf':
+    'Konektatu Audiobookshelf, liburuen eta audioliburuen liburutegiak sinkronizatzeko eta erreprodukziorako estekak eskaintzeko.',
+  'lumen.settingsSearch.help.admin-kavita':
+    'Konektatu Kavita, liburutegiko liburuak, manga, komikiak eta aldizkariak sinkronizatzeko.',
+  'lumen.settingsSearch.help.admin-readmeabook':
+    'Konektatu ReadMeABook, audioliburuen erabilgarritasunaren jarraipena egiteko edo audioliburuak eskatzeko.',
+  'lumen.settingsSearch.help.admin-reader-delivery':
+    'Konektatu Grimmory edo Bookorbit irakurketa-instantziak eta kudeatu Kobo edo OPDS irakurgailuetako apalak.',
+  'lumen.settingsSearch.help.admin-managed-shelves':
+    'Aztertu eta kendu kudeatutako Kobo bildumak eta irakurgailu elektronikoetara edukia bidaltzeko apalak.',
+  'lumen.settingsSearch.help.admin-library-migration':
+    'Aurreikusi liburu- edo audioliburu-fitxategien lekualdaketa, eta mugitu fitxategiak modu seguruan BookshelfNG-ren erroko karpeten artean.',
+  'lumen.settingsSearch.help.admin-radarr':
+    'Konfiguratu Radarr instantziak, film estandarren eta 4K filmen kudeaketa automatizatzeko.',
+  'lumen.settingsSearch.help.admin-sonarr':
+    'Konfiguratu Sonarr instantziak, telesailen eta animearen kudeaketa automatizatzeko.',
+  'lumen.settingsSearch.help.admin-lidarr':
+    'Konfiguratu Lidarr instantziak, albumen eta musikaren kudeaketa automatizatzeko.',
+  'lumen.settingsSearch.help.admin-aurral':
+    'Konfiguratu Aurral konexioak, abestiak eta erreprodukzio-zerrendak kudeatzeko eta nabigatzailean erreproduzitzeko.',
+  'lumen.settingsSearch.help.admin-books':
+    'Konfiguratu BookshelfNG, Readarr, Bindery edo Bookorbit zerbitzuak liburuak eta audioliburuak eskatzeko.',
+  'lumen.settingsSearch.help.admin-lazylibrarian':
+    'Konfiguratu LazyLibrarian instantziak, liburu elektronikoen eta audioliburuen eskaerak automatizatzeko.',
+  'lumen.settingsSearch.help.admin-mylar':
+    'Konfiguratu Mylar3 zerbitzuak komiki-aleak eta -sailak kudeatzeko.',
+  'lumen.settingsSearch.help.admin-kapowarr':
+    'Konfiguratu Kapowarr zerbitzuak komiki digitalen bildumak kudeatzeko.',
+  'lumen.settingsSearch.help.admin-backissue':
+    'Konfiguratu BackIssue instantziak komikiak eta aldizkari-aleak kudeatzeko.',
+  'lumen.settingsSearch.help.admin-whisparr':
+    'Konfiguratu Whisparr v3 zerbitzuak helduentzako edukien eskaerak kudeatzeko.',
+  'lumen.settingsSearch.help.admin-sportarr':
+    'Konfiguratu Sportarr konexioak kirol-ekitaldietarako eta grabazio automatikorako.',
+  'lumen.settingsSearch.help.admin-tunerr':
+    'Konektatu Tunerr, zuzeneko telebistako programazio-gidak jasotzeko, kanalak parekatzeko eta Sportarr-en gida sinkronizatzeko.',
+  'lumen.settingsSearch.help.admin-soulseek':
+    'Konfiguratu Soulseek integrazioa musika eskuratzeko.',
+  'lumen.settingsSearch.help.admin-software-acquisition':
+    'Konfiguratu Romarr, Questarr, emulazio-katalogoak eta Steam liburutegia inportatzeko kredentzialak.',
+  'lumen.settingsSearch.help.admin-recognition':
+    'Gaitu partekatuz eskatzeko eginbidea, OCR bidezko irakurketa lokala eta igotako pantaila-argazkietan bat-etortzeak ikusmeneko AA bidez bilatzea.',
+  'lumen.settingsSearch.help.admin-swipe':
+    'Gaitu gomendioetarako Irristatu modua eta konfiguratu Anthropic edo OpenAI gomendio-ereduak.',
+  'lumen.settingsSearch.help.admin-prowlarr':
+    'Konektatu Prowlarr, indexatzaileetan modu interaktiboan bilatzeko, kategoriak parekatzeko eta indexatzaileen diagnostikoak egiteko.',
+  'lumen.settingsSearch.help.admin-prowlarr-search-limits':
+    'Mugatu erabiltzaile bakoitzak Prowlarr-en indexatzaileetan minutuko egin ditzakeen bilaketen kopurua.',
+  'lumen.settingsSearch.help.admin-download-clients':
+    'Konektatu qBittorrent, Transmission, Deluge, rTorrent, SABnzbd edo TorrentNG, deskargen egoera denbora errealean ikusteko.',
+  'lumen.settingsSearch.help.admin-download-refresh':
+    'Ezarri SeerrNG-k zenbatean behin kontsultatuko dituen konektatutako deskarga-bezeroak, deskargen aurrerapena eguneratzeko.',
+  'lumen.settingsSearch.help.admin-connection-hosts':
+    'Gorde berrerabil daitezkeen ostalari-izenak eta IP helbideak, Docker edo LAN sareko barne-zerbitzuen URLetarako.',
+  'lumen.settingsSearch.help.admin-discovery-credentials':
+    'Konfiguratu zerbitzariaren API kredentzialak Trakt, AniList eta Simkl integrazioetarako.',
+  'lumen.settingsSearch.help.admin-discovery-regions':
+    'Konfiguratu Ezagutu ataleko eta streamingeko eskualde lehenetsiak, baita erakutsiko diren generoak edo eskualdeak ere.',
+  'lumen.settingsSearch.help.admin-automatic-blocklist':
+    'Ezkutatu automatikoki Ezagutu atalean blokeo-zerrendako TMDB etiketa edo generoak dituzten tituluak.',
+  'lumen.settingsSearch.help.admin-streaming-policy':
+    'Blokeatu eskaera edo ohartarazi erabiltzaileari, eskatutako titulua lehendik ere haren streaming-zerbitzuetan eskuragarri badago.',
+  'lumen.settingsSearch.help.admin-curated-packs':
+    'Argitaratu edo kendu Ezagutu ataleko iturrien arteko titulu-parekatzeak zuzentzen dituzten JSON pakete partekatuak.',
+  'lumen.settingsSearch.help.admin-metadata-video':
+    'Aukeratu TMDBk edo TheTVDBk emango dituen telesailen eta animearen metadatuak.',
+  'lumen.settingsSearch.help.admin-metadata-music':
+    'Doitu MusicBrainz eta Cover Art Archive zerbitzuetarako aldibereko eta segundoko eskaera kopuruak.',
+  'lumen.settingsSearch.help.admin-metadata-books':
+    'Onartu soilik hiru letrako hizkuntza-kode jakin batzuei dagozkien edizio egiaztatuen liburu-eskaerak.',
+  'lumen.settingsSearch.help.admin-metadata-credentials':
+    'Nahi izanez gero, sartu TVDB, MusicBrainz eta Cover Art Archive zerbitzuetarako API tokenak edo kontaktu-kateak.',
+  'lumen.settingsSearch.help.admin-member-experience':
+    'Konfiguratu instantziaren marka, kideen hobespen lehenetsiak eta haien blokeoak, eta Zu orriaren ikusgaitasuna.',
+  'lumen.settingsSearch.help.admin-lumen-signin-server':
+    'Pertsonalizatu multimedia-zerbitzariaren produktu-izena, saioa hasteko botoien antolaketa eta aplikazio osagarrietarako estekak.',
+  'lumen.settingsSearch.help.admin-lumen-login-full-seerr':
+    'Saioa hasteko orrian SeerrNG osoa irekitzen duen botoia erakusten du. Desaktibatu aukera erabiltzaileak Lumen-en gera daitezen.',
+  'lumen.settingsSearch.help.admin-lumen-branding':
+    'Ezarri Lumen markaren izena, igo logo eta fitxa-ikono pertsonalizatuak, eta aukeratu logoaren markoa.',
+  'lumen.settingsSearch.help.admin-lumen-defaults':
+    'Ezarri gai lehenetsia eta eskaera-aukerak erabiltzaile guztientzat, edo blokeatu ezarpenak kideek aldatu ezin ditzaten.',
+  'lumen.settingsSearch.help.admin-lumen-discover-rows':
+    'Aukeratu Ezagutu ataleko apalen ikusgaitasun lehenetsia eta zein blokeatu kideen kontuetan.',
+  'lumen.settingsSearch.help.admin-lumen-music-apps':
+    'Aukeratu kideek zein musika-erreproduzigailu ikusiko dituzten (Plex, Aurral, Hearth) eta zein izango den lehenetsia.',
+  'lumen.settingsSearch.help.admin-lumen-you-page':
+    'Ezkutatu Zu orriko atal jakin batzuk edo orri osoa administratzaile ez diren kideei.',
+  'lumen.settingsSearch.help.admin-lumen-config-json':
+    'Gorde aldaketak erabiltzaile guztientzat, kopiatu edo deskargatu lumen-config.json, edo inportatu lehendik dagoen konfigurazio-fitxategi bat.',
+  'lumen.settingsSearch.help.admin-notifications-email':
+    'Konfiguratu posta elektronikoko abisuetarako SMTP ezarpen orokorrak, bidaltzailearen identitatea, zifratzea eta PGP bidezko sinadura.',
+  'lumen.settingsSearch.help.admin-notifications-discord':
+    'Konektatu Discord webhook baten URLa eta aukeratu zerbitzariko zein gertaera argitaratu.',
+  'lumen.settingsSearch.help.admin-notifications-slack':
+    'Konektatu Slack webhook baten URLa eta konfiguratu kanalerako abisu interaktiboak edo informatiboak.',
+  'lumen.settingsSearch.help.admin-notifications-telegram':
+    'Ezarri Telegram botaren tokena eta txataren IDa zerbitzariaren jakinarazpen automatikoetarako.',
+  'lumen.settingsSearch.help.admin-notifications-pushbullet':
+    'Konfiguratu zerbitzari osorako Pushbullet sarbide-tokena eta kanalaren etiketa.',
+  'lumen.settingsSearch.help.admin-notifications-pushover':
+    'Konfiguratu Pushover aplikazioaren eta erabiltzailearen gakoak mugikorrean push jakinarazpenak jasotzeko.',
+  'lumen.settingsSearch.help.admin-notifications-gotify':
+    'Konektatu zuk ostatatutako Gotify zerbitzaria haren URLarekin eta aplikazioaren tokenarekin.',
+  'lumen.settingsSearch.help.admin-notifications-ntfy':
+    'Bidali abisuak ntfy zerbitzari baten URLra eta gai batera, aukerako autentifikazioarekin.',
+  'lumen.settingsSearch.help.admin-notifications-webhook':
+    'Bidali JSON eduki pertsonalizatua HTTP webhook baten helbidera, goiburu pertsonalizatuekin.',
+  'lumen.settingsSearch.help.admin-notifications-webpush':
+    'Gaitu arakatzaileko Web Push jakinarazpenak instantziako erabiltzaile guztientzat.',
+  'lumen.settingsSearch.help.admin-network':
+    'Konfiguratu CSRF babesa, IPv4 lehentasuna, konfiantzazko proxyak, itxaron-mugak, irteerako proxya eta HTTPS.',
+  'lumen.settingsSearch.help.admin-csrf-protection':
+    'HTTPS erabiltzean, baztertu beste gune batzuetatik datozen eta egoera aldatzen duten arakatzaile-eskaerak.',
+  'lumen.settingsSearch.help.admin-force-ipv4':
+    'Kanpoko zerbitzuetara konektatzean, ebatzi IPv4 helbideak IPv6 helbideen aurretik.',
+  'lumen.settingsSearch.help.admin-trust-proxy':
+    'Onartu birbidalitako bezero-goiburuak SeerrNG nginx, Caddy edo Traefik-en atzean dagoenean.',
+  'lumen.settingsSearch.help.admin-api-timeout':
+    'Ezarri SeerrNGk kanpoko APIen erantzunei gehienez zenbat segundo itxarongo dien.',
+  'lumen.settingsSearch.help.admin-dns-cache-settings':
+    'Gaitu DNS cachea memorian eta aldatu TTLaren gutxieneko edo gehieneko iraupena.',
+  'lumen.settingsSearch.help.admin-outbound-proxy':
+    'Bideratu zerbitzuetarako irteerako HTTP eta HTTPS trafikoa HTTP edo SOCKS proxy baten bidez.',
+  'lumen.settingsSearch.help.admin-proxy-password':
+    'Eguneratu edo ezabatu irteerako proxyan autentifikatzeko pasahitza.',
+  'lumen.settingsSearch.help.admin-proxy-bypass':
+    'Baztertu azpisare lokalak edo zerrendatutako ostalari-izenak irteerako proxyaren erabileratik.',
+  'lumen.settingsSearch.help.admin-https-tls':
+    'Gaitu HTTPS zuzenean SeerrNG zerbitzarian, norberak sinatutako ziurtagiri bat edo ziurtagiri pertsonalizatu bat erabiliz.',
+  'lumen.settingsSearch.help.admin-jobs':
+    'Ikuskatu cron programazioak, abiarazi eskuz, pausatu lanak edo bertan behera utzi martxan dauden atzeko planoko zereginak.',
+  'lumen.settingsSearch.help.admin-logs':
+    'Bilatu zerbitzariaren erregistroetan denbora errealean, iragazi larritasun-mailaren arabera eta kopiatu erregistro-sarrerak.',
+  'lumen.settingsSearch.help.admin-caches':
+    'Gainbegiratu API erantzunen cacheko asmatze-tasak eta hustu cacheak banan-banan.',
+  'lumen.settingsSearch.help.admin-image-caches':
+    'Egiaztatu zenbat TMDB irudi eta avatar dauden cachean eta zenbat leku hartzen duten diskoan.',
+  'lumen.settingsSearch.help.admin-dns-cache-stats':
+    'Aztertu exekuzioan DNS kontsulten cacheak dituen metrikak eta asmatze-tasak.',
+  'lumen.settingsSearch.help.admin-about':
+    'Begiratu zerbitzariaren bertsioa, commit-egoera, ordu-zona, bertsio-oharrak eta egiletza.',
+  'lumen.adminSettings.lockNonAdminsTitle':
+    'Mantendu administratzaileak ez diren erabiltzaileak Lumenen',
+  'lumen.adminSettings.lockNonAdminsHelp':
+    'Birbideratu saioa hasi ez duten bisitariak eta administratzaileak ez diren erabiltzaileak SeerrNGren orri klasikoetatik aplikazioarekin datorren Lumenera, eta ezkutatu SeerrNGrako estekak saioa hasteko orrian.',
+  'lumen.adminSettings.generalSettingsLink': 'Ezarpen orokorrak',
+  'lumen.adminSettings.signInMethodsTitle': 'Saioa hasteko metodoak',
+  'lumen.adminSettings.signInMethodsHelp':
+    'Saioa hasteko metodoak (Plex soilik, lokala eta OpenID) metodo horien ezarpenetan konfiguratzen dira.',
+  'lumen.adminSettings.signInMethodsLink': 'Saioa hasteko metodoak',
+  'lumen.settingsSearch.help.admin-lumen-lock-non-admins':
+    'Birbideratu saioa hasi ez duten bisitariak eta administratzaileak ez diren erabiltzaileak SeerrNGren orri klasikoetatik aplikazioarekin datorren Lumenera, eta ezkutatu SeerrNGrako estekak saioa hasteko orrian.',
+  'lumen.settingsSearch.help.admin-lumen-signin-methods':
+    'Saioa hasteko metodoak (Plex soilik, lokala eta OpenID) metodo horien ezarpenetan konfiguratzen dira.',
+  'lumen.experience.template.simple.name': 'Sinplea',
+  'lumen.experience.template.simple.description':
+    'Ezagutu, Bilatu, Eskaerak eta Zu ataleko oinarrizko ezarpenak. Tresna aurreratuak, hautagailuak, balorazioen leiho gainerakorrak eta atal osagarriak ezkutatzen ditu.',
+  'lumen.experience.template.standard.name': 'Estandarra',
+  'lumen.experience.template.standard.description':
+    'Lumenek lehenespenez bezala funtzionatzen du, pertsonalizazioa gaituta eta murrizketa gehigarririk gabe.',
+  'lumen.experience.template.full.name': 'Osoa',
+  'lumen.experience.template.full.description':
+    'Kontuak erabiltzeko baimena duen katalogo, Ezagutu ataleko apal, hautagailu eta Zu ataleko azpiatal guztiak erakusten ditu.',
+  'lumen.experience.menu.discoverHelp':
+    'Hasierako orri nagusiko jarioa, hautatutako edukien ilarekin eta gomendioekin.',
+  'lumen.experience.menu.searchHelp':
+    'Bilaketa-koadroa, mugikorretako Bilatu fitxa eta /search orria.',
+  'lumen.experience.menu.moviesHelp':
+    'Alboko barrako Arakatu filmak aukera eta Ezagutu ataleko iragazki-botoia.',
+  'lumen.experience.menu.seriesHelp':
+    'Alboko barrako Arakatu telesailak aukera eta Ezagutu ataleko iragazki-botoia.',
+  'lumen.experience.menu.booksHelp':
+    'Liburuak kategoria nabigazioan eta Ezagutu eta Bilatu ataletan.',
+  'lumen.experience.menu.audiobooksHelp':
+    'Audioliburuak kategoria nabigazioan eta Ezagutu eta Bilatu ataletan.',
+  'lumen.experience.menu.musicHelp': 'Musikaren katalogoa eta eskaera-orriak.',
+  'lumen.experience.menu.podcastsHelp':
+    'Podcasten katalogoa eta eskaera-orriak.',
+  'lumen.experience.menu.comicsHelp': 'Komikien katalogoa eta eskaera-orriak.',
+  'lumen.experience.menu.magazinesHelp':
+    'Aldizkarien katalogoa eta eskaera-orriak.',
+  'lumen.experience.menu.gamesHelp':
+    'Jokoen katalogoa, joko-bilatzailea eta Nire jokoak atala.',
+  'lumen.experience.menu.softwareHelp':
+    'Softwarea eskatzeko aukera Jokoak atalean.',
+  'lumen.experience.menu.patchesHelp':
+    'ROMen itzulpenen eta zaleek egindako adabakien atala.',
+  'lumen.experience.menu.sportsHelp':
+    'Kirol-ekitaldien katalogoa eta eskaerak.',
+  'lumen.experience.menu.adultHelp':
+    'Helduentzako edukia kategoria (kontuak ere baimena behar du).',
+  'lumen.experience.menu.bookRecommendationsHelp':
+    'AI bidezko liburu-gomendio pertsonalizatuen eta antzeko liburuen gomendioen orria.',
+  'lumen.experience.menu.collectorPicksHelp':
+    'Komunitateak aukeratutako musika-albumak.',
+  'lumen.experience.menu.shareHelp':
+    'Itsatsi esteka bat edo fitxategi baten hasha, dagokion edukia aurkitzeko.',
+  'lumen.experience.menu.requestsHelp':
+    'Eskaeren sarrera-ontziaren fitxa eta alboko barrako sarbidea.',
+  'lumen.experience.menu.followingHelp':
+    'Jarraitzen dituzun artistak eta egileak, eta datozen argitalpenen abisuak.',
+  'lumen.experience.menu.downloadsHelp':
+    'Deskarga aktiboen ilara (baimena ere behar da).',
+  'lumen.experience.menu.indexerSearchHelp':
+    'Argitalpenak zuzenean bilatzeko aukera (baimena ere behar da).',
+  'lumen.experience.menu.issuesHelp':
+    'Jakinarazitako erreprodukzio- eta fitxategi-arazoen zerrenda.',
+  'lumen.experience.menu.blocklistHelp':
+    'Blokeatutako tituluen zerrenda (baimena ere behar da).',
+  'lumen.experience.menu.watchlistHelp':
+    'Ikusteko zerrenda sinkronizatuko tituluen orria.',
+  'lumen.experience.menu.myMediaHelp':
+    'Arakatu multimedia-liburutegian dagoeneko eskuragarri dagoen edukia.',
+  'lumen.experience.menu.swipeHelp':
+    'Irristatu txartelak filmak eta telesailak azkar aukeratzeko.',
+  'lumen.experience.menu.watchSessionsHelp':
+    'Etxeko kideen arteko bozketa, elkarrekin zer ikusi aukeratzeko.',
+  'lumen.experience.menu.recordingsHelp':
+    'Zuzeneko telebistako DVR grabazioak, zuzeneko telebista konfiguratuta badago.',
+  'lumen.experience.menu.calendarHelp':
+    'Datozen atalak eta estreinaldiak egutegian.',
+  'lumen.experience.menu.comingSoonHelp':
+    'Laster atalerako orri bereizia alboko barran.',
+  'lumen.experience.menu.providersHelp':
+    'Arakatu katalogoa streaming-zerbitzuaren arabera iragazita.',
+  'lumen.experience.menu.youHelp':
+    'Ezarpen pertsonalen gunea (ezkutatuz gero, avatarretik Nire profila irekiko da).',
+  'lumen.experience.area.menu': 'Menua',
+  'lumen.experience.area.discover': 'Ezagutu',
+  'lumen.experience.area.requesting': 'Eskaerak egitea',
+  'lumen.experience.area.youPage': 'Zu orria',
+  'lumen.experience.area.settings': 'Ezarpenak',
+  'lumen.experience.membersSee': 'Kideek ikusten dutena',
+  'lumen.experience.hidden': 'Ezkutuan',
+  'lumen.experience.changed': 'Aldatuta',
+  'lumen.experience.revertChoice': 'Desegin aldaketa',
+  'lumen.experience.profileName': 'Profilaren izena',
+  'lumen.experience.basedOn': 'Oinarria: {template}',
+  'lumen.experience.previewAs': 'Aurreikusi {name} gisa',
+  'lumen.experience.resetToTemplate': 'Berrezarri {template} txantiloira',
+  'lumen.experience.overridesIntro':
+    'Aldaketak pertsona honi bakarrik aplikatuko zaizkio, {profile} profila oinarri hartuta.',
+  'lumen.experience.clearChanges': 'Garbitu aldaketak',
+  'lumen.experience.areasLabel': 'Esperientziaren atalak',
+  'lumen.experience.discover.configuredShelves': 'Ezagutuko apal konfiguratuak',
+  'lumen.experience.discover.configuredShelvesHelp':
+    'Administratzaileak Ezagutu atalean konfiguratutako errenkada pertsonalizatuak.',
+  'lumen.experience.discover.bookShelves': 'Liburuen eta audioliburuen apalak',
+  'lumen.experience.discover.bookShelvesHelp':
+    'Ezagutu atalean agertzen diren irakurketa-apal pertsonalak.',
+  'lumen.experience.discover.ratingsPopover':
+    'Balorazioen leiho gainerakorrak txarteletan',
+  'lumen.experience.discover.ratingsPopoverHelp':
+    'Filmen eta telesailen txarteletan, puntuazioaren ikurraren gainetik pasatzean edo hura ukitzean agertzen diren xehetasunak.',
+  'lumen.experience.requesting.serverQualityPicker':
+    'Zerbitzaria, kalitatea eta 4K aukeratzeko kontrolak',
+  'lumen.experience.requesting.serverQualityPickerHelp':
+    'Baimena duten kideek Radarr, Sonarr eta Readarr zerbitzariak, 4K edo HD, kalitate-profilak eta erroko karpetak aukeratu ditzakete.',
+  'lumen.experience.requesting.seasonPicker':
+    'Denboraldiak eta atalak aukeratzea',
+  'lumen.experience.requesting.seasonPickerHelp':
+    'Erakutsi telesailetan denboraldi bakoitzeko kontrol-laukiak eta Aukeratu denboraldiak botoiak (ezkutatuta badago, telesail osoa eskatzen da).',
+  'lumen.experience.requesting.narratorChoice':
+    'Audioliburuaren narratzailea aukeratzea',
+  'lumen.experience.requesting.narratorChoiceHelp':
+    'Eskatu kideei audioliburua eskatu aurretik edizioa narratzailearen arabera aukeratzeko.',
+  'lumen.experience.requesting.quickRequest': 'Eskaera azkarra posterretan',
+  'lumen.experience.requesting.quickRequestHelp':
+    'Erakutsi eskaera azkarreko botoiak kurtsorea posterraren gainean jartzean eta ukipen-pantailetako txarteletan.',
+  'lumen.experience.requesting.quickRequestOptions':
+    'Aukeren panela eskaera azkarretan',
+  'lumen.experience.requesting.quickRequestOptionsHelp':
+    'Posterretik eskaera azkarra egitean, galdetu zer zerbitzari eta karpeta erabili, ukitu bakarraz aukera lehenetsiak erabili beharrean.',
+  'lumen.experience.youPage.showPage': 'Zu orria eta fitxa',
+  'lumen.experience.youPage.showPageHelp':
+    'Ezkutatuta badago, Zu fitxa ez da agertuko, eta avatarrak Nire profila irekiko du.',
+  'lumen.experience.defaultTheme': 'Hasierako gaia',
+  'lumen.experience.defaultThemeHelp':
+    'Kide bakoitzak bere gaia aukeratu arte erabiltzen da.',
+  'lumen.experience.filterSettings': 'Iragazi ezarpen pertsonalak',
+  'lumen.experience.sectionTitle': 'Esperientzia-profilak',
+  'lumen.experience.sectionHelp':
+    'Aukeratu kideek zer ikusiko duten beren profilaren arabera. Administratzaileek dena ikusten dute beti, aurrebista erabiltzen ari direnean izan ezik.',
+  'lumen.experience.backToProfiles': 'Itzuli esperientzia-profiletara',
+  'lumen.experience.resetDone':
+    '{template} txantiloiaren ezarpen lehenetsiak berrezarri dira.',
+  'lumen.experience.customBase': 'Pertsonalizatua',
+  'lumen.experience.onePerson': 'Pertsona 1',
+  'lumen.experience.peopleCount': '{count} pertsona',
+  'lumen.experience.defaultBadge': 'Guztientzat lehenetsia',
+  'lumen.experience.edit': 'Editatu',
+  'lumen.experience.makeDefault': 'Ezarri lehenetsi gisa',
+  'lumen.experience.rename': 'Aldatu izena',
+  'lumen.experience.duplicate': 'Bikoiztu',
+  'lumen.experience.copyName': '{name} (kopia)',
+  'lumen.experience.delete': 'Ezabatu',
+  'lumen.experience.templatesHeading': 'Txantiloi integratuak',
+  'lumen.experience.templatesHelp':
+    'Txantiloiak ezin dira zuzenean editatu. Erabili bat abiapuntu gisa zure profila sortzeko.',
+  'lumen.experience.useAsStartingPoint': 'Erabili abiapuntu gisa',
+  'lumen.experience.newFromTemplateTitle': 'Sortu profila',
+  'lumen.experience.renameTitle': 'Aldatu profilaren izena',
+  'lumen.experience.duplicateTitle': 'Bikoiztu profila',
+  'lumen.experience.newFromTemplateBody':
+    'Jarri profil berriari Erabiltzaileak orrian erraz ezagutuko duzun izen bat.',
+  'lumen.experience.renameBody':
+    'Profil hau esleituta duten kideek profil bera izaten jarraituko dute.',
+  'lumen.experience.duplicateBody':
+    'Ezarpen berak dituen kopia editagarri bat sortzen du.',
+  'lumen.experience.saveName': 'Gorde izena',
+  'lumen.experience.createProfile': 'Sortu profila',
+  'lumen.experience.cancel': 'Utzi',
+  'lumen.experience.deleteTitle': '{name} ezabatu?',
+  'lumen.experience.deleteMoveBody':
+    '{count} pertsonak erabiltzen dute orain {name} profila. Aukeratu lehenik zer profiletara eraman.',
+  'lumen.experience.deleteEmptyBody': '{name} Lumenetik kenduko da.',
+  'lumen.experience.movePeopleTo': 'Kideentzako profil berria',
+  'lumen.experience.assignmentsSaved': 'Esperientzia-ezarpenak eguneratu dira.',
+  'lumen.experience.assignmentsSaveFailed':
+    'Ezin izan dira esperientzia-ezarpenak gorde.',
+  'lumen.experience.bulkToolbarAria': 'Esleitu esperientzia-profilak taldean',
+  'lumen.experience.selectAll': 'Guztiak',
+  'lumen.experience.selectJoinedMonth': 'Hilabete honetan elkartutakoak',
+  'lumen.experience.selectHasChanges': 'Aldaketak dituztenak',
+  'lumen.experience.onProfilePick': 'Profilaren arabera',
+  'lumen.experience.selectOnProfileAria':
+    'Hautatu azkar profil bat duten pertsonak',
+  'lumen.experience.chooseProfile': 'Aukeratu profila…',
+  'lumen.experience.onProfileOption': '{name} profila dutenak',
+  'lumen.experience.clearSelection': 'Garbitu hautapena',
+  'lumen.experience.setProfileAction': 'Esleitu profila…',
+  'lumen.experience.profilePlusOneChange': '{name} + aldaketa 1',
+  'lumen.experience.profilePlusChanges': '{name} + {count} aldaketa',
+  'lumen.experience.selectPerson': 'Hautatu {name}',
+  'lumen.experience.adminSeesAll': 'Administratzailea · dena ikusten du',
+  'lumen.experience.personProfileAria': '{name}: esperientzia-profila',
+  'lumen.experience.customise': 'Pertsonalizatu',
+  'lumen.experience.bulkConfirmOne': 'Esleitu {profile} profila pertsona bati',
+  'lumen.experience.bulkConfirm':
+    'Esleitu {profile} profila {count} pertsonari',
+  'lumen.experience.bulkTitle': 'Esleitu esperientzia-profila',
+  'lumen.experience.bulkBodyOne':
+    'Aukeratu hautatutako pertsonaren esperientzia-profila.',
+  'lumen.experience.bulkBody':
+    'Aukeratu hautatutako {count} pertsonen esperientzia-profila.',
+  'lumen.experience.targetProfile': 'Profila',
+  'lumen.experience.keepCustomChanges': 'Mantendu aldaketa pertsonalizatuak',
+  'lumen.experience.keepCustomChangesHelp':
+    'Mantendu profil berrian pertsona bakoitzak ezarpenetan egindako aldaketak.',
+  'lumen.experience.clearCustomChanges': 'Ezabatu aldaketa pertsonalizatuak',
+  'lumen.experience.clearCustomChangesHelp':
+    'Ezarri hautatutako pertsonei profil berriaren balio lehenetsiak, aldaketarik gabe.',
+  'lumen.experience.preview.bannerAria': 'Esperientziaren aurrebista-kontrolak',
+  'lumen.experience.preview.banner':
+    'Aurrebista: {name} erabiltzailearen ikuspegia',
+  'lumen.experience.preview.exit': 'Irten',
+  'lumen.experience.featureHidden':
+    'Zure esperientzia-profilak atal hau ezkutatzen du.',
+  'lumen.experience.migrationFailed':
+    'Ezin izan dira esperientzia-profilak lumen-config.json fitxategitik inportatu.',
+  'lumen.experience.loadFailed':
+    'Ezin izan dira zerbitzariko esperientzia-profilak kargatu. Saiatu berriro profilak editatu aurretik, lehendik dauden esleipenak ez galtzeko.',
+  'lumen.experience.maxProfilesReached': 'Gehienez 50 profil sor ditzakezu.',
+  'lumen.admin.nav.overviewHome': 'Ikuspegi orokorra eta konfigurazioa',
+  'lumen.admin.dest.requestRules': 'Eskaeren arauak eta ezarpen lehenetsiak',
+  'lumen.admin.dest.ageRating': 'Adinaren araberako sailkapena',
+  'lumen.admin.dest.aiProvider': 'AA hornitzailea',
+  'lumen.admin.dest.requestLimits': 'Eskaeren mugak',
+  'lumen.adminRail.aria': 'Administrazio atalak',
+  'lumen.adminRail.sectionsButton': 'Atalak',
+  'lumen.adminRail.moreTools': 'Tresnak eta lotutako orriak',
+  'lumen.adminRail.canonical': 'Kanonikoa',
+  'lumen.adminRail.summary.overview':
+    'Konfigurazioaren egiaztapen-zerrenda, zerbitzuen egoera orokorra, azken arazoak eta zerbitzariaren identitatea.',
+  'lumen.adminRail.summary.people':
+    'Kudeatu kontuak, baimenak, adin-sailkapenaren ezarpen lehenetsiak eta eskaeren muga lehenetsiak.',
+  'lumen.adminRail.summary.requests':
+    'Kudeatu instantziako eskaeren arauak, gaitutako multimedia-kategoriak eta helmuga aldatzeko arauak.',
+  'lumen.adminRail.summary.mediaServers':
+    'Gainbegiratu eta konfiguratu Plex, Jellyfin, Emby, irakurketa-zerbitzariak eta musika-zerbitzariak.',
+  'lumen.adminRail.summary.apps':
+    'Radarr, Sonarr, Lidarr, Aurral, Bookshelf, komikiak, zuzeneko telebista, softwarea eta tresnak: uneko egoera eta ezarpenak.',
+  'lumen.adminRail.summary.downloads':
+    'Gainbegiratu deskarga-bezeroak, Prowlarr-eko indexatzaileen estaldura eta berrerabil daitezkeen LANeko ostalari-izenak.',
+  'lumen.adminRail.summary.discovery':
+    'Konfiguratu Trakt/AniList/Simkl integrazioak, eskualdeak, metadatu-hornitzaileak eta adimen artifizialeko hornitzaileen ezarpen partekatuak.',
+  'lumen.adminRail.summary.experience':
+    'Esperientzia-profilak, kideen nabigazio-aukerak erakusteko ezarpenak, marka-irudia, ezarpen lehenetsiak eta lumen-config.json.',
+  'lumen.adminRail.summary.notifications':
+    'Konfiguratu jakinarazpen-agente orokorrak, besteak beste posta elektronikoa, Discord, Slack, Telegram eta push jakinarazpenen kanalak.',
+  'lumen.adminRail.summary.system':
+    'Sareko segurtasuna, alderantzizko proxya, HTTPS, programatutako atazak, erregistroak, cacheak eta zerbitzariaren bertsioari buruzko informazioa.',
+  'lumen.adminRail.page.overviewHome':
+    'Ikusi konfigurazioaren egiaztapen-zerrenda, zerbitzuen uneko egoeraren laburpena eta azken intzidentziak.',
+  'lumen.adminRail.page.setupGuide':
+    'Jarraitu zerbitzaria lehen aldiz konfiguratzeko gidako urratsei.',
+  'lumen.adminRail.page.general':
+    'Aplikazioaren izenburua, URL publikoa, API gakoa, Spotifytik inportatzea eta bide-izenak mapatzea.',
+  'lumen.adminRail.page.users':
+    'Kudeatu erabiltzaile-kontuak, erabiltzaile bakoitzaren baimenak, kuotak eta esperientzia-profilak.',
+  'lumen.adminRail.page.ageRating':
+    'Instantziako adinaren araberako sarbide-murrizketak, sailkapen-mugak eta helduentzako edukiaren ikusgaitasuna ezartzeko atal nagusia.',
+  'lumen.adminRail.page.requestLimits':
+    'Instantzia osoko multimedia-kategoria guztietarako eskaera-kuota lehenetsiak ezartzeko atal nagusia.',
+  'lumen.adminRail.page.requests':
+    '4K, telesailen zatiak, atal bereziak, ikusteko sarbide-baldintzak, streaming-politika eta erabiltzaile berrien ezarpen lehenetsiak kudeatzeko atal nagusia.',
+  'lumen.adminRail.page.categories':
+    'Gaitu edo desgaitu multimedia-kategoriak zerbitzari osoan eta kontu berrietarako.',
+  'lumen.adminRail.page.overrideRules':
+    'Bideratu baldintzak betetzen dituzten eskaerak kalitate-profil, karpeta eta etiketa jakinetara.',
+  'lumen.adminRail.page.mediaLibraries':
+    'Konfiguratu Plex, Jellyfin, Emby eta Tautulli zerbitzuetarako konexioak eta liburutegien eskaneatzeak.',
+  'lumen.adminRail.page.jellystat':
+    'Konektatu Jellystat Jellyfin eta Emby zerbitzuetako ikustaldien estatistikak eskuratzeko.',
+  'lumen.adminRail.page.navidrome':
+    'Konektatu Navidrome musika-liburutegian zer dagoen eskuragarri eta erreprodukzio-datuak sinkronizatzeko.',
+  'lumen.adminRail.page.audiobookshelf':
+    'Konektatu Audiobookshelf liburuen, audioliburuen eta podcasten liburutegiak sinkronizatzeko.',
+  'lumen.adminRail.page.kavita':
+    'Konektatu Kavita komikien, mangaren, aldizkarien eta liburu elektronikoen liburutegiak sinkronizatzeko.',
+  'lumen.adminRail.page.readmeabook':
+    'Konektatu ReadMeABook audioliburuen eskaeren jarraipena egiteko eta eskaerak betetzeko.',
+  'lumen.adminRail.page.readerDelivery':
+    'Konektatu Grimmory edo BookOrbit eta kudeatu Kobo eta OPDS irakurgailuetako apalak.',
+  'lumen.adminRail.page.libraryMigration':
+    'Aurrebistaratu BookshelfNG-ko egileen direktorioen migrazioa, eta eraman direktorioak erro-karpeta batetik bestera.',
+  'lumen.adminRail.page.radarr':
+    'Filmak kalitate estandarrean eta 4K-n eskuratzeko instantziak.',
+  'lumen.adminRail.page.sonarr':
+    'Telesailak eta animea eskuratzeko instantziak.',
+  'lumen.adminRail.page.lidarr':
+    'Albumak eta artisten musika eskuratzeko instantziak.',
+  'lumen.adminRail.page.aurral':
+    'Abestien eskaerak, erreprodukzio-zerrendak eta nabigatzailean entzutea.',
+  'lumen.adminRail.page.readarr':
+    'BookshelfNG, Readarr, Bindery eta BookOrbit helmugak.',
+  'lumen.adminRail.page.lazylibrarian':
+    'Liburu elektronikoak eta audioliburuak automatikoki eskuratzea.',
+  'lumen.adminRail.page.mylar': 'Komiki-sailak eta komiki-aleak eskuratzea.',
+  'lumen.adminRail.page.kapowarr': 'Komiki digitalen bildumak.',
+  'lumen.adminRail.page.backissue': 'Aldizkari- eta komiki-aleak eskuratzea.',
+  'lumen.adminRail.page.whisparr':
+    'Helduentzako edukia eskuratzeko zerbitzariak.',
+  'lumen.adminRail.page.sportarr':
+    'Kirol-ekitaldiak programatzea eta eskuratzea.',
+  'lumen.adminRail.page.tunerr':
+    'Zuzeneko telebistako programazio-jarioak, kanalak eta DVR grabazioak.',
+  'lumen.adminRail.page.soulseek': 'Musika slskdN bidez parez pare eskuratzea.',
+  'lumen.adminRail.page.softwareAcquisition':
+    'Romarr, Questarr, emulazio-katalogoak eta Steam-etik inportatzea.',
+  'lumen.adminRail.page.recognition':
+    'Partekatutako edukitik eskaerak sortzea, OCR lokala eta pantaila-argazkien mugak.',
+  'lumen.adminRail.page.swipe':
+    'Irristatu ataleko gomendio-txartelak aktibatzeko eta desaktibatzeko aukerak.',
+  'lumen.adminRail.page.downloadClients':
+    'Konektatu qBittorrent, Transmission, Deluge, rTorrent, SABnzbd eta TorrentNG.',
+  'lumen.adminRail.page.prowlarr':
+    'Indexatzaileetan bilatzeko konexioa, eskaera-maiztasunaren mugak, kategorien mapaketa eta diagnostikoak.',
+  'lumen.adminRail.page.connectionHosts':
+    'Zerbitzuak konektatzeko berrerabil daitezkeen Docker eta LAN sareetako barne-ostalari izenak.',
+  'lumen.adminRail.page.discovery':
+    'Trakt, AniList eta Simkl zerbitzuen kredentzialak, eskualde lehenetsiak, blokeo-zerrendak eta identitate-paketeak.',
+  'lumen.adminRail.page.metadata':
+    'TVDB, TMDB, MusicBrainz eta Hardcover, liburuen hizkuntza-politikak eta kredentzialak.',
+  'lumen.adminRail.page.ai':
+    'Anthropicekin eta OpenAIrekin bateragarriak diren AA bidezko sailkapena eta irudi-ezagutza konfiguratzeko gune nagusia.',
+  'lumen.adminRail.page.lumen':
+    'Kudeatu esperientzia-profilak, marka-itxura, saioa hasteko blokeoak, musika-aplikazioak eta ezarpen lehenetsiak.',
+  'lumen.adminRail.page.notifications':
+    'Konfiguratu SMTP posta elektronikoa, Discord, Slack, Telegram, Gotify, ntfy, Pushover eta Web Push.',
+  'lumen.adminRail.page.network':
+    'CSRF babesa, proxy fidagarria, administraziorako baimendutako sareen zerrendak, irteerako proxya eta TLS.',
+  'lumen.adminRail.page.jobs':
+    'Ikusi programazioak, exekutatu zereginak eskuz edo eten atzeko planoko sinkronizazioak.',
+  'lumen.adminRail.page.logs':
+    'Bilatu zerbitzariaren erregistroetan eta iragazi larritasunaren arabera.',
+  'lumen.adminRail.page.caches':
+    'Ikusi eta hustu APIaren, irudien eta DNSaren cacheak.',
+  'lumen.adminRail.page.about':
+    'Zerbitzariaren bertsioa, datu-direktorioaren estatistikak, bertsio-oharrak eta kredituak.',
+  'lumen.serviceStatus.heading': 'Zerbitzuak eta uneko egoera',
+  'lumen.serviceStatus.connected': 'Konektatuta',
+  'lumen.serviceStatus.needsAttention': 'Arreta behar du',
+  'lumen.serviceStatus.off': 'Desaktibatuta',
+  'lumen.serviceStatus.checking': 'Egiaztatzen…',
+  'lumen.serviceStatus.refreshing': 'Zerbitzuak egiaztatzen…',
+  'lumen.serviceStatus.refresh': 'Freskatu egoera',
+  'lumen.serviceStatus.notChecked': 'Oraindik egiaztatu gabe',
+  'lumen.serviceStatus.lastCheck': 'Azken egiaztapena: {time}',
+  'lumen.serviceStatus.note.checking': 'Egoera egiaztatzen…',
+  'lumen.serviceStatus.note.notSetUp': 'Oraindik konfiguratu gabe.',
+  'lumen.serviceStatus.note.disabled': 'Desaktibatuta dago.',
+  'lumen.serviceStatus.note.configured': 'Konfiguratuta eta prest.',
+  'lumen.serviceStatus.note.instanceOne': 'Zerbitzari 1 konfiguratuta',
+  'lumen.serviceStatus.note.instancesMany': '{count} zerbitzari konfiguratuta',
+  'lumen.serviceStatus.note.libraryOne': 'Liburutegi 1 gaituta',
+  'lumen.serviceStatus.note.librariesMany': '{count} liburutegi gaituta',
+  'lumen.serviceStatus.note.noLibrariesEnabled':
+    'Ez da gaitutako liburutegirik aurkitu.',
+  'lumen.serviceStatus.note.clientHealthyOne':
+    'Bezero aktibo 1 erantzuten ari da',
+  'lumen.serviceStatus.note.clientsHealthyMany':
+    '{count} bezero aktibo erantzuten ari dira',
+  'lumen.serviceStatus.note.clientFailing':
+    'Deskarga-bezero batek edo gehiagok huts egin dute zuzeneko egiaztapenean.',
+  'lumen.serviceStatus.note.prowlarrHealthyOne':
+    'Bilaketak onartzen dituen indexatzaile 1 aktibo',
+  'lumen.serviceStatus.note.prowlarrHealthyMany':
+    'Bilaketak onartzen dituzten {count} indexatzaile aktibo',
+  'lumen.serviceStatus.note.prowlarrIssue':
+    'Indexatzaileen diagnostikoak arazo bat hauteman du.',
+  'lumen.serviceStatus.note.needsConfig': 'Konfigurazioa berrikusi behar da.',
+  'lumen.serviceStatus.note.syncError':
+    'Errore bat gertatu da sinkronizatzean.',
+  'lumen.serviceStatus.note.unreachable':
+    'Ezin izan da egoera egiaztatu une honetan.',
+  'lumen.serviceCard.mediaLibraries.name':
+    'Multimedia-zerbitzaria (Plex / Jellyfin / Emby)',
+  'lumen.serviceCard.mediaLibraries.summary':
+    'Liburutegiak, sinkronizazioaren egoera eta Tautullirekiko konexioa.',
+  'lumen.serviceCard.jellystat.name': 'Jellystat',
+  'lumen.serviceCard.jellystat.summary':
+    'Jellyfin eta Embyko erreprodukzio-estatistikak.',
+  'lumen.serviceCard.navidrome.name': 'Navidrome',
+  'lumen.serviceCard.navidrome.summary':
+    'Musika-liburutegiaren sinkronizazioa eta erreproduzitzeko aukera.',
+  'lumen.serviceCard.audiobookshelf.name': 'Audiobookshelf',
+  'lumen.serviceCard.audiobookshelf.summary':
+    'Liburu eta audioliburuen liburutegia sinkronizatzea.',
+  'lumen.serviceCard.kavita.name': 'Kavita',
+  'lumen.serviceCard.kavita.summary':
+    'Komiki, manga eta aldizkarien liburutegia sinkronizatzea.',
+  'lumen.serviceCard.readmeabook.name': 'ReadMeABook',
+  'lumen.serviceCard.readmeabook.summary':
+    'Audioliburuen eskaerak kudeatzea eta haien jarraipena egitea.',
+  'lumen.serviceCard.readerDelivery.name': 'Irakurgailuetara bidaltzea',
+  'lumen.serviceCard.readerDelivery.summary':
+    'Grimmory, BookOrbit eta kudeatutako Kobo apalak.',
+  'lumen.serviceCard.radarr.name': 'Radarr',
+  'lumen.serviceCard.radarr.summary': 'Filmak eskuratzeko zerbitzariak.',
+  'lumen.serviceCard.sonarr.name': 'Sonarr',
+  'lumen.serviceCard.sonarr.summary':
+    'Telesailak eta animea eskuratzeko zerbitzariak.',
+  'lumen.serviceCard.lidarr.name': 'Lidarr',
+  'lumen.serviceCard.lidarr.summary': 'Albumak eskuratzeko zerbitzariak.',
+  'lumen.serviceCard.aurral.name': 'Aurral',
+  'lumen.serviceCard.aurral.summary':
+    'Musika-pistak, erreprodukzio-zerrendak eta erreprodukzioa.',
+  'lumen.serviceCard.readarr.name':
+    'Liburuak eta audioliburuak (Bookshelf / Readarr)',
+  'lumen.serviceCard.readarr.summary':
+    'Liburuak eta audioliburuak automatikoki kudeatzeko zerbitzariak.',
+  'lumen.serviceCard.lazylibrarian.name': 'LazyLibrarian',
+  'lumen.serviceCard.lazylibrarian.summary':
+    'Liburuak eta audioliburuak automatikoki eskuratzea.',
+  'lumen.serviceCard.mylar.name': 'Mylar',
+  'lumen.serviceCard.mylar.summary':
+    'Komiki-sailak eta -aleak automatikoki kudeatzea.',
+  'lumen.serviceCard.kapowarr.name': 'Kapowarr',
+  'lumen.serviceCard.kapowarr.summary': 'Komiki digitalen liburukiak.',
+  'lumen.serviceCard.backissue.name': 'BackIssue',
+  'lumen.serviceCard.backissue.summary':
+    'Aldizkarien eta aldizkako argitalpenen aleak.',
+  'lumen.serviceCard.whisparr.name': 'Whisparr',
+  'lumen.serviceCard.whisparr.summary':
+    'Helduentzako edukia eskuratzeko zerbitzariak.',
+  'lumen.serviceCard.sportarr.name': 'Sportarr',
+  'lumen.serviceCard.sportarr.summary':
+    'Kirol-ekitaldiak programatzea eta grabatzea.',
+  'lumen.serviceCard.tunerr.name': 'Tunerr',
+  'lumen.serviceCard.tunerr.summary':
+    'Zuzeneko telebistaren gida-iturriak eta kanalen sintonizagailua.',
+  'lumen.serviceCard.soulseek.name': 'Soulseek (slskdN)',
+  'lumen.serviceCard.soulseek.summary': 'P2P bidezko abesti-eskaerak.',
+  'lumen.serviceCard.softwareAcquisition.name': 'Softwarea eskuratzea',
+  'lumen.serviceCard.softwareAcquisition.summary':
+    'Romarr, Questarr, emulazio-katalogoak eta Steam-etik inportatzea.',
+  'lumen.serviceCard.recognition.name': 'Partekatzea eta irudiak ezagutzea',
+  'lumen.serviceCard.recognition.summary':
+    'Partekatzetik eskaerak sortzea eta tokiko OCRa.',
+  'lumen.serviceCard.swipe.name': 'Irristatze modua',
+  'lumen.serviceCard.swipe.summary':
+    'Gomendio interaktiboak irristatuz arakatzeko modua.',
+  'lumen.serviceCard.downloadClients.name': 'Deskarga-bezeroak',
+  'lumen.serviceCard.downloadClients.summary':
+    'Konfiguratutako torrent eta NZB bezeroen ilaren egoera denbora errealean.',
+  'lumen.serviceCard.prowlarr.name': 'Prowlarr',
+  'lumen.serviceCard.prowlarr.summary':
+    'Indexatzaileetako bilaketen estaldura eta indexatzaileen egoeraren diagnostikoa.',
+  'lumen.adminOverview.title': 'Ikuspegi orokorra eta konfigurazioa',
+  'lumen.adminOverview.subtitle':
+    'Konfigurazioaren aurrerapena, zerbitzuen uneko egoera eta zerbitzariaren azken arazoak.',
+  'lumen.adminOverview.checklistTitle': 'Konfigurazioaren egiaztapen-zerrenda',
+  'lumen.adminOverview.checklistProgress':
+    'Konfigurazio-urratsak: {done}/{total} osatuta',
+  'lumen.adminOverview.setUp': 'Konfiguratu',
+  'lumen.adminOverview.servicesTitle': 'Zerbitzuen egoera',
+  'lumen.adminOverview.problemsTitle': 'Azken arazoak',
+  'lumen.adminOverview.updateAvailable':
+    'Zerbitzariaren eguneraketa eskuragarri',
+  'lumen.adminOverview.updateHelp':
+    'Ikusi bertsioaren xehetasunak «SeerrNGri buruz» atalean.',
+  'lumen.adminOverview.serverError': 'Zerbitzariaren errorea',
+  'lumen.adminOverview.noProblems': 'Ez da arazorik hauteman azkenaldian.',
+  'lumen.adminOverview.checkingProblems':
+    'Zerbitzariaren azken egoera eta erregistroak egiaztatzen…',
+  'lumen.adminOverview.check.mediaServer':
+    'Konektatu multimedia-zerbitzaria eta gaitu liburutegiak',
+  'lumen.adminOverview.check.general':
+    'Ezarri zerbitzariaren izena eta helbide publikoa',
+  'lumen.adminOverview.check.categories':
+    'Aukeratu gaituko diren eduki-kategoriak eta eskaeren arauak',
+  'lumen.adminOverview.check.apps':
+    'Konektatu edukia eskuratzeko aplikazio bat gutxienez',
+  'lumen.adminOverview.check.downloads':
+    'Konektatu deskarga-bezeroak edo Prowlarr-eko indexatzaileak',
+  'lumen.ageRating.title': 'Adin-sailkapena',
+  'lumen.ageRating.subtitle':
+    'Instantzia osoko adin-murrizketa lehenetsiak, adin-sailkapenaren gehieneko mailak eta TMDBn helduentzako edukia aurkitzeko aukerak kudeatzeko atal bakarra.',
+  'lumen.ageRating.what': 'adin-sailkapenaren ezarpenak',
+  'lumen.ageRating.loading': 'Adin-sailkapenaren ezarpenak kargatzen…',
+  'lumen.ageRating.adultTitle':
+    'Helduentzako edukia bilaketan eta Ezagutu atalean',
+  'lumen.ageRating.adultHelp':
+    'TMDBko bilaketa-emaitzetan eta Ezagutu ataleko emaitzetan helduentzako tituluak ager daitezkeen zehazten du. Adin-murrizketak dituzten kontuek ezingo dute eduki hori ikusi.',
+  'lumen.ageRating.saveAdult': 'Gorde helduentzako edukiaren ezarpena',
+  'lumen.ageRating.adultSaved': 'Helduentzako edukiaren ezarpena gorde da.',
+  'lumen.ageRating.adultSaveFailure':
+    'Ezin izan da helduentzako edukiaren ezarpena gorde.',
+  'lumen.ageRating.adultConfirmFailure':
+    'Ezin izan da helduentzako edukiaren ezarpena behar bezala gorde den egiaztatu.',
+  'lumen.ageRating.overridesTitle': 'Erabiltzaile bakoitzaren salbuespenak',
+  'lumen.ageRating.overridesHelp':
+    'Erabiltzaileak atalean, kontu bakoitzaren profilean ezar daitezke adinaren araberako sarbide-murrizketen eta filmen edo telesailen adin-sailkapeneko mugen salbuespenak.',
+  'lumen.ageRating.manageUsers': 'Kudeatu erabiltzaileen murrizketak',
+  'lumen.ageRating.openCanonical': 'Kudeatu Adin-sailkapena atalean',
+  'lumen.ageRating.instanceDefaultsLink':
+    'Ikusi instantziaren adin-sailkapen lehenetsiak',
+  'lumen.requestLimits.subtitle':
+    'Instantzia osoko multimedia-kategoria guztien eskaera-kuota lehenetsiak ezartzeko atal nagusia.',
+  'lumen.requestLimits.what': 'eskaera-mugak',
+  'lumen.requestLimits.overridesTitle':
+    'Erabiltzaile bakoitzaren kuota pertsonalizatuak',
+  'lumen.requestLimits.overridesHelp':
+    'Kuota pertsonalizaturik ez duten kontuek zerbitzariaren balio lehenetsiak hartzen dituzte automatikoki. Erabiltzaileak atalean alda ditzakezu pertsona jakin baten mugak.',
+  'lumen.requestLimits.manageUsers': 'Editatu erabiltzaileen kuotak',
+  'lumen.requestLimits.openRules': 'Ireki Eskaera-arauak',
+  'lumen.requestLimits.openCanonical': 'Kudeatu Eskaera-mugak atalean',
+  'lumen.requestLimits.instanceDefaultsLink':
+    'Kudeatu zerbitzariaren eskaera-muga lehenetsiak',
+  'lumen.aiProvider.title': 'AA hornitzailea',
+  'lumen.aiProvider.subtitle':
+    'Irristatu ataleko aurkikuntzak ordenatzeko eta pantaila-argazkiak ezagutzeko erabiltzen diren Anthropic-en eta OpenAIrekin bateragarriak diren AA hornitzaileak konfiguratzeko atal nagusia.',
+  'lumen.aiProvider.swipeTitle':
+    'Ezagutu eta Irristatu ataletako AA hornitzailea',
+  'lumen.aiProvider.saveSwipe': 'Gorde Ezagutu ataleko AA ezarpenak',
+  'lumen.aiProvider.visionTitle': 'Irudiak ezagutzeko AA hornitzailea',
+  'lumen.aiProvider.visionHelp':
+    'Konfiguratu Eskaera egiteko partekatu eginbideak igotako pantaila-argazkiak aztertzeko erabiltzen duen ikusmeneko AA hornitzailea.',
+  'lumen.aiProvider.saveVision': 'Gorde ikusmeneko AA ezarpenak',
+  'lumen.aiProvider.swipeWhat': 'Ezagutu ataleko AA ezarpenak',
+  'lumen.aiProvider.visionWhat': 'Ikusmeneko AA ezarpenak',
+  'lumen.aiProvider.loadingSwipe': 'Ezagutu ataleko AA ezarpenak kargatzen…',
+  'lumen.aiProvider.loadingVision': 'Ikusmeneko AA ezarpenak kargatzen…',
+  'lumen.aiProvider.configure': 'Konfiguratu AA hornitzailea',
+  'lumen.adminCategories.ageGateMoved':
+    'Instantzia osoko adinaren araberako sarbide-murrizketa lehenetsiak, adin-sailkapeneko mugak eta helduentzako edukia aurkitzeko arauak Adin-sailkapena atalean kudeatzen dira.',
+  'lumen.discoveryRegions.adultMoved':
+    'TMDBko helduentzako edukia aurkitzeko aukerak eta adin-sailkapeneko mugak hemen kudeatzen dira:',
+  'lumen.adminRequests.subtitle':
+    'Instantzia osoan eskaerak nola kudeatu, streamingeko eskaeren arauak eta erabiltzaile berrientzako balio lehenetsiak ezartzeko atal nagusia.',
+  'lumen.adminRequests.quotasMoved':
+    'Multimedia-kategoria guztietako eskaera-muga lehenetsiak eta kuotak zenbatzeko epeak Eskaera-mugak atalean konfiguratzen dira.',
+  'lumen.adminRequests.overrideRulesHelp':
+    'Bideratu baldintzak betetzen dituzten eskaerak Radarr, Sonarr, Lidarr edo Bookshelf-eko kalitate-profil, erroko karpeta eta etiketa jakinetara.',
+  'lumen.adminDiscovery.manageRequestRules': 'Kudeatu Eskaera-arauak atalean',
+  'lumen.adminDiscovery.streamingPolicyMoved':
+    'Streamingeko eskaeren arauak eta eskaerak baztertzeko politikak Eskaera-arauak eta balio lehenetsiak atalean konfiguratzen dira, eskaera-arau orokorrekin batera.',
+  'lumen.adminRecognition.aiMovedHelp':
+    'Kudeatu AA hornitzaileen ezarpenak, ikusmenekoak barne, atal nagusi bakarrean.',
+  'lumen.adminSwipe.aiMovedHelp':
+    'Konfiguratu Anthropic-en edo OpenAIrekin bateragarria den AA hornitzailearen kredentzialak AA hornitzailea atalean.',
+  'lumen.settingsSearch.help.admin-include-adult':
+    'Zehaztu TMDBko helduentzako tituluak instantzia osoko bilaketetan eta Ezagutu atalean agertuko diren.',
+  'lumen.settingsSearch.help.admin-ai-provider':
+    'Konfiguratu Irristatu atalean edukia aurkitzeko eta irudiak ezagutzeko Anthropic-en edo OpenAIrekin bateragarriak diren AA hornitzaileak.',
+  'lumen.settingsSearch.help.admin-vision-ai':
+    'Konfiguratu Eskaera egiteko partekatu eginbidean irudiak parekatzeko erabiltzen diren ikusmeneko AA eredua eta baimena.',
+  'lumen.help.detail.you-my-profile':
+    'Etxeko profilaren orria irekitzen du. Bertan ikus ditzakezu eskaera-mugak, azken eskaerak, ikusteko zerrenda eta erreprodukzio-historia. Ez ditu kontuaren ezarpenak aldatzen.',
+  'lumen.help.detail.you-account-settings':
+    'Kontuaren ezarpenen orri osoa irekitzen du. Bertan alda ditzakezu bistaratze-izena, helbide elektronikoa, hizkuntzak, streaming-zerbitzuak, karpetak, inportazio-zerrendak eta pasahitza.',
+  'lumen.help.detail.you-display-name':
+    'Zure profilean, eskaeretan eta jarduera-zerrendetan agertzen den izena ezartzen du. Ezin da hutsik utzi.',
+  'lumen.help.detail.you-email':
+    'Tokiko saio-hasierarako eta posta bidezko jakinarazpenetarako helbide elektronikoa ezartzen du. Plex kontuetan automatikoki kudeatzen da.',
+  'lumen.help.detail.you-theme':
+    'Iluna aukerak hondo ilunak erabiltzen ditu; Argia aukerak, hondo argiak; eta Gailuarena aukerak sistema eragilearen gaiari jarraitzen dio. Administratzaileak ezarpena blokeatu badu, ezin duzu aldatu.',
+  'lumen.help.detail.you-card-title-view':
+    'Aktibatuta, karteletako izenburuak beti ageri dira. Desaktibatuta, mahaigainean erakuslea kartelaren gainean jartzean edo teklatuaren bidez fokua ematean bakarrik ageri dira. Ukipen-gailuetan beti daude ikusgai. Ez da aldatzen Lumenen hobespenak berrezartzean.',
+  'lumen.help.detail.you-display-language':
+    'Lumen osoko interfazeko etiketak, datak eta mezuak aldatzen ditu. Erabili arakatzailearen hizkuntza hautatuz gero, arakatzailearen hizkuntza-ezarpenak erabiliko dira.',
+  'lumen.help.detail.you-metadata-language':
+    'Kontu honetarako TMDBko izenburuen eta sinopsien hizkuntza ezartzen du (adibidez, en edo fr-FR), zerbitzariaren lehenetsiaren ordez. Utzi hutsik zerbitzariaren ezarpen lehenetsia erabiltzeko.',
+  'lumen.help.detail.you-regional-format':
+    'Idatzi bi letrako herrialde-kode bat, hala nola US edo CA, daten, zenbakien eta unitateen formatua ezartzeko. Utzi hutsik interfazearen hizkuntzaren formatu lehenetsia erabiltzeko.',
+  'lumen.help.detail.you-discover-region':
+    'Idatzi bi letrako eskualde-kode bat (adibidez, US), idatzi all eskualde guztiak erakusteko edo utzi hutsik zerbitzariaren ezarpen lehenetsia erabiltzeko.',
+  'lumen.help.detail.you-streaming-region':
+    'Idatzi bi letrako herrialde-kode bat zure kontuan ikusteko hornitzaileak eta streaming bidezko erabilgarritasuna iragazteko. Utzi hutsik zerbitzariaren ezarpen lehenetsia erabiltzeko.',
+  'lumen.help.detail.you-discover-language':
+    'Idatzi jatorrizko hizkuntzaren bi letrako kodea (adibidez, ja edo en), idatzi all edozein hizkuntza onartzeko edo utzi hutsik zerbitzariaren ezarpen lehenetsia erabiltzeko.',
+  'lumen.help.detail.you-preferred-language-all':
+    'Filmen, telesailen, musikaren eta liburuen audioaren edo metadatuen hizkuntza lehenetsia. Eduki mota jakin baterako beste hizkuntzarik aukeratu ez baduzu, ezarpen hau erabiliko da.',
+  'lumen.help.detail.you-preferred-language-overrides':
+    'Aukeratu eduki mota honetarako hizkuntza bat, edo mantendu Erabili eduki guztietarako hobespena ezarpen orokorra erabiltzeko.',
+  'lumen.help.detail.you-card-titles-detail':
+    'Aukeratu, eduki mota bakoitzerako, karteletako izenburuak beti erakutsi edo erakuslea gainean jartzean edo teklatuaren bidez fokua ematean bakarrik erakutsi. Ukipen-pantailetan izenburuak beti daude ikusgai.',
+  'lumen.help.detail.you-book-home-sections':
+    'Gehitu, erakutsi, ezkutatu edo berrantolatu Ezagutu orriko liburuen eta audioliburuen errenkadak. Aldaketak Gorde atalak sakatu ondoren aplikatzen dira.',
+  'lumen.help.detail.you-discover-rows':
+    'Aktibatu edo desaktibatu Ezagutu orriko errenkadak banan-banan. Errenkada bat desaktibatzean, ezkutatu egingo da, baina ez da eskaerarik edo liburutegiko elementurik ezabatuko.',
+  'lumen.help.detail.you-reset-preferences':
+    'Lumenen gaiaren, eskaera-aukeren, musika-aplikazioaren, aurrebisten, liburuak erakusteko aukeraren eta Ezagutu orriko errenkaden ezarpen lehenetsiak berrezartzen ditu. Ez ditu karteletako izenburuen ezarpenak berrezartzen.',
+  'lumen.help.detail.you-advanced-theme-overrides':
+    'Administratzaileentzat soilik: Lumenen gai aktiboaren gainean, kontu bakoitzerako kolore-kode hamaseitarrak edo aurrezarpen integratu bat aplikatzen ditu.',
+  'lumen.help.detail.you-quick-request':
+    'Aktibatuta, karteletako Eskatu botoiekin eskaera azkarra egin dezakezu xehetasunen orria ireki gabe. Desaktibatuta, sakatu edo ireki titulua eskatzeko.',
+  'lumen.help.detail.you-whole-series':
+    'Aktibatuta, telesail bat eskatzean eskuragarri dauden denboraldi guztiak batera eskatzen dira. Desaktibatuta, denboraldiak edo atalak aukeratzen dituzu aldi bakoitzean.',
+  'lumen.help.detail.you-narrator-choice':
+    'Aktibatuta, audioliburu bat eskatzean, hainbat edizio badaude, narratzailearen arabera bat aukeratzeko eskatuko zaizu. Desaktibatuta, bat-etortzerik onena automatikoki eskatzen da.',
+  'lumen.help.detail.you-request-options':
+    'Aktibatuta, karteletik eskaera azkarra egitean, zerbitzaria, kalitatea eta karpeta aukeratu behar dituzu eskaera bidali aurretik. Desaktibatuta, karteletako botoiek eskaera berehala bidaltzen dute ezarpen lehenetsiekin.',
+  'lumen.help.detail.you-show-books':
+    'Aktibatuta, liburuak eta audioliburuak Ezagutu orrian, bilaketetan eta kuotetan ageri dira. Desaktibatuta, liburuen eta audioliburuen atalak ezkutatzen dira zure kontuan.',
+  'lumen.help.detail.you-request-limits':
+    'Kategoria bakoitzean zenbat eskaera egin ditzakezun erakusten du, uneko kuota-aldi mugikorraren barruan. Administratzaile batek ezartzen ditu kuotak.',
+  'lumen.help.detail.you-streaming-subscriptions':
+    'Hautatu zure eskualdean ordaintzen dituzun streaming-zerbitzuak. Horrela, eskaera-arauek abisatu edo eskaera bikoiztuak blokeatu ahal izango dituzte titulua zerbitzu horietako batean badago.',
+  'lumen.help.detail.you-request-root-folders':
+    'Zure eskaerak multimedia-zerbitzu bakoitzera bidaltzean erabiliko den erroko karpeta aldatzen du. Mantendu Erabili zerbitzuaren balio lehenetsia zerbitzariak erabaki dezan.',
+  'lumen.help.detail.you-import-lists':
+    'IMDb, Goodreads edo Hardcover zerbitzuetako zerrenda publikoak lotzen ditu. Gehitu berri dituzun tituluak egunero egiaztatzen dira, eta automatikoki eskatzen dira zure baimenen arabera.',
+  'lumen.help.detail.you-watchlist-sync':
+    'Eduki mota baterako aktibatuta badago, sinkronizatutako zerrendara gehitzen dituzun tituluak automatikoki eskatzen dira, onarpen-baldintzen eta kuoten mugen arabera.',
+  'lumen.help.detail.you-tv-watch-gate':
+    'Aktibatuta, ondorengo denboraldi bat eskatzeko aurreko denboraldi arrunta ikusi behar duzu (atal bereziak ez dira kontuan hartzen). Baliteke ezarpena aldatzeko kudeatzailearen onarpena behar izatea.',
+  'lumen.help.detail.you-tv-episode-queue':
+    'Telesailen eskaera interaktiboetan, erreprodukzioan hurrengo zenbat atal geratuko diren automatikoki ilaran ezartzen du. Aldaketa dagoeneko eginda dauden eskaera interaktiboei eta aurrerantzean egingo direnei aplikatzen zaie.',
+  'lumen.help.detail.you-notifications':
+    'Ireki jakinarazpenen ezarpen pertsonalak posta elektroniko, OpenPGP, Discord, Telegram, Pushbullet, Pushover eta arakatzaileko push bidezko jakinarazpenak kudeatzeko.',
+  'lumen.help.detail.you-notification-email':
+    'Aktibatu edo desaktibatu posta bidezko jakinarazpenak eskaeren eta intzidentzien gertaera bakoitzerako. Profileko helbide elektronikora bidaliko dira.',
+  'lumen.help.detail.you-notification-openpgp':
+    'Itsatsi ASCII armadurako OpenPGP gako publiko bat, jasotzen dituzun jakinarazpen-mezuak zifratzeko. Gakoa kentzen baduzu, mezuak ez dira aurrerantzean zifratuko.',
+  'lumen.help.detail.you-notification-discord':
+    'Idatzi gehienez Discordeko 10 erabiltzaile-ID zenbakizko, zerbitzariak baimentzen dituen abisuetan erabiltzaile horiek aipatzeko. Discorden, aktibatu Garatzaile modua eta hautatu Kopiatu erabiltzaile-IDa.',
+  'lumen.help.detail.you-notification-telegram':
+    'Hasi elkarrizketa bat zerbitzariaren Telegram botarekin, idatzi txataren zenbakizko IDa eta, nahi izanez gero, foroko gaiaren IDa. Hautatu zer gertaeraren jakinarazpenak jaso nahi dituzun.',
+  'lumen.help.detail.you-notification-pushbullet':
+    'Idatzi Pushbullet APIrako sarbide-tokena, hautatutako gertaeren jakinarazpenak Pushbullet bidez jasotzeko. Eremua hutsik gordetzen baduzu, uneko tokena mantenduko da.',
+  'lumen.help.detail.you-notification-pushover':
+    'Idatzi Pushover aplikazioaren 30 karaktereko tokena eta erabiltzailearen edo taldearen gakoa. Aukeratu abisu-soinua eta hautatu gertaerak.',
+  'lumen.help.detail.you-notification-webpush':
+    'Erregistratu arakatzaile hau HTTPS bidez eta aukeratu zer gertaerak bidaliko dituzten push jakinarazpenak mahaigaineko edo mugikorreko arakatzailera.',
+  'lumen.help.detail.you-linked-accounts':
+    'Lotutako saio-hasierako metodoak erakusten ditu: tokiko pasahitza, multimedia-zerbitzaria eta OpenID. Metodo bat deslotzen baduzu, ezin izango duzu hornitzaile horren bidez saioa hasi.',
+  'lumen.help.detail.you-link-media-server':
+    'Plex, Jellyfin edo Emby saio-hasiera lehendik duzun SeerrNG kontuarekin lotzen du, bi bideetatik profil berera sartu ahal izateko.',
+  'lumen.help.detail.you-link-identity-provider':
+    'Zerbitzari honetan konfiguratutako OpenID Connect hornitzaile bat lotzen du, SSO bidez saioa hasi ahal izateko.',
+  'lumen.help.detail.you-tracking-accounts':
+    'Trakt, AniList edo Simkl konektatzen du edukiak aurkitzea errazteko eta zerrenden sinkronizazioa hobetzeko. Baimendu idazketa aktibatuta, SeerrNGk zerbitzu horretan egunera dezake zer ikusi duzun eta zer dagoen zure zerrendetan.',
+  'lumen.help.detail.you-music-player':
+    'Musika-elementu batean Erreproduzitu sakatzean zein musika-aplikazio irekiko den zehazten du. Administratzaileak ezarri badu, ezin da aldatu.',
+  'lumen.help.detail.you-music-previews':
+    'Aktibatuta dagoenean, abestien txartelek 30 segundoko laginak erreproduzitzen dituzte txartelean bertan. Desaktibatzean, laginak erreproduzitzeari uzten zaio eta ezkutatu egiten dira.',
+  'lumen.help.detail.you-password':
+    'Tokiko pasahitza ezarri edo aldatzeko balio du. Gutxienez 8 karaktere behar ditu. Pasahitza aldatzean, bezero-token aktibo guztiak baliogabetzen dira.',
+  'lumen.help.detail.you-client-tokens':
+    'Baimen-esparru mugatuko API token pertsonalak sortzen ditu (gehienez 10 aktibo). Tokenak behin bakarrik erakusten dira, sortzean, eta automatikoki iraungitzen dira.',
+  'lumen.help.detail.you-saved-client-tokens':
+    'Bezero-token aktiboak, haien baimen-esparruak eta iraungitze-datak zerrendatzen ditu. Token bat baliogabetzean, dagokion bezeroaren konexioa berehala eteten da.',
+  'lumen.help.detail.you-permissions-view':
+    'Zure kontuari emandako baimenen irakurtzeko soilik den zerrenda. Administratzaileek edo erabiltzaileen kudeatzaileek bakarrik alda ditzakete baimenak.',
+  'lumen.help.detail.you-maturity-controls':
+    'Zure kontuan filmak eta telesailak arakatzeko eta eskatzeko gehieneko adin-sailkapena ezartzen du. Ezarritako mugarekin bat datorren sailkapenik ez duten izenburuak ezkutatzen dira.',
+  'lumen.help.detail.you-media-server-info':
+    'Saioa hasteko eta erreproduzitzeko esteketarako zein multimedia-zerbitzari konfiguratu den erakusten du.',
+  'lumen.help.summary.account-current-password':
+    'Egiaztatu uneko tokiko pasahitza aldatu aurretik.',
+  'lumen.help.detail.account-current-password':
+    'Derrigorrezkoa da kontuak dagoeneko tokiko pasahitza badu. Utzi hutsik tokiko pasahitza lehen aldiz ezartzean.',
+  'lumen.help.summary.account-new-password':
+    'Gutxienez 8 karaktere; lehendik dauden bezero-tokenak baliogabetzen ditu.',
+  'lumen.help.detail.account-new-password':
+    'Idatzi gutxienez 8 karaktereko tokiko pasahitz berria. Pasahitz berria gordetzean, bezero-token aktibo guztiak berehala baliogabetzen dira.',
+  'lumen.help.summary.account-confirm-password':
+    'Idatzi berriro pasahitz berria, akatsik ez dagoela egiaztatzeko.',
+  'lumen.help.detail.account-confirm-password':
+    'Pasahitz berriarekin bat etorri behar du zehatz-mehatz, Gorde pasahitza botoia erabilgarri egon dadin.',
+  'lumen.help.summary.external-list-url':
+    'IMDbko ikusteko zerrenda baten edo Goodreadseko apal baten URL publikoa.',
+  'lumen.help.detail.external-list-url':
+    'Itsatsi ikusteko zerrenda publiko baten edo RSS jario publiko baten URLa. Egunero egiaztatzen da; bat datozen izenburuak zure ohiko kuoten eta baimenen arabera eskatzen dira.',
+  'lumen.help.summary.external-list-token':
+    'Hardcoverreko API token pertsonala (gutxienez 16 karaktere).',
+  'lumen.help.detail.external-list-token':
+    'Eskuratu zure API gakoa hemen: hardcover.app/account/api. Irakurri nahi ditudan liburuak apala sinkronizatzeko baino ez da erabiltzen.',
+  'lumen.help.summary.book-section-add':
+    'Aukeratu liburu- edo audioliburu-errenkada bat Ezagutu atalean gehitzeko.',
+  'lumen.help.detail.book-section-add':
+    'Aukeratutako apala Ezagutu ataleko hasierako orriko atalen zerrendan gehitzen du, aldaketak gorde arte.',
+  'lumen.help.summary.book-section-row':
+    'Erakutsi edo ezkutatu Ezagutu atalean, edo aldatu bistaratzeko ordena.',
+  'lumen.help.detail.book-section-row':
+    'Kendu Erakutsi hasierako orrian aukeraren marka apalaren konfigurazioa mantendu baina Ezagutu atalean ezkutatzeko.',
+  'lumen.help.summary.card-title-kind':
+    'Erakutsi izenburuak beti, edo erakuslea gainetik igarotzean edo fokua jasotzean soilik.',
+  'lumen.help.detail.card-title-kind':
+    'Erakuslea gainetik igarotzean edo teklatuaren bidez fokua jasotzean soilik erakutsita, kartelak garbi geratzen dira mahaigainean; Beti aukerak izenburua txartel bakoitzaren azpian erakusten du. Ukipen-gailuetan, izenburuak beti erakusten dira.',
+  'lumen.help.summary.theme-preset':
+    'Aplikatu aurrez ezarritako kolore-paleta bat zure kontuan.',
+  'lumen.help.detail.theme-preset':
+    'Aurrezarpen bat aplikatzean, haren koloreak zure kontuan gordetzen dira, baina zuk berariaz ezarritako koloreei eusten zaie.',
+  'lumen.help.summary.theme-color':
+    'Kolore-kode hamaseitarra (#rrggbb); utzi hutsik lehenetsia erabiltzeko.',
+  'lumen.help.detail.theme-color':
+    'Idatzi 6 digituko kolore-kode hamaseitar bat, adibidez #2950e0. Hustu eremua eta gorde, aurrezarpen aktiboko edo gai lehenetsiko kolorera itzultzeko.',
+  'lumen.help.summary.theme-json':
+    'CSS aldagaien izenak balio hamaseitarrekin edo zenbakizkoekin lotzen dituen JSON mapa.',
+  'lumen.help.detail.theme-json':
+    'Kontu bakoitzeko gaiaren ezarpen aurreratuak. Kendu gako bat JSON objektutik haren balio lehenetsia berrezartzeko.',
+  'lumen.help.summary.telegram-chat-id':
+    'Telegrameko erabiltzaile- edo talde-txataren zenbakizko IDa.',
+  'lumen.help.detail.telegram-chat-id':
+    'Hasi elkarrizketa bat botarekin lehenik, eta ondoren idatzi zure txataren zenbakizko IDa (adibidez, @userinfobot bidez lortutakoa). Telegram bidezko abisuak aktibatzeko beharrezkoa da.',
+  'lumen.help.summary.telegram-topic-id':
+    'Foroko gaiaren hariaren zenbakizko IDa (aukerakoa).',
+  'lumen.help.detail.telegram-topic-id':
+    'Idatzi gaiaren zenbakia Telegram mezuak foro moduko supertalde bateko gai zehatz batera bidaltzeko.',
+  'lumen.help.summary.telegram-silent':
+    'Bidali Telegram mezuak jakinarazpen-soinurik gabe.',
+  'lumen.help.detail.telegram-silent':
+    'Aktibatuta dagoenean, abisuak isilean iristen dira Telegramera. Desaktibatuta dagoenean, Telegramek zure ohiko abisu-tonua jotzen du.',
+  'lumen.help.summary.pushbullet-remove':
+    'Ezabatu gordetako tokena eta desaktibatu Pushbullet gertaerak.',
+  'lumen.help.detail.pushbullet-remove':
+    'Aukera markatu eta gordetzean, gordetako Pushbullet tokena ezabatu eta gertaera guztiak desaktibatzen dira.',
+  'lumen.help.summary.pushover-app-token':
+    'Pushover aplikazioaren 30 karaktereko API tokena.',
+  'lumen.help.detail.pushover-app-token':
+    'Sortu aplikazio bat Pushover-en eta itsatsi haren 30 karaktereko tokena. Pushover aktibatzeko, token hau eta erabiltzaile- edo talde-gakoa behar dira.',
+  'lumen.help.summary.pushover-user-key':
+    'Pushover-eko erabiltzailearen edo hartzaile-taldearen 30 karaktereko gakoa.',
+  'lumen.help.detail.pushover-user-key':
+    'Pushover-eko kontrol-panelean aurkituko duzu. Gorde ondoren, utzi hutsik lehendik gordetako kredentziala mantentzeko.',
+  'lumen.help.summary.pushover-remove':
+    'Ezabatu Pushover-eko gakoak eta desaktibatu gertaera guztietarako Pushover abisuak.',
+  'lumen.help.detail.pushover-remove':
+    'Aukera hau markatu eta gordetzean, Pushover-eko bi kredentzialak ezabatzen dira eta Pushover-eko jakinarazpen guztiak desaktibatzen dira.',
+  'lumen.help.summary.pushover-sound':
+    'Pushover aplikazioak jakinarazpenetarako jotzen duen tonua.',
+  'lumen.help.detail.pushover-sound':
+    'Tonu erabilgarriak kargatzeko, Pushover aplikazioaren tokena gordeta egon behar da. Gailuaren lehenetsia aukeratuz gero, telefonoko Pushover ezarpena erabiltzen da.',
+  'lumen.help.summary.link-media-username':
+    'Konektatutako multimedia-zerbitzarian duzun erabiltzaile-izena.',
+  'lumen.help.detail.link-media-username':
+    'Idatzi SeerrNG kontu honi lotu nahi diozun Jellyfin edo Emby erabiltzaile-izena.',
+  'lumen.help.summary.link-media-password':
+    'Multimedia-zerbitzariko kontuaren pasahitza.',
+  'lumen.help.detail.link-media-password':
+    'Behin bakarrik bidaltzen da, kontua zurea dela egiaztatzeko eta lotzeko. Ez da inoiz testu arruntean gordetzen.',
+  'lumen.help.summary.client-token-name':
+    'Token hau zein aplikaziok edo scriptek erabiltzen duen adierazten duen izen ulerterraza.',
+  'lumen.help.detail.client-token-name':
+    'Zure tokenak atalean token hau identifikatzeko baino ez da erabiltzen, gero zein baliogabetu jakin dezazun. Gehienez 80 karaktere.',
+  'lumen.help.summary.client-token-access':
+    'Mugatu token honek dei ditzakeen API amaiera-puntuak.',
+  'lumen.help.detail.client-token-access':
+    'Ezagutu eta eskatu aukerak edukia arakatu eta eskaerak bidaltzeko aukera ematen du; Ezagutu soilik irakurtzeko da; Eskatu soilik aukerak arakatzea mugatzen du.',
+  'lumen.help.summary.client-token-expiry':
+    'Tokenak funtzionatzeari utzi arteko egun kopurua.',
+  'lumen.help.detail.client-token-expiry':
+    'Aukeratu 1, 7, 30 edo 90 egun. Pasahitza aldatuz gero, token aktibo guztiak berehala baliogabetzen dira, iraungitze-data edozein dela ere.',
+  'lumen.help.detail.admin-application-title':
+    'Nabigazio-barran, arakatzaileko orrien izenburuetan eta mezu elektronikoetan agertzen da. Ezin da hutsik utzi.',
+  'lumen.help.detail.admin-application-url':
+    'Gonbidapenetarako, pasahitza berrezartzeko eta jakinarazpenetarako estekak sortzeko erabiltzen da (adibidez, https://requests.example.com).',
+  'lumen.help.detail.admin-youtube-url':
+    'Invidious edo norberak ostatatutako YouTube interfazerako aukerako oinarrizko URLa. SeerrNGk bideoen IDak automatikoki eransten ditu.',
+  'lumen.help.detail.admin-default-interface':
+    'SeerrNG osoak interfaze klasikoa irekitzen du; Lumen integratuak ataka berean eskaintzen du Lumen; Lumen autonomoak Lumen Companion-en URLra birbideratzen ditu bisitariak.',
+  'lumen.help.summary.admin-companion-url':
+    'Lumen interfaze autonomoa ostatatuta dagoen URL publikoa.',
+  'lumen.help.detail.admin-companion-url':
+    'Beharrezkoa da interfaze lehenetsi gisa Lumen autonomoa hautatzen denean. Interfaze lehenetsia erabiltzen duten bisitariak URL honetara birbideratzen dira.',
+  'lumen.help.detail.admin-enforce-default-frontend':
+    'Aktibatuta, bisitari guztiak interfaze lehenetsira birbideratzen dira, arakatzaileak beste hobespen bat gordeta izan arren. Desaktibatuta, norberak interfazea alda dezake.',
+  'lumen.help.detail.admin-lock-lumen-non-admins':
+    'Aktibatuta, gonbidatuak eta administratzaile ez diren kideak Lumen integratura birbideratzen dira, eta SeerrNG osorako estekak ezkutatzen dira. Administratzaileek SeerrNG klasikoa ireki dezakete oraindik.',
+  'lumen.help.detail.admin-other-users-availability':
+    'Erakutsi guztiei aukerak kopia guztiak erabilgarritzat jotzen ditu; Markatu partekatutakoak aukerak besteek egindako eskaerak etiketatzen ditu; Ezkutatu partekatutakoak aukerak zuk egindako eta osatutako eskaeren erabilgarritasuna soilik erakusten du.',
+  'lumen.help.detail.admin-cache-images':
+    'Aktibatuta, SeerrNGk TMDBko kartelak eta avatarrak diskoan gordetzen ditu, karga bizkortzeko eta kanpoko deiak gutxitzeko. Desaktibatuta, irudiak zuzenean TMDBtik eskuratzen dira.',
+  'lumen.help.detail.admin-version-check':
+    'Aktibatuta, GitHubeko argitalpenak aldian-aldian kontsultatzen dira eta administratzaileei eguneraketen adierazleak erakusten zaizkie. Desaktibatuta, ez da eguneraketarik bilatzen.',
+  'lumen.help.detail.admin-local-login':
+    'Aktibatuta, erabiltzaileek tokiko helbide elektronikoa edo erabiltzaile-izena eta SeerrNGko pasahitza erabil ditzakete saioa hasteko. Utzi saioa hasteko gutxienez metodo bat aktibatuta, sarbiderik gabe ez geratzeko.',
+  'lumen.help.detail.admin-media-server-login':
+    'Aktibatuta, erabiltzaileek Plex, Jellyfin edo Embyko kredentzialekin has dezakete saioa. Desaktibatuz gero, erabiltzaileek tokiko pasahitza edo OpenID beharko dute.',
+  'lumen.help.detail.admin-new-plex-login':
+    'Aktibatuta, baldintzak betetzen dituen multimedia-zerbitzariko lagun batek lehen aldiz saioa hasten duenean, SeerrNG kontu bat sortzen zaio automatikoki, erabiltzaile-baimen lehenetsiekin.',
+  'lumen.help.detail.admin-jellyfin-quick-connect':
+    'Aktibatuta, Jellyfinen Quick Connect kodeekin baino ezin da saioa hasi, eta erabiltzaile-izena eta pasahitza erabiltzea blokeatzen da. Multimedia-zerbitzari bidezko saio-hasiera aktibatuta egon behar da.',
+  'lumen.help.detail.admin-api-key':
+    'Hirugarrenen scriptei eta integrazioei zerbitzari-mailako API sarbide osoa ematen die. Gako berria sortzean, aurrekoa berehala baliogabetzen da.',
+  'lumen.help.detail.admin-spotify-client-id':
+    'Sortu aplikazio bat developer.spotify.com helbidean eta itsatsi hemen haren bezeroaren IDa, kideek Spotifyko erreprodukzio-zerrenda eta album publikoak inporta ditzaten.',
+  'lumen.help.detail.admin-spotify-client-secret':
+    'Zerbitzarian zifratuta gordetzen da, eta gorde ondoren ez da berriro erakusten. Utzi hutsik lehendik gordetako sekretua mantentzeko.',
+  'lumen.help.summary.admin-spotify-remove-secret':
+    'Ezabatu gordetako Spotify bezeroaren sekretua eta desgaitu Spotifytik inportatzea.',
+  'lumen.help.detail.admin-spotify-remove-secret':
+    'Aukera hau markatu eta gordetzean, gordetako Spotify bezeroaren sekretua berehala ezabatzen da.',
+  'lumen.help.detail.admin-download-path-mappings':
+    'JSON array bat {serviceType, serviceId?, remoteRoot, localRoot} eremuekin. Urruneko *arr bideak SeerrNG barruko irakurtzeko soilik diren muntatze-puntuekin lotzen ditu, deskargak zerbitzatzeko.',
+  'lumen.help.detail.admin-lumen-signin-server':
+    'Detektatutako multimedia-zerbitzariaren produktu-izena edo bistaratze-etiketa pertsonalizatua ordezten du Lumeneko saioa hasteko botoietan, egoera-adierazleetan eta Companion esteketan.',
+  'lumen.help.detail.admin-lumen-login-full-seerr':
+    'Lehenespenez aktibatuta dago. Desaktibatu kideek Lumen bakarrik erabili behar badute, adibidez, Lumen osagarri bereizi gisa exekutatzen denean eta Mantendu administratzaile ez direnak Lumenen aukera erabilgarri ez dagoenean. Administratzaileek Lumeneko menutik ireki dezakete oraindik SeerrNG osoa.',
+  'lumen.help.summary.admin-lumen-login-style':
+    'Aukeratu saioa hasteko hornitzaileen botoiak erakustea edo kredentzialen inprimakia zuzenean irekitzea.',
+  'lumen.help.detail.admin-lumen-login-style':
+    'Botoiak aukerak hornitzaileen botoiak erakusten ditu eta gailu bakoitzean saioa hasteko azken metodoa gogoratzen du. Inprimakia aukerak Jellyfin edo Embyko erabiltzaile-izena eta pasahitza sartzeko eremuak erakusten ditu zuzenean.',
+  'lumen.help.summary.admin-lumen-seerr-url':
+    'Lumeneko SeerrNG osoa estekek irekitzen duten URL publikoa.',
+  'lumen.help.detail.admin-lumen-seerr-url':
+    'Lumen autonomoa bereiz ostatatuta badago, ezarri URL hau SeerrNG osoa estekek zure SeerrNG instantzia nagusira eraman dezaten.',
+  'lumen.help.summary.admin-lumen-audiobookshelf-url':
+    'Entzun Audiobookshelf-en botoiek irekitzen duten URL publikoa.',
+  'lumen.help.detail.admin-lumen-audiobookshelf-url':
+    'Utzi hutsik Administrazioa > Audiobookshelf atalean konfiguratutako kanpoko URLa erabiltzeko.',
+  'lumen.help.summary.admin-lumen-kavita-url':
+    'Irakurri Kavitan botoiek irekitzen duten URL publikoa.',
+  'lumen.help.detail.admin-lumen-kavita-url':
+    'Utzi hutsik Kavitaren konexio-orrian gordetako kanpoko URLa erabiltzeko.',
+  'lumen.help.summary.admin-lumen-branding-name':
+    'Logoaren ondoan eta arakatzailearen fitxetan agertzen den izenburua.',
+  'lumen.help.detail.admin-lumen-branding-name':
+    'SeerrNG izena ordezten du Lumeneko goiburuetan eta orrien izenburuetan. Hustu eremua logoa bakarrik erakusteko.',
+  'lumen.help.summary.admin-lumen-branding-logo':
+    'Goiburuko logo pertsonalizatuaren URLa edo igotako irudia (gehienez 2 MB).',
+  'lumen.help.detail.admin-lumen-branding-logo':
+    'Igo PNG, JPEG edo WebP fitxategiak Lumeneko biltegiratze idazgarri batera, edo adierazi HTTPS URL bat edo /branding/ bidean muntatutako baliabide bat.',
+  'lumen.help.summary.admin-lumen-branding-icon':
+    'Arakatzailearen fitxako ikono pertsonalizatuaren URLa edo igotako irudia (gehienez 2 MB).',
+  'lumen.help.detail.admin-lumen-branding-icon':
+    'Lumen osoan arakatzailearen fitxako ikono gisa erabiltzen den PNG, JPEG, WebP edo SVG ikono karratua.',
+  'lumen.help.summary.admin-lumen-branding-shape':
+    'Goiburuko logoari aplikatzen zaion forma.',
+  'lumen.help.detail.admin-lumen-branding-shape':
+    'Karratu biribilduak eta Zirkuluak logo karratuak mozten dituzte forma horietara egokitzeko; Igotako moduan aukerak hitz-logo gardenak edo zabalak moztu gabe uzten ditu.',
+  'lumen.help.summary.admin-lumen-branding-preview':
+    'Zure marka-ikurra nabigazioan nola agertuko den erakusten duen zuzeneko aurrebista.',
+  'lumen.help.detail.admin-lumen-branding-preview':
+    'Izena, Logoa edo Logoaren forma aldatzean berehala eguneratzen da, aldaketak gorde aurretik.',
+  'lumen.help.summary.admin-lumen-music-app':
+    'Utzi kideei abestiak eta albumak musika-erreproduzigailu honetan irekitzen.',
+  'lumen.help.detail.admin-lumen-music-app':
+    'Aplikazio bat desaktibatuz gero, ez da agertuko kideen Zu > Erreprodukzioa ataleko aukeren artean. Aplikazio guztiak desaktibatuz gero, Erreproduzitu botoiak ezkutatuko dira, eta abestien laginak baino ez dira geratuko.',
+  'lumen.help.summary.admin-lumen-music-default':
+    'Erreproduzigailurik aukeratu ez duten kideentzako musika-erreproduzigailu lehenetsia.',
+  'lumen.help.detail.admin-lumen-music-default':
+    'Goian aktibatutako aplikazioak bakarrik hauta daitezke. Bestelakorik aukeratu ez duten kideek erreproduzigailu hau erabiliko dute automatikoki.',
+  'lumen.help.detail.admin-4k-requests':
+    'Aktibatuta, filmak eta telesailak 4Kn eskatzeko aukerak eta 4Kko eskaeren jarraipen bereizia gaitzen dira instantzia osoan. Desaktibatuta, 4K aukerak ezkutatzen dira toki guztietan. 4Krako Radarr edo Sonarr zerbitzu bat behar da hala ere.',
+  'lumen.help.detail.admin-partial-requests':
+    'Aktibatuta, kideek denboraldi edo atal jakinak hauta ditzakete telesailak eskatzean. Desaktibatuta, telesail osoak baino ezin dira eskatu.',
+  'lumen.help.detail.admin-special-episodes':
+    'Aktibatuta, 0. denboraldiko atal bereziak agertzen dira telesailak eskatzeko denboraldi-hautatzailean. Desaktibatuta, 0. denboraldia ezkutatzen da eskaeretan.',
+  'lumen.help.detail.admin-track-episode-availability':
+    'Aktibatuta, atal bakoitzaren fitxategia Sonarren eta multimedia-zerbitzarietan dagoen egiaztatzen da. Sonarreko jarraipenak TheTVDB metadatu-hornitzailea behar du atalen zenbakiak bat etor daitezen.',
+  'lumen.help.detail.admin-tv-watch-gate-global':
+    'Aktibatuta, salbuespenik ez duten erabiltzaile guztiek aurreko denboraldi arrunta ikusten amaitu behar dute hurrengo denboraldiak eskatu aurretik. Desaktibatuta, kontu bakoitzak baldintza hori aplikatzeko eska dezake.',
+  'lumen.help.detail.admin-person-bulk-requests':
+    'Aktibatuta, aktoreen eta zuzendarien orrietatik filmak multzoka eska daitezke (100eko sortatan bidaltzen dira). Desaktibatuta, filmak banan-banan eskatu behar dira.',
+  'lumen.help.summary.admin-quota-type':
+    'Hautatu zein eduki-kategoriaren kuota lehenetsia ikusi edo gorde nahi duzun.',
+  'lumen.help.detail.admin-quota-type':
+    'Kategoria aldatzean, editorean kategoria horren kuota agertzen da. Gorde kuota lehenetsia botoiak unean hautatutako eduki motaren kuota BAKARRIK gordetzen du.',
+  'lumen.help.summary.admin-quota-limit':
+    'Epean onartutako gehieneko eskaera kopurua (0 = mugarik gabe).',
+  'lumen.help.detail.admin-quota-limit':
+    'Kuota pertsonalizaturik ez duten erabiltzaileei aplikatzen zaie. Ezarri 0 eskaera kopurua mugatu nahi ez baduzu. Gehienez 10.000 kuota lehenetsietan eta 100.000 erabiltzaile bakoitzaren kuotan.',
+  'lumen.help.summary.admin-quota-days':
+    'Eskaera-muga kalkulatzeko epe mugikorra, egunetan (0 = denbora guztia).',
+  'lumen.help.detail.admin-quota-days':
+    'Eskaera-muga zerotik gorakoa bada, 0 balioak inoiz egindako eskaera guztiak zenbatzen ditu; N balio positiboak, berriz, azken N egunetakoak.',
+  'lumen.help.detail.admin-age-gate-default':
+    'Aktibatuta, berariazko salbuespenik ez duten kontuek ezin dute Helduentzako edukia edo gehieneko sailkapena gainditzen duen titulurik atzitu. Desaktibatuta, kontu berriek ez dute murrizketarik lehenespenez. Administratzaileak beti daude salbuetsita.',
+  'lumen.help.detail.admin-age-gate-country':
+    'Murrizketak dituzten kontuen edukia iragazteko erabiliko diren sailkapenen herrialdearen bi letrako ISO kodea (adibidez, US, GB, CA).',
+  'lumen.help.summary.admin-age-gate-movie-max':
+    'Murrizketak dituzten kontuek arakatu edo eska ditzaketen filmen gehieneko adin-sailkapena.',
+  'lumen.help.detail.admin-age-gate-movie-max':
+    'Murrizketak dituzten kontuei ezkutatu egiten zaizkie muga hori gainditzen duten tituluak eta sailkapenerako hautatutako herrialdean sailkapen aitorturik ez dutenak.',
+  'lumen.help.summary.admin-age-gate-tv-max':
+    'Murrizketak dituzten kontuek arakatu edo eska ditzaketen telesailen gehieneko adin-sailkapena.',
+  'lumen.help.detail.admin-age-gate-tv-max':
+    'Zerbitzariak murrizketak dituzten kontuei blokeatzen dizkie muga hori gainditzen duten telesailak eta sailkapenerako hautatutako herrialdean sailkapenik ez dutenak.',
+  'lumen.help.detail.admin-include-adult':
+    'Aktibatuta, murrizketarik gabeko erabiltzaileek Helduentzako edukia gisa markatutako TMDB emaitzak ikus ditzakete bilaketetan eta Ezagutu atalean. Desaktibatuta, emaitza horiek instantzia osoan ezkutatzen dira.',
+  'lumen.help.detail.admin-category-adult':
+    'Whisparr v3 zerbitzu bat konfiguratuta egon behar da, eta erabiltzaile bakoitzari «Helduentzako edukia» baimena esplizituki eman behar zaio. Kontu mugatuek ez dute inoiz helduentzako edukirik ikusten.',
+  'lumen.help.summary.admin-category-sports':
+    'Zuzenean ematen ari diren kirol-emanaldiak aurkitzeko, Tunerr gida ikusteko eta Sportarr bidez eskaerak egiteko aukera ematen du.',
+  'lumen.help.detail.admin-category-sports':
+    'Kirolak atala nabigazioan erakusten du, eta Sportarr edo Tunerr bidez kirol-edukia eskatzeko aukera gaitzen du.',
+  'lumen.help.summary.managed-user-age-gate':
+    'Kontu honetarako, gainidatzi instantziaren adin-muga.',
+  'lumen.help.detail.managed-user-age-gate':
+    '«Erabili zerbitzariaren lehenespena» aukerak Administrazioa > Adin-sailkapena ataleko ezarpenari jarraitzen dio; «Mugatua» aukerak helduei zuzendutako edukia blokeatzen du; «Mugarik gabe» aukerak katalogo osoa ikusteko aukera ematen du, «Helduentzako edukia» baimenaren arabera.',
+  'lumen.help.summary.managed-user-indexer-details':
+    'Aukeratu erabiltzaile honek bilaketa-emaitzetan Prowlarr-eko indexatzaileen izenak ikusiko dituen.',
+  'lumen.help.detail.managed-user-indexer-details':
+    'Prowlarr-en ezarpenetan indexatzaileen xehetasunak maila globalean gaituta egon behar dira. Aukera hautatu bezain laster gordetzen da.',
+  'lumen.help.summary.managed-user-request-dest':
+    'Mugatu erabiltzaile honen eskaerak zein Radarr edo Sonarr zerbitzutara bidal daitezkeen.',
+  'lumen.help.detail.managed-user-request-dest':
+    'Hautatu helmuga bat edo gehiago, edo ez hautatu bat ere, zerbitzariaren hautaketa lehenetsia eta gainidazte-arauak erabiltzeko.',
+  'lumen.help.summary.managed-user-quota-limit':
+    'Erabiltzaile eta kategoria honetarako gehieneko eskaera kopurua (hutsik = zerbitzariaren lehenespena).',
+  'lumen.help.detail.managed-user-quota-limit':
+    'Utzi «Muga» eta «Egunak» hutsik, «Eskaeren mugak» ataleko instantziaren balio lehenetsia erabiltzeko. Mugarik ez ezartzeko, idatzi 0 «Muga» eremuan.',
+  'lumen.help.summary.managed-user-quota-days':
+    'Erabiltzaile honen kuota zenbatzeko kontuan hartzen den azken egun kopurua (0 = denbora guztia).',
+  'lumen.help.detail.managed-user-quota-days':
+    'Balio lehenetsia aldatu nahi baduzu, «Eskaeren muga» ere ezarri behar duzu. Utzi bi eremuak hutsik zerbitzariaren kuota lehenetsia erabiltzeko.',
+  'lumen.help.detail.admin-csrf-protection':
+    'Aktibatuta, CSRF tokenen bidez blokeatzen ditu egoera aldatzen duten beste gune batzuetako eskaerak. HTTPS behar da cookieak behar bezala bidaltzeko. Desaktibatzeak CSRFaren aurkako babesa ahultzen du.',
+  'lumen.help.detail.admin-force-ipv4':
+    'Aktibatuta, irteerako deietan IPv4 helbideak probatzen ditu IPv6 helbideen aurretik. Erabilgarria da Docker edukiontzietan IPv6 bideratzeak funtzionatzen ez duenean.',
+  'lumen.help.detail.admin-trust-proxy':
+    'Aktibatuta, bezeroaren IP helbidea irakurtzen du alderantzizko proxy fidagarri bakar batek bidalitako X-Forwarded-* goiburuetatik. Utzi desaktibatuta zerbitzaria proxyrik gabe zuzenean atzigarri badago.',
+  'lumen.help.detail.admin-restrict-admin-signin':
+    'Aktibatuta, administratzaileek baimendutako administratzaile-sareetatik kanpo saioa hastea eragozten du. Alderantzizko proxy baten atzean badago, gaitu «Fidatu alderantzizko proxyaz» eta garbitu X-Forwarded-For goiburua.',
+  'lumen.help.detail.admin-allowed-admin-networks':
+    'Gehienez 100 IPv4 edo IPv6 helbide edo CIDR barruti (bat lerroko). Sare-murrizketa gaituta dagoenean, administratzaileek helbide edo barruti horietatik hasi ahal izango dute saioa.',
+  'lumen.help.detail.admin-dns-cache-settings':
+    'Aktibatuta, DNS kontsulten emaitzak memorian gordetzen ditu, beheko TTL minimoa eta maximoa erabilita. Desaktibatu LANeko IP helbide zaharkitu edo aldakorren arazoak aztertzeko.',
+  'lumen.help.detail.admin-api-timeout':
+    'SeerrNGk kanpoko APIen erantzunaren zain ematen dituen segundoak, eskaera bertan behera utzi aurretik (0 balioak denbora-muga kentzen du). Balio txikiegia ezarriz gero, metadatuak eskuratzeak huts egin dezake noizean behin.',
+  'lumen.help.detail.admin-outbound-proxy':
+    'Aktibatuta, SeerrNGk zerbitzuetara egiten dituen irteerako HTTP/HTTPS dei guztiak konfiguratutako proxyaren ostalari eta atakatik bideratzen ditu. Ez ditu sarrerako HTTPS konexioak artatzen.',
+  'lumen.help.detail.admin-proxy-password':
+    'Autentifikazioa erabiltzen duten irteerako HTTP/HTTPS proxyetarako aukerako pasahitza. Gorde ondoren, utzi eremua hutsik gordetako pasahitza mantentzeko.',
+  'lumen.help.detail.admin-proxy-bypass':
+    'Komaz bereizitako ostalari-izenak edo komodinak dituzten azpidomeinuak (adibidez, *.local). Horietara zuzenean konektatzen da, irteerako proxya erabili gabe.',
+  'lumen.help.detail.admin-https-tls':
+    '«Desgaituta» aukerak HTTP bidez bakarrik ematen du zerbitzua; «Autosinatua» aukerak tokiko ziurtagiri bat sortzen du HTTPS atakarako; «Emandakoa» aukerak zure PEM ziurtagiriaren eta gakoaren bide-izenak erabiltzen ditu. Entzuteko ezarpenak aldatuz gero, berrabiarazi egin behar da.',
+  'lumen.help.summary.network-dns-min-ttl':
+    'DNS erregistro bat cachean gordetzeko gutxieneko segundo kopurua, DNSak epe luzeagoa eskatzen ez badu.',
+  'lumen.help.detail.network-dns-min-ttl':
+    'Memoriako DNS cacheko sarreren aukerako gutxieneko iraupena, segundotan. Ezarri 0 edo utzi hutsik TTLaren portaera lehenetsia erabiltzeko.',
+  'lumen.help.summary.network-dns-max-ttl':
+    'DNS erantzun bat cachean gordetzeko gehieneko segundo kopurua.',
+  'lumen.help.detail.network-dns-max-ttl':
+    'DNS emaitzak cachean zenbat denboraz gorde daitezkeen mugatzen du; epea amaitutakoan, beste kontsulta bat egiten du. Erabilgarria da LANeko edo edukiontzietako IP helbideak aldatzen direnean.',
+  'lumen.help.summary.network-proxy-host':
+    'Irteerako HTTP/HTTPS proxyaren ostalari-izena edo IP helbidea.',
+  'lumen.help.detail.network-proxy-host':
+    'Nahitaezkoa da irteerako proxya gaituta dagoenean. Ez gehitu http://, proxyaren konfigurazioak ostalari-izena edo IP helbidea soilik espero duenean izan ezik.',
+  'lumen.help.summary.network-proxy-port':
+    'Irteerako proxy zerbitzariaren TCP ataka.',
+  'lumen.help.detail.network-proxy-port':
+    'Proxyetarako ohiko atakak 8080, 3128 eta 8888 dira, besteak beste.',
+  'lumen.help.summary.network-proxy-ssl':
+    'Konektatu proxy zerbitzarira bertara TLS/HTTPS bidez.',
+  'lumen.help.detail.network-proxy-ssl':
+    'Gaitu soilik proxyak TLS bidez zifratutako konexioak zuzenean onartzen baditu.',
+  'lumen.help.summary.network-proxy-user':
+    'Autentifikazioa erabiltzen duten irteerako proxyetarako erabiltzaile-izena.',
+  'lumen.help.detail.network-proxy-user':
+    'Aukerakoa da, proxyak Basic autentifikazioa eskatzen ez badu.',
+  'lumen.help.summary.network-proxy-clear-password':
+    'Ezabatu irteerako proxyaren pasahitza aldaketak gordetzean.',
+  'lumen.help.detail.network-proxy-clear-password':
+    'Markatu laukia eta gorde aldaketak gordetako proxyaren pasahitza ezabatzeko. Laukia markatuta dagoen bitartean, pasahitzaren eremua desgaituta egongo da.',
+  'lumen.help.summary.network-proxy-bypass-local':
+    'Ez erabili irteerako proxya begizta lokaleko eta LANeko helbide pribatuetarako.',
+  'lumen.help.detail.network-proxy-bypass-local':
+    'Docker ingurunetik, LANetik edo begizta lokaletik Radarr, Sonarr, Plex eta Prowlarr-era egindako eskaerak zuzenean bidaltzen ditu.',
+  'lumen.help.summary.network-tls-port':
+    'SeerrNGren HTTPS entzule integratuak erabiltzen duen TCP ataka.',
+  'lumen.help.detail.network-tls-port':
+    'HTTP ataka ez den beste bat izan behar du (lehenetsia: 5056). Ataka aldatuz gero, SeerrNG berrabiarazi behar da.',
+  'lumen.help.summary.network-tls-hostnames':
+    'Autosinatutako ziurtagiriaren SAN eremuko ostalari-izenak eta IP helbideak.',
+  'lumen.help.detail.network-tls-hostnames':
+    'Komaz bereizitako DNS izenak eta IP helbideak (lehenetsiak: localhost,127.0.0.1,::1). Arakatzaileek izen eta helbide horiek onartzen dituzte sortutako ziurtagiria egiaztatzean.',
+  'lumen.help.summary.network-tls-cert-file':
+    'PEM ziurtagiri-fitxategiaren bide-izena, SeerrNG prozesuaren barruan.',
+  'lumen.help.detail.network-tls-cert-file':
+    'SeerrNGren edukiontziak edo prozesuak fitxategia irakurtzeko baimena izan behar du HTTPS integratuaren modua «Emandakoa» denean.',
+  'lumen.help.summary.network-tls-key-file':
+    'Zifratu gabeko gako pribatuaren bide-izena, SeerrNG prozesuaren barruan.',
+  'lumen.help.detail.network-tls-key-file':
+    'Gakoak ziurtagiri-fitxategiarekin bat etorri behar du, eta SeerrNG erabiltzaileak bakarrik izan behar du irakurtzeko baimena.',
+  'lumen.help.summary.network-tls-ca-file':
+    'Bitarteko ziurtagiri-agintarien katea duen PEM fitxategiaren bide-izena (aukerakoa).',
+  'lumen.help.detail.network-tls-ca-file':
+    'Bezeroek bitarteko ziurtagiriak zuk emandako ziurtagiriarekin batera behar badituzte soilik da beharrezkoa.',
+  'lumen.help.summary.network-tls-cert-notice':
+    'Erakutsi ziurtagiriaren SHA-256 hatz-marka saioa hasteko orrietan.',
+  'lumen.help.detail.network-tls-cert-notice':
+    'Etxeko kideei ziurtagiri autosinatuaren edo ziurtagiri-agintari pribatu batek jaulkitako ziurtagiriaren hatz-marka egiaztatzen laguntzen die saioa hastean.',
+  'lumen.help.summary.network-tls-redirect-http':
+    'Birbideratu automatikoki zifratu gabeko HTTP trafikoa HTTPS atakara.',
+  'lumen.help.detail.network-tls-redirect-http':
+    'Gaitu aurretik, gorde HTTPS ezarpenak eta probatu konexioa. Bestela, HTTPSk huts egiten badu, baliteke arakatzaileek interfazera sartu ezin izatea.',
+  'lumen.help.summary.network-tls-allow-http-auth':
+    'Baimendu arakatzaileko saio autentifikatuen cookieak zifratu gabeko HTTP bidez bidaltzea.',
+  'lumen.help.detail.network-tls-allow-http-auth':
+    'Seguruagoa da desgaituta uztea. Gaitu soilik bezeroek TLS egiaztatu ezin duten sare lokal isolatuetan, HTTP bidez bidalitako saio-cookieak atzeman baitaitezke.',
+  'lumen.help.summary.network-tls-http-ack':
+    'Berretsi zifratu gabeko HTTP bidez saioa hasteko cookieak bidaltzearen arriskua onartzen duzula.',
+  'lumen.help.detail.network-tls-http-ack':
+    'Nahitaezkoa da arakatzailean HTTP bidezko saio autentifikatuak baimenduta daudenean eta HTTPS integratua desgaituta dagoenean.',
+  'lumen.help.summary.connection-host-name':
+    'Zerbitzuen ostalariak hautatzeko goitibeherako zerrendetan agertzen den etiketa labur eta ezaguterraza.',
+  'lumen.help.detail.connection-host-name':
+    'Aukeratu erraz ezagutzeko moduko izen bat, adibidez, Unraid Box edo Docker Host (gehienez 64 karaktere; 16 ostalari gorde daitezke gehienez).',
+  'lumen.help.summary.connection-host-address':
+    'Ostalari-izena edo IP helbidea, eskemarik eta atakarik gabe.',
+  'lumen.help.detail.connection-host-address':
+    'Sartu ostalari-izena edo IP helbidea bakarrik (adibidez, 192.168.1.20 edo media-server). Gordetako ostalari bat hautatzean, zerbitzuen inprimakietako «Ostalari-izena» eremua betetzen da.',
+  'lumen.help.summary.saved-connection-host':
+    'Bete automatikoki «Ostalari-izena» eremua konexio-ostalarien zerrendatik.',
+  'lumen.help.detail.saved-connection-host':
+    'Gordetako ostalari bat hautatzean, haren izena beheko inprimakira kopiatzen da. Kudeatu gordetako ostalariak hemen: /admin/connection-hosts.',
+  'lumen.help.summary.discovery-trakt-client-id':
+    'Trakt APIko aplikazioaren bezeroaren IDa, ikustekoen zerrenda eta historia lotzeko.',
+  'lumen.help.detail.discovery-trakt-client-id':
+    'Erregistratu aplikazio bat trakt.tv/oauth/applications helbidean, erabiltzaileek Trakt «Lotutako kontuak» atalean lotu ahal izan dezaten.',
+  'lumen.help.summary.discovery-anilist-client-id':
+    'AniList OAuth bezeroaren IDa, anime-zerrendak sinkronizatzeko.',
+  'lumen.help.detail.discovery-anilist-client-id':
+    'Sortu OAuth bezero bat AniListen garatzaile-ezarpenetan, erabiltzaileek AniListi baimena eman ahal izan diezaioten «Lotutako kontuak» atalean.',
+  'lumen.help.summary.discovery-anilist-client-secret':
+    'AniList OAuth bezeroaren sekretua (gorde ondoren ezkutatzen da).',
+  'lumen.help.detail.discovery-anilist-client-secret':
+    'AniListen OAuth token-trukerako beharrezkoa da, bezeroaren IDarekin batera. Gorde ondoren, utzi eremua hutsik lehendik gordetako sekretua mantentzeko.',
+  'lumen.help.summary.discovery-simkl-client-id':
+    'Simkl APIko bezeroaren IDa, PIN bidez ikusitakoaren jarraipena egiteko.',
+  'lumen.help.detail.discovery-simkl-client-id':
+    'Sortu aplikazio bat simkl.com/settings/developer helbidean, erabiltzaileek Simkl kontuak PIN bidez lotu ahal izan ditzaten.',
+  'lumen.help.summary.discovery-mdblist-api-key':
+    'Zerbitzariak erabiltzen duen MDBList API gakoa, hautatutako balorazioak eskuratzeko eta zerrendak osatzeko.',
+  'lumen.help.detail.discovery-mdblist-api-key':
+    'Sortu API gako bat MDBList kontuaren hobespenetan. Gorde ondoren, utzi eremua hutsik lehendik gordetako gakoa mantentzeko.',
+  'lumen.help.summary.discovery-region-discover':
+    'Ezagutu ataleko errenkaden herrialde-iragazki lehenetsia, erabiltzaileek bestelakorik aukeratu ezean.',
+  'lumen.help.detail.discovery-region-discover':
+    'Utzi «Edozein eskualde» hautatuta, Ezagutu ataleko emaitzak estreinaldiaren herrialdearen arabera ez mugatzeko.',
+  'lumen.help.summary.discovery-region-streaming':
+    'Ikusteko plataformetarako eta streaming bidezko eskuragarritasunerako herrialde lehenetsia.',
+  'lumen.help.detail.discovery-region-streaming':
+    'Zehazten du zein streaming-katalogotan egiaztatzen diren eskuragarritasuna eta erabiltzaileen harpidetzak, erabiltzaile bakoitzak bestelakorik ezarri ezean.',
+  'lumen.help.summary.discovery-language-discover':
+    'Ezagutu ataleko jatorrizko ahozko hizkuntzaren iragazki lehenetsia.',
+  'lumen.help.detail.discovery-language-discover':
+    'Utzi «Edozein hizkuntza» hautatuta jatorrizko hizkuntza guztietako estreinaldiak erakusteko.',
+  'lumen.help.summary.discovery-language-blocklist':
+    'Etiketak eta generoak aztertzeko hizkuntza, tituluak automatikoki blokeo-zerrendan sartzeko.',
+  'lumen.help.detail.discovery-language-blocklist':
+    'Ezagutu ataleko hizkuntzatik independentea da: blokeo-zerrendako zereginek TMDBko etiketa- eta genero-izenak eta azterketen emaitzak zein hizkuntzatan ebaluatuko dituzten zehazten du.',
+  'lumen.help.summary.discovery-hide-available':
+    'Ezkutatu Ezagutu ataleko errenkadetan lehendik liburutegietan eskuragarri dauden tituluak.',
+  'lumen.help.detail.discovery-hide-available':
+    'Instantzia osoko Ezagutu ataleko errenkadei eragiten die; bilaketa-emaitzetan eskuragarri dauden tituluak agertuko dira oraindik.',
+  'lumen.help.summary.discovery-hide-blocklisted':
+    'Ezkutatu blokeo-zerrendako tituluak Ezagutu atalean, blokeo-zerrenda kudeatzen dutenei ere.',
+  'lumen.help.detail.discovery-hide-blocklisted':
+    'Desaktibatuta dagoenean, blokeo-zerrenda kudeatzeko baimena duten erabiltzaileek blokeo-zerrendako tituluak ikus ditzakete Ezagutu atalean.',
+  'lumen.help.summary.discovery-blocklist-keywords':
+    'Zereginek automatikoki blokeo-zerrendan sartzeko erabiliko dituzten TMDBko gako-hitzen IDak, komaz bereizita.',
+  'lumen.help.detail.discovery-blocklist-keywords':
+    'TMDBko gako-hitzen zenbakizko 100 ID gehienez. Erabili beheko «Bilatu gako-hitzak» aukera IDak izenaren arabera bilatzeko.',
+  'lumen.help.summary.discovery-blocklist-pages':
+    'Etiketa edo genero bakoitzeko aztertuko diren TMDBko emaitza-orrien kopurua (0–250).',
+  'lumen.help.detail.discovery-blocklist-pages':
+    'Zenbat eta handiagoa izan kopurua, orduan eta katalogoko orri gehiago hartuko ditu kontuan «Prozesatu blokeo-zerrendako arauak» zereginak tituluak blokeatzeko, baina API dei gehiago egingo ditu (lehenetsia: 50).',
+  'lumen.help.summary.streaming-policy-enabled':
+    'Aplikatu streaming-harpidetzetan oinarritutako arauak eskaerak automatikoki onartzeko, zain uzteko edo baztertzeko.',
+  'lumen.help.detail.streaming-policy-enabled':
+    'Desaktibatuta dagoenean, erabiltzaileen streaming-harpidetzak informaziorako baino ez dira: ez dute eskaerarik blokeatzen edo aldatzen.',
+  'lumen.help.summary.streaming-policy-when':
+    'Eskaera egin duen erabiltzaileak gordetako harpidetzen arabera ebaluatzen den baldintza.',
+  'lumen.help.detail.streaming-policy-when':
+    'Beheko eskaera-ekintza abiarazten du eskatutako filma edo telesaila erabiltzaileak hautatutako zerbitzuetan eskuragarri edo eskuragarri ez egoteak hautatutako baldintza betetzen duenean.',
+  'lumen.help.summary.streaming-policy-action':
+    'Streaming-baldintza betetzen denean egiten den ekintza.',
+  'lumen.help.detail.streaming-policy-action':
+    '«Baztertu» aukerak eskaera blokeatu eta zure mezua erakusten du; «Onarpena eskatu» aukerak zain uzten du; «Onartu» aukerak automatikoki onartzen du.',
+  'lumen.help.summary.streaming-policy-rejection':
+    'Politika honek eskaera bat baztertzen duenean erabiltzaileei erakusten zaien mezua.',
+  'lumen.help.detail.streaming-policy-rejection':
+    'Eskaera zergatik baztertu den kideei azaltzeko testu soila (gehienez 1.000 karaktere).',
+  'lumen.help.summary.streaming-policy-override':
+    'Eman erabiltzaile jakin batzuei edo eskaeren kudeatzaileei arau hau salbuesteko aukera.',
+  'lumen.help.detail.streaming-policy-override':
+    'Aktibatuta dagoenean, salbuespenerako baimena duten eskaerak aurrera atera daitezke, streaming-politikak baztertu arren.',
+  'lumen.help.summary.identity-pack-ack':
+    'Berretsi partekatutako parekatzeak zerbitzari honetako erabiltzaile guztientzat argitaratu nahi dituzula.',
+  'lumen.help.detail.identity-pack-ack':
+    'Berrespena nahitaezkoa da, partekatutako paketeak erabiltzaile guztiei berehala aplikatzen zaizkielako (tituluen parekatze pertsonalek lehentasuna dute hala ere).',
+  'lumen.help.summary.metadata-tv-provider':
+    'Telesailen orrietarako eta denboraldietarako metadatu-iturri nagusia.',
+  'lumen.help.detail.metadata-tv-provider':
+    'TMDB aukerak The Movie Database erabiltzen du. Sonarr bidez atalen erabilgarritasunaren jarraipena aktibatzen baduzu, TheTVDB behar duzu. Aldaketa egin ondoren, probatu.',
+  'lumen.help.summary.metadata-anime-provider':
+    'Anime-telesailen eta -atalen metadatu-iturri nagusia.',
+  'lumen.help.detail.metadata-anime-provider':
+    'Aukeratu TMDB edo TheTVDB animeko denboraldiak eta atalak zenbakitzeko.',
+  'lumen.help.summary.metadata-caa-concurrent':
+    'Cover Art Archive-ri aldi berean egin dakizkiokeen eskaeren gehieneko kopurua (1–5).',
+  'lumen.help.detail.metadata-caa-concurrent':
+    'Mantendu balioa baxu (1–2), MusicBrainz-ek edo Cover Art Archive-k eskaera-maiztasuna muga ez dezaten.',
+  'lumen.help.summary.metadata-caa-rps':
+    'Cover Art Archive-ri segundoko egin dakizkiokeen eskaeren guztizko kopurua (1–50).',
+  'lumen.help.detail.metadata-caa-rps':
+    'Internet Archive-ren zerbitzarietarako birbideratze-urrats balioztatuak ere zenbatzen dira.',
+  'lumen.help.detail.admin-metadata-books':
+    'Hiru letrako ISO kodeak, komaz bereizita (adibidez, eng, fre, ger; gehienez 50). Utzi hutsik edozein hizkuntza onartzeko.',
+  'lumen.help.summary.metadata-cred-comicvine':
+    'Komikiak ezagutzeko eta bilatzeko doako ComicVine API gakoa.',
+  'lumen.help.detail.metadata-cred-comicvine':
+    'Eman izena comicvine.gamespot.com/api helbidean. Gakoa gorde ondoren, utzi eremua hutsik gordetako gakoa mantentzeko.',
+  'lumen.help.summary.metadata-cred-metron':
+    'Komikiak parekatzeko ordezko aukera gisa erabiltzen den hautazko Metron tokena.',
+  'lumen.help.detail.metadata-cred-metron':
+    'ComicVine-n egindako bilaketak parekorik aurkitzen ez duenean erabiltzen da. Metron kontua behar da.',
+  'lumen.help.summary.metadata-cred-google-books':
+    'Aldizkarien eta liburuen bilaketa publikoetarako Google Books API gakoa.',
+  'lumen.help.detail.metadata-cred-google-books':
+    'Sortu Books API gako bat Google Cloud Console-n, LazyLibrarian-ekin batera aldizkariak aurkitzeko.',
+  'lumen.help.summary.metadata-cred-youtube':
+    'YouTubeko erreprodukzio-zerrenda publikoak inportatzeko Google YouTube Data API v3 gakoa.',
+  'lumen.help.detail.metadata-cred-youtube':
+    'YouTubeko erreprodukzio-zerrendetako pistak identifikatzeko behar da; trailerren esteketarako bakarrik ez da beharrezkoa.',
+  'lumen.help.summary.metadata-cred-remove':
+    'Markatu laukia eta gorde aldaketak metadatuetarako gordetako kredentzial hau ezabatzeko.',
+  'lumen.help.detail.metadata-cred-remove':
+    'Laukia markatuta dagoen bitartean, ezin da ordezko gakorik sartu. Aldaketak gordetzean, gordetako gako sekretua ezabatzen da.',
+  'lumen.help.detail.admin-swipe':
+    'Aktibatuta, gomendio-txartelen Irristatu atala agertzen da Lumeneko nabigazioan. Desaktibatuta, Irristatu kide guztiei ezkutatzen zaie.',
+  'lumen.help.summary.ai-swipe-provider':
+    'Irristatu ataleko txartelak ordenatzeko eta gomendioen zergatia azaltzeko erabiltzen den AA zerbitzua.',
+  'lumen.help.detail.ai-swipe-provider':
+    'Desaktibatuta, katalogoko ordena erabiltzen da, kanpoko AA zerbitzuei deirik egin gabe. Anthropic edo OpenAIrekin bateragarria den zerbitzari bat aukeratuz gero, tituluak, gustuei buruzko oharrak eta irristatze-historia bidaltzen zaizkio txartelak ordenatzeko.',
+  'lumen.help.summary.ai-swipe-model':
+    'AA hornitzaileak eskatzen duen modelo-identifikatzailea.',
+  'lumen.help.detail.ai-swipe-model':
+    'Anthropic hautatzean, Claude modelo lehenetsia automatikoki betetzen da, aurretik idatzitako modeloa ordeztuta. Ollama edo LM Studio erabiltzen baduzu, sartu deskargatutako modeloaren etiketa.',
+  'lumen.help.summary.ai-swipe-base-url':
+    'OpenAIren edo harekin bateragarria den zerbitzari lokal baten APIaren oinarrizko URLa.',
+  'lumen.help.detail.ai-swipe-base-url':
+    'Adibidez: https://api.openai.com/v1 edo http://ollama:11434/v1. Anthropic erabiltzean, ez da kontuan hartzen.',
+  'lumen.help.summary.ai-swipe-effort':
+    'AA modeloari eskatzen zaion arrazoiketa-maila ezartzen du.',
+  'lumen.help.detail.ai-swipe-effort':
+    'Arrazoiketa-maila handiagoak gomendioak hobetu ditzake, baina Irristatu ataleko txartel sorta bakoitzaren erantzun-denbora eta tokenen kostua handitzen ditu.',
+  'lumen.help.summary.ai-swipe-api-key':
+    'Anthropic edo urruneko OpenAI hornitzaileentzako API gako sekretua.',
+  'lumen.help.detail.ai-swipe-api-key':
+    'Aukerakoa da autentifikaziorik behar ez duten zerbitzari lokaletan, hala nola Ollaman. Gakoa gorde ondoren, utzi eremua hutsik lehendik gordetakoa mantentzeko.',
+  'lumen.help.summary.ai-swipe-clear-key':
+    'Ezabatu Ezagutu ataleko AArako gordetako API gakoa aldaketak gordetzean.',
+  'lumen.help.detail.ai-swipe-clear-key':
+    'Gordetako gakoa zerbitzariaren konfiguraziotik kentzen du. AA hornitzailea desaktibatzeak ez du gordetako gakoa ezabatzen, lauki hau markatu ezean.',
+  'lumen.help.detail.admin-recognition':
+    'Aktibatuta, erabiltzaileek pantaila-argazkiak, URLak eta ISBNak parteka ditzakete tituluak aurkitu eta eskatzeko. Desaktibatuta, Partekatu eta eskatu funtzioaren identifikazio-mekanismoa desgaitzen da.',
+  'lumen.help.summary.recognition-local-ocr':
+    'Erauzi igotako pantaila-argazkietako testua lokalean, Tesseract erabiliz.',
+  'lumen.help.detail.recognition-local-ocr':
+    'Aktibatuta dagoenean, testua SeerrNG zerbitzarian bertan ezagutzen da, irudiak hirugarrenen AA zerbitzuetara bidali gabe.',
+  'lumen.help.summary.recognition-vision-provider':
+    'Irakurtzen zailak diren pantaila-argazkietarako kanpoko AA bisualeko modeloa, aukerakoa.',
+  'lumen.help.detail.recognition-vision-provider':
+    'Desaktibatuta, OCR lokala baino ez da erabiltzen. Garrantzitsua: ikusmen-hornitzailea aldatzean, igotako irudiak bidaltzeko baimen-laukia automatikoki desmarkatzen da, eta baimena berriz berretsi behar da.',
+  'lumen.help.summary.recognition-vision-base-url':
+    'OpenAIrekin bateragarria den ikusmen-zerbitzariaren oinarrizko URLa.',
+  'lumen.help.detail.recognition-vision-base-url':
+    'Garrantzitsua: oinarrizko URLa editatzean, igotako irudiak bidaltzeko baimena automatikoki kentzen da. Helbide berriak berariaz onartu behar dira berriro.',
+  'lumen.help.summary.recognition-vision-model':
+    'Irudiak prozesatzeko gai den modeloaren identifikatzailea (adibidez, claude-sonnet edo gpt-4o).',
+  'lumen.help.detail.recognition-vision-model':
+    'Modeloaren sarrera gisa irudiak erabili ahal izan behar dira hautatutako hornitzailearekin.',
+  'lumen.help.summary.recognition-vision-api-key':
+    'Ikusmen-hornitzailearen API gako sekretua.',
+  'lumen.help.detail.recognition-vision-api-key':
+    'Zerbitzarian modu seguruan gordetzen da, eta gorde ondoren ez da berriro erakusten.',
+  'lumen.help.summary.recognition-vision-clear-key':
+    'Ezabatu gordetako ikusmeneko API gakoa aldaketak gordetzean.',
+  'lumen.help.detail.recognition-vision-clear-key':
+    'Gordetako ikusmeneko API gakoa ezabatzen du aldaketak gordetzean.',
+  'lumen.help.summary.recognition-external-consent':
+    'Erabiltzaileen irudiak AA zerbitzura bidali aurretik, berariazko baimena behar da.',
+  'lumen.help.detail.recognition-external-consent':
+    'Igotako pantaila-argazkiak zerbitzarian bertan geratzen dira lauki hau markatu ezean. Ikusmen-hornitzailea edo oinarrizko URLa aldatzean, lauki hau automatikoki desmarkatzen da.',
+  'lumen.help.summary.recognition-max-image':
+    'Pantaila-argazki bakoitza igotzeko gehieneko tamaina MiB-tan (0.0625–20 MiB).',
+  'lumen.help.detail.recognition-max-image':
+    'Muga handiagoek konprimitu gabeko pantaila-argazkiak igotzea ahalbidetzen dute (muga lehenetsia: 6 MiB), baina igotzean memoria gehiago erabiltzen da.',
+  'lumen.help.summary.override-service':
+    'Gainidazte-arau hau aplikatuko zaion helburuko *arr zerbitzua.',
+  'lumen.help.detail.override-service':
+    'Zerbitzu mota aldatzean, bateraezinak diren baldintzak kentzen dira, eta hautatutako zerbitzuaren kalitate-profilak, erro-karpetak eta etiketak eskuratzen dira.',
+  'lumen.help.summary.override-condition':
+    'Aukerako iragazkia: hutsik ez dauden baldintza guztiak bete behar dira.',
+  'lumen.help.detail.override-condition':
+    'Sartu zenbakizko IDak edo kodeak komaz bereizita, edo erabili beheko «Bilatu baldintzak izenaren arabera» aukera balioak automatikoki hautatzeko edo hautaketa kentzeko.',
+  'lumen.help.summary.override-setting':
+    'Baldintzak betetzen dituzten eskaerei zerbitzuaren balio lehenetsiaren ordez aplikatzen zaien balioa.',
+  'lumen.help.detail.override-setting':
+    'Arauaren baldintza guztiak betetzen direnean, helburuko zerbitzuaren profil lehenetsia, erro-karpeta edo etiketak ordezten ditu.',
+  'lumen.help.summary.override-tag':
+    'Erantsi etiketa hau automatikoki baldintzak betetzen dituzten eskaerei.',
+  'lumen.help.detail.override-tag':
+    'Zerbitzuaren etiketa honen IDa arauko «Etiketen IDak» gainidazte-zerrendan gehitu edo kentzen du.',
+  'lumen.help.summary.notify-enabled':
+    'Aktibatu edo desaktibatu zerbitzari osorako jakinarazpen-kanal hau.',
+  'lumen.help.detail.notify-enabled':
+    'Desaktibatuta badago, ez da jakinarazpenik bidaliko agente honen bidez, eta erabiltzaile bakoitzaren aukerak ezkutatu egingo dira, hala dagokionean.',
+  'lumen.help.summary.notify-embed-poster':
+    'Txertatu edukiaren kartela hori onartzen duten jakinarazpenetan.',
+  'lumen.help.detail.notify-embed-poster':
+    'Desaktibatuta badago, testua soilik bidaltzen da. Kanal batzuek, Apprise-k adibidez, ez dute kartelik txertatzen.',
+  'lumen.help.summary.notify-field-default':
+    'Kanal honen konexio- edo mezu-ezarpena.',
+  'lumen.help.detail.notify-field-default':
+    'Gordetako balio konfidentzialen eremuak (SMTP ostalaria, SMTP erabiltzaile-izena, tokenak eta sinadura-sekretuak) hutsik agertzen dira orria berriro kargatzean. Gordetako balio bat kentzeko, erabili «Garbitu».',
+  'lumen.help.summary.notify-email-encryption':
+    'SMTP posta-zerbitzarira konektatzeko erabiltzen den TLS modua.',
+  'lumen.help.detail.notify-email-encryption':
+    '«Automatikoa» aukerak STARTTLS erabiltzen du zerbitzariak eskaintzen badu; «TLS inplizitua» aukerak SMTPS erabiltzen du (465 ataka); «Eskatu STARTTLS» aukerak huts egiten du konexioa zifratzen ez bada; «Bat ere ez» aukerak SMTP bidez bidaltzen du, zifratu gabe.',
+  'lumen.help.summary.notify-email-switch':
+    'Zerbitzariko mezu elektronikoen formaturako eta bidalketarako aukerako ezarpenak.',
+  'lumen.help.detail.notify-email-switch':
+    '«Eskatu erabiltzailearen helbide elektronikoa» aukerak baliozko helbidea eskatzen die hartzaileei; «Onartu autosinatutako ziurtagiriak» aukerak SMTP ziurtagiri pribatuak onartzen ditu; «Logotipo publikoa» aukerak instantziaren izena ezkutatzen du.',
+  'lumen.help.summary.notify-webhook-variables':
+    'Ordeztu {placeholders} webhookaren URLko kontsultan edo bide-izenean.',
+  'lumen.help.detail.notify-webhook-variables':
+    'Aktibatuta badago, txantiloi-aldagaiak webhookaren URLan zein JSON kargan erabil ditzakezu.',
+  'lumen.help.summary.notify-discord-mentions':
+    'Aipatu Discordeko erabiltzaileak eta jakinarazpenetarako rola hautatutako gertaeretan.',
+  'lumen.help.detail.notify-discord-mentions':
+    'Desaktibatuta badago, mezuak @aipamenik gabe bidaltzen dira; aktibatuta badago, konfiguratutako jakinarazpen-rolaren IDa eta erabiltzaileen Discord IDak aipatzen dira.',
+  'lumen.help.summary.notify-discord-user-locale':
+    'Bidali abisuak hartzaile bakoitzak bistaratzeko hautatu duen hizkuntzan, ahal denean.',
+  'lumen.help.detail.notify-discord-user-locale':
+    'Erabiltzaileak hizkuntza propiorik ezarri ez badu, kanalekoa erabiltzen da.',
+  'lumen.help.summary.notify-slack-actions':
+    'Gehitu «Onartu» eta «Baztertu» botoi interaktiboak Slackeko abisuetan.',
+  'lumen.help.detail.notify-slack-actions':
+    'Behean Slack aplikazioaren lan-eremuaren IDa, sinadura-sekretua eta Slackeko eta SeerrNGko erabiltzaileen arteko loturak ezarri behar dira.',
+  'lumen.help.summary.notify-auth-mode':
+    'Zerbitzari honetara bidaltzean erabiltzen den autentifikazio-metodoa.',
+  'lumen.help.detail.notify-auth-mode':
+    '«Bat ere ez» aukerak autentifikaziorik gabe bidaltzen ditu eskaerak; «Erabiltzaile-izena eta pasahitza» aukerak HTTP Basic autentifikazioa gehitzen du; «Sarbide-tokena» aukerak bearer token bat erabiltzen du.',
+  'lumen.help.summary.notify-ntfy-priority':
+    'ntfy abisuei esleitutako premia-maila (1: gutxienekoa; 5: premiazkoa).',
+  'lumen.help.detail.notify-ntfy-priority':
+    'Telefonoaren soinua eta bibrazioa eta ntfy aplikazioko jakinarazpen-banderen lehentasuna kontrolatzen ditu (lehenetsia: 3).',
+  'lumen.help.summary.notify-telegram-silent':
+    'Bidali taldeko edo kanaleko mezuak soinurik gabe.',
+  'lumen.help.detail.notify-telegram-silent':
+    'Zerbitzariko abisuetarako, Telegramen disable_notification aukera erabiltzen du.',
+  'lumen.help.summary.notify-pushover-sound':
+    'Pushover bidezko zerbitzari-abisuetarako jakinarazpen-soinu lehenetsia.',
+  'lumen.help.detail.notify-pushover-sound':
+    'Pushover aplikazioaren baliozko API tokena gorde ondoren betetzen da.',
+  'lumen.help.summary.servarr-backend':
+    'Liburuen eta audioliburuen eskaerak kudeatzen dituen zerbitzari-softwarea.',
+  'lumen.help.detail.servarr-backend':
+    'Ezin da aldatu lehendik dagoen zerbitzu bat editatzean. Zerbitzari-softwarea aldatzeko, kendu zerbitzua eta gehitu berriro. Ataka lehenetsia 8787 da ChaptarrNG eta Bindery-rako, eta 3000 BookOrbit-erako.',
+  'lumen.help.summary.servarr-book-format':
+    'Aukeratu zerbitzu honek liburu elektronikoak, audioliburuak edo bi formatuak kudeatuko dituen.',
+  'lumen.help.detail.servarr-book-format':
+    'ChaptarrNG-k eta Readarr-ek konexio bana behar dute liburu elektronikoetarako eta audioliburuetarako; Bindery-k eta BookOrbit-ek bi formatuak onartzen dituzte. Formatua aldatzean, profilaren eta karpetaren hautapena kentzen da.',
+  'lumen.help.summary.servarr-bookorbit-user':
+    'BookOrbit-eko erabiltzaile-izena, erabiltzailearen kredentzialekin saioa hasteko (aukerakoa).',
+  'lumen.help.detail.servarr-bookorbit-user':
+    'Utzi hutsik BookOrbit-eko API gako batekin autentifikatzen bazara, erabiltzaile-izena eta pasahitza erabili ordez.',
+  'lumen.help.summary.servarr-conn-name':
+    'SeerrNG-ren erregistroetan eta eskaeretako hautagailuetan agertzen den izena.',
+  'lumen.help.detail.servarr-conn-name':
+    'Eduki mota bererako hainbat zerbitzu daudenean, eskaerak egiteko baimena duten erabiltzaileei erakusten zaie.',
+  'lumen.help.summary.servarr-conn-hostname':
+    'Ostalari-izena edo IP helbidea (http:// eta atakarik gabe).',
+  'lumen.help.detail.servarr-conn-hostname':
+    'Goian gordetako konexio baten ostalaria ere hauta dezakezu eremu hau betetzeko.',
+  'lumen.help.summary.servarr-conn-port':
+    'Zerbitzuak konexioak jasotzeko erabiltzen duen TCP ataka.',
+  'lumen.help.detail.servarr-conn-port':
+    'Ataka lehenetsiak: Radarr 7878, Sonarr 8989, Lidarr 8686, Readarr 8787, BookOrbit 3000, Mylar 8090, Kapowarr 5656.',
+  'lumen.help.summary.servarr-conn-base-url':
+    'URLaren oinarrizko bide-izena, alderantzizko proxy batek zerbitzua azpibide batean eskaintzen badu (aukerakoa).',
+  'lumen.help.detail.servarr-conn-base-url':
+    'Adibidez, /radarr edo /sonarr. Utzi hutsik zerbitzua / erroan badago.',
+  'lumen.help.summary.servarr-conn-external-url':
+    'Administrazioko «Ireki zerbitzuan» esteketarako arakatzaileko URLa (aukerakoa).',
+  'lumen.help.detail.servarr-conn-external-url':
+    'Esteka klikagarrietarako soilik erabiltzen da; APIaren trafikoak ostalari-izena, ataka eta oinarrizko bide-izena erabiltzen jarraitzen du.',
+  'lumen.help.summary.servarr-conn-api-key':
+    'Zerbitzuaren ezarpenetako API gakoa (edo BookOrbit-en pasahitza edo gakoa).',
+  'lumen.help.detail.servarr-conn-api-key':
+    'Beharrezkoa da konexioak probatzeko eta gordetzeko. Gorde ondoren, utzi eremua hutsik edo begiratu «Gordetako gakoa» leku-markari gakoa mantentzeko.',
+  'lumen.help.summary.servarr-root-folder':
+    'Deskargak gordetzen diren karpetaren bide-izena, zerbitzuaren fitxategi-sisteman.',
+  'lumen.help.detail.servarr-root-folder':
+    'Nahitaezkoa Kapowarr-erako; aukerakoa Mylar-erako.',
+  'lumen.help.summary.servarr-use-ssl':
+    'Konektatu zerbitzu honetara HTTPS bidez, HTTP bidez beharrean.',
+  'lumen.help.detail.servarr-use-ssl':
+    'Gaitu soilik zerbitzuaren atakak berak TLS/HTTPS konexioak onartzen baditu.',
+  'lumen.help.summary.servarr-default':
+    'Ezarri eduki mota honetako eskaeren helmuga lehenetsi gisa.',
+  'lumen.help.detail.servarr-default':
+    'Eskaerak automatikoki bidaltzen dira hona, erabiltzaileak beste helmuga bat hautatu edo eskaerak gainidazteko arau batek bestelakorik ezartzen ez badu.',
+  'lumen.help.summary.servarr-4k':
+    'Erabili instantzia hau 4K/2160p eskaeretarako soilik.',
+  'lumen.help.detail.servarr-4k':
+    '4K eskaerak baino ez ditu bideratzen; ez du 4K aplikazio osoan gaitzen (horretarako, joan «Eskaeren arauak eta lehenetsiak» atalera).',
+  'lumen.help.summary.servarr-sync':
+    'Sinkronizatu liburutegiaren eta eskaeren eskuragarritasuna zerbitzu honetatik.',
+  'lumen.help.detail.servarr-sync':
+    '«Mantendu eskuragarritasuna sinkronizatuta» / «Gaitu liburutegiaren eskaneatzea» aukerak aldian-aldian egiaztatzen du zerbitzu hau, SeerrNGko elementuen eskuragarritasuna eguneratzeko.',
+  'lumen.help.summary.servarr-search':
+    'Ezarri onartu bezain laster indexatzaileetan automatikoki bilatu behar den.',
+  'lumen.help.detail.servarr-search':
+    '«Saltatu bilaketa automatikoa» aukerak onartutako elementuak *arr-en bilatu gabe uzten ditu; bilduma-kudeatzaileetan, «Bilatu onartzean» aukerak berehala abiarazten du bilaketa.',
+  'lumen.help.summary.servarr-tag-requests':
+    'Sortu eta erantsi automatikoki eskatzailearen etiketak bidalitako elementuei.',
+  'lumen.help.detail.servarr-tag-requests':
+    'Radarr/Sonarr/Lidarr/Whisparr-eko sarrera berriak eskatzailearen erabiltzaile-izenarekin eta erabiltzaile-IDarekin etiketatzen ditu.',
+  'lumen.help.summary.servarr-anime-only':
+    'Erakutsi helmuga honen botoia anime tituluetan bakarrik.',
+  'lumen.help.detail.servarr-anime-only':
+    'Anime filmak edo telesailak horretarako berariazko instantzia batera bideratzeko balio du.',
+  'lumen.help.summary.servarr-sonarr-option':
+    'Sonarr-en eskaera berrietako telesailei aplikatzen zaizkien ezarpen lehenetsiak.',
+  'lumen.help.detail.servarr-sonarr-option':
+    'Telesail berriak Sonarr-era bidaltzean, telesail mota, anime telesail mota, denboraldien ordena (ofiziala edo automatikoa) eta jarraipen modua ezartzen ditu.',
+  'lumen.help.summary.servarr-season-folders':
+    'Antolatu telesailetako deskargatutako atalak denboraldikako azpikarpetetan.',
+  'lumen.help.detail.servarr-season-folders':
+    'Telesaila sortzean, Sonarr-en «Denboraldien karpetak» ezarpenari dagokio zuzenean.',
+  'lumen.help.summary.servarr-min-availability':
+    'Radarr-ek edukia deskargatzeko moduan dagoela jotzen duen estreinaldi-faserik goiztiarrena.',
+  'lumen.help.detail.servarr-min-availability':
+    '«Argitaratuta» aukerak etxeko kontsumorako argitaratu arte itxaroten du; «Zinema-aretoetan» aukerak aretoetan grabatutako kopiak deskargatzen ditu; «Iragarrita» aukerak berehala abiarazten du jarraipena.',
+  'lumen.help.summary.servarr-queue-size':
+    'Zerbitzu honen deskarga-ilara aktibotik irakurriko den elementu kopuru handiena (lehenetsia: 1000).',
+  'lumen.help.detail.servarr-queue-size':
+    'Egiaztapen bakoitzean ilaratik irakurtzen den elementu kopurua mugatzen du, deskarga-ilara luzeek egoeraren sinkronizazioa moteldu ez dezaten.',
+  'lumen.help.summary.servarr-button-label':
+    'Zerbitzari honen «Eskatu» botoian agertzeko aukerako testu pertsonalizatua.',
+  'lumen.help.detail.servarr-button-label':
+    'Kideei Radarr/Sonarr zerbitzariak bereizten laguntzen die (adibidez, «Animea 4K»).',
+  'lumen.help.summary.servarr-bindery-mappings':
+    'SeerrNGko zenbakizko erabiltzaile-IDak Binderyko erabiltzaile-IDekin lotzen dituen JSON mapa.',
+  'lumen.help.detail.servarr-bindery-mappings':
+    'SeerrNGko eskatzaile bakoitzaren IDa Binderyko erabiltzaile-ID batekin lotzen du (adibidez, {"2": "user_abc"}), eskaera dagokion erabiltzaileari esleitzeko.',
+  'lumen.help.summary.servarr-tested-option':
+    'Proba egin ondoren kargatzen den zerbitzuaren profila, karpeta edo hizkuntza.',
+  'lumen.help.detail.servarr-tested-option':
+    'Sakatu goiko «Probatu» botoia zerbitzariko kalitate-profilen, erro-karpeten, metadatu-profilen eta etiketen aukerak eguneratzeko, gorde aurretik.',
+  'lumen.help.summary.request-service-enable':
+    'Gaitu edo desgaitu zerbitzu honen integrazioa eta haren bidezko eskaerak.',
+  'lumen.help.detail.request-service-enable':
+    'Desgaituz gero, ez da eskaera berririk onartzen eta hornitzaile honen egoera-panelak ezkutatzen dira.',
+  'lumen.help.summary.request-service-search-filter':
+    'Soulseek-eko kontsultetarako aukerako baztertze-iragazkia.',
+  'lumen.help.detail.request-service-search-filter':
+    'Nahi ez diren terminoak edo fitxategi motak baztertzen ditu slskdN-ko bilaketetan (gehienez 512 karaktere).',
+  'lumen.help.summary.url-conn-server-url':
+    'HTTP edo HTTPS oinarrizko URL osoa, ataka eta, halakorik badago, azpibidea barne.',
+  'lumen.help.detail.url-conn-server-url':
+    'Adibidez: http://navidrome:4533 edo https://jellystat.example.com.',
+  'lumen.help.summary.url-conn-scan':
+    'Sinkronizatu aldian-aldian musika-liburutegiaren eskuragarritasuna Navidrome-tik.',
+  'lumen.help.detail.url-conn-scan':
+    'Desaktibatuta dagoenean, lehendik dauden eskuragarritasun-estekak mantendu egiten dira ezabatu arte, baina album berriak ez dira automatikoki eskaneatzen.',
+  'lumen.help.summary.reader-abs-library':
+    'Eskuragarritasuna egiaztatzeko eta erreprodukzio-estekak aurkitzeko eskaneatzen den Audiobookshelf liburutegia.',
+  'lumen.help.detail.reader-abs-library':
+    'Erabili «Probatu konexioa» liburutegien zerrenda kargatzeko. Ostalari-izena, ataka, oinarrizko bidea, HTTPS edo API gakoa aldatuz gero, liburutegiaren hautapena ezabatzen da.',
+  'lumen.help.summary.reader-delivery-opds':
+    'Oinarrizko URLtik eratorritako OPDS katalogoko irakurtzeko soilik den helbidea.',
+  'lumen.help.detail.reader-delivery-opds':
+    'Kopiatu helbidea zure liburutegia OPDS bidez arakatzeko aukera ematen duten irakurketa-aplikazioetan, hala nola KOReader edo PocketBook.',
+  'lumen.help.summary.reader-delivery-komga':
+    'Grimmorytik eratorritako API helbidea, Komgarekin bateragarria eta irakurtzeko soilik dena.',
+  'lumen.help.detail.reader-delivery-komga':
+    'Kopiatu helbidea Komga APIa onartzen duten komikiak irakurtzeko aplikazioetan.',
+  'lumen.help.summary.reader-delivery-preferred':
+    'Liburu elektronikoak edo komikiak bidaltzeko erabiltzen den irakurketa-aplikazio lehenetsia.',
+  'lumen.help.detail.reader-delivery-preferred':
+    'Aukeratu Grimmory edo BookOrbit edukia irakurketa-aplikazioko apalera automatikoki bidaltzeko.',
+  'lumen.help.summary.software-catalog-source':
+    'Emulazio-plataformak eta jokoak identifikatzeko erabiltzen den datu-base nagusia.',
+  'lumen.help.detail.software-catalog-source':
+    'QuestarrNG, ROMarrNG IGDB edo ROMarrNG DAT. Sistemak zerrendatu eta sailkatzeko, ROMarrNGren ostalari-izenak gordeta egon behar du.',
+  'lumen.help.summary.software-system-group':
+    'Sailkatu emulatutako plataforma hau «Retroa», «Modernoa» edo «Esleitu gabe» taldean.',
+  'lumen.help.detail.software-system-group':
+    'Kontsola honetako jokoak «Software retroa» edo «Software modernoa» kategorian agertuko diren zehazten du. «Esleitu gabe» aukeratuz gero, ezkutuan geratuko dira.',
+  'lumen.help.summary.software-platform-match':
+    'Aldatu ROMarrNG sistema honi dagokion IGDB plataforma.',
+  'lumen.help.detail.software-platform-match':
+    'Utzi «Automatikoa» aukeran, salbu eta ROMarrNGk IGDBko kontsola-ID okerra esleitu badu.',
+  'lumen.help.summary.software-steam-key':
+    'Erabiltzaileak Steamen dituen jokoak inportatzeko Steam Web APIaren gakoa.',
+  'lumen.help.detail.software-steam-key':
+    'Eskuratu gako bat steamcommunity.com/dev/apikey helbidean Steam liburutegiko jokoak parekatzea gaitzeko.',
+  'lumen.help.summary.tunerr-enable':
+    'Gaitu zuzeneko telebistako programazio-jarioak eta grabazio-eskaerak Tunerr bidez.',
+  'lumen.help.detail.tunerr-enable':
+    'Desaktibatuz gero, Lumen osoan ezkutatzen dira zuzeneko telebistako programazio-lerroak eta Tunerr bidez grabatzeko ekintzak.',
+  'lumen.help.summary.tunerr-guide-window':
+    'Sinkronizatu beharreko hurrengo telebista-programazioko ordu kopurua (6 eta 336 ordu artean).',
+  'lumen.help.detail.tunerr-guide-window':
+    'Tartea zenbat eta luzeagoa izan, orduan eta aurrerago ikus daiteke zuzeneko telebistako programazioa (gehienez 14 egun = 336 ordu).',
+  'lumen.help.summary.download-client-type':
+    'Deskarga-bezero honetan exekutatzen den softwarea (ataka lehenetsia berrezartzen du eta gordetako pasahitza ezabatzen du).',
+  'lumen.help.detail.download-client-type':
+    'Kontuz: bezero mota aldatzean, bezero horren ataka lehenetsia automatikoki berrezartzen da, eta gordetako pasahitza ezabatzeko markatzen da.',
+  'lumen.help.summary.download-client-live':
+    'Kontsultatu aldizka bezero honi deskargen aurrerapen-ehunekoak unean bertan erakusteko.',
+  'lumen.help.detail.download-client-live':
+    'Deskarga-bezeroak SeerrNGn deskarga aktiboen aurrerapen-barrak erakusteko baino ez dira erabiltzen; ez dute deskargarik abiarazten.',
+  'lumen.help.summary.download-client-interval':
+    'SeerrNGk deskarga aktiboen aurrerapena zenbat segundoan behin eguneratzen duen (1–60 segundo).',
+  'lumen.help.detail.download-client-interval':
+    'Gaitutako deskarga-bezero guztiei aplikatzen zaie. Tarte laburragoekin, aurrerapen-barrak azkarrago eguneratzen dira, kontsulta apur bat gehiago eginda.',
+  'lumen.help.summary.prowlarr-connection-field':
+    'SeerrNG Prowlarr-era konektatzeko datuak: ostalari-izena, ataka eta, aukeran, oinarrizko bidea.',
+  'lumen.help.detail.prowlarr-connection-field':
+    'Erabili SeerrNGtik atzi daitekeen helbide bat, adibidez, edukiontziaren izena edo sare lokaleko helbide bat. Probatu konexioa gorde aurretik.',
+  'lumen.help.summary.prowlarr-search-rate':
+    'Pertsona bakoitzak indexatzaileetan minutuko egin dezakeen bilaketa kopurua (1–60).',
+  'lumen.help.detail.prowlarr-search-rate':
+    'Guztiei aplikatzen zaie. Indexatzaile bakoitzak muga txikiagoa izan dezake «Bilaketa-mugak» atalean.',
+  'lumen.help.summary.prowlarr-api-key':
+    'Prowlarr-eko «Ezarpenak > Orokorra» orriko API gakoa.',
+  'lumen.help.detail.prowlarr-api-key':
+    'Gordetako gakoa ez da berriro erakutsiko. Utzi eremua hutsik gordetako gakoa mantentzeko.',
+  'lumen.help.summary.prowlarr-clear-api-key':
+    'Gordetzean, Prowlarr-eko API gakoa ezabatzen du.',
+  'lumen.help.detail.prowlarr-clear-api-key':
+    'Prowlarr bidezko bilaketek ez dute funtzionatuko gako berri bat gorde arte.',
+  'lumen.help.summary.prowlarr-use-ssl': 'Konektatu Prowlarr-era HTTPS bidez.',
+  'lumen.help.detail.prowlarr-use-ssl':
+    'Gaitu soilik Prowlarr helbide honetan HTTPS bidez atzi badaiteke.',
+  'lumen.help.summary.prowlarr-show-details':
+    'Bilaketa-emaitzetan, argitalpen bakoitza zein indexatzailetatik datorren erakusteko aukera ematen du.',
+  'lumen.help.detail.prowlarr-show-details':
+    'Desaktibatuta badago, inork ez ditu indexatzaileen izenak ikusiko. Aktibatuta badago, erabiltzaileek ikusiko dituzte, «Erabiltzaileak» atalean beren konturako ezkutatuta ez badaude.',
+  'lumen.help.summary.prowlarr-category-ids':
+    'Mota honetako bilaketekin batera bidaltzen diren Prowlarr-eko kategoria-zenbakiak, komaz bereizita.',
+  'lumen.help.detail.prowlarr-category-ids':
+    'Zenbakiak ikusteko, begiratu goiko «Prowlarr-eko kategoria erabilgarriak» atalean. Utzi hutsik kategoriaren arabera iragazi gabe bilatzeko.',
+  'lumen.help.summary.prowlarr-indexer-limit':
+    'Erabiltzaile bakoitzak indexatzaile honetan minutuko egin ditzakeen bilaketen muga (1–60).',
+  'lumen.help.detail.prowlarr-indexer-limit':
+    'Utzi hutsik «Erabiltzaile bakoitzeko bilaketak minutuko» ezarpenaren muga orokorra erabiltzeko.',
+  'lumen.help.summary.media-server-discovered':
+    'Plex.tv-k zure Plex zerbitzarietarako jakinarazitako konexioak.',
+  'lumen.help.detail.media-server-discovered':
+    'Konexio bat aukeratzean, beheko ostalari-izena, ataka eta HTTPS ezarpena automatikoki beteko dira. Ezin dira hautatu erabilgarri ez dauden konexioak. Erabili «Ezagutu Plex zerbitzariak» zerrenda freskatzeko.',
+  'lumen.help.summary.media-server-address':
+    'SeerrNG multimedia-zerbitzarira konektatzeko erabiltzen duen helbidea.',
+  'lumen.help.detail.media-server-address':
+    'Erabili SeerrNGk berak atzi dezakeen helbide bat, hala nola sare lokaleko helbide bat edo edukiontziaren izena. Gorde konexioa aldaketa aplikatzeko.',
+  'lumen.help.summary.media-server-external-url':
+    'Zerbitzaria arakatzailean irekitzeko erabiltzen den helbide publikoa.',
+  'lumen.help.detail.media-server-external-url':
+    'Multimedia-zerbitzaria irekitzeko esteketan erabiltzen da. Utzi hutsik goiko ostalari-izena erabiltzeko.',
+  'lumen.help.summary.media-server-api-key':
+    'Multimedia-zerbitzariaren administrazio-ezarpenetan sortutako API gakoa.',
+  'lumen.help.detail.media-server-api-key':
+    'Gordetako gakoa ez da berriro erakutsiko. Utzi eremua hutsik gordetako gakoa mantentzeko.',
+  'lumen.help.summary.media-server-password-reset':
+    'Aukerako orria, Jellyfin-eko pasahitza ahazten duten erabiltzaileak hara bideratzeko.',
+  'lumen.help.detail.media-server-password-reset':
+    'Utzi hutsik saioa hasteko orrian pasahitza berrezartzeko esteka ezkutatzeko.',
+  'lumen.help.summary.media-server-use-ssl':
+    'Konektatu zerbitzarira HTTPS bidez.',
+  'lumen.help.detail.media-server-use-ssl':
+    'Aktibatu soilik zerbitzariak helbide eta ataka horretan HTTPS bidez erantzuten badu.',
+  'lumen.help.summary.media-server-web-app':
+    '«Ikusi Plex-en» esteketan erabiltzen den Plex web-aplikazioaren aukerako helbidea.',
+  'lumen.help.detail.media-server-web-app':
+    'Utzi hutsik helbide hau erabiltzeko: https://app.plex.tv/desktop.',
+  'lumen.help.summary.media-server-analyze-playback':
+    'Norbaitek telesail bateko atal bat erreproduzitzen duenean, Plex-i dagokion denboraldia aztertzeko eskatzen dio.',
+  'lumen.help.detail.media-server-analyze-playback':
+    'Aktibatuta dauden telesail-liburutegiak baino ez dira erabiltzen. Denboraldi bakoitzerako, gehienez ere egunean behin egiten da berriro saiakera. Plex-ek denboraldia ilaran jarri ondoren, ez da beste saiakerarik egiten 30 egunez.',
+  'lumen.help.summary.media-server-bridge':
+    'Jellyfin-eko erabiltzaileei SeerrNGn zuzenean Jellyfin-etik saioa hasteko aukera ematen die.',
+  'lumen.help.detail.media-server-bridge':
+    'Aldatu bezain laster gordetzen da. Desaktibatzean, zubiaren bidez hasitako saioak amaitzen dira. Jellyfin-ek multimedia-zerbitzari aktiboa izan behar du, eta multimedia-zerbitzariaren bidez saioa hasteko aukera aktibatuta egon behar da.',
+  'lumen.help.summary.media-library-row':
+    'Aukeratu SeerrNGk zein liburutegi eskaneatuko dituen eta bakoitza nola irakurriko duen.',
+  'lumen.help.detail.media-library-row':
+    'Desaktibatuta dauden liburutegiak ez dira eskaneatzen; beraz, haien tituluak ez dira eskuragarri gisa agertzen. «Atalen ordena» aukerak telesail-liburutegian TMDBren edo TVDBren zenbakitzea erabiltzea zehazten du («Automatikoa» hautatuz gero, SeerrNGk erabakitzen du). «Liburutegi mota» aukerari esker, Plex-eko musika- edo liburu-liburutegi bat Musika edo Audioliburuak kategoriakotzat har daiteke.',
+  'lumen.help.summary.jobs-schedule-edit':
+    'Aukeratu aurrez ezarritako maiztasun bat edo idatzi 6 eremuko cron adierazpen bat.',
+  'lumen.help.detail.jobs-schedule-edit':
+    '6 eremuko cron adierazpenak erabiltzen ditu, segundoak lehen eremuan jarrita (adibidez, 0 */5 * * * *). Ataza bat eskuz exekutatzeak ez du inoiz gordetako programazioa aldatzen.',
+  'lumen.help.summary.managed-user-profile-field':
+    'Erabiltzaile honen bistaratze-izena edo saioa hasteko helbide elektronikoa.',
+  'lumen.help.detail.managed-user-profile-field':
+    'Aldaketak zuzenean gordetzen dira erabiltzailearen SeerrNG kontuko profilean.',
+  'lumen.help.summary.managed-user-password':
+    'Ezarri SeerrNGko pasahitz lokal berria (gutxienez 8 karaktere).',
+  'lumen.help.detail.managed-user-password':
+    'Erabiltzaile honek lokalean saioa hasi ahal izango du helbide elektronikoa edo erabiltzaile-izena erabiliz. Ez ditu Plex-eko edo Jellyfin-eko pasahitzak aldatzen.',
+  'lumen.help.summary.download-setup-profile':
+    'Konfigurazio-urrats honetan eskaintzen diren deskarga-bezero motak.',
+  'lumen.help.detail.download-setup-profile':
+    'Konfigurazioan zehar «Bezero mota» zerrendako aukerak baino ez ditu mugatzen. Ez ditu lehendik gordetako bezeroak aldatzen.',
+  'lumen.help.summary.setup-default-toggle':
+    'Konfigurazio-urrats hau amaitzean gordetzen den hasierako aukera.',
+  'lumen.help.detail.setup-default-toggle':
+    'Aukera bakoitza geroago alda daiteke Administrazioan, «Eskaerak eta kategoriak» edo «Pertsonak eta sarbidea» atalean.',
+  'lumen.permissions.fallbackHelp':
+    'Kontu batean aktibatuz gero, kontu horri gaitasun hau ematen dio.',
+  'lumen.experience.visibilityDefaultHelp':
+    'Profil hau erabiltzen duten kideek elementu hau ikusiko duten zehazten du.',
+  'lumen.experience.visibilityAdminNote':
+    'Administratzaileek sarbide osoa dute beti, profil baten aurrebista erabiltzen ari direnean izan ezik.',
+  'lumen.experience.visibilityDefaultDetails':
+    '«Ikusi» aukerak atal hau erakusten die profil hau erabiltzen duten kideei; «Ezkutatuta» aukerak, berriz, Lumeneko nabigaziotik eta orrietatik ezkutatzen du, zerbitzariko baimenak aldatu gabe.',
+  'lumen.helpTip.aria': 'Laguntza gehiago',
+  'lumen.helpTip.detailsAria': '{label}: xehetasunak',
+  'lumen.helpTip.close': 'Itxi laguntza',
+  'lumen.helpTip.thisSetting': 'ezarpen hau',
+  'lumen.experience.bulkPhoneSummary': 'Aldatu hainbat pertsonaren profilak',
+  'lumen.tvSettings.watchGateTitle': 'Ikusteko muga',
+  'lumen.help.summary.admin-category-adult':
+    'Baimendu helduentzako eszenak aurkitzea eta Whisparr v3 bidez eskaerak egitea.',
+  'lumen.experience.template.kids.name': 'Haurrak',
+  'lumen.experience.template.kids.description':
+    'Filmak PG mailaraino eta telesailak TV-PG mailaraino; helduentzako edukia, kirolak eta softwarea eskatu ezinik, eta Simple profilaren menuarekin.',
+  'lumen.experience.area.content': 'Edukia eta eskaerak',
+  'lumen.experience.content.help':
+    'Zerbitzariak ezartzen du muga. Profil hau duten kideek ezin dute adin-maila honetatik gorako edukirik ikusi edo eskatu.',
+  'lumen.experience.content.maxMovie': 'Filmen gehieneko adin-maila',
+  'lumen.experience.content.maxMovieHelp':
+    'Zerbitzariaren adin-muga eta pertsonaren heldutasun-muga ere hartzen dira kontuan; mugarik zorrotzena aplikatzen da.',
+  'lumen.experience.content.maxTv': 'Telesailen gehieneko adin-maila',
+  'lumen.experience.content.maxTvHelp':
+    'Zerbitzariaren adin-muga eta pertsonaren heldutasun-muga ere hartzen dira kontuan; mugarik zorrotzena aplikatzen da.',
+  'lumen.experience.content.noLimit': 'Profilak ez du mugarik',
+  'lumen.experience.content.requestTypeHelp':
+    'Zerbitzariak ezartzen du muga. Blokeatuta badago, profil hau duten kideek ezin dute mota honetako eskaerarik bidali.',
+  'lumen.experience.content.allowed': 'Baimenduta',
+  'lumen.experience.content.blocked': 'Blokeatuta',
+  'lumen.experience.requestType.movie': 'Filmak',
+  'lumen.experience.requestType.tv': 'Telesailak',
+  'lumen.experience.requestType.music': 'Musika',
+  'lumen.experience.requestType.book': 'Liburuak eta audioliburuak',
+  'lumen.experience.requestType.comic': 'Komikiak eta manga',
+  'lumen.experience.requestType.magazine': 'Aldizkariak',
+  'lumen.experience.requestType.sports': 'Kirolak',
+  'lumen.experience.requestType.adult': 'Helduentzako edukia',
+  'lumen.experience.requestType.software': 'Jokoak eta softwarea',
+  'lumen.experience.sourceInvite': 'Gonbidapenetik',
+  'lumen.settings.relatedLabel': 'Lotutakoak:',
+  'lumen.adminSettings.musicAppsDetails':
+    'Aurral zerbitzu bat konfiguratuta badago soilik eskaintzen da Aurral, eta Hearth Android telefonoetan soilik. Bietako bat ere gaituta ez badago, Erreproduzitu aukera desgaituta geratzen da, baina abestien aurrebistak erabilgarri daude.',
+  'lumen.adminSettings.musicAppsShortHelp':
+    'Aukeratu musikan Erreproduzitu sakatzean kideek hauta ditzaketen aplikazioak.',
+  'lumen.adminOverview.check.requestServices':
+    'Konektatu eskaera-zerbitzuak eta deskarga-programak',
+  'lumen.adminOverview.check.usersPermissions':
+    'Kudeatu erabiltzaileak eta baimen lehenetsiak',
+  'lumen.adminOverview.check.memberExperience':
+    'Konfiguratu kideen esperientzia-profilak',
+  'lumen.adminOverview.check.notifications': 'Konfiguratu jakinarazpen-kanalak',
+  'lumen.adminGeneral.quotas.helpDetails':
+    'Eskaera-muga 0 bada, eskaera kopurua mugagabea da. Muga 0 baino handiagoa bada eta kuotaren egun kopurua 0 bada, inoiz egindako eskaera guztiak zenbatzen dira.',
+  'lumen.adminGeneral.quotas.shortHelp':
+    'Berariazko kuotarik ez duten kontuei kuota lehenetsiak aplikatzen zaizkie.',
+  'lumen.adminDiscovery.credentialsHeading': 'Edukia aurkitzeko kredentzialak',
+  'lumen.refusal.movie': 'Zure profilak ez dizu filmak eskatzen uzten.',
+  'lumen.refusal.tv': 'Zure profilak ez dizu telesailak eskatzen uzten.',
+  'lumen.refusal.music': 'Zure profilak ez dizu musika eskatzen uzten.',
+  'lumen.refusal.book':
+    'Zure profilak ez dizu liburuak edo audioliburuak eskatzen uzten.',
+  'lumen.refusal.comic':
+    'Zure profilak ez dizu komikiak eskatzeko baimenik ematen.',
+  'lumen.refusal.magazine':
+    'Zure profilak ez dizu aldizkariak eskatzeko baimenik ematen.',
+  'lumen.refusal.sports':
+    'Zure profilak ez dizu kirol-edukia eskatzeko baimenik ematen.',
+  'lumen.refusal.adult':
+    'Zure profilak ez dizu helduentzako edukia eskatzeko baimenik ematen.',
+  'lumen.refusal.software':
+    'Zure profilak ez dizu jokoak edo softwarea eskatzeko baimenik ematen.',
+  'lumen.refusal.recordingRating':
+    'Grabazio honen adin-sailkapenak zure kontuko muga gainditzen du, edo ezin izan da sailkapena egiaztatu.',
+  'lumen.refusal.maturity':
+    'Izenburu honek hautatutako erabiltzailearen adin-muga gainditzen du edo ez du AEBetako sailkapen aitorturik.',
+  'lumen.metadata.hardcoverTrending': 'Hardcover-en joerak',
+  'lumen.metadata.help.hardcoverToken':
+    'Liburu eta audioliburu joeren errenkadetarako aukerako Hardcover API tokena, zerbitzari osorako. Utzi hutsik Open Library-ko emaitza iragaziak erabiltzeko.',
+  'lumen.metadata.field.hardcoverToken': 'Hardcover API tokena',
+  'lumen.metadata.removeSavedHardcoverToken':
+    'Kendu gordetako Hardcover API tokena',
+  'lumen.metadata.saveHardcoverToken': 'Gorde Hardcover tokena',
+  'lumen.metadata.hardcoverTokenSaved': 'Hardcover API tokena gorde da.',
+  'lumen.metadata.hardcoverTokenSaveFailed':
+    'Ezin izan da Hardcover API tokena gorde.',
+  'lumen.admin.setting.downloadInbox': 'Deskargen sarrera-ontzia kideen menuan',
+  'lumen.admin.setting.experiencePreview': 'Aurreikusi kideen esperientzia',
+  'lumen.experience.defaultPermissionsLink': 'Baimen lehenetsiak ›',
+  'lumen.experience.permissionRequiredMissing':
+    '{permission} baimena ere behar da. Kide berriek ez dute baimen hori.',
+  'lumen.experience.permissionRequiredPresent':
+    '{permission} baimena ere behar da. Kide berriek badute baimen hori.',
+  'lumen.experience.permissionRequiredUnknown':
+    '{permission} baimena ere behar da.',
+  'lumen.experience.preview.bannerDefaultPermissions':
+    'Aurreikuspena: {name} (kideen baimen lehenetsiekin)',
+  'lumen.experience.preview.bannerUserPermissions':
+    'Aurreikuspena: {name} (bere baimenekin)',
+  'lumen.experience.preview.permissionsFallback':
+    'Ezin izan dira kidearen baimenak kargatu; aurreikuspena baimenik gabe erakusten ari da.',
+  'lumen.experience.preview.readOnly': 'Irakurtzeko soilik den aurreikuspena',
+  'lumen.experience.profileVsPermissionNote':
+    'Profilek zehazten dute kideek zer ikusten duten. Baimenek, berriz, zer egin dezaketen, adibidez, besteen eskaerak ikusi.',
+  'lumen.tv.pickOrEntire': 'Hautatu denboraldiak edo eskatu telesail osoa.',
+  'lumen.tv.requestSelectedSeasons': 'Eskatu hautatutako denboraldiak',
+  'lumen.tv.requestMissingSeason': 'Eskatu falta den denboraldi 1',
+  'lumen.tv.pickSeasonsFirst': 'Hautatu denboraldiak lehenik',
+  'lumen.tv.requestSpecials': 'Eskatu atal bereziak',
+  'lumen.videoRating.criticsChip': 'Rotten Tomatoes',
+  'lumen.videoRating.audienceChip': 'RT: ikusleak',
+  'lumen.videoRating.moreCount': '+{count} gehiago',
+  'lumen.mediaServerSavedItem.linkToUse':
+    'Lotu {server} zerrenda hau erabiltzeko: {list}',
+  'lumen.tv.requestSeasonNamed': 'Eskatu {season}',
+  'lumen.tv.showEpisodesOf': 'Erakutsi atalak: {season}',
+  'lumen.tv.hideEpisodesOf': 'Ezkutatu atalak: {season}',
+  'lumen.tv.episodesLoadFailure': 'Ezin izan dira atalak kargatu',
+  'lumen.tv.episodeNumber': '{number}. atala',
+  'lumen.tv.minutes': '{count} min',
+  'components.Layout.Sidebar.browsegames': 'Jokoak',
+  'i18n.password': 'Pasahitza',
+  'i18n.remove': 'Kendu',
+  'i18n.search': 'Bilatu',
+  'i18n.username': 'Erabiltzaile-izena',
+  'lumen.adminSettings.invalidNameColor':
+    'Sartu sei digituko kolore-kode hamaseitar bat izenaren kolore bakoitzerako.',
+  'lumen.adminSettings.nameAccentColor': 'Nabarmentzeko kolorea',
+  'lumen.adminSettings.nameAccentText': 'Nabarmendutako testua',
+  'lumen.adminSettings.nameAccentTextHelp':
+    'Bistaratze-izenaren zati hau nabarmentzeko kolorez erakutsiko da.',
+  'lumen.adminSettings.nameColor': 'Izenaren kolorea',
+  'lumen.adminSettings.nameColorHelp':
+    'Sartu sei digituko kolore-kode hamaseitar bat, edo utzi hutsik kolore lehenetsia erabiltzeko.',
+  'lumen.adminSettings.nameSize': 'Izenaren tamaina',
+  'lumen.adminSettings.nameStyleDefault': 'Lehenetsia',
+  'lumen.adminSettings.nameStyleReset': 'Berrezarri izenaren estiloa',
+  'lumen.adminSettings.nameWeight': 'Izenaren letra-lodiera',
+  'lumen.adminSettings.nameWeightBold': 'Lodia',
+  'lumen.adminSettings.nameWeightRegular': 'Arrunta',
+  'lumen.adminSettings.nameWeightSemibold': 'Erdi-lodia',
+  'lumen.adminSettings.nativeBranding': 'Jatorrizko interfazearen marka',
+  'lumen.adminSettings.nativeBrandingCustom': 'Erabili irudi bereiziak',
+  'lumen.adminSettings.nativeBrandingDefault': 'Marka ofiziala',
+  'lumen.adminSettings.nativeBrandingHelp':
+    'Aplikatu marka jatorrizko interfazearen alboko barran, saioa hasteko orrian eta arakatzailearen fitxan. Marka partekatuak Lumenetik zerbitzari honetara igotako irudiak erabiltzen ditu.',
+  'lumen.adminSettings.nativeBrandingIcon': 'Jatorrizko interfazearen ikonoa',
+  'lumen.adminSettings.nativeBrandingLogo':
+    'Jatorrizko interfazearen logotipoa',
+  'lumen.adminSettings.nativeBrandingMode':
+    'Jatorrizko interfazearen markaren iturria',
+  'lumen.adminSettings.nativeBrandingResetImage': 'Berrezarri irudia',
+  'lumen.adminSettings.nativeBrandingShared': 'Partekatu Lumenen marka',
+  'lumen.adminSettings.uploadNativeIcon': 'Igo jatorrizko interfazearen ikonoa',
+  'lumen.adminSettings.uploadNativeLogo':
+    'Igo jatorrizko interfazearen logotipoa',
+  'lumen.librarySources.address': 'Zerbitzariaren URLa',
+  'lumen.librarySources.apiKey': 'APIaren kredentziala',
+  'lumen.librarySources.category': 'Kategoria',
+  'lumen.librarySources.empty':
+    'Ez da bilaketa honekin bat datorren titulurik aurkitu.',
+  'lumen.librarySources.libraryId': 'Liburutegiaren IDa',
+  'lumen.librarySources.manage': 'Kudeatu iturriak',
+  'lumen.librarySources.modern': 'Emulazio modernoa',
+  'lumen.librarySources.name': 'Liburutegiaren izena',
+  'lumen.librarySources.noSources':
+    'Ez dago konektatutako liburutegirik erabilgarri.',
+  'lumen.librarySources.path': 'Karpetaren bide-izena',
+  'lumen.librarySources.provider': 'Hornitzailea',
+  'lumen.librarySources.remove': 'Kendu liburutegiaren iturria',
+  'lumen.librarySources.retro': 'Emulazio retroa',
+  'lumen.librarySources.savedCredential': 'Gordetako kredentziala',
+  'lumen.librarySources.saveError':
+    'Ezin izan da liburutegi-iturria gorde. Egiaztatu haren ezarpenak.',
+  'lumen.librarySources.search': 'Bilatu konektatutako liburutegian',
+  'lumen.librarySources.source': 'Liburutegi-iturria',
+  'lumen.librarySources.title': 'Konektatutako liburutegiak',
+  'lumen.myBooks.allFormats': 'Formatu guztiak',
+  'lumen.myBooks.catalogDetails': 'SeerrNGren xehetasunak',
+  'lumen.myBooks.connect': 'Konektatu Audiobookshelf',
+  'lumen.myBooks.connectionError':
+    'Ezin izan da Audiobookshelfekiko konexioa eguneratu.',
+  'lumen.myBooks.declined':
+    'Audiobookshelfek saioa hasteko saiakera baztertu du.',
+  'lumen.myBooks.disconnect': 'Deskonektatu Audiobookshelf',
+  'lumen.myBooks.empty': 'Orri honetako libururik ez dator bat iragazkiekin.',
+  'lumen.myBooks.format': 'Formatua',
+  'lumen.myBooks.library': 'Liburuen liburutegia',
+  'lumen.myBooks.noLibraries':
+    'Zure Audiobookshelf kontuak ez du liburutegirik eskuragarri.',
+  'lumen.myBooks.openTitle': 'Ireki {title} Audiobookshelfen',
+  'lumen.myBooks.search': 'Bilatu nire liburuetan',
+  'lumen.myBooks.signInHelp':
+    'Konektatu zure Audiobookshelf kontua, eskura dituzun liburuak arakatzeko.',
+  'lumen.myBooks.title': 'Nire liburuak',
+  'lumen.myBooks.unconfigured':
+    'Eskatu administratzaile bati Audiobookshelf ezarpenetan konfiguratzeko.',
+  'lumen.myBooks.untitled': 'Izenbururik gabeko liburua',
+  'lumen.nav.browseGames': 'Arakatu jokoak',
+  'lumen.nav.browseMusic': 'Arakatu musika',
+  'lumen.nav.discoverCategories': 'Ezagutu kategoriak',
+  'lumen.search.audiobooks': 'Audioliburuak',
+  'lumen.search.books': 'Liburuak',
 } as const;

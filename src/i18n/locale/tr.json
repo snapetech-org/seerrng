@@ -344,7 +344,7 @@
   "components.RequestModal.QuotaDisplay.movielimit": "{limit, plural, one {film} other {film}}",
   "components.RequestModal.QuotaDisplay.notenoughseasonrequests": "Yeterli sezon talebi kalmadı",
   "components.RequestModal.QuotaDisplay.quotaLink": "Talep limitlerinin özetini <ProfileLink>profil sayfanızda</ProfileLink> görüntüleyebilirsiniz.",
-  "components.RequestModal.QuotaDisplay.requestsremaining": "{remaining, plural, =0 {Hiç} other {<strong>#</strong>}} {type} {remaining, plural, one {talep} other {talep}} kaldı",
+  "components.RequestModal.QuotaDisplay.requestsremaining": "{remaining, plural, =0 {Hiç} one {#} other {<strong>#</strong>}} {type} {remaining, plural, one {talep} other {talep}} kaldı",
   "components.RequestModal.QuotaDisplay.requiredquotaUser": "Bu kullanıcının bu dizi için talep gönderebilmesi için en az <strong>{seasons}</strong> {seasons, plural, one {sezon talebi} other {sezon talebi}} kalması gerekiyor.",
   "components.RequestModal.QuotaDisplay.season": "sezon",
   "components.RequestModal.QuotaDisplay.seasonlimit": "{limit, plural, one {sezon} other {sezon}}",
@@ -10995,5 +10995,7 @@
   "utils.oidc.oidcLoginError": "{provider} ile oturum açılırken bir hata oluştu.",
   "utils.oidc.oidcMissingEmail": "Hesap oluşturulamadı. {provider} bir e-posta adresi sağlamadı.",
   "utils.oidc.oidcProviderDiscoveryFailed": "{provider} ile bağlantı kurulamadı. Lütfen daha sonra tekrar deneyin.",
-  "utils.oidc.oidcUnauthorized": "{provider} ile oturum açma izniniz yok."
+  "utils.oidc.oidcUnauthorized": "{provider} ile oturum açma izniniz yok.",
+  "components.Settings.SettingsNetwork.redirectHttpToHttpsTip": "HTTPS URL’sini doğrularken bu ayarı kapalı tutun. HTTP üzerinden uygulama açılmaz; bunun yerine güvenli bağlantıya geçme talimatı gösterilir.",
+  "utils.ApiMessage.m89b84dd0f0f047de22ad": "{value0}, %0 ile %100 arasında bir yüzde olmalıdır."
 }

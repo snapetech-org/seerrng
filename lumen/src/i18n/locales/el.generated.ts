@@ -200,14 +200,15 @@ export const messages = {
     'Ειδοποιηθείτε όταν άλλοι χρήστες ξανανοίγουν προβλήματα.',
   'components.NotificationTypeSelector.adminissueresolvedDescription':
     'Ειδοποιηθείτε όταν προβλήματα λύνονται από άλλους χρήστες.',
-  'components.NotificationTypeSelector.issuecomment': 'Σχόλιο προβλήματος',
+  'components.NotificationTypeSelector.issuecomment':
+    'Προστέθηκε σχόλιο στο πρόβλημα',
   'components.NotificationTypeSelector.issuecommentDescription':
     'Αποστολή ειδοποιήσεων όταν υπάρχουν νέα σχόλια σε προβλήματα.',
   'components.NotificationTypeSelector.issuecreated': 'Αναφέρθηκε πρόβλημα',
   'components.NotificationTypeSelector.issuecreatedDescription':
     'Αποστολή ειδοποιήσεων όταν αναφέρονται προβλήματα.',
   'components.NotificationTypeSelector.issuereopened':
-    'Το πρόβλημα ανοίχθηκε ξανά',
+    'Το πρόβλημα άνοιξε ξανά',
   'components.NotificationTypeSelector.issuereopenedDescription':
     'Αποστολή ειδοποιήσεων όταν ξανανοίγονται προβλήματα.',
   'components.NotificationTypeSelector.issueresolved': 'Το πρόβλημα επιλύθηκε',
@@ -218,37 +219,36 @@ export const messages = {
   'components.NotificationTypeSelector.mediaAutoApprovedDescription':
     'Αποστολή ειδοποιήσεων όταν τα μέσα εγκρίνονται αυτόματα.',
   'components.NotificationTypeSelector.mediaPendingUpdated':
-    'Ενημερώθηκε αίτημα σε εκκρεμότητα',
+    'Το εκκρεμές αίτημα ενημερώθηκε',
   'components.NotificationTypeSelector.mediaPendingUpdatedDescription':
     'Αποστολή ειδοποιήσεων όταν αλλάζουν ο κάτοχος, οι επιλογές ή οι ρυθμίσεις απόκτησης ενός αιτήματος σε εκκρεμότητα.',
   'components.NotificationTypeSelector.mediaapproved': 'Το αίτημα εγκρίθηκε',
   'components.NotificationTypeSelector.mediaapprovedDescription':
     'Αποστολή ειδοποιήσεων όταν αιτήματα εγκρίνονται χειροκίνητα.',
   'components.NotificationTypeSelector.mediaautorequested':
-    'Καταχωρήθηκε αίτημα αυτόματα',
+    'Δημιουργήθηκε αυτόματα αίτημα για πολυμέσα',
   'components.NotificationTypeSelector.mediaautorequestedDescription':
     'Ειδοποιηθείτε όταν νέα αιτήματα καταχωρούνται αυτόματα από τη λίστα παρακολούθησης Plex.',
-  'components.NotificationTypeSelector.mediaavailable': 'Αίτημα διαθέσιμο',
+  'components.NotificationTypeSelector.mediaavailable': 'Διαθέσιμα πολυμέσα',
   'components.NotificationTypeSelector.mediaavailableDescription':
     'Αποστολή ειδοποιήσεων όταν τα αιτούμενα μέσα γίνονται διαθέσιμα.',
   'components.NotificationTypeSelector.mediadeclined': 'Το αίτημα απορρίφθηκε',
   'components.NotificationTypeSelector.mediadeclinedDescription':
     'Αποστολή ειδοποιήσεων όταν ένα αίτημα μέσου απορρίπτεται.',
-  'components.NotificationTypeSelector.mediafailed':
-    'Η επεξεργασία του αιτήματος απέτυχε',
+  'components.NotificationTypeSelector.mediafailed': 'Το αίτημα απέτυχε',
   'components.NotificationTypeSelector.mediafailedDescription':
     'Αποστολή ειδοποιήσεων όταν τα αιτούμενα μέσα δεν μπόρεσαν να προστεθούν στο Radarr ή στο Sonarr.',
   'components.NotificationTypeSelector.mediarequested':
-    'Αίτημα σε αναμονή έγκρισης',
+    'Το αίτημα αναμένει έγκριση',
   'components.NotificationTypeSelector.mediarequestedDescription':
     'Αποστολή ειδοποιήσεων όταν έχουν ζητηθεί μέσα και χρειάζονται έγκριση.',
   'components.NotificationTypeSelector.notificationTypes': 'Τύποι Ειδοποιήσεων',
   'components.NotificationTypeSelector.softwareStatus':
-    'Ενημερώσεις αιτημάτων λογισμικού',
+    'Η κατάσταση του αιτήματος λογισμικού άλλαξε',
   'components.NotificationTypeSelector.softwareStatusDescription':
     'Αποστολή ειδοποιήσεων για αιτήματα λογισμικού που αναμένουν έγκριση ή εγκρίθηκαν, απορρίφθηκαν ή απέτυχαν.',
   'components.NotificationTypeSelector.softwareavailable':
-    'Αίτημα λογισμικού διαθέσιμο',
+    'Διαθέσιμο λογισμικό',
   'components.NotificationTypeSelector.softwareavailableDescription':
     'Αποστολή ειδοποιήσεων όταν τα ROM και τα παιχνίδια υπολογιστή που ζητήθηκαν είναι έτοιμα για λήψη.',
   'components.NotificationTypeSelector.userSoftwareStatusDescription':
@@ -329,20 +329,19 @@ export const messages = {
     'Προβολή λιστών παρακολούθησης Plex',
   'components.Persius.audiobooks': 'Ηχητικά βιβλία',
   'components.Persius.books': 'Βιβλία',
-  'components.Persius.comingSoon': 'Προσεχώς',
+  'components.Persius.comingSoon': 'Σύντομα διαθέσιμο',
   'components.Persius.discover': 'Ανακαλύψτε',
   'components.Persius.empty': 'Δεν υπάρχουν τίτλοι για εμφάνιση.',
   'components.Persius.failed': 'Δεν ήταν δυνατή η φόρτωση αυτής της ενότητας.',
   'components.Persius.genres': 'Είδη',
   'components.Persius.loading': 'Φόρτωση…',
   'components.Persius.movies': 'Ταινίες',
-  'components.Persius.popularAudio': 'Δημοφιλή ακουστικά βιβλία',
+  'components.Persius.popularAudio': 'Δημοφιλή ηχητικά βιβλία',
   'components.Persius.popularMovies': 'Δημοφιλείς ταινίες',
-  'components.Persius.popularNow': 'Δημοφιλή αυτή τη στιγμή',
+  'components.Persius.popularNow': 'Δημοφιλή τώρα',
   'components.Persius.popularSeries': 'Δημοφιλείς σειρές',
   'components.Persius.retry': 'Δοκιμή ξανά',
-  'components.Persius.searchAll':
-    'Αναζήτηση ταινιών, σειρών, βιβλίων, αφηγητών…',
+  'components.Persius.searchAll': 'Ταινίες, σειρές, βιβλία, αφηγητές…',
   'components.Persius.seeAll': 'Προβολή όλων',
   'components.Persius.series': 'Σειρές',
   'components.RequestEpisodeQueueControl.watchAheadLoading':
@@ -965,8 +964,7 @@ export const messages = {
     'Εμφάνιση ειδοποίησης πιστοποιητικού κατά τη σύνδεση',
   'components.Settings.SettingsNetwork.showProvidedCertificateNoticeTip':
     'Εμφάνιση της ειδοποίησης αποτυπώματος του παρεχόμενου πιστοποιητικού στις σελίδες σύνδεσης και αρχικής ρύθμισης.',
-  'components.Settings.SettingsNetwork.tlsDisabled':
-    'Απενεργοποιημένο (άμεση σύνδεση μέσω HTTP ή χρήση αντίστροφου διακομιστή μεσολάβησης)',
+  'components.Settings.SettingsNetwork.tlsDisabled': 'Απενεργοποιημένο',
   'components.Settings.SettingsNetwork.tlsHosts':
     'Ονόματα κεντρικών υπολογιστών και διευθύνσεις IP για αυτοϋπογεγραμμένο HTTPS',
   'components.Settings.SettingsNetwork.tlsHostsTip':
@@ -1005,8 +1003,7 @@ export const messages = {
     'Απενεργοποιημένη (σειρά καταλόγου)',
   'components.Settings.SettingsSwipe.aiNote':
     'Προαιρετικά, συνδέστε έναν πάροχο AI για να ταξινομεί κάθε στοίβα και να εξηγεί γιατί επιλέχθηκε ένας τίτλος. Οι στοίβες εξακολουθούν να προέρχονται μόνο από τους καταλόγους του SeerrNG και η σάρωση λειτουργεί ακόμη κι αν ο πάροχος AI δεν είναι διαθέσιμος. Όταν είναι ενεργό, οι τίτλοι, οι σημειώσεις προτιμήσεων και το ιστορικό σαρώσεων αποστέλλονται στον πάροχο.',
-  'components.Settings.SettingsSwipe.aiOpenAi':
-    'OpenAI ή συμβατός πάροχος (Ollama, LM Studio)',
+  'components.Settings.SettingsSwipe.aiOpenAi': 'Συμβατό με OpenAI',
   'components.Settings.SettingsSwipe.aiProvider': 'Ταξινόμηση με AI',
   'components.Settings.SettingsSwipe.apiKey': 'Κλειδί API Anthropic',
   'components.Settings.SettingsSwipe.baseUrl': 'Βασικό URL',
@@ -1098,7 +1095,7 @@ export const messages = {
     'Indexers για {category}',
   'components.SettingsProwlarr.indexerAssignmentTitle':
     'Αντιστοίχιση indexers ανά τύπο πολυμέσων',
-  'components.SettingsProwlarr.indexerCount': 'Indexers: {count, number}',
+  'components.SettingsProwlarr.indexerCount': 'Ευρετήρια: {count, number}',
   'components.SettingsProwlarr.indexerDetailsVisible':
     'Οι χρήστες μπορούν να ανοίγουν τις λεπτομέρειες των indexers από τα αποτελέσματα αναζήτησης.',
   'components.SettingsProwlarr.indexerNameHidden':
@@ -1965,4 +1962,9319 @@ export const messages = {
   'components.Layout.Sidebar.browsecomics': 'Κόμικς',
   'i18n.edit': 'Επεξεργασία',
   'i18n.save': 'Αποθήκευση αλλαγών',
+  'lumen.account.administratorAccess':
+    'Αυτός ο λογαριασμός έχει δικαιώματα διαχειριστή.',
+  'lumen.account.backToSettings': 'Πίσω στις ρυθμίσεις λογαριασμού',
+  'lumen.account.backToYou': 'Πίσω στην ενότητα «Εσείς»',
+  'lumen.account.cardTitleOnHover':
+    'Με τον δείκτη πάνω στην κάρτα ή με εστίαση μέσω πληκτρολογίου',
+  'lumen.account.cardTitleSettingsLoading': 'Φόρτωση ρυθμίσεων τίτλων καρτών…',
+  'lumen.account.cardTitleSettingsConfirmFailure':
+    'Δεν ήταν δυνατή η επιβεβαίωση των αποθηκευμένων ρυθμίσεων για τους τίτλους των καρτών.',
+  'lumen.account.cardTitleSettingsSaveFailure':
+    'Δεν ήταν δυνατή η αποθήκευση των ρυθμίσεων για τους τίτλους των καρτών. Δοκιμάστε ξανά.',
+  'lumen.account.cardTitleSettingsSaved':
+    'Οι ρυθμίσεις για τους τίτλους των καρτών αποθηκεύτηκαν.',
+  'lumen.account.clearShown': 'Εκκαθάριση εμφανιζόμενων',
+  'lumen.account.filterStreamingServices': 'Φιλτράρισμα υπηρεσιών streaming',
+  'lumen.account.linked.authorizationStartFailure':
+    'Δεν ήταν δυνατή η έναρξη της εξουσιοδότησης. Ελέγξτε τη διαμόρφωση του παρόχου και το URL της εφαρμογής SeerrNG.',
+  'lumen.account.linked.authorizePlex': 'Εξουσιοδότηση Plex',
+  'lumen.account.linked.cancelAuthorization': 'Ακύρωση εξουσιοδότησης',
+  'lumen.account.linked.linkAccount': 'Σύνδεση λογαριασμού',
+  'lumen.account.linked.linkFailure':
+    'Δεν ήταν δυνατή η σύνδεση του λογαριασμού. Ελέγξτε τα στοιχεία σύνδεσης στον διακομιστή πολυμέσων και δοκιμάστε ξανά.',
+  'lumen.account.linked.linkMediaServer': 'Σύνδεση με {provider}',
+  'lumen.account.linked.linkProvider': 'Σύνδεση με {provider}',
+  'lumen.account.linked.linkedNotice': 'Ο λογαριασμός συνδέθηκε.',
+  'lumen.account.linked.linkedProviders': 'συνδεδεμένοι πάροχοι',
+  'lumen.account.linked.loading': 'Φόρτωση συνδεδεμένων λογαριασμών…',
+  'lumen.account.linked.localPassword': 'Τοπικός κωδικός πρόσβασης',
+  'lumen.account.linked.localSignInStatus': 'κατάσταση τοπικής εισόδου',
+  'lumen.account.linked.mediaServerPassword':
+    'Κωδικός πρόσβασης στον διακομιστή πολυμέσων',
+  'lumen.account.linked.mediaServerUsername':
+    'Όνομα χρήστη στον διακομιστή πολυμέσων',
+  'lumen.account.linked.noProviders': 'Δεν υπάρχουν συνδεδεμένοι πάροχοι.',
+  'lumen.account.linked.oidcFailure':
+    'Δεν ήταν δυνατή η σύνδεση με τον πάροχο ταυτοποίησης. Ξεκινήστε ξανά από την ενότητα «Συνδεδεμένοι λογαριασμοί».',
+  'lumen.account.linked.plexFailure':
+    'Δεν ήταν δυνατή η ολοκλήρωση της εξουσιοδότησης στο Plex ή της σύνδεσης του λογαριασμού.',
+  'lumen.account.linked.quickConnect': 'Quick Connect του Jellyfin',
+  'lumen.account.linked.quickConnectFailure':
+    'Δεν ήταν δυνατή η ολοκλήρωση του Quick Connect. Ξεκινήστε ξανά για να λάβετε νέο κωδικό.',
+  'lumen.account.linked.quickConnectInstruction':
+    'Εισαγάγετε τον κωδικό {code} σε μια εφαρμογή Jellyfin στην οποία έχετε ήδη συνδεθεί, για να εγκρίνετε τη σύνδεση των λογαριασμών.',
+  'lumen.account.linked.signInMethods': 'Τρόποι εισόδου',
+  'lumen.account.linked.startQuickConnect': 'Έναρξη Quick Connect',
+  'lumen.account.linked.unlinkAccount': 'Αποσύνδεση λογαριασμού',
+  'lumen.account.linked.unlinkBlocked':
+    'Το SeerrNG απέτρεψε την αποσύνδεση. Βεβαιωθείτε ότι έχετε άλλον τρόπο εισόδου.',
+  'lumen.account.linked.unlinkBody':
+    'Δεν θα μπορείτε πλέον να συνδέεστε σε αυτόν τον λογαριασμό μέσω {provider}.',
+  'lumen.account.linked.unlinkFailure':
+    'Δεν ήταν δυνατή η επιβεβαίωση της αποσύνδεσης. Ανανεώστε τη λίστα συνδεδεμένων λογαριασμών πριν δοκιμάσετε ξανά.',
+  'lumen.account.linked.unlinkProvider': 'Αποσύνδεση από {provider}',
+  'lumen.account.linked.unlinkTitle': 'Να αποσυνδεθεί αυτός ο λογαριασμός;',
+  'lumen.account.linked.unlinkedNotice': 'Ο λογαριασμός αποσυνδέθηκε.',
+  'lumen.account.linked.waitingAuthorization': 'Αναμονή εξουσιοδότησης…',
+  'lumen.account.loadForbidden':
+    'Δεν έχετε δικαίωμα πρόσβασης σε αυτές τις πληροφορίες.',
+  'lumen.account.loadMediaLanguagesFailure':
+    'Δεν ήταν δυνατή η φόρτωση των γλωσσών πολυμέσων',
+  'lumen.account.loadNetworkFailure':
+    'Δεν ήταν δυνατή η επικοινωνία με τον διακομιστή. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.',
+  'lumen.account.loadOffline':
+    'Δεν είστε συνδεδεμένοι στο δίκτυο. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.',
+  'lumen.account.loadPasswordFailure':
+    'Δεν ήταν δυνατή η φόρτωση των ρυθμίσεων κωδικού πρόσβασης',
+  'lumen.account.loadProfileFailure':
+    'Δεν ήταν δυνατή η φόρτωση των ρυθμίσεων προφίλ',
+  'lumen.account.loadRateLimited':
+    'Υποβλήθηκαν υπερβολικά πολλά αιτήματα. Περιμένετε ένα λεπτό και δοκιμάστε ξανά.',
+  'lumen.account.loadServerFailure':
+    'Παρουσιάστηκε πρόβλημα στον διακομιστή. Δοκιμάστε ξανά σε λίγο.',
+  'lumen.account.loadSessionExpired': 'Η συνεδρία σας έληξε. Συνδεθείτε ξανά.',
+  'lumen.account.loadTimeout':
+    'Ο διακομιστής άργησε να απαντήσει. Δοκιμάστε ξανά.',
+  'lumen.account.loadUnknownFailure':
+    'Δεν ήταν δυνατή η φόρτωση αυτών των πληροφοριών.',
+  'lumen.account.loading': 'Φόρτωση…',
+  'lumen.account.loadingPasswordSettings':
+    'Φόρτωση ρυθμίσεων κωδικού πρόσβασης…',
+  'lumen.account.loadingProfileSettings': 'Φόρτωση ρυθμίσεων προφίλ…',
+  'lumen.account.loadingStreamingProviders': 'Φόρτωση υπηρεσιών streaming…',
+  'lumen.account.managedByPlex': 'Η διαχείριση γίνεται από το Plex.',
+  'lumen.account.maxStreamingServices': 'Επιλέξτε έως 500 υπηρεσίες.',
+  'lumen.account.noAdditionalPermissions':
+    'Δεν έχουν εκχωρηθεί πρόσθετα δικαιώματα σε αυτόν τον λογαριασμό.',
+  'lumen.account.noLocalPassword':
+    'Αυτός ο λογαριασμός δεν έχει τοπικό κωδικό πρόσβασης.',
+  'lumen.account.noMatchingStreamingServices':
+    'Δεν βρέθηκαν υπηρεσίες streaming που να ταιριάζουν.',
+  'lumen.account.passwordChangeForbidden':
+    'Ελέγξτε τον τρέχοντα κωδικό πρόσβασης και τα δικαιώματα του λογαριασμού σας.',
+  'lumen.account.passwordChangeUnconfirmed':
+    'Δεν ήταν δυνατή η επιβεβαίωση της αλλαγής κωδικού πρόσβασης. Ελέγξτε τα στοιχεία σύνδεσής σας πριν δοκιμάσετε ξανά.',
+  'lumen.account.plexWatchlistTip':
+    'Υποβάλλονται αυτόματα αιτήματα για τίτλους που προστίθενται στη λίστα παρακολούθησης του Plex.',
+  'lumen.account.profileConfirmFailure':
+    'Το SeerrNG αποδέχτηκε την αποθήκευση, αλλά δεν ήταν δυνατή η φόρτωση του ενημερωμένου προφίλ.',
+  'lumen.account.profileSaveFailure':
+    'Δεν ήταν δυνατή η αποθήκευση του προφίλ. Ελέγξτε τις τιμές και δοκιμάστε ξανά.',
+  'lumen.account.profileSaveForbidden':
+    'Δεν έχετε δικαίωμα να αλλάξετε αυτές τις ρυθμίσεις.',
+  'lumen.account.profileSaveMismatch':
+    'Το SeerrNG αποθήκευσε διαφορετικές τιμές. Ελέγξτε το ενημερωμένο προφίλ.',
+  'lumen.account.retry': 'Δοκιμάστε ξανά',
+  'lumen.account.selectedCount': 'Επιλεγμένα: {count}',
+  'lumen.account.saveCardTitles': 'Αποθήκευση τίτλων καρτών',
+  'lumen.account.savePassword': 'Αποθήκευση κωδικού',
+  'lumen.account.saveStreamingSubscriptions': 'Αποθήκευση συνδρομών streaming',
+  'lumen.account.saveThemeColors': 'Αποθήκευση χρωμάτων θέματος',
+  'lumen.account.saving': 'Αποθήκευση…',
+  'lumen.account.rootFoldersTitle': 'Προεπιλεγμένοι φάκελοι αιτημάτων',
+  'lumen.account.rootFoldersDescription':
+    'Επιλέξτε έναν προεπιλεγμένο φάκελο προορισμού για τα αιτήματα σε κάθε υπηρεσία. Αν δεν επιλέξετε φάκελο, χρησιμοποιείται ο προεπιλεγμένος φάκελος της υπηρεσίας.',
+  'lumen.account.rootFoldersLoadFailure':
+    'Δεν ήταν δυνατή η φόρτωση των ρυθμίσεων για τους φακέλους αιτημάτων.',
+  'lumen.account.rootFoldersOptionsFailure':
+    'Δεν ήταν δυνατή η φόρτωση των επιλογών φακέλων των υπηρεσιών.',
+  'lumen.account.rootFoldersMismatch':
+    'Οι φάκελοι που αποθηκεύτηκαν δεν αντιστοιχούν στις επιλογές σας. Ελέγξτε τις τρέχουσες τιμές.',
+  'lumen.account.rootFoldersSaveFailure':
+    'Δεν ήταν δυνατή η αποθήκευση των ρυθμίσεων για τους φακέλους αιτημάτων.',
+  'lumen.account.rootFolder.movie': 'Ταινίες',
+  'lumen.account.rootFolder.series': 'Σειρές',
+  'lumen.account.rootFolder.music': 'Μουσική',
+  'lumen.account.rootFolder.books': 'Βιβλία',
+  'lumen.account.rootFolder.audiobooks': 'Ηχητικά βιβλία',
+  'lumen.account.rootFolder.comics': 'Κόμικς',
+  'lumen.account.rootFolderDefault': 'Προεπιλογή υπηρεσίας',
+  'lumen.account.rootFolderUnavailable':
+    'Αποθηκευμένος φάκελος (δεν προσφέρεται αυτή τη στιγμή)',
+  'lumen.account.rootFolderServiceFailure':
+    'Δεν ήταν δυνατή η φόρτωση των φακέλων για αυτή την υπηρεσία.',
+  'lumen.account.rootFolderNoServices':
+    'Δεν έχει ρυθμιστεί καμία υπηρεσία για αιτήματα.',
+  'lumen.account.saveRootFolders': 'Αποθήκευση φακέλων αιτημάτων',
+  'lumen.account.selectShown': 'Επιλογή εμφανιζόμενων',
+  'lumen.account.streamingSubscriptions': 'Συνδρομές streaming',
+  'lumen.account.streamingSubscriptionsConfirmFailure':
+    'Δεν ήταν δυνατή η επιβεβαίωση των αποθηκευμένων συνδρομών. Δοκιμάστε ξανά.',
+  'lumen.account.streamingSubscriptionsSaveFailure':
+    'Δεν ήταν δυνατή η αποθήκευση των συνδρομών streaming. Δοκιμάστε ξανά.',
+  'lumen.account.streamingSubscriptionsSaved':
+    'Οι συνδρομές streaming αποθηκεύτηκαν.',
+  'lumen.account.streamingSubscriptionsTip':
+    'Επιλέξτε τις υπηρεσίες στις οποίες έχετε συνδρομή και είναι διαθέσιμες στην περιοχή {region}. Το SeerrNG τις λαμβάνει υπόψη στους κανόνες που καθορίζουν πότε μπορείτε να υποβάλετε αίτημα.',
+  'lumen.account.themeColor.accent': 'Χρώμα έμφασης',
+  'lumen.account.themeColor.border': 'Περίγραμμα',
+  'lumen.account.themeColor.menuDialogBackground':
+    'Φόντο μενού και παραθύρων διαλόγου',
+  'lumen.account.themeColor.pageBackground': 'Φόντο σελίδας',
+  'lumen.account.themeColor.primaryText': 'Κύριο κείμενο',
+  'lumen.account.themeColor.raisedSurface': 'Υπερυψωμένη επιφάνεια',
+  'lumen.account.themeColor.scrolledSearchHeader':
+    'Κεφαλίδα αναζήτησης κατά την κύλιση',
+  'lumen.account.themeColor.sidebarBackgroundEnd':
+    'Τελικό χρώμα φόντου πλαϊνής γραμμής',
+  'lumen.account.themeColor.sidebarBackgroundStart':
+    'Αρχικό χρώμα φόντου πλαϊνής γραμμής',
+  'lumen.account.themeColor.sidebarBorder': 'Περίγραμμα πλαϊνής γραμμής',
+  'lumen.account.themeColor.sidebarHoverBackground':
+    'Φόντο πλαϊνής γραμμής κατά την κατάδειξη',
+  'lumen.account.themeColor.surface': 'Επιφάνεια',
+  'lumen.account.themeColorHelp':
+    'Εισαγάγετε έναν δεκαεξαδικό κωδικό χρώματος, όπως #2950e0, ή αφήστε το πεδίο κενό για να χρησιμοποιήσετε την προεπιλογή.',
+  'lumen.account.themeColorsSaveFailure':
+    'Δεν ήταν δυνατή η αποθήκευση των χρωμάτων του θέματος.',
+  'lumen.account.themeColorsSaved': 'Τα χρώματα του θέματος αποθηκεύτηκαν.',
+  'lumen.account.themeEditAll': 'Επεξεργασία όλων των προσαρμογών',
+  'lumen.account.themeEditColors': 'Επεξεργασία χρωμάτων θέματος',
+  'lumen.account.themeJsonHelp':
+    'Επεξεργαστείτε το αντικείμενο με τις προσαρμογές του λογαριασμού. Αφαιρέστε ένα κλειδί για να επαναφέρετε την προεπιλεγμένη τιμή του.',
+  'lumen.account.themeOverrideConfirmFailure':
+    'Ο διακομιστής δέχτηκε την αποθήκευση, αλλά το Lumen δεν μπόρεσε να επιβεβαιώσει τα νέα χρώματα.',
+  'lumen.account.themeOverrideInvalidJson':
+    'Εισαγάγετε ένα αντικείμενο JSON με τιμές προσαρμογής σε μορφή κειμένου ή αριθμού.',
+  'lumen.account.themeOverrideJson': 'Προσαρμογές θέματος σε JSON',
+  'lumen.account.tvRequestSettings': 'Ρυθμίσεις αιτημάτων σειρών',
+  'lumen.actions.exploreAssociations': 'Εξερεύνηση συσχετίσεων',
+  'lumen.actions.searchProwlarr': 'Αναζήτηση στο Prowlarr',
+  'lumen.admin.administrationCategories': 'Κατηγορίες διαχείρισης',
+  'lumen.admin.allSettingsTools': 'Όλες οι ρυθμίσεις και τα εργαλεία',
+  'lumen.admin.back': 'Διαχείριση',
+  'lumen.admin.dest.4k': 'Αιτήματα 4K',
+  'lumen.admin.dest.about': 'Σχετικά με το SeerrNG',
+  'lumen.admin.dest.apiKey': 'Κλειδί API εφαρμογής',
+  'lumen.admin.dest.audiobookshelf': 'Ρυθμίσεις Audiobookshelf',
+  'lumen.admin.dest.backIssue': 'Υπηρεσίες BackIssue',
+  'lumen.admin.dest.books': 'Υπηρεσίες βιβλίων και ηχητικών βιβλίων',
+  'lumen.admin.dest.caches': 'Κρυφές μνήμες συστήματος',
+  'lumen.admin.dest.categories': 'Κατηγορίες πολυμέσων',
+  'lumen.admin.dest.connectionHosts': 'Κεντρικοί υπολογιστές σύνδεσης',
+  'lumen.admin.dest.discovery': 'Ενσωματώσεις για ανακάλυψη περιεχομένου',
+  'lumen.admin.dest.downloadClients': 'Ρυθμίσεις προγραμμάτων λήψης',
+  'lumen.admin.dest.downloadRefresh': 'Διάστημα ανανέωσης προγραμμάτων λήψης',
+  'lumen.admin.dest.general': 'Γενικές ρυθμίσεις',
+  'lumen.admin.dest.jellystat': 'Ρυθμίσεις Jellystat',
+  'lumen.admin.dest.jobs': 'Προγραμματισμένες εργασίες',
+  'lumen.admin.dest.kapowarr': 'Υπηρεσίες Kapowarr',
+  'lumen.admin.dest.kavita': 'Ρυθμίσεις Kavita',
+  'lumen.admin.dest.lazyLibrarian': 'Υπηρεσίες LazyLibrarian',
+  'lumen.admin.dest.libraryMigration': 'Μεταφορά βιβλιοθήκης',
+  'lumen.admin.dest.lidarr': 'Υπηρεσίες Lidarr',
+  'lumen.admin.dest.logs': 'Καταγραφές συστήματος',
+  'lumen.admin.dest.lumenSettings': 'Εμπειρία μελών',
+  'lumen.admin.dest.mediaLibraries': 'Βιβλιοθήκες διακομιστή πολυμέσων',
+  'lumen.admin.dest.metadata': 'Πάροχοι μεταδεδομένων',
+  'lumen.admin.dest.mylar': 'Υπηρεσίες Mylar',
+  'lumen.admin.dest.navidrome': 'Ρυθμίσεις Navidrome',
+  'lumen.admin.dest.network': 'Ρυθμίσεις δικτύου',
+  'lumen.admin.dest.notifications': 'Ειδοποιήσεις εγκατάστασης',
+  'lumen.admin.dest.overrideRules': 'Κανόνες παράκαμψης ρυθμίσεων αιτημάτων',
+  'lumen.admin.dest.prowlarr': 'Ρυθμίσεις Prowlarr',
+  'lumen.admin.dest.quotas': 'Προεπιλεγμένα όρια αιτημάτων',
+  'lumen.admin.dest.requestDefaults': 'Προεπιλογές αιτημάτων',
+  'lumen.admin.dest.defaultPermissions': 'Προεπιλεγμένα δικαιώματα χρηστών',
+  'lumen.admin.dest.defaultCategories': 'Προεπιλεγμένες κατηγορίες χρηστών',
+  'lumen.admin.dest.radarr': 'Υπηρεσίες Radarr',
+  'lumen.admin.dest.readerDelivery': 'Αποστολή σε συσκευές ανάγνωσης',
+  'lumen.admin.dest.readmeabook': 'Ρυθμίσεις ReadMeABook',
+  'lumen.admin.dest.setupGuide': 'Οδηγός ρύθμισης',
+  'lumen.admin.dest.shareRecognition': 'Κοινοποίηση και αναγνώριση εικόνων',
+  'lumen.admin.dest.softwareAcquisition': 'Απόκτηση λογισμικού',
+  'lumen.admin.dest.sonarr': 'Υπηρεσίες Sonarr',
+  'lumen.admin.dest.soulseek': 'Ρυθμίσεις Soulseek',
+  'lumen.admin.dest.sportarr': 'Υπηρεσίες Sportarr',
+  'lumen.admin.dest.spotifyImport':
+    'Εισαγωγή λίστας αναπαραγωγής από το Spotify',
+  'lumen.admin.dest.steamImport': 'Εισαγωγή βιβλιοθήκης Steam',
+  'lumen.admin.dest.swipe': 'Ρυθμίσεις σάρωσης',
+  'lumen.admin.dest.tunerr': 'Ρυθμίσεις Tunerr',
+  'lumen.admin.dest.users': 'Χρήστες',
+  'lumen.admin.dest.whisparr': 'Υπηρεσίες Whisparr',
+  'lumen.admin.group.booksAudiobooks': 'Ηχητικά βιβλία και βιβλία',
+  'lumen.admin.group.music': 'Μουσική',
+  'lumen.admin.group.systemServices': 'Υπηρεσίες συστήματος',
+  'lumen.admin.group.tvMovies': 'Σειρές και ταινίες',
+  'lumen.admin.noSettingsMatch':
+    'Δεν βρέθηκαν ρυθμίσεις που να ταιριάζουν στην αναζήτηση.',
+  'lumen.admin.open': 'Άνοιγμα',
+  'lumen.admin.searchResults': 'Αποτελέσματα αναζήτησης',
+  'lumen.admin.searchSettings': 'Αναζήτηση στις ρυθμίσεις',
+  'lumen.admin.settingsTools': 'Ρυθμίσεις και εργαλεία',
+  'lumen.admin.title': 'Διαχείριση',
+  'lumen.adminAbout.backToAccount': 'Διαχείριση',
+  'lumen.adminAbout.developmentBuild':
+    'Αυτός ο διακομιστής εκτελεί έκδοση υπό ανάπτυξη.',
+  'lumen.adminAbout.discord': 'Discord',
+  'lumen.adminAbout.loadingServerInformation':
+    'Φόρτωση πληροφοριών διακομιστή…',
+  'lumen.adminAbout.releaseHistory.failure':
+    'Δεν ήταν δυνατή η φόρτωση του ιστορικού εκδόσεων.',
+  'lumen.adminAbout.releaseHistory.hide': 'Απόκρυψη εκδόσεων',
+  'lumen.adminAbout.releaseHistory.loading': 'Φόρτωση εκδόσεων…',
+  'lumen.adminAbout.releaseHistory.loadingNotes': 'Φόρτωση σημειώσεων έκδοσης…',
+  'lumen.adminAbout.releaseHistory.retry': 'Δοκιμάστε ξανά',
+  'lumen.adminAbout.releaseHistory.show': 'Εμφάνιση εκδόσεων',
+  'lumen.adminAbout.releaseHistory.title': 'Ιστορικό εκδόσεων',
+  'lumen.adminAbout.releaseNotes': 'Σημειώσεις έκδοσης',
+  'lumen.adminAbout.serverInformation': 'πληροφορίες διακομιστή',
+  'lumen.adminAbout.serverInformationTitle': 'Πληροφορίες διακομιστή',
+  'lumen.adminAbout.supportAndReleases': 'Υποστήριξη και εκδόσεις',
+  'lumen.adminAbout.unavailable': 'Μη διαθέσιμο',
+  'lumen.adminAbout.updateAvailable': 'Διαθέσιμη ενημέρωση',
+  'lumen.adminAbout.versionCheckDisabled':
+    'Ο έλεγχος έκδοσης είναι απενεργοποιημένος',
+  'lumen.adminCaches.apiCaches': 'Κρυφές μνήμες API',
+  'lumen.adminCaches.apiDescription':
+    'Το SeerrNG αποθηκεύει προσωρινά τις απαντήσεις από εξωτερικά API για να βελτιώνει την απόδοση και να μειώνει τις επαναλαμβανόμενες κλήσεις.',
+  'lumen.adminCaches.avatars': 'Εικόνες προφίλ',
+  'lumen.adminCaches.cacheFlushed': 'Εκκαθαρίστηκε: {name}.',
+  'lumen.adminCaches.confirmFlush': 'Εκκαθάριση κρυφής μνήμης;',
+  'lumen.adminCaches.diskLocation': 'Θέση κρυφής μνήμης στον δίσκο',
+  'lumen.adminCaches.dnsFlushed': 'Εκκαθαρίστηκε: {name}.',
+  'lumen.adminCaches.dnsDescription':
+    'Το SeerrNG αποθηκεύει προσωρινά τα αποτελέσματα αναζητήσεων DNS για να μειώνει τα επαναλαμβανόμενα αιτήματα κατά τη σύνδεση με υπηρεσίες.',
+  'lumen.adminCaches.dnsStatsDescription':
+    'Αυτά τα στατιστικά αφορούν όλες τις καταχωρίσεις της κρυφής μνήμης DNS συνολικά.',
+  'lumen.adminCaches.dnsUnavailable':
+    'Τα δεδομένα της κρυφής μνήμης DNS δεν είναι διαθέσιμα.',
+  'lumen.adminCaches.flush': 'Εκκαθάριση',
+  'lumen.adminCaches.flushDnsEntry': 'Εκκαθάριση καταχώρισης DNS',
+  'lumen.adminCaches.flushFailure':
+    'Δεν ήταν δυνατή η εκκαθάριση αυτής της κρυφής μνήμης.',
+  'lumen.adminCaches.imageCaches': 'Κρυφές μνήμες εικόνων',
+  'lumen.adminCaches.imageDescription':
+    'Οι προσωρινά αποθηκευμένες εικόνες διατηρούνται στον χώρο αποθήκευσης της εφαρμογής SeerrNG.',
+  'lumen.adminCaches.loading': 'Φόρτωση προσωρινής μνήμης συστήματος…',
+  'lumen.adminCaches.metric.size': 'Μέγεθος',
+  'lumen.adminCaches.metric.cacheMaxEntries': 'Μέγιστος αριθμός καταχωρίσεων',
+  'lumen.adminCaches.noApiCaches': 'Δεν υπάρχουν προσωρινές μνήμες API.',
+  'lumen.adminCaches.noDnsEntries':
+    'Δεν υπάρχουν καταχωρίσεις στην προσωρινή μνήμη DNS.',
+  'lumen.adminCaches.refresh': 'Ανανέωση',
+  'lumen.adminCaches.scheduledJobs': 'Προγραμματισμένες εργασίες',
+  'lumen.adminCaches.systemCaches': 'προσωρινές μνήμες συστήματος',
+  'lumen.adminCaches.title': 'Προσωρινές μνήμες συστήματος',
+  'lumen.adminCaches.tmdbImages': 'Εικόνες TMDB',
+  'lumen.adminCategories.adultEnabledNote':
+    'Η εξερεύνηση περιεχομένου ενηλίκων απαιτεί ρυθμισμένη υπηρεσία Whisparr v3 και το αντίστοιχο δικαίωμα στον λογαριασμό. Οι λογαριασμοί με περιορισμούς δεν έχουν πρόσβαση.',
+  'lumen.adminCategories.ageGateConfirmFailure':
+    'Ο διακομιστής δεν επιβεβαίωσε την αποθήκευση των ρυθμίσεων ελέγχου ηλικίας.',
+  'lumen.adminCategories.ageGateSaveFailure':
+    'Δεν ήταν δυνατή η αποθήκευση των ρυθμίσεων ελέγχου ηλικίας.',
+  'lumen.adminCategories.ageGateSaved':
+    'Οι ρυθμίσεις ελέγχου ηλικίας αποθηκεύτηκαν.',
+  'lumen.adminCategories.backToAccount': 'Διαχείριση',
+  'lumen.adminCategories.categoriesWhat': 'κατηγορίες πολυμέσων',
+  'lumen.adminCategories.confirmFailure':
+    'Ο διακομιστής δεν επιβεβαίωσε την αποθήκευση των κατηγοριών.',
+  'lumen.adminCategories.defaultCategoriesSaved':
+    'Οι προεπιλεγμένες κατηγορίες αποθηκεύτηκαν.',
+  'lumen.adminCategories.defaultUserCategories':
+    'Προεπιλεγμένες κατηγορίες χρηστών',
+  'lumen.adminCategories.defaultsDescription':
+    'Οι επιλογές αυτές ισχύουν για τους λογαριασμούς που χρησιμοποιούν τις προεπιλογές. Οι περιορισμοί κατηγοριών που ισχύουν για ολόκληρη την εγκατάσταση εξακολουθούν να εφαρμόζονται.',
+  'lumen.adminCategories.loading': 'Φόρτωση κατηγοριών πολυμέσων…',
+  'lumen.adminCategories.saveAgeGate': 'Αποθήκευση ελέγχου ηλικίας',
+  'lumen.adminCategories.saveCategories': 'Αποθήκευση κατηγοριών',
+  'lumen.adminCategories.saveDefaultCategories':
+    'Αποθήκευση προεπιλεγμένων κατηγοριών',
+  'lumen.adminCategories.unavailable':
+    'Οι ρυθμίσεις κατηγοριών δεν είναι διαθέσιμες.',
+  'lumen.adminConnectionHosts.add': 'Προσθήκη κεντρικού υπολογιστή',
+  'lumen.adminConnectionHosts.backToAccount': 'Διαχείριση',
+  'lumen.adminConnectionHosts.description':
+    'Αποθηκεύστε ονόματα κεντρικών υπολογιστών ή διευθύνσεις IP για χρήση στις ρυθμίσεις υπηρεσιών. Η χρήση μιας αποθηκευμένης διεύθυνσης αλλάζει μόνο το όνομα του κεντρικού υπολογιστή ή τη διεύθυνση IP, χωρίς να αλλάζει το σχήμα ή τη θύρα. Δεν γίνεται έλεγχος ούτε σύνδεση με τον κεντρικό υπολογιστή.',
+  'lumen.adminConnectionHosts.discard': 'Απόρριψη αλλαγών',
+  'lumen.adminConnectionHosts.duplicateName':
+    'Τα ονόματα των αποθηκευμένων κεντρικών υπολογιστών πρέπει να είναι μοναδικά.',
+  'lumen.adminConnectionHosts.empty':
+    'Δεν υπάρχουν αποθηκευμένοι κεντρικοί υπολογιστές σύνδεσης.',
+  'lumen.adminConnectionHosts.hostname': 'Όνομα κεντρικού υπολογιστή',
+  'lumen.adminConnectionHosts.invalidAddress':
+    'Εισαγάγετε ένα έγκυρο αποθηκευμένο όνομα κεντρικού υπολογιστή ή μια έγκυρη αποθηκευμένη διεύθυνση IP.',
+  'lumen.adminConnectionHosts.invalidHost':
+    'Εισαγάγετε ένα όνομα για την καταχώριση έως 64 χαρακτήρες και ένα όνομα κεντρικού υπολογιστή ή μια διεύθυνση IP χωρίς σχήμα ή θύρα.',
+  'lumen.adminConnectionHosts.invalidPayload':
+    'Οι αποθηκευμένες καταχωρίσεις κεντρικών υπολογιστών δεν είναι έγκυρες.',
+  'lumen.adminConnectionHosts.loadFailureTitle':
+    'Δεν ήταν δυνατή η φόρτωση των κεντρικών υπολογιστών σύνδεσης',
+  'lumen.adminConnectionHosts.loading':
+    'Φόρτωση κεντρικών υπολογιστών σύνδεσης…',
+  'lumen.adminConnectionHosts.maximumHosts':
+    'Μπορείτε να αποθηκεύσετε έως 16 κεντρικούς υπολογιστές σύνδεσης.',
+  'lumen.adminConnectionHosts.name': 'Όνομα',
+  'lumen.adminConnectionHosts.portIncluded':
+    'Τα αποθηκευμένα ονόματα κεντρικών υπολογιστών δεν επιτρέπεται να περιλαμβάνουν θύρα.',
+  'lumen.adminConnectionHosts.remove': 'Αφαίρεση διακομιστή',
+  'lumen.adminConnectionHosts.removeHost': 'Αφαίρεση διακομιστή {index}',
+  'lumen.adminConnectionHosts.requiredFields':
+    'Κάθε αποθηκευμένος διακομιστής χρειάζεται όνομα και όνομα κεντρικού υπολογιστή.',
+  'lumen.adminConnectionHosts.retry': 'Δοκιμάστε ξανά',
+  'lumen.adminConnectionHosts.save': 'Αποθήκευση αλλαγών',
+  'lumen.adminConnectionHosts.saveFailure':
+    'Δεν ήταν δυνατή η αποθήκευση των διακομιστών σύνδεσης.',
+  'lumen.adminConnectionHosts.confirmFailure':
+    'Δεν ήταν δυνατή η επιβεβαίωση των αποθηκευμένων διακομιστών σύνδεσης.',
+  'lumen.adminConnectionHosts.saved': 'Οι διακομιστές σύνδεσης αποθηκεύτηκαν.',
+  'lumen.adminConnectionHosts.sectionTitle': 'Αποθηκευμένοι διακομιστές',
+  'lumen.adminConnectionHosts.title': 'Διακομιστές σύνδεσης',
+  'lumen.adminConnectionHosts.what': 'διακομιστές σύνδεσης',
+  'lumen.adminDiscovery.back': 'Διαχείριση',
+  'lumen.adminDiscovery.clear': 'Εκκαθάριση διαπιστευτηρίων: {provider}',
+  'lumen.adminDiscovery.configured': 'Έχει ρυθμιστεί',
+  'lumen.adminDiscovery.credentials': 'διαπιστευτήρια εξερεύνησης',
+  'lumen.adminDiscovery.field.apiKey': 'Κλειδί API',
+  'lumen.adminDiscovery.field.clientId': 'Αναγνωριστικό πελάτη',
+  'lumen.adminDiscovery.field.clientSecret': 'Μυστικό πελάτη',
+  'lumen.adminDiscovery.forbidden':
+    'Δεν έχετε δικαίωμα να αλλάξετε τα διαπιστευτήρια των ενσωματώσεων.',
+  'lumen.adminDiscovery.help':
+    'Εισαγάγετε νέα διαπιστευτήρια ή χρησιμοποιήστε την «Εκκαθάριση» για να αφαιρέσετε τα αποθηκευμένα διαπιστευτήρια ενός παρόχου. Επιλέξτε «Αποθήκευση» για να εφαρμοστούν οι αλλαγές.',
+  'lumen.adminDiscovery.loading': 'Φόρτωση διαπιστευτηρίων εξερεύνησης…',
+  'lumen.adminDiscovery.provider.anilist': 'AniList',
+  'lumen.adminDiscovery.provider.mdblist': 'MDBList',
+  'lumen.adminDiscovery.provider.simkl': 'Simkl',
+  'lumen.adminDiscovery.provider.trakt': 'Trakt',
+  'lumen.adminDiscovery.save': 'Αποθήκευση διαπιστευτηρίων εξερεύνησης',
+  'lumen.adminDiscovery.confirmFailure':
+    'Δεν ήταν δυνατή η επιβεβαίωση των αποθηκευμένων διαπιστευτηρίων εξερεύνησης. Δοκιμάστε ξανά.',
+  'lumen.adminDiscovery.saveFailure':
+    'Δεν ήταν δυνατή η αποθήκευση των διαπιστευτηρίων εξερεύνησης. Δοκιμάστε ξανά.',
+  'lumen.adminDiscovery.saved': 'Τα διαπιστευτήρια εξερεύνησης αποθηκεύτηκαν.',
+  'lumen.adminDiscovery.saving': 'Αποθήκευση…',
+  'lumen.adminDiscovery.title': 'Ενσωματώσεις εξερεύνησης',
+  'lumen.adminDiscovery.unconfigured': 'Δεν έχει ρυθμιστεί',
+  'lumen.adminDownloadClients.addDownload': 'Προσθήκη προγράμματος λήψης',
+  'lumen.adminDownloadClients.addTorrent': 'Προσθήκη προγράμματος Torrent',
+  'lumen.adminDownloadClients.addUsenet': 'Προσθήκη προγράμματος Usenet',
+  'lumen.adminDownloadClients.apiKey': 'Κλειδί API',
+  'lumen.adminDownloadClients.apiToken': 'Διακριτικό API',
+  'lumen.adminDownloadClients.clientType': 'Τύπος προγράμματος',
+  'lumen.adminDownloadClients.discardChanges': 'Απόρριψη αλλαγών',
+  'lumen.adminDownloadClients.hostname': 'Όνομα κεντρικού υπολογιστή',
+  'lumen.adminDownloadClients.lastCheckFailed': 'Ο τελευταίος έλεγχος απέτυχε.',
+  'lumen.adminDownloadClients.lastCheckPassed':
+    'Ο τελευταίος έλεγχος ολοκληρώθηκε με επιτυχία.',
+  'lumen.adminDownloadClients.loadFailureTitle':
+    'Δεν ήταν δυνατή η φόρτωση των ρυθμίσεων του προγράμματος λήψης',
+  'lumen.adminDownloadClients.loading': 'Φόρτωση ρυθμίσεων προγράμματος λήψης…',
+  'lumen.adminDownloadClients.name': 'Όνομα',
+  'lumen.adminDownloadClients.newClient': 'Νέο πρόγραμμα λήψης',
+  'lumen.adminDownloadClients.noClients':
+    'Δεν έχουν ρυθμιστεί προγράμματα λήψης.',
+  'lumen.adminDownloadClients.pageTitle': 'Ρυθμίσεις προγραμμάτων λήψης',
+  'lumen.adminDownloadClients.password': 'Κωδικός πρόσβασης',
+  'lumen.adminDownloadClients.port': 'Θύρα',
+  'lumen.adminDownloadClients.profile.both': 'Usenet και torrent',
+  'lumen.adminDownloadClients.profile.torrent': 'Torrent',
+  'lumen.adminDownloadClients.profile.usenet': 'Usenet',
+  'lumen.adminDownloadClients.readLiveProgress':
+    'Παρακολούθηση προόδου σε πραγματικό χρόνο',
+  'lumen.adminDownloadClients.refreshInterval':
+    'Διάστημα ανανέωσης (δευτερόλεπτα)',
+  'lumen.adminDownloadClients.removeClient': 'Αφαίρεση προγράμματος',
+  'lumen.adminDownloadClients.removeSavedCredential':
+    'Αφαίρεση αποθηκευμένου διαπιστευτηρίου',
+  'lumen.adminDownloadClients.saveChanges': 'Αποθήκευση αλλαγών',
+  'lumen.adminDownloadClients.saveFailure':
+    'Δεν ήταν δυνατή η ενημέρωση των ρυθμίσεων του προγράμματος λήψης.',
+  'lumen.adminDownloadClients.confirmFailure':
+    'Δεν ήταν δυνατή η επιβεβαίωση των αποθηκευμένων ρυθμίσεων του προγράμματος λήψης.',
+  'lumen.adminDownloadClients.savedCredential': 'Αποθηκευμένο διαπιστευτήριο',
+  'lumen.adminDownloadClients.sectionTitle':
+    'Πρόοδος λήψεων σε πραγματικό χρόνο',
+  'lumen.adminDownloadClients.settingsSaved':
+    'Οι ρυθμίσεις του προγράμματος λήψης αποθηκεύτηκαν.',
+  'lumen.adminDownloadClients.setupProfile': 'Προφίλ ρύθμισης λήψεων',
+  'lumen.adminDownloadClients.testClient': 'Δοκιμή σύνδεσης',
+  'lumen.adminDownloadClients.testConnected':
+    'Η σύνδεση με το {client} ήταν επιτυχής.',
+  'lumen.adminDownloadClients.testConnectedVersion':
+    'Η σύνδεση με το {client} ({version}) ήταν επιτυχής.',
+  'lumen.adminDownloadClients.urlBase': 'Βάση URL',
+  'lumen.adminDownloadClients.useHttps': 'Χρήση HTTPS',
+  'lumen.adminDownloadClients.username': 'Όνομα χρήστη',
+  'lumen.adminGeneral.apiKey.confirmBody':
+    'Το τρέχον κλειδί παύει να ισχύει αμέσως. Ενημερώστε όσες διασυνδέσεις το χρησιμοποιούν.',
+  'lumen.adminGeneral.apiKey.confirmFailure':
+    'Δεν ήταν δυνατή η επιβεβαίωση του νέου κλειδιού API.',
+  'lumen.adminGeneral.apiKey.confirmTitle':
+    'Να δημιουργηθεί νέο κλειδί API για την εφαρμογή;',
+  'lumen.adminGeneral.apiKey.copied':
+    'Το κλειδί API της εφαρμογής αντιγράφηκε.',
+  'lumen.adminGeneral.apiKey.copy': 'Αντιγραφή κλειδιού',
+  'lumen.adminGeneral.apiKey.copyFallback':
+    'Εμφανίστε το κλειδί για να το αντιγράψετε χειροκίνητα.',
+  'lumen.adminGeneral.apiKey.hide': 'Απόκρυψη κλειδιού',
+  'lumen.adminGeneral.apiKey.keepCurrent': 'Διατήρηση τρέχοντος κλειδιού',
+  'lumen.adminGeneral.apiKey.label': 'Κλειδί API',
+  'lumen.adminGeneral.apiKey.regenerate': 'Δημιουργία νέου κλειδιού',
+  'lumen.adminGeneral.apiKey.regenerateFailure':
+    'Δεν ήταν δυνατή η δημιουργία νέου κλειδιού API.',
+  'lumen.adminGeneral.apiKey.regenerated':
+    'Δημιουργήθηκε νέο κλειδί API για την εφαρμογή.',
+  'lumen.adminGeneral.apiKey.reveal': 'Εμφάνιση κλειδιού',
+  'lumen.adminGeneral.apiKey.title': 'Κλειδί API εφαρμογής',
+  'lumen.adminGeneral.application': 'Εφαρμογή',
+  'lumen.adminGeneral.applicationSettings': 'ρυθμίσεις εφαρμογής',
+  'lumen.adminGeneral.applicationUrlHelp':
+    'Δημόσια διεύθυνση που χρησιμοποιείται στους συνδέσμους που στέλνει το SeerrNG.',
+  'lumen.adminGeneral.availabilityDistinguish':
+    'Επισήμανση κοινόχρηστης διαθεσιμότητας',
+  'lumen.adminGeneral.availabilityHide': 'Απόκρυψη κοινόχρηστης διαθεσιμότητας',
+  'lumen.adminGeneral.availabilityShow': 'Εμφάνιση διαθεσιμότητας σε όλους',
+  'lumen.adminGeneral.backToAccount': 'Διαχείριση',
+  'lumen.adminGeneral.bundledLumen': 'Ενσωματωμένο Lumen',
+  'lumen.adminGeneral.companionUrl': 'URL συνοδευτικής εφαρμογής Lumen',
+  'lumen.adminGeneral.confirmFailure':
+    'Δεν ήταν δυνατή η επιβεβαίωση των αποθηκευμένων ρυθμίσεων της εφαρμογής.',
+  'lumen.adminGeneral.defaultInterface': 'Προεπιλεγμένη διεπαφή',
+  'lumen.adminGeneral.downloadMappings.confirmFailure':
+    'Δεν ήταν δυνατή η επιβεβαίωση των αποθηκευμένων αντιστοιχίσεων διαδρομών.',
+  'lumen.adminGeneral.downloadMappings.field':
+    'Αντιστοιχίσεις διαδρομών βιβλιοθήκης',
+  'lumen.adminGeneral.downloadMappings.help':
+    'Εισαγάγετε έναν πίνακα JSON. Κάθε αντιστοίχιση περιλαμβάνει τα serviceType, remoteRoot και localRoot, καθώς και προαιρετικά το serviceId. Ορίστε ως ρίζες συγκεκριμένους φακέλους βιβλιοθήκης. Το SeerrNG διαθέτει μόνο αρχεία των οποίων η τελική διαδρομή βρίσκεται μέσα σε μία από τις αντιστοιχισμένες ρίζες.',
+  'lumen.adminGeneral.downloadMappings.jsonError':
+    'Εισαγάγετε έναν πίνακα JSON με έως 100 αντιστοιχίσεις διαδρομών.',
+  'lumen.adminGeneral.downloadMappings.saveButton':
+    'Αποθήκευση αντιστοιχίσεων διαδρομών βιβλιοθήκης',
+  'lumen.adminGeneral.downloadMappings.saveFailure':
+    'Δεν ήταν δυνατή η αποθήκευση των αντιστοιχίσεων διαδρομών βιβλιοθήκης.',
+  'lumen.adminGeneral.downloadMappings.saved':
+    'Οι αντιστοιχίσεις διαδρομών βιβλιοθήκης αποθηκεύτηκαν.',
+  'lumen.adminGeneral.downloadMappings.title': 'Λήψη αντιγράφων',
+  'lumen.adminGeneral.field.applicationTitle': 'Τίτλος εφαρμογής',
+  'lumen.adminGeneral.field.applicationUrl': 'URL εφαρμογής',
+  'lumen.adminGeneral.field.youtubeUrl': 'URL τρέιλερ στο YouTube',
+  'lumen.adminGeneral.fullSeerr': 'Πλήρες SeerrNG',
+  'lumen.adminGeneral.help.cacheImages':
+    'Προβάλλετε τις υποστηριζόμενες εικόνες μέσω του διακομιστή SeerrNG και αποθηκεύετέ τις στην προσωρινή μνήμη του.',
+  'lumen.adminGeneral.help.enforceDefaultFrontend':
+    'Χρησιμοποιήστε την προεπιλογή της εγκατάστασης, ακόμη κι αν το πρόγραμμα περιήγησης έχει αποθηκεύσει διαφορετική επιλογή.',
+  'lumen.adminGeneral.help.jellyfinQuickConnectOnly':
+    'Χρησιμοποιήστε το Quick Connect για σύνδεση στο Jellyfin και απενεργοποιήστε τη σύνδεση με κωδικό πρόσβασης Jellyfin ή μέσω πρόσθετου.',
+  'lumen.adminGeneral.help.localLogin':
+    'Επιτρέψτε στους χρήστες να συνδέονται με τη διεύθυνση email και τον κωδικό πρόσβασής τους στο SeerrNG.',
+  'lumen.adminGeneral.help.lockLumenForNonAdmins':
+    'Ανακατευθύνετε τους μη συνδεδεμένους επισκέπτες και τους χρήστες που δεν είναι διαχειριστές από τις κλασικές σελίδες του SeerrNG στο ενσωματωμένο Lumen και αποκρύψτε τους συνδέσμους προς το SeerrNG στη σελίδα σύνδεσης.',
+  'lumen.adminGeneral.help.mediaServerLogin':
+    'Επιτρέψτε στους χρήστες να συνδέονται με τον συνδεδεμένο λογαριασμό τους στον διακομιστή πολυμέσων.',
+  'lumen.adminGeneral.help.newPlexLogin':
+    'Επιτρέψτε στους χρήστες του διακομιστή πολυμέσων που πληρούν τις προϋποθέσεις να συνδέονται χωρίς να έχει προηγηθεί εισαγωγή των λογαριασμών τους.',
+  'lumen.adminGeneral.help.versionCheck':
+    'Ελέγχετε αυτόματα στο GitHub αν υπάρχουν νέες εκδόσεις.',
+  'lumen.adminGeneral.keepSignIn':
+    'Διατηρήστε ενεργή τουλάχιστον μία μέθοδο σύνδεσης.',
+  'lumen.adminGeneral.loadFailure':
+    'Δεν ήταν δυνατή η φόρτωση των ρυθμίσεων της εφαρμογής.',
+  'lumen.adminGeneral.loading': 'Φόρτωση ρυθμίσεων εφαρμογής…',
+  'lumen.adminGeneral.mediaCategories': 'Κατηγορίες πολυμέσων',
+  'lumen.adminGeneral.mediaServerPasswordNeeded':
+    'Οι χρήστες που συνδέονται μέσω του διακομιστή πολυμέσων χρειάζονται κωδικό πρόσβασης SeerrNG για να συνδεθούν.',
+  'lumen.adminGeneral.otherAvailability': 'Διαθεσιμότητα για άλλους χρήστες',
+  'lumen.adminGeneral.otherAvailabilityHelp':
+    'Επιλέξτε πώς εμφανίζεται η διαθεσιμότητα όταν ο χρήστης που τη βλέπει δεν έχει εγκεκριμένο ή ολοκληρωμένο αίτημα για το συγκεκριμένο αντίγραφο.',
+  'lumen.adminGeneral.permissions.adminWarning':
+    'Αυτή η προεπιλογή παρέχει πλήρη δικαιώματα διαχειριστή.',
+  'lumen.adminGeneral.permissions.confirmBody':
+    'Οι νέοι λογαριασμοί που χρησιμοποιούν τις προεπιλογές της εγκατάστασης θα λάβουν αυτά τα δικαιώματα.',
+  'lumen.adminGeneral.permissions.confirmFailure':
+    'Δεν ήταν δυνατή η επιβεβαίωση των αποθηκευμένων προεπιλεγμένων δικαιωμάτων.',
+  'lumen.adminGeneral.permissions.confirmTitle':
+    'Να αποθηκευτούν τα προεπιλεγμένα δικαιώματα;',
+  'lumen.adminGeneral.permissions.edit':
+    'Επεξεργασία προεπιλεγμένων δικαιωμάτων',
+  'lumen.adminGeneral.permissions.goBack': 'Επιστροφή',
+  'lumen.adminGeneral.permissions.group': 'Προεπιλεγμένα δικαιώματα',
+  'lumen.adminGeneral.permissions.help':
+    'Το SeerrNG εκχωρεί αυτά τα δικαιώματα στους νέους λογαριασμούς που χρησιμοποιούν τις προεπιλογές της εγκατάστασης.',
+  'lumen.adminGeneral.permissions.save':
+    'Αποθήκευση προεπιλεγμένων δικαιωμάτων',
+  'lumen.adminGeneral.permissions.saveFailure':
+    'Δεν ήταν δυνατή η αποθήκευση των προεπιλεγμένων δικαιωμάτων.',
+  'lumen.adminGeneral.permissions.saved':
+    'Τα προεπιλεγμένα δικαιώματα αποθηκεύτηκαν.',
+  'lumen.adminGeneral.permissions.title': 'Προεπιλεγμένα δικαιώματα χρηστών',
+  'lumen.adminGeneral.quotas.categoriesLink':
+    'Προεπιλεγμένες κατηγορίες χρηστών',
+  'lumen.adminGeneral.quotas.category.adult': 'Ενηλίκων',
+  'lumen.adminGeneral.quotas.category.book': 'Βιβλία',
+  'lumen.adminGeneral.quotas.category.comic': 'Κόμικς',
+  'lumen.adminGeneral.quotas.category.magazine': 'Περιοδικά',
+  'lumen.adminGeneral.quotas.category.movie': 'Ταινίες',
+  'lumen.adminGeneral.quotas.category.music': 'Μουσική',
+  'lumen.adminGeneral.quotas.category.software': 'Λογισμικό',
+  'lumen.adminGeneral.quotas.category.tv': 'Σειρές',
+  'lumen.adminGeneral.quotas.categoryLabel': 'Τύπος πολυμέσων για το όριο',
+  'lumen.adminGeneral.quotas.confirmFailure':
+    'Δεν ήταν δυνατή η επιβεβαίωση του αποθηκευμένου προεπιλεγμένου ορίου.',
+  'lumen.adminGeneral.quotas.help':
+    'Τα προεπιλεγμένα όρια ισχύουν για λογαριασμούς χωρίς εξατομικευμένο όριο. Αν το όριο αιτημάτων είναι 0, επιτρέπονται απεριόριστα αιτήματα. Αν το όριο είναι μεγαλύτερο από 0 και η περίοδος είναι 0 ημέρες, συνυπολογίζονται όλα τα αιτήματα, ανεξάρτητα από το πότε υποβλήθηκαν.',
+  'lumen.adminGeneral.quotas.permissionsLink':
+    'Προεπιλεγμένα δικαιώματα χρηστών',
+  'lumen.adminGeneral.quotas.quotaDays': 'Περίοδος ορίου (ημέρες)',
+  'lumen.adminGeneral.quotas.quotaLimit': 'Όριο αιτημάτων',
+  'lumen.adminGeneral.quotas.save': 'Αποθήκευση προεπιλεγμένου ορίου',
+  'lumen.adminGeneral.quotas.saveFailure':
+    'Δεν ήταν δυνατή η αποθήκευση του προεπιλεγμένου ορίου.',
+  'lumen.adminGeneral.quotas.saved':
+    'Το προεπιλεγμένο όριο αιτημάτων αποθηκεύτηκε.',
+  'lumen.adminGeneral.quotas.title': 'Προεπιλεγμένα όρια αιτημάτων',
+  'lumen.adminGeneral.requestDefaults.title': 'Προεπιλογές αιτημάτων',
+  'lumen.adminGeneral.requestSettings.confirmFailure':
+    'Δεν ήταν δυνατή η επιβεβαίωση των αποθηκευμένων ρυθμίσεων αιτημάτων.',
+  'lumen.adminGeneral.requestSettings.enableSpecialEpisodes':
+    'Να επιτρέπονται αιτήματα για ειδικά επεισόδια',
+  'lumen.adminGeneral.requestSettings.enableSpecialEpisodesHelp':
+    'Τα ειδικά επεισόδια περιλαμβάνονται στις επιλογές όταν οι χρήστες διαλέγουν σεζόν για το αίτημά τους.',
+  'lumen.adminGeneral.requestSettings.loading':
+    'Φόρτωση ρυθμίσεων αιτημάτων της εγκατάστασης…',
+  'lumen.adminGeneral.requestSettings.partialRequestsEnabled':
+    'Να επιτρέπονται αιτήματα για μεμονωμένες σεζόν',
+  'lumen.adminGeneral.requestSettings.partialRequestsEnabledHelp':
+    'Οι χρήστες μπορούν να ζητούν μεμονωμένες σεζόν μιας σειράς.',
+  'lumen.adminGeneral.requestSettings.saveButton':
+    'Αποθήκευση ρυθμίσεων αιτημάτων εγκατάστασης',
+  'lumen.adminGeneral.requestSettings.saveFailure':
+    'Δεν ήταν δυνατή η αποθήκευση των ρυθμίσεων αιτημάτων της εγκατάστασης. Δοκιμάστε ξανά.',
+  'lumen.adminGeneral.requestSettings.saved':
+    'Οι ρυθμίσεις αιτημάτων της εγκατάστασης αποθηκεύτηκαν.',
+  'lumen.adminGeneral.requestSettings.what': 'ρυθμίσεις αιτημάτων',
+  'lumen.adminGeneral.requestSettings.title':
+    'Ρυθμίσεις αιτημάτων εγκατάστασης',
+  'lumen.adminGeneral.requestSettings.trackEpisodeAvailability':
+    'Παρακολούθηση διαθεσιμότητας ανά επεισόδιο',
+  'lumen.adminGeneral.requestSettings.trackEpisodeAvailabilityHelp':
+    'Καταγράφει τα αρχεία επεισοδίων κατά τις σαρώσεις σε Sonarr, Plex, Jellyfin και Emby. Η παρακολούθηση στο Sonarr απαιτεί το TheTVDB. Βεβαιωθείτε ότι η αρίθμηση επεισοδίων σε κάθε βιβλιοθήκη σειρών συμφωνεί με την αρίθμηση του παρόχου μεταδεδομένων της.',
+  'lumen.adminGeneral.saveButton': 'Αποθήκευση ρυθμίσεων εφαρμογής',
+  'lumen.adminGeneral.saveFailure':
+    'Δεν ήταν δυνατή η αποθήκευση των ρυθμίσεων της εφαρμογής.',
+  'lumen.adminGeneral.saved': 'Οι ρυθμίσεις της εφαρμογής αποθηκεύτηκαν.',
+  'lumen.adminGeneral.spotify.clientIdHelp':
+    'Δημιουργήστε μια εφαρμογή στον πίνακα προγραμματιστών του Spotify και αντιγράψτε το αναγνωριστικό πελάτη της.',
+  'lumen.adminGeneral.spotify.clientSecretHelp':
+    'Το μυστικό κλειδί πελάτη του Spotify αποθηκεύεται στο SeerrNG και δεν εμφανίζεται ποτέ ολόκληρο μετά την αποθήκευση.',
+  'lumen.adminGeneral.spotify.confirmFailure':
+    'Δεν ήταν δυνατή η επιβεβαίωση των αποθηκευμένων διαπιστευτηρίων Spotify.',
+  'lumen.adminGeneral.spotify.removeSecret':
+    'Αφαίρεση αποθηκευμένου μυστικού κλειδιού Spotify',
+  'lumen.adminGeneral.spotify.saveButton': 'Αποθήκευση διαπιστευτηρίων Spotify',
+  'lumen.adminGeneral.spotify.saveFailure':
+    'Δεν ήταν δυνατή η αποθήκευση των διαπιστευτηρίων Spotify.',
+  'lumen.adminGeneral.spotify.saved':
+    'Τα διαπιστευτήρια Spotify αποθηκεύτηκαν.',
+  'lumen.adminGeneral.spotify.secretSaved':
+    'Υπάρχει αποθηκευμένο μυστικό κλειδί. Αφήστε το πεδίο κενό για να το διατηρήσετε.',
+  'lumen.adminGeneral.spotify.title': 'Εισαγωγή λιστών αναπαραγωγής Spotify',
+  'lumen.adminGeneral.standaloneLumen': 'Αυτόνομο Lumen',
+  'lumen.adminGeneral.switch.cacheImages': 'Προσωρινή αποθήκευση εικόνων',
+  'lumen.adminGeneral.switch.enforceDefaultFrontend':
+    'Υποχρεωτική χρήση της προεπιλεγμένης διεπαφής',
+  'lumen.adminGeneral.switch.jellyfinQuickConnectOnly':
+    'Υποχρεωτική χρήση του Jellyfin Quick Connect',
+  'lumen.adminGeneral.switch.localLogin': 'Τοπική σύνδεση',
+  'lumen.adminGeneral.switch.lockLumenForNonAdmins':
+    'Περιορισμός μη διαχειριστών στο Lumen',
+  'lumen.adminGeneral.switch.mediaServerLogin':
+    'Σύνδεση μέσω διακομιστή πολυμέσων',
+  'lumen.adminGeneral.switch.newPlexLogin':
+    'Να επιτρέπονται νέοι χρήστες του διακομιστή πολυμέσων',
+  'lumen.adminGeneral.switch.versionCheck': 'Έλεγχος έκδοσης',
+  'lumen.adminGeneral.title': 'Γενικές ρυθμίσεις',
+  'lumen.adminGeneral.youtubeUrlHelp':
+    'Προαιρετικό πρόθεμα URL για πρόγραμμα αναπαραγωγής YouTube που φιλοξενείτε εσείς. Το SeerrNG προσθέτει στο τέλος το αναγνωριστικό του βίντεο.',
+  'lumen.adminJobs.backToAccount': 'Διαχείριση',
+  'lumen.adminJobs.cancelEditing': 'Ακύρωση επεξεργασίας',
+  'lumen.adminJobs.cancellationUnavailable': 'Η ακύρωση δεν είναι διαθέσιμη',
+  'lumen.adminJobs.cronSchedule': 'Προγραμματισμός με cron',
+  'lumen.adminJobs.disableSchedule': 'Απενεργοποίηση προγραμματισμού',
+  'lumen.adminJobs.editSchedule': 'Επεξεργασία προγραμματισμού',
+  'lumen.adminJobs.empty': 'Δεν υπάρχουν προγραμματισμένες εργασίες.',
+  'lumen.adminJobs.enableSchedule': 'Ενεργοποίηση προγραμματισμού',
+  'lumen.adminJobs.frequency.atSeconds':
+    'Στο 0ό και στο 45ο δευτερόλεπτο κάθε λεπτού',
+  'lumen.adminJobs.frequency.custom': 'Προσαρμοσμένος προγραμματισμός',
+  'lumen.adminJobs.frequency.daily': 'Καθημερινά στις 01:00',
+  'lumen.adminJobs.frequency.days.few': 'Κάθε {count} ημέρες του μήνα',
+  'lumen.adminJobs.frequency.days.many': 'Κάθε {count} ημέρες του μήνα',
+  'lumen.adminJobs.frequency.days.one': 'Κάθε {count} ημέρα του μήνα',
+  'lumen.adminJobs.frequency.days.other': 'Κάθε {count} ημέρες του μήνα',
+  'lumen.adminJobs.frequency.days.two': 'Κάθε {count} ημέρες του μήνα',
+  'lumen.adminJobs.frequency.hours.few': 'Κάθε {count} ώρες',
+  'lumen.adminJobs.frequency.hours.many': 'Κάθε {count} ώρες',
+  'lumen.adminJobs.frequency.hours.one': 'Κάθε {count} ώρα',
+  'lumen.adminJobs.frequency.hours.other': 'Κάθε {count} ώρες',
+  'lumen.adminJobs.frequency.hours.two': 'Κάθε {count} ώρες',
+  'lumen.adminJobs.frequency.label': 'Συχνότητα',
+  'lumen.adminJobs.frequency.minutes.few': 'Κάθε {count} λεπτά',
+  'lumen.adminJobs.frequency.minutes.many': 'Κάθε {count} λεπτά',
+  'lumen.adminJobs.frequency.minutes.one': 'Κάθε {count} λεπτό',
+  'lumen.adminJobs.frequency.minutes.other': 'Κάθε {count} λεπτά',
+  'lumen.adminJobs.frequency.minutes.two': 'Κάθε {count} λεπτά',
+  'lumen.adminJobs.frequency.seconds.few': 'Κάθε {count} δευτερόλεπτα',
+  'lumen.adminJobs.frequency.seconds.many': 'Κάθε {count} δευτερόλεπτα',
+  'lumen.adminJobs.frequency.seconds.one': 'Κάθε {count} δευτερόλεπτο',
+  'lumen.adminJobs.frequency.seconds.other': 'Κάθε {count} δευτερόλεπτα',
+  'lumen.adminJobs.frequency.seconds.two': 'Κάθε {count} δευτερόλεπτα',
+  'lumen.adminJobs.confirmFailure':
+    'Δεν ήταν δυνατή η επιβεβαίωση του αποθηκευμένου προγραμματισμού. Δοκιμάστε ξανά.',
+  'lumen.adminJobs.goBack': 'Πίσω',
+  'lumen.adminJobs.idle': 'Σε αναμονή',
+  'lumen.adminJobs.loading': 'Φόρτωση προγραμματισμένων εργασιών…',
+  'lumen.adminJobs.nextRun': 'Επόμενη εκτέλεση: {date}',
+  'lumen.adminJobs.refresh': 'Ανανέωση',
+  'lumen.adminJobs.running': 'Σε εκτέλεση',
+  'lumen.adminJobs.saveSchedule': 'Αποθήκευση προγραμματισμού',
+  'lumen.adminJobs.scheduledJobs': 'προγραμματισμένες εργασίες',
+  'lumen.adminJobs.scheduleSaved': 'Ο προγραμματισμός αποθηκεύτηκε.',
+  'lumen.adminJobs.systemCaches': 'Προσωρινές μνήμες συστήματος',
+  'lumen.adminJobs.title': 'Προγραμματισμένες εργασίες',
+  'lumen.adminJobs.updateFailure': 'Δεν ήταν δυνατή η ενημέρωση της εργασίας.',
+  'lumen.adminLogs.backToAccount': 'Διαχείριση',
+  'lumen.adminLogs.copyFailure':
+    'Δεν ήταν δυνατή η αντιγραφή της εγγραφής καταγραφής.',
+  'lumen.adminLogs.level.debug': 'Εντοπισμός σφαλμάτων και άνω',
+  'lumen.adminLogs.level.error': 'Μόνο σφάλματα',
+  'lumen.adminLogs.level.info': 'Πληροφορίες και άνω',
+  'lumen.adminLogs.level.warn': 'Προειδοποιήσεις και σφάλματα',
+  'lumen.adminLogs.liveRefresh': 'Ανανέωση σε πραγματικό χρόνο',
+  'lumen.adminLogs.loading': 'Φόρτωση καταγραφών συστήματος…',
+  'lumen.adminLogs.logLocation':
+    'Μπορείτε επίσης να δείτε αυτές τις καταγραφές απευθείας μέσω του stdout ή στο αρχείο καταγραφής:',
+  'lumen.adminLogs.nextPage': 'Επόμενη σελίδα',
+  'lumen.adminLogs.noResults':
+    'Καμία καταγραφή δεν αντιστοιχεί σε αυτά τα φίλτρα.',
+  'lumen.adminLogs.showAll': 'Εμφάνιση όλων των καταγραφών',
+  'lumen.adminLogs.page': 'Σελίδα {page}',
+  'lumen.adminLogs.pageSize': 'Καταγραφές ανά σελίδα',
+  'lumen.adminLogs.previousPage': 'Προηγούμενη σελίδα',
+  'lumen.adminLogs.refresh': 'Ανανέωση',
+  'lumen.adminLogs.search': 'Αναζήτηση',
+  'lumen.adminLogs.systemLogs': 'καταγραφές συστήματος',
+  'lumen.adminLogs.title': 'Καταγραφές συστήματος',
+  'lumen.adminMediaLibraries.administration': 'Διαχείριση',
+  'lumen.adminMediaLibraries.audiobooks': 'Ηχητικά βιβλία',
+  'lumen.adminMediaLibraries.automatic': 'Αυτόματα',
+  'lumen.adminMediaLibraries.cancelScan': 'Ακύρωση σάρωσης',
+  'lumen.adminMediaLibraries.configureServer':
+    'Ρυθμίστε έναν διακομιστή πολυμέσων για να διαχειριστείτε τις βιβλιοθήκες του.',
+  'lumen.adminMediaLibraries.disableAll': 'Απενεργοποίηση όλων',
+  'lumen.adminMediaLibraries.enableAll': 'Ενεργοποίηση όλων',
+  'lumen.adminMediaLibraries.enableLibrary': 'Ενεργοποίηση: {name}',
+  'lumen.adminMediaLibraries.enabled': 'Ενεργή',
+  'lumen.adminMediaLibraries.episodeOrder': 'Σειρά επεισοδίων',
+  'lumen.adminMediaLibraries.episodeOrderFor':
+    'Σειρά επεισοδίων για τη βιβλιοθήκη {name}',
+  'lumen.adminMediaLibraries.fullScan': 'Πλήρης σάρωση βιβλιοθήκης',
+  'lumen.adminMediaLibraries.libraries': 'βιβλιοθήκες διακομιστή πολυμέσων',
+  'lumen.adminMediaLibraries.libraryType': 'Τύπος βιβλιοθήκης',
+  'lumen.adminMediaLibraries.libraryTypeFor': 'Τύπος βιβλιοθήκης για {name}',
+  'lumen.adminMediaLibraries.loadLibrariesFailure':
+    'Δεν ήταν δυνατή η φόρτωση των βιβλιοθηκών του διακομιστή πολυμέσων',
+  'lumen.adminMediaLibraries.loadSettingsFailure':
+    'Δεν ήταν δυνατή η φόρτωση των ρυθμίσεων του διακομιστή πολυμέσων',
+  'lumen.adminMediaLibraries.loadingLibraries': 'Φόρτωση βιβλιοθηκών…',
+  'lumen.adminMediaLibraries.loadingServer': 'Φόρτωση διακομιστή πολυμέσων…',
+  'lumen.adminMediaLibraries.noLibraries':
+    'Δεν βρέθηκαν βιβλιοθήκες. Ανανεώστε τη λίστα βιβλιοθηκών αφού ρυθμίσετε τον διακομιστή σας.',
+  'lumen.adminMediaLibraries.noScan': 'Δεν εκτελείται σάρωση.',
+  'lumen.adminMediaLibraries.pageTitle': 'Βιβλιοθήκες διακομιστή πολυμέσων',
+  'lumen.adminMediaLibraries.providerLibraries': 'Βιβλιοθήκες {provider}',
+  'lumen.adminMediaLibraries.refreshLibraries': 'Ανανέωση βιβλιοθηκών',
+  'lumen.adminMediaLibraries.scanCancelRequested':
+    'Υποβλήθηκε αίτημα ακύρωσης της σάρωσης.',
+  'lumen.adminMediaLibraries.scanStartRequested':
+    'Υποβλήθηκε αίτημα έναρξης της σάρωσης.',
+  'lumen.adminMediaLibraries.scanStatus': 'κατάσταση σάρωσης',
+  'lumen.adminMediaLibraries.scanStatusFailure':
+    'Δεν ήταν δυνατή η φόρτωση της κατάστασης σάρωσης',
+  'lumen.adminMediaLibraries.scanning':
+    'Σάρωση{library} · {progress} από {total}',
+  'lumen.adminMediaLibraries.settings': 'ρυθμίσεις διακομιστή πολυμέσων',
+  'lumen.adminMediaLibraries.settingsUpdated':
+    'Οι ρυθμίσεις της βιβλιοθήκης ενημερώθηκαν.',
+  'lumen.adminMediaLibraries.confirmFailure':
+    'Δεν ήταν δυνατή η επιβεβαίωση των αποθηκευμένων ρυθμίσεων της βιβλιοθήκης πολυμέσων. Διατηρήστε την τρέχουσα κατάσταση και δοκιμάστε ξανά.',
+  'lumen.adminMediaLibraries.startScan': 'Έναρξη πλήρους σάρωσης',
+  'lumen.adminMediaLibraries.tautulliLoadFailure':
+    'Δεν ήταν δυνατή η φόρτωση των ρυθμίσεων του Tautulli',
+  'lumen.adminMediaLibraries.tautulliSettings': 'Ρυθμίσεις Tautulli',
+  'lumen.adminMediaLibraries.type.book': 'Βιβλία',
+  'lumen.adminMediaLibraries.type.movie': 'Ταινίες',
+  'lumen.adminMediaLibraries.type.music': 'Μουσική',
+  'lumen.adminMediaLibraries.type.show': 'Σειρές',
+  'lumen.adminMediaLibraries.typeUpdated':
+    'Ο τύπος της βιβλιοθήκης ενημερώθηκε.',
+  'lumen.adminNetwork.ackRequired':
+    'Πριν ενεργοποιήσετε τη σύνδεση μέσω HTTP, επιβεβαιώστε ότι γνωρίζετε πως οι συνεδρίες σύνδεσης μέσω HTTP μπορούν να υποκλαπούν.',
+  'lumen.adminNetwork.clearProxyPassword':
+    'Διαγραφή αποθηκευμένου κωδικού διαμεσολαβητή',
+  'lumen.adminNetwork.confirmFailure':
+    'Δεν ήταν δυνατή η επιβεβαίωση των αποθηκευμένων ρυθμίσεων δικτύου.',
+  'lumen.adminNetwork.currentIpRequired':
+    'Συμπεριλάβετε την τρέχουσα διεύθυνση IP της συσκευής σας στα επιτρεπόμενα δίκτυα πριν ενεργοποιήσετε ή αλλάξετε αυτόν τον περιορισμό.',
+  'lumen.adminNetwork.differentHttpsPort':
+    'Η θύρα HTTPS πρέπει να είναι διαφορετική από τη θύρα HTTP.',
+  'lumen.adminNetwork.loadFailure':
+    'Δεν ήταν δυνατή η φόρτωση των ρυθμίσεων δικτύου',
+  'lumen.adminNetwork.loadTransportFailure':
+    'Δεν ήταν δυνατή η φόρτωση της κατάστασης μεταφοράς',
+  'lumen.adminNetwork.loading': 'Φόρτωση ρυθμίσεων δικτύου…',
+  'lumen.adminNetwork.outboundProxy': 'Διαμεσολαβητής εξερχόμενων συνδέσεων',
+  'lumen.adminNetwork.passwordHelp':
+    'Αφήστε το πεδίο κενό για να διατηρήσετε τον αποθηκευμένο κωδικό πρόσβασης.',
+  'lumen.adminNetwork.proxyRequired':
+    'Εισαγάγετε το όνομα κεντρικού υπολογιστή και τη θύρα του διαμεσολαβητή πριν τον ενεργοποιήσετε.',
+  'lumen.adminNetwork.retry': 'Δοκιμάστε ξανά',
+  'lumen.adminNetwork.save': 'Αποθήκευση ρυθμίσεων δικτύου',
+  'lumen.adminNetwork.saved':
+    'Οι ρυθμίσεις δικτύου αποθηκεύτηκαν. Επανεκκινήστε το SeerrNG για να εφαρμοστούν οι αλλαγές που επηρεάζουν την εκκίνηση του διακομιστή.',
+  'lumen.adminNetwork.tlsUnavailable':
+    'Οι επιλογές μεταφοράς δεν είναι διαθέσιμες μέχρι να φορτωθούν οι ρυθμίσεις εκτέλεσης.',
+  'lumen.adminNetwork.whatNetwork': 'ρυθμίσεις δικτύου',
+  'lumen.adminNetwork.whatTransport': 'κατάσταση μεταφοράς',
+  'lumen.adminNotifications.allChannels': 'Όλα τα κανάλια',
+  'lumen.adminNotifications.authentication': 'Έλεγχος ταυτότητας',
+  'lumen.adminNotifications.backToAccount': 'Διαχείριση',
+  'lumen.adminNotifications.channelCredentialsRequired':
+    'Ορίστε τα διαπιστευτήρια και τον προορισμό του καναλιού πριν ενεργοποιήσετε ή δοκιμάσετε τις ειδοποιήσεις.',
+  'lumen.adminNotifications.channels': 'Κανάλια ειδοποιήσεων',
+  'lumen.adminNotifications.clearField': 'Εκκαθάριση: {field}',
+  'lumen.adminNotifications.credentialSaved':
+    'Το διαπιστευτήριο αποθηκεύτηκε. Εισαγάγετε νέο ή διαγράψτε το υπάρχον.',
+  'lumen.adminNotifications.headerName': 'Όνομα κεφαλίδας {number}',
+  'lumen.adminNotifications.headerValue': 'Τιμή κεφαλίδας {number}',
+  'lumen.adminNotifications.loadChannelFailure':
+    'Δεν ήταν δυνατή η φόρτωση των ρυθμίσεων για το κανάλι {channel}.',
+  'lumen.adminNotifications.loadPushoverSoundsFailure':
+    'Δεν ήταν δυνατή η φόρτωση των ήχων του Pushover.',
+  'lumen.adminNotifications.none': 'Κανένα',
+  'lumen.adminNotifications.notificationEvents': 'Συμβάντα ειδοποιήσεων',
+  'lumen.adminNotifications.notificationLocale': 'Γλώσσα ειδοποιήσεων',
+  'lumen.adminNotifications.retry': 'Δοκιμάστε ξανά',
+  'lumen.adminNotifications.saveChannel': 'Αποθήκευση {channel}',
+  'lumen.adminNotifications.savedValue': 'Αποθηκευμένη τιμή',
+  'lumen.adminNotifications.confirmFailure':
+    'Δεν ήταν δυνατή η επιβεβαίωση των αποθηκευμένων ρυθμίσεων ειδοποιήσεων. Δοκιμάστε ξανά.',
+  'lumen.adminNotifications.sendTest': 'Αποστολή δοκιμής μέσω {channel}',
+  'lumen.adminNotifications.testDeliveryWebPush':
+    'Για τη δοκιμαστική αποστολή χρειάζεται πρόγραμμα περιήγησης εγγεγραμμένο στο Web Push για τον λογαριασμό σας.',
+  'lumen.adminNotifications.title': 'Ειδοποιήσεις εγκατάστασης',
+  'lumen.adminNotifications.unknownChannel': 'Άγνωστο κανάλι ειδοποιήσεων.',
+  'lumen.adminNotifications.validJson': 'Εισαγάγετε έγκυρα δεδομένα JSON.',
+  'lumen.adminProwlarr.assignedCount': '{category} · Αναθέσεις: {count}',
+  'lumen.adminProwlarr.availableCategories': 'Διαθέσιμες κατηγορίες Prowlarr',
+  'lumen.adminProwlarr.backToYou': 'Διαχείριση',
+  'lumen.adminProwlarr.categoryIdsLabel':
+    'Αναγνωριστικά κατηγοριών για {category}',
+  'lumen.adminProwlarr.connectionHeading': 'Σύνδεση',
+  'lumen.adminProwlarr.connectionTested':
+    'Η σύνδεση με το Prowlarr δοκιμάστηκε.',
+  'lumen.adminProwlarr.coverageSummary':
+    'Ευρετήρια με δυνατότητα αναζήτησης: {enabled} από {total}.',
+  'lumen.adminProwlarr.disabled': 'Απενεργοποιημένο',
+  'lumen.adminProwlarr.indexer': 'Ευρετήριο {id}',
+  'lumen.adminProwlarr.indexerCount': 'Ευρετήρια: {count}',
+  'lumen.adminProwlarr.invalidSettings':
+    'Ελέγξτε τη θύρα, τα όρια αναζήτησης, τα αναγνωριστικά κατηγοριών και τις αναθέσεις ευρετηρίων.',
+  'lumen.adminProwlarr.loadingIndexers': 'Φόρτωση ευρετηρίων…',
+  'lumen.adminProwlarr.loadingSettings': 'Φόρτωση ρυθμίσεων Prowlarr…',
+  'lumen.adminProwlarr.savedApiKeyPlaceholder': 'Αποθηκευμένο κλειδί',
+  'lumen.adminProwlarr.searchEnabled': 'Αναζήτηση ενεργή',
+  'lumen.adminProwlarr.searchLimitLabel': 'Όριο αναζήτησης για {indexer}',
+  'lumen.adminProwlarr.searchUnavailable': 'Αναζήτηση μη διαθέσιμη',
+  'lumen.adminProwlarr.version': 'Έκδοση {version}.',
+  'lumen.adminReaderDelivery.connected':
+    'Η σύνδεση με {provider} ολοκληρώθηκε. Βρέθηκαν υπάρχοντα ράφια: {count}.',
+  'lumen.adminReaderDelivery.discardChanges': 'Απόρριψη αλλαγών',
+  'lumen.adminReaderDelivery.field.password':
+    'Κωδικός πρόσβασης για {provider}',
+  'lumen.adminReaderDelivery.bookorbitApiKey': 'Κλειδί API του BookOrbit',
+  'lumen.adminReaderDelivery.clearBookorbitApiKey':
+    'Διαγραφή κλειδιού API του BookOrbit',
+  'lumen.adminReaderDelivery.field.url': 'URL για {provider}',
+  'lumen.adminReaderDelivery.field.username': 'Όνομα χρήστη για {provider}',
+  'lumen.adminReaderDelivery.items': 'Στοιχεία',
+  'lumen.adminReaderDelivery.keepShelf': 'Διατήρηση',
+  'lumen.adminReaderDelivery.koboCollection': 'Συλλογή Kobo',
+  'lumen.adminReaderDelivery.koboShelf': 'Ράφι Kobo',
+  'lumen.adminReaderDelivery.koboStatus.disabled': 'Ανενεργό',
+  'lumen.adminReaderDelivery.koboStatus.error': 'Χρειάζεται προσοχή',
+  'lumen.adminReaderDelivery.koboStatus.pending': 'Ενημερώνεται',
+  'lumen.adminReaderDelivery.koboStatus.ready': 'Έτοιμο',
+  'lumen.adminReaderDelivery.komgaReader': 'Εφαρμογή ανάγνωσης κόμικς Komga',
+  'lumen.adminReaderDelivery.loadSettingsFailure':
+    'Δεν ήταν δυνατή η φόρτωση των ρυθμίσεων ανάγνωσης',
+  'lumen.adminReaderDelivery.loadShelvesFailure':
+    'Δεν ήταν δυνατή η φόρτωση των διαχειριζόμενων ραφιών ανάγνωσης',
+  'lumen.adminReaderDelivery.loadingSettings': 'Φόρτωση ρυθμίσεων ανάγνωσης…',
+  'lumen.adminReaderDelivery.loadingShelves': 'Φόρτωση ραφιών…',
+  'lumen.adminReaderDelivery.managedShelves': 'Διαχειριζόμενα ράφια ανάγνωσης',
+  'lumen.adminReaderDelivery.noShelves':
+    'Δεν υπάρχουν διαχειριζόμενα ράφια ανάγνωσης.',
+  'lumen.adminReaderDelivery.opdsCatalog': 'Κατάλογος OPDS ({provider})',
+  'lumen.adminReaderDelivery.pageTitle': 'Αποστολή για ανάγνωση',
+  'lumen.adminReaderDelivery.preferences': 'Προτιμήσεις αποστολής',
+  'lumen.adminReaderDelivery.preferredApp': 'Προτιμώμενη εφαρμογή ανάγνωσης',
+  'lumen.adminReaderDelivery.previewMatches': 'Προεπισκόπηση αντιστοιχίσεων',
+  'lumen.adminReaderDelivery.private': 'Ιδιωτικό',
+  'lumen.adminReaderDelivery.removeSavedCredentials':
+    'Αφαίρεση αποθηκευμένων διαπιστευτηρίων ({provider})',
+  'lumen.adminReaderDelivery.removeShelf': 'Αφαίρεση ραφιού',
+  'lumen.adminReaderDelivery.removeShelfConfirmFailure':
+    'Δεν ήταν δυνατή η επιβεβαίωση της αφαίρεσης του διαχειριζόμενου ραφιού. Αφήστε αυτό το παράθυρο ανοιχτό και δοκιμάστε ξανά.',
+  'lumen.adminReaderDelivery.removeShelfBody':
+    'Το ράφι ανάγνωσης θα αφαιρεθεί. Τα αρχεία της βιβλιοθήκης θα διατηρηθούν.',
+  'lumen.adminReaderDelivery.removeShelfTitle': 'Να αφαιρεθεί το «{name}»;',
+  'lumen.adminReaderDelivery.removeShelfWithKobo':
+    'Το ράφι ανάγνωσης και η συλλογή του στο Kobo θα αφαιρεθούν. Τα αρχεία της βιβλιοθήκης θα διατηρηθούν.',
+  'lumen.adminReaderDelivery.saveFailure':
+    'Δεν ήταν δυνατή η αποθήκευση των ρυθμίσεων ανάγνωσης.',
+  'lumen.adminReaderDelivery.saveSettings': 'Αποθήκευση ρυθμίσεων ανάγνωσης',
+  'lumen.adminReaderDelivery.savedCredential': 'Αποθηκευμένο διαπιστευτήριο',
+  'lumen.adminReaderDelivery.settingsSaved':
+    'Οι ρυθμίσεις ανάγνωσης αποθηκεύτηκαν.',
+  'lumen.adminReaderDelivery.shared': 'Κοινόχρηστο',
+  'lumen.adminReaderDelivery.status.error': 'Χρειάζεται προσοχή',
+  'lumen.adminReaderDelivery.status.pending': 'Ενημερώνεται',
+  'lumen.adminReaderDelivery.status.ready': 'Έτοιμο',
+  'lumen.adminReaderDelivery.testGroupingAccess':
+    'Έλεγχος πρόσβασης στην ομαδοποίηση ({provider})',
+  'lumen.adminReaders.actionFailed':
+    'Δεν ήταν δυνατή η ολοκλήρωση της ενέργειας στην υπηρεσία {service}.',
+  'lumen.adminReaders.apiKey': 'Κλειδί API',
+  'lumen.adminReaders.audiobookLibrary': 'Βιβλιοθήκη ηχητικών βιβλίων',
+  'lumen.adminReaders.basePath': 'Βασική διαδρομή',
+  'lumen.adminReaders.chooseLibrary': 'Επιλέξτε βιβλιοθήκη',
+  'lumen.adminReaders.confirmDisconnect':
+    'Να αποσυνδεθεί η υπηρεσία {service};',
+  'lumen.adminReaders.confirmDisconnectAudiobookshelf':
+    'Να αποσυνδεθεί η υπηρεσία {service}; Θα αφαιρεθούν οι πληροφορίες διαθεσιμότητας και οι σύνδεσμοι αναπαραγωγής που παρέχει αυτή η βιβλιοθήκη.',
+  'lumen.adminReaders.confirmDisconnectButton': 'Επιβεβαίωση αποσύνδεσης',
+  'lumen.adminReaders.connection': 'Σύνδεση με το {service}',
+  'lumen.adminReaders.connectionVerified':
+    'Η σύνδεση με το {service} επαληθεύτηκε.',
+  'lumen.adminReaders.disconnect': 'Αποσύνδεση',
+  'lumen.adminReaders.disconnected': 'Η υπηρεσία {service} αποσυνδέθηκε.',
+  'lumen.adminReaders.enableLibraryScan': 'Ενεργοποίηση σάρωσης βιβλιοθήκης',
+  'lumen.adminReaders.externalUrl': 'Εξωτερικό URL',
+  'lumen.adminReaders.hostname': 'Όνομα κεντρικού υπολογιστή',
+  'lumen.adminReaders.keepConnection': 'Διατήρηση σύνδεσης',
+  'lumen.adminReaders.loadFailed':
+    'Δεν ήταν δυνατή η φόρτωση της σύνδεσης με το {service}.',
+  'lumen.adminReaders.loadFailureTitle':
+    'Δεν ήταν δυνατή η φόρτωση των ρυθμίσεων του {service}',
+  'lumen.adminReaders.loading': 'Φόρτωση ρυθμίσεων του {service}…',
+  'lumen.adminReaders.noCompatibleLibraries':
+    'Δεν βρέθηκαν συμβατές βιβλιοθήκες.',
+  'lumen.adminReaders.port': 'Θύρα',
+  'lumen.adminReaders.saveChanges': 'Αποθήκευση αλλαγών',
+  'lumen.adminReaders.savedKey': 'Αποθηκευμένο κλειδί',
+  'lumen.adminReaders.selectLibraryToScan':
+    'Επιλέξτε τη βιβλιοθήκη ηχητικών βιβλίων που θέλετε να σαρώσετε.',
+  'lumen.adminReaders.serviceName': 'Όνομα υπηρεσίας',
+  'lumen.adminReaders.settingsSaved':
+    'Οι ρυθμίσεις του {service} αποθηκεύτηκαν.',
+  'lumen.adminReaders.testConnection': 'Δοκιμή σύνδεσης',
+  'lumen.adminReaders.testToLoadLibraries':
+    'Δοκιμάστε τη σύνδεση για να φορτωθούν οι βιβλιοθήκες ηχητικών βιβλίων.',
+  'lumen.adminReaders.title': 'Ρυθμίσεις του {service}',
+  'lumen.adminReaders.useHttps': 'Χρήση HTTPS',
+  'lumen.adminRecognition.apiKey': 'Κλειδί API',
+  'lumen.adminRecognition.baseUrl': 'Βασικό URL',
+  'lumen.adminRecognition.discardChanges': 'Απόρριψη αλλαγών',
+  'lumen.adminRecognition.enabled': 'Ενεργοποίηση αιτημάτων μέσω κοινοποίησης',
+  'lumen.adminRecognition.externalConsent':
+    'Να επιτρέπεται η αποστολή μεταφορτωμένων εικόνων σε αυτόν τον πάροχο',
+  'lumen.adminRecognition.loadFailureTitle':
+    'Δεν ήταν δυνατή η φόρτωση των ρυθμίσεων αναγνώρισης',
+  'lumen.adminRecognition.loading': 'Φόρτωση ρυθμίσεων αναγνώρισης…',
+  'lumen.adminRecognition.localOcr':
+    'Ανάγνωση εικόνων με τοπική αναγνώριση κειμένου',
+  'lumen.adminRecognition.maxImage': 'Μέγιστο μέγεθος εικόνας (MiB)',
+  'lumen.adminRecognition.modelId': 'Αναγνωριστικό μοντέλου',
+  'lumen.adminRecognition.ocrAvailable': 'Το Tesseract είναι διαθέσιμο.',
+  'lumen.adminRecognition.ocrUnavailable': 'Το Tesseract δεν είναι διαθέσιμο.',
+  'lumen.adminRecognition.pageTitle': 'Κοινοποίηση και αναγνώριση εικόνων',
+  'lumen.adminRecognition.provider': 'Πάροχος αναγνώρισης εικόνων',
+  'lumen.adminRecognition.provider.off': 'Ανενεργό (μόνο τοπικά)',
+  'lumen.adminRecognition.provider.openai': 'Διακομιστής συμβατός με OpenAI',
+  'lumen.adminRecognition.removeSavedKey':
+    'Αφαίρεση αποθηκευμένου κλειδιού API',
+  'lumen.adminRecognition.saveChanges': 'Αποθήκευση αλλαγών',
+  'lumen.adminRecognition.saveFailure':
+    'Δεν ήταν δυνατή η αποθήκευση των ρυθμίσεων αναγνώρισης.',
+  'lumen.adminRecognition.confirmFailure':
+    'Δεν ήταν δυνατή η επιβεβαίωση των αποθηκευμένων ρυθμίσεων αναγνώρισης.',
+  'lumen.adminRecognition.savedCredential': 'Αποθηκευμένο',
+  'lumen.adminRecognition.sectionTitle': 'Κοινοποίηση για υποβολή αιτήματος',
+  'lumen.adminRecognition.settingsSaved':
+    'Οι ρυθμίσεις αναγνώρισης αποθηκεύτηκαν.',
+  'lumen.adminSettings.adminsOnly': 'Μόνο για διαχειριστές',
+  'lumen.adminSettings.adminsOnlyHelp':
+    'Αυτές οι ρυθμίσεις επηρεάζουν το Lumen για όλους.',
+  'lumen.adminSettings.allowChange': 'Να μπορούν οι χρήστες να το αλλάζουν',
+  'lumen.adminSettings.alwaysOff': 'Πάντα ανενεργό',
+  'lumen.adminSettings.alwaysOn': 'Πάντα ενεργό',
+  'lumen.adminSettings.audiobookshelfAddress': 'Διεύθυνση Audiobookshelf',
+  'lumen.adminSettings.audiobookshelfAddressHelp':
+    'Η διεύθυνση που ανοίγει με την επιλογή «Ακρόαση στο Audiobookshelf»',
+  'lumen.adminSettings.brandingSection': 'Λογότυπο και εικονίδιο καρτέλας',
+  'lumen.adminSettings.checkStorage': 'Επανέλεγχος αποθηκευτικού χώρου',
+  'lumen.adminSettings.composeMiddle': 'δίπλα στο',
+  'lumen.adminSettings.composePrefix': 'Compose: βάλτε το',
+  'lumen.adminSettings.composeSuffix':
+    ', με την ίδια εσοχή. Δεν είναι μεταβλητή περιβάλλοντος.',
+  'lumen.adminSettings.containerIdentity':
+    'Το SeerrNG εκτελείται με UID {uid} και GID {gid}.',
+  'lumen.adminSettings.copied': 'Το lumen-config.json αντιγράφηκε',
+  'lumen.adminSettings.copy': 'Αντιγραφή',
+  'lumen.adminSettings.copyFailed':
+    'Η αντιγραφή απέτυχε. Επιλέξτε το παρακάτω κείμενο.',
+  'lumen.adminSettings.dark': 'Σκούρο',
+  'lumen.adminSettings.defaultsSection': 'Προεπιλογές για όλους',
+  'lumen.adminSettings.device': 'Συσκευή',
+  'lumen.adminSettings.download': 'Λήψη του lumen-config.json',
+  'lumen.adminSettings.draftRetained':
+    'Το πρόχειρό σας παραμένει εδώ όσο κάνετε τον έλεγχο.',
+  'lumen.adminSettings.fileReadFailed':
+    'Δεν ήταν δυνατή η ανάγνωση του αρχείου.',
+  'lumen.adminSettings.followSeerr': 'Ίδιο με το SeerrNG',
+  'lumen.adminSettings.fullSeerrAddress':
+    'Διεύθυνση πλήρους περιβάλλοντος SeerrNG',
+  'lumen.adminSettings.fullSeerrAddressHelp':
+    'Η διεύθυνση που ανοίγει με την επιλογή «Άνοιγμα πλήρους περιβάλλοντος SeerrNG»',
+  'lumen.adminSettings.iconManualHelp': 'PNG ή SVG, π.χ. /branding/icon.png',
+  'lumen.adminSettings.iconUploadCompanion':
+    'Τετράγωνη εικόνα PNG ή SVG: ανεβάστε μια εικόνα ή δώστε μια διεύθυνση όπως /branding/icon.png',
+  'lumen.adminSettings.iconUploadEmbedded':
+    'Τετράγωνη εικόνα PNG, JPEG ή WebP: ανεβάστε μια εικόνα ή δώστε τη διεύθυνσή της',
+  'lumen.adminSettings.imageDraftAdded':
+    'Η εικόνα προστέθηκε στο πρόχειρό σας.',
+  'lumen.adminSettings.imageSaveSuccess':
+    'Το αρχείο {asset} μεταφορτώθηκε και αποθηκεύτηκε για όλους.',
+  'lumen.adminSettings.imageTooLarge': 'Επιλέξτε εικόνα μεγέθους έως 2 MB.',
+  'lumen.adminSettings.import': 'Εισαγωγή του lumen-config.json',
+  'lumen.adminSettings.importLoaded':
+    'Η διαμόρφωση φορτώθηκε στο πρόχειρό σας. Ελέγξτε τη πριν την αποθηκεύσετε.',
+  'lumen.adminSettings.importTooLarge':
+    'Επιλέξτε ένα αρχείο διαμόρφωσης Lumen μεγέθους έως 64 KiB.',
+  'lumen.adminSettings.introApply':
+    'Η αλλαγή θα εμφανιστεί σε κάθε χρήστη την επόμενη φορά που θα ανοίξει το Lumen. Κανείς δεν μπορεί να αλλάξει τις επιλογές «Πάντα ενεργό» και «Πάντα ανενεργό» στη σελίδα «Εσείς». Οι υπόλοιπες επιλογές ορίζουν απλώς την αρχική ρύθμιση για όλους.',
+  'lumen.adminSettings.introReadOnly':
+    'Η αποθήκευση και η μεταφόρτωση απαιτούν χώρο αποθήκευσης με δυνατότητα εγγραφής. Μπορείτε ακόμα να κάνετε λήψη των ρυθμίσεών σας.',
+  'lumen.adminSettings.introReady':
+    'Ορίστε τι θα ισχύει για όλους και μετά επιλέξτε',
+  'lumen.adminSettings.kavitaAddress': 'Διεύθυνση Kavita',
+  'lumen.adminSettings.kavitaAddressHelp':
+    'Ο προορισμός του συνδέσμου «Διαβάστε στο Kavita». Αφήστε το πεδίο κενό για να χρησιμοποιηθεί η διεύθυνση Kavita του SeerrNG',
+  'lumen.adminSettings.light': 'Φωτεινό',
+  'lumen.adminSettings.loadFailed':
+    'Δεν ήταν δυνατή η φόρτωση των τρεχουσών ρυθμίσεων. Η αποθήκευση και η μεταφόρτωση έχουν απενεργοποιηθεί, γιατί θα αντικαθιστούσαν ρυθμίσεις που δεν έχουν φορτωθεί σε αυτή τη σελίδα.',
+  'lumen.adminSettings.loading': 'Φόρτωση τρεχουσών ρυθμίσεων…',
+  'lumen.adminSettings.logo': 'Λογότυπο',
+  'lumen.adminSettings.logoAddress': 'Διεύθυνση λογότυπου',
+  'lumen.adminSettings.logoManualHelp':
+    'Τετράγωνη εικόνα, π.χ. /branding/logo.png (προσαρτήστε έναν φάκελο για τα αρχεία εμφάνισης) ή μια διεύθυνση https',
+  'lumen.adminSettings.logoPreview': 'Προεπισκόπηση λογότυπου',
+  'lumen.adminSettings.logoShape': 'Σχήμα λογότυπου',
+  'lumen.adminSettings.logoShapeHelp':
+    'Ορίζει το πλαίσιο του λογότυπου δίπλα στο όνομα. Η επιλογή «Όπως μεταφορτώθηκε» διατηρεί τη διαφάνεια και το αρχικό πλάτος της εικόνας, χωρίς περικοπή.',
+  'lumen.adminSettings.logoUploadHelp':
+    'Τετράγωνη εικόνα: μεταφορτώστε μια εικόνα ή δώστε μια διεύθυνση όπως /branding/logo.png ή https://…',
+  'lumen.adminSettings.mediaServer': 'Διακομιστής πολυμέσων',
+  'lumen.adminSettings.mediaServerHelp':
+    'Το όνομα που εμφανίζεται σε όλες τις ετικέτες και στο κουμπί σύνδεσης. Το SeerrNG αναφέρει: {server}.',
+  'lumen.adminSettings.mediaServerName': 'Όνομα διακομιστή πολυμέσων',
+  'lumen.adminSettings.mediaServerNameHelp':
+    'Αντικαθιστά παντού το «{product}»: στα «Στο …» και «Παρακολουθήστε στο …», στα φίλτρα και στη σύνδεση. Αφήστε το πεδίο κενό για να διατηρήσετε το υπάρχον όνομα.',
+  'lumen.adminSettings.missingBrandingPrefix':
+    'Μεταφορτώστε το συνοδευτικό αρχείο',
+  'lumen.adminSettings.missingBrandingSuffix':
+    'σε μορφή PNG, JPEG ή WebP πριν από την αποθήκευση.',
+  'lumen.adminSettings.name': 'Όνομα',
+  'lumen.adminSettings.nameHelp':
+    'Εμφανίζεται δίπλα στο λογότυπο και στην καρτέλα του προγράμματος περιήγησης. Αφήστε το πεδίο κενό για να μην εμφανίζεται κείμενο.',
+  'lumen.adminSettings.offCanChange':
+    'Ανενεργό (οι χρήστες μπορούν να το ενεργοποιήσουν)',
+  'lumen.adminSettings.onCanChange':
+    'Ενεργό (οι χρήστες μπορούν να το απενεργοποιήσουν)',
+  'lumen.adminSettings.preview': 'Προεπισκόπηση',
+  'lumen.adminSettings.requestDefaultsLink': 'Προεπιλογές αιτημάτων',
+  'lumen.adminSettings.requestSettingsHelp':
+    'Αυτές οι ρυθμίσεις του διακομιστή SeerrNG ισχύουν για όλους.',
+  'lumen.adminSettings.requestSettingsSummary':
+    'Κανόνες για 4K, αιτήματα για μέρος μιας σειράς και επεισόδια',
+  'lumen.adminSettings.requestSettingsTitle':
+    'Ρυθμίσεις αιτημάτων εγκατάστασης',
+  'lumen.adminSettings.reading': 'Ανάγνωση…',
+  'lumen.adminSettings.saveFailed': 'Αποτυχία αποθήκευσης',
+  'lumen.adminSettings.saveForEveryone': 'Αποθήκευση για όλους',
+  'lumen.adminSettings.saveLoadTitle':
+    'Η αποθήκευση είναι διαθέσιμη μόνο αφού φορτωθούν οι τρέχουσες ρυθμίσεις. Δείτε το μήνυμα παραπάνω.',
+  'lumen.adminSettings.saveStorageTitle':
+    'Η αποθήκευση απαιτεί χώρο αποθήκευσης με δυνατότητα εγγραφής. Δείτε το σχετικό μήνυμα παραπάνω.',
+  'lumen.adminSettings.saveSuccess':
+    'Οι ρυθμίσεις αποθηκεύτηκαν. Θα ισχύσουν για κάθε χρήστη την επόμενη φορά που θα ανοίξει το Lumen.',
+  'lumen.adminSettings.saving': 'Αποθήκευση…',
+  'lumen.adminSettings.shape.asUploaded': 'Όπως μεταφορτώθηκε',
+  'lumen.adminSettings.shape.circle': 'Κύκλος',
+  'lumen.adminSettings.shape.roundedSquare':
+    'Τετράγωνο με στρογγυλεμένες γωνίες',
+  'lumen.adminSettings.signInButtons': 'Κουμπιά (Συνέχεια με …)',
+  'lumen.adminSettings.signInForm':
+    'Φόρμα ονόματος χρήστη και κωδικού πρόσβασης',
+  'lumen.adminSettings.signInHelp':
+    'Jellyfin και Emby: εμφανίζονται αμέσως τα πεδία για το όνομα χρήστη και τον κωδικό πρόσβασης, χωρίς να αναφέρεται το όνομα του διακομιστή πολυμέσων. Με τα κουμπιά, κάθε συσκευή ανοίγει με τον τρόπο σύνδεσης που χρησιμοποιήθηκε την τελευταία φορά.',
+  'lumen.adminSettings.signInPage': 'Σελίδα σύνδεσης',
+  'lumen.adminSettings.showFullSeerrHelp':
+    'Εμφανίζει στη σελίδα σύνδεσης ένα κουμπί που ανοίγει το πλήρες SeerrNG. Απενεργοποιήστε την επιλογή για να παραμένουν οι χρήστες στο Lumen.',
+  'lumen.adminSettings.showFullSeerr':
+    'Εμφάνιση του κουμπιού «Άνοιγμα πλήρους SeerrNG»',
+  'lumen.adminSettings.signInSection': 'Σύνδεση και διακομιστής πολυμέσων',
+  'lumen.adminSettings.storageIncluded':
+    'Το ενσωματωμένο Lumen δεν μπορεί να αποθηκεύσει τις ρυθμίσεις του. Βεβαιωθείτε ότι επιτρέπεται η εγγραφή στον τόμο ρυθμίσεων του SeerrNG.',
+  'lumen.adminSettings.storageMissing':
+    'Προσαρτήστε στο /lumen-data έναν φάκελο του συστήματος φιλοξενίας με δικαίωμα εγγραφής, για να ενεργοποιήσετε την αποθήκευση και τη μεταφόρτωση.',
+  'lumen.adminSettings.storageReadOnly':
+    'Το Lumen δεν μπορεί να γράψει στο /lumen-data. Προσαρτήστε τον φάκελο με δικαιώματα ανάγνωσης και εγγραφής και ορίστε το UID:GID {uid}:{gid} ως ιδιοκτήτη και ομάδα του φακέλου στο σύστημα φιλοξενίας.',
+  'lumen.adminSettings.storageUnknown':
+    'Δεν ήταν δυνατός ο έλεγχος του χώρου αποθήκευσης του Lumen. Ελέγξτε τα αρχεία καταγραφής του κοντέινερ και δοκιμάστε ξανά.',
+  'lumen.adminSettings.switch.books': 'Εμφάνιση βιβλίων και ηχητικών βιβλίων',
+  'lumen.adminSettings.switch.narrators': 'Επιλογή αφηγητών ηχητικών βιβλίων',
+  'lumen.adminSettings.switch.quickRequest': 'Γρήγορο αίτημα από τις αφίσες',
+  'lumen.adminSettings.switch.requestOptions':
+    'Επιλογή διακομιστή και φακέλου από διαχειριστές στα γρήγορα αιτήματα',
+  'lumen.adminSettings.switch.wholeSeries':
+    'Αίτημα για ολόκληρη τη σειρά από προεπιλογή',
+  'lumen.adminSettings.tabIcon': 'Εικονίδιο καρτέλας',
+  'lumen.adminSettings.tabIconAddress': 'Διεύθυνση εικονιδίου καρτέλας',
+  'lumen.adminSettings.theme': 'Θέμα',
+  'lumen.adminSettings.title': 'Εμπειρία μελών',
+  'lumen.adminSettings.tryAgain': 'Δοκιμάστε ξανά',
+  'lumen.adminSettings.upload': 'Μεταφόρτωση',
+  'lumen.adminSettings.uploadFailed': 'Η μεταφόρτωση απέτυχε',
+  'lumen.adminSettings.uploadLogo': 'Μεταφόρτωση λογότυπου',
+  'lumen.adminSettings.uploadTabIcon': 'Μεταφόρτωση εικονιδίου καρτέλας',
+  'lumen.adminSettings.uploadUnavailable':
+    'Η μεταφόρτωση απαιτεί χώρο αποθήκευσης με δικαίωμα εγγραφής και τις τρέχουσες ρυθμίσεις. Δείτε το παραπάνω μήνυμα.',
+  'lumen.adminSettings.uploading': 'Μεταφόρτωση…',
+  'lumen.adminSettings.you': 'Εσείς',
+  'lumen.adminSwipe.pageTitle': 'Ρυθμίσεις σάρωσης',
+  'lumen.adminUrlConnection.actionFailure':
+    'Δεν ήταν δυνατή η ολοκλήρωση της ενέργειας για το {provider}.',
+  'lumen.adminUrlConnection.apiKey': 'Κλειδί API',
+  'lumen.adminUrlConnection.confirmDisconnect': 'Επιβεβαίωση αποσύνδεσης',
+  'lumen.adminUrlConnection.connectionVerified':
+    'Η σύνδεση με το {provider} επαληθεύτηκε.',
+  'lumen.adminUrlConnection.disconnect': 'Αποσύνδεση',
+  'lumen.adminUrlConnection.disconnectConfirm': 'Να αποσυνδεθεί το {provider};',
+  'lumen.adminUrlConnection.disconnectWithScans':
+    'Να αποσυνδεθεί το {provider} και να μη γίνονται πλέον σαρώσεις της βιβλιοθήκης;',
+  'lumen.adminUrlConnection.disconnected': 'Το {provider} αποσυνδέθηκε.',
+  'lumen.adminUrlConnection.enableLibraryScan':
+    'Ενεργοποίηση σάρωσης βιβλιοθήκης',
+  'lumen.adminUrlConnection.keepConnection': 'Διατήρηση σύνδεσης',
+  'lumen.adminUrlConnection.loadFailure':
+    'Δεν ήταν δυνατή η φόρτωση της σύνδεσης με το {provider}.',
+  'lumen.adminUrlConnection.loadFailureTitle':
+    'Αδυναμία φόρτωσης ρυθμίσεων για το {provider}',
+  'lumen.adminUrlConnection.loading': 'Φόρτωση ρυθμίσεων για το {provider}…',
+  'lumen.adminUrlConnection.pageTitle': 'Ρυθμίσεις για το {provider}',
+  'lumen.adminUrlConnection.password': 'Κωδικός πρόσβασης',
+  'lumen.adminUrlConnection.saveChanges': 'Αποθήκευση αλλαγών',
+  'lumen.adminUrlConnection.savedCredential': 'Αποθηκευμένο διαπιστευτήριο',
+  'lumen.adminUrlConnection.sectionTitle': 'Σύνδεση με το {provider}',
+  'lumen.adminUrlConnection.serverUrl': 'URL διακομιστή',
+  'lumen.adminUrlConnection.settingsSaved':
+    'Οι ρυθμίσεις για το {provider} αποθηκεύτηκαν.',
+  'lumen.adminUrlConnection.testConnection': 'Δοκιμή σύνδεσης',
+  'lumen.adminUrlConnection.username': 'Όνομα χρήστη',
+  'lumen.adminUsers.allUsers': 'Όλοι οι χρήστες',
+  'lumen.adminUsers.ascending': 'Αύξουσα σειρά',
+  'lumen.adminUsers.backToAccount': 'Διαχείριση',
+  'lumen.adminUsers.cancel': 'Ακύρωση',
+  'lumen.adminUsers.createFailure':
+    'Δεν ήταν δυνατή η δημιουργία του λογαριασμού.',
+  'lumen.adminUsers.createConfirmFailure':
+    'Ο διακομιστής δεν επιβεβαίωσε τη δημιουργία του νέου λογαριασμού. Κρατήστε αυτή τη φόρμα ανοιχτή και δοκιμάστε ξανά.',
+  'lumen.adminUsers.createLocalUser': 'Δημιουργία τοπικού χρήστη',
+  'lumen.adminUsers.createUser': 'Δημιουργία χρήστη',
+  'lumen.adminUsers.created': 'Δημιουργήθηκε ο λογαριασμός {name}.',
+  'lumen.adminUsers.creating': 'Δημιουργία…',
+  'lumen.adminUsers.deleteFailure':
+    'Δεν ήταν δυνατή η διαγραφή του λογαριασμού.',
+  'lumen.adminUsers.deleteConfirmFailure':
+    'Ο διακομιστής δεν επιβεβαίωσε τη διαγραφή αυτού του λογαριασμού. Κρατήστε αυτό το παράθυρο ανοιχτό και δοκιμάστε ξανά.',
+  'lumen.adminUsers.deleteTitle': 'Να διαγραφεί ο λογαριασμός {name};',
+  'lumen.adminUsers.deleteUser': 'Διαγραφή χρήστη',
+  'lumen.adminUsers.deleteWarning':
+    'Ο λογαριασμός και το ιστορικό αιτημάτων του θα διαγραφούν οριστικά.',
+  'lumen.adminUsers.deleted': 'Διαγράφηκε ο λογαριασμός {name}.',
+  'lumen.adminUsers.descending': 'Φθίνουσα σειρά',
+  'lumen.adminUsers.editProfile': 'Επεξεργασία προφίλ',
+  'lumen.adminUsers.email': 'Email',
+  'lumen.adminUsers.emailRequired': 'Εισαγάγετε μια διεύθυνση email.',
+  'lumen.adminUsers.emailSetupLink':
+    'Αποστολή συνδέσμου ορισμού κωδικού πρόσβασης μέσω email',
+  'lumen.adminUsers.empty':
+    'Δεν βρέθηκαν χρήστες που να ταιριάζουν με την αναζήτηση.',
+  'lumen.adminUsers.episodeQueue': 'Ουρά επεισοδίων',
+  'lumen.adminUsers.importUsers': 'Εισαγωγή χρηστών από το {provider}',
+  'lumen.adminUsers.invalidUserId': 'Μη έγκυρο αναγνωριστικό χρήστη.',
+  'lumen.adminUsers.keepUser': 'Διατήρηση χρήστη',
+  'lumen.adminUsers.linkedAccounts': 'Συνδεδεμένοι λογαριασμοί',
+  'lumen.adminUsers.loading': 'Φόρτωση χρηστών…',
+  'lumen.adminUsers.manage': 'Διαχείριση',
+  'lumen.adminUsers.manageUser': 'Διαχείριση χρήστη: {name}',
+  'lumen.adminUsers.maturityLimits': 'Ηλικιακοί περιορισμοί',
+  'lumen.adminUsers.mediaCategories': 'Κατηγορίες πολυμέσων',
+  'lumen.adminUsers.nextPage': 'Επόμενη σελίδα',
+  'lumen.adminUsers.notificationSettings': 'Ρυθμίσεις ειδοποιήσεων',
+  'lumen.adminUsers.notificationsLoading': 'Φόρτωση ρυθμίσεων ειδοποιήσεων…',
+  'lumen.adminUsers.page': 'Σελίδα {page}',
+  'lumen.adminUsers.password': 'Κωδικός πρόσβασης',
+  'lumen.adminUsers.permissions': 'Δικαιώματα',
+  'lumen.adminUsers.previousPage': 'Προηγούμενη σελίδα',
+  'lumen.adminUsers.profile': 'προφίλ',
+  'lumen.adminUsers.profileLoading': 'Φόρτωση προφίλ…',
+  'lumen.adminUsers.profileSaveFailure':
+    'Δεν ήταν δυνατή η αποθήκευση του προφίλ.',
+  'lumen.adminUsers.profileSaved': 'Το προφίλ αποθηκεύτηκε.',
+  'lumen.adminUsers.refresh': 'Ανανέωση',
+  'lumen.adminUsers.requestCount': '{count} αιτήματα',
+  'lumen.adminUsers.requestCount.zero': '{count} αιτήματα',
+  'lumen.adminUsers.requestCount.one': '{count} αίτημα',
+  'lumen.adminUsers.requestCount.two': '{count} αιτήματα',
+  'lumen.adminUsers.requestCount.few': '{count} αιτήματα',
+  'lumen.adminUsers.requestCount.many': '{count} αιτήματα',
+  'lumen.adminUsers.requestCount.other': '{count} αιτήματα',
+  'lumen.adminUsers.requestQuotas': 'Όρια αιτημάτων',
+  'lumen.adminUsers.requests': 'Αιτήματα',
+  'lumen.adminUsers.role.administrator': 'Διαχειριστής',
+  'lumen.adminUsers.role.member': 'Μέλος',
+  'lumen.adminUsers.role.owner': 'Ιδιοκτήτης',
+  'lumen.adminUsers.role.userManager': 'Διαχειριστής χρηστών',
+  'lumen.adminUsers.saveProfile': 'Αποθήκευση προφίλ',
+  'lumen.adminUsers.search': 'Αναζήτηση',
+  'lumen.adminUsers.searchUsers': 'Αναζήτηση χρηστών',
+  'lumen.adminUsers.setLocalPassword': 'Ορισμός τοπικού κωδικού πρόσβασης',
+  'lumen.adminUsers.setupLinkRequirement':
+    'Για τους συνδέσμους ρύθμισης απαιτούνται το URL της εφαρμογής και ειδοποιήσεις μέσω email.',
+  'lumen.adminUsers.signInLinks': 'Σύνδεσμοι σύνδεσης',
+  'lumen.adminUsers.sort.created': 'Ημερομηνία προσθήκης',
+  'lumen.adminUsers.sort.displayname': 'Όνομα',
+  'lumen.adminUsers.sort.requests': 'Αριθμός αιτημάτων',
+  'lumen.adminUsers.sort.role': 'Ρόλος',
+  'lumen.adminUsers.sort.updated': 'Τελευταία ενημέρωση',
+  'lumen.adminUsers.sort.usertype': 'Τύπος λογαριασμού',
+  'lumen.adminUsers.sortBy': 'Ταξινόμηση κατά',
+  'lumen.adminUsers.sortDirection': 'Σειρά ταξινόμησης',
+  'lumen.adminUsers.title': 'Χρήστες',
+  'lumen.adminUsers.tvRequestAccess': 'Δικαίωμα υποβολής αιτημάτων για σειρές',
+  'lumen.adminUsers.username': 'Όνομα χρήστη',
+  'lumen.adminUsers.usernameRequired': 'Εισαγάγετε ένα όνομα χρήστη.',
+  'lumen.adminUsers.users': 'χρήστες',
+  'lumen.adminUsers.viewRequests': 'Προβολή αιτημάτων: {name}',
+  'lumen.adminUsers.viewWatchlist': 'Προβολή λίστας παρακολούθησης: {name}',
+  'lumen.adminUsers.watchlist': 'Λίστα παρακολούθησης',
+  'lumen.associations.allRelationships': 'Όλες οι συσχετίσεις',
+  'lumen.associations.backToDetails': 'Επιστροφή στις λεπτομέρειες',
+  'lumen.associations.collectionPartial':
+    'Δεν ήταν δυνατός ο έλεγχος ορισμένων στοιχείων της συλλογής. Δοκιμάστε ξανά.',
+  'lumen.associations.collectionPartialTitle':
+    'Δεν ήταν δυνατή η φόρτωση ορισμένων συσχετίσεων.',
+  'lumen.associations.collectionTitle': 'Συσχετίσεις συλλογής',
+  'lumen.associations.collectionWhat': 'συσχετίσεις συλλογής',
+  'lumen.associations.edge.recommended': 'Προτεινόμενα',
+  'lumen.associations.edge.sharedGenre': 'Κοινά είδη',
+  'lumen.associations.edge.sharedPerson': 'Κοινά πρόσωπα',
+  'lumen.associations.edge.similar': 'Παρόμοια',
+  'lumen.associations.empty': 'Δεν βρέθηκαν συσχετίσεις.',
+  'lumen.associations.graph': 'Γράφος',
+  'lumen.associations.graphFor': 'Συσχετίσεις για «{title}»',
+  'lumen.associations.graphRegion': 'Γράφος συσχετίσεων',
+  'lumen.associations.invalidTitle': 'Μη έγκυρος τίτλος συσχέτισης.',
+  'lumen.associations.list': 'Λίστα',
+  'lumen.associations.loadError':
+    'Δεν ήταν δυνατή η φόρτωση των συσχετίσεων. Δοκιμάστε ξανά.',
+  'lumen.associations.loadFailed': 'Αποτυχία φόρτωσης συσχετίσεων',
+  'lumen.associations.loading': 'Φόρτωση συσχετίσεων…',
+  'lumen.associations.reason.alsoByAuthor': 'Επίσης από: {authorName}',
+  'lumen.associations.reason.nearbyListenerOverlap':
+    'Κοινοί ακροατές στην περιοχή',
+  'lumen.associations.reason.oftenRecommended':
+    'Συχνά προτείνεται μαζί με αυτό',
+  'lumen.associations.reason.personAlsoMakesMusic':
+    'Το ίδιο πρόσωπο δημιουργεί και μουσική: {personName}',
+  'lumen.associations.reason.personAppearsInThis':
+    'Εμφανίζεται σε αυτό: {personName}',
+  'lumen.associations.reason.personConnectedToThis':
+    'Συνδέεται με αυτό: {personName}',
+  'lumen.associations.reason.personScoredThis':
+    'Έγραψε τη μουσική: {personName}',
+  'lumen.associations.reason.personWorkedOnSound':
+    'Εργάστηκε στον ήχο: {personName}',
+  'lumen.associations.reason.personWorkedOnThis':
+    'Εργάστηκε σε αυτό: {personName}',
+  'lumen.associations.reason.sameAuthor': 'Ίδιος συγγραφέας',
+  'lumen.associations.reason.sharesGenre': 'Κοινό είδος: {genre}',
+  'lumen.associations.reason.similarArtist': 'Παρόμοιος καλλιτέχνης',
+  'lumen.associations.reason.similarToneAudience': 'Παρόμοιο ύφος και κοινό',
+  'lumen.associations.relationship': 'Σχέση',
+  'lumen.associations.selectNode':
+    'Επιλέξτε έναν κόμβο για να δείτε πώς συνδέεται με τον τίτλο.',
+  'lumen.associations.title': 'Συσχετίσεις',
+  'lumen.associations.titleFor': 'Συσχετίσεις για «{title}»',
+  'lumen.associations.view': 'Προβολή συσχετίσεων',
+  'lumen.associations.what': 'συσχετίσεις',
+  'lumen.automaticBlocklist.confirmFailure':
+    'Δεν ήταν δυνατή η επιβεβαίωση των αποθηκευμένων ρυθμίσεων της λίστας αποκλεισμού.',
+  'lumen.automaticBlocklist.findKeywords':
+    'Εύρεση λέξεων-κλειδιών για αποκλεισμό',
+  'lumen.automaticBlocklist.genreId': 'Είδος #{id}',
+  'lumen.automaticBlocklist.genres': 'είδη',
+  'lumen.automaticBlocklist.keywordHelp':
+    'Εισαγάγετε έως 100 αναγνωριστικά, χωρισμένα με κόμματα.',
+  'lumen.automaticBlocklist.keywordSearch':
+    'Εύρεση λέξεων-κλειδιών για αποκλεισμό',
+  'lumen.automaticBlocklist.keywords':
+    'Αναγνωριστικά λέξεων-κλειδιών TMDB στη λίστα αποκλεισμού',
+  'lumen.automaticBlocklist.loading':
+    'Φόρτωση ρυθμίσεων αυτόματης λίστας αποκλεισμού…',
+  'lumen.automaticBlocklist.movieGenres': 'Είδη ταινιών στη λίστα αποκλεισμού',
+  'lumen.automaticBlocklist.pageLimit':
+    'Όριο σελίδων ανά ετικέτα ή είδος στη λίστα αποκλεισμού',
+  'lumen.automaticBlocklist.pageLimitHelp':
+    'Εισαγάγετε έναν ακέραιο αριθμό από 0 έως 250.',
+  'lumen.automaticBlocklist.save':
+    'Αποθήκευση ρυθμίσεων αυτόματης λίστας αποκλεισμού',
+  'lumen.automaticBlocklist.saveFailure':
+    'Δεν ήταν δυνατή η αποθήκευση των ρυθμίσεων της αυτόματης λίστας αποκλεισμού.',
+  'lumen.automaticBlocklist.saved':
+    'Οι ρυθμίσεις της αυτόματης λίστας αποκλεισμού αποθηκεύτηκαν.',
+  'lumen.automaticBlocklist.settings': 'ρυθμίσεις αυτόματης λίστας αποκλεισμού',
+  'lumen.automaticBlocklist.title': 'Αυτόματη λίστα αποκλεισμού',
+  'lumen.automaticBlocklist.tvGenres': 'Είδη σειρών στη λίστα αποκλεισμού',
+  'lumen.blocklist.action.add': 'Προσθήκη στη λίστα αποκλεισμού',
+  'lumen.blocklist.action.addBody':
+    'Τα νέα αιτήματα για «{title}» θα αποκλείονται.',
+  'lumen.blocklist.action.addQuestion': 'Να προστεθεί στη λίστα αποκλεισμού;',
+  'lumen.blocklist.action.added': 'Προστέθηκε στη λίστα αποκλεισμού.',
+  'lumen.blocklist.action.changeUnconfirmed':
+    'Δεν ήταν δυνατή η επιβεβαίωση της αλλαγής στη λίστα αποκλεισμού. Τα στοιχεία του τίτλου θα ανανεωθούν.',
+  'lumen.blocklist.action.fallbackTitle': 'Αυτός ο τίτλος',
+  'lumen.blocklist.action.remove': 'Αφαίρεση από τη λίστα αποκλεισμού',
+  'lumen.blocklist.action.removeBody':
+    'Μετά την αφαίρεση, θα μπορείτε να υποβάλετε ξανά αίτημα για «{title}».',
+  'lumen.blocklist.action.removeQuestion':
+    'Να αφαιρεθεί από τη λίστα αποκλεισμού;',
+  'lumen.blocklist.action.removed': 'Αφαιρέθηκε από τη λίστα αποκλεισμού.',
+  'lumen.blocklist.action.retryCheck': 'Επανάληψη ελέγχου λίστας αποκλεισμού',
+  'lumen.blocklist.confirmRemove': 'Αφαίρεση από τη λίστα αποκλεισμού',
+  'lumen.blocklist.label.filter': 'Πηγή',
+  'lumen.blocklist.label.mediaType': 'Τύπος πολυμέσων',
+  'lumen.blocklist.label.sort': 'Ταξινόμηση κατά',
+  'lumen.blocklist.label.sortDirection': 'Σειρά ταξινόμησης',
+  'lumen.blocklist.label.timeFrame': 'Χρονικό διάστημα',
+  'lumen.blocklist.loading': 'Φόρτωση λίστας αποκλεισμού…',
+  'lumen.blocklist.media.book': 'Βιβλίο',
+  'lumen.blocklist.media.comic': 'Κόμικς',
+  'lumen.blocklist.media.magazine': 'Περιοδικό',
+  'lumen.blocklist.media.movie': 'Ταινία',
+  'lumen.blocklist.media.music': 'Μουσική',
+  'lumen.blocklist.media.tv': 'Σειρές',
+  'lumen.blocklist.nextPage': 'Επόμενη σελίδα',
+  'lumen.blocklist.noMatches': 'Δεν υπάρχουν καταχωρίσεις σε αυτή την προβολή.',
+  'lumen.blocklist.option.filter.all': 'Όλες οι πηγές',
+  'lumen.blocklist.option.filter.blocklistedGenres': 'Αυτόματα βάσει είδους',
+  'lumen.blocklist.option.filter.blocklistedTags': 'Αυτόματα βάσει ετικετών',
+  'lumen.blocklist.option.filter.manual': 'Χειροκίνητα',
+  'lumen.blocklist.option.mediaType.all': 'Όλα τα πολυμέσα',
+  'lumen.blocklist.option.mediaType.book': 'Βιβλίο',
+  'lumen.blocklist.option.mediaType.comic': 'Κόμικς',
+  'lumen.blocklist.option.mediaType.magazine': 'Περιοδικό',
+  'lumen.blocklist.option.mediaType.movie': 'Ταινία',
+  'lumen.blocklist.option.mediaType.music': 'Μουσική',
+  'lumen.blocklist.option.mediaType.tv': 'Σειρές',
+  'lumen.blocklist.option.sort.date': 'Ημερομηνία προσθήκης',
+  'lumen.blocklist.option.sort.mediaType': 'Τύπος πολυμέσων',
+  'lumen.blocklist.option.sort.title': 'Τίτλος',
+  'lumen.blocklist.option.sortDirection.asc': 'Αύξουσα',
+  'lumen.blocklist.option.sortDirection.desc': 'Φθίνουσα',
+  'lumen.blocklist.option.timeFrame.14d': 'Τελευταίες 14 ημέρες',
+  'lumen.blocklist.option.timeFrame.30d': 'Τελευταίες 30 ημέρες',
+  'lumen.blocklist.option.timeFrame.6m': 'Τελευταίοι 6 μήνες',
+  'lumen.blocklist.option.timeFrame.7d': 'Τελευταίες 7 ημέρες',
+  'lumen.blocklist.option.timeFrame.all': 'Χωρίς χρονικό περιορισμό',
+  'lumen.blocklist.page': 'Σελίδα {page}',
+  'lumen.blocklist.pages': 'Σελίδες της λίστας αποκλεισμού',
+  'lumen.blocklist.previousPage': 'Προηγούμενη σελίδα',
+  'lumen.blocklist.removalUnconfirmed':
+    'Δεν ήταν δυνατή η επιβεβαίωση της αφαίρεσης. Ελέγξτε τη λίστα αποκλεισμού πριν δοκιμάσετε ξανά.',
+  'lumen.blocklist.remove': 'Αφαίρεση',
+  'lumen.blocklist.removeBody':
+    'Μετά την αφαίρεση, μπορείτε να υποβάλετε ξανά αίτημα για αυτόν τον τίτλο.',
+  'lumen.blocklist.removeBodyTitle':
+    'Μετά την αφαίρεση, μπορείτε να ζητήσετε ξανά το «{title}».',
+  'lumen.blocklist.removeEntry':
+    'Αφαίρεση του «{title}» από τη λίστα αποκλεισμού',
+  'lumen.blocklist.removeQuestion': 'Να αφαιρεθεί από τη λίστα αποκλεισμού;',
+  'lumen.blocklist.removed': 'Αφαιρέθηκε από τη λίστα αποκλεισμού.',
+  'lumen.blocklist.search': 'Αναζήτηση',
+  'lumen.blocklist.searchLabel': 'Αναζήτηση στη λίστα αποκλεισμού',
+  'lumen.blocklist.searchPlaceholder': 'Αναζητήστε στη λίστα αποκλεισμού',
+  'lumen.blocklist.serviceName': 'τη λίστα αποκλεισμού',
+  'lumen.blocklist.source.genres': 'Αυτόματα βάσει είδους',
+  'lumen.blocklist.source.manual': 'Χειροκίνητα',
+  'lumen.blocklist.source.tags': 'Αυτόματα βάσει ετικετών',
+  'lumen.blocklist.title': 'Λίστα αποκλεισμού',
+  'lumen.bookDetail.allNarrationsOwned':
+    'Όλες οι ηχογραφήσεις που μπορείτε να ζητήσετε βρίσκονται ήδη στη βιβλιοθήκη ή είναι καθ’ οδόν.',
+  'lumen.bookDetail.anyEnglishNarrator': 'Οποιοσδήποτε αφηγητής στα αγγλικά',
+  'lumen.bookDetail.approveFailed': 'Δεν ήταν δυνατή η έγκριση του αιτήματος',
+  'lumen.bookDetail.approveRequest': 'Έγκριση αιτήματος',
+  'lumen.bookDetail.approving': 'Έγκριση σε εξέλιξη…',
+  'lumen.bookDetail.audiobook': 'Ηχητικό βιβλίο',
+  'lumen.bookDetail.audiobookOnly':
+    'Το ChaptarrNG έχει καταχωρισμένο αυτό το βιβλίο μόνο ως ηχητικό βιβλίο.',
+  'lumen.bookDetail.bestUnabridgedRecording':
+    'Θα κατεβάσουμε την καλύτερη διαθέσιμη ηχογράφηση του πλήρους κειμένου.',
+  'lumen.bookDetail.blocklisted': 'Στη λίστα αποκλεισμού',
+  'lumen.bookDetail.cannotRequestYet': 'Δεν μπορείτε ακόμα να το ζητήσετε',
+  'lumen.bookDetail.chooseAdditionalNarrator':
+    'Έχετε ήδη αυτό το ηχητικό βιβλίο. Επιλέξτε άλλον αφηγητή για να προσθέσετε ξεχωριστό αντίτυπο, χωρίς να αντικατασταθεί τίποτα από όσα έχετε.',
+  'lumen.bookDetail.chooseNarrator': 'Επιλέξτε αφηγητή',
+  'lumen.bookDetail.detailsUnknown': 'Άγνωστα στοιχεία',
+  'lumen.bookDetail.ebook': 'Ηλεκτρονικό βιβλίο',
+  'lumen.bookDetail.ebookFormatHelp': 'EPUB, συμβατό με Kindle',
+  'lumen.bookDetail.ebookInAudiobookshelf':
+    'Το ηλεκτρονικό βιβλίο θα είναι διαθέσιμο στο Audiobookshelf σε μορφή EPUB, για να το διαβάσετε ή να το στείλετε στο Kindle σας.',
+  'lumen.bookDetail.englishRecordingOne': '{count} ηχογράφηση στα αγγλικά',
+  'lumen.bookDetail.englishRecordings': '{count} ηχογραφήσεις στα αγγλικά',
+  'lumen.bookDetail.fastestRecording':
+    'Η ταχύτερη επιλογή. Θα κατεβάσουμε το καλύτερο αντίτυπο που θα βρούμε.',
+  'lumen.bookDetail.firstPublished': 'Πρώτη έκδοση',
+  'lumen.bookDetail.followNewReleases': 'Παρακολούθηση νέων κυκλοφοριών',
+  'lumen.bookDetail.fullCast': 'Πλήρης διανομή',
+  'lumen.bookDetail.inYourLibrary': 'Στη βιβλιοθήκη σας',
+  'lumen.bookDetail.listenDuration': '{duration} ακρόασης',
+  'lumen.bookDetail.listenInAudiobookshelf': 'Ακρόαση στο Audiobookshelf',
+  'lumen.bookDetail.listeningTime': 'Διάρκεια ακρόασης',
+  'lumen.bookDetail.lookingUpRecordings': 'Αναζήτηση ηχογραφήσεων…',
+  'lumen.bookDetail.narrationCount': '{count} αφηγήσεις{duration}',
+  'lumen.bookDetail.narrationCountOne': '{count} αφήγηση{duration}',
+  'lumen.bookDetail.narrations': 'Αφηγήσεις',
+  'lumen.bookDetail.narrator': 'Αφηγητής',
+  'lumen.bookDetail.narratorLoadError':
+    'Δεν ήταν δυνατή η φόρτωση των αφηγητών ({error}). Μπορείτε ακόμη να ζητήσετε την καλύτερη διαθέσιμη ηχογράφηση.',
+  'lumen.bookDetail.narratorNotListed': 'Ο αφηγητής δεν αναφέρεται',
+  'lumen.bookDetail.noEbookEdition': 'Δεν βρέθηκε ηλεκτρονική έκδοση',
+  'lumen.bookDetail.noEnglishNarrations':
+    'Δεν βρέθηκαν αγγλικές ηχογραφήσεις με στοιχεία αφηγητή. Αν υποβάλετε αίτημα, θα λάβετε την καλύτερη διαθέσιμη αγγλική ηχογράφηση.',
+  'lumen.bookDetail.noNarratorDetails':
+    'Η καταχώριση δεν περιλαμβάνει στοιχεία αφηγητή. Αν υποβάλετε αίτημα, θα λάβετε την καλύτερη διαθέσιμη αγγλική ηχογράφηση.',
+  'lumen.bookDetail.openLibrary': 'Open Library',
+  'lumen.bookDetail.playsInAudiobookshelf': 'Αναπαράγεται στο Audiobookshelf',
+  'lumen.bookDetail.readInAudiobookshelf': 'Διαβάστε στο Audiobookshelf',
+  'lumen.bookDetail.recommended': 'Προτεινόμενο',
+  'lumen.bookDetail.requestAnotherNarrator':
+    'Αίτημα για άλλον αφηγητή · {narrator}',
+  'lumen.bookDetail.requestApproved': 'Το αίτημα εγκρίθηκε',
+  'lumen.bookDetail.requestAudiobook': 'Αίτημα για ηχητικό βιβλίο',
+  'lumen.bookDetail.requestEbook': 'Αίτημα για ηλεκτρονικό βιβλίο',
+  'lumen.bookDetail.requestFailed': 'Το αίτημα απέτυχε',
+  'lumen.bookDetail.requestNarrator': 'Αίτημα · {narrator}',
+  'lumen.bookDetail.requested': 'Ζητήσατε: {title} · {format}',
+  'lumen.bookDetail.requestedSeparateCopy':
+    'Ζητήσατε: {title} · {narrator}. Θα το λάβετε ως ξεχωριστό αντίτυπο.',
+  'lumen.bookDetail.requestedStatus': 'Ζητήθηκε',
+  'lumen.bookDetail.seeAudiobook': 'Δείτε το ηχητικό βιβλίο',
+  'lumen.bookDetail.series': 'Σειρές',
+  'lumen.bookDetail.subjects': 'Θέματα',
+  'lumen.bookDetail.thisBook': 'αυτό το βιβλίο',
+  'lumen.bookSeries.allFormats': 'Όλες οι μορφές',
+  'lumen.bookSeries.approve': 'Έγκριση',
+  'lumen.bookSeries.audiobooks': 'Ηχητικά βιβλία',
+  'lumen.bookSeries.backToRequests': 'Πίσω στα αιτήματα',
+  'lumen.bookSeries.catalog': 'Κατάλογος',
+  'lumen.bookSeries.catalogLoadFailed':
+    'Δεν ήταν δυνατή η φόρτωση του καταλόγου σειρών βιβλίων',
+  'lumen.bookSeries.catalogLoading': 'Φόρτωση καταλόγου σειρών…',
+  'lumen.bookSeries.catalogTitle': 'Κατάλογος σειρών βιβλίων',
+  'lumen.bookSeries.catalogTruncated':
+    'Μόνο ένα μέρος του καταλόγου μπόρεσε να ελεγχθεί για αντιστοιχίες.',
+  'lumen.bookSeries.catalogWhat': 'κατάλογος σειρών βιβλίων',
+  'lumen.bookSeries.decline': 'Απόρριψη',
+  'lumen.bookSeries.destinationUnavailable':
+    'Ο αρχικός προορισμός της υπηρεσίας δεν είναι διαθέσιμος.',
+  'lumen.bookSeries.disabled':
+    'Η αναζήτηση σειρών βιβλίων είναι απενεργοποιημένη.',
+  'lumen.bookSeries.ebooks': 'Ηλεκτρονικά βιβλία',
+  'lumen.bookSeries.findTitle': 'Βρείτε μια σειρά βιβλίων',
+  'lumen.bookSeries.format': 'Μορφή',
+  'lumen.bookSeries.goodreadsMonitoringNote':
+    'Η παρακολούθηση στο Goodreads περιλαμβάνει όλα τα συνδεδεμένα βιβλία, επειδή δεν επισημαίνεται ποια ανήκουν στην κύρια σειρά.',
+  'lumen.bookSeries.includeExtras':
+    'Συμπερίληψη συνοδευτικών βιβλίων και επιπλέον υλικού',
+  'lumen.bookSeries.includesExtras': 'Περιλαμβάνει επιπλέον υλικό',
+  'lumen.bookSeries.invalidCatalogLink':
+    'Ο σύνδεσμος προς τον κατάλογο της σειράς είναι ελλιπής ή μη έγκυρος.',
+  'lumen.bookSeries.library': 'Βιβλιοθήκη',
+  'lumen.bookSeries.manageSeriesIn': 'Διαχείριση σειράς στο {service}',
+  'lumen.bookSeries.matchUnavailable': 'Μη διαθέσιμη αντιστοίχιση',
+  'lumen.bookSeries.monitorRequestFailed':
+    'Δεν ήταν δυνατή η υποβολή αιτήματος παρακολούθησης της σειράς.',
+  'lumen.bookSeries.monitoring': 'Παρακολούθηση σειράς',
+  'lumen.bookSeries.monitoringDescription':
+    'Ζητήστε συνεχή παρακολούθηση των υπαρχόντων και μελλοντικών βιβλίων σε αυτόν τον κατάλογο. Ενδέχεται να απαιτείται έγκριση.',
+  'lumen.bookSeries.monitoringLoadFailed':
+    'Δεν ήταν δυνατή η φόρτωση της παρακολούθησης σειράς',
+  'lumen.bookSeries.monitoringStatus': 'Κατάσταση παρακολούθησης: {status}',
+  'lumen.bookSeries.monitoringUnsupported':
+    'Αυτή η υπηρεσία βιβλίων δεν υποστηρίζει την παρακολούθηση σειρών.',
+  'lumen.bookSeries.multipleMatches': 'Πολλαπλές πιθανές αντιστοιχίσεις',
+  'lumen.bookSeries.noBooksPreview':
+    'Δεν υπάρχουν βιβλία σε αυτή την προεπισκόπηση.',
+  'lumen.bookSeries.noMatch': 'Καμία αντιστοίχιση',
+  'lumen.bookSeries.noRequests': 'Δεν υπάρχουν αιτήματα για σειρές βιβλίων.',
+  'lumen.bookSeries.noResults': 'Δεν βρέθηκαν σειρές.',
+  'lumen.bookSeries.open': 'Άνοιγμα',
+  'lumen.bookSeries.openFromTitle':
+    'Άνοιγμα του τίτλου {title} από το {service}',
+  'lumen.bookSeries.partial':
+    'Δεν ήταν δυνατή η αναζήτηση σε ορισμένες υπηρεσίες βιβλίων.',
+  'lumen.bookSeries.primaryBooksOnly': 'Μόνο τα βιβλία της κύριας σειράς',
+  'lumen.bookSeries.requestMonitoring': 'Αίτημα παρακολούθησης',
+  'lumen.bookSeries.requests': 'Αιτήματα για σειρές βιβλίων',
+  'lumen.bookSeries.requestsLoadFailed':
+    'Δεν ήταν δυνατή η φόρτωση των αιτημάτων για σειρές βιβλίων',
+  'lumen.bookSeries.requestsLoading': 'Φόρτωση αιτημάτων για σειρές βιβλίων…',
+  'lumen.bookSeries.requestsWhat': 'αιτήματα για σειρές βιβλίων',
+  'lumen.bookSeries.retry': 'Δοκιμάστε ξανά',
+  'lumen.bookSeries.search': 'Αναζήτηση σειρών',
+  'lumen.bookSeries.searchLoadFailed':
+    'Δεν ήταν δυνατή η φόρτωση της αναζήτησης σειρών βιβλίων',
+  'lumen.bookSeries.searchUnavailable':
+    'Η αναζήτηση σειρών δεν είναι διαθέσιμη.',
+  'lumen.bookSeries.searchWhat': 'αναζήτηση σειρών βιβλίων',
+  'lumen.bookSeries.searching': 'Αναζήτηση σειρών…',
+  'lumen.bookSeries.seriesEntryCount': '{count} καταχωρίσεις στη σειρά',
+  'lumen.bookSeries.seriesName': 'Όνομα σειράς',
+  'lumen.bookSeries.status.active': 'Ενεργή',
+  'lumen.bookSeries.status.declined': 'Απορρίφθηκε',
+  'lumen.bookSeries.status.failed': 'Απέτυχε',
+  'lumen.bookSeries.status.pending': 'Σε εκκρεμότητα',
+  'lumen.bookSeries.status.stopped': 'Η παρακολούθηση διακόπηκε',
+  'lumen.bookSeries.stopMonitoring': 'Διακοπή παρακολούθησης',
+  'lumen.bookSeries.stoppingKeepsBooks':
+    'Αν διακόψετε την παρακολούθηση, τα βιβλία που έχουν ήδη προστεθεί στην υπηρεσία θα παραμείνουν εκεί.',
+  'lumen.bookSeries.truncated':
+    'Ορισμένα αποτελέσματα δεν εμφανίζονται. Δοκιμάστε έναν πιο συγκεκριμένο τίτλο.',
+  'lumen.bookSeries.unsupported':
+    'Καμία από τις ρυθμισμένες υπηρεσίες δεν υποστηρίζει αναζήτηση σειρών βιβλίων.',
+  'lumen.bookSeries.updateFailed':
+    'Δεν ήταν δυνατή η ενημέρωση της παρακολούθησης της σειράς.',
+  'lumen.bookSeries.viewBook': 'Προβολή βιβλίου',
+  'lumen.seriesNarrators.collect': 'Συλλογή με {narrator}',
+  'lumen.seriesNarrators.complete': 'Πλήρης συλλογή',
+  'lumen.seriesNarrators.covered': '{covered} από {total} τόμους',
+  'lumen.seriesNarrators.description':
+    'Δείτε ποιοι τόμοι είναι διαθέσιμοι με κάθε αφηγητή και επιλέξτε μια αφήγηση για παρακολούθηση ή ως προτίμηση.',
+  'lumen.seriesNarrators.follow': 'Παρακολούθηση: {narrator}',
+  'lumen.seriesNarrators.fullCast': 'Πλήρης διανομή',
+  'lumen.seriesNarrators.heading': 'Συλλέξτε τη σειρά με έναν μόνο αφηγητή',
+  'lumen.seriesNarrators.loadFailed':
+    'Δεν ήταν δυνατή η φόρτωση της σύγκρισης αφηγητών.',
+  'lumen.seriesNarrators.missing': 'Τόμοι που λείπουν: {count}',
+  'lumen.seriesNarrators.otherPerformance':
+    'Τόμοι που υπάρχουν μόνο με άλλον αφηγητή: {count}',
+  'lumen.seriesNarrators.owned': 'Στη συλλογή σας ήδη: {count}',
+  'lumen.seriesNarrators.saveFailed':
+    'Δεν ήταν δυνατή η αποθήκευση της προτίμησης αφηγητή.',
+  'lumen.seriesNarrators.saved':
+    'Προτιμώμενος αφηγητής για τη σειρά: {narrator}.',
+  'lumen.seriesNarrators.waitOrPrefer':
+    'Μπορείτε να περιμένετε να κυκλοφορήσουν οι τόμοι που λείπουν με αυτή την αφήγηση ή να δεχτείτε άλλον αφηγητή για αυτούς.',
+  'lumen.seriesNarrators.what': 'σύγκριση αφηγητών',
+  'lumen.books.all': 'Όλα',
+  'lumen.books.audiobookNarratorNote':
+    'Οι διάρκειες αφορούν τις πλήρεις ηχογραφήσεις, χωρίς περικοπές. Ανοίξτε ένα βιβλίο για να επιλέξετε αφηγητή.',
+  'lumen.books.audiobookRequestNote':
+    'Το αίτημα προχωρά αμέσως με την καλύτερη διαθέσιμη ηχογράφηση.',
+  'lumen.books.audiobooks': 'Ηχητικά βιβλία',
+  'lumen.books.bookSeries': 'Σειρές βιβλίων',
+  'lumen.books.books': 'Βιβλία',
+  'lumen.books.clearBookSearch': 'Εκκαθάριση αναζήτησης βιβλίων',
+  'lumen.books.clearSubject': 'Αφαίρεση θέματος',
+  'lumen.books.discoverySearch': 'Αναζήτηση για ανακάλυψη βιβλίων',
+  'lumen.books.ebookNote':
+    'Τα ηλεκτρονικά βιβλία διατίθενται σε μορφή EPUB, έτοιμα για χρήση με το Send to Kindle.',
+  'lumen.books.ebooks': 'Ηλεκτρονικά βιβλία',
+  'lumen.books.filter.author': 'Συγγραφέας',
+  'lumen.books.filter.firstPublishYear': 'Έτος πρώτης έκδοσης',
+  'lumen.books.filter.firstPublishYearHint': 'Τέσσερα ψηφία ή before-1970',
+  'lumen.books.filter.language': 'Κωδικός γλώσσας βιβλίου',
+  'lumen.books.filter.languageHint': 'Κωδικός τριών γραμμάτων, όπως eng',
+  'lumen.books.filter.minimumRating': 'Ελάχιστη βαθμολογία βιβλίου',
+  'lumen.books.filter.narrator': 'Αφηγητής',
+  'lumen.books.filter.ratingHint': 'Από 1 έως 5, ανά μισό αστέρι',
+  'lumen.books.filter.title': 'Τίτλος',
+  'lumen.books.findSeries': 'Βρείτε μια σειρά βιβλίων',
+  'lumen.books.format': 'Μορφή',
+  'lumen.books.genre.biography': 'Βιογραφία',
+  'lumen.books.genre.business': 'Επιχειρήσεις',
+  'lumen.books.genre.fantasy': 'Φαντασία',
+  'lumen.books.genre.historical-fiction': 'Ιστορική μυθοπλασία',
+  'lumen.books.genre.history': 'Ιστορία',
+  'lumen.books.genre.horror': 'Τρόμου',
+  'lumen.books.genre.mystery': 'Μυστηρίου',
+  'lumen.books.genre.poetry': 'Ποίηση',
+  'lumen.books.genre.romance': 'Αισθηματικά',
+  'lumen.books.genre.science-fiction': 'Επιστημονική φαντασία',
+  'lumen.books.genre.thriller': 'Θρίλερ',
+  'lumen.books.genre.young-adult': 'Νεανική λογοτεχνία',
+  'lumen.books.genreSortHeading': '{count} είδη · {catalog}: {sort}',
+  'lumen.books.headingSort.fewestEditionsHeading': 'Λιγότερες εκδόσεις',
+  'lumen.books.headingSort.leastPopularHeading': 'Λιγότερο δημοφιλή',
+  'lumen.books.headingSort.lowestRatedHeading': 'Χαμηλότερη βαθμολογία',
+  'lumen.books.headingSort.mostEditionsHeading': 'Περισσότερες εκδόσεις',
+  'lumen.books.headingSort.new': 'Νέα',
+  'lumen.books.headingSort.oldest': 'Παλαιότερα',
+  'lumen.books.headingSort.popular': 'Δημοφιλή',
+  'lumen.books.headingSort.random': 'Τυχαία σειρά',
+  'lumen.books.headingSort.topRated': 'Κορυφαία βαθμολογία',
+  'lumen.books.headingSort.trending': 'Σε άνοδο',
+  'lumen.books.inLibrary': 'Στη βιβλιοθήκη',
+  'lumen.books.inYourLibrary': 'Στη βιβλιοθήκη σας',
+  'lumen.books.library': 'Βιβλιοθήκη',
+  'lumen.books.libraryCheckIncomplete':
+    'Ο έλεγχος βιβλιοθήκης δεν ολοκληρώθηκε',
+  'lumen.books.libraryCheckLimit':
+    'Η βιβλιοθήκη υπερβαίνει το όριο ελέγχου. Τα αποτελέσματα της επιλογής «Όχι ακόμα» αποκρύπτονται, ώστε να μη χαρακτηριστούν λανθασμένα βιβλία που έχετε ήδη.',
+  'lumen.books.libraryCheckRetry':
+    'Ανανεώστε τη σελίδα για να επαναλάβετε τον έλεγχο της βιβλιοθήκης.',
+  'lumen.books.libraryCheckUnavailable':
+    'Ο έλεγχος βιβλιοθήκης δεν είναι διαθέσιμος',
+  'lumen.books.libraryStatusUnknown':
+    'Ορισμένα βιβλία δεν εμφανίζονται σε αυτή τη σελίδα, επειδή δεν ήταν δυνατό να επιβεβαιωθεί αν βρίσκονται στη βιβλιοθήκη. Επιλέξτε «Όλα» για να τα δείτε.',
+  'lumen.books.loadError': 'Δεν ήταν δυνατή η φόρτωση των βιβλίων',
+  'lumen.books.loadMoreBooks': 'Φόρτωση περισσότερων βιβλίων',
+  'lumen.books.loadMoreError':
+    'Δεν ήταν δυνατή η φόρτωση περισσότερων βιβλίων.',
+  'lumen.books.loadingMore': 'Φόρτωση περισσότερων βιβλίων…',
+  'lumen.books.newReleases': 'Νέες κυκλοφορίες',
+  'lumen.books.noFormatInLibrary':
+    'Δεν υπάρχουν διαθέσιμα {format} σε αυτή τη βιβλιοθήκη.',
+  'lumen.books.noMatches': 'Δεν βρέθηκαν βιβλία για αυτή την προβολή.',
+  'lumen.books.notYet': 'Όχι ακόμα',
+  'lumen.books.overview': 'Επισκόπηση',
+  'lumen.books.recommendations': 'Προτάσεις βιβλίων',
+  'lumen.books.retry': 'Δοκιμάστε ξανά',
+  'lumen.books.rowLoadError': 'Αυτή η σειρά δεν φορτώθηκε',
+  'lumen.books.search': 'Αναζήτηση: {catalog}…',
+  'lumen.books.searchAudiobooks': 'ηχητικά βιβλία και αφηγητές',
+  'lumen.books.searchBooks': 'βιβλία και συγγραφείς',
+  'lumen.books.searchBooksButton': 'Αναζήτηση βιβλίων',
+  'lumen.books.seeAll': 'Προβολή όλων',
+  'lumen.books.sort': 'Ταξινόμηση',
+  'lumen.books.sort.fewestEditions': 'Λιγότερες εκδόσεις',
+  'lumen.books.sort.leastPopular': 'Λιγότερο δημοφιλή',
+  'lumen.books.sort.lowestRated': 'Χαμηλότερη βαθμολογία',
+  'lumen.books.sort.mostEditions': 'Περισσότερες εκδόσεις',
+  'lumen.books.sort.newest': 'Νεότερα',
+  'lumen.books.sort.oldest': 'Παλαιότερα',
+  'lumen.books.sort.popular': 'Δημοφιλή',
+  'lumen.books.sort.random': 'Τυχαία σειρά',
+  'lumen.books.sort.rating': 'Βαθμολογία',
+  'lumen.books.sort.trending': 'Στις τάσεις',
+  'lumen.books.sortBy': 'Ταξινόμηση κατά…',
+  'lumen.books.topRated': 'Με την καλύτερη βαθμολογία',
+  'lumen.books.viewAllSeriesResults':
+    'Προβολή όλων των αποτελεσμάτων για σειρές',
+  'lumen.browse.4k': '4K',
+  'lumen.browse.4kUnavailable':
+    'Η εξερεύνηση περιεχομένου 4K δεν είναι διαθέσιμη',
+  'lumen.browse.all': 'Όλα',
+  'lumen.browse.allLanguages': 'Όλες οι γλώσσες',
+  'lumen.browse.allSoFar': 'Αυτά είναι όλα προς το παρόν',
+  'lumen.browse.any': 'Οποιοδήποτε',
+  'lumen.browse.anyCountry': 'Οποιαδήποτε χώρα',
+  'lumen.browse.anyNetwork': 'Οποιοδήποτε δίκτυο',
+  'lumen.browse.anyRating': 'Οποιαδήποτε βαθμολογία',
+  'lumen.browse.anyStatus': 'Οποιαδήποτε κατάσταση',
+  'lumen.browse.applyFilters': 'Εφαρμογή φίλτρων',
+  'lumen.browse.applyTitle': 'Εφαρμογή τίτλου',
+  'lumen.browse.availability': 'Διαθεσιμότητα',
+  'lumen.browse.availabilityQuality': 'Ποιότητα διαθέσιμου περιεχομένου',
+  'lumen.browse.availabilitySettings': 'ρυθμίσεις διαθεσιμότητας',
+  'lumen.browse.browseBy': 'Περιήγηση ανά',
+  'lumen.browse.browseGenres': 'Περιήγηση ανά είδος',
+  'lumen.browse.checkedPopular':
+    'Ελέγχθηκαν τα {count} δημοφιλέστερα στην κατηγορία «{media}».',
+  'lumen.browse.clearFilters': 'Εκκαθάριση φίλτρων ανακάλυψης',
+  'lumen.browse.filters': 'Φίλτρα',
+  'lumen.browse.filtersDone': 'Εμφάνιση αποτελεσμάτων',
+  'lumen.browse.removeFilter': 'Αφαίρεση: {name}',
+  'lumen.browse.notFilter': 'Εξαίρεση: {name}',
+  'lumen.browse.activeFilters': 'Ενεργά φίλτρα',
+  'lumen.filters.clearAll': 'Εκκαθάριση όλων',
+  'lumen.search.someSourcesFailed':
+    'Ορισμένες πηγές δεν απάντησαν ({sources}).',
+  'lumen.search.source.books': 'Βιβλία',
+  'lumen.search.source.comics': 'Κόμικς',
+  'lumen.search.source.titles': 'Ταινίες, σειρές και μουσική',
+  'lumen.search.source.some': 'ορισμένοι πάροχοι',
+  'lumen.detail.moreActions': 'Περισσότερες ενέργειες',
+  'lumen.detail.more': 'Περισσότερα',
+  'lumen.detail.close': 'Κλείσιμο',
+  'lumen.detail.showMore': 'Εμφάνιση περισσότερων',
+  'lumen.detail.showLess': 'Εμφάνιση λιγότερων',
+  'lumen.account.jumpTo': 'Μετάβαση σε',
+  'lumen.account.importLists': 'Εισαγωγή λιστών',
+  'lumen.me.importLists': 'Εισαγωγή λιστών',
+  'lumen.me.importListsHelp':
+    'Λίστες παρακολούθησης του IMDb και ράφια του Goodreads και του Hardcover',
+  'lumen.music.player.hearth': 'Εφαρμογή Hearth',
+  'lumen.music.player.hearthHelp':
+    'Ανοίγει το περιεχόμενο στην εφαρμογή Hearth σε αυτό το τηλέφωνο.',
+  'lumen.music.backToDiscover': 'Επιστροφή στην ενότητα «Ανακαλύψτε»',
+  'lumen.adminSettings.musicAppsTitle': 'Εφαρμογές μουσικής',
+  'lumen.adminSettings.musicAppsHelp':
+    'Οι εφαρμογές που μπορούν να επιλέξουν οι χρήστες για την αναπαραγωγή μουσικής. Το Aurral διατίθεται μόνο αν έχει ρυθμιστεί υπηρεσία Aurral, ενώ το Hearth μόνο σε τηλέφωνα Android. Αν δεν είναι ενεργοποιημένη καμία εφαρμογή, η αναπαραγωγή απενεργοποιείται, αλλά τα αποσπάσματα των τραγουδιών παραμένουν διαθέσιμα.',
+  'lumen.adminSettings.musicDefaultApp': 'Προεπιλεγμένη εφαρμογή',
+  'lumen.adminSettings.youPageTitle': 'Σελίδα «Εσείς»',
+  'lumen.adminSettings.youPageHelp':
+    'Τι βλέπουν στη σελίδα «Εσείς» οι χρήστες που δεν είναι διαχειριστές. Οι διαχειριστές βλέπουν πάντα τα πάντα, ώστε να μη χάσει κανείς την πρόσβαση. Όταν μια ρύθμιση αποκρύπτεται, διατηρείται η αποθηκευμένη επιλογή κάθε χρήστη ή, αν δεν υπάρχει, η προεπιλογή.',
+  'lumen.adminSettings.youPageHide': 'Απόκρυψη της σελίδας «Εσείς»',
+  'lumen.adminSettings.youPageHideHelp':
+    'Αφαιρεί την καρτέλα «Εσείς» από τα τηλέφωνα. Οι επιλογές «Το προφίλ μου» και «Αποσύνδεση» παραμένουν στο μενού.',
+  'lumen.adminSettings.youPageShow': 'Εμφάνιση: {section}',
+  'lumen.podcasts.followingFilter': 'Ακολουθείτε',
+  'lumen.podcasts.filterAll': 'Όλα',
+  'lumen.podcasts.filterFollowing': 'Ακολουθείτε',
+  'lumen.podcasts.filterNotFollowing': 'Δεν ακολουθείτε',
+  'lumen.podcasts.noneFollowed':
+    'Δεν ακολουθείτε ακόμη καμία από αυτές τις εκπομπές.',
+  'lumen.podcasts.allFollowed': 'Ακολουθείτε ήδη όλες τις εκπομπές εδώ.',
+  'lumen.browse.clearNetwork': 'Αφαίρεση δικτύου {name}',
+  'lumen.browse.clearStudio': 'Αφαίρεση στούντιο {name}',
+  'lumen.browse.clearSubjectTags': 'Αφαίρεση θεματικών ετικετών',
+  'lumen.browse.contentRating': 'Ηλικιακή κατάταξη',
+  'lumen.browse.countries': 'χώρες',
+  'lumen.browse.countryOfOrigin': 'Χώρα προέλευσης',
+  'lumen.browse.excludeStatus': 'Εξαίρεση κατάστασης',
+  'lumen.browse.excludeStudio': 'Εξαίρεση στούντιο',
+  'lumen.browse.filterByTitle': 'Φίλτρο τίτλου',
+  'lumen.browse.follow': 'Ακολουθήστε: {name}',
+  'lumen.browse.genreArtwork': 'εικόνες ειδών',
+  'lumen.browse.genres': 'είδη',
+  'lumen.browse.hd': 'HD',
+  'lumen.browse.libraryOrder': 'Σειρά βιβλιοθήκης',
+  'lumen.browse.loadFailed': 'Αδυναμία φόρτωσης: {what}',
+  'lumen.browse.loadMoreFailure':
+    'Δεν ήταν δυνατή η φόρτωση περισσότερων αποτελεσμάτων.',
+  'lumen.browse.loadingMore': 'Φόρτωση περισσότερων αποτελεσμάτων…',
+  'lumen.browse.loadingStreamingRegion': 'Φόρτωση περιοχής streaming…',
+  'lumen.browse.lookFurther': 'Ψάξτε παραπέρα',
+  'lumen.browse.moreFilters': 'Περισσότερα φίλτρα',
+  'lumen.browse.movieGenreHeading': 'Είδη ταινιών',
+  'lumen.browse.movieHeading': 'Ταινίες',
+  'lumen.browse.network': 'Δίκτυο',
+  'lumen.browse.noGenres': 'Δεν βρέθηκαν είδη.',
+  'lumen.browse.noneFoundYet': 'Δεν έχει βρεθεί τίποτα ακόμη',
+  'lumen.browse.notOnServer': 'Δεν υπάρχει στον διακομιστή {server}',
+  'lumen.browse.nothingHere': 'Δεν υπάρχει τίποτα εδώ',
+  'lumen.browse.onServer': 'Στον διακομιστή {server}',
+  'lumen.browse.originalLanguage': 'Πρωτότυπη γλώσσα',
+  'lumen.browse.originalLanguages': 'πρωτότυπες γλώσσες',
+  'lumen.browse.productionStudios': 'Στούντιο παραγωγής',
+  'lumen.browse.range.apply': 'Εφαρμογή: {name}',
+  'lumen.browse.range.clear': 'Εκκαθάριση: {name}',
+  'lumen.browse.range.dates.high': 'Κυκλοφόρησε έως και',
+  'lumen.browse.range.dates.label': 'Φίλτρο ημερομηνίας κυκλοφορίας',
+  'lumen.browse.range.dates.low': 'Κυκλοφόρησε από',
+  'lumen.browse.range.dates.name': 'Ημερομηνίες κυκλοφορίας',
+  'lumen.browse.range.from': 'Από',
+  'lumen.browse.range.invalidOrder':
+    'Το κατώτερο όριο πρέπει να είναι μικρότερο ή ίσο με το ανώτερο.',
+  'lumen.browse.range.invalidSavedDate':
+    'Το αποθηκευμένο φίλτρο ημερομηνίας περιέχει μη έγκυρη ημερομηνία. Εισαγάγετε έγκυρη ημερομηνία ή καταργήστε το φίλτρο.',
+  'lumen.browse.range.rating.high': 'Μέγιστη βαθμολογία',
+  'lumen.browse.range.rating.label': 'Φίλτρο βαθμολογίας TMDB',
+  'lumen.browse.range.rating.low': 'Ελάχιστη βαθμολογία',
+  'lumen.browse.range.rating.name': 'Βαθμολογία',
+  'lumen.browse.range.runtime.high': 'Μέγιστη διάρκεια (λεπτά)',
+  'lumen.browse.range.runtime.label': 'Φίλτρο διάρκειας',
+  'lumen.browse.range.runtime.low': 'Ελάχιστη διάρκεια (λεπτά)',
+  'lumen.browse.range.runtime.name': 'Διάρκεια',
+  'lumen.browse.range.to': 'έως',
+  'lumen.browse.range.toPlaceholder': 'Έως',
+  'lumen.browse.range.votes.high': 'Μέγιστος αριθμός ψήφων',
+  'lumen.browse.range.votes.label': 'Φίλτρο αριθμού ψήφων TMDB',
+  'lumen.browse.range.votes.low': 'Ελάχιστος αριθμός ψήφων',
+  'lumen.browse.range.votes.name': 'Αριθμός ψήφων',
+  'lumen.browse.ratingRange': '{low} έως {high}',
+  'lumen.browse.searchMovies': 'Αναζήτηση ταινιών…',
+  'lumen.browse.searchSeries': 'Αναζήτηση σειρών…',
+  'lumen.browse.seriesGenreHeading': 'Είδη σειρών',
+  'lumen.browse.seriesHeading': 'Σειρές',
+  'lumen.browse.seriesStatus': 'Κατάσταση σειράς',
+  'lumen.browse.seriesStatusOption.0': 'Συνεχίζεται',
+  'lumen.browse.seriesStatusOption.1': 'Προγραμματισμένη',
+  'lumen.browse.seriesStatusOption.2': 'Σε παραγωγή',
+  'lumen.browse.seriesStatusOption.3': 'Ολοκληρώθηκε',
+  'lumen.browse.seriesStatusOption.4': 'Ακυρώθηκε',
+  'lumen.browse.seriesStatusOption.5': 'Πιλοτικό επεισόδιο',
+  'lumen.browse.showHdResults': 'Εμφάνιση αποτελεσμάτων HD',
+  'lumen.browse.sort': 'Ταξινόμηση',
+  'lumen.browse.sortOption.earliestReleaseDate':
+    'Παλαιότερη ημερομηνία κυκλοφορίας',
+  'lumen.browse.sortOption.fewestVotes': 'Λιγότερες ψήφοι',
+  'lumen.browse.sortOption.highestRevenue': 'Υψηλότερα έσοδα',
+  'lumen.browse.sortOption.latestReleaseDate': 'Νεότερη ημερομηνία κυκλοφορίας',
+  'lumen.browse.sortOption.leastPopular': 'Λιγότερο δημοφιλή',
+  'lumen.browse.sortOption.lowestRated': 'Χαμηλότερη βαθμολογία',
+  'lumen.browse.sortOption.lowestRevenue': 'Χαμηλότερα έσοδα',
+  'lumen.browse.sortOption.mostVotes': 'Περισσότερες ψήφοι',
+  'lumen.browse.sortOption.newest': 'Νεότερα',
+  'lumen.browse.sortOption.oldest': 'Παλαιότερα',
+  'lumen.browse.sortOption.popular': 'Δημοφιλή',
+  'lumen.browse.sortOption.titleAZ': 'Πρωτότυπος τίτλος A–Z',
+  'lumen.browse.sortOption.titleZA': 'Πρωτότυπος τίτλος Z–A',
+  'lumen.browse.sortOption.topRated': 'Υψηλότερη βαθμολογία',
+  'lumen.browse.streamingServices': 'Υπηρεσίες streaming',
+  'lumen.browse.subjectTags': 'Θεματικές ετικέτες',
+  'lumen.browse.subtitle.hoverOneClick':
+    'Περάστε τον δείκτη πάνω από μια αφίσα για να στείλετε αίτημα με ένα κλικ.',
+  'lumen.browse.subtitle.hoverRequest':
+    'Περάστε τον δείκτη πάνω από μια αφίσα για να ζητήσετε τον τίτλο.',
+  'lumen.browse.subtitle.openPoster':
+    'Ανοίξτε την αφίσα για να ζητήσετε τον τίτλο.',
+  'lumen.browse.subtitle.selectedSeasons':
+    'Επιλέξτε τις σεζόν που θέλετε στη σελίδα κάθε σειράς.',
+  'lumen.browse.subtitle.serverAvailability':
+    'Ό,τι υπάρχει στο {server} έχει πράσινο σημάδι επιλογής.',
+  'lumen.browse.subtitle.tapOneTap':
+    'Πατήστε το + σε μια αφίσα για να στείλετε αίτημα με ένα πάτημα.',
+  'lumen.browse.subtitle.tapRequest':
+    'Πατήστε το + σε μια αφίσα για να ζητήσετε τον τίτλο.',
+  'lumen.browse.subtitle.wholeSeries':
+    'Το αίτημα αφορά ολόκληρη τη σειρά. Θέλετε μόνο ορισμένες σεζόν; Αποεπιλέξτε όσες δεν θέλετε στη σελίδα της σειράς.',
+  'lumen.browse.title': 'Τίτλος',
+  'lumen.browse.tryFilters': 'Δοκιμάστε να αλλάξετε τα φίλτρα σας.',
+  'lumen.browse.useSavedDefault': 'Χρήση αποθηκευμένης προεπιλογής',
+  'lumen.bulkBooks.advancedOptions': 'Σύνθετες επιλογές αιτήματος',
+  'lumen.bulkBooks.audiobook': 'Ηχητικό βιβλίο',
+  'lumen.bulkBooks.bookService': 'Υπηρεσία βιβλίων',
+  'lumen.bulkBooks.bookServices': 'υπηρεσίες βιβλίων',
+  'lumen.bulkBooks.close': 'Κλείσιμο',
+  'lumen.bulkBooks.ebook': 'Ηλεκτρονικό βιβλίο',
+  'lumen.bulkBooks.format': 'Μορφή',
+  'lumen.bulkBooks.ineligible':
+    'Στη βιβλιοθήκη, σε αίτημα ή στη λίστα αποκλεισμού',
+  'lumen.bulkBooks.loadMore': 'Φόρτωση περισσότερων βιβλίων',
+  'lumen.bulkBooks.loadMoreFailure':
+    'Δεν ήταν δυνατή η φόρτωση περισσότερων βιβλίων.',
+  'lumen.bulkBooks.loadingServiceOptions':
+    'Φόρτωση επιλογών υπηρεσίας βιβλίων…',
+  'lumen.bulkBooks.me': 'Εγώ',
+  'lumen.bulkBooks.metadataProfile': 'Προφίλ μεταδεδομένων',
+  'lumen.bulkBooks.optionsLoadFailed':
+    'Δεν ήταν δυνατή η φόρτωση των επιλογών αιτήματος βιβλίων.',
+  'lumen.bulkBooks.qualityProfile': 'Προφίλ ποιότητας',
+  'lumen.bulkBooks.requestAs': 'Αίτημα ως',
+  'lumen.bulkBooks.requestTags': 'Ετικέτες αιτήματος',
+  'lumen.bulkBooks.resultSummary':
+    'Υποβλήθηκαν {created}, παραλείφθηκαν {skipped}, απέτυχαν {failed}.',
+  'lumen.bulkBooks.rootFolder': 'Ριζικός φάκελος',
+  'lumen.bulkBooks.selectedCount': '{selected} από {limit} επιλεγμένα',
+  'lumen.bulkBooks.serviceOptions': 'επιλογές υπηρεσίας βιβλίων',
+  'lumen.bulkBooks.submit': 'Αίτημα για τα επιλεγμένα βιβλία',
+  'lumen.bulkBooks.submitFailure':
+    'Δεν ήταν δυνατή η υποβολή του μαζικού αιτήματος.',
+  'lumen.bulkBooks.title': 'Αίτημα για βιβλία',
+  'lumen.bulkBooks.useDefault': 'Χρήση προεπιλογής',
+  'lumen.calendar.allMonitored': 'Όλες οι κυκλοφορίες υπό παρακολούθηση',
+  'lumen.calendar.allSources': 'όλες οι πηγές κυκλοφοριών',
+  'lumen.calendar.audiobook': 'Ηχητικό βιβλίο',
+  'lumen.calendar.available': 'Διαθέσιμο',
+  'lumen.calendar.category.game': 'Παιχνίδι για PC',
+  'lumen.calendar.category.modern': 'Σύγχρονη εξομοίωση',
+  'lumen.calendar.category.retro': 'Ρετρό εξομοίωση',
+  'lumen.calendar.changedFrom':
+    'Η ημερομηνία άλλαξε από {previous} σε {date} στις {changed}.',
+  'lumen.calendar.changedTo': 'σε {date} στις {changed}',
+  'lumen.calendar.dateType.albumRelease': 'Κυκλοφορία άλμπουμ',
+  'lumen.calendar.dateType.bookRelease': 'Κυκλοφορία βιβλίου',
+  'lumen.calendar.dateType.digitalRelease': 'Ψηφιακή κυκλοφορία',
+  'lumen.calendar.dateType.episodeRelease': 'Κυκλοφορία επεισοδίου',
+  'lumen.calendar.dateType.gameRelease': 'Κυκλοφορία παιχνιδιού',
+  'lumen.calendar.dateType.issueRelease': 'Κυκλοφορία τεύχους',
+  'lumen.calendar.dateType.physicalRelease': 'Κυκλοφορία σε φυσικό μέσο',
+  'lumen.calendar.dateType.theatricalRelease':
+    'Κυκλοφορία στους κινηματογράφους',
+  'lumen.calendar.description':
+    'Επερχόμενες κυκλοφορίες ταινιών, σειρών, μουσικής, βιβλίων, κόμικς, περιοδικών και παιχνιδιών για PC ή εξομοίωση, από τις υπηρεσίες απόκτησης περιεχομένου σας.',
+  'lumen.calendar.episode': 'Σεζόν {season}, επεισόδιο {episode}',
+  'lumen.calendar.filters': 'Φίλτρα ημερολογίου',
+  'lumen.calendar.includeUnmonitored':
+    'Συμπερίληψη τίτλων που δεν παρακολουθούνται',
+  'lumen.calendar.invalidResponse':
+    'Μη έγκυρη απόκριση από το ημερολόγιο κυκλοφοριών.',
+  'lumen.calendar.loading': 'Φόρτωση κυκλοφοριών…',
+  'lumen.calendar.media.albums': 'Μουσικά άλμπουμ',
+  'lumen.calendar.media.allMedia': 'Όλα τα πολυμέσα',
+  'lumen.calendar.media.books': 'Βιβλία',
+  'lumen.calendar.media.comics': 'Κόμικς',
+  'lumen.calendar.media.games': 'Παιχνίδια και εξομοίωση',
+  'lumen.calendar.media.magazines': 'Περιοδικά',
+  'lumen.calendar.media.movies': 'Ταινίες',
+  'lumen.calendar.media.series': 'Σειρές',
+  'lumen.calendar.mediaType': 'Τύπος πολυμέσων',
+  'lumen.calendar.month': 'Μήνας',
+  'lumen.calendar.myRequests': 'Τα αιτήματά μου',
+  'lumen.calendar.nextMonth': 'Επόμενος μήνας',
+  'lumen.calendar.noMatches':
+    'Δεν βρέθηκαν κυκλοφορίες για αυτόν τον μήνα με τα επιλεγμένα κριτήρια.',
+  'lumen.calendar.noReturned':
+    'Οι πηγές που ανταποκρίθηκαν δεν επέστρεψαν καμία κυκλοφορία.',
+  'lumen.calendar.partialSources':
+    'Δεν ήταν δυνατή η σύνδεση με ορισμένες πηγές κυκλοφοριών. Οι κυκλοφορίες τους ενδέχεται να μην εμφανίζονται.',
+  'lumen.calendar.partialTitle':
+    'Δεν ήταν δυνατή η σύνδεση με ορισμένες πηγές κυκλοφοριών.',
+  'lumen.calendar.partialBody': 'Οι κυκλοφορίες τους ενδέχεται να λείπουν.',
+  'lumen.calendar.previousMonth': 'Προηγούμενος μήνας',
+  'lumen.calendar.releases': 'κυκλοφορίες',
+  'lumen.calendar.requestedFor': 'Ζητήθηκε για {platform}',
+  'lumen.calendar.retryFailed':
+    'Η νέα προσπάθεια απέτυχε: {error} Εμφανίζονται τα προηγούμενα αποτελέσματα.',
+  'lumen.calendar.scope': 'Εύρος',
+  'lumen.calendar.showMore': 'Περισσότερες κυκλοφορίες',
+  'lumen.calendar.title': 'Ημερολόγιο κυκλοφοριών',
+  'lumen.calendar.truncated':
+    'Συμπληρώθηκε το όριο αποτελεσμάτων. Επιλέξτε τύπο πολυμέσων για να δείτε περισσότερες κυκλοφορίες.',
+  'lumen.calendar.upcoming': 'Προσεχώς',
+  'lumen.cards.titleView': 'Εμφάνιση τίτλων',
+  'lumen.cards.titleViewAction': '{view}: {action}',
+  'lumen.cards.titleViewAlways': 'Να εμφανίζονται πάντα οι τίτλοι στις αφίσες',
+  'lumen.cards.titleViewOnHover':
+    'Να εμφανίζονται οι τίτλοι όταν ο δείκτης βρίσκεται πάνω στην αφίσα ή όταν η αφίσα έχει την εστίαση',
+  'lumen.cards.outOn': 'Κυκλοφορεί: {date}',
+  'lumen.cards.requestEarly': 'Αίτημα πριν την κυκλοφορία',
+  'lumen.cards.ebook': 'ηλεκτρονικό βιβλίο',
+  'lumen.cards.audiobook': 'ηχητικό βιβλίο',
+  'lumen.cards.requestFormat': 'Αίτημα για {format}',
+  'lumen.cards.requestAnyway': 'Υποβολή αιτήματος παρ’ όλα αυτά',
+  'lumen.cards.bookRequested': 'Ζητήθηκε: {title} · {format}',
+  'lumen.cards.requestBookAnywayLabel':
+    'Υποβολή αιτήματος για {title} παρ’ όλα αυτά· δεν είναι γνωστό αν υπάρχει στη βιβλιοθήκη',
+  'lumen.cards.requestBookFormatLabel': 'Αίτημα για {title} ({format})',
+  'lumen.cards.listen': 'Ακρόαση',
+  'lumen.cards.read': 'Ανάγνωση',
+  'lumen.cards.chooseNarrator': 'Επιλογή αφηγητή',
+  'lumen.requestSummary.season': 'Σεζόν {numbers}',
+  'lumen.requestSummary.seasons': 'Σεζόν {numbers}',
+  'lumen.requestSummary.title4k': '{title} σε 4K',
+  'lumen.requestSummary.requestedSeasons': 'Ζητήθηκε: {title} · {seasons}',
+  'lumen.requestSummary.submitted': 'Υποβλήθηκε αίτημα για {title}',
+  'lumen.requestSummary.approvalRequested': 'Ζητήθηκε έγκριση για {title}',
+  'lumen.requestSummary.movieRequested': 'Ζητήθηκε: {title}',
+  'lumen.requestSummary.movieRequested4k': 'Ζητήθηκε: {title} σε 4K',
+  'lumen.requestSummary.episodesRequested': 'Ζητήθηκαν επεισόδια για {title}',
+  'lumen.category.adminHelp':
+    'Ένας διαχειριστής μπορεί να την ενεργοποιήσει στο SeerrNG, από τις Ρυθμίσεις › Γενικά › Κατηγορίες πολυμέσων.',
+  'lumen.category.backDiscover': 'Πίσω στο «Ανακαλύψτε»',
+  'lumen.category.disabledForAccount':
+    'Αυτή η κατηγορία είναι απενεργοποιημένη για τον λογαριασμό σας.',
+  'lumen.clientTokens.access': 'Πρόσβαση',
+  'lumen.clientTokens.copied': 'Το διακριτικό αντιγράφηκε.',
+  'lumen.clientTokens.copyFailure':
+    'Αντιγράψτε το διακριτικό με μη αυτόματο τρόπο από το πεδίο.',
+  'lumen.clientTokens.copyToken': 'Αντιγραφή διακριτικού',
+  'lumen.clientTokens.createFailure':
+    'Δεν ήταν δυνατή η επιβεβαίωση της δημιουργίας του διακριτικού. Ελέγξτε τη λίστα διακριτικών σας πριν δοκιμάσετε ξανά.',
+  'lumen.clientTokens.createToken': 'Δημιουργία διακριτικού',
+  'lumen.clientTokens.day': '{count} ημέρα',
+  'lumen.clientTokens.days': '{count} ημέρες',
+  'lumen.clientTokens.description':
+    'Συνδέστε μια εφαρμογή-πελάτη με τα δικαιώματα εξερεύνησης ή υποβολής αιτημάτων του λογαριασμού σας. Επιτρέπονται έως δέκα διακριτικά που δεν έχουν λήξει. Αν αλλάξετε τον κωδικό πρόσβασής σας, τα διακριτικά παύουν να ισχύουν.',
+  'lumen.clientTokens.discover': 'Ανακαλύψτε',
+  'lumen.clientTokens.discoverAndRequest': 'Εξερεύνηση και αιτήματα',
+  'lumen.clientTokens.discoverOnly': 'Μόνο εξερεύνηση',
+  'lumen.clientTokens.dismissToken': 'Απόκρυψη διακριτικού',
+  'lumen.clientTokens.empty': 'Δεν υπάρχουν ακόμη διακριτικά πελάτη.',
+  'lumen.clientTokens.expired': 'Έχει λήξει',
+  'lumen.clientTokens.expires': 'Λήγει',
+  'lumen.clientTokens.expiresAfter': 'Λήγει σε',
+  'lumen.clientTokens.keepToken': 'Διατήρηση διακριτικού',
+  'lumen.clientTokens.limitReached':
+    'Ανακαλέστε ένα υπάρχον διακριτικό πελάτη πριν δημιουργήσετε άλλο.',
+  'lumen.clientTokens.loadFailureTitle':
+    'Δεν ήταν δυνατή η φόρτωση των διακριτικών πελάτη',
+  'lumen.clientTokens.loadForbidden': 'Δεν έχετε δικαίωμα να το κάνετε αυτό.',
+  'lumen.clientTokens.loadNetworkFailure':
+    'Δεν ήταν δυνατή η επικοινωνία με τον διακομιστή. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.',
+  'lumen.clientTokens.loadOffline':
+    'Είστε εκτός σύνδεσης. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.',
+  'lumen.clientTokens.loadRateLimited':
+    'Υποβλήθηκαν υπερβολικά πολλά αιτήματα. Περιμένετε ένα λεπτό και δοκιμάστε ξανά.',
+  'lumen.clientTokens.loadServerFailure':
+    'Παρουσιάστηκε πρόβλημα στον διακομιστή. Δοκιμάστε ξανά σε λίγο.',
+  'lumen.clientTokens.loadSessionExpired':
+    'Η συνεδρία σας έληξε. Συνδεθείτε ξανά.',
+  'lumen.clientTokens.loadTimeout':
+    'Ο διακομιστής άργησε να απαντήσει. Δοκιμάστε ξανά.',
+  'lumen.clientTokens.loadUnknownFailure': 'Η φόρτωση απέτυχε',
+  'lumen.clientTokens.loading': 'Φόρτωση διακριτικών πελάτη…',
+  'lumen.clientTokens.newToken': 'Νέο διακριτικό',
+  'lumen.clientTokens.newTokenLabel': 'Νέο διακριτικό πελάτη',
+  'lumen.clientTokens.request': 'Αίτημα',
+  'lumen.clientTokens.requestOnly': 'Μόνο αιτήματα',
+  'lumen.clientTokens.retry': 'Δοκιμάστε ξανά',
+  'lumen.clientTokens.revoke': 'Ανάκληση',
+  'lumen.clientTokens.revokeBody': 'Το «{name}» θα χάσει αμέσως την πρόσβαση.',
+  'lumen.clientTokens.revokeFailure':
+    'Δεν ήταν δυνατή η επιβεβαίωση της ανάκλησης. Ανανεώστε τη λίστα πριν δοκιμάσετε ξανά.',
+  'lumen.clientTokens.revokeNamed': 'Ανάκληση διακριτικού {name}',
+  'lumen.clientTokens.revokeTitle': 'Να ανακληθεί αυτό το διακριτικό;',
+  'lumen.clientTokens.revokeToken': 'Ανάκληση διακριτικού',
+  'lumen.clientTokens.revoked': 'Το διακριτικό ανακλήθηκε.',
+  'lumen.clientTokens.secretShownOnce':
+    'Αντιγράψτε τώρα αυτό το διακριτικό. Το SeerrNG το εμφανίζει μόνο μία φορά.',
+  'lumen.clientTokens.title': 'Διακριτικά εφαρμογών-πελατών',
+  'lumen.clientTokens.tokenName': 'Όνομα διακριτικού',
+  'lumen.clientTokens.yourTokens': 'Τα διακριτικά σας',
+  'lumen.collectors.description':
+    'Κυκλοφορίες που μοιράζονται οι συλλέκτες που ακολουθείτε. Σε κάθε κυκλοφορία αναφέρεται γιατί εμφανίζεται εδώ.',
+  'lumen.collectors.empty':
+    'Οι συλλέκτες που ακολουθείτε δεν έχουν μοιραστεί ακόμα τίποτα.',
+  'lumen.collectors.followArtist': 'Ακολουθήστε τις κυκλοφορίες του καλλιτέχνη',
+  'lumen.collectors.followFailed':
+    'Δεν ήταν δυνατή η παρακολούθηση του καλλιτέχνη.',
+  'lumen.collectors.followNotConfirmed': 'Η παρακολούθηση δεν επιβεβαιώθηκε.',
+  'lumen.collectors.followedNotice': 'Ακολουθείτε πλέον τον καλλιτέχνη.',
+  'lumen.collectors.following': 'Ακολουθείτε',
+  'lumen.collectors.followingProgress': 'Ενεργοποίηση παρακολούθησης…',
+  'lumen.collectors.noAlbum': 'Δεν βρέθηκε αντίστοιχο άλμπουμ στον κατάλογο',
+  'lumen.collectors.openAlbum': 'Άνοιγμα άλμπουμ',
+  'lumen.collectors.openSettings': 'Άνοιγμα ρυθμίσεων Soulseek',
+  'lumen.collectors.sharedMany': 'Κοινοποίηση από {count} έμπιστους συλλέκτες',
+  'lumen.collectors.sharedOne': 'Κοινοποίηση από {count} έμπιστο συλλέκτη',
+  'lumen.collectors.title': 'Επιλογές συλλεκτών',
+  'lumen.collectors.unavailable':
+    'Οι επιλογές συλλεκτών απαιτούν slskdN με ενεργοποιημένη την ομοσπονδία κοινωνικής δικτύωσης. Ένας διαχειριστής μπορεί να το συνδέσει από τις Ρυθμίσεις → Υπηρεσίες.',
+  'lumen.collectors.what': 'επιλογές συλλεκτών',
+  'lumen.common.request': 'Αίτημα',
+  'lumen.common.requestFailed': 'Δεν ήταν δυνατή η υποβολή του αιτήματος.',
+  'lumen.common.requestSubmitted': 'Το αίτημα υποβλήθηκε.',
+  'lumen.common.retry': 'Δοκιμάστε ξανά',
+  'lumen.detail.advancedOptions': 'Σύνθετες επιλογές αιτήματος',
+  'lumen.detail.confirmPinFailure':
+    'Δεν ήταν δυνατή η επιβεβαίωση της αποθηκευμένης προτίμησης για «{preference}».',
+  'lumen.detail.creditPreference': 'συντελεστής',
+  'lumen.detail.crew': 'Συντελεστές',
+  'lumen.detail.default': 'προεπιλογή',
+  'lumen.detail.folder': 'Φάκελος',
+  'lumen.detail.ignoreQuota': 'Παράβλεψη ορίου αιτημάτων',
+  'lumen.detail.keepOpen': 'Να παραμένει ανοιχτή η ενότητα «{label}»',
+  'lumen.detail.loadMovie': 'Δεν ήταν δυνατή η φόρτωση της ταινίας',
+  'lumen.detail.loadSeries': 'Δεν ήταν δυνατή η φόρτωση της σειράς',
+  'lumen.detail.movieDetails': 'Λεπτομέρειες ταινίας',
+  'lumen.detail.movieDetailsPreference': 'λεπτομέρειες ταινίας',
+  'lumen.movie.collection': 'Συλλογή',
+  'lumen.movie.collectionSize': 'Μέγεθος συλλογής: {count} ταινίες',
+  'lumen.movie.collectionLoading': 'Φόρτωση λεπτομερειών συλλογής…',
+  'lumen.movie.collectionLoadFailed':
+    'Δεν ήταν δυνατή η φόρτωση των λεπτομερειών της συλλογής.',
+  'lumen.detail.tvDetails': 'Λεπτομέρειες σειράς',
+  'lumen.detail.tvDetailsPreference': 'λεπτομέρειες σειράς',
+  'lumen.detail.bookDetails': 'Λεπτομέρειες βιβλίου',
+  'lumen.detail.bookDetailsPreference': 'λεπτομέρειες βιβλίου',
+  'lumen.detail.albumDetails': 'Λεπτομέρειες άλμπουμ',
+  'lumen.detail.albumDetailsPreference': 'λεπτομέρειες άλμπουμ',
+  'lumen.detail.artistListPreference': 'λίστα καλλιτεχνών',
+  'lumen.detail.collectionPreference': 'συλλογή',
+  'lumen.bookDetail.collectionTitle': 'Συλλογή',
+  'lumen.bookDetail.collectionSize': 'Μέγεθος συλλογής: {count} βιβλία',
+  'lumen.bookDetail.loadingCollection': 'Φόρτωση συλλογής…',
+  'lumen.detail.languageProfile': 'Προφίλ γλώσσας',
+  'lumen.detail.loadingServers': 'Φόρτωση διακομιστών…',
+  'lumen.detail.me': 'Εγώ',
+  'lumen.detail.metadataLanguage': 'Γλώσσα μεταδεδομένων',
+  'lumen.detail.noCredits': 'Δεν υπάρχουν διαθέσιμα στοιχεία συντελεστών.',
+  'lumen.detail.noServer':
+    'Δεν υπάρχει διακομιστής {service} για επιλογή. Το SeerrNG χρησιμοποιεί τις προεπιλογές του.',
+  'lumen.detail.noSubjectTags': 'Δεν υπάρχουν θεματικές ετικέτες.',
+  'lumen.detail.overview': 'Σύνοψη',
+  'lumen.detail.overviewUnavailable': 'Η σύνοψη δεν είναι διαθέσιμη',
+  'lumen.detail.overviewPreference': 'σύνοψη',
+  'lumen.detail.openFullCast': 'Όλοι οι ηθοποιοί',
+  'lumen.detail.openFullCrew': 'Όλο το συνεργείο',
+  'lumen.detail.quality': 'Ποιότητα',
+  'lumen.detail.requestAs': 'Αίτημα ως',
+  'lumen.detail.requestTags': 'Ετικέτες αιτήματος',
+  'lumen.detail.savePinFailure':
+    'Δεν ήταν δυνατή η αποθήκευση της προτίμησης «{preference}». Δοκιμάστε ξανά.',
+  'lumen.detail.seasonOrder': 'Σειρά σεζόν',
+  'lumen.detail.server': 'Διακομιστής',
+  'lumen.detail.showAllCredits': 'Εμφάνιση και των {count} συντελεστών',
+  'lumen.detail.showFewerCredits': 'Εμφάνιση λιγότερων συντελεστών',
+  'lumen.detail.showSubjectTags': 'Εμφάνιση θεματικών ετικετών',
+  'lumen.detail.sonarrDefault': 'Προεπιλογή Sonarr',
+  'lumen.detail.starring': 'Πρωταγωνιστούν',
+  'lumen.detail.subjectTagPreference': 'θεματική ετικέτα',
+  'lumen.detail.subjectTags': 'Θεματικές ετικέτες',
+  'lumen.detail.trailer': 'Τρέιλερ',
+  'lumen.discover.added': 'Προστέθηκε: {date}',
+  'lumen.discover.browseByGenre': 'Περιήγηση ανά είδος',
+  'lumen.discover.discoverTitles': 'Ανακαλύψτε τίτλους',
+  'lumen.discover.newOn': 'Νέα στο {server}',
+  'lumen.discover.noPopularTitles': 'Δεν υπάρχουν διαθέσιμοι δημοφιλείς τίτλοι',
+  'lumen.discover.popularBooks': 'Δημοφιλή βιβλία',
+  'lumen.discover.searchVideo': 'Ταινίες και σειρές…',
+  'lumen.discover.shelfLoadFailed':
+    'Δεν ήταν δυνατή η φόρτωση αυτής της ενότητας',
+  'lumen.discover.trending': 'Στις τάσεις',
+  'lumen.discover.trendingThisWeek': 'Στις τάσεις αυτή την εβδομάδα',
+  'lumen.discoveryAccounts.accountsWhat': 'λογαριασμοί παρακολούθησης',
+  'lumen.discoveryAccounts.allowWrites':
+    'Να επιτρέπονται αλλαγές στο {provider}',
+  'lumen.discoveryAccounts.anilistIncomplete':
+    'Η εξουσιοδότηση στο AniList δεν ολοκληρώθηκε.',
+  'lumen.discoveryAccounts.applicationUrl':
+    'Για να συνδέσετε το Trakt, ανοίξτε το Lumen στη διεύθυνση URL που έχει οριστεί για την εφαρμογή SeerrNG.',
+  'lumen.discoveryAccounts.askAdministrator':
+    'Ζητήστε από τον διαχειριστή του SeerrNG να ρυθμίσει τη διασύνδεση.',
+  'lumen.discoveryAccounts.authorizationCode':
+    'Κωδικός εξουσιοδότησης {provider}',
+  'lumen.discoveryAccounts.authorizeProvider': 'Εξουσιοδότηση στο {provider}',
+  'lumen.discoveryAccounts.cancel': 'Ακύρωση',
+  'lumen.discoveryAccounts.cancelConnection': 'Ακύρωση σύνδεσης με {provider}',
+  'lumen.discoveryAccounts.completeConnection':
+    'Ολοκλήρωση σύνδεσης με {provider}',
+  'lumen.discoveryAccounts.configurationWhat':
+    'ρυθμίσεις υπηρεσίας παρακολούθησης',
+  'lumen.discoveryAccounts.connect': 'Σύνδεση με {provider}',
+  'lumen.discoveryAccounts.connectFailure':
+    'Δεν ήταν δυνατή η σύνδεση με {provider}.',
+  'lumen.discoveryAccounts.disconnectBody':
+    'Το SeerrNG θα πάψει να χρησιμοποιεί αυτόν τον λογαριασμό παρακολούθησης.',
+  'lumen.discoveryAccounts.disconnectConfirm': 'Αποσύνδεση',
+  'lumen.discoveryAccounts.disconnectProvider': 'Αποσύνδεση από {provider}',
+  'lumen.discoveryAccounts.disconnectTitle':
+    'Να γίνει αποσύνδεση από {provider};',
+  'lumen.discoveryAccounts.empty':
+    'Δεν έχει συνδεθεί κανένας λογαριασμός παρακολούθησης.',
+  'lumen.discoveryAccounts.errorNetwork':
+    'Δεν ήταν δυνατή η επικοινωνία με τον διακομιστή. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.',
+  'lumen.discoveryAccounts.errorOffline':
+    'Είστε εκτός σύνδεσης. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.',
+  'lumen.discoveryAccounts.errorPermission':
+    'Δεν έχετε δικαίωμα να εκτελέσετε αυτή την ενέργεια.',
+  'lumen.discoveryAccounts.errorRateLimit':
+    'Υποβλήθηκαν πάρα πολλά αιτήματα. Περιμένετε ένα λεπτό και δοκιμάστε ξανά.',
+  'lumen.discoveryAccounts.errorServer':
+    'Παρουσιάστηκε πρόβλημα στον διακομιστή. Δοκιμάστε ξανά σε λίγο.',
+  'lumen.discoveryAccounts.errorSession':
+    'Η συνεδρία σας έληξε. Συνδεθείτε ξανά.',
+  'lumen.discoveryAccounts.errorTimeout':
+    'Ο διακομιστής δεν απάντησε εγκαίρως. Δοκιμάστε ξανά.',
+  'lumen.discoveryAccounts.heading': 'Λογαριασμοί παρακολούθησης',
+  'lumen.discoveryAccounts.invalidAniListLink':
+    'Μη έγκυρος σύνδεσμος εξουσιοδότησης AniList.',
+  'lumen.discoveryAccounts.invalidResponse':
+    'Μη έγκυρη απόκριση για τον λογαριασμό παρακολούθησης.',
+  'lumen.discoveryAccounts.invalidSimklCode':
+    'Μη έγκυρος κωδικός συσκευής Simkl.',
+  'lumen.discoveryAccounts.invalidTraktLink':
+    'Μη έγκυρος σύνδεσμος εξουσιοδότησης Trakt.',
+  'lumen.discoveryAccounts.keepConnected': 'Διατήρηση σύνδεσης',
+  'lumen.discoveryAccounts.loading': 'Φόρτωση λογαριασμών παρακολούθησης…',
+  'lumen.discoveryAccounts.openDiscoverySettings':
+    'Άνοιγμα ρυθμίσεων ανακάλυψης',
+  'lumen.discoveryAccounts.providerUpdateFailure':
+    'Δεν ήταν δυνατή η ενημέρωση του λογαριασμού παρακολούθησης.',
+  'lumen.discoveryAccounts.reconnect': 'Επανασύνδεση με {provider}',
+  'lumen.discoveryAccounts.setupRequiredPlural':
+    'Οι υπηρεσίες {providers} χρειάζονται ρύθμιση πριν από τη σύνδεση.',
+  'lumen.discoveryAccounts.setupRequiredSingular':
+    'Η υπηρεσία {providers} χρειάζεται ρύθμιση πριν από τη σύνδεση.',
+  'lumen.discoveryAccounts.simklExpired':
+    'Η εξουσιοδότηση στο Simkl έληξε. Ξεκινήστε ξανά για να λάβετε νέο κωδικό.',
+  'lumen.discoveryAccounts.simklInstruction':
+    'Εισαγάγετε τον κωδικό {code} στο Simkl. Ο κωδικός λήγει στις {time}.',
+  'lumen.discoveryAccounts.startFailure':
+    'Δεν ήταν δυνατή η έναρξη της εξουσιοδότησης στο {provider}.',
+  'lumen.discoveryAccounts.traktDenied':
+    'Η εξουσιοδότηση στο Trakt απορρίφθηκε.',
+  'lumen.discoveryAccounts.traktExpired':
+    'Η εξουσιοδότηση στο Trakt έληξε. Ξεκινήστε ξανά.',
+  'lumen.discoveryAccounts.traktIncomplete':
+    'Η εξουσιοδότηση στο Trakt δεν ολοκληρώθηκε.',
+  'lumen.discoveryRegions.any.language': 'Οποιαδήποτε γλώσσα',
+  'lumen.discoveryRegions.any.region': 'Οποιαδήποτε περιοχή',
+  'lumen.discoveryRegions.confirmFailure':
+    'Δεν ήταν δυνατή η επιβεβαίωση των αποθηκευμένων ρυθμίσεων εξερεύνησης.',
+  'lumen.discoveryRegions.field.blocklistLanguage':
+    'Γλώσσα για τη λίστα αποκλεισμού',
+  'lumen.discoveryRegions.field.blocklistRegion':
+    'Περιοχή για τη λίστα αποκλεισμού',
+  'lumen.discoveryRegions.field.discoverRegion': 'Περιοχή εξερεύνησης',
+  'lumen.discoveryRegions.field.originalLanguage': 'Πρωτότυπη γλώσσα',
+  'lumen.discoveryRegions.field.streamingRegion': 'Περιοχή υπηρεσιών streaming',
+  'lumen.discoveryRegions.languages': 'γλώσσες',
+  'lumen.discoveryRegions.loading': 'Φόρτωση ρυθμίσεων περιοχής εξερεύνησης…',
+  'lumen.discoveryRegions.regions': 'Περιοχές',
+  'lumen.discoveryRegions.save': 'Αποθήκευση ρυθμίσεων περιοχής εξερεύνησης',
+  'lumen.discoveryRegions.saveFailure':
+    'Δεν ήταν δυνατή η αποθήκευση των ρυθμίσεων περιοχής εξερεύνησης.',
+  'lumen.discoveryRegions.saved':
+    'Οι ρυθμίσεις περιοχής εξερεύνησης αποθηκεύτηκαν.',
+  'lumen.discoveryRegions.settings': 'ρυθμίσεις περιοχής εξερεύνησης',
+  'lumen.discoveryRegions.title': 'Περιοχές και γλώσσες εξερεύνησης',
+  'lumen.discoveryRegions.visibility.hideAvailable':
+    'Απόκρυψη διαθέσιμων τίτλων',
+  'lumen.discoveryRegions.visibility.hideBlocklisted':
+    'Απόκρυψη τίτλων της λίστας αποκλεισμού από τους διαχειριστές της',
+  'lumen.discoveryRegions.visibility.hideRequested':
+    'Απόκρυψη τίτλων για τους οποίους υπάρχει αίτημα',
+  'lumen.discoveryRegions.visibility.includeAdult':
+    'Εμφάνιση περιεχομένου ενηλίκων στην αναζήτηση και την εξερεύνηση του TMDB',
+  'lumen.downloads.actionFailed':
+    'Δεν ήταν δυνατή η επιβεβαίωση της ενέργειας: {message} Ελέγξτε την προειδοποίηση που εμφανίζεται πριν δοκιμάσετε ξανά.',
+  'lumen.downloads.page': 'Σελίδα {page}',
+  'lumen.downloads.previewFailed':
+    'Δεν ήταν δυνατή η προεπισκόπηση αυτών των αρχείων.',
+  'lumen.downloads.previewLoading': 'Φόρτωση προεπισκόπησης αρχείων…',
+  'lumen.downloads.searchFailed':
+    'Δεν ήταν δυνατή η αναζήτηση στη βιβλιοθήκη αυτής της υπηρεσίας.',
+  'lumen.error.loadFailed': 'Δεν ήταν δυνατή η φόρτωση αυτού του περιεχομένου.',
+  'lumen.error.loadWhat': 'Αποτυχία φόρτωσης: {what}',
+  'lumen.error.what.gameContent': 'εκδόσεις και πρόσθετα παιχνιδιών',
+  'lumen.error.what.movieProviders': 'πάροχοι ταινιών',
+  'lumen.error.what.seriesProviders': 'πάροχοι σειρών',
+  'lumen.error.what.thisPage': 'αυτή η σελίδα',
+  'lumen.error.what.platformMatches': 'αντιστοιχίσεις πλατφορμών',
+  'lumen.error.what.sportarrIntegration': 'ενσωμάτωση Sportarr',
+  'lumen.error.what.setupSettings': 'ρυθμίσεις εγκατάστασης',
+  'lumen.error.what.setup': 'εγκατάσταση',
+  'lumen.error.what.accessRequests': 'αιτήματα πρόσβασης στην τηλεόραση',
+  'lumen.error.noPermission': 'Δεν έχετε δικαίωμα να κάνετε αυτή την ενέργεια.',
+  'lumen.error.offline':
+    'Είστε εκτός σύνδεσης. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.',
+  'lumen.error.rateLimited':
+    'Υποβλήθηκαν πάρα πολλά αιτήματα. Περιμένετε ένα λεπτό και δοκιμάστε ξανά.',
+  'lumen.error.requestFailed': 'Το αίτημα απέτυχε. Δοκιμάστε ξανά.',
+  'lumen.error.serverProblem':
+    'Παρουσιάστηκε πρόβλημα στον διακομιστή. Δοκιμάστε ξανά σε λίγο.',
+  'lumen.error.serverUnreachable':
+    'Δεν ήταν δυνατή η επικοινωνία με τον διακομιστή. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.',
+  'lumen.error.sessionEnded': 'Η συνεδρία σας έληξε. Συνδεθείτε ξανά.',
+  'lumen.error.timeout': 'Ο διακομιστής άργησε να απαντήσει. Δοκιμάστε ξανά.',
+  'lumen.pageBoundary.body':
+    'Το υπόλοιπο Lumen εξακολουθεί να λειτουργεί. Δοκιμάστε ξανά ή επιλέξτε άλλη σελίδα.',
+  'lumen.pageBoundary.reload': 'Επαναφόρτωση',
+  'lumen.pageBoundary.title': 'Κάτι πήγε στραβά σε αυτή τη σελίδα',
+  'lumen.followButton.follow': 'Ακολουθήστε',
+  'lumen.followButton.followFutureVolumes': 'Ακολουθήστε τους επόμενους τόμους',
+  'lumen.followButton.followNarrator': 'Ακολουθήστε: {name}',
+  'lumen.followButton.followStoryExpansions':
+    'Ακολουθήστε τις επεκτάσεις της ιστορίας',
+  'lumen.followButton.following': 'Ακολουθείτε',
+  'lumen.followButton.confirmFailure':
+    'Δεν ήταν δυνατή η επιβεβαίωση της αλλαγής στο «Ακολουθείτε». Επαναφορτώστε τη σελίδα και δοκιμάστε ξανά.',
+  'lumen.followButton.statusRefreshed':
+    'Η κατάσταση στο «Ακολουθείτε» ανανεώθηκε. Ελέγξτε ποια ενέργεια είναι τώρα διαθέσιμη.',
+  'lumen.followButton.retryStatus': 'Νέος έλεγχος κατάστασης',
+  'lumen.followButton.updateFailed':
+    'Δεν ήταν δυνατή η ενημέρωση του «Ακολουθείτε»',
+  'lumen.following.accessRequired':
+    'Για να χρησιμοποιήσετε το «Ακολουθείτε», χρειάζεστε δικαίωμα υποβολής αιτημάτων.',
+  'lumen.following.description':
+    'Ενημερώσεις για τα πρόσωπα, τις εταιρείες παραγωγής, τα δίκτυα, τα είδη, τους αφηγητές, τις σειρές, τα παιχνίδια, τους καλλιτέχνες και τα έργα που ακολουθείτε. Κάθε ενημέρωση εξηγεί γιατί εμφανίστηκε.',
+  'lumen.following.from': 'Από: {subject}',
+  'lumen.following.howBody':
+    'Πατήστε «Ακολουθήστε» σε ένα πρόσωπο, μια εταιρεία παραγωγής, ένα δίκτυο, ένα είδος, έναν αφηγητή, μια σειρά, ένα παιχνίδι, έναν καλλιτέχνη ή ένα έργο τροποποίησης. Ο πρώτος έλεγχος μπορεί να εμφανίσει έως τρεις προσεχείς τίτλους ανά τύπο πολυμέσων. Οι επόμενοι έλεγχοι προσθέτουν νέες εγγραφές για πρόσφατους ή προσεχείς τίτλους. Το SeerrNG κάνει έλεγχο περίπου κάθε 30 λεπτά. Η αναγραφόμενη ημερομηνία κυκλοφορίας δεν επιβεβαιώνει ότι ο τίτλος είναι διαθέσιμος στη βιβλιοθήκη. Δεν υποβάλλονται αιτήματα εκ μέρους σας, εκτός αν ενεργοποιήσετε την «Αυτόματη υποβολή αιτημάτων», η οποία διατίθεται μόνο για βιβλία.',
+  'lumen.following.howHeading': 'Πώς λειτουργεί το «Ακολουθείτε»',
+  'lumen.following.loadingSubscriptions': 'Φόρτωση συνδρομών…',
+  'lumen.following.loadingUpdates': 'Φόρτωση ενημερώσεων…',
+  'lumen.following.markAllSeen': 'Σήμανση όλων ως αναγνωσμένων ({count})',
+  'lumen.following.markSeen': 'Σήμανση ως αναγνωσμένου: {title}',
+  'lumen.following.markSeenButton': 'Σήμανση ως αναγνωσμένου',
+  'lumen.following.nextPage': 'Επόμενη σελίδα',
+  'lumen.following.noSubscriptions': 'Δεν ακολουθείτε τίποτα ακόμα.',
+  'lumen.following.noUpdates': 'Δεν υπάρχουν ενημερώσεις σε αυτή τη σελίδα.',
+  'lumen.following.empty':
+    'Δεν υπάρχουν ακόμα ενημερώσεις για όσα ακολουθείτε.',
+  'lumen.following.notifyMe': 'Ειδοποιήστε με',
+  'lumen.following.previousPage': 'Προηγούμενη σελίδα',
+  'lumen.following.reason.collectorsAreSharing':
+    'Συλλέκτες που ακολουθείτε κοινοποιούν το {title}.',
+  'lumen.following.reason.fullCastProduction':
+    'Υπάρχει παραγωγή του {title} με πλήρη διανομή ρόλων.',
+  'lumen.following.reason.newArtistRelease':
+    'Νέα κυκλοφορία από {artist}: {title}.',
+  'lumen.following.reason.newBookByAuthor': 'Νέο έργο από {author}: {title}.',
+  'lumen.following.reason.newBookByNarrator':
+    'Νέο ηχητικό βιβλίο με αφηγητή ή αφηγήτρια τον/την {narrator}: {title}.',
+  'lumen.following.reason.newExpansion':
+    'Νέο περιεχόμενο για το {game}: {title}.',
+  'lumen.following.reason.newFranchiseRelation':
+    'Νέα συσχέτιση στο σύμπαν {franchise}: {relation}.',
+  'lumen.following.reason.newNarrationAvailable':
+    'Το {title} είναι διαθέσιμο και με άλλη αφήγηση: {narrators}.',
+  'lumen.following.reason.newPatchVersion':
+    'Το {project} {version} είναι διαθέσιμο για το {game}.',
+  'lumen.following.reason.newVideoTitle':
+    'Νέα ταινία ή σειρά που σχετίζεται με το {subject}: {title} ({date}).',
+  'lumen.following.reason.newVolumeReleased':
+    'Κυκλοφόρησε νέος τόμος της σειράς {series} στη γλώσσα {language}: {title}.',
+  'lumen.following.reason.nextVolumeAnnounced':
+    'Ανακοινώθηκε ο επόμενος τόμος της σειράς {series} στη γλώσσα {language}: {title}.',
+  'lumen.following.reason.savedDiscoveryMatch':
+    'Νέο αποτέλεσμα για «{discovery}»: {attributes}.',
+  'lumen.following.reason.upcomingVideoTitle':
+    'Επερχόμενη ταινία ή σειρά που σχετίζεται με το {subject}: {title} ({date}).',
+  'lumen.following.reason.videoReleaseDateReached':
+    'Η καταχωρισμένη ημερομηνία κυκλοφορίας ({date}) του {title}, που σχετίζεται με το {subject}, έχει περάσει.',
+  'lumen.following.requestAutomatically': 'Αυτόματο αίτημα',
+  'lumen.following.saveFailure': 'Δεν ήταν δυνατή η αποθήκευση της αλλαγής',
+  'lumen.following.stopFollowing': 'Διακοπή παρακολούθησης',
+  'lumen.following.stopFollowingSubject': 'Διακοπή παρακολούθησης: {subject}',
+  'lumen.following.updates': 'Νέα για εσάς',
+  'lumen.following.whatYouFollow': 'Όσα ακολουθείτε',
+  'lumen.franchise.addError': 'Δεν ήταν δυνατή η προσθήκη της συσχέτισης',
+  'lumen.franchise.addRelationship': 'Προσθήκη συσχέτισης',
+  'lumen.franchise.backToSeries': 'Επιστροφή στη σειρά',
+  'lumen.franchise.cancel': 'Ακύρωση',
+  'lumen.franchise.catalogueId': 'Αναγνωριστικό καταλόγου',
+  'lumen.franchise.confidence': 'βεβαιότητα',
+  'lumen.franchise.confidence.high': 'υψηλή βεβαιότητα',
+  'lumen.franchise.confidence.low': 'χαμηλή βεβαιότητα',
+  'lumen.franchise.confidence.moderate': 'μέτρια βεβαιότητα',
+  'lumen.franchise.confirm': 'Επιβεβαίωση',
+  'lumen.franchise.evidence': 'Τεκμηρίωση',
+  'lumen.franchise.forTitle': 'Το σύμπαν του {title}',
+  'lumen.franchise.format.audiobook': 'Ηχητικό βιβλίο',
+  'lumen.franchise.format.ebook': 'Ηλεκτρονικό βιβλίο',
+  'lumen.franchise.group.adaptation': 'Διασκευές',
+  'lumen.franchise.group.prequel': 'Πρίκουελ',
+  'lumen.franchise.group.related': 'Σχετικοί τίτλοι',
+  'lumen.franchise.group.sequel': 'Συνέχειες',
+  'lumen.franchise.group.sideStory': 'Παράλληλες ιστορίες',
+  'lumen.franchise.group.soundtracks': 'Σάουντρακ',
+  'lumen.franchise.group.source': 'Έργο προέλευσης',
+  'lumen.franchise.hide': 'Απόκρυψη',
+  'lumen.franchise.invalid': 'Μη έγκυρος τίτλος franchise.',
+  'lumen.franchise.loading': 'Φόρτωση franchise…',
+  'lumen.franchise.mediaType': 'Τύπος πολυμέσων',
+  'lumen.franchise.noAniListMatch':
+    'Δεν βρέθηκε αντιστοίχιση στο AniList. Ενδέχεται να υπάρχουν επιλεγμένοι σύνδεσμοι.',
+  'lumen.franchise.noRelationships': 'Δεν βρέθηκαν συσχετίσεις στο franchise.',
+  'lumen.franchise.relatedTitle': 'Σχετικός τίτλος',
+  'lumen.franchise.relation.adaptation': 'Διασκευή',
+  'lumen.franchise.relation.prequel': 'Πρίκουελ',
+  'lumen.franchise.relation.sameFranchise': 'Ίδιο franchise',
+  'lumen.franchise.relation.sequel': 'Συνέχεια',
+  'lumen.franchise.relation.sideStory': 'Παράλληλη ιστορία',
+  'lumen.franchise.relation.soundtrack': 'Σάουντρακ',
+  'lumen.franchise.relation.sourceMaterial': 'Έργο προέλευσης',
+  'lumen.franchise.relationship': 'Συσχέτιση',
+  'lumen.franchise.saveRelationship': 'Αποθήκευση συσχέτισης',
+  'lumen.franchise.target.album': 'Άλμπουμ',
+  'lumen.franchise.target.anime': 'Άνιμε',
+  'lumen.franchise.target.book': 'Βιβλίο',
+  'lumen.franchise.target.game': 'Παιχνίδι',
+  'lumen.franchise.target.manga': 'Μάνγκα',
+  'lumen.franchise.target.movie': 'Ταινία',
+  'lumen.franchise.target.novel': 'Μυθιστόρημα',
+  'lumen.franchise.target.series': 'Σειρά',
+  'lumen.franchise.title': 'Franchise',
+  'lumen.franchise.updateError': 'Δεν ήταν δυνατή η ενημέρωση της συσχέτισης',
+  'lumen.franchise.validationError':
+    'Επιλέξτε τύπο συσχέτισης και καταχωρίστε τον σχετικό τίτλο και το αναγνωριστικό του στον κατάλογο.',
+  'lumen.franchise.verified': 'Επαληθευμένο',
+  'lumen.franchise.what': 'franchise',
+  'lumen.gameFinder.browseGames': 'Περιήγηση στα παιχνίδια',
+  'lumen.gameFinder.commaSeparated': 'Χωρισμένα με κόμμα',
+  'lumen.gameFinder.deleteCancel': 'Διατήρηση αναζήτησης',
+  'lumen.gameFinder.deleteConfirm': 'Διαγραφή αναζήτησης',
+  'lumen.gameFinder.deleteFailure':
+    'Δεν ήταν δυνατή η διαγραφή της αναζήτησης.',
+  'lumen.gameFinder.deleteNamedSearch': 'Διαγραφή: {name}',
+  'lumen.gameFinder.deleteTitle': 'Να διαγραφεί η αποθηκευμένη αναζήτηση;',
+  'lumen.gameFinder.facet.excludeThemes': 'Εξαίρεση θεμάτων',
+  'lumen.gameFinder.facet.gameModes': 'Τρόποι παιχνιδιού',
+  'lumen.gameFinder.facet.genres': 'Είδη',
+  'lumen.gameFinder.facet.languages': 'Γλώσσες',
+  'lumen.gameFinder.facet.perspectives': 'Οπτικές γωνίες',
+  'lumen.gameFinder.facet.themes': 'Θέματα',
+  'lumen.gameFinder.filter.maxHoursToBeat': 'Μέγιστες ώρες ολοκλήρωσης',
+  'lumen.gameFinder.filter.minYear': 'Ελάχιστο έτος κυκλοφορίας',
+  'lumen.gameFinder.invalidResponse':
+    'Μη έγκυρη απόκριση από την αναζήτηση παιχνιδιών.',
+  'lumen.gameFinder.invalidSaved':
+    'Μη έγκυρη απόκριση για τις αποθηκευμένες αναζητήσεις.',
+  'lumen.gameFinder.keywords': 'Λέξεις-κλειδιά',
+  'lumen.gameFinder.loadMore': 'Φόρτωση περισσότερων αποτελεσμάτων',
+  'lumen.gameFinder.loadingSaved': 'Φόρτωση αποθηκευμένων αναζητήσεων…',
+  'lumen.gameFinder.matches': 'Αποτελέσματα',
+  'lumen.gameFinder.matchingGames': 'παιχνίδια που ταιριάζουν',
+  'lumen.gameFinder.moreGames': 'ακόμα παιχνίδια',
+  'lumen.gameFinder.noMatches':
+    'Κανένα παιχνίδι δεν ταιριάζει με αυτά τα φίλτρα.',
+  'lumen.gameFinder.noSaved': 'Δεν υπάρχουν ακόμη αποθηκευμένες αναζητήσεις.',
+  'lumen.gameFinder.notify': 'Ειδοποίηση για νέα αποτελέσματα',
+  'lumen.gameFinder.questarrUnavailable':
+    'Η Αναζήτηση παιχνιδιών δεν μπόρεσε να συνδεθεί με το QuestarrNG.',
+  'lumen.gameFinder.runSearch': 'Εκτέλεση: {name}',
+  'lumen.gameFinder.saveFailure':
+    'Δεν ήταν δυνατή η αποθήκευση της αναζήτησης.',
+  'lumen.gameFinder.saveSearch': 'Αποθήκευση αναζήτησης',
+  'lumen.gameFinder.saved': 'Η αναζήτηση αποθηκεύτηκε.',
+  'lumen.gameFinder.savedSearches': 'Αποθηκευμένες αναζητήσεις',
+  'lumen.gameFinder.savedSearchesLower': 'αποθηκευμένες αναζητήσεις',
+  'lumen.gameFinder.searchFailure': 'Δεν ήταν δυνατή η αναζήτηση παιχνιδιών.',
+  'lumen.gameFinder.searchName': 'Όνομα αναζήτησης',
+  'lumen.gameFinder.showMatches': 'Εμφάνιση αποτελεσμάτων',
+  'lumen.gameFinder.showingPrevious':
+    '{error} Εμφανίζονται τα προηγούμενα αποτελέσματα.',
+  'lumen.gameFinder.title': 'Αναζήτηση παιχνιδιών',
+  'lumen.gameLibrary.2Owners': '2+ κάτοχοι',
+  'lumen.gameLibrary.addAGame': 'Προσθήκη παιχνιδιού',
+  'lumen.gameLibrary.addGame': 'Προσθήκη παιχνιδιού',
+  'lumen.gameLibrary.addToMyGames': 'Προσθήκη στα παιχνίδια μου',
+  'lumen.gameLibrary.addedAsPrivateBacklogGame':
+    'Το παιχνίδι προστέθηκε στην ιδιωτική λίστα παιχνιδιών για αργότερα.',
+  'lumen.gameLibrary.addingToMyGames': 'Προσθήκη…',
+  'lumen.gameLibrary.allProgress': 'Όλες οι καταστάσεις προόδου',
+  'lumen.gameLibrary.allSharedGames': 'Όλα τα κοινόχρηστα παιχνίδια',
+  'lumen.gameLibrary.allTypes': 'Όλοι οι τύποι',
+  'lumen.gameLibrary.alreadyInMyGames': 'Υπάρχει ήδη στα παιχνίδια μου',
+  'lumen.gameLibrary.alsoOwnedOutsideSteam': 'Το έχετε και εκτός Steam',
+  'lumen.gameLibrary.applyFilters': 'Εφαρμογή φίλτρων',
+  'lumen.gameLibrary.backlog': 'Προς παιχνίδι',
+  'lumen.gameLibrary.browseGameCatalogue': 'Περιήγηση στον κατάλογο παιχνιδιών',
+  'lumen.gameLibrary.cancel': 'Ακύρωση',
+  'lumen.gameLibrary.checkingMyGames': 'Έλεγχος στα παιχνίδια μου…',
+  'lumen.gameLibrary.completed': 'Ολοκληρώθηκε',
+  'lumen.gameLibrary.confirmRemoval': 'Επιβεβαίωση αφαίρεσης',
+  'lumen.gameLibrary.confirmUnlink': 'Επιβεβαίωση αποσύνδεσης',
+  'lumen.gameLibrary.couldNotAddGameToMyGames':
+    'Δεν ήταν δυνατή η προσθήκη του παιχνιδιού στα παιχνίδια μου.',
+  'lumen.gameLibrary.couldnTLinkTheGame':
+    'Δεν ήταν δυνατή η σύνδεση του παιχνιδιού',
+  'lumen.gameLibrary.couldnTRemoveTheGame':
+    'Δεν ήταν δυνατή η αφαίρεση του παιχνιδιού',
+  'lumen.gameLibrary.couldnTSaveTheGame':
+    'Δεν ήταν δυνατή η αποθήκευση του παιχνιδιού',
+  'lumen.gameLibrary.couldnTUpdateTheSteamLibrary':
+    'Δεν ήταν δυνατή η ενημέρωση της βιβλιοθήκης Steam',
+  'lumen.gameLibrary.dropped': 'Εγκαταλείφθηκε',
+  'lumen.gameLibrary.edit': 'Επεξεργασία',
+  'lumen.gameLibrary.editNamed': 'Επεξεργασία: {name}',
+  'lumen.gameLibrary.gameCatalogue': 'κατάλογος παιχνιδιών',
+  'lumen.gameLibrary.gameLibraryPages': 'Σελίδες βιβλιοθήκης παιχνιδιών',
+  'lumen.gameLibrary.gameLibraryViews': 'Προβολές βιβλιοθήκης παιχνιδιών',
+  'lumen.gameLibrary.gameTitle': 'Τίτλος παιχνιδιού',
+  'lumen.gameLibrary.gameType': 'Τύπος παιχνιδιού',
+  'lumen.gameLibrary.householdGames': 'Παιχνίδια του νοικοκυριού',
+  'lumen.gameLibrary.lastSynced':
+    'Τελευταίος συγχρονισμός: {date} · {count} παιχνίδια',
+  'lumen.gameLibrary.linkACatalogueGame': 'Σύνδεση παιχνιδιού από τον κατάλογο',
+  'lumen.gameLibrary.linkGame': 'Σύνδεση παιχνιδιού',
+  'lumen.gameLibrary.linkNamed': 'Σύνδεση: {name}',
+  'lumen.gameLibrary.linkSteamAccount': 'Σύνδεση λογαριασμού Steam',
+  'lumen.gameLibrary.loadingGames': 'Φόρτωση παιχνιδιών…',
+  'lumen.gameLibrary.loadingSteamAccountStatus':
+    'Φόρτωση κατάστασης λογαριασμού Steam…',
+  'lumen.gameLibrary.minutesPlayed': '{minutes} λεπτά παιχνιδιού',
+  'lumen.gameLibrary.minutesPlayedTogether': '{minutes} λεπτά παιχνιδιού μαζί',
+  'lumen.gameLibrary.modernConsoles': 'Σύγχρονες κονσόλες',
+  'lumen.gameLibrary.myGames': 'Τα παιχνίδια μου',
+  'lumen.gameLibrary.myGamesLookupFailure':
+    'Δεν ήταν δυνατός ο έλεγχος στα παιχνίδια μου.',
+  'lumen.gameLibrary.nextPage': 'Επόμενη σελίδα',
+  'lumen.gameLibrary.noGamesFound': 'Δεν βρέθηκαν παιχνίδια.',
+  'lumen.gameLibrary.noLinkableGamesFound':
+    'Δεν βρέθηκαν παιχνίδια που μπορούν να συνδεθούν.',
+  'lumen.gameLibrary.notMarkedOwned': 'Δεν έχει δηλωθεί ότι το έχετε',
+  'lumen.gameLibrary.openMyGames': 'Άνοιγμα της ενότητας «Τα παιχνίδια μου»',
+  'lumen.gameLibrary.owned': 'Στην κατοχή σας',
+  'lumen.gameLibrary.ownedOnSteam': 'Στην κατοχή σας στο Steam',
+  'lumen.gameLibrary.ownerCount': 'Αριθμός κατόχων',
+  'lumen.gameLibrary.paused': 'Σε παύση',
+  'lumen.gameLibrary.pcGames': 'Παιχνίδια για PC',
+  'lumen.gameLibrary.platform': 'Πλατφόρμα',
+  'lumen.gameLibrary.played': 'Έχετε παίξει',
+  'lumen.gameLibrary.playing': 'Παίζετε τώρα',
+  'lumen.gameLibrary.previousPage': 'Προηγούμενη σελίδα',
+  'lumen.gameLibrary.private': 'Ιδιωτικό',
+  'lumen.gameLibrary.privateGameLibrary': 'Ιδιωτική βιβλιοθήκη παιχνιδιών',
+  'lumen.gameLibrary.privateGameLibraryDescription':
+    'Προσθέστε το στην ιδιωτική βιβλιοθήκη παιχνιδιών σας και στη συνέχεια παρακολουθήστε την πρόοδό σας και επιλέξτε αν θέλετε να το μοιραστείτε με τα μέλη του νοικοκυριού σας.',
+  'lumen.gameLibrary.privateLibrary': 'Ιδιωτική βιβλιοθήκη',
+  'lumen.gameLibrary.progress': 'Πρόοδος',
+  'lumen.gameLibrary.removeGame': 'Αφαίρεση παιχνιδιού',
+  'lumen.gameLibrary.requestHistory': 'Ιστορικό αιτημάτων',
+  'lumen.gameLibrary.retroConsoles': 'Ρετρό κονσόλες',
+  'lumen.gameLibrary.retryMyGamesCheck':
+    'Επανάληψη ελέγχου για «Τα παιχνίδια μου»',
+  'lumen.gameLibrary.saveChanges': 'Αποθήκευση αλλαγών',
+  'lumen.gameLibrary.searchCatalogue': 'Αναζήτηση στον κατάλογο',
+  'lumen.gameLibrary.searchGameCatalogue': 'Αναζήτηση στον κατάλογο παιχνιδιών',
+  'lumen.gameLibrary.searchGames': 'Αναζήτηση παιχνιδιών',
+  'lumen.gameLibrary.searchingCatalogue': 'Αναζήτηση στον κατάλογο…',
+  'lumen.gameLibrary.shareWithHousehold': 'Κοινοποίηση στο νοικοκυριό',
+  'lumen.gameLibrary.sharedWithHousehold': 'Κοινοποιήθηκε στο νοικοκυριό',
+  'lumen.gameLibrary.steamAccountLinkedNoSyncRecordedYet':
+    'Ο λογαριασμός Steam συνδέθηκε. Δεν έχει καταγραφεί ακόμη συγχρονισμός.',
+  'lumen.gameLibrary.steamAccountLinkedSyncToImportYourGames':
+    'Ο λογαριασμός Steam συνδέθηκε. Κάντε συγχρονισμό για να εισαγάγετε τα παιχνίδια σας.',
+  'lumen.gameLibrary.steamAccountStatus': 'Κατάσταση λογαριασμού Steam',
+  'lumen.gameLibrary.steamAccountUnlinked': 'Ο λογαριασμός Steam αποσυνδέθηκε.',
+  'lumen.gameLibrary.steamCouldNotBeLinkedTryAgain':
+    'Δεν ήταν δυνατή η σύνδεση με το Steam. Δοκιμάστε ξανά.',
+  'lumen.gameLibrary.steamImportIsUnavailableUntilAnAdministratorConfiguresIt':
+    'Η εισαγωγή από το Steam δεν είναι διαθέσιμη μέχρι να τη ρυθμίσει ένας διαχειριστής.',
+  'lumen.gameLibrary.steamLibraryImport': 'Εισαγωγή βιβλιοθήκης Steam',
+  'lumen.gameLibrary.steamSyncComplete':
+    'Ο συγχρονισμός με το Steam ολοκληρώθηκε. Προστέθηκαν: {added}, ενημερώθηκαν: {updated}.',
+  'lumen.gameLibrary.storeOrCopy': 'Κατάστημα ή αντίτυπο',
+  'lumen.gameLibrary.syncSteamLibrary': 'Συγχρονισμός βιβλιοθήκης Steam',
+  'lumen.gameLibrary.unlinkSteam': 'Αποσύνδεση λογαριασμού Steam',
+  'lumen.games.completionist': 'Ολοκλήρωση 100%',
+  'lumen.games.developer': 'Δημιουργός',
+  'lumen.games.gameVideo': 'Βίντεο παιχνιδιού',
+  'lumen.games.hoursValue': '{hours} ώρ.',
+  'lumen.games.mainStory': 'Κύρια ιστορία',
+  'lumen.games.mainStoryEstimate': 'Κύρια ιστορία: {hours} ώρ.',
+  'lumen.games.platforms': 'Πλατφόρμες',
+  'lumen.games.publisher': 'Εκδότης',
+  'lumen.games.quickFinish': 'Γρήγορος τερματισμός',
+  'lumen.games.released': 'Κυκλοφορία',
+  'lumen.games.screenshots': 'Στιγμιότυπα οθόνης',
+  'lumen.games.steamLibrary': 'Βιβλιοθήκη Steam',
+  'lumen.games.systemAvailable': 'Διαθέσιμο',
+  'lumen.games.systemTracked': 'Υπό παρακολούθηση',
+  'lumen.games.videos': 'Βίντεο',
+  'lumen.games.watchVideo': 'Δείτε: {name}',
+  'lumen.genrePicker.all': 'Όλα τα είδη',
+  'lumen.genrePicker.buttonLabel': '{title}: {summary}',
+  'lumen.genrePicker.count': '{count} είδη',
+  'lumen.genrePicker.done': 'Έτοιμο',
+  'lumen.genrePicker.excludeSelected': 'Εξαίρεση επιλεγμένων ειδών',
+  'lumen.genrePicker.excludeSummary': 'Εξαίρεση: {summary}',
+  'lumen.genrePicker.matchAll': 'Όλα τα επιλεγμένα',
+  'lumen.genrePicker.matchAny': 'Οποιοδήποτε επιλεγμένο',
+  'lumen.genrePicker.matchGroup': 'Είδη προς αντιστοίχιση',
+  'lumen.genrePicker.oneGenre': '1 είδος',
+  'lumen.genrePicker.picked': 'Επιλεγμένα: {count}',
+  'lumen.genrePicker.title': 'Είδη',
+  'lumen.householdProfile.changePicture': 'Αλλαγή εικόνας προφίλ',
+  'lumen.householdProfile.editSettings': 'Επεξεργασία ρυθμίσεων',
+  'lumen.householdProfile.invalidPlayback':
+    'Μη έγκυρη απόκριση για τη δραστηριότητα αναπαραγωγής.',
+  'lumen.householdProfile.invalidRequests':
+    'Μη έγκυρη απόκριση για τα πρόσφατα αιτήματα.',
+  'lumen.householdProfile.invalidUserId': 'Μη έγκυρο αναγνωριστικό χρήστη.',
+  'lumen.householdProfile.invalidWatchlist':
+    'Μη έγκυρη απόκριση για τη λίστα παρακολούθησης.',
+  'lumen.householdProfile.joined': 'Εγγραφή: {date}',
+  'lumen.householdProfile.loadingPlayback':
+    'Φόρτωση δραστηριότητας αναπαραγωγής…',
+  'lumen.householdProfile.loadingRequests': 'Φόρτωση αιτημάτων…',
+  'lumen.householdProfile.loadingWatchlist': 'Φόρτωση λίστας παρακολούθησης…',
+  'lumen.householdProfile.movie': 'Ταινία',
+  'lumen.householdProfile.noRecentlyWatched':
+    'Δεν υπάρχουν τίτλοι με πρόσφατη προβολή.',
+  'lumen.householdProfile.noRequests': 'Δεν υπάρχουν ακόμη αιτήματα.',
+  'lumen.householdProfile.noWatchlistTitles':
+    'Δεν υπάρχουν τίτλοι σε αυτή τη λίστα παρακολούθησης.',
+  'lumen.householdProfile.pictureFormatError':
+    'Επιλέξτε εικόνα JPEG, PNG ή WebP.',
+  'lumen.householdProfile.pictureSizeError':
+    'Επιλέξτε ένα αρχείο εικόνας που δεν είναι κενό και δεν ξεπερνά τα 5 MB.',
+  'lumen.householdProfile.pictureUpdateError':
+    'Δεν ήταν δυνατή η ενημέρωση της εικόνας προφίλ.',
+  'lumen.householdProfile.playbackActivity': 'Δραστηριότητα αναπαραγωγής',
+  'lumen.householdProfile.playbackActivityLower': 'δραστηριότητα αναπαραγωγής',
+  'lumen.householdProfile.playbackLoadError':
+    'Δεν ήταν δυνατή η φόρτωση της δραστηριότητας αναπαραγωγής',
+  'lumen.householdProfile.profileLoadError':
+    'Δεν ήταν δυνατή η φόρτωση του προφίλ νοικοκυριού',
+  'lumen.householdProfile.profileLower': 'προφίλ νοικοκυριού',
+  'lumen.householdProfile.recentRequests': 'Πρόσφατα αιτήματα',
+  'lumen.householdProfile.recentRequestsLower': 'πρόσφατα αιτήματα',
+  'lumen.householdProfile.recentlyWatched': 'Πρόσφατες προβολές',
+  'lumen.householdProfile.requestTitlesError':
+    'Δεν ήταν δυνατή η φόρτωση των τίτλων των αιτημάτων.',
+  'lumen.householdProfile.requestsLoadError':
+    'Δεν ήταν δυνατή η φόρτωση των πρόσφατων αιτημάτων',
+  'lumen.householdProfile.series': 'Σειρές',
+  'lumen.householdProfile.title': 'Προφίλ νοικοκυριού',
+  'lumen.householdProfile.totalPlays': 'Σύνολο αναπαραγωγών: {count}',
+  'lumen.householdProfile.uploadingPicture': 'Μεταφόρτωση εικόνας…',
+  'lumen.householdProfile.userId': 'Αναγνωριστικό χρήστη: {id}',
+  'lumen.householdProfile.viewWatchlist': 'Προβολή λίστας παρακολούθησης',
+  'lumen.householdProfile.watchlist': 'Λίστα παρακολούθησης',
+  'lumen.householdProfile.watchlistLoadError':
+    'Δεν ήταν δυνατή η φόρτωση της λίστας παρακολούθησης',
+  'lumen.householdProfile.watchlistLower': 'λίστα παρακολούθησης',
+  'lumen.identityPacks.acknowledge':
+    'Κατανοώ ότι αυτό το πακέτο ισχύει για όλους τους λογαριασμούς.',
+  'lumen.identityPacks.choose': 'Επιλογή αρχείου πακέτου',
+  'lumen.identityPacks.clear': 'Κατάργηση επιλογής αρχείου',
+  'lumen.identityPacks.confirmDelete': 'Διαγραφή κοινόχρηστου πακέτου',
+  'lumen.identityPacks.delete': 'Διαγραφή πακέτου',
+  'lumen.identityPacks.deleteFailure':
+    'Δεν ήταν δυνατή η διαγραφή του πακέτου. Δοκιμάστε ξανά.',
+  'lumen.identityPacks.deleteWarning':
+    'Αν διαγράψετε το πακέτο {name}, οι κοινόχρηστες αντιστοιχίσεις του θα καταργηθούν για όλους τους λογαριασμούς.',
+  'lumen.identityPacks.deleted':
+    'Το πακέτο {name} διαγράφηκε για όλους τους λογαριασμούς.',
+  'lumen.identityPacks.download': 'Λήψη πακέτου',
+  'lumen.identityPacks.downloadFailure':
+    'Δεν ήταν δυνατή η λήψη του πακέτου. Δοκιμάστε ξανά.',
+  'lumen.identityPacks.draftSummary':
+    'Το πακέτο {name} ({id}) περιέχει {count} αντιστοιχίσεις τίτλων.',
+  'lumen.identityPacks.empty': 'Δεν έχουν δημοσιευτεί κοινόχρηστα πακέτα.',
+  'lumen.identityPacks.fileTooLarge':
+    'Το μέγεθος του πακέτου δεν πρέπει να ξεπερνά τα 5 MiB.',
+  'lumen.identityPacks.help':
+    'Τα κοινόχρηστα πακέτα ισχύουν για όλους τους λογαριασμούς. Η ιδιωτική αντιστοίχιση του χρήστη έχει προτεραιότητα.',
+  'lumen.identityPacks.invalidFile':
+    'Επιλέξτε ένα υποστηριζόμενο αρχείο JSON πακέτου αντιστοίχισης τίτλων.',
+  'lumen.identityPacks.keep': 'Διατήρηση κοινόχρηστου πακέτου',
+  'lumen.identityPacks.loading': 'Φόρτωση κοινόχρηστων πακέτων…',
+  'lumen.identityPacks.packCount': '{id} · {count} αντιστοιχίσεις τίτλων',
+  'lumen.identityPacks.publish': 'Δημοσίευση κοινόχρηστου πακέτου',
+  'lumen.identityPacks.publishFailure':
+    'Δεν ήταν δυνατή η δημοσίευση του πακέτου. Ελέγξτε το αρχείο και δοκιμάστε ξανά.',
+  'lumen.identityPacks.published':
+    'Δημοσιεύτηκε το πακέτο {name}. {total} αντιστοιχίσεις: {imported} νέες, {updated} τροποποιημένες, {unchanged} αμετάβλητες, {removed} καταργημένες.',
+  'lumen.identityPacks.readFailure':
+    'Δεν ήταν δυνατή η ανάγνωση του επιλεγμένου αρχείου.',
+  'lumen.identityPacks.replace': 'Αντικατάσταση κοινόχρηστου πακέτου',
+  'lumen.identityPacks.replaceWarning':
+    'Η δημοσίευση αντικαθιστά όλες τις καταχωρίσεις τυχόν υπάρχοντος πακέτου με το ίδιο αναγνωριστικό.',
+  'lumen.identityPacks.title':
+    'Κοινόχρηστες αντιστοιχίσεις τίτλων για την εξερεύνηση',
+  'lumen.identityPacks.what': 'κοινόχρηστα πακέτα αντιστοίχισης τίτλων',
+  'lumen.importMediaServerUsers.alreadyImported': 'Έχουν ήδη εισαχθεί',
+  'lumen.importMediaServerUsers.close': 'Κλείσιμο εισαγωγής',
+  'lumen.importMediaServerUsers.confirmTitle': '{action};',
+  'lumen.importMediaServerUsers.failure': 'Δεν ήταν δυνατή η εισαγωγή χρηστών.',
+  'lumen.importMediaServerUsers.goBack': 'Πίσω',
+  'lumen.importMediaServerUsers.importSelected': 'Εισαγωγή επιλεγμένων χρηστών',
+  'lumen.importMediaServerUsers.imported':
+    'Εισήχθησαν {added} χρήστες και ενημερώθηκαν {refreshed}.',
+  'lumen.importMediaServerUsers.loading': 'Φόρτωση χρηστών του παρόχου…',
+  'lumen.importMediaServerUsers.noNewUsers':
+    'Δεν υπάρχουν νέοι χρήστες για εισαγωγή.',
+  'lumen.importMediaServerUsers.selectedBody':
+    'Επιλέχθηκαν {count} χρήστες από το {provider}.',
+  'lumen.importMediaServerUsers.sync': 'Συγχρονισμός υπαρχόντων χρηστών',
+  'lumen.importMediaServerUsers.syncBody':
+    'Ενημερώστε τους συνδεδεμένους λογαριασμούς Plex και εισαγάγετε όσους χρήστες του Plex πληρούν πλέον τις προϋποθέσεις.',
+  'lumen.importMediaServerUsers.syncExisting':
+    'Συγχρονισμός υπαρχόντων χρηστών',
+  'lumen.importMediaServerUsers.title': 'Εισαγωγή χρηστών από το {provider}',
+  'lumen.importMediaServerUsers.userGroup': 'χρήστες του {provider}',
+  'lumen.importMediaServerUsers.what': 'χρήστες του {provider}',
+  'lumen.indexerSearch.handoffUnconfirmed':
+    'Δεν ήταν δυνατή η επιβεβαίωση της αποστολής. Ελέγξτε την εφαρμογή λήψης πριν κάνετε νέα αναζήτηση και δοκιμάσετε ξανά.',
+  'lumen.indexerSearch.noCategories':
+    'Δεν υπάρχουν ενεργοποιημένες κατηγορίες πολυμέσων διαθέσιμες για αυτόν τον λογαριασμό.',
+  'lumen.indexerSearch.resultsFound': 'Αποτελέσματα από το Prowlarr: {count}.',
+  'lumen.issueReport.4k': '4K',
+  'lumen.issueReport.cancel': 'Ακύρωση',
+  'lumen.issueReport.chooseEpisodes': 'Επιλογή επεισοδίων',
+  'lumen.issueReport.chooseScope':
+    'Επιλέξτε τις σεζόν ή τα επεισόδια που παρουσιάζουν το πρόβλημα.',
+  'lumen.issueReport.describe': 'Περιγράψτε το πρόβλημα',
+  'lumen.issueReport.description': 'Περιγραφή προβλήματος',
+  'lumen.issueReport.episode': 'Επεισόδιο {episode}',
+  'lumen.issueReport.episodes': 'επεισόδια σεζόν',
+  'lumen.issueReport.hd': 'HD',
+  'lumen.issueReport.issueType': 'Τύπος προβλήματος',
+  'lumen.issueReport.loadingEpisodes': 'Φόρτωση επεισοδίων…',
+  'lumen.issueReport.media': 'Πολυμέσα',
+  'lumen.issueReport.myAccount': 'Ο λογαριασμός μου',
+  'lumen.issueReport.noSeasons':
+    'Δεν μπορείτε να αναφέρετε πρόβλημα για καμία σεζόν σε αυτή την ποιότητα.',
+  'lumen.issueReport.quality': 'Ποιότητα',
+  'lumen.issueReport.reason': 'Λόγος',
+  'lumen.issueReport.reason.damaged_file':
+    'Κατεστραμμένο ή μη αναγνώσιμο αρχείο',
+  'lumen.issueReport.reason.incorrect_metadata':
+    'Λανθασμένος τίτλος ή μεταδεδομένα',
+  'lumen.issueReport.reason.missing_content': 'Λείπει περιεχόμενο',
+  'lumen.issueReport.reason.missing_issue': 'Λείπει τεύχος',
+  'lumen.issueReport.reason.other': 'Άλλο',
+  'lumen.issueReport.reason.wrong_edition': 'Λάθος έκδοση ή παραλλαγή',
+  'lumen.issueReport.reason.wrong_issue': 'Λάθος τεύχος ή ημερομηνία',
+  'lumen.issueReport.reportFor': 'Αναφορά για',
+  'lumen.issueReport.reportIssue': 'Αναφορά προβλήματος',
+  'lumen.issueReport.reporters': 'χρήστες που υπέβαλαν αναφορά',
+  'lumen.issueReport.search': 'Αναζήτηση',
+  'lumen.issueReport.searchUsers': 'Αναζήτηση χρηστών',
+  'lumen.issueReport.season': 'Σεζόν {season}',
+  'lumen.issueReport.submit': 'Υποβολή αναφοράς',
+  'lumen.issueReport.type.1': 'Βίντεο',
+  'lumen.issueReport.type.2': 'Ήχος',
+  'lumen.issueReport.type.3': 'Υπότιτλοι',
+  'lumen.issueReport.type.4': 'Άλλο',
+  'lumen.issueReport.unconfirmed':
+    'Δεν ήταν δυνατή η επιβεβαίωση της αναφοράς. Ελέγξτε την ενότητα «Προβλήματα» πριν την υποβάλετε ξανά.',
+  'lumen.issueReport.userName': 'Όνομα χρήστη',
+  'lumen.issueReport.wholeSeason': 'Ολόκληρη η σεζόν',
+  'lumen.issues.addComment': 'Προσθήκη σχολίου',
+  'lumen.issues.album': 'Άλμπουμ',
+  'lumen.issues.allIssues': 'Όλα τα προβλήματα',
+  'lumen.issues.anyAlbumType': 'Όλοι οι τύποι άλμπουμ',
+  'lumen.issues.backToIssues': 'Επιστροφή στα προβλήματα',
+  'lumen.issues.cancelEdit': 'Ακύρωση επεξεργασίας',
+  'lumen.issues.comment': 'Σχόλιο',
+  'lumen.issues.deleteComment': 'Διαγραφή σχολίου',
+  'lumen.issues.deleteCommentBody': 'Το σχόλιο θα διαγραφεί οριστικά.',
+  'lumen.issues.deleteCommentQuestion': 'Να διαγραφεί αυτό το σχόλιο;',
+  'lumen.issues.deleteIssue': 'Διαγραφή προβλήματος',
+  'lumen.issues.deleteIssueBody':
+    'Η αναφορά και η συζήτησή της θα διαγραφούν οριστικά.',
+  'lumen.issues.deleteIssueQuestion': 'Να διαγραφεί αυτό το πρόβλημα;',
+  'lumen.issues.discussion': 'Συζήτηση για το πρόβλημα',
+  'lumen.issues.editComment': 'Επεξεργασία σχολίου',
+  'lumen.issues.editDescription': 'Επεξεργασία περιγραφής',
+  'lumen.issues.editIssueDescription': 'Επεξεργασία περιγραφής προβλήματος',
+  'lumen.issues.ep': 'Επ.',
+  'lumen.issues.episode': 'Επεισόδιο {episode}',
+  'lumen.issues.episodesLoadError':
+    'Δεν ήταν δυνατή η φόρτωση των λεπτομερειών των επεισοδίων.',
+  'lumen.issues.retryEpisodes': 'Δοκιμάστε ξανά',
+  'lumen.issues.loadingEpisodes': 'Φόρτωση λεπτομερειών επεισοδίων…',
+  'lumen.issues.untitledEpisode': 'Επεισόδιο χωρίς τίτλο',
+  'lumen.issues.noEpisodeDetails': 'Δεν βρέθηκαν επεισόδια που να ταιριάζουν.',
+  'lumen.issues.allSeasons': 'Όλες οι σεζόν',
+  'lumen.issues.entireSeries': 'Ολόκληρη η σειρά',
+  'lumen.issues.episodes': 'Επεισόδια {episodes}',
+  'lumen.issues.filter.filter': 'Κατάσταση προβλήματος',
+  'lumen.issues.filter.issueType': 'Τύπος προβλήματος',
+  'lumen.issues.filter.mediaType': 'Τύπος πολυμέσων',
+  'lumen.issues.filter.sort': 'Ταξινόμηση προβλημάτων',
+  'lumen.issues.filter.sortDirection': 'Σειρά ταξινόμησης',
+  'lumen.issues.filter.timeFrame': 'Περίοδος αναφοράς',
+  'lumen.issues.group.filters': 'Φίλτρα',
+  'lumen.issues.group.media': 'Φίλτρα πολυμέσων',
+  'lumen.issues.group.sort': 'Ταξινόμηση κατά',
+  'lumen.issues.pinSaveFailed':
+    'Δεν ήταν δυνατή η αποθήκευση της προτίμησης εμφάνισης αυτού του φίλτρου. Δοκιμάστε ξανά.',
+  'lumen.issues.group.task': 'Φίλτρα εργασιών',
+  'lumen.issues.issue': 'Πρόβλημα',
+  'lumen.issues.issues': 'Προβλήματα',
+  'lumen.issues.loadFailed': 'Αδυναμία φόρτωσης προβλημάτων',
+  'lumen.issues.detailLoadFailed':
+    'Δεν ήταν δυνατή η φόρτωση αυτού του προβλήματος',
+  'lumen.issues.loading': 'Φόρτωση προβλημάτων…',
+  'lumen.issues.loadingIssue': 'Φόρτωση προβλήματος…',
+  'lumen.issues.loadingTitle': 'Φόρτωση τίτλου…',
+  'lumen.issues.runtimeMinutes': '{value} λεπτά',
+  'lumen.issues.pageCount': '{value} σελίδες',
+  'lumen.issues.issueCount': '{value} προβλήματα',
+  'lumen.issues.hideDetails': 'Απόκρυψη λεπτομερειών',
+  'lumen.issues.viewDetails': 'Προβολή λεπτομερειών',
+  'lumen.issues.issueDetails': 'Λεπτομέρειες προβλήματος',
+  'lumen.issues.media.album': 'Άλμπουμ',
+  'lumen.issues.media.book': 'Βιβλίο',
+  'lumen.issues.media.comic': 'Κόμικ',
+  'lumen.issues.media.magazine': 'Περιοδικό',
+  'lumen.issues.media.movie': 'Ταινία',
+  'lumen.issues.media.series': 'Σειρά',
+  'lumen.issues.metadata.albumType': 'Τύπος άλμπουμ',
+  'lumen.issues.metadata.genre': 'Είδος',
+  'lumen.issues.metadata.network': 'Τηλεοπτικό δίκτυο',
+  'lumen.issues.metadata.releaseYear': 'Έτος κυκλοφορίας',
+  'lumen.issues.metadata.studio': 'Στούντιο',
+  'lumen.issues.nextPage': 'Επόμενη σελίδα',
+  'lumen.issues.noMatches':
+    'Δεν υπάρχουν προβλήματα που να ταιριάζουν σε αυτή την προβολή.',
+  'lumen.issues.notFound': 'Το πρόβλημα δεν βρέθηκε.',
+  'lumen.issues.open': 'Άνοιγμα',
+  'lumen.issues.openMedia': 'Άνοιγμα: {media}',
+  'lumen.issues.option.filter.all': 'Όλες οι καταστάσεις',
+  'lumen.issues.option.filter.open': 'Ανοιχτά',
+  'lumen.issues.option.filter.resolved': 'Επιλυμένα',
+  'lumen.issues.option.issueType.all': 'Όλοι οι τύποι προβλημάτων',
+  'lumen.issues.option.issueType.audio': 'Ήχος',
+  'lumen.issues.option.issueType.other': 'Άλλο',
+  'lumen.issues.option.issueType.subtitle': 'Υπότιτλοι',
+  'lumen.issues.option.issueType.video': 'Βίντεο',
+  'lumen.issues.option.mediaType.all': 'Όλα τα πολυμέσα',
+  'lumen.issues.option.mediaType.book': 'Βιβλία',
+  'lumen.issues.option.mediaType.comic': 'Κόμικς',
+  'lumen.issues.option.mediaType.magazine': 'Περιοδικά',
+  'lumen.issues.option.mediaType.movie': 'Ταινίες',
+  'lumen.issues.option.mediaType.music': 'Μουσική',
+  'lumen.issues.option.mediaType.tv': 'Σειρές',
+  'lumen.issues.option.sort.all': 'Ημερομηνία αναφοράς',
+  'lumen.issues.option.sort.modified': 'Τελευταία ενημέρωση',
+  'lumen.issues.option.sort.status': 'Κατάσταση',
+  'lumen.issues.option.sortDirection.all': 'Φθίνουσα σειρά',
+  'lumen.issues.option.sortDirection.asc': 'Αύξουσα σειρά',
+  'lumen.issues.option.timeFrame.14d': '14 ημέρες',
+  'lumen.issues.option.timeFrame.30d': '30 ημέρες',
+  'lumen.issues.option.timeFrame.6m': '6 μήνες',
+  'lumen.issues.option.timeFrame.7d': '7 ημέρες',
+  'lumen.issues.option.timeFrame.all': 'Χωρίς χρονικό περιορισμό',
+  'lumen.issues.page': 'Σελίδα {page}',
+  'lumen.issues.pages': 'Σελίδες προβλημάτων',
+  'lumen.issues.previousPage': 'Προηγούμενη σελίδα',
+  'lumen.issues.reopenIssue': 'Άνοιγμα ξανά',
+  'lumen.issues.reporter': 'Αναφέρθηκε από',
+  'lumen.issues.resolveIssue': 'Επίλυση προβλήματος',
+  'lumen.issues.resolved': 'Επιλύθηκε',
+  'lumen.issues.saveEdit': 'Αποθήκευση αλλαγών',
+  'lumen.issues.search': 'Αναζήτηση',
+  'lumen.issues.searchLabel': 'Αναζήτηση προβλημάτων',
+  'lumen.issues.searchPlaceholder': 'Αναζήτηση προβλημάτων',
+  'lumen.issues.season': 'Σεζόν {season}',
+  'lumen.issues.single': 'Μεμονωμένο',
+  'lumen.issues.type.0': 'Πρόβλημα',
+  'lumen.issues.type.1': 'Βίντεο',
+  'lumen.issues.type.2': 'Ήχος',
+  'lumen.issues.type.3': 'Υπότιτλοι',
+  'lumen.issues.type.4': 'Άλλο',
+  'lumen.issues.updateUnconfirmed':
+    'Δεν ήταν δυνατή η επιβεβαίωση της ενημέρωσης. Ελέγξτε τη συζήτηση πριν δοκιμάσετε ξανά.',
+  'lumen.issues.yearPlaceholder': 'ΕΕΕΕ ή before-1970',
+  'lumen.keywordResults.empty': 'Δεν βρέθηκαν αντίστοιχες θεματικές ετικέτες.',
+  'lumen.keywordResults.loading': 'Αναζήτηση θεματικών ετικετών…',
+  'lumen.keywordResults.next': 'Επόμενη σελίδα ετικετών',
+  'lumen.keywordResults.page': 'Σελίδα ετικετών {page}',
+  'lumen.keywordResults.pageTotal': ' από {total}',
+  'lumen.keywordResults.pages': 'Σελίδες θεματικών ετικετών',
+  'lumen.keywordResults.previous': 'Προηγούμενη σελίδα ετικετών',
+  'lumen.keywordResults.results': 'Αποτελέσματα θεματικών ετικετών',
+  'lumen.keywordResults.what': 'θεματικές ετικέτες',
+  'lumen.login.back': 'Πίσω',
+  'lumen.login.cancel': 'Ακύρωση',
+  'lumen.login.companion': 'Lumen Companion',
+  'lumen.login.continueLink': 'Συνέχεια με σύνδεσμο σύνδεσης',
+  'lumen.login.continueServer': 'Συνέχεια με {serverName}',
+  'lumen.login.disabled':
+    'Η σύνδεση είναι απενεργοποιημένη. Επικοινωνήστε με τον διαχειριστή σας.',
+  'lumen.login.email': 'Email',
+  'lumen.login.errorConnection':
+    'Δεν ήταν δυνατή η επικοινωνία με τον διακομιστή {serverName}. Δοκιμάστε ξανά σε λίγο.',
+  'lumen.login.errorCredentials':
+    'Το όνομα χρήστη ή ο κωδικός πρόσβασης δεν είναι σωστά.',
+  'lumen.login.errorEmail': 'Εισαγάγετε μια έγκυρη διεύθυνση email.',
+  'lumen.login.errorNoAccess':
+    'Αυτός ο λογαριασμός δεν έχει ακόμη πρόσβαση. Ζητήστε από τον διαχειριστή του διακομιστή να σας προσθέσει.',
+  'lumen.login.errorTooMany':
+    'Έγιναν υπερβολικά πολλές προσπάθειες σύνδεσης. Περιμένετε λίγα λεπτά και δοκιμάστε ξανά.',
+  'lumen.login.errorUnknown':
+    'Κάτι πήγε στραβά κατά τη σύνδεση. Δοκιμάστε ξανά.',
+  'lumen.login.familySubtitle':
+    'Χρησιμοποιήστε το όνομα χρήστη και τον κωδικό με τα οποία συνδέεστε για να παρακολουθήσετε περιεχόμενο.',
+  'lumen.login.forgotPassword': 'Ξεχάσατε τον κωδικό σας;',
+  'lumen.login.included': 'Το Lumen περιλαμβάνεται στο SeerrNG',
+  'lumen.login.moreOptions': 'Περισσότερες επιλογές σύνδεσης',
+  'lumen.login.oidcCallbackFailure':
+    'Δεν ήταν δυνατή η ολοκλήρωση της σύνδεσης μέσω OpenID Connect. Ξεκινήστε ξανά.',
+  'lumen.login.oidcStartFailure':
+    'Δεν ήταν δυνατή η έναρξη της σύνδεσης μέσω OpenID Connect. Ελέγξτε τις ρυθμίσεις του παρόχου και το URL της εφαρμογής SeerrNG.',
+  'lumen.login.openFullSeerr': 'Άνοιγμα πλήρους περιβάλλοντος SeerrNG',
+  'lumen.login.password': 'Κωδικός πρόσβασης',
+  'lumen.login.plexLoading': 'Ολοκλήρωση σύνδεσης μέσω Plex…',
+  'lumen.login.quickGettingCode': 'Λήψη κωδικού…',
+  'lumen.login.quickInstructions':
+    'Στο {serverName}, ανοίξτε τις Ρυθμίσεις → Quick Connect και εισαγάγετε αυτόν τον κωδικό.',
+  'lumen.login.quickWaiting': 'Αναμονή για έγκριση…',
+  'lumen.login.retry': 'Δοκιμάστε ξανά',
+  'lumen.login.serverSubtitle':
+    'Χρησιμοποιήστε τον ίδιο λογαριασμό που χρησιμοποιείτε στο {serverName}.',
+  'lumen.login.serverUnreachable':
+    'Δεν είναι δυνατή η επικοινωνία με τον διακομιστή. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.',
+  'lumen.login.serverUsername': 'Όνομα χρήστη στο {serverName}',
+  'lumen.login.signIn': 'Σύνδεση',
+  'lumen.login.signInProvider': 'Σύνδεση μέσω {providerName}',
+  'lumen.login.signInServer': 'Σύνδεση μέσω {serverName}',
+  'lumen.login.signInWithCode': 'Σύνδεση με κωδικό',
+  'lumen.login.titleBooks':
+    'Συνδεθείτε για να ζητήσετε ταινίες, σειρές και βιβλία',
+  'lumen.login.titleVideo': 'Συνδεθείτε για να ζητήσετε ταινίες και σειρές',
+  'lumen.login.useEmailInstead':
+    'Εναλλακτικά, σύνδεση με email και κωδικό πρόσβασης',
+  'lumen.login.useQuickConnect': 'Εναλλακτικά, σύνδεση μέσω Quick Connect',
+  'lumen.login.useServerInstead':
+    'Εναλλακτικά, σύνδεση με τον λογαριασμό σας στο {serverName}',
+  'lumen.login.username': 'Όνομα χρήστη',
+  'lumen.magazineRequest.alreadyAvailable': 'Υπάρχει ήδη στη βιβλιοθήκη',
+  'lumen.magazineRequest.alreadyRequested':
+    'Έχει ήδη υποβληθεί αίτημα για αυτό το περιοδικό',
+  'lumen.magazineRequest.approval': 'Έγκριση',
+  'lumen.magazineRequest.approvalRequired': 'Απαιτείται έγκριση',
+  'lumen.magazineRequest.autoApproved': 'Αυτόματη έγκριση',
+  'lumen.magazineRequest.backendFailure':
+    'Η υποβολή αιτήματος για το περιοδικό απέτυχε.',
+  'lumen.magazineRequest.blocklisted':
+    'Το περιοδικό βρίσκεται στη λίστα αποκλεισμού',
+  'lumen.magazineRequest.cancel': 'Ακύρωση',
+  'lumen.magazineRequest.defaultService': 'Προεπιλογή ({name})',
+  'lumen.magazineRequest.latestIssue': 'Τελευταίο τεύχος',
+  'lumen.magazineRequest.noService':
+    'Δεν έχει ρυθμιστεί υπηρεσία περιοδικών. Δεν είναι δυνατή η υποβολή αιτημάτων για περιοδικά.',
+  'lumen.magazineRequest.notAvailable': 'Μη διαθέσιμο',
+  'lumen.magazineRequest.quotaPeriod': 'Περίοδος ισχύος ορίου: {days} ημέρες.',
+  'lumen.magazineRequest.quotaReached':
+    'Έχετε φτάσει στο όριο αιτημάτων για περιοδικά.',
+  'lumen.magazineRequest.quotaRemaining':
+    'Απομένουν {remaining} από τα {limit} αιτήματα για περιοδικά.',
+  'lumen.magazineRequest.ready': 'Δυνατή η υποβολή αιτήματος',
+  'lumen.magazineRequest.recheckQuota': 'Επανέλεγχος ορίου',
+  'lumen.magazineRequest.requestFailure': 'Το αίτημα απέτυχε',
+  'lumen.magazineRequest.requested': 'Το αίτημα για το περιοδικό υποβλήθηκε',
+  'lumen.magazineRequest.send': 'Αποστολή αιτήματος',
+  'lumen.magazineRequest.service': 'Υπηρεσία',
+  'lumen.magazineRequest.status': 'Κατάσταση',
+  'lumen.magazineRequest.title': 'Αίτημα για περιοδικό',
+  'lumen.magazineRequest.unavailable':
+    'Δεν μπορείτε να υποβάλετε αίτημα για αυτό το περιοδικό',
+  'lumen.managedEpisodeQueue.confirmBody':
+    'Η ρύθμιση ισχύει για τα υπάρχοντα και τα μελλοντικά διαδραστικά αιτήματα για σειρές. Τα επεισόδια που έχουν ήδη ζητηθεί παραμένουν ως έχουν.',
+  'lumen.managedEpisodeQueue.confirmTitle':
+    'Να αποθηκευτεί η προεπιλογή της ουράς επεισοδίων για τον λογαριασμό {name};',
+  'lumen.managedEpisodeQueue.episodesAhead': 'Επόμενα επεισόδια',
+  'lumen.managedEpisodeQueue.goBack': 'Πίσω',
+  'lumen.managedEpisodeQueue.loading': 'Φόρτωση ουράς επεισοδίων…',
+  'lumen.managedEpisodeQueue.off': 'Ανενεργή',
+  'lumen.managedEpisodeQueue.saveDefault': 'Αποθήκευση προεπιλογής',
+  'lumen.managedEpisodeQueue.saveFailure':
+    'Δεν ήταν δυνατή η αποθήκευση της προεπιλογής της ουράς επεισοδίων.',
+  'lumen.managedEpisodeQueue.saved':
+    'Η προεπιλογή της ουράς επεισοδίων αποθηκεύτηκε.',
+  'lumen.managedEpisodeQueue.title': 'Προεπιλογή ουράς επεισοδίων',
+  'lumen.managedLinkedAccounts.confirm': 'Αποσύνδεση λογαριασμού',
+  'lumen.managedLinkedAccounts.confirmBody':
+    'Ο συνδεδεμένος τρόπος εισόδου θα αφαιρεθεί από αυτόν τον λογαριασμό.',
+  'lumen.managedLinkedAccounts.confirmTitle':
+    'Να αποσυνδεθεί ο λογαριασμός {name};',
+  'lumen.managedLinkedAccounts.empty': 'Δεν υπάρχουν συνδεδεμένοι λογαριασμοί.',
+  'lumen.managedLinkedAccounts.goBack': 'Πίσω',
+  'lumen.managedLinkedAccounts.loading': 'Φόρτωση συνδεδεμένων λογαριασμών…',
+  'lumen.managedLinkedAccounts.passwordStatus': 'κατάσταση κωδικού πρόσβασης',
+  'lumen.managedLinkedAccounts.unlink': 'Αποσύνδεση {name}',
+  'lumen.managedLinkedAccounts.unlinkFailure':
+    'Δεν ήταν δυνατή η αποσύνδεση του λογαριασμού.',
+  'lumen.managedLinkedAccounts.unlinked': 'Ο λογαριασμός αποσυνδέθηκε.',
+  'lumen.managedLinkedAccounts.what': 'συνδεδεμένοι λογαριασμοί',
+  'lumen.managedLoginLinks.copied': 'Ο σύνδεσμος εισόδου αντιγράφηκε.',
+  'lumen.managedLoginLinks.copy': 'Αντιγραφή συνδέσμου',
+  'lumen.managedLoginLinks.copyFallback':
+    'Επιλέξτε τον σύνδεσμο στο πεδίο και αντιγράψτε τον.',
+  'lumen.managedLoginLinks.create': 'Δημιουργία συνδέσμου εισόδου',
+  'lumen.managedLoginLinks.description':
+    'Κάθε σύνδεσμος λήγει μετά από 30 λεπτά ή μόλις χρησιμοποιηθεί μία φορά.',
+  'lumen.managedLoginLinks.empty': 'Δεν υπάρχουν ακόμη σύνδεσμοι εισόδου.',
+  'lumen.managedLoginLinks.expires': 'Λήγει: {date}',
+  'lumen.managedLoginLinks.loading': 'Φόρτωση συνδέσμων εισόδου…',
+  'lumen.managedLoginLinks.newLink': 'Νέος σύνδεσμος εισόδου',
+  'lumen.managedLoginLinks.revoke': 'Ανάκληση συνδέσμου',
+  'lumen.managedLoginLinks.revoked': 'Ο σύνδεσμος εισόδου ανακλήθηκε.',
+  'lumen.managedLoginLinks.status.active': 'Ενεργός',
+  'lumen.managedLoginLinks.status.expired': 'Έληξε',
+  'lumen.managedLoginLinks.status.revoked': 'Ανακλήθηκε',
+  'lumen.managedLoginLinks.status.used': 'Χρησιμοποιήθηκε',
+  'lumen.managedLoginLinks.title': 'Σύνδεσμοι σύνδεσης μίας χρήσης',
+  'lumen.managedLoginLinks.updateFailure':
+    'Δεν ήταν δυνατή η ενημέρωση των συνδέσμων σύνδεσης.',
+  'lumen.managedLoginLinks.what': 'σύνδεσμοι σύνδεσης',
+  'lumen.managedMaturity.description':
+    'Το όριο ισχύει για την περιήγηση και τα αιτήματα. Όταν έχει οριστεί όριο, αποκλείονται οι τίτλοι χωρίς αναγνωρισμένη ηλικιακή κατάταξη στις ΗΠΑ.',
+  'lumen.managedMaturity.loading': 'Φόρτωση ηλικιακών ορίων…',
+  'lumen.managedMaturity.movieMaturityRatingLimit': 'Ηλικιακό όριο για ταινίες',
+  'lumen.managedMaturity.noLimit': 'Χωρίς όριο',
+  'lumen.managedMaturity.save': 'Αποθήκευση ηλικιακών ορίων',
+  'lumen.managedMaturity.saveFailure':
+    'Δεν ήταν δυνατή η αποθήκευση των ηλικιακών ορίων.',
+  'lumen.managedMaturity.saved': 'Τα ηλικιακά όρια αποθηκεύτηκαν.',
+  'lumen.managedMaturity.tvMaturityRatingLimit': 'Ηλικιακό όριο για σειρές',
+  'lumen.managedMaturity.what': 'ηλικιακά όρια',
+  'lumen.managedMediaCategories.accountOverrides':
+    'Ισχύουν οι ειδικές ρυθμίσεις του λογαριασμού.',
+  'lumen.managedMediaCategories.confirmFailure':
+    'Δεν ήταν δυνατή η επιβεβαίωση των αποθηκευμένων ρυθμίσεων. Ελέγξτε τις τρέχουσες τιμές και δοκιμάστε ξανά.',
+  'lumen.managedMediaCategories.hide': 'Απόκρυψη',
+  'lumen.managedMediaCategories.indexerDetails': 'Λεπτομέρειες ευρετηρίων',
+  'lumen.managedMediaCategories.indexerDisabled':
+    'Οι λεπτομέρειες ευρετηρίων είναι απενεργοποιημένες στον διακομιστή.',
+  'lumen.managedMediaCategories.indexerFailure':
+    'Δεν ήταν δυνατή η αποθήκευση της ρύθμισης εμφάνισης των ευρετηρίων.',
+  'lumen.managedMediaCategories.indexerSaved':
+    'Η ρύθμιση εμφάνισης των ευρετηρίων αποθηκεύτηκε.',
+  'lumen.managedMediaCategories.loading': 'Φόρτωση κατηγοριών πολυμέσων…',
+  'lumen.managedMediaCategories.restore': 'Επαναφορά προεπιλογών διακομιστή',
+  'lumen.managedMediaCategories.retry': 'Δοκιμή ξανά',
+  'lumen.managedMediaCategories.save': 'Αποθήκευση κατηγοριών',
+  'lumen.managedMediaCategories.saveFailure':
+    'Δεν ήταν δυνατή η αποθήκευση των κατηγοριών πολυμέσων.',
+  'lumen.managedMediaCategories.saved':
+    'Οι κατηγορίες πολυμέσων αποθηκεύτηκαν.',
+  'lumen.managedMediaCategories.serverDefaults':
+    'Ισχύουν οι προεπιλογές του διακομιστή.',
+  'lumen.managedMediaCategories.show': 'Εμφάνιση',
+  'lumen.managedMediaCategories.useDefault': 'Χρήση προεπιλογής διακομιστή',
+  'lumen.managedMediaCategories.what': 'κατηγορίες πολυμέσων',
+  'lumen.managedPassword.confirmPassword':
+    'Επιβεβαίωση νέου τοπικού κωδικού πρόσβασης',
+  'lumen.managedPassword.description':
+    'Ορίστε νέο κωδικό πρόσβασης για την τοπική σύνδεση του λογαριασμού {name} στο SeerrNG.',
+  'lumen.managedPassword.mismatch':
+    'Εισαγάγετε τον ίδιο κωδικό πρόσβασης και στα δύο πεδία, με τουλάχιστον 8 χαρακτήρες.',
+  'lumen.managedPassword.newPassword': 'Νέος τοπικός κωδικός πρόσβασης',
+  'lumen.managedPassword.save': 'Αποθήκευση τοπικού κωδικού πρόσβασης',
+  'lumen.managedPassword.saveFailure':
+    'Δεν ήταν δυνατή η αποθήκευση του τοπικού κωδικού πρόσβασης.',
+  'lumen.managedPassword.saved': 'Ο τοπικός κωδικός πρόσβασης αποθηκεύτηκε.',
+  'lumen.managedQuotas.allTime': 'για όλο το χρονικό διάστημα',
+  'lumen.managedQuotas.bothValues':
+    'Συμπληρώστε και τα δύο πεδία ή αφήστε τα κενά για να ισχύσει η προεπιλογή του διακομιστή.',
+  'lumen.managedQuotas.category.book': 'Βιβλία',
+  'lumen.managedQuotas.category.comic': 'Κόμικς',
+  'lumen.managedQuotas.category.magazine': 'Περιοδικά',
+  'lumen.managedQuotas.category.movie': 'Ταινίες',
+  'lumen.managedQuotas.category.music': 'Μουσική',
+  'lumen.managedQuotas.category.software': 'Λογισμικό',
+  'lumen.managedQuotas.category.tv': 'Σειρές',
+  'lumen.managedQuotas.confirmFailure':
+    'Δεν ήταν δυνατή η επιβεβαίωση του αποθηκευμένου ορίου αιτημάτων. Ελέγξτε τις τρέχουσες τιμές και δοκιμάστε ξανά.',
+  'lumen.managedQuotas.days': 'Διάρκεια ορίου σε ημέρες',
+  'lumen.managedQuotas.description':
+    'Αφήστε και τα δύο πεδία κενά για να ισχύσει η προεπιλογή του διακομιστή.',
+  'lumen.managedQuotas.limit': 'Όριο αιτημάτων',
+  'lumen.managedQuotas.loading': 'Φόρτωση ορίων αιτημάτων…',
+  'lumen.managedQuotas.mediaType': 'Τύπος πολυμέσων',
+  'lumen.managedQuotas.perDay': 'ανά {count} ημέρα',
+  'lumen.managedQuotas.perDays': 'ανά {count} ημέρες',
+  'lumen.managedQuotas.requestWindow': '{count} αίτημα {window}',
+  'lumen.managedQuotas.requestsWindow': '{count} αιτήματα {window}',
+  'lumen.managedQuotas.save': 'Αποθήκευση ορίου',
+  'lumen.managedQuotas.saveFailure':
+    'Δεν ήταν δυνατή η αποθήκευση του ορίου αιτημάτων.',
+  'lumen.managedQuotas.saved': 'Το όριο αιτημάτων αποθηκεύτηκε.',
+  'lumen.managedQuotas.serverDefault': 'Προεπιλογή διακομιστή: {value}',
+  'lumen.managedQuotas.unlimited': 'απεριόριστα αιτήματα',
+  'lumen.managedQuotas.what': 'όρια αιτημάτων',
+  'lumen.managedTvAccess.everyone': 'Ενεργό για όλους',
+  'lumen.managedTvAccess.loading': 'Φόρτωση δικαιωμάτων για αιτήματα σειρών…',
+  'lumen.managedTvAccess.refresh': 'Ανανέωση πρόσβασης',
+  'lumen.managedTvAccess.requested': 'Υποβλήθηκε στις {date}',
+  'lumen.managedTvAccess.review': 'Έλεγχος αιτημάτων πρόσβασης για σειρές',
+  'lumen.managedTvAccess.status.approved': 'Εγκρίθηκε · ανενεργό',
+  'lumen.managedTvAccess.status.denied': 'Το αίτημα απορρίφθηκε',
+  'lumen.managedTvAccess.status.enabled': 'Ενεργό για αυτόν τον λογαριασμό',
+  'lumen.managedTvAccess.status.off': 'Απαιτείται έγκριση',
+  'lumen.managedTvAccess.status.pending': 'Σε αναμονή έγκρισης',
+  'lumen.managedTvAccess.title': 'Δικαίωμα υποβολής αιτημάτων για σειρές',
+  'lumen.me.accountSettings': 'Ρυθμίσεις λογαριασμού',
+  'lumen.me.appearance': 'Εμφάνιση',
+  'lumen.me.darkDefault': 'Η σκοτεινή εμφάνιση είναι η προεπιλογή',
+  'lumen.me.discoverRows': 'Σειρές περιεχομένου στην εξερεύνηση',
+  'lumen.me.fullSeerrNG': 'Πλήρες SeerrNG',
+  'lumen.me.mediaServer': 'Διακομιστής πολυμέσων: {name}',
+  'lumen.me.mediaServerAdmin':
+    'Έχει οριστεί από τον διαχειριστή σας στο lumen-config.json',
+  'lumen.me.mediaServerFollows':
+    'Χρησιμοποιεί τη ρύθμιση διακομιστή πολυμέσων του SeerrNG',
+  'lumen.me.more': 'Περισσότερα',
+  'lumen.me.myProfile': 'Το προφίλ μου',
+  'lumen.me.narratorHelp':
+    'Ανενεργό: ένα κουμπί «Αίτημα» για την καλύτερη διαθέσιμη ηχογράφηση',
+  'lumen.me.narratorTitle': 'Επιλογή αφηγητών για ηχητικά βιβλία',
+  'lumen.me.open': 'Άνοιγμα',
+  'lumen.me.openLink': 'Άνοιγμα: {resource}',
+  'lumen.me.preferencesSaveFailure':
+    'Δεν ήταν δυνατός ο συγχρονισμός των προτιμήσεων του Lumen με τον λογαριασμό σας.',
+  'lumen.me.quickRequestHover':
+    'Όταν περνάτε τον δείκτη πάνω από μια αφίσα, εμφανίζεται το κουμπί «Αίτημα» χωρίς να την ανοίξετε',
+  'lumen.me.quickRequestTitle': 'Γρήγορο αίτημα από τις αφίσες',
+  'lumen.me.quickRequestTouch':
+    'Πατήστε το + σε οποιαδήποτε αφίσα για να ζητήσετε τον τίτλο χωρίς να την ανοίξετε',
+  'lumen.me.releaseCalendar': 'Ημερολόγιο κυκλοφοριών',
+  'lumen.me.requestOptionsHelp':
+    'Ανενεργό: τα κουμπιά «Αίτημα» στις αφίσες χρησιμοποιούν τον προεπιλεγμένο διακομιστή, την ποιότητα και τον φάκελο',
+  'lumen.me.requestOptionsTitle':
+    'Επιλογή διακομιστή και φακέλου στα γρήγορα αιτήματα',
+  'lumen.me.requesting': 'Υποβολή αιτημάτων',
+  'lumen.me.reset': 'Επαναφορά',
+  'lumen.me.resetDefaults': 'Επαναφορά προεπιλογών',
+  'lumen.me.resetDefaultsQuestion': 'Επαναφορά στις προεπιλογές;',
+  'lumen.me.retry': 'Επανάληψη',
+  'lumen.me.row.audiobooks': 'Δημοφιλή ηχητικά βιβλία',
+  'lumen.me.row.books': 'Δημοφιλή βιβλία',
+  'lumen.me.row.comingSoon': 'Σύντομα διαθέσιμο',
+  'lumen.me.row.genres': 'Περιήγηση ανά είδος',
+  'lumen.me.row.hero': 'Δημοφιλή αυτή τη στιγμή',
+  'lumen.me.row.newOnServer': 'Νέες προσθήκες στο {server}',
+  'lumen.me.row.popularSeries': 'Δημοφιλείς σειρές',
+  'lumen.me.row.trendingMovies': 'Ταινίες που ξεχωρίζουν τώρα',
+  'lumen.me.setByAdmin': 'Έχει οριστεί από τον διαχειριστή σας',
+  'lumen.admin.animeShortcut': 'Προσθήκη συντόμευσης για άνιμε στις «Σειρές»',
+  'lumen.admin.animeShortcutHelp':
+    'Τα μέλη μπορούν να αποκρύψουν αυτή τη συντόμευση από την ενότητα «Εσείς». Η πρόσβαση στους τίτλους δεν επηρεάζεται.',
+  'lumen.me.showAnime': 'Εμφάνιση άνιμε στις «Σειρές»',
+  'lumen.me.showBooksHelp':
+    'Ανενεργό: το Lumen εμφανίζει μόνο ταινίες και σειρές',
+  'lumen.me.showBooksTitle': 'Εμφάνιση βιβλίων και ηχητικών βιβλίων',
+  'lumen.me.signOut': 'Αποσύνδεση',
+  'lumen.me.signOutFailure': 'Η αποσύνδεση απέτυχε. Δοκιμάστε ξανά.',
+  'lumen.me.signedInTo': 'Έχετε συνδεθεί στο SeerrNG',
+  'lumen.me.theme': 'Θέμα',
+  'lumen.me.theme.dark': 'Σκούρο',
+  'lumen.me.theme.light': 'Ανοιχτό',
+  'lumen.me.theme.system': 'Συσκευής',
+  'lumen.me.wholeSeriesHelp': 'Ανενεργό: επιλέγετε εσείς τις σεζόν κάθε φορά',
+  'lumen.me.wholeSeriesTitle': 'Αίτημα για ολόκληρη τη σειρά από προεπιλογή',
+  'lumen.mediaCategory.sports': 'Αθλητικά',
+  'lumen.mediaServerConnection.analyzePlayback':
+    'Ανάλυση πολυμέσων κατά την αναπαραγωγή',
+  'lumen.mediaServerConnection.bridgeFailed':
+    'Δεν ήταν δυνατή η αλλαγή των ρυθμίσεων εισόδου μέσω γέφυρας. Ελέγξτε ότι το Jellyfin είναι συνδεδεμένο και ότι η είσοδος μέσω του διακομιστή πολυμέσων είναι ενεργοποιημένη.',
+  'lumen.mediaServerConnection.bridgeSaved':
+    'Οι ρυθμίσεις εισόδου μέσω γέφυρας αποθηκεύτηκαν.',
+  'lumen.mediaServerConnection.chooseConnection': 'Επιλέξτε σύνδεση',
+  'lumen.mediaServerConnection.connection': 'Σύνδεση {provider}',
+  'lumen.mediaServerConnection.confirmFailure':
+    'Δεν ήταν δυνατή η επιβεβαίωση των αποθηκευμένων ρυθμίσεων σύνδεσης.',
+  'lumen.mediaServerConnection.discover': 'Εντοπισμός διακομιστών Plex',
+  'lumen.mediaServerConnection.discoverFailed':
+    'Δεν ήταν δυνατός ο εντοπισμός διακομιστών Plex. Δοκιμάστε ξανά ή εισαγάγετε τη διεύθυνση χειροκίνητα.',
+  'lumen.mediaServerConnection.discoveredConnection':
+    'Σύνδεση Plex που εντοπίστηκε',
+  'lumen.mediaServerConnection.enableBridge':
+    'Ενεργοποίηση εισόδου μέσω γέφυρας Jellyfin',
+  'lumen.mediaServerConnection.enterAddress':
+    'Εισαγάγετε τη διεύθυνση χειροκίνητα ή επαναλάβετε την αναζήτηση.',
+  'lumen.mediaServerConnection.field.apiKey': 'Κλειδί API διακομιστή',
+  'lumen.mediaServerConnection.field.externalHostname':
+    'Εξωτερικό URL διακομιστή',
+  'lumen.mediaServerConnection.field.ip':
+    'Όνομα κεντρικού υπολογιστή διακομιστή',
+  'lumen.mediaServerConnection.field.jellyfinForgotPasswordUrl':
+    'URL επαναφοράς κωδικού πρόσβασης',
+  'lumen.mediaServerConnection.field.port': 'Θύρα διακομιστή',
+  'lumen.mediaServerConnection.field.urlBase': 'Βασική διαδρομή διακομιστή',
+  'lumen.mediaServerConnection.field.webAppUrl': 'URL εφαρμογής ιστού Plex',
+  'lumen.mediaServerConnection.local': 'Τοπική',
+  'lumen.mediaServerConnection.noServers': 'Δεν βρέθηκαν διακομιστές Plex.',
+  'lumen.mediaServerConnection.recommended': 'Προτεινόμενη',
+  'lumen.mediaServerConnection.remote': 'Απομακρυσμένη',
+  'lumen.mediaServerConnection.saveConnection':
+    'Αποθήκευση σύνδεσης {provider}',
+  'lumen.mediaServerConnection.saveFailed':
+    'Δεν ήταν δυνατή η αποθήκευση της σύνδεσης {provider}. Ελέγξτε τη διεύθυνση και τα διαπιστευτήρια και δοκιμάστε ξανά.',
+  'lumen.mediaServerConnection.saved': 'Οι ρυθμίσεις σύνδεσης αποθηκεύτηκαν.',
+  'lumen.mediaServerConnection.savedKey': 'Αποθηκευμένο κλειδί',
+  'lumen.mediaServerConnection.tautulliField.apiKey': 'Κλειδί API Tautulli',
+  'lumen.mediaServerConnection.tautulliField.externalHostname':
+    'Εξωτερικό URL Tautulli',
+  'lumen.mediaServerConnection.tautulliField.ip':
+    'Όνομα κεντρικού υπολογιστή Tautulli',
+  'lumen.mediaServerConnection.tautulliField.port': 'Θύρα Tautulli',
+  'lumen.mediaServerConnection.tautulliField.urlBase':
+    'Βασική διαδρομή Tautulli',
+  'lumen.mediaServerConnection.unreachable':
+    'Καμία από τις συνδέσεις Plex που εντοπίστηκαν δεν είναι προσβάσιμη.',
+  'lumen.mediaServerConnection.unreachableShort': 'Μη προσβάσιμη',
+  'lumen.mediaServerConnection.useHttps': 'Χρήση HTTPS',
+  'lumen.mediaServerConnection.useHttpsTautulli': 'Χρήση HTTPS για το Tautulli',
+  'lumen.metadata.bookshelfCatalog': 'Κατάλογος Bookshelf',
+  'lumen.metadata.bookshelfCatalogHelp':
+    'Η πρόσβαση στο Hardcover ρυθμίζεται στον συνδεδεμένο διακομιστή BookshelfNG ή rreading-glasses. Τα κοινόχρηστα φιλοξενούμενα σημεία πρόσβασης διαχειρίζονται τα δικά τους διαπιστευτήρια για την υπηρεσία προέλευσης.',
+  'lumen.metadata.connected': 'Συνδεδεμένο',
+  'lumen.metadata.credentials': 'Διαπιστευτήρια μεταδεδομένων',
+  'lumen.metadata.credentialsSaveFailed':
+    'Δεν ήταν δυνατή η αποθήκευση των διαπιστευτηρίων μεταδεδομένων.',
+  'lumen.metadata.credentialsSaved':
+    'Τα διαπιστευτήρια μεταδεδομένων αποθηκεύτηκαν.',
+  'lumen.metadata.failed': 'Απέτυχε',
+  'lumen.metadata.field.anime': 'Πάροχος μεταδεδομένων άνιμε',
+  'lumen.metadata.field.bookCatalogProvider': 'Κύριος κατάλογος βιβλίων',
+  'lumen.metadata.field.languages': 'Επιτρεπόμενες γλώσσες βιβλίων',
+  'lumen.metadata.field.maxConcurrentRequests':
+    'Μέγιστος αριθμός ταυτόχρονων αιτημάτων',
+  'lumen.metadata.field.maxRequestsPerSecond':
+    'Μέγιστος αριθμός αιτημάτων ανά δευτερόλεπτο',
+  'lumen.metadata.field.tv': 'Πάροχος μεταδεδομένων τηλεοπτικών σειρών',
+  'lumen.metadata.invalidValues':
+    'Εισαγάγετε τιμές εντός των επιτρεπόμενων ορίων ή χρησιμοποιήστε τη σωστή μορφή για τους κωδικούς γλώσσας.',
+  'lumen.metadata.loadingCredentials': 'Φόρτωση διαπιστευτηρίων…',
+  'lumen.metadata.notTested': 'Δεν έχει ελεγχθεί',
+  'lumen.metadata.providers': 'Πάροχοι',
+  'lumen.metadata.removeSaved': 'Αφαίρεση διαπιστευτηρίου',
+  'lumen.metadata.save': 'Αποθήκευση',
+  'lumen.metadata.saveCredentials': 'Αποθήκευση διαπιστευτηρίων μεταδεδομένων',
+  'lumen.metadata.saveFailed':
+    'Δεν ήταν δυνατή η αποθήκευση των ρυθμίσεων μεταδεδομένων.',
+  'lumen.metadata.confirmFailed':
+    'Δεν ήταν δυνατή η επιβεβαίωση των αποθηκευμένων ρυθμίσεων μεταδεδομένων.',
+  'lumen.metadata.saved': 'Οι ρυθμίσεις αποθηκεύτηκαν.',
+  'lumen.metadata.savedCredential': 'Αποθηκευμένο διαπιστευτήριο',
+  'lumen.metadata.section.books': 'Περιορισμοί γλώσσας βιβλίων',
+  'lumen.metadata.section.music': 'Μεταδεδομένα μουσικής',
+  'lumen.metadata.section.video': 'Τηλεοπτικές σειρές και άνιμε',
+  'lumen.metadata.test': 'Έλεγχος',
+  'lumen.metadata.testFailed':
+    'Δεν ήταν δυνατός ο έλεγχος των παρόχων μεταδεδομένων.',
+  'lumen.metadata.title': 'Πάροχοι μεταδεδομένων',
+  'lumen.metadata.help.video':
+    'Επιλέξτε πάροχο μεταδεδομένων για τηλεοπτικές σειρές και άνιμε.',
+  'lumen.metadata.help.music':
+    'Ορίστε όρια αιτημάτων για το Cover Art Archive και ελέγξτε και τους δύο παρόχους μουσικής.',
+  'lumen.metadata.help.books':
+    'Εισαγάγετε έως 50 κωδικούς γλώσσας των τριών γραμμάτων, χωρισμένους με κόμμα, όπως eng, fre ή ger. Αφήστε το πεδίο κενό για να επιτρέπονται όλες οι γλώσσες. Όταν ισχύουν περιορισμοί, κάθε αίτημα απαιτεί επαληθευμένη έκδοση σε επιτρεπόμενη γλώσσα.',
+  'lumen.metadata.credential.comicVineApiKey': 'Κλειδί API του ComicVine',
+  'lumen.metadata.credential.metronToken': 'Διακριτικό API του Metron',
+  'lumen.metadata.credential.googleBooksApiKey': 'Κλειδί API του Google Books',
+  'lumen.metadata.credential.youtubeApiKey': 'Κλειδί YouTube Data API',
+  'lumen.metadata.loadingSettings': 'Φόρτωση ρυθμίσεων…',
+  'lumen.metadata.loadFailedTitle':
+    'Δεν ήταν δυνατή η φόρτωση των ρυθμίσεων μεταδεδομένων.',
+  'lumen.metadata.credentialsLoadFailedTitle':
+    'Δεν ήταν δυνατή η φόρτωση των διαπιστευτηρίων μεταδεδομένων.',
+  'lumen.migration.addServiceFirst':
+    'Προσθέστε μια υπηρεσία BookshelfNG στις ρυθμίσεις υπηρεσιών του SeerrNG για να μεταφέρετε τη βιβλιοθήκη της.',
+  'lumen.migration.allCurrentFolders': 'Όλοι οι τρέχοντες φάκελοι',
+  'lumen.migration.alreadyAtDestination': 'Ήδη στον προορισμό',
+  'lumen.migration.audiobooks': 'Ηχητικά βιβλία',
+  'lumen.migration.authorFileCounts':
+    '{media} αρχεία πολυμέσων · {sidecars} συνοδευτικά αρχεία · {missing} λείπουν',
+  'lumen.migration.authorPages': 'Σελίδες συγγραφέων',
+  'lumen.migration.authors': 'Συγγραφείς',
+  'lumen.migration.availableSpace': 'Διαθέσιμος χώρος: {space}.',
+  'lumen.migration.books': 'Βιβλία',
+  'lumen.migration.bookshelfLibrary': 'Βιβλιοθήκη Bookshelf',
+  'lumen.migration.bookshelfService': 'Υπηρεσία Bookshelf',
+  'lumen.migration.bookshelfServices': 'Υπηρεσίες Bookshelf',
+  'lumen.migration.cannotStart':
+    'Δεν είναι δυνατή η εκκίνηση της μετακίνησης που εμφανίζεται σε αυτή την προεπισκόπηση. Ελέγξτε τις συγκρούσεις και τις προειδοποιήσεις που αναφέρονται.',
+  'lumen.migration.chooseRootFolder': 'Επιλογή βασικού φακέλου',
+  'lumen.migration.clearSelection': 'Εκκαθάριση επιλογής',
+  'lumen.migration.confirmMove':
+    'Έλεγξα την προεπισκόπηση και θέλω το BookshelfNG να μετακινήσει αυτά τα αρχεία.',
+  'lumen.migration.conflict': 'Σύγκρουση: {message}',
+  'lumen.migration.contacting': 'Επικοινωνία με το BookshelfNG…',
+  'lumen.migration.currentFolder': 'Τρέχων φάκελος',
+  'lumen.migration.description':
+    'Μετακινήστε αρχεία βιβλίων ή ηχητικών βιβλίων μεταξύ βασικών φακέλων της ίδιας βάσης δεδομένων BookshelfNG. Πριν επιβεβαιώσετε τη μετακίνηση, η προεπισκόπηση ελέγχει τα αρχεία, τυχόν συγκρούσεις και τον χώρο στον δίσκο.',
+  'lumen.migration.destinationRootFolder': 'Βασικός φάκελος προορισμού',
+  'lumen.migration.filterAuthors': 'Φιλτράρισμα συγγραφέων',
+  'lumen.migration.libraryLoadFailed':
+    'Δεν ήταν δυνατή η φόρτωση της βιβλιοθήκης Bookshelf',
+  'lumen.migration.libraryLoading': 'Φόρτωση βιβλιοθήκης Bookshelf…',
+  'lumen.migration.mediaFormat': 'Μορφή πολυμέσων',
+  'lumen.migration.movePreview': 'Προεπισκόπηση μετακίνησης',
+  'lumen.migration.moveStatus': 'Μετακίνηση {id}: {status}',
+  'lumen.migration.nextPage': 'Επόμενη σελίδα',
+  'lumen.migration.noAuthorsMatch':
+    'Κανένας συγγραφέας δεν αντιστοιχεί σε αυτά τα φίλτρα.',
+  'lumen.migration.noIndividualFiles':
+    'Το BookshelfNG δεν συμπεριέλαβε μεμονωμένα αρχεία.',
+  'lumen.migration.pageOf': 'Σελίδα {page} από {total}',
+  'lumen.migration.previewCounts':
+    '{authors} συγγραφείς · {media} αρχεία πολυμέσων · {sidecars} συνοδευτικά αρχεία · {missing} αρχεία που λείπουν και θα παραλειφθούν',
+  'lumen.migration.previewFailed':
+    'Δεν ήταν δυνατή η προεπισκόπηση της μετακίνησης.',
+  'lumen.migration.previewMove': 'Προεπισκόπηση μετακίνησης',
+  'lumen.migration.previousPage': 'Προηγούμενη σελίδα',
+  'lumen.migration.registeredFiles': '{count} καταχωρισμένα αρχεία',
+  'lumen.migration.requiredSpace': 'Απαιτούμενος χώρος για αντιγραφή: {space}.',
+  'lumen.migration.retry': 'Δοκιμάστε ξανά',
+  'lumen.migration.reviewAuthorsFiles': 'Έλεγχος συγγραφέων και αρχείων',
+  'lumen.migration.selectAuthor': 'Επιλογή: {name}',
+  'lumen.migration.selectMatchingAuthors': 'Επιλογή συγγραφέων βάσει φίλτρων',
+  'lumen.migration.selectedAuthors':
+    'Επιλεγμένοι συγγραφείς: {count}. Κάθε παρτίδα μπορεί να περιλαμβάνει έως 1.000 συγγραφείς.',
+  'lumen.migration.servicesLoadFailed':
+    'Δεν ήταν δυνατή η φόρτωση των υπηρεσιών Bookshelf',
+  'lumen.migration.servicesLoading': 'Φόρτωση υπηρεσιών Bookshelf…',
+  'lumen.migration.spaceUnavailable':
+    'Δεν ήταν δυνατό να προσδιοριστεί ο ελεύθερος χώρος στον προορισμό.',
+  'lumen.migration.startFailed':
+    'Δεν ήταν δυνατή η εκκίνηση της μετακίνησης. Ελέγξτε το BookshelfNG πριν ζητήσετε νέα προεπισκόπηση.',
+  'lumen.migration.startMove': 'Έναρξη μετακίνησης',
+  'lumen.migration.statusRefreshFailed':
+    'Η ανανέωση της κατάστασης απέτυχε. Το BookshelfNG ενδέχεται να μετακινεί ακόμα αρχεία.',
+  'lumen.migration.title': 'Αλλαγή διαδρομής βιβλιοθήκης Bookshelf',
+  'lumen.migration.tooManyAuthors':
+    'Το BookshelfNG εμφάνισε τους πρώτους 10.000 συγγραφείς. Περιορίστε τη λίστα πριν επιλέξετε μια ομάδα.',
+  'lumen.migration.warning': 'Προειδοποίηση: {message}',
+  'lumen.movie.action.request': 'Υποβολή αιτήματος',
+  'lumen.movie.action.request4k': 'Αίτημα για 4K',
+  'lumen.movie.action.request4kApproval': 'Αίτημα έγκρισης για 4K',
+  'lumen.movie.3d.available': '3D στη βιβλιοθήκη',
+  'lumen.movie.3d.downloading': 'Λήψη 3D σε εξέλιξη',
+  'lumen.movie.3d.request': 'Αίτημα για 3D',
+  'lumen.movie.3d.requested': 'Έχει ζητηθεί σε 3D',
+  'lumen.movie.3d.sent': 'Το αίτημα για 3D στάλθηκε',
+  'lumen.movie.action.requestApproval': 'Αίτημα έγκρισης',
+  'lumen.movie.action.requestOnRelease':
+    'Υποβολή αιτήματος · λήψη μόλις κυκλοφορήσει',
+  'lumen.movie.fact.budget': 'Προϋπολογισμός',
+  'lumen.movie.fact.collection': 'Συλλογή',
+  'lumen.movie.fact.director': 'Σκηνοθεσία',
+  'lumen.movie.fact.notYet': 'Όχι ακόμα',
+  'lumen.movie.fact.originalLanguage': 'Πρωτότυπη γλώσσα',
+  'lumen.movie.fact.productionCountries': 'Χώρες παραγωγής',
+  'lumen.movie.fact.productionStudios': 'Στούντιο παραγωγής',
+  'lumen.movie.fact.rated': 'Ηλικιακή κατάταξη',
+  'lumen.movie.fact.releaseDates': 'Ημερομηνίες κυκλοφορίας',
+  'lumen.movie.fact.released': 'Κυκλοφόρησε',
+  'lumen.movie.fact.requested': 'Έχει ζητηθεί',
+  'lumen.movie.fact.revenue': 'Έσοδα',
+  'lumen.movie.fact.runtime': 'Διάρκεια',
+  'lumen.movie.fact.status': 'Κατάσταση',
+  'lumen.movie.fact.streamingProviders': 'Πάροχοι streaming',
+  'lumen.movie.playbackUnavailable': 'Η αναπαραγωγή σε 4K δεν είναι διαθέσιμη.',
+  'lumen.movie.watch4kOn': 'Προβολή σε 4K μέσω {server}',
+  'lumen.movie.policy.cancel': 'Ακύρωση',
+  'lumen.movie.policy.requestAnyway': 'Υποβολή ούτως ή άλλως',
+  'lumen.movie.policy.title': 'Πολιτική αιτημάτων για τίτλους σε streaming',
+  'lumen.movie.recommendations': 'Προτάσεις',
+  'lumen.movie.relatedTitles': 'Σχετικοί τίτλοι',
+  'lumen.movie.similar': 'Παρόμοιες ταινίες',
+  'lumen.movie.theaters': 'Στους κινηματογράφους: {date}',
+  'lumen.music.albumLoadFailure': 'Δεν ήταν δυνατή η φόρτωση του άλμπουμ',
+  'lumen.music.albums': 'Άλμπουμ',
+  'lumen.music.anyQuality': 'Οποιαδήποτε ποιότητα',
+  'lumen.music.anyReleaseType': 'Οποιοσδήποτε τύπος κυκλοφορίας',
+  'lumen.music.applyFilters': 'Εφαρμογή φίλτρων μουσικής',
+  'lumen.music.artistLoadFailure': 'Δεν ήταν δυνατή η φόρτωση του καλλιτέχνη',
+  'lumen.music.similarArtists': 'Παρόμοιοι καλλιτέχνες',
+  'lumen.music.artistMatch': 'Αντιστοίχιση καλλιτέχνη',
+  'lumen.music.clearExactArtist': 'Κατάργηση ακριβούς αντιστοίχισης καλλιτέχνη',
+  'lumen.music.clearFilters': 'Εκκαθάριση φίλτρων μουσικής',
+  'lumen.music.clearGenre': 'Αφαίρεση φίλτρου είδους: {genre}',
+  'lumen.music.collectorPicks': 'Επιλογές συλλεκτών',
+  'lumen.music.discoveryFilters': 'Φίλτρα εξερεύνησης μουσικής',
+  'lumen.music.durationMinutes': '{duration} λεπτά',
+  'lumen.music.eps': 'EP',
+  'lumen.music.fact.artist': 'Καλλιτέχνης',
+  'lumen.music.fact.from': 'Προέλευση',
+  'lumen.music.fact.label': 'Δισκογραφική',
+  'lumen.music.fact.released': 'Κυκλοφόρησε',
+  'lumen.music.fact.type': 'Τύπος',
+  'lumen.music.filter.artist': 'Καλλιτέχνης',
+  'lumen.music.filter.genre': 'Είδος',
+  'lumen.music.filter.releasedFrom': 'Κυκλοφορία από',
+  'lumen.music.filter.releasedThrough': 'Κυκλοφορία έως',
+  'lumen.music.filterByArtist': 'Φιλτράρισμα μουσικής ανά καλλιτέχνη',
+  'lumen.music.importPlaylist': 'Εισαγωγή λίστας αναπαραγωγής',
+  'lumen.music.inLibrary': 'Στη βιβλιοθήκη',
+  'lumen.music.loadFailureTitle': 'Δεν ήταν δυνατή η φόρτωση της μουσικής',
+  'lumen.music.loadMoreFailure':
+    'Δεν ήταν δυνατή η φόρτωση περισσότερων αποτελεσμάτων.',
+  'lumen.music.loading': 'Φόρτωση…',
+  'lumen.music.loadingMore': 'Φόρτωση περισσότερων αποτελεσμάτων…',
+  'lumen.music.noMatchingArtists':
+    'Δεν βρέθηκαν καλλιτέχνες που να ταιριάζουν.',
+  'lumen.music.noReleases': 'Δεν υπάρχουν καταχωρισμένες κυκλοφορίες',
+  'lumen.music.showAll': 'Εμφάνιση όλων',
+  'lumen.music.showLess': 'Εμφάνιση λιγότερων',
+  'lumen.music.nothingHere': 'Δεν υπάρχει τίποτα εδώ',
+  'lumen.music.plays': '{count} αναπαραγωγές',
+  'lumen.music.releaseCountMany': '{count} κυκλοφορίες',
+  'lumen.music.releaseCountOne': '{count} κυκλοφορία',
+  'lumen.music.releaseType.album': 'Άλμπουμ',
+  'lumen.music.releaseType.audio drama': 'Ραδιοφωνικό θέατρο',
+  'lumen.music.releaseType.audiobook': 'Ηχητικό βιβλίο',
+  'lumen.music.releaseType.broadcast': 'Εκπομπή',
+  'lumen.music.releaseType.compilation': 'Συλλογή',
+  'lumen.music.releaseType.demo': 'Ντέμο',
+  'lumen.music.releaseType.dj-mix': 'Μιξ DJ',
+  'lumen.music.releaseType.ep': 'EP',
+  'lumen.music.releaseType.field recording': 'Ηχογράφηση πεδίου',
+  'lumen.music.releaseType.interview': 'Συνέντευξη',
+  'lumen.music.releaseType.live': 'Ζωντανή ηχογράφηση',
+  'lumen.music.releaseType.mixtape/street': 'Mixtape / Street',
+  'lumen.music.releaseType.other': 'Άλλο',
+  'lumen.music.releaseType.remix': 'Ρεμίξ',
+  'lumen.music.releaseType.single': 'Σινγκλ',
+  'lumen.music.releaseType.soundtrack': 'Σάουντρακ',
+  'lumen.music.releaseType.spokenword': 'Προφορικός λόγος',
+  'lumen.music.releaseTypeHint': 'Δοκιμάστε άλλον τύπο κυκλοφορίας.',
+  'lumen.music.releaseTypes': 'Τύποι κυκλοφορίας',
+  'lumen.music.requestAlbum': 'Αίτημα για άλμπουμ',
+  'lumen.music.listenOn': 'Ακούστε στο {server}',
+  'lumen.music.retry': 'Δοκιμάστε ξανά',
+  'lumen.music.retryArtistLookup': 'Επανάληψη αναζήτησης καλλιτέχνη',
+  'lumen.music.searchHint':
+    'Δοκιμάστε λιγότερες λέξεις ή μόνο το όνομα του καλλιτέχνη.',
+  'lumen.music.searchPlaceholder': 'Αναζήτηση άλμπουμ και καλλιτεχνών…',
+  'lumen.music.showMore': 'Εμφάνιση περισσότερης μουσικής',
+  'lumen.music.sinceYear': 'Από το {year}',
+  'lumen.music.singles': 'Σινγκλ',
+  'lumen.music.sort': 'Ταξινόμηση',
+  'lumen.music.sort.leastPlayed': 'Λιγότερες αναπαραγωγές',
+  'lumen.music.sort.month': 'Αυτόν τον μήνα',
+  'lumen.music.sort.monthAscending': 'Αυτόν τον μήνα (αύξουσα σειρά)',
+  'lumen.music.sort.mostPlayed': 'Περισσότερες αναπαραγωγές',
+  'lumen.music.sort.newest': 'Νεότερα',
+  'lumen.music.sort.oldest': 'Παλαιότερα',
+  'lumen.music.sort.recommended': 'Προτεινόμενα',
+  'lumen.music.sort.recommendedAscending': 'Προτεινόμενα (αύξουσα σειρά)',
+  'lumen.music.sort.week': 'Αυτή την εβδομάδα',
+  'lumen.music.sort.weekAscending': 'Αυτή την εβδομάδα (αύξουσα σειρά)',
+  'lumen.music.sort.year': 'Φέτος',
+  'lumen.music.sort.yearAscending': 'Φέτος (αύξουσα σειρά)',
+  'lumen.music.subtitle':
+    'Ζητήστε ένα άλμπουμ και θα προστεθεί στη μουσική βιβλιοθήκη σας.',
+  'lumen.music.title': 'Μουσική',
+  'lumen.music.oneSong': '1 τραγούδι',
+  'lumen.music.playCount': '{count} αναπαραγωγές',
+  'lumen.music.playCount.zero': '{count} ακροάσεις',
+  'lumen.music.playCount.one': '{count} ακρόαση',
+  'lumen.music.playCount.two': '{count} ακροάσεις',
+  'lumen.music.playCount.few': '{count} ακροάσεις',
+  'lumen.music.playCount.many': '{count} ακροάσεις',
+  'lumen.music.playCount.other': '{count} ακροάσεις',
+  'lumen.music.trackCountMany': '{count} κομμάτια',
+  'lumen.music.trackCountOne': '{count} κομμάτι',
+  'lumen.music.trackRequests': 'Αιτήματα για κομμάτια',
+  'lumen.music.tracks': 'Κομμάτια',
+  'lumen.music.useArtistText': 'Χρήση κειμένου καλλιτέχνη',
+  'lumen.music.viewDiscography': 'Προβολή δισκογραφίας',
+  'lumen.music.viewArtists': 'Προβολή καλλιτεχνών',
+  'lumen.music.albumArtist': 'Καλλιτέχνης άλμπουμ',
+  'lumen.music.trackArtist': 'Καλλιτέχνης κομματιού',
+  'lumen.myMedia.catalogMatches': 'αντιστοιχίες στον κατάλογο',
+  'lumen.myMedia.couldNotLoad': 'Δεν ήταν δυνατή η φόρτωση: {what}',
+  'lumen.myMedia.enableWrites':
+    'Θέλετε να ενημερώνετε το ιστορικό παρακολούθησης από την ενότητα «Τα πολυμέσα μου»;',
+  'lumen.myMedia.enableWritesLink':
+    'Επιτρέψτε αλλαγές στους συνδεδεμένους λογαριασμούς',
+  'lumen.myMedia.invalidAccounts':
+    'Μη έγκυρη απόκριση για τους συνδεδεμένους λογαριασμούς.',
+  'lumen.myMedia.invalidLibrary': 'Μη έγκυρη απόκριση για τη βιβλιοθήκη.',
+  'lumen.myMedia.manageAccounts': 'Διαχείριση συνδεδεμένων λογαριασμών',
+  'lumen.myMedia.noLibraries':
+    'Δεν υπάρχουν διαθέσιμες βιβλιοθήκες διακομιστή πολυμέσων.',
+  'lumen.myMedia.noSource':
+    'Συνδέστε έναν διακομιστή πολυμέσων ή έναν λογαριασμό καταγραφής προβολών για να περιηγηθείτε στη βιβλιοθήκη σας.',
+  'lumen.myMedia.pages': 'Σελίδες βιβλιοθήκης',
+  'lumen.myMedia.scan': 'Σάρωση βιβλιοθήκης',
+  'lumen.myMedia.scanFailed':
+    'Δεν ήταν δυνατή η σάρωση της βιβλιοθήκης. Δοκιμάστε ξανά.',
+  'lumen.myMedia.scanInvalidNext':
+    'Η σάρωση της βιβλιοθήκης επέστρεψε μη έγκυρη επόμενη σελίδα.',
+  'lumen.myMedia.tracking.cancel': 'Ακύρωση',
+  'lumen.myMedia.tracking.confirmBody':
+    'Να ενημερωθεί η κατάσταση προβολής για «{title}» στον λογαριασμό καταγραφής προβολών σας;',
+  'lumen.myMedia.tracking.confirmFailed':
+    'Δεν ήταν δυνατή η επιβεβαίωση της ενημέρωσης του ιστορικού προβολών. Ελέγξτε τον λογαριασμό σας πριν δοκιμάσετε ξανά.',
+  'lumen.myMedia.tracking.episode': 'Καταγραφή προβολής επεισοδίου',
+  'lumen.myMedia.tracking.episodeConfirmBody':
+    'Να αφαιρεθεί η ένδειξη προβολής για «{title}», σεζόν {season}, επεισόδιο {episode};',
+  'lumen.myMedia.tracking.episodeConfirmTitle':
+    'Να επισημανθεί το επεισόδιο ως μη προβεβλημένο;',
+  'lumen.myMedia.tracking.episodesWatched': 'Επεισόδια που έχετε δει',
+  'lumen.myMedia.tracking.individualEpisodes':
+    'Καταγραφή προβολών ανά επεισόδιο',
+  'lumen.myMedia.tracking.invalidEpisodes':
+    'Μη έγκυρη απόκριση για τα επεισόδια.',
+  'lumen.myMedia.tracking.invalidSeasons': 'Μη έγκυρη απόκριση για τις σεζόν.',
+  'lumen.myMedia.tracking.invalidStatus':
+    'Μη έγκυρη απόκριση από τον πάροχο για την κατάσταση προβολής.',
+  'lumen.myMedia.tracking.loadingEpisodes': 'Φόρτωση επεισοδίων…',
+  'lumen.myMedia.tracking.loadingSeasons': 'Φόρτωση σεζόν…',
+  'lumen.myMedia.tracking.loadingStatus':
+    'Φόρτωση κατάστασης προβολής επεισοδίων από τον πάροχο…',
+  'lumen.myMedia.tracking.markEpisodeUnwatched':
+    'Σήμανση επεισοδίου ως μη προβληθέντος',
+  'lumen.myMedia.tracking.markEpisodeWatched':
+    'Σήμανση επεισοδίου ως προβληθέντος',
+  'lumen.myMedia.tracking.markUnwatched': 'Σήμανση ως μη προβληθέν',
+  'lumen.myMedia.tracking.markWatched': 'Σήμανση ως προβληθέν',
+  'lumen.myMedia.tracking.noEpisodes': 'Δεν υπάρχουν διαθέσιμα επεισόδια.',
+  'lumen.myMedia.tracking.noSeasons': 'Δεν υπάρχουν διαθέσιμες σεζόν.',
+  'lumen.myMedia.tracking.notConfirmed':
+    'Ο πάροχος δεν επιβεβαίωσε την ενημέρωση. Ελέγξτε τον λογαριασμό σας πριν δοκιμάσετε ξανά.',
+  'lumen.myMedia.tracking.pending':
+    'Ο πάροχος επεξεργάζεται ακόμη την ενημέρωση. Ελέγξτε τον λογαριασμό σας πριν δοκιμάσετε ξανά.',
+  'lumen.myMedia.tracking.providerEpisodeStatus':
+    'κατάσταση προβολής επεισοδίων στον πάροχο',
+  'lumen.myMedia.tracking.rating': 'Βαθμολογία (0–10)',
+  'lumen.myMedia.tracking.rejected':
+    'Η ενημέρωση της παρακολούθησης απορρίφθηκε.',
+  'lumen.myMedia.tracking.saveProgress': 'Αποθήκευση προόδου',
+  'lumen.myMedia.tracking.saveRating': 'Αποθήκευση βαθμολογίας',
+  'lumen.myMedia.tracking.season': 'Σεζόν για παρακολούθηση',
+  'lumen.myMedia.tracking.seasonEpisodes': 'επεισόδια της σεζόν',
+  'lumen.myMedia.tracking.seriesSeasons': 'σεζόν της σειράς',
+  'lumen.myMedia.tracking.unavailable':
+    'Η κατάσταση προβολής δεν είναι διαθέσιμη.',
+  'lumen.myMedia.tracking.unwatched':
+    'Έχει σημειωθεί ως μη προβληθέν στον πάροχο.',
+  'lumen.myMedia.tracking.unwatchedConfirmTitle': 'Σήμανση ως μη προβληθέν;',
+  'lumen.myMedia.tracking.update': 'Ενημέρωση παρακολούθησης',
+  'lumen.myMedia.tracking.updated':
+    'Τα στοιχεία παρακολούθησης ενημερώθηκαν στον πάροχο.',
+  'lumen.myMedia.tracking.watched': 'Έχει σημειωθεί ως προβληθέν στον πάροχο.',
+  'lumen.myMedia.tracking.watchedConfirmTitle': 'Σήμανση ως προβληθέν;',
+  'lumen.myMedia.yourLibrary': 'η βιβλιοθήκη σας',
+  'lumen.nav.administration': 'Διαχείριση',
+  'lumen.nav.comicsManga': 'Κόμικς / Μάνγκα',
+  'lumen.nav.games': 'Παιχνίδια',
+  'lumen.manageVideo.open': 'Διαχείριση',
+  'lumen.manageVideo.title': 'Διαχείριση: {title}',
+  'lumen.manageVideo.notAvailable': 'Μη διαθέσιμο',
+  'lumen.manageVideo.mediaFormat': 'Πολυμέσα και μορφή',
+  'lumen.manageVideo.movie': 'Ταινία',
+  'lumen.manageVideo.series': 'Σειρά',
+  'lumen.manageVideo.releaseDate': 'Ημερομηνία κυκλοφορίας',
+  'lumen.manageVideo.runtime': 'Διάρκεια',
+  'lumen.manageVideo.genres': 'Είδη',
+  'lumen.manageVideo.director': 'Σκηνοθέτης',
+  'lumen.manageVideo.creator': 'Δημιουργός',
+  'lumen.manageVideo.studio': 'Στούντιο',
+  'lumen.manageVideo.network': 'Τηλεοπτικό δίκτυο',
+  'lumen.manageVideo.titleDetails': 'Λεπτομέρειες τίτλου',
+  'lumen.manageVideo.pending': 'Έχει ζητηθεί',
+  'lumen.manageVideo.processing': 'Σε επεξεργασία',
+  'lumen.manageVideo.partial': 'Μερικώς διαθέσιμο',
+  'lumen.manageVideo.available': 'Διαθέσιμο',
+  'lumen.manageVideo.blocklisted': 'Στη λίστα αποκλεισμού',
+  'lumen.manageVideo.unknown': 'Άγνωστο',
+  'lumen.manageVideo.waitingApproval': 'Σε αναμονή έγκρισης',
+  'lumen.manageVideo.approved': 'Εγκρίθηκε',
+  'lumen.manageVideo.declined': 'Απορρίφθηκε',
+  'lumen.manageVideo.failed': 'Απέτυχε',
+  'lumen.manageVideo.completed': 'Ολοκληρώθηκε',
+  'lumen.manageVideo.availability': 'Διαθεσιμότητα',
+  'lumen.manageVideo.requests': 'Αιτήματα',
+  'lumen.manageVideo.noRequests': 'Δεν υπάρχουν αιτήματα για αυτόν τον τίτλο.',
+  'lumen.manageVideo.unknownUser': 'Άγνωστος χρήστης',
+  'lumen.manageVideo.openRequests': 'Προβολή σχετικών αιτημάτων',
+  'lumen.manageVideo.downloads': 'Λήψεις',
+  'lumen.manageVideo.episodeDownloadTitle':
+    '{title}: Σεζόν {seasonNumber}, επεισόδιο {episodeNumber}',
+  'lumen.manageVideo.services': 'Υπηρεσίες',
+  'lumen.manageVideo.openService': 'Άνοιγμα στο {service}',
+  'lumen.manageVideo.library': 'Επαληθευμένη βιβλιοθήκη',
+  'lumen.manageVideo.libraryFailed':
+    'Δεν ήταν δυνατή η επαλήθευση όλων των υπηρεσιών βιβλιοθήκης.',
+  'lumen.manageVideo.libraryLoading':
+    'Έλεγχος των ρυθμισμένων υπηρεσιών βιβλιοθήκης…',
+  'lumen.manageVideo.retry': 'Δοκιμάστε ξανά',
+  'lumen.manageVideo.copyCount':
+    'Επαληθευμένα αντίγραφα στη βιβλιοθήκη: {count}',
+  'lumen.manageVideo.noCopies':
+    'Δεν βρέθηκαν επαληθευμένα αντίγραφα στη βιβλιοθήκη.',
+  'lumen.manageVideo.deleteFromLibrary': 'Διαγραφή από τη βιβλιοθήκη',
+  'lumen.manageVideo.clearStale':
+    'Εκκαθάριση παρωχημένης ένδειξης διαθεσιμότητας ({quality})',
+  'lumen.manageVideo.confirmRemoveTitle': 'Διαγραφή από τη βιβλιοθήκη;',
+  'lumen.manageVideo.confirmRemoveBody':
+    'Τα επαληθευμένα αντίγραφα που αναφέρονται παρακάτω θα διαγραφούν οριστικά μαζί με τα αρχεία τους. Η ενέργεια δεν αναιρείται.',
+  'lumen.manageVideo.confirmClearTitle':
+    'Εκκαθάριση παρωχημένης ένδειξης διαθεσιμότητας;',
+  'lumen.manageVideo.confirmClearBody':
+    'Θα μηδενιστεί μόνο η ένδειξη διαθεσιμότητας που έχει επαληθευτεί ότι είναι παρωχημένη. Δεν θα διαγραφούν αρχεία πολυμέσων ή αιτήματα.',
+  'lumen.manageVideo.clearQuality':
+    'Εκκαθάριση της ένδειξης διαθεσιμότητας για «{title}» σε ποιότητα {quality};',
+  'lumen.manageVideo.delete': 'Διαγραφή επαληθευμένων αντιγράφων',
+  'lumen.manageVideo.clear': 'Εκκαθάριση διαθεσιμότητας',
+  'lumen.manageVideo.cancel': 'Ακύρωση',
+  'lumen.manageVideo.working': 'Σε εξέλιξη…',
+  'lumen.manageVideo.planChanged':
+    'Η επαληθευμένη κατάσταση της βιβλιοθήκης άλλαξε. Ανανεώστε το πλάνο και ελέγξτε το ξανά.',
+  'lumen.manageVideo.actionFailed':
+    'Η ενέργεια απέτυχε. Ανανεώστε το πλάνο της βιβλιοθήκης και δοκιμάστε ξανά.',
+  'lumen.manageVideo.deleteRequest': 'Διαγραφή αιτήματος',
+  'lumen.manageVideo.deleteRequestAction': 'Διαγραφή αιτήματος #{id}',
+  'lumen.manageVideo.confirmDeleteRequestTitle': 'Να διαγραφεί το αίτημα;',
+  'lumen.manageVideo.confirmDeleteRequestBody':
+    'Το επιλεγμένο αίτημα και το ιστορικό του θα διαγραφούν. Τυχόν εργασίες απόκτησης που βρίσκονται σε εξέλιξη ενδέχεται να ακυρωθούν. Η ενέργεια δεν μπορεί να αναιρεθεί.',
+  'lumen.manageVideo.deleteRequestFailed':
+    'Δεν ήταν δυνατή η διαγραφή του αιτήματος. Κάντε ανανέωση και δοκιμάστε ξανά.',
+  'lumen.manageVideo.playbackHistory': 'Ιστορικό αναπαραγωγής',
+  'lumen.manageVideo.past7Days': 'Τελευταίες 7 ημέρες',
+  'lumen.manageVideo.past30Days': 'Τελευταίες 30 ημέρες',
+  'lumen.manageVideo.allTime': 'Όλο το διάστημα',
+  'lumen.manageVideo.playCount': '{count} αναπαραγωγές',
+  'lumen.manageVideo.playCount.zero': '{count} αναπαραγωγές',
+  'lumen.manageVideo.playCount.one': '{count} αναπαραγωγή',
+  'lumen.manageVideo.playCount.two': '{count} αναπαραγωγές',
+  'lumen.manageVideo.playCount.few': '{count} αναπαραγωγές',
+  'lumen.manageVideo.playCount.many': '{count} αναπαραγωγές',
+  'lumen.manageVideo.playCount.other': '{count} αναπαραγωγές',
+  'lumen.manageVideo.playedBy': 'Χρήστες που το αναπαρήγαγαν',
+  'lumen.manageVideo.playbackHours': '{hours} ώρες αναπαραγωγής',
+  'lumen.manageVideo.jellystatActivity':
+    'Δραστηριότητα παρακολούθησης στο Jellystat',
+  'lumen.manageVideo.openTautulli': 'Άνοιγμα στο Tautulli',
+  'lumen.manageVideo.close': 'Κλείσιμο',
+  'lumen.manageVideo.blocklist': 'Λίστα αποκλεισμού',
+  'lumen.manageVideo.issues': 'Προβλήματα',
+  'lumen.manageVideo.noIssues': 'Δεν υπάρχουν προβλήματα για αυτόν τον τίτλο.',
+  'lumen.manageVideo.openIssue': 'Ανοιχτό',
+  'lumen.manageVideo.resolved': 'Επιλύθηκε',
+  'lumen.manageVideo.issueLink': 'Πρόβλημα #{id} · {status}',
+  'lumen.manageVideo.closeIssues': 'Κλείσιμο ανοιχτών προβλημάτων',
+  'lumen.manageVideo.deleteIssues': 'Διαγραφή όλων των προβλημάτων',
+  'lumen.manageVideo.closeIssuesConfirm': 'Να κλείσουν τα ανοιχτά προβλήματα;',
+  'lumen.manageVideo.deleteIssuesConfirm': 'Να διαγραφούν όλα τα προβλήματα;',
+  'lumen.manageVideo.closeIssuesBody':
+    'Τα ανοιχτά προβλήματα για αυτόν τον τίτλο θα επισημανθούν ως επιλυμένα και το ιστορικό τους θα διατηρηθεί.',
+  'lumen.manageVideo.deleteIssuesBody':
+    'Όλα τα προβλήματα και τα σχόλια για αυτόν τον τίτλο θα διαγραφούν οριστικά.',
+  'lumen.manageVideo.issueActionFailed':
+    'Ορισμένα προβλήματα ενδέχεται να έχουν ήδη αλλάξει. Ανανεώστε τη σελίδα του τίτλου και ελέγξτε τα προβλήματα που απομένουν.',
+  'lumen.manageVideo.issuesClosed':
+    'Τα ανοιχτά προβλήματα επισημάνθηκαν ως επιλυμένα.',
+  'lumen.manageVideo.issuesDeleted': 'Όλα τα προβλήματα διαγράφηκαν.',
+  'lumen.nav.lumenSettings': 'Εμπειρία μελών',
+  'lumen.nav.more': 'Περισσότερα',
+  'lumen.nav.pendingRequests': 'Εκκρεμή αιτήματα: {count}',
+  'lumen.nav.openIssues': 'Ανοιχτά ζητήματα: {count}',
+  'lumen.nav.unreadFollowUpdates': 'Μη αναγνωσμένες ενημερώσεις: {count}',
+  'lumen.nav.aboutVersionStatus': 'Σχετικά με το SeerrNG: {status}',
+  'lumen.nav.stableBuild': 'SeerrNG (σταθερή έκδοση)',
+  'lumen.nav.mainBuild': 'SeerrNG (κλάδος main)',
+  'lumen.nav.localBuild': 'Τοπική έκδοση',
+  'lumen.nav.updateAvailable': 'Διαθέσιμη ενημέρωση',
+  'lumen.nav.versionCheckUnavailable': 'Μη διαθέσιμος έλεγχος ενημερώσεων',
+  'lumen.nav.versionOutOfDate': 'Παρωχημένη έκδοση',
+  'lumen.nav.oneCommitBehind': 'Υστερεί κατά 1 commit',
+  'lumen.nav.commitsBehind': 'Υστερεί κατά {count} commit',
+  'lumen.nav.seerrAdministration': 'Διαχείριση',
+  'lumen.nav.signedIn': 'Έχετε συνδεθεί',
+  'lumen.notifications.accountSettings': 'Ρυθμίσεις λογαριασμού',
+  'lumen.notifications.addPublicKey':
+    'Προσθέστε ένα δημόσιο κλειδί για την κρυπτογράφηση των ειδοποιήσεων μέσω email.',
+  'lumen.notifications.allowBrowserNotifications':
+    'Επιτρέψτε τις ειδοποιήσεις στο πρόγραμμα περιήγησης για να καταχωρίσετε αυτή τη συσκευή.',
+  'lumen.notifications.browserDeviceName': 'Συσκευή προγράμματος περιήγησης',
+  'lumen.notifications.browserDeviceRemoved':
+    'Η συσκευή προγράμματος περιήγησης αφαιρέθηκε.',
+  'lumen.notifications.browserPushDisabled':
+    'Η καταχώριση για ειδοποιήσεις push στο πρόγραμμα περιήγησης είναι απενεργοποιημένη. Ελέγξτε τις προτιμήσεις ειδοποιήσεων.',
+  'lumen.notifications.browserRegisterFailure':
+    'Δεν ήταν δυνατή η καταχώριση αυτού του προγράμματος περιήγησης. Δοκιμάστε ξανά.',
+  'lumen.notifications.browserRegistered':
+    'Αυτό το πρόγραμμα περιήγησης έχει καταχωριστεί.',
+  'lumen.notifications.browserRegistrationRequirements':
+    'Για την καταχώριση απαιτούνται συμβατό πρόγραμμα περιήγησης και ασφαλής σύνδεση.',
+  'lumen.notifications.browserRemoveFailure':
+    'Δεν ήταν δυνατή η αφαίρεση της συσκευής προγράμματος περιήγησης. Δοκιμάστε ξανά.',
+  'lumen.notifications.chooseEvents':
+    'Επιλέξτε για ποια συμβάντα θα αποστέλλονται ειδοποιήσεις.',
+  'lumen.notifications.confirmPublicKeyFailure':
+    'Δεν ήταν δυνατή η επιβεβαίωση του αποθηκευμένου κλειδιού. Φορτώστε ξανά τις ρυθμίσεις και δοκιμάστε πάλι.',
+  'lumen.notifications.confirmRemoveKey': 'Επιβεβαίωση αφαίρεσης κλειδιού',
+  'lumen.notifications.confirmRemovePublicKey':
+    'Θέλετε να αφαιρέσετε το κλειδί και να απενεργοποιήσετε την κρυπτογράφηση OpenPGP για τις ειδοποιήσεις σας;',
+  'lumen.notifications.disableThisBrowser':
+    'Απενεργοποίηση αυτού του προγράμματος περιήγησης',
+  'lumen.notifications.discordIdLimit':
+    'Εισαγάγετε έως δέκα έγκυρα αναγνωριστικά χρηστών Discord, ένα ανά γραμμή.',
+  'lumen.notifications.discordIdRequired':
+    'Εισαγάγετε τουλάχιστον ένα αναγνωριστικό χρήστη Discord για να λαμβάνετε αναφορές.',
+  'lumen.notifications.discordIdTip':
+    'Εισαγάγετε ένα αναγνωριστικό χρήστη ανά γραμμή. Ο διακομιστής καθορίζει ποια συμβάντα μπορούν να προκαλέσουν αναφορές.',
+  'lumen.notifications.emailDisabled':
+    'Οι ειδοποιήσεις μέσω email είναι απενεργοποιημένες σε αυτόν τον διακομιστή.',
+  'lumen.notifications.keepKey': 'Διατήρηση κλειδιού',
+  'lumen.notifications.keepPushbulletToken':
+    'Έχει οριστεί διακριτικό πρόσβασης. Αφήστε κενό το πεδίο αντικατάστασης για να το διατηρήσετε.',
+  'lumen.notifications.keepPushoverCredentials':
+    'Αφήστε κενά τα πεδία διαπιστευτηρίων για να διατηρήσετε τα ήδη καταχωρισμένα διαπιστευτήρια.',
+  'lumen.notifications.loadFailure':
+    'Δεν ήταν δυνατή η φόρτωση των ρυθμίσεων ειδοποιήσεων.',
+  'lumen.notifications.loading': 'Φόρτωση ρυθμίσεων ειδοποιήσεων…',
+  'lumen.notifications.loadingBrowserDevices':
+    'Φόρτωση συσκευών προγράμματος περιήγησης…',
+  'lumen.notifications.openBot': 'Άνοιγμα του @{bot}',
+  'lumen.notifications.optionalForumTopic': 'Προαιρετικό για θέματα φόρουμ.',
+  'lumen.notifications.publicKeyConfigured':
+    'Έχει οριστεί δημόσιο κλειδί για τις ειδοποιήσεις μέσω email.',
+  'lumen.notifications.publicKeyRemoved': 'Το δημόσιο κλειδί αφαιρέθηκε.',
+  'lumen.notifications.publicKeySaveFailure':
+    'Δεν ήταν δυνατή η αποθήκευση του δημόσιου κλειδιού. Δοκιμάστε ξανά.',
+  'lumen.notifications.publicKeySaved': 'Το δημόσιο κλειδί αποθηκεύτηκε.',
+  'lumen.notifications.pushoverSounds': 'Ήχοι Pushover',
+  'lumen.notifications.registerThisBrowser':
+    'Καταχώριση αυτού του προγράμματος περιήγησης',
+  'lumen.notifications.registeredAt': 'Καταχωρίστηκε: {date}',
+  'lumen.notifications.removeBrowserBody':
+    'Η συσκευή {device} δεν θα λαμβάνει πλέον ειδοποιήσεις push από το SeerrNG.',
+  'lumen.notifications.removeBrowserTitle':
+    'Θέλετε να αφαιρέσετε αυτή τη συσκευή προγράμματος περιήγησης;',
+  'lumen.notifications.removePublicKey': 'Αφαίρεση δημόσιου κλειδιού',
+  'lumen.notifications.removePushbulletToken':
+    'Αφαίρεση διακριτικού και απενεργοποίηση συμβάντων Pushbullet',
+  'lumen.notifications.removePushoverCredentials':
+    'Αφαίρεση διαπιστευτηρίων και απενεργοποίηση συμβάντων Pushover',
+  'lumen.notifications.replacementAccessToken': 'Νέο διακριτικό πρόσβασης',
+  'lumen.notifications.replacementApplicationToken': 'Νέο διακριτικό εφαρμογής',
+  'lumen.notifications.replacementPublicKey': 'Νέο δημόσιο κλειδί OpenPGP',
+  'lumen.notifications.replacementUserKey': 'Νέο κλειδί χρήστη ή ομάδας',
+  'lumen.notifications.saveDiscord': 'Αποθήκευση ρυθμίσεων Discord',
+  'lumen.notifications.savePreferences': 'Αποθήκευση προτιμήσεων για {label}',
+  'lumen.notifications.savePublicKey': 'Αποθήκευση δημόσιου κλειδιού',
+  'lumen.notifications.savePushbullet': 'Αποθήκευση ρυθμίσεων Pushbullet',
+  'lumen.notifications.savePushover': 'Αποθήκευση ρυθμίσεων Pushover',
+  'lumen.notifications.saveTelegram': 'Αποθήκευση ρυθμίσεων Telegram',
+  'lumen.notifications.saving': 'Αποθήκευση…',
+  'lumen.notifications.telegramEvents':
+    'Επιλέξτε ποια συμβάντα θα αποστέλλονται στο Telegram.',
+  'lumen.notifications.telegramStartChat':
+    'Ξεκινήστε μια συνομιλία με το bot που έχετε ρυθμίσει στο Telegram πριν ενεργοποιήσετε τις ειδοποιήσεις.',
+  'lumen.notifications.thisBrowser': 'Αυτό το πρόγραμμα περιήγησης',
+  'lumen.notifications.validationPushoverCredentials':
+    'Για να ενεργοποιήσετε τα συμβάντα στο Pushover, εισαγάγετε ένα διακριτικό εφαρμογής 30 χαρακτήρων και ένα κλειδί χρήστη ή ομάδας.',
+  'lumen.override.cancel': 'Ακύρωση',
+  'lumen.override.choice.languageProfileId': 'Προφίλ γλώσσας',
+  'lumen.override.choice.profileId': 'Προφίλ ποιότητας',
+  'lumen.override.choice.rootFolder': 'Ριζικός φάκελος',
+  'lumen.override.chooseAddRemove': 'Επιλέξτε προσθήκη ή αφαίρεση',
+  'lumen.override.chooseService': 'Επιλέξτε υπηρεσία',
+  'lumen.override.conditionHelp':
+    'Πρέπει να πληρούνται όλες οι συνθήκες που έχετε συμπληρώσει. Χωρίστε τις τιμές με κόμματα.',
+  'lumen.override.delete': 'Διαγραφή κανόνα',
+  'lumen.override.deleteBody':
+    'Ο κανόνας δεν θα εφαρμόζεται πλέον σε νέα αιτήματα.',
+  'lumen.override.deleteFailed':
+    'Δεν ήταν δυνατή η διαγραφή του κανόνα παράκαμψης αιτημάτων.',
+  'lumen.override.deleteConfirmFailure':
+    'Ο διακομιστής δεν επιβεβαίωσε τη διαγραφή του κανόνα. Αφήστε αυτό το παράθυρο ανοιχτό και δοκιμάστε ξανά.',
+  'lumen.override.deleteTitle': 'Διαγραφή κανόνα παράκαμψης',
+  'lumen.override.destinationChoices': 'επιλογές προορισμού',
+  'lumen.override.destinationLoadError':
+    'Δεν ήταν δυνατή η φόρτωση των επιλογών προορισμού',
+  'lumen.override.edit': 'Επεξεργασία κανόνα',
+  'lumen.override.editRuleId': 'Επεξεργασία κανόνα {id}',
+  'lumen.override.empty': 'Δεν έχουν οριστεί κανόνες παράκαμψης αιτημάτων.',
+  'lumen.override.field.genre': 'Είδη',
+  'lumen.override.field.keywords': 'Λέξεις-κλειδιά',
+  'lumen.override.field.language': 'Γλώσσες',
+  'lumen.override.field.languageProfileId': 'ID προφίλ γλώσσας',
+  'lumen.override.field.productionCountries': 'Χώρες παραγωγής',
+  'lumen.override.field.profileId': 'ID προφίλ ποιότητας',
+  'lumen.override.field.rootFolder': 'Ριζικός φάκελος',
+  'lumen.override.field.tags': 'ID ετικετών',
+  'lumen.override.field.users': 'ID χρηστών',
+  'lumen.override.findConditions': 'Αναζήτηση συνθηκών κατά όνομα',
+  'lumen.override.findKeywords': 'Αναζήτηση λέξεων-κλειδιών',
+  'lumen.override.findUsers': 'Εύρεση χρηστών',
+  'lumen.override.genre': 'Είδος',
+  'lumen.override.language': 'Γλώσσα',
+  'lumen.override.languageCodes': 'Κωδικοί γλωσσών',
+  'lumen.override.loading': 'Φόρτωση κανόνων παράκαμψης αιτημάτων…',
+  'lumen.override.lookupLoadError': 'Δεν ήταν δυνατή η φόρτωση: {what}',
+  'lumen.override.newRule': 'Νέος κανόνας παράκαμψης',
+  'lumen.override.previousService': 'Προηγουμένως επιλεγμένη υπηρεσία',
+  'lumen.override.productionCountries': 'χώρες παραγωγής',
+  'lumen.override.productionCountry': 'Χώρα παραγωγής',
+  'lumen.override.productionCountryCodes': 'Κωδικοί χωρών παραγωγής',
+  'lumen.override.requiredConditionSetting':
+    'Ορίστε τουλάχιστον μία συνθήκη και μία ρύθμιση προς παράκαμψη.',
+  'lumen.override.retry': 'Δοκιμάστε ξανά',
+  'lumen.override.ruleTitle': '{service} · Κανόνας {id}',
+  'lumen.override.rules': 'κανόνες παράκαμψης αιτημάτων',
+  'lumen.override.rulesLoadError':
+    'Δεν ήταν δυνατή η φόρτωση των κανόνων παράκαμψης αιτημάτων',
+  'lumen.override.saveFailed':
+    'Δεν ήταν δυνατή η αποθήκευση του κανόνα παράκαμψης αιτημάτων.',
+  'lumen.override.saveConfirmFailure':
+    'Ο διακομιστής δεν επιβεβαίωσε την αποθήκευση του κανόνα. Κρατήστε τη φόρμα ανοιχτή και δοκιμάστε ξανά.',
+  'lumen.override.saveRule': 'Αποθήκευση κανόνα',
+  'lumen.override.savedValue': 'Αποθηκευμένη τιμή ({value})',
+  'lumen.override.searchKeywords': 'Αναζήτηση λέξεων-κλειδιών',
+  'lumen.override.searchUsers': 'Αναζήτηση χρηστών',
+  'lumen.override.selected': 'σε επιλογή',
+  'lumen.override.service': 'Υπηρεσία',
+  'lumen.override.service.lidarr': 'Lidarr',
+  'lumen.override.service.radarr': 'Radarr',
+  'lumen.override.service.readarr': 'Bookshelf',
+  'lumen.override.service.sonarr': 'Sonarr',
+  'lumen.override.serviceDefault': 'Χρήση προεπιλογής υπηρεσίας',
+  'lumen.override.serviceLoadError':
+    'Δεν ήταν δυνατή η φόρτωση των υπηρεσιών {service}',
+  'lumen.override.serviceNames': 'ονόματα υπηρεσιών {service}',
+  'lumen.override.serviceTags': 'Ετικέτες υπηρεσίας',
+  'lumen.override.services': 'υπηρεσίες {service}',
+  'lumen.override.title': 'Κανόνες παράκαμψης αιτημάτων',
+  'lumen.override.tmdbGenreIds': 'Αναγνωριστικά ειδών TMDB',
+  'lumen.override.tmdbKeywordIds': 'Αναγνωριστικά λέξεων-κλειδιών TMDB',
+  'lumen.override.user': 'Χρήστης',
+  'lumen.permission.manageSettings': 'Διαχείριση ρυθμίσεων',
+  'lumen.permission.vote': 'Ψηφοφορία',
+  'lumen.playlist.backToMusic': 'Επιστροφή στη μουσική',
+  'lumen.playlist.connect': 'Σύνδεση Spotify',
+  'lumen.playlist.connectFailure': 'Δεν ήταν δυνατή η σύνδεση του Spotify.',
+  'lumen.playlist.connected': 'Το Spotify συνδέθηκε.',
+  'lumen.playlist.disconnect': 'Αποσύνδεση Spotify',
+  'lumen.playlist.disconnectFailure':
+    'Δεν ήταν δυνατή η αποσύνδεση του Spotify.',
+  'lumen.playlist.disconnected': 'Το Spotify αποσυνδέθηκε.',
+  'lumen.playlist.match.ambiguous': 'Αβέβαιη αντιστοίχιση',
+  'lumen.playlist.match.matched': 'Με αντιστοίχιση',
+  'lumen.playlist.match.unmatched': 'Χωρίς αντιστοίχιση',
+  'lumen.playlist.noMatches': 'Δεν υπάρχουν αντιστοιχίσεις για έλεγχο.',
+  'lumen.playlist.preview': 'Προεπισκόπηση αντιστοιχίσεων',
+  'lumen.playlist.reconnect': 'Επανασύνδεση Spotify',
+  'lumen.playlist.requestAlbum': 'Αίτημα για άλμπουμ',
+  'lumen.playlist.requestFailure': 'Δεν ήταν δυνατή η υποβολή του αιτήματος.',
+  'lumen.playlist.requestSelected': 'Αίτημα για τα επιλεγμένα ({count})',
+  'lumen.playlist.requestTrack': 'Αίτημα για κομμάτι',
+  'lumen.playlist.requested': 'Υποβλήθηκε αίτημα',
+  'lumen.playlist.resolveFailure':
+    'Δεν ήταν δυνατή η αναγνώριση της λίστας αναπαραγωγής.',
+  'lumen.playlist.sourceCount':
+    '{count} κομμάτια στην αρχική λίστα αναπαραγωγής',
+  'lumen.playlist.title': 'Εισαγωγή λίστας αναπαραγωγής',
+  'lumen.playlist.trackRequests': 'Αιτήματα για κομμάτια',
+  'lumen.playlist.urlLabel': 'URL λίστας αναπαραγωγής Spotify ή YouTube',
+  'lumen.providerDiscovery.accessHelp':
+    'Βεβαιωθείτε ότι ο πάροχος είναι ενεργοποιημένος και συνδεδεμένος με τον λογαριασμό σας.',
+  'lumen.providerDiscovery.discover': 'Ανακαλύψτε',
+  'lumen.providerDiscovery.exploreFranchise': 'Εξερεύνηση franchise',
+  'lumen.providerDiscovery.feed': 'Ροή παρόχου',
+  'lumen.providerDiscovery.feed.anilistLibrary': 'Βιβλιοθήκη AniList',
+  'lumen.providerDiscovery.feed.anilistNextSeason': 'Επόμενη σεζόν στο AniList',
+  'lumen.providerDiscovery.feed.anilistPopular': 'Δημοφιλή στο AniList',
+  'lumen.providerDiscovery.feed.anilistTop':
+    'Κορυφαία σε βαθμολογία στο AniList',
+  'lumen.providerDiscovery.feed.anilistTrending': 'Τάσεις στο AniList',
+  'lumen.providerDiscovery.feed.mdblistPublicList': 'Δημόσια λίστα MDBList',
+  'lumen.providerDiscovery.feed.traktHistory': 'Ιστορικό Trakt',
+  'lumen.providerDiscovery.feed.traktMovieRecommendations':
+    'Προτάσεις ταινιών από το Trakt',
+  'lumen.providerDiscovery.feed.traktSeriesRecommendations':
+    'Προτάσεις σειρών από το Trakt',
+  'lumen.providerDiscovery.feed.traktWatchlist': 'Λίστα παρακολούθησης Trakt',
+  'lumen.providerDiscovery.linkedAccounts': 'Συνδεδεμένοι λογαριασμοί',
+  'lumen.providerDiscovery.listReference': 'Αναγνωριστικό λίστας MDBList',
+  'lumen.providerDiscovery.loading': 'Φόρτωση ροής…',
+  'lumen.providerDiscovery.match.curated': 'Επιμελημένη αντιστοίχιση',
+  'lumen.providerDiscovery.match.externalId': 'Αντιστοίχιση βάσει ID καταλόγου',
+  'lumen.providerDiscovery.match.personal': 'Προσωπική αντιστοίχιση',
+  'lumen.providerDiscovery.movie': 'Ταινία',
+  'lumen.providerDiscovery.nextPage': 'Επόμενη σελίδα',
+  'lumen.providerDiscovery.noCatalogueMatch':
+    'Καμία αντιστοίχιση στον κατάλογο',
+  'lumen.providerDiscovery.noStableId':
+    'Ο πάροχος δεν έχει εκχωρήσει σταθερό ID σε αυτόν τον τίτλο, οπότε δεν μπορεί να αποθηκευτεί η αντιστοίχιση.',
+  'lumen.providerDiscovery.noTitles': 'Δεν υπάρχουν τίτλοι σε αυτή τη σελίδα.',
+  'lumen.providerDiscovery.noUnmatchedTitles':
+    'Δεν υπάρχουν τίτλοι χωρίς αντιστοίχιση σε αυτή τη σελίδα.',
+  'lumen.providerDiscovery.openList': 'Άνοιγμα λίστας',
+  'lumen.providerDiscovery.pageNumber': 'Σελίδα {page}',
+  'lumen.providerDiscovery.pages': 'Σελίδες ροής παρόχου',
+  'lumen.providerDiscovery.previousPage': 'Προηγούμενη σελίδα',
+  'lumen.providerDiscovery.reconnectProvider': 'Επανασύνδεση παρόχου',
+  'lumen.providerDiscovery.retryCountdown': 'Δοκιμάστε ξανά σε {seconds} δευτ.',
+  'lumen.providerDiscovery.series': 'Σειρές',
+  'lumen.providerDiscovery.title': 'Εξερεύνηση περιεχομένου παρόχων',
+  'lumen.providerDiscovery.unmatchedMany':
+    '{count} τίτλοι χωρίς αντιστοίχιση σε αυτή τη σελίδα',
+  'lumen.providerDiscovery.unmatchedOne':
+    '{count} τίτλος χωρίς αντιστοίχιση σε αυτή τη σελίδα',
+  'lumen.providerDiscovery.unmatchedOnly': 'Μόνο χωρίς αντιστοίχιση',
+  'lumen.providerDiscovery.what': 'ροή παρόχου',
+  'lumen.providerFailure.reconnect': 'Επανασύνδεση παρόχου',
+  'lumen.providerFailure.retryCountdown': 'Δοκιμάστε ξανά σε {seconds} δευτ.',
+  'lumen.recordings.active': 'Ενεργές',
+  'lumen.recordings.allStatuses': 'Όλες οι καταστάσεις',
+  'lumen.recordings.checking': 'Έλεγχος ζωντανής τηλεόρασης…',
+  'lumen.recordings.countSummary':
+    'Ολοκληρώθηκαν: {completed} · Απέτυχαν: {failed}',
+  'lumen.recordings.emptyView': 'Δεν υπάρχουν εγγραφές σε αυτή την προβολή.',
+  'lumen.recordings.followUpdateFailed':
+    'Δεν ήταν δυνατή η ενημέρωση της παρακολούθησης της ομάδας.',
+  'lumen.recordings.keep': 'Συνέχιση εγγραφής',
+  'lumen.recordings.liveTvStatus': 'Κατάσταση ζωντανής τηλεόρασης',
+  'lumen.recordings.loading': 'Φόρτωση εγγραφών…',
+  'lumen.recordings.statusLoadError':
+    'Δεν ήταν δυνατή η φόρτωση της κατάστασης της ζωντανής τηλεόρασης.',
+  'lumen.recordings.loadingSchedules': 'Φόρτωση προγραμμάτων αγώνων…',
+  'lumen.recordings.loadingTeams': 'Φόρτωση ομάδων που ακολουθείτε…',
+  'lumen.recordings.maxFollowedTeams': 'Μπορείτε να ακολουθείτε έως 20 ομάδες.',
+  'lumen.recordings.refresh': 'Ανανέωση εγγραφών',
+  'lumen.recordings.scope': 'Εύρος',
+  'lumen.recordings.statusFilter': 'Φίλτρο κατάστασης',
+  'lumen.recordings.teamSchedules': 'προγράμματα αγώνων ομάδων',
+  'lumen.recordings.updated': 'Η εγγραφή ενημερώθηκε.',
+  'lumen.relatedVideo.backToDetails': 'Επιστροφή στις λεπτομέρειες',
+  'lumen.relatedVideo.empty': 'Δεν βρέθηκαν τίτλοι',
+  'lumen.relatedVideo.recommendations': 'Προτάσεις',
+  'lumen.relatedVideo.similarMovies': 'Παρόμοιες ταινίες',
+  'lumen.relatedVideo.similarSeries': 'Παρόμοιες σειρές',
+  'lumen.relatedVideo.what': 'σχετικοί τίτλοι',
+  'lumen.requestHistory.attempt': 'Προσπάθεια {count}',
+  'lumen.requestHistory.audiobook': 'Ηχητικό βιβλίο',
+  'lumen.requestHistory.changeRequest': 'Αλλαγή',
+  'lumen.requestHistory.currentStatus': 'Τρέχουσα κατάσταση: {status}',
+  'lumen.requestHistory.downloadedSize': 'Έγινε λήψη {complete} από {total}',
+  'lumen.requestHistory.ebook': 'Ηλεκτρονικό βιβλίο',
+  'lumen.requestHistory.episodes': 'Επεισόδια {episodes}',
+  'lumen.requestHistory.estimatedCompletion': 'Εκτιμώμενη ολοκλήρωση',
+  'lumen.requestHistory.findDownloadFiles': 'Εύρεση αρχείων λήψης',
+  'lumen.requestHistory.importPending': 'εκκρεμεί η εισαγωγή',
+  'lumen.requestHistory.invalid':
+    'Μη έγκυρη απόκριση για το ιστορικό αιτημάτων.',
+  'lumen.requestHistory.item': 'ιστορικό αιτημάτων',
+  'lumen.requestHistory.loading': 'Φόρτωση ιστορικού αιτημάτων…',
+  'lumen.requestHistory.mediaRemoveFailed':
+    'Δεν ήταν δυνατή η αφαίρεση του αντιγράφου από την υπηρεσία.',
+  'lumen.requestHistory.mediaRemoved':
+    'Το αντίγραφο αφαιρέθηκε από την υπηρεσία. Το ιστορικό του αιτήματος διατηρήθηκε.',
+  'lumen.requestHistory.nextAttempt': 'Επόμενη προσπάθεια',
+  'lumen.requestHistory.noHistory':
+    'Δεν έχει καταγραφεί ιστορικό για αυτό το αίτημα.',
+  'lumen.requestHistory.ofAttempts': 'από {count}',
+  'lumen.requestHistory.openTitle': 'Άνοιγμα τίτλου',
+  'lumen.requestHistory.overQuota': 'Υπέρβαση ορίου',
+  'lumen.requestHistory.refresh': 'Ανανέωση κατάστασης',
+  'lumen.requestHistory.removeManagedCopy': 'Αφαίρεση από την υπηρεσία',
+  'lumen.requestHistory.removeRequest': 'Αφαίρεση',
+  'lumen.requestHistory.requestNumber': 'Αίτημα #{id}',
+  'lumen.requestHistory.requestedSeasons': 'Σεζόν του αιτήματος',
+  'lumen.requestHistory.showingLatest':
+    'Εμφανίζονται τα {shown} πιο πρόσφατα από τα {total} συμβάντα.',
+  'lumen.requestHistory.unknown': 'Άγνωστο',
+  'lumen.requestHistory.unknownTitle': 'αυτό το στοιχείο',
+  'lumen.requestLimits.adult': 'Ενηλίκων',
+  'lumen.requestLimits.book': 'Βιβλία',
+  'lumen.requestLimits.comic': 'Κόμικς',
+  'lumen.requestLimits.loadError':
+    'Δεν ήταν δυνατή η φόρτωση των ορίων αιτημάτων',
+  'lumen.requestLimits.loading': 'Φόρτωση ορίων αιτημάτων…',
+  'lumen.requestLimits.lower': 'όρια αιτημάτων',
+  'lumen.requestLimits.magazine': 'Περιοδικά',
+  'lumen.requestLimits.movie': 'Ταινίες',
+  'lumen.requestLimits.music': 'Μουσική',
+  'lumen.requestLimits.noLimit': 'Χωρίς όριο',
+  'lumen.requestLimits.period': 'Κάθε {count} ημέρες',
+  'lumen.requestLimits.remaining': 'από {count} απομένουν',
+  'lumen.requestLimits.software': 'Λογισμικό',
+  'lumen.requestLimits.title': 'Όρια αιτημάτων',
+  'lumen.requestLimits.tv': 'Σεζόν',
+  'lumen.requestMapping.cancel': 'Ακύρωση',
+  'lumen.requestMapping.chooseSeason': 'Επιλογή σεζόν',
+  'lumen.requestMapping.chooseSeries': 'Επιλέξτε σειρά Sonarr',
+  'lumen.requestMapping.explanation':
+    'Αντιστοιχίστε κάθε σεζόν του TMDB που έχει ζητηθεί με την αντίστοιχη σεζόν στο TVDB ή στην επιλεγμένη διάταξη του Sonarr.',
+  'lumen.requestMapping.lookupFailed':
+    'Δεν ήταν δυνατή η φόρτωση των αντίστοιχων σειρών Sonarr.',
+  'lumen.requestMapping.noSeries':
+    'Δεν βρέθηκε αντίστοιχη σειρά στο Sonarr για αυτό το αίτημα.',
+  'lumen.requestMapping.numberedSeason': 'Σεζόν {season}',
+  'lumen.requestMapping.open': 'Αντιστοίχιση σεζόν',
+  'lumen.requestMapping.order': 'Διάταξη Sonarr',
+  'lumen.requestMapping.saveFailed':
+    'Δεν ήταν δυνατή η αποθήκευση της αντιστοίχισης ή η επανάληψη του αιτήματος.',
+  'lumen.requestMapping.seasonsFailed':
+    'Δεν ήταν δυνατή η επαλήθευση της λίστας σεζόν του TVDB.',
+  'lumen.requestMapping.series': 'Σειρά Sonarr',
+  'lumen.requestMapping.specials': 'Σεζόν 0 (ειδικά επεισόδια)',
+  'lumen.requestMapping.submit': 'Αντιστοίχιση και επανάληψη',
+  'lumen.requestMapping.success':
+    'Η αντιστοίχιση των σεζόν αποθηκεύτηκε και το αίτημα υποβλήθηκε ξανά.',
+  'lumen.requestMapping.title': 'Αντιστοίχιση σεζόν τηλεοπτικών σειρών',
+  'lumen.requestMapping.tmdbSeason': 'TMDB S{season}',
+  'lumen.requestMapping.tmdbSeasonAccessible': 'Σεζόν {season} στο TMDB',
+  'lumen.requestService.approvalConfirmFailed':
+    'Δεν ήταν δυνατή η επιβεβαίωση της ενημέρωσης αυτού του αιτήματος για ηχητικό βιβλίο. Ελέγξτε την κατάστασή του πριν δοκιμάσετε ξανά.',
+  'lumen.requestService.approvalFailed':
+    'Δεν ήταν δυνατή η ενημέρωση του αιτήματος για ηχητικό βιβλίο.',
+  'lumen.requestService.approvalLoadError':
+    'Δεν ήταν δυνατή η φόρτωση των εγκρίσεων για ηχητικά βιβλία',
+  'lumen.requestService.approvalWhat': 'εγκρίσεις για ηχητικά βιβλία',
+  'lumen.requestService.approvals': 'Αιτήματα για ηχητικά βιβλία προς έγκριση',
+  'lumen.requestService.approve': 'Έγκριση',
+  'lumen.requestService.approveTitle': 'Έγκριση: {title}',
+  'lumen.requestService.checkApprovalTitle': 'Έλεγχος κατάστασης: {title}',
+  'lumen.requestService.checkStatus': 'Έλεγχος κατάστασης',
+  'lumen.requestService.available': 'διαθέσιμα',
+  'lumen.requestService.credentialsRequired':
+    'Για να είναι ενεργή η σύνδεση, απαιτούνται όνομα κεντρικού υπολογιστή και {credential}.',
+  'lumen.requestService.dashboard': 'Πίνακας ελέγχου αποκτήσεων',
+  'lumen.requestService.dashboard.activeDownloads': 'Ενεργές λήψεις',
+  'lumen.requestService.dashboard.metrics': 'Δείκτες',
+  'lumen.requestService.dashboard.recentRequests': 'Πρόσφατα αιτήματα',
+  'lumen.requestService.dashboardLoadError':
+    'Δεν ήταν δυνατή η φόρτωση του πίνακα αποκτήσεων',
+  'lumen.requestService.dashboardWhat': 'τον πίνακα αποκτήσεων',
+  'lumen.requestService.deny': 'Απόρριψη',
+  'lumen.requestService.denyTitle': 'Απόρριψη: {title}',
+  'lumen.requestService.discard': 'Απόρριψη αλλαγών',
+  'lumen.requestService.enableRequests': 'Ενεργοποίηση αιτημάτων για {name}',
+  'lumen.requestService.feature.libraryHealth': 'Διορθώσεις άλμπουμ',
+  'lumen.requestService.feature.songId': 'SongID',
+  'lumen.requestService.feature.wishlist': 'Αιτήματα κομματιών',
+  'lumen.requestService.field.baseUrl': 'Βασικό URL',
+  'lumen.requestService.field.hostname':
+    'Όνομα κεντρικού υπολογιστή ή διεύθυνση IP',
+  'lumen.requestService.field.searchFilter': 'Φίλτρο αναζήτησης',
+  'lumen.requestService.https': 'Χρήση HTTPS',
+  'lumen.requestService.loading': 'Φόρτωση ρυθμίσεων για {name}…',
+  'lumen.requestService.loadingApprovals':
+    'Φόρτωση αιτημάτων για ηχητικά βιβλία…',
+  'lumen.requestService.loadingDashboard': 'Φόρτωση του πίνακα αποκτήσεων…',
+  'lumen.requestService.noApprovals':
+    'Δεν υπάρχουν αιτήματα για ηχητικά βιβλία που να εκκρεμούν για έγκριση.',
+  'lumen.requestService.port': 'Θύρα',
+  'lumen.requestService.readmeConnected':
+    'Η σύνδεση με το ReadMeABook ολοκληρώθηκε.',
+  'lumen.requestService.readmeConnection': 'Σύνδεση με το ReadMeABook',
+  'lumen.requestService.removeSaved': 'Κατάργηση αποθηκευμένου',
+  'lumen.requestService.retry': 'Δοκιμάστε ξανά',
+  'lumen.requestService.save': 'Αποθήκευση αλλαγών',
+  'lumen.requestService.saveFailed':
+    'Δεν ήταν δυνατή η αποθήκευση των ρυθμίσεων για {name}.',
+  'lumen.requestService.saved': 'Οι ρυθμίσεις για {name} αποθηκεύτηκαν.',
+  'lumen.requestService.savedKey': 'Αποθηκευμένο κλειδί',
+  'lumen.requestService.secret.key': 'Κλειδί API',
+  'lumen.requestService.secret.token': 'Διακριτικό API',
+  'lumen.requestService.settingsLoadError':
+    'Δεν ήταν δυνατή η φόρτωση των ρυθμίσεων για {name}',
+  'lumen.requestService.settingsWhat': 'τις ρυθμίσεις για {name}',
+  'lumen.requestService.soulseekConnected':
+    'Η σύνδεση με το slskdN {version} ολοκληρώθηκε.',
+  'lumen.requestService.soulseekConnection': 'Σύνδεση με το slskdN',
+  'lumen.requestService.soulseekHelp':
+    'Για αιτήματα κομματιών, χρησιμοποιήστε κλειδί API του slskdN με δικαιώματα ανάγνωσης και εγγραφής. Το SongID απαιτεί κλειδί διαχειριστή.',
+  'lumen.requestService.test': 'Δοκιμή σύνδεσης',
+  'lumen.requestService.testFailed':
+    'Δεν ήταν δυνατή η δοκιμή της σύνδεσης με {name}.',
+  'lumen.requestService.title': 'Ρυθμίσεις για {name}',
+  'lumen.requestService.unavailable': 'μη διαθέσιμο',
+  'lumen.resetPassword.backToSignIn': 'Επιστροφή στη σύνδεση',
+  'lumen.resetPassword.confirmPassword': 'Επιβεβαίωση κωδικού πρόσβασης',
+  'lumen.resetPassword.email': 'Διεύθυνση email',
+  'lumen.resetPassword.emailUnavailable':
+    'Η αποστολή email ανάκτησης κωδικού δεν είναι διαθέσιμη. Επικοινωνήστε με τον διαχειριστή σας.',
+  'lumen.resetPassword.newPassword': 'Νέος κωδικός πρόσβασης',
+  'lumen.resetPassword.passwordReset': 'Ο κωδικός πρόσβασής σας άλλαξε.',
+  'lumen.resetPassword.passwordsMustMatch':
+    'Οι κωδικοί πρόσβασης πρέπει να είναι ίδιοι.',
+  'lumen.resetPassword.requestAction': 'Αποστολή συνδέσμου ανάκτησης',
+  'lumen.resetPassword.requestFailure':
+    'Δεν ήταν δυνατή η υποβολή αιτήματος για σύνδεσμο επαναφοράς. Δοκιμάστε ξανά.',
+  'lumen.resetPassword.requestNewLink': 'Αίτημα νέου συνδέσμου',
+  'lumen.resetPassword.requested':
+    'Αν η διεύθυνση αντιστοιχεί σε λογαριασμό, θα λάβετε έναν σύνδεσμο επαναφοράς κωδικού πρόσβασης.',
+  'lumen.resetPassword.resetAction': 'Επαναφορά κωδικού πρόσβασης',
+  'lumen.resetPassword.resetFailure':
+    'Δεν ήταν δυνατή η επαναφορά του κωδικού πρόσβασής σας. Δοκιμάστε ξανά ή ζητήστε νέο σύνδεσμο.',
+  'lumen.resetPassword.title': 'Επαναφορά κωδικού πρόσβασης',
+  'lumen.resetPassword.tooManyAttempts':
+    'Υπερβολικά πολλές προσπάθειες. Περιμένετε λίγο και δοκιμάστε ξανά.',
+  'lumen.savedConnectionHost.choose': 'Επιλέξτε αποθηκευμένο διακομιστή',
+  'lumen.savedConnectionHost.label': 'Αποθηκευμένος διακομιστής σύνδεσης',
+  'lumen.search.bestMatch': 'Μεγαλύτερη συνάφεια',
+  'lumen.search.bookSeries': 'Σειρές βιβλίων',
+  'lumen.search.browse': 'Περιήγηση',
+  'lumen.search.clear': 'Εκκαθάριση',
+  'lumen.search.clearFilters': 'Εκκαθάριση φίλτρων εξερεύνησης',
+  'lumen.search.comingSoon': 'Σύντομα διαθέσιμο',
+  'lumen.search.failed': 'Η αναζήτηση απέτυχε',
+  'lumen.search.heading': 'Αναζήτηση',
+  'lumen.search.inScope': 'Πεδίο: {scope}',
+  'lumen.search.nextPage': 'Επόμενη σελίδα',
+  'lumen.search.noDiscoveryResults':
+    'Κανένας τίτλος δεν αντιστοιχεί σε αυτά τα φίλτρα εξερεύνησης.',
+  'lumen.search.noMatches': 'Δεν βρέθηκαν αποτελέσματα για «{term}»',
+  'lumen.search.noScopeMatches': '{scope}: Κανένα αποτέλεσμα για «{term}»',
+  'lumen.search.page': 'Σελίδα {page}',
+  'lumen.search.placeholder.allBooksManga': 'Ταινίες, σειρές, βιβλία, μάνγκα…',
+  'lumen.search.placeholder.allBooksNarrators':
+    'Ταινίες, σειρές, βιβλία, αφηγητές…',
+  'lumen.search.placeholder.allVideo': 'Ταινίες και σειρές…',
+  'lumen.search.placeholder.allVideoComics': 'Ταινίες, σειρές, κόμικς…',
+  'lumen.search.placeholder.comics': 'Αναζήτηση σε κόμικς και μάνγκα…',
+  'lumen.search.placeholder.scope': 'Αναζήτηση: {scope}…',
+  'lumen.search.previousPage': 'Προηγούμενη σελίδα',
+  'lumen.search.providerFailed':
+    'Ένας πάροχος αναζήτησης δεν απάντησε. Δοκιμάστε ξανά.',
+  'lumen.search.recent': 'Πρόσφατες αναζητήσεις',
+  'lumen.search.resultPages': 'Σελίδες αποτελεσμάτων αναζήτησης',
+  'lumen.search.retry': 'Δοκιμάστε ξανά',
+  'lumen.search.scope.all': 'Όλα',
+  'lumen.search.scope.audio': 'Ηχητικά βιβλία',
+  'lumen.search.scope.author': 'Συγγραφείς',
+  'lumen.search.scope.comic': 'Κόμικς / Μάνγκα',
+  'lumen.search.scope.ebook': 'Βιβλία',
+  'lumen.search.scope.magazine': 'Περιοδικά',
+  'lumen.search.scope.movie': 'Ταινίες',
+  'lumen.search.scope.music': 'Μουσική',
+  'lumen.search.scope.sports': 'Αθλητικά',
+  'lumen.search.scope.tv': 'Σειρές',
+  'lumen.search.searchEverything': 'Αναζήτηση σε όλα',
+  'lumen.search.searchIn': 'Αναζήτηση σε',
+  'lumen.search.searching': 'Αναζήτηση…',
+  'lumen.search.section.albums': 'Άλμπουμ',
+  'lumen.search.section.artists': 'Καλλιτέχνες',
+  'lumen.search.section.audiobooks': 'Ηχητικά βιβλία',
+  'lumen.search.section.authors': 'Συγγραφείς',
+  'lumen.search.section.books': 'Βιβλία',
+  'lumen.search.section.booksAndAudiobooks': 'Βιβλία και ηχητικά βιβλία',
+  'lumen.search.section.collections': 'Συλλογές',
+  'lumen.search.section.comicsManga': 'Κόμικς και μάνγκα',
+  'lumen.search.section.leagues': 'Πρωταθλήματα',
+  'lumen.search.section.magazines': 'Περιοδικά',
+  'lumen.search.section.movies': 'Ταινίες',
+  'lumen.search.section.people': 'Πρόσωπα',
+  'lumen.search.section.series': 'Σειρές',
+  'lumen.search.software': 'Λογισμικό',
+  'lumen.search.sort.artist.asc': 'Καλλιτέχνης Α–Ω',
+  'lumen.search.sort.artist.desc': 'Καλλιτέχνης Ω–Α',
+  'lumen.search.sort.author.asc': 'Συγγραφέας Α–Ω',
+  'lumen.search.sort.author.desc': 'Συγγραφέας Ω–Α',
+  'lumen.search.sort.date.asc': 'Παλαιότερα πρώτα',
+  'lumen.search.sort.date.desc': 'Νεότερα πρώτα',
+  'lumen.search.sort.director.asc': 'Σκηνοθέτης Α–Ω',
+  'lumen.search.sort.director.desc': 'Σκηνοθέτης Ω–Α',
+  'lumen.search.sort.publisher.asc': 'Εκδότης Α–Ω',
+  'lumen.search.sort.publisher.desc': 'Εκδότης Ω–Α',
+  'lumen.search.sort.rating.asc': 'Χαμηλότερη βαθμολογία πρώτα',
+  'lumen.search.sort.rating.desc': 'Υψηλότερη βαθμολογία πρώτα',
+  'lumen.search.sort.title.asc': 'Τίτλος Α–Ω',
+  'lumen.search.sort.title.desc': 'Τίτλος Ω–Α',
+  'lumen.search.sort.writer.asc': 'Σεναριογράφος Α–Ω',
+  'lumen.search.sort.writer.desc': 'Σεναριογράφος Ω–Α',
+  'lumen.search.sortGroup.artist': 'Καλλιτέχνης',
+  'lumen.search.sortGroup.author': 'Συγγραφέας',
+  'lumen.search.sortGroup.date': 'Ημερομηνία',
+  'lumen.search.sortGroup.director': 'Σκηνοθέτης',
+  'lumen.search.sortGroup.publisher': 'Εκδότης',
+  'lumen.search.sortGroup.rating': 'Βαθμολογία',
+  'lumen.search.sortGroup.title': 'Τίτλος',
+  'lumen.search.sortGroup.writer': 'Σεναριογράφος',
+  'lumen.search.sortResults': 'Ταξινόμηση αποτελεσμάτων',
+  'lumen.search.trending': 'Δημοφιλή αυτή την εβδομάδα',
+  'lumen.search.tryFewerWords':
+    'Δοκιμάστε με λιγότερες λέξεις ή αναζητήστε έναν συγγραφέα ή αφηγητή.',
+  'lumen.search.viewAllSeries': 'Δείτε όλα τα αποτελέσματα για σειρές',
+  'lumen.servarr.addService': 'Προσθήκη {service}',
+  'lumen.servarr.addTitle': 'Προσθήκη υπηρεσίας {service}',
+  'lumen.servarr.all': 'Όλα',
+  'lumen.servarr.anime': 'Anime',
+  'lumen.servarr.animeLanguageProfile': 'Προφίλ γλώσσας για anime',
+  'lumen.servarr.animeQualityProfile': 'Προφίλ ποιότητας για anime',
+  'lumen.servarr.animeRequestTags': 'Ετικέτες αιτημάτων για anime',
+  'lumen.servarr.animeRootFolder': 'Ριζικός φάκελος για anime',
+  'lumen.servarr.animeSeriesType': 'Τύπος σειράς για anime',
+  'lumen.servarr.announced': 'Έχει ανακοινωθεί',
+  'lumen.servarr.audiobook': 'Ηχητικό βιβλίο',
+  'lumen.servarr.automatic': 'Αυτόματα',
+  'lumen.servarr.backend': 'Backend',
+  'lumen.servarr.bindery': 'Bindery',
+  'lumen.servarr.binderyMappings': 'Αντιστοιχίσεις χρηστών Bindery (JSON)',
+  'lumen.servarr.bookFormat': 'Μορφή βιβλίου',
+  'lumen.servarr.bookorbitPassword': 'Κωδικός πρόσβασης BookOrbit',
+  'lumen.servarr.bookorbitPasswordOrKey':
+    'Κωδικός πρόσβασης ή κλειδί API BookOrbit',
+  'lumen.servarr.bookorbitUsername': 'Όνομα χρήστη BookOrbit',
+  'lumen.servarr.bookorbitUsernameOptional':
+    'Όνομα χρήστη BookOrbit (αφήστε το κενό αν χρησιμοποιείτε κλειδί API)',
+  'lumen.servarr.bothFormats': 'Και οι δύο μορφές',
+  'lumen.servarr.cancel': 'Ακύρωση',
+  'lumen.servarr.chooseFolder': 'Επιλέξτε φάκελο',
+  'lumen.servarr.chooseMetadataProfile': 'Επιλέξτε προφίλ μεταδεδομένων',
+  'lumen.servarr.chooseProfile': 'Επιλέξτε προφίλ',
+  'lumen.servarr.configuredServices': 'Ρυθμισμένες υπηρεσίες',
+  'lumen.servarr.confirmRemoval': 'Επιβεβαίωση αφαίρεσης',
+  'lumen.servarr.connection.apiKey': 'Κλειδί API',
+  'lumen.servarr.connection.baseUrl': 'Βασική διαδρομή',
+  'lumen.servarr.connection.externalUrl': 'Εξωτερικό URL',
+  'lumen.servarr.connection.hostname': 'Όνομα κεντρικού υπολογιστή',
+  'lumen.servarr.connection.name': 'Όνομα υπηρεσίας',
+  'lumen.servarr.connection.port': 'Θύρα',
+  'lumen.servarr.connectionVerified': 'Η σύνδεση με το {service} επαληθεύτηκε.',
+  'lumen.servarr.daily': 'Καθημερινά',
+  'lumen.servarr.default': 'Προεπιλογή',
+  'lumen.servarr.downloadQueueSize': 'Μέγεθος ουράς λήψεων',
+  'lumen.servarr.ebook': 'Ηλεκτρονικό βιβλίο',
+  'lumen.servarr.editTitle': 'Επεξεργασία: {service}',
+  'lumen.servarr.enableLibraryScan': 'Ενεργοποίηση σάρωσης βιβλιοθήκης',
+  'lumen.servarr.enableSeasonFolders': 'Ενεργοποίηση φακέλων ανά σεζόν',
+  'lumen.servarr.excludeTagsFromSync': 'Εξαίρεση ετικετών από τον συγχρονισμό',
+  'lumen.servarr.flag.is4k': 'Διακομιστής 4K',
+  'lumen.servarr.flag.isDefault': 'Προεπιλεγμένος διακομιστής',
+  'lumen.servarr.flag.preventSearch': 'Παράλειψη αυτόματης αναζήτησης',
+  'lumen.servarr.flag.requestButtonAnimeOnly':
+    'Εμφάνιση κουμπιού αιτήματος μόνο για άνιμε',
+  'lumen.servarr.flag.syncEnabled': 'Συγχρονισμός βιβλιοθήκης',
+  'lumen.servarr.flag.tagRequests': 'Προσθήκη ετικετών στα αιτήματα',
+  'lumen.servarr.flag.useSsl': 'Χρήση HTTPS',
+  'lumen.servarr.inCinemas': 'Στους κινηματογράφους',
+  'lumen.servarr.keepService': 'Διατήρηση υπηρεσίας',
+  'lumen.servarr.latestSeason': 'Τελευταία σεζόν',
+  'lumen.servarr.lazyLibrarianApiKeyHelp':
+    'Χρησιμοποιήστε ένα κλειδί API με δικαίωμα εγγραφής από το μενού Config → Interface του LazyLibrarian.',
+  'lumen.servarr.loadingServices': 'Φόρτωση υπηρεσιών {service}…',
+  'lumen.servarr.mappingHelp':
+    'Αντιστοιχίστε τα αναγνωριστικά χρηστών του SeerrNG με εκείνα του Bindery.',
+  'lumen.servarr.mappingInstructions':
+    'Εισαγάγετε ένα αντικείμενο JSON με τα αναγνωριστικά χρηστών του SeerrNG (θετικούς ακεραίους) ως κλειδιά και τα αναγνωριστικά χρηστών του Bindery ως τιμές.',
+  'lumen.servarr.metadataDiagnosticFallback':
+    'Δεν ήταν δυνατή η εκτέλεση του διαγνωστικού ελέγχου για τα μεταδεδομένα βιβλίων. Δοκιμάστε ξανά.',
+  'lumen.servarr.metadataLanguage': 'Γλώσσα μεταδεδομένων',
+  'lumen.servarr.metadataProfile': 'Προφίλ μεταδεδομένων',
+  'lumen.servarr.metadataSource': 'Πηγή μεταδεδομένων: {source}',
+  'lumen.servarr.minimumAvailability': 'Ελάχιστη διαθεσιμότητα',
+  'lumen.servarr.monitorNewItems': 'Παρακολούθηση νέων στοιχείων',
+  'lumen.servarr.noServices': 'Δεν έχει ρυθμιστεί καμία υπηρεσία {service}.',
+  'lumen.servarr.none': 'Κανένα',
+  'lumen.servarr.official': 'Επίσημο',
+  'lumen.servarr.provider.backissue': 'BackIssue',
+  'lumen.servarr.provider.kapowarr': 'Kapowarr',
+  'lumen.servarr.provider.lazylibrarian': 'LazyLibrarian',
+  'lumen.servarr.provider.mylar': 'Mylar',
+  'lumen.servarr.provider.readarr': 'Βιβλία και ηχητικά βιβλία',
+  'lumen.servarr.provider.sportarr': 'Sportarr',
+  'lumen.servarr.providerLabel': 'Πάροχος: {provider}',
+  'lumen.servarr.qualityProfile': 'Προφίλ ποιότητας',
+  'lumen.servarr.readarrBackend': 'ChaptarrNG ή συμβατό με Readarr',
+  'lumen.servarr.released': 'Κυκλοφόρησε',
+  'lumen.servarr.removeConfirmation':
+    'Να αφαιρεθεί το {service} από τους προορισμούς αιτημάτων;',
+  'lumen.servarr.removeFallback':
+    'Δεν ήταν δυνατή η αφαίρεση της υπηρεσίας {service}.',
+  'lumen.servarr.removeConfirmFailure':
+    'Ο διακομιστής δεν επιβεβαίωσε την αφαίρεση αυτής της υπηρεσίας {service}. Κρατήστε τη φόρμα ανοιχτή και δοκιμάστε ξανά.',
+  'lumen.servarr.removeService': 'Αφαίρεση υπηρεσίας',
+  'lumen.servarr.requestButtonLabel': 'Κείμενο κουμπιού αιτήματος',
+  'lumen.servarr.requestTags': 'Ετικέτες αιτημάτων',
+  'lumen.servarr.retry': 'Δοκιμάστε ξανά',
+  'lumen.servarr.rootFolder': 'Ριζικός φάκελος',
+  'lumen.servarr.runMetadataDiagnostic':
+    'Εκτέλεση διαγνωστικού ελέγχου μεταδεδομένων',
+  'lumen.servarr.saveConfirmFailure':
+    'Ο διακομιστής δεν επιβεβαίωσε την αποθήκευση των ρυθμίσεων του {service}. Κρατήστε τη φόρμα ανοιχτή και δοκιμάστε ξανά.',
+  'lumen.servarr.saveFallback':
+    'Δεν ήταν δυνατή η αποθήκευση της υπηρεσίας {service}.',
+  'lumen.servarr.saveService': 'Αποθήκευση {service}',
+  'lumen.servarr.savedKey': 'Αποθηκευμένο κλειδί',
+  'lumen.servarr.searchOnApproval': 'Αναζήτηση κατά την έγκριση',
+  'lumen.servarr.seasonOrder': 'Σειρά σεζόν',
+  'lumen.servarr.seriesLanguageProfile': 'Προφίλ γλώσσας σειρών',
+  'lumen.servarr.seriesType': 'Τύπος σειράς',
+  'lumen.servarr.services': 'Υπηρεσίες {service}',
+  'lumen.servarr.servicesLoadFailed':
+    'Δεν ήταν δυνατή η φόρτωση των υπηρεσιών {service}',
+  'lumen.servarr.servicesTitle': 'Υπηρεσίες {service}',
+  'lumen.servarr.standard': 'Τυπικό',
+  'lumen.servarr.standardRootFolder': 'Χρήση τυπικού ριζικού φακέλου',
+  'lumen.servarr.testFallback':
+    'Δεν ήταν δυνατός ο έλεγχος του {service}. Ελέγξτε τη διεύθυνση και το κλειδί API.',
+  'lumen.servarr.testService': 'Έλεγχος {service}',
+  'lumen.servarr.useDefault': 'Χρήση προεπιλογής',
+  'lumen.shell.back': 'Πίσω',
+  'lumen.shell.backToDiscover': 'Επιστροφή στο «Ανακαλύψτε»',
+  'lumen.shell.mediaServerSignInRequired':
+    'Αποσυνδεθείτε από την ενότητα «Εσείς» και συνδεθείτε ξανά με τον λογαριασμό σας στο Jellyfin ή στο Emby για να επαναφέρετε την πρόσβαση στη βιβλιοθήκη και την αναπαραγωγή.',
+  'lumen.shell.nothingHere': 'Δεν υπάρχει τίποτα εδώ',
+  'lumen.shell.openFullSeerrNG': 'άνοιγμα του πλήρους SeerrNG',
+  'lumen.shell.openYou': 'Άνοιγμα της ενότητας «Εσείς»',
+  'lumen.shell.or': 'ή',
+  'lumen.shell.pageMissing': 'Αυτή η σελίδα δεν υπάρχει στο Lumen.',
+  'lumen.shell.pageNotFound': 'Η σελίδα δεν βρέθηκε',
+  'lumen.shell.searchAll': 'Αναζήτηση ταινιών, σειρών, βιβλίων, αφηγητών…',
+  'lumen.shell.searchAllWithComics':
+    'Αναζήτηση ταινιών, σειρών, βιβλίων, μάνγκα…',
+  'lumen.shell.searchAudio': 'Αναζήτηση ηχητικών βιβλίων και αφηγητών…',
+  'lumen.shell.searchBooks': 'Αναζήτηση βιβλίων και συγγραφέων…',
+  'lumen.shell.searchComics': 'Αναζήτηση κόμικς και μάνγκα…',
+  'lumen.shell.searchMovies': 'Αναζήτηση ταινιών…',
+  'lumen.shell.searchSeries': 'Αναζήτηση σειρών…',
+  'lumen.shell.searchVideo': 'Αναζήτηση ταινιών και σειρών…',
+  'lumen.shell.searchVideoWithComics': 'Αναζήτηση ταινιών, σειρών, κόμικς…',
+  'lumen.software.apiKey': 'Κλειδί API',
+  'lumen.software.assignAll': 'Εκχώρηση όλων σε',
+  'lumen.software.baseUrl': 'Βασική διαδρομή',
+  'lumen.software.catalog': 'Κατάλογος εξομοίωσης',
+  'lumen.software.catalogSource': 'Πηγή καταλόγου',
+  'lumen.software.connection': 'Σύνδεση',
+  'lumen.software.datReady':
+    'Ο κατάλογος DAT είναι έτοιμος για {count} συστήματα.',
+  'lumen.software.discard': 'Απόρριψη αλλαγών',
+  'lumen.software.group': 'Ομάδα',
+  'lumen.software.hostname': 'Όνομα κεντρικού υπολογιστή',
+  'lumen.software.igdbReady': 'Ο κατάλογος IGDB είναι έτοιμος.',
+  'lumen.software.loading': 'Φόρτωση ρυθμίσεων απόκτησης λογισμικού…',
+  'lumen.software.loadingMatches': 'Φόρτωση αντιστοιχίσεων πλατφορμών…',
+  'lumen.software.modern': 'Σύγχρονα',
+  'lumen.software.noAutomaticMatch': 'Χωρίς αυτόματη αντιστοίχιση',
+  'lumen.software.operationFailed':
+    'Η ενέργεια για την απόκτηση λογισμικού απέτυχε.',
+  'lumen.software.platform': 'Πλατφόρμα',
+  'lumen.software.platformMatching': 'Αντιστοίχιση πλατφορμών IGDB',
+  'lumen.software.port': 'Θύρα',
+  'lumen.software.preview': 'Προεπισκόπηση αντιστοιχίσεων πλατφορμών',
+  'lumen.software.removeSaved': 'Αφαίρεση αποθηκευμένου κλειδιού',
+  'lumen.software.removeSteamKey': 'Αφαίρεση αποθηκευμένου κλειδιού Steam',
+  'lumen.software.retro': 'Ρετρό',
+  'lumen.software.save': 'Αποθήκευση αλλαγών',
+  'lumen.software.saved': 'Οι ρυθμίσεις απόκτησης λογισμικού αποθηκεύτηκαν.',
+  'lumen.software.savedKey': 'Αποθηκευμένο',
+  'lumen.software.savedPlatformUnavailable':
+    'Η αποθηκευμένη πλατφόρμα {id} δεν είναι διαθέσιμη',
+  'lumen.software.settings': 'ρυθμίσεις απόκτησης λογισμικού',
+  'lumen.software.steamImport': 'Εισαγωγή βιβλιοθήκης Steam',
+  'lumen.software.steamKey': 'Κλειδί Steam Web API',
+  'lumen.software.systems': 'υποστηριζόμενα συστήματα',
+  'lumen.software.test': 'Δοκιμή',
+  'lumen.software.title': 'Απόκτηση λογισμικού',
+  'lumen.software.unassigned': 'Χωρίς αντιστοίχιση',
+  'lumen.software.unmatchedDat':
+    'Στα ονόματα DAT που δεν αντιστοιχίστηκαν περιλαμβάνονται τα εξής: {names}.',
+  'lumen.software.useHttpsFor': 'Χρήση HTTPS για',
+  'lumen.softwareHistory.confirmAction': 'Επιβεβαίωση: {action}',
+  'lumen.softwareHistory.confirmAfterNoDownload': 'Δεν βρέθηκε λήψη — {action}',
+  'lumen.softwareHistory.confirmCancel':
+    'Να ακυρωθεί αυτό το αίτημα λογισμικού;',
+  'lumen.softwareHistory.confirmDecline':
+    'Να απορριφθεί αυτό το αίτημα λογισμικού;',
+  'lumen.softwareHistory.confirmStopTracking':
+    'Να αφαιρεθεί αυτό το αίτημα μαζί με το ιστορικό του από το SeerrNG; Η λήψη θα συνεχιστεί στον πάροχο.',
+  'lumen.softwareHistory.confirmWithdraw':
+    'Να αποσυρθεί αυτό το εκκρεμές αίτημα λογισμικού;',
+  'lumen.softwareHistory.keepOriginal': 'Διατήρηση πρωτοτύπου',
+  'lumen.softwareHistory.openPatchProject': 'Άνοιγμα έργου ενημέρωσης κώδικα',
+  'lumen.softwareHistory.openPatchVersion':
+    'Άνοιγμα αιτούμενης έκδοσης ενημέρωσης κώδικα',
+  'lumen.softwareHistory.replaceOriginal': 'Αντικατάσταση πρωτοτύπου',
+  'lumen.softwareHistory.selectionAddons': 'Επιλεγμένα πρόσθετα',
+  'lumen.softwareHistory.selectionEdition': 'Πλήρης έκδοση',
+  'lumen.softwareHistory.selectionManyAddons': '{count} πρόσθετα',
+  'lumen.softwareHistory.selectionOneAddon': '1 πρόσθετο',
+  'lumen.songIdentify.albums': 'Άλμπουμ',
+  'lumen.songIdentify.availability': 'διαθεσιμότητα αναγνώρισης τραγουδιών',
+  'lumen.songIdentify.availabilityFailure':
+    'Δεν ήταν δυνατός ο έλεγχος διαθεσιμότητας της αναγνώρισης τραγουδιών.',
+  'lumen.songIdentify.availabilityTitle':
+    'Η αναγνώριση τραγουδιών δεν είναι διαθέσιμη',
+  'lumen.songIdentify.exactMatch': 'Ακριβής αντιστοίχιση',
+  'lumen.songIdentify.failed': 'Η αναγνώριση του τραγουδιού απέτυχε.',
+  'lumen.songIdentify.identify': 'Αναγνώριση',
+  'lumen.songIdentify.identifying': 'Γίνεται αναγνώριση…',
+  'lumen.songIdentify.noMatches':
+    'Δεν βρέθηκαν ηχογραφήσεις που να ταιριάζουν.',
+  'lumen.songIdentify.openAlbum': 'Άνοιγμα άλμπουμ',
+  'lumen.songIdentify.pollFailure':
+    'Δεν ήταν δυνατή η ανάκτηση της προόδου αναγνώρισης.',
+  'lumen.songIdentify.progressName': 'πρόοδος αναγνώρισης',
+  'lumen.songIdentify.progressTitle':
+    'Δεν ήταν δυνατή η φόρτωση της προόδου αναγνώρισης',
+  'lumen.songIdentify.queuePosition': 'Σε αναμονή στην ουρά (θέση {position})',
+  'lumen.songIdentify.requestFailure':
+    'Δεν ήταν δυνατή η υποβολή αιτήματος για το κομμάτι.',
+  'lumen.songIdentify.requestTrack': 'Αίτημα για κομμάτι',
+  'lumen.songIdentify.requiresAccess':
+    'Για να αναγνωρίσετε τραγούδια, χρειάζεστε δικαίωμα υποβολής αιτημάτων για κομμάτια.',
+  'lumen.songIdentify.requiresService':
+    'Για να λειτουργήσει η αναγνώριση τραγουδιών, πρέπει ένας διαχειριστής να συνδέσει το slskdN.',
+  'lumen.songIdentify.retry': 'Δοκιμάστε ξανά',
+  'lumen.songIdentify.sourceLabel': 'Σύνδεσμος ή περιγραφή',
+  'lumen.songIdentify.startFailure': 'Η αναγνώριση του τραγουδιού απέτυχε.',
+  'lumen.songIdentify.title': 'Αναγνώριση τραγουδιού',
+  'lumen.songIdentify.trackRequested': 'Υποβλήθηκε αίτημα για το κομμάτι',
+  'lumen.songIdentify.trackRequests': 'Αιτήματα για κομμάτια',
+  'lumen.songIdentify.tracks': 'Κομμάτια',
+  'lumen.soon.all': 'Όλα',
+  'lumen.soon.approvalRequested': 'Ζητήθηκε έγκριση για: {title}',
+  'lumen.soon.description':
+    'Υποβάλετε αίτημα εκ των προτέρων και η λήψη θα γίνει την ημέρα της κυκλοφορίας.',
+  'lumen.soon.empty': 'Δεν βρέθηκαν τίτλοι που αναμένονται σύντομα.',
+  'lumen.soon.loading': 'Φόρτωση τίτλων που αναμένονται σύντομα…',
+  'lumen.soon.media': 'Επερχόμενες κυκλοφορίες',
+  'lumen.soon.movie': 'Ταινία',
+  'lumen.soon.movieTitle': 'Ταινίες',
+  'lumen.soon.movies': 'επερχόμενες ταινίες',
+  'lumen.soon.request': 'Αίτημα',
+  'lumen.soon.requestFailed': 'Η υποβολή του αιτήματος απέτυχε',
+  'lumen.soon.requested': 'Το αίτημα υποβλήθηκε',
+  'lumen.soon.requestedMovie':
+    'Υποβλήθηκε αίτημα για «{title}». Η λήψη θα γίνει μόλις κυκλοφορήσει.',
+  'lumen.soon.series': 'επερχόμενες σειρές',
+  'lumen.soon.seriesTitle': 'Σειρές',
+  'lumen.soon.showMore': 'Δείτε περισσότερες {media}',
+  'lumen.soon.title': 'Σύντομα διαθέσιμο',
+  'lumen.status.allInLibrary': 'Και τα {count} στη βιβλιοθήκη',
+  'lumen.status.blocklisted': 'Στη λίστα αποκλεισμού',
+  'lumen.status.complete': 'Ολοκληρώθηκε',
+  'lumen.status.downloading': 'Λήψη σε εξέλιξη',
+  'lumen.status.downloadingPercent': 'Λήψη: {percent}%',
+  'lumen.status.inLibrary': 'Στη βιβλιοθήκη',
+  'lumen.status.onServer': 'Στο {server}',
+  'lumen.status.ownedInLibrary': '{owned} από {total} στη βιβλιοθήκη',
+  'lumen.status.partlyInLibrary': 'Μερικώς διαθέσιμο στη βιβλιοθήκη',
+  'lumen.status.partlyOnServer': 'Μερικώς διαθέσιμο στο {server}',
+  'lumen.status.queued': 'Στην ουρά',
+  'lumen.status.requested': 'Το αίτημα υποβλήθηκε',
+  'lumen.status.processing': 'Επεξεργασία σε εξέλιξη',
+  'lumen.status.shared': 'Διαθέσιμο σε άλλους χρήστες',
+  'lumen.streamingFilter.apply': 'Εφαρμογή φίλτρου streaming',
+  'lumen.streamingFilter.clear': 'Καθαρισμός φίλτρου streaming',
+  'lumen.streamingFilter.exclude': 'Εξαίρεση',
+  'lumen.streamingFilter.form': 'Φίλτρο υπηρεσιών streaming',
+  'lumen.streamingFilter.include': 'Συμπερίληψη',
+  'lumen.streamingFilter.limit': 'Επιλέξτε έως 50 υπηρεσίες.',
+  'lumen.streamingFilter.loading': 'Φόρτωση υπηρεσιών streaming…',
+  'lumen.streamingFilter.match': 'Αντιστοίχιση παρόχων',
+  'lumen.streamingFilter.region': 'Περιοχή streaming',
+  'lumen.streamingFilter.services': 'Υπηρεσίες streaming',
+  'lumen.streamingFilter.selectedCount': 'Επιλεγμένες: {count}',
+  'lumen.streamingFilter.servicesLower': 'υπηρεσίες streaming',
+  'lumen.streamingPolicy.action': 'Ενέργεια για το αίτημα',
+  'lumen.streamingPolicy.allowOverride':
+    'Να επιτρέπονται παρακάμψεις ανά χρήστη',
+  'lumen.streamingPolicy.approve': 'Έγκριση',
+  'lumen.streamingPolicy.available': 'διαθέσιμος μέσω των συνδρομών του χρήστη',
+  'lumen.streamingPolicy.confirmFailure':
+    'Δεν ήταν δυνατή η επιβεβαίωση της αποθηκευμένης πολιτικής αιτημάτων streaming.',
+  'lumen.streamingPolicy.description':
+    'Ορίστε τι γίνεται με το αίτημα ανάλογα με τις συνδρομές streaming του χρήστη που το υπέβαλε.',
+  'lumen.streamingPolicy.enabled': 'Ενεργοποίηση πολιτικής αιτημάτων streaming',
+  'lumen.streamingPolicy.loading': 'Φόρτωση πολιτικής αιτημάτων streaming…',
+  'lumen.streamingPolicy.pending': 'Να απαιτείται έγκριση',
+  'lumen.streamingPolicy.reject': 'Απόρριψη',
+  'lumen.streamingPolicy.rejectionMessage': 'Μήνυμα απόρριψης',
+  'lumen.streamingPolicy.save': 'Αποθήκευση πολιτικής αιτημάτων streaming',
+  'lumen.streamingPolicy.saveFailure':
+    'Δεν ήταν δυνατή η αποθήκευση της πολιτικής αιτημάτων streaming.',
+  'lumen.streamingPolicy.saved': 'Η πολιτική αιτημάτων streaming αποθηκεύτηκε.',
+  'lumen.streamingPolicy.title': 'Πολιτική αιτημάτων streaming',
+  'lumen.streamingPolicy.unavailable':
+    'μη διαθέσιμος μέσω των συνδρομών του χρήστη',
+  'lumen.streamingPolicy.what': 'πολιτική αιτημάτων streaming',
+  'lumen.streamingPolicy.when': 'Όταν ο τίτλος είναι',
+  'lumen.studioFilter.empty':
+    'Δεν βρέθηκαν στούντιο παραγωγής που να ταιριάζουν.',
+  'lumen.studioFilter.loading': 'Αναζήτηση στούντιο παραγωγής…',
+  'lumen.studioFilter.next': 'Επόμενη σελίδα στούντιο',
+  'lumen.studioFilter.pages': 'Σελίδες στούντιο',
+  'lumen.studioFilter.previous': 'Προηγούμενη σελίδα στούντιο',
+  'lumen.studioFilter.results': 'Αποτελέσματα αναζήτησης στούντιο',
+  'lumen.studioFilter.search': 'Αναζήτηση στούντιο',
+  'lumen.studioFilter.searchLabel': 'Αναζήτηση στούντιο παραγωγής',
+  'lumen.studioFilter.what': 'στούντιο παραγωγής',
+  'lumen.subjectTags.exclude': 'Εξαίρεση',
+  'lumen.subjectTags.include': 'Συμπερίληψη',
+  'lumen.subjectTags.match': 'Αντιστοίχιση ετικετών',
+  'lumen.subjectTags.removeExcluded': 'Αφαίρεση του {name} από τις εξαιρέσεις',
+  'lumen.subjectTags.removeIncluded':
+    'Αφαίρεση του {name} από τις συμπεριλήψεις',
+  'lumen.subjectTags.search': 'Αναζήτηση ετικετών',
+  'lumen.subjectTags.searchLabel': 'Αναζήτηση θεματικών ετικετών',
+  'lumen.subjectTags.selected': 'Επιλεγμένες θεματικές ετικέτες',
+  'lumen.swipeHistory.allCategories': 'Όλες οι κατηγορίες',
+  'lumen.swipeHistory.cancel': 'Ακύρωση',
+  'lumen.swipeHistory.category': 'Κατηγορία ιστορικού',
+  'lumen.swipeHistory.category.adult': 'Ενηλίκων',
+  'lumen.swipeHistory.category.apps': 'Εφαρμογές',
+  'lumen.swipeHistory.category.audiobooks': 'Ηχητικά βιβλία',
+  'lumen.swipeHistory.category.books': 'Βιβλία',
+  'lumen.swipeHistory.category.comics': 'Κόμικς',
+  'lumen.swipeHistory.category.games': 'Παιχνίδια',
+  'lumen.swipeHistory.category.magazines': 'Περιοδικά',
+  'lumen.swipeHistory.category.movies': 'Ταινίες',
+  'lumen.swipeHistory.category.music': 'Μουσική',
+  'lumen.swipeHistory.category.retroGames': 'Ρετρό παιχνίδια',
+  'lumen.swipeHistory.category.series': 'Σειρές',
+  'lumen.swipeHistory.category.sports': 'Αθλητικά',
+  'lumen.swipeHistory.clearHistory': 'Εκκαθάριση ιστορικού',
+  'lumen.swipeHistory.clearedCount': 'Διαγράφηκαν {count} αποφάσεις.',
+  'lumen.swipeHistory.confirmClearAll':
+    'Να αφαιρεθούν από το ιστορικό οι τίτλοι που προσπεράσατε, είδατε ή διαβάσατε σε όλες τις κατηγορίες;',
+  'lumen.swipeHistory.confirmClearCategory':
+    'Να αφαιρεθούν από το ιστορικό οι τίτλοι της κατηγορίας «{category}» που προσπεράσατε, είδατε ή διαβάσατε;',
+  'lumen.swipeHistory.confirmClearHistory': 'Επιβεβαίωση εκκαθάρισης ιστορικού',
+  'lumen.swipeHistory.empty': 'Δεν υπάρχουν αποφάσεις σε αυτή την κατηγορία.',
+  'lumen.swipeHistory.latestLimit':
+    'Εμφανίζονται οι 200 πιο πρόσφατες αποφάσεις.',
+  'lumen.swipeHistory.loading': 'Φόρτωση ιστορικού σάρωσης…',
+  'lumen.swipeHistory.passed': 'Προσπεράστηκε',
+  'lumen.swipeHistory.requested': 'Ζητήθηκε',
+  'lumen.swipeHistory.restore': 'Επαναφορά',
+  'lumen.swipeHistory.restoreSuccess': 'Έγινε επαναφορά του τίτλου «{title}».',
+  'lumen.swipeHistory.restoreTitle': 'Επαναφορά τίτλου «{title}»',
+  'lumen.swipeHistory.seenOrRead': 'Προβλήθηκε ή διαβάστηκε',
+  'lumen.swipeHistory.title': 'Ιστορικό σάρωσης',
+  'lumen.swipeHistory.updateError':
+    'Δεν ήταν δυνατή η ενημέρωση του ιστορικού σάρωσης.',
+  'lumen.swipeHistory.viewRequests': 'Προβολή αιτημάτων',
+  'lumen.swipeHistory.what': 'Ιστορικό σάρωσης',
+  'lumen.tmdbList.discover': 'Ανακαλύψτε',
+  'lumen.tmdbList.empty': 'Δεν υπάρχουν τίτλοι σε αυτή τη σελίδα.',
+  'lumen.tmdbList.invalidId': 'Μη έγκυρο αναγνωριστικό λίστας TMDB.',
+  'lumen.tmdbList.loadFailed': 'Δεν ήταν δυνατή η φόρτωση της λίστας TMDB',
+  'lumen.tmdbList.nextPage': 'Επόμενη σελίδα',
+  'lumen.tmdbList.pageNumber': 'Σελίδα {page}',
+  'lumen.tmdbList.pages': 'Σελίδες λίστας TMDB',
+  'lumen.tmdbList.previousPage': 'Προηγούμενη σελίδα',
+  'lumen.tmdbList.retry': 'Δοκιμάστε ξανά',
+  'lumen.tmdbList.title': 'Λίστα TMDB',
+  'lumen.tmdbList.what': 'λίστα TMDB',
+  'lumen.trackRequests.activeOnly': 'Μόνο ενεργά',
+  'lumen.trackRequests.allRequests': 'Όλα τα αιτήματα',
+  'lumen.trackRequests.approve': 'Έγκριση',
+  'lumen.trackRequests.availability': 'διαθεσιμότητα αιτημάτων για κομμάτια',
+  'lumen.trackRequests.backToMusic': 'Επιστροφή στη μουσική',
+  'lumen.trackRequests.cancelRequest': 'Ακύρωση αιτήματος',
+  'lumen.trackRequests.confirmTitle': 'Επιβεβαίωση: {action};',
+  'lumen.trackRequests.decline': 'Απόρριψη',
+  'lumen.trackRequests.empty':
+    'Κανένα αίτημα για κομμάτι δεν ταιριάζει με αυτά τα φίλτρα.',
+  'lumen.trackRequests.goBack': 'Επιστροφή',
+  'lumen.trackRequests.identifySong': 'Αναγνώριση τραγουδιού',
+  'lumen.trackRequests.loadFailed':
+    'Δεν ήταν δυνατή η φόρτωση των αιτημάτων για κομμάτια',
+  'lumen.trackRequests.loading': 'Φόρτωση αιτημάτων για κομμάτια…',
+  'lumen.trackRequests.myRequests': 'Τα αιτήματά μου',
+  'lumen.trackRequests.nextPage': 'Επόμενη σελίδα',
+  'lumen.trackRequests.pageNumber': 'Σελίδα {page}',
+  'lumen.trackRequests.pages': 'Σελίδες αιτημάτων για κομμάτια',
+  'lumen.trackRequests.previousPage': 'Προηγούμενη σελίδα',
+  'lumen.trackRequests.requestedBy': 'Αίτημα από: {name}',
+  'lumen.trackRequests.requests': 'αιτήματα για κομμάτια',
+  'lumen.trackRequests.retry': 'Δοκιμάστε ξανά',
+  'lumen.trackRequests.scope': 'Εύρος',
+  'lumen.trackRequests.searchCounts':
+    'Αναζητήσεις: {searches} · Τελευταίες αντιστοιχίσεις: {matches}',
+  'lumen.trackRequests.showAll': 'Εμφάνιση όλων',
+  'lumen.trackRequests.status': 'Κατάσταση',
+  'lumen.trackRequests.status.cancelled': 'Ακυρώθηκε',
+  'lumen.trackRequests.status.completed': 'Έγινε λήψη',
+  'lumen.trackRequests.status.declined': 'Απορρίφθηκε',
+  'lumen.trackRequests.status.failed': 'Απέτυχε',
+  'lumen.trackRequests.status.pending': 'Σε αναμονή έγκρισης',
+  'lumen.trackRequests.status.searching': 'Αναζήτηση σε εξέλιξη',
+  'lumen.trackRequests.statusLoadFailed':
+    'Δεν ήταν δυνατή η φόρτωση της κατάστασης του αιτήματος κομματιού',
+  'lumen.trackRequests.title': 'Αιτήματα κομματιών',
+  'lumen.trackRequests.unconfigured':
+    'Τα αιτήματα κομματιών μέσω Soulseek δεν είναι διαθέσιμα μέχρι να συνδέσει το slskdN ένας διαχειριστής.',
+  'lumen.trackRequests.updateFailed':
+    'Δεν ήταν δυνατή η ενημέρωση του αιτήματος.',
+  'lumen.trending.all': 'Όλα',
+  'lumen.trending.daily': 'Ημέρας',
+  'lumen.trending.loadError': 'Δεν ήταν δυνατή η φόρτωση των δημοφιλών τίτλων',
+  'lumen.trending.loading': 'Φόρτωση…',
+  'lumen.trending.media': 'Δημοφιλή πολυμέσα',
+  'lumen.trending.movies': 'Ταινίες',
+  'lumen.trending.noTitles': 'Δεν βρέθηκαν δημοφιλείς τίτλοι.',
+  'lumen.trending.series': 'Σειρές',
+  'lumen.trending.showMore': 'Εμφάνιση περισσότερων δημοφιλών τίτλων',
+  'lumen.trending.timeWindow': 'Περίοδος κατάταξης δημοφιλίας',
+  'lumen.trending.title': 'Δημοφιλή',
+  'lumen.trending.weekly': 'Εβδομάδας',
+  'lumen.tunerr.channels': '{count} κανάλια',
+  'lumen.tunerr.checking': 'Έλεγχος ενσωμάτωσης του Sportarr…',
+  'lumen.tunerr.connect': 'Σύνδεση ροών Sportarr',
+  'lumen.tunerr.connection': 'Σύνδεση Tunerr',
+  'lumen.tunerr.deckConnected': 'Το Deck συνδέθηκε.',
+  'lumen.tunerr.deckUnavailable': 'Το Deck δεν είναι διαθέσιμο.',
+  'lumen.tunerr.disabled': 'Απενεργοποιημένο',
+  'lumen.tunerr.discard': 'Απόρριψη αλλαγών',
+  'lumen.tunerr.enable': 'Ενεργοποίηση Tunerr',
+  'lumen.tunerr.enabled': 'Ενεργοποιημένο',
+  'lumen.tunerr.eventCount': '{matched} από {total}',
+  'lumen.tunerr.feedLink': 'Σύνδεσμος ροής',
+  'lumen.tunerr.feedsSynced': 'Οι ροές του Sportarr συγχρονίστηκαν.',
+  'lumen.tunerr.field.baseUrl': 'Βασική διεύθυνση URL',
+  'lumen.tunerr.field.deckPort': 'Θύρα Deck',
+  'lumen.tunerr.field.guideHours': 'Χρονικό εύρος οδηγού (ώρες)',
+  'lumen.tunerr.field.guideUrl': 'Διεύθυνση URL οδηγού XMLTV',
+  'lumen.tunerr.field.hostname': 'Όνομα κεντρικού υπολογιστή',
+  'lumen.tunerr.field.sportarrBaseUrl':
+    'Διεύθυνση URL του Tunerr από το Sportarr',
+  'lumen.tunerr.field.tunerPort': 'Θύρα δέκτη',
+  'lumen.tunerr.field.username': 'Όνομα χρήστη Deck',
+  'lumen.tunerr.guideConnected': 'Ο οδηγός συνδέθηκε.',
+  'lumen.tunerr.guideUnavailable':
+    'Ο οδηγός προγράμματος δεν είναι διαθέσιμος.',
+  'lumen.tunerr.https': 'Χρήση HTTPS',
+  'lumen.tunerr.linked': 'Συνδεδεμένο',
+  'lumen.tunerr.loading': 'Φόρτωση ρυθμίσεων Tunerr…',
+  'lumen.tunerr.matchedEvents': 'Αντιστοιχισμένες διοργανώσεις',
+  'lumen.tunerr.missingFeatures':
+    'Στις μη διαθέσιμες λειτουργίες του Deck περιλαμβάνονται',
+  'lumen.tunerr.needsAttention': 'Χρειάζεται προσοχή',
+  'lumen.tunerr.notConfigured': 'Δεν έχει ρυθμιστεί',
+  'lumen.tunerr.operationFailed': 'Η λειτουργία του Tunerr απέτυχε.',
+  'lumen.tunerr.password': 'Κωδικός πρόσβασης Deck',
+  'lumen.tunerr.programs': '{count} προγράμματα',
+  'lumen.tunerr.reachable': 'Προσβάσιμο',
+  'lumen.tunerr.refresh': 'Ανανέωση κατάστασης',
+  'lumen.tunerr.removePassword': 'Διαγραφή αποθηκευμένου κωδικού',
+  'lumen.tunerr.running': 'Ενεργοποιημένο',
+  'lumen.tunerr.save': 'Αποθήκευση αλλαγών',
+  'lumen.tunerr.saved': 'Οι ρυθμίσεις του Tunerr αποθηκεύτηκαν.',
+  'lumen.tunerr.savedPassword': 'Αποθηκευμένος',
+  'lumen.tunerr.settings': 'Ρυθμίσεις Tunerr',
+  'lumen.tunerr.sportarrFeeds': 'Ροές Sportarr',
+  'lumen.tunerr.sportsAutomation': 'Αυτοματισμός για αθλητικά',
+  'lumen.tunerr.stopped': 'Απενεργοποιημένο',
+  'lumen.tunerr.sync': 'Συγχρονισμός ροών Sportarr',
+  'lumen.tunerr.test': 'Έλεγχος Deck και οδηγού προγράμματος',
+  'lumen.tunerr.title': 'Ρυθμίσεις Tunerr',
+  'lumen.tunerr.tunerSource': 'Πηγή δέκτη',
+  'lumen.tunerr.unavailable': 'Μη διαθέσιμο',
+  'lumen.tunerr.unchecked': 'Δεν έχει ελεγχθεί',
+  'lumen.tunerr.unlinked': 'Μη συνδεδεμένο',
+  'lumen.tunerr.unreachable': 'Μη προσβάσιμο',
+  'lumen.tunerr.xmltvGuide': 'Οδηγός προγράμματος XMLTV',
+  'lumen.tv.allMissing': 'Λείπουν όλα ({count})',
+  'lumen.tv.approved': 'Εγκρίθηκε',
+  'lumen.tv.availableOthers': 'Διαθέσιμο σε άλλους χρήστες',
+  'lumen.tv.blocklisted': 'Στη λίστα αποκλεισμού',
+  'lumen.tv.cancel': 'Ακύρωση',
+  'lumen.tv.clear': 'Εκκαθάριση',
+  'lumen.tv.collections.empty':
+    'Αυτή η σειρά δεν ανήκει σε καμία συλλογή του καταλόγου.',
+  'lumen.tv.collections.loading': 'Φόρτωση συλλογών της σειράς…',
+  'lumen.tv.collections.title': 'Συλλογές της σειράς',
+  'lumen.tv.collections.what': 'συλλογές σειρών',
+  'lumen.tv.entireSeries': 'Ολόκληρη η σειρά',
+  'lumen.tv.episode': 'επεισόδιο',
+  'lumen.tv.episodes': 'επεισόδια',
+  'lumen.tv.episodesDuration': '{duration} επεισόδια',
+  'lumen.tv.everythingMissingTicked':
+    'Ό,τι δεν έχετε ακόμη είναι ήδη επιλεγμένο.',
+  'lumen.tv.fact.createdBy': 'Δημιουργοί',
+  'lumen.tv.fact.episodeLength': 'Διάρκεια επεισοδίου',
+  'lumen.tv.fact.episodes': 'Επεισόδια',
+  'lumen.tv.fact.firstAirDate': 'Ημερομηνία πρώτης προβολής',
+  'lumen.tv.fact.genres': 'Είδη',
+  'lumen.tv.fact.lastAired': 'Τελευταία προβολή',
+  'lumen.tv.fact.network': 'Τηλεοπτικό δίκτυο',
+  'lumen.tv.fact.nextEpisode': 'Επόμενο επεισόδιο',
+  'lumen.tv.fact.originalLanguage': 'Γλώσσα πρωτοτύπου',
+  'lumen.tv.fact.productionCountries': 'Χώρες παραγωγής',
+  'lumen.tv.fact.seriesType': 'Τύπος σειράς',
+  'lumen.tv.fact.status': 'Κατάσταση',
+  'lumen.tv.fact.stillAiring': 'Προβάλλεται ακόμη',
+  'lumen.tv.fact.streamingProviders': 'Υπηρεσίες streaming',
+  'lumen.tv.franchise': 'Σύμπαν τίτλων',
+  'lumen.tv.in4k': ' σε 4K',
+  'lumen.tv.laterSeasonNote':
+    'Για τις επόμενες σεζόν, ίσως χρειαστεί να ολοκληρώσετε την παρακολούθηση της προηγούμενης κανονικής σεζόν στον συνδεδεμένο διακομιστή πολυμέσων σας.',
+  'lumen.tv.latestSeasonOnly': 'Μόνο η πιο πρόσφατη σεζόν',
+  'lumen.tv.oneSeason': '{count} σεζόν',
+  'lumen.tv.pickSeasons': 'Επιλογή σεζόν',
+  'lumen.tv.premieres': 'Πρεμιέρα: {date}',
+  'lumen.tv.recommendations': 'Προτάσεις',
+  'lumen.tv.relatedTitles': 'Σχετικοί τίτλοι',
+  'lumen.tv.requestAnyway': 'Υποβολή αιτήματος ούτως ή άλλως',
+  'lumen.tv.requestApproval': 'Έγκριση αιτήματος',
+  'lumen.tv.requestEntireSeries': 'Αίτημα για ολόκληρη τη σειρά',
+  'lumen.tv.selectEntireSeries': 'Επιλογή ολόκληρης της σειράς',
+  'lumen.tv.requestMissingSeasons': 'Αίτημα για τις {count} σεζόν που λείπουν',
+  'lumen.tv.requestMoreSeasons': 'Αίτημα για {count} ακόμη σεζόν',
+  'lumen.tv.requestSeason': 'Αίτημα για {count} σεζόν',
+  'lumen.tv.requestSeasons': 'Αίτημα για {count} σεζόν',
+  'lumen.tv.requested': 'Υποβλήθηκε αίτημα',
+  'lumen.tv.requestedBy': 'αίτημα από {name}',
+  'lumen.tv.requestedOn': 'στις {date}',
+  'lumen.tv.seasonCount': '{count} σεζόν',
+  'lumen.tv.seasons': 'Σεζόν',
+  'lumen.tv.mediaServerDetails': 'Διακομιστής πολυμέσων',
+  'lumen.tv.similar': 'Παρόμοιες σειρές',
+  'lumen.tv.specials': 'Ειδικά επεισόδια',
+  'lumen.tv.status.everySeasonOn': 'Όλες οι σεζόν στο {server}',
+  'lumen.tv.status.onServer': 'Διαθέσιμο στο {server}',
+  'lumen.tv.status.partlyOn': 'Μερικώς διαθέσιμο στο {server}',
+  'lumen.tv.status.partlyOnServer': 'Μερικώς διαθέσιμο στο {server}',
+  'lumen.tv.status.partlyRequestedOnServer':
+    'Μερικώς διαθέσιμο στο {server} · Έχει υποβληθεί αίτημα',
+  'lumen.tv.status.seasonRequested': 'Έχει ζητηθεί 1 σεζόν',
+  'lumen.tv.status.seasonsOn': '{have} από τις {total} σεζόν στο {server}',
+  'lumen.tv.status.seasonsRequested': 'Έχουν ζητηθεί {count} σεζόν',
+  'lumen.tv.streamingPolicy': 'Πολιτική αιτημάτων για streaming',
+  'lumen.tv.tba': 'Θα ανακοινωθεί',
+  'lumen.tv.tickSeasons': 'Επιλέξτε τις σεζόν που θέλετε.',
+  'lumen.tv.untickSeasons': 'Αποεπιλέξτε όσες σεζόν δεν θέλετε.',
+  'lumen.tv.waitingApproval': 'Σε αναμονή έγκρισης',
+  'lumen.tv.waitingForApproval': 'Σε αναμονή έγκρισης',
+  'lumen.tv.watchOn': 'Παρακολουθήστε στο {server}',
+  'lumen.tv.wholeShowOnly':
+    'Αυτός ο διακομιστής δέχεται αιτήματα μόνο για ολόκληρες σειρές.',
+  'lumen.tv.wholeShowTicked': 'Έχει επιλεγεί ολόκληρη η σειρά.',
+  'lumen.tvEpisodeRequest.alreadyAvailable': 'Ήδη διαθέσιμο ή έχει ζητηθεί',
+  'lumen.tvEpisodeRequest.approvalAnyway': 'Ζητήστε έγκριση ούτως ή άλλως',
+  'lumen.tvEpisodeRequest.clearSelection': 'Εκκαθάριση επιλογής',
+  'lumen.tvEpisodeRequest.close': 'Κλείσιμο',
+  'lumen.tvEpisodeRequest.collapseAll': 'Σύμπτυξη όλων',
+  'lumen.tvEpisodeRequest.deselectAll':
+    'Αποεπιλογή όλων των επεισοδίων που μπορείτε να ζητήσετε',
+  'lumen.tvEpisodeRequest.deselectSeason':
+    'Αποεπιλογή όλων των επεισοδίων που μπορείτε να ζητήσετε στη σεζόν {season}',
+  'lumen.tvEpisodeRequest.empty': 'Δεν βρέθηκαν επεισόδια.',
+  'lumen.tvEpisodeRequest.episodeCount': '{count} επεισόδια',
+  'lumen.tvEpisodeRequest.episodes': 'επεισόδια',
+  'lumen.tvEpisodeRequest.expandAll': 'Ανάπτυξη όλων',
+  'lumen.tvEpisodeRequest.latestSeason': 'Πιο πρόσφατη σεζόν',
+  'lumen.tvEpisodeRequest.loadFailure':
+    'Δεν ήταν δυνατή η φόρτωση των επεισοδίων',
+  'lumen.tvEpisodeRequest.loadFailureBody':
+    'Δεν ήταν δυνατή η φόρτωση των στοιχείων για ορισμένες σεζόν.',
+  'lumen.tvEpisodeRequest.loadFailurePartialBody':
+    'Τα στοιχεία για ορισμένες σεζόν παραμένουν μη διαθέσιμα. Τα επεισόδια από τις σεζόν που φορτώθηκαν εξακολουθούν να εμφανίζονται. Δοκιμάστε ξανά για να φορτώσετε τα στοιχεία που λείπουν.',
+  'lumen.tvEpisodeRequest.fullSeasonFallbackTitle':
+    'Ζητήστε ολόκληρες σεζόν χωρίς στοιχεία επεισοδίων',
+  'lumen.tvEpisodeRequest.fullSeasonFallbackHint':
+    'Επιλέξτε μια σεζόν για να τη ζητήσετε ολόκληρη. Δοκιμάστε ξανά παραπάνω για να επιλέξετε μεμονωμένα επεισόδια.',
+  'lumen.tvEpisodeRequest.loading': 'Φόρτωση επεισοδίων…',
+  'lumen.tvEpisodeRequest.open': 'Αίτημα για επεισόδια',
+  'lumen.tvEpisodeRequest.requestAnyway': 'Υποβολή παρ’ όλα αυτά',
+  'lumen.tvEpisodeRequest.requestApproval': 'Αίτημα έγκρισης',
+  'lumen.tvEpisodeRequest.requesting': 'Υποβολή αιτήματος…',
+  'lumen.tvEpisodeRequest.season': 'Σεζόν',
+  'lumen.tvEpisodeRequest.seasonNumber': 'Σεζόν {number}',
+  'lumen.tvEpisodeRequest.seasonSelected': '{count} επιλεγμένα',
+  'lumen.tvEpisodeRequest.selectAll':
+    'Επιλογή όλων των επεισοδίων που μπορείτε να ζητήσετε',
+  'lumen.tvEpisodeRequest.selectAllShort': 'Επιλογή όλων',
+  'lumen.tvEpisodeRequest.selectLatestSeason':
+    'Επιλογή όλων των επεισοδίων της τελευταίας σεζόν που μπορείτε να ζητήσετε',
+  'lumen.tvEpisodeRequest.selectSeason':
+    'Επιλογή όλων των επεισοδίων που μπορείτε να ζητήσετε από τη σεζόν {season}',
+  'lumen.tvEpisodeRequest.selected': 'Επιλεγμένα: {count}',
+  'lumen.tvEpisodeRequest.specials': 'Ειδικά επεισόδια',
+  'lumen.tvEpisodeRequest.submit': 'Αίτημα για τα επιλεγμένα',
+  'lumen.tvEpisodeRequest.title': 'Αίτημα για επεισόδια',
+  'lumen.tvEpisodeRequest.title4k': 'Αίτημα για επεισόδια σε 4K',
+  'lumen.tvRequests.episodeAhead.few': '{count} επεισόδια πιο μπροστά',
+  'lumen.tvRequests.episodeAhead.one': '{count} επεισόδιο πιο μπροστά',
+  'lumen.tvRequests.episodeAhead.other': '{count} επεισόδια πιο μπροστά',
+  'lumen.tvRequests.episodeAhead.two': '{count} επεισόδια πιο μπροστά',
+  'lumen.tvRequests.episodeOption.few': '{count} επεισόδια',
+  'lumen.tvRequests.episodeOption.one': '{count} επεισόδιο',
+  'lumen.tvRequests.episodeOption.other': '{count} επεισόδια',
+  'lumen.tvRequests.episodeOption.two': '{count} επεισόδια',
+  'lumen.tvRequests.cancel': 'Ακύρωση',
+  'lumen.tvRequests.loadingAccess': 'Φόρτωση δικαιωμάτων για αιτήματα σειρών…',
+  'lumen.videoCredits.backToDetails': 'Επιστροφή στις λεπτομέρειες',
+  'lumen.videoCredits.cast': 'Ηθοποιοί',
+  'lumen.videoCredits.credits': 'Συντελεστές',
+  'lumen.videoCredits.crew': 'Ομάδα παραγωγής',
+  'lumen.videoCredits.empty':
+    'Δεν υπάρχουν διαθέσιμα στοιχεία για τους συντελεστές.',
+  'lumen.videoCredits.invalid':
+    'Ο σύνδεσμος προς τους συντελεστές δεν είναι έγκυρος.',
+  'lumen.videoCredits.loading': 'Φόρτωση συντελεστών…',
+  'lumen.videoCredits.viewCast': 'Προβολή ηθοποιών',
+  'lumen.videoCredits.viewCrew': 'Προβολή ομάδας παραγωγής',
+  'lumen.videoCredits.what': 'συντελεστές του τίτλου',
+  'lumen.watchSessions.active': 'Ενεργή',
+  'lumen.watchSessions.activeSession': 'Ενεργή συνεδρία',
+  'lumen.watchSessions.backToSessions':
+    'Επιστροφή στις συνεδρίες παρακολούθησης',
+  'lumen.watchSessions.cancel': 'Ακύρωση',
+  'lumen.watchSessions.cancelEditing': 'Ακύρωση επεξεργασίας',
+  'lumen.watchSessions.confirm': 'Επιβεβαίωση',
+  'lumen.watchSessions.contributeWatchlist':
+    'Προσθήκη της λίστας παρακολούθησής μου',
+  'lumen.watchSessions.copyInviteLink': 'Αντιγραφή συνδέσμου πρόσκλησης',
+  'lumen.watchSessions.copyLinkFromField':
+    'Αντιγράψτε τον σύνδεσμο πρόσκλησης από το πεδίο.',
+  'lumen.watchSessions.createInviteLink': 'Δημιουργία συνδέσμου πρόσκλησης',
+  'lumen.watchSessions.createSection': 'Δημιουργία συνεδρίας',
+  'lumen.watchSessions.createSession': 'Δημιουργία συνεδρίας',
+  'lumen.watchSessions.draft': 'Πρόχειρο',
+  'lumen.watchSessions.editSettings': 'Επεξεργασία ρυθμίσεων συνεδρίας',
+  'lumen.watchSessions.endPrompt': 'Να τερματιστεί η συνεδρία για όλους;',
+  'lumen.watchSessions.endSession': 'Τερματισμός συνεδρίας',
+  'lumen.watchSessions.expires': 'Λήγει: {date}',
+  'lumen.watchSessions.fromYear': 'Από το έτος',
+  'lumen.watchSessions.genresCount': 'Είδη ({count} από 5)',
+  'lumen.watchSessions.genresLoadFailed':
+    'Δεν ήταν δυνατή η φόρτωση των ειδών ταινιών',
+  'lumen.watchSessions.genresLoading': 'Φόρτωση ειδών ταινιών…',
+  'lumen.watchSessions.unknownGenre': 'Είδος {id}',
+  'lumen.watchSessions.groupMatches': 'Κοινές επιλογές της ομάδας',
+  'lumen.watchSessions.highestRated': 'Κορυφαία βαθμολογία',
+  'lumen.watchSessions.host': 'Διοργανωτής',
+  'lumen.watchSessions.invalidInvite':
+    'Ο σύνδεσμος πρόσκλησης δεν είναι έγκυρος ή έχει λήξει.',
+  'lumen.watchSessions.invitationId': 'Πρόσκληση {id}',
+  'lumen.watchSessions.invitations': 'Προσκλήσεις',
+  'lumen.watchSessions.invitationsLoadFailed':
+    'Δεν ήταν δυνατή η φόρτωση των προσκλήσεων',
+  'lumen.watchSessions.invitationsLoading': 'Φόρτωση προσκλήσεων…',
+  'lumen.watchSessions.inviteLink': 'Σύνδεσμος πρόσκλησης',
+  'lumen.watchSessions.inviteLinkCopied': 'Ο σύνδεσμος πρόσκλησης αντιγράφηκε.',
+  'lumen.watchSessions.inviteStatus.claimed': 'Χρησιμοποιήθηκε',
+  'lumen.watchSessions.inviteStatus.expired': 'Έληξε',
+  'lumen.watchSessions.inviteStatus.open': 'Διαθέσιμη',
+  'lumen.watchSessions.inviteStatus.revoked': 'Ανακλήθηκε',
+  'lumen.watchSessions.inviteUpdateFailed':
+    'Δεν ήταν δυνατή η ενημέρωση της πρόσκλησης.',
+  'lumen.watchSessions.joinFailed':
+    'Δεν ήταν δυνατή η συμμετοχή στη συνεδρία παρακολούθησης. Ανοίξτε ξανά την πρόσκληση για να δοκιμάσετε πάλι.',
+  'lumen.watchSessions.joinTitle': 'Συμμετοχή στη συνεδρία παρακολούθησης',
+  'lumen.watchSessions.joining': 'Σύνδεση στη συνεδρία παρακολούθησης…',
+  'lumen.watchSessions.leavePrompt':
+    'Θέλετε να αποχωρήσετε από τη συνεδρία; Οι ψήφοι σας θα διαγραφούν και το δωμάτιο θα κλείσει αν απομείνουν λιγότερα από δύο μέλη.',
+  'lumen.watchSessions.leaveSession': 'Αποχώρηση από τη συνεδρία',
+  'lumen.watchSessions.loadFailed':
+    'Δεν ήταν δυνατή η φόρτωση των συνεδριών παρακολούθησης',
+  'lumen.watchSessions.loadMoreMovies': 'Φόρτωση περισσότερων ταινιών',
+  'lumen.watchSessions.loading': 'Φόρτωση συνεδριών παρακολούθησης…',
+  'lumen.watchSessions.matchesLoadFailed':
+    'Δεν ήταν δυνατή η φόρτωση των κοινών επιλογών της ομάδας',
+  'lumen.watchSessions.matchesLoading': 'Φόρτωση κοινών επιλογών της ομάδας…',
+  'lumen.watchSessions.memberCount': '{count} μέλη',
+  'lumen.watchSessions.minimumMembers':
+    'Για να ξεκινήσει η συνεδρία, πρέπει να συμμετέχουν τουλάχιστον δύο άτομα.',
+  'lumen.watchSessions.minimumRating': 'Ελάχιστη βαθμολογία',
+  'lumen.watchSessions.mostPopular': 'Δημοφιλέστερες',
+  'lumen.watchSessions.movieGenres': 'είδη ταινιών',
+  'lumen.watchSessions.movieRanking': 'Κατάταξη ταινιών',
+  'lumen.watchSessions.moviesLoadFailed':
+    'Δεν ήταν δυνατή η φόρτωση των ταινιών της συνεδρίας',
+  'lumen.watchSessions.moviesLoading': 'Φόρτωση ταινιών της συνεδρίας…',
+  'lumen.watchSessions.newestReleases': 'Νεότερες κυκλοφορίες',
+  'lumen.watchSessions.nextMatches': 'Επόμενες κοινές επιλογές',
+  'lumen.watchSessions.noInvitations': 'Δεν έχουν δημιουργηθεί προσκλήσεις.',
+  'lumen.watchSessions.noMatches':
+    'Δεν υπάρχουν κοινές επιλογές της ομάδας σε αυτή τη σελίδα.',
+  'lumen.watchSessions.noMoviesBatch':
+    'Δεν απομένουν άλλες ταινίες σε αυτή την παρτίδα.',
+  'lumen.watchSessions.noVotes': 'Δεν έχετε ψηφίσει ακόμα.',
+  'lumen.watchSessions.noneJoined':
+    'Δεν συμμετέχετε σε καμία συνεδρία παρακολούθησης.',
+  'lumen.watchSessions.open': 'Άνοιγμα',
+  'lumen.watchSessions.openMovie': 'Άνοιγμα ταινίας',
+  'lumen.watchSessions.openMovieTitle': 'Άνοιγμα: {title}',
+  'lumen.watchSessions.openSession': 'Άνοιγμα: {title}',
+  'lumen.watchSessions.owner': 'Ιδιοκτήτης',
+  'lumen.watchSessions.pass': 'Παράλειψη',
+  'lumen.watchSessions.passTitle': 'Παράλειψη: {title}',
+  'lumen.watchSessions.passed': 'Παραλείφθηκε',
+  'lumen.watchSessions.previousMatches': 'Προηγούμενες κοινές επιλογές',
+  'lumen.watchSessions.refreshMatches': 'Ανανέωση κοινών επιλογών',
+  'lumen.watchSessions.refreshRoom': 'Ανανέωση δωματίου',
+  'lumen.watchSessions.remove': 'Αφαίρεση',
+  'lumen.watchSessions.removeMember': 'Αφαίρεση: {name}',
+  'lumen.watchSessions.removeMemberPrompt':
+    'Να αφαιρεθεί το μέλος {name} από αυτή τη συνεδρία; Το δωμάτιο κλείνει αν απομείνουν λιγότερα από δύο μέλη.',
+  'lumen.watchSessions.retry': 'Δοκιμάστε ξανά',
+  'lumen.watchSessions.revoke': 'Ανάκληση',
+  'lumen.watchSessions.revokeInvite': 'Ανάκληση πρόσκλησης {id}',
+  'lumen.watchSessions.roomLoadFailed':
+    'Δεν ήταν δυνατή η φόρτωση της συνεδρίας παρακολούθησης',
+  'lumen.watchSessions.roomLoading': 'Φόρτωση της συνεδρίας παρακολούθησης…',
+  'lumen.watchSessions.saveFailed':
+    'Δεν ήταν δυνατή η αποθήκευση της συνεδρίας παρακολούθησης.',
+  'lumen.watchSessions.saveSettings': 'Αποθήκευση ρυθμίσεων συνεδρίας',
+  'lumen.watchSessions.session': 'τη συνεδρία παρακολούθησης',
+  'lumen.watchSessions.sessionMovies': 'ταινίες της συνεδρίας',
+  'lumen.watchSessions.sessionSettings': 'Ρυθμίσεις συνεδρίας',
+  'lumen.watchSessions.sessionTitle': 'Τίτλος συνεδρίας',
+  'lumen.watchSessions.sessions': 'συνεδρίες παρακολούθησης',
+  'lumen.watchSessions.startSession': 'Έναρξη συνεδρίας',
+  'lumen.watchSessions.title': 'Συνεδρίες παρακολούθησης',
+  'lumen.watchSessions.toYear': 'Έως το έτος',
+  'lumen.watchSessions.updateFailed':
+    'Δεν ήταν δυνατή η ενημέρωση της συνεδρίας παρακολούθησης.',
+  'lumen.watchSessions.voteFailed':
+    'Δεν ήταν δυνατή η αποθήκευση της ψήφου σας.',
+  'lumen.watchSessions.voteOnMovies': 'Ψηφίστε για τις ταινίες',
+  'lumen.watchSessions.votes': 'οι ψήφοι σας',
+  'lumen.watchSessions.votesLoadFailed':
+    'Δεν ήταν δυνατή η φόρτωση των ψήφων σας',
+  'lumen.watchSessions.votesLoading': 'Φόρτωση των ψήφων σας…',
+  'lumen.watchSessions.waitingToStart': 'Σε αναμονή έναρξης',
+  'lumen.watchSessions.wantForTitle': 'Θέλω να δω: {title}',
+  'lumen.watchSessions.wantToWatch': 'Θέλω να το δω',
+  'lumen.watchSessions.yourSessions': 'Οι συνεδρίες σας',
+  'lumen.watchSessions.yourVotes': 'Οι ψήφοι σας',
+  'lumen.watchlist.actionAddTitle':
+    'Προσθήκη του τίτλου «{title}» στη λίστα παρακολούθησής σας',
+  'lumen.watchlist.actionAdded': 'Προστέθηκε στη λίστα παρακολούθησης',
+  'lumen.watchlist.actionCheckAndToggle':
+    'Έλεγχος λίστας παρακολούθησης και προσθήκη ή αφαίρεση',
+  'lumen.watchlist.actionConfirmFailure':
+    'Δεν ήταν δυνατή η επιβεβαίωση της αλλαγής στη λίστα παρακολούθησης.',
+  'lumen.watchlist.actionFailure':
+    'Δεν ήταν δυνατή η ενημέρωση της λίστας παρακολούθησής σας',
+  'lumen.watchlist.actionRemoveTitle':
+    'Αφαίρεση του τίτλου «{title}» από τη λίστα παρακολούθησής σας',
+  'lumen.watchlist.actionRemoved': 'Αφαιρέθηκε από τη λίστα παρακολούθησης',
+  'lumen.watchlist.actionUnavailable':
+    'Η λίστα παρακολούθησης δεν είναι διαθέσιμη για αυτόν τον τίτλο.',
+  'lumen.watchlist.addedOrder': 'Σειρά προσθήκης',
+  'lumen.watchlist.allTypes': 'Όλοι οι τύποι',
+  'lumen.watchlist.alreadySaved': 'Ήδη στη λίστα παρακολούθησης',
+  'lumen.watchlist.apply': 'Εφαρμογή φίλτρων',
+  'lumen.watchlist.backToUser': 'Επιστροφή στον χρήστη',
+  'lumen.watchlist.books': 'Βιβλία',
+  'lumen.watchlist.clear': 'Εκκαθάριση φίλτρων',
+  'lumen.watchlist.comics': 'Κόμικς',
+  'lumen.watchlist.discoverTitle': 'Εξερεύνηση λίστας παρακολούθησης',
+  'lumen.watchlist.filters': 'Φίλτρα λίστας παρακολούθησης',
+  'lumen.watchlist.filtersUnavailable':
+    'Αυτή η λίστα περιλαμβάνει στοιχεία τόσο από το Plex όσο και από το SeerrNG. Τα φίλτρα δεν είναι διαθέσιμα σε αυτήν την προβολή.',
+  'lumen.watchlist.loading': 'Φόρτωση: {label}…',
+  'lumen.watchlist.magazines': 'Περιοδικά',
+  'lumen.watchlist.mediaType': 'Τύπος πολυμέσων',
+  'lumen.watchlist.movies': 'Ταινίες',
+  'lumen.watchlist.music': 'Μουσική',
+  'lumen.watchlist.next': 'Επόμενη σελίδα',
+  'lumen.watchlist.noTitles': 'Δεν υπάρχουν τίτλοι σε αυτή τη σελίδα.',
+  'lumen.watchlist.empty': 'Η λίστα παρακολούθησής σας είναι κενή.',
+  'lumen.watchlist.page': 'Σελίδα {page}',
+  'lumen.watchlist.pages': 'Σελίδες λίστας παρακολούθησης',
+  'lumen.watchlist.personalTitle': 'Προσωπική λίστα παρακολούθησης',
+  'lumen.watchlist.previous': 'Προηγούμενη σελίδα',
+  'lumen.watchlist.recentlyAdded': 'Πρόσφατες προσθήκες',
+  'lumen.watchlist.remove': 'Αφαίρεση',
+  'lumen.watchlist.removeFailure': 'Δεν ήταν δυνατή η αφαίρεση του τίτλου',
+  'lumen.watchlist.removeTitle':
+    'Αφαίρεση του τίτλου {title} από τη λίστα παρακολούθησης',
+  'lumen.watchlist.removing': 'Αφαίρεση…',
+  'lumen.watchlist.search': 'Αναζήτηση τίτλων',
+  'lumen.watchlist.searchPlaceholder': 'Αναζήτηση τίτλων…',
+  'lumen.watchlist.series': 'Σειρές',
+  'lumen.watchlist.sortBy': 'Ταξινόμηση κατά',
+  'lumen.watchlist.title': 'Λίστα παρακολούθησης',
+  'lumen.watchlist.titleAZ': 'Τίτλος (Α έως Ω)',
+  'lumen.watchlist.titleFallback': 'τίτλος',
+  'lumen.watchlist.titleZA': 'Τίτλος (Ω έως Α)',
+  'lumen.watchlist.unavailable':
+    'Αυτή η λίστα παρακολούθησης δεν είναι διαθέσιμη.',
+  'lumen.watchlist.userTitle': 'Λίστα παρακολούθησης χρήστη',
+  'lumen.requests.filters.requester': 'Αιτών χρήστης',
+  'lumen.requests.filters.previousUsers': 'Προηγούμενοι χρήστες',
+  'lumen.requests.filters.moreUsers': 'Περισσότεροι χρήστες',
+  'lumen.requests.filters.retryUsers': 'Νέα προσπάθεια φόρτωσης χρηστών',
+  'lumen.requests.filters.booksAndAudiobooks': 'Βιβλία και ηχητικά βιβλία',
+  'lumen.requests.filters.allFormats': 'Όλες οι μορφές',
+  'lumen.requests.filters.audiobook': 'Ηχητικό βιβλίο',
+  'lumen.requests.filters.dateAdded': 'Ημερομηνία προσθήκης',
+  'lumen.requests.sort.priority': 'Προτεραιότητα αιτήματος',
+  'lumen.requests.sort.newest': 'Νεότερα πρώτα',
+  'lumen.requests.sort.oldest': 'Παλαιότερα πρώτα',
+  'lumen.requests.sort.updated': 'Πρόσφατες ενημερώσεις',
+  'lumen.requests.sort.titleAscending': 'Τίτλος Α–Ω',
+  'lumen.requests.sort.titleDescending': 'Τίτλος Ω–Α',
+  'lumen.requests.page.title': 'Αιτήματα',
+  'lumen.requests.page.bookSeries': 'Αιτήματα για σειρές βιβλίων',
+  'lumen.requests.page.softwareSubtitle':
+    'Τα αιτήματά σας για λογισμικό και παιχνίδια, με τα πιο πρόσφατα πρώτα.',
+  'lumen.requests.page.softwareEveryoneSubtitle':
+    'Τα αιτήματα όλων για λογισμικό και παιχνίδια, με τα πιο πρόσφατα πρώτα.',
+  'lumen.requests.page.selectedOrderSubtitle':
+    'Τα αιτήματα όλων με την επιλεγμένη σειρά.',
+  'lumen.requests.page.prioritySubtitle':
+    'Τα αιτήματα όλων: πρώτα όσα είναι σε αναμονή, μετά οι λήψεις και τέλος τα πιο πρόσφατα.',
+  'lumen.requests.page.everyoneSubtitle':
+    'Τα αιτήματα όλων, με τα πιο πρόσφατα πρώτα.',
+  'lumen.requests.page.ownSubtitle':
+    'Όλα όσα έχετε ζητήσει, με τα πιο πρόσφατα πρώτα.',
+  'lumen.requests.page.refreshing': 'Ανανέωση…',
+  'lumen.requests.page.releaseToRefresh': 'Αφήστε για ανανέωση',
+  'lumen.requests.page.pullToRefresh': 'Τραβήξτε για ανανέωση',
+  'lumen.requests.page.show': 'Εμφάνιση',
+  'lumen.requests.page.active': 'Ενεργά',
+  'lumen.requests.page.ready': 'Έτοιμα',
+  'lumen.requests.page.all': 'Όλα',
+  'lumen.requests.page.everyone': 'Όλοι',
+  'lumen.requests.page.mySoftware': 'Το λογισμικό μου',
+  'lumen.requests.page.loadingEveryone': 'Φόρτωση των αιτημάτων όλων…',
+  'lumen.requests.page.loadingOwn': 'Φόρτωση των αιτημάτων σας…',
+  'lumen.requests.page.loadFailed': 'Δεν ήταν δυνατή η φόρτωση των αιτημάτων',
+  'lumen.requests.page.loadEveryoneFailed':
+    'Δοκιμάστε ξανά για να δείτε το ιστορικό αιτημάτων όλων.',
+  'lumen.requests.page.loadOwnFailed':
+    'Δοκιμάστε ξανά για να δείτε το ιστορικό των αιτημάτων σας.',
+  'lumen.requests.page.retry': 'Δοκιμάστε ξανά',
+  'lumen.requests.page.loadingMore': 'Φόρτωση…',
+  'lumen.requests.page.showMore': 'Εμφάνιση περισσότερων',
+  'lumen.requests.page.whichRequests': 'Επιλογή αιτημάτων',
+  'lumen.requests.page.softwareFilters': 'Φίλτρα αιτημάτων λογισμικού',
+  'lumen.requests.page.category': 'Κατηγορία',
+  'lumen.requests.page.status': 'Κατάσταση',
+  'lumen.requests.page.noRequestsYet': 'Δεν υπάρχουν ακόμη αιτήματα',
+  'lumen.requests.page.nothingHere': 'Δεν υπάρχει τίποτα εδώ',
+  'lumen.requests.page.nobodyRequested': 'Κανείς δεν έχει ζητήσει τίποτα.',
+  'lumen.requests.page.noFilterMatches':
+    'Προς το παρόν, κανένα αίτημα δεν ταιριάζει με αυτό το φίλτρο.',
+  'lumen.requests.page.nothingReady': 'Δεν υπάρχει τίποτα έτοιμο ακόμη',
+  'lumen.requests.page.noActiveRequests': 'Δεν υπάρχουν ενεργά αιτήματα',
+  'lumen.requests.page.findSomething': 'Βρείτε κάτι στην ενότητα',
+  'lumen.requests.page.discover': 'Ανακαλύψτε',
+  'lumen.requests.page.period': '.',
+  'lumen.requests.filter.all': 'Όλα',
+  'lumen.requests.filter.pending': 'Σε αναμονή',
+  'lumen.requests.filter.processing': 'Λήψη σε εξέλιξη',
+  'lumen.requests.filter.incomplete': 'Μη ολοκληρωμένα',
+  'lumen.requests.filter.attention': 'Χρειάζεται προσοχή',
+  'lumen.requests.filter.unavailable': 'Μη διαθέσιμο',
+  'lumen.requests.filter.failed': 'Απέτυχε',
+  'lumen.requests.filter.completed': 'Ολοκληρώθηκε',
+  'lumen.requests.filter.available': 'Διαθέσιμο',
+  'lumen.requests.filter.software': 'Λογισμικό',
+  'lumen.requests.actions.history': 'Ιστορικό',
+  'lumen.requests.actions.cancel': 'Ακύρωση',
+  'lumen.requests.actions.cancelTitle': 'Να ακυρωθεί αυτό το αίτημα;',
+  'lumen.requests.actions.cancelBody':
+    'Δεν θα γίνει λήψη του τίτλου {title}. Μπορείτε να τον ζητήσετε ξανά αργότερα.',
+  'lumen.requests.actions.confirmCancel': 'Ακύρωση αιτήματος',
+  'lumen.requests.actions.keep': 'Διατήρηση',
+  'lumen.requests.actions.declineTitle': 'Να απορριφθεί αυτό το αίτημα;',
+  'lumen.requests.actions.declineBody':
+    'Δεν θα γίνει λήψη του τίτλου {title} και το άτομο που τον ζήτησε θα δει ότι το αίτημά του απορρίφθηκε.',
+  'lumen.requests.actions.confirmDecline': 'Απόρριψη αιτήματος',
+  'lumen.requests.actions.removeRequestTitle': 'Να αφαιρεθεί ο τίτλος {title};',
+  'lumen.requests.actions.removeRequestBody':
+    'Το αίτημα για τον τίτλο {title} θα διαγραφεί οριστικά. Η ενέργεια δεν μπορεί να αναιρεθεί.',
+  'lumen.requests.actions.confirmRemoveRequest': 'Αφαίρεση αιτήματος',
+  'lumen.requests.actions.removeMediaTitle':
+    'Να αφαιρεθεί ο τίτλος {title} από την υπηρεσία;',
+  'lumen.requests.actions.removeMediaBody':
+    'Θα αφαιρεθεί το αντίγραφο του τίτλου {title} που διαχειρίζεται η υπηρεσία. Το αίτημα και το ιστορικό του θα παραμείνουν στο SeerrNG.',
+  'lumen.requests.actions.confirmRemoveMedia': 'Αφαίρεση από την υπηρεσία',
+  'lumen.requests.actions.approvedToast': 'Το αίτημα εγκρίθηκε',
+  'lumen.requests.actions.declinedToast': 'Το αίτημα απορρίφθηκε',
+  'lumen.requests.actions.retriedToast': 'Το αίτημα στάλθηκε ξανά',
+  'lumen.requests.actions.removedToast': 'Το αίτημα αφαιρέθηκε',
+  'lumen.requests.actions.cancelledToast': 'Το αίτημα ακυρώθηκε',
+  'lumen.requests.actions.updateFailed':
+    'Δεν ήταν δυνατή η ενημέρωση του αιτήματος',
+  'lumen.requests.actions.cancelFailed': 'Δεν ήταν δυνατή η ακύρωση',
+  'lumen.status.waitingApproval': 'Αναμονή έγκρισης',
+  'lumen.status.approved': 'Εγκρίθηκε',
+  'lumen.status.searching': 'Αναζήτηση σε εξέλιξη',
+  'lumen.status.importing': 'Εισαγωγή σε εξέλιξη',
+  'lumen.status.checkingLibrary': 'Έλεγχος βιβλιοθήκης',
+  'lumen.status.couldntGet': 'Δεν ήταν δυνατή η λήψη',
+  'lumen.status.declined': 'Απορρίφθηκε',
+  'lumen.status.cancelled': 'Ακυρώθηκε',
+  'lumen.status.unavailable': 'Μη διαθέσιμο',
+  'lumen.status.statusUnavailable': 'Μη διαθέσιμη κατάσταση',
+  'lumen.status.differentEdition': 'Άλλη έκδοση στη βιβλιοθήκη',
+  'lumen.status.on4kServer': '4K στον διακομιστή {server}',
+  'lumen.status.overQuota': 'Υπέρβαση ορίου',
+  'lumen.requests.row.autoQueued': 'Προστέθηκε αυτόματα στην ουρά',
+  'lumen.requests.row.differentEditionDetail':
+    'Το βιβλίο υπάρχει στη βιβλιοθήκη σας σε διαφορετική έκδοση από αυτή που ζητήσατε.',
+  'lumen.requests.row.episodeQueueAhead':
+    'Ουρά επεισοδίων · προηγούνται {count}',
+  'lumen.requests.row.etaAlmostDone': 'Σχεδόν έτοιμο',
+  'lumen.requests.row.etaHours': 'Απομένει περίπου {count} ώρα',
+  'lumen.requests.row.etaHoursPlural': 'Απομένουν περίπου {count} ώρες',
+  'lumen.requests.row.etaMinutes': 'Απομένουν περίπου {count} λεπτά',
+  'lumen.requests.row.newEpisodesAsTheyAir':
+    'Τα νέα επεισόδια προστίθενται μόλις προβληθούν',
+  'lumen.requests.row.fewEpisodesMissing': 'Λείπουν μερικά επεισόδια',
+  'lumen.requests.row.season': 'Σεζόν {seasons}',
+  'lumen.requests.row.seasons': 'Σεζόν {seasons}',
+  'lumen.requests.row.seasonsNotFound': 'Δεν έχουν βρεθεί ακόμη: {seasons}',
+  'lumen.requests.row.seasonNotFound': 'Δεν έχει βρεθεί ακόμη: {seasons}',
+  'lumen.requests.invalidLink':
+    'Ο σύνδεσμος αυτού του αιτήματος δεν είναι έγκυρος.',
+  'lumen.collectionRequest.chooseDestination': 'Επιλογή προορισμού αιτήματος',
+  'lumen.collectionRequest.clearSelection': 'Εκκαθάριση επιλογής',
+  'lumen.collectionRequest.close': 'Κλείσιμο',
+  'lumen.collectionRequest.eligibility.alreadyRequested': 'Έχει ήδη ζητηθεί',
+  'lumen.collectionRequest.eligibility.blocklisted': 'Στη λίστα αποκλεισμού',
+  'lumen.collectionRequest.eligibility.inLibrary': 'Στη βιβλιοθήκη',
+  'lumen.collectionRequest.eligibility.unavailable': 'Μη διαθέσιμο',
+  'lumen.collectionRequest.noFilterMatches':
+    'Καμία ταινία δεν ταιριάζει με αυτά τα φίλτρα.',
+  'lumen.collectionRequest.noLongerInCollection':
+    'Δεν ανήκει πλέον σε αυτή τη συλλογή',
+  'lumen.collectionRequest.quality': 'Ποιότητα',
+  'lumen.collectionRequest.requestAnyway': 'Υποβολή ούτως ή άλλως ({count})',
+  'lumen.collectionRequest.requestRejected': 'Το αίτημα απορρίφθηκε',
+  'lumen.collectionRequest.requestSelected':
+    'Αίτημα για τις επιλεγμένες ({count})',
+  'lumen.collectionRequest.requestSubmitted': 'Το αίτημα υποβλήθηκε',
+  'lumen.collectionRequest.resultReview':
+    'Ελέγξτε τα επιμέρους αποτελέσματα και την ενημερωμένη συλλογή πριν δοκιμάσετε ξανά.',
+  'lumen.collectionRequest.resultSummary':
+    'Υποβλήθηκαν {accepted} από τα {total} αιτήματα.',
+  'lumen.collectionRequest.resultUnconfirmed': 'Μη επιβεβαιωμένο αποτέλεσμα',
+  'lumen.collectionRequest.selectEligibleMovies':
+    'Επιλογή ταινιών που μπορούν να ζητηθούν',
+  'lumen.collectionRequest.submitting': 'Υποβολή αιτημάτων…',
+  'lumen.collectionRequest.title': 'Αίτημα για συλλογή',
+  'lumen.collectionRequest.verifyFailure':
+    'Δεν ήταν δυνατή η επαλήθευση της συλλογής. Δοκιμάστε ξανά πριν από την υποβολή.',
+  'lumen.videoCollectionFilters.any': 'Οποιοδήποτε',
+  'lumen.videoCollectionFilters.before1970': 'Πριν από το 1970',
+  'lumen.videoCollectionFilters.canceled': 'Ακυρώθηκε',
+  'lumen.videoCollectionFilters.clear': 'Εκκαθάριση φίλτρων',
+  'lumen.videoCollectionFilters.ended': 'Ολοκληρωμένη',
+  'lumen.videoCollectionFilters.genre': 'Είδος',
+  'lumen.videoCollectionFilters.group': 'Φίλτρα συλλογής',
+  'lumen.videoCollectionFilters.inProduction': 'Σε παραγωγή',
+  'lumen.videoCollectionFilters.language': 'Γλώσσα',
+  'lumen.videoCollectionFilters.minimumRating': 'Ελάχιστη βαθμολογία',
+  'lumen.videoCollectionFilters.pilot': 'Πιλοτικό επεισόδιο',
+  'lumen.videoCollectionFilters.planned': 'Προγραμματισμένη',
+  'lumen.videoCollectionFilters.releaseYear': 'Έτος κυκλοφορίας',
+  'lumen.videoCollectionFilters.returning': 'Σειρά που επιστρέφει',
+  'lumen.videoCollectionFilters.seriesStatus': 'Κατάσταση σειράς',
+  'lumen.collectionRequest.streamingPolicyBlocked':
+    'Διαθέσιμο στην υπηρεσία streaming σας.',
+  'lumen.collectionQueue.title': 'Προσθήκη συλλογής στην ουρά',
+  'lumen.collectionQueue.description':
+    'Καθώς παρακολουθείτε, υποβάλλονται αιτήματα για τις επόμενες ταινίες με σειρά κυκλοφορίας και με τις συνήθεις προεπιλογές σας. Οι ταινίες για τις οποίες έχετε ήδη υποβάλει αίτημα συνυπολογίζονται στις επόμενες ταινίες.',
+  'lumen.collectionQueue.quality': 'Ποιότητα',
+  'lumen.collectionQueue.existing4k': '4K (υπάρχουσα ουρά)',
+  'lumen.collectionQueue.moviesAhead': 'Επόμενες ταινίες',
+  'lumen.collectionQueue.oneMovie': '1 ταινία',
+  'lumen.collectionQueue.twoMovies': '2 ταινίες',
+  'lumen.collectionQueue.loading': 'Φόρτωση ουράς συλλογής…',
+  'lumen.collectionQueue.refreshFailure':
+    'Δεν ήταν δυνατή η ενημέρωση της κατάστασης της ουράς. Νέα προσπάθεια…',
+  'lumen.collectionQueue.confirmFailure':
+    'Δεν ήταν δυνατή η επιβεβαίωση της αλλαγής. Ελέγξτε την ουρά πριν δοκιμάσετε ξανά.',
+  'lumen.collectionQueue.status.active': 'Ενεργή ουρά',
+  'lumen.collectionQueue.status.waiting': 'Σε αναμονή',
+  'lumen.collectionQueue.status.completed': 'Όλες οι ταινίες στην ουρά',
+  'lumen.collectionQueue.status.stopped': 'Η ουρά έχει σταματήσει',
+  'lumen.collectionQueue.progress':
+    '{watched} προβλήθηκαν · {requested} ζητήθηκαν από αυτή την ουρά · {total} συνολικά',
+  'lumen.collectionQueue.reason.playback-unlinked':
+    'Συνδέστε τον λογαριασμό σας στο Plex, το Jellyfin ή το Emby για να συνεχίσετε.',
+  'lumen.collectionQueue.reason.request-policy':
+    'Ελέγξτε τα δικαιώματα υποβολής αιτημάτων, τα όρια, τις καταχωρίσεις στη Λίστα αποκλεισμού ή τις ρυθμίσεις της υπηρεσίας. Τα εκκρεμή αιτήματα εξακολουθούν να χρειάζονται έγκριση.',
+  'lumen.collectionQueue.reason.provider-unavailable':
+    'Το ιστορικό αναπαραγωγής δεν είναι διαθέσιμο. Το SeerrNG θα δοκιμάσει ξανά αυτόματα.',
+  'lumen.collectionQueue.reason.request-cancelled':
+    'Ένα προηγούμενο αίτημα λείπει ή διακόπηκε. Επανεκκινήστε την ουρά για να υποβληθούν ξανά αιτήματα για τις ταινίες που λείπουν.',
+  'lumen.collectionQueue.accessRequired':
+    'Για να ξεκινήσει η ουρά, χρειάζεστε δικαίωμα υποβολής αιτημάτων για ταινίες και μια ενεργοποιημένη επιλογή ποιότητας.',
+  'lumen.collectionQueue.stopExplanation':
+    'Αν σταματήσετε την ουρά, δεν θα υποβληθούν νέα αιτήματα. Τα υπάρχοντα αιτήματα και τα αρχεία που έχουν ληφθεί παραμένουν ως έχουν.',
+  'lumen.collectionQueue.start': 'Εκκίνηση ουράς',
+  'lumen.collectionQueue.stop': 'Διακοπή ουράς',
+  'lumen.collectionQueue.restart': 'Επανεκκίνηση ουράς',
+  'lumen.collectionQueue.close': 'Κλείσιμο',
+  'lumen.collectionPlayback.chooseDevice': 'Επιλέξτε…',
+  'lumen.collectionPlayback.close': 'Κλείσιμο',
+  'lumen.collectionPlayback.createPlaylist': 'Δημιουργία λίστας αναπαραγωγής',
+  'lumen.collectionPlayback.device': 'Συσκευή',
+  'lumen.collectionPlayback.deviceFailure':
+    'Δεν ήταν δυνατή η επιβεβαίωση της αναπαραγωγής. Ελέγξτε την επιλεγμένη συσκευή.',
+  'lumen.collectionPlayback.devices': 'Συσκευές αναπαραγωγής',
+  'lumen.collectionPlayback.devicesFailure':
+    'Δεν ήταν δυνατή η φόρτωση των συσκευών αναπαραγωγής',
+  'lumen.collectionPlayback.loadingDevices': 'Φόρτωση συσκευών αναπαραγωγής…',
+  'lumen.collectionPlayback.noDevices':
+    'Δεν υπάρχουν διαθέσιμες συσκευές που να είναι ενεργές και εξουσιοδοτημένες.',
+  'lumen.collectionPlayback.openPlaylist': 'Άνοιγμα λίστας αναπαραγωγής',
+  'lumen.collectionPlayback.playOnDevice': 'Αναπαραγωγή στη συσκευή',
+  'lumen.collectionPlayback.playableMovies':
+    'Ταινίες διαθέσιμες για αναπαραγωγή',
+  'lumen.collectionPlayback.playbackDevice': 'Συσκευή αναπαραγωγής',
+  'lumen.collectionPlayback.playbackQuality': 'Ποιότητα αναπαραγωγής',
+  'lumen.collectionPlayback.playlistFailure':
+    'Δεν ήταν δυνατό το άνοιγμα λίστας αναπαραγωγής για αυτή την επιλογή.',
+  'lumen.collectionPlayback.playlistWarning':
+    'Η δημιουργία λίστας αναπαραγωγής αντικαθιστά τη λίστα «Τρέχουσα επιλογή» στον διακομιστή πολυμέσων.',
+  'lumen.collectionPlayback.quality': 'Ποιότητα',
+  'lumen.collectionPlayback.retry': 'Δοκιμάστε ξανά',
+  'lumen.collectionPlayback.selectionLimit': 'Επιλέξτε έως 1.000 ταινίες.',
+  'lumen.collectionPlayback.startedOn':
+    'Η αναπαραγωγή ξεκίνησε στη συσκευή {device}.',
+  'lumen.collectionPlayback.title': 'Αναπαραγωγή συλλογής',
+  'lumen.requests.episodeQueue.retry': 'Επανάληψη για την ουρά επεισοδίων',
+  'lumen.requests.episodeQueue.identity':
+    'Η ουρά επεισοδίων απαιτεί αντιστοίχιση με καταχώριση στο TVDB.',
+  'lumen.requests.episodeQueue.start':
+    'Επιλέξτε ένα επεισόδιο για να ξεκινήσει η ουρά επεισοδίων. Η ουρά προχωρά με την αναπαραγωγή σε συνδεδεμένο λογαριασμό Plex, Jellyfin ή Emby.',
+  'lumen.requests.episodeQueue.season': 'Σεζόν έναρξης',
+  'lumen.requests.episodeQueue.empty':
+    'Δεν υπάρχουν επεισόδια σε αυτή τη σεζόν για τα οποία μπορείτε να υποβάλετε αίτημα.',
+  'lumen.requests.episodeQueue.episode': 'Επεισόδιο έναρξης',
+  'lumen.requests.episodeQueue.choose': 'Επιλέξτε επεισόδιο',
+  'lumen.requests.episodeQueue.defaultOption':
+    'Προεπιλογή λογαριασμού ({count})',
+  'lumen.requests.episodeQueue.cancel': 'Ακύρωση',
+  'lumen.requests.episodeQueue.saveFailure':
+    'Δεν ήταν δυνατή η επιβεβαίωση της αλλαγής στην ουρά επεισοδίων. Ελέγξτε το αίτημα πριν δοκιμάσετε ξανά.',
+  'lumen.requests.episodeQueue.title': 'Ουρά επεισοδίων',
+  'lumen.requests.episodeQueue.saved': 'Η ουρά επεισοδίων αποθηκεύτηκε.',
+  'lumen.requests.episodeQueue.pendingHelp':
+    'Αν το αίτημα εκκρεμεί, επιλέξτε ένα επεισόδιο έναρξης πριν από την έγκρισή του.',
+  'lumen.requests.episodeQueue.loading': 'Φόρτωση της προεπιλογής λογαριασμού…',
+  'lumen.requests.episodeQueue.off': 'Ανενεργή',
+  'lumen.requests.episodeQueue.description':
+    'Το μήκος της ουράς καθορίζει για πόσα επόμενα επεισόδια διατηρούνται αιτήματα καθώς προχωρά η αναπαραγωγή. Τα υπάρχοντα αιτήματα και οι λήψεις παραμένουν ως έχουν.',
+  'lumen.requests.episodeQueue.length': 'Μήκος ουράς',
+  'lumen.requests.episodeQueue.save': 'Αποθήκευση ουράς επεισοδίων',
+  'lumen.requests.episodeQueue.conflict':
+    'Αυτή η ρύθμιση ουράς δεν ισχύει πλέον για το συγκεκριμένο αίτημα. Φορτώστε ξανά το αίτημα και δοκιμάστε ξανά.',
+  'lumen.requests.episodeQueue.accountDefault': 'η προεπιλογή λογαριασμού',
+  'lumen.requests.episodeQueue.oneEpisode': '1 επεισόδιο',
+  'lumen.requests.episodeQueue.multipleEpisodes': '{count} επεισόδια',
+  'lumen.games.catalogTitle': 'Παιχνίδια',
+  'lumen.games.pcRequestHint':
+    'Παιχνίδια για PC. Επιλέξτε σύστημα κατά την υποβολή του αιτήματος.',
+  'lumen.games.consoleRequestHint':
+    'Επιλέξτε κονσόλα κατά την υποβολή του αιτήματος. Το παιχνίδι θα προστεθεί έτοιμο για χρήση στον εξομοιωτή σας.',
+  'lumen.games.translationsAndHacks': 'Μεταφράσεις και τροποποιήσεις',
+  'lumen.games.platformGroup': 'Πλατφόρμα',
+  'lumen.games.searchPc': 'Αναζήτηση παιχνιδιών για PC…',
+  'lumen.games.searchRetro': 'Αναζήτηση ρετρό παιχνιδιών…',
+  'lumen.games.searchConsole': 'Αναζήτηση παιχνιδιών για κονσόλες…',
+  'lumen.games.catalogueUnavailable':
+    'Κανένας κατάλογος παιχνιδιών δεν ανταποκρίθηκε.',
+  'lumen.games.catalogueWhat': 'παιχνίδια',
+  'lumen.games.availabilityUnknown': 'Άγνωστη διαθεσιμότητα',
+  'lumen.games.ownedInQuestarr': 'Στη συλλογή του QuestarrNG',
+  'lumen.games.tracked': 'Υπό παρακολούθηση',
+  'lumen.games.noGamesFound': 'Δεν βρέθηκαν παιχνίδια',
+  'lumen.games.tryFullTitle': 'Δοκιμάστε τον πλήρη τίτλο του παιχνιδιού.',
+  'lumen.games.systemLabel': 'Σύστημα',
+  'lumen.games.buildLabel': 'Έκδοση',
+  'lumen.games.consoleLabel': 'Κονσόλα',
+  'lumen.games.chooseOption': 'Επιλέξτε…',
+  'lumen.games.chooseConsole': 'Επιλέξτε κονσόλα',
+  'lumen.games.noRetroConsole':
+    'Το παιχνίδι δεν είναι καταχωρισμένο για καμία από τις ρετρό κονσόλες που υποστηρίζει αυτός ο διακομιστής.',
+  'lumen.games.noModernConsole':
+    'Το παιχνίδι δεν είναι καταχωρισμένο για καμία από τις σύγχρονες κονσόλες που υποστηρίζει αυτός ο διακομιστής.',
+  'lumen.games.requestAction': 'Υποβολή αιτήματος',
+  'lumen.games.translationsForGame':
+    'Μεταφράσεις και τροποποιήσεις για αυτό το παιχνίδι',
+  'lumen.games.waitingApproval': 'Σε αναμονή έγκρισης',
+  'lumen.games.requestedTitle': 'Υποβλήθηκε αίτημα για: {title}',
+  'lumen.games.quotaReached': 'Έχετε φτάσει το όριο αιτημάτων για παιχνίδια.',
+  'lumen.games.softwareQuota': 'όριο αιτημάτων για λογισμικό',
+  'lumen.games.softwareQuotaLoadFailure':
+    'Δεν ήταν δυνατή η φόρτωση των ορίων αιτημάτων για λογισμικό.',
+  'lumen.games.softwareQuotaReached':
+    'Έχετε φτάσει το όριο αιτημάτων για λογισμικό.',
+  'lumen.games.softwareQuotaRemaining':
+    'Διαθέσιμα αιτήματα για λογισμικό: {remaining} από {limit}.',
+  'lumen.games.recheckQuota': 'Επανέλεγχος ορίου',
+  'lumen.games.gameWhat': 'αυτό το παιχνίδι',
+  'lumen.sports.followed': 'Ακολουθείτε',
+  'lumen.sports.catalogTitle': 'Αθλητικά',
+  'lumen.sports.catalogHint':
+    'Βρείτε ένα πρωτάθλημα ή μια διοργάνωση και ακολουθήστε τη. Οι αναμετρήσεις καταγράφονται την ώρα που διεξάγονται.',
+  'lumen.sports.searchPlaceholder':
+    'Αναζήτηση πρωταθλημάτων — Premier League, NFL, F1…',
+  'lumen.sports.teamFollows': 'Ομάδες που ακολουθείτε και εγγραφές',
+  'lumen.sports.catalogWhat': 'αθλητικά',
+  'lumen.sports.searchLeague': 'Αναζητήστε ένα πρωτάθλημα',
+  'lumen.sports.trySearch':
+    'Δοκιμάστε να αναζητήσετε ένα άθλημα, μια διοργάνωση ή μια χώρα.',
+  'lumen.sports.noLeagues': 'Δεν βρέθηκαν διοργανώσεις',
+  'lumen.sports.tryFullName': 'Δοκιμάστε την πλήρη ονομασία της διοργάνωσης.',
+  'lumen.sports.sendRequest': 'Αποστολή αιτήματος',
+  'lumen.sports.autoApproved': 'Αυτόματη έγκριση',
+  'lumen.sports.approvalRequired': 'Απαιτείται έγκριση',
+  'lumen.sports.quotaReached': 'Φτάσατε στο όριο αιτημάτων για σειρές.',
+  'lumen.sports.quotaRemaining':
+    'Απομένουν {remaining} από τα {limit} αιτήματα για σειρές.',
+  'lumen.sports.recheckQuota': 'Επανέλεγχος ορίου',
+  'lumen.sports.defaultService': 'Προεπιλεγμένη υπηρεσία',
+  'lumen.sports.followLeague': 'Ακολουθήστε τη διοργάνωση',
+  'lumen.sports.chooseService': 'Επιλογή υπηρεσίας Sportarr',
+  'components.SportarrDetails.previousPage': 'Προηγούμενη σελίδα',
+  'components.SportarrDetails.page': 'Σελίδα {page}',
+  'components.SportarrDetails.nextPage': 'Επόμενη σελίδα',
+  'lumen.sports.requestedToast': 'Το αίτημα για τη διοργάνωση υποβλήθηκε',
+  'lumen.sports.unmonitoredHint':
+    'Η διοργάνωση υπάρχει στο Sportarr, αλλά δεν παρακολουθείται. Ενεργοποιήστε την παρακολούθησή της στο Sportarr για να δείτε τους αγώνες της εδώ.',
+  'lumen.swipe.allSeasons': 'Όλες οι σεζόν',
+  'lumen.swipe.alreadyRead': 'Το έχω διαβάσει',
+  'lumen.swipe.alreadySeen': 'Το έχω δει',
+  'lumen.swipe.applyFilters': 'Εφαρμογή φίλτρων',
+  'lumen.swipe.audiobook': 'Ηχητικό βιβλίο',
+  'lumen.swipe.backToRecommendations': 'Επιστροφή στις προτάσεις',
+  'lumen.swipe.bookRequestFormat': 'Μορφή βιβλίου για το αίτημα',
+  'lumen.swipe.cancel': 'Ακύρωση',
+  'lumen.swipe.category.adult': 'Ενηλίκων',
+  'lumen.swipe.category.audiobook': 'Ηχητικά βιβλία',
+  'lumen.swipe.category.book': 'Βιβλία',
+  'lumen.swipe.category.comic': 'Κόμικς',
+  'lumen.swipe.category.magazine': 'Περιοδικά',
+  'lumen.swipe.category.movie': 'Ταινίες',
+  'lumen.swipe.category.music': 'Μουσική',
+  'lumen.swipe.category.software-game': 'Παιχνίδια για υπολογιστή',
+  'lumen.swipe.category.software-modern': 'Εφαρμογές',
+  'lumen.swipe.category.software-retro': 'Ρετρό παιχνίδια',
+  'lumen.swipe.category.sports': 'Αθλητικά',
+  'lumen.swipe.category.tv': 'Σειρές',
+  'lumen.swipe.categoryLabel': 'Κατηγορία',
+  'lumen.swipe.chooseTarget': 'Επιλογή προορισμού αιτήματος',
+  'lumen.swipe.deckFilters': 'Φίλτρα καρτών',
+  'lumen.swipe.ebook': 'Ηλεκτρονικό βιβλίο',
+  'lumen.swipe.favoriteCategory': 'Αγαπημένη κατηγορία',
+  'lumen.swipe.favoriteTitles': 'Αγαπημένοι τίτλοι ({count} από 25)',
+  'lumen.swipe.favoriteTitlesLabel': 'αγαπημένοι τίτλοι',
+  'lumen.swipe.firstSeason': 'Πρώτη σεζόν',
+  'lumen.swipe.fromYear': 'Από το έτος',
+  'lumen.swipe.fullHistory': 'Πλήρες ιστορικό',
+  'lumen.swipe.genreSubject': 'Είδος ή θέμα',
+  'lumen.swipe.historySaveError':
+    'Το αίτημα δημιουργήθηκε, αλλά η Σάρωση δεν μπόρεσε να το καταχωρίσει στο ιστορικό.',
+  'lumen.swipe.invalidYearRange':
+    'Το έτος έναρξης πρέπει να είναι ίδιο με το έτος λήξης ή προγενέστερο.',
+  'lumen.swipe.loadMore': 'Φόρτωση περισσότερων προτάσεων',
+  'lumen.swipe.loading': 'Φόρτωση Σάρωσης…',
+  'lumen.swipe.loadingFavorites': 'Φόρτωση αγαπημένων τίτλων…',
+  'lumen.swipe.loadingRecommendations': 'Φόρτωση προτάσεων…',
+  'lumen.swipe.magazineCatalog': 'Κατάλογος περιοδικών',
+  'lumen.swipe.minimumRating': 'Ελάχιστη βαθμολογία',
+  'lumen.swipe.noCategories': 'Δεν υπάρχουν διαθέσιμες κατηγορίες προτάσεων.',
+  'lumen.swipe.noFavorites':
+    'Δεν υπάρχουν διαθέσιμοι τίτλοι από τη βιβλιοθήκη ή τα αιτήματά σας.',
+  'lumen.swipe.noFilteredTitles':
+    'Δεν υπάρχουν άλλοι τίτλοι σε αυτή τη σελίδα που να ταιριάζουν με τα φίλτρα.',
+  'lumen.swipe.noRecommendations':
+    'Δεν υπάρχουν άλλες προτάσεις σε αυτή τη στοίβα καρτών.',
+  'lumen.swipe.pass': 'Παράλειψη',
+  'lumen.swipe.pcVariant': 'Έκδοση για PC',
+  'lumen.swipe.preferences': 'Προτιμήσεις Σάρωσης',
+  'lumen.swipe.preferencesSaveError':
+    'Δεν ήταν δυνατή η αποθήκευση των προτιμήσεων Σάρωσης.',
+  'lumen.swipe.preferencesSaved': 'Οι προτιμήσεις Σάρωσης αποθηκεύτηκαν.',
+  'lumen.swipe.previousDecisions': 'προηγούμενες αποφάσεις',
+  'lumen.swipe.publicCatalog': 'Δημόσιος κατάλογος',
+  'lumen.swipe.publisher': 'Εκδότης',
+  'lumen.swipe.ratedTitles': 'Βαθμολογημένοι τίτλοι',
+  'lumen.swipe.recommendationSources': 'Πηγές προτάσεων',
+  'lumen.swipe.recommendations': 'προτάσεις',
+  'lumen.swipe.request': 'Αίτημα',
+  'lumen.swipe.requestAnyway': 'Υποβολή αιτήματος παρ’ όλα αυτά',
+  'lumen.swipe.requestPreferences': 'προτιμήσεις αιτημάτων',
+  'lumen.swipe.requestedTitle': 'Υποβλήθηκε αίτημα για τον τίτλο «{title}».',
+  'lumen.swipe.resetFilters': 'Επαναφορά φίλτρων',
+  'lumen.swipe.savePreferences': 'Αποθήκευση προτιμήσεων Σάρωσης',
+  'lumen.swipe.searchDeck': 'Αναζήτηση στις κάρτες',
+  'lumen.swipe.searchTitles': 'Αναζήτηση τίτλων',
+  'lumen.swipe.selectedFavorites': 'Επιλεγμένοι αγαπημένοι τίτλοι',
+  'lumen.swipe.seriesRequestDefault': 'Προεπιλογή για αιτήματα σειρών',
+  'lumen.swipe.shortcutHelp':
+    'Εστιάστε εδώ για να χρησιμοποιήσετε τις συντομεύσεις πληκτρολογίου. Με το αριστερό βέλος προσπερνάτε τον τίτλο, με το δεξί τον ζητάτε, με το πάνω τον επισημαίνετε ως προβεβλημένο ή διαβασμένο και με το Backspace αναιρείτε την τελευταία ενέργεια.',
+  'lumen.swipe.shortcuts': 'Συντομεύσεις Σάρωσης',
+  'lumen.swipe.streamingPolicy': 'Πολιτική αιτημάτων για streaming',
+  'lumen.swipe.targetSystem': 'Σύστημα προορισμού',
+  'lumen.swipe.tasteNotes': 'Σημειώσεις προτιμήσεων',
+  'lumen.swipe.title': 'Σάρωση',
+  'lumen.swipe.toYear': 'Έως το έτος',
+  'lumen.swipe.trackedMagazines': 'Περιοδικά που παρακολουθείτε',
+  'lumen.swipe.unavailable':
+    'Η Σάρωση δεν είναι διαθέσιμη στον λογαριασμό σας. Απευθυνθείτε στον διαχειριστή σας.',
+  'lumen.swipe.undoDecision': 'Αναίρεση τελευταίας επιλογής',
+  'lumen.swipe.updateError':
+    'Δεν ήταν δυνατή η ενημέρωση της Σάρωσης. Δοκιμάστε ξανά.',
+  'lumen.swipe.viewHistory': 'Ιστορικό Σάρωσης',
+  'lumen.adult.bookmarkedService': 'Αποθηκευμένη υπηρεσία',
+  'lumen.adult.serverFilter': 'Υπηρεσία',
+  'lumen.adult.allServices': 'Όλες',
+  'lumen.adult.sceneLoadFailed': 'Δεν ήταν δυνατή η φόρτωση της σκηνής',
+  'lumen.adult.quota': 'Όριο αιτημάτων για περιεχόμενο ενηλίκων',
+  'lumen.adult.quotaLoadFailure':
+    'Δεν ήταν δυνατή η φόρτωση του ορίου αιτημάτων για περιεχόμενο ενηλίκων.',
+  'lumen.adult.quotaLoading':
+    'Έλεγχος ορίου αιτημάτων για περιεχόμενο ενηλίκων…',
+  'lumen.adult.quotaReached':
+    'Έχετε φτάσει στο όριο αιτημάτων για περιεχόμενο ενηλίκων.',
+  'lumen.adult.quotaRemaining':
+    'Απομένουν {remaining} από τα {limit} αιτήματα για περιεχόμενο ενηλίκων.',
+  'lumen.adult.quotaPeriod': 'Περίοδος υπολογισμού ορίου: {days} ημέρες.',
+  'lumen.adult.recheckQuota': 'Επανέλεγχος ορίου',
+  'lumen.adult.requestTitle': 'Αίτημα για σκηνή ενηλίκων',
+  'lumen.adult.requestBackendFailure':
+    'Παρουσιάστηκε σφάλμα κατά την επεξεργασία του αιτήματος για περιεχόμενο ενηλίκων.',
+  'lumen.adult.requestFailure':
+    'Δεν ήταν δυνατή η υποβολή του αιτήματος για περιεχόμενο ενηλίκων.',
+  'lumen.adult.requestSubmitted':
+    'Το αίτημα για περιεχόμενο ενηλίκων υποβλήθηκε.',
+  'lumen.comics.title': 'Κόμικς / Μάνγκα',
+  'lumen.comics.guidance':
+    'Ζητήστε μια σειρά μάνγκα ή κόμικς. Οι νέοι τόμοι και τα τεύχη προστίθενται μόλις κυκλοφορήσουν. Τα μάνγκα προστίθενται στην αγγλική έκδοση, εκτός αν επιλέξετε άλλη.',
+  'lumen.comics.search': 'Αναζήτηση κόμικς και μάνγκα…',
+  'lumen.comics.catalogue': 'Κατάλογος κόμικς',
+  'lumen.comics.type': 'Τύπος',
+  'lumen.comics.all': 'Όλα',
+  'lumen.comics.manga': 'Μάνγκα',
+  'lumen.comics.library': 'Βιβλιοθήκη',
+  'lumen.comics.inLibrary': 'Στη βιβλιοθήκη',
+  'lumen.comics.notYet': 'Όχι ακόμη',
+  'lumen.comics.sort': 'Ταξινόμηση',
+  'lumen.comics.status': 'Κατάσταση',
+  'lumen.comics.any': 'Οποιαδήποτε',
+  'lumen.comics.ongoing': 'Σε εξέλιξη',
+  'lumen.comics.finished': 'Ολοκληρωμένες',
+  'lumen.comics.searchCatalogue': 'Αναζήτηση στον κατάλογο κόμικς',
+  'lumen.comics.catalogueFilters': 'Φίλτρα καταλόγου κόμικς',
+  'lumen.comics.back': 'Επιστροφή στα κόμικς και μάνγκα',
+  'lumen.comics.yourLibrary': 'Τα κόμικς και τα μάνγκα σας',
+  'lumen.comics.seeAll': 'Προβολή όλων',
+  'lumen.comics.trendingManga': 'Μάνγκα σε άνοδο',
+  'lumen.comics.newManga': 'Νέα μάνγκα',
+  'lumen.comics.western': 'Δυτικά κόμικς',
+  'lumen.comics.indexedOf': 'Ευρετηριάστηκαν {indexed} από {expected} τόμους.',
+  'lumen.comics.indexed': 'Ευρετηριάστηκαν {indexed} τόμοι.',
+  'lumen.comics.checkAgain': 'Ελέγξτε ξανά',
+  'lumen.comics.noComics': 'Δεν βρέθηκαν κόμικς',
+  'lumen.comics.tryFilters':
+    'Δοκιμάστε άλλα φίλτρα ή ελέγξτε αν έχει ολοκληρωθεί η ευρετηρίαση του καταλόγου.',
+  'lumen.comics.libraryEmpty': 'Η βιβλιοθήκη είναι ακόμα άδεια',
+  'lumen.comics.requestSeries': 'Ζητήστε μια σειρά και θα εμφανιστεί εδώ.',
+  'lumen.comics.allOwned': 'Τα έχετε ήδη όλα',
+  'lumen.comics.tryGenre': 'Δοκιμάστε άλλο είδος ή επιλέξτε «Όλα».',
+  'lumen.comics.cataloguing':
+    'Η καταλογογράφηση των δυτικών κόμικς συνεχίζεται',
+  'lumen.comics.cataloguingHint':
+    'Το SeerrNG διαβάζει τον κατάλογο του ComicVine στο παρασκήνιο. Στο μεταξύ, χρησιμοποιήστε την αναζήτηση για να βρείτε μια σειρά.',
+  'lumen.comics.nothingHere': 'Δεν υπάρχει τίποτα εδώ',
+  'lumen.comics.sort.popular': 'Δημοφιλή',
+  'lumen.comics.sort.trending': 'Σε άνοδο',
+  'lumen.comics.sort.newest': 'Νεότερα',
+  'lumen.comics.sort.title': 'A–Z',
+  'lumen.comics.sort.issues': 'Περισσότερα τεύχη',
+  'lumen.comics.libraryGrid': 'Στη βιβλιοθήκη σας',
+  'lumen.comics.notYetGrid': 'Δεν είναι ακόμα στη βιβλιοθήκη σας',
+  'lumen.comics.keyHelp':
+    'Ένας διαχειριστής μπορεί να προσθέσει ένα στο SeerrNG, από τις Ρυθμίσεις › Γενικά. Μπορείτε ακόμα να περιηγηθείτε στα μάνγκα.',
+  'lumen.comics.popularManga': 'Δημοφιλή μάνγκα',
+  'lumen.bookRecommendations.noToken':
+    'Προσθέστε ένα διακριτικό API του Hardcover σε μια λίστα Hardcover στο προφίλ σας.',
+  'lumen.bookRecommendations.scope':
+    'Το διακριτικό σας για το Hardcover χρειάζεται δικαίωμα ανάγνωσης των ροών προτάσεων.',
+  'lumen.bookRecommendations.rejected':
+    'Το Hardcover απέρριψε το διακριτικό API σας.',
+  'lumen.bookRecommendations.unavailable':
+    'Οι προτάσεις του Hardcover δεν είναι διαθέσιμες.',
+  'lumen.bookRecommendations.standalones': 'Μόνο αυτοτελή βιβλία',
+  'lumen.bookRecommendations.firstInSeries':
+    'Αυτοτελή βιβλία και πρώτα βιβλία σειρών',
+  'lumen.bookRecommendations.lessPopular': 'Λιγότερο δημοφιλή ευρήματα',
+  'lumen.bookRecommendations.title': 'Προτάσεις βιβλίων',
+  'lumen.bookRecommendations.feeds': 'ροές προτάσεων',
+  'lumen.bookRecommendations.feedsHeading': 'Ροές του Hardcover',
+  'lumen.bookRecommendations.yours': 'Οι ροές σας',
+  'lumen.bookRecommendations.featured': 'Επιλεγμένες',
+  'lumen.bookRecommendations.popular': 'Δημοφιλείς',
+  'lumen.bookRecommendations.likes': '{count} «Μου αρέσει»',
+  'lumen.bookRecommendations.showBooksFor': 'Εμφάνιση βιβλίων: {title}',
+  'lumen.bookRecommendations.showBooks': 'Εμφάνιση βιβλίων',
+  'lumen.bookRecommendations.feedUnavailable':
+    'Αυτή η ροή προτάσεων δεν είναι διαθέσιμη.',
+  'lumen.bookRecommendations.refreshFeeds': 'Ανανέωση ροών',
+  'lumen.bookRecommendations.clearFeed': 'Κατάργηση επιλογής ροής',
+  'lumen.bookRecommendations.noFeeds': 'Δεν βρέθηκαν ροές προτάσεων.',
+  'lumen.bookRecommendations.onlyAuthors': 'Μόνο αυτοί οι συγγραφείς',
+  'lumen.bookRecommendations.commaNames': 'Ονόματα χωρισμένα με κόμμα',
+  'lumen.bookRecommendations.excludeAuthors': 'Εξαίρεση συγγραφέων',
+  'lumen.bookRecommendations.format': 'Μορφή',
+  'lumen.bookRecommendations.ebook': 'Ηλεκτρονικό βιβλίο',
+  'lumen.bookRecommendations.audiobook': 'Ηχητικό βιβλίο',
+  'lumen.bookRecommendations.applyFilters': 'Εφαρμογή φίλτρων',
+  'lumen.bookRecommendations.showingBooks': 'Εμφανίζονται {shown} από {total}.',
+  'lumen.bookRecommendations.noBooksMatch':
+    'Κανένα βιβλίο δεν ταιριάζει με αυτά τα φίλτρα.',
+  'lumen.bookRecommendations.moreLike': 'Περισσότερα σαν αυτό',
+  'lumen.bookRecommendations.lessLike': 'Λιγότερα σαν αυτό',
+  'lumen.bookRecommendations.openBook': 'Άνοιγμα βιβλίου',
+  'lumen.bookRecommendations.createHeading': 'Δημιουργία ροής προτάσεων',
+  'lumen.bookRecommendations.titleField': 'Τίτλος',
+  'lumen.bookRecommendations.mood': 'Διάθεση (προαιρετικό)',
+  'lumen.bookRecommendations.description': 'Περιγραφή (προαιρετικό)',
+  'lumen.bookRecommendations.genresInclude': 'Είδη προς συμπερίληψη',
+  'lumen.bookRecommendations.commaGenres': 'Είδη χωρισμένα με κόμμα',
+  'lumen.bookRecommendations.genresAvoid': 'Είδη προς εξαίρεση',
+  'lumen.bookRecommendations.seriesPosition': 'Θέση στη σειρά',
+  'lumen.bookRecommendations.anyPosition': 'Οποιαδήποτε θέση',
+  'lumen.bookRecommendations.firstOrStandalone':
+    'Αυτοτελή βιβλία και πρώτα βιβλία σειρών',
+  'lumen.bookRecommendations.preferLessPopular':
+    'Προτίμηση σε λιγότερο δημοφιλή βιβλία',
+  'lumen.bookRecommendations.createOnHardcover': 'Δημιουργία στο Hardcover',
+  'lumen.bookRecommendations.created': 'Η ροή προτάσεων δημιουργήθηκε.',
+  'lumen.bookRecommendations.loadError':
+    'Δεν ήταν δυνατή η φόρτωση αυτής της ροής.',
+  'lumen.bookRecommendations.noMatch':
+    'Δεν βρέθηκε αντίστοιχη καταχώριση στον κατάλογο.',
+  'lumen.bookRecommendations.openError': 'Δεν βρέθηκε αυτό το βιβλίο.',
+  'lumen.bookRecommendations.createError':
+    'Δεν ήταν δυνατή η δημιουργία της ροής.',
+  'lumen.comicDetail.cancelled': 'Ακυρώθηκε',
+  'lumen.comicDetail.chooseEdition': 'Επιλέξτε έκδοση',
+  'lumen.comicDetail.comic': 'Κόμικ',
+  'lumen.comicDetail.comicLanguageEdition': 'Κόμικ, έκδοση στα {language}',
+  'lumen.comicDetail.downloadProgress': 'Πρόοδος λήψης',
+  'lumen.comicDetail.edition': 'Έκδοση',
+  'lumen.comicDetail.editionCount': '{count} εκδόσεις',
+  'lumen.comicDetail.editionLookupFailed':
+    'Δεν ήταν δυνατή η αναζήτηση εκδόσεων αυτή τη στιγμή. Δοκιμάστε ξανά σε ένα λεπτό.',
+  'lumen.comicDetail.editions': 'Εκδόσεις',
+  'lumen.comicDetail.configuredRootFolder':
+    'Προεπιλογή από τις ρυθμίσεις ({path})',
+  'lumen.comicDetail.defaultService': 'Προεπιλογή ({name})',
+  'lumen.comicDetail.finished': 'Ολοκληρώθηκε',
+  'lumen.comicDetail.inLibrary': 'Στη βιβλιοθήκη',
+  'lumen.comicDetail.issue': 'Τεύχος',
+  'lumen.comicDetail.issueCount': '{count} τεύχη',
+  'lumen.comicDetail.issueUnit': 'τεύχος',
+  'lumen.comicDetail.issueUnitPlural': 'τεύχη',
+  'lumen.comicDetail.issues': 'Τεύχη',
+  'lumen.comicDetail.lookingUpEditions': 'Αναζήτηση εκδόσεων…',
+  'lumen.comicDetail.manga': 'Μάνγκα',
+  'lumen.comicDetail.mangaLanguageEdition': 'Μάνγκα, έκδοση στα {language}',
+  'lumen.comicDetail.noComicService':
+    'Δεν έχει ρυθμιστεί υπηρεσία για κόμικς. Δεν μπορείτε να υποβάλετε αιτήματα για κόμικς.',
+  'lumen.comicDetail.quota': 'όριο αιτημάτων για κόμικς',
+  'lumen.comicDetail.quotaLoadFailure':
+    'Δεν ήταν δυνατή η φόρτωση των ορίων για αιτήματα κόμικς.',
+  'lumen.comicDetail.quotaReached':
+    'Έχετε φτάσει στο όριο αιτημάτων για κόμικς.',
+  'lumen.comicDetail.quotaRemaining':
+    'Απομένουν {remaining} από τα {limit} αιτήματα για κόμικς.',
+  'lumen.comicDetail.quotaPeriod': 'Περίοδος ορίου: {days} ημέρες.',
+  'lumen.comicDetail.quotaLoading': 'Έλεγχος ορίου αιτημάτων για κόμικς…',
+  'lumen.comicDetail.recheckQuota': 'Επανέλεγχος ορίου',
+  'lumen.comicDetail.confirmRequestTitle': 'Αίτημα για κόμικ',
+  'lumen.comicDetail.confirmRequestHelp':
+    'Ελέγξτε το όριο αιτημάτων για κόμικς και επιβεβαιώστε το αίτημα.',
+  'lumen.comicDetail.noComicVineEdition':
+    'Δεν υπάρχει ακόμη έκδοση αυτής της σειράς στο ComicVine, οπότε δεν μπορείτε να την αιτηθείτε.',
+  'lumen.comicDetail.noEdition': 'Δεν υπάρχει ακόμη έκδοση για αίτημα',
+  'lumen.comicDetail.onHiatus': 'Σε παύση',
+  'lumen.comicDetail.oneIssue': '1 τεύχος',
+  'lumen.comicDetail.oneVolume': '1 τόμος',
+  'lumen.comicDetail.ongoing': 'Σε εξέλιξη',
+  'lumen.comicDetail.publisher': 'Εκδότης',
+  'lumen.comicDetail.readInKavita': 'Ανάγνωση στο Kavita',
+  'lumen.comicDetail.recommended': 'Προτείνεται',
+  'lumen.comicDetail.requestEdition': 'Αίτημα · {edition}',
+  'lumen.comicDetail.requestFailed': 'Το αίτημα απέτυχε',
+  'lumen.comicDetail.requestOptionsHelp':
+    'Επιλέξτε υπηρεσία κόμικς και, αν επιλέξετε το Kapowarr, έναν ριζικό φάκελο.',
+  'lumen.comicDetail.requestOptionsTitle': 'Επιλογές αιτήματος κόμικς',
+  'lumen.comicDetail.requestManga': 'Αίτημα για μάνγκα',
+  'lumen.comicDetail.requestSeries': 'Αίτημα για σειρά',
+  'lumen.comicDetail.serviceFailure':
+    'Το αίτημα υποβλήθηκε, αλλά η υπηρεσία κόμικς το απέρριψε κατά την επεξεργασία.',
+  'lumen.comicDetail.service': 'Υπηρεσία κόμικς',
+  'lumen.comicDetail.serviceLoadFailure':
+    'Δεν ήταν δυνατή η φόρτωση των επιλογών υπηρεσίας κόμικς. Το αίτημα θα χρησιμοποιήσει την προεπιλεγμένη υπηρεσία.',
+  'lumen.comicDetail.rootFolder': 'Ριζικός φάκελος Kapowarr',
+  'lumen.comicDetail.submitRequest': 'Υποβολή αιτήματος',
+  'lumen.comicDetail.started': 'Έναρξη',
+  'lumen.comicDetail.status': 'Κατάσταση',
+  'lumen.comicDetail.theIssues': 'τα τεύχη',
+  'lumen.comicDetail.theVolumes': 'τους τόμους',
+  'lumen.comicDetail.thisComic': 'αυτό το κόμικ',
+  'lumen.comicDetail.type': 'Τύπος',
+  'lumen.comicDetail.volUnit': 'τόμ.',
+  'lumen.comicDetail.volume': 'Τόμος',
+  'lumen.comicDetail.volumeCount': '{count} τόμοι',
+  'lumen.comicDetail.volumeUnitPlural': 'τόμ.',
+  'lumen.comicDetail.volumes': 'Τόμοι',
+  'lumen.readerShelf.manage': 'Διαχείριση ραφιού ανάγνωσης',
+  'lumen.readerShelf.title': 'Ράφι ανάγνωσης',
+  'lumen.readerShelf.connections': 'συνδέσεις υπηρεσιών ανάγνωσης',
+  'lumen.readerShelf.shelves': 'ράφια ανάγνωσης',
+  'lumen.readerShelf.loading': 'Φόρτωση ρυθμίσεων ανάγνωσης…',
+  'lumen.readerShelf.description':
+    'Δημιουργήστε ένα ράφι που ενημερώνεται αυτόματα όταν προστίθενται στη βιβλιοθήκη ανάγνωσης τίτλοι που πληρούν τα κριτήρια.',
+  'lumen.readerShelf.service': 'Υπηρεσία ανάγνωσης',
+  'lumen.readerShelf.shareUsers':
+    'Κοινοποίηση σε άλλους χρήστες της υπηρεσίας ανάγνωσης',
+  'lumen.readerShelf.visibilityLocked':
+    'Στο BookOrbit, η ορατότητα δεν αλλάζει μετά τη δημιουργία.',
+  'lumen.readerShelf.syncKobo': 'Συγχρονισμός με το Kobo',
+  'lumen.readerShelf.saved': 'Το ράφι ανάγνωσης αποθηκεύτηκε',
+  'lumen.readerShelf.confirmedCount': 'Επιβεβαιωμένα στοιχεία: {count}.',
+  'lumen.readerShelf.previewCount':
+    'Αποτελέσματα προεπισκόπησης: {count}. Η υπηρεσία ανάγνωσης δεν έχει ακόμη επιβεβαιώσει τον τελικό αριθμό.',
+  'lumen.readerShelf.openProvider': 'Άνοιγμα: {provider}',
+  'lumen.readerShelf.createShelf': 'Δημιουργία ραφιού',
+  'lumen.readerShelf.saveUpdates': 'Αποθήκευση αλλαγών στο ράφι',
+  'lumen.readerShelf.currentMatches': 'Τρέχουσες αντιστοιχίες: {count}',
+  'lumen.readerShelf.createEmpty':
+    'Δημιουργία κενού ραφιού για μελλοντικά αποτελέσματα',
+  'lumen.readerShelf.previewMatches': 'Προεπισκόπηση αποτελεσμάτων',
+  'lumen.readerShelf.close': 'Κλείσιμο',
+  'lumen.readerShelf.configure': 'Ρύθμιση αποστολής στη συσκευή ανάγνωσης',
+  'lumen.readerShelf.saveFailed':
+    'Δεν ήταν δυνατή η αποθήκευση του ραφιού της συσκευής ανάγνωσης.',
+  'lumen.readerShelf.previewFailed':
+    'Δεν ήταν δυνατός ο έλεγχος της βιβλιοθήκης της συσκευής ανάγνωσης.',
+  'lumen.magazines.title': 'Περιοδικά',
+  'lumen.magazines.searchResultsGuidance':
+    'Αποτελέσματα αναζήτησης. Ζητήστε έναν τίτλο για να λαμβάνετε τα νέα τεύχη του.',
+  'lumen.magazines.publicGuidance':
+    'Αναζητήστε τίτλους περιοδικών στο Google Books.',
+  'lumen.magazines.trackedGuidance': 'Τίτλοι που παρακολουθεί η βιβλιοθήκη.',
+  'lumen.magazines.search': 'Αναζήτηση περιοδικών…',
+  'lumen.magazines.catalogue': 'Κατάλογος περιοδικών',
+  'lumen.magazines.trackedTitles': 'Τίτλοι υπό παρακολούθηση',
+  'lumen.magazines.publicCatalogue': 'Δημόσιος κατάλογος',
+  'lumen.magazines.suggestedSearches': 'Προτεινόμενες αναζητήσεις περιοδικών',
+  'lumen.magazines.requestedTitle': 'Υποβλήθηκε αίτημα για «{title}»',
+  'lumen.magazines.requestTitle': 'Αίτημα για «{title}»',
+  'lumen.magazines.magazines': 'περιοδικά',
+  'lumen.magazines.noResults': 'Δεν βρέθηκαν περιοδικά',
+  'lumen.magazines.noTracked': 'Δεν υπάρχουν ακόμη περιοδικά',
+  'lumen.magazines.tryFullTitle': 'Δοκιμάστε τον πλήρη τίτλο του περιοδικού.',
+  'lumen.magazines.searchToRequest':
+    'Αναζητήστε έναν τίτλο για να τον ζητήσετε.',
+  'lumen.magazines.thisMagazine': 'αυτό το περιοδικό',
+  'lumen.magazines.requestMagazine': 'Αίτημα για περιοδικό',
+  'lumen.magazines.issueCount': '{count} τεύχη',
+  'lumen.magazines.issuesInLibrary': '{count} τεύχη στη βιβλιοθήκη',
+  'lumen.magazines.notYet': 'Όχι ακόμη',
+  'lumen.magazines.latestIssue': 'Τελευταίο τεύχος',
+  'lumen.magazines.source': 'Πηγή',
+  'lumen.bookGrouping.author': 'Συγγραφέας',
+  'lumen.bookGrouping.bibliography': 'Βιβλιογραφία',
+  'lumen.bookGrouping.bibliographyPages': 'Σελίδες βιβλιογραφίας',
+  'lumen.bookGrouping.previous': 'Προηγούμενο',
+  'lumen.bookGrouping.next': 'Επόμενο',
+  'lumen.bookGrouping.format': 'Μορφή',
+  'lumen.bookGrouping.ebooks': 'Ηλεκτρονικά βιβλία',
+  'lumen.bookGrouping.audiobooks': 'Ηχητικά βιβλία',
+  'lumen.bookGrouping.firstPublished': 'Πρώτη έκδοση',
+  'lumen.bookGrouping.before1970': 'Πριν από το 1970',
+  'lumen.bookGrouping.subject': 'Θέμα',
+  'lumen.bookGrouping.minimumRating': 'Ελάχιστη βαθμολογία',
+  'lumen.bookGrouping.language': 'Γλώσσα',
+  'lumen.bookGrouping.filters': 'Φίλτρα σειράς βιβλίων',
+  'lumen.bookGrouping.any': 'Οποιαδήποτε',
+  'lumen.bookGrouping.clearFilters': 'Εκκαθάριση φίλτρων',
+  'lumen.bookGrouping.booksInSeries': 'Βιβλία αυτής της σειράς',
+  'lumen.bookGrouping.noFilterMatches':
+    'Κανένα βιβλίο δεν ταιριάζει με αυτά τα φίλτρα.',
+  'lumen.bookGrouping.noBooks': 'Δεν βρέθηκαν βιβλία.',
+  'lumen.bookGrouping.bookSeries': 'Σειρά βιβλίων',
+  'lumen.bookGrouping.bookCountOne': '1 βιβλίο',
+  'lumen.bookGrouping.bookCount': '{count} βιβλία',
+  'lumen.patches.title': 'Μεταφράσεις και τροποποιήσεις',
+  'lumen.patches.filteredContext':
+    'Εμφανίζονται έργα για το επιλεγμένο παιχνίδι και την επιλεγμένη κονσόλα.',
+  'lumen.patches.browseAll': 'Περιήγηση σε όλα τα έργα',
+  'lumen.patches.searchTitles': 'Αναζήτηση τίτλων',
+  'lumen.patches.kind': 'Τύπος',
+  'lumen.patches.anyKind': 'Όλοι οι τύποι',
+  'lumen.patches.kind.translation': 'Μεταφράσεις',
+  'lumen.patches.kind.hack': 'Τροποποιήσεις ROM',
+  'lumen.patches.kind.improvement': 'Βελτιώσεις',
+  'lumen.patches.language': 'Γλώσσα',
+  'lumen.patches.anyLanguage': 'Όλες οι γλώσσες',
+  'lumen.patches.completeOnly': 'Μόνο ολοκληρωμένα έργα',
+  'lumen.patches.applyFilters': 'Εφαρμογή φίλτρων',
+  'lumen.patches.catalog': 'κατάλογος ενημερώσεων κώδικα',
+  'lumen.patches.loadingProjects': 'Φόρτωση έργων…',
+  'lumen.patches.catalogUnavailable':
+    'Αυτή η εγκατάσταση του SeerrNG δεν μπόρεσε να φορτώσει τον κατάλογο ενημερώσεων κώδικα του ROMarrNG.',
+  'lumen.patches.noMatches': 'Δεν βρέθηκαν έργα που να ταιριάζουν.',
+  'lumen.patches.invalidCatalogResponse':
+    'Μη έγκυρη απόκριση από τον κατάλογο ενημερώσεων κώδικα.',
+  'lumen.patches.status.complete': 'Ολοκληρωμένο',
+  'lumen.patches.status.partial': 'Μερικώς ολοκληρωμένο',
+  'lumen.patches.status.in-progress': 'Σε εξέλιξη',
+  'lumen.patches.status.abandoned': 'Εγκαταλειμμένο',
+  'lumen.patches.status.unknown': 'Άγνωστος βαθμός ολοκλήρωσης',
+  'lumen.patches.latestVersion': 'Τελευταία έκδοση: {version}',
+  'lumen.patches.chooseVersion': 'Επιλογή έκδοσης',
+  'lumen.patches.openGame': 'Άνοιγμα παιχνιδιού',
+  'lumen.patches.pages': 'Σελίδες καταλόγου ενημερώσεων κώδικα',
+  'lumen.patches.firstPage': 'Πρώτη σελίδα',
+  'lumen.patches.nextPage': 'Επόμενη σελίδα',
+  'lumen.patches.invalidProjectResponse':
+    'Μη έγκυρη απόκριση για το έργο τροποποίησης.',
+  'lumen.patches.waitingApproval': 'Σε αναμονή έγκρισης',
+  'lumen.patches.requested': 'Το αίτημα υποβλήθηκε',
+  'lumen.patches.requestFailed':
+    'Δεν ήταν δυνατή η υποβολή αιτήματος για αυτή την τροποποίηση',
+  'lumen.patches.project': 'Έργο τροποποίησης',
+  'lumen.patches.browse': 'Περιήγηση στις τροποποιήσεις',
+  'lumen.patches.notFound': 'Το έργο τροποποίησης δεν βρέθηκε.',
+  'lumen.patches.loadingProject': 'Φόρτωση έργου τροποποίησης…',
+  'lumen.patches.version': 'Έκδοση τροποποίησης',
+  'lumen.patches.chooseVersionOption': 'Επιλέξτε έκδοση',
+  'lumen.patches.gameType': 'Τύπος παιχνιδιού',
+  'lumen.patches.retroGames': 'Ρετρό παιχνίδια',
+  'lumen.patches.modernGames': 'Σύγχρονα παιχνίδια',
+  'lumen.patches.system': 'Σύστημα',
+  'lumen.patches.chooseSystem': 'Επιλέξτε σύστημα',
+  'lumen.patches.versionRemoved':
+    'Αυτή η έκδοση της τροποποίησης δεν υπάρχει πλέον στη λίστα. Επιλέξτε άλλη έκδοση.',
+  'lumen.patches.baseUnavailable':
+    'Η απαιτούμενη έκδοση του αρχικού παιχνιδιού δεν είναι διαθέσιμη.',
+  'lumen.patches.gameIdentityUnavailable':
+    'Το έργο δεν διαθέτει υποστηριζόμενο αναγνωριστικό παιχνιδιού στον κατάλογο.',
+  'lumen.patches.gameMismatch':
+    'Ο κατάλογος επέστρεψε διαφορετικό αρχικό παιχνίδι.',
+  'lumen.patches.associatedGame': 'συσχετισμένο παιχνίδι',
+  'lumen.patches.noCompatibleSystem':
+    'Δεν βρέθηκε συμβατό σύστημα για αυτόν τον τύπο παιχνιδιού.',
+  'lumen.patches.systemIncompatible':
+    'Η επιλεγμένη κονσόλα δεν είναι συμβατή με αυτή την τροποποίηση. Επιλέξτε συμβατό σύστημα.',
+  'lumen.patches.keepOriginal': 'Διατήρηση πρωτοτύπου',
+  'lumen.patches.requestPatch': 'Αίτημα τροποποίησης',
+  'lumen.patches.requestHistory': 'Ιστορικό αιτημάτων',
+  'lumen.curatedCollection.albums': 'άλμπουμ',
+  'lumen.curatedCollection.series': 'σειρές',
+  'lumen.curatedCollection.blocklistResult':
+    'Στη Λίστα αποκλεισμού προστέθηκαν {added}, ενώ {failed} δεν προστέθηκαν.',
+  'lumen.curatedCollection.blocklistCollection': 'Αποκλεισμός συλλογής',
+  'lumen.curatedCollection.blocklistConfirmTitle':
+    'Να αποκλειστεί αυτή η συλλογή;',
+  'lumen.curatedCollection.blocklistConfirmBody':
+    'Θα αποκλειστούν τα νέα αιτήματα για {count} επιλέξιμα στοιχεία της συλλογής ({noun}).',
+  'lumen.curatedCollection.releaseType': 'Τύπος κυκλοφορίας',
+  'lumen.curatedCollection.genre': 'Είδος',
+  'lumen.curatedCollection.releaseYear': 'Έτος κυκλοφορίας',
+  'lumen.curatedCollection.unknown': 'Άγνωστο',
+  'lumen.curatedCollection.releases': 'Κυκλοφορίες',
+  'lumen.curatedCollection.filters': 'Φίλτρα συλλογής',
+  'lumen.curatedCollection.any': 'Χωρίς περιορισμό',
+  'lumen.curatedCollection.clearFilters': 'Εκκαθάριση φίλτρων',
+  'lumen.curatedCollection.noReleaseMatches':
+    'Καμία κυκλοφορία δεν ταιριάζει με αυτά τα φίλτρα.',
+  'lumen.curatedCollection.noReleases':
+    'Δεν υπάρχουν διαθέσιμες κυκλοφορίες σε αυτή τη συλλογή.',
+  'lumen.curatedCollection.refreshFailed':
+    'Δεν ήταν δυνατή η ανανέωση της διαθεσιμότητας της συλλογής.',
+  'lumen.curatedCollection.discography': 'Δισκογραφία',
+  'lumen.curatedCollection.seriesCollection': 'Συλλογή σειρών',
+  'lumen.curatedCollection.thisCollection': 'αυτή η συλλογή',
+  'lumen.curatedCollection.loading': 'Φόρτωση συλλογής…',
+  'lumen.curatedCollection.releasesLower': 'κυκλοφορίες',
+  'lumen.curatedCollection.memberCount': '{count} {noun}',
+  'lumen.curatedCollection.watchTrailer': 'Προβολή τρέιλερ',
+  'lumen.curatedCollection.backToAlbum': 'Επιστροφή στο άλμπουμ',
+  'lumen.curatedCollection.checkingAvailability': 'Έλεγχος διαθεσιμότητας…',
+  'lumen.curatedCollection.refreshAvailability': 'Ανανέωση διαθεσιμότητας',
+  'lumen.curatedCollection.seriesInCollection': 'Σειρές σε αυτή τη συλλογή',
+  'lumen.curatedCollection.noTitles':
+    'Δεν υπάρχουν διαθέσιμοι τίτλοι σε αυτή τη συλλογή.',
+  'lumen.curatedCollection.notFound': 'Η συλλογή δεν βρέθηκε.',
+  'lumen.collectionServer.add': 'Προσθήκη στον διακομιστή πολυμέσων',
+  'lumen.collectionServer.remove': 'Αφαίρεση από τον διακομιστή πολυμέσων',
+  'lumen.collectionServer.addTitle':
+    'Προσθήκη συλλογής στον διακομιστή πολυμέσων',
+  'lumen.collectionServer.removeTitle':
+    'Αφαίρεση συλλογής από τον διακομιστή πολυμέσων',
+  'lumen.collectionServer.verified':
+    'Επαληθεύτηκαν {verified} από {count} βιβλιοθήκες.',
+  'lumen.collectionServer.verifyFailed':
+    'Δεν ήταν δυνατή η επαλήθευση της αλλαγής στη συλλογή.',
+  'lumen.collectionServer.availableCount': '{count} διαθέσιμα',
+  'lumen.collectionServer.done': 'Τέλος',
+  'lumen.collectionServer.cancel': 'Ακύρωση',
+  'lumen.musicCollectionRequests.submitFailed':
+    'Δεν ήταν δυνατή η υποβολή αιτημάτων μουσικής.',
+  'lumen.musicCollectionRequests.title': 'Αίτημα για κυκλοφορίες',
+  'lumen.musicCollectionRequests.services': 'υπηρεσίες μουσικής',
+  'lumen.musicCollectionRequests.loadingServices':
+    'Φόρτωση υπηρεσιών μουσικής…',
+  'lumen.musicCollectionRequests.noServices':
+    'Δεν έχει ρυθμιστεί καμία υπηρεσία αιτημάτων μουσικής.',
+  'lumen.musicCollectionRequests.result':
+    'Υποβλήθηκαν {requested}, παραλείφθηκαν {skipped}, απέτυχαν {failed}.',
+  'lumen.musicCollectionRequests.quality': 'Ποιότητα',
+  'lumen.musicCollectionRequests.unavailable':
+    'Διαθέσιμο σε αυτή την ποιότητα ή στη λίστα αποκλεισμού',
+  'lumen.musicCollectionRequests.selected': 'Επιλέχθηκαν {count} από {limit}',
+  'lumen.musicCollectionRequests.submit': 'Αίτημα για επιλεγμένες κυκλοφορίες',
+  'lumen.musicCollectionRequests.close': 'Κλείσιμο',
+  'lumen.tvCollectionRequests.sessionChanged': 'Η συνεδρία άλλαξε',
+  'lumen.tvCollectionRequests.requestFailed': 'Το αίτημα απέτυχε',
+  'lumen.tvCollectionRequests.title': 'Αίτημα για σειρές',
+  'lumen.tvCollectionRequests.result':
+    'Υποβλήθηκαν {requested}, απέτυχαν {failed}.',
+  'lumen.tvCollectionRequests.quality': 'Ποιότητα',
+  'lumen.tvCollectionRequests.quota': 'όριο αιτημάτων',
+  'lumen.tvCollectionRequests.loadingQuota': 'Φόρτωση ορίου αιτημάτων…',
+  'lumen.tvCollectionRequests.loadingSeries': 'Φόρτωση σειρών…',
+  'lumen.tvCollectionRequests.noMatches':
+    'Καμία σειρά δεν ταιριάζει με αυτά τα φίλτρα.',
+  'lumen.tvCollectionRequests.clearSelection': 'Εκκαθάριση επιλογής',
+  'lumen.tvCollectionRequests.selectAll': 'Επιλογή όλων',
+  'lumen.tvCollectionRequests.detailsUnavailable':
+    'Τα στοιχεία της σειράς δεν είναι διαθέσιμα',
+  'lumen.tvCollectionRequests.tvdbMatch':
+    'Υποβάλετε ξεχωριστό αίτημα για να επιλέξετε την αντίστοιχη καταχώριση στο TVDB',
+  'lumen.tvCollectionRequests.requestableOne':
+    '{count} σεζόν διαθέσιμη για αίτημα',
+  'lumen.tvCollectionRequests.requestableMany':
+    '{count} σεζόν διαθέσιμες για αίτημα',
+  'lumen.tvCollectionRequests.noneRequestable':
+    'Καμία σεζόν διαθέσιμη για αίτημα',
+  'lumen.tvCollectionRequests.retryDetails': 'Επανάληψη φόρτωσης στοιχείων',
+  'lumen.tvCollectionRequests.selectedOne': '{count} επιλεγμένη σεζόν',
+  'lumen.tvCollectionRequests.selectedMany': '{count} επιλεγμένες σεζόν',
+  'lumen.tvCollectionRequests.quotaExceeded': 'Υπέρβαση ορίου αιτημάτων',
+  'lumen.tvCollectionRequests.requesting': 'Υποβολή αιτήματος…',
+  'lumen.tvCollectionRequests.requestAnyway': 'Υποβολή παρά το όριο ({count})',
+  'lumen.tvCollectionRequests.submit': 'Αίτημα για τις επιλεγμένες σειρές',
+  'lumen.tvCollectionRequests.close': 'Κλείσιμο',
+  'lumen.people.unknown': 'Άγνωστο πρόσωπο',
+  'lumen.people.credits': 'Συμμετοχές',
+  'lumen.people.cast': 'Ηθοποιοί',
+  'lumen.people.crew': 'Συντελεστές',
+  'lumen.people.mediaType': 'Τύπος πολυμέσων',
+  'lumen.people.all': 'Όλα',
+  'lumen.people.movies': 'Ταινίες',
+  'lumen.people.series': 'Σειρές',
+  'lumen.people.sortCredits': 'Ταξινόμηση συμμετοχών',
+  'lumen.people.votes': 'Ψήφοι',
+  'lumen.people.popularity': 'Δημοτικότητα',
+  'lumen.people.releaseDate': 'Ημερομηνία κυκλοφορίας',
+  'lumen.people.rating': 'Βαθμολογία',
+  'lumen.people.title': 'Τίτλος',
+  'lumen.people.zToA': 'Ω–Α',
+  'lumen.people.newest': 'Νεότερες πρώτα',
+  'lumen.people.highToLow': 'Φθίνουσα σειρά',
+  'lumen.people.aToZ': 'Α–Ω',
+  'lumen.people.oldest': 'Παλαιότερες πρώτα',
+  'lumen.people.lowToHigh': 'Αύξουσα σειρά',
+  'lumen.people.noMatchingCredits':
+    'Δεν βρέθηκαν συμμετοχές που να ταιριάζουν.',
+  'lumen.people.submitted': 'Υποβλήθηκαν: {count}',
+  'lumen.people.skipped': 'Παραλείφθηκαν: {count}',
+  'lumen.people.failed': 'Απέτυχαν: {count}',
+  'lumen.people.unconfirmed': 'Χωρίς επιβεβαίωση: {count}',
+  'lumen.people.notSubmitted': 'Δεν υποβλήθηκαν: {count}',
+  'lumen.people.requestAllMovies': 'Αίτημα για όλες τις ταινίες',
+  'lumen.people.requestMoviesBy': 'Αίτημα για ταινίες με συντελεστή: {name}',
+  'lumen.people.requestConfirmation':
+    'Το SeerrNG θα ελέγξει ποιες από τις {count} ταινίες στις οποίες συμμετείχε το πρόσωπο πληρούν τις προϋποθέσεις και θα υποβάλει αιτήματα για αυτές με τις προεπιλεγμένες ρυθμίσεις σας για ταινίες.',
+  'lumen.people.requestAll': 'Αίτημα για όλα',
+  'lumen.people.cancel': 'Ακύρωση',
+  'lumen.people.notFound': 'Το πρόσωπο δεν βρέθηκε.',
+  'lumen.people.people': 'Πρόσωπα',
+  'lumen.people.person': 'Πρόσωπο',
+  'lumen.people.bornIn': 'Τόπος γέννησης: {place}',
+  'lumen.people.personDetails': 'στοιχεία προσώπου',
+  'lumen.people.loadingPerson': 'Φόρτωση στοιχείων προσώπου…',
+  'lumen.people.loadingCredits': 'Φόρτωση συμμετοχών…',
+  'lumen.share.readableImage':
+    'Επιλέξτε ένα αρχείο εικόνας που μπορεί να διαβαστεί.',
+  'lumen.share.imageTooLarge':
+    'Η εικόνα υπερβαίνει το όριο μεταφόρτωσης του διακομιστή.',
+  'lumen.share.foundIsbn': 'Βρέθηκε το ISBN {isbn}.',
+  'lumen.share.foundIsbnTooLong':
+    'Βρέθηκε το ISBN {isbn}. Συντομεύστε το κείμενο για να το προσθέσετε.',
+  'lumen.share.noIsbn': 'Δεν βρέθηκε γραμμωτός κώδικας ISBN στην εικόνα.',
+  'lumen.share.openFailed':
+    'Δεν ήταν δυνατό να ανοίξει το περιεχόμενο που κοινοποιήσατε. Κοινοποιήστε το ξανά ή επικολλήστε το εδώ.',
+  'lumen.share.sharedImageTooLarge':
+    'Η εικόνα που κοινοποιήσατε υπερβαίνει το όριο μεταφόρτωσης.',
+  'lumen.share.imageUnavailable':
+    'Η αναγνώριση εικόνων δεν είναι διαθέσιμη. Μπορείτε ακόμα να χρησιμοποιήσετε το κείμενο που κοινοποιήσατε.',
+  'lumen.share.imageReadFailed':
+    'Δεν ήταν δυνατή η ανάγνωση της εικόνας. Εμφανίζονται αποτελέσματα με βάση το κείμενο.',
+  'lumen.share.readFailed':
+    'Δεν ήταν δυνατή η ανάγνωση του περιεχομένου που κοινοποιήσατε.',
+  'lumen.share.requestFailed':
+    'Δεν ήταν δυνατή η υποβολή αιτήματος για «{title}».',
+  'lumen.share.submittedOne': 'Υποβλήθηκε 1 αίτημα.',
+  'lumen.share.submittedMany': 'Υποβλήθηκαν {count} αιτήματα.',
+  'lumen.share.streamingPolicy': 'Πολιτική αιτημάτων για streaming',
+  'lumen.share.requestAnyway': 'Υποβολή παρ’ όλα αυτά',
+  'lumen.share.cancel': 'Ακύρωση',
+  'lumen.share.title': 'Κοινοποίηση',
+  'lumen.share.recognitionSettings': 'ρυθμίσεις αναγνώρισης',
+  'lumen.share.disabled':
+    'Η αναγνώριση συνδέσμων και λιστών είναι απενεργοποιημένη σε αυτόν τον διακομιστή.',
+  'lumen.share.input': 'Τίτλοι, σύνδεσμοι ή ISBN',
+  'lumen.share.image': 'Εικόνα',
+  'lumen.share.removeImage': 'Αφαίρεση εικόνας',
+  'lumen.share.bookFormat': 'Μορφή βιβλίου',
+  'lumen.share.ebook': 'Ηλεκτρονικό βιβλίο',
+  'lumen.share.audiobook': 'Ηχητικό βιβλίο',
+  'lumen.share.findMatches': 'Εύρεση αντιστοιχιών',
+  'lumen.share.matches': 'Αντιστοιχίες',
+  'lumen.share.noMatches': 'Δεν βρέθηκαν αντιστοιχίες.',
+  'lumen.share.requestSubmitted': 'Το αίτημα υποβλήθηκε',
+  'lumen.share.matchFor': 'Αντιστοιχία για «{input}»',
+  'lumen.share.chooseMatch': 'Επιλέξτε αντιστοιχία',
+  'lumen.share.openTitle': 'Άνοιγμα τίτλου',
+  'lumen.share.seriesSeasons': 'Σεζόν της σειράς',
+  'lumen.share.firstSeason': 'Πρώτη σεζόν',
+  'lumen.share.allSeasons': 'Όλες οι σεζόν',
+  'lumen.share.requestSelected': 'Αίτημα για τα επιλεγμένα ({count})',
+  'lumen.setup.adminGuideOnly':
+    'Μόνο οι διαχειριστές μπορούν να ανοίξουν τον οδηγό ρύθμισης.',
+  'lumen.setup.adminMustFinish':
+    'Η ρύθμιση πρέπει να ολοκληρωθεί από διαχειριστή.',
+  'lumen.setup.allRequestServices': 'Όλες οι υπηρεσίες αιτημάτων',
+  'lumen.setup.checking': 'Έλεγχος…',
+  'lumen.setup.checkingLibraries':
+    'Έλεγχος αποθηκευμένων βιβλιοθηκών πολυμέσων…',
+  'lumen.setup.checkingServices': 'Έλεγχος αποθηκευμένων υπηρεσιών…',
+  'lumen.setup.completionUnconfirmed':
+    'Ο διακομιστής δεν επιβεβαίωσε την ολοκλήρωση της ρύθμισης.',
+  'lumen.setup.configureCategories': 'Ρύθμιση κατηγοριών πολυμέσων',
+  'lumen.setup.configureDownloadClients': 'Ρύθμιση προγραμμάτων λήψης',
+  'lumen.setup.configureProwlarr': 'Ρύθμιση Prowlarr',
+  'lumen.setup.configureRequestServices': 'Ρύθμιση υπηρεσιών αιτημάτων',
+  'lumen.setup.configured': 'Έχει ρυθμιστεί',
+  'lumen.setup.connectSignIn': 'Σύνδεση και είσοδος',
+  'lumen.setup.couldNotContinue': 'Δεν ήταν δυνατή η συνέχιση της ρύθμισης.',
+  'lumen.setup.downloadClients': 'Προγράμματα λήψης',
+  'lumen.setup.email': 'Email',
+  'lumen.setup.enabledCount': 'Ενεργά: {count}',
+  'lumen.setup.enabledLibraries': 'Ενεργές βιβλιοθήκες πολυμέσων',
+  'lumen.setup.finishSetup': 'Ολοκλήρωση ρύθμισης',
+  'lumen.setup.hostname': 'Όνομα κεντρικού υπολογιστή',
+  'lumen.setup.libraryRequired':
+    'Ενεργοποιήστε τουλάχιστον μία βιβλιοθήκη πολυμέσων πριν ολοκληρώσετε τη ρύθμιση.',
+  'lumen.setup.loadingServices': 'Φόρτωση υπηρεσιών…',
+  'lumen.setup.mediaServer': 'Διακομιστής πολυμέσων',
+  'lumen.setup.musicGroup': 'Μουσική',
+  'lumen.setup.nextStep': 'Επόμενο βήμα',
+  'lumen.setup.noServices': 'Δεν έχει ρυθμιστεί καμία υπηρεσία.',
+  'lumen.setup.notConfigured': 'Δεν έχει ρυθμιστεί',
+  'lumen.setup.optionalServices':
+    'Οι υπηρεσίες αιτημάτων, οι εφαρμογές λήψης και το Prowlarr είναι προαιρετικά.',
+  'lumen.setup.otherGroup': 'Αθλητικά και ενηλίκων',
+  'lumen.setup.password': 'Κωδικός πρόσβασης',
+  'lumen.setup.port': 'Θύρα',
+  'lumen.setup.previousStep': 'Προηγούμενο βήμα',
+  'lumen.setup.prowlarr': 'Prowlarr',
+  'lumen.setup.readingGroup': 'Βιβλία, ηχητικά βιβλία, κόμικς και περιοδικά',
+  'lumen.setup.recommendedFirst':
+    'Οι υπηρεσίες για τις ενεργές κατηγορίες σας εμφανίζονται πρώτες.',
+  'lumen.setup.returnToAdmin': 'Επιστροφή στη διαχείριση',
+  'lumen.setup.reviewRequestServices': 'Έλεγχος υπηρεσιών αιτημάτων',
+  'lumen.setup.reviewSetup': 'Έλεγχος ρυθμίσεων',
+  'lumen.setup.saveOrDiscardDownloads':
+    'Αποθηκεύστε ή απορρίψτε τις αλλαγές στις εφαρμογές λήψης πριν συνεχίσετε τη ρύθμιση.',
+  'lumen.setup.savedDownloadClients': 'αποθηκευμένες εφαρμογές λήψης',
+  'lumen.setup.savedLibraries': 'αποθηκευμένες βιβλιοθήκες πολυμέσων',
+  'lumen.setup.savedProwlarr': 'αποθηκευμένες ρυθμίσεις Prowlarr',
+  'lumen.setup.savedServiceSettings': 'αποθηκευμένες ρυθμίσεις {service}',
+  'lumen.setup.serviceGroup': 'Ομάδα υπηρεσιών',
+  'lumen.setup.setUpSeerrNG': 'Ρύθμιση SeerrNG',
+  'lumen.setup.setupGuide': 'Οδηγός ρύθμισης',
+  'lumen.setup.setupSteps': 'Βήματα ρύθμισης',
+  'lumen.setup.showAllOptions': 'Εμφάνιση όλων των επιλογών ρύθμισης',
+  'lumen.setup.signInPlex': 'Σύνδεση μέσω Plex',
+  'lumen.setup.startGuided': 'Έναρξη καθοδηγούμενης ρύθμισης',
+  'lumen.setup.step.categories': 'Κατηγορίες πολυμέσων',
+  'lumen.setup.step.downloads': 'Εφαρμογές λήψης',
+  'lumen.setup.step.indexer': 'Prowlarr',
+  'lumen.setup.step.libraries': 'Βιβλιοθήκες διακομιστή πολυμέσων',
+  'lumen.setup.step.review': 'Έλεγχος',
+  'lumen.setup.step.services': 'Υπηρεσίες αιτημάτων',
+  'lumen.setup.unavailable': 'Μη διαθέσιμο',
+  'lumen.setup.urlBase': 'Βάση URL',
+  'lumen.setup.useHttps': 'Χρήση HTTPS',
+  'lumen.setup.username': 'Όνομα χρήστη',
+  'lumen.setup.videoGroup': 'Ταινίες και σειρές',
+  'lumen.account.themePreset': 'Ενσωματωμένο πρότυπο θέματος',
+  'lumen.account.themePresetPlaceholder': 'Επιλέξτε πρότυπο',
+  'lumen.account.themePresetHelp':
+    'Όταν εφαρμόζετε ένα πρότυπο, αυτό αποθηκεύεται στον λογαριασμό σας. Οι υπάρχουσες προσαρμογές διατηρούνται και εξακολουθούν να έχουν προτεραιότητα.',
+  'lumen.account.applyThemePreset': 'Εφαρμογή προτύπου θέματος',
+  'lumen.account.resetThemeOverrides': 'Επαναφορά προσαρμογών θέματος',
+  'lumen.account.themeOverridesReset':
+    'Οι προσαρμογές του θέματος καταργήθηκαν.',
+  'lumen.account.external.title': 'Εξωτερικές λίστες αιτημάτων',
+  'lumen.account.external.description':
+    'Συνδέστε μια δημόσια λίστα παρακολούθησης του IMDb, το ράφι «Προς ανάγνωση» του Goodreads ή το ράφι «Θέλω να διαβάσω» του Hardcover. Κάθε μέρα γίνεται έλεγχος για νέους τίτλους και υποβάλλονται αιτήματα σύμφωνα με τα δικαιώματά σας και τις ρυθμίσεις έγκρισης. Αν δεν είναι διαθέσιμος ο συγχρονισμός μέσω του διακομιστή, μπορείτε να εισαγάγετε αρχεία CSV που έχετε εξαγάγει από το IMDb.',
+  'lumen.account.external.url': 'URL δημόσιας λίστας',
+  'lumen.account.external.add': 'Προσθήκη λίστας',
+  'lumen.account.external.token': 'Διακριτικό API του Hardcover',
+  'lumen.account.external.connect': 'Σύνδεση με το Hardcover',
+  'lumen.account.external.empty': 'Δεν έχετε συνδέσει εξωτερικές λίστες.',
+  'lumen.account.external.error':
+    'Δεν ήταν δυνατή η ενημέρωση της εξωτερικής λίστας. Δοκιμάστε ξανά.',
+  'lumen.account.external.added': 'Η εξωτερική λίστα προστέθηκε.',
+  'lumen.account.external.connected':
+    'Το Hardcover συνδέθηκε. Βιβλία που βρέθηκαν στο ράφι σας: {count}.',
+  'lumen.account.external.removed': 'Η εξωτερική λίστα αφαιρέθηκε.',
+  'lumen.account.external.summary':
+    'Ο συγχρονισμός ολοκληρώθηκε: {requested} νέα αιτήματα, {already} τίτλοι με υπάρχον αίτημα, {unmatched} τίτλοι δεν βρέθηκαν, {failed} αποτυχίες.',
+  'lumen.account.external.tooLarge':
+    'Το αρχείο εξαγωγής από το IMDb δεν πρέπει να υπερβαίνει τα 5 MB.',
+  'lumen.account.external.import': 'Εισαγωγή CSV από το IMDb',
+  'lumen.account.external.sync': 'Συγχρονισμός τώρα',
+  'lumen.account.external.remove': 'Αφαίρεση',
+  'lumen.account.external.never': 'Δεν έχει συγχρονιστεί ακόμη',
+  'lumen.account.external.imdb': 'Λίστα παρακολούθησης IMDb',
+  'lumen.account.external.csv': 'Λίστα παρακολούθησης IMDb (εισαγωγή CSV)',
+  'lumen.account.external.goodreads': 'Ράφι «Προς ανάγνωση» του Goodreads',
+  'lumen.account.external.hardcover': 'Ράφι «Θέλω να διαβάσω» του Hardcover',
+  'lumen.account.bookSections.title':
+    'Ενότητες βιβλίων και ηχητικών βιβλίων στην αρχική',
+  'lumen.account.bookSections.description':
+    'Επιλέξτε ποιες σειρές βιβλίων και ηχητικών βιβλίων θα εμφανίζονται στη σελίδα «Ανακαλύψτε», αποκρύψτε όσες θέλετε και αλλάξτε τη σειρά τους.',
+  'lumen.account.bookSections.add': 'Προσθήκη ενότητας',
+  'lumen.account.bookSections.choose': 'Επιλέξτε ενότητα',
+  'lumen.account.bookSections.enabled': 'Εμφάνιση στην αρχική',
+  'lumen.account.bookSections.up': 'Μετακίνηση πάνω',
+  'lumen.account.bookSections.down': 'Μετακίνηση κάτω',
+  'lumen.account.bookSections.empty':
+    'Δεν έχετε επιλέξει ενότητες. Προσθέστε μία για να εμφανίζονται βιβλία στη σελίδα «Ανακαλύψτε».',
+  'lumen.account.bookSections.save': 'Αποθήκευση ενοτήτων',
+  'lumen.account.bookSections.saved':
+    'Οι ενότητες βιβλίων της αρχικής σελίδας αποθηκεύτηκαν.',
+  'lumen.account.bookSections.loadFailure':
+    'Δεν ήταν δυνατή η φόρτωση των ενοτήτων βιβλίων της αρχικής σελίδας.',
+  'lumen.account.bookSections.saveFailure':
+    'Δεν ήταν δυνατή η αποθήκευση των ενοτήτων βιβλίων της αρχικής σελίδας.',
+  'lumen.account.bookSections.mismatch':
+    'Οι αποθηκευμένες ενότητες δεν αντιστοιχούν στις επιλογές σας. Ελέγξτε τις τρέχουσες ρυθμίσεις.',
+  'lumen.account.bookSections.option.popular:ebook': 'Δημοφιλή βιβλία',
+  'lumen.account.bookSections.option.new:ebook': 'Νέα βιβλία',
+  'lumen.account.bookSections.option.popular:audiobook':
+    'Δημοφιλή ηχητικά βιβλία',
+  'lumen.account.bookSections.option.new:audiobook': 'Νέα ηχητικά βιβλία',
+  'lumen.account.bookSections.option.subject:fantasy:ebook': 'Βιβλία φαντασίας',
+  'lumen.account.bookSections.option.subject:mystery:ebook': 'Βιβλία μυστηρίου',
+  'lumen.account.bookSections.option.subject:romance:ebook':
+    'Αισθηματικά βιβλία',
+  'lumen.account.bookSections.option.subject:science_fiction:ebook':
+    'Βιβλία επιστημονικής φαντασίας',
+  'lumen.account.bookSections.option.subject:history:ebook': 'Βιβλία ιστορίας',
+  'lumen.account.bookSections.option.subject:biography:ebook': 'Βιογραφίες',
+  'lumen.account.bookSections.option.subject:fantasy:audiobook':
+    'Ηχητικά βιβλία φαντασίας',
+  'lumen.account.bookSections.option.subject:mystery:audiobook':
+    'Ηχητικά βιβλία μυστηρίου',
+  'lumen.account.bookSections.option.subject:romance:audiobook':
+    'Αισθηματικά ηχητικά βιβλία',
+  'lumen.account.bookSections.option.subject:science_fiction:audiobook':
+    'Ηχητικά βιβλία επιστημονικής φαντασίας',
+  'lumen.account.bookSections.option.subject:history:audiobook':
+    'Ηχητικά βιβλία ιστορίας',
+  'lumen.account.bookSections.option.subject:biography:audiobook':
+    'Ηχητικές βιογραφίες',
+  'lumen.discover.audiobookRequested': 'Υποβλήθηκε αίτημα για «{title}».',
+  'lumen.discover.audiobookRequestFailed':
+    'Δεν ήταν δυνατή η υποβολή του αιτήματος για το ηχητικό βιβλίο.',
+  'lumen.discover.audiobookLoadFailed':
+    'Δεν ήταν δυνατή η φόρτωση αυτής της ενότητας ηχητικών βιβλίων.',
+  'lumen.discover.requesting': 'Υποβολή αιτήματος…',
+  'lumen.discover.requested': 'Το αίτημα υποβλήθηκε',
+  'lumen.discover.request': 'Αίτημα',
+  'lumen.discover.bookSectionsFailed':
+    'Δεν ήταν δυνατή η φόρτωση των προσωπικών βιβλιοθηκών.',
+  'lumen.tunerr.saveFailed':
+    'Δεν ήταν δυνατή η αποθήκευση των ρυθμίσεων του Tunerr.',
+  'lumen.software.saveFailed':
+    'Δεν ήταν δυνατή η αποθήκευση των ρυθμίσεων απόκτησης λογισμικού.',
+  'lumen.automaticBlocklist.what': 'ρυθμίσεις αυτόματης λίστας αποκλεισμού',
+  'lumen.automaticBlocklist.keywordIds':
+    'Αναγνωριστικά αποκλεισμένων λέξεων-κλειδιών TMDB',
+  'lumen.automaticBlocklist.find': 'Εύρεση λέξεων-κλειδιών',
+  'lumen.automaticBlocklist.limit':
+    'Όριο σελίδων ανά ετικέτα ή είδος στη λίστα αποκλεισμού',
+  'lumen.automaticBlocklist.limitHelp':
+    'Εισαγάγετε έναν ακέραιο αριθμό από 0 έως 250.',
+  'lumen.automaticBlocklist.genreWhat': 'είδη',
+  'lumen.music.requestQuotaReached':
+    'Έχετε φτάσει στο όριο αιτημάτων μουσικής.',
+  'lumen.music.requestsRemaining':
+    'Απομένουν {remaining} από τα {limit} αιτήματα μουσικής.',
+  'lumen.issues.field.releaseDate': 'Ημερομηνία κυκλοφορίας',
+  'lumen.issues.field.runtime': 'Διάρκεια',
+  'lumen.issues.field.createdBy': 'Δημιουργήθηκε από',
+  'lumen.issues.field.createdDate': 'Ημερομηνία δημιουργίας',
+  'lumen.issues.field.description': 'Περιγραφή',
+  'lumen.issues.field.type': 'Τύπος',
+  'lumen.issues.field.affectedSeasons': 'Σεζόν που επηρεάζονται',
+  'lumen.issues.field.status': 'Κατάσταση',
+  'lumen.issues.field.details': 'Λεπτομέρειες',
+  'lumen.issues.unavailable': 'Μη διαθέσιμο',
+  'lumen.issues.viewDiscussion': 'Προβολή συζήτησης',
+  'lumen.issues.field.firstPublished': 'Πρώτη δημοσίευση',
+  'lumen.issues.field.latestIssue': 'Τελευταίο τεύχος',
+  'lumen.issues.field.pages': 'Σελίδες',
+  'lumen.issues.field.issues': 'Προβλήματα',
+  'lumen.issues.mediaUnavailable':
+    'Οι πληροφορίες πολυμέσων δεν είναι διαθέσιμες',
+  'lumen.availabilitySubscription.subscribe':
+    'Ειδοποιήστε με όταν είναι διαθέσιμο',
+  'lumen.availabilitySubscription.unsubscribe':
+    'Διακοπή ειδοποιήσεων διαθεσιμότητας',
+  'lumen.availabilitySubscription.subscribed':
+    'Θα ειδοποιηθείτε όταν ο τίτλος γίνει διαθέσιμος.',
+  'lumen.availabilitySubscription.unsubscribed':
+    'Οι ειδοποιήσεις διαθεσιμότητας είναι απενεργοποιημένες.',
+  'lumen.availabilitySubscription.requestEnded':
+    'Δεν υπάρχει πλέον ενεργό αίτημα από άλλον χρήστη για αυτόν τον τίτλο.',
+  'lumen.availabilitySubscription.updateFailed':
+    'Δεν ήταν δυνατή η ενημέρωση των ειδοποιήσεων διαθεσιμότητας. Δοκιμάστε ξανά.',
+  'lumen.mediaServerCollections.title': 'Συλλογές στο {server}',
+  'lumen.mediaServerCollections.add': 'Προσθήκη στη συλλογή {name}',
+  'lumen.mediaServerCollections.remove': 'Αφαίρεση από τη συλλογή {name}',
+  'lumen.mediaServerCollections.added': 'Προστέθηκε στη συλλογή {name}',
+  'lumen.mediaServerCollections.removed': 'Αφαιρέθηκε από τη συλλογή {name}',
+  'lumen.mediaServerCollections.updateFailed':
+    'Δεν ήταν δυνατή η επιβεβαίωση της αλλαγής στη συλλογή. Επαναφορτώστε και δοκιμάστε ξανά.',
+  'lumen.mediaServerCollections.link':
+    'Συνδέστε πρώτα τον λογαριασμό σας στο {server}.',
+  'lumen.mediaServerCollections.permission':
+    'Ο λογαριασμός σας στο {server} δεν έχει δικαίωμα διαχείρισης συλλογών.',
+  'lumen.mediaServerCollections.missing':
+    'Η σειρά δεν βρίσκεται στη βιβλιοθήκη του {server} στην οποία έχετε πρόσβαση.',
+  'lumen.mediaServerCollections.limit':
+    'Η λίστα συλλογών του {server} είναι πολύ μεγάλη για να εμφανιστεί με ασφάλεια.',
+  'lumen.mediaServerCollections.unavailable':
+    'Οι συλλογές δεν είναι διαθέσιμες για αυτόν τον διακομιστή.',
+  'lumen.mediaServerCollections.empty':
+    'Δημιουργήστε πρώτα μια συλλογή στο {server}.',
+  'lumen.mediaServerCollections.loading': 'Φόρτωση συλλογών…',
+  'lumen.mediaServerCollections.loadFailed':
+    'Δεν ήταν δυνατή η φόρτωση ή η επιβεβαίωση των συλλογών.',
+  'lumen.mediaServerCollections.retry': 'Επαναφόρτωση συλλογών',
+  'lumen.tv.episodeQueue.off': 'Ουρά επεισοδίων: ανενεργή',
+  'lumen.tv.episodeQueue.one': 'Ουρά επεισοδίων: 1 επεισόδιο',
+  'lumen.tv.episodeQueue.many': 'Ουρά επεισοδίων: {count} επεισόδια',
+  'lumen.videoPlayback.open': 'Επιλογές αναπαραγωγής',
+  'lumen.videoPlayback.title': 'Αναπαραγωγή ταινίας',
+  'lumen.videoPlayback.quality4k': 'Ποιότητα αναπαραγωγής: 4K',
+  'lumen.videoPlayback.qualityHd': 'Ποιότητα αναπαραγωγής: HD',
+  'lumen.videoPlayback.catalog': 'Ταινία διαθέσιμη για αναπαραγωγή',
+  'lumen.videoPlayback.catalogFailure':
+    'Δεν ήταν δυνατή η φόρτωση του στοιχείου προς αναπαραγωγή',
+  'lumen.videoPlayback.devices': 'Συσκευές αναπαραγωγής',
+  'lumen.videoPlayback.devicesFailure':
+    'Δεν ήταν δυνατή η φόρτωση των συσκευών αναπαραγωγής',
+  'lumen.videoPlayback.retry': 'Δοκιμή ξανά',
+  'lumen.videoPlayback.unavailable':
+    'Δεν υπάρχει διαθέσιμη ταινία για αναπαραγωγή σε αυτή την ποιότητα.',
+  'lumen.videoPlayback.loadingDevices': 'Φόρτωση συσκευών αναπαραγωγής…',
+  'lumen.videoPlayback.device': 'Συσκευή',
+  'lumen.videoPlayback.chooseDevice': 'Επιλέξτε…',
+  'lumen.videoPlayback.starting': 'Έναρξη…',
+  'lumen.videoPlayback.playOnDevice': 'Αναπαραγωγή σε συσκευή',
+  'lumen.videoPlayback.noDevices':
+    'Δεν υπάρχουν διαθέσιμες συσκευές αναπαραγωγής που να είναι ενεργές και εξουσιοδοτημένες.',
+  'lumen.videoPlayback.deviceFailure':
+    'Δεν ήταν δυνατή η έναρξη της αναπαραγωγής. Ελέγξτε την επιλεγμένη συσκευή.',
+  'lumen.videoPlayback.playlistFailure':
+    'Δεν ήταν δυνατή η δημιουργία λίστας αναπαραγωγής.',
+  'lumen.videoPlayback.started': 'Η αναπαραγωγή ξεκίνησε στη συσκευή {device}.',
+  'lumen.videoPlayback.playlistWarning':
+    'Η δημιουργία λίστας αναπαραγωγής αντικαθιστά τη λίστα «Τρέχουσα επιλογή» του διακομιστή πολυμέσων.',
+  'lumen.videoPlayback.creating': 'Δημιουργία…',
+  'lumen.videoPlayback.createPlaylist': 'Δημιουργία λίστας αναπαραγωγής',
+  'lumen.videoPlayback.openPlaylist': 'Άνοιγμα στον διακομιστή πολυμέσων',
+  'lumen.videoPlayback.close': 'Κλείσιμο',
+  'lumen.videoPlayback.invalidDevices':
+    'Δεν ήταν δυνατή η επαλήθευση των συσκευών αναπαραγωγής.',
+  'lumen.videoPlayback.seriesTitle': 'Αναπαραγωγή σειράς',
+  'lumen.videoPlayback.catalogSeries': 'Επεισόδια διαθέσιμα για αναπαραγωγή',
+  'lumen.videoPlayback.invalidCatalog':
+    'Δεν ήταν δυνατή η επαλήθευση των στοιχείων προς αναπαραγωγή.',
+  'lumen.videoPlayback.episodes': 'Επεισόδια',
+  'lumen.videoPlayback.episodesUnavailable':
+    'Δεν υπάρχουν διαθέσιμα επεισόδια για αναπαραγωγή σε αυτή την ποιότητα.',
+  'lumen.videoPlayback.selectEpisode':
+    'Επιλέξτε τουλάχιστον ένα επεισόδιο που μπορεί να αναπαραχθεί.',
+  'lumen.videoPlayback.selectSeason':
+    'Επιλογή όλων των επεισοδίων από τη σεζόν {season}',
+  'lumen.issues.openIssues': 'Ανοιχτά προβλήματα',
+  'lumen.tvAvailability.title': 'Διαθεσιμότητα επεισοδίων',
+  'lumen.tvAvailability.seasonLabel': 'Σεζόν για έλεγχο διαθεσιμότητας',
+  'lumen.tvAvailability.what': 'διαθεσιμότητα επεισοδίων',
+  'lumen.tvAvailability.loadFailure':
+    'Δεν ήταν δυνατή η φόρτωση των στοιχείων διαθεσιμότητας των επεισοδίων',
+  'lumen.tvAvailability.retry': 'Δοκιμάστε ξανά',
+  'lumen.tvAvailability.loading': 'Φόρτωση επεισοδίων…',
+  'lumen.tvAvailability.empty': 'Δεν βρέθηκαν επεισόδια.',
+  'lumen.tvAvailability.noVisibleFile': 'Δεν αναφέρεται ορατό αρχείο',
+  'lumen.tvAvailability.noFile': 'Δεν αναφέρεται αρχείο',
+  'lumen.tvAvailability.sourceHd': '{source} HD',
+  'lumen.tvAvailability.source4k': '{source} 4K',
+  'lumen.tvAvailability.sharedHd': 'Κοινόχρηστο HD',
+  'lumen.tvAvailability.shared4k': 'Κοινόχρηστο 4K',
+  'lumen.quickRequest.chooseDestination': 'Επιλέξτε προορισμό',
+  'lumen.quickRequest.chooseQuality': 'Επιλέξτε ποιότητα',
+  'lumen.quickRequest.entireSeries': 'Ολόκληρη η σειρά',
+  'lumen.quickRequest.quotaApproval':
+    'Αυτό το αίτημα υπερβαίνει το όριό σας. Μπορείτε να ζητήσετε έγκριση από έναν διαχειριστή αιτημάτων.',
+  'lumen.quickRequest.requestAnyway': 'Υποβολή αιτήματος παρ’ όλα αυτά',
+  'lumen.quickRequest.requestApprovalAnyway': 'Αίτημα έγκρισης παρ’ όλα αυτά',
+  'lumen.quickRequest.title': 'Αίτημα για «{title}»',
+  'lumen.gameContent.title': 'Περιεχόμενο παιχνιδιού',
+  'lumen.gameContent.contentToRequest': 'Περιεχόμενο για αίτημα',
+  'lumen.gameContent.baseGame': 'Βασικό παιχνίδι',
+  'lumen.gameContent.selectedAddons': 'Επιλεγμένα πρόσθετα',
+  'lumen.gameContent.completeEdition': 'Πλήρης έκδοση',
+  'lumen.gameContent.inLibrary': 'Στη βιβλιοθήκη',
+  'lumen.gameContent.storyContent': 'Περιεχόμενο ιστορίας',
+  'lumen.gameContent.nonStoryContent': 'Περιεχόμενο εκτός ιστορίας',
+  'lumen.gameContent.contentTypeUnknown': 'Άγνωστος τύπος περιεχομένου',
+  'lumen.gameContent.itemsMissing':
+    'Λείπουν {count} στοιχεία από τη βιβλιοθήκη σας',
+  'lumen.gameContent.itemMissing': 'Λείπει 1 στοιχείο από τη βιβλιοθήκη σας.',
+  'lumen.gameContent.loading': 'Έλεγχος εκδόσεων…',
+  'lumen.gameContent.editionContentsUnknown':
+    'Το περιεχόμενο της έκδοσης δεν είναι γνωστό.',
+  'lumen.gameContent.baseOwned': 'Έχετε ήδη το βασικό παιχνίδι.',
+  'lumen.gameContent.baseNotOwned':
+    'Το βασικό παιχνίδι δεν είναι ακόμη στη βιβλιοθήκη σας.',
+  'lumen.gameContent.requestSummary': 'Τι περιλαμβάνει το αίτημα',
+  'lumen.gameContent.summaryBase': 'Ζητήστε το βασικό παιχνίδι.',
+  'lumen.gameContent.summaryAddons':
+    'Ζητήστε το βασικό παιχνίδι αν δεν το έχετε ήδη, καθώς και τα εξής: {titles}.',
+  'lumen.gameContent.summaryChooseAddons':
+    'Επιλέξτε τουλάχιστον ένα πρόσθετο ή επιλέξτε το βασικό παιχνίδι.',
+  'lumen.gameContent.summaryEdition':
+    'Ζητήστε το {title} και το περιεχόμενό του που λείπει από τη βιβλιοθήκη σας.',
+  'lumen.cards.preferenceDescription':
+    'Εμφανίστε τους τίτλους κάτω από τις αφίσες για ταινίες, σειρές, μουσική και βιβλία. Στις ρυθμίσεις λογαριασμού υπάρχει ξεχωριστή επιλογή για κάθε τύπο.',
+  'lumen.requestEdit.title': 'Αλλαγή αιτήματος για {title}',
+  'lumen.requestEdit.askedBy': 'Αίτημα από: {name}',
+  'lumen.requestEdit.seasons': 'Σεζόν',
+  'lumen.requestEdit.requestedEpisodes': '{count} επεισόδια στο αίτημα',
+  'lumen.requestEdit.episodeCount': '{count} επεισόδια',
+  'lumen.requestEdit.approve': 'Έγκριση',
+  'lumen.requestEdit.save': 'Αποθήκευση',
+  'lumen.requestEdit.saveAndRetry': 'Αποθήκευση και νέα προσπάθεια',
+  'lumen.requestEdit.approved': 'Το αίτημα εγκρίθηκε',
+  'lumen.requestEdit.changedAndSent':
+    'Το αίτημα τροποποιήθηκε και υποβλήθηκε ξανά',
+  'lumen.requestEdit.changed': 'Το αίτημα τροποποιήθηκε',
+  'lumen.requestEdit.couldNotChange': 'Δεν ήταν δυνατή η αλλαγή του αιτήματος',
+  'lumen.liveTv.airings': 'Μεταδόσεις σε ζωντανή τηλεόραση',
+  'lumen.liveTv.checkingGuide': 'Έλεγχος τηλεοπτικού οδηγού…',
+  'lumen.liveTv.unavailable': 'Η ζωντανή τηλεόραση δεν είναι διαθέσιμη.',
+  'lumen.liveTv.guideNotReady':
+    'Ο οδηγός ζωντανής τηλεόρασης δεν είναι ακόμη έτοιμος.',
+  'lumen.liveTv.checkAgain': 'Νέος έλεγχος',
+  'lumen.liveTv.noAirings':
+    'Δεν υπάρχουν προγραμματισμένες μεταδόσεις για αυτόν τον τίτλο.',
+  'lumen.liveTv.viewOnly':
+    'Μπορείτε να δείτε τις μεταδόσεις, αλλά ο λογαριασμός σας δεν επιτρέπει αιτήματα εγγραφής.',
+  'lumen.liveTv.seriesSubmitted': 'Το αίτημα εγγραφής της σειράς υποβλήθηκε',
+  'lumen.liveTv.recordSeries': 'Εγγραφή σειράς',
+  'lumen.liveTv.seasonEpisode': 'Σεζόν {season}, επεισόδιο {episode}',
+  'lumen.liveTv.requestSubmitted': 'Το αίτημα υποβλήθηκε',
+  'lumen.liveTv.recordAiring': 'Εγγραφή μετάδοσης',
+  'lumen.liveTv.viewRecordings': 'Προβολή εγγραφών',
+  'lumen.liveTv.findAirings': 'Εύρεση τηλεοπτικών μεταδόσεων',
+  'lumen.liveTv.recordingPending': 'Το αίτημα εγγραφής υποβλήθηκε για έγκριση.',
+  'lumen.liveTv.recordingScheduled': 'Η εγγραφή προγραμματίστηκε.',
+  'lumen.liveTv.recordingFailed':
+    'Δεν ήταν δυνατή η υποβολή αιτήματος εγγραφής.',
+  'lumen.continuation.title': 'Συνέχεια σε μάνγκα και μυθιστορήματα',
+  'lumen.continuation.hideSources': 'Απόκρυψη πηγών',
+  'lumen.continuation.findSources': 'Εύρεση πηγών',
+  'lumen.continuation.season': 'Σεζόν',
+  'lumen.continuation.seasonLabel': 'Σεζόν για αναζήτηση συνέχειας',
+  'lumen.continuation.thisEntry': 'Αυτή η καταχώριση άνιμε',
+  'lumen.continuation.seasonNumber': 'Σεζόν {number}',
+  'lumen.continuation.sourceMaterial': 'πρωτότυπο έργο',
+  'lumen.continuation.searching': 'Αναζήτηση πρωτότυπου έργου…',
+  'lumen.continuation.noSource':
+    'Δεν βρέθηκε πρωτότυπο έργο για αυτή τη σεζόν.',
+  'lumen.continuation.ordered':
+    'Η αντιστοίχιση των σεζόν βασίζεται στη σειρά κυκλοφορίας τους.',
+  'lumen.continuation.novel': 'Μυθιστόρημα',
+  'lumen.continuation.manga': 'Μάνγκα',
+  'lumen.continuation.confidence': 'Βεβαιότητα: {confidence}',
+  'lumen.continuation.confidence.high': 'υψηλή',
+  'lumen.continuation.confidence.moderate': 'μέτρια',
+  'lumen.continuation.confidence.low': 'χαμηλή',
+  'lumen.continuation.seasonEndsAt':
+    'Η σεζόν τελειώνει στο εξής σημείο: {position}.',
+  'lumen.continuation.seasonEndUnknown':
+    'Δεν είναι γνωστό σε ποιο σημείο τελειώνει η σεζόν.',
+  'lumen.continuation.estimated': 'Εκτιμώμενο σημείο συνέχειας',
+  'lumen.continuation.continueAt': 'Συνέχεια από',
+  'lumen.continuation.estimateHint':
+    'Η εκτίμηση βασίζεται στο σημείο όπου τελειώνει η σεζόν. Ο κατάλογος δεν αναφέρει από πού ξεκινά η συνέχεια.',
+  'lumen.continuation.volumeUnconfirmed':
+    'Δεν έχει επιβεβαιωθεί σε ποιον τόμο βρίσκεται η συνέχεια.',
+  'lumen.continuation.translationPending': 'Εκκρεμεί μετάφραση',
+  'lumen.continuation.available': 'Διαθέσιμο',
+  'lumen.continuation.inLanguage': 'στη γλώσσα {language}',
+  'lumen.continuation.evidence': 'Στοιχεία αντιστοίχισης',
+  'lumen.continuation.searchFor': 'Αναζήτηση για {title}',
+  'lumen.continuation.volume': 'Τόμος {number}',
+  'lumen.continuation.chapter': 'Κεφάλαιο {number}',
+  'lumen.continuation.target.start': 'Ξεκινήστε από την αρχή',
+  'lumen.continuation.target.continuation': 'Άνοιγμα επόμενου τόμου',
+  'lumen.continuation.target.series': 'Άνοιγμα πηγής',
+  'lumen.managedPermissions.adminWarning':
+    'Οι διαχειριστές έχουν όλα τα δικαιώματα.',
+  'lumen.managedPermissions.ageGate': 'Ηλικιακός περιορισμός',
+  'lumen.managedPermissions.ageGate.default': 'Προεπιλογή διακομιστή',
+  'lumen.managedPermissions.ageGate.restricted': 'Με περιορισμό',
+  'lumen.managedPermissions.ageGate.unrestricted': 'Χωρίς περιορισμό',
+  'lumen.managedPermissions.confirmBody': 'Τα νέα δικαιώματα ισχύουν αμέσως.',
+  'lumen.managedPermissions.confirmTitle':
+    'Να αποθηκευτούν τα δικαιώματα για τον λογαριασμό {name};',
+  'lumen.managedPermissions.delegationWarning':
+    'Αυτός ο λογαριασμός έχει δικαιώματα πέρα από όσα σας έχουν εκχωρηθεί.',
+  'lumen.managedPermissions.destinationsLabel': 'Προορισμοί αιτημάτων',
+  'lumen.managedPermissions.goBack': 'Επιστροφή',
+  'lumen.managedPermissions.groupLabel': 'Ρητά ορισμένα δικαιώματα',
+  'lumen.managedPermissions.loadFailure':
+    'Δεν ήταν δυνατή η φόρτωση των δικαιωμάτων',
+  'lumen.managedPermissions.loading': 'Φόρτωση δικαιωμάτων…',
+  'lumen.managedPermissions.radarrLoadFailure':
+    'Δεν ήταν δυνατή η φόρτωση των προορισμών Radarr',
+  'lumen.managedPermissions.retry': 'Δοκιμάστε ξανά',
+  'lumen.managedPermissions.save': 'Αποθήκευση δικαιωμάτων',
+  'lumen.managedPermissions.saveFailure':
+    'Δεν ήταν δυνατή η αποθήκευση των δικαιωμάτων.',
+  'lumen.managedPermissions.saved': 'Τα δικαιώματα αποθηκεύτηκαν.',
+  'lumen.managedPermissions.sonarrLoadFailure':
+    'Δεν ήταν δυνατή η φόρτωση των προορισμών Sonarr',
+  'lumen.managedPermissions.title': 'Ρητά ορισμένα δικαιώματα',
+  'lumen.permissions.group.4k': '4K',
+  'lumen.permissions.group.administration': 'Διαχείριση',
+  'lumen.permissions.group.auto-approve': 'Αυτόματη έγκριση',
+  'lumen.permissions.group.auto-request-from-watchlists':
+    'Αυτόματα αιτήματα από λίστες παρακολούθησης',
+  'lumen.permissions.group.issues-and-visibility': 'Προβλήματα και ορατότητα',
+  'lumen.permissions.group.other': 'Άλλα',
+  'lumen.permissions.group.requests': 'Αιτήματα',
+  'lumen.accessibility.chooseEdition': 'Επιλογή έκδοσης',
+  'lumen.accessibility.chooseSeasons': 'Επιλογή σεζόν',
+  'lumen.accessibility.browseGenre': 'Περιήγηση στο είδος {name}',
+  'lumen.accessibility.browseMoviesFromCompany':
+    'Περιήγηση στις ταινίες της εταιρείας {name}',
+  'lumen.accessibility.browseSeriesFromCompany':
+    'Περιήγηση στις σειρές της εταιρείας {name}',
+  'lumen.accessibility.loading': 'Φόρτωση',
+  'lumen.accessibility.read': 'Ανάγνωση',
+  'lumen.accessibility.readInKavita': 'Διαβάστε το «{title}» στο Kavita',
+  'lumen.accessibility.requestAnotherNarrator': 'Ζητήστε άλλον αφηγητή',
+  'lumen.accessibility.scrollBack': 'Κύλιση προς τα πίσω',
+  'lumen.accessibility.scrollForward': 'Κύλιση προς τα εμπρός',
+  'lumen.collectionDetail.added': 'Η συλλογή προστέθηκε στη λίστα αποκλεισμού.',
+  'lumen.collectionDetail.blockedCount':
+    '{blocked} από {total} στη λίστα αποκλεισμού',
+  'lumen.collectionDetail.blocklist': 'Αποκλεισμός συλλογής',
+  'lumen.collectionDetail.blocklistExplanation':
+    'Τα νέα αιτήματα για οποιαδήποτε ταινία αυτής της συλλογής θα αποκλείονται.',
+  'lumen.collectionDetail.changeUnconfirmed':
+    'Δεν ήταν δυνατή η επιβεβαίωση της αλλαγής. Ελέγξτε τη συλλογή πριν δοκιμάσετε ξανά.',
+  'lumen.collectionDetail.checkFailure':
+    'Δεν ήταν δυνατός ο έλεγχος του διακομιστή πολυμέσων.',
+  'lumen.collectionDetail.checkingLibraries':
+    'Έλεγχος βιβλιοθηκών του διακομιστή πολυμέσων…',
+  'lumen.collectionDetail.confirmBlocklist':
+    'Να προστεθεί αυτή η συλλογή στη λίστα αποκλεισμού;',
+  'lumen.collectionDetail.confirmUnblock':
+    'Να αρθεί ο αποκλεισμός αυτής της συλλογής;',
+  'lumen.collectionDetail.item': 'αυτή η συλλογή',
+  'lumen.collectionDetail.loadFailure':
+    'Δεν ήταν δυνατή η φόρτωση της συλλογής',
+  'lumen.collectionDetail.loading': 'Φόρτωση συλλογής…',
+  'lumen.collectionDetail.mediaServerCollection':
+    'Συλλογή διακομιστή πολυμέσων',
+  'lumen.collectionDetail.mediaServerLibraries':
+    'βιβλιοθήκες του διακομιστή πολυμέσων',
+  'lumen.collectionDetail.movieCount': '{count} ταινίες',
+  'lumen.collectionDetail.movies': 'Ταινίες',
+  'lumen.collectionDetail.noMovies': 'Δεν εμφανίζονται ταινίες στη λίστα.',
+  'lumen.collectionDetail.notFound': 'Η συλλογή δεν βρέθηκε.',
+  'lumen.collectionDetail.oneMovie': '{count} ταινία',
+  'lumen.collectionDetail.removed':
+    'Η συλλογή αφαιρέθηκε από τη λίστα αποκλεισμού.',
+  'lumen.collectionDetail.retry': 'Δοκιμάστε ξανά',
+  'lumen.collectionDetail.serverUnsupported':
+    'Αυτός ο διακομιστής πολυμέσων δεν υποστηρίζει αλλαγές στις συλλογές.',
+  'lumen.collectionDetail.unblock': 'Άρση αποκλεισμού συλλογής',
+  'lumen.collectionDetail.unblockExplanation':
+    'Όλες οι ταινίες αυτής της συλλογής θα αφαιρεθούν από τη λίστα αποκλεισμού, ακόμη κι αν είχαν αποκλειστεί μεμονωμένα.',
+  'lumen.collectionDetail.verifyFailure':
+    'Δεν ήταν δυνατή η επαλήθευση της συλλογής στον διακομιστή πολυμέσων.',
+  'lumen.collectionDetail.watchTrailer': 'Προβολή τρέιλερ',
+  'lumen.requestFiles.audiobook': 'Ηχητικό βιβλίο',
+  'lumen.requestFiles.availableRequests': 'διαθέσιμα αιτήματα',
+  'lumen.requestFiles.checking': 'Έλεγχος για αρχεία προς λήψη…',
+  'lumen.requestFiles.checkingRequests': 'Έλεγχος των αιτημάτων σας…',
+  'lumen.requestFiles.close': 'Κλείσιμο',
+  'lumen.requestFiles.dialogLabel': 'Λήψη αρχείων αιτημάτων',
+  'lumen.requestFiles.downloadAudiobook': 'Λήψη ηχητικού βιβλίου',
+  'lumen.requestFiles.downloadEbook': 'Λήψη ηλεκτρονικού βιβλίου',
+  'lumen.requestFiles.ebook': 'Ηλεκτρονικό βιβλίο',
+  'lumen.requestFiles.item': 'αρχεία αιτημάτων',
+  'lumen.requestFiles.loadFailure':
+    'Δεν ήταν δυνατή η φόρτωση των αρχείων αιτημάτων',
+  'lumen.requestFiles.none': 'Δεν βρέθηκαν αρχεία προς λήψη.',
+  'lumen.requestFiles.request': 'Αίτημα',
+  'lumen.requestFiles.requestNumber': 'Αίτημα #{id}',
+  'lumen.requestFiles.requestsLoadFailure':
+    'Δεν ήταν δυνατή η φόρτωση των διαθέσιμων αιτημάτων',
+  'lumen.requestFiles.retry': 'Ελέγξτε ξανά',
+  'lumen.requestFiles.sourcesFailed':
+    'Δεν ήταν δυνατός ο έλεγχος ορισμένων πηγών.',
+  'lumen.requestFiles.title': 'Λήψη αρχείων',
+  'lumen.detail.serverLoadFailed':
+    'Δεν ήταν δυνατή η φόρτωση των διακομιστών αιτημάτων.',
+  'lumen.detail.serverSettingsFailed':
+    'Δεν ήταν δυνατή η φόρτωση των επιλογών αιτήματος για την υπηρεσία {service}. Ελέγξτε την υπηρεσία και δοκιμάστε ξανά.',
+  'lumen.requests.row.comicProgress': '{owned} από {total} στη βιβλιοθήκη',
+  'lumen.requests.row.partlyInLibrary': 'Εν μέρει στη βιβλιοθήκη',
+  'lumen.requests.row.complete': 'Πλήρες',
+  'lumen.requests.row.inLibrary': 'Στη βιβλιοθήκη',
+  'lumen.requests.row.fourKOn': 'Σε 4K στον διακομιστή {server}',
+  'lumen.requests.row.onServer': 'Στον διακομιστή {server}',
+  'lumen.requests.row.waitingApproval': 'Αναμονή έγκρισης',
+  'lumen.requests.row.requested': 'Υποβλήθηκε αίτημα',
+  'lumen.requests.row.approved': 'Εγκρίθηκε',
+  'lumen.requests.row.searching': 'Αναζήτηση σε εξέλιξη',
+  'lumen.requests.row.queued': 'Στην ουρά',
+  'lumen.requests.row.downloading': 'Λήψη σε εξέλιξη',
+  'lumen.requests.row.downloadingPercent': 'Λήψη: {percent}%',
+  'lumen.requests.row.importing': 'Εισαγωγή σε εξέλιξη',
+  'lumen.requests.row.differentEdition': 'Άλλη έκδοση στη βιβλιοθήκη',
+  'lumen.requests.row.checkingLibrary': 'Έλεγχος βιβλιοθήκης',
+  'lumen.requests.row.failed': 'Αποτυχία απόκτησης',
+  'lumen.requests.row.declined': 'Απορρίφθηκε',
+  'lumen.requests.row.cancelled': 'Ακυρώθηκε',
+  'lumen.requests.row.unavailable': 'Μη διαθέσιμο',
+  'lumen.requests.row.statusUnavailable': 'Μη διαθέσιμη κατάσταση',
+  'lumen.requests.row.partlyOnServer': 'Εν μέρει στον διακομιστή {server}',
+  'lumen.people.externalLinks': 'Εξωτερικοί σύνδεσμοι',
+  'lumen.people.showMoreBiography': 'Περισσότερα από το βιογραφικό',
+  'lumen.people.showLessBiography': 'Λιγότερα από το βιογραφικό',
+  'lumen.collectionMetadata.cast': 'Ηθοποιοί',
+  'lumen.collectionMetadata.crew': 'Συντελεστές παραγωγής',
+  'lumen.collectionMetadata.subjectTags': 'Θεματικές ετικέτες',
+  'lumen.collectionMetadata.loading': 'Φόρτωση στοιχείων συλλογής…',
+  'lumen.collectionMetadata.loadFailure':
+    'Δεν ήταν δυνατή η φόρτωση των στοιχείων της συλλογής.',
+  'lumen.collectionMetadata.partialFailure':
+    'Δεν ήταν δυνατή η φόρτωση ορισμένων στοιχείων για τις ταινίες.',
+  'lumen.collectionMetadata.retry': 'Δοκιμάστε ξανά',
+  'lumen.collectionMetadata.noCredits':
+    'Δεν υπάρχουν διαθέσιμα στοιχεία για τους συντελεστές.',
+  'lumen.collectionMetadata.noTags':
+    'Δεν υπάρχουν διαθέσιμες θεματικές ετικέτες.',
+  'lumen.music.ratings': 'Βαθμολογίες',
+  'lumen.music.ratingsFailed': 'Δεν ήταν δυνατή η φόρτωση των βαθμολογιών.',
+  'lumen.music.ratingUnavailable':
+    '{source}: προσωρινά μη διαθέσιμη βαθμολογία',
+  'lumen.music.ratingScore': '{source}: {score}/{scale} από {votes} ψήφους',
+  'lumen.music.noRating': '{source}: δεν υπάρχει διαθέσιμη βαθμολογία',
+  'lumen.music.editionCompare': 'Σύγκριση εκδόσεων',
+  'lumen.music.editionRequested': 'Υποβλήθηκε αίτημα για το «{title}».',
+  'lumen.music.editionRequestFailed':
+    'Δεν ήταν δυνατή η υποβολή αιτήματος για αυτή την έκδοση.',
+  'lumen.music.editionTrackCount': '{count} κομμάτια',
+  'lumen.music.extraTracks': 'Επιπλέον κομμάτια: {tracks}',
+  'lumen.music.missingTracks': 'Κομμάτια που λείπουν: {tracks}',
+  'lumen.music.requestEdition': 'Αίτημα για αυτή την έκδοση',
+  'lumen.music.editionMasteringNote':
+    'Το mastering μπορεί να διαφέρει από έκδοση σε έκδοση. Η λίστα κομματιών από μόνη της δεν καθορίζει την ποιότητα του ήχου.',
+  'lumen.music.edition.standard': 'Βασική έκδοση',
+  'lumen.music.edition.deluxe': 'Deluxe',
+  'lumen.music.edition.remaster': 'Remaster',
+  'lumen.music.edition.expanded': 'Εμπλουτισμένη έκδοση',
+  'lumen.music.edition.anniversary': 'Επετειακή έκδοση',
+  'lumen.music.edition.other': 'Άλλη έκδοση',
+  'lumen.music.health.button': 'Κατάσταση βιβλιοθήκης',
+  'lumen.music.health.title': 'Κατάσταση βιβλιοθήκης',
+  'lumen.music.health.loading': 'Έλεγχος της μουσικής βιβλιοθήκης…',
+  'lumen.music.health.loadFailed':
+    'Δεν ήταν δυνατή η φόρτωση της κατάστασης του άλμπουμ στη βιβλιοθήκη.',
+  'lumen.music.health.retry': 'Δοκιμάστε ξανά',
+  'lumen.music.health.none':
+    'Δεν βρέθηκαν ανοιχτά ζητήματα για αυτό το άλμπουμ.',
+  'lumen.music.health.severity': 'Σοβαρότητα',
+  'lumen.music.health.status': 'Κατάσταση',
+  'lumen.music.health.fixable': 'Διορθώνεται αυτόματα',
+  'lumen.music.health.starting': 'Έναρξη…',
+  'lumen.music.health.fixAll': 'Διόρθωση {count} ζητημάτων μέσω Soulseek',
+  'lumen.music.health.started': 'Ξεκίνησε η διόρθωση {count} ζητημάτων.',
+  'lumen.music.health.failed':
+    'Δεν ήταν δυνατή η έναρξη της επιδιόρθωσης της βιβλιοθήκης.',
+  'lumen.music.health.SuspectedTranscode': 'Πιθανή μετακωδικοποίηση',
+  'lumen.music.health.NonCanonicalVariant': 'Μη κανονική παραλλαγή',
+  'lumen.music.health.TrackNotInTaggedRelease':
+    'Το κομμάτι δεν ανήκει στην έκδοση που αναφέρουν οι ετικέτες',
+  'lumen.music.health.MissingTrackInRelease': 'Λείπει κομμάτι',
+  'lumen.music.health.CorruptedFile': 'Κατεστραμμένο αρχείο',
+  'lumen.music.health.MissingMetadata': 'Λείπουν μεταδεδομένα',
+  'lumen.music.health.MultipleVariants': 'Πολλαπλές παραλλαγές',
+  'lumen.music.health.WrongDuration': 'Λανθασμένη διάρκεια',
+  'lumen.music.health.fixOne': 'Διόρθωση 1 προβλήματος μέσω Soulseek',
+  'lumen.videoRating.critics': 'Κριτικοί του Rotten Tomatoes',
+  'lumen.videoRating.audience': 'Κοινό του Rotten Tomatoes',
+  'lumen.videoRating.imdb': 'IMDb',
+  'lumen.videoRating.metacritic': 'Metacritic',
+  'lumen.videoRating.trakt': 'Trakt',
+  'lumen.videoRating.tmdb': 'TMDB',
+  'lumen.videoRating.criticsShort': 'Κρ.',
+  'lumen.videoRating.audienceShort': 'Κοιν.',
+  'lumen.videoRating.heading': 'Βαθμολογίες',
+  'lumen.videoRating.showForTitle': 'Εμφάνιση βαθμολογιών για «{title}»',
+  'lumen.videoRating.close': 'Κλείσιμο βαθμολογιών',
+  'lumen.videoRating.loading': 'Φόρτωση βαθμολογιών…',
+  'lumen.videoRating.unavailable': 'Δεν υπάρχουν διαθέσιμες βαθμολογίες',
+  'lumen.videoRating.loadFailed': 'Δεν ήταν δυνατή η φόρτωση των βαθμολογιών.',
+  'lumen.manageVideo.downloadClient': 'Εφαρμογή λήψης: {name}',
+  'lumen.manageVideo.liveSeeds': 'Seeders: {count}',
+  'lumen.admin.dest.aurral': 'Υπηρεσίες Aurral',
+  'lumen.collectors.unavailableSocial':
+    'Για να εμφανίζονται οι επιλογές των συλλεκτών, πρέπει να ενεργοποιηθεί η κοινωνική ομοσπονδιοποίηση.',
+  'lumen.music.all': 'Όλα',
+  'lumen.music.artists': 'Καλλιτέχνες',
+  'lumen.music.browseCatalog': 'Περιήγηση στον κατάλογο',
+  'lumen.music.genres': 'Είδη',
+  'lumen.music.genresArtists': 'Καλλιτέχνες: {genre}',
+  'lumen.music.newReleases': 'Νέες κυκλοφορίες',
+  'lumen.music.noGenreMatches': 'Δεν βρέθηκαν καλλιτέχνες για αυτό το είδος.',
+  'lumen.music.noRequests': 'Δεν υπάρχουν ακόμη αιτήματα μουσικής.',
+  'lumen.music.noResults': 'Δοκιμάστε άλλον καλλιτέχνη, άλμπουμ ή τραγούδι.',
+  'lumen.music.noResultsTitle': 'Δεν βρέθηκαν αποτελέσματα',
+  'lumen.music.requestSong': 'Αίτημα τραγουδιού',
+  'lumen.music.requestTrack': 'Αίτημα κομματιού',
+  'lumen.music.requestingTrack': 'Υποβολή αιτήματος…',
+  'lumen.music.requestedSongToast': 'Υποβλήθηκε αίτημα για «{title}»',
+  'lumen.music.requestSongFailed':
+    'Δεν ήταν δυνατή η υποβολή αιτήματος για αυτό το τραγούδι.',
+  'lumen.music.requestStatus.searching': 'Αναζήτηση σε εξέλιξη',
+  'lumen.music.requestStatus.declined': 'Απορρίφθηκε',
+  'lumen.music.requestStatus.failed': 'Απέτυχε',
+  'lumen.music.requestStatus.cancelled': 'Ακυρώθηκε',
+  'lumen.music.searchPlaceholderAurral':
+    'Αναζήτηση τραγουδιών, άλμπουμ και καλλιτεχνών…',
+  'lumen.music.seeAllSongs': 'Όλα τα τραγούδια',
+  'lumen.music.shortcuts': 'Συντομεύσεις μουσικής',
+  'lumen.music.singlesEps': 'Σινγκλ και EP',
+  'lumen.music.songs': 'Τραγούδια',
+  'lumen.music.subtitleAurral':
+    'Ζητήστε ένα άλμπουμ και το Aurral θα το προσθέσει στη μουσική βιβλιοθήκη σας.',
+  'lumen.music.topResult': 'Κορυφαίο αποτέλεσμα',
+  'lumen.music.topSongs': 'Κορυφαία τραγούδια',
+  'lumen.music.trendingArtists': 'Καλλιτέχνες σε άνοδο',
+  'lumen.music.trendingSongs': 'Τραγούδια σε άνοδο',
+  'lumen.music.type.album': 'Άλμπουμ',
+  'lumen.music.type.artist': 'Καλλιτέχνης',
+  'lumen.music.type.song': 'Τραγούδι',
+  'lumen.music.viewAll': 'Προβολή όλων',
+  'lumen.music.yourRequests': 'Τα μουσικά αιτήματά σας',
+  'lumen.requests.openInAurral': 'Άνοιγμα στο Aurral',
+  'lumen.requests.openTrackRequests': 'Άνοιγμα αιτημάτων τραγουδιών',
+  'lumen.shell.searchMusic': 'Αναζήτηση άλμπουμ και καλλιτεχνών…',
+  'lumen.songIdentify.unavailable':
+    'Για την αναγνώριση τραγουδιών, πρέπει ένας διαχειριστής να συνδέσει το slskdN.',
+  'lumen.songIdentify.unavailableAurral':
+    'Η αναγνώριση τραγουδιών δεν είναι διαθέσιμη μέχρι να ενεργοποιήσει ένας διαχειριστής τα αιτήματα τραγουδιών στο Aurral.',
+  'lumen.trackRequests.unavailable':
+    'Τα αιτήματα τραγουδιών δεν είναι διαθέσιμα μέχρι να συνδέσει ένας διαχειριστής το Aurral ή το slskdN.',
+  'lumen.trackRequests.unavailableAurral':
+    'Τα αιτήματα τραγουδιών δεν είναι διαθέσιμα μέχρι να τα ενεργοποιήσει ένας διαχειριστής στο Aurral.',
+  'lumen.podcasts.allCategories': 'Όλες',
+  'lumen.podcasts.becauseGenre':
+    'Περισσότερες εκπομπές στην κατηγορία «{genre}»',
+  'lumen.podcasts.categories': 'Κατηγορίες',
+  'lumen.podcasts.downloadingNow': 'Λήψη σε εξέλιξη',
+  'lumen.podcasts.downloads': 'Λήψεις',
+  'lumen.podcasts.followFailed':
+    'Δεν ήταν δυνατή η παρακολούθηση αυτής της εκπομπής.',
+  'lumen.podcasts.followHelpPreview':
+    'Αν ακολουθήσετε την εκπομπή, θα προστεθεί στα podcast σας και θα γίνεται αυτόματη λήψη των 3 πιο πρόσφατων επεισοδίων και κάθε νέου επεισοδίου μόλις κυκλοφορεί. Μπορείτε επίσης να κατεβάσετε μόνο όσα επεισόδια θέλετε.',
+  'lumen.podcasts.followTitle': 'Θέλετε να ακολουθήσετε την εκπομπή «{title}»;',
+  'lumen.podcasts.followedToast': 'Ακολουθείτε την εκπομπή «{title}»',
+  'lumen.podcasts.inYourPodcasts': 'Στα podcast σας',
+  'lumen.podcasts.newEpisodes': 'Νέα επεισόδια',
+  'lumen.podcasts.notSetUp': 'Τα podcast δεν έχουν ρυθμιστεί ακόμα',
+  'lumen.podcasts.notSetUpHelp':
+    'Για τα podcast χρειάζεται μια βιβλιοθήκη podcast στο Audiobookshelf.',
+  'lumen.podcasts.searchPlaceholder2': 'Αναζήτηση podcast κατά όνομα ή θέμα…',
+  'lumen.podcasts.sections': 'Ενότητες podcast',
+  'lumen.podcasts.subscribeBody':
+    'Τα 3 πιο πρόσφατα επεισόδια θα ληφθούν τώρα και κάθε νέο επεισόδιο μόλις κυκλοφορήσει. Μπορείτε αργότερα να επιλέξετε παλαιότερα επεισόδια.',
+  'lumen.podcasts.title': 'Podcast',
+  'lumen.podcasts.topInGenre': 'Κορυφαία στην κατηγορία «{genre}»',
+  'lumen.podcasts.topPodcasts': 'Κορυφαία podcast',
+  'lumen.podcasts.unavailable': 'Δεν ήταν δυνατή η φόρτωση των podcast',
+  'lumen.podcasts.waiting': 'Σε αναμονή',
+  'lumen.podcasts.welcomeBody':
+    'Ακολουθήστε μια εκπομπή και τα νέα της επεισόδια θα λαμβάνονται αυτόματα. Κάντε αναζήτηση παραπάνω ή ξεκινήστε από τις κατατάξεις παρακάτω.',
+  'lumen.podcasts.welcomeTitle': 'Βρείτε κάτι να ακούσετε',
+  'lumen.podcasts.yourShows': 'Οι εκπομπές σας',
+  'lumen.music.discover': 'Ανακαλύψτε',
+  'lumen.music.activity': 'Δραστηριότητα',
+  'lumen.podcasts.openAbs': 'Άνοιγμα Audiobookshelf',
+  'lumen.podcasts.inLibrary': 'Στα podcast σας',
+  'lumen.podcasts.episodeCount': '{count} επεισόδια',
+  'lumen.podcasts.followingShort': 'Ακολουθείτε',
+  'lumen.podcasts.downloadedShort': 'Ληφθέντα: {count}',
+  'lumen.podcasts.keepTyping':
+    'Συνεχίστε να πληκτρολογείτε για να αναζητήσετε podcast.',
+  'lumen.podcasts.tryAnother': 'Δοκιμάστε άλλο όνομα ή θέμα.',
+  'lumen.podcasts.moreShows': 'Περισσότερες εκπομπές',
+  'lumen.podcasts.shows': 'Εκπομπές',
+  'lumen.podcasts.openShow': 'Άνοιγμα εκπομπής',
+  'lumen.podcasts.openShowInAbs': 'Άνοιγμα του {title} στο Audiobookshelf',
+  'lumen.podcasts.empty': 'Δεν έχετε ακόμα podcast',
+  'lumen.podcasts.emptyHelp2':
+    'Βρείτε μια εκπομπή στην ενότητα «Ανακαλύψτε» ή μέσω αναζήτησης. Αν την ακολουθήσετε, τα νέα επεισόδιά της θα λαμβάνονται αυτόματα.',
+  'lumen.podcasts.filterShows': 'Φιλτράρετε τις εκπομπές σας',
+  'lumen.podcasts.sortAdded': 'Πρόσφατες προσθήκες',
+  'lumen.podcasts.sortTitle': 'Τίτλος',
+  'lumen.podcasts.noShowMatch':
+    'Καμία από τις εκπομπές σας δεν ταιριάζει με το φίλτρο.',
+  'lumen.podcasts.nothingDownloading': 'Δεν υπάρχουν λήψεις σε εξέλιξη',
+  'lumen.podcasts.nothingDownloadingHelp':
+    'Εδώ εμφανίζονται, όσο διαρκεί η λήψη τους, τα επεισόδια που επιλέγετε να κατεβάσετε και τα νέα επεισόδια από εκπομπές που ακολουθείτε.',
+  'lumen.podcasts.downloadingCount': 'Σε λήψη: {count}',
+  'lumen.podcasts.played': 'Ακούστηκε',
+  'lumen.podcasts.moreFailed':
+    'Δεν ήταν δυνατή η φόρτωση περισσότερων επεισοδίων.',
+  'lumen.podcasts.alreadyHaveAll': 'Έχετε ήδη όλα τα επεισόδια',
+  'lumen.podcasts.queued': 'Λήψη {count} επεισοδίων',
+  'lumen.podcasts.getAllFailed': 'Δεν ήταν δυνατή η λήψη των επεισοδίων.',
+  'lumen.podcasts.notInFeed': 'Το επεισόδιο δεν υπάρχει πλέον στη ροή',
+  'lumen.podcasts.alreadyHave': 'Έχετε ήδη αυτό το επεισόδιο',
+  'lumen.podcasts.queuedOne': 'Λήψη 1 επεισοδίου',
+  'lumen.podcasts.getFailed': 'Δεν ήταν δυνατή η λήψη του επεισοδίου.',
+  'lumen.podcasts.removePlayedOn':
+    'Τα επεισόδια που έχουν ακουστεί θα αφαιρούνται μόλις ληφθούν 4 νεότερα, εκτός αν κάποιος τα ακούει ακόμα',
+  'lumen.podcasts.removePlayedOff':
+    'Τα επεισόδια που έχουν ακουστεί θα διατηρούνται',
+  'lumen.podcasts.autoFailed': 'Δεν ήταν δυνατή η αλλαγή της ρύθμισης.',
+  'lumen.podcasts.removedShowToast': 'Αφαιρέθηκε: {title}',
+  'lumen.podcasts.unfollowedToast': 'Δεν ακολουθείτε πλέον το {title}',
+  'lumen.podcasts.removedFromShowsToast': 'Το {title} αφαιρέθηκε',
+  'lumen.podcasts.removeFailed': 'Δεν ήταν δυνατή η αφαίρεση του podcast.',
+  'lumen.podcasts.back': 'Επιστροφή στα podcast',
+  'lumen.podcasts.oneDownloaded': 'Έγινε λήψη 1 επεισοδίου',
+  'lumen.podcasts.downloadedCount': 'Έγινε λήψη {count} επεισοδίων',
+  'lumen.podcasts.listen': 'Ακρόαση στο Audiobookshelf',
+  'lumen.podcasts.following': 'Ακολουθείτε',
+  'lumen.podcasts.removeFromShows': 'Αφαίρεση από τα podcast μου',
+  'lumen.podcasts.followHelpOn':
+    'Γίνεται αυτόματη λήψη των νέων επεισοδίων μόλις κυκλοφορήσουν. Πατήστε «Ακολουθείτε» για να σταματήσετε.',
+  'lumen.podcasts.followHelpOff':
+    'Ακολουθήστε το podcast για αυτόματη λήψη των νέων επεισοδίων μόλις κυκλοφορήσουν.',
+  'lumen.podcasts.removePlayed': 'Διαγραφή επεισοδίων που έχουν ακουστεί',
+  'lumen.podcasts.removePlayedHelp':
+    'Τα επεισόδια που έχει ακούσει κάποιος μέχρι το τέλος διαγράφονται μόλις γίνει λήψη 4 νεότερων επεισοδίων. Όσα δεν έχει ολοκληρώσει κανείς ή τα ακούει ακόμα κάποιος παραμένουν.',
+  'lumen.podcasts.episodes': 'Επεισόδια',
+  'lumen.podcasts.noEpisodes':
+    'Δεν έχει γίνει ακόμα λήψη επεισοδίων. Επιλέξτε επεισόδια από την παρακάτω λίστα.',
+  'lumen.podcasts.moreEpisodes': 'Άλλα επεισόδια για λήψη',
+  'lumen.podcasts.getLatest': 'Λήψη των {count} πιο πρόσφατων',
+  'lumen.podcasts.getAll': 'Λήψη και των {count}',
+  'lumen.podcasts.removePlayedTitle':
+    'Να διαγραφούν τα επεισόδια του {title} που έχουν ακουστεί;',
+  'lumen.podcasts.removePlayedBody':
+    'Τα επεισόδια που έχει ακούσει κάποιος μέχρι το τέλος διαγράφονται από το Audiobookshelf μόλις γίνει λήψη 4 νεότερων επεισοδίων, εκτός αν τα ακούει ακόμα κάποιος άλλος. Μπορείτε να κατεβάσετε ξανά τα διαγραμμένα επεισόδια από την παρακάτω λίστα.',
+  'lumen.podcasts.turnOn': 'Ενεργοποίηση',
+  'lumen.podcasts.getAllTitle': 'Να γίνει λήψη και των {count} επεισοδίων;',
+  'lumen.podcasts.getAllBody':
+    'Όλα τα επεισόδια του {title} που δεν υπάρχουν ήδη στο Audiobookshelf θα ληφθούν, με τα παλαιότερα τελευταία. Αν το podcast έχει πολλά επεισόδια, η λήψη μπορεί να πάρει αρκετό χρόνο και να χρειαστεί πολύ χώρο.',
+  'lumen.podcasts.getAllConfirm': 'Λήψη όλων',
+  'lumen.podcasts.unfollowTitle':
+    'Θέλετε να σταματήσετε να ακολουθείτε το {title};',
+  'lumen.podcasts.unfollowLastBody':
+    'Κανείς άλλος δεν ακολουθεί αυτό το podcast, οπότε θα αφαιρεθεί από το Audiobookshelf για όλους, μαζί με τα επεισόδια που έχουν ληφθεί.',
+  'lumen.podcasts.unfollowSharedBody':
+    'Το podcast θα αφαιρεθεί από τη λίστα σας. Άλλοι χρήστες το ακολουθούν ακόμα, οπότε θα παραμείνει στο Audiobookshelf.',
+  'lumen.podcasts.unfollowRemove': 'Διακοπή παρακολούθησης και αφαίρεση',
+  'lumen.podcasts.removeFromShowsTitle':
+    'Να αφαιρεθεί το {title} από τα podcast σας;',
+  'lumen.podcasts.removeLastBody':
+    'Κανείς άλλος δεν έχει αυτό το podcast στη λίστα του, οπότε θα αφαιρεθεί από το Audiobookshelf για όλους, μαζί με τα επεισόδια που έχουν ληφθεί.',
+  'lumen.podcasts.removeSharedBody':
+    'Άλλοι χρήστες το έχουν ακόμα στη λίστα τους, οπότε θα παραμείνει στο Audiobookshelf.',
+  'lumen.podcasts.removeConfirm': 'Αφαίρεση',
+  'lumen.podcasts.noFeed': 'Λείπει ο σύνδεσμος του podcast.',
+  'lumen.podcasts.notInLibraryAskAdmin':
+    'Αυτό το podcast δεν είναι ακόμα στη λίστα σας. Κάποιος που διαχειρίζεται τα podcast μπορεί να το ακολουθήσει για λογαριασμό σας.',
+  'lumen.podcasts.feedFailed': 'Δεν ήταν δυνατή η φόρτωση του podcast.',
+  'lumen.podcasts.addedNoDownloads':
+    'Το {title} προστέθηκε, αλλά δεν ήταν δυνατή η έναρξη της λήψης των επεισοδίων του. Δοκιμάστε ξανά από τη σελίδα του.',
+  'lumen.podcasts.followedNoDownloads':
+    'Ακολουθείτε το {title}, αλλά δεν ήταν δυνατή η έναρξη της λήψης των πρώτων επεισοδίων. Επιλέξτε τα από τη λίστα.',
+  'lumen.podcasts.notInYourPodcasts': 'Δεν είναι στα podcast σας',
+  'lumen.podcasts.cannotSubscribe':
+    'Ζητήστε από έναν διαχειριστή να προσθέσει αυτό το podcast',
+  'lumen.podcasts.getAllEpisodes': 'Λήψη όλων των επεισοδίων',
+  'lumen.podcasts.latestEpisodes': 'Τελευταία επεισόδια',
+  'lumen.podcasts.getAllPreviewBody':
+    'Το podcast προστίθεται και όλα τα επεισόδιά του κατεβαίνουν στο Audiobookshelf. Τα νέα επεισόδια κατεβαίνουν μόνο αν ακολουθείτε το podcast. Αν έχει πολλά επεισόδια, η λήψη μπορεί να πάρει αρκετή ώρα και να χρειαστεί πολύ χώρο.',
+  'lumen.music.player.shelf': 'Εφαρμογή Shelf',
+  'lumen.music.playOpensIn': 'Η αναπαραγωγή ανοίγει στο: {app}',
+  'lumen.music.player.aurralHelp':
+    'Ανοίγει το τραγούδι ή το άλμπουμ στο Aurral. Κάθε φορά που πατάτε «Αναπαραγωγή», χρησιμοποιείται η ίδια καρτέλα του Aurral, ώστε η μουσική να συνεχίζει να παίζει όσο περιηγείστε.',
+  'lumen.music.player.aurralMissing':
+    'Δεν έχει οριστεί ακόμα διεύθυνση ιστού για το Aurral στο SeerrNG.',
+  'lumen.music.player.plexHelp':
+    'Το αναζητά στο Plex, χρησιμοποιώντας κάθε φορά την ίδια καρτέλα.',
+  'lumen.music.player.shelfHelp':
+    'Η εφαρμογή Shelf για κινητά. Θα είναι διαθέσιμη εδώ μόλις υποστηρίζει το άνοιγμα συνδέσμων.',
+  'lumen.music.whenYouPressPlay': 'Όταν πατάτε «Αναπαραγωγή»',
+  'lumen.music.playHandoff':
+    'Το Lumen ανοίγει τα τραγούδια που έχετε στην εφαρμογή μουσικής σας. Η επιλογή αποθηκεύεται στον λογαριασμό σας.',
+  'lumen.music.musicApp': 'Εφαρμογή μουσικής',
+  'lumen.music.comingSoon': 'Σύντομα διαθέσιμο',
+  'lumen.music.previews': 'Αποσπάσματα 30 δευτερολέπτων',
+  'lumen.music.previewsHelp':
+    'Ακούστε ένα απόσπασμα από τραγούδια που δεν έχετε ακόμα, πριν τα αποκτήσετε.',
+  'lumen.music.pausePreview': 'Παύση αποσπάσματος: {title}',
+  'lumen.music.playPreview': 'Ακρόαση αποσπάσματος: {title}',
+  'lumen.music.noPreview': 'Δεν υπάρχει απόσπασμα για αυτό το τραγούδι',
+  'lumen.music.preview30': 'Απόσπασμα 30 δευτερολέπτων',
+  'lumen.music.previewPlayer': 'Πρόγραμμα αναπαραγωγής αποσπασμάτων',
+  'lumen.music.previewWord': 'Απόσπασμα',
+  'lumen.music.previewProgress': 'Πρόοδος αναπαραγωγής αποσπάσματος',
+  'lumen.music.closePreview': 'Κλείσιμο αποσπάσματος',
+  'lumen.music.playIn': 'Αναπαραγωγή του {title} στο {app}',
+  'lumen.music.play': 'Αναπαραγωγή',
+  'lumen.common.done': 'Έγινε',
+  'lumen.music.downloaded': 'Λήψη ολοκληρώθηκε',
+  'lumen.music.queued': 'Σε αναμονή',
+  'lumen.music.yourRequest': 'Ζητήθηκε',
+  'lumen.music.sort.artist': 'Καλλιτέχνης',
+  'lumen.music.sort.album': 'Άλμπουμ',
+  'lumen.music.sort.released': 'Ημερομηνία κυκλοφορίας',
+  'lumen.music.sort.plays': 'Περισσότερες αναπαραγωγές',
+  'lumen.music.sortBy': 'Ταξινόμηση',
+  'lumen.music.libraryFilter': 'Φίλτρο',
+  'lumen.music.libraryFilterAlbums': 'Άλμπουμ, καλλιτέχνης ή τραγούδι',
+  'lumen.music.libraryFilterArtists': 'Όνομα καλλιτέχνη',
+  'lumen.music.albumTotal': '{count} άλμπουμ',
+  'lumen.music.artistTotal': '{count} καλλιτέχνες',
+  'lumen.music.openInAurral': 'Άνοιγμα στο Aurral',
+  'lumen.music.libraryUnavailable':
+    'Δεν ήταν δυνατή η φόρτωση της βιβλιοθήκης σας',
+  'lumen.music.libraryNoMatch':
+    'Δεν βρέθηκε τίποτα στη βιβλιοθήκη σας για το φίλτρο «{filter}».',
+  'lumen.music.libraryEmpty': 'Η βιβλιοθήκη σας είναι ακόμα κενή.',
+  'lumen.music.activityUnavailable': 'Δεν ήταν δυνατή η φόρτωση των λήψεων',
+  'lumen.music.downloadingNow': 'Λήψεις σε εξέλιξη',
+  'lumen.music.nothingDownloading': 'Δεν υπάρχει καμία λήψη σε εξέλιξη.',
+  'lumen.music.upNext': 'Σειρά αναμονής ({count})',
+  'lumen.music.queueEmpty': 'Δεν υπάρχει τίποτα σε αναμονή.',
+  'lumen.music.moreQueued': 'Μετά από αυτές, περιμένουν άλλες {count} λήψεις.',
+  'lumen.music.failedDownloads': 'Αποτυχημένες λήψεις ({count})',
+  'lumen.music.recentlyDownloaded': 'Πρόσφατες λήψεις',
+  'lumen.music.showAllCount': 'Εμφάνιση όλων ({count})',
+  'lumen.music.nothingYet': 'Τίποτα ακόμη.',
+  'lumen.music.playlist': 'Λίστα αναπαραγωγής',
+  'lumen.music.ownedOfTotal':
+    '{owned} από τα {total} τραγούδια στη βιβλιοθήκη σας',
+  'lumen.music.songsOwned': 'Τραγούδια στη βιβλιοθήκη',
+  'lumen.music.libraryMoreFailed':
+    'Δεν ήταν δυνατή η φόρτωση περισσότερων στοιχείων.',
+  'lumen.music.getAlbumNamed': 'Αποκτήστε το «{title}»',
+  'lumen.music.get': 'Απόκτηση',
+  'lumen.music.searchResults': 'Αποτελέσματα αναζήτησης',
+  'lumen.music.keepTyping': 'Συνεχίστε να πληκτρολογείτε για αναζήτηση…',
+  'lumen.music.noResultsFor': 'Δεν βρέθηκαν αποτελέσματα για «{query}»',
+  'lumen.music.noResultsHelp':
+    'Ελέγξτε την ορθογραφία ή δοκιμάστε μόνο το όνομα του καλλιτέχνη ή τον τίτλο του τραγουδιού.',
+  'lumen.music.recentSearches': 'Πρόσφατες αναζητήσεις',
+  'lumen.music.showingResultsFor': 'Εμφανίζονται αποτελέσματα για «{query}»',
+  'lumen.music.searchDegraded':
+    'Η αναζήτηση καλλιτεχνών και άλμπουμ είναι προς το παρόν περιορισμένη, οπότε ενδέχεται να λείπουν κάποια αποτελέσματα.',
+  'lumen.music.openPlaylist': 'Άνοιγμα λίστας αναπαραγωγής',
+  'lumen.music.importThisPlaylist': 'Εισαγωγή λίστας αναπαραγωγής',
+  'lumen.music.fromYourLink': 'Από τον σύνδεσμό σας',
+  'lumen.music.type.playlist': 'Λίστα αναπαραγωγής',
+  'lumen.music.moreSongs': 'Περισσότερα τραγούδια',
+  'lumen.music.inYourLibrary': 'Στη βιβλιοθήκη σας',
+  'lumen.music.sections': 'Ενότητες μουσικής',
+  'lumen.music.library': 'Βιβλιοθήκη',
+  'lumen.music.downloadingCount': 'Λήψεις σε εξέλιξη: {count}',
+  'lumen.music.clearRecent': 'Εκκαθάριση',
+  'lumen.music.yourGenres': 'Τα μουσικά είδη σας',
+  'lumen.music.madeForYou': 'Φτιαγμένα για εσάς στο Aurral',
+  'lumen.music.madeForYouHelp':
+    'Οι μίξεις σας, το Discover Weekly και το Release Radar βρίσκονται στο Aurral και κατεβάζουν αυτόματα τα τραγούδια τους.',
+  'lumen.music.getMissingSongs': 'Αποκτήστε τα {count} τραγούδια που λείπουν',
+  'lumen.music.getSingle': 'Απόκτηση σινγκλ',
+  'lumen.music.getEp': 'Λήψη EP',
+  'lumen.music.getAlbum': 'Λήψη άλμπουμ',
+  'lumen.music.trackAlreadyOwned':
+    'Το «{title}» υπάρχει ήδη στη βιβλιοθήκη σας.',
+  'lumen.music.trackRequested': 'Στείλατε αίτημα για το «{title}».',
+  'lumen.music.requestTrackFailed':
+    'Δεν ήταν δυνατή η αποστολή αιτήματος για αυτό το τραγούδι.',
+  'lumen.music.songCount': '{count} τραγούδια',
+  'lumen.music.songIsOnAlbum': 'Αυτό το τραγούδι περιλαμβάνεται στο «{album}»',
+  'lumen.music.anotherEditionOf': 'Άλλη έκδοση του «{album}»',
+  'lumen.music.coveredPromptTitle':
+    'Θα έχετε ήδη αυτά τα τραγούδια από το «{album}». Θέλετε να συνεχίσετε με τη λήψη;',
+  'lumen.music.coveredPromptBody':
+    'Αν συνεχίσετε, θα γίνει δεύτερη λήψη των ίδιων τραγουδιών.',
+  'lumen.music.getAnyway': 'Συνέχεια με τη λήψη',
+  'lumen.music.playAlbum': 'Αναπαραγωγή άλμπουμ',
+  'lumen.music.partlyOwned': 'Εν μέρει στη βιβλιοθήκη',
+  'lumen.music.moreByArtist': 'Περισσότερα από {name}',
+  'lumen.music.more': 'Περισσότερα',
+  'lumen.music.getting': 'Λήψη σε εξέλιξη…',
+  'lumen.music.getSong': 'Λήψη τραγουδιού',
+  'lumen.music.partOwned': '{owned} από {total} τραγούδια',
+  'lumen.music.getSongOnlyHelp':
+    'Κατεβάζει αυτό το τραγούδι. Μόλις ολοκληρωθεί η λήψη, το κουμπί αλλάζει σε «Αναπαραγωγή».',
+  'lumen.music.seeAlbumsAndSongs': 'Δείτε άλμπουμ και τραγούδια',
+  'lumen.music.retryToast': 'Νέα αποστολή αιτήματος για το «{title}»',
+  'lumen.music.retryFailed':
+    'Δεν ήταν δυνατή η επανάληψη του αιτήματος. Δοκιμάστε αργότερα.',
+  'lumen.common.tryAgain': 'Δοκιμάστε ξανά',
+  'lumen.common.cancel': 'Ακύρωση',
+  'lumen.music.readMore': 'Διαβάστε περισσότερα',
+  'lumen.music.unfollow': 'Διακοπή ακολούθησης',
+  'lumen.music.follow': 'Ακολουθήστε',
+  'lumen.music.fromPlaylist': 'Από τη λίστα «{name}»',
+  'lumen.music.fromAMix': 'Από μια μίξη',
+  'lumen.music.playlistRequested': 'Λήψη {count} τραγουδιών',
+  'lumen.music.playlistRequestFailed':
+    'Δεν ήταν δυνατή η αποστολή αιτήματος για αυτά τα τραγούδια.',
+  'lumen.music.playlistUnavailable':
+    'Δεν ήταν δυνατή η φόρτωση αυτής της λίστας αναπαραγωγής',
+  'lumen.music.getAllSongs': 'Λήψη και των {count} τραγουδιών',
+  'lumen.music.getMissingSong': 'Λήψη του τραγουδιού που λείπει',
+  'lumen.music.playInAurral': 'Αναπαραγωγή στο Aurral',
+  'lumen.music.playlistFilter': 'Εμφάνιση τραγουδιών',
+  'lumen.music.notInLibrary': 'Εκτός βιβλιοθήκης',
+  'lumen.music.onTheWay': 'Καθ’ οδόν',
+  'lumen.music.showMoreSongs': 'Εμφάνιση άλλων {count}',
+  'lumen.music.getPlaylistTitleOne': 'Λήψη 1 τραγουδιού;',
+  'lumen.music.getPlaylistTitle': 'Να γίνει λήψη {count} τραγουδιών;',
+  'lumen.music.getPlaylistSongsBody':
+    'Το Aurral κατεβάζει τα τραγούδια ένα ένα. Μπορείτε να παρακολουθείτε την πρόοδο στη Δραστηριότητα.',
+  'lumen.music.getThem': 'Λήψη',
+  'lumen.music.recommended': 'Προτάσεις για εσάς',
+  'lumen.music.because': 'Επειδή έχετε μουσική από: {artist}',
+  'lumen.music.becauseYouListen': 'Επειδή ακούτε μουσική από: {artist}',
+  'lumen.music.playlistsToExplore': 'Λίστες αναπαραγωγής για εξερεύνηση',
+  'lumen.music.playlistGenre': 'Μουσικό είδος λίστας',
+  'lumen.music.since': 'Από το {year}',
+  'lumen.music.releaseCount': '{count} κυκλοφορίες',
+  'lumen.music.ownedAlbumsPartly':
+    'Έχετε {owned} από τα {total} άλμπουμ, από τα οποία {partly} δεν είναι πλήρη',
+  'lumen.music.getMissingReleases': 'Λήψη των {count} κυκλοφοριών που λείπουν',
+  'lumen.music.getAllReleasesTitle':
+    'Να γίνει λήψη όλων των κυκλοφοριών από: {name};',
+  'lumen.music.getAllPlanBody':
+    'Θα υποβληθεί αίτημα για {releases} από: {name}.',
+  'lumen.music.aurralOneAfterAnother': 'Το Aurral τα κατεβάζει ένα ένα.',
+  'lumen.music.oneAlbum': '1 άλμπουμ',
+  'lumen.music.albumCount': '{count} άλμπουμ',
+  'lumen.music.oneSingleOrEp': '1 σινγκλ ή EP',
+  'lumen.music.singlesEpsCount': '{count} σινγκλ και EP',
+  'lumen.music.albumsAndSmaller': '{albums} και {smaller}',
+  'lumen.music.followingToast':
+    'Ακολουθείτε: {name}. Οι νέες κυκλοφορίες θα κατεβαίνουν αυτόματα',
+  'lumen.music.followingHelp':
+    'Τα νέα άλμπουμ και σινγκλ από τον καλλιτέχνη {name} κατεβαίνουν αυτόματα. Για διακοπή, πατήστε «Ακολουθείτε».',
+  'lumen.music.followHelp2':
+    'Ακολουθήστε τον καλλιτέχνη για αυτόματη λήψη νέων άλμπουμ και σινγκλ μόλις κυκλοφορούν.',
+  'lumen.music.ownedAlbums': 'Έχετε {owned} από τα {total} άλμπουμ',
+  'lumen.music.followingLabel': 'Ακολουθείτε',
+  'lumen.music.onAlbumAndMoreReason':
+    'Περιλαμβάνεται στο «{title}» και σε {count} ακόμη',
+  'lumen.music.onAlbumReason': 'Περιλαμβάνεται στο «{title}»',
+  'lumen.music.editionOfReason': 'Άλλη έκδοση του «{title}»',
+  'lumen.music.promoReason': 'Προωθητική κυκλοφορία',
+  'lumen.music.openRelease': 'Άνοιγμα: {title}',
+  'lumen.music.otherReleases': 'Ζωντανές ηχογραφήσεις, συλλογές και άλλα',
+  'lumen.music.showOtherReleases': 'Εμφάνιση {count} άλλων εκδόσεων και σινγκλ',
+  'lumen.music.hideOtherReleases': 'Απόκρυψη άλλων εκδόσεων και σινγκλ',
+  'lumen.music.otherEditionsTitle': 'Άλλες εκδόσεις και σινγκλ',
+  'lumen.music.hiddenEditions': 'Άλλες εκδόσεις',
+  'lumen.music.hiddenCovered': 'Τραγούδια που περιλαμβάνονται ήδη στα άλμπουμ',
+  'lumen.music.hiddenUnofficial': 'Προωθητικές και ανεπίσημες κυκλοφορίες',
+  'lumen.music.failedNoGoodMatch':
+    'Δεν βρέθηκε κατάλληλο αποτέλεσμα στις εξής πηγές: {sources}',
+  'lumen.music.failedNotFound': 'Δεν βρέθηκε στις εξής πηγές: {sources}',
+  'lumen.music.getAllFailed':
+    'Δεν ήταν δυνατή η υποβολή αιτήματος για τις κυκλοφορίες.',
+  'lumen.music.requestedSongs': 'Απόκτηση {count} τραγουδιών',
+  'lumen.music.requestedReleases': 'Απόκτηση {count} κυκλοφοριών',
+  'lumen.music.someRequestsFailed':
+    'Δεν ήταν δυνατή η υποβολή αιτήματος για {count}.',
+  'lumen.music.getAllPlanFailed':
+    'Δεν ήταν δυνατό να προσδιοριστούν οι κυκλοφορίες που χρειάζονται. Δοκιμάστε ξανά.',
+  'lumen.music.getAllPlanning':
+    'Εντοπίζονται οι κυκλοφορίες με τραγούδια που δεν έχετε ακόμη…',
+  'lumen.music.skippedCoveredOrUnofficial':
+    'Παραλείφθηκαν {count}: καλύπτονται ήδη ή δεν είναι επίσημες κυκλοφορίες.',
+  'lumen.music.getAllNothingNew':
+    'Δεν χρειάζεται νέο αίτημα: θα έχετε ήδη όλα τα τραγούδια.',
+  'lumen.music.oneExtraSong': '1 επιπλέον τραγούδι',
+  'lumen.music.extraSongsCount': '{count} επιπλέον τραγούδια',
+  'lumen.music.listOfThree': '{first}, {second} και {third}',
+  'lumen.music.unfollowedToast': 'Δεν ακολουθείτε πλέον: {name}',
+  'lumen.music.followFailed':
+    'Δεν ήταν δυνατή η αλλαγή στην κατάσταση παρακολούθησης.',
+  'lumen.music.getSinglesEps': 'Απόκτηση {count} σινγκλ και EP',
+  'lumen.music.getMoreSongs': 'Απόκτηση {count} ακόμη τραγουδιών',
+  'lumen.music.artistUnavailable': 'Δεν ήταν δυνατή η φόρτωση του καλλιτέχνη',
+  'lumen.music.unknownArtist': 'Άγνωστος καλλιτέχνης',
+  'lumen.music.allAlbumsOwned': 'Όλα τα άλμπουμ βρίσκονται στη βιβλιοθήκη σας',
+  'lumen.music.requestingProgress': 'Υποβολή αιτημάτων: {done} από {total}',
+  'lumen.music.everythingHad':
+    'Όλες οι κυκλοφορίες του καλλιτέχνη {name} βρίσκονται στη βιβλιοθήκη σας ή είναι καθ’ οδόν.',
+  'lumen.music.artistIncomplete':
+    'Ο κατάλογος δεν έχει ακόμη επιστρέψει στοιχεία για αυτόν τον καλλιτέχνη',
+  'lumen.music.artistIncompleteHelp':
+    'Τα άλμπουμ και τα τραγούδια εμφανίζονται συνήθως μέσα σε ένα λεπτό.',
+  'lumen.music.seeAllCount': 'Προβολή όλων ({count})',
+  'lumen.music.unfollowTitle': 'Να σταματήσετε να ακολουθείτε: {name};',
+  'lumen.music.unfollowBody':
+    'Οι νέες κυκλοφορίες δεν θα λαμβάνονται πλέον. Η μουσική που έχετε ήδη θα παραμείνει στη βιβλιοθήκη σας.',
+  'lumen.music.getSongsTitle': 'Θέλετε κι άλλα τραγούδια από {name};',
+  'lumen.music.getSinglesTitle': 'Θέλετε τα σινγκλ και τα EP από {name};',
+  'lumen.music.fansAlsoLike': 'Αρέσουν επίσης στους θαυμαστές',
+  'lumen.common.loading': 'Φόρτωση…',
+  'lumen.quickRequest.cancel': 'Ακύρωση',
+  'lumen.request.couldNotRequestTitle':
+    'Δεν ήταν δυνατή η υποβολή αιτήματος για «{title}».',
+  'lumen.request.failed': 'Αποτυχία αιτήματος',
+  'lumen.collectors.offTitle':
+    'Οι επιλογές συλλεκτών δεν είναι ενεργοποιημένες εδώ',
+  'lumen.collectors.backToMusic': 'Επιστροφή στη μουσική',
+  'lumen.playlist.subtitle':
+    'Επικολλήστε έναν σύνδεσμο λίστας αναπαραγωγής για να δείτε ποια τραγούδια έχετε ήδη και να αποκτήσετε τα υπόλοιπα. Οι σύνδεσμοι Deezer ανοίγουν αμέσως. Για το Spotify απαιτείται πρώτα σύνδεση μία φορά.',
+  'lumen.playlist.connectFirst':
+    'Συνδέστε πρώτα το Spotify (με το παραπάνω κουμπί) και δοκιμάστε ξανά.',
+  'lumen.playlist.linkPlaceholder':
+    'https://www.deezer.com/playlist/… ή Spotify / YouTube',
+  'lumen.servarr.keepAvailabilityInSync': 'Συγχρονισμός διαθεσιμότητας',
+  'lumen.servarr.musicAndTracks': 'Μουσική και κομμάτια',
+  'lumen.nav.podcasts': 'Podcast',
+  'lumen.shell.searchPodcasts': 'Αναζήτηση podcast…',
+  'lumen.shell.searchSongs': 'Αναζήτηση τραγουδιών, άλμπουμ και καλλιτεχνών…',
+  'lumen.admin.home.general': 'Γενικά',
+  'lumen.admin.home.requestsDiscovery': 'Αιτήματα και εξερεύνηση',
+  'lumen.admin.home.mediaServersReaders':
+    'Διακομιστές πολυμέσων και εφαρμογές ανάγνωσης',
+  'lumen.admin.home.indexersDownloads': 'Ευρετήρια και λήψεις',
+  'lumen.admin.home.booksAudiobooksComics': 'Βιβλία, ηχητικά βιβλία και κόμικς',
+  'lumen.admin.home.softwareGames': 'Λογισμικό και παιχνίδια',
+  'lumen.admin.home.system': 'Σύστημα',
+  'lumen.tv.monitorFutureSeasons': 'Αυτόματη λήψη νέων σεζόν',
+  'lumen.tv.monitorFutureSeasonsHelp':
+    'Μετά από αυτό το αίτημα, το Sonarr θα παρακολουθεί τις επόμενες σεζόν.',
+  'lumen.bookDetail.quotaLoading': 'Έλεγχος ορίου αιτημάτων για βιβλία…',
+  'lumen.bookDetail.quotaReached':
+    'Έχετε φτάσει στο όριο αιτημάτων για βιβλία.',
+  'lumen.bookDetail.quotaRemaining':
+    'Απομένουν {remaining} από τα {limit} αιτήματα για βιβλία.',
+  'lumen.bookDetail.quotaPeriod':
+    'Περίοδος υπολογισμού του ορίου: {days} ημέρες.',
+  'lumen.bookDetail.quotaLoadFailure':
+    'Δεν ήταν δυνατός ο έλεγχος του ορίου αιτημάτων για βιβλία. Δοκιμάστε ξανά πριν υποβάλετε αίτημα.',
+  'lumen.bookDetail.recheckQuota': 'Επανέλεγχος ορίου',
+  'lumen.bulkBooks.requestBibliography': 'Αίτημα για όλη τη βιβλιογραφία',
+  'lumen.bookDetail.viewRequestFormat': 'Προβολή αιτήματος ({format})',
+  'lumen.manageBook.title': 'Διαχείριση βιβλίου',
+  'lumen.manageBook.requests': 'Αιτήματα',
+  'lumen.manageBook.bothFormats': 'Ηλεκτρονικό και ηχητικό βιβλίο',
+  'lumen.manageBook.unknownRequester': 'Άγνωστος αιτών',
+  'lumen.manageBook.viewRequest': 'Προβολή αιτήματος',
+  'lumen.manageBook.noRequests': 'Δεν υπάρχουν ενεργά αιτήματα.',
+  'lumen.manageBook.downloads': 'Λήψεις',
+  'lumen.manageBook.downloading': 'Λήψη σε εξέλιξη',
+  'lumen.manageBook.noDownloads': 'Δεν υπάρχουν ενεργές λήψεις.',
+  'lumen.manageBook.openEbookService':
+    'Άνοιγμα ηλεκτρονικού βιβλίου στο Bookshelf',
+  'lumen.manageBook.openAudiobookService':
+    'Άνοιγμα ηχητικού βιβλίου στο Bookshelf',
+  'lumen.manageBook.services': 'Υπηρεσίες',
+  'lumen.manageBook.library': 'Επαληθευμένη βιβλιοθήκη',
+  'lumen.manageBook.libraryPlan': 'επαληθευμένο σχέδιο βιβλιοθήκης',
+  'lumen.manageBook.libraryFailed':
+    'Δεν ήταν δυνατή η επαλήθευση των αντιτύπων του βιβλίου',
+  'lumen.manageBook.retry': 'Νέος έλεγχος',
+  'lumen.manageBook.remove': 'Διαγραφή από τη βιβλιοθήκη',
+  'lumen.manageBook.confirmRemove': 'Να διαγραφούν τα αντίτυπα του βιβλίου;',
+  'lumen.manageBook.confirmRemoveBody':
+    'Τα επαληθευμένα αντίτυπα του βιβλίου και τα αρχεία τους θα διαγραφούν οριστικά. Αυτή η ενέργεια δεν αναιρείται.',
+  'lumen.manageBook.keep': 'Διατήρηση αντιτύπων',
+  'lumen.manageBook.removed':
+    'Τα επαληθευμένα αντίτυπα του βιβλίου διαγράφηκαν.',
+  'lumen.manageBook.removeFailed':
+    'Δεν ήταν δυνατή η διαγραφή των επαληθευμένων αντιτύπων του βιβλίου. Ανανεώστε το σχέδιο και δοκιμάστε ξανά.',
+  'lumen.manageBook.noCopies':
+    'Δεν βρέθηκαν επαληθευμένα αντίτυπα στις υπηρεσίες.',
+  'lumen.manageBook.checking': 'Έλεγχος των ρυθμισμένων υπηρεσιών βιβλίων…',
+  'lumen.manageBook.close': 'Κλείσιμο',
+  'lumen.manageMedia.type.book': 'Βιβλίο',
+  'lumen.manageMedia.type.music': 'Μουσική',
+  'lumen.manageMedia.type.comic': 'Κόμικ',
+  'lumen.manageMedia.type.magazine': 'Περιοδικό',
+  'lumen.manageMedia.title.book': 'Διαχείριση βιβλίου',
+  'lumen.manageMedia.title.music': 'Διαχείριση μουσικής',
+  'lumen.manageMedia.title.comic': 'Διαχείριση κόμικ',
+  'lumen.manageMedia.title.magazine': 'Διαχείριση περιοδικού',
+  'lumen.manageMedia.openService': 'Άνοιγμα ρυθμισμένης υπηρεσίας',
+  'lumen.manageMedia.libraryPlan': 'επαληθευμένο σχέδιο βιβλιοθήκης',
+  'lumen.manageMedia.libraryFailed':
+    'Δεν ήταν δυνατή η επαλήθευση των αντιγράφων πολυμέσων',
+  'lumen.manageMedia.remove': 'Διαγραφή από τη βιβλιοθήκη',
+  'lumen.manageMedia.confirmRemove': 'Να διαγραφούν τα αντίγραφα ({media});',
+  'lumen.manageMedia.confirmRemoveBody':
+    'Τα επαληθευμένα αντίγραφα ({media}) και τα αρχεία τους θα διαγραφούν οριστικά. Η ενέργεια δεν μπορεί να αναιρεθεί.',
+  'lumen.manageMedia.keep': 'Διατήρηση αντιγράφων',
+  'lumen.manageMedia.removed':
+    'Τα επαληθευμένα αντίγραφα ({media}) διαγράφηκαν.',
+  'lumen.manageMedia.removeFailed':
+    'Δεν ήταν δυνατή η διαγραφή των επαληθευμένων αντιγράφων ({media}). Ανανεώστε το σχέδιο και δοκιμάστε ξανά.',
+  'lumen.manageMedia.noCopies':
+    'Δεν βρέθηκαν επαληθευμένα αντίγραφα στις υπηρεσίες.',
+  'lumen.manageMedia.checking': 'Έλεγχος των ρυθμισμένων υπηρεσιών πολυμέσων…',
+  'lumen.manageMedia.close': 'Κλείσιμο',
+  'lumen.manageMedia.deleteRequest': 'Διαγραφή αιτήματος',
+  'lumen.manageMedia.deleteRequestTitle':
+    'Να διαγραφεί η καταχώριση του αιτήματος;',
+  'lumen.manageMedia.deleteRequestBody':
+    'Οι εργασίες που βρίσκονται σε εξέλιξη θα ακυρωθούν όπου είναι δυνατό και η καταχώριση του αιτήματος μαζί με το ιστορικό της θα διαγραφούν οριστικά.',
+  'lumen.manageMedia.keepRequest': 'Διατήρηση αιτήματος',
+  'lumen.manageMedia.requestDeleted': 'Η καταχώριση του αιτήματος διαγράφηκε.',
+  'lumen.manageMedia.requestDeleteFailed':
+    'Δεν ήταν δυνατή η διαγραφή της καταχώρισης του αιτήματος.',
+  'lumen.bookRecommendations.seriesPart': '{series} #{position}',
+  'lumen.setup.step.defaults': 'Προεπιλογές για νέους χρήστες',
+  'lumen.setup.libraryCount': '{count} βιβλιοθήκες',
+  'lumen.mediaServerSavedItem.addButton':
+    'Προσθήκη στη λίστα «{list}» του {server}',
+  'lumen.mediaServerSavedItem.addLabel':
+    'Προσθήκη του τίτλου «{title}» στη λίστα «{list}» του {server}',
+  'lumen.mediaServerSavedItem.added':
+    'Η προσθήκη στη λίστα «{list}» του {server} ολοκληρώθηκε',
+  'lumen.mediaServerSavedItem.changeNotConfirmed':
+    'Δεν ήταν δυνατή η επιβεβαίωση της αποθηκευμένης αλλαγής.',
+  'lumen.mediaServerSavedItem.favorites': 'Αγαπημένα',
+  'lumen.mediaServerSavedItem.linkAccount': 'Σύνδεση λογαριασμού {server}',
+  'lumen.mediaServerSavedItem.linkHelp':
+    'Συνδέστε τον δικό σας λογαριασμό {server} πριν αποθηκεύσετε αυτή τη σειρά.',
+  'lumen.mediaServerSavedItem.loadFailed':
+    'Δεν ήταν δυνατή η φόρτωση της κατάστασης αποθήκευσης στο {server}.',
+  'lumen.mediaServerSavedItem.loadingButton': 'Φόρτωση λίστας «{list}»…',
+  'lumen.mediaServerSavedItem.loadingLabel':
+    'Φόρτωση λίστας {list} στο {server}',
+  'lumen.mediaServerSavedItem.missingHelp':
+    'Η σειρά δεν περιλαμβάνεται στον κατάλογο του {server} στον οποίο έχετε πρόσβαση.',
+  'lumen.mediaServerSavedItem.notInCatalog':
+    'Δεν περιλαμβάνεται στον κατάλογο του {server} στον οποίο έχετε πρόσβαση.',
+  'lumen.mediaServerSavedItem.removeButton':
+    'Αφαίρεση από τη λίστα {list} στο {server}',
+  'lumen.mediaServerSavedItem.removeLabel':
+    'Αφαίρεση του τίτλου {title} από τη λίστα {list} στο {server}',
+  'lumen.mediaServerSavedItem.removed':
+    'Αφαιρέθηκε από τη λίστα {list} στο {server}',
+  'lumen.mediaServerSavedItem.retryBeforeChange':
+    'Δεν ήταν δυνατή η επιβεβαίωση της κατάστασης αποθήκευσης στο {server}. Επαναλάβετε τον έλεγχο πριν την αλλάξετε.',
+  'lumen.mediaServerSavedItem.retryButton': 'Επανάληψη ελέγχου αποθήκευσης',
+  'lumen.mediaServerSavedItem.retryHelp':
+    'Ο έλεγχος δείχνει αν ο τίτλος είναι ήδη αποθηκευμένος, χωρίς να επαναλαμβάνει τυχόν προσθήκη ή αφαίρεση.',
+  'lumen.mediaServerSavedItem.retryLabel':
+    'Επανάληψη ελέγχου κατάστασης για τη λίστα {list} στο {server}',
+  'lumen.mediaServerSavedItem.saveHelp':
+    'Αποθηκεύστε ολόκληρη τη σειρά στη λίστα {list} στο {server}. Αυτό δεν επηρεάζει τη λίστα παρακολούθησης στο SeerrNG ούτε την κατάσταση του αιτήματός σας.',
+  'lumen.mediaServerSavedItem.unavailableButton': 'Μη διαθέσιμη λίστα {list}',
+  'lumen.mediaServerSavedItem.unavailableLabel':
+    'Η λίστα {list} δεν είναι διαθέσιμη στο {server}',
+  'lumen.mediaServerSavedItem.updateFailed':
+    'Δεν ήταν δυνατή η ενημέρωση της κατάστασης αποθήκευσης στο {server}.',
+  'lumen.mediaServerSavedItem.verifyFailed':
+    'Δεν ήταν δυνατή η επαλήθευση της κατάστασης αποθήκευσης.',
+  'lumen.mediaServerSavedItem.watchlist': 'Λίστα παρακολούθησης',
+  'lumen.readerDelivery.browseIn':
+    'Περιήγηση στη βιβλιοθήκη {library} στο {service}',
+  'lumen.readerDelivery.ebooks': 'Ηλεκτρονικά βιβλία',
+  'lumen.readerDelivery.audiobooks': 'Ηχητικά βιβλία',
+  'lumen.readerDelivery.comics': 'Κόμικς',
+  'lumen.readerDelivery.magazinePdfs': 'Περιοδικά σε PDF',
+  'lumen.category.disabledForServer':
+    'Η κατηγορία «{category}» είναι απενεργοποιημένη σε αυτόν τον διακομιστή.',
+  'lumen.settings.confirmFailed':
+    'Ο διακομιστής δέχτηκε την αλλαγή, αλλά το Lumen δεν μπόρεσε να επιβεβαιώσει ότι αποθηκεύτηκε. Κρατήστε τη φόρμα ανοιχτή και δοκιμάστε ξανά.',
+  'components.Common.available': 'Διαθέσιμο',
+  'lumen.music.allSongs': 'Και τα {count} τραγούδια',
+  'lumen.detail.discoverNavigation':
+    'Άλλοι τίτλοι από την ενότητα «Ανακαλύψτε»',
+  'lumen.videoRating.showAll': 'Εμφάνιση όλων των αξιολογήσεων ({count})',
+  'lumen.status.hdAnd4k': 'HD + 4K',
+  'lumen.detail.showAllCount': 'Εμφάνιση όλων ({count})',
+  'lumen.detail.cast': 'Ηθοποιοί',
+  'lumen.detail.fullCastCrew': 'Όλοι οι ηθοποιοί και συντελεστές',
+  'lumen.detail.allDetails': 'Όλες οι λεπτομέρειες',
+  'lumen.detail.fewerDetails': 'Λιγότερες λεπτομέρειες',
+  'lumen.movie.fact.release': 'Κυκλοφορία',
+  'lumen.movie.fact.studio': 'Στούντιο',
+  'lumen.detail.castCrew': 'Ηθοποιοί και συντελεστές',
+  'lumen.detail.details': 'Λεπτομέρειες',
+  'lumen.music.creditsDetails': 'Συντελεστές και λεπτομέρειες',
+  'lumen.me.libraryTools': 'Βιβλιοθήκη και εργαλεία',
+  'lumen.admin.home.mediaServices': 'Υπηρεσίες πολυμέσων',
+  'lumen.detail.allEditions': 'Και οι {count} εκδόσεις',
+  'lumen.detail.showFewer': 'Εμφάνιση λιγότερων',
+  'lumen.bookDetail.allNarrations': 'Και οι {count} αφηγήσεις',
+  'lumen.bookDetail.edition': 'Έκδοση',
+  'lumen.bookDetail.ebookEpub': 'Ηλεκτρονικό βιβλίο · EPUB',
+  'lumen.bookDetail.pageCount': '{count} σελίδες',
+  'lumen.search.suggest.queries': 'Αναζητήσεις',
+  'lumen.search.suggest.recent': 'Πρόσφατα',
+  'lumen.search.suggest.people': 'Πρόσωπα',
+  'lumen.search.suggest.titles': 'Τίτλοι',
+  'lumen.search.suggest.didYouMean': 'Μήπως εννοείτε',
+  'lumen.search.suggest.owned': 'Στη βιβλιοθήκη',
+  'lumen.search.suggest.label': 'Προτάσεις αναζήτησης',
+  'lumen.search.suggest.artists': 'Καλλιτέχνες',
+  'lumen.search.suggest.albums': 'Άλμπουμ',
+  'lumen.search.suggest.songs': 'Τραγούδια',
+  'lumen.search.suggest.shows': 'Σειρές',
+  'lumen.search.top.heading': 'Κορυφαίο αποτέλεσμα',
+  'lumen.search.top.person': 'Πρόσωπο',
+  'lumen.search.top.series': 'Σειρά',
+  'lumen.search.top.movie': 'Ταινία',
+  'lumen.search.top.openSeason': 'Άνοιγμα σεζόν {season}',
+  'lumen.search.top.matches': 'Αντιστοιχίες',
+  'lumen.search.top.knownFor': 'Γνωστό από',
+  'lumen.search.showingResultsFor': 'Εμφανίζονται αποτελέσματα για «{term}»',
+  'lumen.search.didYouMean': 'Μήπως εννοείτε',
+  'lumen.search.source.video': 'Ταινίες και τηλεόραση',
+  'lumen.search.source.music': 'Μουσική',
+  'lumen.search.source.authors': 'Συγγραφείς',
+  'lumen.search.source.magazines': 'Περιοδικά',
+  'lumen.search.section.podcasts': 'Podcast',
+  'lumen.search.source.podcasts': 'Podcast',
+  'lumen.member.adminOnlyTitle': 'Αυτή η σελίδα είναι μόνο για διαχειριστές',
+  'lumen.member.adminOnlyBody':
+    'Μόνο ο διαχειριστής σας μπορεί να την ανοίξει. Ό,τι μπορείτε να χρησιμοποιήσετε βρίσκεται στις ενότητες «Ανακαλύψτε», «Αναζήτηση», «Αιτήματα» και «Εσείς».',
+  'lumen.member.notAvailable':
+    'Αυτό δεν είναι διαθέσιμο σε αυτόν τον διακομιστή. Ρωτήστε τον διαχειριστή σας.',
+  'lumen.member.askAdmin': 'Αν σας ενδιαφέρει, ρωτήστε τον διαχειριστή σας.',
+  'lumen.bookRecommendations.memberUnavailable':
+    'Οι προτάσεις βιβλίων δεν έχουν ρυθμιστεί για τον λογαριασμό σας. Ρωτήστε τον διαχειριστή σας.',
+  'lumen.request.undo': 'Αναίρεση',
+  'lumen.request.undone': 'Το αίτημα ακυρώθηκε.',
+  'lumen.request.undoFailed':
+    'Δεν ήταν δυνατή η ακύρωση από εδώ. Μπορείτε να ακυρώσετε το αίτημα στην ενότητα «Αιτήματα».',
+  'lumen.request.confirmMovieTitle': 'Να ζητήσετε το {title};',
+  'lumen.request.confirmMovieBody': 'Η λήψη ξεκινά αμέσως.',
+  'lumen.request.notNow': 'Όχι τώρα',
+  'lumen.detail.thisMovie': 'αυτή την ταινία',
+  'lumen.tv.alsoGetNewSeasons': 'Λήψη και των νέων σεζόν μόλις προβληθούν',
+  'lumen.tv.notAiredYet': 'Δεν έχει προβληθεί ακόμα',
+  'lumen.tv.nextEpisodes.one':
+    'Κατεβάζει το επόμενο επεισόδιο όσο παρακολουθείτε',
+  'lumen.tv.nextEpisodes.many':
+    'Κατεβάζει τα επόμενα {count} επεισόδια όσο παρακολουθείτε',
+  'lumen.requests.row.nextEpisode':
+    'Λήψη του επόμενου επεισοδίου όσο παρακολουθείτε',
+  'lumen.requests.row.episodesAhead':
+    'Διατηρεί {count} επεισόδια έτοιμα για τη συνέχεια όσο παρακολουθείτε',
+  'lumen.bulkBooks.inLibrary': 'Στη βιβλιοθήκη',
+  'lumen.bulkBooks.requested': 'Ζητήθηκε',
+  'lumen.bulkBooks.failedEarlier': 'Το αίτημα δεν ολοκληρώθηκε',
+  'lumen.bulkBooks.blocked': 'Δεν μπορεί να ζητηθεί',
+  'lumen.bulkBooks.outcome.created': 'Ζητήθηκε',
+  'lumen.bulkBooks.outcome.inLibrary': 'Υπάρχει ήδη στη βιβλιοθήκη',
+  'lumen.bulkBooks.outcome.alreadyRequested': 'Έχει ήδη ζητηθεί',
+  'lumen.bulkBooks.outcome.failedRequest':
+    'Το προηγούμενο αίτημά σας δεν ολοκληρώθηκε',
+  'lumen.bulkBooks.outcome.blocklisted': 'Δεν μπορεί να ζητηθεί',
+  'lumen.bulkBooks.outcome.editionUnavailable':
+    'Η συγκεκριμένη αφήγηση δεν είναι διαθέσιμη. Δοκιμάστε την επιλογή «Οποιοσδήποτε αφηγητής στα αγγλικά».',
+  'lumen.bulkBooks.outcome.quota': 'Έχετε ξεπεράσει το όριο αιτημάτων σας',
+  'lumen.bulkBooks.outcome.notAllowed':
+    'Ο λογαριασμός σας δεν έχει δικαίωμα να ζητήσει αυτόν τον τίτλο',
+  'lumen.bulkBooks.outcome.unavailable':
+    'Δεν ήταν δυνατή η υποβολή αιτήματος για αυτόν τον τίτλο. Δοκιμάστε ξανά αργότερα.',
+  'lumen.bulkBooks.retryFailed':
+    'Δεν ήταν δυνατή η επανάληψη του αιτήματος για αυτόν τον τίτλο',
+  'lumen.bulkBooks.retrying': 'Νέα προσπάθεια σε εξέλιξη',
+  'lumen.bulkBooks.retry': 'Δοκιμάστε ξανά',
+  'lumen.bulkBooks.narrator': 'Αφηγητής',
+  'lumen.bulkBooks.anyNarrator': 'Οποιοσδήποτε αφηγητής στα αγγλικά',
+  'lumen.bulkBooks.sameNarrator': 'Ίδιος αφηγητής για όλη τη σειρά',
+  'lumen.bulkBooks.narratorCoverage':
+    '{narrator} · {covered} από {total} βιβλία',
+  'lumen.bulkBooks.sameNarratorHelp':
+    'Για τα βιβλία που δεν έχει ηχογραφήσει ο συγκεκριμένος αφηγητής, επιλέγεται άλλος αφηγητής στα αγγλικά.',
+  'lumen.cards.bookRetrying': 'Νέα προσπάθεια για το {title} · {format}',
+  'lumen.cards.retryFailed': 'Δεν ήταν δυνατή η επανάληψη του αιτήματος',
+  'lumen.cards.retryInstead':
+    'Το προηγούμενο αίτημά σας για το {title} δεν ολοκληρώθηκε. Επιλέξτε «Δοκιμάστε ξανά» για να το επαναλάβετε.',
+  'lumen.cards.retryBookLabel': 'Δοκιμάστε ξανά για το {title} ({format})',
+  'lumen.cards.retry': 'Δοκιμάστε ξανά',
+  'lumen.bookDetail.retryInstead':
+    'Το προηγούμενο αίτημά σας για αυτό το βιβλίο δεν ολοκληρώθηκε. Επιλέξτε «Δοκιμάστε ξανά» για να το επαναλάβετε.',
+  'lumen.bookDetail.retrying': 'Νέα προσπάθεια για το {title}',
+  'lumen.bookDetail.retryFailed': 'Δεν ήταν δυνατή η επανάληψη του αιτήματος',
+  'lumen.bookDetail.askForBookAccess':
+    'Ζητήστε από τον διαχειριστή σας πρόσβαση στα βιβλία',
+  'lumen.bookDetail.retryRequest': 'Επανάληψη αιτήματος',
+  'lumen.bulkBooks.retryTitle': 'Επανάληψη για {title}',
+  'lumen.bulkBooks.outcome.editionUnavailableEbook':
+    'Δεν μπορείτε να ζητήσετε αυτή την έκδοση.',
+  'lumen.requests.row.queuedDetail':
+    'Η λήψη είναι σε αναμονή και θα ξεκινήσει σύντομα.',
+  'lumen.member.notOnAccount':
+    'Δεν είναι διαθέσιμο στον λογαριασμό σας. Ρωτήστε τον διαχειριστή σας.',
+  'lumen.collectors.unavailableMember':
+    'Αν θέλετε να ενεργοποιηθούν, ζητήστε το από τον διαχειριστή σας.',
+  'lumen.swipe.turnedOff':
+    'Η Σάρωση είναι απενεργοποιημένη σε αυτόν τον διακομιστή. Ρωτήστε τον διαχειριστή σας.',
+  'lumen.requestHistory.downloads.one': '{count} λήψη',
+  'lumen.requestHistory.downloads.two': '{count} λήψεις',
+  'lumen.requestHistory.downloads.few': '{count} λήψεις',
+  'lumen.requestHistory.downloads.many': '{count} λήψεις',
+  'lumen.requestHistory.downloads.other': '{count} λήψεις',
+  'lumen.requestFiles.notOffered':
+    'Αυτός ο διακομιστής δεν προσφέρει λήψεις. Μπορείτε όμως να παρακολουθείτε, να διαβάζετε ή να ακούτε περιεχόμενο στη βιβλιοθήκη.',
+  'lumen.requestFiles.otherRequest':
+    'Αυτός ο τίτλος προστέθηκε στη βιβλιοθήκη μετά από αίτημα άλλου χρήστη. Οι λήψεις είναι διαθέσιμες μόνο για δικά σας αιτήματα, οπότε δεν υπάρχει κάτι για λήψη εδώ.',
+  'lumen.detail.thisSeries': 'αυτή η σειρά',
+  'lumen.requests.row.searchingDetail':
+    'Γίνεται αναζήτηση αντιγράφου για λήψη.',
+  'lumen.requests.row.searchingDelayedDetail':
+    'Δεν έχει βρεθεί ακόμη αντίγραφο. Η αναζήτηση συνεχίζεται αυτόματα — για νέες κυκλοφορίες μπορεί να χρειαστούν μέρες ή εβδομάδες.',
+  'lumen.requests.row.searchingLongDelayedDetail':
+    'Δεν έχει βρεθεί ακόμη αντίγραφο. Η αναζήτηση συνεχίζεται αυτόματα — για νέες κυκλοφορίες μπορεί να χρειαστούν μέρες ή εβδομάδες. Αν περιμένετε ήδη τόσο καιρό, μπορείτε να ρωτήσετε έναν διαχειριστή.',
+  'lumen.request.confirmSeasonTitle':
+    'Να ζητήσετε τη σεζόν {season} της σειράς «{title}»;',
+  'lumen.request.confirmAllSeasonsTitle':
+    'Να ζητήσετε και τις {count} σεζόν της σειράς «{title}»;',
+  'lumen.request.confirmSeasonRangeTitle':
+    'Να ζητήσετε τις σεζόν {start}-{end} της σειράς «{title}»;',
+  'lumen.request.confirmSeasonsListTitle':
+    'Να ζητήσετε τις σεζόν {seasons} της σειράς «{title}»;',
+  'lumen.bookDetail.allNarrationsSearchingLong':
+    'Έχουν υποβληθεί αιτήματα για όλες τις εκδόσεις αφήγησης που μπορούμε να ζητήσουμε, αλλά δεν έχει βρεθεί ακόμη κανένα αντίγραφο.',
+  'lumen.search.top.author': 'Συγγραφέας',
+  'lumen.bulkBooks.selectedOfTotal': 'Επιλεγμένα: {selected} από {total}',
+  'lumen.bulkBooks.limitReached':
+    'Μπορείτε να επιλέξετε έως {limit} κάθε φορά.',
+  'lumen.bookDetail.hardcover': 'Σκληρόδετο',
+  'lumen.me.resetPreferencesListHelp': 'Θα γίνει επαναφορά των εξής ρυθμίσεων:',
+  'lumen.account.resetThemeOverridesQuestion':
+    'Να αναιρεθούν οι προσαρμογές του θέματος;',
+  'lumen.account.resetThemeOverridesConfirmHelp':
+    'Θα γίνει επαναφορά των εξής ρυθμίσεων:',
+  'lumen.managedMediaCategories.restoreQuestion':
+    'Να γίνει επαναφορά στις προεπιλογές του διακομιστή;',
+  'lumen.managedMediaCategories.restoreConfirmHelp':
+    'Θα γίνει επαναφορά των εξής ρυθμίσεων:',
+  'lumen.permission.manageSettingsHelp':
+    'Δεν παρέχει πρόσβαση στις ρυθμίσεις του διακομιστή, για τις οποίες απαιτούνται δικαιώματα διαχειριστή.',
+  'lumen.settingsSearch.placeholder': 'Αναζήτηση ρυθμίσεων…',
+  'lumen.settingsSearch.suggestions': 'Προτάσεις ρυθμίσεων',
+  'lumen.settingsSearch.matches': 'Ρυθμίσεις',
+  'lumen.settingsSearch.lookingFor': 'Αναζήτηση για',
+  'lumen.settingsSearch.noMatches': 'Δεν βρέθηκαν ρυθμίσεις που να ταιριάζουν.',
+  'lumen.settingsSearch.clearRecent': 'Εκκαθάριση',
+  'lumen.settingsSearch.section.overviewSetup': 'Επισκόπηση και διαμόρφωση',
+  'lumen.settingsSearch.section.peopleAccess': 'Χρήστες και πρόσβαση',
+  'lumen.settingsSearch.section.requestsCategories': 'Αιτήματα και κατηγορίες',
+  'lumen.settingsSearch.section.mediaServersPlayers':
+    'Διακομιστές και προγράμματα αναπαραγωγής πολυμέσων',
+  'lumen.settingsSearch.section.appsServices': 'Εφαρμογές και υπηρεσίες',
+  'lumen.settingsSearch.section.downloadsIndexers': 'Λήψεις και ευρετήρια',
+  'lumen.settingsSearch.section.discoveryMetadata':
+    'Ανακάλυψη και μεταδεδομένα',
+  'lumen.settingsSearch.section.memberExperience': 'Εμπειρία μελών',
+  'lumen.settingsSearch.section.notifications': 'Ειδοποιήσεις',
+  'lumen.settingsSearch.section.system': 'Σύστημα',
+  'lumen.settingsSearch.section.account': 'Λογαριασμός',
+  'lumen.settingsSearch.section.lookLanguage': 'Εμφάνιση και γλώσσα',
+  'lumen.settingsSearch.section.requests': 'Αιτήματα',
+  'lumen.settingsSearch.section.linkedAccounts': 'Συνδεδεμένοι λογαριασμοί',
+  'lumen.settingsSearch.section.playback': 'Αναπαραγωγή',
+  'lumen.settingsSearch.section.privacy': 'Απόρρητο',
+  'lumen.settingsSearch.title.you-preferred-language-overrides':
+    'Προτιμώμενες γλώσσες ανά τύπο πολυμέσων',
+  'lumen.settingsSearch.title.you-watchlist-sync':
+    'Αυτόματα αιτήματα από λίστες παρακολούθησης',
+  'lumen.settingsSearch.title.you-notification-discord':
+    'Ειδοποιήσεις μέσω Discord',
+  'lumen.settingsSearch.title.you-notification-telegram':
+    'Ειδοποιήσεις μέσω Telegram',
+  'lumen.settingsSearch.title.you-notification-pushbullet':
+    'Ειδοποιήσεις μέσω Pushbullet',
+  'lumen.settingsSearch.title.you-notification-pushover':
+    'Ειδοποιήσεις μέσω Pushover',
+  'lumen.settingsSearch.title.you-link-media-server':
+    'Σύνδεση λογαριασμού διακομιστή πολυμέσων',
+  'lumen.settingsSearch.title.you-media-server-info':
+    'Συνδεδεμένος διακομιστής πολυμέσων',
+  'lumen.settingsSearch.title.admin-user-actions':
+    'Εισαγωγή ή δημιουργία τοπικών χρηστών',
+  'lumen.settingsSearch.title.admin-lumen-discover-rows':
+    'Προεπιλεγμένες σειρές στην ενότητα «Ανακαλύψτε»',
+  'lumen.settingsSearch.title.admin-lumen-config-json':
+    'Εξαγωγή και εισαγωγή του lumen-config.json',
+  'lumen.settingsSearch.title.admin-notifications-email':
+    'Ειδοποιήσεις διακομιστή μέσω email',
+  'lumen.settingsSearch.title.admin-notifications-discord':
+    'Ειδοποιήσεις διακομιστή μέσω Discord',
+  'lumen.settingsSearch.title.admin-notifications-slack':
+    'Ειδοποιήσεις διακομιστή μέσω Slack',
+  'lumen.settingsSearch.title.admin-notifications-telegram':
+    'Ειδοποιήσεις διακομιστή μέσω Telegram',
+  'lumen.settingsSearch.title.admin-notifications-pushbullet':
+    'Ειδοποιήσεις διακομιστή μέσω Pushbullet',
+  'lumen.settingsSearch.title.admin-notifications-pushover':
+    'Ειδοποιήσεις διακομιστή μέσω Pushover',
+  'lumen.settingsSearch.title.admin-notifications-gotify':
+    'Ειδοποιήσεις διακομιστή μέσω Gotify',
+  'lumen.settingsSearch.title.admin-notifications-ntfy':
+    'Ειδοποιήσεις διακομιστή μέσω ntfy',
+  'lumen.settingsSearch.title.admin-notifications-webhook':
+    'Ειδοποιήσεις διακομιστή μέσω webhook',
+  'lumen.settingsSearch.title.admin-notifications-webpush':
+    'Ειδοποιήσεις διακομιστή μέσω Web Push',
+  'lumen.settingsSearch.help.you-my-profile':
+    'Δείτε το προφίλ του νοικοκυριού σας, τα όρια αιτημάτων και την πρόσφατη δραστηριότητα αναπαραγωγής.',
+  'lumen.settingsSearch.help.you-account-settings':
+    'Ανοίξτε τη σελίδα του λογαριασμού σας για να δείτε το πλήρες προφίλ σας και τις ρυθμίσεις γλώσσας, φακέλων αιτημάτων και κωδικού πρόσβασης.',
+  'lumen.settingsSearch.help.you-display-name':
+    'Αλλάξτε το όνομα που εμφανίζεται στο προφίλ και στα αιτήματά σας.',
+  'lumen.settingsSearch.help.you-email':
+    'Ενημερώστε τη διεύθυνση email του τοπικού σας λογαριασμού.',
+  'lumen.settingsSearch.help.you-theme':
+    'Επιλέξτε σκούρο ή ανοιχτό θέμα για το Lumen ή χρησιμοποιήστε το θέμα της συσκευής σας.',
+  'lumen.settingsSearch.help.you-card-title-view':
+    'Επιλέξτε αν οι τίτλοι στις κάρτες με αφίσα θα εμφανίζονται πάντα ή μόνο όταν περνάτε τον δείκτη από πάνω τους.',
+  'lumen.settingsSearch.help.you-display-language':
+    'Επιλέξτε τη γλώσσα για τα μενού, τα κουμπιά και τα μηνύματα του Lumen.',
+  'lumen.settingsSearch.help.you-metadata-language':
+    'Ορίστε διαφορετικό κωδικό γλώσσας μεταδεδομένων για τις περιγραφές των πολυμέσων.',
+  'lumen.settingsSearch.help.you-regional-format':
+    'Ορίστε έναν κωδικό χώρας δύο γραμμάτων για τη μορφή εμφάνισης των ημερομηνιών και των αριθμών σας.',
+  'lumen.settingsSearch.help.you-discover-region':
+    'Φιλτράρετε τις σειρές περιεχομένου στην ενότητα «Ανακαλύψτε» με βάση τη χώρα ή την περιοχή κυκλοφορίας.',
+  'lumen.settingsSearch.help.you-streaming-region':
+    'Επιλέξτε για ποια χώρα θα εμφανίζονται οι υπηρεσίες streaming που διαθέτουν το περιεχόμενο.',
+  'lumen.settingsSearch.help.you-discover-language':
+    'Φιλτράρετε τους τίτλους στην ενότητα «Ανακαλύψτε» με βάση την πρωτότυπη γλώσσα ομιλίας.',
+  'lumen.settingsSearch.help.you-preferred-language-all':
+    'Ορίστε τη γλώσσα που προτιμάτε να χρησιμοποιείται από προεπιλογή για τίτλους και περιγραφές.',
+  'lumen.settingsSearch.help.you-preferred-language-overrides':
+    'Ορίστε διαφορετική γλώσσα μεταδεδομένων για ταινίες, σειρές, μουσική ή βιβλία, ξεχωριστά για κάθε κατηγορία.',
+  'lumen.settingsSearch.help.you-card-titles-detail':
+    'Ρυθμίστε ξεχωριστά για ταινίες, σειρές, άλμπουμ και βιβλία αν θα εμφανίζονται οι τίτλοι στις κάρτες με αφίσα.',
+  'lumen.settingsSearch.help.you-book-home-sections':
+    'Επιλέξτε ποιες σειρές με βιβλία και ηχητικά βιβλία θα εμφανίζονται στην ενότητα «Ανακαλύψτε» και με ποια σειρά.',
+  'lumen.settingsSearch.help.you-discover-rows':
+    'Εμφανίστε ή αποκρύψτε επιμέρους ράφια στην αρχική οθόνη της ενότητας «Ανακαλύψτε».',
+  'lumen.settingsSearch.help.you-reset-preferences':
+    'Επαναφέρετε τις προεπιλεγμένες ρυθμίσεις του Lumen για το θέμα, την αναπαραγωγή, τα αιτήματα και τις σειρές περιεχομένου στην ενότητα «Ανακαλύψτε».',
+  'lumen.settingsSearch.help.you-advanced-theme-overrides':
+    'Προσαρμόστε τα χρώματα του θέματος ανά token CSS ή εφαρμόστε ένα από τα ενσωματωμένα θέματα.',
+  'lumen.settingsSearch.help.you-quick-request':
+    'Εμφανίστε ένα κουμπί γρήγορου αιτήματος απευθείας στις αφίσες, χωρίς να χρειάζεται να ανοίξετε τη σελίδα λεπτομερειών.',
+  'lumen.settingsSearch.help.you-whole-series':
+    'Ζητήστε από προεπιλογή όλες τις σεζόν μιας σειράς, χωρίς να τις επιλέγετε μία προς μία.',
+  'lumen.settingsSearch.help.you-narrator-choice':
+    'Ενεργοποιήστε την επιλογή αφηγητή κατά την υποβολή αιτήματος για ηχητικό βιβλίο.',
+  'lumen.settingsSearch.help.you-request-options':
+    'Ενεργοποιήστε την επιλογή διακομιστή, προφίλ ποιότητας και ριζικού φακέλου κατά την υποβολή γρήγορου αιτήματος.',
+  'lumen.settingsSearch.help.you-show-books':
+    'Συμπεριλάβετε βιβλία και ηχητικά βιβλία στην ενότητα «Ανακαλύψτε» και στην αναζήτηση του Lumen.',
+  'lumen.settingsSearch.help.you-request-limits':
+    'Δείτε πόσα αιτήματα για ταινίες, σειρές και βιβλία σάς απομένουν στην τρέχουσα περίοδο.',
+  'lumen.settingsSearch.help.you-streaming-subscriptions':
+    'Επιλέξτε τις υπηρεσίες streaming στις οποίες έχετε ήδη συνδρομή, ώστε να λαμβάνονται υπόψη στους κανόνες διαθεσιμότητας αιτημάτων.',
+  'lumen.settingsSearch.help.you-request-root-folders':
+    'Επιλέξτε τον προτιμώμενο ριζικό φάκελο προορισμού για κάθε υπηρεσία πολυμέσων.',
+  'lumen.settingsSearch.help.you-import-lists':
+    'Συνδέστε λίστες παρακολούθησης του IMDb, ράφια του Goodreads ή λίστες του Hardcover για να υποβάλλονται αυτόματα αιτήματα για τους τίτλους τους.',
+  'lumen.settingsSearch.help.you-watchlist-sync':
+    'Υποβάλετε αυτόματα αιτήματα για ταινίες, σειρές, μουσική, βιβλία, κόμικς ή περιοδικά που προσθέτετε στις λίστες παρακολούθησης.',
+  'lumen.settingsSearch.help.you-tv-watch-gate':
+    'Ορίστε αν πρέπει να ολοκληρώνετε τις προηγούμενες σεζόν μιας σειράς πριν παρακολουθήσετε τις επόμενες.',
+  'lumen.settingsSearch.help.you-tv-episode-queue':
+    'Ορίστε πόσα από τα επόμενα επεισόδια θα παραμένουν αυτόματα στην ουρά κατά την αναπαραγωγή μιας σειράς.',
+  'lumen.settingsSearch.help.you-notifications':
+    'Επιλέξτε ποιες προσωπικές ειδοποιήσεις θα λαμβάνετε και ρυθμίστε τα κανάλια αποστολής τους.',
+  'lumen.settingsSearch.help.you-notification-email':
+    'Επιλέξτε για ποια συμβάντα σχετικά με αιτήματα και πολυμέσα θα λαμβάνετε ειδοποιήσεις μέσω email.',
+  'lumen.settingsSearch.help.you-notification-openpgp':
+    'Προσθέστε ένα δημόσιο κλειδί OpenPGP για την κρυπτογράφηση των εξερχόμενων email ειδοποιήσεων.',
+  'lumen.settingsSearch.help.you-notification-discord':
+    'Ρυθμίστε τις αναφορές στο αναγνωριστικό χρήστη σας στο Discord και επιλέξτε ποια συμβάντα θα ενεργοποιούν ειδοποιήσεις.',
+  'lumen.settingsSearch.help.you-notification-telegram':
+    'Συνδέστε το αναγνωριστικό συνομιλίας σας στο Telegram και επιλέξτε ποιες ειδοποιήσεις θα λαμβάνετε.',
+  'lumen.settingsSearch.help.you-notification-pushbullet':
+    'Εισαγάγετε το διακριτικό πρόσβασης στο Pushbullet και επιλέξτε ποια συμβάντα θα ενεργοποιούν ειδοποιήσεις.',
+  'lumen.settingsSearch.help.you-notification-pushover':
+    'Ρυθμίστε τα κλειδιά σας στο Pushover, τον ήχο ειδοποίησης και τα συμβάντα που ενεργοποιούν ειδοποιήσεις.',
+  'lumen.settingsSearch.help.you-notification-webpush':
+    'Ενεργοποιήστε τις ειδοποιήσεις Web Push σε αυτό το πρόγραμμα περιήγησης και διαχειριστείτε τις συσκευές που τις λαμβάνουν.',
+  'lumen.settingsSearch.help.you-linked-accounts':
+    'Δείτε ή αποσυνδέστε τους εξωτερικούς παρόχους και τους λογαριασμούς διακομιστών πολυμέσων που χρησιμοποιείτε για σύνδεση.',
+  'lumen.settingsSearch.help.you-link-media-server':
+    'Συνδέστε τον λογαριασμό σας στο Plex ή στο Jellyfin με αυτό το προφίλ για ενιαία σύνδεση.',
+  'lumen.settingsSearch.help.you-link-identity-provider':
+    'Συνδέστε έναν πάροχο ταυτότητας OpenID Connect με τον λογαριασμό σας.',
+  'lumen.settingsSearch.help.you-tracking-accounts':
+    'Συνδέστε το Trakt, το AniList ή το Simkl για να συγχρονίζετε το ιστορικό παρακολούθησης και τις αξιολογήσεις στην ενότητα «Ανακαλύψτε».',
+  'lumen.settingsSearch.help.you-music-player':
+    'Επιλέξτε ποια εφαρμογή θα ανοίγει όταν πατάτε «Αναπαραγωγή» σε κομμάτια και άλμπουμ.',
+  'lumen.settingsSearch.help.you-music-previews':
+    'Ενεργοποιήστε τη δυνατότητα ακρόασης σύντομων αποσπασμάτων πριν ζητήσετε μουσικά άλμπουμ.',
+  'lumen.settingsSearch.help.you-library-tools':
+    'Σύνδεσμοι γρήγορης πρόσβασης στις ενότητες «Τα πολυμέσα μου», «Λίστα παρακολούθησης», «Ημερολόγιο», «Λήψεις» και «Προβλήματα».',
+  'lumen.settingsSearch.help.you-password':
+    'Ορίστε ή αλλάξτε τον κωδικό πρόσβασης για τοπική σύνδεση στο SeerrNG.',
+  'lumen.settingsSearch.help.you-client-tokens':
+    'Δημιουργήστε προσωπικά διακριτικά API με συγκεκριμένα δικαιώματα για βοηθητικές εφαρμογές ή σενάρια εντολών.',
+  'lumen.settingsSearch.help.you-saved-client-tokens':
+    'Δείτε τα ενεργά διακριτικά πελατών και ανακαλέστε όσα δεν εμπιστεύεστε πλέον.',
+  'lumen.settingsSearch.help.you-permissions-view':
+    'Δείτε τα δικαιώματα που έχει εκχωρήσει ένας διαχειριστής στον λογαριασμό σας.',
+  'lumen.settingsSearch.help.you-maturity-controls':
+    'Ρυθμίστε τους περιορισμούς βάσει ηλικιακής κατάταξης και την πρόσβαση σε περιεχόμενο ενηλίκων για αυτόν τον λογαριασμό.',
+  'lumen.settingsSearch.help.you-media-server-info':
+    'Δείτε ποια εγκατάσταση διακομιστή πολυμέσων έχει οριστεί για τον λογαριασμό σας.',
+  'lumen.settingsSearch.help.admin-setup-guide':
+    'Ακολουθήστε βήμα προς βήμα την αρχική ρύθμιση του διακομιστή πολυμέσων, της βιβλιοθήκης, του προγράμματος λήψεων και των υπηρεσιών.',
+  'lumen.settingsSearch.help.admin-general':
+    'Ρυθμίστε τον τίτλο της εγκατάστασης, το δημόσιο URL, τις μεθόδους σύνδεσης και τις προεπιλογές του περιβάλλοντος χρήσης.',
+  'lumen.settingsSearch.help.admin-application-title':
+    'Ορίστε τον τίτλο του διακομιστή που εμφανίζεται στους τίτλους, στα email και στις κεφαλίδες.',
+  'lumen.settingsSearch.help.admin-application-url':
+    'Ορίστε το δημόσιο βασικό URL που χρησιμοποιείται στα email, στις προσκλήσεις και στους συνδέσμους ειδοποιήσεων.',
+  'lumen.settingsSearch.help.admin-youtube-url':
+    'Ορίστε ένα URL για το δικό σας περιβάλλον Invidious ή YouTube, ώστε οι σύνδεσμοι των τρέιλερ να ανοίγουν εκεί.',
+  'lumen.settingsSearch.help.admin-default-interface':
+    'Επιλέξτε τι θα βλέπουν αρχικά οι επισκέπτες: το πλήρες SeerrNG, το ενσωματωμένο Lumen ή το αυτόνομο Lumen.',
+  'lumen.settingsSearch.help.admin-enforce-default-frontend':
+    'Ανακατευθύνετε όλους τους επισκέπτες στο προεπιλεγμένο περιβάλλον χρήσης, χωρίς να τους επιτρέπετε να το αλλάξουν.',
+  'lumen.settingsSearch.help.admin-lock-lumen-non-admins':
+    'Ανακατευθύνετε τους μη συνδεδεμένους επισκέπτες και τους χρήστες χωρίς δικαιώματα διαχειριστή από τις κλασικές σελίδες του SeerrNG στο ενσωματωμένο Lumen και αποκρύψτε τους συνδέσμους προς το SeerrNG από τη σελίδα σύνδεσης.',
+  'lumen.settingsSearch.help.admin-other-users-availability':
+    'Ορίστε αν τα μέλη μπορούν να βλέπουν τη διαθεσιμότητα τίτλων που έχουν ζητήσει άλλοι λογαριασμοί.',
+  'lumen.settingsSearch.help.admin-cache-images':
+    'Προωθήστε τα αιτήματα για αφίσες και εικόνες προφίλ από το TMDB μέσω του διακομιστή SeerrNG και αποθηκεύστε τις εικόνες στην τοπική προσωρινή μνήμη.',
+  'lumen.settingsSearch.help.admin-version-check':
+    'Ελέγχετε περιοδικά τις εκδόσεις στο GitHub για νεότερες εκδόσεις του SeerrNG.',
+  'lumen.settingsSearch.help.admin-api-key':
+    'Δείτε, αντιγράψτε ή δημιουργήστε εκ νέου το κλειδί API που χρησιμοποιούν τα εργαλεία αυτοματισμού για ολόκληρο τον διακομιστή.',
+  'lumen.settingsSearch.help.admin-spotify-import':
+    'Ρυθμίστε τα διαπιστευτήρια της εφαρμογής-πελάτη Spotify, ώστε οι χρήστες να μπορούν να εισάγουν λίστες αναπαραγωγής και άλμπουμ από το Spotify.',
+  'lumen.settingsSearch.help.admin-download-path-mappings':
+    'Αντιστοιχίστε τις απομακρυσμένες διαδρομές βιβλιοθήκης του Radarr, του Sonarr, του Lidarr ή του Bookshelf σε τοπικά σημεία προσάρτησης μόνο για ανάγνωση.',
+  'lumen.settingsSearch.help.admin-users':
+    'Περιηγηθείτε στους λογαριασμούς, επεξεργαστείτε τα δικαιώματα, τα όρια και τις κατηγορίες ανά χρήστη ή καταργήστε χρήστες.',
+  'lumen.settingsSearch.help.admin-user-actions':
+    'Εισαγάγετε χρήστες απευθείας από τον διακομιστή πολυμέσων ή δημιουργήστε τοπικούς λογαριασμούς με email και κωδικό πρόσβασης.',
+  'lumen.settingsSearch.help.admin-default-permissions':
+    'Ορίστε την προεπιλεγμένη μάσκα δικαιωμάτων για λογαριασμούς που δημιουργούνται ή εισάγονται.',
+  'lumen.settingsSearch.help.admin-local-login':
+    'Επιτρέψτε στους χρήστες να συνδέονται με email ή όνομα χρήστη και κωδικό πρόσβασης SeerrNG.',
+  'lumen.settingsSearch.help.admin-media-server-login':
+    'Επιτρέψτε τη σύνδεση με διαπιστευτήρια Plex, Jellyfin ή Emby.',
+  'lumen.settingsSearch.help.admin-new-plex-login':
+    'Δημιουργήστε αυτόματα λογαριασμούς για τους φίλους του διακομιστή Plex όταν συνδέονται για πρώτη φορά.',
+  'lumen.settingsSearch.help.admin-jellyfin-quick-connect':
+    'Απαιτήστε από τους χρήστες του Jellyfin να συνδέονται με κωδικούς Quick Connect αντί για κωδικούς πρόσβασης.',
+  'lumen.settingsSearch.help.admin-restrict-admin-signin':
+    'Περιορίστε τη σύνδεση διαχειριστών σε έμπιστα υποδίκτυα LAN ή εύρη CIDR του VPN.',
+  'lumen.settingsSearch.help.admin-allowed-admin-networks':
+    'Καταχωρίστε τις διευθύνσεις IP και τα εύρη CIDR από τα οποία επιτρέπεται η σύνδεση διαχειριστών.',
+  'lumen.settingsSearch.help.admin-age-gate':
+    'Αποκρύψτε περιεχόμενο ενηλίκων και τίτλους για ώριμο κοινό σε επίπεδο διακομιστή για λογαριασμούς με περιορισμούς.',
+  'lumen.settingsSearch.help.admin-age-gate-default':
+    'Εφαρμόστε αυτόματα τους ηλικιακούς περιορισμούς στους λογαριασμούς για τους οποίους δεν έχει οριστεί διαφορετική ρύθμιση.',
+  'lumen.settingsSearch.help.admin-age-gate-country':
+    'Επιλέξτε τη χώρα της οποίας ο φορέας κατάταξης καθορίζει την ηλικιακή σήμανση ταινιών και σειρών.',
+  'lumen.settingsSearch.help.admin-request-defaults':
+    'Ρυθμίστε τους γενικούς κανόνες για αιτήματα 4K, μεμονωμένες σεζόν, ειδικά επεισόδια και προαπαιτούμενη παρακολούθηση.',
+  'lumen.settingsSearch.help.admin-4k-requests':
+    'Ενεργοποιήστε ή απενεργοποιήστε τα αιτήματα για ταινίες και σειρές σε 4K σε ολόκληρη την εγκατάσταση.',
+  'lumen.settingsSearch.help.admin-partial-requests':
+    'Επιτρέψτε στους χρήστες να ζητούν μεμονωμένες σεζόν αντί για ολόκληρη τη σειρά.',
+  'lumen.settingsSearch.help.admin-special-episodes':
+    'Επιτρέψτε την υποβολή αιτημάτων για ειδικά επεισόδια της σεζόν 0 μαζί με τις κανονικές σεζόν.',
+  'lumen.settingsSearch.help.admin-track-episode-availability':
+    'Παρακολουθήστε τη διαθεσιμότητα κάθε επεισοδίου με συγχρονισμό από τον διακομιστή πολυμέσων.',
+  'lumen.settingsSearch.help.admin-tv-watch-gate-global':
+    'Απαιτήστε από τους χρήστες να έχουν ολοκληρώσει την παρακολούθηση της προηγούμενης σεζόν πριν ζητήσουν επόμενες σεζόν της σειράς.',
+  'lumen.settingsSearch.help.admin-person-bulk-requests':
+    'Επιτρέψτε την υποβολή αιτήματος για όλες τις ταινίες της φιλμογραφίας ενός προσώπου με μία ενέργεια.',
+  'lumen.settingsSearch.help.admin-default-quotas':
+    'Ορίστε όρια αιτημάτων για όλη την εγκατάσταση και κυλιόμενες περιόδους σε ημέρες ανά τύπο πολυμέσων.',
+  'lumen.settingsSearch.help.admin-available-categories':
+    'Ενεργοποιήστε ή απενεργοποιήστε για όλη την εγκατάσταση τις κατηγορίες Ταινίες, Σειρές, Μουσική, Βιβλία, Κόμικς, Περιοδικά, Ενηλίκων ή Λογισμικό.',
+  'lumen.settingsSearch.help.admin-default-user-categories':
+    'Επιλέξτε ποιες κατηγορίες πολυμέσων θα είναι ενεργές από προεπιλογή για τους νέους χρήστες.',
+  'lumen.settingsSearch.help.admin-override-rules':
+    'Δρομολογήστε τα αιτήματα που πληρούν τους κανόνες σε συγκεκριμένα προφίλ και φακέλους του Radarr, του Sonarr, του Lidarr ή του Bookshelf.',
+  'lumen.settingsSearch.help.admin-media-libraries':
+    'Ρυθμίστε τη σύνδεση με το Plex, το Jellyfin ή το Emby και επιλέξτε ποιες βιβλιοθήκες θα σαρώνονται.',
+  'lumen.settingsSearch.help.admin-full-library-scan':
+    'Ξεκινήστε ή ακυρώστε την πλήρη σάρωση διαθεσιμότητας σε όλες τις ενεργές βιβλιοθήκες των διακομιστών πολυμέσων.',
+  'lumen.settingsSearch.help.admin-jellystat':
+    'Συνδέστε το Jellystat για να εμφανίζονται στατιστικά αναπαραγωγής και ιστορικό παρακολούθησης από το Jellyfin και το Emby.',
+  'lumen.settingsSearch.help.admin-navidrome':
+    'Συνδέστε το Navidrome για να συγχρονίζετε τη διαθεσιμότητα της μουσικής βιβλιοθήκης και τα δεδομένα αναπαραγωγής.',
+  'lumen.settingsSearch.help.admin-audiobookshelf':
+    'Συνδέστε το Audiobookshelf για συγχρονισμό της βιβλιοθήκης βιβλίων και ηχητικών βιβλίων και για συνδέσμους αναπαραγωγής.',
+  'lumen.settingsSearch.help.admin-kavita':
+    'Συνδέστε το Kavita για να συγχρονίζετε τα βιβλία, τα μάνγκα, τα κόμικς και τα περιοδικά της βιβλιοθήκης σας.',
+  'lumen.settingsSearch.help.admin-readmeabook':
+    'Συνδέστε το ReadMeABook για να παρακολουθείτε τη διαθεσιμότητα ηχητικών βιβλίων ή να υποβάλλετε αιτήματα για αυτά.',
+  'lumen.settingsSearch.help.admin-reader-delivery':
+    'Συνδέστε εγκαταστάσεις Grimmory ή Bookorbit και διαχειριστείτε ράφια ανάγνωσης Kobo ή OPDS.',
+  'lumen.settingsSearch.help.admin-managed-shelves':
+    'Ελέγξτε και αφαιρέστε διαχειριζόμενες συλλογές Kobo και ράφια αποστολής σε συσκευές ανάγνωσης.',
+  'lumen.settingsSearch.help.admin-library-migration':
+    'Δείτε εκ των προτέρων ποια αρχεία βιβλίων ή ηχητικών βιβλίων θα μετακινηθούν και μετακινήστε τα με ασφάλεια μεταξύ ριζικών φακέλων του BookshelfNG.',
+  'lumen.settingsSearch.help.admin-radarr':
+    'Ρυθμίστε εγκαταστάσεις Radarr για αυτοματοποίηση της προσθήκης ταινιών σε τυπική ανάλυση και 4K.',
+  'lumen.settingsSearch.help.admin-sonarr':
+    'Ρυθμίστε εγκαταστάσεις Sonarr για αυτοματοποίηση της προσθήκης τηλεοπτικών σειρών και άνιμε.',
+  'lumen.settingsSearch.help.admin-lidarr':
+    'Ρυθμίστε εγκαταστάσεις Lidarr για αυτοματοποίηση της προσθήκης άλμπουμ και μουσικής.',
+  'lumen.settingsSearch.help.admin-aurral':
+    'Ρυθμίστε τις συνδέσεις με το Aurral για μουσικά κομμάτια, λίστες αναπαραγωγής και αναπαραγωγή στο πρόγραμμα περιήγησης.',
+  'lumen.settingsSearch.help.admin-books':
+    'Ρυθμίστε τις υπηρεσίες BookshelfNG, Readarr, Bindery ή Bookorbit για αιτήματα βιβλίων και ηχητικών βιβλίων.',
+  'lumen.settingsSearch.help.admin-lazylibrarian':
+    'Ρυθμίστε εγκαταστάσεις LazyLibrarian για αυτοματοποιημένα αιτήματα ηλεκτρονικών και ηχητικών βιβλίων.',
+  'lumen.settingsSearch.help.admin-mylar':
+    'Ρυθμίστε τις υπηρεσίες Mylar3 για τεύχη και σειρές κόμικς.',
+  'lumen.settingsSearch.help.admin-kapowarr':
+    'Ρυθμίστε τις υπηρεσίες Kapowarr για συλλογές ψηφιακών κόμικς.',
+  'lumen.settingsSearch.help.admin-backissue':
+    'Ρυθμίστε εγκαταστάσεις BackIssue για τεύχη κόμικς και περιοδικών.',
+  'lumen.settingsSearch.help.admin-whisparr':
+    'Ρυθμίστε τις υπηρεσίες Whisparr v3 για αιτήματα πολυμέσων της κατηγορίας Ενηλίκων.',
+  'lumen.settingsSearch.help.admin-sportarr':
+    'Ρυθμίστε τις συνδέσεις με το Sportarr για αθλητικές διοργανώσεις και αυτόματη εγγραφή.',
+  'lumen.settingsSearch.help.admin-tunerr':
+    'Συνδέστε το Tunerr για ροές δεδομένων τηλεοπτικού προγράμματος, αντιστοίχιση καναλιών και συγχρονισμό του οδηγού προγράμματος με το Sportarr.',
+  'lumen.settingsSearch.help.admin-soulseek':
+    'Ρυθμίστε τη διασύνδεση με το Soulseek για απόκτηση μουσικής.',
+  'lumen.settingsSearch.help.admin-software-acquisition':
+    'Ρυθμίστε το Romarr, το Questarr, τους καταλόγους εξομοίωσης και τα διαπιστευτήρια εισαγωγής της βιβλιοθήκης Steam.',
+  'lumen.settingsSearch.help.admin-recognition':
+    'Ενεργοποιήστε την υποβολή αιτημάτων μέσω κοινοποίησης, την τοπική αναγνώριση κειμένου (OCR) και την αντιστοίχιση τίτλων με τεχνητή νοημοσύνη από στιγμιότυπα οθόνης που μεταφορτώνουν οι χρήστες.',
+  'lumen.settingsSearch.help.admin-swipe':
+    'Ενεργοποιήστε τη Σάρωση για προτάσεις και ρυθμίστε τα μοντέλα προτάσεων της Anthropic ή της OpenAI.',
+  'lumen.settingsSearch.help.admin-prowlarr':
+    'Συνδέστε το Prowlarr για διαδραστική αναζήτηση σε ευρετήρια, αντιστοίχιση κατηγοριών και διαγνωστικούς ελέγχους ευρετηρίων.',
+  'lumen.settingsSearch.help.admin-prowlarr-search-limits':
+    'Ορίστε πόσες αναζητήσεις σε ευρετήρια του Prowlarr μπορεί να κάνει κάθε χρήστης ανά λεπτό.',
+  'lumen.settingsSearch.help.admin-download-clients':
+    'Συνδέστε το qBittorrent, το Transmission, το Deluge, το rTorrent, το SABnzbd ή το TorrentNG για να βλέπετε την κατάσταση των λήψεων σε πραγματικό χρόνο.',
+  'lumen.settingsSearch.help.admin-download-refresh':
+    'Ορίστε πόσο συχνά το SeerrNG ελέγχει την πρόοδο των λήψεων στα συνδεδεμένα προγράμματα λήψης.',
+  'lumen.settingsSearch.help.admin-connection-hosts':
+    'Αποθηκεύστε ονόματα κεντρικών υπολογιστών και διευθύνσεις IP για επαναχρησιμοποίηση σε URL εσωτερικών υπηρεσιών Docker ή τοπικού δικτύου.',
+  'lumen.settingsSearch.help.admin-discovery-credentials':
+    'Ρυθμίστε τα διαπιστευτήρια API του διακομιστή για τις διασυνδέσεις με το Trakt, το AniList και το Simkl.',
+  'lumen.settingsSearch.help.admin-discovery-regions':
+    'Ορίστε τις προεπιλεγμένες περιοχές για την ενότητα «Ανακαλύψτε» και τις υπηρεσίες streaming, καθώς και ποια είδη ή ποιες περιοχές θα εμφανίζονται.',
+  'lumen.settingsSearch.help.admin-automatic-blocklist':
+    'Αποκρύψτε αυτόματα από την ενότητα «Ανακαλύψτε» τους τίτλους με αποκλεισμένες ετικέτες ή είδη του TMDB.',
+  'lumen.settingsSearch.help.admin-streaming-policy':
+    'Αποκλείστε αιτήματα για τίτλους που είναι ήδη διαθέσιμοι στις υπηρεσίες streaming των χρηστών ή εμφανίστε σχετική προειδοποίηση.',
+  'lumen.settingsSearch.help.admin-curated-packs':
+    'Δημοσιεύστε ή καταργήστε κοινόχρηστα πακέτα JSON που διορθώνουν την αντιστοίχιση τίτλων μεταξύ των πηγών ανακάλυψης.',
+  'lumen.settingsSearch.help.admin-metadata-video':
+    'Επιλέξτε αν τα μεταδεδομένα για τηλεοπτικές σειρές και άνιμε θα προέρχονται από το TMDB ή το TheTVDB.',
+  'lumen.settingsSearch.help.admin-metadata-music':
+    'Ρυθμίστε τον αριθμό των ταυτόχρονων αιτημάτων και τον ρυθμό αιτημάτων ανά δευτερόλεπτο για το MusicBrainz και το Cover Art Archive.',
+  'lumen.settingsSearch.help.admin-metadata-books':
+    'Περιορίστε τα αιτήματα για βιβλία σε επαληθευμένες εκδόσεις, χρησιμοποιώντας συγκεκριμένους κωδικούς γλώσσας τριών γραμμάτων.',
+  'lumen.settingsSearch.help.admin-metadata-credentials':
+    'Καταχωρίστε προαιρετικά token API ή στοιχεία επικοινωνίας για το TVDB, το MusicBrainz και το Cover Art Archive.',
+  'lumen.settingsSearch.help.admin-member-experience':
+    'Ρυθμίστε την ταυτότητα της εγκατάστασης, τις προεπιλογές και τα κλειδώματα για τα μέλη, καθώς και την ορατότητα της σελίδας «Εσείς».',
+  'lumen.settingsSearch.help.admin-lumen-signin-server':
+    'Προσαρμόστε το όνομα του προϊόντος διακομιστή πολυμέσων, τη διάταξη των κουμπιών σύνδεσης και τους συνοδευτικούς συνδέσμους.',
+  'lumen.settingsSearch.help.admin-lumen-login-full-seerr':
+    'Εμφανίζει στη σελίδα σύνδεσης ένα κουμπί που ανοίγει το πλήρες περιβάλλον του SeerrNG. Απενεργοποιήστε το για να παραμένουν οι χρήστες στο Lumen.',
+  'lumen.settingsSearch.help.admin-lumen-branding':
+    'Ορίστε τον τίτλο του Lumen, ανεβάστε προσαρμοσμένο λογότυπο και εικονίδιο καρτέλας και επιλέξτε το πλαίσιο του λογότυπου.',
+  'lumen.settingsSearch.help.admin-lumen-defaults':
+    'Ορίστε για όλους το προεπιλεγμένο θέμα και τις προεπιλογές για τα αιτήματα ή κλειδώστε τις ρυθμίσεις ώστε να μην μπορούν να τις αλλάξουν τα μέλη.',
+  'lumen.settingsSearch.help.admin-lumen-discover-rows':
+    'Ορίστε ποιες σειρές περιεχομένου εμφανίζονται από προεπιλογή στην ενότητα «Ανακαλύψτε» και ποιες ρυθμίσεις κλειδώνουν για τους λογαριασμούς των μελών.',
+  'lumen.settingsSearch.help.admin-lumen-music-apps':
+    'Επιλέξτε ποιες εφαρμογές αναπαραγωγής μουσικής (Plex, Aurral, Hearth) βλέπουν τα μέλη και ποια είναι η προεπιλεγμένη.',
+  'lumen.settingsSearch.help.admin-lumen-you-page':
+    'Αποκρύψτε επιμέρους ενότητες ή ολόκληρη τη σελίδα «Εσείς» από τα μέλη που δεν είναι διαχειριστές.',
+  'lumen.settingsSearch.help.admin-lumen-config-json':
+    'Αποθηκεύστε τις αλλαγές για όλους, αντιγράψτε ή κατεβάστε το lumen-config.json ή εισαγάγετε ένα υπάρχον αρχείο ρυθμίσεων.',
+  'lumen.settingsSearch.help.admin-notifications-email':
+    'Διαμορφώστε τις καθολικές ρυθμίσεις SMTP, την ταυτότητα αποστολέα, την κρυπτογράφηση και την υπογραφή PGP για τις ειδοποιήσεις μέσω email.',
+  'lumen.settingsSearch.help.admin-notifications-discord':
+    'Συνδέστε ένα URL webhook του Discord και επιλέξτε ποια συμβάντα του διακομιστή θα δημοσιεύονται.',
+  'lumen.settingsSearch.help.admin-notifications-slack':
+    'Συνδέστε ένα URL webhook του Slack και ρυθμίστε διαδραστικές ή ενημερωτικές ειδοποιήσεις καναλιού.',
+  'lumen.settingsSearch.help.admin-notifications-telegram':
+    'Ορίστε το token του bot Telegram και το ID συνομιλίας για αυτόματες ειδοποιήσεις του διακομιστή.',
+  'lumen.settingsSearch.help.admin-notifications-pushbullet':
+    'Ρυθμίστε ένα token πρόσβασης Pushbullet και μια ετικέτα καναλιού για ολόκληρο τον διακομιστή.',
+  'lumen.settingsSearch.help.admin-notifications-pushover':
+    'Ρυθμίστε τα κλειδιά εφαρμογής και χρήστη του Pushover για ειδοποιήσεις push σε κινητές συσκευές.',
+  'lumen.settingsSearch.help.admin-notifications-gotify':
+    'Συνδέστε έναν δικό σας διακομιστή Gotify με το URL του και το token εφαρμογής.',
+  'lumen.settingsSearch.help.admin-notifications-ntfy':
+    'Στείλτε ειδοποιήσεις σε ένα θέμα ntfy μέσω του URL του διακομιστή, με προαιρετικό έλεγχο ταυτότητας.',
+  'lumen.settingsSearch.help.admin-notifications-webhook':
+    'Στείλτε προσαρμοσμένα δεδομένα JSON σε ένα endpoint webhook μέσω HTTP, με προσαρμοσμένες κεφαλίδες.',
+  'lumen.settingsSearch.help.admin-notifications-webpush':
+    'Ενεργοποιήστε τις ειδοποιήσεις Web Push στο πρόγραμμα περιήγησης για τους χρήστες όλης της εγκατάστασης.',
+  'lumen.settingsSearch.help.admin-network':
+    'Ρυθμίστε την προστασία CSRF, την προτίμηση IPv4, τους αξιόπιστους διακομιστές μεσολάβησης, τα χρονικά όρια, τη μεσολάβηση εξερχόμενης κίνησης και το HTTPS.',
+  'lumen.settingsSearch.help.admin-csrf-protection':
+    'Απορρίψτε αιτήματα από άλλους ιστοτόπους που αποστέλλονται μέσω προγράμματος περιήγησης και αλλάζουν την κατάσταση της εφαρμογής, όταν χρησιμοποιείται HTTPS.',
+  'lumen.settingsSearch.help.admin-force-ipv4':
+    'Δώστε προτεραιότητα στην επίλυση διευθύνσεων IPv4 έναντι των IPv6 κατά τη σύνδεση με εξωτερικές υπηρεσίες.',
+  'lumen.settingsSearch.help.admin-trust-proxy':
+    'Αποδεχτείτε τις προωθούμενες κεφαλίδες του προγράμματος-πελάτη όταν το SeerrNG βρίσκεται πίσω από nginx, Caddy ή Traefik.',
+  'lumen.settingsSearch.help.admin-api-timeout':
+    'Ορίστε πόσα δευτερόλεπτα το πολύ θα περιμένει το SeerrNG για απάντηση από εξωτερικά API.',
+  'lumen.settingsSearch.help.admin-dns-cache-settings':
+    'Ενεργοποιήστε την προσωρινή αποθήκευση DNS στη μνήμη και ορίστε δικά σας ελάχιστα ή μέγιστα όρια TTL.',
+  'lumen.settingsSearch.help.admin-outbound-proxy':
+    'Δρομολογήστε την εξερχόμενη κίνηση HTTP και HTTPS προς υπηρεσίες μέσω διακομιστή μεσολάβησης HTTP ή SOCKS.',
+  'lumen.settingsSearch.help.admin-proxy-password':
+    'Ενημερώστε ή διαγράψτε τον κωδικό ελέγχου ταυτότητας για τον διακομιστή μεσολάβησης εξερχόμενης κίνησης.',
+  'lumen.settingsSearch.help.admin-proxy-bypass':
+    'Εξαιρέστε τοπικά υποδίκτυα ή συγκεκριμένα ονόματα κεντρικών υπολογιστών από τη μεσολάβηση εξερχόμενης κίνησης.',
+  'lumen.settingsSearch.help.admin-https-tls':
+    'Ενεργοποιήστε το HTTPS απευθείας στον διακομιστή SeerrNG με αυτοϋπογεγραμμένο ή προσαρμοσμένο πιστοποιητικό.',
+  'lumen.settingsSearch.help.admin-jobs':
+    'Δείτε τα χρονοδιαγράμματα cron, ξεκινήστε εκτελέσεις χειροκίνητα, θέστε εργασίες σε παύση ή ακυρώστε εργασίες παρασκηνίου που εκτελούνται.',
+  'lumen.settingsSearch.help.admin-logs':
+    'Αναζητήστε καταχωρίσεις στα αρχεία καταγραφής του διακομιστή σε πραγματικό χρόνο, φιλτράρετέ τες κατά επίπεδο σοβαρότητας και αντιγράψτε τες.',
+  'lumen.settingsSearch.help.admin-caches':
+    'Παρακολουθήστε τα ποσοστά εύρεσης απαντήσεων API στην προσωρινή μνήμη και εκκαθαρίστε κάθε προσωρινή μνήμη ξεχωριστά.',
+  'lumen.settingsSearch.help.admin-image-caches':
+    'Δείτε πόσες εικόνες TMDB και εικόνες προφίλ έχουν αποθηκευτεί προσωρινά και πόσο χώρο καταλαμβάνουν στον δίσκο.',
+  'lumen.settingsSearch.help.admin-dns-cache-stats':
+    'Δείτε μετρήσεις και ποσοστά επιτυχίας της προσωρινής μνήμης αναζητήσεων DNS κατά τη λειτουργία.',
+  'lumen.settingsSearch.help.admin-about':
+    'Δείτε την έκδοση του διακομιστή, την κατάσταση του commit, τη ζώνη ώρας, τις σημειώσεις έκδοσης και τις πληροφορίες απόδοσης εύσημων.',
+  'lumen.adminSettings.lockNonAdminsTitle':
+    'Περιορισμός χρηστών χωρίς δικαιώματα διαχειριστή στο Lumen',
+  'lumen.adminSettings.lockNonAdminsHelp':
+    'Ανακατευθύνει τους μη συνδεδεμένους επισκέπτες και τους χρήστες χωρίς δικαιώματα διαχειριστή από τις κλασικές σελίδες του SeerrNG στο ενσωματωμένο Lumen και αποκρύπτει τους συνδέσμους προς το SeerrNG από τη σελίδα σύνδεσης.',
+  'lumen.adminSettings.generalSettingsLink': 'Γενικές ρυθμίσεις',
+  'lumen.adminSettings.signInMethodsTitle': 'Μέθοδοι σύνδεσης',
+  'lumen.adminSettings.signInMethodsHelp':
+    'Οι μέθοδοι σύνδεσης (μόνο μέσω Plex, τοπική σύνδεση και OpenID) καθορίζονται στις ρυθμίσεις μεθόδων σύνδεσης.',
+  'lumen.adminSettings.signInMethodsLink': 'Μέθοδοι σύνδεσης',
+  'lumen.settingsSearch.help.admin-lumen-lock-non-admins':
+    'Ανακατευθύνει τους μη συνδεδεμένους επισκέπτες και τους χρήστες χωρίς δικαιώματα διαχειριστή από τις κλασικές σελίδες του SeerrNG στο ενσωματωμένο Lumen και αποκρύπτει τους συνδέσμους προς το SeerrNG από τη σελίδα σύνδεσης.',
+  'lumen.settingsSearch.help.admin-lumen-signin-methods':
+    'Οι μέθοδοι σύνδεσης (μόνο μέσω Plex, τοπική σύνδεση και OpenID) καθορίζονται στις ρυθμίσεις μεθόδων σύνδεσης.',
+  'lumen.experience.template.simple.name': 'Απλή',
+  'lumen.experience.template.simple.description':
+    'Περιλαμβάνει τις ενότητες «Ανακαλύψτε», «Αναζήτηση» και «Αιτήματα», καθώς και τις βασικές ρυθμίσεις της ενότητας «Εσείς». Αποκρύπτει τα προηγμένα εργαλεία, τα μενού επιλογής, τα αναδυόμενα πλαίσια αξιολογήσεων και τις πρόσθετες ενότητες.',
+  'lumen.experience.template.standard.name': 'Τυπική',
+  'lumen.experience.template.standard.description':
+    'Διατηρεί την προεπιλεγμένη συμπεριφορά του Lumen, με ενεργή την εξατομίκευση και χωρίς πρόσθετους περιορισμούς.',
+  'lumen.experience.template.full.name': 'Πλήρης',
+  'lumen.experience.template.full.description':
+    'Εμφανίζει όλους τους καταλόγους, τις σειρές περιεχομένου στην ενότητα «Ανακαλύψτε», τα μενού επιλογής και τις υποενότητες του «Εσείς» που επιτρέπουν τα δικαιώματα του λογαριασμού.',
+  'lumen.experience.menu.discoverHelp':
+    'Κύρια ροή της αρχικής σελίδας, με επιμελημένες σειρές περιεχομένου και προτάσεις.',
+  'lumen.experience.menu.searchHelp':
+    'Πεδίο αναζήτησης, καρτέλα «Αναζήτηση» στα κινητά και σελίδα /search.',
+  'lumen.experience.menu.moviesHelp':
+    'Επιλογή «Περιήγηση στις ταινίες» στο πλαϊνό μενού και κουμπί φίλτρου στην ενότητα «Ανακαλύψτε».',
+  'lumen.experience.menu.seriesHelp':
+    'Επιλογή «Περιήγηση στις σειρές» στο πλαϊνό μενού και κουμπί φίλτρου στην ενότητα «Ανακαλύψτε».',
+  'lumen.experience.menu.booksHelp':
+    'Κατηγορία «Βιβλία» στο μενού πλοήγησης και στις ενότητες «Ανακαλύψτε» και «Αναζήτηση».',
+  'lumen.experience.menu.audiobooksHelp':
+    'Κατηγορία «Ηχητικά βιβλία» στο μενού πλοήγησης και στις ενότητες «Ανακαλύψτε» και «Αναζήτηση».',
+  'lumen.experience.menu.musicHelp':
+    'Κατάλογος μουσικής και σελίδες αιτημάτων για μουσική.',
+  'lumen.experience.menu.podcastsHelp':
+    'Κατάλογος podcast και σελίδες αιτημάτων για podcast.',
+  'lumen.experience.menu.comicsHelp':
+    'Κατάλογος κόμικς και σελίδες αιτημάτων για κόμικς.',
+  'lumen.experience.menu.magazinesHelp':
+    'Κατάλογος περιοδικών και σελίδες αιτημάτων για περιοδικά.',
+  'lumen.experience.menu.gamesHelp':
+    'Κατάλογος παιχνιδιών, «Εύρεση παιχνιδιών» και «Τα παιχνίδια μου».',
+  'lumen.experience.menu.softwareHelp':
+    'Επιλογή υποβολής αιτήματος για λογισμικό στην ενότητα «Παιχνίδια».',
+  'lumen.experience.menu.patchesHelp':
+    'Ενότητα με μεταφράσεις ROM και διορθώσεις από την κοινότητα.',
+  'lumen.experience.menu.sportsHelp':
+    'Κατάλογος αθλητικών διοργανώσεων και αιτήματα για αυτές.',
+  'lumen.experience.menu.adultHelp':
+    'Κατηγορία «Ενηλίκων» (απαιτείται και το αντίστοιχο δικαίωμα στον λογαριασμό).',
+  'lumen.experience.menu.bookRecommendationsHelp':
+    'Σελίδα εξατομικευμένων προτάσεων βιβλίων με τεχνητή νοημοσύνη ή βάσει ομοιότητας.',
+  'lumen.experience.menu.collectorPicksHelp':
+    'Επιμελημένες επιλογές μουσικών άλμπουμ από την κοινότητα.',
+  'lumen.experience.menu.shareHelp':
+    'Επικολλήστε έναν σύνδεσμο ή μια τιμή κατακερματισμού αρχείου για να βρείτε τα αντίστοιχα πολυμέσα.',
+  'lumen.experience.menu.requestsHelp':
+    'Καρτέλα εισερχόμενων αιτημάτων και σύνδεσμος προς τα αιτήματα στο πλαϊνό μενού.',
+  'lumen.experience.menu.followingHelp':
+    'Καλλιτέχνες και συγγραφείς που ακολουθείτε, καθώς και ειδοποιήσεις για επερχόμενες κυκλοφορίες.',
+  'lumen.experience.menu.downloadsHelp':
+    'Ουρά ενεργών λήψεων (απαιτείται και το αντίστοιχο δικαίωμα).',
+  'lumen.experience.menu.indexerSearchHelp':
+    'Απευθείας αναζήτηση κυκλοφοριών (απαιτείται και το αντίστοιχο δικαίωμα).',
+  'lumen.experience.menu.issuesHelp':
+    'Λίστα αναφορών για προβλήματα αναπαραγωγής και αρχείων.',
+  'lumen.experience.menu.blocklistHelp':
+    'Λίστα αποκλεισμένων τίτλων (απαιτείται και το αντίστοιχο δικαίωμα).',
+  'lumen.experience.menu.watchlistHelp':
+    'Σελίδα με τους τίτλους της συγχρονισμένης λίστας παρακολούθησης.',
+  'lumen.experience.menu.myMediaHelp':
+    'Περιηγηθείτε στο περιεχόμενο που είναι ήδη διαθέσιμο στη βιβλιοθήκη πολυμέσων.',
+  'lumen.experience.menu.swipeHelp':
+    'Κάρτες που σύρετε για να διαλέξετε γρήγορα ταινίες και σειρές.',
+  'lumen.experience.menu.watchSessionsHelp':
+    'Ψηφοφορία για κοινές συνεδρίες παρακολούθησης του νοικοκυριού.',
+  'lumen.experience.menu.recordingsHelp':
+    'Εγγραφές DVR όταν έχει ρυθμιστεί η ζωντανή τηλεόραση.',
+  'lumen.experience.menu.calendarHelp':
+    'Ημερολόγιο με επερχόμενα επεισόδια και κυκλοφορίες.',
+  'lumen.experience.menu.comingSoonHelp':
+    'Ξεχωριστή σελίδα «Σύντομα διαθέσιμο» στο πλαϊνό μενού.',
+  'lumen.experience.menu.providersHelp':
+    'Περιήγηση στον κατάλογο με φίλτρο ανά υπηρεσία streaming.',
+  'lumen.experience.menu.youHelp':
+    'Κέντρο προσωπικών ρυθμίσεων (αν αποκρυφτεί, το εικονίδιο χρήστη ανοίγει το «Προφίλ μου»).',
+  'lumen.experience.area.menu': 'Μενού',
+  'lumen.experience.area.discover': 'Ανακαλύψτε',
+  'lumen.experience.area.requesting': 'Υποβολή αιτημάτων',
+  'lumen.experience.area.youPage': 'Σελίδα «Εσείς»',
+  'lumen.experience.area.settings': 'Ρυθμίσεις',
+  'lumen.experience.membersSee': 'Τι βλέπουν τα μέλη',
+  'lumen.experience.hidden': 'Σε απόκρυψη',
+  'lumen.experience.changed': 'Τροποποιήθηκε',
+  'lumen.experience.revertChoice': 'Αναίρεση αλλαγής',
+  'lumen.experience.profileName': 'Όνομα προφίλ',
+  'lumen.experience.basedOn': 'Με βάση το {template}',
+  'lumen.experience.previewAs': 'Προεπισκόπηση ως {name}',
+  'lumen.experience.resetToTemplate': 'Επαναφορά στο {template}',
+  'lumen.experience.overridesIntro':
+    'Οι αλλαγές αφορούν μόνο αυτό το μέλος και υπερισχύουν των ρυθμίσεων του προφίλ {profile}.',
+  'lumen.experience.clearChanges': 'Κατάργηση αλλαγών',
+  'lumen.experience.areasLabel': 'Ενότητες εμπειρίας',
+  'lumen.experience.discover.configuredShelves':
+    'Προσαρμοσμένα ράφια στην ενότητα «Ανακαλύψτε»',
+  'lumen.experience.discover.configuredShelvesHelp':
+    'Προσαρμοσμένες σειρές που ορίζει ο διαχειριστής στην ενότητα «Ανακαλύψτε».',
+  'lumen.experience.discover.bookShelves': 'Ράφια βιβλίων και ηχητικών βιβλίων',
+  'lumen.experience.discover.bookShelvesHelp':
+    'Προσωπικά ράφια ανάγνωσης που εμφανίζονται στην ενότητα «Ανακαλύψτε».',
+  'lumen.experience.discover.ratingsPopover':
+    'Αναδυόμενες βαθμολογίες στις κάρτες',
+  'lumen.experience.discover.ratingsPopoverHelp':
+    'Λεπτομέρειες βαθμολογίας όταν περνάτε τον δείκτη πάνω από την ένδειξη ή την αγγίζετε στις κάρτες ταινιών και σειρών.',
+  'lumen.experience.requesting.serverQualityPicker':
+    'Επιλογή διακομιστή, ποιότητας και 4K',
+  'lumen.experience.requesting.serverQualityPickerHelp':
+    'Επιτρέπει στα μέλη με τα κατάλληλα δικαιώματα να επιλέγουν διακομιστές Radarr/Sonarr/Readarr, ανάλυση 4K ή HD, προφίλ ποιότητας και βασικούς φακέλους.',
+  'lumen.experience.requesting.seasonPicker': 'Επιλογή σεζόν και επεισοδίων',
+  'lumen.experience.requesting.seasonPickerHelp':
+    'Εμφανίζει πλαίσια επιλογής ανά σεζόν και κουμπιά «Επιλογή σεζόν» στις τηλεοπτικές σειρές. Αν αποκρυφτούν, το αίτημα αφορά ολόκληρη τη σειρά.',
+  'lumen.experience.requesting.narratorChoice':
+    'Επιλογή αφηγητή ηχητικού βιβλίου',
+  'lumen.experience.requesting.narratorChoiceHelp':
+    'Ζητά από τα μέλη να επιλέξουν έκδοση με τον αφηγητή που προτιμούν πριν υποβάλουν αίτημα για ηχητικό βιβλίο.',
+  'lumen.experience.requesting.quickRequest': 'Γρήγορο αίτημα από αφίσα',
+  'lumen.experience.requesting.quickRequestHelp':
+    'Εμφανίζει κουμπιά γρήγορου αιτήματος όταν ο δείκτης περνά πάνω από την αφίσα και στις κάρτες για οθόνες αφής.',
+  'lumen.experience.requesting.quickRequestOptions':
+    'Πλαίσιο επιλογών για γρήγορα αιτήματα',
+  'lumen.experience.requesting.quickRequestOptionsHelp':
+    'Ζητά επιλογή διακομιστή και φακέλου για γρήγορα αιτήματα από αφίσες, αντί να τα υποβάλλει με ένα πάτημα χρησιμοποιώντας τις προεπιλογές.',
+  'lumen.experience.youPage.showPage': 'Σελίδα και καρτέλα «Εσείς»',
+  'lumen.experience.youPage.showPageHelp':
+    'Αν την αποκρύψετε, η καρτέλα «Εσείς» δεν εμφανίζεται και η εικόνα προφίλ ανοίγει τη σελίδα «Το προφίλ μου».',
+  'lumen.experience.defaultTheme': 'Αρχικό θέμα',
+  'lumen.experience.defaultThemeHelp':
+    'Εφαρμόζεται μέχρι το μέλος να επιλέξει δικό του θέμα.',
+  'lumen.experience.filterSettings': 'Φιλτράρισμα προσωπικών ρυθμίσεων',
+  'lumen.experience.sectionTitle': 'Προφίλ εμπειρίας',
+  'lumen.experience.sectionHelp':
+    'Επιλέξτε τι βλέπουν τα μέλη με βάση το προφίλ τους. Οι διαχειριστές βλέπουν πάντα τα πάντα, εκτός αν χρησιμοποιούν την προεπισκόπηση.',
+  'lumen.experience.backToProfiles': 'Επιστροφή στα προφίλ εμπειρίας',
+  'lumen.experience.resetDone':
+    'Επαναφέρθηκαν οι προεπιλογές του προτύπου {template}.',
+  'lumen.experience.customBase': 'Προσαρμοσμένο',
+  'lumen.experience.onePerson': '1 άτομο',
+  'lumen.experience.peopleCount': '{count} άτομα',
+  'lumen.experience.defaultBadge': 'Προεπιλογή για όλους',
+  'lumen.experience.edit': 'Επεξεργασία',
+  'lumen.experience.makeDefault': 'Ορισμός ως προεπιλογής',
+  'lumen.experience.rename': 'Μετονομασία',
+  'lumen.experience.duplicate': 'Δημιουργία αντιγράφου',
+  'lumen.experience.copyName': '{name} (αντίγραφο)',
+  'lumen.experience.delete': 'Διαγραφή',
+  'lumen.experience.templatesHeading': 'Ενσωματωμένα πρότυπα',
+  'lumen.experience.templatesHelp':
+    'Δεν μπορείτε να επεξεργαστείτε απευθείας τα πρότυπα. Χρησιμοποιήστε ένα ως βάση για να δημιουργήσετε το δικό σας προφίλ.',
+  'lumen.experience.useAsStartingPoint': 'Χρήση ως βάση',
+  'lumen.experience.newFromTemplateTitle': 'Δημιουργία προφίλ',
+  'lumen.experience.renameTitle': 'Μετονομασία προφίλ',
+  'lumen.experience.duplicateTitle': 'Δημιουργία αντιγράφου προφίλ',
+  'lumen.experience.newFromTemplateBody':
+    'Δώστε στο νέο προφίλ ένα όνομα που θα αναγνωρίζετε στη σελίδα «Χρήστες».',
+  'lumen.experience.renameBody':
+    'Τα μέλη που έχουν ήδη αυτό το προφίλ θα συνεχίσουν να το χρησιμοποιούν.',
+  'lumen.experience.duplicateBody':
+    'Δημιουργεί ένα αντίγραφο με τις ίδιες ρυθμίσεις, το οποίο μπορείτε να επεξεργαστείτε.',
+  'lumen.experience.saveName': 'Αποθήκευση ονόματος',
+  'lumen.experience.createProfile': 'Δημιουργία προφίλ',
+  'lumen.experience.cancel': 'Ακύρωση',
+  'lumen.experience.deleteTitle': 'Να διαγραφεί το προφίλ {name};',
+  'lumen.experience.deleteMoveBody':
+    'Το προφίλ {name} χρησιμοποιείται από {count} άτομα. Επιλέξτε πρώτα σε ποιο προφίλ θα μεταφερθούν.',
+  'lumen.experience.deleteEmptyBody':
+    'Το προφίλ {name} θα αφαιρεθεί από το Lumen.',
+  'lumen.experience.movePeopleTo': 'Μεταφορά μελών στο προφίλ',
+  'lumen.experience.assignmentsSaved': 'Οι ρυθμίσεις εμπειρίας ενημερώθηκαν.',
+  'lumen.experience.assignmentsSaveFailed':
+    'Δεν ήταν δυνατή η αποθήκευση των ρυθμίσεων εμπειρίας.',
+  'lumen.experience.bulkToolbarAria': 'Μαζική ανάθεση προφίλ εμπειρίας',
+  'lumen.experience.selectAll': 'Όλοι',
+  'lumen.experience.selectJoinedMonth': 'Εγγράφηκαν αυτόν τον μήνα',
+  'lumen.experience.selectHasChanges': 'Με αλλαγές',
+  'lumen.experience.onProfilePick': 'Με προφίλ',
+  'lumen.experience.selectOnProfileAria': 'Γρήγορη επιλογή μελών ανά προφίλ',
+  'lumen.experience.chooseProfile': 'Επιλογή προφίλ…',
+  'lumen.experience.onProfileOption': 'Με το προφίλ {name}',
+  'lumen.experience.clearSelection': 'Κατάργηση επιλογής',
+  'lumen.experience.setProfileAction': 'Ορισμός προφίλ…',
+  'lumen.experience.profilePlusOneChange': '{name} + 1 αλλαγή',
+  'lumen.experience.profilePlusChanges': '{name} + {count} αλλαγές',
+  'lumen.experience.selectPerson': 'Επιλογή: {name}',
+  'lumen.experience.adminSeesAll': 'Διαχειριστής · βλέπει τα πάντα',
+  'lumen.experience.personProfileAria': 'Προφίλ εμπειρίας για: {name}',
+  'lumen.experience.customise': 'Προσαρμογή',
+  'lumen.experience.bulkConfirmOne': 'Ορισμός του προφίλ {profile} για 1 μέλος',
+  'lumen.experience.bulkConfirm':
+    'Ορισμός του προφίλ {profile} για {count} μέλη',
+  'lumen.experience.bulkTitle': 'Ανάθεση προφίλ εμπειρίας',
+  'lumen.experience.bulkBodyOne':
+    'Επιλέξτε το προφίλ εμπειρίας για το 1 επιλεγμένο μέλος.',
+  'lumen.experience.bulkBody':
+    'Επιλέξτε το προφίλ εμπειρίας για τα {count} επιλεγμένα μέλη.',
+  'lumen.experience.targetProfile': 'Προφίλ',
+  'lumen.experience.keepCustomChanges': 'Διατήρηση προσαρμογών',
+  'lumen.experience.keepCustomChangesHelp':
+    'Διατηρεί τις εξατομικευμένες τιμές κάθε ρύθμισης για κάθε μέλος στο νέο προφίλ.',
+  'lumen.experience.clearCustomChanges': 'Κατάργηση προσαρμογών',
+  'lumen.experience.clearCustomChangesHelp':
+    'Εφαρμόζει στα επιλεγμένα μέλη ακριβώς τις προεπιλογές του νέου προφίλ.',
+  'lumen.experience.preview.bannerAria':
+    'Στοιχεία ελέγχου προεπισκόπησης εμπειρίας',
+  'lumen.experience.preview.banner': 'Προεπισκόπηση ως {name}',
+  'lumen.experience.preview.exit': 'Έξοδος',
+  'lumen.experience.featureHidden':
+    'Το προφίλ εμπειρίας σας αποκρύπτει αυτή την ενότητα.',
+  'lumen.experience.migrationFailed':
+    'Δεν ήταν δυνατή η εισαγωγή των προφίλ εμπειρίας από το lumen-config.json.',
+  'lumen.experience.loadFailed':
+    'Δεν ήταν δυνατή η φόρτωση των προφίλ εμπειρίας από τον διακομιστή. Δοκιμάστε ξανά πριν επεξεργαστείτε τα προφίλ, για να μη χαθούν οι υπάρχουσες αναθέσεις.',
+  'lumen.experience.maxProfilesReached':
+    'Μπορείτε να δημιουργήσετε έως 50 προφίλ.',
+  'lumen.admin.nav.overviewHome': 'Επισκόπηση και ρύθμιση',
+  'lumen.admin.dest.requestRules': 'Κανόνες και προεπιλογές αιτημάτων',
+  'lumen.admin.dest.ageRating': 'Ηλικιακή κατάταξη',
+  'lumen.admin.dest.aiProvider': 'Πάροχος τεχνητής νοημοσύνης',
+  'lumen.admin.dest.requestLimits': 'Όρια αιτημάτων',
+  'lumen.adminRail.aria': 'Ενότητες διαχείρισης',
+  'lumen.adminRail.sectionsButton': 'Ενότητες',
+  'lumen.adminRail.moreTools': 'Εργαλεία και σχετικές σελίδες',
+  'lumen.adminRail.canonical': 'Κύρια σελίδα',
+  'lumen.adminRail.summary.overview':
+    'Λίστα ελέγχου ρύθμισης, συνολική κατάσταση υπηρεσιών, πρόσφατα προβλήματα και ταυτότητα διακομιστή.',
+  'lumen.adminRail.summary.people':
+    'Διαχειριστείτε τους λογαριασμούς, τα δικαιώματα, τις προεπιλογές ηλικιακής κατάταξης και τα προεπιλεγμένα όρια αιτημάτων.',
+  'lumen.adminRail.summary.requests':
+    'Διαχειριστείτε τους κανόνες αιτημάτων της εγκατάστασης, τις ενεργές κατηγορίες πολυμέσων και τους κανόνες παράκαμψης προορισμού.',
+  'lumen.adminRail.summary.mediaServers':
+    'Παρακολουθήστε και ρυθμίστε το Plex, το Jellyfin, το Emby και τους διακομιστές ανάγνωσης και μουσικής.',
+  'lumen.adminRail.summary.apps':
+    'Κατάσταση σε πραγματικό χρόνο και ρυθμίσεις για Radarr, Sonarr, Lidarr, Aurral, Bookshelf, κόμικς, ζωντανή τηλεόραση, λογισμικό και εργαλεία.',
+  'lumen.adminRail.summary.downloads':
+    'Παρακολουθήστε τα προγράμματα λήψης, την κάλυψη των ευρετηρίων του Prowlarr και τα επαναχρησιμοποιήσιμα ονόματα υπολογιστών στο τοπικό δίκτυο.',
+  'lumen.adminRail.summary.discovery':
+    'Ρυθμίστε τις διασυνδέσεις με Trakt, AniList και Simkl, τις περιοχές, τους παρόχους μεταδεδομένων και τις κοινές ρυθμίσεις παρόχων τεχνητής νοημοσύνης.',
+  'lumen.adminRail.summary.experience':
+    'Προφίλ εμπειρίας, ορατότητα επιλογών πλοήγησης για τα μέλη, εταιρική ταυτότητα, προεπιλογές και lumen-config.json.',
+  'lumen.adminRail.summary.notifications':
+    'Ρυθμίστε τους μηχανισμούς ειδοποιήσεων για όλη την εγκατάσταση, όπως email, Discord, Slack, Telegram και κανάλια ειδοποιήσεων push.',
+  'lumen.adminRail.summary.system':
+    'Ασφάλεια δικτύου, αντίστροφος διαμεσολαβητής, HTTPS, προγραμματισμένες εργασίες, αρχεία καταγραφής, προσωρινές μνήμες και πληροφορίες έκδοσης διακομιστή.',
+  'lumen.adminRail.page.overviewHome':
+    'Δείτε τη λίστα ελέγχου εγκατάστασης, την τρέχουσα κατάσταση των υπηρεσιών και τα πρόσφατα προβλήματα.',
+  'lumen.adminRail.page.setupGuide':
+    'Ακολουθήστε τον οδηγό για την αρχική ρύθμιση του διακομιστή.',
+  'lumen.adminRail.page.general':
+    'Τίτλος εφαρμογής, δημόσια διεύθυνση URL, κλειδί API, εισαγωγή από το Spotify και αντιστοιχίσεις διαδρομών.',
+  'lumen.adminRail.page.users':
+    'Διαχειριστείτε λογαριασμούς χρηστών, δικαιώματα και όρια ανά χρήστη, καθώς και προφίλ εμπειρίας.',
+  'lumen.adminRail.page.ageRating':
+    'Κεντρικές ρυθμίσεις εγκατάστασης για περιορισμούς πρόσβασης βάσει ηλικίας, όρια ηλικιακής σήμανσης και ορατότητα περιεχομένου ενηλίκων.',
+  'lumen.adminRail.page.requestLimits':
+    'Κεντρικές ρυθμίσεις για τα προεπιλεγμένα όρια αιτημάτων της εγκατάστασης σε όλες τις κατηγορίες πολυμέσων.',
+  'lumen.adminRail.page.requests':
+    'Κεντρικές ρυθμίσεις για 4K, αιτήματα για μέρος μιας σειράς, ειδικά επεισόδια, προϋποθέσεις παρακολούθησης, πολιτική streaming και προεπιλογές νέων χρηστών.',
+  'lumen.adminRail.page.categories':
+    'Ενεργοποιήστε ή απενεργοποιήστε κατηγορίες πολυμέσων για όλο τον διακομιστή και για νέους λογαριασμούς.',
+  'lumen.adminRail.page.overrideRules':
+    'Δρομολογήστε τα αιτήματα που πληρούν τα κριτήρια σε συγκεκριμένα προφίλ ποιότητας, φακέλους και ετικέτες.',
+  'lumen.adminRail.page.mediaLibraries':
+    'Ρυθμίστε τις συνδέσεις με Plex, Jellyfin, Emby και Tautulli, καθώς και τις σαρώσεις βιβλιοθηκών.',
+  'lumen.adminRail.page.jellystat':
+    'Συνδέστε το Jellystat για στατιστικά παρακολούθησης από το Jellyfin και το Emby.',
+  'lumen.adminRail.page.navidrome':
+    'Συνδέστε το Navidrome για να συγχρονίσετε τη διαθεσιμότητα της μουσικής βιβλιοθήκης και τα δεδομένα αναπαραγωγής.',
+  'lumen.adminRail.page.audiobookshelf':
+    'Συνδέστε το Audiobookshelf για συγχρονισμό βιβλιοθηκών βιβλίων, ηχητικών βιβλίων και podcast.',
+  'lumen.adminRail.page.kavita':
+    'Συνδέστε το Kavita για συγχρονισμό βιβλιοθηκών με κόμικς, μάνγκα, περιοδικά και ηλεκτρονικά βιβλία.',
+  'lumen.adminRail.page.readmeabook':
+    'Συνδέστε το ReadMeABook για να παρακολουθείτε και να διεκπεραιώνετε αιτήματα για ηχητικά βιβλία.',
+  'lumen.adminRail.page.readerDelivery':
+    'Συνδέστε το Grimmory ή το BookOrbit και διαχειριστείτε τα ράφια ανάγνωσης Kobo και OPDS.',
+  'lumen.adminRail.page.libraryMigration':
+    'Κάντε προεπισκόπηση και μεταφέρετε τους φακέλους συγγραφέων του BookshelfNG μεταξύ βασικών φακέλων.',
+  'lumen.adminRail.page.radarr':
+    'Εγκαταστάσεις απόκτησης ταινιών σε τυπική ανάλυση και σε 4K.',
+  'lumen.adminRail.page.sonarr':
+    'Εγκαταστάσεις απόκτησης τηλεοπτικών σειρών και άνιμε.',
+  'lumen.adminRail.page.lidarr':
+    'Εγκαταστάσεις απόκτησης άλμπουμ και μουσικής ανά καλλιτέχνη.',
+  'lumen.adminRail.page.aurral':
+    'Αιτήματα για μουσικά κομμάτια, λίστες αναπαραγωγής και αναπαραγωγή στο πρόγραμμα περιήγησης.',
+  'lumen.adminRail.page.readarr':
+    'Προορισμοί BookshelfNG, Readarr, Bindery και BookOrbit.',
+  'lumen.adminRail.page.lazylibrarian':
+    'Αυτόματη απόκτηση ηλεκτρονικών και ηχητικών βιβλίων.',
+  'lumen.adminRail.page.mylar': 'Απόκτηση σειρών και τευχών κόμικς.',
+  'lumen.adminRail.page.kapowarr': 'Συλλογές ψηφιακών κόμικς.',
+  'lumen.adminRail.page.backissue': 'Απόκτηση τευχών περιοδικών και κόμικς.',
+  'lumen.adminRail.page.whisparr':
+    'Διακομιστές απόκτησης περιεχομένου της κατηγορίας ενηλίκων.',
+  'lumen.adminRail.page.sportarr':
+    'Προγραμματισμός και απόκτηση αθλητικών διοργανώσεων.',
+  'lumen.adminRail.page.tunerr':
+    'Ροές τηλεοπτικού οδηγού για ζωντανές μεταδόσεις, κανάλια και εγγραφές DVR.',
+  'lumen.adminRail.page.soulseek':
+    'Απόκτηση μουσικής μέσω του ομότιμου δικτύου slskdN.',
+  'lumen.adminRail.page.softwareAcquisition':
+    'Romarr, Questarr, κατάλογοι εξομοίωσης και εισαγωγή από το Steam.',
+  'lumen.adminRail.page.recognition':
+    'Λήψη περιεχομένου μέσω της λειτουργίας «Κοινοποίηση για αίτημα», τοπική οπτική αναγνώριση χαρακτήρων (OCR) και όρια στιγμιότυπων οθόνης.',
+  'lumen.adminRail.page.swipe':
+    'Διακόπτες για τις κάρτες προτάσεων στη Σάρωση.',
+  'lumen.adminRail.page.downloadClients':
+    'Συνδέστε τα qBittorrent, Transmission, Deluge, rTorrent, SABnzbd και TorrentNG.',
+  'lumen.adminRail.page.prowlarr':
+    'Σύνδεση για αναζήτηση σε ευρετήρια, όρια συχνότητας αιτημάτων, αντιστοιχίσεις κατηγοριών και διαγνωστικοί έλεγχοι.',
+  'lumen.adminRail.page.connectionHosts':
+    'Επαναχρησιμοποιήσιμα εσωτερικά ονόματα κεντρικών υπολογιστών Docker και LAN για συνδέσεις υπηρεσιών.',
+  'lumen.adminRail.page.discovery':
+    'Διαπιστευτήρια για Trakt, AniList και Simkl, προεπιλεγμένες περιοχές, λίστες αποκλεισμού και πακέτα ταυτότητας.',
+  'lumen.adminRail.page.metadata':
+    'TVDB, TMDB, MusicBrainz, Hardcover, πολιτικές γλώσσας βιβλίων και διαπιστευτήρια.',
+  'lumen.adminRail.page.ai':
+    'Κεντρικό σημείο ρύθμισης της κατάταξης και της αναγνώρισης εικόνων με AI μέσω Anthropic και υπηρεσιών συμβατών με OpenAI.',
+  'lumen.adminRail.page.lumen':
+    'Διαχειριστείτε τα προφίλ εμπειρίας, την εταιρική ταυτότητα, τους περιορισμούς σύνδεσης, τις εφαρμογές μουσικής και τις προεπιλογές.',
+  'lumen.adminRail.page.notifications':
+    'Ρυθμίστε το email μέσω SMTP, τα Discord, Slack, Telegram, Gotify, ntfy και Pushover, καθώς και το Web Push.',
+  'lumen.adminRail.page.network':
+    'Προστασία CSRF, αξιόπιστος διακομιστής μεσολάβησης, λίστες επιτρεπόμενων δικτύων διαχείρισης, εξερχόμενη μεσολάβηση και TLS.',
+  'lumen.adminRail.page.jobs':
+    'Δείτε τα χρονοδιαγράμματα, εκτελέστε εργασίες μη αυτόματα ή θέστε σε παύση τους συγχρονισμούς στο παρασκήνιο.',
+  'lumen.adminRail.page.logs':
+    'Αναζητήστε στα αρχεία καταγραφής του διακομιστή και φιλτράρετε ανά επίπεδο σοβαρότητας.',
+  'lumen.adminRail.page.caches':
+    'Ελέγξτε και εκκαθαρίστε τις προσωρινές μνήμες API, εικόνων και DNS.',
+  'lumen.adminRail.page.about':
+    'Έκδοση διακομιστή, στατιστικά καταλόγου δεδομένων, σημειώσεις έκδοσης και συντελεστές.',
+  'lumen.serviceStatus.heading': 'Υπηρεσίες και τρέχουσα κατάσταση',
+  'lumen.serviceStatus.connected': 'Σε σύνδεση',
+  'lumen.serviceStatus.needsAttention': 'Χρειάζεται προσοχή',
+  'lumen.serviceStatus.off': 'Ανενεργό',
+  'lumen.serviceStatus.checking': 'Έλεγχος…',
+  'lumen.serviceStatus.refreshing': 'Έλεγχος υπηρεσιών…',
+  'lumen.serviceStatus.refresh': 'Ανανέωση κατάστασης',
+  'lumen.serviceStatus.notChecked': 'Δεν έχει ελεγχθεί ακόμα',
+  'lumen.serviceStatus.lastCheck': 'Τελευταίος έλεγχος: {time}',
+  'lumen.serviceStatus.note.checking': 'Έλεγχος κατάστασης…',
+  'lumen.serviceStatus.note.notSetUp': 'Δεν έχει ρυθμιστεί ακόμα.',
+  'lumen.serviceStatus.note.disabled': 'Έχει απενεργοποιηθεί.',
+  'lumen.serviceStatus.note.configured': 'Έχει ρυθμιστεί και είναι έτοιμο.',
+  'lumen.serviceStatus.note.instanceOne': 'Έχει ρυθμιστεί 1 διακομιστής',
+  'lumen.serviceStatus.note.instancesMany':
+    'Έχουν ρυθμιστεί {count} διακομιστές',
+  'lumen.serviceStatus.note.libraryOne': '1 ενεργοποιημένη βιβλιοθήκη',
+  'lumen.serviceStatus.note.librariesMany':
+    '{count} ενεργοποιημένες βιβλιοθήκες',
+  'lumen.serviceStatus.note.noLibrariesEnabled':
+    'Δεν βρέθηκαν ενεργοποιημένες βιβλιοθήκες.',
+  'lumen.serviceStatus.note.clientHealthyOne':
+    'Αποκρίνεται 1 ενεργό πρόγραμμα-πελάτης',
+  'lumen.serviceStatus.note.clientsHealthyMany':
+    'Αποκρίνονται {count} ενεργά προγράμματα-πελάτες',
+  'lumen.serviceStatus.note.clientFailing':
+    'Ένα ή περισσότερα προγράμματα λήψης απέτυχαν στον έλεγχο λειτουργίας.',
+  'lumen.serviceStatus.note.prowlarrHealthyOne':
+    '1 ενεργό ευρετήριο διαθέσιμο για αναζήτηση',
+  'lumen.serviceStatus.note.prowlarrHealthyMany':
+    '{count} ενεργά ευρετήρια διαθέσιμα για αναζήτηση',
+  'lumen.serviceStatus.note.prowlarrIssue':
+    'Ο διαγνωστικός έλεγχος των ευρετηρίων εντόπισε πρόβλημα.',
+  'lumen.serviceStatus.note.needsConfig': 'Οι ρυθμίσεις χρειάζονται προσοχή.',
+  'lumen.serviceStatus.note.syncError':
+    'Παρουσιάστηκε σφάλμα κατά τον συγχρονισμό.',
+  'lumen.serviceStatus.note.unreachable':
+    'Δεν ήταν δυνατός ο έλεγχος της κατάστασης αυτή τη στιγμή.',
+  'lumen.serviceCard.mediaLibraries.name':
+    'Διακομιστής πολυμέσων (Plex / Jellyfin / Emby)',
+  'lumen.serviceCard.mediaLibraries.summary':
+    'Βιβλιοθήκες, κατάσταση συγχρονισμού και σύνδεση με το Tautulli.',
+  'lumen.serviceCard.jellystat.name': 'Jellystat',
+  'lumen.serviceCard.jellystat.summary':
+    'Στατιστικά αναπαραγωγής για το Jellyfin και το Emby.',
+  'lumen.serviceCard.navidrome.name': 'Navidrome',
+  'lumen.serviceCard.navidrome.summary':
+    'Συγχρονισμός μουσικής βιβλιοθήκης και διαθεσιμότητα αναπαραγωγής.',
+  'lumen.serviceCard.audiobookshelf.name': 'Audiobookshelf',
+  'lumen.serviceCard.audiobookshelf.summary':
+    'Συγχρονισμός βιβλιοθήκης βιβλίων και ηχητικών βιβλίων.',
+  'lumen.serviceCard.kavita.name': 'Kavita',
+  'lumen.serviceCard.kavita.summary':
+    'Συγχρονισμός βιβλιοθήκης κόμικς, μάνγκα και περιοδικών.',
+  'lumen.serviceCard.readmeabook.name': 'ReadMeABook',
+  'lumen.serviceCard.readmeabook.summary':
+    'Διαχείριση και παρακολούθηση αιτημάτων για ηχητικά βιβλία.',
+  'lumen.serviceCard.readerDelivery.name': 'Αποστολή σε συσκευές ανάγνωσης',
+  'lumen.serviceCard.readerDelivery.summary':
+    'Grimmory, BookOrbit και διαχειριζόμενα ράφια Kobo.',
+  'lumen.serviceCard.radarr.name': 'Radarr',
+  'lumen.serviceCard.radarr.summary': 'Διακομιστές απόκτησης ταινιών.',
+  'lumen.serviceCard.sonarr.name': 'Sonarr',
+  'lumen.serviceCard.sonarr.summary': 'Διακομιστές απόκτησης σειρών και άνιμε.',
+  'lumen.serviceCard.lidarr.name': 'Lidarr',
+  'lumen.serviceCard.lidarr.summary': 'Διακομιστές απόκτησης άλμπουμ.',
+  'lumen.serviceCard.aurral.name': 'Aurral',
+  'lumen.serviceCard.aurral.summary':
+    'Μουσικά κομμάτια, λίστες αναπαραγωγής και αναπαραγωγή.',
+  'lumen.serviceCard.readarr.name':
+    'Βιβλία και ηχητικά βιβλία (Bookshelf / Readarr)',
+  'lumen.serviceCard.readarr.summary':
+    'Διακομιστές αυτοματοποίησης για βιβλία και ηχητικά βιβλία.',
+  'lumen.serviceCard.lazylibrarian.name': 'LazyLibrarian',
+  'lumen.serviceCard.lazylibrarian.summary':
+    'Αυτόματη λήψη βιβλίων και ηχητικών βιβλίων.',
+  'lumen.serviceCard.mylar.name': 'Mylar',
+  'lumen.serviceCard.mylar.summary':
+    'Αυτοματοποίηση για σειρές και τεύχη κόμικς.',
+  'lumen.serviceCard.kapowarr.name': 'Kapowarr',
+  'lumen.serviceCard.kapowarr.summary': 'Ψηφιακοί τόμοι κόμικς.',
+  'lumen.serviceCard.backissue.name': 'BackIssue',
+  'lumen.serviceCard.backissue.summary':
+    'Τεύχη περιοδικών και άλλων περιοδικών εκδόσεων.',
+  'lumen.serviceCard.whisparr.name': 'Whisparr',
+  'lumen.serviceCard.whisparr.summary':
+    'Διακομιστές απόκτησης περιεχομένου της κατηγορίας ενηλίκων.',
+  'lumen.serviceCard.sportarr.name': 'Sportarr',
+  'lumen.serviceCard.sportarr.summary':
+    'Προγραμματισμός και εγγραφή αθλητικών διοργανώσεων.',
+  'lumen.serviceCard.tunerr.name': 'Tunerr',
+  'lumen.serviceCard.tunerr.summary':
+    'Ροές δεδομένων οδηγού ζωντανής τηλεόρασης και δέκτης καναλιών.',
+  'lumen.serviceCard.soulseek.name': 'Soulseek (slskdN)',
+  'lumen.serviceCard.soulseek.summary':
+    'Αιτήματα για μουσικά κομμάτια μέσω δικτύου P2P.',
+  'lumen.serviceCard.softwareAcquisition.name': 'Απόκτηση λογισμικού',
+  'lumen.serviceCard.softwareAcquisition.summary':
+    'Romarr, Questarr, κατάλογοι εξομοίωσης και εισαγωγή από το Steam.',
+  'lumen.serviceCard.recognition.name': 'Κοινοποίηση και αναγνώριση εικόνων',
+  'lumen.serviceCard.recognition.summary':
+    'Καταγραφή μέσω «Κοινοποίηση για αίτημα» και τοπική αναγνώριση κειμένου (OCR).',
+  'lumen.serviceCard.swipe.name': 'Λειτουργία σάρωσης',
+  'lumen.serviceCard.swipe.summary':
+    'Διαδραστική περιήγηση στις προτάσεις με σάρωση.',
+  'lumen.serviceCard.downloadClients.name': 'Εφαρμογές λήψης',
+  'lumen.serviceCard.downloadClients.summary':
+    'Κατάσταση ουράς σε πραγματικό χρόνο για τις ρυθμισμένες εφαρμογές torrent και NZB.',
+  'lumen.serviceCard.prowlarr.name': 'Prowlarr',
+  'lumen.serviceCard.prowlarr.summary':
+    'Κάλυψη αναζήτησης και διαγνωστικοί έλεγχοι λειτουργίας των ευρετηρίων.',
+  'lumen.adminOverview.title': 'Επισκόπηση και ρύθμιση',
+  'lumen.adminOverview.subtitle':
+    'Πρόοδος ρύθμισης, κατάσταση υπηρεσιών σε πραγματικό χρόνο και πρόσφατα προβλήματα διακομιστή.',
+  'lumen.adminOverview.checklistTitle': 'Λίστα ελέγχου ρύθμισης',
+  'lumen.adminOverview.checklistProgress':
+    'Ολοκληρώθηκαν {done} από {total} βήματα ρύθμισης',
+  'lumen.adminOverview.setUp': 'Ρύθμιση',
+  'lumen.adminOverview.servicesTitle': 'Κατάσταση υπηρεσιών',
+  'lumen.adminOverview.problemsTitle': 'Πρόσφατα προβλήματα',
+  'lumen.adminOverview.updateAvailable': 'Διαθέσιμη ενημέρωση διακομιστή',
+  'lumen.adminOverview.updateHelp':
+    'Δείτε τις λεπτομέρειες της έκδοσης στη σελίδα «Σχετικά με το SeerrNG».',
+  'lumen.adminOverview.serverError': 'Σφάλμα διακομιστή',
+  'lumen.adminOverview.noProblems': 'Δεν εντοπίστηκαν πρόσφατα προβλήματα.',
+  'lumen.adminOverview.checkingProblems':
+    'Έλεγχος της πρόσφατης κατάστασης και των αρχείων καταγραφής του διακομιστή…',
+  'lumen.adminOverview.check.mediaServer':
+    'Συνδέστε τον διακομιστή πολυμέσων και ενεργοποιήστε τις βιβλιοθήκες',
+  'lumen.adminOverview.check.general':
+    'Ορίστε το όνομα και τη δημόσια διεύθυνση του διακομιστή',
+  'lumen.adminOverview.check.categories':
+    'Επιλέξτε τις ενεργές κατηγορίες πολυμέσων και τους κανόνες αιτημάτων',
+  'lumen.adminOverview.check.apps':
+    'Συνδέστε τουλάχιστον μία εφαρμογή απόκτησης περιεχομένου',
+  'lumen.adminOverview.check.downloads':
+    'Συνδέστε εφαρμογές λήψης ή ευρετήρια Prowlarr',
+  'lumen.ageRating.title': 'Ηλικιακή καταλληλότητα',
+  'lumen.ageRating.subtitle':
+    'Το κεντρικό σημείο για τις προεπιλογές ηλικιακών περιορισμών, τα ανώτατα όρια καταλληλότητας και την ανακάλυψη περιεχομένου ενηλίκων στο TMDB για όλη την εγκατάσταση.',
+  'lumen.ageRating.what': 'ρυθμίσεις ηλικιακής καταλληλότητας',
+  'lumen.ageRating.loading': 'Φόρτωση ρυθμίσεων ηλικιακής καταλληλότητας…',
+  'lumen.ageRating.adultTitle':
+    'Περιεχόμενο ενηλίκων στην αναζήτηση και την ανακάλυψη',
+  'lumen.ageRating.adultHelp':
+    'Καθορίζει αν επιτρέπεται να εμφανίζονται τίτλοι ενηλίκων στα αποτελέσματα αναζήτησης και ανακάλυψης του TMDB. Οι ηλικιακοί περιορισμοί εξακολουθούν να αποκλείουν την πρόσβαση για τους λογαριασμούς στους οποίους εφαρμόζονται.',
+  'lumen.ageRating.saveAdult': 'Αποθήκευση ρύθμισης για περιεχόμενο ενηλίκων',
+  'lumen.ageRating.adultSaved':
+    'Η ρύθμιση για το περιεχόμενο ενηλίκων αποθηκεύτηκε.',
+  'lumen.ageRating.adultSaveFailure':
+    'Δεν ήταν δυνατή η αποθήκευση της ρύθμισης για το περιεχόμενο ενηλίκων.',
+  'lumen.ageRating.adultConfirmFailure':
+    'Δεν ήταν δυνατή η επιβεβαίωση της αποθηκευμένης ρύθμισης για το περιεχόμενο ενηλίκων.',
+  'lumen.ageRating.overridesTitle': 'Εξαιρέσεις ανά χρήστη',
+  'lumen.ageRating.overridesHelp':
+    'Στην ενότητα «Χρήστες», το προφίλ κάθε χρήστη περιέχει τις εξαιρέσεις του λογαριασμού του για τον ηλικιακό περιορισμό και τα ανώτατα όρια καταλληλότητας για ταινίες ή σειρές.',
+  'lumen.ageRating.manageUsers': 'Διαχείριση περιορισμών χρηστών',
+  'lumen.ageRating.openCanonical':
+    'Διαχείριση στην ενότητα «Ηλικιακή κατάταξη»',
+  'lumen.ageRating.instanceDefaultsLink':
+    'Προβολή προεπιλογών ηλικιακής κατάταξης του διακομιστή',
+  'lumen.requestLimits.subtitle':
+    'Κεντρική ενότητα για τα προεπιλεγμένα όρια αιτημάτων του διακομιστή σε όλες τις κατηγορίες πολυμέσων.',
+  'lumen.requestLimits.what': 'όρια αιτημάτων',
+  'lumen.requestLimits.overridesTitle': 'Προσαρμοσμένα όρια ανά χρήστη',
+  'lumen.requestLimits.overridesHelp':
+    'Οι λογαριασμοί χωρίς προσαρμοσμένα όρια χρησιμοποιούν αυτόματα αυτές τις προεπιλογές του διακομιστή. Για να αλλάξετε τα όρια ενός συγκεκριμένου χρήστη, μεταβείτε στην ενότητα «Χρήστες».',
+  'lumen.requestLimits.manageUsers': 'Επεξεργασία ορίων ανά χρήστη',
+  'lumen.requestLimits.openRules': 'Άνοιγμα κανόνων αιτημάτων',
+  'lumen.requestLimits.openCanonical':
+    'Διαχείριση στην ενότητα «Όρια αιτημάτων»',
+  'lumen.requestLimits.instanceDefaultsLink':
+    'Διαχείριση προεπιλεγμένων ορίων αιτημάτων του διακομιστή',
+  'lumen.aiProvider.title': 'Πάροχος AI',
+  'lumen.aiProvider.subtitle':
+    'Κεντρική ενότητα για τη ρύθμιση του Anthropic και των παρόχων AI που είναι συμβατοί με το OpenAI, για την κατάταξη προτάσεων στη Σάρωση και την αναγνώριση στιγμιότυπων οθόνης.',
+  'lumen.aiProvider.swipeTitle': 'Πάροχος AI για εξερεύνηση και Σάρωση',
+  'lumen.aiProvider.saveSwipe': 'Αποθήκευση ρυθμίσεων AI εξερεύνησης',
+  'lumen.aiProvider.visionTitle': 'Πάροχος οπτικής AI για αναγνώριση εικόνων',
+  'lumen.aiProvider.visionHelp':
+    'Ρυθμίστε τον πάροχο οπτικής AI που χρησιμοποιεί η λειτουργία «Κοινοποίηση για αίτημα» για την ανάλυση των στιγμιότυπων οθόνης που ανεβάζετε.',
+  'lumen.aiProvider.saveVision': 'Αποθήκευση ρυθμίσεων οπτικής AI',
+  'lumen.aiProvider.swipeWhat': 'Ρυθμίσεις AI εξερεύνησης',
+  'lumen.aiProvider.visionWhat': 'Ρυθμίσεις οπτικής AI',
+  'lumen.aiProvider.loadingSwipe': 'Φόρτωση ρυθμίσεων AI εξερεύνησης…',
+  'lumen.aiProvider.loadingVision': 'Φόρτωση ρυθμίσεων οπτικής AI…',
+  'lumen.aiProvider.configure': 'Ρύθμιση παρόχου AI',
+  'lumen.adminCategories.ageGateMoved':
+    'Στην ενότητα «Ηλικιακή κατάταξη» ρυθμίζονται για όλο τον διακομιστή οι προεπιλεγμένοι ηλικιακοί περιορισμοί, τα ανώτατα όρια ηλικιακής κατάταξης και οι κανόνες εμφάνισης περιεχομένου ενηλίκων στην εξερεύνηση.',
+  'lumen.discoveryRegions.adultMoved':
+    'Η εμφάνιση τίτλων ενηλίκων του TMDB στην εξερεύνηση και τα όρια ηλικιακής κατάταξης ρυθμίζονται στην ενότητα',
+  'lumen.adminRequests.subtitle':
+    'Κεντρική ενότητα για τη διαχείριση της συμπεριφοράς των αιτημάτων σε όλο τον διακομιστή, των κανόνων για αιτήματα υπηρεσιών streaming και των προεπιλογών για νέους χρήστες.',
+  'lumen.adminRequests.quotasMoved':
+    'Τα προεπιλεγμένα όρια αιτημάτων και οι περίοδοι υπολογισμού τους για όλες τις κατηγορίες πολυμέσων ρυθμίζονται στην ενότητα «Όρια αιτημάτων».',
+  'lumen.adminRequests.overrideRulesHelp':
+    'Δρομολογήστε τα αιτήματα που πληρούν τα κριτήρια σε συγκεκριμένα προφίλ ποιότητας, ριζικούς φακέλους και ετικέτες του Radarr, του Sonarr, του Lidarr ή του Bookshelf.',
+  'lumen.adminDiscovery.manageRequestRules':
+    'Διαχείριση στην ενότητα «Κανόνες αιτημάτων»',
+  'lumen.adminDiscovery.streamingPolicyMoved':
+    'Οι κανόνες και οι πολιτικές απόρριψης για αιτήματα υπηρεσιών streaming ρυθμίζονται μαζί με τους γενικούς κανόνες αιτημάτων στην ενότητα «Κανόνες και προεπιλογές αιτημάτων».',
+  'lumen.adminRecognition.aiMovedHelp':
+    'Διαχειριστείτε από ένα κεντρικό σημείο τις ρυθμίσεις των παρόχων AI και οπτικής AI.',
+  'lumen.adminSwipe.aiMovedHelp':
+    'Ρυθμίστε τα διαπιστευτήρια του Anthropic ή ενός παρόχου AI συμβατού με το OpenAI στην ενότητα «Πάροχος AI».',
+  'lumen.settingsSearch.help.admin-include-adult':
+    'Ορίστε αν οι τίτλοι ενηλίκων του TMDB εμφανίζονται στην αναζήτηση και την εξερεύνηση σε όλο τον διακομιστή.',
+  'lumen.settingsSearch.help.admin-ai-provider':
+    'Ρυθμίστε το Anthropic ή άλλους παρόχους AI συμβατούς με το OpenAI για την εξερεύνηση μέσω Σάρωσης και την αναγνώριση εικόνων.',
+  'lumen.settingsSearch.help.admin-vision-ai':
+    'Ρυθμίστε το μοντέλο οπτικής AI και τη συναίνεση για την αντιστοίχιση εικόνων στη λειτουργία «Κοινοποίηση για αίτημα».',
+  'lumen.help.detail.you-my-profile':
+    'Ανοίγει τη σελίδα του προφίλ σας στο νοικοκυριό, όπου βλέπετε τα όρια αιτημάτων, τα πρόσφατα αιτήματα, τη λίστα παρακολούθησης και το ιστορικό αναπαραγωγής. Δεν αλλάζει τις ρυθμίσεις του λογαριασμού.',
+  'lumen.help.detail.you-account-settings':
+    'Ανοίγει τη σελίδα με όλες τις ρυθμίσεις λογαριασμού: εμφανιζόμενο όνομα, διεύθυνση email, γλώσσες, υπηρεσίες streaming, φάκελοι, λίστες εισαγωγής και κωδικός πρόσβασης.',
+  'lumen.help.detail.you-display-name':
+    'Ορίζει το όνομα που εμφανίζεται στο προφίλ σας, στα αιτήματά σας και στις λίστες δραστηριότητας. Δεν μπορεί να μείνει κενό.',
+  'lumen.help.detail.you-email':
+    'Ορίζει τη διεύθυνση email που χρησιμοποιείται για τοπική σύνδεση και ειδοποιήσεις μέσω email. Η διαχείριση γίνεται αυτόματα για λογαριασμούς Plex.',
+  'lumen.help.detail.you-theme':
+    'Το «Σκούρο» χρησιμοποιεί σκούρα φόντα, το «Ανοιχτό» χρησιμοποιεί ανοιχτόχρωμα φόντα και η επιλογή «Συσκευή» ακολουθεί το θέμα του λειτουργικού σας συστήματος. Η ρύθμιση δεν είναι διαθέσιμη αν την έχει κλειδώσει διαχειριστής.',
+  'lumen.help.detail.you-card-title-view':
+    'Με την επιλογή «Ενεργό», οι τίτλοι στις αφίσες εμφανίζονται πάντα. Με την επιλογή «Ανενεργό», σε υπολογιστή εμφανίζονται μόνο όταν περνάτε τον δείκτη πάνω από την αφίσα ή την επιλέγετε με το πληκτρολόγιο. Στις συσκευές αφής οι τίτλοι εμφανίζονται πάντα. Η ρύθμιση δεν επηρεάζεται από την επαναφορά των προτιμήσεων του Lumen.',
+  'lumen.help.detail.you-display-language':
+    'Αλλάζει τη γλώσσα των στοιχείων του περιβάλλοντος, των ημερομηνιών και των μηνυμάτων σε όλο το Lumen. Η επιλογή «Χρήση γλώσσας προγράμματος περιήγησης» ακολουθεί τις ρυθμίσεις γλώσσας του προγράμματος περιήγησής σας.',
+  'lumen.help.detail.you-metadata-language':
+    'Ορίζει τη γλώσσα των τίτλων και των περιλήψεων του TMDB για τον λογαριασμό σας (π.χ. en ή fr-FR). Αφήστε το πεδίο κενό για να χρησιμοποιηθεί η προεπιλογή του διακομιστή.',
+  'lumen.help.detail.you-regional-format':
+    'Πληκτρολογήστε έναν κωδικό χώρας δύο γραμμάτων, όπως US ή CA, για τη μορφή ημερομηνιών, αριθμών και μονάδων. Αφήστε το πεδίο κενό για να χρησιμοποιηθεί η προεπιλογή της γλώσσας εμφάνισης.',
+  'lumen.help.detail.you-discover-region':
+    'Πληκτρολογήστε έναν κωδικό περιοχής δύο γραμμάτων (π.χ. US) ή all για να εμφανίζονται όλες οι περιοχές. Αφήστε το πεδίο κενό για να χρησιμοποιηθεί η προεπιλογή του διακομιστή.',
+  'lumen.help.detail.you-streaming-region':
+    'Πληκτρολογήστε έναν κωδικό χώρας δύο γραμμάτων για να φιλτράρετε τους παρόχους προβολής και τη διαθεσιμότητα περιεχομένου σε υπηρεσίες streaming στον λογαριασμό σας. Αφήστε το πεδίο κενό για να χρησιμοποιηθεί η προεπιλογή του διακομιστή.',
+  'lumen.help.detail.you-discover-language':
+    'Πληκτρολογήστε έναν κωδικό πρωτότυπης γλώσσας δύο γραμμάτων (π.χ. ja ή en) ή all για οποιαδήποτε γλώσσα. Αφήστε το πεδίο κενό για να χρησιμοποιηθεί η προεπιλογή του διακομιστή.',
+  'lumen.help.detail.you-preferred-language-all':
+    'Ορίζει την προτιμώμενη γλώσσα ήχου ή μεταδεδομένων για ταινίες, σειρές, μουσική και βιβλία. Αν δεν ορίσετε άλλη γλώσσα για έναν τύπο πολυμέσων, χρησιμοποιείται αυτή η ρύθμιση.',
+  'lumen.help.detail.you-preferred-language-overrides':
+    'Επιλέξτε συγκεκριμένη γλώσσα για αυτόν τον τύπο πολυμέσων ή διατηρήστε την επιλογή «Χρήση κοινής προτίμησης» για να ισχύει η γενική σας επιλογή.',
+  'lumen.help.detail.you-card-titles-detail':
+    'Ορίστε για κάθε τύπο πολυμέσων αν οι τίτλοι στις κάρτες αφίσας θα εμφανίζονται πάντα ή μόνο όταν περνάτε τον δείκτη από πάνω τους ή εστιάζετε στην κάρτα με το πληκτρολόγιο. Στις οθόνες αφής οι τίτλοι εμφανίζονται πάντα.',
+  'lumen.help.detail.you-book-home-sections':
+    'Προσθέστε, εμφανίστε, αποκρύψτε ή αλλάξτε τη σειρά των γραμμών με βιβλία και ηχητικά βιβλία στη σελίδα «Ανακαλύψτε». Οι αλλαγές εφαρμόζονται μόλις πατήσετε «Αποθήκευση ενοτήτων».',
+  'lumen.help.detail.you-discover-rows':
+    'Εμφανίστε ή αποκρύψτε μεμονωμένες γραμμές στη σελίδα «Ανακαλύψτε». Η απόκρυψη μιας γραμμής δεν διαγράφει αιτήματα ή στοιχεία της βιβλιοθήκης.',
+  'lumen.help.detail.you-reset-preferences':
+    'Επαναφέρει στις προεπιλογές το προσωπικό σας θέμα στο Lumen, τις ρυθμίσεις αιτημάτων, την εφαρμογή μουσικής, τις προεπισκοπήσεις, τη ρύθμιση εμφάνισης βιβλίων και τις γραμμές στη σελίδα «Ανακαλύψτε». Δεν επηρεάζει τη ρύθμιση «Τίτλοι καρτών».',
+  'lumen.help.detail.you-advanced-theme-overrides':
+    'Μόνο για διαχειριστές: εφαρμόζει προσαρμοσμένα χρώματα σε δεκαεξαδική μορφή ή μια ενσωματωμένη προρύθμιση στο ενεργό θέμα του Lumen, ανά λογαριασμό.',
+  'lumen.help.detail.you-quick-request':
+    'Όταν είναι ενεργό, μπορείτε να υποβάλετε γρήγορα αιτήματα από τις αφίσες, χωρίς να ανοίξετε τη σελίδα λεπτομερειών. Όταν είναι ανενεργό, πατήστε ή ανοίξτε έναν τίτλο για να τον ζητήσετε.',
+  'lumen.help.detail.you-whole-series':
+    'Όταν είναι ενεργό, ένα αίτημα για τηλεοπτική σειρά περιλαμβάνει όλες τις διαθέσιμες σεζόν σε ένα βήμα. Όταν είναι ανενεργό, επιλέγετε κάθε φορά σεζόν ή επεισόδια.',
+  'lumen.help.detail.you-narrator-choice':
+    'Όταν είναι ενεργό, αν ένα ηχητικό βιβλίο έχει εκδόσεις με διαφορετικούς αφηγητές, επιλέγετε ποια έκδοση θα ζητήσετε. Όταν είναι ανενεργό, ζητείται αυτόματα η καταλληλότερη έκδοση.',
+  'lumen.help.detail.you-request-options':
+    'Όταν είναι ενεργό, τα γρήγορα αιτήματα από τις αφίσες σάς ζητούν να επιλέξετε διακομιστή, ποιότητα και φάκελο πριν από την υποβολή. Όταν είναι ανενεργό, τα κουμπιά στις αφίσες υποβάλλουν αμέσως τα αιτήματα με τις προεπιλογές.',
+  'lumen.help.detail.you-show-books':
+    'Όταν είναι ενεργό, τα βιβλία και τα ηχητικά βιβλία εμφανίζονται στη σελίδα «Ανακαλύψτε», στην αναζήτηση και στα όρια αιτημάτων. Όταν είναι ανενεργό, οι ενότητες βιβλίων και ηχητικών βιβλίων αποκρύπτονται για τον λογαριασμό σας.',
+  'lumen.help.detail.you-request-limits':
+    'Δείχνει πόσα αιτήματα απομένουν ανά κατηγορία στην τρέχουσα κυλιόμενη περίοδο υπολογισμού των ορίων. Τα όρια ορίζονται από διαχειριστή.',
+  'lumen.help.detail.you-streaming-subscriptions':
+    'Επιλέξτε τις υπηρεσίες streaming στις οποίες έχετε συνδρομή στην περιοχή σας, ώστε οι κανόνες αιτημάτων να σας προειδοποιούν ή να αποκλείουν περιττά αιτήματα για τίτλους που είναι ήδη διαθέσιμοι σε αυτές.',
+  'lumen.help.detail.you-request-root-folders':
+    'Ορίζει διαφορετικό ριζικό φάκελο προορισμού για τα αιτήματα που στέλνονται σε κάθε υπηρεσία πολυμέσων. Διατηρήστε την επιλογή «Χρήση προεπιλογής υπηρεσίας» για να αποφασίζει ο διακομιστής.',
+  'lumen.help.detail.you-import-lists':
+    'Συνδέει δημόσιες λίστες παρακολούθησης από το IMDb, το Goodreads ή το Hardcover. Οι λίστες ελέγχονται αυτόματα κάθε μέρα για νέους τίτλους, για τους οποίους υποβάλλονται αιτήματα με βάση τα δικαιώματά σας.',
+  'lumen.help.detail.you-watchlist-sync':
+    'Όταν είναι ενεργό για έναν τύπο πολυμέσων, υποβάλλονται αυτόματα αιτήματα για τους τίτλους που προσθέτετε στη συγχρονισμένη λίστα παρακολούθησης, σύμφωνα με τους κανόνες έγκρισης και τα όρια αιτημάτων σας.',
+  'lumen.help.detail.you-tv-watch-gate':
+    'Όταν είναι ενεργό, για να ζητήσετε επόμενη σεζόν πρέπει να έχετε παρακολουθήσει την προηγούμενη κανονική σεζόν, χωρίς να υπολογίζονται τα ειδικά επεισόδια. Η αλλαγή αυτής της ρύθμισης ενδέχεται να απαιτεί έγκριση από υπεύθυνο.',
+  'lumen.help.detail.you-tv-episode-queue':
+    'Καθορίζει πόσα επόμενα επεισόδια παραμένουν αυτόματα στην ουρά κατά την αναπαραγωγή για διαδραστικά αιτήματα σειρών. Η αλλαγή ισχύει για υπάρχοντα και μελλοντικά διαδραστικά αιτήματα.',
+  'lumen.help.detail.you-notifications':
+    'Ανοίξτε τις προσωπικές ρυθμίσεις ειδοποιήσεων για να διαχειριστείτε τις ειδοποιήσεις μέσω email, OpenPGP, Discord, Telegram, Pushbullet, Pushover και τις ειδοποιήσεις push του προγράμματος περιήγησης.',
+  'lumen.help.detail.you-notification-email':
+    'Ενεργοποιήστε ή απενεργοποιήστε την αποστολή ειδοποιήσεων στη διεύθυνση email του προφίλ σας για κάθε τύπο συμβάντος που αφορά αιτήματα ή προβλήματα.',
+  'lumen.help.detail.you-notification-openpgp':
+    'Επικολλήστε ένα δημόσιο κλειδί OpenPGP σε μορφή ASCII armor για να κρυπτογραφούνται οι ειδοποιήσεις που λαμβάνετε μέσω email. Αν το αφαιρέσετε, τα email δεν θα κρυπτογραφούνται πλέον.',
+  'lumen.help.detail.you-notification-discord':
+    'Προσθέστε έως 10 αριθμητικά αναγνωριστικά χρηστών Discord, ώστε να γίνεται αναφορά σε αυτούς στις ειδοποιήσεις που επιτρέπει ο διακομιστής. Στο Discord, ενεργοποιήστε τη λειτουργία προγραμματιστή και επιλέξτε «Αντιγραφή αναγνωριστικού χρήστη».',
+  'lumen.help.detail.you-notification-telegram':
+    'Ξεκινήστε μια συνομιλία με το bot Telegram του διακομιστή, εισαγάγετε το αριθμητικό αναγνωριστικό συνομιλίας και, προαιρετικά, το αναγνωριστικό θέματος φόρουμ. Έπειτα επιλέξτε για ποια συμβάντα θέλετε να λαμβάνετε ειδοποιήσεις.',
+  'lumen.help.detail.you-notification-pushbullet':
+    'Εισαγάγετε το διακριτικό πρόσβασης API του Pushbullet για να λαμβάνετε εκεί ειδοποιήσεις για τα επιλεγμένα συμβάντα. Αν αποθηκεύσετε χωρίς να εισαγάγετε νέο διακριτικό, διατηρείται το υπάρχον.',
+  'lumen.help.detail.you-notification-pushover':
+    'Εισαγάγετε το διακριτικό εφαρμογής Pushover των 30 χαρακτήρων και το κλειδί χρήστη ή ομάδας. Επιλέξτε ήχο ειδοποίησης και τα συμβάντα για τα οποία θέλετε να ειδοποιείστε.',
+  'lumen.help.detail.you-notification-webpush':
+    'Καταχωρίστε αυτό το πρόγραμμα περιήγησης μέσω HTTPS και επιλέξτε ποια συμβάντα θα ενεργοποιούν ειδοποιήσεις push στο πρόγραμμα περιήγησης του υπολογιστή ή του κινητού σας.',
+  'lumen.help.detail.you-linked-accounts':
+    'Εμφανίζει τις συνδεδεμένες μεθόδους σύνδεσης: τοπικό κωδικό πρόσβασης, διακομιστή πολυμέσων και OpenID. Αν αποσυνδέσετε έναν πάροχο, δεν θα μπορείτε πλέον να συνδεθείτε μέσω αυτού.',
+  'lumen.help.detail.you-link-media-server':
+    'Συνδέει έναν λογαριασμό Plex, Jellyfin ή Emby με τον υπάρχοντα λογαριασμό σας στο SeerrNG, ώστε να έχετε πρόσβαση στο ίδιο προφίλ και με τους δύο τρόπους σύνδεσης.',
+  'lumen.help.detail.you-link-identity-provider':
+    'Συνδέει έναν πάροχο OpenID Connect που έχει ρυθμιστεί σε αυτόν τον διακομιστή, ώστε να μπορείτε να συνδεθείτε μέσω ενιαίας σύνδεσης (SSO).',
+  'lumen.help.detail.you-tracking-accounts':
+    'Συνδέει το Trakt, το AniList ή το Simkl για καλύτερες προτάσεις και συγχρονισμό της λίστας παρακολούθησης. Η επιλογή «Να επιτρέπεται η εγγραφή» επιτρέπει στο SeerrNG να ενημερώνει την κατάσταση παρακολούθησης και την ένταξη τίτλων σε λίστες της υπηρεσίας.',
+  'lumen.help.detail.you-music-player':
+    'Καθορίζει ποια εφαρμογή μουσικής ανοίγει όταν πατάτε «Αναπαραγωγή» σε μουσικό περιεχόμενο. Η ρύθμιση είναι κλειδωμένη αν την έχει ορίσει ο διαχειριστής σας.',
+  'lumen.help.detail.you-music-previews':
+    'Όταν είναι ενεργό, μπορείτε να ακούτε αποσπάσματα 30 δευτερολέπτων απευθείας στις κάρτες κομματιών. Όταν είναι ανενεργό, η αναπαραγωγή αποσπασμάτων διακόπτεται και η επιλογή αποκρύπτεται.',
+  'lumen.help.detail.you-password':
+    'Ορίζει ή αλλάζει τον τοπικό κωδικό πρόσβασής σας. Απαιτούνται τουλάχιστον 8 χαρακτήρες. Η αλλαγή κωδικού ανακαλεί όλα τα ενεργά διακριτικά πελάτη.',
+  'lumen.help.detail.you-client-tokens':
+    'Δημιουργεί προσωπικά διακριτικά API με καθορισμένα δικαιώματα πρόσβασης (έως 10 ενεργά). Τα διακριτικά εμφανίζονται μόνο μία φορά, κατά τη δημιουργία τους, και λήγουν αυτόματα.',
+  'lumen.help.detail.you-saved-client-tokens':
+    'Εμφανίζει τα ενεργά διακριτικά πελάτη, τα δικαιώματα πρόσβασης και τις ημερομηνίες λήξης τους. Η ανάκληση ενός διακριτικού αποσυνδέει αμέσως τον αντίστοιχο πελάτη.',
+  'lumen.help.detail.you-permissions-view':
+    'Λίστα μόνο για ανάγνωση με τα δικαιώματα του λογαριασμού σας. Μόνο οι διαχειριστές ή οι υπεύθυνοι διαχείρισης χρηστών μπορούν να τα αλλάξουν.',
+  'lumen.help.detail.you-maturity-controls':
+    'Ορίζει τα ανώτατα επιτρεπόμενα όρια ηλικιακής κατάταξης για την περιήγηση και τα αιτήματα ταινιών και σειρών στον λογαριασμό σας. Οι τίτλοι χωρίς αντίστοιχη κατάταξη αποκρύπτονται.',
+  'lumen.help.detail.you-media-server-info':
+    'Δείχνει ποιο λογισμικό διακομιστή πολυμέσων έχει οριστεί για τους συνδέσμους σύνδεσης και αναπαραγωγής.',
+  'lumen.help.summary.account-current-password':
+    'Επαληθεύστε τον τρέχοντα τοπικό κωδικό πρόσβασης πριν τον αλλάξετε.',
+  'lumen.help.detail.account-current-password':
+    'Απαιτείται αν ο λογαριασμός έχει ήδη τοπικό κωδικό πρόσβασης. Αφήστε το πεδίο κενό αν ορίζετε τοπικό κωδικό για πρώτη φορά.',
+  'lumen.help.summary.account-new-password':
+    'Τουλάχιστον 8 χαρακτήρες. Ακυρώνει τα υπάρχοντα διακριτικά πελάτη.',
+  'lumen.help.detail.account-new-password':
+    'Εισαγάγετε νέο τοπικό κωδικό πρόσβασης με τουλάχιστον 8 χαρακτήρες. Η αποθήκευσή του ακυρώνει αμέσως όλα τα ενεργά διακριτικά πελάτη.',
+  'lumen.help.summary.account-confirm-password':
+    'Πληκτρολογήστε ξανά τον νέο κωδικό πρόσβασης για να βεβαιωθείτε ότι δεν υπάρχουν λάθη.',
+  'lumen.help.detail.account-confirm-password':
+    'Πρέπει να ταιριάζει ακριβώς με το πεδίο «Νέος κωδικός πρόσβασης» για να ενεργοποιηθεί η «Αποθήκευση κωδικού πρόσβασης».',
+  'lumen.help.summary.external-list-url':
+    'Δημόσια διεύθυνση URL λίστας παρακολούθησης στο IMDb ή ραφιού στο Goodreads.',
+  'lumen.help.detail.external-list-url':
+    'Επικολλήστε τη διεύθυνση URL μιας δημόσιας λίστας παρακολούθησης ή ροής RSS. Η λίστα ελέγχεται καθημερινά και υποβάλλονται αιτήματα για τους τίτλους που αντιστοιχίζονται, σύμφωνα με τα συνήθη όρια και δικαιώματά σας.',
+  'lumen.help.summary.external-list-token':
+    'Προσωπικό διακριτικό API του Hardcover (τουλάχιστον 16 χαρακτήρες).',
+  'lumen.help.detail.external-list-token':
+    'Βρείτε το κλειδί API σας στο hardcover.app/account/api. Χρησιμοποιείται μόνο για τον συγχρονισμό του ραφιού «Θέλω να διαβάσω».',
+  'lumen.help.summary.book-section-add':
+    'Επιλέξτε μια σειρά βιβλίων ή ηχητικών βιβλίων για να την προσθέσετε στο «Ανακαλύψτε».',
+  'lumen.help.detail.book-section-add':
+    'Προσθέτει το επιλεγμένο ράφι στη λίστα ενοτήτων της αρχικής σελίδας του «Ανακαλύψτε» μέχρι να αποθηκεύσετε τις αλλαγές.',
+  'lumen.help.summary.book-section-row':
+    'Εμφανίστε ή αποκρύψτε το ράφι στο «Ανακαλύψτε» ή αλλάξτε τη σειρά εμφάνισης.',
+  'lumen.help.detail.book-section-row':
+    'Καταργήστε την επιλογή «Εμφάνιση στην αρχική» για να αποκρύψετε το ράφι από το «Ανακαλύψτε» χωρίς να το αφαιρέσετε από τις ρυθμίσεις.',
+  'lumen.help.summary.card-title-kind':
+    'Εμφάνιση τίτλων πάντα ή μόνο κατά την κατάδειξη ή την εστίαση.',
+  'lumen.help.detail.card-title-kind':
+    'Η επιλογή «Κατά την κατάδειξη ή την εστίαση με το πληκτρολόγιο» αφήνει τις αφίσες χωρίς πρόσθετο κείμενο στον υπολογιστή. Η επιλογή «Πάντα» εμφανίζει τον τίτλο κάτω από κάθε κάρτα. Στις συσκευές αφής οι τίτλοι εμφανίζονται πάντα.',
+  'lumen.help.summary.theme-preset':
+    'Εφαρμόστε μια ενσωματωμένη παλέτα χρωμάτων στον λογαριασμό σας.',
+  'lumen.help.detail.theme-preset':
+    'Η εφαρμογή μιας έτοιμης παλέτας αποθηκεύει τα χρώματά της στον λογαριασμό σας και διατηρεί τυχόν προσαρμοσμένα χρώματα που έχετε ήδη ορίσει.',
+  'lumen.help.summary.theme-color':
+    'Δεκαεξαδικός κωδικός χρώματος (#rrggbb) ή κενό για το προεπιλεγμένο χρώμα.',
+  'lumen.help.detail.theme-color':
+    'Εισαγάγετε έναν εξαψήφιο δεκαεξαδικό κωδικό χρώματος, όπως #2950e0. Αδειάστε το πεδίο και αποθηκεύστε για να επανέλθει το χρώμα της ενεργής παλέτας ή το προεπιλεγμένο χρώμα του θέματος.',
+  'lumen.help.summary.theme-json':
+    'Αντιστοίχιση σε JSON ονομάτων μεταβλητών CSS σε δεκαεξαδικές ή αριθμητικές τιμές.',
+  'lumen.help.detail.theme-json':
+    'Σύνθετες προσαρμογές θέματος ανά λογαριασμό. Αφαιρέστε ένα κλειδί από το αντικείμενο JSON για να επαναφέρετε την προεπιλεγμένη τιμή του.',
+  'lumen.help.summary.telegram-chat-id':
+    'Αριθμητικό αναγνωριστικό συνομιλίας χρήστη ή ομάδας στο Telegram.',
+  'lumen.help.detail.telegram-chat-id':
+    'Ξεκινήστε πρώτα μια συνομιλία με το bot και έπειτα εισαγάγετε το αριθμητικό αναγνωριστικό της συνομιλίας σας (για παράδειγμα, από το @userinfobot). Απαιτείται για την ενεργοποίηση των ειδοποιήσεων Telegram.',
+  'lumen.help.summary.telegram-topic-id':
+    'Προαιρετικό αριθμητικό αναγνωριστικό νήματος θέματος σε φόρουμ.',
+  'lumen.help.detail.telegram-topic-id':
+    'Εισαγάγετε τον αριθμό του θέματος για να στέλνονται τα μηνύματα Telegram σε συγκεκριμένο θέμα μιας υπερομάδας με φόρουμ.',
+  'lumen.help.summary.telegram-silent':
+    'Αποστολή μηνυμάτων Telegram χωρίς ήχο ειδοποίησης.',
+  'lumen.help.detail.telegram-silent':
+    'Όταν η ρύθμιση είναι ενεργή, οι ειδοποιήσεις φτάνουν αθόρυβα στο Telegram. Όταν είναι ανενεργή, το Telegram αναπαράγει τον συνηθισμένο ήχο ειδοποίησής σας.',
+  'lumen.help.summary.pushbullet-remove':
+    'Διαγράψτε το αποθηκευμένο διακριτικό σας και απενεργοποιήστε τα συμβάντα Pushbullet.',
+  'lumen.help.detail.pushbullet-remove':
+    'Αν επιλέξετε αυτή τη ρύθμιση και αποθηκεύσετε, διαγράφεται το αποθηκευμένο διακριτικό Pushbullet και απενεργοποιούνται όλες οι επιλογές συμβάντων του Pushbullet.',
+  'lumen.help.summary.pushover-app-token':
+    'Διακριτικό API εφαρμογής Pushover με 30 χαρακτήρες.',
+  'lumen.help.detail.pushover-app-token':
+    'Δημιουργήστε μια εφαρμογή στο Pushover και επικολλήστε το διακριτικό της (30 χαρακτήρες). Για να ενεργοποιηθεί το Pushover, χρειάζεται και κλειδί χρήστη ή ομάδας.',
+  'lumen.help.summary.pushover-user-key':
+    'Κλειδί χρήστη ή ομάδας παραληπτών Pushover με 30 χαρακτήρες.',
+  'lumen.help.detail.pushover-user-key':
+    'Θα το βρείτε στον πίνακα ελέγχου του Pushover. Μετά την αποθήκευση, αφήστε το πεδίο κενό για να διατηρήσετε το υπάρχον κλειδί.',
+  'lumen.help.summary.pushover-remove':
+    'Διαγράψτε τα κλειδιά Pushover και απενεργοποιήστε όλα τα συμβάντα Pushover.',
+  'lumen.help.detail.pushover-remove':
+    'Αν ενεργοποιήσετε την επιλογή και αποθηκεύσετε, διαγράφονται και τα δύο αποθηκευμένα διαπιστευτήρια Pushover και απενεργοποιούνται όλες οι ειδοποιήσεις Pushover.',
+  'lumen.help.summary.pushover-sound':
+    'Ήχος ειδοποίησης που αναπαράγει η εφαρμογή Pushover.',
+  'lumen.help.detail.pushover-sound':
+    'Για να φορτωθούν οι διαθέσιμοι ήχοι, πρέπει να έχετε αποθηκεύσει ένα διακριτικό εφαρμογής Pushover. Η επιλογή «Προεπιλογή συσκευής» χρησιμοποιεί τη ρύθμιση του Pushover στο τηλέφωνό σας.',
+  'lumen.help.summary.link-media-username':
+    'Το όνομα χρήστη σας στον συνδεδεμένο διακομιστή πολυμέσων.',
+  'lumen.help.detail.link-media-username':
+    'Εισαγάγετε το όνομα χρήστη Jellyfin ή Emby που θέλετε να συνδέσετε με αυτόν τον λογαριασμό SeerrNG.',
+  'lumen.help.summary.link-media-password':
+    'Κωδικός πρόσβασης του λογαριασμού στον διακομιστή πολυμέσων.',
+  'lumen.help.detail.link-media-password':
+    'Αποστέλλεται μία φορά για να επιβεβαιωθεί ότι ο λογαριασμός σάς ανήκει και να ολοκληρωθεί η σύνδεση. Δεν αποθηκεύεται ποτέ ως απλό κείμενο.',
+  'lumen.help.summary.client-token-name':
+    'Όνομα που σας βοηθά να αναγνωρίζετε ποια εφαρμογή ή ποιο σενάριο χρησιμοποιεί αυτό το διακριτικό.',
+  'lumen.help.detail.client-token-name':
+    'Χρησιμοποιείται μόνο ως ετικέτα στην ενότητα «Τα διακριτικά σας», ώστε να ξέρετε ποιο διακριτικό να ανακαλέσετε αργότερα. Έως 80 χαρακτήρες.',
+  'lumen.help.summary.client-token-access':
+    'Περιορίστε τα τελικά σημεία API στα οποία έχει πρόσβαση αυτό το διακριτικό.',
+  'lumen.help.detail.client-token-access':
+    'Η «Εξερεύνηση και υποβολή αιτημάτων» επιτρέπει την περιήγηση και την υποβολή αιτημάτων. Η «Μόνο εξερεύνηση» επιτρέπει μόνο ανάγνωση, ενώ η «Μόνο αιτήματα» περιορίζει την περιήγηση.',
+  'lumen.help.summary.client-token-expiry':
+    'Αριθμός ημερών μέχρι να λήξει το διακριτικό.',
+  'lumen.help.detail.client-token-expiry':
+    'Επιλέξτε 1, 7, 30 ή 90 ημέρες. Αν αλλάξετε τον κωδικό πρόσβασής σας, όλα τα ενεργά διακριτικά ανακαλούνται αμέσως, ανεξάρτητα από το πότε λήγουν.',
+  'lumen.help.detail.admin-application-title':
+    'Εμφανίζεται στη γραμμή πλοήγησης, στους τίτλους σελίδων του προγράμματος περιήγησης και στα email. Δεν μπορεί να μείνει κενό.',
+  'lumen.help.detail.admin-application-url':
+    'Χρησιμοποιείται για τη δημιουργία συνδέσμων πρόσκλησης, επαναφοράς κωδικού πρόσβασης και ειδοποιήσεων (για παράδειγμα, https://requests.example.com).',
+  'lumen.help.detail.admin-youtube-url':
+    'Προαιρετική βασική διεύθυνση URL για το Invidious ή για αυτοφιλοξενούμενη διεπαφή YouTube. Το SeerrNG προσθέτει αυτόματα τα αναγνωριστικά βίντεο.',
+  'lumen.help.detail.admin-default-interface':
+    'Το «Πλήρες SeerrNG» ανοίγει την κλασική διεπαφή, το «Ενσωματωμένο Lumen» παρέχει το Lumen στην ίδια θύρα και το «Αυτόνομο Lumen» ανακατευθύνει τους επισκέπτες στη διεύθυνση URL του Lumen Companion.',
+  'lumen.help.summary.admin-companion-url':
+    'Δημόσια διεύθυνση URL όπου φιλοξενείται η αυτόνομη διεπαφή του Lumen.',
+  'lumen.help.detail.admin-companion-url':
+    'Απαιτείται όταν στην «Προεπιλεγμένη διεπαφή» έχει επιλεγεί το «Αυτόνομο Lumen». Οι επισκέπτες που χρησιμοποιούν την προεπιλεγμένη διεπαφή ανακατευθύνονται εδώ.',
+  'lumen.help.detail.admin-enforce-default-frontend':
+    'Όταν είναι ενεργό, όλοι οι επισκέπτες ανακατευθύνονται στην προεπιλεγμένη διεπαφή, ακόμη κι αν το πρόγραμμα περιήγησης έχει αποθηκεύσει άλλη προτίμηση. Όταν είναι ανενεργό, κάθε χρήστης μπορεί να αλλάξει διεπαφή.',
+  'lumen.help.detail.admin-lock-lumen-non-admins':
+    'Όταν είναι ενεργό, οι επισκέπτες και τα μέλη χωρίς δικαιώματα διαχειριστή ανακατευθύνονται στο ενσωματωμένο Lumen και δεν βλέπουν τους συνδέσμους «Πλήρες SeerrNG». Οι διαχειριστές μπορούν ακόμα να ανοίξουν το κλασικό SeerrNG.',
+  'lumen.help.detail.admin-other-users-availability':
+    'Η «Εμφάνιση σε όλους» θεωρεί όλα τα αντίγραφα διαθέσιμα. Η «Επισήμανση κοινόχρηστων» επισημαίνει τα αιτήματα άλλων χρηστών. Η «Απόκρυψη κοινόχρηστων» εμφανίζει διαθεσιμότητα μόνο για τα δικά σας ολοκληρωμένα αιτήματα.',
+  'lumen.help.detail.admin-cache-images':
+    'Όταν είναι ενεργό, οι αφίσες και οι εικόνες προφίλ του TMDB αποθηκεύονται στον δίσκο του SeerrNG για ταχύτερη φόρτωση και λιγότερα εξωτερικά αιτήματα. Όταν είναι ανενεργό, οι εικόνες φορτώνονται απευθείας από το TMDB.',
+  'lumen.help.detail.admin-version-check':
+    'Όταν είναι ενεργό, γίνεται περιοδικός έλεγχος για νέες εκδόσεις στο GitHub και εμφανίζονται ενδείξεις ενημέρωσης στους διαχειριστές. Όταν είναι ανενεργό, δεν γίνεται έλεγχος ενημερώσεων.',
+  'lumen.help.detail.admin-local-login':
+    'Όταν είναι ενεργό, οι χρήστες μπορούν να συνδεθούν με το email ή το όνομα χρήστη του τοπικού λογαριασμού τους και τον κωδικό πρόσβασης του SeerrNG. Διατηρήστε τουλάχιστον μία μέθοδο σύνδεσης ενεργή για να μην αποκλειστεί η πρόσβαση.',
+  'lumen.help.detail.admin-media-server-login':
+    'Όταν είναι ενεργό, οι χρήστες μπορούν να συνδεθούν με τα διαπιστευτήριά τους στο Plex, το Jellyfin ή το Emby. Αν το απενεργοποιήσετε, οι χρήστες θα χρειάζονται τοπικό κωδικό πρόσβασης ή OpenID.',
+  'lumen.help.detail.admin-new-plex-login':
+    'Όταν είναι ενεργό, την πρώτη φορά που συνδέεται ένας φίλος του διακομιστή πολυμέσων που πληροί τις προϋποθέσεις, δημιουργείται αυτόματα λογαριασμός SeerrNG με τα προεπιλεγμένα δικαιώματα χρήστη.',
+  'lumen.help.detail.admin-jellyfin-quick-connect':
+    'Όταν είναι ενεργό, η σύνδεση στο Jellyfin γίνεται μόνο με κωδικούς Quick Connect, όχι με όνομα χρήστη και κωδικό πρόσβασης. Απαιτείται να είναι ενεργή η σύνδεση μέσω διακομιστή πολυμέσων.',
+  'lumen.help.detail.admin-api-key':
+    'Παρέχει πλήρη πρόσβαση στο API σε επίπεδο διακομιστή σε σενάρια και διασυνδέσεις τρίτων. Η δημιουργία νέου κλειδιού ακυρώνει αμέσως το προηγούμενο.',
+  'lumen.help.detail.admin-spotify-client-id':
+    'Δημιουργήστε μια εφαρμογή στο developer.spotify.com και επικολλήστε εδώ το αναγνωριστικό πελάτη της, ώστε τα μέλη να μπορούν να εισάγουν δημόσιες λίστες αναπαραγωγής και άλμπουμ από το Spotify.',
+  'lumen.help.detail.admin-spotify-client-secret':
+    'Αποθηκεύεται κρυπτογραφημένο στον διακομιστή και δεν εμφανίζεται ξανά μετά την αποθήκευση. Αφήστε το πεδίο κενό για να διατηρήσετε το υπάρχον μυστικό.',
+  'lumen.help.summary.admin-spotify-remove-secret':
+    'Διαγράψτε το αποθηκευμένο μυστικό πελάτη του Spotify και απενεργοποιήστε τις εισαγωγές από το Spotify.',
+  'lumen.help.detail.admin-spotify-remove-secret':
+    'Αν ενεργοποιήσετε την επιλογή και αποθηκεύσετε, το αποθηκευμένο μυστικό πελάτη του Spotify διαγράφεται αμέσως.',
+  'lumen.help.detail.admin-download-path-mappings':
+    'Πίνακας JSON με {serviceType, serviceId?, remoteRoot, localRoot}. Αντιστοιχίζει απομακρυσμένες διαδρομές *arr σε σημεία προσάρτησης μόνο για ανάγνωση μέσα στο SeerrNG, ώστε να διατίθενται αρχεία για λήψη.',
+  'lumen.help.detail.admin-lumen-signin-server':
+    'Αντικαθιστά το όνομα του διακομιστή πολυμέσων που εντοπίστηκε ή την προσαρμοσμένη ετικέτα που εμφανίζεται στα κουμπιά σύνδεσης του Lumen, στις ενδείξεις κατάστασης και στους συνδέσμους του Companion.',
+  'lumen.help.detail.admin-lumen-login-full-seerr':
+    'Ενεργό από προεπιλογή. Απενεργοποιήστε το αν θέλετε τα μέλη να χρησιμοποιούν μόνο το Lumen, για παράδειγμα όταν το Lumen λειτουργεί ως ξεχωριστή συνοδευτική εφαρμογή και δεν είναι διαθέσιμη η επιλογή «Παραμονή μη διαχειριστών στο Lumen». Οι διαχειριστές εξακολουθούν να έχουν πρόσβαση στο πλήρες SeerrNG από το μενού του Lumen.',
+  'lumen.help.summary.admin-lumen-login-style':
+    'Επιλέξτε αν θα εμφανίζονται κουμπιά για τους παρόχους σύνδεσης ή απευθείας η φόρμα εισαγωγής διαπιστευτηρίων.',
+  'lumen.help.detail.admin-lumen-login-style':
+    'Η επιλογή «Κουμπιά» εμφανίζει τα κουμπιά των παρόχων και θυμάται την τελευταία μέθοδο σύνδεσης σε κάθε συσκευή. Η επιλογή «Φόρμα» εμφανίζει αμέσως τα πεδία ονόματος χρήστη και κωδικού πρόσβασης για Jellyfin ή Emby.',
+  'lumen.help.summary.admin-lumen-seerr-url':
+    'Δημόσια διεύθυνση URL που ανοίγουν οι σύνδεσμοι «Πλήρες SeerrNG» στο Lumen.',
+  'lumen.help.detail.admin-lumen-seerr-url':
+    'Ορίστε το όταν το αυτόνομο Lumen φιλοξενείται χωριστά, ώστε οι σύνδεσμοι προς το πλήρες SeerrNG να οδηγούν στο URL της κύριας εγκατάστασης SeerrNG.',
+  'lumen.help.summary.admin-lumen-audiobookshelf-url':
+    'Δημόσιο URL που ανοίγουν τα κουμπιά «Ακρόαση στο Audiobookshelf».',
+  'lumen.help.detail.admin-lumen-audiobookshelf-url':
+    'Αφήστε το κενό για να χρησιμοποιηθεί το εξωτερικό URL που έχει οριστεί στη Διαχείριση > Audiobookshelf.',
+  'lumen.help.summary.admin-lumen-kavita-url':
+    'Δημόσιο URL που ανοίγουν τα κουμπιά «Ανάγνωση στο Kavita».',
+  'lumen.help.detail.admin-lumen-kavita-url':
+    'Αφήστε το κενό για να χρησιμοποιηθεί το εξωτερικό URL που έχει αποθηκευτεί στη σελίδα σύνδεσης του Kavita.',
+  'lumen.help.summary.admin-lumen-branding-name':
+    'Τίτλος που εμφανίζεται δίπλα στο λογότυπό σας και στις καρτέλες του προγράμματος περιήγησης.',
+  'lumen.help.detail.admin-lumen-branding-name':
+    'Αντικαθιστά το όνομα SeerrNG στις κεφαλίδες και στους τίτλους σελίδων του Lumen. Αδειάστε το πεδίο για να εμφανίζεται μόνο το λογότυπό σας.',
+  'lumen.help.summary.admin-lumen-branding-logo':
+    'URL ή μεταφορτωμένη εικόνα για προσαρμοσμένο λογότυπο στην κεφαλίδα (έως 2 MB).',
+  'lumen.help.detail.admin-lumen-branding-logo':
+    'Μεταφορτώστε αρχείο PNG, JPEG ή WebP στον χώρο αποθήκευσης του Lumen με δικαίωμα εγγραφής ή ορίστε ένα URL HTTPS ή ένα αρχείο στον προσαρτημένο κατάλογο /branding/.',
+  'lumen.help.summary.admin-lumen-branding-icon':
+    'URL ή μεταφορτωμένη εικόνα για προσαρμοσμένο εικονίδιο καρτέλας (έως 2 MB).',
+  'lumen.help.detail.admin-lumen-branding-icon':
+    'Τετράγωνο εικονίδιο PNG, JPEG, WebP ή SVG που εμφανίζεται στην καρτέλα του προγράμματος περιήγησης σε όλο το Lumen.',
+  'lumen.help.summary.admin-lumen-branding-shape':
+    'Μάσκα που καθορίζει το περίγραμμα του λογότυπου στην κεφαλίδα.',
+  'lumen.help.detail.admin-lumen-branding-shape':
+    'Οι επιλογές «Στρογγυλεμένο τετράγωνο» και «Κύκλος» περικόπτουν τα τετράγωνα λογότυπα σε σχήμα σήματος. Η επιλογή «Όπως μεταφορτώθηκε» αφήνει τα διαφανή ή πλατιά λεκτικά λογότυπα χωρίς περικοπή.',
+  'lumen.help.summary.admin-lumen-branding-preview':
+    'Ζωντανή προεπισκόπηση του λογότυπού σας στα στοιχεία πλοήγησης.',
+  'lumen.help.detail.admin-lumen-branding-preview':
+    'Η προεπισκόπηση ενημερώνεται αμέσως όταν αλλάζετε το όνομα, το λογότυπο ή το σχήμα του, πριν από την αποθήκευση.',
+  'lumen.help.summary.admin-lumen-music-app':
+    'Επιτρέψτε στα μέλη να ανοίγουν κομμάτια και άλμπουμ σε αυτή την εφαρμογή αναπαραγωγής μουσικής.',
+  'lumen.help.detail.admin-lumen-music-app':
+    'Αν απενεργοποιήσετε μια εφαρμογή, δεν θα εμφανίζεται στις επιλογές των μελών στο Εσείς > Αναπαραγωγή. Αν απενεργοποιήσετε όλες τις εφαρμογές, τα κουμπιά «Αναπαραγωγή» κρύβονται και για τα κομμάτια παραμένουν διαθέσιμα μόνο τα αποσπάσματα.',
+  'lumen.help.summary.admin-lumen-music-default':
+    'Προεπιλεγμένη εφαρμογή αναπαραγωγής μουσικής για τα μέλη που δεν έχουν κάνει δική τους επιλογή.',
+  'lumen.help.detail.admin-lumen-music-default':
+    'Μπορείτε να επιλέξετε μόνο από τις εφαρμογές που είναι ενεργοποιημένες παραπάνω. Τα μέλη χωρίς δική τους επιλογή χρησιμοποιούν αυτόματα αυτή την εφαρμογή.',
+  'lumen.help.detail.admin-4k-requests':
+    'Η ενεργοποίηση προσθέτει σε όλη την εγκατάσταση επιλογές για αιτήματα ταινιών και σειρών σε 4K και ξεχωριστή παρακολούθηση για το 4K. Η απενεργοποίηση κρύβει παντού τις επιλογές 4K. Απαιτείται πάντοτε υπηρεσία Radarr/Sonarr για 4K.',
+  'lumen.help.detail.admin-partial-requests':
+    'Η ενεργοποίηση επιτρέπει στα μέλη να επιλέγουν μεμονωμένες σεζόν ή επεισόδια στα αιτήματα σειρών. Αν απενεργοποιηθεί, μπορούν να ζητούν μόνο ολόκληρες σειρές.',
+  'lumen.help.detail.admin-special-episodes':
+    'Η ενεργοποίηση εμφανίζει τα ειδικά επεισόδια της σεζόν 0 στην επιλογή σεζόν για αιτήματα σειρών. Η απενεργοποίηση κρύβει τη σεζόν 0 από τα αιτήματα.',
+  'lumen.help.detail.admin-track-episode-availability':
+    'Η ενεργοποίηση ελέγχει αν υπάρχει αρχείο για κάθε επεισόδιο στο Sonarr και στους διακομιστές πολυμέσων. Για την αντιστοίχιση των αριθμών επεισοδίων στο Sonarr, απαιτείται το TheTVDB ως πάροχος μεταδεδομένων.',
+  'lumen.help.detail.admin-tv-watch-gate-global':
+    'Η ενεργοποίηση απαιτεί από κάθε χρήστη χωρίς δικαίωμα παράκαμψης να έχει ολοκληρώσει την παρακολούθηση της προηγούμενης κανονικής σεζόν πριν ζητήσει μεταγενέστερες σεζόν. Αν απενεργοποιηθεί, κάθε λογαριασμός μπορεί να ζητήσει προαιρετικά την εφαρμογή του κανόνα.',
+  'lumen.help.detail.admin-person-bulk-requests':
+    'Η ενεργοποίηση προσθέτει επιλογή μαζικών αιτημάτων στις σελίδες ηθοποιών και σκηνοθετών (τα αιτήματα αποστέλλονται σε παρτίδες των 100). Αν απενεργοποιηθεί, κάθε ταινία πρέπει να ζητείται ξεχωριστά.',
+  'lumen.help.summary.admin-quota-type':
+    'Επιλέξτε την κατηγορία πολυμέσων της οποίας θέλετε να δείτε ή να αποθηκεύσετε το προεπιλεγμένο όριο αιτημάτων.',
+  'lumen.help.detail.admin-quota-type':
+    'Όταν αλλάζετε κατηγορία, εμφανίζονται οι αντίστοιχες ρυθμίσεις. Το κουμπί «Αποθήκευση προεπιλεγμένου ορίου» αποθηκεύει το όριο μόνο για τον επιλεγμένο τύπο πολυμέσων.',
+  'lumen.help.summary.admin-quota-limit':
+    'Μέγιστος αριθμός αιτημάτων που επιτρέπονται στο χρονικό διάστημα (0 = χωρίς όριο).',
+  'lumen.help.detail.admin-quota-limit':
+    'Ισχύει για χρήστες χωρίς εξατομικευμένο όριο αιτημάτων. Ορίστε 0 για απεριόριστα αιτήματα. Μέγιστη τιμή: 10.000 για τα προεπιλεγμένα όρια και 100.000 για τα όρια ανά χρήστη.',
+  'lumen.help.summary.admin-quota-days':
+    'Κυλιόμενο χρονικό διάστημα σε ημέρες για το όριο αιτημάτων (0 = όλο το ιστορικό).',
+  'lumen.help.detail.admin-quota-days':
+    'Όταν το όριο αιτημάτων είναι μεγαλύτερο από 0, η τιμή 0 προσμετρά όλα τα αιτήματα του ιστορικού. Μια θετική τιμή N προσμετρά τα αιτήματα των τελευταίων N ημερών.',
+  'lumen.help.detail.admin-age-gate-default':
+    'Η ενεργοποίηση αποκλείει το περιεχόμενο Ενηλίκων και τους τίτλους με διαβάθμιση καταλληλότητας πάνω από το όριο για λογαριασμούς χωρίς ρητή εξαίρεση. Αν απενεργοποιηθεί, οι νέοι λογαριασμοί δεν έχουν περιορισμούς από προεπιλογή. Οι διαχειριστές εξαιρούνται πάντα.',
+  'lumen.help.detail.admin-age-gate-country':
+    'Κωδικός ISO δύο γραμμάτων (π.χ. US, GB, CA) της χώρας της οποίας οι διαβαθμίσεις καταλληλότητας χρησιμοποιούνται για το φιλτράρισμα περιεχομένου στους λογαριασμούς με περιορισμούς.',
+  'lumen.help.summary.admin-age-gate-movie-max':
+    'Μέγιστη διαβάθμιση καταλληλότητας για ταινίες που μπορούν να περιηγηθούν ή να ζητήσουν οι χρήστες με περιορισμένους λογαριασμούς.',
+  'lumen.help.detail.admin-age-gate-movie-max':
+    'Οι τίτλοι με διαβάθμιση καταλληλότητας πάνω από αυτό το όριο ή χωρίς αναγνωρισμένη διαβάθμιση στη χώρα διαβάθμισης δεν εμφανίζονται στους λογαριασμούς με περιορισμούς.',
+  'lumen.help.summary.admin-age-gate-tv-max':
+    'Μέγιστη διαβάθμιση καταλληλότητας για σειρές που μπορούν να περιηγηθούν ή να ζητήσουν οι χρήστες με περιορισμένους λογαριασμούς.',
+  'lumen.help.detail.admin-age-gate-tv-max':
+    'Ο διακομιστής αποκλείει για τους λογαριασμούς με περιορισμούς τις σειρές με διαβάθμιση καταλληλότητας πάνω από αυτό το όριο ή χωρίς διαβάθμιση στη χώρα διαβάθμισης.',
+  'lumen.help.detail.admin-include-adult':
+    'Η ενεργοποίηση επιτρέπει την εμφάνιση αποτελεσμάτων του TMDB που έχουν επισημανθεί ως περιεχόμενο Ενηλίκων στην αναζήτηση και στην εξερεύνηση για χρήστες χωρίς περιορισμούς. Η απενεργοποίηση κρύβει αυτά τα αποτελέσματα σε όλη την εγκατάσταση.',
+  'lumen.help.detail.admin-category-adult':
+    'Απαιτείται ρυθμισμένη υπηρεσία Whisparr v3 και ρητή άδεια πρόσβασης στο περιεχόμενο Ενηλίκων ανά χρήστη. Οι λογαριασμοί με περιορισμούς δεν βλέπουν ποτέ περιεχόμενο Ενηλίκων.',
+  'lumen.help.summary.admin-category-sports':
+    'Επιτρέψτε την ανακάλυψη ζωντανών αθλητικών μεταδόσεων, την πρόσβαση στον οδηγό προγράμματος Tunerr και τα αιτήματα μέσω Sportarr.',
+  'lumen.help.detail.admin-category-sports':
+    'Εμφανίζει την ενότητα «Αθλητικά» στην πλοήγηση και ενεργοποιεί τη διαχείριση αιτημάτων για αθλητικό περιεχόμενο μέσω Sportarr / Tunerr.',
+  'lumen.help.summary.managed-user-age-gate':
+    'Παρακάμπτει τον ηλικιακό περιορισμό του διακομιστή για αυτόν τον λογαριασμό.',
+  'lumen.help.detail.managed-user-age-gate':
+    'Η «Προεπιλογή διακομιστή» ακολουθεί τη ρύθμιση Διαχείριση > Ηλικιακή κατάταξη. Η επιλογή «Με περιορισμούς» αποκλείει περιεχόμενο για μεγαλύτερες ηλικίες ή για ενηλίκους. Η επιλογή «Χωρίς περιορισμούς» επιτρέπει την πρόσβαση σε ολόκληρο τον κατάλογο, εφόσον έχει δοθεί το δικαίωμα «Ενηλίκων».',
+  'lumen.help.summary.managed-user-indexer-details':
+    'Καθορίζει αν ο χρήστης βλέπει τα ονόματα των ευρετηρίων του Prowlarr στα αποτελέσματα αναζήτησης.',
+  'lumen.help.detail.managed-user-indexer-details':
+    'Πρέπει να είναι ενεργοποιημένη η γενική ρύθμιση εμφάνισης στοιχείων ευρετηρίων στις ρυθμίσεις του Prowlarr. Η επιλογή αποθηκεύεται αμέσως.',
+  'lumen.help.summary.managed-user-request-dest':
+    'Περιορίζει τις υπηρεσίες Radarr/Sonarr στις οποίες μπορούν να αποστέλλονται τα αιτήματα αυτού του χρήστη.',
+  'lumen.help.detail.managed-user-request-dest':
+    'Επιλέξτε έναν ή περισσότερους προορισμούς. Αν δεν επιλέξετε κανέναν, ισχύουν η προεπιλογή διακομιστή και οι κανόνες παράκαμψης.',
+  'lumen.help.summary.managed-user-quota-limit':
+    'Μέγιστος αριθμός αιτημάτων για αυτόν τον χρήστη σε αυτή την κατηγορία (κενό = προεπιλογή διακομιστή).',
+  'lumen.help.detail.managed-user-quota-limit':
+    'Αφήστε κενά τα πεδία «Όριο» και «Ημέρες» για να ισχύσει η προεπιλογή του διακομιστή από τα «Όρια αιτημάτων». Ορίστε το όριο σε 0 για απεριόριστα αιτήματα.',
+  'lumen.help.summary.managed-user-quota-days':
+    'Κυλιόμενο χρονικό διάστημα, σε ημέρες, για τον υπολογισμό του ορίου αιτημάτων του χρήστη (0 = χωρίς χρονικό περιορισμό).',
+  'lumen.help.detail.managed-user-quota-days':
+    'Για να ορίσετε διαφορετικό αριθμό ημερών, πρέπει να ορίσετε και όριο αιτημάτων. Αφήστε και τα δύο πεδία κενά για να ισχύσει το προεπιλεγμένο όριο του διακομιστή.',
+  'lumen.help.detail.admin-csrf-protection':
+    'Όταν είναι ενεργή, η προστασία αποκλείει με διακριτικά CSRF τα αιτήματα από άλλους ιστοτόπους που αλλάζουν την κατάσταση της εφαρμογής. Απαιτεί HTTPS για τη σωστή μετάδοση των cookie. Η απενεργοποίηση μειώνει την προστασία από CSRF.',
+  'lumen.help.detail.admin-force-ipv4':
+    'Όταν είναι ενεργή, η ρύθμιση δοκιμάζει διευθύνσεις IPv4 πριν από τις IPv6 στις εξερχόμενες συνδέσεις. Είναι χρήσιμη όταν τα κοντέινερ Docker δεν διαθέτουν λειτουργική δρομολόγηση IPv6.',
+  'lumen.help.detail.admin-trust-proxy':
+    'Όταν είναι ενεργή, η ρύθμιση διαβάζει τη διεύθυνση IP του πελάτη από τις κεφαλίδες X-Forwarded-* ενός μόνο αξιόπιστου αντίστροφου διακομιστή μεσολάβησης. Αφήστε τη ρύθμιση ανενεργή αν η εφαρμογή είναι απευθείας προσβάσιμη, χωρίς διακομιστή μεσολάβησης.',
+  'lumen.help.detail.admin-restrict-admin-signin':
+    'Όταν είναι ενεργή, η ρύθμιση αποκλείει τη σύνδεση διαχειριστών από δίκτυα που δεν περιλαμβάνονται στα «Επιτρεπόμενα δίκτυα διαχειριστών». Αν χρησιμοποιείτε αντίστροφο διακομιστή μεσολάβησης, ενεργοποιήστε τη ρύθμιση «Εμπιστοσύνη στον αντίστροφο διακομιστή μεσολάβησης» και φιλτράρετε την κεφαλίδα X-Forwarded-For.',
+  'lumen.help.detail.admin-allowed-admin-networks':
+    'Έως 100 διευθύνσεις IPv4/IPv6 ή εύρη CIDR, ένα ανά γραμμή, από τα οποία επιτρέπεται η σύνδεση διαχειριστών όταν είναι ενεργός ο περιορισμός δικτύου.',
+  'lumen.help.detail.admin-dns-cache-settings':
+    'Όταν είναι ενεργή, η ρύθμιση αποθηκεύει στη μνήμη τα αποτελέσματα αναζητήσεων DNS με βάση το ελάχιστο και το μέγιστο TTL που ορίζονται παρακάτω. Απενεργοποιήστε τη αν διερευνάτε προβλήματα με παλιές διευθύνσεις IP στο LAN ή με διευθύνσεις που αλλάζουν.',
+  'lumen.help.detail.admin-api-timeout':
+    'Χρόνος αναμονής του SeerrNG για απόκριση από εξωτερικά API, σε δευτερόλεπτα (0 = χωρίς χρονικό όριο). Μια πολύ χαμηλή τιμή μπορεί να προκαλέσει περιστασιακές αποτυχίες στη λήψη μεταδεδομένων.',
+  'lumen.help.detail.admin-outbound-proxy':
+    'Όταν είναι ενεργή, η ρύθμιση δρομολογεί όλα τα εξερχόμενα αιτήματα HTTP/HTTPS του SeerrNG προς υπηρεσίες μέσω του καθορισμένου διακομιστή μεσολάβησης και της θύρας του. Δεν εξυπηρετεί εισερχόμενες συνδέσεις HTTPS.',
+  'lumen.help.detail.admin-proxy-password':
+    'Προαιρετικός κωδικός πρόσβασης για εξερχόμενους διακομιστές μεσολάβησης HTTP/HTTPS με έλεγχο ταυτότητας. Μετά την αποθήκευση, αφήστε το πεδίο κενό για να διατηρηθεί ο αποθηκευμένος κωδικός.',
+  'lumen.help.detail.admin-proxy-bypass':
+    'Ονόματα κεντρικών υπολογιστών ή μοτίβα υποτομέων με χαρακτήρες μπαλαντέρ (π.χ. *.local), χωρισμένα με κόμματα. Η πρόσβαση γίνεται απευθείας, χωρίς τον εξερχόμενο διακομιστή μεσολάβησης.',
+  'lumen.help.detail.admin-https-tls':
+    'Η επιλογή «Ανενεργό» επιτρέπει μόνο HTTP. Η επιλογή «Αυτοϋπογεγραμμένο» δημιουργεί τοπικό πιστοποιητικό για τη θύρα HTTPS. Η επιλογή «Παρεχόμενο» χρησιμοποιεί τις διαδρομές των αρχείων PEM του πιστοποιητικού και του κλειδιού σας. Οι αλλαγές στην υπηρεσία ακρόασης απαιτούν επανεκκίνηση.',
+  'lumen.help.summary.network-dns-min-ttl':
+    'Ελάχιστος χρόνος αποθήκευσης μιας εγγραφής DNS στην κρυφή μνήμη, σε δευτερόλεπτα (εκτός αν το DNS ορίζει μεγαλύτερο χρόνο).',
+  'lumen.help.detail.network-dns-min-ttl':
+    'Προαιρετικός ελάχιστος χρόνος διατήρησης εγγραφών DNS στην κρυφή μνήμη, σε δευτερόλεπτα. Ορίστε την τιμή σε 0 ή αφήστε το πεδίο κενό για να ισχύσει η προεπιλεγμένη διαχείριση του TTL.',
+  'lumen.help.summary.network-dns-max-ttl':
+    'Μέγιστος χρόνος διατήρησης μιας απόκρισης DNS στην κρυφή μνήμη, σε δευτερόλεπτα.',
+  'lumen.help.detail.network-dns-max-ttl':
+    'Ορίζει πόσο μπορούν να παραμείνουν τα αποτελέσματα DNS στην κρυφή μνήμη πριν απαιτηθεί νέα αναζήτηση. Χρήσιμο για δυναμικές διευθύνσεις IP στο LAN ή σε κοντέινερ.',
+  'lumen.help.summary.network-proxy-host':
+    'Όνομα κεντρικού υπολογιστή ή διεύθυνση IP του εξερχόμενου διακομιστή μεσολάβησης HTTP/HTTPS.',
+  'lumen.help.detail.network-proxy-host':
+    'Απαιτείται όταν είναι ενεργός ο εξερχόμενος διακομιστής μεσολάβησης. Μην συμπεριλάβετε το http://, εκτός αν η διαμόρφωση του διακομιστή μεσολάβησης αναμένει μόνο όνομα κεντρικού υπολογιστή ή διεύθυνση IP.',
+  'lumen.help.summary.network-proxy-port':
+    'Θύρα TCP του εξερχόμενου διακομιστή μεσολάβησης.',
+  'lumen.help.detail.network-proxy-port':
+    'Συνήθεις θύρες διακομιστών μεσολάβησης είναι οι 8080, 3128 και 8888.',
+  'lumen.help.summary.network-proxy-ssl':
+    'Σύνδεση στον ίδιο τον διακομιστή μεσολάβησης μέσω TLS/HTTPS.',
+  'lumen.help.detail.network-proxy-ssl':
+    'Ενεργοποιήστε τη ρύθμιση μόνο αν ο διακομιστής μεσολάβησης δέχεται απευθείας κρυπτογραφημένες συνδέσεις TLS.',
+  'lumen.help.summary.network-proxy-user':
+    'Όνομα χρήστη για εξερχόμενους διακομιστές μεσολάβησης με έλεγχο ταυτότητας.',
+  'lumen.help.detail.network-proxy-user':
+    'Προαιρετικό, εκτός αν ο διακομιστής μεσολάβησης απαιτεί έλεγχο ταυτότητας Basic.',
+  'lumen.help.summary.network-proxy-clear-password':
+    'Διαγράφει τον αποθηκευμένο κωδικό του εξερχόμενου διακομιστή μεσολάβησης κατά την αποθήκευση.',
+  'lumen.help.detail.network-proxy-clear-password':
+    'Ενεργοποιήστε την επιλογή και αποθηκεύστε για να διαγράψετε τον αποθηκευμένο κωδικό του διακομιστή μεσολάβησης. Όσο η επιλογή είναι ενεργή, το πεδίο του κωδικού παραμένει ανενεργό.',
+  'lumen.help.summary.network-proxy-bypass-local':
+    'Παρακάμπτει τον εξερχόμενο διακομιστή μεσολάβησης για διευθύνσεις βρόχου (loopback) και ιδιωτικές διευθύνσεις LAN.',
+  'lumen.help.detail.network-proxy-bypass-local':
+    'Τα τοπικά αιτήματα από Docker, LAN και διευθύνσεις βρόχου (loopback) προς Radarr, Sonarr, Plex και Prowlarr αποστέλλονται απευθείας.',
+  'lumen.help.summary.network-tls-port':
+    'Θύρα TCP στην οποία ακούει η ενσωματωμένη υπηρεσία HTTPS του SeerrNG.',
+  'lumen.help.detail.network-tls-port':
+    'Πρέπει να διαφέρει από τη θύρα HTTP (προεπιλογή: 5056). Η αλλαγή αυτής της θύρας απαιτεί επανεκκίνηση του SeerrNG.',
+  'lumen.help.summary.network-tls-hostnames':
+    'Ονόματα κεντρικών υπολογιστών και διευθύνσεις IP που περιλαμβάνονται στο αυτοϋπογεγραμμένο πιστοποιητικό ως SAN.',
+  'lumen.help.detail.network-tls-hostnames':
+    'Ονόματα DNS και διευθύνσεις IP, χωρισμένα με κόμματα (προεπιλογή: localhost,127.0.0.1,::1), που γίνονται αποδεκτά όταν τα προγράμματα περιήγησης επαληθεύουν το πιστοποιητικό που δημιουργήθηκε.',
+  'lumen.help.summary.network-tls-cert-file':
+    'Διαδρομή προς το αρχείο πιστοποιητικού PEM, όπως τη βλέπει η διεργασία του SeerrNG.',
+  'lumen.help.detail.network-tls-cert-file':
+    'Το αρχείο πρέπει να είναι αναγνώσιμο από το κοντέινερ ή τη διεργασία του SeerrNG όταν στο «Ενσωματωμένο HTTPS» έχει επιλεγεί «Παρεχόμενο πιστοποιητικό».',
+  'lumen.help.summary.network-tls-key-file':
+    'Διαδρομή προς το μη κρυπτογραφημένο ιδιωτικό κλειδί, όπως τη βλέπει η διεργασία του SeerrNG.',
+  'lumen.help.detail.network-tls-key-file':
+    'Το κλειδί πρέπει να αντιστοιχεί στο αρχείο πιστοποιητικού και να είναι αναγνώσιμο μόνο από τον χρήστη του SeerrNG.',
+  'lumen.help.summary.network-tls-ca-file':
+    'Προαιρετική διαδρομή προς αρχείο PEM με την αλυσίδα ενδιάμεσων πιστοποιητικών CA.',
+  'lumen.help.detail.network-tls-ca-file':
+    'Χρειάζεται μόνο αν οι εφαρμογές-πελάτες απαιτούν να αποστέλλονται τα ενδιάμεσα πιστοποιητικά μαζί με το πιστοποιητικό που παρέχετε.',
+  'lumen.help.summary.network-tls-cert-notice':
+    'Εμφάνιση του αποτυπώματος SHA-256 του πιστοποιητικού στις σελίδες σύνδεσης.',
+  'lumen.help.detail.network-tls-cert-notice':
+    'Βοηθά τα μέλη του νοικοκυριού να επαληθεύουν κατά τη σύνδεση το αποτύπωμα ενός αυτοϋπογεγραμμένου πιστοποιητικού ή ενός πιστοποιητικού από ιδιωτική CA.',
+  'lumen.help.summary.network-tls-redirect-http':
+    'Αυτόματη ανακατεύθυνση της κίνησης απλού HTTP στη θύρα HTTPS.',
+  'lumen.help.detail.network-tls-redirect-http':
+    'Πριν ενεργοποιήσετε την ανακατεύθυνση, αποθηκεύστε τις ρυθμίσεις HTTPS και δοκιμάστε τη σύνδεση. Αν το HTTPS δεν λειτουργεί, ενδέχεται να μην έχετε πρόσβαση στο περιβάλλον χρήστη από το πρόγραμμα περιήγησης.',
+  'lumen.help.summary.network-tls-allow-http-auth':
+    'Να επιτρέπονται τα cookie σύνδεσης του προγράμματος περιήγησης μέσω απλού HTTP.',
+  'lumen.help.detail.network-tls-allow-http-auth':
+    'Είναι ασφαλέστερο να παραμείνει απενεργοποιημένο. Ενεργοποιήστε το μόνο σε απομονωμένα τοπικά δίκτυα όπου οι εφαρμογές-πελάτες δεν μπορούν να επαληθεύσουν το TLS, καθώς τα cookie συνεδρίας μέσω HTTP μπορούν να υποκλαπούν.',
+  'lumen.help.summary.network-tls-http-ack':
+    'Επιβεβαιώστε ότι αποδέχεστε τον κίνδυνο χρήσης μη κρυπτογραφημένων cookie σύνδεσης μέσω HTTP.',
+  'lumen.help.detail.network-tls-http-ack':
+    'Απαιτείται όταν επιτρέπονται οι συνδεδεμένες συνεδρίες μέσω HTTP στο πρόγραμμα περιήγησης και το ενσωματωμένο HTTPS είναι απενεργοποιημένο.',
+  'lumen.help.summary.connection-host-name':
+    'Σύντομη, ευανάγνωστη ονομασία που εμφανίζεται στις λίστες επιλογής διακομιστή για τις υπηρεσίες.',
+  'lumen.help.detail.connection-host-name':
+    'Επιλέξτε ένα αναγνωρίσιμο όνομα, όπως «Unraid Box» ή «Docker Host» (έως 64 χαρακτήρες, με όριο 16 αποθηκευμένους διακομιστές).',
+  'lumen.help.summary.connection-host-address':
+    'Όνομα διακομιστή ή διεύθυνση IP, χωρίς σχήμα URL ή θύρα.',
+  'lumen.help.detail.connection-host-address':
+    'Εισαγάγετε μόνο το όνομα διακομιστή ή τη διεύθυνση IP (π.χ. 192.168.1.20 ή media-server). Αν επιλέξετε αποθηκευμένο διακομιστή, συμπληρώνεται το πεδίο «Όνομα διακομιστή» στις φόρμες υπηρεσιών.',
+  'lumen.help.summary.saved-connection-host':
+    'Αυτόματη συμπλήρωση του πεδίου «Όνομα διακομιστή» από τη λίστα διακομιστών σύνδεσης.',
+  'lumen.help.detail.saved-connection-host':
+    'Όταν επιλέγετε έναν αποθηκευμένο διακομιστή, το όνομά του αντιγράφεται στην παρακάτω φόρμα. Η διαχείριση των αποθηκευμένων διακομιστών γίνεται στη σελίδα /admin/connection-hosts.',
+  'lumen.help.summary.discovery-trakt-client-id':
+    'Client ID της εφαρμογής στο API του Trakt για σύνδεση της λίστας παρακολούθησης και του ιστορικού.',
+  'lumen.help.detail.discovery-trakt-client-id':
+    'Καταχωρίστε μια εφαρμογή στο trakt.tv/oauth/applications, ώστε οι χρήστες να μπορούν να συνδέσουν το Trakt από τους «Συνδεδεμένους λογαριασμούς».',
+  'lumen.help.summary.discovery-anilist-client-id':
+    'Client ID OAuth του AniList για συγχρονισμό λιστών άνιμε.',
+  'lumen.help.detail.discovery-anilist-client-id':
+    'Δημιουργήστε έναν πελάτη OAuth στις ρυθμίσεις προγραμματιστή του AniList, ώστε οι χρήστες να μπορούν να εξουσιοδοτούν το AniList από τους «Συνδεδεμένους λογαριασμούς».',
+  'lumen.help.summary.discovery-anilist-client-secret':
+    'Client Secret OAuth του AniList (αποκρύπτεται μετά την αποθήκευση).',
+  'lumen.help.detail.discovery-anilist-client-secret':
+    'Απαιτείται μαζί με το Client ID για την ανταλλαγή διακριτικών OAuth του AniList. Μετά την αποθήκευση, αφήστε το πεδίο κενό για να διατηρηθεί η τιμή του.',
+  'lumen.help.summary.discovery-simkl-client-id':
+    'Client ID του API του Simkl για καταγραφή παρακολούθησης μέσω PIN.',
+  'lumen.help.detail.discovery-simkl-client-id':
+    'Δημιουργήστε μια εφαρμογή στο simkl.com/settings/developer, ώστε οι χρήστες να μπορούν να συνδέουν τους λογαριασμούς τους στο Simkl μέσω PIN.',
+  'lumen.help.summary.discovery-mdblist-api-key':
+    'Κλειδί API του MDBList για τον διακομιστή, για επιλεγμένες αξιολογήσεις και εμπλουτισμό λιστών.',
+  'lumen.help.detail.discovery-mdblist-api-key':
+    'Δημιουργήστε ένα κλειδί API στις προτιμήσεις του λογαριασμού σας στο MDBList. Μετά την αποθήκευση, αφήστε το πεδίο κενό για να διατηρηθεί το κλειδί.',
+  'lumen.help.summary.discovery-region-discover':
+    'Προεπιλεγμένο φίλτρο χώρας για τις σειρές περιεχομένου στην ενότητα «Ανακαλύψτε», εκτός αν το αλλάξουν οι χρήστες.',
+  'lumen.help.detail.discovery-region-discover':
+    'Διατηρήστε την επιλογή «Οποιαδήποτε περιοχή» για να μην περιορίζονται τα αποτελέσματα στην ενότητα «Ανακαλύψτε» με βάση τη χώρα κυκλοφορίας.',
+  'lumen.help.summary.discovery-region-streaming':
+    'Προεπιλεγμένη χώρα για τους παρόχους προβολής και τη διαθεσιμότητα σε υπηρεσίες streaming.',
+  'lumen.help.detail.discovery-region-streaming':
+    'Καθορίζει σε ποιους καταλόγους υπηρεσιών streaming γίνεται έλεγχος διαθεσιμότητας και συνδρομών, εκτός αν ο χρήστης έχει ορίσει διαφορετική χώρα.',
+  'lumen.help.summary.discovery-language-discover':
+    'Προεπιλεγμένο φίλτρο για τη γλώσσα του πρωτότυπου διαλόγου στην ενότητα «Ανακαλύψτε».',
+  'lumen.help.detail.discovery-language-discover':
+    'Διατηρήστε την επιλογή «Οποιαδήποτε γλώσσα» για να εμφανίζονται κυκλοφορίες σε όλες τις πρωτότυπες γλώσσες.',
+  'lumen.help.summary.discovery-language-blocklist':
+    'Γλώσσα που χρησιμοποιείται κατά τη σάρωση ετικετών και ειδών για αυτόματη προσθήκη στη λίστα αποκλεισμού.',
+  'lumen.help.detail.discovery-language-blocklist':
+    'Η ρύθμιση είναι ανεξάρτητη από τη γλώσσα της ενότητας «Ανακαλύψτε». Καθορίζει ποια ονόματα ετικετών και ειδών του TMDB και ποια αποτελέσματα σάρωσης αξιολογούν οι εργασίες της λίστας αποκλεισμού.',
+  'lumen.help.summary.discovery-hide-available':
+    'Αποκρύπτει από τις σειρές της ενότητας «Ανακαλύψτε» τους τίτλους που είναι ήδη διαθέσιμοι στις βιβλιοθήκες.',
+  'lumen.help.detail.discovery-hide-available':
+    'Εφαρμόζεται σε όλες τις συλλογές της ενότητας «Ανακαλύψτε» σε αυτή την εγκατάσταση. Οι διαθέσιμοι τίτλοι εξακολουθούν να εμφανίζονται στα αποτελέσματα αναζήτησης.',
+  'lumen.help.summary.discovery-hide-blocklisted':
+    'Αποκρύπτει τους αποκλεισμένους τίτλους στην ενότητα «Ανακαλύψτε» για όσους διαχειρίζονται τη λίστα αποκλεισμού.',
+  'lumen.help.detail.discovery-hide-blocklisted':
+    'Όταν η ρύθμιση είναι ανενεργή, οι χρήστες με το δικαίωμα «Διαχείριση λίστας αποκλεισμού» εξακολουθούν να βλέπουν τους αποκλεισμένους τίτλους στην ενότητα «Ανακαλύψτε».',
+  'lumen.help.summary.discovery-blocklist-keywords':
+    'Αναγνωριστικά λέξεων-κλειδιών του TMDB, χωρισμένα με κόμματα, που προστίθενται αυτόματα στη λίστα αποκλεισμού από τις εργασίες.',
+  'lumen.help.detail.discovery-blocklist-keywords':
+    'Έως 100 αριθμητικά αναγνωριστικά λέξεων-κλειδιών του TMDB. Χρησιμοποιήστε την «Εύρεση λέξεων-κλειδιών» παρακάτω για να βρείτε τα αναγνωριστικά με βάση το όνομα.',
+  'lumen.help.summary.discovery-blocklist-pages':
+    'Αριθμός σελίδων αποτελεσμάτων του TMDB (0–250) που ελέγχονται ανά ετικέτα ή είδος.',
+  'lumen.help.detail.discovery-blocklist-pages':
+    'Με μεγαλύτερη τιμή, η εργασία «Επεξεργασία κανόνων λίστας αποκλεισμού» αποκλείει τίτλους και από πιο πίσω σελίδες του καταλόγου, αλλά κάνει περισσότερες κλήσεις στο API (προεπιλογή: 50).',
+  'lumen.help.summary.streaming-policy-enabled':
+    'Εφαρμόζει αυτόματα κανόνες έγκρισης, αναμονής ή απόρριψης αιτημάτων με βάση τις συνδρομές σε υπηρεσίες streaming.',
+  'lumen.help.detail.streaming-policy-enabled':
+    'Όταν η ρύθμιση είναι ανενεργή, οι συνδρομές των χρηστών σε υπηρεσίες streaming εμφανίζονται μόνο για ενημέρωση και δεν αποκλείουν ούτε τροποποιούν αιτήματα.',
+  'lumen.help.summary.streaming-policy-when':
+    'Συνθήκη που ελέγχεται με βάση τις αποθηκευμένες συνδρομές του χρήστη που υποβάλλει το αίτημα.',
+  'lumen.help.detail.streaming-policy-when':
+    'Εκτελεί την παρακάτω ενέργεια για το αίτημα όταν η διαθεσιμότητα της ταινίας ή της σειράς στις επιλεγμένες υπηρεσίες του χρήστη αντιστοιχεί στη ρύθμιση «Διαθέσιμο» ή «Μη διαθέσιμο».',
+  'lumen.help.summary.streaming-policy-action':
+    'Ενέργεια που εκτελείται όταν πληρούται η συνθήκη για τις υπηρεσίες streaming.',
+  'lumen.help.detail.streaming-policy-action':
+    'Η «Απόρριψη» αποκλείει το αίτημα και εμφανίζει το μήνυμά σας. Η επιλογή «Απαιτείται έγκριση» αφήνει το αίτημα σε εκκρεμότητα. Η «Έγκριση» το εγκρίνει αυτόματα.',
+  'lumen.help.summary.streaming-policy-rejection':
+    'Μήνυμα που εμφανίζεται στους χρήστες όταν το αίτημά τους απορρίπτεται βάσει αυτής της πολιτικής.',
+  'lumen.help.detail.streaming-policy-rejection':
+    'Εξήγηση σε απλό κείμενο (έως 1.000 χαρακτήρες) για να ενημερώσετε τα μέλη γιατί απορρίφθηκε το αίτημά τους.',
+  'lumen.help.summary.streaming-policy-override':
+    'Επιτρέπει σε συγκεκριμένους χρήστες ή σε διαχειριστές αιτημάτων να παρακάμπτουν αυτόν τον κανόνα.',
+  'lumen.help.detail.streaming-policy-override':
+    'Όταν η ρύθμιση είναι ενεργή, τα αιτήματα για τα οποία επιτρέπεται η παράκαμψη μπορούν να προχωρήσουν παρά την απόρριψή τους βάσει της πολιτικής streaming.',
+  'lumen.help.summary.identity-pack-ack':
+    'Επιβεβαιώστε τη δημοσίευση των κοινόχρηστων αντιστοιχίσεων για όλους τους χρήστες αυτού του διακομιστή.',
+  'lumen.help.detail.identity-pack-ack':
+    'Η επιβεβαίωση είναι υποχρεωτική, επειδή τα κοινόχρηστα πακέτα εφαρμόζονται αμέσως σε όλους τους χρήστες (οι προσωπικές αντιστοιχίσεις τίτλων εξακολουθούν να έχουν προτεραιότητα).',
+  'lumen.help.summary.metadata-tv-provider':
+    'Κύρια πηγή μεταδεδομένων για τις σελίδες και τις σεζόν των τηλεοπτικών σειρών.',
+  'lumen.help.detail.metadata-tv-provider':
+    'Το TMDB χρησιμοποιεί το The Movie Database. Το TheTVDB είναι απαραίτητο αν ενεργοποιήσετε την παρακολούθηση διαθεσιμότητας ανά επεισόδιο μέσω Sonarr. Κάντε μια δοκιμή μετά την αλλαγή.',
+  'lumen.help.summary.metadata-anime-provider':
+    'Κύρια πηγή μεταδεδομένων για σειρές και επεισόδια άνιμε.',
+  'lumen.help.detail.metadata-anime-provider':
+    'Επιλέξτε TMDB ή TheTVDB για την αρίθμηση των σεζόν και των επεισοδίων άνιμε.',
+  'lumen.help.summary.metadata-caa-concurrent':
+    'Μέγιστος αριθμός ταυτόχρονων αιτημάτων προς το Cover Art Archive (1–5).',
+  'lumen.help.detail.metadata-caa-concurrent':
+    'Κρατήστε την τιμή χαμηλή (1–2) για να αποφύγετε περιορισμούς από το MusicBrainz / Cover Art Archive.',
+  'lumen.help.summary.metadata-caa-rps':
+    'Συνολικός επιτρεπόμενος αριθμός αιτημάτων ανά δευτερόλεπτο προς το Cover Art Archive (1–50).',
+  'lumen.help.detail.metadata-caa-rps':
+    'Συνυπολογίζονται τα επαληθευμένα βήματα ανακατεύθυνσης προς διακομιστές του Internet Archive.',
+  'lumen.help.detail.admin-metadata-books':
+    'Κωδικοί ISO τριών γραμμάτων, χωρισμένοι με κόμματα (π.χ. eng, fre, ger, έως 50 κωδικοί). Αφήστε το πεδίο κενό για να επιτρέπονται όλες οι γλώσσες.',
+  'lumen.help.summary.metadata-cred-comicvine':
+    'Δωρεάν κλειδί API του ComicVine για την ανακάλυψη και την αναζήτηση κόμικς.',
+  'lumen.help.detail.metadata-cred-comicvine':
+    'Εγγραφείτε στο comicvine.gamespot.com/api. Μετά την αποθήκευση, αφήστε το πεδίο κενό για να διατηρήσετε το αποθηκευμένο κλειδί.',
+  'lumen.help.summary.metadata-cred-metron':
+    'Προαιρετικό διακριτικό πρόσβασης του Metron, που χρησιμοποιείται ως εναλλακτική για την αντιστοίχιση κόμικς.',
+  'lumen.help.detail.metadata-cred-metron':
+    'Χρησιμοποιείται όταν η αναζήτηση στο ComicVine δεν βρίσκει αντιστοίχιση. Απαιτείται λογαριασμός Metron.',
+  'lumen.help.summary.metadata-cred-google-books':
+    'Κλειδί API του Google Books για δημόσιες αναζητήσεις περιοδικών και βιβλίων.',
+  'lumen.help.detail.metadata-cred-google-books':
+    'Δημιουργήστε ένα κλειδί Books API στο Google Cloud Console για χρήση μαζί με το LazyLibrarian στην ανακάλυψη περιοδικών.',
+  'lumen.help.summary.metadata-cred-youtube':
+    'Κλειδί για το YouTube Data API v3 της Google, για την εισαγωγή δημόσιων λιστών αναπαραγωγής του YouTube.',
+  'lumen.help.detail.metadata-cred-youtube':
+    'Απαιτείται για την αναγνώριση των κομματιών σε λίστες αναπαραγωγής του YouTube, αλλά όχι αν χρησιμοποιείτε μόνο συνδέσμους για τρέιλερ.',
+  'lumen.help.summary.metadata-cred-remove':
+    'Ενεργοποιήστε την επιλογή και αποθηκεύστε για να διαγράψετε αυτό το αποθηκευμένο διαπιστευτήριο μεταδεδομένων.',
+  'lumen.help.detail.metadata-cred-remove':
+    'Όσο η επιλογή είναι ενεργή, δεν μπορείτε να εισαγάγετε νέο κλειδί. Με την αποθήκευση, διαγράφεται το αποθηκευμένο διαπιστευτήριο.',
+  'lumen.help.detail.admin-swipe':
+    'Όταν η ρύθμιση είναι ενεργή, η «Σάρωση» εμφανίζεται στο μενού πλοήγησης του Lumen με κάρτες προτάσεων. Όταν είναι ανενεργή, η «Σάρωση» αποκρύπτεται για όλα τα μέλη.',
+  'lumen.help.summary.ai-swipe-provider':
+    'Υπηρεσία AI που ταξινομεί τις κάρτες της Σάρωσης και εξηγεί τις προτάσεις.',
+  'lumen.help.detail.ai-swipe-provider':
+    'Η επιλογή «Ανενεργό» διατηρεί τη σειρά του καταλόγου χωρίς κλήσεις σε εξωτερική υπηρεσία AI. Με το Anthropic ή με διακομιστή συμβατό με OpenAI, αποστέλλονται τίτλοι, σημειώσεις προτιμήσεων και το ιστορικό Σάρωσης για να καθοριστεί η σειρά των καρτών.',
+  'lumen.help.summary.ai-swipe-model':
+    'Αναγνωριστικό μοντέλου που απαιτεί ο πάροχος AI.',
+  'lumen.help.detail.ai-swipe-model':
+    'Η επιλογή του Anthropic συμπληρώνει αυτόματα το προεπιλεγμένο μοντέλο Claude, αντικαθιστώντας τυχόν μοντέλο που έχετε ήδη καταχωρίσει. Για το Ollama ή το LM Studio, εισαγάγετε την ετικέτα του μοντέλου που κατεβάσατε.',
+  'lumen.help.summary.ai-swipe-base-url':
+    'Βασική διεύθυνση URL του API για το OpenAI ή για συμβατούς τοπικούς διακομιστές.',
+  'lumen.help.detail.ai-swipe-base-url':
+    'Παράδειγμα: https://api.openai.com/v1 ή http://ollama:11434/v1. Δεν χρησιμοποιείται με το Anthropic.',
+  'lumen.help.summary.ai-swipe-effort':
+    'Καθορίζει το επίπεδο συλλογιστικής επεξεργασίας που ζητείται από το μοντέλο AI.',
+  'lumen.help.detail.ai-swipe-effort':
+    'Η εντατικότερη επεξεργασία μπορεί να βελτιώσει τις προτάσεις, αλλά αυξάνει τον χρόνο απόκρισης και το κόστος σε token ανά σετ καρτών της Σάρωσης.',
+  'lumen.help.summary.ai-swipe-api-key':
+    'Μυστικό κλειδί API για το Anthropic ή για απομακρυσμένους παρόχους OpenAI.',
+  'lumen.help.detail.ai-swipe-api-key':
+    'Προαιρετικό για τοπικούς διακομιστές, όπως το Ollama, που δεν απαιτούν έλεγχο ταυτότητας. Μετά την αποθήκευση, αφήστε το πεδίο κενό για να διατηρήσετε το κλειδί.',
+  'lumen.help.summary.ai-swipe-clear-key':
+    'Διαγραφή του αποθηκευμένου κλειδιού API για την AI της Εξερεύνησης κατά την αποθήκευση.',
+  'lumen.help.detail.ai-swipe-clear-key':
+    'Αφαιρεί το αποθηκευμένο κλειδί από τις ρυθμίσεις του διακομιστή. Η επιλογή «Ανενεργό» στον πάροχο AI δεν διαγράφει το κλειδί, εκτός αν είναι επιλεγμένο αυτό το πλαίσιο.',
+  'lumen.help.detail.admin-recognition':
+    'Όταν είναι ενεργό, οι χρήστες μπορούν να κοινοποιούν στιγμιότυπα οθόνης, URL και ISBN για να βρίσκουν τίτλους και να υποβάλλουν αιτήματα. Όταν είναι ανενεργό, απενεργοποιείται η αναγνώριση τίτλων μέσω κοινοποίησης για αιτήματα.',
+  'lumen.help.summary.recognition-local-ocr':
+    'Εξαγωγή κειμένου τοπικά από τα μεταφορτωμένα στιγμιότυπα οθόνης με το Tesseract.',
+  'lumen.help.detail.recognition-local-ocr':
+    'Όταν είναι ενεργό, η αναγνώριση κειμένου εκτελείται στον διακομιστή SeerrNG χωρίς να αποστέλλονται εικόνες σε υπηρεσίες AI τρίτων.',
+  'lumen.help.summary.recognition-vision-provider':
+    'Προαιρετικό εξωτερικό μοντέλο AI για την αναγνώριση δυσανάγνωστων στιγμιότυπων οθόνης.',
+  'lumen.help.detail.recognition-vision-provider':
+    'Η επιλογή «Ανενεργό» χρησιμοποιεί μόνο τοπική οπτική αναγνώριση χαρακτήρων (OCR). Σημαντικό: αν αλλάξετε τον πάροχο αναγνώρισης εικόνων, η επιλογή «Συγκατάθεση για αποστολή εικόνων» αποεπιλέγεται αυτόματα μέχρι να την επιβεβαιώσετε ξανά.',
+  'lumen.help.summary.recognition-vision-base-url':
+    'Βασική διεύθυνση URL διακομιστή αναγνώρισης εικόνων συμβατού με OpenAI.',
+  'lumen.help.detail.recognition-vision-base-url':
+    'Σημαντικό: η επεξεργασία της βασικής διεύθυνσης URL αποεπιλέγει αυτόματα τη «Συγκατάθεση για αποστολή εικόνων», ώστε να απαιτείται νέα ρητή έγκριση για κάθε νέο σημείο σύνδεσης.',
+  'lumen.help.summary.recognition-vision-model':
+    'Αναγνωριστικό μοντέλου με υποστήριξη εικόνων (για παράδειγμα, claude-sonnet ή gpt-4o).',
+  'lumen.help.detail.recognition-vision-model':
+    'Το μοντέλο πρέπει να δέχεται εικόνες στον επιλεγμένο πάροχο.',
+  'lumen.help.summary.recognition-vision-api-key':
+    'Μυστικό κλειδί API για τον πάροχο αναγνώρισης εικόνων.',
+  'lumen.help.detail.recognition-vision-api-key':
+    'Αποθηκεύεται με ασφάλεια στον διακομιστή και δεν εμφανίζεται ξανά μετά την αποθήκευση.',
+  'lumen.help.summary.recognition-vision-clear-key':
+    'Διαγραφή του αποθηκευμένου κλειδιού API αναγνώρισης εικόνων κατά την αποθήκευση.',
+  'lumen.help.detail.recognition-vision-clear-key':
+    'Διαγράφει το αποθηκευμένο κλειδί API αναγνώρισης εικόνων μόλις αποθηκευτούν οι αλλαγές.',
+  'lumen.help.summary.recognition-external-consent':
+    'Απαιτείται ρητή συγκατάθεση για την αποστολή εικόνων χρηστών σε υπηρεσία AI.',
+  'lumen.help.detail.recognition-external-consent':
+    'Τα μεταφορτωμένα στιγμιότυπα οθόνης παραμένουν τοπικά, εκτός αν επιλέξετε αυτό το πλαίσιο. Αν αλλάξετε τον πάροχο αναγνώρισης εικόνων ή τη βασική διεύθυνση URL, το πλαίσιο αποεπιλέγεται αυτόματα.',
+  'lumen.help.summary.recognition-max-image':
+    'Μέγιστο μέγεθος μεταφόρτωσης ανά στιγμιότυπο οθόνης σε MiB (0,0625–20 MiB).',
+  'lumen.help.detail.recognition-max-image':
+    'Τα υψηλότερα όρια επιτρέπουν τη μεταφόρτωση ασυμπίεστων στιγμιότυπων οθόνης (προεπιλογή: 6 MiB), αλλά απαιτούν περισσότερη μνήμη κατά τη μεταφόρτωση.',
+  'lumen.help.summary.override-service':
+    'Υπηρεσία *arr προορισμού στην οποία εφαρμόζεται ο κανόνας παράκαμψης.',
+  'lumen.help.detail.override-service':
+    'Η αλλαγή τύπου υπηρεσίας αφαιρεί τις ασύμβατες συνθήκες και φορτώνει τα προφίλ ποιότητας, τους ριζικούς φακέλους και τις ετικέτες της επιλεγμένης υπηρεσίας.',
+  'lumen.help.summary.override-condition':
+    'Προαιρετικό φίλτρο αντιστοίχισης. Πρέπει να πληρούνται όλες οι συνθήκες που έχουν συμπληρωθεί.',
+  'lumen.help.detail.override-condition':
+    'Εισαγάγετε αριθμητικά αναγνωριστικά ή κωδικούς χωρισμένους με κόμματα ή χρησιμοποιήστε την παρακάτω επιλογή «Εύρεση συνθηκών κατά όνομα» για αυτόματη επιλογή ή αποεπιλογή τιμών.',
+  'lumen.help.summary.override-setting':
+    'Τιμή που εφαρμόζεται στα αιτήματα που πληρούν τις συνθήκες, αντί για την προεπιλογή της υπηρεσίας.',
+  'lumen.help.detail.override-setting':
+    'Αντικαθιστά το προεπιλεγμένο προφίλ, τον ριζικό φάκελο ή τις ετικέτες της υπηρεσίας προορισμού όταν πληρούνται όλες οι συνθήκες του κανόνα.',
+  'lumen.help.summary.override-tag':
+    'Προσθέτει αυτόματα αυτή την ετικέτα στα αιτήματα που πληρούν τις συνθήκες.',
+  'lumen.help.detail.override-tag':
+    'Προσθέτει ή αφαιρεί το αναγνωριστικό αυτής της ετικέτας υπηρεσίας από τη λίστα αναγνωριστικών ετικετών του κανόνα παράκαμψης.',
+  'lumen.help.summary.notify-enabled':
+    'Ενεργοποιεί ή απενεργοποιεί αυτό το κανάλι ειδοποιήσεων για ολόκληρο τον διακομιστή.',
+  'lumen.help.detail.notify-enabled':
+    'Όταν είναι ανενεργό, δεν αποστέλλονται ειδοποιήσεις μέσω αυτού του μηχανισμού και οι αντίστοιχες επιλογές ανά χρήστη αποκρύπτονται, όπου υπάρχουν.',
+  'lumen.help.summary.notify-embed-poster':
+    'Ενσωματώνει την αφίσα του τίτλου στις ειδοποιήσεις που το υποστηρίζουν.',
+  'lumen.help.detail.notify-embed-poster':
+    'Όταν η επιλογή είναι ανενεργή, οι ειδοποιήσεις περιέχουν μόνο κείμενο. Ορισμένα κανάλια (όπως το Apprise) δεν ενσωματώνουν αφίσες.',
+  'lumen.help.summary.notify-field-default':
+    'Ρύθμιση σύνδεσης ή μηνύματος για το συγκεκριμένο κανάλι.',
+  'lumen.help.detail.notify-field-default':
+    'Τα πεδία με αποθηκευμένες απόρρητες τιμές (διακομιστής SMTP, όνομα χρήστη SMTP, διακριτικά, μυστικά υπογραφής) εμφανίζονται κενά μετά την επαναφόρτωση. Χρησιμοποιήστε την «Εκκαθάριση» για να διαγράψετε μια αποθηκευμένη τιμή.',
+  'lumen.help.summary.notify-email-encryption':
+    'Λειτουργία TLS για τη σύνδεση στον διακομιστή αλληλογραφίας SMTP.',
+  'lumen.help.detail.notify-email-encryption':
+    'Το «Αυτόματα» χρησιμοποιεί STARTTLS αν το υποστηρίζει ο διακομιστής. Το «Έμμεσο TLS» χρησιμοποιεί SMTPS (θύρα 465). Η «Απαίτηση STARTTLS» απορρίπτει τη σύνδεση αν δεν είναι κρυπτογραφημένη. Το «Κανένα» χρησιμοποιεί SMTP χωρίς κρυπτογράφηση.',
+  'lumen.help.summary.notify-email-switch':
+    'Προαιρετικές ρυθμίσεις μορφοποίησης και αποστολής των email του διακομιστή.',
+  'lumen.help.detail.notify-email-switch':
+    'Η «Απαίτηση email χρήστη» επιβάλλει έγκυρη διεύθυνση email για κάθε παραλήπτη. Η «Αποδοχή αυτοϋπογεγραμμένων πιστοποιητικών» επιτρέπει ιδιωτικά πιστοποιητικά SMTP. Το «Δημόσιο λογότυπο» αποκρύπτει το όνομα της εγκατάστασης.',
+  'lumen.help.summary.notify-webhook-variables':
+    'Αντικατάσταση των {placeholders} στις παραμέτρους ερωτήματος ή στη διαδρομή του URL του webhook.',
+  'lumen.help.detail.notify-webhook-variables':
+    'Όταν η επιλογή είναι ενεργή, μπορείτε να χρησιμοποιείτε μεταβλητές προτύπου τόσο στο URL του webhook όσο και στο σώμα JSON.',
+  'lumen.help.summary.notify-discord-mentions':
+    'Ειδοποίηση χρηστών του Discord και του ρόλου ειδοποιήσεων για επιλεγμένα συμβάντα.',
+  'lumen.help.detail.notify-discord-mentions':
+    'Όταν η επιλογή είναι ανενεργή, τα μηνύματα αποστέλλονται χωρίς αναφορές με @. Όταν είναι ενεργή, γίνεται αναφορά στον ρόλο ειδοποιήσεων και στους χρήστες του Discord με βάση τα καθορισμένα ID.',
+  'lumen.help.summary.notify-discord-user-locale':
+    'Αποστολή ειδοποιήσεων στη γλώσσα εμφάνισης κάθε παραλήπτη, όταν είναι δυνατό.',
+  'lumen.help.detail.notify-discord-user-locale':
+    'Αν ο χρήστης δεν έχει ορίσει διαφορετική γλώσσα, χρησιμοποιείται η γλώσσα του καναλιού.',
+  'lumen.help.summary.notify-slack-actions':
+    'Προσθήκη κουμπιών «Έγκριση» και «Απόρριψη» στις ειδοποιήσεις του Slack.',
+  'lumen.help.detail.notify-slack-actions':
+    'Απαιτούνται το ID του χώρου εργασίας της εφαρμογής Slack, το μυστικό υπογραφής και οι παρακάτω αντιστοιχίσεις χρηστών Slack και SeerrNG.',
+  'lumen.help.summary.notify-auth-mode':
+    'Μέθοδος ελέγχου ταυτότητας για τις αποστολές προς αυτόν τον διακομιστή.',
+  'lumen.help.detail.notify-auth-mode':
+    'Το «Κανένας» στέλνει αιτήματα χωρίς έλεγχο ταυτότητας. Το «Όνομα χρήστη και κωδικός πρόσβασης» χρησιμοποιεί έλεγχο ταυτότητας HTTP Basic. Το «Διακριτικό πρόσβασης» χρησιμοποιεί διακριτικό bearer.',
+  'lumen.help.summary.notify-ntfy-priority':
+    'Επίπεδο προτεραιότητας των ειδοποιήσεων ntfy (από 1 «Ελάχιστη» έως 5 «Επείγουσα»).',
+  'lumen.help.detail.notify-ntfy-priority':
+    'Καθορίζει τον ήχο και τη δόνηση του τηλεφώνου, καθώς και την προτεραιότητα του banner στην εφαρμογή ntfy (προεπιλογή: 3).',
+  'lumen.help.summary.notify-telegram-silent':
+    'Αθόρυβη παράδοση μηνυμάτων σε ομάδα ή κανάλι, χωρίς ήχο ειδοποίησης.',
+  'lumen.help.detail.notify-telegram-silent':
+    'Αντιστοιχεί στη σημαία disable_notification του Telegram για τις ειδοποιήσεις του διακομιστή.',
+  'lumen.help.summary.notify-pushover-sound':
+    'Προεπιλεγμένος ήχος για τις ειδοποιήσεις του διακομιστή μέσω Pushover.',
+  'lumen.help.detail.notify-pushover-sound':
+    'Οι επιλογές εμφανίζονται αφού αποθηκεύσετε ένα έγκυρο διακριτικό API εφαρμογής Pushover.',
+  'lumen.help.summary.servarr-backend':
+    'Λογισμικό διακομιστή που διαχειρίζεται αιτήματα για βιβλία και ηχητικά βιβλία.',
+  'lumen.help.detail.servarr-backend':
+    'Δεν αλλάζει κατά την επεξεργασία υπάρχουσας υπηρεσίας. Για να αλλάξετε λογισμικό, αφαιρέστε την υπηρεσία και προσθέστε την ξανά. Η προεπιλεγμένη θύρα είναι 8787 για ChaptarrNG/Bindery και 3000 για BookOrbit.',
+  'lumen.help.summary.servarr-book-format':
+    'Επιλέξτε αν η υπηρεσία διαχειρίζεται ηλεκτρονικά βιβλία, ηχητικά βιβλία ή και τα δύο.',
+  'lumen.help.detail.servarr-book-format':
+    'Τα ChaptarrNG/Readarr απαιτούν ξεχωριστές συνδέσεις για ηλεκτρονικά και ηχητικά βιβλία. Τα Bindery/BookOrbit υποστηρίζουν και τις δύο μορφές. Αν αλλάξετε μορφή, καταργείται η επιλογή προφίλ και φακέλου.',
+  'lumen.help.summary.servarr-bookorbit-user':
+    'Προαιρετικό όνομα χρήστη BookOrbit για σύνδεση με στοιχεία χρήστη.',
+  'lumen.help.detail.servarr-bookorbit-user':
+    'Αφήστε το πεδίο κενό αν χρησιμοποιείτε κλειδί API του BookOrbit αντί για όνομα χρήστη και κωδικό πρόσβασης.',
+  'lumen.help.summary.servarr-conn-name':
+    'Όνομα που εμφανίζεται στα αρχεία καταγραφής του SeerrNG και στις λίστες επιλογής κατά την υποβολή αιτημάτων.',
+  'lumen.help.detail.servarr-conn-name':
+    'Εμφανίζεται στους χρήστες που έχουν δικαίωμα υποβολής αιτημάτων, όταν υπάρχουν πολλές υπηρεσίες για τον ίδιο τύπο πολυμέσων.',
+  'lumen.help.summary.servarr-conn-hostname':
+    'Όνομα κεντρικού υπολογιστή ή διεύθυνση IP (χωρίς http:// ή αριθμό θύρας).',
+  'lumen.help.detail.servarr-conn-hostname':
+    'Μπορείτε επίσης να επιλέξετε πιο πάνω έναν αποθηκευμένο κεντρικό υπολογιστή σύνδεσης για να συμπληρωθεί αυτό το πεδίο.',
+  'lumen.help.summary.servarr-conn-port':
+    'Θύρα TCP στην οποία η υπηρεσία δέχεται συνδέσεις.',
+  'lumen.help.detail.servarr-conn-port':
+    'Προεπιλεγμένες θύρες: Radarr 7878, Sonarr 8989, Lidarr 8686, Readarr 8787, BookOrbit 3000, Mylar 8090, Kapowarr 5656.',
+  'lumen.help.summary.servarr-conn-base-url':
+    'Προαιρετική βασική διαδρομή URL, αν η υπηρεσία είναι διαθέσιμη σε υποδιαδρομή μέσω αντίστροφου διακομιστή μεσολάβησης.',
+  'lumen.help.detail.servarr-conn-base-url':
+    'Για παράδειγμα, /radarr ή /sonarr. Αφήστε το πεδίο κενό αν η υπηρεσία είναι διαθέσιμη στη ρίζα (/).',
+  'lumen.help.summary.servarr-conn-external-url':
+    'Προαιρετικό URL που ανοίγει στο πρόγραμμα περιήγησης μέσω των συνδέσμων «Άνοιγμα στην υπηρεσία» στη διαχείριση.',
+  'lumen.help.detail.servarr-conn-external-url':
+    'Χρησιμοποιείται μόνο για τους συνδέσμους. Τα αιτήματα API εξακολουθούν να χρησιμοποιούν το όνομα κεντρικού υπολογιστή, τη θύρα και τη βασική διαδρομή.',
+  'lumen.help.summary.servarr-conn-api-key':
+    'Κλειδί API (ή κωδικός πρόσβασης ή κλειδί BookOrbit) από τις ρυθμίσεις της υπηρεσίας.',
+  'lumen.help.detail.servarr-conn-api-key':
+    'Απαιτείται για τη δοκιμή και την αποθήκευση συνδέσεων. Μετά την αποθήκευση, για να διατηρήσετε το κλειδί, αφήστε το πεδίο κενό ή ανατρέξτε στην ένδειξη «Αποθηκευμένο κλειδί».',
+  'lumen.help.summary.servarr-root-folder':
+    'Διαδρομή προς τον φάκελο του συστήματος αρχείων όπου η υπηρεσία αποθηκεύει τις λήψεις.',
+  'lumen.help.detail.servarr-root-folder':
+    'Υποχρεωτικό για το Kapowarr, προαιρετικό για το Mylar.',
+  'lumen.help.summary.servarr-use-ssl':
+    'Συνδεθείτε σε αυτή την υπηρεσία μέσω HTTPS αντί για HTTP.',
+  'lumen.help.detail.servarr-use-ssl':
+    'Ενεργοποιήστε το μόνο αν η ίδια η θύρα της υπηρεσίας υποστηρίζει TLS/HTTPS.',
+  'lumen.help.summary.servarr-default':
+    'Ορίστε αυτή την υπηρεσία ως προεπιλεγμένο προορισμό αιτημάτων για αυτόν τον τύπο πολυμέσων.',
+  'lumen.help.detail.servarr-default':
+    'Τα αιτήματα δρομολογούνται αυτόματα εδώ, εκτός αν ο χρήστης επιλέξει άλλον προορισμό ή αν ισχύει κανόνας παράκαμψης αιτημάτων.',
+  'lumen.help.summary.servarr-4k':
+    'Ορίστε αυτή την εγκατάσταση αποκλειστικά για αιτήματα 4K/2160p.',
+  'lumen.help.detail.servarr-4k':
+    'Δρομολογεί μόνο αιτήματα 4K. Δεν ενεργοποιεί το 4K σε όλη την εφαρμογή (ρυθμίστε το στις «Κανόνες και προεπιλογές αιτημάτων»).',
+  'lumen.help.summary.servarr-sync':
+    'Συγχρονίστε τη διαθεσιμότητα της βιβλιοθήκης και των αιτημάτων με αυτή την υπηρεσία.',
+  'lumen.help.detail.servarr-sync':
+    'Η επιλογή «Συγχρονισμός διαθεσιμότητας» ή «Ενεργοποίηση σάρωσης βιβλιοθήκης» ελέγχει περιοδικά την υπηρεσία για να ενημερώνει τη διαθεσιμότητα των τίτλων στο SeerrNG.',
+  'lumen.help.summary.servarr-search':
+    'Ορίστε αν θα γίνεται αυτόματη αναζήτηση σε ευρετήρια αμέσως μετά την έγκριση.',
+  'lumen.help.detail.servarr-search':
+    'Με την «Παράλειψη αυτόματης αναζήτησης», το *arr δεν αναζητά τους εγκεκριμένους τίτλους. Στις υπηρεσίες συλλογής, η «Αναζήτηση κατά την έγκριση» ξεκινά την αναζήτηση αμέσως μόλις εγκριθεί το αίτημα.',
+  'lumen.help.summary.servarr-tag-requests':
+    'Δημιουργήστε αυτόματα ετικέτες αιτούντος και προσθέστε τις στους τίτλους που αποστέλλονται.',
+  'lumen.help.detail.servarr-tag-requests':
+    'Προσθέτει στις νέες καταχωρίσεις σε Radarr/Sonarr/Lidarr/Whisparr ετικέτες με το όνομα χρήστη και το αναγνωριστικό του αιτούντος.',
+  'lumen.help.summary.servarr-anime-only':
+    'Εμφανίστε το κουμπί για αυτόν τον προορισμό μόνο σε τίτλους άνιμε.',
+  'lumen.help.detail.servarr-anime-only':
+    'Χρήσιμο για τη δρομολόγηση ταινιών ή σειρών άνιμε σε ξεχωριστή εγκατάσταση.',
+  'lumen.help.summary.servarr-sonarr-option':
+    'Προεπιλογές του Sonarr για σειρές που ζητούνται για πρώτη φορά.',
+  'lumen.help.detail.servarr-sonarr-option':
+    'Ορίζει τον τύπο σειράς, τον τύπο σειράς άνιμε, τη σειρά των σεζόν (επίσημη ή αυτόματη) και τη λειτουργία παρακολούθησης κατά την αποστολή νέων σειρών στο Sonarr.',
+  'lumen.help.summary.servarr-season-folders':
+    'Οργανώστε τα επεισόδια που έχουν ληφθεί σε υποφακέλους ανά σεζόν.',
+  'lumen.help.detail.servarr-season-folders':
+    'Αντιστοιχεί απευθείας στη ρύθμιση «Φάκελοι σεζόν» του Sonarr κατά τη δημιουργία σειρών.',
+  'lumen.help.summary.servarr-min-availability':
+    'Το νωρίτερο στάδιο κυκλοφορίας στο οποίο το Radarr θεωρεί μια ταινία διαθέσιμη για λήψη.',
+  'lumen.help.detail.servarr-min-availability':
+    'Η επιλογή «Κυκλοφόρησε» περιμένει την κυκλοφορία για οικιακή προβολή, η επιλογή «Στους κινηματογράφους» κατεβάζει βιντεοσκοπήσεις από κινηματογραφικές αίθουσες και η επιλογή «Ανακοινώθηκε» ξεκινά αμέσως την παρακολούθηση.',
+  'lumen.help.summary.servarr-queue-size':
+    'Μέγιστος αριθμός ενεργών καταχωρίσεων που διαβάζονται από την ουρά λήψεων της υπηρεσίας (προεπιλογή: 1000).',
+  'lumen.help.detail.servarr-queue-size':
+    'Περιορίζει πόσες καταχωρίσεις της ουράς ελέγχονται ανά σάρωση, ώστε οι μεγάλες ουρές λήψεων να μην επιβραδύνουν τον συγχρονισμό κατάστασης.',
+  'lumen.help.summary.servarr-button-label':
+    'Προαιρετικό προσαρμοσμένο κείμενο για το κουμπί «Αίτημα» αυτού του διακομιστή.',
+  'lumen.help.detail.servarr-button-label':
+    'Βοηθά τα μέλη να ξεχωρίζουν τους διακομιστές Radarr/Sonarr (π.χ. «Άνιμε 4K»).',
+  'lumen.help.summary.servarr-bindery-mappings':
+    'Αντιστοίχιση σε JSON των αριθμητικών αναγνωριστικών χρηστών του SeerrNG με αναγνωριστικά χρηστών του Bindery.',
+  'lumen.help.detail.servarr-bindery-mappings':
+    'Αντιστοιχίζει το αναγνωριστικό κάθε αιτούντος στο SeerrNG με ένα αναγνωριστικό χρήστη στο Bindery (π.χ. {"2": "user_abc"}), ώστε το αίτημα να αποδίδεται στον σωστό χρήστη.',
+  'lumen.help.summary.servarr-tested-option':
+    'Προφίλ, φάκελος ή γλώσσα της υπηρεσίας που φορτώνεται μετά τη δοκιμή.',
+  'lumen.help.detail.servarr-tested-option':
+    'Πατήστε «Δοκιμή» παραπάνω για να ανανεώσετε από τον διακομιστή τις επιλογές προφίλ ποιότητας, ριζικού φακέλου, προφίλ μεταδεδομένων και ετικετών πριν από την αποθήκευση.',
+  'lumen.help.summary.request-service-enable':
+    'Ενεργοποιήστε ή απενεργοποιήστε την ενσωμάτωση και τα αιτήματα μέσω αυτής της υπηρεσίας.',
+  'lumen.help.detail.request-service-enable':
+    'Η απενεργοποίηση διακόπτει τα νέα αιτήματα και αποκρύπτει τους πίνακες κατάστασης αυτής της υπηρεσίας.',
+  'lumen.help.summary.request-service-search-filter':
+    'Προαιρετικό κείμενο φίλτρου αποκλεισμού για αναζητήσεις στο Soulseek.',
+  'lumen.help.detail.request-service-search-filter':
+    'Εξαιρεί ανεπιθύμητους όρους ή τύπους αρχείων από τις αναζητήσεις του slskdN (έως 512 χαρακτήρες).',
+  'lumen.help.summary.url-conn-server-url':
+    'Πλήρες βασικό URL με HTTP ή HTTPS, μαζί με τη θύρα και τυχόν επιμέρους διαδρομή.',
+  'lumen.help.detail.url-conn-server-url':
+    'Παράδειγμα: http://navidrome:4533 ή https://jellystat.example.com.',
+  'lumen.help.summary.url-conn-scan':
+    'Συγχρονίστε περιοδικά τη διαθεσιμότητα της μουσικής βιβλιοθήκης από το Navidrome.',
+  'lumen.help.detail.url-conn-scan':
+    'Αν απενεργοποιηθεί, οι υπάρχοντες σύνδεσμοι διαθεσιμότητας παραμένουν μέχρι να διαγραφούν, αλλά τα νέα άλμπουμ δεν σαρώνονται αυτόματα.',
+  'lumen.help.summary.reader-abs-library':
+    'Βιβλιοθήκη Audiobookshelf που σαρώνεται για διαθεσιμότητα και συνδέσμους αναπαραγωγής.',
+  'lumen.help.detail.reader-abs-library':
+    'Εκτελέστε τη «Δοκιμή σύνδεσης» για να εμφανιστούν οι διαθέσιμες βιβλιοθήκες. Αν αλλάξετε το όνομα κεντρικού υπολογιστή, τη θύρα, τη βασική διαδρομή, τη ρύθμιση HTTPS ή το κλειδί API, η επιλογή βιβλιοθήκης μηδενίζεται.',
+  'lumen.help.summary.reader-delivery-opds':
+    'Σημείο πρόσβασης στον κατάλογο OPDS μόνο για ανάγνωση, που προκύπτει από το βασικό URL.',
+  'lumen.help.detail.reader-delivery-opds':
+    'Αντιγράψτε τη διεύθυνση σε εφαρμογές ανάγνωσης (όπως το KOReader ή το PocketBook) που υποστηρίζουν την περιήγηση στη βιβλιοθήκη σας μέσω OPDS.',
+  'lumen.help.summary.reader-delivery-komga':
+    'Σημείο πρόσβασης API μόνο για ανάγνωση, συμβατό με το Komga, που προκύπτει από το Grimmory.',
+  'lumen.help.detail.reader-delivery-komga':
+    'Αντιγράψτε τη διεύθυνση σε εφαρμογές ανάγνωσης κόμικς που υποστηρίζουν το API του Komga.',
+  'lumen.help.summary.reader-delivery-preferred':
+    'Προεπιλεγμένη εφαρμογή ανάγνωσης στην οποία αποστέλλονται ηλεκτρονικά βιβλία ή κόμικς.',
+  'lumen.help.detail.reader-delivery-preferred':
+    'Επιλέξτε Grimmory ή BookOrbit για αυτόματη αποστολή στο ράφι της εφαρμογής ανάγνωσης.',
+  'lumen.help.summary.software-catalog-source':
+    'Κύρια βάση δεδομένων για την αναγνώριση πλατφορμών εξομοίωσης και τίτλων.',
+  'lumen.help.detail.software-catalog-source':
+    'QuestarrNG, ROMarrNG IGDB ή ROMarrNG DAT. Για την εμφάνιση και την ταξινόμηση των συστημάτων απαιτείται αποθηκευμένο όνομα κεντρικού υπολογιστή για το ROMarrNG.',
+  'lumen.help.summary.software-system-group':
+    'Κατατάξτε την πλατφόρμα εξομοίωσης στην ομάδα «Ρετρό», «Σύγχρονα» ή «Χωρίς κατάταξη».',
+  'lumen.help.detail.software-system-group':
+    'Καθορίζει αν τα παιχνίδια αυτής της κονσόλας εμφανίζονται στην κατηγορία «Ρετρό λογισμικό» ή «Σύγχρονο λογισμικό» (ή παραμένουν κρυφά με την επιλογή «Χωρίς κατάταξη»).',
+  'lumen.help.summary.software-platform-match':
+    'Ορίστε χειροκίνητα ποια πλατφόρμα του IGDB αντιστοιχεί σε αυτό το σύστημα του ROMarrNG.',
+  'lumen.help.detail.software-platform-match':
+    'Διατηρήστε την επιλογή «Αυτόματα», εκτός αν το ROMarrNG έκανε αντιστοίχιση με λάθος αναγνωριστικό κονσόλας στο IGDB.',
+  'lumen.help.summary.software-steam-key':
+    'Κλειδί Steam Web API για την εισαγωγή των παιχνιδιών που έχει στην κατοχή του ένας χρήστης στο Steam.',
+  'lumen.help.detail.software-steam-key':
+    'Αποκτήστε ένα κλειδί από το steamcommunity.com/dev/apikey για να ενεργοποιήσετε την αντιστοίχιση με τη βιβλιοθήκη Steam.',
+  'lumen.help.summary.tunerr-enable':
+    'Ενεργοποιήστε τις ροές προγράμματος ζωντανής τηλεόρασης και τα αιτήματα εγγραφής μέσω Tunerr.',
+  'lumen.help.detail.tunerr-enable':
+    'Αν απενεργοποιηθεί, οι γραμμές του οδηγού ζωντανής τηλεόρασης και οι ενέργειες εγγραφής μέσω Tunerr αποκρύπτονται σε όλο το Lumen.',
+  'lumen.help.summary.tunerr-guide-window':
+    'Πόσες ώρες του προσεχούς τηλεοπτικού προγράμματος θα συγχρονίζονται (6 έως 336 ώρες).',
+  'lumen.help.detail.tunerr-guide-window':
+    'Με μεγαλύτερο διάστημα μπορείτε να δείτε το πρόγραμμα ζωντανής τηλεόρασης για περισσότερες ημέρες (έως 14 ημέρες = 336 ώρες).',
+  'lumen.help.summary.download-client-type':
+    'Λογισμικό που χρησιμοποιεί αυτός ο πελάτης λήψεων (η αλλαγή του επαναφέρει τη θύρα και διαγράφει τον αποθηκευμένο κωδικό πρόσβασης).',
+  'lumen.help.detail.download-client-type':
+    'Προειδοποίηση: Η αλλαγή του τύπου πελάτη επαναφέρει αυτόματα την προεπιλεγμένη θύρα του και επισημαίνει τυχόν αποθηκευμένο κωδικό πρόσβασης για διαγραφή.',
+  'lumen.help.summary.download-client-live':
+    'Ελέγχετε τακτικά αυτόν τον πελάτη για να εμφανίζετε ζωντανά τα ποσοστά προόδου των λήψεων.',
+  'lumen.help.detail.download-client-live':
+    'Οι πελάτες λήψεων χρησιμοποιούνται μόνο για την εμφάνιση γραμμών προόδου ενεργών λήψεων στο SeerrNG και δεν χρησιμοποιούνται για την εκκίνηση λήψεων.',
+  'lumen.help.summary.download-client-interval':
+    'Κάθε πόσα δευτερόλεπτα (1–60) θα ενημερώνει το SeerrNG την πρόοδο των ενεργών λήψεων.',
+  'lumen.help.detail.download-client-interval':
+    'Ισχύει για όλους τους ενεργοποιημένους πελάτες λήψεων. Με μικρότερο διάστημα, οι γραμμές προόδου ενημερώνονται πιο γρήγορα, με λίγο συχνότερους ελέγχους.',
+  'lumen.help.summary.prowlarr-connection-field':
+    'Στοιχεία σύνδεσης του SeerrNG στο Prowlarr: όνομα κεντρικού υπολογιστή, θύρα και προαιρετική βασική διαδρομή.',
+  'lumen.help.detail.prowlarr-connection-field':
+    'Χρησιμοποιήστε μια διεύθυνση στην οποία έχει πρόσβαση το ίδιο το SeerrNG, όπως ένα όνομα container ή μια διεύθυνση LAN. Δοκιμάστε τη σύνδεση πριν από την αποθήκευση.',
+  'lumen.help.summary.prowlarr-search-rate':
+    'Πόσες αναζητήσεις σε ευρετήρια μπορεί να κάνει κάθε χρήστης ανά λεπτό (1–60).',
+  'lumen.help.detail.prowlarr-search-rate':
+    'Ισχύει για όλους. Στα «Όρια αναζήτησης» μπορείτε να ορίσετε χαμηλότερο όριο για κάθε ευρετήριο.',
+  'lumen.help.summary.prowlarr-api-key':
+    'Το κλειδί API από τη σελίδα «Ρυθμίσεις > Γενικά» του Prowlarr.',
+  'lumen.help.detail.prowlarr-api-key':
+    'Το αποθηκευμένο κλειδί δεν εμφανίζεται ξανά. Αφήστε το πεδίο κενό για να το διατηρήσετε.',
+  'lumen.help.summary.prowlarr-clear-api-key':
+    'Διαγράφει το αποθηκευμένο κλειδί API του Prowlarr κατά την αποθήκευση.',
+  'lumen.help.detail.prowlarr-clear-api-key':
+    'Οι αναζητήσεις μέσω Prowlarr δεν θα λειτουργούν μέχρι να αποθηκεύσετε νέο κλειδί.',
+  'lumen.help.summary.prowlarr-use-ssl': 'Σύνδεση στο Prowlarr μέσω HTTPS.',
+  'lumen.help.detail.prowlarr-use-ssl':
+    'Ενεργοποιήστε τη ρύθμιση μόνο αν το Prowlarr είναι προσβάσιμο μέσω HTTPS σε αυτή τη διεύθυνση.',
+  'lumen.help.summary.prowlarr-show-details':
+    'Επιτρέπει να εμφανίζεται στα αποτελέσματα αναζήτησης το ευρετήριο από το οποίο προέρχεται κάθε κυκλοφορία.',
+  'lumen.help.detail.prowlarr-show-details':
+    'Αν η ρύθμιση είναι απενεργοποιημένη, κανείς δεν βλέπει τα ονόματα των ευρετηρίων. Αν είναι ενεργοποιημένη, τα βλέπουν όλοι, εκτός αν έχει οριστεί απόκρυψη για τον λογαριασμό τους στη σελίδα «Χρήστες».',
+  'lumen.help.summary.prowlarr-category-ids':
+    'Αριθμοί κατηγοριών του Prowlarr, χωρισμένοι με κόμματα, που αποστέλλονται με τις αναζητήσεις αυτού του τύπου.',
+  'lumen.help.detail.prowlarr-category-ids':
+    'Βρείτε τους αριθμούς παραπάνω, στην ενότητα «Διαθέσιμες κατηγορίες Prowlarr». Αφήστε το πεδίο κενό για αναζήτηση χωρίς φίλτρο κατηγορίας.',
+  'lumen.help.summary.prowlarr-indexer-limit':
+    'Αναζητήσεις ανά χρήστη ανά λεπτό (1–60) σε αυτό το ευρετήριο.',
+  'lumen.help.detail.prowlarr-indexer-limit':
+    'Αφήστε το πεδίο κενό για να ισχύει το γενικό όριο αναζητήσεων ανά χρήστη ανά λεπτό.',
+  'lumen.help.summary.media-server-discovered':
+    'Συνδέσεις για τους διακομιστές Plex σας που εντόπισε το Plex.tv.',
+  'lumen.help.detail.media-server-discovered':
+    'Επιλέξτε μια σύνδεση για να συμπληρωθούν παρακάτω το όνομα κεντρικού υπολογιστή, η θύρα και η ρύθμιση HTTPS. Μπορείτε να επιλέξετε μόνο προσβάσιμες συνδέσεις. Για να ανανεώσετε τη λίστα, χρησιμοποιήστε την επιλογή «Εντοπισμός διακομιστών Plex».',
+  'lumen.help.summary.media-server-address':
+    'Η διεύθυνση μέσω της οποίας το SeerrNG συνδέεται στον διακομιστή πολυμέσων σας.',
+  'lumen.help.detail.media-server-address':
+    'Χρησιμοποιήστε μια διεύθυνση προσβάσιμη από το ίδιο το SeerrNG, όπως μια διεύθυνση στο τοπικό δίκτυο ή το όνομα ενός κοντέινερ. Αποθηκεύστε τη σύνδεση για να εφαρμοστεί η ρύθμιση.',
+  'lumen.help.summary.media-server-external-url':
+    'Η δημόσια διεύθυνση που χρησιμοποιούν οι χρήστες για να ανοίξουν τον διακομιστή σε πρόγραμμα περιήγησης.',
+  'lumen.help.detail.media-server-external-url':
+    'Χρησιμοποιείται στους συνδέσμους που ανοίγουν τον διακομιστή πολυμέσων. Αφήστε το πεδίο κενό για να χρησιμοποιηθεί το παραπάνω όνομα κεντρικού υπολογιστή.',
+  'lumen.help.summary.media-server-api-key':
+    'Κλειδί API που δημιουργείται στις ρυθμίσεις διαχείρισης του διακομιστή πολυμέσων.',
+  'lumen.help.detail.media-server-api-key':
+    'Το κλειδί δεν εμφανίζεται ξανά μετά την αποθήκευση. Αφήστε το πεδίο κενό για να διατηρήσετε το αποθηκευμένο κλειδί.',
+  'lumen.help.summary.media-server-password-reset':
+    'Προαιρετική σελίδα στην οποία μεταφέρονται οι χρήστες αν ξεχάσουν τον κωδικό πρόσβασής τους στο Jellyfin.',
+  'lumen.help.detail.media-server-password-reset':
+    'Αφήστε το πεδίο κενό για να μην εμφανίζεται ο σύνδεσμος επαναφοράς κωδικού πρόσβασης στη σελίδα σύνδεσης.',
+  'lumen.help.summary.media-server-use-ssl':
+    'Σύνδεση στον διακομιστή μέσω HTTPS.',
+  'lumen.help.detail.media-server-use-ssl':
+    'Ενεργοποιήστε τη ρύθμιση μόνο αν ο διακομιστής είναι προσβάσιμος μέσω HTTPS σε αυτή τη διεύθυνση και θύρα.',
+  'lumen.help.summary.media-server-web-app':
+    'Προαιρετική διεύθυνση της εφαρμογής ιστού του Plex για τους συνδέσμους «Παρακολούθηση στο Plex».',
+  'lumen.help.detail.media-server-web-app':
+    'Αφήστε το πεδίο κενό για να χρησιμοποιηθεί η διεύθυνση https://app.plex.tv/desktop.',
+  'lumen.help.summary.media-server-analyze-playback':
+    'Ζητά από το Plex να αναλύσει μια σεζόν σειράς όταν κάποιος παίζει ένα επεισόδιό της.',
+  'lumen.help.detail.media-server-analyze-playback':
+    'Χρησιμοποιούνται μόνο οι ενεργοποιημένες βιβλιοθήκες σειρών. Για κάθε σεζόν γίνεται το πολύ μία νέα προσπάθεια την ημέρα. Μόλις το Plex βάλει τη σεζόν στην ουρά, δεν γίνεται νέα προσπάθεια για 30 ημέρες.',
+  'lumen.help.summary.media-server-bridge':
+    'Επιτρέπει στους χρήστες του Jellyfin να συνδέονται στο SeerrNG απευθείας από το Jellyfin.',
+  'lumen.help.detail.media-server-bridge':
+    'Η αλλαγή αποθηκεύεται αμέσως. Η απενεργοποίηση τερματίζει τις υπάρχουσες συνεδρίες που ξεκίνησαν με αυτόν τον τρόπο. Απαιτείται το Jellyfin ως ενεργός διακομιστής πολυμέσων και ενεργοποιημένη σύνδεση μέσω του διακομιστή πολυμέσων.',
+  'lumen.help.summary.media-library-row':
+    'Επιλέξτε ποιες βιβλιοθήκες σαρώνει το SeerrNG και πώς διαβάζει καθεμία.',
+  'lumen.help.detail.media-library-row':
+    'Οι βιβλιοθήκες που δεν είναι ενεργοποιημένες παραλείπονται κατά τη σάρωση, οπότε οι τίτλοι τους δεν εμφανίζονται ως διαθέσιμοι. Η «Σειρά επεισοδίων» ορίζει αν μια βιβλιοθήκη σειρών χρησιμοποιεί την αρίθμηση του TMDB ή του TVDB (με την επιλογή «Αυτόματα» αποφασίζει το SeerrNG). Ο «Τύπος βιβλιοθήκης» επιτρέπει την ταξινόμηση μιας βιβλιοθήκης μουσικής ή βιβλίων του Plex ως «Μουσική» ή «Ηχητικά βιβλία».',
+  'lumen.help.summary.jobs-schedule-edit':
+    'Επιλέξτε μια προκαθορισμένη συχνότητα ή γράψτε μια έκφραση cron με 6 πεδία.',
+  'lumen.help.detail.jobs-schedule-edit':
+    'Χρησιμοποιείται έκφραση cron με 6 πεδία, με τα δευτερόλεπτα στο πρώτο πεδίο (για παράδειγμα 0 */5 * * * *). Η μη αυτόματη εκτέλεση μιας εργασίας δεν αλλάζει ποτέ το αποθηκευμένο πρόγραμμά της.',
+  'lumen.help.summary.managed-user-profile-field':
+    'Το εμφανιζόμενο όνομα ή το email σύνδεσης του λογαριασμού αυτού του χρήστη.',
+  'lumen.help.detail.managed-user-profile-field':
+    'Οι αλλαγές αποθηκεύονται απευθείας στο προφίλ του λογαριασμού του χρήστη στο SeerrNG.',
+  'lumen.help.summary.managed-user-password':
+    'Ορίστε νέο τοπικό κωδικό πρόσβασης στο SeerrNG (τουλάχιστον 8 χαρακτήρες).',
+  'lumen.help.detail.managed-user-password':
+    'Επιτρέπει στον χρήστη να συνδέεται τοπικά με το email ή το όνομα χρήστη του. Δεν αλλάζει τους κωδικούς πρόσβασης στο Plex ή στο Jellyfin.',
+  'lumen.help.summary.download-setup-profile':
+    'Οι τύποι προγραμμάτων λήψης που προσφέρονται σε αυτό το βήμα της ρύθμισης.',
+  'lumen.help.detail.download-setup-profile':
+    'Περιορίζει μόνο τις επιλογές στη λίστα «Τύπος προγράμματος λήψης» κατά τη ρύθμιση. Δεν επηρεάζει τα προγράμματα λήψης που έχετε ήδη αποθηκεύσει.',
+  'lumen.help.summary.setup-default-toggle':
+    'Αρχική επιλογή που αποθηκεύεται όταν ολοκληρώσετε αυτό το βήμα της ρύθμισης.',
+  'lumen.help.detail.setup-default-toggle':
+    'Μπορείτε να αλλάξετε κάθε επιλογή αργότερα στη «Διαχείριση», στην ενότητα «Αιτήματα και κατηγορίες» ή «Χρήστες και πρόσβαση».',
+  'lumen.permissions.fallbackHelp':
+    'Όταν ενεργοποιείται για έναν λογαριασμό, του δίνει αυτή τη δυνατότητα.',
+  'lumen.experience.visibilityDefaultHelp':
+    'Καθορίζει αν τα μέλη που χρησιμοποιούν αυτό το προφίλ βλέπουν αυτό το στοιχείο.',
+  'lumen.experience.visibilityAdminNote':
+    'Οι διαχειριστές διατηρούν πάντα πλήρη πρόσβαση, εκτός όταν προεπισκοπούν ένα προφίλ.',
+  'lumen.experience.visibilityDefaultDetails':
+    'Η επιλογή «Εμφάνιση» κάνει αυτή την ενότητα ορατή στα μέλη που χρησιμοποιούν το προφίλ. Η επιλογή «Απόκρυψη» την κρύβει από την πλοήγηση και τις σελίδες του Lumen, χωρίς να αλλάζει τα δικαιώματα στον διακομιστή.',
+  'lumen.helpTip.aria': 'Περισσότερη βοήθεια',
+  'lumen.helpTip.detailsAria': 'Λεπτομέρειες για: {label}',
+  'lumen.helpTip.close': 'Κλείσιμο βοήθειας',
+  'lumen.helpTip.thisSetting': 'αυτή η ρύθμιση',
+  'lumen.experience.bulkPhoneSummary': 'Αλλαγή προφίλ για πολλούς χρήστες',
+  'lumen.tvSettings.watchGateTitle': 'Περιορισμοί παρακολούθησης',
+  'lumen.help.summary.admin-category-adult':
+    'Επιτρέψτε την ανακάλυψη σκηνών για ενηλίκους και την υποβολή αιτημάτων μέσω Whisparr v3.',
+  'lumen.experience.template.kids.name': 'Παιδιά',
+  'lumen.experience.template.kids.description':
+    'Ταινίες έως PG, σειρές έως TV-PG, χωρίς αιτήματα για περιεχόμενο ενηλίκων, αθλητικά ή λογισμικό, με το μενού του προφίλ «Απλό».',
+  'lumen.experience.area.content': 'Περιεχόμενο και αιτήματα',
+  'lumen.experience.content.help':
+    'Ο διακομιστής επιβάλλει αυτό το όριο. Τα μέλη με αυτό το προφίλ δεν μπορούν να δουν ή να ζητήσουν περιεχόμενο με υψηλότερη ηλικιακή σήμανση.',
+  'lumen.experience.content.maxMovie': 'Μέγιστη ηλικιακή σήμανση ταινιών',
+  'lumen.experience.content.maxMovieHelp':
+    'Συνδυάζεται με τον ηλικιακό περιορισμό του διακομιστή και το προσωπικό όριο ηλικιακής καταλληλότητας του μέλους. Ισχύει το αυστηρότερο όριο.',
+  'lumen.experience.content.maxTv': 'Μέγιστη ηλικιακή σήμανση σειρών',
+  'lumen.experience.content.maxTvHelp':
+    'Συνδυάζεται με τον ηλικιακό περιορισμό του διακομιστή και το προσωπικό όριο ηλικιακής καταλληλότητας του μέλους. Ισχύει το αυστηρότερο όριο.',
+  'lumen.experience.content.noLimit': 'Χωρίς όριο προφίλ',
+  'lumen.experience.content.requestTypeHelp':
+    'Ο διακομιστής επιβάλλει αυτόν τον περιορισμό. Αν αποκλείσετε αυτόν τον τύπο αιτήματος, τα μέλη με αυτό το προφίλ δεν μπορούν να υποβάλουν τέτοια αιτήματα.',
+  'lumen.experience.content.allowed': 'Επιτρέπεται',
+  'lumen.experience.content.blocked': 'Αποκλείεται',
+  'lumen.experience.requestType.movie': 'Ταινίες',
+  'lumen.experience.requestType.tv': 'Σειρές',
+  'lumen.experience.requestType.music': 'Μουσική',
+  'lumen.experience.requestType.book': 'Βιβλία και ηχητικά βιβλία',
+  'lumen.experience.requestType.comic': 'Κόμικς / Μάνγκα',
+  'lumen.experience.requestType.magazine': 'Περιοδικά',
+  'lumen.experience.requestType.sports': 'Αθλητικά',
+  'lumen.experience.requestType.adult': 'Περιεχόμενο ενηλίκων',
+  'lumen.experience.requestType.software': 'Παιχνίδια και λογισμικό',
+  'lumen.experience.sourceInvite': 'Από πρόσκληση',
+  'lumen.settings.relatedLabel': 'Σχετικά:',
+  'lumen.adminSettings.musicAppsDetails':
+    'Το Aurral είναι διαθέσιμο μόνο αν έχει ρυθμιστεί υπηρεσία Aurral, ενώ το Hearth μόνο σε τηλέφωνα Android. Αν δεν είναι ενεργοποιημένη καμία εφαρμογή, η επιλογή «Αναπαραγωγή» απενεργοποιείται, αλλά τα αποσπάσματα των τραγουδιών παραμένουν διαθέσιμα.',
+  'lumen.adminSettings.musicAppsShortHelp':
+    'Επιλέξτε ποιες εφαρμογές μπορούν να χρησιμοποιούν τα μέλη όταν πατούν «Αναπαραγωγή» στη μουσική.',
+  'lumen.adminOverview.check.requestServices':
+    'Συνδέστε υπηρεσίες αιτημάτων και εφαρμογές λήψης',
+  'lumen.adminOverview.check.usersPermissions':
+    'Διαχειριστείτε χρήστες και προεπιλεγμένα δικαιώματα',
+  'lumen.adminOverview.check.memberExperience':
+    'Ρυθμίστε τα προφίλ εμπειρίας μελών',
+  'lumen.adminOverview.check.notifications': 'Ρυθμίστε τα κανάλια ειδοποιήσεων',
+  'lumen.adminGeneral.quotas.helpDetails':
+    'Με όριο 0, τα αιτήματα είναι απεριόριστα. Με όριο μεγαλύτερο από 0 και περίοδο 0 ημερών, προσμετρώνται όλα τα αιτήματα, ανεξάρτητα από το πότε υποβλήθηκαν.',
+  'lumen.adminGeneral.quotas.shortHelp':
+    'Τα προεπιλεγμένα όρια αιτημάτων ισχύουν για λογαριασμούς χωρίς εξατομικευμένη ρύθμιση.',
+  'lumen.adminDiscovery.credentialsHeading':
+    'Διαπιστευτήρια υπηρεσιών ανακάλυψης',
+  'lumen.refusal.movie': 'Το προφίλ σας δεν επιτρέπει αιτήματα για ταινίες.',
+  'lumen.refusal.tv': 'Το προφίλ σας δεν επιτρέπει αιτήματα για σειρές.',
+  'lumen.refusal.music': 'Το προφίλ σας δεν επιτρέπει αιτήματα για μουσική.',
+  'lumen.refusal.book':
+    'Το προφίλ σας δεν επιτρέπει αιτήματα για βιβλία ή ηχητικά βιβλία.',
+  'lumen.refusal.comic': 'Το προφίλ σας δεν επιτρέπει αιτήματα για κόμικς.',
+  'lumen.refusal.magazine':
+    'Το προφίλ σας δεν επιτρέπει αιτήματα για περιοδικά.',
+  'lumen.refusal.sports':
+    'Το προφίλ σας δεν επιτρέπει αιτήματα για αθλητικό περιεχόμενο.',
+  'lumen.refusal.adult':
+    'Το προφίλ σας δεν επιτρέπει αιτήματα για περιεχόμενο ενηλίκων.',
+  'lumen.refusal.software':
+    'Το προφίλ σας δεν επιτρέπει αιτήματα για παιχνίδια ή λογισμικό.',
+  'lumen.refusal.recordingRating':
+    'Η ηλικιακή διαβάθμιση αυτής της εγγραφής υπερβαίνει το όριο του λογαριασμού σας ή δεν ήταν δυνατό να ελεγχθεί.',
+  'lumen.refusal.maturity':
+    'Αυτός ο τίτλος υπερβαίνει το ηλικιακό όριο του επιλεγμένου χρήστη ή δεν έχει αναγνωρισμένη ηλικιακή διαβάθμιση στις ΗΠΑ.',
+  'lumen.metadata.hardcoverTrending': 'Δημοφιλή στο Hardcover',
+  'lumen.metadata.help.hardcoverToken':
+    'Προαιρετικό διακριτικό API του Hardcover, κοινό για όλο τον διακομιστή, για τις σειρές δημοφιλών τίτλων στα Βιβλία και τα Ηχητικά βιβλία. Αφήστε το πεδίο κενό για να χρησιμοποιηθούν φιλτραρισμένα αποτελέσματα από το Open Library.',
+  'lumen.metadata.field.hardcoverToken': 'Διακριτικό API του Hardcover',
+  'lumen.metadata.removeSavedHardcoverToken':
+    'Αφαίρεση αποθηκευμένου διακριτικού API του Hardcover',
+  'lumen.metadata.saveHardcoverToken': 'Αποθήκευση διακριτικού Hardcover',
+  'lumen.metadata.hardcoverTokenSaved':
+    'Το διακριτικό API του Hardcover αποθηκεύτηκε.',
+  'lumen.metadata.hardcoverTokenSaveFailed':
+    'Δεν ήταν δυνατή η αποθήκευση του διακριτικού API του Hardcover.',
+  'lumen.admin.setting.downloadInbox': 'Εισερχόμενες λήψεις στο μενού μελών',
+  'lumen.admin.setting.experiencePreview': 'Προεπισκόπηση εμπειρίας μελών',
+  'lumen.experience.defaultPermissionsLink': 'Προεπιλεγμένα δικαιώματα ›',
+  'lumen.experience.permissionRequiredMissing':
+    'Απαιτείται επίσης το δικαίωμα «{permission}». Τα νέα μέλη δεν το έχουν.',
+  'lumen.experience.permissionRequiredPresent':
+    'Απαιτείται επίσης το δικαίωμα «{permission}». Τα νέα μέλη το έχουν.',
+  'lumen.experience.permissionRequiredUnknown':
+    'Απαιτείται επίσης το δικαίωμα «{permission}».',
+  'lumen.experience.preview.bannerDefaultPermissions':
+    'Προεπισκόπηση ως {name} (με τα προεπιλεγμένα δικαιώματα μέλους)',
+  'lumen.experience.preview.bannerUserPermissions':
+    'Προεπισκόπηση ως {name} (με τα δικαιώματα του συγκεκριμένου μέλους)',
+  'lumen.experience.preview.permissionsFallback':
+    'Δεν ήταν δυνατή η φόρτωση των δικαιωμάτων του μέλους. Η προεπισκόπηση γίνεται χωρίς δικαιώματα.',
+  'lumen.experience.preview.readOnly': 'Προεπισκόπηση μόνο για ανάγνωση',
+  'lumen.experience.profileVsPermissionNote':
+    'Τα προφίλ καθορίζουν τι βλέπουν τα μέλη. Τα δικαιώματα καθορίζουν τι μπορούν να κάνουν, όπως να βλέπουν τα αιτήματα άλλων χρηστών.',
+  'lumen.tv.pickOrEntire': 'Επιλέξτε σεζόν ή ζητήστε ολόκληρη τη σειρά.',
+  'lumen.tv.requestSelectedSeasons': 'Αίτημα για τις επιλεγμένες σεζόν',
+  'lumen.tv.requestMissingSeason': 'Αίτημα για 1 σεζόν που λείπει',
+  'lumen.tv.pickSeasonsFirst': 'Επιλέξτε πρώτα σεζόν',
+  'lumen.tv.requestSpecials': 'Αίτημα για ειδικά επεισόδια',
+  'lumen.videoRating.criticsChip': 'Rotten Tomatoes',
+  'lumen.videoRating.audienceChip': 'Κοινό (RT)',
+  'lumen.videoRating.moreCount': '+{count} ακόμη',
+  'lumen.mediaServerSavedItem.linkToUse':
+    'Συνδέστε το {server} για να χρησιμοποιήσετε τη λίστα «{list}»',
+  'lumen.tv.requestSeasonNamed': 'Αίτημα για {season}',
+  'lumen.tv.showEpisodesOf': 'Εμφάνιση επεισοδίων: {season}',
+  'lumen.tv.hideEpisodesOf': 'Απόκρυψη επεισοδίων: {season}',
+  'lumen.tv.episodesLoadFailure': 'Δεν ήταν δυνατή η φόρτωση των επεισοδίων',
+  'lumen.tv.episodeNumber': 'Επεισόδιο {number}',
+  'lumen.tv.minutes': '{count} λεπ.',
+  'components.Layout.Sidebar.browsegames': 'Παιχνίδια',
+  'i18n.password': 'Κωδικός πρόσβασης',
+  'i18n.remove': 'Αφαίρεση',
+  'i18n.search': 'Αναζήτηση',
+  'i18n.username': 'Όνομα χρήστη',
+  'lumen.adminSettings.invalidNameColor':
+    'Εισαγάγετε έναν εξαψήφιο δεκαεξαδικό κωδικό για κάθε χρώμα του ονόματος.',
+  'lumen.adminSettings.nameAccentColor': 'Χρώμα έμφασης',
+  'lumen.adminSettings.nameAccentText': 'Κείμενο με έμφαση',
+  'lumen.adminSettings.nameAccentTextHelp':
+    'Το τμήμα του εμφανιζόμενου ονόματος που θα έχει το χρώμα έμφασης.',
+  'lumen.adminSettings.nameColor': 'Χρώμα ονόματος',
+  'lumen.adminSettings.nameColorHelp':
+    'Εισαγάγετε έναν εξαψήφιο δεκαεξαδικό κωδικό χρώματος ή αφήστε το πεδίο κενό για να χρησιμοποιηθεί το προεπιλεγμένο χρώμα.',
+  'lumen.adminSettings.nameSize': 'Μέγεθος ονόματος',
+  'lumen.adminSettings.nameStyleDefault': 'Προεπιλογή',
+  'lumen.adminSettings.nameStyleReset': 'Επαναφορά μορφοποίησης ονόματος',
+  'lumen.adminSettings.nameWeight': 'Πάχος γραμματοσειράς ονόματος',
+  'lumen.adminSettings.nameWeightBold': 'Έντονα',
+  'lumen.adminSettings.nameWeightRegular': 'Κανονικά',
+  'lumen.adminSettings.nameWeightSemibold': 'Ημιέντονα',
+  'lumen.adminSettings.nativeBranding': 'Ταυτότητα βασικού περιβάλλοντος',
+  'lumen.adminSettings.nativeBrandingCustom': 'Χρήση ξεχωριστών εικόνων',
+  'lumen.adminSettings.nativeBrandingDefault': 'Επίσημη ταυτότητα',
+  'lumen.adminSettings.nativeBrandingHelp':
+    'Εφαρμόστε την οπτική ταυτότητα στην πλαϊνή γραμμή του βασικού περιβάλλοντος, στη σελίδα σύνδεσης και στην καρτέλα του προγράμματος περιήγησης. Η κοινή ταυτότητα χρησιμοποιεί τις εικόνες που έχουν μεταφορτωθεί σε αυτόν τον διακομιστή από το Lumen.',
+  'lumen.adminSettings.nativeBrandingIcon': 'Εικονίδιο βασικού περιβάλλοντος',
+  'lumen.adminSettings.nativeBrandingLogo': 'Λογότυπο βασικού περιβάλλοντος',
+  'lumen.adminSettings.nativeBrandingMode':
+    'Προέλευση ταυτότητας βασικού περιβάλλοντος',
+  'lumen.adminSettings.nativeBrandingResetImage': 'Επαναφορά εικόνας',
+  'lumen.adminSettings.nativeBrandingShared': 'Κοινή ταυτότητα με το Lumen',
+  'lumen.adminSettings.uploadNativeIcon':
+    'Μεταφόρτωση εικονιδίου βασικού περιβάλλοντος',
+  'lumen.adminSettings.uploadNativeLogo':
+    'Μεταφόρτωση λογοτύπου βασικού περιβάλλοντος',
+  'lumen.librarySources.address': 'URL διακομιστή',
+  'lumen.librarySources.apiKey': 'Διαπιστευτήριο API',
+  'lumen.librarySources.category': 'Κατηγορία',
+  'lumen.librarySources.empty': 'Δεν βρέθηκαν τίτλοι για αυτή την αναζήτηση.',
+  'lumen.librarySources.libraryId': 'Αναγνωριστικό βιβλιοθήκης',
+  'lumen.librarySources.manage': 'Διαχείριση πηγών',
+  'lumen.librarySources.modern': 'Εξομοίωση σύγχρονων συστημάτων',
+  'lumen.librarySources.name': 'Όνομα βιβλιοθήκης',
+  'lumen.librarySources.noSources':
+    'Δεν υπάρχουν διαθέσιμες συνδεδεμένες βιβλιοθήκες.',
+  'lumen.librarySources.path': 'Διαδρομή φακέλου',
+  'lumen.librarySources.provider': 'Πάροχος',
+  'lumen.librarySources.remove': 'Αφαίρεση πηγής βιβλιοθήκης',
+  'lumen.librarySources.retro': 'Εξομοίωση ρετρό συστημάτων',
+  'lumen.librarySources.savedCredential': 'Αποθηκευμένο διαπιστευτήριο',
+  'lumen.librarySources.saveError':
+    'Δεν ήταν δυνατή η αποθήκευση της πηγής βιβλιοθήκης. Ελέγξτε τις ρυθμίσεις της.',
+  'lumen.librarySources.search': 'Αναζήτηση στη συνδεδεμένη βιβλιοθήκη',
+  'lumen.librarySources.source': 'Πηγή βιβλιοθήκης',
+  'lumen.librarySources.title': 'Συνδεδεμένες βιβλιοθήκες',
+  'lumen.myBooks.allFormats': 'Όλες οι μορφές',
+  'lumen.myBooks.catalogDetails': 'Λεπτομέρειες στο SeerrNG',
+  'lumen.myBooks.connect': 'Σύνδεση με Audiobookshelf',
+  'lumen.myBooks.connectionError':
+    'Δεν ήταν δυνατή η ενημέρωση της σύνδεσης με το Audiobookshelf.',
+  'lumen.myBooks.declined':
+    'Το Audiobookshelf απέρριψε την προσπάθεια σύνδεσης.',
+  'lumen.myBooks.disconnect': 'Αποσύνδεση από το Audiobookshelf',
+  'lumen.myBooks.empty':
+    'Κανένα βιβλίο σε αυτή τη σελίδα δεν ταιριάζει με τα φίλτρα σας.',
+  'lumen.myBooks.format': 'Μορφή',
+  'lumen.myBooks.library': 'Βιβλιοθήκη βιβλίων',
+  'lumen.myBooks.noLibraries':
+    'Ο λογαριασμός σας στο Audiobookshelf δεν έχει πρόσβαση σε καμία βιβλιοθήκη βιβλίων.',
+  'lumen.myBooks.openTitle': 'Άνοιγμα του «{title}» στο Audiobookshelf',
+  'lumen.myBooks.search': 'Αναζήτηση στα βιβλία μου',
+  'lumen.myBooks.signInHelp':
+    'Συνδέστε τον δικό σας λογαριασμό Audiobookshelf για να περιηγηθείτε στα βιβλία στα οποία έχετε πρόσβαση.',
+  'lumen.myBooks.title': 'Τα βιβλία μου',
+  'lumen.myBooks.unconfigured':
+    'Ζητήστε από έναν διαχειριστή να διαμορφώσει το Audiobookshelf στις Ρυθμίσεις.',
+  'lumen.myBooks.untitled': 'Βιβλίο χωρίς τίτλο',
+  'lumen.nav.browseGames': 'Περιήγηση στα παιχνίδια',
+  'lumen.nav.browseMusic': 'Περιήγηση στη μουσική',
+  'lumen.nav.discoverCategories': 'Εξερεύνηση κατηγοριών',
+  'lumen.search.audiobooks': 'Ηχητικά βιβλία',
+  'lumen.search.books': 'Βιβλία',
 } as const;

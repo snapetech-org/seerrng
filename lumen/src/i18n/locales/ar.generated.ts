@@ -184,20 +184,20 @@ export const messages = {
     'الحصول على تنبيهات عند إعادة فتح المشاكل من قبل المستخدمين.',
   'components.NotificationTypeSelector.adminissueresolvedDescription':
     'الحصول على تنبيهات في حالة حل المشاكل من قبل المستخدمين.',
-  'components.NotificationTypeSelector.issuecomment': 'تعليق على المشكلة',
+  'components.NotificationTypeSelector.issuecomment': 'أُضيف تعليق على المشكلة',
   'components.NotificationTypeSelector.issuecommentDescription':
     'إرسال تنبيهات في حالة وجود تعليقات جديدة على المشاكل.',
-  'components.NotificationTypeSelector.issuecreated': 'تم التبليغ عن المشكلة',
+  'components.NotificationTypeSelector.issuecreated': 'أُبلغ عن مشكلة',
   'components.NotificationTypeSelector.issuecreatedDescription':
     'إرسال تنبيهات في حالة التبليغ عن مشاكل.',
-  'components.NotificationTypeSelector.issuereopened': 'تم إعادة فتح المشكلة',
+  'components.NotificationTypeSelector.issuereopened': 'أُعيد فتح المشكلة',
   'components.NotificationTypeSelector.issuereopenedDescription':
     'إرسال تنبيهات عند إعادة فتح المشاكل.',
-  'components.NotificationTypeSelector.issueresolved': 'تم حل المشكلة',
+  'components.NotificationTypeSelector.issueresolved': 'حُلّت المشكلة',
   'components.NotificationTypeSelector.issueresolvedDescription':
     'إرسال تنبيهات عند حل المشاكل.',
   'components.NotificationTypeSelector.mediaAutoApproved':
-    'تم الموافقة على الطلب بشكل تلقائي',
+    'تمت الموافقة على الطلب تلقائيًا',
   'components.NotificationTypeSelector.mediaAutoApprovedDescription':
     'إرسال إشعارات عند الموافقة تلقائيًا على طلبات الوسائط الجديدة التي يقدمها المستخدمون.',
   'components.NotificationTypeSelector.mediaPendingUpdated':
@@ -208,28 +208,28 @@ export const messages = {
   'components.NotificationTypeSelector.mediaapprovedDescription':
     'إرسال تنبيهات عند الموافقة على الطلبات بشكل يدوي.',
   'components.NotificationTypeSelector.mediaautorequested':
-    'تم تقديم الطلب بشكل تلقائي',
+    'طُلب الوسائط تلقائيًا',
   'components.NotificationTypeSelector.mediaautorequestedDescription':
     'تلقي إشعار عند تقديم طلبات وسائط جديدة تلقائيًا لعناصر موجودة في قائمة متابعتك.',
-  'components.NotificationTypeSelector.mediaavailable': 'المحتوى المطلوب متاح',
+  'components.NotificationTypeSelector.mediaavailable': 'الوسائط متاحة',
   'components.NotificationTypeSelector.mediaavailableDescription':
     'إرسال تنبيهات عندما يتوفر المحتوى المطلوب.',
-  'components.NotificationTypeSelector.mediadeclined': 'تم رفض الطلب',
+  'components.NotificationTypeSelector.mediadeclined': 'رُفض الطلب',
   'components.NotificationTypeSelector.mediadeclinedDescription':
     'إرسال تنبيهات في حالة رفض الطلبات.',
-  'components.NotificationTypeSelector.mediafailed': 'فشل إنشاء الطلب',
+  'components.NotificationTypeSelector.mediafailed': 'فشل الطلب',
   'components.NotificationTypeSelector.mediafailedDescription':
     'إرسال إشعارات عند فشل إضافة طلبات الوسائط إلى Radarr أو Sonarr أو Lidarr أو Bookshelf.',
-  'components.NotificationTypeSelector.mediarequested': 'الطلب معلق للموافقة',
+  'components.NotificationTypeSelector.mediarequested':
+    'الطلب بانتظار الموافقة',
   'components.NotificationTypeSelector.mediarequestedDescription':
     'إرسال تنبيهات في حالة وصول طلبات جديدة تتطلب الموافقة.',
   'components.NotificationTypeSelector.notificationTypes': 'أنواع التنبيهات',
   'components.NotificationTypeSelector.softwareStatus':
-    'تحديثات طلبات البرمجيات',
+    'تغيّرت حالة طلب البرمجيات',
   'components.NotificationTypeSelector.softwareStatusDescription':
     'إرسال إخطارات بطلبات البرمجيات التي تنتظر الموافقة عليها أو التي تمت الموافقة عليها أو رفضها أو فشلها.',
-  'components.NotificationTypeSelector.softwareavailable':
-    'البرمجيات المطلوبة متاحة',
+  'components.NotificationTypeSelector.softwareavailable': 'البرمجيات متاحة',
   'components.NotificationTypeSelector.softwareavailableDescription':
     'أرسل إشعارات عندما تصبح ROMs وألعاب PC التي طلبتها جاهزة للتنزيل.',
   'components.NotificationTypeSelector.userSoftwareStatusDescription':
@@ -7711,11 +7711,14 @@ export const messages = {
   'lumen.music.artists': 'الفنانون',
   'lumen.music.browseCatalog': 'تصفح الفهرس',
   'lumen.music.genres': 'الأنواع الموسيقية',
+  'lumen.music.genresArtists': 'فنانو {genre}',
   'lumen.music.newReleases': 'إصدارات جديدة',
   'lumen.music.noGenreMatches': 'لم يتم العثور على فنانين ضمن هذا النوع.',
   'lumen.music.noRequests': 'لا توجد طلبات موسيقية بعد.',
   'lumen.music.noResults': 'جرّب فنانًا أو ألبومًا أو أغنية أخرى.',
   'lumen.music.noResultsTitle': 'لم يتم العثور على نتائج',
+  'lumen.music.requestSong': 'طلب أغنية',
+  'lumen.music.requestTrack': 'طلب مقطع موسيقي',
   'lumen.music.requestingTrack': 'جارٍ إرسال الطلب…',
   'lumen.music.requestedSongToast': 'تم طلب « {title} »',
   'lumen.music.requestSongFailed': 'تعذر طلب هذه الأغنية.',
@@ -7725,9 +7728,12 @@ export const messages = {
   'lumen.music.requestStatus.cancelled': 'ملغاة',
   'lumen.music.searchPlaceholderAurral':
     'ابحث عن الأغاني والألبومات والفنانين…',
+  'lumen.music.seeAllSongs': 'عرض كل الأغاني',
   'lumen.music.shortcuts': 'اختصارات الموسيقى',
   'lumen.music.singlesEps': 'الأغاني المنفردة وألبومات EP',
   'lumen.music.songs': 'الأغاني',
+  'lumen.music.subtitleAurral':
+    'اطلب ألبومًا وسيضيفه Aurral إلى مكتبة الموسيقى لديك.',
   'lumen.music.topResult': 'أفضل نتيجة',
   'lumen.music.topSongs': 'أشهر الأغاني',
   'lumen.music.trendingArtists': 'الفنانون الرائجون',
@@ -7739,8 +7745,13 @@ export const messages = {
   'lumen.music.yourRequests': 'طلباتك الموسيقية',
   'lumen.requests.openInAurral': 'فتح في Aurral',
   'lumen.requests.openTrackRequests': 'فتح طلبات المقاطع',
+  'lumen.shell.searchMusic': 'ابحث عن ألبومات وفنانين…',
+  'lumen.songIdentify.unavailable':
+    'يتطلب التعرّف على الأغاني أن يربط أحد المسؤولين slskdN.',
   'lumen.songIdentify.unavailableAurral':
     'التعرّف على الأغاني غير متاح إلى أن يفعّل المسؤول طلبات المقاطع في Aurral.',
+  'lumen.trackRequests.unavailable':
+    'لا يمكن طلب المقاطع الموسيقية حتى يربط أحد المسؤولين Aurral أو slskdN.',
   'lumen.trackRequests.unavailableAurral':
     'طلبات المقاطع غير متاحة إلى أن يفعّلها المسؤول في Aurral.',
   'lumen.podcasts.allCategories': 'الكل',

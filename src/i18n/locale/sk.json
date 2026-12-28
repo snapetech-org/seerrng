@@ -10996,5 +10996,6 @@
   "utils.oidc.oidcLoginError": "Pri prihlasovaní cez službu {provider} nastala chyba.",
   "utils.oidc.oidcMissingEmail": "Účet sa nepodarilo vytvoriť. Služba {provider} neposkytla e-mailovú adresu.",
   "utils.oidc.oidcProviderDiscoveryFailed": "Pripojenie k službe {provider} sa nepodarilo. Skúste to znova neskôr.",
-  "utils.oidc.oidcUnauthorized": "Nemáte oprávnenie prihlásiť sa cez službu {provider}."
+  "utils.oidc.oidcUnauthorized": "Nemáte oprávnenie prihlásiť sa cez službu {provider}.",
+  "components.Settings.SettingsNetwork.redirectHttpToHttpsTip": "Počas overovania adresy HTTPS nechajte túto možnosť vypnutú. Cez HTTP sa namiesto aplikácie zobrazí pokyn na prechod na zabezpečené pripojenie."
 }

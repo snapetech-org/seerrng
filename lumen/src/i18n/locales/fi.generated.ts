@@ -188,55 +188,55 @@ export const messages = {
     'Saat ilmoituksen, kun muut käyttäjät avaavat ongelmia uudelleen.',
   'components.NotificationTypeSelector.adminissueresolvedDescription':
     'Saat ilmoituksen, kun muut käyttäjät ovat ratkaisseet ongelmia.',
-  'components.NotificationTypeSelector.issuecomment': 'Ongelman kommentti',
+  'components.NotificationTypeSelector.issuecomment':
+    'Ongelmaan lisättiin kommentti',
   'components.NotificationTypeSelector.issuecommentDescription':
     'Lähetä ilmoituksia, kun ongelmiin tulee uusia kommentteja.',
-  'components.NotificationTypeSelector.issuecreated': 'Ongelma ilmoitettu',
+  'components.NotificationTypeSelector.issuecreated': 'Ongelmasta ilmoitettiin',
   'components.NotificationTypeSelector.issuecreatedDescription':
     'Lähetä ilmoituksia, kun ongelmista ilmoitetaan.',
   'components.NotificationTypeSelector.issuereopened':
-    'Ongelma avattu uudelleen',
+    'Ongelma avattiin uudelleen',
   'components.NotificationTypeSelector.issuereopenedDescription':
     'Lähetä ilmoituksia, kun ongelmia avataan uudelleen.',
-  'components.NotificationTypeSelector.issueresolved': 'Ongelma ratkaistu',
+  'components.NotificationTypeSelector.issueresolved': 'Ongelma ratkaistiin',
   'components.NotificationTypeSelector.issueresolvedDescription':
     'Lähetä ilmoituksia, kun ongelmat on ratkaistu.',
   'components.NotificationTypeSelector.mediaAutoApproved':
-    'Pyyntö hyväksytään automaattisesti',
+    'Pyyntö hyväksyttiin automaattisesti',
   'components.NotificationTypeSelector.mediaAutoApprovedDescription':
     'Lähetä ilmoituksia, kun käyttäjät lähettävät uusia mediapyyntöjä, jotka hyväksytään automaattisesti.',
   'components.NotificationTypeSelector.mediaPendingUpdated':
-    'Odottaa käsittelyä -tilassa olevaa pyyntöä päivitetty',
+    'Odottavaa pyyntöä päivitettiin',
   'components.NotificationTypeSelector.mediaPendingUpdatedDescription':
     'Lähetä ilmoitus, kun käsittelyä odottavan pyynnön omistaja, valinnat tai hankinta-asetukset muuttuvat.',
-  'components.NotificationTypeSelector.mediaapproved': 'Pyyntö hyväksytty',
+  'components.NotificationTypeSelector.mediaapproved': 'Pyyntö hyväksyttiin',
   'components.NotificationTypeSelector.mediaapprovedDescription':
     'Lähetä ilmoituksia, kun mediapyyntöjä hyväksytään manuaalisesti.',
   'components.NotificationTypeSelector.mediaautorequested':
-    'Pyyntö lähetetty automaattisesti',
+    'Mediasta tehtiin automaattinen pyyntö',
   'components.NotificationTypeSelector.mediaautorequestedDescription':
     'Saat ilmoituksen, kun seurantalistallasi oleville kohteille lähetetään automaattisesti uusia mediapyyntöjä.',
-  'components.NotificationTypeSelector.mediaavailable': 'Pyyntö saatavilla',
+  'components.NotificationTypeSelector.mediaavailable': 'Media saatavilla',
   'components.NotificationTypeSelector.mediaavailableDescription':
     'Lähetä ilmoituksia, kun mediapyyntöjä tulee saataville.',
-  'components.NotificationTypeSelector.mediadeclined': 'Pyyntö hylätty',
+  'components.NotificationTypeSelector.mediadeclined': 'Pyyntö hylättiin',
   'components.NotificationTypeSelector.mediadeclinedDescription':
     'Lähetä ilmoituksia, kun mediapyyntöjä hylätään.',
-  'components.NotificationTypeSelector.mediafailed':
-    'Pyynnön suorittaminen epäonnistui',
+  'components.NotificationTypeSelector.mediafailed': 'Pyyntö epäonnistui',
   'components.NotificationTypeSelector.mediafailedDescription':
     'Lähetä ilmoitus jos pyynnön lisäys Radarr:iin tai Sonarr:iin epäonnistuu.',
   'components.NotificationTypeSelector.mediarequested':
-    'Pyyntö odottaa hyväksymistä',
+    'Pyyntö odottaa hyväksyntää',
   'components.NotificationTypeSelector.mediarequestedDescription':
     'Lähetä ilmoitus uusista hyväksymisen vaativista pyynnöistä.',
   'components.NotificationTypeSelector.notificationTypes': 'Ilmoitustyypit',
   'components.NotificationTypeSelector.softwareStatus':
-    'Ohjelmistopyyntöjen tilapäivitykset',
+    'Ohjelmistopyynnön tila muuttui',
   'components.NotificationTypeSelector.softwareStatusDescription':
     'Lähetä ilmoitus, kun ohjelmistopyyntö odottaa hyväksyntää, hyväksytään, hylätään tai epäonnistuu.',
   'components.NotificationTypeSelector.softwareavailable':
-    'Ohjelmistopyyntö saatavilla',
+    'Ohjelmisto saatavilla',
   'components.NotificationTypeSelector.softwareavailableDescription':
     'Lähetä ilmoitus, kun pyydetyt ROMit ja PC-pelit ovat ladattavissa.',
   'components.NotificationTypeSelector.userSoftwareStatusDescription':
@@ -327,11 +327,10 @@ export const messages = {
   'components.Persius.movies': 'Elokuvat',
   'components.Persius.popularAudio': 'Suositut äänikirjat',
   'components.Persius.popularMovies': 'Suositut elokuvat',
-  'components.Persius.popularNow': 'Juuri nyt suosittua',
+  'components.Persius.popularNow': 'Suosittua juuri nyt',
   'components.Persius.popularSeries': 'Suositut sarjat',
   'components.Persius.retry': 'Yritä uudelleen',
-  'components.Persius.searchAll':
-    'Hae elokuvia, sarjoja, kirjoja ja lukijoita…',
+  'components.Persius.searchAll': 'Elokuvat, sarjat, kirjat, lukijat…',
   'components.Persius.seeAll': 'Näytä kaikki',
   'components.Persius.series': 'Sarja',
   'components.RequestEpisodeQueueControl.watchAheadLoading':
@@ -941,14 +940,15 @@ export const messages = {
     'Välityspalvelimen käyttäjätunnus',
   'components.Settings.SettingsNetwork.redirectHttpToHttps':
     'Ohjaa HTTP HTTPS:ään',
+  'components.Settings.SettingsNetwork.redirectHttpToHttpsTip':
+    'Pidä tämä asetus pois päältä, kun tarkistat, että HTTPS toimii annetussa osoitteessa. HTTP näyttää sovelluksen sijaan ohjeen suojattuun yhteyteen siirtymisestä.',
   'components.Settings.SettingsNetwork.restrictAdministratorSignInToNetworks':
     'Rajoita ylläpitäjien kirjautuminen luotettuihin verkkoihin',
   'components.Settings.SettingsNetwork.showProvidedCertificateNotice':
     'Näytä varmenneilmoitus kirjautuessa',
   'components.Settings.SettingsNetwork.showProvidedCertificateNoticeTip':
     'Näytä annetun varmenteen sormenjälki-ilmoitus kirjautumis- ja asennussivuilla.',
-  'components.Settings.SettingsNetwork.tlsDisabled':
-    'Pois käytöstä (suora HTTP-kirjautuminen tai käänteisen välityspalvelimen käyttö)',
+  'components.Settings.SettingsNetwork.tlsDisabled': 'Ei käytössä',
   'components.Settings.SettingsNetwork.tlsHosts':
     'Itse allekirjoitetun HTTPS-varmenteen isäntänimet ja IP-osoitteet',
   'components.Settings.SettingsNetwork.tlsHostsTip':
@@ -987,8 +987,7 @@ export const messages = {
     'Pois käytöstä (luettelon järjestys)',
   'components.Settings.SettingsSwipe.aiNote':
     'Valinnainen: yhdistä tekoälypalvelu järjestämään kukin pakka ja selittämään, miksi nimike valittiin. Pakkojen nimikkeet tulevat edelleen vain SeerrNG:n luetteloista, ja pyyhkäisy toimii, vaikka tekoälypalvelu ei olisi käytettävissä. Kun toiminto on käytössä, nimikkeet, makumieltymyksiä koskevat muistiinpanot ja pyyhkäisyhistoria lähetetään palveluntarjoajalle.',
-  'components.Settings.SettingsSwipe.aiOpenAi':
-    'OpenAI tai yhteensopiva palvelu (Ollama, LM Studio)',
+  'components.Settings.SettingsSwipe.aiOpenAi': 'OpenAI-yhteensopiva',
   'components.Settings.SettingsSwipe.aiProvider': 'Tekoälyjärjestys',
   'components.Settings.SettingsSwipe.apiKey': 'Anthropic API-avain',
   'components.Settings.SettingsSwipe.baseUrl': 'Perus-URL-osoite',
@@ -1931,4 +1930,8983 @@ export const messages = {
   'components.Layout.Sidebar.browsecomics': 'Sarjakuvat',
   'i18n.edit': 'Muokkaa',
   'i18n.save': 'Tallenna muutokset',
+  'lumen.account.administratorAccess': 'Tällä tilillä on ylläpitäjän oikeudet.',
+  'lumen.account.backToSettings': 'Takaisin tilin asetuksiin',
+  'lumen.account.backToYou': 'Takaisin Sinä-näkymään',
+  'lumen.account.cardTitleOnHover':
+    'Kun osoitin on kortin päällä tai kortti valitaan näppäimistöllä',
+  'lumen.account.cardTitleSettingsLoading':
+    'Ladataan korttien otsikkoasetuksia…',
+  'lumen.account.cardTitleSettingsConfirmFailure':
+    'Korttien tallennettuja otsikkoasetuksia ei voitu vahvistaa.',
+  'lumen.account.cardTitleSettingsSaveFailure':
+    'Korttien otsikkoasetuksia ei voitu tallentaa. Yritä uudelleen.',
+  'lumen.account.cardTitleSettingsSaved':
+    'Korttien otsikkoasetukset tallennettiin.',
+  'lumen.account.clearShown': 'Tyhjennä näkyvät',
+  'lumen.account.filterStreamingServices': 'Suodata suoratoistopalveluita',
+  'lumen.account.linked.authorizationStartFailure':
+    'Valtuutusta ei voitu aloittaa. Tarkista palveluntarjoajan asetukset ja SeerrNG-sovelluksen osoite.',
+  'lumen.account.linked.authorizePlex': 'Valtuuta Plex',
+  'lumen.account.linked.cancelAuthorization': 'Peruuta valtuutus',
+  'lumen.account.linked.linkAccount': 'Linkitä tili',
+  'lumen.account.linked.linkFailure':
+    'Tiliä ei voitu linkittää. Tarkista mediapalvelimen kirjautumistiedot ja yritä uudelleen.',
+  'lumen.account.linked.linkMediaServer': 'Linkitä {provider}',
+  'lumen.account.linked.linkProvider': 'Yhdistä: {provider}',
+  'lumen.account.linked.linkedNotice': 'Tili yhdistetty.',
+  'lumen.account.linked.linkedProviders': 'yhdistetyt kirjautumispalvelut',
+  'lumen.account.linked.loading': 'Ladataan yhdistettyjä tilejä…',
+  'lumen.account.linked.localPassword': 'Paikallinen salasana',
+  'lumen.account.linked.localSignInStatus': 'paikallisen kirjautumisen tila',
+  'lumen.account.linked.mediaServerPassword': 'Mediapalvelimen salasana',
+  'lumen.account.linked.mediaServerUsername': 'Mediapalvelimen käyttäjätunnus',
+  'lumen.account.linked.noProviders': 'Ei yhdistettyjä kirjautumispalveluja.',
+  'lumen.account.linked.oidcFailure':
+    'Tunnistuspalvelun yhdistäminen ei onnistunut. Aloita uudelleen Yhdistetyt tilit -sivulta.',
+  'lumen.account.linked.plexFailure':
+    'Plex-valtuutusta tai tilin yhdistämistä ei voitu viimeistellä.',
+  'lumen.account.linked.quickConnect': 'Jellyfin Quick Connect',
+  'lumen.account.linked.quickConnectFailure':
+    'Quick Connect ei onnistunut. Aloita uudelleen, niin saat uuden koodin.',
+  'lumen.account.linked.quickConnectInstruction':
+    'Hyväksy yhdistäminen syöttämällä koodi {code} Jellyfin-sovelluksessa, johon olet kirjautunut.',
+  'lumen.account.linked.signInMethods': 'Kirjautumistavat',
+  'lumen.account.linked.startQuickConnect': 'Käynnistä Quick Connect',
+  'lumen.account.linked.unlinkAccount': 'Pura tilin yhteys',
+  'lumen.account.linked.unlinkBlocked':
+    'SeerrNG esti yhteyden purkamisen. Varmista, että käytössäsi on toinen kirjautumistapa.',
+  'lumen.account.linked.unlinkBody':
+    'Et voi enää kirjautua tälle tilille palvelun {provider} kautta.',
+  'lumen.account.linked.unlinkFailure':
+    'Yhteyden purkamista ei voitu vahvistaa. Päivitä yhdistettyjen tilien luettelo ennen kuin yrität uudelleen.',
+  'lumen.account.linked.unlinkProvider': 'Pura yhteys: {provider}',
+  'lumen.account.linked.unlinkTitle': 'Puretaanko tämän tilin yhteys?',
+  'lumen.account.linked.unlinkedNotice': 'Tilin yhteys purettu.',
+  'lumen.account.linked.waitingAuthorization': 'Odotetaan valtuutusta…',
+  'lumen.account.loadForbidden': 'Sinulla ei ole oikeutta nähdä näitä tietoja.',
+  'lumen.account.loadMediaLanguagesFailure': 'Median kieliä ei voitu ladata',
+  'lumen.account.loadNetworkFailure':
+    'Palvelimeen ei saatu yhteyttä. Tarkista yhteys ja yritä uudelleen.',
+  'lumen.account.loadOffline':
+    'Olet offline-tilassa. Tarkista yhteys ja yritä uudelleen.',
+  'lumen.account.loadPasswordFailure': 'Salasana-asetuksia ei voitu ladata',
+  'lumen.account.loadProfileFailure': 'Profiiliasetuksia ei voitu ladata',
+  'lumen.account.loadRateLimited':
+    'Liian monta pyyntöä. Odota minuutti ja yritä uudelleen.',
+  'lumen.account.loadServerFailure':
+    'Palvelimessa ilmeni ongelma. Yritä hetken kuluttua uudelleen.',
+  'lumen.account.loadSessionExpired': 'Istuntosi päättyi. Kirjaudu uudelleen.',
+  'lumen.account.loadTimeout':
+    'Palvelin ei vastannut ajoissa. Yritä uudelleen.',
+  'lumen.account.loadUnknownFailure': 'Näitä tietoja ei voitu ladata.',
+  'lumen.account.loading': 'Ladataan…',
+  'lumen.account.loadingPasswordSettings': 'Ladataan salasana-asetuksia…',
+  'lumen.account.loadingProfileSettings': 'Ladataan profiiliasetuksia…',
+  'lumen.account.loadingStreamingProviders': 'Ladataan suoratoistopalveluja…',
+  'lumen.account.managedByPlex': 'Plexin hallinnoima.',
+  'lumen.account.maxStreamingServices': 'Valitse enintään 500 palvelua.',
+  'lumen.account.noAdditionalPermissions':
+    'Tilille ei ole myönnetty lisäoikeuksia.',
+  'lumen.account.noLocalPassword': 'Tilillä ei ole paikallista salasanaa.',
+  'lumen.account.noMatchingStreamingServices':
+    'Hakua vastaavia suoratoistopalveluja ei löytynyt.',
+  'lumen.account.passwordChangeForbidden':
+    'Tarkista nykyinen salasanasi ja tilisi käyttöoikeudet.',
+  'lumen.account.passwordChangeUnconfirmed':
+    'Salasanan vaihtoa ei voitu vahvistaa. Tarkista kirjautumistietosi ennen kuin yrität uudelleen.',
+  'lumen.account.plexWatchlistTip':
+    'Pyydä automaattisesti Plexin katselulistalle lisättyä sisältöä.',
+  'lumen.account.profileConfirmFailure':
+    'SeerrNG hyväksyi tallennuksen, mutta päivitettyä profiilia ei voitu ladata.',
+  'lumen.account.profileSaveFailure':
+    'Profiilia ei voitu tallentaa. Tarkista tiedot ja yritä uudelleen.',
+  'lumen.account.profileSaveForbidden':
+    'Sinulla ei ole oikeutta muuttaa näitä asetuksia.',
+  'lumen.account.profileSaveMismatch':
+    'SeerrNG tallensi eri arvot kuin annoit. Tarkista päivitetty profiili.',
+  'lumen.account.retry': 'Yritä uudelleen',
+  'lumen.account.selectedCount': 'Valittu: {count}',
+  'lumen.account.saveCardTitles': 'Tallenna korttien otsikot',
+  'lumen.account.savePassword': 'Tallenna salasana',
+  'lumen.account.saveStreamingSubscriptions': 'Tallenna suoratoistotilaukset',
+  'lumen.account.saveThemeColors': 'Tallenna teeman värit',
+  'lumen.account.saving': 'Tallennetaan…',
+  'lumen.account.rootFoldersTitle': 'Pyyntöjen oletuskansiot',
+  'lumen.account.rootFoldersDescription':
+    'Valitse kullekin palvelulle oletuskansio pyydetylle sisällölle. Jos et valitse kansiota, käytetään palvelun oletuskansiota.',
+  'lumen.account.rootFoldersLoadFailure':
+    'Pyyntöjen kansioasetuksia ei voitu ladata.',
+  'lumen.account.rootFoldersOptionsFailure':
+    'Palvelujen kansiovaihtoehtoja ei voitu ladata.',
+  'lumen.account.rootFoldersMismatch':
+    'Tallennetut kansiot eivät vastanneet valintojasi. Tarkista nykyiset asetukset.',
+  'lumen.account.rootFoldersSaveFailure':
+    'Pyyntöjen kansioasetuksia ei voitu tallentaa.',
+  'lumen.account.rootFolder.movie': 'Elokuvat',
+  'lumen.account.rootFolder.series': 'Sarjat',
+  'lumen.account.rootFolder.music': 'Musiikki',
+  'lumen.account.rootFolder.books': 'Kirjat',
+  'lumen.account.rootFolder.audiobooks': 'Äänikirjat',
+  'lumen.account.rootFolder.comics': 'Sarjakuvat',
+  'lumen.account.rootFolderDefault': 'Käytä palvelun oletuskansiota',
+  'lumen.account.rootFolderUnavailable':
+    'Tallennettu kansio (ei tällä hetkellä valittavissa)',
+  'lumen.account.rootFolderServiceFailure':
+    'Tämän palvelun kansioita ei voitu ladata.',
+  'lumen.account.rootFolderNoServices':
+    'Pyyntöjä käsitteleviä palveluja ei ole määritetty.',
+  'lumen.account.saveRootFolders': 'Tallenna pyyntöjen kansiot',
+  'lumen.account.selectShown': 'Valitse näkyvät',
+  'lumen.account.streamingSubscriptions': 'Suoratoistotilaukset',
+  'lumen.account.streamingSubscriptionsConfirmFailure':
+    'Suoratoistotilausten tallennusta ei voitu vahvistaa. Yritä uudelleen.',
+  'lumen.account.streamingSubscriptionsSaveFailure':
+    'Suoratoistotilauksia ei voitu tallentaa. Yritä uudelleen.',
+  'lumen.account.streamingSubscriptionsSaved':
+    'Suoratoistotilaukset tallennettu.',
+  'lumen.account.streamingSubscriptionsTip':
+    'Valitse tilaamasi palvelut, jotka ovat saatavilla alueella {region}. SeerrNG huomioi ne pyyntöjen saatavuussäännöissä.',
+  'lumen.account.themeColor.accent': 'Korostusväri',
+  'lumen.account.themeColor.border': 'Reunus',
+  'lumen.account.themeColor.menuDialogBackground':
+    'Valikoiden ja valintaikkunoiden tausta',
+  'lumen.account.themeColor.pageBackground': 'Sivun tausta',
+  'lumen.account.themeColor.primaryText': 'Ensisijainen teksti',
+  'lumen.account.themeColor.raisedSurface': 'Kohotettu pinta',
+  'lumen.account.themeColor.scrolledSearchHeader': 'Haun otsake vieritettäessä',
+  'lumen.account.themeColor.sidebarBackgroundEnd':
+    'Sivupalkin taustaliu’un loppuväri',
+  'lumen.account.themeColor.sidebarBackgroundStart':
+    'Sivupalkin taustaliu’un alkuväri',
+  'lumen.account.themeColor.sidebarBorder': 'Sivupalkin reunus',
+  'lumen.account.themeColor.sidebarHoverBackground':
+    'Sivupalkin tausta osoitettaessa',
+  'lumen.account.themeColor.surface': 'Pinta',
+  'lumen.account.themeColorHelp':
+    'Anna heksaväri, esimerkiksi #2950e0, tai jätä kenttä tyhjäksi, jos haluat käyttää oletusväriä.',
+  'lumen.account.themeColorsSaveFailure': 'Teeman värejä ei voitu tallentaa.',
+  'lumen.account.themeColorsSaved': 'Teeman värit tallennettu.',
+  'lumen.account.themeEditAll': 'Muokkaa kaikkia mukautuksia',
+  'lumen.account.themeEditColors': 'Muokkaa teeman värejä',
+  'lumen.account.themeJsonHelp':
+    'Muokkaa tilin mukautusobjektia. Poista avain, jos haluat palauttaa sen oletusarvon.',
+  'lumen.account.themeOverrideConfirmFailure':
+    'Palvelin hyväksyi tallennuksen, mutta Lumen ei voinut vahvistaa päivitettyjä värejä.',
+  'lumen.account.themeOverrideInvalidJson':
+    'Anna JSON-objekti, jonka mukautetut arvot ovat merkkijonoja tai lukuja.',
+  'lumen.account.themeOverrideJson': 'Teeman mukautukset (JSON)',
+  'lumen.account.tvRequestSettings': 'Sarjapyyntöjen asetukset',
+  'lumen.actions.exploreAssociations': 'Tutustu yhteyksiin',
+  'lumen.actions.searchProwlarr': 'Hae Prowlarrista',
+  'lumen.admin.administrationCategories': 'Ylläpidon kategoriat',
+  'lumen.admin.allSettingsTools': 'Kaikki asetukset ja työkalut',
+  'lumen.admin.back': 'Ylläpito',
+  'lumen.admin.dest.4k': '4K-pyynnöt',
+  'lumen.admin.dest.about': 'Tietoja SeerrNG:stä',
+  'lumen.admin.dest.apiKey': 'Sovelluksen API-avain',
+  'lumen.admin.dest.audiobookshelf': 'Audiobookshelfin asetukset',
+  'lumen.admin.dest.backIssue': 'BackIssue-palvelut',
+  'lumen.admin.dest.books': 'Kirja- ja äänikirjapalvelut',
+  'lumen.admin.dest.caches': 'Järjestelmän välimuistit',
+  'lumen.admin.dest.categories': 'Mediakategoriat',
+  'lumen.admin.dest.connectionHosts': 'Yhteyksien palvelimet',
+  'lumen.admin.dest.discovery': 'Tutustu-osion integraatiot',
+  'lumen.admin.dest.downloadClients': 'Latausohjelmien asetukset',
+  'lumen.admin.dest.downloadRefresh': 'Latausohjelmien päivitysväli',
+  'lumen.admin.dest.general': 'Yleiset asetukset',
+  'lumen.admin.dest.jellystat': 'Jellystatin asetukset',
+  'lumen.admin.dest.jobs': 'Ajastetut tehtävät',
+  'lumen.admin.dest.kapowarr': 'Kapowarr-palvelut',
+  'lumen.admin.dest.kavita': 'Kavitan asetukset',
+  'lumen.admin.dest.lazyLibrarian': 'LazyLibrarian-palvelut',
+  'lumen.admin.dest.libraryMigration': 'Kirjaston siirto',
+  'lumen.admin.dest.lidarr': 'Lidarr-palvelut',
+  'lumen.admin.dest.logs': 'Järjestelmälokit',
+  'lumen.admin.dest.lumenSettings': 'Jäsenkokemus',
+  'lumen.admin.dest.mediaLibraries': 'Mediapalvelimen kirjastot',
+  'lumen.admin.dest.metadata': 'Metatietopalvelut',
+  'lumen.admin.dest.mylar': 'Mylar-palvelut',
+  'lumen.admin.dest.navidrome': 'Navidromen asetukset',
+  'lumen.admin.dest.network': 'Verkkoasetukset',
+  'lumen.admin.dest.notifications': 'Instanssin ilmoitukset',
+  'lumen.admin.dest.overrideRules': 'Pyyntöjen poikkeussäännöt',
+  'lumen.admin.dest.prowlarr': 'Prowlarrin asetukset',
+  'lumen.admin.dest.quotas': 'Pyyntöjen oletuskiintiöt',
+  'lumen.admin.dest.requestDefaults': 'Pyyntöjen oletusasetukset',
+  'lumen.admin.dest.defaultPermissions': 'Käyttäjien oletusoikeudet',
+  'lumen.admin.dest.defaultCategories': 'Käyttäjien oletuskategoriat',
+  'lumen.admin.dest.radarr': 'Radarr-palvelut',
+  'lumen.admin.dest.readerDelivery': 'Toimitus lukulaitteeseen',
+  'lumen.admin.dest.readmeabook': 'ReadMeABookin asetukset',
+  'lumen.admin.dest.setupGuide': 'Käyttöönotto-opas',
+  'lumen.admin.dest.shareRecognition': 'Jakaminen ja kuvantunnistus',
+  'lumen.admin.dest.softwareAcquisition': 'Ohjelmistojen hankinta',
+  'lumen.admin.dest.sonarr': 'Sonarr-palvelut',
+  'lumen.admin.dest.soulseek': 'Soulseekin asetukset',
+  'lumen.admin.dest.sportarr': 'Sportarr-palvelut',
+  'lumen.admin.dest.spotifyImport': 'Spotify-soittolistojen tuonti',
+  'lumen.admin.dest.steamImport': 'Steam-kirjaston tuonti',
+  'lumen.admin.dest.swipe': 'Pyyhkäisyasetukset',
+  'lumen.admin.dest.tunerr': 'Tunerrin asetukset',
+  'lumen.admin.dest.users': 'Käyttäjät',
+  'lumen.admin.dest.whisparr': 'Whisparr-palvelut',
+  'lumen.admin.group.booksAudiobooks': 'Äänikirjat ja kirjat',
+  'lumen.admin.group.music': 'Musiikki',
+  'lumen.admin.group.systemServices': 'Järjestelmäpalvelut',
+  'lumen.admin.group.tvMovies': 'TV-sarjat ja elokuvat',
+  'lumen.admin.noSettingsMatch': 'Hakua vastaavia asetuksia ei löytynyt.',
+  'lumen.admin.open': 'Avaa',
+  'lumen.admin.searchResults': 'Hakutulokset',
+  'lumen.admin.searchSettings': 'Hae asetuksista',
+  'lumen.admin.settingsTools': 'Asetukset ja työkalut',
+  'lumen.admin.title': 'Ylläpito',
+  'lumen.adminAbout.backToAccount': 'Ylläpito',
+  'lumen.adminAbout.developmentBuild':
+    'Palvelimella on käytössä kehitysversio.',
+  'lumen.adminAbout.discord': 'Discord',
+  'lumen.adminAbout.loadingServerInformation': 'Ladataan palvelintietoja…',
+  'lumen.adminAbout.releaseHistory.failure':
+    'Julkaisuhistoriaa ei voitu ladata.',
+  'lumen.adminAbout.releaseHistory.hide': 'Piilota julkaisut',
+  'lumen.adminAbout.releaseHistory.loading': 'Ladataan julkaisuja…',
+  'lumen.adminAbout.releaseHistory.loadingNotes': 'Ladataan julkaisutietoja…',
+  'lumen.adminAbout.releaseHistory.retry': 'Yritä uudelleen',
+  'lumen.adminAbout.releaseHistory.show': 'Näytä julkaisut',
+  'lumen.adminAbout.releaseHistory.title': 'Julkaisuhistoria',
+  'lumen.adminAbout.releaseNotes': 'Julkaisutiedot',
+  'lumen.adminAbout.serverInformation': 'palvelintiedot',
+  'lumen.adminAbout.serverInformationTitle': 'Palvelintiedot',
+  'lumen.adminAbout.supportAndReleases': 'Tuki ja julkaisut',
+  'lumen.adminAbout.unavailable': 'Ei saatavilla',
+  'lumen.adminAbout.updateAvailable': 'Päivitys saatavilla',
+  'lumen.adminAbout.versionCheckDisabled': 'Versiotarkistus ei ole käytössä',
+  'lumen.adminCaches.apiCaches': 'API-välimuistit',
+  'lumen.adminCaches.apiDescription':
+    'SeerrNG tallentaa ulkoisten API-rajapintojen vastauksia välimuistiin nopeuttaakseen toimintaa ja vähentääkseen toistuvia kutsuja.',
+  'lumen.adminCaches.avatars': 'Profiilikuvat',
+  'lumen.adminCaches.cacheFlushed': 'Tyhjennys onnistui: {name}.',
+  'lumen.adminCaches.confirmFlush': 'Tyhjennetäänkö välimuisti?',
+  'lumen.adminCaches.diskLocation': 'Levyvälimuistin sijainti',
+  'lumen.adminCaches.dnsFlushed': 'Tyhjennys onnistui: {name}.',
+  'lumen.adminCaches.dnsDescription':
+    'SeerrNG tallentaa DNS-kyselyiden tulokset välimuistiin, jotta palveluihin yhdistettäessä samoja kyselyitä ei tarvitse toistaa.',
+  'lumen.adminCaches.dnsStatsDescription':
+    'Tilastot kattavat kaikki DNS-välimuistin merkinnät.',
+  'lumen.adminCaches.dnsUnavailable':
+    'DNS-välimuistin tiedot eivät ole saatavilla.',
+  'lumen.adminCaches.flush': 'Tyhjennä',
+  'lumen.adminCaches.flushDnsEntry': 'Poista DNS-välimuistimerkintä',
+  'lumen.adminCaches.flushFailure': 'Välimuistia ei voitu tyhjentää.',
+  'lumen.adminCaches.imageCaches': 'Kuvavälimuistit',
+  'lumen.adminCaches.imageDescription':
+    'Välimuistissa olevat kuvat tallennetaan SeerrNG:n sovellustallennustilaan.',
+  'lumen.adminCaches.loading': 'Ladataan järjestelmän välimuisteja…',
+  'lumen.adminCaches.metric.size': 'Koko',
+  'lumen.adminCaches.metric.cacheMaxEntries': 'Merkintöjen enimmäismäärä',
+  'lumen.adminCaches.noApiCaches': 'Ei API-välimuisteja.',
+  'lumen.adminCaches.noDnsEntries': 'DNS-välimuistissa ei ole merkintöjä.',
+  'lumen.adminCaches.refresh': 'Päivitä',
+  'lumen.adminCaches.scheduledJobs': 'Ajastetut tehtävät',
+  'lumen.adminCaches.systemCaches': 'järjestelmän välimuistit',
+  'lumen.adminCaches.title': 'Järjestelmän välimuistit',
+  'lumen.adminCaches.tmdbImages': 'TMDB-kuvat',
+  'lumen.adminCategories.adultEnabledNote':
+    'Aikuisviihteen selaaminen edellyttää, että Whisparr v3 -palvelu on määritetty ja tilillä on käyttöoikeus. Rajoitetuilla tileillä aikuisviihdettä ei voi selata.',
+  'lumen.adminCategories.ageGateConfirmFailure':
+    'Palvelin ei vahvistanut ikäraja-asetusten tallennusta.',
+  'lumen.adminCategories.ageGateSaveFailure':
+    'Ikäraja-asetuksia ei voitu tallentaa.',
+  'lumen.adminCategories.ageGateSaved': 'Ikäraja-asetukset tallennettu.',
+  'lumen.adminCategories.backToAccount': 'Ylläpito',
+  'lumen.adminCategories.categoriesWhat': 'mediakategoriat',
+  'lumen.adminCategories.confirmFailure':
+    'Palvelin ei vahvistanut kategorioiden tallennusta.',
+  'lumen.adminCategories.defaultCategoriesSaved':
+    'Oletuskategoriat tallennettu.',
+  'lumen.adminCategories.defaultUserCategories': 'Käyttäjien oletuskategoriat',
+  'lumen.adminCategories.defaultsDescription':
+    'Nämä valinnat koskevat tilejä, jotka käyttävät oletusasetuksia. Koko palvelua koskevat kategoriarajoitukset ovat edelleen voimassa.',
+  'lumen.adminCategories.loading': 'Ladataan mediakategorioita…',
+  'lumen.adminCategories.saveAgeGate': 'Tallenna ikäraja-asetukset',
+  'lumen.adminCategories.saveCategories': 'Tallenna kategoriat',
+  'lumen.adminCategories.saveDefaultCategories': 'Tallenna oletuskategoriat',
+  'lumen.adminCategories.unavailable':
+    'Kategoria-asetukset eivät ole käytettävissä.',
+  'lumen.adminConnectionHosts.add': 'Lisää isäntä',
+  'lumen.adminConnectionHosts.backToAccount': 'Ylläpito',
+  'lumen.adminConnectionHosts.description':
+    'Tallenna isäntänimiä tai IP-osoitteita käytettäväksi palveluasetuksissa. Tallennetun osoitteen käyttäminen vaihtaa vain isäntänimen tai IP-osoitteen, ei protokollaa eikä porttia. Yhteyttä isäntään ei testata eikä muodosteta.',
+  'lumen.adminConnectionHosts.discard': 'Hylkää muutokset',
+  'lumen.adminConnectionHosts.duplicateName':
+    'Tallennetuilla isännillä on oltava eri nimet.',
+  'lumen.adminConnectionHosts.empty':
+    'Yhteysasetuksiin ei ole tallennettu isäntiä.',
+  'lumen.adminConnectionHosts.hostname': 'Isäntänimi',
+  'lumen.adminConnectionHosts.invalidAddress':
+    'Anna kelvollinen tallennettu isäntänimi tai IP-osoite.',
+  'lumen.adminConnectionHosts.invalidHost':
+    'Anna isännälle enintään 64 merkin pituinen nimi sekä isäntänimi tai IP-osoite ilman protokollaa tai porttia.',
+  'lumen.adminConnectionHosts.invalidPayload':
+    'Tallennettujen isäntien tiedot eivät kelpaa.',
+  'lumen.adminConnectionHosts.loadFailureTitle':
+    'Yhteysasetusten isäntiä ei voitu ladata',
+  'lumen.adminConnectionHosts.loading': 'Ladataan yhteysasetusten isäntiä…',
+  'lumen.adminConnectionHosts.maximumHosts':
+    'Voit tallentaa enintään 16 isäntää.',
+  'lumen.adminConnectionHosts.name': 'Nimi',
+  'lumen.adminConnectionHosts.portIncluded':
+    'Tallennetuissa isäntänimissä ei saa olla porttia.',
+  'lumen.adminConnectionHosts.remove': 'Poista palvelin',
+  'lumen.adminConnectionHosts.removeHost': 'Poista palvelin {index}',
+  'lumen.adminConnectionHosts.requiredFields':
+    'Jokaiselle tallennettavalle palvelimelle on annettava nimi ja palvelinnimi.',
+  'lumen.adminConnectionHosts.retry': 'Yritä uudelleen',
+  'lumen.adminConnectionHosts.save': 'Tallenna muutokset',
+  'lumen.adminConnectionHosts.saveFailure':
+    'Yhteyspalvelinten tallentaminen epäonnistui.',
+  'lumen.adminConnectionHosts.confirmFailure':
+    'Yhteyspalvelinten tallennusta ei voitu vahvistaa.',
+  'lumen.adminConnectionHosts.saved': 'Yhteyspalvelimet tallennettu.',
+  'lumen.adminConnectionHosts.sectionTitle': 'Tallennetut palvelimet',
+  'lumen.adminConnectionHosts.title': 'Yhteyspalvelimet',
+  'lumen.adminConnectionHosts.what': 'yhteyspalvelimet',
+  'lumen.adminDiscovery.back': 'Ylläpito',
+  'lumen.adminDiscovery.clear': 'Poista palvelun {provider} tunnistetiedot',
+  'lumen.adminDiscovery.configured': 'Määritetty',
+  'lumen.adminDiscovery.credentials': 'tutustumispalvelujen tunnistetiedot',
+  'lumen.adminDiscovery.field.apiKey': 'API-avain',
+  'lumen.adminDiscovery.field.clientId': 'Asiakastunnus',
+  'lumen.adminDiscovery.field.clientSecret': 'Asiakassalaisuus',
+  'lumen.adminDiscovery.forbidden':
+    'Sinulla ei ole oikeutta muuttaa integraatioiden tunnistetietoja.',
+  'lumen.adminDiscovery.help':
+    'Anna uudet tunnistetiedot tai poista palvelun tallennetut tunnistetiedot valitsemalla Poista. Ota muutokset käyttöön valitsemalla Tallenna.',
+  'lumen.adminDiscovery.loading':
+    'Ladataan tutustumispalvelujen tunnistetietoja…',
+  'lumen.adminDiscovery.provider.anilist': 'AniList',
+  'lumen.adminDiscovery.provider.mdblist': 'MDBList',
+  'lumen.adminDiscovery.provider.simkl': 'Simkl',
+  'lumen.adminDiscovery.provider.trakt': 'Trakt',
+  'lumen.adminDiscovery.save': 'Tallenna tutustumispalvelujen tunnistetiedot',
+  'lumen.adminDiscovery.confirmFailure':
+    'Tutustumispalvelujen tunnistetietojen tallennusta ei voitu vahvistaa. Yritä uudelleen.',
+  'lumen.adminDiscovery.saveFailure':
+    'Tutustumispalvelujen tunnistetietojen tallentaminen epäonnistui. Yritä uudelleen.',
+  'lumen.adminDiscovery.saved':
+    'Tutustumispalvelujen tunnistetiedot tallennettu.',
+  'lumen.adminDiscovery.saving': 'Tallennetaan…',
+  'lumen.adminDiscovery.title': 'Tutustumispalvelujen integraatiot',
+  'lumen.adminDiscovery.unconfigured': 'Ei määritetty',
+  'lumen.adminDownloadClients.addDownload': 'Lisää latausohjelma',
+  'lumen.adminDownloadClients.addTorrent': 'Lisää torrent-ohjelma',
+  'lumen.adminDownloadClients.addUsenet': 'Lisää Usenet-ohjelma',
+  'lumen.adminDownloadClients.apiKey': 'API-avain',
+  'lumen.adminDownloadClients.apiToken': 'API-tunniste',
+  'lumen.adminDownloadClients.clientType': 'Latausohjelman tyyppi',
+  'lumen.adminDownloadClients.discardChanges': 'Hylkää muutokset',
+  'lumen.adminDownloadClients.hostname': 'Palvelinnimi',
+  'lumen.adminDownloadClients.lastCheckFailed':
+    'Viimeisin tarkistus epäonnistui.',
+  'lumen.adminDownloadClients.lastCheckPassed': 'Viimeisin tarkistus onnistui.',
+  'lumen.adminDownloadClients.loadFailureTitle':
+    'Latausohjelmien asetuksia ei voitu ladata',
+  'lumen.adminDownloadClients.loading': 'Ladataan latausohjelmien asetuksia…',
+  'lumen.adminDownloadClients.name': 'Nimi',
+  'lumen.adminDownloadClients.newClient': 'Uusi latausohjelma',
+  'lumen.adminDownloadClients.noClients': 'Latausohjelmia ei ole määritetty.',
+  'lumen.adminDownloadClients.pageTitle': 'Latausohjelmien asetukset',
+  'lumen.adminDownloadClients.password': 'Salasana',
+  'lumen.adminDownloadClients.port': 'Portti',
+  'lumen.adminDownloadClients.profile.both': 'Usenet ja torrentit',
+  'lumen.adminDownloadClients.profile.torrent': 'Torrentit',
+  'lumen.adminDownloadClients.profile.usenet': 'Usenet',
+  'lumen.adminDownloadClients.readLiveProgress':
+    'Seuraa edistymistä reaaliajassa',
+  'lumen.adminDownloadClients.refreshInterval': 'Päivitysväli (sekunteina)',
+  'lumen.adminDownloadClients.removeClient': 'Poista latausohjelma',
+  'lumen.adminDownloadClients.removeSavedCredential':
+    'Poista tallennettu tunnistetieto',
+  'lumen.adminDownloadClients.saveChanges': 'Tallenna muutokset',
+  'lumen.adminDownloadClients.saveFailure':
+    'Latausohjelmien asetuksia ei voitu päivittää.',
+  'lumen.adminDownloadClients.confirmFailure':
+    'Tallennettuja latausohjelmien asetuksia ei voitu vahvistaa.',
+  'lumen.adminDownloadClients.savedCredential': 'Tallennettu tunnistetieto',
+  'lumen.adminDownloadClients.sectionTitle':
+    'Latausten reaaliaikainen edistyminen',
+  'lumen.adminDownloadClients.settingsSaved':
+    'Latausohjelmien asetukset tallennettu.',
+  'lumen.adminDownloadClients.setupProfile': 'Latausten määritysprofiili',
+  'lumen.adminDownloadClients.testClient': 'Testaa yhteys',
+  'lumen.adminDownloadClients.testConnected':
+    'Yhdistetty latausohjelmaan {client}.',
+  'lumen.adminDownloadClients.testConnectedVersion':
+    'Yhdistetty latausohjelmaan {client} ({version}).',
+  'lumen.adminDownloadClients.urlBase': 'URL-osoitteen etuliite',
+  'lumen.adminDownloadClients.useHttps': 'Käytä HTTPS:ää',
+  'lumen.adminDownloadClients.username': 'Käyttäjänimi',
+  'lumen.adminGeneral.apiKey.confirmBody':
+    'Nykyinen avain lakkaa toimimasta heti. Päivitä kaikki sitä käyttävät integraatiot.',
+  'lumen.adminGeneral.apiKey.confirmFailure':
+    'Uutta API-avainta ei voitu vahvistaa.',
+  'lumen.adminGeneral.apiKey.confirmTitle':
+    'Luodaanko sovellukselle uusi API-avain?',
+  'lumen.adminGeneral.apiKey.copied': 'Sovelluksen API-avain kopioitu.',
+  'lumen.adminGeneral.apiKey.copy': 'Kopioi avain',
+  'lumen.adminGeneral.apiKey.copyFallback':
+    'Näytä avain, jotta voit kopioida sen itse.',
+  'lumen.adminGeneral.apiKey.hide': 'Piilota avain',
+  'lumen.adminGeneral.apiKey.keepCurrent': 'Säilytä nykyinen avain',
+  'lumen.adminGeneral.apiKey.label': 'API-avain',
+  'lumen.adminGeneral.apiKey.regenerate': 'Luo uusi avain',
+  'lumen.adminGeneral.apiKey.regenerateFailure':
+    'API-avaimen uusiminen epäonnistui.',
+  'lumen.adminGeneral.apiKey.regenerated': 'Sovelluksen API-avain uusittiin.',
+  'lumen.adminGeneral.apiKey.reveal': 'Näytä avain',
+  'lumen.adminGeneral.apiKey.title': 'Sovelluksen API-avain',
+  'lumen.adminGeneral.application': 'Sovellus',
+  'lumen.adminGeneral.applicationSettings': 'sovelluksen asetukset',
+  'lumen.adminGeneral.applicationUrlHelp':
+    'Julkinen osoite, jota käytetään SeerrNG:n lähettämissä linkeissä.',
+  'lumen.adminGeneral.availabilityDistinguish': 'Merkitse jaettu saatavuus',
+  'lumen.adminGeneral.availabilityHide': 'Piilota jaettu saatavuus',
+  'lumen.adminGeneral.availabilityShow': 'Näytä saatavuus kaikille',
+  'lumen.adminGeneral.backToAccount': 'Ylläpito',
+  'lumen.adminGeneral.bundledLumen': 'Sisäänrakennettu Lumen',
+  'lumen.adminGeneral.companionUrl': 'Lumen Companionin URL-osoite',
+  'lumen.adminGeneral.confirmFailure':
+    'Sovelluksen asetusten tallennusta ei voitu vahvistaa.',
+  'lumen.adminGeneral.defaultInterface': 'Oletuskäyttöliittymä',
+  'lumen.adminGeneral.downloadMappings.confirmFailure':
+    'Polkumääritysten tallennusta ei voitu vahvistaa.',
+  'lumen.adminGeneral.downloadMappings.field': 'Kirjastopolkujen määritykset',
+  'lumen.adminGeneral.downloadMappings.help':
+    'Syötä JSON-taulukko. Jokainen määritys sisältää kentät serviceType, remoteRoot ja localRoot sekä valinnaisen serviceId-kentän. Rajaa kirjastojen juurihakemistot tarkasti: SeerrNG tarjoaa vain tiedostoja, joiden todellinen polku on määritetyn juurihakemiston sisällä.',
+  'lumen.adminGeneral.downloadMappings.jsonError':
+    'Syötä JSON-taulukko, jossa on enintään 100 polkumääritystä.',
+  'lumen.adminGeneral.downloadMappings.saveButton':
+    'Tallenna kirjastopolkujen määritykset',
+  'lumen.adminGeneral.downloadMappings.saveFailure':
+    'Kirjastopolkujen määritysten tallentaminen epäonnistui.',
+  'lumen.adminGeneral.downloadMappings.saved':
+    'Kirjastopolkujen määritykset tallennettiin.',
+  'lumen.adminGeneral.downloadMappings.title': 'Kopioiden lataaminen',
+  'lumen.adminGeneral.field.applicationTitle': 'Sovelluksen nimi',
+  'lumen.adminGeneral.field.applicationUrl': 'Sovelluksen URL-osoite',
+  'lumen.adminGeneral.field.youtubeUrl': 'YouTube-trailerin URL-osoite',
+  'lumen.adminGeneral.fullSeerr': 'Täysi SeerrNG',
+  'lumen.adminGeneral.help.cacheImages':
+    'Välitä tuetut kuvat SeerrNG-palvelimen kautta ja tallenna ne sen välimuistiin.',
+  'lumen.adminGeneral.help.enforceDefaultFrontend':
+    'Käytä tämän asennuksen oletuskäyttöliittymää, vaikka selaimeen olisi tallennettu toinen valinta.',
+  'lumen.adminGeneral.help.jellyfinQuickConnectOnly':
+    'Käytä Jellyfiniin kirjautumiseen Quick Connectia ja poista käytöstä Jellyfinin salasana- ja lisäosakirjautuminen.',
+  'lumen.adminGeneral.help.localLogin':
+    'Salli kirjautuminen SeerrNG:n sähköpostiosoitteella ja salasanalla.',
+  'lumen.adminGeneral.help.lockLumenForNonAdmins':
+    'Ohjaa kirjautumattomat kävijät ja käyttäjät, joilla ei ole ylläpito-oikeuksia, perinteisiltä SeerrNG-sivuilta sisäänrakennettuun Lumeniin ja piilota SeerrNG-linkit kirjautumissivulta.',
+  'lumen.adminGeneral.help.mediaServerLogin':
+    'Salli kirjautuminen käyttäjän linkitetyllä mediapalvelintilillä.',
+  'lumen.adminGeneral.help.newPlexLogin':
+    'Salli ehdot täyttävien mediapalvelimen käyttäjien kirjautua ilman, että heidän tilinsä tuodaan ensin.',
+  'lumen.adminGeneral.help.versionCheck':
+    'Tarkista automaattisesti GitHubista, onko uusia versioita saatavilla.',
+  'lumen.adminGeneral.keepSignIn':
+    'Pidä vähintään yksi kirjautumistapa käytössä.',
+  'lumen.adminGeneral.loadFailure':
+    'Sovelluksen asetusten lataaminen epäonnistui.',
+  'lumen.adminGeneral.loading': 'Ladataan sovelluksen asetuksia…',
+  'lumen.adminGeneral.mediaCategories': 'Mediakategoriat',
+  'lumen.adminGeneral.mediaServerPasswordNeeded':
+    'Mediapalvelimen kautta kirjautuvat käyttäjät tarvitsevat kirjautumiseen SeerrNG-salasanan.',
+  'lumen.adminGeneral.otherAvailability': 'Muiden käyttäjien saatavuustiedot',
+  'lumen.adminGeneral.otherAvailabilityHelp':
+    'Valitse, miten saatavuus näytetään käyttäjälle, jolla ei ole kyseisestä kopiosta hyväksyttyä tai toteutettua pyyntöä.',
+  'lumen.adminGeneral.permissions.adminWarning':
+    'Tämä oletusasetus antaa täydet ylläpitäjän oikeudet.',
+  'lumen.adminGeneral.permissions.confirmBody':
+    'Nämä oikeudet annetaan uusille tileille, jotka käyttävät palvelimen oletusasetuksia.',
+  'lumen.adminGeneral.permissions.confirmFailure':
+    'Tallennettuja oletusoikeuksia ei voitu vahvistaa.',
+  'lumen.adminGeneral.permissions.confirmTitle':
+    'Tallennetaanko oletusoikeudet?',
+  'lumen.adminGeneral.permissions.edit': 'Muokkaa oletusoikeuksia',
+  'lumen.adminGeneral.permissions.goBack': 'Takaisin',
+  'lumen.adminGeneral.permissions.group': 'Oletusoikeudet',
+  'lumen.adminGeneral.permissions.help':
+    'SeerrNG antaa nämä oikeudet uusille tileille, jotka käyttävät palvelimen oletusasetuksia.',
+  'lumen.adminGeneral.permissions.save': 'Tallenna oletusoikeudet',
+  'lumen.adminGeneral.permissions.saveFailure':
+    'Oletusoikeuksia ei voitu tallentaa.',
+  'lumen.adminGeneral.permissions.saved': 'Oletusoikeudet tallennettu.',
+  'lumen.adminGeneral.permissions.title': 'Käyttäjien oletusoikeudet',
+  'lumen.adminGeneral.quotas.categoriesLink': 'Käyttäjien oletuskategoriat',
+  'lumen.adminGeneral.quotas.category.adult': 'Aikuisviihde',
+  'lumen.adminGeneral.quotas.category.book': 'Kirjat',
+  'lumen.adminGeneral.quotas.category.comic': 'Sarjakuvat',
+  'lumen.adminGeneral.quotas.category.magazine': 'Aikakauslehdet',
+  'lumen.adminGeneral.quotas.category.movie': 'Elokuvat',
+  'lumen.adminGeneral.quotas.category.music': 'Musiikki',
+  'lumen.adminGeneral.quotas.category.software': 'Ohjelmistot',
+  'lumen.adminGeneral.quotas.category.tv': 'Sarjat',
+  'lumen.adminGeneral.quotas.categoryLabel': 'Kiintiön mediatyyppi',
+  'lumen.adminGeneral.quotas.confirmFailure':
+    'Tallennettua oletuskiintiötä ei voitu vahvistaa.',
+  'lumen.adminGeneral.quotas.help':
+    'Oletuskiintiöitä käytetään tileillä, joille ei ole asetettu omaa kiintiötä. Pyyntöraja 0 sallii rajattomasti pyyntöjä. Jos pyyntöraja on suurempi kuin 0 ja kiintiöpäiviä on 0, kaikki pyynnöt lasketaan mukaan ajankohdasta riippumatta.',
+  'lumen.adminGeneral.quotas.permissionsLink': 'Käyttäjien oletusoikeudet',
+  'lumen.adminGeneral.quotas.quotaDays': 'Kiintiöpäivät',
+  'lumen.adminGeneral.quotas.quotaLimit': 'Pyyntöraja',
+  'lumen.adminGeneral.quotas.save': 'Tallenna oletuskiintiö',
+  'lumen.adminGeneral.quotas.saveFailure':
+    'Oletuskiintiötä ei voitu tallentaa.',
+  'lumen.adminGeneral.quotas.saved': 'Pyyntöjen oletuskiintiö tallennettu.',
+  'lumen.adminGeneral.quotas.title': 'Pyyntöjen oletuskiintiöt',
+  'lumen.adminGeneral.requestDefaults.title': 'Pyyntöjen oletusasetukset',
+  'lumen.adminGeneral.requestSettings.confirmFailure':
+    'Tallennettuja pyyntöasetuksia ei voitu vahvistaa.',
+  'lumen.adminGeneral.requestSettings.enableSpecialEpisodes':
+    'Salli erikoisjaksojen pyytäminen',
+  'lumen.adminGeneral.requestSettings.enableSpecialEpisodesHelp':
+    'Näytä erikoisjaksot, kun käyttäjät valitsevat pyydettäviä kausia.',
+  'lumen.adminGeneral.requestSettings.loading':
+    'Ladataan palvelimen pyyntöasetuksia…',
+  'lumen.adminGeneral.requestSettings.partialRequestsEnabled':
+    'Salli yksittäisten kausien pyytäminen',
+  'lumen.adminGeneral.requestSettings.partialRequestsEnabledHelp':
+    'Käyttäjät voivat pyytää sarjan yksittäisiä kausia.',
+  'lumen.adminGeneral.requestSettings.saveButton':
+    'Tallenna instanssin pyyntöasetukset',
+  'lumen.adminGeneral.requestSettings.saveFailure':
+    'Instanssin pyyntöasetuksia ei voitu tallentaa. Yritä uudelleen.',
+  'lumen.adminGeneral.requestSettings.saved':
+    'Instanssin pyyntöasetukset tallennettu.',
+  'lumen.adminGeneral.requestSettings.what': 'pyyntöasetukset',
+  'lumen.adminGeneral.requestSettings.title': 'Instanssin pyyntöasetukset',
+  'lumen.adminGeneral.requestSettings.trackEpisodeAvailability':
+    'Seuraa yksittäisten jaksojen saatavuutta',
+  'lumen.adminGeneral.requestSettings.trackEpisodeAvailabilityHelp':
+    'Kirjaa jaksotiedostot Sonarrin, Plexin, Jellyfinin ja Embyn skannausten aikana. Saatavuuden seuranta Sonarrissa edellyttää TheTVDB:tä. Varmista, että kunkin sarjakirjaston jaksonumerointi vastaa sen metatietopalvelun numerointia.',
+  'lumen.adminGeneral.saveButton': 'Tallenna sovelluksen asetukset',
+  'lumen.adminGeneral.saveFailure': 'Sovelluksen asetuksia ei voitu tallentaa.',
+  'lumen.adminGeneral.saved': 'Sovelluksen asetukset tallennettu.',
+  'lumen.adminGeneral.spotify.clientIdHelp':
+    'Luo sovellus Spotify Developer Dashboardissa ja kopioi sen asiakastunnus.',
+  'lumen.adminGeneral.spotify.clientSecretHelp':
+    'Spotifyn asiakassalaisuus tallennetaan SeerrNG:hen, eikä sitä näytetä kokonaisuudessaan tallennuksen jälkeen.',
+  'lumen.adminGeneral.spotify.confirmFailure':
+    'Tallennettuja Spotify-tunnistetietoja ei voitu vahvistaa.',
+  'lumen.adminGeneral.spotify.removeSecret':
+    'Poista tallennettu Spotifyn asiakassalaisuus',
+  'lumen.adminGeneral.spotify.saveButton': 'Tallenna Spotify-tunnistetiedot',
+  'lumen.adminGeneral.spotify.saveFailure':
+    'Spotify-tunnistetietoja ei voitu tallentaa.',
+  'lumen.adminGeneral.spotify.saved': 'Spotify-tunnistetiedot tallennettu.',
+  'lumen.adminGeneral.spotify.secretSaved':
+    'Asiakassalaisuus on tallennettu. Jätä kenttä tyhjäksi, jos haluat säilyttää sen.',
+  'lumen.adminGeneral.spotify.title': 'Spotify-soittolistojen tuonti',
+  'lumen.adminGeneral.standaloneLumen': 'Itsenäinen Lumen',
+  'lumen.adminGeneral.switch.cacheImages': 'Tallenna kuvat välimuistiin',
+  'lumen.adminGeneral.switch.enforceDefaultFrontend':
+    'Pakota oletuskäyttöliittymän käyttö',
+  'lumen.adminGeneral.switch.jellyfinQuickConnectOnly':
+    'Vaadi Jellyfin Quick Connect',
+  'lumen.adminGeneral.switch.localLogin': 'Paikallinen kirjautuminen',
+  'lumen.adminGeneral.switch.lockLumenForNonAdmins':
+    'Rajoita muiden kuin ylläpitäjien käyttö Lumeniin',
+  'lumen.adminGeneral.switch.mediaServerLogin':
+    'Kirjautuminen mediapalvelimen kautta',
+  'lumen.adminGeneral.switch.newPlexLogin':
+    'Salli uudet mediapalvelimen käyttäjät',
+  'lumen.adminGeneral.switch.versionCheck': 'Version tarkistus',
+  'lumen.adminGeneral.title': 'Yleiset asetukset',
+  'lumen.adminGeneral.youtubeUrlHelp':
+    'Valinnainen URL-etuliite itse ylläpidetylle YouTube-soittimelle. SeerrNG lisää videotunnuksen sen perään.',
+  'lumen.adminJobs.backToAccount': 'Ylläpito',
+  'lumen.adminJobs.cancelEditing': 'Peru muokkaus',
+  'lumen.adminJobs.cancellationUnavailable': 'Peruutus ei ole mahdollinen',
+  'lumen.adminJobs.cronSchedule': 'Cron-ajastus',
+  'lumen.adminJobs.disableSchedule': 'Poista ajastus käytöstä',
+  'lumen.adminJobs.editSchedule': 'Muokkaa ajastusta',
+  'lumen.adminJobs.empty': 'Ei ajastettuja tehtäviä.',
+  'lumen.adminJobs.enableSchedule': 'Ota ajastus käyttöön',
+  'lumen.adminJobs.frequency.atSeconds': 'Joka minuutin 0. ja 45. sekunnilla',
+  'lumen.adminJobs.frequency.custom': 'Mukautettu ajastus',
+  'lumen.adminJobs.frequency.daily': 'Päivittäin klo 01.00',
+  'lumen.adminJobs.frequency.days.few': 'Kuukauden joka {count}. päivä',
+  'lumen.adminJobs.frequency.days.many': 'Kuukauden joka {count}. päivä',
+  'lumen.adminJobs.frequency.days.one': 'Kuukauden joka {count}. päivä',
+  'lumen.adminJobs.frequency.days.other': 'Kuukauden joka {count}. päivä',
+  'lumen.adminJobs.frequency.days.two': 'Kuukauden joka {count}. päivä',
+  'lumen.adminJobs.frequency.hours.few': '{count} tunnin välein',
+  'lumen.adminJobs.frequency.hours.many': '{count} tunnin välein',
+  'lumen.adminJobs.frequency.hours.one': '{count} tunnin välein',
+  'lumen.adminJobs.frequency.hours.other': '{count} tunnin välein',
+  'lumen.adminJobs.frequency.hours.two': '{count} tunnin välein',
+  'lumen.adminJobs.frequency.label': 'Toistuvuus',
+  'lumen.adminJobs.frequency.minutes.few': '{count} minuutin välein',
+  'lumen.adminJobs.frequency.minutes.many': '{count} minuutin välein',
+  'lumen.adminJobs.frequency.minutes.one': '{count} minuutin välein',
+  'lumen.adminJobs.frequency.minutes.other': '{count} minuutin välein',
+  'lumen.adminJobs.frequency.minutes.two': '{count} minuutin välein',
+  'lumen.adminJobs.frequency.seconds.few': '{count} sekunnin välein',
+  'lumen.adminJobs.frequency.seconds.many': '{count} sekunnin välein',
+  'lumen.adminJobs.frequency.seconds.one': '{count} sekunnin välein',
+  'lumen.adminJobs.frequency.seconds.other': '{count} sekunnin välein',
+  'lumen.adminJobs.frequency.seconds.two': '{count} sekunnin välein',
+  'lumen.adminJobs.confirmFailure':
+    'Tallennettua ajastusta ei voitu vahvistaa. Yritä uudelleen.',
+  'lumen.adminJobs.goBack': 'Takaisin',
+  'lumen.adminJobs.idle': 'Odottaa',
+  'lumen.adminJobs.loading': 'Ladataan ajastettuja tehtäviä…',
+  'lumen.adminJobs.nextRun': 'Seuraava suoritus: {date}',
+  'lumen.adminJobs.refresh': 'Päivitä',
+  'lumen.adminJobs.running': 'Käynnissä',
+  'lumen.adminJobs.saveSchedule': 'Tallenna ajastus',
+  'lumen.adminJobs.scheduledJobs': 'ajastetut tehtävät',
+  'lumen.adminJobs.scheduleSaved': 'Ajastus tallennettu.',
+  'lumen.adminJobs.systemCaches': 'Järjestelmän välimuistit',
+  'lumen.adminJobs.title': 'Ajastetut tehtävät',
+  'lumen.adminJobs.updateFailure': 'Tehtävää ei voitu päivittää.',
+  'lumen.adminLogs.backToAccount': 'Ylläpito',
+  'lumen.adminLogs.copyFailure': 'Lokimerkintää ei voitu kopioida.',
+  'lumen.adminLogs.level.debug': 'Virheenkorjaustaso ja sitä vakavammat',
+  'lumen.adminLogs.level.error': 'Vain virheet',
+  'lumen.adminLogs.level.info': 'Tietotaso ja sitä vakavammat',
+  'lumen.adminLogs.level.warn': 'Varoitukset ja virheet',
+  'lumen.adminLogs.liveRefresh': 'Reaaliaikainen päivitys',
+  'lumen.adminLogs.loading': 'Ladataan järjestelmälokeja…',
+  'lumen.adminLogs.logLocation':
+    'Voit tarkastella näitä lokeja myös suoraan stdout-tulosteesta tai lokitiedostosta:',
+  'lumen.adminLogs.nextPage': 'Seuraava sivu',
+  'lumen.adminLogs.noResults':
+    'Suodattimia vastaavia lokimerkintöjä ei löytynyt.',
+  'lumen.adminLogs.showAll': 'Näytä kaikki lokit',
+  'lumen.adminLogs.page': 'Sivu {page}',
+  'lumen.adminLogs.pageSize': 'Sivun koko',
+  'lumen.adminLogs.previousPage': 'Edellinen sivu',
+  'lumen.adminLogs.refresh': 'Päivitä',
+  'lumen.adminLogs.search': 'Hae',
+  'lumen.adminLogs.systemLogs': 'järjestelmälokit',
+  'lumen.adminLogs.title': 'Järjestelmälokit',
+  'lumen.adminMediaLibraries.administration': 'Ylläpito',
+  'lumen.adminMediaLibraries.audiobooks': 'Äänikirjat',
+  'lumen.adminMediaLibraries.automatic': 'Automaattinen',
+  'lumen.adminMediaLibraries.cancelScan': 'Peruuta tarkistus',
+  'lumen.adminMediaLibraries.configureServer':
+    'Määritä mediapalvelin, jotta voit hallita sen kirjastoja.',
+  'lumen.adminMediaLibraries.disableAll': 'Poista kaikki käytöstä',
+  'lumen.adminMediaLibraries.enableAll': 'Ota kaikki käyttöön',
+  'lumen.adminMediaLibraries.enableLibrary': 'Ota käyttöön: {name}',
+  'lumen.adminMediaLibraries.enabled': 'Käytössä',
+  'lumen.adminMediaLibraries.episodeOrder': 'Jaksojärjestys',
+  'lumen.adminMediaLibraries.episodeOrderFor': 'Jaksojärjestys: {name}',
+  'lumen.adminMediaLibraries.fullScan': 'Kirjaston täydellinen tarkistus',
+  'lumen.adminMediaLibraries.libraries': 'mediapalvelimen kirjastot',
+  'lumen.adminMediaLibraries.libraryType': 'Kirjaston tyyppi',
+  'lumen.adminMediaLibraries.libraryTypeFor': 'Kirjaston tyyppi: {name}',
+  'lumen.adminMediaLibraries.loadLibrariesFailure':
+    'Mediapalvelimen kirjastoja ei voitu ladata',
+  'lumen.adminMediaLibraries.loadSettingsFailure':
+    'Mediapalvelimen asetuksia ei voitu ladata',
+  'lumen.adminMediaLibraries.loadingLibraries': 'Ladataan kirjastoja…',
+  'lumen.adminMediaLibraries.loadingServer': 'Ladataan mediapalvelinta…',
+  'lumen.adminMediaLibraries.noLibraries':
+    'Kirjastoja ei löytynyt. Päivitä kirjastoluettelo, kun olet määrittänyt palvelimen.',
+  'lumen.adminMediaLibraries.noScan': 'Tarkistusta ei ole käynnissä.',
+  'lumen.adminMediaLibraries.pageTitle': 'Mediapalvelimen kirjastot',
+  'lumen.adminMediaLibraries.providerLibraries': '{provider} – kirjastot',
+  'lumen.adminMediaLibraries.refreshLibraries': 'Päivitä kirjastot',
+  'lumen.adminMediaLibraries.scanCancelRequested':
+    'Tarkistuksen peruutuspyyntö lähetetty.',
+  'lumen.adminMediaLibraries.scanStartRequested':
+    'Tarkistuksen käynnistyspyyntö lähetetty.',
+  'lumen.adminMediaLibraries.scanStatus': 'skannauksen tila',
+  'lumen.adminMediaLibraries.scanStatusFailure':
+    'Skannauksen tilaa ei voitu ladata',
+  'lumen.adminMediaLibraries.scanning':
+    'Skannataan{library} · {progress}/{total}',
+  'lumen.adminMediaLibraries.settings': 'mediapalvelimen asetukset',
+  'lumen.adminMediaLibraries.settingsUpdated':
+    'Kirjaston asetukset päivitettiin.',
+  'lumen.adminMediaLibraries.confirmFailure':
+    'Mediakirjaston asetusten tallennusta ei voitu vahvistaa. Säilytä nykyinen tila ja yritä uudelleen.',
+  'lumen.adminMediaLibraries.startScan': 'Käynnistä täysi skannaus',
+  'lumen.adminMediaLibraries.tautulliLoadFailure':
+    'Tautullin asetuksia ei voitu ladata',
+  'lumen.adminMediaLibraries.tautulliSettings': 'Tautullin asetukset',
+  'lumen.adminMediaLibraries.type.book': 'Kirjat',
+  'lumen.adminMediaLibraries.type.movie': 'Elokuvat',
+  'lumen.adminMediaLibraries.type.music': 'Musiikki',
+  'lumen.adminMediaLibraries.type.show': 'Sarjat',
+  'lumen.adminMediaLibraries.typeUpdated': 'Kirjaston tyyppi päivitettiin.',
+  'lumen.adminNetwork.ackRequired':
+    'Vahvista ymmärtäväsi, että HTTP-kirjautumisistuntoja voidaan kaapata, ennen kuin sallit kirjautumisen HTTP-yhteydellä.',
+  'lumen.adminNetwork.clearProxyPassword':
+    'Poista välityspalvelimen tallennettu salasana',
+  'lumen.adminNetwork.confirmFailure':
+    'Verkkoasetusten tallennusta ei voitu vahvistaa.',
+  'lumen.adminNetwork.currentIpRequired':
+    'Lisää nykyinen IP-osoitteesi sallittuihin verkkoihin, ennen kuin otat rajoituksen käyttöön tai muutat sitä.',
+  'lumen.adminNetwork.differentHttpsPort':
+    'HTTPS- ja HTTP-porttien on oltava eri portteja.',
+  'lumen.adminNetwork.loadFailure': 'Verkkoasetuksia ei voitu ladata',
+  'lumen.adminNetwork.loadTransportFailure': 'Yhteyden tilaa ei voitu ladata',
+  'lumen.adminNetwork.loading': 'Ladataan verkkoasetuksia…',
+  'lumen.adminNetwork.outboundProxy': 'Lähtevän liikenteen välityspalvelin',
+  'lumen.adminNetwork.passwordHelp':
+    'Jätä kenttä tyhjäksi, jos haluat säilyttää tallennetun salasanan.',
+  'lumen.adminNetwork.proxyRequired':
+    'Anna välityspalvelimen isäntänimi ja portti ennen sen käyttöönottoa.',
+  'lumen.adminNetwork.retry': 'Yritä uudelleen',
+  'lumen.adminNetwork.save': 'Tallenna verkkoasetukset',
+  'lumen.adminNetwork.saved':
+    'Verkkoasetukset tallennettiin. Ota palvelimen käynnistykseen vaikuttavat muutokset käyttöön käynnistämällä SeerrNG uudelleen.',
+  'lumen.adminNetwork.tlsUnavailable':
+    'Yhteysasetuksia voi muuttaa vasta, kun ajonaikaiset asetukset on ladattu.',
+  'lumen.adminNetwork.whatNetwork': 'verkkoasetukset',
+  'lumen.adminNetwork.whatTransport': 'yhteyden tila',
+  'lumen.adminNotifications.allChannels': 'Kaikki kanavat',
+  'lumen.adminNotifications.authentication': 'Todennus',
+  'lumen.adminNotifications.backToAccount': 'Ylläpito',
+  'lumen.adminNotifications.channelCredentialsRequired':
+    'Määritä kanavan tunnistetiedot ja kohde, ennen kuin otat ilmoitukset käyttöön tai testaat niitä.',
+  'lumen.adminNotifications.channels': 'Ilmoituskanavat',
+  'lumen.adminNotifications.clearField': 'Tyhjennä kenttä {field}',
+  'lumen.adminNotifications.credentialSaved':
+    'Tunnistetieto on tallennettu. Anna uusi arvo tai poista tallennettu arvo.',
+  'lumen.adminNotifications.headerName': 'Otsakkeen {number} nimi',
+  'lumen.adminNotifications.headerValue': 'Otsakkeen {number} arvo',
+  'lumen.adminNotifications.loadChannelFailure':
+    '{channel}-kanavan asetuksia ei voitu ladata.',
+  'lumen.adminNotifications.loadPushoverSoundsFailure':
+    'Pushoverin ääniä ei voitu ladata.',
+  'lumen.adminNotifications.none': 'Ei mitään',
+  'lumen.adminNotifications.notificationEvents': 'Ilmoitustapahtumat',
+  'lumen.adminNotifications.notificationLocale': 'Ilmoitusten kieli',
+  'lumen.adminNotifications.retry': 'Yritä uudelleen',
+  'lumen.adminNotifications.saveChannel': 'Tallenna {channel}',
+  'lumen.adminNotifications.savedValue': 'Tallennettu arvo',
+  'lumen.adminNotifications.confirmFailure':
+    'Tallennettuja ilmoitusasetuksia ei voitu vahvistaa. Yritä uudelleen.',
+  'lumen.adminNotifications.sendTest': 'Lähetä testi-ilmoitus: {channel}',
+  'lumen.adminNotifications.testDeliveryWebPush':
+    'Testi-ilmoitus edellyttää selainta, jossa tilisi Web Push -ilmoitukset on otettu käyttöön.',
+  'lumen.adminNotifications.title': 'Palvelimen ilmoitukset',
+  'lumen.adminNotifications.unknownChannel': 'Tuntematon ilmoituskanava.',
+  'lumen.adminNotifications.validJson': 'Syötä kelvollista JSON-dataa.',
+  'lumen.adminProwlarr.assignedCount': '{category} · liitetty: {count}',
+  'lumen.adminProwlarr.availableCategories':
+    'Käytettävissä olevat Prowlarr-kategoriat',
+  'lumen.adminProwlarr.backToYou': 'Ylläpito',
+  'lumen.adminProwlarr.categoryIdsLabel': 'Kategorian {category} tunnisteet',
+  'lumen.adminProwlarr.connectionHeading': 'Yhteys',
+  'lumen.adminProwlarr.connectionTested': 'Prowlarr-yhteys testattu.',
+  'lumen.adminProwlarr.coverageSummary':
+    'Haku on käytettävissä {enabled}/{total} indeksointipalvelussa.',
+  'lumen.adminProwlarr.disabled': 'Poissa käytöstä',
+  'lumen.adminProwlarr.indexer': 'Indeksointipalvelu {id}',
+  'lumen.adminProwlarr.indexerCount': '{count} indeksointipalvelua',
+  'lumen.adminProwlarr.invalidSettings':
+    'Tarkista portti, hakurajat, kategoriatunnisteet ja indeksointipalvelujen liitokset.',
+  'lumen.adminProwlarr.loadingIndexers': 'Ladataan indeksointipalveluja…',
+  'lumen.adminProwlarr.loadingSettings': 'Ladataan Prowlarrin asetuksia…',
+  'lumen.adminProwlarr.savedApiKeyPlaceholder': 'Tallennettu avain',
+  'lumen.adminProwlarr.searchEnabled': 'Haku käytössä',
+  'lumen.adminProwlarr.searchLimitLabel': 'Hakuraja: {indexer}',
+  'lumen.adminProwlarr.searchUnavailable': 'Haku ei ole käytettävissä',
+  'lumen.adminProwlarr.version': 'Versio {version}.',
+  'lumen.adminReaderDelivery.connected':
+    'Yhteys muodostettu: {provider}. Löydettyjä kirjahyllyjä: {count}.',
+  'lumen.adminReaderDelivery.discardChanges': 'Hylkää muutokset',
+  'lumen.adminReaderDelivery.field.password': 'Salasana ({provider})',
+  'lumen.adminReaderDelivery.bookorbitApiKey': 'BookOrbitin API-avain',
+  'lumen.adminReaderDelivery.clearBookorbitApiKey':
+    'Poista BookOrbitin API-avain',
+  'lumen.adminReaderDelivery.field.url': 'URL-osoite ({provider})',
+  'lumen.adminReaderDelivery.field.username': 'Käyttäjätunnus ({provider})',
+  'lumen.adminReaderDelivery.items': 'Nimikkeet',
+  'lumen.adminReaderDelivery.keepShelf': 'Säilytä',
+  'lumen.adminReaderDelivery.koboCollection': 'Kobo-kokoelma',
+  'lumen.adminReaderDelivery.koboShelf': 'Kobo-hylly',
+  'lumen.adminReaderDelivery.koboStatus.disabled': 'Ei käytössä',
+  'lumen.adminReaderDelivery.koboStatus.error': 'Vaatii huomiota',
+  'lumen.adminReaderDelivery.koboStatus.pending': 'Päivitetään',
+  'lumen.adminReaderDelivery.koboStatus.ready': 'Valmis',
+  'lumen.adminReaderDelivery.komgaReader': 'Komga-sarjakuvalukija',
+  'lumen.adminReaderDelivery.loadSettingsFailure':
+    'Lukusovelluksen asetuksia ei voitu ladata',
+  'lumen.adminReaderDelivery.loadShelvesFailure':
+    'Hallittuja lukuhyllyjä ei voitu ladata',
+  'lumen.adminReaderDelivery.loadingSettings':
+    'Ladataan lukusovelluksen asetuksia…',
+  'lumen.adminReaderDelivery.loadingShelves': 'Ladataan hyllyjä…',
+  'lumen.adminReaderDelivery.managedShelves': 'Hallitut lukuhyllyt',
+  'lumen.adminReaderDelivery.noShelves': 'Ei hallittuja lukuhyllyjä.',
+  'lumen.adminReaderDelivery.opdsCatalog': '{provider}: OPDS-luettelo',
+  'lumen.adminReaderDelivery.pageTitle': 'Sisällön toimitus lukusovelluksiin',
+  'lumen.adminReaderDelivery.preferences': 'Toimitusasetukset',
+  'lumen.adminReaderDelivery.preferredApp': 'Ensisijainen lukusovellus',
+  'lumen.adminReaderDelivery.previewMatches': 'Esikatsele osumia',
+  'lumen.adminReaderDelivery.private': 'Yksityinen',
+  'lumen.adminReaderDelivery.removeSavedCredentials':
+    'Poista tallennetut kirjautumistiedot ({provider})',
+  'lumen.adminReaderDelivery.removeShelf': 'Poista hylly',
+  'lumen.adminReaderDelivery.removeShelfConfirmFailure':
+    'Hallitun lukuhyllyn poistamista ei voitu vahvistaa. Pidä tämä ikkuna auki ja yritä uudelleen.',
+  'lumen.adminReaderDelivery.removeShelfBody':
+    'Tämä poistaa lukuhyllyn. Kirjaston tiedostot säilyvät.',
+  'lumen.adminReaderDelivery.removeShelfTitle': 'Poistetaanko {name}?',
+  'lumen.adminReaderDelivery.removeShelfWithKobo':
+    'Tämä poistaa lukuhyllyn ja sen Kobo-kokoelman. Kirjaston tiedostot säilyvät.',
+  'lumen.adminReaderDelivery.saveFailure':
+    'Lukusovelluksen asetuksia ei voitu tallentaa.',
+  'lumen.adminReaderDelivery.saveSettings':
+    'Tallenna lukusovelluksen asetukset',
+  'lumen.adminReaderDelivery.savedCredential': 'Tallennettu tunnistetieto',
+  'lumen.adminReaderDelivery.settingsSaved':
+    'Lukusovelluksen asetukset tallennettu.',
+  'lumen.adminReaderDelivery.shared': 'Jaettu',
+  'lumen.adminReaderDelivery.status.error': 'Vaatii huomiota',
+  'lumen.adminReaderDelivery.status.pending': 'Päivitetään',
+  'lumen.adminReaderDelivery.status.ready': 'Valmis',
+  'lumen.adminReaderDelivery.testGroupingAccess':
+    'Testaa ryhmittelyn käyttöoikeus ({provider})',
+  'lumen.adminReaders.actionFailed':
+    'Toimintoa ei voitu suorittaa palvelussa {service}.',
+  'lumen.adminReaders.apiKey': 'API-avain',
+  'lumen.adminReaders.audiobookLibrary': 'Äänikirjakirjasto',
+  'lumen.adminReaders.basePath': 'Peruspolku',
+  'lumen.adminReaders.chooseLibrary': 'Valitse kirjasto',
+  'lumen.adminReaders.confirmDisconnect':
+    'Katkaistaanko yhteys palveluun {service}?',
+  'lumen.adminReaders.confirmDisconnectAudiobookshelf':
+    'Katkaistaanko yhteys palveluun {service}? Tämä poistaa kirjaston antamat saatavuustiedot ja toistolinkit.',
+  'lumen.adminReaders.confirmDisconnectButton': 'Vahvista katkaisu',
+  'lumen.adminReaders.connection': 'Yhteys palveluun {service}',
+  'lumen.adminReaders.connectionVerified':
+    'Yhteys palveluun {service} on vahvistettu.',
+  'lumen.adminReaders.disconnect': 'Katkaise yhteys',
+  'lumen.adminReaders.disconnected': 'Yhteys palveluun {service} katkaistiin.',
+  'lumen.adminReaders.enableLibraryScan': 'Ota kirjaston skannaus käyttöön',
+  'lumen.adminReaders.externalUrl': 'Ulkoinen URL-osoite',
+  'lumen.adminReaders.hostname': 'Isäntänimi',
+  'lumen.adminReaders.keepConnection': 'Säilytä yhteys',
+  'lumen.adminReaders.loadFailed':
+    'Yhteyttä palveluun {service} ei voitu ladata.',
+  'lumen.adminReaders.loadFailureTitle':
+    'Palvelun {service} asetuksia ei voitu ladata',
+  'lumen.adminReaders.loading': 'Ladataan palvelun {service} asetuksia…',
+  'lumen.adminReaders.noCompatibleLibraries':
+    'Yhteensopivia kirjastoja ei löytynyt.',
+  'lumen.adminReaders.port': 'Portti',
+  'lumen.adminReaders.saveChanges': 'Tallenna muutokset',
+  'lumen.adminReaders.savedKey': 'Tallennettu avain',
+  'lumen.adminReaders.selectLibraryToScan':
+    'Valitse skannattava äänikirjakirjasto.',
+  'lumen.adminReaders.serviceName': 'Palvelun nimi',
+  'lumen.adminReaders.settingsSaved':
+    'Palvelun {service} asetukset tallennettiin.',
+  'lumen.adminReaders.testConnection': 'Testaa yhteys',
+  'lumen.adminReaders.testToLoadLibraries':
+    'Lataa äänikirjakirjastot testaamalla yhteys.',
+  'lumen.adminReaders.title': 'Palvelun {service} asetukset',
+  'lumen.adminReaders.useHttps': 'Käytä HTTPS:ää',
+  'lumen.adminRecognition.apiKey': 'API-avain',
+  'lumen.adminRecognition.baseUrl': 'Perus-URL-osoite',
+  'lumen.adminRecognition.discardChanges': 'Hylkää muutokset',
+  'lumen.adminRecognition.enabled': 'Ota pyytäminen jakamalla käyttöön',
+  'lumen.adminRecognition.externalConsent':
+    'Salli ladattujen kuvien lähettäminen tälle palveluntarjoajalle',
+  'lumen.adminRecognition.loadFailureTitle':
+    'Tunnistusasetuksia ei voitu ladata',
+  'lumen.adminRecognition.loading': 'Ladataan tunnistusasetuksia…',
+  'lumen.adminRecognition.localOcr':
+    'Lue kuvien teksti paikallisella tekstintunnistuksella',
+  'lumen.adminRecognition.maxImage': 'Kuvan enimmäiskoko (MiB)',
+  'lumen.adminRecognition.modelId': 'Mallin tunnus',
+  'lumen.adminRecognition.ocrAvailable': 'Tesseract on käytettävissä.',
+  'lumen.adminRecognition.ocrUnavailable': 'Tesseract ei ole käytettävissä.',
+  'lumen.adminRecognition.pageTitle': 'Jakaminen ja kuvantunnistus',
+  'lumen.adminRecognition.provider': 'Kuvantunnistuspalvelu',
+  'lumen.adminRecognition.provider.off':
+    'Pois käytöstä (vain paikallinen tunnistus)',
+  'lumen.adminRecognition.provider.openai': 'OpenAI-yhteensopiva palvelin',
+  'lumen.adminRecognition.removeSavedKey': 'Poista tallennettu API-avain',
+  'lumen.adminRecognition.saveChanges': 'Tallenna muutokset',
+  'lumen.adminRecognition.saveFailure':
+    'Tunnistusasetuksia ei voitu tallentaa.',
+  'lumen.adminRecognition.confirmFailure':
+    'Tallennettuja tunnistusasetuksia ei voitu vahvistaa.',
+  'lumen.adminRecognition.savedCredential': 'Tallennettu',
+  'lumen.adminRecognition.sectionTitle': 'Jaa ja pyydä',
+  'lumen.adminRecognition.settingsSaved': 'Tunnistusasetukset tallennettu.',
+  'lumen.adminSettings.adminsOnly': 'Vain ylläpitäjille',
+  'lumen.adminSettings.adminsOnlyHelp':
+    'Nämä asetukset vaikuttavat kaikkien Lumenin käyttöön.',
+  'lumen.adminSettings.allowChange': 'Anna käyttäjien muuttaa asetusta',
+  'lumen.adminSettings.alwaysOff': 'Aina pois käytöstä',
+  'lumen.adminSettings.alwaysOn': 'Aina käytössä',
+  'lumen.adminSettings.audiobookshelfAddress': 'Audiobookshelfin osoite',
+  'lumen.adminSettings.audiobookshelfAddressHelp':
+    'Osoite, johon ”Kuuntele Audiobookshelfissä” vie',
+  'lumen.adminSettings.brandingSection': 'Logo ja välilehden kuvake',
+  'lumen.adminSettings.checkStorage': 'Tarkista tallennustila uudelleen',
+  'lumen.adminSettings.composeMiddle': 'samalle tasolle kuin',
+  'lumen.adminSettings.composePrefix': 'Compose: lisää',
+  'lumen.adminSettings.composeSuffix':
+    ', samalla sisennyksellä. Kyseessä ei ole ympäristömuuttuja.',
+  'lumen.adminSettings.containerIdentity':
+    'SeerrNG käyttää tunnisteita UID {uid} ja GID {gid}.',
+  'lumen.adminSettings.copied': 'lumen-config.json kopioitu',
+  'lumen.adminSettings.copy': 'Kopioi',
+  'lumen.adminSettings.copyFailed':
+    'Kopiointi ei onnistunut. Valitse sen sijaan alla oleva teksti.',
+  'lumen.adminSettings.dark': 'Tumma',
+  'lumen.adminSettings.defaultsSection': 'Oletusasetukset kaikille',
+  'lumen.adminSettings.device': 'Laite',
+  'lumen.adminSettings.download': 'Lataa lumen-config.json',
+  'lumen.adminSettings.draftRetained':
+    'Luonnoksesi säilyy täällä tarkistuksen ajan.',
+  'lumen.adminSettings.fileReadFailed': 'Tiedostoa ei voitu lukea.',
+  'lumen.adminSettings.followSeerr': 'Seuraa SeerrNG:n asetusta',
+  'lumen.adminSettings.fullSeerrAddress': 'SeerrNG:n täysversion osoite',
+  'lumen.adminSettings.fullSeerrAddressHelp':
+    'Osoite, johon ”Avaa SeerrNG:n täysversio” vie',
+  'lumen.adminSettings.iconManualHelp': 'PNG tai SVG, esim. /branding/icon.png',
+  'lumen.adminSettings.iconUploadCompanion':
+    'Lataa neliön muotoinen PNG- tai SVG-kuva tai anna sen osoite, kuten /branding/icon.png',
+  'lumen.adminSettings.iconUploadEmbedded':
+    'Lataa neliön muotoinen PNG-, JPEG- tai WebP-kuva tai anna sen osoite',
+  'lumen.adminSettings.imageDraftAdded': 'Kuva lisätty luonnokseen.',
+  'lumen.adminSettings.imageSaveSuccess':
+    '{asset}: ladattu ja tallennettu kaikkien käyttöön.',
+  'lumen.adminSettings.imageTooLarge': 'Valitse enintään 2 MB:n kokoinen kuva.',
+  'lumen.adminSettings.import': 'Tuo lumen-config.json',
+  'lumen.adminSettings.importLoaded':
+    'Määritykset tuotiin luonnokseen. Tarkista ne ennen tallentamista.',
+  'lumen.adminSettings.importTooLarge':
+    'Valitse Lumenin määritystiedosto, jonka koko on enintään 64 KiB.',
+  'lumen.adminSettings.introApply':
+    'Käyttäjät näkevät muutoksen, kun he avaavat Lumenin seuraavan kerran. Asetuksia ”Aina käytössä” ja ”Aina pois käytöstä” ei voi muuttaa Sinä-sivulla. Muut valinnat ovat vain oletuksia, joita käyttäjät voivat muuttaa.',
+  'lumen.adminSettings.introReadOnly':
+    'Tallentaminen ja tiedoston lähettäminen edellyttävät kirjoitusoikeutta tallennustilaan. Voit silti ladata asetukset.',
+  'lumen.adminSettings.introReady':
+    'Valitse kaikille yhteiset asetukset ja sitten',
+  'lumen.adminSettings.kavitaAddress': 'Kavitan osoite',
+  'lumen.adminSettings.kavitaAddressHelp':
+    'Osoite, johon ”Lue Kavitassa” vie. Jos jätät kentän tyhjäksi, käytetään SeerrNG:n Kavita-osoitetta',
+  'lumen.adminSettings.light': 'Vaalea',
+  'lumen.adminSettings.loadFailed':
+    'Nykyisiä asetuksia ei voitu ladata. Tallentaminen ja tiedoston lähettäminen on estetty, jotta lataamattomat asetukset eivät korvaudu.',
+  'lumen.adminSettings.loading': 'Ladataan nykyisiä asetuksia…',
+  'lumen.adminSettings.logo': 'Logo',
+  'lumen.adminSettings.logoAddress': 'Logon osoite',
+  'lumen.adminSettings.logoManualHelp':
+    'Neliönmuotoinen kuva, esimerkiksi /branding/logo.png (liitä brändikansio) tai https-osoite',
+  'lumen.adminSettings.logoPreview': 'Logon esikatselu',
+  'lumen.adminSettings.logoShape': 'Logon muoto',
+  'lumen.adminSettings.logoShapeHelp':
+    'Määrittää, miten logo rajataan nimen vieressä. ”Sellaisenaan” säilyttää kuvan läpinäkyvyyden ja alkuperäisen leveyden eikä rajaa kuvaa.',
+  'lumen.adminSettings.logoUploadHelp':
+    'Lähetä neliönmuotoinen kuva tai anna sen osoite, esimerkiksi /branding/logo.png tai https://…',
+  'lumen.adminSettings.mediaServer': 'Mediapalvelin',
+  'lumen.adminSettings.mediaServerHelp':
+    'Nimet kaikissa käyttöliittymäteksteissä ja kirjautumispainikkeessa. SeerrNG:n ilmoittama palvelin: {server}.',
+  'lumen.adminSettings.mediaServerName': 'Mediapalvelimen nimi',
+  'lumen.adminSettings.mediaServerNameHelp':
+    'Korvaa nimen ”{product}” kaikkialla: teksteissä ”Palvelussa …” ja ”Katso palvelussa …”, suodattimissa ja kirjautumisessa. Jätä tyhjäksi, jos haluat säilyttää nimen.',
+  'lumen.adminSettings.missingBrandingPrefix': 'Lähetä oheinen',
+  'lumen.adminSettings.missingBrandingSuffix':
+    'PNG-, JPEG- tai WebP-muodossa ennen tallentamista.',
+  'lumen.adminSettings.name': 'Nimi',
+  'lumen.adminSettings.nameHelp':
+    'Näkyy logon vieressä ja selaimen välilehdellä. Piilota teksti jättämällä kenttä tyhjäksi.',
+  'lumen.adminSettings.offCanChange':
+    'Pois käytöstä (käyttäjä voi ottaa käyttöön)',
+  'lumen.adminSettings.onCanChange': 'Käytössä (käyttäjä voi poistaa käytöstä)',
+  'lumen.adminSettings.preview': 'Esikatselu',
+  'lumen.adminSettings.requestDefaultsLink': 'Pyyntöjen oletusasetukset',
+  'lumen.adminSettings.requestSettingsHelp':
+    'Nämä SeerrNG-palvelimen asetukset koskevat kaikkia käyttäjiä.',
+  'lumen.adminSettings.requestSettingsSummary':
+    '4K, sarjojen osittaiset pyynnöt ja jaksoja koskevat säännöt',
+  'lumen.adminSettings.requestSettingsTitle': 'Palvelimen pyyntöasetukset',
+  'lumen.adminSettings.reading': 'Luetaan…',
+  'lumen.adminSettings.saveFailed': 'Tallentaminen epäonnistui',
+  'lumen.adminSettings.saveForEveryone': 'Tallenna kaikille',
+  'lumen.adminSettings.saveLoadTitle':
+    'Tallentaminen on mahdollista vasta, kun nykyiset asetukset on ladattu. Katso yllä oleva viesti.',
+  'lumen.adminSettings.saveStorageTitle':
+    'Tallentaminen edellyttää kirjoitusoikeutta tallennustilaan. Katso yllä oleva tallennustilaa koskeva viesti.',
+  'lumen.adminSettings.saveSuccess':
+    'Tallennettu. Muutokset tulevat voimaan, kun käyttäjät avaavat Lumenin seuraavan kerran.',
+  'lumen.adminSettings.saving': 'Tallennetaan…',
+  'lumen.adminSettings.shape.asUploaded': 'Sellaisenaan',
+  'lumen.adminSettings.shape.circle': 'Ympyrä',
+  'lumen.adminSettings.shape.roundedSquare': 'Pyöristetty neliö',
+  'lumen.adminSettings.signInButtons': 'Painikkeet (Jatka …)',
+  'lumen.adminSettings.signInForm': 'Käyttäjätunnus- ja salasanalomake',
+  'lumen.adminSettings.signInHelp':
+    'Jellyfin ja Emby: näytä käyttäjätunnus- ja salasanakentät heti näyttämättä mediapalvelimen nimeä. Jos käytössä ovat painikkeet, kullakin laitteella avautuu viimeksi käytetty kirjautumistapa.',
+  'lumen.adminSettings.signInPage': 'Kirjautumissivu',
+  'lumen.adminSettings.showFullSeerrHelp':
+    'Näyttää kirjautumissivulla painikkeen, joka avaa SeerrNG:n täyden käyttöliittymän. Poista asetus käytöstä, jos haluat pitää käyttäjät Lumenissa.',
+  'lumen.adminSettings.showFullSeerr': 'Näytä Avaa täysi SeerrNG -painike',
+  'lumen.adminSettings.signInSection': 'Kirjautuminen ja mediapalvelin',
+  'lumen.adminSettings.storageIncluded':
+    'SeerrNG:n mukana toimitettu Lumen ei voi tallentaa asetuksiaan. Tarkista, että SeerrNG:n asetuslevylle voi kirjoittaa.',
+  'lumen.adminSettings.storageMissing':
+    'Liitä isäntäkoneelta kirjoituskelpoinen kansio polkuun /lumen-data, jotta voit tallentaa asetuksia ja lähettää tiedostoja.',
+  'lumen.adminSettings.storageReadOnly':
+    'Lumen ei voi kirjoittaa polkuun /lumen-data. Liitä kansio luku- ja kirjoitustilassa ja aseta isäntäkoneen kansion omistajaksi UID:GID {uid}:{gid}.',
+  'lumen.adminSettings.storageUnknown':
+    'Lumenin tallennustilaa ei voitu tarkistaa. Tarkista kontin lokit ja yritä uudelleen.',
+  'lumen.adminSettings.switch.books': 'Näytä kirjat ja äänikirjat',
+  'lumen.adminSettings.switch.narrators': 'Salli äänikirjojen lukijan valinta',
+  'lumen.adminSettings.switch.quickRequest': 'Pikapyyntö julisteista',
+  'lumen.adminSettings.switch.requestOptions':
+    'Ylläpitäjät valitsevat palvelimen ja kansion pikapyynnöissä',
+  'lumen.adminSettings.switch.wholeSeries': 'Pyydä oletuksena koko sarja',
+  'lumen.adminSettings.tabIcon': 'Välilehden kuvake',
+  'lumen.adminSettings.tabIconAddress': 'Välilehden kuvakkeen osoite',
+  'lumen.adminSettings.theme': 'Teema',
+  'lumen.adminSettings.title': 'Jäsenkokemus',
+  'lumen.adminSettings.tryAgain': 'Yritä uudelleen',
+  'lumen.adminSettings.upload': 'Lähetä',
+  'lumen.adminSettings.uploadFailed': 'Lähetys epäonnistui',
+  'lumen.adminSettings.uploadLogo': 'Lähetä logo',
+  'lumen.adminSettings.uploadTabIcon': 'Lähetä välilehden kuvake',
+  'lumen.adminSettings.uploadUnavailable':
+    'Tiedoston lähettäminen edellyttää kirjoituskelpoista tallennustilaa ja nykyisiä asetuksia. Katso yllä oleva viesti.',
+  'lumen.adminSettings.uploading': 'Lähetetään…',
+  'lumen.adminSettings.you': 'Sinä',
+  'lumen.adminSwipe.pageTitle': 'Pyyhkäisyasetukset',
+  'lumen.adminUrlConnection.actionFailure':
+    'Toimintoa ei voitu suorittaa palvelussa {provider}.',
+  'lumen.adminUrlConnection.apiKey': 'API-avain',
+  'lumen.adminUrlConnection.confirmDisconnect': 'Vahvista yhteyden katkaisu',
+  'lumen.adminUrlConnection.connectionVerified':
+    'Yhteys palveluun {provider} vahvistettu.',
+  'lumen.adminUrlConnection.disconnect': 'Katkaise yhteys',
+  'lumen.adminUrlConnection.disconnectConfirm':
+    'Katkaistaanko yhteys palveluun {provider}?',
+  'lumen.adminUrlConnection.disconnectWithScans':
+    'Katkaistaanko yhteys palveluun {provider} ja perutaanko tulevat kirjaston tarkistukset?',
+  'lumen.adminUrlConnection.disconnected':
+    'Yhteys palveluun {provider} katkaistu.',
+  'lumen.adminUrlConnection.enableLibraryScan':
+    'Ota kirjaston tarkistus käyttöön',
+  'lumen.adminUrlConnection.keepConnection': 'Säilytä yhteys',
+  'lumen.adminUrlConnection.loadFailure':
+    'Yhteyden {provider} tietoja ei voitu ladata.',
+  'lumen.adminUrlConnection.loadFailureTitle':
+    'Palvelun {provider} asetuksia ei voitu ladata',
+  'lumen.adminUrlConnection.loading': 'Ladataan palvelun {provider} asetuksia…',
+  'lumen.adminUrlConnection.pageTitle': 'Palvelun {provider} asetukset',
+  'lumen.adminUrlConnection.password': 'Salasana',
+  'lumen.adminUrlConnection.saveChanges': 'Tallenna muutokset',
+  'lumen.adminUrlConnection.savedCredential': 'Tallennettu tunnistetieto',
+  'lumen.adminUrlConnection.sectionTitle': 'Yhteys palveluun {provider}',
+  'lumen.adminUrlConnection.serverUrl': 'Palvelimen URL-osoite',
+  'lumen.adminUrlConnection.settingsSaved':
+    'Palvelun {provider} asetukset tallennettiin.',
+  'lumen.adminUrlConnection.testConnection': 'Testaa yhteys',
+  'lumen.adminUrlConnection.username': 'Käyttäjätunnus',
+  'lumen.adminUsers.allUsers': 'Kaikki käyttäjät',
+  'lumen.adminUsers.ascending': 'Nouseva',
+  'lumen.adminUsers.backToAccount': 'Ylläpito',
+  'lumen.adminUsers.cancel': 'Peruuta',
+  'lumen.adminUsers.createFailure': 'Tiliä ei voitu luoda.',
+  'lumen.adminUsers.createConfirmFailure':
+    'Palvelin ei vahvistanut uuden tilin luomista. Pidä lomake auki ja yritä uudelleen.',
+  'lumen.adminUsers.createLocalUser': 'Luo paikallinen käyttäjä',
+  'lumen.adminUsers.createUser': 'Luo käyttäjä',
+  'lumen.adminUsers.created': 'Käyttäjä {name} luotiin.',
+  'lumen.adminUsers.creating': 'Luodaan…',
+  'lumen.adminUsers.deleteFailure': 'Tiliä ei voitu poistaa.',
+  'lumen.adminUsers.deleteConfirmFailure':
+    'Palvelin ei vahvistanut tilin poistamista. Pidä tämä ikkuna auki ja yritä uudelleen.',
+  'lumen.adminUsers.deleteTitle': 'Poistetaanko käyttäjä {name}?',
+  'lumen.adminUsers.deleteUser': 'Poista käyttäjä',
+  'lumen.adminUsers.deleteWarning':
+    'Tili ja sen pyyntöhistoria poistetaan pysyvästi.',
+  'lumen.adminUsers.deleted': 'Käyttäjä {name} poistettiin.',
+  'lumen.adminUsers.descending': 'Laskeva',
+  'lumen.adminUsers.editProfile': 'Muokkaa profiilia',
+  'lumen.adminUsers.email': 'Sähköpostiosoite',
+  'lumen.adminUsers.emailRequired': 'Anna sähköpostiosoite.',
+  'lumen.adminUsers.emailSetupLink':
+    'Lähetä salasanan asetuslinkki sähköpostitse',
+  'lumen.adminUsers.empty': 'Hakua vastaavia käyttäjiä ei löytynyt.',
+  'lumen.adminUsers.episodeQueue': 'Jaksojono',
+  'lumen.adminUsers.importUsers': 'Tuo käyttäjät palvelusta {provider}',
+  'lumen.adminUsers.invalidUserId': 'Virheellinen käyttäjätunniste.',
+  'lumen.adminUsers.keepUser': 'Säilytä käyttäjä',
+  'lumen.adminUsers.linkedAccounts': 'Linkitetyt tilit',
+  'lumen.adminUsers.loading': 'Ladataan käyttäjiä…',
+  'lumen.adminUsers.manage': 'Hallitse',
+  'lumen.adminUsers.manageUser': 'Hallitse käyttäjää {name}',
+  'lumen.adminUsers.maturityLimits': 'Ikärajat',
+  'lumen.adminUsers.mediaCategories': 'Mediakategoriat',
+  'lumen.adminUsers.nextPage': 'Seuraava sivu',
+  'lumen.adminUsers.notificationSettings': 'Ilmoitusasetukset',
+  'lumen.adminUsers.notificationsLoading': 'Ladataan ilmoitusasetuksia…',
+  'lumen.adminUsers.page': 'Sivu {page}',
+  'lumen.adminUsers.password': 'Salasana',
+  'lumen.adminUsers.permissions': 'Käyttöoikeudet',
+  'lumen.adminUsers.previousPage': 'Edellinen sivu',
+  'lumen.adminUsers.profile': 'profiili',
+  'lumen.adminUsers.profileLoading': 'Ladataan profiilia…',
+  'lumen.adminUsers.profileSaveFailure': 'Profiilia ei voitu tallentaa.',
+  'lumen.adminUsers.profileSaved': 'Profiili tallennettu.',
+  'lumen.adminUsers.refresh': 'Päivitä',
+  'lumen.adminUsers.requestCount': '{count} pyyntöä',
+  'lumen.adminUsers.requestCount.zero': '{count} pyyntöä',
+  'lumen.adminUsers.requestCount.one': '{count} pyyntö',
+  'lumen.adminUsers.requestCount.two': '{count} pyyntöä',
+  'lumen.adminUsers.requestCount.few': '{count} pyyntöä',
+  'lumen.adminUsers.requestCount.many': '{count} pyyntöä',
+  'lumen.adminUsers.requestCount.other': '{count} pyyntöä',
+  'lumen.adminUsers.requestQuotas': 'Pyyntökiintiöt',
+  'lumen.adminUsers.requests': 'Pyynnöt',
+  'lumen.adminUsers.role.administrator': 'Ylläpitäjä',
+  'lumen.adminUsers.role.member': 'Jäsen',
+  'lumen.adminUsers.role.owner': 'Omistaja',
+  'lumen.adminUsers.role.userManager': 'Käyttäjähallinnoija',
+  'lumen.adminUsers.saveProfile': 'Tallenna profiili',
+  'lumen.adminUsers.search': 'Hae',
+  'lumen.adminUsers.searchUsers': 'Hae käyttäjiä',
+  'lumen.adminUsers.setLocalPassword': 'Aseta paikallinen salasana',
+  'lumen.adminUsers.setupLinkRequirement':
+    'Käyttöönottolinkit edellyttävät sovelluksen URL-osoitetta ja sähköposti-ilmoituksia.',
+  'lumen.adminUsers.signInLinks': 'Kirjautumislinkit',
+  'lumen.adminUsers.sort.created': 'Lisäyspäivä',
+  'lumen.adminUsers.sort.displayname': 'Nimi',
+  'lumen.adminUsers.sort.requests': 'Pyyntöjen määrä',
+  'lumen.adminUsers.sort.role': 'Rooli',
+  'lumen.adminUsers.sort.updated': 'Viimeksi päivitetty',
+  'lumen.adminUsers.sort.usertype': 'Tilin tyyppi',
+  'lumen.adminUsers.sortBy': 'Lajitteluperuste',
+  'lumen.adminUsers.sortDirection': 'Lajittelusuunta',
+  'lumen.adminUsers.title': 'Käyttäjät',
+  'lumen.adminUsers.tvRequestAccess': 'Sarjojen pyyntöoikeus',
+  'lumen.adminUsers.username': 'Käyttäjätunnus',
+  'lumen.adminUsers.usernameRequired': 'Anna käyttäjätunnus.',
+  'lumen.adminUsers.users': 'käyttäjää',
+  'lumen.adminUsers.viewRequests': 'Näytä pyynnöt: {name}',
+  'lumen.adminUsers.viewWatchlist': 'Näytä katselulista: {name}',
+  'lumen.adminUsers.watchlist': 'Katselulista',
+  'lumen.associations.allRelationships': 'Kaikki yhteydet',
+  'lumen.associations.backToDetails': 'Takaisin tietoihin',
+  'lumen.associations.collectionPartial':
+    'Osaa kokoelman nimikkeistä ei voitu tarkistaa. Yritä uudelleen.',
+  'lumen.associations.collectionPartialTitle':
+    'Osaa yhteyksistä ei voitu ladata.',
+  'lumen.associations.collectionTitle': 'Kokoelman yhteydet',
+  'lumen.associations.collectionWhat': 'kokoelman yhteydet',
+  'lumen.associations.edge.recommended': 'Suositellut',
+  'lumen.associations.edge.sharedGenre': 'Yhteiset lajityypit',
+  'lumen.associations.edge.sharedPerson': 'Yhteiset henkilöt',
+  'lumen.associations.edge.similar': 'Samankaltaiset',
+  'lumen.associations.empty': 'Yhteyksiä ei löytynyt.',
+  'lumen.associations.graph': 'Kaavio',
+  'lumen.associations.graphFor': 'Nimikkeen {title} yhteydet',
+  'lumen.associations.graphRegion': 'Yhteyskaavio',
+  'lumen.associations.invalidTitle': 'Virheellinen yhteyden otsikko.',
+  'lumen.associations.list': 'Luettelo',
+  'lumen.associations.loadError': 'Yhteyksiä ei voitu ladata. Yritä uudelleen.',
+  'lumen.associations.loadFailed': 'Yhteyksiä ei voitu ladata',
+  'lumen.associations.loading': 'Ladataan yhteyksiä…',
+  'lumen.associations.reason.alsoByAuthor': 'Myös tekijältä {authorName}',
+  'lumen.associations.reason.nearbyListenerOverlap':
+    'Yhteisiä kuuntelijoita lähialueella',
+  'lumen.associations.reason.oftenRecommended':
+    'Suositellaan usein tämän rinnalla',
+  'lumen.associations.reason.personAlsoMakesMusic':
+    '{personName} tekee myös musiikkia',
+  'lumen.associations.reason.personAppearsInThis':
+    '{personName} esiintyy tässä',
+  'lumen.associations.reason.personConnectedToThis':
+    '{personName} liittyy tähän',
+  'lumen.associations.reason.personScoredThis':
+    '{personName} sävelsi tähän musiikin',
+  'lumen.associations.reason.personWorkedOnSound':
+    '{personName} osallistui äänen toteutukseen',
+  'lumen.associations.reason.personWorkedOnThis':
+    '{personName} oli mukana tekemässä tätä',
+  'lumen.associations.reason.sameAuthor': 'Sama tekijä',
+  'lumen.associations.reason.sharesGenre': 'Yhteinen lajityyppi: {genre}',
+  'lumen.associations.reason.similarArtist': 'Samankaltainen artisti',
+  'lumen.associations.reason.similarToneAudience':
+    'Samankaltainen sävy ja kohdeyleisö',
+  'lumen.associations.relationship': 'Yhteys',
+  'lumen.associations.selectNode':
+    'Valitse solmu, niin näet, miten se liittyy tähän.',
+  'lumen.associations.title': 'Yhteydet',
+  'lumen.associations.titleFor': 'Yhteydet: {title}',
+  'lumen.associations.view': 'Yhteysnäkymä',
+  'lumen.associations.what': 'yhteydet',
+  'lumen.automaticBlocklist.confirmFailure':
+    'Tallennettuja estolistan asetuksia ei voitu vahvistaa.',
+  'lumen.automaticBlocklist.findKeywords': 'Hae avainsanoja estolistalle',
+  'lumen.automaticBlocklist.genreId': 'Lajityyppi #{id}',
+  'lumen.automaticBlocklist.genres': 'lajityypit',
+  'lumen.automaticBlocklist.keywordHelp':
+    'Anna enintään 100 tunnistetta pilkuilla erotettuina.',
+  'lumen.automaticBlocklist.keywordSearch': 'Hae avainsanoja estolistalle',
+  'lumen.automaticBlocklist.keywords':
+    'Estolistalla olevien TMDB-avainsanojen tunnisteet',
+  'lumen.automaticBlocklist.loading':
+    'Ladataan automaattisen estolistan asetuksia…',
+  'lumen.automaticBlocklist.movieGenres':
+    'Estolistalla olevat elokuvien lajityypit',
+  'lumen.automaticBlocklist.pageLimit':
+    'Sivuraja estolistan tunnistetta tai lajityyppiä kohti',
+  'lumen.automaticBlocklist.pageLimitHelp': 'Anna kokonaisluku väliltä 0–250.',
+  'lumen.automaticBlocklist.save':
+    'Tallenna automaattisen estolistan asetukset',
+  'lumen.automaticBlocklist.saveFailure':
+    'Automaattisen estolistan asetuksia ei voitu tallentaa.',
+  'lumen.automaticBlocklist.saved':
+    'Automaattisen estolistan asetukset tallennettu.',
+  'lumen.automaticBlocklist.settings': 'automaattisen estolistan asetukset',
+  'lumen.automaticBlocklist.title': 'Automaattinen estolista',
+  'lumen.automaticBlocklist.tvGenres':
+    'Estolistalla olevat sarjojen lajityypit',
+  'lumen.blocklist.action.add': 'Lisää estolistalle',
+  'lumen.blocklist.action.addBody':
+    'Teosta ”{title}” koskevat uudet pyynnöt estetään.',
+  'lumen.blocklist.action.addQuestion': 'Lisätäänkö estolistalle?',
+  'lumen.blocklist.action.added': 'Lisätty estolistalle.',
+  'lumen.blocklist.action.changeUnconfirmed':
+    'Estolistan muutosta ei voitu vahvistaa. Teoksen tiedot ladataan uudelleen.',
+  'lumen.blocklist.action.fallbackTitle': 'Tämä teos',
+  'lumen.blocklist.action.remove': 'Poista estolistalta',
+  'lumen.blocklist.action.removeBody':
+    'Teosta ”{title}” voi taas pyytää, kun se on poistettu estolistalta.',
+  'lumen.blocklist.action.removeQuestion': 'Poistetaanko estolistalta?',
+  'lumen.blocklist.action.removed': 'Poistettu estolistalta.',
+  'lumen.blocklist.action.retryCheck': 'Tarkista estolista uudelleen',
+  'lumen.blocklist.confirmRemove': 'Poista estolistalta',
+  'lumen.blocklist.label.filter': 'Lähde',
+  'lumen.blocklist.label.mediaType': 'Mediatyyppi',
+  'lumen.blocklist.label.sort': 'Lajitteluperuste',
+  'lumen.blocklist.label.sortDirection': 'Lajittelusuunta',
+  'lumen.blocklist.label.timeFrame': 'Ajanjakso',
+  'lumen.blocklist.loading': 'Ladataan estolistaa…',
+  'lumen.blocklist.media.book': 'Kirja',
+  'lumen.blocklist.media.comic': 'Sarjakuva',
+  'lumen.blocklist.media.magazine': 'Aikakauslehti',
+  'lumen.blocklist.media.movie': 'Elokuva',
+  'lumen.blocklist.media.music': 'Musiikki',
+  'lumen.blocklist.media.tv': 'Sarja',
+  'lumen.blocklist.nextPage': 'Seuraava sivu',
+  'lumen.blocklist.noMatches': 'Tässä näkymässä ei ole osumia.',
+  'lumen.blocklist.option.filter.all': 'Kaikki lähteet',
+  'lumen.blocklist.option.filter.blocklistedGenres':
+    'Automaattisesti lajityypin mukaan',
+  'lumen.blocklist.option.filter.blocklistedTags':
+    'Automaattisesti tunnisteen mukaan',
+  'lumen.blocklist.option.filter.manual': 'Manuaalisesti',
+  'lumen.blocklist.option.mediaType.all': 'Kaikki mediatyypit',
+  'lumen.blocklist.option.mediaType.book': 'Kirja',
+  'lumen.blocklist.option.mediaType.comic': 'Sarjakuva',
+  'lumen.blocklist.option.mediaType.magazine': 'Aikakauslehti',
+  'lumen.blocklist.option.mediaType.movie': 'Elokuva',
+  'lumen.blocklist.option.mediaType.music': 'Musiikki',
+  'lumen.blocklist.option.mediaType.tv': 'Sarja',
+  'lumen.blocklist.option.sort.date': 'Lisäyspäivä',
+  'lumen.blocklist.option.sort.mediaType': 'Mediatyyppi',
+  'lumen.blocklist.option.sort.title': 'Nimi',
+  'lumen.blocklist.option.sortDirection.asc': 'Nouseva',
+  'lumen.blocklist.option.sortDirection.desc': 'Laskeva',
+  'lumen.blocklist.option.timeFrame.14d': 'Viimeiset 14 päivää',
+  'lumen.blocklist.option.timeFrame.30d': 'Viimeiset 30 päivää',
+  'lumen.blocklist.option.timeFrame.6m': 'Viimeiset 6 kuukautta',
+  'lumen.blocklist.option.timeFrame.7d': 'Viimeiset 7 päivää',
+  'lumen.blocklist.option.timeFrame.all': 'Koko ajalta',
+  'lumen.blocklist.page': 'Sivu {page}',
+  'lumen.blocklist.pages': 'Estolistan sivut',
+  'lumen.blocklist.previousPage': 'Edellinen sivu',
+  'lumen.blocklist.removalUnconfirmed':
+    'Poistoa ei voitu vahvistaa. Tarkista estolista ennen kuin yrität uudelleen.',
+  'lumen.blocklist.remove': 'Poista',
+  'lumen.blocklist.removeBody':
+    'Poiston jälkeen tätä nimikettä voi taas pyytää.',
+  'lumen.blocklist.removeBodyTitle':
+    'Teosta ”{title}” voi pyytää uudelleen, kun se on poistettu estolistalta.',
+  'lumen.blocklist.removeEntry': 'Poista ”{title}” estolistalta',
+  'lumen.blocklist.removeQuestion': 'Poistetaanko estolistalta?',
+  'lumen.blocklist.removed': 'Poistettu estolistalta.',
+  'lumen.blocklist.search': 'Hae',
+  'lumen.blocklist.searchLabel': 'Hae estolistalta',
+  'lumen.blocklist.searchPlaceholder': 'Hae estolistalta',
+  'lumen.blocklist.serviceName': 'estolista',
+  'lumen.blocklist.source.genres': 'Automaattinen (genren mukaan)',
+  'lumen.blocklist.source.manual': 'Manuaalinen',
+  'lumen.blocklist.source.tags': 'Automaattinen (tunnisteen mukaan)',
+  'lumen.blocklist.title': 'Estolista',
+  'lumen.bookDetail.allNarrationsOwned':
+    'Kaikki pyydettävissä olevat äänikirjaversiot ovat jo kirjastossa tai matkalla sinne.',
+  'lumen.bookDetail.anyEnglishNarrator':
+    'Kuka tahansa englanninkielinen lukija',
+  'lumen.bookDetail.approveFailed': 'Pyyntöä ei voitu hyväksyä',
+  'lumen.bookDetail.approveRequest': 'Hyväksy pyyntö',
+  'lumen.bookDetail.approving': 'Hyväksytään…',
+  'lumen.bookDetail.audiobook': 'Äänikirja',
+  'lumen.bookDetail.audiobookOnly':
+    'ChaptarrNG tuntee tämän kirjan vain äänikirjana.',
+  'lumen.bookDetail.bestUnabridgedRecording':
+    'Haemme parhaan saatavilla olevan lyhentämättömän äänitteen.',
+  'lumen.bookDetail.blocklisted': 'Estolistalla',
+  'lumen.bookDetail.cannotRequestYet': 'Ei vielä pyydettävissä',
+  'lumen.bookDetail.chooseAdditionalNarrator':
+    'Tämä äänikirja on jo kirjastossasi. Valitse toinen lukija, niin saat erillisen version. Mitään nykyistä ei korvata.',
+  'lumen.bookDetail.chooseNarrator': 'Valitse lukija',
+  'lumen.bookDetail.detailsUnknown': 'Tiedot eivät ole tiedossa',
+  'lumen.bookDetail.ebook': 'E-kirja',
+  'lumen.bookDetail.ebookFormatHelp': 'EPUB, yhteensopiva Kindlen kanssa',
+  'lumen.bookDetail.ebookInAudiobookshelf':
+    'E-kirja ilmestyy Audiobookshelfiin EPUB-tiedostona. Voit lukea sen siellä tai lähettää sen Kindleesi.',
+  'lumen.bookDetail.englishRecordingOne': '{count} englanninkielinen äänite',
+  'lumen.bookDetail.englishRecordings': '{count} englanninkielistä äänitettä',
+  'lumen.bookDetail.fastestRecording':
+    'Nopein vaihtoehto. Haemme parhaan löytämämme version.',
+  'lumen.bookDetail.firstPublished': 'Julkaistu ensimmäisen kerran',
+  'lumen.bookDetail.followNewReleases': 'Seuraa uusia julkaisuja',
+  'lumen.bookDetail.fullCast': 'Täysi näyttelijäkaarti',
+  'lumen.bookDetail.inYourLibrary': 'Kirjastossasi',
+  'lumen.bookDetail.listenDuration': 'Kuunneltavaa: {duration}',
+  'lumen.bookDetail.listenInAudiobookshelf': 'Kuuntele Audiobookshelfissä',
+  'lumen.bookDetail.listeningTime': 'Kuunteluaika',
+  'lumen.bookDetail.lookingUpRecordings': 'Etsitään äänitteitä…',
+  'lumen.bookDetail.narrationCount': '{count} äänikirjaversiota{duration}',
+  'lumen.bookDetail.narrationCountOne': '{count} lukijaversio{duration}',
+  'lumen.bookDetail.narrations': 'Lukijaversiot',
+  'lumen.bookDetail.narrator': 'Lukija',
+  'lumen.bookDetail.narratorLoadError':
+    'Lukijoita ei voitu ladata ({error}). Voit silti pyytää parasta saatavilla olevaa äänitettä.',
+  'lumen.bookDetail.narratorNotListed': 'Lukijaa ei ole luettelossa',
+  'lumen.bookDetail.noEbookEdition': 'E-kirjaversiota ei löytynyt',
+  'lumen.bookDetail.noEnglishNarrations':
+    'Englanninkielisiä äänitteitä, joiden lukija on tiedossa, ei löytynyt. Pyytämällä saat parhaan saatavilla olevan englanninkielisen äänitteen.',
+  'lumen.bookDetail.noNarratorDetails':
+    'Tämän version lukijaa ei ole ilmoitettu. Pyytämällä saat parhaan saatavilla olevan englanninkielisen äänitteen.',
+  'lumen.bookDetail.openLibrary': 'Open Library',
+  'lumen.bookDetail.playsInAudiobookshelf': 'Kuunneltavissa Audiobookshelfissä',
+  'lumen.bookDetail.readInAudiobookshelf': 'Lue Audiobookshelfissä',
+  'lumen.bookDetail.recommended': 'Suositeltu',
+  'lumen.bookDetail.requestAnotherNarrator':
+    'Pyydä toista lukijaa · {narrator}',
+  'lumen.bookDetail.requestApproved': 'Pyyntö hyväksytty',
+  'lumen.bookDetail.requestAudiobook': 'Pyydä äänikirjaa',
+  'lumen.bookDetail.requestEbook': 'Pyydä e-kirjaa',
+  'lumen.bookDetail.requestFailed': 'Pyyntö epäonnistui',
+  'lumen.bookDetail.requestNarrator': 'Pyydä · {narrator}',
+  'lumen.bookDetail.requested': 'Pyydetty: {title} · {format}',
+  'lumen.bookDetail.requestedSeparateCopy':
+    'Pyydetty: {title} · {narrator}. Se lisätään erillisenä kappaleena.',
+  'lumen.bookDetail.requestedStatus': 'Pyydetty',
+  'lumen.bookDetail.seeAudiobook': 'Katso äänikirja',
+  'lumen.bookDetail.series': 'Sarjat',
+  'lumen.bookDetail.subjects': 'Aiheet',
+  'lumen.bookDetail.thisBook': 'tämä kirja',
+  'lumen.bookSeries.allFormats': 'Kaikki muodot',
+  'lumen.bookSeries.approve': 'Hyväksy',
+  'lumen.bookSeries.audiobooks': 'Äänikirjat',
+  'lumen.bookSeries.backToRequests': 'Takaisin pyyntöihin',
+  'lumen.bookSeries.catalog': 'Luettelo',
+  'lumen.bookSeries.catalogLoadFailed': 'Kirjasarjaluetteloa ei voitu ladata',
+  'lumen.bookSeries.catalogLoading': 'Ladataan kirjasarjaluetteloa…',
+  'lumen.bookSeries.catalogTitle': 'Kirjasarjaluettelo',
+  'lumen.bookSeries.catalogTruncated':
+    'Osumia voitiin etsiä vain osasta luetteloa.',
+  'lumen.bookSeries.catalogWhat': 'kirjasarjaluettelo',
+  'lumen.bookSeries.decline': 'Hylkää',
+  'lumen.bookSeries.destinationUnavailable':
+    'Alkuperäinen kohdepalvelu ei ole käytettävissä.',
+  'lumen.bookSeries.disabled': 'Kirjasarjahaku ei ole käytössä.',
+  'lumen.bookSeries.ebooks': 'E-kirjat',
+  'lumen.bookSeries.findTitle': 'Etsi kirjasarjaa',
+  'lumen.bookSeries.format': 'Muoto',
+  'lumen.bookSeries.goodreadsMonitoringNote':
+    'Goodreads-seuranta kattaa kaikki sarjaan liitetyt kirjat, koska pääsarjan kirjoja ei ole merkitty erikseen.',
+  'lumen.bookSeries.includeExtras': 'Sisällytä oheiskirjat ja lisäsisältö',
+  'lumen.bookSeries.includesExtras': 'Sisältää lisäsisältöä',
+  'lumen.bookSeries.invalidCatalogLink':
+    'Sarjan luettelolinkki on puutteellinen tai virheellinen.',
+  'lumen.bookSeries.library': 'Kirjasto',
+  'lumen.bookSeries.manageSeriesIn': 'Hallitse sarjaa palvelussa {service}',
+  'lumen.bookSeries.matchUnavailable': 'Vastaavuutta ei voi tarkistaa',
+  'lumen.bookSeries.monitorRequestFailed': 'Sarjan seurantaa ei voitu pyytää.',
+  'lumen.bookSeries.monitoring': 'Sarjan seuranta',
+  'lumen.bookSeries.monitoringDescription':
+    'Pyydä jatkuvaa seurantaa luettelossa jo oleville ja siihen myöhemmin lisättäville kirjoille. Pyyntö voi vaatia hyväksynnän.',
+  'lumen.bookSeries.monitoringLoadFailed':
+    'Sarjan seurantatietoja ei voitu ladata',
+  'lumen.bookSeries.monitoringStatus': 'Seurannan tila: {status}',
+  'lumen.bookSeries.monitoringUnsupported':
+    'Tämä kirjapalvelu ei tue sarjojen seurantaa.',
+  'lumen.bookSeries.multipleMatches': 'Useita mahdollisia vastineita',
+  'lumen.bookSeries.noBooksPreview': 'Esikatselussa ei ole kirjoja.',
+  'lumen.bookSeries.noMatch': 'Ei vastinetta',
+  'lumen.bookSeries.noRequests': 'Ei kirjasarjapyyntöjä.',
+  'lumen.bookSeries.noResults': 'Sarjoja ei löytynyt.',
+  'lumen.bookSeries.open': 'Avaa',
+  'lumen.bookSeries.openFromTitle': 'Avaa {title} palvelussa {service}',
+  'lumen.bookSeries.partial': 'Kaikista kirjapalveluista ei voitu hakea.',
+  'lumen.bookSeries.primaryBooksOnly': 'Vain pääsarjan kirjat',
+  'lumen.bookSeries.requestMonitoring': 'Pyydä seurantaa',
+  'lumen.bookSeries.requests': 'Kirjasarjapyynnöt',
+  'lumen.bookSeries.requestsLoadFailed': 'Kirjasarjapyyntöjä ei voitu ladata',
+  'lumen.bookSeries.requestsLoading': 'Ladataan kirjasarjapyyntöjä…',
+  'lumen.bookSeries.requestsWhat': 'kirjasarjapyynnöt',
+  'lumen.bookSeries.retry': 'Yritä uudelleen',
+  'lumen.bookSeries.search': 'Hae sarjoja',
+  'lumen.bookSeries.searchLoadFailed': 'Kirjasarjahakua ei voitu ladata',
+  'lumen.bookSeries.searchUnavailable': 'Sarjahaku ei ole käytettävissä.',
+  'lumen.bookSeries.searchWhat': 'kirjasarjahaku',
+  'lumen.bookSeries.searching': 'Haetaan sarjoja…',
+  'lumen.bookSeries.seriesEntryCount': '{count} sarjamerkintää',
+  'lumen.bookSeries.seriesName': 'Sarjan nimi',
+  'lumen.bookSeries.status.active': 'Aktiivinen',
+  'lumen.bookSeries.status.declined': 'Hylätty',
+  'lumen.bookSeries.status.failed': 'Epäonnistunut',
+  'lumen.bookSeries.status.pending': 'Odottaa',
+  'lumen.bookSeries.status.stopped': 'Lopetettu',
+  'lumen.bookSeries.stopMonitoring': 'Lopeta seuranta',
+  'lumen.bookSeries.stoppingKeepsBooks':
+    'Seurannan lopettaminen ei poista palveluun jo lisättyjä kirjoja.',
+  'lumen.bookSeries.truncated':
+    'Osa tuloksista jätettiin pois. Kokeile tarkempaa nimeä.',
+  'lumen.bookSeries.unsupported':
+    'Mikään määritetyistä palveluista ei tue kirjasarjojen hakua.',
+  'lumen.bookSeries.updateFailed': 'Sarjan seurantaa ei voitu päivittää.',
+  'lumen.bookSeries.viewBook': 'Näytä kirja',
+  'lumen.seriesNarrators.collect': 'Kerää sarja lukijana {narrator}',
+  'lumen.seriesNarrators.complete': 'Koko sarja saatavilla',
+  'lumen.seriesNarrators.covered': '{covered}/{total} osaa',
+  'lumen.seriesNarrators.description':
+    'Vertaa, mitkä osat ovat saatavilla eri lukijoiden lukemina. Voit seurata haluamaasi versiota tai valita sen ensisijaiseksi.',
+  'lumen.seriesNarrators.follow': 'Seuraa: {narrator}',
+  'lumen.seriesNarrators.fullCast': 'Useita ääninäyttelijöitä',
+  'lumen.seriesNarrators.heading':
+    'Kerää sarjan kaikki osat saman lukijan lukemina',
+  'lumen.seriesNarrators.loadFailed': 'Lukijavertailua ei voitu ladata.',
+  'lumen.seriesNarrators.missing': '{count} osaa puuttuu',
+  'lumen.seriesNarrators.otherPerformance':
+    '{count} osaa on saatavilla vain toisen lukijan lukemina',
+  'lumen.seriesNarrators.owned': '{count} osaa on jo kokoelmassasi',
+  'lumen.seriesNarrators.saveFailed': 'Lukijavalintaa ei voitu tallentaa.',
+  'lumen.seriesNarrators.saved':
+    'Sarjan ensisijainen lukija on nyt {narrator}.',
+  'lumen.seriesNarrators.waitOrPrefer':
+    'Voit odottaa, että puuttuvat osat ilmestyvät tämän lukijan lukemina, tai hyväksyä niille toisen lukijan.',
+  'lumen.seriesNarrators.what': 'lukijavertailu',
+  'lumen.books.all': 'Kaikki',
+  'lumen.books.audiobookNarratorNote':
+    'Kestot koskevat lyhentämättömiä äänitteitä. Valitse lukija avaamalla kirjan tiedot.',
+  'lumen.books.audiobookRequestNote':
+    'Pyyntö etenee suoraan, ja siihen käytetään parasta saatavilla olevaa äänitettä.',
+  'lumen.books.audiobooks': 'Äänikirjat',
+  'lumen.books.bookSeries': 'Kirjasarjat',
+  'lumen.books.books': 'Kirjat',
+  'lumen.books.clearBookSearch': 'Tyhjennä kirjahaku',
+  'lumen.books.clearSubject': 'Poista aihevalinta',
+  'lumen.books.discoverySearch': 'Kirjahaku',
+  'lumen.books.ebookNote':
+    'E-kirjat toimitetaan EPUB-muodossa, valmiina lähetettäviksi Send to Kindle -palvelulla.',
+  'lumen.books.ebooks': 'E-kirjat',
+  'lumen.books.filter.author': 'Kirjailija',
+  'lumen.books.filter.firstPublishYear': 'Ensijulkaisuvuosi',
+  'lumen.books.filter.firstPublishYearHint': 'Neljä numeroa tai before-1970',
+  'lumen.books.filter.language': 'Kirjan kielikoodi',
+  'lumen.books.filter.languageHint': 'Kolmikirjaiminen koodi, kuten eng',
+  'lumen.books.filter.minimumRating': 'Kirjan vähimmäisarvosana',
+  'lumen.books.filter.narrator': 'Lukija',
+  'lumen.books.filter.ratingHint': '1–5 tähteä puolen tähden välein',
+  'lumen.books.filter.title': 'Nimi',
+  'lumen.books.findSeries': 'Etsi kirjasarja',
+  'lumen.books.format': 'Muoto',
+  'lumen.books.genre.biography': 'Elämäkerrat',
+  'lumen.books.genre.business': 'Liiketoiminta',
+  'lumen.books.genre.fantasy': 'Fantasia',
+  'lumen.books.genre.historical-fiction': 'Historiallinen kaunokirjallisuus',
+  'lumen.books.genre.history': 'Historia',
+  'lumen.books.genre.horror': 'Kauhu',
+  'lumen.books.genre.mystery': 'Mysteerit',
+  'lumen.books.genre.poetry': 'Runous',
+  'lumen.books.genre.romance': 'Romantiikka',
+  'lumen.books.genre.science-fiction': 'Tieteiskirjallisuus',
+  'lumen.books.genre.thriller': 'Jännitys',
+  'lumen.books.genre.young-adult': 'Nuortenkirjallisuus',
+  'lumen.books.genreSortHeading': '{count} lajityyppiä · {sort} {catalog}',
+  'lumen.books.headingSort.fewestEditionsHeading': 'Vähiten painoksia',
+  'lumen.books.headingSort.leastPopularHeading': 'Vähiten suositut',
+  'lumen.books.headingSort.lowestRatedHeading': 'Heikoimmin arvioidut',
+  'lumen.books.headingSort.mostEditionsHeading': 'Eniten painoksia',
+  'lumen.books.headingSort.new': 'Uudet',
+  'lumen.books.headingSort.oldest': 'Vanhimmat',
+  'lumen.books.headingSort.popular': 'Suositut',
+  'lumen.books.headingSort.random': 'Satunnaiset',
+  'lumen.books.headingSort.topRated': 'Parhaiten arvioidut',
+  'lumen.books.headingSort.trending': 'Nousussa',
+  'lumen.books.inLibrary': 'Kirjastossa',
+  'lumen.books.inYourLibrary': 'Kirjastossasi',
+  'lumen.books.library': 'Kirjasto',
+  'lumen.books.libraryCheckIncomplete': 'Kirjaston tarkistus jäi kesken',
+  'lumen.books.libraryCheckLimit':
+    'Kirjasto ylittää tarkistusrajan. Ei vielä -suodattimen tulokset on piilotettu, jotta kirjastossa olevia kirjoja ei merkitä virheellisesti.',
+  'lumen.books.libraryCheckRetry':
+    'Päivitä sivu, niin kirjaston tarkistusta yritetään uudelleen.',
+  'lumen.books.libraryCheckUnavailable': 'Kirjastoa ei voi tarkistaa',
+  'lumen.books.libraryStatusUnknown':
+    'Osa tämän sivun kirjoista on piilotettu, koska ei voitu varmistaa, ovatko ne kirjastossa. Näet ne valitsemalla Kaikki.',
+  'lumen.books.loadError': 'Kirjoja ei voitu ladata',
+  'lumen.books.loadMoreBooks': 'Lataa lisää kirjoja',
+  'lumen.books.loadMoreError': 'Lisää kirjoja ei voitu ladata.',
+  'lumen.books.loadingMore': 'Ladataan lisää…',
+  'lumen.books.newReleases': 'Uutuudet',
+  'lumen.books.noFormatInLibrary':
+    'Tässä kirjastossa ei ole saatavilla: {format}.',
+  'lumen.books.noMatches':
+    'Tässä näkymässä ei ole hakuehtoja vastaavia kirjoja.',
+  'lumen.books.notYet': 'Ei vielä',
+  'lumen.books.overview': 'Yleiskatsaus',
+  'lumen.books.recommendations': 'Kirjasuositukset',
+  'lumen.books.retry': 'Yritä uudelleen',
+  'lumen.books.rowLoadError': 'Rivin lataaminen epäonnistui',
+  'lumen.books.search': 'Hae {catalog}…',
+  'lumen.books.searchAudiobooks': 'äänikirjoja ja lukijoita',
+  'lumen.books.searchBooks': 'kirjoja ja kirjailijoita',
+  'lumen.books.searchBooksButton': 'Hae kirjoja',
+  'lumen.books.seeAll': 'Näytä kaikki',
+  'lumen.books.sort': 'Lajittele',
+  'lumen.books.sort.fewestEditions': 'Vähiten painoksia',
+  'lumen.books.sort.leastPopular': 'Vähiten suosituimmat',
+  'lumen.books.sort.lowestRated': 'Heikoimmin arvioidut',
+  'lumen.books.sort.mostEditions': 'Eniten painoksia',
+  'lumen.books.sort.newest': 'Uusimmat',
+  'lumen.books.sort.oldest': 'Vanhimmat',
+  'lumen.books.sort.popular': 'Suosituimmat',
+  'lumen.books.sort.random': 'Satunnaisjärjestys',
+  'lumen.books.sort.rating': 'Arvosana',
+  'lumen.books.sort.trending': 'Nost in suosiossa',
+  'lumen.books.sortBy': 'Lajittele…',
+  'lumen.books.topRated': 'Parhaiten arvioidut',
+  'lumen.books.viewAllSeriesResults': 'Näytä kaikki sarjahaun tulokset',
+  'lumen.browse.4k': '4K',
+  'lumen.browse.4kUnavailable': '4K-sisältöä ei voi selata',
+  'lumen.browse.all': 'Kaikki',
+  'lumen.browse.allLanguages': 'Kaikki kielet',
+  'lumen.browse.allSoFar': 'Siinä kaikki toistaiseksi',
+  'lumen.browse.any': 'Mikä tahansa',
+  'lumen.browse.anyCountry': 'Kaikki maat',
+  'lumen.browse.anyNetwork': 'Kaikki kanavat',
+  'lumen.browse.anyRating': 'Kaikki luokitukset',
+  'lumen.browse.anyStatus': 'Kaikki tilat',
+  'lumen.browse.applyFilters': 'Käytä suodattimia',
+  'lumen.browse.applyTitle': 'Käytä nimeä',
+  'lumen.browse.availability': 'Saatavuus',
+  'lumen.browse.availabilityQuality': 'Saatavilla oleva laatu',
+  'lumen.browse.availabilitySettings': 'saatavuusasetukset',
+  'lumen.browse.browseBy': 'Selaa luokittain',
+  'lumen.browse.browseGenres': 'Selaa lajityyppejä',
+  'lumen.browse.checkedPopular': 'Tarkistettu {count} suosituinta: {media}.',
+  'lumen.browse.clearFilters': 'Tyhjennä Tutustu-näkymän suodattimet',
+  'lumen.browse.filters': 'Suodattimet',
+  'lumen.browse.filtersDone': 'Näytä tulokset',
+  'lumen.browse.removeFilter': 'Poista {name}',
+  'lumen.browse.notFilter': 'Ei: {name}',
+  'lumen.browse.activeFilters': 'Käytössä olevat suodattimet',
+  'lumen.filters.clearAll': 'Tyhjennä kaikki',
+  'lumen.search.someSourcesFailed': 'Osa lähteistä ei vastannut ({sources}).',
+  'lumen.search.source.books': 'Kirjat',
+  'lumen.search.source.comics': 'Sarjakuvat',
+  'lumen.search.source.titles': 'Elokuvat, sarjat ja musiikki',
+  'lumen.search.source.some': 'osa palveluista',
+  'lumen.detail.moreActions': 'Lisää toimintoja',
+  'lumen.detail.more': 'Lisää',
+  'lumen.detail.close': 'Sulje',
+  'lumen.detail.showMore': 'Näytä lisää',
+  'lumen.detail.showLess': 'Näytä vähemmän',
+  'lumen.account.jumpTo': 'Siirry kohtaan',
+  'lumen.account.importLists': 'Tuo listoja',
+  'lumen.me.importLists': 'Tuo listoja',
+  'lumen.me.importListsHelp':
+    'IMDb:n katselulistat sekä Goodreadsin ja Hardcoverin kirjahyllyt',
+  'lumen.music.player.hearth': 'Hearth-sovellus',
+  'lumen.music.player.hearthHelp':
+    'Avaa sisällön tämän puhelimen Hearth-sovelluksessa.',
+  'lumen.music.backToDiscover': 'Takaisin Tutustu-näkymään',
+  'lumen.adminSettings.musicAppsTitle': 'Musiikkisovellukset',
+  'lumen.adminSettings.musicAppsHelp':
+    'Sovellukset, jotka käyttäjät voivat valita musiikin toistoon. Aurral on valittavissa vain, jos Aurral-palvelu on määritetty, ja Hearth vain Android-puhelimilla. Jos yhtään sovellusta ei ole käytössä, Toista-toiminto ei ole käytettävissä, mutta kappaleiden esikuuntelu toimii edelleen.',
+  'lumen.adminSettings.musicDefaultApp': 'Oletussovellus',
+  'lumen.adminSettings.youPageTitle': 'Sinä-sivu',
+  'lumen.adminSettings.youPageHelp':
+    'Määrittää, mitä muut kuin ylläpitäjät näkevät Sinä-sivullaan. Ylläpitäjät näkevät aina kaiken, jotta pääsy asetuksiin säilyy. Piilotetussa asetuksessa pysyy käyttäjän tallentama valinta tai oletusarvo, jos valintaa ei ole tallennettu.',
+  'lumen.adminSettings.youPageHide': 'Piilota Sinä-sivu',
+  'lumen.adminSettings.youPageHideHelp':
+    'Piilottaa Sinä-välilehden puhelimissa. Oma profiili ja Kirjaudu ulos pysyvät valikossa.',
+  'lumen.adminSettings.youPageShow': 'Näytä {section}',
+  'lumen.podcasts.followingFilter': 'Seuratut',
+  'lumen.podcasts.filterAll': 'Kaikki',
+  'lumen.podcasts.filterFollowing': 'Seuratut',
+  'lumen.podcasts.filterNotFollowing': 'Ei seuratut',
+  'lumen.podcasts.noneFollowed':
+    'Et vielä seuraa yhtäkään näistä podcasteista.',
+  'lumen.podcasts.allFollowed': 'Seuraat jo kaikkia täällä olevia podcasteja.',
+  'lumen.browse.clearNetwork': 'Poista kanavasuodatin: {name}',
+  'lumen.browse.clearStudio': 'Poista studiosuodatin: {name}',
+  'lumen.browse.clearSubjectTags': 'Poista aihetunnisteiden suodatus',
+  'lumen.browse.contentRating': 'Ikäraja',
+  'lumen.browse.countries': 'maat',
+  'lumen.browse.countryOfOrigin': 'Alkuperämaa',
+  'lumen.browse.excludeStatus': 'Sulje pois tilan perusteella',
+  'lumen.browse.excludeStudio': 'Sulje studio pois',
+  'lumen.browse.filterByTitle': 'Suodata nimen mukaan',
+  'lumen.browse.follow': 'Seuraa: {name}',
+  'lumen.browse.genreArtwork': 'lajityyppien kuvitus',
+  'lumen.browse.genres': 'lajityypit',
+  'lumen.browse.hd': 'HD',
+  'lumen.browse.libraryOrder': 'Kirjaston järjestys',
+  'lumen.browse.loadFailed': 'Lataaminen epäonnistui: {what}',
+  'lumen.browse.loadMoreFailure': 'Lisää tuloksia ei voitu ladata.',
+  'lumen.browse.loadingMore': 'Ladataan lisää…',
+  'lumen.browse.loadingStreamingRegion': 'Ladataan suoratoistoaluetta…',
+  'lumen.browse.lookFurther': 'Jatka etsimistä',
+  'lumen.browse.moreFilters': 'Lisää suodattimia',
+  'lumen.browse.movieGenreHeading': 'Elokuvien lajityypit',
+  'lumen.browse.movieHeading': 'Elokuvat',
+  'lumen.browse.network': 'Kanava',
+  'lumen.browse.noGenres': 'Lajityyppejä ei löytynyt.',
+  'lumen.browse.noneFoundYet': 'Ei vielä tuloksia',
+  'lumen.browse.notOnServer': 'Ei palvelimella {server}',
+  'lumen.browse.nothingHere': 'Täällä ei ole mitään',
+  'lumen.browse.onServer': 'Palvelimella {server}',
+  'lumen.browse.originalLanguage': 'Alkuperäinen kieli',
+  'lumen.browse.originalLanguages': 'alkuperäiset kielet',
+  'lumen.browse.productionStudios': 'Tuotantostudiot',
+  'lumen.browse.range.apply': 'Ota käyttöön: {name}',
+  'lumen.browse.range.clear': 'Tyhjennä: {name}',
+  'lumen.browse.range.dates.high': 'Julkaistu viimeistään',
+  'lumen.browse.range.dates.label': 'Julkaisupäivän suodatin',
+  'lumen.browse.range.dates.low': 'Julkaistu aikaisintaan',
+  'lumen.browse.range.dates.name': 'Julkaisupäivät',
+  'lumen.browse.range.from': 'Alkaen',
+  'lumen.browse.range.invalidOrder': 'Alaraja ei saa ylittää ylärajaa.',
+  'lumen.browse.range.invalidSavedDate':
+    'Tallennetussa päivämääräsuodattimessa on virheellinen päivämäärä. Anna kelvollinen päivämäärä tai tyhjennä suodatin.',
+  'lumen.browse.range.rating.high': 'Enimmäisarvosana',
+  'lumen.browse.range.rating.label': 'TMDB-arvosanan suodatin',
+  'lumen.browse.range.rating.low': 'Vähimmäisarvosana',
+  'lumen.browse.range.rating.name': 'Arvosana',
+  'lumen.browse.range.runtime.high': 'Enimmäiskesto (minuutteina)',
+  'lumen.browse.range.runtime.label': 'Kestosuodatin',
+  'lumen.browse.range.runtime.low': 'Vähimmäiskesto (minuutteina)',
+  'lumen.browse.range.runtime.name': 'Kesto',
+  'lumen.browse.range.to': '–',
+  'lumen.browse.range.toPlaceholder': 'Enintään',
+  'lumen.browse.range.votes.high': 'Äänten enimmäismäärä',
+  'lumen.browse.range.votes.label': 'TMDB-äänimäärän suodatin',
+  'lumen.browse.range.votes.low': 'Äänten vähimmäismäärä',
+  'lumen.browse.range.votes.name': 'Äänimäärä',
+  'lumen.browse.ratingRange': '{low}–{high}',
+  'lumen.browse.searchMovies': 'Hae elokuvia…',
+  'lumen.browse.searchSeries': 'Hae sarjoja…',
+  'lumen.browse.seriesGenreHeading': 'Sarjojen lajityypit',
+  'lumen.browse.seriesHeading': 'Sarjat',
+  'lumen.browse.seriesStatus': 'Sarjan tila',
+  'lumen.browse.seriesStatusOption.0': 'Jatkuu',
+  'lumen.browse.seriesStatusOption.1': 'Suunnitteilla',
+  'lumen.browse.seriesStatusOption.2': 'Tuotannossa',
+  'lumen.browse.seriesStatusOption.3': 'Päättynyt',
+  'lumen.browse.seriesStatusOption.4': 'Peruttu',
+  'lumen.browse.seriesStatusOption.5': 'Pilottijakso',
+  'lumen.browse.showHdResults': 'Näytä HD-tulokset',
+  'lumen.browse.sort': 'Lajittele',
+  'lumen.browse.sortOption.earliestReleaseDate': 'Varhaisin julkaisupäivä',
+  'lumen.browse.sortOption.fewestVotes': 'Vähiten ääniä',
+  'lumen.browse.sortOption.highestRevenue': 'Suurimmat tuotot',
+  'lumen.browse.sortOption.latestReleaseDate': 'Myöhäisin julkaisupäivä',
+  'lumen.browse.sortOption.leastPopular': 'Vähiten suositut',
+  'lumen.browse.sortOption.lowestRated': 'Heikoimmin arvioidut',
+  'lumen.browse.sortOption.lowestRevenue': 'Pienimmät tuotot',
+  'lumen.browse.sortOption.mostVotes': 'Eniten ääniä',
+  'lumen.browse.sortOption.newest': 'Uusimmat',
+  'lumen.browse.sortOption.oldest': 'Vanhimmat',
+  'lumen.browse.sortOption.popular': 'Suositut',
+  'lumen.browse.sortOption.titleAZ': 'Alkuperäinen nimi A–Z',
+  'lumen.browse.sortOption.titleZA': 'Alkuperäinen nimi Z–A',
+  'lumen.browse.sortOption.topRated': 'Parhaiten arvioidut',
+  'lumen.browse.streamingServices': 'Suoratoistopalvelut',
+  'lumen.browse.subjectTags': 'Aihemerkinnät',
+  'lumen.browse.subtitle.hoverOneClick':
+    'Vie osoitin julisteen päälle, niin voit lähettää pyynnön yhdellä napsautuksella.',
+  'lumen.browse.subtitle.hoverRequest':
+    'Vie osoitin julisteen päälle, niin voit lähettää pyynnön.',
+  'lumen.browse.subtitle.openPoster':
+    'Avaa juliste, niin voit lähettää pyynnön.',
+  'lumen.browse.subtitle.selectedSeasons':
+    'Valitse haluamasi kaudet kunkin sarjan omalla sivulla.',
+  'lumen.browse.subtitle.serverAvailability':
+    'Vihreä valintamerkki kertoo, että nimike on saatavilla palvelimella {server}.',
+  'lumen.browse.subtitle.tapOneTap':
+    'Lähetä pyyntö yhdellä napautuksella painamalla julisteen +-painiketta.',
+  'lumen.browse.subtitle.tapRequest':
+    'Lähetä pyyntö napauttamalla julisteen +-painiketta.',
+  'lumen.browse.subtitle.wholeSeries':
+    'Pyyntö koskee koko sarjaa. Haluatko vain osan kausista? Poista tarpeettomien kausien valinta sarjan sivulla.',
+  'lumen.browse.title': 'Nimi',
+  'lumen.browse.tryFilters': 'Kokeile vaihtaa suodattimia.',
+  'lumen.browse.useSavedDefault': 'Käytä tallennettua oletusta',
+  'lumen.bulkBooks.advancedOptions': 'Pyynnön lisäasetukset',
+  'lumen.bulkBooks.audiobook': 'Äänikirja',
+  'lumen.bulkBooks.bookService': 'Kirjapalvelu',
+  'lumen.bulkBooks.bookServices': 'kirjapalvelut',
+  'lumen.bulkBooks.close': 'Sulje',
+  'lumen.bulkBooks.ebook': 'E-kirja',
+  'lumen.bulkBooks.format': 'Muoto',
+  'lumen.bulkBooks.ineligible': 'Kirjastossa, pyydetty tai estetty',
+  'lumen.bulkBooks.loadMore': 'Lataa lisää kirjoja',
+  'lumen.bulkBooks.loadMoreFailure': 'Lisää kirjoja ei voitu ladata.',
+  'lumen.bulkBooks.loadingServiceOptions': 'Ladataan kirjapalvelun asetuksia…',
+  'lumen.bulkBooks.me': 'Minä',
+  'lumen.bulkBooks.metadataProfile': 'Metatietoprofiili',
+  'lumen.bulkBooks.optionsLoadFailed':
+    'Kirjapyynnön asetuksia ei voitu ladata.',
+  'lumen.bulkBooks.qualityProfile': 'Laatuprofiili',
+  'lumen.bulkBooks.requestAs': 'Pyydä käyttäjän nimissä',
+  'lumen.bulkBooks.requestTags': 'Pyynnön tunnisteet',
+  'lumen.bulkBooks.resultSummary':
+    'Pyydetty: {created}, ohitettu: {skipped}, epäonnistunut: {failed}.',
+  'lumen.bulkBooks.rootFolder': 'Juurikansio',
+  'lumen.bulkBooks.selectedCount': 'Valittu {selected}/{limit}',
+  'lumen.bulkBooks.serviceOptions': 'kirjapalvelun asetukset',
+  'lumen.bulkBooks.submit': 'Pyydä valitut kirjat',
+  'lumen.bulkBooks.submitFailure': 'Yhteispyyntöä ei voitu lähettää.',
+  'lumen.bulkBooks.title': 'Pyydä kirjoja',
+  'lumen.bulkBooks.useDefault': 'Käytä oletusta',
+  'lumen.calendar.allMonitored': 'Kaikki seuratut julkaisut',
+  'lumen.calendar.allSources': 'kaikki julkaisulähteet',
+  'lumen.calendar.audiobook': 'Äänikirja',
+  'lumen.calendar.available': 'Saatavilla',
+  'lumen.calendar.category.game': 'PC-peli',
+  'lumen.calendar.category.modern': 'Moderni emulointi',
+  'lumen.calendar.category.retro': 'Retroemulointi',
+  'lumen.calendar.changedFrom':
+    'Julkaisupäivä vaihtui {changed}: {previous} → {date}.',
+  'lumen.calendar.changedTo': 'uusi julkaisupäivä {date} (muutettu {changed})',
+  'lumen.calendar.dateType.albumRelease': 'Albumin julkaisu',
+  'lumen.calendar.dateType.bookRelease': 'Kirjan julkaisu',
+  'lumen.calendar.dateType.digitalRelease': 'Digitaalinen julkaisu',
+  'lumen.calendar.dateType.episodeRelease': 'Jakson julkaisu',
+  'lumen.calendar.dateType.gameRelease': 'Pelin julkaisu',
+  'lumen.calendar.dateType.issueRelease': 'Numeron julkaisu',
+  'lumen.calendar.dateType.physicalRelease': 'Fyysinen julkaisu',
+  'lumen.calendar.dateType.theatricalRelease': 'Teatteriensi-ilta',
+  'lumen.calendar.description':
+    'Hankintapalvelujesi tulevat elokuva-, sarja-, musiikki-, kirja-, sarjakuva-, aikakauslehti-, PC-peli- ja emulointijulkaisut.',
+  'lumen.calendar.episode': 'Kausi {season}, jakso {episode}',
+  'lumen.calendar.filters': 'Kalenterin suodattimet',
+  'lumen.calendar.includeUnmonitored': 'Näytä myös nimikkeet, joita ei seurata',
+  'lumen.calendar.invalidResponse':
+    'Julkaisukalenterin vastaus on virheellinen.',
+  'lumen.calendar.loading': 'Ladataan julkaisuja…',
+  'lumen.calendar.media.albums': 'Musiikkialbumit',
+  'lumen.calendar.media.allMedia': 'Kaikki media',
+  'lumen.calendar.media.books': 'Kirjat',
+  'lumen.calendar.media.comics': 'Sarjakuvat',
+  'lumen.calendar.media.games': 'Pelit ja emulointi',
+  'lumen.calendar.media.magazines': 'Aikakauslehdet',
+  'lumen.calendar.media.movies': 'Elokuvat',
+  'lumen.calendar.media.series': 'Sarjat',
+  'lumen.calendar.mediaType': 'Mediatyyppi',
+  'lumen.calendar.month': 'Kuukausi',
+  'lumen.calendar.myRequests': 'Omat pyynnöt',
+  'lumen.calendar.nextMonth': 'Seuraava kuukausi',
+  'lumen.calendar.noMatches':
+    'Valitulta kuukaudelta ei löytynyt rajaukseen sopivia julkaisuja.',
+  'lumen.calendar.noReturned':
+    'Vastanneet lähteet eivät palauttaneet julkaisuja.',
+  'lumen.calendar.partialSources':
+    'Osaan julkaisulähteistä ei saatu yhteyttä. Niiden julkaisuja saattaa puuttua.',
+  'lumen.calendar.partialTitle': 'Osaan julkaisulähteistä ei saatu yhteyttä.',
+  'lumen.calendar.partialBody': 'Niiden julkaisuja saattaa puuttua.',
+  'lumen.calendar.previousMonth': 'Edellinen kuukausi',
+  'lumen.calendar.releases': 'julkaisua',
+  'lumen.calendar.requestedFor': 'Pyydetty alustalle {platform}',
+  'lumen.calendar.retryFailed':
+    'Uusi yritys epäonnistui: {error} Näytetään aiemmat tulokset.',
+  'lumen.calendar.scope': 'Rajaus',
+  'lumen.calendar.showMore': 'Näytä lisää julkaisuja',
+  'lumen.calendar.title': 'Julkaisukalenteri',
+  'lumen.calendar.truncated':
+    'Tulosten enimmäismäärä on saavutettu. Valitse mediatyyppi, niin näet lisää julkaisuja.',
+  'lumen.calendar.upcoming': 'Tulossa',
+  'lumen.cards.titleView': 'Nimien näyttö',
+  'lumen.cards.titleViewAction': '{view}: {action}',
+  'lumen.cards.titleViewAlways': 'Näytä nimet julisteissa aina',
+  'lumen.cards.titleViewOnHover':
+    'Näytä nimi, kun osoitin on julisteen päällä tai juliste on kohdistettu',
+  'lumen.cards.outOn': 'Ilmestyy {date}',
+  'lumen.cards.requestEarly': 'Pyydä ennakkoon',
+  'lumen.cards.ebook': 'e-kirja',
+  'lumen.cards.audiobook': 'äänikirja',
+  'lumen.cards.requestFormat': 'Pyydä: {format}',
+  'lumen.cards.requestAnyway': 'Pyydä silti',
+  'lumen.cards.bookRequested': 'Pyydetty: {title} · {format}',
+  'lumen.cards.requestBookAnywayLabel':
+    'Pyydä silti: {title}. Saatavuutta kirjastossa ei tiedetä.',
+  'lumen.cards.requestBookFormatLabel': 'Pyydä: {title} ({format})',
+  'lumen.cards.listen': 'Kuuntele',
+  'lumen.cards.read': 'Lue',
+  'lumen.cards.chooseNarrator': 'Valitse lukija',
+  'lumen.requestSummary.season': 'Kausi {numbers}',
+  'lumen.requestSummary.seasons': 'Kaudet {numbers}',
+  'lumen.requestSummary.title4k': '{title} 4K-laadulla',
+  'lumen.requestSummary.requestedSeasons': 'Pyydetty: {title} · {seasons}',
+  'lumen.requestSummary.submitted': 'Pyyntö lähetetty: {title}',
+  'lumen.requestSummary.approvalRequested': 'Hyväksyntää pyydetty: {title}',
+  'lumen.requestSummary.movieRequested': 'Pyydetty: {title}',
+  'lumen.requestSummary.movieRequested4k': 'Pyydetty: {title} 4K-laadulla',
+  'lumen.requestSummary.episodesRequested': 'Jaksoja pyydetty: {title}',
+  'lumen.category.adminHelp':
+    'Ylläpitäjä voi ottaa kategorian käyttöön SeerrNG:ssä kohdassa Asetukset › Yleiset › Mediakategoriat.',
+  'lumen.category.backDiscover': 'Palaa Tutustu-sivulle',
+  'lumen.category.disabledForAccount':
+    'Tämä kategoria ei ole käytössä tililläsi.',
+  'lumen.clientTokens.access': 'Käyttöoikeus',
+  'lumen.clientTokens.copied': 'Tunniste kopioitu.',
+  'lumen.clientTokens.copyFailure': 'Kopioi tunniste kentästä itse.',
+  'lumen.clientTokens.copyToken': 'Kopioi tunniste',
+  'lumen.clientTokens.createFailure':
+    'Tunnisteen luontia ei voitu vahvistaa. Tarkista tunnisteluettelo ennen kuin yrität uudelleen.',
+  'lumen.clientTokens.createToken': 'Luo tunniste',
+  'lumen.clientTokens.day': '{count} päivä',
+  'lumen.clientTokens.days': '{count} päivää',
+  'lumen.clientTokens.description':
+    'Yhdistä asiakassovellus tilisi selaus- tai pyyntöoikeuksilla. Voimassa olevia tunnisteita voi olla enintään kymmenen. Salasanan vaihtaminen mitätöi ne.',
+  'lumen.clientTokens.discover': 'Tutustu',
+  'lumen.clientTokens.discoverAndRequest': 'Selaus ja pyynnöt',
+  'lumen.clientTokens.discoverOnly': 'Vain selaus',
+  'lumen.clientTokens.dismissToken': 'Sulje tunnistenäkymä',
+  'lumen.clientTokens.empty': 'Ei vielä asiakastunnisteita.',
+  'lumen.clientTokens.expired': 'Vanhentunut',
+  'lumen.clientTokens.expires': 'Vanhenee',
+  'lumen.clientTokens.expiresAfter': 'Voimassa',
+  'lumen.clientTokens.keepToken': 'Säilytä tunniste',
+  'lumen.clientTokens.limitReached':
+    'Mitätöi jokin nykyinen asiakastunniste ennen uuden luomista.',
+  'lumen.clientTokens.loadFailureTitle': 'Asiakastunnisteita ei voitu ladata',
+  'lumen.clientTokens.loadForbidden': 'Sinulla ei ole oikeutta tehdä tätä.',
+  'lumen.clientTokens.loadNetworkFailure':
+    'Palvelimeen ei saatu yhteyttä. Tarkista yhteys ja yritä uudelleen.',
+  'lumen.clientTokens.loadOffline':
+    'Olet offline-tilassa. Tarkista yhteys ja yritä uudelleen.',
+  'lumen.clientTokens.loadRateLimited':
+    'Liian monta pyyntöä. Odota minuutti ja yritä uudelleen.',
+  'lumen.clientTokens.loadServerFailure':
+    'Palvelimessa ilmeni ongelma. Yritä hetken kuluttua uudelleen.',
+  'lumen.clientTokens.loadSessionExpired':
+    'Istuntosi päättyi. Kirjaudu uudelleen sisään.',
+  'lumen.clientTokens.loadTimeout':
+    'Palvelin ei vastannut ajoissa. Yritä uudelleen.',
+  'lumen.clientTokens.loadUnknownFailure': 'Lataus epäonnistui',
+  'lumen.clientTokens.loading': 'Ladataan asiakastunnisteita…',
+  'lumen.clientTokens.newToken': 'Uusi tunniste',
+  'lumen.clientTokens.newTokenLabel': 'Uusi asiakastunniste',
+  'lumen.clientTokens.request': 'Pyydä',
+  'lumen.clientTokens.requestOnly': 'Vain pyynnöt',
+  'lumen.clientTokens.retry': 'Yritä uudelleen',
+  'lumen.clientTokens.revoke': 'Mitätöi',
+  'lumen.clientTokens.revokeBody':
+    'Tunnisteen ”{name}” käyttöoikeus päättyy heti.',
+  'lumen.clientTokens.revokeFailure':
+    'Tunnisteen mitätöintiä ei voitu vahvistaa. Päivitä luettelo ennen kuin yrität uudelleen.',
+  'lumen.clientTokens.revokeNamed': 'Mitätöi tunniste {name}',
+  'lumen.clientTokens.revokeTitle': 'Mitätöidäänkö tunniste?',
+  'lumen.clientTokens.revokeToken': 'Mitätöi tunniste',
+  'lumen.clientTokens.revoked': 'Tunniste mitätöity.',
+  'lumen.clientTokens.secretShownOnce':
+    'Kopioi tunnus nyt. SeerrNG näyttää sen vain kerran.',
+  'lumen.clientTokens.title': 'Asiakastunnukset',
+  'lumen.clientTokens.tokenName': 'Tunnuksen nimi',
+  'lumen.clientTokens.yourTokens': 'Omat tunnukset',
+  'lumen.collectors.description':
+    'Seuraamiesi keräilijöiden jakamia julkaisuja. Jokaisen kohdalla kerrotaan, miksi se näkyy täällä.',
+  'lumen.collectors.empty':
+    'Seuraamasi keräilijät eivät ole vielä jakaneet mitään.',
+  'lumen.collectors.followArtist': 'Seuraa artistin julkaisuja',
+  'lumen.collectors.followFailed': 'Artistin seuraaminen ei onnistunut.',
+  'lumen.collectors.followNotConfirmed':
+    'Seurannan aloittamista ei vahvistettu.',
+  'lumen.collectors.followedNotice': 'Artisti lisättiin seurattuihin.',
+  'lumen.collectors.following': 'Seuratut',
+  'lumen.collectors.followingProgress': 'Aloitetaan seuranta…',
+  'lumen.collectors.noAlbum': 'Luettelosta ei löytynyt vastaavaa albumia',
+  'lumen.collectors.openAlbum': 'Avaa albumi',
+  'lumen.collectors.openSettings': 'Avaa Soulseek-asetukset',
+  'lumen.collectors.sharedMany': 'Jakanut {count} luotettua keräilijää',
+  'lumen.collectors.sharedOne': 'Jakanut {count} luotettu keräilijä',
+  'lumen.collectors.title': 'Keräilijöiden poiminnat',
+  'lumen.collectors.unavailable':
+    'Keräilijöiden poiminnat edellyttävät slskdN-palvelua, jossa sosiaalinen federaatio on käytössä. Ylläpitäjä voi yhdistää palvelun kohdassa Asetukset → Palvelut.',
+  'lumen.collectors.what': 'keräilijöiden poiminnat',
+  'lumen.common.request': 'Pyydä',
+  'lumen.common.requestFailed': 'Pyyntöä ei voitu lähettää.',
+  'lumen.common.requestSubmitted': 'Pyyntö lähetetty.',
+  'lumen.common.retry': 'Yritä uudelleen',
+  'lumen.detail.advancedOptions': 'Pyynnön lisäasetukset',
+  'lumen.detail.confirmPinFailure':
+    'Tallennettua asetusta ({preference}) ei voitu vahvistaa.',
+  'lumen.detail.creditPreference': 'tekijätiedot',
+  'lumen.detail.crew': 'Työryhmä',
+  'lumen.detail.default': 'oletus',
+  'lumen.detail.folder': 'Kansio',
+  'lumen.detail.ignoreQuota': 'Ohita pyyntökiintiö',
+  'lumen.detail.keepOpen': 'Pidä auki: {label}',
+  'lumen.detail.loadMovie': 'Elokuvaa ei voitu ladata',
+  'lumen.detail.loadSeries': 'Sarjaa ei voitu ladata',
+  'lumen.detail.movieDetails': 'Elokuvan tiedot',
+  'lumen.detail.movieDetailsPreference': 'elokuvan tiedot',
+  'lumen.movie.collection': 'Kokoelma',
+  'lumen.movie.collectionSize': 'Kokoelmassa on {count} elokuvaa',
+  'lumen.movie.collectionLoading': 'Ladataan kokoelman tietoja…',
+  'lumen.movie.collectionLoadFailed': 'Kokoelman tietoja ei voitu ladata.',
+  'lumen.detail.tvDetails': 'Sarjan tiedot',
+  'lumen.detail.tvDetailsPreference': 'sarjan tiedot',
+  'lumen.detail.bookDetails': 'Kirjan tiedot',
+  'lumen.detail.bookDetailsPreference': 'kirjan tiedot',
+  'lumen.detail.albumDetails': 'Albumin tiedot',
+  'lumen.detail.albumDetailsPreference': 'albumin tiedot',
+  'lumen.detail.artistListPreference': 'artistiluettelo',
+  'lumen.detail.collectionPreference': 'kokoelma',
+  'lumen.bookDetail.collectionTitle': 'Kokoelma',
+  'lumen.bookDetail.collectionSize': 'Kokoelman koko: {count} kirjaa',
+  'lumen.bookDetail.loadingCollection': 'Ladataan kokoelmaa…',
+  'lumen.detail.languageProfile': 'Kieliprofiili',
+  'lumen.detail.loadingServers': 'Ladataan palvelimia…',
+  'lumen.detail.me': 'Minä',
+  'lumen.detail.metadataLanguage': 'Metatietojen kieli',
+  'lumen.detail.noCredits': 'Tekijätietoja ei ole saatavilla.',
+  'lumen.detail.noServer':
+    'Valittavissa ei ole {service}-palvelinta. SeerrNG käyttää oletusasetuksiaan.',
+  'lumen.detail.noSubjectTags': 'Ei aihetunnisteita.',
+  'lumen.detail.overview': 'Kuvaus',
+  'lumen.detail.overviewUnavailable': 'Kuvausta ei ole saatavilla',
+  'lumen.detail.overviewPreference': 'kuvaus',
+  'lumen.detail.openFullCast': 'Näytä kaikki näyttelijät',
+  'lumen.detail.openFullCrew': 'Näytä koko työryhmä',
+  'lumen.detail.quality': 'Laatu',
+  'lumen.detail.requestAs': 'Pyydä käyttäjänä',
+  'lumen.detail.requestTags': 'Pyynnön tunnisteet',
+  'lumen.detail.savePinFailure':
+    'Asetusta ”{preference}” ei voitu tallentaa. Yritä uudelleen.',
+  'lumen.detail.seasonOrder': 'Kausien järjestys',
+  'lumen.detail.server': 'Palvelin',
+  'lumen.detail.showAllCredits': 'Näytä kaikki {count} tekijää',
+  'lumen.detail.showFewerCredits': 'Näytä vähemmän tekijöitä',
+  'lumen.detail.showSubjectTags': 'Näytä aihetunnisteet',
+  'lumen.detail.sonarrDefault': 'Sonarrin oletus',
+  'lumen.detail.starring': 'Pääosissa',
+  'lumen.detail.subjectTagPreference': 'aihetunniste',
+  'lumen.detail.subjectTags': 'Aihetunnisteet',
+  'lumen.detail.trailer': 'Traileri',
+  'lumen.discover.added': 'Lisätty {date}',
+  'lumen.discover.browseByGenre': 'Selaa lajityypeittäin',
+  'lumen.discover.discoverTitles': 'Tutustu nimikkeisiin',
+  'lumen.discover.newOn': 'Uutta palvelimella {server}',
+  'lumen.discover.noPopularTitles': 'Suosittuja nimikkeitä ei ole saatavilla',
+  'lumen.discover.popularBooks': 'Suositut kirjat',
+  'lumen.discover.searchVideo': 'Elokuvat ja sarjat…',
+  'lumen.discover.shelfLoadFailed': 'Hyllyn lataaminen ei onnistunut',
+  'lumen.discover.trending': 'Nousussa',
+  'lumen.discover.trendingThisWeek': 'Tällä viikolla nousussa',
+  'lumen.discoveryAccounts.accountsWhat': 'seurantatilit',
+  'lumen.discoveryAccounts.allowWrites':
+    'Salli tietojen kirjoittaminen palveluun {provider}',
+  'lumen.discoveryAccounts.anilistIncomplete': 'AniList-valtuutus jäi kesken.',
+  'lumen.discoveryAccounts.applicationUrl':
+    'Yhdistä Trakt avaamalla Lumen SeerrNG:lle määritetyssä sovellusosoitteessa.',
+  'lumen.discoveryAccounts.askAdministrator':
+    'Pyydä SeerrNG:n ylläpitäjää määrittämään integraatio.',
+  'lumen.discoveryAccounts.authorizationCode':
+    'Palvelun {provider} valtuutuskoodi',
+  'lumen.discoveryAccounts.authorizeProvider': 'Valtuuta palvelussa {provider}',
+  'lumen.discoveryAccounts.cancel': 'Peruuta',
+  'lumen.discoveryAccounts.cancelConnection':
+    'Peruuta yhdistäminen palveluun {provider}',
+  'lumen.discoveryAccounts.completeConnection':
+    'Viimeistele yhdistäminen palveluun {provider}',
+  'lumen.discoveryAccounts.configurationWhat': 'seurantapalvelun asetukset',
+  'lumen.discoveryAccounts.connect': 'Yhdistä palveluun {provider}',
+  'lumen.discoveryAccounts.connectFailure':
+    'Yhdistäminen palveluun {provider} ei onnistunut.',
+  'lumen.discoveryAccounts.disconnectBody':
+    'SeerrNG ei enää käytä tätä seurantatiliä.',
+  'lumen.discoveryAccounts.disconnectConfirm': 'Katkaise yhteys',
+  'lumen.discoveryAccounts.disconnectProvider':
+    'Katkaise yhteys palveluun {provider}',
+  'lumen.discoveryAccounts.disconnectTitle':
+    'Katkaistaanko yhteys palveluun {provider}?',
+  'lumen.discoveryAccounts.empty': 'Seurantatilejä ei ole yhdistetty.',
+  'lumen.discoveryAccounts.errorNetwork':
+    'Palvelimeen ei saatu yhteyttä. Tarkista verkkoyhteys ja yritä uudelleen.',
+  'lumen.discoveryAccounts.errorOffline':
+    'Et ole verkossa. Tarkista verkkoyhteys ja yritä uudelleen.',
+  'lumen.discoveryAccounts.errorPermission':
+    'Sinulla ei ole oikeutta tehdä tätä.',
+  'lumen.discoveryAccounts.errorRateLimit':
+    'Liian monta pyyntöä. Odota minuutti ja yritä uudelleen.',
+  'lumen.discoveryAccounts.errorServer':
+    'Palvelimella ilmeni ongelma. Yritä hetken kuluttua uudelleen.',
+  'lumen.discoveryAccounts.errorSession':
+    'Istuntosi on päättynyt. Kirjaudu uudelleen sisään.',
+  'lumen.discoveryAccounts.errorTimeout':
+    'Palvelin ei vastannut ajoissa. Yritä uudelleen.',
+  'lumen.discoveryAccounts.heading': 'Seurantatilit',
+  'lumen.discoveryAccounts.invalidAniListLink':
+    'AniList-valtuutuslinkki ei kelpaa.',
+  'lumen.discoveryAccounts.invalidResponse': 'Seurantatilin vastaus ei kelpaa.',
+  'lumen.discoveryAccounts.invalidSimklCode': 'Simkl-laitekoodi ei kelpaa.',
+  'lumen.discoveryAccounts.invalidTraktLink':
+    'Trakt-valtuutuslinkki ei kelpaa.',
+  'lumen.discoveryAccounts.keepConnected': 'Säilytä yhteys',
+  'lumen.discoveryAccounts.loading': 'Ladataan seurantatilejä…',
+  'lumen.discoveryAccounts.openDiscoverySettings':
+    'Avaa Tutustu-näkymän asetukset',
+  'lumen.discoveryAccounts.providerUpdateFailure':
+    'Seurantatiliä ei voitu päivittää.',
+  'lumen.discoveryAccounts.reconnect': 'Yhdistä {provider} uudelleen',
+  'lumen.discoveryAccounts.setupRequiredPlural':
+    'Määritä näiden palvelujen asetukset ennen yhdistämistä: {providers}.',
+  'lumen.discoveryAccounts.setupRequiredSingular':
+    'Määritä tämän palvelun asetukset ennen yhdistämistä: {providers}.',
+  'lumen.discoveryAccounts.simklExpired':
+    'Simkl-valtuutus vanheni. Aloita alusta saadaksesi uuden koodin.',
+  'lumen.discoveryAccounts.simklInstruction':
+    'Syötä koodi {code} Simklissä. Koodi vanhenee klo {time}.',
+  'lumen.discoveryAccounts.startFailure':
+    'Valtuutusta ei voitu aloittaa palvelussa {provider}.',
+  'lumen.discoveryAccounts.traktDenied': 'Trakt-valtuutus evättiin.',
+  'lumen.discoveryAccounts.traktExpired':
+    'Trakt-valtuutus vanheni. Aloita alusta.',
+  'lumen.discoveryAccounts.traktIncomplete': 'Trakt-valtuutus jäi kesken.',
+  'lumen.discoveryRegions.any.language': 'Mikä tahansa kieli',
+  'lumen.discoveryRegions.any.region': 'Mikä tahansa alue',
+  'lumen.discoveryRegions.confirmFailure':
+    'Tallennettuja Tutustu-asetuksia ei voitu vahvistaa.',
+  'lumen.discoveryRegions.field.blocklistLanguage': 'Estolistan kieli',
+  'lumen.discoveryRegions.field.blocklistRegion': 'Estolistan alue',
+  'lumen.discoveryRegions.field.discoverRegion': 'Tutustu-näkymän alue',
+  'lumen.discoveryRegions.field.originalLanguage': 'Alkuperäinen kieli',
+  'lumen.discoveryRegions.field.streamingRegion': 'Suoratoistoalue',
+  'lumen.discoveryRegions.languages': 'kieltä',
+  'lumen.discoveryRegions.loading': 'Ladataan Tutustu-näkymän alueasetuksia…',
+  'lumen.discoveryRegions.regions': 'Alueet',
+  'lumen.discoveryRegions.save': 'Tallenna alueasetukset',
+  'lumen.discoveryRegions.saveFailure':
+    'Tutustu-näkymän alueasetuksia ei voitu tallentaa.',
+  'lumen.discoveryRegions.saved': 'Tutustu-näkymän alueasetukset tallennettu.',
+  'lumen.discoveryRegions.settings': 'Tutustu-näkymän alueasetukset',
+  'lumen.discoveryRegions.title': 'Tutustu-näkymän alueet ja kielet',
+  'lumen.discoveryRegions.visibility.hideAvailable':
+    'Piilota saatavilla olevat nimikkeet',
+  'lumen.discoveryRegions.visibility.hideBlocklisted':
+    'Piilota estolistalla olevat nimikkeet estolistan ylläpitäjiltä',
+  'lumen.discoveryRegions.visibility.hideRequested':
+    'Piilota pyydetyt nimikkeet',
+  'lumen.discoveryRegions.visibility.includeAdult':
+    'Näytä aikuisviihde TMDB-haussa ja Tutustu-näkymässä',
+  'lumen.downloads.actionFailed':
+    'Toimintoa ei voitu vahvistaa: {message} Tarkista nykyinen varoitus ennen kuin yrität uudelleen.',
+  'lumen.downloads.page': 'Sivu {page}',
+  'lumen.downloads.previewFailed': 'Tiedostoja ei voitu esikatsella.',
+  'lumen.downloads.previewLoading': 'Ladataan tiedostojen esikatselua…',
+  'lumen.downloads.searchFailed': 'Palvelun kirjastosta ei voitu hakea.',
+  'lumen.error.loadFailed': 'Sisältöä ei voitu ladata.',
+  'lumen.error.loadWhat': 'Ei voitu ladata: {what}',
+  'lumen.error.what.gameContent': 'pelien versiot ja lisäsisällöt',
+  'lumen.error.what.movieProviders': 'elokuvapalvelut',
+  'lumen.error.what.seriesProviders': 'sarjapalvelut',
+  'lumen.error.what.thisPage': 'tätä sivua',
+  'lumen.error.what.platformMatches': 'alustavastaavuuksia',
+  'lumen.error.what.sportarrIntegration': 'Sportarr-integraatiota',
+  'lumen.error.what.setupSettings': 'käyttöönottoasetuksia',
+  'lumen.error.what.setup': 'käyttöönottoa',
+  'lumen.error.what.accessRequests': 'TV-käyttöoikeuspyyntöjä',
+  'lumen.error.noPermission': 'Sinulla ei ole oikeutta tehdä tätä.',
+  'lumen.error.offline':
+    'Olet offline-tilassa. Tarkista yhteys ja yritä uudelleen.',
+  'lumen.error.rateLimited':
+    'Liian monta pyyntöä. Odota minuutti ja yritä uudelleen.',
+  'lumen.error.requestFailed': 'Pyyntö epäonnistui. Yritä uudelleen.',
+  'lumen.error.serverProblem':
+    'Palvelimella ilmeni ongelma. Yritä hetken kuluttua uudelleen.',
+  'lumen.error.serverUnreachable':
+    'Palvelimeen ei saatu yhteyttä. Tarkista yhteys ja yritä uudelleen.',
+  'lumen.error.sessionEnded':
+    'Istuntosi on päättynyt. Kirjaudu uudelleen sisään.',
+  'lumen.error.timeout':
+    'Palvelimen vastaus kesti liian kauan. Yritä uudelleen.',
+  'lumen.pageBoundary.body':
+    'Muut Lumenin sivut toimivat edelleen. Yritä uudelleen tai valitse toinen sivu.',
+  'lumen.pageBoundary.reload': 'Lataa uudelleen',
+  'lumen.pageBoundary.title': 'Tällä sivulla tapahtui virhe',
+  'lumen.followButton.follow': 'Seuraa',
+  'lumen.followButton.followFutureVolumes': 'Seuraa tulevia osia',
+  'lumen.followButton.followNarrator': 'Seuraa: {name}',
+  'lumen.followButton.followStoryExpansions': 'Seuraa tarinalaajennuksia',
+  'lumen.followButton.following': 'Seuratut',
+  'lumen.followButton.confirmFailure':
+    'Seurannan muutosta ei voitu vahvistaa. Lataa sivu uudelleen ja yritä uudelleen.',
+  'lumen.followButton.statusRefreshed':
+    'Seurannan tila päivitettiin. Tarkista, mitä toimintoa painike nyt tarjoaa.',
+  'lumen.followButton.retryStatus': 'Tarkista seurannan tila uudelleen',
+  'lumen.followButton.updateFailed': 'Seurannan päivittäminen epäonnistui',
+  'lumen.following.accessRequired':
+    'Seuratut-toiminnon käyttö edellyttää oikeutta tehdä pyyntöjä.',
+  'lumen.following.description':
+    'Uutisia seuraamistasi henkilöistä, tuotantoyhtiöistä, televisiokanavista, lajityypeistä, lukijoista, sarjoista, peleistä, artisteista ja projekteista. Jokaisen päivityksen yhteydessä kerrotaan, miksi se näkyy sinulle.',
+  'lumen.following.from': 'Lähde: {subject}',
+  'lumen.following.howBody':
+    'Valitse Seuraa haluamasi henkilön, tuotantoyhtiön, televisiokanavan, lajityypin, lukijan, sarjan, pelin, artistin tai päivitysprojektin kohdalla. Ensimmäinen tarkistus voi näyttää enintään kolme sillä hetkellä tiedossa olevaa tulevaa julkaisua kutakin mediatyyppiä kohden. Myöhemmillä tarkistuksilla lisätään uusia, hiljattain julkaistuja tai tulevia nimikkeitä. SeerrNG tarkistaa päivitykset noin 30 minuutin välein. Ilmoitettu julkaisupäivä ei takaa, että nimike on saatavilla kirjastossa. Puolestasi ei tehdä pyyntöjä, ellet ota käyttöön Pyydä automaattisesti -toimintoa, joka koskee vain kirjoja.',
+  'lumen.following.howHeading': 'Näin seuranta toimii',
+  'lumen.following.loadingSubscriptions': 'Ladataan seurattavia kohteita…',
+  'lumen.following.loadingUpdates': 'Ladataan päivityksiä…',
+  'lumen.following.markAllSeen': 'Merkitse kaikki nähdyiksi ({count})',
+  'lumen.following.markSeen': 'Merkitse nähdyksi: {title}',
+  'lumen.following.markSeenButton': 'Merkitse nähdyksi',
+  'lumen.following.nextPage': 'Seuraava sivu',
+  'lumen.following.noSubscriptions': 'Et seuraa vielä mitään.',
+  'lumen.following.noUpdates': 'Tällä sivulla ei ole päivityksiä.',
+  'lumen.following.empty': 'Seuraamistasi kohteista ei ole vielä päivityksiä.',
+  'lumen.following.notifyMe': 'Ilmoita minulle',
+  'lumen.following.previousPage': 'Edellinen sivu',
+  'lumen.following.reason.collectorsAreSharing':
+    'Seuraamasi keräilijät jakavat teosta {title}.',
+  'lumen.following.reason.fullCastProduction':
+    'Teoksesta {title} on saatavilla versio, jossa kullakin roolilla on oma ääninäyttelijänsä.',
+  'lumen.following.reason.newArtistRelease':
+    '{artist} julkaisi teoksen {title}.',
+  'lumen.following.reason.newBookByAuthor':
+    'Kirjailijalta {author} on ilmestynyt uusi teos: {title}.',
+  'lumen.following.reason.newBookByNarrator':
+    '{narrator} lukee uuden äänikirjan: {title}.',
+  'lumen.following.reason.newExpansion':
+    'Uutta sisältöä peliin {game}: {title}.',
+  'lumen.following.reason.newFranchiseRelation':
+    'Uusi yhteys teoskokonaisuudessa {franchise}: {relation}.',
+  'lumen.following.reason.newNarrationAvailable':
+    'Teoksesta {title} on saatavilla toinen luentaversio: {narrators}.',
+  'lumen.following.reason.newPatchVersion':
+    'Peliin {game} on saatavilla {project} {version}.',
+  'lumen.following.reason.newVideoTitle':
+    'Uusi elokuva tai sarja, joka liittyy kohteeseen {subject}: {title} ({date}).',
+  'lumen.following.reason.newVolumeReleased':
+    'Sarjasta {series} on ilmestynyt uusi osa kielellä {language}: {title}.',
+  'lumen.following.reason.nextVolumeAnnounced':
+    'Sarjan {series} seuraava osa on julkistettu kielellä {language}: {title}.',
+  'lumen.following.reason.savedDiscoveryMatch':
+    'Uusi osuma tallennetulle haulle ”{discovery}”: {attributes}.',
+  'lumen.following.reason.upcomingVideoTitle':
+    'Tulossa on kohteeseen {subject} liittyvä elokuva tai sarja: {title} ({date}).',
+  'lumen.following.reason.videoReleaseDateReached':
+    'Kohteeseen {subject} liittyvän teoksen {title} ilmoitettu julkaisupäivä ({date}) on jo ohitettu.',
+  'lumen.following.requestAutomatically': 'Pyydä automaattisesti',
+  'lumen.following.saveFailure': 'Muutosta ei voitu tallentaa',
+  'lumen.following.stopFollowing': 'Lopeta seuraaminen',
+  'lumen.following.stopFollowingSubject': 'Lopeta seuraaminen: {subject}',
+  'lumen.following.updates': 'Uutta sinulle',
+  'lumen.following.whatYouFollow': 'Seuraamasi kohteet',
+  'lumen.franchise.addError': 'Yhteyttä ei voitu lisätä',
+  'lumen.franchise.addRelationship': 'Lisää yhteys',
+  'lumen.franchise.backToSeries': 'Takaisin sarjaan',
+  'lumen.franchise.cancel': 'Peruuta',
+  'lumen.franchise.catalogueId': 'Luettelotunnus',
+  'lumen.franchise.confidence': 'varmuus',
+  'lumen.franchise.confidence.high': 'suuri varmuus',
+  'lumen.franchise.confidence.low': 'vähäinen varmuus',
+  'lumen.franchise.confidence.moderate': 'kohtalainen varmuus',
+  'lumen.franchise.confirm': 'Vahvista',
+  'lumen.franchise.evidence': 'Perustelut',
+  'lumen.franchise.forTitle': 'Teoksen {title} teoskokonaisuus',
+  'lumen.franchise.format.audiobook': 'Äänikirja',
+  'lumen.franchise.format.ebook': 'E-kirja',
+  'lumen.franchise.group.adaptation': 'Sovitukset',
+  'lumen.franchise.group.prequel': 'Esiosat',
+  'lumen.franchise.group.related': 'Aiheeseen liittyvät teokset',
+  'lumen.franchise.group.sequel': 'Jatko-osat',
+  'lumen.franchise.group.sideStory': 'Sivutarinat',
+  'lumen.franchise.group.soundtracks': 'Soundtrackit',
+  'lumen.franchise.group.source': 'Alkuperäisteokset',
+  'lumen.franchise.hide': 'Piilota',
+  'lumen.franchise.invalid': 'Teoskokonaisuuden nimi ei kelpaa.',
+  'lumen.franchise.loading': 'Ladataan teoskokonaisuutta…',
+  'lumen.franchise.mediaType': 'Mediatyyppi',
+  'lumen.franchise.noAniListMatch':
+    'AniLististä ei löytynyt osumaa. Kuratoituja linkkejä voi silti olla saatavilla.',
+  'lumen.franchise.noRelationships':
+    'Teoskokonaisuudesta ei löytynyt teosten välisiä yhteyksiä.',
+  'lumen.franchise.relatedTitle': 'Liittyvä teos',
+  'lumen.franchise.relation.adaptation': 'Sovitus',
+  'lumen.franchise.relation.prequel': 'Esiosa',
+  'lumen.franchise.relation.sameFranchise': 'Sama teoskokonaisuus',
+  'lumen.franchise.relation.sequel': 'Jatko-osa',
+  'lumen.franchise.relation.sideStory': 'Sivutarina',
+  'lumen.franchise.relation.soundtrack': 'Soundtrack',
+  'lumen.franchise.relation.sourceMaterial': 'Alkuperäisteos',
+  'lumen.franchise.relationship': 'Yhteys',
+  'lumen.franchise.saveRelationship': 'Tallenna yhteys',
+  'lumen.franchise.target.album': 'Albumi',
+  'lumen.franchise.target.anime': 'Anime',
+  'lumen.franchise.target.book': 'Kirja',
+  'lumen.franchise.target.game': 'Peli',
+  'lumen.franchise.target.manga': 'Manga',
+  'lumen.franchise.target.movie': 'Elokuva',
+  'lumen.franchise.target.novel': 'Romaani',
+  'lumen.franchise.target.series': 'Sarja',
+  'lumen.franchise.title': 'Teoskokonaisuus',
+  'lumen.franchise.updateError': 'Yhteyden päivitys epäonnistui',
+  'lumen.franchise.validationError':
+    'Valitse yhteys ja syötä liittyvän teoksen nimi ja luettelotunnus.',
+  'lumen.franchise.verified': 'Vahvistettu',
+  'lumen.franchise.what': 'teoskokonaisuus',
+  'lumen.gameFinder.browseGames': 'Selaa pelejä',
+  'lumen.gameFinder.commaSeparated': 'Pilkuilla eroteltuna',
+  'lumen.gameFinder.deleteCancel': 'Säilytä haku',
+  'lumen.gameFinder.deleteConfirm': 'Poista haku',
+  'lumen.gameFinder.deleteFailure': 'Haun poistaminen epäonnistui.',
+  'lumen.gameFinder.deleteNamedSearch': 'Poista {name}',
+  'lumen.gameFinder.deleteTitle': 'Poistetaanko tallennettu haku?',
+  'lumen.gameFinder.facet.excludeThemes': 'Poissuljettavat teemat',
+  'lumen.gameFinder.facet.gameModes': 'Pelitilat',
+  'lumen.gameFinder.facet.genres': 'Genret',
+  'lumen.gameFinder.facet.languages': 'Kielet',
+  'lumen.gameFinder.facet.perspectives': 'Kuvakulmat',
+  'lumen.gameFinder.facet.themes': 'Teemat',
+  'lumen.gameFinder.filter.maxHoursToBeat': 'Läpipeluu enintään (h)',
+  'lumen.gameFinder.filter.minYear': 'Aikaisin julkaisuvuosi',
+  'lumen.gameFinder.invalidResponse':
+    'Pelihaku palautti virheellisen vastauksen.',
+  'lumen.gameFinder.invalidSaved':
+    'Tallennettujen hakujen nouto palautti virheellisen vastauksen.',
+  'lumen.gameFinder.keywords': 'Avainsanat',
+  'lumen.gameFinder.loadMore': 'Lataa lisää osumia',
+  'lumen.gameFinder.loadingSaved': 'Ladataan tallennettuja hakuja…',
+  'lumen.gameFinder.matches': 'Osumat',
+  'lumen.gameFinder.matchingGames': 'hakuun sopivaa peliä',
+  'lumen.gameFinder.moreGames': 'peliä lisää',
+  'lumen.gameFinder.noMatches': 'Mikään peli ei vastaa näitä suodattimia.',
+  'lumen.gameFinder.noSaved': 'Ei vielä tallennettuja hakuja.',
+  'lumen.gameFinder.notify': 'Ilmoita uusista osumista',
+  'lumen.gameFinder.questarrUnavailable':
+    'Pelihaku ei saanut yhteyttä QuestarrNG:hen.',
+  'lumen.gameFinder.runSearch': 'Suorita haku {name}',
+  'lumen.gameFinder.saveFailure': 'Hakua ei voitu tallentaa.',
+  'lumen.gameFinder.saveSearch': 'Tallenna haku',
+  'lumen.gameFinder.saved': 'Haku tallennettu.',
+  'lumen.gameFinder.savedSearches': 'Tallennetut haut',
+  'lumen.gameFinder.savedSearchesLower': 'tallennettua hakua',
+  'lumen.gameFinder.searchFailure': 'Pelihakua ei voitu suorittaa.',
+  'lumen.gameFinder.searchName': 'Haun nimi',
+  'lumen.gameFinder.showMatches': 'Näytä osumat',
+  'lumen.gameFinder.showingPrevious': '{error} Näytetään aiemmat osumat.',
+  'lumen.gameFinder.title': 'Pelihaku',
+  'lumen.gameLibrary.2Owners': 'Vähintään 2 omistajaa',
+  'lumen.gameLibrary.addAGame': 'Lisää peli',
+  'lumen.gameLibrary.addGame': 'Lisää peli',
+  'lumen.gameLibrary.addToMyGames': 'Lisää omiin peleihin',
+  'lumen.gameLibrary.addedAsPrivateBacklogGame':
+    'Peli lisättiin yksityiselle pelattavien pelien listalle.',
+  'lumen.gameLibrary.addingToMyGames': 'Lisätään…',
+  'lumen.gameLibrary.allProgress': 'Kaikki edistymistilat',
+  'lumen.gameLibrary.allSharedGames': 'Kaikki jaetut pelit',
+  'lumen.gameLibrary.allTypes': 'Kaikki tyypit',
+  'lumen.gameLibrary.alreadyInMyGames': 'Jo Omissa peleissä',
+  'lumen.gameLibrary.alsoOwnedOutsideSteam':
+    'Omistuksessa myös Steamin ulkopuolella',
+  'lumen.gameLibrary.applyFilters': 'Käytä suodattimia',
+  'lumen.gameLibrary.backlog': 'Pelijonossa',
+  'lumen.gameLibrary.browseGameCatalogue': 'Selaa peliluetteloa',
+  'lumen.gameLibrary.cancel': 'Peruuta',
+  'lumen.gameLibrary.checkingMyGames': 'Tarkistetaan Omia pelejä…',
+  'lumen.gameLibrary.completed': 'Pelattu loppuun',
+  'lumen.gameLibrary.confirmRemoval': 'Vahvista poisto',
+  'lumen.gameLibrary.confirmUnlink': 'Vahvista linkityksen purku',
+  'lumen.gameLibrary.couldNotAddGameToMyGames':
+    'Peliä ei voitu lisätä Omiin peleihin.',
+  'lumen.gameLibrary.couldnTLinkTheGame': 'Peliä ei voitu linkittää',
+  'lumen.gameLibrary.couldnTRemoveTheGame': 'Peliä ei voitu poistaa',
+  'lumen.gameLibrary.couldnTSaveTheGame': 'Peliä ei voitu tallentaa',
+  'lumen.gameLibrary.couldnTUpdateTheSteamLibrary':
+    'Steam-kirjastoa ei voitu päivittää',
+  'lumen.gameLibrary.dropped': 'Jätetty kesken',
+  'lumen.gameLibrary.edit': 'Muokkaa',
+  'lumen.gameLibrary.editNamed': 'Muokkaa: {name}',
+  'lumen.gameLibrary.gameCatalogue': 'peliluettelo',
+  'lumen.gameLibrary.gameLibraryPages': 'Pelikirjaston sivut',
+  'lumen.gameLibrary.gameLibraryViews': 'Pelikirjaston näkymät',
+  'lumen.gameLibrary.gameTitle': 'Pelin nimi',
+  'lumen.gameLibrary.gameType': 'Pelityyppi',
+  'lumen.gameLibrary.householdGames': 'Kotitalouden pelit',
+  'lumen.gameLibrary.lastSynced': 'Viimeksi synkronoitu {date} · {count} peliä',
+  'lumen.gameLibrary.linkACatalogueGame': 'Linkitä peli luettelosta',
+  'lumen.gameLibrary.linkGame': 'Linkitä peli',
+  'lumen.gameLibrary.linkNamed': 'Linkitä: {name}',
+  'lumen.gameLibrary.linkSteamAccount': 'Linkitä Steam-tili',
+  'lumen.gameLibrary.loadingGames': 'Ladataan pelejä…',
+  'lumen.gameLibrary.loadingSteamAccountStatus': 'Ladataan Steam-tilin tilaa…',
+  'lumen.gameLibrary.minutesPlayed': 'Pelattu {minutes} minuuttia',
+  'lumen.gameLibrary.minutesPlayedTogether':
+    'Pelattu yhdessä {minutes} minuuttia',
+  'lumen.gameLibrary.modernConsoles': 'Nykyaikaiset konsolit',
+  'lumen.gameLibrary.myGames': 'Omat pelit',
+  'lumen.gameLibrary.myGamesLookupFailure': 'Omia pelejä ei voitu tarkistaa.',
+  'lumen.gameLibrary.nextPage': 'Seuraava sivu',
+  'lumen.gameLibrary.noGamesFound': 'Pelejä ei löytynyt.',
+  'lumen.gameLibrary.noLinkableGamesFound': 'Linkitettäviä pelejä ei löytynyt.',
+  'lumen.gameLibrary.notMarkedOwned': 'Ei merkitty omistetuksi',
+  'lumen.gameLibrary.openMyGames': 'Avaa Omat pelit',
+  'lumen.gameLibrary.owned': 'Omistuksessa',
+  'lumen.gameLibrary.ownedOnSteam': 'Omistuksessa Steamissa',
+  'lumen.gameLibrary.ownerCount': 'Omistajien määrä',
+  'lumen.gameLibrary.paused': 'Tauolla',
+  'lumen.gameLibrary.pcGames': 'PC-pelit',
+  'lumen.gameLibrary.platform': 'Alusta',
+  'lumen.gameLibrary.played': 'Pelattu',
+  'lumen.gameLibrary.playing': 'Pelissä',
+  'lumen.gameLibrary.previousPage': 'Edellinen sivu',
+  'lumen.gameLibrary.private': 'Yksityinen',
+  'lumen.gameLibrary.privateGameLibrary': 'Yksityinen pelikirjasto',
+  'lumen.gameLibrary.privateGameLibraryDescription':
+    'Lisää peli yksityiseen pelikirjastoosi. Sen jälkeen voit seurata edistymistäsi ja päättää, haluatko jakaa pelin kotitaloutesi kanssa.',
+  'lumen.gameLibrary.privateLibrary': 'Yksityinen kirjasto',
+  'lumen.gameLibrary.progress': 'Edistyminen',
+  'lumen.gameLibrary.removeGame': 'Poista peli',
+  'lumen.gameLibrary.requestHistory': 'Pyyntöhistoria',
+  'lumen.gameLibrary.retroConsoles': 'Retrokonsolit',
+  'lumen.gameLibrary.retryMyGamesCheck': 'Tarkista Omat pelit uudelleen',
+  'lumen.gameLibrary.saveChanges': 'Tallenna muutokset',
+  'lumen.gameLibrary.searchCatalogue': 'Hae luettelosta',
+  'lumen.gameLibrary.searchGameCatalogue': 'Hae peliluettelosta',
+  'lumen.gameLibrary.searchGames': 'Hae pelejä',
+  'lumen.gameLibrary.searchingCatalogue': 'Haetaan luettelosta…',
+  'lumen.gameLibrary.shareWithHousehold': 'Jaa kotitaloudelle',
+  'lumen.gameLibrary.sharedWithHousehold': 'Jaettu kotitaloudelle',
+  'lumen.gameLibrary.steamAccountLinkedNoSyncRecordedYet':
+    'Steam-tili on yhdistetty. Synkronointeja ei ole vielä kirjattu.',
+  'lumen.gameLibrary.steamAccountLinkedSyncToImportYourGames':
+    'Steam-tili on yhdistetty. Tuo pelisi synkronoimalla kirjasto.',
+  'lumen.gameLibrary.steamAccountStatus': 'Steam-tilin tila',
+  'lumen.gameLibrary.steamAccountUnlinked': 'Steam-tilin yhteys poistettiin.',
+  'lumen.gameLibrary.steamCouldNotBeLinkedTryAgain':
+    'Steam-tilin yhdistäminen epäonnistui. Yritä uudelleen.',
+  'lumen.gameLibrary.steamImportIsUnavailableUntilAnAdministratorConfiguresIt':
+    'Tuonti Steamista ei ole käytettävissä ennen kuin ylläpitäjä määrittää sen asetukset.',
+  'lumen.gameLibrary.steamLibraryImport': 'Steam-kirjaston tuonti',
+  'lumen.gameLibrary.steamSyncComplete':
+    'Steam-synkronointi valmis. Lisätty: {added}, päivitetty: {updated}.',
+  'lumen.gameLibrary.storeOrCopy': 'Kauppa tai pelikopio',
+  'lumen.gameLibrary.syncSteamLibrary': 'Synkronoi Steam-kirjasto',
+  'lumen.gameLibrary.unlinkSteam': 'Poista Steam-yhteys',
+  'lumen.games.completionist': 'Kaikki suoritettu',
+  'lumen.games.developer': 'Kehittäjä',
+  'lumen.games.gameVideo': 'Pelivideo',
+  'lumen.games.hoursValue': '{hours} h',
+  'lumen.games.mainStory': 'Päätarina',
+  'lumen.games.mainStoryEstimate': 'Päätarina: {hours} h',
+  'lumen.games.platforms': 'Alustat',
+  'lumen.games.publisher': 'Julkaisija',
+  'lumen.games.quickFinish': 'Nopea läpäisy',
+  'lumen.games.released': 'Julkaistu',
+  'lumen.games.screenshots': 'Kuvakaappaukset',
+  'lumen.games.steamLibrary': 'Steam-kirjasto',
+  'lumen.games.systemAvailable': 'Saatavilla',
+  'lumen.games.systemTracked': 'Seurannassa',
+  'lumen.games.videos': 'Videot',
+  'lumen.games.watchVideo': 'Katso {name}',
+  'lumen.genrePicker.all': 'Kaikki genret',
+  'lumen.genrePicker.buttonLabel': '{title}: {summary}',
+  'lumen.genrePicker.count': '{count} genreä',
+  'lumen.genrePicker.done': 'Valmis',
+  'lumen.genrePicker.excludeSelected': 'Sulje valitut genret pois',
+  'lumen.genrePicker.excludeSummary': 'Sulje pois: {summary}',
+  'lumen.genrePicker.matchAll': 'Kaikkien täsmättävä',
+  'lumen.genrePicker.matchAny': 'Yksi osuma riittää',
+  'lumen.genrePicker.matchGroup': 'Suodatettavat genret',
+  'lumen.genrePicker.oneGenre': '1 genre',
+  'lumen.genrePicker.picked': '{count} valittu',
+  'lumen.genrePicker.title': 'Genret',
+  'lumen.householdProfile.changePicture': 'Vaihda profiilikuva',
+  'lumen.householdProfile.editSettings': 'Muokkaa asetuksia',
+  'lumen.householdProfile.invalidPlayback':
+    'Virheellinen vastaus katseluhistoriaa haettaessa.',
+  'lumen.householdProfile.invalidRequests':
+    'Virheellinen vastaus viimeisimpiä pyyntöjä haettaessa.',
+  'lumen.householdProfile.invalidUserId': 'Virheellinen käyttäjätunniste.',
+  'lumen.householdProfile.invalidWatchlist':
+    'Virheellinen vastaus katselulistaa haettaessa.',
+  'lumen.householdProfile.joined': 'Liittynyt {date}',
+  'lumen.householdProfile.loadingPlayback': 'Ladataan katseluhistoriaa…',
+  'lumen.householdProfile.loadingRequests': 'Ladataan pyyntöjä…',
+  'lumen.householdProfile.loadingWatchlist': 'Ladataan katselulistaa…',
+  'lumen.householdProfile.movie': 'Elokuva',
+  'lumen.householdProfile.noRecentlyWatched':
+    'Ei viimeksi katsottuja nimikkeitä.',
+  'lumen.householdProfile.noRequests': 'Ei vielä pyyntöjä.',
+  'lumen.householdProfile.noWatchlistTitles':
+    'Tällä katselulistalla ei ole nimikkeitä.',
+  'lumen.householdProfile.pictureFormatError':
+    'Valitse JPEG-, PNG- tai WebP-kuva.',
+  'lumen.householdProfile.pictureSizeError':
+    'Valitse kuvatiedosto, joka ei ole tyhjä ja jonka koko on enintään 5 MB.',
+  'lumen.householdProfile.pictureUpdateError':
+    'Profiilikuvan päivittäminen epäonnistui.',
+  'lumen.householdProfile.playbackActivity': 'Toistohistoria',
+  'lumen.householdProfile.playbackActivityLower': 'toistohistoria',
+  'lumen.householdProfile.playbackLoadError':
+    'Toistohistorian lataaminen epäonnistui',
+  'lumen.householdProfile.profileLoadError':
+    'Kotitalousprofiilin lataaminen epäonnistui',
+  'lumen.householdProfile.profileLower': 'kotitalousprofiili',
+  'lumen.householdProfile.recentRequests': 'Viimeisimmät pyynnöt',
+  'lumen.householdProfile.recentRequestsLower': 'viimeisimmät pyynnöt',
+  'lumen.householdProfile.recentlyWatched': 'Viimeksi katsotut',
+  'lumen.householdProfile.requestTitlesError':
+    'Pyydettyjen nimikkeiden lataaminen epäonnistui.',
+  'lumen.householdProfile.requestsLoadError':
+    'Viimeisimpien pyyntöjen lataaminen epäonnistui',
+  'lumen.householdProfile.series': 'Sarjat',
+  'lumen.householdProfile.title': 'Kotitalousprofiili',
+  'lumen.householdProfile.totalPlays': 'Toistoja yhteensä: {count}',
+  'lumen.householdProfile.uploadingPicture': 'Lähetetään kuvaa…',
+  'lumen.householdProfile.userId': 'Käyttäjätunniste: {id}',
+  'lumen.householdProfile.viewWatchlist': 'Näytä katselulista',
+  'lumen.householdProfile.watchlist': 'Katselulista',
+  'lumen.householdProfile.watchlistLoadError':
+    'Katselulistan lataaminen epäonnistui',
+  'lumen.householdProfile.watchlistLower': 'katselulista',
+  'lumen.identityPacks.acknowledge':
+    'Ymmärrän, että paketti koskee kaikkia tilejä.',
+  'lumen.identityPacks.choose': 'Valitse pakettitiedosto',
+  'lumen.identityPacks.clear': 'Poista tiedostovalinta',
+  'lumen.identityPacks.confirmDelete': 'Poista jaettu paketti',
+  'lumen.identityPacks.delete': 'Poista paketti',
+  'lumen.identityPacks.deleteFailure':
+    'Paketin poistaminen epäonnistui. Yritä uudelleen.',
+  'lumen.identityPacks.deleteWarning':
+    'Paketin {name} poistaminen poistaa sen jaetut vastaavuudet kaikilta tileiltä.',
+  'lumen.identityPacks.deleted':
+    'Paketti {name} poistettiin kaikilta tileiltä.',
+  'lumen.identityPacks.download': 'Lataa paketti',
+  'lumen.identityPacks.downloadFailure':
+    'Paketin lataaminen epäonnistui. Yritä uudelleen.',
+  'lumen.identityPacks.draftSummary':
+    'Paketti {name} ({id}) sisältää {count} nimikevastaavuutta.',
+  'lumen.identityPacks.empty': 'Jaettuja paketteja ei ole julkaistu.',
+  'lumen.identityPacks.fileTooLarge': 'Paketin koko saa olla enintään 5 MiB.',
+  'lumen.identityPacks.help':
+    'Jaetut paketit koskevat kaikkia tilejä. Käyttäjän oma vastaavuus on etusijalla.',
+  'lumen.identityPacks.invalidFile':
+    'Valitse tuettu nimikevastaavuuspaketti JSON-tiedostona.',
+  'lumen.identityPacks.keep': 'Säilytä jaettu paketti',
+  'lumen.identityPacks.loading': 'Ladataan jaettuja paketteja…',
+  'lumen.identityPacks.packCount': '{id} · {count} nimikevastaavuutta',
+  'lumen.identityPacks.publish': 'Julkaise jaettu paketti',
+  'lumen.identityPacks.publishFailure':
+    'Paketin julkaiseminen epäonnistui. Tarkista tiedosto ja yritä uudelleen.',
+  'lumen.identityPacks.published':
+    'Paketti {name} julkaistu. Vastaavuuksia: {total}. Uusia: {imported}, muuttuneita: {updated}, ennallaan: {unchanged}, poistettuja: {removed}.',
+  'lumen.identityPacks.readFailure': 'Valitun tiedoston lukeminen epäonnistui.',
+  'lumen.identityPacks.replace': 'Korvaa jaettu paketti',
+  'lumen.identityPacks.replaceWarning':
+    'Julkaiseminen korvaa samalla tunnisteella olevan paketin kaikki merkinnät.',
+  'lumen.identityPacks.title': 'Jaetut nimikevastaavuudet Tutustu-näkymässä',
+  'lumen.identityPacks.what': 'jaetut nimikevastaavuuspaketit',
+  'lumen.importMediaServerUsers.alreadyImported': 'Tuotu jo',
+  'lumen.importMediaServerUsers.close': 'Sulje tuonti',
+  'lumen.importMediaServerUsers.confirmTitle': '{action}?',
+  'lumen.importMediaServerUsers.failure': 'Käyttäjien tuonti epäonnistui.',
+  'lumen.importMediaServerUsers.goBack': 'Palaa',
+  'lumen.importMediaServerUsers.importSelected': 'Tuo valitut käyttäjät',
+  'lumen.importMediaServerUsers.imported':
+    'Tuotu: {added}. Päivitetty: {refreshed}.',
+  'lumen.importMediaServerUsers.loading': 'Ladataan palvelun käyttäjiä…',
+  'lumen.importMediaServerUsers.noNewUsers': 'Ei uusia tuotavia käyttäjiä.',
+  'lumen.importMediaServerUsers.selectedBody':
+    'Palvelusta {provider} valittu {count} käyttäjää.',
+  'lumen.importMediaServerUsers.sync': 'Synkronoi nykyiset käyttäjät',
+  'lumen.importMediaServerUsers.syncBody':
+    'Päivitä linkitetyt Plex-tilit ja tuo Plex-käyttäjät, jotka nyt täyttävät tuonnin ehdot.',
+  'lumen.importMediaServerUsers.syncExisting': 'Synkronoi nykyiset käyttäjät',
+  'lumen.importMediaServerUsers.title': 'Tuo käyttäjät palvelusta {provider}',
+  'lumen.importMediaServerUsers.userGroup': 'Palvelun {provider} käyttäjät',
+  'lumen.importMediaServerUsers.what': 'palvelun {provider} käyttäjät',
+  'lumen.indexerSearch.handoffUnconfirmed':
+    'Siirtoa ei voitu vahvistaa. Tarkista asiakasohjelma ennen kuin haet uudelleen ja yrität siirtoa uudestaan.',
+  'lumen.indexerSearch.noCategories':
+    'Tällä tilillä ei ole käytettävissä yhtään käyttöön otettua mediakategoriaa.',
+  'lumen.indexerSearch.resultsFound':
+    'Prowlarrin palauttamia tuloksia: {count}.',
+  'lumen.issueReport.4k': '4K',
+  'lumen.issueReport.cancel': 'Peruuta',
+  'lumen.issueReport.chooseEpisodes': 'Valitse jaksot',
+  'lumen.issueReport.chooseScope':
+    'Valitse kaudet tai jaksot, joita ongelma koskee.',
+  'lumen.issueReport.describe': 'Kuvaile ongelmaa',
+  'lumen.issueReport.description': 'Ongelman kuvaus',
+  'lumen.issueReport.episode': 'Jakso {episode}',
+  'lumen.issueReport.episodes': 'kauden jaksot',
+  'lumen.issueReport.hd': 'HD',
+  'lumen.issueReport.issueType': 'Ongelman tyyppi',
+  'lumen.issueReport.loadingEpisodes': 'Ladataan jaksoja…',
+  'lumen.issueReport.media': 'Media',
+  'lumen.issueReport.myAccount': 'Oma tili',
+  'lumen.issueReport.noSeasons':
+    'Tällä laadulla ei ole kausia, joista voi ilmoittaa ongelman.',
+  'lumen.issueReport.quality': 'Laatu',
+  'lumen.issueReport.reason': 'Syy',
+  'lumen.issueReport.reason.damaged_file':
+    'Vioittunut tai lukukelvoton tiedosto',
+  'lumen.issueReport.reason.incorrect_metadata':
+    'Virheellinen nimi tai metatiedot',
+  'lumen.issueReport.reason.missing_content': 'Puuttuva sisältö',
+  'lumen.issueReport.reason.missing_issue': 'Puuttuva lehden numero',
+  'lumen.issueReport.reason.other': 'Muu',
+  'lumen.issueReport.reason.wrong_edition': 'Väärä painos tai versio',
+  'lumen.issueReport.reason.wrong_issue': 'Väärä lehden numero tai päivämäärä',
+  'lumen.issueReport.reportFor': 'Ilmoituksen kohde',
+  'lumen.issueReport.reportIssue': 'Ilmoita ongelmasta',
+  'lumen.issueReport.reporters': 'ilmoittajaa',
+  'lumen.issueReport.search': 'Hae',
+  'lumen.issueReport.searchUsers': 'Hae käyttäjiä',
+  'lumen.issueReport.season': 'Kausi {season}',
+  'lumen.issueReport.submit': 'Lähetä ilmoitus',
+  'lumen.issueReport.type.1': 'Video',
+  'lumen.issueReport.type.2': 'Ääni',
+  'lumen.issueReport.type.3': 'Tekstitys',
+  'lumen.issueReport.type.4': 'Muu',
+  'lumen.issueReport.unconfirmed':
+    'Ilmoituksen lähettämistä ei voitu vahvistaa. Tarkista Ongelmat-sivu ennen kuin lähetät ilmoituksen uudelleen.',
+  'lumen.issueReport.userName': 'Käyttäjänimi',
+  'lumen.issueReport.wholeSeason': 'Valitse koko kausi',
+  'lumen.issues.addComment': 'Lisää kommentti',
+  'lumen.issues.album': 'Albumi',
+  'lumen.issues.allIssues': 'Kaikki ongelmat',
+  'lumen.issues.anyAlbumType': 'Kaikki albumityypit',
+  'lumen.issues.backToIssues': 'Takaisin ongelmalistaan',
+  'lumen.issues.cancelEdit': 'Peruuta muokkaus',
+  'lumen.issues.comment': 'Kommentti',
+  'lumen.issues.deleteComment': 'Poista kommentti',
+  'lumen.issues.deleteCommentBody': 'Tämä kommentti poistetaan pysyvästi.',
+  'lumen.issues.deleteCommentQuestion': 'Poistetaanko tämä kommentti?',
+  'lumen.issues.deleteIssue': 'Poista ongelmailmoitus',
+  'lumen.issues.deleteIssueBody':
+    'Ilmoitus ja siihen liittyvä keskustelu poistetaan pysyvästi.',
+  'lumen.issues.deleteIssueQuestion': 'Poistetaanko tämä ongelmailmoitus?',
+  'lumen.issues.discussion': 'Keskustelu ongelmasta',
+  'lumen.issues.editComment': 'Muokkaa kommenttia',
+  'lumen.issues.editDescription': 'Muokkaa kuvausta',
+  'lumen.issues.editIssueDescription': 'Muokkaa ongelman kuvausta',
+  'lumen.issues.ep': 'JAKSO',
+  'lumen.issues.episode': 'Jakso {episode}',
+  'lumen.issues.episodesLoadError': 'Jakson tietoja ei voitu ladata.',
+  'lumen.issues.retryEpisodes': 'Yritä uudelleen',
+  'lumen.issues.loadingEpisodes': 'Ladataan jakson tietoja…',
+  'lumen.issues.untitledEpisode': 'Nimetön jakso',
+  'lumen.issues.noEpisodeDetails': 'Vastaavia jaksoja ei löytynyt.',
+  'lumen.issues.allSeasons': 'Kaikki kaudet',
+  'lumen.issues.entireSeries': 'Koko sarja',
+  'lumen.issues.episodes': 'Jaksot {episodes}',
+  'lumen.issues.filter.filter': 'Ongelman tila',
+  'lumen.issues.filter.issueType': 'Ongelman tyyppi',
+  'lumen.issues.filter.mediaType': 'Mediatyyppi',
+  'lumen.issues.filter.sort': 'Lajittele ongelmat',
+  'lumen.issues.filter.sortDirection': 'Lajittelusuunta',
+  'lumen.issues.filter.timeFrame': 'Ilmoitettu viimeksi kuluneen',
+  'lumen.issues.group.filters': 'Suodattimet',
+  'lumen.issues.group.media': 'Mediasuodattimet',
+  'lumen.issues.group.sort': 'Lajitteluperuste',
+  'lumen.issues.pinSaveFailed':
+    'Suodattimen näyttöasetusta ei voitu tallentaa. Yritä uudelleen.',
+  'lumen.issues.group.task': 'Tehtäväsuodattimet',
+  'lumen.issues.issue': 'Ongelma',
+  'lumen.issues.issues': 'Ongelmat',
+  'lumen.issues.loadFailed': 'Ongelmia ei voitu ladata',
+  'lumen.issues.detailLoadFailed': 'Tätä ongelmaa ei voitu ladata',
+  'lumen.issues.loading': 'Ladataan ongelmia…',
+  'lumen.issues.loadingIssue': 'Ladataan ongelmaa…',
+  'lumen.issues.loadingTitle': 'Ladataan nimekettä…',
+  'lumen.issues.runtimeMinutes': '{value} min',
+  'lumen.issues.pageCount': '{value} sivua',
+  'lumen.issues.issueCount': '{value} ongelmaa',
+  'lumen.issues.hideDetails': 'Piilota tiedot',
+  'lumen.issues.viewDetails': 'Näytä tiedot',
+  'lumen.issues.issueDetails': 'Ongelman tiedot',
+  'lumen.issues.media.album': 'Albumi',
+  'lumen.issues.media.book': 'Kirja',
+  'lumen.issues.media.comic': 'Sarjakuva',
+  'lumen.issues.media.magazine': 'Aikakauslehti',
+  'lumen.issues.media.movie': 'Elokuva',
+  'lumen.issues.media.series': 'Sarja',
+  'lumen.issues.metadata.albumType': 'Albumityyppi',
+  'lumen.issues.metadata.genre': 'Genre',
+  'lumen.issues.metadata.network': 'TV-kanava',
+  'lumen.issues.metadata.releaseYear': 'Julkaisuvuosi',
+  'lumen.issues.metadata.studio': 'Studio',
+  'lumen.issues.nextPage': 'Seuraava sivu',
+  'lumen.issues.noMatches': 'Tässä näkymässä ei ole ongelmia.',
+  'lumen.issues.notFound': 'Ongelmaa ei löytynyt.',
+  'lumen.issues.open': 'Avaa',
+  'lumen.issues.openMedia': 'Avaa {media}',
+  'lumen.issues.option.filter.all': 'Kaikki tilat',
+  'lumen.issues.option.filter.open': 'Avoimet',
+  'lumen.issues.option.filter.resolved': 'Ratkaistut',
+  'lumen.issues.option.issueType.all': 'Kaikki ongelmatyypit',
+  'lumen.issues.option.issueType.audio': 'Ääni',
+  'lumen.issues.option.issueType.other': 'Muu',
+  'lumen.issues.option.issueType.subtitle': 'Tekstitykset',
+  'lumen.issues.option.issueType.video': 'Kuva',
+  'lumen.issues.option.mediaType.all': 'Kaikki media',
+  'lumen.issues.option.mediaType.book': 'Kirjat',
+  'lumen.issues.option.mediaType.comic': 'Sarjakuvat',
+  'lumen.issues.option.mediaType.magazine': 'Aikakauslehdet',
+  'lumen.issues.option.mediaType.movie': 'Elokuvat',
+  'lumen.issues.option.mediaType.music': 'Musiikki',
+  'lumen.issues.option.mediaType.tv': 'Sarjat',
+  'lumen.issues.option.sort.all': 'Ilmoituspäivä',
+  'lumen.issues.option.sort.modified': 'Viimeksi päivitetty',
+  'lumen.issues.option.sort.status': 'Tila',
+  'lumen.issues.option.sortDirection.all': 'Laskeva',
+  'lumen.issues.option.sortDirection.asc': 'Nouseva',
+  'lumen.issues.option.timeFrame.14d': '14 päivää',
+  'lumen.issues.option.timeFrame.30d': '30 päivää',
+  'lumen.issues.option.timeFrame.6m': '6 kuukautta',
+  'lumen.issues.option.timeFrame.7d': '7 päivää',
+  'lumen.issues.option.timeFrame.all': 'Kaikki ajankohdat',
+  'lumen.issues.page': 'Sivu {page}',
+  'lumen.issues.pages': 'Ongelmaluettelon sivut',
+  'lumen.issues.previousPage': 'Edellinen sivu',
+  'lumen.issues.reopenIssue': 'Avaa ongelma uudelleen',
+  'lumen.issues.reporter': 'Ilmoittaja',
+  'lumen.issues.resolveIssue': 'Merkitse ratkaistuksi',
+  'lumen.issues.resolved': 'Ratkaistu',
+  'lumen.issues.saveEdit': 'Tallenna muutos',
+  'lumen.issues.search': 'Hae',
+  'lumen.issues.searchLabel': 'Hae ongelmia',
+  'lumen.issues.searchPlaceholder': 'Hae ongelmia',
+  'lumen.issues.season': 'Kausi {season}',
+  'lumen.issues.single': 'Single',
+  'lumen.issues.type.0': 'Ongelma',
+  'lumen.issues.type.1': 'Video',
+  'lumen.issues.type.2': 'Ääni',
+  'lumen.issues.type.3': 'Tekstitykset',
+  'lumen.issues.type.4': 'Muu',
+  'lumen.issues.updateUnconfirmed':
+    'Päivitystä ei voitu vahvistaa. Tarkista keskustelu ennen kuin yrität uudelleen.',
+  'lumen.issues.yearPlaceholder': 'VVVV tai before-1970',
+  'lumen.keywordResults.empty': 'Hakua vastaavia aihetunnisteita ei löytynyt.',
+  'lumen.keywordResults.loading': 'Etsitään aihetunnisteita…',
+  'lumen.keywordResults.next': 'Seuraava tunnistesivu',
+  'lumen.keywordResults.page': 'Tunnistesivu {page}',
+  'lumen.keywordResults.pageTotal': ' / {total}',
+  'lumen.keywordResults.pages': 'Aihetunnistesivut',
+  'lumen.keywordResults.previous': 'Edellinen tunnistesivu',
+  'lumen.keywordResults.results': 'Aihetunnistehaun tulokset',
+  'lumen.keywordResults.what': 'aihetunnisteet',
+  'lumen.login.back': 'Takaisin',
+  'lumen.login.cancel': 'Peruuta',
+  'lumen.login.companion': 'Lumen Companion',
+  'lumen.login.continueLink': 'Jatka kirjautumislinkillä',
+  'lumen.login.continueServer': 'Jatka palvelimella {serverName}',
+  'lumen.login.disabled':
+    'Kirjautuminen on poistettu käytöstä. Ota yhteyttä ylläpitäjään.',
+  'lumen.login.email': 'Sähköposti',
+  'lumen.login.errorConnection':
+    'Palvelimeen {serverName} ei saatu yhteyttä. Yritä hetken kuluttua uudelleen.',
+  'lumen.login.errorCredentials': 'Käyttäjätunnus tai salasana on väärä.',
+  'lumen.login.errorEmail': 'Anna kelvollinen sähköpostiosoite.',
+  'lumen.login.errorNoAccess':
+    'Tililläsi ei vielä ole käyttöoikeutta. Pyydä palvelimen ylläpitäjää lisäämään sinut.',
+  'lumen.login.errorTooMany':
+    'Liian monta kirjautumisyritystä. Odota muutama minuutti ja yritä uudelleen.',
+  'lumen.login.errorUnknown':
+    'Kirjautumisessa tapahtui virhe. Yritä uudelleen.',
+  'lumen.login.familySubtitle':
+    'Käytä samaa käyttäjätunnusta ja salasanaa kuin katsellessasi.',
+  'lumen.login.forgotPassword': 'Unohditko salasanasi?',
+  'lumen.login.included': 'Lumen sisältyy SeerrNG:hen',
+  'lumen.login.moreOptions': 'Lisää kirjautumistapoja',
+  'lumen.login.oidcCallbackFailure':
+    'OpenID Connect -kirjautuminen ei onnistunut. Aloita alusta.',
+  'lumen.login.oidcStartFailure':
+    'OpenID Connect -kirjautumista ei voitu aloittaa. Tarkista tunnistuspalvelun asetukset ja SeerrNG-sovelluksen URL-osoite.',
+  'lumen.login.openFullSeerr': 'Avaa SeerrNG:n täysi käyttöliittymä',
+  'lumen.login.password': 'Salasana',
+  'lumen.login.plexLoading': 'Viimeistellään Plex-kirjautumista…',
+  'lumen.login.quickGettingCode': 'Haetaan koodia…',
+  'lumen.login.quickInstructions':
+    'Avaa palvelimella {serverName} Asetukset → Quick Connect ja syötä tämä koodi.',
+  'lumen.login.quickWaiting': 'Odotetaan hyväksyntää…',
+  'lumen.login.retry': 'Yritä uudelleen',
+  'lumen.login.serverSubtitle':
+    'Käytä samaa tiliä kuin palvelimella {serverName}.',
+  'lumen.login.serverUnreachable':
+    'Palvelimeen ei saada yhteyttä. Tarkista yhteys ja yritä uudelleen.',
+  'lumen.login.serverUsername': 'Käyttäjätunnus ({serverName})',
+  'lumen.login.signIn': 'Kirjaudu sisään',
+  'lumen.login.signInProvider': 'Kirjaudu palvelun {providerName} kautta',
+  'lumen.login.signInServer': 'Kirjaudu palvelimen {serverName} tilillä',
+  'lumen.login.signInWithCode': 'Kirjaudu koodilla',
+  'lumen.login.titleBooks':
+    'Kirjaudu sisään, niin voit pyytää elokuvia, sarjoja ja kirjoja',
+  'lumen.login.titleVideo':
+    'Kirjaudu sisään, niin voit pyytää elokuvia ja sarjoja',
+  'lumen.login.useEmailInstead':
+    'Käytä sen sijaan sähköpostiosoitetta ja salasanaa',
+  'lumen.login.useQuickConnect': 'Käytä sen sijaan Quick Connectia',
+  'lumen.login.useServerInstead':
+    'Käytä sen sijaan palvelimen {serverName} tiliäsi',
+  'lumen.login.username': 'Käyttäjätunnus',
+  'lumen.magazineRequest.alreadyAvailable': 'Jo kirjastossa',
+  'lumen.magazineRequest.alreadyRequested':
+    'Tätä aikakauslehteä on jo pyydetty',
+  'lumen.magazineRequest.approval': 'Hyväksyntä',
+  'lumen.magazineRequest.approvalRequired': 'Vaatii hyväksynnän',
+  'lumen.magazineRequest.autoApproved': 'Hyväksytty automaattisesti',
+  'lumen.magazineRequest.backendFailure':
+    'Aikakauslehden pyytäminen epäonnistui.',
+  'lumen.magazineRequest.blocklisted': 'Tämä aikakauslehti on estolistalla',
+  'lumen.magazineRequest.cancel': 'Peruuta',
+  'lumen.magazineRequest.defaultService': 'Oletus ({name})',
+  'lumen.magazineRequest.latestIssue': 'Uusin numero',
+  'lumen.magazineRequest.noService':
+    'Aikakauslehtipalvelua ei ole määritetty. Aikakauslehtiä ei voi pyytää.',
+  'lumen.magazineRequest.notAvailable': 'Ei saatavilla',
+  'lumen.magazineRequest.quotaPeriod': 'Kiintiöjakso: {days} vrk.',
+  'lumen.magazineRequest.quotaReached':
+    'Aikakauslehtipyyntöjen kiintiö on täynnä.',
+  'lumen.magazineRequest.quotaRemaining':
+    'Aikakauslehtipyyntöjä jäljellä: {remaining}/{limit}.',
+  'lumen.magazineRequest.ready': 'Pyydettävissä',
+  'lumen.magazineRequest.recheckQuota': 'Tarkista kiintiö uudelleen',
+  'lumen.magazineRequest.requestFailure': 'Pyyntö epäonnistui',
+  'lumen.magazineRequest.requested': 'Aikakauslehteä pyydetty',
+  'lumen.magazineRequest.send': 'Lähetä pyyntö',
+  'lumen.magazineRequest.service': 'Palvelu',
+  'lumen.magazineRequest.status': 'Tila',
+  'lumen.magazineRequest.title': 'Pyydä aikakauslehteä',
+  'lumen.magazineRequest.unavailable': 'Tätä aikakauslehteä ei voi pyytää',
+  'lumen.managedEpisodeQueue.confirmBody':
+    'Tämä koskee nykyisiä ja tulevia interaktiivisia TV-pyyntöjä. Jo pyydetyt jaksot säilyvät ennallaan.',
+  'lumen.managedEpisodeQueue.confirmTitle':
+    'Tallennetaanko jaksojonon oletusasetus käyttäjälle {name}?',
+  'lumen.managedEpisodeQueue.episodesAhead': 'Jaksoja etukäteen',
+  'lumen.managedEpisodeQueue.goBack': 'Takaisin',
+  'lumen.managedEpisodeQueue.loading': 'Ladataan jaksojonoa…',
+  'lumen.managedEpisodeQueue.off': 'Pois käytöstä',
+  'lumen.managedEpisodeQueue.saveDefault': 'Tallenna oletusasetus',
+  'lumen.managedEpisodeQueue.saveFailure':
+    'Jaksojonon oletusasetusta ei voitu tallentaa.',
+  'lumen.managedEpisodeQueue.saved': 'Jaksojonon oletusasetus tallennettu.',
+  'lumen.managedEpisodeQueue.title': 'Jaksojonon oletusasetus',
+  'lumen.managedLinkedAccounts.confirm': 'Poista tilin linkitys',
+  'lumen.managedLinkedAccounts.confirmBody':
+    'Tämä poistaa linkitetyn kirjautumistavan tältä tililtä.',
+  'lumen.managedLinkedAccounts.confirmTitle':
+    'Poistetaanko tilin {name} linkitys?',
+  'lumen.managedLinkedAccounts.empty': 'Ei linkitettyjä tilejä.',
+  'lumen.managedLinkedAccounts.goBack': 'Takaisin',
+  'lumen.managedLinkedAccounts.loading': 'Ladataan linkitettyjä tilejä…',
+  'lumen.managedLinkedAccounts.passwordStatus': 'salasanan tila',
+  'lumen.managedLinkedAccounts.unlink': 'Poista tilin {name} linkitys',
+  'lumen.managedLinkedAccounts.unlinkFailure':
+    'Tilin linkitystä ei voitu poistaa.',
+  'lumen.managedLinkedAccounts.unlinked': 'Tilin linkitys poistettu.',
+  'lumen.managedLinkedAccounts.what': 'linkitetyt tilit',
+  'lumen.managedLoginLinks.copied': 'Kirjautumislinkki kopioitu.',
+  'lumen.managedLoginLinks.copy': 'Kopioi linkki',
+  'lumen.managedLoginLinks.copyFallback':
+    'Valitse linkki kentästä ja kopioi se.',
+  'lumen.managedLoginLinks.create': 'Luo kirjautumislinkki',
+  'lumen.managedLoginLinks.description':
+    'Kukin linkki vanhenee 30 minuutin kuluttua tai heti ensimmäisen käyttökerran jälkeen.',
+  'lumen.managedLoginLinks.empty': 'Ei vielä kirjautumislinkkejä.',
+  'lumen.managedLoginLinks.expires': 'Vanhenee {date}',
+  'lumen.managedLoginLinks.loading': 'Ladataan kirjautumislinkkejä…',
+  'lumen.managedLoginLinks.newLink': 'Uusi kirjautumislinkki',
+  'lumen.managedLoginLinks.revoke': 'Mitätöi linkki',
+  'lumen.managedLoginLinks.revoked': 'Kirjautumislinkki mitätöity.',
+  'lumen.managedLoginLinks.status.active': 'Voimassa',
+  'lumen.managedLoginLinks.status.expired': 'Vanhentunut',
+  'lumen.managedLoginLinks.status.revoked': 'Peruttu',
+  'lumen.managedLoginLinks.status.used': 'Käytetty',
+  'lumen.managedLoginLinks.title': 'Kertakäyttöiset kirjautumislinkit',
+  'lumen.managedLoginLinks.updateFailure':
+    'Kirjautumislinkkejä ei voitu päivittää.',
+  'lumen.managedLoginLinks.what': 'kirjautumislinkit',
+  'lumen.managedMaturity.description':
+    'Ikäraja koskee selaamista ja pyyntöjä. Kun ikäraja on asetettu, nimikkeet, joilla ei ole tunnistettua yhdysvaltalaista ikäluokitusta, estetään.',
+  'lumen.managedMaturity.loading': 'Ladataan ikärajoja…',
+  'lumen.managedMaturity.movieMaturityRatingLimit': 'Elokuvien ikäraja',
+  'lumen.managedMaturity.noLimit': 'Ei rajaa',
+  'lumen.managedMaturity.save': 'Tallenna ikärajat',
+  'lumen.managedMaturity.saveFailure': 'Ikärajoja ei voitu tallentaa.',
+  'lumen.managedMaturity.saved': 'Ikärajat tallennettu.',
+  'lumen.managedMaturity.tvMaturityRatingLimit': 'Sarjojen ikäraja',
+  'lumen.managedMaturity.what': 'ikärajat',
+  'lumen.managedMediaCategories.accountOverrides':
+    'Käytössä ovat tilikohtaiset asetukset.',
+  'lumen.managedMediaCategories.confirmFailure':
+    'Asetusten tallentumista ei voitu vahvistaa. Tarkista nykyiset arvot ja yritä uudelleen.',
+  'lumen.managedMediaCategories.hide': 'Piilota',
+  'lumen.managedMediaCategories.indexerDetails': 'Indeksointipalvelun tiedot',
+  'lumen.managedMediaCategories.indexerDisabled':
+    'Indeksointipalvelun tiedot on poistettu käytöstä palvelimen asetuksissa.',
+  'lumen.managedMediaCategories.indexerFailure':
+    'Indeksointipalvelun tietojen näkyvyyttä ei voitu tallentaa.',
+  'lumen.managedMediaCategories.indexerSaved':
+    'Indeksointipalvelun tietojen näkyvyys tallennettu.',
+  'lumen.managedMediaCategories.loading': 'Ladataan mediakategorioita…',
+  'lumen.managedMediaCategories.restore': 'Palauta palvelimen oletukset',
+  'lumen.managedMediaCategories.retry': 'Yritä uudelleen',
+  'lumen.managedMediaCategories.save': 'Tallenna kategoriat',
+  'lumen.managedMediaCategories.saveFailure':
+    'Mediakategorioita ei voitu tallentaa.',
+  'lumen.managedMediaCategories.saved': 'Mediakategoriat tallennettu.',
+  'lumen.managedMediaCategories.serverDefaults':
+    'Käytössä ovat palvelimen oletusasetukset.',
+  'lumen.managedMediaCategories.show': 'Näytä',
+  'lumen.managedMediaCategories.useDefault': 'Käytä palvelimen oletusta',
+  'lumen.managedMediaCategories.what': 'mediakategoriat',
+  'lumen.managedPassword.confirmPassword': 'Vahvista uusi paikallinen salasana',
+  'lumen.managedPassword.description':
+    'Aseta käyttäjälle {name} uusi salasana paikallista SeerrNG-kirjautumista varten.',
+  'lumen.managedPassword.mismatch':
+    'Syötä sama vähintään 8 merkin salasana molempiin kenttiin.',
+  'lumen.managedPassword.newPassword': 'Uusi paikallinen salasana',
+  'lumen.managedPassword.save': 'Tallenna paikallinen salasana',
+  'lumen.managedPassword.saveFailure':
+    'Paikallista salasanaa ei voitu tallentaa.',
+  'lumen.managedPassword.saved': 'Paikallinen salasana tallennettu.',
+  'lumen.managedQuotas.allTime': 'koko ajalta',
+  'lumen.managedQuotas.bothValues':
+    'Syötä molemmat arvot tai tyhjennä molemmat kentät, jos haluat käyttää palvelimen oletusta.',
+  'lumen.managedQuotas.category.book': 'Kirjat',
+  'lumen.managedQuotas.category.comic': 'Sarjakuvat',
+  'lumen.managedQuotas.category.magazine': 'Aikakauslehdet',
+  'lumen.managedQuotas.category.movie': 'Elokuvat',
+  'lumen.managedQuotas.category.music': 'Musiikki',
+  'lumen.managedQuotas.category.software': 'Ohjelmistot',
+  'lumen.managedQuotas.category.tv': 'Sarjat',
+  'lumen.managedQuotas.confirmFailure':
+    'Tallennettua pyyntökiintiötä ei voitu vahvistaa. Tarkista nykyiset arvot ja yritä uudelleen.',
+  'lumen.managedQuotas.days': 'Kiintiöjakso päivinä',
+  'lumen.managedQuotas.description':
+    'Jätä molemmat kentät tyhjiksi, jos haluat käyttää palvelimen oletusta.',
+  'lumen.managedQuotas.limit': 'Pyyntöjen enimmäismäärä',
+  'lumen.managedQuotas.loading': 'Ladataan pyyntökiintiöitä…',
+  'lumen.managedQuotas.mediaType': 'Mediatyyppi',
+  'lumen.managedQuotas.perDay': '{count} päivän aikana',
+  'lumen.managedQuotas.perDays': '{count} päivän aikana',
+  'lumen.managedQuotas.requestWindow': '{count} pyyntö {window}',
+  'lumen.managedQuotas.requestsWindow': '{count} pyyntöä {window}',
+  'lumen.managedQuotas.save': 'Tallenna kiintiö',
+  'lumen.managedQuotas.saveFailure': 'Pyyntökiintiötä ei voitu tallentaa.',
+  'lumen.managedQuotas.saved': 'Pyyntökiintiö tallennettu.',
+  'lumen.managedQuotas.serverDefault': 'Palvelimen oletus: {value}',
+  'lumen.managedQuotas.unlimited': 'rajattomasti pyyntöjä',
+  'lumen.managedQuotas.what': 'pyyntökiintiöt',
+  'lumen.managedTvAccess.everyone': 'Käytössä kaikille',
+  'lumen.managedTvAccess.loading': 'Ladataan sarjojen pyyntöoikeuksia…',
+  'lumen.managedTvAccess.refresh': 'Päivitä pyyntöoikeudet',
+  'lumen.managedTvAccess.requested': 'Pyydetty {date}',
+  'lumen.managedTvAccess.review': 'Käsittele sarjojen pyyntöoikeushakemukset',
+  'lumen.managedTvAccess.status.approved': 'Hyväksytty · pois käytöstä',
+  'lumen.managedTvAccess.status.denied': 'Hakemus hylätty',
+  'lumen.managedTvAccess.status.enabled': 'Käytössä tällä tilillä',
+  'lumen.managedTvAccess.status.off': 'Vaatii hyväksynnän',
+  'lumen.managedTvAccess.status.pending': 'Odottaa hyväksyntää',
+  'lumen.managedTvAccess.title': 'Sarjojen pyyntöoikeus',
+  'lumen.me.accountSettings': 'Tilin asetukset',
+  'lumen.me.appearance': 'Ulkoasu',
+  'lumen.me.darkDefault': 'Tumma teema on oletuksena',
+  'lumen.me.discoverRows': 'Tutustu-näkymän rivit',
+  'lumen.me.fullSeerrNG': 'SeerrNG:n täysi käyttöliittymä',
+  'lumen.me.mediaServer': 'Mediapalvelin: {name}',
+  'lumen.me.mediaServerAdmin':
+    'Ylläpitäjä on määrittänyt tämän lumen-config.json-tiedostossa',
+  'lumen.me.mediaServerFollows': 'Käyttää SeerrNG:n mediapalvelinasetusta',
+  'lumen.me.more': 'Lisää',
+  'lumen.me.myProfile': 'Oma profiili',
+  'lumen.me.narratorHelp':
+    'Pois käytöstä: Pyydä-painike pyytää suoraan parhaan saatavilla olevan äänitteen',
+  'lumen.me.narratorTitle': 'Valitse äänikirjojen lukijat',
+  'lumen.me.open': 'Avaa',
+  'lumen.me.openLink': 'Avaa {resource}',
+  'lumen.me.preferencesSaveFailure':
+    'Lumen-asetuksia ei voitu synkronoida tilillesi.',
+  'lumen.me.quickRequestHover':
+    'Kun viet osoittimen julisteen päälle, Pyydä-painike tulee näkyviin avaamatta julistetta',
+  'lumen.me.quickRequestTitle': 'Pikapyynnöt julisteista',
+  'lumen.me.quickRequestTouch':
+    'Jokaisen julisteen +-painikkeella voit tehdä pyynnön avaamatta julistetta',
+  'lumen.me.releaseCalendar': 'Julkaisukalenteri',
+  'lumen.me.requestOptionsHelp':
+    'Pois käytöstä: julisteiden Pyydä-painikkeet käyttävät oletuspalvelinta, -laatua ja -kansiota',
+  'lumen.me.requestOptionsTitle': 'Valitse pikapyynnön palvelin ja kansio',
+  'lumen.me.requesting': 'Pyyntöjen tekeminen',
+  'lumen.me.reset': 'Palauta',
+  'lumen.me.resetDefaults': 'Palauta oletukset',
+  'lumen.me.resetDefaultsQuestion': 'Palautetaanko oletusasetukset?',
+  'lumen.me.retry': 'Yritä uudelleen',
+  'lumen.me.row.audiobooks': 'Suositut äänikirjat',
+  'lumen.me.row.books': 'Suositut kirjat',
+  'lumen.me.row.comingSoon': 'Tulossa pian',
+  'lumen.me.row.genres': 'Selaa lajityypeittäin',
+  'lumen.me.row.hero': 'Suosittua juuri nyt',
+  'lumen.me.row.newOnServer': 'Uutta palvelimella {server}',
+  'lumen.me.row.popularSeries': 'Suositut sarjat',
+  'lumen.me.row.trendingMovies': 'Nousussa olevat elokuvat',
+  'lumen.me.setByAdmin': 'Ylläpitäjän määrittämä',
+  'lumen.admin.animeShortcut': 'Lisää anime-pikavalinta Sarjat-osioon',
+  'lumen.admin.animeShortcutHelp':
+    'Jäsenet voivat piilottaa tämän pikavalinnan Sinä-osiossa. Tämä ei vaikuta nimikkeiden käyttöoikeuksiin.',
+  'lumen.me.showAnime': 'Näytä anime Sarjat-osiossa',
+  'lumen.me.showBooksHelp':
+    'Pois käytöstä: Lumen näyttää vain elokuvia ja sarjoja',
+  'lumen.me.showBooksTitle': 'Näytä kirjat ja äänikirjat',
+  'lumen.me.signOut': 'Kirjaudu ulos',
+  'lumen.me.signOutFailure': 'Uloskirjautuminen epäonnistui. Yritä uudelleen.',
+  'lumen.me.signedInTo': 'Kirjautunut SeerrNG:hen',
+  'lumen.me.theme': 'Teema',
+  'lumen.me.theme.dark': 'Tumma',
+  'lumen.me.theme.light': 'Vaalea',
+  'lumen.me.theme.system': 'Laitteen teema',
+  'lumen.me.wholeSeriesHelp': 'Pois käytöstä: valitset kaudet itse joka kerta',
+  'lumen.me.wholeSeriesTitle': 'Pyydä oletuksena koko sarja',
+  'lumen.mediaCategory.sports': 'Urheilu',
+  'lumen.mediaServerConnection.analyzePlayback':
+    'Analysoi media toiston yhteydessä',
+  'lumen.mediaServerConnection.bridgeFailed':
+    'Sillan kautta kirjautumisen asetuksia ei voitu muuttaa. Tarkista, että Jellyfin on yhdistetty ja että mediapalvelimen kautta kirjautuminen on käytössä.',
+  'lumen.mediaServerConnection.bridgeSaved':
+    'Sillan kautta kirjautumisen asetukset tallennettu.',
+  'lumen.mediaServerConnection.chooseConnection': 'Valitse yhteys',
+  'lumen.mediaServerConnection.connection': '{provider}-yhteys',
+  'lumen.mediaServerConnection.confirmFailure':
+    'Tallennettuja yhteysasetuksia ei voitu vahvistaa.',
+  'lumen.mediaServerConnection.discover': 'Etsi Plex-palvelimia',
+  'lumen.mediaServerConnection.discoverFailed':
+    'Plex-palvelimia ei voitu etsiä. Yritä uudelleen tai anna osoite käsin.',
+  'lumen.mediaServerConnection.discoveredConnection': 'Löydetty Plex-yhteys',
+  'lumen.mediaServerConnection.enableBridge':
+    'Ota kirjautuminen käyttöön Jellyfin-sillan kautta',
+  'lumen.mediaServerConnection.enterAddress':
+    'Anna osoite käsin tai yritä hakua uudelleen.',
+  'lumen.mediaServerConnection.field.apiKey': 'Palvelimen API-avain',
+  'lumen.mediaServerConnection.field.externalHostname':
+    'Palvelimen ulkoinen URL-osoite',
+  'lumen.mediaServerConnection.field.ip': 'Palvelimen isäntänimi',
+  'lumen.mediaServerConnection.field.jellyfinForgotPasswordUrl':
+    'Salasanan palautuksen URL-osoite',
+  'lumen.mediaServerConnection.field.port': 'Palvelimen portti',
+  'lumen.mediaServerConnection.field.urlBase': 'Palvelimen peruspolku',
+  'lumen.mediaServerConnection.field.webAppUrl':
+    'Plex-verkkosovelluksen URL-osoite',
+  'lumen.mediaServerConnection.local': 'Paikallinen',
+  'lumen.mediaServerConnection.noServers': 'Plex-palvelimia ei löytynyt.',
+  'lumen.mediaServerConnection.recommended': 'Suositeltu',
+  'lumen.mediaServerConnection.remote': 'Etäyhteys',
+  'lumen.mediaServerConnection.saveConnection': 'Tallenna {provider}-yhteys',
+  'lumen.mediaServerConnection.saveFailed':
+    '{provider}-yhteyttä ei voitu tallentaa. Tarkista osoite ja tunnistetiedot ja yritä uudelleen.',
+  'lumen.mediaServerConnection.saved': 'Yhteysasetukset tallennettu.',
+  'lumen.mediaServerConnection.savedKey': 'Tallennettu avain',
+  'lumen.mediaServerConnection.tautulliField.apiKey': 'Tautullin API-avain',
+  'lumen.mediaServerConnection.tautulliField.externalHostname':
+    'Tautullin ulkoinen URL-osoite',
+  'lumen.mediaServerConnection.tautulliField.ip': 'Tautullin isäntänimi',
+  'lumen.mediaServerConnection.tautulliField.port': 'Tautullin portti',
+  'lumen.mediaServerConnection.tautulliField.urlBase': 'Tautullin peruspolku',
+  'lumen.mediaServerConnection.unreachable':
+    'Yhteyttä ei saada yhteenkään löydettyyn Plex-palvelimeen.',
+  'lumen.mediaServerConnection.unreachableShort': 'Ei tavoitettavissa',
+  'lumen.mediaServerConnection.useHttps': 'Käytä HTTPS:ää',
+  'lumen.mediaServerConnection.useHttpsTautulli':
+    'Käytä HTTPS:ää Tautulli-yhteydessä',
+  'lumen.metadata.bookshelfCatalog': 'Bookshelf-luettelo',
+  'lumen.metadata.bookshelfCatalogHelp':
+    'Hardcoverin käyttö määritetään yhdistetyllä BookshelfNG- tai rreading-glasses-palvelimella. Jaetut palvelupäätepisteet hallinnoivat itse tunnistetietoja, joilla ne käyttävät taustapalvelua.',
+  'lumen.metadata.connected': 'Yhdistetty',
+  'lumen.metadata.credentials': 'Metatietopalvelujen tunnistetiedot',
+  'lumen.metadata.credentialsSaveFailed':
+    'Metatietopalvelujen tunnistetietoja ei voitu tallentaa.',
+  'lumen.metadata.credentialsSaved':
+    'Metatietopalvelujen tunnistetiedot tallennettu.',
+  'lumen.metadata.failed': 'Epäonnistui',
+  'lumen.metadata.field.anime': 'Animen metatietolähde',
+  'lumen.metadata.field.bookCatalogProvider': 'Ensisijainen kirjaluettelo',
+  'lumen.metadata.field.languages': 'Kirjojen sallitut kielet',
+  'lumen.metadata.field.maxConcurrentRequests':
+    'Samanaikaisten kyselyiden enimmäismäärä',
+  'lumen.metadata.field.maxRequestsPerSecond':
+    'Kyselyiden enimmäismäärä sekunnissa',
+  'lumen.metadata.field.tv': 'TV-sarjojen metatietolähde',
+  'lumen.metadata.invalidValues':
+    'Syötä arvot sallituilta vaihteluväleiltä tai käytä tuettua kielikoodimuotoa.',
+  'lumen.metadata.loadingCredentials': 'Ladataan tunnistetietoja…',
+  'lumen.metadata.notTested': 'Ei testattu',
+  'lumen.metadata.providers': 'Tietolähteet',
+  'lumen.metadata.removeSaved': 'Poista tallennettu',
+  'lumen.metadata.save': 'Tallenna',
+  'lumen.metadata.saveCredentials':
+    'Tallenna metatietopalvelujen tunnistetiedot',
+  'lumen.metadata.saveFailed': 'Metatietoasetusten tallentaminen epäonnistui.',
+  'lumen.metadata.confirmFailed':
+    'Tallennettuja metatietoasetuksia ei voitu vahvistaa.',
+  'lumen.metadata.saved': 'Asetukset tallennettu.',
+  'lumen.metadata.savedCredential': 'Tallennettu tunnistetieto',
+  'lumen.metadata.section.books': 'Kirjojen kielirajoitukset',
+  'lumen.metadata.section.music': 'Musiikin metatiedot',
+  'lumen.metadata.section.video': 'TV-sarjat ja anime',
+  'lumen.metadata.test': 'Testaa',
+  'lumen.metadata.testFailed': 'Metatietolähteitä ei voitu testata.',
+  'lumen.metadata.title': 'Metatietolähteet',
+  'lumen.metadata.help.video':
+    'Valitse TV-sarjojen ja animen metatietolähteet.',
+  'lumen.metadata.help.music':
+    'Aseta Cover Art Archiven kyselyrajat ja testaa molemmat musiikin metatietolähteet.',
+  'lumen.metadata.help.books':
+    'Syötä enintään 50 kolmikirjaimista kielikoodia pilkuilla erotettuina, esimerkiksi eng, fre tai ger. Jätä kenttä tyhjäksi, jos haluat sallia kaikki kielet. Kun kieliä on rajattu, kirjaa voi pyytää vain, jos siitä on vahvistettu painos sallitulla kielellä.',
+  'lumen.metadata.credential.comicVineApiKey': 'ComicVinen API-avain',
+  'lumen.metadata.credential.metronToken': 'Metronin API-tunnus',
+  'lumen.metadata.credential.googleBooksApiKey': 'Google Booksin API-avain',
+  'lumen.metadata.credential.youtubeApiKey': 'YouTube Data API -avain',
+  'lumen.metadata.loadingSettings': 'Ladataan asetuksia…',
+  'lumen.metadata.loadFailedTitle': 'Metatietoasetuksia ei voitu ladata.',
+  'lumen.metadata.credentialsLoadFailedTitle':
+    'Metatietopalvelujen tunnistetietoja ei voitu ladata.',
+  'lumen.migration.addServiceFirst':
+    'Lisää BookshelfNG-palvelu SeerrNG:n palveluasetuksissa, jotta voit siirtää sen kirjaston.',
+  'lumen.migration.allCurrentFolders': 'Kaikki nykyiset kansiot',
+  'lumen.migration.alreadyAtDestination': 'Jo kohteessa',
+  'lumen.migration.audiobooks': 'Äänikirjat',
+  'lumen.migration.authorFileCounts':
+    '{media} mediatiedostoa · {sidecars} oheistiedostoa · {missing} puuttuu',
+  'lumen.migration.authorPages': 'Kirjailijasivut',
+  'lumen.migration.authors': 'Kirjailijat',
+  'lumen.migration.availableSpace': 'Vapaana: {space}.',
+  'lumen.migration.books': 'Kirjat',
+  'lumen.migration.bookshelfLibrary': 'Bookshelf-kirjasto',
+  'lumen.migration.bookshelfService': 'Bookshelf-palvelu',
+  'lumen.migration.bookshelfServices': 'Bookshelf-palvelut',
+  'lumen.migration.cannotStart':
+    'Siirtoa ei voi aloittaa tämän esikatselun perusteella. Tarkista ilmoitetut ristiriidat ja varoitukset.',
+  'lumen.migration.chooseRootFolder': 'Valitse juurikansio',
+  'lumen.migration.clearSelection': 'Tyhjennä valinta',
+  'lumen.migration.confirmMove':
+    'Olen tarkistanut esikatselun ja haluan, että BookshelfNG siirtää nämä tiedostot.',
+  'lumen.migration.conflict': 'Ristiriita: {message}',
+  'lumen.migration.contacting': 'Muodostetaan yhteyttä BookshelfNG:hen…',
+  'lumen.migration.currentFolder': 'Nykyinen kansio',
+  'lumen.migration.description':
+    'Siirrä kirja- tai äänikirjatiedostoja saman BookshelfNG-tietokannan juurikansioiden välillä. Esikatselu tarkistaa tiedostot, ristiriidat ja levytilan ennen kuin vahvistat siirron.',
+  'lumen.migration.destinationRootFolder': 'Kohteen juurikansio',
+  'lumen.migration.filterAuthors': 'Suodata kirjailijoita',
+  'lumen.migration.libraryLoadFailed':
+    'Bookshelf-kirjaston lataaminen epäonnistui',
+  'lumen.migration.libraryLoading': 'Ladataan Bookshelf-kirjastoa…',
+  'lumen.migration.mediaFormat': 'Mediamuoto',
+  'lumen.migration.movePreview': 'Siirron esikatselu',
+  'lumen.migration.moveStatus': 'Siirto {id}: {status}',
+  'lumen.migration.nextPage': 'Seuraava sivu',
+  'lumen.migration.noAuthorsMatch':
+    'Yksikään kirjailija ei vastaa suodattimia.',
+  'lumen.migration.noIndividualFiles':
+    'BookshelfNG ei eritellyt yksittäisiä tiedostoja.',
+  'lumen.migration.pageOf': 'Sivu {page}/{total}',
+  'lumen.migration.previewCounts':
+    '{authors} kirjailijaa · {media} mediatiedostoa · {sidecars} oheistiedostoa · {missing} puuttuvaa tiedostoa ohitetaan',
+  'lumen.migration.previewFailed': 'Siirron esikatselu epäonnistui.',
+  'lumen.migration.previewMove': 'Esikatsele siirtoa',
+  'lumen.migration.previousPage': 'Edellinen sivu',
+  'lumen.migration.registeredFiles': '{count} rekisteröityä tiedostoa',
+  'lumen.migration.requiredSpace': 'Kopiointiin tarvittava tila: {space}.',
+  'lumen.migration.retry': 'Yritä uudelleen',
+  'lumen.migration.reviewAuthorsFiles': 'Tarkista kirjailijat ja tiedostot',
+  'lumen.migration.selectAuthor': 'Valitse {name}',
+  'lumen.migration.selectMatchingAuthors': 'Valitse suodatetut kirjailijat',
+  'lumen.migration.selectedAuthors':
+    'Valittu {count} kirjailijaa. Yhdessä erässä voi olla enintään 1 000 kirjailijaa.',
+  'lumen.migration.servicesLoadFailed':
+    'Bookshelf-palvelujen lataaminen epäonnistui',
+  'lumen.migration.servicesLoading': 'Ladataan Bookshelf-palveluja…',
+  'lumen.migration.spaceUnavailable': 'Kohteen vapaan tilan tietoa ei saatu.',
+  'lumen.migration.startFailed':
+    'Siirron käynnistäminen epäonnistui. Tarkista BookshelfNG ennen kuin pyydät uuden esikatselun.',
+  'lumen.migration.startMove': 'Aloita siirto',
+  'lumen.migration.statusRefreshFailed':
+    'Tilan päivitys epäonnistui. BookshelfNG saattaa yhä siirtää tiedostoja.',
+  'lumen.migration.title': 'Bookshelf-kirjaston polun vaihto',
+  'lumen.migration.tooManyAuthors':
+    'BookshelfNG palautti ensimmäiset 10 000 kirjailijaa. Rajaa listaa ennen kuin valitset siirrettävän erän.',
+  'lumen.migration.warning': 'Varoitus: {message}',
+  'lumen.movie.action.request': 'Pyydä',
+  'lumen.movie.action.request4k': 'Pyydä 4K-versiona',
+  'lumen.movie.action.request4kApproval': 'Pyydä hyväksyntää 4K-versiolle',
+  'lumen.movie.3d.available': '3D-versio kirjastossa',
+  'lumen.movie.3d.downloading': '3D-versiota ladataan',
+  'lumen.movie.3d.request': 'Pyydä 3D-versiona',
+  'lumen.movie.3d.requested': '3D-versiota pyydetty',
+  'lumen.movie.3d.sent': '3D-version pyyntö lähetetty',
+  'lumen.movie.action.requestApproval': 'Pyydä hyväksyntää',
+  'lumen.movie.action.requestOnRelease': 'Pyydä · lataus julkaisun yhteydessä',
+  'lumen.movie.fact.budget': 'Budjetti',
+  'lumen.movie.fact.collection': 'Kokoelma',
+  'lumen.movie.fact.director': 'Ohjaaja',
+  'lumen.movie.fact.notYet': 'Ei vielä',
+  'lumen.movie.fact.originalLanguage': 'Alkuperäinen kieli',
+  'lumen.movie.fact.productionCountries': 'Tuotantomaat',
+  'lumen.movie.fact.productionStudios': 'Tuotantostudiot',
+  'lumen.movie.fact.rated': 'Ikäraja',
+  'lumen.movie.fact.releaseDates': 'Julkaisupäivät',
+  'lumen.movie.fact.released': 'Julkaistu',
+  'lumen.movie.fact.requested': 'Pyydetty',
+  'lumen.movie.fact.revenue': 'Tuotot',
+  'lumen.movie.fact.runtime': 'Kesto',
+  'lumen.movie.fact.status': 'Tila',
+  'lumen.movie.fact.streamingProviders': 'Suoratoistopalvelut',
+  'lumen.movie.playbackUnavailable': '4K-toisto ei ole käytettävissä.',
+  'lumen.movie.watch4kOn': 'Katso 4K-versiona palvelimelta {server}',
+  'lumen.movie.policy.cancel': 'Peruuta',
+  'lumen.movie.policy.requestAnyway': 'Pyydä silti',
+  'lumen.movie.policy.title': 'Suoratoistosisällön pyyntökäytäntö',
+  'lumen.movie.recommendations': 'Suositukset',
+  'lumen.movie.relatedTitles': 'Aiheeseen liittyvät nimikkeet',
+  'lumen.movie.similar': 'Samankaltaiset elokuvat',
+  'lumen.movie.theaters': 'Elokuvateattereissa {date}',
+  'lumen.music.albumLoadFailure': 'Albumin lataaminen epäonnistui',
+  'lumen.music.albums': 'Albumit',
+  'lumen.music.anyQuality': 'Mikä tahansa laatu',
+  'lumen.music.anyReleaseType': 'Mikä tahansa julkaisutyyppi',
+  'lumen.music.applyFilters': 'Käytä musiikkisuodattimia',
+  'lumen.music.artistLoadFailure': 'Artistia ei voitu ladata',
+  'lumen.music.similarArtists': 'Samankaltaiset artistit',
+  'lumen.music.artistMatch': 'Artistihaun osuma',
+  'lumen.music.clearExactArtist': 'Poista tarkan artistin rajaus',
+  'lumen.music.clearFilters': 'Tyhjennä musiikkisuodattimet',
+  'lumen.music.clearGenre': 'Poista genre: {genre}',
+  'lumen.music.collectorPicks': 'Keräilijöiden poiminnat',
+  'lumen.music.discoveryFilters': 'Musiikin löytämisen suodattimet',
+  'lumen.music.durationMinutes': '{duration} min',
+  'lumen.music.eps': 'EP:t',
+  'lumen.music.fact.artist': 'Artisti',
+  'lumen.music.fact.from': 'Kotipaikka',
+  'lumen.music.fact.label': 'Levy-yhtiö',
+  'lumen.music.fact.released': 'Julkaistu',
+  'lumen.music.fact.type': 'Tyyppi',
+  'lumen.music.filter.artist': 'Artisti',
+  'lumen.music.filter.genre': 'Genre',
+  'lumen.music.filter.releasedFrom': 'Julkaistu aikaisintaan',
+  'lumen.music.filter.releasedThrough': 'Julkaistu viimeistään',
+  'lumen.music.filterByArtist': 'Rajaa musiikkia artistin mukaan',
+  'lumen.music.importPlaylist': 'Tuo soittolista',
+  'lumen.music.inLibrary': 'Kirjastossa',
+  'lumen.music.loadFailureTitle': 'Musiikkia ei voitu ladata',
+  'lumen.music.loadMoreFailure': 'Lisää tuloksia ei voitu ladata.',
+  'lumen.music.loading': 'Ladataan…',
+  'lumen.music.loadingMore': 'Ladataan lisää…',
+  'lumen.music.noMatchingArtists': 'Hakua vastaavia artisteja ei löytynyt.',
+  'lumen.music.noReleases': 'Ei julkaisuja listattuna',
+  'lumen.music.showAll': 'Näytä kaikki',
+  'lumen.music.showLess': 'Näytä vähemmän',
+  'lumen.music.nothingHere': 'Täällä ei ole mitään',
+  'lumen.music.plays': '{count} toistoa',
+  'lumen.music.releaseCountMany': '{count} julkaisua',
+  'lumen.music.releaseCountOne': '{count} julkaisu',
+  'lumen.music.releaseType.album': 'Albumi',
+  'lumen.music.releaseType.audio drama': 'Kuunnelma',
+  'lumen.music.releaseType.audiobook': 'Äänikirja',
+  'lumen.music.releaseType.broadcast': 'Lähetys',
+  'lumen.music.releaseType.compilation': 'Kokoelma',
+  'lumen.music.releaseType.demo': 'Demo',
+  'lumen.music.releaseType.dj-mix': 'DJ-miksaus',
+  'lumen.music.releaseType.ep': 'EP',
+  'lumen.music.releaseType.field recording': 'Kenttä-äänite',
+  'lumen.music.releaseType.interview': 'Haastattelu',
+  'lumen.music.releaseType.live': 'Live',
+  'lumen.music.releaseType.mixtape/street': 'Mixtape/katujulkaisu',
+  'lumen.music.releaseType.other': 'Muu',
+  'lumen.music.releaseType.remix': 'Remix',
+  'lumen.music.releaseType.single': 'Single',
+  'lumen.music.releaseType.soundtrack': 'Soundtrack',
+  'lumen.music.releaseType.spokenword': 'Puheäänite',
+  'lumen.music.releaseTypeHint': 'Kokeile toista julkaisutyyppiä.',
+  'lumen.music.releaseTypes': 'Julkaisutyypit',
+  'lumen.music.requestAlbum': 'Pyydä albumia',
+  'lumen.music.listenOn': 'Kuuntele palvelimella {server}',
+  'lumen.music.retry': 'Yritä uudelleen',
+  'lumen.music.retryArtistLookup': 'Hae artistia uudelleen',
+  'lumen.music.searchHint':
+    'Kokeile vähemmän hakusanoja tai hae pelkällä artistin nimellä.',
+  'lumen.music.searchPlaceholder': 'Hae albumeita ja artisteja…',
+  'lumen.music.showMore': 'Näytä lisää musiikkia',
+  'lumen.music.sinceYear': 'Vuodesta {year} lähtien',
+  'lumen.music.singles': 'Singlet',
+  'lumen.music.sort': 'Lajittele',
+  'lumen.music.sort.leastPlayed': 'Vähiten kuunnellut',
+  'lumen.music.sort.month': 'Tässä kuussa',
+  'lumen.music.sort.monthAscending': 'Tässä kuussa (nouseva)',
+  'lumen.music.sort.mostPlayed': 'Eniten kuunnellut',
+  'lumen.music.sort.newest': 'Uusimmat',
+  'lumen.music.sort.oldest': 'Vanhimmat',
+  'lumen.music.sort.recommended': 'Suositellut',
+  'lumen.music.sort.recommendedAscending': 'Suositellut (nouseva)',
+  'lumen.music.sort.week': 'Tällä viikolla',
+  'lumen.music.sort.weekAscending': 'Tällä viikolla (nouseva)',
+  'lumen.music.sort.year': 'Tänä vuonna',
+  'lumen.music.sort.yearAscending': 'Tänä vuonna (nouseva)',
+  'lumen.music.subtitle':
+    'Pyydä albumia, niin se lisätään musiikkikirjastoosi.',
+  'lumen.music.title': 'Musiikki',
+  'lumen.music.oneSong': '1 kappale',
+  'lumen.music.playCount': '{count} toistokertaa',
+  'lumen.music.playCount.zero': '{count} kuuntelukertaa',
+  'lumen.music.playCount.one': '{count} kuuntelukerta',
+  'lumen.music.playCount.two': '{count} kuuntelukertaa',
+  'lumen.music.playCount.few': '{count} kuuntelukertaa',
+  'lumen.music.playCount.many': '{count} kuuntelukertaa',
+  'lumen.music.playCount.other': '{count} kuuntelukertaa',
+  'lumen.music.trackCountMany': '{count} kappaletta',
+  'lumen.music.trackCountOne': '{count} kappale',
+  'lumen.music.trackRequests': 'Kappalepyynnöt',
+  'lumen.music.tracks': 'Kappaleet',
+  'lumen.music.useArtistText': 'Käytä artistin nimeä tekstinä',
+  'lumen.music.viewDiscography': 'Näytä diskografia',
+  'lumen.music.viewArtists': 'Näytä artistit',
+  'lumen.music.albumArtist': 'Albumin artisti',
+  'lumen.music.trackArtist': 'Kappaleen artisti',
+  'lumen.myMedia.catalogMatches': 'osumaa luettelossa',
+  'lumen.myMedia.couldNotLoad': 'Lataaminen ei onnistunut: {what}',
+  'lumen.myMedia.enableWrites':
+    'Haluatko päivittää seurantatietoja Oma media -näkymässä?',
+  'lumen.myMedia.enableWritesLink':
+    'Salli muutokset linkitettyjen tilien asetuksissa',
+  'lumen.myMedia.invalidAccounts':
+    'Linkitettyjen tilien tiedoista saatiin virheellinen vastaus.',
+  'lumen.myMedia.invalidLibrary':
+    'Kirjaston tiedoista saatiin virheellinen vastaus.',
+  'lumen.myMedia.manageAccounts': 'Hallitse linkitettyjä tilejä',
+  'lumen.myMedia.noLibraries': 'Mediapalvelimen kirjastoja ei ole saatavilla.',
+  'lumen.myMedia.noSource':
+    'Linkitä mediapalvelin tai seurantatili, niin voit selata kirjastoasi.',
+  'lumen.myMedia.pages': 'Kirjaston sivut',
+  'lumen.myMedia.scan': 'Skannaa kirjasto',
+  'lumen.myMedia.scanFailed':
+    'Kirjaston skannaus ei onnistunut. Yritä uudelleen.',
+  'lumen.myMedia.scanInvalidNext':
+    'Kirjaston skannaus palautti virheellisen seuraavan sivun.',
+  'lumen.myMedia.tracking.cancel': 'Peruuta',
+  'lumen.myMedia.tracking.confirmBody':
+    'Päivitetäänkö kohteen {title} katselutila seurantatililläsi?',
+  'lumen.myMedia.tracking.confirmFailed':
+    'Seurantatietojen päivitystä ei voitu vahvistaa. Tarkista tilisi ennen kuin yrität uudelleen.',
+  'lumen.myMedia.tracking.episode': 'Jakson seuranta',
+  'lumen.myMedia.tracking.episodeConfirmBody':
+    'Poistetaanko katselumerkintä sarjasta {title}, kausi {season}, jakso {episode}?',
+  'lumen.myMedia.tracking.episodeConfirmTitle':
+    'Merkitäänkö jakso katsomattomaksi?',
+  'lumen.myMedia.tracking.episodesWatched': 'Katsotut jaksot',
+  'lumen.myMedia.tracking.individualEpisodes': 'Seuraa yksittäisiä jaksoja',
+  'lumen.myMedia.tracking.invalidEpisodes':
+    'Jaksojen tiedoista saatiin virheellinen vastaus.',
+  'lumen.myMedia.tracking.invalidSeasons':
+    'Kausitietojen vastaus on virheellinen.',
+  'lumen.myMedia.tracking.invalidStatus':
+    'Palvelun vastaus katselutilasta on virheellinen.',
+  'lumen.myMedia.tracking.loadingEpisodes': 'Ladataan jaksoja…',
+  'lumen.myMedia.tracking.loadingSeasons': 'Ladataan kausia…',
+  'lumen.myMedia.tracking.loadingStatus':
+    'Ladataan jakson katselutilaa palvelusta…',
+  'lumen.myMedia.tracking.markEpisodeUnwatched':
+    'Merkitse jakso katsomattomaksi',
+  'lumen.myMedia.tracking.markEpisodeWatched': 'Merkitse jakso katsotuksi',
+  'lumen.myMedia.tracking.markUnwatched': 'Merkitse katsomattomaksi',
+  'lumen.myMedia.tracking.markWatched': 'Merkitse katsotuksi',
+  'lumen.myMedia.tracking.noEpisodes': 'Jaksoja ei ole saatavilla.',
+  'lumen.myMedia.tracking.noSeasons': 'Kausia ei ole saatavilla.',
+  'lumen.myMedia.tracking.notConfirmed':
+    'Palvelu ei vahvistanut päivitystä. Tarkista tilisi ennen kuin yrität uudelleen.',
+  'lumen.myMedia.tracking.pending':
+    'Palvelu käsittelee vielä päivitystä. Tarkista tilisi ennen kuin yrität uudelleen.',
+  'lumen.myMedia.tracking.providerEpisodeStatus':
+    'jakson katselutila palvelussa',
+  'lumen.myMedia.tracking.rating': 'Arvosana (0–10)',
+  'lumen.myMedia.tracking.rejected': 'Seurantatietojen päivitys hylättiin.',
+  'lumen.myMedia.tracking.saveProgress': 'Tallenna edistyminen',
+  'lumen.myMedia.tracking.saveRating': 'Tallenna arvosana',
+  'lumen.myMedia.tracking.season': 'Seurattava kausi',
+  'lumen.myMedia.tracking.seasonEpisodes': 'kauden jaksot',
+  'lumen.myMedia.tracking.seriesSeasons': 'sarjan kaudet',
+  'lumen.myMedia.tracking.unavailable': 'Katselutila ei ole saatavilla.',
+  'lumen.myMedia.tracking.unwatched': 'Katsomatta palvelussa.',
+  'lumen.myMedia.tracking.unwatchedConfirmTitle':
+    'Merkitäänkö katsomattomaksi?',
+  'lumen.myMedia.tracking.update': 'Päivitä seurantatiedot',
+  'lumen.myMedia.tracking.updated': 'Seurantatiedot päivitettiin palvelussa.',
+  'lumen.myMedia.tracking.watched': 'Katsottu palvelussa.',
+  'lumen.myMedia.tracking.watchedConfirmTitle': 'Merkitäänkö katsotuksi?',
+  'lumen.myMedia.yourLibrary': 'oma kirjastosi',
+  'lumen.nav.administration': 'Ylläpito',
+  'lumen.nav.comicsManga': 'Sarjakuvat ja manga',
+  'lumen.nav.games': 'Pelit',
+  'lumen.manageVideo.open': 'Hallitse',
+  'lumen.manageVideo.title': 'Hallitse: {title}',
+  'lumen.manageVideo.notAvailable': 'Ei saatavilla',
+  'lumen.manageVideo.mediaFormat': 'Media ja muoto',
+  'lumen.manageVideo.movie': 'Elokuva',
+  'lumen.manageVideo.series': 'Sarja',
+  'lumen.manageVideo.releaseDate': 'Julkaisupäivä',
+  'lumen.manageVideo.runtime': 'Kesto',
+  'lumen.manageVideo.genres': 'Lajityypit',
+  'lumen.manageVideo.director': 'Ohjaaja',
+  'lumen.manageVideo.creator': 'Tekijä',
+  'lumen.manageVideo.studio': 'Studio',
+  'lumen.manageVideo.network': 'TV-kanava',
+  'lumen.manageVideo.titleDetails': 'Nimikkeen tiedot',
+  'lumen.manageVideo.pending': 'Pyydetty',
+  'lumen.manageVideo.processing': 'Käsitellään',
+  'lumen.manageVideo.partial': 'Osittain saatavilla',
+  'lumen.manageVideo.available': 'Saatavilla',
+  'lumen.manageVideo.blocklisted': 'Estolistalla',
+  'lumen.manageVideo.unknown': 'Tuntematon',
+  'lumen.manageVideo.waitingApproval': 'Odottaa hyväksyntää',
+  'lumen.manageVideo.approved': 'Hyväksytty',
+  'lumen.manageVideo.declined': 'Hylätty',
+  'lumen.manageVideo.failed': 'Epäonnistui',
+  'lumen.manageVideo.completed': 'Valmis',
+  'lumen.manageVideo.availability': 'Saatavuus',
+  'lumen.manageVideo.requests': 'Pyynnöt',
+  'lumen.manageVideo.noRequests': 'Tähän nimikkeeseen ei liity pyyntöjä.',
+  'lumen.manageVideo.unknownUser': 'Tuntematon käyttäjä',
+  'lumen.manageVideo.openRequests': 'Avaa nimikkeen pyynnöt',
+  'lumen.manageVideo.downloads': 'Lataukset',
+  'lumen.manageVideo.episodeDownloadTitle':
+    '{title}: kausi {seasonNumber}, jakso {episodeNumber}',
+  'lumen.manageVideo.services': 'Palvelut',
+  'lumen.manageVideo.openService': 'Avaa palvelussa {service}',
+  'lumen.manageVideo.library': 'Varmennetut kirjastokopiot',
+  'lumen.manageVideo.libraryFailed':
+    'Kaikkia kirjastopalveluja ei voitu tarkistaa.',
+  'lumen.manageVideo.libraryLoading':
+    'Tarkistetaan käyttöön otettuja kirjastopalveluja…',
+  'lumen.manageVideo.retry': 'Yritä uudelleen',
+  'lumen.manageVideo.copyCount': '{count} varmennettua kirjastokopiota',
+  'lumen.manageVideo.noCopies': 'Varmennettuja kirjastokopioita ei löytynyt.',
+  'lumen.manageVideo.deleteFromLibrary': 'Poista kirjastosta',
+  'lumen.manageVideo.clearStale':
+    'Tyhjennä vanhentunut saatavuustieto laadulle {quality}',
+  'lumen.manageVideo.confirmRemoveTitle': 'Poistetaanko kirjastosta?',
+  'lumen.manageVideo.confirmRemoveBody':
+    'Alla luetellut varmennetut kopiot ja niiden tiedostot poistetaan pysyvästi. Poistoa ei voi perua.',
+  'lumen.manageVideo.confirmClearTitle':
+    'Tyhjennetäänkö vanhentunut saatavuustieto?',
+  'lumen.manageVideo.confirmClearBody':
+    'Vain vanhentuneeksi varmistettu saatavuustieto tyhjennetään. Mediatiedostoja tai pyyntöjä ei poisteta.',
+  'lumen.manageVideo.clearQuality':
+    'Tyhjennetäänkö nimikkeen ”{title}” saatavuustieto laadulle {quality}?',
+  'lumen.manageVideo.delete': 'Poista varmennetut kopiot',
+  'lumen.manageVideo.clear': 'Tyhjennä saatavuustieto',
+  'lumen.manageVideo.cancel': 'Peruuta',
+  'lumen.manageVideo.working': 'Käsitellään…',
+  'lumen.manageVideo.planChanged':
+    'Kirjaston tarkistettu tila on muuttunut. Päivitä suunnitelma ja tarkista se uudelleen.',
+  'lumen.manageVideo.actionFailed':
+    'Toiminto epäonnistui. Päivitä kirjaston suunnitelma ja yritä uudelleen.',
+  'lumen.manageVideo.deleteRequest': 'Poista pyyntö',
+  'lumen.manageVideo.deleteRequestAction': 'Poista pyyntö #{id}',
+  'lumen.manageVideo.confirmDeleteRequestTitle': 'Poistetaanko pyyntö?',
+  'lumen.manageVideo.confirmDeleteRequestBody':
+    'Valittu pyyntö ja sen historia poistetaan. Käynnissä oleva hankinta saattaa peruuntua. Tätä ei voi perua.',
+  'lumen.manageVideo.deleteRequestFailed':
+    'Pyynnön poistaminen epäonnistui. Päivitä näkymä ja yritä uudelleen.',
+  'lumen.manageVideo.playbackHistory': 'Toistohistoria',
+  'lumen.manageVideo.past7Days': 'Viimeiset 7 päivää',
+  'lumen.manageVideo.past30Days': 'Viimeiset 30 päivää',
+  'lumen.manageVideo.allTime': 'Koko ajalta',
+  'lumen.manageVideo.playCount': '{count} toistoa',
+  'lumen.manageVideo.playCount.zero': '{count} toistoa',
+  'lumen.manageVideo.playCount.one': '{count} toisto',
+  'lumen.manageVideo.playCount.two': '{count} toistoa',
+  'lumen.manageVideo.playCount.few': '{count} toistoa',
+  'lumen.manageVideo.playCount.many': '{count} toistoa',
+  'lumen.manageVideo.playCount.other': '{count} toistoa',
+  'lumen.manageVideo.playedBy': 'Katsojat',
+  'lumen.manageVideo.playbackHours': '{hours} tuntia toistoa',
+  'lumen.manageVideo.jellystatActivity': 'Jellystatin katselutiedot',
+  'lumen.manageVideo.openTautulli': 'Avaa Tautullissa',
+  'lumen.manageVideo.close': 'Sulje',
+  'lumen.manageVideo.blocklist': 'Estolista',
+  'lumen.manageVideo.issues': 'Ongelmat',
+  'lumen.manageVideo.noIssues': 'Tälle nimikkeelle ei ole ilmoitettu ongelmia.',
+  'lumen.manageVideo.openIssue': 'Avoin',
+  'lumen.manageVideo.resolved': 'Ratkaistu',
+  'lumen.manageVideo.issueLink': 'Ongelma #{id} · {status}',
+  'lumen.manageVideo.closeIssues': 'Sulje avoimet ongelmat',
+  'lumen.manageVideo.deleteIssues': 'Poista kaikki ongelmat',
+  'lumen.manageVideo.closeIssuesConfirm': 'Suljetaanko avoimet ongelmat?',
+  'lumen.manageVideo.deleteIssuesConfirm': 'Poistetaanko kaikki ongelmat?',
+  'lumen.manageVideo.closeIssuesBody':
+    'Nimikkeen avoimet ongelmat merkitään ratkaistuiksi, ja niiden historia säilytetään.',
+  'lumen.manageVideo.deleteIssuesBody':
+    'Kaikki tämän nimikkeen ongelmat ja kommentit poistetaan pysyvästi.',
+  'lumen.manageVideo.issueActionFailed':
+    'Osa ongelmista on saattanut jo muuttua. Päivitä nimikkeen näkymä ja tarkista jäljellä olevat ongelmat.',
+  'lumen.manageVideo.issuesClosed':
+    'Avoimet ongelmat merkittiin ratkaistuiksi.',
+  'lumen.manageVideo.issuesDeleted': 'Kaikki ongelmat poistettiin.',
+  'lumen.nav.lumenSettings': 'Jäsenkokemus',
+  'lumen.nav.more': 'Lisää',
+  'lumen.nav.pendingRequests': 'Odottavia pyyntöjä: {count}',
+  'lumen.nav.openIssues': 'Avoimia ongelmia: {count}',
+  'lumen.nav.unreadFollowUpdates': 'Lukemattomia päivityksiä: {count}',
+  'lumen.nav.aboutVersionStatus': 'Tietoja SeerrNG:stä: {status}',
+  'lumen.nav.stableBuild': 'SeerrNG (vakaa versio)',
+  'lumen.nav.mainBuild': 'SeerrNG (päähaara)',
+  'lumen.nav.localBuild': 'Paikallinen koontiversio',
+  'lumen.nav.updateAvailable': 'Päivitys saatavilla',
+  'lumen.nav.versionCheckUnavailable': 'Päivityksiä ei voi tarkistaa',
+  'lumen.nav.versionOutOfDate': 'Vanhentunut',
+  'lumen.nav.oneCommitBehind': 'Yhden commitin jäljessä',
+  'lumen.nav.commitsBehind': '{count} committia jäljessä',
+  'lumen.nav.seerrAdministration': 'Ylläpito',
+  'lumen.nav.signedIn': 'Kirjautunut sisään',
+  'lumen.notifications.accountSettings': 'Tilin asetukset',
+  'lumen.notifications.addPublicKey':
+    'Lisää julkinen avain sähköposti-ilmoitusten salaamista varten.',
+  'lumen.notifications.allowBrowserNotifications':
+    'Salli ilmoitukset selaimessasi, jotta voit rekisteröidä tämän laitteen.',
+  'lumen.notifications.browserDeviceName': 'Selainlaite',
+  'lumen.notifications.browserDeviceRemoved': 'Selainlaite poistettiin.',
+  'lumen.notifications.browserPushDisabled':
+    'Selainta ei voi rekisteröidä push-ilmoituksia varten. Tarkista ilmoitusasetuksesi.',
+  'lumen.notifications.browserRegisterFailure':
+    'Selaimen rekisteröinti epäonnistui. Yritä uudelleen.',
+  'lumen.notifications.browserRegistered': 'Tämä selain on rekisteröity.',
+  'lumen.notifications.browserRegistrationRequirements':
+    'Rekisteröinti edellyttää yhteensopivaa selainta ja suojattua yhteyttä.',
+  'lumen.notifications.browserRemoveFailure':
+    'Selainlaitteen poistaminen epäonnistui. Yritä uudelleen.',
+  'lumen.notifications.chooseEvents':
+    'Valitse, mistä tapahtumista lähetetään ilmoituksia.',
+  'lumen.notifications.confirmPublicKeyFailure':
+    'Tallennettua avainta ei voitu vahvistaa. Lataa asetukset uudelleen ja yritä uudelleen.',
+  'lumen.notifications.confirmRemoveKey': 'Vahvista avaimen poisto',
+  'lumen.notifications.confirmRemovePublicKey':
+    'Poistetaanko avain ja poistetaanko ilmoitustesi OpenPGP-salaus käytöstä?',
+  'lumen.notifications.disableThisBrowser': 'Poista selain käytöstä',
+  'lumen.notifications.discordIdLimit':
+    'Anna enintään kymmenen kelvollista Discord-käyttäjätunnistetta, yksi kullekin riville.',
+  'lumen.notifications.discordIdRequired':
+    'Anna vähintään yksi Discord-käyttäjätunniste, jotta voit saada mainintoja.',
+  'lumen.notifications.discordIdTip':
+    'Anna yksi käyttäjätunniste kullekin riville. Palvelin määrittää, mistä tapahtumista voidaan lähettää mainintoja.',
+  'lumen.notifications.emailDisabled':
+    'Sähköposti-ilmoitukset eivät ole käytössä tällä palvelimella.',
+  'lumen.notifications.keepKey': 'Säilytä avain',
+  'lumen.notifications.keepPushbulletToken':
+    'Käyttöoikeustunnus on määritetty. Jätä uuden tunnuksen kenttä tyhjäksi, jos haluat säilyttää nykyisen.',
+  'lumen.notifications.keepPushoverCredentials':
+    'Jätä tunnistetietojen kentät tyhjiksi, jos haluat säilyttää nykyiset tiedot.',
+  'lumen.notifications.loadFailure': 'Ilmoitusasetuksia ei voitu ladata.',
+  'lumen.notifications.loading': 'Ladataan ilmoitusasetuksia…',
+  'lumen.notifications.loadingBrowserDevices': 'Ladataan selainlaitteita…',
+  'lumen.notifications.openBot': 'Avaa @{bot}',
+  'lumen.notifications.optionalForumTopic':
+    'Valinnainen keskustelufoorumin aiheille.',
+  'lumen.notifications.publicKeyConfigured':
+    'Sähköposti-ilmoituksille on määritetty julkinen avain.',
+  'lumen.notifications.publicKeyRemoved': 'Julkinen avain poistettiin.',
+  'lumen.notifications.publicKeySaveFailure':
+    'Julkista avainta ei voitu tallentaa. Yritä uudelleen.',
+  'lumen.notifications.publicKeySaved': 'Julkinen avain tallennettiin.',
+  'lumen.notifications.pushoverSounds': 'Pushoverin ilmoitusäänet',
+  'lumen.notifications.registerThisBrowser': 'Rekisteröi tämä selain',
+  'lumen.notifications.registeredAt': 'Rekisteröity {date}',
+  'lumen.notifications.removeBrowserBody':
+    '{device} ei enää saa SeerrNG:n push-ilmoituksia.',
+  'lumen.notifications.removeBrowserTitle': 'Poistetaanko tämä selainlaite?',
+  'lumen.notifications.removePublicKey': 'Poista julkinen avain',
+  'lumen.notifications.removePushbulletToken':
+    'Poista tunnus ja poista Pushbullet-ilmoitukset käytöstä',
+  'lumen.notifications.removePushoverCredentials':
+    'Poista tunnistetiedot ja poista Pushover-ilmoitukset käytöstä',
+  'lumen.notifications.replacementAccessToken': 'Uusi käyttöoikeustunnus',
+  'lumen.notifications.replacementApplicationToken': 'Uusi sovellustunnus',
+  'lumen.notifications.replacementPublicKey': 'Uusi julkinen OpenPGP-avain',
+  'lumen.notifications.replacementUserKey': 'Uusi käyttäjä- tai ryhmäavain',
+  'lumen.notifications.saveDiscord': 'Tallenna Discord-asetukset',
+  'lumen.notifications.savePreferences': 'Tallenna asetukset: {label}',
+  'lumen.notifications.savePublicKey': 'Tallenna julkinen avain',
+  'lumen.notifications.savePushbullet': 'Tallenna Pushbullet-asetukset',
+  'lumen.notifications.savePushover': 'Tallenna Pushover-asetukset',
+  'lumen.notifications.saveTelegram': 'Tallenna Telegram-asetukset',
+  'lumen.notifications.saving': 'Tallennetaan…',
+  'lumen.notifications.telegramEvents':
+    'Valitse Telegramiin lähetettävät tapahtumat.',
+  'lumen.notifications.telegramStartChat':
+    'Aloita keskustelu asetuksissa määritetyn Telegram-botin kanssa ennen ilmoitusten käyttöönottoa.',
+  'lumen.notifications.thisBrowser': 'Tämä selain',
+  'lumen.notifications.validationPushoverCredentials':
+    'Ota Pushover-tapahtumat käyttöön syöttämällä 30 merkin pituinen sovellustunnus ja käyttäjä- tai ryhmäavain.',
+  'lumen.override.cancel': 'Peruuta',
+  'lumen.override.choice.languageProfileId': 'Kieliprofiili',
+  'lumen.override.choice.profileId': 'Laatuprofiili',
+  'lumen.override.choice.rootFolder': 'Juurikansio',
+  'lumen.override.chooseAddRemove': 'Valitse lisäys tai poisto',
+  'lumen.override.chooseService': 'Valitse palvelu',
+  'lumen.override.conditionHelp':
+    'Kaikkien määritettyjen ehtojen on täytyttävä. Erota arvot pilkuilla.',
+  'lumen.override.delete': 'Poista sääntö',
+  'lumen.override.deleteBody':
+    'Tätä sääntöä ei enää sovelleta uusiin pyyntöihin.',
+  'lumen.override.deleteFailed':
+    'Pyynnön ohitussäännön poistaminen epäonnistui.',
+  'lumen.override.deleteConfirmFailure':
+    'Palvelin ei vahvistanut säännön poistamista. Pidä tämä ikkuna auki ja yritä uudelleen.',
+  'lumen.override.deleteTitle': 'Poista ohitussääntö',
+  'lumen.override.destinationChoices': 'kohdevaihtoehdot',
+  'lumen.override.destinationLoadError': 'Kohdevaihtoehtoja ei voitu ladata',
+  'lumen.override.edit': 'Muokkaa sääntöä',
+  'lumen.override.editRuleId': 'Muokkaa sääntöä {id}',
+  'lumen.override.empty': 'Pyynnöille ei ole määritetty ohitussääntöjä.',
+  'lumen.override.field.genre': 'Genret',
+  'lumen.override.field.keywords': 'Avainsanat',
+  'lumen.override.field.language': 'Kielet',
+  'lumen.override.field.languageProfileId': 'Kieliprofiilin tunniste',
+  'lumen.override.field.productionCountries': 'Tuotantomaat',
+  'lumen.override.field.profileId': 'Laatuprofiilin tunniste',
+  'lumen.override.field.rootFolder': 'Juurikansio',
+  'lumen.override.field.tags': 'Tunnisteiden ID:t',
+  'lumen.override.field.users': 'Käyttäjätunnisteet',
+  'lumen.override.findConditions': 'Hae ehtoja nimellä',
+  'lumen.override.findKeywords': 'Hae avainsanoja',
+  'lumen.override.findUsers': 'Etsi käyttäjiä',
+  'lumen.override.genre': 'Lajityyppi',
+  'lumen.override.language': 'Kieli',
+  'lumen.override.languageCodes': 'Kielikoodit',
+  'lumen.override.loading': 'Ladataan pyyntöjen ohitussääntöjä…',
+  'lumen.override.lookupLoadError': 'Lataus epäonnistui: {what}',
+  'lumen.override.newRule': 'Uusi ohitussääntö',
+  'lumen.override.previousService': 'Aiemmin valittu palvelu',
+  'lumen.override.productionCountries': 'tuotantomaat',
+  'lumen.override.productionCountry': 'Tuotantomaa',
+  'lumen.override.productionCountryCodes': 'Tuotantomaiden maakoodit',
+  'lumen.override.requiredConditionSetting':
+    'Määritä vähintään yksi ehto ja yksi ohitettava asetus.',
+  'lumen.override.retry': 'Yritä uudelleen',
+  'lumen.override.ruleTitle': '{service} · Sääntö {id}',
+  'lumen.override.rules': 'pyyntöjen ohitussäännöt',
+  'lumen.override.rulesLoadError':
+    'Pyyntöjen ohitussääntöjen lataaminen epäonnistui',
+  'lumen.override.saveFailed':
+    'Pyynnön ohitussäännön tallentaminen epäonnistui.',
+  'lumen.override.saveConfirmFailure':
+    'Palvelin ei vahvistanut säännön tallennusta. Pidä lomake auki ja yritä uudelleen.',
+  'lumen.override.saveRule': 'Tallenna sääntö',
+  'lumen.override.savedValue': 'Tallennettu arvo ({value})',
+  'lumen.override.searchKeywords': 'Hae avainsanoja',
+  'lumen.override.searchUsers': 'Hae käyttäjiä',
+  'lumen.override.selected': 'valittu',
+  'lumen.override.service': 'Palvelu',
+  'lumen.override.service.lidarr': 'Lidarr',
+  'lumen.override.service.radarr': 'Radarr',
+  'lumen.override.service.readarr': 'Bookshelf',
+  'lumen.override.service.sonarr': 'Sonarr',
+  'lumen.override.serviceDefault': 'Käytä palvelun oletusasetusta',
+  'lumen.override.serviceLoadError':
+    '{service}-palvelujen lataaminen epäonnistui',
+  'lumen.override.serviceNames': '{service}-palvelujen nimet',
+  'lumen.override.serviceTags': 'Palvelutunnisteet',
+  'lumen.override.services': '{service}-palvelut',
+  'lumen.override.title': 'Pyyntöjen ohitussäännöt',
+  'lumen.override.tmdbGenreIds': 'TMDB:n lajityyppitunnukset',
+  'lumen.override.tmdbKeywordIds': 'TMDB:n avainsanatunnukset',
+  'lumen.override.user': 'Käyttäjä',
+  'lumen.permission.manageSettings': 'Hallitse asetuksia',
+  'lumen.permission.vote': 'Äänestä',
+  'lumen.playlist.backToMusic': 'Takaisin musiikkiin',
+  'lumen.playlist.connect': 'Yhdistä Spotify',
+  'lumen.playlist.connectFailure': 'Spotifyn yhdistäminen epäonnistui.',
+  'lumen.playlist.connected': 'Spotify yhdistetty.',
+  'lumen.playlist.disconnect': 'Katkaise Spotify-yhteys',
+  'lumen.playlist.disconnectFailure':
+    'Spotify-yhteyden katkaiseminen epäonnistui.',
+  'lumen.playlist.disconnected': 'Spotify-yhteys katkaistu.',
+  'lumen.playlist.match.ambiguous': 'Epäselvä osuma',
+  'lumen.playlist.match.matched': 'Vastaavuus löytyi',
+  'lumen.playlist.match.unmatched': 'Ei vastaavuutta',
+  'lumen.playlist.noMatches': 'Ei tarkistettavia osumia.',
+  'lumen.playlist.preview': 'Esikatsele osumia',
+  'lumen.playlist.reconnect': 'Yhdistä Spotify uudelleen',
+  'lumen.playlist.requestAlbum': 'Pyydä albumia',
+  'lumen.playlist.requestFailure': 'Pyyntöä ei voitu lähettää.',
+  'lumen.playlist.requestSelected': 'Pyydä valittuja ({count})',
+  'lumen.playlist.requestTrack': 'Pyydä kappaletta',
+  'lumen.playlist.requested': 'Pyydetty',
+  'lumen.playlist.resolveFailure': 'Soittolistaa ei voitu tunnistaa.',
+  'lumen.playlist.sourceCount':
+    'Alkuperäisellä soittolistalla on {count} kappaletta',
+  'lumen.playlist.title': 'Tuo soittolista',
+  'lumen.playlist.trackRequests': 'Kappalepyynnöt',
+  'lumen.playlist.urlLabel': 'Spotifyn tai YouTuben soittolistan URL-osoite',
+  'lumen.providerDiscovery.accessHelp':
+    'Tarkista, että palvelu on käytössä ja liitetty tiliisi.',
+  'lumen.providerDiscovery.discover': 'Tutustu',
+  'lumen.providerDiscovery.exploreFranchise': 'Tutustu teossarjaan',
+  'lumen.providerDiscovery.feed': 'Palvelun syöte',
+  'lumen.providerDiscovery.feed.anilistLibrary': 'AniListin kirjasto',
+  'lumen.providerDiscovery.feed.anilistNextSeason': 'AniListin seuraava kausi',
+  'lumen.providerDiscovery.feed.anilistPopular': 'AniListin suosituimmat',
+  'lumen.providerDiscovery.feed.anilistTop': 'AniListin parhaat arviot',
+  'lumen.providerDiscovery.feed.anilistTrending': 'AniListissä nousussa',
+  'lumen.providerDiscovery.feed.mdblistPublicList': 'MDBListin julkinen lista',
+  'lumen.providerDiscovery.feed.traktHistory': 'Traktin katseluhistoria',
+  'lumen.providerDiscovery.feed.traktMovieRecommendations':
+    'Traktin elokuvasuositukset',
+  'lumen.providerDiscovery.feed.traktSeriesRecommendations':
+    'Traktin sarjasuositukset',
+  'lumen.providerDiscovery.feed.traktWatchlist': 'Traktin katselulista',
+  'lumen.providerDiscovery.linkedAccounts': 'Yhdistetyt tilit',
+  'lumen.providerDiscovery.listReference': 'MDBList-listan viite',
+  'lumen.providerDiscovery.loading': 'Ladataan syötettä…',
+  'lumen.providerDiscovery.match.curated': 'Kuratoitu osuma',
+  'lumen.providerDiscovery.match.externalId':
+    'Yhdistetty luettelotunnisteen perusteella',
+  'lumen.providerDiscovery.match.personal': 'Henkilökohtainen vastaavuus',
+  'lumen.providerDiscovery.movie': 'Elokuva',
+  'lumen.providerDiscovery.nextPage': 'Seuraava sivu',
+  'lumen.providerDiscovery.noCatalogueMatch': 'Ei vastinetta luettelossa',
+  'lumen.providerDiscovery.noStableId':
+    'Tällä nimikkeellä ei ole pysyvää palveluntarjoajan tunnistetta, joten vastaavuutta ei voi tallentaa.',
+  'lumen.providerDiscovery.noTitles': 'Tällä sivulla ei ole nimikkeitä.',
+  'lumen.providerDiscovery.noUnmatchedTitles':
+    'Kaikilla tämän sivun nimikkeillä on vastine.',
+  'lumen.providerDiscovery.openList': 'Avaa lista',
+  'lumen.providerDiscovery.pageNumber': 'Sivu {page}',
+  'lumen.providerDiscovery.pages': 'Palveluntarjoajan syötteen sivut',
+  'lumen.providerDiscovery.previousPage': 'Edellinen sivu',
+  'lumen.providerDiscovery.reconnectProvider':
+    'Yhdistä palveluntarjoaja uudelleen',
+  'lumen.providerDiscovery.retryCountdown':
+    'Yritä uudelleen {seconds} sekunnin kuluttua.',
+  'lumen.providerDiscovery.series': 'Sarjat',
+  'lumen.providerDiscovery.title': 'Tutustu palveluntarjoajan tarjontaan',
+  'lumen.providerDiscovery.unmatchedMany':
+    '{count} nimikettä ilman vastinetta tällä sivulla',
+  'lumen.providerDiscovery.unmatchedOne':
+    '{count} nimike ilman vastinetta tällä sivulla',
+  'lumen.providerDiscovery.unmatchedOnly': 'Vain nimikkeet ilman vastinetta',
+  'lumen.providerDiscovery.what': 'palveluntarjoajan syöte',
+  'lumen.providerFailure.reconnect': 'Yhdistä palveluntarjoaja uudelleen',
+  'lumen.providerFailure.retryCountdown':
+    'Yritä uudelleen {seconds} sekunnin kuluttua.',
+  'lumen.recordings.active': 'Aktiiviset',
+  'lumen.recordings.allStatuses': 'Kaikki tilat',
+  'lumen.recordings.checking': 'Tarkistetaan suoran TV:n tilaa…',
+  'lumen.recordings.countSummary':
+    'Tallennettu: {completed} · Epäonnistunut: {failed}',
+  'lumen.recordings.emptyView': 'Tässä näkymässä ei ole tallenteita.',
+  'lumen.recordings.followUpdateFailed':
+    'Joukkueen seurantaa ei voitu päivittää.',
+  'lumen.recordings.keep': 'Jatka tallennusta',
+  'lumen.recordings.liveTvStatus': 'Suoran TV:n tila',
+  'lumen.recordings.loading': 'Ladataan tallenteita…',
+  'lumen.recordings.statusLoadError': 'Suoran TV:n tilaa ei voitu ladata.',
+  'lumen.recordings.loadingSchedules': 'Ladataan joukkueiden otteluohjelmia…',
+  'lumen.recordings.loadingTeams': 'Ladataan seurattuja joukkueita…',
+  'lumen.recordings.maxFollowedTeams': 'Voit seurata enintään 20 joukkuetta.',
+  'lumen.recordings.refresh': 'Päivitä tallenteet',
+  'lumen.recordings.scope': 'Laajuus',
+  'lumen.recordings.statusFilter': 'Suodata tilan mukaan',
+  'lumen.recordings.teamSchedules': 'joukkueiden otteluohjelmat',
+  'lumen.recordings.updated': 'Tallennus päivitetty.',
+  'lumen.relatedVideo.backToDetails': 'Takaisin tietoihin',
+  'lumen.relatedVideo.empty': 'Nimikkeitä ei löytynyt',
+  'lumen.relatedVideo.recommendations': 'Suositukset',
+  'lumen.relatedVideo.similarMovies': 'Samankaltaiset elokuvat',
+  'lumen.relatedVideo.similarSeries': 'Samankaltaiset sarjat',
+  'lumen.relatedVideo.what': 'samankaltaiset nimikkeet',
+  'lumen.requestHistory.attempt': 'Yritys {count}',
+  'lumen.requestHistory.audiobook': 'Äänikirja',
+  'lumen.requestHistory.changeRequest': 'Muuta',
+  'lumen.requestHistory.currentStatus': 'Nykyinen tila: {status}',
+  'lumen.requestHistory.downloadedSize': 'Ladattu {complete} / {total}',
+  'lumen.requestHistory.ebook': 'E-kirja',
+  'lumen.requestHistory.episodes': 'Jaksot {episodes}',
+  'lumen.requestHistory.estimatedCompletion': 'Arvioitu valmistumisaika',
+  'lumen.requestHistory.findDownloadFiles': 'Etsi lataustiedostot',
+  'lumen.requestHistory.importPending': 'odottaa tuontia',
+  'lumen.requestHistory.invalid': 'Pyyntöhistorian vastaus ei kelpaa.',
+  'lumen.requestHistory.item': 'pyyntöhistoria',
+  'lumen.requestHistory.loading': 'Ladataan pyyntöhistoriaa…',
+  'lumen.requestHistory.mediaRemoveFailed':
+    'Hallittua kopiota ei voitu poistaa.',
+  'lumen.requestHistory.mediaRemoved':
+    'Hallittu kopio poistettiin. Pyyntöhistoria säilytettiin.',
+  'lumen.requestHistory.nextAttempt': 'Seuraava yritys',
+  'lumen.requestHistory.noHistory':
+    'Tälle pyynnölle ei ole tallennettu historiaa.',
+  'lumen.requestHistory.ofAttempts': '/ {count}',
+  'lumen.requestHistory.openTitle': 'Avaa nimike',
+  'lumen.requestHistory.overQuota': 'Kiintiö ylitetty',
+  'lumen.requestHistory.refresh': 'Päivitä tila',
+  'lumen.requestHistory.removeManagedCopy': 'Poista palvelusta',
+  'lumen.requestHistory.removeRequest': 'Poista',
+  'lumen.requestHistory.requestNumber': 'Pyyntö #{id}',
+  'lumen.requestHistory.requestedSeasons': 'Pyydetyt kaudet',
+  'lumen.requestHistory.showingLatest':
+    'Näytetään {shown} uusinta tapahtumaa ({total} yhteensä).',
+  'lumen.requestHistory.unknown': 'Tuntematon',
+  'lumen.requestHistory.unknownTitle': 'tämä kohde',
+  'lumen.requestLimits.adult': 'Aikuisviihde',
+  'lumen.requestLimits.book': 'Kirjat',
+  'lumen.requestLimits.comic': 'Sarjakuvat',
+  'lumen.requestLimits.loadError': 'Pyyntörajoja ei voitu ladata',
+  'lumen.requestLimits.loading': 'Ladataan pyyntörajoja…',
+  'lumen.requestLimits.lower': 'pyyntörajat',
+  'lumen.requestLimits.magazine': 'Aikakauslehdet',
+  'lumen.requestLimits.movie': 'Elokuvat',
+  'lumen.requestLimits.music': 'Musiikki',
+  'lumen.requestLimits.noLimit': 'Ei rajaa',
+  'lumen.requestLimits.period': '{count} päivän välein',
+  'lumen.requestLimits.remaining': 'jäljellä (raja {count})',
+  'lumen.requestLimits.software': 'Ohjelmistot',
+  'lumen.requestLimits.title': 'Pyyntörajat',
+  'lumen.requestLimits.tv': 'Kaudet',
+  'lumen.requestMapping.cancel': 'Peruuta',
+  'lumen.requestMapping.chooseSeason': 'Valitse kausi',
+  'lumen.requestMapping.chooseSeries': 'Valitse Sonarr-sarja',
+  'lumen.requestMapping.explanation':
+    'Yhdistä jokainen pyydetty TMDB-kausi vastaavaan kauteen TVDB:ssä tai valitussa Sonarr-järjestyksessä.',
+  'lumen.requestMapping.lookupFailed':
+    'Vastaavia Sonarr-sarjoja ei voitu ladata.',
+  'lumen.requestMapping.noSeries':
+    'Pyynnölle ei löytynyt vastaavaa Sonarr-sarjaa.',
+  'lumen.requestMapping.numberedSeason': 'Kausi {season}',
+  'lumen.requestMapping.open': 'Yhdistä kaudet',
+  'lumen.requestMapping.order': 'Sonarr-järjestys',
+  'lumen.requestMapping.saveFailed':
+    'Kausien vastaavuuksia ei voitu tallentaa tai pyyntöä yrittää uudelleen.',
+  'lumen.requestMapping.seasonsFailed':
+    'TVDB:n kausiluetteloa ei voitu tarkistaa.',
+  'lumen.requestMapping.series': 'Sonarr-sarja',
+  'lumen.requestMapping.specials': 'Kausi 0 (erikoisjaksot)',
+  'lumen.requestMapping.submit': 'Yhdistä kaudet ja yritä uudelleen',
+  'lumen.requestMapping.success':
+    'Kausien vastaavuudet tallennettiin ja pyyntöä yritettiin uudelleen.',
+  'lumen.requestMapping.title': 'Yhdistä TV-sarjan kaudet',
+  'lumen.requestMapping.tmdbSeason': 'TMDB K{season}',
+  'lumen.requestMapping.tmdbSeasonAccessible': 'TMDB:n kausi {season}',
+  'lumen.requestService.approvalConfirmFailed':
+    'Äänikirjapyynnön päivitystä ei voitu vahvistaa. Tarkista pyynnön tila ennen kuin yrität uudelleen.',
+  'lumen.requestService.approvalFailed': 'Äänikirjapyyntöä ei voitu päivittää.',
+  'lumen.requestService.approvalLoadError':
+    'Äänikirjapyyntöjen hyväksyntöjä ei voitu ladata',
+  'lumen.requestService.approvalWhat': 'äänikirjapyyntöjen hyväksynnät',
+  'lumen.requestService.approvals': 'Hyväksyntää odottavat äänikirjapyynnöt',
+  'lumen.requestService.approve': 'Hyväksy',
+  'lumen.requestService.approveTitle': 'Hyväksy pyyntö: {title}',
+  'lumen.requestService.checkApprovalTitle': 'Tarkista pyynnön tila: {title}',
+  'lumen.requestService.checkStatus': 'Tarkista tila',
+  'lumen.requestService.available': 'saatavilla',
+  'lumen.requestService.credentialsRequired':
+    'Yhteyden käyttöönotto edellyttää palvelimen nimeä ja seuraavaa tunnistetietoa: {credential}.',
+  'lumen.requestService.dashboard': 'Hankintojen yleiskatsaus',
+  'lumen.requestService.dashboard.activeDownloads':
+    'Käynnissä olevat lataukset',
+  'lumen.requestService.dashboard.metrics': 'Tunnusluvut',
+  'lumen.requestService.dashboard.recentRequests': 'Viimeisimmät pyynnöt',
+  'lumen.requestService.dashboardLoadError':
+    'Hankintojen yleisnäkymää ei voitu ladata',
+  'lumen.requestService.dashboardWhat': 'hankintojen yleisnäkymä',
+  'lumen.requestService.deny': 'Hylkää',
+  'lumen.requestService.denyTitle': 'Hylkää pyyntö: {title}',
+  'lumen.requestService.discard': 'Hylkää muutokset',
+  'lumen.requestService.enableRequests': 'Ota {name}-pyynnöt käyttöön',
+  'lumen.requestService.feature.libraryHealth': 'Albumien korjaukset',
+  'lumen.requestService.feature.songId': 'SongID',
+  'lumen.requestService.feature.wishlist': 'Kappalepyynnöt',
+  'lumen.requestService.field.baseUrl': 'URL-osoitteen peruspolku',
+  'lumen.requestService.field.hostname': 'Palvelimen nimi tai IP-osoite',
+  'lumen.requestService.field.searchFilter': 'Hakusuodatin',
+  'lumen.requestService.https': 'Käytä HTTPS:ää',
+  'lumen.requestService.loading': 'Ladataan {name}-asetuksia…',
+  'lumen.requestService.loadingApprovals': 'Ladataan äänikirjapyyntöjä…',
+  'lumen.requestService.loadingDashboard': 'Ladataan hankintojen yleisnäkymää…',
+  'lumen.requestService.noApprovals':
+    'Yksikään äänikirjapyyntö ei odota hyväksyntää.',
+  'lumen.requestService.port': 'Portti',
+  'lumen.requestService.readmeConnected': 'Yhteys ReadMeABookiin muodostettu.',
+  'lumen.requestService.readmeConnection': 'ReadMeABook-yhteys',
+  'lumen.requestService.removeSaved': 'Poista tallennettu',
+  'lumen.requestService.retry': 'Yritä uudelleen',
+  'lumen.requestService.save': 'Tallenna muutokset',
+  'lumen.requestService.saveFailed': '{name}-asetuksia ei voitu tallentaa.',
+  'lumen.requestService.saved': '{name}-asetukset tallennettu.',
+  'lumen.requestService.savedKey': 'Tallennettu avain',
+  'lumen.requestService.secret.key': 'API-avain',
+  'lumen.requestService.secret.token': 'API-tunniste',
+  'lumen.requestService.settingsLoadError': '{name}-asetuksia ei voitu ladata',
+  'lumen.requestService.settingsWhat': '{name}-asetukset',
+  'lumen.requestService.soulseekConnected':
+    'Yhteys muodostettu: slskdN {version}.',
+  'lumen.requestService.soulseekConnection': 'slskdN-yhteys',
+  'lumen.requestService.soulseekHelp':
+    'Käytä kappalepyyntöihin slskdN:n API-avainta, jolla on luku- ja kirjoitusoikeudet. SongID vaatii ylläpitäjän avaimen.',
+  'lumen.requestService.test': 'Testaa yhteys',
+  'lumen.requestService.testFailed': '{name}-yhteyttä ei voitu testata.',
+  'lumen.requestService.title': '{name}-asetukset',
+  'lumen.requestService.unavailable': 'ei saatavilla',
+  'lumen.resetPassword.backToSignIn': 'Takaisin kirjautumiseen',
+  'lumen.resetPassword.confirmPassword': 'Vahvista salasana',
+  'lumen.resetPassword.email': 'Sähköposti',
+  'lumen.resetPassword.emailUnavailable':
+    'Salasanan palautus sähköpostitse ei ole käytettävissä. Ota yhteyttä ylläpitäjään.',
+  'lumen.resetPassword.newPassword': 'Uusi salasana',
+  'lumen.resetPassword.passwordReset': 'Salasanasi on vaihdettu.',
+  'lumen.resetPassword.passwordsMustMatch': 'Salasanojen on täsmättävä.',
+  'lumen.resetPassword.requestAction': 'Lähetä palautuslinkki',
+  'lumen.resetPassword.requestFailure':
+    'Palautuslinkin pyytäminen epäonnistui. Yritä uudelleen.',
+  'lumen.resetPassword.requestNewLink': 'Pyydä uusi linkki',
+  'lumen.resetPassword.requested':
+    'Jos osoite on liitetty käyttäjätiliin, saat sähköpostitse linkin salasanan vaihtamiseen.',
+  'lumen.resetPassword.resetAction': 'Vaihda salasana',
+  'lumen.resetPassword.resetFailure':
+    'Salasanan vaihtaminen epäonnistui. Yritä uudelleen tai pyydä uusi linkki.',
+  'lumen.resetPassword.title': 'Salasanan palautus',
+  'lumen.resetPassword.tooManyAttempts':
+    'Liian monta yritystä. Odota hetki ja yritä uudelleen.',
+  'lumen.savedConnectionHost.choose': 'Valitse tallennettu palvelin',
+  'lumen.savedConnectionHost.label': 'Tallennettu yhteyspalvelin',
+  'lumen.search.bestMatch': 'Paras osuma',
+  'lumen.search.bookSeries': 'Kirjasarjat',
+  'lumen.search.browse': 'Selaa',
+  'lumen.search.clear': 'Tyhjennä',
+  'lumen.search.clearFilters': 'Tyhjennä Tutustu-näkymän suodattimet',
+  'lumen.search.comingSoon': 'Tulossa pian',
+  'lumen.search.failed': 'Haku epäonnistui',
+  'lumen.search.heading': 'Haku',
+  'lumen.search.inScope': 'Hakukohde: {scope}',
+  'lumen.search.nextPage': 'Seuraava sivu',
+  'lumen.search.noDiscoveryResults':
+    'Tutustu-näkymän suodattimilla ei löytynyt yhtään nimikettä.',
+  'lumen.search.noMatches': 'Ei osumia haulla ”{term}”',
+  'lumen.search.noScopeMatches':
+    'Ei osumia haulla ”{term}” (hakukohde: {scope})',
+  'lumen.search.page': 'Sivu {page}',
+  'lumen.search.placeholder.allBooksManga': 'Elokuvat, sarjat, kirjat, manga…',
+  'lumen.search.placeholder.allBooksNarrators':
+    'Elokuvat, sarjat, kirjat, lukijat…',
+  'lumen.search.placeholder.allVideo': 'Elokuvat ja sarjat…',
+  'lumen.search.placeholder.allVideoComics': 'Elokuvat, sarjat, sarjakuvat…',
+  'lumen.search.placeholder.comics': 'Hae sarjakuvia ja mangaa…',
+  'lumen.search.placeholder.scope': 'Hae (hakukohde: {scope})…',
+  'lumen.search.previousPage': 'Edellinen sivu',
+  'lumen.search.providerFailed':
+    'Yksi hakupalvelu ei vastannut. Yritä uudelleen.',
+  'lumen.search.recent': 'Viimeisimmät haut',
+  'lumen.search.resultPages': 'Hakutulossivut',
+  'lumen.search.retry': 'Yritä uudelleen',
+  'lumen.search.scope.all': 'Kaikki',
+  'lumen.search.scope.audio': 'Äänikirjat',
+  'lumen.search.scope.author': 'Kirjailijat',
+  'lumen.search.scope.comic': 'Sarjakuvat ja manga',
+  'lumen.search.scope.ebook': 'Kirjat',
+  'lumen.search.scope.magazine': 'Aikakauslehdet',
+  'lumen.search.scope.movie': 'Elokuvat',
+  'lumen.search.scope.music': 'Musiikki',
+  'lumen.search.scope.sports': 'Urheilu',
+  'lumen.search.scope.tv': 'Sarjat',
+  'lumen.search.searchEverything': 'Hae kaikesta',
+  'lumen.search.searchIn': 'Hae kategoriasta',
+  'lumen.search.searching': 'Haetaan…',
+  'lumen.search.section.albums': 'Albumit',
+  'lumen.search.section.artists': 'Artistit',
+  'lumen.search.section.audiobooks': 'Äänikirjat',
+  'lumen.search.section.authors': 'Kirjailijat',
+  'lumen.search.section.books': 'Kirjat',
+  'lumen.search.section.booksAndAudiobooks': 'Kirjat ja äänikirjat',
+  'lumen.search.section.collections': 'Kokoelmat',
+  'lumen.search.section.comicsManga': 'Sarjakuvat ja manga',
+  'lumen.search.section.leagues': 'Liigat',
+  'lumen.search.section.magazines': 'Aikakauslehdet',
+  'lumen.search.section.movies': 'Elokuvat',
+  'lumen.search.section.people': 'Henkilöt',
+  'lumen.search.section.series': 'Sarjat',
+  'lumen.search.software': 'Ohjelmistot',
+  'lumen.search.sort.artist.asc': 'Artisti A–Ö',
+  'lumen.search.sort.artist.desc': 'Artisti Ö–A',
+  'lumen.search.sort.author.asc': 'Kirjailija A–Ö',
+  'lumen.search.sort.author.desc': 'Kirjailija Ö–A',
+  'lumen.search.sort.date.asc': 'Vanhimmat ensin',
+  'lumen.search.sort.date.desc': 'Uusimmat ensin',
+  'lumen.search.sort.director.asc': 'Ohjaaja A–Ö',
+  'lumen.search.sort.director.desc': 'Ohjaaja Ö–A',
+  'lumen.search.sort.publisher.asc': 'Kustantaja A–Ö',
+  'lumen.search.sort.publisher.desc': 'Kustantaja Ö–A',
+  'lumen.search.sort.rating.asc': 'Heikoimmin arvioidut ensin',
+  'lumen.search.sort.rating.desc': 'Parhaiten arvioidut ensin',
+  'lumen.search.sort.title.asc': 'Nimi A–Z',
+  'lumen.search.sort.title.desc': 'Nimi Z–A',
+  'lumen.search.sort.writer.asc': 'Kirjoittaja A–Z',
+  'lumen.search.sort.writer.desc': 'Kirjoittaja Z–A',
+  'lumen.search.sortGroup.artist': 'Artisti',
+  'lumen.search.sortGroup.author': 'Kirjailija',
+  'lumen.search.sortGroup.date': 'Päivämäärä',
+  'lumen.search.sortGroup.director': 'Ohjaaja',
+  'lumen.search.sortGroup.publisher': 'Julkaisija',
+  'lumen.search.sortGroup.rating': 'Arvosana',
+  'lumen.search.sortGroup.title': 'Nimi',
+  'lumen.search.sortGroup.writer': 'Kirjoittaja',
+  'lumen.search.sortResults': 'Lajittele tulokset',
+  'lumen.search.trending': 'Tällä viikolla suosittua',
+  'lumen.search.tryFewerWords':
+    'Kokeile hakea vähemmillä sanoilla tai kirjailijan tai lukijan nimellä.',
+  'lumen.search.viewAllSeries': 'Näytä kaikki sarjojen hakutulokset',
+  'lumen.servarr.addService': 'Lisää {service}',
+  'lumen.servarr.addTitle': 'Lisää {service}-palvelu',
+  'lumen.servarr.all': 'Kaikki',
+  'lumen.servarr.anime': 'Anime',
+  'lumen.servarr.animeLanguageProfile': 'Animen kieliprofiili',
+  'lumen.servarr.animeQualityProfile': 'Animen laatuprofiili',
+  'lumen.servarr.animeRequestTags': 'Animepyyntöjen tunnisteet',
+  'lumen.servarr.animeRootFolder': 'Animen juurikansio',
+  'lumen.servarr.animeSeriesType': 'Animesarjan tyyppi',
+  'lumen.servarr.announced': 'Julkistettu',
+  'lumen.servarr.audiobook': 'Äänikirja',
+  'lumen.servarr.automatic': 'Automaattinen',
+  'lumen.servarr.backend': 'Taustajärjestelmä',
+  'lumen.servarr.bindery': 'Bindery',
+  'lumen.servarr.binderyMappings': 'Binderyn käyttäjävastaavuudet (JSON)',
+  'lumen.servarr.bookFormat': 'Kirjan muoto',
+  'lumen.servarr.bookorbitPassword': 'BookOrbitin salasana',
+  'lumen.servarr.bookorbitPasswordOrKey': 'BookOrbitin salasana tai API-avain',
+  'lumen.servarr.bookorbitUsername': 'BookOrbitin käyttäjätunnus',
+  'lumen.servarr.bookorbitUsernameOptional':
+    'BookOrbitin käyttäjätunnus (jätä tyhjäksi, jos käytät API-avainta)',
+  'lumen.servarr.bothFormats': 'Molemmat muodot',
+  'lumen.servarr.cancel': 'Peruuta',
+  'lumen.servarr.chooseFolder': 'Valitse kansio',
+  'lumen.servarr.chooseMetadataProfile': 'Valitse metatietoprofiili',
+  'lumen.servarr.chooseProfile': 'Valitse profiili',
+  'lumen.servarr.configuredServices': 'Määritetyt palvelut',
+  'lumen.servarr.confirmRemoval': 'Vahvista poisto',
+  'lumen.servarr.connection.apiKey': 'API-avain',
+  'lumen.servarr.connection.baseUrl': 'Peruspolku',
+  'lumen.servarr.connection.externalUrl': 'Ulkoinen URL-osoite',
+  'lumen.servarr.connection.hostname': 'Palvelimen nimi',
+  'lumen.servarr.connection.name': 'Palvelun nimi',
+  'lumen.servarr.connection.port': 'Portti',
+  'lumen.servarr.connectionVerified': 'Yhteys palveluun {service} toimii.',
+  'lumen.servarr.daily': 'Päivittäin',
+  'lumen.servarr.default': 'Oletus',
+  'lumen.servarr.downloadQueueSize': 'Latausjonon koko',
+  'lumen.servarr.ebook': 'E-kirja',
+  'lumen.servarr.editTitle': 'Muokkaa palvelua {service}',
+  'lumen.servarr.enableLibraryScan': 'Ota kirjaston tarkistus käyttöön',
+  'lumen.servarr.enableSeasonFolders': 'Käytä kausikansioita',
+  'lumen.servarr.excludeTagsFromSync':
+    'Jätä tunnisteet synkronoinnin ulkopuolelle',
+  'lumen.servarr.flag.is4k': '4K-palvelin',
+  'lumen.servarr.flag.isDefault': 'Oletuspalvelin',
+  'lumen.servarr.flag.preventSearch': 'Ohita automaattinen haku',
+  'lumen.servarr.flag.requestButtonAnimeOnly':
+    'Näytä pyyntöpainike vain animelle',
+  'lumen.servarr.flag.syncEnabled': 'Synkronoi kirjasto',
+  'lumen.servarr.flag.tagRequests': 'Merkitse pyynnöt tunnisteilla',
+  'lumen.servarr.flag.useSsl': 'Käytä HTTPS:ää',
+  'lumen.servarr.inCinemas': 'Elokuvateattereissa',
+  'lumen.servarr.keepService': 'Säilytä palvelu',
+  'lumen.servarr.latestSeason': 'Uusin kausi',
+  'lumen.servarr.lazyLibrarianApiKeyHelp':
+    'Käytä kirjoitusoikeudellista API-avainta, jonka löydät LazyLibrarianin kohdasta Config → Interface.',
+  'lumen.servarr.loadingServices': 'Ladataan {service}-palveluja…',
+  'lumen.servarr.mappingHelp':
+    'Yhdistä SeerrNG:n käyttäjätunnisteet Binderyn käyttäjätunnisteisiin.',
+  'lumen.servarr.mappingInstructions':
+    'Anna JSON-objekti, jonka avaimet ovat SeerrNG:n käyttäjätunnisteita positiivisina kokonaislukuina ja arvot Binderyn käyttäjätunnisteita.',
+  'lumen.servarr.metadataDiagnosticFallback':
+    'Kirjojen metatietojen vianmääritystä ei voitu suorittaa. Yritä uudelleen.',
+  'lumen.servarr.metadataLanguage': 'Metatietojen kieli',
+  'lumen.servarr.metadataProfile': 'Metatietoprofiili',
+  'lumen.servarr.metadataSource': 'Metatietojen lähde: {source}',
+  'lumen.servarr.minimumAvailability': 'Vähimmäissaatavuus',
+  'lumen.servarr.monitorNewItems': 'Seuraa uusia kohteita',
+  'lumen.servarr.noServices': 'Yhtään {service}-palvelua ei ole määritetty.',
+  'lumen.servarr.none': 'Ei mitään',
+  'lumen.servarr.official': 'Virallinen',
+  'lumen.servarr.provider.backissue': 'BackIssue',
+  'lumen.servarr.provider.kapowarr': 'Kapowarr',
+  'lumen.servarr.provider.lazylibrarian': 'LazyLibrarian',
+  'lumen.servarr.provider.mylar': 'Mylar',
+  'lumen.servarr.provider.readarr': 'Kirjat ja äänikirjat',
+  'lumen.servarr.provider.sportarr': 'Sportarr',
+  'lumen.servarr.providerLabel': 'Palveluntarjoaja: {provider}',
+  'lumen.servarr.qualityProfile': 'Laatuprofiili',
+  'lumen.servarr.readarrBackend': 'ChaptarrNG tai Readarr-yhteensopiva palvelu',
+  'lumen.servarr.released': 'Julkaistu',
+  'lumen.servarr.removeConfirmation':
+    'Poistetaanko {service} pyyntöjen kohteista?',
+  'lumen.servarr.removeFallback': 'Palvelua {service} ei voitu poistaa.',
+  'lumen.servarr.removeConfirmFailure':
+    'Palvelin ei vahvistanut palvelun {service} poistamista. Pidä lomake auki ja yritä uudelleen.',
+  'lumen.servarr.removeService': 'Poista palvelu',
+  'lumen.servarr.requestButtonLabel': 'Pyyntöpainikkeen teksti',
+  'lumen.servarr.requestTags': 'Pyyntöjen tunnisteet',
+  'lumen.servarr.retry': 'Yritä uudelleen',
+  'lumen.servarr.rootFolder': 'Juurikansio',
+  'lumen.servarr.runMetadataDiagnostic': 'Tarkista metatiedot',
+  'lumen.servarr.saveConfirmFailure':
+    'Palvelin ei vahvistanut palvelun {service} asetusten tallennusta. Pidä lomake auki ja yritä uudelleen.',
+  'lumen.servarr.saveFallback': 'Palvelua {service} ei voitu tallentaa.',
+  'lumen.servarr.saveService': 'Tallenna {service}',
+  'lumen.servarr.savedKey': 'Tallennettu avain',
+  'lumen.servarr.searchOnApproval': 'Hae, kun pyyntö hyväksytään',
+  'lumen.servarr.seasonOrder': 'Kausien järjestys',
+  'lumen.servarr.seriesLanguageProfile': 'Sarjan kieliprofiili',
+  'lumen.servarr.seriesType': 'Sarjan tyyppi',
+  'lumen.servarr.services': '{service}-palvelut',
+  'lumen.servarr.servicesLoadFailed': '{service}-palveluja ei voitu ladata',
+  'lumen.servarr.servicesTitle': '{service}-palvelut',
+  'lumen.servarr.standard': 'Vakio',
+  'lumen.servarr.standardRootFolder': 'Käytä vakiojuurikansiota',
+  'lumen.servarr.testFallback':
+    'Palvelua {service} ei voitu testata. Tarkista osoite ja API-avain.',
+  'lumen.servarr.testService': 'Testaa {service}',
+  'lumen.servarr.useDefault': 'Käytä oletusta',
+  'lumen.shell.back': 'Takaisin',
+  'lumen.shell.backToDiscover': 'Takaisin Tutustu-sivulle',
+  'lumen.shell.mediaServerSignInRequired':
+    'Kirjaudu ulos Sinä-sivulla ja kirjaudu sitten uudelleen Jellyfin- tai Emby-tililläsi, jotta voit taas käyttää kirjastoa ja toistaa sisältöä.',
+  'lumen.shell.nothingHere': 'Täällä ei ole mitään',
+  'lumen.shell.openFullSeerrNG': 'avaa SeerrNG:n täysversio',
+  'lumen.shell.openYou': 'Avaa Sinä-osio',
+  'lumen.shell.or': 'tai',
+  'lumen.shell.pageMissing': 'Tätä sivua ei ole Lumenissa.',
+  'lumen.shell.pageNotFound': 'Sivua ei löydy',
+  'lumen.shell.searchAll': 'Hae elokuvia, sarjoja, kirjoja, lukijoita…',
+  'lumen.shell.searchAllWithComics': 'Hae elokuvia, sarjoja, kirjoja, mangaa…',
+  'lumen.shell.searchAudio': 'Hae äänikirjoja ja lukijoita…',
+  'lumen.shell.searchBooks': 'Hae kirjoja ja kirjailijoita…',
+  'lumen.shell.searchComics': 'Hae sarjakuvia ja mangaa…',
+  'lumen.shell.searchMovies': 'Hae elokuvia…',
+  'lumen.shell.searchSeries': 'Hae sarjoja…',
+  'lumen.shell.searchVideo': 'Hae elokuvia ja sarjoja…',
+  'lumen.shell.searchVideoWithComics': 'Hae elokuvia, sarjoja, sarjakuvia…',
+  'lumen.software.apiKey': 'API-avain',
+  'lumen.software.assignAll': 'Liitä kaikki kohteeseen',
+  'lumen.software.baseUrl': 'Peruspolku',
+  'lumen.software.catalog': 'Emulointiluettelo',
+  'lumen.software.catalogSource': 'Luettelon lähde',
+  'lumen.software.connection': 'Yhteys',
+  'lumen.software.datReady': 'DAT-luettelo on valmis {count} järjestelmälle.',
+  'lumen.software.discard': 'Hylkää muutokset',
+  'lumen.software.group': 'Ryhmä',
+  'lumen.software.hostname': 'Palvelimen nimi',
+  'lumen.software.igdbReady': 'IGDB-luettelo on valmis.',
+  'lumen.software.loading': 'Ladataan ohjelmistojen hankinta-asetuksia…',
+  'lumen.software.loadingMatches': 'Ladataan alustavastineita…',
+  'lumen.software.modern': 'Moderni',
+  'lumen.software.noAutomaticMatch': 'Ei automaattista vastinetta',
+  'lumen.software.operationFailed':
+    'Ohjelmistojen hankintatoiminto epäonnistui.',
+  'lumen.software.platform': 'Alusta',
+  'lumen.software.platformMatching': 'IGDB-alustojen yhdistäminen',
+  'lumen.software.port': 'Portti',
+  'lumen.software.preview': 'Esikatsele alustavastineita',
+  'lumen.software.removeSaved': 'Poista tallennettu avain',
+  'lumen.software.removeSteamKey': 'Poista tallennettu Steam-avain',
+  'lumen.software.retro': 'Retro',
+  'lumen.software.save': 'Tallenna muutokset',
+  'lumen.software.saved': 'Ohjelmistojen hankinta-asetukset tallennettu.',
+  'lumen.software.savedKey': 'Tallennettu',
+  'lumen.software.savedPlatformUnavailable':
+    'Tallennettu alusta {id} ei ole käytettävissä',
+  'lumen.software.settings': 'ohjelmistojen hankinta-asetukset',
+  'lumen.software.steamImport': 'Steam-kirjaston tuonti',
+  'lumen.software.steamKey': 'Steam Web API -avain',
+  'lumen.software.systems': 'tuetut järjestelmät',
+  'lumen.software.test': 'Testaa',
+  'lumen.software.title': 'Ohjelmistojen hankinta',
+  'lumen.software.unassigned': 'Ei määritetty',
+  'lumen.software.unmatchedDat':
+    'Seuraaville DAT-nimille ei löytynyt vastinetta: {names}.',
+  'lumen.software.useHttpsFor': 'Käytä HTTPS:ää seuraaville',
+  'lumen.softwareHistory.confirmAction': 'Vahvista toiminto: {action}',
+  'lumen.softwareHistory.confirmAfterNoDownload':
+    'Latausta ei löytynyt — {action}',
+  'lumen.softwareHistory.confirmCancel': 'Perutaanko tämä ohjelmistopyyntö?',
+  'lumen.softwareHistory.confirmDecline': 'Hylätäänkö tämä ohjelmistopyyntö?',
+  'lumen.softwareHistory.confirmStopTracking':
+    'Poistetaanko tämä pyyntö ja sen historia SeerrNG:stä? Lataus jatkuu palveluntarjoajalla.',
+  'lumen.softwareHistory.confirmWithdraw':
+    'Vedetäänkö tämä odottava ohjelmistopyyntö takaisin?',
+  'lumen.softwareHistory.keepOriginal': 'Säilytä alkuperäinen',
+  'lumen.softwareHistory.openPatchProject': 'Avaa korjausprojekti',
+  'lumen.softwareHistory.openPatchVersion': 'Avaa pyydetty korjausversio',
+  'lumen.softwareHistory.replaceOriginal': 'Korvaa alkuperäinen',
+  'lumen.softwareHistory.selectionAddons': 'Valitut lisäosat',
+  'lumen.softwareHistory.selectionEdition': 'Täydellinen versio',
+  'lumen.softwareHistory.selectionManyAddons': '{count} lisäosaa',
+  'lumen.softwareHistory.selectionOneAddon': '1 lisäosa',
+  'lumen.songIdentify.albums': 'Albumit',
+  'lumen.songIdentify.availability': 'kappaleiden tunnistuksen saatavuus',
+  'lumen.songIdentify.availabilityFailure':
+    'Kappaleiden tunnistuksen saatavuustietoa ei voitu ladata.',
+  'lumen.songIdentify.availabilityTitle':
+    'Kappaleiden tunnistus ei ole käytettävissä',
+  'lumen.songIdentify.exactMatch': 'Tarkka osuma',
+  'lumen.songIdentify.failed': 'Kappaleen tunnistus epäonnistui.',
+  'lumen.songIdentify.identify': 'Tunnista',
+  'lumen.songIdentify.identifying': 'Tunnistetaan…',
+  'lumen.songIdentify.noMatches': 'Vastaavia äänitteitä ei löytynyt.',
+  'lumen.songIdentify.openAlbum': 'Avaa albumi',
+  'lumen.songIdentify.pollFailure':
+    'Tunnistuksen etenemistietoa ei voitu lukea.',
+  'lumen.songIdentify.progressName': 'tunnistuksen eteneminen',
+  'lumen.songIdentify.progressTitle':
+    'Tunnistuksen etenemistietoa ei voitu ladata',
+  'lumen.songIdentify.queuePosition': 'Odottaa jonossa (sija {position})',
+  'lumen.songIdentify.requestFailure': 'Kappaleesta ei voitu tehdä pyyntöä.',
+  'lumen.songIdentify.requestTrack': 'Pyydä kappaletta',
+  'lumen.songIdentify.requiresAccess':
+    'Kappaleen tunnistaminen edellyttää oikeutta pyytää kappaleita.',
+  'lumen.songIdentify.requiresService':
+    'Kappaleen tunnistaminen edellyttää, että ylläpitäjä yhdistää slskdN-palvelun.',
+  'lumen.songIdentify.retry': 'Yritä uudelleen',
+  'lumen.songIdentify.sourceLabel': 'Linkki tai kuvaus',
+  'lumen.songIdentify.startFailure': 'Kappaleen tunnistaminen epäonnistui.',
+  'lumen.songIdentify.title': 'Tunnista kappale',
+  'lumen.songIdentify.trackRequested': 'Kappaletta pyydetty',
+  'lumen.songIdentify.trackRequests': 'Kappalepyynnöt',
+  'lumen.songIdentify.tracks': 'Kappaleet',
+  'lumen.soon.all': 'Kaikki',
+  'lumen.soon.approvalRequested': 'Nimikkeelle {title} pyydettiin hyväksyntää',
+  'lumen.soon.description':
+    'Pyydä etukäteen, niin nimike latautuu julkaisupäivänä.',
+  'lumen.soon.empty': 'Tulevia nimikkeitä ei löytynyt.',
+  'lumen.soon.loading': 'Ladataan tulevia nimikkeitä…',
+  'lumen.soon.media': 'Tulevat julkaisut',
+  'lumen.soon.movie': 'Elokuva',
+  'lumen.soon.movieTitle': 'Elokuvat',
+  'lumen.soon.movies': 'tulevia elokuvia',
+  'lumen.soon.request': 'Pyydä',
+  'lumen.soon.requestFailed': 'Pyyntö epäonnistui',
+  'lumen.soon.requested': 'Pyydetty',
+  'lumen.soon.requestedMovie':
+    'Nimikettä {title} pyydetty. Se latautuu, kun se julkaistaan.',
+  'lumen.soon.series': 'tulevia sarjoja',
+  'lumen.soon.seriesTitle': 'Sarjat',
+  'lumen.soon.showMore': 'Näytä lisää {media}',
+  'lumen.soon.title': 'Tulossa pian',
+  'lumen.status.allInLibrary': 'Kaikki {count} kirjastossa',
+  'lumen.status.blocklisted': 'Estolistalla',
+  'lumen.status.complete': 'Valmis',
+  'lumen.status.downloading': 'Ladataan',
+  'lumen.status.downloadingPercent': 'Ladataan {percent}%',
+  'lumen.status.inLibrary': 'Kirjastossa',
+  'lumen.status.onServer': 'Palvelimella {server}',
+  'lumen.status.ownedInLibrary': 'Kirjastossa {owned}/{total}',
+  'lumen.status.partlyInLibrary': 'Osittain kirjastossa',
+  'lumen.status.partlyOnServer': 'Osittain palvelimella {server}',
+  'lumen.status.queued': 'Jonossa',
+  'lumen.status.requested': 'Pyydetty',
+  'lumen.status.processing': 'Käsitellään',
+  'lumen.status.shared': 'Muiden käyttäjien saatavilla',
+  'lumen.streamingFilter.apply': 'Käytä suoratoistosuodatinta',
+  'lumen.streamingFilter.clear': 'Tyhjennä suoratoistosuodatin',
+  'lumen.streamingFilter.exclude': 'Sulje pois',
+  'lumen.streamingFilter.form': 'Suoratoistopalvelujen suodatin',
+  'lumen.streamingFilter.include': 'Sisällytä',
+  'lumen.streamingFilter.limit': 'Valitse enintään 50 palvelua.',
+  'lumen.streamingFilter.loading': 'Ladataan suoratoistopalveluja…',
+  'lumen.streamingFilter.match': 'Palvelujen täsmäys',
+  'lumen.streamingFilter.region': 'Suoratoistoalue',
+  'lumen.streamingFilter.services': 'Suoratoistopalvelut',
+  'lumen.streamingFilter.selectedCount': 'Valittu: {count}',
+  'lumen.streamingFilter.servicesLower': 'suoratoistopalvelut',
+  'lumen.streamingPolicy.action': 'Pyynnön käsittely',
+  'lumen.streamingPolicy.allowOverride': 'Salli käyttäjäkohtaiset poikkeukset',
+  'lumen.streamingPolicy.approve': 'Hyväksy',
+  'lumen.streamingPolicy.available': 'Saatavilla pyytäjän tilauksilla',
+  'lumen.streamingPolicy.confirmFailure':
+    'Tallennettua suoratoistopyyntöjen käytäntöä ei voitu vahvistaa.',
+  'lumen.streamingPolicy.description':
+    'Käsittele pyyntö pyytäjän suoratoistotilausten perusteella.',
+  'lumen.streamingPolicy.enabled': 'Ota suoratoistopyyntöjen käytäntö käyttöön',
+  'lumen.streamingPolicy.loading': 'Ladataan suoratoistopyyntöjen käytäntöä…',
+  'lumen.streamingPolicy.pending': 'Vaadi hyväksyntä',
+  'lumen.streamingPolicy.reject': 'Hylkää',
+  'lumen.streamingPolicy.rejectionMessage': 'Hylkäysviesti',
+  'lumen.streamingPolicy.save': 'Tallenna suoratoistopyyntöjen käytäntö',
+  'lumen.streamingPolicy.saveFailure':
+    'Suoratoistopyyntöjen käytäntöä ei voitu tallentaa.',
+  'lumen.streamingPolicy.saved': 'Suoratoistopyyntöjen käytäntö tallennettu.',
+  'lumen.streamingPolicy.title': 'Suoratoistopyyntöjen käytäntö',
+  'lumen.streamingPolicy.unavailable': 'Ei saatavilla pyytäjän tilauksilla',
+  'lumen.streamingPolicy.what': 'suoratoistopyyntöjen käytäntö',
+  'lumen.streamingPolicy.when': 'Nimikkeen saatavuus',
+  'lumen.studioFilter.empty': 'Hakua vastaavia tuotantostudioita ei löytynyt.',
+  'lumen.studioFilter.loading': 'Etsitään tuotantostudioita…',
+  'lumen.studioFilter.next': 'Seuraava studiosivu',
+  'lumen.studioFilter.pages': 'Studiosivut',
+  'lumen.studioFilter.previous': 'Edellinen studiosivu',
+  'lumen.studioFilter.results': 'Studiohaun tulokset',
+  'lumen.studioFilter.search': 'Hae studioita',
+  'lumen.studioFilter.searchLabel': 'Hae tuotantostudioita',
+  'lumen.studioFilter.what': 'tuotantostudiot',
+  'lumen.subjectTags.exclude': 'Sulje pois',
+  'lumen.subjectTags.include': 'Sisällytä',
+  'lumen.subjectTags.match': 'Tunnisteiden vastaavuus',
+  'lumen.subjectTags.removeExcluded':
+    'Poista {name} pois rajatuista tunnisteista',
+  'lumen.subjectTags.removeIncluded':
+    'Poista {name} sisällytetyistä tunnisteista',
+  'lumen.subjectTags.search': 'Hae tunnisteita',
+  'lumen.subjectTags.searchLabel': 'Hae aihetunnisteita',
+  'lumen.subjectTags.selected': 'Valitut aihetunnisteet',
+  'lumen.swipeHistory.allCategories': 'Kaikki kategoriat',
+  'lumen.swipeHistory.cancel': 'Peruuta',
+  'lumen.swipeHistory.category': 'Historian kategoria',
+  'lumen.swipeHistory.category.adult': 'Aikuisviihde',
+  'lumen.swipeHistory.category.apps': 'Sovellukset',
+  'lumen.swipeHistory.category.audiobooks': 'Äänikirjat',
+  'lumen.swipeHistory.category.books': 'Kirjat',
+  'lumen.swipeHistory.category.comics': 'Sarjakuvat',
+  'lumen.swipeHistory.category.games': 'Pelit',
+  'lumen.swipeHistory.category.magazines': 'Aikakauslehdet',
+  'lumen.swipeHistory.category.movies': 'Elokuvat',
+  'lumen.swipeHistory.category.music': 'Musiikki',
+  'lumen.swipeHistory.category.retroGames': 'Retropelit',
+  'lumen.swipeHistory.category.series': 'Sarjat',
+  'lumen.swipeHistory.category.sports': 'Urheilu',
+  'lumen.swipeHistory.clearHistory': 'Tyhjennä historia',
+  'lumen.swipeHistory.clearedCount': 'Poistettu {count} valintaa.',
+  'lumen.swipeHistory.confirmClearAll':
+    'Poistetaanko historiasta ohitetut, katsotut ja luetut nimikkeet kaikista kategorioista?',
+  'lumen.swipeHistory.confirmClearCategory':
+    'Poistetaanko historiasta ohitetut, katsotut ja luetut nimikkeet kategoriasta {category}?',
+  'lumen.swipeHistory.confirmClearHistory': 'Vahvista historian tyhjennys',
+  'lumen.swipeHistory.empty': 'Tässä kategoriassa ei ole valintoja.',
+  'lumen.swipeHistory.latestLimit': 'Näytetään 200 viimeisintä valintaa.',
+  'lumen.swipeHistory.loading': 'Ladataan pyyhkäisyhistoriaa…',
+  'lumen.swipeHistory.passed': 'Ohitettu',
+  'lumen.swipeHistory.requested': 'Pyydetty',
+  'lumen.swipeHistory.restore': 'Palauta',
+  'lumen.swipeHistory.restoreSuccess': '{title} palautettiin.',
+  'lumen.swipeHistory.restoreTitle': 'Palauta {title}',
+  'lumen.swipeHistory.seenOrRead': 'Katsottu tai luettu',
+  'lumen.swipeHistory.title': 'Pyyhkäisyhistoria',
+  'lumen.swipeHistory.updateError': 'Pyyhkäisyhistoriaa ei voitu päivittää.',
+  'lumen.swipeHistory.viewRequests': 'Näytä pyynnöt',
+  'lumen.swipeHistory.what': 'Pyyhkäisyhistoria',
+  'lumen.tmdbList.discover': 'Tutustu',
+  'lumen.tmdbList.empty': 'Tällä sivulla ei ole nimikkeitä.',
+  'lumen.tmdbList.invalidId': 'Virheellinen TMDB-listan tunnus.',
+  'lumen.tmdbList.loadFailed': 'TMDB-listan lataaminen epäonnistui',
+  'lumen.tmdbList.nextPage': 'Seuraava sivu',
+  'lumen.tmdbList.pageNumber': 'Sivu {page}',
+  'lumen.tmdbList.pages': 'TMDB-listan sivut',
+  'lumen.tmdbList.previousPage': 'Edellinen sivu',
+  'lumen.tmdbList.retry': 'Yritä uudelleen',
+  'lumen.tmdbList.title': 'TMDB-lista',
+  'lumen.tmdbList.what': 'TMDB-lista',
+  'lumen.trackRequests.activeOnly': 'Vain aktiiviset',
+  'lumen.trackRequests.allRequests': 'Kaikki pyynnöt',
+  'lumen.trackRequests.approve': 'Hyväksy',
+  'lumen.trackRequests.availability': 'kappalepyyntöjen saatavuus',
+  'lumen.trackRequests.backToMusic': 'Takaisin musiikkiin',
+  'lumen.trackRequests.cancelRequest': 'Peru pyyntö',
+  'lumen.trackRequests.confirmTitle': 'Vahvistetaanko toiminto: {action}?',
+  'lumen.trackRequests.decline': 'Hylkää',
+  'lumen.trackRequests.empty':
+    'Yksikään kappalepyyntö ei vastaa näitä suodattimia.',
+  'lumen.trackRequests.goBack': 'Takaisin',
+  'lumen.trackRequests.identifySong': 'Tunnista kappale',
+  'lumen.trackRequests.loadFailed': 'Kappalepyyntöjen lataaminen epäonnistui',
+  'lumen.trackRequests.loading': 'Ladataan kappalepyyntöjä…',
+  'lumen.trackRequests.myRequests': 'Omat pyynnöt',
+  'lumen.trackRequests.nextPage': 'Seuraava sivu',
+  'lumen.trackRequests.pageNumber': 'Sivu {page}',
+  'lumen.trackRequests.pages': 'Kappalepyyntöjen sivut',
+  'lumen.trackRequests.previousPage': 'Edellinen sivu',
+  'lumen.trackRequests.requestedBy': 'Pyytäjä: {name}',
+  'lumen.trackRequests.requests': 'kappalepyynnöt',
+  'lumen.trackRequests.retry': 'Yritä uudelleen',
+  'lumen.trackRequests.scope': 'Rajaus',
+  'lumen.trackRequests.searchCounts':
+    'Hakuja: {searches} · Viimeisimmät osumat: {matches}',
+  'lumen.trackRequests.showAll': 'Näytä kaikki',
+  'lumen.trackRequests.status': 'Tila',
+  'lumen.trackRequests.status.cancelled': 'Peruttu',
+  'lumen.trackRequests.status.completed': 'Ladattu',
+  'lumen.trackRequests.status.declined': 'Hylätty',
+  'lumen.trackRequests.status.failed': 'Epäonnistunut',
+  'lumen.trackRequests.status.pending': 'Odottaa hyväksyntää',
+  'lumen.trackRequests.status.searching': 'Haetaan',
+  'lumen.trackRequests.statusLoadFailed':
+    'Kappalepyynnön tilaa ei voitu ladata',
+  'lumen.trackRequests.title': 'Kappalepyynnöt',
+  'lumen.trackRequests.unconfigured':
+    'Soulseek-kappalepyynnöt ovat käytettävissä vasta, kun ylläpitäjä yhdistää slskdN:n.',
+  'lumen.trackRequests.updateFailed': 'Pyyntöä ei voitu päivittää.',
+  'lumen.trending.all': 'Kaikki',
+  'lumen.trending.daily': 'Päivä',
+  'lumen.trending.loadError': 'Suosittuja nimikkeitä ei voitu ladata',
+  'lumen.trending.loading': 'Ladataan…',
+  'lumen.trending.media': 'Suosittu sisältö',
+  'lumen.trending.movies': 'Elokuvat',
+  'lumen.trending.noTitles': 'Suosittuja nimikkeitä ei löytynyt.',
+  'lumen.trending.series': 'Sarjat',
+  'lumen.trending.showMore': 'Näytä lisää suosittuja nimikkeitä',
+  'lumen.trending.timeWindow': 'Suosion tarkastelujakso',
+  'lumen.trending.title': 'Suosittua nyt',
+  'lumen.trending.weekly': 'Viikko',
+  'lumen.tunerr.channels': '{count} kanavaa',
+  'lumen.tunerr.checking': 'Tarkistetaan Sportarr-integraatiota…',
+  'lumen.tunerr.connect': 'Yhdistä Sportarr-syötteet',
+  'lumen.tunerr.connection': 'Tunerr-yhteys',
+  'lumen.tunerr.deckConnected': 'Yhteys Deckiin muodostettu.',
+  'lumen.tunerr.deckUnavailable': 'Deck ei ole käytettävissä.',
+  'lumen.tunerr.disabled': 'Ei käytössä',
+  'lumen.tunerr.discard': 'Hylkää muutokset',
+  'lumen.tunerr.enable': 'Ota Tunerr käyttöön',
+  'lumen.tunerr.enabled': 'Käytössä',
+  'lumen.tunerr.eventCount': '{matched}/{total}',
+  'lumen.tunerr.feedLink': 'Syötteen linkki',
+  'lumen.tunerr.feedsSynced': 'Sportarr-syötteet synkronoitu.',
+  'lumen.tunerr.field.baseUrl': 'URL-osoitteen alkuosa',
+  'lumen.tunerr.field.deckPort': 'Deckin portti',
+  'lumen.tunerr.field.guideHours': 'Ohjelmaoppaan aikaväli (tunteina)',
+  'lumen.tunerr.field.guideUrl': 'XMLTV-ohjelmaoppaan URL-osoite',
+  'lumen.tunerr.field.hostname': 'Isäntänimi',
+  'lumen.tunerr.field.sportarrBaseUrl':
+    'Tunerrin URL-osoite Sportarrista katsottuna',
+  'lumen.tunerr.field.tunerPort': 'Virittimen portti',
+  'lumen.tunerr.field.username': 'Deckin käyttäjätunnus',
+  'lumen.tunerr.guideConnected': 'Yhteys ohjelmaoppaaseen muodostettu.',
+  'lumen.tunerr.guideUnavailable': 'Ohjelmaopas ei ole saatavilla.',
+  'lumen.tunerr.https': 'Käytä HTTPS:ää',
+  'lumen.tunerr.linked': 'Linkitetty',
+  'lumen.tunerr.loading': 'Ladataan Tunerrin asetuksia…',
+  'lumen.tunerr.matchedEvents': 'Vastaavat tapahtumat',
+  'lumen.tunerr.missingFeatures':
+    'Deckin ominaisuuksista ei ole saatavilla muun muassa',
+  'lumen.tunerr.needsAttention': 'Vaatii huomiota',
+  'lumen.tunerr.notConfigured': 'Ei määritetty',
+  'lumen.tunerr.operationFailed': 'Tunerrin toiminto epäonnistui.',
+  'lumen.tunerr.password': 'Deckin salasana',
+  'lumen.tunerr.programs': '{count} ohjelmaa',
+  'lumen.tunerr.reachable': 'Tavoitettavissa',
+  'lumen.tunerr.refresh': 'Päivitä tila',
+  'lumen.tunerr.removePassword': 'Poista tallennettu salasana',
+  'lumen.tunerr.running': 'Käytössä',
+  'lumen.tunerr.save': 'Tallenna muutokset',
+  'lumen.tunerr.saved': 'Tunerrin asetukset tallennettiin.',
+  'lumen.tunerr.savedPassword': 'Tallennettu',
+  'lumen.tunerr.settings': 'Tunerrin asetukset',
+  'lumen.tunerr.sportarrFeeds': 'Sportarrin syötteet',
+  'lumen.tunerr.sportsAutomation': 'Urheiluautomaatio',
+  'lumen.tunerr.stopped': 'Ei käytössä',
+  'lumen.tunerr.sync': 'Synkronoi Sportarrin syötteet',
+  'lumen.tunerr.test': 'Testaa Deck ja ohjelmaopas',
+  'lumen.tunerr.title': 'Tunerrin asetukset',
+  'lumen.tunerr.tunerSource': 'Virittimen lähde',
+  'lumen.tunerr.unavailable': 'Ei saatavilla',
+  'lumen.tunerr.unchecked': 'Ei tarkistettu',
+  'lumen.tunerr.unlinked': 'Ei linkitetty',
+  'lumen.tunerr.unreachable': 'Ei tavoitettavissa',
+  'lumen.tunerr.xmltvGuide': 'XMLTV-ohjelmaopas',
+  'lumen.tv.allMissing': 'Kaikki puuttuvat ({count})',
+  'lumen.tv.approved': 'Hyväksytty',
+  'lumen.tv.availableOthers': 'Muiden käyttäjien saatavilla',
+  'lumen.tv.blocklisted': 'Estolistalla',
+  'lumen.tv.cancel': 'Peruuta',
+  'lumen.tv.clear': 'Tyhjennä',
+  'lumen.tv.collections.empty':
+    'Tämä sarja ei kuulu yhteenkään luettelon kokoelmaan.',
+  'lumen.tv.collections.loading': 'Ladataan sarjan kokoelmia…',
+  'lumen.tv.collections.title': 'Sarjan kokoelmat',
+  'lumen.tv.collections.what': 'sarjakokoelmat',
+  'lumen.tv.entireSeries': 'Koko sarja',
+  'lumen.tv.episode': 'jakso',
+  'lumen.tv.episodes': 'jaksot',
+  'lumen.tv.episodesDuration': '{duration} jaksoa',
+  'lumen.tv.everythingMissingTicked': 'Kaikki puuttuvat kaudet on valittu.',
+  'lumen.tv.fact.createdBy': 'Tekijät',
+  'lumen.tv.fact.episodeLength': 'Jakson kesto',
+  'lumen.tv.fact.episodes': 'Jaksot',
+  'lumen.tv.fact.firstAirDate': 'Ensiesitys',
+  'lumen.tv.fact.genres': 'Genret',
+  'lumen.tv.fact.lastAired': 'Viimeksi esitetty',
+  'lumen.tv.fact.network': 'Kanava',
+  'lumen.tv.fact.nextEpisode': 'Seuraava jakso',
+  'lumen.tv.fact.originalLanguage': 'Alkuperäinen kieli',
+  'lumen.tv.fact.productionCountries': 'Tuotantomaat',
+  'lumen.tv.fact.seriesType': 'Sarjan tyyppi',
+  'lumen.tv.fact.status': 'Tila',
+  'lumen.tv.fact.stillAiring': 'Esitys jatkuu',
+  'lumen.tv.fact.streamingProviders': 'Suoratoistopalvelut',
+  'lumen.tv.franchise': 'Franchise',
+  'lumen.tv.in4k': ' 4K-laadulla',
+  'lumen.tv.laterSeasonNote':
+    'Myöhempien kausien pyytäminen voi edellyttää, että katsot edellisen varsinaisen kauden loppuun yhdistetyllä mediapalvelimellasi.',
+  'lumen.tv.latestSeasonOnly': 'Vain uusin kausi',
+  'lumen.tv.oneSeason': '{count} kausi',
+  'lumen.tv.pickSeasons': 'Valitse kaudet',
+  'lumen.tv.premieres': 'Ensiesitys {date}',
+  'lumen.tv.recommendations': 'Suositukset',
+  'lumen.tv.relatedTitles': 'Aiheeseen liittyvät nimikkeet',
+  'lumen.tv.requestAnyway': 'Pyydä silti',
+  'lumen.tv.requestApproval': 'Pyydä hyväksyntää',
+  'lumen.tv.requestEntireSeries': 'Pyydä koko sarja',
+  'lumen.tv.selectEntireSeries': 'Valitse koko sarja',
+  'lumen.tv.requestMissingSeasons': 'Pyydä {count} puuttuvaa kautta',
+  'lumen.tv.requestMoreSeasons': 'Pyydä {count} kautta lisää',
+  'lumen.tv.requestSeason': 'Pyydä {count} kausi',
+  'lumen.tv.requestSeasons': 'Pyydä {count} kautta',
+  'lumen.tv.requested': 'Pyydetty',
+  'lumen.tv.requestedBy': 'pyytäjä: {name}',
+  'lumen.tv.requestedOn': '{date}',
+  'lumen.tv.seasonCount': '{count} kautta',
+  'lumen.tv.seasons': 'Kaudet',
+  'lumen.tv.mediaServerDetails': 'Mediapalvelin',
+  'lumen.tv.similar': 'Samankaltaiset sarjat',
+  'lumen.tv.specials': 'Erikoisjaksot',
+  'lumen.tv.status.everySeasonOn': 'Kaikki kaudet palvelimella {server}',
+  'lumen.tv.status.onServer': 'Palvelimella {server}',
+  'lumen.tv.status.partlyOn': 'Osittain palvelimella {server}',
+  'lumen.tv.status.partlyOnServer': 'Osittain palvelimella {server}',
+  'lumen.tv.status.partlyRequestedOnServer':
+    'Osittain palvelimella {server} · Pyydetty',
+  'lumen.tv.status.seasonRequested': '1 kausi pyydetty',
+  'lumen.tv.status.seasonsOn': '{have}/{total} kautta palvelimella {server}',
+  'lumen.tv.status.seasonsRequested': '{count} kautta pyydetty',
+  'lumen.tv.streamingPolicy': 'Suoratoistopyyntöjen käytäntö',
+  'lumen.tv.tba': 'Ilmoitetaan myöhemmin',
+  'lumen.tv.tickSeasons': 'Valitse haluamasi kaudet.',
+  'lumen.tv.untickSeasons': 'Poista valinta kausilta, joita et halua.',
+  'lumen.tv.waitingApproval': 'Odottaa hyväksyntää',
+  'lumen.tv.waitingForApproval': 'Odottaa hyväksyntää',
+  'lumen.tv.watchOn': 'Katso palvelimella {server}',
+  'lumen.tv.wholeShowOnly':
+    'Tällä palvelimella voi pyytää vain kokonaisia sarjoja.',
+  'lumen.tv.wholeShowTicked': 'Koko sarja on valittu.',
+  'lumen.tvEpisodeRequest.alreadyAvailable': 'Jo saatavilla tai pyydetty',
+  'lumen.tvEpisodeRequest.approvalAnyway': 'Pyydä silti hyväksyntää',
+  'lumen.tvEpisodeRequest.clearSelection': 'Tyhjennä valinta',
+  'lumen.tvEpisodeRequest.close': 'Sulje',
+  'lumen.tvEpisodeRequest.collapseAll': 'Supista kaikki',
+  'lumen.tvEpisodeRequest.deselectAll':
+    'Poista kaikkien pyydettävissä olevien jaksojen valinta',
+  'lumen.tvEpisodeRequest.deselectSeason':
+    'Poista kaikkien pyydettävissä olevien jaksojen valinta kaudelta {season}',
+  'lumen.tvEpisodeRequest.empty': 'Jaksoja ei löytynyt.',
+  'lumen.tvEpisodeRequest.episodeCount': '{count} jaksoa',
+  'lumen.tvEpisodeRequest.episodes': 'jaksoa',
+  'lumen.tvEpisodeRequest.expandAll': 'Laajenna kaikki',
+  'lumen.tvEpisodeRequest.latestSeason': 'Uusin kausi',
+  'lumen.tvEpisodeRequest.loadFailure': 'Jaksoja ei voitu ladata',
+  'lumen.tvEpisodeRequest.loadFailureBody':
+    'Kaikkien kausien tietoja ei voitu ladata.',
+  'lumen.tvEpisodeRequest.loadFailurePartialBody':
+    'Joidenkin kausien tiedot puuttuvat edelleen. Ladattujen kausien jaksot näkyvät yhä. Yritä uudelleen ladataksesi puuttuvat tiedot.',
+  'lumen.tvEpisodeRequest.fullSeasonFallbackTitle':
+    'Pyydä kokonaisia kausia ilman jaksotietoja',
+  'lumen.tvEpisodeRequest.fullSeasonFallbackHint':
+    'Valitse kausi, jos haluat pyytää sen kokonaan. Jos haluat valita yksittäisiä jaksoja, yritä latausta uudelleen yllä.',
+  'lumen.tvEpisodeRequest.loading': 'Ladataan jaksoja…',
+  'lumen.tvEpisodeRequest.open': 'Pyydä jaksoja',
+  'lumen.tvEpisodeRequest.requestAnyway': 'Pyydä silti',
+  'lumen.tvEpisodeRequest.requestApproval': 'Pyydä hyväksyntää',
+  'lumen.tvEpisodeRequest.requesting': 'Lähetetään pyyntöä…',
+  'lumen.tvEpisodeRequest.season': 'Kausi',
+  'lumen.tvEpisodeRequest.seasonNumber': 'Kausi {number}',
+  'lumen.tvEpisodeRequest.seasonSelected': '{count} valittu',
+  'lumen.tvEpisodeRequest.selectAll': 'Valitse kaikki jaksot, joita voi pyytää',
+  'lumen.tvEpisodeRequest.selectAllShort': 'Valitse kaikki',
+  'lumen.tvEpisodeRequest.selectLatestSeason':
+    'Valitse uusimman kauden kaikki jaksot, joita voi pyytää',
+  'lumen.tvEpisodeRequest.selectSeason':
+    'Valitse kaikki jaksot, joita voi pyytää ({season})',
+  'lumen.tvEpisodeRequest.selected': 'Valittu: {count}',
+  'lumen.tvEpisodeRequest.specials': 'Erikoisjaksot',
+  'lumen.tvEpisodeRequest.submit': 'Pyydä valitut jaksot',
+  'lumen.tvEpisodeRequest.title': 'Pyydä jaksoja',
+  'lumen.tvEpisodeRequest.title4k': 'Pyydä jaksoja 4K-laadulla',
+  'lumen.tvRequests.episodeAhead.few': '{count} jaksoa eteenpäin',
+  'lumen.tvRequests.episodeAhead.one': '{count} jakso eteenpäin',
+  'lumen.tvRequests.episodeAhead.other': '{count} jaksoa eteenpäin',
+  'lumen.tvRequests.episodeAhead.two': '{count} jaksoa eteenpäin',
+  'lumen.tvRequests.episodeOption.few': '{count} jaksoa',
+  'lumen.tvRequests.episodeOption.one': '{count} jakso',
+  'lumen.tvRequests.episodeOption.other': '{count} jaksoa',
+  'lumen.tvRequests.episodeOption.two': '{count} jaksoa',
+  'lumen.tvRequests.cancel': 'Peruuta',
+  'lumen.tvRequests.loadingAccess':
+    'Tarkistetaan sarjapyyntöjen käyttöoikeuksia…',
+  'lumen.videoCredits.backToDetails': 'Takaisin tietoihin',
+  'lumen.videoCredits.cast': 'Näyttelijät',
+  'lumen.videoCredits.credits': 'Tekijätiedot',
+  'lumen.videoCredits.crew': 'Työryhmä',
+  'lumen.videoCredits.empty': 'Tekijätietoja ei ole saatavilla.',
+  'lumen.videoCredits.invalid': 'Tekijätietojen linkki ei kelpaa.',
+  'lumen.videoCredits.loading': 'Ladataan tekijätietoja…',
+  'lumen.videoCredits.viewCast': 'Näytä näyttelijät',
+  'lumen.videoCredits.viewCrew': 'Näytä työryhmä',
+  'lumen.videoCredits.what': 'nimikkeen tekijätiedot',
+  'lumen.watchSessions.active': 'Aktiivinen',
+  'lumen.watchSessions.activeSession': 'Aktiivinen istunto',
+  'lumen.watchSessions.backToSessions': 'Takaisin katseluistuntoihin',
+  'lumen.watchSessions.cancel': 'Peruuta',
+  'lumen.watchSessions.cancelEditing': 'Peru muokkaus',
+  'lumen.watchSessions.confirm': 'Vahvista',
+  'lumen.watchSessions.contributeWatchlist': 'Jaa katselulistani',
+  'lumen.watchSessions.copyInviteLink': 'Kopioi kutsulinkki',
+  'lumen.watchSessions.copyLinkFromField': 'Kopioi kutsulinkki kentästä.',
+  'lumen.watchSessions.createInviteLink': 'Luo kutsulinkki',
+  'lumen.watchSessions.createSection': 'Luo istunto',
+  'lumen.watchSessions.createSession': 'Luo istunto',
+  'lumen.watchSessions.draft': 'Luonnos',
+  'lumen.watchSessions.editSettings': 'Muokkaa istunnon asetuksia',
+  'lumen.watchSessions.endPrompt': 'Lopetetaanko istunto kaikilta?',
+  'lumen.watchSessions.endSession': 'Lopeta istunto',
+  'lumen.watchSessions.expires': 'Vanhenee {date}',
+  'lumen.watchSessions.fromYear': 'Alkaen vuodesta',
+  'lumen.watchSessions.genresCount': 'Lajityypit ({count}/5)',
+  'lumen.watchSessions.genresLoadFailed':
+    'Elokuvien lajityyppejä ei voitu ladata',
+  'lumen.watchSessions.genresLoading': 'Ladataan elokuvien lajityyppejä…',
+  'lumen.watchSessions.unknownGenre': 'Lajityyppi {id}',
+  'lumen.watchSessions.groupMatches': 'Ryhmän osumat',
+  'lumen.watchSessions.highestRated': 'Parhaiten arvioidut',
+  'lumen.watchSessions.host': 'Järjestäjä',
+  'lumen.watchSessions.invalidInvite':
+    'Kutsulinkki on virheellinen tai vanhentunut.',
+  'lumen.watchSessions.invitationId': 'Kutsu {id}',
+  'lumen.watchSessions.invitations': 'Kutsut',
+  'lumen.watchSessions.invitationsLoadFailed': 'Kutsuja ei voitu ladata',
+  'lumen.watchSessions.invitationsLoading': 'Ladataan kutsuja…',
+  'lumen.watchSessions.inviteLink': 'Kutsulinkki',
+  'lumen.watchSessions.inviteLinkCopied': 'Kutsulinkki kopioitu.',
+  'lumen.watchSessions.inviteStatus.claimed': 'Käytetty',
+  'lumen.watchSessions.inviteStatus.expired': 'Vanhentunut',
+  'lumen.watchSessions.inviteStatus.open': 'Avoin',
+  'lumen.watchSessions.inviteStatus.revoked': 'Peruttu',
+  'lumen.watchSessions.inviteUpdateFailed': 'Kutsua ei voitu päivittää.',
+  'lumen.watchSessions.joinFailed':
+    'Katseluistuntoon liittyminen epäonnistui. Yritä uudelleen avaamalla kutsu uudestaan.',
+  'lumen.watchSessions.joinTitle': 'Liity katseluistuntoon',
+  'lumen.watchSessions.joining': 'Liitytään katseluistuntoon…',
+  'lumen.watchSessions.leavePrompt':
+    'Haluatko poistua istunnosta? Äänesi poistetaan, ja huone sulkeutuu, jos jäljelle jää alle kaksi jäsentä.',
+  'lumen.watchSessions.leaveSession': 'Poistu istunnosta',
+  'lumen.watchSessions.loadFailed': 'Katseluistuntoja ei voitu ladata',
+  'lumen.watchSessions.loadMoreMovies': 'Lataa lisää elokuvia',
+  'lumen.watchSessions.loading': 'Ladataan katseluistuntoja…',
+  'lumen.watchSessions.matchesLoadFailed': 'Ryhmän osumia ei voitu ladata',
+  'lumen.watchSessions.matchesLoading': 'Ladataan ryhmän osumia…',
+  'lumen.watchSessions.memberCount': '{count} jäsentä',
+  'lumen.watchSessions.minimumMembers':
+    'Vähintään kahden henkilön on liityttävä ennen aloitusta.',
+  'lumen.watchSessions.minimumRating': 'Vähimmäisarvosana',
+  'lumen.watchSessions.mostPopular': 'Suosituimmat',
+  'lumen.watchSessions.movieGenres': 'elokuvagenret',
+  'lumen.watchSessions.movieRanking': 'Elokuvien järjestys',
+  'lumen.watchSessions.moviesLoadFailed': 'Istunnon elokuvia ei voitu ladata',
+  'lumen.watchSessions.moviesLoading': 'Ladataan istunnon elokuvia…',
+  'lumen.watchSessions.newestReleases': 'Uusimmat julkaisut',
+  'lumen.watchSessions.nextMatches': 'Seuraavat osumat',
+  'lumen.watchSessions.noInvitations': 'Kutsuja ei ole luotu.',
+  'lumen.watchSessions.noMatches': 'Tällä sivulla ei ole ryhmän osumia.',
+  'lumen.watchSessions.noMoviesBatch': 'Tässä erässä ei ole enää elokuvia.',
+  'lumen.watchSessions.noVotes': 'Et ole vielä äänestänyt.',
+  'lumen.watchSessions.noneJoined':
+    'Et ole liittynyt yhteenkään katseluistuntoon.',
+  'lumen.watchSessions.open': 'Avaa',
+  'lumen.watchSessions.openMovie': 'Avaa elokuva',
+  'lumen.watchSessions.openMovieTitle': 'Avaa {title}',
+  'lumen.watchSessions.openSession': 'Avaa {title}',
+  'lumen.watchSessions.owner': 'Omistaja',
+  'lumen.watchSessions.pass': 'Ohita',
+  'lumen.watchSessions.passTitle': 'Ohita {title}',
+  'lumen.watchSessions.passed': 'Ohitettu',
+  'lumen.watchSessions.previousMatches': 'Edelliset osumat',
+  'lumen.watchSessions.refreshMatches': 'Päivitä osumat',
+  'lumen.watchSessions.refreshRoom': 'Päivitä huone',
+  'lumen.watchSessions.remove': 'Poista',
+  'lumen.watchSessions.removeMember': 'Poista {name}',
+  'lumen.watchSessions.removeMemberPrompt':
+    'Poistetaanko {name} tästä istunnosta? Huone sulkeutuu, jos jäljelle jää alle kaksi jäsentä.',
+  'lumen.watchSessions.retry': 'Yritä uudelleen',
+  'lumen.watchSessions.revoke': 'Peruuta',
+  'lumen.watchSessions.revokeInvite': 'Peruuta kutsu {id}',
+  'lumen.watchSessions.roomLoadFailed': 'Katseluistuntoa ei voitu ladata',
+  'lumen.watchSessions.roomLoading': 'Ladataan katseluistuntoa…',
+  'lumen.watchSessions.saveFailed': 'Katseluistuntoa ei voitu tallentaa.',
+  'lumen.watchSessions.saveSettings': 'Tallenna istunnon asetukset',
+  'lumen.watchSessions.session': 'katseluistunto',
+  'lumen.watchSessions.sessionMovies': 'istunnon elokuvat',
+  'lumen.watchSessions.sessionSettings': 'Istunnon asetukset',
+  'lumen.watchSessions.sessionTitle': 'Istunnon nimi',
+  'lumen.watchSessions.sessions': 'katseluistunnot',
+  'lumen.watchSessions.startSession': 'Aloita istunto',
+  'lumen.watchSessions.title': 'Katseluistunnot',
+  'lumen.watchSessions.toYear': 'Vuoteen asti',
+  'lumen.watchSessions.updateFailed': 'Katseluistuntoa ei voitu päivittää.',
+  'lumen.watchSessions.voteFailed': 'Ääntäsi ei voitu tallentaa.',
+  'lumen.watchSessions.voteOnMovies': 'Äänestä elokuvia',
+  'lumen.watchSessions.votes': 'omat äänesi',
+  'lumen.watchSessions.votesLoadFailed': 'Ääniäsi ei voitu ladata',
+  'lumen.watchSessions.votesLoading': 'Ladataan ääniäsi…',
+  'lumen.watchSessions.waitingToStart': 'Odottaa aloitusta',
+  'lumen.watchSessions.wantForTitle': 'Haluan katsoa: {title}',
+  'lumen.watchSessions.wantToWatch': 'Haluan katsoa',
+  'lumen.watchSessions.yourSessions': 'Omat istunnot',
+  'lumen.watchSessions.yourVotes': 'Omat äänet',
+  'lumen.watchlist.actionAddTitle': 'Lisää {title} katselulistallesi',
+  'lumen.watchlist.actionAdded': 'Lisätty katselulistalle',
+  'lumen.watchlist.actionCheckAndToggle':
+    'Tarkista katselulista ja lisää tai poista',
+  'lumen.watchlist.actionConfirmFailure':
+    'Katselulistan muutosta ei voitu vahvistaa.',
+  'lumen.watchlist.actionFailure': 'Katselulistaasi ei voitu päivittää',
+  'lumen.watchlist.actionRemoveTitle': 'Poista {title} katselulistaltasi',
+  'lumen.watchlist.actionRemoved': 'Poistettu katselulistalta',
+  'lumen.watchlist.actionUnavailable':
+    'Katselulista ei ole käytettävissä tälle nimikkeelle.',
+  'lumen.watchlist.addedOrder': 'Lisäysjärjestys',
+  'lumen.watchlist.allTypes': 'Kaikki tyypit',
+  'lumen.watchlist.alreadySaved': 'Jo katselulistalla',
+  'lumen.watchlist.apply': 'Käytä suodattimia',
+  'lumen.watchlist.backToUser': 'Takaisin käyttäjäsivulle',
+  'lumen.watchlist.books': 'Kirjat',
+  'lumen.watchlist.clear': 'Tyhjennä suodattimet',
+  'lumen.watchlist.comics': 'Sarjakuvat',
+  'lumen.watchlist.discoverTitle': 'Tutustu katselulistaan',
+  'lumen.watchlist.filters': 'Katselulistan suodattimet',
+  'lumen.watchlist.filtersUnavailable':
+    'Plexin ja SeerrNG:n nimikkeet ovat samalla listalla. Tässä näkymässä ei voi käyttää suodattimia.',
+  'lumen.watchlist.loading': 'Ladataan: {label}…',
+  'lumen.watchlist.magazines': 'Aikakauslehdet',
+  'lumen.watchlist.mediaType': 'Mediatyyppi',
+  'lumen.watchlist.movies': 'Elokuvat',
+  'lumen.watchlist.music': 'Musiikki',
+  'lumen.watchlist.next': 'Seuraava sivu',
+  'lumen.watchlist.noTitles': 'Tällä sivulla ei ole nimikkeitä.',
+  'lumen.watchlist.empty': 'Katselulistasi on tyhjä.',
+  'lumen.watchlist.page': 'Sivu {page}',
+  'lumen.watchlist.pages': 'Katselulistan sivut',
+  'lumen.watchlist.personalTitle': 'Oma katselulista',
+  'lumen.watchlist.previous': 'Edellinen sivu',
+  'lumen.watchlist.recentlyAdded': 'Viimeksi lisätyt',
+  'lumen.watchlist.remove': 'Poista',
+  'lumen.watchlist.removeFailure': 'Nimikkeen poisto ei onnistunut',
+  'lumen.watchlist.removeTitle': 'Poista katselulistalta: {title}',
+  'lumen.watchlist.removing': 'Poistetaan…',
+  'lumen.watchlist.search': 'Hae nimikkeitä',
+  'lumen.watchlist.searchPlaceholder': 'Hae nimikkeitä…',
+  'lumen.watchlist.series': 'Sarjat',
+  'lumen.watchlist.sortBy': 'Lajitteluperuste',
+  'lumen.watchlist.title': 'Katselulista',
+  'lumen.watchlist.titleAZ': 'Nimi (A–Ö)',
+  'lumen.watchlist.titleFallback': 'nimike',
+  'lumen.watchlist.titleZA': 'Nimi (Ö–A)',
+  'lumen.watchlist.unavailable': 'Tämä katselulista ei ole saatavilla.',
+  'lumen.watchlist.userTitle': 'Käyttäjän katselulista',
+  'lumen.requests.filters.requester': 'Pyytäjä',
+  'lumen.requests.filters.previousUsers': 'Edelliset käyttäjät',
+  'lumen.requests.filters.moreUsers': 'Lisää käyttäjiä',
+  'lumen.requests.filters.retryUsers': 'Lataa käyttäjät uudelleen',
+  'lumen.requests.filters.booksAndAudiobooks': 'Kirjat ja äänikirjat',
+  'lumen.requests.filters.allFormats': 'Kaikki muodot',
+  'lumen.requests.filters.audiobook': 'Äänikirja',
+  'lumen.requests.filters.dateAdded': 'Lisäyspäivä',
+  'lumen.requests.sort.priority': 'Pyynnön prioriteetti',
+  'lumen.requests.sort.newest': 'Uusimmat ensin',
+  'lumen.requests.sort.oldest': 'Vanhimmat ensin',
+  'lumen.requests.sort.updated': 'Viimeksi päivitetyt',
+  'lumen.requests.sort.titleAscending': 'Nimi A–Ö',
+  'lumen.requests.sort.titleDescending': 'Nimi Ö–A',
+  'lumen.requests.page.title': 'Pyynnöt',
+  'lumen.requests.page.bookSeries': 'Kirjasarjapyynnöt',
+  'lumen.requests.page.softwareSubtitle':
+    'Omat ohjelmisto- ja pelipyyntösi, uusimmat ensin.',
+  'lumen.requests.page.softwareEveryoneSubtitle':
+    'Kaikkien käyttäjien ohjelmisto- ja pelipyynnöt, uusimmat ensin.',
+  'lumen.requests.page.selectedOrderSubtitle':
+    'Kaikkien käyttäjien pyynnöt valitussa järjestyksessä.',
+  'lumen.requests.page.prioritySubtitle':
+    'Kaikkien käyttäjien pyynnöt: ensin odottavat, sitten latautuvat ja lopuksi uusimmat.',
+  'lumen.requests.page.everyoneSubtitle':
+    'Kaikkien käyttäjien pyynnöt, uusimmat ensin.',
+  'lumen.requests.page.ownSubtitle': 'Kaikki omat pyyntösi, uusimmat ensin.',
+  'lumen.requests.page.refreshing': 'Päivitetään…',
+  'lumen.requests.page.releaseToRefresh': 'Päivitä vapauttamalla',
+  'lumen.requests.page.pullToRefresh': 'Päivitä vetämällä',
+  'lumen.requests.page.show': 'Näytä',
+  'lumen.requests.page.active': 'Aktiiviset',
+  'lumen.requests.page.ready': 'Valmiit',
+  'lumen.requests.page.all': 'Kaikki',
+  'lumen.requests.page.everyone': 'Kaikki käyttäjät',
+  'lumen.requests.page.mySoftware': 'Omat ohjelmistot',
+  'lumen.requests.page.loadingEveryone':
+    'Ladataan kaikkien käyttäjien pyyntöjä…',
+  'lumen.requests.page.loadingOwn': 'Ladataan pyyntöjäsi…',
+  'lumen.requests.page.loadFailed': 'Pyyntöjen lataaminen epäonnistui',
+  'lumen.requests.page.loadEveryoneFailed':
+    'Yritä uudelleen nähdäksesi kaikkien käyttäjien pyyntöhistorian.',
+  'lumen.requests.page.loadOwnFailed':
+    'Yritä uudelleen nähdäksesi oman pyyntöhistoriasi.',
+  'lumen.requests.page.retry': 'Yritä uudelleen',
+  'lumen.requests.page.loadingMore': 'Ladataan…',
+  'lumen.requests.page.showMore': 'Näytä lisää',
+  'lumen.requests.page.whichRequests': 'Näytettävät pyynnöt',
+  'lumen.requests.page.softwareFilters': 'Ohjelmistopyyntöjen suodattimet',
+  'lumen.requests.page.category': 'Kategoria',
+  'lumen.requests.page.status': 'Tila',
+  'lumen.requests.page.noRequestsYet': 'Ei vielä pyyntöjä',
+  'lumen.requests.page.nothingHere': 'Täällä ei ole mitään',
+  'lumen.requests.page.nobodyRequested': 'Kukaan ei ole vielä pyytänyt mitään.',
+  'lumen.requests.page.noFilterMatches':
+    'Yksikään pyyntö ei tällä hetkellä vastaa tätä suodatinta.',
+  'lumen.requests.page.nothingReady': 'Ei vielä valmiita pyyntöjä',
+  'lumen.requests.page.noActiveRequests': 'Ei aktiivisia pyyntöjä',
+  'lumen.requests.page.findSomething': 'Löydä pyydettävää sivulta',
+  'lumen.requests.page.discover': 'Tutustu',
+  'lumen.requests.page.period': '.',
+  'lumen.requests.filter.all': 'Kaikki',
+  'lumen.requests.filter.pending': 'Odottaa',
+  'lumen.requests.filter.processing': 'Latautuu',
+  'lumen.requests.filter.incomplete': 'Keskeneräinen',
+  'lumen.requests.filter.attention': 'Vaatii huomiota',
+  'lumen.requests.filter.unavailable': 'Ei saatavilla',
+  'lumen.requests.filter.failed': 'Epäonnistunut',
+  'lumen.requests.filter.completed': 'Valmis',
+  'lumen.requests.filter.available': 'Saatavilla',
+  'lumen.requests.filter.software': 'Ohjelmistot',
+  'lumen.requests.actions.history': 'Historia',
+  'lumen.requests.actions.cancel': 'Peru pyyntö',
+  'lumen.requests.actions.cancelTitle': 'Perutaanko tämä pyyntö?',
+  'lumen.requests.actions.cancelBody':
+    'Nimikettä {title} ei noudeta. Voit pyytää sitä myöhemmin uudelleen.',
+  'lumen.requests.actions.confirmCancel': 'Peru pyyntö',
+  'lumen.requests.actions.keep': 'Säilytä pyyntö',
+  'lumen.requests.actions.declineTitle': 'Hylätäänkö tämä pyyntö?',
+  'lumen.requests.actions.declineBody':
+    'Nimikettä {title} ei noudeta, ja pyynnön tekijä näkee, että pyyntö hylättiin.',
+  'lumen.requests.actions.confirmDecline': 'Hylkää pyyntö',
+  'lumen.requests.actions.removeRequestTitle': 'Poistetaanko {title}?',
+  'lumen.requests.actions.removeRequestBody':
+    'Nimikkeen {title} pyyntö poistetaan pysyvästi. Poistoa ei voi kumota.',
+  'lumen.requests.actions.confirmRemoveRequest': 'Poista pyyntö',
+  'lumen.requests.actions.removeMediaTitle': 'Poistetaanko {title} palvelusta?',
+  'lumen.requests.actions.removeMediaBody':
+    'Nimikkeen {title} hallittu kopio poistetaan. Pyyntö ja sen historia säilyvät SeerrNG:ssä.',
+  'lumen.requests.actions.confirmRemoveMedia': 'Poista palvelusta',
+  'lumen.requests.actions.approvedToast': 'Pyyntö hyväksytty',
+  'lumen.requests.actions.declinedToast': 'Pyyntö hylätty',
+  'lumen.requests.actions.retriedToast': 'Pyyntö lähetetty uudelleen',
+  'lumen.requests.actions.removedToast': 'Pyyntö poistettu',
+  'lumen.requests.actions.cancelledToast': 'Pyyntö peruttu',
+  'lumen.requests.actions.updateFailed': 'Pyynnön päivittäminen epäonnistui',
+  'lumen.requests.actions.cancelFailed': 'Peruminen epäonnistui',
+  'lumen.status.waitingApproval': 'Odottaa hyväksyntää',
+  'lumen.status.approved': 'Hyväksytty',
+  'lumen.status.searching': 'Haetaan',
+  'lumen.status.importing': 'Tuodaan',
+  'lumen.status.checkingLibrary': 'Tarkistetaan kirjastoa',
+  'lumen.status.couldntGet': 'Nouto epäonnistui',
+  'lumen.status.declined': 'Hylätty',
+  'lumen.status.cancelled': 'Peruttu',
+  'lumen.status.unavailable': 'Ei saatavilla',
+  'lumen.status.statusUnavailable': 'Tilatieto ei ole saatavilla',
+  'lumen.status.differentEdition': 'Kirjastossa on eri versio',
+  'lumen.status.on4kServer': '4K palvelimella {server}',
+  'lumen.status.overQuota': 'Kiintiö ylitetty',
+  'lumen.requests.row.autoQueued': 'Lisätty automaattisesti jonoon',
+  'lumen.requests.row.differentEditionDetail':
+    'Kirjastossasi on tästä kirjasta eri painos kuin pyydetty.',
+  'lumen.requests.row.episodeQueueAhead': 'Jaksojono · {count} edellä',
+  'lumen.requests.row.etaAlmostDone': 'Melkein valmista',
+  'lumen.requests.row.etaHours': 'Jäljellä noin {count} h',
+  'lumen.requests.row.etaHoursPlural': 'Jäljellä noin {count} h',
+  'lumen.requests.row.etaMinutes': 'Jäljellä noin {count} min',
+  'lumen.requests.row.newEpisodesAsTheyAir':
+    'Uudet jaksot lisätään sitä mukaa, kun ne esitetään',
+  'lumen.requests.row.fewEpisodesMissing': 'Muutama jakso puuttuu',
+  'lumen.requests.row.season': 'Kausi {seasons}',
+  'lumen.requests.row.seasons': 'Kaudet {seasons}',
+  'lumen.requests.row.seasonsNotFound': 'Ei vielä löydetty: {seasons}',
+  'lumen.requests.row.seasonNotFound': 'Ei vielä löydetty: {seasons}',
+  'lumen.requests.invalidLink': 'Tämä pyyntölinkki ei kelpaa.',
+  'lumen.collectionRequest.chooseDestination': 'Valitse pyynnön kohde',
+  'lumen.collectionRequest.clearSelection': 'Tyhjennä valinta',
+  'lumen.collectionRequest.close': 'Sulje',
+  'lumen.collectionRequest.eligibility.alreadyRequested': 'Pyydetty jo',
+  'lumen.collectionRequest.eligibility.blocklisted': 'Estolistalla',
+  'lumen.collectionRequest.eligibility.inLibrary': 'Kirjastossa',
+  'lumen.collectionRequest.eligibility.unavailable': 'Ei saatavilla',
+  'lumen.collectionRequest.noFilterMatches':
+    'Yksikään elokuva ei vastaa suodattimia.',
+  'lumen.collectionRequest.noLongerInCollection': 'Ei enää tässä kokoelmassa',
+  'lumen.collectionRequest.quality': 'Laatu',
+  'lumen.collectionRequest.requestAnyway': 'Pyydä silti ({count})',
+  'lumen.collectionRequest.requestRejected': 'Pyyntö hylätty',
+  'lumen.collectionRequest.requestSelected': 'Pyydä valitut ({count})',
+  'lumen.collectionRequest.requestSubmitted': 'Pyyntö lähetetty',
+  'lumen.collectionRequest.resultReview':
+    'Tarkista pyyntökohtaiset tulokset ja päivitetty kokoelma ennen uutta yritystä.',
+  'lumen.collectionRequest.resultSummary':
+    'Lähetetty {accepted}/{total} pyyntöä.',
+  'lumen.collectionRequest.resultUnconfirmed': 'Tulosta ei ole vahvistettu',
+  'lumen.collectionRequest.selectEligibleMovies':
+    'Valitse pyydettävissä olevat elokuvat',
+  'lumen.collectionRequest.submitting': 'Lähetetään pyyntöjä…',
+  'lumen.collectionRequest.title': 'Pyydä kokoelmaa',
+  'lumen.collectionRequest.verifyFailure':
+    'Kokoelmaa ei voitu tarkistaa. Yritä uudelleen ennen pyyntöjen lähettämistä.',
+  'lumen.videoCollectionFilters.any': 'Mikä tahansa',
+  'lumen.videoCollectionFilters.before1970': 'Ennen vuotta 1970',
+  'lumen.videoCollectionFilters.canceled': 'Peruttu',
+  'lumen.videoCollectionFilters.clear': 'Tyhjennä suodattimet',
+  'lumen.videoCollectionFilters.ended': 'Päättynyt',
+  'lumen.videoCollectionFilters.genre': 'Lajityyppi',
+  'lumen.videoCollectionFilters.group': 'Kokoelman suodattimet',
+  'lumen.videoCollectionFilters.inProduction': 'Tuotannossa',
+  'lumen.videoCollectionFilters.language': 'Kieli',
+  'lumen.videoCollectionFilters.minimumRating': 'Vähimmäisarvosana',
+  'lumen.videoCollectionFilters.pilot': 'Pilottijakso',
+  'lumen.videoCollectionFilters.planned': 'Suunnitteilla',
+  'lumen.videoCollectionFilters.releaseYear': 'Julkaisuvuosi',
+  'lumen.videoCollectionFilters.returning': 'Jatkuva sarja',
+  'lumen.videoCollectionFilters.seriesStatus': 'Sarjan tila',
+  'lumen.collectionRequest.streamingPolicyBlocked':
+    'Saatavilla suoratoistopalvelussasi.',
+  'lumen.collectionQueue.title': 'Lisää kokoelma jonoon',
+  'lumen.collectionQueue.description':
+    'Pyydä elokuvia julkaisujärjestyksessä sitä mukaa kuin katsot niitä. Pyynnöissä käytetään tavallisia oletusasetuksiasi. Jo pyydetyt elokuvat lasketaan mukaan ennakkoon pyydettävien määrään.',
+  'lumen.collectionQueue.quality': 'Laatu',
+  'lumen.collectionQueue.existing4k': '4K (nykyinen jono)',
+  'lumen.collectionQueue.moviesAhead': 'Elokuvia ennakkoon',
+  'lumen.collectionQueue.oneMovie': '1 elokuva',
+  'lumen.collectionQueue.twoMovies': '2 elokuvaa',
+  'lumen.collectionQueue.loading': 'Ladataan kokoelman jonoa…',
+  'lumen.collectionQueue.refreshFailure':
+    'Jonon tilaa ei voitu päivittää. Yritetään uudelleen…',
+  'lumen.collectionQueue.confirmFailure':
+    'Muutosta ei voitu vahvistaa. Tarkista jono ennen uutta yritystä.',
+  'lumen.collectionQueue.status.active': 'Jono on käynnissä',
+  'lumen.collectionQueue.status.waiting': 'Odottaa',
+  'lumen.collectionQueue.status.completed': 'Kaikki elokuvat jonossa',
+  'lumen.collectionQueue.status.stopped': 'Jono on pysäytetty',
+  'lumen.collectionQueue.progress':
+    '{watched} katsottu · {requested} pyydetty tästä jonosta · {total} yhteensä',
+  'lumen.collectionQueue.reason.playback-unlinked':
+    'Jatka yhdistämällä Plex-, Jellyfin- tai Emby-tilisi.',
+  'lumen.collectionQueue.reason.request-policy':
+    'Tarkista pyyntöoikeudet, kiintiöt, estolistan merkinnät tai palvelun asetukset. Odottavat pyynnöt on edelleen hyväksyttävä.',
+  'lumen.collectionQueue.reason.provider-unavailable':
+    'Katseluhistoria ei ole saatavilla. SeerrNG yrittää automaattisesti uudelleen.',
+  'lumen.collectionQueue.reason.request-cancelled':
+    'Aiempi pyyntö puuttuu tai keskeytyi. Käynnistä jono uudelleen, jotta puuttuvia elokuvia pyydetään uudestaan.',
+  'lumen.collectionQueue.accessRequired':
+    'Jonon käynnistäminen edellyttää oikeutta pyytää elokuvia ja että jokin laatu on käytössä.',
+  'lumen.collectionQueue.stopExplanation':
+    'Pysäyttämisen jälkeen uusia pyyntöjä ei tehdä. Nykyiset pyynnöt ja ladatut tiedostot säilyvät.',
+  'lumen.collectionQueue.start': 'Käynnistä jono',
+  'lumen.collectionQueue.stop': 'Pysäytä jono',
+  'lumen.collectionQueue.restart': 'Käynnistä jono uudelleen',
+  'lumen.collectionQueue.close': 'Sulje',
+  'lumen.collectionPlayback.chooseDevice': 'Valitse…',
+  'lumen.collectionPlayback.close': 'Sulje',
+  'lumen.collectionPlayback.createPlaylist': 'Luo soittolista',
+  'lumen.collectionPlayback.device': 'Laite',
+  'lumen.collectionPlayback.deviceFailure':
+    'Toistoa ei voitu vahvistaa. Tarkista valittu laite.',
+  'lumen.collectionPlayback.devices': 'Toistolaitteet',
+  'lumen.collectionPlayback.devicesFailure': 'Toistolaitteita ei voitu ladata',
+  'lumen.collectionPlayback.loadingDevices': 'Ladataan toistolaitteita…',
+  'lumen.collectionPlayback.noDevices':
+    'Käytettävissä ei ole aktiivisia ja valtuutettuja laitteita.',
+  'lumen.collectionPlayback.openPlaylist': 'Avaa soittolista',
+  'lumen.collectionPlayback.playOnDevice': 'Toista laitteella',
+  'lumen.collectionPlayback.playableMovies': 'Toistettavat elokuvat',
+  'lumen.collectionPlayback.playbackDevice': 'Toistolaite',
+  'lumen.collectionPlayback.playbackQuality': 'Toiston laatu',
+  'lumen.collectionPlayback.playlistFailure':
+    'Valinnalle ei voitu avata soittolistaa.',
+  'lumen.collectionPlayback.playlistWarning':
+    'Soittolistan luominen korvaa mediapalvelimen Nykyinen valinta -soittolistan.',
+  'lumen.collectionPlayback.quality': 'Laatu',
+  'lumen.collectionPlayback.retry': 'Yritä uudelleen',
+  'lumen.collectionPlayback.selectionLimit': 'Valitse enintään 1 000 elokuvaa.',
+  'lumen.collectionPlayback.startedOn': 'Toisto alkoi laitteella {device}.',
+  'lumen.collectionPlayback.title': 'Toista kokoelma',
+  'lumen.requests.episodeQueue.retry': 'Yritä jaksojonoa uudelleen',
+  'lumen.requests.episodeQueue.identity':
+    'Jaksojono edellyttää, että sarjalle löytyy vastine TVDB:stä.',
+  'lumen.requests.episodeQueue.start':
+    'Valitse yksi jakso, josta jaksojono alkaa. Jaksojono etenee, kun katsot jaksoja linkitetyllä Plex-, Jellyfin- tai Emby-tilillä.',
+  'lumen.requests.episodeQueue.season': 'Aloituskausi',
+  'lumen.requests.episodeQueue.empty':
+    'Tältä kaudelta ei voi pyytää yhtään jaksoa.',
+  'lumen.requests.episodeQueue.episode': 'Aloitusjakso',
+  'lumen.requests.episodeQueue.choose': 'Valitse jakso',
+  'lumen.requests.episodeQueue.defaultOption': 'Tilin oletusasetus ({count})',
+  'lumen.requests.episodeQueue.cancel': 'Peruuta',
+  'lumen.requests.episodeQueue.saveFailure':
+    'Jaksojonon muutosta ei voitu vahvistaa. Tarkista pyyntö ennen kuin yrität uudelleen.',
+  'lumen.requests.episodeQueue.title': 'Jaksojono',
+  'lumen.requests.episodeQueue.saved': 'Jaksojono tallennettu.',
+  'lumen.requests.episodeQueue.pendingHelp':
+    'Valitse hyväksyntää odottavalle pyynnölle yksi aloitusjakso ennen hyväksyntää.',
+  'lumen.requests.episodeQueue.loading': 'Ladataan tilin oletusasetusta…',
+  'lumen.requests.episodeQueue.off': 'Pois käytöstä',
+  'lumen.requests.episodeQueue.description':
+    'Jonon pituus määrittää, montako tulevaa jaksoa pidetään pyydettynä katselun edetessä. Aiemmat pyynnöt ja lataukset säilyvät.',
+  'lumen.requests.episodeQueue.length': 'Jonon pituus',
+  'lumen.requests.episodeQueue.save': 'Tallenna jaksojono',
+  'lumen.requests.episodeQueue.conflict':
+    'Tätä jonoasetusta ei voi enää käyttää tähän pyyntöön. Lataa pyyntö uudelleen ja yritä uudelleen.',
+  'lumen.requests.episodeQueue.accountDefault': 'tilin oletusasetus',
+  'lumen.requests.episodeQueue.oneEpisode': '1 jakso',
+  'lumen.requests.episodeQueue.multipleEpisodes': '{count} jaksoa',
+  'lumen.games.catalogTitle': 'Pelit',
+  'lumen.games.pcRequestHint':
+    'PC-pelit. Valitse käyttöjärjestelmä, kun pyydät peliä.',
+  'lumen.games.consoleRequestHint':
+    'Valitse konsoli, kun pyydät peliä. Saat pelin emulaattorillesi valmiissa muodossa.',
+  'lumen.games.translationsAndHacks': 'Käännökset ja muokkaukset',
+  'lumen.games.platformGroup': 'Alusta',
+  'lumen.games.searchPc': 'Hae PC-pelejä…',
+  'lumen.games.searchRetro': 'Hae retropelejä…',
+  'lumen.games.searchConsole': 'Hae konsolipelejä…',
+  'lumen.games.catalogueUnavailable': 'Yksikään peliluettelo ei vastannut.',
+  'lumen.games.catalogueWhat': 'pelejä',
+  'lumen.games.availabilityUnknown': 'Saatavuus ei tiedossa',
+  'lumen.games.ownedInQuestarr': 'QuestarrNG:n kirjastossa',
+  'lumen.games.tracked': 'Seurannassa',
+  'lumen.games.noGamesFound': 'Pelejä ei löytynyt',
+  'lumen.games.tryFullTitle': 'Kokeile hakea pelin koko nimellä.',
+  'lumen.games.systemLabel': 'Käyttöjärjestelmä',
+  'lumen.games.buildLabel': 'Koontiversio',
+  'lumen.games.consoleLabel': 'Konsoli',
+  'lumen.games.chooseOption': 'Valitse…',
+  'lumen.games.chooseConsole': 'Valitse konsoli',
+  'lumen.games.noRetroConsole':
+    'Peliä ei ole luetteloitu millekään tämän palvelimen tukemalle retrokonsolille.',
+  'lumen.games.noModernConsole':
+    'Peliä ei ole luetteloitu millekään tämän palvelimen tukemalle nykyaikaiselle konsolille.',
+  'lumen.games.requestAction': 'Pyydä',
+  'lumen.games.translationsForGame': 'Pelin käännökset ja muokkaukset',
+  'lumen.games.waitingApproval': 'Odottaa hyväksyntää',
+  'lumen.games.requestedTitle': 'Pyyntö lähetetty: {title}',
+  'lumen.games.quotaReached': 'Pelipyyntöjesi enimmäismäärä on täynnä.',
+  'lumen.games.softwareQuota': 'ohjelmistopyyntöjen kiintiö',
+  'lumen.games.softwareQuotaLoadFailure':
+    'Ohjelmistopyyntöjen rajoja ei voitu ladata.',
+  'lumen.games.softwareQuotaReached':
+    'Ohjelmistopyyntöjesi enimmäismäärä on täynnä.',
+  'lumen.games.softwareQuotaRemaining':
+    'Ohjelmistopyyntöjä jäljellä: {remaining}/{limit}.',
+  'lumen.games.recheckQuota': 'Tarkista kiintiö uudelleen',
+  'lumen.games.gameWhat': 'tätä peliä',
+  'lumen.sports.followed': 'Seurannassa',
+  'lumen.sports.catalogTitle': 'Urheilu',
+  'lumen.sports.catalogHint':
+    'Etsi liiga tai kilpailu ja ota se seurantaan. Tapahtumat tallennetaan reaaliajassa.',
+  'lumen.sports.searchPlaceholder': 'Hae liigoja – Valioliiga, NFL, F1…',
+  'lumen.sports.teamFollows': 'Seuratut joukkueet ja tallenteet',
+  'lumen.sports.catalogWhat': 'urheilua',
+  'lumen.sports.searchLeague': 'Hae liigaa',
+  'lumen.sports.trySearch': 'Kokeile hakea lajilla, liigalla tai maalla.',
+  'lumen.sports.noLeagues': 'Liigoja ei löytynyt',
+  'lumen.sports.tryFullName': 'Kokeile hakea liigan koko nimellä.',
+  'lumen.sports.sendRequest': 'Lähetä pyyntö',
+  'lumen.sports.autoApproved': 'Hyväksytään automaattisesti',
+  'lumen.sports.approvalRequired': 'Vaatii hyväksynnän',
+  'lumen.sports.quotaReached': 'TV-pyyntöjen enimmäismäärä on saavutettu.',
+  'lumen.sports.quotaRemaining': 'TV-pyyntöjä jäljellä: {remaining}/{limit}.',
+  'lumen.sports.recheckQuota': 'Tarkista kiintiö uudelleen',
+  'lumen.sports.defaultService': 'Oletuspalvelu',
+  'lumen.sports.followLeague': 'Seuraa liigaa',
+  'lumen.sports.chooseService': 'Valitse Sportarr-palvelu',
+  'components.SportarrDetails.previousPage': 'Edellinen sivu',
+  'components.SportarrDetails.page': 'Sivu {page}',
+  'components.SportarrDetails.nextPage': 'Seuraava sivu',
+  'lumen.sports.requestedToast': 'Liigapyyntö lähetetty',
+  'lumen.sports.unmonitoredHint':
+    'Liiga on lisätty Sportarriin, mutta sen seuranta ei ole käytössä. Ota seuranta käyttöön Sportarrissa, niin näet liigan tapahtumat täällä.',
+  'lumen.swipe.allSeasons': 'Kaikki kaudet',
+  'lumen.swipe.alreadyRead': 'Jo luettu',
+  'lumen.swipe.alreadySeen': 'Jo nähty',
+  'lumen.swipe.applyFilters': 'Käytä suodattimia',
+  'lumen.swipe.audiobook': 'Äänikirja',
+  'lumen.swipe.backToRecommendations': 'Takaisin suosituksiin',
+  'lumen.swipe.bookRequestFormat': 'Pyydettävän kirjan muoto',
+  'lumen.swipe.cancel': 'Peruuta',
+  'lumen.swipe.category.adult': 'Aikuisviihde',
+  'lumen.swipe.category.audiobook': 'Äänikirjat',
+  'lumen.swipe.category.book': 'Kirjat',
+  'lumen.swipe.category.comic': 'Sarjakuvat',
+  'lumen.swipe.category.magazine': 'Aikakauslehdet',
+  'lumen.swipe.category.movie': 'Elokuvat',
+  'lumen.swipe.category.music': 'Musiikki',
+  'lumen.swipe.category.software-game': 'PC-pelit',
+  'lumen.swipe.category.software-modern': 'Sovellukset',
+  'lumen.swipe.category.software-retro': 'Retropelit',
+  'lumen.swipe.category.sports': 'Urheilu',
+  'lumen.swipe.category.tv': 'Sarjat',
+  'lumen.swipe.categoryLabel': 'Kategoria',
+  'lumen.swipe.chooseTarget': 'Valitse pyynnön kohde',
+  'lumen.swipe.deckFilters': 'Korttipakan suodattimet',
+  'lumen.swipe.ebook': 'E-kirja',
+  'lumen.swipe.favoriteCategory': 'Suosikkikategoria',
+  'lumen.swipe.favoriteTitles': 'Suosikkinimikkeet ({count}/25)',
+  'lumen.swipe.favoriteTitlesLabel': 'suosikkinimikettä',
+  'lumen.swipe.firstSeason': 'Ensimmäinen kausi',
+  'lumen.swipe.fromYear': 'Alkaen vuodesta',
+  'lumen.swipe.fullHistory': 'Koko historia',
+  'lumen.swipe.genreSubject': 'Lajityyppi tai aihe',
+  'lumen.swipe.historySaveError':
+    'Pyyntö luotiin, mutta sitä ei voitu tallentaa pyyhkäisyhistoriaan.',
+  'lumen.swipe.invalidYearRange': 'Alkuvuosi ei voi olla loppuvuotta myöhempi.',
+  'lumen.swipe.loadMore': 'Lataa lisää suosituksia',
+  'lumen.swipe.loading': 'Ladataan Pyyhkäise-näkymää…',
+  'lumen.swipe.loadingFavorites': 'Ladataan suosikkinimikkeitä…',
+  'lumen.swipe.loadingRecommendations': 'Ladataan suosituksia…',
+  'lumen.swipe.magazineCatalog': 'Aikakauslehtiluettelo',
+  'lumen.swipe.minimumRating': 'Vähimmäisarvosana',
+  'lumen.swipe.noCategories': 'Suosituskategorioita ei ole saatavilla.',
+  'lumen.swipe.noFavorites':
+    'Kirjastossasi tai pyynnöissäsi ei ole saatavilla nimikkeitä.',
+  'lumen.swipe.noFilteredTitles':
+    'Tällä sivulla ei ole enempää suodattimia vastaavia nimikkeitä.',
+  'lumen.swipe.noRecommendations': 'Tässä pakassa ei ole enää suosituksia.',
+  'lumen.swipe.pass': 'Ohita',
+  'lumen.swipe.pcVariant': 'PC-versio',
+  'lumen.swipe.preferences': 'Pyyhkäisyasetukset',
+  'lumen.swipe.preferencesSaveError': 'Pyyhkäisyasetuksia ei voitu tallentaa.',
+  'lumen.swipe.preferencesSaved': 'Pyyhkäisyasetukset tallennettiin.',
+  'lumen.swipe.previousDecisions': 'aiempaa päätöstä',
+  'lumen.swipe.publicCatalog': 'Julkinen luettelo',
+  'lumen.swipe.publisher': 'Julkaisija',
+  'lumen.swipe.ratedTitles': 'Arvioidut nimikkeet',
+  'lumen.swipe.recommendationSources': 'Suositusten lähteet',
+  'lumen.swipe.recommendations': 'suositusta',
+  'lumen.swipe.request': 'Pyydä',
+  'lumen.swipe.requestAnyway': 'Pyydä silti',
+  'lumen.swipe.requestPreferences': 'pyyntöasetukset',
+  'lumen.swipe.requestedTitle': 'Nimikkeestä {title} lähetettiin pyyntö.',
+  'lumen.swipe.resetFilters': 'Nollaa suodattimet',
+  'lumen.swipe.savePreferences': 'Tallenna pyyhkäisyasetukset',
+  'lumen.swipe.searchDeck': 'Hae pakasta',
+  'lumen.swipe.searchTitles': 'Hae nimikkeitä',
+  'lumen.swipe.selectedFavorites': 'Valitut suosikit',
+  'lumen.swipe.seriesRequestDefault': 'Sarjapyyntöjen oletusasetus',
+  'lumen.swipe.shortcutHelp':
+    'Siirrä kohdistus tähän, niin voit käyttää pikanäppäimiä. Vasen nuoli ohittaa, oikea lähettää pyynnön, ylänuoli merkitsee katsotuksi tai luetuksi ja Backspace kumoaa valinnan.',
+  'lumen.swipe.shortcuts': 'Pyyhkäise-toiminnon pikanäppäimet',
+  'lumen.swipe.streamingPolicy': 'Suoratoistosisällön pyyntökäytäntö',
+  'lumen.swipe.targetSystem': 'Kohdejärjestelmä',
+  'lumen.swipe.tasteNotes': 'Muistiinpanot mieltymyksistä',
+  'lumen.swipe.title': 'Pyyhkäise',
+  'lumen.swipe.toYear': 'Vuoteen',
+  'lumen.swipe.trackedMagazines': 'Seuratut aikakauslehdet',
+  'lumen.swipe.unavailable':
+    'Pyyhkäise-toiminto ei ole käytettävissä tililläsi. Ota yhteyttä ylläpitoon.',
+  'lumen.swipe.undoDecision': 'Kumoa viimeisin valinta',
+  'lumen.swipe.updateError':
+    'Pyyhkäise-toiminnon päivitys epäonnistui. Yritä uudelleen.',
+  'lumen.swipe.viewHistory': 'Näytä pyyhkäisyhistoria',
+  'lumen.adult.bookmarkedService': 'Kirjanmerkkeihin lisätty palvelu',
+  'lumen.adult.serverFilter': 'Palvelu',
+  'lumen.adult.allServices': 'Kaikki',
+  'lumen.adult.sceneLoadFailed': 'Kohtausta ei voitu ladata',
+  'lumen.adult.quota': 'Aikuisviihdepyyntöjen kiintiö',
+  'lumen.adult.quotaLoadFailure':
+    'Aikuisviihdepyyntöjen kiintiötä ei voitu ladata.',
+  'lumen.adult.quotaLoading': 'Tarkistetaan aikuisviihdepyyntöjen kiintiötä…',
+  'lumen.adult.quotaReached': 'Aikuisviihdepyyntöjen kiintiö on täynnä.',
+  'lumen.adult.quotaRemaining':
+    'Aikuisviihdepyyntöjä jäljellä: {remaining}/{limit}.',
+  'lumen.adult.quotaPeriod': 'Kiintiöjakso: {days} päivää.',
+  'lumen.adult.recheckQuota': 'Tarkista kiintiö uudelleen',
+  'lumen.adult.requestTitle': 'Pyydä aikuisviihdekohtausta',
+  'lumen.adult.requestBackendFailure':
+    'Aikuisviihdepyynnön käsittely epäonnistui.',
+  'lumen.adult.requestFailure': 'Aikuisviihdepyyntöä ei voitu lähettää.',
+  'lumen.adult.requestSubmitted': 'Aikuisviihdepyyntö lähetetty.',
+  'lumen.comics.title': 'Sarjakuvat ja manga',
+  'lumen.comics.guidance':
+    'Pyydä manga- tai sarjakuvasarjaa. Uudet osat ja numerot lisätään sitä mukaa kuin ne ilmestyvät. Mangasta saat englanninkielisen painoksen, ellet valitse toista.',
+  'lumen.comics.search': 'Hae sarjakuvia ja mangaa…',
+  'lumen.comics.catalogue': 'Sarjakuvaluettelo',
+  'lumen.comics.type': 'Tyyppi',
+  'lumen.comics.all': 'Kaikki',
+  'lumen.comics.manga': 'Manga',
+  'lumen.comics.library': 'Kirjasto',
+  'lumen.comics.inLibrary': 'Kirjastossa',
+  'lumen.comics.notYet': 'Ei vielä kirjastossa',
+  'lumen.comics.sort': 'Lajittelu',
+  'lumen.comics.status': 'Tila',
+  'lumen.comics.any': 'Kaikki',
+  'lumen.comics.ongoing': 'Jatkuu',
+  'lumen.comics.finished': 'Päättynyt',
+  'lumen.comics.searchCatalogue': 'Hae sarjakuvaluettelosta',
+  'lumen.comics.catalogueFilters': 'Sarjakuvaluettelon suodattimet',
+  'lumen.comics.back': 'Takaisin sarjakuviin ja mangaan',
+  'lumen.comics.yourLibrary': 'Omat sarjakuvat ja manga',
+  'lumen.comics.seeAll': 'Näytä kaikki',
+  'lumen.comics.trendingManga': 'Nousussa oleva manga',
+  'lumen.comics.newManga': 'Uusi manga',
+  'lumen.comics.western': 'Länsimaiset sarjakuvat',
+  'lumen.comics.indexedOf': 'Indeksoitu {indexed}/{expected} osaa.',
+  'lumen.comics.indexed': 'Indeksoitu {indexed} osaa.',
+  'lumen.comics.checkAgain': 'Tarkista uudelleen',
+  'lumen.comics.noComics': 'Sarjakuvia ei löytynyt',
+  'lumen.comics.tryFilters':
+    'Kokeile muita suodattimia tai tarkista, onko luettelon indeksointi valmis.',
+  'lumen.comics.libraryEmpty': 'Kirjasto on vielä tyhjä',
+  'lumen.comics.requestSeries': 'Pyydä sarjaa, niin se näkyy täällä.',
+  'lumen.comics.allOwned': 'Kaikki nämä ovat jo kirjastossasi',
+  'lumen.comics.tryGenre': 'Kokeile toista lajityyppiä tai valitse Kaikki.',
+  'lumen.comics.cataloguing':
+    'Länsimaisten sarjakuvien luettelointi on vielä kesken',
+  'lumen.comics.cataloguingHint':
+    'SeerrNG lukee ComicVinen luetteloa taustalla. Sillä välin voit etsiä sarjoja haulla.',
+  'lumen.comics.nothingHere': 'Täällä ei ole mitään',
+  'lumen.comics.sort.popular': 'Suosituimmat',
+  'lumen.comics.sort.trending': 'Nousussa',
+  'lumen.comics.sort.newest': 'Uusimmat',
+  'lumen.comics.sort.title': 'A–Z',
+  'lumen.comics.sort.issues': 'Eniten numeroita',
+  'lumen.comics.libraryGrid': 'Kirjastossasi',
+  'lumen.comics.notYetGrid': 'Ei vielä kirjastossasi',
+  'lumen.comics.keyHelp':
+    'Ylläpitäjä voi lisätä sen SeerrNG:ssä kohdassa Asetukset › Yleiset. Voit silti selata mangaa.',
+  'lumen.comics.popularManga': 'Suosittu manga',
+  'lumen.bookRecommendations.noToken':
+    'Lisää profiilisi Hardcover-listaan Hardcoverin API-tunnus.',
+  'lumen.bookRecommendations.scope':
+    'Hardcover-tunnuksellasi on oltava oikeus lukea suositussyötteitä.',
+  'lumen.bookRecommendations.rejected': 'Hardcover hylkäsi API-tunnuksesi.',
+  'lumen.bookRecommendations.unavailable':
+    'Hardcoverin suositukset eivät ole saatavilla.',
+  'lumen.bookRecommendations.standalones': 'Vain itsenäiset teokset',
+  'lumen.bookRecommendations.firstInSeries':
+    'Itsenäiset teokset ja sarjojen aloitusosat',
+  'lumen.bookRecommendations.lessPopular': 'Vähemmän suosittuja löytöjä',
+  'lumen.bookRecommendations.title': 'Kirjasuositukset',
+  'lumen.bookRecommendations.feeds': 'suositussyötteet',
+  'lumen.bookRecommendations.feedsHeading': 'Hardcoverin syötteet',
+  'lumen.bookRecommendations.yours': 'Omat',
+  'lumen.bookRecommendations.featured': 'Poiminnat',
+  'lumen.bookRecommendations.popular': 'Suositut',
+  'lumen.bookRecommendations.likes': '{count} tykkäystä',
+  'lumen.bookRecommendations.showBooksFor': 'Näytä kirjat: {title}',
+  'lumen.bookRecommendations.showBooks': 'Näytä kirjat',
+  'lumen.bookRecommendations.feedUnavailable':
+    'Tämä suositussyöte ei ole käytettävissä.',
+  'lumen.bookRecommendations.refreshFeeds': 'Päivitä syötteet',
+  'lumen.bookRecommendations.clearFeed': 'Poista syötteen valinta',
+  'lumen.bookRecommendations.noFeeds': 'Suositussyötteitä ei löytynyt.',
+  'lumen.bookRecommendations.onlyAuthors': 'Vain nämä kirjailijat',
+  'lumen.bookRecommendations.commaNames': 'Erota nimet pilkuilla',
+  'lumen.bookRecommendations.excludeAuthors': 'Ohita nämä kirjailijat',
+  'lumen.bookRecommendations.format': 'Muoto',
+  'lumen.bookRecommendations.ebook': 'E-kirja',
+  'lumen.bookRecommendations.audiobook': 'Äänikirja',
+  'lumen.bookRecommendations.applyFilters': 'Käytä suodattimia',
+  'lumen.bookRecommendations.showingBooks': 'Näytetään {shown}/{total} kirjaa.',
+  'lumen.bookRecommendations.noBooksMatch':
+    'Yksikään kirja ei vastaa suodattimia.',
+  'lumen.bookRecommendations.moreLike': 'Lisää tämän kaltaisia',
+  'lumen.bookRecommendations.lessLike': 'Vähemmän tämän kaltaisia',
+  'lumen.bookRecommendations.openBook': 'Avaa kirja',
+  'lumen.bookRecommendations.createHeading': 'Luo suositussyöte',
+  'lumen.bookRecommendations.titleField': 'Nimi',
+  'lumen.bookRecommendations.mood': 'Tunnelma (valinnainen)',
+  'lumen.bookRecommendations.description': 'Kuvaus (valinnainen)',
+  'lumen.bookRecommendations.genresInclude': 'Mukana olevat lajityypit',
+  'lumen.bookRecommendations.commaGenres': 'Erota lajityypit pilkuilla',
+  'lumen.bookRecommendations.genresAvoid': 'Pois jätettävät lajityypit',
+  'lumen.bookRecommendations.seriesPosition': 'Osa kirjasarjassa',
+  'lumen.bookRecommendations.anyPosition': 'Mikä tahansa osa',
+  'lumen.bookRecommendations.firstOrStandalone':
+    'Itsenäiset kirjat ja sarjojen ensimmäiset osat',
+  'lumen.bookRecommendations.preferLessPopular':
+    'Suosi vähemmän suosittuja kirjoja',
+  'lumen.bookRecommendations.createOnHardcover': 'Luo Hardcoverissa',
+  'lumen.bookRecommendations.created': 'Suositussyöte luotiin.',
+  'lumen.bookRecommendations.loadError': 'Syötteen lataaminen epäonnistui.',
+  'lumen.bookRecommendations.noMatch':
+    'Luettelosta ei löytynyt vastaavaa kirjaa.',
+  'lumen.bookRecommendations.openError': 'Kirjaa ei löytynyt.',
+  'lumen.bookRecommendations.createError': 'Syötteen luominen epäonnistui.',
+  'lumen.comicDetail.cancelled': 'Peruttu',
+  'lumen.comicDetail.chooseEdition': 'Valitse painos',
+  'lumen.comicDetail.comic': 'Sarjakuva',
+  'lumen.comicDetail.comicLanguageEdition':
+    'Sarjakuva, painoksen kieli: {language}',
+  'lumen.comicDetail.downloadProgress': 'Latauksen edistyminen',
+  'lumen.comicDetail.edition': 'Painos',
+  'lumen.comicDetail.editionCount': '{count} painosta',
+  'lumen.comicDetail.editionLookupFailed':
+    'Painoksia ei voitu hakea juuri nyt. Yritä hetken kuluttua uudelleen.',
+  'lumen.comicDetail.editions': 'Painokset',
+  'lumen.comicDetail.configuredRootFolder': 'Määritetty oletus ({path})',
+  'lumen.comicDetail.defaultService': 'Oletus ({name})',
+  'lumen.comicDetail.finished': 'Valmis',
+  'lumen.comicDetail.inLibrary': 'Kirjastossa',
+  'lumen.comicDetail.issue': 'Numero',
+  'lumen.comicDetail.issueCount': '{count} numeroa',
+  'lumen.comicDetail.issueUnit': 'numero',
+  'lumen.comicDetail.issueUnitPlural': 'numeroa',
+  'lumen.comicDetail.issues': 'Numerot',
+  'lumen.comicDetail.lookingUpEditions': 'Haetaan painoksia…',
+  'lumen.comicDetail.manga': 'Manga',
+  'lumen.comicDetail.mangaLanguageEdition':
+    'Manga, painoksen kieli: {language}',
+  'lumen.comicDetail.noComicService':
+    'Sarjakuvapalvelua ei ole määritetty. Sarjakuvia ei voi pyytää.',
+  'lumen.comicDetail.quota': 'sarjakuvapyyntöjen kiintiö',
+  'lumen.comicDetail.quotaLoadFailure':
+    'Sarjakuvapyyntöjen rajoja ei voitu ladata.',
+  'lumen.comicDetail.quotaReached': 'Sarjakuvapyyntöjesi kiintiö on täynnä.',
+  'lumen.comicDetail.quotaRemaining':
+    'Sarjakuvapyyntöjä jäljellä: {remaining}/{limit}.',
+  'lumen.comicDetail.quotaPeriod': 'Kiintiöjakso: {days} päivää.',
+  'lumen.comicDetail.quotaLoading':
+    'Tarkistetaan sarjakuvapyyntöjen kiintiötä…',
+  'lumen.comicDetail.recheckQuota': 'Tarkista kiintiö uudelleen',
+  'lumen.comicDetail.confirmRequestTitle': 'Pyydä sarjakuvaa',
+  'lumen.comicDetail.confirmRequestHelp':
+    'Tarkista sarjakuvapyyntöjen kiintiö ja vahvista pyyntö.',
+  'lumen.comicDetail.noComicVineEdition':
+    'ComicVinessa ei vielä ole yhtään painosta tästä sarjasta, joten sitä ei voi pyytää.',
+  'lumen.comicDetail.noEdition': 'Pyydettävää painosta ei vielä ole',
+  'lumen.comicDetail.onHiatus': 'Tauolla',
+  'lumen.comicDetail.oneIssue': '1 numero',
+  'lumen.comicDetail.oneVolume': '1 osa',
+  'lumen.comicDetail.ongoing': 'Jatkuu',
+  'lumen.comicDetail.publisher': 'Kustantaja',
+  'lumen.comicDetail.readInKavita': 'Lue Kavitassa',
+  'lumen.comicDetail.recommended': 'Suositeltu',
+  'lumen.comicDetail.requestEdition': 'Pyydä · {edition}',
+  'lumen.comicDetail.requestFailed': 'Pyyntö epäonnistui',
+  'lumen.comicDetail.requestOptionsHelp':
+    'Valitse sarjakuvapalvelu. Jos valitset Kapowarrin, valitse myös juurikansio.',
+  'lumen.comicDetail.requestOptionsTitle': 'Sarjakuvapyynnön asetukset',
+  'lumen.comicDetail.requestManga': 'Pyydä mangaa',
+  'lumen.comicDetail.requestSeries': 'Pyydä sarjaa',
+  'lumen.comicDetail.serviceFailure':
+    'Pyyntö lähetettiin, mutta sarjakuvapalvelu hylkäsi sen käsittelyn aikana.',
+  'lumen.comicDetail.service': 'Sarjakuvapalvelu',
+  'lumen.comicDetail.serviceLoadFailure':
+    'Sarjakuvapalvelun vaihtoehtoja ei voitu ladata. Pyyntö käyttää oletuspalvelua.',
+  'lumen.comicDetail.rootFolder': 'Kapowarrin juurikansio',
+  'lumen.comicDetail.submitRequest': 'Lähetä pyyntö',
+  'lumen.comicDetail.started': 'Alkanut',
+  'lumen.comicDetail.status': 'Tila',
+  'lumen.comicDetail.theIssues': 'numerot',
+  'lumen.comicDetail.theVolumes': 'niteet',
+  'lumen.comicDetail.thisComic': 'tämä sarjakuva',
+  'lumen.comicDetail.type': 'Tyyppi',
+  'lumen.comicDetail.volUnit': 'nide',
+  'lumen.comicDetail.volume': 'Nide',
+  'lumen.comicDetail.volumeCount': '{count} nidettä',
+  'lumen.comicDetail.volumeUnitPlural': 'nidettä',
+  'lumen.comicDetail.volumes': 'Niteet',
+  'lumen.readerShelf.manage': 'Hallitse lukuhyllyä',
+  'lumen.readerShelf.title': 'Lukuhylly',
+  'lumen.readerShelf.connections': 'lukupalveluyhteydet',
+  'lumen.readerShelf.shelves': 'lukuhyllyt',
+  'lumen.readerShelf.loading': 'Ladataan lukupalvelun asetuksia…',
+  'lumen.readerShelf.description':
+    'Luo hylly, joka päivittyy, kun lukupalvelun kirjastoon lisätään hakuehdot täyttäviä teoksia.',
+  'lumen.readerShelf.service': 'Lukupalvelu',
+  'lumen.readerShelf.shareUsers': 'Jaa muille lukupalvelun käyttäjille',
+  'lumen.readerShelf.visibilityLocked':
+    'BookOrbitissa näkyvyyttä ei voi muuttaa hyllyn luomisen jälkeen.',
+  'lumen.readerShelf.syncKobo': 'Synkronoi Koboon',
+  'lumen.readerShelf.saved': 'Lukuhylly tallennettu',
+  'lumen.readerShelf.confirmedCount': 'Vahvistettuja kohteita: {count}.',
+  'lumen.readerShelf.previewCount':
+    'Esikatselussa löytyi {count} osumaa. Lukupalvelu ei ole vielä vahvistanut lopullista määrää.',
+  'lumen.readerShelf.openProvider': 'Avaa {provider}',
+  'lumen.readerShelf.createShelf': 'Luo hylly',
+  'lumen.readerShelf.saveUpdates': 'Tallenna hyllyn muutokset',
+  'lumen.readerShelf.currentMatches': 'Nykyiset osumat: {count}',
+  'lumen.readerShelf.createEmpty': 'Luo tyhjä hylly tuleville osumille',
+  'lumen.readerShelf.previewMatches': 'Esikatsele osumia',
+  'lumen.readerShelf.close': 'Sulje',
+  'lumen.readerShelf.configure': 'Määritä toimitus lukulaitteelle',
+  'lumen.readerShelf.saveFailed': 'Lukulaitteen hyllyä ei voitu tallentaa.',
+  'lumen.readerShelf.previewFailed':
+    'Lukulaitteen kirjastoa ei voitu tarkistaa.',
+  'lumen.magazines.title': 'Aikakauslehdet',
+  'lumen.magazines.searchResultsGuidance':
+    'Hakutulokset. Pyydä lehteä, niin saat sen uudet numerot.',
+  'lumen.magazines.publicGuidance': 'Hae aikakauslehtiä Google Booksista.',
+  'lumen.magazines.trackedGuidance': 'Kirjaston seuraamat lehdet.',
+  'lumen.magazines.search': 'Hae aikakauslehtiä…',
+  'lumen.magazines.catalogue': 'Aikakauslehtiluettelo',
+  'lumen.magazines.trackedTitles': 'Seuratut lehdet',
+  'lumen.magazines.publicCatalogue': 'Julkinen luettelo',
+  'lumen.magazines.suggestedSearches': 'Hakuehdotuksia aikakauslehdille',
+  'lumen.magazines.requestedTitle': 'Pyyntö lähetetty: {title}',
+  'lumen.magazines.requestTitle': 'Pyydä ”{title}”',
+  'lumen.magazines.magazines': 'aikakauslehteä',
+  'lumen.magazines.noResults': 'Aikakauslehtiä ei löytynyt',
+  'lumen.magazines.noTracked': 'Ei vielä aikakauslehtiä',
+  'lumen.magazines.tryFullTitle': 'Kokeile lehden koko nimeä.',
+  'lumen.magazines.searchToRequest': 'Hae lehteä, jota haluat pyytää.',
+  'lumen.magazines.thisMagazine': 'tämä lehti',
+  'lumen.magazines.requestMagazine': 'Pyydä lehteä',
+  'lumen.magazines.issueCount': '{count} numeroa',
+  'lumen.magazines.issuesInLibrary': '{count} numeroa kirjastossa',
+  'lumen.magazines.notYet': 'Ei vielä',
+  'lumen.magazines.latestIssue': 'Uusin numero',
+  'lumen.magazines.source': 'Lähde',
+  'lumen.bookGrouping.author': 'Kirjailija',
+  'lumen.bookGrouping.bibliography': 'Bibliografia',
+  'lumen.bookGrouping.bibliographyPages': 'Bibliografian sivut',
+  'lumen.bookGrouping.previous': 'Edellinen',
+  'lumen.bookGrouping.next': 'Seuraava',
+  'lumen.bookGrouping.format': 'Muoto',
+  'lumen.bookGrouping.ebooks': 'E-kirjat',
+  'lumen.bookGrouping.audiobooks': 'Äänikirjat',
+  'lumen.bookGrouping.firstPublished': 'Ensijulkaisu',
+  'lumen.bookGrouping.before1970': 'Ennen vuotta 1970',
+  'lumen.bookGrouping.subject': 'Aihe',
+  'lumen.bookGrouping.minimumRating': 'Vähimmäisarvosana',
+  'lumen.bookGrouping.language': 'Kieli',
+  'lumen.bookGrouping.filters': 'Kirjasarjan suodattimet',
+  'lumen.bookGrouping.any': 'Mikä tahansa',
+  'lumen.bookGrouping.clearFilters': 'Tyhjennä suodattimet',
+  'lumen.bookGrouping.booksInSeries': 'Sarjan kirjat',
+  'lumen.bookGrouping.noFilterMatches':
+    'Yksikään kirja ei vastaa näitä suodattimia.',
+  'lumen.bookGrouping.noBooks': 'Kirjoja ei löytynyt.',
+  'lumen.bookGrouping.bookSeries': 'Kirjasarja',
+  'lumen.bookGrouping.bookCountOne': '1 kirja',
+  'lumen.bookGrouping.bookCount': '{count} kirjaa',
+  'lumen.patches.title': 'Käännökset ja muokkaukset',
+  'lumen.patches.filteredContext':
+    'Näytetään valitun pelin ja konsolin projektit.',
+  'lumen.patches.browseAll': 'Selaa kaikkia projekteja',
+  'lumen.patches.searchTitles': 'Hae nimellä',
+  'lumen.patches.kind': 'Tyyppi',
+  'lumen.patches.anyKind': 'Kaikki tyypit',
+  'lumen.patches.kind.translation': 'Käännökset',
+  'lumen.patches.kind.hack': 'ROM-muokkaukset',
+  'lumen.patches.kind.improvement': 'Parannukset',
+  'lumen.patches.language': 'Kieli',
+  'lumen.patches.anyLanguage': 'Kaikki kielet',
+  'lumen.patches.completeOnly': 'Vain valmiit projektit',
+  'lumen.patches.applyFilters': 'Käytä suodattimia',
+  'lumen.patches.catalog': 'päivitysluettelo',
+  'lumen.patches.loadingProjects': 'Ladataan projekteja…',
+  'lumen.patches.catalogUnavailable':
+    'Tämä SeerrNG-instanssi ei voinut ladata ROMarrNG:n päivitysluetteloa.',
+  'lumen.patches.noMatches': 'Hakuun sopivia projekteja ei löytynyt.',
+  'lumen.patches.invalidCatalogResponse':
+    'Päivitysluettelon vastaus on virheellinen.',
+  'lumen.patches.status.complete': 'Valmis',
+  'lumen.patches.status.partial': 'Osittain valmis',
+  'lumen.patches.status.in-progress': 'Työn alla',
+  'lumen.patches.status.abandoned': 'Hylätty',
+  'lumen.patches.status.unknown': 'Valmiusaste ei tiedossa',
+  'lumen.patches.latestVersion': 'Uusin versio: {version}',
+  'lumen.patches.chooseVersion': 'Valitse versio',
+  'lumen.patches.openGame': 'Avaa peli',
+  'lumen.patches.pages': 'Päivitysluettelon sivut',
+  'lumen.patches.firstPage': 'Ensimmäinen sivu',
+  'lumen.patches.nextPage': 'Seuraava sivu',
+  'lumen.patches.invalidProjectResponse':
+    'Paikkausprojektin tiedoissa on virhe.',
+  'lumen.patches.waitingApproval': 'Odottaa hyväksyntää',
+  'lumen.patches.requested': 'Paikkausta pyydetty',
+  'lumen.patches.requestFailed': 'Paikkauspyyntöä ei voitu lähettää',
+  'lumen.patches.project': 'Paikkausprojekti',
+  'lumen.patches.browse': 'Selaa paikkauksia',
+  'lumen.patches.notFound': 'Paikkausprojektia ei löytynyt.',
+  'lumen.patches.loadingProject': 'Ladataan paikkausprojektia…',
+  'lumen.patches.version': 'Paikkauksen versio',
+  'lumen.patches.chooseVersionOption': 'Valitse versio',
+  'lumen.patches.gameType': 'Pelityyppi',
+  'lumen.patches.retroGames': 'Retropelit',
+  'lumen.patches.modernGames': 'Nykypelit',
+  'lumen.patches.system': 'Pelialusta',
+  'lumen.patches.chooseSystem': 'Valitse pelialusta',
+  'lumen.patches.versionRemoved':
+    'Tämä paikkauksen versio ei ole enää luettelossa. Valitse toinen versio.',
+  'lumen.patches.baseUnavailable':
+    'Vaadittua pohjapelin versiota ei ole saatavilla.',
+  'lumen.patches.gameIdentityUnavailable':
+    'Projektilla ei ole tuettua peliluettelotunnistetta.',
+  'lumen.patches.gameMismatch': 'Peliluettelo palautti eri pohjapelin.',
+  'lumen.patches.associatedGame': 'projektiin liitetty peli',
+  'lumen.patches.noCompatibleSystem':
+    'Tälle pelityypille ei löytynyt yhteensopivaa pelialustaa.',
+  'lumen.patches.systemIncompatible':
+    'Valittu konsoli ei ole yhteensopiva tämän paikkauksen kanssa. Valitse yhteensopiva pelialusta.',
+  'lumen.patches.keepOriginal': 'Säilytä alkuperäinen',
+  'lumen.patches.requestPatch': 'Pyydä paikkausta',
+  'lumen.patches.requestHistory': 'Pyyntöhistoria',
+  'lumen.curatedCollection.albums': 'albumia',
+  'lumen.curatedCollection.series': 'sarjaa',
+  'lumen.curatedCollection.blocklistResult':
+    'Estolistalle lisätty: {added}. Epäonnistuneet lisäykset: {failed}.',
+  'lumen.curatedCollection.blocklistCollection': 'Lisää kokoelma estolistalle',
+  'lumen.curatedCollection.blocklistConfirmTitle':
+    'Lisätäänkö kokoelma estolistalle?',
+  'lumen.curatedCollection.blocklistConfirmBody':
+    'Uudet pyynnöt estetään {count} kohteelta tässä kokoelmassa (estolistalle soveltuvia {noun}).',
+  'lumen.curatedCollection.releaseType': 'Julkaisutyyppi',
+  'lumen.curatedCollection.genre': 'Lajityyppi',
+  'lumen.curatedCollection.releaseYear': 'Julkaisuvuosi',
+  'lumen.curatedCollection.unknown': 'Tuntematon',
+  'lumen.curatedCollection.releases': 'Julkaisut',
+  'lumen.curatedCollection.filters': 'Kokoelman suodattimet',
+  'lumen.curatedCollection.any': 'Kaikki',
+  'lumen.curatedCollection.clearFilters': 'Tyhjennä suodattimet',
+  'lumen.curatedCollection.noReleaseMatches':
+    'Näillä suodattimilla ei löytynyt julkaisuja.',
+  'lumen.curatedCollection.noReleases':
+    'Tässä kokoelmassa ei ole saatavilla julkaisuja.',
+  'lumen.curatedCollection.refreshFailed':
+    'Kokoelman saatavuustietoja ei voitu päivittää.',
+  'lumen.curatedCollection.discography': 'Diskografia',
+  'lumen.curatedCollection.seriesCollection': 'Sarjakokoelma',
+  'lumen.curatedCollection.thisCollection': 'tämä kokoelma',
+  'lumen.curatedCollection.loading': 'Ladataan kokoelmaa…',
+  'lumen.curatedCollection.releasesLower': 'julkaisua',
+  'lumen.curatedCollection.memberCount': '{count} {noun}',
+  'lumen.curatedCollection.watchTrailer': 'Katso traileri',
+  'lumen.curatedCollection.backToAlbum': 'Takaisin albumiin',
+  'lumen.curatedCollection.checkingAvailability': 'Tarkistetaan saatavuutta…',
+  'lumen.curatedCollection.refreshAvailability': 'Päivitä saatavuustiedot',
+  'lumen.curatedCollection.seriesInCollection': 'Kokoelman sarjat',
+  'lumen.curatedCollection.noTitles':
+    'Tässä kokoelmassa ei ole saatavilla nimikkeitä.',
+  'lumen.curatedCollection.notFound': 'Kokoelmaa ei löytynyt.',
+  'lumen.collectionServer.add': 'Lisää mediapalvelimelle',
+  'lumen.collectionServer.remove': 'Poista mediapalvelimelta',
+  'lumen.collectionServer.addTitle': 'Lisää kokoelma mediapalvelimelle',
+  'lumen.collectionServer.removeTitle': 'Poista kokoelma mediapalvelimelta',
+  'lumen.collectionServer.verified':
+    'Vahvistettu {verified}/{count} kirjastoa.',
+  'lumen.collectionServer.verifyFailed':
+    'Kokoelman muutosta ei voitu vahvistaa.',
+  'lumen.collectionServer.availableCount': '{count} saatavilla',
+  'lumen.collectionServer.done': 'Valmis',
+  'lumen.collectionServer.cancel': 'Peruuta',
+  'lumen.musicCollectionRequests.submitFailed':
+    'Musiikkipyyntöjä ei voitu lähettää.',
+  'lumen.musicCollectionRequests.title': 'Pyydä julkaisuja',
+  'lumen.musicCollectionRequests.services': 'musiikkipalvelut',
+  'lumen.musicCollectionRequests.loadingServices':
+    'Ladataan musiikkipalveluja…',
+  'lumen.musicCollectionRequests.noServices':
+    'Musiikkipyyntöpalveluja ei ole määritetty.',
+  'lumen.musicCollectionRequests.result':
+    'Pyydetty: {requested}, ohitettu: {skipped}, epäonnistunut: {failed}.',
+  'lumen.musicCollectionRequests.quality': 'Laatu',
+  'lumen.musicCollectionRequests.unavailable':
+    'Saatavilla tällä laadulla tai estolistalla',
+  'lumen.musicCollectionRequests.selected': 'Valittu {count}/{limit}',
+  'lumen.musicCollectionRequests.submit': 'Pyydä valitut julkaisut',
+  'lumen.musicCollectionRequests.close': 'Sulje',
+  'lumen.tvCollectionRequests.sessionChanged': 'Istunto vaihtui',
+  'lumen.tvCollectionRequests.requestFailed': 'Pyyntö epäonnistui',
+  'lumen.tvCollectionRequests.title': 'Pyydä sarjoja',
+  'lumen.tvCollectionRequests.result':
+    'Pyydetty: {requested}, epäonnistunut: {failed}.',
+  'lumen.tvCollectionRequests.quality': 'Laatu',
+  'lumen.tvCollectionRequests.quota': 'pyyntökiintiö',
+  'lumen.tvCollectionRequests.loadingQuota': 'Ladataan pyyntökiintiötä…',
+  'lumen.tvCollectionRequests.loadingSeries': 'Ladataan sarjoja…',
+  'lumen.tvCollectionRequests.noMatches':
+    'Yksikään sarja ei vastaa suodattimia.',
+  'lumen.tvCollectionRequests.clearSelection': 'Tyhjennä valinta',
+  'lumen.tvCollectionRequests.selectAll': 'Valitse kaikki',
+  'lumen.tvCollectionRequests.detailsUnavailable':
+    'Sarjan tiedot eivät ole saatavilla',
+  'lumen.tvCollectionRequests.tvdbMatch':
+    'Pyydä sarjaa erikseen, niin voit valita vastaavan sarjan TVDB:stä',
+  'lumen.tvCollectionRequests.requestableOne':
+    '{count} pyydettävissä oleva kausi',
+  'lumen.tvCollectionRequests.requestableMany':
+    '{count} pyydettävissä olevaa kautta',
+  'lumen.tvCollectionRequests.noneRequestable':
+    'Ei pyydettävissä olevia kausia',
+  'lumen.tvCollectionRequests.retryDetails': 'Hae sarjan tiedot uudelleen',
+  'lumen.tvCollectionRequests.selectedOne': '{count} kausi valittu',
+  'lumen.tvCollectionRequests.selectedMany': '{count} kautta valittu',
+  'lumen.tvCollectionRequests.quotaExceeded': 'Pyyntökiintiö ylittyy',
+  'lumen.tvCollectionRequests.requesting': 'Lähetetään pyyntöä…',
+  'lumen.tvCollectionRequests.requestAnyway': 'Pyydä silti ({count})',
+  'lumen.tvCollectionRequests.submit': 'Pyydä valittuja sarjoja',
+  'lumen.tvCollectionRequests.close': 'Sulje',
+  'lumen.people.unknown': 'Tuntematon henkilö',
+  'lumen.people.credits': 'Teokset',
+  'lumen.people.cast': 'Näyttelijät',
+  'lumen.people.crew': 'Työryhmä',
+  'lumen.people.mediaType': 'Mediatyyppi',
+  'lumen.people.all': 'Kaikki',
+  'lumen.people.movies': 'Elokuvat',
+  'lumen.people.series': 'Sarjat',
+  'lumen.people.sortCredits': 'Lajittele teokset',
+  'lumen.people.votes': 'Äänimäärä',
+  'lumen.people.popularity': 'Suosio',
+  'lumen.people.releaseDate': 'Julkaisupäivä',
+  'lumen.people.rating': 'Arvosana',
+  'lumen.people.title': 'Nimi',
+  'lumen.people.zToA': 'Ö–A',
+  'lumen.people.newest': 'Uusimmat ensin',
+  'lumen.people.highToLow': 'Suurimmasta pienimpään',
+  'lumen.people.aToZ': 'A–Ö',
+  'lumen.people.oldest': 'Vanhimmat ensin',
+  'lumen.people.lowToHigh': 'Pienimmästä suurimpaan',
+  'lumen.people.noMatchingCredits': 'Ei hakuehtoja vastaavia teoksia.',
+  'lumen.people.submitted': 'Lähetetty: {count}',
+  'lumen.people.skipped': 'Ohitettu: {count}',
+  'lumen.people.failed': 'Epäonnistui: {count}',
+  'lumen.people.unconfirmed': 'Vahvistamatta: {count}',
+  'lumen.people.notSubmitted': 'Lähettämättä: {count}',
+  'lumen.people.requestAllMovies': 'Pyydä kaikki elokuvat',
+  'lumen.people.requestMoviesBy': 'Pyydä elokuvia – {name}',
+  'lumen.people.requestConfirmation':
+    'SeerrNG tarkistaa, mitkä henkilön {count} elokuvasta voi pyytää, ja lähettää niistä pyynnöt elokuvien oletusasetuksillasi.',
+  'lumen.people.requestAll': 'Pyydä kaikki',
+  'lumen.people.cancel': 'Peruuta',
+  'lumen.people.notFound': 'Henkilöä ei löytynyt.',
+  'lumen.people.people': 'Henkilöt',
+  'lumen.people.person': 'Henkilö',
+  'lumen.people.bornIn': 'Syntymäpaikka: {place}',
+  'lumen.people.personDetails': 'henkilön tiedot',
+  'lumen.people.loadingPerson': 'Ladataan henkilön tietoja…',
+  'lumen.people.loadingCredits': 'Ladataan elokuva- ja sarjatietoja…',
+  'lumen.share.readableImage': 'Valitse kuvatiedosto, jonka voi lukea.',
+  'lumen.share.imageTooLarge': 'Kuva ylittää palvelimen lähetysrajan.',
+  'lumen.share.foundIsbn': 'Löytyi ISBN {isbn}.',
+  'lumen.share.foundIsbnTooLong':
+    'Löytyi ISBN {isbn}. Lyhennä tekstiä, jotta voit lisätä sen.',
+  'lumen.share.noIsbn': 'Kuvasta ei löytynyt ISBN-viivakoodia.',
+  'lumen.share.openFailed':
+    'Jaettua sisältöä ei voitu avata. Jaa se uudelleen tai liitä se tähän.',
+  'lumen.share.sharedImageTooLarge': 'Jaettu kuva ylittää lähetysrajan.',
+  'lumen.share.imageUnavailable':
+    'Kuvantunnistus ei ole käytettävissä. Voit silti käyttää jaettua tekstiä.',
+  'lumen.share.imageReadFailed':
+    'Kuvaa ei voitu lukea. Näytetään tekstistä löytyneet osumat.',
+  'lumen.share.readFailed': 'Jaettua sisältöä ei voitu lukea.',
+  'lumen.share.requestFailed': 'Kohteen {title} pyytäminen epäonnistui.',
+  'lumen.share.submittedOne': 'Lähetettiin 1 pyyntö.',
+  'lumen.share.submittedMany': 'Lähetettiin {count} pyyntöä.',
+  'lumen.share.streamingPolicy': 'Suoratoistosisällön pyyntökäytäntö',
+  'lumen.share.requestAnyway': 'Pyydä silti',
+  'lumen.share.cancel': 'Peruuta',
+  'lumen.share.title': 'Jaa',
+  'lumen.share.recognitionSettings': 'tunnistusasetukset',
+  'lumen.share.disabled':
+    'Linkkien ja listojen tunnistus on poistettu käytöstä tällä palvelimella.',
+  'lumen.share.input': 'Nimet, linkit tai ISBN-tunnukset',
+  'lumen.share.image': 'Kuva',
+  'lumen.share.removeImage': 'Poista kuva',
+  'lumen.share.bookFormat': 'Kirjan formaatti',
+  'lumen.share.ebook': 'E-kirja',
+  'lumen.share.audiobook': 'Äänikirja',
+  'lumen.share.findMatches': 'Etsi osumia',
+  'lumen.share.matches': 'Osumat',
+  'lumen.share.noMatches': 'Osumia ei löytynyt.',
+  'lumen.share.requestSubmitted': 'Pyyntö lähetetty',
+  'lumen.share.matchFor': 'Osuma haulle {input}',
+  'lumen.share.chooseMatch': 'Valitse osuma',
+  'lumen.share.openTitle': 'Avaa nimike',
+  'lumen.share.seriesSeasons': 'Sarjan kaudet',
+  'lumen.share.firstSeason': 'Ensimmäinen kausi',
+  'lumen.share.allSeasons': 'Kaikki kaudet',
+  'lumen.share.requestSelected': 'Pyydä valitut ({count})',
+  'lumen.setup.adminGuideOnly':
+    'Vain ylläpitäjät voivat avata käyttöönotto-oppaan.',
+  'lumen.setup.adminMustFinish': 'Ylläpitäjän on viimeisteltävä käyttöönotto.',
+  'lumen.setup.allRequestServices': 'Kaikki pyyntöpalvelut',
+  'lumen.setup.checking': 'Tarkistetaan…',
+  'lumen.setup.checkingLibraries':
+    'Tarkistetaan tallennettuja mediakirjastoja…',
+  'lumen.setup.checkingServices': 'Tarkistetaan tallennettuja palveluita…',
+  'lumen.setup.completionUnconfirmed':
+    'Palvelin ei vahvistanut käyttöönoton valmistumista.',
+  'lumen.setup.configureCategories': 'Määritä mediakategoriat',
+  'lumen.setup.configureDownloadClients': 'Määritä latausohjelmat',
+  'lumen.setup.configureProwlarr': 'Määritä Prowlarr',
+  'lumen.setup.configureRequestServices': 'Määritä pyyntöpalvelut',
+  'lumen.setup.configured': 'Määritetty',
+  'lumen.setup.connectSignIn': 'Yhdistä ja kirjaudu sisään',
+  'lumen.setup.couldNotContinue': 'Käyttöönottoa ei voitu jatkaa.',
+  'lumen.setup.downloadClients': 'Latausohjelmat',
+  'lumen.setup.email': 'Sähköposti',
+  'lumen.setup.enabledCount': '{count} käytössä',
+  'lumen.setup.enabledLibraries': 'Käytössä olevat mediakirjastot',
+  'lumen.setup.finishSetup': 'Viimeistele käyttöönotto',
+  'lumen.setup.hostname': 'Palvelimen nimi',
+  'lumen.setup.libraryRequired':
+    'Ota käyttöön vähintään yksi mediakirjasto ennen käyttöönoton viimeistelyä.',
+  'lumen.setup.loadingServices': 'Ladataan palveluita…',
+  'lumen.setup.mediaServer': 'Mediapalvelin',
+  'lumen.setup.musicGroup': 'Musiikki',
+  'lumen.setup.nextStep': 'Seuraava vaihe',
+  'lumen.setup.noServices': 'Palveluita ei ole määritetty.',
+  'lumen.setup.notConfigured': 'Ei määritetty',
+  'lumen.setup.optionalServices':
+    'Pyyntöpalvelut, latausohjelmat ja Prowlarr ovat valinnaisia.',
+  'lumen.setup.otherGroup': 'Urheilu ja aikuisviihde',
+  'lumen.setup.password': 'Salasana',
+  'lumen.setup.port': 'Portti',
+  'lumen.setup.previousStep': 'Edellinen vaihe',
+  'lumen.setup.prowlarr': 'Prowlarr',
+  'lumen.setup.readingGroup':
+    'Kirjat, äänikirjat, sarjakuvat ja aikakauslehdet',
+  'lumen.setup.recommendedFirst':
+    'Käytössä olevien kategorioiden palvelut näkyvät ensin.',
+  'lumen.setup.returnToAdmin': 'Palaa ylläpitoon',
+  'lumen.setup.reviewRequestServices': 'Tarkista pyyntöpalvelut',
+  'lumen.setup.reviewSetup': 'Tarkista määritykset',
+  'lumen.setup.saveOrDiscardDownloads':
+    'Tallenna tai hylkää latausohjelmien muutokset ennen kuin jatkat määritystä.',
+  'lumen.setup.savedDownloadClients': 'tallennetut latausohjelmat',
+  'lumen.setup.savedLibraries': 'tallennetut mediakirjastot',
+  'lumen.setup.savedProwlarr': 'tallennetut Prowlarr-asetukset',
+  'lumen.setup.savedServiceSettings': 'tallennetut {service}-asetukset',
+  'lumen.setup.serviceGroup': 'Palveluryhmä',
+  'lumen.setup.setUpSeerrNG': 'Määritä SeerrNG',
+  'lumen.setup.setupGuide': 'Määritysopas',
+  'lumen.setup.setupSteps': 'Määritysvaiheet',
+  'lumen.setup.showAllOptions': 'Näytä kaikki määritysvaihtoehdot',
+  'lumen.setup.signInPlex': 'Kirjaudu Plexillä',
+  'lumen.setup.startGuided': 'Aloita ohjattu määritys',
+  'lumen.setup.step.categories': 'Mediakategoriat',
+  'lumen.setup.step.downloads': 'Latausohjelmat',
+  'lumen.setup.step.indexer': 'Prowlarr',
+  'lumen.setup.step.libraries': 'Mediapalvelimen kirjastot',
+  'lumen.setup.step.review': 'Tarkistus',
+  'lumen.setup.step.services': 'Pyyntöpalvelut',
+  'lumen.setup.unavailable': 'Ei saatavilla',
+  'lumen.setup.urlBase': 'URL-osoitteen peruspolku',
+  'lumen.setup.useHttps': 'Käytä HTTPS:ää',
+  'lumen.setup.username': 'Käyttäjätunnus',
+  'lumen.setup.videoGroup': 'Elokuvat ja sarjat',
+  'lumen.account.themePreset': 'Valmisteema',
+  'lumen.account.themePresetPlaceholder': 'Valitse valmisteema',
+  'lumen.account.themePresetHelp':
+    'Kun otat valmisteeman käyttöön, se tallennetaan tilillesi. Omat teema-asetuksesi säilyvät ja ovat edelleen etusijalla.',
+  'lumen.account.applyThemePreset': 'Ota valmisteema käyttöön',
+  'lumen.account.resetThemeOverrides': 'Poista omat teema-asetukset',
+  'lumen.account.themeOverridesReset': 'Omat teema-asetukset poistettiin.',
+  'lumen.account.external.title': 'Ulkoiset pyyntölistat',
+  'lumen.account.external.description':
+    'Yhdistä julkinen IMDb-katselulista, Goodreads-lukulista tai Hardcoverin luettavien kirjojen hylly. Listoilta etsitään uusia nimikkeitä päivittäin, ja niistä tehdään pyynnöt tavallisten käyttöoikeuksiesi ja hyväksyntäasetustesi mukaisesti. Voit tuoda IMDb:stä viedyn CSV-tiedoston, jos synkronointi palvelimelta ei onnistu.',
+  'lumen.account.external.url': 'Julkisen listan URL-osoite',
+  'lumen.account.external.add': 'Lisää lista',
+  'lumen.account.external.token': 'Hardcoverin API-tunniste',
+  'lumen.account.external.connect': 'Yhdistä Hardcover',
+  'lumen.account.external.empty': 'Ulkoisia listoja ei ole yhdistetty.',
+  'lumen.account.external.error':
+    'Ulkoisen listan päivittäminen epäonnistui. Yritä uudelleen.',
+  'lumen.account.external.added': 'Ulkoinen lista lisätty.',
+  'lumen.account.external.connected':
+    'Hardcover yhdistetty. Hyllyltä löytyi {count} kirjaa.',
+  'lumen.account.external.removed': 'Ulkoinen lista poistettu.',
+  'lumen.account.external.summary':
+    'Synkronointi valmis: {requested} uutta pyyntöä, {already} aiemmin pyydettyä, {unmatched} nimikettä ei löytynyt, {failed} epäonnistui.',
+  'lumen.account.external.tooLarge':
+    'IMDb:stä viety tiedosto saa olla enintään 5 MB.',
+  'lumen.account.external.import': 'Tuo IMDb:n CSV-tiedosto',
+  'lumen.account.external.sync': 'Synkronoi nyt',
+  'lumen.account.external.remove': 'Poista',
+  'lumen.account.external.never': 'Ei vielä synkronoitu',
+  'lumen.account.external.imdb': 'IMDb-katselulista',
+  'lumen.account.external.csv': 'IMDb-katselulista (CSV-tuonti)',
+  'lumen.account.external.goodreads': 'Goodreads-lukulista',
+  'lumen.account.external.hardcover': 'Hardcoverin lukulista',
+  'lumen.account.bookSections.title': 'Etusivun kirja- ja äänikirjaosiot',
+  'lumen.account.bookSections.description':
+    'Valitse Tutustu-sivun kirja- ja äänikirjarivit, piilota rivejä ja muuta niiden järjestystä.',
+  'lumen.account.bookSections.add': 'Lisää osio',
+  'lumen.account.bookSections.choose': 'Valitse osio',
+  'lumen.account.bookSections.enabled': 'Näytä etusivulla',
+  'lumen.account.bookSections.up': 'Siirrä ylös',
+  'lumen.account.bookSections.down': 'Siirrä alas',
+  'lumen.account.bookSections.empty':
+    'Yhtään osiota ei ole valittu. Lisää osio, niin kirjat näkyvät Tutustu-sivulla.',
+  'lumen.account.bookSections.save': 'Tallenna osiot',
+  'lumen.account.bookSections.saved': 'Etusivun kirjaosiot tallennettu.',
+  'lumen.account.bookSections.loadFailure':
+    'Etusivun kirjaosioiden lataaminen epäonnistui.',
+  'lumen.account.bookSections.saveFailure':
+    'Etusivun kirjaosioiden tallentaminen epäonnistui.',
+  'lumen.account.bookSections.mismatch':
+    'Tallennetut osiot eivät vastanneet valintojasi. Tarkista nykyiset valinnat.',
+  'lumen.account.bookSections.option.popular:ebook': 'Suositut kirjat',
+  'lumen.account.bookSections.option.new:ebook': 'Uudet kirjat',
+  'lumen.account.bookSections.option.popular:audiobook': 'Suositut äänikirjat',
+  'lumen.account.bookSections.option.new:audiobook': 'Uudet äänikirjat',
+  'lumen.account.bookSections.option.subject:fantasy:ebook': 'Fantasiakirjat',
+  'lumen.account.bookSections.option.subject:mystery:ebook': 'Mysteerikirjat',
+  'lumen.account.bookSections.option.subject:romance:ebook':
+    'Romanttiset kirjat',
+  'lumen.account.bookSections.option.subject:science_fiction:ebook':
+    'Tieteiskirjat',
+  'lumen.account.bookSections.option.subject:history:ebook': 'Historiakirjat',
+  'lumen.account.bookSections.option.subject:biography:ebook': 'Elämäkerrat',
+  'lumen.account.bookSections.option.subject:fantasy:audiobook':
+    'Fantasiaäänikirjat',
+  'lumen.account.bookSections.option.subject:mystery:audiobook':
+    'Mysteeriäänikirjat',
+  'lumen.account.bookSections.option.subject:romance:audiobook':
+    'Romanttiset äänikirjat',
+  'lumen.account.bookSections.option.subject:science_fiction:audiobook':
+    'Tieteisäänikirjat',
+  'lumen.account.bookSections.option.subject:history:audiobook':
+    'Historiaäänikirjat',
+  'lumen.account.bookSections.option.subject:biography:audiobook':
+    'Elämäkerrat äänikirjoina',
+  'lumen.discover.audiobookRequested': 'Pyyntö lähetetty: {title}.',
+  'lumen.discover.audiobookRequestFailed': 'Äänikirjan pyytäminen epäonnistui.',
+  'lumen.discover.audiobookLoadFailed':
+    'Tämän äänikirjaosion lataaminen epäonnistui.',
+  'lumen.discover.requesting': 'Lähetetään pyyntöä…',
+  'lumen.discover.requested': 'Pyydetty',
+  'lumen.discover.request': 'Pyydä',
+  'lumen.discover.bookSectionsFailed':
+    'Omien kirjahyllyjen lataaminen epäonnistui.',
+  'lumen.tunerr.saveFailed': 'Tunerrin asetusten tallentaminen epäonnistui.',
+  'lumen.software.saveFailed':
+    'Ohjelmistojen hankinta-asetusten tallentaminen epäonnistui.',
+  'lumen.automaticBlocklist.what': 'automaattisen estolistan asetukset',
+  'lumen.automaticBlocklist.keywordIds':
+    'Estettyjen TMDB-avainsanojen tunnukset',
+  'lumen.automaticBlocklist.find': 'Etsi avainsanoja',
+  'lumen.automaticBlocklist.limit':
+    'Estolistan sivuraja tunnistetta tai genreä kohden',
+  'lumen.automaticBlocklist.limitHelp': 'Anna kokonaisluku väliltä 0–250.',
+  'lumen.automaticBlocklist.genreWhat': 'genret',
+  'lumen.music.requestQuotaReached': 'Musiikkipyyntöjen kiintiö on täynnä.',
+  'lumen.music.requestsRemaining':
+    'Musiikkipyyntöjä jäljellä: {remaining}/{limit}.',
+  'lumen.issues.field.releaseDate': 'Julkaisupäivä',
+  'lumen.issues.field.runtime': 'Kesto',
+  'lumen.issues.field.createdBy': 'Luonut',
+  'lumen.issues.field.createdDate': 'Luontipäivä',
+  'lumen.issues.field.description': 'Kuvaus',
+  'lumen.issues.field.type': 'Tyyppi',
+  'lumen.issues.field.affectedSeasons': 'Kaudet, joita ongelma koskee',
+  'lumen.issues.field.status': 'Tila',
+  'lumen.issues.field.details': 'Tiedot',
+  'lumen.issues.unavailable': 'Ei saatavilla',
+  'lumen.issues.viewDiscussion': 'Näytä keskustelu',
+  'lumen.issues.field.firstPublished': 'Julkaistu ensimmäisen kerran',
+  'lumen.issues.field.latestIssue': 'Uusin numero',
+  'lumen.issues.field.pages': 'Sivut',
+  'lumen.issues.field.issues': 'Ongelmat',
+  'lumen.issues.mediaUnavailable': 'Median tietoja ei ole saatavilla',
+  'lumen.availabilitySubscription.subscribe': 'Ilmoita, kun saatavilla',
+  'lumen.availabilitySubscription.unsubscribe':
+    'Poista saatavuusilmoitukset käytöstä',
+  'lumen.availabilitySubscription.subscribed':
+    'Saat ilmoituksen, kun nimike on saatavilla.',
+  'lumen.availabilitySubscription.unsubscribed':
+    'Saatavuusilmoitukset eivät ole käytössä.',
+  'lumen.availabilitySubscription.requestEnded':
+    'Toisella käyttäjällä ei enää ole aktiivista pyyntöä tästä nimikkeestä.',
+  'lumen.availabilitySubscription.updateFailed':
+    'Saatavuusilmoitusten asetusta ei voitu muuttaa. Yritä uudelleen.',
+  'lumen.mediaServerCollections.title': '{server} – kokoelmat',
+  'lumen.mediaServerCollections.add': 'Lisää kokoelmaan {name}',
+  'lumen.mediaServerCollections.remove': 'Poista kokoelmasta {name}',
+  'lumen.mediaServerCollections.added': 'Lisätty kokoelmaan {name}',
+  'lumen.mediaServerCollections.removed': 'Poistettu kokoelmasta {name}',
+  'lumen.mediaServerCollections.updateFailed':
+    'Kokoelman muutosta ei voitu vahvistaa. Lataa uudelleen ja yritä uudestaan.',
+  'lumen.mediaServerCollections.link': 'Yhdistä ensin {server}-tilisi.',
+  'lumen.mediaServerCollections.permission':
+    '{server}-tililläsi ei ole oikeutta hallita kokoelmia.',
+  'lumen.mediaServerCollections.missing':
+    'Sarjaa ei ole {server}-kirjastossa, johon sinulla on pääsy.',
+  'lumen.mediaServerCollections.limit':
+    '{server}-palvelimen kokoelmaluettelo on liian suuri näytettäväksi turvallisesti.',
+  'lumen.mediaServerCollections.unavailable':
+    'Kokoelmat eivät ole käytettävissä tällä palvelimella.',
+  'lumen.mediaServerCollections.empty':
+    'Luo ensin kokoelma {server}-palvelimella.',
+  'lumen.mediaServerCollections.loading': 'Ladataan kokoelmia…',
+  'lumen.mediaServerCollections.loadFailed':
+    'Kokoelmia ei voitu ladata tai vahvistaa.',
+  'lumen.mediaServerCollections.retry': 'Lataa kokoelmat uudelleen',
+  'lumen.tv.episodeQueue.off': 'Jaksojono: pois käytöstä',
+  'lumen.tv.episodeQueue.one': 'Jaksojono: 1 jakso',
+  'lumen.tv.episodeQueue.many': 'Jaksojono: {count} jaksoa',
+  'lumen.videoPlayback.open': 'Toistovalinnat',
+  'lumen.videoPlayback.title': 'Toista elokuva',
+  'lumen.videoPlayback.quality4k': 'Toistolaatu: 4K',
+  'lumen.videoPlayback.qualityHd': 'Toistolaatu: HD',
+  'lumen.videoPlayback.catalog': 'Toistettavissa oleva elokuva',
+  'lumen.videoPlayback.catalogFailure': 'Toistettavaa kohdetta ei voitu ladata',
+  'lumen.videoPlayback.devices': 'Toistolaitteet',
+  'lumen.videoPlayback.devicesFailure': 'Toistolaitteita ei voitu ladata',
+  'lumen.videoPlayback.retry': 'Yritä uudelleen',
+  'lumen.videoPlayback.unavailable': 'Elokuvaa ei voi toistaa tällä laadulla.',
+  'lumen.videoPlayback.loadingDevices': 'Ladataan toistolaitteita…',
+  'lumen.videoPlayback.device': 'Laite',
+  'lumen.videoPlayback.chooseDevice': 'Valitse…',
+  'lumen.videoPlayback.starting': 'Käynnistetään…',
+  'lumen.videoPlayback.playOnDevice': 'Toista laitteella',
+  'lumen.videoPlayback.noDevices':
+    'Yhtään aktiivista laitetta, jolla on toisto-oikeus, ei ole käytettävissä.',
+  'lumen.videoPlayback.deviceFailure':
+    'Toistoa ei voitu käynnistää. Tarkista valittu laite.',
+  'lumen.videoPlayback.playlistFailure': 'Soittolistaa ei voitu luoda.',
+  'lumen.videoPlayback.started': 'Toisto käynnistyi laitteella {device}.',
+  'lumen.videoPlayback.playlistWarning':
+    'Uuden soittolistan luominen korvaa mediapalvelimen Nykyinen valinta -soittolistan.',
+  'lumen.videoPlayback.creating': 'Luodaan…',
+  'lumen.videoPlayback.createPlaylist': 'Luo soittolista',
+  'lumen.videoPlayback.openPlaylist': 'Avaa mediapalvelimella',
+  'lumen.videoPlayback.close': 'Sulje',
+  'lumen.videoPlayback.invalidDevices': 'Toistolaitteita ei voitu vahvistaa.',
+  'lumen.videoPlayback.seriesTitle': 'Toista sarja',
+  'lumen.videoPlayback.catalogSeries': 'Toistettavat jaksot',
+  'lumen.videoPlayback.invalidCatalog':
+    'Toistettavaa sisältöä ei voitu vahvistaa.',
+  'lumen.videoPlayback.episodes': 'Jaksot',
+  'lumen.videoPlayback.episodesUnavailable':
+    'Tällä laadulla ei ole toistettavia jaksoja.',
+  'lumen.videoPlayback.selectEpisode':
+    'Valitse vähintään yksi toistettava jakso.',
+  'lumen.videoPlayback.selectSeason': 'Valitse kaikki kauden {season} jaksot',
+  'lumen.issues.openIssues': 'Avoimet ongelmat',
+  'lumen.tvAvailability.title': 'Jaksojen saatavuus',
+  'lumen.tvAvailability.seasonLabel': 'Tarkasteltava kausi',
+  'lumen.tvAvailability.what': 'jaksojen saatavuus',
+  'lumen.tvAvailability.loadFailure': 'Jaksojen saatavuutta ei voitu ladata',
+  'lumen.tvAvailability.retry': 'Yritä uudelleen',
+  'lumen.tvAvailability.loading': 'Ladataan jaksoja…',
+  'lumen.tvAvailability.empty': 'Jaksoja ei löytynyt.',
+  'lumen.tvAvailability.noVisibleFile': 'Näkyvää tiedostoa ei ole ilmoitettu',
+  'lumen.tvAvailability.noFile': 'Tiedostoa ei ole ilmoitettu',
+  'lumen.tvAvailability.sourceHd': '{source} HD',
+  'lumen.tvAvailability.source4k': '{source} 4K',
+  'lumen.tvAvailability.sharedHd': 'Jaettu HD',
+  'lumen.tvAvailability.shared4k': 'Jaettu 4K',
+  'lumen.quickRequest.chooseDestination': 'Valitse kohde',
+  'lumen.quickRequest.chooseQuality': 'Valitse laatu',
+  'lumen.quickRequest.entireSeries': 'Koko sarja',
+  'lumen.quickRequest.quotaApproval':
+    'Tämä pyyntö ylittää kiintiösi. Voit pyytää pyyntöjen käsittelijää hyväksymään sen.',
+  'lumen.quickRequest.requestAnyway': 'Lähetä pyyntö silti',
+  'lumen.quickRequest.requestApprovalAnyway': 'Pyydä silti hyväksyntää',
+  'lumen.quickRequest.title': 'Pyydä: {title}',
+  'lumen.gameContent.title': 'Pelin sisältö',
+  'lumen.gameContent.contentToRequest': 'Pyydettävä sisältö',
+  'lumen.gameContent.baseGame': 'Peruspeli',
+  'lumen.gameContent.selectedAddons': 'Valitut lisäosat',
+  'lumen.gameContent.completeEdition': 'Täydellinen versio',
+  'lumen.gameContent.inLibrary': 'Kirjastossa',
+  'lumen.gameContent.storyContent': 'Tarinallinen sisältö',
+  'lumen.gameContent.nonStoryContent': 'Muu kuin tarinallinen sisältö',
+  'lumen.gameContent.contentTypeUnknown': 'Sisältötyyppi ei ole tiedossa',
+  'lumen.gameContent.itemsMissing': 'Kirjastostasi puuttuu {count} kohdetta',
+  'lumen.gameContent.itemMissing': 'Kirjastostasi puuttuu yksi kohde.',
+  'lumen.gameContent.loading': 'Tarkistetaan versioita…',
+  'lumen.gameContent.editionContentsUnknown':
+    'Version sisältö ei ole tiedossa.',
+  'lumen.gameContent.baseOwned': 'Peruspeli on jo kirjastossasi.',
+  'lumen.gameContent.baseNotOwned': 'Peruspeliä ei vielä ole kirjastossasi.',
+  'lumen.gameContent.requestSummary': 'Pyynnön sisältö',
+  'lumen.gameContent.summaryBase': 'Pyydä peruspeliä.',
+  'lumen.gameContent.summaryAddons':
+    'Pyydä tarvittaessa peruspeliä sekä seuraavia lisäosia: {titles}.',
+  'lumen.gameContent.summaryChooseAddons':
+    'Valitse vähintään yksi lisäosa tai vaihda peruspeliin.',
+  'lumen.gameContent.summaryEdition': 'Pyydä: {title} ja sen puuttuva sisältö.',
+  'lumen.cards.preferenceDescription':
+    'Näytä elokuvien, sarjojen, musiikin ja kirjojen nimet kansikuvien alla. Voit valita tilin asetuksista, mille sisältötyypeille nimet näytetään.',
+  'lumen.requestEdit.title': 'Muokkaa pyyntöä: {title}',
+  'lumen.requestEdit.askedBy': 'Pyytäjä: {name}',
+  'lumen.requestEdit.seasons': 'Kaudet',
+  'lumen.requestEdit.requestedEpisodes': '{count} pyydettyä jaksoa',
+  'lumen.requestEdit.episodeCount': '{count} jaksoa',
+  'lumen.requestEdit.approve': 'Hyväksy',
+  'lumen.requestEdit.save': 'Tallenna',
+  'lumen.requestEdit.saveAndRetry': 'Tallenna ja yritä uudelleen',
+  'lumen.requestEdit.approved': 'Pyyntö hyväksytty',
+  'lumen.requestEdit.changedAndSent':
+    'Pyyntöä muokattiin ja se lähetettiin uudelleen',
+  'lumen.requestEdit.changed': 'Pyyntöä muokattu',
+  'lumen.requestEdit.couldNotChange': 'Pyynnön muokkaaminen ei onnistunut',
+  'lumen.liveTv.airings': 'TV-lähetykset',
+  'lumen.liveTv.checkingGuide': 'Tarkistetaan ohjelmaopasta…',
+  'lumen.liveTv.unavailable': 'Suora TV ei ole käytettävissä.',
+  'lumen.liveTv.guideNotReady': 'TV-ohjelmaopas ei ole vielä valmis.',
+  'lumen.liveTv.checkAgain': 'Tarkista uudelleen',
+  'lumen.liveTv.noAirings': 'Tälle nimikkeelle ei löytynyt tulevia lähetyksiä.',
+  'lumen.liveTv.viewOnly':
+    'Tililläsi voit tarkastella lähetyksiä, mutta et voi pyytää tallennuksia.',
+  'lumen.liveTv.seriesSubmitted': 'Sarjan tallennuspyyntö lähetetty',
+  'lumen.liveTv.recordSeries': 'Tallenna sarja',
+  'lumen.liveTv.seasonEpisode': 'Kausi {season}, jakso {episode}',
+  'lumen.liveTv.requestSubmitted': 'Pyyntö lähetetty',
+  'lumen.liveTv.recordAiring': 'Tallenna lähetys',
+  'lumen.liveTv.viewRecordings': 'Näytä tallenteet',
+  'lumen.liveTv.findAirings': 'Etsi TV-lähetyksiä',
+  'lumen.liveTv.recordingPending': 'Tallennuspyyntö odottaa hyväksyntää.',
+  'lumen.liveTv.recordingScheduled': 'Tallennus ajastettu.',
+  'lumen.liveTv.recordingFailed': 'Tallennuspyyntöä ei voitu lähettää.',
+  'lumen.continuation.title': 'Tarinan jatko mangassa ja romaaneissa',
+  'lumen.continuation.hideSources': 'Piilota lähdeteokset',
+  'lumen.continuation.findSources': 'Etsi lähdeteoksia',
+  'lumen.continuation.season': 'Kausi',
+  'lumen.continuation.seasonLabel': 'Kausi, jolle etsitään jatkoa',
+  'lumen.continuation.thisEntry': 'Tämä anime',
+  'lumen.continuation.seasonNumber': 'Kausi {number}',
+  'lumen.continuation.sourceMaterial': 'lähdemateriaali',
+  'lumen.continuation.searching': 'Etsitään lähdemateriaalia…',
+  'lumen.continuation.noSource': 'Tälle kaudelle ei löytynyt lähdemateriaalia.',
+  'lumen.continuation.ordered':
+    'Kaudet yhdistetään lähdeteoksiin julkaisujärjestyksen perusteella.',
+  'lumen.continuation.novel': 'Romaani',
+  'lumen.continuation.manga': 'Manga',
+  'lumen.continuation.confidence': 'Varmuus: {confidence}',
+  'lumen.continuation.confidence.high': 'korkea',
+  'lumen.continuation.confidence.moderate': 'kohtalainen',
+  'lumen.continuation.confidence.low': 'matala',
+  'lumen.continuation.seasonEndsAt': 'Kausi päättyy kohtaan {position}.',
+  'lumen.continuation.seasonEndUnknown': 'Kauden päättymiskohtaa ei tiedetä.',
+  'lumen.continuation.estimated': 'Arvioitu jatkokohta',
+  'lumen.continuation.continueAt': 'Jatka kohdasta',
+  'lumen.continuation.estimateHint':
+    'Arvio perustuu kauden päättymiskohtaan. Jatkon aloituskohtaa ei ole merkitty luetteloon.',
+  'lumen.continuation.volumeUnconfirmed':
+    'Ei ole varmistettu, mistä osasta tarina jatkuu.',
+  'lumen.continuation.translationPending': 'Odottaa käännöstä',
+  'lumen.continuation.available': 'Saatavilla',
+  'lumen.continuation.inLanguage': 'kielellä {language}',
+  'lumen.continuation.evidence': 'Vastaavuuden perusteet',
+  'lumen.continuation.searchFor': 'Hae nimellä {title}',
+  'lumen.continuation.volume': 'Osa {number}',
+  'lumen.continuation.chapter': 'Luku {number}',
+  'lumen.continuation.target.start': 'Aloita alusta',
+  'lumen.continuation.target.continuation': 'Avaa seuraava osa',
+  'lumen.continuation.target.series': 'Avaa lähde',
+  'lumen.managedPermissions.adminWarning':
+    'Ylläpitäjillä on kaikki käyttöoikeudet.',
+  'lumen.managedPermissions.ageGate': 'Ikärajoitus',
+  'lumen.managedPermissions.ageGate.default': 'Käytä palvelimen oletusasetusta',
+  'lumen.managedPermissions.ageGate.restricted': 'Rajoitettu',
+  'lumen.managedPermissions.ageGate.unrestricted': 'Rajoittamaton',
+  'lumen.managedPermissions.confirmBody':
+    'Uudet käyttöoikeudet tulevat voimaan heti.',
+  'lumen.managedPermissions.confirmTitle':
+    'Tallennetaanko käyttäjän {name} käyttöoikeudet?',
+  'lumen.managedPermissions.delegationWarning':
+    'Tällä tilillä on käyttöoikeuksia, joita et voi hallita.',
+  'lumen.managedPermissions.destinationsLabel': 'Pyyntöjen kohteet',
+  'lumen.managedPermissions.goBack': 'Palaa takaisin',
+  'lumen.managedPermissions.groupLabel': 'Erikseen määritetyt käyttöoikeudet',
+  'lumen.managedPermissions.loadFailure': 'Käyttöoikeuksia ei voitu ladata',
+  'lumen.managedPermissions.loading': 'Ladataan käyttöoikeuksia…',
+  'lumen.managedPermissions.radarrLoadFailure':
+    'Radarr-kohteita ei voitu ladata',
+  'lumen.managedPermissions.retry': 'Yritä uudelleen',
+  'lumen.managedPermissions.save': 'Tallenna käyttöoikeudet',
+  'lumen.managedPermissions.saveFailure': 'Käyttöoikeuksia ei voitu tallentaa.',
+  'lumen.managedPermissions.saved': 'Käyttöoikeudet tallennettiin.',
+  'lumen.managedPermissions.sonarrLoadFailure':
+    'Sonarr-kohteita ei voitu ladata',
+  'lumen.managedPermissions.title': 'Erikseen määritetyt käyttöoikeudet',
+  'lumen.permissions.group.4k': '4K',
+  'lumen.permissions.group.administration': 'Ylläpito',
+  'lumen.permissions.group.auto-approve': 'Automaattinen hyväksyntä',
+  'lumen.permissions.group.auto-request-from-watchlists':
+    'Automaattiset pyynnöt katselulistoilta',
+  'lumen.permissions.group.issues-and-visibility': 'Ongelmat ja näkyvyys',
+  'lumen.permissions.group.other': 'Muut',
+  'lumen.permissions.group.requests': 'Pyynnöt',
+  'lumen.accessibility.chooseEdition': 'Valitse painos',
+  'lumen.accessibility.chooseSeasons': 'Valitse kaudet',
+  'lumen.accessibility.browseGenre': 'Selaa lajityyppiä {name}',
+  'lumen.accessibility.browseMoviesFromCompany':
+    'Selaa elokuvia (yhtiö: {name})',
+  'lumen.accessibility.browseSeriesFromCompany':
+    'Selaa sarjoja (yhtiö: {name})',
+  'lumen.accessibility.loading': 'Ladataan',
+  'lumen.accessibility.read': 'Lue',
+  'lumen.accessibility.readInKavita': 'Lue {title} Kavitassa',
+  'lumen.accessibility.requestAnotherNarrator': 'Pyydä toista lukijaa',
+  'lumen.accessibility.scrollBack': 'Vieritä taaksepäin',
+  'lumen.accessibility.scrollForward': 'Vieritä eteenpäin',
+  'lumen.collectionDetail.added': 'Kokoelma lisättiin estolistalle.',
+  'lumen.collectionDetail.blockedCount': 'Estolistalla: {blocked}/{total}',
+  'lumen.collectionDetail.blocklist': 'Lisää kokoelma estolistalle',
+  'lumen.collectionDetail.blocklistExplanation':
+    'Uudet pyynnöt estetään kaikilta tämän kokoelman elokuvilta.',
+  'lumen.collectionDetail.changeUnconfirmed':
+    'Muutosta ei voitu vahvistaa. Tarkista kokoelman tila ennen kuin yrität uudelleen.',
+  'lumen.collectionDetail.checkFailure': 'Mediapalvelinta ei voitu tarkistaa.',
+  'lumen.collectionDetail.checkingLibraries':
+    'Tarkistetaan mediapalvelimen kirjastoja…',
+  'lumen.collectionDetail.confirmBlocklist':
+    'Lisätäänkö tämä kokoelma estolistalle?',
+  'lumen.collectionDetail.confirmUnblock':
+    'Poistetaanko tämä kokoelma estolistalta?',
+  'lumen.collectionDetail.item': 'tämä kokoelma',
+  'lumen.collectionDetail.loadFailure': 'Tätä kokoelmaa ei voitu ladata',
+  'lumen.collectionDetail.loading': 'Ladataan kokoelmaa…',
+  'lumen.collectionDetail.mediaServerCollection': 'Mediapalvelimen kokoelma',
+  'lumen.collectionDetail.mediaServerLibraries': 'mediapalvelimen kirjastot',
+  'lumen.collectionDetail.movieCount': '{count} elokuvaa',
+  'lumen.collectionDetail.movies': 'Elokuvat',
+  'lumen.collectionDetail.noMovies': 'Luettelossa ei ole elokuvia.',
+  'lumen.collectionDetail.notFound': 'Kokoelmaa ei löytynyt.',
+  'lumen.collectionDetail.oneMovie': '{count} elokuva',
+  'lumen.collectionDetail.removed': 'Kokoelma poistettiin estolistalta.',
+  'lumen.collectionDetail.retry': 'Yritä uudelleen',
+  'lumen.collectionDetail.serverUnsupported':
+    'Tämä mediapalvelin ei tue kokoelmien muuttamista.',
+  'lumen.collectionDetail.unblock': 'Poista kokoelma estolistalta',
+  'lumen.collectionDetail.unblockExplanation':
+    'Tämä poistaa estolistalta kaikki kokoelman elokuvat, myös erikseen estetyt.',
+  'lumen.collectionDetail.verifyFailure':
+    'Tätä kokoelmaa ei voitu vahvistaa mediapalvelimella.',
+  'lumen.collectionDetail.watchTrailer': 'Katso traileri',
+  'lumen.requestFiles.audiobook': 'Äänikirja',
+  'lumen.requestFiles.availableRequests': 'saatavilla olevat pyynnöt',
+  'lumen.requestFiles.checking': 'Etsitään ladattavia tiedostoja…',
+  'lumen.requestFiles.checkingRequests': 'Tarkistetaan pyyntöjäsi…',
+  'lumen.requestFiles.close': 'Sulje',
+  'lumen.requestFiles.dialogLabel': 'Lataa pyyntöjen tiedostot',
+  'lumen.requestFiles.downloadAudiobook': 'Lataa äänikirja',
+  'lumen.requestFiles.downloadEbook': 'Lataa e-kirja',
+  'lumen.requestFiles.ebook': 'E-kirja',
+  'lumen.requestFiles.item': 'pyyntöjen tiedostot',
+  'lumen.requestFiles.loadFailure': 'Pyyntöjen tiedostoja ei voitu ladata',
+  'lumen.requestFiles.none': 'Ladattavia tiedostoja ei löytynyt.',
+  'lumen.requestFiles.request': 'Pyyntö',
+  'lumen.requestFiles.requestNumber': 'Pyyntö #{id}',
+  'lumen.requestFiles.requestsLoadFailure':
+    'Saatavilla olevia pyyntöjä ei voitu ladata',
+  'lumen.requestFiles.retry': 'Tarkista uudelleen',
+  'lumen.requestFiles.sourcesFailed': 'Kaikkia lähteitä ei voitu tarkistaa.',
+  'lumen.requestFiles.title': 'Lataa tiedostot',
+  'lumen.detail.serverLoadFailed': 'Pyyntöpalvelimia ei voitu ladata.',
+  'lumen.detail.serverSettingsFailed':
+    'Palvelun {service} pyyntöasetuksia ei voitu ladata. Tarkista palvelu ja yritä uudelleen.',
+  'lumen.requests.row.comicProgress': 'Kirjastossa {owned}/{total}',
+  'lumen.requests.row.partlyInLibrary': 'Osittain kirjastossa',
+  'lumen.requests.row.complete': 'Valmis',
+  'lumen.requests.row.inLibrary': 'Kirjastossa',
+  'lumen.requests.row.fourKOn': '4K-versiona palvelimella {server}',
+  'lumen.requests.row.onServer': 'Palvelimella {server}',
+  'lumen.requests.row.waitingApproval': 'Odottaa hyväksyntää',
+  'lumen.requests.row.requested': 'Pyydetty',
+  'lumen.requests.row.approved': 'Hyväksytty',
+  'lumen.requests.row.searching': 'Haetaan',
+  'lumen.requests.row.queued': 'Jonossa',
+  'lumen.requests.row.downloading': 'Ladataan',
+  'lumen.requests.row.downloadingPercent': 'Ladataan {percent} %',
+  'lumen.requests.row.importing': 'Tuodaan',
+  'lumen.requests.row.differentEdition': 'Kirjastossa on eri painos',
+  'lumen.requests.row.checkingLibrary': 'Tarkistetaan kirjastoa',
+  'lumen.requests.row.failed': 'Hankinta epäonnistui',
+  'lumen.requests.row.declined': 'Hylätty',
+  'lumen.requests.row.cancelled': 'Peruttu',
+  'lumen.requests.row.unavailable': 'Ei saatavilla',
+  'lumen.requests.row.statusUnavailable': 'Tilatietoa ei saatavilla',
+  'lumen.requests.row.partlyOnServer': 'Osittain palvelimella {server}',
+  'lumen.people.externalLinks': 'Ulkoiset linkit',
+  'lumen.people.showMoreBiography': 'Näytä lisää elämäkerrasta',
+  'lumen.people.showLessBiography': 'Näytä vähemmän elämäkerrasta',
+  'lumen.collectionMetadata.cast': 'Näyttelijät',
+  'lumen.collectionMetadata.crew': 'Tekijät',
+  'lumen.collectionMetadata.subjectTags': 'Aihetunnisteet',
+  'lumen.collectionMetadata.loading': 'Ladataan kokoelman tietoja…',
+  'lumen.collectionMetadata.loadFailure': 'Kokoelman tietoja ei voitu ladata.',
+  'lumen.collectionMetadata.partialFailure':
+    'Kaikkia elokuvatietoja ei voitu ladata.',
+  'lumen.collectionMetadata.retry': 'Yritä uudelleen',
+  'lumen.collectionMetadata.noCredits': 'Tekijätietoja ei ole saatavilla.',
+  'lumen.collectionMetadata.noTags': 'Aihemerkintöjä ei ole saatavilla.',
+  'lumen.music.ratings': 'Arvosanat',
+  'lumen.music.ratingsFailed': 'Arvosanoja ei voitu ladata.',
+  'lumen.music.ratingUnavailable': '{source}: tilapäisesti poissa käytöstä',
+  'lumen.music.ratingScore': '{source}: {score}/{scale} ({votes} ääntä)',
+  'lumen.music.noRating': '{source}: arvosanaa ei ole saatavilla',
+  'lumen.music.editionCompare': 'Vertaile painoksia',
+  'lumen.music.editionRequested': 'Pyyntö lähetetty: {title}.',
+  'lumen.music.editionRequestFailed':
+    'Tämän painoksen pyyntöä ei voitu lähettää.',
+  'lumen.music.editionTrackCount': '{count} kappaletta',
+  'lumen.music.extraTracks': 'Lisäkappaleet: {tracks}',
+  'lumen.music.missingTracks': 'Puuttuvat kappaleet: {tracks}',
+  'lumen.music.requestEdition': 'Pyydä tätä painosta',
+  'lumen.music.editionMasteringNote':
+    'Masterointi voi vaihdella julkaisuittain, joten äänenlaatua ei voi päätellä pelkästä kappalelistasta.',
+  'lumen.music.edition.standard': 'Peruspainos',
+  'lumen.music.edition.deluxe': 'Deluxe-painos',
+  'lumen.music.edition.remaster': 'Remasteroitu painos',
+  'lumen.music.edition.expanded': 'Laajennettu painos',
+  'lumen.music.edition.anniversary': 'Juhlapainos',
+  'lumen.music.edition.other': 'Muu',
+  'lumen.music.health.button': 'Kirjaston kunto',
+  'lumen.music.health.title': 'Kirjaston kunto',
+  'lumen.music.health.loading': 'Tarkistetaan musiikkikirjastoa…',
+  'lumen.music.health.loadFailed': 'Albumin kuntotietoja ei voitu ladata.',
+  'lumen.music.health.retry': 'Yritä uudelleen',
+  'lumen.music.health.none': 'Tässä albumissa ei ole avoimia ongelmia.',
+  'lumen.music.health.severity': 'Vakavuus',
+  'lumen.music.health.status': 'Tila',
+  'lumen.music.health.fixable': 'Voidaan korjata automaattisesti',
+  'lumen.music.health.starting': 'Käynnistetään…',
+  'lumen.music.health.fixAll': 'Korjaa {count} ongelmaa Soulseekin avulla',
+  'lumen.music.health.started': 'Aloitettiin {count} ongelman korjaus.',
+  'lumen.music.health.failed': 'Kirjaston korjausta ei voitu käynnistää.',
+  'lumen.music.health.SuspectedTranscode': 'Epäilty uudelleenkoodaus',
+  'lumen.music.health.NonCanonicalVariant':
+    'Muunnelma poikkeaa ensisijaisesta versiosta',
+  'lumen.music.health.TrackNotInTaggedRelease':
+    'Kappale ei kuulu metatiedoissa merkittyyn julkaisuun',
+  'lumen.music.health.MissingTrackInRelease': 'Puuttuva kappale',
+  'lumen.music.health.CorruptedFile': 'Vioittunut tiedosto',
+  'lumen.music.health.MissingMetadata': 'Puuttuvat metatiedot',
+  'lumen.music.health.MultipleVariants': 'Useita muunnelmia',
+  'lumen.music.health.WrongDuration': 'Virheellinen kesto',
+  'lumen.music.health.fixOne': 'Korjaa yksi ongelma Soulseekilla',
+  'lumen.videoRating.critics': 'Rotten Tomatoesin kriitikot',
+  'lumen.videoRating.audience': 'Rotten Tomatoesin yleisö',
+  'lumen.videoRating.imdb': 'IMDb',
+  'lumen.videoRating.metacritic': 'Metacritic',
+  'lumen.videoRating.trakt': 'Trakt',
+  'lumen.videoRating.tmdb': 'TMDB',
+  'lumen.videoRating.criticsShort': 'K',
+  'lumen.videoRating.audienceShort': 'Y',
+  'lumen.videoRating.heading': 'Arvosanat',
+  'lumen.videoRating.showForTitle': 'Näytä arvosanat: {title}',
+  'lumen.videoRating.close': 'Sulje arvosanat',
+  'lumen.videoRating.loading': 'Ladataan arvosanoja…',
+  'lumen.videoRating.unavailable': 'Arvosanoja ei ole saatavilla',
+  'lumen.videoRating.loadFailed': 'Arvosanoja ei voitu ladata.',
+  'lumen.manageVideo.downloadClient': 'Latausohjelma: {name}',
+  'lumen.manageVideo.liveSeeds': 'Jakajia: {count}',
+  'lumen.admin.dest.aurral': 'Aurral-palvelut',
+  'lumen.collectors.unavailableSocial':
+    'Keräilijöiden poiminnat edellyttävät, että sosiaalinen federaatio on käytössä.',
+  'lumen.music.all': 'Kaikki',
+  'lumen.music.artists': 'Artistit',
+  'lumen.music.browseCatalog': 'Selaa katalogia',
+  'lumen.music.genres': 'Musiikkityylit',
+  'lumen.music.genresArtists': 'Artistit: {genre}',
+  'lumen.music.newReleases': 'Uudet julkaisut',
+  'lumen.music.noGenreMatches': 'Tästä musiikkityylistä ei löytynyt artisteja.',
+  'lumen.music.noRequests': 'Ei vielä musiikkipyyntöjä.',
+  'lumen.music.noResults': 'Kokeile toista artistia, albumia tai kappaletta.',
+  'lumen.music.noResultsTitle': 'Ei hakutuloksia',
+  'lumen.music.requestSong': 'Pyydä kappaletta',
+  'lumen.music.requestTrack': 'Pyydä kappaletta',
+  'lumen.music.requestingTrack': 'Lähetetään pyyntöä…',
+  'lumen.music.requestedSongToast': 'Pyyntö lähetetty: {title}',
+  'lumen.music.requestSongFailed': 'Kappaleen pyyntöä ei voitu lähettää.',
+  'lumen.music.requestStatus.searching': 'Haetaan',
+  'lumen.music.requestStatus.declined': 'Hylätty',
+  'lumen.music.requestStatus.failed': 'Epäonnistui',
+  'lumen.music.requestStatus.cancelled': 'Peruttu',
+  'lumen.music.searchPlaceholderAurral':
+    'Hae kappaleita, albumeita ja artisteja…',
+  'lumen.music.seeAllSongs': 'Näytä kaikki kappaleet',
+  'lumen.music.shortcuts': 'Musiikin pikavalinnat',
+  'lumen.music.singlesEps': 'Singlet ja EP:t',
+  'lumen.music.songs': 'Kappaleet',
+  'lumen.music.subtitleAurral':
+    'Pyydä albumia, niin Aurral lisää sen musiikkikirjastoosi.',
+  'lumen.music.topResult': 'Paras hakutulos',
+  'lumen.music.topSongs': 'Suosituimmat kappaleet',
+  'lumen.music.trendingArtists': 'Nousussa olevat artistit',
+  'lumen.music.trendingSongs': 'Nousussa olevat kappaleet',
+  'lumen.music.type.album': 'Albumi',
+  'lumen.music.type.artist': 'Artisti',
+  'lumen.music.type.song': 'Kappale',
+  'lumen.music.viewAll': 'Näytä kaikki',
+  'lumen.music.yourRequests': 'Omat musiikkipyynnöt',
+  'lumen.requests.openInAurral': 'Avaa Aurralissa',
+  'lumen.requests.openTrackRequests': 'Avaa kappalepyynnöt',
+  'lumen.shell.searchMusic': 'Hae albumeita ja artisteja…',
+  'lumen.songIdentify.unavailable':
+    'Kappaleiden tunnistus edellyttää, että ylläpitäjä yhdistää slskdN:n.',
+  'lumen.songIdentify.unavailableAurral':
+    'Kappaleiden tunnistus ei ole käytettävissä ennen kuin ylläpitäjä ottaa kappalepyynnöt käyttöön Aurralissa.',
+  'lumen.trackRequests.unavailable':
+    'Kappalepyynnöt eivät ole käytettävissä ennen kuin ylläpitäjä yhdistää Aurralin tai slskdN:n.',
+  'lumen.trackRequests.unavailableAurral':
+    'Kappalepyynnöt eivät ole käytettävissä ennen kuin ylläpitäjä ottaa ne käyttöön Aurralissa.',
+  'lumen.podcasts.allCategories': 'Kaikki',
+  'lumen.podcasts.becauseGenre': 'Lisää podcasteja kategoriassa {genre}',
+  'lumen.podcasts.categories': 'Kategoriat',
+  'lumen.podcasts.downloadingNow': 'Ladataan',
+  'lumen.podcasts.downloads': 'Lataukset',
+  'lumen.podcasts.followFailed': 'Podcastin seuraaminen ei onnistunut.',
+  'lumen.podcasts.followHelpPreview':
+    'Kun alat seurata podcastia, se lisätään omiin podcasteihisi. Kolme uusinta jaksoa ladataan heti ja uudet jaksot sitä mukaa, kun ne julkaistaan. Voit myös ladata vain haluamasi jaksot.',
+  'lumen.podcasts.followTitle': 'Alatko seurata podcastia {title}?',
+  'lumen.podcasts.followedToast': 'Seuraat nyt podcastia {title}',
+  'lumen.podcasts.inYourPodcasts': 'Omissa podcasteissasi',
+  'lumen.podcasts.newEpisodes': 'Uudet jaksot',
+  'lumen.podcasts.notSetUp': 'Podcasteja ei ole vielä otettu käyttöön',
+  'lumen.podcasts.notSetUpHelp':
+    'Podcastit tarvitsevat podcast-kirjaston Audiobookshelfissä.',
+  'lumen.podcasts.searchPlaceholder2':
+    'Hae podcasteja nimen tai aiheen perusteella…',
+  'lumen.podcasts.sections': 'Podcast-osiot',
+  'lumen.podcasts.subscribeBody':
+    'Kolme uusinta jaksoa ladataan nyt, ja uudet jaksot ladataan sitä mukaa, kun ne julkaistaan. Voit valita vanhempia jaksoja myöhemmin.',
+  'lumen.podcasts.title': 'Podcastit',
+  'lumen.podcasts.topInGenre': 'Suosituimmat kategoriassa {genre}',
+  'lumen.podcasts.topPodcasts': 'Suosituimmat podcastit',
+  'lumen.podcasts.unavailable': 'Podcasteja ei voitu ladata',
+  'lumen.podcasts.waiting': 'Odottaa',
+  'lumen.podcasts.welcomeBody':
+    'Kun seuraat podcastia, sen uudet jaksot latautuvat automaattisesti. Käytä yllä olevaa hakua tai tutustu alla oleviin suosikkilistoihin.',
+  'lumen.podcasts.welcomeTitle': 'Löydä kuunneltavaa',
+  'lumen.podcasts.yourShows': 'Omat podcastit',
+  'lumen.music.discover': 'Tutustu',
+  'lumen.music.activity': 'Toiminta',
+  'lumen.podcasts.openAbs': 'Avaa Audiobookshelf',
+  'lumen.podcasts.inLibrary': 'Omissa podcasteissa',
+  'lumen.podcasts.episodeCount': '{count} jaksoa',
+  'lumen.podcasts.followingShort': 'Seuratut',
+  'lumen.podcasts.downloadedShort': '{count} ladattu',
+  'lumen.podcasts.keepTyping':
+    'Jatka kirjoittamista, niin voit hakea podcasteja.',
+  'lumen.podcasts.tryAnother': 'Kokeile toista nimeä tai aihetta.',
+  'lumen.podcasts.moreShows': 'Lisää podcasteja',
+  'lumen.podcasts.shows': 'Podcastit',
+  'lumen.podcasts.openShow': 'Avaa podcast',
+  'lumen.podcasts.openShowInAbs': 'Avaa {title} Audiobookshelfissä',
+  'lumen.podcasts.empty': 'Ei vielä podcasteja',
+  'lumen.podcasts.emptyHelp2':
+    'Etsi podcast Tutustu-välilehdeltä tai käytä hakua. Seurattujen podcastien uudet jaksot latautuvat automaattisesti.',
+  'lumen.podcasts.filterShows': 'Suodata omia podcasteja',
+  'lumen.podcasts.sortAdded': 'Äskettäin lisätyt',
+  'lumen.podcasts.sortTitle': 'Nimi',
+  'lumen.podcasts.noShowMatch':
+    'Yksikään omista podcasteistasi ei vastaa suodatusta.',
+  'lumen.podcasts.nothingDownloading': 'Ei käynnissä olevia latauksia',
+  'lumen.podcasts.nothingDownloadingHelp':
+    'Itse lataamasi jaksot ja seuraamiesi podcastien uudet jaksot näkyvät täällä latauksen ajan.',
+  'lumen.podcasts.downloadingCount': 'Latauksessa: {count}',
+  'lumen.podcasts.played': 'Kuunneltu',
+  'lumen.podcasts.moreFailed': 'Lisää jaksoja ei voitu ladata.',
+  'lumen.podcasts.alreadyHaveAll': 'Sinulla on jo kaikki jaksot',
+  'lumen.podcasts.queued': 'Ladataan {count} jaksoa',
+  'lumen.podcasts.getAllFailed': 'Jaksoja ei voitu ladata.',
+  'lumen.podcasts.notInFeed': 'Jakso ei ole enää syötteessä',
+  'lumen.podcasts.alreadyHave': 'Sinulla on jo tämä jakso',
+  'lumen.podcasts.queuedOne': 'Ladataan 1 jakso',
+  'lumen.podcasts.getFailed': 'Jaksoa ei voitu ladata.',
+  'lumen.podcasts.removePlayedOn':
+    'Kuunneltu jakso poistetaan, kun 4 uudempaa jaksoa on ladattu, ellei joku vielä kuuntele sitä',
+  'lumen.podcasts.removePlayedOff': 'Kuunnellut jaksot säilytetään',
+  'lumen.podcasts.autoFailed': 'Asetusta ei voitu muuttaa.',
+  'lumen.podcasts.removedShowToast': 'Poistettu: {title}',
+  'lumen.podcasts.unfollowedToast': 'Seuranta lopetettu: {title}',
+  'lumen.podcasts.removedFromShowsToast': 'Poistettu: {title}',
+  'lumen.podcasts.removeFailed': 'Podcastia ei voitu poistaa.',
+  'lumen.podcasts.back': 'Takaisin podcasteihin',
+  'lumen.podcasts.oneDownloaded': '1 jakso ladattu',
+  'lumen.podcasts.downloadedCount': '{count} jaksoa ladattu',
+  'lumen.podcasts.listen': 'Kuuntele Audiobookshelfissä',
+  'lumen.podcasts.following': 'Seurataan',
+  'lumen.podcasts.removeFromShows': 'Poista omista podcasteista',
+  'lumen.podcasts.followHelpOn':
+    'Uudet jaksot latautuvat automaattisesti sitä mukaa kuin ne ilmestyvät. Lopeta seuranta napauttamalla Seurataan-painiketta.',
+  'lumen.podcasts.followHelpOff':
+    'Seuraa podcastia, niin uudet jaksot latautuvat sitä mukaa kuin ne ilmestyvät.',
+  'lumen.podcasts.removePlayed': 'Poista kuunnellut jaksot',
+  'lumen.podcasts.removePlayedHelp':
+    'Loppuun kuunneltu jakso poistetaan, kun 4 uudempaa jaksoa on ladattu. Jakso säilytetään, jos kukaan ei ole kuunnellut sitä loppuun tai jos jollakulla on sen kuuntelu vielä kesken.',
+  'lumen.podcasts.episodes': 'Jaksot',
+  'lumen.podcasts.noEpisodes':
+    'Yhtään jaksoa ei ole vielä ladattu. Valitse alta ladattavat jaksot.',
+  'lumen.podcasts.moreEpisodes': 'Lisää ladattavia jaksoja',
+  'lumen.podcasts.getLatest': 'Lataa {count} uusinta',
+  'lumen.podcasts.getAll': 'Lataa kaikki {count}',
+  'lumen.podcasts.removePlayedTitle':
+    'Poistetaanko podcastin {title} kuunnellut jaksot?',
+  'lumen.podcasts.removePlayedBody':
+    'Loppuun kuunneltu jakso poistetaan Audiobookshelfistä, kun 4 uudempaa jaksoa on ladattu, ellei jollakulla toisella ole sen kuuntelu vielä kesken. Poistetut jaksot voi ladata uudelleen alla olevasta luettelosta.',
+  'lumen.podcasts.turnOn': 'Ota käyttöön',
+  'lumen.podcasts.getAllTitle': 'Ladataanko kaikki {count} jaksoa?',
+  'lumen.podcasts.getAllBody':
+    'Kaikki podcastin {title} puuttuvat jaksot ladataan Audiobookshelfiin uusimmasta vanhimpaan. Jos jaksoja on paljon, lataaminen voi kestää kauan ja viedä paljon tilaa.',
+  'lumen.podcasts.getAllConfirm': 'Lataa kaikki',
+  'lumen.podcasts.unfollowTitle': 'Lopetetaanko podcastin {title} seuranta?',
+  'lumen.podcasts.unfollowLastBody':
+    'Kukaan muu ei seuraa tätä podcastia, joten se ja sen ladatut jaksot poistetaan Audiobookshelfistä kaikilta.',
+  'lumen.podcasts.unfollowSharedBody':
+    'Podcast poistuu omista podcasteistasi. Muut seuraavat sitä edelleen, joten se säilyy Audiobookshelfissä.',
+  'lumen.podcasts.unfollowRemove': 'Lopeta seuranta ja poista',
+  'lumen.podcasts.removeFromShowsTitle':
+    'Poistetaanko {title} omista podcasteistasi?',
+  'lumen.podcasts.removeLastBody':
+    'Podcast ei ole kenenkään muun podcasteissa, joten se ja sen ladatut jaksot poistetaan Audiobookshelfistä kaikilta.',
+  'lumen.podcasts.removeSharedBody':
+    'Podcast on edelleen muiden podcasteissa, joten se säilyy Audiobookshelfissä.',
+  'lumen.podcasts.removeConfirm': 'Poista',
+  'lumen.podcasts.noFeed': 'Podcastin linkki puuttuu.',
+  'lumen.podcasts.notInLibraryAskAdmin':
+    'Tätä podcastia ei vielä ole podcasteissasi. Podcasteja hallinnoiva käyttäjä voi aloittaa sen seuraamisen puolestasi.',
+  'lumen.podcasts.feedFailed': 'Podcastia ei voitu ladata.',
+  'lumen.podcasts.addedNoDownloads':
+    '{title} lisättiin, mutta jaksojen latausta ei voitu aloittaa. Yritä uudelleen podcastin sivulta.',
+  'lumen.podcasts.followedNoDownloads':
+    'Podcastin {title} seuranta alkoi, mutta ensimmäisten jaksojen latausta ei voitu aloittaa. Valitse ne luettelosta.',
+  'lumen.podcasts.notInYourPodcasts': 'Ei omissa podcasteissasi',
+  'lumen.podcasts.cannotSubscribe': 'Pyydä ylläpitäjää lisäämään tämä podcast',
+  'lumen.podcasts.getAllEpisodes': 'Lataa kaikki jaksot',
+  'lumen.podcasts.latestEpisodes': 'Uusimmat jaksot',
+  'lumen.podcasts.getAllPreviewBody':
+    'Podcast lisätään ja kaikki jaksot ladataan Audiobookshelfiin. Uudet jaksot ladataan vain, jos seuraat podcastia. Jos jaksoja on paljon, lataus voi kestää pitkään ja viedä paljon tilaa.',
+  'lumen.music.player.shelf': 'Shelf-sovellus',
+  'lumen.music.playOpensIn': 'Toisto avautuu sovelluksessa: {app}',
+  'lumen.music.player.aurralHelp':
+    'Avaa kappaleen tai albumin Aurralissa. Toistopainike käyttää aina samaa Aurral-välilehteä, joten musiikki soi, kun jatkat selaamista.',
+  'lumen.music.player.aurralMissing':
+    'Aurralin verkko-osoitetta ei ole vielä määritetty SeerrNG:ssä.',
+  'lumen.music.player.plexHelp':
+    'Hakee kappaleen tai albumin Plexistä aina samalla välilehdellä.',
+  'lumen.music.player.shelfHelp':
+    'Shelfin puhelinsovellus. Tulossa, kun sovellus osaa avata linkkejä.',
+  'lumen.music.whenYouPressPlay': 'Kun painat toistopainiketta',
+  'lumen.music.playHandoff':
+    'Lumen avaa kirjastossasi olevat kappaleet musiikkisovelluksessasi. Valinta tallennetaan tilillesi.',
+  'lumen.music.musicApp': 'Musiikkisovellus',
+  'lumen.music.comingSoon': 'Tulossa',
+  'lumen.music.previews': '30 sekunnin näytteet',
+  'lumen.music.previewsHelp':
+    'Kuuntele näytteitä kappaleista ennen kuin lisäät ne kirjastoosi.',
+  'lumen.music.pausePreview': 'Keskeytä näytteen toisto: {title}',
+  'lumen.music.playPreview': 'Kuuntele näyte: {title}',
+  'lumen.music.noPreview': 'Tästä kappaleesta ei ole näytettä',
+  'lumen.music.preview30': '30 sekunnin näyte',
+  'lumen.music.previewPlayer': 'Näytesoitin',
+  'lumen.music.previewWord': 'Näyte',
+  'lumen.music.previewProgress': 'Näytteen toistokohta',
+  'lumen.music.closePreview': 'Sulje näyte',
+  'lumen.music.playIn': 'Toista {title} sovelluksessa {app}',
+  'lumen.music.play': 'Toista',
+  'lumen.common.done': 'Valmis',
+  'lumen.music.downloaded': 'Ladattu',
+  'lumen.music.queued': 'Jonossa',
+  'lumen.music.yourRequest': 'Pyydetty',
+  'lumen.music.sort.artist': 'Artisti',
+  'lumen.music.sort.album': 'Albumi',
+  'lumen.music.sort.released': 'Julkaisupäivä',
+  'lumen.music.sort.plays': 'Eniten soitetut',
+  'lumen.music.sortBy': 'Lajittele',
+  'lumen.music.libraryFilter': 'Suodata',
+  'lumen.music.libraryFilterAlbums': 'Albumi, artisti tai kappale',
+  'lumen.music.libraryFilterArtists': 'Artistin nimi',
+  'lumen.music.albumTotal': '{count} albumia',
+  'lumen.music.artistTotal': '{count} artistia',
+  'lumen.music.openInAurral': 'Avaa Aurralissa',
+  'lumen.music.libraryUnavailable': 'Kirjastoasi ei voitu ladata',
+  'lumen.music.libraryNoMatch':
+    'Kirjastostasi ei löytynyt mitään suodattimella ”{filter}”.',
+  'lumen.music.libraryEmpty': 'Kirjastossasi ei ole vielä mitään.',
+  'lumen.music.activityUnavailable': 'Lataustietoja ei voitu ladata',
+  'lumen.music.downloadingNow': 'Latautuu parhaillaan',
+  'lumen.music.nothingDownloading': 'Latauksia ei ole käynnissä.',
+  'lumen.music.upNext': 'Seuraavaksi ({count})',
+  'lumen.music.queueEmpty': 'Jonossa ei ole mitään.',
+  'lumen.music.moreQueued': 'Näiden jälkeen jonossa on vielä {count}.',
+  'lumen.music.failedDownloads': 'Epäonnistuneet lataukset ({count})',
+  'lumen.music.recentlyDownloaded': 'Äskettäin ladatut',
+  'lumen.music.showAllCount': 'Näytä kaikki {count}',
+  'lumen.music.nothingYet': 'Ei vielä mitään.',
+  'lumen.music.playlist': 'Soittolista',
+  'lumen.music.ownedOfTotal': 'Kirjastossasi on {owned}/{total} kappaletta',
+  'lumen.music.songsOwned': 'Kappaleet kirjastossa',
+  'lumen.music.libraryMoreFailed': 'Lisää sisältöä ei voitu ladata.',
+  'lumen.music.getAlbumNamed': 'Hanki {title}',
+  'lumen.music.get': 'Hanki',
+  'lumen.music.searchResults': 'Hakutulokset',
+  'lumen.music.keepTyping': 'Jatka kirjoittamista, niin haku alkaa…',
+  'lumen.music.noResultsFor': 'Haulla ”{query}” ei löytynyt tuloksia',
+  'lumen.music.noResultsHelp':
+    'Tarkista oikeinkirjoitus tai hae pelkällä artistin tai kappaleen nimellä.',
+  'lumen.music.recentSearches': 'Viimeisimmät haut',
+  'lumen.music.showingResultsFor': 'Hakutulokset haulle ”{query}”',
+  'lumen.music.searchDegraded':
+    'Artisti- ja albumihaku toimii tällä hetkellä rajoitetusti, joten osa tuloksista voi puuttua.',
+  'lumen.music.openPlaylist': 'Avaa soittolista',
+  'lumen.music.importThisPlaylist': 'Tuo soittolista',
+  'lumen.music.fromYourLink': 'Linkistäsi',
+  'lumen.music.type.playlist': 'Soittolista',
+  'lumen.music.moreSongs': 'Lisää kappaleita',
+  'lumen.music.inYourLibrary': 'Kirjastossasi',
+  'lumen.music.sections': 'Musiikkiosiot',
+  'lumen.music.library': 'Kirjasto',
+  'lumen.music.downloadingCount': '{count} latautuu',
+  'lumen.music.clearRecent': 'Tyhjennä',
+  'lumen.music.yourGenres': 'Musiikkityylisi',
+  'lumen.music.madeForYou': 'Sinulle Aurralissa',
+  'lumen.music.madeForYouHelp':
+    'Miksauksesi, Discover Weekly ja Release Radar löytyvät Aurralista ja lataavat kappaleensa itse.',
+  'lumen.music.getMissingSongs': 'Hanki {count} puuttuvaa kappaletta',
+  'lumen.music.getSingle': 'Hanki single',
+  'lumen.music.getEp': 'Hanki EP',
+  'lumen.music.getAlbum': 'Hanki albumi',
+  'lumen.music.trackAlreadyOwned': 'Kirjastossasi on jo {title}.',
+  'lumen.music.trackRequested': 'Pyyntö lähetetty: {title}.',
+  'lumen.music.requestTrackFailed': 'Kappaleen pyytäminen epäonnistui.',
+  'lumen.music.songCount': '{count} kappaletta',
+  'lumen.music.songIsOnAlbum': 'Tämä kappale on albumilla {album}',
+  'lumen.music.anotherEditionOf': 'Albumin {album} toinen painos',
+  'lumen.music.coveredPromptTitle':
+    'Saat samat kappaleet jo albumilta {album}. Haluatko silti hankkia tämän julkaisun?',
+  'lumen.music.coveredPromptBody':
+    'Jos hankit tämän julkaisun, samat kappaleet ladataan uudelleen.',
+  'lumen.music.getAnyway': 'Hanki silti',
+  'lumen.music.playAlbum': 'Toista albumi',
+  'lumen.music.partlyOwned': 'Osittain kirjastossa',
+  'lumen.music.moreByArtist': 'Lisää artistilta {name}',
+  'lumen.music.more': 'Lisää',
+  'lumen.music.getting': 'Hankitaan…',
+  'lumen.music.getSong': 'Hanki kappale',
+  'lumen.music.partOwned': '{owned}/{total} kappaletta',
+  'lumen.music.getSongOnlyHelp':
+    'Lataa tämän kappaleen. Painikkeen tilalle tulee Toista, kun lataus on valmis.',
+  'lumen.music.seeAlbumsAndSongs': 'Katso albumit ja kappaleet',
+  'lumen.music.retryToast': 'Lähetetään uusi pyyntö: {title}',
+  'lumen.music.retryFailed':
+    'Pyynnön lähettäminen uudelleen epäonnistui. Yritä myöhemmin.',
+  'lumen.common.tryAgain': 'Yritä uudelleen',
+  'lumen.common.cancel': 'Peruuta',
+  'lumen.music.readMore': 'Lue lisää',
+  'lumen.music.unfollow': 'Lopeta seuraaminen',
+  'lumen.music.follow': 'Seuraa',
+  'lumen.music.fromPlaylist': 'Soittolistalta {name}',
+  'lumen.music.fromAMix': 'Miksauksesta',
+  'lumen.music.playlistRequested': 'Hankitaan {count} kappaletta',
+  'lumen.music.playlistRequestFailed': 'Kappaleiden pyytäminen epäonnistui.',
+  'lumen.music.playlistUnavailable': 'Soittolistaa ei voitu ladata',
+  'lumen.music.getAllSongs': 'Hanki kaikki {count} kappaletta',
+  'lumen.music.getMissingSong': 'Hanki puuttuva kappale',
+  'lumen.music.playInAurral': 'Toista Aurralissa',
+  'lumen.music.playlistFilter': 'Näytä kappaleet',
+  'lumen.music.notInLibrary': 'Ei kirjastossa',
+  'lumen.music.onTheWay': 'Tulossa',
+  'lumen.music.showMoreSongs': 'Näytä {count} lisää',
+  'lumen.music.getPlaylistTitleOne': 'Hankitaanko 1 kappale?',
+  'lumen.music.getPlaylistTitle': 'Ladataanko {count} kappaletta?',
+  'lumen.music.getPlaylistSongsBody':
+    'Aurral lataa kappaleet yksi kerrallaan. Voit seurata latauksia Tapahtumat-näkymässä.',
+  'lumen.music.getThem': 'Lataa kappaleet',
+  'lumen.music.recommended': 'Suositeltu sinulle',
+  'lumen.music.because': 'Koska kirjastossasi on musiikkia artistilta {artist}',
+  'lumen.music.becauseYouListen': 'Koska kuuntelet artistia {artist}',
+  'lumen.music.playlistsToExplore': 'Tutustu soittolistoihin',
+  'lumen.music.playlistGenre': 'Soittolistan genre',
+  'lumen.music.since': 'Vuodesta {year} alkaen',
+  'lumen.music.releaseCount': '{count} julkaisua',
+  'lumen.music.ownedAlbumsPartly':
+    'Kirjastossasi on {owned}/{total} albumia, joista {partly} osittain',
+  'lumen.music.getMissingReleases': 'Hanki {count} puuttuvaa julkaisua',
+  'lumen.music.getAllReleasesTitle':
+    'Hankitaanko kaikki artistin {name} julkaisut?',
+  'lumen.music.getAllPlanBody':
+    'Artistilta {name} pyydetään seuraavat julkaisut: {releases}.',
+  'lumen.music.aurralOneAfterAnother': 'Aurral lataa ne yksi kerrallaan.',
+  'lumen.music.oneAlbum': '1 albumi',
+  'lumen.music.albumCount': '{count} albumia',
+  'lumen.music.oneSingleOrEp': '1 single tai EP',
+  'lumen.music.singlesEpsCount': '{count} singleä ja EP:tä',
+  'lumen.music.albumsAndSmaller': '{albums} ja {smaller}',
+  'lumen.music.followingToast':
+    'Seuraat nyt artistia {name}: uudet julkaisut ladataan automaattisesti',
+  'lumen.music.followingHelp':
+    'Artistin {name} uudet albumit ja singlet ladataan automaattisesti. Lopeta seuranta napauttamalla Seuratut-painiketta.',
+  'lumen.music.followHelp2':
+    'Seuraa artistia, niin uudet albumit ja singlet ladataan automaattisesti heti, kun ne ilmestyvät.',
+  'lumen.music.ownedAlbums': 'Kirjastossasi on {owned}/{total} albumia',
+  'lumen.music.followingLabel': 'Seuratut',
+  'lumen.music.onAlbumAndMoreReason':
+    'Julkaisulla {title} ja {count} muulla julkaisulla',
+  'lumen.music.onAlbumReason': 'Julkaisulla {title}',
+  'lumen.music.editionOfReason': 'Julkaisun {title} toinen versio',
+  'lumen.music.promoReason': 'Promojulkaisu',
+  'lumen.music.openRelease': 'Avaa {title}',
+  'lumen.music.otherReleases': 'Livejulkaisut, kokoelmat ja muut',
+  'lumen.music.showOtherReleases': 'Näytä {count} muuta versiota ja singleä',
+  'lumen.music.hideOtherReleases': 'Piilota muut versiot ja singlet',
+  'lumen.music.otherEditionsTitle': 'Muut versiot ja singlet',
+  'lumen.music.hiddenEditions': 'Muut versiot',
+  'lumen.music.hiddenCovered': 'Kappaleet, jotka ovat jo albumeilla',
+  'lumen.music.hiddenUnofficial': 'Promojulkaisut ja epäviralliset julkaisut',
+  'lumen.music.failedNoGoodMatch':
+    'Sopivaa osumaa ei löytynyt lähteistä: {sources}',
+  'lumen.music.failedNotFound': 'Ei löytynyt lähteistä: {sources}',
+  'lumen.music.getAllFailed': 'Julkaisupyyntöä ei voitu lähettää.',
+  'lumen.music.requestedSongs': 'Hankitaan {count} kappaletta',
+  'lumen.music.requestedReleases': 'Hankitaan {count} julkaisua',
+  'lumen.music.someRequestsFailed':
+    'Pyyntö epäonnistui {count} kohteen osalta.',
+  'lumen.music.getAllPlanFailed':
+    'Hankittavia julkaisuja ei voitu selvittää. Yritä uudelleen.',
+  'lumen.music.getAllPlanning':
+    'Selvitetään, millä julkaisuilla on kappaleita, joita sinulla ei vielä ole…',
+  'lumen.music.skippedCoveredOrUnofficial':
+    'Ohitettu {count} julkaisua: kappaleet sisältyvät jo muihin julkaisuihin tai julkaisu on epävirallinen.',
+  'lumen.music.getAllNothingNew':
+    'Ei uutta pyydettävää: saat jo kaikki kappaleet.',
+  'lumen.music.oneExtraSong': '1 lisäkappale',
+  'lumen.music.extraSongsCount': '{count} lisäkappaletta',
+  'lumen.music.listOfThree': '{first}, {second} ja {third}',
+  'lumen.music.unfollowedToast': 'Artistin {name} seuraaminen lopetettu',
+  'lumen.music.followFailed': 'Seurantaa ei voitu muuttaa.',
+  'lumen.music.getSinglesEps': 'Hanki {count} singleä ja EP:tä',
+  'lumen.music.getMoreSongs': 'Hanki {count} kappaletta lisää',
+  'lumen.music.artistUnavailable': 'Artistin tietoja ei voitu ladata',
+  'lumen.music.unknownArtist': 'Tuntematon artisti',
+  'lumen.music.allAlbumsOwned': 'Kaikki albumit ovat kirjastossasi',
+  'lumen.music.requestingProgress': 'Lähetetään pyyntöjä: {done}/{total}',
+  'lumen.music.everythingHad':
+    'Artistin {name} kaikki musiikki on kirjastossasi tai tulossa sinne.',
+  'lumen.music.artistIncomplete':
+    'Katalogista ei ole vielä saatu tämän artistin tietoja',
+  'lumen.music.artistIncompleteHelp':
+    'Albumit ja kappaleet tulevat yleensä näkyviin minuutin kuluessa.',
+  'lumen.music.seeAllCount': 'Näytä kaikki ({count})',
+  'lumen.music.unfollowTitle': 'Lopetetaanko artistin {name} seuraaminen?',
+  'lumen.music.unfollowBody':
+    'Uusia julkaisuja ei enää ladata. Nykyinen musiikkisi säilyy kirjastossasi.',
+  'lumen.music.getSongsTitle':
+    'Hankitaanko lisää kappaleita artistilta {name}?',
+  'lumen.music.getSinglesTitle': 'Hankitaanko artistin {name} singlet ja EP:t?',
+  'lumen.music.fansAlsoLike': 'Fanien muita suosikkeja',
+  'lumen.common.loading': 'Ladataan…',
+  'lumen.quickRequest.cancel': 'Peruuta',
+  'lumen.request.couldNotRequestTitle': 'Pyyntöä ei voitu lähettää: {title}.',
+  'lumen.request.failed': 'Pyyntö epäonnistui',
+  'lumen.collectors.offTitle':
+    'Keräilijöiden valinnat eivät ole täällä käytössä',
+  'lumen.collectors.backToMusic': 'Takaisin musiikkiin',
+  'lumen.playlist.subtitle':
+    'Liitä soittolistan linkki, niin näet, mitkä kappaleet sinulla jo on, ja voit hankkia loput. Deezer-linkit avautuvat heti, mutta Spotify-yhteys on ensin määritettävä kerran.',
+  'lumen.playlist.connectFirst':
+    'Yhdistä ensin Spotify yllä olevalla painikkeella ja yritä sitten uudelleen.',
+  'lumen.playlist.linkPlaceholder':
+    'https://www.deezer.com/playlist/… tai Spotify / YouTube',
+  'lumen.servarr.keepAvailabilityInSync': 'Synkronoi saatavuustiedot',
+  'lumen.servarr.musicAndTracks': 'Musiikki ja kappaleet',
+  'lumen.nav.podcasts': 'Podcastit',
+  'lumen.shell.searchPodcasts': 'Hae podcasteja…',
+  'lumen.shell.searchSongs': 'Hae kappaleita, albumeita ja artisteja…',
+  'lumen.admin.home.general': 'Yleiset',
+  'lumen.admin.home.requestsDiscovery': 'Pyynnöt ja sisältöjen selaus',
+  'lumen.admin.home.mediaServersReaders': 'Mediapalvelimet ja lukusovellukset',
+  'lumen.admin.home.indexersDownloads': 'Indeksointipalvelut ja lataukset',
+  'lumen.admin.home.booksAudiobooksComics': 'Kirjat, äänikirjat ja sarjakuvat',
+  'lumen.admin.home.softwareGames': 'Ohjelmistot ja pelit',
+  'lumen.admin.home.system': 'Järjestelmä',
+  'lumen.tv.monitorFutureSeasons': 'Hanki uudet kaudet automaattisesti',
+  'lumen.tv.monitorFutureSeasonsHelp':
+    'Ota tulevat kaudet seurantaan Sonarrissa tämän pyynnön jälkeen.',
+  'lumen.bookDetail.quotaLoading': 'Tarkistetaan kirjapyyntöjen kiintiötä…',
+  'lumen.bookDetail.quotaReached': 'Kirjapyyntökiintiösi on täynnä.',
+  'lumen.bookDetail.quotaRemaining':
+    'Kirjapyyntöjä jäljellä: {remaining}/{limit}.',
+  'lumen.bookDetail.quotaPeriod': 'Kiintiöjakson pituus päivinä: {days}.',
+  'lumen.bookDetail.quotaLoadFailure':
+    'Kirjapyyntökiintiötä ei voitu tarkistaa. Yritä uudelleen ennen pyynnön lähettämistä.',
+  'lumen.bookDetail.recheckQuota': 'Tarkista kiintiö uudelleen',
+  'lumen.bulkBooks.requestBibliography': 'Pyydä koko tuotanto',
+  'lumen.bookDetail.viewRequestFormat': 'Näytä pyyntö ({format})',
+  'lumen.manageBook.title': 'Hallitse kirjaa',
+  'lumen.manageBook.requests': 'Pyynnöt',
+  'lumen.manageBook.bothFormats': 'E-kirja ja äänikirja',
+  'lumen.manageBook.unknownRequester': 'Tuntematon pyytäjä',
+  'lumen.manageBook.viewRequest': 'Näytä pyyntö',
+  'lumen.manageBook.noRequests': 'Ei aktiivisia pyyntöjä.',
+  'lumen.manageBook.downloads': 'Lataukset',
+  'lumen.manageBook.downloading': 'Ladataan',
+  'lumen.manageBook.noDownloads': 'Ei aktiivisia latauksia.',
+  'lumen.manageBook.openEbookService': 'Avaa e-kirja Bookshelfissa',
+  'lumen.manageBook.openAudiobookService': 'Avaa äänikirja Bookshelfissa',
+  'lumen.manageBook.services': 'Palvelut',
+  'lumen.manageBook.library': 'Vahvistettu kirjasto',
+  'lumen.manageBook.libraryPlan': 'vahvistettu kirjastosuunnitelma',
+  'lumen.manageBook.libraryFailed': 'Kirjan kappaleita ei voitu vahvistaa',
+  'lumen.manageBook.retry': 'Tarkista uudelleen',
+  'lumen.manageBook.remove': 'Poista kirjastosta',
+  'lumen.manageBook.confirmRemove': 'Poistetaanko kirjan kappaleet?',
+  'lumen.manageBook.confirmRemoveBody':
+    'Vahvistetut kirjan kappaleet ja niiden tiedostot poistetaan pysyvästi. Poistoa ei voi perua.',
+  'lumen.manageBook.keep': 'Säilytä kappaleet',
+  'lumen.manageBook.removed': 'Vahvistetut kirjan kappaleet poistettiin.',
+  'lumen.manageBook.removeFailed':
+    'Vahvistettuja kirjan kappaleita ei voitu poistaa. Päivitä suunnitelma ja yritä uudelleen.',
+  'lumen.manageBook.noCopies':
+    'Palveluista ei löytynyt vahvistettuja kappaleita.',
+  'lumen.manageBook.checking': 'Tarkistetaan määritettyjä kirjapalveluja…',
+  'lumen.manageBook.close': 'Sulje',
+  'lumen.manageMedia.type.book': 'Kirja',
+  'lumen.manageMedia.type.music': 'Musiikki',
+  'lumen.manageMedia.type.comic': 'Sarjakuva',
+  'lumen.manageMedia.type.magazine': 'Aikakauslehti',
+  'lumen.manageMedia.title.book': 'Hallitse kirjaa',
+  'lumen.manageMedia.title.music': 'Hallitse musiikkia',
+  'lumen.manageMedia.title.comic': 'Hallitse sarjakuvaa',
+  'lumen.manageMedia.title.magazine': 'Hallitse aikakauslehteä',
+  'lumen.manageMedia.openService': 'Avaa määritetty palvelu',
+  'lumen.manageMedia.libraryPlan': 'vahvistettu kirjastosuunnitelma',
+  'lumen.manageMedia.libraryFailed': 'Mediakopioita ei voitu vahvistaa',
+  'lumen.manageMedia.remove': 'Poista kirjastosta',
+  'lumen.manageMedia.confirmRemove':
+    'Poistetaanko vahvistetut kopiot ({media})?',
+  'lumen.manageMedia.confirmRemoveBody':
+    'Tämä poistaa vahvistetut kopiot ({media}) ja niiden tiedostot pysyvästi. Poistoa ei voi kumota.',
+  'lumen.manageMedia.keep': 'Säilytä kopiot',
+  'lumen.manageMedia.removed': 'Vahvistetut kopiot ({media}) poistettiin.',
+  'lumen.manageMedia.removeFailed':
+    'Vahvistettuja kopioita ({media}) ei voitu poistaa. Päivitä suunnitelma ja yritä uudelleen.',
+  'lumen.manageMedia.noCopies':
+    'Palveluista ei löytynyt vahvistettuja kopioita.',
+  'lumen.manageMedia.checking': 'Tarkistetaan määritettyjä mediapalveluja…',
+  'lumen.manageMedia.close': 'Sulje',
+  'lumen.manageMedia.deleteRequest': 'Poista pyyntö',
+  'lumen.manageMedia.deleteRequestTitle': 'Poistetaanko pyyntömerkintä?',
+  'lumen.manageMedia.deleteRequestBody':
+    'Tämä peruuttaa käynnissä olevat toimet mahdollisuuksien mukaan ja poistaa pyyntömerkinnän ja sen historian pysyvästi.',
+  'lumen.manageMedia.keepRequest': 'Säilytä pyyntö',
+  'lumen.manageMedia.requestDeleted': 'Pyyntömerkintä poistettiin.',
+  'lumen.manageMedia.requestDeleteFailed':
+    'Tätä pyyntömerkintää ei voitu poistaa.',
+  'lumen.bookRecommendations.seriesPart': '{series} #{position}',
+  'lumen.setup.step.defaults': 'Uusien käyttäjien oletusasetukset',
+  'lumen.setup.libraryCount': '{count} kirjastoa',
+  'lumen.mediaServerSavedItem.addButton': 'Lisää listalle: {server} – {list}',
+  'lumen.mediaServerSavedItem.addLabel':
+    'Lisää {title} listalle: {server} – {list}',
+  'lumen.mediaServerSavedItem.added': 'Lisätty listalle: {server} – {list}',
+  'lumen.mediaServerSavedItem.changeNotConfirmed':
+    'Tallennettua muutosta ei voitu vahvistaa.',
+  'lumen.mediaServerSavedItem.favorites': 'Suosikit',
+  'lumen.mediaServerSavedItem.linkAccount': 'Yhdistä tili ({server})',
+  'lumen.mediaServerSavedItem.linkHelp':
+    'Yhdistä oma tilisi palvelussa {server} ennen tämän sarjan tallentamista.',
+  'lumen.mediaServerSavedItem.loadFailed':
+    'Tallennustilaa ei voitu ladata palvelusta {server}.',
+  'lumen.mediaServerSavedItem.loadingButton': 'Ladataan listaa: {list}…',
+  'lumen.mediaServerSavedItem.loadingLabel':
+    'Ladataan palvelimen {server} listaa: {list}',
+  'lumen.mediaServerSavedItem.missingHelp':
+    'Tämä sarja ei kuulu palvelimen {server} valikoimaan, johon sinulla on pääsy.',
+  'lumen.mediaServerSavedItem.notInCatalog':
+    'Ei kuulu palvelimen {server} valikoimaan, johon sinulla on pääsy.',
+  'lumen.mediaServerSavedItem.removeButton':
+    'Poista palvelimen {server} listalta ({list})',
+  'lumen.mediaServerSavedItem.removeLabel':
+    'Poista {title} palvelimen {server} listalta ({list})',
+  'lumen.mediaServerSavedItem.removed':
+    'Poistettu palvelimen {server} listalta ({list})',
+  'lumen.mediaServerSavedItem.retryBeforeChange':
+    'Tallennustilaa palvelimella {server} ei voitu vahvistaa. Tarkista tila uudelleen ennen muutoksia.',
+  'lumen.mediaServerSavedItem.retryButton': 'Tarkista tallennustila uudelleen',
+  'lumen.mediaServerSavedItem.retryHelp':
+    'Uusi tarkistus lukee vain nykyisen tallennustilan. Se ei toista lisäystä tai poistoa.',
+  'lumen.mediaServerSavedItem.retryLabel':
+    'Tarkista palvelimen {server} listan tila uudelleen ({list})',
+  'lumen.mediaServerSavedItem.saveHelp':
+    'Tallenna koko sarja omalle listallesi ({list}) palvelimella {server}. Tämä ei muuta SeerrNG:n katselulistaasi eikä pyynnön tilaa.',
+  'lumen.mediaServerSavedItem.unavailableButton': '{list} ei ole käytettävissä',
+  'lumen.mediaServerSavedItem.unavailableLabel':
+    'Palvelimen {server} lista ({list}) ei ole käytettävissä',
+  'lumen.mediaServerSavedItem.updateFailed':
+    'Tallennustilan päivittäminen palvelimella {server} epäonnistui.',
+  'lumen.mediaServerSavedItem.verifyFailed':
+    'Tallennustilaa ei voitu vahvistaa.',
+  'lumen.mediaServerSavedItem.watchlist': 'Katselulista',
+  'lumen.readerDelivery.browseIn':
+    'Selaa kirjastoa {library} palvelussa {service}',
+  'lumen.readerDelivery.ebooks': 'E-kirjat',
+  'lumen.readerDelivery.audiobooks': 'Äänikirjat',
+  'lumen.readerDelivery.comics': 'Sarjakuvat',
+  'lumen.readerDelivery.magazinePdfs': 'PDF-lehdet',
+  'lumen.category.disabledForServer':
+    '{category} ei ole käytössä tällä palvelimella.',
+  'lumen.settings.confirmFailed':
+    'Palvelin hyväksyi muutoksen, mutta Lumen ei voinut vahvistaa tallennettua tilaa. Pidä lomake auki ja yritä uudelleen.',
+  'components.Common.available': 'Saatavilla',
+  'lumen.music.allSongs': 'Kaikki {count} kappaletta',
+  'lumen.detail.discoverNavigation': 'Muita nimikkeitä Tutustu-osiosta',
+  'lumen.videoRating.showAll': 'Näytä kaikki {count} arviota',
+  'lumen.status.hdAnd4k': 'HD + 4K',
+  'lumen.detail.showAllCount': 'Näytä kaikki ({count})',
+  'lumen.detail.cast': 'Näyttelijät',
+  'lumen.detail.fullCastCrew': 'Kaikki näyttelijät ja tekijät',
+  'lumen.detail.allDetails': 'Kaikki tiedot',
+  'lumen.detail.fewerDetails': 'Vähemmän tietoja',
+  'lumen.movie.fact.release': 'Julkaisu',
+  'lumen.movie.fact.studio': 'Studio',
+  'lumen.detail.castCrew': 'Näyttelijät ja tekijät',
+  'lumen.detail.details': 'Tiedot',
+  'lumen.music.creditsDetails': 'Tekijät ja tiedot',
+  'lumen.me.libraryTools': 'Kirjasto ja työkalut',
+  'lumen.admin.home.mediaServices': 'Mediapalvelut',
+  'lumen.detail.allEditions': 'Kaikki {count} painosta',
+  'lumen.detail.showFewer': 'Näytä vähemmän',
+  'lumen.bookDetail.allNarrations': 'Kaikki {count} lukijaversiota',
+  'lumen.bookDetail.edition': 'Painos',
+  'lumen.bookDetail.ebookEpub': 'E-kirja · EPUB',
+  'lumen.bookDetail.pageCount': '{count} sivua',
+  'lumen.search.suggest.queries': 'Haut',
+  'lumen.search.suggest.recent': 'Viimeisimmät',
+  'lumen.search.suggest.people': 'Henkilöt',
+  'lumen.search.suggest.titles': 'Nimikkeet',
+  'lumen.search.suggest.didYouMean': 'Tarkoititko',
+  'lumen.search.suggest.owned': 'Kirjastossa',
+  'lumen.search.suggest.label': 'Hakuehdotukset',
+  'lumen.search.suggest.artists': 'Artistit',
+  'lumen.search.suggest.albums': 'Albumit',
+  'lumen.search.suggest.songs': 'Kappaleet',
+  'lumen.search.suggest.shows': 'Sarjat',
+  'lumen.search.top.heading': 'Paras hakutulos',
+  'lumen.search.top.person': 'Henkilö',
+  'lumen.search.top.series': 'Sarja',
+  'lumen.search.top.movie': 'Elokuva',
+  'lumen.search.top.openSeason': 'Avaa kausi {season}',
+  'lumen.search.top.matches': 'Osumat',
+  'lumen.search.top.knownFor': 'Tunnetaan näistä',
+  'lumen.search.showingResultsFor': 'Näytetään tulokset haulle {term}',
+  'lumen.search.didYouMean': 'Tarkoititko',
+  'lumen.search.source.video': 'Elokuvat ja TV-sarjat',
+  'lumen.search.source.music': 'Musiikki',
+  'lumen.search.source.authors': 'Kirjailijat',
+  'lumen.search.source.magazines': 'Aikakauslehdet',
+  'lumen.search.section.podcasts': 'Podcastit',
+  'lumen.search.source.podcasts': 'Podcastit',
+  'lumen.member.adminOnlyTitle': 'Tämä sivu on vain ylläpitäjille',
+  'lumen.member.adminOnlyBody':
+    'Vain ylläpitäjä voi avata tämän sivun. Kaikki käytettävissäsi olevat toiminnot löytyvät osioista Tutustu, Haku, Pyynnöt ja Sinä.',
+  'lumen.member.notAvailable':
+    'Tämä ei ole käytettävissä tällä palvelimella. Kysy ylläpitäjältä.',
+  'lumen.member.askAdmin': 'Jos haluat tämän käyttöösi, kysy ylläpitäjältä.',
+  'lumen.bookRecommendations.memberUnavailable':
+    'Tilillesi ei ole otettu käyttöön kirjasuosituksia. Kysy ylläpitäjältä.',
+  'lumen.request.undo': 'Kumoa',
+  'lumen.request.undone': 'Pyyntö peruttiin.',
+  'lumen.request.undoFailed':
+    'Pyyntöä ei voitu perua tässä. Voit perua sen Pyynnöt-osiossa.',
+  'lumen.request.confirmMovieTitle': 'Pyydetäänkö {title}?',
+  'lumen.request.confirmMovieBody': 'Lataus alkaa heti.',
+  'lumen.request.notNow': 'Ei nyt',
+  'lumen.detail.thisMovie': 'tämä elokuva',
+  'lumen.tv.alsoGetNewSeasons': 'Hae myös uudet kaudet, kun ne ilmestyvät',
+  'lumen.tv.notAiredYet': 'Ei vielä esitetty',
+  'lumen.tv.nextEpisodes.one': 'Hakee seuraavan jakson katselun edetessä',
+  'lumen.tv.nextEpisodes.many':
+    'Hakee seuraavat {count} jaksoa katselun edetessä',
+  'lumen.requests.row.nextEpisode': 'Seuraava jakso katselun edetessä',
+  'lumen.requests.row.episodesAhead':
+    'Pitää {count} seuraavaa jaksoa valmiina katselun edetessä',
+  'lumen.bulkBooks.inLibrary': 'Kirjastossa',
+  'lumen.bulkBooks.requested': 'Pyydetty',
+  'lumen.bulkBooks.failedEarlier': 'Pyyntö epäonnistui',
+  'lumen.bulkBooks.blocked': 'Ei voi pyytää',
+  'lumen.bulkBooks.outcome.created': 'Pyydetty',
+  'lumen.bulkBooks.outcome.inLibrary': 'Jo kirjastossa',
+  'lumen.bulkBooks.outcome.alreadyRequested': 'Jo pyydetty',
+  'lumen.bulkBooks.outcome.failedRequest': 'Aiempi pyyntösi epäonnistui',
+  'lumen.bulkBooks.outcome.blocklisted': 'Ei voi pyytää',
+  'lumen.bulkBooks.outcome.editionUnavailable':
+    'Valittua luentaa ei ole saatavilla. Kokeile valintaa ”Kuka tahansa englanninkielinen lukija”.',
+  'lumen.bulkBooks.outcome.quota': 'Pyyntörajasi on ylittynyt',
+  'lumen.bulkBooks.outcome.notAllowed': 'Tililläsi ei voi pyytää tätä kirjaa',
+  'lumen.bulkBooks.outcome.unavailable':
+    'Tätä kirjaa ei voitu pyytää. Yritä myöhemmin uudelleen.',
+  'lumen.bulkBooks.retryFailed':
+    'Tämän kirjan pyyntöä ei voitu yrittää uudelleen',
+  'lumen.bulkBooks.retrying': 'Yritetään uudelleen',
+  'lumen.bulkBooks.retry': 'Yritä uudelleen',
+  'lumen.bulkBooks.narrator': 'Lukija',
+  'lumen.bulkBooks.anyNarrator': 'Kuka tahansa englanninkielinen lukija',
+  'lumen.bulkBooks.sameNarrator': 'Sama lukija koko sarjalle',
+  'lumen.bulkBooks.narratorCoverage': '{narrator} · {covered}/{total} kirjaa',
+  'lumen.bulkBooks.sameNarratorHelp':
+    'Jos tämä lukija ei ole lukenut jotakin kirjaa, sille valitaan toinen englanninkielinen lukija.',
+  'lumen.cards.bookRetrying': 'Yritetään pyytää uudelleen: {title} · {format}',
+  'lumen.cards.retryFailed': 'Pyyntöä ei voitu yrittää uudelleen',
+  'lumen.cards.retryInstead':
+    'Aiempi pyyntösi epäonnistui: {title}. Valitse ”Yritä uudelleen”.',
+  'lumen.cards.retryBookLabel': 'Yritä pyytää uudelleen: {title} ({format})',
+  'lumen.cards.retry': 'Yritä uudelleen',
+  'lumen.bookDetail.retryInstead':
+    'Aiempi pyyntösi tästä kirjasta epäonnistui. Valitse ”Yritä uudelleen”.',
+  'lumen.bookDetail.retrying': 'Yritetään pyytää uudelleen: {title}',
+  'lumen.bookDetail.retryFailed': 'Pyyntöä ei voitu yrittää uudelleen',
+  'lumen.bookDetail.askForBookAccess':
+    'Pyydä ylläpitäjältä oikeus käyttää kirjoja',
+  'lumen.bookDetail.retryRequest': 'Yritä pyyntöä uudelleen',
+  'lumen.bulkBooks.retryTitle': 'Pyydä uudelleen: {title}',
+  'lumen.bulkBooks.outcome.editionUnavailableEbook':
+    'Tätä painosta ei voi pyytää.',
+  'lumen.requests.row.queuedDetail': 'Lataus on jonossa ja alkaa pian.',
+  'lumen.member.notOnAccount':
+    'Tämä ei ole käytettävissä tililläsi. Kysy ylläpitäjältä.',
+  'lumen.collectors.unavailableMember':
+    'Jos haluat ne käyttöön, pyydä ylläpitäjää ottamaan ne käyttöön.',
+  'lumen.swipe.turnedOff':
+    'Pyyhkäise-toiminto on pois käytöstä tällä palvelimella. Kysy ylläpitäjältä.',
+  'lumen.requestHistory.downloads.one': '{count} lataus',
+  'lumen.requestHistory.downloads.two': '{count} latausta',
+  'lumen.requestHistory.downloads.few': '{count} latausta',
+  'lumen.requestHistory.downloads.many': '{count} latausta',
+  'lumen.requestHistory.downloads.other': '{count} latausta',
+  'lumen.requestFiles.notOffered':
+    'Tältä palvelimelta ei voi ladata tiedostoja. Voit silti katsella, lukea tai kuunnella sisältöä kirjastossa.',
+  'lumen.requestFiles.otherRequest':
+    'Tämä on lisätty kirjastoon toisen käyttäjän pyynnöstä. Vain omiin pyyntöihisi liittyviä tiedostoja voi ladata, joten tässä ei ole ladattavaa.',
+  'lumen.detail.thisSeries': 'tämä sarja',
+  'lumen.requests.row.searchingDetail': 'Etsitään ladattavaa versiota.',
+  'lumen.requests.row.searchingDelayedDetail':
+    'Ladattavaa versiota ei ole vielä löytynyt. Haku jatkuu automaattisesti. Uutuuksien löytyminen voi kestää päiviä tai viikkoja.',
+  'lumen.requests.row.searchingLongDelayedDetail':
+    'Ladattavaa versiota ei ole vielä löytynyt. Haku jatkuu automaattisesti. Uutuuksien löytyminen voi kestää päiviä tai viikkoja. Kun odotus on kestänyt näin kauan, voit kysyä asiasta ylläpitäjältä.',
+  'lumen.request.confirmSeasonTitle':
+    'Pyydetäänkö kausi {season} nimikkeestä {title}?',
+  'lumen.request.confirmAllSeasonsTitle':
+    'Pyydetäänkö kaikki {count} kautta nimikkeestä {title}?',
+  'lumen.request.confirmSeasonRangeTitle':
+    'Pyydetäänkö kaudet {start}–{end} nimikkeestä {title}?',
+  'lumen.request.confirmSeasonsListTitle':
+    'Pyydetäänkö kaudet {seasons} nimikkeestä {title}?',
+  'lumen.bookDetail.allNarrationsSearchingLong':
+    'Kaikki pyydettävissä olevat lukijaversiot on pyydetty, mutta yhtäkään ei ole vielä löytynyt.',
+  'lumen.search.top.author': 'Kirjailija',
+  'lumen.bulkBooks.selectedOfTotal': 'Valittu {selected}/{total}',
+  'lumen.bulkBooks.limitReached': 'Voit valita kerralla enintään {limit}.',
+  'lumen.bookDetail.hardcover': 'Kovakantinen',
+  'lumen.me.resetPreferencesListHelp': 'Seuraavat asetukset palautetaan:',
+  'lumen.account.resetThemeOverridesQuestion':
+    'Palautetaanko teeman oletusasetukset?',
+  'lumen.account.resetThemeOverridesConfirmHelp':
+    'Seuraavat asetukset palautetaan:',
+  'lumen.managedMediaCategories.restoreQuestion':
+    'Palautetaanko palvelimen oletusasetukset?',
+  'lumen.managedMediaCategories.restoreConfirmHelp':
+    'Seuraavat asetukset palautetaan:',
+  'lumen.permission.manageSettingsHelp':
+    'Ei anna pääsyä palvelinasetuksiin, joihin tarvitaan ylläpitäjän oikeudet.',
+  'lumen.settingsSearch.placeholder': 'Hae asetuksista…',
+  'lumen.settingsSearch.suggestions': 'Asetusehdotukset',
+  'lumen.settingsSearch.matches': 'Asetukset',
+  'lumen.settingsSearch.lookingFor': 'Etsitkö',
+  'lumen.settingsSearch.noMatches': 'Hakua vastaavia asetuksia ei löytynyt.',
+  'lumen.settingsSearch.clearRecent': 'Tyhjennä',
+  'lumen.settingsSearch.section.overviewSetup': 'Yleiskatsaus ja käyttöönotto',
+  'lumen.settingsSearch.section.peopleAccess': 'Käyttäjät ja käyttöoikeudet',
+  'lumen.settingsSearch.section.requestsCategories': 'Pyynnöt ja kategoriat',
+  'lumen.settingsSearch.section.mediaServersPlayers':
+    'Mediapalvelimet ja soittimet',
+  'lumen.settingsSearch.section.appsServices': 'Sovellukset ja palvelut',
+  'lumen.settingsSearch.section.downloadsIndexers':
+    'Lataukset ja indeksointipalvelut',
+  'lumen.settingsSearch.section.discoveryMetadata':
+    'Sisällön löytäminen ja metatiedot',
+  'lumen.settingsSearch.section.memberExperience': 'Jäsenkokemus',
+  'lumen.settingsSearch.section.notifications': 'Ilmoitukset',
+  'lumen.settingsSearch.section.system': 'Järjestelmä',
+  'lumen.settingsSearch.section.account': 'Tili',
+  'lumen.settingsSearch.section.lookLanguage': 'Ulkoasu ja kieli',
+  'lumen.settingsSearch.section.requests': 'Pyynnöt',
+  'lumen.settingsSearch.section.linkedAccounts': 'Linkitetyt tilit',
+  'lumen.settingsSearch.section.playback': 'Toisto',
+  'lumen.settingsSearch.section.privacy': 'Tietosuoja',
+  'lumen.settingsSearch.title.you-preferred-language-overrides':
+    'Ensisijaiset kielet mediatyypeittäin',
+  'lumen.settingsSearch.title.you-watchlist-sync':
+    'Automaattiset pyynnöt katselulistoilta',
+  'lumen.settingsSearch.title.you-notification-discord': 'Discord-ilmoitukset',
+  'lumen.settingsSearch.title.you-notification-telegram':
+    'Telegram-ilmoitukset',
+  'lumen.settingsSearch.title.you-notification-pushbullet':
+    'Pushbullet-ilmoitukset',
+  'lumen.settingsSearch.title.you-notification-pushover':
+    'Pushover-ilmoitukset',
+  'lumen.settingsSearch.title.you-link-media-server':
+    'Linkitä mediapalvelimen tili',
+  'lumen.settingsSearch.title.you-media-server-info':
+    'Yhdistetty mediapalvelin',
+  'lumen.settingsSearch.title.admin-user-actions':
+    'Tuo tai luo paikallisia käyttäjiä',
+  'lumen.settingsSearch.title.admin-lumen-discover-rows':
+    'Tutustu-näkymän oletusrivit',
+  'lumen.settingsSearch.title.admin-lumen-config-json':
+    'lumen-config.json-tiedoston vienti ja tuonti',
+  'lumen.settingsSearch.title.admin-notifications-email':
+    'Palvelimen sähköposti-ilmoitukset',
+  'lumen.settingsSearch.title.admin-notifications-discord':
+    'Palvelimen Discord-ilmoitukset',
+  'lumen.settingsSearch.title.admin-notifications-slack':
+    'Palvelimen Slack-ilmoitukset',
+  'lumen.settingsSearch.title.admin-notifications-telegram':
+    'Palvelimen Telegram-ilmoitukset',
+  'lumen.settingsSearch.title.admin-notifications-pushbullet':
+    'Palvelimen Pushbullet-ilmoitukset',
+  'lumen.settingsSearch.title.admin-notifications-pushover':
+    'Palvelimen Pushover-ilmoitukset',
+  'lumen.settingsSearch.title.admin-notifications-gotify':
+    'Palvelimen Gotify-ilmoitukset',
+  'lumen.settingsSearch.title.admin-notifications-ntfy':
+    'Palvelimen ntfy-ilmoitukset',
+  'lumen.settingsSearch.title.admin-notifications-webhook':
+    'Palvelimen webhook-ilmoitukset',
+  'lumen.settingsSearch.title.admin-notifications-webpush':
+    'Palvelimen Web Push -ilmoitukset',
+  'lumen.settingsSearch.help.you-my-profile':
+    'Tarkastele kotitaloutesi profiilia, pyyntörajoja ja viimeaikaista toistohistoriaa.',
+  'lumen.settingsSearch.help.you-account-settings':
+    'Avaa tilisi asetussivu, jolta löydät kaikki profiilitiedot, kieliasetukset, pyyntökansiot ja salasana-asetukset.',
+  'lumen.settingsSearch.help.you-display-name':
+    'Vaihda profiilissasi ja pyynnöissäsi näkyvä nimi.',
+  'lumen.settingsSearch.help.you-email':
+    'Päivitä paikalliseen tiliisi liitetty sähköpostiosoite.',
+  'lumen.settingsSearch.help.you-theme':
+    'Valitse Lumenille tumma tai vaalea teema tai käytä laitteen teema-asetusta.',
+  'lumen.settingsSearch.help.you-card-title-view':
+    'Valitse, näkyvätkö julistekorttien nimet aina vai vain, kun osoitin on kortin päällä.',
+  'lumen.settingsSearch.help.you-display-language':
+    'Valitse Lumenin valikoiden, painikkeiden ja viestien kieli.',
+  'lumen.settingsSearch.help.you-metadata-language':
+    'Aseta mediakuvausten metatiedoille oletuksesta poikkeava kielikoodi.',
+  'lumen.settingsSearch.help.you-regional-format':
+    'Anna kaksikirjaiminen maakoodi, joka määrittää, miten päivämäärät ja luvut näytetään sinulle.',
+  'lumen.settingsSearch.help.you-discover-region':
+    'Suodata Tutustu-näkymän rivejä sen mukaan, missä maassa tai millä alueella sisältö on julkaistu.',
+  'lumen.settingsSearch.help.you-streaming-region':
+    'Valitse, minkä maan mukaan suoratoistopalveluiden saatavuus näytetään.',
+  'lumen.settingsSearch.help.you-discover-language':
+    'Suodata Tutustu-näkymän nimikkeitä alkuperäisen puhekielen mukaan.',
+  'lumen.settingsSearch.help.you-preferred-language-all':
+    'Valitse nimikkeiden ja kuvausten ensisijainen kieli.',
+  'lumen.settingsSearch.help.you-preferred-language-overrides':
+    'Määritä halutessasi elokuvien, sarjojen, musiikin tai kirjojen metatiedoille oma ensisijainen kieli.',
+  'lumen.settingsSearch.help.you-card-titles-detail':
+    'Määritä erikseen elokuville, sarjoille, albumeille ja kirjoille, milloin nimet näkyvät julisteissa.',
+  'lumen.settingsSearch.help.you-book-home-sections':
+    'Valitse Tutustu-näkymässä näkyvät kirja- ja äänikirjarivit ja muuta niiden järjestystä.',
+  'lumen.settingsSearch.help.you-discover-rows':
+    'Näytä tai piilota yksittäisiä hyllyjä Tutustu-näkymän etusivulla.',
+  'lumen.settingsSearch.help.you-reset-preferences':
+    'Palauta Lumenin teeman, toiston, pyyntöjen ja Tutustu-näkymän rivien asetukset oletuksiin.',
+  'lumen.settingsSearch.help.you-advanced-theme-overrides':
+    'Muokkaa teeman värejä CSS-tunniste kerrallaan tai ota käyttöön valmis teema-asetus.',
+  'lumen.settingsSearch.help.you-quick-request':
+    'Näytä julisteissa pikapyyntöpainike, jolla voit tehdä pyynnön avaamatta tietosivua.',
+  'lumen.settingsSearch.help.you-whole-series':
+    'Pyydä oletusarvoisesti TV-sarjan kaikkia kausia sen sijaan, että valitsisit kaudet itse.',
+  'lumen.settingsSearch.help.you-narrator-choice':
+    'Näytä lukijan valinta, kun pyydät äänikirjaa.',
+  'lumen.settingsSearch.help.you-request-options':
+    'Kysy pikapyynnön yhteydessä, mitä palvelinta, laatuprofiilia ja juurikansiota käytetään.',
+  'lumen.settingsSearch.help.you-show-books':
+    'Sisällytä kirjat ja äänikirjat Lumenin Tutustu-näkymään ja hakuun.',
+  'lumen.settingsSearch.help.you-request-limits':
+    'Tarkista, montako elokuva-, sarja- ja kirjapyyntöä voit vielä tehdä kuluvalla kiintiöjaksolla.',
+  'lumen.settingsSearch.help.you-streaming-subscriptions':
+    'Valitse tilaamasi suoratoistopalvelut, jotta ne voidaan huomioida pyyntöjen saatavuussäännöissä.',
+  'lumen.settingsSearch.help.you-request-root-folders':
+    'Valitse kullekin mediapalvelulle ensisijainen juurikansio, johon sisältö tallennetaan.',
+  'lumen.settingsSearch.help.you-import-lists':
+    'Yhdistä IMDb:n katselulistoja, Goodreadsin hyllyjä tai Hardcoverin listoja, jotta niiden nimikkeistä tehdään pyynnöt automaattisesti.',
+  'lumen.settingsSearch.help.you-watchlist-sync':
+    'Pyydä automaattisesti katselulistoille lisäämiäsi elokuvia, sarjoja, musiikkia, kirjoja, sarjakuvia tai aikakauslehtiä.',
+  'lumen.settingsSearch.help.you-tv-watch-gate':
+    'Valitse, pitääkö aiemmat TV-kaudet katsoa loppuun ennen myöhempien katsomista.',
+  'lumen.settingsSearch.help.you-tv-episode-queue':
+    'Määritä, montako seuraavaa jaksoa pidetään automaattisesti toistojonossa TV-sarjaa katsottaessa.',
+  'lumen.settingsSearch.help.you-notifications':
+    'Valitse, mitä henkilökohtaisia ilmoituksia saat ja minkä kanavien kautta ne lähetetään.',
+  'lumen.settingsSearch.help.you-notification-email':
+    'Valitse, mistä pyyntöihin ja mediaan liittyvistä tapahtumista lähetetään sähköposti-ilmoitus.',
+  'lumen.settingsSearch.help.you-notification-openpgp':
+    'Lisää julkinen OpenPGP-avain lähtevien sähköposti-ilmoitusten salaamista varten.',
+  'lumen.settingsSearch.help.you-notification-discord':
+    'Määritä Discord-käyttäjätunnisteesi mainintoja varten ja valitse ilmoituksia aiheuttavat tapahtumat.',
+  'lumen.settingsSearch.help.you-notification-telegram':
+    'Yhdistä Telegram-keskustelusi tunniste ja valitse, mitkä ilmoitukset lähetetään sinne.',
+  'lumen.settingsSearch.help.you-notification-pushbullet':
+    'Anna Pushbullet-käyttöoikeustunnuksesi ja valitse ilmoituksia aiheuttavat tapahtumat.',
+  'lumen.settingsSearch.help.you-notification-pushover':
+    'Määritä Pushover-avaimet ja ilmoitusääni sekä valitse ilmoituksia aiheuttavat tapahtumat.',
+  'lumen.settingsSearch.help.you-notification-webpush':
+    'Ota Web Push -ilmoitukset käyttöön tässä selaimessa ja hallitse niitä vastaanottavia laitteita.',
+  'lumen.settingsSearch.help.you-linked-accounts':
+    'Tarkastele kirjautumiseen liitettyjä ulkoisia palveluita ja mediapalvelintilejä tai poista niiden kytkentöjä.',
+  'lumen.settingsSearch.help.you-link-media-server':
+    'Yhdistä Plex- tai Jellyfin-tilisi tähän profiiliin kertakirjautumista varten.',
+  'lumen.settingsSearch.help.you-link-identity-provider':
+    'Liitä tiliisi OpenID Connect -tunnistuspalvelu.',
+  'lumen.settingsSearch.help.you-tracking-accounts':
+    'Yhdistä Trakt, AniList tai Simkl katseluhistorian ja Tutustu-näkymän arvioiden synkronointia varten.',
+  'lumen.settingsSearch.help.you-music-player':
+    'Valitse, mikä sovellus avautuu, kun painat kappaleen tai albumin Toista-painiketta.',
+  'lumen.settingsSearch.help.you-music-previews':
+    'Ota käyttöön lyhyet ääninäytteet, joita voit kuunnella ennen albumin pyytämistä.',
+  'lumen.settingsSearch.help.you-library-tools':
+    'Pikalinkit osioihin Oma media, Katselulista, Kalenteri, Lataukset ja Ongelmat.',
+  'lumen.settingsSearch.help.you-password':
+    'Aseta tai vaihda paikallisen SeerrNG-tilisi salasana.',
+  'lumen.settingsSearch.help.you-client-tokens':
+    'Luo lisäsovelluksille tai skripteille henkilökohtaisia API-tunnuksia, joilla on rajatut käyttöoikeudet.',
+  'lumen.settingsSearch.help.you-saved-client-tokens':
+    'Tarkista aktiiviset asiakastunnukset ja mitätöi ne, joihin et enää luota.',
+  'lumen.settingsSearch.help.you-permissions-view':
+    'Tarkista ylläpitäjän tilillesi myöntämät käyttöoikeudet.',
+  'lumen.settingsSearch.help.you-maturity-controls':
+    'Määritä tilin ikärajat ja pääsy aikuisviihteeseen.',
+  'lumen.settingsSearch.help.you-media-server-info':
+    'Katso, mikä mediapalvelin tilillesi on määritetty.',
+  'lumen.settingsSearch.help.admin-setup-guide':
+    'Määritä mediapalvelin, kirjastot, latausohjelma ja palvelut vaihe vaiheelta.',
+  'lumen.settingsSearch.help.admin-general':
+    'Määritä palvelimesi nimi, julkinen URL-osoite, kirjautumistavat ja käyttöliittymän oletusasetukset.',
+  'lumen.settingsSearch.help.admin-application-title':
+    'Aseta palvelimen nimi, joka näkyy sivujen otsikoissa, sähköposteissa ja ylätunnisteissa.',
+  'lumen.settingsSearch.help.admin-application-url':
+    'Aseta julkinen perusosoite, jota käytetään sähköposteissa, kutsuissa ja ilmoitusten linkeissä.',
+  'lumen.settingsSearch.help.admin-youtube-url':
+    'Ohjaa trailerilinkit itse ylläpitämäsi Invidious- tai YouTube-käyttöliittymän kautta.',
+  'lumen.settingsSearch.help.admin-default-interface':
+    'Valitse, avautuuko kävijöille täysi SeerrNG, SeerrNG:n mukana toimitettu Lumen vai erillinen Lumen.',
+  'lumen.settingsSearch.help.admin-enforce-default-frontend':
+    'Ohjaa kaikki kävijät valittuun oletuskäyttöliittymään äläkä anna heidän vaihtaa käyttöliittymää.',
+  'lumen.settingsSearch.help.admin-lock-lumen-non-admins':
+    'Ohjaa kirjautumattomat kävijät ja muut kuin ylläpitäjät perinteisiltä SeerrNG-sivuilta SeerrNG:n mukana toimitettuun Lumeniin ja piilota SeerrNG-linkit kirjautumissivulta.',
+  'lumen.settingsSearch.help.admin-other-users-availability':
+    'Valitse, näkevätkö jäsenet muiden käyttäjien pyytämän sisällön saatavuuden.',
+  'lumen.settingsSearch.help.admin-cache-images':
+    'Välitä TMDB:n julisteet ja profiilikuvat SeerrNG-palvelimen kautta ja tallenna ne sen paikalliseen välimuistiin.',
+  'lumen.settingsSearch.help.admin-version-check':
+    'Tarkista säännöllisesti GitHubista, onko SeerrNG:stä julkaistu uudempi versio.',
+  'lumen.settingsSearch.help.admin-api-key':
+    'Näytä, kopioi tai luo uudelleen automaatiotyökalujen käyttämä palvelimen yhteinen API-avain.',
+  'lumen.settingsSearch.help.admin-spotify-import':
+    'Määritä Spotifyn sovellustunnukset, jotta käyttäjät voivat tuoda Spotifysta soittolistoja ja albumeita.',
+  'lumen.settingsSearch.help.admin-download-path-mappings':
+    'Yhdistä Radarrin, Sonarrin, Lidarrin tai Bookshelfin etäkirjastopolut paikallisiin vain luku -liitoksiin.',
+  'lumen.settingsSearch.help.admin-users':
+    'Selaa käyttäjätilejä, muokkaa käyttäjäkohtaisia käyttöoikeuksia, kiintiöitä ja kategorioita tai poista käyttäjiä.',
+  'lumen.settingsSearch.help.admin-user-actions':
+    'Tuo käyttäjiä suoraan mediapalvelimelta tai luo paikallisia tilejä, joille kirjaudutaan sähköpostiosoitteella ja salasanalla.',
+  'lumen.settingsSearch.help.admin-default-permissions':
+    'Määritä uusille ja tuoduille käyttäjätileille annettava oletuskäyttöoikeusmaski.',
+  'lumen.settingsSearch.help.admin-local-login':
+    'Salli kirjautuminen sähköpostiosoitteella tai käyttäjätunnuksella ja SeerrNG-salasanalla.',
+  'lumen.settingsSearch.help.admin-media-server-login':
+    'Salli kirjautuminen Plex-, Jellyfin- tai Emby-tunnuksilla.',
+  'lumen.settingsSearch.help.admin-new-plex-login':
+    'Luo Plex-palvelimen kavereille tili automaattisesti, kun he kirjautuvat ensimmäisen kerran.',
+  'lumen.settingsSearch.help.admin-jellyfin-quick-connect':
+    'Vaadi Jellyfin-käyttäjiä kirjautumaan Quick Connect -koodeilla salasanojen sijaan.',
+  'lumen.settingsSearch.help.admin-restrict-admin-signin':
+    'Salli ylläpitäjien kirjautuminen vain luotetuista lähiverkon aliverkoista tai VPN:n CIDR-alueilta.',
+  'lumen.settingsSearch.help.admin-allowed-admin-networks':
+    'Luettele IP-osoitteet ja CIDR-alueet, joista ylläpitäjät saavat kirjautua.',
+  'lumen.settingsSearch.help.admin-age-gate':
+    'Piilota aikuisviihde ja korkeamman ikärajan nimikkeet rajoitetuilta tileiltä palvelintasolla.',
+  'lumen.settingsSearch.help.admin-age-gate-default':
+    'Ota ikärajoitukset automaattisesti käyttöön tileillä, joille ei ole erikseen määritetty poikkeusta.',
+  'lumen.settingsSearch.help.admin-age-gate-country':
+    'Valitse maa, jonka luokitteluviranomainen määrittää elokuvien ja TV-sarjojen ikärajat.',
+  'lumen.settingsSearch.help.admin-request-defaults':
+    'Määritä koko palvelimen säännöt 4K-pyynnöille, yksittäisten kausien ja erikoisjaksojen pyytämiselle sekä pyyntöjen katseluehdoille.',
+  'lumen.settingsSearch.help.admin-4k-requests':
+    'Ota 4K-elokuvien ja -sarjojen pyytäminen käyttöön tai poista se käytöstä koko palvelimella.',
+  'lumen.settingsSearch.help.admin-partial-requests':
+    'Salli yksittäisten kausien pyytäminen koko TV-sarjan sijaan.',
+  'lumen.settingsSearch.help.admin-special-episodes':
+    'Salli kauden 0 erikoisjaksojen pyytäminen tavallisten TV-kausien rinnalla.',
+  'lumen.settingsSearch.help.admin-track-episode-availability':
+    'Seuraa yksittäisten jaksojen saatavuutta mediapalvelimelta synkronoitujen tietojen perusteella.',
+  'lumen.settingsSearch.help.admin-tv-watch-gate-global':
+    'Vaadi käyttäjiä katsomaan edellinen kausi loppuun ennen sarjan myöhempien kausien pyytämistä.',
+  'lumen.settingsSearch.help.admin-person-bulk-requests':
+    'Salli kaikkien henkilön filmografiaan kuuluvien elokuvien pyytäminen kerralla.',
+  'lumen.settingsSearch.help.admin-default-quotas':
+    'Aseta koko instanssin pyyntörajat ja liukuvien tarkastelujaksojen pituudet päivinä mediatyypeittäin.',
+  'lumen.settingsSearch.help.admin-available-categories':
+    'Ota elokuvat, sarjat, musiikki, kirjat, sarjakuvat, aikakauslehdet, aikuisviihde tai ohjelmistot käyttöön tai poista ne käytöstä koko instanssissa.',
+  'lumen.settingsSearch.help.admin-default-user-categories':
+    'Valitse, mitkä mediakategoriat ovat oletuksena käytössä uusilla käyttäjillä.',
+  'lumen.settingsSearch.help.admin-override-rules':
+    'Ohjaa sääntöjä vastaavat pyynnöt tiettyihin Radarrin, Sonarrin, Lidarrin tai Bookshelfin profiileihin ja kansioihin.',
+  'lumen.settingsSearch.help.admin-media-libraries':
+    'Määritä Plexin, Jellyfinin tai Embyn yhteysasetukset ja valitse tarkistettavat kirjastot.',
+  'lumen.settingsSearch.help.admin-full-library-scan':
+    'Käynnistä tai peruuta saatavuuden täysi tarkistus kaikissa käytössä olevissa mediapalvelinten kirjastoissa.',
+  'lumen.settingsSearch.help.admin-jellystat':
+    'Yhdistä Jellystat, jotta näet Jellyfinin ja Embyn toistotilastot ja katseluhistorian.',
+  'lumen.settingsSearch.help.admin-navidrome':
+    'Yhdistä Navidrome, jotta musiikkikirjaston saatavuus- ja toistotiedot synkronoituvat.',
+  'lumen.settingsSearch.help.admin-audiobookshelf':
+    'Yhdistä Audiobookshelf, jotta kirja- ja äänikirjakirjastot synkronoituvat ja saat käyttöösi toistolinkit.',
+  'lumen.settingsSearch.help.admin-kavita':
+    'Yhdistä Kavita, jotta kirjastosi kirjat, mangat, sarjakuvat ja aikakauslehdet synkronoituvat.',
+  'lumen.settingsSearch.help.admin-readmeabook':
+    'Yhdistä ReadMeABook, jotta voit seurata äänikirjojen saatavuutta tai pyytää niitä.',
+  'lumen.settingsSearch.help.admin-reader-delivery':
+    'Yhdistä Grimmory- tai Bookorbit-lukupalveluita ja hallitse Kobo- tai OPDS-lukuhyllyjä.',
+  'lumen.settingsSearch.help.admin-managed-shelves':
+    'Tarkastele ja poista hallittuja Kobo-kokoelmia ja lukulaitteille tarkoitettuja toimitushyllyjä.',
+  'lumen.settingsSearch.help.admin-library-migration':
+    'Esikatsele kirjojen tai äänikirjojen tiedostosiirtoja ja siirrä tiedostot turvallisesti BookshelfNG:n juurikansiosta toiseen.',
+  'lumen.settingsSearch.help.admin-radarr':
+    'Määritä Radarr-instanssit tavallisten ja 4K-elokuvien automaattista hankintaa varten.',
+  'lumen.settingsSearch.help.admin-sonarr':
+    'Määritä Sonarr-instanssit TV-sarjojen ja animen automaattista hankintaa varten.',
+  'lumen.settingsSearch.help.admin-lidarr':
+    'Määritä Lidarr-instanssit albumien ja muun musiikin automaattista hankintaa varten.',
+  'lumen.settingsSearch.help.admin-aurral':
+    'Määritä Aurral-yhteydet kappaleita, soittolistoja ja selaimessa toistamista varten.',
+  'lumen.settingsSearch.help.admin-books':
+    'Määritä BookshelfNG-, Readarr-, Bindery- tai Bookorbit-palvelut kirja- ja äänikirjapyyntöjä varten.',
+  'lumen.settingsSearch.help.admin-lazylibrarian':
+    'Määritä LazyLibrarian-instanssit e-kirja- ja äänikirjapyyntöjen automatisointia varten.',
+  'lumen.settingsSearch.help.admin-mylar':
+    'Määritä Mylar3-palvelut sarjakuvalehtiä ja -sarjoja varten.',
+  'lumen.settingsSearch.help.admin-kapowarr':
+    'Määritä Kapowarr-palvelut digitaalisia sarjakuvakokoelmia varten.',
+  'lumen.settingsSearch.help.admin-backissue':
+    'Määritä BackIssue-instanssit sarjakuva- ja aikakauslehtien numeroita varten.',
+  'lumen.settingsSearch.help.admin-whisparr':
+    'Määritä Whisparr v3 -palvelut aikuisviihdekategorian mediapyyntöjä varten.',
+  'lumen.settingsSearch.help.admin-sportarr':
+    'Määritä Sportarr-yhteydet urheilutapahtumia ja automaattista tallennusta varten.',
+  'lumen.settingsSearch.help.admin-tunerr':
+    'Yhdistä Tunerr suoran TV:n ohjelmaopassyötteitä, kanavien yhdistämistä ja Sportarrin ohjelmaoppaan synkronointia varten.',
+  'lumen.settingsSearch.help.admin-soulseek':
+    'Määritä Soulseek-integraatio musiikin hankintaa varten.',
+  'lumen.settingsSearch.help.admin-software-acquisition':
+    'Määritä Romarr, Questarr, emulointiluettelot ja Steam-kirjaston tuontiin tarvittavat tunnistetiedot.',
+  'lumen.settingsSearch.help.admin-recognition':
+    'Ota käyttöön jakamalla pyytäminen sekä ladattujen kuvakaappausten paikallinen tekstintunnistus (OCR) ja tunnistus kuvia tulkitsevalla tekoälyllä.',
+  'lumen.settingsSearch.help.admin-swipe':
+    'Ota käyttöön suositusten Pyyhkäise-tila ja määritä Anthropic- tai OpenAI-mallit suosituksia varten.',
+  'lumen.settingsSearch.help.admin-prowlarr':
+    'Yhdistä Prowlarr vuorovaikutteista indeksointipalveluhakua, kategorioiden vastaavuuksia ja indeksointipalvelujen diagnostiikkaa varten.',
+  'lumen.settingsSearch.help.admin-prowlarr-search-limits':
+    'Rajoita, montako Prowlarrin indeksointipalveluhakua käyttäjä voi tehdä minuutissa.',
+  'lumen.settingsSearch.help.admin-download-clients':
+    'Yhdistä qBittorrent, Transmission, Deluge, rTorrent, SABnzbd tai TorrentNG, jotta näet latausten tilan reaaliajassa.',
+  'lumen.settingsSearch.help.admin-download-refresh':
+    'Määritä, kuinka usein SeerrNG tarkistaa latausten etenemisen yhdistetyistä latausohjelmista.',
+  'lumen.settingsSearch.help.admin-connection-hosts':
+    'Tallenna konenimiä ja IP-osoitteita uudelleenkäyttöä varten sisäisten Docker- tai lähiverkkopalvelujen URL-osoitteissa.',
+  'lumen.settingsSearch.help.admin-discovery-credentials':
+    'Määritä palvelimen API-tunnistetiedot Trakt-, AniList- ja Simkl-integraatioita varten.',
+  'lumen.settingsSearch.help.admin-discovery-regions':
+    'Määritä Tutustu-näkymän ja suoratoistopalvelujen oletusalueet sekä näytettävät genret tai alueet.',
+  'lumen.settingsSearch.help.admin-automatic-blocklist':
+    'Piilota Tutustu-näkymästä automaattisesti nimikkeet, jotka vastaavat estettyjä TMDB-tunnisteita tai genrejä.',
+  'lumen.settingsSearch.help.admin-streaming-policy':
+    'Estä pyyntö tai näytä varoitus, kun käyttäjä pyytää nimikettä, joka on jo saatavilla hänen suoratoistopalveluissaan.',
+  'lumen.settingsSearch.help.admin-curated-packs':
+    'Julkaise tai poista jaettuja JSON-paketteja, jotka korjaavat nimikkeiden täsmäytyksen eri sisältölähteissä.',
+  'lumen.settingsSearch.help.admin-metadata-video':
+    'Valitse, haetaanko TV-sarjojen ja animen metatiedot TMDB:stä vai TheTVDB:stä.',
+  'lumen.settingsSearch.help.admin-metadata-music':
+    'Säädä MusicBrainzin ja Cover Art Archiven rinnakkaisten pyyntöjen määrää ja pyyntötahtia sekunnissa.',
+  'lumen.settingsSearch.help.admin-metadata-books':
+    'Salli kirjapyynnöt vain vahvistetuista painoksista, joiden kolmekirjaiminen kielikoodi on sallittu.',
+  'lumen.settingsSearch.help.admin-metadata-credentials':
+    'Anna halutessasi TVDB:n, MusicBrainzin ja Cover Art Archiven API-tunnukset tai yhteystietomerkkijonot.',
+  'lumen.settingsSearch.help.admin-member-experience':
+    'Määritä instanssin brändi, jäsenten asetusten oletusarvot ja lukitukset sekä Sinä-sivun näkyvyys.',
+  'lumen.settingsSearch.help.admin-lumen-signin-server':
+    'Muokkaa mediapalvelimen tuotenimeä, kirjautumispainikkeiden asettelua ja oheislinkkejä.',
+  'lumen.settingsSearch.help.admin-lumen-login-full-seerr':
+    'Näyttää kirjautumissivulla painikkeen, joka avaa SeerrNG:n täyden käyttöliittymän. Poista asetus käytöstä, jos haluat pitää käyttäjät Lumenissa.',
+  'lumen.settingsSearch.help.admin-lumen-branding':
+    'Määritä Lumenin brändinimi, lataa oma logo ja välilehden kuvake sekä valitse logon kehystys.',
+  'lumen.settingsSearch.help.admin-lumen-defaults':
+    'Valitse kaikille oletusteema ja pyyntöasetusten oletusarvot tai lukitse asetukset, jotta jäsenet eivät voi muuttaa niitä.',
+  'lumen.settingsSearch.help.admin-lumen-discover-rows':
+    'Määritä Tutustu-sivun hyllyjen oletusnäkyvyys ja lukitukset jäsenten tileillä.',
+  'lumen.settingsSearch.help.admin-lumen-music-apps':
+    'Valitse, mitkä musiikkisoittimet (Plex, Aurral, Hearth) näkyvät jäsenille ja mikä niistä on oletussoitin.',
+  'lumen.settingsSearch.help.admin-lumen-you-page':
+    'Piilota Sinä-sivun yksittäisiä osioita tai koko sivu jäseniltä, joilla ei ole ylläpito-oikeuksia.',
+  'lumen.settingsSearch.help.admin-lumen-config-json':
+    'Tallenna muutokset kaikille, kopioi tai lataa lumen-config.json tai tuo olemassa oleva asetustiedosto.',
+  'lumen.settingsSearch.help.admin-notifications-email':
+    'Määritä sähköposti-ilmoitusten yleiset SMTP-asetukset, lähettäjätiedot, salaus ja PGP-allekirjoitus.',
+  'lumen.settingsSearch.help.admin-notifications-discord':
+    'Anna Discord-webhookin URL-osoite ja valitse, mistä palvelintapahtumista lähetetään viesti.',
+  'lumen.settingsSearch.help.admin-notifications-slack':
+    'Anna Slack-webhookin URL-osoite ja määritä kanavalle vuorovaikutteisia tai tiedottavia ilmoituksia.',
+  'lumen.settingsSearch.help.admin-notifications-telegram':
+    'Anna Telegram-botin tunnus ja keskustelun tunniste automaattisia palvelinilmoituksia varten.',
+  'lumen.settingsSearch.help.admin-notifications-pushbullet':
+    'Määritä koko palvelimen Pushbullet-käyttötunnus ja kanavan tunniste.',
+  'lumen.settingsSearch.help.admin-notifications-pushover':
+    'Määritä Pushoverin sovellus- ja käyttäjäavaimet mobiililaitteiden push-ilmoituksia varten.',
+  'lumen.settingsSearch.help.admin-notifications-gotify':
+    'Anna itse ylläpidetyn Gotify-palvelimen URL-osoite ja sovellustunnus.',
+  'lumen.settingsSearch.help.admin-notifications-ntfy':
+    'Lähetä ilmoituksia ntfy-palvelimen URL-osoitteeseen valittuun aiheeseen ja käytä tarvittaessa tunnistautumista.',
+  'lumen.settingsSearch.help.admin-notifications-webhook':
+    'Lähetä mukautettua JSON-dataa HTTP-webhookin osoitteeseen mukautetuilla otsakkeilla.',
+  'lumen.settingsSearch.help.admin-notifications-webpush':
+    'Ota selaimen Web Push -ilmoitukset käyttöön instanssin kaikille käyttäjille.',
+  'lumen.settingsSearch.help.admin-network':
+    'Määritä CSRF-suojaus, IPv4-etusija, luotetut välityspalvelimet, aikakatkaisut, lähtevän liikenteen välityspalvelin ja HTTPS.',
+  'lumen.settingsSearch.help.admin-csrf-protection':
+    'Hylkää HTTPS-käytössä selaimen tilaa muuttavat pyynnöt, jotka tulevat toiselta sivustolta.',
+  'lumen.settingsSearch.help.admin-force-ipv4':
+    'Selvitä IPv4-osoitteet ennen IPv6-osoitteita, kun muodostat yhteyden ulkoisiin palveluihin.',
+  'lumen.settingsSearch.help.admin-trust-proxy':
+    'Käytä välitettyjä asiakasotsakkeita, kun SeerrNG on nginxin, Caddyn tai Traefikin takana.',
+  'lumen.settingsSearch.help.admin-api-timeout':
+    'Määritä sekunteina, kuinka kauan SeerrNG enintään odottaa vastausta ulkoiselta API-rajapinnalta.',
+  'lumen.settingsSearch.help.admin-dns-cache-settings':
+    'Ota käyttöön muistissa toimiva DNS-välimuisti ja määritä tarvittaessa TTL:n vähimmäis- tai enimmäisarvo.',
+  'lumen.settingsSearch.help.admin-outbound-proxy':
+    'Ohjaa ulkoisiin palveluihin lähtevä HTTP- ja HTTPS-liikenne HTTP- tai SOCKS-välityspalvelimen kautta.',
+  'lumen.settingsSearch.help.admin-proxy-password':
+    'Päivitä tai tyhjennä lähtevän liikenteen välityspalvelimen tunnistautumiseen käytettävä salasana.',
+  'lumen.settingsSearch.help.admin-proxy-bypass':
+    'Ohita lähtevän liikenteen välityspalvelin paikallisten aliverkkojen tai lueteltujen isäntänimien osalta.',
+  'lumen.settingsSearch.help.admin-https-tls':
+    'Ota HTTPS käyttöön suoraan SeerrNG-palvelimessa itse allekirjoitetulla tai omalla varmenteella.',
+  'lumen.settingsSearch.help.admin-jobs':
+    'Tarkista cron-ajastukset, käynnistä ajoja käsin, keskeytä töitä tai peruuta käynnissä olevia taustatehtäviä.',
+  'lumen.settingsSearch.help.admin-logs':
+    'Hae reaaliaikaisista palvelinlokeista, suodata vakavuustason mukaan ja kopioi lokimerkintöjä.',
+  'lumen.settingsSearch.help.admin-caches':
+    'Seuraa API-vastausten välimuistien osumaprosentteja ja tyhjennä yksittäisiä välimuisteja.',
+  'lumen.settingsSearch.help.admin-image-caches':
+    'Tarkista välimuistissa olevien TMDB-kuvien ja profiilikuvien määrät sekä niiden levytilan käyttö.',
+  'lumen.settingsSearch.help.admin-dns-cache-stats':
+    'Tarkastele DNS-hakuvälimuistin ajonaikaisia mittareita ja osumaprosentteja.',
+  'lumen.settingsSearch.help.admin-about':
+    'Tarkista palvelimen versio, commit-tila ja aikavyöhyke sekä tutustu julkaisutietoihin ja tekijätietoihin.',
+  'lumen.adminSettings.lockNonAdminsTitle':
+    'Pidä muut kuin ylläpitäjät Lumenissa',
+  'lumen.adminSettings.lockNonAdminsHelp':
+    'Ohjaa kirjautumattomat kävijät ja muut kuin ylläpitäjät perinteisiltä SeerrNG-sivuilta mukana toimitettavaan Lumeniin ja piilota SeerrNG-linkit kirjautumissivulta.',
+  'lumen.adminSettings.generalSettingsLink': 'Yleiset asetukset',
+  'lumen.adminSettings.signInMethodsTitle': 'Kirjautumistavat',
+  'lumen.adminSettings.signInMethodsHelp':
+    'Kirjautumistavat (vain Plex, paikallinen kirjautuminen ja OpenID) määritetään kirjautumisasetuksissa.',
+  'lumen.adminSettings.signInMethodsLink': 'Kirjautumistavat',
+  'lumen.settingsSearch.help.admin-lumen-lock-non-admins':
+    'Ohjaa kirjautumattomat kävijät ja muut kuin ylläpitäjät perinteisiltä SeerrNG-sivuilta mukana toimitettavaan Lumeniin ja piilota SeerrNG-linkit kirjautumissivulta.',
+  'lumen.settingsSearch.help.admin-lumen-signin-methods':
+    'Kirjautumistavat (vain Plex, paikallinen kirjautuminen ja OpenID) määritetään kirjautumisasetuksissa.',
+  'lumen.experience.template.simple.name': 'Yksinkertainen',
+  'lumen.experience.template.simple.description':
+    'Tutustu, Haku ja Pyynnöt sekä Sinä-osion tärkeimmät asetukset. Piilottaa edistyneet työkalut, valitsimet, arvosanojen ponnahdusikkunat ja ylimääräiset osiot.',
+  'lumen.experience.template.standard.name': 'Vakio',
+  'lumen.experience.template.standard.description':
+    'Lumen toimii oletusasetusten mukaisesti. Käyttäjä voi mukauttaa näkymää ilman lisärajoituksia.',
+  'lumen.experience.template.full.name': 'Kattava',
+  'lumen.experience.template.full.description':
+    'Näyttää kaikki luettelot, Tutustu-näkymän sisältörivit, valitsimet ja Sinä-näkymän osiot, joihin tilillä on käyttöoikeus.',
+  'lumen.experience.menu.discoverHelp':
+    'Etusivun pääsyöte, jossa on koottuja sisältörivejä ja suosituksia.',
+  'lumen.experience.menu.searchHelp':
+    'Hakukenttä, puhelinten Haku-välilehti ja /search-sivu.',
+  'lumen.experience.menu.moviesHelp':
+    'Sivupalkin Selaa elokuvia -kohta ja Tutustu-näkymän elokuvasuodatin.',
+  'lumen.experience.menu.seriesHelp':
+    'Sivupalkin Selaa sarjoja -kohta ja Tutustu-näkymän sarjasuodatin.',
+  'lumen.experience.menu.booksHelp':
+    'Kirjat-kategoria valikossa, Tutustu-näkymässä ja haussa.',
+  'lumen.experience.menu.audiobooksHelp':
+    'Äänikirjat-kategoria valikossa, Tutustu-näkymässä ja haussa.',
+  'lumen.experience.menu.musicHelp':
+    'Musiikkiluettelo ja musiikkipyyntöjen sivut.',
+  'lumen.experience.menu.podcastsHelp':
+    'Podcastluettelo ja podcastpyyntöjen sivut.',
+  'lumen.experience.menu.comicsHelp':
+    'Sarjakuvaluettelo ja sarjakuvapyyntöjen sivut.',
+  'lumen.experience.menu.magazinesHelp':
+    'Aikakauslehtiluettelo ja aikakauslehtipyyntöjen sivut.',
+  'lumen.experience.menu.gamesHelp': 'Peliluettelo, Pelihaku ja Omat pelit.',
+  'lumen.experience.menu.softwareHelp':
+    'Ohjelmistojen pyyntötoiminto Pelit-osiossa.',
+  'lumen.experience.menu.patchesHelp':
+    'ROM-käännösten ja fanien tekemien korjaustiedostojen osio.',
+  'lumen.experience.menu.sportsHelp': 'Urheilutapahtumien luettelo ja pyynnöt.',
+  'lumen.experience.menu.adultHelp':
+    'Aikuisviihde-kategoria (edellyttää myös tilin käyttöoikeutta).',
+  'lumen.experience.menu.bookRecommendationsHelp':
+    'Sivu, jolla on tekoälyn räätälöimiä kirjasuosituksia ja ehdotuksia samankaltaisista kirjoista.',
+  'lumen.experience.menu.collectorPicksHelp': 'Yhteisön valikoimia albumeita.',
+  'lumen.experience.menu.shareHelp':
+    'Tunnista mediasisältö liittämällä linkki tai tiedoston tiiviste.',
+  'lumen.experience.menu.requestsHelp':
+    'Saapuneiden pyyntöjen välilehti ja pyyntöjen kohta sivupalkissa.',
+  'lumen.experience.menu.followingHelp':
+    'Seuratut artistit ja kirjailijat sekä ilmoitukset tulevista julkaisuista.',
+  'lumen.experience.menu.downloadsHelp':
+    'Aktiivinen latausjono (edellyttää myös käyttöoikeutta).',
+  'lumen.experience.menu.indexerSearchHelp':
+    'Julkaisujen suora haku (edellyttää myös käyttöoikeutta).',
+  'lumen.experience.menu.issuesHelp':
+    'Luettelo ilmoitetuista toisto- ja tiedosto-ongelmista.',
+  'lumen.experience.menu.blocklistHelp':
+    'Estettyjen nimikkeiden luettelo (edellyttää myös käyttöoikeutta).',
+  'lumen.experience.menu.watchlistHelp':
+    'Synkronoidun katselulistan nimikkeet.',
+  'lumen.experience.menu.myMediaHelp':
+    'Selaa mediakirjastossa jo saatavilla olevaa sisältöä.',
+  'lumen.experience.menu.swipeHelp':
+    'Löydä nopeasti elokuvia ja sarjoja kortteja pyyhkäisemällä.',
+  'lumen.experience.menu.watchSessionsHelp':
+    'Äänestä kotitalouden yhteisissä katseluistunnoissa.',
+  'lumen.experience.menu.recordingsHelp':
+    'Suorien TV-lähetysten DVR-tallenteet, kun suoran TV:n asetukset on määritetty.',
+  'lumen.experience.menu.calendarHelp':
+    'Tulevat jaksot ja julkaisut kalenterinäkymässä.',
+  'lumen.experience.menu.comingSoonHelp':
+    'Oma Tulossa pian -sivu sivupalkissa.',
+  'lumen.experience.menu.providersHelp':
+    'Selaa valikoimaa suoratoistopalvelun mukaan.',
+  'lumen.experience.menu.youHelp':
+    'Henkilökohtaisten asetusten sivu. Jos piilotat sen, profiilikuvasta avautuu Oma profiili.',
+  'lumen.experience.area.menu': 'Valikko',
+  'lumen.experience.area.discover': 'Tutustu',
+  'lumen.experience.area.requesting': 'Pyyntöjen tekeminen',
+  'lumen.experience.area.youPage': 'Sinä-sivu',
+  'lumen.experience.area.settings': 'Asetukset',
+  'lumen.experience.membersSee': 'Näkyy jäsenille',
+  'lumen.experience.hidden': 'Piilotettu',
+  'lumen.experience.changed': 'Muutettu',
+  'lumen.experience.revertChoice': 'Kumoa muutos',
+  'lumen.experience.profileName': 'Profiilin nimi',
+  'lumen.experience.basedOn': 'Perustuu malliin {template}',
+  'lumen.experience.previewAs': 'Esikatsele käyttäjänä {name}',
+  'lumen.experience.resetToTemplate': 'Palauta mallin {template} asetukset',
+  'lumen.experience.overridesIntro':
+    'Muutokset täydentävät profiilin {profile} asetuksia ja koskevat vain tätä henkilöä.',
+  'lumen.experience.clearChanges': 'Poista muutokset',
+  'lumen.experience.areasLabel': 'Jäsenkokemuksen osa-alueet',
+  'lumen.experience.discover.configuredShelves':
+    'Mukautetut hyllyt Tutustu-sivulla',
+  'lumen.experience.discover.configuredShelvesHelp':
+    'Ylläpidon määrittämät mukautetut rivit Tutustu-sivulla.',
+  'lumen.experience.discover.bookShelves': 'Kirja- ja äänikirjahyllyt',
+  'lumen.experience.discover.bookShelvesHelp':
+    'Henkilökohtaiset lukuhyllyt Tutustu-sivulla.',
+  'lumen.experience.discover.ratingsPopover':
+    'Arvosanojen tietoruudut korteissa',
+  'lumen.experience.discover.ratingsPopoverHelp':
+    'Elokuva- ja sarjakorttien arvosanojen tiedot avautuvat, kun viet osoittimen arvosanamerkin päälle tai napautat sitä.',
+  'lumen.experience.requesting.serverQualityPicker':
+    'Palvelimen, laadun ja 4K-tarkkuuden valinta',
+  'lumen.experience.requesting.serverQualityPickerHelp':
+    'Jäsenet, joilla on tarvittavat oikeudet, voivat valita Radarr-, Sonarr- tai Readarr-palvelimen, 4K- tai HD-tarkkuuden, laatuprofiilin ja juurikansion.',
+  'lumen.experience.requesting.seasonPicker': 'Kausien ja jaksojen valinta',
+  'lumen.experience.requesting.seasonPickerHelp':
+    'Näytä sarjoissa kausikohtaiset valintaruudut ja Valitse kaudet -painikkeet. Jos valinta on piilotettu, pyyntö koskee koko sarjaa.',
+  'lumen.experience.requesting.narratorChoice': 'Äänikirjan lukijan valinta',
+  'lumen.experience.requesting.narratorChoiceHelp':
+    'Pyydä jäsentä valitsemaan, kenen lukeman version hän haluaa, ennen äänikirjapyynnön lähettämistä.',
+  'lumen.experience.requesting.quickRequest': 'Pikapyyntö julisteesta',
+  'lumen.experience.requesting.quickRequestHelp':
+    'Näytä pikapyyntöpainikkeet, kun osoitin on julisteen päällä, ja myös kosketusnäytön korteissa.',
+  'lumen.experience.requesting.quickRequestOptions':
+    'Pikapyyntöjen valintapaneeli',
+  'lumen.experience.requesting.quickRequestOptionsHelp':
+    'Pyydä valitsemaan palvelin ja kansio, kun pikapyyntö tehdään julisteesta, sen sijaan että pyyntö lähtisi oletusasetuksilla yhdellä painalluksella.',
+  'lumen.experience.youPage.showPage': 'Sinä-sivu ja -välilehti',
+  'lumen.experience.youPage.showPageHelp':
+    'Kun Sinä-välilehti on piilotettu, profiilikuvasta avautuu Oma profiili.',
+  'lumen.experience.defaultTheme': 'Aloitusteema',
+  'lumen.experience.defaultThemeHelp':
+    'Käytössä, kunnes jäsen valitsee oman teemansa.',
+  'lumen.experience.filterSettings': 'Suodata henkilökohtaisia asetuksia',
+  'lumen.experience.sectionTitle': 'Jäsenkokemuksen profiilit',
+  'lumen.experience.sectionHelp':
+    'Valitse profiilin avulla, mitä jäsenet näkevät. Ylläpitäjät näkevät aina kaiken paitsi esikatselussa.',
+  'lumen.experience.backToProfiles': 'Takaisin jäsenkokemuksen profiileihin',
+  'lumen.experience.resetDone':
+    'Mallin {template} oletusasetukset palautettiin.',
+  'lumen.experience.customBase': 'Mukautettu',
+  'lumen.experience.onePerson': '1 henkilö',
+  'lumen.experience.peopleCount': '{count} henkilöä',
+  'lumen.experience.defaultBadge': 'Oletus kaikille',
+  'lumen.experience.edit': 'Muokkaa',
+  'lumen.experience.makeDefault': 'Aseta oletukseksi',
+  'lumen.experience.rename': 'Nimeä uudelleen',
+  'lumen.experience.duplicate': 'Kopioi',
+  'lumen.experience.copyName': '{name} (kopio)',
+  'lumen.experience.delete': 'Poista',
+  'lumen.experience.templatesHeading': 'Valmiit mallit',
+  'lumen.experience.templatesHelp':
+    'Malleja ei voi muokata suoraan. Voit luoda oman profiilin mallin pohjalta.',
+  'lumen.experience.useAsStartingPoint': 'Käytä pohjana',
+  'lumen.experience.newFromTemplateTitle': 'Luo profiili',
+  'lumen.experience.renameTitle': 'Nimeä profiili uudelleen',
+  'lumen.experience.duplicateTitle': 'Kopioi profiili',
+  'lumen.experience.newFromTemplateBody':
+    'Anna uudelle profiilille nimi, jonka tunnistat Käyttäjät-sivulla.',
+  'lumen.experience.renameBody': 'Profiiliin liitetyt jäsenet pysyvät siinä.',
+  'lumen.experience.duplicateBody':
+    'Luo muokattavan kopion, jossa on samat asetukset.',
+  'lumen.experience.saveName': 'Tallenna nimi',
+  'lumen.experience.createProfile': 'Luo profiili',
+  'lumen.experience.cancel': 'Peruuta',
+  'lumen.experience.deleteTitle': 'Poistetaanko {name}?',
+  'lumen.experience.deleteMoveBody':
+    'Profiili {name} on käytössä {count} henkilöllä. Valitse ensin, mihin profiiliin heidät siirretään.',
+  'lumen.experience.deleteEmptyBody':
+    'Tämä poistaa profiilin {name} Lumenista.',
+  'lumen.experience.movePeopleTo': 'Siirrä jäsenet profiiliin',
+  'lumen.experience.assignmentsSaved':
+    'Jäsenkokemuksen asetukset päivitettiin.',
+  'lumen.experience.assignmentsSaveFailed':
+    'Jäsenkokemuksen asetuksia ei voitu tallentaa.',
+  'lumen.experience.bulkToolbarAria':
+    'Jäsenkokemusprofiilin määrittäminen usealle jäsenelle',
+  'lumen.experience.selectAll': 'Kaikki',
+  'lumen.experience.selectJoinedMonth': 'Liittyneet tässä kuussa',
+  'lumen.experience.selectHasChanges': 'On muutoksia',
+  'lumen.experience.onProfilePick': 'Profiilin mukaan',
+  'lumen.experience.selectOnProfileAria':
+    'Pikavalitse profiilia käyttävät henkilöt',
+  'lumen.experience.chooseProfile': 'Valitse profiili…',
+  'lumen.experience.onProfileOption': 'Käytössä: {name}',
+  'lumen.experience.clearSelection': 'Tyhjennä valinta',
+  'lumen.experience.setProfileAction': 'Aseta profiili…',
+  'lumen.experience.profilePlusOneChange': '{name} + 1 muutos',
+  'lumen.experience.profilePlusChanges': '{name} + {count} muutosta',
+  'lumen.experience.selectPerson': 'Valitse {name}',
+  'lumen.experience.adminSeesAll': 'Ylläpitäjä · näkee kaiken',
+  'lumen.experience.personProfileAria': 'Jäsenkokemusprofiili: {name}',
+  'lumen.experience.customise': 'Mukauta',
+  'lumen.experience.bulkConfirmOne':
+    'Aseta profiili {profile} yhdelle henkilölle',
+  'lumen.experience.bulkConfirm': 'Aseta profiili {profile} {count} henkilölle',
+  'lumen.experience.bulkTitle': 'Aseta jäsenkokemusprofiili',
+  'lumen.experience.bulkBodyOne':
+    'Valitse jäsenkokemusprofiili yhdelle valitulle henkilölle.',
+  'lumen.experience.bulkBody':
+    'Valitse jäsenkokemusprofiili {count} valitulle henkilölle.',
+  'lumen.experience.targetProfile': 'Profiili',
+  'lumen.experience.keepCustomChanges': 'Säilytä mukautukset',
+  'lumen.experience.keepCustomChangesHelp':
+    'Säilytä kunkin henkilön asetuskohtaiset mukautukset uudessa profiilissa.',
+  'lumen.experience.clearCustomChanges': 'Poista mukautukset',
+  'lumen.experience.clearCustomChangesHelp':
+    'Ota valituille henkilöille käyttöön uuden profiilin oletusasetukset ilman mukautuksia.',
+  'lumen.experience.preview.bannerAria': 'Jäsenkokemuksen esikatselun ohjaimet',
+  'lumen.experience.preview.banner': 'Esikatselu käyttäjänä: {name}',
+  'lumen.experience.preview.exit': 'Lopeta',
+  'lumen.experience.featureHidden':
+    'Jäsenkokemusprofiilisi piilottaa tämän osion.',
+  'lumen.experience.migrationFailed':
+    'Jäsenkokemusprofiilien tuonti tiedostosta lumen-config.json epäonnistui.',
+  'lumen.experience.loadFailed':
+    'Jäsenkokemusprofiilien lataaminen palvelimelta epäonnistui. Yritä uudelleen ennen profiilien muokkaamista, jotta käyttäjien nykyiset profiilivalinnat säilyvät.',
+  'lumen.experience.maxProfilesReached': 'Voit luoda enintään 50 profiilia.',
+  'lumen.admin.nav.overviewHome': 'Yleiskatsaus ja käyttöönotto',
+  'lumen.admin.dest.requestRules': 'Pyyntöjen säännöt ja oletukset',
+  'lumen.admin.dest.ageRating': 'Ikärajat',
+  'lumen.admin.dest.aiProvider': 'Tekoälypalvelun tarjoaja',
+  'lumen.admin.dest.requestLimits': 'Pyyntörajat',
+  'lumen.adminRail.aria': 'Ylläpidon osiot',
+  'lumen.adminRail.sectionsButton': 'Osiot',
+  'lumen.adminRail.moreTools': 'Työkalut ja aiheeseen liittyvät sivut',
+  'lumen.adminRail.canonical': 'Ensisijainen',
+  'lumen.adminRail.summary.overview':
+    'Käyttöönoton tarkistuslista, palvelun yleinen toimintatila, viimeaikaiset ongelmat ja palvelimen tunnistetiedot.',
+  'lumen.adminRail.summary.people':
+    'Hallitse tilejä, käyttöoikeuksia, ikärajojen oletuksia ja pyyntöjen oletusrajoja.',
+  'lumen.adminRail.summary.requests':
+    'Hallitse palvelimen pyyntösääntöjä, käytössä olevia mediakategorioita ja kohteiden ohitussääntöjä.',
+  'lumen.adminRail.summary.mediaServers':
+    'Seuraa ja määritä Plex-, Jellyfin- ja Emby-palvelimia sekä luku- ja musiikkipalvelimia.',
+  'lumen.adminRail.summary.apps':
+    'Radarrin, Sonarrin, Lidarrin, Aurralin, Bookshelfin, sarjakuvien, suoran TV:n, ohjelmistojen ja työkalujen reaaliaikainen tila ja asetukset.',
+  'lumen.adminRail.summary.downloads':
+    'Seuraa latausohjelmia, Prowlarrin indeksointipalvelujen kattavuutta ja uudelleenkäytettäviä lähiverkon konenimiä.',
+  'lumen.adminRail.summary.discovery':
+    'Määritä Trakt-, AniList- ja Simkl-integraatiot, alueet, metatietojen tarjoajat ja tekoälypalvelujen yhteiset asetukset.',
+  'lumen.adminRail.summary.experience':
+    'Käyttökokemusprofiilit, jäsenille näkyvät valikkokohdat, brändäys, oletusasetukset ja lumen-config.json.',
+  'lumen.adminRail.summary.notifications':
+    'Määritä palvelimen laajuiset ilmoituskanavat, kuten sähköposti, Discord, Slack, Telegram ja push-ilmoitukset.',
+  'lumen.adminRail.summary.system':
+    'Verkkoturvallisuus, käänteinen välityspalvelin, HTTPS, ajastetut tehtävät, lokit, välimuistit ja palvelimen versiotiedot.',
+  'lumen.adminRail.page.overviewHome':
+    'Katso käyttöönoton tarkistuslista, palvelujen ajantasainen tila ja viimeisimmät ongelmat.',
+  'lumen.adminRail.page.setupGuide':
+    'Ota palvelin käyttöön vaiheittaisen oppaan avulla.',
+  'lumen.adminRail.page.general':
+    'Sovelluksen nimi, julkinen URL-osoite, API-avain, tuonti Spotifysta ja polkujen vastaavuudet.',
+  'lumen.adminRail.page.users':
+    'Hallitse käyttäjätilejä, käyttäjäkohtaisia käyttöoikeuksia, kiintiöitä ja käyttökokemusprofiileja.',
+  'lumen.adminRail.page.ageRating':
+    'Palvelimen ikärajoitusten, sisältöluokitusrajojen ja aikuisviihteen näkyvyyden ensisijaiset asetukset.',
+  'lumen.adminRail.page.requestLimits':
+    'Kaikkien mediakategorioiden palvelinkohtaisten oletuspyyntökiintiöiden ensisijaiset asetukset.',
+  'lumen.adminRail.page.requests':
+    '4K-sisällön, osittaisten sarjojen, erikoisjaksojen, katseluehtojen, suoratoistokäytäntöjen ja uusien käyttäjien oletusasetusten ensisijainen hallintapaikka.',
+  'lumen.adminRail.page.categories':
+    'Ota mediakategorioita käyttöön tai poista niitä käytöstä koko palvelimella tai uusilta tileiltä.',
+  'lumen.adminRail.page.overrideRules':
+    'Ohjaa ehtoja vastaavat pyynnöt määritettyihin laatuprofiileihin, kansioihin ja tunnisteisiin.',
+  'lumen.adminRail.page.mediaLibraries':
+    'Määritä Plex-, Jellyfin-, Emby- ja Tautulli-yhteydet sekä kirjastojen tarkistukset.',
+  'lumen.adminRail.page.jellystat':
+    'Yhdistä Jellystat Jellyfinin ja Embyn katselutilastoja varten.',
+  'lumen.adminRail.page.navidrome':
+    'Yhdistä Navidrome, jotta musiikkikirjaston saatavuus- ja toistotiedot pysyvät ajan tasalla.',
+  'lumen.adminRail.page.audiobookshelf':
+    'Yhdistä Audiobookshelf, jotta voit synkronoida kirjojen, äänikirjojen ja podcastien kirjastot.',
+  'lumen.adminRail.page.kavita':
+    'Yhdistä Kavita, jotta voit synkronoida sarjakuvien, mangan, aikakauslehtien ja e-kirjojen kirjastot.',
+  'lumen.adminRail.page.readmeabook':
+    'Yhdistä ReadMeABook, jotta voit seurata ja toteuttaa äänikirjapyyntöjä.',
+  'lumen.adminRail.page.readerDelivery':
+    'Yhdistä Grimmory tai BookOrbit ja hallitse Kobo- ja OPDS-lukuhyllyjä.',
+  'lumen.adminRail.page.libraryMigration':
+    'Esikatsele BookshelfNG:n kirjailijakansioiden siirtoja ja siirrä kansioita juurikansioiden välillä.',
+  'lumen.adminRail.page.radarr':
+    'Tavallisten ja 4K-elokuvien hankintapalvelut.',
+  'lumen.adminRail.page.sonarr': 'TV-sarjojen ja animen hankintapalvelut.',
+  'lumen.adminRail.page.lidarr':
+    'Albumien ja artistien musiikin hankintapalvelut.',
+  'lumen.adminRail.page.aurral':
+    'Kappalepyynnöt, soittolistat ja toisto selaimessa.',
+  'lumen.adminRail.page.readarr':
+    'BookshelfNG-, Readarr-, Bindery- ja BookOrbit-kohteet.',
+  'lumen.adminRail.page.lazylibrarian':
+    'E-kirjojen ja äänikirjojen automaattinen hankinta.',
+  'lumen.adminRail.page.mylar':
+    'Sarjakuvasarjojen ja yksittäisten numeroiden hankinta.',
+  'lumen.adminRail.page.kapowarr': 'Digitaaliset sarjakuvakokoelmat.',
+  'lumen.adminRail.page.backissue':
+    'Aikakauslehtien ja sarjakuvien numeroiden hankinta.',
+  'lumen.adminRail.page.whisparr': 'Aikuisviihteen hankintapalvelimet.',
+  'lumen.adminRail.page.sportarr':
+    'Urheilutapahtumien aikataulutus ja hankinta.',
+  'lumen.adminRail.page.tunerr':
+    'Suoran TV:n ohjelmaopassyötteet, kanavat ja DVR-tallenteet.',
+  'lumen.adminRail.page.soulseek': 'Musiikin hankinta slskdN-vertaisverkosta.',
+  'lumen.adminRail.page.softwareAcquisition':
+    'Romarr, Questarr, emulaatioluettelot ja tuonti Steamista.',
+  'lumen.adminRail.page.recognition':
+    'Pyynnön luominen jakamalla, paikallinen tekstintunnistus (OCR) ja kuvakaappausten rajoitukset.',
+  'lumen.adminRail.page.swipe': 'Pyyhkäise-näkymän suosituskorttien valinnat.',
+  'lumen.adminRail.page.downloadClients':
+    'Yhdistä qBittorrent, Transmission, Deluge, rTorrent, SABnzbd ja TorrentNG.',
+  'lumen.adminRail.page.prowlarr':
+    'Indeksointipalveluhaun yhteys, kyselyrajat, kategorioiden vastaavuudet ja diagnostiikka.',
+  'lumen.adminRail.page.connectionHosts':
+    'Uudelleenkäytettävät Dockerin ja lähiverkon sisäiset isäntänimet palveluyhteyksille.',
+  'lumen.adminRail.page.discovery':
+    'Traktin, AniListin ja Simklin tunnistetiedot, oletusalueet, estolistat ja identiteettipaketit.',
+  'lumen.adminRail.page.metadata':
+    'TVDB, TMDB, MusicBrainz, Hardcover, kirjojen kielisäännöt ja tunnistetiedot.',
+  'lumen.adminRail.page.ai':
+    'Anthropic- ja OpenAI-yhteensopivan tekoälypohjaisen järjestämisen ja kuvantunnistuksen keskitetyt asetukset.',
+  'lumen.adminRail.page.lumen':
+    'Hallinnoi käyttöprofiileja, brändäystä, kirjautumislukituksia, musiikkisovelluksia ja oletusasetuksia.',
+  'lumen.adminRail.page.notifications':
+    'Määritä SMTP-sähköposti, Discord, Slack, Telegram, Gotify, ntfy, Pushover ja Web Push.',
+  'lumen.adminRail.page.network':
+    'CSRF-suojaus, luotettu välityspalvelin, ylläpidolle sallittujen verkkojen luettelot, lähtevän liikenteen välityspalvelin ja TLS.',
+  'lumen.adminRail.page.jobs':
+    'Tarkista ajastukset, suorita tehtäviä käsin tai keskeytä taustasynkronointi.',
+  'lumen.adminRail.page.logs':
+    'Hae palvelinlokeista ja suodata vakavuustason mukaan.',
+  'lumen.adminRail.page.caches':
+    'Tarkastele ja tyhjennä API-, kuva- ja DNS-välimuistit.',
+  'lumen.adminRail.page.about':
+    'Palvelimen versio, tietohakemiston tilastot, julkaisutiedot ja tekijät.',
+  'lumen.serviceStatus.heading': 'Palvelut ja niiden ajantasainen tila',
+  'lumen.serviceStatus.connected': 'Yhdistetty',
+  'lumen.serviceStatus.needsAttention': 'Vaatii huomiota',
+  'lumen.serviceStatus.off': 'Pois käytöstä',
+  'lumen.serviceStatus.checking': 'Tarkistetaan…',
+  'lumen.serviceStatus.refreshing': 'Tarkistetaan palveluita…',
+  'lumen.serviceStatus.refresh': 'Päivitä tila',
+  'lumen.serviceStatus.notChecked': 'Ei vielä tarkistettu',
+  'lumen.serviceStatus.lastCheck': 'Viimeksi tarkistettu: {time}',
+  'lumen.serviceStatus.note.checking': 'Tarkistetaan tilaa…',
+  'lumen.serviceStatus.note.notSetUp': 'Ei vielä määritetty.',
+  'lumen.serviceStatus.note.disabled': 'Poistettu käytöstä.',
+  'lumen.serviceStatus.note.configured': 'Määritetty ja käyttövalmis.',
+  'lumen.serviceStatus.note.instanceOne': '1 palvelin määritetty',
+  'lumen.serviceStatus.note.instancesMany': '{count} palvelinta määritetty',
+  'lumen.serviceStatus.note.libraryOne': '1 kirjasto käytössä',
+  'lumen.serviceStatus.note.librariesMany': '{count} kirjastoa käytössä',
+  'lumen.serviceStatus.note.noLibrariesEnabled':
+    'Käytössä olevia kirjastoja ei löytynyt.',
+  'lumen.serviceStatus.note.clientHealthyOne':
+    '1 käytössä oleva latausohjelma vastaa',
+  'lumen.serviceStatus.note.clientsHealthyMany':
+    '{count} käytössä olevaa latausohjelmaa vastaa',
+  'lumen.serviceStatus.note.clientFailing':
+    'Ainakin yksi latausohjelma ei läpäissyt tilatarkistusta.',
+  'lumen.serviceStatus.note.prowlarrHealthyOne':
+    '1 hakua tukeva indeksointipalvelu käytössä',
+  'lumen.serviceStatus.note.prowlarrHealthyMany':
+    '{count} hakua tukevaa indeksointipalvelua käytössä',
+  'lumen.serviceStatus.note.prowlarrIssue':
+    'Indeksointipalvelun diagnostiikka havaitsi ongelman.',
+  'lumen.serviceStatus.note.needsConfig': 'Määritykset vaativat huomiota.',
+  'lumen.serviceStatus.note.syncError': 'Synkronointi ilmoitti virheestä.',
+  'lumen.serviceStatus.note.unreachable': 'Tilaa ei voitu tarkistaa juuri nyt.',
+  'lumen.serviceCard.mediaLibraries.name':
+    'Mediapalvelin (Plex / Jellyfin / Emby)',
+  'lumen.serviceCard.mediaLibraries.summary':
+    'Kirjastot, synkronoinnin tila ja yhteys Tautulliin.',
+  'lumen.serviceCard.jellystat.name': 'Jellystat',
+  'lumen.serviceCard.jellystat.summary': 'Jellyfinin ja Embyn toistotilastot.',
+  'lumen.serviceCard.navidrome.name': 'Navidrome',
+  'lumen.serviceCard.navidrome.summary':
+    'Musiikkikirjaston synkronointi ja toiston saatavuus.',
+  'lumen.serviceCard.audiobookshelf.name': 'Audiobookshelf',
+  'lumen.serviceCard.audiobookshelf.summary':
+    'Kirja- ja äänikirjakirjastojen synkronointi.',
+  'lumen.serviceCard.kavita.name': 'Kavita',
+  'lumen.serviceCard.kavita.summary':
+    'Sarjakuva-, manga- ja aikakauslehtikirjastojen synkronointi.',
+  'lumen.serviceCard.readmeabook.name': 'ReadMeABook',
+  'lumen.serviceCard.readmeabook.summary':
+    'Äänikirjapyyntöjen käsittely ja seuranta.',
+  'lumen.serviceCard.readerDelivery.name': 'Toimitus lukulaitteille',
+  'lumen.serviceCard.readerDelivery.summary':
+    'Grimmory, BookOrbit ja hallitut Kobo-hyllyt.',
+  'lumen.serviceCard.radarr.name': 'Radarr',
+  'lumen.serviceCard.radarr.summary': 'Palvelimet elokuvien hankintaan.',
+  'lumen.serviceCard.sonarr.name': 'Sonarr',
+  'lumen.serviceCard.sonarr.summary':
+    'Palvelimet sarjojen ja animen hankintaan.',
+  'lumen.serviceCard.lidarr.name': 'Lidarr',
+  'lumen.serviceCard.lidarr.summary': 'Palvelimet albumien hankintaan.',
+  'lumen.serviceCard.aurral.name': 'Aurral',
+  'lumen.serviceCard.aurral.summary':
+    'Musiikkikappaleet, soittolistat ja toisto.',
+  'lumen.serviceCard.readarr.name':
+    'Kirjat ja äänikirjat (Bookshelf / Readarr)',
+  'lumen.serviceCard.readarr.summary':
+    'Palvelimet kirjojen ja äänikirjojen automaattiseen hallintaan.',
+  'lumen.serviceCard.lazylibrarian.name': 'LazyLibrarian',
+  'lumen.serviceCard.lazylibrarian.summary':
+    'Kirjojen ja äänikirjojen automaattinen nouto.',
+  'lumen.serviceCard.mylar.name': 'Mylar',
+  'lumen.serviceCard.mylar.summary':
+    'Sarjakuvasarjojen ja niiden numeroiden automaattinen hallinta.',
+  'lumen.serviceCard.kapowarr.name': 'Kapowarr',
+  'lumen.serviceCard.kapowarr.summary': 'Digitaaliset sarjakuva-albumit.',
+  'lumen.serviceCard.backissue.name': 'BackIssue',
+  'lumen.serviceCard.backissue.summary':
+    'Aikakauslehtien ja muiden kausijulkaisujen numerot.',
+  'lumen.serviceCard.whisparr.name': 'Whisparr',
+  'lumen.serviceCard.whisparr.summary': 'Palvelimet aikuisviihteen hankintaan.',
+  'lumen.serviceCard.sportarr.name': 'Sportarr',
+  'lumen.serviceCard.sportarr.summary':
+    'Urheilutapahtumien ajastus ja tallennus.',
+  'lumen.serviceCard.tunerr.name': 'Tunerr',
+  'lumen.serviceCard.tunerr.summary':
+    'Suoran TV:n ohjelmaopassyötteet ja kanavaviritin.',
+  'lumen.serviceCard.soulseek.name': 'Soulseek (slskdN)',
+  'lumen.serviceCard.soulseek.summary': 'Kappalepyynnöt vertaisverkossa.',
+  'lumen.serviceCard.softwareAcquisition.name': 'Ohjelmistojen hankinta',
+  'lumen.serviceCard.softwareAcquisition.summary':
+    'Romarr, Questarr, emulaatioluettelot ja tuonti Steamista.',
+  'lumen.serviceCard.recognition.name': 'Jakaminen ja kuvantunnistus',
+  'lumen.serviceCard.recognition.summary':
+    'Pyyntöjen luonti jakamalla ja paikallinen tekstintunnistus.',
+  'lumen.serviceCard.swipe.name': 'Pyyhkäisytila',
+  'lumen.serviceCard.swipe.summary': 'Selaa suosituksia pyyhkäisemällä.',
+  'lumen.serviceCard.downloadClients.name': 'Latausohjelmat',
+  'lumen.serviceCard.downloadClients.summary':
+    'Määritettyjen torrent- ja NZB-latausohjelmien jonojen reaaliaikainen tila.',
+  'lumen.serviceCard.prowlarr.name': 'Prowlarr',
+  'lumen.serviceCard.prowlarr.summary':
+    'Indeksointipalveluhaun kattavuus ja indeksointipalvelujen kunnon tarkistus.',
+  'lumen.adminOverview.title': 'Yleiskatsaus ja käyttöönotto',
+  'lumen.adminOverview.subtitle':
+    'Käyttöönoton edistyminen, palvelujen reaaliaikainen tila ja viimeaikaiset palvelinongelmat.',
+  'lumen.adminOverview.checklistTitle': 'Käyttöönoton tarkistuslista',
+  'lumen.adminOverview.checklistProgress':
+    'Käyttöönoton vaiheita valmiina: {done}/{total}',
+  'lumen.adminOverview.setUp': 'Määritä',
+  'lumen.adminOverview.servicesTitle': 'Palvelujen tila',
+  'lumen.adminOverview.problemsTitle': 'Viimeaikaiset ongelmat',
+  'lumen.adminOverview.updateAvailable': 'Palvelinpäivitys saatavilla',
+  'lumen.adminOverview.updateHelp':
+    'Katso julkaisun tiedot kohdasta Tietoja SeerrNG:stä.',
+  'lumen.adminOverview.serverError': 'Palvelinvirhe',
+  'lumen.adminOverview.noProblems': 'Viimeaikaisia ongelmia ei havaittu.',
+  'lumen.adminOverview.checkingProblems':
+    'Tarkistetaan palvelimen viimeaikaista tilaa ja lokeja…',
+  'lumen.adminOverview.check.mediaServer':
+    'Yhdistä mediapalvelin ja ota kirjastot käyttöön',
+  'lumen.adminOverview.check.general':
+    'Määritä palvelimen nimi ja julkinen osoite',
+  'lumen.adminOverview.check.categories':
+    'Valitse käytettävät mediakategoriat ja määritä pyyntöjen säännöt',
+  'lumen.adminOverview.check.apps': 'Yhdistä vähintään yksi hankintasovellus',
+  'lumen.adminOverview.check.downloads':
+    'Yhdistä latausohjelmat tai Prowlarrin indeksointipalvelut',
+  'lumen.ageRating.title': 'Ikärajat',
+  'lumen.ageRating.subtitle':
+    'Hallitse yhdessä paikassa koko asennuksen ikärajoitusten oletuksia, korkeimpia sallittuja ikärajoja ja aikuisviihteen näkymistä TMDB:n Tutustu-tuloksissa.',
+  'lumen.ageRating.what': 'ikäraja-asetukset',
+  'lumen.ageRating.loading': 'Ladataan ikäraja-asetuksia…',
+  'lumen.ageRating.adultTitle': 'Aikuisviihde haussa ja Tutustu-osiossa',
+  'lumen.ageRating.adultHelp':
+    'Määrittää, voiko aikuisviihde näkyä TMDB:n haku- ja Tutustu-tuloksissa. Käyttäjätilien ikärajoitukset estävät pääsyn sisältöön edelleen.',
+  'lumen.ageRating.saveAdult': 'Tallenna aikuisviihdeasetus',
+  'lumen.ageRating.adultSaved': 'Aikuisviihdeasetus tallennettiin.',
+  'lumen.ageRating.adultSaveFailure':
+    'Aikuisviihdeasetusta ei voitu tallentaa.',
+  'lumen.ageRating.adultConfirmFailure':
+    'Tallennettua aikuisviihdeasetusta ei voitu vahvistaa.',
+  'lumen.ageRating.overridesTitle': 'Käyttäjäkohtaiset poikkeukset',
+  'lumen.ageRating.overridesHelp':
+    'Ikärajoitusten sekä elokuvien tai sarjojen korkeimpien sallittujen ikärajojen käyttäjäkohtaiset poikkeukset määritetään kunkin käyttäjän profiilissa Käyttäjät-osiossa.',
+  'lumen.ageRating.manageUsers': 'Hallitse käyttäjärajoituksia',
+  'lumen.ageRating.openCanonical': 'Hallitse ikäraja-asetuksissa',
+  'lumen.ageRating.instanceDefaultsLink':
+    'Näytä palvelimen ikärajojen oletusasetukset',
+  'lumen.requestLimits.subtitle':
+    'Täällä määritetään koko palvelimen oletuskiintiöt kaikkien mediakategorioiden pyynnöille.',
+  'lumen.requestLimits.what': 'pyyntörajat',
+  'lumen.requestLimits.overridesTitle': 'Käyttäjäkohtaiset kiintiöt',
+  'lumen.requestLimits.overridesHelp':
+    'Jos tilille ei ole määritetty omaa kiintiötä, se käyttää automaattisesti palvelimen oletusasetuksia. Voit muuttaa yksittäisen käyttäjän kiintiötä Käyttäjät-sivulla.',
+  'lumen.requestLimits.manageUsers': 'Muokkaa käyttäjäkiintiöitä',
+  'lumen.requestLimits.openRules': 'Avaa pyyntösäännöt',
+  'lumen.requestLimits.openCanonical': 'Hallitse pyyntörajoissa',
+  'lumen.requestLimits.instanceDefaultsLink':
+    'Hallitse palvelimen oletuspyyntörajoja',
+  'lumen.aiProvider.title': 'Tekoälypalvelu',
+  'lumen.aiProvider.subtitle':
+    'Täällä määritetään Anthropicin ja OpenAI-yhteensopivat tekoälypalvelut, joita käytetään Pyyhkäise-näkymän suositusten järjestämiseen ja kuvakaappausten tunnistamiseen.',
+  'lumen.aiProvider.swipeTitle':
+    'Tutustu- ja Pyyhkäise-näkymien tekoälypalvelu',
+  'lumen.aiProvider.saveSwipe': 'Tallenna suosittelun tekoälyasetukset',
+  'lumen.aiProvider.visionTitle': 'Kuvantunnistuksen tekoälypalvelu',
+  'lumen.aiProvider.visionHelp':
+    'Määritä tekoälypalvelu, jolla Jaa pyynnöksi -toiminto analysoi ladatut kuvakaappaukset.',
+  'lumen.aiProvider.saveVision': 'Tallenna kuvantunnistuksen tekoälyasetukset',
+  'lumen.aiProvider.swipeWhat': 'suosittelun tekoälyasetukset',
+  'lumen.aiProvider.visionWhat': 'kuvantunnistuksen tekoälyasetukset',
+  'lumen.aiProvider.loadingSwipe': 'Ladataan suosittelun tekoälyasetuksia…',
+  'lumen.aiProvider.loadingVision':
+    'Ladataan kuvantunnistuksen tekoälyasetuksia…',
+  'lumen.aiProvider.configure': 'Määritä tekoälypalvelu',
+  'lumen.adminCategories.ageGateMoved':
+    'Koko palvelimen ikärajoitusten oletukset, korkeimmat sallitut ikärajat ja aikuisviihteen näyttösäännöt määritetään Ikärajat-sivulla.',
+  'lumen.discoveryRegions.adultMoved':
+    'TMDB:n aikuisviihteen näyttämistä Tutustu-näkymässä ja ikärajoja hallitaan sivulla',
+  'lumen.adminRequests.subtitle':
+    'Täällä määritetään koko palvelimen pyyntöasetukset, suoratoistopyyntöjen säännöt ja uusien käyttäjien oletusasetukset.',
+  'lumen.adminRequests.quotasMoved':
+    'Kaikkien mediakategorioiden oletuspyyntörajat ja kiintiöjaksot määritetään Pyyntörajat-sivulla.',
+  'lumen.adminRequests.overrideRulesHelp':
+    'Ohjaa sääntöihin täsmäävät pyynnöt Radarrin, Sonarrin, Lidarrin tai Bookshelfin määritettyihin laatuprofiileihin, juurikansioihin ja tunnisteisiin.',
+  'lumen.adminDiscovery.manageRequestRules': 'Hallitse pyyntösäännöissä',
+  'lumen.adminDiscovery.streamingPolicyMoved':
+    'Suoratoistopyyntöjen säännöt ja hylkäyskäytännöt määritetään yleisten pyyntösääntöjen kanssa Pyyntösäännöt ja oletukset -sivulla.',
+  'lumen.adminRecognition.aiMovedHelp':
+    'Hallitse suosittelun ja kuvantunnistuksen tekoälypalvelujen asetuksia samassa paikassa.',
+  'lumen.adminSwipe.aiMovedHelp':
+    'Määritä Anthropicin tai OpenAI-yhteensopivan tekoälypalvelun tunnistetiedot Tekoälypalvelu-sivulla.',
+  'lumen.settingsSearch.help.admin-include-adult':
+    'Valitse, näkyykö TMDB:n aikuisviihde palvelimen haussa ja Tutustu-näkymässä.',
+  'lumen.settingsSearch.help.admin-ai-provider':
+    'Määritä Pyyhkäise-näkymän suositteluun ja kuvantunnistukseen käytettävät Anthropicin tai OpenAI-yhteensopivat tekoälypalvelut.',
+  'lumen.settingsSearch.help.admin-vision-ai':
+    'Määritä Jaa pyynnöksi -toiminnon kuvavertailussa käytettävä tekoälymalli ja siihen liittyvä suostumus.',
+  'lumen.help.detail.you-my-profile':
+    'Avaa profiilisivusi, jossa näkyvät pyyntörajat, viimeisimmät pyynnöt, katselulista ja toistohistoria. Ei muuta tilin asetuksia.',
+  'lumen.help.detail.you-account-settings':
+    'Avaa tilisi kaikki asetukset. Voit muokata näyttönimeä, sähköpostiosoitetta, kieliä, suoratoistopalveluja, kansioita, tuontilistoja ja salasanaa.',
+  'lumen.help.detail.you-display-name':
+    'Määrittää profiilissasi, pyynnöissäsi ja toimintalistoilla näkyvän nimen. Kenttää ei voi jättää tyhjäksi.',
+  'lumen.help.detail.you-email':
+    'Määrittää paikalliseen kirjautumiseen ja sähköposti-ilmoituksiin käytettävän osoitteen. Plex-tileillä osoitetta hallitaan automaattisesti.',
+  'lumen.help.detail.you-theme':
+    'Tumma teema käyttää tummia pintoja, Vaalea vaaleita pintoja ja Laite käyttöjärjestelmäsi teemaa. Valintaa ei voi muuttaa, jos ylläpitäjä on lukinnut sen.',
+  'lumen.help.detail.you-card-title-view':
+    'Kun asetus on käytössä, julistekorttien nimet näkyvät aina. Muuten ne näkyvät tietokoneella vain, kun osoitin on kortin päällä tai kortti on kohdistettu näppäimistöllä. Kosketuslaitteilla nimet näkyvät aina. Lumenin asetusten palauttaminen ei muuta tätä asetusta.',
+  'lumen.help.detail.you-display-language':
+    'Vaihtaa Lumenin käyttöliittymän tekstien, päivämäärien ja viestien kielen. Valitse Käytä selaimen kieltä, jos haluat käyttää selaimen kieliasetusta.',
+  'lumen.help.detail.you-metadata-language':
+    'Määrittää tililläsi näytettävien TMDB-nimien ja kuvausten kielen (esimerkiksi en tai fr-FR). Jätä kenttä tyhjäksi, jos haluat käyttää palvelimen oletusta.',
+  'lumen.help.detail.you-regional-format':
+    'Anna kaksikirjaiminen maakoodi, kuten US tai CA, päivämäärien, lukujen ja yksiköiden muotoilua varten. Jätä kenttä tyhjäksi, jos haluat käyttää käyttöliittymän kielen oletusmuotoilua.',
+  'lumen.help.detail.you-discover-region':
+    'Anna kaksikirjaiminen aluekoodi (kuten US) tai näytä kaikki alueet arvolla all. Jätä kenttä tyhjäksi, jos haluat käyttää palvelimen oletusta.',
+  'lumen.help.detail.you-streaming-region':
+    'Anna kaksikirjaiminen maakoodi, jonka mukaan katselupalvelut ja suoratoistosaatavuus suodatetaan tililläsi. Jätä kenttä tyhjäksi, jos haluat käyttää palvelimen oletusta.',
+  'lumen.help.detail.you-discover-language':
+    'Anna alkuperäiskielen kaksikirjaiminen koodi (kuten ja tai en) tai salli kaikki kielet arvolla all. Jätä kenttä tyhjäksi, jos haluat käyttää palvelimen oletusta.',
+  'lumen.help.detail.you-preferred-language-all':
+    'Äänen tai metatietojen ensisijainen oletuskieli elokuville, sarjoille, musiikille ja kirjoille. Tätä asetusta käytetään, jos mediatyypille ei ole valittu omaa kieltä.',
+  'lumen.help.detail.you-preferred-language-overrides':
+    'Valitse tälle mediatyypille oma ensisijainen kieli tai säilytä valinta Käytä yhteistä kieliasetusta, jos haluat käyttää kaikille mediatyypeille yhteistä kieltä.',
+  'lumen.help.detail.you-card-titles-detail':
+    'Valitse mediatyypeittäin, näkyvätkö julistekorttien nimet aina vai vain, kun osoitin on kortin päällä tai kortti on kohdistettu näppäimistöllä. Kosketusnäytöillä nimet näkyvät aina.',
+  'lumen.help.detail.you-book-home-sections':
+    'Lisää, näytä, piilota ja järjestä kirjojen ja äänikirjojen rivejä Tutustu-sivullasi. Muutokset tulevat voimaan, kun valitset Tallenna osiot.',
+  'lumen.help.detail.you-discover-rows':
+    'Näytä tai piilota yksittäisiä rivejä Tutustu-sivullasi. Rivin piilottaminen ei poista pyyntöjä eikä kirjaston nimikkeitä.',
+  'lumen.help.detail.you-reset-preferences':
+    'Palauttaa Lumenin henkilökohtaisen teeman, pyyntöasetukset, musiikkisovelluksen, esikuuntelut, kirjojen näkyvyyden ja Tutustu-sivun rivit oletuksiin. Ei muuta korttien nimien näkyvyyttä.',
+  'lumen.help.detail.you-advanced-theme-overrides':
+    'Vain ylläpitäjille: korvaa käytössä olevan Lumen-teeman värejä tilikohtaisilla heksaväreillä tai valmiilla esiasetuksella.',
+  'lumen.help.detail.you-quick-request':
+    'Kun asetus on käytössä, julistekorttien pikapyyntöpainikkeilla voi tehdä pyynnön avaamatta tietosivua. Muuten pyyntö tehdään napauttamalla nimikettä tai avaamalla sen tietosivu.',
+  'lumen.help.detail.you-whole-series':
+    'Kun asetus on käytössä, sarjapyynnöllä pyydetään kerralla kaikki saatavilla olevat kaudet. Muuten valitset kaudet tai jaksot joka kerta erikseen.',
+  'lumen.help.detail.you-narrator-choice':
+    'Kun asetus on käytössä ja äänikirjasta on saatavilla versioita eri lukijoilta, voit valita lukijan pyyntöä tehdessäsi. Muuten parhaiten vastaava versio pyydetään automaattisesti.',
+  'lumen.help.detail.you-request-options':
+    'Kun asetus on käytössä, julistekortin pikapyynnössä valitaan palvelin, laatu ja kansio ennen lähettämistä. Muuten kortin painike lähettää pyynnön heti oletusasetuksilla.',
+  'lumen.help.detail.you-show-books':
+    'Kun asetus on käytössä, kirjat ja äänikirjat näkyvät Tutustu-sivulla, haussa ja pyyntökiintiöissä. Muuten kirja- ja äänikirjaosiot piilotetaan tililläsi.',
+  'lumen.help.detail.you-request-limits':
+    'Näyttää kategorioittain, montako pyyntöä voit vielä tehdä kuluvalla liukuvalla kiintiöjaksolla. Ylläpitäjä määrittää kiintiöt.',
+  'lumen.help.detail.you-streaming-subscriptions':
+    'Valitse alueellasi tilaamasi maksulliset suoratoistopalvelut. Pyyntösäännöt voivat tällöin varoittaa päällekkäisistä pyynnöistä tai estää ne, jos nimike on jo saatavilla jossakin tilaamassasi palvelussa.',
+  'lumen.help.detail.you-request-root-folders':
+    'Määrittää mediapalveluittain juurikansion, johon pyyntösi ohjataan. Säilytä valinta Käytä palvelun oletusta, jos haluat jättää valinnan palvelimelle.',
+  'lumen.help.detail.you-import-lists':
+    'Yhdistää julkiset IMDb-, Goodreads- tai Hardcover-listat. Uudet nimikkeet tarkistetaan automaattisesti päivittäin, ja niistä tehdään pyynnöt käyttöoikeuksiesi mukaisesti.',
+  'lumen.help.detail.you-watchlist-sync':
+    'Kun asetus on käytössä tietylle mediatyypille, synkronoidulle listallesi lisätyistä nimikkeistä tehdään automaattisesti pyynnöt hyväksyntä- ja kiintiörajojesi mukaisesti.',
+  'lumen.help.detail.you-tv-watch-gate':
+    'Kun asetus on käytössä, myöhempää kautta voi pyytää vasta, kun edellinen varsinainen kausi on katsottu. Erikoisjaksoja ei lasketa mukaan. Asetuksen muuttaminen voi vaatia hallinnoijan hyväksynnän.',
+  'lumen.help.detail.you-tv-episode-queue':
+    'Määrittää, montako tulevaa jaksoa pidetään automaattisesti jonossa interaktiivisten sarjapyyntöjen katselun aikana. Muutos koskee sekä nykyisiä että tulevia interaktiivisia pyyntöjä.',
+  'lumen.help.detail.you-notifications':
+    'Avaa henkilökohtaiset ilmoitusasetukset, joissa voit hallita sähköposti-, OpenPGP-, Discord-, Telegram-, Pushbullet-, Pushover- ja selaimen push-ilmoituksia.',
+  'lumen.help.detail.you-notification-email':
+    'Valitse pyyntö- ja ongelmatapahtumittain, lähetetäänkö ilmoitus profiilisi sähköpostiosoitteeseen.',
+  'lumen.help.detail.you-notification-openpgp':
+    'Liitä ASCII-muotoinen julkinen OpenPGP-avain, jotta sinulle lähetettävät sähköposti-ilmoitukset salataan. Avaimen poistaminen lopettaa sähköpostien salauksen.',
+  'lumen.help.detail.you-notification-discord':
+    'Anna enintään 10 numeerista Discord-käyttäjätunnistetta, jotka mainitaan palvelimen sallimissa ilmoituksissa. Ota Discordissa käyttöön kehittäjätila ja valitse Kopioi käyttäjätunniste.',
+  'lumen.help.detail.you-notification-telegram':
+    'Aloita keskustelu palvelimen Telegram-botin kanssa. Anna numeerinen keskustelutunniste ja halutessasi foorumiaiheen tunniste. Valitse sitten tapahtumat, joista haluat ilmoituksia.',
+  'lumen.help.detail.you-notification-pushbullet':
+    'Anna Pushbullet-API:n käyttövaltuustunnus, jotta valittujen tapahtumien ilmoitukset lähetetään Pushbullet-palveluun. Jos tallennat kentän tyhjänä, nykyinen tunnus säilyy.',
+  'lumen.help.detail.you-notification-pushover':
+    'Anna 30-merkkinen Pushover-sovellustunnus ja käyttäjä- tai ryhmäavain. Valitse ilmoitusääni ja tapahtumat, joista haluat ilmoituksia.',
+  'lumen.help.detail.you-notification-webpush':
+    'Rekisteröi tämä selain HTTPS-yhteydellä ja valitse tapahtumat, joista haluat push-ilmoituksia tietokoneen tai mobiililaitteen selaimeen.',
+  'lumen.help.detail.you-linked-accounts':
+    'Näyttää yhdistetyt kirjautumistavat: paikallisen salasanan, mediapalvelimen ja OpenID:n. Yhteyden poistamisen jälkeen kyseisellä tavalla ei voi enää kirjautua.',
+  'lumen.help.detail.you-link-media-server':
+    'Yhdistää Plex-, Jellyfin- tai Emby-kirjautumisen nykyiseen SeerrNG-tiliisi, jotta pääset samaan profiiliin kummallakin kirjautumistavalla.',
+  'lumen.help.detail.you-link-identity-provider':
+    'Yhdistää tällä palvelimella määritetyn OpenID Connect -tunnistuspalvelun, jotta voit käyttää kertakirjautumista (SSO).',
+  'lumen.help.detail.you-tracking-accounts':
+    'Yhdistää Trakt-, AniList- tai Simkl-tilin, jotta sisältöjen löytäminen ja katselulistojen synkronointi toimivat paremmin. Salli kirjoittaminen antaa SeerrNG:lle oikeuden päivittää palvelun katselu- ja listatietoja.',
+  'lumen.help.detail.you-music-player':
+    'Määrittää, mikä musiikkisovellus avautuu, kun valitset musiikkisisällölle Toista. Asetus on lukittu, jos ylläpitäjä on määrittänyt sen.',
+  'lumen.help.detail.you-music-previews':
+    'Kun asetus on käytössä, kappalekorteissa voi kuunnella 30 sekunnin näytteitä suoraan kortissa. Kun poistat asetuksen käytöstä, esikuuntelu pysähtyy ja sen toiminnot piilotetaan.',
+  'lumen.help.detail.you-password':
+    'Aseta tai vaihda paikallinen salasanasi. Salasanassa on oltava vähintään 8 merkkiä. Salasanan vaihtaminen mitätöi kaikki aktiiviset asiakastunnukset.',
+  'lumen.help.detail.you-client-tokens':
+    'Luo henkilökohtaisia API-tunnuksia, joiden käyttöoikeudet on rajattu. Aktiivisia tunnuksia voi olla enintään 10. Kukin tunnus näytetään vain luomisen yhteydessä, ja se vanhenee automaattisesti.',
+  'lumen.help.detail.you-saved-client-tokens':
+    'Näyttää aktiiviset asiakastunnuksesi, niiden käyttöoikeudet ja vanhenemispäivät. Tunnuksen mitätöinti katkaisee heti sitä käyttävän asiakassovelluksen yhteyden.',
+  'lumen.help.detail.you-permissions-view':
+    'Näyttää tilillesi myönnetyt käyttöoikeudet. Vain ylläpitäjät tai käyttäjähallinnasta vastaavat voivat muuttaa niitä.',
+  'lumen.help.detail.you-maturity-controls':
+    'Määrittää korkeimmat sallitut ikärajat elokuville ja sarjoille, joita voit selata ja pyytää tililläsi. Jos nimikkeellä ei ole sopivaa ikärajamerkintää, se piilotetaan.',
+  'lumen.help.detail.you-media-server-info':
+    'Näyttää, mikä mediapalvelinohjelmisto on määritetty kirjautumista ja toistolinkkejä varten.',
+  'lumen.help.summary.account-current-password':
+    'Vahvista nykyinen paikallinen salasanasi ennen sen vaihtamista.',
+  'lumen.help.detail.account-current-password':
+    'Pakollinen, jos tilillä on jo paikallinen salasana. Jätä tyhjäksi, kun asetat paikallisen salasanan ensimmäistä kertaa.',
+  'lumen.help.summary.account-new-password':
+    'Vähintään 8 merkkiä. Mitätöi nykyiset asiakastunnukset.',
+  'lumen.help.detail.account-new-password':
+    'Anna uusi, vähintään 8 merkin pituinen paikallinen salasana. Uuden salasanan tallentaminen mitätöi heti kaikki aktiiviset asiakastunnukset.',
+  'lumen.help.summary.account-confirm-password':
+    'Kirjoita uusi salasana uudelleen kirjoitusvirheiden varalta.',
+  'lumen.help.detail.account-confirm-password':
+    'Salasanan vahvistuksen on vastattava uutta salasanaa täsmälleen, ennen kuin voit valita Tallenna salasana.',
+  'lumen.help.summary.external-list-url':
+    'IMDb:n katselulistan tai Goodreads-hyllyn julkinen URL-osoite.',
+  'lumen.help.detail.external-list-url':
+    'Liitä julkisen katselulistan tai RSS-syötteen URL-osoite. Lista tai syöte tarkistetaan päivittäin, ja vastaavista nimikkeistä tehdään pyynnöt normaalien pyyntörajojesi ja käyttöoikeuksiesi mukaisesti.',
+  'lumen.help.summary.external-list-token':
+    'Henkilökohtainen Hardcoverin API-tunnus (vähintään 16 merkkiä).',
+  'lumen.help.detail.external-list-token':
+    'Hae API-avaimesi osoitteesta hardcover.app/account/api. Avainta käytetään vain lukulistasi synkronointiin.',
+  'lumen.help.summary.book-section-add':
+    'Valitse kirja- tai äänikirjarivi, jonka haluat lisätä Tutustu-näkymään.',
+  'lumen.help.detail.book-section-add':
+    'Lisää valitun hyllyn Tutustu-aloitussivun osioiden luetteloon. Lisäys tallentuu vasta, kun tallennat muutokset.',
+  'lumen.help.summary.book-section-row':
+    'Näytä tai piilota osio Tutustu-näkymässä tai muuta sen paikkaa.',
+  'lumen.help.detail.book-section-row':
+    'Poista valinta kohdasta Näytä aloitussivulla, jos haluat piilottaa hyllyn Tutustu-näkymästä poistamatta sitä asetuksista.',
+  'lumen.help.summary.card-title-kind':
+    'Näytä otsikot aina tai vain osoitettaessa tai kohdistettaessa.',
+  'lumen.help.detail.card-title-kind':
+    'Osoitettaessa tai kohdistettaessa näyttää otsikon tietokoneella vain, kun viet osoittimen kortin päälle tai siirrät näppäimistökohdistuksen korttiin. Muulloin julistekuva näkyy ilman otsikkoa. Aina näyttää otsikon jokaisen kortin alla. Kosketuslaitteilla otsikot näkyvät aina.',
+  'lumen.help.summary.theme-preset':
+    'Ota tililläsi käyttöön valmis väripaletti.',
+  'lumen.help.detail.theme-preset':
+    'Valmiin väripaletin käyttöönotto tallentaa sen värit tilillesi muuttamatta itse määrittämiäsi värejä.',
+  'lumen.help.summary.theme-color':
+    'Väri heksamuodossa (#rrggbb). Käytä oletusväriä jättämällä kenttä tyhjäksi.',
+  'lumen.help.detail.theme-color':
+    'Anna kuusinumeroinen heksaväri, esimerkiksi #2950e0. Tyhjennä kenttä ja tallenna, jos haluat käyttää valitun väripaletin väriä tai teeman oletusväriä.',
+  'lumen.help.summary.theme-json':
+    'JSON-objekti, jossa CSS-muuttujien nimiin liitetään heksavärit tai numeeriset arvot.',
+  'lumen.help.detail.theme-json':
+    'Tilikohtaiset teeman lisäasetukset. Poista avain JSON-objektista, jos haluat palauttaa sen oletusarvon.',
+  'lumen.help.summary.telegram-chat-id':
+    'Telegram-käyttäjän tai ryhmäkeskustelun numeerinen tunnus.',
+  'lumen.help.detail.telegram-chat-id':
+    'Aloita ensin keskustelu botin kanssa ja anna sitten numeerinen keskustelutunnuksesi (saat sen esimerkiksi botilta @userinfobot). Tunnus tarvitaan Telegram-ilmoitusten käyttöönottoon.',
+  'lumen.help.summary.telegram-topic-id':
+    'Valinnainen foorumiaiheen numeerinen ketjutunnus.',
+  'lumen.help.detail.telegram-topic-id':
+    'Anna aiheen numero, jos haluat ohjata Telegram-viestit tiettyyn aiheeseen foorumina toimivassa superryhmässä.',
+  'lumen.help.summary.telegram-silent':
+    'Lähetä Telegram-viestit ilman ilmoitusääntä.',
+  'lumen.help.detail.telegram-silent':
+    'Kun asetus on käytössä, Telegram-ilmoitukset saapuvat äänettöminä. Muuten Telegram käyttää tavallista ilmoitusääntäsi.',
+  'lumen.help.summary.pushbullet-remove':
+    'Poista tallennettu tunnus ja kytke Pushbullet-tapahtumat pois käytöstä.',
+  'lumen.help.detail.pushbullet-remove':
+    'Kun valitset tämän ja tallennat, tallennettu Pushbullet-tunnus poistetaan ja kaikki Pushbullet-tapahtumat kytketään pois käytöstä.',
+  'lumen.help.summary.pushover-app-token':
+    'Pushover-sovelluksen 30-merkkinen API-tunnus.',
+  'lumen.help.detail.pushover-app-token':
+    'Luo sovellus Pushoverissa ja liitä sen 30-merkkinen tunnus tähän. Pushoverin käyttöönottoon tarvitaan myös käyttäjä- tai ryhmäavain.',
+  'lumen.help.summary.pushover-user-key':
+    'Pushover-käyttäjän tai vastaanottajaryhmän 30-merkkinen avain.',
+  'lumen.help.detail.pushover-user-key':
+    'Löydät avaimen Pushoverin hallintapaneelista. Kun avain on tallennettu, jätä kenttä tyhjäksi, jos haluat säilyttää nykyisen avaimen.',
+  'lumen.help.summary.pushover-remove':
+    'Poista Pushover-avaimet ja poista kaikki Pushover-ilmoitukset käytöstä.',
+  'lumen.help.detail.pushover-remove':
+    'Kun valitset tämän ja tallennat asetukset, molemmat tallennetut Pushover-tunnisteet poistetaan ja kaikki Pushover-ilmoitukset poistetaan käytöstä.',
+  'lumen.help.summary.pushover-sound':
+    'Pushover-sovelluksen toistama ilmoitusääni.',
+  'lumen.help.detail.pushover-sound':
+    'Äänivaihtoehtojen lataaminen edellyttää tallennettua Pushover-sovellustunnistetta. Laitteen oletus käyttää puhelimen Pushover-sovelluksessa valittua ääntä.',
+  'lumen.help.summary.link-media-username':
+    'Käyttäjätunnuksesi yhdistetyllä mediapalvelimella.',
+  'lumen.help.detail.link-media-username':
+    'Anna Jellyfin- tai Emby-käyttäjätunnus, jonka haluat liittää tähän SeerrNG-tiliin.',
+  'lumen.help.summary.link-media-password': 'Mediapalvelimen tilin salasana.',
+  'lumen.help.detail.link-media-password':
+    'Salasana lähetetään kerran tilin omistajuuden varmistamiseksi ja tilin liittämiseksi. Sitä ei koskaan tallenneta selväkielisenä.',
+  'lumen.help.summary.client-token-name':
+    'Selkeä nimi, josta tunnistat, mikä sovellus tai komentosarja käyttää tunnistetta.',
+  'lumen.help.detail.client-token-name':
+    'Nimeä käytetään vain Omat tunnisteet -luettelossa, jotta löydät oikean tunnisteen, jos haluat mitätöidä sen myöhemmin. Enintään 80 merkkiä.',
+  'lumen.help.summary.client-token-access':
+    'Rajaa, mitä rajapinnan päätepisteitä tunnisteella voi käyttää.',
+  'lumen.help.detail.client-token-access':
+    'Tutustu ja pyydä sallii selaamisen ja pyyntöjen lähettämisen. Vain tutustuminen sallii vain lukemisen. Vain pyynnöt rajoittaa selaamista.',
+  'lumen.help.summary.client-token-expiry':
+    'Päivien määrä, jonka tunniste on voimassa.',
+  'lumen.help.detail.client-token-expiry':
+    'Valitse 1, 7, 30 tai 90 päivää. Salasanan vaihtaminen mitätöi kaikki voimassa olevat tunnisteet heti niiden vanhenemisajasta riippumatta.',
+  'lumen.help.detail.admin-application-title':
+    'Näkyy siirtymispalkissa, selaimen sivuotsikoissa ja sähköposteissa. Kenttää ei voi jättää tyhjäksi.',
+  'lumen.help.detail.admin-application-url':
+    'Osoitetta käytetään kutsu-, salasanan palautus- ja ilmoituslinkkien luomiseen (esimerkiksi https://requests.example.com).',
+  'lumen.help.detail.admin-youtube-url':
+    'Valinnainen Invidiousin tai itse ylläpidetyn YouTube-käyttöliittymän perusosoite. SeerrNG lisää videotunnisteet automaattisesti.',
+  'lumen.help.detail.admin-default-interface':
+    'Täysi SeerrNG avaa perinteisen käyttöliittymän. Sisäänrakennettu Lumen toimii samassa portissa. Erillinen Lumen ohjaa kävijät Lumen Companionin osoitteeseen.',
+  'lumen.help.summary.admin-companion-url':
+    'Julkinen osoite, jossa erillinen Lumen-käyttöliittymäsi on käytettävissä.',
+  'lumen.help.detail.admin-companion-url':
+    'Pakollinen, kun oletuskäyttöliittymäksi on valittu Erillinen Lumen. Oletuskäyttöliittymää käyttävät kävijät ohjataan tähän osoitteeseen.',
+  'lumen.help.detail.admin-enforce-default-frontend':
+    'Kun asetus on käytössä, kaikki kävijät ohjataan oletuskäyttöliittymään selaimeen tallennetusta valinnasta riippumatta. Muuten kukin voi vaihtaa käyttöliittymää itse.',
+  'lumen.help.detail.admin-lock-lumen-non-admins':
+    'Kun asetus on käytössä, vieraat ja jäsenet, joilla ei ole ylläpito-oikeuksia, ohjataan sisäänrakennettuun Lumeniin ja linkit täyteen SeerrNG:hen piilotetaan. Ylläpitäjät voivat edelleen avata perinteisen SeerrNG:n.',
+  'lumen.help.detail.admin-other-users-availability':
+    'Näytä kaikille merkitsee kaikki kopiot saatavilla oleviksi. Merkitse jaetut merkitsee muiden tekemät pyynnöt. Piilota jaetut näyttää saatavuuden vain omille toteutuneille pyynnöillesi.',
+  'lumen.help.detail.admin-cache-images':
+    'Kun asetus on käytössä, TMDB:n julisteet ja profiilikuvat tallennetaan SeerrNG-palvelimen levylle, jotta kuvat latautuvat nopeammin ja ulkoisia kutsuja tarvitaan vähemmän. Muuten kuvat haetaan suoraan TMDB:stä.',
+  'lumen.help.detail.admin-version-check':
+    'Kun asetus on käytössä, GitHub-julkaisut tarkistetaan säännöllisesti ja ylläpitäjille näytetään päivitysmerkinnät. Muuten päivityksiä ei tarkisteta.',
+  'lumen.help.detail.admin-local-login':
+    'Kun asetus on käytössä, käyttäjät voivat kirjautua paikallisella sähköpostiosoitteella tai käyttäjätunnuksella ja SeerrNG-salasanalla. Pidä vähintään yksi kirjautumistapa käytössä, jotta kirjautuminen on aina mahdollista.',
+  'lumen.help.detail.admin-media-server-login':
+    'Kun asetus on käytössä, käyttäjät voivat kirjautua Plex-, Jellyfin- tai Emby-tunnuksilla. Jos poistat asetuksen käytöstä, käyttäjät tarvitsevat paikallisen salasanan tai OpenID:n.',
+  'lumen.help.detail.admin-new-plex-login':
+    'Kun asetus on käytössä, kirjautumiseen oikeutetulle mediapalvelimen kaverille luodaan ensimmäisen kirjautumisen yhteydessä automaattisesti SeerrNG-tili oletuskäyttäjäoikeuksin.',
+  'lumen.help.detail.admin-jellyfin-quick-connect':
+    'Kun asetus on käytössä, Jellyfiniin voi kirjautua vain Quick Connect -koodeilla, ei käyttäjätunnuksella ja salasanalla. Kirjautumisen mediapalvelimen tunnuksilla on oltava käytössä.',
+  'lumen.help.detail.admin-api-key':
+    'Antaa kolmannen osapuolen komentosarjoille ja integraatioille täydet käyttöoikeudet palvelimen rajapintaan. Uuden avaimen luominen mitätöi edellisen heti.',
+  'lumen.help.detail.admin-spotify-client-id':
+    'Luo sovellus osoitteessa developer.spotify.com ja liitä sen asiakastunnus tähän, jotta jäsenet voivat tuoda julkisia Spotify-soittolistoja ja -albumeita.',
+  'lumen.help.detail.admin-spotify-client-secret':
+    'Salaisuus tallennetaan palvelimelle salattuna, eikä sitä näytetä enää tallentamisen jälkeen. Jätä kenttä tyhjäksi, jos haluat säilyttää nykyisen salaisuuden.',
+  'lumen.help.summary.admin-spotify-remove-secret':
+    'Poista tallennettu Spotifyn asiakassalaisuus ja poista Spotify-tuonti käytöstä.',
+  'lumen.help.detail.admin-spotify-remove-secret':
+    'Kun valitset tämän ja tallennat asetukset, tallennettu Spotifyn asiakassalaisuus poistetaan heti.',
+  'lumen.help.detail.admin-download-path-mappings':
+    'JSON-taulukko, jonka alkiot ovat muotoa {serviceType, serviceId?, remoteRoot, localRoot}. Yhdistää *arr-palveluiden etäpolut SeerrNG:n sisäisiin vain luku -liitoksiin, jotta tiedostot voidaan tarjota ladattaviksi.',
+  'lumen.help.detail.admin-lumen-signin-server':
+    'Korvaa tunnistetun mediapalvelintuotteen nimen tai mukautetun nimen Lumenin kirjautumispainikkeissa, tilamerkinnöissä ja Companion-linkeissä.',
+  'lumen.help.detail.admin-lumen-login-full-seerr':
+    'Käytössä oletuksena. Poista asetus käytöstä, jos jäsenten on tarkoitus käyttää vain Lumenia, esimerkiksi kun Lumen toimii erillisenä kumppanisovelluksena eikä asetusta Pidä muut kuin ylläpitäjät Lumenissa ole saatavilla. Ylläpitäjät voivat edelleen avata täyden SeerrNG:n Lumenin valikosta.',
+  'lumen.help.summary.admin-lumen-login-style':
+    'Valitse, näytetäänkö kirjautumistapojen painikkeet vai suoraan kirjautumislomake.',
+  'lumen.help.detail.admin-lumen-login-style':
+    'Painikkeet-vaihtoehto näyttää kirjautumistapojen painikkeet ja muistaa kunkin laitteen viimeksi käytetyn kirjautumistavan. Lomake-vaihtoehto näyttää heti Jellyfin- tai Emby-käyttäjätunnuksen ja salasanan kentät.',
+  'lumen.help.summary.admin-lumen-seerr-url':
+    'Julkinen osoite, jonka Lumenin Täysi SeerrNG -linkit avaavat.',
+  'lumen.help.detail.admin-lumen-seerr-url':
+    'Määritä tämä, kun itsenäinen Lumen on asennettu erikseen, jotta Täysi SeerrNG -linkit osoittavat SeerrNG-pääinstanssisi URL-osoitteeseen.',
+  'lumen.help.summary.admin-lumen-audiobookshelf-url':
+    'Julkinen URL-osoite, jonka Kuuntele Audiobookshelfissä -painikkeet avaavat.',
+  'lumen.help.detail.admin-lumen-audiobookshelf-url':
+    'Jätä tyhjäksi, jos haluat käyttää kohdassa Ylläpito > Audiobookshelf määritettyä ulkoista URL-osoitetta.',
+  'lumen.help.summary.admin-lumen-kavita-url':
+    'Julkinen URL-osoite, jonka Lue Kavitassa -painikkeet avaavat.',
+  'lumen.help.detail.admin-lumen-kavita-url':
+    'Jätä tyhjäksi, jos haluat käyttää Kavitan yhteysasetuksiin tallennettua ulkoista URL-osoitetta.',
+  'lumen.help.summary.admin-lumen-branding-name':
+    'Nimi, joka näkyy logosi vieressä ja selaimen välilehdissä.',
+  'lumen.help.detail.admin-lumen-branding-name':
+    'Korvaa SeerrNG-nimen Lumenin ylätunnisteissa ja sivujen otsikoissa. Tyhjennä kenttä, jos haluat näyttää vain logosi.',
+  'lumen.help.summary.admin-lumen-branding-logo':
+    'Oman ylätunnistelogon URL-osoite tai ladattu kuva (enintään 2 MB).',
+  'lumen.help.detail.admin-lumen-branding-logo':
+    'Voit ladata PNG-, JPEG- tai WebP-tiedoston Lumenin tallennustilaan, johon on kirjoitusoikeus, tai määrittää HTTPS-osoitteen tai liitetyn /branding/-hakemiston tiedoston.',
+  'lumen.help.summary.admin-lumen-branding-icon':
+    'Selaimen oman välilehtikuvakkeen URL-osoite tai ladattu kuva (enintään 2 MB).',
+  'lumen.help.detail.admin-lumen-branding-icon':
+    'Neliönmuotoinen PNG-, JPEG-, WebP- tai SVG-kuvake, jota käytetään selaimen välilehtikuvakkeena kaikkialla Lumenissa.',
+  'lumen.help.summary.admin-lumen-branding-shape':
+    'Rajaus, joka määrittää ylätunnisteen logon muodon.',
+  'lumen.help.detail.admin-lumen-branding-shape':
+    'Pyöristetty neliö ja Ympyrä rajaavat neliönmuotoisen logon merkin muotoon. Alkuperäinen jättää läpinäkyvät ja leveät tekstilogot rajaamatta.',
+  'lumen.help.summary.admin-lumen-branding-preview':
+    'Reaaliaikainen esikatselu siitä, miltä logosi näyttää navigoinnissa.',
+  'lumen.help.detail.admin-lumen-branding-preview':
+    'Esikatselu päivittyy heti, kun muutat nimeä, logoa tai logon muotoa, jo ennen tallentamista.',
+  'lumen.help.summary.admin-lumen-music-app':
+    'Salli jäsenten avata kappaleita ja albumeita tässä musiikkisoittimessa.',
+  'lumen.help.detail.admin-lumen-music-app':
+    'Kun poistat sovelluksen käytöstä, se piilotetaan jäsenten valinnoista kohdassa Sinä > Toisto. Jos kaikki sovellukset ovat pois käytöstä, Toista-painikkeet piilotetaan ja kappaleista voi kuunnella vain näytteitä.',
+  'lumen.help.summary.admin-lumen-music-default':
+    'Oletussoitin jäsenille, jotka eivät ole valinneet musiikkisoitinta.',
+  'lumen.help.detail.admin-lumen-music-default':
+    'Voit valita vain yllä käyttöön otetuista sovelluksista. Jäsenet käyttävät automaattisesti tätä soitinta, jos he eivät ole valinneet omaa.',
+  'lumen.help.detail.admin-4k-requests':
+    'Käytössä: 4K-pyyntövalinnat ja erillinen 4K-seuranta otetaan käyttöön kaikille elokuville ja sarjoille. Pois käytöstä: 4K-valinnat piilotetaan kaikkialta. Toiminto vaatii silti 4K:lle määritetyn Radarr- tai Sonarr-palvelun.',
+  'lumen.help.detail.admin-partial-requests':
+    'Käytössä: jäsenet voivat valita sarjapyyntöihin yksittäisiä kausia tai jaksoja. Pois käytöstä: vain kokonaisia sarjoja voi pyytää.',
+  'lumen.help.detail.admin-special-episodes':
+    'Käytössä: sarjapyynnön kausivalitsin sisältää kauden 0 erikoisjaksot. Pois käytöstä: kausi 0 piilotetaan pyynnöistä.',
+  'lumen.help.detail.admin-track-episode-availability':
+    'Käytössä: jaksojen tiedostojen saatavuutta seurataan Sonarrissa ja mediapalvelimilla. Sonarr-seuranta vaatii metatietolähteeksi TheTVDB:n, jotta jaksonumerot voidaan täsmäyttää.',
+  'lumen.help.detail.admin-tv-watch-gate-global':
+    'Käytössä: käyttäjien, joilla ei ole ohitusoikeutta, on katsottava edellinen tavallinen kausi loppuun ennen myöhempien kausien pyytämistä. Pois käytöstä: käyttäjät voivat pyytää rajoituksen käyttöönottoa omalle tililleen.',
+  'lumen.help.detail.admin-person-bulk-requests':
+    'Käytössä: näyttelijöiden ja ohjaajien sivuilta voi pyytää useita elokuvia kerralla (pyynnöt lähetetään 100 elokuvan erissä). Pois käytöstä: elokuvat on pyydettävä yksitellen.',
+  'lumen.help.summary.admin-quota-type':
+    'Valitse mediakategoria, jonka oletuskiintiötä haluat tarkastella tai tallentaa.',
+  'lumen.help.detail.admin-quota-type':
+    'Kategorian vaihtaminen vaihtaa muokkausnäkymää. Tallenna oletuskiintiö -painike tallentaa vain valitun mediakategorian kiintiön.',
+  'lumen.help.summary.admin-quota-limit':
+    'Pyyntöjen enimmäismäärä ajanjaksolla (0 = ei rajaa).',
+  'lumen.help.detail.admin-quota-limit':
+    'Koskee käyttäjiä, joille ei ole asetettu käyttäjäkohtaista kiintiötä. Arvo 0 sallii rajattomasti pyyntöjä. Oletuskiintiön enimmäisarvo on 10 000 ja käyttäjäkohtaisen kiintiön 100 000.',
+  'lumen.help.summary.admin-quota-days':
+    'Pyyntörajan liukuva tarkastelujakso päivinä (0 = koko käyttöaika).',
+  'lumen.help.detail.admin-quota-days':
+    'Kun Pyyntöraja on suurempi kuin 0, arvo 0 laskee kaikki pyynnöt koko käyttöajalta. Positiivinen arvo määrittää liukuvan tarkastelujakson pituuden päivinä.',
+  'lumen.help.detail.admin-age-gate-default':
+    'Käytössä: tileiltä, joille ei ole erikseen määritetty poikkeusta, estetään aikuisviihde ja ikärajan ylittävät nimikkeet. Pois käytöstä: uusilla tileillä ei oletuksena ole rajoituksia. Rajoitukset eivät koskaan koske ylläpitäjiä.',
+  'lumen.help.detail.admin-age-gate-country':
+    'Kaksikirjaiminen ISO-maakoodi (esimerkiksi US, GB tai CA). Rajoitettujen tilien sisältö suodatetaan tämän maan ikäluokitusten perusteella.',
+  'lumen.help.summary.admin-age-gate-movie-max':
+    'Korkein ikäluokitus, jolla rajoitetut tilit voivat selata ja pyytää elokuvia.',
+  'lumen.help.detail.admin-age-gate-movie-max':
+    'Rajoitetuilta tileiltä piilotetaan nimikkeet, jotka ylittävät tämän rajan tai joilla ei ole tunnistettua ikäluokitusta valitussa luokitusmaassa.',
+  'lumen.help.summary.admin-age-gate-tv-max':
+    'Korkein ikäluokitus, jolla rajoitetut tilit voivat selata ja pyytää sarjoja.',
+  'lumen.help.detail.admin-age-gate-tv-max':
+    'Palvelin estää rajoitetuilta tileiltä sarjat, jotka ylittävät tämän rajan tai joilla ei ole ikäluokitusta valitussa luokitusmaassa.',
+  'lumen.help.detail.admin-include-adult':
+    'Käytössä: TMDB:ssä aikuisille merkityt tulokset näkyvät haussa ja Tutustu-näkymässä käyttäjille, joilla ei ole rajoituksia. Pois käytöstä: TMDB:n aikuisille merkityt tulokset piilotetaan koko instanssissa.',
+  'lumen.help.detail.admin-category-adult':
+    'Edellyttää määritettyä Whisparr v3 -palvelua ja erikseen myönnettyä käyttäjäkohtaista Aikuisviihde-oikeutta. Rajoitetut tilit eivät koskaan näe aikuisviihdettä.',
+  'lumen.help.summary.admin-category-sports':
+    'Salli suorien urheilulähetysten selaaminen, Tunerrin ohjelmaopas ja Sportarr-pyynnöt.',
+  'lumen.help.detail.admin-category-sports':
+    'Näyttää Urheilu-osion navigointivalikossa ja ottaa käyttöön urheilupyyntöjen käsittelyn Sportarrilla ja Tunerrilla.',
+  'lumen.help.summary.managed-user-age-gate':
+    'Ohita palvelimen ikärajoitus tällä tilillä.',
+  'lumen.help.detail.managed-user-age-gate':
+    'Käytä palvelimen oletusta noudattaa kohdan Ylläpito > Ikäluokitus asetusta. Rajoitettu estää aikuisille tarkoitetun sisällön. Rajoittamaton näyttää koko valikoiman Aikuisviihde-käyttöoikeuden sallimissa rajoissa.',
+  'lumen.help.summary.managed-user-indexer-details':
+    'Valitse, näkeekö käyttäjä Prowlarrin indeksointipalvelujen nimet hakutuloksissa.',
+  'lumen.help.detail.managed-user-indexer-details':
+    'Indeksointipalvelujen tietojen näyttämisen on oltava käytössä Prowlarrin yleisissä asetuksissa. Valinta tallentuu heti.',
+  'lumen.help.summary.managed-user-request-dest':
+    'Rajaa, mihin Radarr- tai Sonarr-palveluihin käyttäjän pyynnöt ohjataan.',
+  'lumen.help.detail.managed-user-request-dest':
+    'Valitse yksi tai useampi kohde. Jos et valitse mitään, kohde määräytyy palvelimen oletusvalinnan ja ohitussääntöjen mukaan.',
+  'lumen.help.summary.managed-user-quota-limit':
+    'Käyttäjän pyyntöjen enimmäismäärä tässä kategoriassa. Tyhjä kenttä käyttää palvelimen oletusta.',
+  'lumen.help.detail.managed-user-quota-limit':
+    'Jätä Raja- ja Päivät-kentät tyhjiksi, jos haluat käyttää palvelimen oletusarvoja pyyntörajoituksista. Jos et halua rajoittaa pyyntöjen määrää, aseta rajaksi 0.',
+  'lumen.help.summary.managed-user-quota-days':
+    'Liukuva ajanjakso päivinä, jolta käyttäjän pyynnöt lasketaan (0 = koko ajalta).',
+  'lumen.help.detail.managed-user-quota-days':
+    'Jos muutat päivien määrää, määritä myös pyyntöraja. Jätä molemmat kentät tyhjiksi, jos haluat käyttää palvelimen oletusrajaa.',
+  'lumen.help.detail.admin-csrf-protection':
+    'Kun asetus on käytössä, CSRF-tunnisteet estävät muilta sivustoilta tulevat tilaa muuttavat pyynnöt. Evästeiden toiminta edellyttää HTTPS:ää. Asetuksen poistaminen käytöstä heikentää CSRF-suojausta.',
+  'lumen.help.detail.admin-force-ipv4':
+    'Kun asetus on käytössä, lähtevissä yhteyksissä kokeillaan IPv4-osoitteita ennen IPv6-osoitteita. Tästä on hyötyä, jos Docker-konttien IPv6-reititys ei toimi.',
+  'lumen.help.detail.admin-trust-proxy':
+    'Kun asetus on käytössä, asiakkaan IP-osoite luetaan yhden luotetun käänteisen välityspalvelimen X-Forwarded-*-otsakkeista. Pidä asetus pois käytöstä, jos palveluun pääsee suoraan ilman välityspalvelinta.',
+  'lumen.help.detail.admin-restrict-admin-signin':
+    'Kun asetus on käytössä, ylläpitäjät voivat kirjautua vain sallituista ylläpitoverkoista. Jos käytössä on käänteinen välityspalvelin, ota käyttöön Luota käänteiseen välityspalvelimeen -asetus ja varmista, että X-Forwarded-For-otsake sisältää vain luotettuja tietoja.',
+  'lumen.help.detail.admin-allowed-admin-networks':
+    'Enintään 100 IPv4- tai IPv6-osoitetta tai CIDR-osoitealuetta, yksi per rivi. Kun verkkorajoitus on käytössä, ylläpitäjät voivat kirjautua vain näistä osoitteista.',
+  'lumen.help.detail.admin-dns-cache-settings':
+    'Kun asetus on käytössä, DNS-kyselyjen tulokset tallennetaan muistiin alla olevien TTL-alarajan ja -ylärajan mukaisesti. Poista asetus käytöstä, jos selvität vanhentuneisiin tai vaihtuviin lähiverkon IP-osoitteisiin liittyviä ongelmia.',
+  'lumen.help.detail.admin-api-timeout':
+    'Aika sekunteina, jonka SeerrNG odottaa vastausta ulkoiselta API-rajapinnalta ennen pyynnön keskeyttämistä (0 = ei aikakatkaisua). Liian pieni arvo voi aiheuttaa satunnaisia virheitä metatietojen haussa.',
+  'lumen.help.detail.admin-outbound-proxy':
+    'Kun asetus on käytössä, kaikki SeerrNG:n lähtevät HTTP- ja HTTPS-pyynnöt kulkevat määritetyn välityspalvelimen osoitteen ja portin kautta. Asetus ei koske saapuvia HTTPS-yhteyksiä.',
+  'lumen.help.detail.admin-proxy-password':
+    'Valinnainen salasana tunnistautumista vaativalle lähtevän liikenteen HTTP- tai HTTPS-välityspalvelimelle. Jätä kenttä tallentamisen jälkeen tyhjäksi, jos haluat säilyttää tallennetun salasanan.',
+  'lumen.help.detail.admin-proxy-bypass':
+    'Pilkulla erotetut palvelinnimet tai jokerimerkillä määritetyt aliverkkotunnukset (esimerkiksi *.local), joihin muodostetaan yhteys suoraan ilman lähtevän liikenteen välityspalvelinta.',
+  'lumen.help.detail.admin-https-tls':
+    'Pois käytöstä sallii vain HTTP-yhteydet. Itse allekirjoitettu luo paikallisen varmenteen HTTPS-porttia varten. Oma varmenne käyttää määrittämiäsi PEM-varmenteen ja avaimen tiedostopolkuja. Kuunteluasetusten muutokset edellyttävät uudelleenkäynnistystä.',
+  'lumen.help.summary.network-dns-min-ttl':
+    'DNS-tietueen lyhin säilytysaika välimuistissa sekunteina, ellei DNS määritä pidempää aikaa.',
+  'lumen.help.detail.network-dns-min-ttl':
+    'Valinnainen DNS-välimuistin tietueiden säilytysajan alaraja sekunteina. Aseta arvoksi 0 tai jätä kenttä tyhjäksi, jos haluat käyttää TTL:n oletuskäsittelyä.',
+  'lumen.help.summary.network-dns-max-ttl':
+    'DNS-vastauksen pisin säilytysaika välimuistissa sekunteina.',
+  'lumen.help.detail.network-dns-max-ttl':
+    'Määrittää, kuinka kauan DNS-tuloksia säilytetään välimuistissa ennen uutta kyselyä. Hyödyllinen, jos lähiverkon laitteiden tai konttien IP-osoitteet vaihtuvat.',
+  'lumen.help.summary.network-proxy-host':
+    'Lähtevän liikenteen HTTP- tai HTTPS-välityspalvelimen nimi tai IP-osoite.',
+  'lumen.help.detail.network-proxy-host':
+    'Pakollinen, kun lähtevän liikenteen välityspalvelin on käytössä. Älä lisää http://-etuliitettä, elleivät välityspalvelimen asetukset edellytä pelkkää palvelinnimeä tai IP-osoitetta.',
+  'lumen.help.summary.network-proxy-port':
+    'Lähtevän liikenteen välityspalvelimen TCP-portti.',
+  'lumen.help.detail.network-proxy-port':
+    'Yleisiä välityspalvelimen portteja ovat 8080, 3128 ja 8888.',
+  'lumen.help.summary.network-proxy-ssl':
+    'Muodosta yhteys itse välityspalvelimeen TLS- tai HTTPS-salauksella.',
+  'lumen.help.detail.network-proxy-ssl':
+    'Ota käyttöön vain, jos välityspalvelin hyväksyy salatut TLS-yhteydet suoraan.',
+  'lumen.help.summary.network-proxy-user':
+    'Käyttäjätunnus tunnistautumista vaativalle lähtevän liikenteen välityspalvelimelle.',
+  'lumen.help.detail.network-proxy-user':
+    'Valinnainen, ellei välityspalvelin vaadi Basic-todennusta.',
+  'lumen.help.summary.network-proxy-clear-password':
+    'Poista lähtevän liikenteen välityspalvelimen tallennettu salasana tallennettaessa.',
+  'lumen.help.detail.network-proxy-clear-password':
+    'Valitse tämä ja tallenna, niin välityspalvelimen tallennettu salasana poistetaan. Salasanakenttä ei ole käytettävissä, kun tämä on valittuna.',
+  'lumen.help.summary.network-proxy-bypass-local':
+    'Ohita lähtevän liikenteen välityspalvelin silmukkaosoitteissa ja lähiverkon yksityisissä osoitteissa.',
+  'lumen.help.detail.network-proxy-bypass-local':
+    'Docker-verkosta, lähiverkosta ja silmukkaosoitteista Radarrille, Sonarrille, Plexille ja Prowlarrille tehtävät pyynnöt kulkevat suoraan.',
+  'lumen.help.summary.network-tls-port':
+    'TCP-portti, jossa SeerrNG:n sisäinen HTTPS-palvelin kuuntelee.',
+  'lumen.help.detail.network-tls-port':
+    'Portin on oltava eri kuin HTTP-portti (oletus 5056). Tämän portin muuttaminen edellyttää SeerrNG:n uudelleenkäynnistystä.',
+  'lumen.help.summary.network-tls-hostnames':
+    'Itse allekirjoitettuun varmenteeseen sisältyvät SAN-isäntänimet ja IP-osoitteet.',
+  'lumen.help.detail.network-tls-hostnames':
+    'Pilkulla erotetut DNS-nimet ja IP-osoitteet (oletus: localhost,127.0.0.1,::1), joihin selaimet luottavat tarkistaessaan luotua varmennetta.',
+  'lumen.help.summary.network-tls-cert-file':
+    'PEM-varmennetiedoston polku SeerrNG-prosessin ympäristössä.',
+  'lumen.help.detail.network-tls-cert-file':
+    'SeerrNG-säilön tai -prosessin on voitava lukea tiedosto, kun sisäänrakennettu HTTPS käyttää omaa varmennetta.',
+  'lumen.help.summary.network-tls-key-file':
+    'Salaamattoman yksityisen avaimen polku SeerrNG-prosessin ympäristössä.',
+  'lumen.help.detail.network-tls-key-file':
+    'Avaimen on vastattava varmennetiedostoa, ja vain SeerrNG-käyttäjällä saa olla siihen lukuoikeus.',
+  'lumen.help.summary.network-tls-ca-file':
+    'Valinnainen polku varmentajien välivarmenteet sisältävään PEM-tiedostoon.',
+  'lumen.help.detail.network-tls-ca-file':
+    'Tarvitaan vain, jos asiakkaat tarvitsevat välivarmenteet oman varmenteesi mukana.',
+  'lumen.help.summary.network-tls-cert-notice':
+    'Näytä varmenteen SHA-256-sormenjälki kirjautumissivuilla.',
+  'lumen.help.detail.network-tls-cert-notice':
+    'Auttaa kotitalouden jäseniä tarkistamaan kirjautuessaan itse allekirjoitetun tai yksityisen varmentajan myöntämän varmenteen sormenjäljen.',
+  'lumen.help.summary.network-tls-redirect-http':
+    'Ohjaa salaamaton HTTP-liikenne automaattisesti HTTPS-porttiin.',
+  'lumen.help.detail.network-tls-redirect-http':
+    'Tallenna HTTPS-asetukset ja testaa yhteys ennen käyttöönottoa. Muuten selaimet eivät ehkä pääse käyttöliittymään, jos HTTPS ei toimi.',
+  'lumen.help.summary.network-tls-allow-http-auth':
+    'Salli selaimen kirjautumisevästeet salaamattoman HTTP-yhteyden kautta.',
+  'lumen.help.detail.network-tls-allow-http-auth':
+    'Asetus on turvallisinta pitää pois käytöstä. Ota se käyttöön vain eristetyssä lähiverkossa, jossa asiakkaat eivät voi varmentaa TLS-yhteyttä, sillä HTTP-yhteyden istuntoevästeet voidaan siepata.',
+  'lumen.help.summary.network-tls-http-ack':
+    'Vahvista, että hyväksyt salaamattomien HTTP-kirjautumisevästeiden riskin.',
+  'lumen.help.detail.network-tls-http-ack':
+    'Vahvistus vaaditaan, jos todennetut selainistunnot sallitaan HTTP-yhteyden kautta ja sisäänrakennettu HTTPS on pois käytöstä.',
+  'lumen.help.summary.connection-host-name':
+    'Lyhyt, helposti tunnistettava nimi palveluiden isäntävalikoissa.',
+  'lumen.help.detail.connection-host-name':
+    'Valitse helposti tunnistettava nimi, kuten Unraid-palvelin tai Docker-isäntä (enintään 64 merkkiä ja enintään 16 tallennettua isäntää).',
+  'lumen.help.summary.connection-host-address':
+    'Isäntänimi tai IP-osoite ilman protokollaa tai porttia.',
+  'lumen.help.detail.connection-host-address':
+    'Anna pelkkä isäntänimi tai IP-osoite (esim. 192.168.1.20 tai media-server). Tallennetun isännän valinta täyttää palvelulomakkeen Isäntänimi-kentän.',
+  'lumen.help.summary.saved-connection-host':
+    'Täytä Isäntänimi-kenttä automaattisesti yhteys­isäntien luettelosta.',
+  'lumen.help.detail.saved-connection-host':
+    'Kun valitset tallennetun isännän, sen isäntänimi kopioidaan alla olevaan lomakkeeseen. Hallitse tallennettuja isäntiä sivulla /admin/connection-hosts.',
+  'lumen.help.summary.discovery-trakt-client-id':
+    'Trakt API -sovelluksen asiakastunnus katselulistan ja katseluhistorian linkittämiseen.',
+  'lumen.help.detail.discovery-trakt-client-id':
+    'Rekisteröi sovellus osoitteessa trakt.tv/oauth/applications, jotta käyttäjät voivat yhdistää Trakt-tilinsä Linkitetyt tilit -osiossa.',
+  'lumen.help.summary.discovery-anilist-client-id':
+    'AniListin OAuth-asiakastunnus animelistojen synkronointiin.',
+  'lumen.help.detail.discovery-anilist-client-id':
+    'Luo OAuth-asiakas AniListin kehittäjäasetuksissa, jotta käyttäjät voivat valtuuttaa AniList-yhteyden Linkitetyt tilit -osiossa.',
+  'lumen.help.summary.discovery-anilist-client-secret':
+    'AniListin OAuth-asiakassalaisuus (piilotetaan tallennuksen jälkeen).',
+  'lumen.help.detail.discovery-anilist-client-secret':
+    'Tarvitaan asiakastunnuksen lisäksi AniListin OAuth-tunnisteiden vaihtoon. Säilytä tallennettu arvo jättämällä kenttä tyhjäksi.',
+  'lumen.help.summary.discovery-simkl-client-id':
+    'Simkl API -asiakastunnus PIN-koodilla käyttöönotettavaan katselun seurantaan.',
+  'lumen.help.detail.discovery-simkl-client-id':
+    'Luo sovellus osoitteessa simkl.com/settings/developer, jotta käyttäjät voivat yhdistää Simkl-tilinsä PIN-koodilla.',
+  'lumen.help.summary.discovery-mdblist-api-key':
+    'Palvelimen MDBList-API-avain kuratoitujen arvosanojen ja listojen tietojen täydentämiseen.',
+  'lumen.help.detail.discovery-mdblist-api-key':
+    'Luo API-avain MDBList-tilisi asetuksissa. Säilytä tallennettu avain jättämällä kenttä tyhjäksi.',
+  'lumen.help.summary.discovery-region-discover':
+    'Tutustu-osion rivien oletusmaasuodatin, jonka käyttäjä voi ohittaa.',
+  'lumen.help.detail.discovery-region-discover':
+    'Jätä valinnaksi Kaikki alueet, jos et halua rajata Tutustu-osion tuloksia julkaisumaan mukaan.',
+  'lumen.help.summary.discovery-region-streaming':
+    'Katselupalveluiden ja suoratoistosaatavuuden oletusmaa.',
+  'lumen.help.detail.discovery-region-streaming':
+    'Määrittää, minkä maan suoratoistovalikoimista tarkistetaan saatavuus ja käyttäjän tilaukset, ellei käyttäjä valitse toisin.',
+  'lumen.help.summary.discovery-language-discover':
+    'Tutustu-osion alkuperäisen puhekielen oletussuodatin.',
+  'lumen.help.detail.discovery-language-discover':
+    'Jätä valinnaksi Kaikki kielet, jos haluat näyttää julkaisut alkuperäisestä kielestä riippumatta.',
+  'lumen.help.summary.discovery-language-blocklist':
+    'Kieli, jolla tunnisteet ja lajityypit tarkistetaan automaattista estolistalle lisäämistä varten.',
+  'lumen.help.detail.discovery-language-blocklist':
+    'Tutustu-osion kieliasetuksesta riippumaton valinta, joka määrää, minkä kielisiä TMDB:n tunnisteiden ja lajityyppien nimiä ja tarkistustuloksia estolistatehtävissä arvioidaan.',
+  'lumen.help.summary.discovery-hide-available':
+    'Piilota kirjastoissa jo saatavilla olevat nimikkeet Tutustu-näkymän riveiltä.',
+  'lumen.help.detail.discovery-hide-available':
+    'Vaikuttaa koko palvelimen Tutustu-näkymään. Saatavilla olevat nimikkeet näkyvät edelleen hakutuloksissa.',
+  'lumen.help.summary.discovery-hide-blocklisted':
+    'Piilota estolistalla olevat nimikkeet Tutustu-näkymässä myös estolistan hallinnoijilta.',
+  'lumen.help.detail.discovery-hide-blocklisted':
+    'Kun asetus ei ole käytössä, käyttäjät, joilla on estolistan hallintaoikeus, näkevät estolistalla olevat nimikkeet edelleen Tutustu-näkymässä.',
+  'lumen.help.summary.discovery-blocklist-keywords':
+    'Pilkulla erotetut TMDB-avainsanatunnukset, joiden perusteella tehtävät lisäävät nimikkeitä automaattisesti estolistalle.',
+  'lumen.help.detail.discovery-blocklist-keywords':
+    'Enintään 100 numeerista TMDB-avainsanatunnusta. Alla olevalla Etsi avainsanoja -toiminnolla voit hakea tunnuksia nimen perusteella.',
+  'lumen.help.summary.discovery-blocklist-pages':
+    'Tunnistetta tai lajityyppiä kohden tarkistettavien TMDB-tulossivujen määrä (0–250).',
+  'lumen.help.detail.discovery-blocklist-pages':
+    'Suuremmalla arvolla Käsittele estolistan säännöt -tehtävä lisää nimikkeitä estolistalle myös luettelon myöhemmiltä sivuilta, mutta tekee enemmän API-kutsuja (oletus 50).',
+  'lumen.help.summary.streaming-policy-enabled':
+    'Hyväksy tai hylkää pyynnöt automaattisesti tai jätä ne odottamaan hyväksyntää suoratoistotilausten perusteella.',
+  'lumen.help.detail.streaming-policy-enabled':
+    'Kun asetus ei ole käytössä, käyttäjien suoratoistotilaukset näkyvät vain tiedoksi eivätkä estä tai muuta pyyntöjä.',
+  'lumen.help.summary.streaming-policy-when':
+    'Ehto, joka tarkistetaan pyynnön tekijän tallentamien tilausten perusteella.',
+  'lumen.help.detail.streaming-policy-when':
+    'Alla valittu pyyntötoiminto suoritetaan, jos pyydetyn elokuvan tai sarjan saatavuus käyttäjän valitsemissa palveluissa vastaa ehtoa Saatavilla tai Ei saatavilla.',
+  'lumen.help.summary.streaming-policy-action':
+    'Toiminto, joka suoritetaan, kun suoratoistoehto täyttyy.',
+  'lumen.help.detail.streaming-policy-action':
+    'Hylkää estää pyynnön ja näyttää viestisi. Vaadi hyväksyntä jättää pyynnön odottamaan. Hyväksy hyväksyy pyynnön automaattisesti.',
+  'lumen.help.summary.streaming-policy-rejection':
+    'Viesti, joka näytetään käyttäjälle, kun tämä sääntö hylkää pyynnön.',
+  'lumen.help.detail.streaming-policy-rejection':
+    'Muotoilematon teksti (enintään 1 000 merkkiä), joka kertoo jäsenille, miksi pyyntö hylättiin.',
+  'lumen.help.summary.streaming-policy-override':
+    'Salli yksittäisten käyttäjien tai pyyntöjen hallinnoijien ohittaa tämä sääntö.',
+  'lumen.help.detail.streaming-policy-override':
+    'Kun asetus on käytössä, pyynnön voi hyväksyä suoratoistosäännön hylkäyksestä huolimatta, jos siihen on oikeus.',
+  'lumen.help.summary.identity-pack-ack':
+    'Vahvista jaettujen osumien julkaiseminen tämän palvelimen kaikille käyttäjille.',
+  'lumen.help.detail.identity-pack-ack':
+    'Vahvistus vaaditaan, koska jaetut paketit tulevat heti käyttöön kaikille käyttäjille. Henkilökohtaiset nimikeosumat ovat silti etusijalla.',
+  'lumen.help.summary.metadata-tv-provider':
+    'Sarjasivujen ja tuotantokausien ensisijainen metatietolähde.',
+  'lumen.help.detail.metadata-tv-provider':
+    'TMDB käyttää The Movie Databasea. TheTVDB tarvitaan, jos otat Sonarrissa käyttöön jaksokohtaisen saatavuuden seurannan. Testaa toiminta muutoksen jälkeen.',
+  'lumen.help.summary.metadata-anime-provider':
+    'Animesarjojen ja -jaksojen ensisijainen metatietolähde.',
+  'lumen.help.detail.metadata-anime-provider':
+    'Valitse animen tuotantokausien ja jaksojen numeroinnin lähteeksi TMDB tai TheTVDB.',
+  'lumen.help.summary.metadata-caa-concurrent':
+    'Samanaikaisten Cover Art Archive -pyyntöjen enimmäismäärä (1–5).',
+  'lumen.help.detail.metadata-caa-concurrent':
+    'Pidä arvo pienenä (1–2), jotta MusicBrainz ja Cover Art Archive eivät rajoita pyyntöjä.',
+  'lumen.help.summary.metadata-caa-rps':
+    'Cover Art Archive -pyyntöjen sallittu kokonaismäärä sekunnissa (1–50).',
+  'lumen.help.detail.metadata-caa-rps':
+    'Määrään lasketaan myös tarkistetut uudelleenohjaukset Internet Archiven palvelimille.',
+  'lumen.help.detail.admin-metadata-books':
+    'Pilkulla erotetut kolmikirjaimiset ISO-koodit (esimerkiksi eng, fre, ger; enintään 50). Jätä tyhjäksi, jos haluat sallia kaikki kielet.',
+  'lumen.help.summary.metadata-cred-comicvine':
+    'Maksuton ComicVine API-avain sarjakuvien selaamiseen ja hakemiseen.',
+  'lumen.help.detail.metadata-cred-comicvine':
+    'Rekisteröidy osoitteessa comicvine.gamespot.com/api. Jätä kenttä tallennuksen jälkeen tyhjäksi, jos haluat säilyttää tallennetun avaimen.',
+  'lumen.help.summary.metadata-cred-metron':
+    'Valinnainen Metron-tunniste, jota käytetään sarjakuvien tunnistamisen varalähteenä.',
+  'lumen.help.detail.metadata-cred-metron':
+    'Metronia käytetään, jos ComicVine-haku ei löydä osumaa. Käyttö edellyttää Metron-tiliä.',
+  'lumen.help.summary.metadata-cred-google-books':
+    'Google Books API-avain julkisten aikakauslehtien ja kirjojen hakuun.',
+  'lumen.help.detail.metadata-cred-google-books':
+    'Luo Books API-avain Google Cloud Consolessa, jotta voit etsiä aikakauslehtiä LazyLibrarianin rinnalla.',
+  'lumen.help.summary.metadata-cred-youtube':
+    'Google YouTube Data API v3 -avain julkisten YouTube-soittolistojen tuontiin.',
+  'lumen.help.detail.metadata-cred-youtube':
+    'Avainta tarvitaan YouTube-soittolistojen kappaleiden selvittämiseen, mutta ei pelkkiin trailerilinkkeihin.',
+  'lumen.help.summary.metadata-cred-remove':
+    'Poista tallennettu metatietopalvelun tunniste valitsemalla tämä asetus ja tallentamalla.',
+  'lumen.help.detail.metadata-cred-remove':
+    'Kun asetus on valittu, uutta avainta ei voi syöttää. Tallentaminen poistaa tallennetun salaisen tunnisteen.',
+  'lumen.help.detail.admin-swipe':
+    'Kun asetus on käytössä, Pyyhkäise-suosituskortit löytyvät Lumenin valikosta. Muuten Pyyhkäise on piilotettu kaikilta jäseniltä.',
+  'lumen.help.summary.ai-swipe-provider':
+    'Tekoälypalvelu, joka järjestää Pyyhkäise-näkymän kortit ja perustelee valinnat.',
+  'lumen.help.detail.ai-swipe-provider':
+    'Pois käytöstä: kortit näytetään luettelon järjestyksessä, eikä ulkoista tekoälypalvelua käytetä. Kun käytössä on Anthropic tai OpenAI-yhteensopiva palvelin, korttipakkojen järjestämistä varten lähetetään nimikkeet, mieltymysmuistiinpanot ja pyyhkäisyhistoria.',
+  'lumen.help.summary.ai-swipe-model': 'Tekoälypalvelun odottama mallitunnus.',
+  'lumen.help.detail.ai-swipe-model':
+    'Kun valitset Anthropicin, kenttään täytetään automaattisesti Claude-oletusmalli, joka korvaa aiemmin syötetyn mallin. Jos käytät Ollamaa tai LM Studiota, anna ladatun mallin tunniste.',
+  'lumen.help.summary.ai-swipe-base-url':
+    'OpenAI:n tai yhteensopivan paikallisen palvelimen API-perusosoite.',
+  'lumen.help.detail.ai-swipe-base-url':
+    'Esimerkiksi https://api.openai.com/v1 tai http://ollama:11434/v1. Ei käytössä Anthropicin kanssa.',
+  'lumen.help.summary.ai-swipe-effort':
+    'Määrittää tekoälymallille välitettävän päättelytason.',
+  'lumen.help.detail.ai-swipe-effort':
+    'Korkeampi päättelytaso voi parantaa suosituksia, mutta pidentää odotusaikaa ja kasvattaa token-kustannuksia korttipakkaa kohden.',
+  'lumen.help.summary.ai-swipe-api-key':
+    'Anthropicin tai OpenAI-etäpalvelun salainen API-avain.',
+  'lumen.help.detail.ai-swipe-api-key':
+    'Valinnainen paikallisille palvelimille, kuten Ollamalle, jos ne eivät vaadi tunnistautumista. Säilytä tallennettu avain jättämällä kenttä tyhjäksi.',
+  'lumen.help.summary.ai-swipe-clear-key':
+    'Poista Tutustu-toiminnon tallennettu tekoälyn API-avain tallennettaessa.',
+  'lumen.help.detail.ai-swipe-clear-key':
+    'Poistaa tallennetun avaimen palvelimen asetuksista. Tekoälypalvelun poistaminen käytöstä ei poista avainta, ellet valitse tätä asetusta.',
+  'lumen.help.detail.admin-recognition':
+    'Kun toiminto on käytössä, käyttäjät voivat jakaa kuvakaappauksia, URL-osoitteita ja ISBN-tunnuksia löytääkseen nimikkeitä ja pyytääkseen niitä. Kun toiminto ei ole käytössä, jaetusta sisällöstä ei tunnisteta nimikkeitä pyyntöjä varten.',
+  'lumen.help.summary.recognition-local-ocr':
+    'Poimi teksti ladatuista kuvakaappauksista paikallisesti Tesseractilla.',
+  'lumen.help.detail.recognition-local-ocr':
+    'Kun asetus on käytössä, tekstintunnistus tehdään SeerrNG-palvelimella eikä kuvia lähetetä kolmannen osapuolen tekoälypalveluun.',
+  'lumen.help.summary.recognition-vision-provider':
+    'Valinnainen ulkoinen tekoälymalli vaikealukuisten kuvakaappausten tulkitsemiseen.',
+  'lumen.help.detail.recognition-vision-provider':
+    'Pois käytöstä: käytössä on vain paikallinen tekstintunnistus. Huomaa: kuvantunnistuspalvelun vaihtaminen poistaa automaattisesti suostumuksen ladattujen kuvien lähettämiseen, kunnes annat sen uudelleen.',
+  'lumen.help.summary.recognition-vision-base-url':
+    'OpenAI-yhteensopivan kuvantunnistuspalvelimen perusosoite.',
+  'lumen.help.detail.recognition-vision-base-url':
+    'Huomaa: perusosoitteen muuttaminen poistaa automaattisesti suostumuksen ladattujen kuvien lähettämiseen, joten uuden osoitteen käyttö on hyväksyttävä erikseen.',
+  'lumen.help.summary.recognition-vision-model':
+    'Kuvia tukevan mallin tunnus (esimerkiksi claude-sonnet tai gpt-4o).',
+  'lumen.help.detail.recognition-vision-model':
+    'Mallin on voitava vastaanottaa kuvia valitussa palvelussa.',
+  'lumen.help.summary.recognition-vision-api-key':
+    'Kuvantunnistuspalvelun salainen API-avain.',
+  'lumen.help.detail.recognition-vision-api-key':
+    'Avain tallennetaan suojatusti palvelimelle, eikä sitä enää näytetä tallentamisen jälkeen.',
+  'lumen.help.summary.recognition-vision-clear-key':
+    'Poista kuvantunnistuksen tallennettu API-avain tallennettaessa.',
+  'lumen.help.detail.recognition-vision-clear-key':
+    'Poistaa kuvantunnistuksen tallennetun API-avaimen, kun muutokset tallennetaan.',
+  'lumen.help.summary.recognition-external-consent':
+    'Käyttäjien kuvien lähettäminen tekoälypalveluun edellyttää nimenomaista suostumusta.',
+  'lumen.help.detail.recognition-external-consent':
+    'Ladatut kuvakaappaukset pysyvät paikallisina, ellei tätä asetusta valita. Kuvantunnistuspalvelun tai perusosoitteen vaihtaminen poistaa valinnan automaattisesti.',
+  'lumen.help.summary.recognition-max-image':
+    'Yhden ladattavan kuvakaappauksen enimmäiskoko (0,0625–20 MiB).',
+  'lumen.help.detail.recognition-max-image':
+    'Suurempi raja mahdollistaa pakkaamattomien kuvakaappausten lataamisen, mutta lataamiseen tarvitaan enemmän muistia. Oletus on 6 MiB.',
+  'lumen.help.summary.override-service':
+    '*arr-kohdepalvelu, jota tämä ohitussääntö koskee.',
+  'lumen.help.detail.override-service':
+    'Palvelutyypin vaihtaminen poistaa yhteensopimattomat ehdot ja hakee valitun palvelun laatuprofiilit, juurikansiot ja tunnisteet.',
+  'lumen.help.summary.override-condition':
+    'Valinnainen suodatin: kaikkien täytettyjen ehtojen on täytyttävä.',
+  'lumen.help.detail.override-condition':
+    'Syötä numeeriset tunnukset tai koodit pilkuilla erotettuina tai käytä alla olevaa Etsi ehtoja nimellä -toimintoa, joka lisää tai poistaa arvot automaattisesti.',
+  'lumen.help.summary.override-setting':
+    'Arvo, jota käytetään palvelun oletusarvon sijaan ehdot täyttävissä pyynnöissä.',
+  'lumen.help.detail.override-setting':
+    'Korvaa kohdepalvelun oletusprofiilin, juurikansion tai tunnisteet, kun kaikki säännön ehdot täyttyvät.',
+  'lumen.help.summary.override-tag':
+    'Lisää tämä tunniste automaattisesti ehdot täyttäviin pyyntöihin.',
+  'lumen.help.detail.override-tag':
+    'Lisää palvelun tunnisteen tunnuksen säännön korvaavien tunnistetunnusten luetteloon tai poistaa sen luettelosta.',
+  'lumen.help.summary.notify-enabled':
+    'Ota tämä palvelimen laajuinen ilmoituskanava käyttöön tai poista se käytöstä.',
+  'lumen.help.detail.notify-enabled':
+    'Kun kanava ei ole käytössä, sen kautta ei lähetetä ilmoituksia ja sen käyttäjäkohtaiset asetukset piilotetaan soveltuvin osin.',
+  'lumen.help.summary.notify-embed-poster':
+    'Näytä nimikkeen julistekuva sitä tukevissa ilmoituksissa.',
+  'lumen.help.detail.notify-embed-poster':
+    'Kun asetus ei ole käytössä, ilmoitukset lähetetään pelkkänä tekstinä. Jotkin kanavat, kuten Apprise, eivät upota julisteita.',
+  'lumen.help.summary.notify-field-default':
+    'Kanavakohtainen yhteys- tai viestiasetus.',
+  'lumen.help.detail.notify-field-default':
+    'Tallennetut salaiset tiedot (SMTP-palvelin, SMTP-käyttäjätunnus, tunnukset ja allekirjoitussalaisuudet) näkyvät tyhjinä sivun uudelleenlatauksen jälkeen. Poista tallennettu arvo valitsemalla Tyhjennä.',
+  'lumen.help.summary.notify-email-encryption':
+    'SMTP-palvelimeen yhdistettäessä käytettävä TLS-tila.',
+  'lumen.help.detail.notify-email-encryption':
+    'Automaattinen käyttää STARTTLS:ää, jos palvelin tukee sitä. Implisiittinen TLS käyttää SMTPS:ää (portti 465). Vaadi STARTTLS estää salaamattoman yhteyden. Ei salausta käyttää salaamatonta SMTP:tä.',
+  'lumen.help.summary.notify-email-switch':
+    'Valinnaiset asetukset palvelimen sähköpostiviestien muotoiluun ja lähetykseen.',
+  'lumen.help.detail.notify-email-switch':
+    'Vaadi käyttäjän sähköpostiosoite edellyttää, että vastaanottajilla on kelvollinen osoite. Salli itse allekirjoitetut varmenteet sallii yksityiset SMTP-varmenteet. Julkinen logo piilottaa instanssin nimen.',
+  'lumen.help.summary.notify-webhook-variables':
+    'Korvaa {placeholders} webhookin URL-osoitteen kyselyosassa tai polussa.',
+  'lumen.help.detail.notify-webhook-variables':
+    'Kun asetus on käytössä, voit käyttää mallipohjan muuttujia sekä webhookin URL-osoitteessa että JSON-sisällössä.',
+  'lumen.help.summary.notify-discord-mentions':
+    'Mainitse Discord-käyttäjät ja ilmoitusrooli valituissa tapahtumissa.',
+  'lumen.help.detail.notify-discord-mentions':
+    'Kun asetus ei ole käytössä, viestit lähetetään ilman @mainintoja. Kun se on käytössä, viesteissä mainitaan ilmoitusrooli ja käyttäjät määritettyjen Discord-tunnisteiden perusteella.',
+  'lumen.help.summary.notify-discord-user-locale':
+    'Lähetä ilmoitukset mahdollisuuksien mukaan kunkin vastaanottajan käyttöliittymän kielellä.',
+  'lumen.help.detail.notify-discord-user-locale':
+    'Kanavan kieltä käytetään, jos käyttäjä ei ole valinnut omaa kieltä.',
+  'lumen.help.summary.notify-slack-actions':
+    'Lisää Slack-ilmoituksiin Hyväksy- ja Hylkää-painikkeet.',
+  'lumen.help.detail.notify-slack-actions':
+    'Edellyttää Slack-sovelluksen työtilan tunnistetta, allekirjoitussalaisuutta ja alla määritettyjä Slack- ja SeerrNG-käyttäjien kytkentöjä.',
+  'lumen.help.summary.notify-auth-mode':
+    'Todennustapa, jota käytetään lähetettäessä tälle palvelimelle.',
+  'lumen.help.detail.notify-auth-mode':
+    'Ei todennusta lähettää pyynnöt ilman todennusta. Käyttäjätunnus ja salasana käyttää HTTP Basic -todennusta. Käyttötunnus käyttää Bearer-todennusta.',
+  'lumen.help.summary.notify-ntfy-priority':
+    'ntfy-ilmoitusten kiireellisyystaso (1 = matalin, 5 = kiireellinen).',
+  'lumen.help.detail.notify-ntfy-priority':
+    'Ohjaa puhelimen ääntä ja värinää sekä ilmoitusbannerin prioriteettia ntfy-sovelluksessa (oletus 3).',
+  'lumen.help.summary.notify-telegram-silent':
+    'Lähetä ryhmä- tai kanavaviestit ilman ilmoitusääntä.',
+  'lumen.help.detail.notify-telegram-silent':
+    'Käyttää palvelimen ilmoituksissa Telegramin disable_notification-asetusta.',
+  'lumen.help.summary.notify-pushover-sound':
+    'Pushoverin palvelinilmoitusten oletusääni.',
+  'lumen.help.detail.notify-pushover-sound':
+    'Vaihtoehdot tulevat näkyviin, kun kelvollinen Pushover-sovelluksen API-tunnus on tallennettu.',
+  'lumen.help.summary.servarr-backend':
+    'Kirja- ja äänikirjapyynnöt käsittelevä palvelinohjelmisto.',
+  'lumen.help.detail.servarr-backend':
+    'Taustajärjestelmä on lukittu, kun muokkaat olemassa olevaa palvelua. Voit vaihtaa sen poistamalla palvelun ja lisäämällä sen uudelleen. Oletusportti on ChaptarrNG:lle ja Binderylle 8787 ja BookOrbitille 3000.',
+  'lumen.help.summary.servarr-book-format':
+    'Valitse, käsitteleekö palvelu e-kirjoja, äänikirjoja vai molempia.',
+  'lumen.help.detail.servarr-book-format':
+    'ChaptarrNG ja Readarr tarvitsevat erilliset yhteydet e-kirjoille ja äänikirjoille. Bindery ja BookOrbit tukevat molempia muotoja samalla yhteydellä. Muodon vaihtaminen tyhjentää profiili- ja kansiovalinnat.',
+  'lumen.help.summary.servarr-bookorbit-user':
+    'Valinnainen BookOrbit-käyttäjätunnus, kun kirjaudut käyttäjätiedoilla.',
+  'lumen.help.detail.servarr-bookorbit-user':
+    'Jätä tyhjäksi, jos käytät todentamiseen BookOrbitin API-avainta käyttäjätunnuksen ja salasanan sijaan.',
+  'lumen.help.summary.servarr-conn-name':
+    'Nimi, joka näkyy SeerrNG:n lokeissa ja palvelua valittaessa pyynnön yhteydessä.',
+  'lumen.help.detail.servarr-conn-name':
+    'Näkyy käyttäjille, joilla on pyyntöoikeus, kun samalle mediatyypille on useita palveluita.',
+  'lumen.help.summary.servarr-conn-hostname':
+    'Palvelimen nimi tai IP-osoite (ilman http://-etuliitettä tai porttia).',
+  'lumen.help.detail.servarr-conn-hostname':
+    'Voit täyttää kentän myös valitsemalla yllä olevan tallennetun yhteyden palvelimen.',
+  'lumen.help.summary.servarr-conn-port': 'TCP-portti, jota palvelu kuuntelee.',
+  'lumen.help.detail.servarr-conn-port':
+    'Oletusportit: Radarr 7878, Sonarr 8989, Lidarr 8686, Readarr 8787, BookOrbit 3000, Mylar 8090, Kapowarr 5656.',
+  'lumen.help.summary.servarr-conn-base-url':
+    'Valinnainen URL-osoitteen peruspolku, jos käänteinen välityspalvelin tarjoaa palvelun alipolussa.',
+  'lumen.help.detail.servarr-conn-base-url':
+    'Esimerkiksi /radarr tai /sonarr. Jätä tyhjäksi, jos palvelu on juuripolussa /.',
+  'lumen.help.summary.servarr-conn-external-url':
+    'Valinnainen selaimessa avattava URL-osoite ylläpidon Avaa palvelussa -linkeille.',
+  'lumen.help.detail.servarr-conn-external-url':
+    'Osoitetta käytetään vain avattavissa linkeissä. API-yhteydet käyttävät edelleen palvelimen nimeä, porttia ja peruspolkua.',
+  'lumen.help.summary.servarr-conn-api-key':
+    'API-avain (tai BookOrbitin salasana tai avain) palvelun asetuksista.',
+  'lumen.help.detail.servarr-conn-api-key':
+    'Tarvitaan yhteyksien testaamiseen ja tallentamiseen. Tallennuksen jälkeen voit säilyttää avaimen jättämällä kentän tyhjäksi tai jättämällä siihen Tallennettu avain -paikkamerkin.',
+  'lumen.help.summary.servarr-root-folder':
+    'Palvelun tiedostojärjestelmässä olevan latauskansion polku.',
+  'lumen.help.detail.servarr-root-folder':
+    'Pakollinen Kapowarrissa, valinnainen Mylarissa.',
+  'lumen.help.summary.servarr-use-ssl':
+    'Muodosta yhteys tähän palveluun HTTPS:llä HTTP:n sijaan.',
+  'lumen.help.detail.servarr-use-ssl':
+    'Ota käyttöön vain, jos palvelun portti käyttää TLS/HTTPS-yhteyttä.',
+  'lumen.help.summary.servarr-default':
+    'Aseta tämän mediatyypin pyyntöjen oletuskohteeksi.',
+  'lumen.help.detail.servarr-default':
+    'Pyynnöt ohjataan automaattisesti tänne, ellei käyttäjän valinta tai pyynnön ohitussääntö määrää muuta kohdetta.',
+  'lumen.help.summary.servarr-4k':
+    'Varaa tämä palveluinstanssi vain 4K/2160p-pyynnöille.',
+  'lumen.help.detail.servarr-4k':
+    'Ohjaa tänne vain 4K-pyynnöt. Tämä ei ota 4K:ta käyttöön koko sovelluksessa. Yleinen 4K-asetus löytyy kohdasta Pyyntöjen säännöt ja oletukset.',
+  'lumen.help.summary.servarr-sync':
+    'Synkronoi kirjaston ja pyyntöjen saatavuustiedot tästä palvelusta.',
+  'lumen.help.detail.servarr-sync':
+    'Pidä saatavuustiedot ajan tasalla / Ota kirjaston tarkistus käyttöön tarkistaa palvelun säännöllisesti ja päivittää nimikkeiden saatavuuden SeerrNG:ssä.',
+  'lumen.help.summary.servarr-search':
+    'Määritä, tehdäänkö indeksointipalveluhaku automaattisesti heti hyväksynnän jälkeen.',
+  'lumen.help.detail.servarr-search':
+    'Ohita automaattinen haku jättää hyväksytyt nimikkeet hakematta *arr-palveluissa. Keräyspalveluissa Hae hyväksyttäessä käynnistää haun heti hyväksynnän jälkeen.',
+  'lumen.help.summary.servarr-tag-requests':
+    'Luo pyytäjän tunnisteet automaattisesti ja liitä ne lähetettäviin nimikkeisiin.',
+  'lumen.help.detail.servarr-tag-requests':
+    'Lisää pyytäjän käyttäjänimen ja käyttäjätunnuksen uusien nimikkeiden tunnisteiksi Radarrissa, Sonarrissa, Lidarrissa ja Whisparrissa.',
+  'lumen.help.summary.servarr-anime-only':
+    'Näytä tämän kohteen painike vain animenimikkeissä.',
+  'lumen.help.detail.servarr-anime-only':
+    'Sopii anime-elokuvien tai -sarjojen ohjaamiseen erilliseen palveluinstanssiin.',
+  'lumen.help.summary.servarr-sonarr-option':
+    'Sonarrin oletusasetukset uusille sarjapyynnöille.',
+  'lumen.help.detail.servarr-sonarr-option':
+    'Määrittää sarjatyypin, animesarjan tyypin, kausijärjestyksen (virallinen tai automaattinen) ja seurantatilan, kun uusi sarja lähetetään Sonarriin.',
+  'lumen.help.summary.servarr-season-folders':
+    'Järjestä ladatut sarjajaksot kausikohtaisiin alikansioihin.',
+  'lumen.help.detail.servarr-season-folders':
+    'Vastaa suoraan Sonarrin Kausikansiot-asetusta sarjaa luotaessa.',
+  'lumen.help.summary.servarr-min-availability':
+    'Aikaisin julkaisuvaihe, jossa Radarr voi noutaa elokuvan.',
+  'lumen.help.detail.servarr-min-availability':
+    'Julkaistu odottaa kotijulkaisua, Elokuvateattereissa voi noutaa teatterissa kuvattuja tallenteita ja Julkistettu aloittaa seurannan heti.',
+  'lumen.help.summary.servarr-queue-size':
+    'Palvelun latausjonosta luettavien aktiivisten kohteiden enimmäismäärä (oletus 1000).',
+  'lumen.help.detail.servarr-queue-size':
+    'Rajoittaa kerralla tarkistettavien jonokohteiden määrää, jotta pitkät latausjonot eivät hidasta tilatietojen synkronointia.',
+  'lumen.help.summary.servarr-button-label':
+    'Valinnainen oma teksti tämän palvelimen Pyydä-painikkeeseen.',
+  'lumen.help.detail.servarr-button-label':
+    'Auttaa jäseniä erottamaan Radarr- tai Sonarr-palvelimet toisistaan (esim. ”Anime 4K”).',
+  'lumen.help.summary.servarr-bindery-mappings':
+    'JSON-määritys, joka yhdistää SeerrNG:n numeeriset käyttäjätunnukset Binderyn käyttäjätunnuksiin.',
+  'lumen.help.detail.servarr-bindery-mappings':
+    'Yhdistää kunkin SeerrNG:n pyytäjän tunnuksen Binderyn käyttäjätunnukseen (esim. {"2": "user_abc"}), jotta pyyntö kirjautuu oikealle käyttäjälle.',
+  'lumen.help.summary.servarr-tested-option':
+    'Palvelun profiili, kansio tai kieli, joka ladataan testin jälkeen.',
+  'lumen.help.detail.servarr-tested-option':
+    'Päivitä laatuprofiili-, juurikansio-, metatietoprofiili- ja tunnistevalinnat palvelimelta napsauttamalla yllä olevaa Testaa-painiketta ennen tallennusta.',
+  'lumen.help.summary.request-service-enable':
+    'Ota tämän palvelun integraatio ja sen kautta tehtävät pyynnöt käyttöön tai poista ne käytöstä.',
+  'lumen.help.detail.request-service-enable':
+    'Kun palvelu poistetaan käytöstä, uusia pyyntöjä ei voi tehdä sen kautta ja sen tilanäkymät piilotetaan.',
+  'lumen.help.summary.request-service-search-filter':
+    'Valinnainen suodatinmerkkijono osumien poissulkemiseen Soulseek-hauista.',
+  'lumen.help.detail.request-service-search-filter':
+    'Suodattaa ei-toivotut hakusanat tai tiedostotyypit pois slskdN-hauista (enintään 512 merkkiä).',
+  'lumen.help.summary.url-conn-server-url':
+    'Täydellinen HTTP- tai HTTPS-perusosoite, joka sisältää portin ja mahdollisen alipolun.',
+  'lumen.help.detail.url-conn-server-url':
+    'Esimerkki: http://navidrome:4533 tai https://jellystat.example.com.',
+  'lumen.help.summary.url-conn-scan':
+    'Synkronoi musiikkikirjaston saatavuustiedot säännöllisesti Navidromesta.',
+  'lumen.help.detail.url-conn-scan':
+    'Kun asetus ei ole käytössä, nykyiset saatavuuslinkit säilyvät, kunnes ne poistetaan, mutta uusia albumeja ei tarkisteta automaattisesti.',
+  'lumen.help.summary.reader-abs-library':
+    'Audiobookshelf-kirjasto, josta tarkistetaan saatavuus ja toistolinkit.',
+  'lumen.help.detail.reader-abs-library':
+    'Hae kirjastot valitsemalla Testaa yhteys. Palvelinnimen, portin, peruspolun, HTTPS-asetuksen tai API-avaimen muuttaminen tyhjentää kirjastovalinnan.',
+  'lumen.help.summary.reader-delivery-opds':
+    'Perusosoitteesta muodostettu OPDS-luettelon osoite, joka sallii vain lukemisen.',
+  'lumen.help.detail.reader-delivery-opds':
+    'Kopioi osoite lukusovellukseen (esim. KOReader tai PocketBook), joka tukee kirjaston selaamista OPDS:n kautta.',
+  'lumen.help.summary.reader-delivery-komga':
+    'Grimmorysta johdettu Komga-yhteensopivan API-rajapinnan osoite, joka sallii vain lukemisen.',
+  'lumen.help.detail.reader-delivery-komga':
+    'Kopioi osoite sarjakuvien lukusovellukseen, joka tukee Komga-rajapintaa.',
+  'lumen.help.summary.reader-delivery-preferred':
+    'Oletuslukusovellus, johon e-kirjat tai sarjakuvat toimitetaan.',
+  'lumen.help.detail.reader-delivery-preferred':
+    'Valitse Grimmory tai BookOrbit, jotta e-kirjat ja sarjakuvat toimitetaan automaattisesti valitun sovelluksen kirjahyllyyn.',
+  'lumen.help.summary.software-catalog-source':
+    'Ensisijainen tietokanta emuloitavien alustojen ja pelien tunnistamiseen.',
+  'lumen.help.detail.software-catalog-source':
+    'QuestarrNG, ROMarrNG IGDB tai ROMarrNG DAT. Pelijärjestelmien listaaminen ja luokittelu edellyttää tallennettua ROMarrNG-palvelinnimeä.',
+  'lumen.help.summary.software-system-group':
+    'Luokittele tämä emuloitu alusta retroksi tai moderniksi tai jätä se luokittelematta.',
+  'lumen.help.detail.software-system-group':
+    'Määrittää, näkyvätkö tämän konsolin pelit Retro-ohjelmistot- vai Modernit ohjelmistot -kategoriassa. Luokittelemattoman konsolin pelit eivät näy.',
+  'lumen.help.summary.software-platform-match':
+    'Valitse, mitä IGDB-alustaa tämä ROMarrNG-järjestelmä vastaa.',
+  'lumen.help.detail.software-platform-match':
+    'Pidä asetuksena Automaattinen, ellei ROMarrNG ole valinnut väärää IGDB-konsolitunnusta.',
+  'lumen.help.summary.software-steam-key':
+    'Steam Web API -avain, jolla tuodaan käyttäjän omistamat Steam-pelit.',
+  'lumen.help.detail.software-steam-key':
+    'Hanki avain osoitteesta steamcommunity.com/dev/apikey, jotta Steam-kirjaston pelit voidaan yhdistää peliluettelon nimikkeisiin.',
+  'lumen.help.summary.tunerr-enable':
+    'Ota käyttöön Tunerrin TV-ohjelmaopassyötteet ja tallennuspyynnöt.',
+  'lumen.help.detail.tunerr-enable':
+    'Kun asetus on pois käytöstä, suoran TV:n ohjelmaoppaan rivit ja Tunerrin tallennustoiminnot piilotetaan kaikkialla Lumenissa.',
+  'lumen.help.summary.tunerr-guide-window':
+    'Kuinka monen tunnin ajalta tulevat TV-ohjelmat synkronoidaan (6–336 tuntia).',
+  'lumen.help.detail.tunerr-guide-window':
+    'Pidemmällä aikavälillä näet ohjelmatiedot pidemmälle eteenpäin (enintään 14 päivää eli 336 tuntia).',
+  'lumen.help.summary.download-client-type':
+    'Tämän latausasiakkaan käyttämä ohjelmisto. Tyypin vaihtaminen palauttaa oletusportin ja poistaa tallennetun salasanan.',
+  'lumen.help.detail.download-client-type':
+    'Varoitus: Asiakastyypin vaihtaminen palauttaa automaattisesti valitun asiakkaan oletusportin ja merkitsee mahdollisen tallennetun salasanan poistettavaksi.',
+  'lumen.help.summary.download-client-live':
+    'Tarkista tältä asiakkaalta säännöllisesti latausten etenemisprosentit.',
+  'lumen.help.detail.download-client-live':
+    'Latausasiakkaita käytetään SeerrNG:ssä vain käynnissä olevien latausten edistymispalkkien näyttämiseen. Niille ei lähetetä lataustehtäviä.',
+  'lumen.help.summary.download-client-interval':
+    'Kuinka usein SeerrNG päivittää käynnissä olevien latausten etenemistiedot (1–60 sekunnin välein).',
+  'lumen.help.detail.download-client-interval':
+    'Koskee kaikkia käytössä olevia latausasiakkaita. Lyhyempi päivitysväli pitää edistymispalkit paremmin ajan tasalla, mutta lisää kyselyitä hieman.',
+  'lumen.help.summary.prowlarr-connection-field':
+    'Osoite, jolla SeerrNG yhdistää Prowlarriin: palvelinnimi, portti ja valinnainen peruspolku.',
+  'lumen.help.detail.prowlarr-connection-field':
+    'Käytä osoitetta, jonka SeerrNG itse tavoittaa, esimerkiksi kontin nimeä tai lähiverkko-osoitetta. Testaa yhteys ennen tallentamista.',
+  'lumen.help.summary.prowlarr-search-rate':
+    'Kuinka monta hakua kukin käyttäjä voi tehdä indeksointipalveluissa minuutissa (1–60).',
+  'lumen.help.detail.prowlarr-search-rate':
+    'Koskee kaikkia käyttäjiä. Kullekin indeksointipalvelulle voi määrittää pienemmän rajan kohdassa Hakurajat.',
+  'lumen.help.summary.prowlarr-api-key':
+    'API-avain Prowlarrin sivulta Asetukset > Yleiset.',
+  'lumen.help.detail.prowlarr-api-key':
+    'Tallennettua avainta ei näytetä uudelleen. Jätä kenttä tyhjäksi, jos haluat säilyttää tallennetun avaimen.',
+  'lumen.help.summary.prowlarr-clear-api-key':
+    'Poistaa Prowlarrin tallennetun API-avaimen, kun tallennat asetukset.',
+  'lumen.help.detail.prowlarr-clear-api-key':
+    'Haut Prowlarrin kautta eivät toimi, ennen kuin tallennat uuden avaimen.',
+  'lumen.help.summary.prowlarr-use-ssl':
+    'Yhdistä Prowlarriin HTTPS-yhteydellä.',
+  'lumen.help.detail.prowlarr-use-ssl':
+    'Ota käyttöön vain, jos Prowlarr on tässä osoitteessa käytettävissä HTTPS-yhteydellä.',
+  'lumen.help.summary.prowlarr-show-details':
+    'Näyttää hakutuloksissa, mistä indeksointipalvelusta kukin julkaisu löytyi.',
+  'lumen.help.detail.prowlarr-show-details':
+    'Kun asetus on pois käytöstä, kukaan ei näe indeksointipalvelujen nimiä. Kun asetus on käytössä, käyttäjät näkevät nimet, ellei niitä ole piilotettu heidän tililtään Käyttäjät-kohdassa.',
+  'lumen.help.summary.prowlarr-category-ids':
+    'Pilkulla erotetut Prowlarrin kategorianumerot, jotka lähetetään tämän tyypin hakujen mukana.',
+  'lumen.help.detail.prowlarr-category-ids':
+    'Katso numerot yllä olevasta Saatavilla olevat Prowlarr-kategoriat -kohdasta. Jätä kenttä tyhjäksi, jos haluat hakea ilman kategoriasuodatinta.',
+  'lumen.help.summary.prowlarr-indexer-limit':
+    'Kuinka monta hakua kukin käyttäjä voi tehdä tässä indeksointipalvelussa minuutissa (1–60).',
+  'lumen.help.detail.prowlarr-indexer-limit':
+    'Jätä tyhjäksi, jos haluat käyttää yleistä käyttäjäkohtaista hakujen minuuttirajaa.',
+  'lumen.help.summary.media-server-discovered':
+    'Plex.tv:n ilmoittamat yhteydet Plex-palvelimiisi.',
+  'lumen.help.detail.media-server-discovered':
+    'Valinta täyttää alla olevat palvelinnimen, portin ja HTTPS-asetuksen. Yhteyttä ei voi valita, jos se ei ole tavoitettavissa. Päivitä luettelo valitsemalla Etsi Plex-palvelimia.',
+  'lumen.help.summary.media-server-address':
+    'Osoite, jolla SeerrNG muodostaa yhteyden mediapalvelimeen.',
+  'lumen.help.detail.media-server-address':
+    'Käytä osoitetta, jonka SeerrNG itse tavoittaa, kuten lähiverkon osoitetta tai kontin nimeä. Ota yhteys käyttöön tallentamalla se.',
+  'lumen.help.summary.media-server-external-url':
+    'Julkinen osoite, jolla käyttäjät avaavat palvelimen selaimessa.',
+  'lumen.help.detail.media-server-external-url':
+    'Osoitetta käytetään linkeissä, jotka avaavat mediapalvelimen. Jätä tyhjäksi, jos haluat käyttää yllä olevaa palvelinnimeä.',
+  'lumen.help.summary.media-server-api-key':
+    'Mediapalvelimen ylläpitoasetuksissa luotu API-avain.',
+  'lumen.help.detail.media-server-api-key':
+    'Tallennettua avainta ei enää näytetä. Säilytä nykyinen avain jättämällä kenttä tyhjäksi.',
+  'lumen.help.summary.media-server-password-reset':
+    'Valinnainen sivu, jolle käyttäjät ohjataan, jos he unohtavat Jellyfin-salasanansa.',
+  'lumen.help.detail.media-server-password-reset':
+    'Piilota salasanan palautuslinkki kirjautumissivulta jättämällä kenttä tyhjäksi.',
+  'lumen.help.summary.media-server-use-ssl':
+    'Muodosta yhteys palvelimeen HTTPS:n kautta.',
+  'lumen.help.detail.media-server-use-ssl':
+    'Ota käyttöön vain, jos palvelin käyttää HTTPS:ää tässä osoitteessa ja portissa.',
+  'lumen.help.summary.media-server-web-app':
+    'Plexin verkkosovelluksen valinnainen osoite Katso Plexissä -linkeille.',
+  'lumen.help.detail.media-server-web-app':
+    'Jätä tyhjäksi, jos haluat käyttää osoitetta https://app.plex.tv/desktop.',
+  'lumen.help.summary.media-server-analyze-playback':
+    'Pyytää Plexiä analysoimaan sarjan kauden, kun joku toistaa yhden sen jaksoista.',
+  'lumen.help.detail.media-server-analyze-playback':
+    'Vain käytössä olevat sarjakirjastot huomioidaan. Analyysia yritetään uudelleen kullekin kaudelle enintään kerran päivässä. Kun Plex on lisännyt kauden jonoon, uutta yritystä ei tehdä 30 päivään.',
+  'lumen.help.summary.media-server-bridge':
+    'Antaa Jellyfin-käyttäjien kirjautua SeerrNG:hen suoraan Jellyfinistä.',
+  'lumen.help.detail.media-server-bridge':
+    'Muutos tallentuu heti. Asetuksen poistaminen käytöstä päättää käynnissä olevat istunnot, jotka on aloitettu tällä kirjautumistavalla. Jellyfinin on oltava aktiivinen mediapalvelin, ja mediapalvelimen kautta kirjautumisen on oltava käytössä.',
+  'lumen.help.summary.media-library-row':
+    'Valitse, mitkä kirjastot SeerrNG tarkistaa ja miten se tulkitsee kunkin kirjaston sisältöä.',
+  'lumen.help.detail.media-library-row':
+    'Käytöstä poistetut kirjastot ohitetaan tarkistuksissa, joten niiden nimikkeet eivät näy saatavilla. Jaksojärjestys-asetuksella valitaan sarjakirjastolle TMDB:n tai TVDB:n jaksonumerointi (Automaattinen antaa SeerrNG:n päättää). Kirjaston tyyppi -asetuksella Plexin musiikki- tai kirjakirjaston voi luokitella musiikiksi tai äänikirjoiksi.',
+  'lumen.help.summary.jobs-schedule-edit':
+    'Valitse valmis toistoväli tai kirjoita kuusikenttäinen cron-lauseke.',
+  'lumen.help.detail.jobs-schedule-edit':
+    'Cron-lausekkeessa on kuusi kenttää, joista ensimmäinen on sekunnit (esimerkiksi 0 */5 * * * *). Tehtävän suorittaminen käsin ei muuta tallennettua aikataulua.',
+  'lumen.help.summary.managed-user-profile-field':
+    'Käyttäjätilin näyttönimi tai kirjautumissähköposti.',
+  'lumen.help.detail.managed-user-profile-field':
+    'Muutokset tallentuvat suoraan käyttäjän SeerrNG-profiiliin.',
+  'lumen.help.summary.managed-user-password':
+    'Aseta uusi paikallinen SeerrNG-salasana (vähintään 8 merkkiä).',
+  'lumen.help.detail.managed-user-password':
+    'Käyttäjä voi kirjautua paikallisesti sähköpostiosoitteellaan tai käyttäjätunnuksellaan. Tämä ei muuta Plexin tai Jellyfinin salasanoja.',
+  'lumen.help.summary.download-setup-profile':
+    'Tässä asennusvaiheessa tarjottavat latausohjelmatyypit.',
+  'lumen.help.detail.download-setup-profile':
+    'Rajaa vain Ohjelman tyyppi -luettelon vaihtoehtoja asennuksen aikana. Jo tallennetut latausohjelmat eivät muutu.',
+  'lumen.help.summary.setup-default-toggle':
+    'Oletusvalinta, joka tallentuu, kun saat tämän asennusvaiheen valmiiksi.',
+  'lumen.help.detail.setup-default-toggle':
+    'Voit muuttaa valintoja myöhemmin Ylläpidossa kohdassa Pyynnöt ja kategoriat tai Käyttäjät ja käyttöoikeudet.',
+  'lumen.permissions.fallbackHelp':
+    'Antaa tilille tämän oikeuden, kun asetus on käytössä.',
+  'lumen.experience.visibilityDefaultHelp':
+    'Määrittää, näkyykö tämä kohde profiilia käyttäville jäsenille.',
+  'lumen.experience.visibilityAdminNote':
+    'Ylläpitäjillä on aina täydet käyttöoikeudet, paitsi profiilin esikatselussa.',
+  'lumen.experience.visibilityDefaultDetails':
+    'Näkyvissä näyttää tämän osion profiilia käyttäville jäsenille. Piilotettu kätkee osion Lumenin valikoista ja sivuilta muuttamatta palvelimen käyttöoikeuksia.',
+  'lumen.helpTip.aria': 'Lisäohjeet',
+  'lumen.helpTip.detailsAria': '{label}: lisätiedot',
+  'lumen.helpTip.close': 'Sulje ohje',
+  'lumen.helpTip.thisSetting': 'tämä asetus',
+  'lumen.experience.bulkPhoneSummary': 'Vaihda usean käyttäjän profiilia',
+  'lumen.tvSettings.watchGateTitle': 'Katselurajoitus',
+  'lumen.help.summary.admin-category-adult':
+    'Salli aikuisviihdekohtausten selaaminen ja pyynnöt Whisparr v3:n kautta.',
+  'lumen.experience.template.kids.name': 'Lapset',
+  'lumen.experience.template.kids.description':
+    'Elokuvat enintään PG, sarjat enintään TV-PG. Ei aikuisviihde-, urheilu- tai ohjelmistopyyntöjä. Käytössä on Simple-profiilin valikko.',
+  'lumen.experience.area.content': 'Sisältö ja pyynnöt',
+  'lumen.experience.content.help':
+    'Palvelin valvoo rajoitusta. Tätä profiilia käyttävät jäsenet eivät näe eivätkä voi pyytää sisältöä, jonka ikäluokitus ylittää tämän rajan.',
+  'lumen.experience.content.maxMovie': 'Elokuvien korkein sallittu ikäluokitus',
+  'lumen.experience.content.maxMovieHelp':
+    'Palvelimen ikäraja ja käyttäjän oma ikäluokitusraja otetaan myös huomioon. Tiukin raja ratkaisee.',
+  'lumen.experience.content.maxTv': 'Sarjojen korkein sallittu ikäluokitus',
+  'lumen.experience.content.maxTvHelp':
+    'Palvelimen ikäraja ja käyttäjän oma ikäluokitusraja otetaan myös huomioon. Tiukin raja ratkaisee.',
+  'lumen.experience.content.noLimit': 'Ei profiilikohtaista rajaa',
+  'lumen.experience.content.requestTypeHelp':
+    'Palvelin valvoo rajoitusta. Jos pyyntötyyppi on estetty, tätä profiilia käyttävät jäsenet eivät voi lähettää sen tyyppisiä pyyntöjä.',
+  'lumen.experience.content.allowed': 'Sallittu',
+  'lumen.experience.content.blocked': 'Estetty',
+  'lumen.experience.requestType.movie': 'Elokuvat',
+  'lumen.experience.requestType.tv': 'Sarjat',
+  'lumen.experience.requestType.music': 'Musiikki',
+  'lumen.experience.requestType.book': 'Kirjat ja äänikirjat',
+  'lumen.experience.requestType.comic': 'Sarjakuvat ja manga',
+  'lumen.experience.requestType.magazine': 'Aikakauslehdet',
+  'lumen.experience.requestType.sports': 'Urheilu',
+  'lumen.experience.requestType.adult': 'Aikuisviihde',
+  'lumen.experience.requestType.software': 'Pelit ja ohjelmistot',
+  'lumen.experience.sourceInvite': 'Kutsusta',
+  'lumen.settings.relatedLabel': 'Katso myös:',
+  'lumen.adminSettings.musicAppsDetails':
+    'Aurral on valittavissa vain, jos Aurral-palvelu on määritetty, ja Hearth vain Android-puhelimissa. Jos yhtään sovellusta ei ole käytössä, Toista-toiminto ei ole käytettävissä, mutta kappaleiden esikuuntelu toimii edelleen.',
+  'lumen.adminSettings.musicAppsShortHelp':
+    'Valitse sovellukset, joista jäsenet voivat valita, kun he painavat musiikin Toista-painiketta.',
+  'lumen.adminOverview.check.requestServices':
+    'Yhdistä pyyntöpalvelut ja latausohjelmat',
+  'lumen.adminOverview.check.usersPermissions':
+    'Hallitse käyttäjiä ja oletuskäyttöoikeuksia',
+  'lumen.adminOverview.check.memberExperience':
+    'Määritä jäsenkokemuksen profiilit',
+  'lumen.adminOverview.check.notifications': 'Määritä ilmoituskanavat',
+  'lumen.adminGeneral.quotas.helpDetails':
+    'Jos pyyntöraja on 0, pyyntöjä voi tehdä rajattomasti. Jos pyyntöraja on suurempi kuin 0 ja kiintiöjakso on 0 päivää, mukaan lasketaan kaikki koskaan tehdyt pyynnöt.',
+  'lumen.adminGeneral.quotas.shortHelp':
+    'Oletuskiintiöitä käytetään tileillä, joille ei ole määritetty käyttäjäkohtaista kiintiötä.',
+  'lumen.adminDiscovery.credentialsHeading': 'Hakupalveluiden tunnistetiedot',
+  'lumen.refusal.movie': 'Profiilisi ei salli elokuvien pyytämistä.',
+  'lumen.refusal.tv': 'Profiilisi ei salli sarjojen pyytämistä.',
+  'lumen.refusal.music': 'Profiilisi ei salli musiikin pyytämistä.',
+  'lumen.refusal.book':
+    'Profiilisi ei salli kirjojen eikä äänikirjojen pyytämistä.',
+  'lumen.refusal.comic': 'Profiilisi ei salli sarjakuvien pyytämistä.',
+  'lumen.refusal.magazine': 'Profiilisi ei salli aikakauslehtien pyytämistä.',
+  'lumen.refusal.sports': 'Profiilisi ei salli urheilun pyytämistä.',
+  'lumen.refusal.adult': 'Profiilisi ei salli aikuisviihteen pyytämistä.',
+  'lumen.refusal.software':
+    'Profiilisi ei salli pelien tai ohjelmistojen pyytämistä.',
+  'lumen.refusal.recordingRating':
+    'Tallenteen ikäraja ylittää tililläsi sallitun ikärajan tai sitä ei voitu tarkistaa.',
+  'lumen.refusal.maturity':
+    'Nimikkeen ikäraja ylittää valitulle käyttäjälle asetetun rajan tai nimikkeellä ei ole tunnistettua Yhdysvaltain ikäluokitusta.',
+  'lumen.metadata.hardcoverTrending': 'Suosittua Hardcoverissa',
+  'lumen.metadata.help.hardcoverToken':
+    'Valinnainen palvelinkohtainen Hardcoverin API-tunnus kirjojen ja äänikirjojen Suosittua-riveille. Jos jätät kentän tyhjäksi, riveillä näytetään suodatetut Open Libraryn tulokset.',
+  'lumen.metadata.field.hardcoverToken': 'Hardcoverin API-tunnus',
+  'lumen.metadata.removeSavedHardcoverToken':
+    'Poista tallennettu Hardcoverin API-tunnus',
+  'lumen.metadata.saveHardcoverToken': 'Tallenna Hardcover-tunnus',
+  'lumen.metadata.hardcoverTokenSaved': 'Hardcoverin API-tunnus tallennettu.',
+  'lumen.metadata.hardcoverTokenSaveFailed':
+    'Hardcoverin API-tunnusta ei voitu tallentaa.',
+  'lumen.admin.setting.downloadInbox': 'Latausten saapuneet jäsenvalikossa',
+  'lumen.admin.setting.experiencePreview': 'Esikatsele jäsenkokemusta',
+  'lumen.experience.defaultPermissionsLink': 'Oletuskäyttöoikeudet ›',
+  'lumen.experience.permissionRequiredMissing':
+    'Tarvitaan myös käyttöoikeus {permission}. Uusilla jäsenillä ei ole sitä.',
+  'lumen.experience.permissionRequiredPresent':
+    'Tarvitaan myös käyttöoikeus {permission}. Uusilla jäsenillä on se.',
+  'lumen.experience.permissionRequiredUnknown':
+    'Tarvitaan myös käyttöoikeus {permission}.',
+  'lumen.experience.preview.bannerDefaultPermissions':
+    'Esikatselu käyttäjänä {name} (jäsenen oletuskäyttöoikeudet)',
+  'lumen.experience.preview.bannerUserPermissions':
+    'Esikatselu käyttäjänä {name} (käyttäjän omat käyttöoikeudet)',
+  'lumen.experience.preview.permissionsFallback':
+    'Jäsenen käyttöoikeuksia ei voitu ladata, joten esikatselu näytetään ilman käyttöoikeuksia.',
+  'lumen.experience.preview.readOnly': 'Esikatselu – ei muokkausoikeutta',
+  'lumen.experience.profileVsPermissionNote':
+    'Profiilit määrittävät, mitä jäsenet näkevät. Käyttöoikeudet määrittävät, mitä jäsenet voivat tehdä, esimerkiksi voivatko he tarkastella muiden pyyntöjä.',
+  'lumen.tv.pickOrEntire': 'Valitse kaudet tai pyydä koko sarja.',
+  'lumen.tv.requestSelectedSeasons': 'Pyydä valitut kaudet',
+  'lumen.tv.requestMissingSeason': 'Pyydä 1 puuttuva kausi',
+  'lumen.tv.pickSeasonsFirst': 'Valitse ensin kaudet',
+  'lumen.tv.requestSpecials': 'Pyydä erikoisjaksot',
+  'lumen.videoRating.criticsChip': 'Rotten Tomatoes',
+  'lumen.videoRating.audienceChip': 'RT-yleisöarvio',
+  'lumen.videoRating.moreCount': '+{count} lisää',
+  'lumen.mediaServerSavedItem.linkToUse':
+    'Yhdistä {server}, niin voit käyttää listaa {list}',
+  'lumen.tv.requestSeasonNamed': 'Pyydä: {season}',
+  'lumen.tv.showEpisodesOf': 'Näytä jaksot: {season}',
+  'lumen.tv.hideEpisodesOf': 'Piilota jaksot: {season}',
+  'lumen.tv.episodesLoadFailure': 'Jaksoja ei voitu ladata',
+  'lumen.tv.episodeNumber': 'Jakso {number}',
+  'lumen.tv.minutes': '{count} min',
+  'components.Layout.Sidebar.browsegames': 'Pelit',
+  'i18n.password': 'Salasana',
+  'i18n.remove': 'Poista',
+  'i18n.search': 'Haku',
+  'i18n.username': 'Käyttäjätunnus',
+  'lumen.adminSettings.invalidNameColor':
+    'Anna kullekin nimivärille kuusinumeroinen heksadesimaaliarvo.',
+  'lumen.adminSettings.nameAccentColor': 'Korostusväri',
+  'lumen.adminSettings.nameAccentText': 'Korostettava teksti',
+  'lumen.adminSettings.nameAccentTextHelp':
+    'Näyttönimen osa, joka näytetään korostusvärillä.',
+  'lumen.adminSettings.nameColor': 'Nimen väri',
+  'lumen.adminSettings.nameColorHelp':
+    'Anna kuusinumeroinen heksadesimaaliarvo tai jätä kenttä tyhjäksi, jos haluat käyttää oletusväriä.',
+  'lumen.adminSettings.nameSize': 'Nimen tekstikoko',
+  'lumen.adminSettings.nameStyleDefault': 'Oletus',
+  'lumen.adminSettings.nameStyleReset': 'Palauta nimen oletustyyli',
+  'lumen.adminSettings.nameWeight': 'Nimen tekstin lihavointi',
+  'lumen.adminSettings.nameWeightBold': 'Lihavoitu',
+  'lumen.adminSettings.nameWeightRegular': 'Normaali',
+  'lumen.adminSettings.nameWeightSemibold': 'Puolilihavoitu',
+  'lumen.adminSettings.nativeBranding': 'Alkuperäisen käyttöliittymän brändäys',
+  'lumen.adminSettings.nativeBrandingCustom': 'Käytä erillisiä kuvia',
+  'lumen.adminSettings.nativeBrandingDefault': 'Virallinen brändäys',
+  'lumen.adminSettings.nativeBrandingHelp':
+    'Brändäys näkyy alkuperäisen käyttöliittymän sivupalkissa, kirjautumissivulla ja selaimen välilehdellä. Jaettu brändäys käyttää kuvia, jotka on ladattu Lumenista tälle palvelimelle.',
+  'lumen.adminSettings.nativeBrandingIcon':
+    'Alkuperäisen käyttöliittymän kuvake',
+  'lumen.adminSettings.nativeBrandingLogo': 'Alkuperäisen käyttöliittymän logo',
+  'lumen.adminSettings.nativeBrandingMode':
+    'Alkuperäisen käyttöliittymän brändäyksen lähde',
+  'lumen.adminSettings.nativeBrandingResetImage': 'Palauta oletuskuva',
+  'lumen.adminSettings.nativeBrandingShared': 'Käytä Lumenin brändäystä',
+  'lumen.adminSettings.uploadNativeIcon':
+    'Lataa alkuperäisen käyttöliittymän kuvake',
+  'lumen.adminSettings.uploadNativeLogo':
+    'Lataa alkuperäisen käyttöliittymän logo',
+  'lumen.librarySources.address': 'Palvelimen URL-osoite',
+  'lumen.librarySources.apiKey': 'API-tunniste',
+  'lumen.librarySources.category': 'Kategoria',
+  'lumen.librarySources.empty': 'Hakua vastaavia nimikkeitä ei löytynyt.',
+  'lumen.librarySources.libraryId': 'Kirjaston tunniste',
+  'lumen.librarySources.manage': 'Hallitse lähteitä',
+  'lumen.librarySources.modern': 'Nykypelien emulointi',
+  'lumen.librarySources.name': 'Kirjaston nimi',
+  'lumen.librarySources.noSources':
+    'Yhdistettyjä kirjastoja ei ole käytettävissä.',
+  'lumen.librarySources.path': 'Kansion polku',
+  'lumen.librarySources.provider': 'Palveluntarjoaja',
+  'lumen.librarySources.remove': 'Poista kirjastolähde',
+  'lumen.librarySources.retro': 'Retropelien emulointi',
+  'lumen.librarySources.savedCredential': 'Tallennettu tunniste',
+  'lumen.librarySources.saveError':
+    'Kirjastolähdettä ei voitu tallentaa. Tarkista sen asetukset.',
+  'lumen.librarySources.search': 'Hae liitetystä kirjastosta',
+  'lumen.librarySources.source': 'Kirjastolähde',
+  'lumen.librarySources.title': 'Liitetyt kirjastot',
+  'lumen.myBooks.allFormats': 'Kaikki muodot',
+  'lumen.myBooks.catalogDetails': 'SeerrNG:n tiedot',
+  'lumen.myBooks.connect': 'Yhdistä Audiobookshelf',
+  'lumen.myBooks.connectionError':
+    'Audiobookshelf-yhteyttä ei voitu päivittää.',
+  'lumen.myBooks.declined': 'Audiobookshelf hylkäsi kirjautumisen.',
+  'lumen.myBooks.disconnect': 'Katkaise Audiobookshelf-yhteys',
+  'lumen.myBooks.empty': 'Tällä sivulla ei ole suodattimia vastaavia kirjoja.',
+  'lumen.myBooks.format': 'Muoto',
+  'lumen.myBooks.library': 'Kirjakirjasto',
+  'lumen.myBooks.noLibraries':
+    'Audiobookshelf-tililläsi ei ole käyttöoikeutta yhteenkään kirjakirjastoon.',
+  'lumen.myBooks.openTitle': 'Avaa {title} Audiobookshelfissä',
+  'lumen.myBooks.search': 'Hae omista kirjoista',
+  'lumen.myBooks.signInHelp':
+    'Yhdistä oma Audiobookshelf-tilisi, niin voit selata kirjoja, joihin sinulla on käyttöoikeus.',
+  'lumen.myBooks.title': 'Omat kirjat',
+  'lumen.myBooks.unconfigured':
+    'Pyydä ylläpitäjää määrittämään Audiobookshelf asetuksissa.',
+  'lumen.myBooks.untitled': 'Nimetön kirja',
+  'lumen.nav.browseGames': 'Selaa pelejä',
+  'lumen.nav.browseMusic': 'Selaa musiikkia',
+  'lumen.nav.discoverCategories': 'Tutustu kategorioihin',
+  'lumen.search.audiobooks': 'Äänikirjat',
+  'lumen.search.books': 'Kirjat',
 } as const;

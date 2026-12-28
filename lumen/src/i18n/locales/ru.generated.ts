@@ -194,57 +194,56 @@ export const messages = {
     'Получать уведомления, когда проблемы открыты заново другими пользователями.',
   'components.NotificationTypeSelector.adminissueresolvedDescription':
     'Получать уведомления, когда проблемы решены другими пользователями.',
-  'components.NotificationTypeSelector.issuecomment': 'Комментарий к проблеме',
+  'components.NotificationTypeSelector.issuecomment':
+    'Добавлен комментарий к проблеме',
   'components.NotificationTypeSelector.issuecommentDescription':
     'Отправлять уведомления, когда к проблемам появляются новые комментарии.',
-  'components.NotificationTypeSelector.issuecreated': 'Проблема опубликована',
+  'components.NotificationTypeSelector.issuecreated':
+    'Отправлено сообщение о проблеме',
   'components.NotificationTypeSelector.issuecreatedDescription':
     'Отправлять уведомления, когда появляются сообщения о проблемах.',
   'components.NotificationTypeSelector.issuereopened':
-    'Проблема открыта заново',
+    'Проблема открыта повторно',
   'components.NotificationTypeSelector.issuereopenedDescription':
     'Отправлять уведомления, когда проблемы открыты заново.',
   'components.NotificationTypeSelector.issueresolved': 'Проблема решена',
   'components.NotificationTypeSelector.issueresolvedDescription':
     'Отправлять уведомления, когда проблемы получают решение.',
   'components.NotificationTypeSelector.mediaAutoApproved':
-    'Автоматическое одобрение медиа-запросов',
+    'Запрос одобрен автоматически',
   'components.NotificationTypeSelector.mediaAutoApprovedDescription':
     'Отправлять уведомления, когда пользователи отправляют новые медиа-запросы, которые одобряются автоматически.',
   'components.NotificationTypeSelector.mediaPendingUpdated':
-    'Обновление запроса на рассмотрении',
+    'Запрос на рассмотрении обновлён',
   'components.NotificationTypeSelector.mediaPendingUpdatedDescription':
     'Отправлять уведомления, когда у запроса на рассмотрении меняется владелец, список выбранных материалов или параметры загрузки.',
-  'components.NotificationTypeSelector.mediaapproved':
-    'Одобрение медиа-запросов',
+  'components.NotificationTypeSelector.mediaapproved': 'Запрос одобрен',
   'components.NotificationTypeSelector.mediaapprovedDescription':
     'Отправлять уведомления, когда медиа-запросы одобряются вручную.',
   'components.NotificationTypeSelector.mediaautorequested':
-    'Запрос отправлен автоматически',
+    'Медиа запрошены автоматически',
   'components.NotificationTypeSelector.mediaautorequestedDescription':
     'Получайте уведомления, когда новые запросы автоматически отправляются для элементов в вашем списке просмотра Plex.',
-  'components.NotificationTypeSelector.mediaavailable':
-    'Доступны новые медиафайлы',
+  'components.NotificationTypeSelector.mediaavailable': 'Медиа доступны',
   'components.NotificationTypeSelector.mediaavailableDescription':
     'Отправлять уведомления, когда запрошенные медиафайлы становятся доступны.',
-  'components.NotificationTypeSelector.mediadeclined':
-    'Отклонение медиа-запросов',
+  'components.NotificationTypeSelector.mediadeclined': 'Запрос отклонён',
   'components.NotificationTypeSelector.mediadeclinedDescription':
     'Отправлять уведомления, когда медиа-запросы отклоняются.',
   'components.NotificationTypeSelector.mediafailed':
-    'Ошибки при добавлении медиа-запросов',
+    'Не удалось выполнить запрос',
   'components.NotificationTypeSelector.mediafailedDescription':
     'Отправлять уведомления, когда медиа-запросы не удаётся добавить в Radarr или Sonarr.',
-  'components.NotificationTypeSelector.mediarequested': 'Запросы медиафайлов',
+  'components.NotificationTypeSelector.mediarequested':
+    'Запрос ожидает одобрения',
   'components.NotificationTypeSelector.mediarequestedDescription':
     'Отправлять уведомления, когда пользователи отправляют новые медиа-запросы, требующие одобрения.',
   'components.NotificationTypeSelector.notificationTypes': 'Типы уведомлений',
   'components.NotificationTypeSelector.softwareStatus':
-    'Статусы запросов на ПО',
+    'Статус запроса на программу изменён',
   'components.NotificationTypeSelector.softwareStatusDescription':
     'Отправлять уведомления, когда запрос на ПО ожидает одобрения, одобрен, отклонён или не выполнен из-за ошибки.',
-  'components.NotificationTypeSelector.softwareavailable':
-    'Запрошенное ПО доступно',
+  'components.NotificationTypeSelector.softwareavailable': 'Программа доступна',
   'components.NotificationTypeSelector.softwareavailableDescription':
     'Отправлять уведомления, когда запрошенные ROM-образы и игры для ПК готовы к скачиванию.',
   'components.NotificationTypeSelector.userSoftwareStatusDescription':
@@ -328,7 +327,7 @@ export const messages = {
   'components.PermissionEdit.viewwatchlists': 'Просмотр списков просмотра Plex',
   'components.Persius.audiobooks': 'Аудиокниги',
   'components.Persius.books': 'Книги',
-  'components.Persius.comingSoon': 'Скоро выйдет',
+  'components.Persius.comingSoon': 'Скоро',
   'components.Persius.discover': 'Обзор',
   'components.Persius.empty': 'Нет названий для отображения.',
   'components.Persius.failed': 'Не удалось загрузить этот раздел.',
@@ -340,8 +339,8 @@ export const messages = {
   'components.Persius.popularNow': 'Популярное сейчас',
   'components.Persius.popularSeries': 'Популярные сериалы',
   'components.Persius.retry': 'Повторить',
-  'components.Persius.searchAll': 'Поиск фильмов, сериалов, книг, чтецов…',
-  'components.Persius.seeAll': 'Смотреть все',
+  'components.Persius.searchAll': 'Фильмы, сериалы, книги, чтецы…',
+  'components.Persius.seeAll': 'Смотреть всё',
   'components.Persius.series': 'Сериалы',
   'components.RequestEpisodeQueueControl.watchAheadLoading':
     'Загрузка настроек очереди эпизодов…',
@@ -942,14 +941,15 @@ export const messages = {
   'components.Settings.SettingsNetwork.proxyUser': 'Имя пользователя от прокси',
   'components.Settings.SettingsNetwork.redirectHttpToHttps':
     'Перенаправлять с HTTP на HTTPS',
+  'components.Settings.SettingsNetwork.redirectHttpToHttpsTip':
+    'Не включайте эту настройку, пока проверяете URL для HTTPS. При обращении по HTTP вместо приложения появится инструкция по переходу на защищённое подключение.',
   'components.Settings.SettingsNetwork.restrictAdministratorSignInToNetworks':
     'Разрешать вход администраторам только из доверенных сетей',
   'components.Settings.SettingsNetwork.showProvidedCertificateNotice':
     'Показывать уведомление о сертификате при входе',
   'components.Settings.SettingsNetwork.showProvidedCertificateNoticeTip':
     'Показывать уведомление с отпечатком предоставленного сертификата на страницах входа и настройки.',
-  'components.Settings.SettingsNetwork.tlsDisabled':
-    'Отключён (вход напрямую по HTTP или через обратный прокси)',
+  'components.Settings.SettingsNetwork.tlsDisabled': 'Отключено',
   'components.Settings.SettingsNetwork.tlsHosts':
     'Имена хостов и IP-адреса для самоподписанного HTTPS',
   'components.Settings.SettingsNetwork.tlsHostsTip':
@@ -986,8 +986,7 @@ export const messages = {
   'components.Settings.SettingsSwipe.aiNone': 'Выключено (в порядке каталога)',
   'components.Settings.SettingsSwipe.aiNote':
     'При желании подключите ИИ-сервис, чтобы он сортировал карточки в каждой подборке и объяснял, почему выбрано то или иное название. Подборки по-прежнему составляются только из каталогов SeerrNG, а свайпы работают, даже если ИИ-сервис недоступен. Если включить эту функцию, сервис будет получать названия, заметки о предпочтениях и историю свайпов.',
-  'components.Settings.SettingsSwipe.aiOpenAi':
-    'OpenAI или совместимый сервис (Ollama, LM Studio)',
+  'components.Settings.SettingsSwipe.aiOpenAi': 'Совместимый с OpenAI',
   'components.Settings.SettingsSwipe.aiProvider': 'Сортировка с помощью ИИ',
   'components.Settings.SettingsSwipe.apiKey': 'Ключ API Anthropic',
   'components.Settings.SettingsSwipe.baseUrl': 'Базовый URL',
@@ -1935,4 +1934,9024 @@ export const messages = {
   'components.Layout.Sidebar.browsecomics': 'Комиксы',
   'i18n.edit': 'Редактировать',
   'i18n.save': 'Сохранить изменения',
+  'lumen.account.administratorAccess':
+    'У этой учётной записи есть права администратора.',
+  'lumen.account.backToSettings': 'Назад к настройкам учётной записи',
+  'lumen.account.backToYou': 'Назад в раздел «Вы»',
+  'lumen.account.cardTitleOnHover': 'При наведении или фокусе с клавиатуры',
+  'lumen.account.cardTitleSettingsLoading':
+    'Загрузка настроек заголовков карточек…',
+  'lumen.account.cardTitleSettingsConfirmFailure':
+    'Не удалось подтвердить сохранённые настройки заголовков карточек.',
+  'lumen.account.cardTitleSettingsSaveFailure':
+    'Не удалось сохранить настройки заголовков карточек. Попробуйте ещё раз.',
+  'lumen.account.cardTitleSettingsSaved':
+    'Настройки заголовков карточек сохранены.',
+  'lumen.account.clearShown': 'Очистить показанное',
+  'lumen.account.filterStreamingServices': 'Фильтр по стриминговым сервисам',
+  'lumen.account.linked.authorizationStartFailure':
+    'Не удалось начать авторизацию. Проверьте настройки провайдера и URL приложения SeerrNG.',
+  'lumen.account.linked.authorizePlex': 'Авторизовать Plex',
+  'lumen.account.linked.cancelAuthorization': 'Отменить авторизацию',
+  'lumen.account.linked.linkAccount': 'Привязать учётную запись',
+  'lumen.account.linked.linkFailure':
+    'Не удалось привязать учётную запись. Проверьте данные для входа на медиасервер и попробуйте ещё раз.',
+  'lumen.account.linked.linkMediaServer': 'Привязать {provider}',
+  'lumen.account.linked.linkProvider': 'Привязать {provider}',
+  'lumen.account.linked.linkedNotice': 'Аккаунт привязан.',
+  'lumen.account.linked.linkedProviders': 'привязанные сервисы входа',
+  'lumen.account.linked.loading': 'Загрузка привязанных аккаунтов…',
+  'lumen.account.linked.localPassword': 'Локальный пароль',
+  'lumen.account.linked.localSignInStatus': 'статус локального входа',
+  'lumen.account.linked.mediaServerPassword': 'Пароль медиасервера',
+  'lumen.account.linked.mediaServerUsername':
+    'Имя пользователя на медиасервере',
+  'lumen.account.linked.noProviders': 'Нет привязанных сервисов входа.',
+  'lumen.account.linked.oidcFailure':
+    'Не удалось завершить привязку сервиса входа. Начните заново в разделе «Привязанные аккаунты».',
+  'lumen.account.linked.plexFailure':
+    'Не удалось завершить авторизацию в Plex или привязать аккаунт.',
+  'lumen.account.linked.quickConnect': 'Quick Connect в Jellyfin',
+  'lumen.account.linked.quickConnectFailure':
+    'Не удалось завершить подключение через Quick Connect. Начните заново, чтобы получить новый код.',
+  'lumen.account.linked.quickConnectInstruction':
+    'Введите {code} в приложении Jellyfin, где вы уже вошли в аккаунт, чтобы подтвердить привязку.',
+  'lumen.account.linked.signInMethods': 'Способы входа',
+  'lumen.account.linked.startQuickConnect': 'Запустить Quick Connect',
+  'lumen.account.linked.unlinkAccount': 'Отвязать аккаунт',
+  'lumen.account.linked.unlinkBlocked':
+    'SeerrNG заблокировал отвязку аккаунта. Убедитесь, что у вас есть другой способ входа.',
+  'lumen.account.linked.unlinkBody':
+    'Вы больше не сможете входить в этот аккаунт через {provider}.',
+  'lumen.account.linked.unlinkFailure':
+    'Не удалось подтвердить отвязку. Обновите список привязанных аккаунтов и попробуйте снова.',
+  'lumen.account.linked.unlinkProvider': 'Отвязать {provider}',
+  'lumen.account.linked.unlinkTitle': 'Отвязать этот аккаунт?',
+  'lumen.account.linked.unlinkedNotice': 'Аккаунт отвязан.',
+  'lumen.account.linked.waitingAuthorization': 'Ожидание авторизации…',
+  'lumen.account.loadForbidden': 'У вас нет прав на просмотр этой информации.',
+  'lumen.account.loadMediaLanguagesFailure':
+    'Не удалось загрузить список языков медиа',
+  'lumen.account.loadNetworkFailure':
+    'Не удалось связаться с сервером. Проверьте подключение и попробуйте снова.',
+  'lumen.account.loadOffline':
+    'Вы не в сети. Проверьте подключение и попробуйте снова.',
+  'lumen.account.loadPasswordFailure': 'Не удалось загрузить настройки пароля',
+  'lumen.account.loadProfileFailure': 'Не удалось загрузить настройки профиля',
+  'lumen.account.loadRateLimited':
+    'Слишком много запросов. Подождите минуту и попробуйте снова.',
+  'lumen.account.loadServerFailure':
+    'На сервере возникла ошибка. Попробуйте чуть позже.',
+  'lumen.account.loadSessionExpired': 'Ваш сеанс завершён. Войдите снова.',
+  'lumen.account.loadTimeout': 'Сервер не ответил вовремя. Попробуйте снова.',
+  'lumen.account.loadUnknownFailure': 'Не удалось загрузить эту информацию.',
+  'lumen.account.loading': 'Загрузка…',
+  'lumen.account.loadingPasswordSettings': 'Загрузка настроек пароля…',
+  'lumen.account.loadingProfileSettings': 'Загрузка настроек профиля…',
+  'lumen.account.loadingStreamingProviders': 'Загрузка стриминговых сервисов…',
+  'lumen.account.managedByPlex': 'Управляется через Plex.',
+  'lumen.account.maxStreamingServices': 'Выберите не более 500 сервисов.',
+  'lumen.account.noAdditionalPermissions':
+    'У этой учётной записи нет дополнительных прав.',
+  'lumen.account.noLocalPassword':
+    'У этой учётной записи нет локального пароля.',
+  'lumen.account.noMatchingStreamingServices':
+    'Подходящих стриминговых сервисов не найдено.',
+  'lumen.account.passwordChangeForbidden':
+    'Проверьте текущий пароль и права учётной записи.',
+  'lumen.account.passwordChangeUnconfirmed':
+    'Не удалось подтвердить смену пароля. Проверьте данные для входа перед повторной попыткой.',
+  'lumen.account.plexWatchlistTip':
+    'Автоматически запрашивать материалы, добавленные в список просмотра Plex.',
+  'lumen.account.profileConfirmFailure':
+    'SeerrNG принял изменения, но загрузить обновлённый профиль не удалось.',
+  'lumen.account.profileSaveFailure':
+    'Не удалось сохранить профиль. Проверьте значения и попробуйте ещё раз.',
+  'lumen.account.profileSaveForbidden':
+    'У вас нет прав на изменение этих настроек.',
+  'lumen.account.profileSaveMismatch':
+    'SeerrNG сохранил другие значения. Проверьте обновлённый профиль.',
+  'lumen.account.retry': 'Повторить',
+  'lumen.account.selectedCount': 'Выбрано: {count}',
+  'lumen.account.saveCardTitles': 'Сохранить заголовки карточек',
+  'lumen.account.savePassword': 'Сохранить пароль',
+  'lumen.account.saveStreamingSubscriptions': 'Сохранить подписки на стриминг',
+  'lumen.account.saveThemeColors': 'Сохранить цвета темы',
+  'lumen.account.saving': 'Сохранение…',
+  'lumen.account.rootFoldersTitle': 'Папки по умолчанию для запросов',
+  'lumen.account.rootFoldersDescription':
+    'Выберите папку назначения для запросов в каждом сервисе. Если папка не выбрана, используется папка по умолчанию этого сервиса.',
+  'lumen.account.rootFoldersLoadFailure':
+    'Не удалось загрузить настройки папок для запросов.',
+  'lumen.account.rootFoldersOptionsFailure':
+    'Не удалось загрузить список доступных папок сервисов.',
+  'lumen.account.rootFoldersMismatch':
+    'Сохранённые папки не совпадают с выбранными. Проверьте текущие значения.',
+  'lumen.account.rootFoldersSaveFailure':
+    'Не удалось сохранить настройки папок для запросов.',
+  'lumen.account.rootFolder.movie': 'Фильмы',
+  'lumen.account.rootFolder.series': 'Сериалы',
+  'lumen.account.rootFolder.music': 'Музыка',
+  'lumen.account.rootFolder.books': 'Книги',
+  'lumen.account.rootFolder.audiobooks': 'Аудиокниги',
+  'lumen.account.rootFolder.comics': 'Комиксы',
+  'lumen.account.rootFolderDefault': 'Папка по умолчанию для сервиса',
+  'lumen.account.rootFolderUnavailable':
+    'Сохранённая папка (сейчас недоступна для выбора)',
+  'lumen.account.rootFolderServiceFailure':
+    'Не удалось загрузить папки для этого сервиса.',
+  'lumen.account.rootFolderNoServices':
+    'Не настроено ни одного сервиса для обработки запросов.',
+  'lumen.account.saveRootFolders': 'Сохранить папки для запросов',
+  'lumen.account.selectShown': 'Выбрать показанные',
+  'lumen.account.streamingSubscriptions': 'Подписки на стриминговые сервисы',
+  'lumen.account.streamingSubscriptionsConfirmFailure':
+    'Не удалось подтвердить сохранение подписок. Попробуйте ещё раз.',
+  'lumen.account.streamingSubscriptionsSaveFailure':
+    'Не удалось сохранить подписки на стриминговые сервисы. Попробуйте ещё раз.',
+  'lumen.account.streamingSubscriptionsSaved':
+    'Подписки на стриминговые сервисы сохранены.',
+  'lumen.account.streamingSubscriptionsTip':
+    'Выберите сервисы, на которые вы подписаны и которые доступны в регионе {region}. SeerrNG учитывает их при определении того, можно ли отправить запрос.',
+  'lumen.account.themeColor.accent': 'Акцентный цвет',
+  'lumen.account.themeColor.border': 'Граница',
+  'lumen.account.themeColor.menuDialogBackground': 'Фон меню и диалоговых окон',
+  'lumen.account.themeColor.pageBackground': 'Фон страницы',
+  'lumen.account.themeColor.primaryText': 'Основной текст',
+  'lumen.account.themeColor.raisedSurface': 'Приподнятая поверхность',
+  'lumen.account.themeColor.scrolledSearchHeader': 'Шапка поиска при прокрутке',
+  'lumen.account.themeColor.sidebarBackgroundEnd':
+    'Конечный цвет фона боковой панели',
+  'lumen.account.themeColor.sidebarBackgroundStart':
+    'Начальный цвет фона боковой панели',
+  'lumen.account.themeColor.sidebarBorder': 'Граница боковой панели',
+  'lumen.account.themeColor.sidebarHoverBackground':
+    'Фон боковой панели при наведении',
+  'lumen.account.themeColor.surface': 'Поверхность',
+  'lumen.account.themeColorHelp':
+    'Введите цвет в шестнадцатеричном формате, например #2950e0, или очистите поле, чтобы использовать цвет по умолчанию.',
+  'lumen.account.themeColorsSaveFailure': 'Не удалось сохранить цвета темы.',
+  'lumen.account.themeColorsSaved': 'Цвета темы сохранены.',
+  'lumen.account.themeEditAll': 'Изменить все переопределения',
+  'lumen.account.themeEditColors': 'Изменить цвета темы',
+  'lumen.account.themeJsonHelp':
+    'Отредактируйте объект переопределений для аккаунта. Удалите ключ, чтобы восстановить его значение по умолчанию.',
+  'lumen.account.themeOverrideConfirmFailure':
+    'Сервер принял изменения, но Lumen не удалось подтвердить, что цвета обновились.',
+  'lumen.account.themeOverrideInvalidJson':
+    'Введите объект JSON, в котором значения переопределений — строки или числа.',
+  'lumen.account.themeOverrideJson': 'Переопределения темы в JSON',
+  'lumen.account.tvRequestSettings': 'Настройки запросов на сериалы',
+  'lumen.actions.exploreAssociations': 'Посмотреть связанные материалы',
+  'lumen.actions.searchProwlarr': 'Поиск в Prowlarr',
+  'lumen.admin.administrationCategories': 'Разделы администрирования',
+  'lumen.admin.allSettingsTools': 'Все настройки и инструменты',
+  'lumen.admin.back': 'Администрирование',
+  'lumen.admin.dest.4k': 'Запросы в 4K',
+  'lumen.admin.dest.about': 'О SeerrNG',
+  'lumen.admin.dest.apiKey': 'Ключ API приложения',
+  'lumen.admin.dest.audiobookshelf': 'Настройки Audiobookshelf',
+  'lumen.admin.dest.backIssue': 'Сервисы BackIssue',
+  'lumen.admin.dest.books': 'Сервисы книг и аудиокниг',
+  'lumen.admin.dest.caches': 'Системные кэши',
+  'lumen.admin.dest.categories': 'Категории медиа',
+  'lumen.admin.dest.connectionHosts': 'Хосты для подключения',
+  'lumen.admin.dest.discovery': 'Интеграции для обзора',
+  'lumen.admin.dest.downloadClients': 'Настройки клиентов загрузки',
+  'lumen.admin.dest.downloadRefresh':
+    'Интервал обновления данных клиентов загрузки',
+  'lumen.admin.dest.general': 'Общие настройки',
+  'lumen.admin.dest.jellystat': 'Настройки Jellystat',
+  'lumen.admin.dest.jobs': 'Задачи по расписанию',
+  'lumen.admin.dest.kapowarr': 'Сервисы Kapowarr',
+  'lumen.admin.dest.kavita': 'Настройки Kavita',
+  'lumen.admin.dest.lazyLibrarian': 'Сервисы LazyLibrarian',
+  'lumen.admin.dest.libraryMigration': 'Перенос библиотеки',
+  'lumen.admin.dest.lidarr': 'Сервисы Lidarr',
+  'lumen.admin.dest.logs': 'Системные журналы',
+  'lumen.admin.dest.lumenSettings': 'Настройки для участников',
+  'lumen.admin.dest.mediaLibraries': 'Библиотеки медиасервера',
+  'lumen.admin.dest.metadata': 'Источники метаданных',
+  'lumen.admin.dest.mylar': 'Сервисы Mylar',
+  'lumen.admin.dest.navidrome': 'Настройки Navidrome',
+  'lumen.admin.dest.network': 'Настройки сети',
+  'lumen.admin.dest.notifications': 'Уведомления экземпляра',
+  'lumen.admin.dest.overrideRules': 'Правила переопределения запросов',
+  'lumen.admin.dest.prowlarr': 'Настройки Prowlarr',
+  'lumen.admin.dest.quotas': 'Лимиты запросов по умолчанию',
+  'lumen.admin.dest.requestDefaults': 'Параметры запросов по умолчанию',
+  'lumen.admin.dest.defaultPermissions': 'Права пользователей по умолчанию',
+  'lumen.admin.dest.defaultCategories': 'Категории пользователей по умолчанию',
+  'lumen.admin.dest.radarr': 'Сервисы Radarr',
+  'lumen.admin.dest.readerDelivery': 'Отправка книг на читалки',
+  'lumen.admin.dest.readmeabook': 'Настройки ReadMeABook',
+  'lumen.admin.dest.setupGuide': 'Руководство по настройке',
+  'lumen.admin.dest.shareRecognition': 'Обмен и распознавание изображений',
+  'lumen.admin.dest.softwareAcquisition': 'Получение программ',
+  'lumen.admin.dest.sonarr': 'Сервисы Sonarr',
+  'lumen.admin.dest.soulseek': 'Настройки Soulseek',
+  'lumen.admin.dest.sportarr': 'Сервисы Sportarr',
+  'lumen.admin.dest.spotifyImport': 'Импорт плейлистов Spotify',
+  'lumen.admin.dest.steamImport': 'Импорт библиотеки Steam',
+  'lumen.admin.dest.swipe': 'Настройки свайпа',
+  'lumen.admin.dest.tunerr': 'Настройки Tunerr',
+  'lumen.admin.dest.users': 'Пользователи',
+  'lumen.admin.dest.whisparr': 'Сервисы Whisparr',
+  'lumen.admin.group.booksAudiobooks': 'Аудиокниги и книги',
+  'lumen.admin.group.music': 'Музыка',
+  'lumen.admin.group.systemServices': 'Системные сервисы',
+  'lumen.admin.group.tvMovies': 'Сериалы и фильмы',
+  'lumen.admin.noSettingsMatch': 'По этому запросу ничего не найдено.',
+  'lumen.admin.open': 'Открыть',
+  'lumen.admin.searchResults': 'Результаты поиска',
+  'lumen.admin.searchSettings': 'Поиск по настройкам',
+  'lumen.admin.settingsTools': 'Настройки и инструменты',
+  'lumen.admin.title': 'Администрирование',
+  'lumen.adminAbout.backToAccount': 'Администрирование',
+  'lumen.adminAbout.developmentBuild':
+    'На сервере работает сборка для разработки.',
+  'lumen.adminAbout.discord': 'Discord',
+  'lumen.adminAbout.loadingServerInformation': 'Загрузка сведений о сервере…',
+  'lumen.adminAbout.releaseHistory.failure':
+    'Не удалось загрузить историю версий.',
+  'lumen.adminAbout.releaseHistory.hide': 'Скрыть версии',
+  'lumen.adminAbout.releaseHistory.loading': 'Загрузка списка версий…',
+  'lumen.adminAbout.releaseHistory.loadingNotes': 'Загрузка списка изменений…',
+  'lumen.adminAbout.releaseHistory.retry': 'Повторить',
+  'lumen.adminAbout.releaseHistory.show': 'Показать версии',
+  'lumen.adminAbout.releaseHistory.title': 'История версий',
+  'lumen.adminAbout.releaseNotes': 'Список изменений',
+  'lumen.adminAbout.serverInformation': 'сведения о сервере',
+  'lumen.adminAbout.serverInformationTitle': 'Сведения о сервере',
+  'lumen.adminAbout.supportAndReleases': 'Поддержка и версии',
+  'lumen.adminAbout.unavailable': 'Недоступно',
+  'lumen.adminAbout.updateAvailable': 'Доступно обновление',
+  'lumen.adminAbout.versionCheckDisabled': 'Проверка версий отключена',
+  'lumen.adminCaches.apiCaches': 'Кэши API',
+  'lumen.adminCaches.apiDescription':
+    'SeerrNG кэширует ответы внешних API, чтобы ускорить работу и сократить число повторных запросов.',
+  'lumen.adminCaches.avatars': 'Аватары',
+  'lumen.adminCaches.cacheFlushed': 'Кэш «{name}» очищен.',
+  'lumen.adminCaches.confirmFlush': 'Очистить кэш?',
+  'lumen.adminCaches.diskLocation': 'Путь к кэшу на диске',
+  'lumen.adminCaches.dnsFlushed': 'Запись DNS «{name}» удалена из кэша.',
+  'lumen.adminCaches.dnsDescription':
+    'SeerrNG кэширует результаты DNS-запросов, чтобы реже повторять их при подключении к сервисам.',
+  'lumen.adminCaches.dnsStatsDescription':
+    'Здесь приведена сводная статистика по всем записям кэша DNS.',
+  'lumen.adminCaches.dnsUnavailable': 'Данные кэша DNS недоступны.',
+  'lumen.adminCaches.flush': 'Очистить',
+  'lumen.adminCaches.flushDnsEntry': 'Удалить запись из кэша DNS',
+  'lumen.adminCaches.flushFailure': 'Не удалось очистить этот кэш.',
+  'lumen.adminCaches.imageCaches': 'Кэши изображений',
+  'lumen.adminCaches.imageDescription':
+    'Кэшированные изображения хранятся в хранилище приложения SeerrNG.',
+  'lumen.adminCaches.loading': 'Загрузка системных кешей…',
+  'lumen.adminCaches.metric.size': 'Размер',
+  'lumen.adminCaches.metric.cacheMaxEntries': 'Максимум записей',
+  'lumen.adminCaches.noApiCaches': 'Нет кешей API.',
+  'lumen.adminCaches.noDnsEntries': 'В кеше DNS нет записей.',
+  'lumen.adminCaches.refresh': 'Обновить',
+  'lumen.adminCaches.scheduledJobs': 'Запланированные задачи',
+  'lumen.adminCaches.systemCaches': 'системные кеши',
+  'lumen.adminCaches.title': 'Системные кеши',
+  'lumen.adminCaches.tmdbImages': 'Изображения TMDB',
+  'lumen.adminCategories.adultEnabledNote':
+    'Для доступа к разделу «Для взрослых» нужно настроить сервис Whisparr v3 и выдать разрешение учётной записи. Для учётных записей с ограничениями этот раздел недоступен.',
+  'lumen.adminCategories.ageGateConfirmFailure':
+    'Сервер не подтвердил сохранение настроек проверки возраста.',
+  'lumen.adminCategories.ageGateSaveFailure':
+    'Не удалось сохранить настройки проверки возраста.',
+  'lumen.adminCategories.ageGateSaved':
+    'Настройки проверки возраста сохранены.',
+  'lumen.adminCategories.backToAccount': 'Администрирование',
+  'lumen.adminCategories.categoriesWhat': 'категории медиа',
+  'lumen.adminCategories.confirmFailure':
+    'Сервер не подтвердил сохранение категорий.',
+  'lumen.adminCategories.defaultCategoriesSaved':
+    'Категории по умолчанию сохранены.',
+  'lumen.adminCategories.defaultUserCategories':
+    'Категории пользователей по умолчанию',
+  'lumen.adminCategories.defaultsDescription':
+    'Эти настройки действуют для учётных записей, использующих значения по умолчанию. Общие ограничения категорий для этого экземпляра приложения по-прежнему действуют.',
+  'lumen.adminCategories.loading': 'Загрузка категорий медиа…',
+  'lumen.adminCategories.saveAgeGate': 'Сохранить проверку возраста',
+  'lumen.adminCategories.saveCategories': 'Сохранить категории',
+  'lumen.adminCategories.saveDefaultCategories':
+    'Сохранить категории по умолчанию',
+  'lumen.adminCategories.unavailable': 'Настройки категорий недоступны.',
+  'lumen.adminConnectionHosts.add': 'Добавить хост',
+  'lumen.adminConnectionHosts.backToAccount': 'Администрирование',
+  'lumen.adminConnectionHosts.description':
+    'Сохраняйте имена хостов или IP-адреса, чтобы использовать их в настройках сервисов. При выборе сохранённого адреса меняется только имя хоста или IP-адрес, без схемы и порта. При этом хост не проверяется и подключение к нему не выполняется.',
+  'lumen.adminConnectionHosts.discard': 'Отменить изменения',
+  'lumen.adminConnectionHosts.duplicateName':
+    'Названия сохранённых хостов не должны повторяться.',
+  'lumen.adminConnectionHosts.empty': 'Нет сохранённых хостов для подключения.',
+  'lumen.adminConnectionHosts.hostname': 'Имя хоста',
+  'lumen.adminConnectionHosts.invalidAddress':
+    'Укажите корректное имя хоста или IP-адрес для сохранения.',
+  'lumen.adminConnectionHosts.invalidHost':
+    'Укажите название хоста длиной до 64 символов и имя хоста или IP-адрес без схемы и порта.',
+  'lumen.adminConnectionHosts.invalidPayload':
+    'Данные сохранённых хостов некорректны.',
+  'lumen.adminConnectionHosts.loadFailureTitle':
+    'Не удалось загрузить хосты для подключения',
+  'lumen.adminConnectionHosts.loading': 'Загрузка хостов для подключения…',
+  'lumen.adminConnectionHosts.maximumHosts':
+    'Можно сохранить не более 16 хостов для подключения.',
+  'lumen.adminConnectionHosts.name': 'Название',
+  'lumen.adminConnectionHosts.portIncluded':
+    'В сохранённых именах хостов нельзя указывать порт.',
+  'lumen.adminConnectionHosts.remove': 'Удалить хост',
+  'lumen.adminConnectionHosts.removeHost': 'Удалить хост {index}',
+  'lumen.adminConnectionHosts.requiredFields':
+    'Для каждого хоста нужно указать название и имя хоста.',
+  'lumen.adminConnectionHosts.retry': 'Повторить',
+  'lumen.adminConnectionHosts.save': 'Сохранить изменения',
+  'lumen.adminConnectionHosts.saveFailure':
+    'Не удалось сохранить хосты для подключения.',
+  'lumen.adminConnectionHosts.confirmFailure':
+    'Не удалось подтвердить сохранение хостов для подключения.',
+  'lumen.adminConnectionHosts.saved': 'Хосты для подключения сохранены.',
+  'lumen.adminConnectionHosts.sectionTitle': 'Сохранённые хосты',
+  'lumen.adminConnectionHosts.title': 'Хосты для подключения',
+  'lumen.adminConnectionHosts.what': 'хосты для подключения',
+  'lumen.adminDiscovery.back': 'Администрирование',
+  'lumen.adminDiscovery.clear': 'Очистить данные доступа к {provider}',
+  'lumen.adminDiscovery.configured': 'Настроено',
+  'lumen.adminDiscovery.credentials': 'данные доступа к сервисам обзора',
+  'lumen.adminDiscovery.field.apiKey': 'Ключ API',
+  'lumen.adminDiscovery.field.clientId': 'ID клиента',
+  'lumen.adminDiscovery.field.clientSecret': 'Секрет клиента',
+  'lumen.adminDiscovery.forbidden':
+    'У вас нет прав на изменение данных доступа к интеграциям.',
+  'lumen.adminDiscovery.help':
+    'Введите новые данные доступа или нажмите «Очистить», чтобы удалить сохранённые данные для сервиса. Чтобы применить изменения, нажмите «Сохранить».',
+  'lumen.adminDiscovery.loading': 'Загрузка данных доступа к сервисам обзора…',
+  'lumen.adminDiscovery.provider.anilist': 'AniList',
+  'lumen.adminDiscovery.provider.mdblist': 'MDBList',
+  'lumen.adminDiscovery.provider.simkl': 'Simkl',
+  'lumen.adminDiscovery.provider.trakt': 'Trakt',
+  'lumen.adminDiscovery.save': 'Сохранить данные доступа',
+  'lumen.adminDiscovery.confirmFailure':
+    'Не удалось подтвердить сохранение данных доступа к сервисам обзора. Попробуйте ещё раз.',
+  'lumen.adminDiscovery.saveFailure':
+    'Не удалось сохранить данные доступа к сервисам обзора. Попробуйте ещё раз.',
+  'lumen.adminDiscovery.saved': 'Данные доступа к сервисам обзора сохранены.',
+  'lumen.adminDiscovery.saving': 'Сохранение…',
+  'lumen.adminDiscovery.title': 'Интеграции для обзора',
+  'lumen.adminDiscovery.unconfigured': 'Не настроено',
+  'lumen.adminDownloadClients.addDownload': 'Добавить клиент загрузки',
+  'lumen.adminDownloadClients.addTorrent': 'Добавить торрент-клиент',
+  'lumen.adminDownloadClients.addUsenet': 'Добавить клиент Usenet',
+  'lumen.adminDownloadClients.apiKey': 'Ключ API',
+  'lumen.adminDownloadClients.apiToken': 'Токен API',
+  'lumen.adminDownloadClients.clientType': 'Тип клиента',
+  'lumen.adminDownloadClients.discardChanges': 'Отменить изменения',
+  'lumen.adminDownloadClients.hostname': 'Имя хоста',
+  'lumen.adminDownloadClients.lastCheckFailed':
+    'Последняя проверка завершилась ошибкой.',
+  'lumen.adminDownloadClients.lastCheckPassed':
+    'Последняя проверка прошла успешно.',
+  'lumen.adminDownloadClients.loadFailureTitle':
+    'Не удалось загрузить настройки клиентов загрузки',
+  'lumen.adminDownloadClients.loading': 'Загрузка настроек клиентов загрузки…',
+  'lumen.adminDownloadClients.name': 'Название',
+  'lumen.adminDownloadClients.newClient': 'Новый клиент загрузки',
+  'lumen.adminDownloadClients.noClients': 'Нет настроенных клиентов загрузки.',
+  'lumen.adminDownloadClients.pageTitle': 'Настройки клиентов загрузки',
+  'lumen.adminDownloadClients.password': 'Пароль',
+  'lumen.adminDownloadClients.port': 'Порт',
+  'lumen.adminDownloadClients.profile.both': 'Usenet и торренты',
+  'lumen.adminDownloadClients.profile.torrent': 'Торренты',
+  'lumen.adminDownloadClients.profile.usenet': 'Usenet',
+  'lumen.adminDownloadClients.readLiveProgress': 'Отслеживать ход загрузок',
+  'lumen.adminDownloadClients.refreshInterval': 'Интервал обновления (секунды)',
+  'lumen.adminDownloadClients.removeClient': 'Удалить клиент',
+  'lumen.adminDownloadClients.removeSavedCredential':
+    'Удалить сохранённые данные для входа',
+  'lumen.adminDownloadClients.saveChanges': 'Сохранить изменения',
+  'lumen.adminDownloadClients.saveFailure':
+    'Не удалось обновить настройки клиентов загрузки.',
+  'lumen.adminDownloadClients.confirmFailure':
+    'Не удалось подтвердить сохранённые настройки клиентов загрузки.',
+  'lumen.adminDownloadClients.savedCredential': 'Сохранённые данные для входа',
+  'lumen.adminDownloadClients.sectionTitle': 'Ход загрузок в реальном времени',
+  'lumen.adminDownloadClients.settingsSaved':
+    'Настройки клиентов загрузки сохранены.',
+  'lumen.adminDownloadClients.setupProfile': 'Профиль настройки загрузок',
+  'lumen.adminDownloadClients.testClient': 'Проверить подключение',
+  'lumen.adminDownloadClients.testConnected':
+    'Подключение к {client} установлено.',
+  'lumen.adminDownloadClients.testConnectedVersion':
+    'Подключение к {client} ({version}) установлено.',
+  'lumen.adminDownloadClients.urlBase': 'Базовый путь URL',
+  'lumen.adminDownloadClients.useHttps': 'Использовать HTTPS',
+  'lumen.adminDownloadClients.username': 'Имя пользователя',
+  'lumen.adminGeneral.apiKey.confirmBody':
+    'Текущий ключ сразу перестанет работать. Обновите все интеграции, которые его используют.',
+  'lumen.adminGeneral.apiKey.confirmFailure':
+    'Не удалось подтвердить новый ключ API.',
+  'lumen.adminGeneral.apiKey.confirmTitle': 'Заменить ключ API приложения?',
+  'lumen.adminGeneral.apiKey.copied': 'Ключ API приложения скопирован.',
+  'lumen.adminGeneral.apiKey.copy': 'Скопировать ключ',
+  'lumen.adminGeneral.apiKey.copyFallback':
+    'Покажите ключ, чтобы скопировать его вручную.',
+  'lumen.adminGeneral.apiKey.hide': 'Скрыть ключ',
+  'lumen.adminGeneral.apiKey.keepCurrent': 'Оставить текущий ключ',
+  'lumen.adminGeneral.apiKey.label': 'Ключ API',
+  'lumen.adminGeneral.apiKey.regenerate': 'Заменить ключ',
+  'lumen.adminGeneral.apiKey.regenerateFailure':
+    'Не удалось создать новый ключ API.',
+  'lumen.adminGeneral.apiKey.regenerated': 'Создан новый ключ API приложения.',
+  'lumen.adminGeneral.apiKey.reveal': 'Показать ключ',
+  'lumen.adminGeneral.apiKey.title': 'Ключ API приложения',
+  'lumen.adminGeneral.application': 'Приложение',
+  'lumen.adminGeneral.applicationSettings': 'настройки приложения',
+  'lumen.adminGeneral.applicationUrlHelp':
+    'Публичный адрес, который SeerrNG использует в отправляемых ссылках.',
+  'lumen.adminGeneral.availabilityDistinguish': 'Отмечать общую доступность',
+  'lumen.adminGeneral.availabilityHide': 'Скрывать общую доступность',
+  'lumen.adminGeneral.availabilityShow': 'Показывать доступность всем',
+  'lumen.adminGeneral.backToAccount': 'Администрирование',
+  'lumen.adminGeneral.bundledLumen': 'Встроенный Lumen',
+  'lumen.adminGeneral.companionUrl': 'URL приложения-компаньона Lumen',
+  'lumen.adminGeneral.confirmFailure':
+    'Не удалось подтвердить сохранение настроек приложения.',
+  'lumen.adminGeneral.defaultInterface': 'Интерфейс по умолчанию',
+  'lumen.adminGeneral.downloadMappings.confirmFailure':
+    'Не удалось подтвердить сохранение сопоставлений путей.',
+  'lumen.adminGeneral.downloadMappings.field': 'Сопоставления путей библиотек',
+  'lumen.adminGeneral.downloadMappings.help':
+    'Введите массив JSON. В каждом сопоставлении укажите serviceType, remoteRoot и localRoot, а при необходимости — serviceId. Указывайте корневые папки конкретных библиотек: SeerrNG предлагает только те файлы, итоговые пути к которым находятся внутри сопоставленной папки.',
+  'lumen.adminGeneral.downloadMappings.jsonError':
+    'Введите массив JSON, содержащий не более 100 сопоставлений путей.',
+  'lumen.adminGeneral.downloadMappings.saveButton':
+    'Сохранить сопоставления путей',
+  'lumen.adminGeneral.downloadMappings.saveFailure':
+    'Не удалось сохранить сопоставления путей библиотек.',
+  'lumen.adminGeneral.downloadMappings.saved':
+    'Сопоставления путей библиотек сохранены.',
+  'lumen.adminGeneral.downloadMappings.title': 'Скачивание копий',
+  'lumen.adminGeneral.field.applicationTitle': 'Название приложения',
+  'lumen.adminGeneral.field.applicationUrl': 'URL приложения',
+  'lumen.adminGeneral.field.youtubeUrl': 'URL трейлера на YouTube',
+  'lumen.adminGeneral.fullSeerr': 'Полный интерфейс SeerrNG',
+  'lumen.adminGeneral.help.cacheImages':
+    'Проксировать и кэшировать поддерживаемые изображения на сервере SeerrNG.',
+  'lumen.adminGeneral.help.enforceDefaultFrontend':
+    'Использовать интерфейс по умолчанию для этого экземпляра, даже если браузер запомнил другой выбор.',
+  'lumen.adminGeneral.help.jellyfinQuickConnectOnly':
+    'Использовать Quick Connect для входа через Jellyfin и отключить вход через Jellyfin по паролю и через плагины.',
+  'lumen.adminGeneral.help.localLogin':
+    'Разрешить пользователям входить по электронной почте и паролю SeerrNG.',
+  'lumen.adminGeneral.help.lockLumenForNonAdmins':
+    'Перенаправлять гостей и пользователей без прав администратора со страниц классического интерфейса SeerrNG во встроенный Lumen и скрывать ссылки на SeerrNG на странице входа.',
+  'lumen.adminGeneral.help.mediaServerLogin':
+    'Разрешить пользователям входить через привязанную учётную запись медиасервера.',
+  'lumen.adminGeneral.help.newPlexLogin':
+    'Разрешить пользователям медиасервера, у которых есть право на вход, входить без предварительного импорта учётных записей.',
+  'lumen.adminGeneral.help.versionCheck':
+    'Автоматически проверять наличие новых версий на GitHub.',
+  'lumen.adminGeneral.keepSignIn':
+    'Оставьте включённым хотя бы один способ входа.',
+  'lumen.adminGeneral.loadFailure':
+    'Не удалось загрузить настройки приложения.',
+  'lumen.adminGeneral.loading': 'Загрузка настроек приложения…',
+  'lumen.adminGeneral.mediaCategories': 'Категории медиа',
+  'lumen.adminGeneral.mediaServerPasswordNeeded':
+    'Пользователям, которые входят через медиасервер, для входа понадобится пароль SeerrNG.',
+  'lumen.adminGeneral.otherAvailability':
+    'Доступность для других пользователей',
+  'lumen.adminGeneral.otherAvailabilityHelp':
+    'Выберите, как показывать доступность копии пользователю, у которого нет одобренного или выполненного запроса на неё.',
+  'lumen.adminGeneral.permissions.adminWarning':
+    'Эта настройка по умолчанию даёт полный доступ администратора.',
+  'lumen.adminGeneral.permissions.confirmBody':
+    'Эти права получат новые аккаунты, для которых действуют настройки сервера по умолчанию.',
+  'lumen.adminGeneral.permissions.confirmFailure':
+    'Не удалось подтвердить сохранение прав по умолчанию.',
+  'lumen.adminGeneral.permissions.confirmTitle':
+    'Сохранить права по умолчанию?',
+  'lumen.adminGeneral.permissions.edit': 'Изменить права по умолчанию',
+  'lumen.adminGeneral.permissions.goBack': 'Назад',
+  'lumen.adminGeneral.permissions.group': 'Права по умолчанию',
+  'lumen.adminGeneral.permissions.help':
+    'SeerrNG назначает эти права новым аккаунтам, для которых действуют настройки сервера по умолчанию.',
+  'lumen.adminGeneral.permissions.save': 'Сохранить права по умолчанию',
+  'lumen.adminGeneral.permissions.saveFailure':
+    'Не удалось сохранить права по умолчанию.',
+  'lumen.adminGeneral.permissions.saved': 'Права по умолчанию сохранены.',
+  'lumen.adminGeneral.permissions.title': 'Права пользователей по умолчанию',
+  'lumen.adminGeneral.quotas.categoriesLink':
+    'Категории пользователей по умолчанию',
+  'lumen.adminGeneral.quotas.category.adult': 'Для взрослых',
+  'lumen.adminGeneral.quotas.category.book': 'Книги',
+  'lumen.adminGeneral.quotas.category.comic': 'Комиксы',
+  'lumen.adminGeneral.quotas.category.magazine': 'Журналы',
+  'lumen.adminGeneral.quotas.category.movie': 'Фильмы',
+  'lumen.adminGeneral.quotas.category.music': 'Музыка',
+  'lumen.adminGeneral.quotas.category.software': 'Программы',
+  'lumen.adminGeneral.quotas.category.tv': 'Сериалы',
+  'lumen.adminGeneral.quotas.categoryLabel': 'Тип медиа для квоты',
+  'lumen.adminGeneral.quotas.confirmFailure':
+    'Не удалось подтвердить сохранение квоты по умолчанию.',
+  'lumen.adminGeneral.quotas.help':
+    'Квоты по умолчанию действуют для аккаунтов без индивидуальных настроек квот. Если лимит равен 0, число запросов не ограничено. Если лимит больше 0, а период квоты равен 0 дней, учитываются запросы за всё время.',
+  'lumen.adminGeneral.quotas.permissionsLink':
+    'Права пользователей по умолчанию',
+  'lumen.adminGeneral.quotas.quotaDays': 'Период квоты (дни)',
+  'lumen.adminGeneral.quotas.quotaLimit': 'Лимит запросов',
+  'lumen.adminGeneral.quotas.save': 'Сохранить квоту по умолчанию',
+  'lumen.adminGeneral.quotas.saveFailure':
+    'Не удалось сохранить квоту по умолчанию.',
+  'lumen.adminGeneral.quotas.saved': 'Квота запросов по умолчанию сохранена.',
+  'lumen.adminGeneral.quotas.title': 'Квоты запросов по умолчанию',
+  'lumen.adminGeneral.requestDefaults.title': 'Настройки запросов по умолчанию',
+  'lumen.adminGeneral.requestSettings.confirmFailure':
+    'Не удалось подтвердить сохранение настроек запросов.',
+  'lumen.adminGeneral.requestSettings.enableSpecialEpisodes':
+    'Разрешить запросы на спецвыпуски',
+  'lumen.adminGeneral.requestSettings.enableSpecialEpisodesHelp':
+    'Показывать спецвыпуски при выборе сезонов для запроса.',
+  'lumen.adminGeneral.requestSettings.loading':
+    'Загрузка настроек запросов сервера…',
+  'lumen.adminGeneral.requestSettings.partialRequestsEnabled':
+    'Разрешить запросы на отдельные сезоны',
+  'lumen.adminGeneral.requestSettings.partialRequestsEnabledHelp':
+    'Пользователи смогут запрашивать отдельные сезоны сериала.',
+  'lumen.adminGeneral.requestSettings.saveButton':
+    'Сохранить настройки запросов',
+  'lumen.adminGeneral.requestSettings.saveFailure':
+    'Не удалось сохранить настройки запросов этого экземпляра. Попробуйте ещё раз.',
+  'lumen.adminGeneral.requestSettings.saved':
+    'Настройки запросов этого экземпляра сохранены.',
+  'lumen.adminGeneral.requestSettings.what': 'настройки запросов',
+  'lumen.adminGeneral.requestSettings.title':
+    'Настройки запросов этого экземпляра',
+  'lumen.adminGeneral.requestSettings.trackEpisodeAvailability':
+    'Отслеживать наличие отдельных эпизодов',
+  'lumen.adminGeneral.requestSettings.trackEpisodeAvailabilityHelp':
+    'Учитывать файлы эпизодов при сканировании в Sonarr, Plex, Jellyfin и Emby. Для отслеживания в Sonarr требуется TheTVDB. Убедитесь, что нумерация эпизодов в каждой библиотеке сериалов совпадает с нумерацией у её поставщика метаданных.',
+  'lumen.adminGeneral.saveButton': 'Сохранить настройки приложения',
+  'lumen.adminGeneral.saveFailure':
+    'Не удалось сохранить настройки приложения.',
+  'lumen.adminGeneral.saved': 'Настройки приложения сохранены.',
+  'lumen.adminGeneral.spotify.clientIdHelp':
+    'Создайте приложение в панели разработчика Spotify и скопируйте его идентификатор клиента.',
+  'lumen.adminGeneral.spotify.clientSecretHelp':
+    'Секрет клиента Spotify хранится в SeerrNG и после сохранения не отображается целиком.',
+  'lumen.adminGeneral.spotify.confirmFailure':
+    'Не удалось подтвердить сохранённые учётные данные Spotify.',
+  'lumen.adminGeneral.spotify.removeSecret':
+    'Удалить сохранённый секрет Spotify',
+  'lumen.adminGeneral.spotify.saveButton': 'Сохранить учётные данные Spotify',
+  'lumen.adminGeneral.spotify.saveFailure':
+    'Не удалось сохранить учётные данные Spotify.',
+  'lumen.adminGeneral.spotify.saved': 'Учётные данные Spotify сохранены.',
+  'lumen.adminGeneral.spotify.secretSaved':
+    'Секрет уже сохранён. Чтобы оставить его без изменений, не заполняйте поле.',
+  'lumen.adminGeneral.spotify.title': 'Импорт плейлистов Spotify',
+  'lumen.adminGeneral.standaloneLumen': 'Автономный режим Lumen',
+  'lumen.adminGeneral.switch.cacheImages': 'Кэшировать изображения',
+  'lumen.adminGeneral.switch.enforceDefaultFrontend':
+    'Использовать только интерфейс по умолчанию',
+  'lumen.adminGeneral.switch.jellyfinQuickConnectOnly':
+    'Разрешить вход в Jellyfin только через Quick Connect',
+  'lumen.adminGeneral.switch.localLogin': 'Локальный вход',
+  'lumen.adminGeneral.switch.lockLumenForNonAdmins':
+    'Ограничить пользователей без прав администратора интерфейсом Lumen',
+  'lumen.adminGeneral.switch.mediaServerLogin': 'Вход через медиасервер',
+  'lumen.adminGeneral.switch.newPlexLogin':
+    'Разрешить вход новым пользователям медиасервера',
+  'lumen.adminGeneral.switch.versionCheck': 'Проверка версии',
+  'lumen.adminGeneral.title': 'Общие настройки',
+  'lumen.adminGeneral.youtubeUrlHelp':
+    'Необязательный префикс URL для проигрывателя YouTube на своём сервере. SeerrNG добавляет к нему идентификатор видео.',
+  'lumen.adminJobs.backToAccount': 'Администрирование',
+  'lumen.adminJobs.cancelEditing': 'Отменить редактирование',
+  'lumen.adminJobs.cancellationUnavailable': 'Отмена недоступна',
+  'lumen.adminJobs.cronSchedule': 'Расписание cron',
+  'lumen.adminJobs.disableSchedule': 'Отключить расписание',
+  'lumen.adminJobs.editSchedule': 'Изменить расписание',
+  'lumen.adminJobs.empty': 'Нет запланированных задач.',
+  'lumen.adminJobs.enableSchedule': 'Включить расписание',
+  'lumen.adminJobs.frequency.atSeconds': 'На 0-й и 45-й секундах каждой минуты',
+  'lumen.adminJobs.frequency.custom': 'Своё расписание',
+  'lumen.adminJobs.frequency.daily': 'Ежедневно в 01:00',
+  'lumen.adminJobs.frequency.days.few': 'Каждые {count} дня месяца',
+  'lumen.adminJobs.frequency.days.many': 'Каждые {count} дней месяца',
+  'lumen.adminJobs.frequency.days.one': 'Каждый {count} день месяца',
+  'lumen.adminJobs.frequency.days.other': 'Каждые {count} дня месяца',
+  'lumen.adminJobs.frequency.days.two': 'Каждые {count} дня месяца',
+  'lumen.adminJobs.frequency.hours.few': 'Каждые {count} часа',
+  'lumen.adminJobs.frequency.hours.many': 'Каждые {count} часов',
+  'lumen.adminJobs.frequency.hours.one': 'Каждый {count} час',
+  'lumen.adminJobs.frequency.hours.other': 'Каждые {count} часа',
+  'lumen.adminJobs.frequency.hours.two': 'Каждые {count} часа',
+  'lumen.adminJobs.frequency.label': 'Периодичность',
+  'lumen.adminJobs.frequency.minutes.few': 'Каждые {count} минуты',
+  'lumen.adminJobs.frequency.minutes.many': 'Каждые {count} минут',
+  'lumen.adminJobs.frequency.minutes.one': 'Каждую {count} минуту',
+  'lumen.adminJobs.frequency.minutes.other': 'Каждые {count} минуты',
+  'lumen.adminJobs.frequency.minutes.two': 'Каждые {count} минуты',
+  'lumen.adminJobs.frequency.seconds.few': 'Каждые {count} секунды',
+  'lumen.adminJobs.frequency.seconds.many': 'Каждые {count} секунд',
+  'lumen.adminJobs.frequency.seconds.one': 'Каждую {count} секунду',
+  'lumen.adminJobs.frequency.seconds.other': 'Каждые {count} секунды',
+  'lumen.adminJobs.frequency.seconds.two': 'Каждые {count} секунды',
+  'lumen.adminJobs.confirmFailure':
+    'Не удалось подтвердить сохранение расписания. Попробуйте ещё раз.',
+  'lumen.adminJobs.goBack': 'Назад',
+  'lumen.adminJobs.idle': 'В ожидании',
+  'lumen.adminJobs.loading': 'Загрузка запланированных задач…',
+  'lumen.adminJobs.nextRun': 'Следующий запуск: {date}',
+  'lumen.adminJobs.refresh': 'Обновить',
+  'lumen.adminJobs.running': 'Выполняется',
+  'lumen.adminJobs.saveSchedule': 'Сохранить расписание',
+  'lumen.adminJobs.scheduledJobs': 'запланированные задачи',
+  'lumen.adminJobs.scheduleSaved': 'Расписание сохранено.',
+  'lumen.adminJobs.systemCaches': 'Системные кэши',
+  'lumen.adminJobs.title': 'Запланированные задачи',
+  'lumen.adminJobs.updateFailure': 'Не удалось обновить задачу.',
+  'lumen.adminLogs.backToAccount': 'Администрирование',
+  'lumen.adminLogs.copyFailure': 'Не удалось скопировать запись журнала.',
+  'lumen.adminLogs.level.debug': 'Уровень Debug и выше',
+  'lumen.adminLogs.level.error': 'Только ошибки',
+  'lumen.adminLogs.level.info': 'Уровень Info и выше',
+  'lumen.adminLogs.level.warn': 'Предупреждения и ошибки',
+  'lumen.adminLogs.liveRefresh': 'Автообновление',
+  'lumen.adminLogs.loading': 'Загрузка системных журналов…',
+  'lumen.adminLogs.logLocation':
+    'Эти записи также можно посмотреть напрямую в stdout или в файле журнала:',
+  'lumen.adminLogs.nextPage': 'Следующая страница',
+  'lumen.adminLogs.noResults': 'Нет записей, соответствующих фильтрам.',
+  'lumen.adminLogs.showAll': 'Показать все записи',
+  'lumen.adminLogs.page': 'Страница {page}',
+  'lumen.adminLogs.pageSize': 'Записей на странице',
+  'lumen.adminLogs.previousPage': 'Предыдущая страница',
+  'lumen.adminLogs.refresh': 'Обновить',
+  'lumen.adminLogs.search': 'Поиск',
+  'lumen.adminLogs.systemLogs': 'системные журналы',
+  'lumen.adminLogs.title': 'Системные журналы',
+  'lumen.adminMediaLibraries.administration': 'Администрирование',
+  'lumen.adminMediaLibraries.audiobooks': 'Аудиокниги',
+  'lumen.adminMediaLibraries.automatic': 'Автоматически',
+  'lumen.adminMediaLibraries.cancelScan': 'Отменить сканирование',
+  'lumen.adminMediaLibraries.configureServer':
+    'Настройте медиасервер, чтобы управлять его библиотеками.',
+  'lumen.adminMediaLibraries.disableAll': 'Отключить все',
+  'lumen.adminMediaLibraries.enableAll': 'Включить все',
+  'lumen.adminMediaLibraries.enableLibrary': 'Включить «{name}»',
+  'lumen.adminMediaLibraries.enabled': 'Включено',
+  'lumen.adminMediaLibraries.episodeOrder': 'Порядок эпизодов',
+  'lumen.adminMediaLibraries.episodeOrderFor': 'Порядок эпизодов в «{name}»',
+  'lumen.adminMediaLibraries.fullScan': 'Полное сканирование библиотек',
+  'lumen.adminMediaLibraries.libraries': 'библиотеки медиасервера',
+  'lumen.adminMediaLibraries.libraryType': 'Тип библиотеки',
+  'lumen.adminMediaLibraries.libraryTypeFor': 'Тип библиотеки «{name}»',
+  'lumen.adminMediaLibraries.loadLibrariesFailure':
+    'Не удалось загрузить библиотеки медиасервера',
+  'lumen.adminMediaLibraries.loadSettingsFailure':
+    'Не удалось загрузить настройки медиасервера',
+  'lumen.adminMediaLibraries.loadingLibraries': 'Загрузка библиотек…',
+  'lumen.adminMediaLibraries.loadingServer': 'Загрузка данных медиасервера…',
+  'lumen.adminMediaLibraries.noLibraries':
+    'Библиотеки не найдены. Настройте сервер, затем обновите список библиотек.',
+  'lumen.adminMediaLibraries.noScan': 'Сканирование не выполняется.',
+  'lumen.adminMediaLibraries.pageTitle': 'Библиотеки медиасервера',
+  'lumen.adminMediaLibraries.providerLibraries': 'Библиотеки {provider}',
+  'lumen.adminMediaLibraries.refreshLibraries': 'Обновить список библиотек',
+  'lumen.adminMediaLibraries.scanCancelRequested':
+    'Отправлен запрос на отмену сканирования.',
+  'lumen.adminMediaLibraries.scanStartRequested':
+    'Отправлен запрос на запуск сканирования.',
+  'lumen.adminMediaLibraries.scanStatus': 'статус сканирования',
+  'lumen.adminMediaLibraries.scanStatusFailure':
+    'Не удалось загрузить статус сканирования',
+  'lumen.adminMediaLibraries.scanning':
+    'Сканирование{library} · {progress} из {total}',
+  'lumen.adminMediaLibraries.settings': 'настройки медиасервера',
+  'lumen.adminMediaLibraries.settingsUpdated':
+    'Настройки библиотеки обновлены.',
+  'lumen.adminMediaLibraries.confirmFailure':
+    'Не удалось подтвердить сохранение настроек медиатеки. Оставьте всё как есть и попробуйте снова.',
+  'lumen.adminMediaLibraries.startScan': 'Запустить полное сканирование',
+  'lumen.adminMediaLibraries.tautulliLoadFailure':
+    'Не удалось загрузить настройки Tautulli',
+  'lumen.adminMediaLibraries.tautulliSettings': 'настройки Tautulli',
+  'lumen.adminMediaLibraries.type.book': 'Книги',
+  'lumen.adminMediaLibraries.type.movie': 'Фильмы',
+  'lumen.adminMediaLibraries.type.music': 'Музыка',
+  'lumen.adminMediaLibraries.type.show': 'Сериалы',
+  'lumen.adminMediaLibraries.typeUpdated': 'Тип библиотеки обновлён.',
+  'lumen.adminNetwork.ackRequired':
+    'Прежде чем разрешить вход по HTTP, подтвердите, что понимаете: сеансы входа по HTTP могут быть перехвачены.',
+  'lumen.adminNetwork.clearProxyPassword': 'Удалить сохранённый пароль прокси',
+  'lumen.adminNetwork.confirmFailure':
+    'Не удалось подтвердить сохранение настроек сети.',
+  'lumen.adminNetwork.currentIpRequired':
+    'Добавьте текущий IP-адрес клиента в список разрешённых сетей, прежде чем включать или менять это ограничение.',
+  'lumen.adminNetwork.differentHttpsPort':
+    'Порт HTTPS должен отличаться от порта HTTP.',
+  'lumen.adminNetwork.loadFailure': 'Не удалось загрузить настройки сети',
+  'lumen.adminNetwork.loadTransportFailure':
+    'Не удалось загрузить статус транспорта',
+  'lumen.adminNetwork.loading': 'Загрузка настроек сети…',
+  'lumen.adminNetwork.outboundProxy': 'Прокси для исходящих подключений',
+  'lumen.adminNetwork.passwordHelp':
+    'Оставьте поле пустым, чтобы сохранить прежний пароль.',
+  'lumen.adminNetwork.proxyRequired':
+    'Укажите имя хоста и порт прокси, прежде чем включать его.',
+  'lumen.adminNetwork.retry': 'Повторить',
+  'lumen.adminNetwork.save': 'Сохранить настройки сети',
+  'lumen.adminNetwork.saved':
+    'Настройки сети сохранены. Перезапустите SeerrNG, чтобы применить изменения, влияющие на запуск сервера.',
+  'lumen.adminNetwork.tlsUnavailable':
+    'Управление транспортом недоступно до загрузки настроек среды выполнения.',
+  'lumen.adminNetwork.whatNetwork': 'настройки сети',
+  'lumen.adminNetwork.whatTransport': 'статус транспорта',
+  'lumen.adminNotifications.allChannels': 'Все каналы',
+  'lumen.adminNotifications.authentication': 'Аутентификация',
+  'lumen.adminNotifications.backToAccount': 'Администрирование',
+  'lumen.adminNotifications.channelCredentialsRequired':
+    'Укажите данные для доступа к каналу и получателя, прежде чем включать или проверять уведомления.',
+  'lumen.adminNotifications.channels': 'Каналы уведомлений',
+  'lumen.adminNotifications.clearField': 'Очистить поле «{field}»',
+  'lumen.adminNotifications.credentialSaved':
+    'Данные для доступа сохранены. Введите новые или удалите сохранённые.',
+  'lumen.adminNotifications.headerName': 'Имя заголовка {number}',
+  'lumen.adminNotifications.headerValue': 'Значение заголовка {number}',
+  'lumen.adminNotifications.loadChannelFailure':
+    'Не удалось загрузить настройки канала {channel}.',
+  'lumen.adminNotifications.loadPushoverSoundsFailure':
+    'Не удалось загрузить звуки Pushover.',
+  'lumen.adminNotifications.none': 'Нет',
+  'lumen.adminNotifications.notificationEvents': 'События для уведомлений',
+  'lumen.adminNotifications.notificationLocale': 'Язык уведомлений',
+  'lumen.adminNotifications.retry': 'Повторить',
+  'lumen.adminNotifications.saveChannel': 'Сохранить настройки {channel}',
+  'lumen.adminNotifications.savedValue': 'Сохранённое значение',
+  'lumen.adminNotifications.confirmFailure':
+    'Не удалось подтвердить сохранение настроек уведомлений. Попробуйте ещё раз.',
+  'lumen.adminNotifications.sendTest': 'Отправить тест через {channel}',
+  'lumen.adminNotifications.testDeliveryWebPush':
+    'Для тестовой отправки нужен браузер с подпиской на Web Push для вашей учётной записи.',
+  'lumen.adminNotifications.title': 'Уведомления экземпляра',
+  'lumen.adminNotifications.unknownChannel': 'Неизвестный канал уведомлений.',
+  'lumen.adminNotifications.validJson':
+    'Введите корректные данные в формате JSON.',
+  'lumen.adminProwlarr.assignedCount': '{category} · назначено: {count}',
+  'lumen.adminProwlarr.availableCategories': 'Доступные категории Prowlarr',
+  'lumen.adminProwlarr.backToYou': 'Администрирование',
+  'lumen.adminProwlarr.categoryIdsLabel': 'ID категорий для «{category}»',
+  'lumen.adminProwlarr.connectionHeading': 'Подключение',
+  'lumen.adminProwlarr.connectionTested': 'Подключение к Prowlarr проверено.',
+  'lumen.adminProwlarr.coverageSummary':
+    'Поиск доступен в {enabled} из {total} индексаторов.',
+  'lumen.adminProwlarr.disabled': 'Отключено',
+  'lumen.adminProwlarr.indexer': 'Индексатор {id}',
+  'lumen.adminProwlarr.indexerCount': 'Индексаторы: {count}',
+  'lumen.adminProwlarr.invalidSettings':
+    'Проверьте порт, лимиты поиска, ID категорий и назначение индексаторов.',
+  'lumen.adminProwlarr.loadingIndexers': 'Загрузка индексаторов…',
+  'lumen.adminProwlarr.loadingSettings': 'Загрузка настроек Prowlarr…',
+  'lumen.adminProwlarr.savedApiKeyPlaceholder': 'Сохранённый ключ',
+  'lumen.adminProwlarr.searchEnabled': 'Поиск включён',
+  'lumen.adminProwlarr.searchLimitLabel': 'Лимит поиска для {indexer}',
+  'lumen.adminProwlarr.searchUnavailable': 'Поиск недоступен',
+  'lumen.adminProwlarr.version': 'Версия {version}.',
+  'lumen.adminReaderDelivery.connected':
+    'Подключение к {provider} установлено. Найдено полок: {count}.',
+  'lumen.adminReaderDelivery.discardChanges': 'Отменить изменения',
+  'lumen.adminReaderDelivery.field.password': 'Пароль для {provider}',
+  'lumen.adminReaderDelivery.bookorbitApiKey': 'Ключ API BookOrbit',
+  'lumen.adminReaderDelivery.clearBookorbitApiKey':
+    'Удалить ключ API BookOrbit',
+  'lumen.adminReaderDelivery.field.url': 'URL сервиса {provider}',
+  'lumen.adminReaderDelivery.field.username': 'Имя пользователя в {provider}',
+  'lumen.adminReaderDelivery.items': 'Элементы',
+  'lumen.adminReaderDelivery.keepShelf': 'Оставить',
+  'lumen.adminReaderDelivery.koboCollection': 'Коллекция Kobo',
+  'lumen.adminReaderDelivery.koboShelf': 'Полка Kobo',
+  'lumen.adminReaderDelivery.koboStatus.disabled': 'Отключено',
+  'lumen.adminReaderDelivery.koboStatus.error': 'Требует внимания',
+  'lumen.adminReaderDelivery.koboStatus.pending': 'Обновляется',
+  'lumen.adminReaderDelivery.koboStatus.ready': 'Готово',
+  'lumen.adminReaderDelivery.komgaReader': 'Komga — читалка комиксов',
+  'lumen.adminReaderDelivery.loadSettingsFailure':
+    'Не удалось загрузить настройки читалки',
+  'lumen.adminReaderDelivery.loadShelvesFailure':
+    'Не удалось загрузить управляемые полки читалки',
+  'lumen.adminReaderDelivery.loadingSettings': 'Загрузка настроек читалки…',
+  'lumen.adminReaderDelivery.loadingShelves': 'Загрузка полок…',
+  'lumen.adminReaderDelivery.managedShelves': 'Управляемые полки читалки',
+  'lumen.adminReaderDelivery.noShelves': 'Нет управляемых полок читалки.',
+  'lumen.adminReaderDelivery.opdsCatalog': 'Каталог OPDS {provider}',
+  'lumen.adminReaderDelivery.pageTitle': 'Доставка в читалку',
+  'lumen.adminReaderDelivery.preferences': 'Настройки доставки',
+  'lumen.adminReaderDelivery.preferredApp': 'Предпочтительная читалка',
+  'lumen.adminReaderDelivery.previewMatches': 'Просмотреть совпадения',
+  'lumen.adminReaderDelivery.private': 'Личная',
+  'lumen.adminReaderDelivery.removeSavedCredentials':
+    'Удалить сохранённые данные доступа к {provider}',
+  'lumen.adminReaderDelivery.removeShelf': 'Удалить полку',
+  'lumen.adminReaderDelivery.removeShelfConfirmFailure':
+    'Не удалось подтвердить удаление управляемой полки. Не закрывайте это окно и попробуйте ещё раз.',
+  'lumen.adminReaderDelivery.removeShelfBody':
+    'Полка читалки будет удалена. Файлы библиотеки сохранятся.',
+  'lumen.adminReaderDelivery.removeShelfTitle': 'Удалить «{name}»?',
+  'lumen.adminReaderDelivery.removeShelfWithKobo':
+    'Полка читалки и связанная с ней коллекция Kobo будут удалены. Файлы библиотеки сохранятся.',
+  'lumen.adminReaderDelivery.saveFailure':
+    'Не удалось сохранить настройки читалки.',
+  'lumen.adminReaderDelivery.saveSettings': 'Сохранить настройки читалки',
+  'lumen.adminReaderDelivery.savedCredential': 'Сохранённые данные доступа',
+  'lumen.adminReaderDelivery.settingsSaved': 'Настройки читалки сохранены.',
+  'lumen.adminReaderDelivery.shared': 'Общая',
+  'lumen.adminReaderDelivery.status.error': 'Требует внимания',
+  'lumen.adminReaderDelivery.status.pending': 'Обновляется',
+  'lumen.adminReaderDelivery.status.ready': 'Готово',
+  'lumen.adminReaderDelivery.testGroupingAccess':
+    'Проверить доступ к группировке в {provider}',
+  'lumen.adminReaders.actionFailed':
+    'Не удалось выполнить действие в {service}.',
+  'lumen.adminReaders.apiKey': 'Ключ API',
+  'lumen.adminReaders.audiobookLibrary': 'Библиотека аудиокниг',
+  'lumen.adminReaders.basePath': 'Базовый путь',
+  'lumen.adminReaders.chooseLibrary': 'Выберите библиотеку',
+  'lumen.adminReaders.confirmDisconnect': 'Отключить {service}?',
+  'lumen.adminReaders.confirmDisconnectAudiobookshelf':
+    'Отключить {service}? Сведения о доступности и ссылки для воспроизведения из этой библиотеки будут удалены.',
+  'lumen.adminReaders.confirmDisconnectButton': 'Подтвердить отключение',
+  'lumen.adminReaders.connection': 'Подключение к {service}',
+  'lumen.adminReaders.connectionVerified': 'Подключение к {service} проверено.',
+  'lumen.adminReaders.disconnect': 'Отключить',
+  'lumen.adminReaders.disconnected': 'Сервис {service} отключён.',
+  'lumen.adminReaders.enableLibraryScan': 'Включить сканирование библиотеки',
+  'lumen.adminReaders.externalUrl': 'Внешний URL',
+  'lumen.adminReaders.hostname': 'Имя хоста',
+  'lumen.adminReaders.keepConnection': 'Оставить подключение',
+  'lumen.adminReaders.loadFailed':
+    'Не удалось загрузить данные подключения к {service}.',
+  'lumen.adminReaders.loadFailureTitle':
+    'Не удалось загрузить настройки {service}',
+  'lumen.adminReaders.loading': 'Загрузка настроек {service}…',
+  'lumen.adminReaders.noCompatibleLibraries':
+    'Совместимые библиотеки не найдены.',
+  'lumen.adminReaders.port': 'Порт',
+  'lumen.adminReaders.saveChanges': 'Сохранить изменения',
+  'lumen.adminReaders.savedKey': 'Сохранённый ключ',
+  'lumen.adminReaders.selectLibraryToScan':
+    'Выберите библиотеку аудиокниг для сканирования.',
+  'lumen.adminReaders.serviceName': 'Название сервиса',
+  'lumen.adminReaders.settingsSaved': 'Настройки {service} сохранены.',
+  'lumen.adminReaders.testConnection': 'Проверить подключение',
+  'lumen.adminReaders.testToLoadLibraries':
+    'Проверьте подключение, чтобы загрузить список библиотек аудиокниг.',
+  'lumen.adminReaders.title': 'Настройки {service}',
+  'lumen.adminReaders.useHttps': 'Использовать HTTPS',
+  'lumen.adminRecognition.apiKey': 'Ключ API',
+  'lumen.adminRecognition.baseUrl': 'Базовый URL',
+  'lumen.adminRecognition.discardChanges': 'Отменить изменения',
+  'lumen.adminRecognition.enabled':
+    'Включить создание запросов через меню «Поделиться»',
+  'lumen.adminRecognition.externalConsent':
+    'Разрешить отправку загруженных изображений этому сервису',
+  'lumen.adminRecognition.loadFailureTitle':
+    'Не удалось загрузить настройки распознавания',
+  'lumen.adminRecognition.loading': 'Загрузка настроек распознавания…',
+  'lumen.adminRecognition.localOcr':
+    'Распознавать текст на изображениях локально',
+  'lumen.adminRecognition.maxImage': 'Максимальный размер изображения (МиБ)',
+  'lumen.adminRecognition.modelId': 'ID модели',
+  'lumen.adminRecognition.ocrAvailable': 'Tesseract доступен.',
+  'lumen.adminRecognition.ocrUnavailable': 'Tesseract недоступен.',
+  'lumen.adminRecognition.pageTitle': 'Обмен и распознавание изображений',
+  'lumen.adminRecognition.provider': 'Сервис распознавания изображений',
+  'lumen.adminRecognition.provider.off': 'Выкл. (только локально)',
+  'lumen.adminRecognition.provider.openai': 'Сервер, совместимый с OpenAI',
+  'lumen.adminRecognition.removeSavedKey': 'Удалить сохранённый ключ API',
+  'lumen.adminRecognition.saveChanges': 'Сохранить изменения',
+  'lumen.adminRecognition.saveFailure':
+    'Не удалось сохранить настройки распознавания.',
+  'lumen.adminRecognition.confirmFailure':
+    'Не удалось подтвердить сохранение настроек распознавания.',
+  'lumen.adminRecognition.savedCredential': 'Сохранён',
+  'lumen.adminRecognition.sectionTitle': 'Поделиться и запросить',
+  'lumen.adminRecognition.settingsSaved': 'Настройки распознавания сохранены.',
+  'lumen.adminSettings.adminsOnly': 'Только для администраторов',
+  'lumen.adminSettings.adminsOnlyHelp':
+    'Эти настройки Lumen действуют для всех пользователей.',
+  'lumen.adminSettings.allowChange': 'Разрешить пользователям менять настройку',
+  'lumen.adminSettings.alwaysOff': 'Всегда выключено',
+  'lumen.adminSettings.alwaysOn': 'Всегда включено',
+  'lumen.adminSettings.audiobookshelfAddress': 'Адрес Audiobookshelf',
+  'lumen.adminSettings.audiobookshelfAddressHelp':
+    'Адрес для кнопки «Слушать в Audiobookshelf»',
+  'lumen.adminSettings.brandingSection': 'Логотип и значок вкладки',
+  'lumen.adminSettings.checkStorage': 'Проверить хранилище ещё раз',
+  'lumen.adminSettings.composeMiddle': 'рядом с',
+  'lumen.adminSettings.composePrefix': 'В Compose добавьте',
+  'lumen.adminSettings.composeSuffix':
+    ', с тем же отступом. Это не переменная окружения.',
+  'lumen.adminSettings.containerIdentity':
+    'SeerrNG работает с UID {uid} и GID {gid}.',
+  'lumen.adminSettings.copied': 'lumen-config.json скопирован',
+  'lumen.adminSettings.copy': 'Копировать',
+  'lumen.adminSettings.copyFailed':
+    'Не удалось скопировать. Вместо этого выделите текст ниже.',
+  'lumen.adminSettings.dark': 'Тёмная',
+  'lumen.adminSettings.defaultsSection': 'Настройки по умолчанию для всех',
+  'lumen.adminSettings.device': 'Как на устройстве',
+  'lumen.adminSettings.download': 'Скачать lumen-config.json',
+  'lumen.adminSettings.draftRetained':
+    'Черновик останется здесь, пока вы проверяете хранилище.',
+  'lumen.adminSettings.fileReadFailed': 'Не удалось прочитать файл.',
+  'lumen.adminSettings.followSeerr': 'Как в SeerrNG',
+  'lumen.adminSettings.fullSeerrAddress': 'Адрес полной версии SeerrNG',
+  'lumen.adminSettings.fullSeerrAddressHelp':
+    'Адрес для кнопки «Открыть полную версию SeerrNG»',
+  'lumen.adminSettings.iconManualHelp':
+    'PNG или SVG, например /branding/icon.png',
+  'lumen.adminSettings.iconUploadCompanion':
+    'Загрузите квадратное изображение PNG или SVG либо укажите его адрес, например /branding/icon.png',
+  'lumen.adminSettings.iconUploadEmbedded':
+    'Загрузите квадратное изображение PNG, JPEG или WebP либо укажите его адрес',
+  'lumen.adminSettings.imageDraftAdded': 'Изображение добавлено в черновик.',
+  'lumen.adminSettings.imageSaveSuccess':
+    'Загрузка завершена: {asset} теперь доступно всем.',
+  'lumen.adminSettings.imageTooLarge':
+    'Выберите изображение размером не более 2 МБ.',
+  'lumen.adminSettings.import': 'Импортировать lumen-config.json',
+  'lumen.adminSettings.importLoaded':
+    'Конфигурация загружена в черновик. Проверьте её перед сохранением.',
+  'lumen.adminSettings.importTooLarge':
+    'Выберите файл конфигурации Lumen размером не более 64 КиБ.',
+  'lumen.adminSettings.introApply':
+    'Изменения вступят в силу, когда пользователи в следующий раз откроют Lumen. Настройки «Всегда включено» и «Всегда выключено» нельзя изменить на странице «Вы». Остальные варианты задают лишь начальное состояние для всех.',
+  'lumen.adminSettings.introReadOnly':
+    'Для сохранения и загрузки файлов нужен доступ на запись в хранилище. Скачать настройки по-прежнему можно.',
+  'lumen.adminSettings.introReady':
+    'Выберите настройки для всех, затем нажмите',
+  'lumen.adminSettings.kavitaAddress': 'Адрес Kavita',
+  'lumen.adminSettings.kavitaAddressHelp':
+    'Адрес, по которому ведёт кнопка «Читать в Kavita». Оставьте поле пустым, чтобы использовать адрес Kavita из настроек SeerrNG',
+  'lumen.adminSettings.light': 'Светлая',
+  'lumen.adminSettings.loadFailed':
+    'Не удалось загрузить текущие настройки. Сохранение и загрузка файлов недоступны, чтобы не перезаписать настройки, которые не загрузились.',
+  'lumen.adminSettings.loading': 'Загружаем текущие настройки…',
+  'lumen.adminSettings.logo': 'Логотип',
+  'lumen.adminSettings.logoAddress': 'Адрес логотипа',
+  'lumen.adminSettings.logoManualHelp':
+    'Квадратное изображение: например, /branding/logo.png (подключите папку branding) или адрес https',
+  'lumen.adminSettings.logoPreview': 'Предпросмотр логотипа',
+  'lumen.adminSettings.logoShape': 'Форма логотипа',
+  'lumen.adminSettings.logoShapeHelp':
+    'Определяет, как выглядит логотип рядом с названием. Вариант «Как в файле» сохраняет прозрачность и исходную ширину изображения, не обрезая его.',
+  'lumen.adminSettings.logoUploadHelp':
+    'Загрузите квадратное изображение или укажите его адрес, например /branding/logo.png или https://…',
+  'lumen.adminSettings.mediaServer': 'Медиасервер',
+  'lumen.adminSettings.mediaServerHelp':
+    'Название используется во всех подписях и на кнопке входа. По данным SeerrNG: {server}.',
+  'lumen.adminSettings.mediaServerName': 'Название медиасервера',
+  'lumen.adminSettings.mediaServerNameHelp':
+    'Заменяет «{product}» везде: в подписях «На …» и «Смотреть на …», в фильтрах и при входе. Оставьте поле пустым, чтобы сохранить исходное название.',
+  'lumen.adminSettings.missingBrandingPrefix': 'Загрузите соответствующий файл',
+  'lumen.adminSettings.missingBrandingSuffix':
+    'в формате PNG, JPEG или WebP перед сохранением.',
+  'lumen.adminSettings.name': 'Название',
+  'lumen.adminSettings.nameHelp':
+    'Отображается рядом с логотипом и на вкладке браузера. Оставьте поле пустым, чтобы скрыть текст.',
+  'lumen.adminSettings.offCanChange': 'Выключено (можно включить)',
+  'lumen.adminSettings.onCanChange': 'Включено (можно выключить)',
+  'lumen.adminSettings.preview': 'Предпросмотр',
+  'lumen.adminSettings.requestDefaultsLink': 'Настройки запросов по умолчанию',
+  'lumen.adminSettings.requestSettingsHelp':
+    'Эти настройки сервера SeerrNG действуют для всех.',
+  'lumen.adminSettings.requestSettingsSummary':
+    '4K, запросы на часть сериала и правила для эпизодов',
+  'lumen.adminSettings.requestSettingsTitle': 'Настройки запросов на сервере',
+  'lumen.adminSettings.reading': 'Читаем…',
+  'lumen.adminSettings.saveFailed': 'Не удалось сохранить',
+  'lumen.adminSettings.saveForEveryone': 'Сохранить для всех',
+  'lumen.adminSettings.saveLoadTitle':
+    'Сохранение недоступно, пока не загружены текущие настройки. См. сообщение выше.',
+  'lumen.adminSettings.saveStorageTitle':
+    'Для сохранения нужен доступ на запись в хранилище. См. сообщение о хранилище выше.',
+  'lumen.adminSettings.saveSuccess':
+    'Настройки сохранены. Они вступят в силу, когда пользователи в следующий раз откроют Lumen.',
+  'lumen.adminSettings.saving': 'Сохраняем…',
+  'lumen.adminSettings.shape.asUploaded': 'Как в файле',
+  'lumen.adminSettings.shape.circle': 'Круг',
+  'lumen.adminSettings.shape.roundedSquare': 'Квадрат со скруглёнными углами',
+  'lumen.adminSettings.signInButtons': 'Кнопки («Продолжить через …»)',
+  'lumen.adminSettings.signInForm':
+    'Форма входа с именем пользователя и паролем',
+  'lumen.adminSettings.signInHelp':
+    'Для Jellyfin и Emby поля имени пользователя и пароля отображаются сразу, без названия медиасервера. Если выбраны кнопки, на каждом устройстве открывается последний использованный способ входа.',
+  'lumen.adminSettings.signInPage': 'Страница входа',
+  'lumen.adminSettings.showFullSeerrHelp':
+    'Добавляет на страницу входа кнопку для перехода в полную версию SeerrNG. Отключите эту настройку, чтобы пользователи оставались в Lumen.',
+  'lumen.adminSettings.showFullSeerr':
+    'Показывать кнопку «Открыть полную версию SeerrNG»',
+  'lumen.adminSettings.signInSection': 'Вход и медиасервер',
+  'lumen.adminSettings.storageIncluded':
+    'Встроенный Lumen не может сохранить настройки. Проверьте, доступен ли том конфигурации SeerrNG для записи.',
+  'lumen.adminSettings.storageMissing':
+    'Подключите папку хоста с правом записи по пути /lumen-data, чтобы стали доступны сохранение и загрузка.',
+  'lumen.adminSettings.storageReadOnly':
+    'Lumen не может записывать данные в /lumen-data. Подключите папку хоста в режиме чтения и записи и назначьте ей владельца и группу с UID:GID {uid}:{gid}.',
+  'lumen.adminSettings.storageUnknown':
+    'Не удалось проверить хранилище Lumen. Проверьте журналы контейнера и повторите попытку.',
+  'lumen.adminSettings.switch.books': 'Показывать книги и аудиокниги',
+  'lumen.adminSettings.switch.narrators': 'Разрешить выбор чтецов аудиокниг',
+  'lumen.adminSettings.switch.quickRequest': 'Быстрый запрос с постера',
+  'lumen.adminSettings.switch.requestOptions':
+    'Администраторы выбирают сервер и папку при быстром запросе',
+  'lumen.adminSettings.switch.wholeSeries':
+    'По умолчанию запрашивать весь сериал',
+  'lumen.adminSettings.tabIcon': 'Значок вкладки',
+  'lumen.adminSettings.tabIconAddress': 'Адрес значка вкладки',
+  'lumen.adminSettings.theme': 'Тема',
+  'lumen.adminSettings.title': 'Настройки для участников',
+  'lumen.adminSettings.tryAgain': 'Повторить',
+  'lumen.adminSettings.upload': 'Загрузить',
+  'lumen.adminSettings.uploadFailed': 'Не удалось загрузить',
+  'lumen.adminSettings.uploadLogo': 'Загрузить логотип',
+  'lumen.adminSettings.uploadTabIcon': 'Загрузить значок вкладки',
+  'lumen.adminSettings.uploadUnavailable':
+    'Для загрузки нужны хранилище с правом записи и текущие настройки. См. сообщение выше.',
+  'lumen.adminSettings.uploading': 'Загрузка…',
+  'lumen.adminSettings.you': 'Вы',
+  'lumen.adminSwipe.pageTitle': 'Настройки свайпа',
+  'lumen.adminUrlConnection.actionFailure':
+    'Не удалось выполнить действие для {provider}.',
+  'lumen.adminUrlConnection.apiKey': 'Ключ API',
+  'lumen.adminUrlConnection.confirmDisconnect': 'Подтвердить отключение',
+  'lumen.adminUrlConnection.connectionVerified':
+    'Подключение к {provider} проверено.',
+  'lumen.adminUrlConnection.disconnect': 'Отключить',
+  'lumen.adminUrlConnection.disconnectConfirm': 'Отключить {provider}?',
+  'lumen.adminUrlConnection.disconnectWithScans':
+    'Отключить {provider} и больше не сканировать медиатеку?',
+  'lumen.adminUrlConnection.disconnected':
+    'Подключение к {provider} отключено.',
+  'lumen.adminUrlConnection.enableLibraryScan':
+    'Включить сканирование медиатеки',
+  'lumen.adminUrlConnection.keepConnection': 'Оставить подключение',
+  'lumen.adminUrlConnection.loadFailure':
+    'Не удалось загрузить данные подключения к {provider}.',
+  'lumen.adminUrlConnection.loadFailureTitle':
+    'Не удалось загрузить настройки {provider}',
+  'lumen.adminUrlConnection.loading': 'Загрузка настроек {provider}…',
+  'lumen.adminUrlConnection.pageTitle': 'Настройки {provider}',
+  'lumen.adminUrlConnection.password': 'Пароль',
+  'lumen.adminUrlConnection.saveChanges': 'Сохранить изменения',
+  'lumen.adminUrlConnection.savedCredential': 'Сохранённые данные для входа',
+  'lumen.adminUrlConnection.sectionTitle': 'Подключение к {provider}',
+  'lumen.adminUrlConnection.serverUrl': 'URL сервера',
+  'lumen.adminUrlConnection.settingsSaved': 'Настройки {provider} сохранены.',
+  'lumen.adminUrlConnection.testConnection': 'Проверить подключение',
+  'lumen.adminUrlConnection.username': 'Имя пользователя',
+  'lumen.adminUsers.allUsers': 'Все пользователи',
+  'lumen.adminUsers.ascending': 'По возрастанию',
+  'lumen.adminUsers.backToAccount': 'Администрирование',
+  'lumen.adminUsers.cancel': 'Отмена',
+  'lumen.adminUsers.createFailure': 'Не удалось создать учётную запись.',
+  'lumen.adminUsers.createConfirmFailure':
+    'Сервер не подтвердил создание учётной записи. Не закрывайте форму и попробуйте ещё раз.',
+  'lumen.adminUsers.createLocalUser': 'Создать локального пользователя',
+  'lumen.adminUsers.createUser': 'Создать пользователя',
+  'lumen.adminUsers.created': 'Пользователь {name} создан.',
+  'lumen.adminUsers.creating': 'Создание…',
+  'lumen.adminUsers.deleteFailure': 'Не удалось удалить учётную запись.',
+  'lumen.adminUsers.deleteConfirmFailure':
+    'Сервер не подтвердил удаление учётной записи. Не закрывайте это окно и попробуйте ещё раз.',
+  'lumen.adminUsers.deleteTitle': 'Удалить пользователя {name}?',
+  'lumen.adminUsers.deleteUser': 'Удалить пользователя',
+  'lumen.adminUsers.deleteWarning':
+    'Учётная запись и вся история её запросов будут удалены без возможности восстановления.',
+  'lumen.adminUsers.deleted': 'Пользователь {name} удалён.',
+  'lumen.adminUsers.descending': 'По убыванию',
+  'lumen.adminUsers.editProfile': 'Редактировать профиль',
+  'lumen.adminUsers.email': 'Электронная почта',
+  'lumen.adminUsers.emailRequired': 'Введите адрес электронной почты.',
+  'lumen.adminUsers.emailSetupLink':
+    'Отправить ссылку для создания пароля по почте',
+  'lumen.adminUsers.empty': 'По этому запросу пользователи не найдены.',
+  'lumen.adminUsers.episodeQueue': 'Очередь эпизодов',
+  'lumen.adminUsers.importUsers': 'Импортировать пользователей из {provider}',
+  'lumen.adminUsers.invalidUserId': 'Недопустимый ID пользователя.',
+  'lumen.adminUsers.keepUser': 'Не удалять пользователя',
+  'lumen.adminUsers.linkedAccounts': 'Связанные учётные записи',
+  'lumen.adminUsers.loading': 'Загрузка пользователей…',
+  'lumen.adminUsers.manage': 'Управление',
+  'lumen.adminUsers.manageUser': 'Управление пользователем {name}',
+  'lumen.adminUsers.maturityLimits': 'Возрастные ограничения',
+  'lumen.adminUsers.mediaCategories': 'Категории медиа',
+  'lumen.adminUsers.nextPage': 'Следующая страница',
+  'lumen.adminUsers.notificationSettings': 'Настройки уведомлений',
+  'lumen.adminUsers.notificationsLoading': 'Загрузка настроек уведомлений…',
+  'lumen.adminUsers.page': 'Страница {page}',
+  'lumen.adminUsers.password': 'Пароль',
+  'lumen.adminUsers.permissions': 'Права доступа',
+  'lumen.adminUsers.previousPage': 'Предыдущая страница',
+  'lumen.adminUsers.profile': 'профиль',
+  'lumen.adminUsers.profileLoading': 'Загрузка профиля…',
+  'lumen.adminUsers.profileSaveFailure': 'Не удалось сохранить профиль.',
+  'lumen.adminUsers.profileSaved': 'Профиль сохранён.',
+  'lumen.adminUsers.refresh': 'Обновить',
+  'lumen.adminUsers.requestCount': 'Запросов: {count}',
+  'lumen.adminUsers.requestCount.zero': '{count} запросов',
+  'lumen.adminUsers.requestCount.one': '{count} запрос',
+  'lumen.adminUsers.requestCount.two': '{count} запроса',
+  'lumen.adminUsers.requestCount.few': '{count} запроса',
+  'lumen.adminUsers.requestCount.many': '{count} запросов',
+  'lumen.adminUsers.requestCount.other': '{count} запроса',
+  'lumen.adminUsers.requestQuotas': 'Лимиты запросов',
+  'lumen.adminUsers.requests': 'Запросы',
+  'lumen.adminUsers.role.administrator': 'Администратор',
+  'lumen.adminUsers.role.member': 'Участник',
+  'lumen.adminUsers.role.owner': 'Владелец',
+  'lumen.adminUsers.role.userManager': 'Менеджер пользователей',
+  'lumen.adminUsers.saveProfile': 'Сохранить профиль',
+  'lumen.adminUsers.search': 'Поиск',
+  'lumen.adminUsers.searchUsers': 'Поиск пользователей',
+  'lumen.adminUsers.setLocalPassword': 'Задать локальный пароль',
+  'lumen.adminUsers.setupLinkRequirement':
+    'Для ссылок настройки нужно указать URL приложения и включить уведомления по электронной почте.',
+  'lumen.adminUsers.signInLinks': 'Ссылки для входа',
+  'lumen.adminUsers.sort.created': 'Дата добавления',
+  'lumen.adminUsers.sort.displayname': 'Имя',
+  'lumen.adminUsers.sort.requests': 'Количество запросов',
+  'lumen.adminUsers.sort.role': 'Роль',
+  'lumen.adminUsers.sort.updated': 'Последнее обновление',
+  'lumen.adminUsers.sort.usertype': 'Тип аккаунта',
+  'lumen.adminUsers.sortBy': 'Сортировать по',
+  'lumen.adminUsers.sortDirection': 'Порядок сортировки',
+  'lumen.adminUsers.title': 'Пользователи',
+  'lumen.adminUsers.tvRequestAccess': 'Право запрашивать сериалы',
+  'lumen.adminUsers.username': 'Имя пользователя',
+  'lumen.adminUsers.usernameRequired': 'Введите имя пользователя.',
+  'lumen.adminUsers.users': 'пользователи',
+  'lumen.adminUsers.viewRequests': 'Запросы пользователя {name}',
+  'lumen.adminUsers.viewWatchlist': 'Список просмотра пользователя {name}',
+  'lumen.adminUsers.watchlist': 'Список просмотра',
+  'lumen.associations.allRelationships': 'Все связи',
+  'lumen.associations.backToDetails': 'Назад к деталям',
+  'lumen.associations.collectionPartial':
+    'Не удалось проверить некоторые элементы коллекции. Повторите попытку.',
+  'lumen.associations.collectionPartialTitle':
+    'Не удалось загрузить некоторые связи.',
+  'lumen.associations.collectionTitle': 'Связи коллекции',
+  'lumen.associations.collectionWhat': 'связи коллекции',
+  'lumen.associations.edge.recommended': 'Рекомендованное',
+  'lumen.associations.edge.sharedGenre': 'Общие жанры',
+  'lumen.associations.edge.sharedPerson': 'Общие участники',
+  'lumen.associations.edge.similar': 'Похожее',
+  'lumen.associations.empty': 'Связей не найдено.',
+  'lumen.associations.graph': 'Граф',
+  'lumen.associations.graphFor': 'Связи: {title}',
+  'lumen.associations.graphRegion': 'Граф связей',
+  'lumen.associations.invalidTitle': 'Недопустимое название для поиска связей.',
+  'lumen.associations.list': 'Список',
+  'lumen.associations.loadError':
+    'Не удалось загрузить связи. Повторите попытку.',
+  'lumen.associations.loadFailed': 'Не удалось загрузить связи',
+  'lumen.associations.loading': 'Загрузка связей…',
+  'lumen.associations.reason.alsoByAuthor': 'Тот же автор: {authorName}',
+  'lumen.associations.reason.nearbyListenerOverlap':
+    'Общие слушатели поблизости',
+  'lumen.associations.reason.oftenRecommended': 'Часто рекомендуют вместе',
+  'lumen.associations.reason.personAlsoMakesMusic':
+    '{personName} также занимается музыкой',
+  'lumen.associations.reason.personAppearsInThis':
+    '{personName} появляется здесь',
+  'lumen.associations.reason.personConnectedToThis':
+    'Есть связь с {personName}',
+  'lumen.associations.reason.personScoredThis':
+    'Музыку написал(а) {personName}',
+  'lumen.associations.reason.personWorkedOnSound':
+    'Над звуком работал(а) {personName}',
+  'lumen.associations.reason.personWorkedOnThis':
+    'В работе участвовал(а) {personName}',
+  'lumen.associations.reason.sameAuthor': 'Тот же автор',
+  'lumen.associations.reason.sharesGenre': 'Общий жанр: {genre}',
+  'lumen.associations.reason.similarArtist': 'Похожий исполнитель',
+  'lumen.associations.reason.similarToneAudience': 'Похожий тон и аудитория',
+  'lumen.associations.relationship': 'Связь',
+  'lumen.associations.selectNode': 'Выберите узел, чтобы узнать, в чём связь.',
+  'lumen.associations.title': 'Связи',
+  'lumen.associations.titleFor': 'Связи для «{title}»',
+  'lumen.associations.view': 'Граф связей',
+  'lumen.associations.what': 'связи',
+  'lumen.automaticBlocklist.confirmFailure':
+    'Не удалось подтвердить сохранённые настройки списка блокировки.',
+  'lumen.automaticBlocklist.findKeywords':
+    'Найти ключевые слова для списка блокировки',
+  'lumen.automaticBlocklist.genreId': 'Жанр №{id}',
+  'lumen.automaticBlocklist.genres': 'жанры',
+  'lumen.automaticBlocklist.keywordHelp':
+    'Введите до 100 идентификаторов через запятую.',
+  'lumen.automaticBlocklist.keywordSearch':
+    'Найти ключевые слова для списка блокировки',
+  'lumen.automaticBlocklist.keywords':
+    'ID ключевых слов TMDB в списке блокировки',
+  'lumen.automaticBlocklist.loading':
+    'Загрузка настроек автоматического списка блокировки…',
+  'lumen.automaticBlocklist.movieGenres': 'Жанры фильмов в списке блокировки',
+  'lumen.automaticBlocklist.pageLimit':
+    'Лимит страниц на тег или жанр в списке блокировки',
+  'lumen.automaticBlocklist.pageLimitHelp': 'Введите целое число от 0 до 250.',
+  'lumen.automaticBlocklist.save':
+    'Сохранить настройки автоматического списка блокировки',
+  'lumen.automaticBlocklist.saveFailure':
+    'Не удалось сохранить настройки автоматического списка блокировки.',
+  'lumen.automaticBlocklist.saved':
+    'Настройки автоматического списка блокировки сохранены.',
+  'lumen.automaticBlocklist.settings':
+    'настройки автоматического списка блокировки',
+  'lumen.automaticBlocklist.title': 'Автоматический список блокировки',
+  'lumen.automaticBlocklist.tvGenres': 'Жанры сериалов в списке блокировки',
+  'lumen.blocklist.action.add': 'Добавить в список блокировки',
+  'lumen.blocklist.action.addBody':
+    'Новые запросы на добавление «{title}» будут блокироваться.',
+  'lumen.blocklist.action.addQuestion': 'Добавить в список блокировки?',
+  'lumen.blocklist.action.added': 'Добавлено в список блокировки.',
+  'lumen.blocklist.action.changeUnconfirmed':
+    'Не удалось подтвердить изменение списка блокировки. Данные об этом названии будут обновлены.',
+  'lumen.blocklist.action.fallbackTitle': 'Это название',
+  'lumen.blocklist.action.remove': 'Удалить из списка блокировки',
+  'lumen.blocklist.action.removeBody':
+    'После удаления из списка «{title}» снова можно будет запросить.',
+  'lumen.blocklist.action.removeQuestion': 'Удалить из списка блокировки?',
+  'lumen.blocklist.action.removed': 'Удалено из списка блокировки.',
+  'lumen.blocklist.action.retryCheck': 'Повторить проверку списка блокировки',
+  'lumen.blocklist.confirmRemove': 'Удалить из списка блокировки',
+  'lumen.blocklist.label.filter': 'Источник',
+  'lumen.blocklist.label.mediaType': 'Тип медиа',
+  'lumen.blocklist.label.sort': 'Сортировать по',
+  'lumen.blocklist.label.sortDirection': 'Порядок сортировки',
+  'lumen.blocklist.label.timeFrame': 'Период',
+  'lumen.blocklist.loading': 'Загрузка списка блокировки…',
+  'lumen.blocklist.media.book': 'Книга',
+  'lumen.blocklist.media.comic': 'Комикс',
+  'lumen.blocklist.media.magazine': 'Журнал',
+  'lumen.blocklist.media.movie': 'Фильм',
+  'lumen.blocklist.media.music': 'Музыка',
+  'lumen.blocklist.media.tv': 'Сериал',
+  'lumen.blocklist.nextPage': 'Следующая страница',
+  'lumen.blocklist.noMatches':
+    'Нет записей, соответствующих выбранным фильтрам.',
+  'lumen.blocklist.option.filter.all': 'Все источники',
+  'lumen.blocklist.option.filter.blocklistedGenres': 'Автоматически по жанрам',
+  'lumen.blocklist.option.filter.blocklistedTags': 'Автоматически по тегам',
+  'lumen.blocklist.option.filter.manual': 'Вручную',
+  'lumen.blocklist.option.mediaType.all': 'Все типы медиа',
+  'lumen.blocklist.option.mediaType.book': 'Книги',
+  'lumen.blocklist.option.mediaType.comic': 'Комиксы',
+  'lumen.blocklist.option.mediaType.magazine': 'Журналы',
+  'lumen.blocklist.option.mediaType.movie': 'Фильмы',
+  'lumen.blocklist.option.mediaType.music': 'Музыка',
+  'lumen.blocklist.option.mediaType.tv': 'Сериалы',
+  'lumen.blocklist.option.sort.date': 'Дата добавления',
+  'lumen.blocklist.option.sort.mediaType': 'Тип медиа',
+  'lumen.blocklist.option.sort.title': 'Название',
+  'lumen.blocklist.option.sortDirection.asc': 'По возрастанию',
+  'lumen.blocklist.option.sortDirection.desc': 'По убыванию',
+  'lumen.blocklist.option.timeFrame.14d': 'Последние 14 дней',
+  'lumen.blocklist.option.timeFrame.30d': 'Последние 30 дней',
+  'lumen.blocklist.option.timeFrame.6m': 'Последние 6 месяцев',
+  'lumen.blocklist.option.timeFrame.7d': 'Последние 7 дней',
+  'lumen.blocklist.option.timeFrame.all': 'За всё время',
+  'lumen.blocklist.page': 'Страница {page}',
+  'lumen.blocklist.pages': 'Страницы списка блокировки',
+  'lumen.blocklist.previousPage': 'Предыдущая страница',
+  'lumen.blocklist.removalUnconfirmed':
+    'Не удалось подтвердить удаление. Проверьте список блокировки, прежде чем повторить попытку.',
+  'lumen.blocklist.remove': 'Удалить',
+  'lumen.blocklist.removeBody':
+    'После удаления из списка блокировки этот материал можно будет запросить снова.',
+  'lumen.blocklist.removeBodyTitle':
+    'После удаления из списка блокировки «{title}» можно будет запросить снова.',
+  'lumen.blocklist.removeEntry': 'Удалить «{title}» из списка блокировки',
+  'lumen.blocklist.removeQuestion': 'Удалить из списка блокировки?',
+  'lumen.blocklist.removed': 'Удалено из списка блокировки.',
+  'lumen.blocklist.search': 'Поиск',
+  'lumen.blocklist.searchLabel': 'Поиск по списку блокировки',
+  'lumen.blocklist.searchPlaceholder': 'Поиск по списку блокировки',
+  'lumen.blocklist.serviceName': 'список блокировки',
+  'lumen.blocklist.source.genres': 'Автоматически по жанрам',
+  'lumen.blocklist.source.manual': 'Вручную',
+  'lumen.blocklist.source.tags': 'Автоматически по тегам',
+  'lumen.blocklist.title': 'Список блокировки',
+  'lumen.bookDetail.allNarrationsOwned':
+    'Все версии озвучки, которые можно запросить, уже в библиотеке или скоро в ней появятся.',
+  'lumen.bookDetail.anyEnglishNarrator': 'Любой англоязычный чтец',
+  'lumen.bookDetail.approveFailed': 'Не удалось одобрить запрос',
+  'lumen.bookDetail.approveRequest': 'Одобрить запрос',
+  'lumen.bookDetail.approving': 'Одобряем…',
+  'lumen.bookDetail.audiobook': 'Аудиокнига',
+  'lumen.bookDetail.audiobookOnly':
+    'В ChaptarrNG эта книга есть только в формате аудиокниги.',
+  'lumen.bookDetail.bestUnabridgedRecording':
+    'Подберём лучшую из доступных записей без сокращений.',
+  'lumen.bookDetail.blocklisted': 'В списке блокировки',
+  'lumen.bookDetail.cannotRequestYet': 'Пока нельзя запросить',
+  'lumen.bookDetail.chooseAdditionalNarrator':
+    'У вас уже есть эта аудиокнига. Выберите другого чтеца, чтобы добавить отдельную версию. Имеющаяся запись останется в библиотеке.',
+  'lumen.bookDetail.chooseNarrator': 'Выберите чтеца',
+  'lumen.bookDetail.detailsUnknown': 'Сведения неизвестны',
+  'lumen.bookDetail.ebook': 'Электронная книга',
+  'lumen.bookDetail.ebookFormatHelp': 'EPUB, подходит для Kindle',
+  'lumen.bookDetail.ebookInAudiobookshelf':
+    'Книга появится в Audiobookshelf в формате EPUB: её можно сразу читать или отправить на Kindle.',
+  'lumen.bookDetail.englishRecordingOne': '{count} запись на английском',
+  'lumen.bookDetail.englishRecordings': 'Записей на английском: {count}',
+  'lumen.bookDetail.fastestRecording':
+    'Самый быстрый вариант. Возьмём лучшую запись, которую найдём.',
+  'lumen.bookDetail.firstPublished': 'Первая публикация',
+  'lumen.bookDetail.followNewReleases': 'Отслеживать новинки',
+  'lumen.bookDetail.fullCast': 'Многоголосая озвучка',
+  'lumen.bookDetail.inYourLibrary': 'В вашей библиотеке',
+  'lumen.bookDetail.listenDuration': '{duration} прослушивания',
+  'lumen.bookDetail.listenInAudiobookshelf': 'Слушать в Audiobookshelf',
+  'lumen.bookDetail.listeningTime': 'Длительность',
+  'lumen.bookDetail.lookingUpRecordings': 'Ищем записи…',
+  'lumen.bookDetail.narrationCount': 'Вариантов озвучки: {count}{duration}',
+  'lumen.bookDetail.narrationCountOne': '{count} озвучка{duration}',
+  'lumen.bookDetail.narrations': 'Озвучки',
+  'lumen.bookDetail.narrator': 'Чтец',
+  'lumen.bookDetail.narratorLoadError':
+    'Не удалось загрузить список чтецов ({error}). Вы всё равно можете запросить лучшую из доступных записей.',
+  'lumen.bookDetail.narratorNotListed': 'Чтеца нет в списке',
+  'lumen.bookDetail.noEbookEdition': 'Электронное издание не найдено',
+  'lumen.bookDetail.noEnglishNarrations':
+    'Не найдено записей на английском с указанием чтеца. По запросу будет добавлена лучшая из доступных записей на английском.',
+  'lumen.bookDetail.noNarratorDetails':
+    'Для этой записи чтец не указан. По запросу будет добавлена лучшая из доступных записей на английском.',
+  'lumen.bookDetail.openLibrary': 'Open Library',
+  'lumen.bookDetail.playsInAudiobookshelf': 'Воспроизводится в Audiobookshelf',
+  'lumen.bookDetail.readInAudiobookshelf': 'Читать в Audiobookshelf',
+  'lumen.bookDetail.recommended': 'Рекомендуем',
+  'lumen.bookDetail.requestAnotherNarrator':
+    'Запросить другого чтеца · {narrator}',
+  'lumen.bookDetail.requestApproved': 'Запрос одобрен',
+  'lumen.bookDetail.requestAudiobook': 'Запросить аудиокнигу',
+  'lumen.bookDetail.requestEbook': 'Запросить электронную книгу',
+  'lumen.bookDetail.requestFailed': 'Не удалось отправить запрос',
+  'lumen.bookDetail.requestNarrator': 'Запросить · {narrator}',
+  'lumen.bookDetail.requested': 'Запрос отправлен: {title} · {format}',
+  'lumen.bookDetail.requestedSeparateCopy':
+    'Запрос отправлен: {title} · {narrator}. Эта версия будет добавлена отдельной копией.',
+  'lumen.bookDetail.requestedStatus': 'Запрошено',
+  'lumen.bookDetail.seeAudiobook': 'К аудиокниге',
+  'lumen.bookDetail.series': 'Серия',
+  'lumen.bookDetail.subjects': 'Темы',
+  'lumen.bookDetail.thisBook': 'эта книга',
+  'lumen.bookSeries.allFormats': 'Все форматы',
+  'lumen.bookSeries.approve': 'Одобрить',
+  'lumen.bookSeries.audiobooks': 'Аудиокниги',
+  'lumen.bookSeries.backToRequests': 'Назад к запросам',
+  'lumen.bookSeries.catalog': 'Каталог',
+  'lumen.bookSeries.catalogLoadFailed':
+    'Не удалось загрузить каталог книжных серий',
+  'lumen.bookSeries.catalogLoading': 'Загрузка каталога серий…',
+  'lumen.bookSeries.catalogTitle': 'Каталог книжных серий',
+  'lumen.bookSeries.catalogTruncated':
+    'Проверить совпадения удалось только в части каталога.',
+  'lumen.bookSeries.catalogWhat': 'каталог книжных серий',
+  'lumen.bookSeries.decline': 'Отклонить',
+  'lumen.bookSeries.destinationUnavailable':
+    'Сервис, выбранный изначально, недоступен.',
+  'lumen.bookSeries.disabled': 'Поиск книжных серий отключён.',
+  'lumen.bookSeries.ebooks': 'Электронные книги',
+  'lumen.bookSeries.findTitle': 'Найти книжную серию',
+  'lumen.bookSeries.format': 'Формат',
+  'lumen.bookSeries.goodreadsMonitoringNote':
+    'При отслеживании через Goodreads учитываются все книги, связанные с серией, поскольку основные книги не выделены отдельно.',
+  'lumen.bookSeries.includeExtras':
+    'Включить книги-спутники и дополнительные материалы',
+  'lumen.bookSeries.includesExtras': 'С дополнительными материалами',
+  'lumen.bookSeries.invalidCatalogLink':
+    'Ссылка на каталог серии неполная или недействительная.',
+  'lumen.bookSeries.library': 'Библиотека',
+  'lumen.bookSeries.manageSeriesIn': 'Управлять серией в {service}',
+  'lumen.bookSeries.matchUnavailable': 'Сопоставление недоступно',
+  'lumen.bookSeries.monitorRequestFailed':
+    'Не удалось запросить отслеживание серии.',
+  'lumen.bookSeries.monitoring': 'Отслеживание серии',
+  'lumen.bookSeries.monitoringDescription':
+    'Запросите постоянное отслеживание уже вышедших и будущих книг в этом каталоге. Может потребоваться одобрение.',
+  'lumen.bookSeries.monitoringLoadFailed':
+    'Не удалось загрузить данные об отслеживании серии',
+  'lumen.bookSeries.monitoringStatus': 'Статус отслеживания: {status}',
+  'lumen.bookSeries.monitoringUnsupported':
+    'Этот книжный сервис не поддерживает отслеживание серий.',
+  'lumen.bookSeries.multipleMatches': 'Несколько возможных совпадений',
+  'lumen.bookSeries.noBooksPreview': 'В предпросмотре нет книг.',
+  'lumen.bookSeries.noMatch': 'Нет совпадений',
+  'lumen.bookSeries.noRequests': 'Запросов на книжные серии нет.',
+  'lumen.bookSeries.noResults': 'Серии не найдены.',
+  'lumen.bookSeries.open': 'Открыть',
+  'lumen.bookSeries.openFromTitle': 'Открыть «{title}» в {service}',
+  'lumen.bookSeries.partial':
+    'Не удалось выполнить поиск в некоторых книжных сервисах.',
+  'lumen.bookSeries.primaryBooksOnly': 'Только основные книги',
+  'lumen.bookSeries.requestMonitoring': 'Запросить отслеживание',
+  'lumen.bookSeries.requests': 'Запросы на книжные серии',
+  'lumen.bookSeries.requestsLoadFailed':
+    'Не удалось загрузить запросы на книжные серии',
+  'lumen.bookSeries.requestsLoading': 'Загрузка запросов на книжные серии…',
+  'lumen.bookSeries.requestsWhat': 'запросы на книжные серии',
+  'lumen.bookSeries.retry': 'Повторить',
+  'lumen.bookSeries.search': 'Поиск серий',
+  'lumen.bookSeries.searchLoadFailed':
+    'Не удалось загрузить поиск по книжным сериям',
+  'lumen.bookSeries.searchUnavailable': 'Поиск серий недоступен.',
+  'lumen.bookSeries.searchWhat': 'поиск по книжным сериям',
+  'lumen.bookSeries.searching': 'Поиск серий…',
+  'lumen.bookSeries.seriesEntryCount': 'Позиций в серии: {count}',
+  'lumen.bookSeries.seriesName': 'Название серии',
+  'lumen.bookSeries.status.active': 'Активно',
+  'lumen.bookSeries.status.declined': 'Отклонено',
+  'lumen.bookSeries.status.failed': 'Ошибка',
+  'lumen.bookSeries.status.pending': 'На рассмотрении',
+  'lumen.bookSeries.status.stopped': 'Отслеживание остановлено',
+  'lumen.bookSeries.stopMonitoring': 'Остановить отслеживание',
+  'lumen.bookSeries.stoppingKeepsBooks':
+    'Уже добавленные в сервис книги останутся в нём после остановки отслеживания.',
+  'lumen.bookSeries.truncated':
+    'Показаны не все результаты. Уточните название.',
+  'lumen.bookSeries.unsupported':
+    'Ни один из настроенных сервисов не поддерживает поиск по книжным сериям.',
+  'lumen.bookSeries.updateFailed':
+    'Не удалось изменить настройки отслеживания серии.',
+  'lumen.bookSeries.viewBook': 'Открыть книгу',
+  'lumen.seriesNarrators.collect': 'Собрать серию в озвучке {narrator}',
+  'lumen.seriesNarrators.complete': 'Полный комплект',
+  'lumen.seriesNarrators.covered': '{covered} из {total} томов',
+  'lumen.seriesNarrators.description':
+    'Сравните, какие тома доступны у каждого чтеца, и выберите озвучку для отслеживания или укажите её как предпочтительную.',
+  'lumen.seriesNarrators.follow': 'Отслеживать озвучку {narrator}',
+  'lumen.seriesNarrators.fullCast': 'Многоголосая озвучка',
+  'lumen.seriesNarrators.heading': 'Соберите серию в озвучке одного чтеца',
+  'lumen.seriesNarrators.loadFailed': 'Не удалось загрузить сравнение чтецов.',
+  'lumen.seriesNarrators.missing': 'Не хватает томов: {count}',
+  'lumen.seriesNarrators.otherPerformance':
+    'Только в озвучке другого чтеца: {count}',
+  'lumen.seriesNarrators.owned': 'Уже в библиотеке: {count}',
+  'lumen.seriesNarrators.saveFailed': 'Не удалось сохранить выбор чтеца.',
+  'lumen.seriesNarrators.saved':
+    'Для серии выбран предпочтительный чтец: {narrator}.',
+  'lumen.seriesNarrators.waitOrPrefer':
+    'Можно дождаться недостающих томов в этой озвучке или выбрать для них другого чтеца.',
+  'lumen.seriesNarrators.what': 'сравнение чтецов',
+  'lumen.books.all': 'Все',
+  'lumen.books.audiobookNarratorNote':
+    'Указана длительность полной записи без сокращений. Чтобы выбрать чтеца, откройте книгу.',
+  'lumen.books.audiobookRequestNote':
+    'Запрос выполняется без подтверждения: используется лучшая из доступных записей.',
+  'lumen.books.audiobooks': 'Аудиокниги',
+  'lumen.books.bookSeries': 'Книжные серии',
+  'lumen.books.books': 'Книги',
+  'lumen.books.clearBookSearch': 'Очистить поиск по книгам',
+  'lumen.books.clearSubject': 'Сбросить тему',
+  'lumen.books.discoverySearch': 'Поиск в обзоре книг',
+  'lumen.books.ebookNote':
+    'Электронные книги доступны в формате EPUB, готовом для отправки через Send to Kindle.',
+  'lumen.books.ebooks': 'Электронные книги',
+  'lumen.books.filter.author': 'Автор',
+  'lumen.books.filter.firstPublishYear': 'Год первой публикации',
+  'lumen.books.filter.firstPublishYearHint': 'Четыре цифры или before-1970',
+  'lumen.books.filter.language': 'Код языка книги',
+  'lumen.books.filter.languageHint': 'Трёхбуквенный код, например eng',
+  'lumen.books.filter.minimumRating': 'Минимальная оценка книги',
+  'lumen.books.filter.narrator': 'Чтец',
+  'lumen.books.filter.ratingHint': 'От 1 до 5 с шагом в ползвезды',
+  'lumen.books.filter.title': 'Название',
+  'lumen.books.findSeries': 'Найти серию книг',
+  'lumen.books.format': 'Формат',
+  'lumen.books.genre.biography': 'Биографии',
+  'lumen.books.genre.business': 'Бизнес',
+  'lumen.books.genre.fantasy': 'Фэнтези',
+  'lumen.books.genre.historical-fiction': 'Историческая проза',
+  'lumen.books.genre.history': 'История',
+  'lumen.books.genre.horror': 'Ужасы',
+  'lumen.books.genre.mystery': 'Детективы',
+  'lumen.books.genre.poetry': 'Поэзия',
+  'lumen.books.genre.romance': 'Любовные романы',
+  'lumen.books.genre.science-fiction': 'Научная фантастика',
+  'lumen.books.genre.thriller': 'Триллеры',
+  'lumen.books.genre.young-adult': 'Для подростков',
+  'lumen.books.genreSortHeading': 'Жанров: {count} · {catalog} — {sort}',
+  'lumen.books.headingSort.fewestEditionsHeading': 'С меньшим числом изданий',
+  'lumen.books.headingSort.leastPopularHeading': 'Наименее популярные',
+  'lumen.books.headingSort.lowestRatedHeading': 'С низким рейтингом',
+  'lumen.books.headingSort.mostEditionsHeading': 'С большим числом изданий',
+  'lumen.books.headingSort.new': 'Новые',
+  'lumen.books.headingSort.oldest': 'Самые старые',
+  'lumen.books.headingSort.popular': 'Популярные',
+  'lumen.books.headingSort.random': 'В случайном порядке',
+  'lumen.books.headingSort.topRated': 'С высоким рейтингом',
+  'lumen.books.headingSort.trending': 'Набирающие популярность',
+  'lumen.books.inLibrary': 'В библиотеке',
+  'lumen.books.inYourLibrary': 'В вашей библиотеке',
+  'lumen.books.library': 'Библиотека',
+  'lumen.books.libraryCheckIncomplete': 'Библиотека проверена не полностью',
+  'lumen.books.libraryCheckLimit':
+    'В библиотеке больше книг, чем можно проверить. Результаты для фильтра «Пока нет» скрыты, чтобы уже добавленные книги не отображались как отсутствующие.',
+  'lumen.books.libraryCheckRetry':
+    'Обновите страницу, чтобы повторить проверку библиотеки.',
+  'lumen.books.libraryCheckUnavailable': 'Проверка библиотеки недоступна',
+  'lumen.books.libraryStatusUnknown':
+    'Некоторые книги на этой странице скрыты: не удалось проверить, есть ли они в библиотеке. Чтобы увидеть их, выберите «Все».',
+  'lumen.books.loadError': 'Не удалось загрузить книги',
+  'lumen.books.loadMoreBooks': 'Загрузить ещё книги',
+  'lumen.books.loadMoreError': 'Не удалось загрузить ещё книги.',
+  'lumen.books.loadingMore': 'Загружаем ещё…',
+  'lumen.books.newReleases': 'Новинки',
+  'lumen.books.noFormatInLibrary':
+    'В этой библиотеке нет материалов в формате «{format}».',
+  'lumen.books.noMatches': 'Нет книг, соответствующих условиям просмотра.',
+  'lumen.books.notYet': 'Пока нет',
+  'lumen.books.overview': 'Обзор',
+  'lumen.books.recommendations': 'Рекомендации книг',
+  'lumen.books.retry': 'Повторить',
+  'lumen.books.rowLoadError': 'Не удалось загрузить этот ряд',
+  'lumen.books.search': 'Поиск: {catalog}…',
+  'lumen.books.searchAudiobooks': 'аудиокниги и чтецы',
+  'lumen.books.searchBooks': 'книги и авторы',
+  'lumen.books.searchBooksButton': 'Найти книги',
+  'lumen.books.seeAll': 'Смотреть все',
+  'lumen.books.sort': 'Сортировка',
+  'lumen.books.sort.fewestEditions': 'Меньше всего изданий',
+  'lumen.books.sort.leastPopular': 'Наименее популярные',
+  'lumen.books.sort.lowestRated': 'С низкой оценкой',
+  'lumen.books.sort.mostEditions': 'Больше всего изданий',
+  'lumen.books.sort.newest': 'Сначала новые',
+  'lumen.books.sort.oldest': 'Сначала старые',
+  'lumen.books.sort.popular': 'Популярные',
+  'lumen.books.sort.random': 'В случайном порядке',
+  'lumen.books.sort.rating': 'По оценке',
+  'lumen.books.sort.trending': 'Набирают популярность',
+  'lumen.books.sortBy': 'Сортировать по…',
+  'lumen.books.topRated': 'С высокой оценкой',
+  'lumen.books.viewAllSeriesResults': 'Все найденные книжные серии',
+  'lumen.browse.4k': '4K',
+  'lumen.browse.4kUnavailable': 'Обзор контента в 4K недоступен',
+  'lumen.browse.all': 'Все',
+  'lumen.browse.allLanguages': 'Все языки',
+  'lumen.browse.allSoFar': 'На этом пока всё',
+  'lumen.browse.any': 'Любой',
+  'lumen.browse.anyCountry': 'Любая страна',
+  'lumen.browse.anyNetwork': 'Любой телеканал',
+  'lumen.browse.anyRating': 'Любой рейтинг',
+  'lumen.browse.anyStatus': 'Любой статус',
+  'lumen.browse.applyFilters': 'Применить фильтры',
+  'lumen.browse.applyTitle': 'Применить название',
+  'lumen.browse.availability': 'Доступность',
+  'lumen.browse.availabilityQuality': 'Доступное качество',
+  'lumen.browse.availabilitySettings': 'настройки доступности',
+  'lumen.browse.browseBy': 'Просмотр по категориям',
+  'lumen.browse.browseGenres': 'Обзор жанров',
+  'lumen.browse.checkedPopular':
+    'Проверены самые популярные позиции в категории «{media}» ({count}).',
+  'lumen.browse.clearFilters': 'Сбросить фильтры обзора',
+  'lumen.browse.filters': 'Фильтры',
+  'lumen.browse.filtersDone': 'Показать результаты',
+  'lumen.browse.removeFilter': 'Удалить «{name}»',
+  'lumen.browse.notFilter': 'Кроме «{name}»',
+  'lumen.browse.activeFilters': 'Активные фильтры',
+  'lumen.filters.clearAll': 'Сбросить всё',
+  'lumen.search.someSourcesFailed':
+    'Некоторые источники не ответили ({sources}).',
+  'lumen.search.source.books': 'Книги',
+  'lumen.search.source.comics': 'Комиксы',
+  'lumen.search.source.titles': 'Фильмы, сериалы и музыка',
+  'lumen.search.source.some': 'некоторые сервисы',
+  'lumen.detail.moreActions': 'Другие действия',
+  'lumen.detail.more': 'Ещё',
+  'lumen.detail.close': 'Закрыть',
+  'lumen.detail.showMore': 'Показать ещё',
+  'lumen.detail.showLess': 'Свернуть',
+  'lumen.account.jumpTo': 'Перейти к разделу',
+  'lumen.account.importLists': 'Импортировать списки',
+  'lumen.me.importLists': 'Импортировать списки',
+  'lumen.me.importListsHelp':
+    'Списки просмотра IMDb и книжные полки Goodreads и Hardcover',
+  'lumen.music.player.hearth': 'Приложение Hearth',
+  'lumen.music.player.hearthHelp':
+    'Открывает в приложении Hearth на этом телефоне.',
+  'lumen.music.backToDiscover': 'Вернуться в обзор',
+  'lumen.adminSettings.musicAppsTitle': 'Музыкальные приложения',
+  'lumen.adminSettings.musicAppsHelp':
+    'Приложения, которые можно выбрать для воспроизведения музыки. Aurral доступен только при настроенном сервисе Aurral, а Hearth — только на телефонах с Android. Если ни одно приложение не включено, кнопка «Воспроизвести» недоступна, но отрывки песен по-прежнему можно слушать.',
+  'lumen.adminSettings.musicDefaultApp': 'Приложение по умолчанию',
+  'lumen.adminSettings.youPageTitle': 'Страница «Вы»',
+  'lumen.adminSettings.youPageHelp':
+    'Что пользователи без прав администратора видят на странице «Вы». Администраторы всегда видят все настройки, чтобы никто не потерял к ним доступ. Если настройка скрыта, для каждого пользователя сохраняется выбранное им значение, а если он ничего не выбирал — значение по умолчанию.',
+  'lumen.adminSettings.youPageHide': 'Скрыть страницу «Вы»',
+  'lumen.adminSettings.youPageHideHelp':
+    'Скрывает вкладку «Вы» на телефонах. Пункты «Мой профиль» и «Выйти» остаются в меню.',
+  'lumen.adminSettings.youPageShow': 'Показать «{section}»',
+  'lumen.podcasts.followingFilter': 'Отслеживаемое',
+  'lumen.podcasts.filterAll': 'Все',
+  'lumen.podcasts.filterFollowing': 'Отслеживаемое',
+  'lumen.podcasts.filterNotFollowing': 'Не отслеживается',
+  'lumen.podcasts.noneFollowed':
+    'Вы пока не подписаны ни на один из этих подкастов.',
+  'lumen.podcasts.allFollowed': 'Вы уже подписаны на все подкасты здесь.',
+  'lumen.browse.clearNetwork': 'Сбросить фильтр по телеканалу «{name}»',
+  'lumen.browse.clearStudio': 'Сбросить фильтр по студии «{name}»',
+  'lumen.browse.clearSubjectTags': 'Сбросить тематические теги',
+  'lumen.browse.contentRating': 'Возрастной рейтинг',
+  'lumen.browse.countries': 'страны',
+  'lumen.browse.countryOfOrigin': 'Страна производства',
+  'lumen.browse.excludeStatus': 'Исключить статус',
+  'lumen.browse.excludeStudio': 'Исключить студию',
+  'lumen.browse.filterByTitle': 'Фильтр по названию',
+  'lumen.browse.follow': 'Подписаться на «{name}»',
+  'lumen.browse.genreArtwork': 'иллюстрации жанров',
+  'lumen.browse.genres': 'жанры',
+  'lumen.browse.hd': 'HD',
+  'lumen.browse.libraryOrder': 'Порядок в медиатеке',
+  'lumen.browse.loadFailed': 'Не удалось загрузить {what}',
+  'lumen.browse.loadMoreFailure': 'Не удалось загрузить ещё.',
+  'lumen.browse.loadingMore': 'Загружаем ещё…',
+  'lumen.browse.loadingStreamingRegion': 'Загружаем регион стриминга…',
+  'lumen.browse.lookFurther': 'Искать дальше',
+  'lumen.browse.moreFilters': 'Ещё фильтры',
+  'lumen.browse.movieGenreHeading': 'Жанры фильмов',
+  'lumen.browse.movieHeading': 'Фильмы',
+  'lumen.browse.network': 'Телеканал',
+  'lumen.browse.noGenres': 'Жанры не найдены.',
+  'lumen.browse.noneFoundYet': 'Пока ничего не найдено',
+  'lumen.browse.notOnServer': 'Нет на сервере {server}',
+  'lumen.browse.nothingHere': 'Здесь ничего нет',
+  'lumen.browse.onServer': 'Есть на сервере {server}',
+  'lumen.browse.originalLanguage': 'Язык оригинала',
+  'lumen.browse.originalLanguages': 'языки оригинала',
+  'lumen.browse.productionStudios': 'Студии-производители',
+  'lumen.browse.range.apply': 'Применить: {name}',
+  'lumen.browse.range.clear': 'Сбросить: {name}',
+  'lumen.browse.range.dates.high': 'Выпущено не позднее',
+  'lumen.browse.range.dates.label': 'Фильтр по дате выпуска',
+  'lumen.browse.range.dates.low': 'Выпущено не ранее',
+  'lumen.browse.range.dates.name': 'Даты выпуска',
+  'lumen.browse.range.from': 'От',
+  'lumen.browse.range.invalidOrder':
+    'Нижняя граница не должна превышать верхнюю.',
+  'lumen.browse.range.invalidSavedDate':
+    'В сохранённом фильтре указана неверная дата. Введите корректную дату или сбросьте фильтр.',
+  'lumen.browse.range.rating.high': 'Максимальная оценка',
+  'lumen.browse.range.rating.label': 'Фильтр по оценке TMDB',
+  'lumen.browse.range.rating.low': 'Минимальная оценка',
+  'lumen.browse.range.rating.name': 'Оценка',
+  'lumen.browse.range.runtime.high': 'Максимальная длительность (мин)',
+  'lumen.browse.range.runtime.label': 'Фильтр по длительности',
+  'lumen.browse.range.runtime.low': 'Минимальная длительность (мин)',
+  'lumen.browse.range.runtime.name': 'Длительность',
+  'lumen.browse.range.to': 'до',
+  'lumen.browse.range.toPlaceholder': 'До',
+  'lumen.browse.range.votes.high': 'Максимум голосов',
+  'lumen.browse.range.votes.label': 'Фильтр по числу голосов TMDB',
+  'lumen.browse.range.votes.low': 'Минимум голосов',
+  'lumen.browse.range.votes.name': 'Число голосов',
+  'lumen.browse.ratingRange': 'от {low} до {high}',
+  'lumen.browse.searchMovies': 'Поиск фильмов…',
+  'lumen.browse.searchSeries': 'Поиск сериалов…',
+  'lumen.browse.seriesGenreHeading': 'Жанры сериалов',
+  'lumen.browse.seriesHeading': 'Сериалы',
+  'lumen.browse.seriesStatus': 'Статус сериала',
+  'lumen.browse.seriesStatusOption.0': 'Продолжается',
+  'lumen.browse.seriesStatusOption.1': 'Запланирован',
+  'lumen.browse.seriesStatusOption.2': 'В производстве',
+  'lumen.browse.seriesStatusOption.3': 'Завершён',
+  'lumen.browse.seriesStatusOption.4': 'Отменён',
+  'lumen.browse.seriesStatusOption.5': 'Пилотный выпуск',
+  'lumen.browse.showHdResults': 'Показывать результаты в HD',
+  'lumen.browse.sort': 'Сортировка',
+  'lumen.browse.sortOption.earliestReleaseDate': 'Сначала ранние даты выхода',
+  'lumen.browse.sortOption.fewestVotes': 'Сначала с меньшим числом голосов',
+  'lumen.browse.sortOption.highestRevenue': 'Сначала с наибольшими сборами',
+  'lumen.browse.sortOption.latestReleaseDate': 'Сначала поздние даты выхода',
+  'lumen.browse.sortOption.leastPopular': 'Сначала наименее популярные',
+  'lumen.browse.sortOption.lowestRated': 'Сначала с низкой оценкой',
+  'lumen.browse.sortOption.lowestRevenue': 'Сначала с наименьшими сборами',
+  'lumen.browse.sortOption.mostVotes': 'Сначала с большим числом голосов',
+  'lumen.browse.sortOption.newest': 'Сначала новые',
+  'lumen.browse.sortOption.oldest': 'Сначала старые',
+  'lumen.browse.sortOption.popular': 'По популярности',
+  'lumen.browse.sortOption.titleAZ': 'По оригинальному названию (A–Z)',
+  'lumen.browse.sortOption.titleZA': 'По оригинальному названию (Z–A)',
+  'lumen.browse.sortOption.topRated': 'По рейтингу',
+  'lumen.browse.streamingServices': 'Стриминговые сервисы',
+  'lumen.browse.subjectTags': 'Тематические теги',
+  'lumen.browse.subtitle.hoverOneClick':
+    'Наведите курсор на постер, чтобы отправить запрос одним щелчком.',
+  'lumen.browse.subtitle.hoverRequest':
+    'Наведите курсор на постер, чтобы запросить добавление.',
+  'lumen.browse.subtitle.openPoster':
+    'Откройте карточку, нажав на постер, чтобы запросить добавление.',
+  'lumen.browse.subtitle.selectedSeasons':
+    'Выберите нужные сезоны на странице каждого сериала.',
+  'lumen.browse.subtitle.serverAvailability':
+    'Всё, что есть на сервере {server}, отмечено зелёной галочкой.',
+  'lumen.browse.subtitle.tapOneTap':
+    'Нажмите + на постере, чтобы отправить запрос в одно касание.',
+  'lumen.browse.subtitle.tapRequest':
+    'Нажмите + на постере, чтобы запросить добавление.',
+  'lumen.browse.subtitle.wholeSeries':
+    'По умолчанию запрос включает весь сериал. Нужны только отдельные сезоны? Снимите отметки с остальных на странице сериала.',
+  'lumen.browse.title': 'Название',
+  'lumen.browse.tryFilters': 'Попробуйте изменить фильтры.',
+  'lumen.browse.useSavedDefault':
+    'Применить сохранённые настройки по умолчанию',
+  'lumen.bulkBooks.advancedOptions': 'Дополнительные параметры запроса',
+  'lumen.bulkBooks.audiobook': 'Аудиокнига',
+  'lumen.bulkBooks.bookService': 'Книжный сервис',
+  'lumen.bulkBooks.bookServices': 'книжные сервисы',
+  'lumen.bulkBooks.close': 'Закрыть',
+  'lumen.bulkBooks.ebook': 'Электронная книга',
+  'lumen.bulkBooks.format': 'Формат',
+  'lumen.bulkBooks.ineligible': 'В библиотеке, уже запрошено или заблокировано',
+  'lumen.bulkBooks.loadMore': 'Загрузить ещё книги',
+  'lumen.bulkBooks.loadMoreFailure':
+    'Не удалось загрузить дополнительные книги.',
+  'lumen.bulkBooks.loadingServiceOptions':
+    'Загрузка параметров книжных сервисов…',
+  'lumen.bulkBooks.me': 'Я',
+  'lumen.bulkBooks.metadataProfile': 'Профиль метаданных',
+  'lumen.bulkBooks.optionsLoadFailed':
+    'Не удалось загрузить параметры запроса книг.',
+  'lumen.bulkBooks.qualityProfile': 'Профиль качества',
+  'lumen.bulkBooks.requestAs': 'Запросить от имени',
+  'lumen.bulkBooks.requestTags': 'Теги запроса',
+  'lumen.bulkBooks.resultSummary':
+    'Запрошено: {created}, пропущено: {skipped}, не удалось запросить: {failed}.',
+  'lumen.bulkBooks.rootFolder': 'Корневая папка',
+  'lumen.bulkBooks.selectedCount': 'Выбрано: {selected} из {limit}',
+  'lumen.bulkBooks.serviceOptions': 'параметры книжных сервисов',
+  'lumen.bulkBooks.submit': 'Запросить выбранные книги',
+  'lumen.bulkBooks.submitFailure': 'Не удалось отправить массовый запрос.',
+  'lumen.bulkBooks.title': 'Запросить книги',
+  'lumen.bulkBooks.useDefault': 'Использовать значение по умолчанию',
+  'lumen.calendar.allMonitored': 'Все отслеживаемые релизы',
+  'lumen.calendar.allSources': 'все источники релизов',
+  'lumen.calendar.audiobook': 'Аудиокнига',
+  'lumen.calendar.available': 'Доступно',
+  'lumen.calendar.category.game': 'Игра для ПК',
+  'lumen.calendar.category.modern': 'Эмуляция современных игр',
+  'lumen.calendar.category.retro': 'Эмуляция ретроигр',
+  'lumen.calendar.changedFrom':
+    'Дата перенесена с {previous} на {date}. Дата изменения: {changed}.',
+  'lumen.calendar.changedTo': 'на {date} (дата изменения: {changed})',
+  'lumen.calendar.dateType.albumRelease': 'Выход альбома',
+  'lumen.calendar.dateType.bookRelease': 'Выход книги',
+  'lumen.calendar.dateType.digitalRelease': 'Цифровой релиз',
+  'lumen.calendar.dateType.episodeRelease': 'Выход серии',
+  'lumen.calendar.dateType.gameRelease': 'Выход игры',
+  'lumen.calendar.dateType.issueRelease': 'Выход номера',
+  'lumen.calendar.dateType.physicalRelease': 'Выход на физических носителях',
+  'lumen.calendar.dateType.theatricalRelease': 'Выход в кинотеатрах',
+  'lumen.calendar.description':
+    'Предстоящие релизы фильмов, сериалов, музыки, книг, комиксов, журналов, игр для ПК и эмуляторов по данным ваших сервисов загрузки.',
+  'lumen.calendar.episode': 'Сезон {season}, серия {episode}',
+  'lumen.calendar.filters': 'Фильтры календаря',
+  'lumen.calendar.includeUnmonitored': 'Показывать и неотслеживаемые релизы',
+  'lumen.calendar.invalidResponse':
+    'Некорректный ответ при загрузке календаря релизов.',
+  'lumen.calendar.loading': 'Загрузка релизов…',
+  'lumen.calendar.media.albums': 'Музыкальные альбомы',
+  'lumen.calendar.media.allMedia': 'Все медиа',
+  'lumen.calendar.media.books': 'Книги',
+  'lumen.calendar.media.comics': 'Комиксы',
+  'lumen.calendar.media.games': 'Игры и эмуляция',
+  'lumen.calendar.media.magazines': 'Журналы',
+  'lumen.calendar.media.movies': 'Фильмы',
+  'lumen.calendar.media.series': 'Сериалы',
+  'lumen.calendar.mediaType': 'Тип медиа',
+  'lumen.calendar.month': 'Месяц',
+  'lumen.calendar.myRequests': 'Мои запросы',
+  'lumen.calendar.nextMonth': 'Следующий месяц',
+  'lumen.calendar.noMatches': 'За выбранный месяц нет релизов в этой подборке.',
+  'lumen.calendar.noReturned':
+    'Ни один из ответивших источников не вернул релизы.',
+  'lumen.calendar.partialSources':
+    'Не удалось связаться с некоторыми источниками. Их релизы могут не отображаться.',
+  'lumen.calendar.partialTitle':
+    'Не удалось связаться с некоторыми источниками данных о релизах.',
+  'lumen.calendar.partialBody':
+    'Релизы из этих источников могут не отображаться.',
+  'lumen.calendar.previousMonth': 'Предыдущий месяц',
+  'lumen.calendar.releases': 'релизы',
+  'lumen.calendar.requestedFor': 'Запрошено для {platform}',
+  'lumen.calendar.retryFailed':
+    'Повторная попытка не удалась: {error} Показаны предыдущие результаты.',
+  'lumen.calendar.scope': 'Область',
+  'lumen.calendar.showMore': 'Показать ещё релизы',
+  'lumen.calendar.title': 'Календарь релизов',
+  'lumen.calendar.truncated':
+    'Достигнут предел числа результатов. Выберите тип медиа, чтобы увидеть больше релизов.',
+  'lumen.calendar.upcoming': 'Предстоящие',
+  'lumen.cards.titleView': 'Отображение названий',
+  'lumen.cards.titleViewAction': '{view}: {action}',
+  'lumen.cards.titleViewAlways': 'Всегда показывать названия на постерах',
+  'lumen.cards.titleViewOnHover':
+    'Показывать названия на постерах при наведении или получении фокуса',
+  'lumen.cards.outOn': 'Выход: {date}',
+  'lumen.cards.requestEarly': 'Запросить заранее',
+  'lumen.cards.ebook': 'электронная книга',
+  'lumen.cards.audiobook': 'аудиокнига',
+  'lumen.cards.requestFormat': 'Запросить в формате «{format}»',
+  'lumen.cards.requestAnyway': 'Всё равно запросить',
+  'lumen.cards.bookRequested': 'Запрошено: {title} · {format}',
+  'lumen.cards.requestBookAnywayLabel':
+    'Всё равно запросить «{title}»: неизвестно, есть ли книга в библиотеке',
+  'lumen.cards.requestBookFormatLabel': 'Запросить «{title}» ({format})',
+  'lumen.cards.listen': 'Слушать',
+  'lumen.cards.read': 'Читать',
+  'lumen.cards.chooseNarrator': 'Выбрать чтеца',
+  'lumen.requestSummary.season': 'Сезон {numbers}',
+  'lumen.requestSummary.seasons': 'Сезоны {numbers}',
+  'lumen.requestSummary.title4k': '{title} в 4K',
+  'lumen.requestSummary.requestedSeasons': 'Запрошено: {title} · {seasons}',
+  'lumen.requestSummary.submitted': 'Запрос на добавление «{title}» отправлен',
+  'lumen.requestSummary.approvalRequested':
+    'Запрошено одобрение на добавление «{title}»',
+  'lumen.requestSummary.movieRequested': 'Запрошено: {title}',
+  'lumen.requestSummary.movieRequested4k': 'Запрошено: {title} в 4K',
+  'lumen.requestSummary.episodesRequested':
+    'Запрошены эпизоды сериала «{title}»',
+  'lumen.category.adminHelp':
+    'Администратор может включить эту категорию в SeerrNG: Настройки › Общие › Категории медиа.',
+  'lumen.category.backDiscover': 'Назад к обзору',
+  'lumen.category.disabledForAccount':
+    'Эта категория отключена для вашей учётной записи.',
+  'lumen.clientTokens.access': 'Доступ',
+  'lumen.clientTokens.copied': 'Токен скопирован.',
+  'lumen.clientTokens.copyFailure': 'Скопируйте токен из поля вручную.',
+  'lumen.clientTokens.copyToken': 'Скопировать токен',
+  'lumen.clientTokens.createFailure':
+    'Не удалось подтвердить создание токена. Проверьте список токенов, прежде чем повторить попытку.',
+  'lumen.clientTokens.createToken': 'Создать токен',
+  'lumen.clientTokens.day': '{count} день',
+  'lumen.clientTokens.days': 'Дней: {count}',
+  'lumen.clientTokens.description':
+    'Подключите клиент с правами вашей учётной записи на обзор или отправку запросов. Можно иметь до десяти токенов с неистёкшим сроком действия. При смене пароля они перестанут действовать.',
+  'lumen.clientTokens.discover': 'Обзор',
+  'lumen.clientTokens.discoverAndRequest': 'Обзор и запросы',
+  'lumen.clientTokens.discoverOnly': 'Только обзор',
+  'lumen.clientTokens.dismissToken': 'Закрыть окно токена',
+  'lumen.clientTokens.empty': 'Токенов клиента пока нет.',
+  'lumen.clientTokens.expired': 'Срок истёк',
+  'lumen.clientTokens.expires': 'Действует до',
+  'lumen.clientTokens.expiresAfter': 'Срок действия',
+  'lumen.clientTokens.keepToken': 'Оставить токен',
+  'lumen.clientTokens.limitReached':
+    'Отзовите один из существующих токенов, прежде чем создавать новый.',
+  'lumen.clientTokens.loadFailureTitle': 'Не удалось загрузить токены клиента',
+  'lumen.clientTokens.loadForbidden': 'У вас нет прав на это действие.',
+  'lumen.clientTokens.loadNetworkFailure':
+    'Не удалось связаться с сервером. Проверьте подключение и попробуйте ещё раз.',
+  'lumen.clientTokens.loadOffline':
+    'Вы не в сети. Проверьте подключение и попробуйте ещё раз.',
+  'lumen.clientTokens.loadRateLimited':
+    'Слишком много запросов. Подождите минуту и попробуйте ещё раз.',
+  'lumen.clientTokens.loadServerFailure':
+    'На сервере произошла ошибка. Попробуйте чуть позже.',
+  'lumen.clientTokens.loadSessionExpired': 'Сеанс завершён. Войдите снова.',
+  'lumen.clientTokens.loadTimeout':
+    'Сервер не ответил вовремя. Попробуйте ещё раз.',
+  'lumen.clientTokens.loadUnknownFailure': 'Не удалось загрузить',
+  'lumen.clientTokens.loading': 'Загрузка токенов клиента…',
+  'lumen.clientTokens.newToken': 'Новый токен',
+  'lumen.clientTokens.newTokenLabel': 'Новый токен клиента',
+  'lumen.clientTokens.request': 'Запросы',
+  'lumen.clientTokens.requestOnly': 'Только запросы',
+  'lumen.clientTokens.retry': 'Повторить',
+  'lumen.clientTokens.revoke': 'Отозвать',
+  'lumen.clientTokens.revokeBody': '«{name}» сразу потеряет доступ.',
+  'lumen.clientTokens.revokeFailure':
+    'Не удалось подтвердить отзыв токена. Обновите список, прежде чем повторить попытку.',
+  'lumen.clientTokens.revokeNamed': 'Отозвать токен «{name}»',
+  'lumen.clientTokens.revokeTitle': 'Отозвать этот токен?',
+  'lumen.clientTokens.revokeToken': 'Отозвать токен',
+  'lumen.clientTokens.revoked': 'Токен отозван.',
+  'lumen.clientTokens.secretShownOnce':
+    'Скопируйте токен сейчас. SeerrNG показывает его только один раз.',
+  'lumen.clientTokens.title': 'Клиентские токены',
+  'lumen.clientTokens.tokenName': 'Название токена',
+  'lumen.clientTokens.yourTokens': 'Ваши токены',
+  'lumen.collectors.description':
+    'Релизы, которыми делятся коллекционеры, на которых вы подписаны. Для каждого указано, почему он здесь появился.',
+  'lumen.collectors.empty':
+    'Коллекционеры, на которых вы подписаны, пока ничем не поделились.',
+  'lumen.collectors.followArtist': 'Подписаться на релизы',
+  'lumen.collectors.followFailed': 'Не удалось подписаться на исполнителя.',
+  'lumen.collectors.followNotConfirmed': 'Подписка не подтверждена.',
+  'lumen.collectors.followedNotice': 'Вы подписались на исполнителя.',
+  'lumen.collectors.following': 'Отслеживаемое',
+  'lumen.collectors.followingProgress': 'Подписываемся…',
+  'lumen.collectors.noAlbum': 'Не найден соответствующий альбом в каталоге',
+  'lumen.collectors.openAlbum': 'Открыть альбом',
+  'lumen.collectors.openSettings': 'Открыть настройки Soulseek',
+  'lumen.collectors.sharedMany': 'Поделились доверенные коллекционеры: {count}',
+  'lumen.collectors.sharedOne': 'Поделился доверенный коллекционер ({count})',
+  'lumen.collectors.title': 'Подборка коллекционеров',
+  'lumen.collectors.unavailable':
+    'Для подборки коллекционеров нужен slskdN с включённой социальной федерацией. Администратор может подключить его в разделе «Настройки → Сервисы».',
+  'lumen.collectors.what': 'подборка коллекционеров',
+  'lumen.common.request': 'Запросить',
+  'lumen.common.requestFailed': 'Не удалось отправить запрос.',
+  'lumen.common.requestSubmitted': 'Запрос отправлен.',
+  'lumen.common.retry': 'Повторить',
+  'lumen.detail.advancedOptions': 'Дополнительные параметры запроса',
+  'lumen.detail.confirmPinFailure':
+    'Не удалось подтвердить сохранённую настройку «{preference}».',
+  'lumen.detail.creditPreference': 'участники',
+  'lumen.detail.crew': 'Съёмочная группа',
+  'lumen.detail.default': 'по умолчанию',
+  'lumen.detail.folder': 'Папка',
+  'lumen.detail.ignoreQuota': 'Не учитывать лимит запросов',
+  'lumen.detail.keepOpen': 'Не сворачивать «{label}»',
+  'lumen.detail.loadMovie': 'Не удалось загрузить фильм',
+  'lumen.detail.loadSeries': 'Не удалось загрузить сериал',
+  'lumen.detail.movieDetails': 'Сведения о фильме',
+  'lumen.detail.movieDetailsPreference': 'сведения о фильме',
+  'lumen.movie.collection': 'Коллекция',
+  'lumen.movie.collectionSize': 'Фильмов в коллекции: {count}',
+  'lumen.movie.collectionLoading': 'Загрузка сведений о коллекции…',
+  'lumen.movie.collectionLoadFailed':
+    'Не удалось загрузить сведения о коллекции.',
+  'lumen.detail.tvDetails': 'Сведения о сериале',
+  'lumen.detail.tvDetailsPreference': 'сведения о сериале',
+  'lumen.detail.bookDetails': 'Сведения о книге',
+  'lumen.detail.bookDetailsPreference': 'сведения о книге',
+  'lumen.detail.albumDetails': 'Сведения об альбоме',
+  'lumen.detail.albumDetailsPreference': 'сведения об альбоме',
+  'lumen.detail.artistListPreference': 'список исполнителей',
+  'lumen.detail.collectionPreference': 'коллекция',
+  'lumen.bookDetail.collectionTitle': 'Коллекция',
+  'lumen.bookDetail.collectionSize': 'Книг в коллекции: {count}',
+  'lumen.bookDetail.loadingCollection': 'Загрузка коллекции…',
+  'lumen.detail.languageProfile': 'Языковой профиль',
+  'lumen.detail.loadingServers': 'Загрузка серверов…',
+  'lumen.detail.me': 'Я',
+  'lumen.detail.metadataLanguage': 'Язык метаданных',
+  'lumen.detail.noCredits': 'Нет сведений об участниках.',
+  'lumen.detail.noServer':
+    'Нет серверов {service} для выбора. SeerrNG использует настройки по умолчанию.',
+  'lumen.detail.noSubjectTags': 'Нет тематических тегов.',
+  'lumen.detail.overview': 'Описание',
+  'lumen.detail.overviewUnavailable': 'Описание недоступно',
+  'lumen.detail.overviewPreference': 'описание',
+  'lumen.detail.openFullCast': 'Все актёры',
+  'lumen.detail.openFullCrew': 'Вся съёмочная группа',
+  'lumen.detail.quality': 'Качество',
+  'lumen.detail.requestAs': 'От чьего имени запрос',
+  'lumen.detail.requestTags': 'Теги запроса',
+  'lumen.detail.savePinFailure':
+    'Не удалось сохранить настройку «{preference}». Попробуйте ещё раз.',
+  'lumen.detail.seasonOrder': 'Порядок сезонов',
+  'lumen.detail.server': 'Сервер',
+  'lumen.detail.showAllCredits': 'Показать всех участников ({count})',
+  'lumen.detail.showFewerCredits': 'Свернуть список участников',
+  'lumen.detail.showSubjectTags': 'Показать тематические теги',
+  'lumen.detail.sonarrDefault': 'По умолчанию в Sonarr',
+  'lumen.detail.starring': 'В главных ролях',
+  'lumen.detail.subjectTagPreference': 'тематический тег',
+  'lumen.detail.subjectTags': 'Тематические теги',
+  'lumen.detail.trailer': 'Трейлер',
+  'lumen.discover.added': 'Дата добавления: {date}',
+  'lumen.discover.browseByGenre': 'По жанрам',
+  'lumen.discover.discoverTitles': 'Обзор каталога',
+  'lumen.discover.newOn': 'Новинки на {server}',
+  'lumen.discover.noPopularTitles': 'Нет популярных материалов',
+  'lumen.discover.popularBooks': 'Популярные книги',
+  'lumen.discover.searchVideo': 'Фильмы и сериалы…',
+  'lumen.discover.shelfLoadFailed': 'Не удалось загрузить подборку',
+  'lumen.discover.trending': 'В тренде',
+  'lumen.discover.trendingThisWeek': 'В тренде на этой неделе',
+  'lumen.discoveryAccounts.accountsWhat': 'аккаунты сервисов отслеживания',
+  'lumen.discoveryAccounts.allowWrites': 'Разрешить запись данных в {provider}',
+  'lumen.discoveryAccounts.anilistIncomplete':
+    'Авторизация в AniList не завершена.',
+  'lumen.discoveryAccounts.applicationUrl':
+    'Чтобы подключить Trakt, откройте Lumen по адресу, указанному в настройках приложения SeerrNG.',
+  'lumen.discoveryAccounts.askAdministrator':
+    'Попросите администратора SeerrNG настроить интеграцию.',
+  'lumen.discoveryAccounts.authorizationCode': 'Код авторизации {provider}',
+  'lumen.discoveryAccounts.authorizeProvider': 'Авторизоваться в {provider}',
+  'lumen.discoveryAccounts.cancel': 'Отмена',
+  'lumen.discoveryAccounts.cancelConnection':
+    'Отменить подключение к {provider}',
+  'lumen.discoveryAccounts.completeConnection':
+    'Завершить подключение к {provider}',
+  'lumen.discoveryAccounts.configurationWhat': 'настройки сервиса отслеживания',
+  'lumen.discoveryAccounts.connect': 'Подключить {provider}',
+  'lumen.discoveryAccounts.connectFailure': 'Не удалось подключить {provider}.',
+  'lumen.discoveryAccounts.disconnectBody':
+    'SeerrNG больше не будет использовать этот аккаунт.',
+  'lumen.discoveryAccounts.disconnectConfirm': 'Отключить',
+  'lumen.discoveryAccounts.disconnectProvider': 'Отключить {provider}',
+  'lumen.discoveryAccounts.disconnectTitle': 'Отключить {provider}?',
+  'lumen.discoveryAccounts.empty':
+    'Нет подключённых аккаунтов сервисов отслеживания.',
+  'lumen.discoveryAccounts.errorNetwork':
+    'Не удалось связаться с сервером. Проверьте подключение и попробуйте ещё раз.',
+  'lumen.discoveryAccounts.errorOffline':
+    'Вы не в сети. Проверьте подключение и попробуйте ещё раз.',
+  'lumen.discoveryAccounts.errorPermission': 'У вас нет прав на это действие.',
+  'lumen.discoveryAccounts.errorRateLimit':
+    'Слишком много запросов. Подождите минуту и попробуйте ещё раз.',
+  'lumen.discoveryAccounts.errorServer':
+    'На сервере произошла ошибка. Попробуйте ещё раз чуть позже.',
+  'lumen.discoveryAccounts.errorSession': 'Ваш сеанс завершён. Войдите снова.',
+  'lumen.discoveryAccounts.errorTimeout':
+    'Сервер не ответил вовремя. Попробуйте ещё раз.',
+  'lumen.discoveryAccounts.heading': 'Аккаунты сервисов отслеживания',
+  'lumen.discoveryAccounts.invalidAniListLink':
+    'Недействительная ссылка для авторизации в AniList.',
+  'lumen.discoveryAccounts.invalidResponse':
+    'Некорректный ответ при получении данных аккаунта сервиса отслеживания.',
+  'lumen.discoveryAccounts.invalidSimklCode':
+    'Недействительный код устройства Simkl.',
+  'lumen.discoveryAccounts.invalidTraktLink':
+    'Недействительная ссылка для авторизации в Trakt.',
+  'lumen.discoveryAccounts.keepConnected': 'Не отключать',
+  'lumen.discoveryAccounts.loading':
+    'Загрузка аккаунтов сервисов отслеживания…',
+  'lumen.discoveryAccounts.openDiscoverySettings': 'Открыть настройки обзора',
+  'lumen.discoveryAccounts.providerUpdateFailure':
+    'Не удалось обновить аккаунт для отслеживания.',
+  'lumen.discoveryAccounts.reconnect': 'Подключить {provider} заново',
+  'lumen.discoveryAccounts.setupRequiredPlural':
+    'Перед подключением нужно настроить {providers}.',
+  'lumen.discoveryAccounts.setupRequiredSingular':
+    'Перед подключением нужно настроить {providers}.',
+  'lumen.discoveryAccounts.simklExpired':
+    'Срок авторизации в Simkl истёк. Начните заново, чтобы получить новый код.',
+  'lumen.discoveryAccounts.simklInstruction':
+    'Введите {code} на сайте Simkl. Код действителен до {time}.',
+  'lumen.discoveryAccounts.startFailure':
+    'Не удалось запустить авторизацию в {provider}.',
+  'lumen.discoveryAccounts.traktDenied': 'В авторизации в Trakt отказано.',
+  'lumen.discoveryAccounts.traktExpired':
+    'Срок авторизации в Trakt истёк. Начните заново.',
+  'lumen.discoveryAccounts.traktIncomplete':
+    'Авторизация в Trakt не завершена.',
+  'lumen.discoveryRegions.any.language': 'Любой язык',
+  'lumen.discoveryRegions.any.region': 'Любой регион',
+  'lumen.discoveryRegions.confirmFailure':
+    'Не удалось подтвердить сохранённые настройки обзора.',
+  'lumen.discoveryRegions.field.blocklistLanguage':
+    'Язык для списка блокировки',
+  'lumen.discoveryRegions.field.blocklistRegion':
+    'Регион для списка блокировки',
+  'lumen.discoveryRegions.field.discoverRegion': 'Регион обзора',
+  'lumen.discoveryRegions.field.originalLanguage': 'Язык оригинала',
+  'lumen.discoveryRegions.field.streamingRegion': 'Регион стриминга',
+  'lumen.discoveryRegions.languages': 'языки',
+  'lumen.discoveryRegions.loading': 'Загрузка региональных настроек обзора…',
+  'lumen.discoveryRegions.regions': 'Регионы',
+  'lumen.discoveryRegions.save': 'Сохранить региональные настройки обзора',
+  'lumen.discoveryRegions.saveFailure':
+    'Не удалось сохранить региональные настройки обзора.',
+  'lumen.discoveryRegions.saved': 'Региональные настройки обзора сохранены.',
+  'lumen.discoveryRegions.settings': 'региональные настройки обзора',
+  'lumen.discoveryRegions.title': 'Регионы и языки обзора',
+  'lumen.discoveryRegions.visibility.hideAvailable':
+    'Скрывать доступные материалы',
+  'lumen.discoveryRegions.visibility.hideBlocklisted':
+    'Скрывать материалы из списка блокировки от тех, кто им управляет',
+  'lumen.discoveryRegions.visibility.hideRequested':
+    'Скрывать запрошенные материалы',
+  'lumen.discoveryRegions.visibility.includeAdult':
+    'Показывать материалы для взрослых в поиске и обзоре TMDB',
+  'lumen.downloads.actionFailed':
+    'Не удалось подтвердить действие: {message} Проверьте текущее предупреждение, прежде чем повторить попытку.',
+  'lumen.downloads.page': 'Страница {page}',
+  'lumen.downloads.previewFailed':
+    'Не удалось открыть предпросмотр этих файлов.',
+  'lumen.downloads.previewLoading': 'Загрузка предпросмотра файлов…',
+  'lumen.downloads.searchFailed':
+    'Не удалось выполнить поиск по библиотеке этого сервиса.',
+  'lumen.error.loadFailed': 'Не удалось загрузить этот контент.',
+  'lumen.error.loadWhat': 'Не удалось загрузить {what}',
+  'lumen.error.what.gameContent': 'издания игр и дополнения',
+  'lumen.error.what.movieProviders': 'список сервисов для просмотра фильмов',
+  'lumen.error.what.seriesProviders': 'список сервисов для просмотра сериалов',
+  'lumen.error.what.thisPage': 'эту страницу',
+  'lumen.error.what.platformMatches': 'совпадения по платформам',
+  'lumen.error.what.sportarrIntegration': 'интеграцию со Sportarr',
+  'lumen.error.what.setupSettings': 'параметры настройки',
+  'lumen.error.what.setup': 'настройку',
+  'lumen.error.what.accessRequests': 'запросы на доступ к ТВ',
+  'lumen.error.noPermission': 'У вас нет прав на это действие.',
+  'lumen.error.offline':
+    'Нет подключения к сети. Проверьте соединение и попробуйте снова.',
+  'lumen.error.rateLimited':
+    'Слишком много запросов. Подождите минуту и попробуйте снова.',
+  'lumen.error.requestFailed': 'Не удалось выполнить запрос. Попробуйте снова.',
+  'lumen.error.serverProblem':
+    'На сервере произошла ошибка. Попробуйте ещё раз чуть позже.',
+  'lumen.error.serverUnreachable':
+    'Не удалось связаться с сервером. Проверьте подключение и попробуйте снова.',
+  'lumen.error.sessionEnded': 'Ваш сеанс завершён. Войдите снова.',
+  'lumen.error.timeout': 'Сервер не ответил вовремя. Попробуйте снова.',
+  'lumen.pageBoundary.body':
+    'Остальные страницы Lumen работают. Попробуйте снова или откройте другую страницу.',
+  'lumen.pageBoundary.reload': 'Перезагрузить',
+  'lumen.pageBoundary.title': 'На этой странице что-то пошло не так',
+  'lumen.followButton.follow': 'Отслеживать',
+  'lumen.followButton.followFutureVolumes': 'Отслеживать новые тома',
+  'lumen.followButton.followNarrator': 'Отслеживать: {name}',
+  'lumen.followButton.followStoryExpansions': 'Отслеживать сюжетные дополнения',
+  'lumen.followButton.following': 'Отслеживаемое',
+  'lumen.followButton.confirmFailure':
+    'Не удалось подтвердить изменение статуса отслеживания. Перезагрузите страницу и попробуйте снова.',
+  'lumen.followButton.statusRefreshed':
+    'Статус отслеживания обновлён. Проверьте, какое действие теперь доступно.',
+  'lumen.followButton.retryStatus': 'Проверить статус ещё раз',
+  'lumen.followButton.updateFailed': 'Не удалось обновить статус отслеживания',
+  'lumen.following.accessRequired':
+    'Чтобы пользоваться разделом «Отслеживаемое», нужно право отправлять запросы.',
+  'lumen.following.description':
+    'Новости о людях, студиях, телеканалах, жанрах, чтецах, сериях, играх, исполнителях и проектах, которые вы отслеживаете. В каждой записи указано, почему она появилась.',
+  'lumen.following.from': 'Источник: {subject}',
+  'lumen.following.howBody':
+    'Нажмите «Отслеживать» на странице человека, студии, телеканала, жанра, чтеца, серии, игры, исполнителя или проекта патча. При первой проверке может появиться до трёх уже анонсированных предстоящих релизов каждого типа медиа. При следующих проверках добавляются новые позиции: недавно вышедшие и предстоящие релизы. SeerrNG проверяет обновления примерно каждые 30 минут. Указанная дата выхода не означает, что релиз будет доступен в медиатеке. Запросы от вашего имени отправляются только при включённой опции «Запрашивать автоматически», которая доступна только для книг.',
+  'lumen.following.howHeading': 'Как работает отслеживание',
+  'lumen.following.loadingSubscriptions': 'Загрузка подписок…',
+  'lumen.following.loadingUpdates': 'Загрузка обновлений…',
+  'lumen.following.markAllSeen': 'Отметить всё как просмотренное ({count})',
+  'lumen.following.markSeen': 'Отметить как просмотренное: {title}',
+  'lumen.following.markSeenButton': 'Отметить как просмотренное',
+  'lumen.following.nextPage': 'Следующая страница',
+  'lumen.following.noSubscriptions': 'Вы пока ничего не отслеживаете.',
+  'lumen.following.noUpdates': 'На этой странице нет обновлений.',
+  'lumen.following.empty': 'Пока нет обновлений по вашим подпискам.',
+  'lumen.following.notifyMe': 'Уведомить меня',
+  'lumen.following.previousPage': 'Предыдущая страница',
+  'lumen.following.reason.collectorsAreSharing':
+    'Коллекционеры, за которыми вы следите, делятся «{title}».',
+  'lumen.following.reason.fullCastProduction':
+    'У «{title}» есть версия с полным актёрским составом.',
+  'lumen.following.reason.newArtistRelease': '{artist}: вышел релиз «{title}».',
+  'lumen.following.reason.newBookByAuthor':
+    'У автора {author} новое произведение: «{title}».',
+  'lumen.following.reason.newBookByNarrator':
+    'Новая аудиокнига «{title}» в озвучке {narrator}.',
+  'lumen.following.reason.newExpansion':
+    'Новый контент для игры «{game}»: «{title}».',
+  'lumen.following.reason.newFranchiseRelation':
+    'Новая связь во франшизе «{franchise}»: {relation}.',
+  'lumen.following.reason.newNarrationAvailable':
+    'У «{title}» есть другая озвучка: {narrators}.',
+  'lumen.following.reason.newPatchVersion':
+    'Для игры «{game}» доступен проект {project} версии {version}.',
+  'lumen.following.reason.newVideoTitle':
+    'Новый фильм или сериал, связанный с «{subject}»: «{title}» ({date}).',
+  'lumen.following.reason.newVolumeReleased':
+    'Вышел новый том серии «{series}» на языке {language}: «{title}».',
+  'lumen.following.reason.nextVolumeAnnounced':
+    'Анонсирован следующий том серии «{series}» на языке {language}: «{title}».',
+  'lumen.following.reason.savedDiscoveryMatch':
+    'Новое совпадение для «{discovery}»: {attributes}.',
+  'lumen.following.reason.upcomingVideoTitle':
+    'Скоро выйдет фильм или сериал, связанный с «{subject}»: «{title}» ({date}).',
+  'lumen.following.reason.videoReleaseDateReached':
+    'Указанная дата выхода «{title}» ({date}) уже прошла. Связано с «{subject}».',
+  'lumen.following.requestAutomatically': 'Запрашивать автоматически',
+  'lumen.following.saveFailure': 'Не удалось сохранить изменение',
+  'lumen.following.stopFollowing': 'Перестать отслеживать',
+  'lumen.following.stopFollowingSubject': 'Перестать отслеживать: {subject}',
+  'lumen.following.updates': 'Новое для вас',
+  'lumen.following.whatYouFollow': 'Что вы отслеживаете',
+  'lumen.franchise.addError': 'Не удалось добавить связь',
+  'lumen.franchise.addRelationship': 'Добавить связь',
+  'lumen.franchise.backToSeries': 'Назад к серии',
+  'lumen.franchise.cancel': 'Отмена',
+  'lumen.franchise.catalogueId': 'ID в каталоге',
+  'lumen.franchise.confidence': 'уверенность',
+  'lumen.franchise.confidence.high': 'высокая уверенность',
+  'lumen.franchise.confidence.low': 'низкая уверенность',
+  'lumen.franchise.confidence.moderate': 'средняя уверенность',
+  'lumen.franchise.confirm': 'Подтвердить',
+  'lumen.franchise.evidence': 'Обоснование',
+  'lumen.franchise.forTitle': 'Франшиза: «{title}»',
+  'lumen.franchise.format.audiobook': 'Аудиокнига',
+  'lumen.franchise.format.ebook': 'Электронная книга',
+  'lumen.franchise.group.adaptation': 'Адаптации',
+  'lumen.franchise.group.prequel': 'Приквелы',
+  'lumen.franchise.group.related': 'Связанные произведения',
+  'lumen.franchise.group.sequel': 'Сиквелы',
+  'lumen.franchise.group.sideStory': 'Побочные истории',
+  'lumen.franchise.group.soundtracks': 'Саундтреки',
+  'lumen.franchise.group.source': 'Первоисточник',
+  'lumen.franchise.hide': 'Скрыть',
+  'lumen.franchise.invalid': 'Недопустимое название франшизы.',
+  'lumen.franchise.loading': 'Загрузка франшизы…',
+  'lumen.franchise.mediaType': 'Тип медиа',
+  'lumen.franchise.noAniListMatch':
+    'В AniList нет совпадений. Возможно, есть связи, добавленные вручную.',
+  'lumen.franchise.noRelationships': 'Связи внутри франшизы не найдены.',
+  'lumen.franchise.relatedTitle': 'Связанное произведение',
+  'lumen.franchise.relation.adaptation': 'Адаптация',
+  'lumen.franchise.relation.prequel': 'Приквел',
+  'lumen.franchise.relation.sameFranchise': 'Та же франшиза',
+  'lumen.franchise.relation.sequel': 'Сиквел',
+  'lumen.franchise.relation.sideStory': 'Побочная история',
+  'lumen.franchise.relation.soundtrack': 'Саундтрек',
+  'lumen.franchise.relation.sourceMaterial': 'Первоисточник',
+  'lumen.franchise.relationship': 'Связь',
+  'lumen.franchise.saveRelationship': 'Сохранить связь',
+  'lumen.franchise.target.album': 'Альбом',
+  'lumen.franchise.target.anime': 'Аниме',
+  'lumen.franchise.target.book': 'Книга',
+  'lumen.franchise.target.game': 'Игра',
+  'lumen.franchise.target.manga': 'Манга',
+  'lumen.franchise.target.movie': 'Фильм',
+  'lumen.franchise.target.novel': 'Роман',
+  'lumen.franchise.target.series': 'Сериал',
+  'lumen.franchise.title': 'Франшиза',
+  'lumen.franchise.updateError': 'Не удалось обновить связь',
+  'lumen.franchise.validationError':
+    'Выберите тип связи и введите название связанного произведения и его ID в каталоге.',
+  'lumen.franchise.verified': 'Подтверждено',
+  'lumen.franchise.what': 'франшиза',
+  'lumen.gameFinder.browseGames': 'Каталог игр',
+  'lumen.gameFinder.commaSeparated': 'Через запятую',
+  'lumen.gameFinder.deleteCancel': 'Не удалять',
+  'lumen.gameFinder.deleteConfirm': 'Удалить поиск',
+  'lumen.gameFinder.deleteFailure': 'Не удалось удалить поиск.',
+  'lumen.gameFinder.deleteNamedSearch': 'Удалить «{name}»',
+  'lumen.gameFinder.deleteTitle': 'Удалить сохранённый поиск?',
+  'lumen.gameFinder.facet.excludeThemes': 'Исключить темы',
+  'lumen.gameFinder.facet.gameModes': 'Режимы игры',
+  'lumen.gameFinder.facet.genres': 'Жанры',
+  'lumen.gameFinder.facet.languages': 'Языки',
+  'lumen.gameFinder.facet.perspectives': 'Вид камеры',
+  'lumen.gameFinder.facet.themes': 'Темы',
+  'lumen.gameFinder.filter.maxHoursToBeat': 'Макс. время прохождения (ч)',
+  'lumen.gameFinder.filter.minYear': 'Год выпуска от',
+  'lumen.gameFinder.invalidResponse':
+    'Получен некорректный ответ на поиск игр.',
+  'lumen.gameFinder.invalidSaved':
+    'Получен некорректный ответ при загрузке сохранённых поисков.',
+  'lumen.gameFinder.keywords': 'Ключевые слова',
+  'lumen.gameFinder.loadMore': 'Загрузить ещё',
+  'lumen.gameFinder.loadingSaved': 'Загрузка сохранённых поисков…',
+  'lumen.gameFinder.matches': 'Результаты',
+  'lumen.gameFinder.matchingGames': 'игр по фильтрам',
+  'lumen.gameFinder.moreGames': 'игр дополнительно',
+  'lumen.gameFinder.noMatches': 'Нет игр, подходящих под эти фильтры.',
+  'lumen.gameFinder.noSaved': 'Сохранённых поисков пока нет.',
+  'lumen.gameFinder.notify': 'Уведомлять о новых результатах',
+  'lumen.gameFinder.questarrUnavailable':
+    'Не удалось подключиться к QuestarrNG для поиска игр.',
+  'lumen.gameFinder.runSearch': 'Запустить поиск «{name}»',
+  'lumen.gameFinder.saveFailure': 'Не удалось сохранить поиск.',
+  'lumen.gameFinder.saveSearch': 'Сохранить поиск',
+  'lumen.gameFinder.saved': 'Поиск сохранён.',
+  'lumen.gameFinder.savedSearches': 'Сохранённые поиски',
+  'lumen.gameFinder.savedSearchesLower': 'сохранённых поисков',
+  'lumen.gameFinder.searchFailure': 'Не удалось выполнить поиск игр.',
+  'lumen.gameFinder.searchName': 'Название поиска',
+  'lumen.gameFinder.showMatches': 'Показать результаты',
+  'lumen.gameFinder.showingPrevious': '{error} Показаны предыдущие результаты.',
+  'lumen.gameFinder.title': 'Поиск игр',
+  'lumen.gameLibrary.2Owners': 'От 2 владельцев',
+  'lumen.gameLibrary.addAGame': 'Добавить игру',
+  'lumen.gameLibrary.addGame': 'Добавить игру',
+  'lumen.gameLibrary.addToMyGames': 'Добавить в «Мои игры»',
+  'lumen.gameLibrary.addedAsPrivateBacklogGame':
+    'Игра добавлена в личный список на потом.',
+  'lumen.gameLibrary.addingToMyGames': 'Добавление…',
+  'lumen.gameLibrary.allProgress': 'Любой прогресс',
+  'lumen.gameLibrary.allSharedGames': 'Все общие игры',
+  'lumen.gameLibrary.allTypes': 'Все типы',
+  'lumen.gameLibrary.alreadyInMyGames': 'Уже в разделе «Мои игры»',
+  'lumen.gameLibrary.alsoOwnedOutsideSteam': 'Есть и вне Steam',
+  'lumen.gameLibrary.applyFilters': 'Применить фильтры',
+  'lumen.gameLibrary.backlog': 'В планах',
+  'lumen.gameLibrary.browseGameCatalogue': 'Открыть каталог игр',
+  'lumen.gameLibrary.cancel': 'Отмена',
+  'lumen.gameLibrary.checkingMyGames': 'Проверяем раздел «Мои игры»…',
+  'lumen.gameLibrary.completed': 'Пройдено',
+  'lumen.gameLibrary.confirmRemoval': 'Подтвердить удаление',
+  'lumen.gameLibrary.confirmUnlink': 'Подтвердить отвязку',
+  'lumen.gameLibrary.couldNotAddGameToMyGames':
+    'Не удалось добавить эту игру в раздел «Мои игры».',
+  'lumen.gameLibrary.couldnTLinkTheGame': 'Не удалось привязать игру',
+  'lumen.gameLibrary.couldnTRemoveTheGame': 'Не удалось удалить игру',
+  'lumen.gameLibrary.couldnTSaveTheGame': 'Не удалось сохранить игру',
+  'lumen.gameLibrary.couldnTUpdateTheSteamLibrary':
+    'Не удалось обновить библиотеку Steam',
+  'lumen.gameLibrary.dropped': 'Заброшено',
+  'lumen.gameLibrary.edit': 'Изменить',
+  'lumen.gameLibrary.editNamed': 'Изменить «{name}»',
+  'lumen.gameLibrary.gameCatalogue': 'каталог игр',
+  'lumen.gameLibrary.gameLibraryPages': 'Страницы библиотеки игр',
+  'lumen.gameLibrary.gameLibraryViews': 'Виды библиотеки игр',
+  'lumen.gameLibrary.gameTitle': 'Название игры',
+  'lumen.gameLibrary.gameType': 'Тип игры',
+  'lumen.gameLibrary.householdGames': 'Игры семьи',
+  'lumen.gameLibrary.lastSynced':
+    'Последняя синхронизация: {date} · Игр: {count}',
+  'lumen.gameLibrary.linkACatalogueGame': 'Привязать игру из каталога',
+  'lumen.gameLibrary.linkGame': 'Привязать игру',
+  'lumen.gameLibrary.linkNamed': 'Привязать «{name}»',
+  'lumen.gameLibrary.linkSteamAccount': 'Привязать аккаунт Steam',
+  'lumen.gameLibrary.loadingGames': 'Загружаем игры…',
+  'lumen.gameLibrary.loadingSteamAccountStatus':
+    'Загружаем статус аккаунта Steam…',
+  'lumen.gameLibrary.minutesPlayed': 'Время в игре: {minutes} мин',
+  'lumen.gameLibrary.minutesPlayedTogether':
+    'Время совместной игры: {minutes} мин',
+  'lumen.gameLibrary.modernConsoles': 'Современные консоли',
+  'lumen.gameLibrary.myGames': 'Мои игры',
+  'lumen.gameLibrary.myGamesLookupFailure':
+    'Не удалось проверить раздел «Мои игры».',
+  'lumen.gameLibrary.nextPage': 'Следующая страница',
+  'lumen.gameLibrary.noGamesFound': 'Игры не найдены.',
+  'lumen.gameLibrary.noLinkableGamesFound': 'Нет игр, которые можно привязать.',
+  'lumen.gameLibrary.notMarkedOwned': 'Наличие не отмечено',
+  'lumen.gameLibrary.openMyGames': 'Открыть «Мои игры»',
+  'lumen.gameLibrary.owned': 'В коллекции',
+  'lumen.gameLibrary.ownedOnSteam': 'В коллекции Steam',
+  'lumen.gameLibrary.ownerCount': 'Количество владельцев',
+  'lumen.gameLibrary.paused': 'На паузе',
+  'lumen.gameLibrary.pcGames': 'Игры для ПК',
+  'lumen.gameLibrary.platform': 'Платформа',
+  'lumen.gameLibrary.played': 'Уже играли',
+  'lumen.gameLibrary.playing': 'В процессе',
+  'lumen.gameLibrary.previousPage': 'Предыдущая страница',
+  'lumen.gameLibrary.private': 'Только для вас',
+  'lumen.gameLibrary.privateGameLibrary': 'Личная библиотека игр',
+  'lumen.gameLibrary.privateGameLibraryDescription':
+    'Добавьте игру в личную библиотеку, чтобы отслеживать прогресс и решать, делиться ли ею с домочадцами.',
+  'lumen.gameLibrary.privateLibrary': 'Личная библиотека',
+  'lumen.gameLibrary.progress': 'Прогресс',
+  'lumen.gameLibrary.removeGame': 'Удалить игру',
+  'lumen.gameLibrary.requestHistory': 'История запросов',
+  'lumen.gameLibrary.retroConsoles': 'Ретроконсоли',
+  'lumen.gameLibrary.retryMyGamesCheck': 'Повторить проверку «Моих игр»',
+  'lumen.gameLibrary.saveChanges': 'Сохранить изменения',
+  'lumen.gameLibrary.searchCatalogue': 'Поиск по каталогу',
+  'lumen.gameLibrary.searchGameCatalogue': 'Поиск по каталогу игр',
+  'lumen.gameLibrary.searchGames': 'Поиск игр',
+  'lumen.gameLibrary.searchingCatalogue': 'Поиск по каталогу…',
+  'lumen.gameLibrary.shareWithHousehold': 'Поделиться с домочадцами',
+  'lumen.gameLibrary.sharedWithHousehold': 'Доступно домочадцам',
+  'lumen.gameLibrary.steamAccountLinkedNoSyncRecordedYet':
+    'Аккаунт Steam привязан. Синхронизация ещё не зарегистрирована.',
+  'lumen.gameLibrary.steamAccountLinkedSyncToImportYourGames':
+    'Аккаунт Steam привязан. Запустите синхронизацию, чтобы импортировать игры.',
+  'lumen.gameLibrary.steamAccountStatus': 'Статус аккаунта Steam',
+  'lumen.gameLibrary.steamAccountUnlinked': 'Аккаунт Steam отвязан.',
+  'lumen.gameLibrary.steamCouldNotBeLinkedTryAgain':
+    'Не удалось привязать аккаунт Steam. Попробуйте ещё раз.',
+  'lumen.gameLibrary.steamImportIsUnavailableUntilAnAdministratorConfiguresIt':
+    'Импорт из Steam станет доступен, когда администратор его настроит.',
+  'lumen.gameLibrary.steamLibraryImport': 'Импорт библиотеки Steam',
+  'lumen.gameLibrary.steamSyncComplete':
+    'Синхронизация со Steam завершена. Добавлено: {added}, обновлено: {updated}.',
+  'lumen.gameLibrary.storeOrCopy': 'Магазин или копия',
+  'lumen.gameLibrary.syncSteamLibrary': 'Синхронизировать библиотеку Steam',
+  'lumen.gameLibrary.unlinkSteam': 'Отвязать Steam',
+  'lumen.games.completionist': 'Прохождение на 100 %',
+  'lumen.games.developer': 'Разработчик',
+  'lumen.games.gameVideo': 'Видео об игре',
+  'lumen.games.hoursValue': '{hours} ч',
+  'lumen.games.mainStory': 'Основной сюжет',
+  'lumen.games.mainStoryEstimate': 'Основной сюжет: {hours} ч',
+  'lumen.games.platforms': 'Платформы',
+  'lumen.games.publisher': 'Издатель',
+  'lumen.games.quickFinish': 'Быстрое прохождение',
+  'lumen.games.released': 'Дата выхода',
+  'lumen.games.screenshots': 'Скриншоты',
+  'lumen.games.steamLibrary': 'Библиотека Steam',
+  'lumen.games.systemAvailable': 'Доступно',
+  'lumen.games.systemTracked': 'Отслеживается',
+  'lumen.games.videos': 'Видео',
+  'lumen.games.watchVideo': 'Смотреть «{name}»',
+  'lumen.genrePicker.all': 'Все жанры',
+  'lumen.genrePicker.buttonLabel': '{title}: {summary}',
+  'lumen.genrePicker.count': 'Жанров: {count}',
+  'lumen.genrePicker.done': 'Готово',
+  'lumen.genrePicker.excludeSelected': 'Исключить выбранные жанры',
+  'lumen.genrePicker.excludeSummary': 'Исключить: {summary}',
+  'lumen.genrePicker.matchAll': 'Все выбранные',
+  'lumen.genrePicker.matchAny': 'Любой из выбранных',
+  'lumen.genrePicker.matchGroup': 'Жанры для фильтра',
+  'lumen.genrePicker.oneGenre': '1 жанр',
+  'lumen.genrePicker.picked': 'Выбрано: {count}',
+  'lumen.genrePicker.title': 'Жанры',
+  'lumen.householdProfile.changePicture': 'Сменить фото профиля',
+  'lumen.householdProfile.editSettings': 'Изменить настройки',
+  'lumen.householdProfile.invalidPlayback':
+    'Некорректный ответ при загрузке истории просмотров.',
+  'lumen.householdProfile.invalidRequests':
+    'Некорректный ответ при загрузке недавних запросов.',
+  'lumen.householdProfile.invalidUserId': 'Недопустимый ID пользователя.',
+  'lumen.householdProfile.invalidWatchlist':
+    'Некорректный ответ при загрузке списка просмотра.',
+  'lumen.householdProfile.joined': 'Дата регистрации: {date}',
+  'lumen.householdProfile.loadingPlayback': 'Загрузка истории просмотров…',
+  'lumen.householdProfile.loadingRequests': 'Загрузка запросов…',
+  'lumen.householdProfile.loadingWatchlist': 'Загрузка списка просмотра…',
+  'lumen.householdProfile.movie': 'Фильм',
+  'lumen.householdProfile.noRecentlyWatched': 'Недавних просмотров нет.',
+  'lumen.householdProfile.noRequests': 'Запросов пока нет.',
+  'lumen.householdProfile.noWatchlistTitles': 'Этот список просмотра пуст.',
+  'lumen.householdProfile.pictureFormatError':
+    'Выберите изображение в формате JPEG, PNG или WebP.',
+  'lumen.householdProfile.pictureSizeError':
+    'Выберите непустой файл изображения размером не более 5 МБ.',
+  'lumen.householdProfile.pictureUpdateError':
+    'Не удалось обновить фото профиля.',
+  'lumen.householdProfile.playbackActivity': 'История воспроизведения',
+  'lumen.householdProfile.playbackActivityLower': 'история воспроизведения',
+  'lumen.householdProfile.playbackLoadError':
+    'Не удалось загрузить историю воспроизведения',
+  'lumen.householdProfile.profileLoadError':
+    'Не удалось загрузить профиль семьи',
+  'lumen.householdProfile.profileLower': 'профиль семьи',
+  'lumen.householdProfile.recentRequests': 'Недавние запросы',
+  'lumen.householdProfile.recentRequestsLower': 'недавние запросы',
+  'lumen.householdProfile.recentlyWatched': 'Недавно просмотренное',
+  'lumen.householdProfile.requestTitlesError':
+    'Не удалось загрузить названия из запросов.',
+  'lumen.householdProfile.requestsLoadError':
+    'Не удалось загрузить недавние запросы',
+  'lumen.householdProfile.series': 'Сериалы',
+  'lumen.householdProfile.title': 'Профиль семьи',
+  'lumen.householdProfile.totalPlays': 'Всего воспроизведений: {count}',
+  'lumen.householdProfile.uploadingPicture': 'Загрузка фото…',
+  'lumen.householdProfile.userId': 'ID пользователя: {id}',
+  'lumen.householdProfile.viewWatchlist': 'Открыть список просмотра',
+  'lumen.householdProfile.watchlist': 'Список просмотра',
+  'lumen.householdProfile.watchlistLoadError':
+    'Не удалось загрузить список просмотра',
+  'lumen.householdProfile.watchlistLower': 'список просмотра',
+  'lumen.identityPacks.acknowledge':
+    'Я понимаю, что этот пакет применяется ко всем аккаунтам.',
+  'lumen.identityPacks.choose': 'Выбрать файл пакета',
+  'lumen.identityPacks.clear': 'Отменить выбор файла',
+  'lumen.identityPacks.confirmDelete': 'Удалить общий пакет',
+  'lumen.identityPacks.delete': 'Удалить пакет',
+  'lumen.identityPacks.deleteFailure':
+    'Не удалось удалить пакет. Попробуйте ещё раз.',
+  'lumen.identityPacks.deleteWarning':
+    'При удалении пакета «{name}» его общие сопоставления будут удалены для всех аккаунтов.',
+  'lumen.identityPacks.deleted': 'Пакет «{name}» удалён для всех аккаунтов.',
+  'lumen.identityPacks.download': 'Скачать пакет',
+  'lumen.identityPacks.downloadFailure':
+    'Не удалось скачать пакет. Попробуйте ещё раз.',
+  'lumen.identityPacks.draftSummary':
+    'Сопоставлений названий в пакете «{name}» ({id}): {count}.',
+  'lumen.identityPacks.empty': 'Общих пакетов пока нет.',
+  'lumen.identityPacks.fileTooLarge':
+    'Размер пакета не должен превышать 5 МиБ.',
+  'lumen.identityPacks.help':
+    'Общие пакеты применяются ко всем аккаунтам. Личные сопоставления пользователя имеют приоритет.',
+  'lumen.identityPacks.invalidFile':
+    'Выберите JSON-файл с пакетом сопоставлений названий в поддерживаемом формате.',
+  'lumen.identityPacks.keep': 'Оставить общий пакет',
+  'lumen.identityPacks.loading': 'Загрузка общих пакетов…',
+  'lumen.identityPacks.packCount': '{id} · Сопоставлений названий: {count}',
+  'lumen.identityPacks.publish': 'Опубликовать общий пакет',
+  'lumen.identityPacks.publishFailure':
+    'Не удалось опубликовать пакет. Проверьте файл и попробуйте снова.',
+  'lumen.identityPacks.published':
+    'Пакет {name} опубликован. Совпадений: {total}. Новых: {imported}, изменённых: {updated}, без изменений: {unchanged}, удалённых: {removed}.',
+  'lumen.identityPacks.readFailure': 'Не удалось прочитать выбранный файл.',
+  'lumen.identityPacks.replace': 'Заменить общий пакет',
+  'lumen.identityPacks.replaceWarning':
+    'При публикации все записи в существующем пакете с этим ID будут заменены.',
+  'lumen.identityPacks.title': 'Общие совпадения названий для раздела «Обзор»',
+  'lumen.identityPacks.what': 'общие пакеты совпадений названий',
+  'lumen.importMediaServerUsers.alreadyImported': 'Уже импортированы',
+  'lumen.importMediaServerUsers.close': 'Закрыть окно импорта',
+  'lumen.importMediaServerUsers.confirmTitle': '{action}?',
+  'lumen.importMediaServerUsers.failure':
+    'Не удалось импортировать пользователей.',
+  'lumen.importMediaServerUsers.goBack': 'Назад',
+  'lumen.importMediaServerUsers.importSelected': 'Импортировать выбранных',
+  'lumen.importMediaServerUsers.imported':
+    'Импортировано: {added}, обновлено: {refreshed}.',
+  'lumen.importMediaServerUsers.loading': 'Загрузка пользователей сервиса…',
+  'lumen.importMediaServerUsers.noNewUsers':
+    'Нет новых пользователей для импорта.',
+  'lumen.importMediaServerUsers.selectedBody':
+    'Выбрано пользователей из {provider}: {count}.',
+  'lumen.importMediaServerUsers.sync': 'Синхронизировать пользователей',
+  'lumen.importMediaServerUsers.syncBody':
+    'Обновите связанные аккаунты Plex и импортируйте пользователей Plex, которые теперь подходят для импорта.',
+  'lumen.importMediaServerUsers.syncExisting': 'Синхронизировать пользователей',
+  'lumen.importMediaServerUsers.title': 'Импорт пользователей {provider}',
+  'lumen.importMediaServerUsers.userGroup': 'пользователи {provider}',
+  'lumen.importMediaServerUsers.what': 'пользователи {provider}',
+  'lumen.indexerSearch.handoffUnconfirmed':
+    'Не удалось подтвердить передачу. Проверьте клиент, прежде чем повторить поиск и попробовать снова.',
+  'lumen.indexerSearch.noCategories':
+    'Для этого аккаунта нет доступных включённых категорий медиа.',
+  'lumen.indexerSearch.resultsFound': 'Prowlarr вернул результаты: {count}.',
+  'lumen.issueReport.4k': '4K',
+  'lumen.issueReport.cancel': 'Отмена',
+  'lumen.issueReport.chooseEpisodes': 'Выбрать серии',
+  'lumen.issueReport.chooseScope':
+    'Выберите сезоны или серии, в которых возникла проблема.',
+  'lumen.issueReport.describe': 'Опишите проблему',
+  'lumen.issueReport.description': 'Описание проблемы',
+  'lumen.issueReport.episode': 'Серия {episode}',
+  'lumen.issueReport.episodes': 'серии сезона',
+  'lumen.issueReport.hd': 'HD',
+  'lumen.issueReport.issueType': 'Тип проблемы',
+  'lumen.issueReport.loadingEpisodes': 'Загрузка серий…',
+  'lumen.issueReport.media': 'Медиа',
+  'lumen.issueReport.myAccount': 'Мой аккаунт',
+  'lumen.issueReport.noSeasons':
+    'Для этого качества нет сезонов, по которым можно сообщить о проблеме.',
+  'lumen.issueReport.quality': 'Качество',
+  'lumen.issueReport.reason': 'Причина',
+  'lumen.issueReport.reason.damaged_file': 'Файл повреждён или не читается',
+  'lumen.issueReport.reason.incorrect_metadata':
+    'Неверное название или метаданные',
+  'lumen.issueReport.reason.missing_content': 'Не хватает контента',
+  'lumen.issueReport.reason.missing_issue': 'Отсутствует выпуск',
+  'lumen.issueReport.reason.other': 'Другое',
+  'lumen.issueReport.reason.wrong_edition': 'Не то издание или не та версия',
+  'lumen.issueReport.reason.wrong_issue': 'Неверный выпуск или дата',
+  'lumen.issueReport.reportFor': 'К чему относится проблема',
+  'lumen.issueReport.reportIssue': 'Сообщить о проблеме',
+  'lumen.issueReport.reporters': 'сообщили о проблеме',
+  'lumen.issueReport.search': 'Поиск',
+  'lumen.issueReport.searchUsers': 'Поиск пользователей',
+  'lumen.issueReport.season': 'Сезон {season}',
+  'lumen.issueReport.submit': 'Отправить сообщение',
+  'lumen.issueReport.type.1': 'Видео',
+  'lumen.issueReport.type.2': 'Аудио',
+  'lumen.issueReport.type.3': 'Субтитры',
+  'lumen.issueReport.type.4': 'Другое',
+  'lumen.issueReport.unconfirmed':
+    'Не удалось подтвердить отправку сообщения. Прежде чем отправить его снова, проверьте раздел «Проблемы».',
+  'lumen.issueReport.userName': 'Имя пользователя',
+  'lumen.issueReport.wholeSeason': 'Указать весь сезон',
+  'lumen.issues.addComment': 'Добавить комментарий',
+  'lumen.issues.album': 'Альбом',
+  'lumen.issues.allIssues': 'Все проблемы',
+  'lumen.issues.anyAlbumType': 'Любой тип альбома',
+  'lumen.issues.backToIssues': 'К списку проблем',
+  'lumen.issues.cancelEdit': 'Отменить редактирование',
+  'lumen.issues.comment': 'Комментарий',
+  'lumen.issues.deleteComment': 'Удалить комментарий',
+  'lumen.issues.deleteCommentBody':
+    'Комментарий будет удалён без возможности восстановления.',
+  'lumen.issues.deleteCommentQuestion': 'Удалить этот комментарий?',
+  'lumen.issues.deleteIssue': 'Удалить проблему',
+  'lumen.issues.deleteIssueBody':
+    'Сообщение о проблеме и его обсуждение будут удалены без возможности восстановления.',
+  'lumen.issues.deleteIssueQuestion': 'Удалить эту проблему?',
+  'lumen.issues.discussion': 'Обсуждение проблемы',
+  'lumen.issues.editComment': 'Изменить комментарий',
+  'lumen.issues.editDescription': 'Изменить описание',
+  'lumen.issues.editIssueDescription': 'Изменить описание проблемы',
+  'lumen.issues.ep': 'ЭП',
+  'lumen.issues.episode': 'Эпизод {episode}',
+  'lumen.issues.episodesLoadError':
+    'Не удалось загрузить сведения об эпизодах.',
+  'lumen.issues.retryEpisodes': 'Повторить',
+  'lumen.issues.loadingEpisodes': 'Загрузка сведений об эпизодах…',
+  'lumen.issues.untitledEpisode': 'Эпизод без названия',
+  'lumen.issues.noEpisodeDetails': 'Подходящих эпизодов не найдено.',
+  'lumen.issues.allSeasons': 'Все сезоны',
+  'lumen.issues.entireSeries': 'Весь сериал',
+  'lumen.issues.episodes': 'Эпизоды {episodes}',
+  'lumen.issues.filter.filter': 'Статус проблемы',
+  'lumen.issues.filter.issueType': 'Тип проблемы',
+  'lumen.issues.filter.mediaType': 'Тип медиа',
+  'lumen.issues.filter.sort': 'Сортировка проблем',
+  'lumen.issues.filter.sortDirection': 'Порядок сортировки',
+  'lumen.issues.filter.timeFrame': 'Период подачи сообщения',
+  'lumen.issues.group.filters': 'Фильтры',
+  'lumen.issues.group.media': 'Фильтры медиа',
+  'lumen.issues.group.sort': 'Сортировать по',
+  'lumen.issues.pinSaveFailed':
+    'Не удалось сохранить настройку отображения фильтра. Попробуйте ещё раз.',
+  'lumen.issues.group.task': 'Фильтры задач',
+  'lumen.issues.issue': 'Проблема',
+  'lumen.issues.issues': 'Проблемы',
+  'lumen.issues.loadFailed': 'Не удалось загрузить список проблем',
+  'lumen.issues.detailLoadFailed': 'Не удалось загрузить эту проблему',
+  'lumen.issues.loading': 'Загрузка списка проблем…',
+  'lumen.issues.loadingIssue': 'Загрузка проблемы…',
+  'lumen.issues.loadingTitle': 'Загрузка названия…',
+  'lumen.issues.runtimeMinutes': '{value} мин',
+  'lumen.issues.pageCount': '{value} стр.',
+  'lumen.issues.issueCount': 'Проблем: {value}',
+  'lumen.issues.hideDetails': 'Скрыть подробности',
+  'lumen.issues.viewDetails': 'Подробнее',
+  'lumen.issues.issueDetails': 'Подробности проблемы',
+  'lumen.issues.media.album': 'Альбом',
+  'lumen.issues.media.book': 'Книга',
+  'lumen.issues.media.comic': 'Комикс',
+  'lumen.issues.media.magazine': 'Журнал',
+  'lumen.issues.media.movie': 'Фильм',
+  'lumen.issues.media.series': 'Сериал',
+  'lumen.issues.metadata.albumType': 'Тип альбома',
+  'lumen.issues.metadata.genre': 'Жанр',
+  'lumen.issues.metadata.network': 'Телеканал',
+  'lumen.issues.metadata.releaseYear': 'Год выпуска',
+  'lumen.issues.metadata.studio': 'Студия',
+  'lumen.issues.nextPage': 'Следующая страница',
+  'lumen.issues.noMatches': 'Нет проблем, соответствующих выбранным фильтрам.',
+  'lumen.issues.notFound': 'Проблема не найдена.',
+  'lumen.issues.open': 'Открыть',
+  'lumen.issues.openMedia': 'Открыть {media}',
+  'lumen.issues.option.filter.all': 'Все статусы',
+  'lumen.issues.option.filter.open': 'Открытые',
+  'lumen.issues.option.filter.resolved': 'Решённые',
+  'lumen.issues.option.issueType.all': 'Все типы проблем',
+  'lumen.issues.option.issueType.audio': 'Аудио',
+  'lumen.issues.option.issueType.other': 'Другое',
+  'lumen.issues.option.issueType.subtitle': 'Субтитры',
+  'lumen.issues.option.issueType.video': 'Видео',
+  'lumen.issues.option.mediaType.all': 'Все медиа',
+  'lumen.issues.option.mediaType.book': 'Книги',
+  'lumen.issues.option.mediaType.comic': 'Комиксы',
+  'lumen.issues.option.mediaType.magazine': 'Журналы',
+  'lumen.issues.option.mediaType.movie': 'Фильмы',
+  'lumen.issues.option.mediaType.music': 'Музыка',
+  'lumen.issues.option.mediaType.tv': 'Сериалы',
+  'lumen.issues.option.sort.all': 'Дата сообщения',
+  'lumen.issues.option.sort.modified': 'Последнее обновление',
+  'lumen.issues.option.sort.status': 'Статус',
+  'lumen.issues.option.sortDirection.all': 'По убыванию',
+  'lumen.issues.option.sortDirection.asc': 'По возрастанию',
+  'lumen.issues.option.timeFrame.14d': '14 дней',
+  'lumen.issues.option.timeFrame.30d': '30 дней',
+  'lumen.issues.option.timeFrame.6m': '6 месяцев',
+  'lumen.issues.option.timeFrame.7d': '7 дней',
+  'lumen.issues.option.timeFrame.all': 'За всё время',
+  'lumen.issues.page': 'Страница {page}',
+  'lumen.issues.pages': 'Страницы списка проблем',
+  'lumen.issues.previousPage': 'Предыдущая страница',
+  'lumen.issues.reopenIssue': 'Открыть проблему снова',
+  'lumen.issues.reporter': 'Кто сообщил',
+  'lumen.issues.resolveIssue': 'Отметить как решённую',
+  'lumen.issues.resolved': 'Решена',
+  'lumen.issues.saveEdit': 'Сохранить изменения',
+  'lumen.issues.search': 'Поиск',
+  'lumen.issues.searchLabel': 'Поиск проблем',
+  'lumen.issues.searchPlaceholder': 'Найти проблему',
+  'lumen.issues.season': 'Сезон {season}',
+  'lumen.issues.single': 'Отдельный выпуск',
+  'lumen.issues.type.0': 'Проблема',
+  'lumen.issues.type.1': 'Видео',
+  'lumen.issues.type.2': 'Звук',
+  'lumen.issues.type.3': 'Субтитры',
+  'lumen.issues.type.4': 'Другое',
+  'lumen.issues.updateUnconfirmed':
+    'Не удалось подтвердить обновление. Проверьте обсуждение, прежде чем повторить попытку.',
+  'lumen.issues.yearPlaceholder': 'ГГГГ или before-1970',
+  'lumen.keywordResults.empty': 'Подходящих тематических тегов нет.',
+  'lumen.keywordResults.loading': 'Поиск тематических тегов…',
+  'lumen.keywordResults.next': 'Следующая страница тегов',
+  'lumen.keywordResults.page': 'Страница тегов {page}',
+  'lumen.keywordResults.pageTotal': ' из {total}',
+  'lumen.keywordResults.pages': 'Страницы тематических тегов',
+  'lumen.keywordResults.previous': 'Предыдущая страница тегов',
+  'lumen.keywordResults.results': 'Результаты поиска тематических тегов',
+  'lumen.keywordResults.what': 'тематические теги',
+  'lumen.login.back': 'Назад',
+  'lumen.login.cancel': 'Отмена',
+  'lumen.login.companion': 'Помощник Lumen',
+  'lumen.login.continueLink': 'Войти по ссылке',
+  'lumen.login.continueServer': 'Продолжить через {serverName}',
+  'lumen.login.disabled': 'Вход отключён. Обратитесь к администратору.',
+  'lumen.login.email': 'Электронная почта',
+  'lumen.login.errorConnection':
+    'Не удалось подключиться к {serverName}. Повторите попытку чуть позже.',
+  'lumen.login.errorCredentials': 'Неверное имя пользователя или пароль.',
+  'lumen.login.errorEmail': 'Введите действительный адрес электронной почты.',
+  'lumen.login.errorNoAccess':
+    'У этой учётной записи пока нет доступа. Попросите администратора сервера добавить вас.',
+  'lumen.login.errorTooMany':
+    'Слишком много попыток входа. Подождите несколько минут и попробуйте снова.',
+  'lumen.login.errorUnknown': 'Не удалось войти. Попробуйте ещё раз.',
+  'lumen.login.familySubtitle':
+    'Введите имя пользователя и пароль, с которыми вы входите для просмотра.',
+  'lumen.login.forgotPassword': 'Забыли пароль?',
+  'lumen.login.included': 'Lumen входит в состав SeerrNG',
+  'lumen.login.moreOptions': 'Другие способы входа',
+  'lumen.login.oidcCallbackFailure':
+    'Не удалось завершить вход через OpenID Connect. Начните заново.',
+  'lumen.login.oidcStartFailure':
+    'Не удалось начать вход через OpenID Connect. Проверьте настройки провайдера и URL приложения SeerrNG.',
+  'lumen.login.openFullSeerr': 'Открыть полную версию SeerrNG',
+  'lumen.login.password': 'Пароль',
+  'lumen.login.plexLoading': 'Завершаем вход через Plex…',
+  'lumen.login.quickGettingCode': 'Получаем код…',
+  'lumen.login.quickInstructions':
+    'На сервере {serverName} откройте «Настройки» → Quick Connect и введите этот код.',
+  'lumen.login.quickWaiting': 'Ожидаем подтверждения…',
+  'lumen.login.retry': 'Повторить',
+  'lumen.login.serverSubtitle':
+    'Используйте ту же учётную запись, что и на сервере {serverName}.',
+  'lumen.login.serverUnreachable':
+    'Не удалось связаться с сервером. Проверьте подключение и попробуйте снова.',
+  'lumen.login.serverUsername': 'Имя пользователя на сервере {serverName}',
+  'lumen.login.signIn': 'Войти',
+  'lumen.login.signInProvider': 'Войти через {providerName}',
+  'lumen.login.signInServer': 'Войти через {serverName}',
+  'lumen.login.signInWithCode': 'Войти по коду',
+  'lumen.login.titleBooks':
+    'Войдите, чтобы запрашивать фильмы, сериалы и книги',
+  'lumen.login.titleVideo': 'Войдите, чтобы запрашивать фильмы и сериалы',
+  'lumen.login.useEmailInstead': 'Войти по почте и паролю',
+  'lumen.login.useQuickConnect': 'Войти через Quick Connect',
+  'lumen.login.useServerInstead': 'Войти с учётной записью {serverName}',
+  'lumen.login.username': 'Имя пользователя',
+  'lumen.magazineRequest.alreadyAvailable': 'Уже в библиотеке',
+  'lumen.magazineRequest.alreadyRequested': 'Этот журнал уже запросили',
+  'lumen.magazineRequest.approval': 'Одобрение',
+  'lumen.magazineRequest.approvalRequired': 'Требуется одобрение',
+  'lumen.magazineRequest.autoApproved': 'Одобрено автоматически',
+  'lumen.magazineRequest.backendFailure':
+    'Не удалось отправить запрос на журнал.',
+  'lumen.magazineRequest.blocklisted': 'Этот журнал в списке блокировки',
+  'lumen.magazineRequest.cancel': 'Отмена',
+  'lumen.magazineRequest.defaultService': 'По умолчанию ({name})',
+  'lumen.magazineRequest.latestIssue': 'Последний выпуск',
+  'lumen.magazineRequest.noService':
+    'Сервис для журналов не настроен. Запросы на журналы недоступны.',
+  'lumen.magazineRequest.notAvailable': 'Недоступно',
+  'lumen.magazineRequest.quotaPeriod': 'Период квоты (в днях): {days}.',
+  'lumen.magazineRequest.quotaReached': 'Квота на запросы журналов исчерпана.',
+  'lumen.magazineRequest.quotaRemaining':
+    'Осталось запросов на журналы: {remaining} из {limit}.',
+  'lumen.magazineRequest.ready': 'Можно запросить',
+  'lumen.magazineRequest.recheckQuota': 'Проверить квоту снова',
+  'lumen.magazineRequest.requestFailure': 'Не удалось отправить запрос',
+  'lumen.magazineRequest.requested': 'Запрос на журнал отправлен',
+  'lumen.magazineRequest.send': 'Отправить запрос',
+  'lumen.magazineRequest.service': 'Сервис',
+  'lumen.magazineRequest.status': 'Статус',
+  'lumen.magazineRequest.title': 'Запросить журнал',
+  'lumen.magazineRequest.unavailable': 'Этот журнал нельзя запросить',
+  'lumen.managedEpisodeQueue.confirmBody':
+    'Это относится к текущим и будущим интерактивным запросам на сериалы. Уже запрошенные эпизоды останутся в очереди.',
+  'lumen.managedEpisodeQueue.confirmTitle':
+    'Сохранить настройку очереди эпизодов по умолчанию для {name}?',
+  'lumen.managedEpisodeQueue.episodesAhead': 'Эпизодов вперёд',
+  'lumen.managedEpisodeQueue.goBack': 'Назад',
+  'lumen.managedEpisodeQueue.loading': 'Загрузка очереди эпизодов…',
+  'lumen.managedEpisodeQueue.off': 'Выкл.',
+  'lumen.managedEpisodeQueue.saveDefault': 'Сохранить по умолчанию',
+  'lumen.managedEpisodeQueue.saveFailure':
+    'Не удалось сохранить настройку очереди эпизодов по умолчанию.',
+  'lumen.managedEpisodeQueue.saved':
+    'Настройка очереди эпизодов по умолчанию сохранена.',
+  'lumen.managedEpisodeQueue.title': 'Очередь эпизодов по умолчанию',
+  'lumen.managedLinkedAccounts.confirm': 'Отвязать аккаунт',
+  'lumen.managedLinkedAccounts.confirmBody':
+    'Этот способ входа больше не будет доступен для данного аккаунта.',
+  'lumen.managedLinkedAccounts.confirmTitle': 'Отвязать {name}?',
+  'lumen.managedLinkedAccounts.empty': 'Нет связанных аккаунтов.',
+  'lumen.managedLinkedAccounts.goBack': 'Назад',
+  'lumen.managedLinkedAccounts.loading': 'Загрузка связанных аккаунтов…',
+  'lumen.managedLinkedAccounts.passwordStatus': 'статус пароля',
+  'lumen.managedLinkedAccounts.unlink': 'Отвязать {name}',
+  'lumen.managedLinkedAccounts.unlinkFailure': 'Не удалось отвязать аккаунт.',
+  'lumen.managedLinkedAccounts.unlinked': 'Аккаунт отвязан.',
+  'lumen.managedLinkedAccounts.what': 'связанные аккаунты',
+  'lumen.managedLoginLinks.copied': 'Ссылка для входа скопирована.',
+  'lumen.managedLoginLinks.copy': 'Копировать ссылку',
+  'lumen.managedLoginLinks.copyFallback':
+    'Выделите ссылку в поле и скопируйте её.',
+  'lumen.managedLoginLinks.create': 'Создать ссылку для входа',
+  'lumen.managedLoginLinks.description':
+    'Каждая ссылка действует 30 минут или до первого использования.',
+  'lumen.managedLoginLinks.empty': 'Ссылок для входа пока нет.',
+  'lumen.managedLoginLinks.expires': 'Действует до {date}',
+  'lumen.managedLoginLinks.loading': 'Загрузка ссылок для входа…',
+  'lumen.managedLoginLinks.newLink': 'Новая ссылка для входа',
+  'lumen.managedLoginLinks.revoke': 'Отозвать ссылку',
+  'lumen.managedLoginLinks.revoked': 'Ссылка для входа отозвана.',
+  'lumen.managedLoginLinks.status.active': 'Активна',
+  'lumen.managedLoginLinks.status.expired': 'Срок действия истёк',
+  'lumen.managedLoginLinks.status.revoked': 'Отозвана',
+  'lumen.managedLoginLinks.status.used': 'Использована',
+  'lumen.managedLoginLinks.title': 'Одноразовые ссылки для входа',
+  'lumen.managedLoginLinks.updateFailure':
+    'Не удалось обновить ссылки для входа.',
+  'lumen.managedLoginLinks.what': 'ссылки для входа',
+  'lumen.managedMaturity.description':
+    'Возрастное ограничение действует при просмотре каталога и создании запросов. Если ограничение задано, материалы без признанного в США возрастного рейтинга блокируются.',
+  'lumen.managedMaturity.loading': 'Загрузка возрастных ограничений…',
+  'lumen.managedMaturity.movieMaturityRatingLimit':
+    'Максимальный возрастной рейтинг фильмов',
+  'lumen.managedMaturity.noLimit': 'Без ограничений',
+  'lumen.managedMaturity.save': 'Сохранить возрастные ограничения',
+  'lumen.managedMaturity.saveFailure':
+    'Не удалось сохранить возрастные ограничения.',
+  'lumen.managedMaturity.saved': 'Возрастные ограничения сохранены.',
+  'lumen.managedMaturity.tvMaturityRatingLimit':
+    'Максимальный возрастной рейтинг сериалов',
+  'lumen.managedMaturity.what': 'возрастные ограничения',
+  'lumen.managedMediaCategories.accountOverrides':
+    'Используются настройки аккаунта.',
+  'lumen.managedMediaCategories.confirmFailure':
+    'Не удалось подтвердить сохранённые настройки. Проверьте текущие значения и повторите попытку.',
+  'lumen.managedMediaCategories.hide': 'Скрыть',
+  'lumen.managedMediaCategories.indexerDetails': 'Сведения об индексаторах',
+  'lumen.managedMediaCategories.indexerDisabled':
+    'Отображение сведений об индексаторах отключено на сервере.',
+  'lumen.managedMediaCategories.indexerFailure':
+    'Не удалось сохранить настройку видимости индексаторов.',
+  'lumen.managedMediaCategories.indexerSaved':
+    'Настройка видимости индексаторов сохранена.',
+  'lumen.managedMediaCategories.loading': 'Загрузка категорий медиа…',
+  'lumen.managedMediaCategories.restore': 'Восстановить настройки сервера',
+  'lumen.managedMediaCategories.retry': 'Повторить',
+  'lumen.managedMediaCategories.save': 'Сохранить категории',
+  'lumen.managedMediaCategories.saveFailure':
+    'Не удалось сохранить категории медиа.',
+  'lumen.managedMediaCategories.saved': 'Категории медиа сохранены.',
+  'lumen.managedMediaCategories.serverDefaults':
+    'Используются настройки сервера по умолчанию.',
+  'lumen.managedMediaCategories.show': 'Показать',
+  'lumen.managedMediaCategories.useDefault': 'Как на сервере',
+  'lumen.managedMediaCategories.what': 'категории медиа',
+  'lumen.managedPassword.confirmPassword': 'Подтвердите новый локальный пароль',
+  'lumen.managedPassword.description':
+    'Задайте новый пароль для локального входа в SeerrNG с учётной записью {name}.',
+  'lumen.managedPassword.mismatch':
+    'Введите одинаковые пароли длиной не менее 8 символов.',
+  'lumen.managedPassword.newPassword': 'Новый локальный пароль',
+  'lumen.managedPassword.save': 'Сохранить локальный пароль',
+  'lumen.managedPassword.saveFailure': 'Не удалось сохранить локальный пароль.',
+  'lumen.managedPassword.saved': 'Локальный пароль сохранён.',
+  'lumen.managedQuotas.allTime': 'за всё время',
+  'lumen.managedQuotas.bothValues':
+    'Заполните оба поля или оставьте оба пустыми, чтобы использовать настройки сервера по умолчанию.',
+  'lumen.managedQuotas.category.book': 'Книги',
+  'lumen.managedQuotas.category.comic': 'Комиксы',
+  'lumen.managedQuotas.category.magazine': 'Журналы',
+  'lumen.managedQuotas.category.movie': 'Фильмы',
+  'lumen.managedQuotas.category.music': 'Музыка',
+  'lumen.managedQuotas.category.software': 'Программы',
+  'lumen.managedQuotas.category.tv': 'Сериалы',
+  'lumen.managedQuotas.confirmFailure':
+    'Не удалось подтвердить сохранение квоты на запросы. Проверьте текущие значения и повторите попытку.',
+  'lumen.managedQuotas.days': 'Период квоты в днях',
+  'lumen.managedQuotas.description':
+    'Оставьте оба поля пустыми, чтобы использовать настройки сервера по умолчанию.',
+  'lumen.managedQuotas.limit': 'Лимит запросов',
+  'lumen.managedQuotas.loading': 'Загрузка квот на запросы…',
+  'lumen.managedQuotas.mediaType': 'Тип медиа',
+  'lumen.managedQuotas.perDay': 'за {count} день',
+  'lumen.managedQuotas.perDays': 'за {count} дн.',
+  'lumen.managedQuotas.requestWindow': '{count} запрос {window}',
+  'lumen.managedQuotas.requestsWindow': 'Запросов: {count} {window}',
+  'lumen.managedQuotas.save': 'Сохранить квоту',
+  'lumen.managedQuotas.saveFailure': 'Не удалось сохранить квоту на запросы.',
+  'lumen.managedQuotas.saved': 'Квота на запросы сохранена.',
+  'lumen.managedQuotas.serverDefault': 'По умолчанию на сервере: {value}',
+  'lumen.managedQuotas.unlimited': 'запросы без ограничений',
+  'lumen.managedQuotas.what': 'квоты на запросы',
+  'lumen.managedTvAccess.everyone': 'Доступно всем',
+  'lumen.managedTvAccess.loading':
+    'Загрузка данных о доступе к запросам сериалов…',
+  'lumen.managedTvAccess.refresh': 'Обновить статус доступа',
+  'lumen.managedTvAccess.requested': 'Дата запроса: {date}',
+  'lumen.managedTvAccess.review': 'Рассмотреть запросы доступа к сериалам',
+  'lumen.managedTvAccess.status.approved': 'Одобрено · отключено',
+  'lumen.managedTvAccess.status.denied': 'Запрос отклонён',
+  'lumen.managedTvAccess.status.enabled': 'Доступно для этого аккаунта',
+  'lumen.managedTvAccess.status.off': 'Требуется одобрение',
+  'lumen.managedTvAccess.status.pending': 'Ожидает одобрения',
+  'lumen.managedTvAccess.title': 'Доступ к запросам сериалов',
+  'lumen.me.accountSettings': 'Настройки аккаунта',
+  'lumen.me.appearance': 'Внешний вид',
+  'lumen.me.darkDefault': 'По умолчанию используется тёмная тема',
+  'lumen.me.discoverRows': 'Подборки в обзоре',
+  'lumen.me.fullSeerrNG': 'Полная версия SeerrNG',
+  'lumen.me.mediaServer': 'Медиасервер: {name}',
+  'lumen.me.mediaServerAdmin': 'Задано администратором в lumen-config.json',
+  'lumen.me.mediaServerFollows':
+    'Используется медиасервер, выбранный в SeerrNG',
+  'lumen.me.more': 'Ещё',
+  'lumen.me.myProfile': 'Мой профиль',
+  'lumen.me.narratorHelp':
+    'Если выключено: кнопка «Запросить» сразу запрашивает лучшую доступную запись',
+  'lumen.me.narratorTitle': 'Выбирать чтецов аудиокниг',
+  'lumen.me.open': 'Открыть',
+  'lumen.me.openLink': 'Открыть {resource}',
+  'lumen.me.preferencesSaveFailure':
+    'Не удалось синхронизировать настройки Lumen с вашей учётной записью.',
+  'lumen.me.quickRequestHover':
+    'При наведении на постер появляется кнопка «Запросить». Открывать постер не нужно',
+  'lumen.me.quickRequestTitle': 'Быстрый запрос с постера',
+  'lumen.me.quickRequestTouch':
+    'Кнопка «+» на каждом постере отправляет запрос, не открывая постер',
+  'lumen.me.releaseCalendar': 'Календарь релизов',
+  'lumen.me.requestOptionsHelp':
+    'Если выключено: кнопка «Запросить» на постере использует сервер, качество и папку по умолчанию',
+  'lumen.me.requestOptionsTitle': 'Выбирать сервер и папку при быстром запросе',
+  'lumen.me.requesting': 'Запросы',
+  'lumen.me.reset': 'Сбросить',
+  'lumen.me.resetDefaults': 'Сбросить настройки',
+  'lumen.me.resetDefaultsQuestion': 'Восстановить настройки по умолчанию?',
+  'lumen.me.retry': 'Повторить',
+  'lumen.me.row.audiobooks': 'Популярные аудиокниги',
+  'lumen.me.row.books': 'Популярные книги',
+  'lumen.me.row.comingSoon': 'Скоро',
+  'lumen.me.row.genres': 'Обзор по жанрам',
+  'lumen.me.row.hero': 'Популярное сейчас',
+  'lumen.me.row.newOnServer': 'Новинки на {server}',
+  'lumen.me.row.popularSeries': 'Популярные сериалы',
+  'lumen.me.row.trendingMovies': 'Фильмы в тренде',
+  'lumen.me.setByAdmin': 'Задано администратором',
+  'lumen.admin.animeShortcut': 'Добавить пункт «Аниме» в раздел «Сериалы»',
+  'lumen.admin.animeShortcutHelp':
+    'Участники могут скрыть этот пункт в разделе «Вы». Это не влияет на доступ к материалам.',
+  'lumen.me.showAnime': 'Показывать пункт «Аниме» в разделе «Сериалы»',
+  'lumen.me.showBooksHelp':
+    'Если выключено: в Lumen отображаются только фильмы и сериалы',
+  'lumen.me.showBooksTitle': 'Показывать книги и аудиокниги',
+  'lumen.me.signOut': 'Выйти',
+  'lumen.me.signOutFailure': 'Не удалось выйти. Попробуйте ещё раз.',
+  'lumen.me.signedInTo': 'Вход в SeerrNG выполнен',
+  'lumen.me.theme': 'Тема',
+  'lumen.me.theme.dark': 'Тёмная',
+  'lumen.me.theme.light': 'Светлая',
+  'lumen.me.theme.system': 'Как на устройстве',
+  'lumen.me.wholeSeriesHelp':
+    'Если выключено: каждый раз выбирайте сезоны вручную',
+  'lumen.me.wholeSeriesTitle': 'Запрашивать весь сериал по умолчанию',
+  'lumen.mediaCategory.sports': 'Спорт',
+  'lumen.mediaServerConnection.analyzePlayback':
+    'Анализировать медиа при воспроизведении',
+  'lumen.mediaServerConnection.bridgeFailed':
+    'Не удалось изменить настройки входа через мост. Проверьте, что Jellyfin подключён и вход через медиасервер включён.',
+  'lumen.mediaServerConnection.bridgeSaved':
+    'Настройки входа через мост сохранены.',
+  'lumen.mediaServerConnection.chooseConnection': 'Выберите подключение',
+  'lumen.mediaServerConnection.connection': 'Подключение к {provider}',
+  'lumen.mediaServerConnection.confirmFailure':
+    'Не удалось подтвердить сохранённые настройки подключения.',
+  'lumen.mediaServerConnection.discover': 'Найти серверы Plex',
+  'lumen.mediaServerConnection.discoverFailed':
+    'Не удалось найти серверы Plex. Повторите поиск или введите адрес вручную.',
+  'lumen.mediaServerConnection.discoveredConnection':
+    'Найденное подключение к Plex',
+  'lumen.mediaServerConnection.enableBridge':
+    'Включить вход через мост Jellyfin',
+  'lumen.mediaServerConnection.enterAddress':
+    'Введите адрес вручную или повторите поиск.',
+  'lumen.mediaServerConnection.field.apiKey': 'Ключ API сервера',
+  'lumen.mediaServerConnection.field.externalHostname': 'Внешний URL сервера',
+  'lumen.mediaServerConnection.field.ip': 'Имя хоста сервера',
+  'lumen.mediaServerConnection.field.jellyfinForgotPasswordUrl':
+    'URL для сброса пароля',
+  'lumen.mediaServerConnection.field.port': 'Порт сервера',
+  'lumen.mediaServerConnection.field.urlBase': 'Базовый путь сервера',
+  'lumen.mediaServerConnection.field.webAppUrl': 'URL веб-приложения Plex',
+  'lumen.mediaServerConnection.local': 'Локальное',
+  'lumen.mediaServerConnection.noServers': 'Серверы Plex не найдены.',
+  'lumen.mediaServerConnection.recommended': 'Рекомендуется',
+  'lumen.mediaServerConnection.remote': 'Удалённое',
+  'lumen.mediaServerConnection.saveConnection':
+    'Сохранить подключение к {provider}',
+  'lumen.mediaServerConnection.saveFailed':
+    'Не удалось сохранить подключение к {provider}. Проверьте адрес и учётные данные, затем попробуйте ещё раз.',
+  'lumen.mediaServerConnection.saved': 'Настройки подключения сохранены.',
+  'lumen.mediaServerConnection.savedKey': 'Сохранённый ключ',
+  'lumen.mediaServerConnection.tautulliField.apiKey': 'Ключ API Tautulli',
+  'lumen.mediaServerConnection.tautulliField.externalHostname':
+    'Внешний URL Tautulli',
+  'lumen.mediaServerConnection.tautulliField.ip': 'Имя хоста Tautulli',
+  'lumen.mediaServerConnection.tautulliField.port': 'Порт Tautulli',
+  'lumen.mediaServerConnection.tautulliField.urlBase': 'Базовый путь Tautulli',
+  'lumen.mediaServerConnection.unreachable':
+    'Ни одно из найденных подключений к Plex недоступно.',
+  'lumen.mediaServerConnection.unreachableShort': 'Недоступно',
+  'lumen.mediaServerConnection.useHttps': 'Использовать HTTPS',
+  'lumen.mediaServerConnection.useHttpsTautulli':
+    'Использовать HTTPS для Tautulli',
+  'lumen.metadata.bookshelfCatalog': 'Каталог Bookshelf',
+  'lumen.metadata.bookshelfCatalogHelp':
+    'Доступ к Hardcover настраивается на подключённом сервере BookshelfNG или rreading-glasses. Общедоступные экземпляры сами управляют своими учётными данными для доступа к Hardcover.',
+  'lumen.metadata.connected': 'Подключено',
+  'lumen.metadata.credentials': 'Учётные данные для доступа к метаданным',
+  'lumen.metadata.credentialsSaveFailed':
+    'Не удалось сохранить учётные данные для доступа к метаданным.',
+  'lumen.metadata.credentialsSaved':
+    'Учётные данные для доступа к метаданным сохранены.',
+  'lumen.metadata.failed': 'Не удалось',
+  'lumen.metadata.field.anime': 'Источник метаданных аниме',
+  'lumen.metadata.field.bookCatalogProvider': 'Основной каталог книг',
+  'lumen.metadata.field.languages': 'Разрешённые языки книг',
+  'lumen.metadata.field.maxConcurrentRequests':
+    'Максимум одновременных запросов',
+  'lumen.metadata.field.maxRequestsPerSecond': 'Максимум запросов в секунду',
+  'lumen.metadata.field.tv': 'Источник метаданных сериалов',
+  'lumen.metadata.invalidValues':
+    'Введите значения из допустимого диапазона или укажите языки в нужном формате.',
+  'lumen.metadata.loadingCredentials': 'Загрузка данных доступа…',
+  'lumen.metadata.notTested': 'Не проверено',
+  'lumen.metadata.providers': 'Источники',
+  'lumen.metadata.removeSaved': 'Удалить сохранённые данные',
+  'lumen.metadata.save': 'Сохранить',
+  'lumen.metadata.saveCredentials': 'Сохранить данные доступа к метаданным',
+  'lumen.metadata.saveFailed': 'Не удалось сохранить настройки метаданных.',
+  'lumen.metadata.confirmFailed':
+    'Не удалось подтвердить сохранённые настройки метаданных.',
+  'lumen.metadata.saved': 'Настройки сохранены.',
+  'lumen.metadata.savedCredential': 'Данные доступа сохранены',
+  'lumen.metadata.section.books': 'Ограничения по языку книг',
+  'lumen.metadata.section.music': 'Метаданные музыки',
+  'lumen.metadata.section.video': 'Сериалы и аниме',
+  'lumen.metadata.test': 'Проверить',
+  'lumen.metadata.testFailed': 'Не удалось проверить источники метаданных.',
+  'lumen.metadata.title': 'Источники метаданных',
+  'lumen.metadata.help.video':
+    'Выберите источник метаданных для сериалов и аниме.',
+  'lumen.metadata.help.music':
+    'Задайте лимиты запросов к Cover Art Archive и проверьте оба источника метаданных музыки.',
+  'lumen.metadata.help.books':
+    'Введите через запятую до 50 трёхбуквенных кодов языков, например eng, fre или ger. Оставьте поле пустым, чтобы разрешить все языки. Если действуют ограничения, для запроса нужно подтверждённое издание на одном из разрешённых языков.',
+  'lumen.metadata.credential.comicVineApiKey': 'Ключ API ComicVine',
+  'lumen.metadata.credential.metronToken': 'Токен API Metron',
+  'lumen.metadata.credential.googleBooksApiKey': 'Ключ API Google Books',
+  'lumen.metadata.credential.youtubeApiKey': 'Ключ YouTube Data API',
+  'lumen.metadata.loadingSettings': 'Загрузка настроек…',
+  'lumen.metadata.loadFailedTitle':
+    'Не удалось загрузить настройки метаданных.',
+  'lumen.metadata.credentialsLoadFailedTitle':
+    'Не удалось загрузить данные доступа к метаданным.',
+  'lumen.migration.addServiceFirst':
+    'Чтобы перенести библиотеку BookshelfNG, добавьте этот сервис в настройках сервисов SeerrNG.',
+  'lumen.migration.allCurrentFolders': 'Все текущие папки',
+  'lumen.migration.alreadyAtDestination': 'Уже в папке назначения',
+  'lumen.migration.audiobooks': 'Аудиокниги',
+  'lumen.migration.authorFileCounts':
+    'Медиафайлы: {media} · сопутствующие файлы: {sidecars} · отсутствуют: {missing}',
+  'lumen.migration.authorPages': 'Страницы авторов',
+  'lumen.migration.authors': 'Авторы',
+  'lumen.migration.availableSpace': 'Свободно: {space}.',
+  'lumen.migration.books': 'Книги',
+  'lumen.migration.bookshelfLibrary': 'Библиотека Bookshelf',
+  'lumen.migration.bookshelfService': 'Сервис Bookshelf',
+  'lumen.migration.bookshelfServices': 'Сервисы Bookshelf',
+  'lumen.migration.cannotStart':
+    'По результатам проверки перенос нельзя запустить. Просмотрите список конфликтов и предупреждений.',
+  'lumen.migration.chooseRootFolder': 'Выбрать корневую папку',
+  'lumen.migration.clearSelection': 'Снять выделение',
+  'lumen.migration.confirmMove':
+    'Я проверил результаты и хочу, чтобы BookshelfNG перенёс эти файлы.',
+  'lumen.migration.conflict': 'Конфликт: {message}',
+  'lumen.migration.contacting': 'Подключение к BookshelfNG…',
+  'lumen.migration.currentFolder': 'Текущая папка',
+  'lumen.migration.description':
+    'Переносите файлы книг и аудиокниг между корневыми папками в пределах одной базы данных BookshelfNG. Перед подтверждением переноса можно проверить файлы, возможные конфликты и свободное место на диске.',
+  'lumen.migration.destinationRootFolder': 'Корневая папка назначения',
+  'lumen.migration.filterAuthors': 'Фильтр авторов',
+  'lumen.migration.libraryLoadFailed':
+    'Не удалось загрузить библиотеку Bookshelf',
+  'lumen.migration.libraryLoading': 'Загрузка библиотеки Bookshelf…',
+  'lumen.migration.mediaFormat': 'Формат медиа',
+  'lumen.migration.movePreview': 'Результаты проверки переноса',
+  'lumen.migration.moveStatus': 'Перенос {id}: {status}',
+  'lumen.migration.nextPage': 'Следующая страница',
+  'lumen.migration.noAuthorsMatch':
+    'Нет авторов, соответствующих этим фильтрам.',
+  'lumen.migration.noIndividualFiles':
+    'BookshelfNG не предоставил список отдельных файлов.',
+  'lumen.migration.pageOf': 'Страница {page} из {total}',
+  'lumen.migration.previewCounts':
+    'Авторы: {authors} · Медиафайлы: {media} · Сопутствующие файлы: {sidecars} · Отсутствующие файлы (будут пропущены): {missing}',
+  'lumen.migration.previewFailed':
+    'Не удалось выполнить предварительную проверку переноса.',
+  'lumen.migration.previewMove': 'Проверить перенос',
+  'lumen.migration.previousPage': 'Предыдущая страница',
+  'lumen.migration.registeredFiles': 'Зарегистрировано файлов: {count}',
+  'lumen.migration.requiredSpace': 'Для копирования требуется: {space}.',
+  'lumen.migration.retry': 'Повторить',
+  'lumen.migration.reviewAuthorsFiles': 'Проверить авторов и файлы',
+  'lumen.migration.selectAuthor': 'Выбрать: {name}',
+  'lumen.migration.selectMatchingAuthors': 'Выбрать авторов по фильтрам',
+  'lumen.migration.selectedAuthors':
+    'Выбрано авторов: {count}. За один раз можно обработать до 1 000 авторов.',
+  'lumen.migration.servicesLoadFailed':
+    'Не удалось загрузить сервисы Bookshelf',
+  'lumen.migration.servicesLoading': 'Загрузка сервисов Bookshelf…',
+  'lumen.migration.spaceUnavailable':
+    'Не удалось определить объём свободного места в папке назначения.',
+  'lumen.migration.startFailed':
+    'Не удалось запустить перенос. Проверьте BookshelfNG, прежде чем снова запускать предварительную проверку.',
+  'lumen.migration.startMove': 'Начать перенос',
+  'lumen.migration.statusRefreshFailed':
+    'Не удалось обновить статус. Возможно, BookshelfNG всё ещё переносит файлы.',
+  'lumen.migration.title': 'Перенос библиотеки Bookshelf',
+  'lumen.migration.tooManyAuthors':
+    'BookshelfNG вернул только первые 10 000 авторов. Сузьте список, прежде чем выбрать группу для переноса.',
+  'lumen.migration.warning': 'Предупреждение: {message}',
+  'lumen.movie.action.request': 'Запросить',
+  'lumen.movie.action.request4k': 'Запросить в 4K',
+  'lumen.movie.action.request4kApproval': 'Отправить запрос на 4K на одобрение',
+  'lumen.movie.3d.available': 'Версия в 3D есть в библиотеке',
+  'lumen.movie.3d.downloading': 'Версия в 3D загружается',
+  'lumen.movie.3d.request': 'Запросить в 3D',
+  'lumen.movie.3d.requested': 'Версия в 3D запрошена',
+  'lumen.movie.3d.sent': 'Запрос на версию в 3D отправлен',
+  'lumen.movie.action.requestApproval': 'Отправить на одобрение',
+  'lumen.movie.action.requestOnRelease': 'Запросить · загрузится после выхода',
+  'lumen.movie.fact.budget': 'Бюджет',
+  'lumen.movie.fact.collection': 'Коллекция',
+  'lumen.movie.fact.director': 'Режиссёр',
+  'lumen.movie.fact.notYet': 'Пока нет',
+  'lumen.movie.fact.originalLanguage': 'Язык оригинала',
+  'lumen.movie.fact.productionCountries': 'Страны производства',
+  'lumen.movie.fact.productionStudios': 'Студии-производители',
+  'lumen.movie.fact.rated': 'Возрастной рейтинг',
+  'lumen.movie.fact.releaseDates': 'Даты выхода',
+  'lumen.movie.fact.released': 'Выход',
+  'lumen.movie.fact.requested': 'Запрошено',
+  'lumen.movie.fact.revenue': 'Кассовые сборы',
+  'lumen.movie.fact.runtime': 'Длительность',
+  'lumen.movie.fact.status': 'Статус',
+  'lumen.movie.fact.streamingProviders': 'Стриминговые сервисы',
+  'lumen.movie.playbackUnavailable': 'Воспроизведение в 4K недоступно.',
+  'lumen.movie.watch4kOn': 'Смотреть в 4K на {server}',
+  'lumen.movie.policy.cancel': 'Отмена',
+  'lumen.movie.policy.requestAnyway': 'Всё равно запросить',
+  'lumen.movie.policy.title': 'Правила запросов для стриминга',
+  'lumen.movie.recommendations': 'Рекомендации',
+  'lumen.movie.relatedTitles': 'Связанные материалы',
+  'lumen.movie.similar': 'Похожие фильмы',
+  'lumen.movie.theaters': 'В кинотеатрах с {date}',
+  'lumen.music.albumLoadFailure': 'Не удалось загрузить альбом',
+  'lumen.music.albums': 'Альбомы',
+  'lumen.music.anyQuality': 'Любое качество',
+  'lumen.music.anyReleaseType': 'Любой тип релиза',
+  'lumen.music.applyFilters': 'Применить фильтры музыки',
+  'lumen.music.artistLoadFailure': 'Не удалось загрузить данные об исполнителе',
+  'lumen.music.similarArtists': 'Похожие исполнители',
+  'lumen.music.artistMatch': 'Совпадение по исполнителю',
+  'lumen.music.clearExactArtist': 'Сбросить точный выбор исполнителя',
+  'lumen.music.clearFilters': 'Сбросить фильтры музыки',
+  'lumen.music.clearGenre': 'Сбросить жанр: {genre}',
+  'lumen.music.collectorPicks': 'Выбор коллекционеров',
+  'lumen.music.discoveryFilters': 'Фильтры обзора музыки',
+  'lumen.music.durationMinutes': '{duration} мин',
+  'lumen.music.eps': 'Мини-альбомы',
+  'lumen.music.fact.artist': 'Исполнитель',
+  'lumen.music.fact.from': 'Откуда',
+  'lumen.music.fact.label': 'Лейбл',
+  'lumen.music.fact.released': 'Дата выхода',
+  'lumen.music.fact.type': 'Тип',
+  'lumen.music.filter.artist': 'Исполнитель',
+  'lumen.music.filter.genre': 'Жанр',
+  'lumen.music.filter.releasedFrom': 'Дата выхода с',
+  'lumen.music.filter.releasedThrough': 'Дата выхода по',
+  'lumen.music.filterByArtist': 'Фильтровать по исполнителю',
+  'lumen.music.importPlaylist': 'Импортировать плейлист',
+  'lumen.music.inLibrary': 'В медиатеке',
+  'lumen.music.loadFailureTitle': 'Не удалось загрузить музыку',
+  'lumen.music.loadMoreFailure': 'Не удалось загрузить ещё.',
+  'lumen.music.loading': 'Загрузка…',
+  'lumen.music.loadingMore': 'Загружаем ещё…',
+  'lumen.music.noMatchingArtists': 'Подходящих исполнителей не найдено.',
+  'lumen.music.noReleases': 'Релизы не указаны',
+  'lumen.music.showAll': 'Показать все',
+  'lumen.music.showLess': 'Свернуть',
+  'lumen.music.nothingHere': 'Здесь ничего нет',
+  'lumen.music.plays': 'Прослушиваний: {count}',
+  'lumen.music.releaseCountMany': 'Релизов: {count}',
+  'lumen.music.releaseCountOne': '{count} релиз',
+  'lumen.music.releaseType.album': 'Альбом',
+  'lumen.music.releaseType.audio drama': 'Аудиоспектакль',
+  'lumen.music.releaseType.audiobook': 'Аудиокнига',
+  'lumen.music.releaseType.broadcast': 'Эфир',
+  'lumen.music.releaseType.compilation': 'Сборник',
+  'lumen.music.releaseType.demo': 'Демо',
+  'lumen.music.releaseType.dj-mix': 'Диджейский микс',
+  'lumen.music.releaseType.ep': 'EP',
+  'lumen.music.releaseType.field recording': 'Полевая запись',
+  'lumen.music.releaseType.interview': 'Интервью',
+  'lumen.music.releaseType.live': 'Концертная запись',
+  'lumen.music.releaseType.mixtape/street': 'Микстейп / уличный релиз',
+  'lumen.music.releaseType.other': 'Другое',
+  'lumen.music.releaseType.remix': 'Ремикс',
+  'lumen.music.releaseType.single': 'Сингл',
+  'lumen.music.releaseType.soundtrack': 'Саундтрек',
+  'lumen.music.releaseType.spokenword': 'Разговорный жанр',
+  'lumen.music.releaseTypeHint': 'Попробуйте выбрать другой тип релиза.',
+  'lumen.music.releaseTypes': 'Типы релизов',
+  'lumen.music.requestAlbum': 'Запросить альбом',
+  'lumen.music.listenOn': 'Слушать на {server}',
+  'lumen.music.retry': 'Повторить',
+  'lumen.music.retryArtistLookup': 'Повторить поиск исполнителя',
+  'lumen.music.searchHint':
+    'Попробуйте сократить запрос или указать только исполнителя.',
+  'lumen.music.searchPlaceholder': 'Поиск альбомов и исполнителей…',
+  'lumen.music.showMore': 'Показать больше музыки',
+  'lumen.music.sinceYear': 'С {year} года',
+  'lumen.music.singles': 'Синглы',
+  'lumen.music.sort': 'Сортировка',
+  'lumen.music.sort.leastPlayed': 'Реже всего слушают',
+  'lumen.music.sort.month': 'За этот месяц',
+  'lumen.music.sort.monthAscending': 'За этот месяц (по возрастанию)',
+  'lumen.music.sort.mostPlayed': 'Чаще всего слушают',
+  'lumen.music.sort.newest': 'Сначала новые',
+  'lumen.music.sort.oldest': 'Сначала старые',
+  'lumen.music.sort.recommended': 'По рекомендациям',
+  'lumen.music.sort.recommendedAscending': 'По рекомендациям (по возрастанию)',
+  'lumen.music.sort.week': 'За эту неделю',
+  'lumen.music.sort.weekAscending': 'За эту неделю (по возрастанию)',
+  'lumen.music.sort.year': 'За этот год',
+  'lumen.music.sort.yearAscending': 'За этот год (по возрастанию)',
+  'lumen.music.subtitle':
+    'Запросите альбом, и он появится в вашей музыкальной библиотеке.',
+  'lumen.music.title': 'Музыка',
+  'lumen.music.oneSong': '1 песня',
+  'lumen.music.playCount': 'Прослушивания: {count}',
+  'lumen.music.playCount.zero': '{count} прослушиваний',
+  'lumen.music.playCount.one': '{count} прослушивание',
+  'lumen.music.playCount.two': '{count} прослушивания',
+  'lumen.music.playCount.few': '{count} прослушивания',
+  'lumen.music.playCount.many': '{count} прослушиваний',
+  'lumen.music.playCount.other': '{count} прослушивания',
+  'lumen.music.trackCountMany': 'Треков: {count}',
+  'lumen.music.trackCountOne': '{count} трек',
+  'lumen.music.trackRequests': 'Запросы на треки',
+  'lumen.music.tracks': 'Треки',
+  'lumen.music.useArtistText': 'Использовать введённое имя исполнителя',
+  'lumen.music.viewDiscography': 'Смотреть дискографию',
+  'lumen.music.viewArtists': 'Смотреть исполнителей',
+  'lumen.music.albumArtist': 'Исполнитель альбома',
+  'lumen.music.trackArtist': 'Исполнитель трека',
+  'lumen.myMedia.catalogMatches': 'совпадения в каталоге',
+  'lumen.myMedia.couldNotLoad': 'Не удалось загрузить: {what}',
+  'lumen.myMedia.enableWrites':
+    'Хотите обновлять отметки о просмотре из раздела «Мои медиа»?',
+  'lumen.myMedia.enableWritesLink':
+    'Разрешить запись в разделе «Связанные аккаунты»',
+  'lumen.myMedia.invalidAccounts':
+    'Некорректный ответ со списком связанных аккаунтов.',
+  'lumen.myMedia.invalidLibrary': 'Некорректный ответ с данными библиотеки.',
+  'lumen.myMedia.manageAccounts': 'Управление связанными аккаунтами',
+  'lumen.myMedia.noLibraries': 'Нет доступных библиотек медиасервера.',
+  'lumen.myMedia.noSource':
+    'Подключите медиасервер или аккаунт сервиса отслеживания, чтобы просматривать библиотеку.',
+  'lumen.myMedia.pages': 'Страницы библиотеки',
+  'lumen.myMedia.scan': 'Сканировать библиотеку',
+  'lumen.myMedia.scanFailed':
+    'Не удалось просканировать библиотеку. Попробуйте ещё раз.',
+  'lumen.myMedia.scanInvalidNext':
+    'При сканировании библиотеки получено некорректное значение для следующей страницы.',
+  'lumen.myMedia.tracking.cancel': 'Отмена',
+  'lumen.myMedia.tracking.confirmBody':
+    'Обновить отметку о просмотре «{title}» в аккаунте сервиса отслеживания?',
+  'lumen.myMedia.tracking.confirmFailed':
+    'Не удалось подтвердить обновление отметки о просмотре. Проверьте аккаунт, прежде чем повторить попытку.',
+  'lumen.myMedia.tracking.episode': 'Отслеживание эпизода',
+  'lumen.myMedia.tracking.episodeConfirmBody':
+    'Снять отметку о просмотре: «{title}», сезон {season}, эпизод {episode}?',
+  'lumen.myMedia.tracking.episodeConfirmTitle':
+    'Отметить эпизод как непросмотренный?',
+  'lumen.myMedia.tracking.episodesWatched': 'Просмотренные эпизоды',
+  'lumen.myMedia.tracking.individualEpisodes':
+    'Отслеживать эпизоды по отдельности',
+  'lumen.myMedia.tracking.invalidEpisodes':
+    'Некорректный ответ с данными эпизодов.',
+  'lumen.myMedia.tracking.invalidSeasons':
+    'Некорректный ответ на запрос сезонов.',
+  'lumen.myMedia.tracking.invalidStatus':
+    'Сервис вернул некорректный ответ на запрос статуса просмотра.',
+  'lumen.myMedia.tracking.loadingEpisodes': 'Загрузка серий…',
+  'lumen.myMedia.tracking.loadingSeasons': 'Загрузка сезонов…',
+  'lumen.myMedia.tracking.loadingStatus':
+    'Загрузка статуса просмотра серий из сервиса…',
+  'lumen.myMedia.tracking.markEpisodeUnwatched':
+    'Отметить серию как непросмотренную',
+  'lumen.myMedia.tracking.markEpisodeWatched':
+    'Отметить серию как просмотренную',
+  'lumen.myMedia.tracking.markUnwatched': 'Отметить как непросмотренное',
+  'lumen.myMedia.tracking.markWatched': 'Отметить как просмотренное',
+  'lumen.myMedia.tracking.noEpisodes': 'Нет доступных серий.',
+  'lumen.myMedia.tracking.noSeasons': 'Нет доступных сезонов.',
+  'lumen.myMedia.tracking.notConfirmed':
+    'Сервис не подтвердил обновление. Проверьте свой аккаунт, прежде чем повторить попытку.',
+  'lumen.myMedia.tracking.pending':
+    'Сервис ещё обрабатывает обновление. Проверьте свой аккаунт, прежде чем повторить попытку.',
+  'lumen.myMedia.tracking.providerEpisodeStatus':
+    'статус просмотра серий в сервисе',
+  'lumen.myMedia.tracking.rating': 'Оценка (0–10)',
+  'lumen.myMedia.tracking.rejected':
+    'Обновление данных отслеживания отклонено.',
+  'lumen.myMedia.tracking.saveProgress': 'Сохранить прогресс',
+  'lumen.myMedia.tracking.saveRating': 'Сохранить оценку',
+  'lumen.myMedia.tracking.season': 'Отслеживаемый сезон',
+  'lumen.myMedia.tracking.seasonEpisodes': 'серии сезона',
+  'lumen.myMedia.tracking.seriesSeasons': 'сезоны сериала',
+  'lumen.myMedia.tracking.unavailable': 'Статус просмотра недоступен.',
+  'lumen.myMedia.tracking.unwatched': 'В сервисе отмечено как непросмотренное.',
+  'lumen.myMedia.tracking.unwatchedConfirmTitle':
+    'Отметить как непросмотренное?',
+  'lumen.myMedia.tracking.update': 'Обновить данные отслеживания',
+  'lumen.myMedia.tracking.updated': 'Данные отслеживания в сервисе обновлены.',
+  'lumen.myMedia.tracking.watched': 'В сервисе отмечено как просмотренное.',
+  'lumen.myMedia.tracking.watchedConfirmTitle': 'Отметить как просмотренное?',
+  'lumen.myMedia.yourLibrary': 'ваша медиатека',
+  'lumen.nav.administration': 'Администрирование',
+  'lumen.nav.comicsManga': 'Комиксы и манга',
+  'lumen.nav.games': 'Игры',
+  'lumen.manageVideo.open': 'Управление',
+  'lumen.manageVideo.title': 'Управление: {title}',
+  'lumen.manageVideo.notAvailable': 'Недоступно',
+  'lumen.manageVideo.mediaFormat': 'Тип медиа и формат',
+  'lumen.manageVideo.movie': 'Фильм',
+  'lumen.manageVideo.series': 'Сериал',
+  'lumen.manageVideo.releaseDate': 'Дата выхода',
+  'lumen.manageVideo.runtime': 'Продолжительность',
+  'lumen.manageVideo.genres': 'Жанры',
+  'lumen.manageVideo.director': 'Режиссёр',
+  'lumen.manageVideo.creator': 'Создатель',
+  'lumen.manageVideo.studio': 'Студия',
+  'lumen.manageVideo.network': 'Телеканал',
+  'lumen.manageVideo.titleDetails': 'Сведения о материале',
+  'lumen.manageVideo.pending': 'Запрошено',
+  'lumen.manageVideo.processing': 'В обработке',
+  'lumen.manageVideo.partial': 'Частично доступно',
+  'lumen.manageVideo.available': 'Доступно',
+  'lumen.manageVideo.blocklisted': 'В списке блокировки',
+  'lumen.manageVideo.unknown': 'Неизвестно',
+  'lumen.manageVideo.waitingApproval': 'Ожидает одобрения',
+  'lumen.manageVideo.approved': 'Одобрено',
+  'lumen.manageVideo.declined': 'Отклонено',
+  'lumen.manageVideo.failed': 'Ошибка',
+  'lumen.manageVideo.completed': 'Завершено',
+  'lumen.manageVideo.availability': 'Доступность',
+  'lumen.manageVideo.requests': 'Запросы',
+  'lumen.manageVideo.noRequests':
+    'С этим материалом не связано ни одного запроса.',
+  'lumen.manageVideo.unknownUser': 'Неизвестный пользователь',
+  'lumen.manageVideo.openRequests': 'Открыть связанные запросы',
+  'lumen.manageVideo.downloads': 'Загрузки',
+  'lumen.manageVideo.episodeDownloadTitle':
+    '{title}: сезон {seasonNumber}, серия {episodeNumber}',
+  'lumen.manageVideo.services': 'Сервисы',
+  'lumen.manageVideo.openService': 'Открыть в {service}',
+  'lumen.manageVideo.library': 'Проверенные копии в библиотеке',
+  'lumen.manageVideo.libraryFailed':
+    'Не удалось проверить все сервисы библиотеки.',
+  'lumen.manageVideo.libraryLoading':
+    'Проверяем настроенные сервисы библиотеки…',
+  'lumen.manageVideo.retry': 'Повторить',
+  'lumen.manageVideo.copyCount': 'Проверенных копий в библиотеке: {count}',
+  'lumen.manageVideo.noCopies':
+    'В библиотеке не найдено ни одной проверенной копии.',
+  'lumen.manageVideo.deleteFromLibrary': 'Удалить из библиотеки',
+  'lumen.manageVideo.clearStale':
+    'Сбросить устаревший статус доступности для качества {quality}',
+  'lumen.manageVideo.confirmRemoveTitle': 'Удалить из библиотеки?',
+  'lumen.manageVideo.confirmRemoveBody':
+    'Перечисленные ниже проверенные копии будут удалены вместе с файлами. Это действие нельзя отменить.',
+  'lumen.manageVideo.confirmClearTitle':
+    'Сбросить устаревший статус доступности?',
+  'lumen.manageVideo.confirmClearBody':
+    'Будет сброшен только статус доступности, который по результатам проверки оказался устаревшим. Медиафайлы и запросы не будут удалены.',
+  'lumen.manageVideo.clearQuality':
+    'Сбросить статус доступности материала «{title}» в качестве {quality}?',
+  'lumen.manageVideo.delete': 'Удалить проверенные копии',
+  'lumen.manageVideo.clear': 'Сбросить доступность',
+  'lumen.manageVideo.cancel': 'Отмена',
+  'lumen.manageVideo.working': 'Выполняется…',
+  'lumen.manageVideo.planChanged':
+    'Состояние медиатеки изменилось после проверки. Обновите план и проверьте его ещё раз.',
+  'lumen.manageVideo.actionFailed':
+    'Не удалось выполнить действие. Обновите план для медиатеки и повторите попытку.',
+  'lumen.manageVideo.deleteRequest': 'Удалить запрос',
+  'lumen.manageVideo.deleteRequestAction': 'Удалить запрос № {id}',
+  'lumen.manageVideo.confirmDeleteRequestTitle': 'Удалить запрос?',
+  'lumen.manageVideo.confirmDeleteRequestBody':
+    'Выбранный запрос и его история будут удалены. Если добавление уже началось, оно может быть отменено. Это действие нельзя отменить.',
+  'lumen.manageVideo.deleteRequestFailed':
+    'Не удалось удалить запрос. Обновите страницу и повторите попытку.',
+  'lumen.manageVideo.playbackHistory': 'История воспроизведения',
+  'lumen.manageVideo.past7Days': 'За последние 7 дней',
+  'lumen.manageVideo.past30Days': 'За последние 30 дней',
+  'lumen.manageVideo.allTime': 'За всё время',
+  'lumen.manageVideo.playCount': 'Воспроизведений: {count}',
+  'lumen.manageVideo.playCount.zero': '{count} воспроизведений',
+  'lumen.manageVideo.playCount.one': '{count} воспроизведение',
+  'lumen.manageVideo.playCount.two': '{count} воспроизведения',
+  'lumen.manageVideo.playCount.few': '{count} воспроизведения',
+  'lumen.manageVideo.playCount.many': '{count} воспроизведений',
+  'lumen.manageVideo.playCount.other': '{count} воспроизведения',
+  'lumen.manageVideo.playedBy': 'Кто смотрел',
+  'lumen.manageVideo.playbackHours': 'Часов воспроизведения: {hours}',
+  'lumen.manageVideo.jellystatActivity': 'Статистика просмотров в Jellystat',
+  'lumen.manageVideo.openTautulli': 'Открыть в Tautulli',
+  'lumen.manageVideo.close': 'Закрыть',
+  'lumen.manageVideo.blocklist': 'Список блокировки',
+  'lumen.manageVideo.issues': 'Проблемы',
+  'lumen.manageVideo.noIssues':
+    'Для этого материала нет сообщений о проблемах.',
+  'lumen.manageVideo.openIssue': 'Открыта',
+  'lumen.manageVideo.resolved': 'Решена',
+  'lumen.manageVideo.issueLink': 'Проблема № {id} · {status}',
+  'lumen.manageVideo.closeIssues': 'Закрыть открытые проблемы',
+  'lumen.manageVideo.deleteIssues': 'Удалить все проблемы',
+  'lumen.manageVideo.closeIssuesConfirm': 'Закрыть открытые проблемы?',
+  'lumen.manageVideo.deleteIssuesConfirm': 'Удалить все проблемы?',
+  'lumen.manageVideo.closeIssuesBody':
+    'Открытые проблемы этого материала будут отмечены как решённые. Их история сохранится.',
+  'lumen.manageVideo.deleteIssuesBody':
+    'Все сообщения о проблемах этого материала и комментарии к ним будут удалены без возможности восстановления.',
+  'lumen.manageVideo.issueActionFailed':
+    'Некоторые проблемы могли уже измениться. Обновите страницу материала и проверьте оставшиеся проблемы.',
+  'lumen.manageVideo.issuesClosed': 'Открытые проблемы отмечены как решённые.',
+  'lumen.manageVideo.issuesDeleted': 'Все проблемы удалены.',
+  'lumen.nav.lumenSettings': 'Настройки для участников',
+  'lumen.nav.more': 'Ещё',
+  'lumen.nav.pendingRequests': 'Запросы на рассмотрении: {count}',
+  'lumen.nav.openIssues': 'Открытые проблемы: {count}',
+  'lumen.nav.unreadFollowUpdates': 'Непрочитанные обновления: {count}',
+  'lumen.nav.aboutVersionStatus': 'О SeerrNG: {status}',
+  'lumen.nav.stableBuild': 'Стабильная сборка SeerrNG',
+  'lumen.nav.mainBuild': 'Основная сборка SeerrNG',
+  'lumen.nav.localBuild': 'Локальная сборка',
+  'lumen.nav.updateAvailable': 'Доступно обновление',
+  'lumen.nav.versionCheckUnavailable': 'Проверка обновлений недоступна',
+  'lumen.nav.versionOutOfDate': 'Версия устарела',
+  'lumen.nav.oneCommitBehind': 'Отставание на 1 коммит',
+  'lumen.nav.commitsBehind': 'Отставание в коммитах: {count}',
+  'lumen.nav.seerrAdministration': 'Администрирование',
+  'lumen.nav.signedIn': 'Вход выполнен',
+  'lumen.notifications.accountSettings': 'Настройки аккаунта',
+  'lumen.notifications.addPublicKey':
+    'Добавьте открытый ключ, чтобы шифровать уведомления по электронной почте.',
+  'lumen.notifications.allowBrowserNotifications':
+    'Разрешите уведомления в браузере, чтобы зарегистрировать это устройство.',
+  'lumen.notifications.browserDeviceName': 'Устройство браузера',
+  'lumen.notifications.browserDeviceRemoved': 'Устройство браузера удалено.',
+  'lumen.notifications.browserPushDisabled':
+    'Регистрация браузеров для push-уведомлений отключена. Проверьте настройки уведомлений.',
+  'lumen.notifications.browserRegisterFailure':
+    'Не удалось зарегистрировать этот браузер. Попробуйте ещё раз.',
+  'lumen.notifications.browserRegistered': 'Этот браузер зарегистрирован.',
+  'lumen.notifications.browserRegistrationRequirements':
+    'Для регистрации нужен совместимый браузер и защищённое соединение.',
+  'lumen.notifications.browserRemoveFailure':
+    'Не удалось удалить устройство браузера. Попробуйте ещё раз.',
+  'lumen.notifications.chooseEvents':
+    'Выберите, о каких событиях получать уведомления.',
+  'lumen.notifications.confirmPublicKeyFailure':
+    'Не удалось подтвердить сохранённый ключ. Перезагрузите страницу настроек и попробуйте ещё раз.',
+  'lumen.notifications.confirmRemoveKey': 'Подтвердите удаление ключа',
+  'lumen.notifications.confirmRemovePublicKey':
+    'Удалить ключ и отключить шифрование уведомлений с помощью OpenPGP?',
+  'lumen.notifications.disableThisBrowser': 'Отключить этот браузер',
+  'lumen.notifications.discordIdLimit':
+    'Введите не более десяти действительных ID пользователей Discord, по одному на строку.',
+  'lumen.notifications.discordIdRequired':
+    'Укажите хотя бы один ID пользователя Discord, чтобы получать упоминания.',
+  'lumen.notifications.discordIdTip':
+    'Вводите по одному ID пользователя на строку. Сервер определяет, при каких событиях отправляются упоминания.',
+  'lumen.notifications.emailDisabled':
+    'На этом сервере уведомления по электронной почте отключены.',
+  'lumen.notifications.keepKey': 'Сохранить ключ',
+  'lumen.notifications.keepPushbulletToken':
+    'Токен доступа уже задан. Чтобы оставить его без изменений, не заполняйте поле для нового токена.',
+  'lumen.notifications.keepPushoverCredentials':
+    'Чтобы оставить текущие учётные данные, не заполняйте эти поля.',
+  'lumen.notifications.loadFailure':
+    'Не удалось загрузить настройки уведомлений.',
+  'lumen.notifications.loading': 'Загрузка настроек уведомлений…',
+  'lumen.notifications.loadingBrowserDevices': 'Загрузка устройств браузера…',
+  'lumen.notifications.openBot': 'Открыть @{bot}',
+  'lumen.notifications.optionalForumTopic': 'Для тем форума необязательно.',
+  'lumen.notifications.publicKeyConfigured':
+    'Для уведомлений по электронной почте задан открытый ключ.',
+  'lumen.notifications.publicKeyRemoved': 'Открытый ключ удалён.',
+  'lumen.notifications.publicKeySaveFailure':
+    'Не удалось сохранить открытый ключ. Попробуйте ещё раз.',
+  'lumen.notifications.publicKeySaved': 'Открытый ключ сохранён.',
+  'lumen.notifications.pushoverSounds': 'Звуки Pushover',
+  'lumen.notifications.registerThisBrowser': 'Зарегистрировать этот браузер',
+  'lumen.notifications.registeredAt': 'Дата регистрации: {date}',
+  'lumen.notifications.removeBrowserBody':
+    '{device} больше не будет получать push-уведомления SeerrNG.',
+  'lumen.notifications.removeBrowserTitle': 'Удалить это устройство браузера?',
+  'lumen.notifications.removePublicKey': 'Удалить открытый ключ',
+  'lumen.notifications.removePushbulletToken':
+    'Удалить токен и отключить уведомления о событиях через Pushbullet',
+  'lumen.notifications.removePushoverCredentials':
+    'Удалить учётные данные и отключить уведомления о событиях через Pushover',
+  'lumen.notifications.replacementAccessToken': 'Новый токен доступа',
+  'lumen.notifications.replacementApplicationToken': 'Новый токен приложения',
+  'lumen.notifications.replacementPublicKey': 'Новый открытый ключ OpenPGP',
+  'lumen.notifications.replacementUserKey':
+    'Новый ключ пользователя или группы',
+  'lumen.notifications.saveDiscord': 'Сохранить настройки Discord',
+  'lumen.notifications.savePreferences': 'Сохранить настройки {label}',
+  'lumen.notifications.savePublicKey': 'Сохранить открытый ключ',
+  'lumen.notifications.savePushbullet': 'Сохранить настройки Pushbullet',
+  'lumen.notifications.savePushover': 'Сохранить настройки Pushover',
+  'lumen.notifications.saveTelegram': 'Сохранить настройки Telegram',
+  'lumen.notifications.saving': 'Сохранение…',
+  'lumen.notifications.telegramEvents':
+    'Выберите, о каких событиях сообщать в Telegram.',
+  'lumen.notifications.telegramStartChat':
+    'Прежде чем включить уведомления, начните чат с настроенным ботом Telegram.',
+  'lumen.notifications.thisBrowser': 'Этот браузер',
+  'lumen.notifications.validationPushoverCredentials':
+    'Чтобы получать уведомления о событиях через Pushover, введите 30-символьный токен приложения и ключ пользователя или группы.',
+  'lumen.override.cancel': 'Отмена',
+  'lumen.override.choice.languageProfileId': 'Языковой профиль',
+  'lumen.override.choice.profileId': 'Профиль качества',
+  'lumen.override.choice.rootFolder': 'Корневая папка',
+  'lumen.override.chooseAddRemove': 'Выберите действие: добавить или удалить',
+  'lumen.override.chooseService': 'Выберите сервис',
+  'lumen.override.conditionHelp':
+    'Должны выполняться все заданные условия. Если значений несколько, разделите их запятыми.',
+  'lumen.override.delete': 'Удалить правило',
+  'lumen.override.deleteBody':
+    'Это правило больше не будет применяться к новым запросам.',
+  'lumen.override.deleteFailed':
+    'Не удалось удалить правило переопределения запросов.',
+  'lumen.override.deleteConfirmFailure':
+    'Сервер не подтвердил удаление правила. Не закрывайте это окно и попробуйте снова.',
+  'lumen.override.deleteTitle': 'Удаление правила переопределения',
+  'lumen.override.destinationChoices': 'варианты назначения',
+  'lumen.override.destinationLoadError':
+    'Не удалось загрузить варианты назначения',
+  'lumen.override.edit': 'Изменить правило',
+  'lumen.override.editRuleId': 'Изменить правило {id}',
+  'lumen.override.empty': 'Правила переопределения запросов не настроены.',
+  'lumen.override.field.genre': 'Жанры',
+  'lumen.override.field.keywords': 'Ключевые слова',
+  'lumen.override.field.language': 'Языки',
+  'lumen.override.field.languageProfileId': 'ID языкового профиля',
+  'lumen.override.field.productionCountries': 'Страны производства',
+  'lumen.override.field.profileId': 'ID профиля качества',
+  'lumen.override.field.rootFolder': 'Корневая папка',
+  'lumen.override.field.tags': 'ID тегов',
+  'lumen.override.field.users': 'ID пользователей',
+  'lumen.override.findConditions': 'Поиск условий по названию',
+  'lumen.override.findKeywords': 'Поиск ключевых слов',
+  'lumen.override.findUsers': 'Найти пользователей',
+  'lumen.override.genre': 'Жанр',
+  'lumen.override.language': 'Язык',
+  'lumen.override.languageCodes': 'Коды языков',
+  'lumen.override.loading':
+    'Загрузка правил переопределения настроек запросов…',
+  'lumen.override.lookupLoadError': 'Не удалось загрузить: {what}',
+  'lumen.override.newRule': 'Новое правило переопределения',
+  'lumen.override.previousService': 'Ранее выбранный сервис',
+  'lumen.override.productionCountries': 'страны производства',
+  'lumen.override.productionCountry': 'Страна производства',
+  'lumen.override.productionCountryCodes': 'Коды стран производства',
+  'lumen.override.requiredConditionSetting':
+    'Укажите хотя бы одно условие и одну настройку, которую нужно переопределить.',
+  'lumen.override.retry': 'Повторить',
+  'lumen.override.ruleTitle': '{service} · Правило {id}',
+  'lumen.override.rules': 'правила переопределения настроек запросов',
+  'lumen.override.rulesLoadError':
+    'Не удалось загрузить правила переопределения настроек запросов',
+  'lumen.override.saveFailed':
+    'Не удалось сохранить правило переопределения настроек запросов.',
+  'lumen.override.saveConfirmFailure':
+    'Сервер не подтвердил сохранение правила. Не закрывайте форму и попробуйте ещё раз.',
+  'lumen.override.saveRule': 'Сохранить правило',
+  'lumen.override.savedValue': 'Сохранённое значение ({value})',
+  'lumen.override.searchKeywords': 'Поиск по ключевым словам',
+  'lumen.override.searchUsers': 'Поиск пользователей',
+  'lumen.override.selected': 'выбрано',
+  'lumen.override.service': 'Сервис',
+  'lumen.override.service.lidarr': 'Lidarr',
+  'lumen.override.service.radarr': 'Radarr',
+  'lumen.override.service.readarr': 'Bookshelf',
+  'lumen.override.service.sonarr': 'Sonarr',
+  'lumen.override.serviceDefault':
+    'Использовать значение по умолчанию для сервиса',
+  'lumen.override.serviceLoadError': 'Не удалось загрузить сервисы {service}',
+  'lumen.override.serviceNames': 'названия сервисов {service}',
+  'lumen.override.serviceTags': 'Теги сервиса',
+  'lumen.override.services': 'сервисы {service}',
+  'lumen.override.title': 'Правила переопределения настроек запросов',
+  'lumen.override.tmdbGenreIds': 'Идентификаторы жанров TMDB',
+  'lumen.override.tmdbKeywordIds': 'Идентификаторы ключевых слов TMDB',
+  'lumen.override.user': 'Пользователь',
+  'lumen.permission.manageSettings': 'Управление настройками',
+  'lumen.permission.vote': 'Голосование',
+  'lumen.playlist.backToMusic': 'Назад к музыке',
+  'lumen.playlist.connect': 'Подключить Spotify',
+  'lumen.playlist.connectFailure': 'Не удалось подключить Spotify.',
+  'lumen.playlist.connected': 'Spotify подключён.',
+  'lumen.playlist.disconnect': 'Отключить Spotify',
+  'lumen.playlist.disconnectFailure': 'Не удалось отключить Spotify.',
+  'lumen.playlist.disconnected': 'Spotify отключён.',
+  'lumen.playlist.match.ambiguous': 'Несколько совпадений',
+  'lumen.playlist.match.matched': 'Совпадение найдено',
+  'lumen.playlist.match.unmatched': 'Совпадений нет',
+  'lumen.playlist.noMatches': 'Нет совпадений для проверки.',
+  'lumen.playlist.preview': 'Просмотреть совпадения',
+  'lumen.playlist.reconnect': 'Переподключить Spotify',
+  'lumen.playlist.requestAlbum': 'Запросить альбом',
+  'lumen.playlist.requestFailure': 'Не удалось отправить запрос.',
+  'lumen.playlist.requestSelected': 'Запросить выбранное ({count})',
+  'lumen.playlist.requestTrack': 'Запросить трек',
+  'lumen.playlist.requested': 'Запрошено',
+  'lumen.playlist.resolveFailure': 'Не удалось определить плейлист.',
+  'lumen.playlist.sourceCount': 'Треков в исходном плейлисте: {count}',
+  'lumen.playlist.title': 'Импорт плейлиста',
+  'lumen.playlist.trackRequests': 'Запросы на треки',
+  'lumen.playlist.urlLabel': 'Ссылка на плейлист Spotify или YouTube',
+  'lumen.providerDiscovery.accessHelp':
+    'Проверьте, что этот сервис включён и привязан к вашей учётной записи.',
+  'lumen.providerDiscovery.discover': 'Обзор',
+  'lumen.providerDiscovery.exploreFranchise': 'Посмотреть франшизу',
+  'lumen.providerDiscovery.feed': 'Лента сервиса',
+  'lumen.providerDiscovery.feed.anilistLibrary': 'Библиотека AniList',
+  'lumen.providerDiscovery.feed.anilistNextSeason':
+    'Следующий сезон на AniList',
+  'lumen.providerDiscovery.feed.anilistPopular': 'Популярное на AniList',
+  'lumen.providerDiscovery.feed.anilistTop': 'Лучшее по оценкам на AniList',
+  'lumen.providerDiscovery.feed.anilistTrending': 'В тренде на AniList',
+  'lumen.providerDiscovery.feed.mdblistPublicList': 'Публичный список MDBList',
+  'lumen.providerDiscovery.feed.traktHistory': 'История просмотров Trakt',
+  'lumen.providerDiscovery.feed.traktMovieRecommendations':
+    'Рекомендации фильмов от Trakt',
+  'lumen.providerDiscovery.feed.traktSeriesRecommendations':
+    'Рекомендации сериалов от Trakt',
+  'lumen.providerDiscovery.feed.traktWatchlist': 'Список просмотра Trakt',
+  'lumen.providerDiscovery.linkedAccounts': 'Привязанные аккаунты',
+  'lumen.providerDiscovery.listReference': 'Ссылка на список MDBList',
+  'lumen.providerDiscovery.loading': 'Загрузка ленты…',
+  'lumen.providerDiscovery.match.curated': 'Совпадение подобрано вручную',
+  'lumen.providerDiscovery.match.externalId': 'Сопоставлено по ID каталога',
+  'lumen.providerDiscovery.match.personal': 'Личное сопоставление',
+  'lumen.providerDiscovery.movie': 'Фильм',
+  'lumen.providerDiscovery.nextPage': 'Следующая страница',
+  'lumen.providerDiscovery.noCatalogueMatch': 'Нет совпадения в каталоге',
+  'lumen.providerDiscovery.noStableId':
+    'У этого материала нет постоянного ID у провайдера, поэтому сохранить сопоставление нельзя.',
+  'lumen.providerDiscovery.noTitles': 'На этой странице нет материалов.',
+  'lumen.providerDiscovery.noUnmatchedTitles':
+    'На этой странице нет материалов без совпадений.',
+  'lumen.providerDiscovery.openList': 'Открыть список',
+  'lumen.providerDiscovery.pageNumber': 'Страница {page}',
+  'lumen.providerDiscovery.pages': 'Страницы ленты провайдера',
+  'lumen.providerDiscovery.previousPage': 'Предыдущая страница',
+  'lumen.providerDiscovery.reconnectProvider': 'Переподключить провайдера',
+  'lumen.providerDiscovery.retryCountdown':
+    'Повторная попытка через {seconds} с.',
+  'lumen.providerDiscovery.series': 'Сериал',
+  'lumen.providerDiscovery.title': 'Обзор ленты провайдера',
+  'lumen.providerDiscovery.unmatchedMany':
+    'Материалов без совпадений на этой странице: {count}',
+  'lumen.providerDiscovery.unmatchedOne':
+    'Материалов без совпадений на этой странице: {count}',
+  'lumen.providerDiscovery.unmatchedOnly': 'Только без совпадений',
+  'lumen.providerDiscovery.what': 'лента провайдера',
+  'lumen.providerFailure.reconnect': 'Переподключить провайдера',
+  'lumen.providerFailure.retryCountdown':
+    'Повторная попытка через {seconds} с.',
+  'lumen.recordings.active': 'Активные',
+  'lumen.recordings.allStatuses': 'Все статусы',
+  'lumen.recordings.checking': 'Проверяем эфирное ТВ…',
+  'lumen.recordings.countSummary':
+    'Записано: {completed} · Не удалось записать: {failed}',
+  'lumen.recordings.emptyView':
+    'Нет записей, соответствующих выбранным фильтрам.',
+  'lumen.recordings.followUpdateFailed':
+    'Не удалось изменить отслеживание команды.',
+  'lumen.recordings.keep': 'Продолжить запись',
+  'lumen.recordings.liveTvStatus': 'Статус эфирного ТВ',
+  'lumen.recordings.loading': 'Загружаем записи…',
+  'lumen.recordings.statusLoadError':
+    'Не удалось загрузить статус эфирного ТВ.',
+  'lumen.recordings.loadingSchedules': 'Загружаем расписания команд…',
+  'lumen.recordings.loadingTeams': 'Загружаем отслеживаемые команды…',
+  'lumen.recordings.maxFollowedTeams': 'Можно отслеживать до 20 команд.',
+  'lumen.recordings.refresh': 'Обновить список записей',
+  'lumen.recordings.scope': 'Область',
+  'lumen.recordings.statusFilter': 'Фильтр по статусу',
+  'lumen.recordings.teamSchedules': 'расписания команд',
+  'lumen.recordings.updated': 'Запись обновлена.',
+  'lumen.relatedVideo.backToDetails': 'К подробностям',
+  'lumen.relatedVideo.empty': 'Ничего не найдено',
+  'lumen.relatedVideo.recommendations': 'Рекомендации',
+  'lumen.relatedVideo.similarMovies': 'Похожие фильмы',
+  'lumen.relatedVideo.similarSeries': 'Похожие сериалы',
+  'lumen.relatedVideo.what': 'похожие материалы',
+  'lumen.requestHistory.attempt': 'Попытка {count}',
+  'lumen.requestHistory.audiobook': 'Аудиокнига',
+  'lumen.requestHistory.changeRequest': 'Изменить',
+  'lumen.requestHistory.currentStatus': 'Текущий статус: {status}',
+  'lumen.requestHistory.downloadedSize': 'Загружено {complete} из {total}',
+  'lumen.requestHistory.ebook': 'Электронная книга',
+  'lumen.requestHistory.episodes': 'Эпизоды {episodes}',
+  'lumen.requestHistory.estimatedCompletion': 'Ожидаемое завершение',
+  'lumen.requestHistory.findDownloadFiles': 'Найти файлы загрузки',
+  'lumen.requestHistory.importPending': 'ожидает импорта',
+  'lumen.requestHistory.invalid':
+    'Некорректный ответ при получении истории запросов.',
+  'lumen.requestHistory.item': 'история запросов',
+  'lumen.requestHistory.loading': 'Загрузка истории запросов…',
+  'lumen.requestHistory.mediaRemoveFailed':
+    'Не удалось удалить копию из сервиса.',
+  'lumen.requestHistory.mediaRemoved':
+    'Копия удалена из сервиса. История запросов сохранена.',
+  'lumen.requestHistory.nextAttempt': 'Следующая попытка',
+  'lumen.requestHistory.noHistory':
+    'Для этого запроса пока нет записей в истории.',
+  'lumen.requestHistory.ofAttempts': 'из {count}',
+  'lumen.requestHistory.openTitle': 'Открыть карточку',
+  'lumen.requestHistory.overQuota': 'Лимит превышен',
+  'lumen.requestHistory.refresh': 'Обновить статус',
+  'lumen.requestHistory.removeManagedCopy': 'Удалить из сервиса',
+  'lumen.requestHistory.removeRequest': 'Удалить',
+  'lumen.requestHistory.requestNumber': 'Запрос №{id}',
+  'lumen.requestHistory.requestedSeasons': 'Запрошенные сезоны',
+  'lumen.requestHistory.showingLatest':
+    'Показаны последние события: {shown} из {total}.',
+  'lumen.requestHistory.unknown': 'Неизвестно',
+  'lumen.requestHistory.unknownTitle': 'этот материал',
+  'lumen.requestLimits.adult': 'Для взрослых',
+  'lumen.requestLimits.book': 'Книги',
+  'lumen.requestLimits.comic': 'Комиксы',
+  'lumen.requestLimits.loadError': 'Не удалось загрузить лимиты запросов',
+  'lumen.requestLimits.loading': 'Загрузка лимитов запросов…',
+  'lumen.requestLimits.lower': 'лимиты запросов',
+  'lumen.requestLimits.magazine': 'Журналы',
+  'lumen.requestLimits.movie': 'Фильмы',
+  'lumen.requestLimits.music': 'Музыка',
+  'lumen.requestLimits.noLimit': 'Без ограничений',
+  'lumen.requestLimits.period': 'Раз в {count} дн.',
+  'lumen.requestLimits.remaining': 'из {count} осталось',
+  'lumen.requestLimits.software': 'Программы',
+  'lumen.requestLimits.title': 'Лимиты запросов',
+  'lumen.requestLimits.tv': 'Сезоны',
+  'lumen.requestMapping.cancel': 'Отмена',
+  'lumen.requestMapping.chooseSeason': 'Выбрать сезон',
+  'lumen.requestMapping.chooseSeries': 'Выберите сериал в Sonarr',
+  'lumen.requestMapping.explanation':
+    'Сопоставьте каждый запрошенный сезон TMDB с соответствующим сезоном в TVDB или в выбранном порядке Sonarr.',
+  'lumen.requestMapping.lookupFailed':
+    'Не удалось загрузить подходящие сериалы из Sonarr.',
+  'lumen.requestMapping.noSeries':
+    'В Sonarr не найден сериал, соответствующий этому запросу.',
+  'lumen.requestMapping.numberedSeason': 'Сезон {season}',
+  'lumen.requestMapping.open': 'Сопоставить сезоны',
+  'lumen.requestMapping.order': 'Порядок сезонов в Sonarr',
+  'lumen.requestMapping.saveFailed':
+    'Не удалось сохранить сопоставление или повторить запрос.',
+  'lumen.requestMapping.seasonsFailed':
+    'Не удалось проверить список сезонов в TVDB.',
+  'lumen.requestMapping.series': 'Сериал в Sonarr',
+  'lumen.requestMapping.specials': 'Сезон 0 (спецвыпуски)',
+  'lumen.requestMapping.submit': 'Сопоставить сезоны и повторить запрос',
+  'lumen.requestMapping.success':
+    'Сопоставление сезонов сохранено, запрос отправлен повторно.',
+  'lumen.requestMapping.title': 'Сопоставление сезонов сериала',
+  'lumen.requestMapping.tmdbSeason': 'TMDB S{season}',
+  'lumen.requestMapping.tmdbSeasonAccessible': 'Сезон {season} в TMDB',
+  'lumen.requestService.approvalConfirmFailed':
+    'Не удалось подтвердить обновление запроса на аудиокнигу. Проверьте его статус, прежде чем повторить попытку.',
+  'lumen.requestService.approvalFailed':
+    'Не удалось обновить запрос на аудиокнигу.',
+  'lumen.requestService.approvalLoadError':
+    'Не удалось загрузить запросы на аудиокниги, ожидающие одобрения',
+  'lumen.requestService.approvalWhat':
+    'запросы на аудиокниги, ожидающие одобрения',
+  'lumen.requestService.approvals':
+    'Запросы на аудиокниги, ожидающие одобрения',
+  'lumen.requestService.approve': 'Одобрить',
+  'lumen.requestService.approveTitle': 'Одобрить запрос на «{title}»',
+  'lumen.requestService.checkApprovalTitle':
+    'Проверить статус запроса на «{title}»',
+  'lumen.requestService.checkStatus': 'Проверить статус',
+  'lumen.requestService.available': 'доступно',
+  'lumen.requestService.credentialsRequired':
+    'Чтобы включить подключение, укажите имя хоста и {credential}.',
+  'lumen.requestService.dashboard': 'Панель загрузок',
+  'lumen.requestService.dashboard.activeDownloads': 'Активные загрузки',
+  'lumen.requestService.dashboard.metrics': 'Показатели',
+  'lumen.requestService.dashboard.recentRequests': 'Недавние запросы',
+  'lumen.requestService.dashboardLoadError':
+    'Не удалось загрузить панель пополнения медиатеки',
+  'lumen.requestService.dashboardWhat': 'панель пополнения медиатеки',
+  'lumen.requestService.deny': 'Отклонить',
+  'lumen.requestService.denyTitle': 'Отклонить запрос на «{title}»',
+  'lumen.requestService.discard': 'Отменить изменения',
+  'lumen.requestService.enableRequests': 'Включить запросы через {name}',
+  'lumen.requestService.feature.libraryHealth': 'Исправление альбомов',
+  'lumen.requestService.feature.songId': 'SongID',
+  'lumen.requestService.feature.wishlist': 'Запросы на треки',
+  'lumen.requestService.field.baseUrl': 'Базовый URL',
+  'lumen.requestService.field.hostname': 'Имя хоста или IP-адрес',
+  'lumen.requestService.field.searchFilter': 'Фильтр поиска',
+  'lumen.requestService.https': 'Использовать HTTPS',
+  'lumen.requestService.loading': 'Загрузка настроек {name}…',
+  'lumen.requestService.loadingApprovals': 'Загрузка запросов на аудиокниги…',
+  'lumen.requestService.loadingDashboard':
+    'Загрузка панели пополнения медиатеки…',
+  'lumen.requestService.noApprovals':
+    'Нет запросов на аудиокниги, ожидающих одобрения.',
+  'lumen.requestService.port': 'Порт',
+  'lumen.requestService.readmeConnected':
+    'Подключение к ReadMeABook установлено.',
+  'lumen.requestService.readmeConnection': 'Подключение к ReadMeABook',
+  'lumen.requestService.removeSaved': 'Удалить сохранённое значение',
+  'lumen.requestService.retry': 'Повторить',
+  'lumen.requestService.save': 'Сохранить изменения',
+  'lumen.requestService.saveFailed': 'Не удалось сохранить настройки {name}.',
+  'lumen.requestService.saved': 'Настройки {name} сохранены.',
+  'lumen.requestService.savedKey': 'Сохранённый ключ',
+  'lumen.requestService.secret.key': 'Ключ API',
+  'lumen.requestService.secret.token': 'Токен API',
+  'lumen.requestService.settingsLoadError':
+    'Не удалось загрузить настройки {name}',
+  'lumen.requestService.settingsWhat': 'настройки {name}',
+  'lumen.requestService.soulseekConnected':
+    'Подключение к slskdN {version} установлено.',
+  'lumen.requestService.soulseekConnection': 'Подключение к slskdN',
+  'lumen.requestService.soulseekHelp':
+    'Для запросов на треки используйте ключ API slskdN с правами чтения и записи. Для SongID нужен ключ администратора.',
+  'lumen.requestService.test': 'Проверить подключение',
+  'lumen.requestService.testFailed':
+    'Не удалось проверить подключение к {name}.',
+  'lumen.requestService.title': 'Настройки {name}',
+  'lumen.requestService.unavailable': 'недоступно',
+  'lumen.resetPassword.backToSignIn': 'Вернуться к входу',
+  'lumen.resetPassword.confirmPassword': 'Подтвердите пароль',
+  'lumen.resetPassword.email': 'Электронная почта',
+  'lumen.resetPassword.emailUnavailable':
+    'Отправка письма для восстановления пароля недоступна. Обратитесь к администратору.',
+  'lumen.resetPassword.newPassword': 'Новый пароль',
+  'lumen.resetPassword.passwordReset': 'Ваш пароль сброшен.',
+  'lumen.resetPassword.passwordsMustMatch': 'Пароли должны совпадать.',
+  'lumen.resetPassword.requestAction': 'Отправить ссылку на почту',
+  'lumen.resetPassword.requestFailure':
+    'Не удалось запросить ссылку для сброса пароля. Попробуйте ещё раз.',
+  'lumen.resetPassword.requestNewLink': 'Запросить новую ссылку',
+  'lumen.resetPassword.requested':
+    'Если этот адрес привязан к учётной записи, вы получите письмо со ссылкой для сброса пароля.',
+  'lumen.resetPassword.resetAction': 'Сбросить пароль',
+  'lumen.resetPassword.resetFailure':
+    'Не удалось сбросить пароль. Попробуйте ещё раз или запросите новую ссылку.',
+  'lumen.resetPassword.title': 'Сброс пароля',
+  'lumen.resetPassword.tooManyAttempts':
+    'Слишком много попыток. Немного подождите и попробуйте снова.',
+  'lumen.savedConnectionHost.choose': 'Выберите сохранённый хост',
+  'lumen.savedConnectionHost.label': 'Сохранённый хост подключения',
+  'lumen.search.bestMatch': 'Лучшее совпадение',
+  'lumen.search.bookSeries': 'Книжные серии',
+  'lumen.search.browse': 'Каталог',
+  'lumen.search.clear': 'Очистить',
+  'lumen.search.clearFilters': 'Сбросить фильтры обзора',
+  'lumen.search.comingSoon': 'Скоро',
+  'lumen.search.failed': 'Ошибка поиска',
+  'lumen.search.heading': 'Поиск',
+  'lumen.search.inScope': 'В разделе «{scope}»',
+  'lumen.search.nextPage': 'Следующая страница',
+  'lumen.search.noDiscoveryResults':
+    'Ничего не найдено по выбранным фильтрам обзора.',
+  'lumen.search.noMatches': 'По запросу «{term}» ничего не найдено',
+  'lumen.search.noScopeMatches':
+    'В разделе «{scope}» ничего не найдено по запросу «{term}»',
+  'lumen.search.page': 'Страница {page}',
+  'lumen.search.placeholder.allBooksManga': 'Фильмы, сериалы, книги, манга…',
+  'lumen.search.placeholder.allBooksNarrators':
+    'Фильмы, сериалы, книги, чтецы…',
+  'lumen.search.placeholder.allVideo': 'Фильмы и сериалы…',
+  'lumen.search.placeholder.allVideoComics': 'Фильмы, сериалы, комиксы…',
+  'lumen.search.placeholder.comics': 'Поиск по комиксам и манге…',
+  'lumen.search.placeholder.scope': 'Поиск в разделе «{scope}»…',
+  'lumen.search.previousPage': 'Предыдущая страница',
+  'lumen.search.providerFailed':
+    'Один из источников поиска не ответил. Попробуйте ещё раз.',
+  'lumen.search.recent': 'Недавние поисковые запросы',
+  'lumen.search.resultPages': 'Страницы результатов поиска',
+  'lumen.search.retry': 'Повторить',
+  'lumen.search.scope.all': 'Все',
+  'lumen.search.scope.audio': 'Аудиокниги',
+  'lumen.search.scope.author': 'Авторы',
+  'lumen.search.scope.comic': 'Комиксы и манга',
+  'lumen.search.scope.ebook': 'Книги',
+  'lumen.search.scope.magazine': 'Журналы',
+  'lumen.search.scope.movie': 'Фильмы',
+  'lumen.search.scope.music': 'Музыка',
+  'lumen.search.scope.sports': 'Спорт',
+  'lumen.search.scope.tv': 'Сериалы',
+  'lumen.search.searchEverything': 'Искать во всех разделах',
+  'lumen.search.searchIn': 'Искать в',
+  'lumen.search.searching': 'Поиск…',
+  'lumen.search.section.albums': 'Альбомы',
+  'lumen.search.section.artists': 'Исполнители',
+  'lumen.search.section.audiobooks': 'Аудиокниги',
+  'lumen.search.section.authors': 'Авторы',
+  'lumen.search.section.books': 'Книги',
+  'lumen.search.section.booksAndAudiobooks': 'Книги и аудиокниги',
+  'lumen.search.section.collections': 'Коллекции',
+  'lumen.search.section.comicsManga': 'Комиксы и манга',
+  'lumen.search.section.leagues': 'Лиги',
+  'lumen.search.section.magazines': 'Журналы',
+  'lumen.search.section.movies': 'Фильмы',
+  'lumen.search.section.people': 'Люди',
+  'lumen.search.section.series': 'Сериалы',
+  'lumen.search.software': 'Программы',
+  'lumen.search.sort.artist.asc': 'Исполнитель: А–Я',
+  'lumen.search.sort.artist.desc': 'Исполнитель: Я–А',
+  'lumen.search.sort.author.asc': 'Автор: А–Я',
+  'lumen.search.sort.author.desc': 'Автор: Я–А',
+  'lumen.search.sort.date.asc': 'Сначала старые',
+  'lumen.search.sort.date.desc': 'Сначала новые',
+  'lumen.search.sort.director.asc': 'Режиссёр: А–Я',
+  'lumen.search.sort.director.desc': 'Режиссёр: Я–А',
+  'lumen.search.sort.publisher.asc': 'Издатель: А–Я',
+  'lumen.search.sort.publisher.desc': 'Издатель: Я–А',
+  'lumen.search.sort.rating.asc': 'Сначала с низким рейтингом',
+  'lumen.search.sort.rating.desc': 'Сначала с высоким рейтингом',
+  'lumen.search.sort.title.asc': 'Название: А–Я',
+  'lumen.search.sort.title.desc': 'Название: Я–А',
+  'lumen.search.sort.writer.asc': 'Сценарист: А–Я',
+  'lumen.search.sort.writer.desc': 'Сценарист: Я–А',
+  'lumen.search.sortGroup.artist': 'Исполнитель',
+  'lumen.search.sortGroup.author': 'Автор',
+  'lumen.search.sortGroup.date': 'Дата',
+  'lumen.search.sortGroup.director': 'Режиссёр',
+  'lumen.search.sortGroup.publisher': 'Издатель',
+  'lumen.search.sortGroup.rating': 'Рейтинг',
+  'lumen.search.sortGroup.title': 'Название',
+  'lumen.search.sortGroup.writer': 'Сценарист',
+  'lumen.search.sortResults': 'Сортировка результатов',
+  'lumen.search.trending': 'Популярное на этой неделе',
+  'lumen.search.tryFewerWords':
+    'Попробуйте сократить запрос или указать имя автора или чтеца.',
+  'lumen.search.viewAllSeries': 'Все найденные сериалы',
+  'lumen.servarr.addService': 'Добавить {service}',
+  'lumen.servarr.addTitle': 'Добавить сервис {service}',
+  'lumen.servarr.all': 'Все',
+  'lumen.servarr.anime': 'Аниме',
+  'lumen.servarr.animeLanguageProfile': 'Языковой профиль для аниме',
+  'lumen.servarr.animeQualityProfile': 'Профиль качества для аниме',
+  'lumen.servarr.animeRequestTags': 'Теги запросов на аниме',
+  'lumen.servarr.animeRootFolder': 'Корневая папка для аниме',
+  'lumen.servarr.animeSeriesType': 'Тип сериала для аниме',
+  'lumen.servarr.announced': 'Анонсировано',
+  'lumen.servarr.audiobook': 'Аудиокнига',
+  'lumen.servarr.automatic': 'Автоматически',
+  'lumen.servarr.backend': 'Серверная часть',
+  'lumen.servarr.bindery': 'Bindery',
+  'lumen.servarr.binderyMappings': 'Сопоставление пользователей Bindery (JSON)',
+  'lumen.servarr.bookFormat': 'Формат книги',
+  'lumen.servarr.bookorbitPassword': 'Пароль BookOrbit',
+  'lumen.servarr.bookorbitPasswordOrKey': 'Пароль или ключ API BookOrbit',
+  'lumen.servarr.bookorbitUsername': 'Имя пользователя BookOrbit',
+  'lumen.servarr.bookorbitUsernameOptional':
+    'Имя пользователя BookOrbit (оставьте поле пустым, если используете ключ API)',
+  'lumen.servarr.bothFormats': 'Оба формата',
+  'lumen.servarr.cancel': 'Отмена',
+  'lumen.servarr.chooseFolder': 'Выбрать папку',
+  'lumen.servarr.chooseMetadataProfile': 'Выбрать профиль метаданных',
+  'lumen.servarr.chooseProfile': 'Выберите профиль',
+  'lumen.servarr.configuredServices': 'Настроенные сервисы',
+  'lumen.servarr.confirmRemoval': 'Подтвердить удаление',
+  'lumen.servarr.connection.apiKey': 'Ключ API',
+  'lumen.servarr.connection.baseUrl': 'Базовый путь',
+  'lumen.servarr.connection.externalUrl': 'Внешний URL',
+  'lumen.servarr.connection.hostname': 'Имя хоста',
+  'lumen.servarr.connection.name': 'Название сервиса',
+  'lumen.servarr.connection.port': 'Порт',
+  'lumen.servarr.connectionVerified': 'Подключение к {service} проверено.',
+  'lumen.servarr.daily': 'Ежедневно',
+  'lumen.servarr.default': 'По умолчанию',
+  'lumen.servarr.downloadQueueSize': 'Размер очереди загрузок',
+  'lumen.servarr.ebook': 'Электронная книга',
+  'lumen.servarr.editTitle': 'Настроить {service}',
+  'lumen.servarr.enableLibraryScan': 'Включить сканирование медиатеки',
+  'lumen.servarr.enableSeasonFolders': 'Создавать папки для сезонов',
+  'lumen.servarr.excludeTagsFromSync': 'Исключить теги из синхронизации',
+  'lumen.servarr.flag.is4k': 'Сервер 4K',
+  'lumen.servarr.flag.isDefault': 'Сервер по умолчанию',
+  'lumen.servarr.flag.preventSearch': 'Не запускать автоматический поиск',
+  'lumen.servarr.flag.requestButtonAnimeOnly':
+    'Показывать кнопку запроса только для аниме',
+  'lumen.servarr.flag.syncEnabled': 'Синхронизировать медиатеку',
+  'lumen.servarr.flag.tagRequests': 'Помечать запросы тегами',
+  'lumen.servarr.flag.useSsl': 'Использовать HTTPS',
+  'lumen.servarr.inCinemas': 'В кинотеатрах',
+  'lumen.servarr.keepService': 'Оставить сервис',
+  'lumen.servarr.latestSeason': 'Последний сезон',
+  'lumen.servarr.lazyLibrarianApiKeyHelp':
+    'Используйте ключ API LazyLibrarian с правом записи из раздела Config → Interface.',
+  'lumen.servarr.loadingServices': 'Загрузка сервисов {service}…',
+  'lumen.servarr.mappingHelp':
+    'Сопоставьте идентификаторы пользователей SeerrNG и Bindery.',
+  'lumen.servarr.mappingInstructions':
+    'Введите объект JSON, где ключи — идентификаторы пользователей SeerrNG (положительные целые числа), а значения — идентификаторы пользователей Bindery.',
+  'lumen.servarr.metadataDiagnosticFallback':
+    'Не удалось запустить диагностику метаданных книг. Попробуйте ещё раз.',
+  'lumen.servarr.metadataLanguage': 'Язык метаданных',
+  'lumen.servarr.metadataProfile': 'Профиль метаданных',
+  'lumen.servarr.metadataSource': 'Источник метаданных: {source}',
+  'lumen.servarr.minimumAvailability': 'Минимальный статус доступности',
+  'lumen.servarr.monitorNewItems': 'Отслеживать новые материалы',
+  'lumen.servarr.noServices': 'Нет настроенных сервисов {service}.',
+  'lumen.servarr.none': 'Нет',
+  'lumen.servarr.official': 'Официальный',
+  'lumen.servarr.provider.backissue': 'BackIssue',
+  'lumen.servarr.provider.kapowarr': 'Kapowarr',
+  'lumen.servarr.provider.lazylibrarian': 'LazyLibrarian',
+  'lumen.servarr.provider.mylar': 'Mylar',
+  'lumen.servarr.provider.readarr': 'Книги и аудиокниги',
+  'lumen.servarr.provider.sportarr': 'Sportarr',
+  'lumen.servarr.providerLabel': 'Поставщик: {provider}',
+  'lumen.servarr.qualityProfile': 'Профиль качества',
+  'lumen.servarr.readarrBackend':
+    'ChaptarrNG или сервис, совместимый с Readarr',
+  'lumen.servarr.released': 'Вышло',
+  'lumen.servarr.removeConfirmation':
+    'Удалить {service} из списка сервисов для отправки запросов?',
+  'lumen.servarr.removeFallback': 'Не удалось удалить сервис {service}.',
+  'lumen.servarr.removeConfirmFailure':
+    'Сервер не подтвердил удаление сервиса {service}. Не закрывайте форму и попробуйте ещё раз.',
+  'lumen.servarr.removeService': 'Удалить сервис',
+  'lumen.servarr.requestButtonLabel': 'Текст кнопки запроса',
+  'lumen.servarr.requestTags': 'Теги запросов',
+  'lumen.servarr.retry': 'Повторить',
+  'lumen.servarr.rootFolder': 'Корневая папка',
+  'lumen.servarr.runMetadataDiagnostic': 'Запустить диагностику метаданных',
+  'lumen.servarr.saveConfirmFailure':
+    'Сервер не подтвердил сохранение настроек сервиса {service}. Не закрывайте форму и попробуйте ещё раз.',
+  'lumen.servarr.saveFallback': 'Не удалось сохранить сервис {service}.',
+  'lumen.servarr.saveService': 'Сохранить {service}',
+  'lumen.servarr.savedKey': 'Сохранённый ключ',
+  'lumen.servarr.searchOnApproval': 'Поиск при одобрении',
+  'lumen.servarr.seasonOrder': 'Порядок сезонов',
+  'lumen.servarr.seriesLanguageProfile': 'Языковой профиль сериала',
+  'lumen.servarr.seriesType': 'Тип сериала',
+  'lumen.servarr.services': 'Сервисы {service}',
+  'lumen.servarr.servicesLoadFailed': 'Не удалось загрузить сервисы {service}',
+  'lumen.servarr.servicesTitle': 'Сервисы {service}',
+  'lumen.servarr.standard': 'Стандартный',
+  'lumen.servarr.standardRootFolder': 'Использовать стандартную корневую папку',
+  'lumen.servarr.testFallback':
+    'Не удалось проверить {service}. Проверьте адрес и ключ API.',
+  'lumen.servarr.testService': 'Проверить {service}',
+  'lumen.servarr.useDefault': 'По умолчанию',
+  'lumen.shell.back': 'Назад',
+  'lumen.shell.backToDiscover': 'Вернуться в «Обзор»',
+  'lumen.shell.mediaServerSignInRequired':
+    'Выйдите из аккаунта в разделе «Вы», затем снова войдите через Jellyfin или Emby, чтобы восстановить доступ к медиатеке и воспроизведению.',
+  'lumen.shell.nothingHere': 'Здесь ничего нет',
+  'lumen.shell.openFullSeerrNG': 'открыть полную версию SeerrNG',
+  'lumen.shell.openYou': 'Открыть раздел «Вы»',
+  'lumen.shell.or': 'или',
+  'lumen.shell.pageMissing': 'Такой страницы в Lumen нет.',
+  'lumen.shell.pageNotFound': 'Страница не найдена',
+  'lumen.shell.searchAll': 'Поиск фильмов, сериалов, книг, чтецов…',
+  'lumen.shell.searchAllWithComics': 'Поиск фильмов, сериалов, книг, манги…',
+  'lumen.shell.searchAudio': 'Поиск аудиокниг и чтецов…',
+  'lumen.shell.searchBooks': 'Поиск книг и авторов…',
+  'lumen.shell.searchComics': 'Поиск комиксов и манги…',
+  'lumen.shell.searchMovies': 'Поиск фильмов…',
+  'lumen.shell.searchSeries': 'Поиск сериалов…',
+  'lumen.shell.searchVideo': 'Поиск фильмов и сериалов…',
+  'lumen.shell.searchVideoWithComics': 'Поиск фильмов, сериалов, комиксов…',
+  'lumen.software.apiKey': 'Ключ API',
+  'lumen.software.assignAll': 'Назначить все для',
+  'lumen.software.baseUrl': 'Базовый путь',
+  'lumen.software.catalog': 'Каталог эмуляции',
+  'lumen.software.catalogSource': 'Источник каталога',
+  'lumen.software.connection': 'Подключение',
+  'lumen.software.datReady': 'Каталог DAT готов. Систем: {count}.',
+  'lumen.software.discard': 'Отменить изменения',
+  'lumen.software.group': 'Группа',
+  'lumen.software.hostname': 'Имя хоста',
+  'lumen.software.igdbReady': 'Каталог IGDB готов.',
+  'lumen.software.loading': 'Загрузка настроек получения программ…',
+  'lumen.software.loadingMatches': 'Загрузка соответствий платформ…',
+  'lumen.software.modern': 'Современные',
+  'lumen.software.noAutomaticMatch': 'Нет автоматического соответствия',
+  'lumen.software.operationFailed':
+    'Не удалось выполнить операцию получения программ.',
+  'lumen.software.platform': 'Платформа',
+  'lumen.software.platformMatching': 'Сопоставление платформ с IGDB',
+  'lumen.software.port': 'Порт',
+  'lumen.software.preview': 'Предпросмотр соответствий платформ',
+  'lumen.software.removeSaved': 'Удалить сохранённое',
+  'lumen.software.removeSteamKey': 'Удалить сохранённый ключ Steam',
+  'lumen.software.retro': 'Ретро',
+  'lumen.software.save': 'Сохранить изменения',
+  'lumen.software.saved': 'Настройки получения программ сохранены.',
+  'lumen.software.savedKey': 'Сохранён',
+  'lumen.software.savedPlatformUnavailable':
+    'Сохранённая платформа {id} недоступна',
+  'lumen.software.settings': 'настройки получения программ',
+  'lumen.software.steamImport': 'Импорт библиотеки Steam',
+  'lumen.software.steamKey': 'Ключ Steam Web API',
+  'lumen.software.systems': 'поддерживаемые системы',
+  'lumen.software.test': 'Проверить',
+  'lumen.software.title': 'Получение программ',
+  'lumen.software.unassigned': 'Не назначено',
+  'lumen.software.unmatchedDat':
+    'Некоторые названия из DAT не удалось сопоставить, в том числе: {names}.',
+  'lumen.software.useHttpsFor': 'Использовать HTTPS для',
+  'lumen.softwareHistory.confirmAction': 'Подтвердите действие: {action}',
+  'lumen.softwareHistory.confirmAfterNoDownload':
+    'Загрузка не найдена — {action}',
+  'lumen.softwareHistory.confirmCancel': 'Отменить запрос на программу?',
+  'lumen.softwareHistory.confirmDecline': 'Отклонить запрос на программу?',
+  'lumen.softwareHistory.confirmStopTracking':
+    'Удалить из SeerrNG этот запрос и его историю? Загрузка у поставщика продолжится.',
+  'lumen.softwareHistory.confirmWithdraw':
+    'Отозвать запрос на программу, который ещё не рассмотрен?',
+  'lumen.softwareHistory.keepOriginal': 'Сохранить оригинал',
+  'lumen.softwareHistory.openPatchProject': 'Открыть проект патча',
+  'lumen.softwareHistory.openPatchVersion': 'Открыть запрошенную версию патча',
+  'lumen.softwareHistory.replaceOriginal': 'Заменить оригинал',
+  'lumen.softwareHistory.selectionAddons': 'Выбранные дополнения',
+  'lumen.softwareHistory.selectionEdition': 'Полное издание',
+  'lumen.softwareHistory.selectionManyAddons': 'Дополнения: {count}',
+  'lumen.softwareHistory.selectionOneAddon': '1 дополнение',
+  'lumen.songIdentify.albums': 'Альбомы',
+  'lumen.songIdentify.availability': 'доступность распознавания музыки',
+  'lumen.songIdentify.availabilityFailure':
+    'Не удалось проверить доступность распознавания музыки.',
+  'lumen.songIdentify.availabilityTitle': 'Распознавание музыки недоступно',
+  'lumen.songIdentify.exactMatch': 'Точное совпадение',
+  'lumen.songIdentify.failed': 'Не удалось распознать музыку.',
+  'lumen.songIdentify.identify': 'Распознать',
+  'lumen.songIdentify.identifying': 'Распознаём…',
+  'lumen.songIdentify.noMatches': 'Совпадающих записей не найдено.',
+  'lumen.songIdentify.openAlbum': 'Открыть альбом',
+  'lumen.songIdentify.pollFailure':
+    'Не удалось получить данные о ходе распознавания.',
+  'lumen.songIdentify.progressName': 'ход распознавания',
+  'lumen.songIdentify.progressTitle':
+    'Не удалось загрузить данные о ходе распознавания',
+  'lumen.songIdentify.queuePosition': 'Ожидание в очереди (место: {position})',
+  'lumen.songIdentify.requestFailure': 'Не удалось запросить трек.',
+  'lumen.songIdentify.requestTrack': 'Запросить трек',
+  'lumen.songIdentify.requiresAccess':
+    'Для распознавания песен нужно право запрашивать треки.',
+  'lumen.songIdentify.requiresService':
+    'Для распознавания песен администратор должен подключить slskdN.',
+  'lumen.songIdentify.retry': 'Повторить',
+  'lumen.songIdentify.sourceLabel': 'Ссылка или описание',
+  'lumen.songIdentify.startFailure': 'Не удалось распознать песню.',
+  'lumen.songIdentify.title': 'Распознать песню',
+  'lumen.songIdentify.trackRequested': 'Трек запрошен',
+  'lumen.songIdentify.trackRequests': 'Запросы треков',
+  'lumen.songIdentify.tracks': 'Треки',
+  'lumen.soon.all': 'Все',
+  'lumen.soon.approvalRequested':
+    'Запрос на добавление «{title}» отправлен на одобрение',
+  'lumen.soon.description':
+    'Отправьте запрос заранее, и загрузка начнётся в день выхода.',
+  'lumen.soon.empty': 'Предстоящих новинок не найдено.',
+  'lumen.soon.loading': 'Загрузка списка предстоящих новинок…',
+  'lumen.soon.media': 'Предстоящие новинки',
+  'lumen.soon.movie': 'Фильм',
+  'lumen.soon.movieTitle': 'Фильмы',
+  'lumen.soon.movies': 'будущие фильмы',
+  'lumen.soon.request': 'Запросить',
+  'lumen.soon.requestFailed': 'Не удалось отправить запрос',
+  'lumen.soon.requested': 'Запрошено',
+  'lumen.soon.requestedMovie':
+    'Запрос на добавление «{title}» отправлен. Загрузка начнётся после выхода.',
+  'lumen.soon.series': 'будущие сериалы',
+  'lumen.soon.seriesTitle': 'Сериалы',
+  'lumen.soon.showMore': 'Показать ещё: {media}',
+  'lumen.soon.title': 'Скоро',
+  'lumen.status.allInLibrary': 'Все {count} в библиотеке',
+  'lumen.status.blocklisted': 'В списке блокировки',
+  'lumen.status.complete': 'Завершено',
+  'lumen.status.downloading': 'Загружается',
+  'lumen.status.downloadingPercent': 'Загружается: {percent}%',
+  'lumen.status.inLibrary': 'В библиотеке',
+  'lumen.status.onServer': 'На сервере {server}',
+  'lumen.status.ownedInLibrary': 'В библиотеке: {owned} из {total}',
+  'lumen.status.partlyInLibrary': 'Частично в библиотеке',
+  'lumen.status.partlyOnServer': 'Частично на сервере {server}',
+  'lumen.status.queued': 'В очереди',
+  'lumen.status.requested': 'Запрошено',
+  'lumen.status.processing': 'В обработке',
+  'lumen.status.shared': 'Доступно другим пользователям',
+  'lumen.streamingFilter.apply': 'Применить фильтр по сервисам',
+  'lumen.streamingFilter.clear': 'Сбросить фильтр по сервисам',
+  'lumen.streamingFilter.exclude': 'Исключить',
+  'lumen.streamingFilter.form': 'Фильтр по стриминговым сервисам',
+  'lumen.streamingFilter.include': 'Включить',
+  'lumen.streamingFilter.limit': 'Выберите не более 50 сервисов.',
+  'lumen.streamingFilter.loading': 'Загрузка стриминговых сервисов…',
+  'lumen.streamingFilter.match': 'Условие совпадения по сервисам',
+  'lumen.streamingFilter.region': 'Регион стриминговых сервисов',
+  'lumen.streamingFilter.services': 'Стриминговые сервисы',
+  'lumen.streamingFilter.selectedCount': 'Выбрано: {count}',
+  'lumen.streamingFilter.servicesLower': 'стриминговые сервисы',
+  'lumen.streamingPolicy.action': 'Действие с запросом',
+  'lumen.streamingPolicy.allowOverride':
+    'Разрешить исключения для отдельных пользователей',
+  'lumen.streamingPolicy.approve': 'Одобрить',
+  'lumen.streamingPolicy.available': 'Доступен по подпискам пользователя',
+  'lumen.streamingPolicy.confirmFailure':
+    'Не удалось подтвердить сохранение правил обработки запросов по подпискам.',
+  'lumen.streamingPolicy.description':
+    'Обрабатывайте запросы с учётом подписок пользователя на стриминговые сервисы.',
+  'lumen.streamingPolicy.enabled':
+    'Включить правила обработки запросов по подпискам',
+  'lumen.streamingPolicy.loading':
+    'Загрузка правил обработки запросов по подпискам…',
+  'lumen.streamingPolicy.pending': 'Требовать одобрения',
+  'lumen.streamingPolicy.reject': 'Отклонить',
+  'lumen.streamingPolicy.rejectionMessage': 'Сообщение об отклонении',
+  'lumen.streamingPolicy.save':
+    'Сохранить правила обработки запросов по подпискам',
+  'lumen.streamingPolicy.saveFailure':
+    'Не удалось сохранить правила обработки запросов по подпискам.',
+  'lumen.streamingPolicy.saved':
+    'Правила обработки запросов по подпискам сохранены.',
+  'lumen.streamingPolicy.title': 'Правила обработки запросов по подпискам',
+  'lumen.streamingPolicy.unavailable': 'Недоступен по подпискам пользователя',
+  'lumen.streamingPolicy.what': 'правила обработки запросов по подпискам',
+  'lumen.streamingPolicy.when': 'Если запрошенный материал',
+  'lumen.studioFilter.empty': 'Подходящие студии не найдены.',
+  'lumen.studioFilter.loading': 'Поиск студий…',
+  'lumen.studioFilter.next': 'Следующая страница студий',
+  'lumen.studioFilter.pages': 'Страницы списка студий',
+  'lumen.studioFilter.previous': 'Предыдущая страница студий',
+  'lumen.studioFilter.results': 'Результаты поиска студий',
+  'lumen.studioFilter.search': 'Найти студии',
+  'lumen.studioFilter.searchLabel': 'Поиск студий-производителей',
+  'lumen.studioFilter.what': 'студии-производители',
+  'lumen.subjectTags.exclude': 'Исключить',
+  'lumen.subjectTags.include': 'Включить',
+  'lumen.subjectTags.match': 'Совпадение по тегам',
+  'lumen.subjectTags.removeExcluded': 'Убрать тег «{name}» из исключённых',
+  'lumen.subjectTags.removeIncluded': 'Убрать тег «{name}» из включённых',
+  'lumen.subjectTags.search': 'Найти теги',
+  'lumen.subjectTags.searchLabel': 'Найти тематические теги',
+  'lumen.subjectTags.selected': 'Выбранные тематические теги',
+  'lumen.swipeHistory.allCategories': 'Все категории',
+  'lumen.swipeHistory.cancel': 'Отмена',
+  'lumen.swipeHistory.category': 'Категория истории',
+  'lumen.swipeHistory.category.adult': 'Для взрослых',
+  'lumen.swipeHistory.category.apps': 'Приложения',
+  'lumen.swipeHistory.category.audiobooks': 'Аудиокниги',
+  'lumen.swipeHistory.category.books': 'Книги',
+  'lumen.swipeHistory.category.comics': 'Комиксы',
+  'lumen.swipeHistory.category.games': 'Игры',
+  'lumen.swipeHistory.category.magazines': 'Журналы',
+  'lumen.swipeHistory.category.movies': 'Фильмы',
+  'lumen.swipeHistory.category.music': 'Музыка',
+  'lumen.swipeHistory.category.retroGames': 'Ретроигры',
+  'lumen.swipeHistory.category.series': 'Сериалы',
+  'lumen.swipeHistory.category.sports': 'Спорт',
+  'lumen.swipeHistory.clearHistory': 'Очистить историю',
+  'lumen.swipeHistory.clearedCount': 'Удалено решений: {count}.',
+  'lumen.swipeHistory.confirmClearAll':
+    'Удалить из истории пропущенные, просмотренные и прочитанные материалы во всех категориях?',
+  'lumen.swipeHistory.confirmClearCategory':
+    'Удалить из истории пропущенные, просмотренные и прочитанные материалы в категории «{category}»?',
+  'lumen.swipeHistory.confirmClearHistory': 'Подтверждение очистки истории',
+  'lumen.swipeHistory.empty': 'В этой категории пока нет решений.',
+  'lumen.swipeHistory.latestLimit': 'Показаны последние 200 решений.',
+  'lumen.swipeHistory.loading': 'Загрузка истории свайпов…',
+  'lumen.swipeHistory.passed': 'Пропущено',
+  'lumen.swipeHistory.requested': 'Запрошено',
+  'lumen.swipeHistory.restore': 'Восстановить',
+  'lumen.swipeHistory.restoreSuccess': '«{title}» снова в подборке.',
+  'lumen.swipeHistory.restoreTitle': 'Восстановить «{title}»',
+  'lumen.swipeHistory.seenOrRead': 'Просмотрено или прочитано',
+  'lumen.swipeHistory.title': 'История свайпов',
+  'lumen.swipeHistory.updateError': 'Не удалось обновить историю свайпов.',
+  'lumen.swipeHistory.viewRequests': 'Посмотреть запросы',
+  'lumen.swipeHistory.what': 'История свайпов',
+  'lumen.tmdbList.discover': 'Обзор',
+  'lumen.tmdbList.empty': 'На этой странице ничего нет.',
+  'lumen.tmdbList.invalidId': 'Недействительный ID списка TMDB.',
+  'lumen.tmdbList.loadFailed': 'Не удалось загрузить список TMDB',
+  'lumen.tmdbList.nextPage': 'Следующая страница',
+  'lumen.tmdbList.pageNumber': 'Страница {page}',
+  'lumen.tmdbList.pages': 'Страницы списка TMDB',
+  'lumen.tmdbList.previousPage': 'Предыдущая страница',
+  'lumen.tmdbList.retry': 'Повторить',
+  'lumen.tmdbList.title': 'Список TMDB',
+  'lumen.tmdbList.what': 'список TMDB',
+  'lumen.trackRequests.activeOnly': 'Только активные',
+  'lumen.trackRequests.allRequests': 'Все запросы',
+  'lumen.trackRequests.approve': 'Одобрить',
+  'lumen.trackRequests.availability': 'доступность запросов на треки',
+  'lumen.trackRequests.backToMusic': 'Назад к музыке',
+  'lumen.trackRequests.cancelRequest': 'Отменить запрос',
+  'lumen.trackRequests.confirmTitle': 'Подтвердить действие «{action}»?',
+  'lumen.trackRequests.decline': 'Отклонить',
+  'lumen.trackRequests.empty':
+    'Нет запросов на треки, соответствующих фильтрам.',
+  'lumen.trackRequests.goBack': 'Назад',
+  'lumen.trackRequests.identifySong': 'Опознать песню',
+  'lumen.trackRequests.loadFailed': 'Не удалось загрузить запросы на треки',
+  'lumen.trackRequests.loading': 'Загрузка запросов на треки…',
+  'lumen.trackRequests.myRequests': 'Мои запросы',
+  'lumen.trackRequests.nextPage': 'Следующая страница',
+  'lumen.trackRequests.pageNumber': 'Страница {page}',
+  'lumen.trackRequests.pages': 'Страницы запросов на треки',
+  'lumen.trackRequests.previousPage': 'Предыдущая страница',
+  'lumen.trackRequests.requestedBy': 'Запрос от {name}',
+  'lumen.trackRequests.requests': 'запросы на треки',
+  'lumen.trackRequests.retry': 'Повторить',
+  'lumen.trackRequests.scope': 'Чьи запросы',
+  'lumen.trackRequests.searchCounts':
+    'Поисков: {searches} · Совпадений в последнем поиске: {matches}',
+  'lumen.trackRequests.showAll': 'Показать все',
+  'lumen.trackRequests.status': 'Статус',
+  'lumen.trackRequests.status.cancelled': 'Отменён',
+  'lumen.trackRequests.status.completed': 'Загружен',
+  'lumen.trackRequests.status.declined': 'Отклонён',
+  'lumen.trackRequests.status.failed': 'Ошибка',
+  'lumen.trackRequests.status.pending': 'На рассмотрении',
+  'lumen.trackRequests.status.searching': 'Идёт поиск',
+  'lumen.trackRequests.statusLoadFailed':
+    'Не удалось загрузить статус запроса на трек',
+  'lumen.trackRequests.title': 'Запросы на треки',
+  'lumen.trackRequests.unconfigured':
+    'Запросы на треки через Soulseek недоступны, пока администратор не подключит slskdN.',
+  'lumen.trackRequests.updateFailed': 'Не удалось обновить запрос.',
+  'lumen.trending.all': 'Все',
+  'lumen.trending.daily': 'За день',
+  'lumen.trending.loadError': 'Не удалось загрузить популярные материалы',
+  'lumen.trending.loading': 'Загрузка…',
+  'lumen.trending.media': 'Популярные материалы',
+  'lumen.trending.movies': 'Фильмы',
+  'lumen.trending.noTitles': 'Популярные материалы не найдены.',
+  'lumen.trending.series': 'Сериалы',
+  'lumen.trending.showMore': 'Показать ещё популярные материалы',
+  'lumen.trending.timeWindow': 'Период популярности',
+  'lumen.trending.title': 'Популярное',
+  'lumen.trending.weekly': 'За неделю',
+  'lumen.tunerr.channels': 'Каналы: {count}',
+  'lumen.tunerr.checking': 'Проверяем интеграцию со Sportarr…',
+  'lumen.tunerr.connect': 'Подключить потоки Sportarr',
+  'lumen.tunerr.connection': 'Подключение к Tunerr',
+  'lumen.tunerr.deckConnected': 'Deck подключён.',
+  'lumen.tunerr.deckUnavailable': 'Deck недоступен.',
+  'lumen.tunerr.disabled': 'Выключено',
+  'lumen.tunerr.discard': 'Отменить изменения',
+  'lumen.tunerr.enable': 'Включить Tunerr',
+  'lumen.tunerr.enabled': 'Включено',
+  'lumen.tunerr.eventCount': '{matched} из {total}',
+  'lumen.tunerr.feedLink': 'Ссылка на поток',
+  'lumen.tunerr.feedsSynced': 'Потоки Sportarr синхронизированы.',
+  'lumen.tunerr.field.baseUrl': 'Базовый URL',
+  'lumen.tunerr.field.deckPort': 'Порт Deck',
+  'lumen.tunerr.field.guideHours': 'Период телепрограммы (часы)',
+  'lumen.tunerr.field.guideUrl': 'URL телепрограммы XMLTV',
+  'lumen.tunerr.field.hostname': 'Имя хоста',
+  'lumen.tunerr.field.sportarrBaseUrl': 'URL Tunerr для доступа из Sportarr',
+  'lumen.tunerr.field.tunerPort': 'Порт тюнера',
+  'lumen.tunerr.field.username': 'Имя пользователя Deck',
+  'lumen.tunerr.guideConnected': 'Телепрограмма подключена.',
+  'lumen.tunerr.guideUnavailable': 'Телепрограмма недоступна.',
+  'lumen.tunerr.https': 'Использовать HTTPS',
+  'lumen.tunerr.linked': 'Связано',
+  'lumen.tunerr.loading': 'Загрузка настроек Tunerr…',
+  'lumen.tunerr.matchedEvents': 'Найденные совпадения событий',
+  'lumen.tunerr.missingFeatures': 'Недоступные функции деки',
+  'lumen.tunerr.needsAttention': 'Требует внимания',
+  'lumen.tunerr.notConfigured': 'Не настроено',
+  'lumen.tunerr.operationFailed': 'Не удалось выполнить операцию Tunerr.',
+  'lumen.tunerr.password': 'Пароль деки',
+  'lumen.tunerr.programs': 'Передач: {count}',
+  'lumen.tunerr.reachable': 'Доступен',
+  'lumen.tunerr.refresh': 'Обновить статус',
+  'lumen.tunerr.removePassword': 'Удалить сохранённый пароль',
+  'lumen.tunerr.running': 'Включено',
+  'lumen.tunerr.save': 'Сохранить изменения',
+  'lumen.tunerr.saved': 'Настройки Tunerr сохранены.',
+  'lumen.tunerr.savedPassword': 'Сохранён',
+  'lumen.tunerr.settings': 'Настройки Tunerr',
+  'lumen.tunerr.sportarrFeeds': 'Ленты Sportarr',
+  'lumen.tunerr.sportsAutomation': 'Автоматизация спортивных трансляций',
+  'lumen.tunerr.stopped': 'Выключено',
+  'lumen.tunerr.sync': 'Синхронизировать ленты Sportarr',
+  'lumen.tunerr.test': 'Проверить деку и телепрограмму',
+  'lumen.tunerr.title': 'Настройки Tunerr',
+  'lumen.tunerr.tunerSource': 'Источник тюнера',
+  'lumen.tunerr.unavailable': 'Недоступно',
+  'lumen.tunerr.unchecked': 'Не проверено',
+  'lumen.tunerr.unlinked': 'Не связано',
+  'lumen.tunerr.unreachable': 'Нет связи',
+  'lumen.tunerr.xmltvGuide': 'Телепрограмма XMLTV',
+  'lumen.tv.allMissing': 'Все отсутствующие ({count})',
+  'lumen.tv.approved': 'Одобрено',
+  'lumen.tv.availableOthers': 'Доступно другим пользователям',
+  'lumen.tv.blocklisted': 'В списке блокировки',
+  'lumen.tv.cancel': 'Отмена',
+  'lumen.tv.clear': 'Очистить',
+  'lumen.tv.collections.empty':
+    'Этот сериал не входит ни в одну коллекцию каталога.',
+  'lumen.tv.collections.loading': 'Загрузка коллекций сериала…',
+  'lumen.tv.collections.title': 'Коллекции сериала',
+  'lumen.tv.collections.what': 'подборки сериалов',
+  'lumen.tv.entireSeries': 'Весь сериал',
+  'lumen.tv.episode': 'серия',
+  'lumen.tv.episodes': 'серии',
+  'lumen.tv.episodesDuration': 'Серий: {duration}',
+  'lumen.tv.everythingMissingTicked': 'Всё, чего у вас ещё нет, отмечено.',
+  'lumen.tv.fact.createdBy': 'Создатели',
+  'lumen.tv.fact.episodeLength': 'Длительность серии',
+  'lumen.tv.fact.episodes': 'Серии',
+  'lumen.tv.fact.firstAirDate': 'Дата первого показа',
+  'lumen.tv.fact.genres': 'Жанры',
+  'lumen.tv.fact.lastAired': 'Дата последнего показа',
+  'lumen.tv.fact.network': 'Телеканал',
+  'lumen.tv.fact.nextEpisode': 'Следующая серия',
+  'lumen.tv.fact.originalLanguage': 'Язык оригинала',
+  'lumen.tv.fact.productionCountries': 'Страны производства',
+  'lumen.tv.fact.seriesType': 'Тип сериала',
+  'lumen.tv.fact.status': 'Статус',
+  'lumen.tv.fact.stillAiring': 'Ещё выходит',
+  'lumen.tv.fact.streamingProviders': 'Стриминговые сервисы',
+  'lumen.tv.franchise': 'Франшиза',
+  'lumen.tv.in4k': ' в 4K',
+  'lumen.tv.laterSeasonNote':
+    'Для доступа к следующим сезонам может потребоваться досмотреть предыдущий основной сезон на подключённом медиасервере.',
+  'lumen.tv.latestSeasonOnly': 'Только последний сезон',
+  'lumen.tv.oneSeason': '{count} сезон',
+  'lumen.tv.pickSeasons': 'Выбрать сезоны',
+  'lumen.tv.premieres': 'Премьера {date}',
+  'lumen.tv.recommendations': 'Рекомендации',
+  'lumen.tv.relatedTitles': 'Связанные материалы',
+  'lumen.tv.requestAnyway': 'Всё равно запросить',
+  'lumen.tv.requestApproval': 'Запросить одобрение',
+  'lumen.tv.requestEntireSeries': 'Запросить весь сериал',
+  'lumen.tv.selectEntireSeries': 'Выбрать весь сериал',
+  'lumen.tv.requestMissingSeasons': 'Запросить недостающие сезоны ({count})',
+  'lumen.tv.requestMoreSeasons': 'Запросить ещё сезоны ({count})',
+  'lumen.tv.requestSeason': 'Запросить {count} сезон',
+  'lumen.tv.requestSeasons': 'Запросить сезоны ({count})',
+  'lumen.tv.requested': 'Запрошено',
+  'lumen.tv.requestedBy': 'запрос от {name}',
+  'lumen.tv.requestedOn': 'от {date}',
+  'lumen.tv.seasonCount': 'Сезонов: {count}',
+  'lumen.tv.seasons': 'Сезоны',
+  'lumen.tv.mediaServerDetails': 'Медиасервер',
+  'lumen.tv.similar': 'Похожие сериалы',
+  'lumen.tv.specials': 'Спецвыпуски',
+  'lumen.tv.status.everySeasonOn': 'Все сезоны на {server}',
+  'lumen.tv.status.onServer': 'На {server}',
+  'lumen.tv.status.partlyOn': 'Частично доступно на {server}',
+  'lumen.tv.status.partlyOnServer': 'Частично доступно на {server}',
+  'lumen.tv.status.partlyRequestedOnServer':
+    'Частично доступно на {server} · Запрос отправлен',
+  'lumen.tv.status.seasonRequested': 'Запрошен 1 сезон',
+  'lumen.tv.status.seasonsOn': 'На {server} доступно {have} из {total} сезонов',
+  'lumen.tv.status.seasonsRequested': 'Запрошено сезонов: {count}',
+  'lumen.tv.streamingPolicy': 'Правила запросов на просмотр',
+  'lumen.tv.tba': 'Пока не объявлено',
+  'lumen.tv.tickSeasons': 'Отметьте нужные сезоны.',
+  'lumen.tv.untickSeasons': 'Снимите отметки с ненужных сезонов.',
+  'lumen.tv.waitingApproval': 'Ожидает одобрения',
+  'lumen.tv.waitingForApproval': 'Ожидает одобрения',
+  'lumen.tv.watchOn': 'Смотреть на {server}',
+  'lumen.tv.wholeShowOnly':
+    'На этом сервере можно запрашивать только сериалы целиком.',
+  'lumen.tv.wholeShowTicked': 'Выбран весь сериал.',
+  'lumen.tvEpisodeRequest.alreadyAvailable': 'Уже доступно или запрошено',
+  'lumen.tvEpisodeRequest.approvalAnyway': 'Всё равно отправить на одобрение',
+  'lumen.tvEpisodeRequest.clearSelection': 'Снять выделение',
+  'lumen.tvEpisodeRequest.close': 'Закрыть',
+  'lumen.tvEpisodeRequest.collapseAll': 'Свернуть всё',
+  'lumen.tvEpisodeRequest.deselectAll':
+    'Снять выбор со всех эпизодов, доступных для запроса',
+  'lumen.tvEpisodeRequest.deselectSeason':
+    'Снять выбор со всех эпизодов, доступных для запроса, в разделе «{season}»',
+  'lumen.tvEpisodeRequest.empty': 'Эпизоды не найдены.',
+  'lumen.tvEpisodeRequest.episodeCount': 'Эпизодов: {count}',
+  'lumen.tvEpisodeRequest.episodes': 'эпизоды',
+  'lumen.tvEpisodeRequest.expandAll': 'Развернуть всё',
+  'lumen.tvEpisodeRequest.latestSeason': 'Последний сезон',
+  'lumen.tvEpisodeRequest.loadFailure': 'Не удалось загрузить эпизоды',
+  'lumen.tvEpisodeRequest.loadFailureBody':
+    'Не удалось загрузить сведения о некоторых сезонах.',
+  'lumen.tvEpisodeRequest.loadFailurePartialBody':
+    'Сведения о некоторых сезонах всё ещё недоступны. Эпизоды загруженных сезонов по-прежнему видны. Повторите загрузку, чтобы получить недостающие сведения.',
+  'lumen.tvEpisodeRequest.fullSeasonFallbackTitle':
+    'Запрос сезонов целиком без сведений об эпизодах',
+  'lumen.tvEpisodeRequest.fullSeasonFallbackHint':
+    'Выберите сезон, чтобы запросить его целиком. Чтобы выбрать отдельные эпизоды, повторите загрузку выше.',
+  'lumen.tvEpisodeRequest.loading': 'Загрузка эпизодов…',
+  'lumen.tvEpisodeRequest.open': 'Запросить серии',
+  'lumen.tvEpisodeRequest.requestAnyway': 'Всё равно запросить',
+  'lumen.tvEpisodeRequest.requestApproval': 'Запросить одобрение',
+  'lumen.tvEpisodeRequest.requesting': 'Отправка запроса…',
+  'lumen.tvEpisodeRequest.season': 'Сезон',
+  'lumen.tvEpisodeRequest.seasonNumber': 'Сезон {number}',
+  'lumen.tvEpisodeRequest.seasonSelected': 'Выбрано: {count}',
+  'lumen.tvEpisodeRequest.selectAll':
+    'Выбрать все серии, доступные для запроса',
+  'lumen.tvEpisodeRequest.selectAllShort': 'Выбрать всё',
+  'lumen.tvEpisodeRequest.selectLatestSeason':
+    'Выбрать все серии последнего сезона, доступные для запроса',
+  'lumen.tvEpisodeRequest.selectSeason':
+    'Выбрать все серии, доступные для запроса ({season})',
+  'lumen.tvEpisodeRequest.selected': 'Выбрано: {count}',
+  'lumen.tvEpisodeRequest.specials': 'Спецвыпуски',
+  'lumen.tvEpisodeRequest.submit': 'Запросить выбранное',
+  'lumen.tvEpisodeRequest.title': 'Запросить серии',
+  'lumen.tvEpisodeRequest.title4k': 'Запросить серии в 4K',
+  'lumen.tvRequests.episodeAhead.few': 'На {count} серии вперёд',
+  'lumen.tvRequests.episodeAhead.one': 'На {count} серию вперёд',
+  'lumen.tvRequests.episodeAhead.other': 'На {count} серий вперёд',
+  'lumen.tvRequests.episodeAhead.two': 'На {count} серии вперёд',
+  'lumen.tvRequests.episodeOption.few': '{count} серии',
+  'lumen.tvRequests.episodeOption.one': '{count} серия',
+  'lumen.tvRequests.episodeOption.other': '{count} серий',
+  'lumen.tvRequests.episodeOption.two': '{count} серии',
+  'lumen.tvRequests.cancel': 'Отмена',
+  'lumen.tvRequests.loadingAccess': 'Проверка доступа к запросам сериалов…',
+  'lumen.videoCredits.backToDetails': 'Назад к описанию',
+  'lumen.videoCredits.cast': 'Актёры',
+  'lumen.videoCredits.credits': 'Актёры и съёмочная группа',
+  'lumen.videoCredits.crew': 'Съёмочная группа',
+  'lumen.videoCredits.empty': 'Нет сведений об актёрах и съёмочной группе.',
+  'lumen.videoCredits.invalid':
+    'Недействительная ссылка на список актёров и съёмочной группы.',
+  'lumen.videoCredits.loading': 'Загрузка списка актёров и съёмочной группы…',
+  'lumen.videoCredits.viewCast': 'Смотреть список актёров',
+  'lumen.videoCredits.viewCrew': 'Смотреть состав съёмочной группы',
+  'lumen.videoCredits.what': 'актёры и съёмочная группа',
+  'lumen.watchSessions.active': 'Активен',
+  'lumen.watchSessions.activeSession': 'Активный сеанс',
+  'lumen.watchSessions.backToSessions': 'Назад к сеансам просмотра',
+  'lumen.watchSessions.cancel': 'Отмена',
+  'lumen.watchSessions.cancelEditing': 'Отменить редактирование',
+  'lumen.watchSessions.confirm': 'Подтвердить',
+  'lumen.watchSessions.contributeWatchlist': 'Добавить мой список просмотра',
+  'lumen.watchSessions.copyInviteLink': 'Скопировать ссылку-приглашение',
+  'lumen.watchSessions.copyLinkFromField':
+    'Скопируйте ссылку-приглашение из поля.',
+  'lumen.watchSessions.createInviteLink': 'Создать ссылку-приглашение',
+  'lumen.watchSessions.createSection': 'Создание сеанса',
+  'lumen.watchSessions.createSession': 'Создать сеанс',
+  'lumen.watchSessions.draft': 'Черновик',
+  'lumen.watchSessions.editSettings': 'Изменить настройки сеанса',
+  'lumen.watchSessions.endPrompt': 'Завершить сеанс для всех участников?',
+  'lumen.watchSessions.endSession': 'Завершить сеанс',
+  'lumen.watchSessions.expires': 'Срок действия истекает: {date}',
+  'lumen.watchSessions.fromYear': 'Начиная с года',
+  'lumen.watchSessions.genresCount': 'Жанры ({count} из 5)',
+  'lumen.watchSessions.genresLoadFailed': 'Не удалось загрузить жанры фильмов',
+  'lumen.watchSessions.genresLoading': 'Загрузка жанров фильмов…',
+  'lumen.watchSessions.unknownGenre': 'Жанр {id}',
+  'lumen.watchSessions.groupMatches': 'Совпадения в группе',
+  'lumen.watchSessions.highestRated': 'С наивысшим рейтингом',
+  'lumen.watchSessions.host': 'Организатор',
+  'lumen.watchSessions.invalidInvite':
+    'Ссылка-приглашение недействительна или срок её действия истёк.',
+  'lumen.watchSessions.invitationId': 'Приглашение {id}',
+  'lumen.watchSessions.invitations': 'Приглашения',
+  'lumen.watchSessions.invitationsLoadFailed':
+    'Не удалось загрузить приглашения',
+  'lumen.watchSessions.invitationsLoading': 'Загрузка приглашений…',
+  'lumen.watchSessions.inviteLink': 'Ссылка-приглашение',
+  'lumen.watchSessions.inviteLinkCopied': 'Ссылка-приглашение скопирована.',
+  'lumen.watchSessions.inviteStatus.claimed': 'Принято',
+  'lumen.watchSessions.inviteStatus.expired': 'Срок истёк',
+  'lumen.watchSessions.inviteStatus.open': 'Доступно',
+  'lumen.watchSessions.inviteStatus.revoked': 'Отозвано',
+  'lumen.watchSessions.inviteUpdateFailed': 'Не удалось обновить приглашение.',
+  'lumen.watchSessions.joinFailed':
+    'Не удалось присоединиться к сеансу просмотра. Откройте приглашение снова, чтобы повторить попытку.',
+  'lumen.watchSessions.joinTitle': 'Присоединиться к сеансу просмотра',
+  'lumen.watchSessions.joining': 'Подключение к сеансу просмотра…',
+  'lumen.watchSessions.leavePrompt':
+    'Покинуть сеанс? Ваши голоса будут удалены. Если останется меньше двух участников, комната закроется.',
+  'lumen.watchSessions.leaveSession': 'Покинуть сеанс',
+  'lumen.watchSessions.loadFailed': 'Не удалось загрузить сеансы просмотра',
+  'lumen.watchSessions.loadMoreMovies': 'Загрузить ещё фильмы',
+  'lumen.watchSessions.loading': 'Загрузка сеансов просмотра…',
+  'lumen.watchSessions.matchesLoadFailed':
+    'Не удалось загрузить совпадения группы',
+  'lumen.watchSessions.matchesLoading': 'Загрузка совпадений группы…',
+  'lumen.watchSessions.memberCount': 'Участники: {count}',
+  'lumen.watchSessions.minimumMembers':
+    'Для начала сеанса нужны хотя бы два участника.',
+  'lumen.watchSessions.minimumRating': 'Минимальная оценка',
+  'lumen.watchSessions.mostPopular': 'Самые популярные',
+  'lumen.watchSessions.movieGenres': 'жанры фильмов',
+  'lumen.watchSessions.movieRanking': 'Порядок сортировки фильмов',
+  'lumen.watchSessions.moviesLoadFailed': 'Не удалось загрузить фильмы сеанса',
+  'lumen.watchSessions.moviesLoading': 'Загрузка фильмов сеанса…',
+  'lumen.watchSessions.newestReleases': 'Самые новые',
+  'lumen.watchSessions.nextMatches': 'Следующие совпадения',
+  'lumen.watchSessions.noInvitations': 'Приглашений пока нет.',
+  'lumen.watchSessions.noMatches': 'На этой странице нет совпадений группы.',
+  'lumen.watchSessions.noMoviesBatch': 'В этой подборке больше нет фильмов.',
+  'lumen.watchSessions.noVotes': 'Вы ещё не голосовали.',
+  'lumen.watchSessions.noneJoined':
+    'Вы ещё не присоединились ни к одному сеансу просмотра.',
+  'lumen.watchSessions.open': 'Открыть',
+  'lumen.watchSessions.openMovie': 'Открыть фильм',
+  'lumen.watchSessions.openMovieTitle': 'Открыть «{title}»',
+  'lumen.watchSessions.openSession': 'Открыть сеанс «{title}»',
+  'lumen.watchSessions.owner': 'Владелец',
+  'lumen.watchSessions.pass': 'Пропустить',
+  'lumen.watchSessions.passTitle': 'Пропустить «{title}»',
+  'lumen.watchSessions.passed': 'Пропущено',
+  'lumen.watchSessions.previousMatches': 'Предыдущие совпадения',
+  'lumen.watchSessions.refreshMatches': 'Обновить совпадения',
+  'lumen.watchSessions.refreshRoom': 'Обновить комнату',
+  'lumen.watchSessions.remove': 'Удалить',
+  'lumen.watchSessions.removeMember': 'Удалить участника «{name}»',
+  'lumen.watchSessions.removeMemberPrompt':
+    'Удалить участника «{name}» из этого сеанса? Комната закроется, если в ней останется меньше двух участников.',
+  'lumen.watchSessions.retry': 'Повторить',
+  'lumen.watchSessions.revoke': 'Отозвать',
+  'lumen.watchSessions.revokeInvite': 'Отозвать приглашение {id}',
+  'lumen.watchSessions.roomLoadFailed': 'Не удалось загрузить сеанс просмотра',
+  'lumen.watchSessions.roomLoading': 'Загрузка сеанса просмотра…',
+  'lumen.watchSessions.saveFailed': 'Не удалось сохранить сеанс просмотра.',
+  'lumen.watchSessions.saveSettings': 'Сохранить настройки сеанса',
+  'lumen.watchSessions.session': 'сеанс просмотра',
+  'lumen.watchSessions.sessionMovies': 'фильмы сеанса',
+  'lumen.watchSessions.sessionSettings': 'Настройки сеанса',
+  'lumen.watchSessions.sessionTitle': 'Название сеанса',
+  'lumen.watchSessions.sessions': 'сеансы просмотра',
+  'lumen.watchSessions.startSession': 'Начать сеанс',
+  'lumen.watchSessions.title': 'Сеансы просмотра',
+  'lumen.watchSessions.toYear': 'По год',
+  'lumen.watchSessions.updateFailed': 'Не удалось обновить сеанс просмотра.',
+  'lumen.watchSessions.voteFailed': 'Не удалось сохранить ваш голос.',
+  'lumen.watchSessions.voteOnMovies': 'Голосовать за фильмы',
+  'lumen.watchSessions.votes': 'ваши голоса',
+  'lumen.watchSessions.votesLoadFailed': 'Не удалось загрузить ваши голоса',
+  'lumen.watchSessions.votesLoading': 'Загружаем ваши голоса…',
+  'lumen.watchSessions.waitingToStart': 'В ожидании начала',
+  'lumen.watchSessions.wantForTitle': 'Хочу посмотреть «{title}»',
+  'lumen.watchSessions.wantToWatch': 'Хочу посмотреть',
+  'lumen.watchSessions.yourSessions': 'Ваши сеансы',
+  'lumen.watchSessions.yourVotes': 'Ваши голоса',
+  'lumen.watchlist.actionAddTitle': 'Добавить «{title}» в ваш список просмотра',
+  'lumen.watchlist.actionAdded': 'Добавлено в список просмотра',
+  'lumen.watchlist.actionCheckAndToggle':
+    'Проверить список просмотра и изменить статус',
+  'lumen.watchlist.actionConfirmFailure':
+    'Не удалось подтвердить изменение списка просмотра.',
+  'lumen.watchlist.actionFailure': 'Не удалось обновить ваш список просмотра',
+  'lumen.watchlist.actionRemoveTitle':
+    'Удалить «{title}» из вашего списка просмотра',
+  'lumen.watchlist.actionRemoved': 'Удалено из списка просмотра',
+  'lumen.watchlist.actionUnavailable':
+    'Этот материал нельзя добавить в список просмотра.',
+  'lumen.watchlist.addedOrder': 'По порядку добавления',
+  'lumen.watchlist.allTypes': 'Все типы',
+  'lumen.watchlist.alreadySaved': 'Уже в списке просмотра',
+  'lumen.watchlist.apply': 'Применить фильтры',
+  'lumen.watchlist.backToUser': 'Назад к пользователю',
+  'lumen.watchlist.books': 'Книги',
+  'lumen.watchlist.clear': 'Сбросить фильтры',
+  'lumen.watchlist.comics': 'Комиксы',
+  'lumen.watchlist.discoverTitle': 'Обзор списка просмотра',
+  'lumen.watchlist.filters': 'Фильтры списка просмотра',
+  'lumen.watchlist.filtersUnavailable':
+    'В этом списке собраны материалы из Plex и SeerrNG. В этом режиме фильтры недоступны.',
+  'lumen.watchlist.loading': 'Загрузка: {label}…',
+  'lumen.watchlist.magazines': 'Журналы',
+  'lumen.watchlist.mediaType': 'Тип медиа',
+  'lumen.watchlist.movies': 'Фильмы',
+  'lumen.watchlist.music': 'Музыка',
+  'lumen.watchlist.next': 'Следующая страница',
+  'lumen.watchlist.noTitles': 'На этой странице ничего нет.',
+  'lumen.watchlist.empty': 'Ваш список просмотра пуст.',
+  'lumen.watchlist.page': 'Страница {page}',
+  'lumen.watchlist.pages': 'Страницы списка просмотра',
+  'lumen.watchlist.personalTitle': 'Личный список просмотра',
+  'lumen.watchlist.previous': 'Предыдущая страница',
+  'lumen.watchlist.recentlyAdded': 'Недавно добавленные',
+  'lumen.watchlist.remove': 'Удалить',
+  'lumen.watchlist.removeFailure': 'Не удалось удалить эту позицию',
+  'lumen.watchlist.removeTitle': 'Удалить «{title}» из списка просмотра',
+  'lumen.watchlist.removing': 'Удаление…',
+  'lumen.watchlist.search': 'Поиск по названиям',
+  'lumen.watchlist.searchPlaceholder': 'Поиск по названиям…',
+  'lumen.watchlist.series': 'Сериалы',
+  'lumen.watchlist.sortBy': 'Сортировка',
+  'lumen.watchlist.title': 'Список просмотра',
+  'lumen.watchlist.titleAZ': 'По названию (А–Я)',
+  'lumen.watchlist.titleFallback': 'название',
+  'lumen.watchlist.titleZA': 'По названию (Я–А)',
+  'lumen.watchlist.unavailable': 'Этот список просмотра недоступен.',
+  'lumen.watchlist.userTitle': 'Список просмотра пользователя',
+  'lumen.requests.filters.requester': 'Автор запроса',
+  'lumen.requests.filters.previousUsers': 'Предыдущие пользователи',
+  'lumen.requests.filters.moreUsers': 'Ещё пользователи',
+  'lumen.requests.filters.retryUsers': 'Повторить загрузку пользователей',
+  'lumen.requests.filters.booksAndAudiobooks': 'Книги и аудиокниги',
+  'lumen.requests.filters.allFormats': 'Все форматы',
+  'lumen.requests.filters.audiobook': 'Аудиокнига',
+  'lumen.requests.filters.dateAdded': 'Дата добавления',
+  'lumen.requests.sort.priority': 'Приоритет запроса',
+  'lumen.requests.sort.newest': 'Сначала новые',
+  'lumen.requests.sort.oldest': 'Сначала старые',
+  'lumen.requests.sort.updated': 'Недавно обновлённые',
+  'lumen.requests.sort.titleAscending': 'По названию (А–Я)',
+  'lumen.requests.sort.titleDescending': 'По названию (Я–А)',
+  'lumen.requests.page.title': 'Запросы',
+  'lumen.requests.page.bookSeries': 'Запросы на серии книг',
+  'lumen.requests.page.softwareSubtitle':
+    'Ваши запросы на программы и игры: сначала новые.',
+  'lumen.requests.page.softwareEveryoneSubtitle':
+    'Запросы всех пользователей на программы и игры: сначала новые.',
+  'lumen.requests.page.selectedOrderSubtitle':
+    'Запросы всех пользователей в выбранном порядке.',
+  'lumen.requests.page.prioritySubtitle':
+    'Запросы всех пользователей: сначала ожидающие, затем загружаемые, потом самые новые.',
+  'lumen.requests.page.everyoneSubtitle':
+    'Запросы всех пользователей: сначала новые.',
+  'lumen.requests.page.ownSubtitle': 'Все ваши запросы: сначала новые.',
+  'lumen.requests.page.refreshing': 'Обновляем…',
+  'lumen.requests.page.releaseToRefresh': 'Отпустите, чтобы обновить',
+  'lumen.requests.page.pullToRefresh': 'Потяните, чтобы обновить',
+  'lumen.requests.page.show': 'Показать',
+  'lumen.requests.page.active': 'Активные',
+  'lumen.requests.page.ready': 'Готовые',
+  'lumen.requests.page.all': 'Все',
+  'lumen.requests.page.everyone': 'Все пользователи',
+  'lumen.requests.page.mySoftware': 'Мои программы',
+  'lumen.requests.page.loadingEveryone':
+    'Загружаем запросы всех пользователей…',
+  'lumen.requests.page.loadingOwn': 'Загружаем ваши запросы…',
+  'lumen.requests.page.loadFailed': 'Не удалось загрузить запросы',
+  'lumen.requests.page.loadEveryoneFailed':
+    'Попробуйте ещё раз, чтобы посмотреть историю запросов всех пользователей.',
+  'lumen.requests.page.loadOwnFailed':
+    'Попробуйте ещё раз, чтобы посмотреть историю своих запросов.',
+  'lumen.requests.page.retry': 'Повторить',
+  'lumen.requests.page.loadingMore': 'Загружаем…',
+  'lumen.requests.page.showMore': 'Показать ещё',
+  'lumen.requests.page.whichRequests': 'Чьи запросы',
+  'lumen.requests.page.softwareFilters': 'Фильтры запросов на программы',
+  'lumen.requests.page.category': 'Категория',
+  'lumen.requests.page.status': 'Статус',
+  'lumen.requests.page.noRequestsYet': 'Запросов пока нет',
+  'lumen.requests.page.nothingHere': 'Здесь ничего нет',
+  'lumen.requests.page.nobodyRequested': 'Никто ещё ничего не запросил.',
+  'lumen.requests.page.noFilterMatches':
+    'Сейчас нет запросов, подходящих под этот фильтр.',
+  'lumen.requests.page.nothingReady': 'Готовых запросов пока нет',
+  'lumen.requests.page.noActiveRequests': 'Нет активных запросов',
+  'lumen.requests.page.findSomething': 'Поищите что-нибудь в разделе',
+  'lumen.requests.page.discover': 'Обзор',
+  'lumen.requests.page.period': '.',
+  'lumen.requests.filter.all': 'Все',
+  'lumen.requests.filter.pending': 'В ожидании',
+  'lumen.requests.filter.processing': 'Загружаются',
+  'lumen.requests.filter.incomplete': 'Незавершённые',
+  'lumen.requests.filter.attention': 'Требуют внимания',
+  'lumen.requests.filter.unavailable': 'Недоступные',
+  'lumen.requests.filter.failed': 'С ошибками',
+  'lumen.requests.filter.completed': 'Завершённые',
+  'lumen.requests.filter.available': 'Доступные',
+  'lumen.requests.filter.software': 'Программы',
+  'lumen.requests.actions.history': 'История',
+  'lumen.requests.actions.cancel': 'Отменить',
+  'lumen.requests.actions.cancelTitle': 'Отменить этот запрос?',
+  'lumen.requests.actions.cancelBody':
+    'Загрузка «{title}» не состоится. Вы сможете запросить этот материал позже.',
+  'lumen.requests.actions.confirmCancel': 'Отменить запрос',
+  'lumen.requests.actions.keep': 'Оставить',
+  'lumen.requests.actions.declineTitle': 'Отклонить этот запрос?',
+  'lumen.requests.actions.declineBody':
+    'Загрузка «{title}» не состоится. Автор запроса увидит, что его отклонили.',
+  'lumen.requests.actions.confirmDecline': 'Отклонить запрос',
+  'lumen.requests.actions.removeRequestTitle': 'Удалить запрос на «{title}»?',
+  'lumen.requests.actions.removeRequestBody':
+    'Запрос на «{title}» будет удалён навсегда. Это действие нельзя отменить.',
+  'lumen.requests.actions.confirmRemoveRequest': 'Удалить запрос',
+  'lumen.requests.actions.removeMediaTitle': 'Удалить «{title}» из сервиса?',
+  'lumen.requests.actions.removeMediaBody':
+    'Управляемая копия «{title}» будет удалена. Запрос и его история сохранятся в SeerrNG.',
+  'lumen.requests.actions.confirmRemoveMedia': 'Удалить из сервиса',
+  'lumen.requests.actions.approvedToast': 'Запрос одобрен',
+  'lumen.requests.actions.declinedToast': 'Запрос отклонён',
+  'lumen.requests.actions.retriedToast': 'Запрос отправлен повторно',
+  'lumen.requests.actions.removedToast': 'Запрос удалён',
+  'lumen.requests.actions.cancelledToast': 'Запрос отменён',
+  'lumen.requests.actions.updateFailed': 'Не удалось обновить запрос',
+  'lumen.requests.actions.cancelFailed': 'Не удалось отменить запрос',
+  'lumen.status.waitingApproval': 'Ожидает одобрения',
+  'lumen.status.approved': 'Одобрен',
+  'lumen.status.searching': 'Идёт поиск',
+  'lumen.status.importing': 'Идёт импорт',
+  'lumen.status.checkingLibrary': 'Проверяется библиотека',
+  'lumen.status.couldntGet': 'Не удалось загрузить',
+  'lumen.status.declined': 'Отклонён',
+  'lumen.status.cancelled': 'Отменён',
+  'lumen.status.unavailable': 'Недоступно',
+  'lumen.status.statusUnavailable': 'Статус недоступен',
+  'lumen.status.differentEdition': 'В библиотеке другое издание',
+  'lumen.status.on4kServer': '4K на сервере {server}',
+  'lumen.status.overQuota': 'Лимит превышен',
+  'lumen.requests.row.autoQueued': 'Автоматически добавлено в очередь',
+  'lumen.requests.row.differentEditionDetail':
+    'В вашей библиотеке уже есть эта книга, но в другом издании.',
+  'lumen.requests.row.episodeQueueAhead': 'Очередь эпизодов · впереди: {count}',
+  'lumen.requests.row.etaAlmostDone': 'Почти готово',
+  'lumen.requests.row.etaHours': 'Осталось около {count} ч',
+  'lumen.requests.row.etaHoursPlural': 'Осталось около {count} ч',
+  'lumen.requests.row.etaMinutes': 'Осталось около {count} мин',
+  'lumen.requests.row.newEpisodesAsTheyAir':
+    'Новые эпизоды добавляются по мере выхода',
+  'lumen.requests.row.fewEpisodesMissing': 'Не хватает нескольких эпизодов',
+  'lumen.requests.row.season': 'Сезон {seasons}',
+  'lumen.requests.row.seasons': 'Сезоны {seasons}',
+  'lumen.requests.row.seasonsNotFound': '{seasons} пока не найдены',
+  'lumen.requests.row.seasonNotFound': '{seasons} пока не найден',
+  'lumen.requests.invalidLink': 'Недействительная ссылка на запрос.',
+  'lumen.collectionRequest.chooseDestination': 'Куда отправить запрос',
+  'lumen.collectionRequest.clearSelection': 'Снять выделение',
+  'lumen.collectionRequest.close': 'Закрыть',
+  'lumen.collectionRequest.eligibility.alreadyRequested': 'Уже запрошено',
+  'lumen.collectionRequest.eligibility.blocklisted': 'В списке блокировки',
+  'lumen.collectionRequest.eligibility.inLibrary': 'В библиотеке',
+  'lumen.collectionRequest.eligibility.unavailable': 'Недоступно',
+  'lumen.collectionRequest.noFilterMatches':
+    'Нет фильмов, подходящих под эти фильтры.',
+  'lumen.collectionRequest.noLongerInCollection':
+    'Больше не входит в эту коллекцию',
+  'lumen.collectionRequest.quality': 'Качество',
+  'lumen.collectionRequest.requestAnyway': 'Всё равно запросить ({count})',
+  'lumen.collectionRequest.requestRejected': 'Запрос отклонён',
+  'lumen.collectionRequest.requestSelected': 'Запросить выбранное ({count})',
+  'lumen.collectionRequest.requestSubmitted': 'Запрос отправлен',
+  'lumen.collectionRequest.resultReview':
+    'Перед повторной попыткой проверьте результат каждого запроса и обновлённую коллекцию.',
+  'lumen.collectionRequest.resultSummary':
+    'Отправлено запросов: {accepted} из {total}.',
+  'lumen.collectionRequest.resultUnconfirmed': 'Результат не подтверждён',
+  'lumen.collectionRequest.selectEligibleMovies':
+    'Выбрать доступные для запроса фильмы',
+  'lumen.collectionRequest.submitting': 'Отправка запросов…',
+  'lumen.collectionRequest.title': 'Запросить коллекцию',
+  'lumen.collectionRequest.verifyFailure':
+    'Не удалось проверить коллекцию. Повторите проверку перед отправкой.',
+  'lumen.videoCollectionFilters.any': 'Любые',
+  'lumen.videoCollectionFilters.before1970': 'До 1970 года',
+  'lumen.videoCollectionFilters.canceled': 'Отменено',
+  'lumen.videoCollectionFilters.clear': 'Сбросить фильтры',
+  'lumen.videoCollectionFilters.ended': 'Завершён',
+  'lumen.videoCollectionFilters.genre': 'Жанр',
+  'lumen.videoCollectionFilters.group': 'Фильтры коллекции',
+  'lumen.videoCollectionFilters.inProduction': 'В производстве',
+  'lumen.videoCollectionFilters.language': 'Язык',
+  'lumen.videoCollectionFilters.minimumRating': 'Минимальная оценка',
+  'lumen.videoCollectionFilters.pilot': 'Пилотный выпуск',
+  'lumen.videoCollectionFilters.planned': 'Запланирован',
+  'lumen.videoCollectionFilters.releaseYear': 'Год выпуска',
+  'lumen.videoCollectionFilters.returning': 'Продолжается',
+  'lumen.videoCollectionFilters.seriesStatus': 'Статус сериала',
+  'lumen.collectionRequest.streamingPolicyBlocked':
+    'Доступно в вашем стриминговом сервисе.',
+  'lumen.collectionQueue.title': 'Очередь коллекции',
+  'lumen.collectionQueue.description':
+    'По мере просмотра фильмы будут запрашиваться в порядке выхода с вашими обычными настройками запросов. Уже запрошенные фильмы учитываются в запасе.',
+  'lumen.collectionQueue.quality': 'Качество',
+  'lumen.collectionQueue.existing4k': '4K (существующая очередь)',
+  'lumen.collectionQueue.moviesAhead': 'Фильмов про запас',
+  'lumen.collectionQueue.oneMovie': '1 фильм',
+  'lumen.collectionQueue.twoMovies': '2 фильма',
+  'lumen.collectionQueue.loading': 'Загрузка очереди коллекции…',
+  'lumen.collectionQueue.refreshFailure':
+    'Не удалось обновить статус очереди. Повторяем попытку…',
+  'lumen.collectionQueue.confirmFailure':
+    'Не удалось подтвердить изменение. Проверьте очередь, прежде чем повторить попытку.',
+  'lumen.collectionQueue.status.active': 'Очередь активна',
+  'lumen.collectionQueue.status.waiting': 'Ожидание',
+  'lumen.collectionQueue.status.completed': 'Все фильмы в очереди',
+  'lumen.collectionQueue.status.stopped': 'Очередь остановлена',
+  'lumen.collectionQueue.progress':
+    'Просмотрено: {watched} · Запрошено этой очередью: {requested} · Всего: {total}',
+  'lumen.collectionQueue.reason.playback-unlinked':
+    'Чтобы продолжить, привяжите аккаунт Plex, Jellyfin или Emby.',
+  'lumen.collectionQueue.reason.request-policy':
+    'Проверьте права на запросы, квоты, записи в списке блокировки или настройки сервиса. Запросы на рассмотрении по-прежнему требуют одобрения.',
+  'lumen.collectionQueue.reason.provider-unavailable':
+    'История просмотров недоступна. SeerrNG автоматически повторит попытку.',
+  'lumen.collectionQueue.reason.request-cancelled':
+    'Один из предыдущих запросов отсутствует или был прерван. Перезапустите очередь, чтобы снова запросить недостающие фильмы.',
+  'lumen.collectionQueue.accessRequired':
+    'Чтобы запустить очередь, нужны права на запрос фильмов и хотя бы один включённый вариант качества.',
+  'lumen.collectionQueue.stopExplanation':
+    'После остановки новые запросы создаваться не будут. Существующие запросы и скачанные файлы сохранятся.',
+  'lumen.collectionQueue.start': 'Запустить очередь',
+  'lumen.collectionQueue.stop': 'Остановить очередь',
+  'lumen.collectionQueue.restart': 'Перезапустить очередь',
+  'lumen.collectionQueue.close': 'Закрыть',
+  'lumen.collectionPlayback.chooseDevice': 'Выбрать…',
+  'lumen.collectionPlayback.close': 'Закрыть',
+  'lumen.collectionPlayback.createPlaylist': 'Создать плейлист для просмотра',
+  'lumen.collectionPlayback.device': 'Устройство',
+  'lumen.collectionPlayback.deviceFailure':
+    'Не удалось подтвердить воспроизведение. Проверьте выбранное устройство.',
+  'lumen.collectionPlayback.devices': 'Устройства воспроизведения',
+  'lumen.collectionPlayback.devicesFailure':
+    'Не удалось загрузить устройства воспроизведения',
+  'lumen.collectionPlayback.loadingDevices':
+    'Загрузка устройств воспроизведения…',
+  'lumen.collectionPlayback.noDevices':
+    'Нет доступных активных авторизованных устройств.',
+  'lumen.collectionPlayback.openPlaylist': 'Открыть плейлист',
+  'lumen.collectionPlayback.playOnDevice': 'Воспроизвести на устройстве',
+  'lumen.collectionPlayback.playableMovies':
+    'Фильмы, доступные для воспроизведения',
+  'lumen.collectionPlayback.playbackDevice': 'Устройство воспроизведения',
+  'lumen.collectionPlayback.playbackQuality': 'Качество воспроизведения',
+  'lumen.collectionPlayback.playlistFailure':
+    'Не удалось открыть плейлист для выбранных фильмов.',
+  'lumen.collectionPlayback.playlistWarning':
+    'При создании плейлиста он заменит плейлист «Текущая подборка» на медиасервере.',
+  'lumen.collectionPlayback.quality': 'Качество',
+  'lumen.collectionPlayback.retry': 'Повторить',
+  'lumen.collectionPlayback.selectionLimit': 'Выберите не более 1 000 фильмов.',
+  'lumen.collectionPlayback.startedOn':
+    'Воспроизведение началось на устройстве {device}.',
+  'lumen.collectionPlayback.title': 'Воспроизвести коллекцию',
+  'lumen.requests.episodeQueue.retry': 'Повторить запуск очереди эпизодов',
+  'lumen.requests.episodeQueue.identity':
+    'Для очереди эпизодов нужно совпадение с записью в TVDB.',
+  'lumen.requests.episodeQueue.start':
+    'Выберите один эпизод, чтобы запустить очередь. Когда вы смотрите эпизоды через привязанный аккаунт Plex, Jellyfin или Emby, очередь продвигается.',
+  'lumen.requests.episodeQueue.season': 'Начальный сезон',
+  'lumen.requests.episodeQueue.empty':
+    'В этом сезоне нет эпизодов, доступных для запроса.',
+  'lumen.requests.episodeQueue.episode': 'Начальный эпизод',
+  'lumen.requests.episodeQueue.choose': 'Выбрать эпизод',
+  'lumen.requests.episodeQueue.defaultOption':
+    'По умолчанию для аккаунта ({count})',
+  'lumen.requests.episodeQueue.cancel': 'Отмена',
+  'lumen.requests.episodeQueue.saveFailure':
+    'Не удалось подтвердить изменение очереди эпизодов. Проверьте запрос, прежде чем повторить попытку.',
+  'lumen.requests.episodeQueue.title': 'Очередь эпизодов',
+  'lumen.requests.episodeQueue.saved': 'Очередь эпизодов сохранена.',
+  'lumen.requests.episodeQueue.pendingHelp':
+    'Если запрос ещё на рассмотрении, выберите один начальный эпизод до его одобрения.',
+  'lumen.requests.episodeQueue.loading':
+    'Загрузка настройки аккаунта по умолчанию…',
+  'lumen.requests.episodeQueue.off': 'Выкл.',
+  'lumen.requests.episodeQueue.description':
+    'Длина очереди определяет, на сколько следующих эпизодов будут автоматически поддерживаться запросы по мере просмотра. Уже созданные запросы и загрузки сохранятся.',
+  'lumen.requests.episodeQueue.length': 'Длина очереди',
+  'lumen.requests.episodeQueue.save': 'Сохранить очередь эпизодов',
+  'lumen.requests.episodeQueue.conflict':
+    'Этот параметр очереди больше нельзя применить к запросу. Обновите страницу запроса и попробуйте снова.',
+  'lumen.requests.episodeQueue.accountDefault':
+    'настройка аккаунта по умолчанию',
+  'lumen.requests.episodeQueue.oneEpisode': '1 эпизод',
+  'lumen.requests.episodeQueue.multipleEpisodes': 'Эпизодов: {count}',
+  'lumen.games.catalogTitle': 'Игры',
+  'lumen.games.pcRequestHint': 'Игры для ПК. При запросе выберите систему.',
+  'lumen.games.consoleRequestHint':
+    'При запросе выберите консоль — игра будет готова к запуску в эмуляторе.',
+  'lumen.games.translationsAndHacks': 'Переводы и хаки',
+  'lumen.games.platformGroup': 'Платформа',
+  'lumen.games.searchPc': 'Поиск игр для ПК…',
+  'lumen.games.searchRetro': 'Поиск ретроигр…',
+  'lumen.games.searchConsole': 'Поиск игр для консолей…',
+  'lumen.games.catalogueUnavailable': 'Ни один каталог игр не ответил.',
+  'lumen.games.catalogueWhat': 'игры',
+  'lumen.games.availabilityUnknown': 'Доступность неизвестна',
+  'lumen.games.ownedInQuestarr': 'В библиотеке QuestarrNG',
+  'lumen.games.tracked': 'Отслеживается',
+  'lumen.games.noGamesFound': 'Игры не найдены',
+  'lumen.games.tryFullTitle': 'Попробуйте ввести полное название игры.',
+  'lumen.games.systemLabel': 'Система',
+  'lumen.games.buildLabel': 'Сборка',
+  'lumen.games.consoleLabel': 'Консоль',
+  'lumen.games.chooseOption': 'Выберите…',
+  'lumen.games.chooseConsole': 'Выберите консоль',
+  'lumen.games.noRetroConsole':
+    'Этой игры нет в каталоге ни для одной ретроконсоли, поддерживаемой сервером.',
+  'lumen.games.noModernConsole':
+    'Этой игры нет в каталоге ни для одной современной консоли, поддерживаемой сервером.',
+  'lumen.games.requestAction': 'Запросить',
+  'lumen.games.translationsForGame': 'Переводы и хаки для этой игры',
+  'lumen.games.waitingApproval': 'Ожидает одобрения',
+  'lumen.games.requestedTitle': 'Отправлен запрос на «{title}»',
+  'lumen.games.quotaReached': 'Вы исчерпали лимит запросов на игры.',
+  'lumen.games.softwareQuota': 'лимит запросов на программы',
+  'lumen.games.softwareQuotaLoadFailure':
+    'Не удалось загрузить лимиты запросов на программы.',
+  'lumen.games.softwareQuotaReached':
+    'Вы исчерпали лимит запросов на программы.',
+  'lumen.games.softwareQuotaRemaining':
+    'Осталось запросов на программы: {remaining} из {limit}.',
+  'lumen.games.recheckQuota': 'Проверить лимит снова',
+  'lumen.games.gameWhat': 'эта игра',
+  'lumen.sports.followed': 'Отслеживается',
+  'lumen.sports.catalogTitle': 'Спорт',
+  'lumen.sports.catalogHint':
+    'Найдите лигу или соревнование и подпишитесь — события будут записываться в реальном времени.',
+  'lumen.sports.searchPlaceholder': 'Поиск лиг — Премьер-лига, NFL, F1…',
+  'lumen.sports.teamFollows': 'Подписки на команды и записи',
+  'lumen.sports.catalogWhat': 'спорт',
+  'lumen.sports.searchLeague': 'Найти лигу',
+  'lumen.sports.trySearch':
+    'Попробуйте поискать по виду спорта, лиге или стране.',
+  'lumen.sports.noLeagues': 'Лиги не найдены',
+  'lumen.sports.tryFullName': 'Попробуйте ввести полное название лиги.',
+  'lumen.sports.sendRequest': 'Отправить запрос',
+  'lumen.sports.autoApproved': 'Одобряется автоматически',
+  'lumen.sports.approvalRequired': 'Требуется одобрение',
+  'lumen.sports.quotaReached': 'Достигнут лимит запросов на сериалы.',
+  'lumen.sports.quotaRemaining':
+    'Осталось запросов на сериалы: {remaining} из {limit}.',
+  'lumen.sports.recheckQuota': 'Проверить лимит снова',
+  'lumen.sports.defaultService': 'Сервис по умолчанию',
+  'lumen.sports.followLeague': 'Отслеживать лигу',
+  'lumen.sports.chooseService': 'Выбрать сервис Sportarr',
+  'components.SportarrDetails.previousPage': 'Предыдущая страница',
+  'components.SportarrDetails.page': 'Страница {page}',
+  'components.SportarrDetails.nextPage': 'Следующая страница',
+  'lumen.sports.requestedToast': 'Запрос на лигу отправлен',
+  'lumen.sports.unmonitoredHint':
+    'Лига добавлена в Sportarr, но не отслеживается. Включите отслеживание в Sportarr, чтобы её события появились здесь.',
+  'lumen.swipe.allSeasons': 'Все сезоны',
+  'lumen.swipe.alreadyRead': 'Уже прочитано',
+  'lumen.swipe.alreadySeen': 'Уже просмотрено',
+  'lumen.swipe.applyFilters': 'Применить фильтры',
+  'lumen.swipe.audiobook': 'Аудиокнига',
+  'lumen.swipe.backToRecommendations': 'К рекомендациям',
+  'lumen.swipe.bookRequestFormat': 'Формат запрашиваемой книги',
+  'lumen.swipe.cancel': 'Отмена',
+  'lumen.swipe.category.adult': 'Для взрослых',
+  'lumen.swipe.category.audiobook': 'Аудиокниги',
+  'lumen.swipe.category.book': 'Книги',
+  'lumen.swipe.category.comic': 'Комиксы',
+  'lumen.swipe.category.magazine': 'Журналы',
+  'lumen.swipe.category.movie': 'Фильмы',
+  'lumen.swipe.category.music': 'Музыка',
+  'lumen.swipe.category.software-game': 'Игры для ПК',
+  'lumen.swipe.category.software-modern': 'Приложения',
+  'lumen.swipe.category.software-retro': 'Ретроигры',
+  'lumen.swipe.category.sports': 'Спорт',
+  'lumen.swipe.category.tv': 'Сериалы',
+  'lumen.swipe.categoryLabel': 'Категория',
+  'lumen.swipe.chooseTarget': 'Выберите, куда отправить запрос',
+  'lumen.swipe.deckFilters': 'Фильтры карточек',
+  'lumen.swipe.ebook': 'Электронная книга',
+  'lumen.swipe.favoriteCategory': 'Любимая категория',
+  'lumen.swipe.favoriteTitles': 'Избранное ({count} из 25)',
+  'lumen.swipe.favoriteTitlesLabel': 'избранное',
+  'lumen.swipe.firstSeason': 'Первый сезон',
+  'lumen.swipe.fromYear': 'С какого года',
+  'lumen.swipe.fullHistory': 'Вся история',
+  'lumen.swipe.genreSubject': 'Жанр или тема',
+  'lumen.swipe.historySaveError':
+    'Запрос создан, но не удалось сохранить его в истории «Свайпа».',
+  'lumen.swipe.invalidYearRange':
+    'Начальный год не может быть позже конечного.',
+  'lumen.swipe.loadMore': 'Загрузить ещё рекомендации',
+  'lumen.swipe.loading': 'Загрузка «Свайпа»…',
+  'lumen.swipe.loadingFavorites': 'Загрузка избранного…',
+  'lumen.swipe.loadingRecommendations': 'Загрузка рекомендаций…',
+  'lumen.swipe.magazineCatalog': 'Каталог журналов',
+  'lumen.swipe.minimumRating': 'Минимальная оценка',
+  'lumen.swipe.noCategories': 'Нет доступных категорий рекомендаций.',
+  'lumen.swipe.noFavorites':
+    'В вашей медиатеке и запросах нет доступных материалов.',
+  'lumen.swipe.noFilteredTitles':
+    'На этой странице больше нет материалов, подходящих под выбранные фильтры.',
+  'lumen.swipe.noRecommendations': 'В этой подборке больше нет рекомендаций.',
+  'lumen.swipe.pass': 'Пропустить',
+  'lumen.swipe.pcVariant': 'Версия для ПК',
+  'lumen.swipe.preferences': 'Настройки «Свайпа»',
+  'lumen.swipe.preferencesSaveError':
+    'Не удалось сохранить настройки «Свайпа».',
+  'lumen.swipe.preferencesSaved': 'Настройки «Свайпа» сохранены.',
+  'lumen.swipe.previousDecisions': 'предыдущие решения',
+  'lumen.swipe.publicCatalog': 'Открытый каталог',
+  'lumen.swipe.publisher': 'Издатель',
+  'lumen.swipe.ratedTitles': 'Оценённые материалы',
+  'lumen.swipe.recommendationSources': 'Источники рекомендаций',
+  'lumen.swipe.recommendations': 'рекомендации',
+  'lumen.swipe.request': 'Запросить',
+  'lumen.swipe.requestAnyway': 'Всё равно запросить',
+  'lumen.swipe.requestPreferences': 'настройки запросов',
+  'lumen.swipe.requestedTitle': 'Запрос на «{title}» отправлен.',
+  'lumen.swipe.resetFilters': 'Сбросить фильтры',
+  'lumen.swipe.savePreferences': 'Сохранить настройки «Свайпа»',
+  'lumen.swipe.searchDeck': 'Поиск по подборке',
+  'lumen.swipe.searchTitles': 'Поиск по названиям',
+  'lumen.swipe.selectedFavorites': 'Выбранное избранное',
+  'lumen.swipe.seriesRequestDefault': 'Запрос сериала по умолчанию',
+  'lumen.swipe.shortcutHelp':
+    'Переведите сюда фокус, чтобы пользоваться клавишами: ← — пропустить, → — запросить, ↑ — отметить как просмотренное или прочитанное, Backspace — отменить действие.',
+  'lumen.swipe.shortcuts': 'Горячие клавиши свайпа',
+  'lumen.swipe.streamingPolicy': 'Правила запросов для стриминга',
+  'lumen.swipe.targetSystem': 'Целевая система',
+  'lumen.swipe.tasteNotes': 'Заметки о предпочтениях',
+  'lumen.swipe.title': 'Свайп',
+  'lumen.swipe.toYear': 'По год',
+  'lumen.swipe.trackedMagazines': 'Отслеживаемые журналы',
+  'lumen.swipe.unavailable':
+    'Свайп недоступен для вашей учётной записи. Обратитесь к администратору.',
+  'lumen.swipe.undoDecision': 'Отменить последнее решение',
+  'lumen.swipe.updateError': 'Не удалось обновить свайп. Попробуйте ещё раз.',
+  'lumen.swipe.viewHistory': 'Посмотреть историю свайпов',
+  'lumen.adult.bookmarkedService': 'Сервис в закладках',
+  'lumen.adult.serverFilter': 'Сервис',
+  'lumen.adult.allServices': 'Все',
+  'lumen.adult.sceneLoadFailed': 'Не удалось загрузить эту сцену',
+  'lumen.adult.quota': 'Лимит запросов в разделе «Для взрослых»',
+  'lumen.adult.quotaLoadFailure':
+    'Не удалось загрузить лимит запросов в разделе «Для взрослых».',
+  'lumen.adult.quotaLoading':
+    'Проверяем лимит запросов в разделе «Для взрослых»…',
+  'lumen.adult.quotaReached':
+    'Достигнут лимит запросов в разделе «Для взрослых».',
+  'lumen.adult.quotaRemaining':
+    'Запросы в разделе «Для взрослых»: осталось {remaining} из {limit}.',
+  'lumen.adult.quotaPeriod': 'Период действия лимита (в днях): {days}.',
+  'lumen.adult.recheckQuota': 'Проверить лимит ещё раз',
+  'lumen.adult.requestTitle': 'Запросить сцену для взрослых',
+  'lumen.adult.requestBackendFailure':
+    'При обработке запроса в разделе «Для взрослых» произошла ошибка.',
+  'lumen.adult.requestFailure':
+    'Не удалось отправить запрос в разделе «Для взрослых».',
+  'lumen.adult.requestSubmitted': 'Запрос в разделе «Для взрослых» отправлен.',
+  'lumen.comics.title': 'Комиксы и манга',
+  'lumen.comics.guidance':
+    'Запросите мангу или серию комиксов. Новые тома и выпуски будут добавляться по мере выхода. Для манги по умолчанию используется издание на английском, если вы не выберете другое.',
+  'lumen.comics.search': 'Поиск по комиксам и манге…',
+  'lumen.comics.catalogue': 'Каталог комиксов',
+  'lumen.comics.type': 'Тип',
+  'lumen.comics.all': 'Все',
+  'lumen.comics.manga': 'Манга',
+  'lumen.comics.library': 'Библиотека',
+  'lumen.comics.inLibrary': 'В библиотеке',
+  'lumen.comics.notYet': 'Пока нет',
+  'lumen.comics.sort': 'Сортировка',
+  'lumen.comics.status': 'Статус',
+  'lumen.comics.any': 'Любой',
+  'lumen.comics.ongoing': 'Выходит',
+  'lumen.comics.finished': 'Завершено',
+  'lumen.comics.searchCatalogue': 'Поиск по каталогу комиксов',
+  'lumen.comics.catalogueFilters': 'Фильтры каталога комиксов',
+  'lumen.comics.back': 'Назад к комиксам и манге',
+  'lumen.comics.yourLibrary': 'Ваши комиксы и манга',
+  'lumen.comics.seeAll': 'Смотреть всё',
+  'lumen.comics.trendingManga': 'Манга в тренде',
+  'lumen.comics.newManga': 'Новая манга',
+  'lumen.comics.western': 'Западные комиксы',
+  'lumen.comics.indexedOf': 'Проиндексировано томов: {indexed} из {expected}.',
+  'lumen.comics.indexed': 'Проиндексировано томов: {indexed}.',
+  'lumen.comics.checkAgain': 'Проверить снова',
+  'lumen.comics.noComics': 'Комиксы не найдены',
+  'lumen.comics.tryFilters':
+    'Попробуйте другие фильтры или проверьте, завершилась ли индексация каталога.',
+  'lumen.comics.libraryEmpty': 'В библиотеке пока ничего нет',
+  'lumen.comics.requestSeries':
+    'Запросите добавление серии, и она появится здесь.',
+  'lumen.comics.allOwned': 'Всё это уже есть в вашей библиотеке',
+  'lumen.comics.tryGenre': 'Выберите другой жанр или переключитесь на «Все».',
+  'lumen.comics.cataloguing': 'Каталог западных комиксов ещё формируется',
+  'lumen.comics.cataloguingHint':
+    'SeerrNG обрабатывает каталог ComicVine в фоновом режиме. А пока нужную серию можно найти через поиск.',
+  'lumen.comics.nothingHere': 'Здесь ничего нет',
+  'lumen.comics.sort.popular': 'Популярные',
+  'lumen.comics.sort.trending': 'В тренде',
+  'lumen.comics.sort.newest': 'Сначала новые',
+  'lumen.comics.sort.title': 'По алфавиту',
+  'lumen.comics.sort.issues': 'По числу выпусков ↓',
+  'lumen.comics.libraryGrid': 'В вашей библиотеке',
+  'lumen.comics.notYetGrid': 'Пока нет в вашей библиотеке',
+  'lumen.comics.keyHelp':
+    'Администратор может добавить ключ в SeerrNG в разделе «Настройки › Общие». Мангу по-прежнему можно просматривать.',
+  'lumen.comics.popularManga': 'Популярная манга',
+  'lumen.bookRecommendations.noToken':
+    'Добавьте токен API Hardcover в список Hardcover в своём профиле.',
+  'lumen.bookRecommendations.scope':
+    'Токену Hardcover нужен доступ на чтение лент рекомендаций.',
+  'lumen.bookRecommendations.rejected': 'Hardcover отклонил ваш токен API.',
+  'lumen.bookRecommendations.unavailable': 'Рекомендации Hardcover недоступны.',
+  'lumen.bookRecommendations.standalones': 'Только книги вне серий',
+  'lumen.bookRecommendations.firstInSeries':
+    'Книги вне серий и первые книги серий',
+  'lumen.bookRecommendations.lessPopular': 'Менее популярные находки',
+  'lumen.bookRecommendations.title': 'Рекомендации книг',
+  'lumen.bookRecommendations.feeds': 'ленты рекомендаций',
+  'lumen.bookRecommendations.feedsHeading': 'Ленты Hardcover',
+  'lumen.bookRecommendations.yours': 'Ваши',
+  'lumen.bookRecommendations.featured': 'Избранные',
+  'lumen.bookRecommendations.popular': 'Популярные',
+  'lumen.bookRecommendations.likes': 'Отметки «Нравится»: {count}',
+  'lumen.bookRecommendations.showBooksFor': 'Показать книги: {title}',
+  'lumen.bookRecommendations.showBooks': 'Показать книги',
+  'lumen.bookRecommendations.feedUnavailable':
+    'Эта лента рекомендаций недоступна.',
+  'lumen.bookRecommendations.refreshFeeds': 'Обновить ленты',
+  'lumen.bookRecommendations.clearFeed': 'Сбросить выбор ленты',
+  'lumen.bookRecommendations.noFeeds': 'Ленты рекомендаций не найдены.',
+  'lumen.bookRecommendations.onlyAuthors': 'Только эти авторы',
+  'lumen.bookRecommendations.commaNames': 'Имена через запятую',
+  'lumen.bookRecommendations.excludeAuthors': 'Исключить этих авторов',
+  'lumen.bookRecommendations.format': 'Формат',
+  'lumen.bookRecommendations.ebook': 'Электронная книга',
+  'lumen.bookRecommendations.audiobook': 'Аудиокнига',
+  'lumen.bookRecommendations.applyFilters': 'Применить фильтры',
+  'lumen.bookRecommendations.showingBooks': 'Показано {shown} из {total}.',
+  'lumen.bookRecommendations.noBooksMatch':
+    'Нет книг, подходящих под эти фильтры.',
+  'lumen.bookRecommendations.moreLike': 'Больше похожих',
+  'lumen.bookRecommendations.lessLike': 'Меньше похожих',
+  'lumen.bookRecommendations.openBook': 'Открыть книгу',
+  'lumen.bookRecommendations.createHeading': 'Создать ленту рекомендаций',
+  'lumen.bookRecommendations.titleField': 'Название',
+  'lumen.bookRecommendations.mood': 'Настроение (необязательно)',
+  'lumen.bookRecommendations.description': 'Описание (необязательно)',
+  'lumen.bookRecommendations.genresInclude': 'Включить жанры',
+  'lumen.bookRecommendations.commaGenres': 'Жанры через запятую',
+  'lumen.bookRecommendations.genresAvoid': 'Исключить жанры',
+  'lumen.bookRecommendations.seriesPosition': 'Место в серии',
+  'lumen.bookRecommendations.anyPosition': 'Любое место',
+  'lumen.bookRecommendations.firstOrStandalone':
+    'Отдельные книги и первые книги серий',
+  'lumen.bookRecommendations.preferLessPopular':
+    'Отдавать предпочтение менее популярным книгам',
+  'lumen.bookRecommendations.createOnHardcover': 'Создать в Hardcover',
+  'lumen.bookRecommendations.created': 'Лента рекомендаций создана.',
+  'lumen.bookRecommendations.loadError': 'Не удалось загрузить эту ленту.',
+  'lumen.bookRecommendations.noMatch': 'В каталоге не найдено совпадений.',
+  'lumen.bookRecommendations.openError': 'Не удалось найти эту книгу.',
+  'lumen.bookRecommendations.createError': 'Не удалось создать ленту.',
+  'lumen.comicDetail.cancelled': 'Отменено',
+  'lumen.comicDetail.chooseEdition': 'Выберите издание',
+  'lumen.comicDetail.comic': 'Комикс',
+  'lumen.comicDetail.comicLanguageEdition': 'Комикс, язык издания: {language}',
+  'lumen.comicDetail.downloadProgress': 'Ход загрузки',
+  'lumen.comicDetail.edition': 'Издание',
+  'lumen.comicDetail.editionCount': 'Изданий: {count}',
+  'lumen.comicDetail.editionLookupFailed':
+    'Не удалось найти издания. Попробуйте ещё раз через минуту.',
+  'lumen.comicDetail.editions': 'Издания',
+  'lumen.comicDetail.configuredRootFolder':
+    'По умолчанию в настройках ({path})',
+  'lumen.comicDetail.defaultService': 'По умолчанию ({name})',
+  'lumen.comicDetail.finished': 'Завершено',
+  'lumen.comicDetail.inLibrary': 'В библиотеке',
+  'lumen.comicDetail.issue': 'Выпуск',
+  'lumen.comicDetail.issueCount': 'Выпусков: {count}',
+  'lumen.comicDetail.issueUnit': 'выпуск',
+  'lumen.comicDetail.issueUnitPlural': 'выпусков',
+  'lumen.comicDetail.issues': 'Выпуски',
+  'lumen.comicDetail.lookingUpEditions': 'Поиск изданий…',
+  'lumen.comicDetail.manga': 'Манга',
+  'lumen.comicDetail.mangaLanguageEdition': 'Манга, язык издания: {language}',
+  'lumen.comicDetail.noComicService':
+    'Сервис для комиксов не настроен. Запросы на комиксы недоступны.',
+  'lumen.comicDetail.quota': 'лимит запросов на комиксы',
+  'lumen.comicDetail.quotaLoadFailure':
+    'Не удалось загрузить лимиты запросов на комиксы.',
+  'lumen.comicDetail.quotaReached': 'Вы исчерпали лимит запросов на комиксы.',
+  'lumen.comicDetail.quotaRemaining':
+    'Осталось запросов на комиксы: {remaining} из {limit}.',
+  'lumen.comicDetail.quotaPeriod': 'Период действия лимита (в днях): {days}.',
+  'lumen.comicDetail.quotaLoading': 'Проверяем лимит запросов на комиксы…',
+  'lumen.comicDetail.recheckQuota': 'Проверить лимит снова',
+  'lumen.comicDetail.confirmRequestTitle': 'Запросить комикс',
+  'lumen.comicDetail.confirmRequestHelp':
+    'Проверьте лимит запросов на комиксы и подтвердите запрос.',
+  'lumen.comicDetail.noComicVineEdition':
+    'В ComicVine пока нет изданий этой серии, поэтому её нельзя запросить.',
+  'lumen.comicDetail.noEdition': 'Пока нет изданий для запроса',
+  'lumen.comicDetail.onHiatus': 'На паузе',
+  'lumen.comicDetail.oneIssue': '1 выпуск',
+  'lumen.comicDetail.oneVolume': '1 том',
+  'lumen.comicDetail.ongoing': 'Продолжается',
+  'lumen.comicDetail.publisher': 'Издательство',
+  'lumen.comicDetail.readInKavita': 'Читать в Kavita',
+  'lumen.comicDetail.recommended': 'Рекомендуемое',
+  'lumen.comicDetail.requestEdition': 'Запросить · {edition}',
+  'lumen.comicDetail.requestFailed': 'Не удалось выполнить запрос',
+  'lumen.comicDetail.requestOptionsHelp':
+    'Выберите сервис комиксов, а для Kapowarr — ещё и корневую папку.',
+  'lumen.comicDetail.requestOptionsTitle': 'Параметры запроса комикса',
+  'lumen.comicDetail.requestManga': 'Запросить мангу',
+  'lumen.comicDetail.requestSeries': 'Запросить серию',
+  'lumen.comicDetail.serviceFailure':
+    'Запрос отправлен, но сервис комиксов отклонил его при обработке.',
+  'lumen.comicDetail.service': 'Сервис комиксов',
+  'lumen.comicDetail.serviceLoadFailure':
+    'Не удалось загрузить список сервисов комиксов. Запрос будет отправлен в сервис по умолчанию.',
+  'lumen.comicDetail.rootFolder': 'Корневая папка Kapowarr',
+  'lumen.comicDetail.submitRequest': 'Отправить запрос',
+  'lumen.comicDetail.started': 'Дата начала',
+  'lumen.comicDetail.status': 'Статус',
+  'lumen.comicDetail.theIssues': 'выпуски',
+  'lumen.comicDetail.theVolumes': 'тома',
+  'lumen.comicDetail.thisComic': 'этот комикс',
+  'lumen.comicDetail.type': 'Тип',
+  'lumen.comicDetail.volUnit': 'т.',
+  'lumen.comicDetail.volume': 'Том',
+  'lumen.comicDetail.volumeCount': 'Томов: {count}',
+  'lumen.comicDetail.volumeUnitPlural': 'т.',
+  'lumen.comicDetail.volumes': 'Тома',
+  'lumen.readerShelf.manage': 'Управление полкой',
+  'lumen.readerShelf.title': 'Полка в сервисе чтения',
+  'lumen.readerShelf.connections': 'подключения к сервисам чтения',
+  'lumen.readerShelf.shelves': 'полки в сервисах чтения',
+  'lumen.readerShelf.loading': 'Загрузка настроек сервиса чтения…',
+  'lumen.readerShelf.description':
+    'Создайте полку, которая будет пополняться по мере появления подходящих изданий в библиотеке сервиса чтения.',
+  'lumen.readerShelf.service': 'Сервис чтения',
+  'lumen.readerShelf.shareUsers':
+    'Поделиться с другими пользователями сервиса чтения',
+  'lumen.readerShelf.visibilityLocked':
+    'В BookOrbit после создания полки нельзя изменить её видимость.',
+  'lumen.readerShelf.syncKobo': 'Синхронизировать с Kobo',
+  'lumen.readerShelf.saved': 'Полка сохранена',
+  'lumen.readerShelf.confirmedCount': 'Подтверждено позиций: {count}.',
+  'lumen.readerShelf.previewCount':
+    'Предварительно найдено: {count}. Сервис чтения ещё не подтвердил итоговое количество.',
+  'lumen.readerShelf.openProvider': 'Открыть {provider}',
+  'lumen.readerShelf.createShelf': 'Создать полку',
+  'lumen.readerShelf.saveUpdates': 'Сохранить изменения',
+  'lumen.readerShelf.currentMatches': 'Подходит сейчас: {count}',
+  'lumen.readerShelf.createEmpty':
+    'Создать пустую полку для будущих совпадений',
+  'lumen.readerShelf.previewMatches': 'Посмотреть совпадения',
+  'lumen.readerShelf.close': 'Закрыть',
+  'lumen.readerShelf.configure': 'Настроить доставку в читалку',
+  'lumen.readerShelf.saveFailed': 'Не удалось сохранить полку читалки.',
+  'lumen.readerShelf.previewFailed': 'Не удалось проверить библиотеку читалки.',
+  'lumen.magazines.title': 'Журналы',
+  'lumen.magazines.searchResultsGuidance':
+    'Результаты поиска. Запросите журнал, чтобы получать новые выпуски.',
+  'lumen.magazines.publicGuidance': 'Ищите журналы по названию в Google Books.',
+  'lumen.magazines.trackedGuidance': 'Журналы, которые отслеживает библиотека.',
+  'lumen.magazines.search': 'Поиск журналов…',
+  'lumen.magazines.catalogue': 'Каталог журналов',
+  'lumen.magazines.trackedTitles': 'Отслеживаемые журналы',
+  'lumen.magazines.publicCatalogue': 'Открытый каталог',
+  'lumen.magazines.suggestedSearches': 'Подсказки для поиска журналов',
+  'lumen.magazines.requestedTitle': 'Запрос на «{title}» отправлен',
+  'lumen.magazines.requestTitle': 'Запросить «{title}»',
+  'lumen.magazines.magazines': 'журналы',
+  'lumen.magazines.noResults': 'Журналы не найдены',
+  'lumen.magazines.noTracked': 'Журналов пока нет',
+  'lumen.magazines.tryFullTitle': 'Попробуйте ввести полное название журнала.',
+  'lumen.magazines.searchToRequest':
+    'Найдите журнал по названию, чтобы запросить его.',
+  'lumen.magazines.thisMagazine': 'этот журнал',
+  'lumen.magazines.requestMagazine': 'Запросить журнал',
+  'lumen.magazines.issueCount': 'Выпусков: {count}',
+  'lumen.magazines.issuesInLibrary': 'Выпусков в библиотеке: {count}',
+  'lumen.magazines.notYet': 'Пока нет',
+  'lumen.magazines.latestIssue': 'Последний выпуск',
+  'lumen.magazines.source': 'Источник',
+  'lumen.bookGrouping.author': 'Автор',
+  'lumen.bookGrouping.bibliography': 'Библиография',
+  'lumen.bookGrouping.bibliographyPages': 'Страницы библиографии',
+  'lumen.bookGrouping.previous': 'Назад',
+  'lumen.bookGrouping.next': 'Далее',
+  'lumen.bookGrouping.format': 'Формат',
+  'lumen.bookGrouping.ebooks': 'Электронные книги',
+  'lumen.bookGrouping.audiobooks': 'Аудиокниги',
+  'lumen.bookGrouping.firstPublished': 'Первая публикация',
+  'lumen.bookGrouping.before1970': 'До 1970 года',
+  'lumen.bookGrouping.subject': 'Тема',
+  'lumen.bookGrouping.minimumRating': 'Минимальная оценка',
+  'lumen.bookGrouping.language': 'Язык',
+  'lumen.bookGrouping.filters': 'Фильтры книжной серии',
+  'lumen.bookGrouping.any': 'Любой',
+  'lumen.bookGrouping.clearFilters': 'Сбросить фильтры',
+  'lumen.bookGrouping.booksInSeries': 'Книги в этой серии',
+  'lumen.bookGrouping.noFilterMatches':
+    'Нет книг, подходящих под выбранные фильтры.',
+  'lumen.bookGrouping.noBooks': 'Книги не найдены.',
+  'lumen.bookGrouping.bookSeries': 'Книжная серия',
+  'lumen.bookGrouping.bookCountOne': '1 книга',
+  'lumen.bookGrouping.bookCount': 'Книг: {count}',
+  'lumen.patches.title': 'Переводы и хаки',
+  'lumen.patches.filteredContext':
+    'Показаны проекты для выбранной игры и консоли.',
+  'lumen.patches.browseAll': 'Все проекты',
+  'lumen.patches.searchTitles': 'Поиск по названию',
+  'lumen.patches.kind': 'Тип',
+  'lumen.patches.anyKind': 'Любой тип',
+  'lumen.patches.kind.translation': 'Переводы',
+  'lumen.patches.kind.hack': 'ROM-хаки',
+  'lumen.patches.kind.improvement': 'Улучшения',
+  'lumen.patches.language': 'Язык',
+  'lumen.patches.anyLanguage': 'Любой язык',
+  'lumen.patches.completeOnly': 'Только завершённые проекты',
+  'lumen.patches.applyFilters': 'Применить фильтры',
+  'lumen.patches.catalog': 'каталог патчей',
+  'lumen.patches.loadingProjects': 'Загрузка проектов…',
+  'lumen.patches.catalogUnavailable':
+    'Этому экземпляру SeerrNG не удалось загрузить каталог патчей ROMarrNG.',
+  'lumen.patches.noMatches': 'Подходящих проектов нет.',
+  'lumen.patches.invalidCatalogResponse':
+    'Некорректный ответ от каталога патчей.',
+  'lumen.patches.status.complete': 'Завершён',
+  'lumen.patches.status.partial': 'Частично готов',
+  'lumen.patches.status.in-progress': 'В разработке',
+  'lumen.patches.status.abandoned': 'Заброшен',
+  'lumen.patches.status.unknown': 'Степень готовности неизвестна',
+  'lumen.patches.latestVersion': 'Последняя версия: {version}',
+  'lumen.patches.chooseVersion': 'Выбрать версию',
+  'lumen.patches.openGame': 'Открыть игру',
+  'lumen.patches.pages': 'Страницы каталога патчей',
+  'lumen.patches.firstPage': 'Первая страница',
+  'lumen.patches.nextPage': 'Следующая страница',
+  'lumen.patches.invalidProjectResponse':
+    'Некорректный ответ при загрузке проекта патча.',
+  'lumen.patches.waitingApproval': 'Ожидает одобрения',
+  'lumen.patches.requested': 'Патч запрошен',
+  'lumen.patches.requestFailed': 'Не удалось запросить патч',
+  'lumen.patches.project': 'Проект патча',
+  'lumen.patches.browse': 'Каталог патчей',
+  'lumen.patches.notFound': 'Проект патча не найден.',
+  'lumen.patches.loadingProject': 'Загрузка проекта патча…',
+  'lumen.patches.version': 'Версия патча',
+  'lumen.patches.chooseVersionOption': 'Выберите версию',
+  'lumen.patches.gameType': 'Тип игры',
+  'lumen.patches.retroGames': 'Ретроигры',
+  'lumen.patches.modernGames': 'Современные игры',
+  'lumen.patches.system': 'Платформа',
+  'lumen.patches.chooseSystem': 'Выберите платформу',
+  'lumen.patches.versionRemoved':
+    'Этой версии патча больше нет в списке. Выберите другую версию.',
+  'lumen.patches.baseUnavailable': 'Требуемая версия исходной игры недоступна.',
+  'lumen.patches.gameIdentityUnavailable':
+    'У этого проекта нет поддерживаемого идентификатора игры в каталоге.',
+  'lumen.patches.gameMismatch': 'Каталог вернул другую исходную игру.',
+  'lumen.patches.associatedGame': 'связанная игра',
+  'lumen.patches.noCompatibleSystem':
+    'Для этого типа игр не найдено совместимых платформ.',
+  'lumen.patches.systemIncompatible':
+    'Выбранная консоль несовместима с этим патчем. Выберите совместимую платформу.',
+  'lumen.patches.keepOriginal': 'Сохранить оригинал',
+  'lumen.patches.requestPatch': 'Запросить патч',
+  'lumen.patches.requestHistory': 'История запросов',
+  'lumen.curatedCollection.albums': 'альбомы',
+  'lumen.curatedCollection.series': 'сериалы',
+  'lumen.curatedCollection.blocklistResult':
+    'Добавлено в список блокировки: {added}. Не удалось добавить: {failed}.',
+  'lumen.curatedCollection.blocklistCollection': 'Заблокировать коллекцию',
+  'lumen.curatedCollection.blocklistConfirmTitle':
+    'Добавить коллекцию в список блокировки?',
+  'lumen.curatedCollection.blocklistConfirmBody':
+    'Новые запросы будут заблокированы для доступных к блокировке позиций в этой коллекции: {noun} ({count}).',
+  'lumen.curatedCollection.releaseType': 'Тип релиза',
+  'lumen.curatedCollection.genre': 'Жанр',
+  'lumen.curatedCollection.releaseYear': 'Год выпуска',
+  'lumen.curatedCollection.unknown': 'Неизвестно',
+  'lumen.curatedCollection.releases': 'Релизы',
+  'lumen.curatedCollection.filters': 'Фильтры коллекции',
+  'lumen.curatedCollection.any': 'Любой',
+  'lumen.curatedCollection.clearFilters': 'Сбросить фильтры',
+  'lumen.curatedCollection.noReleaseMatches':
+    'Нет релизов, соответствующих этим фильтрам.',
+  'lumen.curatedCollection.noReleases':
+    'В этой коллекции нет доступных релизов.',
+  'lumen.curatedCollection.refreshFailed':
+    'Не удалось обновить сведения о доступности коллекции.',
+  'lumen.curatedCollection.discography': 'Дискография',
+  'lumen.curatedCollection.seriesCollection': 'Коллекция сериалов',
+  'lumen.curatedCollection.thisCollection': 'эта коллекция',
+  'lumen.curatedCollection.loading': 'Загрузка коллекции…',
+  'lumen.curatedCollection.releasesLower': 'релизы',
+  'lumen.curatedCollection.memberCount': '{count} {noun}',
+  'lumen.curatedCollection.watchTrailer': 'Смотреть трейлер',
+  'lumen.curatedCollection.backToAlbum': 'Вернуться к альбому',
+  'lumen.curatedCollection.checkingAvailability': 'Проверка доступности…',
+  'lumen.curatedCollection.refreshAvailability': 'Обновить доступность',
+  'lumen.curatedCollection.seriesInCollection': 'Сериалы в этой коллекции',
+  'lumen.curatedCollection.noTitles':
+    'В этой коллекции нет доступных материалов.',
+  'lumen.curatedCollection.notFound': 'Коллекция не найдена.',
+  'lumen.collectionServer.add': 'Добавить на медиасервер',
+  'lumen.collectionServer.remove': 'Удалить с медиасервера',
+  'lumen.collectionServer.addTitle': 'Добавить коллекцию на медиасервер',
+  'lumen.collectionServer.removeTitle': 'Удалить коллекцию с медиасервера',
+  'lumen.collectionServer.verified':
+    'Проверено библиотек: {verified} из {count}.',
+  'lumen.collectionServer.verifyFailed':
+    'Не удалось подтвердить изменение коллекции.',
+  'lumen.collectionServer.availableCount': 'Доступно: {count}',
+  'lumen.collectionServer.done': 'Готово',
+  'lumen.collectionServer.cancel': 'Отмена',
+  'lumen.musicCollectionRequests.submitFailed':
+    'Не удалось отправить запросы на музыку.',
+  'lumen.musicCollectionRequests.title': 'Запросить релизы',
+  'lumen.musicCollectionRequests.services': 'музыкальные сервисы',
+  'lumen.musicCollectionRequests.loadingServices':
+    'Загрузка музыкальных сервисов…',
+  'lumen.musicCollectionRequests.noServices':
+    'Сервисы для запросов музыки не настроены.',
+  'lumen.musicCollectionRequests.result':
+    'Запрошено: {requested}, пропущено: {skipped}, не удалось запросить: {failed}.',
+  'lumen.musicCollectionRequests.quality': 'Качество',
+  'lumen.musicCollectionRequests.unavailable':
+    'Доступен в этом качестве или в списке блокировки',
+  'lumen.musicCollectionRequests.selected': 'Выбрано: {count} из {limit}',
+  'lumen.musicCollectionRequests.submit': 'Запросить выбранные релизы',
+  'lumen.musicCollectionRequests.close': 'Закрыть',
+  'lumen.tvCollectionRequests.sessionChanged': 'Сеанс изменился',
+  'lumen.tvCollectionRequests.requestFailed': 'Не удалось выполнить запрос',
+  'lumen.tvCollectionRequests.title': 'Запросить сериалы',
+  'lumen.tvCollectionRequests.result':
+    'Запрошено: {requested}, не удалось запросить: {failed}.',
+  'lumen.tvCollectionRequests.quality': 'Качество',
+  'lumen.tvCollectionRequests.quota': 'лимит запросов',
+  'lumen.tvCollectionRequests.loadingQuota': 'Загрузка лимита запросов…',
+  'lumen.tvCollectionRequests.loadingSeries': 'Загрузка сериалов…',
+  'lumen.tvCollectionRequests.noMatches':
+    'Нет сериалов, подходящих под выбранные фильтры.',
+  'lumen.tvCollectionRequests.clearSelection': 'Снять выделение',
+  'lumen.tvCollectionRequests.selectAll': 'Выбрать всё',
+  'lumen.tvCollectionRequests.detailsUnavailable':
+    'Сведения о сериале недоступны',
+  'lumen.tvCollectionRequests.tvdbMatch':
+    'Запросите сериал отдельно, чтобы выбрать соответствующую запись в TVDB',
+  'lumen.tvCollectionRequests.requestableOne':
+    'Можно запросить сезонов: {count}',
+  'lumen.tvCollectionRequests.requestableMany':
+    'Можно запросить сезонов: {count}',
+  'lumen.tvCollectionRequests.noneRequestable':
+    'Нет сезонов, которые можно запросить',
+  'lumen.tvCollectionRequests.retryDetails': 'Повторить загрузку сведений',
+  'lumen.tvCollectionRequests.selectedOne': 'Выбрано сезонов: {count}',
+  'lumen.tvCollectionRequests.selectedMany': 'Выбрано сезонов: {count}',
+  'lumen.tvCollectionRequests.quotaExceeded': 'Лимит запросов превышен',
+  'lumen.tvCollectionRequests.requesting': 'Отправка запроса…',
+  'lumen.tvCollectionRequests.requestAnyway': 'Всё равно запросить ({count})',
+  'lumen.tvCollectionRequests.submit': 'Запросить выбранные сериалы',
+  'lumen.tvCollectionRequests.close': 'Закрыть',
+  'lumen.people.unknown': 'Неизвестный человек',
+  'lumen.people.credits': 'Фильмография',
+  'lumen.people.cast': 'Актёрский состав',
+  'lumen.people.crew': 'Съёмочная группа',
+  'lumen.people.mediaType': 'Тип медиа',
+  'lumen.people.all': 'Все',
+  'lumen.people.movies': 'Фильмы',
+  'lumen.people.series': 'Сериалы',
+  'lumen.people.sortCredits': 'Сортировка фильмографии',
+  'lumen.people.votes': 'Число голосов',
+  'lumen.people.popularity': 'Популярность',
+  'lumen.people.releaseDate': 'Дата выхода',
+  'lumen.people.rating': 'Рейтинг',
+  'lumen.people.title': 'Название',
+  'lumen.people.zToA': 'Я–А',
+  'lumen.people.newest': 'Сначала новые',
+  'lumen.people.highToLow': 'По убыванию',
+  'lumen.people.aToZ': 'А–Я',
+  'lumen.people.oldest': 'Сначала старые',
+  'lumen.people.lowToHigh': 'По возрастанию',
+  'lumen.people.noMatchingCredits': 'Нет подходящих работ.',
+  'lumen.people.submitted': 'Отправлено: {count}',
+  'lumen.people.skipped': 'Пропущено: {count}',
+  'lumen.people.failed': 'С ошибкой: {count}',
+  'lumen.people.unconfirmed': 'Не подтверждено: {count}',
+  'lumen.people.notSubmitted': 'Не отправлено: {count}',
+  'lumen.people.requestAllMovies': 'Запросить все фильмы',
+  'lumen.people.requestMoviesBy': 'Запросить фильмы: {name}',
+  'lumen.people.requestConfirmation':
+    'SeerrNG проверит, какие из фильмов с участием этого человека ({count}) можно запросить, и отправит запросы на них с вашими настройками по умолчанию для фильмов.',
+  'lumen.people.requestAll': 'Запросить всё',
+  'lumen.people.cancel': 'Отмена',
+  'lumen.people.notFound': 'Персона не найдена.',
+  'lumen.people.people': 'Люди',
+  'lumen.people.person': 'Персона',
+  'lumen.people.bornIn': 'Место рождения: {place}',
+  'lumen.people.personDetails': 'сведения о персоне',
+  'lumen.people.loadingPerson': 'Загрузка сведений о персоне…',
+  'lumen.people.loadingCredits': 'Загрузка фильмографии…',
+  'lumen.share.readableImage':
+    'Выберите файл изображения, который можно прочитать.',
+  'lumen.share.imageTooLarge':
+    'Размер изображения превышает лимит загрузки на сервере.',
+  'lumen.share.foundIsbn': 'Найден ISBN {isbn}.',
+  'lumen.share.foundIsbnTooLong':
+    'Найден ISBN {isbn}. Чтобы добавить его, сократите текст.',
+  'lumen.share.noIsbn': 'На изображении не найден штрихкод ISBN.',
+  'lumen.share.openFailed':
+    'Не удалось открыть то, чем вы поделились. Поделитесь ещё раз или вставьте содержимое сюда.',
+  'lumen.share.sharedImageTooLarge':
+    'Размер изображения, которым вы поделились, превышает лимит загрузки.',
+  'lumen.share.imageUnavailable':
+    'Распознавание изображений недоступно. Вы по-прежнему можете поделиться текстом.',
+  'lumen.share.imageReadFailed':
+    'Не удалось прочитать изображение. Показаны совпадения по тексту.',
+  'lumen.share.readFailed':
+    'Не удалось прочитать данные, которыми вы поделились.',
+  'lumen.share.requestFailed': 'Не удалось отправить запрос на «{title}».',
+  'lumen.share.submittedOne': 'Отправлен 1 запрос.',
+  'lumen.share.submittedMany': 'Отправлено запросов: {count}.',
+  'lumen.share.streamingPolicy':
+    'Правила запросов на контент из стриминговых сервисов',
+  'lumen.share.requestAnyway': 'Всё равно запросить',
+  'lumen.share.cancel': 'Отмена',
+  'lumen.share.title': 'Поделиться',
+  'lumen.share.recognitionSettings': 'настройки распознавания',
+  'lumen.share.disabled':
+    'На этом сервере отключено распознавание ссылок и списков.',
+  'lumen.share.input': 'Названия, ссылки или ISBN',
+  'lumen.share.image': 'Изображение',
+  'lumen.share.removeImage': 'Удалить изображение',
+  'lumen.share.bookFormat': 'Формат книги',
+  'lumen.share.ebook': 'Электронная книга',
+  'lumen.share.audiobook': 'Аудиокнига',
+  'lumen.share.findMatches': 'Найти совпадения',
+  'lumen.share.matches': 'Совпадения',
+  'lumen.share.noMatches': 'Совпадений не найдено.',
+  'lumen.share.requestSubmitted': 'Запрос отправлен',
+  'lumen.share.matchFor': 'Совпадение для «{input}»',
+  'lumen.share.chooseMatch': 'Выберите совпадение',
+  'lumen.share.openTitle': 'Открыть карточку',
+  'lumen.share.seriesSeasons': 'Сезоны сериала',
+  'lumen.share.firstSeason': 'Первый сезон',
+  'lumen.share.allSeasons': 'Все сезоны',
+  'lumen.share.requestSelected': 'Запросить выбранное ({count})',
+  'lumen.setup.adminGuideOnly':
+    'Мастер настройки доступен только администраторам.',
+  'lumen.setup.adminMustFinish': 'Администратор должен завершить настройку.',
+  'lumen.setup.allRequestServices': 'Все сервисы запросов',
+  'lumen.setup.checking': 'Проверка…',
+  'lumen.setup.checkingLibraries': 'Проверяем сохранённые медиатеки…',
+  'lumen.setup.checkingServices': 'Проверяем сохранённые сервисы…',
+  'lumen.setup.completionUnconfirmed':
+    'Сервер не подтвердил завершение настройки.',
+  'lumen.setup.configureCategories': 'Настроить категории медиа',
+  'lumen.setup.configureDownloadClients': 'Настроить клиенты загрузки',
+  'lumen.setup.configureProwlarr': 'Настроить Prowlarr',
+  'lumen.setup.configureRequestServices': 'Настроить сервисы запросов',
+  'lumen.setup.configured': 'Настроено',
+  'lumen.setup.connectSignIn': 'Подключиться и войти',
+  'lumen.setup.couldNotContinue': 'Не удалось продолжить настройку.',
+  'lumen.setup.downloadClients': 'Клиенты загрузки',
+  'lumen.setup.email': 'Электронная почта',
+  'lumen.setup.enabledCount': 'Включено: {count}',
+  'lumen.setup.enabledLibraries': 'Включённые медиатеки',
+  'lumen.setup.finishSetup': 'Завершить настройку',
+  'lumen.setup.hostname': 'Имя хоста',
+  'lumen.setup.libraryRequired':
+    'Включите хотя бы одну медиатеку, прежде чем завершить настройку.',
+  'lumen.setup.loadingServices': 'Загружаем сервисы…',
+  'lumen.setup.mediaServer': 'Медиасервер',
+  'lumen.setup.musicGroup': 'Музыка',
+  'lumen.setup.nextStep': 'Следующий шаг',
+  'lumen.setup.noServices': 'Нет настроенных сервисов.',
+  'lumen.setup.notConfigured': 'Не настроено',
+  'lumen.setup.optionalServices':
+    'Сервисы запросов, клиенты загрузки и Prowlarr настраивать необязательно.',
+  'lumen.setup.otherGroup': 'Спорт и контент для взрослых',
+  'lumen.setup.password': 'Пароль',
+  'lumen.setup.port': 'Порт',
+  'lumen.setup.previousStep': 'Предыдущий шаг',
+  'lumen.setup.prowlarr': 'Prowlarr',
+  'lumen.setup.readingGroup': 'Книги, аудиокниги, комиксы и журналы',
+  'lumen.setup.recommendedFirst':
+    'Сервисы для включённых категорий отображаются первыми.',
+  'lumen.setup.returnToAdmin': 'Вернуться в администрирование',
+  'lumen.setup.reviewRequestServices': 'Проверить сервисы запросов',
+  'lumen.setup.reviewSetup': 'Проверить настройки',
+  'lumen.setup.saveOrDiscardDownloads':
+    'Прежде чем продолжить настройку, сохраните или отмените изменения в клиентах загрузки.',
+  'lumen.setup.savedDownloadClients': 'сохранённые клиенты загрузки',
+  'lumen.setup.savedLibraries': 'сохранённые медиатеки',
+  'lumen.setup.savedProwlarr': 'сохранённые настройки Prowlarr',
+  'lumen.setup.savedServiceSettings': 'сохранённые настройки {service}',
+  'lumen.setup.serviceGroup': 'Группа сервисов',
+  'lumen.setup.setUpSeerrNG': 'Настроить SeerrNG',
+  'lumen.setup.setupGuide': 'Руководство по настройке',
+  'lumen.setup.setupSteps': 'Шаги настройки',
+  'lumen.setup.showAllOptions': 'Показать все параметры настройки',
+  'lumen.setup.signInPlex': 'Войти через Plex',
+  'lumen.setup.startGuided': 'Запустить мастер настройки',
+  'lumen.setup.step.categories': 'Категории медиа',
+  'lumen.setup.step.downloads': 'Клиенты загрузки',
+  'lumen.setup.step.indexer': 'Prowlarr',
+  'lumen.setup.step.libraries': 'Медиатеки медиасервера',
+  'lumen.setup.step.review': 'Проверка',
+  'lumen.setup.step.services': 'Сервисы запросов',
+  'lumen.setup.unavailable': 'Недоступно',
+  'lumen.setup.urlBase': 'Базовый путь URL',
+  'lumen.setup.useHttps': 'Использовать HTTPS',
+  'lumen.setup.username': 'Имя пользователя',
+  'lumen.setup.videoGroup': 'Фильмы и сериалы',
+  'lumen.account.themePreset': 'Встроенный пресет темы',
+  'lumen.account.themePresetPlaceholder': 'Выберите пресет',
+  'lumen.account.themePresetHelp':
+    'При применении пресет сохраняется в вашем аккаунте. Уже заданные вручную параметры сохраняются и по-прежнему имеют приоритет.',
+  'lumen.account.applyThemePreset': 'Применить пресет темы',
+  'lumen.account.resetThemeOverrides': 'Сбросить ручные настройки темы',
+  'lumen.account.themeOverridesReset': 'Ручные настройки темы сброшены.',
+  'lumen.account.external.title': 'Внешние списки для запросов',
+  'lumen.account.external.description':
+    'Подключите публичный список просмотра IMDb или полку «Хочу прочитать» в Goodreads или Hardcover. Новые позиции проверяются ежедневно, а запросы на них создаются с учётом ваших прав и настроек одобрения. Если синхронизация на сервере недоступна, можно импортировать CSV-файл, экспортированный из IMDb.',
+  'lumen.account.external.url': 'URL публичного списка',
+  'lumen.account.external.add': 'Добавить список',
+  'lumen.account.external.token': 'Токен API Hardcover',
+  'lumen.account.external.connect': 'Подключить Hardcover',
+  'lumen.account.external.empty': 'Нет подключённых внешних списков.',
+  'lumen.account.external.error':
+    'Не удалось обновить внешний список. Попробуйте ещё раз.',
+  'lumen.account.external.added': 'Внешний список добавлен.',
+  'lumen.account.external.connected':
+    'Hardcover подключён. На вашей полке найдено книг: {count}.',
+  'lumen.account.external.removed': 'Внешний список удалён.',
+  'lumen.account.external.summary':
+    'Синхронизация завершена: создано запросов — {requested}, уже запрошено — {already}, не найдено — {unmatched}, ошибок — {failed}.',
+  'lumen.account.external.tooLarge':
+    'Размер файла экспорта IMDb не должен превышать 5 МБ.',
+  'lumen.account.external.import': 'Импортировать CSV из IMDb',
+  'lumen.account.external.sync': 'Синхронизировать',
+  'lumen.account.external.remove': 'Удалить',
+  'lumen.account.external.never': 'Ещё не синхронизировано',
+  'lumen.account.external.imdb': 'Список просмотра IMDb',
+  'lumen.account.external.csv': 'Список просмотра IMDb (импорт CSV)',
+  'lumen.account.external.goodreads': 'Полка «Хочу прочитать» в Goodreads',
+  'lumen.account.external.hardcover': 'Полка «Хочу прочитать» в Hardcover',
+  'lumen.account.bookSections.title': 'Разделы книг и аудиокниг на главной',
+  'lumen.account.bookSections.description':
+    'Выбирайте, какие ряды книг и аудиокниг показывать в разделе «Обзор», скрывайте ненужные и меняйте их порядок.',
+  'lumen.account.bookSections.add': 'Добавить раздел',
+  'lumen.account.bookSections.choose': 'Выберите раздел',
+  'lumen.account.bookSections.enabled': 'Показывать на главной',
+  'lumen.account.bookSections.up': 'Переместить вверх',
+  'lumen.account.bookSections.down': 'Переместить вниз',
+  'lumen.account.bookSections.empty':
+    'Разделы не выбраны. Добавьте раздел, чтобы книги появились в «Обзоре».',
+  'lumen.account.bookSections.save': 'Сохранить разделы',
+  'lumen.account.bookSections.saved': 'Разделы книг на главной сохранены.',
+  'lumen.account.bookSections.loadFailure':
+    'Не удалось загрузить разделы книг на главной.',
+  'lumen.account.bookSections.saveFailure':
+    'Не удалось сохранить разделы книг на главной.',
+  'lumen.account.bookSections.mismatch':
+    'Сохранённые разделы не совпали с выбранными. Проверьте текущие настройки.',
+  'lumen.account.bookSections.option.popular:ebook': 'Популярные книги',
+  'lumen.account.bookSections.option.new:ebook': 'Новые книги',
+  'lumen.account.bookSections.option.popular:audiobook':
+    'Популярные аудиокниги',
+  'lumen.account.bookSections.option.new:audiobook': 'Новые аудиокниги',
+  'lumen.account.bookSections.option.subject:fantasy:ebook': 'Фэнтези',
+  'lumen.account.bookSections.option.subject:mystery:ebook': 'Детективы',
+  'lumen.account.bookSections.option.subject:romance:ebook': 'Любовные романы',
+  'lumen.account.bookSections.option.subject:science_fiction:ebook':
+    'Научная фантастика',
+  'lumen.account.bookSections.option.subject:history:ebook': 'Книги по истории',
+  'lumen.account.bookSections.option.subject:biography:ebook': 'Биографии',
+  'lumen.account.bookSections.option.subject:fantasy:audiobook':
+    'Аудиокниги в жанре фэнтези',
+  'lumen.account.bookSections.option.subject:mystery:audiobook':
+    'Детективы в аудиоформате',
+  'lumen.account.bookSections.option.subject:romance:audiobook':
+    'Любовные романы в аудиоформате',
+  'lumen.account.bookSections.option.subject:science_fiction:audiobook':
+    'Научная фантастика в аудиоформате',
+  'lumen.account.bookSections.option.subject:history:audiobook':
+    'Аудиокниги по истории',
+  'lumen.account.bookSections.option.subject:biography:audiobook':
+    'Биографии в аудиоформате',
+  'lumen.discover.audiobookRequested': 'Запрос на «{title}» отправлен.',
+  'lumen.discover.audiobookRequestFailed':
+    'Не удалось отправить запрос на аудиокнигу.',
+  'lumen.discover.audiobookLoadFailed':
+    'Не удалось загрузить этот раздел аудиокниг.',
+  'lumen.discover.requesting': 'Отправка запроса…',
+  'lumen.discover.requested': 'Запрос отправлен',
+  'lumen.discover.request': 'Запросить',
+  'lumen.discover.bookSectionsFailed':
+    'Не удалось загрузить личные книжные полки.',
+  'lumen.tunerr.saveFailed': 'Не удалось сохранить настройки Tunerr.',
+  'lumen.software.saveFailed':
+    'Не удалось сохранить настройки получения программ.',
+  'lumen.automaticBlocklist.what':
+    'настройки автоматического списка блокировки',
+  'lumen.automaticBlocklist.keywordIds':
+    'ID ключевых слов TMDB в списке блокировки',
+  'lumen.automaticBlocklist.find': 'Найти ключевые слова',
+  'lumen.automaticBlocklist.limit':
+    'Лимит страниц на тег или жанр в списке блокировки',
+  'lumen.automaticBlocklist.limitHelp': 'Введите целое число от 0 до 250.',
+  'lumen.automaticBlocklist.genreWhat': 'жанры',
+  'lumen.music.requestQuotaReached': 'Достигнут лимит запросов на музыку.',
+  'lumen.music.requestsRemaining':
+    'Осталось запросов на музыку: {remaining} из {limit}.',
+  'lumen.issues.field.releaseDate': 'Дата выхода',
+  'lumen.issues.field.runtime': 'Продолжительность',
+  'lumen.issues.field.createdBy': 'Автор',
+  'lumen.issues.field.createdDate': 'Дата создания',
+  'lumen.issues.field.description': 'Описание',
+  'lumen.issues.field.type': 'Тип',
+  'lumen.issues.field.affectedSeasons': 'Затронутые сезоны',
+  'lumen.issues.field.status': 'Статус',
+  'lumen.issues.field.details': 'Подробности',
+  'lumen.issues.unavailable': 'Недоступно',
+  'lumen.issues.viewDiscussion': 'Открыть обсуждение',
+  'lumen.issues.field.firstPublished': 'Первая публикация',
+  'lumen.issues.field.latestIssue': 'Последний выпуск',
+  'lumen.issues.field.pages': 'Страницы',
+  'lumen.issues.field.issues': 'Проблемы',
+  'lumen.issues.mediaUnavailable': 'Информация о медиа недоступна',
+  'lumen.availabilitySubscription.subscribe': 'Уведомить о доступности',
+  'lumen.availabilitySubscription.unsubscribe':
+    'Отключить уведомления о доступности',
+  'lumen.availabilitySubscription.subscribed':
+    'Вы получите уведомление, когда этот материал станет доступен.',
+  'lumen.availabilitySubscription.unsubscribed':
+    'Уведомления о доступности отключены.',
+  'lumen.availabilitySubscription.requestEnded':
+    'Активного запроса от другого пользователя на этот материал больше нет.',
+  'lumen.availabilitySubscription.updateFailed':
+    'Не удалось изменить настройки уведомлений о доступности. Попробуйте ещё раз.',
+  'lumen.mediaServerCollections.title': 'Коллекции {server}',
+  'lumen.mediaServerCollections.add': 'Добавить в «{name}»',
+  'lumen.mediaServerCollections.remove': 'Удалить из «{name}»',
+  'lumen.mediaServerCollections.added': 'Добавлено в «{name}»',
+  'lumen.mediaServerCollections.removed': 'Удалено из «{name}»',
+  'lumen.mediaServerCollections.updateFailed':
+    'Не удалось подтвердить изменение в коллекции. Обновите страницу и попробуйте ещё раз.',
+  'lumen.mediaServerCollections.link': 'Сначала привяжите аккаунт {server}.',
+  'lumen.mediaServerCollections.permission':
+    'У вашего аккаунта {server} нет прав на управление коллекциями.',
+  'lumen.mediaServerCollections.missing':
+    'Этого сериала нет в доступной вам библиотеке {server}.',
+  'lumen.mediaServerCollections.limit':
+    'Список коллекций {server} слишком велик для безопасного отображения.',
+  'lumen.mediaServerCollections.unavailable':
+    'Коллекции на этом сервере недоступны.',
+  'lumen.mediaServerCollections.empty':
+    'Сначала создайте коллекцию в {server}.',
+  'lumen.mediaServerCollections.loading': 'Загрузка коллекций…',
+  'lumen.mediaServerCollections.loadFailed':
+    'Не удалось загрузить или подтвердить список коллекций.',
+  'lumen.mediaServerCollections.retry': 'Обновить список коллекций',
+  'lumen.tv.episodeQueue.off': 'Очередь серий: отключена',
+  'lumen.tv.episodeQueue.one': 'Очередь серий: 1 серия',
+  'lumen.tv.episodeQueue.many': 'Серий в очереди: {count}',
+  'lumen.videoPlayback.open': 'Параметры воспроизведения',
+  'lumen.videoPlayback.title': 'Воспроизвести фильм',
+  'lumen.videoPlayback.quality4k': 'Качество воспроизведения: 4K',
+  'lumen.videoPlayback.qualityHd': 'Качество воспроизведения: HD',
+  'lumen.videoPlayback.catalog': 'Фильм для воспроизведения',
+  'lumen.videoPlayback.catalogFailure':
+    'Не удалось загрузить материал для воспроизведения',
+  'lumen.videoPlayback.devices': 'Устройства воспроизведения',
+  'lumen.videoPlayback.devicesFailure':
+    'Не удалось загрузить список устройств воспроизведения',
+  'lumen.videoPlayback.retry': 'Повторить',
+  'lumen.videoPlayback.unavailable':
+    'Фильм недоступен для воспроизведения в этом качестве.',
+  'lumen.videoPlayback.loadingDevices':
+    'Загрузка списка устройств воспроизведения…',
+  'lumen.videoPlayback.device': 'Устройство',
+  'lumen.videoPlayback.chooseDevice': 'Выбрать…',
+  'lumen.videoPlayback.starting': 'Запуск…',
+  'lumen.videoPlayback.playOnDevice': 'Воспроизвести на устройстве',
+  'lumen.videoPlayback.noDevices':
+    'Нет активных авторизованных устройств для воспроизведения.',
+  'lumen.videoPlayback.deviceFailure':
+    'Не удалось начать воспроизведение. Проверьте выбранное устройство.',
+  'lumen.videoPlayback.playlistFailure':
+    'Не удалось создать плейлист для воспроизведения.',
+  'lumen.videoPlayback.started':
+    'Воспроизведение на устройстве {device} началось.',
+  'lumen.videoPlayback.playlistWarning':
+    'Новый плейлист заменит плейлист «Текущая подборка» на медиасервере.',
+  'lumen.videoPlayback.creating': 'Создание…',
+  'lumen.videoPlayback.createPlaylist': 'Создать плейлист для воспроизведения',
+  'lumen.videoPlayback.openPlaylist': 'Открыть на медиасервере',
+  'lumen.videoPlayback.close': 'Закрыть',
+  'lumen.videoPlayback.invalidDevices':
+    'Не удалось проверить устройства воспроизведения.',
+  'lumen.videoPlayback.seriesTitle': 'Воспроизвести сериал',
+  'lumen.videoPlayback.catalogSeries': 'Эпизоды для воспроизведения',
+  'lumen.videoPlayback.invalidCatalog':
+    'Не удалось проверить материалы для воспроизведения.',
+  'lumen.videoPlayback.episodes': 'Эпизоды',
+  'lumen.videoPlayback.episodesUnavailable':
+    'Нет эпизодов, которые можно воспроизвести в этом качестве.',
+  'lumen.videoPlayback.selectEpisode':
+    'Выберите хотя бы один эпизод, доступный для воспроизведения.',
+  'lumen.videoPlayback.selectSeason': 'Выбрать все эпизоды сезона {season}',
+  'lumen.issues.openIssues': 'Открытые проблемы',
+  'lumen.tvAvailability.title': 'Доступность эпизодов',
+  'lumen.tvAvailability.seasonLabel': 'Сезон для проверки доступности',
+  'lumen.tvAvailability.what': 'доступность эпизодов',
+  'lumen.tvAvailability.loadFailure':
+    'Не удалось загрузить сведения о доступности эпизодов',
+  'lumen.tvAvailability.retry': 'Повторить',
+  'lumen.tvAvailability.loading': 'Загрузка эпизодов…',
+  'lumen.tvAvailability.empty': 'Эпизоды не найдены.',
+  'lumen.tvAvailability.noVisibleFile': 'Нет сведений о видимом файле',
+  'lumen.tvAvailability.noFile': 'Нет сведений о файле',
+  'lumen.tvAvailability.sourceHd': '{source} HD',
+  'lumen.tvAvailability.source4k': '{source} 4K',
+  'lumen.tvAvailability.sharedHd': 'HD в общем доступе',
+  'lumen.tvAvailability.shared4k': '4K в общем доступе',
+  'lumen.quickRequest.chooseDestination': 'Выберите, куда добавить',
+  'lumen.quickRequest.chooseQuality': 'Выберите качество',
+  'lumen.quickRequest.entireSeries': 'Весь сериал',
+  'lumen.quickRequest.quotaApproval':
+    'Этот запрос превышает вашу квоту. Вы можете попросить ответственного за запросы одобрить его.',
+  'lumen.quickRequest.requestAnyway': 'Всё равно запросить',
+  'lumen.quickRequest.requestApprovalAnyway': 'Всё равно запросить одобрение',
+  'lumen.quickRequest.title': 'Запросить «{title}»',
+  'lumen.gameContent.title': 'Состав игры',
+  'lumen.gameContent.contentToRequest': 'Что запросить',
+  'lumen.gameContent.baseGame': 'Базовая игра',
+  'lumen.gameContent.selectedAddons': 'Выбранные дополнения',
+  'lumen.gameContent.completeEdition': 'Полное издание',
+  'lumen.gameContent.inLibrary': 'В библиотеке',
+  'lumen.gameContent.storyContent': 'Сюжетный контент',
+  'lumen.gameContent.nonStoryContent': 'Несюжетный контент',
+  'lumen.gameContent.contentTypeUnknown': 'Тип контента неизвестен',
+  'lumen.gameContent.itemsMissing': 'Нет в вашей библиотеке: {count}',
+  'lumen.gameContent.itemMissing': 'Одной позиции нет в вашей библиотеке.',
+  'lumen.gameContent.loading': 'Проверяем издания…',
+  'lumen.gameContent.editionContentsUnknown': 'Состав издания неизвестен.',
+  'lumen.gameContent.baseOwned': 'Базовая игра у вас уже есть.',
+  'lumen.gameContent.baseNotOwned': 'Базовой игры пока нет в вашей библиотеке.',
+  'lumen.gameContent.requestSummary': 'Что входит в запрос',
+  'lumen.gameContent.summaryBase': 'Запросить базовую игру.',
+  'lumen.gameContent.summaryAddons':
+    'Запросить базовую игру, если её нет, и дополнения: {titles}.',
+  'lumen.gameContent.summaryChooseAddons':
+    'Выберите хотя бы одно дополнение или переключитесь на базовую игру.',
+  'lumen.gameContent.summaryEdition':
+    'Запросить {title} и недостающий контент этого издания.',
+  'lumen.cards.preferenceDescription':
+    'Показывать названия под постерами фильмов и сериалов и под обложками музыки и книг. В настройках аккаунта это можно задать отдельно для каждого типа.',
+  'lumen.requestEdit.title': 'Изменить запрос на {title}',
+  'lumen.requestEdit.askedBy': 'Автор запроса: {name}',
+  'lumen.requestEdit.seasons': 'Сезоны',
+  'lumen.requestEdit.requestedEpisodes': 'Запрошено серий: {count}',
+  'lumen.requestEdit.episodeCount': 'Серий: {count}',
+  'lumen.requestEdit.approve': 'Одобрить',
+  'lumen.requestEdit.save': 'Сохранить',
+  'lumen.requestEdit.saveAndRetry': 'Сохранить и повторить',
+  'lumen.requestEdit.approved': 'Запрос одобрен',
+  'lumen.requestEdit.changedAndSent': 'Запрос изменён и отправлен повторно',
+  'lumen.requestEdit.changed': 'Запрос изменён',
+  'lumen.requestEdit.couldNotChange': 'Не удалось изменить запрос',
+  'lumen.liveTv.airings': 'Телепоказы',
+  'lumen.liveTv.checkingGuide': 'Проверяем телепрограмму…',
+  'lumen.liveTv.unavailable': 'Эфирное ТВ недоступно.',
+  'lumen.liveTv.guideNotReady': 'Телепрограмма пока не готова.',
+  'lumen.liveTv.checkAgain': 'Проверить снова',
+  'lumen.liveTv.noAirings': 'Ближайших показов этого материала нет.',
+  'lumen.liveTv.viewOnly':
+    'Вы можете просматривать расписание показов, но не можете запрашивать запись.',
+  'lumen.liveTv.seriesSubmitted': 'Запрос на запись сериала отправлен',
+  'lumen.liveTv.recordSeries': 'Записать сериал',
+  'lumen.liveTv.seasonEpisode': 'Сезон {season}, серия {episode}',
+  'lumen.liveTv.requestSubmitted': 'Запрос отправлен',
+  'lumen.liveTv.recordAiring': 'Записать эфир',
+  'lumen.liveTv.viewRecordings': 'Посмотреть записи',
+  'lumen.liveTv.findAirings': 'Найти телеэфиры',
+  'lumen.liveTv.recordingPending': 'Запрос на запись отправлен на одобрение.',
+  'lumen.liveTv.recordingScheduled': 'Запись запланирована.',
+  'lumen.liveTv.recordingFailed': 'Не удалось отправить запрос на запись.',
+  'lumen.continuation.title': 'Продолжение в манге и романах',
+  'lumen.continuation.hideSources': 'Скрыть первоисточники',
+  'lumen.continuation.findSources': 'Найти первоисточники',
+  'lumen.continuation.season': 'Сезон',
+  'lumen.continuation.seasonLabel': 'Сезон для поиска продолжения',
+  'lumen.continuation.thisEntry': 'Это аниме',
+  'lumen.continuation.seasonNumber': 'Сезон {number}',
+  'lumen.continuation.sourceMaterial': 'первоисточник',
+  'lumen.continuation.searching': 'Ищем первоисточник…',
+  'lumen.continuation.noSource': 'Для этого сезона не найден первоисточник.',
+  'lumen.continuation.ordered': 'Сезоны сопоставляются по порядку выхода.',
+  'lumen.continuation.novel': 'Роман',
+  'lumen.continuation.manga': 'Манга',
+  'lumen.continuation.confidence': 'Уверенность: {confidence}',
+  'lumen.continuation.confidence.high': 'высокая',
+  'lumen.continuation.confidence.moderate': 'средняя',
+  'lumen.continuation.confidence.low': 'низкая',
+  'lumen.continuation.seasonEndsAt': 'Сезон заканчивается здесь: {position}.',
+  'lumen.continuation.seasonEndUnknown':
+    'Неизвестно, где в первоисточнике заканчивается сезон.',
+  'lumen.continuation.estimated': 'Предполагаемое начало продолжения',
+  'lumen.continuation.continueAt': 'Откуда читать дальше',
+  'lumen.continuation.estimateHint':
+    'Ориентир — место, на котором закончился сезон. В каталоге не указано, откуда читать дальше.',
+  'lumen.continuation.volumeUnconfirmed':
+    'Не подтверждено, в каком томе начинается продолжение.',
+  'lumen.continuation.translationPending': 'Ожидается перевод',
+  'lumen.continuation.available': 'Доступно',
+  'lumen.continuation.inLanguage': 'Язык: {language}',
+  'lumen.continuation.evidence': 'Основания для совпадения',
+  'lumen.continuation.searchFor': 'Искать «{title}»',
+  'lumen.continuation.volume': 'Том {number}',
+  'lumen.continuation.chapter': 'Глава {number}',
+  'lumen.continuation.target.start': 'Начать с начала',
+  'lumen.continuation.target.continuation': 'Открыть том-продолжение',
+  'lumen.continuation.target.series': 'Открыть источник',
+  'lumen.managedPermissions.adminWarning': 'У администраторов есть все права.',
+  'lumen.managedPermissions.ageGate': 'Возрастное ограничение',
+  'lumen.managedPermissions.ageGate.default': 'Как на сервере',
+  'lumen.managedPermissions.ageGate.restricted': 'С ограничением',
+  'lumen.managedPermissions.ageGate.unrestricted': 'Без ограничения',
+  'lumen.managedPermissions.confirmBody': 'Новые права вступят в силу сразу.',
+  'lumen.managedPermissions.confirmTitle':
+    'Сохранить права для пользователя {name}?',
+  'lumen.managedPermissions.delegationWarning':
+    'У этой учётной записи есть права, которыми вы не можете управлять.',
+  'lumen.managedPermissions.destinationsLabel': 'Куда отправлять запросы',
+  'lumen.managedPermissions.goBack': 'Назад',
+  'lumen.managedPermissions.groupLabel': 'Явно заданные права',
+  'lumen.managedPermissions.loadFailure': 'Не удалось загрузить права',
+  'lumen.managedPermissions.loading': 'Загрузка прав…',
+  'lumen.managedPermissions.radarrLoadFailure':
+    'Не удалось загрузить назначения Radarr',
+  'lumen.managedPermissions.retry': 'Повторить',
+  'lumen.managedPermissions.save': 'Сохранить права',
+  'lumen.managedPermissions.saveFailure': 'Не удалось сохранить права.',
+  'lumen.managedPermissions.saved': 'Права сохранены.',
+  'lumen.managedPermissions.sonarrLoadFailure':
+    'Не удалось загрузить назначения Sonarr',
+  'lumen.managedPermissions.title': 'Явно заданные права',
+  'lumen.permissions.group.4k': '4K',
+  'lumen.permissions.group.administration': 'Администрирование',
+  'lumen.permissions.group.auto-approve': 'Автоодобрение',
+  'lumen.permissions.group.auto-request-from-watchlists':
+    'Автозапросы из списков просмотра',
+  'lumen.permissions.group.issues-and-visibility': 'Проблемы и видимость',
+  'lumen.permissions.group.other': 'Прочее',
+  'lumen.permissions.group.requests': 'Запросы',
+  'lumen.accessibility.chooseEdition': 'Выбрать издание',
+  'lumen.accessibility.chooseSeasons': 'Выбрать сезоны',
+  'lumen.accessibility.browseGenre': 'Открыть жанр «{name}»',
+  'lumen.accessibility.browseMoviesFromCompany':
+    'Посмотреть фильмы компании {name}',
+  'lumen.accessibility.browseSeriesFromCompany':
+    'Посмотреть сериалы компании {name}',
+  'lumen.accessibility.loading': 'Загрузка',
+  'lumen.accessibility.read': 'Читать',
+  'lumen.accessibility.readInKavita': 'Читать «{title}» в Kavita',
+  'lumen.accessibility.requestAnotherNarrator':
+    'Запросить версию с другим чтецом',
+  'lumen.accessibility.scrollBack': 'Прокрутить назад',
+  'lumen.accessibility.scrollForward': 'Прокрутить вперёд',
+  'lumen.collectionDetail.added': 'Коллекция добавлена в список блокировки.',
+  'lumen.collectionDetail.blockedCount':
+    'В списке блокировки: {blocked} из {total}',
+  'lumen.collectionDetail.blocklist': 'Заблокировать коллекцию',
+  'lumen.collectionDetail.blocklistExplanation':
+    'Новые запросы на любой фильм из этой коллекции будут блокироваться.',
+  'lumen.collectionDetail.changeUnconfirmed':
+    'Не удалось подтвердить изменение. Проверьте коллекцию, прежде чем повторить попытку.',
+  'lumen.collectionDetail.checkFailure': 'Не удалось проверить медиасервер.',
+  'lumen.collectionDetail.checkingLibraries':
+    'Проверяем библиотеки медиасервера…',
+  'lumen.collectionDetail.confirmBlocklist': 'Заблокировать эту коллекцию?',
+  'lumen.collectionDetail.confirmUnblock': 'Разблокировать эту коллекцию?',
+  'lumen.collectionDetail.item': 'эта коллекция',
+  'lumen.collectionDetail.loadFailure': 'Не удалось загрузить коллекцию',
+  'lumen.collectionDetail.loading': 'Загружаем коллекцию…',
+  'lumen.collectionDetail.mediaServerCollection': 'Коллекция на медиасервере',
+  'lumen.collectionDetail.mediaServerLibraries': 'библиотеки медиасервера',
+  'lumen.collectionDetail.movieCount': 'Фильмов: {count}',
+  'lumen.collectionDetail.movies': 'Фильмы',
+  'lumen.collectionDetail.noMovies': 'В списке нет фильмов.',
+  'lumen.collectionDetail.notFound': 'Коллекция не найдена.',
+  'lumen.collectionDetail.oneMovie': '{count} фильм',
+  'lumen.collectionDetail.removed': 'Коллекция удалена из списка блокировки.',
+  'lumen.collectionDetail.retry': 'Повторить',
+  'lumen.collectionDetail.serverUnsupported':
+    'Этот медиасервер не поддерживает изменение коллекций.',
+  'lumen.collectionDetail.unblock': 'Разблокировать коллекцию',
+  'lumen.collectionDetail.unblockExplanation':
+    'Из списка блокировки будут удалены все фильмы этой коллекции, в том числе заблокированные по отдельности.',
+  'lumen.collectionDetail.verifyFailure':
+    'Не удалось проверить эту коллекцию на медиасервере.',
+  'lumen.collectionDetail.watchTrailer': 'Смотреть трейлер',
+  'lumen.requestFiles.audiobook': 'Аудиокнига',
+  'lumen.requestFiles.availableRequests': 'доступные запросы',
+  'lumen.requestFiles.checking': 'Проверяем, есть ли файлы для скачивания…',
+  'lumen.requestFiles.checkingRequests': 'Проверяем ваши запросы…',
+  'lumen.requestFiles.close': 'Закрыть',
+  'lumen.requestFiles.dialogLabel': 'Скачать файлы запроса',
+  'lumen.requestFiles.downloadAudiobook': 'Скачать аудиокнигу',
+  'lumen.requestFiles.downloadEbook': 'Скачать электронную книгу',
+  'lumen.requestFiles.ebook': 'Электронная книга',
+  'lumen.requestFiles.item': 'файлы запроса',
+  'lumen.requestFiles.loadFailure': 'Не удалось загрузить файлы запроса',
+  'lumen.requestFiles.none': 'Файлы для скачивания не найдены.',
+  'lumen.requestFiles.request': 'Запрос',
+  'lumen.requestFiles.requestNumber': 'Запрос №{id}',
+  'lumen.requestFiles.requestsLoadFailure':
+    'Не удалось загрузить доступные запросы',
+  'lumen.requestFiles.retry': 'Проверить ещё раз',
+  'lumen.requestFiles.sourcesFailed':
+    'Не удалось проверить некоторые источники.',
+  'lumen.requestFiles.title': 'Скачать файлы',
+  'lumen.detail.serverLoadFailed':
+    'Не удалось загрузить список серверов для запросов.',
+  'lumen.detail.serverSettingsFailed':
+    'Не удалось загрузить параметры запросов для {service}. Проверьте, работает ли сервис, и попробуйте снова.',
+  'lumen.requests.row.comicProgress': 'В библиотеке: {owned} из {total}',
+  'lumen.requests.row.partlyInLibrary': 'Частично в библиотеке',
+  'lumen.requests.row.complete': 'Всё в библиотеке',
+  'lumen.requests.row.inLibrary': 'В библиотеке',
+  'lumen.requests.row.fourKOn': 'В 4K на сервере {server}',
+  'lumen.requests.row.onServer': 'На сервере {server}',
+  'lumen.requests.row.waitingApproval': 'На рассмотрении',
+  'lumen.requests.row.requested': 'Запрошено',
+  'lumen.requests.row.approved': 'Одобрено',
+  'lumen.requests.row.searching': 'Поиск',
+  'lumen.requests.row.queued': 'В очереди',
+  'lumen.requests.row.downloading': 'Загрузка',
+  'lumen.requests.row.downloadingPercent': 'Загрузка: {percent}%',
+  'lumen.requests.row.importing': 'Импорт',
+  'lumen.requests.row.differentEdition': 'В библиотеке другое издание',
+  'lumen.requests.row.checkingLibrary': 'Проверка библиотеки',
+  'lumen.requests.row.failed': 'Не удалось получить',
+  'lumen.requests.row.declined': 'Отклонено',
+  'lumen.requests.row.cancelled': 'Отменено',
+  'lumen.requests.row.unavailable': 'Недоступно',
+  'lumen.requests.row.statusUnavailable': 'Статус недоступен',
+  'lumen.requests.row.partlyOnServer': 'Частично на сервере {server}',
+  'lumen.people.externalLinks': 'Внешние ссылки',
+  'lumen.people.showMoreBiography': 'Развернуть биографию',
+  'lumen.people.showLessBiography': 'Свернуть биографию',
+  'lumen.collectionMetadata.cast': 'В ролях',
+  'lumen.collectionMetadata.crew': 'Съёмочная группа',
+  'lumen.collectionMetadata.subjectTags': 'Тематические метки',
+  'lumen.collectionMetadata.loading': 'Загрузка сведений о коллекции…',
+  'lumen.collectionMetadata.loadFailure':
+    'Не удалось загрузить сведения о коллекции.',
+  'lumen.collectionMetadata.partialFailure':
+    'Не удалось загрузить часть сведений о фильмах.',
+  'lumen.collectionMetadata.retry': 'Повторить',
+  'lumen.collectionMetadata.noCredits':
+    'Нет сведений об актёрах и съёмочной группе.',
+  'lumen.collectionMetadata.noTags': 'Тематических тегов нет.',
+  'lumen.music.ratings': 'Оценки',
+  'lumen.music.ratingsFailed': 'Не удалось загрузить оценки.',
+  'lumen.music.ratingUnavailable': '{source}: временно недоступно',
+  'lumen.music.ratingScore': '{source}: {score}/{scale} (голосов: {votes})',
+  'lumen.music.noRating': '{source}: оценки нет',
+  'lumen.music.editionCompare': 'Сравнить издания',
+  'lumen.music.editionRequested': 'Запрос на «{title}» отправлен.',
+  'lumen.music.editionRequestFailed': 'Не удалось запросить это издание.',
+  'lumen.music.editionTrackCount': 'Треков: {count}',
+  'lumen.music.extraTracks': 'Дополнительные треки: {tracks}',
+  'lumen.music.missingTracks': 'Отсутствующие треки: {tracks}',
+  'lumen.music.requestEdition': 'Запросить это издание',
+  'lumen.music.editionMasteringNote':
+    'Мастеринг может различаться от релиза к релизу: по одному лишь списку треков нельзя судить о качестве звука.',
+  'lumen.music.edition.standard': 'Стандартное',
+  'lumen.music.edition.deluxe': 'Делюкс',
+  'lumen.music.edition.remaster': 'Ремастер',
+  'lumen.music.edition.expanded': 'Расширенное',
+  'lumen.music.edition.anniversary': 'Юбилейное',
+  'lumen.music.edition.other': 'Другое',
+  'lumen.music.health.button': 'Состояние библиотеки',
+  'lumen.music.health.title': 'Состояние библиотеки',
+  'lumen.music.health.loading': 'Проверяем музыкальную библиотеку…',
+  'lumen.music.health.loadFailed':
+    'Не удалось загрузить данные о состоянии альбома в библиотеке.',
+  'lumen.music.health.retry': 'Повторить',
+  'lumen.music.health.none': 'У этого альбома нет открытых проблем.',
+  'lumen.music.health.severity': 'Серьёзность',
+  'lumen.music.health.status': 'Статус',
+  'lumen.music.health.fixable': 'Можно исправить автоматически',
+  'lumen.music.health.starting': 'Запускаем…',
+  'lumen.music.health.fixAll': 'Исправить через Soulseek (проблем: {count})',
+  'lumen.music.health.started': 'Запущено исправление проблем: {count}.',
+  'lumen.music.health.failed': 'Не удалось запустить исправление библиотеки.',
+  'lumen.music.health.SuspectedTranscode': 'Возможно, трек перекодирован',
+  'lumen.music.health.NonCanonicalVariant': 'Неканонический вариант',
+  'lumen.music.health.TrackNotInTaggedRelease':
+    'Трек не входит в релиз, указанный в тегах',
+  'lumen.music.health.MissingTrackInRelease': 'Отсутствует трек',
+  'lumen.music.health.CorruptedFile': 'Повреждённый файл',
+  'lumen.music.health.MissingMetadata': 'Отсутствуют метаданные',
+  'lumen.music.health.MultipleVariants': 'Несколько вариантов',
+  'lumen.music.health.WrongDuration': 'Неверная длительность',
+  'lumen.music.health.fixOne': 'Исправить 1 проблему через Soulseek',
+  'lumen.videoRating.critics': 'Оценка критиков Rotten Tomatoes',
+  'lumen.videoRating.audience': 'Оценка зрителей Rotten Tomatoes',
+  'lumen.videoRating.imdb': 'IMDb',
+  'lumen.videoRating.metacritic': 'Metacritic',
+  'lumen.videoRating.trakt': 'Trakt',
+  'lumen.videoRating.tmdb': 'TMDB',
+  'lumen.videoRating.criticsShort': 'К',
+  'lumen.videoRating.audienceShort': 'З',
+  'lumen.videoRating.heading': 'Оценки',
+  'lumen.videoRating.showForTitle': 'Показать оценки: {title}',
+  'lumen.videoRating.close': 'Закрыть оценки',
+  'lumen.videoRating.loading': 'Загрузка оценок…',
+  'lumen.videoRating.unavailable': 'Нет доступных оценок',
+  'lumen.videoRating.loadFailed': 'Не удалось загрузить оценки.',
+  'lumen.manageVideo.downloadClient': 'Клиент: {name}',
+  'lumen.manageVideo.liveSeeds': 'Сиды: {count}',
+  'lumen.admin.dest.aurral': 'Сервисы Aurral',
+  'lumen.collectors.unavailableSocial':
+    'Чтобы видеть подборки коллекционеров, включите социальную федерацию.',
+  'lumen.music.all': 'Всё',
+  'lumen.music.artists': 'Исполнители',
+  'lumen.music.browseCatalog': 'Открыть каталог',
+  'lumen.music.genres': 'Жанры',
+  'lumen.music.genresArtists': 'Исполнители в жанре «{genre}»',
+  'lumen.music.newReleases': 'Новые релизы',
+  'lumen.music.noGenreMatches': 'В этом жанре не найдено исполнителей.',
+  'lumen.music.noRequests': 'Запросов на музыку пока нет.',
+  'lumen.music.noResults':
+    'Попробуйте поискать другого исполнителя, другой альбом или песню.',
+  'lumen.music.noResultsTitle': 'Ничего не найдено',
+  'lumen.music.requestSong': 'Запросить песню',
+  'lumen.music.requestTrack': 'Запросить трек',
+  'lumen.music.requestingTrack': 'Отправка запроса…',
+  'lumen.music.requestedSongToast': 'Запрос отправлен: {title}',
+  'lumen.music.requestSongFailed': 'Не удалось запросить эту песню.',
+  'lumen.music.requestStatus.searching': 'Поиск',
+  'lumen.music.requestStatus.declined': 'Отклонён',
+  'lumen.music.requestStatus.failed': 'Ошибка',
+  'lumen.music.requestStatus.cancelled': 'Отменён',
+  'lumen.music.searchPlaceholderAurral':
+    'Поиск песен, альбомов и исполнителей…',
+  'lumen.music.seeAllSongs': 'Все песни',
+  'lumen.music.shortcuts': 'Быстрый доступ к музыке',
+  'lumen.music.singlesEps': 'Синглы и мини-альбомы',
+  'lumen.music.songs': 'Песни',
+  'lumen.music.subtitleAurral':
+    'Запросите альбом, и Aurral добавит его в вашу музыкальную библиотеку.',
+  'lumen.music.topResult': 'Лучшее совпадение',
+  'lumen.music.topSongs': 'Лучшие песни',
+  'lumen.music.trendingArtists': 'Популярные сейчас исполнители',
+  'lumen.music.trendingSongs': 'Популярные сейчас песни',
+  'lumen.music.type.album': 'Альбом',
+  'lumen.music.type.artist': 'Исполнитель',
+  'lumen.music.type.song': 'Песня',
+  'lumen.music.viewAll': 'Показать все',
+  'lumen.music.yourRequests': 'Ваши запросы на музыку',
+  'lumen.requests.openInAurral': 'Открыть в Aurral',
+  'lumen.requests.openTrackRequests': 'Открыть запросы на треки',
+  'lumen.shell.searchMusic': 'Поиск альбомов и исполнителей…',
+  'lumen.songIdentify.unavailable':
+    'Чтобы распознавать песни, администратор должен подключить slskdN.',
+  'lumen.songIdentify.unavailableAurral':
+    'Распознавание песен недоступно, пока администратор не включит запросы на треки в Aurral.',
+  'lumen.trackRequests.unavailable':
+    'Запросы на треки недоступны, пока администратор не подключит Aurral или slskdN.',
+  'lumen.trackRequests.unavailableAurral':
+    'Запросы на треки недоступны, пока администратор не включит их в Aurral.',
+  'lumen.podcasts.allCategories': 'Все',
+  'lumen.podcasts.becauseGenre': 'Другие подкасты в жанре «{genre}»',
+  'lumen.podcasts.categories': 'Категории',
+  'lumen.podcasts.downloadingNow': 'Загружается',
+  'lumen.podcasts.downloads': 'Загрузки',
+  'lumen.podcasts.followFailed': 'Не удалось подписаться на подкаст.',
+  'lumen.podcasts.followHelpPreview':
+    'Подписка добавит подкаст в ваш список: 3 последних выпуска скачаются сразу, а новые будут скачиваться по мере выхода. Можно скачать только нужные выпуски.',
+  'lumen.podcasts.followTitle': 'Подписаться на «{title}»?',
+  'lumen.podcasts.followedToast': 'Вы подписались на «{title}»',
+  'lumen.podcasts.inYourPodcasts': 'В ваших подкастах',
+  'lumen.podcasts.newEpisodes': 'Новые выпуски',
+  'lumen.podcasts.notSetUp': 'Подкасты ещё не настроены',
+  'lumen.podcasts.notSetUpHelp':
+    'Для подкастов нужна библиотека подкастов в Audiobookshelf.',
+  'lumen.podcasts.searchPlaceholder2': 'Поиск подкастов по названию или теме…',
+  'lumen.podcasts.sections': 'Разделы подкастов',
+  'lumen.podcasts.subscribeBody':
+    '3 последних выпуска скачаются сразу, а новые будут скачиваться по мере выхода. Более ранние выпуски можно выбрать позже.',
+  'lumen.podcasts.title': 'Подкасты',
+  'lumen.podcasts.topInGenre': 'Лучшее в жанре «{genre}»',
+  'lumen.podcasts.topPodcasts': 'Лучшие подкасты',
+  'lumen.podcasts.unavailable': 'Не удалось загрузить подкасты',
+  'lumen.podcasts.waiting': 'Ожидание',
+  'lumen.podcasts.welcomeBody':
+    'Подпишитесь на подкаст, и новые выпуски будут скачиваться автоматически. Воспользуйтесь поиском выше или начните с рейтингов ниже.',
+  'lumen.podcasts.welcomeTitle': 'Найдите, что послушать',
+  'lumen.podcasts.yourShows': 'Ваши подкасты',
+  'lumen.music.discover': 'Обзор',
+  'lumen.music.activity': 'Активность',
+  'lumen.podcasts.openAbs': 'Открыть Audiobookshelf',
+  'lumen.podcasts.inLibrary': 'В ваших подкастах',
+  'lumen.podcasts.episodeCount': 'Выпусков: {count}',
+  'lumen.podcasts.followingShort': 'Отслеживаемое',
+  'lumen.podcasts.downloadedShort': 'Скачано: {count}',
+  'lumen.podcasts.keepTyping':
+    'Продолжайте вводить текст для поиска подкастов.',
+  'lumen.podcasts.tryAnother': 'Попробуйте другое название или тему.',
+  'lumen.podcasts.moreShows': 'Ещё подкасты',
+  'lumen.podcasts.shows': 'Подкасты',
+  'lumen.podcasts.openShow': 'Открыть подкаст',
+  'lumen.podcasts.openShowInAbs': 'Открыть «{title}» в Audiobookshelf',
+  'lumen.podcasts.empty': 'Подкастов пока нет',
+  'lumen.podcasts.emptyHelp2':
+    'Найдите подкаст в разделе «Обзор» или через поиск. После подписки новые выпуски будут скачиваться автоматически.',
+  'lumen.podcasts.filterShows': 'Фильтр подкастов',
+  'lumen.podcasts.sortAdded': 'Недавно добавленные',
+  'lumen.podcasts.sortTitle': 'Название',
+  'lumen.podcasts.noShowMatch': 'Среди ваших подкастов совпадений нет.',
+  'lumen.podcasts.nothingDownloading': 'Нет активных загрузок',
+  'lumen.podcasts.nothingDownloadingHelp':
+    'Здесь отображаются выпуски, которые вы скачиваете сами, и новые выпуски подкастов, на которые вы подписаны, пока они скачиваются.',
+  'lumen.podcasts.downloadingCount': 'Скачивается: {count}',
+  'lumen.podcasts.played': 'Прослушано',
+  'lumen.podcasts.moreFailed': 'Не удалось загрузить другие выпуски.',
+  'lumen.podcasts.alreadyHaveAll': 'У вас уже есть все выпуски',
+  'lumen.podcasts.queued': 'Скачивается выпусков: {count}',
+  'lumen.podcasts.getAllFailed': 'Не удалось скачать выпуски.',
+  'lumen.podcasts.notInFeed': 'Этого выпуска больше нет в ленте',
+  'lumen.podcasts.alreadyHave': 'У вас уже есть этот выпуск',
+  'lumen.podcasts.queuedOne': 'Скачивается 1 выпуск',
+  'lumen.podcasts.getFailed': 'Не удалось скачать этот выпуск.',
+  'lumen.podcasts.removePlayedOn':
+    'Прослушанные выпуски будут удаляться, когда загрузятся 4 более новых выпуска, если их никто ещё не слушает',
+  'lumen.podcasts.removePlayedOff': 'Прослушанные выпуски не будут удаляться',
+  'lumen.podcasts.autoFailed': 'Не удалось изменить настройку.',
+  'lumen.podcasts.removedShowToast': 'Подкаст «{title}» удалён',
+  'lumen.podcasts.unfollowedToast': 'Вы отписались от подкаста «{title}»',
+  'lumen.podcasts.removedFromShowsToast': 'Подкаст «{title}» удалён',
+  'lumen.podcasts.removeFailed': 'Не удалось удалить подкаст.',
+  'lumen.podcasts.back': 'Назад к подкастам',
+  'lumen.podcasts.oneDownloaded': 'Загружен 1 выпуск',
+  'lumen.podcasts.downloadedCount': 'Загружено выпусков: {count}',
+  'lumen.podcasts.listen': 'Слушать в Audiobookshelf',
+  'lumen.podcasts.following': 'Отслеживаемое',
+  'lumen.podcasts.removeFromShows': 'Удалить из моих подкастов',
+  'lumen.podcasts.followHelpOn':
+    'Новые выпуски загружаются автоматически по мере выхода. Чтобы отписаться, нажмите «Отслеживаемое».',
+  'lumen.podcasts.followHelpOff':
+    'Подпишитесь, чтобы новые выпуски загружались по мере выхода.',
+  'lumen.podcasts.removePlayed': 'Удалять прослушанные выпуски',
+  'lumen.podcasts.removePlayedHelp':
+    'Выпуск удаляется, если кто-то дослушал его до конца и уже загружены 4 более новых выпуска. Если его ещё никто не дослушал или кто-то всё ещё слушает, он останется.',
+  'lumen.podcasts.episodes': 'Выпуски',
+  'lumen.podcasts.noEpisodes':
+    'Пока нет загруженных выпусков. Выберите их из списка ниже.',
+  'lumen.podcasts.moreEpisodes': 'Другие выпуски для загрузки',
+  'lumen.podcasts.getLatest': 'Загрузить последние ({count})',
+  'lumen.podcasts.getAll': 'Загрузить все ({count})',
+  'lumen.podcasts.removePlayedTitle':
+    'Удалять прослушанные выпуски подкаста «{title}»?',
+  'lumen.podcasts.removePlayedBody':
+    'Если кто-то дослушал выпуск до конца, он удаляется из Audiobookshelf после загрузки 4 более новых выпусков, если его больше никто не слушает. Удалённые выпуски можно снова загрузить из списка ниже.',
+  'lumen.podcasts.turnOn': 'Включить',
+  'lumen.podcasts.getAllTitle': 'Загрузить все выпуски ({count})?',
+  'lumen.podcasts.getAllBody':
+    'Все недостающие выпуски подкаста «{title}» загрузятся в Audiobookshelf от новых к старым. Если выпусков много, загрузка может занять много времени и места.',
+  'lumen.podcasts.getAllConfirm': 'Загрузить все',
+  'lumen.podcasts.unfollowTitle': 'Отписаться от подкаста «{title}»?',
+  'lumen.podcasts.unfollowLastBody':
+    'На этот подкаст больше никто не подписан, поэтому он и все его загруженные выпуски будут удалены из Audiobookshelf у всех.',
+  'lumen.podcasts.unfollowSharedBody':
+    'Подкаст исчезнет из вашего списка, но останется в Audiobookshelf, потому что на него подписаны другие пользователи.',
+  'lumen.podcasts.unfollowRemove': 'Отписаться и удалить',
+  'lumen.podcasts.removeFromShowsTitle':
+    'Удалить «{title}» из ваших подкастов?',
+  'lumen.podcasts.removeLastBody':
+    'Этого подкаста больше ни у кого нет, поэтому он и все его загруженные выпуски будут удалены из Audiobookshelf у всех.',
+  'lumen.podcasts.removeSharedBody':
+    'Подкаст останется в Audiobookshelf, потому что он есть у других пользователей.',
+  'lumen.podcasts.removeConfirm': 'Удалить',
+  'lumen.podcasts.noFeed': 'Нет ссылки на этот подкаст.',
+  'lumen.podcasts.notInLibraryAskAdmin':
+    'Этого подкаста пока нет в вашем списке. Попросите того, кто управляет подкастами, подписать вас на него.',
+  'lumen.podcasts.feedFailed': 'Не удалось загрузить этот подкаст.',
+  'lumen.podcasts.addedNoDownloads':
+    'Подкаст «{title}» добавлен, но не удалось начать загрузку выпусков. Повторите попытку на странице подкаста.',
+  'lumen.podcasts.followedNoDownloads':
+    'Вы подписались на подкаст «{title}», но не удалось начать загрузку первых выпусков. Выберите их из списка.',
+  'lumen.podcasts.notInYourPodcasts': 'Нет в ваших подкастах',
+  'lumen.podcasts.cannotSubscribe':
+    'Попросите администратора добавить этот подкаст',
+  'lumen.podcasts.getAllEpisodes': 'Загрузить все выпуски',
+  'lumen.podcasts.latestEpisodes': 'Последние выпуски',
+  'lumen.podcasts.getAllPreviewBody':
+    'Подкаст будет добавлен в Audiobookshelf, и все его выпуски скачаются. Новые выпуски будут скачиваться, только если вы подпишетесь на подкаст. Если выпусков много, загрузка может занять немало времени и места на диске.',
+  'lumen.music.player.shelf': 'Приложение Shelf',
+  'lumen.music.playOpensIn': 'Открывать в: {app}',
+  'lumen.music.player.aurralHelp':
+    'Открывает песню или альбом в Aurral. При каждом нажатии «Воспроизвести» используется одна и та же вкладка Aurral, так что музыка продолжает играть, пока вы просматриваете каталог.',
+  'lumen.music.player.aurralMissing':
+    'Веб-адрес Aurral пока не указан в SeerrNG.',
+  'lumen.music.player.plexHelp':
+    'Ищет песню или альбом в Plex, каждый раз в одной и той же вкладке.',
+  'lumen.music.player.shelfHelp':
+    'Мобильное приложение Shelf. Будет доступно, когда приложение научится открывать ссылки.',
+  'lumen.music.whenYouPressPlay': 'При нажатии «Воспроизвести»',
+  'lumen.music.playHandoff':
+    'Lumen открывает песни из вашей медиатеки в музыкальном приложении. Выбор сохраняется в вашей учётной записи.',
+  'lumen.music.musicApp': 'Музыкальное приложение',
+  'lumen.music.comingSoon': 'Скоро',
+  'lumen.music.previews': '30-секундные отрывки',
+  'lumen.music.previewsHelp':
+    'Слушайте отрывки песен, прежде чем добавлять их в медиатеку.',
+  'lumen.music.pausePreview': 'Приостановить отрывок «{title}»',
+  'lumen.music.playPreview': 'Послушать отрывок «{title}»',
+  'lumen.music.noPreview': 'Для этой песни нет отрывка',
+  'lumen.music.preview30': '30-секундный отрывок',
+  'lumen.music.previewPlayer': 'Проигрыватель отрывков',
+  'lumen.music.previewWord': 'Отрывок',
+  'lumen.music.previewProgress': 'Ход воспроизведения отрывка',
+  'lumen.music.closePreview': 'Закрыть отрывок',
+  'lumen.music.playIn': 'Воспроизвести «{title}» в {app}',
+  'lumen.music.play': 'Воспроизвести',
+  'lumen.common.done': 'Готово',
+  'lumen.music.downloaded': 'Скачано',
+  'lumen.music.queued': 'В очереди',
+  'lumen.music.yourRequest': 'Запрошено',
+  'lumen.music.sort.artist': 'Исполнитель',
+  'lumen.music.sort.album': 'Альбом',
+  'lumen.music.sort.released': 'Дата выхода',
+  'lumen.music.sort.plays': 'По числу прослушиваний',
+  'lumen.music.sortBy': 'Сортировка',
+  'lumen.music.libraryFilter': 'Фильтр',
+  'lumen.music.libraryFilterAlbums': 'Альбом, исполнитель или песня',
+  'lumen.music.libraryFilterArtists': 'Имя исполнителя',
+  'lumen.music.albumTotal': 'Альбомов: {count}',
+  'lumen.music.artistTotal': 'Исполнителей: {count}',
+  'lumen.music.openInAurral': 'Открыть в Aurral',
+  'lumen.music.libraryUnavailable': 'Не удалось загрузить вашу медиатеку',
+  'lumen.music.libraryNoMatch':
+    'В вашей медиатеке нет совпадений по фильтру «{filter}».',
+  'lumen.music.libraryEmpty': 'В вашей медиатеке пока ничего нет.',
+  'lumen.music.activityUnavailable': 'Не удалось загрузить список загрузок',
+  'lumen.music.downloadingNow': 'Скачивается сейчас',
+  'lumen.music.nothingDownloading': 'Сейчас ничего не скачивается.',
+  'lumen.music.upNext': 'В очереди ({count})',
+  'lumen.music.queueEmpty': 'Очередь пуста.',
+  'lumen.music.moreQueued': 'Дальше в очереди: ещё {count}.',
+  'lumen.music.failedDownloads': 'Не удалось скачать ({count})',
+  'lumen.music.recentlyDownloaded': 'Недавно скачано',
+  'lumen.music.showAllCount': 'Показать всё ({count})',
+  'lumen.music.nothingYet': 'Пока ничего нет.',
+  'lumen.music.playlist': 'Плейлист',
+  'lumen.music.ownedOfTotal': 'В вашей медиатеке {owned} из {total} песен',
+  'lumen.music.songsOwned': 'Песни в медиатеке',
+  'lumen.music.libraryMoreFailed': 'Не удалось загрузить остальные.',
+  'lumen.music.getAlbumNamed': 'Получить «{title}»',
+  'lumen.music.get': 'Получить',
+  'lumen.music.searchResults': 'Результаты поиска',
+  'lumen.music.keepTyping': 'Продолжайте вводить запрос…',
+  'lumen.music.noResultsFor': 'По запросу «{query}» ничего не найдено',
+  'lumen.music.noResultsHelp':
+    'Проверьте написание или попробуйте ввести только имя исполнителя или название песни.',
+  'lumen.music.recentSearches': 'Недавние запросы',
+  'lumen.music.showingResultsFor': 'Результаты по запросу «{query}»',
+  'lumen.music.searchDegraded':
+    'Поиск по исполнителям и альбомам сейчас ограничен, поэтому некоторые результаты могут не отображаться.',
+  'lumen.music.openPlaylist': 'Открыть плейлист',
+  'lumen.music.importThisPlaylist': 'Импортировать плейлист',
+  'lumen.music.fromYourLink': 'По вашей ссылке',
+  'lumen.music.type.playlist': 'Плейлист',
+  'lumen.music.moreSongs': 'Ещё песни',
+  'lumen.music.inYourLibrary': 'В вашей медиатеке',
+  'lumen.music.sections': 'Разделы музыки',
+  'lumen.music.library': 'Медиатека',
+  'lumen.music.downloadingCount': 'Скачивается: {count}',
+  'lumen.music.clearRecent': 'Очистить',
+  'lumen.music.yourGenres': 'Ваши жанры',
+  'lumen.music.madeForYou': 'Для вас в Aurral',
+  'lumen.music.madeForYouHelp':
+    'Ваши миксы, Discover Weekly и Release Radar находятся в Aurral и скачивают песни автоматически.',
+  'lumen.music.getMissingSongs': 'Получить недостающие песни ({count})',
+  'lumen.music.getSingle': 'Получить сингл',
+  'lumen.music.getEp': 'Скачать EP',
+  'lumen.music.getAlbum': 'Скачать альбом',
+  'lumen.music.trackAlreadyOwned': '«{title}» уже в медиатеке.',
+  'lumen.music.trackRequested': 'Запрос на «{title}» отправлен.',
+  'lumen.music.requestTrackFailed': 'Не удалось запросить эту песню.',
+  'lumen.music.songCount': 'Песен: {count}',
+  'lumen.music.songIsOnAlbum': 'Эта песня входит в альбом «{album}»',
+  'lumen.music.anotherEditionOf': 'Другое издание альбома «{album}»',
+  'lumen.music.coveredPromptTitle':
+    'Эти песни у вас уже будут из альбома «{album}». Всё равно скачать?',
+  'lumen.music.coveredPromptBody': 'Те же песни скачаются повторно.',
+  'lumen.music.getAnyway': 'Всё равно скачать',
+  'lumen.music.playAlbum': 'Воспроизвести альбом',
+  'lumen.music.partlyOwned': 'Частично в медиатеке',
+  'lumen.music.moreByArtist': 'Другие записи исполнителя «{name}»',
+  'lumen.music.more': 'Ещё',
+  'lumen.music.getting': 'Загрузка…',
+  'lumen.music.getSong': 'Скачать песню',
+  'lumen.music.partOwned': 'Песен: {owned} из {total}',
+  'lumen.music.getSongOnlyHelp':
+    'Скачивает эту песню. Когда она будет доступна, кнопка сменится на «Воспроизвести».',
+  'lumen.music.seeAlbumsAndSongs': 'Смотреть альбомы и песни',
+  'lumen.music.retryToast': 'Повторно запрашиваем «{title}»',
+  'lumen.music.retryFailed': 'Не удалось повторить запрос. Попробуйте позже.',
+  'lumen.common.tryAgain': 'Повторить',
+  'lumen.common.cancel': 'Отмена',
+  'lumen.music.readMore': 'Читать далее',
+  'lumen.music.unfollow': 'Отписаться',
+  'lumen.music.follow': 'Подписаться',
+  'lumen.music.fromPlaylist': 'Из плейлиста «{name}»',
+  'lumen.music.fromAMix': 'Из микса',
+  'lumen.music.playlistRequested': 'Загружаем песни ({count})',
+  'lumen.music.playlistRequestFailed': 'Не удалось запросить эти песни.',
+  'lumen.music.playlistUnavailable': 'Не удалось загрузить плейлист',
+  'lumen.music.getAllSongs': 'Скачать все песни ({count})',
+  'lumen.music.getMissingSong': 'Скачать недостающую песню',
+  'lumen.music.playInAurral': 'Воспроизвести в Aurral',
+  'lumen.music.playlistFilter': 'Показать песни',
+  'lumen.music.notInLibrary': 'Нет в медиатеке',
+  'lumen.music.onTheWay': 'Уже в пути',
+  'lumen.music.showMoreSongs': 'Показать ещё {count}',
+  'lumen.music.getPlaylistTitleOne': 'Скачать одну песню?',
+  'lumen.music.getPlaylistTitle': 'Скачать песни ({count})?',
+  'lumen.music.getPlaylistSongsBody':
+    'Aurral скачивает песни по очереди. За загрузками можно следить в разделе «Активность».',
+  'lumen.music.getThem': 'Скачать',
+  'lumen.music.recommended': 'Рекомендации для вас',
+  'lumen.music.because': 'В вашей коллекции есть музыка исполнителя {artist}',
+  'lumen.music.becauseYouListen': 'Вы слушаете исполнителя {artist}',
+  'lumen.music.playlistsToExplore': 'Плейлисты для знакомства',
+  'lumen.music.playlistGenre': 'Жанр плейлиста',
+  'lumen.music.since': 'С {year} года',
+  'lumen.music.releaseCount': 'Релизов: {count}',
+  'lumen.music.ownedAlbumsPartly':
+    'У вас {owned} из {total} альбомов, из них неполных: {partly}',
+  'lumen.music.getMissingReleases': 'Скачать недостающие релизы ({count})',
+  'lumen.music.getAllReleasesTitle': 'Скачать все релизы исполнителя {name}?',
+  'lumen.music.getAllPlanBody':
+    'Будет отправлен запрос на скачивание релизов исполнителя {name}: {releases}.',
+  'lumen.music.aurralOneAfterAnother': 'Aurral скачивает их по очереди.',
+  'lumen.music.oneAlbum': '1 альбом',
+  'lumen.music.albumCount': 'Альбомов: {count}',
+  'lumen.music.oneSingleOrEp': '1 сингл или мини-альбом',
+  'lumen.music.singlesEpsCount': 'Синглов и мини-альбомов: {count}',
+  'lumen.music.albumsAndSmaller': '{albums} и {smaller}',
+  'lumen.music.followingToast':
+    'Вы отслеживаете исполнителя {name}. Новые релизы будут скачиваться автоматически',
+  'lumen.music.followingHelp':
+    'Новые альбомы и синглы исполнителя {name} скачиваются автоматически. Чтобы прекратить отслеживание, нажмите «Отслеживаемое».',
+  'lumen.music.followHelp2':
+    'Включите отслеживание, чтобы автоматически скачивать новые альбомы и синглы сразу после выхода.',
+  'lumen.music.ownedAlbums': 'У вас {owned} из {total} альбомов',
+  'lumen.music.followingLabel': 'Отслеживаемое',
+  'lumen.music.onAlbumAndMoreReason':
+    'В релизе «{title}» и ещё в нескольких ({count})',
+  'lumen.music.onAlbumReason': 'В релизе «{title}»',
+  'lumen.music.editionOfReason': 'Другое издание релиза «{title}»',
+  'lumen.music.promoReason': 'Проморелиз',
+  'lumen.music.openRelease': 'Открыть «{title}»',
+  'lumen.music.otherReleases': 'Концертные записи, сборники и другое',
+  'lumen.music.showOtherReleases': 'Показать другие издания и синглы ({count})',
+  'lumen.music.hideOtherReleases': 'Скрыть другие издания и синглы',
+  'lumen.music.otherEditionsTitle': 'Другие издания и синглы',
+  'lumen.music.hiddenEditions': 'Другие издания',
+  'lumen.music.hiddenCovered': 'Песни, которые уже есть в альбомах',
+  'lumen.music.hiddenUnofficial': 'Проморелизы и неофициальные релизы',
+  'lumen.music.failedNoGoodMatch':
+    'Нет подходящих совпадений в источниках: {sources}',
+  'lumen.music.failedNotFound': 'Не найдено в источниках: {sources}',
+  'lumen.music.getAllFailed': 'Не удалось отправить запрос на релизы.',
+  'lumen.music.requestedSongs': 'Запрашиваем песни: {count}',
+  'lumen.music.requestedReleases': 'Запрашиваем релизы: {count}',
+  'lumen.music.someRequestsFailed': 'Не удалось отправить запросы: {count}.',
+  'lumen.music.getAllPlanFailed':
+    'Не удалось определить, какие релизы запросить. Попробуйте ещё раз.',
+  'lumen.music.getAllPlanning': 'Ищем релизы с песнями, которых у вас ещё нет…',
+  'lumen.music.skippedCoveredOrUnofficial':
+    'Пропущено релизов: {count}. Песни уже учтены или релиз неофициальный.',
+  'lumen.music.getAllNothingNew':
+    'Запрашивать больше нечего: у вас и так будут все песни.',
+  'lumen.music.oneExtraSong': 'Ещё 1 песня',
+  'lumen.music.extraSongsCount': 'Дополнительные песни: {count}',
+  'lumen.music.listOfThree': '{first}, {second} и {third}',
+  'lumen.music.unfollowedToast': 'Вы больше не отслеживаете {name}',
+  'lumen.music.followFailed': 'Не удалось изменить статус отслеживания.',
+  'lumen.music.getSinglesEps': 'Запросить синглы и EP: {count}',
+  'lumen.music.getMoreSongs': 'Запросить ещё песни: {count}',
+  'lumen.music.artistUnavailable': 'Не удалось загрузить страницу исполнителя',
+  'lumen.music.unknownArtist': 'Неизвестный исполнитель',
+  'lumen.music.allAlbumsOwned': 'Все альбомы уже в вашей медиатеке',
+  'lumen.music.requestingProgress': 'Отправляем запросы: {done} из {total}',
+  'lumen.music.everythingHad':
+    'Вся музыка исполнителя {name} уже в вашей медиатеке или скоро там появится.',
+  'lumen.music.artistIncomplete':
+    'Каталог ещё не прислал данные об этом исполнителе',
+  'lumen.music.artistIncompleteHelp':
+    'Обычно альбомы и песни появляются в течение минуты.',
+  'lumen.music.seeAllCount': 'Показать все ({count})',
+  'lumen.music.unfollowTitle': 'Перестать отслеживать {name}?',
+  'lumen.music.unfollowBody':
+    'Новые релизы больше не будут загружаться. Уже добавленная музыка останется в медиатеке.',
+  'lumen.music.getSongsTitle': 'Запросить ещё песни исполнителя {name}?',
+  'lumen.music.getSinglesTitle': 'Запросить синглы и EP исполнителя {name}?',
+  'lumen.music.fansAlsoLike': 'Поклонникам также нравится',
+  'lumen.common.loading': 'Загрузка…',
+  'lumen.quickRequest.cancel': 'Отмена',
+  'lumen.request.couldNotRequestTitle': 'Не удалось запросить «{title}».',
+  'lumen.request.failed': 'Не удалось отправить запрос',
+  'lumen.collectors.offTitle': 'Подборки коллекционеров здесь отключены',
+  'lumen.collectors.backToMusic': 'К музыке',
+  'lumen.playlist.subtitle':
+    'Вставьте ссылку на плейлист, чтобы узнать, какие песни у вас уже есть, и запросить остальные. Ссылки Deezer открываются сразу, а Spotify нужно один раз подключить.',
+  'lumen.playlist.connectFirst':
+    'Сначала подключите Spotify кнопкой выше, затем попробуйте ещё раз.',
+  'lumen.playlist.linkPlaceholder':
+    'https://www.deezer.com/playlist/… или ссылка Spotify / YouTube',
+  'lumen.servarr.keepAvailabilityInSync': 'Синхронизировать доступность',
+  'lumen.servarr.musicAndTracks': 'Музыка и треки',
+  'lumen.nav.podcasts': 'Подкасты',
+  'lumen.shell.searchPodcasts': 'Поиск подкастов…',
+  'lumen.shell.searchSongs': 'Поиск песен, альбомов и исполнителей…',
+  'lumen.admin.home.general': 'Общие',
+  'lumen.admin.home.requestsDiscovery': 'Запросы и обзор',
+  'lumen.admin.home.mediaServersReaders':
+    'Медиасерверы и приложения для чтения',
+  'lumen.admin.home.indexersDownloads': 'Индексаторы и загрузки',
+  'lumen.admin.home.booksAudiobooksComics': 'Книги, аудиокниги и комиксы',
+  'lumen.admin.home.softwareGames': 'Программы и игры',
+  'lumen.admin.home.system': 'Система',
+  'lumen.tv.monitorFutureSeasons': 'Получать новые сезоны автоматически',
+  'lumen.tv.monitorFutureSeasonsHelp':
+    'После этого запроса Sonarr будет отслеживать новые сезоны.',
+  'lumen.bookDetail.quotaLoading': 'Проверяем лимит запросов на книги…',
+  'lumen.bookDetail.quotaReached': 'Вы исчерпали лимит запросов на книги.',
+  'lumen.bookDetail.quotaRemaining':
+    'Осталось запросов на книги: {remaining} из {limit}.',
+  'lumen.bookDetail.quotaPeriod': 'Период действия лимита (дни): {days}.',
+  'lumen.bookDetail.quotaLoadFailure':
+    'Не удалось проверить лимит запросов на книги. Повторите проверку перед отправкой запроса.',
+  'lumen.bookDetail.recheckQuota': 'Проверить лимит снова',
+  'lumen.bulkBooks.requestBibliography': 'Запросить все книги автора',
+  'lumen.bookDetail.viewRequestFormat': 'Открыть запрос ({format})',
+  'lumen.manageBook.title': 'Управление книгой',
+  'lumen.manageBook.requests': 'Запросы',
+  'lumen.manageBook.bothFormats': 'Электронная книга и аудиокнига',
+  'lumen.manageBook.unknownRequester': 'Автор запроса неизвестен',
+  'lumen.manageBook.viewRequest': 'Открыть запрос',
+  'lumen.manageBook.noRequests': 'Нет активных запросов.',
+  'lumen.manageBook.downloads': 'Загрузки',
+  'lumen.manageBook.downloading': 'Загружается',
+  'lumen.manageBook.noDownloads': 'Нет активных загрузок.',
+  'lumen.manageBook.openEbookService': 'Открыть электронную книгу в Bookshelf',
+  'lumen.manageBook.openAudiobookService': 'Открыть аудиокнигу в Bookshelf',
+  'lumen.manageBook.services': 'Сервисы',
+  'lumen.manageBook.library': 'Проверенная библиотека',
+  'lumen.manageBook.libraryPlan': 'план для проверенной библиотеки',
+  'lumen.manageBook.libraryFailed': 'Не удалось проверить копии книги',
+  'lumen.manageBook.retry': 'Проверить снова',
+  'lumen.manageBook.remove': 'Удалить из библиотеки',
+  'lumen.manageBook.confirmRemove': 'Удалить копии книги?',
+  'lumen.manageBook.confirmRemoveBody':
+    'Проверенные копии книги и их файлы будут удалены без возможности восстановления.',
+  'lumen.manageBook.keep': 'Оставить копии',
+  'lumen.manageBook.removed': 'Проверенные копии книги удалены.',
+  'lumen.manageBook.removeFailed':
+    'Не удалось удалить проверенные копии книги. Обновите план и попробуйте снова.',
+  'lumen.manageBook.noCopies': 'В сервисах не найдено проверенных копий.',
+  'lumen.manageBook.checking': 'Проверяем настроенные сервисы для книг…',
+  'lumen.manageBook.close': 'Закрыть',
+  'lumen.manageMedia.type.book': 'Книга',
+  'lumen.manageMedia.type.music': 'Музыка',
+  'lumen.manageMedia.type.comic': 'Комикс',
+  'lumen.manageMedia.type.magazine': 'Журнал',
+  'lumen.manageMedia.title.book': 'Управление книгой',
+  'lumen.manageMedia.title.music': 'Управление музыкой',
+  'lumen.manageMedia.title.comic': 'Управление комиксом',
+  'lumen.manageMedia.title.magazine': 'Управление журналом',
+  'lumen.manageMedia.openService': 'Открыть настроенный сервис',
+  'lumen.manageMedia.libraryPlan': 'проверенный план действий с библиотекой',
+  'lumen.manageMedia.libraryFailed': 'Не удалось проверить копии медиа',
+  'lumen.manageMedia.remove': 'Удалить из библиотеки',
+  'lumen.manageMedia.confirmRemove': 'Удалить копии ({media})?',
+  'lumen.manageMedia.confirmRemoveBody':
+    'Проверенные копии ({media}) и их файлы будут удалены безвозвратно. Это действие нельзя отменить.',
+  'lumen.manageMedia.keep': 'Оставить копии',
+  'lumen.manageMedia.removed': 'Проверенные копии ({media}) удалены.',
+  'lumen.manageMedia.removeFailed':
+    'Не удалось удалить проверенные копии ({media}). Обновите план и попробуйте ещё раз.',
+  'lumen.manageMedia.noCopies':
+    'В сервисах не найдено ни одной подтверждённой копии.',
+  'lumen.manageMedia.checking': 'Проверяем настроенные медиасервисы…',
+  'lumen.manageMedia.close': 'Закрыть',
+  'lumen.manageMedia.deleteRequest': 'Удалить запрос',
+  'lumen.manageMedia.deleteRequestTitle': 'Удалить запись о запросе?',
+  'lumen.manageMedia.deleteRequestBody':
+    'Текущие операции будут по возможности отменены, а запись о запросе и его история будут удалены безвозвратно.',
+  'lumen.manageMedia.keepRequest': 'Оставить запрос',
+  'lumen.manageMedia.requestDeleted': 'Запись о запросе удалена.',
+  'lumen.manageMedia.requestDeleteFailed':
+    'Не удалось удалить эту запись о запросе.',
+  'lumen.bookRecommendations.seriesPart': '{series} № {position}',
+  'lumen.setup.step.defaults': 'Настройки по умолчанию для новых пользователей',
+  'lumen.setup.libraryCount': 'Библиотеки: {count}',
+  'lumen.mediaServerSavedItem.addButton': 'Добавить в «{list}» на {server}',
+  'lumen.mediaServerSavedItem.addLabel':
+    'Добавить «{title}» в «{list}» на {server}',
+  'lumen.mediaServerSavedItem.added': 'Добавлено в «{list}» на {server}',
+  'lumen.mediaServerSavedItem.changeNotConfirmed':
+    'Не удалось подтвердить сохранение изменения.',
+  'lumen.mediaServerSavedItem.favorites': 'Избранное',
+  'lumen.mediaServerSavedItem.linkAccount': 'Привязать аккаунт {server}',
+  'lumen.mediaServerSavedItem.linkHelp':
+    'Чтобы сохранить эту серию, привяжите свой аккаунт {server}.',
+  'lumen.mediaServerSavedItem.loadFailed':
+    'Не удалось проверить, сохранён ли элемент на {server}.',
+  'lumen.mediaServerSavedItem.loadingButton': 'Загружаем «{list}»…',
+  'lumen.mediaServerSavedItem.loadingLabel':
+    'Загружается список «{list}» на {server}',
+  'lumen.mediaServerSavedItem.missingHelp':
+    'Этого сериала нет в доступном вам каталоге {server}.',
+  'lumen.mediaServerSavedItem.notInCatalog':
+    'Нет в доступном вам каталоге {server}.',
+  'lumen.mediaServerSavedItem.removeButton':
+    'Удалить из списка «{list}» на {server}',
+  'lumen.mediaServerSavedItem.removeLabel':
+    'Удалить «{title}» из списка «{list}» на {server}',
+  'lumen.mediaServerSavedItem.removed':
+    'Удалено из списка «{list}» на {server}',
+  'lumen.mediaServerSavedItem.retryBeforeChange':
+    'Не удалось проверить, сохранён ли сериал на {server}. Повторите проверку, прежде чем вносить изменения.',
+  'lumen.mediaServerSavedItem.retryButton': 'Проверить статус снова',
+  'lumen.mediaServerSavedItem.retryHelp':
+    'Повторная проверка только уточняет, сохранён ли сериал, и не повторяет добавление или удаление.',
+  'lumen.mediaServerSavedItem.retryLabel':
+    'Снова проверить статус в списке «{list}» на {server}',
+  'lumen.mediaServerSavedItem.saveHelp':
+    'Сохраните весь сериал в своём списке «{list}» на {server}. Это не изменит ваш список просмотра в SeerrNG или статус запроса.',
+  'lumen.mediaServerSavedItem.unavailableButton': 'Список «{list}» недоступен',
+  'lumen.mediaServerSavedItem.unavailableLabel':
+    'Список «{list}» на {server} недоступен',
+  'lumen.mediaServerSavedItem.updateFailed':
+    'Не удалось обновить статус сохранения на {server}.',
+  'lumen.mediaServerSavedItem.verifyFailed':
+    'Не удалось проверить статус сохранения.',
+  'lumen.mediaServerSavedItem.watchlist': 'Список просмотра',
+  'lumen.readerDelivery.browseIn': 'Открыть «{library}» в {service}',
+  'lumen.readerDelivery.ebooks': 'Электронные книги',
+  'lumen.readerDelivery.audiobooks': 'Аудиокниги',
+  'lumen.readerDelivery.comics': 'Комиксы',
+  'lumen.readerDelivery.magazinePdfs': 'Журналы в PDF',
+  'lumen.category.disabledForServer':
+    'Категория «{category}» отключена на этом сервере.',
+  'lumen.settings.confirmFailed':
+    'Сервер принял изменение, но Lumen не удалось подтвердить, что оно сохранилось. Не закрывайте форму и повторите попытку.',
+  'components.Common.available': 'Доступно',
+  'lumen.music.allSongs': 'Все песни ({count})',
+  'lumen.detail.discoverNavigation': 'Другие материалы из раздела «Обзор»',
+  'lumen.videoRating.showAll': 'Показать все оценки ({count})',
+  'lumen.status.hdAnd4k': 'HD + 4K',
+  'lumen.detail.showAllCount': 'Показать все ({count})',
+  'lumen.detail.cast': 'Актёры',
+  'lumen.detail.fullCastCrew': 'Все актёры и съёмочная группа',
+  'lumen.detail.allDetails': 'Все подробности',
+  'lumen.detail.fewerDetails': 'Меньше подробностей',
+  'lumen.movie.fact.release': 'Дата выхода',
+  'lumen.movie.fact.studio': 'Студия',
+  'lumen.detail.castCrew': 'Актёры и съёмочная группа',
+  'lumen.detail.details': 'Подробности',
+  'lumen.music.creditsDetails': 'Участники записи и подробности',
+  'lumen.me.libraryTools': 'Медиатека и инструменты',
+  'lumen.admin.home.mediaServices': 'Медиасервисы',
+  'lumen.detail.allEditions': 'Все издания ({count})',
+  'lumen.detail.showFewer': 'Свернуть',
+  'lumen.bookDetail.allNarrations': 'Все варианты озвучки ({count})',
+  'lumen.bookDetail.edition': 'Издание',
+  'lumen.bookDetail.ebookEpub': 'Электронная книга · EPUB',
+  'lumen.bookDetail.pageCount': 'Страниц: {count}',
+  'lumen.search.suggest.queries': 'Поисковые запросы',
+  'lumen.search.suggest.recent': 'Недавние',
+  'lumen.search.suggest.people': 'Люди',
+  'lumen.search.suggest.titles': 'Названия',
+  'lumen.search.suggest.didYouMean': 'Возможно, вы имели в виду',
+  'lumen.search.suggest.owned': 'В медиатеке',
+  'lumen.search.suggest.label': 'Подсказки для поиска',
+  'lumen.search.suggest.artists': 'Исполнители',
+  'lumen.search.suggest.albums': 'Альбомы',
+  'lumen.search.suggest.songs': 'Песни',
+  'lumen.search.suggest.shows': 'Сериалы',
+  'lumen.search.top.heading': 'Лучший результат',
+  'lumen.search.top.person': 'Персона',
+  'lumen.search.top.series': 'Сериал',
+  'lumen.search.top.movie': 'Фильм',
+  'lumen.search.top.openSeason': 'Открыть сезон {season}',
+  'lumen.search.top.matches': 'Совпадения',
+  'lumen.search.top.knownFor': 'Известные работы',
+  'lumen.search.showingResultsFor': 'Результаты по запросу «{term}»',
+  'lumen.search.didYouMean': 'Возможно, вы имели в виду',
+  'lumen.search.source.video': 'Фильмы и сериалы',
+  'lumen.search.source.music': 'Музыка',
+  'lumen.search.source.authors': 'Авторы',
+  'lumen.search.source.magazines': 'Журналы',
+  'lumen.search.section.podcasts': 'Подкасты',
+  'lumen.search.source.podcasts': 'Подкасты',
+  'lumen.member.adminOnlyTitle': 'Эта страница для администраторов',
+  'lumen.member.adminOnlyBody':
+    'Открыть её может только ваш администратор. Всё, что вам доступно, находится в разделах «Обзор», «Поиск», «Запросы» и «Вы».',
+  'lumen.member.notAvailable':
+    'На этом сервере эта функция недоступна. Обратитесь к администратору.',
+  'lumen.member.askAdmin':
+    'Если вам нужна эта функция, обратитесь к администратору.',
+  'lumen.bookRecommendations.memberUnavailable':
+    'Рекомендации книг для вашей учётной записи не настроены. Обратитесь к администратору.',
+  'lumen.request.undo': 'Отменить',
+  'lumen.request.undone': 'Запрос отменён.',
+  'lumen.request.undoFailed':
+    'Не удалось отменить запрос здесь. Его можно отменить в разделе «Запросы».',
+  'lumen.request.confirmMovieTitle': 'Запросить «{title}»?',
+  'lumen.request.confirmMovieBody': 'Загрузка начнётся сразу.',
+  'lumen.request.notNow': 'Не сейчас',
+  'lumen.detail.thisMovie': 'этот фильм',
+  'lumen.tv.alsoGetNewSeasons': 'Загружать и новые сезоны по мере выхода',
+  'lumen.tv.notAiredYet': 'Ещё не вышло',
+  'lumen.tv.nextEpisodes.one': 'Следующая серия загружается во время просмотра',
+  'lumen.tv.nextEpisodes.many':
+    'Во время просмотра загружаются следующие серии ({count})',
+  'lumen.requests.row.nextEpisode': 'Следующая серия — во время просмотра',
+  'lumen.requests.row.episodesAhead':
+    'На {count} сер. вперёд во время просмотра',
+  'lumen.bulkBooks.inLibrary': 'В библиотеке',
+  'lumen.bulkBooks.requested': 'Запрошено',
+  'lumen.bulkBooks.failedEarlier': 'Запрос не прошёл',
+  'lumen.bulkBooks.blocked': 'Нельзя запросить',
+  'lumen.bulkBooks.outcome.created': 'Запрошено',
+  'lumen.bulkBooks.outcome.inLibrary': 'Уже в библиотеке',
+  'lumen.bulkBooks.outcome.alreadyRequested': 'Уже запрошено',
+  'lumen.bulkBooks.outcome.failedRequest': 'Ваш предыдущий запрос не прошёл',
+  'lumen.bulkBooks.outcome.blocklisted': 'Нельзя запросить',
+  'lumen.bulkBooks.outcome.editionUnavailable':
+    'Эта озвучка недоступна. Попробуйте выбрать «Любой англоязычный чтец».',
+  'lumen.bulkBooks.outcome.quota': 'Превышен ваш лимит запросов',
+  'lumen.bulkBooks.outcome.notAllowed':
+    'Ваш аккаунт не позволяет запросить эту книгу',
+  'lumen.bulkBooks.outcome.unavailable':
+    'Не удалось запросить эту книгу. Попробуйте позже.',
+  'lumen.bulkBooks.retryFailed': 'Не удалось повторить запрос на эту книгу',
+  'lumen.bulkBooks.retrying': 'Повторяем запрос',
+  'lumen.bulkBooks.retry': 'Повторить',
+  'lumen.bulkBooks.narrator': 'Чтец',
+  'lumen.bulkBooks.anyNarrator': 'Любой англоязычный чтец',
+  'lumen.bulkBooks.sameNarrator': 'Один чтец на всю серию',
+  'lumen.bulkBooks.narratorCoverage': '{narrator} · {covered} из {total} книг',
+  'lumen.bulkBooks.sameNarratorHelp':
+    'Для книг, которые этот чтец не озвучил, будет выбран другой англоязычный чтец.',
+  'lumen.cards.bookRetrying': 'Повторяем запрос: «{title}» · {format}',
+  'lumen.cards.retryFailed': 'Не удалось повторить запрос',
+  'lumen.cards.retryInstead':
+    'Ваш предыдущий запрос на «{title}» не прошёл. Чтобы попробовать снова, нажмите «Повторить».',
+  'lumen.cards.retryBookLabel': 'Повторить запрос на «{title}» ({format})',
+  'lumen.cards.retry': 'Повторить',
+  'lumen.bookDetail.retryInstead':
+    'Ваш предыдущий запрос на эту книгу не прошёл. Чтобы попробовать снова, нажмите «Повторить».',
+  'lumen.bookDetail.retrying': 'Повторяем запрос на «{title}»',
+  'lumen.bookDetail.retryFailed': 'Не удалось повторить запрос',
+  'lumen.bookDetail.askForBookAccess':
+    'Попросите администратора предоставить доступ к книгам',
+  'lumen.bookDetail.retryRequest': 'Повторить запрос',
+  'lumen.bulkBooks.retryTitle': 'Повторить запрос: {title}',
+  'lumen.bulkBooks.outcome.editionUnavailableEbook':
+    'Это издание нельзя запросить.',
+  'lumen.requests.row.queuedDetail': 'Загрузка в очереди и скоро начнётся.',
+  'lumen.member.notOnAccount':
+    'Это недоступно для вашего аккаунта. Обратитесь к администратору.',
+  'lumen.collectors.unavailableMember':
+    'Если хотите их включить, обратитесь к администратору.',
+  'lumen.swipe.turnedOff':
+    'Свайп отключён на этом сервере. Обратитесь к администратору.',
+  'lumen.requestHistory.downloads.one': '{count} загрузка',
+  'lumen.requestHistory.downloads.two': '{count} загрузки',
+  'lumen.requestHistory.downloads.few': '{count} загрузки',
+  'lumen.requestHistory.downloads.many': '{count} загрузок',
+  'lumen.requestHistory.downloads.other': '{count} загрузки',
+  'lumen.requestFiles.notOffered':
+    'На этом сервере скачивание недоступно. Вы по-прежнему можете смотреть, читать и слушать в библиотеке.',
+  'lumen.requestFiles.otherRequest':
+    'Этот материал добавлен в библиотеку по чужому запросу. Скачивать можно только материалы по своим запросам, поэтому здесь нечего скачать.',
+  'lumen.detail.thisSeries': 'этот сериал',
+  'lumen.requests.row.searchingDetail': 'Ищем копию для загрузки.',
+  'lumen.requests.row.searchingDelayedDetail':
+    'Копия пока не найдена. Поиск продолжается автоматически — для новинок это может занять несколько дней или недель.',
+  'lumen.requests.row.searchingLongDelayedDetail':
+    'Копия пока не найдена. Поиск продолжается автоматически — для новинок это может занять несколько дней или недель. Если вы уже долго ждёте, можно обратиться к администратору.',
+  'lumen.request.confirmSeasonTitle':
+    'Запросить сезон {season} сериала «{title}»?',
+  'lumen.request.confirmAllSeasonsTitle':
+    'Запросить все сезоны сериала «{title}» ({count})?',
+  'lumen.request.confirmSeasonRangeTitle':
+    'Запросить сезоны {start}–{end} сериала «{title}»?',
+  'lumen.request.confirmSeasonsListTitle':
+    'Запросить сезоны {seasons} сериала «{title}»?',
+  'lumen.bookDetail.allNarrationsSearchingLong':
+    'Все доступные для запроса варианты озвучки уже запрошены, но ни одной копии пока не найдено.',
+  'lumen.search.top.author': 'Автор',
+  'lumen.bulkBooks.selectedOfTotal': 'Выбрано: {selected} из {total}',
+  'lumen.bulkBooks.limitReached': 'За раз можно выбрать не более {limit}.',
+  'lumen.bookDetail.hardcover': 'Твёрдый переплёт',
+  'lumen.me.resetPreferencesListHelp': 'Будут сброшены следующие настройки:',
+  'lumen.account.resetThemeOverridesQuestion': 'Сбросить изменения темы?',
+  'lumen.account.resetThemeOverridesConfirmHelp':
+    'Будут сброшены следующие настройки:',
+  'lumen.managedMediaCategories.restoreQuestion':
+    'Восстановить настройки сервера по умолчанию?',
+  'lumen.managedMediaCategories.restoreConfirmHelp':
+    'Будут сброшены следующие настройки:',
+  'lumen.permission.manageSettingsHelp':
+    'Не даёт доступа к настройкам сервера: они доступны только администраторам.',
+  'lumen.settingsSearch.placeholder': 'Поиск по настройкам…',
+  'lumen.settingsSearch.suggestions': 'Рекомендуемые настройки',
+  'lumen.settingsSearch.matches': 'Настройки',
+  'lumen.settingsSearch.lookingFor': 'Ищем',
+  'lumen.settingsSearch.noMatches': 'Подходящих настроек не найдено.',
+  'lumen.settingsSearch.clearRecent': 'Очистить',
+  'lumen.settingsSearch.section.overviewSetup': 'Обзор и настройка',
+  'lumen.settingsSearch.section.peopleAccess': 'Пользователи и доступ',
+  'lumen.settingsSearch.section.requestsCategories': 'Запросы и категории',
+  'lumen.settingsSearch.section.mediaServersPlayers':
+    'Медиасерверы и проигрыватели',
+  'lumen.settingsSearch.section.appsServices': 'Приложения и сервисы',
+  'lumen.settingsSearch.section.downloadsIndexers': 'Загрузки и индексаторы',
+  'lumen.settingsSearch.section.discoveryMetadata': 'Обзор и метаданные',
+  'lumen.settingsSearch.section.memberExperience': 'Настройки для участников',
+  'lumen.settingsSearch.section.notifications': 'Уведомления',
+  'lumen.settingsSearch.section.system': 'Система',
+  'lumen.settingsSearch.section.account': 'Учётная запись',
+  'lumen.settingsSearch.section.lookLanguage': 'Оформление и язык',
+  'lumen.settingsSearch.section.requests': 'Запросы',
+  'lumen.settingsSearch.section.linkedAccounts': 'Связанные учётные записи',
+  'lumen.settingsSearch.section.playback': 'Воспроизведение',
+  'lumen.settingsSearch.section.privacy': 'Конфиденциальность',
+  'lumen.settingsSearch.title.you-preferred-language-overrides':
+    'Предпочитаемые языки для разных типов медиа',
+  'lumen.settingsSearch.title.you-watchlist-sync':
+    'Автоматические запросы по спискам просмотра',
+  'lumen.settingsSearch.title.you-notification-discord':
+    'Уведомления в Discord',
+  'lumen.settingsSearch.title.you-notification-telegram':
+    'Уведомления в Telegram',
+  'lumen.settingsSearch.title.you-notification-pushbullet':
+    'Уведомления через Pushbullet',
+  'lumen.settingsSearch.title.you-notification-pushover':
+    'Уведомления через Pushover',
+  'lumen.settingsSearch.title.you-link-media-server':
+    'Привязка учётной записи медиасервера',
+  'lumen.settingsSearch.title.you-media-server-info':
+    'Подключённый медиасервер',
+  'lumen.settingsSearch.title.admin-user-actions':
+    'Импорт и создание локальных пользователей',
+  'lumen.settingsSearch.title.admin-lumen-discover-rows':
+    'Ряды в разделе «Обзор» по умолчанию',
+  'lumen.settingsSearch.title.admin-lumen-config-json':
+    'Экспорт и импорт lumen-config.json',
+  'lumen.settingsSearch.title.admin-notifications-email':
+    'Уведомления сервера по электронной почте',
+  'lumen.settingsSearch.title.admin-notifications-discord':
+    'Уведомления сервера в Discord',
+  'lumen.settingsSearch.title.admin-notifications-slack':
+    'Уведомления сервера в Slack',
+  'lumen.settingsSearch.title.admin-notifications-telegram':
+    'Уведомления сервера в Telegram',
+  'lumen.settingsSearch.title.admin-notifications-pushbullet':
+    'Уведомления сервера через Pushbullet',
+  'lumen.settingsSearch.title.admin-notifications-pushover':
+    'Уведомления сервера через Pushover',
+  'lumen.settingsSearch.title.admin-notifications-gotify':
+    'Уведомления сервера через Gotify',
+  'lumen.settingsSearch.title.admin-notifications-ntfy':
+    'Уведомления сервера через ntfy',
+  'lumen.settingsSearch.title.admin-notifications-webhook':
+    'Уведомления сервера через вебхуки',
+  'lumen.settingsSearch.title.admin-notifications-webpush':
+    'Push-уведомления сервера в браузере',
+  'lumen.settingsSearch.help.you-my-profile':
+    'Просмотрите профиль вашей семьи, лимиты запросов и недавнюю историю воспроизведения.',
+  'lumen.settingsSearch.help.you-account-settings':
+    'Откройте полные настройки учётной записи: профиль, язык, папки запросов и страницу смены пароля.',
+  'lumen.settingsSearch.help.you-display-name':
+    'Измените имя, которое отображается в вашем профиле и запросах.',
+  'lumen.settingsSearch.help.you-email':
+    'Обновите адрес электронной почты, привязанный к вашей локальной учётной записи.',
+  'lumen.settingsSearch.help.you-theme':
+    'Выберите тёмную или светлую тему Lumen либо используйте тему устройства.',
+  'lumen.settingsSearch.help.you-card-title-view':
+    'Выберите, когда показывать названия на карточках с постерами: всегда или только при наведении.',
+  'lumen.settingsSearch.help.you-display-language':
+    'Выберите язык меню, кнопок и сообщений Lumen.',
+  'lumen.settingsSearch.help.you-metadata-language':
+    'Укажите другой код языка метаданных для описаний медиа.',
+  'lumen.settingsSearch.help.you-regional-format':
+    'Укажите двухбуквенный код страны, чтобы настроить формат дат и чисел.',
+  'lumen.settingsSearch.help.you-discover-region':
+    'Фильтруйте подборки в разделе «Обзор» по стране или региону выпуска.',
+  'lumen.settingsSearch.help.you-streaming-region':
+    'Выберите страну, для которой будут показаны стриминговые сервисы, где доступны материалы.',
+  'lumen.settingsSearch.help.you-discover-language':
+    'Фильтруйте материалы в разделе «Обзор» по языку оригинальной озвучки.',
+  'lumen.settingsSearch.help.you-preferred-language-all':
+    'Выберите предпочтительный язык названий и описаний по умолчанию.',
+  'lumen.settingsSearch.help.you-preferred-language-overrides':
+    'Переопределяйте предпочитаемый язык метаданных отдельно для фильмов, сериалов, музыки и книг.',
+  'lumen.settingsSearch.help.you-card-titles-detail':
+    'Настройте показ названий на постерах отдельно для фильмов, сериалов, альбомов и книг.',
+  'lumen.settingsSearch.help.you-book-home-sections':
+    'Выберите, какие подборки книг и аудиокниг показывать в разделе «Обзор» и в каком порядке.',
+  'lumen.settingsSearch.help.you-discover-rows':
+    'Показывайте или скрывайте отдельные подборки на главной странице раздела «Обзор».',
+  'lumen.settingsSearch.help.you-reset-preferences':
+    'Восстановите настройки темы Lumen, воспроизведения, запросов и подборок в разделе «Обзор» по умолчанию.',
+  'lumen.settingsSearch.help.you-advanced-theme-overrides':
+    'Настройте цвета темы для отдельных токенов CSS или примените один из встроенных наборов.',
+  'lumen.settingsSearch.help.you-quick-request':
+    'Показывайте кнопку быстрого запроса прямо на постере, чтобы не открывать страницу с подробностями.',
+  'lumen.settingsSearch.help.you-whole-series':
+    'По умолчанию запрашивайте все сезоны сериала, не выбирая их вручную.',
+  'lumen.settingsSearch.help.you-narrator-choice':
+    'Выбирайте предпочтительного чтеца при запросе аудиокниги.',
+  'lumen.settingsSearch.help.you-request-options':
+    'Включите выбор сервера, профиля качества и корневой папки при быстром запросе.',
+  'lumen.settingsSearch.help.you-show-books':
+    'Показывайте книги и аудиокниги в разделе «Обзор» и в результатах поиска Lumen.',
+  'lumen.settingsSearch.help.you-request-limits':
+    'Проверьте, сколько запросов на фильмы, сериалы и книги осталось до конца текущего периода.',
+  'lumen.settingsSearch.help.you-streaming-subscriptions':
+    'Укажите, на какие стриминговые сервисы вы уже подписаны, чтобы это учитывалось при проверке доступности запросов.',
+  'lumen.settingsSearch.help.you-request-root-folders':
+    'Выберите предпочтительную корневую папку для каждого медиасервиса.',
+  'lumen.settingsSearch.help.you-import-lists':
+    'Подключите списки просмотра IMDb, полки Goodreads или списки Hardcover, чтобы автоматически запрашивать материалы из них.',
+  'lumen.settingsSearch.help.you-watchlist-sync':
+    'Автоматически запрашивайте фильмы, сериалы, музыку, книги, комиксы и журналы, которые добавляете в списки просмотра.',
+  'lumen.settingsSearch.help.you-tv-watch-gate':
+    'Укажите, нужно ли досмотреть предыдущие сезоны сериала, прежде чем переходить к следующим.',
+  'lumen.settingsSearch.help.you-tv-episode-queue':
+    'Укажите, сколько следующих серий автоматически остаётся в очереди при просмотре сериала.',
+  'lumen.settingsSearch.help.you-notifications':
+    'Выберите, какие личные уведомления получать, и настройте способы их доставки.',
+  'lumen.settingsSearch.help.you-notification-email':
+    'Выберите, о каких событиях, связанных с запросами и медиа, сообщать по электронной почте.',
+  'lumen.settingsSearch.help.you-notification-openpgp':
+    'Добавьте открытый ключ OpenPGP для шифрования исходящих уведомлений по электронной почте.',
+  'lumen.settingsSearch.help.you-notification-discord':
+    'Укажите свой ID пользователя Discord для упоминаний и выберите события для уведомлений.',
+  'lumen.settingsSearch.help.you-notification-telegram':
+    'Привяжите ID чата Telegram и выберите, какие уведомления в него отправлять.',
+  'lumen.settingsSearch.help.you-notification-pushbullet':
+    'Введите токен доступа Pushbullet и выберите события для уведомлений.',
+  'lumen.settingsSearch.help.you-notification-pushover':
+    'Укажите ключи Pushover, выберите звук уведомлений и события для их отправки.',
+  'lumen.settingsSearch.help.you-notification-webpush':
+    'Подпишите этот браузер на уведомления Web Push и управляйте устройствами, которые их получают.',
+  'lumen.settingsSearch.help.you-linked-accounts':
+    'Просматривайте и отвязывайте внешних поставщиков входа и учётные записи медиасерверов, подключённые для входа.',
+  'lumen.settingsSearch.help.you-link-media-server':
+    'Привяжите к профилю учётную запись Plex или Jellyfin для единого входа.',
+  'lumen.settingsSearch.help.you-link-identity-provider':
+    'Свяжите свою учётную запись с поставщиком удостоверений OpenID Connect.',
+  'lumen.settingsSearch.help.you-tracking-accounts':
+    'Подключите Trakt, AniList или Simkl для синхронизации истории просмотра и оценок в разделе «Обзор».',
+  'lumen.settingsSearch.help.you-music-player':
+    'Выберите, какое приложение открывать при нажатии кнопки воспроизведения трека или альбома.',
+  'lumen.settingsSearch.help.you-music-previews':
+    'Включите короткие аудиофрагменты для прослушивания перед запросом музыкальных альбомов.',
+  'lumen.settingsSearch.help.you-library-tools':
+    'Быстрый доступ к разделам «Мои медиа», «Список просмотра», «Календарь», «Загрузки» и «Проблемы».',
+  'lumen.settingsSearch.help.you-password':
+    'Задайте или измените пароль для локального входа в SeerrNG.',
+  'lumen.settingsSearch.help.you-client-tokens':
+    'Создавайте персональные токены API с ограниченными правами для сторонних приложений или скриптов.',
+  'lumen.settingsSearch.help.you-saved-client-tokens':
+    'Просматривайте активные токены клиентов и отзывайте те, которым больше не доверяете.',
+  'lumen.settingsSearch.help.you-permissions-view':
+    'Посмотрите, какие права администратор выдал вашей учётной записи.',
+  'lumen.settingsSearch.help.you-maturity-controls':
+    'Настройте ограничения по возрастному рейтингу и доступ к материалам для взрослых для этой учётной записи.',
+  'lumen.settingsSearch.help.you-media-server-info':
+    'Посмотрите, какой экземпляр медиасервера настроен для вашей учётной записи.',
+  'lumen.settingsSearch.help.admin-setup-guide':
+    'Пройдите пошаговую настройку медиасервера, медиатек, клиентов загрузки и сервисов.',
+  'lumen.settingsSearch.help.admin-general':
+    'Настройте название экземпляра, общедоступный URL, способы входа и параметры интерфейса по умолчанию.',
+  'lumen.settingsSearch.help.admin-application-title':
+    'Задайте название сервера, которое будет отображаться в заголовках, письмах и шапках страниц.',
+  'lumen.settingsSearch.help.admin-application-url':
+    'Задайте общедоступный базовый URL для писем, приглашений и ссылок в уведомлениях.',
+  'lumen.settingsSearch.help.admin-youtube-url':
+    'Открывайте ссылки на трейлеры через собственный экземпляр Invidious или другой веб-интерфейс YouTube.',
+  'lumen.settingsSearch.help.admin-default-interface':
+    'Выберите, какой интерфейс открывать посетителям: полный SeerrNG, встроенный Lumen или отдельный Lumen.',
+  'lumen.settingsSearch.help.admin-enforce-default-frontend':
+    'Перенаправляйте всех посетителей в интерфейс по умолчанию без возможности переключиться на другой.',
+  'lumen.settingsSearch.help.admin-lock-lumen-non-admins':
+    'Перенаправляйте гостей и пользователей без прав администратора с классических страниц SeerrNG во встроенный Lumen и скрывайте ссылки на SeerrNG на странице входа.',
+  'lumen.settingsSearch.help.admin-other-users-availability':
+    'Выберите, будут ли участники видеть сведения о доступности материалов, запрошенных другими пользователями.',
+  'lumen.settingsSearch.help.admin-cache-images':
+    'Загружайте постеры и аватары с TMDB через сервер SeerrNG и сохраняйте их в локальном кеше.',
+  'lumen.settingsSearch.help.admin-version-check':
+    'Периодически проверяйте, появились ли на GitHub новые версии SeerrNG.',
+  'lumen.settingsSearch.help.admin-api-key':
+    'Просматривайте, копируйте или обновляйте общий ключ API сервера, используемый средствами автоматизации.',
+  'lumen.settingsSearch.help.admin-spotify-import':
+    'Настройте учётные данные клиента Spotify, чтобы пользователи могли импортировать плейлисты и альбомы из Spotify.',
+  'lumen.settingsSearch.help.admin-download-path-mappings':
+    'Сопоставьте пути к удалённым медиатекам Radarr, Sonarr, Lidarr или Bookshelf с локальными точками монтирования, доступными только для чтения.',
+  'lumen.settingsSearch.help.admin-users':
+    'Просматривайте учётные записи, меняйте права, квоты и категории отдельных пользователей или удаляйте их.',
+  'lumen.settingsSearch.help.admin-user-actions':
+    'Импортируйте пользователей напрямую с медиасервера или создавайте локальные учётные записи с адресом электронной почты и паролем.',
+  'lumen.settingsSearch.help.admin-default-permissions':
+    'Задайте набор прав по умолчанию для новых и импортированных учётных записей.',
+  'lumen.settingsSearch.help.admin-local-login':
+    'Разрешите пользователям входить по адресу электронной почты или имени пользователя и паролю SeerrNG.',
+  'lumen.settingsSearch.help.admin-media-server-login':
+    'Разрешите вход с учётными данными Plex, Jellyfin или Emby.',
+  'lumen.settingsSearch.help.admin-new-plex-login':
+    'Автоматически создавайте учётные записи для друзей на сервере Plex при их первом входе.',
+  'lumen.settingsSearch.help.admin-jellyfin-quick-connect':
+    'Требуйте, чтобы пользователи Jellyfin входили по кодам Quick Connect вместо паролей.',
+  'lumen.settingsSearch.help.admin-restrict-admin-signin':
+    'Разрешите вход администраторам только из доверенных локальных подсетей или диапазонов CIDR вашей VPN.',
+  'lumen.settingsSearch.help.admin-allowed-admin-networks':
+    'Укажите IP-адреса и диапазоны CIDR, с которых разрешён вход администраторам.',
+  'lumen.settingsSearch.help.admin-age-gate':
+    'Скрывайте на стороне сервера материалы для взрослых и материалы с высоким возрастным рейтингом от пользователей с ограничениями.',
+  'lumen.settingsSearch.help.admin-age-gate-default':
+    'Автоматически применяйте возрастные ограничения к учётным записям, для которых не заданы индивидуальные настройки.',
+  'lumen.settingsSearch.help.admin-age-gate-country':
+    'Выберите страну, по системе классификации которой определяются возрастные рейтинги фильмов и сериалов.',
+  'lumen.settingsSearch.help.admin-request-defaults':
+    'Настройте общие правила запросов: материалы в 4K, отдельные сезоны, специальные эпизоды и условия просмотра предыдущих сезонов.',
+  'lumen.settingsSearch.help.admin-4k-requests':
+    'Включите или отключите запросы фильмов и сериалов в 4K для всего экземпляра.',
+  'lumen.settingsSearch.help.admin-partial-requests':
+    'Разрешите пользователям запрашивать отдельные сезоны вместо всего сериала.',
+  'lumen.settingsSearch.help.admin-special-episodes':
+    'Разрешите запрашивать специальные эпизоды из сезона 0 наряду с обычными сезонами.',
+  'lumen.settingsSearch.help.admin-track-episode-availability':
+    'Отслеживайте доступность каждого эпизода по данным медиасервера.',
+  'lumen.settingsSearch.help.admin-tv-watch-gate-global':
+    'Разрешайте запрашивать следующие сезоны сериала только после того, как пользователь досмотрит предыдущий сезон.',
+  'lumen.settingsSearch.help.admin-person-bulk-requests':
+    'Разрешите запрашивать все фильмы из фильмографии человека одним действием.',
+  'lumen.settingsSearch.help.admin-default-quotas':
+    'Задайте общие для экземпляра лимиты запросов и скользящие периоды их подсчёта в днях для каждого типа медиа.',
+  'lumen.settingsSearch.help.admin-available-categories':
+    'Включайте и отключайте категории «Фильмы», «Сериалы», «Музыка», «Книги», «Комиксы», «Журналы», «Для взрослых» и «Программы» для всех пользователей.',
+  'lumen.settingsSearch.help.admin-default-user-categories':
+    'Выберите, какие категории медиа будут включены по умолчанию для новых пользователей.',
+  'lumen.settingsSearch.help.admin-override-rules':
+    'Направляйте запросы, подходящие под правила, в нужные профили и папки Radarr, Sonarr, Lidarr или Bookshelf.',
+  'lumen.settingsSearch.help.admin-media-libraries':
+    'Настройте подключение к Plex, Jellyfin или Emby и выберите библиотеки для сканирования.',
+  'lumen.settingsSearch.help.admin-full-library-scan':
+    'Запустите или отмените полную проверку наличия медиа во всех включённых библиотеках медиасерверов.',
+  'lumen.settingsSearch.help.admin-jellystat':
+    'Подключите Jellystat, чтобы отображать статистику воспроизведения и историю просмотров в Jellyfin и Emby.',
+  'lumen.settingsSearch.help.admin-navidrome':
+    'Подключите Navidrome, чтобы синхронизировать сведения о наличии музыки в библиотеке и данные воспроизведения.',
+  'lumen.settingsSearch.help.admin-audiobookshelf':
+    'Подключите Audiobookshelf, чтобы синхронизировать библиотеку книг и аудиокниг и получать ссылки для воспроизведения.',
+  'lumen.settingsSearch.help.admin-kavita':
+    'Подключите Kavita, чтобы синхронизировать книги, мангу, комиксы и журналы в библиотеке.',
+  'lumen.settingsSearch.help.admin-readmeabook':
+    'Подключите ReadMeABook, чтобы отслеживать наличие аудиокниг или запрашивать их.',
+  'lumen.settingsSearch.help.admin-reader-delivery':
+    'Подключите экземпляры Grimmory или Bookorbit и управляйте полками для читалок Kobo или OPDS.',
+  'lumen.settingsSearch.help.admin-managed-shelves':
+    'Просматривайте и удаляйте управляемые коллекции Kobo и полки для отправки книг на читалки.',
+  'lumen.settingsSearch.help.admin-library-migration':
+    'Просматривайте, какие файлы книг и аудиокниг будут перемещены, и безопасно переносите их между корневыми папками BookshelfNG.',
+  'lumen.settingsSearch.help.admin-radarr':
+    'Настройте экземпляры Radarr для автоматического добавления фильмов в стандартном качестве и в 4K.',
+  'lumen.settingsSearch.help.admin-sonarr':
+    'Настройте экземпляры Sonarr для автоматического добавления сериалов и аниме.',
+  'lumen.settingsSearch.help.admin-lidarr':
+    'Настройте экземпляры Lidarr для автоматического добавления альбомов и другой музыки.',
+  'lumen.settingsSearch.help.admin-aurral':
+    'Настройте подключения к Aurral для работы с треками и плейлистами и воспроизведения в браузере.',
+  'lumen.settingsSearch.help.admin-books':
+    'Настройте сервисы BookshelfNG, Readarr, Bindery или Bookorbit для обработки запросов на книги и аудиокниги.',
+  'lumen.settingsSearch.help.admin-lazylibrarian':
+    'Настройте экземпляры LazyLibrarian для автоматической обработки запросов на электронные книги и аудиокниги.',
+  'lumen.settingsSearch.help.admin-mylar':
+    'Настройте сервисы Mylar3 для отдельных выпусков и серий комиксов.',
+  'lumen.settingsSearch.help.admin-kapowarr':
+    'Настройте сервисы Kapowarr для коллекций цифровых комиксов.',
+  'lumen.settingsSearch.help.admin-backissue':
+    'Настройте экземпляры BackIssue для выпусков комиксов и журналов.',
+  'lumen.settingsSearch.help.admin-whisparr':
+    'Настройте сервисы Whisparr v3 для запросов на медиа из категории «Для взрослых».',
+  'lumen.settingsSearch.help.admin-sportarr':
+    'Настройте подключения к Sportarr для спортивных событий и их автоматической записи.',
+  'lumen.settingsSearch.help.admin-tunerr':
+    'Подключите Tunerr, чтобы получать телепрограмму, сопоставлять каналы и синхронизировать программу со Sportarr.',
+  'lumen.settingsSearch.help.admin-soulseek':
+    'Настройте интеграцию с Soulseek для загрузки музыки.',
+  'lumen.settingsSearch.help.admin-software-acquisition':
+    'Настройте Romarr, Questarr, каталоги для эмуляторов и учётные данные для импорта библиотеки Steam.',
+  'lumen.settingsSearch.help.admin-recognition':
+    'Включите запросы через меню «Поделиться», локальное распознавание текста и поиск совпадений на загруженных снимках экрана с помощью ИИ.',
+  'lumen.settingsSearch.help.admin-swipe':
+    'Включите режим рекомендаций «Свайп» и настройте модели Anthropic или OpenAI для подбора рекомендаций.',
+  'lumen.settingsSearch.help.admin-prowlarr':
+    'Подключите Prowlarr для интерактивного поиска по индексаторам, сопоставления категорий и диагностики индексаторов.',
+  'lumen.settingsSearch.help.admin-prowlarr-search-limits':
+    'Ограничьте число поисков по индексаторам Prowlarr в минуту для каждого пользователя.',
+  'lumen.settingsSearch.help.admin-download-clients':
+    'Подключите qBittorrent, Transmission, Deluge, rTorrent, SABnzbd или TorrentNG, чтобы следить за состоянием загрузок в реальном времени.',
+  'lumen.settingsSearch.help.admin-download-refresh':
+    'Укажите, как часто SeerrNG проверяет ход загрузок в подключённых клиентах.',
+  'lumen.settingsSearch.help.admin-connection-hosts':
+    'Сохраняйте имена хостов и IP-адреса для повторного использования в URL внутренних сервисов Docker или локальной сети.',
+  'lumen.settingsSearch.help.admin-discovery-credentials':
+    'Настройте серверные учётные данные API для интеграций с Trakt, AniList и Simkl.',
+  'lumen.settingsSearch.help.admin-discovery-regions':
+    'Задайте регионы по умолчанию для раздела «Обзор» и стриминговых сервисов, а также выберите, какие жанры и регионы будут отображаться.',
+  'lumen.settingsSearch.help.admin-automatic-blocklist':
+    'Автоматически скрывайте в разделе «Обзор» материалы с заблокированными тегами или жанрами TMDB.',
+  'lumen.settingsSearch.help.admin-streaming-policy':
+    'Блокируйте запросы или предупреждайте пользователей, если запрошенные материалы уже доступны в их стриминговых сервисах.',
+  'lumen.settingsSearch.help.admin-curated-packs':
+    'Публикуйте или удаляйте общие JSON-пакеты, которые исправляют сопоставление названий в разных источниках «Обзора».',
+  'lumen.settingsSearch.help.admin-metadata-video':
+    'Выберите источник метаданных для сериалов и аниме: TMDB или TheTVDB.',
+  'lumen.settingsSearch.help.admin-metadata-music':
+    'Настройте число одновременных запросов и число запросов в секунду для MusicBrainz и Cover Art Archive.',
+  'lumen.settingsSearch.help.admin-metadata-books':
+    'Разрешите запрашивать только проверенные издания книг на языках, указанных трёхбуквенными кодами.',
+  'lumen.settingsSearch.help.admin-metadata-credentials':
+    'При необходимости укажите токены API или контактные данные для TVDB, MusicBrainz и Cover Art Archive.',
+  'lumen.settingsSearch.help.admin-member-experience':
+    'Настройте оформление экземпляра, значения по умолчанию для участников, блокировку настроек и видимость страницы «Вы».',
+  'lumen.settingsSearch.help.admin-lumen-signin-server':
+    'Настройте название медиасервера, расположение кнопок входа и дополнительные ссылки.',
+  'lumen.settingsSearch.help.admin-lumen-login-full-seerr':
+    'На странице входа появится кнопка перехода в полный интерфейс SeerrNG. Отключите её, чтобы пользователи оставались в Lumen.',
+  'lumen.settingsSearch.help.admin-lumen-branding':
+    'Задайте название Lumen, загрузите свой логотип и значок вкладки, выберите обрамление логотипа.',
+  'lumen.settingsSearch.help.admin-lumen-defaults':
+    'Задайте тему и параметры запросов по умолчанию для всех или заблокируйте настройки, чтобы участники не могли их менять.',
+  'lumen.settingsSearch.help.admin-lumen-discover-rows':
+    'Настройте видимость подборок в «Обзоре» по умолчанию и возможность её изменения участниками.',
+  'lumen.settingsSearch.help.admin-lumen-music-apps':
+    'Выберите, какие музыкальные плееры будут доступны участникам (Plex, Aurral, Hearth), и задайте плеер по умолчанию.',
+  'lumen.settingsSearch.help.admin-lumen-you-page':
+    'Скройте отдельные разделы или всю страницу «Вы» от участников без прав администратора.',
+  'lumen.settingsSearch.help.admin-lumen-config-json':
+    'Сохраните изменения для всех, скопируйте или скачайте lumen-config.json либо импортируйте существующий файл конфигурации.',
+  'lumen.settingsSearch.help.admin-notifications-email':
+    'Настройте общие параметры SMTP, данные отправителя, шифрование и подпись PGP для уведомлений по электронной почте.',
+  'lumen.settingsSearch.help.admin-notifications-discord':
+    'Укажите URL вебхука Discord и выберите события сервера, о которых нужно сообщать.',
+  'lumen.settingsSearch.help.admin-notifications-slack':
+    'Укажите URL вебхука Slack и настройте интерактивные или информационные уведомления в канале.',
+  'lumen.settingsSearch.help.admin-notifications-telegram':
+    'Укажите токен бота Telegram и ID чата для автоматических уведомлений сервера.',
+  'lumen.settingsSearch.help.admin-notifications-pushbullet':
+    'Укажите общий для всего сервера токен доступа Pushbullet и тег канала.',
+  'lumen.settingsSearch.help.admin-notifications-pushover':
+    'Укажите ключи приложения и пользователя Pushover для push-уведомлений на мобильных устройствах.',
+  'lumen.settingsSearch.help.admin-notifications-gotify':
+    'Укажите URL собственного сервера Gotify и токен приложения.',
+  'lumen.settingsSearch.help.admin-notifications-ntfy':
+    'Отправляйте уведомления в указанную тему на сервере ntfy. При необходимости настройте аутентификацию.',
+  'lumen.settingsSearch.help.admin-notifications-webhook':
+    'Отправляйте произвольные данные в формате JSON на HTTP-адрес вебхука со своими заголовками.',
+  'lumen.settingsSearch.help.admin-notifications-webpush':
+    'Включите уведомления Web Push в браузерах пользователей этого экземпляра.',
+  'lumen.settingsSearch.help.admin-network':
+    'Настройте защиту от CSRF, приоритет IPv4, доверенные прокси, время ожидания, исходящий прокси и HTTPS.',
+  'lumen.settingsSearch.help.admin-csrf-protection':
+    'При работе по HTTPS отклоняйте запросы браузера с других сайтов, если они меняют состояние приложения.',
+  'lumen.settingsSearch.help.admin-force-ipv4':
+    'При подключении к внешним сервисам разрешайте имена сначала в адреса IPv4, затем в IPv6.',
+  'lumen.settingsSearch.help.admin-trust-proxy':
+    'Учитывайте переданные прокси заголовки с данными клиента, если SeerrNG работает за nginx, Caddy или Traefik.',
+  'lumen.settingsSearch.help.admin-api-timeout':
+    'Укажите, сколько секунд SeerrNG будет ждать ответа от внешнего API.',
+  'lumen.settingsSearch.help.admin-dns-cache-settings':
+    'Включите кеширование DNS в памяти и переопределите минимальный или максимальный TTL записей.',
+  'lumen.settingsSearch.help.admin-outbound-proxy':
+    'Направляйте исходящий HTTP- и HTTPS-трафик к сервисам через прокси HTTP или SOCKS.',
+  'lumen.settingsSearch.help.admin-proxy-password':
+    'Измените или удалите пароль для аутентификации на исходящем прокси.',
+  'lumen.settingsSearch.help.admin-proxy-bypass':
+    'Исключите локальные подсети или указанные имена хостов из маршрутизации через исходящий прокси.',
+  'lumen.settingsSearch.help.admin-https-tls':
+    'Включите HTTPS непосредственно на сервере SeerrNG с самоподписанным или собственным сертификатом.',
+  'lumen.settingsSearch.help.admin-jobs':
+    'Просматривайте расписания cron, запускайте задания вручную, приостанавливайте их или отменяйте выполняющиеся фоновые задачи.',
+  'lumen.settingsSearch.help.admin-logs':
+    'Ищите записи в журнале сервера в реальном времени, фильтруйте их по уровню важности и копируйте.',
+  'lumen.settingsSearch.help.admin-caches':
+    'Следите за долей ответов API, полученных из кеша, и очищайте отдельные кеши.',
+  'lumen.settingsSearch.help.admin-image-caches':
+    'Проверьте, сколько изображений TMDB и аватаров хранится в кеше и сколько места они занимают на диске.',
+  'lumen.settingsSearch.help.admin-dns-cache-stats':
+    'Просматривайте текущие показатели кеша DNS-запросов и долю попаданий в него.',
+  'lumen.settingsSearch.help.admin-about':
+    'Узнайте версию сервера, статус коммита и часовой пояс, просмотрите примечания к выпуску и сведения об авторах.',
+  'lumen.adminSettings.lockNonAdminsTitle':
+    'Оставлять пользователей без прав администратора в Lumen',
+  'lumen.adminSettings.lockNonAdminsHelp':
+    'Перенаправляет гостей и пользователей без прав администратора с классических страниц SeerrNG во встроенный интерфейс Lumen и скрывает ссылки на SeerrNG на странице входа.',
+  'lumen.adminSettings.generalSettingsLink': 'Общие настройки',
+  'lumen.adminSettings.signInMethodsTitle': 'Способы входа',
+  'lumen.adminSettings.signInMethodsHelp':
+    'В настройках способов входа можно выбрать вход только через Plex, локальный вход или вход через OpenID.',
+  'lumen.adminSettings.signInMethodsLink': 'Способы входа',
+  'lumen.settingsSearch.help.admin-lumen-lock-non-admins':
+    'Перенаправляет гостей и пользователей без прав администратора с классических страниц SeerrNG во встроенный интерфейс Lumen и скрывает ссылки на SeerrNG на странице входа.',
+  'lumen.settingsSearch.help.admin-lumen-signin-methods':
+    'В настройках способов входа можно выбрать вход только через Plex, локальный вход или вход через OpenID.',
+  'lumen.experience.template.simple.name': 'Простой',
+  'lumen.experience.template.simple.description':
+    'Обзор, поиск, запросы и основные настройки раздела «Вы». Скрывает расширенные инструменты, элементы выбора, всплывающие окна с оценками и дополнительные разделы.',
+  'lumen.experience.template.standard.name': 'Стандартный',
+  'lumen.experience.template.standard.description':
+    'Обычный режим Lumen с возможностью персональной настройки и без дополнительных ограничений.',
+  'lumen.experience.template.full.name': 'Полный',
+  'lumen.experience.template.full.description':
+    'Показывает все каталоги, подборки в «Обзоре», элементы выбора и подразделы раздела «Вы», доступные этому аккаунту.',
+  'lumen.experience.menu.discoverHelp':
+    'Лента на главной странице с подборками и рекомендациями.',
+  'lumen.experience.menu.searchHelp':
+    'Поле поиска, вкладка «Поиск» на телефонах и страница /search.',
+  'lumen.experience.menu.moviesHelp':
+    'Пункт каталога фильмов в боковом меню и кнопка фильтра в «Обзоре».',
+  'lumen.experience.menu.seriesHelp':
+    'Пункт каталога сериалов в боковом меню и кнопка фильтра в «Обзоре».',
+  'lumen.experience.menu.booksHelp':
+    'Категория «Книги» в меню, «Обзоре» и поиске.',
+  'lumen.experience.menu.audiobooksHelp':
+    'Категория «Аудиокниги» в меню, «Обзоре» и поиске.',
+  'lumen.experience.menu.musicHelp':
+    'Каталог музыки и страницы запросов на её добавление.',
+  'lumen.experience.menu.podcastsHelp':
+    'Каталог подкастов и страницы запросов на их добавление.',
+  'lumen.experience.menu.comicsHelp':
+    'Каталог комиксов и страницы запросов на их добавление.',
+  'lumen.experience.menu.magazinesHelp':
+    'Каталог журналов и страницы запросов на их добавление.',
+  'lumen.experience.menu.gamesHelp':
+    'Каталог игр, поиск игр и раздел «Мои игры».',
+  'lumen.experience.menu.softwareHelp':
+    'Пункт запроса на добавление программ в разделе «Игры».',
+  'lumen.experience.menu.patchesHelp':
+    'Раздел переводов ROM и фанатских патчей.',
+  'lumen.experience.menu.sportsHelp':
+    'Каталог спортивных событий и запросы на их добавление.',
+  'lumen.experience.menu.adultHelp':
+    'Категория «Для взрослых» (также нужны соответствующие права доступа).',
+  'lumen.experience.menu.bookRecommendationsHelp':
+    'Страница персональных рекомендаций книг на основе ИИ и поиска похожих книг.',
+  'lumen.experience.menu.collectorPicksHelp':
+    'Подборки музыкальных альбомов от сообщества.',
+  'lumen.experience.menu.shareHelp':
+    'Вставьте ссылку или хеш файла, чтобы определить медиа.',
+  'lumen.experience.menu.requestsHelp':
+    'Вкладка входящих запросов и пункт «Запросы» в боковом меню.',
+  'lumen.experience.menu.followingHelp':
+    'Отслеживаемые исполнители и авторы, а также уведомления о предстоящих релизах.',
+  'lumen.experience.menu.downloadsHelp':
+    'Очередь активных загрузок (также нужны соответствующие права доступа).',
+  'lumen.experience.menu.indexerSearchHelp':
+    'Прямой поиск релизов (также нужны соответствующие права доступа).',
+  'lumen.experience.menu.issuesHelp':
+    'Список сообщений о проблемах с воспроизведением и файлами.',
+  'lumen.experience.menu.blocklistHelp':
+    'Список заблокированных материалов (также нужны соответствующие права доступа).',
+  'lumen.experience.menu.watchlistHelp':
+    'Страница материалов из синхронизированного списка просмотра.',
+  'lumen.experience.menu.myMediaHelp':
+    'Просмотр материалов, уже доступных в медиатеке.',
+  'lumen.experience.menu.swipeHelp':
+    'Карточки для быстрого выбора фильмов и сериалов свайпами.',
+  'lumen.experience.menu.watchSessionsHelp':
+    'Голосование за то, что посмотреть вместе с домашними.',
+  'lumen.experience.menu.recordingsHelp':
+    'Записи эфира с DVR, если настроено прямое ТВ.',
+  'lumen.experience.menu.calendarHelp':
+    'Календарь ближайших выпусков и новых серий.',
+  'lumen.experience.menu.comingSoonHelp':
+    'Отдельная страница «Скоро» в боковом меню.',
+  'lumen.experience.menu.providersHelp':
+    'Просмотр каталога с фильтром по стриминговому сервису.',
+  'lumen.experience.menu.youHelp':
+    'Раздел личных настроек (если скрыт, аватар ведёт в «Мой профиль»).',
+  'lumen.experience.area.menu': 'Меню',
+  'lumen.experience.area.discover': 'Обзор',
+  'lumen.experience.area.requesting': 'Запросы',
+  'lumen.experience.area.youPage': 'Страница «Вы»',
+  'lumen.experience.area.settings': 'Настройки',
+  'lumen.experience.membersSee': 'Видно участникам',
+  'lumen.experience.hidden': 'Скрыто',
+  'lumen.experience.changed': 'Изменено',
+  'lumen.experience.revertChoice': 'Отменить изменение',
+  'lumen.experience.profileName': 'Название профиля',
+  'lumen.experience.basedOn': 'На основе шаблона «{template}»',
+  'lumen.experience.previewAs': 'Просмотр от имени {name}',
+  'lumen.experience.resetToTemplate': 'Вернуть настройки шаблона «{template}»',
+  'lumen.experience.overridesIntro':
+    'Изменения дополняют настройки профиля «{profile}» и действуют только для этого участника.',
+  'lumen.experience.clearChanges': 'Сбросить изменения',
+  'lumen.experience.areasLabel': 'Разделы настроек',
+  'lumen.experience.discover.configuredShelves':
+    'Настраиваемые подборки в «Обзоре»',
+  'lumen.experience.discover.configuredShelvesHelp':
+    'Дополнительные ряды в «Обзоре», настроенные администратором.',
+  'lumen.experience.discover.bookShelves': 'Полки с книгами и аудиокнигами',
+  'lumen.experience.discover.bookShelvesHelp':
+    'Личные книжные полки в «Обзоре».',
+  'lumen.experience.discover.ratingsPopover':
+    'Всплывающие сведения об оценках на карточках',
+  'lumen.experience.discover.ratingsPopoverHelp':
+    'Подробности об оценке при наведении на значок или касании значка на карточке фильма или сериала.',
+  'lumen.experience.requesting.serverQualityPicker':
+    'Выбор сервера, качества и 4K',
+  'lumen.experience.requesting.serverQualityPickerHelp':
+    'Участники с нужными правами могут выбирать серверы Radarr/Sonarr/Readarr, формат (4K или HD), профили качества и корневые папки.',
+  'lumen.experience.requesting.seasonPicker': 'Выбор сезонов и серий',
+  'lumen.experience.requesting.seasonPickerHelp':
+    'Показывать отдельные флажки для сезонов и кнопки «Выбрать сезоны» на страницах сериалов. Если скрыть эти элементы, запрос будет отправлен на весь сериал.',
+  'lumen.experience.requesting.narratorChoice': 'Выбор чтеца аудиокниги',
+  'lumen.experience.requesting.narratorChoiceHelp':
+    'Предлагать участникам выбрать версию с нужным чтецом перед запросом аудиокниги.',
+  'lumen.experience.requesting.quickRequest': 'Быстрый запрос с постера',
+  'lumen.experience.requesting.quickRequestHelp':
+    'Показывать кнопки быстрого запроса при наведении на постер и на карточках с сенсорным управлением.',
+  'lumen.experience.requesting.quickRequestOptions':
+    'Панель параметров быстрого запроса',
+  'lumen.experience.requesting.quickRequestOptionsHelp':
+    'При быстром запросе с постера предлагать выбрать сервер и папку вместо отправки в одно касание с настройками по умолчанию.',
+  'lumen.experience.youPage.showPage': 'Страница и вкладка «Вы»',
+  'lumen.experience.youPage.showPageHelp':
+    'Если скрыть вкладку «Вы», нажатие на аватар будет открывать «Мой профиль».',
+  'lumen.experience.defaultTheme': 'Начальная тема',
+  'lumen.experience.defaultThemeHelp':
+    'Используется, пока участник не выберет свою тему.',
+  'lumen.experience.filterSettings': 'Фильтр личных настроек',
+  'lumen.experience.sectionTitle': 'Профили настроек для участников',
+  'lumen.experience.sectionHelp':
+    'Профиль определяет, что видят участники. Администраторы видят всё, кроме случаев, когда включён режим предпросмотра.',
+  'lumen.experience.backToProfiles': 'К списку профилей',
+  'lumen.experience.resetDone': 'Восстановлены настройки шаблона «{template}».',
+  'lumen.experience.customBase': 'Пользовательский',
+  'lumen.experience.onePerson': '1 человек',
+  'lumen.experience.peopleCount': 'Участников: {count}',
+  'lumen.experience.defaultBadge': 'По умолчанию для всех',
+  'lumen.experience.edit': 'Изменить',
+  'lumen.experience.makeDefault': 'Сделать профилем по умолчанию',
+  'lumen.experience.rename': 'Переименовать',
+  'lumen.experience.duplicate': 'Дублировать',
+  'lumen.experience.copyName': '{name} (копия)',
+  'lumen.experience.delete': 'Удалить',
+  'lumen.experience.templatesHeading': 'Встроенные шаблоны',
+  'lumen.experience.templatesHelp':
+    'Сами шаблоны нельзя изменить, но можно создать свой профиль на основе любого из них.',
+  'lumen.experience.useAsStartingPoint': 'Взять за основу',
+  'lumen.experience.newFromTemplateTitle': 'Создать профиль',
+  'lumen.experience.renameTitle': 'Переименовать профиль',
+  'lumen.experience.duplicateTitle': 'Дублировать профиль',
+  'lumen.experience.newFromTemplateBody':
+    'Дайте новому профилю название, по которому его будет легко узнать на странице «Пользователи».',
+  'lumen.experience.renameBody':
+    'Профиль останется назначенным тем же участникам.',
+  'lumen.experience.duplicateBody':
+    'Будет создана редактируемая копия с теми же настройками.',
+  'lumen.experience.saveName': 'Сохранить название',
+  'lumen.experience.createProfile': 'Создать профиль',
+  'lumen.experience.cancel': 'Отмена',
+  'lumen.experience.deleteTitle': 'Удалить «{name}»?',
+  'lumen.experience.deleteMoveBody':
+    'Сейчас профиль «{name}» используют участники ({count}). Сначала выберите, на какой профиль их перевести.',
+  'lumen.experience.deleteEmptyBody': 'Профиль «{name}» будет удалён из Lumen.',
+  'lumen.experience.movePeopleTo': 'Перевести участников на профиль',
+  'lumen.experience.assignmentsSaved': 'Настройки для участников обновлены.',
+  'lumen.experience.assignmentsSaveFailed':
+    'Не удалось сохранить настройки для участников.',
+  'lumen.experience.bulkToolbarAria': 'Массовое назначение профилей',
+  'lumen.experience.selectAll': 'Все',
+  'lumen.experience.selectJoinedMonth': 'Присоединились в этом месяце',
+  'lumen.experience.selectHasChanges': 'С изменениями',
+  'lumen.experience.onProfilePick': 'По профилю',
+  'lumen.experience.selectOnProfileAria':
+    'Быстро выбрать пользователей с определённым профилем',
+  'lumen.experience.chooseProfile': 'Выбрать профиль…',
+  'lumen.experience.onProfileOption': 'С профилем «{name}»',
+  'lumen.experience.clearSelection': 'Снять выделение',
+  'lumen.experience.setProfileAction': 'Назначить профиль…',
+  'lumen.experience.profilePlusOneChange': '{name} + 1 изменение',
+  'lumen.experience.profilePlusChanges': '{name} + изменений: {count}',
+  'lumen.experience.selectPerson': 'Выбрать {name}',
+  'lumen.experience.adminSeesAll': 'Администратор · видит всё',
+  'lumen.experience.personProfileAria': 'Профиль настроек пользователя {name}',
+  'lumen.experience.customise': 'Настроить',
+  'lumen.experience.bulkConfirmOne':
+    'Назначить профиль «{profile}» 1 пользователю',
+  'lumen.experience.bulkConfirm':
+    'Назначить профиль «{profile}» (пользователей: {count})',
+  'lumen.experience.bulkTitle': 'Назначение профиля настроек',
+  'lumen.experience.bulkBodyOne':
+    'Выберите профиль настроек для выбранного пользователя.',
+  'lumen.experience.bulkBody':
+    'Выберите профиль настроек. Выбрано пользователей: {count}.',
+  'lumen.experience.targetProfile': 'Профиль',
+  'lumen.experience.keepCustomChanges': 'Сохранить индивидуальные настройки',
+  'lumen.experience.keepCustomChangesHelp':
+    'Индивидуальные значения параметров каждого пользователя сохранятся при переходе на новый профиль.',
+  'lumen.experience.clearCustomChanges': 'Сбросить индивидуальные настройки',
+  'lumen.experience.clearCustomChangesHelp':
+    'Для всех выбранных пользователей будут установлены значения по умолчанию из нового профиля.',
+  'lumen.experience.preview.bannerAria': 'Управление предпросмотром профиля',
+  'lumen.experience.preview.banner': 'Просмотр от имени {name}',
+  'lumen.experience.preview.exit': 'Выйти',
+  'lumen.experience.featureHidden':
+    'Этот раздел скрыт в вашем профиле настроек.',
+  'lumen.experience.migrationFailed':
+    'Не удалось импортировать профили настроек из lumen-config.json.',
+  'lumen.experience.loadFailed':
+    'Не удалось загрузить профили настроек с сервера. Повторите загрузку перед редактированием профилей, чтобы не потерять текущие назначения.',
+  'lumen.experience.maxProfilesReached': 'Можно создать не более 50 профилей.',
+  'lumen.admin.nav.overviewHome': 'Обзор и настройка',
+  'lumen.admin.dest.requestRules': 'Правила и настройки запросов',
+  'lumen.admin.dest.ageRating': 'Возрастной рейтинг',
+  'lumen.admin.dest.aiProvider': 'Поставщик ИИ',
+  'lumen.admin.dest.requestLimits': 'Лимиты запросов',
+  'lumen.adminRail.aria': 'Разделы администрирования',
+  'lumen.adminRail.sectionsButton': 'Разделы',
+  'lumen.adminRail.moreTools': 'Инструменты и связанные страницы',
+  'lumen.adminRail.canonical': 'Основной',
+  'lumen.adminRail.summary.overview':
+    'Список шагов настройки, общее состояние сервисов, недавние проблемы и сведения о сервере.',
+  'lumen.adminRail.summary.people':
+    'Управление аккаунтами, правами доступа, возрастными рейтингами и лимитами запросов по умолчанию.',
+  'lumen.adminRail.summary.requests':
+    'Управление правилами запросов, доступными категориями медиа и правилами перенаправления запросов.',
+  'lumen.adminRail.summary.mediaServers':
+    'Мониторинг и настройка Plex, Jellyfin, Emby, серверов для чтения и музыкальных серверов.',
+  'lumen.adminRail.summary.apps':
+    'Текущее состояние и настройки Radarr, Sonarr, Lidarr, Aurral, Bookshelf, а также сервисов для комиксов, прямого эфира, программ и инструментов.',
+  'lumen.adminRail.summary.downloads':
+    'Мониторинг клиентов загрузки и охвата индексаторов Prowlarr, общие имена хостов в локальной сети.',
+  'lumen.adminRail.summary.discovery':
+    'Настройка интеграций с Trakt, AniList и Simkl, регионов, источников метаданных и общих параметров провайдеров ИИ.',
+  'lumen.adminRail.summary.experience':
+    'Профили интерфейса, видимость разделов для участников, оформление, настройки по умолчанию и lumen-config.json.',
+  'lumen.adminRail.summary.notifications':
+    'Настройка общих каналов уведомлений: электронной почты, Discord, Slack, Telegram и push-уведомлений.',
+  'lumen.adminRail.summary.system':
+    'Сетевая безопасность, обратный прокси-сервер, HTTPS, задачи по расписанию, журналы, кэши и сведения о версии сервера.',
+  'lumen.adminRail.page.overviewHome':
+    'Список шагов настройки, текущее состояние сервисов и недавние проблемы.',
+  'lumen.adminRail.page.setupGuide':
+    'Пошаговое руководство по первичной настройке сервера.',
+  'lumen.adminRail.page.general':
+    'Название приложения, общедоступный URL, ключ API, импорт из Spotify и сопоставление путей.',
+  'lumen.adminRail.page.users':
+    'Управление аккаунтами, индивидуальными правами, квотами и профилями интерфейса.',
+  'lumen.adminRail.page.ageRating':
+    'Основной раздел для настройки возрастных ограничений, допустимых рейтингов и видимости контента для взрослых на сервере.',
+  'lumen.adminRail.page.requestLimits':
+    'Основной раздел для настройки общесерверных квот по умолчанию на запросы во всех категориях медиа.',
+  'lumen.adminRail.page.requests':
+    'Основной раздел для настройки запросов в 4K, отдельных частей сериалов и спецвыпусков, ограничений по просмотрам, правил потокового воспроизведения и параметров по умолчанию для новых пользователей.',
+  'lumen.adminRail.page.categories':
+    'Включение и отключение категорий медиа на сервере и для новых аккаунтов.',
+  'lumen.adminRail.page.overrideRules':
+    'Направление запросов, подходящих под условия, в заданные папки с нужными профилями качества и тегами.',
+  'lumen.adminRail.page.mediaLibraries':
+    'Настройка подключений к Plex, Jellyfin, Emby и Tautulli, а также сканирования медиатек.',
+  'lumen.adminRail.page.jellystat':
+    'Подключение Jellystat для сбора статистики просмотров в Jellyfin и Emby.',
+  'lumen.adminRail.page.navidrome':
+    'Подключение Navidrome для синхронизации данных о наличии музыки в медиатеке и её воспроизведении.',
+  'lumen.adminRail.page.audiobookshelf':
+    'Подключение Audiobookshelf для синхронизации библиотек книг, аудиокниг и подкастов.',
+  'lumen.adminRail.page.kavita':
+    'Подключение Kavita для синхронизации библиотек комиксов, манги, журналов и электронных книг.',
+  'lumen.adminRail.page.readmeabook':
+    'Подключение ReadMeABook для отслеживания и выполнения запросов на аудиокниги.',
+  'lumen.adminRail.page.readerDelivery':
+    'Подключение Grimmory или BookOrbit и управление книжными полками Kobo и OPDS.',
+  'lumen.adminRail.page.libraryMigration':
+    'Предварительный просмотр и перенос папок авторов BookshelfNG между корневыми папками.',
+  'lumen.adminRail.page.radarr':
+    'Экземпляры для загрузки фильмов в стандартном качестве и в 4K.',
+  'lumen.adminRail.page.sonarr': 'Экземпляры для загрузки сериалов и аниме.',
+  'lumen.adminRail.page.lidarr':
+    'Экземпляры для загрузки альбомов и музыки по исполнителям.',
+  'lumen.adminRail.page.aurral':
+    'Запросы на музыкальные треки, плейлисты и воспроизведение в браузере.',
+  'lumen.adminRail.page.readarr':
+    'Сервисы назначения: BookshelfNG, Readarr, Bindery и BookOrbit.',
+  'lumen.adminRail.page.lazylibrarian':
+    'Автоматическая загрузка электронных книг и аудиокниг.',
+  'lumen.adminRail.page.mylar': 'Загрузка серий и отдельных выпусков комиксов.',
+  'lumen.adminRail.page.kapowarr': 'Коллекции цифровых комиксов.',
+  'lumen.adminRail.page.backissue': 'Загрузка выпусков журналов и комиксов.',
+  'lumen.adminRail.page.whisparr':
+    'Серверы загрузки контента категории «Для взрослых».',
+  'lumen.adminRail.page.sportarr':
+    'Планирование и загрузка спортивных трансляций.',
+  'lumen.adminRail.page.tunerr':
+    'Источники телепрограмм, телеканалы и записи DVR.',
+  'lumen.adminRail.page.soulseek':
+    'Загрузка музыки через одноранговую сеть slskdN.',
+  'lumen.adminRail.page.softwareAcquisition':
+    'Romarr, Questarr, каталоги для эмуляции и импорт из Steam.',
+  'lumen.adminRail.page.recognition':
+    'Добавление запросов через меню «Поделиться», локальное распознавание текста и ограничения на снимки экрана.',
+  'lumen.adminRail.page.swipe':
+    'Настройки показа карточек рекомендаций в разделе «Свайп».',
+  'lumen.adminRail.page.downloadClients':
+    'Подключение qBittorrent, Transmission, Deluge, rTorrent, SABnzbd и TorrentNG.',
+  'lumen.adminRail.page.prowlarr':
+    'Подключение поиска по индексаторам, ограничения частоты запросов, сопоставление категорий и диагностика.',
+  'lumen.adminRail.page.connectionHosts':
+    'Внутренние имена хостов Docker и локальной сети, которые можно использовать в нескольких подключениях к сервисам.',
+  'lumen.adminRail.page.discovery':
+    'Учётные данные Trakt, AniList и Simkl, регионы по умолчанию, списки блокировки и наборы идентификаторов.',
+  'lumen.adminRail.page.metadata':
+    'TVDB, TMDB, MusicBrainz, Hardcover, правила выбора языка книг и учётные данные.',
+  'lumen.adminRail.page.ai':
+    'Единый раздел настроек ранжирования и распознавания изображений с помощью моделей Anthropic и моделей, совместимых с OpenAI.',
+  'lumen.adminRail.page.lumen':
+    'Управление профилями интерфейса, фирменным оформлением, блокировкой входа, музыкальными приложениями и настройками по умолчанию.',
+  'lumen.adminRail.page.notifications':
+    'Настройка почты через SMTP, Discord, Slack, Telegram, Gotify, ntfy, Pushover и Web Push.',
+  'lumen.adminRail.page.network':
+    'Защита от CSRF, доверенный прокси, списки разрешённых сетей для доступа к администрированию, исходящий прокси и TLS.',
+  'lumen.adminRail.page.jobs':
+    'Просмотр расписаний, ручной запуск заданий и приостановка фоновой синхронизации.',
+  'lumen.adminRail.page.logs':
+    'Поиск по журналам сервера и фильтрация по уровню важности.',
+  'lumen.adminRail.page.caches':
+    'Просмотр и очистка кешей API, изображений и DNS.',
+  'lumen.adminRail.page.about':
+    'Версия сервера, статистика каталога данных, примечания к выпускам и сведения об авторах.',
+  'lumen.serviceStatus.heading': 'Сервисы и их текущее состояние',
+  'lumen.serviceStatus.connected': 'Подключено',
+  'lumen.serviceStatus.needsAttention': 'Требует внимания',
+  'lumen.serviceStatus.off': 'Отключено',
+  'lumen.serviceStatus.checking': 'Проверка…',
+  'lumen.serviceStatus.refreshing': 'Проверка сервисов…',
+  'lumen.serviceStatus.refresh': 'Обновить статус',
+  'lumen.serviceStatus.notChecked': 'Ещё не проверено',
+  'lumen.serviceStatus.lastCheck': 'Последняя проверка: {time}',
+  'lumen.serviceStatus.note.checking': 'Проверка статуса…',
+  'lumen.serviceStatus.note.notSetUp': 'Ещё не настроено.',
+  'lumen.serviceStatus.note.disabled': 'Отключено.',
+  'lumen.serviceStatus.note.configured': 'Настроено и готово к работе.',
+  'lumen.serviceStatus.note.instanceOne': 'Настроен 1 сервер',
+  'lumen.serviceStatus.note.instancesMany': 'Настроено серверов: {count}',
+  'lumen.serviceStatus.note.libraryOne': 'Включена 1 библиотека',
+  'lumen.serviceStatus.note.librariesMany': 'Включено библиотек: {count}',
+  'lumen.serviceStatus.note.noLibrariesEnabled':
+    'Включённых библиотек не найдено.',
+  'lumen.serviceStatus.note.clientHealthyOne': 'Отвечает 1 активный клиент',
+  'lumen.serviceStatus.note.clientsHealthyMany':
+    'Отвечают активные клиенты: {count}',
+  'lumen.serviceStatus.note.clientFailing':
+    'Не все клиенты загрузки прошли проверку.',
+  'lumen.serviceStatus.note.prowlarrHealthyOne':
+    'Для поиска доступен 1 активный индексатор',
+  'lumen.serviceStatus.note.prowlarrHealthyMany':
+    'Активных индексаторов, доступных для поиска: {count}',
+  'lumen.serviceStatus.note.prowlarrIssue':
+    'Диагностика выявила проблему с индексатором.',
+  'lumen.serviceStatus.note.needsConfig': 'Нужно проверить настройки.',
+  'lumen.serviceStatus.note.syncError': 'При синхронизации произошла ошибка.',
+  'lumen.serviceStatus.note.unreachable': 'Сейчас не удалось проверить статус.',
+  'lumen.serviceCard.mediaLibraries.name':
+    'Медиасервер (Plex / Jellyfin / Emby)',
+  'lumen.serviceCard.mediaLibraries.summary':
+    'Библиотеки, статус синхронизации и подключение к Tautulli.',
+  'lumen.serviceCard.jellystat.name': 'Jellystat',
+  'lumen.serviceCard.jellystat.summary':
+    'Статистика воспроизведения в Jellyfin и Emby.',
+  'lumen.serviceCard.navidrome.name': 'Navidrome',
+  'lumen.serviceCard.navidrome.summary':
+    'Синхронизация музыкальной библиотеки и доступность воспроизведения.',
+  'lumen.serviceCard.audiobookshelf.name': 'Audiobookshelf',
+  'lumen.serviceCard.audiobookshelf.summary':
+    'Синхронизация библиотеки книг и аудиокниг.',
+  'lumen.serviceCard.kavita.name': 'Kavita',
+  'lumen.serviceCard.kavita.summary':
+    'Синхронизация библиотеки комиксов, манги и журналов.',
+  'lumen.serviceCard.readmeabook.name': 'ReadMeABook',
+  'lumen.serviceCard.readmeabook.summary':
+    'Обработка и отслеживание запросов на аудиокниги.',
+  'lumen.serviceCard.readerDelivery.name': 'Отправка книг на читалки',
+  'lumen.serviceCard.readerDelivery.summary':
+    'Grimmory, BookOrbit и управление полками Kobo.',
+  'lumen.serviceCard.radarr.name': 'Radarr',
+  'lumen.serviceCard.radarr.summary': 'Серверы загрузки фильмов.',
+  'lumen.serviceCard.sonarr.name': 'Sonarr',
+  'lumen.serviceCard.sonarr.summary': 'Серверы загрузки сериалов и аниме.',
+  'lumen.serviceCard.lidarr.name': 'Lidarr',
+  'lumen.serviceCard.lidarr.summary': 'Серверы загрузки альбомов.',
+  'lumen.serviceCard.aurral.name': 'Aurral',
+  'lumen.serviceCard.aurral.summary':
+    'Музыкальные треки, плейлисты и воспроизведение.',
+  'lumen.serviceCard.readarr.name': 'Книги и аудиокниги (Bookshelf / Readarr)',
+  'lumen.serviceCard.readarr.summary':
+    'Серверы автоматизации загрузки книг и аудиокниг.',
+  'lumen.serviceCard.lazylibrarian.name': 'LazyLibrarian',
+  'lumen.serviceCard.lazylibrarian.summary':
+    'Автоматическая загрузка книг и аудиокниг.',
+  'lumen.serviceCard.mylar.name': 'Mylar',
+  'lumen.serviceCard.mylar.summary':
+    'Автоматизация загрузки серий и выпусков комиксов.',
+  'lumen.serviceCard.kapowarr.name': 'Kapowarr',
+  'lumen.serviceCard.kapowarr.summary': 'Тома цифровых комиксов.',
+  'lumen.serviceCard.backissue.name': 'BackIssue',
+  'lumen.serviceCard.backissue.summary':
+    'Выпуски журналов и других периодических изданий.',
+  'lumen.serviceCard.whisparr.name': 'Whisparr',
+  'lumen.serviceCard.whisparr.summary':
+    'Серверы загрузки материалов для взрослых.',
+  'lumen.serviceCard.sportarr.name': 'Sportarr',
+  'lumen.serviceCard.sportarr.summary':
+    'Расписание и запись спортивных событий.',
+  'lumen.serviceCard.tunerr.name': 'Tunerr',
+  'lumen.serviceCard.tunerr.summary':
+    'Источники телепрограммы и тюнер телеканалов.',
+  'lumen.serviceCard.soulseek.name': 'Soulseek (slskdN)',
+  'lumen.serviceCard.soulseek.summary': 'Запросы треков через P2P.',
+  'lumen.serviceCard.softwareAcquisition.name': 'Получение программ',
+  'lumen.serviceCard.softwareAcquisition.summary':
+    'Romarr, Questarr, каталоги эмуляции и импорт из Steam.',
+  'lumen.serviceCard.recognition.name': 'Отправка и распознавание изображений',
+  'lumen.serviceCard.recognition.summary':
+    'Создание запросов через меню «Поделиться» и локальное распознавание текста.',
+  'lumen.serviceCard.swipe.name': 'Режим свайпов',
+  'lumen.serviceCard.swipe.summary':
+    'Интерактивный просмотр рекомендаций с помощью свайпов.',
+  'lumen.serviceCard.downloadClients.name': 'Клиенты загрузки',
+  'lumen.serviceCard.downloadClients.summary':
+    'Состояние очередей настроенных торрент- и NZB-клиентов в реальном времени.',
+  'lumen.serviceCard.prowlarr.name': 'Prowlarr',
+  'lumen.serviceCard.prowlarr.summary':
+    'Охват поиска по индексаторам и диагностика их работы.',
+  'lumen.adminOverview.title': 'Обзор и настройка',
+  'lumen.adminOverview.subtitle':
+    'Ход настройки, текущее состояние служб и недавние проблемы сервера.',
+  'lumen.adminOverview.checklistTitle': 'Шаги настройки',
+  'lumen.adminOverview.checklistProgress':
+    'Выполнено шагов настройки: {done} из {total}',
+  'lumen.adminOverview.setUp': 'Настроить',
+  'lumen.adminOverview.servicesTitle': 'Состояние служб',
+  'lumen.adminOverview.problemsTitle': 'Недавние проблемы',
+  'lumen.adminOverview.updateAvailable': 'Доступно обновление сервера',
+  'lumen.adminOverview.updateHelp':
+    'Подробности выпуска см. в разделе «О SeerrNG».',
+  'lumen.adminOverview.serverError': 'Ошибка сервера',
+  'lumen.adminOverview.noProblems': 'Недавних проблем не обнаружено.',
+  'lumen.adminOverview.checkingProblems':
+    'Проверяем текущее состояние сервера и последние записи журнала…',
+  'lumen.adminOverview.check.mediaServer':
+    'Подключите медиасервер и включите библиотеки',
+  'lumen.adminOverview.check.general': 'Укажите имя и публичный адрес сервера',
+  'lumen.adminOverview.check.categories':
+    'Выберите доступные категории медиа и правила запросов',
+  'lumen.adminOverview.check.apps':
+    'Подключите хотя бы одно приложение для получения медиа',
+  'lumen.adminOverview.check.downloads':
+    'Подключите клиенты загрузки или индексаторы Prowlarr',
+  'lumen.ageRating.title': 'Возрастной рейтинг',
+  'lumen.ageRating.subtitle':
+    'Единый раздел для общих настроек сервера: возрастные ограничения по умолчанию, предельные рейтинги и показ материалов для взрослых в обзоре TMDB.',
+  'lumen.ageRating.what': 'настройки возрастного рейтинга',
+  'lumen.ageRating.loading': 'Загрузка настроек возрастного рейтинга…',
+  'lumen.ageRating.adultTitle': 'Материалы для взрослых в поиске и обзоре',
+  'lumen.ageRating.adultHelp':
+    'Определяет, могут ли материалы для взрослых появляться в результатах поиска и в обзоре TMDB. Для аккаунтов с возрастными ограничениями эти материалы по-прежнему недоступны.',
+  'lumen.ageRating.saveAdult': 'Сохранить настройку',
+  'lumen.ageRating.adultSaved':
+    'Настройка показа материалов для взрослых сохранена.',
+  'lumen.ageRating.adultSaveFailure':
+    'Не удалось сохранить настройку показа материалов для взрослых.',
+  'lumen.ageRating.adultConfirmFailure':
+    'Не удалось подтвердить сохранение настройки показа материалов для взрослых.',
+  'lumen.ageRating.overridesTitle': 'Индивидуальные настройки',
+  'lumen.ageRating.overridesHelp':
+    'Индивидуальные возрастные ограничения и предельные рейтинги фильмов и сериалов настраиваются в профиле каждого пользователя в разделе «Пользователи».',
+  'lumen.ageRating.manageUsers': 'Ограничения пользователей',
+  'lumen.ageRating.openCanonical': 'Настроить в разделе «Возрастной рейтинг»',
+  'lumen.ageRating.instanceDefaultsLink':
+    'Посмотреть настройки возрастного рейтинга по умолчанию',
+  'lumen.requestLimits.subtitle':
+    'Единый раздел для настройки квот на запросы по умолчанию для всех категорий медиа на сервере.',
+  'lumen.requestLimits.what': 'лимиты запросов',
+  'lumen.requestLimits.overridesTitle': 'Индивидуальные квоты',
+  'lumen.requestLimits.overridesHelp':
+    'Если для пользователя не задана индивидуальная квота, автоматически действуют настройки сервера по умолчанию. Изменить лимит для конкретного пользователя можно в разделе «Пользователи».',
+  'lumen.requestLimits.manageUsers': 'Изменить индивидуальные квоты',
+  'lumen.requestLimits.openRules': 'Открыть правила запросов',
+  'lumen.requestLimits.openCanonical': 'Настроить в разделе «Лимиты запросов»',
+  'lumen.requestLimits.instanceDefaultsLink':
+    'Настроить лимиты запросов по умолчанию для сервера',
+  'lumen.aiProvider.title': 'Поставщик ИИ',
+  'lumen.aiProvider.subtitle':
+    'Единый раздел для настройки Anthropic и OpenAI-совместимых поставщиков ИИ, которые используются для ранжирования рекомендаций в «Свайпе» и распознавания скриншотов.',
+  'lumen.aiProvider.swipeTitle': 'Поставщик ИИ для «Обзора» и «Свайпа»',
+  'lumen.aiProvider.saveSwipe': 'Сохранить настройки ИИ для рекомендаций',
+  'lumen.aiProvider.visionTitle': 'Поставщик ИИ для распознавания изображений',
+  'lumen.aiProvider.visionHelp':
+    'Настройте поставщика ИИ, который анализирует загруженные скриншоты в функции «Поделиться и запросить».',
+  'lumen.aiProvider.saveVision': 'Сохранить настройки ИИ для распознавания',
+  'lumen.aiProvider.swipeWhat': 'Настройки ИИ для рекомендаций',
+  'lumen.aiProvider.visionWhat': 'Настройки ИИ для распознавания',
+  'lumen.aiProvider.loadingSwipe': 'Загрузка настроек ИИ для рекомендаций…',
+  'lumen.aiProvider.loadingVision': 'Загрузка настроек ИИ для распознавания…',
+  'lumen.aiProvider.configure': 'Настроить поставщика ИИ',
+  'lumen.adminCategories.ageGateMoved':
+    'Возрастные ограничения по умолчанию, максимально допустимые рейтинги и правила показа материалов для взрослых в «Обзоре» настраиваются для всего сервера в разделе «Возрастной рейтинг».',
+  'lumen.discoveryRegions.adultMoved':
+    'Показ материалов для взрослых из TMDB в «Обзоре» и ограничения по рейтингу настраиваются в разделе',
+  'lumen.adminRequests.subtitle':
+    'Единый раздел для настройки обработки запросов на сервере, правил запросов для стриминговых сервисов и параметров по умолчанию для новых пользователей.',
+  'lumen.adminRequests.quotasMoved':
+    'Лимиты запросов по умолчанию и периоды действия квот для всех категорий медиа настраиваются в разделе «Лимиты запросов».',
+  'lumen.adminRequests.overrideRulesHelp':
+    'Направляйте запросы, которые соответствуют условиям, в заданные профили качества и корневые папки Radarr, Sonarr, Lidarr или Bookshelf и назначайте им теги.',
+  'lumen.adminDiscovery.manageRequestRules':
+    'Настроить в разделе «Правила запросов»',
+  'lumen.adminDiscovery.streamingPolicyMoved':
+    'Правила запросов для стриминговых сервисов и условия отклонения настраиваются вместе с общими правилами в разделе «Правила и настройки запросов по умолчанию».',
+  'lumen.adminRecognition.aiMovedHelp':
+    'Настраивайте поставщиков ИИ для рекомендаций и распознавания изображений в одном разделе.',
+  'lumen.adminSwipe.aiMovedHelp':
+    'Укажите данные для доступа к Anthropic или OpenAI-совместимому поставщику в разделе «Поставщик ИИ».',
+  'lumen.settingsSearch.help.admin-include-adult':
+    'Определяет, показывать ли материалы для взрослых из TMDB в поиске и «Обзоре» на всём сервере.',
+  'lumen.settingsSearch.help.admin-ai-provider':
+    'Настройте Anthropic или OpenAI-совместимых поставщиков ИИ для рекомендаций в «Свайпе» и распознавания изображений.',
+  'lumen.settingsSearch.help.admin-vision-ai':
+    'Настройте модель ИИ и параметры согласия на распознавание изображений в функции «Поделиться и запросить».',
+  'lumen.help.detail.you-my-profile':
+    'Открывает ваш профиль в домашней группе с лимитами запросов, недавними запросами, списком просмотра и историей воспроизведения. Настройки аккаунта не меняются.',
+  'lumen.help.detail.you-account-settings':
+    'Открывает полные настройки аккаунта: отображаемое имя, адрес электронной почты, языки, стриминговые сервисы, папки, списки импорта и пароль.',
+  'lumen.help.detail.you-display-name':
+    'Задаёт имя, которое отображается в вашем профиле, запросах и списках активности. Поле не может быть пустым.',
+  'lumen.help.detail.you-email':
+    'Задаёт адрес электронной почты для локального входа и уведомлений. Для аккаунтов Plex адрес задаётся автоматически.',
+  'lumen.help.detail.you-theme':
+    'Тёмная тема использует тёмный фон, светлая — светлый, а вариант «Как на устройстве» следует теме операционной системы. Если администратор зафиксировал тему, изменить её нельзя.',
+  'lumen.help.detail.you-card-title-view':
+    'Если настройка включена, названия на постерах видны всегда. Если выключена, на компьютере они появляются при наведении курсора или переходе к карточке с клавиатуры. На сенсорных устройствах названия видны всегда. Сброс настроек Lumen не меняет этот параметр.',
+  'lumen.help.detail.you-display-language':
+    'Меняет язык интерфейса и сообщений, а также формат дат во всём Lumen. Вариант «Использовать язык браузера» учитывает языковые настройки браузера.',
+  'lumen.help.detail.you-metadata-language':
+    'Задаёт язык названий и описаний из TMDB для вашей учётной записи (например, en или fr-FR). Оставьте поле пустым, чтобы использовать настройку сервера.',
+  'lumen.help.detail.you-regional-format':
+    'Введите двухбуквенный код страны, например US или CA, чтобы задать формат дат и чисел и выбрать единицы измерения. Оставьте поле пустым, чтобы использовать формат, принятый для языка интерфейса.',
+  'lumen.help.detail.you-discover-region':
+    'Введите двухбуквенный код региона (например, US) или all, чтобы показать все регионы. Оставьте поле пустым, чтобы использовать настройку сервера.',
+  'lumen.help.detail.you-streaming-region':
+    'Введите двухбуквенный код страны, чтобы в вашей учётной записи отображались сервисы просмотра и доступность материалов для этой страны. Оставьте поле пустым, чтобы использовать настройку сервера.',
+  'lumen.help.detail.you-discover-language':
+    'Введите двухбуквенный код языка оригинала (например, ja или en) или all, чтобы показывать материалы на любом языке. Оставьте поле пустым, чтобы использовать настройку сервера.',
+  'lumen.help.detail.you-preferred-language-all':
+    'Предпочитаемый язык звуковых дорожек или метаданных для фильмов, сериалов, музыки и книг. Если для отдельного типа медиа язык не задан, используется эта настройка.',
+  'lumen.help.detail.you-preferred-language-overrides':
+    'Выберите предпочитаемый язык для этого типа медиа или оставьте вариант «Использовать общую настройку языка».',
+  'lumen.help.detail.you-card-titles-detail':
+    'Для каждого типа медиа выберите, когда показывать названия на постерах: «Всегда» или «Только при наведении или переходе с клавиатуры». На сенсорных экранах названия видны всегда.',
+  'lumen.help.detail.you-book-home-sections':
+    'Добавляйте, показывайте, скрывайте и меняйте порядок подборок книг и аудиокниг в разделе «Обзор». Изменения вступят в силу после нажатия кнопки «Сохранить разделы».',
+  'lumen.help.detail.you-discover-rows':
+    'Включайте и выключайте отдельные подборки в разделе «Обзор». Скрытие подборки не удаляет запросы и материалы из медиатеки.',
+  'lumen.help.detail.you-reset-preferences':
+    'Возвращает к исходным значениям ваши настройки темы Lumen, запросов, музыкального приложения, предпросмотра, показа книг и подборок в разделе «Обзор». Настройка «Названия на постерах» не сбрасывается.',
+  'lumen.help.detail.you-advanced-theme-overrides':
+    'Только для администраторов: позволяет изменить цвета активной темы Lumen для отдельной учётной записи с помощью шестнадцатеричных кодов или встроенной цветовой схемы.',
+  'lumen.help.detail.you-quick-request':
+    'Если настройка включена, запрос можно отправить кнопкой «Запросить» прямо на постере, не открывая страницу материала. Если выключена, для запроса нужно нажать на карточку или открыть страницу материала.',
+  'lumen.help.detail.you-whole-series':
+    'Если настройка включена, один запрос на сериал охватывает все доступные сезоны. Если выключена, сезоны или серии нужно выбирать при каждом запросе.',
+  'lumen.help.detail.you-narrator-choice':
+    'Если настройка включена и у аудиокниги есть версии с разными чтецами, при запросе можно выбрать версию. Если выключена, автоматически запрашивается наиболее подходящая версия.',
+  'lumen.help.detail.you-request-options':
+    'Если настройка включена, при быстром запросе с постера нужно выбрать сервер, качество и папку. Если выключена, кнопка на постере сразу отправляет запрос с настройками по умолчанию.',
+  'lumen.help.detail.you-show-books':
+    'Если настройка включена, книги и аудиокниги отображаются в разделе «Обзор», в поиске и в лимитах запросов. Если выключена, разделы книг и аудиокниг скрыты для вашей учётной записи.',
+  'lumen.help.detail.you-request-limits':
+    'Показывает, сколько запросов по каждой категории у вас осталось за текущий скользящий период. Лимиты настраивает администратор.',
+  'lumen.help.detail.you-streaming-subscriptions':
+    'Выберите стриминговые сервисы, на которые у вас есть платная подписка в вашем регионе. Правила запросов смогут предупреждать о повторном запросе или блокировать его, если материал уже доступен в одном из этих сервисов.',
+  'lumen.help.detail.you-request-root-folders':
+    'Задаёт другую корневую папку назначения для запросов, отправляемых в каждый медиасервис. Оставьте «Использовать настройку сервиса», чтобы папку выбирал сервер.',
+  'lumen.help.detail.you-import-lists':
+    'Подключает общедоступные списки IMDb, Goodreads или Hardcover. Новые записи проверяются ежедневно и автоматически запрашиваются с учётом ваших прав.',
+  'lumen.help.detail.you-watchlist-sync':
+    'Если синхронизация включена для типа медиа, материалы, добавленные в синхронизируемый список, запрашиваются автоматически с учётом действующих для вас правил одобрения и лимитов.',
+  'lumen.help.detail.you-tv-watch-gate':
+    'Если настройка включена, запросить следующий сезон можно только после просмотра предыдущего обычного сезона, не считая спецвыпусков. Для изменения настройки может потребоваться одобрение менеджера.',
+  'lumen.help.detail.you-tv-episode-queue':
+    'Определяет, сколько следующих серий автоматически остаётся в очереди во время просмотра по интерактивному запросу. Изменение применяется к существующим и будущим интерактивным запросам.',
+  'lumen.help.detail.you-notifications':
+    'Откройте личные настройки уведомлений, чтобы настроить электронную почту, OpenPGP, Discord, Telegram, Pushbullet, Pushover и push-уведомления браузера.',
+  'lumen.help.detail.you-notification-email':
+    'Включайте или отключайте отправку писем для каждого события, связанного с запросами и проблемами. Письма отправляются на адрес из вашего профиля.',
+  'lumen.help.detail.you-notification-openpgp':
+    'Вставьте открытый ключ OpenPGP в текстовом формате ASCII Armor, чтобы шифровать письма с уведомлениями. Если удалить ключ, письма перестанут шифроваться.',
+  'lumen.help.detail.you-notification-discord':
+    'Укажите до 10 числовых идентификаторов пользователей Discord, которых нужно упоминать в уведомлениях, разрешённых сервером. В Discord включите режим разработчика и выберите «Копировать ID пользователя».',
+  'lumen.help.detail.you-notification-telegram':
+    'Начните чат с Telegram-ботом сервера, введите числовой ID чата и при необходимости ID темы форума, затем выберите события, о которых хотите получать уведомления.',
+  'lumen.help.detail.you-notification-pushbullet':
+    'Введите токен доступа к API Pushbullet, чтобы получать уведомления о выбранных событиях. Если при сохранении оставить поле для нового токена пустым, текущий токен сохранится.',
+  'lumen.help.detail.you-notification-pushover':
+    'Введите 30-символьный токен приложения Pushover и ключ пользователя или группы, затем выберите звук уведомления и события.',
+  'lumen.help.detail.you-notification-webpush':
+    'Зарегистрируйте этот браузер через HTTPS и выберите события, о которых хотите получать push-уведомления в браузере на компьютере или мобильном устройстве.',
+  'lumen.help.detail.you-linked-accounts':
+    'Показывает подключённые способы входа: локальный пароль, медиасервер и OpenID. После отключения способа войти через него больше нельзя.',
+  'lumen.help.detail.you-link-media-server':
+    'Привязывает учётную запись Plex, Jellyfin или Emby к вашей существующей учётной записи SeerrNG, чтобы обоими способами можно было войти в один и тот же профиль.',
+  'lumen.help.detail.you-link-identity-provider':
+    'Подключает поставщика OpenID Connect, настроенного на этом сервере, чтобы вы могли пользоваться единым входом (SSO).',
+  'lumen.help.detail.you-tracking-accounts':
+    'Подключает Trakt, AniList или Simkl, чтобы улучшить подбор материалов и синхронизацию списков просмотра. Параметр «Разрешить запись» позволяет SeerrNG обновлять на этом сервисе отметки о просмотре и списки.',
+  'lumen.help.detail.you-music-player':
+    'Определяет, какое музыкальное приложение открывается при нажатии кнопки «Воспроизвести». Если приложение выбрал администратор, изменить его нельзя.',
+  'lumen.help.detail.you-music-previews':
+    'Если настройка включена, 30-секундные фрагменты можно слушать прямо в карточках треков. При отключении воспроизведение фрагментов останавливается, а элементы управления скрываются.',
+  'lumen.help.detail.you-password':
+    'Устанавливает или меняет локальный пароль. Пароль должен содержать не менее 8 символов. При смене пароля все активные клиентские токены отзываются.',
+  'lumen.help.detail.you-client-tokens':
+    'Создаёт персональные токены API с заданными правами доступа. Одновременно может быть активно до 10 токенов. Каждый токен показывается только при создании и автоматически перестаёт действовать по истечении срока.',
+  'lumen.help.detail.you-saved-client-tokens':
+    'Показывает активные клиентские токены, их права доступа и даты окончания действия. При отзыве токена соответствующий клиент сразу отключается.',
+  'lumen.help.detail.you-permissions-view':
+    'Список прав вашей учётной записи доступен только для просмотра. Изменять права могут только администраторы и пользователи с правом управления учётными записями.',
+  'lumen.help.detail.you-maturity-controls':
+    'Задаёт максимальный возрастной рейтинг фильмов и сериалов, которые можно просматривать в каталоге и запрашивать с вашей учётной записи. Материалы без подходящего рейтинга скрываются.',
+  'lumen.help.detail.you-media-server-info':
+    'Показывает, какой медиасервер настроен для входа и открытия ссылок на воспроизведение.',
+  'lumen.help.summary.account-current-password':
+    'Подтвердите текущий локальный пароль, прежде чем менять его.',
+  'lumen.help.detail.account-current-password':
+    'Если у учётной записи уже есть локальный пароль, заполните это поле. Если вы задаёте локальный пароль впервые, оставьте поле пустым.',
+  'lumen.help.summary.account-new-password':
+    'Не менее 8 символов. При смене пароля действующие клиентские токены отзываются.',
+  'lumen.help.detail.account-new-password':
+    'Введите новый локальный пароль длиной не менее 8 символов. При сохранении нового пароля все активные клиентские токены сразу отзываются.',
+  'lumen.help.summary.account-confirm-password':
+    'Введите новый пароль ещё раз, чтобы исключить опечатки.',
+  'lumen.help.detail.account-confirm-password':
+    'Кнопка «Сохранить пароль» станет доступна, только если введённый пароль точно совпадает со значением в поле «Новый пароль».',
+  'lumen.help.summary.external-list-url':
+    'Публичный URL списка просмотра IMDb или полки Goodreads.',
+  'lumen.help.detail.external-list-url':
+    'Вставьте публичный URL списка просмотра или RSS-ленты. Список проверяется ежедневно, а найденные материалы запрашиваются с учётом ваших обычных лимитов и прав.',
+  'lumen.help.summary.external-list-token':
+    'Персональный токен API Hardcover (не менее 16 символов).',
+  'lumen.help.detail.external-list-token':
+    'Получите ключ API на hardcover.app/account/api. Он используется только для синхронизации полки «Хочу прочитать».',
+  'lumen.help.summary.book-section-add':
+    'Выберите подборку книг или аудиокниг, чтобы добавить её в «Обзор».',
+  'lumen.help.detail.book-section-add':
+    'Добавляет выбранную полку в список разделов главной страницы «Обзора». Чтобы применить изменение, сохраните его.',
+  'lumen.help.summary.book-section-row':
+    'Настройте видимость в «Обзоре» или измените порядок отображения.',
+  'lumen.help.detail.book-section-row':
+    'Снимите флажок «Показывать на главной», чтобы скрыть полку в «Обзоре», не удаляя её из настроек.',
+  'lumen.help.summary.card-title-kind':
+    'Показывать названия всегда или только при наведении курсора или фокусе.',
+  'lumen.help.detail.card-title-kind':
+    'На компьютере режим «При наведении или фокусе» показывает названия только при наведении курсора или переходе на карточку с клавиатуры. В режиме «Всегда» названия видны под каждой карточкой. На сенсорных устройствах названия видны всегда.',
+  'lumen.help.summary.theme-preset':
+    'Примените встроенную цветовую схему к своей учётной записи.',
+  'lumen.help.detail.theme-preset':
+    'Цвета выбранной схемы сохраняются в вашей учётной записи, а цвета, которые вы задали вручную, остаются без изменений.',
+  'lumen.help.summary.theme-color':
+    'Цвет в формате #rrggbb. Оставьте поле пустым, чтобы использовать цвет по умолчанию.',
+  'lumen.help.detail.theme-color':
+    'Введите цвет в шестнадцатеричном формате из шести цифр, например #2950e0. Чтобы вернуться к цвету активной схемы или темы по умолчанию, очистите поле и сохраните изменения.',
+  'lumen.help.summary.theme-json':
+    'JSON-объект, в котором именам CSS-переменных соответствуют шестнадцатеричные или числовые значения.',
+  'lumen.help.detail.theme-json':
+    'Расширенные настройки темы для вашей учётной записи. Чтобы восстановить значение по умолчанию, удалите соответствующий ключ из JSON-объекта.',
+  'lumen.help.summary.telegram-chat-id':
+    'Числовой ID пользователя или группового чата в Telegram.',
+  'lumen.help.detail.telegram-chat-id':
+    'Сначала начните диалог с ботом, затем введите числовой ID чата. Его можно узнать, например, через @userinfobot. Без ID чата уведомления Telegram не включатся.',
+  'lumen.help.summary.telegram-topic-id':
+    'Числовой ID темы форума (необязательно).',
+  'lumen.help.detail.telegram-topic-id':
+    'Введите номер темы, если хотите отправлять сообщения Telegram в конкретную тему супергруппы с включённым форумом.',
+  'lumen.help.summary.telegram-silent':
+    'Отправлять сообщения в Telegram без звука уведомления.',
+  'lumen.help.detail.telegram-silent':
+    'Если настройка включена, уведомления в Telegram приходят без звука. Если выключена, Telegram воспроизводит ваш обычный звук уведомлений.',
+  'lumen.help.summary.pushbullet-remove':
+    'Удалить сохранённый токен и отключить отправку уведомлений о событиях через Pushbullet.',
+  'lumen.help.detail.pushbullet-remove':
+    'Если установить флажок и сохранить изменения, токен Pushbullet будет удалён, а уведомления обо всех событиях через Pushbullet будут отключены.',
+  'lumen.help.summary.pushover-app-token':
+    'Токен API приложения Pushover из 30 символов.',
+  'lumen.help.detail.pushover-app-token':
+    'Создайте приложение в Pushover и вставьте его токен из 30 символов. Для работы Pushover нужны и этот токен, и ключ пользователя или группы.',
+  'lumen.help.summary.pushover-user-key':
+    'Ключ пользователя или группы получателей Pushover из 30 символов.',
+  'lumen.help.detail.pushover-user-key':
+    'Ключ указан в панели управления Pushover. Если ключ уже сохранён, оставьте поле пустым, чтобы не менять его.',
+  'lumen.help.summary.pushover-remove':
+    'Удаляет ключи Pushover и отключает уведомления Pushover для всех событий.',
+  'lumen.help.detail.pushover-remove':
+    'Если установить флажок и сохранить настройки, оба сохранённых ключа Pushover будут удалены, а все уведомления Pushover отключены.',
+  'lumen.help.summary.pushover-sound':
+    'Звук уведомления в приложении Pushover.',
+  'lumen.help.detail.pushover-sound':
+    'Для загрузки списка звуков нужен сохранённый токен приложения Pushover. Вариант «По умолчанию на устройстве» использует звук, выбранный в настройках Pushover на телефоне.',
+  'lumen.help.summary.link-media-username':
+    'Ваше имя пользователя на подключённом медиасервере.',
+  'lumen.help.detail.link-media-username':
+    'Введите имя пользователя Jellyfin или Emby, которое хотите привязать к этой учётной записи SeerrNG.',
+  'lumen.help.summary.link-media-password':
+    'Пароль учётной записи на медиасервере.',
+  'lumen.help.detail.link-media-password':
+    'Пароль отправляется один раз, чтобы подтвердить, что учётная запись принадлежит вам, и привязать её. В открытом виде пароль не хранится.',
+  'lumen.help.summary.client-token-name':
+    'Понятное название, по которому можно определить, какое приложение или скрипт использует токен.',
+  'lumen.help.detail.client-token-name':
+    'Название используется только в разделе «Ваши токены», чтобы вы могли найти нужный токен, если потребуется его отозвать. До 80 символов.',
+  'lumen.help.summary.client-token-access':
+    'Ограничивает список конечных точек API, доступных по этому токену.',
+  'lumen.help.detail.client-token-access':
+    '«Обзор и запросы» позволяет просматривать каталог и отправлять запросы. «Только обзор» даёт доступ только для чтения. «Только запросы» ограничивает просмотр каталога.',
+  'lumen.help.summary.client-token-expiry':
+    'Через сколько дней токен перестанет действовать.',
+  'lumen.help.detail.client-token-expiry':
+    'Выберите 1, 7, 30 или 90 дней. При смене пароля все активные токены отзываются сразу, независимо от срока действия.',
+  'lumen.help.detail.admin-application-title':
+    'Название отображается на панели навигации, в заголовках страниц браузера и в письмах. Поле не может быть пустым.',
+  'lumen.help.detail.admin-application-url':
+    'На основе этого адреса формируются ссылки для приглашений, сброса пароля и уведомлений (например, https://requests.example.com).',
+  'lumen.help.detail.admin-youtube-url':
+    'Необязательный базовый URL для Invidious или другого интерфейса YouTube на вашем сервере. SeerrNG автоматически добавляет идентификаторы видео.',
+  'lumen.help.detail.admin-default-interface':
+    '«Полный SeerrNG» открывает классический интерфейс. «Встроенный Lumen» доступен на том же порту. «Отдельный Lumen» перенаправляет посетителей на URL отдельного интерфейса Lumen.',
+  'lumen.help.summary.admin-companion-url':
+    'Публичный URL, по которому доступен ваш отдельный интерфейс Lumen.',
+  'lumen.help.detail.admin-companion-url':
+    'Обязательное поле, если в настройке «Интерфейс по умолчанию» выбран «Отдельный Lumen». Посетители, использующие интерфейс по умолчанию, будут перенаправлены на этот адрес.',
+  'lumen.help.detail.admin-enforce-default-frontend':
+    'Если включено, все посетители перенаправляются в интерфейс по умолчанию, даже если в браузере сохранён другой выбор. Если выключено, каждый может переключать интерфейсы.',
+  'lumen.help.detail.admin-lock-lumen-non-admins':
+    'Если включено, гости и участники без прав администратора перенаправляются во встроенный Lumen, а ссылки на полный SeerrNG скрываются. Администраторы по-прежнему могут открыть классический SeerrNG.',
+  'lumen.help.detail.admin-other-users-availability':
+    '«Показывать всем» отмечает все копии как доступные. «Отмечать общие» помечает запросы других пользователей. «Скрывать общие» показывает доступность только для ваших выполненных запросов.',
+  'lumen.help.detail.admin-cache-images':
+    'Если включено, постеры и аватары из TMDB сохраняются на диске SeerrNG, чтобы страницы загружались быстрее, а внешних запросов было меньше. Если выключено, изображения загружаются напрямую из TMDB.',
+  'lumen.help.detail.admin-version-check':
+    'Если включено, SeerrNG периодически проверяет релизы на GitHub и показывает администраторам значки обновлений. Если выключено, обновления не проверяются.',
+  'lumen.help.detail.admin-local-login':
+    'Если включено, пользователи могут войти по локальному адресу электронной почты или имени пользователя и паролю SeerrNG. Чтобы не потерять доступ, оставьте включённым хотя бы один способ входа.',
+  'lumen.help.detail.admin-media-server-login':
+    'Если включено, пользователи могут войти с учётными данными Plex, Jellyfin или Emby. Если выключить этот способ входа, пользователям понадобятся локальные пароли или OpenID.',
+  'lumen.help.detail.admin-new-plex-login':
+    'Если включено, при первом входе пользователя из списка друзей медиасервера, которому разрешён вход, автоматически создаётся учётная запись SeerrNG с правами пользователя по умолчанию.',
+  'lumen.help.detail.admin-jellyfin-quick-connect':
+    'Если включено, для входа через Jellyfin можно использовать только коды Quick Connect. Вход по имени пользователя и паролю блокируется. Должен быть включён вход через медиасервер.',
+  'lumen.help.detail.admin-api-key':
+    'Ключ даёт сторонним скриптам и интеграциям полный доступ к API сервера. При создании нового ключа предыдущий сразу перестаёт действовать.',
+  'lumen.help.detail.admin-spotify-client-id':
+    'Создайте приложение на developer.spotify.com и вставьте сюда его идентификатор клиента, чтобы участники могли импортировать публичные плейлисты и альбомы Spotify.',
+  'lumen.help.detail.admin-spotify-client-secret':
+    'Секрет хранится на сервере в зашифрованном виде и после сохранения больше не отображается. Чтобы оставить текущий секрет, не заполняйте поле.',
+  'lumen.help.summary.admin-spotify-remove-secret':
+    'Удаляет сохранённый секрет клиента Spotify и отключает импорт из Spotify.',
+  'lumen.help.detail.admin-spotify-remove-secret':
+    'Если установить флажок и сохранить настройки, сохранённый секрет клиента Spotify будет сразу удалён.',
+  'lumen.help.detail.admin-download-path-mappings':
+    'Массив JSON с объектами {serviceType, serviceId?, remoteRoot, localRoot}. Сопоставляет удалённые пути *arr с точками монтирования внутри SeerrNG, доступными только для чтения, чтобы выдавать файлы для скачивания.',
+  'lumen.help.detail.admin-lumen-signin-server':
+    'Заменяет автоматически определённое название медиасервера или заданное вручную название, которое отображается на кнопках входа в Lumen, значках состояния и в ссылках на отдельный Lumen.',
+  'lumen.help.detail.admin-lumen-login-full-seerr':
+    'По умолчанию включено. Выключите, если участники должны пользоваться только Lumen, например когда он запущен отдельно и настройка «Оставлять пользователей без прав администратора в Lumen» недоступна. Администраторы по-прежнему могут открыть полный SeerrNG из меню Lumen.',
+  'lumen.help.summary.admin-lumen-login-style':
+    'Выберите, что показывать сразу: кнопки выбора способа входа или форму для ввода учётных данных.',
+  'lumen.help.detail.admin-lumen-login-style':
+    'Вариант «Кнопки» показывает кнопки выбора способа входа и запоминает последний выбранный способ на каждом устройстве. Вариант «Форма» сразу показывает поля имени пользователя и пароля Jellyfin или Emby.',
+  'lumen.help.summary.admin-lumen-seerr-url':
+    'Публичный URL, который открывается по ссылкам «Полный SeerrNG» в Lumen.',
+  'lumen.help.detail.admin-lumen-seerr-url':
+    'Укажите этот URL, если Lumen работает отдельно: ссылки «Полная версия SeerrNG» будут вести на основной экземпляр SeerrNG.',
+  'lumen.help.summary.admin-lumen-audiobookshelf-url':
+    'Публичный URL, который открывается по кнопке «Слушать в Audiobookshelf».',
+  'lumen.help.detail.admin-lumen-audiobookshelf-url':
+    'Оставьте поле пустым, чтобы использовать внешний URL из раздела «Администрирование» > «Audiobookshelf».',
+  'lumen.help.summary.admin-lumen-kavita-url':
+    'Публичный URL, который открывается по кнопке «Читать в Kavita».',
+  'lumen.help.detail.admin-lumen-kavita-url':
+    'Оставьте поле пустым, чтобы использовать внешний URL со страницы подключения Kavita.',
+  'lumen.help.summary.admin-lumen-branding-name':
+    'Название рядом с логотипом и на вкладках браузера.',
+  'lumen.help.detail.admin-lumen-branding-name':
+    'Заменяет SeerrNG в шапке Lumen и заголовках страниц. Очистите поле, чтобы оставить только логотип.',
+  'lumen.help.summary.admin-lumen-branding-logo':
+    'Ссылка на свой логотип для шапки или загружаемое изображение (до 2 МБ).',
+  'lumen.help.detail.admin-lumen-branding-logo':
+    'Загрузите файл PNG, JPEG или WebP в хранилище Lumen, доступное для записи, либо укажите HTTPS URL или файл в подключённом каталоге /branding/.',
+  'lumen.help.summary.admin-lumen-branding-icon':
+    'Ссылка на свой значок вкладки браузера или загружаемое изображение (до 2 МБ).',
+  'lumen.help.detail.admin-lumen-branding-icon':
+    'Квадратный значок в формате PNG, JPEG, WebP или SVG для вкладок браузера на всех страницах Lumen.',
+  'lumen.help.summary.admin-lumen-branding-shape':
+    'Маска, которая задаёт форму логотипа в шапке.',
+  'lumen.help.detail.admin-lumen-branding-shape':
+    'Варианты «Скруглённый квадрат» и «Круг» обрезают квадратный логотип по выбранной форме. Вариант «Как загружено» оставляет прозрачные или широкие текстовые логотипы без обрезки.',
+  'lumen.help.summary.admin-lumen-branding-preview':
+    'Предпросмотр логотипа в меню навигации.',
+  'lumen.help.detail.admin-lumen-branding-preview':
+    'Предпросмотр сразу обновляется при изменении названия, логотипа или его формы, ещё до сохранения.',
+  'lumen.help.summary.admin-lumen-music-app':
+    'Разрешить участникам открывать треки и альбомы в этом плеере.',
+  'lumen.help.detail.admin-lumen-music-app':
+    'Отключённое приложение исчезнет из списка в разделе «Вы» > «Воспроизведение». Если отключить все приложения, кнопки воспроизведения исчезнут, а для треков останутся только ознакомительные фрагменты.',
+  'lumen.help.summary.admin-lumen-music-default':
+    'Плеер по умолчанию для участников, которые не выбрали свой.',
+  'lumen.help.detail.admin-lumen-music-default':
+    'Выбрать можно только одно из включённых выше приложений. Если участник не выбрал плеер, этот будет использоваться автоматически.',
+  'lumen.help.detail.admin-4k-requests':
+    'Если включено, запросы фильмов и сериалов в 4K и их отдельный учёт доступны во всём приложении. Если выключено, параметры 4K нигде не отображаются. Для работы всё равно нужен сервис Radarr или Sonarr для 4K.',
+  'lumen.help.detail.admin-partial-requests':
+    'Если включено, участники могут запрашивать отдельные сезоны или эпизоды. Если выключено, можно запросить только сериал целиком.',
+  'lumen.help.detail.admin-special-episodes':
+    'Если включено, спецвыпуски из сезона 0 доступны при выборе сезонов для запроса. Если выключено, сезон 0 не отображается в списке.',
+  'lumen.help.detail.admin-track-episode-availability':
+    'Если включено, наличие файлов проверяется для каждого эпизода в Sonarr и на медиасерверах. Для сопоставления номеров эпизодов в Sonarr нужен поставщик метаданных TheTVDB.',
+  'lumen.help.detail.admin-tv-watch-gate-global':
+    'Если включено, пользователи без права обхода ограничения могут запросить более поздние сезоны только после просмотра предыдущего обычного сезона. Если выключено, отдельные пользователи могут попросить включить ограничение для себя.',
+  'lumen.help.detail.admin-person-bulk-requests':
+    'Если включено, на страницах актёров и режиссёров появляется кнопка массового запроса. Запросы отправляются партиями по 100. Если выключено, фильмы нужно запрашивать по одному.',
+  'lumen.help.summary.admin-quota-type':
+    'Выберите категорию медиа, чтобы просмотреть или сохранить её квоту по умолчанию.',
+  'lumen.help.detail.admin-quota-type':
+    'При смене категории открываются настройки её квоты. Кнопка «Сохранить квоту по умолчанию» сохраняет квоту только для выбранной категории.',
+  'lumen.help.summary.admin-quota-limit':
+    'Максимальное число запросов за указанный период (0 — без ограничений).',
+  'lumen.help.detail.admin-quota-limit':
+    'Действует для пользователей без индивидуальной квоты. 0 — без ограничений. Максимум для квоты по умолчанию — 10 000, для индивидуальной — 100 000.',
+  'lumen.help.summary.admin-quota-days':
+    'Скользящий период действия лимита запросов в днях (0 — за всё время).',
+  'lumen.help.detail.admin-quota-days':
+    'Если лимит запросов больше нуля, при значении 0 учитываются запросы за всё время, а при положительном значении — за последние N дней.',
+  'lumen.help.detail.admin-age-gate-default':
+    'Если включено, пользователям без индивидуальной настройки недоступны материалы категории «Для взрослых» и позиции с рейтингом выше порога. Если выключено, для новых аккаунтов ограничений по умолчанию нет. На администраторов ограничения не распространяются.',
+  'lumen.help.detail.admin-age-gate-country':
+    'Двухбуквенный код страны по ISO (например, US, GB, CA), чьи возрастные рейтинги используются для фильтрации контента в аккаунтах с ограничениями.',
+  'lumen.help.summary.admin-age-gate-movie-max':
+    'Максимальный возрастной рейтинг фильмов, доступных для просмотра в каталоге и запроса в аккаунтах с ограничениями.',
+  'lumen.help.detail.admin-age-gate-movie-max':
+    'Позиции с рейтингом выше порога или без распознаваемого рейтинга в выбранной стране скрыты от пользователей с ограничениями.',
+  'lumen.help.summary.admin-age-gate-tv-max':
+    'Максимальный возрастной рейтинг сериалов, доступных для просмотра в каталоге и запроса в аккаунтах с ограничениями.',
+  'lumen.help.detail.admin-age-gate-tv-max':
+    'Сервер блокирует доступ из аккаунтов с ограничениями к сериалам с рейтингом выше порога или без рейтинга в выбранной стране.',
+  'lumen.help.detail.admin-include-adult':
+    'Если включено, пользователи без ограничений видят в поиске и разделе «Обзор» результаты TMDB с пометкой «Для взрослых». Если выключено, такие результаты скрыты для всех.',
+  'lumen.help.detail.admin-category-adult':
+    'Нужны настроенный сервис Whisparr v3 и явно выданное пользователю разрешение «Для взрослых». В аккаунтах с ограничениями материалы этой категории не отображаются.',
+  'lumen.help.summary.admin-category-sports':
+    'Разрешить поиск спортивных трансляций, просмотр программы Tunerr и отправку запросов через Sportarr.',
+  'lumen.help.detail.admin-category-sports':
+    'Показывает раздел «Спорт» в меню навигации и позволяет отправлять запросы на спортивный контент через Sportarr / Tunerr.',
+  'lumen.help.summary.managed-user-age-gate':
+    'Переопределяет возрастное ограничение сервера для этой учётной записи.',
+  'lumen.help.detail.managed-user-age-gate':
+    '«По умолчанию на сервере» использует настройки из раздела «Администрирование → Возрастной рейтинг». «С ограничениями» закрывает доступ к контенту для зрелой аудитории и взрослых. «Без ограничений» открывает весь каталог с учётом разрешения «Для взрослых».',
+  'lumen.help.summary.managed-user-indexer-details':
+    'Определяет, видит ли пользователь названия индексаторов Prowlarr в результатах поиска.',
+  'lumen.help.detail.managed-user-indexer-details':
+    'Отображение сведений об индексаторах должно быть включено в общих настройках Prowlarr. Выбор сохраняется сразу.',
+  'lumen.help.summary.managed-user-request-dest':
+    'Ограничивает список сервисов Radarr/Sonarr, в которые направляются запросы этого пользователя.',
+  'lumen.help.detail.managed-user-request-dest':
+    'Выберите один или несколько сервисов. Если ничего не выбрано, будут действовать настройки сервера по умолчанию и правила переопределения.',
+  'lumen.help.summary.managed-user-quota-limit':
+    'Максимальное число запросов для этого пользователя в данной категории (пустое поле — значение сервера по умолчанию).',
+  'lumen.help.detail.managed-user-quota-limit':
+    'Оставьте поля «Лимит» и «Дни» пустыми, чтобы использовать значения из настроек сервера «Лимиты запросов». Укажите 0 в поле «Лимит», чтобы снять ограничение.',
+  'lumen.help.summary.managed-user-quota-days':
+    'Скользящий период в днях, за который учитываются запросы пользователя (0 — за всё время).',
+  'lumen.help.detail.managed-user-quota-days':
+    'Чтобы задать свой период, укажите лимит запросов. Оставьте оба поля пустыми, чтобы использовать квоту сервера по умолчанию.',
+  'lumen.help.detail.admin-csrf-protection':
+    'Если включено, CSRF-токены блокируют межсайтовые запросы, изменяющие данные. Для корректной передачи файлов cookie требуется HTTPS. Отключение ослабляет защиту от CSRF.',
+  'lumen.help.detail.admin-force-ipv4':
+    'Если включено, при исходящих соединениях адреса IPv4 проверяются раньше IPv6. Это полезно, если в контейнерах Docker не работает маршрутизация IPv6.',
+  'lumen.help.detail.admin-trust-proxy':
+    'Если включено, IP-адрес клиента определяется по заголовкам X-Forwarded-* от одного доверенного обратного прокси. Оставьте настройку выключенной, если сервер доступен напрямую, без прокси.',
+  'lumen.help.detail.admin-restrict-admin-signin':
+    'Если включено, администраторы могут входить только из разрешённых сетей. При использовании обратного прокси включите настройку «Доверять обратному прокси» и проверяйте содержимое заголовка X-Forwarded-For.',
+  'lumen.help.detail.admin-allowed-admin-networks':
+    'Список из не более 100 адресов IPv4/IPv6 или диапазонов CIDR (по одному на строку), с которых администраторы могут входить, если включено ограничение по сети.',
+  'lumen.help.detail.admin-dns-cache-settings':
+    'Если включено, результаты DNS-запросов хранятся в памяти с учётом минимального и максимального TTL, заданных ниже. Отключите при диагностике проблем с устаревшими или меняющимися IP-адресами в локальной сети.',
+  'lumen.help.detail.admin-api-timeout':
+    'Сколько секунд SeerrNG ждёт ответа от внешних API, прежде чем прервать запрос (0 отключает тайм-аут). Слишком малое значение может приводить к периодическим сбоям при загрузке метаданных.',
+  'lumen.help.detail.admin-outbound-proxy':
+    'Если включено, все исходящие HTTP/HTTPS-запросы SeerrNG к сервисам проходят через указанный прокси-сервер и порт. Входящие HTTPS-запросы не обслуживаются.',
+  'lumen.help.detail.admin-proxy-password':
+    'Необязательный пароль для исходящего HTTP/HTTPS-прокси с аутентификацией. После сохранения оставляйте поле пустым, чтобы не менять сохранённый пароль.',
+  'lumen.help.detail.admin-proxy-bypass':
+    'Имена хостов или шаблоны поддоменов (например, *.local), перечисленные через запятую. Подключения к ним идут напрямую, минуя исходящий прокси.',
+  'lumen.help.detail.admin-https-tls':
+    '«Отключено» — только HTTP. «Самоподписанный» — создаёт локальный сертификат для порта HTTPS. «Свой сертификат» — использует указанные пути к сертификату и ключу в формате PEM. Изменение параметров прослушивания требует перезапуска.',
+  'lumen.help.summary.network-dns-min-ttl':
+    'Минимальное время хранения DNS-записи в секундах, если DNS не задаёт более длительный срок.',
+  'lumen.help.detail.network-dns-min-ttl':
+    'Необязательный минимальный срок хранения записей DNS в памяти, в секундах. Укажите 0 или оставьте поле пустым, чтобы использовать стандартные правила TTL.',
+  'lumen.help.summary.network-dns-max-ttl':
+    'Максимальное время хранения ответа DNS в кеше, в секундах.',
+  'lumen.help.detail.network-dns-max-ttl':
+    'Ограничивает время хранения результатов DNS в кеше, после чего выполняется новый запрос. Это полезно, если IP-адреса в локальной сети или у контейнеров меняются.',
+  'lumen.help.summary.network-proxy-host':
+    'Имя хоста или IP-адрес исходящего HTTP/HTTPS-прокси.',
+  'lumen.help.detail.network-proxy-host':
+    'Обязательное поле, если включён исходящий прокси. Не добавляйте http://, кроме случаев, когда настройки прокси требуют только имя хоста или IP-адрес.',
+  'lumen.help.summary.network-proxy-port':
+    'TCP-порт исходящего прокси-сервера.',
+  'lumen.help.detail.network-proxy-port':
+    'Распространённые порты прокси: 8080, 3128 и 8888.',
+  'lumen.help.summary.network-proxy-ssl':
+    'Подключаться к самому прокси-серверу по TLS/HTTPS.',
+  'lumen.help.detail.network-proxy-ssl':
+    'Включайте только в том случае, если прокси принимает зашифрованные TLS-соединения напрямую.',
+  'lumen.help.summary.network-proxy-user':
+    'Имя пользователя для исходящего прокси с аутентификацией.',
+  'lumen.help.detail.network-proxy-user':
+    'Необязательно, если прокси не требует аутентификацию Basic.',
+  'lumen.help.summary.network-proxy-clear-password':
+    'Удалить сохранённый пароль исходящего прокси при сохранении настроек.',
+  'lumen.help.detail.network-proxy-clear-password':
+    'Установите флажок и сохраните настройки, чтобы удалить сохранённый пароль прокси. Пока флажок установлен, поле пароля недоступно.',
+  'lumen.help.summary.network-proxy-bypass-local':
+    'Не использовать исходящий прокси для петлевых адресов и частных адресов локальной сети.',
+  'lumen.help.detail.network-proxy-bypass-local':
+    'Запросы к Radarr, Sonarr, Plex и Prowlarr в локальной сети Docker, в локальной сети или по петлевым адресам идут напрямую.',
+  'lumen.help.summary.network-tls-port':
+    'TCP-порт, на котором встроенный HTTPS-сервер SeerrNG принимает подключения.',
+  'lumen.help.detail.network-tls-port':
+    'Должен отличаться от порта HTTP (по умолчанию 5056). После изменения порта нужно перезапустить SeerrNG.',
+  'lumen.help.summary.network-tls-hostnames':
+    'Имена хостов и IP-адреса, указанные в поле SAN самоподписанного сертификата.',
+  'lumen.help.detail.network-tls-hostnames':
+    'DNS-имена и IP-адреса через запятую (по умолчанию localhost,127.0.0.1,::1), которым браузеры доверяют при проверке сгенерированного сертификата.',
+  'lumen.help.summary.network-tls-cert-file':
+    'Путь к PEM-файлу сертификата, доступный из процесса SeerrNG.',
+  'lumen.help.detail.network-tls-cert-file':
+    'Если для встроенного HTTPS выбран режим «Свой сертификат», файл должен быть доступен для чтения контейнеру или процессу SeerrNG.',
+  'lumen.help.summary.network-tls-key-file':
+    'Путь к незашифрованному закрытому ключу, доступный из процесса SeerrNG.',
+  'lumen.help.detail.network-tls-key-file':
+    'Ключ должен соответствовать файлу сертификата и быть доступен для чтения только пользователю, от имени которого работает SeerrNG.',
+  'lumen.help.summary.network-tls-ca-file':
+    'Необязательный путь к PEM-файлу с цепочкой сертификатов промежуточных УЦ.',
+  'lumen.help.detail.network-tls-ca-file':
+    'Нужен только в том случае, если клиентам требуются промежуточные сертификаты вместе с вашим сертификатом.',
+  'lumen.help.summary.network-tls-cert-notice':
+    'Показывать отпечаток SHA-256 сертификата на страницах входа.',
+  'lumen.help.detail.network-tls-cert-notice':
+    'Помогает домашним пользователям при входе сверить отпечаток самоподписанного сертификата или сертификата частного УЦ.',
+  'lumen.help.summary.network-tls-redirect-http':
+    'Автоматически перенаправлять обычный HTTP-трафик на порт HTTPS.',
+  'lumen.help.detail.network-tls-redirect-http':
+    'Прежде чем включать перенаправление, сохраните настройки и проверьте HTTPS. Если HTTPS не работает, интерфейс может стать недоступен в браузере.',
+  'lumen.help.summary.network-tls-allow-http-auth':
+    'Разрешить передачу файлов cookie сеанса входа в браузере по незашифрованному HTTP.',
+  'lumen.help.detail.network-tls-allow-http-auth':
+    'Безопаснее оставить этот параметр выключенным. Включайте его только в изолированной локальной сети, если клиенты не могут проверить TLS: файлы cookie сеанса, передаваемые по HTTP, можно перехватить.',
+  'lumen.help.summary.network-tls-http-ack':
+    'Подтвердите, что принимаете риск передачи файлов cookie сеанса входа по незашифрованному HTTP.',
+  'lumen.help.detail.network-tls-http-ack':
+    'Подтверждение обязательно, если сеансы входа в браузере по HTTP разрешены, а встроенный HTTPS выключен.',
+  'lumen.help.summary.connection-host-name':
+    'Короткое понятное имя в списках выбора хоста для сервисов.',
+  'lumen.help.detail.connection-host-name':
+    'Выберите понятное имя, например «Сервер Unraid» или «Хост Docker» (до 64 символов). Можно сохранить не более 16 хостов.',
+  'lumen.help.summary.connection-host-address':
+    'Имя хоста или IP-адрес без схемы и порта.',
+  'lumen.help.detail.connection-host-address':
+    'Введите только имя хоста или IP-адрес, например 192.168.1.20 или media-server. При выборе сохранённого хоста поле «Имя хоста» в форме настройки сервиса заполняется автоматически.',
+  'lumen.help.summary.saved-connection-host':
+    'Заполнить поле «Имя хоста» из списка хостов подключения.',
+  'lumen.help.detail.saved-connection-host':
+    'При выборе сохранённого хоста его имя подставляется в форму ниже. Управлять сохранёнными хостами можно на странице /admin/connection-hosts.',
+  'lumen.help.summary.discovery-trakt-client-id':
+    'Идентификатор клиента приложения Trakt API для привязки списка просмотра и истории.',
+  'lumen.help.detail.discovery-trakt-client-id':
+    'Зарегистрируйте приложение на trakt.tv/oauth/applications, чтобы пользователи могли подключать Trakt в разделе «Связанные аккаунты».',
+  'lumen.help.summary.discovery-anilist-client-id':
+    'Идентификатор клиента OAuth в AniList для синхронизации списков аниме.',
+  'lumen.help.detail.discovery-anilist-client-id':
+    'Создайте клиент OAuth в настройках разработчика AniList, чтобы пользователи могли предоставить доступ к AniList в разделе «Связанные аккаунты».',
+  'lumen.help.summary.discovery-anilist-client-secret':
+    'Секрет клиента OAuth в AniList (скрывается после сохранения).',
+  'lumen.help.detail.discovery-anilist-client-secret':
+    'Для обмена токенами OAuth в AniList нужны идентификатор и секрет клиента. Чтобы сохранить прежнее значение, оставьте поле пустым.',
+  'lumen.help.summary.discovery-simkl-client-id':
+    'Идентификатор клиента Simkl API для отслеживания просмотров с привязкой по PIN-коду.',
+  'lumen.help.detail.discovery-simkl-client-id':
+    'Создайте приложение на simkl.com/settings/developer, чтобы пользователи могли привязывать аккаунты Simkl по PIN-коду.',
+  'lumen.help.summary.discovery-mdblist-api-key':
+    'Серверный ключ MDBList API для добавления отобранных рейтингов и дополнительных данных в списки.',
+  'lumen.help.detail.discovery-mdblist-api-key':
+    'Создайте ключ API в настройках аккаунта MDBList. Чтобы сохранить прежнее значение, оставьте поле пустым.',
+  'lumen.help.summary.discovery-region-discover':
+    'Фильтр по стране для подборок в разделе «Обзор». Пользователи могут его изменить.',
+  'lumen.help.detail.discovery-region-discover':
+    'Оставьте «Любой регион», чтобы не ограничивать результаты в разделе «Обзор» по стране выпуска.',
+  'lumen.help.summary.discovery-region-streaming':
+    'Страна по умолчанию для списка стриминговых сервисов и проверки доступности контента.',
+  'lumen.help.detail.discovery-region-streaming':
+    'От страны зависит, по каким каталогам стриминговых сервисов проверяются доступность контента и подписки пользователей. Пользователи могут выбрать другую страну.',
+  'lumen.help.summary.discovery-language-discover':
+    'Фильтр по языку оригинальной озвучки по умолчанию для раздела «Обзор».',
+  'lumen.help.detail.discovery-language-discover':
+    'Оставьте «Любой язык», чтобы показывать релизы на всех языках оригинала.',
+  'lumen.help.summary.discovery-language-blocklist':
+    'Язык, на котором проверяются теги и жанры при автоматическом добавлении в список блокировки.',
+  'lumen.help.detail.discovery-language-blocklist':
+    'Не зависит от языка раздела «Обзор». Определяет, какие названия тегов и жанров TMDB и какие результаты проверки учитываются при обновлении списка блокировки.',
+  'lumen.help.summary.discovery-hide-available':
+    'Скрывать в подборках «Обзора» материалы, уже доступные в медиатеках.',
+  'lumen.help.detail.discovery-hide-available':
+    'Настройка действует на подборки «Обзора» для всего сервера. В результатах поиска доступные материалы по-прежнему отображаются.',
+  'lumen.help.summary.discovery-hide-blocklisted':
+    'Скрывать материалы из списка блокировки в «Обзоре» даже для тех, кто управляет этим списком.',
+  'lumen.help.detail.discovery-hide-blocklisted':
+    'Если настройка выключена, пользователи с правом «Управление списком блокировки» по-прежнему видят в «Обзоре» материалы из списка.',
+  'lumen.help.summary.discovery-blocklist-keywords':
+    'Идентификаторы ключевых слов TMDB через запятую. Задания автоматически добавляют материалы с этими словами в список блокировки.',
+  'lumen.help.detail.discovery-blocklist-keywords':
+    'До 100 числовых идентификаторов ключевых слов TMDB. Чтобы найти идентификаторы по названию, воспользуйтесь функцией «Найти ключевые слова» ниже.',
+  'lumen.help.summary.discovery-blocklist-pages':
+    'Число страниц результатов TMDB, проверяемых для каждой метки или жанра (0–250).',
+  'lumen.help.detail.discovery-blocklist-pages':
+    'Чем больше значение, тем больше страниц каталога проверяет задание «Применить правила списка блокировки» и тем больше запросов к API оно отправляет (по умолчанию — 50).',
+  'lumen.help.summary.streaming-policy-enabled':
+    'Автоматически одобрять, оставлять на рассмотрении или отклонять запросы по правилам, учитывающим подписки на стриминговые сервисы.',
+  'lumen.help.detail.streaming-policy-enabled':
+    'Если настройка выключена, подписки на стриминговые сервисы отображаются только для справки и никак не влияют на запросы.',
+  'lumen.help.summary.streaming-policy-when':
+    'Условие, которое проверяется по сохранённым подпискам автора запроса.',
+  'lumen.help.detail.streaming-policy-when':
+    'Действие ниже применяется к запросу, если доступность фильма или сериала в выбранных пользователем сервисах соответствует условию «Доступно» или «Недоступно».',
+  'lumen.help.summary.streaming-policy-action':
+    'Действие с запросом при выполнении условия о доступности в стриминговых сервисах.',
+  'lumen.help.detail.streaming-policy-action':
+    '«Отклонить» блокирует запрос и показывает ваше сообщение. «Требовать одобрения» оставляет запрос на рассмотрении. «Одобрить» автоматически одобряет запрос.',
+  'lumen.help.summary.streaming-policy-rejection':
+    'Сообщение, которое увидят пользователи, если запрос отклонён по этому правилу.',
+  'lumen.help.detail.streaming-policy-rejection':
+    'Объяснение причины отказа для участников: обычный текст длиной до 1 000 символов.',
+  'lumen.help.summary.streaming-policy-override':
+    'Разрешить отдельным пользователям или тем, кто управляет запросами, делать исключения из этого правила.',
+  'lumen.help.detail.streaming-policy-override':
+    'Если настройка включена, запросы, для которых разрешено исключение, можно принять вопреки отказу по правилу подписок.',
+  'lumen.help.summary.identity-pack-ack':
+    'Подтвердите публикацию общих сопоставлений для всех пользователей этого сервера.',
+  'lumen.help.detail.identity-pack-ack':
+    'Подтверждение обязательно: общие наборы сразу применяются ко всем пользователям, но личные сопоставления материалов по-прежнему имеют приоритет.',
+  'lumen.help.summary.metadata-tv-provider':
+    'Основной источник метаданных для страниц сериалов и их сезонов.',
+  'lumen.help.detail.metadata-tv-provider':
+    'TMDB использует данные The Movie Database. Для отслеживания доступности отдельных эпизодов через Sonarr нужен TheTVDB. Проверьте работу после смены источника.',
+  'lumen.help.summary.metadata-anime-provider':
+    'Основной источник метаданных для аниме-сериалов и их эпизодов.',
+  'lumen.help.detail.metadata-anime-provider':
+    'Выберите, какой источник использовать для нумерации сезонов и эпизодов аниме: TMDB или TheTVDB.',
+  'lumen.help.summary.metadata-caa-concurrent':
+    'Максимальное число одновременных запросов к Cover Art Archive (1–5).',
+  'lumen.help.detail.metadata-caa-concurrent':
+    'Укажите небольшое значение (1–2), чтобы не столкнуться с ограничениями частоты запросов со стороны MusicBrainz или Cover Art Archive.',
+  'lumen.help.summary.metadata-caa-rps':
+    'Общее число разрешённых запросов к Cover Art Archive в секунду (1–50).',
+  'lumen.help.detail.metadata-caa-rps':
+    'В лимит входят запросы по проверенным перенаправлениям на серверы Internet Archive.',
+  'lumen.help.detail.admin-metadata-books':
+    'Трёхбуквенные коды ISO через запятую (например, eng, fre, ger; до 50 кодов). Оставьте поле пустым, чтобы разрешить любой язык.',
+  'lumen.help.summary.metadata-cred-comicvine':
+    'Бесплатный ключ API ComicVine для обзора и поиска комиксов.',
+  'lumen.help.detail.metadata-cred-comicvine':
+    'Зарегистрируйтесь на comicvine.gamespot.com/api. После сохранения оставьте поле пустым, чтобы сохранить прежний ключ.',
+  'lumen.help.summary.metadata-cred-metron':
+    'Необязательный токен Metron для сопоставления комиксов, если основной источник не дал результата.',
+  'lumen.help.detail.metadata-cred-metron':
+    'Metron используется, если поиск в ComicVine не находит совпадений. Нужна учётная запись Metron.',
+  'lumen.help.summary.metadata-cred-google-books':
+    'Ключ Google Books API для поиска книг и журналов в открытом каталоге.',
+  'lumen.help.detail.metadata-cred-google-books':
+    'Создайте ключ Books API в Google Cloud Console для поиска журналов в связке с LazyLibrarian.',
+  'lumen.help.summary.metadata-cred-youtube':
+    'Ключ Google YouTube Data API v3 для импорта общедоступных плейлистов YouTube.',
+  'lumen.help.detail.metadata-cred-youtube':
+    'Ключ нужен для определения треков в плейлистах YouTube. Если нужны только ссылки на трейлеры, ключ не требуется.',
+  'lumen.help.summary.metadata-cred-remove':
+    'Установите флажок и сохраните настройки, чтобы удалить сохранённые учётные данные источника метаданных.',
+  'lumen.help.detail.metadata-cred-remove':
+    'Пока флажок установлен, ввести новый ключ нельзя. При сохранении настроек сохранённый секрет удаляется.',
+  'lumen.help.detail.admin-swipe':
+    'Если настройка включена, в меню Lumen появится «Свайп» с карточками рекомендаций. Если выключена, «Свайп» будет скрыт для всех участников.',
+  'lumen.help.summary.ai-swipe-provider':
+    'Сервис ИИ, который упорядочивает карточки в разделе «Свайп» и объясняет рекомендации.',
+  'lumen.help.detail.ai-swipe-provider':
+    'Если выбрано «Выкл.», карточки идут в порядке каталога без обращений к внешнему ИИ. При использовании Anthropic или OpenAI-совместимого сервера для сортировки карточек передаются названия, заметки о предпочтениях и история свайпов.',
+  'lumen.help.summary.ai-swipe-model':
+    'Идентификатор модели в выбранном сервисе ИИ.',
+  'lumen.help.detail.ai-swipe-model':
+    'При выборе Anthropic автоматически подставляется модель Claude по умолчанию, заменяя ранее введённое значение. Для Ollama или LM Studio укажите тег загруженной модели.',
+  'lumen.help.summary.ai-swipe-base-url':
+    'Базовый URL API OpenAI или совместимого локального сервера.',
+  'lumen.help.detail.ai-swipe-base-url':
+    'Пример: https://api.openai.com/v1 или http://ollama:11434/v1. При использовании Anthropic этот параметр не учитывается.',
+  'lumen.help.summary.ai-swipe-effort':
+    'Задаёт уровень глубины рассуждений, который передаётся модели ИИ.',
+  'lumen.help.detail.ai-swipe-effort':
+    'Более глубокие рассуждения могут улучшить рекомендации, но увеличивают время ожидания и затраты на токены для каждой подборки в разделе «Свайп».',
+  'lumen.help.summary.ai-swipe-api-key':
+    'Секретный ключ API для Anthropic или удалённого сервиса OpenAI.',
+  'lumen.help.detail.ai-swipe-api-key':
+    'Для локальных серверов без аутентификации, например Ollama, ключ не обязателен. Чтобы сохранить ранее сохранённый ключ, оставьте поле пустым.',
+  'lumen.help.summary.ai-swipe-clear-key':
+    'Удалить сохранённый ключ API для ИИ в «Обзоре» при сохранении настроек.',
+  'lumen.help.detail.ai-swipe-clear-key':
+    'Удаляет сохранённый ключ из настроек сервера. При переключении сервиса ИИ в режим «Выкл.» ключ не удаляется, если этот флажок не установлен.',
+  'lumen.help.detail.admin-recognition':
+    'Если функция включена, пользователи могут делиться скриншотами, URL и ISBN, чтобы находить произведения и запрашивать их добавление. Если она выключена, поиск по этим данным в функции «Поделиться и запросить» недоступен.',
+  'lumen.help.summary.recognition-local-ocr':
+    'Распознавать текст на загруженных скриншотах локально с помощью Tesseract.',
+  'lumen.help.detail.recognition-local-ocr':
+    'Если функция включена, текст распознаётся на сервере SeerrNG, а изображения не отправляются сторонним сервисам ИИ.',
+  'lumen.help.summary.recognition-vision-provider':
+    'Необязательная внешняя модель ИИ для распознавания скриншотов, на которых трудно прочитать текст.',
+  'lumen.help.detail.recognition-vision-provider':
+    'В режиме «Выкл.» используется только локальное распознавание текста. Важно: при смене сервиса распознавания изображений флажок «Разрешить отправку загруженных изображений» автоматически снимается. Согласие нужно подтвердить заново.',
+  'lumen.help.summary.recognition-vision-base-url':
+    'Базовый URL OpenAI-совместимого сервера распознавания изображений.',
+  'lumen.help.detail.recognition-vision-base-url':
+    'Важно: при изменении базового URL флажок «Разрешить отправку загруженных изображений» автоматически снимается. Чтобы использовать новый адрес, нужно заново подтвердить согласие.',
+  'lumen.help.summary.recognition-vision-model':
+    'Идентификатор модели с поддержкой изображений (например, claude-sonnet или gpt-4o).',
+  'lumen.help.detail.recognition-vision-model':
+    'Модель должна принимать изображения в выбранном сервисе.',
+  'lumen.help.summary.recognition-vision-api-key':
+    'Секретный ключ API сервиса распознавания изображений.',
+  'lumen.help.detail.recognition-vision-api-key':
+    'Ключ хранится на сервере в защищённом виде и после сохранения больше не отображается.',
+  'lumen.help.summary.recognition-vision-clear-key':
+    'Удалить сохранённый ключ API распознавания изображений при сохранении настроек.',
+  'lumen.help.detail.recognition-vision-clear-key':
+    'При сохранении изменений удаляет сохранённый ключ API распознавания изображений.',
+  'lumen.help.summary.recognition-external-consent':
+    'Для отправки изображений пользователей в сервис ИИ требуется явное согласие.',
+  'lumen.help.detail.recognition-external-consent':
+    'Пока флажок не установлен, загруженные скриншоты остаются на сервере. При смене сервиса распознавания изображений или его базового URL флажок автоматически снимается.',
+  'lumen.help.summary.recognition-max-image':
+    'Максимальный размер одного загружаемого скриншота в МиБ (0,0625–20 МиБ).',
+  'lumen.help.detail.recognition-max-image':
+    'Если увеличить лимит, можно загружать скриншоты без сжатия, но потребуется больше памяти при загрузке. По умолчанию: 6 МиБ.',
+  'lumen.help.summary.override-service':
+    'Целевой сервис *arr, к которому применяется это правило переопределения.',
+  'lumen.help.detail.override-service':
+    'При смене типа сервиса несовместимые условия сбрасываются, а профили качества, корневые папки и теги загружаются из выбранного сервиса.',
+  'lumen.help.summary.override-condition':
+    'Необязательный фильтр. Должны выполняться все заданные условия.',
+  'lumen.help.detail.override-condition':
+    'Введите числовые идентификаторы или коды через запятую либо воспользуйтесь разделом «Поиск условий по названию» ниже, чтобы автоматически добавлять и убирать значения.',
+  'lumen.help.summary.override-setting':
+    'Значение, которое применяется к подходящим запросам вместо значения по умолчанию для сервиса.',
+  'lumen.help.detail.override-setting':
+    'Заменяет профиль, корневую папку или теги, заданные по умолчанию в целевом сервисе, если выполняются все условия правила.',
+  'lumen.help.summary.override-tag':
+    'Автоматически добавлять этот тег к запросам, которые соответствуют правилу.',
+  'lumen.help.detail.override-tag':
+    'Добавляет или убирает идентификатор этого тега сервиса из списка переопределения «Идентификаторы тегов» в правиле.',
+  'lumen.help.summary.notify-enabled':
+    'Включить или выключить этот канал уведомлений для всего сервера.',
+  'lumen.help.detail.notify-enabled':
+    'Если канал выключен, уведомления через него не отправляются, а его настройки для отдельных пользователей скрываются там, где они доступны.',
+  'lumen.help.summary.notify-embed-poster':
+    'Добавлять постеры в уведомления, которые поддерживают изображения.',
+  'lumen.help.detail.notify-embed-poster':
+    'Если выключено, отправляются только текстовые уведомления. Некоторые каналы, например Apprise, не встраивают постеры.',
+  'lumen.help.summary.notify-field-default':
+    'Настройка подключения или сообщений для этого канала.',
+  'lumen.help.detail.notify-field-default':
+    'После перезагрузки поля с сохранёнными секретными данными (хост SMTP, имя пользователя SMTP, токены и секреты подписи) отображаются пустыми. Чтобы удалить сохранённое значение, нажмите «Очистить».',
+  'lumen.help.summary.notify-email-encryption':
+    'Режим TLS для подключения к почтовому серверу SMTP.',
+  'lumen.help.detail.notify-email-encryption':
+    'В режиме «Автоматически» используется STARTTLS, если сервер его поддерживает. «Неявный TLS» использует SMTPS (порт 465). «Требовать STARTTLS» не допускает подключения без шифрования. «Нет» использует SMTP без шифрования.',
+  'lumen.help.summary.notify-email-switch':
+    'Дополнительные настройки оформления и доставки писем с сервера.',
+  'lumen.help.detail.notify-email-switch':
+    '«Требовать адрес электронной почты» — у получателей должен быть действительный адрес. «Разрешить самоподписанные сертификаты» позволяет использовать такие сертификаты для SMTP. «Публичный логотип» скрывает имя экземпляра.',
+  'lumen.help.summary.notify-webhook-variables':
+    'Подставлять значения {placeholders} в путь или параметры URL вебхука.',
+  'lumen.help.detail.notify-webhook-variables':
+    'Если включено, переменные шаблона можно использовать не только в теле JSON, но и в URL вебхука.',
+  'lumen.help.summary.notify-discord-mentions':
+    'Упоминать пользователей Discord и роль для уведомлений при выбранных событиях.',
+  'lumen.help.detail.notify-discord-mentions':
+    'Если выключено, сообщения отправляются без @упоминаний. Если включено, роль для уведомлений и пользователи упоминаются по указанным ID Discord.',
+  'lumen.help.summary.notify-discord-user-locale':
+    'По возможности отправлять уведомления на языке интерфейса каждого получателя.',
+  'lumen.help.detail.notify-discord-user-locale':
+    'Если пользователь не выбрал свой язык, используется язык канала.',
+  'lumen.help.summary.notify-slack-actions':
+    'Добавить в уведомления Slack кнопки «Одобрить» и «Отклонить».',
+  'lumen.help.detail.notify-slack-actions':
+    'Укажите ниже ID рабочего пространства приложения Slack, секрет подписи и соответствия между пользователями Slack и SeerrNG.',
+  'lumen.help.summary.notify-auth-mode':
+    'Способ аутентификации при отправке запросов на этот сервер.',
+  'lumen.help.detail.notify-auth-mode':
+    '«Нет» — запросы отправляются без аутентификации. «Имя пользователя и пароль» — используется HTTP Basic. «Токен доступа» — используется токен Bearer.',
+  'lumen.help.summary.notify-ntfy-priority':
+    'Уровень срочности уведомлений ntfy: от 1 (минимальный) до 5 (срочный).',
+  'lumen.help.detail.notify-ntfy-priority':
+    'Определяет звук и вибрацию на телефоне, а также приоритет баннера в приложении ntfy (по умолчанию — 3).',
+  'lumen.help.summary.notify-telegram-silent':
+    'Отправлять сообщения в группу или канал без звукового сигнала.',
+  'lumen.help.detail.notify-telegram-silent':
+    'Для уведомлений сервера используется флаг Telegram disable_notification.',
+  'lumen.help.summary.notify-pushover-sound':
+    'Звук по умолчанию для уведомлений сервера через Pushover.',
+  'lumen.help.detail.notify-pushover-sound':
+    'Поле заполняется после сохранения действительного токена API приложения Pushover.',
+  'lumen.help.summary.servarr-backend':
+    'Серверное приложение, которое обрабатывает запросы на книги и аудиокниги.',
+  'lumen.help.detail.servarr-backend':
+    'У существующего сервиса нельзя изменить серверное приложение: удалите сервис и добавьте его заново. Порт по умолчанию: 8787 для ChaptarrNG и Bindery, 3000 для BookOrbit.',
+  'lumen.help.summary.servarr-book-format':
+    'Выберите, что обрабатывает этот сервис: электронные книги, аудиокниги или оба формата.',
+  'lumen.help.detail.servarr-book-format':
+    'Для ChaptarrNG и Readarr нужны отдельные подключения для электронных книг и аудиокниг. Bindery и BookOrbit поддерживают оба формата в одном подключении. При смене формата выбор профиля и папки сбрасывается.',
+  'lumen.help.summary.servarr-bookorbit-user':
+    'Имя пользователя BookOrbit при входе с учётными данными. Необязательное поле.',
+  'lumen.help.detail.servarr-bookorbit-user':
+    'Оставьте поле пустым, если вместо имени пользователя и пароля используется ключ API BookOrbit.',
+  'lumen.help.summary.servarr-conn-name':
+    'Название, которое отображается в журналах SeerrNG и в списке выбора сервиса при создании запроса.',
+  'lumen.help.detail.servarr-conn-name':
+    'Отображается пользователям с правом создавать запросы, если для одного типа медиа настроено несколько сервисов.',
+  'lumen.help.summary.servarr-conn-hostname':
+    'Имя хоста или IP-адрес без http:// и порта.',
+  'lumen.help.detail.servarr-conn-hostname':
+    'Чтобы заполнить это поле, можно также выбрать выше хост сохранённого подключения.',
+  'lumen.help.summary.servarr-conn-port':
+    'Порт TCP, на котором сервис принимает подключения.',
+  'lumen.help.detail.servarr-conn-port':
+    'Порты по умолчанию: Radarr — 7878, Sonarr — 8989, Lidarr — 8686, Readarr — 8787, BookOrbit — 3000, Mylar — 8090, Kapowarr — 5656.',
+  'lumen.help.summary.servarr-conn-base-url':
+    'Необязательный базовый путь URL, если обратный прокси размещает сервис по вложенному пути.',
+  'lumen.help.detail.servarr-conn-base-url':
+    'Например, /radarr или /sonarr. Если сервис доступен по корневому пути /, оставьте поле пустым.',
+  'lumen.help.summary.servarr-conn-external-url':
+    'Необязательный URL для ссылок «Открыть в сервисе» в панели администратора.',
+  'lumen.help.detail.servarr-conn-external-url':
+    'Используется только для ссылок. Запросы к API по-прежнему отправляются по имени хоста, порту и базовому пути.',
+  'lumen.help.summary.servarr-conn-api-key':
+    'Ключ API (или пароль либо ключ BookOrbit) из настроек сервиса.',
+  'lumen.help.detail.servarr-conn-api-key':
+    'Ключ нужен для проверки и сохранения подключения. Чтобы оставить сохранённый ключ, не заполняйте поле или оставьте в нём подсказку «Ключ сохранён».',
+  'lumen.help.summary.servarr-root-folder':
+    'Путь к папке, в которой сервис хранит загрузки.',
+  'lumen.help.detail.servarr-root-folder':
+    'Обязательно для Kapowarr, необязательно для Mylar.',
+  'lumen.help.summary.servarr-use-ssl':
+    'Подключаться к сервису по HTTPS вместо HTTP.',
+  'lumen.help.detail.servarr-use-ssl':
+    'Включайте только в том случае, если на указанном порту сам сервис поддерживает TLS/HTTPS.',
+  'lumen.help.summary.servarr-default':
+    'Отправлять запросы на этот тип медиа в этот сервис по умолчанию.',
+  'lumen.help.detail.servarr-default':
+    'Запросы автоматически отправляются сюда, если пользователь не выбрал другой сервис и правило переопределения запросов не указывает другой сервис.',
+  'lumen.help.summary.servarr-4k':
+    'Использовать этот экземпляр только для запросов в 4K/2160p.',
+  'lumen.help.detail.servarr-4k':
+    'Сюда направляются только запросы в 4K. Чтобы включить 4K для всего приложения, откройте «Правила и настройки запросов по умолчанию».',
+  'lumen.help.summary.servarr-sync':
+    'Синхронизировать с этим сервисом данные о доступности медиа в библиотеке и по запросам.',
+  'lumen.help.detail.servarr-sync':
+    'Параметры «Синхронизировать доступность» и «Включить сканирование библиотеки» позволяют периодически проверять этот сервис и обновлять данные о доступности медиа в SeerrNG.',
+  'lumen.help.summary.servarr-search':
+    'Настроить автоматический поиск по индексаторам сразу после одобрения запроса.',
+  'lumen.help.detail.servarr-search':
+    'Параметр «Пропустить автоматический поиск» отключает поиск одобренных медиа в *arr. Для сервисов сбора параметр «Поиск после одобрения» запускает поиск сразу после одобрения запроса.',
+  'lumen.help.summary.servarr-tag-requests':
+    'Автоматически создавать теги с данными автора запроса и добавлять их к отправляемым медиа.',
+  'lumen.help.detail.servarr-tag-requests':
+    'Добавляет к новым записям в Radarr/Sonarr/Lidarr/Whisparr теги с именем и ID автора запроса.',
+  'lumen.help.summary.servarr-anime-only':
+    'Показывать кнопку запроса в этот сервис только на страницах аниме.',
+  'lumen.help.detail.servarr-anime-only':
+    'Удобно, если запросы на аниме-фильмы и аниме-сериалы нужно отправлять в отдельный экземпляр.',
+  'lumen.help.summary.servarr-sonarr-option':
+    'Настройки Sonarr по умолчанию для новых запросов на сериалы.',
+  'lumen.help.detail.servarr-sonarr-option':
+    'При отправке нового сериала в Sonarr задаёт тип сериала, тип аниме-сериала, порядок сезонов (официальный или автоматический) и режим отслеживания.',
+  'lumen.help.summary.servarr-season-folders':
+    'Размещать скачанные эпизоды сериала в отдельных подпапках по сезонам.',
+  'lumen.help.detail.servarr-season-folders':
+    'При добавлении сериала напрямую задаёт значение параметра «Папки сезонов» в Sonarr.',
+  'lumen.help.summary.servarr-min-availability':
+    'Самый ранний этап выпуска, на котором Radarr может начать загрузку.',
+  'lumen.help.detail.servarr-min-availability':
+    '«Вышел» — ждать релиза для домашнего просмотра; «В кинотеатрах» — скачивать записи с экрана в кинотеатре; «Анонсирован» — начать отслеживание сразу.',
+  'lumen.help.summary.servarr-queue-size':
+    'Максимальное число активных загрузок, считываемых из очереди сервиса (по умолчанию 1000).',
+  'lumen.help.detail.servarr-queue-size':
+    'Ограничивает число элементов очереди, проверяемых за один проход, чтобы длинные очереди загрузок не замедляли обновление статусов.',
+  'lumen.help.summary.servarr-button-label':
+    'Необязательная надпись для кнопки «Запросить» на этом сервере.',
+  'lumen.help.detail.servarr-button-label':
+    'Помогает участникам различать серверы Radarr/Sonarr, например «Аниме 4K».',
+  'lumen.help.summary.servarr-bindery-mappings':
+    'Соответствие числовых ID пользователей SeerrNG их ID в Bindery в формате JSON.',
+  'lumen.help.detail.servarr-bindery-mappings':
+    'Связывает ID каждого автора запроса в SeerrNG с ID пользователя Bindery (например, {"2": "user_abc"}), чтобы указать, кто отправил запрос.',
+  'lumen.help.summary.servarr-tested-option':
+    'Профиль, папка или язык, полученные от сервиса после проверки подключения.',
+  'lumen.help.detail.servarr-tested-option':
+    'Перед сохранением нажмите «Проверить» выше, чтобы получить с сервера актуальные варианты для полей «Профиль качества», «Корневая папка», «Профиль метаданных» и «Теги».',
+  'lumen.help.summary.request-service-enable':
+    'Включить или отключить интеграцию с сервисом и отправку запросов через него.',
+  'lumen.help.detail.request-service-enable':
+    'После отключения новые запросы не отправляются, а панели состояния этого сервиса скрываются.',
+  'lumen.help.summary.request-service-search-filter':
+    'Необязательная строка фильтра исключений для поиска в Soulseek.',
+  'lumen.help.detail.request-service-search-filter':
+    'Исключает нежелательные слова или типы файлов из поисковых запросов slskdN (до 512 символов).',
+  'lumen.help.summary.url-conn-server-url':
+    'Полный базовый URL с HTTP или HTTPS, портом и вложенным путём, если он есть.',
+  'lumen.help.detail.url-conn-server-url':
+    'Пример: http://navidrome:4533 или https://jellystat.example.com.',
+  'lumen.help.summary.url-conn-scan':
+    'Периодически обновлять данные о доступности музыки по библиотеке Navidrome.',
+  'lumen.help.detail.url-conn-scan':
+    'Если параметр выключен, существующие связи с библиотекой сохраняются, пока их не очистят, но новые альбомы автоматически не сканируются.',
+  'lumen.help.summary.reader-abs-library':
+    'Библиотека Audiobookshelf, в которой проверяется доступность аудиокниг и ищутся ссылки для воспроизведения.',
+  'lumen.help.detail.reader-abs-library':
+    'Нажмите «Проверить подключение», чтобы загрузить список библиотек. При изменении имени хоста, порта, базового пути, настройки HTTPS или ключа API выбор библиотеки сбрасывается.',
+  'lumen.help.summary.reader-delivery-opds':
+    'Адрес каталога OPDS, формируемый из базового URL. Каталог доступен только для чтения.',
+  'lumen.help.detail.reader-delivery-opds':
+    'Скопируйте этот адрес в приложение для чтения с поддержкой OPDS, например KOReader или PocketBook, чтобы просматривать свою библиотеку.',
+  'lumen.help.summary.reader-delivery-komga':
+    'Адрес совместимого с Komga API, формируемый на основе настроек Grimmory. API доступен только для чтения.',
+  'lumen.help.detail.reader-delivery-komga':
+    'Скопируйте этот адрес в приложение для чтения комиксов с поддержкой API Komga.',
+  'lumen.help.summary.reader-delivery-preferred':
+    'Приложение для чтения, в которое по умолчанию отправляются электронные книги и комиксы.',
+  'lumen.help.detail.reader-delivery-preferred':
+    'Выберите Grimmory или BookOrbit, чтобы автоматически добавлять книги и комиксы на полку выбранного приложения.',
+  'lumen.help.summary.software-catalog-source':
+    'Основная база данных для определения эмулируемых платформ и игр.',
+  'lumen.help.detail.software-catalog-source':
+    'QuestarrNG, ROMarrNG IGDB или ROMarrNG DAT. Чтобы просматривать и классифицировать системы, сохраните имя хоста ROMarrNG.',
+  'lumen.help.summary.software-system-group':
+    'Отнесите эмулируемую платформу к группе «Ретро», «Современные» или «Без группы».',
+  'lumen.help.detail.software-system-group':
+    'Определяет, где отображаются игры для этой консоли: в разделе «Ретро-программы» или «Современные программы». Если группа не назначена, игры скрыты.',
+  'lumen.help.summary.software-platform-match':
+    'Позволяет вручную указать, какой платформе IGDB соответствует эта система ROMarrNG.',
+  'lumen.help.detail.software-platform-match':
+    'Оставьте «Автоматически», если ROMarrNG верно определил идентификатор консоли в IGDB.',
+  'lumen.help.summary.software-steam-key':
+    'Ключ Steam Web API для импорта игр из библиотеки пользователя Steam.',
+  'lumen.help.detail.software-steam-key':
+    'Получите ключ на steamcommunity.com/dev/apikey, чтобы включить сопоставление игр с библиотекой Steam.',
+  'lumen.help.summary.tunerr-enable':
+    'Включает загрузку телепрограммы и запросы на запись через Tunerr.',
+  'lumen.help.detail.tunerr-enable':
+    'Если настройка выключена, телепрограмма и действия для записи через Tunerr скрыты во всём интерфейсе Lumen.',
+  'lumen.help.summary.tunerr-guide-window':
+    'На сколько часов вперёд синхронизировать телепрограмму (от 6 до 336 часов).',
+  'lumen.help.detail.tunerr-guide-window':
+    'Чем больше период, тем дальше вперёд можно просмотреть телепрограмму (до 14 дней, или 336 часов).',
+  'lumen.help.summary.download-client-type':
+    'Программа, которую использует этот клиент загрузки. Смена программы сбрасывает порт и удаляет сохранённый пароль.',
+  'lumen.help.detail.download-client-type':
+    'Внимание: при смене типа клиента порт автоматически сбрасывается на стандартный для этого клиента, а сохранённый пароль помечается для удаления.',
+  'lumen.help.summary.download-client-live':
+    'Опрашивать этот клиент, чтобы показывать текущий процент выполнения загрузок.',
+  'lumen.help.detail.download-client-live':
+    'SeerrNG использует клиенты загрузки только для отображения хода текущих загрузок и не отправляет им задания на скачивание.',
+  'lumen.help.summary.download-client-interval':
+    'Как часто SeerrNG обновляет ход текущих загрузок (от 1 до 60 секунд).',
+  'lumen.help.detail.download-client-interval':
+    'Применяется ко всем включённым клиентам загрузки. Чем короче интервал, тем быстрее обновляются индикаторы загрузки и тем чаще выполняется опрос.',
+  'lumen.help.summary.prowlarr-connection-field':
+    'Адрес, по которому SeerrNG подключается к Prowlarr: имя хоста, порт и необязательный базовый путь.',
+  'lumen.help.detail.prowlarr-connection-field':
+    'Укажите адрес, доступный самому SeerrNG, например имя контейнера или адрес в локальной сети. Перед сохранением проверьте подключение.',
+  'lumen.help.summary.prowlarr-search-rate':
+    'Сколько поисковых запросов к индексаторам может выполнить каждый пользователь за минуту (от 1 до 60).',
+  'lumen.help.detail.prowlarr-search-rate':
+    'Применяется ко всем пользователям. В разделе «Ограничения поиска» можно задать более низкий лимит для отдельного индексатора.',
+  'lumen.help.summary.prowlarr-api-key':
+    'Ключ API со страницы «Настройки» → «Общие» в Prowlarr.',
+  'lumen.help.detail.prowlarr-api-key':
+    'После сохранения ключ больше не отображается. Чтобы оставить его без изменений, не заполняйте поле.',
+  'lumen.help.summary.prowlarr-clear-api-key':
+    'При сохранении настроек удаляет сохранённый ключ API Prowlarr.',
+  'lumen.help.detail.prowlarr-clear-api-key':
+    'Поиск через Prowlarr не будет работать, пока не будет сохранён новый ключ.',
+  'lumen.help.summary.prowlarr-use-ssl': 'Подключаться к Prowlarr по HTTPS.',
+  'lumen.help.detail.prowlarr-use-ssl':
+    'Включайте только в том случае, если Prowlarr доступен по этому адресу через HTTPS.',
+  'lumen.help.summary.prowlarr-show-details':
+    'Показывает в результатах поиска, из какого индексатора получен релиз.',
+  'lumen.help.detail.prowlarr-show-details':
+    'Если настройка выключена, названия индексаторов не видит никто. Если она включена, названия видят все, кроме пользователей, для которых они скрыты в разделе «Пользователи».',
+  'lumen.help.summary.prowlarr-category-ids':
+    'Номера категорий Prowlarr через запятую, которые передаются при поиске этого типа.',
+  'lumen.help.detail.prowlarr-category-ids':
+    'Номера указаны выше, в разделе «Доступные категории Prowlarr». Оставьте поле пустым, чтобы искать без фильтра по категориям.',
+  'lumen.help.summary.prowlarr-indexer-limit':
+    'Число поисковых запросов к этому индексатору в минуту на пользователя (от 1 до 60).',
+  'lumen.help.detail.prowlarr-indexer-limit':
+    'Оставьте поле пустым, чтобы использовать общий лимит поисковых запросов в минуту на пользователя.',
+  'lumen.help.summary.media-server-discovered':
+    'Подключения к вашим серверам Plex, полученные от Plex.tv.',
+  'lumen.help.detail.media-server-discovered':
+    'Выберите подключение, чтобы заполнить имя хоста, порт и настройку HTTPS ниже. Недоступные подключения выбрать нельзя. Чтобы обновить список, нажмите «Найти серверы Plex».',
+  'lumen.help.summary.media-server-address':
+    'Адрес, по которому SeerrNG подключается к медиасерверу.',
+  'lumen.help.detail.media-server-address':
+    'Укажите адрес, доступный самому SeerrNG, например адрес в локальной сети или имя контейнера. Чтобы применить изменения, сохраните подключение.',
+  'lumen.help.summary.media-server-external-url':
+    'Публичный адрес, по которому пользователи открывают сервер в браузере.',
+  'lumen.help.detail.media-server-external-url':
+    'Используется в ссылках на медиасервер. Если оставить поле пустым, будет использоваться имя хоста, указанное выше.',
+  'lumen.help.summary.media-server-api-key':
+    'Ключ API, созданный в настройках администрирования медиасервера.',
+  'lumen.help.detail.media-server-api-key':
+    'После сохранения ключ больше не отображается. Оставьте поле пустым, чтобы сохранить текущий ключ.',
+  'lumen.help.summary.media-server-password-reset':
+    'Необязательная страница, на которую переходят пользователи, если забыли пароль Jellyfin.',
+  'lumen.help.detail.media-server-password-reset':
+    'Оставьте поле пустым, чтобы скрыть ссылку для сброса пароля на странице входа.',
+  'lumen.help.summary.media-server-use-ssl': 'Подключение к серверу по HTTPS.',
+  'lumen.help.detail.media-server-use-ssl':
+    'Включайте только в том случае, если сервер доступен по HTTPS на указанном адресе и порту.',
+  'lumen.help.summary.media-server-web-app':
+    'Необязательный адрес веб-приложения Plex для ссылок «Смотреть в Plex».',
+  'lumen.help.detail.media-server-web-app':
+    'Оставьте поле пустым, чтобы использовать https://app.plex.tv/desktop.',
+  'lumen.help.summary.media-server-analyze-playback':
+    'При запуске серии просит Plex проанализировать весь сезон.',
+  'lumen.help.detail.media-server-analyze-playback':
+    'Учитываются только включённые библиотеки сериалов. Повторный запрос для каждого сезона отправляется не чаще раза в сутки. Если Plex поставил анализ в очередь, новый запрос не отправляется в течение 30 дней.',
+  'lumen.help.summary.media-server-bridge':
+    'Позволяет пользователям Jellyfin входить в SeerrNG прямо из Jellyfin.',
+  'lumen.help.detail.media-server-bridge':
+    'Изменение сохраняется сразу. При отключении завершаются все сеансы, начатые таким способом. Для работы нужен Jellyfin в качестве активного медиасервера и включённый вход через медиасервер.',
+  'lumen.help.summary.media-library-row':
+    'Выберите, какие библиотеки SeerrNG будет сканировать и как обрабатывать каждую из них.',
+  'lumen.help.detail.media-library-row':
+    'Отключённые библиотеки не сканируются, поэтому их содержимое не отображается как доступное. Настройка «Порядок серий» задаёт нумерацию по TMDB или TVDB для библиотеки сериалов, а вариант «Автоматически» оставляет выбор за SeerrNG. Настройка «Тип библиотеки» позволяет учитывать музыкальную или книжную библиотеку Plex как «Музыка» или «Аудиокниги».',
+  'lumen.help.summary.jobs-schedule-edit':
+    'Выберите один из готовых интервалов или введите выражение cron из 6 полей.',
+  'lumen.help.detail.jobs-schedule-edit':
+    'Используется выражение cron из 6 полей, где первое поле задаёт секунды (например, 0 */5 * * * *). Ручной запуск задачи не меняет сохранённое расписание.',
+  'lumen.help.summary.managed-user-profile-field':
+    'Отображаемое имя или адрес электронной почты для входа этого пользователя.',
+  'lumen.help.detail.managed-user-profile-field':
+    'Изменения сохраняются непосредственно в профиле пользователя SeerrNG.',
+  'lumen.help.summary.managed-user-password':
+    'Задайте новый пароль для локального входа в SeerrNG (не менее 8 символов).',
+  'lumen.help.detail.managed-user-password':
+    'Позволяет пользователю входить локально по адресу электронной почты или имени пользователя. Пароли Plex и Jellyfin не меняются.',
+  'lumen.help.summary.download-setup-profile':
+    'Типы клиентов загрузки, доступные на этом шаге настройки.',
+  'lumen.help.detail.download-setup-profile':
+    'Только сокращает список «Тип клиента» во время настройки. На уже сохранённые клиенты не влияет.',
+  'lumen.help.summary.setup-default-toggle':
+    'Начальная настройка, которая сохраняется при завершении этого шага.',
+  'lumen.help.detail.setup-default-toggle':
+    'Любую из этих настроек можно изменить позже в разделе «Администрирование» → «Запросы и категории» или «Пользователи и доступ».',
+  'lumen.permissions.fallbackHelp':
+    'Если включить эту настройку для аккаунта, пользователю станет доступна эта возможность.',
+  'lumen.experience.visibilityDefaultHelp':
+    'Определяет, видят ли этот элемент участники с данным профилем.',
+  'lumen.experience.visibilityAdminNote':
+    'У администраторов всегда есть полный доступ, кроме режима предпросмотра профиля.',
+  'lumen.experience.visibilityDefaultDetails':
+    'Вариант «Показывать» делает раздел видимым участникам с этим профилем. Вариант «Скрыто» убирает его из меню и со страниц Lumen, не меняя права доступа на сервере.',
+  'lumen.helpTip.aria': 'Подробнее',
+  'lumen.helpTip.detailsAria': 'Подробнее: {label}',
+  'lumen.helpTip.close': 'Закрыть справку',
+  'lumen.helpTip.thisSetting': 'эта настройка',
+  'lumen.experience.bulkPhoneSummary':
+    'Изменить профили нескольких пользователей',
+  'lumen.tvSettings.watchGateTitle': 'Ограничения просмотра',
+  'lumen.help.summary.admin-category-adult':
+    'Разрешить поиск сцен для взрослых и запросы через Whisparr v3.',
+  'lumen.experience.template.kids.name': 'Дети',
+  'lumen.experience.template.kids.description':
+    'Фильмы с рейтингом не выше PG, сериалы — не выше TV-PG, без запросов на контент для взрослых, спорт и программы. Меню как в профиле «Простой».',
+  'lumen.experience.area.content': 'Контент и запросы',
+  'lumen.experience.content.help':
+    'Ограничение действует на сервере. Участники с этим профилем не могут видеть или запрашивать контент с рейтингом выше указанного.',
+  'lumen.experience.content.maxMovie': 'Максимальный рейтинг фильмов',
+  'lumen.experience.content.maxMovieHelp':
+    'Учитываются возрастное ограничение сервера и личное ограничение участника. Действует самое строгое из них.',
+  'lumen.experience.content.maxTv': 'Максимальный рейтинг сериалов',
+  'lumen.experience.content.maxTvHelp':
+    'Учитываются возрастное ограничение сервера и личное ограничение участника. Действует самое строгое из них.',
+  'lumen.experience.content.noLimit': 'Без ограничения профиля',
+  'lumen.experience.content.requestTypeHelp':
+    'Ограничение действует на сервере. Если этот тип запросов заблокирован, участники с этим профилем не могут отправлять такие запросы.',
+  'lumen.experience.content.allowed': 'Разрешено',
+  'lumen.experience.content.blocked': 'Заблокировано',
+  'lumen.experience.requestType.movie': 'Фильмы',
+  'lumen.experience.requestType.tv': 'Сериалы',
+  'lumen.experience.requestType.music': 'Музыка',
+  'lumen.experience.requestType.book': 'Книги и аудиокниги',
+  'lumen.experience.requestType.comic': 'Комиксы и манга',
+  'lumen.experience.requestType.magazine': 'Журналы',
+  'lumen.experience.requestType.sports': 'Спорт',
+  'lumen.experience.requestType.adult': 'Для взрослых',
+  'lumen.experience.requestType.software': 'Игры и программы',
+  'lumen.experience.sourceInvite': 'По приглашению',
+  'lumen.settings.relatedLabel': 'Связанные настройки:',
+  'lumen.adminSettings.musicAppsDetails':
+    'Aurral доступен только при настроенном сервисе Aurral, а Hearth — только на телефонах с Android. Если ни одно приложение не включено, кнопка «Воспроизвести» недоступна, но отрывки треков по-прежнему можно прослушать.',
+  'lumen.adminSettings.musicAppsShortHelp':
+    'Выберите, какие приложения будут доступны участникам по кнопке «Воспроизвести» в разделе музыки.',
+  'lumen.adminOverview.check.requestServices':
+    'Подключить сервисы запросов и клиенты загрузки',
+  'lumen.adminOverview.check.usersPermissions':
+    'Управлять пользователями и правами по умолчанию',
+  'lumen.adminOverview.check.memberExperience': 'Настроить профили участников',
+  'lumen.adminOverview.check.notifications': 'Настроить каналы уведомлений',
+  'lumen.adminGeneral.quotas.helpDetails':
+    'Лимит 0 разрешает неограниченное число запросов. Если лимит больше нуля, период квоты в 0 дней означает, что учитываются запросы за всё время.',
+  'lumen.adminGeneral.quotas.shortHelp':
+    'Квоты по умолчанию действуют для учётных записей без индивидуальных настроек квот.',
+  'lumen.adminDiscovery.credentialsHeading': 'Данные доступа для обзора',
+  'lumen.refusal.movie': 'Ваш профиль не позволяет запрашивать фильмы.',
+  'lumen.refusal.tv': 'Ваш профиль не позволяет запрашивать сериалы.',
+  'lumen.refusal.music': 'Ваш профиль не позволяет запрашивать музыку.',
+  'lumen.refusal.book':
+    'Ваш профиль не позволяет запрашивать книги и аудиокниги.',
+  'lumen.refusal.comic': 'Ваш профиль не позволяет запрашивать комиксы.',
+  'lumen.refusal.magazine': 'Ваш профиль не позволяет запрашивать журналы.',
+  'lumen.refusal.sports':
+    'Ваш профиль не позволяет запрашивать спортивный контент.',
+  'lumen.refusal.adult':
+    'Ваш профиль не позволяет запрашивать контент для взрослых.',
+  'lumen.refusal.software':
+    'Ваш профиль не позволяет запрашивать игры и программы.',
+  'lumen.refusal.recordingRating':
+    'Возрастной рейтинг записи превышает допустимый для вашей учётной записи или его не удалось проверить.',
+  'lumen.refusal.maturity':
+    'Возрастной рейтинг материала превышает ограничение для выбранного пользователя или у материала нет признанного в США рейтинга.',
+  'lumen.metadata.hardcoverTrending': 'Популярное по версии Hardcover',
+  'lumen.metadata.help.hardcoverToken':
+    'Необязательный токен API Hardcover для подборок «Популярное» в разделах «Книги» и «Аудиокниги». Действует на всём сервере. Оставьте поле пустым, чтобы использовать отфильтрованные результаты Open Library.',
+  'lumen.metadata.field.hardcoverToken': 'Токен API Hardcover',
+  'lumen.metadata.removeSavedHardcoverToken':
+    'Удалить сохранённый токен API Hardcover',
+  'lumen.metadata.saveHardcoverToken': 'Сохранить токен Hardcover',
+  'lumen.metadata.hardcoverTokenSaved': 'Токен API Hardcover сохранён.',
+  'lumen.metadata.hardcoverTokenSaveFailed':
+    'Не удалось сохранить токен API Hardcover.',
+  'lumen.admin.setting.downloadInbox': 'Входящие загрузки в меню участников',
+  'lumen.admin.setting.experiencePreview': 'Предпросмотр интерфейса участника',
+  'lumen.experience.defaultPermissionsLink': 'Права по умолчанию ›',
+  'lumen.experience.permissionRequiredMissing':
+    'Также нужно право «{permission}». У новых участников его нет.',
+  'lumen.experience.permissionRequiredPresent':
+    'Также нужно право «{permission}». У новых участников оно есть.',
+  'lumen.experience.permissionRequiredUnknown':
+    'Также нужно право «{permission}».',
+  'lumen.experience.preview.bannerDefaultPermissions':
+    'Предпросмотр от имени {name} (с правами участника по умолчанию)',
+  'lumen.experience.preview.bannerUserPermissions':
+    'Предпросмотр от имени {name} (с правами этого пользователя)',
+  'lumen.experience.preview.permissionsFallback':
+    'Не удалось загрузить права участника. Предпросмотр открыт без прав.',
+  'lumen.experience.preview.readOnly': 'Предпросмотр только для чтения',
+  'lumen.experience.profileVsPermissionNote':
+    'Профили определяют, что видят участники, а права — что они могут делать, например просматривать чужие запросы.',
+  'lumen.tv.pickOrEntire': 'Выберите сезоны или запросите весь сериал.',
+  'lumen.tv.requestSelectedSeasons': 'Запросить выбранные сезоны',
+  'lumen.tv.requestMissingSeason': 'Запросить 1 недостающий сезон',
+  'lumen.tv.pickSeasonsFirst': 'Сначала выберите сезоны',
+  'lumen.tv.requestSpecials': 'Запросить спецвыпуски',
+  'lumen.videoRating.criticsChip': 'Rotten Tomatoes',
+  'lumen.videoRating.audienceChip': 'Зрители RT',
+  'lumen.videoRating.moreCount': 'Ещё +{count}',
+  'lumen.mediaServerSavedItem.linkToUse':
+    'Подключите {server}, чтобы пользоваться списком «{list}»',
+  'lumen.tv.requestSeasonNamed': 'Запросить: {season}',
+  'lumen.tv.showEpisodesOf': 'Показать серии: {season}',
+  'lumen.tv.hideEpisodesOf': 'Скрыть серии: {season}',
+  'lumen.tv.episodesLoadFailure': 'Не удалось загрузить серии',
+  'lumen.tv.episodeNumber': 'Серия {number}',
+  'lumen.tv.minutes': '{count} мин',
+  'components.Layout.Sidebar.browsegames': 'Игры',
+  'i18n.password': 'Пароль',
+  'i18n.remove': 'Удалить',
+  'i18n.search': 'Поиск',
+  'i18n.username': 'Имя пользователя',
+  'lumen.adminSettings.invalidNameColor':
+    'Для каждого цвета имени укажите шестизначный шестнадцатеричный код.',
+  'lumen.adminSettings.nameAccentColor': 'Акцентный цвет',
+  'lumen.adminSettings.nameAccentText': 'Текст для выделения',
+  'lumen.adminSettings.nameAccentTextHelp':
+    'Часть отображаемого имени, которая будет выделена акцентным цветом.',
+  'lumen.adminSettings.nameColor': 'Цвет имени',
+  'lumen.adminSettings.nameColorHelp':
+    'Укажите шестизначный шестнадцатеричный код цвета или оставьте поле пустым, чтобы использовать цвет по умолчанию.',
+  'lumen.adminSettings.nameSize': 'Размер текста имени',
+  'lumen.adminSettings.nameStyleDefault': 'По умолчанию',
+  'lumen.adminSettings.nameStyleReset': 'Сбросить оформление имени',
+  'lumen.adminSettings.nameWeight': 'Начертание имени',
+  'lumen.adminSettings.nameWeightBold': 'Жирное',
+  'lumen.adminSettings.nameWeightRegular': 'Обычное',
+  'lumen.adminSettings.nameWeightSemibold': 'Полужирное',
+  'lumen.adminSettings.nativeBranding':
+    'Фирменное оформление основного интерфейса',
+  'lumen.adminSettings.nativeBrandingCustom':
+    'Использовать отдельные изображения',
+  'lumen.adminSettings.nativeBrandingDefault': 'Официальное оформление',
+  'lumen.adminSettings.nativeBrandingHelp':
+    'Примените фирменное оформление к боковой панели основного интерфейса, странице входа и вкладке браузера. При общем оформлении используются изображения, загруженные на этот сервер из Lumen.',
+  'lumen.adminSettings.nativeBrandingIcon': 'Значок основного интерфейса',
+  'lumen.adminSettings.nativeBrandingLogo': 'Логотип основного интерфейса',
+  'lumen.adminSettings.nativeBrandingMode':
+    'Источник оформления основного интерфейса',
+  'lumen.adminSettings.nativeBrandingResetImage': 'Сбросить изображение',
+  'lumen.adminSettings.nativeBrandingShared': 'Использовать оформление Lumen',
+  'lumen.adminSettings.uploadNativeIcon':
+    'Загрузить значок основного интерфейса',
+  'lumen.adminSettings.uploadNativeLogo':
+    'Загрузить логотип основного интерфейса',
+  'lumen.librarySources.address': 'URL сервера',
+  'lumen.librarySources.apiKey': 'Данные доступа к API',
+  'lumen.librarySources.category': 'Категория',
+  'lumen.librarySources.empty': 'По этому запросу ничего не найдено.',
+  'lumen.librarySources.libraryId': 'ID библиотеки',
+  'lumen.librarySources.manage': 'Управление источниками',
+  'lumen.librarySources.modern': 'Современная эмуляция',
+  'lumen.librarySources.name': 'Название библиотеки',
+  'lumen.librarySources.noSources': 'Нет доступных подключённых библиотек.',
+  'lumen.librarySources.path': 'Путь к папке',
+  'lumen.librarySources.provider': 'Поставщик',
+  'lumen.librarySources.remove': 'Удалить источник библиотеки',
+  'lumen.librarySources.retro': 'Ретроэмуляция',
+  'lumen.librarySources.savedCredential': 'Сохранённые данные доступа',
+  'lumen.librarySources.saveError':
+    'Не удалось сохранить источник библиотеки. Проверьте его настройки.',
+  'lumen.librarySources.search': 'Поиск по подключённой библиотеке',
+  'lumen.librarySources.source': 'Источник библиотеки',
+  'lumen.librarySources.title': 'Подключённые библиотеки',
+  'lumen.myBooks.allFormats': 'Все форматы',
+  'lumen.myBooks.catalogDetails': 'Подробности в SeerrNG',
+  'lumen.myBooks.connect': 'Подключить Audiobookshelf',
+  'lumen.myBooks.connectionError':
+    'Не удалось обновить подключение к Audiobookshelf.',
+  'lumen.myBooks.declined': 'Audiobookshelf отклонил попытку входа.',
+  'lumen.myBooks.disconnect': 'Отключить Audiobookshelf',
+  'lumen.myBooks.empty':
+    'На этой странице нет книг, соответствующих выбранным фильтрам.',
+  'lumen.myBooks.format': 'Формат',
+  'lumen.myBooks.library': 'Книжная библиотека',
+  'lumen.myBooks.noLibraries':
+    'Вашему аккаунту Audiobookshelf не доступна ни одна книжная библиотека.',
+  'lumen.myBooks.openTitle': 'Открыть «{title}» в Audiobookshelf',
+  'lumen.myBooks.search': 'Поиск по моим книгам',
+  'lumen.myBooks.signInHelp':
+    'Подключите свой аккаунт Audiobookshelf, чтобы просматривать доступные вам книги.',
+  'lumen.myBooks.title': 'Мои книги',
+  'lumen.myBooks.unconfigured':
+    'Попросите администратора настроить Audiobookshelf в разделе «Настройки».',
+  'lumen.myBooks.untitled': 'Книга без названия',
+  'lumen.nav.browseGames': 'Каталог игр',
+  'lumen.nav.browseMusic': 'Каталог музыки',
+  'lumen.nav.discoverCategories': 'Обзор категорий',
+  'lumen.search.audiobooks': 'Аудиокниги',
+  'lumen.search.books': 'Книги',
 } as const;

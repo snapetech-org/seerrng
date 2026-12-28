@@ -189,7 +189,8 @@ export const messages = {
     'जब मुद्दों को अन्य उपयोगकर्ताओं द्वारा फिर से खोला जाता है तो अधिसूचित हो जाओ।',
   'components.NotificationTypeSelector.adminissueresolvedDescription':
     'जब मुद्दों को अन्य उपयोगकर्ताओं द्वारा हल किया जाता है तो अधिसूचित हो जाओ।',
-  'components.NotificationTypeSelector.issuecomment': 'मुद्दे पर टिप्पणी',
+  'components.NotificationTypeSelector.issuecomment':
+    'मुद्दे पर टिप्पणी जोड़ी गई',
   'components.NotificationTypeSelector.issuecommentDescription':
     'जब मुद्दों को नई टिप्पणियां मिलती हैं तो अधिसूचनाएं भेजें।',
   'components.NotificationTypeSelector.issuecreated': 'मुद्दा रिपोर्ट किया गया',
@@ -198,46 +199,44 @@ export const messages = {
   'components.NotificationTypeSelector.issuereopened': 'मुद्दा फिर से खोला गया',
   'components.NotificationTypeSelector.issuereopenedDescription':
     'जब मुद्दों को फिर से खोला जाता है तो अधिसूचनाएं भेजें।',
-  'components.NotificationTypeSelector.issueresolved': 'मुद्दा हल किया गया',
+  'components.NotificationTypeSelector.issueresolved': 'मुद्दा हल हुआ',
   'components.NotificationTypeSelector.issueresolvedDescription':
     'जब मुद्दों को हल किया जाता है तो अधिसूचनाएं भेजें।',
   'components.NotificationTypeSelector.mediaAutoApproved':
-    'स्वचालित रूप से स्वीकृत अनुरोध',
+    'अनुरोध अपने आप मंज़ूर हुआ',
   'components.NotificationTypeSelector.mediaAutoApprovedDescription':
     'जब उपयोगकर्ता नए मीडिया अनुरोधों को प्रस्तुत करते हैं तो सूचनाएं भेजें जो स्वचालित रूप से अनुमोदित हैं।',
   'components.NotificationTypeSelector.mediaPendingUpdated':
-    'लंबित अनुरोध अपडेट किया गया',
+    'लंबित अनुरोध अपडेट हुआ',
   'components.NotificationTypeSelector.mediaPendingUpdatedDescription':
     'लंबित अनुरोध के स्वामी, चयन या प्राप्ति विकल्प बदलने पर अधिसूचना भेजें।',
-  'components.NotificationTypeSelector.mediaapproved': 'स्वीकृत अनुरोध',
+  'components.NotificationTypeSelector.mediaapproved': 'अनुरोध मंज़ूर हुआ',
   'components.NotificationTypeSelector.mediaapprovedDescription':
     'जब मीडिया अनुरोध को मैन्युअल रूप से अनुमोदित किया जाता है तो सूचनाएं भेजें।',
   'components.NotificationTypeSelector.mediaautorequested':
-    'अनुरोध अपने-आप सबमिट किया गया',
+    'मीडिया के लिए अपने आप अनुरोध भेजा गया',
   'components.NotificationTypeSelector.mediaautorequestedDescription':
     'जब आपकी देखने की सूची के आइटमों के लिए नए मीडिया अनुरोध अपने-आप सबमिट किए जाते हैं, तब आपको सूचित किया जाएगा।',
-  'components.NotificationTypeSelector.mediaavailable':
-    'अनुरोधित मीडिया उपलब्ध',
+  'components.NotificationTypeSelector.mediaavailable': 'मीडिया उपलब्ध है',
   'components.NotificationTypeSelector.mediaavailableDescription':
     'जब अनुरोधित मीडिया उपलब्ध हो जाए, तो सूचनाएँ भेजें।',
-  'components.NotificationTypeSelector.mediadeclined':
-    'अनुरोध अस्वीकार किया गया',
+  'components.NotificationTypeSelector.mediadeclined': 'अनुरोध नामंज़ूर हुआ',
   'components.NotificationTypeSelector.mediadeclinedDescription':
     'जब मीडिया अनुरोध अस्वीकार किए जाएँ, तो सूचनाएँ भेजें।',
-  'components.NotificationTypeSelector.mediafailed': 'अनुरोध प्रसंस्करण विफल',
+  'components.NotificationTypeSelector.mediafailed': 'अनुरोध विफल हुआ',
   'components.NotificationTypeSelector.mediafailedDescription':
     'जब मीडिया अनुरोध Radarr, Sonarr, Lidarr या Bookshelf में जोड़ने में विफल हों, तो सूचनाएँ भेजें।',
   'components.NotificationTypeSelector.mediarequested':
-    'अनुमोदन की प्रतीक्षा में अनुरोध',
+    'अनुरोध को मंज़ूरी का इंतज़ार है',
   'components.NotificationTypeSelector.mediarequestedDescription':
     'जब उपयोगकर्ता नए मीडिया अनुरोधों को जमा करते हैं, तो सूचनाएं भेजें जिन्हें अनुमोदन की आवश्यकता होती है।',
   'components.NotificationTypeSelector.notificationTypes': 'अधिसूचना प्रकार',
   'components.NotificationTypeSelector.softwareStatus':
-    'सॉफ़्टवेयर अनुरोधों के अपडेट',
+    'सॉफ्टवेयर अनुरोध की स्थिति बदली',
   'components.NotificationTypeSelector.softwareStatusDescription':
     'जब सॉफ़्टवेयर अनुरोध अनुमोदन की प्रतीक्षा में हों, स्वीकृत या अस्वीकृत हों, या विफल हो जाएँ, तो सूचनाएँ भेजें।',
   'components.NotificationTypeSelector.softwareavailable':
-    'अनुरोधित सॉफ़्टवेयर उपलब्ध',
+    'सॉफ्टवेयर उपलब्ध है',
   'components.NotificationTypeSelector.softwareavailableDescription':
     'जब अनुरोधित ROM और PC गेम डाउनलोड के लिए तैयार हों, तो सूचनाएँ भेजें।',
   'components.NotificationTypeSelector.userSoftwareStatusDescription':
@@ -325,9 +324,9 @@ export const messages = {
   'components.Persius.popularAudio': 'लोकप्रिय ऑडियोबुक',
   'components.Persius.popularMovies': 'लोकप्रिय फ़िल्में',
   'components.Persius.popularNow': 'अभी लोकप्रिय',
-  'components.Persius.popularSeries': 'लोकप्रिय सीरीज़',
+  'components.Persius.popularSeries': 'लोकप्रिय श्रृंखलाएँ',
   'components.Persius.retry': 'फिर से प्रयास करें',
-  'components.Persius.searchAll': 'फ़िल्में, सीरीज़, पुस्तकें, वाचक खोजें…',
+  'components.Persius.searchAll': 'फ़िल्में, श्रृंखलाएँ, पुस्तकें, वाचक…',
   'components.Persius.seeAll': 'सभी देखें',
   'components.Persius.series': 'श्रृंखला',
   'components.RequestEpisodeQueueControl.watchAheadLoading':
@@ -919,8 +918,7 @@ export const messages = {
     'लॉगिन पर प्रमाणपत्र सूचना दिखाएं',
   'components.Settings.SettingsNetwork.showProvidedCertificateNoticeTip':
     'लॉगिन और सेटअप पृष्ठों पर प्रदान किए गए प्रमाणपत्र की फिंगरप्रिंट सूचना दिखाएं।',
-  'components.Settings.SettingsNetwork.tlsDisabled':
-    'अक्षम (प्रत्यक्ष HTTP साइन-इन या रिवर्स प्रॉक्सी का उपयोग करें)',
+  'components.Settings.SettingsNetwork.tlsDisabled': 'बंद',
   'components.Settings.SettingsNetwork.tlsHosts':
     'स्वयं हस्ताक्षरित HTTPS होस्टनाम और आईपी पते',
   'components.Settings.SettingsNetwork.tlsHostsTip':
@@ -956,8 +954,7 @@ export const messages = {
   'components.Settings.SettingsSwipe.aiNone': 'ऑफ (कैटलॉग ऑर्डर)',
   'components.Settings.SettingsSwipe.aiNote':
     'वैकल्पिक: प्रत्येक डेक को ऑर्डर करने के लिए एक एआई प्रदाता को कनेक्ट करें और समझाएं कि एक शीर्षक क्यों उठाया गया था। डेक अभी भी केवल SeerrNG के कैटलॉग से आते हैं, और अगर एआई प्रदाता अनुपलब्ध है तो स्वाइप काम करता रहता है। शीर्षकों, स्वाद नोट्स, और स्वाइप इतिहास प्रदाता को भेजा जाता है जब यह होता है।',
-  'components.Settings.SettingsSwipe.aiOpenAi':
-    'OpenAI या संगत (Ollama, LM Studio)',
+  'components.Settings.SettingsSwipe.aiOpenAi': 'OpenAI के साथ संगत',
   'components.Settings.SettingsSwipe.aiProvider': 'एआई ऑर्डर',
   'components.Settings.SettingsSwipe.apiKey': 'एंथ्रोपिक API कुंजी',
   'components.Settings.SettingsSwipe.baseUrl': 'बेस URL',
@@ -1887,4 +1884,8911 @@ export const messages = {
   'components.Layout.Sidebar.browsecomics': 'कॉमिक्स',
   'i18n.edit': 'संपादित करें',
   'i18n.save': 'परिवर्तन सहेजें',
+  'lumen.account.administratorAccess': 'इस खाते के पास व्यवस्थापक अधिकार हैं।',
+  'lumen.account.backToSettings': 'खाता सेटिंग्स पर लौटें',
+  'lumen.account.backToYou': '‘आप’ पर लौटें',
+  'lumen.account.cardTitleOnHover': 'माउस पॉइंटर लाने या कीबोर्ड फ़ोकस आने पर',
+  'lumen.account.cardTitleSettingsLoading':
+    'कार्ड शीर्षक की सेटिंग्स लोड हो रही हैं…',
+  'lumen.account.cardTitleSettingsConfirmFailure':
+    'सेव की गई कार्ड शीर्षक सेटिंग्स की पुष्टि नहीं हो सकी।',
+  'lumen.account.cardTitleSettingsSaveFailure':
+    'कार्ड शीर्षक की सेटिंग्स सेव नहीं हो सकीं। फिर से कोशिश करें।',
+  'lumen.account.cardTitleSettingsSaved':
+    'कार्ड शीर्षक की सेटिंग्स सेव हो गईं।',
+  'lumen.account.clearShown': 'दिख रहे आइटम हटाएँ',
+  'lumen.account.filterStreamingServices': 'स्ट्रीमिंग सेवाएँ फ़िल्टर करें',
+  'lumen.account.linked.authorizationStartFailure':
+    'अनुमति लेने की प्रक्रिया शुरू नहीं हो सकी। सेवा प्रदाता का कॉन्फ़िगरेशन और SeerrNG ऐप का URL जाँचें।',
+  'lumen.account.linked.authorizePlex': 'Plex को अनुमति दें',
+  'lumen.account.linked.cancelAuthorization': 'अनुमति प्रक्रिया रद्द करें',
+  'lumen.account.linked.linkAccount': 'खाता जोड़ें',
+  'lumen.account.linked.linkFailure':
+    'खाता जोड़ा नहीं जा सका। अपने मीडिया सर्वर की लॉगिन जानकारी जाँचें और फिर से कोशिश करें।',
+  'lumen.account.linked.linkMediaServer': '{provider} जोड़ें',
+  'lumen.account.linked.linkProvider': '{provider} जोड़ें',
+  'lumen.account.linked.linkedNotice': 'खाता जोड़ दिया गया।',
+  'lumen.account.linked.linkedProviders': 'जुड़े हुए प्रदाता',
+  'lumen.account.linked.loading': 'जुड़े हुए खाते लोड हो रहे हैं…',
+  'lumen.account.linked.localPassword': 'लोकल पासवर्ड',
+  'lumen.account.linked.localSignInStatus': 'लोकल साइन-इन की स्थिति',
+  'lumen.account.linked.mediaServerPassword': 'मीडिया सर्वर का पासवर्ड',
+  'lumen.account.linked.mediaServerUsername': 'मीडिया सर्वर का उपयोगकर्ता नाम',
+  'lumen.account.linked.noProviders': 'कोई प्रदाता नहीं जुड़ा है।',
+  'lumen.account.linked.oidcFailure':
+    'पहचान प्रदाता से खाता नहीं जोड़ा जा सका। ‘जुड़े हुए खाते’ से फिर शुरू करें।',
+  'lumen.account.linked.plexFailure':
+    'Plex की अनुमति नहीं मिल सकी या खाता नहीं जोड़ा जा सका।',
+  'lumen.account.linked.quickConnect': 'Jellyfin Quick Connect',
+  'lumen.account.linked.quickConnectFailure':
+    'Quick Connect पूरा नहीं हो सका। नए कोड के लिए फिर से शुरू करें।',
+  'lumen.account.linked.quickConnectInstruction':
+    'खाता जोड़ने की मंज़ूरी देने के लिए, उस Jellyfin ऐप में {code} डालें जिसमें आप साइन इन हैं।',
+  'lumen.account.linked.signInMethods': 'साइन इन करने के तरीके',
+  'lumen.account.linked.startQuickConnect': 'Quick Connect शुरू करें',
+  'lumen.account.linked.unlinkAccount': 'खाता हटाएँ',
+  'lumen.account.linked.unlinkBlocked':
+    'SeerrNG ने खाते का लिंक हटाने से रोक दिया। देख लें कि आपके पास साइन इन करने का कोई और तरीका है।',
+  'lumen.account.linked.unlinkBody':
+    'इसके बाद आप इस खाते में {provider} के ज़रिए साइन इन नहीं कर पाएँगे।',
+  'lumen.account.linked.unlinkFailure':
+    'पुष्टि नहीं हो सकी कि खाते का लिंक हट गया है। दोबारा कोशिश करने से पहले जुड़े हुए खातों की सूची रीफ़्रेश करें।',
+  'lumen.account.linked.unlinkProvider': '{provider} का लिंक हटाएँ',
+  'lumen.account.linked.unlinkTitle': 'इस खाते का लिंक हटाएँ?',
+  'lumen.account.linked.unlinkedNotice': 'खाते का लिंक हटा दिया गया।',
+  'lumen.account.linked.waitingAuthorization': 'अनुमति का इंतज़ार है…',
+  'lumen.account.loadForbidden': 'आपको यह जानकारी देखने की अनुमति नहीं है।',
+  'lumen.account.loadMediaLanguagesFailure':
+    'मीडिया की भाषाएँ लोड नहीं हो सकीं',
+  'lumen.account.loadNetworkFailure':
+    'सर्वर से संपर्क नहीं हो सका। अपना कनेक्शन जाँचें और फिर कोशिश करें।',
+  'lumen.account.loadOffline':
+    'आप ऑफ़लाइन हैं। अपना कनेक्शन जाँचें और फिर कोशिश करें।',
+  'lumen.account.loadPasswordFailure': 'पासवर्ड की सेटिंग लोड नहीं हो सकी',
+  'lumen.account.loadProfileFailure': 'प्रोफ़ाइल की सेटिंग लोड नहीं हो सकी',
+  'lumen.account.loadRateLimited':
+    'बहुत ज़्यादा अनुरोध भेजे गए हैं। एक मिनट रुकें और फिर कोशिश करें।',
+  'lumen.account.loadServerFailure':
+    'सर्वर में कोई समस्या आई। थोड़ी देर बाद फिर कोशिश करें।',
+  'lumen.account.loadSessionExpired':
+    'आपका सत्र खत्म हो गया है। फिर से साइन इन करें।',
+  'lumen.account.loadTimeout':
+    'सर्वर ने जवाब देने में बहुत देर की। फिर कोशिश करें।',
+  'lumen.account.loadUnknownFailure': 'यह जानकारी लोड नहीं हो सकी।',
+  'lumen.account.loading': 'लोड हो रहा है…',
+  'lumen.account.loadingPasswordSettings': 'पासवर्ड की सेटिंग लोड हो रही है…',
+  'lumen.account.loadingProfileSettings': 'प्रोफ़ाइल की सेटिंग लोड हो रही है…',
+  'lumen.account.loadingStreamingProviders':
+    'स्ट्रीमिंग प्रदाता लोड हो रहे हैं…',
+  'lumen.account.managedByPlex': 'इसे Plex मैनेज करता है।',
+  'lumen.account.maxStreamingServices': 'ज़्यादा से ज़्यादा 500 सेवाएँ चुनें।',
+  'lumen.account.noAdditionalPermissions':
+    'इस खाते को कोई अतिरिक्त अनुमति नहीं दी गई है।',
+  'lumen.account.noLocalPassword': 'इस खाते का कोई लोकल पासवर्ड नहीं है।',
+  'lumen.account.noMatchingStreamingServices':
+    'कोई मेल खाती स्ट्रीमिंग सेवा नहीं मिली।',
+  'lumen.account.passwordChangeForbidden':
+    'अपना मौजूदा पासवर्ड और खाते की अनुमतियाँ जाँचें।',
+  'lumen.account.passwordChangeUnconfirmed':
+    'पासवर्ड बदलने की पुष्टि नहीं हो सकी। फिर से कोशिश करने से पहले अपनी लॉगिन जानकारी जाँचें।',
+  'lumen.account.plexWatchlistTip':
+    'Plex की वॉचलिस्ट में जोड़े गए शीर्षकों का अपने आप अनुरोध करें।',
+  'lumen.account.profileConfirmFailure':
+    'SeerrNG ने बदलाव सेव करने का अनुरोध स्वीकार कर लिया, लेकिन अपडेट की गई प्रोफ़ाइल लोड नहीं हो सकी।',
+  'lumen.account.profileSaveFailure':
+    'प्रोफ़ाइल सेव नहीं हो सकी। दर्ज की गई जानकारी जाँचें और फिर से कोशिश करें।',
+  'lumen.account.profileSaveForbidden':
+    'आपके पास ये सेटिंग बदलने की अनुमति नहीं है।',
+  'lumen.account.profileSaveMismatch':
+    'SeerrNG ने आपके दर्ज किए गए मानों से अलग मान सेव किए हैं। अपडेट की गई प्रोफ़ाइल जाँचें।',
+  'lumen.account.retry': 'फिर कोशिश करें',
+  'lumen.account.selectedCount': '{count} चुने गए',
+  'lumen.account.saveCardTitles': 'कार्ड के शीर्षक सेव करें',
+  'lumen.account.savePassword': 'पासवर्ड सेव करें',
+  'lumen.account.saveStreamingSubscriptions': 'स्ट्रीमिंग सदस्यताएँ सेव करें',
+  'lumen.account.saveThemeColors': 'थीम के रंग सेव करें',
+  'lumen.account.saving': 'सेव हो रहा है…',
+  'lumen.account.rootFoldersTitle': 'अनुरोधों के डिफ़ॉल्ट फ़ोल्डर',
+  'lumen.account.rootFoldersDescription':
+    'हर सेवा के लिए वह डिफ़ॉल्ट फ़ोल्डर चुनें जहाँ अनुरोध की गई सामग्री रखी जाएगी। फ़ोल्डर न चुनने पर उस सेवा का डिफ़ॉल्ट फ़ोल्डर इस्तेमाल होगा।',
+  'lumen.account.rootFoldersLoadFailure':
+    'अनुरोधों के फ़ोल्डर की सेटिंग लोड नहीं हो सकीं।',
+  'lumen.account.rootFoldersOptionsFailure':
+    'सेवाओं के फ़ोल्डर विकल्प लोड नहीं हो सके।',
+  'lumen.account.rootFoldersMismatch':
+    'सेव किए गए फ़ोल्डर चुने गए फ़ोल्डरों से मेल नहीं खाते। मौजूदा सेटिंग जाँचें।',
+  'lumen.account.rootFoldersSaveFailure':
+    'अनुरोधों के फ़ोल्डर की सेटिंग सेव नहीं हो सकीं।',
+  'lumen.account.rootFolder.movie': 'फ़िल्में',
+  'lumen.account.rootFolder.series': 'श्रृंखला',
+  'lumen.account.rootFolder.music': 'संगीत',
+  'lumen.account.rootFolder.books': 'पुस्तकें',
+  'lumen.account.rootFolder.audiobooks': 'ऑडियोबुक',
+  'lumen.account.rootFolder.comics': 'कॉमिक्स',
+  'lumen.account.rootFolderDefault': 'सेवा का डिफ़ॉल्ट फ़ोल्डर इस्तेमाल करें',
+  'lumen.account.rootFolderUnavailable':
+    'सेव किया गया फ़ोल्डर (फ़िलहाल विकल्पों में नहीं है)',
+  'lumen.account.rootFolderServiceFailure':
+    'इस सेवा के फ़ोल्डर लोड नहीं हो सके।',
+  'lumen.account.rootFolderNoServices':
+    'अनुरोधों के लिए कोई सेवा सेट अप नहीं है।',
+  'lumen.account.saveRootFolders': 'अनुरोधों के फ़ोल्डर सेव करें',
+  'lumen.account.selectShown': 'दिख रहे विकल्प चुनें',
+  'lumen.account.streamingSubscriptions': 'स्ट्रीमिंग सदस्यताएँ',
+  'lumen.account.streamingSubscriptionsConfirmFailure':
+    'सदस्यताएँ सेव होने की पुष्टि नहीं हो सकी। फिर से कोशिश करें।',
+  'lumen.account.streamingSubscriptionsSaveFailure':
+    'स्ट्रीमिंग सदस्यताएँ सेव नहीं हो सकीं। फिर से कोशिश करें।',
+  'lumen.account.streamingSubscriptionsSaved':
+    'स्ट्रीमिंग सदस्यताएँ सेव हो गईं।',
+  'lumen.account.streamingSubscriptionsTip':
+    '{region} में उपलब्ध उन सेवाओं को चुनें जिनकी सदस्यता आपके पास है। SeerrNG इन सेवाओं को उन नियमों में ध्यान में रखता है जो तय करते हैं कि किन शीर्षकों का अनुरोध किया जा सकता है।',
+  'lumen.account.themeColor.accent': 'उभारने वाला रंग',
+  'lumen.account.themeColor.border': 'किनारा',
+  'lumen.account.themeColor.menuDialogBackground':
+    'मेनू और डायलॉग की पृष्ठभूमि',
+  'lumen.account.themeColor.pageBackground': 'पेज की पृष्ठभूमि',
+  'lumen.account.themeColor.primaryText': 'मुख्य टेक्स्ट',
+  'lumen.account.themeColor.raisedSurface': 'उभरी हुई सतह',
+  'lumen.account.themeColor.scrolledSearchHeader':
+    'स्क्रॉल करने पर खोज का हेडर',
+  'lumen.account.themeColor.sidebarBackgroundEnd':
+    'साइडबार की पृष्ठभूमि का अंतिम रंग',
+  'lumen.account.themeColor.sidebarBackgroundStart':
+    'साइडबार की पृष्ठभूमि का शुरुआती रंग',
+  'lumen.account.themeColor.sidebarBorder': 'साइडबार का किनारा',
+  'lumen.account.themeColor.sidebarHoverBackground':
+    'साइडबार पर कर्सर रखने की पृष्ठभूमि',
+  'lumen.account.themeColor.surface': 'सतह',
+  'lumen.account.themeColorHelp':
+    '#2950e0 जैसा हेक्स रंग कोड डालें या डिफ़ॉल्ट रंग इस्तेमाल करने के लिए फ़ील्ड खाली छोड़ दें।',
+  'lumen.account.themeColorsSaveFailure': 'थीम के रंग सेव नहीं हो सके।',
+  'lumen.account.themeColorsSaved': 'थीम के रंग सेव हो गए।',
+  'lumen.account.themeEditAll': 'सभी ओवरराइड बदलें',
+  'lumen.account.themeEditColors': 'थीम के रंग बदलें',
+  'lumen.account.themeJsonHelp':
+    'खाते के ओवरराइड ऑब्जेक्ट में बदलाव करें। किसी सेटिंग का डिफ़ॉल्ट मान वापस लाने के लिए उसकी कुंजी हटाएँ।',
+  'lumen.account.themeOverrideConfirmFailure':
+    'सर्वर ने बदलाव सेव करने का अनुरोध स्वीकार किया, लेकिन Lumen नए रंगों की पुष्टि नहीं कर सका।',
+  'lumen.account.themeOverrideInvalidJson':
+    'ऐसा JSON ऑब्जेक्ट डालें जिसमें ओवरराइड के मान स्ट्रिंग या संख्या हों।',
+  'lumen.account.themeOverrideJson': 'थीम ओवरराइड का JSON',
+  'lumen.account.tvRequestSettings': 'टीवी अनुरोधों की सेटिंग',
+  'lumen.actions.exploreAssociations': 'संबंधित शीर्षक देखें',
+  'lumen.actions.searchProwlarr': 'Prowlarr में खोजें',
+  'lumen.admin.administrationCategories': 'प्रशासन की श्रेणियाँ',
+  'lumen.admin.allSettingsTools': 'सभी सेटिंग और टूल',
+  'lumen.admin.back': 'प्रशासन',
+  'lumen.admin.dest.4k': '4K अनुरोध',
+  'lumen.admin.dest.about': 'SeerrNG के बारे में',
+  'lumen.admin.dest.apiKey': 'ऐप की API कुंजी',
+  'lumen.admin.dest.audiobookshelf': 'Audiobookshelf की सेटिंग',
+  'lumen.admin.dest.backIssue': 'BackIssue की सेवाएँ',
+  'lumen.admin.dest.books': 'पुस्तकों और ऑडियोबुक की सेवाएँ',
+  'lumen.admin.dest.caches': 'सिस्टम कैश',
+  'lumen.admin.dest.categories': 'मीडिया की श्रेणियाँ',
+  'lumen.admin.dest.connectionHosts': 'कनेक्शन होस्ट',
+  'lumen.admin.dest.discovery': 'खोज और सुझाव के इंटीग्रेशन',
+  'lumen.admin.dest.downloadClients': 'डाउनलोड क्लाइंट की सेटिंग',
+  'lumen.admin.dest.downloadRefresh': 'डाउनलोड क्लाइंट रीफ़्रेश करने का अंतराल',
+  'lumen.admin.dest.general': 'सामान्य सेटिंग',
+  'lumen.admin.dest.jellystat': 'Jellystat की सेटिंग',
+  'lumen.admin.dest.jobs': 'शेड्यूल किए गए काम',
+  'lumen.admin.dest.kapowarr': 'Kapowarr सेवाएँ',
+  'lumen.admin.dest.kavita': 'Kavita की सेटिंग',
+  'lumen.admin.dest.lazyLibrarian': 'LazyLibrarian सेवाएँ',
+  'lumen.admin.dest.libraryMigration': 'लाइब्रेरी का स्थानांतरण',
+  'lumen.admin.dest.lidarr': 'Lidarr सेवाएँ',
+  'lumen.admin.dest.logs': 'सिस्टम लॉग',
+  'lumen.admin.dest.lumenSettings': 'सदस्य अनुभव',
+  'lumen.admin.dest.mediaLibraries': 'मीडिया सर्वर की लाइब्रेरी',
+  'lumen.admin.dest.metadata': 'मेटाडेटा प्रदाता',
+  'lumen.admin.dest.mylar': 'Mylar सेवाएँ',
+  'lumen.admin.dest.navidrome': 'Navidrome की सेटिंग',
+  'lumen.admin.dest.network': 'नेटवर्क सेटिंग',
+  'lumen.admin.dest.notifications': 'इंस्टेंस की सूचनाएँ',
+  'lumen.admin.dest.overrideRules': 'अनुरोधों की सेटिंग बदलने के नियम',
+  'lumen.admin.dest.prowlarr': 'Prowlarr की सेटिंग',
+  'lumen.admin.dest.quotas': 'अनुरोधों की डिफ़ॉल्ट सीमाएँ',
+  'lumen.admin.dest.requestDefaults': 'अनुरोधों की डिफ़ॉल्ट सेटिंग',
+  'lumen.admin.dest.defaultPermissions': 'उपयोगकर्ताओं की डिफ़ॉल्ट अनुमतियाँ',
+  'lumen.admin.dest.defaultCategories': 'उपयोगकर्ताओं की डिफ़ॉल्ट श्रेणियाँ',
+  'lumen.admin.dest.radarr': 'Radarr सेवाएँ',
+  'lumen.admin.dest.readerDelivery': 'रीडर पर पुस्तकें भेजना',
+  'lumen.admin.dest.readmeabook': 'ReadMeABook की सेटिंग',
+  'lumen.admin.dest.setupGuide': 'सेटअप गाइड',
+  'lumen.admin.dest.shareRecognition': 'साझा करना और तस्वीरों से पहचान',
+  'lumen.admin.dest.softwareAcquisition': 'सॉफ्टवेयर प्राप्ति',
+  'lumen.admin.dest.sonarr': 'Sonarr सेवाएँ',
+  'lumen.admin.dest.soulseek': 'Soulseek की सेटिंग',
+  'lumen.admin.dest.sportarr': 'Sportarr सेवाएँ',
+  'lumen.admin.dest.spotifyImport': 'Spotify प्लेलिस्ट इंपोर्ट',
+  'lumen.admin.dest.steamImport': 'Steam लाइब्रेरी इंपोर्ट',
+  'lumen.admin.dest.swipe': 'स्वाइप सेटिंग',
+  'lumen.admin.dest.tunerr': 'Tunerr की सेटिंग',
+  'lumen.admin.dest.users': 'उपयोगकर्ता',
+  'lumen.admin.dest.whisparr': 'Whisparr सेवाएँ',
+  'lumen.admin.group.booksAudiobooks': 'ऑडियोबुक और पुस्तकें',
+  'lumen.admin.group.music': 'संगीत',
+  'lumen.admin.group.systemServices': 'सिस्टम सेवाएँ',
+  'lumen.admin.group.tvMovies': 'टीवी और फ़िल्में',
+  'lumen.admin.noSettingsMatch':
+    'इस खोज से मेल खाने वाली कोई सेटिंग नहीं मिली।',
+  'lumen.admin.open': 'खोलें',
+  'lumen.admin.searchResults': 'खोज के नतीजे',
+  'lumen.admin.searchSettings': 'सेटिंग खोजें',
+  'lumen.admin.settingsTools': 'सेटिंग और टूल',
+  'lumen.admin.title': 'प्रशासन',
+  'lumen.adminAbout.backToAccount': 'प्रशासन',
+  'lumen.adminAbout.developmentBuild': 'इस सर्वर पर डेवलपमेंट बिल्ड चल रहा है।',
+  'lumen.adminAbout.discord': 'Discord',
+  'lumen.adminAbout.loadingServerInformation':
+    'सर्वर की जानकारी लोड हो रही है…',
+  'lumen.adminAbout.releaseHistory.failure':
+    'रिलीज़ का इतिहास लोड नहीं हो सका।',
+  'lumen.adminAbout.releaseHistory.hide': 'रिलीज़ छिपाएँ',
+  'lumen.adminAbout.releaseHistory.loading': 'रिलीज़ लोड हो रही हैं…',
+  'lumen.adminAbout.releaseHistory.loadingNotes':
+    'रिलीज़ नोट्स लोड हो रहे हैं…',
+  'lumen.adminAbout.releaseHistory.retry': 'फिर से कोशिश करें',
+  'lumen.adminAbout.releaseHistory.show': 'रिलीज़ दिखाएँ',
+  'lumen.adminAbout.releaseHistory.title': 'रिलीज़ का इतिहास',
+  'lumen.adminAbout.releaseNotes': 'रिलीज़ नोट्स',
+  'lumen.adminAbout.serverInformation': 'सर्वर की जानकारी',
+  'lumen.adminAbout.serverInformationTitle': 'सर्वर की जानकारी',
+  'lumen.adminAbout.supportAndReleases': 'सहायता और रिलीज़',
+  'lumen.adminAbout.unavailable': 'उपलब्ध नहीं',
+  'lumen.adminAbout.updateAvailable': 'अपडेट उपलब्ध है',
+  'lumen.adminAbout.versionCheckDisabled': 'वर्शन की जाँच बंद है',
+  'lumen.adminCaches.apiCaches': 'API कैश',
+  'lumen.adminCaches.apiDescription':
+    'SeerrNG बाहरी API एंडपॉइंट से मिले जवाब कैश में रखता है, ताकि काम तेज़ हो और बार-बार कॉल न करनी पड़े।',
+  'lumen.adminCaches.avatars': 'अवतार',
+  'lumen.adminCaches.cacheFlushed': '{name} साफ़ कर दिया गया।',
+  'lumen.adminCaches.confirmFlush': 'क्या कैश साफ़ करें?',
+  'lumen.adminCaches.diskLocation': 'डिस्क पर कैश की जगह',
+  'lumen.adminCaches.dnsFlushed': '{name} साफ़ कर दिया गया।',
+  'lumen.adminCaches.dnsDescription':
+    'SeerrNG DNS लुकअप के नतीजे कैश में रखता है, ताकि सेवाओं से कनेक्ट करते समय बार-बार अनुरोध न भेजने पड़ें।',
+  'lumen.adminCaches.dnsStatsDescription':
+    'इन आँकड़ों में DNS कैश की सभी एंट्रियाँ शामिल हैं।',
+  'lumen.adminCaches.dnsUnavailable': 'DNS कैश का डेटा उपलब्ध नहीं है।',
+  'lumen.adminCaches.flush': 'साफ़ करें',
+  'lumen.adminCaches.flushDnsEntry': 'DNS एंट्री हटाएँ',
+  'lumen.adminCaches.flushFailure': 'यह कैश साफ़ नहीं हो सका।',
+  'lumen.adminCaches.imageCaches': 'इमेज कैश',
+  'lumen.adminCaches.imageDescription':
+    'कैश की गई इमेज SeerrNG के ऐप स्टोरेज में रखी जाती हैं।',
+  'lumen.adminCaches.loading': 'सिस्टम कैश लोड हो रहे हैं…',
+  'lumen.adminCaches.metric.size': 'आकार',
+  'lumen.adminCaches.metric.cacheMaxEntries': 'प्रविष्टियों की अधिकतम संख्या',
+  'lumen.adminCaches.noApiCaches': 'कोई API कैश नहीं है।',
+  'lumen.adminCaches.noDnsEntries': 'DNS कैश में कोई प्रविष्टि नहीं है।',
+  'lumen.adminCaches.refresh': 'रीफ़्रेश करें',
+  'lumen.adminCaches.scheduledJobs': 'शेड्यूल किए गए काम',
+  'lumen.adminCaches.systemCaches': 'सिस्टम कैश',
+  'lumen.adminCaches.title': 'सिस्टम कैश',
+  'lumen.adminCaches.tmdbImages': 'TMDB की इमेज',
+  'lumen.adminCategories.adultEnabledNote':
+    'वयस्क सामग्री खोजने के लिए Whisparr v3 सेवा सेट अप होनी चाहिए और खाते को इसकी अनुमति होनी चाहिए। प्रतिबंधित खातों में यह सुविधा उपलब्ध नहीं है।',
+  'lumen.adminCategories.ageGateConfirmFailure':
+    'सर्वर ने उम्र की जाँच की सेव की गई सेटिंग की पुष्टि नहीं की।',
+  'lumen.adminCategories.ageGateSaveFailure':
+    'उम्र की जाँच की सेटिंग सेव नहीं हो सकीं।',
+  'lumen.adminCategories.ageGateSaved': 'उम्र की जाँच की सेटिंग सेव हो गईं।',
+  'lumen.adminCategories.backToAccount': 'प्रशासन',
+  'lumen.adminCategories.categoriesWhat': 'मीडिया श्रेणियाँ',
+  'lumen.adminCategories.confirmFailure':
+    'सर्वर ने सेव की गई श्रेणियों की पुष्टि नहीं की।',
+  'lumen.adminCategories.defaultCategoriesSaved':
+    'डिफ़ॉल्ट श्रेणियाँ सेव हो गईं।',
+  'lumen.adminCategories.defaultUserCategories':
+    'उपयोगकर्ताओं की डिफ़ॉल्ट श्रेणियाँ',
+  'lumen.adminCategories.defaultsDescription':
+    'ये विकल्प उन खातों पर लागू होते हैं जो डिफ़ॉल्ट सेटिंग इस्तेमाल करते हैं। पूरे इंस्टेंस पर लागू श्रेणी प्रतिबंध अब भी लागू रहेंगे।',
+  'lumen.adminCategories.loading': 'मीडिया श्रेणियाँ लोड हो रही हैं…',
+  'lumen.adminCategories.saveAgeGate': 'उम्र की जाँच की सेटिंग सेव करें',
+  'lumen.adminCategories.saveCategories': 'श्रेणियाँ सेव करें',
+  'lumen.adminCategories.saveDefaultCategories': 'डिफ़ॉल्ट श्रेणियाँ सेव करें',
+  'lumen.adminCategories.unavailable': 'श्रेणियों की सेटिंग उपलब्ध नहीं हैं।',
+  'lumen.adminConnectionHosts.add': 'होस्ट जोड़ें',
+  'lumen.adminConnectionHosts.backToAccount': 'प्रशासन',
+  'lumen.adminConnectionHosts.description':
+    'सेवाओं की सेटिंग में दोबारा इस्तेमाल करने के लिए होस्टनेम या IP पते सेव करें। सेव किया गया पता इस्तेमाल करने पर सिर्फ़ होस्टनेम या IP बदलता है, स्कीम या पोर्ट नहीं। इससे होस्ट की जाँच नहीं होती और न ही उससे कनेक्शन बनता है।',
+  'lumen.adminConnectionHosts.discard': 'बदलाव छोड़ें',
+  'lumen.adminConnectionHosts.duplicateName':
+    'सेव किए गए हर होस्ट का नाम अलग होना चाहिए।',
+  'lumen.adminConnectionHosts.empty': 'कनेक्शन के लिए कोई होस्ट सेव नहीं है।',
+  'lumen.adminConnectionHosts.hostname': 'होस्टनेम',
+  'lumen.adminConnectionHosts.invalidAddress':
+    'कोई मान्य सेव किया गया होस्टनेम या IP पता दर्ज करें।',
+  'lumen.adminConnectionHosts.invalidHost':
+    'होस्ट के लिए अधिकतम 64 वर्णों का नाम दें और बिना स्कीम या पोर्ट वाला होस्टनेम या IP पता दर्ज करें।',
+  'lumen.adminConnectionHosts.invalidPayload':
+    'सेव किए गए होस्ट मान्य नहीं हैं।',
+  'lumen.adminConnectionHosts.loadFailureTitle':
+    'कनेक्शन के लिए होस्ट लोड नहीं हो सके',
+  'lumen.adminConnectionHosts.loading': 'कनेक्शन के लिए होस्ट लोड हो रहे हैं…',
+  'lumen.adminConnectionHosts.maximumHosts':
+    'कनेक्शन के लिए अधिकतम 16 होस्ट सेव करें।',
+  'lumen.adminConnectionHosts.name': 'नाम',
+  'lumen.adminConnectionHosts.portIncluded':
+    'सेव किए गए होस्टनेम में पोर्ट नहीं होना चाहिए।',
+  'lumen.adminConnectionHosts.remove': 'होस्ट हटाएँ',
+  'lumen.adminConnectionHosts.removeHost': 'होस्ट {index} हटाएँ',
+  'lumen.adminConnectionHosts.requiredFields':
+    'हर होस्ट को सहेजने के लिए नाम और होस्टनाम ज़रूरी हैं।',
+  'lumen.adminConnectionHosts.retry': 'फिर कोशिश करें',
+  'lumen.adminConnectionHosts.save': 'बदलाव सहेजें',
+  'lumen.adminConnectionHosts.saveFailure': 'कनेक्शन होस्ट सहेजे नहीं जा सके।',
+  'lumen.adminConnectionHosts.confirmFailure':
+    'पुष्टि नहीं हो सकी कि कनेक्शन होस्ट सहेजे गए हैं।',
+  'lumen.adminConnectionHosts.saved': 'कनेक्शन होस्ट सहेज दिए गए हैं।',
+  'lumen.adminConnectionHosts.sectionTitle': 'सहेजे गए होस्ट',
+  'lumen.adminConnectionHosts.title': 'कनेक्शन होस्ट',
+  'lumen.adminConnectionHosts.what': 'कनेक्शन होस्ट',
+  'lumen.adminDiscovery.back': 'प्रशासन',
+  'lumen.adminDiscovery.clear': '{provider} के क्रेडेंशियल हटाएँ',
+  'lumen.adminDiscovery.configured': 'सेट अप है',
+  'lumen.adminDiscovery.credentials': 'खोज सेवाओं के क्रेडेंशियल',
+  'lumen.adminDiscovery.field.apiKey': 'API कुंजी',
+  'lumen.adminDiscovery.field.clientId': 'क्लाइंट ID',
+  'lumen.adminDiscovery.field.clientSecret': 'क्लाइंट सीक्रेट',
+  'lumen.adminDiscovery.forbidden':
+    'आपको इंटीग्रेशन के क्रेडेंशियल बदलने की अनुमति नहीं है।',
+  'lumen.adminDiscovery.help':
+    'नए क्रेडेंशियल डालें या किसी सेवा के सहेजे गए क्रेडेंशियल हटाने के लिए ‘हटाएँ’ चुनें। बदलाव लागू करने के लिए ‘सहेजें’ चुनें।',
+  'lumen.adminDiscovery.loading': 'खोज सेवाओं के क्रेडेंशियल लोड हो रहे हैं…',
+  'lumen.adminDiscovery.provider.anilist': 'AniList',
+  'lumen.adminDiscovery.provider.mdblist': 'MDBList',
+  'lumen.adminDiscovery.provider.simkl': 'Simkl',
+  'lumen.adminDiscovery.provider.trakt': 'Trakt',
+  'lumen.adminDiscovery.save': 'खोज सेवाओं के क्रेडेंशियल सहेजें',
+  'lumen.adminDiscovery.confirmFailure':
+    'पुष्टि नहीं हो सकी कि खोज सेवाओं के क्रेडेंशियल सहेजे गए हैं। फिर कोशिश करें।',
+  'lumen.adminDiscovery.saveFailure':
+    'खोज सेवाओं के क्रेडेंशियल सहेजे नहीं जा सके। फिर कोशिश करें।',
+  'lumen.adminDiscovery.saved': 'खोज सेवाओं के क्रेडेंशियल सहेज दिए गए हैं।',
+  'lumen.adminDiscovery.saving': 'सहेज रहे हैं…',
+  'lumen.adminDiscovery.title': 'खोज सेवाओं के इंटीग्रेशन',
+  'lumen.adminDiscovery.unconfigured': 'सेट अप नहीं है',
+  'lumen.adminDownloadClients.addDownload': 'डाउनलोड क्लाइंट जोड़ें',
+  'lumen.adminDownloadClients.addTorrent': 'टॉरेंट क्लाइंट जोड़ें',
+  'lumen.adminDownloadClients.addUsenet': 'Usenet क्लाइंट जोड़ें',
+  'lumen.adminDownloadClients.apiKey': 'API कुंजी',
+  'lumen.adminDownloadClients.apiToken': 'API टोकन',
+  'lumen.adminDownloadClients.clientType': 'क्लाइंट का प्रकार',
+  'lumen.adminDownloadClients.discardChanges': 'बदलाव रद्द करें',
+  'lumen.adminDownloadClients.hostname': 'होस्टनाम',
+  'lumen.adminDownloadClients.lastCheckFailed': 'पिछली जाँच विफल रही।',
+  'lumen.adminDownloadClients.lastCheckPassed': 'पिछली जाँच सफल रही।',
+  'lumen.adminDownloadClients.loadFailureTitle':
+    'डाउनलोड क्लाइंट की सेटिंग लोड नहीं हो सकीं',
+  'lumen.adminDownloadClients.loading':
+    'डाउनलोड क्लाइंट की सेटिंग लोड हो रही हैं…',
+  'lumen.adminDownloadClients.name': 'नाम',
+  'lumen.adminDownloadClients.newClient': 'नया डाउनलोड क्लाइंट',
+  'lumen.adminDownloadClients.noClients': 'कोई डाउनलोड क्लाइंट सेट अप नहीं है।',
+  'lumen.adminDownloadClients.pageTitle': 'डाउनलोड क्लाइंट की सेटिंग',
+  'lumen.adminDownloadClients.password': 'पासवर्ड',
+  'lumen.adminDownloadClients.port': 'पोर्ट',
+  'lumen.adminDownloadClients.profile.both': 'Usenet और टॉरेंट',
+  'lumen.adminDownloadClients.profile.torrent': 'टॉरेंट',
+  'lumen.adminDownloadClients.profile.usenet': 'Usenet',
+  'lumen.adminDownloadClients.readLiveProgress': 'लाइव प्रगति की जानकारी लें',
+  'lumen.adminDownloadClients.refreshInterval': 'रीफ़्रेश का अंतराल (सेकंड)',
+  'lumen.adminDownloadClients.removeClient': 'क्लाइंट हटाएँ',
+  'lumen.adminDownloadClients.removeSavedCredential':
+    'सहेजी गई लॉगिन जानकारी हटाएँ',
+  'lumen.adminDownloadClients.saveChanges': 'बदलाव सहेजें',
+  'lumen.adminDownloadClients.saveFailure':
+    'डाउनलोड क्लाइंट की सेटिंग अपडेट नहीं हो सकीं।',
+  'lumen.adminDownloadClients.confirmFailure':
+    'डाउनलोड क्लाइंट की सहेजी गई सेटिंग की पुष्टि नहीं हो सकी।',
+  'lumen.adminDownloadClients.savedCredential': 'सहेजी गई लॉगिन जानकारी',
+  'lumen.adminDownloadClients.sectionTitle': 'डाउनलोड की लाइव प्रगति',
+  'lumen.adminDownloadClients.settingsSaved':
+    'डाउनलोड क्लाइंट की सेटिंग सहेज दी गई हैं।',
+  'lumen.adminDownloadClients.setupProfile': 'डाउनलोड सेटअप प्रोफ़ाइल',
+  'lumen.adminDownloadClients.testClient': 'क्लाइंट जाँचें',
+  'lumen.adminDownloadClients.testConnected': '{client} से कनेक्शन बन गया।',
+  'lumen.adminDownloadClients.testConnectedVersion':
+    '{client} ({version}) से कनेक्शन बन गया।',
+  'lumen.adminDownloadClients.urlBase': 'बेस URL',
+  'lumen.adminDownloadClients.useHttps': 'HTTPS का इस्तेमाल करें',
+  'lumen.adminDownloadClients.username': 'उपयोगकर्ता नाम',
+  'lumen.adminGeneral.apiKey.confirmBody':
+    'मौजूदा कुंजी तुरंत काम करना बंद कर देगी। इसका इस्तेमाल करने वाले सभी इंटीग्रेशन अपडेट करें।',
+  'lumen.adminGeneral.apiKey.confirmFailure':
+    'नई API कुंजी की पुष्टि नहीं हो सकी।',
+  'lumen.adminGeneral.apiKey.confirmTitle': 'ऐप की नई API कुंजी बनाएँ?',
+  'lumen.adminGeneral.apiKey.copied': 'ऐप की API कुंजी कॉपी हो गई।',
+  'lumen.adminGeneral.apiKey.copy': 'कुंजी कॉपी करें',
+  'lumen.adminGeneral.apiKey.copyFallback':
+    'कुंजी खुद कॉपी करने के लिए उसे दिखाएँ।',
+  'lumen.adminGeneral.apiKey.hide': 'कुंजी छिपाएँ',
+  'lumen.adminGeneral.apiKey.keepCurrent': 'मौजूदा कुंजी रखें',
+  'lumen.adminGeneral.apiKey.label': 'API कुंजी',
+  'lumen.adminGeneral.apiKey.regenerate': 'नई कुंजी बनाएँ',
+  'lumen.adminGeneral.apiKey.regenerateFailure': 'नई API कुंजी नहीं बन सकी।',
+  'lumen.adminGeneral.apiKey.regenerated': 'ऐप की नई API कुंजी बना दी गई।',
+  'lumen.adminGeneral.apiKey.reveal': 'कुंजी दिखाएँ',
+  'lumen.adminGeneral.apiKey.title': 'ऐप की API कुंजी',
+  'lumen.adminGeneral.application': 'ऐप',
+  'lumen.adminGeneral.applicationSettings': 'ऐप की सेटिंग',
+  'lumen.adminGeneral.applicationUrlHelp':
+    'वह सार्वजनिक पता जिसका इस्तेमाल SeerrNG अपने भेजे गए लिंक में करता है।',
+  'lumen.adminGeneral.availabilityDistinguish': 'साझा उपलब्धता अलग से दिखाएँ',
+  'lumen.adminGeneral.availabilityHide': 'साझा उपलब्धता छिपाएँ',
+  'lumen.adminGeneral.availabilityShow': 'सभी को उपलब्धता दिखाएँ',
+  'lumen.adminGeneral.backToAccount': 'प्रशासन',
+  'lumen.adminGeneral.bundledLumen': 'साथ में शामिल Lumen',
+  'lumen.adminGeneral.companionUrl': 'Lumen Companion का URL',
+  'lumen.adminGeneral.confirmFailure':
+    'सहेजी गई ऐप सेटिंग की पुष्टि नहीं हो सकी।',
+  'lumen.adminGeneral.defaultInterface': 'डिफ़ॉल्ट इंटरफ़ेस',
+  'lumen.adminGeneral.downloadMappings.confirmFailure':
+    'सहेजी गई पाथ मैपिंग की पुष्टि नहीं हो सकी।',
+  'lumen.adminGeneral.downloadMappings.field': 'लाइब्रेरी पाथ मैपिंग',
+  'lumen.adminGeneral.downloadMappings.help':
+    'एक JSON ऐरे डालें। हर मैपिंग में serviceType, remoteRoot और localRoot होते हैं। serviceId वैकल्पिक है। रूट को ज़रूरी लाइब्रेरी फ़ोल्डर तक सीमित रखें। SeerrNG सिर्फ़ उन्हीं फ़ाइलों को उपलब्ध कराता है जिनका वास्तविक पाथ किसी मैप किए गए रूट के अंदर हो।',
+  'lumen.adminGeneral.downloadMappings.jsonError':
+    'ऐसा JSON ऐरे डालें जिसमें ज़्यादा से ज़्यादा 100 पाथ मैपिंग हों।',
+  'lumen.adminGeneral.downloadMappings.saveButton':
+    'लाइब्रेरी पाथ मैपिंग सहेजें',
+  'lumen.adminGeneral.downloadMappings.saveFailure':
+    'लाइब्रेरी पाथ मैपिंग सहेजी नहीं जा सकी।',
+  'lumen.adminGeneral.downloadMappings.saved':
+    'लाइब्रेरी पाथ मैपिंग सहेज दी गई।',
+  'lumen.adminGeneral.downloadMappings.title': 'प्रतियाँ डाउनलोड करें',
+  'lumen.adminGeneral.field.applicationTitle': 'ऐप का शीर्षक',
+  'lumen.adminGeneral.field.applicationUrl': 'ऐप का URL',
+  'lumen.adminGeneral.field.youtubeUrl': 'YouTube ट्रेलर का URL',
+  'lumen.adminGeneral.fullSeerr': 'पूरा SeerrNG',
+  'lumen.adminGeneral.help.cacheImages':
+    'समर्थित इमेज के लिए SeerrNG सर्वर को प्रॉक्सी के तौर पर इस्तेमाल करें और उन्हें वहीं कैश करें।',
+  'lumen.adminGeneral.help.enforceDefaultFrontend':
+    'ब्राउज़र में कोई दूसरा विकल्प याद रखा गया हो, तब भी इस इंस्टेंस का डिफ़ॉल्ट इस्तेमाल करें।',
+  'lumen.adminGeneral.help.jellyfinQuickConnectOnly':
+    'Jellyfin में साइन इन करने के लिए Quick Connect इस्तेमाल करें और Jellyfin के पासवर्ड और प्लगइन वाले साइन-इन विकल्प बंद करें।',
+  'lumen.adminGeneral.help.localLogin':
+    'उपयोगकर्ताओं को अपने SeerrNG ईमेल और पासवर्ड से साइन इन करने दें।',
+  'lumen.adminGeneral.help.lockLumenForNonAdmins':
+    'साइन इन न किए हुए आगंतुकों और गैर-प्रशासक उपयोगकर्ताओं को क्लासिक SeerrNG पेजों से साथ में शामिल Lumen पर भेजें और साइन-इन पेज पर SeerrNG के लिंक छिपाएँ।',
+  'lumen.adminGeneral.help.mediaServerLogin':
+    'उपयोगकर्ताओं को अपने लिंक किए गए मीडिया सर्वर खाते से साइन इन करने दें।',
+  'lumen.adminGeneral.help.newPlexLogin':
+    'योग्य मीडिया सर्वर उपयोगकर्ताओं को उनके खाते पहले इंपोर्ट किए बिना साइन इन करने दें।',
+  'lumen.adminGeneral.help.versionCheck':
+    'नए वर्शन के लिए GitHub पर अपने आप जाँच करें।',
+  'lumen.adminGeneral.keepSignIn':
+    'साइन इन करने का कम से कम एक तरीका चालू रखें।',
+  'lumen.adminGeneral.loadFailure': 'ऐप की सेटिंग लोड नहीं हो सकी।',
+  'lumen.adminGeneral.loading': 'ऐप की सेटिंग लोड हो रही है…',
+  'lumen.adminGeneral.mediaCategories': 'मीडिया श्रेणियाँ',
+  'lumen.adminGeneral.mediaServerPasswordNeeded':
+    'मीडिया सर्वर के ज़रिए साइन इन करने वाले उपयोगकर्ताओं को साइन इन करने के लिए SeerrNG पासवर्ड चाहिए।',
+  'lumen.adminGeneral.otherAvailability': 'अन्य उपयोगकर्ताओं के लिए उपलब्धता',
+  'lumen.adminGeneral.otherAvailabilityHelp':
+    'तय करें कि जिस प्रति के लिए दर्शक का कोई स्वीकृत या पूरा हुआ अनुरोध नहीं है, उसकी उपलब्धता कैसे दिखाई जाए।',
+  'lumen.adminGeneral.permissions.adminWarning':
+    'यह डिफ़ॉल्ट सेटिंग व्यवस्थापक की पूरी पहुँच देती है।',
+  'lumen.adminGeneral.permissions.confirmBody':
+    'इस इंस्टेंस की डिफ़ॉल्ट सेटिंग इस्तेमाल करने वाले नए खातों को ये अनुमतियाँ मिलेंगी।',
+  'lumen.adminGeneral.permissions.confirmFailure':
+    'सहेजी गई डिफ़ॉल्ट अनुमतियों की पुष्टि नहीं हो सकी।',
+  'lumen.adminGeneral.permissions.confirmTitle': 'डिफ़ॉल्ट अनुमतियाँ सहेजें?',
+  'lumen.adminGeneral.permissions.edit': 'डिफ़ॉल्ट अनुमतियाँ बदलें',
+  'lumen.adminGeneral.permissions.goBack': 'वापस जाएँ',
+  'lumen.adminGeneral.permissions.group': 'डिफ़ॉल्ट अनुमतियाँ',
+  'lumen.adminGeneral.permissions.help':
+    'SeerrNG इस इंस्टेंस की डिफ़ॉल्ट सेटिंग इस्तेमाल करने वाले नए खातों को ये अनुमतियाँ देता है।',
+  'lumen.adminGeneral.permissions.save': 'डिफ़ॉल्ट अनुमतियाँ सहेजें',
+  'lumen.adminGeneral.permissions.saveFailure':
+    'डिफ़ॉल्ट अनुमतियाँ सहेजी नहीं जा सकीं।',
+  'lumen.adminGeneral.permissions.saved': 'डिफ़ॉल्ट अनुमतियाँ सहेज दी गईं।',
+  'lumen.adminGeneral.permissions.title': 'डिफ़ॉल्ट उपयोगकर्ता अनुमतियाँ',
+  'lumen.adminGeneral.quotas.categoriesLink': 'डिफ़ॉल्ट उपयोगकर्ता श्रेणियाँ',
+  'lumen.adminGeneral.quotas.category.adult': 'वयस्क',
+  'lumen.adminGeneral.quotas.category.book': 'पुस्तकें',
+  'lumen.adminGeneral.quotas.category.comic': 'कॉमिक्स',
+  'lumen.adminGeneral.quotas.category.magazine': 'पत्रिकाएँ',
+  'lumen.adminGeneral.quotas.category.movie': 'फ़िल्में',
+  'lumen.adminGeneral.quotas.category.music': 'संगीत',
+  'lumen.adminGeneral.quotas.category.software': 'सॉफ्टवेयर',
+  'lumen.adminGeneral.quotas.category.tv': 'श्रृंखला',
+  'lumen.adminGeneral.quotas.categoryLabel': 'कोटे के लिए मीडिया का प्रकार',
+  'lumen.adminGeneral.quotas.confirmFailure':
+    'सहेजे गए डिफ़ॉल्ट कोटे की पुष्टि नहीं हो सकी।',
+  'lumen.adminGeneral.quotas.help':
+    'डिफ़ॉल्ट कोटा उन खातों पर लागू होता है जिनके लिए अलग से कोटा तय नहीं किया गया है। अनुरोध सीमा 0 होने पर कितने भी अनुरोध किए जा सकते हैं। अगर अनुरोध सीमा 0 से ज़्यादा है और कोटे की अवधि 0 दिन है, तो अब तक के सभी अनुरोध गिने जाते हैं।',
+  'lumen.adminGeneral.quotas.permissionsLink': 'डिफ़ॉल्ट उपयोगकर्ता अनुमतियाँ',
+  'lumen.adminGeneral.quotas.quotaDays': 'कोटे की अवधि (दिन)',
+  'lumen.adminGeneral.quotas.quotaLimit': 'अनुरोध सीमा',
+  'lumen.adminGeneral.quotas.save': 'डिफ़ॉल्ट कोटा सहेजें',
+  'lumen.adminGeneral.quotas.saveFailure': 'डिफ़ॉल्ट कोटा सहेजा नहीं जा सका।',
+  'lumen.adminGeneral.quotas.saved': 'अनुरोधों का डिफ़ॉल्ट कोटा सहेज दिया गया।',
+  'lumen.adminGeneral.quotas.title': 'अनुरोधों के डिफ़ॉल्ट कोटे',
+  'lumen.adminGeneral.requestDefaults.title': 'अनुरोधों की डिफ़ॉल्ट सेटिंग',
+  'lumen.adminGeneral.requestSettings.confirmFailure':
+    'अनुरोधों की सहेजी गई सेटिंग की पुष्टि नहीं हो सकी।',
+  'lumen.adminGeneral.requestSettings.enableSpecialEpisodes':
+    'विशेष एपिसोड के अनुरोधों की अनुमति दें',
+  'lumen.adminGeneral.requestSettings.enableSpecialEpisodesHelp':
+    'जब उपयोगकर्ता अनुरोध के लिए सीज़न चुनें, तो उन्हें विशेष एपिसोड भी दिखाएँ।',
+  'lumen.adminGeneral.requestSettings.loading':
+    'इस इंस्टेंस की अनुरोध सेटिंग लोड हो रही हैं…',
+  'lumen.adminGeneral.requestSettings.partialRequestsEnabled':
+    'श्रृंखला के अलग-अलग सीज़न के अनुरोधों की अनुमति दें',
+  'lumen.adminGeneral.requestSettings.partialRequestsEnabledHelp':
+    'उपयोगकर्ताओं को किसी श्रृंखला के अलग-अलग सीज़न का अनुरोध करने दें।',
+  'lumen.adminGeneral.requestSettings.saveButton':
+    'इंस्टेंस की अनुरोध सेटिंग सहेजें',
+  'lumen.adminGeneral.requestSettings.saveFailure':
+    'इंस्टेंस की अनुरोध सेटिंग्स सेव नहीं हो सकीं। फिर से कोशिश करें।',
+  'lumen.adminGeneral.requestSettings.saved':
+    'इंस्टेंस की अनुरोध सेटिंग्स सेव हो गईं।',
+  'lumen.adminGeneral.requestSettings.what': 'अनुरोध सेटिंग्स',
+  'lumen.adminGeneral.requestSettings.title': 'इंस्टेंस की अनुरोध सेटिंग्स',
+  'lumen.adminGeneral.requestSettings.trackEpisodeAvailability':
+    'हर एपिसोड की उपलब्धता ट्रैक करें',
+  'lumen.adminGeneral.requestSettings.trackEpisodeAvailabilityHelp':
+    'Sonarr, Plex, Jellyfin और Emby के स्कैन के दौरान एपिसोड फ़ाइलों का रिकॉर्ड रखें। Sonarr में ट्रैकिंग के लिए TheTVDB ज़रूरी है। हर टीवी लाइब्रेरी के एपिसोड की नंबरिंग उसके मेटाडेटा प्रदाता के अनुसार रखें।',
+  'lumen.adminGeneral.saveButton': 'ऐप सेटिंग्स सेव करें',
+  'lumen.adminGeneral.saveFailure': 'ऐप सेटिंग्स सेव नहीं हो सकीं।',
+  'lumen.adminGeneral.saved': 'ऐप सेटिंग्स सेव हो गईं।',
+  'lumen.adminGeneral.spotify.clientIdHelp':
+    'Spotify Developer Dashboard में एक ऐप बनाएँ और उसकी क्लाइंट आईडी कॉपी करें।',
+  'lumen.adminGeneral.spotify.clientSecretHelp':
+    'Spotify का क्लाइंट सीक्रेट SeerrNG में सेव होता है। सेव करने के बाद यह कभी पूरा नहीं दिखाया जाता।',
+  'lumen.adminGeneral.spotify.confirmFailure':
+    'सेव किए गए Spotify क्रेडेंशियल की पुष्टि नहीं हो सकी।',
+  'lumen.adminGeneral.spotify.removeSecret':
+    'सेव किया गया Spotify सीक्रेट हटाएँ',
+  'lumen.adminGeneral.spotify.saveButton': 'Spotify क्रेडेंशियल सेव करें',
+  'lumen.adminGeneral.spotify.saveFailure':
+    'Spotify क्रेडेंशियल सेव नहीं हो सके।',
+  'lumen.adminGeneral.spotify.saved': 'Spotify क्रेडेंशियल सेव हो गए।',
+  'lumen.adminGeneral.spotify.secretSaved':
+    'एक सीक्रेट पहले से सेव है। उसे बनाए रखने के लिए यह फ़ील्ड खाली छोड़ें।',
+  'lumen.adminGeneral.spotify.title': 'Spotify प्लेलिस्ट इंपोर्ट',
+  'lumen.adminGeneral.standaloneLumen': 'स्टैंडअलोन Lumen',
+  'lumen.adminGeneral.switch.cacheImages': 'इमेज कैश करें',
+  'lumen.adminGeneral.switch.enforceDefaultFrontend':
+    'डिफ़ॉल्ट इंटरफ़ेस अनिवार्य करें',
+  'lumen.adminGeneral.switch.jellyfinQuickConnectOnly':
+    'Jellyfin Quick Connect अनिवार्य करें',
+  'lumen.adminGeneral.switch.localLogin': 'लोकल साइन-इन',
+  'lumen.adminGeneral.switch.lockLumenForNonAdmins':
+    'गैर-प्रशासकों को Lumen तक सीमित रखें',
+  'lumen.adminGeneral.switch.mediaServerLogin': 'मीडिया सर्वर से साइन-इन',
+  'lumen.adminGeneral.switch.newPlexLogin':
+    'नए मीडिया सर्वर उपयोगकर्ताओं को अनुमति दें',
+  'lumen.adminGeneral.switch.versionCheck': 'वर्शन की जाँच',
+  'lumen.adminGeneral.title': 'सामान्य सेटिंग्स',
+  'lumen.adminGeneral.youtubeUrlHelp':
+    'सेल्फ़-होस्टेड YouTube प्लेयर के लिए वैकल्पिक URL प्रीफ़िक्स। SeerrNG इसके अंत में वीडियो आईडी जोड़ता है।',
+  'lumen.adminJobs.backToAccount': 'प्रशासन',
+  'lumen.adminJobs.cancelEditing': 'संपादन रद्द करें',
+  'lumen.adminJobs.cancellationUnavailable':
+    'रद्द करने का विकल्प उपलब्ध नहीं है',
+  'lumen.adminJobs.cronSchedule': 'Cron शेड्यूल',
+  'lumen.adminJobs.disableSchedule': 'शेड्यूल बंद करें',
+  'lumen.adminJobs.editSchedule': 'शेड्यूल बदलें',
+  'lumen.adminJobs.empty': 'कोई शेड्यूल किया गया काम नहीं है।',
+  'lumen.adminJobs.enableSchedule': 'शेड्यूल चालू करें',
+  'lumen.adminJobs.frequency.atSeconds': 'हर मिनट के 0वें और 45वें सेकंड पर',
+  'lumen.adminJobs.frequency.custom': 'कस्टम शेड्यूल',
+  'lumen.adminJobs.frequency.daily': 'हर दिन 01:00 बजे',
+  'lumen.adminJobs.frequency.days.few': 'महीने में हर {count} दिन',
+  'lumen.adminJobs.frequency.days.many': 'महीने में हर {count} दिन',
+  'lumen.adminJobs.frequency.days.one': 'महीने में हर {count} दिन',
+  'lumen.adminJobs.frequency.days.other': 'महीने में हर {count} दिन',
+  'lumen.adminJobs.frequency.days.two': 'महीने में हर {count} दिन',
+  'lumen.adminJobs.frequency.hours.few': 'हर {count} घंटे',
+  'lumen.adminJobs.frequency.hours.many': 'हर {count} घंटे',
+  'lumen.adminJobs.frequency.hours.one': 'हर {count} घंटे',
+  'lumen.adminJobs.frequency.hours.other': 'हर {count} घंटे',
+  'lumen.adminJobs.frequency.hours.two': 'हर {count} घंटे',
+  'lumen.adminJobs.frequency.label': 'आवृत्ति',
+  'lumen.adminJobs.frequency.minutes.few': 'हर {count} मिनट',
+  'lumen.adminJobs.frequency.minutes.many': 'हर {count} मिनट',
+  'lumen.adminJobs.frequency.minutes.one': 'हर {count} मिनट',
+  'lumen.adminJobs.frequency.minutes.other': 'हर {count} मिनट',
+  'lumen.adminJobs.frequency.minutes.two': 'हर {count} मिनट',
+  'lumen.adminJobs.frequency.seconds.few': 'हर {count} सेकंड',
+  'lumen.adminJobs.frequency.seconds.many': 'हर {count} सेकंड',
+  'lumen.adminJobs.frequency.seconds.one': 'हर {count} सेकंड',
+  'lumen.adminJobs.frequency.seconds.other': 'हर {count} सेकंड',
+  'lumen.adminJobs.frequency.seconds.two': 'हर {count} सेकंड',
+  'lumen.adminJobs.confirmFailure':
+    'सहेजे गए शेड्यूल की पुष्टि नहीं हो सकी। फिर से कोशिश करें।',
+  'lumen.adminJobs.goBack': 'वापस जाएँ',
+  'lumen.adminJobs.idle': 'निष्क्रिय',
+  'lumen.adminJobs.loading': 'शेड्यूल किए गए कार्य लोड हो रहे हैं…',
+  'lumen.adminJobs.nextRun': 'अगली बार चलेगा: {date}',
+  'lumen.adminJobs.refresh': 'रीफ़्रेश करें',
+  'lumen.adminJobs.running': 'चल रहा है',
+  'lumen.adminJobs.saveSchedule': 'शेड्यूल सहेजें',
+  'lumen.adminJobs.scheduledJobs': 'शेड्यूल किए गए कार्य',
+  'lumen.adminJobs.scheduleSaved': 'शेड्यूल सहेज लिया गया।',
+  'lumen.adminJobs.systemCaches': 'सिस्टम कैश',
+  'lumen.adminJobs.title': 'शेड्यूल किए गए कार्य',
+  'lumen.adminJobs.updateFailure': 'कार्य अपडेट नहीं हो सका।',
+  'lumen.adminLogs.backToAccount': 'प्रशासन',
+  'lumen.adminLogs.copyFailure': 'लॉग एंट्री कॉपी नहीं हो सकी।',
+  'lumen.adminLogs.level.debug': 'डीबग और उससे ऊपर के स्तर',
+  'lumen.adminLogs.level.error': 'सिर्फ़ त्रुटियाँ',
+  'lumen.adminLogs.level.info': 'जानकारी और उससे ऊपर के स्तर',
+  'lumen.adminLogs.level.warn': 'चेतावनियाँ और त्रुटियाँ',
+  'lumen.adminLogs.liveRefresh': 'लाइव रिफ़्रेश',
+  'lumen.adminLogs.loading': 'सिस्टम लॉग लोड हो रहे हैं…',
+  'lumen.adminLogs.logLocation':
+    'आप ये लॉग सीधे stdout में या लॉग फ़ाइल में भी देख सकते हैं:',
+  'lumen.adminLogs.nextPage': 'अगला पेज',
+  'lumen.adminLogs.noResults': 'इन फ़िल्टर से मेल खाने वाला कोई लॉग नहीं मिला।',
+  'lumen.adminLogs.showAll': 'सभी लॉग दिखाएँ',
+  'lumen.adminLogs.page': 'पेज {page}',
+  'lumen.adminLogs.pageSize': 'हर पेज पर लॉग की संख्या',
+  'lumen.adminLogs.previousPage': 'पिछला पेज',
+  'lumen.adminLogs.refresh': 'रिफ़्रेश करें',
+  'lumen.adminLogs.search': 'खोजें',
+  'lumen.adminLogs.systemLogs': 'सिस्टम लॉग',
+  'lumen.adminLogs.title': 'सिस्टम लॉग',
+  'lumen.adminMediaLibraries.administration': 'प्रशासन',
+  'lumen.adminMediaLibraries.audiobooks': 'ऑडियोबुक',
+  'lumen.adminMediaLibraries.automatic': 'अपने आप',
+  'lumen.adminMediaLibraries.cancelScan': 'स्कैन रद्द करें',
+  'lumen.adminMediaLibraries.configureServer':
+    'लाइब्रेरी प्रबंधित करने के लिए मीडिया सर्वर कॉन्फ़िगर करें।',
+  'lumen.adminMediaLibraries.disableAll': 'सभी बंद करें',
+  'lumen.adminMediaLibraries.enableAll': 'सभी चालू करें',
+  'lumen.adminMediaLibraries.enableLibrary': '{name} चालू करें',
+  'lumen.adminMediaLibraries.enabled': 'चालू',
+  'lumen.adminMediaLibraries.episodeOrder': 'एपिसोड का क्रम',
+  'lumen.adminMediaLibraries.episodeOrderFor': '{name} के लिए एपिसोड का क्रम',
+  'lumen.adminMediaLibraries.fullScan': 'पूरी लाइब्रेरी का स्कैन',
+  'lumen.adminMediaLibraries.libraries': 'मीडिया सर्वर की लाइब्रेरी',
+  'lumen.adminMediaLibraries.libraryType': 'लाइब्रेरी का प्रकार',
+  'lumen.adminMediaLibraries.libraryTypeFor':
+    '{name} के लिए लाइब्रेरी का प्रकार',
+  'lumen.adminMediaLibraries.loadLibrariesFailure':
+    'मीडिया सर्वर की लाइब्रेरी लोड नहीं हो सकीं',
+  'lumen.adminMediaLibraries.loadSettingsFailure':
+    'मीडिया सर्वर की सेटिंग लोड नहीं हो सकीं',
+  'lumen.adminMediaLibraries.loadingLibraries': 'लाइब्रेरी लोड हो रही हैं…',
+  'lumen.adminMediaLibraries.loadingServer': 'मीडिया सर्वर लोड हो रहा है…',
+  'lumen.adminMediaLibraries.noLibraries':
+    'कोई लाइब्रेरी नहीं मिली। सर्वर कॉन्फ़िगर करने के बाद लाइब्रेरी की सूची रिफ़्रेश करें।',
+  'lumen.adminMediaLibraries.noScan': 'अभी कोई स्कैन नहीं चल रहा है।',
+  'lumen.adminMediaLibraries.pageTitle': 'मीडिया सर्वर की लाइब्रेरी',
+  'lumen.adminMediaLibraries.providerLibraries': '{provider} की लाइब्रेरी',
+  'lumen.adminMediaLibraries.refreshLibraries': 'लाइब्रेरी रिफ़्रेश करें',
+  'lumen.adminMediaLibraries.scanCancelRequested':
+    'स्कैन रद्द करने का अनुरोध भेज दिया गया है।',
+  'lumen.adminMediaLibraries.scanStartRequested':
+    'स्कैन शुरू करने का अनुरोध भेज दिया गया है।',
+  'lumen.adminMediaLibraries.scanStatus': 'स्कैन की स्थिति',
+  'lumen.adminMediaLibraries.scanStatusFailure':
+    'स्कैन की स्थिति लोड नहीं हो सकी',
+  'lumen.adminMediaLibraries.scanning':
+    'स्कैन हो रहा है{library} · {total} में से {progress}',
+  'lumen.adminMediaLibraries.settings': 'मीडिया सर्वर की सेटिंग्स',
+  'lumen.adminMediaLibraries.settingsUpdated':
+    'लाइब्रेरी की सेटिंग्स अपडेट हो गईं।',
+  'lumen.adminMediaLibraries.confirmFailure':
+    'मीडिया लाइब्रेरी की सेव की गई सेटिंग्स की पुष्टि नहीं हो सकी। मौजूदा स्थिति बनाए रखें और फिर कोशिश करें।',
+  'lumen.adminMediaLibraries.startScan': 'पूरा स्कैन शुरू करें',
+  'lumen.adminMediaLibraries.tautulliLoadFailure':
+    'Tautulli की सेटिंग्स लोड नहीं हो सकीं',
+  'lumen.adminMediaLibraries.tautulliSettings': 'Tautulli की सेटिंग्स',
+  'lumen.adminMediaLibraries.type.book': 'पुस्तकें',
+  'lumen.adminMediaLibraries.type.movie': 'फ़िल्में',
+  'lumen.adminMediaLibraries.type.music': 'संगीत',
+  'lumen.adminMediaLibraries.type.show': 'श्रृंखला',
+  'lumen.adminMediaLibraries.typeUpdated': 'लाइब्रेरी का प्रकार अपडेट हो गया।',
+  'lumen.adminNetwork.ackRequired':
+    'HTTP पर साइन-इन चालू करने से पहले पुष्टि करें कि आप समझते हैं कि HTTP लॉगिन सत्रों को बीच में पकड़ा जा सकता है।',
+  'lumen.adminNetwork.clearProxyPassword':
+    'सेव किया गया प्रॉक्सी पासवर्ड हटाएँ',
+  'lumen.adminNetwork.confirmFailure':
+    'सेव की गई नेटवर्क सेटिंग्स की पुष्टि नहीं हो सकी।',
+  'lumen.adminNetwork.currentIpRequired':
+    'यह पाबंदी चालू करने या बदलने से पहले अपने क्लाइंट का मौजूदा IP अनुमति वाले नेटवर्क में शामिल करें।',
+  'lumen.adminNetwork.differentHttpsPort':
+    'HTTPS पोर्ट, HTTP पोर्ट से अलग होना चाहिए।',
+  'lumen.adminNetwork.loadFailure': 'नेटवर्क सेटिंग्स लोड नहीं हो सकीं',
+  'lumen.adminNetwork.loadTransportFailure':
+    'ट्रांसपोर्ट की स्थिति लोड नहीं हो सकी',
+  'lumen.adminNetwork.loading': 'नेटवर्क सेटिंग्स लोड हो रही हैं…',
+  'lumen.adminNetwork.outboundProxy': 'आउटबाउंड प्रॉक्सी',
+  'lumen.adminNetwork.passwordHelp':
+    'सेव किया गया पासवर्ड बनाए रखने के लिए खाली छोड़ें।',
+  'lumen.adminNetwork.proxyRequired':
+    'प्रॉक्सी चालू करने से पहले उसका होस्टनाम और पोर्ट दर्ज करें।',
+  'lumen.adminNetwork.retry': 'फिर कोशिश करें',
+  'lumen.adminNetwork.save': 'नेटवर्क सेटिंग्स सेव करें',
+  'lumen.adminNetwork.saved':
+    'नेटवर्क सेटिंग्स सेव हो गईं। सर्वर के शुरू होने पर असर डालने वाले बदलाव लागू करने के लिए SeerrNG को फिर से शुरू करें।',
+  'lumen.adminNetwork.tlsUnavailable':
+    'रनटाइम सेटिंग्स लोड होने तक ट्रांसपोर्ट के नियंत्रण उपलब्ध नहीं हैं।',
+  'lumen.adminNetwork.whatNetwork': 'नेटवर्क सेटिंग्स',
+  'lumen.adminNetwork.whatTransport': 'ट्रांसपोर्ट की स्थिति',
+  'lumen.adminNotifications.allChannels': 'सभी चैनल',
+  'lumen.adminNotifications.authentication': 'प्रमाणीकरण',
+  'lumen.adminNotifications.backToAccount': 'प्रशासन',
+  'lumen.adminNotifications.channelCredentialsRequired':
+    'सूचनाएँ चालू करने या उनकी जाँच करने से पहले चैनल के क्रेडेंशियल और सूचनाएँ भेजने का पता तय करें।',
+  'lumen.adminNotifications.channels': 'सूचना चैनल',
+  'lumen.adminNotifications.clearField': '{field} हटाएँ',
+  'lumen.adminNotifications.credentialSaved':
+    'क्रेडेंशियल सेव हो गया। नया क्रेडेंशियल दर्ज करें या सेव किया गया क्रेडेंशियल हटाएँ।',
+  'lumen.adminNotifications.headerName': 'हेडर {number} का नाम',
+  'lumen.adminNotifications.headerValue': 'हेडर {number} का मान',
+  'lumen.adminNotifications.loadChannelFailure':
+    '{channel} की सेटिंग्स लोड नहीं हो सकीं।',
+  'lumen.adminNotifications.loadPushoverSoundsFailure':
+    'Pushover की ध्वनियाँ लोड नहीं हो सकीं।',
+  'lumen.adminNotifications.none': 'कोई नहीं',
+  'lumen.adminNotifications.notificationEvents': 'सूचना भेजने वाली घटनाएँ',
+  'lumen.adminNotifications.notificationLocale': 'सूचनाओं की भाषा',
+  'lumen.adminNotifications.retry': 'फिर कोशिश करें',
+  'lumen.adminNotifications.saveChannel': '{channel} सहेजें',
+  'lumen.adminNotifications.savedValue': 'सहेजा गया मान',
+  'lumen.adminNotifications.confirmFailure':
+    'सहेजी गई सूचना सेटिंग की पुष्टि नहीं हो सकी। फिर कोशिश करें।',
+  'lumen.adminNotifications.sendTest': '{channel} की टेस्ट सूचना भेजें',
+  'lumen.adminNotifications.testDeliveryWebPush':
+    'टेस्ट सूचना पाने के लिए आपके खाते में किसी ब्राउज़र पर Web Push की सदस्यता होनी चाहिए।',
+  'lumen.adminNotifications.title': 'इंस्टेंस की सूचनाएँ',
+  'lumen.adminNotifications.unknownChannel': 'अज्ञात सूचना चैनल।',
+  'lumen.adminNotifications.validJson': 'मान्य JSON पेलोड दर्ज करें।',
+  'lumen.adminProwlarr.assignedCount': '{category} · {count} असाइन किए गए',
+  'lumen.adminProwlarr.availableCategories': 'Prowlarr की उपलब्ध श्रेणियाँ',
+  'lumen.adminProwlarr.backToYou': 'प्रशासन',
+  'lumen.adminProwlarr.categoryIdsLabel': '{category} की श्रेणी आईडी',
+  'lumen.adminProwlarr.connectionHeading': 'कनेक्शन',
+  'lumen.adminProwlarr.connectionTested': 'Prowlarr कनेक्शन की जाँच हो गई।',
+  'lumen.adminProwlarr.coverageSummary':
+    '{total} में से {enabled} इंडेक्सर में खोज सकते हैं।',
+  'lumen.adminProwlarr.disabled': 'बंद',
+  'lumen.adminProwlarr.indexer': 'इंडेक्सर {id}',
+  'lumen.adminProwlarr.indexerCount': '{count} इंडेक्सर',
+  'lumen.adminProwlarr.invalidSettings':
+    'पोर्ट, खोज की सीमाएँ, श्रेणी आईडी और इंडेक्सर असाइनमेंट जाँचें।',
+  'lumen.adminProwlarr.loadingIndexers': 'इंडेक्सर लोड हो रहे हैं…',
+  'lumen.adminProwlarr.loadingSettings': 'Prowlarr की सेटिंग लोड हो रही हैं…',
+  'lumen.adminProwlarr.savedApiKeyPlaceholder': 'सहेजी गई कुंजी',
+  'lumen.adminProwlarr.searchEnabled': 'खोज चालू है',
+  'lumen.adminProwlarr.searchLimitLabel': '{indexer} की खोज सीमा',
+  'lumen.adminProwlarr.searchUnavailable': 'खोज उपलब्ध नहीं है',
+  'lumen.adminProwlarr.version': 'वर्शन {version}।',
+  'lumen.adminReaderDelivery.connected':
+    '{provider} से कनेक्शन हो गया। पहले से मौजूद शेल्फ़ मिले: {count}।',
+  'lumen.adminReaderDelivery.discardChanges': 'बदलाव छोड़ें',
+  'lumen.adminReaderDelivery.field.password': '{provider} का पासवर्ड',
+  'lumen.adminReaderDelivery.bookorbitApiKey': 'BookOrbit की API कुंजी',
+  'lumen.adminReaderDelivery.clearBookorbitApiKey':
+    'BookOrbit की API कुंजी हटाएँ',
+  'lumen.adminReaderDelivery.field.url': '{provider} का URL',
+  'lumen.adminReaderDelivery.field.username': '{provider} का उपयोगकर्ता नाम',
+  'lumen.adminReaderDelivery.items': 'आइटम',
+  'lumen.adminReaderDelivery.keepShelf': 'रखें',
+  'lumen.adminReaderDelivery.koboCollection': 'Kobo संग्रह',
+  'lumen.adminReaderDelivery.koboShelf': 'Kobo शेल्फ़',
+  'lumen.adminReaderDelivery.koboStatus.disabled': 'बंद',
+  'lumen.adminReaderDelivery.koboStatus.error': 'ध्यान देने की ज़रूरत',
+  'lumen.adminReaderDelivery.koboStatus.pending': 'अपडेट हो रहा है',
+  'lumen.adminReaderDelivery.koboStatus.ready': 'तैयार',
+  'lumen.adminReaderDelivery.komgaReader': 'Komga कॉमिक रीडर',
+  'lumen.adminReaderDelivery.loadSettingsFailure':
+    'रीडर की सेटिंग लोड नहीं हो सकीं',
+  'lumen.adminReaderDelivery.loadShelvesFailure':
+    'प्रबंधित रीडर शेल्फ़ लोड नहीं हो सकीं',
+  'lumen.adminReaderDelivery.loadingSettings': 'रीडर की सेटिंग लोड हो रही हैं…',
+  'lumen.adminReaderDelivery.loadingShelves': 'शेल्फ़ लोड हो रही हैं…',
+  'lumen.adminReaderDelivery.managedShelves': 'प्रबंधित रीडर शेल्फ़',
+  'lumen.adminReaderDelivery.noShelves': 'कोई प्रबंधित रीडर शेल्फ़ नहीं है।',
+  'lumen.adminReaderDelivery.opdsCatalog': '{provider} का OPDS कैटलॉग',
+  'lumen.adminReaderDelivery.pageTitle': 'रीडर में सामग्री भेजना',
+  'lumen.adminReaderDelivery.preferences': 'सामग्री भेजने की प्राथमिकताएँ',
+  'lumen.adminReaderDelivery.preferredApp': 'पसंदीदा रीडर ऐप',
+  'lumen.adminReaderDelivery.previewMatches': 'मिलान का पूर्वावलोकन',
+  'lumen.adminReaderDelivery.private': 'निजी',
+  'lumen.adminReaderDelivery.removeSavedCredentials':
+    '{provider} की सहेजी गई लॉगिन जानकारी हटाएँ',
+  'lumen.adminReaderDelivery.removeShelf': 'शेल्फ़ हटाएँ',
+  'lumen.adminReaderDelivery.removeShelfConfirmFailure':
+    'पुष्टि नहीं हो सकी कि प्रबंधित शेल्फ़ हटा दी गई है। इस डायलॉग को खुला रखें और फिर से कोशिश करें।',
+  'lumen.adminReaderDelivery.removeShelfBody':
+    'इससे रीडर शेल्फ़ हट जाएगी। लाइब्रेरी की फ़ाइलें नहीं हटेंगी।',
+  'lumen.adminReaderDelivery.removeShelfTitle': '{name} हटाएँ?',
+  'lumen.adminReaderDelivery.removeShelfWithKobo':
+    'इससे रीडर शेल्फ़ और उसका Kobo संग्रह हट जाएँगे। लाइब्रेरी की फ़ाइलें नहीं हटेंगी।',
+  'lumen.adminReaderDelivery.saveFailure': 'रीडर की सेटिंग सहेजी नहीं जा सकीं।',
+  'lumen.adminReaderDelivery.saveSettings': 'रीडर की सेटिंग सहेजें',
+  'lumen.adminReaderDelivery.savedCredential': 'सहेजी गई लॉगिन जानकारी',
+  'lumen.adminReaderDelivery.settingsSaved': 'रीडर की सेटिंग सहेज दी गई हैं।',
+  'lumen.adminReaderDelivery.shared': 'साझा',
+  'lumen.adminReaderDelivery.status.error': 'ध्यान देने की ज़रूरत',
+  'lumen.adminReaderDelivery.status.pending': 'अपडेट हो रहा है',
+  'lumen.adminReaderDelivery.status.ready': 'तैयार',
+  'lumen.adminReaderDelivery.testGroupingAccess':
+    '{provider} में समूह बनाने की अनुमति जाँचें',
+  'lumen.adminReaders.actionFailed': '{service} की कार्रवाई पूरी नहीं हो सकी।',
+  'lumen.adminReaders.apiKey': 'API कुंजी',
+  'lumen.adminReaders.audiobookLibrary': 'ऑडियोबुक लाइब्रेरी',
+  'lumen.adminReaders.basePath': 'बेस पाथ',
+  'lumen.adminReaders.chooseLibrary': 'लाइब्रेरी चुनें',
+  'lumen.adminReaders.confirmDisconnect': '{service} का कनेक्शन हटाएँ?',
+  'lumen.adminReaders.confirmDisconnectAudiobookshelf':
+    '{service} का कनेक्शन हटाएँ? इससे इस लाइब्रेरी से मिली उपलब्धता की जानकारी और प्लेबैक लिंक हट जाएँगे।',
+  'lumen.adminReaders.confirmDisconnectButton': 'कनेक्शन हटाने की पुष्टि करें',
+  'lumen.adminReaders.connection': '{service} का कनेक्शन',
+  'lumen.adminReaders.connectionVerified':
+    '{service} के कनेक्शन की पुष्टि हो गई।',
+  'lumen.adminReaders.disconnect': 'कनेक्शन हटाएँ',
+  'lumen.adminReaders.disconnected': '{service} का कनेक्शन हटा दिया गया।',
+  'lumen.adminReaders.enableLibraryScan': 'लाइब्रेरी स्कैन चालू करें',
+  'lumen.adminReaders.externalUrl': 'बाहरी URL',
+  'lumen.adminReaders.hostname': 'होस्टनेम',
+  'lumen.adminReaders.keepConnection': 'कनेक्शन बनाए रखें',
+  'lumen.adminReaders.loadFailed': '{service} का कनेक्शन लोड नहीं हो सका।',
+  'lumen.adminReaders.loadFailureTitle':
+    '{service} की सेटिंग्स लोड नहीं हो सकीं',
+  'lumen.adminReaders.loading': '{service} की सेटिंग्स लोड हो रही हैं…',
+  'lumen.adminReaders.noCompatibleLibraries': 'कोई संगत लाइब्रेरी नहीं मिली।',
+  'lumen.adminReaders.port': 'पोर्ट',
+  'lumen.adminReaders.saveChanges': 'बदलाव सेव करें',
+  'lumen.adminReaders.savedKey': 'सेव की गई कुंजी',
+  'lumen.adminReaders.selectLibraryToScan':
+    'स्कैन करने के लिए ऑडियोबुक लाइब्रेरी चुनें।',
+  'lumen.adminReaders.serviceName': 'सेवा का नाम',
+  'lumen.adminReaders.settingsSaved': '{service} की सेटिंग्स सेव हो गईं।',
+  'lumen.adminReaders.testConnection': 'कनेक्शन जाँचें',
+  'lumen.adminReaders.testToLoadLibraries':
+    'ऑडियोबुक लाइब्रेरी लोड करने के लिए कनेक्शन जाँचें।',
+  'lumen.adminReaders.title': '{service} की सेटिंग्स',
+  'lumen.adminReaders.useHttps': 'HTTPS का इस्तेमाल करें',
+  'lumen.adminRecognition.apiKey': 'API कुंजी',
+  'lumen.adminRecognition.baseUrl': 'बेस URL',
+  'lumen.adminRecognition.discardChanges': 'बदलाव छोड़ें',
+  'lumen.adminRecognition.enabled': 'शेयर करके अनुरोध करने की सुविधा चालू करें',
+  'lumen.adminRecognition.externalConsent':
+    'अपलोड की गई तस्वीरें इस प्रदाता को भेजने की अनुमति दें',
+  'lumen.adminRecognition.loadFailureTitle':
+    'पहचान की सेटिंग्स लोड नहीं हो सकीं',
+  'lumen.adminRecognition.loading': 'पहचान की सेटिंग्स लोड हो रही हैं…',
+  'lumen.adminRecognition.localOcr':
+    'लोकल टेक्स्ट पहचान से तस्वीरों में लिखा टेक्स्ट पढ़ें',
+  'lumen.adminRecognition.maxImage': 'तस्वीर का अधिकतम फ़ाइल आकार (MiB)',
+  'lumen.adminRecognition.modelId': 'मॉडल ID',
+  'lumen.adminRecognition.ocrAvailable': 'Tesseract उपलब्ध है।',
+  'lumen.adminRecognition.ocrUnavailable': 'Tesseract उपलब्ध नहीं है।',
+  'lumen.adminRecognition.pageTitle': 'शेयरिंग और तस्वीरों की पहचान',
+  'lumen.adminRecognition.provider': 'तस्वीर पहचान सेवा',
+  'lumen.adminRecognition.provider.off': 'बंद (सिर्फ़ लोकल)',
+  'lumen.adminRecognition.provider.openai': 'OpenAI के साथ संगत सर्वर',
+  'lumen.adminRecognition.removeSavedKey': 'सेव की गई API कुंजी हटाएँ',
+  'lumen.adminRecognition.saveChanges': 'बदलाव सेव करें',
+  'lumen.adminRecognition.saveFailure': 'पहचान की सेटिंग सेव नहीं हो सकीं।',
+  'lumen.adminRecognition.confirmFailure':
+    'सेव की गई पहचान की सेटिंग की पुष्टि नहीं हो सकी।',
+  'lumen.adminRecognition.savedCredential': 'सेव हो गया',
+  'lumen.adminRecognition.sectionTitle': 'अनुरोध करने के लिए साझा करें',
+  'lumen.adminRecognition.settingsSaved': 'पहचान की सेटिंग सेव हो गईं।',
+  'lumen.adminSettings.adminsOnly': 'सिर्फ़ एडमिन के लिए',
+  'lumen.adminSettings.adminsOnlyHelp':
+    'इन सेटिंग से सभी के लिए Lumen में बदलाव होता है।',
+  'lumen.adminSettings.allowChange': 'लोगों को बदलने दें',
+  'lumen.adminSettings.alwaysOff': 'हमेशा बंद',
+  'lumen.adminSettings.alwaysOn': 'हमेशा चालू',
+  'lumen.adminSettings.audiobookshelfAddress': 'Audiobookshelf का पता',
+  'lumen.adminSettings.audiobookshelfAddressHelp':
+    'वह पता जो “Audiobookshelf में सुनें” चुनने पर खुलता है',
+  'lumen.adminSettings.brandingSection': 'लोगो और टैब आइकन',
+  'lumen.adminSettings.checkStorage': 'स्टोरेज फिर से जाँचें',
+  'lumen.adminSettings.composeMiddle': 'के बगल में',
+  'lumen.adminSettings.composePrefix': 'Compose: यहाँ रखें',
+  'lumen.adminSettings.composeSuffix':
+    ', उसी इंडेंटेशन पर। यह एनवायरनमेंट वैरिएबल नहीं है।',
+  'lumen.adminSettings.containerIdentity':
+    'SeerrNG का UID {uid} और GID {gid} है।',
+  'lumen.adminSettings.copied': 'lumen-config.json कॉपी हो गई',
+  'lumen.adminSettings.copy': 'कॉपी करें',
+  'lumen.adminSettings.copyFailed':
+    'कॉपी नहीं हो सका। इसके बजाय नीचे दिया गया टेक्स्ट चुनें।',
+  'lumen.adminSettings.dark': 'डार्क',
+  'lumen.adminSettings.defaultsSection': 'सभी के लिए डिफ़ॉल्ट सेटिंग',
+  'lumen.adminSettings.device': 'डिवाइस',
+  'lumen.adminSettings.download': 'lumen-config.json डाउनलोड करें',
+  'lumen.adminSettings.draftRetained':
+    'जाँच के दौरान आपका ड्राफ़्ट यहीं रहेगा।',
+  'lumen.adminSettings.fileReadFailed': 'फ़ाइल पढ़ी नहीं जा सकी।',
+  'lumen.adminSettings.followSeerr': 'SeerrNG की सेटिंग अपनाएँ',
+  'lumen.adminSettings.fullSeerrAddress': 'पूरे SeerrNG इंटरफ़ेस का पता',
+  'lumen.adminSettings.fullSeerrAddressHelp':
+    'वह पता जो “पूरा SeerrNG खोलें” चुनने पर खुलता है',
+  'lumen.adminSettings.iconManualHelp': 'PNG या SVG, जैसे /branding/icon.png',
+  'lumen.adminSettings.iconUploadCompanion':
+    'चौकोर PNG या SVG अपलोड करें या /branding/icon.png जैसा पता दें',
+  'lumen.adminSettings.iconUploadEmbedded':
+    'चौकोर PNG, JPEG या WebP अपलोड करें या इमेज का पता दें',
+  'lumen.adminSettings.imageDraftAdded':
+    'इमेज आपके ड्राफ़्ट में जोड़ दी गई है।',
+  'lumen.adminSettings.imageSaveSuccess':
+    '{asset} अपलोड करके सभी के लिए सेव कर दिया गया है।',
+  'lumen.adminSettings.imageTooLarge': '2 MB तक की इमेज चुनें।',
+  'lumen.adminSettings.import': 'lumen-config.json इंपोर्ट करें',
+  'lumen.adminSettings.importLoaded':
+    'कॉन्फ़िगरेशन आपके ड्राफ़्ट में लोड हो गया है। सेव करने से पहले इसे जाँच लें।',
+  'lumen.adminSettings.importTooLarge':
+    '64 KiB तक की Lumen कॉन्फ़िगरेशन फ़ाइल चुनें।',
+  'lumen.adminSettings.introApply':
+    'बदलाव लोगों को अगली बार Lumen खोलने पर दिखेगा। “हमेशा चालू” और “हमेशा बंद” को कोई भी अपने “आप” पेज पर नहीं बदल सकता। बाकी विकल्प सिर्फ़ शुरुआती सेटिंग तय करते हैं।',
+  'lumen.adminSettings.introReadOnly':
+    'सेव और अपलोड करने के लिए ऐसे स्टोरेज की ज़रूरत है जिसमें लिखा जा सके। आप अब भी अपनी सेटिंग डाउनलोड कर सकते हैं।',
+  'lumen.adminSettings.introReady':
+    'तय करें कि सबके लिए क्या लागू हो, फिर चुनें',
+  'lumen.adminSettings.kavitaAddress': 'Kavita का पता',
+  'lumen.adminSettings.kavitaAddressHelp':
+    'वह पता जहाँ “Kavita में पढ़ें” ले जाता है। SeerrNG में सेट Kavita का पता इस्तेमाल करने के लिए इसे खाली छोड़ें',
+  'lumen.adminSettings.light': 'हल्का',
+  'lumen.adminSettings.loadFailed':
+    'मौजूदा सेटिंग लोड नहीं हो सकीं, इसलिए सेव और अपलोड के विकल्प बंद हैं। इनका इस्तेमाल करने से वे सेटिंग बदल जाएँगी जिन्हें यह पेज लोड नहीं कर पाया।',
+  'lumen.adminSettings.loading': 'मौजूदा सेटिंग लोड हो रही हैं…',
+  'lumen.adminSettings.logo': 'लोगो',
+  'lumen.adminSettings.logoAddress': 'लोगो का पता',
+  'lumen.adminSettings.logoManualHelp':
+    'चौकोर इमेज का पता दें, जैसे /branding/logo.png (इसके लिए ब्रांडिंग फ़ोल्डर माउंट करें), या कोई https पता दें',
+  'lumen.adminSettings.logoPreview': 'लोगो का प्रीव्यू',
+  'lumen.adminSettings.logoShape': 'लोगो का आकार',
+  'lumen.adminSettings.logoShapeHelp':
+    'नाम के बगल में लोगो किस आकार में दिखेगा। “जैसा अपलोड किया गया” चुनने पर लोगो की पारदर्शिता और चौड़ाई बनी रहती हैं और उसे काटा नहीं जाता।',
+  'lumen.adminSettings.logoUploadHelp':
+    'चौकोर इमेज अपलोड करें या उसका पता दें, जैसे /branding/logo.png या https://…',
+  'lumen.adminSettings.mediaServer': 'मीडिया सर्वर',
+  'lumen.adminSettings.mediaServerHelp':
+    'इस नाम का इस्तेमाल सभी लेबल और साइन इन बटन पर होता है। SeerrNG के अनुसार सर्वर {server} है।',
+  'lumen.adminSettings.mediaServerName': 'मीडिया सर्वर का नाम',
+  'lumen.adminSettings.mediaServerNameHelp':
+    'हर जगह “{product}” की जगह यह नाम दिखेगा: “… पर”, “… पर देखें”, फ़िल्टर और साइन इन में। मौजूदा नाम रखने के लिए इसे खाली छोड़ें।',
+  'lumen.adminSettings.missingBrandingPrefix':
+    'साथ इस्तेमाल होने वाली यह फ़ाइल अपलोड करें:',
+  'lumen.adminSettings.missingBrandingSuffix':
+    '— सेव करने से पहले इसे PNG, JPEG या WebP फ़ॉर्मैट में अपलोड करें।',
+  'lumen.adminSettings.name': 'नाम',
+  'lumen.adminSettings.nameHelp':
+    'लोगो के बगल में और ब्राउज़र टैब में दिखेगा। नाम छिपाने के लिए इसे खाली छोड़ें।',
+  'lumen.adminSettings.offCanChange': 'बंद (लोग चालू कर सकते हैं)',
+  'lumen.adminSettings.onCanChange': 'चालू (लोग बंद कर सकते हैं)',
+  'lumen.adminSettings.preview': 'प्रीव्यू',
+  'lumen.adminSettings.requestDefaultsLink': 'अनुरोध की डिफ़ॉल्ट सेटिंग',
+  'lumen.adminSettings.requestSettingsHelp':
+    'SeerrNG सर्वर की ये सेटिंग सभी पर लागू होती हैं।',
+  'lumen.adminSettings.requestSettingsSummary':
+    '4K, श्रृंखला के कुछ हिस्से और एपिसोड के नियम',
+  'lumen.adminSettings.requestSettingsTitle': 'इस इंस्टेंस की अनुरोध सेटिंग',
+  'lumen.adminSettings.reading': 'पढ़ा जा रहा है…',
+  'lumen.adminSettings.saveFailed': 'सेव नहीं हो सका',
+  'lumen.adminSettings.saveForEveryone': 'सबके लिए सेव करें',
+  'lumen.adminSettings.saveLoadTitle':
+    'सेव करने से पहले मौजूदा सेटिंग लोड होनी चाहिए। ऊपर दिया गया संदेश देखें।',
+  'lumen.adminSettings.saveStorageTitle':
+    'सेव करने के लिए ऐसे स्टोरेज की ज़रूरत है जिसमें लिखा जा सके। ऊपर स्टोरेज से जुड़ा संदेश देखें।',
+  'lumen.adminSettings.saveSuccess':
+    'सेटिंग सेव हो गई हैं। ये सबके लिए अगली बार Lumen खोलने पर लागू होंगी।',
+  'lumen.adminSettings.saving': 'सेव हो रहा है…',
+  'lumen.adminSettings.shape.asUploaded': 'जैसा अपलोड किया गया',
+  'lumen.adminSettings.shape.circle': 'गोल',
+  'lumen.adminSettings.shape.roundedSquare': 'गोल कोनों वाला वर्ग',
+  'lumen.adminSettings.signInButtons': 'बटन (… से जारी रखें)',
+  'lumen.adminSettings.signInForm': 'यूज़रनेम और पासवर्ड वाला फ़ॉर्म',
+  'lumen.adminSettings.signInHelp':
+    'Jellyfin और Emby: मीडिया सर्वर का नाम दिखाए बिना सीधे यूज़रनेम और पासवर्ड के फ़ील्ड दिखाएँ। बटन चुनने पर, हर डिवाइस पर साइन इन का वही तरीका खुलेगा जो पिछली बार इस्तेमाल हुआ था।',
+  'lumen.adminSettings.signInPage': 'साइन इन पेज',
+  'lumen.adminSettings.showFullSeerrHelp':
+    'साइन इन पेज पर एक बटन दिखाता है, जिससे पूरा SeerrNG खुलता है। लोगों को Lumen में ही रखने के लिए इसे बंद करें।',
+  'lumen.adminSettings.showFullSeerr': '‘पूरा SeerrNG खोलें’ बटन दिखाएँ',
+  'lumen.adminSettings.signInSection': 'साइन इन और मीडिया सर्वर',
+  'lumen.adminSettings.storageIncluded':
+    'SeerrNG के साथ शामिल Lumen अपनी सेटिंग सेव नहीं कर पा रहा है। जाँचें कि SeerrNG के कॉन्फ़िगरेशन वॉल्यूम में लिखने की अनुमति है।',
+  'lumen.adminSettings.storageMissing':
+    'सेव और अपलोड की सुविधा चालू करने के लिए होस्ट का ऐसा फ़ोल्डर /lumen-data पर माउंट करें जिसमें लिखने की अनुमति हो।',
+  'lumen.adminSettings.storageReadOnly':
+    'Lumen /lumen-data में लिख नहीं पा रहा है। इसे पढ़ने और लिखने की अनुमति के साथ माउंट करें और इसके होस्ट फ़ोल्डर का मालिकाना हक़ UID:GID {uid}:{gid} को दें।',
+  'lumen.adminSettings.storageUnknown':
+    'Lumen के स्टोरेज की जाँच नहीं हो सकी। कंटेनर के लॉग देखें, फिर दोबारा कोशिश करें।',
+  'lumen.adminSettings.switch.books': 'पुस्तकें और ऑडियोबुक दिखाएँ',
+  'lumen.adminSettings.switch.narrators': 'ऑडियोबुक के वाचक चुनें',
+  'lumen.adminSettings.switch.quickRequest': 'पोस्टर से तुरंत अनुरोध करें',
+  'lumen.adminSettings.switch.requestOptions':
+    'तुरंत अनुरोध करते समय एडमिन सर्वर और फ़ोल्डर चुनें',
+  'lumen.adminSettings.switch.wholeSeries':
+    'डिफ़ॉल्ट रूप से पूरी श्रृंखला का अनुरोध करें',
+  'lumen.adminSettings.tabIcon': 'टैब आइकन',
+  'lumen.adminSettings.tabIconAddress': 'टैब आइकन का पता',
+  'lumen.adminSettings.theme': 'थीम',
+  'lumen.adminSettings.title': 'सदस्य अनुभव',
+  'lumen.adminSettings.tryAgain': 'फिर कोशिश करें',
+  'lumen.adminSettings.upload': 'अपलोड करें',
+  'lumen.adminSettings.uploadFailed': 'अपलोड नहीं हो सका',
+  'lumen.adminSettings.uploadLogo': 'लोगो अपलोड करें',
+  'lumen.adminSettings.uploadTabIcon': 'टैब आइकन अपलोड करें',
+  'lumen.adminSettings.uploadUnavailable':
+    'अपलोड के लिए मौजूदा सेटिंग और ऐसा स्टोरेज चाहिए जिसमें लिखने की अनुमति हो। ऊपर दिया गया संदेश देखें।',
+  'lumen.adminSettings.uploading': 'अपलोड हो रहा है…',
+  'lumen.adminSettings.you': 'आप',
+  'lumen.adminSwipe.pageTitle': 'स्वाइप सेटिंग',
+  'lumen.adminUrlConnection.actionFailure':
+    '{provider} की कार्रवाई पूरी नहीं हो सकी।',
+  'lumen.adminUrlConnection.apiKey': 'API कुंजी',
+  'lumen.adminUrlConnection.confirmDisconnect': 'कनेक्शन हटाने की पुष्टि करें',
+  'lumen.adminUrlConnection.connectionVerified':
+    '{provider} के कनेक्शन की पुष्टि हो गई।',
+  'lumen.adminUrlConnection.disconnect': 'कनेक्शन हटाएँ',
+  'lumen.adminUrlConnection.disconnectConfirm': '{provider} का कनेक्शन हटाएँ?',
+  'lumen.adminUrlConnection.disconnectWithScans':
+    '{provider} का कनेक्शन हटाएँ और आगे के लाइब्रेरी स्कैन रोक दें?',
+  'lumen.adminUrlConnection.disconnected':
+    '{provider} का कनेक्शन हटा दिया गया।',
+  'lumen.adminUrlConnection.enableLibraryScan': 'लाइब्रेरी स्कैन चालू करें',
+  'lumen.adminUrlConnection.keepConnection': 'कनेक्शन बनाए रखें',
+  'lumen.adminUrlConnection.loadFailure':
+    '{provider} का कनेक्शन लोड नहीं हो सका।',
+  'lumen.adminUrlConnection.loadFailureTitle':
+    '{provider} की सेटिंग्स लोड नहीं हो सकीं',
+  'lumen.adminUrlConnection.loading': '{provider} की सेटिंग्स लोड हो रही हैं…',
+  'lumen.adminUrlConnection.pageTitle': '{provider} की सेटिंग्स',
+  'lumen.adminUrlConnection.password': 'पासवर्ड',
+  'lumen.adminUrlConnection.saveChanges': 'बदलाव सेव करें',
+  'lumen.adminUrlConnection.savedCredential': 'सेव की गई लॉगिन जानकारी',
+  'lumen.adminUrlConnection.sectionTitle': '{provider} कनेक्शन',
+  'lumen.adminUrlConnection.serverUrl': 'सर्वर URL',
+  'lumen.adminUrlConnection.settingsSaved':
+    '{provider} की सेटिंग्स सेव हो गई हैं।',
+  'lumen.adminUrlConnection.testConnection': 'कनेक्शन जाँचें',
+  'lumen.adminUrlConnection.username': 'उपयोगकर्ता नाम',
+  'lumen.adminUsers.allUsers': 'सभी उपयोगकर्ता',
+  'lumen.adminUsers.ascending': 'आरोही क्रम',
+  'lumen.adminUsers.backToAccount': 'प्रशासन',
+  'lumen.adminUsers.cancel': 'रद्द करें',
+  'lumen.adminUsers.createFailure': 'खाता नहीं बन सका।',
+  'lumen.adminUsers.createConfirmFailure':
+    'सर्वर ने नया खाता बनने की पुष्टि नहीं की। यह फ़ॉर्म खुला रखें और फिर से कोशिश करें।',
+  'lumen.adminUsers.createLocalUser': 'लोकल उपयोगकर्ता बनाएँ',
+  'lumen.adminUsers.createUser': 'उपयोगकर्ता बनाएँ',
+  'lumen.adminUsers.created': '{name} का खाता बन गया।',
+  'lumen.adminUsers.creating': 'खाता बन रहा है…',
+  'lumen.adminUsers.deleteFailure': 'खाता मिटाया नहीं जा सका।',
+  'lumen.adminUsers.deleteConfirmFailure':
+    'सर्वर ने इस खाते के मिटाए जाने की पुष्टि नहीं की। यह डायलॉग खुला रखें और फिर से कोशिश करें।',
+  'lumen.adminUsers.deleteTitle': '{name} का खाता मिटाएँ?',
+  'lumen.adminUsers.deleteUser': 'उपयोगकर्ता मिटाएँ',
+  'lumen.adminUsers.deleteWarning':
+    'इससे खाता और उसके अनुरोधों का इतिहास हमेशा के लिए मिट जाएगा।',
+  'lumen.adminUsers.deleted': '{name} का खाता मिटा दिया गया।',
+  'lumen.adminUsers.descending': 'अवरोही क्रम',
+  'lumen.adminUsers.editProfile': 'प्रोफ़ाइल बदलें',
+  'lumen.adminUsers.email': 'ईमेल',
+  'lumen.adminUsers.emailRequired': 'ईमेल पता दर्ज करें।',
+  'lumen.adminUsers.emailSetupLink': 'पासवर्ड सेट करने का लिंक ईमेल से भेजें',
+  'lumen.adminUsers.empty': 'इस खोज से कोई उपयोगकर्ता नहीं मिला।',
+  'lumen.adminUsers.episodeQueue': 'एपिसोड की कतार',
+  'lumen.adminUsers.importUsers': '{provider} से उपयोगकर्ता इंपोर्ट करें',
+  'lumen.adminUsers.invalidUserId': 'उपयोगकर्ता ID अमान्य है।',
+  'lumen.adminUsers.keepUser': 'उपयोगकर्ता को रखें',
+  'lumen.adminUsers.linkedAccounts': 'लिंक किए गए खाते',
+  'lumen.adminUsers.loading': 'उपयोगकर्ता लोड हो रहे हैं…',
+  'lumen.adminUsers.manage': 'प्रबंधित करें',
+  'lumen.adminUsers.manageUser': '{name} को प्रबंधित करें',
+  'lumen.adminUsers.maturityLimits': 'आयु रेटिंग की सीमाएँ',
+  'lumen.adminUsers.mediaCategories': 'मीडिया श्रेणियाँ',
+  'lumen.adminUsers.nextPage': 'अगला पेज',
+  'lumen.adminUsers.notificationSettings': 'सूचना सेटिंग',
+  'lumen.adminUsers.notificationsLoading': 'सूचना सेटिंग लोड हो रही हैं…',
+  'lumen.adminUsers.page': 'पेज {page}',
+  'lumen.adminUsers.password': 'पासवर्ड',
+  'lumen.adminUsers.permissions': 'अनुमतियाँ',
+  'lumen.adminUsers.previousPage': 'पिछला पेज',
+  'lumen.adminUsers.profile': 'प्रोफ़ाइल',
+  'lumen.adminUsers.profileLoading': 'प्रोफ़ाइल लोड हो रही है…',
+  'lumen.adminUsers.profileSaveFailure': 'प्रोफ़ाइल सेव नहीं हो सकी।',
+  'lumen.adminUsers.profileSaved': 'प्रोफ़ाइल सेव हो गई।',
+  'lumen.adminUsers.refresh': 'रीफ़्रेश करें',
+  'lumen.adminUsers.requestCount': '{count} अनुरोध',
+  'lumen.adminUsers.requestCount.zero': '{count} अनुरोध',
+  'lumen.adminUsers.requestCount.one': '{count} अनुरोध',
+  'lumen.adminUsers.requestCount.two': '{count} अनुरोध',
+  'lumen.adminUsers.requestCount.few': '{count} अनुरोध',
+  'lumen.adminUsers.requestCount.many': '{count} अनुरोध',
+  'lumen.adminUsers.requestCount.other': '{count} अनुरोध',
+  'lumen.adminUsers.requestQuotas': 'अनुरोध की सीमाएँ',
+  'lumen.adminUsers.requests': 'अनुरोध',
+  'lumen.adminUsers.role.administrator': 'प्रशासक',
+  'lumen.adminUsers.role.member': 'सदस्य',
+  'lumen.adminUsers.role.owner': 'मालिक',
+  'lumen.adminUsers.role.userManager': 'उपयोगकर्ता प्रबंधक',
+  'lumen.adminUsers.saveProfile': 'प्रोफ़ाइल सेव करें',
+  'lumen.adminUsers.search': 'खोजें',
+  'lumen.adminUsers.searchUsers': 'उपयोगकर्ता खोजें',
+  'lumen.adminUsers.setLocalPassword': 'लोकल पासवर्ड सेट करें',
+  'lumen.adminUsers.setupLinkRequirement':
+    'सेटअप लिंक के लिए ऐप का URL और ईमेल सूचनाएँ ज़रूरी हैं।',
+  'lumen.adminUsers.signInLinks': 'साइन-इन लिंक',
+  'lumen.adminUsers.sort.created': 'जोड़ने की तारीख',
+  'lumen.adminUsers.sort.displayname': 'नाम',
+  'lumen.adminUsers.sort.requests': 'अनुरोधों की संख्या',
+  'lumen.adminUsers.sort.role': 'भूमिका',
+  'lumen.adminUsers.sort.updated': 'आखिरी अपडेट',
+  'lumen.adminUsers.sort.usertype': 'खाते का प्रकार',
+  'lumen.adminUsers.sortBy': 'क्रम का आधार',
+  'lumen.adminUsers.sortDirection': 'क्रम की दिशा',
+  'lumen.adminUsers.title': 'उपयोगकर्ता',
+  'lumen.adminUsers.tvRequestAccess': 'टीवी श्रृंखलाओं के अनुरोध की अनुमति',
+  'lumen.adminUsers.username': 'उपयोगकर्ता नाम',
+  'lumen.adminUsers.usernameRequired': 'उपयोगकर्ता नाम दर्ज करें।',
+  'lumen.adminUsers.users': 'उपयोगकर्ता',
+  'lumen.adminUsers.viewRequests': '{name} के अनुरोध देखें',
+  'lumen.adminUsers.viewWatchlist': '{name} की वॉचलिस्ट देखें',
+  'lumen.adminUsers.watchlist': 'वॉचलिस्ट',
+  'lumen.associations.allRelationships': 'सभी संबंध',
+  'lumen.associations.backToDetails': 'विवरण पर लौटें',
+  'lumen.associations.collectionPartial':
+    'संग्रह की कुछ प्रविष्टियों की जाँच नहीं हो सकी। फिर से कोशिश करें।',
+  'lumen.associations.collectionPartialTitle': 'कुछ संबंध लोड नहीं हो सके।',
+  'lumen.associations.collectionTitle': 'संग्रह के संबंध',
+  'lumen.associations.collectionWhat': 'संग्रह के संबंध',
+  'lumen.associations.edge.recommended': 'सुझाए गए',
+  'lumen.associations.edge.sharedGenre': 'साझा विधाएँ',
+  'lumen.associations.edge.sharedPerson': 'साझा हस्तियाँ',
+  'lumen.associations.edge.similar': 'मिलते-जुलते',
+  'lumen.associations.empty': 'कोई संबंध नहीं मिला।',
+  'lumen.associations.graph': 'ग्राफ़',
+  'lumen.associations.graphFor': '{title} के संबंध',
+  'lumen.associations.graphRegion': 'संबंधों का ग्राफ़',
+  'lumen.associations.invalidTitle': 'संबंध का शीर्षक अमान्य है।',
+  'lumen.associations.list': 'सूची',
+  'lumen.associations.loadError': 'संबंध लोड नहीं हो सके। फिर से कोशिश करें।',
+  'lumen.associations.loadFailed': 'संबंध लोड नहीं हो सके',
+  'lumen.associations.loading': 'संबंध लोड हो रहे हैं…',
+  'lumen.associations.reason.alsoByAuthor': '{authorName} की अन्य रचनाएँ',
+  'lumen.associations.reason.nearbyListenerOverlap':
+    'आस-पास के श्रोताओं की साझा पसंद',
+  'lumen.associations.reason.oftenRecommended': 'अक्सर इसके साथ सुझाया जाता है',
+  'lumen.associations.reason.personAlsoMakesMusic':
+    '{personName} संगीत भी बनाते हैं',
+  'lumen.associations.reason.personAppearsInThis':
+    '{personName} इसमें नज़र आते हैं',
+  'lumen.associations.reason.personConnectedToThis':
+    '{personName} का इससे संबंध है',
+  'lumen.associations.reason.personScoredThis':
+    '{personName} ने इसका पार्श्व संगीत रचा है',
+  'lumen.associations.reason.personWorkedOnSound':
+    '{personName} ने इसके ध्वनि विभाग में काम किया है',
+  'lumen.associations.reason.personWorkedOnThis':
+    '{personName} ने इस पर काम किया है',
+  'lumen.associations.reason.sameAuthor': 'एक ही लेखक',
+  'lumen.associations.reason.sharesGenre': 'दोनों की शैली: {genre}',
+  'lumen.associations.reason.similarArtist': 'मिलता-जुलता कलाकार',
+  'lumen.associations.reason.similarToneAudience':
+    'मिलता-जुलता अंदाज़ और दर्शक वर्ग',
+  'lumen.associations.relationship': 'संबंध',
+  'lumen.associations.selectNode': 'संबंध की वजह जानने के लिए कोई नोड चुनें।',
+  'lumen.associations.title': 'संबंध',
+  'lumen.associations.titleFor': '{title} के संबंध',
+  'lumen.associations.view': 'संबंधों का दृश्य',
+  'lumen.associations.what': 'संबंध',
+  'lumen.automaticBlocklist.confirmFailure':
+    'ब्लॉकलिस्ट की सहेजी गई सेटिंग की पुष्टि नहीं हो सकी।',
+  'lumen.automaticBlocklist.findKeywords': 'ब्लॉकलिस्ट के कीवर्ड खोजें',
+  'lumen.automaticBlocklist.genreId': 'शैली #{id}',
+  'lumen.automaticBlocklist.genres': 'शैलियाँ',
+  'lumen.automaticBlocklist.keywordHelp':
+    'अधिकतम 100 आईडी डालें और उन्हें कॉमा से अलग करें।',
+  'lumen.automaticBlocklist.keywordSearch': 'ब्लॉकलिस्ट के कीवर्ड खोजें',
+  'lumen.automaticBlocklist.keywords':
+    'ब्लॉकलिस्ट में शामिल TMDB कीवर्ड की आईडी',
+  'lumen.automaticBlocklist.loading':
+    'अपने आप ब्लॉक करने की सेटिंग लोड हो रही है…',
+  'lumen.automaticBlocklist.movieGenres':
+    'ब्लॉकलिस्ट में शामिल फ़िल्मों की शैलियाँ',
+  'lumen.automaticBlocklist.pageLimit':
+    'ब्लॉकलिस्ट के हर टैग या शैली के लिए पेज की सीमा',
+  'lumen.automaticBlocklist.pageLimitHelp':
+    '0 से 250 तक का कोई पूर्णांक डालें।',
+  'lumen.automaticBlocklist.save': 'अपने आप ब्लॉक करने की सेटिंग सहेजें',
+  'lumen.automaticBlocklist.saveFailure':
+    'अपने आप ब्लॉक करने की सेटिंग सहेजी नहीं जा सकी।',
+  'lumen.automaticBlocklist.saved':
+    'अपने आप ब्लॉक करने की सेटिंग सहेज ली गई है।',
+  'lumen.automaticBlocklist.settings': 'अपने आप ब्लॉक करने की सेटिंग',
+  'lumen.automaticBlocklist.title': 'अपने आप ब्लॉक करना',
+  'lumen.automaticBlocklist.tvGenres': 'ब्लॉकलिस्ट में शामिल टीवी की शैलियाँ',
+  'lumen.blocklist.action.add': 'ब्लॉकलिस्ट में जोड़ें',
+  'lumen.blocklist.action.addBody': '“{title}” के नए अनुरोध ब्लॉक हो जाएँगे।',
+  'lumen.blocklist.action.addQuestion': 'ब्लॉकलिस्ट में जोड़ें?',
+  'lumen.blocklist.action.added': 'ब्लॉकलिस्ट में जोड़ दिया गया है।',
+  'lumen.blocklist.action.changeUnconfirmed':
+    'ब्लॉकलिस्ट में बदलाव की पुष्टि नहीं हो सकी। इस शीर्षक की जानकारी फिर से लोड होगी।',
+  'lumen.blocklist.action.fallbackTitle': 'यह शीर्षक',
+  'lumen.blocklist.action.remove': 'ब्लॉकलिस्ट से हटाएँ',
+  'lumen.blocklist.action.removeBody':
+    'ब्लॉकलिस्ट से हटाने के बाद “{title}” के लिए फिर से अनुरोध किया जा सकेगा।',
+  'lumen.blocklist.action.removeQuestion': 'ब्लॉकलिस्ट से हटाएँ?',
+  'lumen.blocklist.action.removed': 'ब्लॉकलिस्ट से हटा दिया गया है।',
+  'lumen.blocklist.action.retryCheck': 'ब्लॉकलिस्ट फिर से जाँचें',
+  'lumen.blocklist.confirmRemove': 'ब्लॉकलिस्ट से हटाएँ',
+  'lumen.blocklist.label.filter': 'स्रोत',
+  'lumen.blocklist.label.mediaType': 'मीडिया का प्रकार',
+  'lumen.blocklist.label.sort': 'इसके आधार पर क्रमबद्ध करें',
+  'lumen.blocklist.label.sortDirection': 'क्रम की दिशा',
+  'lumen.blocklist.label.timeFrame': 'समयावधि',
+  'lumen.blocklist.loading': 'ब्लॉकलिस्ट लोड हो रही है…',
+  'lumen.blocklist.media.book': 'पुस्तक',
+  'lumen.blocklist.media.comic': 'कॉमिक',
+  'lumen.blocklist.media.magazine': 'पत्रिका',
+  'lumen.blocklist.media.movie': 'फ़िल्म',
+  'lumen.blocklist.media.music': 'संगीत',
+  'lumen.blocklist.media.tv': 'श्रृंखला',
+  'lumen.blocklist.nextPage': 'अगला पेज',
+  'lumen.blocklist.noMatches': 'इस व्यू में कोई मेल खाती एंट्री नहीं है।',
+  'lumen.blocklist.option.filter.all': 'सभी स्रोत',
+  'lumen.blocklist.option.filter.blocklistedGenres': 'स्वचालित शैलियाँ',
+  'lumen.blocklist.option.filter.blocklistedTags': 'स्वचालित टैग',
+  'lumen.blocklist.option.filter.manual': 'मैन्युअल',
+  'lumen.blocklist.option.mediaType.all': 'सभी मीडिया',
+  'lumen.blocklist.option.mediaType.book': 'पुस्तक',
+  'lumen.blocklist.option.mediaType.comic': 'कॉमिक',
+  'lumen.blocklist.option.mediaType.magazine': 'पत्रिका',
+  'lumen.blocklist.option.mediaType.movie': 'फ़िल्म',
+  'lumen.blocklist.option.mediaType.music': 'संगीत',
+  'lumen.blocklist.option.mediaType.tv': 'श्रृंखला',
+  'lumen.blocklist.option.sort.date': 'जोड़ने की तारीख',
+  'lumen.blocklist.option.sort.mediaType': 'मीडिया का प्रकार',
+  'lumen.blocklist.option.sort.title': 'शीर्षक',
+  'lumen.blocklist.option.sortDirection.asc': 'आरोही',
+  'lumen.blocklist.option.sortDirection.desc': 'अवरोही',
+  'lumen.blocklist.option.timeFrame.14d': 'पिछले 14 दिन',
+  'lumen.blocklist.option.timeFrame.30d': 'पिछले 30 दिन',
+  'lumen.blocklist.option.timeFrame.6m': 'पिछले 6 महीने',
+  'lumen.blocklist.option.timeFrame.7d': 'पिछले 7 दिन',
+  'lumen.blocklist.option.timeFrame.all': 'किसी भी समय',
+  'lumen.blocklist.page': 'पेज {page}',
+  'lumen.blocklist.pages': 'ब्लॉकलिस्ट के पेज',
+  'lumen.blocklist.previousPage': 'पिछला पेज',
+  'lumen.blocklist.removalUnconfirmed':
+    'पुष्टि नहीं हो सकी कि आइटम हटाया गया है। फिर से कोशिश करने से पहले ब्लॉकलिस्ट देखें।',
+  'lumen.blocklist.remove': 'हटाएँ',
+  'lumen.blocklist.removeBody':
+    'हटाने के बाद इस आइटम के लिए फिर से अनुरोध किया जा सकता है।',
+  'lumen.blocklist.removeBodyTitle':
+    'हटाने के बाद “{title}” के लिए फिर से अनुरोध किया जा सकता है।',
+  'lumen.blocklist.removeEntry': '{title} को ब्लॉकलिस्ट से हटाएँ',
+  'lumen.blocklist.removeQuestion': 'ब्लॉकलिस्ट से हटाएँ?',
+  'lumen.blocklist.removed': 'ब्लॉकलिस्ट से हटा दिया गया।',
+  'lumen.blocklist.search': 'खोजें',
+  'lumen.blocklist.searchLabel': 'ब्लॉकलिस्ट में खोजें',
+  'lumen.blocklist.searchPlaceholder': 'ब्लॉकलिस्ट में खोजें',
+  'lumen.blocklist.serviceName': 'ब्लॉकलिस्ट',
+  'lumen.blocklist.source.genres': 'शैलियों के आधार पर अपने आप',
+  'lumen.blocklist.source.manual': 'मैन्युअल',
+  'lumen.blocklist.source.tags': 'टैग के आधार पर अपने आप',
+  'lumen.blocklist.title': 'ब्लॉकलिस्ट',
+  'lumen.bookDetail.allNarrationsOwned':
+    'जिन वाचन संस्करणों का अनुरोध किया जा सकता है, वे सभी या तो लाइब्रेरी में हैं या जल्द जुड़ने वाले हैं।',
+  'lumen.bookDetail.anyEnglishNarrator': 'अंग्रेज़ी का कोई भी वाचक',
+  'lumen.bookDetail.approveFailed': 'अनुरोध मंज़ूर नहीं हो सका',
+  'lumen.bookDetail.approveRequest': 'अनुरोध मंज़ूर करें',
+  'lumen.bookDetail.approving': 'मंज़ूर किया जा रहा है…',
+  'lumen.bookDetail.audiobook': 'ऑडियोबुक',
+  'lumen.bookDetail.audiobookOnly':
+    'ChaptarrNG में यह किताब सिर्फ़ ऑडियोबुक के रूप में दर्ज है।',
+  'lumen.bookDetail.bestUnabridgedRecording':
+    'हम उपलब्ध रिकॉर्डिंग में से सबसे अच्छी असंक्षिप्त रिकॉर्डिंग जोड़ेंगे।',
+  'lumen.bookDetail.blocklisted': 'ब्लॉकलिस्ट में',
+  'lumen.bookDetail.cannotRequestYet': 'अभी अनुरोध नहीं किया जा सकता',
+  'lumen.bookDetail.chooseAdditionalNarrator':
+    'यह ऑडियोबुक आपके पास पहले से है। अलग कॉपी जोड़ने के लिए कोई दूसरा वाचक चुनें। आपके पास जो है, उसकी जगह कुछ नहीं लेगा।',
+  'lumen.bookDetail.chooseNarrator': 'वाचक चुनें',
+  'lumen.bookDetail.detailsUnknown': 'जानकारी उपलब्ध नहीं है',
+  'lumen.bookDetail.ebook': 'ईबुक',
+  'lumen.bookDetail.ebookFormatHelp': 'EPUB, Kindle पर भी पढ़ सकते हैं',
+  'lumen.bookDetail.ebookInAudiobookshelf':
+    'ईबुक Audiobookshelf में EPUB के रूप में आएगी। आप उसे वहीं पढ़ सकते हैं या अपने Kindle पर भेज सकते हैं।',
+  'lumen.bookDetail.englishRecordingOne': 'अंग्रेज़ी में {count} रिकॉर्डिंग',
+  'lumen.bookDetail.englishRecordings': 'अंग्रेज़ी में {count} रिकॉर्डिंग',
+  'lumen.bookDetail.fastestRecording':
+    'सबसे तेज़ विकल्प। हमें जो सबसे अच्छी कॉपी मिलेगी, हम उसे जोड़ेंगे।',
+  'lumen.bookDetail.firstPublished': 'पहली बार प्रकाशित',
+  'lumen.bookDetail.followNewReleases': 'नई रिलीज़ फ़ॉलो करें',
+  'lumen.bookDetail.fullCast': 'सभी किरदारों के लिए अलग-अलग आवाज़ें',
+  'lumen.bookDetail.inYourLibrary': 'आपकी लाइब्रेरी में',
+  'lumen.bookDetail.listenDuration': '{duration} की ऑडियोबुक',
+  'lumen.bookDetail.listenInAudiobookshelf': 'Audiobookshelf में सुनें',
+  'lumen.bookDetail.listeningTime': 'सुनने की अवधि',
+  'lumen.bookDetail.lookingUpRecordings': 'रिकॉर्डिंग खोजी जा रही हैं…',
+  'lumen.bookDetail.narrationCount': '{count} वाचन संस्करण{duration}',
+  'lumen.bookDetail.narrationCountOne': '{count} वाचन संस्करण{duration}',
+  'lumen.bookDetail.narrations': 'वाचन',
+  'lumen.bookDetail.narrator': 'वाचक',
+  'lumen.bookDetail.narratorLoadError':
+    'वाचकों की जानकारी लोड नहीं हो सकी ({error})। आप अब भी सबसे अच्छी उपलब्ध रिकॉर्डिंग का अनुरोध कर सकते हैं।',
+  'lumen.bookDetail.narratorNotListed': 'वाचक का नाम सूची में नहीं है',
+  'lumen.bookDetail.noEbookEdition': 'कोई ईबुक संस्करण नहीं मिला',
+  'lumen.bookDetail.noEnglishNarrations':
+    'अंग्रेज़ी में ऐसी कोई रिकॉर्डिंग नहीं मिली जिसमें वाचक की जानकारी हो। अनुरोध करने पर अंग्रेज़ी की सबसे अच्छी उपलब्ध रिकॉर्डिंग मिलेगी।',
+  'lumen.bookDetail.noNarratorDetails':
+    'इस प्रविष्टि में वाचक की जानकारी नहीं है। अनुरोध करने पर अंग्रेज़ी की सबसे अच्छी उपलब्ध रिकॉर्डिंग मिलेगी।',
+  'lumen.bookDetail.openLibrary': 'Open Library',
+  'lumen.bookDetail.playsInAudiobookshelf': 'Audiobookshelf में चलता है',
+  'lumen.bookDetail.readInAudiobookshelf': 'Audiobookshelf में पढ़ें',
+  'lumen.bookDetail.recommended': 'सुझाया गया',
+  'lumen.bookDetail.requestAnotherNarrator':
+    'दूसरे वाचक का अनुरोध करें · {narrator}',
+  'lumen.bookDetail.requestApproved': 'अनुरोध मंज़ूर हुआ',
+  'lumen.bookDetail.requestAudiobook': 'ऑडियोबुक का अनुरोध करें',
+  'lumen.bookDetail.requestEbook': 'ईबुक का अनुरोध करें',
+  'lumen.bookDetail.requestFailed': 'अनुरोध विफल रहा',
+  'lumen.bookDetail.requestNarrator': 'अनुरोध करें · {narrator}',
+  'lumen.bookDetail.requested': '{title} का अनुरोध भेजा गया · {format}',
+  'lumen.bookDetail.requestedSeparateCopy':
+    '{title} का अनुरोध भेजा गया · {narrator}। यह अलग प्रति के रूप में मिलेगी।',
+  'lumen.bookDetail.requestedStatus': 'अनुरोध भेजा गया',
+  'lumen.bookDetail.seeAudiobook': 'ऑडियोबुक देखें',
+  'lumen.bookDetail.series': 'श्रृंखला',
+  'lumen.bookDetail.subjects': 'विषय',
+  'lumen.bookDetail.thisBook': 'यह पुस्तक',
+  'lumen.bookSeries.allFormats': 'सभी फ़ॉर्मैट',
+  'lumen.bookSeries.approve': 'मंज़ूर करें',
+  'lumen.bookSeries.audiobooks': 'ऑडियोबुक',
+  'lumen.bookSeries.backToRequests': 'अनुरोधों पर लौटें',
+  'lumen.bookSeries.catalog': 'कैटलॉग',
+  'lumen.bookSeries.catalogLoadFailed':
+    'पुस्तक श्रृंखलाओं का कैटलॉग लोड नहीं हो सका',
+  'lumen.bookSeries.catalogLoading': 'श्रृंखलाओं का कैटलॉग लोड हो रहा है…',
+  'lumen.bookSeries.catalogTitle': 'पुस्तक श्रृंखलाओं का कैटलॉग',
+  'lumen.bookSeries.catalogTruncated':
+    'खोज से मेल खाने वाली प्रविष्टियों के लिए कैटलॉग के सिर्फ़ एक हिस्से की जाँच हो सकी।',
+  'lumen.bookSeries.catalogWhat': 'पुस्तक श्रृंखलाओं का कैटलॉग',
+  'lumen.bookSeries.decline': 'नामंज़ूर करें',
+  'lumen.bookSeries.destinationUnavailable': 'मूल गंतव्य सेवा उपलब्ध नहीं है।',
+  'lumen.bookSeries.disabled': 'पुस्तक श्रृंखलाओं की खोज बंद है।',
+  'lumen.bookSeries.ebooks': 'ईबुक',
+  'lumen.bookSeries.findTitle': 'पुस्तक श्रृंखला खोजें',
+  'lumen.bookSeries.format': 'फ़ॉर्मैट',
+  'lumen.bookSeries.goodreadsMonitoringNote':
+    'Goodreads पर निगरानी में लिंक की गई सभी पुस्तकें शामिल होती हैं, क्योंकि मुख्य पुस्तकों की अलग से पहचान नहीं की गई है।',
+  'lumen.bookSeries.includeExtras':
+    'पूरक पुस्तकें और अतिरिक्त सामग्री शामिल करें',
+  'lumen.bookSeries.includesExtras': 'अतिरिक्त सामग्री शामिल है',
+  'lumen.bookSeries.invalidCatalogLink':
+    'श्रृंखला के कैटलॉग का लिंक अधूरा या अमान्य है।',
+  'lumen.bookSeries.library': 'लाइब्रेरी',
+  'lumen.bookSeries.manageSeriesIn': '{service} में श्रृंखला प्रबंधित करें',
+  'lumen.bookSeries.matchUnavailable': 'मिलान उपलब्ध नहीं है',
+  'lumen.bookSeries.monitorRequestFailed':
+    'श्रृंखला की निगरानी का अनुरोध नहीं किया जा सका।',
+  'lumen.bookSeries.monitoring': 'श्रृंखला की निगरानी',
+  'lumen.bookSeries.monitoringDescription':
+    'इस कैटलॉग की मौजूदा और भविष्य में जुड़ने वाली पुस्तकों पर लगातार नज़र रखने का अनुरोध करें। मंज़ूरी की ज़रूरत हो सकती है।',
+  'lumen.bookSeries.monitoringLoadFailed':
+    'श्रृंखला की निगरानी की जानकारी लोड नहीं हो सकी',
+  'lumen.bookSeries.monitoringStatus': 'निगरानी की स्थिति: {status}',
+  'lumen.bookSeries.monitoringUnsupported':
+    'इस पुस्तक सेवा में श्रृंखला की निगरानी की सुविधा नहीं है।',
+  'lumen.bookSeries.multipleMatches': 'एक से ज़्यादा संभावित मिलान',
+  'lumen.bookSeries.noBooksPreview': 'इस पूर्वावलोकन में कोई पुस्तक नहीं है।',
+  'lumen.bookSeries.noMatch': 'कोई मिलान नहीं',
+  'lumen.bookSeries.noRequests': 'पुस्तक श्रृंखलाओं के लिए कोई अनुरोध नहीं है।',
+  'lumen.bookSeries.noResults': 'कोई श्रृंखला नहीं मिली।',
+  'lumen.bookSeries.open': 'खोलें',
+  'lumen.bookSeries.openFromTitle': '{title} को {service} से खोलें',
+  'lumen.bookSeries.partial': 'कुछ पुस्तक सेवाओं में खोज नहीं की जा सकी।',
+  'lumen.bookSeries.primaryBooksOnly': 'सिर्फ़ मुख्य पुस्तकें',
+  'lumen.bookSeries.requestMonitoring': 'निगरानी का अनुरोध करें',
+  'lumen.bookSeries.requests': 'पुस्तक श्रृंखलाओं के अनुरोध',
+  'lumen.bookSeries.requestsLoadFailed':
+    'पुस्तक श्रृंखलाओं के अनुरोध लोड नहीं हो सके',
+  'lumen.bookSeries.requestsLoading':
+    'पुस्तक श्रृंखलाओं के अनुरोध लोड हो रहे हैं…',
+  'lumen.bookSeries.requestsWhat': 'पुस्तक श्रृंखलाओं के अनुरोध',
+  'lumen.bookSeries.retry': 'फिर से कोशिश करें',
+  'lumen.bookSeries.search': 'श्रृंखला खोजें',
+  'lumen.bookSeries.searchLoadFailed': 'पुस्तक श्रृंखला की खोज लोड नहीं हो सकी',
+  'lumen.bookSeries.searchUnavailable': 'श्रृंखला की खोज उपलब्ध नहीं है।',
+  'lumen.bookSeries.searchWhat': 'पुस्तक श्रृंखला की खोज',
+  'lumen.bookSeries.searching': 'श्रृंखला खोजी जा रही है…',
+  'lumen.bookSeries.seriesEntryCount': 'श्रृंखला की {count} प्रविष्टियाँ',
+  'lumen.bookSeries.seriesName': 'श्रृंखला का नाम',
+  'lumen.bookSeries.status.active': 'सक्रिय',
+  'lumen.bookSeries.status.declined': 'नामंज़ूर',
+  'lumen.bookSeries.status.failed': 'विफल',
+  'lumen.bookSeries.status.pending': 'लंबित',
+  'lumen.bookSeries.status.stopped': 'बंद',
+  'lumen.bookSeries.stopMonitoring': 'निगरानी बंद करें',
+  'lumen.bookSeries.stoppingKeepsBooks':
+    'निगरानी बंद करने पर सेवा में पहले से जोड़ी गई पुस्तकें बनी रहेंगी।',
+  'lumen.bookSeries.truncated':
+    'कुछ नतीजे नहीं दिखाए गए हैं। ज़्यादा सटीक शीर्षक से खोजें।',
+  'lumen.bookSeries.unsupported':
+    'सेट अप की गई किसी भी सेवा में पुस्तक श्रृंखला खोजने की सुविधा नहीं है।',
+  'lumen.bookSeries.updateFailed':
+    'श्रृंखला की निगरानी सेटिंग अपडेट नहीं हो सकी।',
+  'lumen.bookSeries.viewBook': 'पुस्तक देखें',
+  'lumen.seriesNarrators.collect': '{narrator} की आवाज़ में संग्रह करें',
+  'lumen.seriesNarrators.complete': 'पूरा सेट',
+  'lumen.seriesNarrators.covered': '{total} में से {covered} खंड',
+  'lumen.seriesNarrators.description':
+    'देखें कि किस वाचक की आवाज़ में कौन-से खंड उपलब्ध हैं, फिर किसी वाचक को फ़ॉलो करें या उसकी रिकॉर्डिंग को प्राथमिकता दें।',
+  'lumen.seriesNarrators.follow': '{narrator} को फ़ॉलो करें',
+  'lumen.seriesNarrators.fullCast': 'पूरी कलाकार मंडली',
+  'lumen.seriesNarrators.heading':
+    'एक ही वाचक की आवाज़ में यह श्रृंखला इकट्ठा करें',
+  'lumen.seriesNarrators.loadFailed': 'वाचकों की तुलना लोड नहीं हो सकी।',
+  'lumen.seriesNarrators.missing': '{count} खंड उपलब्ध नहीं हैं',
+  'lumen.seriesNarrators.otherPerformance':
+    '{count} खंड सिर्फ़ किसी दूसरे वाचक की आवाज़ में उपलब्ध हैं',
+  'lumen.seriesNarrators.owned': '{count} खंड पहले से आपके पास हैं',
+  'lumen.seriesNarrators.saveFailed': 'वाचक की पसंद सेव नहीं हो सकी।',
+  'lumen.seriesNarrators.saved':
+    'अब इस श्रृंखला के लिए {narrator} को प्राथमिकता दी जाएगी।',
+  'lumen.seriesNarrators.waitOrPrefer':
+    'आप बाकी खंडों के इसी आवाज़ में उपलब्ध होने का इंतज़ार कर सकते हैं या उन्हें किसी दूसरे वाचक की आवाज़ में ले सकते हैं।',
+  'lumen.seriesNarrators.what': 'वाचकों की तुलना',
+  'lumen.books.all': 'सभी',
+  'lumen.books.audiobookNarratorNote':
+    'दिखाई गई अवधि पूरी, बिना काट-छाँट वाली रिकॉर्डिंग की है। वाचक चुनने के लिए पुस्तक खोलें।',
+  'lumen.books.audiobookRequestNote':
+    'अनुरोध सीधे भेज दिया जाता है और सबसे अच्छी उपलब्ध रिकॉर्डिंग इस्तेमाल की जाती है।',
+  'lumen.books.audiobooks': 'ऑडियोबुक',
+  'lumen.books.bookSeries': 'पुस्तक श्रृंखला',
+  'lumen.books.books': 'पुस्तकें',
+  'lumen.books.clearBookSearch': 'पुस्तक खोज साफ़ करें',
+  'lumen.books.clearSubject': 'विषय हटाएँ',
+  'lumen.books.discoverySearch': 'नई पुस्तकें खोजें',
+  'lumen.books.ebookNote':
+    'ई-पुस्तकें EPUB फ़ॉर्मैट में मिलती हैं और Send to Kindle के लिए तैयार होती हैं।',
+  'lumen.books.ebooks': 'ई-पुस्तकें',
+  'lumen.books.filter.author': 'लेखक',
+  'lumen.books.filter.firstPublishYear': 'पहले प्रकाशन का वर्ष',
+  'lumen.books.filter.firstPublishYearHint': 'चार अंक या before-1970',
+  'lumen.books.filter.language': 'पुस्तक की भाषा का कोड',
+  'lumen.books.filter.languageHint': 'तीन अक्षरों का कोड, जैसे eng',
+  'lumen.books.filter.minimumRating': 'पुस्तक की न्यूनतम रेटिंग',
+  'lumen.books.filter.narrator': 'वाचक',
+  'lumen.books.filter.ratingHint': '1 से 5 तक, आधे स्टार के अंतर पर',
+  'lumen.books.filter.title': 'शीर्षक',
+  'lumen.books.findSeries': 'पुस्तक श्रृंखला खोजें',
+  'lumen.books.format': 'फ़ॉर्मैट',
+  'lumen.books.genre.biography': 'जीवनी',
+  'lumen.books.genre.business': 'व्यवसाय',
+  'lumen.books.genre.fantasy': 'फ़ैंटेसी',
+  'lumen.books.genre.historical-fiction': 'ऐतिहासिक कथा',
+  'lumen.books.genre.history': 'इतिहास',
+  'lumen.books.genre.horror': 'हॉरर',
+  'lumen.books.genre.mystery': 'रहस्य',
+  'lumen.books.genre.poetry': 'कविता',
+  'lumen.books.genre.romance': 'रोमांस',
+  'lumen.books.genre.science-fiction': 'विज्ञान कथा',
+  'lumen.books.genre.thriller': 'थ्रिलर',
+  'lumen.books.genre.young-adult': 'युवा वयस्क',
+  'lumen.books.genreSortHeading': '{count} विधाएँ · {sort} {catalog}',
+  'lumen.books.headingSort.fewestEditionsHeading': 'सबसे कम संस्करण',
+  'lumen.books.headingSort.leastPopularHeading': 'सबसे कम लोकप्रिय',
+  'lumen.books.headingSort.lowestRatedHeading': 'सबसे कम रेटिंग वाले',
+  'lumen.books.headingSort.mostEditionsHeading': 'सबसे ज़्यादा संस्करण',
+  'lumen.books.headingSort.new': 'नई',
+  'lumen.books.headingSort.oldest': 'सबसे पुरानी',
+  'lumen.books.headingSort.popular': 'लोकप्रिय',
+  'lumen.books.headingSort.random': 'बेतरतीब क्रम',
+  'lumen.books.headingSort.topRated': 'सबसे अच्छी रेटिंग वाली',
+  'lumen.books.headingSort.trending': 'चर्चा में',
+  'lumen.books.inLibrary': 'लाइब्रेरी में',
+  'lumen.books.inYourLibrary': 'आपकी लाइब्रेरी में',
+  'lumen.books.library': 'लाइब्रेरी',
+  'lumen.books.libraryCheckIncomplete': 'लाइब्रेरी की जाँच अधूरी है',
+  'lumen.books.libraryCheckLimit':
+    'लाइब्रेरी जाँच की सीमा से बड़ी है। लाइब्रेरी में मौजूद पुस्तकों को गलती से ‘अभी नहीं’ दिखाने से बचने के लिए इस श्रेणी के नतीजे छिपाए गए हैं।',
+  'lumen.books.libraryCheckRetry':
+    'लाइब्रेरी की दोबारा जाँच करने के लिए पेज रीफ़्रेश करें।',
+  'lumen.books.libraryCheckUnavailable': 'लाइब्रेरी की जाँच उपलब्ध नहीं है',
+  'lumen.books.libraryStatusUnknown':
+    'इस पेज पर कुछ पुस्तकें छिपाई गई हैं, क्योंकि यह पुष्टि नहीं हो सकी कि वे लाइब्रेरी में हैं या नहीं। उन्हें देखने के लिए ‘सभी’ चुनें।',
+  'lumen.books.loadError': 'पुस्तकें लोड नहीं हो सकीं',
+  'lumen.books.loadMoreBooks': 'और पुस्तकें लोड करें',
+  'lumen.books.loadMoreError': 'और पुस्तकें लोड नहीं हो सकीं।',
+  'lumen.books.loadingMore': 'और पुस्तकें लोड हो रही हैं…',
+  'lumen.books.newReleases': 'नए प्रकाशन',
+  'lumen.books.noFormatInLibrary': 'इस लाइब्रेरी में {format} उपलब्ध नहीं हैं।',
+  'lumen.books.noMatches': 'इस व्यू में कोई पुस्तक नहीं मिली।',
+  'lumen.books.notYet': 'अभी नहीं',
+  'lumen.books.overview': 'सारांश',
+  'lumen.books.recommendations': 'पुस्तक सुझाव',
+  'lumen.books.retry': 'फिर कोशिश करें',
+  'lumen.books.rowLoadError': 'यह पंक्ति लोड नहीं हो सकी',
+  'lumen.books.search': '{catalog} खोजें…',
+  'lumen.books.searchAudiobooks': 'ऑडियोबुक और वाचक',
+  'lumen.books.searchBooks': 'पुस्तकें और लेखक',
+  'lumen.books.searchBooksButton': 'पुस्तकें खोजें',
+  'lumen.books.seeAll': 'सभी देखें',
+  'lumen.books.sort': 'क्रम बदलें',
+  'lumen.books.sort.fewestEditions': 'सबसे कम संस्करण',
+  'lumen.books.sort.leastPopular': 'सबसे कम लोकप्रिय',
+  'lumen.books.sort.lowestRated': 'सबसे कम रेटिंग',
+  'lumen.books.sort.mostEditions': 'सबसे ज़्यादा संस्करण',
+  'lumen.books.sort.newest': 'सबसे नए',
+  'lumen.books.sort.oldest': 'सबसे पुराने',
+  'lumen.books.sort.popular': 'लोकप्रिय',
+  'lumen.books.sort.random': 'बेतरतीब क्रम',
+  'lumen.books.sort.rating': 'रेटिंग',
+  'lumen.books.sort.trending': 'ट्रेंड में',
+  'lumen.books.sortBy': 'इसके आधार पर क्रम बदलें…',
+  'lumen.books.topRated': 'सबसे अच्छी रेटिंग वाले',
+  'lumen.books.viewAllSeriesResults': 'श्रृंखलाओं के सभी नतीजे देखें',
+  'lumen.browse.4k': '4K',
+  'lumen.browse.4kUnavailable': '4K सामग्री खोजने की सुविधा उपलब्ध नहीं है',
+  'lumen.browse.all': 'सभी',
+  'lumen.browse.allLanguages': 'सभी भाषाएँ',
+  'lumen.browse.allSoFar': 'फ़िलहाल इतना ही',
+  'lumen.browse.any': 'कोई भी',
+  'lumen.browse.anyCountry': 'कोई भी देश',
+  'lumen.browse.anyNetwork': 'कोई भी नेटवर्क',
+  'lumen.browse.anyRating': 'कोई भी रेटिंग',
+  'lumen.browse.anyStatus': 'कोई भी स्थिति',
+  'lumen.browse.applyFilters': 'फ़िल्टर लागू करें',
+  'lumen.browse.applyTitle': 'शीर्षक लागू करें',
+  'lumen.browse.availability': 'उपलब्धता',
+  'lumen.browse.availabilityQuality': 'उपलब्ध सामग्री की क्वालिटी',
+  'lumen.browse.availabilitySettings': 'उपलब्धता की सेटिंग्स',
+  'lumen.browse.browseBy': 'इसके आधार पर देखें',
+  'lumen.browse.browseGenres': 'शैलियाँ देखें',
+  'lumen.browse.checkedPopular': 'सबसे लोकप्रिय {count} {media} की जाँच की गई।',
+  'lumen.browse.clearFilters': 'खोजें और जानें के फ़िल्टर हटाएँ',
+  'lumen.browse.filters': 'फ़िल्टर',
+  'lumen.browse.filtersDone': 'नतीजे दिखाएँ',
+  'lumen.browse.removeFilter': '{name} हटाएँ',
+  'lumen.browse.notFilter': '{name} को छोड़कर',
+  'lumen.browse.activeFilters': 'लागू फ़िल्टर',
+  'lumen.filters.clearAll': 'सभी हटाएँ',
+  'lumen.search.someSourcesFailed':
+    'कुछ स्रोतों से जवाब नहीं मिला ({sources})।',
+  'lumen.search.source.books': 'पुस्तकें',
+  'lumen.search.source.comics': 'कॉमिक्स',
+  'lumen.search.source.titles': 'फ़िल्में, श्रृंखलाएँ और संगीत',
+  'lumen.search.source.some': 'कुछ प्रदाता',
+  'lumen.detail.moreActions': 'और कार्रवाइयाँ',
+  'lumen.detail.more': 'और',
+  'lumen.detail.close': 'बंद करें',
+  'lumen.detail.showMore': 'और दिखाएँ',
+  'lumen.detail.showLess': 'कम दिखाएँ',
+  'lumen.account.jumpTo': 'सीधे जाएँ',
+  'lumen.account.importLists': 'सूचियाँ इंपोर्ट करें',
+  'lumen.me.importLists': 'सूचियाँ इंपोर्ट करें',
+  'lumen.me.importListsHelp':
+    'IMDb की देखने की सूचियाँ और Goodreads व Hardcover की पुस्तक शेल्फ़',
+  'lumen.music.player.hearth': 'Hearth ऐप',
+  'lumen.music.player.hearthHelp': 'इसे इस फ़ोन पर Hearth ऐप में खोलता है।',
+  'lumen.music.backToDiscover': 'खोजें और जानें पर लौटें',
+  'lumen.adminSettings.musicAppsTitle': 'संगीत ऐप',
+  'lumen.adminSettings.musicAppsHelp':
+    'संगीत चलाने के लिए उपयोगकर्ता इनमें से कोई ऐप चुन सकते हैं। Aurral का विकल्प तभी मिलता है जब Aurral सेवा सेट अप हो, और Hearth का विकल्प सिर्फ़ Android फ़ोन पर मिलता है। कोई भी ऐप चालू न होने पर ‘चलाएँ’ विकल्प बंद रहता है, लेकिन गानों के प्रीव्यू उपलब्ध रहते हैं।',
+  'lumen.adminSettings.musicDefaultApp': 'डिफ़ॉल्ट ऐप',
+  'lumen.adminSettings.youPageTitle': '‘आप’ पेज',
+  'lumen.adminSettings.youPageHelp':
+    'तय करें कि गैर-एडमिन उपयोगकर्ताओं को उनके ‘आप’ पेज पर क्या दिखे। एडमिन को हमेशा सब कुछ दिखता है, ताकि उनकी पहुँच बनी रहे। कोई सेटिंग छिपाने पर हर उपयोगकर्ता की सहेजी गई पसंद बनी रहती है। अगर कोई पसंद सहेजी नहीं गई है, तो डिफ़ॉल्ट लागू रहता है।',
+  'lumen.adminSettings.youPageHide': '‘आप’ पेज छिपाएँ',
+  'lumen.adminSettings.youPageHideHelp':
+    'फ़ोन पर ‘आप’ टैब हट जाता है। ‘मेरी प्रोफ़ाइल’ और ‘साइन आउट’ मेन्यू में बने रहते हैं।',
+  'lumen.adminSettings.youPageShow': '{section} दिखाएँ',
+  'lumen.podcasts.followingFilter': 'फ़ॉलो कर रहे हैं',
+  'lumen.podcasts.filterAll': 'सभी',
+  'lumen.podcasts.filterFollowing': 'फ़ॉलो कर रहे हैं',
+  'lumen.podcasts.filterNotFollowing': 'फ़ॉलो नहीं कर रहे हैं',
+  'lumen.podcasts.noneFollowed':
+    'आपने अभी तक इनमें से किसी भी शो को फ़ॉलो नहीं किया है।',
+  'lumen.podcasts.allFollowed': 'आप यहाँ के सभी शो पहले से फ़ॉलो कर रहे हैं।',
+  'lumen.browse.clearNetwork': 'नेटवर्क {name} हटाएँ',
+  'lumen.browse.clearStudio': 'स्टूडियो {name} हटाएँ',
+  'lumen.browse.clearSubjectTags': 'विषय टैग हटाएँ',
+  'lumen.browse.contentRating': 'सामग्री की रेटिंग',
+  'lumen.browse.countries': 'देश',
+  'lumen.browse.countryOfOrigin': 'मूल देश',
+  'lumen.browse.excludeStatus': 'स्थिति के आधार पर बाहर रखें',
+  'lumen.browse.excludeStudio': 'स्टूडियो के आधार पर बाहर रखें',
+  'lumen.browse.filterByTitle': 'शीर्षक से फ़िल्टर करें',
+  'lumen.browse.follow': '{name} को फ़ॉलो करें',
+  'lumen.browse.genreArtwork': 'शैलियों की चित्रावली',
+  'lumen.browse.genres': 'शैलियाँ',
+  'lumen.browse.hd': 'HD',
+  'lumen.browse.libraryOrder': 'लाइब्रेरी का क्रम',
+  'lumen.browse.loadFailed': '{what} लोड नहीं हो सका',
+  'lumen.browse.loadMoreFailure': 'और नतीजे लोड नहीं हो सके।',
+  'lumen.browse.loadingMore': 'और नतीजे लोड हो रहे हैं…',
+  'lumen.browse.loadingStreamingRegion': 'स्ट्रीमिंग क्षेत्र लोड हो रहा है…',
+  'lumen.browse.lookFurther': 'और खोजें',
+  'lumen.browse.moreFilters': 'और फ़िल्टर',
+  'lumen.browse.movieGenreHeading': 'फ़िल्मों की शैलियाँ',
+  'lumen.browse.movieHeading': 'फ़िल्में',
+  'lumen.browse.network': 'नेटवर्क',
+  'lumen.browse.noGenres': 'कोई शैली नहीं मिली।',
+  'lumen.browse.noneFoundYet': 'अभी तक कुछ नहीं मिला',
+  'lumen.browse.notOnServer': '{server} पर नहीं है',
+  'lumen.browse.nothingHere': 'यहाँ कुछ नहीं है',
+  'lumen.browse.onServer': '{server} पर है',
+  'lumen.browse.originalLanguage': 'मूल भाषा',
+  'lumen.browse.originalLanguages': 'मूल भाषाएँ',
+  'lumen.browse.productionStudios': 'प्रोडक्शन स्टूडियो',
+  'lumen.browse.range.apply': '{name} लागू करें',
+  'lumen.browse.range.clear': '{name} हटाएँ',
+  'lumen.browse.range.dates.high': 'इस तारीख को या इससे पहले रिलीज़ हुई',
+  'lumen.browse.range.dates.label': 'रिलीज़ की तारीख का फ़िल्टर',
+  'lumen.browse.range.dates.low': 'इस तारीख को या इसके बाद रिलीज़ हुई',
+  'lumen.browse.range.dates.name': 'रिलीज़ की तारीखें',
+  'lumen.browse.range.from': 'से',
+  'lumen.browse.range.invalidOrder':
+    'निचली सीमा, ऊपरी सीमा से कम या उसके बराबर होनी चाहिए।',
+  'lumen.browse.range.invalidSavedDate':
+    'सहेजे गए तारीख फ़िल्टर में अमान्य तारीख है। मान्य तारीख डालें या फ़िल्टर हटाएँ।',
+  'lumen.browse.range.rating.high': 'अधिकतम रेटिंग',
+  'lumen.browse.range.rating.label': 'TMDB रेटिंग फ़िल्टर',
+  'lumen.browse.range.rating.low': 'न्यूनतम रेटिंग',
+  'lumen.browse.range.rating.name': 'रेटिंग',
+  'lumen.browse.range.runtime.high': 'अधिकतम अवधि (मिनट)',
+  'lumen.browse.range.runtime.label': 'अवधि फ़िल्टर',
+  'lumen.browse.range.runtime.low': 'न्यूनतम अवधि (मिनट)',
+  'lumen.browse.range.runtime.name': 'अवधि',
+  'lumen.browse.range.to': 'से',
+  'lumen.browse.range.toPlaceholder': 'तक',
+  'lumen.browse.range.votes.high': 'अधिकतम वोट',
+  'lumen.browse.range.votes.label': 'TMDB वोटों की संख्या का फ़िल्टर',
+  'lumen.browse.range.votes.low': 'न्यूनतम वोट',
+  'lumen.browse.range.votes.name': 'वोटों की संख्या',
+  'lumen.browse.ratingRange': '{low} से {high} तक',
+  'lumen.browse.searchMovies': 'फ़िल्में खोजें…',
+  'lumen.browse.searchSeries': 'श्रृंखला खोजें…',
+  'lumen.browse.seriesGenreHeading': 'श्रृंखला की विधाएँ',
+  'lumen.browse.seriesHeading': 'श्रृंखला',
+  'lumen.browse.seriesStatus': 'श्रृंखला की स्थिति',
+  'lumen.browse.seriesStatusOption.0': 'वापस आने वाली श्रृंखला',
+  'lumen.browse.seriesStatusOption.1': 'योजना में',
+  'lumen.browse.seriesStatusOption.2': 'निर्माणाधीन',
+  'lumen.browse.seriesStatusOption.3': 'समाप्त',
+  'lumen.browse.seriesStatusOption.4': 'रद्द',
+  'lumen.browse.seriesStatusOption.5': 'पायलट',
+  'lumen.browse.showHdResults': 'HD नतीजे दिखाएँ',
+  'lumen.browse.sort': 'क्रम',
+  'lumen.browse.sortOption.earliestReleaseDate': 'सबसे पुरानी रिलीज़ तारीख',
+  'lumen.browse.sortOption.fewestVotes': 'सबसे कम वोट',
+  'lumen.browse.sortOption.highestRevenue': 'सबसे ज़्यादा कमाई',
+  'lumen.browse.sortOption.latestReleaseDate': 'सबसे नई रिलीज़ तारीख',
+  'lumen.browse.sortOption.leastPopular': 'सबसे कम लोकप्रिय',
+  'lumen.browse.sortOption.lowestRated': 'सबसे कम रेटिंग',
+  'lumen.browse.sortOption.lowestRevenue': 'सबसे कम कमाई',
+  'lumen.browse.sortOption.mostVotes': 'सबसे ज़्यादा वोट',
+  'lumen.browse.sortOption.newest': 'सबसे नए',
+  'lumen.browse.sortOption.oldest': 'सबसे पुराने',
+  'lumen.browse.sortOption.popular': 'लोकप्रिय',
+  'lumen.browse.sortOption.titleAZ': 'मूल शीर्षक A–Z',
+  'lumen.browse.sortOption.titleZA': 'मूल शीर्षक Z–A',
+  'lumen.browse.sortOption.topRated': 'सबसे ऊँची रेटिंग',
+  'lumen.browse.streamingServices': 'स्ट्रीमिंग सेवाएँ',
+  'lumen.browse.subjectTags': 'विषय टैग',
+  'lumen.browse.subtitle.hoverOneClick':
+    'एक क्लिक में अनुरोध करने के लिए पोस्टर पर कर्सर ले जाएँ।',
+  'lumen.browse.subtitle.hoverRequest':
+    'अनुरोध करने के लिए पोस्टर पर कर्सर ले जाएँ।',
+  'lumen.browse.subtitle.openPoster': 'अनुरोध करने के लिए पोस्टर खोलें।',
+  'lumen.browse.subtitle.selectedSeasons':
+    'हर श्रृंखला के पेज पर अपने पसंदीदा सीज़न चुनें।',
+  'lumen.browse.subtitle.serverAvailability':
+    '{server} पर उपलब्ध हर शीर्षक के साथ हरा सही का निशान है।',
+  'lumen.browse.subtitle.tapOneTap':
+    'एक टैप में अनुरोध करने के लिए पोस्टर पर + टैप करें।',
+  'lumen.browse.subtitle.tapRequest':
+    'अनुरोध करने के लिए पोस्टर पर + टैप करें।',
+  'lumen.browse.subtitle.wholeSeries':
+    'अनुरोध पूरी श्रृंखला के लिए होगा। सिर्फ़ कुछ सीज़न चाहिए? श्रृंखला के पेज पर बाकी सीज़न से सही का निशान हटाएँ।',
+  'lumen.browse.title': 'शीर्षक',
+  'lumen.browse.tryFilters': 'फ़िल्टर बदलकर देखें।',
+  'lumen.browse.useSavedDefault': 'सेव किया गया डिफ़ॉल्ट इस्तेमाल करें',
+  'lumen.bulkBooks.advancedOptions': 'अनुरोध के उन्नत विकल्प',
+  'lumen.bulkBooks.audiobook': 'ऑडियोबुक',
+  'lumen.bulkBooks.bookService': 'पुस्तक सेवा',
+  'lumen.bulkBooks.bookServices': 'पुस्तक सेवाएँ',
+  'lumen.bulkBooks.close': 'बंद करें',
+  'lumen.bulkBooks.ebook': 'ई-बुक',
+  'lumen.bulkBooks.format': 'फ़ॉर्मैट',
+  'lumen.bulkBooks.ineligible':
+    'लाइब्रेरी में है, अनुरोध किया जा चुका है या ब्लॉक है',
+  'lumen.bulkBooks.loadMore': 'और पुस्तकें लोड करें',
+  'lumen.bulkBooks.loadMoreFailure': 'और पुस्तकें लोड नहीं हो सकीं।',
+  'lumen.bulkBooks.loadingServiceOptions':
+    'पुस्तक सेवा के विकल्प लोड हो रहे हैं…',
+  'lumen.bulkBooks.me': 'मैं',
+  'lumen.bulkBooks.metadataProfile': 'मेटाडेटा प्रोफ़ाइल',
+  'lumen.bulkBooks.optionsLoadFailed':
+    'पुस्तक अनुरोध के विकल्प लोड नहीं हो सके।',
+  'lumen.bulkBooks.qualityProfile': 'गुणवत्ता प्रोफ़ाइल',
+  'lumen.bulkBooks.requestAs': 'किसके नाम से अनुरोध करें',
+  'lumen.bulkBooks.requestTags': 'अनुरोध के टैग',
+  'lumen.bulkBooks.resultSummary':
+    '{created} के लिए अनुरोध भेजे गए, {skipped} छोड़े गए, {failed} विफल रहे।',
+  'lumen.bulkBooks.rootFolder': 'रूट फ़ोल्डर',
+  'lumen.bulkBooks.selectedCount': '{limit} में से {selected} चुनी गईं',
+  'lumen.bulkBooks.serviceOptions': 'पुस्तक सेवा के विकल्प',
+  'lumen.bulkBooks.submit': 'चुनी गई पुस्तकों का अनुरोध करें',
+  'lumen.bulkBooks.submitFailure': 'सामूहिक अनुरोध नहीं भेजा जा सका।',
+  'lumen.bulkBooks.title': 'पुस्तकों का अनुरोध करें',
+  'lumen.bulkBooks.useDefault': 'डिफ़ॉल्ट इस्तेमाल करें',
+  'lumen.calendar.allMonitored': 'निगरानी में मौजूद सभी रिलीज़',
+  'lumen.calendar.allSources': 'रिलीज़ के सभी स्रोत',
+  'lumen.calendar.audiobook': 'ऑडियोबुक',
+  'lumen.calendar.available': 'उपलब्ध',
+  'lumen.calendar.category.game': 'PC गेम',
+  'lumen.calendar.category.modern': 'आधुनिक इम्यूलेशन',
+  'lumen.calendar.category.retro': 'रेट्रो इम्यूलेशन',
+  'lumen.calendar.changedFrom':
+    '{changed} को तारीख {previous} से बदलकर {date} कर दी गई।',
+  'lumen.calendar.changedTo': '{changed} को बदलकर {date} कर दी गई',
+  'lumen.calendar.dateType.albumRelease': 'एल्बम रिलीज़',
+  'lumen.calendar.dateType.bookRelease': 'पुस्तक का प्रकाशन',
+  'lumen.calendar.dateType.digitalRelease': 'डिजिटल रिलीज़',
+  'lumen.calendar.dateType.episodeRelease': 'एपिसोड रिलीज़',
+  'lumen.calendar.dateType.gameRelease': 'गेम रिलीज़',
+  'lumen.calendar.dateType.issueRelease': 'अंक का प्रकाशन',
+  'lumen.calendar.dateType.physicalRelease': 'भौतिक संस्करण की रिलीज़',
+  'lumen.calendar.dateType.theatricalRelease': 'सिनेमाघरों में रिलीज़',
+  'lumen.calendar.description':
+    'मीडिया हासिल करने के लिए इस्तेमाल की जाने वाली आपकी सेवाओं से फ़िल्मों, श्रृंखलाओं, संगीत, पुस्तकों, कॉमिक्स, पत्रिकाओं, PC गेम और इम्यूलेशन की आगामी रिलीज़।',
+  'lumen.calendar.episode': 'सीज़न {season}, एपिसोड {episode}',
+  'lumen.calendar.filters': 'कैलेंडर फ़िल्टर',
+  'lumen.calendar.includeUnmonitored':
+    'निगरानी में न रखे गए शीर्षक भी शामिल करें',
+  'lumen.calendar.invalidResponse': 'रिलीज़ कैलेंडर से अमान्य जवाब मिला।',
+  'lumen.calendar.loading': 'रिलीज़ लोड हो रही हैं…',
+  'lumen.calendar.media.albums': 'संगीत एल्बम',
+  'lumen.calendar.media.allMedia': 'सभी मीडिया',
+  'lumen.calendar.media.books': 'पुस्तकें',
+  'lumen.calendar.media.comics': 'कॉमिक्स',
+  'lumen.calendar.media.games': 'गेम और इम्यूलेशन',
+  'lumen.calendar.media.magazines': 'पत्रिकाएँ',
+  'lumen.calendar.media.movies': 'फ़िल्में',
+  'lumen.calendar.media.series': 'श्रृंखला',
+  'lumen.calendar.mediaType': 'मीडिया का प्रकार',
+  'lumen.calendar.month': 'महीना',
+  'lumen.calendar.myRequests': 'मेरे अनुरोध',
+  'lumen.calendar.nextMonth': 'अगला महीना',
+  'lumen.calendar.noMatches':
+    'चुने गए महीने और दायरे से मेल खाने वाली कोई रिलीज़ नहीं मिली।',
+  'lumen.calendar.noReturned':
+    'जिन स्रोतों ने जवाब दिया, उनसे कोई रिलीज़ नहीं मिली।',
+  'lumen.calendar.partialSources':
+    'रिलीज़ के कुछ स्रोतों से संपर्क नहीं हो सका। हो सकता है उनकी रिलीज़ यहाँ न दिखें।',
+  'lumen.calendar.partialTitle': 'रिलीज़ के कुछ स्रोतों से संपर्क नहीं हो सका।',
+  'lumen.calendar.partialBody': 'उनकी रिलीज़ शायद न दिखें।',
+  'lumen.calendar.previousMonth': 'पिछला महीना',
+  'lumen.calendar.releases': 'रिलीज़',
+  'lumen.calendar.requestedFor': '{platform} के लिए अनुरोध किया गया',
+  'lumen.calendar.retryFailed':
+    'फिर से कोशिश नाकाम रही: {error} पिछले नतीजे दिखाए जा रहे हैं।',
+  'lumen.calendar.scope': 'दायरा',
+  'lumen.calendar.showMore': 'और रिलीज़ दिखाएँ',
+  'lumen.calendar.title': 'रिलीज़ कैलेंडर',
+  'lumen.calendar.truncated':
+    'नतीजों की सीमा पूरी हो गई है। और रिलीज़ देखने के लिए मीडिया का प्रकार चुनें।',
+  'lumen.calendar.upcoming': 'आने वाली रिलीज़',
+  'lumen.cards.titleView': 'शीर्षक का दिखना',
+  'lumen.cards.titleViewAction': '{view}: {action}',
+  'lumen.cards.titleViewAlways': 'पोस्टर के शीर्षक हमेशा दिखाएँ',
+  'lumen.cards.titleViewOnHover':
+    'पोस्टर पर कर्सर लाने या फ़ोकस करने पर शीर्षक दिखाएँ',
+  'lumen.cards.outOn': '{date} को रिलीज़',
+  'lumen.cards.requestEarly': 'पहले से अनुरोध करें',
+  'lumen.cards.ebook': 'ई-बुक',
+  'lumen.cards.audiobook': 'ऑडियोबुक',
+  'lumen.cards.requestFormat': '{format} का अनुरोध करें',
+  'lumen.cards.requestAnyway': 'फिर भी अनुरोध करें',
+  'lumen.cards.bookRequested': '{title} का अनुरोध किया गया · {format}',
+  'lumen.cards.requestBookAnywayLabel':
+    'लाइब्रेरी में {title} की स्थिति पता नहीं है; फिर भी अनुरोध करें',
+  'lumen.cards.requestBookFormatLabel': '{title} ({format}) का अनुरोध करें',
+  'lumen.cards.listen': 'सुनें',
+  'lumen.cards.read': 'पढ़ें',
+  'lumen.cards.chooseNarrator': 'वाचक चुनें',
+  'lumen.requestSummary.season': 'सीज़न {numbers}',
+  'lumen.requestSummary.seasons': 'सीज़न {numbers}',
+  'lumen.requestSummary.title4k': '{title} 4K में',
+  'lumen.requestSummary.requestedSeasons':
+    '{title} का अनुरोध किया गया · {seasons}',
+  'lumen.requestSummary.submitted': '{title} का अनुरोध भेज दिया गया',
+  'lumen.requestSummary.approvalRequested': '{title} के लिए मंज़ूरी माँगी गई',
+  'lumen.requestSummary.movieRequested': '{title} का अनुरोध किया गया',
+  'lumen.requestSummary.movieRequested4k':
+    '{title} को 4K में जोड़ने का अनुरोध किया गया',
+  'lumen.requestSummary.episodesRequested':
+    '{title} के एपिसोड का अनुरोध किया गया',
+  'lumen.category.adminHelp':
+    'कोई व्यवस्थापक SeerrNG में सेटिंग्स › सामान्य › मीडिया श्रेणियाँ पर जाकर इसे चालू कर सकता है।',
+  'lumen.category.backDiscover': 'खोजें और जानें पर लौटें',
+  'lumen.category.disabledForAccount': 'यह श्रेणी आपके खाते के लिए बंद है।',
+  'lumen.clientTokens.access': 'पहुँच',
+  'lumen.clientTokens.copied': 'टोकन कॉपी हो गया।',
+  'lumen.clientTokens.copyFailure': 'फ़ील्ड से टोकन खुद कॉपी करें।',
+  'lumen.clientTokens.copyToken': 'टोकन कॉपी करें',
+  'lumen.clientTokens.createFailure':
+    'टोकन बनने की पुष्टि नहीं हो सकी। दोबारा कोशिश करने से पहले अपनी टोकन सूची देखें।',
+  'lumen.clientTokens.createToken': 'टोकन बनाएँ',
+  'lumen.clientTokens.day': '{count} दिन',
+  'lumen.clientTokens.days': '{count} दिन',
+  'lumen.clientTokens.description':
+    'अपने खाते की ‘खोजें और जानें’ या ‘अनुरोध’ की अनुमति देकर किसी क्लाइंट को जोड़ें। एक समय में ज़्यादा से ज़्यादा दस ऐसे टोकन रख सकते हैं जिनकी अवधि अभी खत्म नहीं हुई है। पासवर्ड बदलने पर ये टोकन अमान्य हो जाते हैं।',
+  'lumen.clientTokens.discover': 'खोजें और जानें',
+  'lumen.clientTokens.discoverAndRequest': 'खोजें और जानें + अनुरोध',
+  'lumen.clientTokens.discoverOnly': 'सिर्फ़ खोजें और जानें',
+  'lumen.clientTokens.dismissToken': 'टोकन छिपाएँ',
+  'lumen.clientTokens.empty': 'अभी कोई क्लाइंट टोकन नहीं है।',
+  'lumen.clientTokens.expired': 'अवधि खत्म',
+  'lumen.clientTokens.expires': 'अवधि खत्म होगी',
+  'lumen.clientTokens.expiresAfter': 'अवधि खत्म होने तक का समय',
+  'lumen.clientTokens.keepToken': 'टोकन रखें',
+  'lumen.clientTokens.limitReached':
+    'नया क्लाइंट टोकन बनाने से पहले किसी मौजूदा टोकन को रद्द करें।',
+  'lumen.clientTokens.loadFailureTitle': 'क्लाइंट टोकन लोड नहीं हो सके',
+  'lumen.clientTokens.loadForbidden': 'आपको ऐसा करने की अनुमति नहीं है।',
+  'lumen.clientTokens.loadNetworkFailure':
+    'सर्वर से कनेक्ट नहीं हो सका। अपना कनेक्शन जाँचें और दोबारा कोशिश करें।',
+  'lumen.clientTokens.loadOffline':
+    'आप ऑफ़लाइन हैं। अपना कनेक्शन जाँचें और दोबारा कोशिश करें।',
+  'lumen.clientTokens.loadRateLimited':
+    'बहुत ज़्यादा रिक्वेस्ट भेजी गई हैं। एक मिनट रुककर दोबारा कोशिश करें।',
+  'lumen.clientTokens.loadServerFailure':
+    'सर्वर में समस्या आई। थोड़ी देर में दोबारा कोशिश करें।',
+  'lumen.clientTokens.loadSessionExpired':
+    'आपका सत्र खत्म हो गया है। फिर से साइन इन करें।',
+  'lumen.clientTokens.loadTimeout':
+    'सर्वर ने जवाब देने में बहुत देर की। दोबारा कोशिश करें।',
+  'lumen.clientTokens.loadUnknownFailure': 'लोड नहीं हो सका',
+  'lumen.clientTokens.loading': 'क्लाइंट टोकन लोड हो रहे हैं…',
+  'lumen.clientTokens.newToken': 'नया टोकन',
+  'lumen.clientTokens.newTokenLabel': 'नया क्लाइंट टोकन',
+  'lumen.clientTokens.request': 'अनुरोध',
+  'lumen.clientTokens.requestOnly': 'सिर्फ़ अनुरोध',
+  'lumen.clientTokens.retry': 'फिर कोशिश करें',
+  'lumen.clientTokens.revoke': 'रद्द करें',
+  'lumen.clientTokens.revokeBody': '“{name}” की पहुँच तुरंत खत्म हो जाएगी।',
+  'lumen.clientTokens.revokeFailure':
+    'टोकन रद्द होने की पुष्टि नहीं हो सकी। दोबारा कोशिश करने से पहले सूची रीफ़्रेश करें।',
+  'lumen.clientTokens.revokeNamed': 'टोकन {name} रद्द करें',
+  'lumen.clientTokens.revokeTitle': 'क्या यह टोकन रद्द करें?',
+  'lumen.clientTokens.revokeToken': 'टोकन रद्द करें',
+  'lumen.clientTokens.revoked': 'टोकन रद्द हो गया।',
+  'lumen.clientTokens.secretShownOnce':
+    'यह टोकन अभी कॉपी करें। SeerrNG इसे सिर्फ़ एक बार दिखाता है।',
+  'lumen.clientTokens.title': 'क्लाइंट टोकन',
+  'lumen.clientTokens.tokenName': 'टोकन का नाम',
+  'lumen.clientTokens.yourTokens': 'आपके टोकन',
+  'lumen.collectors.description':
+    'यहाँ वे रिलीज़ हैं जिन्हें आपके फ़ॉलो किए हुए संग्रहकर्ता साझा कर रहे हैं। हर रिलीज़ के साथ बताया गया है कि वह यहाँ क्यों दिख रही है।',
+  'lumen.collectors.empty':
+    'आपके फ़ॉलो किए हुए संग्रहकर्ता अभी कुछ साझा नहीं कर रहे हैं।',
+  'lumen.collectors.followArtist': 'कलाकार की रिलीज़ फ़ॉलो करें',
+  'lumen.collectors.followFailed': 'कलाकार को फ़ॉलो नहीं कर सके।',
+  'lumen.collectors.followNotConfirmed': 'फ़ॉलो करने की पुष्टि नहीं हुई।',
+  'lumen.collectors.followedNotice': 'कलाकार को फ़ॉलो कर लिया गया।',
+  'lumen.collectors.following': 'फ़ॉलो कर रहे हैं',
+  'lumen.collectors.followingProgress': 'फ़ॉलो किया जा रहा है…',
+  'lumen.collectors.noAlbum': 'कैटलॉग में मेल खाता एल्बम नहीं मिला',
+  'lumen.collectors.openAlbum': 'एल्बम खोलें',
+  'lumen.collectors.openSettings': 'Soulseek की सेटिंग्स खोलें',
+  'lumen.collectors.sharedMany': '{count} भरोसेमंद संग्रहकर्ताओं ने साझा किया',
+  'lumen.collectors.sharedOne': '{count} भरोसेमंद संग्रहकर्ता ने साझा किया',
+  'lumen.collectors.title': 'संग्रहकर्ताओं की पसंद',
+  'lumen.collectors.unavailable':
+    'संग्रहकर्ताओं की पसंद देखने के लिए slskdN में सोशल फ़ेडरेशन चालू होना चाहिए। कोई व्यवस्थापक इसे सेटिंग्स → सेवाएँ में कनेक्ट कर सकता है।',
+  'lumen.collectors.what': 'संग्रहकर्ताओं की पसंद',
+  'lumen.common.request': 'अनुरोध करें',
+  'lumen.common.requestFailed': 'अनुरोध नहीं भेजा जा सका।',
+  'lumen.common.requestSubmitted': 'अनुरोध भेज दिया गया।',
+  'lumen.common.retry': 'फिर कोशिश करें',
+  'lumen.detail.advancedOptions': 'अनुरोध के उन्नत विकल्प',
+  'lumen.detail.confirmPinFailure':
+    'सहेजी गई «{preference}» प्राथमिकता की पुष्टि नहीं हो सकी।',
+  'lumen.detail.creditPreference': 'क्रेडिट',
+  'lumen.detail.crew': 'निर्माण दल',
+  'lumen.detail.default': 'डिफ़ॉल्ट',
+  'lumen.detail.folder': 'फ़ोल्डर',
+  'lumen.detail.ignoreQuota': 'अनुरोध की सीमा अनदेखी करें',
+  'lumen.detail.keepOpen': '{label} खुला रखें',
+  'lumen.detail.loadMovie': 'यह फ़िल्म लोड नहीं हो सकी',
+  'lumen.detail.loadSeries': 'यह श्रृंखला लोड नहीं हो सकी',
+  'lumen.detail.movieDetails': 'फ़िल्म का विवरण',
+  'lumen.detail.movieDetailsPreference': 'फ़िल्म का विवरण',
+  'lumen.movie.collection': 'संग्रह',
+  'lumen.movie.collectionSize': 'संग्रह में फ़िल्में: {count}',
+  'lumen.movie.collectionLoading': 'संग्रह का विवरण लोड हो रहा है…',
+  'lumen.movie.collectionLoadFailed': 'संग्रह का विवरण लोड नहीं हो सका।',
+  'lumen.detail.tvDetails': 'श्रृंखला का विवरण',
+  'lumen.detail.tvDetailsPreference': 'श्रृंखला का विवरण',
+  'lumen.detail.bookDetails': 'पुस्तक का विवरण',
+  'lumen.detail.bookDetailsPreference': 'पुस्तक का विवरण',
+  'lumen.detail.albumDetails': 'एल्बम का विवरण',
+  'lumen.detail.albumDetailsPreference': 'एल्बम का विवरण',
+  'lumen.detail.artistListPreference': 'कलाकारों की सूची',
+  'lumen.detail.collectionPreference': 'संग्रह',
+  'lumen.bookDetail.collectionTitle': 'संग्रह',
+  'lumen.bookDetail.collectionSize': 'संग्रह में {count} पुस्तकें',
+  'lumen.bookDetail.loadingCollection': 'संग्रह लोड हो रहा है…',
+  'lumen.detail.languageProfile': 'भाषा प्रोफ़ाइल',
+  'lumen.detail.loadingServers': 'सर्वर लोड हो रहे हैं…',
+  'lumen.detail.me': 'मैं',
+  'lumen.detail.metadataLanguage': 'मेटाडेटा की भाषा',
+  'lumen.detail.noCredits': 'क्रेडिट उपलब्ध नहीं हैं।',
+  'lumen.detail.noServer':
+    'चुनने के लिए कोई {service} सर्वर नहीं है; SeerrNG अपनी डिफ़ॉल्ट सेटिंग इस्तेमाल करता है।',
+  'lumen.detail.noSubjectTags': 'कोई विषय टैग नहीं है।',
+  'lumen.detail.overview': 'सारांश',
+  'lumen.detail.overviewUnavailable': 'सारांश उपलब्ध नहीं है',
+  'lumen.detail.overviewPreference': 'सारांश',
+  'lumen.detail.openFullCast': 'सभी कलाकार देखें',
+  'lumen.detail.openFullCrew': 'टीम के सभी सदस्य देखें',
+  'lumen.detail.quality': 'गुणवत्ता',
+  'lumen.detail.requestAs': 'किसकी ओर से अनुरोध करें',
+  'lumen.detail.requestTags': 'अनुरोध के टैग',
+  'lumen.detail.savePinFailure':
+    '“{preference}” की पसंद सहेजी नहीं जा सकी। फिर से कोशिश करें।',
+  'lumen.detail.seasonOrder': 'सीज़न का क्रम',
+  'lumen.detail.server': 'सर्वर',
+  'lumen.detail.showAllCredits': 'सभी {count} क्रेडिट दिखाएँ',
+  'lumen.detail.showFewerCredits': 'कम क्रेडिट दिखाएँ',
+  'lumen.detail.showSubjectTags': 'विषय टैग दिखाएँ',
+  'lumen.detail.sonarrDefault': 'Sonarr का डिफ़ॉल्ट',
+  'lumen.detail.starring': 'मुख्य कलाकार',
+  'lumen.detail.subjectTagPreference': 'विषय टैग',
+  'lumen.detail.subjectTags': 'विषय टैग',
+  'lumen.detail.trailer': 'ट्रेलर',
+  'lumen.discover.added': '{date} को जोड़ा गया',
+  'lumen.discover.browseByGenre': 'शैली के अनुसार देखें',
+  'lumen.discover.discoverTitles': 'शीर्षक खोजें',
+  'lumen.discover.newOn': '{server} पर नया',
+  'lumen.discover.noPopularTitles': 'कोई लोकप्रिय शीर्षक उपलब्ध नहीं है',
+  'lumen.discover.popularBooks': 'लोकप्रिय पुस्तकें',
+  'lumen.discover.searchVideo': 'फ़िल्में और श्रृंखलाएँ…',
+  'lumen.discover.shelfLoadFailed': 'यह शेल्फ़ लोड नहीं हो सकी',
+  'lumen.discover.trending': 'ट्रेंडिंग',
+  'lumen.discover.trendingThisWeek': 'इस हफ़्ते ट्रेंडिंग',
+  'lumen.discoveryAccounts.accountsWhat': 'ट्रैकिंग खाते',
+  'lumen.discoveryAccounts.allowWrites': '{provider} में बदलाव की अनुमति दें',
+  'lumen.discoveryAccounts.anilistIncomplete':
+    'AniList का प्राधिकरण पूरा नहीं हुआ।',
+  'lumen.discoveryAccounts.applicationUrl':
+    'Trakt को जोड़ने के लिए, SeerrNG ऐप के लिए सेट किए गए URL पर Lumen खोलें।',
+  'lumen.discoveryAccounts.askAdministrator':
+    'अपने SeerrNG एडमिन से इंटीग्रेशन सेट अप करने को कहें।',
+  'lumen.discoveryAccounts.authorizationCode': '{provider} का प्राधिकरण कोड',
+  'lumen.discoveryAccounts.authorizeProvider': '{provider} पर अनुमति दें',
+  'lumen.discoveryAccounts.cancel': 'रद्द करें',
+  'lumen.discoveryAccounts.cancelConnection': '{provider} कनेक्शन रद्द करें',
+  'lumen.discoveryAccounts.completeConnection': '{provider} कनेक्शन पूरा करें',
+  'lumen.discoveryAccounts.configurationWhat': 'ट्रैकिंग सेवा की सेटिंग',
+  'lumen.discoveryAccounts.connect': '{provider} जोड़ें',
+  'lumen.discoveryAccounts.connectFailure': '{provider} को जोड़ नहीं सके।',
+  'lumen.discoveryAccounts.disconnectBody':
+    'SeerrNG इस ट्रैकिंग खाते का इस्तेमाल बंद कर देगा।',
+  'lumen.discoveryAccounts.disconnectConfirm': 'कनेक्शन हटाएँ',
+  'lumen.discoveryAccounts.disconnectProvider': '{provider} का कनेक्शन हटाएँ',
+  'lumen.discoveryAccounts.disconnectTitle': '{provider} का कनेक्शन हटाएँ?',
+  'lumen.discoveryAccounts.empty': 'कोई ट्रैकिंग खाता जुड़ा नहीं है।',
+  'lumen.discoveryAccounts.errorNetwork':
+    'सर्वर से संपर्क नहीं हो सका। अपना कनेक्शन जाँचें और फिर कोशिश करें।',
+  'lumen.discoveryAccounts.errorOffline':
+    'आप ऑफ़लाइन हैं। अपना कनेक्शन जाँचें और फिर कोशिश करें।',
+  'lumen.discoveryAccounts.errorPermission': 'आपको ऐसा करने की अनुमति नहीं है।',
+  'lumen.discoveryAccounts.errorRateLimit':
+    'बहुत ज़्यादा अनुरोध भेजे गए हैं। एक मिनट रुककर फिर कोशिश करें।',
+  'lumen.discoveryAccounts.errorServer':
+    'सर्वर में समस्या आई। थोड़ी देर बाद फिर कोशिश करें।',
+  'lumen.discoveryAccounts.errorSession':
+    'आपका सत्र खत्म हो गया है। फिर से साइन इन करें।',
+  'lumen.discoveryAccounts.errorTimeout':
+    'सर्वर ने जवाब देने में बहुत देर लगाई। फिर कोशिश करें।',
+  'lumen.discoveryAccounts.heading': 'ट्रैकिंग खाते',
+  'lumen.discoveryAccounts.invalidAniListLink':
+    'AniList का प्राधिकरण लिंक अमान्य है।',
+  'lumen.discoveryAccounts.invalidResponse':
+    'ट्रैकिंग खाते से मिला जवाब अमान्य है।',
+  'lumen.discoveryAccounts.invalidSimklCode': 'Simkl का डिवाइस कोड अमान्य है।',
+  'lumen.discoveryAccounts.invalidTraktLink':
+    'Trakt का प्राधिकरण लिंक अमान्य है।',
+  'lumen.discoveryAccounts.keepConnected': 'कनेक्शन बनाए रखें',
+  'lumen.discoveryAccounts.loading': 'ट्रैकिंग खाते लोड हो रहे हैं…',
+  'lumen.discoveryAccounts.openDiscoverySettings': 'खोज की सेटिंग खोलें',
+  'lumen.discoveryAccounts.providerUpdateFailure':
+    'ट्रैकिंग खाता अपडेट नहीं हो सका।',
+  'lumen.discoveryAccounts.reconnect': '{provider} से फिर जुड़ें',
+  'lumen.discoveryAccounts.setupRequiredPlural':
+    'कनेक्ट करने से पहले {providers} को सेट अप करना होगा।',
+  'lumen.discoveryAccounts.setupRequiredSingular':
+    'कनेक्ट करने से पहले {providers} को सेट अप करना होगा।',
+  'lumen.discoveryAccounts.simklExpired':
+    'Simkl की अनुमति की समय-सीमा खत्म हो गई है। नए कोड के लिए फिर से शुरू करें।',
+  'lumen.discoveryAccounts.simklInstruction':
+    'Simkl पर {code} डालें। यह कोड {time} तक मान्य है।',
+  'lumen.discoveryAccounts.startFailure':
+    '{provider} से अनुमति लेने की प्रक्रिया शुरू नहीं हो सकी।',
+  'lumen.discoveryAccounts.traktDenied': 'Trakt की अनुमति नहीं मिली।',
+  'lumen.discoveryAccounts.traktExpired':
+    'Trakt की अनुमति की समय-सीमा खत्म हो गई है। फिर से शुरू करें।',
+  'lumen.discoveryAccounts.traktIncomplete':
+    'Trakt से अनुमति लेने की प्रक्रिया पूरी नहीं हुई।',
+  'lumen.discoveryRegions.any.language': 'कोई भी भाषा',
+  'lumen.discoveryRegions.any.region': 'कोई भी क्षेत्र',
+  'lumen.discoveryRegions.confirmFailure':
+    'खोज की सेव की गई सेटिंग की पुष्टि नहीं हो सकी।',
+  'lumen.discoveryRegions.field.blocklistLanguage': 'ब्लॉकलिस्ट की भाषा',
+  'lumen.discoveryRegions.field.blocklistRegion': 'ब्लॉकलिस्ट का क्षेत्र',
+  'lumen.discoveryRegions.field.discoverRegion': 'खोज का क्षेत्र',
+  'lumen.discoveryRegions.field.originalLanguage': 'मूल भाषा',
+  'lumen.discoveryRegions.field.streamingRegion': 'स्ट्रीमिंग का क्षेत्र',
+  'lumen.discoveryRegions.languages': 'भाषाएँ',
+  'lumen.discoveryRegions.loading': 'खोज के क्षेत्र की सेटिंग लोड हो रही हैं…',
+  'lumen.discoveryRegions.regions': 'क्षेत्र',
+  'lumen.discoveryRegions.save': 'खोज के क्षेत्र की सेटिंग सेव करें',
+  'lumen.discoveryRegions.saveFailure':
+    'खोज के क्षेत्र की सेटिंग सेव नहीं हो सकीं।',
+  'lumen.discoveryRegions.saved': 'खोज के क्षेत्र की सेटिंग सेव हो गई हैं।',
+  'lumen.discoveryRegions.settings': 'खोज के क्षेत्र की सेटिंग',
+  'lumen.discoveryRegions.title': 'खोज के क्षेत्र और भाषाएँ',
+  'lumen.discoveryRegions.visibility.hideAvailable': 'उपलब्ध शीर्षक छिपाएँ',
+  'lumen.discoveryRegions.visibility.hideBlocklisted':
+    'ब्लॉकलिस्ट संभालने वालों से ब्लॉकलिस्ट में शामिल शीर्षक छिपाएँ',
+  'lumen.discoveryRegions.visibility.hideRequested':
+    'वे शीर्षक छिपाएँ जिनके लिए अनुरोध किया गया है',
+  'lumen.discoveryRegions.visibility.includeAdult':
+    'TMDB की खोज और सुझावों में वयस्क सामग्री शामिल करें',
+  'lumen.downloads.actionFailed':
+    'कार्रवाई की पुष्टि नहीं हो सकी: {message} दोबारा कोशिश करने से पहले मौजूदा चेतावनी देखें।',
+  'lumen.downloads.page': 'पेज {page}',
+  'lumen.downloads.previewFailed': 'इन फ़ाइलों का प्रीव्यू नहीं दिखाया जा सका।',
+  'lumen.downloads.previewLoading': 'फ़ाइल का प्रीव्यू लोड हो रहा है…',
+  'lumen.downloads.searchFailed': 'इस सेवा की लाइब्रेरी में खोज नहीं हो सकी।',
+  'lumen.error.loadFailed': 'यह सामग्री लोड नहीं हो सकी।',
+  'lumen.error.loadWhat': '{what} लोड करने में समस्या हुई',
+  'lumen.error.what.gameContent': 'गेम के संस्करण और ऐड-ऑन',
+  'lumen.error.what.movieProviders': 'फ़िल्मों के प्रदाता',
+  'lumen.error.what.seriesProviders': 'श्रृंखलाओं के प्रदाता',
+  'lumen.error.what.thisPage': 'यह पेज',
+  'lumen.error.what.platformMatches': 'प्लैटफ़ॉर्म के मिलान',
+  'lumen.error.what.sportarrIntegration': 'Sportarr इंटीग्रेशन',
+  'lumen.error.what.setupSettings': 'सेटअप की सेटिंग',
+  'lumen.error.what.setup': 'सेटअप',
+  'lumen.error.what.accessRequests': 'टीवी ऐक्सेस के अनुरोध',
+  'lumen.error.noPermission': 'आपको ऐसा करने की अनुमति नहीं है।',
+  'lumen.error.offline':
+    'आप ऑफ़लाइन हैं। अपना कनेक्शन जाँचें और फिर कोशिश करें।',
+  'lumen.error.rateLimited':
+    'बहुत ज़्यादा अनुरोध भेजे गए हैं। एक मिनट रुककर फिर कोशिश करें।',
+  'lumen.error.requestFailed': 'अनुरोध पूरा नहीं हो सका। फिर कोशिश करें।',
+  'lumen.error.serverProblem':
+    'सर्वर में कोई समस्या आई। थोड़ी देर में फिर कोशिश करें।',
+  'lumen.error.serverUnreachable':
+    'सर्वर से कनेक्ट नहीं हो सका। अपना कनेक्शन जाँचें और फिर कोशिश करें।',
+  'lumen.error.sessionEnded': 'आपका सत्र खत्म हो गया है। फिर से साइन इन करें।',
+  'lumen.error.timeout': 'सर्वर ने समय पर जवाब नहीं दिया। फिर कोशिश करें।',
+  'lumen.pageBoundary.body':
+    'Lumen के बाकी पेज काम कर रहे हैं। फिर कोशिश करें या कोई दूसरा पेज चुनें।',
+  'lumen.pageBoundary.reload': 'फिर से लोड करें',
+  'lumen.pageBoundary.title': 'इस पेज पर कुछ गड़बड़ी हुई',
+  'lumen.followButton.follow': 'फ़ॉलो करें',
+  'lumen.followButton.followFutureVolumes': 'आने वाले खंड फ़ॉलो करें',
+  'lumen.followButton.followNarrator': '{name} को फ़ॉलो करें',
+  'lumen.followButton.followStoryExpansions': 'कहानी के विस्तार फ़ॉलो करें',
+  'lumen.followButton.following': 'फ़ॉलो कर रहे हैं',
+  'lumen.followButton.confirmFailure':
+    'फ़ॉलो की स्थिति में बदलाव की पुष्टि नहीं हो सकी। फिर से लोड करके कोशिश करें।',
+  'lumen.followButton.statusRefreshed':
+    'फ़ॉलो की स्थिति रीफ़्रेश हो गई है। देखें कि अब कौन-सा विकल्प उपलब्ध है।',
+  'lumen.followButton.retryStatus': 'फ़ॉलो की स्थिति फिर जाँचें',
+  'lumen.followButton.updateFailed': 'फ़ॉलो की स्थिति अपडेट नहीं हो सकी',
+  'lumen.following.accessRequired':
+    'फ़ॉलो करने के लिए मीडिया का अनुरोध करने की अनुमति चाहिए।',
+  'lumen.following.description':
+    'जिन लोगों, प्रोडक्शन कंपनियों, नेटवर्क, शैलियों, वाचकों, श्रृंखलाओं, गेम, कलाकारों और प्रोजेक्ट को आप फ़ॉलो करते हैं, उनसे जुड़ी खबरें। हर अपडेट में बताया जाता है कि वह आपको क्यों दिख रहा है।',
+  'lumen.following.from': '{subject} से',
+  'lumen.following.howBody':
+    'किसी व्यक्ति, प्रोडक्शन कंपनी, नेटवर्क, शैली, वाचक, श्रृंखला, गेम, कलाकार या पैच प्रोजेक्ट के लिए ‘फ़ॉलो करें’ दबाएँ। पहली जाँच में हर मीडिया प्रकार के अधिकतम तीन ऐसे शीर्षक दिख सकते हैं जो जल्द रिलीज़ होने वाले हैं। बाद की जाँचों में हाल ही में रिलीज़ हुए या आने वाले नए शीर्षक जुड़ते हैं। SeerrNG लगभग हर 30 मिनट में जाँच करता है। रिलीज़ की तारीख दिखने का मतलब यह नहीं है कि वह शीर्षक लाइब्रेरी में उपलब्ध है। आपकी ओर से कोई अनुरोध तब तक नहीं भेजा जाता, जब तक आप ‘अपने आप अनुरोध करें’ चालू नहीं करते। यह विकल्प सिर्फ़ पुस्तकों के लिए है।',
+  'lumen.following.howHeading': 'फ़ॉलो करने की सुविधा कैसे काम करती है',
+  'lumen.following.loadingSubscriptions':
+    'फ़ॉलो की गई चीज़ों की सूची लोड हो रही है…',
+  'lumen.following.loadingUpdates': 'अपडेट लोड हो रहे हैं…',
+  'lumen.following.markAllSeen': 'सभी को देखा हुआ चिह्नित करें ({count})',
+  'lumen.following.markSeen': 'देखा हुआ चिह्नित करें: {title}',
+  'lumen.following.markSeenButton': 'देखा हुआ चिह्नित करें',
+  'lumen.following.nextPage': 'अगला पेज',
+  'lumen.following.noSubscriptions': 'आपने अभी तक किसी को फ़ॉलो नहीं किया है।',
+  'lumen.following.noUpdates': 'इस पेज पर कोई अपडेट नहीं है।',
+  'lumen.following.empty':
+    'आप जो फ़ॉलो करते हैं, उससे जुड़ा कोई अपडेट अभी नहीं है।',
+  'lumen.following.notifyMe': 'मुझे सूचना दें',
+  'lumen.following.previousPage': 'पिछला पेज',
+  'lumen.following.reason.collectorsAreSharing':
+    'आप जिन संग्रहकर्ताओं को फ़ॉलो करते हैं, वे {title} साझा कर रहे हैं।',
+  'lumen.following.reason.fullCastProduction':
+    '{title} का कई कलाकारों की आवाज़ों वाला संस्करण उपलब्ध है।',
+  'lumen.following.reason.newArtistRelease':
+    '{artist} ने {title} रिलीज़ किया है।',
+  'lumen.following.reason.newBookByAuthor': '{author} की नई रचना: {title}।',
+  'lumen.following.reason.newBookByNarrator':
+    '{narrator} की आवाज़ में नई ऑडियोबुक: {title}।',
+  'lumen.following.reason.newExpansion': '{game} के लिए नई सामग्री: {title}।',
+  'lumen.following.reason.newFranchiseRelation':
+    '{franchise} में नया संबंध: {relation}।',
+  'lumen.following.reason.newNarrationAvailable':
+    '{title} का एक और वाचन उपलब्ध है: {narrators}।',
+  'lumen.following.reason.newPatchVersion':
+    '{game} के लिए {project} का वर्शन {version} उपलब्ध है।',
+  'lumen.following.reason.newVideoTitle':
+    '{subject} से जुड़ी नई फ़िल्म या श्रृंखला: {title} ({date})।',
+  'lumen.following.reason.newVolumeReleased':
+    '{series} का नया खंड {language} में आ गया है: {title}।',
+  'lumen.following.reason.nextVolumeAnnounced':
+    '{series} के अगले खंड की {language} में घोषणा हुई है: {title}।',
+  'lumen.following.reason.savedDiscoveryMatch':
+    '“{discovery}” से मेल खाता नया नतीजा: {attributes}।',
+  'lumen.following.reason.upcomingVideoTitle':
+    '{subject} से जुड़ी आने वाली फ़िल्म या श्रृंखला: {title} ({date})।',
+  'lumen.following.reason.videoReleaseDateReached':
+    '{subject} से जुड़े {title} की दर्ज रिलीज़ तारीख ({date}) बीत चुकी है।',
+  'lumen.following.requestAutomatically': 'अपने आप अनुरोध करें',
+  'lumen.following.saveFailure': 'बदलाव सहेजा नहीं जा सका',
+  'lumen.following.stopFollowing': 'फ़ॉलो करना बंद करें',
+  'lumen.following.stopFollowingSubject': 'फ़ॉलो करना बंद करें: {subject}',
+  'lumen.following.updates': 'आपके लिए नया',
+  'lumen.following.whatYouFollow': 'आप क्या फ़ॉलो करते हैं',
+  'lumen.franchise.addError': 'संबंध जोड़ा नहीं जा सका',
+  'lumen.franchise.addRelationship': 'संबंध जोड़ें',
+  'lumen.franchise.backToSeries': 'श्रृंखला पर वापस जाएँ',
+  'lumen.franchise.cancel': 'रद्द करें',
+  'lumen.franchise.catalogueId': 'कैटलॉग आईडी',
+  'lumen.franchise.confidence': 'विश्वसनीयता',
+  'lumen.franchise.confidence.high': 'उच्च विश्वसनीयता',
+  'lumen.franchise.confidence.low': 'कम विश्वसनीयता',
+  'lumen.franchise.confidence.moderate': 'मध्यम विश्वसनीयता',
+  'lumen.franchise.confirm': 'पुष्टि करें',
+  'lumen.franchise.evidence': 'साक्ष्य',
+  'lumen.franchise.forTitle': '{title} की फ़्रैंचाइज़ी',
+  'lumen.franchise.format.audiobook': 'ऑडियोबुक',
+  'lumen.franchise.format.ebook': 'ई-बुक',
+  'lumen.franchise.group.adaptation': 'रूपांतरण',
+  'lumen.franchise.group.prequel': 'प्रीक्वल',
+  'lumen.franchise.group.related': 'संबंधित शीर्षक',
+  'lumen.franchise.group.sequel': 'सीक्वल',
+  'lumen.franchise.group.sideStory': 'पूरक कहानियाँ',
+  'lumen.franchise.group.soundtracks': 'साउंडट्रैक',
+  'lumen.franchise.group.source': 'मूल सामग्री',
+  'lumen.franchise.hide': 'छिपाएँ',
+  'lumen.franchise.invalid': 'फ़्रैंचाइज़ का शीर्षक मान्य नहीं है।',
+  'lumen.franchise.loading': 'फ़्रैंचाइज़ लोड हो रही है…',
+  'lumen.franchise.mediaType': 'मीडिया का प्रकार',
+  'lumen.franchise.noAniListMatch':
+    'AniList पर कोई मेल नहीं मिला। चुने हुए लिंक फिर भी उपलब्ध हो सकते हैं।',
+  'lumen.franchise.noRelationships': 'फ़्रैंचाइज़ में कोई संबंध नहीं मिला।',
+  'lumen.franchise.relatedTitle': 'संबंधित शीर्षक',
+  'lumen.franchise.relation.adaptation': 'रूपांतरण',
+  'lumen.franchise.relation.prequel': 'प्रीक्वल',
+  'lumen.franchise.relation.sameFranchise': 'उसी फ़्रैंचाइज़ का हिस्सा',
+  'lumen.franchise.relation.sequel': 'सीक्वल',
+  'lumen.franchise.relation.sideStory': 'पूरक कहानी',
+  'lumen.franchise.relation.soundtrack': 'साउंडट्रैक',
+  'lumen.franchise.relation.sourceMaterial': 'मूल सामग्री',
+  'lumen.franchise.relationship': 'संबंध',
+  'lumen.franchise.saveRelationship': 'संबंध सहेजें',
+  'lumen.franchise.target.album': 'एल्बम',
+  'lumen.franchise.target.anime': 'ऐनिमे',
+  'lumen.franchise.target.book': 'पुस्तक',
+  'lumen.franchise.target.game': 'गेम',
+  'lumen.franchise.target.manga': 'मांगा',
+  'lumen.franchise.target.movie': 'फ़िल्म',
+  'lumen.franchise.target.novel': 'उपन्यास',
+  'lumen.franchise.target.series': 'श्रृंखला',
+  'lumen.franchise.title': 'फ़्रैंचाइज़',
+  'lumen.franchise.updateError': 'संबंध अपडेट नहीं हो सका',
+  'lumen.franchise.validationError':
+    'संबंध चुनें और संबंधित शीर्षक व कैटलॉग आईडी दर्ज करें।',
+  'lumen.franchise.verified': 'सत्यापित',
+  'lumen.franchise.what': 'फ़्रैंचाइज़',
+  'lumen.gameFinder.browseGames': 'गेम देखें',
+  'lumen.gameFinder.commaSeparated': 'अल्पविराम से अलग करें',
+  'lumen.gameFinder.deleteCancel': 'खोज रखें',
+  'lumen.gameFinder.deleteConfirm': 'खोज हटाएँ',
+  'lumen.gameFinder.deleteFailure': 'खोज हटाई नहीं जा सकी।',
+  'lumen.gameFinder.deleteNamedSearch': '{name} हटाएँ',
+  'lumen.gameFinder.deleteTitle': 'सहेजी गई खोज हटाएँ?',
+  'lumen.gameFinder.facet.excludeThemes': 'थीम बाहर रखें',
+  'lumen.gameFinder.facet.gameModes': 'गेम मोड',
+  'lumen.gameFinder.facet.genres': 'शैलियाँ',
+  'lumen.gameFinder.facet.languages': 'भाषाएँ',
+  'lumen.gameFinder.facet.perspectives': 'दृष्टिकोण',
+  'lumen.gameFinder.facet.themes': 'विषय',
+  'lumen.gameFinder.filter.maxHoursToBeat': 'अधिकतम घंटे',
+  'lumen.gameFinder.filter.minYear': 'सबसे पहला रिलीज़ वर्ष',
+  'lumen.gameFinder.invalidResponse': 'गेम खोज से मिला जवाब अमान्य है।',
+  'lumen.gameFinder.invalidSaved': 'सहेजी गई खोजों के लिए मिला जवाब अमान्य है।',
+  'lumen.gameFinder.keywords': 'खोज शब्द',
+  'lumen.gameFinder.loadMore': 'और नतीजे लोड करें',
+  'lumen.gameFinder.loadingSaved': 'सहेजी गई खोजें लोड हो रही हैं…',
+  'lumen.gameFinder.matches': 'नतीजे',
+  'lumen.gameFinder.matchingGames': 'मेल खाने वाले गेम',
+  'lumen.gameFinder.moreGames': 'और गेम',
+  'lumen.gameFinder.noMatches': 'इन फ़िल्टर से कोई गेम मेल नहीं खाता।',
+  'lumen.gameFinder.noSaved': 'अभी तक कोई खोज सहेजी नहीं गई है।',
+  'lumen.gameFinder.notify': 'नए नतीजों की सूचना दें',
+  'lumen.gameFinder.questarrUnavailable':
+    'गेम खोज QuestarrNG से कनेक्ट नहीं हो सकी।',
+  'lumen.gameFinder.runSearch': '{name} चलाएँ',
+  'lumen.gameFinder.saveFailure': 'खोज सहेजी नहीं जा सकी।',
+  'lumen.gameFinder.saveSearch': 'खोज सहेजें',
+  'lumen.gameFinder.saved': 'खोज सहेज ली गई।',
+  'lumen.gameFinder.savedSearches': 'सहेजी गई खोजें',
+  'lumen.gameFinder.savedSearchesLower': 'सहेजी गई खोजें',
+  'lumen.gameFinder.searchFailure': 'गेम खोज नहीं चलाई जा सकी।',
+  'lumen.gameFinder.searchName': 'खोज का नाम',
+  'lumen.gameFinder.showMatches': 'नतीजे दिखाएँ',
+  'lumen.gameFinder.showingPrevious': '{error} पिछले नतीजे दिखाए जा रहे हैं।',
+  'lumen.gameFinder.title': 'गेम खोज',
+  'lumen.gameLibrary.2Owners': '2+ मालिक',
+  'lumen.gameLibrary.addAGame': 'कोई गेम जोड़ें',
+  'lumen.gameLibrary.addGame': 'गेम जोड़ें',
+  'lumen.gameLibrary.addToMyGames': 'मेरे गेम में जोड़ें',
+  'lumen.gameLibrary.addedAsPrivateBacklogGame':
+    'गेम को बाद में खेलने के लिए निजी सूची में जोड़ दिया गया।',
+  'lumen.gameLibrary.addingToMyGames': 'जोड़ा जा रहा है…',
+  'lumen.gameLibrary.allProgress': 'प्रगति की सभी स्थितियाँ',
+  'lumen.gameLibrary.allSharedGames': 'सभी साझा गेम',
+  'lumen.gameLibrary.allTypes': 'सभी प्रकार',
+  'lumen.gameLibrary.alreadyInMyGames': 'मेरे गेम में पहले से है',
+  'lumen.gameLibrary.alsoOwnedOutsideSteam': 'Steam के बाहर भी मेरे पास है',
+  'lumen.gameLibrary.applyFilters': 'फ़िल्टर लागू करें',
+  'lumen.gameLibrary.backlog': 'खेलना बाकी है',
+  'lumen.gameLibrary.browseGameCatalogue': 'गेम कैटलॉग देखें',
+  'lumen.gameLibrary.cancel': 'रद्द करें',
+  'lumen.gameLibrary.checkingMyGames': 'मेरे गेम की जाँच हो रही है…',
+  'lumen.gameLibrary.completed': 'पूरा किया',
+  'lumen.gameLibrary.confirmRemoval': 'हटाने की पुष्टि करें',
+  'lumen.gameLibrary.confirmUnlink': 'लिंक हटाने की पुष्टि करें',
+  'lumen.gameLibrary.couldNotAddGameToMyGames':
+    'यह गेम ‘मेरे गेम’ में नहीं जोड़ा जा सका।',
+  'lumen.gameLibrary.couldnTLinkTheGame': 'गेम लिंक नहीं हो सका',
+  'lumen.gameLibrary.couldnTRemoveTheGame': 'गेम हटाया नहीं जा सका',
+  'lumen.gameLibrary.couldnTSaveTheGame': 'गेम सेव नहीं हो सका',
+  'lumen.gameLibrary.couldnTUpdateTheSteamLibrary':
+    'Steam लाइब्रेरी अपडेट नहीं हो सकी',
+  'lumen.gameLibrary.dropped': 'बीच में छोड़ा',
+  'lumen.gameLibrary.edit': 'बदलें',
+  'lumen.gameLibrary.editNamed': '{name} में बदलाव करें',
+  'lumen.gameLibrary.gameCatalogue': 'गेम कैटलॉग',
+  'lumen.gameLibrary.gameLibraryPages': 'गेम लाइब्रेरी के पेज',
+  'lumen.gameLibrary.gameLibraryViews': 'गेम लाइब्रेरी के व्यू',
+  'lumen.gameLibrary.gameTitle': 'गेम का नाम',
+  'lumen.gameLibrary.gameType': 'गेम का प्रकार',
+  'lumen.gameLibrary.householdGames': 'घर के गेम',
+  'lumen.gameLibrary.lastSynced': 'पिछला सिंक: {date} · {count} गेम',
+  'lumen.gameLibrary.linkACatalogueGame': 'कैटलॉग से गेम लिंक करें',
+  'lumen.gameLibrary.linkGame': 'गेम लिंक करें',
+  'lumen.gameLibrary.linkNamed': '{name} लिंक करें',
+  'lumen.gameLibrary.linkSteamAccount': 'Steam खाता लिंक करें',
+  'lumen.gameLibrary.loadingGames': 'गेम लोड हो रहे हैं…',
+  'lumen.gameLibrary.loadingSteamAccountStatus':
+    'Steam खाते की स्थिति लोड हो रही है…',
+  'lumen.gameLibrary.minutesPlayed': '{minutes} मिनट खेला',
+  'lumen.gameLibrary.minutesPlayedTogether': '{minutes} मिनट साथ खेला',
+  'lumen.gameLibrary.modernConsoles': 'आधुनिक कंसोल',
+  'lumen.gameLibrary.myGames': 'मेरे गेम',
+  'lumen.gameLibrary.myGamesLookupFailure': '‘मेरे गेम’ की जाँच नहीं हो सकी।',
+  'lumen.gameLibrary.nextPage': 'अगला पेज',
+  'lumen.gameLibrary.noGamesFound': 'कोई गेम नहीं मिला।',
+  'lumen.gameLibrary.noLinkableGamesFound':
+    'लिंक करने के लिए कोई गेम नहीं मिला।',
+  'lumen.gameLibrary.notMarkedOwned': '‘मेरे पास है’ के तौर पर चिह्नित नहीं',
+  'lumen.gameLibrary.openMyGames': 'मेरे गेम खोलें',
+  'lumen.gameLibrary.owned': 'आपके पास है',
+  'lumen.gameLibrary.ownedOnSteam': 'Steam पर आपके पास है',
+  'lumen.gameLibrary.ownerCount': 'मालिकों की संख्या',
+  'lumen.gameLibrary.paused': 'रुका हुआ',
+  'lumen.gameLibrary.pcGames': 'पीसी गेम',
+  'lumen.gameLibrary.platform': 'प्लेटफ़ॉर्म',
+  'lumen.gameLibrary.played': 'खेल चुके हैं',
+  'lumen.gameLibrary.playing': 'खेल रहे हैं',
+  'lumen.gameLibrary.previousPage': 'पिछला पेज',
+  'lumen.gameLibrary.private': 'निजी',
+  'lumen.gameLibrary.privateGameLibrary': 'निजी गेम लाइब्रेरी',
+  'lumen.gameLibrary.privateGameLibraryDescription':
+    'इसे अपनी निजी गेम लाइब्रेरी में जोड़ें, फिर अपनी प्रगति पर नज़र रखें और तय करें कि इसे घर के सदस्यों के साथ साझा करना है या नहीं।',
+  'lumen.gameLibrary.privateLibrary': 'निजी लाइब्रेरी',
+  'lumen.gameLibrary.progress': 'प्रगति',
+  'lumen.gameLibrary.removeGame': 'गेम हटाएँ',
+  'lumen.gameLibrary.requestHistory': 'अनुरोधों का इतिहास',
+  'lumen.gameLibrary.retroConsoles': 'रेट्रो कंसोल',
+  'lumen.gameLibrary.retryMyGamesCheck': 'मेरे गेम की दोबारा जाँच करें',
+  'lumen.gameLibrary.saveChanges': 'बदलाव सहेजें',
+  'lumen.gameLibrary.searchCatalogue': 'कैटलॉग में खोजें',
+  'lumen.gameLibrary.searchGameCatalogue': 'गेम कैटलॉग में खोजें',
+  'lumen.gameLibrary.searchGames': 'गेम खोजें',
+  'lumen.gameLibrary.searchingCatalogue': 'कैटलॉग में खोज जारी है…',
+  'lumen.gameLibrary.shareWithHousehold': 'घर के सदस्यों के साथ साझा करें',
+  'lumen.gameLibrary.sharedWithHousehold': 'घर के सदस्यों के साथ साझा किया गया',
+  'lumen.gameLibrary.steamAccountLinkedNoSyncRecordedYet':
+    'Steam खाता जुड़ गया है। अभी तक कोई सिंक दर्ज नहीं हुआ है।',
+  'lumen.gameLibrary.steamAccountLinkedSyncToImportYourGames':
+    'Steam खाता जुड़ गया है। अपने गेम इंपोर्ट करने के लिए सिंक करें।',
+  'lumen.gameLibrary.steamAccountStatus': 'Steam खाते की स्थिति',
+  'lumen.gameLibrary.steamAccountUnlinked':
+    'Steam खाता डिस्कनेक्ट कर दिया गया है।',
+  'lumen.gameLibrary.steamCouldNotBeLinkedTryAgain':
+    'Steam खाता नहीं जुड़ सका। फिर से कोशिश करें।',
+  'lumen.gameLibrary.steamImportIsUnavailableUntilAnAdministratorConfiguresIt':
+    'Steam से इंपोर्ट की सुविधा तब तक उपलब्ध नहीं होगी, जब तक कोई एडमिन इसे सेट अप नहीं करता।',
+  'lumen.gameLibrary.steamLibraryImport': 'Steam लाइब्रेरी इंपोर्ट',
+  'lumen.gameLibrary.steamSyncComplete':
+    'Steam सिंक पूरा हुआ। {added} जोड़े गए, {updated} अपडेट किए गए।',
+  'lumen.gameLibrary.storeOrCopy': 'स्टोर या कॉपी',
+  'lumen.gameLibrary.syncSteamLibrary': 'Steam लाइब्रेरी सिंक करें',
+  'lumen.gameLibrary.unlinkSteam': 'Steam डिस्कनेक्ट करें',
+  'lumen.games.completionist': 'पूरे गेम की अवधि',
+  'lumen.games.developer': 'डेवलपर',
+  'lumen.games.gameVideo': 'गेम का वीडियो',
+  'lumen.games.hoursValue': '{hours} घंटे',
+  'lumen.games.mainStory': 'मुख्य कहानी',
+  'lumen.games.mainStoryEstimate': 'मुख्य कहानी: {hours} घंटे',
+  'lumen.games.platforms': 'प्लैटफ़ॉर्म',
+  'lumen.games.publisher': 'प्रकाशक',
+  'lumen.games.quickFinish': 'जल्दी पूरा करें',
+  'lumen.games.released': 'रिलीज़ की तारीख',
+  'lumen.games.screenshots': 'स्क्रीनशॉट',
+  'lumen.games.steamLibrary': 'Steam लाइब्रेरी',
+  'lumen.games.systemAvailable': 'उपलब्ध',
+  'lumen.games.systemTracked': 'ट्रैक किया जा रहा है',
+  'lumen.games.videos': 'वीडियो',
+  'lumen.games.watchVideo': '{name} देखें',
+  'lumen.genrePicker.all': 'सभी शैलियाँ',
+  'lumen.genrePicker.buttonLabel': '{title}: {summary}',
+  'lumen.genrePicker.count': '{count} शैलियाँ',
+  'lumen.genrePicker.done': 'हो गया',
+  'lumen.genrePicker.excludeSelected': 'चुनी गई शैलियाँ हटाएँ',
+  'lumen.genrePicker.excludeSummary': '{summary} को शामिल न करें',
+  'lumen.genrePicker.matchAll': 'सभी से मेल खाए',
+  'lumen.genrePicker.matchAny': 'किसी एक से भी मेल खाए',
+  'lumen.genrePicker.matchGroup': 'मिलान के लिए शैलियाँ',
+  'lumen.genrePicker.oneGenre': '1 शैली',
+  'lumen.genrePicker.picked': '{count} चुनी गईं',
+  'lumen.genrePicker.title': 'शैलियाँ',
+  'lumen.householdProfile.changePicture': 'प्रोफ़ाइल फ़ोटो बदलें',
+  'lumen.householdProfile.editSettings': 'सेटिंग बदलें',
+  'lumen.householdProfile.invalidPlayback':
+    'प्लेबैक गतिविधि के लिए अमान्य जवाब मिला।',
+  'lumen.householdProfile.invalidRequests':
+    'हाल के अनुरोधों के लिए अमान्य जवाब मिला।',
+  'lumen.householdProfile.invalidUserId': 'उपयोगकर्ता ID अमान्य है।',
+  'lumen.householdProfile.invalidWatchlist':
+    'वॉचलिस्ट के लिए अमान्य जवाब मिला।',
+  'lumen.householdProfile.joined': '{date} को जुड़े',
+  'lumen.householdProfile.loadingPlayback': 'प्लेबैक गतिविधि लोड हो रही है…',
+  'lumen.householdProfile.loadingRequests': 'अनुरोध लोड हो रहे हैं…',
+  'lumen.householdProfile.loadingWatchlist': 'वॉचलिस्ट लोड हो रही है…',
+  'lumen.householdProfile.movie': 'फ़िल्म',
+  'lumen.householdProfile.noRecentlyWatched':
+    'दिखाने के लिए हाल में देखा गया कोई शीर्षक नहीं है।',
+  'lumen.householdProfile.noRequests': 'अभी तक कोई अनुरोध नहीं है।',
+  'lumen.householdProfile.noWatchlistTitles':
+    'इस वॉचलिस्ट में कोई शीर्षक नहीं है।',
+  'lumen.householdProfile.pictureFormatError':
+    'JPEG, PNG या WebP फ़ॉर्मैट की इमेज चुनें।',
+  'lumen.householdProfile.pictureSizeError':
+    'ऐसी इमेज चुनें जिसकी फ़ाइल खाली न हो और 5 MB से बड़ी न हो।',
+  'lumen.householdProfile.pictureUpdateError':
+    'प्रोफ़ाइल की तस्वीर अपडेट नहीं हो सकी।',
+  'lumen.householdProfile.playbackActivity': 'प्लेबैक गतिविधि',
+  'lumen.householdProfile.playbackActivityLower': 'प्लेबैक गतिविधि',
+  'lumen.householdProfile.playbackLoadError': 'प्लेबैक गतिविधि लोड नहीं हो सकी',
+  'lumen.householdProfile.profileLoadError':
+    'परिवार की प्रोफ़ाइल लोड नहीं हो सकी',
+  'lumen.householdProfile.profileLower': 'परिवार की प्रोफ़ाइल',
+  'lumen.householdProfile.recentRequests': 'हाल के अनुरोध',
+  'lumen.householdProfile.recentRequestsLower': 'हाल के अनुरोध',
+  'lumen.householdProfile.recentlyWatched': 'हाल ही में देखे गए',
+  'lumen.householdProfile.requestTitlesError':
+    'अनुरोधित शीर्षक लोड नहीं हो सके।',
+  'lumen.householdProfile.requestsLoadError': 'हाल के अनुरोध लोड नहीं हो सके',
+  'lumen.householdProfile.series': 'श्रृंखला',
+  'lumen.householdProfile.title': 'परिवार की प्रोफ़ाइल',
+  'lumen.householdProfile.totalPlays': 'कुल प्लेबैक: {count}',
+  'lumen.householdProfile.uploadingPicture': 'तस्वीर अपलोड हो रही है…',
+  'lumen.householdProfile.userId': 'उपयोगकर्ता आईडी: {id}',
+  'lumen.householdProfile.viewWatchlist': 'वॉचलिस्ट देखें',
+  'lumen.householdProfile.watchlist': 'वॉचलिस्ट',
+  'lumen.householdProfile.watchlistLoadError': 'वॉचलिस्ट लोड नहीं हो सकी',
+  'lumen.householdProfile.watchlistLower': 'वॉचलिस्ट',
+  'lumen.identityPacks.acknowledge':
+    'मुझे पता है कि यह पैक सभी खातों पर लागू होता है।',
+  'lumen.identityPacks.choose': 'पैक की फ़ाइल चुनें',
+  'lumen.identityPacks.clear': 'चुनी गई फ़ाइल हटाएँ',
+  'lumen.identityPacks.confirmDelete': 'साझा पैक मिटाएँ',
+  'lumen.identityPacks.delete': 'पैक मिटाएँ',
+  'lumen.identityPacks.deleteFailure':
+    'पैक मिटाया नहीं जा सका। फिर से कोशिश करें।',
+  'lumen.identityPacks.deleteWarning':
+    '{name} मिटाने से उसमें मौजूद साझा मिलान सभी खातों से हट जाएँगे।',
+  'lumen.identityPacks.deleted': '{name} सभी खातों के लिए मिटा दिया गया।',
+  'lumen.identityPacks.download': 'पैक डाउनलोड करें',
+  'lumen.identityPacks.downloadFailure':
+    'पैक डाउनलोड नहीं हो सका। फिर से कोशिश करें।',
+  'lumen.identityPacks.draftSummary':
+    '{name} ({id}) में शीर्षकों के {count} मिलान हैं।',
+  'lumen.identityPacks.empty': 'अभी कोई साझा पैक प्रकाशित नहीं हुआ है।',
+  'lumen.identityPacks.fileTooLarge':
+    'पैक का आकार 5 MiB से ज़्यादा नहीं होना चाहिए।',
+  'lumen.identityPacks.help':
+    'साझा पैक सभी खातों पर लागू होते हैं। उपयोगकर्ता के निजी मिलान को प्राथमिकता मिलती है।',
+  'lumen.identityPacks.invalidFile':
+    'शीर्षक मिलान वाले पैक की समर्थित JSON फ़ाइल चुनें।',
+  'lumen.identityPacks.keep': 'साझा पैक रखें',
+  'lumen.identityPacks.loading': 'साझा पैक लोड हो रहे हैं…',
+  'lumen.identityPacks.packCount': '{id} · शीर्षकों के {count} मिलान',
+  'lumen.identityPacks.publish': 'साझा पैक प्रकाशित करें',
+  'lumen.identityPacks.publishFailure':
+    'पैक प्रकाशित नहीं हो सका। फ़ाइल जाँचें और फिर से कोशिश करें।',
+  'lumen.identityPacks.published':
+    '{name} प्रकाशित हुआ। {total} मिलान: {imported} नए, {updated} बदले गए, {unchanged} बिना बदलाव के, {removed} हटाए गए।',
+  'lumen.identityPacks.readFailure': 'चुनी गई फ़ाइल पढ़ी नहीं जा सकी।',
+  'lumen.identityPacks.replace': 'साझा पैक बदलें',
+  'lumen.identityPacks.replaceWarning':
+    'प्रकाशित करने पर इस आईडी वाले किसी भी मौजूदा पैक की सभी प्रविष्टियाँ बदल जाएँगी।',
+  'lumen.identityPacks.title': 'खोज के लिए साझा शीर्षक मिलान',
+  'lumen.identityPacks.what': 'शीर्षक मिलान के साझा पैक',
+  'lumen.importMediaServerUsers.alreadyImported': 'पहले से इंपोर्ट किए गए',
+  'lumen.importMediaServerUsers.close': 'इंपोर्ट बंद करें',
+  'lumen.importMediaServerUsers.confirmTitle': '{action}?',
+  'lumen.importMediaServerUsers.failure':
+    'उपयोगकर्ताओं को इंपोर्ट नहीं किया जा सका।',
+  'lumen.importMediaServerUsers.goBack': 'वापस जाएँ',
+  'lumen.importMediaServerUsers.importSelected':
+    'चुने गए उपयोगकर्ता इंपोर्ट करें',
+  'lumen.importMediaServerUsers.imported':
+    '{added} इंपोर्ट किए गए, {refreshed} रीफ़्रेश किए गए।',
+  'lumen.importMediaServerUsers.loading': 'सेवा के उपयोगकर्ता लोड हो रहे हैं…',
+  'lumen.importMediaServerUsers.noNewUsers':
+    'इंपोर्ट करने के लिए कोई नया उपयोगकर्ता नहीं है।',
+  'lumen.importMediaServerUsers.selectedBody':
+    '{provider} से {count} उपयोगकर्ता चुने गए हैं।',
+  'lumen.importMediaServerUsers.sync': 'मौजूदा उपयोगकर्ता सिंक करें',
+  'lumen.importMediaServerUsers.syncBody':
+    'लिंक किए गए Plex खाते रीफ़्रेश करें और अब योग्य हो चुके Plex उपयोगकर्ताओं को इंपोर्ट करें।',
+  'lumen.importMediaServerUsers.syncExisting': 'मौजूदा उपयोगकर्ता सिंक करें',
+  'lumen.importMediaServerUsers.title': '{provider} के उपयोगकर्ता इंपोर्ट करें',
+  'lumen.importMediaServerUsers.userGroup': '{provider} के उपयोगकर्ता',
+  'lumen.importMediaServerUsers.what': '{provider} के उपयोगकर्ता',
+  'lumen.indexerSearch.handoffUnconfirmed':
+    'क्लाइंट को भेजने की पुष्टि नहीं हो सकी। फिर से खोजने और कोशिश करने से पहले क्लाइंट की जाँच करें।',
+  'lumen.indexerSearch.noCategories':
+    'इस खाते के लिए कोई चालू मीडिया श्रेणी उपलब्ध नहीं है।',
+  'lumen.indexerSearch.resultsFound': 'Prowlarr से मिले नतीजे: {count}।',
+  'lumen.issueReport.4k': '4K',
+  'lumen.issueReport.cancel': 'रद्द करें',
+  'lumen.issueReport.chooseEpisodes': 'एपिसोड चुनें',
+  'lumen.issueReport.chooseScope': 'प्रभावित सीज़न या एपिसोड चुनें।',
+  'lumen.issueReport.describe': 'समस्या के बारे में बताएँ',
+  'lumen.issueReport.description': 'समस्या का विवरण',
+  'lumen.issueReport.episode': 'एपिसोड {episode}',
+  'lumen.issueReport.episodes': 'सीज़न के एपिसोड',
+  'lumen.issueReport.hd': 'HD',
+  'lumen.issueReport.issueType': 'समस्या का प्रकार',
+  'lumen.issueReport.loadingEpisodes': 'एपिसोड लोड हो रहे हैं…',
+  'lumen.issueReport.media': 'मीडिया',
+  'lumen.issueReport.myAccount': 'मेरा खाता',
+  'lumen.issueReport.noSeasons':
+    'इस क्वालिटी में कोई ऐसा सीज़न नहीं है जिसकी समस्या रिपोर्ट की जा सके।',
+  'lumen.issueReport.quality': 'क्वालिटी',
+  'lumen.issueReport.reason': 'कारण',
+  'lumen.issueReport.reason.damaged_file': 'फ़ाइल खराब है या पढ़ी नहीं जा सकती',
+  'lumen.issueReport.reason.incorrect_metadata': 'गलत शीर्षक या मेटाडेटा',
+  'lumen.issueReport.reason.missing_content': 'सामग्री गायब है',
+  'lumen.issueReport.reason.missing_issue': 'अंक गायब है',
+  'lumen.issueReport.reason.other': 'अन्य',
+  'lumen.issueReport.reason.wrong_edition': 'गलत संस्करण या रूप',
+  'lumen.issueReport.reason.wrong_issue': 'गलत अंक या तारीख',
+  'lumen.issueReport.reportFor': 'किसके लिए रिपोर्ट',
+  'lumen.issueReport.reportIssue': 'समस्या की रिपोर्ट करें',
+  'lumen.issueReport.reporters': 'रिपोर्ट करने वाले',
+  'lumen.issueReport.search': 'खोजें',
+  'lumen.issueReport.searchUsers': 'उपयोगकर्ता खोजें',
+  'lumen.issueReport.season': 'सीज़न {season}',
+  'lumen.issueReport.submit': 'रिपोर्ट भेजें',
+  'lumen.issueReport.type.1': 'वीडियो',
+  'lumen.issueReport.type.2': 'ऑडियो',
+  'lumen.issueReport.type.3': 'सबटाइटल',
+  'lumen.issueReport.type.4': 'अन्य',
+  'lumen.issueReport.unconfirmed':
+    'रिपोर्ट की पुष्टि नहीं हो सकी। दोबारा भेजने से पहले मुद्दों की सूची देखें।',
+  'lumen.issueReport.userName': 'उपयोगकर्ता नाम',
+  'lumen.issueReport.wholeSeason': 'पूरा सीज़न चुनें',
+  'lumen.issues.addComment': 'टिप्पणी जोड़ें',
+  'lumen.issues.album': 'एल्बम',
+  'lumen.issues.allIssues': 'सभी मुद्दे',
+  'lumen.issues.anyAlbumType': 'किसी भी तरह का एल्बम',
+  'lumen.issues.backToIssues': 'मुद्दों पर वापस जाएँ',
+  'lumen.issues.cancelEdit': 'बदलाव रद्द करें',
+  'lumen.issues.comment': 'टिप्पणी',
+  'lumen.issues.deleteComment': 'टिप्पणी हटाएँ',
+  'lumen.issues.deleteCommentBody': 'यह टिप्पणी हमेशा के लिए हटा दी जाएगी।',
+  'lumen.issues.deleteCommentQuestion': 'यह टिप्पणी हटाएँ?',
+  'lumen.issues.deleteIssue': 'मुद्दा हटाएँ',
+  'lumen.issues.deleteIssueBody':
+    'रिपोर्ट और उस पर हुई चर्चा हमेशा के लिए हटा दी जाएँगी।',
+  'lumen.issues.deleteIssueQuestion': 'यह मुद्दा हटाएँ?',
+  'lumen.issues.discussion': 'मुद्दे पर चर्चा',
+  'lumen.issues.editComment': 'टिप्पणी बदलें',
+  'lumen.issues.editDescription': 'विवरण बदलें',
+  'lumen.issues.editIssueDescription': 'मुद्दे का विवरण बदलें',
+  'lumen.issues.ep': 'EP',
+  'lumen.issues.episode': 'एपिसोड {episode}',
+  'lumen.issues.episodesLoadError': 'एपिसोड का विवरण लोड नहीं हो सका।',
+  'lumen.issues.retryEpisodes': 'फिर कोशिश करें',
+  'lumen.issues.loadingEpisodes': 'एपिसोड का विवरण लोड हो रहा है…',
+  'lumen.issues.untitledEpisode': 'बिना शीर्षक वाला एपिसोड',
+  'lumen.issues.noEpisodeDetails': 'कोई मेल खाता एपिसोड नहीं मिला।',
+  'lumen.issues.allSeasons': 'सभी सीज़न',
+  'lumen.issues.entireSeries': 'पूरी श्रृंखला',
+  'lumen.issues.episodes': 'एपिसोड {episodes}',
+  'lumen.issues.filter.filter': 'मुद्दे की स्थिति',
+  'lumen.issues.filter.issueType': 'मुद्दे का प्रकार',
+  'lumen.issues.filter.mediaType': 'मीडिया का प्रकार',
+  'lumen.issues.filter.sort': 'मुद्दे क्रम में लगाएँ',
+  'lumen.issues.filter.sortDirection': 'क्रम की दिशा',
+  'lumen.issues.filter.timeFrame': 'रिपोर्ट की समयावधि',
+  'lumen.issues.group.filters': 'फ़िल्टर',
+  'lumen.issues.group.media': 'मीडिया फ़िल्टर',
+  'lumen.issues.group.sort': 'क्रम का आधार',
+  'lumen.issues.pinSaveFailed':
+    'यह फ़िल्टर कैसे दिखे, इसकी सेटिंग सेव नहीं हो सकी। फिर कोशिश करें।',
+  'lumen.issues.group.task': 'कार्य फ़िल्टर',
+  'lumen.issues.issue': 'मुद्दा',
+  'lumen.issues.issues': 'मुद्दे',
+  'lumen.issues.loadFailed': 'मुद्दे लोड नहीं हो सके',
+  'lumen.issues.detailLoadFailed': 'यह मुद्दा लोड नहीं हो सका',
+  'lumen.issues.loading': 'मुद्दे लोड हो रहे हैं…',
+  'lumen.issues.loadingIssue': 'मुद्दा लोड हो रहा है…',
+  'lumen.issues.loadingTitle': 'शीर्षक लोड हो रहा है…',
+  'lumen.issues.runtimeMinutes': '{value} मिनट',
+  'lumen.issues.pageCount': '{value} पृष्ठ',
+  'lumen.issues.issueCount': '{value} मुद्दे',
+  'lumen.issues.hideDetails': 'विवरण छिपाएँ',
+  'lumen.issues.viewDetails': 'विवरण देखें',
+  'lumen.issues.issueDetails': 'मुद्दे का विवरण',
+  'lumen.issues.media.album': 'एल्बम',
+  'lumen.issues.media.book': 'पुस्तक',
+  'lumen.issues.media.comic': 'कॉमिक',
+  'lumen.issues.media.magazine': 'पत्रिका',
+  'lumen.issues.media.movie': 'फ़िल्म',
+  'lumen.issues.media.series': 'श्रृंखला',
+  'lumen.issues.metadata.albumType': 'एल्बम का प्रकार',
+  'lumen.issues.metadata.genre': 'शैली',
+  'lumen.issues.metadata.network': 'नेटवर्क',
+  'lumen.issues.metadata.releaseYear': 'रिलीज़ का साल',
+  'lumen.issues.metadata.studio': 'स्टूडियो',
+  'lumen.issues.nextPage': 'अगला पेज',
+  'lumen.issues.noMatches': 'इस व्यू में कोई मुद्दा नहीं मिला।',
+  'lumen.issues.notFound': 'मुद्दा नहीं मिला।',
+  'lumen.issues.open': 'अनसुलझे',
+  'lumen.issues.openMedia': '{media} खोलें',
+  'lumen.issues.option.filter.all': 'सभी स्थितियाँ',
+  'lumen.issues.option.filter.open': 'अनसुलझे',
+  'lumen.issues.option.filter.resolved': 'सुलझाए गए',
+  'lumen.issues.option.issueType.all': 'सभी तरह के मुद्दे',
+  'lumen.issues.option.issueType.audio': 'ऑडियो',
+  'lumen.issues.option.issueType.other': 'अन्य',
+  'lumen.issues.option.issueType.subtitle': 'सबटाइटल',
+  'lumen.issues.option.issueType.video': 'वीडियो',
+  'lumen.issues.option.mediaType.all': 'सभी मीडिया',
+  'lumen.issues.option.mediaType.book': 'पुस्तकें',
+  'lumen.issues.option.mediaType.comic': 'कॉमिक्स',
+  'lumen.issues.option.mediaType.magazine': 'पत्रिकाएँ',
+  'lumen.issues.option.mediaType.movie': 'फ़िल्में',
+  'lumen.issues.option.mediaType.music': 'संगीत',
+  'lumen.issues.option.mediaType.tv': 'श्रृंखला',
+  'lumen.issues.option.sort.all': 'रिपोर्ट की तारीख',
+  'lumen.issues.option.sort.modified': 'आखिरी अपडेट',
+  'lumen.issues.option.sort.status': 'स्थिति',
+  'lumen.issues.option.sortDirection.all': 'घटते क्रम में',
+  'lumen.issues.option.sortDirection.asc': 'बढ़ते क्रम में',
+  'lumen.issues.option.timeFrame.14d': '14 दिन',
+  'lumen.issues.option.timeFrame.30d': '30 दिन',
+  'lumen.issues.option.timeFrame.6m': '6 महीने',
+  'lumen.issues.option.timeFrame.7d': '7 दिन',
+  'lumen.issues.option.timeFrame.all': 'किसी भी समय',
+  'lumen.issues.page': 'पेज {page}',
+  'lumen.issues.pages': 'मुद्दों के पेज',
+  'lumen.issues.previousPage': 'पिछला पेज',
+  'lumen.issues.reopenIssue': 'मुद्दा फिर से खोलें',
+  'lumen.issues.reporter': 'रिपोर्ट करने वाला',
+  'lumen.issues.resolveIssue': 'मुद्दा सुलझाएँ',
+  'lumen.issues.resolved': 'हल हो गया',
+  'lumen.issues.saveEdit': 'बदलाव सहेजें',
+  'lumen.issues.search': 'खोजें',
+  'lumen.issues.searchLabel': 'मुद्दे खोजें',
+  'lumen.issues.searchPlaceholder': 'मुद्दे खोजें',
+  'lumen.issues.season': 'सीज़न {season}',
+  'lumen.issues.single': 'एकल',
+  'lumen.issues.type.0': 'मुद्दा',
+  'lumen.issues.type.1': 'वीडियो',
+  'lumen.issues.type.2': 'ऑडियो',
+  'lumen.issues.type.3': 'सबटाइटल',
+  'lumen.issues.type.4': 'अन्य',
+  'lumen.issues.updateUnconfirmed':
+    'अपडेट की पुष्टि नहीं हो सकी। दोबारा कोशिश करने से पहले चर्चा देखें।',
+  'lumen.issues.yearPlaceholder': 'YYYY या before-1970',
+  'lumen.keywordResults.empty': 'कोई मेल खाता विषय टैग नहीं मिला।',
+  'lumen.keywordResults.loading': 'विषय टैग खोजे जा रहे हैं…',
+  'lumen.keywordResults.next': 'अगला टैग पेज',
+  'lumen.keywordResults.page': 'टैग पेज {page}',
+  'lumen.keywordResults.pageTotal': ' / {total}',
+  'lumen.keywordResults.pages': 'विषय टैग के पेज',
+  'lumen.keywordResults.previous': 'पिछला टैग पेज',
+  'lumen.keywordResults.results': 'विषय टैग के नतीजे',
+  'lumen.keywordResults.what': 'विषय टैग',
+  'lumen.login.back': 'वापस जाएँ',
+  'lumen.login.cancel': 'रद्द करें',
+  'lumen.login.companion': 'Lumen Companion',
+  'lumen.login.continueLink': 'साइन-इन लिंक से आगे बढ़ें',
+  'lumen.login.continueServer': '{serverName} से आगे बढ़ें',
+  'lumen.login.disabled': 'साइन-इन बंद है। अपने प्रशासक से संपर्क करें।',
+  'lumen.login.email': 'ईमेल',
+  'lumen.login.errorConnection':
+    '{serverName} से संपर्क नहीं हो सका। थोड़ी देर में फिर कोशिश करें।',
+  'lumen.login.errorCredentials': 'उपयोगकर्ता नाम या पासवर्ड सही नहीं है।',
+  'lumen.login.errorEmail': 'सही ईमेल पता डालें।',
+  'lumen.login.errorNoAccess':
+    'इस खाते को अभी ऐक्सेस नहीं मिला है। सर्वर चलाने वाले व्यक्ति से कहें कि वह आपको जोड़ दे।',
+  'lumen.login.errorTooMany':
+    'साइन इन करने की बहुत ज़्यादा कोशिशें हुई हैं। कुछ मिनट रुककर फिर कोशिश करें।',
+  'lumen.login.errorUnknown':
+    'साइन इन करते समय कुछ गड़बड़ी हुई। फिर कोशिश करें।',
+  'lumen.login.familySubtitle':
+    'वही उपयोगकर्ता नाम और पासवर्ड इस्तेमाल करें जिनसे आप वीडियो देखते हैं।',
+  'lumen.login.forgotPassword': 'पासवर्ड भूल गए?',
+  'lumen.login.included': 'Lumen, SeerrNG के साथ शामिल है',
+  'lumen.login.moreOptions': 'साइन-इन के और विकल्प',
+  'lumen.login.oidcCallbackFailure':
+    'OpenID Connect से साइन इन नहीं हो सका। फिर से शुरू करें।',
+  'lumen.login.oidcStartFailure':
+    'OpenID Connect से साइन इन शुरू नहीं हो सका। प्रदाता की कॉन्फ़िगरेशन और SeerrNG ऐप का URL जाँचें।',
+  'lumen.login.openFullSeerr': 'पूरा SeerrNG खोलें',
+  'lumen.login.password': 'पासवर्ड',
+  'lumen.login.plexLoading': 'Plex से साइन इन पूरा हो रहा है…',
+  'lumen.login.quickGettingCode': 'कोड लिया जा रहा है…',
+  'lumen.login.quickInstructions':
+    '{serverName} में सेटिंग्स → क्विक कनेक्ट खोलें और यह कोड डालें।',
+  'lumen.login.quickWaiting': 'मंज़ूरी का इंतज़ार है…',
+  'lumen.login.retry': 'फिर कोशिश करें',
+  'lumen.login.serverSubtitle':
+    'उसी खाते का इस्तेमाल करें जिसका इस्तेमाल आप {serverName} के लिए करते हैं।',
+  'lumen.login.serverUnreachable':
+    'सर्वर से कनेक्ट नहीं हो सका। अपना कनेक्शन जाँचें और फिर कोशिश करें।',
+  'lumen.login.serverUsername': '{serverName} का उपयोगकर्ता नाम',
+  'lumen.login.signIn': 'साइन इन करें',
+  'lumen.login.signInProvider': '{providerName} से साइन इन करें',
+  'lumen.login.signInServer': '{serverName} से साइन इन करें',
+  'lumen.login.signInWithCode': 'कोड से साइन इन करें',
+  'lumen.login.titleBooks':
+    'फ़िल्मों, श्रृंखलाओं और पुस्तकों का अनुरोध करने के लिए साइन इन करें',
+  'lumen.login.titleVideo':
+    'फ़िल्मों और श्रृंखलाओं का अनुरोध करने के लिए साइन इन करें',
+  'lumen.login.useEmailInstead': 'इसके बजाय ईमेल और पासवर्ड इस्तेमाल करें',
+  'lumen.login.useQuickConnect': 'इसके बजाय क्विक कनेक्ट इस्तेमाल करें',
+  'lumen.login.useServerInstead':
+    'इसके बजाय अपना {serverName} खाता इस्तेमाल करें',
+  'lumen.login.username': 'उपयोगकर्ता नाम',
+  'lumen.magazineRequest.alreadyAvailable': 'लाइब्रेरी में पहले से मौजूद',
+  'lumen.magazineRequest.alreadyRequested':
+    'इस पत्रिका का अनुरोध पहले ही किया जा चुका है',
+  'lumen.magazineRequest.approval': 'मंज़ूरी',
+  'lumen.magazineRequest.approvalRequired': 'मंज़ूरी ज़रूरी है',
+  'lumen.magazineRequest.autoApproved': 'अपने आप मंज़ूर',
+  'lumen.magazineRequest.backendFailure': 'पत्रिका का अनुरोध विफल रहा।',
+  'lumen.magazineRequest.blocklisted': 'यह पत्रिका ब्लॉकलिस्ट में है',
+  'lumen.magazineRequest.cancel': 'रद्द करें',
+  'lumen.magazineRequest.defaultService': 'डिफ़ॉल्ट ({name})',
+  'lumen.magazineRequest.latestIssue': 'नवीनतम अंक',
+  'lumen.magazineRequest.noService':
+    'पत्रिकाओं के लिए कोई सेवा कॉन्फ़िगर नहीं है। पत्रिकाओं का अनुरोध नहीं किया जा सकता।',
+  'lumen.magazineRequest.notAvailable': 'उपलब्ध नहीं',
+  'lumen.magazineRequest.quotaPeriod': 'कोटा अवधि: {days} दिन।',
+  'lumen.magazineRequest.quotaReached':
+    'पत्रिकाओं के अनुरोधों की सीमा पूरी हो गई है।',
+  'lumen.magazineRequest.quotaRemaining':
+    'पत्रिकाओं के लिए {limit} में से {remaining} अनुरोध बाकी हैं।',
+  'lumen.magazineRequest.ready': 'अनुरोध के लिए तैयार',
+  'lumen.magazineRequest.recheckQuota': 'कोटा फिर से जाँचें',
+  'lumen.magazineRequest.requestFailure': 'अनुरोध विफल रहा',
+  'lumen.magazineRequest.requested': 'पत्रिका का अनुरोध भेजा गया',
+  'lumen.magazineRequest.send': 'अनुरोध भेजें',
+  'lumen.magazineRequest.service': 'सेवा',
+  'lumen.magazineRequest.status': 'स्थिति',
+  'lumen.magazineRequest.title': 'पत्रिका का अनुरोध करें',
+  'lumen.magazineRequest.unavailable': 'इस पत्रिका का अनुरोध नहीं किया जा सकता',
+  'lumen.managedEpisodeQueue.confirmBody':
+    'यह मौजूदा और आगे किए जाने वाले इंटरैक्टिव टीवी अनुरोधों पर लागू होता है। जिन एपिसोड का अनुरोध पहले ही किया जा चुका है, वे बने रहेंगे।',
+  'lumen.managedEpisodeQueue.confirmTitle':
+    '{name} के लिए एपिसोड कतार की डिफ़ॉल्ट सेटिंग सहेजें?',
+  'lumen.managedEpisodeQueue.episodesAhead': 'आगे के एपिसोड',
+  'lumen.managedEpisodeQueue.goBack': 'वापस जाएँ',
+  'lumen.managedEpisodeQueue.loading': 'एपिसोड कतार लोड हो रही है…',
+  'lumen.managedEpisodeQueue.off': 'बंद',
+  'lumen.managedEpisodeQueue.saveDefault': 'डिफ़ॉल्ट सहेजें',
+  'lumen.managedEpisodeQueue.saveFailure':
+    'एपिसोड कतार की डिफ़ॉल्ट सेटिंग सहेजी नहीं जा सकी।',
+  'lumen.managedEpisodeQueue.saved':
+    'एपिसोड कतार की डिफ़ॉल्ट सेटिंग सहेज ली गई।',
+  'lumen.managedEpisodeQueue.title': 'एपिसोड कतार की डिफ़ॉल्ट सेटिंग',
+  'lumen.managedLinkedAccounts.confirm': 'खाता अलग करें',
+  'lumen.managedLinkedAccounts.confirmBody':
+    'इससे इस खाते से जुड़ा साइन इन का तरीका हट जाएगा।',
+  'lumen.managedLinkedAccounts.confirmTitle': '{name} को अलग करें?',
+  'lumen.managedLinkedAccounts.empty': 'कोई खाता जुड़ा नहीं है।',
+  'lumen.managedLinkedAccounts.goBack': 'वापस जाएँ',
+  'lumen.managedLinkedAccounts.loading': 'जुड़े हुए खाते लोड हो रहे हैं…',
+  'lumen.managedLinkedAccounts.passwordStatus': 'पासवर्ड की स्थिति',
+  'lumen.managedLinkedAccounts.unlink': '{name} को अलग करें',
+  'lumen.managedLinkedAccounts.unlinkFailure': 'खाता अलग नहीं किया जा सका।',
+  'lumen.managedLinkedAccounts.unlinked': 'खाता अलग कर दिया गया।',
+  'lumen.managedLinkedAccounts.what': 'जुड़े हुए खाते',
+  'lumen.managedLoginLinks.copied': 'साइन इन लिंक कॉपी हो गया।',
+  'lumen.managedLoginLinks.copy': 'लिंक कॉपी करें',
+  'lumen.managedLoginLinks.copyFallback':
+    'फ़ील्ड में दिए गए लिंक को चुनें और कॉपी करें।',
+  'lumen.managedLoginLinks.create': 'साइन इन लिंक बनाएँ',
+  'lumen.managedLoginLinks.description':
+    'हर लिंक 30 मिनट बाद या एक बार इस्तेमाल होते ही अमान्य हो जाता है।',
+  'lumen.managedLoginLinks.empty': 'अभी कोई साइन इन लिंक नहीं है।',
+  'lumen.managedLoginLinks.expires': '{date} को समाप्त होगा',
+  'lumen.managedLoginLinks.loading': 'साइन इन लिंक लोड हो रहे हैं…',
+  'lumen.managedLoginLinks.newLink': 'नया साइन इन लिंक',
+  'lumen.managedLoginLinks.revoke': 'लिंक रद्द करें',
+  'lumen.managedLoginLinks.revoked': 'साइन इन लिंक रद्द कर दिया गया।',
+  'lumen.managedLoginLinks.status.active': 'सक्रिय',
+  'lumen.managedLoginLinks.status.expired': 'समाप्त',
+  'lumen.managedLoginLinks.status.revoked': 'रद्द किया गया',
+  'lumen.managedLoginLinks.status.used': 'इस्तेमाल हो चुका',
+  'lumen.managedLoginLinks.title': 'एक बार इस्तेमाल होने वाले साइन-इन लिंक',
+  'lumen.managedLoginLinks.updateFailure': 'साइन-इन लिंक अपडेट नहीं हो सके।',
+  'lumen.managedLoginLinks.what': 'साइन-इन लिंक',
+  'lumen.managedMaturity.description':
+    'यह सीमा ब्राउज़ करने और अनुरोध भेजने, दोनों पर लागू होती है। सीमा तय होने पर मान्य अमेरिकी रेटिंग के बिना वाले शीर्षक ब्लॉक हो जाते हैं।',
+  'lumen.managedMaturity.loading': 'आयु रेटिंग की सीमाएँ लोड हो रही हैं…',
+  'lumen.managedMaturity.movieMaturityRatingLimit': 'फ़िल्मों की रेटिंग सीमा',
+  'lumen.managedMaturity.noLimit': 'कोई सीमा नहीं',
+  'lumen.managedMaturity.save': 'आयु रेटिंग की सीमाएँ सेव करें',
+  'lumen.managedMaturity.saveFailure': 'आयु रेटिंग की सीमाएँ सेव नहीं हो सकीं।',
+  'lumen.managedMaturity.saved': 'आयु रेटिंग की सीमाएँ सेव हो गईं।',
+  'lumen.managedMaturity.tvMaturityRatingLimit': 'श्रृंखलाओं की रेटिंग सीमा',
+  'lumen.managedMaturity.what': 'आयु रेटिंग की सीमाएँ',
+  'lumen.managedMediaCategories.accountOverrides':
+    'इस खाते की अलग सेटिंग लागू हैं।',
+  'lumen.managedMediaCategories.confirmFailure':
+    'सेव की गई सेटिंग की पुष्टि नहीं हो सकी। मौजूदा मान जाँचें और फिर कोशिश करें।',
+  'lumen.managedMediaCategories.hide': 'छिपाएँ',
+  'lumen.managedMediaCategories.indexerDetails': 'इंडेक्सर का विवरण',
+  'lumen.managedMediaCategories.indexerDisabled':
+    'सर्वर ने इंडेक्सर का विवरण दिखाना बंद कर रखा है।',
+  'lumen.managedMediaCategories.indexerFailure':
+    'इंडेक्सर दिखाने या छिपाने की सेटिंग सेव नहीं हो सकी।',
+  'lumen.managedMediaCategories.indexerSaved':
+    'इंडेक्सर दिखाने या छिपाने की सेटिंग सेव हो गई।',
+  'lumen.managedMediaCategories.loading': 'मीडिया श्रेणियाँ लोड हो रही हैं…',
+  'lumen.managedMediaCategories.restore': 'सर्वर की डिफ़ॉल्ट सेटिंग बहाल करें',
+  'lumen.managedMediaCategories.retry': 'फिर कोशिश करें',
+  'lumen.managedMediaCategories.save': 'श्रेणियाँ सेव करें',
+  'lumen.managedMediaCategories.saveFailure':
+    'मीडिया श्रेणियाँ सेव नहीं हो सकीं।',
+  'lumen.managedMediaCategories.saved': 'मीडिया श्रेणियाँ सेव हो गईं।',
+  'lumen.managedMediaCategories.serverDefaults':
+    'सर्वर की डिफ़ॉल्ट सेटिंग लागू हैं।',
+  'lumen.managedMediaCategories.show': 'दिखाएँ',
+  'lumen.managedMediaCategories.useDefault': 'सर्वर का डिफ़ॉल्ट इस्तेमाल करें',
+  'lumen.managedMediaCategories.what': 'मीडिया श्रेणियाँ',
+  'lumen.managedPassword.confirmPassword': 'नए लोकल पासवर्ड की पुष्टि करें',
+  'lumen.managedPassword.description':
+    '{name} के SeerrNG लोकल लॉगिन के लिए नया पासवर्ड सेट करें।',
+  'lumen.managedPassword.mismatch':
+    'दोनों जगह एक ही पासवर्ड डालें, जिसमें कम से कम 8 वर्ण हों।',
+  'lumen.managedPassword.newPassword': 'नया लोकल पासवर्ड',
+  'lumen.managedPassword.save': 'लोकल पासवर्ड सेव करें',
+  'lumen.managedPassword.saveFailure': 'लोकल पासवर्ड सेव नहीं हो सका।',
+  'lumen.managedPassword.saved': 'लोकल पासवर्ड सेव हो गया।',
+  'lumen.managedQuotas.allTime': 'अब तक की पूरी अवधि में',
+  'lumen.managedQuotas.bothValues':
+    'दोनों मान भरें या सर्वर का डिफ़ॉल्ट इस्तेमाल करने के लिए दोनों खाली छोड़ दें।',
+  'lumen.managedQuotas.category.book': 'पुस्तकें',
+  'lumen.managedQuotas.category.comic': 'कॉमिक्स',
+  'lumen.managedQuotas.category.magazine': 'पत्रिकाएँ',
+  'lumen.managedQuotas.category.movie': 'फ़िल्में',
+  'lumen.managedQuotas.category.music': 'संगीत',
+  'lumen.managedQuotas.category.software': 'सॉफ्टवेयर',
+  'lumen.managedQuotas.category.tv': 'श्रृंखला',
+  'lumen.managedQuotas.confirmFailure':
+    'पुष्टि नहीं हो सकी कि अनुरोध की सीमा सेव हुई है। मौजूदा मानों की जाँच करें और फिर कोशिश करें।',
+  'lumen.managedQuotas.days': 'सीमा की अवधि (दिन)',
+  'lumen.managedQuotas.description':
+    'सर्वर की डिफ़ॉल्ट सेटिंग इस्तेमाल करने के लिए दोनों फ़ील्ड खाली छोड़ें।',
+  'lumen.managedQuotas.limit': 'अनुरोधों की सीमा',
+  'lumen.managedQuotas.loading': 'अनुरोधों की सीमाएँ लोड हो रही हैं…',
+  'lumen.managedQuotas.mediaType': 'मीडिया का प्रकार',
+  'lumen.managedQuotas.perDay': 'हर {count} दिन में',
+  'lumen.managedQuotas.perDays': 'हर {count} दिनों में',
+  'lumen.managedQuotas.requestWindow': '{count} अनुरोध {window}',
+  'lumen.managedQuotas.requestsWindow': '{count} अनुरोध {window}',
+  'lumen.managedQuotas.save': 'सीमा सेव करें',
+  'lumen.managedQuotas.saveFailure': 'अनुरोधों की सीमा सेव नहीं हो सकी।',
+  'lumen.managedQuotas.saved': 'अनुरोधों की सीमा सेव हो गई।',
+  'lumen.managedQuotas.serverDefault': 'सर्वर की डिफ़ॉल्ट सेटिंग: {value}',
+  'lumen.managedQuotas.unlimited': 'असीमित अनुरोध',
+  'lumen.managedQuotas.what': 'अनुरोधों की सीमाएँ',
+  'lumen.managedTvAccess.everyone': 'सभी के लिए चालू',
+  'lumen.managedTvAccess.loading':
+    'टीवी श्रृंखला के अनुरोध की अनुमति लोड हो रही है…',
+  'lumen.managedTvAccess.refresh': 'अनुमति रीफ़्रेश करें',
+  'lumen.managedTvAccess.requested': 'अनुरोध की तारीख: {date}',
+  'lumen.managedTvAccess.review': 'टीवी अनुरोध की अनुमति के आवेदन देखें',
+  'lumen.managedTvAccess.status.approved': 'मंज़ूर · बंद',
+  'lumen.managedTvAccess.status.denied': 'अनुरोध नामंज़ूर',
+  'lumen.managedTvAccess.status.enabled': 'इस खाते के लिए चालू',
+  'lumen.managedTvAccess.status.off': 'मंज़ूरी ज़रूरी',
+  'lumen.managedTvAccess.status.pending': 'मंज़ूरी बाकी है',
+  'lumen.managedTvAccess.title': 'टीवी श्रृंखला के अनुरोध की अनुमति',
+  'lumen.me.accountSettings': 'खाते की सेटिंग',
+  'lumen.me.appearance': 'दिखावट',
+  'lumen.me.darkDefault': 'डार्क थीम डिफ़ॉल्ट है',
+  'lumen.me.discoverRows': '‘खोजें और जानें’ की पंक्तियाँ',
+  'lumen.me.fullSeerrNG': 'पूरा SeerrNG',
+  'lumen.me.mediaServer': 'मीडिया सर्वर: {name}',
+  'lumen.me.mediaServerAdmin':
+    'आपके एडमिन ने lumen-config.json में सेट किया है',
+  'lumen.me.mediaServerFollows': 'SeerrNG की मीडिया सर्वर सेटिंग के अनुसार',
+  'lumen.me.more': 'और',
+  'lumen.me.myProfile': 'मेरी प्रोफ़ाइल',
+  'lumen.me.narratorHelp':
+    'बंद: एक ही ‘अनुरोध करें’ बटन से सबसे अच्छी उपलब्ध रिकॉर्डिंग का अनुरोध करें',
+  'lumen.me.narratorTitle': 'ऑडियोबुक के वाचक चुनें',
+  'lumen.me.open': 'खोलें',
+  'lumen.me.openLink': '{resource} खोलें',
+  'lumen.me.preferencesSaveFailure':
+    'Lumen की प्राथमिकताएँ आपके खाते के साथ सिंक नहीं हो सकीं।',
+  'lumen.me.quickRequestHover':
+    'पोस्टर पर कर्सर ले जाने से उसे खोले बिना ‘अनुरोध करें’ बटन दिखता है',
+  'lumen.me.quickRequestTitle': 'पोस्टर से तुरंत अनुरोध',
+  'lumen.me.quickRequestTouch':
+    'हर पोस्टर पर + दबाकर उसे खोले बिना अनुरोध करें',
+  'lumen.me.releaseCalendar': 'रिलीज़ कैलेंडर',
+  'lumen.me.requestOptionsHelp':
+    'बंद: पोस्टर के ‘अनुरोध करें’ बटन डिफ़ॉल्ट सर्वर, क्वालिटी और फ़ोल्डर का इस्तेमाल करते हैं',
+  'lumen.me.requestOptionsTitle':
+    'तुरंत अनुरोध करते समय सर्वर और फ़ोल्डर चुनें',
+  'lumen.me.requesting': 'अनुरोध भेज रहे हैं',
+  'lumen.me.reset': 'रीसेट करें',
+  'lumen.me.resetDefaults': 'डिफ़ॉल्ट सेटिंग बहाल करें',
+  'lumen.me.resetDefaultsQuestion': 'डिफ़ॉल्ट सेटिंग वापस लाएँ?',
+  'lumen.me.retry': 'फिर कोशिश करें',
+  'lumen.me.row.audiobooks': 'लोकप्रिय ऑडियोबुक',
+  'lumen.me.row.books': 'लोकप्रिय पुस्तकें',
+  'lumen.me.row.comingSoon': 'जल्द आ रहा है',
+  'lumen.me.row.genres': 'शैली के अनुसार देखें',
+  'lumen.me.row.hero': 'अभी लोकप्रिय',
+  'lumen.me.row.newOnServer': '{server} पर नया',
+  'lumen.me.row.popularSeries': 'लोकप्रिय श्रृंखलाएँ',
+  'lumen.me.row.trendingMovies': 'चर्चित फ़िल्में',
+  'lumen.me.setByAdmin': 'आपके एडमिन ने सेट किया है',
+  'lumen.admin.animeShortcut': '‘श्रृंखला’ में ‘ऐनिमे’ का विकल्प दें',
+  'lumen.admin.animeShortcutHelp':
+    'सदस्य ‘आप’ सेक्शन में यह शॉर्टकट छिपा सकते हैं। इससे यह नहीं बदलेगा कि वे कौन-से शीर्षक खोल सकते हैं।',
+  'lumen.me.showAnime': '‘श्रृंखला’ में ‘ऐनिमे’ दिखाएँ',
+  'lumen.me.showBooksHelp':
+    'बंद: Lumen में सिर्फ़ फ़िल्में और श्रृंखलाएँ दिखती हैं',
+  'lumen.me.showBooksTitle': 'पुस्तकें और ऑडियोबुक दिखाएँ',
+  'lumen.me.signOut': 'साइन आउट करें',
+  'lumen.me.signOutFailure': 'साइन आउट नहीं हो सका। फिर कोशिश करें।',
+  'lumen.me.signedInTo': 'SeerrNG में साइन इन हैं',
+  'lumen.me.theme': 'थीम',
+  'lumen.me.theme.dark': 'डार्क',
+  'lumen.me.theme.light': 'लाइट',
+  'lumen.me.theme.system': 'डिवाइस',
+  'lumen.me.wholeSeriesHelp': 'बंद: हर बार सीज़न खुद चुनें',
+  'lumen.me.wholeSeriesTitle': 'डिफ़ॉल्ट रूप से पूरी श्रृंखला का अनुरोध करें',
+  'lumen.mediaCategory.sports': 'खेल',
+  'lumen.mediaServerConnection.analyzePlayback':
+    'प्लेबैक के दौरान मीडिया का विश्लेषण करें',
+  'lumen.mediaServerConnection.bridgeFailed':
+    'ब्रिज साइन-इन की सेटिंग नहीं बदली जा सकी। जाँचें कि Jellyfin कनेक्ट है और मीडिया सर्वर से साइन इन करने का विकल्प चालू है।',
+  'lumen.mediaServerConnection.bridgeSaved':
+    'ब्रिज साइन-इन की सेटिंग सेव हो गईं।',
+  'lumen.mediaServerConnection.chooseConnection': 'कनेक्शन चुनें',
+  'lumen.mediaServerConnection.connection': '{provider} कनेक्शन',
+  'lumen.mediaServerConnection.confirmFailure':
+    'सेव की गई कनेक्शन सेटिंग की पुष्टि नहीं हो सकी।',
+  'lumen.mediaServerConnection.discover': 'Plex सर्वर खोजें',
+  'lumen.mediaServerConnection.discoverFailed':
+    'Plex सर्वर नहीं मिल सके। फिर से खोजें या पता खुद दर्ज करें।',
+  'lumen.mediaServerConnection.discoveredConnection':
+    'खोज में मिला Plex कनेक्शन',
+  'lumen.mediaServerConnection.enableBridge':
+    'Jellyfin ब्रिज साइन-इन चालू करें',
+  'lumen.mediaServerConnection.enterAddress':
+    'पता खुद दर्ज करें या फिर से खोजें।',
+  'lumen.mediaServerConnection.field.apiKey': 'सर्वर की API कुंजी',
+  'lumen.mediaServerConnection.field.externalHostname': 'सर्वर का बाहरी URL',
+  'lumen.mediaServerConnection.field.ip': 'सर्वर का होस्टनेम',
+  'lumen.mediaServerConnection.field.jellyfinForgotPasswordUrl':
+    'पासवर्ड रीसेट करने का URL',
+  'lumen.mediaServerConnection.field.port': 'सर्वर पोर्ट',
+  'lumen.mediaServerConnection.field.urlBase': 'सर्वर का बेस पाथ',
+  'lumen.mediaServerConnection.field.webAppUrl': 'Plex वेब ऐप का URL',
+  'lumen.mediaServerConnection.local': 'लोकल',
+  'lumen.mediaServerConnection.noServers': 'कोई Plex सर्वर नहीं मिला।',
+  'lumen.mediaServerConnection.recommended': 'सुझाया गया',
+  'lumen.mediaServerConnection.remote': 'रिमोट',
+  'lumen.mediaServerConnection.saveConnection': '{provider} कनेक्शन सेव करें',
+  'lumen.mediaServerConnection.saveFailed':
+    '{provider} कनेक्शन सेव नहीं हो सका। पता और लॉगिन जानकारी जाँचें, फिर से कोशिश करें।',
+  'lumen.mediaServerConnection.saved': 'कनेक्शन सेटिंग सेव हो गईं।',
+  'lumen.mediaServerConnection.savedKey': 'सेव की गई कुंजी',
+  'lumen.mediaServerConnection.tautulliField.apiKey': 'Tautulli की API कुंजी',
+  'lumen.mediaServerConnection.tautulliField.externalHostname':
+    'Tautulli का बाहरी URL',
+  'lumen.mediaServerConnection.tautulliField.ip': 'Tautulli का होस्टनेम',
+  'lumen.mediaServerConnection.tautulliField.port': 'Tautulli पोर्ट',
+  'lumen.mediaServerConnection.tautulliField.urlBase': 'Tautulli का बेस पाथ',
+  'lumen.mediaServerConnection.unreachable':
+    'खोज में मिले किसी भी Plex कनेक्शन से संपर्क नहीं हो पा रहा है।',
+  'lumen.mediaServerConnection.unreachableShort': 'पहुँच से बाहर',
+  'lumen.mediaServerConnection.useHttps': 'HTTPS इस्तेमाल करें',
+  'lumen.mediaServerConnection.useHttpsTautulli':
+    'Tautulli के लिए HTTPS इस्तेमाल करें',
+  'lumen.metadata.bookshelfCatalog': 'Bookshelf कैटलॉग',
+  'lumen.metadata.bookshelfCatalogHelp':
+    'Hardcover का ऐक्सेस कनेक्ट किए गए BookshelfNG या rreading-glasses सर्वर पर सेट होता है। साझा होस्टेड एंडपॉइंट अपस्ट्रीम सेवा के लिए अपनी लॉगिन जानकारी खुद सँभालते हैं।',
+  'lumen.metadata.connected': 'कनेक्ट है',
+  'lumen.metadata.credentials': 'मेटाडेटा की लॉगिन जानकारी',
+  'lumen.metadata.credentialsSaveFailed':
+    'मेटाडेटा की लॉगिन जानकारी सेव नहीं हो सकी।',
+  'lumen.metadata.credentialsSaved': 'मेटाडेटा की लॉगिन जानकारी सेव हो गई।',
+  'lumen.metadata.failed': 'विफल',
+  'lumen.metadata.field.anime': 'ऐनिमे मेटाडेटा प्रदाता',
+  'lumen.metadata.field.bookCatalogProvider': 'मुख्य पुस्तक कैटलॉग',
+  'lumen.metadata.field.languages': 'पुस्तकों के लिए अनुमत भाषाएँ',
+  'lumen.metadata.field.maxConcurrentRequests':
+    'एक साथ भेजे जाने वाले अनुरोधों की अधिकतम संख्या',
+  'lumen.metadata.field.maxRequestsPerSecond':
+    'प्रति सेकंड अनुरोधों की अधिकतम संख्या',
+  'lumen.metadata.field.tv': 'टीवी मेटाडेटा प्रदाता',
+  'lumen.metadata.invalidValues':
+    'मान तय सीमा के अंदर या मान्य भाषा फ़ॉर्मैट में डालें।',
+  'lumen.metadata.loadingCredentials': 'क्रेडेंशियल लोड हो रहे हैं…',
+  'lumen.metadata.notTested': 'जाँच नहीं हुई',
+  'lumen.metadata.providers': 'प्रदाता',
+  'lumen.metadata.removeSaved': 'सेव किया हुआ हटाएँ',
+  'lumen.metadata.save': 'सेव करें',
+  'lumen.metadata.saveCredentials': 'मेटाडेटा क्रेडेंशियल सेव करें',
+  'lumen.metadata.saveFailed': 'मेटाडेटा सेटिंग्स सेव नहीं हो सकीं।',
+  'lumen.metadata.confirmFailed':
+    'सेव की गई मेटाडेटा सेटिंग्स की पुष्टि नहीं हो सकी।',
+  'lumen.metadata.saved': 'सेटिंग्स सेव हो गईं।',
+  'lumen.metadata.savedCredential': 'सेव किया गया क्रेडेंशियल',
+  'lumen.metadata.section.books': 'पुस्तकों की भाषाओं पर पाबंदियाँ',
+  'lumen.metadata.section.music': 'संगीत मेटाडेटा',
+  'lumen.metadata.section.video': 'टीवी और ऐनिमे',
+  'lumen.metadata.test': 'जाँचें',
+  'lumen.metadata.testFailed': 'मेटाडेटा प्रदाताओं की जाँच नहीं हो सकी।',
+  'lumen.metadata.title': 'मेटाडेटा प्रदाता',
+  'lumen.metadata.help.video': 'टीवी और ऐनिमे के लिए मेटाडेटा प्रदाता चुनें।',
+  'lumen.metadata.help.music':
+    'Cover Art Archive के लिए अनुरोधों की सीमा तय करें और दोनों संगीत प्रदाताओं की जाँच करें।',
+  'lumen.metadata.help.books':
+    'तीन अक्षरों वाले अधिकतम 50 भाषा कोड डालें। उन्हें कॉमा से अलग करें, जैसे eng, fre या ger। सभी भाषाओं की अनुमति देने के लिए इसे खाली छोड़ दें। भाषा की पाबंदी होने पर, अनुरोध के लिए किसी अनुमत भाषा में सत्यापित संस्करण होना ज़रूरी है।',
+  'lumen.metadata.credential.comicVineApiKey': 'ComicVine API कुंजी',
+  'lumen.metadata.credential.metronToken': 'Metron API टोकन',
+  'lumen.metadata.credential.googleBooksApiKey': 'Google Books API कुंजी',
+  'lumen.metadata.credential.youtubeApiKey': 'YouTube Data API कुंजी',
+  'lumen.metadata.loadingSettings': 'सेटिंग्स लोड हो रही हैं…',
+  'lumen.metadata.loadFailedTitle': 'मेटाडेटा सेटिंग्स लोड नहीं हो सकीं।',
+  'lumen.metadata.credentialsLoadFailedTitle':
+    'मेटाडेटा क्रेडेंशियल लोड नहीं हो सके।',
+  'lumen.migration.addServiceFirst':
+    'BookshelfNG की लाइब्रेरी माइग्रेट करने के लिए, उसे SeerrNG की सेवा सेटिंग्स में जोड़ें।',
+  'lumen.migration.allCurrentFolders': 'सभी मौजूदा फ़ोल्डर',
+  'lumen.migration.alreadyAtDestination': 'पहले से ही गंतव्य पर',
+  'lumen.migration.audiobooks': 'ऑडियोबुक',
+  'lumen.migration.authorFileCounts':
+    '{media} मीडिया फ़ाइलें · {sidecars} सहायक फ़ाइलें · {missing} गायब',
+  'lumen.migration.authorPages': 'लेखकों के पेज',
+  'lumen.migration.authors': 'लेखक',
+  'lumen.migration.availableSpace': 'उपलब्ध जगह: {space}।',
+  'lumen.migration.books': 'पुस्तकें',
+  'lumen.migration.bookshelfLibrary': 'Bookshelf लाइब्रेरी',
+  'lumen.migration.bookshelfService': 'Bookshelf सेवा',
+  'lumen.migration.bookshelfServices': 'Bookshelf सेवाएँ',
+  'lumen.migration.cannotStart':
+    'इस पूर्वावलोकन के आधार पर फ़ाइलें नहीं ले जाई जा सकतीं। दिखाई गई समस्याओं और चेतावनियों की समीक्षा करें।',
+  'lumen.migration.chooseRootFolder': 'रूट फ़ोल्डर चुनें',
+  'lumen.migration.clearSelection': 'चयन हटाएँ',
+  'lumen.migration.confirmMove':
+    'मैंने यह पूर्वावलोकन देख लिया है और चाहता हूँ कि BookshelfNG इन फ़ाइलों को नई जगह पर ले जाए।',
+  'lumen.migration.conflict': 'टकराव: {message}',
+  'lumen.migration.contacting': 'BookshelfNG से संपर्क किया जा रहा है…',
+  'lumen.migration.currentFolder': 'मौजूदा फ़ोल्डर',
+  'lumen.migration.description':
+    'एक ही BookshelfNG डेटाबेस के रूट फ़ोल्डरों के बीच पुस्तकों या ऑडियोबुक की फ़ाइलें ले जाएँ। आपकी पुष्टि से पहले पूर्वावलोकन में फ़ाइलों, संभावित टकरावों और डिस्क पर उपलब्ध जगह की जाँच होती है।',
+  'lumen.migration.destinationRootFolder': 'गंतव्य रूट फ़ोल्डर',
+  'lumen.migration.filterAuthors': 'लेखक फ़िल्टर करें',
+  'lumen.migration.libraryLoadFailed': 'Bookshelf लाइब्रेरी लोड नहीं हो सकी',
+  'lumen.migration.libraryLoading': 'Bookshelf लाइब्रेरी लोड हो रही है…',
+  'lumen.migration.mediaFormat': 'मीडिया फ़ॉर्मैट',
+  'lumen.migration.movePreview': 'स्थानांतरण का पूर्वावलोकन',
+  'lumen.migration.moveStatus': 'स्थानांतरण {id}: {status}',
+  'lumen.migration.nextPage': 'अगला पेज',
+  'lumen.migration.noAuthorsMatch': 'इन फ़िल्टर से कोई लेखक नहीं मिला।',
+  'lumen.migration.noIndividualFiles':
+    'BookshelfNG ने अलग-अलग फ़ाइलों की जानकारी नहीं दी।',
+  'lumen.migration.pageOf': 'पेज {page} / {total}',
+  'lumen.migration.previewCounts':
+    '{authors} लेखक · {media} मीडिया फ़ाइलें · {sidecars} सहायक फ़ाइलें · {missing} गुम फ़ाइलें (छोड़ दी जाएँगी)',
+  'lumen.migration.previewFailed': 'स्थानांतरण का पूर्वावलोकन नहीं बन सका।',
+  'lumen.migration.previewMove': 'पूर्वावलोकन देखें',
+  'lumen.migration.previousPage': 'पिछला पेज',
+  'lumen.migration.registeredFiles': '{count} दर्ज फ़ाइलें',
+  'lumen.migration.requiredSpace': 'कॉपी करने के लिए ज़रूरी जगह: {space}।',
+  'lumen.migration.retry': 'फिर कोशिश करें',
+  'lumen.migration.reviewAuthorsFiles': 'लेखकों और फ़ाइलों की समीक्षा करें',
+  'lumen.migration.selectAuthor': '{name} को चुनें',
+  'lumen.migration.selectMatchingAuthors': 'फ़िल्टर से मिले लेखक चुनें',
+  'lumen.migration.selectedAuthors':
+    '{count} लेखक चुने गए। हर बैच में ज़्यादा से ज़्यादा 1,000 लेखक शामिल हो सकते हैं।',
+  'lumen.migration.servicesLoadFailed': 'Bookshelf सेवाएँ लोड नहीं हो सकीं',
+  'lumen.migration.servicesLoading': 'Bookshelf सेवाएँ लोड हो रही हैं…',
+  'lumen.migration.spaceUnavailable':
+    'गंतव्य में कितनी जगह खाली है, इसकी जानकारी उपलब्ध नहीं थी।',
+  'lumen.migration.startFailed':
+    'स्थानांतरण शुरू नहीं हो सका। नया पूर्वावलोकन सबमिट करने से पहले BookshelfNG की जाँच करें।',
+  'lumen.migration.startMove': 'स्थानांतरण शुरू करें',
+  'lumen.migration.statusRefreshFailed':
+    'स्थिति अपडेट नहीं हो सकी। हो सकता है कि BookshelfNG अब भी फ़ाइलें दूसरी जगह ले जा रहा हो।',
+  'lumen.migration.title': 'Bookshelf लाइब्रेरी का पाथ बदलें',
+  'lumen.migration.tooManyAuthors':
+    'BookshelfNG ने पहले 10,000 लेखक दिखाए हैं। समूह चुनने से पहले सूची छोटी करें।',
+  'lumen.migration.warning': 'चेतावनी: {message}',
+  'lumen.movie.action.request': 'अनुरोध करें',
+  'lumen.movie.action.request4k': '4K का अनुरोध करें',
+  'lumen.movie.action.request4kApproval': '4K के लिए मंज़ूरी माँगें',
+  'lumen.movie.3d.available': 'लाइब्रेरी में 3D उपलब्ध है',
+  'lumen.movie.3d.downloading': '3D डाउनलोड हो रहा है',
+  'lumen.movie.3d.request': '3D का अनुरोध करें',
+  'lumen.movie.3d.requested': '3D का अनुरोध किया गया',
+  'lumen.movie.3d.sent': '3D का अनुरोध भेज दिया गया',
+  'lumen.movie.action.requestApproval': 'मंज़ूरी माँगें',
+  'lumen.movie.action.requestOnRelease': 'अनुरोध करें · रिलीज़ पर डाउनलोड होगा',
+  'lumen.movie.fact.budget': 'बजट',
+  'lumen.movie.fact.collection': 'संग्रह',
+  'lumen.movie.fact.director': 'निर्देशक',
+  'lumen.movie.fact.notYet': 'अभी नहीं',
+  'lumen.movie.fact.originalLanguage': 'मूल भाषा',
+  'lumen.movie.fact.productionCountries': 'निर्माण के देश',
+  'lumen.movie.fact.productionStudios': 'निर्माण स्टूडियो',
+  'lumen.movie.fact.rated': 'आयु रेटिंग',
+  'lumen.movie.fact.releaseDates': 'रिलीज़ की तारीखें',
+  'lumen.movie.fact.released': 'रिलीज़ हुई',
+  'lumen.movie.fact.requested': 'अनुरोध किया गया',
+  'lumen.movie.fact.revenue': 'कमाई',
+  'lumen.movie.fact.runtime': 'अवधि',
+  'lumen.movie.fact.status': 'स्थिति',
+  'lumen.movie.fact.streamingProviders': 'स्ट्रीमिंग सेवाएँ',
+  'lumen.movie.playbackUnavailable': '4K में देखना उपलब्ध नहीं है।',
+  'lumen.movie.watch4kOn': '{server} पर 4K में देखें',
+  'lumen.movie.policy.cancel': 'रद्द करें',
+  'lumen.movie.policy.requestAnyway': 'फिर भी अनुरोध करें',
+  'lumen.movie.policy.title': 'स्ट्रीमिंग अनुरोध नीति',
+  'lumen.movie.recommendations': 'सुझाव',
+  'lumen.movie.relatedTitles': 'संबंधित शीर्षक',
+  'lumen.movie.similar': 'मिलती-जुलती फ़िल्में',
+  'lumen.movie.theaters': '{date} को सिनेमाघरों में',
+  'lumen.music.albumLoadFailure': 'यह एल्बम लोड नहीं हो सका',
+  'lumen.music.albums': 'एल्बम',
+  'lumen.music.anyQuality': 'कोई भी क्वालिटी',
+  'lumen.music.anyReleaseType': 'किसी भी तरह की रिलीज़',
+  'lumen.music.applyFilters': 'संगीत के फ़िल्टर लगाएँ',
+  'lumen.music.artistLoadFailure': 'इस कलाकार की जानकारी लोड नहीं हो सकी',
+  'lumen.music.similarArtists': 'मिलते-जुलते कलाकार',
+  'lumen.music.artistMatch': 'कलाकार का मिलान',
+  'lumen.music.clearExactArtist': 'सटीक कलाकार का फ़िल्टर हटाएँ',
+  'lumen.music.clearFilters': 'संगीत के फ़िल्टर हटाएँ',
+  'lumen.music.clearGenre': 'संगीत शैली का फ़िल्टर हटाएँ: {genre}',
+  'lumen.music.collectorPicks': 'संग्रहकर्ताओं की पसंद',
+  'lumen.music.discoveryFilters': 'संगीत खोजने के फ़िल्टर',
+  'lumen.music.durationMinutes': '{duration} मिनट',
+  'lumen.music.eps': 'ईपी',
+  'lumen.music.fact.artist': 'कलाकार',
+  'lumen.music.fact.from': 'मूल स्थान',
+  'lumen.music.fact.label': 'रिकॉर्ड लेबल',
+  'lumen.music.fact.released': 'रिलीज़ की तारीख',
+  'lumen.music.fact.type': 'प्रकार',
+  'lumen.music.filter.artist': 'कलाकार',
+  'lumen.music.filter.genre': 'संगीत शैली',
+  'lumen.music.filter.releasedFrom': 'इस तारीख से रिलीज़',
+  'lumen.music.filter.releasedThrough': 'इस तारीख तक रिलीज़',
+  'lumen.music.filterByArtist': 'कलाकार के हिसाब से संगीत फ़िल्टर करें',
+  'lumen.music.importPlaylist': 'प्लेलिस्ट इंपोर्ट करें',
+  'lumen.music.inLibrary': 'लाइब्रेरी में है',
+  'lumen.music.loadFailureTitle': 'संगीत लोड नहीं हो सका',
+  'lumen.music.loadMoreFailure': 'और नतीजे लोड नहीं हो सके।',
+  'lumen.music.loading': 'लोड हो रहा है…',
+  'lumen.music.loadingMore': 'और नतीजे लोड हो रहे हैं…',
+  'lumen.music.noMatchingArtists': 'कोई मेल खाता कलाकार नहीं मिला।',
+  'lumen.music.noReleases': 'सूची में कोई रिलीज़ नहीं है',
+  'lumen.music.showAll': 'सभी दिखाएँ',
+  'lumen.music.showLess': 'कम दिखाएँ',
+  'lumen.music.nothingHere': 'यहाँ कुछ नहीं है',
+  'lumen.music.plays': '{count} बार सुना गया',
+  'lumen.music.releaseCountMany': '{count} रिलीज़',
+  'lumen.music.releaseCountOne': '{count} रिलीज़',
+  'lumen.music.releaseType.album': 'एल्बम',
+  'lumen.music.releaseType.audio drama': 'ऑडियो नाटक',
+  'lumen.music.releaseType.audiobook': 'ऑडियोबुक',
+  'lumen.music.releaseType.broadcast': 'प्रसारण',
+  'lumen.music.releaseType.compilation': 'संकलन',
+  'lumen.music.releaseType.demo': 'डेमो',
+  'lumen.music.releaseType.dj-mix': 'डीजे मिक्स',
+  'lumen.music.releaseType.ep': 'EP',
+  'lumen.music.releaseType.field recording': 'फ़ील्ड रिकॉर्डिंग',
+  'lumen.music.releaseType.interview': 'इंटरव्यू',
+  'lumen.music.releaseType.live': 'लाइव',
+  'lumen.music.releaseType.mixtape/street': 'मिक्सटेप/स्ट्रीट',
+  'lumen.music.releaseType.other': 'अन्य',
+  'lumen.music.releaseType.remix': 'रीमिक्स',
+  'lumen.music.releaseType.single': 'सिंगल',
+  'lumen.music.releaseType.soundtrack': 'साउंडट्रैक',
+  'lumen.music.releaseType.spokenword': 'स्पोकन वर्ड',
+  'lumen.music.releaseTypeHint': 'कोई दूसरा रिलीज़ प्रकार आज़माएँ।',
+  'lumen.music.releaseTypes': 'रिलीज़ के प्रकार',
+  'lumen.music.requestAlbum': 'एल्बम का अनुरोध करें',
+  'lumen.music.listenOn': '{server} पर सुनें',
+  'lumen.music.retry': 'फिर से कोशिश करें',
+  'lumen.music.retryArtistLookup': 'कलाकार को फिर से खोजें',
+  'lumen.music.searchHint': 'कम शब्दों से खोजें या सिर्फ़ कलाकार का नाम डालें।',
+  'lumen.music.searchPlaceholder': 'एल्बम और कलाकार खोजें…',
+  'lumen.music.showMore': 'और संगीत दिखाएँ',
+  'lumen.music.sinceYear': '{year} से',
+  'lumen.music.singles': 'सिंगल्स',
+  'lumen.music.sort': 'क्रम',
+  'lumen.music.sort.leastPlayed': 'सबसे कम सुने गए',
+  'lumen.music.sort.month': 'इस महीने',
+  'lumen.music.sort.monthAscending': 'इस महीने (बढ़ते क्रम में)',
+  'lumen.music.sort.mostPlayed': 'सबसे ज़्यादा सुने गए',
+  'lumen.music.sort.newest': 'सबसे नए',
+  'lumen.music.sort.oldest': 'सबसे पुराने',
+  'lumen.music.sort.recommended': 'सुझाए गए',
+  'lumen.music.sort.recommendedAscending': 'सुझाए गए (बढ़ते क्रम में)',
+  'lumen.music.sort.week': 'इस हफ़्ते',
+  'lumen.music.sort.weekAscending': 'इस हफ़्ते (बढ़ते क्रम में)',
+  'lumen.music.sort.year': 'इस साल',
+  'lumen.music.sort.yearAscending': 'इस साल (बढ़ते क्रम में)',
+  'lumen.music.subtitle':
+    'एल्बम का अनुरोध करें और वह आपकी संगीत लाइब्रेरी में जुड़ जाएगा।',
+  'lumen.music.title': 'संगीत',
+  'lumen.music.oneSong': '1 गाना',
+  'lumen.music.playCount': '{count} बार चलाया गया',
+  'lumen.music.playCount.zero': '{count} बार सुना गया',
+  'lumen.music.playCount.one': '{count} बार सुना गया',
+  'lumen.music.playCount.two': '{count} बार सुना गया',
+  'lumen.music.playCount.few': '{count} बार सुना गया',
+  'lumen.music.playCount.many': '{count} बार सुना गया',
+  'lumen.music.playCount.other': '{count} बार सुना गया',
+  'lumen.music.trackCountMany': '{count} ट्रैक',
+  'lumen.music.trackCountOne': '{count} ट्रैक',
+  'lumen.music.trackRequests': 'ट्रैक के अनुरोध',
+  'lumen.music.tracks': 'ट्रैक',
+  'lumen.music.useArtistText': 'कलाकार का दर्ज नाम इस्तेमाल करें',
+  'lumen.music.viewDiscography': 'संगीत रचनाएँ देखें',
+  'lumen.music.viewArtists': 'कलाकार देखें',
+  'lumen.music.albumArtist': 'एल्बम का कलाकार',
+  'lumen.music.trackArtist': 'ट्रैक का कलाकार',
+  'lumen.myMedia.catalogMatches': 'कैटलॉग में मिले नतीजे',
+  'lumen.myMedia.couldNotLoad': '{what} लोड नहीं हो सका',
+  'lumen.myMedia.enableWrites':
+    'क्या आप मेरा मीडिया से ट्रैकिंग अपडेट करना चाहते हैं?',
+  'lumen.myMedia.enableWritesLink': 'लिंक किए गए खातों में बदलाव की अनुमति दें',
+  'lumen.myMedia.invalidAccounts': 'लिंक किए गए खातों के लिए अमान्य जवाब मिला।',
+  'lumen.myMedia.invalidLibrary': 'लाइब्रेरी के लिए अमान्य जवाब मिला।',
+  'lumen.myMedia.manageAccounts': 'लिंक किए गए खाते प्रबंधित करें',
+  'lumen.myMedia.noLibraries': 'मीडिया सर्वर की कोई लाइब्रेरी उपलब्ध नहीं है।',
+  'lumen.myMedia.noSource':
+    'अपनी लाइब्रेरी देखने के लिए कोई मीडिया सर्वर या ट्रैकिंग खाता लिंक करें।',
+  'lumen.myMedia.pages': 'लाइब्रेरी के पेज',
+  'lumen.myMedia.scan': 'लाइब्रेरी स्कैन करें',
+  'lumen.myMedia.scanFailed': 'लाइब्रेरी स्कैन नहीं हो सकी। फिर से कोशिश करें।',
+  'lumen.myMedia.scanInvalidNext': 'लाइब्रेरी स्कैन में अगला पेज अमान्य मिला।',
+  'lumen.myMedia.tracking.cancel': 'रद्द करें',
+  'lumen.myMedia.tracking.confirmBody':
+    'क्या आप अपने ट्रैकिंग खाते में {title} के देखने की स्थिति अपडेट करना चाहते हैं?',
+  'lumen.myMedia.tracking.confirmFailed':
+    'ट्रैकिंग अपडेट की पुष्टि नहीं हो सकी। फिर से कोशिश करने से पहले अपना खाता जाँचें।',
+  'lumen.myMedia.tracking.episode': 'ट्रैकिंग वाला एपिसोड',
+  'lumen.myMedia.tracking.episodeConfirmBody':
+    'क्या आप {title} के सीज़न {season}, एपिसोड {episode} से ‘देखा गया’ का निशान हटाना चाहते हैं?',
+  'lumen.myMedia.tracking.episodeConfirmTitle':
+    'एपिसोड को ‘नहीं देखा’ के तौर पर चिह्नित करें?',
+  'lumen.myMedia.tracking.episodesWatched': 'देखे गए एपिसोड',
+  'lumen.myMedia.tracking.individualEpisodes': 'हर एपिसोड अलग से ट्रैक करें',
+  'lumen.myMedia.tracking.invalidEpisodes': 'एपिसोड के लिए अमान्य जवाब मिला।',
+  'lumen.myMedia.tracking.invalidSeasons': 'सीज़न के लिए अमान्य जवाब मिला।',
+  'lumen.myMedia.tracking.invalidStatus':
+    'सेवा से देखने की स्थिति का अमान्य जवाब मिला।',
+  'lumen.myMedia.tracking.loadingEpisodes': 'एपिसोड लोड हो रहे हैं…',
+  'lumen.myMedia.tracking.loadingSeasons': 'सीज़न लोड हो रहे हैं…',
+  'lumen.myMedia.tracking.loadingStatus':
+    'सेवा से एपिसोड की स्थिति लोड हो रही है…',
+  'lumen.myMedia.tracking.markEpisodeUnwatched':
+    'एपिसोड को ‘नहीं देखा’ के रूप में चिह्नित करें',
+  'lumen.myMedia.tracking.markEpisodeWatched':
+    'एपिसोड को ‘देखा’ के रूप में चिह्नित करें',
+  'lumen.myMedia.tracking.markUnwatched': '‘नहीं देखा’ चिह्नित करें',
+  'lumen.myMedia.tracking.markWatched': '‘देखा’ चिह्नित करें',
+  'lumen.myMedia.tracking.noEpisodes': 'कोई एपिसोड उपलब्ध नहीं है।',
+  'lumen.myMedia.tracking.noSeasons': 'कोई सीज़न उपलब्ध नहीं है।',
+  'lumen.myMedia.tracking.notConfirmed':
+    'सेवा ने अपडेट की पुष्टि नहीं की। दोबारा कोशिश करने से पहले अपना खाता देखें।',
+  'lumen.myMedia.tracking.pending':
+    'सेवा अभी अपडेट लागू कर रही है। दोबारा कोशिश करने से पहले अपना खाता देखें।',
+  'lumen.myMedia.tracking.providerEpisodeStatus': 'सेवा पर एपिसोड की स्थिति',
+  'lumen.myMedia.tracking.rating': 'रेटिंग (0–10)',
+  'lumen.myMedia.tracking.rejected': 'ट्रैकिंग अपडेट अस्वीकार कर दिया गया।',
+  'lumen.myMedia.tracking.saveProgress': 'प्रगति सहेजें',
+  'lumen.myMedia.tracking.saveRating': 'रेटिंग सहेजें',
+  'lumen.myMedia.tracking.season': 'ट्रैकिंग के लिए सीज़न',
+  'lumen.myMedia.tracking.seasonEpisodes': 'सीज़न के एपिसोड',
+  'lumen.myMedia.tracking.seriesSeasons': 'श्रृंखला के सीज़न',
+  'lumen.myMedia.tracking.unavailable': 'देखने की स्थिति उपलब्ध नहीं है।',
+  'lumen.myMedia.tracking.unwatched': 'सेवा पर ‘नहीं देखा’ के रूप में दर्ज है।',
+  'lumen.myMedia.tracking.unwatchedConfirmTitle': '‘नहीं देखा’ चिह्नित करें?',
+  'lumen.myMedia.tracking.update': 'ट्रैकिंग अपडेट करें',
+  'lumen.myMedia.tracking.updated': 'सेवा पर ट्रैकिंग अपडेट हो गई।',
+  'lumen.myMedia.tracking.watched': 'सेवा पर ‘देखा’ के रूप में दर्ज है।',
+  'lumen.myMedia.tracking.watchedConfirmTitle': '‘देखा’ चिह्नित करें?',
+  'lumen.myMedia.yourLibrary': 'आपकी लाइब्रेरी',
+  'lumen.nav.administration': 'प्रशासन',
+  'lumen.nav.comicsManga': 'कॉमिक्स/मांगा',
+  'lumen.nav.games': 'गेम',
+  'lumen.manageVideo.open': 'प्रबंधित करें',
+  'lumen.manageVideo.title': '{title} प्रबंधित करें',
+  'lumen.manageVideo.notAvailable': 'उपलब्ध नहीं',
+  'lumen.manageVideo.mediaFormat': 'मीडिया और फ़ॉर्मैट',
+  'lumen.manageVideo.movie': 'फ़िल्म',
+  'lumen.manageVideo.series': 'श्रृंखला',
+  'lumen.manageVideo.releaseDate': 'रिलीज़ की तारीख',
+  'lumen.manageVideo.runtime': 'अवधि',
+  'lumen.manageVideo.genres': 'शैलियाँ',
+  'lumen.manageVideo.director': 'निर्देशक',
+  'lumen.manageVideo.creator': 'रचनाकार',
+  'lumen.manageVideo.studio': 'स्टूडियो',
+  'lumen.manageVideo.network': 'नेटवर्क',
+  'lumen.manageVideo.titleDetails': 'शीर्षक का विवरण',
+  'lumen.manageVideo.pending': 'अनुरोध किया गया',
+  'lumen.manageVideo.processing': 'प्रक्रिया जारी है',
+  'lumen.manageVideo.partial': 'आंशिक रूप से उपलब्ध',
+  'lumen.manageVideo.available': 'उपलब्ध',
+  'lumen.manageVideo.blocklisted': 'ब्लॉकलिस्ट में',
+  'lumen.manageVideo.unknown': 'अज्ञात',
+  'lumen.manageVideo.waitingApproval': 'मंज़ूरी का इंतज़ार',
+  'lumen.manageVideo.approved': 'मंज़ूर',
+  'lumen.manageVideo.declined': 'नामंज़ूर',
+  'lumen.manageVideo.failed': 'विफल',
+  'lumen.manageVideo.completed': 'पूरा हुआ',
+  'lumen.manageVideo.availability': 'उपलब्धता',
+  'lumen.manageVideo.requests': 'अनुरोध',
+  'lumen.manageVideo.noRequests': 'इस शीर्षक से कोई अनुरोध जुड़ा नहीं है।',
+  'lumen.manageVideo.unknownUser': 'अज्ञात उपयोगकर्ता',
+  'lumen.manageVideo.openRequests': 'मिलते-जुलते अनुरोध खोलें',
+  'lumen.manageVideo.downloads': 'डाउनलोड',
+  'lumen.manageVideo.episodeDownloadTitle':
+    '{title}: सीज़न {seasonNumber}, एपिसोड {episodeNumber}',
+  'lumen.manageVideo.services': 'सेवाएँ',
+  'lumen.manageVideo.openService': '{service} में खोलें',
+  'lumen.manageVideo.library': 'सत्यापित लाइब्रेरी',
+  'lumen.manageVideo.libraryFailed':
+    'सभी लाइब्रेरी सेवाओं की पुष्टि नहीं हो सकी।',
+  'lumen.manageVideo.libraryLoading':
+    'सेट की गई लाइब्रेरी सेवाओं की जाँच हो रही है…',
+  'lumen.manageVideo.retry': 'फिर कोशिश करें',
+  'lumen.manageVideo.copyCount': 'लाइब्रेरी में {count} सत्यापित प्रतियाँ',
+  'lumen.manageVideo.noCopies': 'लाइब्रेरी में कोई सत्यापित प्रति नहीं मिली।',
+  'lumen.manageVideo.deleteFromLibrary': 'लाइब्रेरी से हटाएँ',
+  'lumen.manageVideo.clearStale':
+    '{quality} की पुरानी उपलब्धता स्थिति साफ़ करें',
+  'lumen.manageVideo.confirmRemoveTitle': 'लाइब्रेरी से हटाएँ?',
+  'lumen.manageVideo.confirmRemoveBody':
+    'इससे नीचे दी गई सत्यापित प्रतियाँ और उनकी फ़ाइलें हमेशा के लिए हट जाएँगी। इस कार्रवाई को वापस नहीं लिया जा सकता।',
+  'lumen.manageVideo.confirmClearTitle': 'पुरानी उपलब्धता स्थिति साफ़ करें?',
+  'lumen.manageVideo.confirmClearBody':
+    'इससे सिर्फ़ वह उपलब्धता स्थिति रीसेट होगी जिसके पुराने होने की पुष्टि हो चुकी है। मीडिया फ़ाइलें या अनुरोध नहीं हटेंगे।',
+  'lumen.manageVideo.clearQuality':
+    '{title} के लिए {quality} की उपलब्धता साफ़ करें?',
+  'lumen.manageVideo.delete': 'सत्यापित प्रतियाँ हटाएँ',
+  'lumen.manageVideo.clear': 'उपलब्धता साफ़ करें',
+  'lumen.manageVideo.cancel': 'रद्द करें',
+  'lumen.manageVideo.working': 'कार्रवाई जारी है…',
+  'lumen.manageVideo.planChanged':
+    'लाइब्रेरी की सत्यापित स्थिति बदल गई है। योजना रीफ़्रेश करें और उसकी दोबारा समीक्षा करें।',
+  'lumen.manageVideo.actionFailed':
+    'कार्रवाई पूरी नहीं हो सकी। लाइब्रेरी की योजना रीफ़्रेश करके फिर कोशिश करें।',
+  'lumen.manageVideo.deleteRequest': 'अनुरोध हटाएँ',
+  'lumen.manageVideo.deleteRequestAction': 'अनुरोध #{id} हटाएँ',
+  'lumen.manageVideo.confirmDeleteRequestTitle': 'अनुरोध हटाएँ?',
+  'lumen.manageVideo.confirmDeleteRequestBody':
+    'इससे चुना गया अनुरोध और उसका इतिहास हट जाएगा। सामग्री हासिल करने का कोई काम चल रहा है, तो वह रद्द हो सकता है। इस कार्रवाई को वापस नहीं लिया जा सकता।',
+  'lumen.manageVideo.deleteRequestFailed':
+    'अनुरोध नहीं हट सका। रीफ़्रेश करके फिर कोशिश करें।',
+  'lumen.manageVideo.playbackHistory': 'प्लेबैक का इतिहास',
+  'lumen.manageVideo.past7Days': 'पिछले 7 दिन',
+  'lumen.manageVideo.past30Days': 'पिछले 30 दिन',
+  'lumen.manageVideo.allTime': 'अब तक',
+  'lumen.manageVideo.playCount': '{count} बार चलाया गया',
+  'lumen.manageVideo.playCount.zero': '{count} बार चलाया गया',
+  'lumen.manageVideo.playCount.one': '{count} बार चलाया गया',
+  'lumen.manageVideo.playCount.two': '{count} बार चलाया गया',
+  'lumen.manageVideo.playCount.few': '{count} बार चलाया गया',
+  'lumen.manageVideo.playCount.many': '{count} बार चलाया गया',
+  'lumen.manageVideo.playCount.other': '{count} बार चलाया गया',
+  'lumen.manageVideo.playedBy': 'किसने चलाया',
+  'lumen.manageVideo.playbackHours': '{hours} घंटे का प्लेबैक',
+  'lumen.manageVideo.jellystatActivity': 'Jellystat में देखने की गतिविधि',
+  'lumen.manageVideo.openTautulli': 'Tautulli में खोलें',
+  'lumen.manageVideo.close': 'बंद करें',
+  'lumen.manageVideo.blocklist': 'ब्लॉकलिस्ट',
+  'lumen.manageVideo.issues': 'मुद्दे',
+  'lumen.manageVideo.noIssues': 'इस शीर्षक से जुड़ा कोई मुद्दा नहीं है।',
+  'lumen.manageVideo.openIssue': 'अनसुलझा',
+  'lumen.manageVideo.resolved': 'सुलझाया गया',
+  'lumen.manageVideo.issueLink': 'मुद्दा #{id} · {status}',
+  'lumen.manageVideo.closeIssues': 'अनसुलझे मुद्दे बंद करें',
+  'lumen.manageVideo.deleteIssues': 'सभी मुद्दे हटाएँ',
+  'lumen.manageVideo.closeIssuesConfirm': 'अनसुलझे मुद्दे बंद करें?',
+  'lumen.manageVideo.deleteIssuesConfirm': 'सभी मुद्दे हटाएँ?',
+  'lumen.manageVideo.closeIssuesBody':
+    'इस शीर्षक के अनसुलझे मुद्दों को सुलझा हुआ चिह्नित किया जाएगा। उनका इतिहास बना रहेगा।',
+  'lumen.manageVideo.deleteIssuesBody':
+    'इस शीर्षक से जुड़े सभी मुद्दे और टिप्पणियाँ हमेशा के लिए हटा दी जाएँगी।',
+  'lumen.manageVideo.issueActionFailed':
+    'हो सकता है कि कुछ मुद्दे पहले ही बदल चुके हों। शीर्षक रीफ़्रेश करें और बचे हुए मुद्दों की समीक्षा करें।',
+  'lumen.manageVideo.issuesClosed':
+    'अनसुलझे मुद्दों को सुलझा हुआ चिह्नित कर दिया गया।',
+  'lumen.manageVideo.issuesDeleted': 'सभी मुद्दे हटा दिए गए।',
+  'lumen.nav.lumenSettings': 'सदस्य अनुभव',
+  'lumen.nav.more': 'और',
+  'lumen.nav.pendingRequests': 'लंबित अनुरोध: {count}',
+  'lumen.nav.openIssues': 'अनसुलझी समस्याएँ: {count}',
+  'lumen.nav.unreadFollowUpdates': 'बिना पढ़े अपडेट: {count}',
+  'lumen.nav.aboutVersionStatus': 'SeerrNG के बारे में: {status}',
+  'lumen.nav.stableBuild': 'SeerrNG स्टेबल',
+  'lumen.nav.mainBuild': 'SeerrNG मेन',
+  'lumen.nav.localBuild': 'लोकल बिल्ड',
+  'lumen.nav.updateAvailable': 'अपडेट उपलब्ध है',
+  'lumen.nav.versionCheckUnavailable': 'अपडेट की जाँच उपलब्ध नहीं है',
+  'lumen.nav.versionOutOfDate': 'पुराना वर्शन',
+  'lumen.nav.oneCommitBehind': '1 कमिट पीछे',
+  'lumen.nav.commitsBehind': '{count} कमिट पीछे',
+  'lumen.nav.seerrAdministration': 'प्रशासन',
+  'lumen.nav.signedIn': 'साइन इन हैं',
+  'lumen.notifications.accountSettings': 'खाते की सेटिंग',
+  'lumen.notifications.addPublicKey':
+    'सूचना वाले ईमेल एन्क्रिप्ट करने के लिए एक सार्वजनिक कुंजी जोड़ें।',
+  'lumen.notifications.allowBrowserNotifications':
+    'इस डिवाइस को रजिस्टर करने के लिए अपने ब्राउज़र में सूचनाओं की अनुमति दें।',
+  'lumen.notifications.browserDeviceName': 'ब्राउज़र डिवाइस',
+  'lumen.notifications.browserDeviceRemoved': 'ब्राउज़र डिवाइस हटा दिया गया।',
+  'lumen.notifications.browserPushDisabled':
+    'ब्राउज़र पुश सूचनाओं के लिए रजिस्ट्रेशन बंद है। अपनी सूचना प्राथमिकताएँ देखें।',
+  'lumen.notifications.browserRegisterFailure':
+    'इस ब्राउज़र को रजिस्टर नहीं किया जा सका। फिर से कोशिश करें।',
+  'lumen.notifications.browserRegistered': 'यह ब्राउज़र रजिस्टर है।',
+  'lumen.notifications.browserRegistrationRequirements':
+    'रजिस्ट्रेशन के लिए संगत ब्राउज़र और सुरक्षित कनेक्शन ज़रूरी हैं।',
+  'lumen.notifications.browserRemoveFailure':
+    'ब्राउज़र डिवाइस हटाया नहीं जा सका। फिर से कोशिश करें।',
+  'lumen.notifications.chooseEvents':
+    'चुनें कि किन इवेंट पर सूचनाएँ भेजी जाएँ।',
+  'lumen.notifications.confirmPublicKeyFailure':
+    'सेव की गई कुंजी की पुष्टि नहीं हो सकी। सेटिंग्स फिर से लोड करें और दोबारा कोशिश करें।',
+  'lumen.notifications.confirmRemoveKey': 'कुंजी हटाने की पुष्टि करें',
+  'lumen.notifications.confirmRemovePublicKey':
+    'कुंजी हटाकर अपनी सूचनाओं के लिए OpenPGP एन्क्रिप्शन बंद करें?',
+  'lumen.notifications.disableThisBrowser': 'इस ब्राउज़र पर सूचनाएँ बंद करें',
+  'lumen.notifications.discordIdLimit':
+    'अधिकतम दस मान्य Discord यूज़र आईडी डालें, हर लाइन में एक।',
+  'lumen.notifications.discordIdRequired':
+    'मेंशन पाने के लिए कम से कम एक Discord यूज़र आईडी डालें।',
+  'lumen.notifications.discordIdTip':
+    'हर लाइन में एक यूज़र आईडी डालें। सर्वर तय करता है कि किन इवेंट पर मेंशन भेजे जा सकते हैं।',
+  'lumen.notifications.emailDisabled': 'इस सर्वर पर ईमेल सूचनाएँ बंद हैं।',
+  'lumen.notifications.keepKey': 'कुंजी रखें',
+  'lumen.notifications.keepPushbulletToken':
+    'एक ऐक्सेस टोकन पहले से सेट है। उसे रखने के लिए नए टोकन का फ़ील्ड खाली छोड़ दें।',
+  'lumen.notifications.keepPushoverCredentials':
+    'मौजूदा क्रेडेंशियल रखने के लिए उनके फ़ील्ड खाली छोड़ दें।',
+  'lumen.notifications.loadFailure': 'सूचना सेटिंग्स लोड नहीं हो सकीं।',
+  'lumen.notifications.loading': 'सूचना सेटिंग्स लोड हो रही हैं…',
+  'lumen.notifications.loadingBrowserDevices':
+    'ब्राउज़र डिवाइस लोड हो रहे हैं…',
+  'lumen.notifications.openBot': '@{bot} खोलें',
+  'lumen.notifications.optionalForumTopic': 'फ़ोरम विषयों के लिए वैकल्पिक।',
+  'lumen.notifications.publicKeyConfigured':
+    'ईमेल सूचनाओं के लिए सार्वजनिक कुंजी सेट है।',
+  'lumen.notifications.publicKeyRemoved': 'सार्वजनिक कुंजी हटा दी गई।',
+  'lumen.notifications.publicKeySaveFailure':
+    'सार्वजनिक कुंजी सेव नहीं हो सकी। फिर से कोशिश करें।',
+  'lumen.notifications.publicKeySaved': 'सार्वजनिक कुंजी सेव हो गई।',
+  'lumen.notifications.pushoverSounds': 'Pushover की सूचना ध्वनियाँ',
+  'lumen.notifications.registerThisBrowser': 'इस ब्राउज़र को रजिस्टर करें',
+  'lumen.notifications.registeredAt': '{date} को रजिस्टर किया गया',
+  'lumen.notifications.removeBrowserBody':
+    '{device} को अब SeerrNG की पुश सूचनाएँ नहीं मिलेंगी।',
+  'lumen.notifications.removeBrowserTitle': 'यह ब्राउज़र डिवाइस हटाएँ?',
+  'lumen.notifications.removePublicKey': 'सार्वजनिक कुंजी हटाएँ',
+  'lumen.notifications.removePushbulletToken':
+    'टोकन हटाएँ और Pushbullet इवेंट बंद करें',
+  'lumen.notifications.removePushoverCredentials':
+    'क्रेडेंशियल हटाएँ और Pushover इवेंट बंद करें',
+  'lumen.notifications.replacementAccessToken': 'नया ऐक्सेस टोकन',
+  'lumen.notifications.replacementApplicationToken': 'नया ऐप्लिकेशन टोकन',
+  'lumen.notifications.replacementPublicKey': 'नई OpenPGP सार्वजनिक कुंजी',
+  'lumen.notifications.replacementUserKey': 'नई यूज़र या ग्रुप कुंजी',
+  'lumen.notifications.saveDiscord': 'Discord की सेटिंग सहेजें',
+  'lumen.notifications.savePreferences': '{label} की प्राथमिकताएँ सहेजें',
+  'lumen.notifications.savePublicKey': 'सार्वजनिक कुंजी सहेजें',
+  'lumen.notifications.savePushbullet': 'Pushbullet की सेटिंग सहेजें',
+  'lumen.notifications.savePushover': 'Pushover की सेटिंग सहेजें',
+  'lumen.notifications.saveTelegram': 'Telegram की सेटिंग सहेजें',
+  'lumen.notifications.saving': 'सहेजा जा रहा है…',
+  'lumen.notifications.telegramEvents':
+    'चुनें कि कौन-से इवेंट Telegram पर भेजने हैं।',
+  'lumen.notifications.telegramStartChat':
+    'सूचनाएँ चालू करने से पहले सेट किए गए Telegram बॉट से चैट शुरू करें।',
+  'lumen.notifications.thisBrowser': 'यह ब्राउज़र',
+  'lumen.notifications.validationPushoverCredentials':
+    'Pushover इवेंट चालू करने के लिए 30 वर्णों वाला ऐप टोकन और उपयोगकर्ता या समूह की कुंजी दर्ज करें।',
+  'lumen.override.cancel': 'रद्द करें',
+  'lumen.override.choice.languageProfileId': 'भाषा प्रोफ़ाइल',
+  'lumen.override.choice.profileId': 'गुणवत्ता प्रोफ़ाइल',
+  'lumen.override.choice.rootFolder': 'मूल फ़ोल्डर',
+  'lumen.override.chooseAddRemove': 'चुनें: जोड़ें या हटाएँ',
+  'lumen.override.chooseService': 'कोई सेवा चुनें',
+  'lumen.override.conditionHelp':
+    'जिन शर्तों में मान दर्ज हैं, वे सभी पूरी होनी चाहिए। एक से ज़्यादा मान दर्ज करने के लिए उन्हें कॉमा से अलग करें।',
+  'lumen.override.delete': 'नियम हटाएँ',
+  'lumen.override.deleteBody': 'आगे के अनुरोधों पर यह नियम लागू नहीं होगा।',
+  'lumen.override.deleteFailed': 'अनुरोध ओवरराइड नियम हटाया नहीं जा सका।',
+  'lumen.override.deleteConfirmFailure':
+    'सर्वर ने नियम हटने की पुष्टि नहीं की। यह डायलॉग खुला रखें और फिर से कोशिश करें।',
+  'lumen.override.deleteTitle': 'ओवरराइड नियम हटाएँ',
+  'lumen.override.destinationChoices': 'गंतव्य के विकल्प',
+  'lumen.override.destinationLoadError': 'गंतव्य के विकल्प लोड नहीं हो सके',
+  'lumen.override.edit': 'नियम संपादित करें',
+  'lumen.override.editRuleId': 'नियम {id} संपादित करें',
+  'lumen.override.empty': 'अनुरोधों के लिए कोई ओवरराइड नियम सेट नहीं है।',
+  'lumen.override.field.genre': 'शैलियाँ',
+  'lumen.override.field.keywords': 'कीवर्ड',
+  'lumen.override.field.language': 'भाषाएँ',
+  'lumen.override.field.languageProfileId': 'भाषा प्रोफ़ाइल आईडी',
+  'lumen.override.field.productionCountries': 'निर्माण के देश',
+  'lumen.override.field.profileId': 'गुणवत्ता प्रोफ़ाइल आईडी',
+  'lumen.override.field.rootFolder': 'मूल फ़ोल्डर',
+  'lumen.override.field.tags': 'टैग आईडी',
+  'lumen.override.field.users': 'उपयोगकर्ता आईडी',
+  'lumen.override.findConditions': 'नाम से शर्तें खोजें',
+  'lumen.override.findKeywords': 'कीवर्ड खोजें',
+  'lumen.override.findUsers': 'उपयोगकर्ता खोजें',
+  'lumen.override.genre': 'शैली',
+  'lumen.override.language': 'भाषा',
+  'lumen.override.languageCodes': 'भाषा कोड',
+  'lumen.override.loading': 'अनुरोध के ओवरराइड नियम लोड हो रहे हैं…',
+  'lumen.override.lookupLoadError': '{what} लोड नहीं हो सके',
+  'lumen.override.newRule': 'नया ओवरराइड नियम',
+  'lumen.override.previousService': 'पहले चुनी गई सेवा',
+  'lumen.override.productionCountries': 'निर्माण के देश',
+  'lumen.override.productionCountry': 'निर्माण का देश',
+  'lumen.override.productionCountryCodes': 'निर्माण के देशों के कोड',
+  'lumen.override.requiredConditionSetting':
+    'कम से कम एक शर्त और बदलने के लिए एक सेटिंग दर्ज करें।',
+  'lumen.override.retry': 'फिर कोशिश करें',
+  'lumen.override.ruleTitle': '{service} · नियम {id}',
+  'lumen.override.rules': 'अनुरोध के ओवरराइड नियम',
+  'lumen.override.rulesLoadError': 'अनुरोध के ओवरराइड नियम लोड नहीं हो सके',
+  'lumen.override.saveFailed': 'अनुरोध का ओवरराइड नियम सहेजा नहीं जा सका।',
+  'lumen.override.saveConfirmFailure':
+    'सर्वर ने नियम सहेजे जाने की पुष्टि नहीं की। यह फ़ॉर्म खुला रखें और फिर कोशिश करें।',
+  'lumen.override.saveRule': 'नियम सहेजें',
+  'lumen.override.savedValue': 'सहेजा गया मान ({value})',
+  'lumen.override.searchKeywords': 'कीवर्ड खोजें',
+  'lumen.override.searchUsers': 'उपयोगकर्ता खोजें',
+  'lumen.override.selected': 'चुने गए',
+  'lumen.override.service': 'सेवा',
+  'lumen.override.service.lidarr': 'Lidarr',
+  'lumen.override.service.radarr': 'Radarr',
+  'lumen.override.service.readarr': 'Bookshelf',
+  'lumen.override.service.sonarr': 'Sonarr',
+  'lumen.override.serviceDefault': 'सेवा की डिफ़ॉल्ट सेटिंग इस्तेमाल करें',
+  'lumen.override.serviceLoadError': '{service} की सेवाएँ लोड नहीं हो सकीं',
+  'lumen.override.serviceNames': '{service} की सेवाओं के नाम',
+  'lumen.override.serviceTags': 'सेवा टैग',
+  'lumen.override.services': '{service} की सेवाएँ',
+  'lumen.override.title': 'अनुरोध के ओवरराइड नियम',
+  'lumen.override.tmdbGenreIds': 'TMDB शैली आईडी',
+  'lumen.override.tmdbKeywordIds': 'TMDB कीवर्ड आईडी',
+  'lumen.override.user': 'उपयोगकर्ता',
+  'lumen.permission.manageSettings': 'सेटिंग प्रबंधित करें',
+  'lumen.permission.vote': 'वोट दें',
+  'lumen.playlist.backToMusic': 'संगीत पर वापस जाएँ',
+  'lumen.playlist.connect': 'Spotify कनेक्ट करें',
+  'lumen.playlist.connectFailure': 'Spotify से कनेक्ट नहीं हो सका।',
+  'lumen.playlist.connected': 'Spotify कनेक्ट हो गया।',
+  'lumen.playlist.disconnect': 'Spotify डिस्कनेक्ट करें',
+  'lumen.playlist.disconnectFailure': 'Spotify डिस्कनेक्ट नहीं हो सका।',
+  'lumen.playlist.disconnected': 'Spotify डिस्कनेक्ट हो गया।',
+  'lumen.playlist.match.ambiguous': 'मिलान अस्पष्ट है',
+  'lumen.playlist.match.matched': 'मिलान मिला',
+  'lumen.playlist.match.unmatched': 'मिलान नहीं मिला',
+  'lumen.playlist.noMatches': 'समीक्षा के लिए कोई मिलान नहीं है।',
+  'lumen.playlist.preview': 'मिलान देखें',
+  'lumen.playlist.reconnect': 'Spotify फिर से कनेक्ट करें',
+  'lumen.playlist.requestAlbum': 'एल्बम का अनुरोध करें',
+  'lumen.playlist.requestFailure': 'यह अनुरोध नहीं भेजा जा सका।',
+  'lumen.playlist.requestSelected': 'चुने गए आइटम का अनुरोध करें ({count})',
+  'lumen.playlist.requestTrack': 'ट्रैक का अनुरोध करें',
+  'lumen.playlist.requested': 'अनुरोध भेजा गया',
+  'lumen.playlist.resolveFailure': 'प्लेलिस्ट की पहचान नहीं हो सकी।',
+  'lumen.playlist.sourceCount': 'मूल प्लेलिस्ट में {count} ट्रैक',
+  'lumen.playlist.title': 'प्लेलिस्ट इंपोर्ट करें',
+  'lumen.playlist.trackRequests': 'ट्रैक के अनुरोध',
+  'lumen.playlist.urlLabel': 'Spotify या YouTube प्लेलिस्ट का URL',
+  'lumen.providerDiscovery.accessHelp':
+    'जाँचें कि यह सेवा चालू है और आपके खाते से जुड़ी है।',
+  'lumen.providerDiscovery.discover': 'खोजें और जानें',
+  'lumen.providerDiscovery.exploreFranchise': 'फ़्रैंचाइज़ी देखें',
+  'lumen.providerDiscovery.feed': 'सेवा की फ़ीड',
+  'lumen.providerDiscovery.feed.anilistLibrary': 'AniList लाइब्रेरी',
+  'lumen.providerDiscovery.feed.anilistNextSeason': 'AniList: अगला सीज़न',
+  'lumen.providerDiscovery.feed.anilistPopular': 'AniList: लोकप्रिय',
+  'lumen.providerDiscovery.feed.anilistTop':
+    'AniList: सबसे ज़्यादा रेटिंग वाले',
+  'lumen.providerDiscovery.feed.anilistTrending': 'AniList: ट्रेंडिंग',
+  'lumen.providerDiscovery.feed.mdblistPublicList': 'MDBList की सार्वजनिक सूची',
+  'lumen.providerDiscovery.feed.traktHistory': 'Trakt पर देखने का इतिहास',
+  'lumen.providerDiscovery.feed.traktMovieRecommendations':
+    'Trakt की सुझाई गई फ़िल्में',
+  'lumen.providerDiscovery.feed.traktSeriesRecommendations':
+    'Trakt की सुझाई गई श्रृंखलाएँ',
+  'lumen.providerDiscovery.feed.traktWatchlist': 'Trakt की वॉचलिस्ट',
+  'lumen.providerDiscovery.linkedAccounts': 'जुड़े खाते',
+  'lumen.providerDiscovery.listReference': 'MDBList का संदर्भ',
+  'lumen.providerDiscovery.loading': 'फ़ीड लोड हो रही है…',
+  'lumen.providerDiscovery.match.curated': 'चुना हुआ मिलान',
+  'lumen.providerDiscovery.match.externalId': 'कैटलॉग ID से मिला',
+  'lumen.providerDiscovery.match.personal': 'निजी मिलान',
+  'lumen.providerDiscovery.movie': 'फ़िल्म',
+  'lumen.providerDiscovery.nextPage': 'अगला पेज',
+  'lumen.providerDiscovery.noCatalogueMatch': 'कैटलॉग में कोई मिलान नहीं',
+  'lumen.providerDiscovery.noStableId':
+    'मिलान सहेजने के लिए इस शीर्षक की कोई स्थायी प्रदाता ID नहीं है।',
+  'lumen.providerDiscovery.noTitles': 'इस पेज पर कोई शीर्षक नहीं है।',
+  'lumen.providerDiscovery.noUnmatchedTitles':
+    'इस पेज पर ऐसा कोई शीर्षक नहीं है जिसका मिलान न हुआ हो।',
+  'lumen.providerDiscovery.openList': 'सूची खोलें',
+  'lumen.providerDiscovery.pageNumber': 'पेज {page}',
+  'lumen.providerDiscovery.pages': 'प्रदाता फ़ीड के पेज',
+  'lumen.providerDiscovery.previousPage': 'पिछला पेज',
+  'lumen.providerDiscovery.reconnectProvider': 'प्रदाता को फिर से जोड़ें',
+  'lumen.providerDiscovery.retryCountdown':
+    '{seconds} सेकंड में फिर कोशिश करें।',
+  'lumen.providerDiscovery.series': 'श्रृंखला',
+  'lumen.providerDiscovery.title': 'प्रदाता के शीर्षक खोजें',
+  'lumen.providerDiscovery.unmatchedMany':
+    'इस पेज पर {count} शीर्षकों का मिलान नहीं हुआ',
+  'lumen.providerDiscovery.unmatchedOne':
+    'इस पेज पर {count} शीर्षक का मिलान नहीं हुआ',
+  'lumen.providerDiscovery.unmatchedOnly': 'सिर्फ़ बिना मिलान वाले',
+  'lumen.providerDiscovery.what': 'प्रदाता फ़ीड',
+  'lumen.providerFailure.reconnect': 'प्रदाता को फिर से जोड़ें',
+  'lumen.providerFailure.retryCountdown': '{seconds} सेकंड में फिर कोशिश करें।',
+  'lumen.recordings.active': 'सक्रिय',
+  'lumen.recordings.allStatuses': 'सभी स्थितियाँ',
+  'lumen.recordings.checking': 'लाइव टीवी की जाँच हो रही है…',
+  'lumen.recordings.countSummary':
+    '{completed} रिकॉर्ड हुईं · {failed} विफल रहीं',
+  'lumen.recordings.emptyView': 'इस व्यू में कोई रिकॉर्डिंग नहीं है।',
+  'lumen.recordings.followUpdateFailed':
+    'टीम को फ़ॉलो करने की स्थिति अपडेट नहीं हो सकी।',
+  'lumen.recordings.keep': 'रिकॉर्डिंग जारी रखें',
+  'lumen.recordings.liveTvStatus': 'लाइव टीवी की स्थिति',
+  'lumen.recordings.loading': 'रिकॉर्डिंग लोड हो रही हैं…',
+  'lumen.recordings.statusLoadError': 'लाइव टीवी की स्थिति लोड नहीं हो सकी।',
+  'lumen.recordings.loadingSchedules': 'टीमों के शेड्यूल लोड हो रहे हैं…',
+  'lumen.recordings.loadingTeams': 'फ़ॉलो की गई टीमें लोड हो रही हैं…',
+  'lumen.recordings.maxFollowedTeams':
+    'आप ज़्यादा से ज़्यादा 20 टीमों को फ़ॉलो कर सकते हैं।',
+  'lumen.recordings.refresh': 'रिकॉर्डिंग रीफ़्रेश करें',
+  'lumen.recordings.scope': 'दायरा',
+  'lumen.recordings.statusFilter': 'स्थिति के अनुसार फ़िल्टर',
+  'lumen.recordings.teamSchedules': 'टीमों के शेड्यूल',
+  'lumen.recordings.updated': 'रिकॉर्डिंग अपडेट हो गई।',
+  'lumen.relatedVideo.backToDetails': 'विवरण पर लौटें',
+  'lumen.relatedVideo.empty': 'कोई शीर्षक नहीं मिला',
+  'lumen.relatedVideo.recommendations': 'सुझाव',
+  'lumen.relatedVideo.similarMovies': 'मिलती-जुलती फ़िल्में',
+  'lumen.relatedVideo.similarSeries': 'मिलती-जुलती श्रृंखलाएँ',
+  'lumen.relatedVideo.what': 'संबंधित शीर्षक',
+  'lumen.requestHistory.attempt': 'प्रयास {count}',
+  'lumen.requestHistory.audiobook': 'ऑडियोबुक',
+  'lumen.requestHistory.changeRequest': 'बदलें',
+  'lumen.requestHistory.currentStatus': 'मौजूदा स्थिति: {status}',
+  'lumen.requestHistory.downloadedSize':
+    '{total} में से {complete} डाउनलोड हुआ',
+  'lumen.requestHistory.ebook': 'ई-बुक',
+  'lumen.requestHistory.episodes': 'एपिसोड {episodes}',
+  'lumen.requestHistory.estimatedCompletion': 'पूरा होने का अनुमानित समय',
+  'lumen.requestHistory.findDownloadFiles': 'डाउनलोड फ़ाइलें खोजें',
+  'lumen.requestHistory.importPending': 'इंपोर्ट लंबित है',
+  'lumen.requestHistory.invalid':
+    'अनुरोध के इतिहास के लिए मिला जवाब अमान्य है।',
+  'lumen.requestHistory.item': 'अनुरोध का इतिहास',
+  'lumen.requestHistory.loading': 'अनुरोध का इतिहास लोड हो रहा है…',
+  'lumen.requestHistory.mediaRemoveFailed':
+    'सेवा के प्रबंधन वाली कॉपी नहीं हटाई जा सकी।',
+  'lumen.requestHistory.mediaRemoved':
+    'सेवा के प्रबंधन वाली कॉपी हटा दी गई। अनुरोध का इतिहास नहीं हटाया गया।',
+  'lumen.requestHistory.nextAttempt': 'अगला प्रयास',
+  'lumen.requestHistory.noHistory': 'इस अनुरोध का कोई इतिहास दर्ज नहीं है।',
+  'lumen.requestHistory.ofAttempts': 'कुल {count} में से',
+  'lumen.requestHistory.openTitle': 'शीर्षक खोलें',
+  'lumen.requestHistory.overQuota': 'कोटा पार',
+  'lumen.requestHistory.refresh': 'स्थिति रीफ़्रेश करें',
+  'lumen.requestHistory.removeManagedCopy': 'सेवा से हटाएँ',
+  'lumen.requestHistory.removeRequest': 'हटाएँ',
+  'lumen.requestHistory.requestNumber': 'अनुरोध #{id}',
+  'lumen.requestHistory.requestedSeasons': 'अनुरोध किए गए सीज़न',
+  'lumen.requestHistory.showingLatest':
+    'कुल {total} इवेंट में से सबसे हाल के {shown} दिखाए जा रहे हैं।',
+  'lumen.requestHistory.unknown': 'अज्ञात',
+  'lumen.requestHistory.unknownTitle': 'यह आइटम',
+  'lumen.requestLimits.adult': 'वयस्क',
+  'lumen.requestLimits.book': 'पुस्तकें',
+  'lumen.requestLimits.comic': 'कॉमिक्स',
+  'lumen.requestLimits.loadError': 'अनुरोध की सीमाएँ लोड नहीं हो सकीं',
+  'lumen.requestLimits.loading': 'अनुरोध की सीमाएँ लोड हो रही हैं…',
+  'lumen.requestLimits.lower': 'अनुरोध की सीमाएँ',
+  'lumen.requestLimits.magazine': 'पत्रिकाएँ',
+  'lumen.requestLimits.movie': 'फ़िल्में',
+  'lumen.requestLimits.music': 'संगीत',
+  'lumen.requestLimits.noLimit': 'कोई सीमा नहीं',
+  'lumen.requestLimits.period': 'हर {count} दिन में',
+  'lumen.requestLimits.remaining': '{count} में से बाकी',
+  'lumen.requestLimits.software': 'सॉफ्टवेयर',
+  'lumen.requestLimits.title': 'अनुरोधों की सीमा',
+  'lumen.requestLimits.tv': 'सीज़न',
+  'lumen.requestMapping.cancel': 'रद्द करें',
+  'lumen.requestMapping.chooseSeason': 'सीज़न चुनें',
+  'lumen.requestMapping.chooseSeries': 'Sonarr की श्रृंखला चुनें',
+  'lumen.requestMapping.explanation':
+    'अनुरोध किए गए हर TMDB सीज़न का मिलान TVDB या चुने गए Sonarr क्रम के संबंधित सीज़न से करें।',
+  'lumen.requestMapping.lookupFailed':
+    'मेल खाने वाली Sonarr श्रृंखलाएँ लोड नहीं हो सकीं।',
+  'lumen.requestMapping.noSeries':
+    'इस अनुरोध से मेल खाने वाली कोई Sonarr श्रृंखला नहीं मिली।',
+  'lumen.requestMapping.numberedSeason': 'सीज़न {season}',
+  'lumen.requestMapping.open': 'सीज़न का मिलान करें',
+  'lumen.requestMapping.order': 'Sonarr क्रम',
+  'lumen.requestMapping.saveFailed':
+    'मिलान सेव नहीं हो सका या अनुरोध दोबारा नहीं भेजा जा सका।',
+  'lumen.requestMapping.seasonsFailed':
+    'TVDB की सीज़न सूची की पुष्टि नहीं हो सकी।',
+  'lumen.requestMapping.series': 'Sonarr श्रृंखला',
+  'lumen.requestMapping.specials': 'सीज़न 0 (विशेष एपिसोड)',
+  'lumen.requestMapping.submit': 'सीज़न का मिलान करें और फिर कोशिश करें',
+  'lumen.requestMapping.success':
+    'सीज़न का मिलान सेव हो गया और अनुरोध दोबारा भेज दिया गया।',
+  'lumen.requestMapping.title': 'टीवी सीज़न का मिलान करें',
+  'lumen.requestMapping.tmdbSeason': 'TMDB S{season}',
+  'lumen.requestMapping.tmdbSeasonAccessible': 'TMDB सीज़न {season}',
+  'lumen.requestService.approvalConfirmFailed':
+    'इस ऑडियोबुक अनुरोध में हुए बदलाव की पुष्टि नहीं हो सकी। फिर कोशिश करने से पहले उसकी स्थिति जाँचें।',
+  'lumen.requestService.approvalFailed': 'ऑडियोबुक अनुरोध अपडेट नहीं हो सका।',
+  'lumen.requestService.approvalLoadError':
+    'ऑडियोबुक की मंज़ूरियाँ लोड नहीं हो सकीं',
+  'lumen.requestService.approvalWhat': 'ऑडियोबुक की मंज़ूरियाँ',
+  'lumen.requestService.approvals': 'मंज़ूरी के लिए लंबित ऑडियोबुक अनुरोध',
+  'lumen.requestService.approve': 'मंज़ूर करें',
+  'lumen.requestService.approveTitle': '{title} को मंज़ूर करें',
+  'lumen.requestService.checkApprovalTitle': '{title} की स्थिति जाँचें',
+  'lumen.requestService.checkStatus': 'स्थिति जाँचें',
+  'lumen.requestService.available': 'उपलब्ध',
+  'lumen.requestService.credentialsRequired':
+    'कनेक्शन चालू रखने के लिए होस्टनेम और {credential} ज़रूरी हैं।',
+  'lumen.requestService.dashboard': 'मीडिया प्राप्ति डैशबोर्ड',
+  'lumen.requestService.dashboard.activeDownloads': 'चल रहे डाउनलोड',
+  'lumen.requestService.dashboard.metrics': 'आँकड़े',
+  'lumen.requestService.dashboard.recentRequests': 'हाल के अनुरोध',
+  'lumen.requestService.dashboardLoadError':
+    'मीडिया जोड़ने का डैशबोर्ड लोड नहीं हो सका',
+  'lumen.requestService.dashboardWhat': 'मीडिया जोड़ने का डैशबोर्ड',
+  'lumen.requestService.deny': 'अस्वीकार करें',
+  'lumen.requestService.denyTitle': '{title} का अनुरोध अस्वीकार करें',
+  'lumen.requestService.discard': 'बदलाव छोड़ें',
+  'lumen.requestService.enableRequests': '{name} के अनुरोध चालू करें',
+  'lumen.requestService.feature.libraryHealth': 'एल्बम में सुधार',
+  'lumen.requestService.feature.songId': 'SongID',
+  'lumen.requestService.feature.wishlist': 'ट्रैक के अनुरोध',
+  'lumen.requestService.field.baseUrl': 'बेस URL',
+  'lumen.requestService.field.hostname': 'होस्टनेम या IP पता',
+  'lumen.requestService.field.searchFilter': 'खोज फ़िल्टर',
+  'lumen.requestService.https': 'HTTPS का इस्तेमाल करें',
+  'lumen.requestService.loading': '{name} की सेटिंग लोड हो रही हैं…',
+  'lumen.requestService.loadingApprovals': 'ऑडियोबुक के अनुरोध लोड हो रहे हैं…',
+  'lumen.requestService.loadingDashboard':
+    'मीडिया जोड़ने का डैशबोर्ड लोड हो रहा है…',
+  'lumen.requestService.noApprovals':
+    'ऑडियोबुक का कोई अनुरोध मंज़ूरी के लिए लंबित नहीं है।',
+  'lumen.requestService.port': 'पोर्ट',
+  'lumen.requestService.readmeConnected': 'ReadMeABook से कनेक्शन हो गया।',
+  'lumen.requestService.readmeConnection': 'ReadMeABook कनेक्शन',
+  'lumen.requestService.removeSaved': 'सेव की गई कुंजी हटाएँ',
+  'lumen.requestService.retry': 'फिर कोशिश करें',
+  'lumen.requestService.save': 'बदलाव सेव करें',
+  'lumen.requestService.saveFailed': '{name} की सेटिंग सेव नहीं हो सकीं।',
+  'lumen.requestService.saved': '{name} की सेटिंग सेव हो गईं।',
+  'lumen.requestService.savedKey': 'सेव की गई कुंजी',
+  'lumen.requestService.secret.key': 'API कुंजी',
+  'lumen.requestService.secret.token': 'API टोकन',
+  'lumen.requestService.settingsLoadError': '{name} की सेटिंग लोड नहीं हो सकीं',
+  'lumen.requestService.settingsWhat': '{name} की सेटिंग',
+  'lumen.requestService.soulseekConnected':
+    'slskdN {version} से कनेक्शन हो गया।',
+  'lumen.requestService.soulseekConnection': 'slskdN कनेक्शन',
+  'lumen.requestService.soulseekHelp':
+    'ट्रैक के अनुरोधों के लिए ऐसी slskdN API कुंजी इस्तेमाल करें जिसके पास पढ़ने और लिखने की अनुमति हो। SongID के लिए एडमिन कुंजी चाहिए।',
+  'lumen.requestService.test': 'कनेक्शन जाँचें',
+  'lumen.requestService.testFailed': '{name} का कनेक्शन जाँचा नहीं जा सका।',
+  'lumen.requestService.title': '{name} की सेटिंग',
+  'lumen.requestService.unavailable': 'उपलब्ध नहीं',
+  'lumen.resetPassword.backToSignIn': 'साइन इन पर लौटें',
+  'lumen.resetPassword.confirmPassword': 'पासवर्ड की पुष्टि करें',
+  'lumen.resetPassword.email': 'ईमेल',
+  'lumen.resetPassword.emailUnavailable':
+    'पासवर्ड रीसेट करने के लिए ईमेल नहीं भेजा जा सकता। अपने एडमिन से संपर्क करें।',
+  'lumen.resetPassword.newPassword': 'नया पासवर्ड',
+  'lumen.resetPassword.passwordReset': 'आपका पासवर्ड रीसेट हो गया है।',
+  'lumen.resetPassword.passwordsMustMatch': 'दोनों पासवर्ड एक जैसे होने चाहिए।',
+  'lumen.resetPassword.requestAction': 'रीसेट लिंक ईमेल करें',
+  'lumen.resetPassword.requestFailure':
+    'रीसेट लिंक का अनुरोध नहीं हो सका। फिर से कोशिश करें।',
+  'lumen.resetPassword.requestNewLink': 'नया लिंक माँगें',
+  'lumen.resetPassword.requested':
+    'अगर यह ईमेल पता किसी खाते से जुड़ा है, तो आपको पासवर्ड रीसेट करने का लिंक मिलेगा।',
+  'lumen.resetPassword.resetAction': 'पासवर्ड रीसेट करें',
+  'lumen.resetPassword.resetFailure':
+    'आपका पासवर्ड रीसेट नहीं हो सका। फिर से कोशिश करें या नया लिंक माँगें।',
+  'lumen.resetPassword.title': 'अपना पासवर्ड रीसेट करें',
+  'lumen.resetPassword.tooManyAttempts':
+    'बहुत ज़्यादा कोशिशें हो चुकी हैं। थोड़ी देर रुककर फिर से कोशिश करें।',
+  'lumen.savedConnectionHost.choose': 'सेव किया गया होस्ट चुनें',
+  'lumen.savedConnectionHost.label': 'कनेक्शन के लिए सेव किया गया होस्ट',
+  'lumen.search.bestMatch': 'सबसे सटीक नतीजे',
+  'lumen.search.bookSeries': 'पुस्तक श्रृंखला',
+  'lumen.search.browse': 'देखें',
+  'lumen.search.clear': 'साफ़ करें',
+  'lumen.search.clearFilters': 'खोज के फ़िल्टर हटाएँ',
+  'lumen.search.comingSoon': 'जल्द आ रहा है',
+  'lumen.search.failed': 'खोज पूरी नहीं हो सकी',
+  'lumen.search.heading': 'खोज',
+  'lumen.search.inScope': '{scope} में',
+  'lumen.search.nextPage': 'अगला पेज',
+  'lumen.search.noDiscoveryResults': 'इन खोज फ़िल्टर से कोई शीर्षक नहीं मिला।',
+  'lumen.search.noMatches': '“{term}” के लिए कोई नतीजा नहीं मिला',
+  'lumen.search.noScopeMatches':
+    '{scope} में “{term}” के लिए कोई नतीजा नहीं मिला',
+  'lumen.search.page': 'पेज {page}',
+  'lumen.search.placeholder.allBooksManga':
+    'फ़िल्में, श्रृंखला, पुस्तकें, मांगा…',
+  'lumen.search.placeholder.allBooksNarrators':
+    'फ़िल्में, श्रृंखला, पुस्तकें, वाचक…',
+  'lumen.search.placeholder.allVideo': 'फ़िल्में और श्रृंखला…',
+  'lumen.search.placeholder.allVideoComics': 'फ़िल्में, श्रृंखला, कॉमिक्स…',
+  'lumen.search.placeholder.comics': 'कॉमिक्स और मांगा खोजें…',
+  'lumen.search.placeholder.scope': '{scope} में खोजें…',
+  'lumen.search.previousPage': 'पिछला पेज',
+  'lumen.search.providerFailed':
+    'एक खोज सेवा ने जवाब नहीं दिया। फिर से कोशिश करें।',
+  'lumen.search.recent': 'हाल की खोजें',
+  'lumen.search.resultPages': 'खोज नतीजों के पेज',
+  'lumen.search.retry': 'फिर कोशिश करें',
+  'lumen.search.scope.all': 'सभी',
+  'lumen.search.scope.audio': 'ऑडियोबुक',
+  'lumen.search.scope.author': 'लेखक',
+  'lumen.search.scope.comic': 'कॉमिक्स/मांगा',
+  'lumen.search.scope.ebook': 'पुस्तकें',
+  'lumen.search.scope.magazine': 'पत्रिकाएँ',
+  'lumen.search.scope.movie': 'फ़िल्में',
+  'lumen.search.scope.music': 'संगीत',
+  'lumen.search.scope.sports': 'खेल',
+  'lumen.search.scope.tv': 'श्रृंखला',
+  'lumen.search.searchEverything': 'सबमें खोजें',
+  'lumen.search.searchIn': 'खोज का दायरा',
+  'lumen.search.searching': 'खोज जारी है…',
+  'lumen.search.section.albums': 'एल्बम',
+  'lumen.search.section.artists': 'कलाकार',
+  'lumen.search.section.audiobooks': 'ऑडियोबुक',
+  'lumen.search.section.authors': 'लेखक',
+  'lumen.search.section.books': 'पुस्तकें',
+  'lumen.search.section.booksAndAudiobooks': 'पुस्तकें और ऑडियोबुक',
+  'lumen.search.section.collections': 'संग्रह',
+  'lumen.search.section.comicsManga': 'कॉमिक्स और मांगा',
+  'lumen.search.section.leagues': 'लीग',
+  'lumen.search.section.magazines': 'पत्रिकाएँ',
+  'lumen.search.section.movies': 'फ़िल्में',
+  'lumen.search.section.people': 'लोग',
+  'lumen.search.section.series': 'श्रृंखला',
+  'lumen.search.software': 'सॉफ्टवेयर',
+  'lumen.search.sort.artist.asc': 'कलाकार: A–Z',
+  'lumen.search.sort.artist.desc': 'कलाकार: Z–A',
+  'lumen.search.sort.author.asc': 'लेखक: A–Z',
+  'lumen.search.sort.author.desc': 'लेखक: Z–A',
+  'lumen.search.sort.date.asc': 'सबसे पुराने पहले',
+  'lumen.search.sort.date.desc': 'सबसे नए पहले',
+  'lumen.search.sort.director.asc': 'निर्देशक: A–Z',
+  'lumen.search.sort.director.desc': 'निर्देशक: Z–A',
+  'lumen.search.sort.publisher.asc': 'प्रकाशक: A–Z',
+  'lumen.search.sort.publisher.desc': 'प्रकाशक: Z–A',
+  'lumen.search.sort.rating.asc': 'सबसे कम रेटिंग पहले',
+  'lumen.search.sort.rating.desc': 'सबसे ज़्यादा रेटिंग पहले',
+  'lumen.search.sort.title.asc': 'शीर्षक: A–Z',
+  'lumen.search.sort.title.desc': 'शीर्षक Z–A',
+  'lumen.search.sort.writer.asc': 'लेखक A–Z',
+  'lumen.search.sort.writer.desc': 'लेखक Z–A',
+  'lumen.search.sortGroup.artist': 'कलाकार',
+  'lumen.search.sortGroup.author': 'लेखक',
+  'lumen.search.sortGroup.date': 'तारीख',
+  'lumen.search.sortGroup.director': 'निर्देशक',
+  'lumen.search.sortGroup.publisher': 'प्रकाशक',
+  'lumen.search.sortGroup.rating': 'रेटिंग',
+  'lumen.search.sortGroup.title': 'शीर्षक',
+  'lumen.search.sortGroup.writer': 'लेखक',
+  'lumen.search.sortResults': 'नतीजे क्रम में लगाएँ',
+  'lumen.search.trending': 'इस हफ़्ते लोकप्रिय',
+  'lumen.search.tryFewerWords':
+    'कम शब्दों से या किसी लेखक या वाचक के नाम से खोजें।',
+  'lumen.search.viewAllSeries': 'श्रृंखला के सभी नतीजे देखें',
+  'lumen.servarr.addService': '{service} जोड़ें',
+  'lumen.servarr.addTitle': '{service} सेवा जोड़ें',
+  'lumen.servarr.all': 'सभी',
+  'lumen.servarr.anime': 'ऐनिमे',
+  'lumen.servarr.animeLanguageProfile': 'ऐनिमे की भाषा प्रोफ़ाइल',
+  'lumen.servarr.animeQualityProfile': 'ऐनिमे की क्वालिटी प्रोफ़ाइल',
+  'lumen.servarr.animeRequestTags': 'ऐनिमे अनुरोधों के टैग',
+  'lumen.servarr.animeRootFolder': 'ऐनिमे का रूट फ़ोल्डर',
+  'lumen.servarr.animeSeriesType': 'ऐनिमे श्रृंखला का प्रकार',
+  'lumen.servarr.announced': 'घोषित',
+  'lumen.servarr.audiobook': 'ऑडियोबुक',
+  'lumen.servarr.automatic': 'अपने आप',
+  'lumen.servarr.backend': 'बैकएंड',
+  'lumen.servarr.bindery': 'Bindery',
+  'lumen.servarr.binderyMappings': 'Bindery उपयोगकर्ता मैपिंग (JSON)',
+  'lumen.servarr.bookFormat': 'पुस्तक का फ़ॉर्मैट',
+  'lumen.servarr.bookorbitPassword': 'BookOrbit पासवर्ड',
+  'lumen.servarr.bookorbitPasswordOrKey': 'BookOrbit पासवर्ड या API कुंजी',
+  'lumen.servarr.bookorbitUsername': 'BookOrbit उपयोगकर्ता नाम',
+  'lumen.servarr.bookorbitUsernameOptional':
+    'BookOrbit उपयोगकर्ता नाम (API कुंजी इस्तेमाल करने के लिए खाली छोड़ें)',
+  'lumen.servarr.bothFormats': 'दोनों फ़ॉर्मैट',
+  'lumen.servarr.cancel': 'रद्द करें',
+  'lumen.servarr.chooseFolder': 'फ़ोल्डर चुनें',
+  'lumen.servarr.chooseMetadataProfile': 'मेटाडेटा प्रोफ़ाइल चुनें',
+  'lumen.servarr.chooseProfile': 'प्रोफ़ाइल चुनें',
+  'lumen.servarr.configuredServices': 'कॉन्फ़िगर की गई सेवाएँ',
+  'lumen.servarr.confirmRemoval': 'हटाने की पुष्टि करें',
+  'lumen.servarr.connection.apiKey': 'API कुंजी',
+  'lumen.servarr.connection.baseUrl': 'बेस पाथ',
+  'lumen.servarr.connection.externalUrl': 'बाहरी URL',
+  'lumen.servarr.connection.hostname': 'होस्टनाम',
+  'lumen.servarr.connection.name': 'सेवा का नाम',
+  'lumen.servarr.connection.port': 'पोर्ट',
+  'lumen.servarr.connectionVerified': '{service} के कनेक्शन की पुष्टि हो गई।',
+  'lumen.servarr.daily': 'रोज़ाना',
+  'lumen.servarr.default': 'डिफ़ॉल्ट',
+  'lumen.servarr.downloadQueueSize': 'डाउनलोड कतार का आकार',
+  'lumen.servarr.ebook': 'ई-बुक',
+  'lumen.servarr.editTitle': '{service} में बदलाव करें',
+  'lumen.servarr.enableLibraryScan': 'लाइब्रेरी स्कैन चालू करें',
+  'lumen.servarr.enableSeasonFolders': 'सीज़न फ़ोल्डर चालू करें',
+  'lumen.servarr.excludeTagsFromSync': 'टैग को सिंक से बाहर रखें',
+  'lumen.servarr.flag.is4k': '4K सर्वर',
+  'lumen.servarr.flag.isDefault': 'डिफ़ॉल्ट सर्वर',
+  'lumen.servarr.flag.preventSearch': 'अपने आप खोज न करें',
+  'lumen.servarr.flag.requestButtonAnimeOnly':
+    'अनुरोध बटन सिर्फ़ ऐनिमे के लिए दिखाएँ',
+  'lumen.servarr.flag.syncEnabled': 'लाइब्रेरी सिंक करें',
+  'lumen.servarr.flag.tagRequests': 'अनुरोधों पर टैग लगाएँ',
+  'lumen.servarr.flag.useSsl': 'HTTPS इस्तेमाल करें',
+  'lumen.servarr.inCinemas': 'सिनेमाघरों में',
+  'lumen.servarr.keepService': 'सेवा रखें',
+  'lumen.servarr.latestSeason': 'सबसे नया सीज़न',
+  'lumen.servarr.lazyLibrarianApiKeyHelp':
+    'LazyLibrarian में Config → Interface से लिखने की अनुमति वाली API कुंजी इस्तेमाल करें।',
+  'lumen.servarr.loadingServices': '{service} की सेवाएँ लोड हो रही हैं…',
+  'lumen.servarr.mappingHelp':
+    'SeerrNG की उपयोगकर्ता आईडी को Bindery की उपयोगकर्ता आईडी से जोड़ें।',
+  'lumen.servarr.mappingInstructions':
+    'एक JSON ऑब्जेक्ट डालें, जिसकी कुंजियाँ SeerrNG की उपयोगकर्ता आईडी (धनात्मक पूर्णांक) हों और मान Bindery की उपयोगकर्ता आईडी हों।',
+  'lumen.servarr.metadataDiagnosticFallback':
+    'पुस्तक के मेटाडेटा की जाँच नहीं हो सकी। फिर से कोशिश करें।',
+  'lumen.servarr.metadataLanguage': 'मेटाडेटा की भाषा',
+  'lumen.servarr.metadataProfile': 'मेटाडेटा प्रोफ़ाइल',
+  'lumen.servarr.metadataSource': 'मेटाडेटा का स्रोत: {source}',
+  'lumen.servarr.minimumAvailability': 'न्यूनतम उपलब्धता',
+  'lumen.servarr.monitorNewItems': 'नई सामग्री पर नज़र रखें',
+  'lumen.servarr.noServices': '{service} की कोई सेवा कॉन्फ़िगर नहीं की गई है।',
+  'lumen.servarr.none': 'कोई नहीं',
+  'lumen.servarr.official': 'आधिकारिक',
+  'lumen.servarr.provider.backissue': 'BackIssue',
+  'lumen.servarr.provider.kapowarr': 'Kapowarr',
+  'lumen.servarr.provider.lazylibrarian': 'LazyLibrarian',
+  'lumen.servarr.provider.mylar': 'Mylar',
+  'lumen.servarr.provider.readarr': 'पुस्तकें और ऑडियोबुक',
+  'lumen.servarr.provider.sportarr': 'Sportarr',
+  'lumen.servarr.providerLabel': 'प्रदाता: {provider}',
+  'lumen.servarr.qualityProfile': 'गुणवत्ता प्रोफ़ाइल',
+  'lumen.servarr.readarrBackend': 'ChaptarrNG या Readarr के साथ संगत',
+  'lumen.servarr.released': 'रिलीज़ हो चुका है',
+  'lumen.servarr.removeConfirmation':
+    'क्या अनुरोध भेजने के विकल्पों से {service} को हटाएँ?',
+  'lumen.servarr.removeFallback': '{service} सेवा हटाई नहीं जा सकी।',
+  'lumen.servarr.removeConfirmFailure':
+    'सर्वर ने इस {service} को हटाने की पुष्टि नहीं की। यह फ़ॉर्म खुला रखें और फिर कोशिश करें।',
+  'lumen.servarr.removeService': 'सेवा हटाएँ',
+  'lumen.servarr.requestButtonLabel': 'अनुरोध बटन का लेबल',
+  'lumen.servarr.requestTags': 'अनुरोध टैग',
+  'lumen.servarr.retry': 'फिर कोशिश करें',
+  'lumen.servarr.rootFolder': 'रूट फ़ोल्डर',
+  'lumen.servarr.runMetadataDiagnostic': 'मेटाडेटा की जाँच करें',
+  'lumen.servarr.saveConfirmFailure':
+    'सर्वर ने {service} की सेटिंग सेव होने की पुष्टि नहीं की। यह फ़ॉर्म खुला रखें और फिर कोशिश करें।',
+  'lumen.servarr.saveFallback': '{service} सेवा सेव नहीं की जा सकी।',
+  'lumen.servarr.saveService': '{service} सेव करें',
+  'lumen.servarr.savedKey': 'सेव की गई कुंजी',
+  'lumen.servarr.searchOnApproval': 'मंज़ूरी मिलते ही खोजें',
+  'lumen.servarr.seasonOrder': 'सीज़न का क्रम',
+  'lumen.servarr.seriesLanguageProfile': 'श्रृंखला की भाषा प्रोफ़ाइल',
+  'lumen.servarr.seriesType': 'श्रृंखला का प्रकार',
+  'lumen.servarr.services': '{service} की सेवाएँ',
+  'lumen.servarr.servicesLoadFailed': '{service} की सेवाएँ लोड नहीं हो सकीं',
+  'lumen.servarr.servicesTitle': '{service} की सेवाएँ',
+  'lumen.servarr.standard': 'मानक',
+  'lumen.servarr.standardRootFolder': 'मानक रूट फ़ोल्डर इस्तेमाल करें',
+  'lumen.servarr.testFallback':
+    '{service} की जाँच नहीं हो सकी। पता और API कुंजी जाँचें।',
+  'lumen.servarr.testService': '{service} की जाँच करें',
+  'lumen.servarr.useDefault': 'डिफ़ॉल्ट इस्तेमाल करें',
+  'lumen.shell.back': 'वापस',
+  'lumen.shell.backToDiscover': '‘खोजें और जानें’ पर लौटें',
+  'lumen.shell.mediaServerSignInRequired':
+    '‘आप’ सेक्शन से साइन आउट करें। फिर अपने Jellyfin या Emby खाते से दोबारा साइन इन करें, ताकि लाइब्रेरी और प्लेबैक फिर से उपलब्ध हो जाएँ।',
+  'lumen.shell.nothingHere': 'यहाँ कुछ नहीं है',
+  'lumen.shell.openFullSeerrNG': 'पूरा SeerrNG खोलें',
+  'lumen.shell.openYou': '‘आप’ खोलें',
+  'lumen.shell.or': 'या',
+  'lumen.shell.pageMissing': 'यह पेज Lumen में नहीं है।',
+  'lumen.shell.pageNotFound': 'पेज नहीं मिला',
+  'lumen.shell.searchAll': 'फ़िल्में, श्रृंखला, पुस्तकें और वाचक खोजें…',
+  'lumen.shell.searchAllWithComics':
+    'फ़िल्में, श्रृंखला, पुस्तकें और मांगा खोजें…',
+  'lumen.shell.searchAudio': 'ऑडियोबुक और वाचक खोजें…',
+  'lumen.shell.searchBooks': 'पुस्तकें और लेखक खोजें…',
+  'lumen.shell.searchComics': 'कॉमिक्स और मांगा खोजें…',
+  'lumen.shell.searchMovies': 'फ़िल्में खोजें…',
+  'lumen.shell.searchSeries': 'श्रृंखला खोजें…',
+  'lumen.shell.searchVideo': 'फ़िल्में और श्रृंखला खोजें…',
+  'lumen.shell.searchVideoWithComics': 'फ़िल्में, श्रृंखला और कॉमिक्स खोजें…',
+  'lumen.software.apiKey': 'API कुंजी',
+  'lumen.software.assignAll': 'सभी को असाइन करें',
+  'lumen.software.baseUrl': 'बेस पाथ',
+  'lumen.software.catalog': 'इम्यूलेशन कैटलॉग',
+  'lumen.software.catalogSource': 'कैटलॉग का स्रोत',
+  'lumen.software.connection': 'कनेक्शन',
+  'lumen.software.datReady': '{count} सिस्टम के लिए DAT कैटलॉग तैयार है।',
+  'lumen.software.discard': 'बदलाव छोड़ें',
+  'lumen.software.group': 'समूह',
+  'lumen.software.hostname': 'होस्टनेम',
+  'lumen.software.igdbReady': 'IGDB कैटलॉग तैयार है।',
+  'lumen.software.loading': 'सॉफ्टवेयर प्राप्त करने की सेटिंग लोड हो रही हैं…',
+  'lumen.software.loadingMatches': 'प्लेटफ़ॉर्म के मिलान लोड हो रहे हैं…',
+  'lumen.software.modern': 'आधुनिक',
+  'lumen.software.noAutomaticMatch': 'कोई स्वचालित मिलान नहीं',
+  'lumen.software.operationFailed':
+    'सॉफ्टवेयर प्राप्त करने की कार्रवाई विफल रही।',
+  'lumen.software.platform': 'प्लेटफ़ॉर्म',
+  'lumen.software.platformMatching': 'IGDB प्लेटफ़ॉर्म का मिलान',
+  'lumen.software.port': 'पोर्ट',
+  'lumen.software.preview': 'प्लेटफ़ॉर्म के मिलान का पूर्वावलोकन करें',
+  'lumen.software.removeSaved': 'सेव की गई कुंजी हटाएँ',
+  'lumen.software.removeSteamKey': 'सेव की गई Steam कुंजी हटाएँ',
+  'lumen.software.retro': 'रेट्रो',
+  'lumen.software.save': 'बदलाव सेव करें',
+  'lumen.software.saved': 'सॉफ्टवेयर प्राप्त करने की सेटिंग सेव हो गई हैं।',
+  'lumen.software.savedKey': 'सेव की गई',
+  'lumen.software.savedPlatformUnavailable':
+    'सेव किया गया प्लेटफ़ॉर्म {id} उपलब्ध नहीं है',
+  'lumen.software.settings': 'सॉफ्टवेयर प्राप्ति की सेटिंग',
+  'lumen.software.steamImport': 'Steam लाइब्रेरी इंपोर्ट',
+  'lumen.software.steamKey': 'Steam Web API कुंजी',
+  'lumen.software.systems': 'समर्थित सिस्टम',
+  'lumen.software.test': 'जाँचें',
+  'lumen.software.title': 'सॉफ्टवेयर प्राप्ति',
+  'lumen.software.unassigned': 'असाइन नहीं किया गया',
+  'lumen.software.unmatchedDat':
+    'जिन DAT नामों का मिलान नहीं हुआ, उनमें {names} शामिल हैं।',
+  'lumen.software.useHttpsFor': 'इनके लिए HTTPS इस्तेमाल करें',
+  'lumen.softwareHistory.confirmAction': '{action} की पुष्टि करें',
+  'lumen.softwareHistory.confirmAfterNoDownload':
+    'कोई डाउनलोड नहीं मिला — {action}',
+  'lumen.softwareHistory.confirmCancel': 'यह सॉफ्टवेयर अनुरोध रद्द करें?',
+  'lumen.softwareHistory.confirmDecline': 'यह सॉफ्टवेयर अनुरोध अस्वीकार करें?',
+  'lumen.softwareHistory.confirmStopTracking':
+    'इस अनुरोध और इसके इतिहास को SeerrNG से हटाएँ? प्रदाता की ओर से डाउनलोड जारी रहेगा।',
+  'lumen.softwareHistory.confirmWithdraw':
+    'यह लंबित सॉफ्टवेयर अनुरोध वापस लें?',
+  'lumen.softwareHistory.keepOriginal': 'मूल रखें',
+  'lumen.softwareHistory.openPatchProject': 'पैच प्रोजेक्ट खोलें',
+  'lumen.softwareHistory.openPatchVersion': 'अनुरोधित पैच वर्शन खोलें',
+  'lumen.softwareHistory.replaceOriginal': 'मूल बदलें',
+  'lumen.softwareHistory.selectionAddons': 'चुने गए ऐड-ऑन',
+  'lumen.softwareHistory.selectionEdition': 'पूर्ण संस्करण',
+  'lumen.softwareHistory.selectionManyAddons': '{count} ऐड-ऑन',
+  'lumen.softwareHistory.selectionOneAddon': '1 ऐड-ऑन',
+  'lumen.songIdentify.albums': 'एल्बम',
+  'lumen.songIdentify.availability': 'गाने की पहचान की सुविधा की उपलब्धता',
+  'lumen.songIdentify.availabilityFailure':
+    'गाने की पहचान की सुविधा की उपलब्धता की जानकारी लोड नहीं हो सकी।',
+  'lumen.songIdentify.availabilityTitle':
+    'गाने की पहचान की सुविधा उपलब्ध नहीं है',
+  'lumen.songIdentify.exactMatch': 'सटीक मिलान',
+  'lumen.songIdentify.failed': 'गाने की पहचान नहीं हो सकी।',
+  'lumen.songIdentify.identify': 'पहचानें',
+  'lumen.songIdentify.identifying': 'पहचान जारी है…',
+  'lumen.songIdentify.noMatches': 'मेल खाने वाली कोई रिकॉर्डिंग नहीं मिली।',
+  'lumen.songIdentify.openAlbum': 'एल्बम खोलें',
+  'lumen.songIdentify.pollFailure':
+    'पहचान की प्रगति की जानकारी पढ़ी नहीं जा सकी।',
+  'lumen.songIdentify.progressName': 'पहचान की प्रगति',
+  'lumen.songIdentify.progressTitle': 'पहचान की प्रगति लोड नहीं हो सकी',
+  'lumen.songIdentify.queuePosition':
+    'कतार में प्रतीक्षा जारी है (स्थान {position})',
+  'lumen.songIdentify.requestFailure': 'ट्रैक का अनुरोध नहीं किया जा सका।',
+  'lumen.songIdentify.requestTrack': 'ट्रैक का अनुरोध करें',
+  'lumen.songIdentify.requiresAccess':
+    'गाने की पहचान के लिए ट्रैक का अनुरोध करने की अनुमति चाहिए।',
+  'lumen.songIdentify.requiresService':
+    'गाने पहचानने के लिए किसी व्यवस्थापक को slskdN कनेक्ट करना होगा।',
+  'lumen.songIdentify.retry': 'फिर कोशिश करें',
+  'lumen.songIdentify.sourceLabel': 'लिंक या विवरण',
+  'lumen.songIdentify.startFailure': 'गाने की पहचान नहीं हो सकी।',
+  'lumen.songIdentify.title': 'गाना पहचानें',
+  'lumen.songIdentify.trackRequested': 'ट्रैक का अनुरोध भेजा गया',
+  'lumen.songIdentify.trackRequests': 'ट्रैक के अनुरोध',
+  'lumen.songIdentify.tracks': 'ट्रैक',
+  'lumen.soon.all': 'सभी',
+  'lumen.soon.approvalRequested': '{title} के लिए मंज़ूरी माँगी गई',
+  'lumen.soon.description':
+    'पहले से अनुरोध करें, ताकि रिलीज़ के दिन ही डाउनलोड हो जाए।',
+  'lumen.soon.empty': 'आने वाले कोई शीर्षक नहीं मिले।',
+  'lumen.soon.loading': 'आने वाले शीर्षक लोड हो रहे हैं…',
+  'lumen.soon.media': 'आने वाला मीडिया',
+  'lumen.soon.movie': 'फ़िल्म',
+  'lumen.soon.movieTitle': 'फ़िल्में',
+  'lumen.soon.movies': 'आने वाली फ़िल्में',
+  'lumen.soon.request': 'अनुरोध करें',
+  'lumen.soon.requestFailed': 'अनुरोध विफल रहा',
+  'lumen.soon.requested': 'अनुरोध भेजा गया',
+  'lumen.soon.requestedMovie':
+    '{title} का अनुरोध भेज दिया गया है। रिलीज़ होते ही डाउनलोड हो जाएगा।',
+  'lumen.soon.series': 'आने वाली श्रृंखलाएँ',
+  'lumen.soon.seriesTitle': 'श्रृंखला',
+  'lumen.soon.showMore': 'और {media} दिखाएँ',
+  'lumen.soon.title': 'जल्द आ रहा है',
+  'lumen.status.allInLibrary': 'सभी {count} लाइब्रेरी में हैं',
+  'lumen.status.blocklisted': 'ब्लॉकलिस्ट में',
+  'lumen.status.complete': 'पूरा',
+  'lumen.status.downloading': 'डाउनलोड हो रहा है',
+  'lumen.status.downloadingPercent': 'डाउनलोड हो रहा है: {percent}%',
+  'lumen.status.inLibrary': 'लाइब्रेरी में',
+  'lumen.status.onServer': '{server} पर',
+  'lumen.status.ownedInLibrary': '{total} में से {owned} लाइब्रेरी में हैं',
+  'lumen.status.partlyInLibrary': 'कुछ हिस्सा लाइब्रेरी में है',
+  'lumen.status.partlyOnServer': 'कुछ हिस्सा {server} पर है',
+  'lumen.status.queued': 'कतार में',
+  'lumen.status.requested': 'अनुरोध भेजा गया',
+  'lumen.status.processing': 'प्रोसेस हो रहा है',
+  'lumen.status.shared': 'अन्य उपयोगकर्ताओं के लिए उपलब्ध',
+  'lumen.streamingFilter.apply': 'स्ट्रीमिंग फ़िल्टर लगाएँ',
+  'lumen.streamingFilter.clear': 'स्ट्रीमिंग फ़िल्टर हटाएँ',
+  'lumen.streamingFilter.exclude': 'बाहर रखें',
+  'lumen.streamingFilter.form': 'स्ट्रीमिंग सेवा फ़िल्टर',
+  'lumen.streamingFilter.include': 'शामिल करें',
+  'lumen.streamingFilter.limit': 'अधिकतम 50 सेवाएँ चुनें।',
+  'lumen.streamingFilter.loading': 'स्ट्रीमिंग सेवाएँ लोड हो रही हैं…',
+  'lumen.streamingFilter.match': 'सेवा मिलान',
+  'lumen.streamingFilter.region': 'स्ट्रीमिंग क्षेत्र',
+  'lumen.streamingFilter.services': 'स्ट्रीमिंग सेवाएँ',
+  'lumen.streamingFilter.selectedCount': 'चुनी गई सेवाएँ: {count}',
+  'lumen.streamingFilter.servicesLower': 'स्ट्रीमिंग सेवाएँ',
+  'lumen.streamingPolicy.action': 'अनुरोध पर कार्रवाई',
+  'lumen.streamingPolicy.allowOverride':
+    'हर उपयोगकर्ता के लिए अलग नियम तय करने दें',
+  'lumen.streamingPolicy.approve': 'मंज़ूर करें',
+  'lumen.streamingPolicy.available': 'उनकी सदस्यता वाली सेवाओं पर उपलब्ध',
+  'lumen.streamingPolicy.confirmFailure':
+    'सेव की गई स्ट्रीमिंग अनुरोध नीति की पुष्टि नहीं हो सकी।',
+  'lumen.streamingPolicy.description':
+    'अनुरोध करने वाले की स्ट्रीमिंग सदस्यताओं के आधार पर कार्रवाई करें।',
+  'lumen.streamingPolicy.enabled': 'स्ट्रीमिंग अनुरोध नीति चालू करें',
+  'lumen.streamingPolicy.loading': 'स्ट्रीमिंग अनुरोध नीति लोड हो रही है…',
+  'lumen.streamingPolicy.pending': 'मंज़ूरी ज़रूरी रखें',
+  'lumen.streamingPolicy.reject': 'नामंज़ूर करें',
+  'lumen.streamingPolicy.rejectionMessage': 'नामंज़ूरी का संदेश',
+  'lumen.streamingPolicy.save': 'स्ट्रीमिंग अनुरोध नीति सेव करें',
+  'lumen.streamingPolicy.saveFailure':
+    'स्ट्रीमिंग अनुरोध नीति सेव नहीं हो सकी।',
+  'lumen.streamingPolicy.saved': 'स्ट्रीमिंग अनुरोध नीति सेव हो गई।',
+  'lumen.streamingPolicy.title': 'स्ट्रीमिंग अनुरोध नीति',
+  'lumen.streamingPolicy.unavailable':
+    'उनकी सदस्यता वाली सेवाओं पर उपलब्ध नहीं',
+  'lumen.streamingPolicy.what': 'स्ट्रीमिंग अनुरोध नीति',
+  'lumen.streamingPolicy.when': 'जब शीर्षक हो',
+  'lumen.studioFilter.empty':
+    'खोज से मेल खाने वाला कोई प्रोडक्शन स्टूडियो नहीं मिला।',
+  'lumen.studioFilter.loading': 'प्रोडक्शन स्टूडियो खोजे जा रहे हैं…',
+  'lumen.studioFilter.next': 'स्टूडियो का अगला पेज',
+  'lumen.studioFilter.pages': 'स्टूडियो के पेज',
+  'lumen.studioFilter.previous': 'स्टूडियो का पिछला पेज',
+  'lumen.studioFilter.results': 'स्टूडियो खोज के नतीजे',
+  'lumen.studioFilter.search': 'स्टूडियो खोजें',
+  'lumen.studioFilter.searchLabel': 'प्रोडक्शन स्टूडियो खोजें',
+  'lumen.studioFilter.what': 'प्रोडक्शन स्टूडियो',
+  'lumen.subjectTags.exclude': 'बाहर रखें',
+  'lumen.subjectTags.include': 'शामिल करें',
+  'lumen.subjectTags.match': 'टैग का मिलान',
+  'lumen.subjectTags.removeExcluded': 'बाहर रखे गए {name} को हटाएँ',
+  'lumen.subjectTags.removeIncluded': 'शामिल किए गए {name} को हटाएँ',
+  'lumen.subjectTags.search': 'टैग खोजें',
+  'lumen.subjectTags.searchLabel': 'विषय टैग खोजें',
+  'lumen.subjectTags.selected': 'चुने गए विषय टैग',
+  'lumen.swipeHistory.allCategories': 'सभी श्रेणियाँ',
+  'lumen.swipeHistory.cancel': 'रद्द करें',
+  'lumen.swipeHistory.category': 'इतिहास की श्रेणी',
+  'lumen.swipeHistory.category.adult': 'वयस्क',
+  'lumen.swipeHistory.category.apps': 'ऐप्स',
+  'lumen.swipeHistory.category.audiobooks': 'ऑडियोबुक',
+  'lumen.swipeHistory.category.books': 'पुस्तकें',
+  'lumen.swipeHistory.category.comics': 'कॉमिक्स',
+  'lumen.swipeHistory.category.games': 'गेम',
+  'lumen.swipeHistory.category.magazines': 'पत्रिकाएँ',
+  'lumen.swipeHistory.category.movies': 'फ़िल्में',
+  'lumen.swipeHistory.category.music': 'संगीत',
+  'lumen.swipeHistory.category.retroGames': 'रेट्रो गेम',
+  'lumen.swipeHistory.category.series': 'श्रृंखला',
+  'lumen.swipeHistory.category.sports': 'खेल',
+  'lumen.swipeHistory.clearHistory': 'इतिहास मिटाएँ',
+  'lumen.swipeHistory.clearedCount': '{count} फ़ैसले मिटा दिए गए।',
+  'lumen.swipeHistory.confirmClearAll':
+    'क्या सभी श्रेणियों से छोड़े गए, देखे गए और पढ़े गए शीर्षकों की एंट्रियाँ मिटा दें?',
+  'lumen.swipeHistory.confirmClearCategory':
+    'क्या {category} से छोड़े गए, देखे गए और पढ़े गए शीर्षकों की एंट्रियाँ मिटा दें?',
+  'lumen.swipeHistory.confirmClearHistory': 'इतिहास मिटाने की पुष्टि करें',
+  'lumen.swipeHistory.empty': 'इस श्रेणी में कोई फ़ैसला नहीं है।',
+  'lumen.swipeHistory.latestLimit': 'सबसे हाल के 200 फ़ैसले दिख रहे हैं।',
+  'lumen.swipeHistory.loading': 'स्वाइप इतिहास लोड हो रहा है…',
+  'lumen.swipeHistory.passed': 'छोड़ा गया',
+  'lumen.swipeHistory.requested': 'अनुरोध किया गया',
+  'lumen.swipeHistory.restore': 'वापस लाएँ',
+  'lumen.swipeHistory.restoreSuccess': '{title} को वापस ला दिया गया।',
+  'lumen.swipeHistory.restoreTitle': '{title} को वापस लाएँ',
+  'lumen.swipeHistory.seenOrRead': 'देखा या पढ़ा गया',
+  'lumen.swipeHistory.title': 'स्वाइप इतिहास',
+  'lumen.swipeHistory.updateError': 'स्वाइप इतिहास अपडेट नहीं हो सका।',
+  'lumen.swipeHistory.viewRequests': 'अनुरोध देखें',
+  'lumen.swipeHistory.what': 'स्वाइप इतिहास',
+  'lumen.tmdbList.discover': 'खोजें और जानें',
+  'lumen.tmdbList.empty': 'इस पेज पर कोई शीर्षक नहीं है।',
+  'lumen.tmdbList.invalidId': 'TMDB सूची की आईडी अमान्य है।',
+  'lumen.tmdbList.loadFailed': 'TMDB सूची लोड नहीं हो सकी',
+  'lumen.tmdbList.nextPage': 'अगला पेज',
+  'lumen.tmdbList.pageNumber': 'पेज {page}',
+  'lumen.tmdbList.pages': 'TMDB सूची के पेज',
+  'lumen.tmdbList.previousPage': 'पिछला पेज',
+  'lumen.tmdbList.retry': 'फिर कोशिश करें',
+  'lumen.tmdbList.title': 'TMDB सूची',
+  'lumen.tmdbList.what': 'TMDB सूची',
+  'lumen.trackRequests.activeOnly': 'सिर्फ़ सक्रिय',
+  'lumen.trackRequests.allRequests': 'सभी अनुरोध',
+  'lumen.trackRequests.approve': 'मंज़ूर करें',
+  'lumen.trackRequests.availability': 'ट्रैक अनुरोधों की उपलब्धता',
+  'lumen.trackRequests.backToMusic': 'संगीत पर लौटें',
+  'lumen.trackRequests.cancelRequest': 'अनुरोध रद्द करें',
+  'lumen.trackRequests.confirmTitle': 'क्या आप इसकी पुष्टि करते हैं: {action}?',
+  'lumen.trackRequests.decline': 'नामंज़ूर करें',
+  'lumen.trackRequests.empty':
+    'इन फ़िल्टर से मेल खाने वाला कोई ट्रैक अनुरोध नहीं है।',
+  'lumen.trackRequests.goBack': 'वापस जाएँ',
+  'lumen.trackRequests.identifySong': 'गाना पहचानें',
+  'lumen.trackRequests.loadFailed': 'ट्रैक अनुरोध लोड नहीं हो सके',
+  'lumen.trackRequests.loading': 'ट्रैक अनुरोध लोड हो रहे हैं…',
+  'lumen.trackRequests.myRequests': 'मेरे अनुरोध',
+  'lumen.trackRequests.nextPage': 'अगला पेज',
+  'lumen.trackRequests.pageNumber': 'पेज {page}',
+  'lumen.trackRequests.pages': 'ट्रैक अनुरोधों के पेज',
+  'lumen.trackRequests.previousPage': 'पिछला पेज',
+  'lumen.trackRequests.requestedBy': 'अनुरोधकर्ता: {name}',
+  'lumen.trackRequests.requests': 'ट्रैक अनुरोध',
+  'lumen.trackRequests.retry': 'फिर कोशिश करें',
+  'lumen.trackRequests.scope': 'दायरा',
+  'lumen.trackRequests.searchCounts':
+    'खोजें: {searches} · पिछली खोज में मिले नतीजे: {matches}',
+  'lumen.trackRequests.showAll': 'सभी दिखाएँ',
+  'lumen.trackRequests.status': 'स्थिति',
+  'lumen.trackRequests.status.cancelled': 'रद्द',
+  'lumen.trackRequests.status.completed': 'डाउनलोड हो गया',
+  'lumen.trackRequests.status.declined': 'नामंज़ूर',
+  'lumen.trackRequests.status.failed': 'विफल',
+  'lumen.trackRequests.status.pending': 'मंज़ूरी बाकी',
+  'lumen.trackRequests.status.searching': 'खोज जारी है',
+  'lumen.trackRequests.statusLoadFailed':
+    'ट्रैक अनुरोध की स्थिति लोड नहीं हो सकी',
+  'lumen.trackRequests.title': 'ट्रैक अनुरोध',
+  'lumen.trackRequests.unconfigured':
+    'जब तक कोई व्यवस्थापक slskdN को नहीं जोड़ता, तब तक Soulseek पर ट्रैक के अनुरोध उपलब्ध नहीं होंगे।',
+  'lumen.trackRequests.updateFailed': 'अनुरोध अपडेट नहीं हो सका।',
+  'lumen.trending.all': 'सभी',
+  'lumen.trending.daily': 'दैनिक',
+  'lumen.trending.loadError': 'ट्रेंडिंग शीर्षक लोड नहीं हो सके',
+  'lumen.trending.loading': 'लोड हो रहा है…',
+  'lumen.trending.media': 'ट्रेंडिंग मीडिया',
+  'lumen.trending.movies': 'फ़िल्में',
+  'lumen.trending.noTitles': 'कोई ट्रेंडिंग शीर्षक नहीं मिला।',
+  'lumen.trending.series': 'श्रृंखला',
+  'lumen.trending.showMore': 'और ट्रेंडिंग शीर्षक दिखाएँ',
+  'lumen.trending.timeWindow': 'ट्रेंडिंग शीर्षकों की समयावधि',
+  'lumen.trending.title': 'ट्रेंडिंग',
+  'lumen.trending.weekly': 'साप्ताहिक',
+  'lumen.tunerr.channels': '{count} चैनल',
+  'lumen.tunerr.checking': 'Sportarr इंटीग्रेशन की जाँच हो रही है…',
+  'lumen.tunerr.connect': 'Sportarr फ़ीड जोड़ें',
+  'lumen.tunerr.connection': 'Tunerr कनेक्शन',
+  'lumen.tunerr.deckConnected': 'Deck कनेक्ट हो गया।',
+  'lumen.tunerr.deckUnavailable': 'Deck उपलब्ध नहीं है।',
+  'lumen.tunerr.disabled': 'बंद',
+  'lumen.tunerr.discard': 'बदलाव रद्द करें',
+  'lumen.tunerr.enable': 'Tunerr चालू करें',
+  'lumen.tunerr.enabled': 'चालू',
+  'lumen.tunerr.eventCount': '{total} में से {matched}',
+  'lumen.tunerr.feedLink': 'फ़ीड लिंक',
+  'lumen.tunerr.feedsSynced': 'Sportarr फ़ीड सिंक हो गईं।',
+  'lumen.tunerr.field.baseUrl': 'बेस URL',
+  'lumen.tunerr.field.deckPort': 'Deck पोर्ट',
+  'lumen.tunerr.field.guideHours': 'गाइड की समयावधि (घंटों में)',
+  'lumen.tunerr.field.guideUrl': 'XMLTV गाइड का URL',
+  'lumen.tunerr.field.hostname': 'होस्टनेम',
+  'lumen.tunerr.field.sportarrBaseUrl': 'Sportarr से मिला Tunerr URL',
+  'lumen.tunerr.field.tunerPort': 'ट्यूनर पोर्ट',
+  'lumen.tunerr.field.username': 'Deck का उपयोगकर्ता नाम',
+  'lumen.tunerr.guideConnected': 'गाइड कनेक्ट हो गई।',
+  'lumen.tunerr.guideUnavailable': 'गाइड उपलब्ध नहीं है।',
+  'lumen.tunerr.https': 'HTTPS का उपयोग करें',
+  'lumen.tunerr.linked': 'लिंक किया गया',
+  'lumen.tunerr.loading': 'Tunerr की सेटिंग लोड हो रही हैं…',
+  'lumen.tunerr.matchedEvents': 'मेल खाने वाले इवेंट',
+  'lumen.tunerr.missingFeatures': 'डेक की ये सुविधाएँ उपलब्ध नहीं हैं',
+  'lumen.tunerr.needsAttention': 'ध्यान देने की ज़रूरत है',
+  'lumen.tunerr.notConfigured': 'सेट अप नहीं किया गया',
+  'lumen.tunerr.operationFailed': 'Tunerr में कार्रवाई विफल रही।',
+  'lumen.tunerr.password': 'डेक का पासवर्ड',
+  'lumen.tunerr.programs': '{count} कार्यक्रम',
+  'lumen.tunerr.reachable': 'संपर्क हो सकता है',
+  'lumen.tunerr.refresh': 'स्थिति रीफ़्रेश करें',
+  'lumen.tunerr.removePassword': 'सेव किया गया पासवर्ड हटाएँ',
+  'lumen.tunerr.running': 'चालू',
+  'lumen.tunerr.save': 'बदलाव सेव करें',
+  'lumen.tunerr.saved': 'Tunerr की सेटिंग सेव हो गई हैं।',
+  'lumen.tunerr.savedPassword': 'सेव किया गया',
+  'lumen.tunerr.settings': 'Tunerr की सेटिंग',
+  'lumen.tunerr.sportarrFeeds': 'Sportarr फ़ीड',
+  'lumen.tunerr.sportsAutomation': 'खेल ऑटोमेशन',
+  'lumen.tunerr.stopped': 'बंद',
+  'lumen.tunerr.sync': 'Sportarr फ़ीड सिंक करें',
+  'lumen.tunerr.test': 'डेक और गाइड जाँचें',
+  'lumen.tunerr.title': 'Tunerr की सेटिंग',
+  'lumen.tunerr.tunerSource': 'ट्यूनर का स्रोत',
+  'lumen.tunerr.unavailable': 'अनुपलब्ध',
+  'lumen.tunerr.unchecked': 'जाँच नहीं हुई',
+  'lumen.tunerr.unlinked': 'लिंक नहीं है',
+  'lumen.tunerr.unreachable': 'संपर्क नहीं हो पा रहा',
+  'lumen.tunerr.xmltvGuide': 'XMLTV गाइड',
+  'lumen.tv.allMissing': 'सभी गायब ({count})',
+  'lumen.tv.approved': 'मंज़ूर',
+  'lumen.tv.availableOthers': 'अन्य उपयोगकर्ताओं के लिए उपलब्ध',
+  'lumen.tv.blocklisted': 'ब्लॉकलिस्ट में',
+  'lumen.tv.cancel': 'रद्द करें',
+  'lumen.tv.clear': 'साफ़ करें',
+  'lumen.tv.collections.empty': 'इस श्रृंखला का कोई कैटलॉग संग्रह नहीं है।',
+  'lumen.tv.collections.loading': 'श्रृंखला के संग्रह लोड हो रहे हैं…',
+  'lumen.tv.collections.title': 'श्रृंखला के संग्रह',
+  'lumen.tv.collections.what': 'श्रृंखला के संग्रह',
+  'lumen.tv.entireSeries': 'पूरी श्रृंखला',
+  'lumen.tv.episode': 'एपिसोड',
+  'lumen.tv.episodes': 'एपिसोड',
+  'lumen.tv.episodesDuration': '{duration} एपिसोड',
+  'lumen.tv.everythingMissingTicked':
+    'जो कुछ आपके पास अभी नहीं है, वह सब चुना गया है।',
+  'lumen.tv.fact.createdBy': 'निर्माता',
+  'lumen.tv.fact.episodeLength': 'एपिसोड की अवधि',
+  'lumen.tv.fact.episodes': 'एपिसोड',
+  'lumen.tv.fact.firstAirDate': 'पहले प्रसारण की तारीख',
+  'lumen.tv.fact.genres': 'विधाएँ',
+  'lumen.tv.fact.lastAired': 'पिछला प्रसारण',
+  'lumen.tv.fact.network': 'प्रसारण नेटवर्क',
+  'lumen.tv.fact.nextEpisode': 'अगला एपिसोड',
+  'lumen.tv.fact.originalLanguage': 'मूल भाषा',
+  'lumen.tv.fact.productionCountries': 'निर्माण के देश',
+  'lumen.tv.fact.seriesType': 'श्रृंखला का प्रकार',
+  'lumen.tv.fact.status': 'स्थिति',
+  'lumen.tv.fact.stillAiring': 'प्रसारण जारी है',
+  'lumen.tv.fact.streamingProviders': 'स्ट्रीमिंग सेवाएँ',
+  'lumen.tv.franchise': 'फ़्रैंचाइज़ी',
+  'lumen.tv.in4k': ' 4K में',
+  'lumen.tv.laterSeasonNote':
+    'बाद के सीज़न के लिए आपको अपने लिंक किए गए मीडिया सर्वर पर पिछला नियमित सीज़न पूरा देखना पड़ सकता है।',
+  'lumen.tv.latestSeasonOnly': 'सिर्फ़ सबसे नया सीज़न',
+  'lumen.tv.oneSeason': '{count} सीज़न',
+  'lumen.tv.pickSeasons': 'सीज़न चुनें',
+  'lumen.tv.premieres': 'प्रीमियर: {date}',
+  'lumen.tv.recommendations': 'सुझाव',
+  'lumen.tv.relatedTitles': 'संबंधित शीर्षक',
+  'lumen.tv.requestAnyway': 'फिर भी अनुरोध करें',
+  'lumen.tv.requestApproval': 'मंज़ूरी माँगें',
+  'lumen.tv.requestEntireSeries': 'पूरी श्रृंखला का अनुरोध करें',
+  'lumen.tv.selectEntireSeries': 'पूरी श्रृंखला चुनें',
+  'lumen.tv.requestMissingSeasons':
+    'जो {count} सीज़न नहीं हैं, उनका अनुरोध करें',
+  'lumen.tv.requestMoreSeasons': '{count} और सीज़न का अनुरोध करें',
+  'lumen.tv.requestSeason': '{count} सीज़न का अनुरोध करें',
+  'lumen.tv.requestSeasons': '{count} सीज़न का अनुरोध करें',
+  'lumen.tv.requested': 'अनुरोध किया गया',
+  'lumen.tv.requestedBy': '{name} का अनुरोध',
+  'lumen.tv.requestedOn': '{date} को',
+  'lumen.tv.seasonCount': '{count} सीज़न',
+  'lumen.tv.seasons': 'सीज़न',
+  'lumen.tv.mediaServerDetails': 'मीडिया सर्वर',
+  'lumen.tv.similar': 'मिलती-जुलती श्रृंखलाएँ',
+  'lumen.tv.specials': 'विशेष एपिसोड',
+  'lumen.tv.status.everySeasonOn': 'सभी सीज़न {server} पर उपलब्ध हैं',
+  'lumen.tv.status.onServer': '{server} पर उपलब्ध',
+  'lumen.tv.status.partlyOn': '{server} पर आंशिक रूप से उपलब्ध',
+  'lumen.tv.status.partlyOnServer': '{server} पर आंशिक रूप से उपलब्ध',
+  'lumen.tv.status.partlyRequestedOnServer':
+    '{server} पर आंशिक रूप से उपलब्ध · अनुरोध किया गया',
+  'lumen.tv.status.seasonRequested': '1 सीज़न का अनुरोध किया गया',
+  'lumen.tv.status.seasonsOn':
+    '{total} में से {have} सीज़न {server} पर उपलब्ध हैं',
+  'lumen.tv.status.seasonsRequested': '{count} सीज़न का अनुरोध किया गया',
+  'lumen.tv.streamingPolicy': 'स्ट्रीमिंग अनुरोध नीति',
+  'lumen.tv.tba': 'घोषणा बाकी है',
+  'lumen.tv.tickSeasons': 'जो सीज़न चाहिए, उन पर सही का निशान लगाएँ।',
+  'lumen.tv.untickSeasons': 'जो सीज़न नहीं चाहिए, उन पर से सही का निशान हटाएँ।',
+  'lumen.tv.waitingApproval': 'मंज़ूरी का इंतज़ार है',
+  'lumen.tv.waitingForApproval': 'मंज़ूरी का इंतज़ार है',
+  'lumen.tv.watchOn': '{server} पर देखें',
+  'lumen.tv.wholeShowOnly':
+    'इस सर्वर पर सिर्फ़ पूरी श्रृंखला का अनुरोध किया जा सकता है।',
+  'lumen.tv.wholeShowTicked': 'पूरी श्रृंखला चुनी गई है।',
+  'lumen.tvEpisodeRequest.alreadyAvailable':
+    'पहले से उपलब्ध है या अनुरोध किया जा चुका है',
+  'lumen.tvEpisodeRequest.approvalAnyway': 'फिर भी मंज़ूरी माँगें',
+  'lumen.tvEpisodeRequest.clearSelection': 'चयन हटाएँ',
+  'lumen.tvEpisodeRequest.close': 'बंद करें',
+  'lumen.tvEpisodeRequest.collapseAll': 'सभी समेटें',
+  'lumen.tvEpisodeRequest.deselectAll':
+    'जिन एपिसोड का अनुरोध किया जा सकता है, उन सभी का चयन हटाएँ',
+  'lumen.tvEpisodeRequest.deselectSeason':
+    '{season} में जिन एपिसोड का अनुरोध किया जा सकता है, उन सभी का चयन हटाएँ',
+  'lumen.tvEpisodeRequest.empty': 'कोई एपिसोड नहीं मिला।',
+  'lumen.tvEpisodeRequest.episodeCount': '{count} एपिसोड',
+  'lumen.tvEpisodeRequest.episodes': 'एपिसोड',
+  'lumen.tvEpisodeRequest.expandAll': 'सभी विस्तृत करें',
+  'lumen.tvEpisodeRequest.latestSeason': 'सबसे नया सीज़न',
+  'lumen.tvEpisodeRequest.loadFailure': 'एपिसोड लोड नहीं हो सके',
+  'lumen.tvEpisodeRequest.loadFailureBody':
+    'कुछ सीज़न की जानकारी लोड नहीं हो सकी।',
+  'lumen.tvEpisodeRequest.loadFailurePartialBody':
+    'कुछ सीज़न की जानकारी अब भी उपलब्ध नहीं है। जिन सीज़न की जानकारी लोड हो चुकी है, उनके एपिसोड अब भी दिख रहे हैं। बाकी जानकारी लोड करने के लिए फिर कोशिश करें।',
+  'lumen.tvEpisodeRequest.fullSeasonFallbackTitle':
+    'एपिसोड की जानकारी के बिना पूरे सीज़न का अनुरोध करें',
+  'lumen.tvEpisodeRequest.fullSeasonFallbackHint':
+    'पूरे सीज़न का अनुरोध करने के लिए उसे चुनें। अलग-अलग एपिसोड चुनने के लिए ऊपर फिर कोशिश करें।',
+  'lumen.tvEpisodeRequest.loading': 'एपिसोड लोड हो रहे हैं…',
+  'lumen.tvEpisodeRequest.open': 'एपिसोड का अनुरोध करें',
+  'lumen.tvEpisodeRequest.requestAnyway': 'फिर भी अनुरोध करें',
+  'lumen.tvEpisodeRequest.requestApproval': 'मंज़ूरी माँगें',
+  'lumen.tvEpisodeRequest.requesting': 'अनुरोध भेजा जा रहा है…',
+  'lumen.tvEpisodeRequest.season': 'सीज़न',
+  'lumen.tvEpisodeRequest.seasonNumber': 'सीज़न {number}',
+  'lumen.tvEpisodeRequest.seasonSelected': '{count} चुने गए',
+  'lumen.tvEpisodeRequest.selectAll': 'अनुरोध के लिए उपलब्ध सभी एपिसोड चुनें',
+  'lumen.tvEpisodeRequest.selectAllShort': 'सभी चुनें',
+  'lumen.tvEpisodeRequest.selectLatestSeason':
+    'नवीनतम सीज़न में अनुरोध के लिए उपलब्ध सभी एपिसोड चुनें',
+  'lumen.tvEpisodeRequest.selectSeason':
+    '{season} में अनुरोध के लिए उपलब्ध सभी एपिसोड चुनें',
+  'lumen.tvEpisodeRequest.selected': 'चुने गए: {count}',
+  'lumen.tvEpisodeRequest.specials': 'विशेष एपिसोड',
+  'lumen.tvEpisodeRequest.submit': 'चुने गए आइटम का अनुरोध करें',
+  'lumen.tvEpisodeRequest.title': 'एपिसोड का अनुरोध करें',
+  'lumen.tvEpisodeRequest.title4k': '4K में एपिसोड का अनुरोध करें',
+  'lumen.tvRequests.episodeAhead.few': '{count} एपिसोड आगे',
+  'lumen.tvRequests.episodeAhead.one': '{count} एपिसोड आगे',
+  'lumen.tvRequests.episodeAhead.other': '{count} एपिसोड आगे',
+  'lumen.tvRequests.episodeAhead.two': '{count} एपिसोड आगे',
+  'lumen.tvRequests.episodeOption.few': '{count} एपिसोड',
+  'lumen.tvRequests.episodeOption.one': '{count} एपिसोड',
+  'lumen.tvRequests.episodeOption.other': '{count} एपिसोड',
+  'lumen.tvRequests.episodeOption.two': '{count} एपिसोड',
+  'lumen.tvRequests.cancel': 'रद्द करें',
+  'lumen.tvRequests.loadingAccess': 'टीवी अनुरोधों की अनुमति लोड हो रही है…',
+  'lumen.videoCredits.backToDetails': 'विवरण पर लौटें',
+  'lumen.videoCredits.cast': 'कलाकार',
+  'lumen.videoCredits.credits': 'क्रेडिट',
+  'lumen.videoCredits.crew': 'निर्माण दल',
+  'lumen.videoCredits.empty': 'कोई क्रेडिट उपलब्ध नहीं है।',
+  'lumen.videoCredits.invalid': 'क्रेडिट का यह लिंक मान्य नहीं है।',
+  'lumen.videoCredits.loading': 'क्रेडिट लोड हो रहे हैं…',
+  'lumen.videoCredits.viewCast': 'कलाकार देखें',
+  'lumen.videoCredits.viewCrew': 'निर्माण दल देखें',
+  'lumen.videoCredits.what': 'शीर्षक के क्रेडिट',
+  'lumen.watchSessions.active': 'सक्रिय',
+  'lumen.watchSessions.activeSession': 'सक्रिय सत्र',
+  'lumen.watchSessions.backToSessions': 'देखने के सत्रों पर लौटें',
+  'lumen.watchSessions.cancel': 'रद्द करें',
+  'lumen.watchSessions.cancelEditing': 'संपादन रद्द करें',
+  'lumen.watchSessions.confirm': 'पुष्टि करें',
+  'lumen.watchSessions.contributeWatchlist': 'मेरी वॉचलिस्ट साझा करें',
+  'lumen.watchSessions.copyInviteLink': 'आमंत्रण लिंक कॉपी करें',
+  'lumen.watchSessions.copyLinkFromField': 'फ़ील्ड से आमंत्रण लिंक कॉपी करें।',
+  'lumen.watchSessions.createInviteLink': 'आमंत्रण लिंक बनाएँ',
+  'lumen.watchSessions.createSection': 'नया सत्र बनाएँ',
+  'lumen.watchSessions.createSession': 'सत्र बनाएँ',
+  'lumen.watchSessions.draft': 'मसौदा',
+  'lumen.watchSessions.editSettings': 'सत्र की सेटिंग बदलें',
+  'lumen.watchSessions.endPrompt': 'क्या सभी के लिए यह सत्र खत्म करें?',
+  'lumen.watchSessions.endSession': 'सत्र खत्म करें',
+  'lumen.watchSessions.expires': '{date} को समाप्त होगा',
+  'lumen.watchSessions.fromYear': 'शुरुआती वर्ष',
+  'lumen.watchSessions.genresCount': 'शैलियाँ (5 में से {count})',
+  'lumen.watchSessions.genresLoadFailed':
+    'फ़िल्मों की शैलियाँ लोड नहीं हो सकीं',
+  'lumen.watchSessions.genresLoading': 'फ़िल्मों की शैलियाँ लोड हो रही हैं…',
+  'lumen.watchSessions.unknownGenre': 'शैली {id}',
+  'lumen.watchSessions.groupMatches': 'समूह की साझा पसंद',
+  'lumen.watchSessions.highestRated': 'सबसे ज़्यादा रेटिंग वाली',
+  'lumen.watchSessions.host': 'मेज़बान',
+  'lumen.watchSessions.invalidInvite':
+    'आमंत्रण लिंक अमान्य है या उसकी अवधि समाप्त हो गई है।',
+  'lumen.watchSessions.invitationId': 'आमंत्रण {id}',
+  'lumen.watchSessions.invitations': 'आमंत्रण',
+  'lumen.watchSessions.invitationsLoadFailed': 'आमंत्रण लोड नहीं हो सके',
+  'lumen.watchSessions.invitationsLoading': 'आमंत्रण लोड हो रहे हैं…',
+  'lumen.watchSessions.inviteLink': 'आमंत्रण लिंक',
+  'lumen.watchSessions.inviteLinkCopied': 'आमंत्रण लिंक कॉपी हो गया।',
+  'lumen.watchSessions.inviteStatus.claimed': 'स्वीकार किया गया',
+  'lumen.watchSessions.inviteStatus.expired': 'अवधि समाप्त',
+  'lumen.watchSessions.inviteStatus.open': 'खुला है',
+  'lumen.watchSessions.inviteStatus.revoked': 'रद्द किया गया',
+  'lumen.watchSessions.inviteUpdateFailed': 'आमंत्रण अपडेट नहीं हो सका।',
+  'lumen.watchSessions.joinFailed':
+    'देखने के सत्र में शामिल नहीं हो सके। फिर से कोशिश करने के लिए आमंत्रण दोबारा खोलें।',
+  'lumen.watchSessions.joinTitle': 'देखने के सत्र में शामिल हों',
+  'lumen.watchSessions.joining': 'देखने के सत्र में शामिल हो रहे हैं…',
+  'lumen.watchSessions.leavePrompt':
+    'क्या आप यह सत्र छोड़ना चाहते हैं? आपके वोट हटा दिए जाएँगे। अगर दो से कम सदस्य बचते हैं, तो रूम बंद हो जाएगा।',
+  'lumen.watchSessions.leaveSession': 'सत्र छोड़ें',
+  'lumen.watchSessions.loadFailed': 'देखने के सत्र लोड नहीं हो सके',
+  'lumen.watchSessions.loadMoreMovies': 'और फ़िल्में लोड करें',
+  'lumen.watchSessions.loading': 'देखने के सत्र लोड हो रहे हैं…',
+  'lumen.watchSessions.matchesLoadFailed': 'समूह की साझा पसंद लोड नहीं हो सकी',
+  'lumen.watchSessions.matchesLoading': 'समूह की साझा पसंद लोड हो रही है…',
+  'lumen.watchSessions.memberCount': '{count} सदस्य',
+  'lumen.watchSessions.minimumMembers':
+    'शुरू करने से पहले कम से कम दो लोगों का जुड़ना ज़रूरी है।',
+  'lumen.watchSessions.minimumRating': 'न्यूनतम रेटिंग',
+  'lumen.watchSessions.mostPopular': 'सबसे लोकप्रिय',
+  'lumen.watchSessions.movieGenres': 'फ़िल्मों की शैलियाँ',
+  'lumen.watchSessions.movieRanking': 'फ़िल्मों की रैंकिंग',
+  'lumen.watchSessions.moviesLoadFailed': 'सत्र की फ़िल्में लोड नहीं हो सकीं',
+  'lumen.watchSessions.moviesLoading': 'सत्र की फ़िल्में लोड हो रही हैं…',
+  'lumen.watchSessions.newestReleases': 'सबसे नई रिलीज़',
+  'lumen.watchSessions.nextMatches': 'अगली साझा पसंद',
+  'lumen.watchSessions.noInvitations': 'कोई न्योता नहीं बनाया गया है।',
+  'lumen.watchSessions.noMatches': 'इस पेज पर समूह की कोई साझा पसंद नहीं है।',
+  'lumen.watchSessions.noMoviesBatch': 'इस बैच में कोई फ़िल्म नहीं बची है।',
+  'lumen.watchSessions.noVotes': 'आपने अभी तक वोट नहीं दिया है।',
+  'lumen.watchSessions.noneJoined':
+    'आप अभी तक देखने के किसी सत्र में शामिल नहीं हुए हैं।',
+  'lumen.watchSessions.open': 'खोलें',
+  'lumen.watchSessions.openMovie': 'फ़िल्म खोलें',
+  'lumen.watchSessions.openMovieTitle': '{title} खोलें',
+  'lumen.watchSessions.openSession': '{title} खोलें',
+  'lumen.watchSessions.owner': 'मालिक',
+  'lumen.watchSessions.pass': 'छोड़ें',
+  'lumen.watchSessions.passTitle': '{title} छोड़ें',
+  'lumen.watchSessions.passed': 'छोड़ दिया',
+  'lumen.watchSessions.previousMatches': 'पिछली साझा पसंद',
+  'lumen.watchSessions.refreshMatches': 'साझा पसंद रीफ़्रेश करें',
+  'lumen.watchSessions.refreshRoom': 'रूम रीफ़्रेश करें',
+  'lumen.watchSessions.remove': 'हटाएँ',
+  'lumen.watchSessions.removeMember': '{name} को हटाएँ',
+  'lumen.watchSessions.removeMemberPrompt':
+    '{name} को इस सत्र से हटाएँ? दो से कम सदस्य बचे तो रूम बंद हो जाएगा।',
+  'lumen.watchSessions.retry': 'फिर कोशिश करें',
+  'lumen.watchSessions.revoke': 'रद्द करें',
+  'lumen.watchSessions.revokeInvite': 'न्योता {id} रद्द करें',
+  'lumen.watchSessions.roomLoadFailed': 'देखने का सत्र लोड नहीं हो सका',
+  'lumen.watchSessions.roomLoading': 'देखने का सत्र लोड हो रहा है…',
+  'lumen.watchSessions.saveFailed': 'देखने का सत्र सेव नहीं हो सका।',
+  'lumen.watchSessions.saveSettings': 'सत्र की सेटिंग्स सेव करें',
+  'lumen.watchSessions.session': 'देखने का सत्र',
+  'lumen.watchSessions.sessionMovies': 'सत्र की फ़िल्में',
+  'lumen.watchSessions.sessionSettings': 'सत्र की सेटिंग',
+  'lumen.watchSessions.sessionTitle': 'सत्र का शीर्षक',
+  'lumen.watchSessions.sessions': 'देखने के सत्र',
+  'lumen.watchSessions.startSession': 'सत्र शुरू करें',
+  'lumen.watchSessions.title': 'देखने के सत्र',
+  'lumen.watchSessions.toYear': 'किस साल तक',
+  'lumen.watchSessions.updateFailed': 'देखने का सत्र अपडेट नहीं हो सका।',
+  'lumen.watchSessions.voteFailed': 'आपका वोट सेव नहीं हो सका।',
+  'lumen.watchSessions.voteOnMovies': 'फ़िल्मों के लिए वोट दें',
+  'lumen.watchSessions.votes': 'आपके वोट',
+  'lumen.watchSessions.votesLoadFailed': 'आपके वोट लोड नहीं हो सके',
+  'lumen.watchSessions.votesLoading': 'आपके वोट लोड हो रहे हैं…',
+  'lumen.watchSessions.waitingToStart': 'शुरू होने का इंतज़ार',
+  'lumen.watchSessions.wantForTitle': '{title} देखना चाहते हैं',
+  'lumen.watchSessions.wantToWatch': 'देखना चाहते हैं',
+  'lumen.watchSessions.yourSessions': 'आपके सत्र',
+  'lumen.watchSessions.yourVotes': 'आपके वोट',
+  'lumen.watchlist.actionAddTitle': '{title} को अपनी वॉचलिस्ट में जोड़ें',
+  'lumen.watchlist.actionAdded': 'वॉचलिस्ट में जोड़ा गया',
+  'lumen.watchlist.actionCheckAndToggle': 'वॉचलिस्ट जाँचें और जोड़ें या हटाएँ',
+  'lumen.watchlist.actionConfirmFailure':
+    'वॉचलिस्ट में हुए बदलाव की पुष्टि नहीं हो सकी।',
+  'lumen.watchlist.actionFailure': 'आपकी वॉचलिस्ट अपडेट नहीं हो सकी',
+  'lumen.watchlist.actionRemoveTitle': '{title} को अपनी वॉचलिस्ट से हटाएँ',
+  'lumen.watchlist.actionRemoved': 'वॉचलिस्ट से हटाया गया',
+  'lumen.watchlist.actionUnavailable':
+    'इस शीर्षक के लिए वॉचलिस्ट उपलब्ध नहीं है।',
+  'lumen.watchlist.addedOrder': 'जोड़ने का क्रम',
+  'lumen.watchlist.allTypes': 'सभी प्रकार',
+  'lumen.watchlist.alreadySaved': 'वॉचलिस्ट में पहले से है',
+  'lumen.watchlist.apply': 'फ़िल्टर लगाएँ',
+  'lumen.watchlist.backToUser': 'उपयोगकर्ता पेज पर लौटें',
+  'lumen.watchlist.books': 'पुस्तकें',
+  'lumen.watchlist.clear': 'फ़िल्टर हटाएँ',
+  'lumen.watchlist.comics': 'कॉमिक्स',
+  'lumen.watchlist.discoverTitle': 'वॉचलिस्ट खोजें',
+  'lumen.watchlist.filters': 'वॉचलिस्ट के फ़िल्टर',
+  'lumen.watchlist.filtersUnavailable':
+    'इस सूची में Plex और SeerrNG, दोनों के आइटम हैं। इस व्यू में फ़िल्टर उपलब्ध नहीं हैं।',
+  'lumen.watchlist.loading': '{label} लोड हो रहा है…',
+  'lumen.watchlist.magazines': 'पत्रिकाएँ',
+  'lumen.watchlist.mediaType': 'मीडिया का प्रकार',
+  'lumen.watchlist.movies': 'फ़िल्में',
+  'lumen.watchlist.music': 'संगीत',
+  'lumen.watchlist.next': 'अगला पेज',
+  'lumen.watchlist.noTitles': 'इस पेज पर कोई शीर्षक नहीं है।',
+  'lumen.watchlist.empty': 'आपकी वॉचलिस्ट खाली है।',
+  'lumen.watchlist.page': 'पेज {page}',
+  'lumen.watchlist.pages': 'वॉचलिस्ट के पेज',
+  'lumen.watchlist.personalTitle': 'निजी वॉचलिस्ट',
+  'lumen.watchlist.previous': 'पिछला पेज',
+  'lumen.watchlist.recentlyAdded': 'हाल ही में जोड़े गए',
+  'lumen.watchlist.remove': 'हटाएँ',
+  'lumen.watchlist.removeFailure': 'यह शीर्षक हटाया नहीं जा सका',
+  'lumen.watchlist.removeTitle': '{title} को वॉचलिस्ट से हटाएँ',
+  'lumen.watchlist.removing': 'हटाया जा रहा है…',
+  'lumen.watchlist.search': 'शीर्षक खोजें',
+  'lumen.watchlist.searchPlaceholder': 'शीर्षक खोजें…',
+  'lumen.watchlist.series': 'श्रृंखला',
+  'lumen.watchlist.sortBy': 'क्रम का आधार',
+  'lumen.watchlist.title': 'वॉचलिस्ट',
+  'lumen.watchlist.titleAZ': 'शीर्षक (A से Z)',
+  'lumen.watchlist.titleFallback': 'शीर्षक',
+  'lumen.watchlist.titleZA': 'शीर्षक (Z से A)',
+  'lumen.watchlist.unavailable': 'यह वॉचलिस्ट उपलब्ध नहीं है।',
+  'lumen.watchlist.userTitle': 'उपयोगकर्ता की वॉचलिस्ट',
+  'lumen.requests.filters.requester': 'अनुरोधकर्ता',
+  'lumen.requests.filters.previousUsers': 'पिछले उपयोगकर्ता',
+  'lumen.requests.filters.moreUsers': 'और उपयोगकर्ता',
+  'lumen.requests.filters.retryUsers': 'उपयोगकर्ताओं को फिर से लोड करें',
+  'lumen.requests.filters.booksAndAudiobooks': 'पुस्तकें और ऑडियोबुक',
+  'lumen.requests.filters.allFormats': 'सभी फ़ॉर्मैट',
+  'lumen.requests.filters.audiobook': 'ऑडियोबुक',
+  'lumen.requests.filters.dateAdded': 'जोड़ने की तारीख',
+  'lumen.requests.sort.priority': 'अनुरोध की प्राथमिकता',
+  'lumen.requests.sort.newest': 'सबसे नए पहले',
+  'lumen.requests.sort.oldest': 'सबसे पुराने पहले',
+  'lumen.requests.sort.updated': 'हाल ही में अपडेट किए गए',
+  'lumen.requests.sort.titleAscending': 'शीर्षक A–Z',
+  'lumen.requests.sort.titleDescending': 'शीर्षक Z–A',
+  'lumen.requests.page.title': 'अनुरोध',
+  'lumen.requests.page.bookSeries': 'पुस्तक श्रृंखलाओं के अनुरोध',
+  'lumen.requests.page.softwareSubtitle':
+    'सॉफ्टवेयर और गेम के आपके अनुरोध, सबसे नए पहले।',
+  'lumen.requests.page.softwareEveryoneSubtitle':
+    'सभी के सॉफ्टवेयर और गेम के अनुरोध, सबसे नए पहले।',
+  'lumen.requests.page.selectedOrderSubtitle':
+    'सभी के अनुरोध, चुने गए क्रम में।',
+  'lumen.requests.page.prioritySubtitle':
+    'सभी के अनुरोध: पहले लंबित, फिर डाउनलोड हो रहे अनुरोध, फिर सबसे नए।',
+  'lumen.requests.page.everyoneSubtitle': 'सभी के अनुरोध, सबसे नए पहले।',
+  'lumen.requests.page.ownSubtitle': 'आपके सभी अनुरोध, सबसे नए पहले।',
+  'lumen.requests.page.refreshing': 'रीफ़्रेश हो रहा है…',
+  'lumen.requests.page.releaseToRefresh': 'रीफ़्रेश करने के लिए छोड़ें',
+  'lumen.requests.page.pullToRefresh': 'रीफ़्रेश करने के लिए खींचें',
+  'lumen.requests.page.show': 'दिखाएँ',
+  'lumen.requests.page.active': 'सक्रिय',
+  'lumen.requests.page.ready': 'तैयार',
+  'lumen.requests.page.all': 'सभी',
+  'lumen.requests.page.everyone': 'सभी के',
+  'lumen.requests.page.mySoftware': 'मेरे सॉफ्टवेयर',
+  'lumen.requests.page.loadingEveryone': 'सभी के अनुरोध लोड हो रहे हैं…',
+  'lumen.requests.page.loadingOwn': 'आपके अनुरोध लोड हो रहे हैं…',
+  'lumen.requests.page.loadFailed': 'अनुरोध लोड नहीं हो सके',
+  'lumen.requests.page.loadEveryoneFailed':
+    'सभी के पुराने अनुरोध देखने के लिए फिर कोशिश करें।',
+  'lumen.requests.page.loadOwnFailed':
+    'अपने पुराने अनुरोध देखने के लिए फिर कोशिश करें।',
+  'lumen.requests.page.retry': 'फिर कोशिश करें',
+  'lumen.requests.page.loadingMore': 'लोड हो रहा है…',
+  'lumen.requests.page.showMore': 'और दिखाएँ',
+  'lumen.requests.page.whichRequests': 'कौन-से अनुरोध',
+  'lumen.requests.page.softwareFilters': 'सॉफ्टवेयर अनुरोधों के फ़िल्टर',
+  'lumen.requests.page.category': 'श्रेणी',
+  'lumen.requests.page.status': 'स्थिति',
+  'lumen.requests.page.noRequestsYet': 'अभी कोई अनुरोध नहीं है',
+  'lumen.requests.page.nothingHere': 'यहाँ कुछ नहीं है',
+  'lumen.requests.page.nobodyRequested': 'किसी ने कोई अनुरोध नहीं किया है।',
+  'lumen.requests.page.noFilterMatches':
+    'अभी इस फ़िल्टर से कोई अनुरोध मेल नहीं खाता।',
+  'lumen.requests.page.nothingReady': 'अभी कुछ भी तैयार नहीं है',
+  'lumen.requests.page.noActiveRequests': 'कोई सक्रिय अनुरोध नहीं है',
+  'lumen.requests.page.findSomething': 'कुछ ढूँढने के लिए यहाँ जाएँ:',
+  'lumen.requests.page.discover': 'खोजें और जानें',
+  'lumen.requests.page.period': '।',
+  'lumen.requests.filter.all': 'सभी',
+  'lumen.requests.filter.pending': 'लंबित',
+  'lumen.requests.filter.processing': 'डाउनलोड हो रहा है',
+  'lumen.requests.filter.incomplete': 'अधूरा',
+  'lumen.requests.filter.attention': 'ध्यान देने की ज़रूरत है',
+  'lumen.requests.filter.unavailable': 'अनुपलब्ध',
+  'lumen.requests.filter.failed': 'विफल',
+  'lumen.requests.filter.completed': 'पूरा हुआ',
+  'lumen.requests.filter.available': 'उपलब्ध',
+  'lumen.requests.filter.software': 'सॉफ्टवेयर',
+  'lumen.requests.actions.history': 'इतिहास',
+  'lumen.requests.actions.cancel': 'रद्द करें',
+  'lumen.requests.actions.cancelTitle': 'यह अनुरोध रद्द करें?',
+  'lumen.requests.actions.cancelBody':
+    '{title} नहीं मँगाया जाएगा। आप बाद में फिर से इसका अनुरोध कर सकते हैं।',
+  'lumen.requests.actions.confirmCancel': 'अनुरोध रद्द करें',
+  'lumen.requests.actions.keep': 'रहने दें',
+  'lumen.requests.actions.declineTitle': 'यह अनुरोध अस्वीकार करें?',
+  'lumen.requests.actions.declineBody':
+    '{title} नहीं मँगाया जाएगा और अनुरोध करने वाले को दिखेगा कि इसे अस्वीकार कर दिया गया है।',
+  'lumen.requests.actions.confirmDecline': 'अनुरोध अस्वीकार करें',
+  'lumen.requests.actions.removeRequestTitle': '{title} हटाएँ?',
+  'lumen.requests.actions.removeRequestBody':
+    'इससे {title} का अनुरोध हमेशा के लिए हट जाएगा। इसे वापस नहीं लाया जा सकता।',
+  'lumen.requests.actions.confirmRemoveRequest': 'अनुरोध हटाएँ',
+  'lumen.requests.actions.removeMediaTitle': '{title} को सेवा से हटाएँ?',
+  'lumen.requests.actions.removeMediaBody':
+    'इससे {title} की वह कॉपी हट जाएगी जिसे सेवा प्रबंधित करती है। SeerrNG में इसका अनुरोध और इतिहास बने रहेंगे।',
+  'lumen.requests.actions.confirmRemoveMedia': 'सेवा से हटाएँ',
+  'lumen.requests.actions.approvedToast': 'अनुरोध मंज़ूर हुआ',
+  'lumen.requests.actions.declinedToast': 'अनुरोध अस्वीकार किया गया',
+  'lumen.requests.actions.retriedToast': 'अनुरोध फिर से भेजा गया',
+  'lumen.requests.actions.removedToast': 'अनुरोध हटा दिया गया',
+  'lumen.requests.actions.cancelledToast': 'अनुरोध रद्द किया गया',
+  'lumen.requests.actions.updateFailed': 'अनुरोध अपडेट नहीं हो सका',
+  'lumen.requests.actions.cancelFailed': 'रद्द नहीं किया जा सका',
+  'lumen.status.waitingApproval': 'मंज़ूरी का इंतज़ार',
+  'lumen.status.approved': 'मंज़ूर',
+  'lumen.status.searching': 'खोज जारी है',
+  'lumen.status.importing': 'इंपोर्ट हो रहा है',
+  'lumen.status.checkingLibrary': 'लाइब्रेरी की जाँच हो रही है',
+  'lumen.status.couldntGet': 'मिल नहीं सका',
+  'lumen.status.declined': 'अस्वीकृत',
+  'lumen.status.cancelled': 'रद्द',
+  'lumen.status.unavailable': 'अनुपलब्ध',
+  'lumen.status.statusUnavailable': 'स्थिति उपलब्ध नहीं है',
+  'lumen.status.differentEdition': 'लाइब्रेरी में दूसरा संस्करण है',
+  'lumen.status.on4kServer': '{server} पर 4K',
+  'lumen.status.overQuota': 'कोटा पार हो गया',
+  'lumen.requests.row.autoQueued': 'अपने आप कतार में जोड़ा गया',
+  'lumen.requests.row.differentEditionDetail':
+    'आपकी लाइब्रेरी में इस पुस्तक का एक अलग संस्करण है, न कि वह जिसका आपने अनुरोध किया है।',
+  'lumen.requests.row.episodeQueueAhead': 'एपिसोड की कतार · {count} आगे',
+  'lumen.requests.row.etaAlmostDone': 'लगभग पूरा',
+  'lumen.requests.row.etaHours': 'लगभग {count} घंटा बाकी',
+  'lumen.requests.row.etaHoursPlural': 'लगभग {count} घंटे बाकी',
+  'lumen.requests.row.etaMinutes': 'लगभग {count} मिनट बाकी',
+  'lumen.requests.row.newEpisodesAsTheyAir':
+    'नए एपिसोड प्रसारित होते ही जोड़े जाते हैं',
+  'lumen.requests.row.fewEpisodesMissing': 'कुछ एपिसोड मौजूद नहीं हैं',
+  'lumen.requests.row.season': 'सीज़न {seasons}',
+  'lumen.requests.row.seasons': 'सीज़न {seasons}',
+  'lumen.requests.row.seasonsNotFound': '{seasons} अभी तक नहीं मिले',
+  'lumen.requests.row.seasonNotFound': '{seasons} अभी तक नहीं मिला',
+  'lumen.requests.invalidLink': 'इस अनुरोध का लिंक अमान्य है।',
+  'lumen.collectionRequest.chooseDestination': 'चुनें कि अनुरोध कहाँ भेजें',
+  'lumen.collectionRequest.clearSelection': 'चयन हटाएँ',
+  'lumen.collectionRequest.close': 'बंद करें',
+  'lumen.collectionRequest.eligibility.alreadyRequested':
+    'अनुरोध पहले से किया गया है',
+  'lumen.collectionRequest.eligibility.blocklisted': 'ब्लॉकलिस्ट में',
+  'lumen.collectionRequest.eligibility.inLibrary': 'लाइब्रेरी में',
+  'lumen.collectionRequest.eligibility.unavailable': 'उपलब्ध नहीं',
+  'lumen.collectionRequest.noFilterMatches':
+    'इन फ़िल्टर से मेल खाने वाली कोई फ़िल्म नहीं मिली।',
+  'lumen.collectionRequest.noLongerInCollection': 'अब इस संग्रह में नहीं है',
+  'lumen.collectionRequest.quality': 'गुणवत्ता',
+  'lumen.collectionRequest.requestAnyway': 'फिर भी अनुरोध करें ({count})',
+  'lumen.collectionRequest.requestRejected': 'अनुरोध अस्वीकार हुआ',
+  'lumen.collectionRequest.requestSelected':
+    'चुनी गई फ़िल्मों का अनुरोध करें ({count})',
+  'lumen.collectionRequest.requestSubmitted': 'अनुरोध भेजा गया',
+  'lumen.collectionRequest.resultReview':
+    'दोबारा कोशिश करने से पहले हर अनुरोध का नतीजा और अपडेट किया गया संग्रह देखें।',
+  'lumen.collectionRequest.resultSummary':
+    '{total} में से {accepted} अनुरोध भेजे गए।',
+  'lumen.collectionRequest.resultUnconfirmed': 'नतीजे की पुष्टि नहीं हुई',
+  'lumen.collectionRequest.selectEligibleMovies': 'योग्य फ़िल्में चुनें',
+  'lumen.collectionRequest.submitting': 'अनुरोध भेजे जा रहे हैं…',
+  'lumen.collectionRequest.title': 'संग्रह का अनुरोध करें',
+  'lumen.collectionRequest.verifyFailure':
+    'संग्रह की पुष्टि नहीं हो सकी। अनुरोध भेजने से पहले दोबारा कोशिश करें।',
+  'lumen.videoCollectionFilters.any': 'कोई भी',
+  'lumen.videoCollectionFilters.before1970': '1970 से पहले',
+  'lumen.videoCollectionFilters.canceled': 'रद्द',
+  'lumen.videoCollectionFilters.clear': 'फ़िल्टर हटाएँ',
+  'lumen.videoCollectionFilters.ended': 'समाप्त',
+  'lumen.videoCollectionFilters.genre': 'शैली',
+  'lumen.videoCollectionFilters.group': 'संग्रह के फ़िल्टर',
+  'lumen.videoCollectionFilters.inProduction': 'निर्माण जारी है',
+  'lumen.videoCollectionFilters.language': 'भाषा',
+  'lumen.videoCollectionFilters.minimumRating': 'न्यूनतम रेटिंग',
+  'lumen.videoCollectionFilters.pilot': 'पायलट एपिसोड',
+  'lumen.videoCollectionFilters.planned': 'योजना में',
+  'lumen.videoCollectionFilters.releaseYear': 'रिलीज़ वर्ष',
+  'lumen.videoCollectionFilters.returning': 'लौटने वाली श्रृंखला',
+  'lumen.videoCollectionFilters.seriesStatus': 'श्रृंखला की स्थिति',
+  'lumen.collectionRequest.streamingPolicyBlocked':
+    'आपकी स्ट्रीमिंग सेवा पर उपलब्ध है।',
+  'lumen.collectionQueue.title': 'संग्रह की कतार बनाएँ',
+  'lumen.collectionQueue.description':
+    'जैसे-जैसे आप फ़िल्में देखते हैं, आपकी सामान्य अनुरोध सेटिंग के अनुसार रिलीज़ के क्रम में अगली फ़िल्मों के अनुरोध भेजे जाते हैं। जिन फ़िल्मों के लिए पहले से अनुरोध है, वे भी आगे की फ़िल्मों की गिनती में शामिल हैं।',
+  'lumen.collectionQueue.quality': 'क्वालिटी',
+  'lumen.collectionQueue.existing4k': '4K (मौजूदा कतार)',
+  'lumen.collectionQueue.moviesAhead': 'आगे की फ़िल्मों की संख्या',
+  'lumen.collectionQueue.oneMovie': '1 फ़िल्म',
+  'lumen.collectionQueue.twoMovies': '2 फ़िल्में',
+  'lumen.collectionQueue.loading': 'संग्रह की कतार लोड हो रही है…',
+  'lumen.collectionQueue.refreshFailure':
+    'कतार की स्थिति अपडेट नहीं हो सकी। फिर से कोशिश की जा रही है…',
+  'lumen.collectionQueue.confirmFailure':
+    'बदलाव की पुष्टि नहीं हो सकी। फिर से कोशिश करने से पहले कतार जाँचें।',
+  'lumen.collectionQueue.status.active': 'कतार सक्रिय है',
+  'lumen.collectionQueue.status.waiting': 'इंतज़ार में',
+  'lumen.collectionQueue.status.completed': 'सभी फ़िल्में कतार में हैं',
+  'lumen.collectionQueue.status.stopped': 'कतार रोक दी गई है',
+  'lumen.collectionQueue.progress':
+    '{watched} देखीं · {requested} के अनुरोध इस कतार से भेजे गए · कुल {total}',
+  'lumen.collectionQueue.reason.playback-unlinked':
+    'आगे बढ़ने के लिए अपना Plex, Jellyfin या Emby खाता जोड़ें।',
+  'lumen.collectionQueue.reason.request-policy':
+    'अनुरोध की अनुमतियाँ, कोटा, ब्लॉकलिस्ट की एंट्रियाँ या सेवा की सेटिंग जाँचें। लंबित अनुरोधों को अब भी मंज़ूरी चाहिए।',
+  'lumen.collectionQueue.reason.provider-unavailable':
+    'देखने का इतिहास उपलब्ध नहीं है। SeerrNG अपने आप फिर से कोशिश करेगा।',
+  'lumen.collectionQueue.reason.request-cancelled':
+    'पहले का कोई अनुरोध मौजूद नहीं है या बीच में रुक गया था। छूटी हुई फ़िल्मों का फिर से अनुरोध करने के लिए कतार दोबारा शुरू करें।',
+  'lumen.collectionQueue.accessRequired':
+    'कतार शुरू करने के लिए फ़िल्मों का अनुरोध करने की अनुमति और किसी क्वालिटी का चालू होना ज़रूरी है।',
+  'lumen.collectionQueue.stopExplanation':
+    'कतार रोकने पर नए अनुरोध नहीं भेजे जाएँगे। मौजूदा अनुरोध और डाउनलोड की गई फ़ाइलें बनी रहेंगी।',
+  'lumen.collectionQueue.start': 'कतार शुरू करें',
+  'lumen.collectionQueue.stop': 'कतार रोकें',
+  'lumen.collectionQueue.restart': 'कतार फिर शुरू करें',
+  'lumen.collectionQueue.close': 'बंद करें',
+  'lumen.collectionPlayback.chooseDevice': 'चुनें…',
+  'lumen.collectionPlayback.close': 'बंद करें',
+  'lumen.collectionPlayback.createPlaylist': 'देखने के लिए प्लेलिस्ट बनाएँ',
+  'lumen.collectionPlayback.device': 'डिवाइस',
+  'lumen.collectionPlayback.deviceFailure':
+    'पुष्टि नहीं हो सकी कि प्लेबैक शुरू हुआ है। चुना गया डिवाइस जाँचें।',
+  'lumen.collectionPlayback.devices': 'प्लेबैक डिवाइस',
+  'lumen.collectionPlayback.devicesFailure': 'प्लेबैक डिवाइस लोड नहीं हो सके',
+  'lumen.collectionPlayback.loadingDevices': 'प्लेबैक डिवाइस लोड हो रहे हैं…',
+  'lumen.collectionPlayback.noDevices':
+    'कोई भी सक्रिय और अधिकृत डिवाइस उपलब्ध नहीं है।',
+  'lumen.collectionPlayback.openPlaylist': 'प्लेलिस्ट खोलें',
+  'lumen.collectionPlayback.playOnDevice': 'डिवाइस पर चलाएँ',
+  'lumen.collectionPlayback.playableMovies': 'चलाने के लिए उपलब्ध फ़िल्में',
+  'lumen.collectionPlayback.playbackDevice': 'प्लेबैक डिवाइस',
+  'lumen.collectionPlayback.playbackQuality': 'प्लेबैक की क्वालिटी',
+  'lumen.collectionPlayback.playlistFailure':
+    'इस चयन की प्लेलिस्ट नहीं खोली जा सकी।',
+  'lumen.collectionPlayback.playlistWarning':
+    'नई प्लेलिस्ट बनाने पर वह मीडिया सर्वर की ‘मौजूदा चयन’ प्लेलिस्ट की जगह ले लेगी।',
+  'lumen.collectionPlayback.quality': 'क्वालिटी',
+  'lumen.collectionPlayback.retry': 'फिर कोशिश करें',
+  'lumen.collectionPlayback.selectionLimit':
+    'ज़्यादा से ज़्यादा 1,000 फ़िल्में चुनें।',
+  'lumen.collectionPlayback.startedOn': '{device} पर प्लेबैक शुरू हो गया है।',
+  'lumen.collectionPlayback.title': 'कलेक्शन चलाएँ',
+  'lumen.requests.episodeQueue.retry': 'एपिसोड कतार के लिए फिर कोशिश करें',
+  'lumen.requests.episodeQueue.identity':
+    'एपिसोड कतार के लिए TVDB में मेल खाने वाली एंट्री ज़रूरी है।',
+  'lumen.requests.episodeQueue.start':
+    'एपिसोड कतार शुरू करने के लिए एक एपिसोड चुनें। लिंक किए गए Plex, Jellyfin या Emby खाते पर एपिसोड चलाने से कतार आगे बढ़ती है।',
+  'lumen.requests.episodeQueue.season': 'किस सीज़न से शुरू करें',
+  'lumen.requests.episodeQueue.empty':
+    'इस सीज़न में अनुरोध करने के लिए कोई एपिसोड उपलब्ध नहीं है।',
+  'lumen.requests.episodeQueue.episode': 'किस एपिसोड से शुरू करें',
+  'lumen.requests.episodeQueue.choose': 'एपिसोड चुनें',
+  'lumen.requests.episodeQueue.defaultOption':
+    'खाते की डिफ़ॉल्ट सेटिंग ({count})',
+  'lumen.requests.episodeQueue.cancel': 'रद्द करें',
+  'lumen.requests.episodeQueue.saveFailure':
+    'एपिसोड कतार में बदलाव की पुष्टि नहीं हो सकी। फिर कोशिश करने से पहले अनुरोध जाँचें।',
+  'lumen.requests.episodeQueue.title': 'एपिसोड कतार',
+  'lumen.requests.episodeQueue.saved': 'एपिसोड कतार सेव हो गई।',
+  'lumen.requests.episodeQueue.pendingHelp':
+    'लंबित अनुरोध को मंज़ूरी देने से पहले चुनें कि किस एपिसोड से शुरू करना है।',
+  'lumen.requests.episodeQueue.loading':
+    'खाते की डिफ़ॉल्ट सेटिंग लोड हो रही है…',
+  'lumen.requests.episodeQueue.off': 'बंद',
+  'lumen.requests.episodeQueue.description':
+    'कतार की लंबाई तय करती है कि एपिसोड चलाने पर आगे के कितने एपिसोड के लिए अनुरोध बने रहें। मौजूदा अनुरोध और डाउनलोड नहीं बदलेंगे।',
+  'lumen.requests.episodeQueue.length': 'कतार की लंबाई',
+  'lumen.requests.episodeQueue.save': 'एपिसोड कतार सेव करें',
+  'lumen.requests.episodeQueue.conflict':
+    'इस अनुरोध पर अब कतार की वह सेटिंग लागू नहीं की जा सकती। अनुरोध फिर से लोड करें और दोबारा कोशिश करें।',
+  'lumen.requests.episodeQueue.accountDefault': 'खाते की डिफ़ॉल्ट सेटिंग',
+  'lumen.requests.episodeQueue.oneEpisode': '1 एपिसोड',
+  'lumen.requests.episodeQueue.multipleEpisodes': '{count} एपिसोड',
+  'lumen.games.catalogTitle': 'गेम',
+  'lumen.games.pcRequestHint': 'PC गेम। अनुरोध करते समय अपना सिस्टम चुनें।',
+  'lumen.games.consoleRequestHint':
+    'अनुरोध करते समय कंसोल चुनें। गेम आपके एमुलेटर में चलाने के लिए तैयार मिलेगा।',
+  'lumen.games.translationsAndHacks': 'अनुवाद और हैक्स',
+  'lumen.games.platformGroup': 'प्लैटफ़ॉर्म',
+  'lumen.games.searchPc': 'PC गेम खोजें…',
+  'lumen.games.searchRetro': 'रेट्रो गेम खोजें…',
+  'lumen.games.searchConsole': 'कंसोल गेम खोजें…',
+  'lumen.games.catalogueUnavailable': 'किसी भी गेम कैटलॉग से जवाब नहीं मिला।',
+  'lumen.games.catalogueWhat': 'गेम',
+  'lumen.games.availabilityUnknown': 'उपलब्धता की जानकारी नहीं है',
+  'lumen.games.ownedInQuestarr': 'QuestarrNG में मौजूद है',
+  'lumen.games.tracked': 'ट्रैक किया जा रहा है',
+  'lumen.games.noGamesFound': 'कोई गेम नहीं मिला',
+  'lumen.games.tryFullTitle': 'गेम का पूरा नाम डालकर देखें।',
+  'lumen.games.systemLabel': 'सिस्टम',
+  'lumen.games.buildLabel': 'बिल्ड',
+  'lumen.games.consoleLabel': 'कंसोल',
+  'lumen.games.chooseOption': 'चुनें…',
+  'lumen.games.chooseConsole': 'कंसोल चुनें',
+  'lumen.games.noRetroConsole':
+    'यह गेम इस सर्वर पर समर्थित किसी भी रेट्रो कंसोल के लिए सूचीबद्ध नहीं है।',
+  'lumen.games.noModernConsole':
+    'यह गेम इस सर्वर पर समर्थित किसी भी आधुनिक कंसोल के लिए सूचीबद्ध नहीं है।',
+  'lumen.games.requestAction': 'अनुरोध करें',
+  'lumen.games.translationsForGame': 'इस गेम के अनुवाद और हैक्स',
+  'lumen.games.waitingApproval': 'मंज़ूरी का इंतज़ार है',
+  'lumen.games.requestedTitle': '{title} के लिए अनुरोध भेजा गया',
+  'lumen.games.quotaReached': 'आप गेम अनुरोधों की सीमा तक पहुँच गए हैं।',
+  'lumen.games.softwareQuota': 'सॉफ्टवेयर अनुरोधों की सीमा',
+  'lumen.games.softwareQuotaLoadFailure':
+    'सॉफ्टवेयर अनुरोधों की सीमाएँ लोड नहीं हो सकीं।',
+  'lumen.games.softwareQuotaReached':
+    'आप सॉफ्टवेयर अनुरोधों की सीमा तक पहुँच गए हैं।',
+  'lumen.games.softwareQuotaRemaining':
+    '{limit} में से {remaining} सॉफ्टवेयर अनुरोध बाकी हैं।',
+  'lumen.games.recheckQuota': 'सीमा फिर से जाँचें',
+  'lumen.games.gameWhat': 'यह गेम',
+  'lumen.sports.followed': 'फ़ॉलो कर रहे हैं',
+  'lumen.sports.catalogTitle': 'खेल',
+  'lumen.sports.catalogHint':
+    'कोई लीग या प्रतियोगिता खोजकर उसे फ़ॉलो करें। इवेंट होते ही रिकॉर्ड किए जाते हैं।',
+  'lumen.sports.searchPlaceholder': 'लीग खोजें — प्रीमियर लीग, NFL, F1…',
+  'lumen.sports.teamFollows': 'फ़ॉलो की गई टीमें और रिकॉर्डिंग',
+  'lumen.sports.catalogWhat': 'खेल',
+  'lumen.sports.searchLeague': 'लीग खोजें',
+  'lumen.sports.trySearch': 'किसी खेल, लीग या देश का नाम डालकर देखें।',
+  'lumen.sports.noLeagues': 'कोई लीग नहीं मिली',
+  'lumen.sports.tryFullName': 'लीग के पूरे नाम से खोजें।',
+  'lumen.sports.sendRequest': 'अनुरोध भेजें',
+  'lumen.sports.autoApproved': 'अपने आप मंज़ूर',
+  'lumen.sports.approvalRequired': 'मंज़ूरी ज़रूरी',
+  'lumen.sports.quotaReached': 'टीवी अनुरोधों की सीमा पूरी हो गई है।',
+  'lumen.sports.quotaRemaining':
+    '{limit} में से {remaining} टीवी अनुरोध बाकी हैं।',
+  'lumen.sports.recheckQuota': 'कोटा फिर जाँचें',
+  'lumen.sports.defaultService': 'डिफ़ॉल्ट सेवा',
+  'lumen.sports.followLeague': 'लीग फ़ॉलो करें',
+  'lumen.sports.chooseService': 'Sportarr सेवा चुनें',
+  'components.SportarrDetails.previousPage': 'पिछला पेज',
+  'components.SportarrDetails.page': 'पेज {page}',
+  'components.SportarrDetails.nextPage': 'अगला पेज',
+  'lumen.sports.requestedToast': 'लीग का अनुरोध भेज दिया गया',
+  'lumen.sports.unmonitoredHint':
+    'यह लीग Sportarr में है, लेकिन इसकी निगरानी नहीं हो रही है। इसके इवेंट यहाँ देखने के लिए Sportarr में निगरानी चालू करें।',
+  'lumen.swipe.allSeasons': 'सभी सीज़न',
+  'lumen.swipe.alreadyRead': 'पहले ही पढ़ लिया',
+  'lumen.swipe.alreadySeen': 'पहले ही देख लिया',
+  'lumen.swipe.applyFilters': 'फ़िल्टर लागू करें',
+  'lumen.swipe.audiobook': 'ऑडियोबुक',
+  'lumen.swipe.backToRecommendations': 'सुझावों पर लौटें',
+  'lumen.swipe.bookRequestFormat': 'पुस्तक अनुरोध का फ़ॉर्मैट',
+  'lumen.swipe.cancel': 'रद्द करें',
+  'lumen.swipe.category.adult': 'वयस्क',
+  'lumen.swipe.category.audiobook': 'ऑडियोबुक',
+  'lumen.swipe.category.book': 'पुस्तकें',
+  'lumen.swipe.category.comic': 'कॉमिक्स',
+  'lumen.swipe.category.magazine': 'पत्रिकाएँ',
+  'lumen.swipe.category.movie': 'फ़िल्में',
+  'lumen.swipe.category.music': 'संगीत',
+  'lumen.swipe.category.software-game': 'पीसी गेम',
+  'lumen.swipe.category.software-modern': 'ऐप्स',
+  'lumen.swipe.category.software-retro': 'रेट्रो गेम',
+  'lumen.swipe.category.sports': 'खेल',
+  'lumen.swipe.category.tv': 'श्रृंखला',
+  'lumen.swipe.categoryLabel': 'श्रेणी',
+  'lumen.swipe.chooseTarget': 'चुनें कि अनुरोध कहाँ भेजें',
+  'lumen.swipe.deckFilters': 'डेक के फ़िल्टर',
+  'lumen.swipe.ebook': 'ई-बुक',
+  'lumen.swipe.favoriteCategory': 'पसंदीदा श्रेणी',
+  'lumen.swipe.favoriteTitles': 'पसंदीदा शीर्षक (25 में से {count})',
+  'lumen.swipe.favoriteTitlesLabel': 'पसंदीदा शीर्षक',
+  'lumen.swipe.firstSeason': 'पहला सीज़न',
+  'lumen.swipe.fromYear': 'शुरुआती साल',
+  'lumen.swipe.fullHistory': 'पूरा इतिहास',
+  'lumen.swipe.genreSubject': 'शैली या विषय',
+  'lumen.swipe.historySaveError':
+    'अनुरोध बन गया, लेकिन स्वाइप उसका इतिहास सहेज नहीं सका।',
+  'lumen.swipe.invalidYearRange':
+    'शुरुआती साल आखिरी साल से पहले या उसके बराबर होना चाहिए।',
+  'lumen.swipe.loadMore': 'और सुझाव लोड करें',
+  'lumen.swipe.loading': 'स्वाइप लोड हो रहा है…',
+  'lumen.swipe.loadingFavorites': 'पसंदीदा शीर्षक लोड हो रहे हैं…',
+  'lumen.swipe.loadingRecommendations': 'सुझाव लोड हो रहे हैं…',
+  'lumen.swipe.magazineCatalog': 'पत्रिकाओं का कैटलॉग',
+  'lumen.swipe.minimumRating': 'न्यूनतम रेटिंग',
+  'lumen.swipe.noCategories': 'सुझावों की कोई श्रेणी उपलब्ध नहीं है।',
+  'lumen.swipe.noFavorites':
+    'आपकी लाइब्रेरी या अनुरोधों से कोई शीर्षक उपलब्ध नहीं है।',
+  'lumen.swipe.noFilteredTitles':
+    'इस पेज पर इन फ़िल्टर से मेल खाने वाला कोई और शीर्षक नहीं है।',
+  'lumen.swipe.noRecommendations': 'इस डेक में और सुझाव नहीं हैं।',
+  'lumen.swipe.pass': 'छोड़ें',
+  'lumen.swipe.pcVariant': 'PC संस्करण',
+  'lumen.swipe.preferences': 'स्वाइप की प्राथमिकताएँ',
+  'lumen.swipe.preferencesSaveError':
+    'स्वाइप की प्राथमिकताएँ सहेजी नहीं जा सकीं।',
+  'lumen.swipe.preferencesSaved': 'स्वाइप की प्राथमिकताएँ सहेज दी गईं।',
+  'lumen.swipe.previousDecisions': 'पिछले फ़ैसले',
+  'lumen.swipe.publicCatalog': 'सार्वजनिक कैटलॉग',
+  'lumen.swipe.publisher': 'प्रकाशक',
+  'lumen.swipe.ratedTitles': 'रेटिंग वाले शीर्षक',
+  'lumen.swipe.recommendationSources': 'सुझावों के स्रोत',
+  'lumen.swipe.recommendations': 'सुझाव',
+  'lumen.swipe.request': 'अनुरोध करें',
+  'lumen.swipe.requestAnyway': 'फिर भी अनुरोध करें',
+  'lumen.swipe.requestPreferences': 'अनुरोध की प्राथमिकताएँ',
+  'lumen.swipe.requestedTitle': '{title} के लिए अनुरोध भेज दिया गया।',
+  'lumen.swipe.resetFilters': 'फ़िल्टर रीसेट करें',
+  'lumen.swipe.savePreferences': 'स्वाइप की प्राथमिकताएँ सहेजें',
+  'lumen.swipe.searchDeck': 'डेक में खोजें',
+  'lumen.swipe.searchTitles': 'शीर्षक खोजें',
+  'lumen.swipe.selectedFavorites': 'चुने हुए पसंदीदा शीर्षक',
+  'lumen.swipe.seriesRequestDefault': 'श्रृंखला के अनुरोध की डिफ़ॉल्ट सेटिंग',
+  'lumen.swipe.shortcutHelp':
+    'कीबोर्ड शॉर्टकट इस्तेमाल करने के लिए यहाँ फ़ोकस करें। बाएँ तीर से छोड़ें, दाएँ तीर से अनुरोध करें और ऊपर के तीर से देखा या पढ़ा हुआ चिह्नित करें। पिछला फ़ैसला वापस लेने के लिए Backspace दबाएँ।',
+  'lumen.swipe.shortcuts': 'स्वाइप शॉर्टकट',
+  'lumen.swipe.streamingPolicy': 'स्ट्रीमिंग अनुरोध नीति',
+  'lumen.swipe.targetSystem': 'लक्ष्य सिस्टम',
+  'lumen.swipe.tasteNotes': 'पसंद से जुड़े नोट्स',
+  'lumen.swipe.title': 'स्वाइप',
+  'lumen.swipe.toYear': 'किस साल तक',
+  'lumen.swipe.trackedMagazines': 'फ़ॉलो की जा रही पत्रिकाएँ',
+  'lumen.swipe.unavailable':
+    'आपके खाते में स्वाइप उपलब्ध नहीं है। अपने एडमिन से पूछें।',
+  'lumen.swipe.undoDecision': 'पिछला फ़ैसला वापस लें',
+  'lumen.swipe.updateError': 'स्वाइप अपडेट नहीं हो सका। फिर से कोशिश करें।',
+  'lumen.swipe.viewHistory': 'स्वाइप का इतिहास देखें',
+  'lumen.adult.bookmarkedService': 'बुकमार्क की गई सेवा',
+  'lumen.adult.serverFilter': 'सेवा',
+  'lumen.adult.allServices': 'सभी',
+  'lumen.adult.sceneLoadFailed': 'यह दृश्य लोड नहीं हो सका',
+  'lumen.adult.quota': 'वयस्क सामग्री के अनुरोधों की सीमा',
+  'lumen.adult.quotaLoadFailure':
+    'वयस्क सामग्री के अनुरोधों की सीमा लोड नहीं हो सकी।',
+  'lumen.adult.quotaLoading':
+    'वयस्क सामग्री के अनुरोधों की सीमा जाँची जा रही है…',
+  'lumen.adult.quotaReached':
+    'वयस्क सामग्री के अनुरोधों की सीमा पूरी हो गई है।',
+  'lumen.adult.quotaRemaining':
+    'वयस्क सामग्री के {limit} में से {remaining} अनुरोध बाकी हैं।',
+  'lumen.adult.quotaPeriod': 'अनुरोध सीमा की अवधि: {days} दिन।',
+  'lumen.adult.recheckQuota': 'सीमा फिर से जाँचें',
+  'lumen.adult.requestTitle': 'वयस्क दृश्य का अनुरोध करें',
+  'lumen.adult.requestBackendFailure':
+    'वयस्क सामग्री का अनुरोध प्रोसेस नहीं हो सका।',
+  'lumen.adult.requestFailure': 'वयस्क सामग्री का अनुरोध भेजा नहीं जा सका।',
+  'lumen.adult.requestSubmitted': 'वयस्क सामग्री का अनुरोध भेज दिया गया।',
+  'lumen.comics.title': 'कॉमिक्स/मांगा',
+  'lumen.comics.guidance':
+    'किसी मांगा या कॉमिक श्रृंखला का अनुरोध करें। नए खंड और अंक रिलीज़ होते ही उपलब्ध हो जाते हैं। मांगा का अंग्रेज़ी संस्करण मिलेगा, जब तक आप कोई दूसरा संस्करण न चुनें।',
+  'lumen.comics.search': 'कॉमिक्स और मांगा खोजें…',
+  'lumen.comics.catalogue': 'कॉमिक्स कैटलॉग',
+  'lumen.comics.type': 'प्रकार',
+  'lumen.comics.all': 'सभी',
+  'lumen.comics.manga': 'मांगा',
+  'lumen.comics.library': 'लाइब्रेरी',
+  'lumen.comics.inLibrary': 'लाइब्रेरी में है',
+  'lumen.comics.notYet': 'अभी नहीं',
+  'lumen.comics.sort': 'क्रम',
+  'lumen.comics.status': 'स्थिति',
+  'lumen.comics.any': 'कोई भी',
+  'lumen.comics.ongoing': 'जारी',
+  'lumen.comics.finished': 'पूरी हो चुकी',
+  'lumen.comics.searchCatalogue': 'कॉमिक्स कैटलॉग में खोजें',
+  'lumen.comics.catalogueFilters': 'कॉमिक्स कैटलॉग के फ़िल्टर',
+  'lumen.comics.back': 'कॉमिक्स और मांगा पर लौटें',
+  'lumen.comics.yourLibrary': 'आपकी कॉमिक्स और मांगा',
+  'lumen.comics.seeAll': 'सभी देखें',
+  'lumen.comics.trendingManga': 'चर्चित मांगा',
+  'lumen.comics.newManga': 'नए मांगा',
+  'lumen.comics.western': 'पश्चिमी कॉमिक्स',
+  'lumen.comics.indexedOf':
+    '{expected} में से {indexed} खंड इंडेक्स हो चुके हैं।',
+  'lumen.comics.indexed': '{indexed} खंड इंडेक्स हो चुके हैं।',
+  'lumen.comics.checkAgain': 'फिर से जाँचें',
+  'lumen.comics.noComics': 'कोई कॉमिक्स नहीं मिली',
+  'lumen.comics.tryFilters':
+    'दूसरे फ़िल्टर आज़माएँ या देखें कि कैटलॉग की इंडेक्सिंग पूरी हुई है या नहीं।',
+  'lumen.comics.libraryEmpty': 'लाइब्रेरी अभी खाली है',
+  'lumen.comics.requestSeries': 'किसी श्रृंखला का अनुरोध करें, वह यहाँ दिखेगी।',
+  'lumen.comics.allOwned': 'ये सभी आपकी लाइब्रेरी में हैं',
+  'lumen.comics.tryGenre': 'कोई दूसरी विधा आज़माएँ या ‘सभी’ चुनें।',
+  'lumen.comics.cataloguing': 'पश्चिमी कॉमिक्स अभी कैटलॉग में जोड़ी जा रही हैं',
+  'lumen.comics.cataloguingHint':
+    'SeerrNG बैकग्राउंड में ComicVine का कैटलॉग पढ़ रहा है। इस बीच, किसी श्रृंखला को खोजने के लिए खोज का इस्तेमाल करें।',
+  'lumen.comics.nothingHere': 'यहाँ कुछ नहीं है',
+  'lumen.comics.sort.popular': 'लोकप्रिय',
+  'lumen.comics.sort.trending': 'चर्चित',
+  'lumen.comics.sort.newest': 'सबसे नए',
+  'lumen.comics.sort.title': 'A–Z',
+  'lumen.comics.sort.issues': 'सबसे ज़्यादा अंक',
+  'lumen.comics.libraryGrid': 'आपकी लाइब्रेरी में',
+  'lumen.comics.notYetGrid': 'अभी आपकी लाइब्रेरी में नहीं',
+  'lumen.comics.keyHelp':
+    'एडमिन इसे SeerrNG में सेटिंग्स › सामान्य के तहत जोड़ सकते हैं। आप अब भी मांगा ब्राउज़ कर सकते हैं।',
+  'lumen.comics.popularManga': 'लोकप्रिय मांगा',
+  'lumen.bookRecommendations.noToken':
+    'अपनी प्रोफ़ाइल में किसी Hardcover सूची में Hardcover API टोकन जोड़ें।',
+  'lumen.bookRecommendations.scope':
+    'आपके Hardcover टोकन को सुझाव फ़ीड पढ़ने की अनुमति चाहिए।',
+  'lumen.bookRecommendations.rejected':
+    'Hardcover ने आपका API टोकन अस्वीकार कर दिया।',
+  'lumen.bookRecommendations.unavailable':
+    'Hardcover के सुझाव उपलब्ध नहीं हैं।',
+  'lumen.bookRecommendations.standalones': 'सिर्फ़ स्वतंत्र पुस्तकें',
+  'lumen.bookRecommendations.firstInSeries':
+    'स्वतंत्र पुस्तकें और श्रृंखलाओं की पहली पुस्तकें',
+  'lumen.bookRecommendations.lessPopular': 'कम लोकप्रिय पुस्तकों की खोज',
+  'lumen.bookRecommendations.title': 'पुस्तकों के सुझाव',
+  'lumen.bookRecommendations.feeds': 'सुझाव फ़ीड',
+  'lumen.bookRecommendations.feedsHeading': 'Hardcover फ़ीड',
+  'lumen.bookRecommendations.yours': 'आपकी फ़ीड',
+  'lumen.bookRecommendations.featured': 'चुनिंदा',
+  'lumen.bookRecommendations.popular': 'लोकप्रिय',
+  'lumen.bookRecommendations.likes': '{count} लाइक',
+  'lumen.bookRecommendations.showBooksFor': 'पुस्तकें दिखाएँ: {title}',
+  'lumen.bookRecommendations.showBooks': 'पुस्तकें दिखाएँ',
+  'lumen.bookRecommendations.feedUnavailable':
+    'सुझावों की यह फ़ीड उपलब्ध नहीं है।',
+  'lumen.bookRecommendations.refreshFeeds': 'फ़ीड रीफ़्रेश करें',
+  'lumen.bookRecommendations.clearFeed': 'फ़ीड का चयन हटाएँ',
+  'lumen.bookRecommendations.noFeeds': 'सुझावों की कोई फ़ीड नहीं मिली।',
+  'lumen.bookRecommendations.onlyAuthors': 'सिर्फ़ इन लेखकों की पुस्तकें',
+  'lumen.bookRecommendations.commaNames': 'नामों को कॉमा से अलग करें',
+  'lumen.bookRecommendations.excludeAuthors': 'इन लेखकों की पुस्तकें न दिखाएँ',
+  'lumen.bookRecommendations.format': 'फ़ॉर्मैट',
+  'lumen.bookRecommendations.ebook': 'ई-बुक',
+  'lumen.bookRecommendations.audiobook': 'ऑडियोबुक',
+  'lumen.bookRecommendations.applyFilters': 'फ़िल्टर लागू करें',
+  'lumen.bookRecommendations.showingBooks':
+    '{total} में से {shown} दिखाई जा रही हैं।',
+  'lumen.bookRecommendations.noBooksMatch':
+    'इन फ़िल्टर से मेल खाने वाली कोई पुस्तक नहीं मिली।',
+  'lumen.bookRecommendations.moreLike': 'ऐसी और दिखाएँ',
+  'lumen.bookRecommendations.lessLike': 'ऐसी कम दिखाएँ',
+  'lumen.bookRecommendations.openBook': 'पुस्तक खोलें',
+  'lumen.bookRecommendations.createHeading': 'सुझावों की फ़ीड बनाएँ',
+  'lumen.bookRecommendations.titleField': 'शीर्षक',
+  'lumen.bookRecommendations.mood': 'मूड (वैकल्पिक)',
+  'lumen.bookRecommendations.description': 'विवरण (वैकल्पिक)',
+  'lumen.bookRecommendations.genresInclude': 'शामिल करने की विधाएँ',
+  'lumen.bookRecommendations.commaGenres': 'विधाओं को कॉमा से अलग करें',
+  'lumen.bookRecommendations.genresAvoid': 'शामिल न करने की विधाएँ',
+  'lumen.bookRecommendations.seriesPosition': 'श्रृंखला में क्रम',
+  'lumen.bookRecommendations.anyPosition': 'कोई भी क्रम',
+  'lumen.bookRecommendations.firstOrStandalone':
+    'स्वतंत्र पुस्तकें और श्रृंखला की पहली पुस्तकें',
+  'lumen.bookRecommendations.preferLessPopular':
+    'कम लोकप्रिय पुस्तकों को प्राथमिकता दें',
+  'lumen.bookRecommendations.createOnHardcover': 'Hardcover पर बनाएँ',
+  'lumen.bookRecommendations.created': 'सुझावों की फ़ीड बन गई।',
+  'lumen.bookRecommendations.loadError': 'यह फ़ीड लोड नहीं हो सकी।',
+  'lumen.bookRecommendations.noMatch': 'कैटलॉग में कोई मिलान नहीं मिला।',
+  'lumen.bookRecommendations.openError': 'यह पुस्तक नहीं मिली।',
+  'lumen.bookRecommendations.createError': 'फ़ीड नहीं बन सकी।',
+  'lumen.comicDetail.cancelled': 'रद्द',
+  'lumen.comicDetail.chooseEdition': 'संस्करण चुनें',
+  'lumen.comicDetail.comic': 'कॉमिक',
+  'lumen.comicDetail.comicLanguageEdition': 'कॉमिक, {language} संस्करण',
+  'lumen.comicDetail.downloadProgress': 'डाउनलोड की प्रगति',
+  'lumen.comicDetail.edition': 'संस्करण',
+  'lumen.comicDetail.editionCount': '{count} संस्करण',
+  'lumen.comicDetail.editionLookupFailed':
+    'अभी संस्करण नहीं खोज पाए। एक मिनट बाद फिर कोशिश करें।',
+  'lumen.comicDetail.editions': 'संस्करण',
+  'lumen.comicDetail.configuredRootFolder': 'सेट किया गया डिफ़ॉल्ट ({path})',
+  'lumen.comicDetail.defaultService': 'डिफ़ॉल्ट ({name})',
+  'lumen.comicDetail.finished': 'पूरा',
+  'lumen.comicDetail.inLibrary': 'लाइब्रेरी में है',
+  'lumen.comicDetail.issue': 'अंक',
+  'lumen.comicDetail.issueCount': '{count} अंक',
+  'lumen.comicDetail.issueUnit': 'अंक',
+  'lumen.comicDetail.issueUnitPlural': 'अंक',
+  'lumen.comicDetail.issues': 'अंक',
+  'lumen.comicDetail.lookingUpEditions': 'संस्करण खोज रहे हैं…',
+  'lumen.comicDetail.manga': 'मांगा',
+  'lumen.comicDetail.mangaLanguageEdition': 'मांगा, {language} संस्करण',
+  'lumen.comicDetail.noComicService':
+    'कोई कॉमिक्स सेवा सेट नहीं है। कॉमिक्स के लिए अनुरोध नहीं कर सकते।',
+  'lumen.comicDetail.quota': 'कॉमिक अनुरोधों की सीमा',
+  'lumen.comicDetail.quotaLoadFailure':
+    'कॉमिक अनुरोधों की सीमा लोड नहीं हो सकी।',
+  'lumen.comicDetail.quotaReached':
+    'आप कॉमिक अनुरोधों की सीमा तक पहुँच चुके हैं।',
+  'lumen.comicDetail.quotaRemaining':
+    '{limit} में से {remaining} कॉमिक अनुरोध बाकी हैं।',
+  'lumen.comicDetail.quotaPeriod': 'सीमा की अवधि: {days} दिन।',
+  'lumen.comicDetail.quotaLoading': 'कॉमिक अनुरोधों की सीमा जाँच रहे हैं…',
+  'lumen.comicDetail.recheckQuota': 'सीमा फिर जाँचें',
+  'lumen.comicDetail.confirmRequestTitle': 'कॉमिक का अनुरोध करें',
+  'lumen.comicDetail.confirmRequestHelp':
+    'कॉमिक अनुरोधों की सीमा देखें और इस अनुरोध की पुष्टि करें।',
+  'lumen.comicDetail.noComicVineEdition':
+    'ComicVine पर इस श्रृंखला का कोई संस्करण अभी नहीं है, इसलिए इसका अनुरोध नहीं किया जा सकता।',
+  'lumen.comicDetail.noEdition': 'अनुरोध के लिए अभी कोई संस्करण नहीं है',
+  'lumen.comicDetail.onHiatus': 'फ़िलहाल रुका है',
+  'lumen.comicDetail.oneIssue': '1 अंक',
+  'lumen.comicDetail.oneVolume': '1 खंड',
+  'lumen.comicDetail.ongoing': 'जारी',
+  'lumen.comicDetail.publisher': 'प्रकाशक',
+  'lumen.comicDetail.readInKavita': 'Kavita में पढ़ें',
+  'lumen.comicDetail.recommended': 'सुझाए गए',
+  'lumen.comicDetail.requestEdition': 'अनुरोध करें · {edition}',
+  'lumen.comicDetail.requestFailed': 'अनुरोध विफल रहा',
+  'lumen.comicDetail.requestOptionsHelp':
+    'कॉमिक्स सेवा चुनें। अगर आप Kapowarr चुनते हैं, तो रूट फ़ोल्डर भी चुनें।',
+  'lumen.comicDetail.requestOptionsTitle': 'कॉमिक्स के अनुरोध के विकल्प',
+  'lumen.comicDetail.requestManga': 'मांगा का अनुरोध करें',
+  'lumen.comicDetail.requestSeries': 'श्रृंखला का अनुरोध करें',
+  'lumen.comicDetail.serviceFailure':
+    'अनुरोध भेज दिया गया, लेकिन कॉमिक्स सेवा ने उसे प्रोसेस करते समय अस्वीकार कर दिया।',
+  'lumen.comicDetail.service': 'कॉमिक्स सेवा',
+  'lumen.comicDetail.serviceLoadFailure':
+    'कॉमिक्स सेवाओं के विकल्प लोड नहीं हो सके। अनुरोध के लिए डिफ़ॉल्ट सेवा इस्तेमाल होगी।',
+  'lumen.comicDetail.rootFolder': 'Kapowarr का रूट फ़ोल्डर',
+  'lumen.comicDetail.submitRequest': 'अनुरोध भेजें',
+  'lumen.comicDetail.started': 'शुरू हुआ',
+  'lumen.comicDetail.status': 'स्थिति',
+  'lumen.comicDetail.theIssues': 'अंक',
+  'lumen.comicDetail.theVolumes': 'खंड',
+  'lumen.comicDetail.thisComic': 'यह कॉमिक',
+  'lumen.comicDetail.type': 'प्रकार',
+  'lumen.comicDetail.volUnit': 'खंड',
+  'lumen.comicDetail.volume': 'खंड',
+  'lumen.comicDetail.volumeCount': '{count} खंड',
+  'lumen.comicDetail.volumeUnitPlural': 'खंड',
+  'lumen.comicDetail.volumes': 'खंड',
+  'lumen.readerShelf.manage': 'रीडर शेल्फ़ प्रबंधित करें',
+  'lumen.readerShelf.title': 'रीडर शेल्फ़',
+  'lumen.readerShelf.connections': 'रीडर कनेक्शन',
+  'lumen.readerShelf.shelves': 'रीडर शेल्फ़',
+  'lumen.readerShelf.loading': 'रीडर की सेटिंग लोड हो रही हैं…',
+  'lumen.readerShelf.description':
+    'ऐसी शेल्फ़ बनाएँ जो रीडर लाइब्रेरी में मानदंड से मेल खाने वाले शीर्षक जुड़ने पर अपने आप अपडेट हो जाए।',
+  'lumen.readerShelf.service': 'रीडर सेवा',
+  'lumen.readerShelf.shareUsers': 'रीडर के अन्य उपयोगकर्ताओं के साथ साझा करें',
+  'lumen.readerShelf.visibilityLocked':
+    'शेल्फ़ बनने के बाद BookOrbit में यह नहीं बदला जा सकता कि उसे कौन देख सकता है।',
+  'lumen.readerShelf.syncKobo': 'Kobo से सिंक करें',
+  'lumen.readerShelf.saved': 'रीडर शेल्फ़ सहेजी गई',
+  'lumen.readerShelf.confirmedCount': 'पुष्टि किए गए आइटम: {count}।',
+  'lumen.readerShelf.previewCount':
+    'प्रीव्यू में {count} शीर्षक मेल खाते हैं। रीडर ने अभी अंतिम संख्या की पुष्टि नहीं की है।',
+  'lumen.readerShelf.openProvider': '{provider} खोलें',
+  'lumen.readerShelf.createShelf': 'शेल्फ़ बनाएँ',
+  'lumen.readerShelf.saveUpdates': 'शेल्फ़ में बदलाव सहेजें',
+  'lumen.readerShelf.currentMatches': 'अभी मेल खाने वाले शीर्षक: {count}',
+  'lumen.readerShelf.createEmpty':
+    'बाद में मेल खाने वाले शीर्षकों के लिए खाली शेल्फ़ बनाएँ',
+  'lumen.readerShelf.previewMatches': 'मेल खाने वाले नतीजे देखें',
+  'lumen.readerShelf.close': 'बंद करें',
+  'lumen.readerShelf.configure': 'रीडर पर भेजने की सेटिंग',
+  'lumen.readerShelf.saveFailed': 'रीडर की शेल्फ़ सेव नहीं हो सकी।',
+  'lumen.readerShelf.previewFailed': 'रीडर की लाइब्रेरी की जाँच नहीं हो सकी।',
+  'lumen.magazines.title': 'पत्रिकाएँ',
+  'lumen.magazines.searchResultsGuidance':
+    'खोज के नतीजे। नए अंक पाने के लिए किसी पत्रिका का अनुरोध करें।',
+  'lumen.magazines.publicGuidance': 'Google Books पर पत्रिकाओं के नाम खोजें।',
+  'lumen.magazines.trackedGuidance':
+    'वे पत्रिकाएँ जिन्हें लाइब्रेरी फ़ॉलो करती है।',
+  'lumen.magazines.search': 'पत्रिकाएँ खोजें…',
+  'lumen.magazines.catalogue': 'पत्रिकाओं की सूची',
+  'lumen.magazines.trackedTitles': 'फ़ॉलो की जा रही पत्रिकाएँ',
+  'lumen.magazines.publicCatalogue': 'सार्वजनिक सूची',
+  'lumen.magazines.suggestedSearches': 'पत्रिकाओं के लिए सुझाई गई खोजें',
+  'lumen.magazines.requestedTitle': '{title} का अनुरोध किया गया',
+  'lumen.magazines.requestTitle': '“{title}” का अनुरोध करें',
+  'lumen.magazines.magazines': 'पत्रिकाएँ',
+  'lumen.magazines.noResults': 'कोई पत्रिका नहीं मिली',
+  'lumen.magazines.noTracked': 'अभी कोई पत्रिका नहीं है',
+  'lumen.magazines.tryFullTitle': 'पत्रिका का पूरा नाम डालकर देखें।',
+  'lumen.magazines.searchToRequest': 'अनुरोध करने के लिए पत्रिका का नाम खोजें।',
+  'lumen.magazines.thisMagazine': 'यह पत्रिका',
+  'lumen.magazines.requestMagazine': 'पत्रिका का अनुरोध करें',
+  'lumen.magazines.issueCount': '{count} अंक',
+  'lumen.magazines.issuesInLibrary': 'लाइब्रेरी में {count} अंक',
+  'lumen.magazines.notYet': 'अभी नहीं',
+  'lumen.magazines.latestIssue': 'नवीनतम अंक',
+  'lumen.magazines.source': 'स्रोत',
+  'lumen.bookGrouping.author': 'लेखक',
+  'lumen.bookGrouping.bibliography': 'ग्रंथसूची',
+  'lumen.bookGrouping.bibliographyPages': 'ग्रंथसूची के पन्ने',
+  'lumen.bookGrouping.previous': 'पिछला',
+  'lumen.bookGrouping.next': 'अगला',
+  'lumen.bookGrouping.format': 'फ़ॉर्मैट',
+  'lumen.bookGrouping.ebooks': 'ई-पुस्तकें',
+  'lumen.bookGrouping.audiobooks': 'ऑडियोबुक',
+  'lumen.bookGrouping.firstPublished': 'पहला प्रकाशन',
+  'lumen.bookGrouping.before1970': '1970 से पहले',
+  'lumen.bookGrouping.subject': 'विषय',
+  'lumen.bookGrouping.minimumRating': 'न्यूनतम रेटिंग',
+  'lumen.bookGrouping.language': 'भाषा',
+  'lumen.bookGrouping.filters': 'पुस्तक श्रृंखला के फ़िल्टर',
+  'lumen.bookGrouping.any': 'कोई भी',
+  'lumen.bookGrouping.clearFilters': 'फ़िल्टर हटाएँ',
+  'lumen.bookGrouping.booksInSeries': 'इस श्रृंखला की पुस्तकें',
+  'lumen.bookGrouping.noFilterMatches':
+    'इन फ़िल्टर से मेल खाने वाली कोई पुस्तक नहीं मिली।',
+  'lumen.bookGrouping.noBooks': 'कोई पुस्तक नहीं मिली।',
+  'lumen.bookGrouping.bookSeries': 'पुस्तक श्रृंखला',
+  'lumen.bookGrouping.bookCountOne': '1 पुस्तक',
+  'lumen.bookGrouping.bookCount': '{count} पुस्तकें',
+  'lumen.patches.title': 'अनुवाद और हैक्स',
+  'lumen.patches.filteredContext':
+    'चुने गए गेम और कंसोल के प्रोजेक्ट दिखाए जा रहे हैं।',
+  'lumen.patches.browseAll': 'सभी प्रोजेक्ट देखें',
+  'lumen.patches.searchTitles': 'शीर्षक खोजें',
+  'lumen.patches.kind': 'प्रकार',
+  'lumen.patches.anyKind': 'कोई भी प्रकार',
+  'lumen.patches.kind.translation': 'अनुवाद',
+  'lumen.patches.kind.hack': 'ROM हैक्स',
+  'lumen.patches.kind.improvement': 'सुधार',
+  'lumen.patches.language': 'भाषा',
+  'lumen.patches.anyLanguage': 'कोई भी भाषा',
+  'lumen.patches.completeOnly': 'सिर्फ़ पूरे हो चुके प्रोजेक्ट',
+  'lumen.patches.applyFilters': 'फ़िल्टर लागू करें',
+  'lumen.patches.catalog': 'पैच कैटलॉग',
+  'lumen.patches.loadingProjects': 'प्रोजेक्ट लोड हो रहे हैं…',
+  'lumen.patches.catalogUnavailable':
+    'यह SeerrNG इंस्टेंस ROMarrNG का पैच कैटलॉग लोड नहीं कर सका।',
+  'lumen.patches.noMatches': 'कोई मेल खाता प्रोजेक्ट नहीं मिला।',
+  'lumen.patches.invalidCatalogResponse': 'पैच कैटलॉग से मिला जवाब अमान्य है।',
+  'lumen.patches.status.complete': 'पूरा',
+  'lumen.patches.status.partial': 'आंशिक',
+  'lumen.patches.status.in-progress': 'काम जारी है',
+  'lumen.patches.status.abandoned': 'काम छोड़ दिया गया',
+  'lumen.patches.status.unknown': 'पूरा हुआ या नहीं, पता नहीं',
+  'lumen.patches.latestVersion': 'नवीनतम वर्शन: {version}',
+  'lumen.patches.chooseVersion': 'वर्शन चुनें',
+  'lumen.patches.openGame': 'गेम खोलें',
+  'lumen.patches.pages': 'पैच कैटलॉग के पेज',
+  'lumen.patches.firstPage': 'पहला पेज',
+  'lumen.patches.nextPage': 'अगला पेज',
+  'lumen.patches.invalidProjectResponse':
+    'पैच प्रोजेक्ट से मिला जवाब अमान्य है।',
+  'lumen.patches.waitingApproval': 'मंज़ूरी का इंतज़ार है',
+  'lumen.patches.requested': 'पैच का अनुरोध भेज दिया गया',
+  'lumen.patches.requestFailed': 'इस पैच का अनुरोध नहीं भेजा जा सका',
+  'lumen.patches.project': 'पैच प्रोजेक्ट',
+  'lumen.patches.browse': 'पैच देखें',
+  'lumen.patches.notFound': 'पैच प्रोजेक्ट नहीं मिला।',
+  'lumen.patches.loadingProject': 'पैच प्रोजेक्ट लोड हो रहा है…',
+  'lumen.patches.version': 'पैच का वर्शन',
+  'lumen.patches.chooseVersionOption': 'वर्शन चुनें',
+  'lumen.patches.gameType': 'गेम का प्रकार',
+  'lumen.patches.retroGames': 'रेट्रो गेम',
+  'lumen.patches.modernGames': 'आधुनिक गेम',
+  'lumen.patches.system': 'सिस्टम',
+  'lumen.patches.chooseSystem': 'सिस्टम चुनें',
+  'lumen.patches.versionRemoved':
+    'पैच का यह वर्शन अब सूची में नहीं है। कोई दूसरा वर्शन चुनें।',
+  'lumen.patches.baseUnavailable': 'मूल गेम का ज़रूरी संशोधन उपलब्ध नहीं है।',
+  'lumen.patches.gameIdentityUnavailable':
+    'इस प्रोजेक्ट के गेम की कोई समर्थित कैटलॉग पहचान नहीं है।',
+  'lumen.patches.gameMismatch': 'कैटलॉग से कोई दूसरा मूल गेम मिला।',
+  'lumen.patches.associatedGame': 'संबंधित गेम',
+  'lumen.patches.noCompatibleSystem':
+    'इस तरह के गेम के लिए कोई संगत सिस्टम नहीं मिला।',
+  'lumen.patches.systemIncompatible':
+    'चुना गया कंसोल इस पैच के साथ संगत नहीं है। कोई संगत सिस्टम चुनें।',
+  'lumen.patches.keepOriginal': 'मूल वर्शन रखें',
+  'lumen.patches.requestPatch': 'पैच का अनुरोध करें',
+  'lumen.patches.requestHistory': 'अनुरोधों का इतिहास',
+  'lumen.curatedCollection.albums': 'एल्बम',
+  'lumen.curatedCollection.series': 'श्रृंखलाएँ',
+  'lumen.curatedCollection.blocklistResult':
+    '{added} ब्लॉकलिस्ट में जोड़े गए, {failed} नहीं जोड़े जा सके।',
+  'lumen.curatedCollection.blocklistCollection': 'कलेक्शन ब्लॉकलिस्ट करें',
+  'lumen.curatedCollection.blocklistConfirmTitle':
+    'इस कलेक्शन को ब्लॉकलिस्ट करें?',
+  'lumen.curatedCollection.blocklistConfirmBody':
+    'इस कलेक्शन में {count} योग्य {noun} के लिए नए अनुरोध ब्लॉक कर दिए जाएँगे।',
+  'lumen.curatedCollection.releaseType': 'रिलीज़ का प्रकार',
+  'lumen.curatedCollection.genre': 'शैली',
+  'lumen.curatedCollection.releaseYear': 'रिलीज़ का साल',
+  'lumen.curatedCollection.unknown': 'अज्ञात',
+  'lumen.curatedCollection.releases': 'रिलीज़',
+  'lumen.curatedCollection.filters': 'कलेक्शन के फ़िल्टर',
+  'lumen.curatedCollection.any': 'कोई भी',
+  'lumen.curatedCollection.clearFilters': 'फ़िल्टर हटाएँ',
+  'lumen.curatedCollection.noReleaseMatches':
+    'इन फ़िल्टर से मेल खाने वाली कोई रिलीज़ नहीं मिली।',
+  'lumen.curatedCollection.noReleases':
+    'इस कलेक्शन में कोई रिलीज़ उपलब्ध नहीं है।',
+  'lumen.curatedCollection.refreshFailed':
+    'संग्रह की उपलब्धता अपडेट नहीं हो सकी।',
+  'lumen.curatedCollection.discography': 'डिस्कोग्राफ़ी',
+  'lumen.curatedCollection.seriesCollection': 'श्रृंखलाओं का संग्रह',
+  'lumen.curatedCollection.thisCollection': 'यह संग्रह',
+  'lumen.curatedCollection.loading': 'संग्रह लोड हो रहा है…',
+  'lumen.curatedCollection.releasesLower': 'रिलीज़',
+  'lumen.curatedCollection.memberCount': '{count} {noun}',
+  'lumen.curatedCollection.watchTrailer': 'ट्रेलर देखें',
+  'lumen.curatedCollection.backToAlbum': 'एल्बम पर लौटें',
+  'lumen.curatedCollection.checkingAvailability': 'उपलब्धता की जाँच हो रही है…',
+  'lumen.curatedCollection.refreshAvailability': 'उपलब्धता फिर जाँचें',
+  'lumen.curatedCollection.seriesInCollection': 'इस संग्रह की श्रृंखलाएँ',
+  'lumen.curatedCollection.noTitles':
+    'इस संग्रह में कोई शीर्षक उपलब्ध नहीं है।',
+  'lumen.curatedCollection.notFound': 'संग्रह नहीं मिला।',
+  'lumen.collectionServer.add': 'मीडिया सर्वर में जोड़ें',
+  'lumen.collectionServer.remove': 'मीडिया सर्वर से हटाएँ',
+  'lumen.collectionServer.addTitle': 'संग्रह को मीडिया सर्वर में जोड़ें',
+  'lumen.collectionServer.removeTitle': 'संग्रह को मीडिया सर्वर से हटाएँ',
+  'lumen.collectionServer.verified':
+    '{count} में से {verified} लाइब्रेरी की पुष्टि हुई।',
+  'lumen.collectionServer.verifyFailed':
+    'संग्रह में हुए बदलाव की पुष्टि नहीं हो सकी।',
+  'lumen.collectionServer.availableCount': '{count} उपलब्ध',
+  'lumen.collectionServer.done': 'हो गया',
+  'lumen.collectionServer.cancel': 'रद्द करें',
+  'lumen.musicCollectionRequests.submitFailed':
+    'संगीत के अनुरोध नहीं भेजे जा सके।',
+  'lumen.musicCollectionRequests.title': 'रिलीज़ का अनुरोध करें',
+  'lumen.musicCollectionRequests.services': 'संगीत सेवाएँ',
+  'lumen.musicCollectionRequests.loadingServices':
+    'संगीत सेवाएँ लोड हो रही हैं…',
+  'lumen.musicCollectionRequests.noServices':
+    'संगीत का अनुरोध करने के लिए कोई सेवा सेट नहीं है।',
+  'lumen.musicCollectionRequests.result':
+    '{requested} के अनुरोध भेजे गए, {skipped} छोड़े गए, {failed} विफल रहे।',
+  'lumen.musicCollectionRequests.quality': 'गुणवत्ता',
+  'lumen.musicCollectionRequests.unavailable':
+    'इस गुणवत्ता में उपलब्ध या ब्लॉकलिस्ट में',
+  'lumen.musicCollectionRequests.selected': '{limit} में से {count} चुने गए',
+  'lumen.musicCollectionRequests.submit': 'चुनी गई रिलीज़ का अनुरोध करें',
+  'lumen.musicCollectionRequests.close': 'बंद करें',
+  'lumen.tvCollectionRequests.sessionChanged': 'सत्र बदल गया',
+  'lumen.tvCollectionRequests.requestFailed': 'अनुरोध विफल रहा',
+  'lumen.tvCollectionRequests.title': 'श्रृंखला का अनुरोध करें',
+  'lumen.tvCollectionRequests.result':
+    '{requested} के अनुरोध भेजे गए, {failed} विफल रहे।',
+  'lumen.tvCollectionRequests.quality': 'गुणवत्ता',
+  'lumen.tvCollectionRequests.quota': 'अनुरोधों की सीमा',
+  'lumen.tvCollectionRequests.loadingQuota': 'अनुरोध की सीमा लोड हो रही है…',
+  'lumen.tvCollectionRequests.loadingSeries': 'श्रृंखलाएँ लोड हो रही हैं…',
+  'lumen.tvCollectionRequests.noMatches':
+    'इन फ़िल्टर से कोई श्रृंखला मेल नहीं खाती।',
+  'lumen.tvCollectionRequests.clearSelection': 'चयन हटाएँ',
+  'lumen.tvCollectionRequests.selectAll': 'सभी चुनें',
+  'lumen.tvCollectionRequests.detailsUnavailable':
+    'श्रृंखला की जानकारी उपलब्ध नहीं है',
+  'lumen.tvCollectionRequests.tvdbMatch':
+    'TVDB पर सही श्रृंखला चुनने के लिए अलग से अनुरोध करें',
+  'lumen.tvCollectionRequests.requestableOne':
+    '{count} सीज़न का अनुरोध कर सकते हैं',
+  'lumen.tvCollectionRequests.requestableMany':
+    '{count} सीज़न का अनुरोध कर सकते हैं',
+  'lumen.tvCollectionRequests.noneRequestable':
+    'किसी भी सीज़न का अनुरोध नहीं कर सकते',
+  'lumen.tvCollectionRequests.retryDetails': 'श्रृंखला की जानकारी फिर लोड करें',
+  'lumen.tvCollectionRequests.selectedOne': '{count} सीज़न चुना गया',
+  'lumen.tvCollectionRequests.selectedMany': '{count} सीज़न चुने गए',
+  'lumen.tvCollectionRequests.quotaExceeded': 'अनुरोध की सीमा पार हो गई',
+  'lumen.tvCollectionRequests.requesting': 'अनुरोध भेज रहे हैं…',
+  'lumen.tvCollectionRequests.requestAnyway': 'फिर भी अनुरोध करें ({count})',
+  'lumen.tvCollectionRequests.submit': 'चुनी गई श्रृंखलाओं का अनुरोध करें',
+  'lumen.tvCollectionRequests.close': 'बंद करें',
+  'lumen.people.unknown': 'अज्ञात व्यक्ति',
+  'lumen.people.credits': 'क्रेडिट',
+  'lumen.people.cast': 'कलाकार',
+  'lumen.people.crew': 'निर्माण दल',
+  'lumen.people.mediaType': 'मीडिया का प्रकार',
+  'lumen.people.all': 'सभी',
+  'lumen.people.movies': 'फ़िल्में',
+  'lumen.people.series': 'श्रृंखला',
+  'lumen.people.sortCredits': 'क्रेडिट का क्रम',
+  'lumen.people.votes': 'वोट',
+  'lumen.people.popularity': 'लोकप्रियता',
+  'lumen.people.releaseDate': 'रिलीज़ की तारीख',
+  'lumen.people.rating': 'रेटिंग',
+  'lumen.people.title': 'शीर्षक',
+  'lumen.people.zToA': 'Z–A',
+  'lumen.people.newest': 'सबसे नए पहले',
+  'lumen.people.highToLow': 'ज़्यादा से कम',
+  'lumen.people.aToZ': 'A–Z',
+  'lumen.people.oldest': 'सबसे पुराने पहले',
+  'lumen.people.lowToHigh': 'कम से ज़्यादा',
+  'lumen.people.noMatchingCredits': 'मेल खाने वाला कोई क्रेडिट नहीं मिला।',
+  'lumen.people.submitted': '{count} भेजे गए',
+  'lumen.people.skipped': '{count} छोड़े गए',
+  'lumen.people.failed': '{count} विफल रहे',
+  'lumen.people.unconfirmed': '{count} की पुष्टि नहीं हुई',
+  'lumen.people.notSubmitted': '{count} सबमिट नहीं हुए',
+  'lumen.people.requestAllMovies': 'सभी फ़िल्मों का अनुरोध करें',
+  'lumen.people.requestMoviesBy': '{name} की फ़िल्मों का अनुरोध करें',
+  'lumen.people.requestConfirmation':
+    'SeerrNG जाँचेगा कि क्रेडिट में दर्ज {count} फ़िल्मों में से किनका अनुरोध किया जा सकता है। फिर वह आपकी डिफ़ॉल्ट फ़िल्म सेटिंग का इस्तेमाल करके उनका अनुरोध करेगा।',
+  'lumen.people.requestAll': 'सभी का अनुरोध करें',
+  'lumen.people.cancel': 'रद्द करें',
+  'lumen.people.notFound': 'व्यक्ति नहीं मिला।',
+  'lumen.people.people': 'लोग',
+  'lumen.people.person': 'व्यक्ति',
+  'lumen.people.bornIn': 'जन्मस्थान: {place}',
+  'lumen.people.personDetails': 'व्यक्ति की जानकारी',
+  'lumen.people.loadingPerson': 'व्यक्ति की जानकारी लोड हो रही है…',
+  'lumen.people.loadingCredits': 'क्रेडिट लोड हो रहे हैं…',
+  'lumen.share.readableImage': 'ऐसी इमेज फ़ाइल चुनें जिसे पढ़ा जा सके।',
+  'lumen.share.imageTooLarge':
+    'इस इमेज का आकार सर्वर की अपलोड सीमा से ज़्यादा है।',
+  'lumen.share.foundIsbn': 'ISBN {isbn} मिला।',
+  'lumen.share.foundIsbnTooLong':
+    'ISBN {isbn} मिला। इसे जोड़ने के लिए टेक्स्ट छोटा करें।',
+  'lumen.share.noIsbn': 'इस इमेज में कोई ISBN बारकोड नहीं मिला।',
+  'lumen.share.openFailed':
+    'साझा की गई सामग्री नहीं खुल सकी। इसे फिर से साझा करें या यहाँ पेस्ट करें।',
+  'lumen.share.sharedImageTooLarge':
+    'साझा की गई इस इमेज का आकार अपलोड सीमा से ज़्यादा है।',
+  'lumen.share.imageUnavailable':
+    'इमेज की पहचान अभी उपलब्ध नहीं है। आप साझा किए गए टेक्स्ट का इस्तेमाल कर सकते हैं।',
+  'lumen.share.imageReadFailed':
+    'इमेज पढ़ी नहीं जा सकी। टेक्स्ट से मिले नतीजे दिखाए जा रहे हैं।',
+  'lumen.share.readFailed': 'साझा की गई सामग्री पढ़ी नहीं जा सकी।',
+  'lumen.share.requestFailed': '{title} का अनुरोध नहीं किया जा सका।',
+  'lumen.share.submittedOne': '1 अनुरोध सबमिट किया गया।',
+  'lumen.share.submittedMany': '{count} अनुरोध सबमिट किए गए।',
+  'lumen.share.streamingPolicy': 'स्ट्रीमिंग अनुरोध नीति',
+  'lumen.share.requestAnyway': 'फिर भी अनुरोध करें',
+  'lumen.share.cancel': 'रद्द करें',
+  'lumen.share.title': 'साझा करें',
+  'lumen.share.recognitionSettings': 'पहचान की सेटिंग',
+  'lumen.share.disabled': 'इस सर्वर पर लिंक और सूचियों की पहचान बंद है।',
+  'lumen.share.input': 'शीर्षक, लिंक या ISBN',
+  'lumen.share.image': 'इमेज',
+  'lumen.share.removeImage': 'इमेज हटाएँ',
+  'lumen.share.bookFormat': 'पुस्तक का फ़ॉर्मैट',
+  'lumen.share.ebook': 'ई-बुक',
+  'lumen.share.audiobook': 'ऑडियोबुक',
+  'lumen.share.findMatches': 'मिलते-जुलते शीर्षक खोजें',
+  'lumen.share.matches': 'मिलते-जुलते शीर्षक',
+  'lumen.share.noMatches': 'कोई मिलता-जुलता शीर्षक नहीं मिला।',
+  'lumen.share.requestSubmitted': 'अनुरोध भेज दिया गया',
+  'lumen.share.matchFor': '{input} से मिलता-जुलता शीर्षक',
+  'lumen.share.chooseMatch': 'मिलता-जुलता शीर्षक चुनें',
+  'lumen.share.openTitle': 'शीर्षक खोलें',
+  'lumen.share.seriesSeasons': 'श्रृंखला के सीज़न',
+  'lumen.share.firstSeason': 'पहला सीज़न',
+  'lumen.share.allSeasons': 'सभी सीज़न',
+  'lumen.share.requestSelected': 'चुने गए शीर्षकों का अनुरोध करें ({count})',
+  'lumen.setup.adminGuideOnly': 'केवल व्यवस्थापक ही सेटअप गाइड खोल सकते हैं।',
+  'lumen.setup.adminMustFinish': 'सेटअप किसी व्यवस्थापक को पूरा करना होगा।',
+  'lumen.setup.allRequestServices': 'सभी अनुरोध सेवाएँ',
+  'lumen.setup.checking': 'जाँच हो रही है…',
+  'lumen.setup.checkingLibraries':
+    'सहेजी गई मीडिया लाइब्रेरी की जाँच हो रही है…',
+  'lumen.setup.checkingServices': 'सहेजी गई सेवाओं की जाँच हो रही है…',
+  'lumen.setup.completionUnconfirmed':
+    'सर्वर ने पुष्टि नहीं की कि सेटअप पूरा हो गया है।',
+  'lumen.setup.configureCategories': 'मीडिया श्रेणियाँ कॉन्फ़िगर करें',
+  'lumen.setup.configureDownloadClients': 'डाउनलोड क्लाइंट कॉन्फ़िगर करें',
+  'lumen.setup.configureProwlarr': 'Prowlarr कॉन्फ़िगर करें',
+  'lumen.setup.configureRequestServices': 'अनुरोध सेवाएँ कॉन्फ़िगर करें',
+  'lumen.setup.configured': 'कॉन्फ़िगर किया गया',
+  'lumen.setup.connectSignIn': 'कनेक्ट करें और साइन इन करें',
+  'lumen.setup.couldNotContinue': 'सेटअप आगे नहीं बढ़ सका।',
+  'lumen.setup.downloadClients': 'डाउनलोड क्लाइंट',
+  'lumen.setup.email': 'ईमेल',
+  'lumen.setup.enabledCount': '{count} चालू',
+  'lumen.setup.enabledLibraries': 'चालू मीडिया लाइब्रेरी',
+  'lumen.setup.finishSetup': 'सेटअप पूरा करें',
+  'lumen.setup.hostname': 'होस्टनाम',
+  'lumen.setup.libraryRequired':
+    'सेटअप पूरा करने से पहले कम से कम एक मीडिया लाइब्रेरी चालू करें।',
+  'lumen.setup.loadingServices': 'सेवाएँ लोड हो रही हैं…',
+  'lumen.setup.mediaServer': 'मीडिया सर्वर',
+  'lumen.setup.musicGroup': 'संगीत',
+  'lumen.setup.nextStep': 'अगला चरण',
+  'lumen.setup.noServices': 'कोई सेवा कॉन्फ़िगर नहीं की गई है।',
+  'lumen.setup.notConfigured': 'कॉन्फ़िगर नहीं किया गया',
+  'lumen.setup.optionalServices':
+    'अनुरोध सेवाएँ, डाउनलोड क्लाइंट और Prowlarr वैकल्पिक हैं।',
+  'lumen.setup.otherGroup': 'खेल और वयस्क',
+  'lumen.setup.password': 'पासवर्ड',
+  'lumen.setup.port': 'पोर्ट',
+  'lumen.setup.previousStep': 'पिछला चरण',
+  'lumen.setup.prowlarr': 'Prowlarr',
+  'lumen.setup.readingGroup': 'पुस्तकें, ऑडियोबुक, कॉमिक्स और पत्रिकाएँ',
+  'lumen.setup.recommendedFirst':
+    'आपकी चालू श्रेणियों की सेवाएँ पहले दिखती हैं।',
+  'lumen.setup.returnToAdmin': 'प्रशासन पर लौटें',
+  'lumen.setup.reviewRequestServices': 'अनुरोध सेवाओं की समीक्षा करें',
+  'lumen.setup.reviewSetup': 'सेटअप की समीक्षा करें',
+  'lumen.setup.saveOrDiscardDownloads':
+    'सेटअप जारी रखने से पहले डाउनलोड क्लाइंट में किए गए बदलाव सहेजें या हटाएँ।',
+  'lumen.setup.savedDownloadClients': 'सहेजे गए डाउनलोड क्लाइंट',
+  'lumen.setup.savedLibraries': 'सहेजी गई मीडिया लाइब्रेरी',
+  'lumen.setup.savedProwlarr': 'सहेजी गई Prowlarr सेटिंग्स',
+  'lumen.setup.savedServiceSettings': 'सहेजी गई {service} सेटिंग्स',
+  'lumen.setup.serviceGroup': 'सेवा समूह',
+  'lumen.setup.setUpSeerrNG': 'SeerrNG सेट अप करें',
+  'lumen.setup.setupGuide': 'सेटअप गाइड',
+  'lumen.setup.setupSteps': 'सेटअप के चरण',
+  'lumen.setup.showAllOptions': 'सेटअप के सभी विकल्प दिखाएँ',
+  'lumen.setup.signInPlex': 'Plex से साइन इन करें',
+  'lumen.setup.startGuided': 'गाइड के साथ सेटअप शुरू करें',
+  'lumen.setup.step.categories': 'मीडिया श्रेणियाँ',
+  'lumen.setup.step.downloads': 'डाउनलोड क्लाइंट',
+  'lumen.setup.step.indexer': 'Prowlarr',
+  'lumen.setup.step.libraries': 'मीडिया सर्वर की लाइब्रेरी',
+  'lumen.setup.step.review': 'समीक्षा',
+  'lumen.setup.step.services': 'अनुरोध सेवाएँ',
+  'lumen.setup.unavailable': 'उपलब्ध नहीं',
+  'lumen.setup.urlBase': 'बेस URL',
+  'lumen.setup.useHttps': 'HTTPS का इस्तेमाल करें',
+  'lumen.setup.username': 'उपयोगकर्ता नाम',
+  'lumen.setup.videoGroup': 'फ़िल्में और श्रृंखलाएँ',
+  'lumen.account.themePreset': 'बिल्ट-इन थीम प्रीसेट',
+  'lumen.account.themePresetPlaceholder': 'प्रीसेट चुनें',
+  'lumen.account.themePresetHelp':
+    'प्रीसेट लागू करने पर वह आपके खाते में सहेजा जाता है। पहले से तय कस्टम सेटिंग्स बनी रहती हैं और उन्हें प्राथमिकता मिलती है।',
+  'lumen.account.applyThemePreset': 'थीम प्रीसेट लागू करें',
+  'lumen.account.resetThemeOverrides': 'कस्टम थीम सेटिंग्स रीसेट करें',
+  'lumen.account.themeOverridesReset': 'कस्टम थीम सेटिंग्स हटा दी गईं।',
+  'lumen.account.external.title': 'बाहरी अनुरोध सूचियाँ',
+  'lumen.account.external.description':
+    'IMDb की सार्वजनिक वॉचलिस्ट, Goodreads की ‘पढ़ना है’ शेल्फ़ या Hardcover की ‘पढ़ना है’ शेल्फ़ जोड़ें। हर दिन नई प्रविष्टियों की जाँच होती है और उनके लिए आपकी मौजूदा अनुमतियों और मंज़ूरी की सेटिंग के अनुसार अनुरोध भेजे जाते हैं। सर्वर से सिंक की सुविधा उपलब्ध न होने पर IMDb से एक्सपोर्ट की गई CSV फ़ाइलें इंपोर्ट कर सकते हैं।',
+  'lumen.account.external.url': 'सार्वजनिक सूची का URL',
+  'lumen.account.external.add': 'सूची जोड़ें',
+  'lumen.account.external.token': 'Hardcover API टोकन',
+  'lumen.account.external.connect': 'Hardcover जोड़ें',
+  'lumen.account.external.empty': 'कोई बाहरी सूची नहीं जुड़ी है।',
+  'lumen.account.external.error':
+    'बाहरी सूची अपडेट नहीं हो सकी। फिर से कोशिश करें।',
+  'lumen.account.external.added': 'बाहरी सूची जोड़ दी गई।',
+  'lumen.account.external.connected':
+    'Hardcover जुड़ गया। आपकी शेल्फ़ पर मिली पुस्तकें: {count}।',
+  'lumen.account.external.removed': 'बाहरी सूची हटा दी गई।',
+  'lumen.account.external.summary':
+    'सिंक पूरा हुआ: {requested} के लिए अनुरोध भेजे गए, {already} के लिए पहले ही अनुरोध भेजे जा चुके हैं, {unmatched} नहीं मिले, {failed} विफल रहे।',
+  'lumen.account.external.tooLarge':
+    'IMDb की एक्सपोर्ट फ़ाइल 5 MB या उससे छोटी होनी चाहिए।',
+  'lumen.account.external.import': 'IMDb CSV इंपोर्ट करें',
+  'lumen.account.external.sync': 'अभी सिंक करें',
+  'lumen.account.external.remove': 'हटाएँ',
+  'lumen.account.external.never': 'अभी तक सिंक नहीं हुआ',
+  'lumen.account.external.imdb': 'IMDb वॉचलिस्ट',
+  'lumen.account.external.csv': 'IMDb वॉचलिस्ट (CSV इंपोर्ट)',
+  'lumen.account.external.goodreads': 'Goodreads की ‘पढ़ना है’ शेल्फ़',
+  'lumen.account.external.hardcover': 'Hardcover की ‘पढ़ना है’ शेल्फ़',
+  'lumen.account.bookSections.title': 'होम पर पुस्तकों और ऑडियोबुक के सेक्शन',
+  'lumen.account.bookSections.description':
+    '‘खोजें और जानें’ में पुस्तकों और ऑडियोबुक की पंक्तियाँ चुनें, उन्हें छिपाएँ और उनका क्रम तय करें।',
+  'lumen.account.bookSections.add': 'सेक्शन जोड़ें',
+  'lumen.account.bookSections.choose': 'सेक्शन चुनें',
+  'lumen.account.bookSections.enabled': 'होम पर दिखाएँ',
+  'lumen.account.bookSections.up': 'ऊपर ले जाएँ',
+  'lumen.account.bookSections.down': 'नीचे ले जाएँ',
+  'lumen.account.bookSections.empty':
+    'कोई सेक्शन नहीं चुना गया है। ‘खोजें और जानें’ में पुस्तकें दिखाने के लिए कोई सेक्शन जोड़ें।',
+  'lumen.account.bookSections.save': 'सेक्शन सेव करें',
+  'lumen.account.bookSections.saved': 'पुस्तकों के होम सेक्शन सेव हो गए।',
+  'lumen.account.bookSections.loadFailure':
+    'पुस्तकों के होम सेक्शन लोड नहीं हो सके।',
+  'lumen.account.bookSections.saveFailure':
+    'पुस्तकों के होम सेक्शन सेव नहीं हो सके।',
+  'lumen.account.bookSections.mismatch':
+    'सेव किए गए सेक्शन मेल नहीं खाते। मौजूदा सेटिंग की जाँच करें।',
+  'lumen.account.bookSections.option.popular:ebook': 'लोकप्रिय पुस्तकें',
+  'lumen.account.bookSections.option.new:ebook': 'नई पुस्तकें',
+  'lumen.account.bookSections.option.popular:audiobook': 'लोकप्रिय ऑडियोबुक',
+  'lumen.account.bookSections.option.new:audiobook': 'नई ऑडियोबुक',
+  'lumen.account.bookSections.option.subject:fantasy:ebook':
+    'फ़ैंटेसी की पुस्तकें',
+  'lumen.account.bookSections.option.subject:mystery:ebook':
+    'रहस्य की पुस्तकें',
+  'lumen.account.bookSections.option.subject:romance:ebook':
+    'रोमांस की पुस्तकें',
+  'lumen.account.bookSections.option.subject:science_fiction:ebook':
+    'विज्ञान कथा की पुस्तकें',
+  'lumen.account.bookSections.option.subject:history:ebook':
+    'इतिहास की पुस्तकें',
+  'lumen.account.bookSections.option.subject:biography:ebook':
+    'जीवनी की पुस्तकें',
+  'lumen.account.bookSections.option.subject:fantasy:audiobook':
+    'फ़ैंटेसी ऑडियोबुक',
+  'lumen.account.bookSections.option.subject:mystery:audiobook':
+    'रहस्य कथा की ऑडियोबुक',
+  'lumen.account.bookSections.option.subject:romance:audiobook':
+    'प्रेम कथा की ऑडियोबुक',
+  'lumen.account.bookSections.option.subject:science_fiction:audiobook':
+    'विज्ञान कथा की ऑडियोबुक',
+  'lumen.account.bookSections.option.subject:history:audiobook':
+    'इतिहास की ऑडियोबुक',
+  'lumen.account.bookSections.option.subject:biography:audiobook':
+    'जीवनी की ऑडियोबुक',
+  'lumen.discover.audiobookRequested': '{title} के लिए अनुरोध भेज दिया गया।',
+  'lumen.discover.audiobookRequestFailed':
+    'ऑडियोबुक का अनुरोध पूरा नहीं हो सका।',
+  'lumen.discover.audiobookLoadFailed':
+    'ऑडियोबुक का यह सेक्शन लोड नहीं हो सका।',
+  'lumen.discover.requesting': 'अनुरोध भेज रहे हैं…',
+  'lumen.discover.requested': 'अनुरोध भेजा गया',
+  'lumen.discover.request': 'अनुरोध करें',
+  'lumen.discover.bookSectionsFailed':
+    'आपकी निजी पुस्तक अलमारियाँ लोड नहीं हो सकीं।',
+  'lumen.tunerr.saveFailed': 'Tunerr की सेटिंग सेव नहीं हो सकी।',
+  'lumen.software.saveFailed':
+    'सॉफ्टवेयर हासिल करने की सेटिंग सेव नहीं हो सकी।',
+  'lumen.automaticBlocklist.what': 'अपने आप बनने वाली ब्लॉकलिस्ट की सेटिंग',
+  'lumen.automaticBlocklist.keywordIds':
+    'ब्लॉकलिस्ट में शामिल TMDB कीवर्ड आईडी',
+  'lumen.automaticBlocklist.find': 'कीवर्ड खोजें',
+  'lumen.automaticBlocklist.limit':
+    'हर ब्लॉकलिस्ट टैग या शैली के लिए पेजों की सीमा',
+  'lumen.automaticBlocklist.limitHelp':
+    '0 से 250 तक की कोई पूर्ण संख्या डालें।',
+  'lumen.automaticBlocklist.genreWhat': 'शैलियाँ',
+  'lumen.music.requestQuotaReached': 'संगीत के अनुरोधों की सीमा पूरी हो गई है।',
+  'lumen.music.requestsRemaining':
+    'संगीत के {limit} में से {remaining} अनुरोध बाकी हैं।',
+  'lumen.issues.field.releaseDate': 'रिलीज़ की तारीख',
+  'lumen.issues.field.runtime': 'अवधि',
+  'lumen.issues.field.createdBy': 'बनाने वाले',
+  'lumen.issues.field.createdDate': 'बनाने की तारीख',
+  'lumen.issues.field.description': 'विवरण',
+  'lumen.issues.field.type': 'प्रकार',
+  'lumen.issues.field.affectedSeasons': 'प्रभावित सीज़न',
+  'lumen.issues.field.status': 'स्थिति',
+  'lumen.issues.field.details': 'ब्यौरा',
+  'lumen.issues.unavailable': 'उपलब्ध नहीं',
+  'lumen.issues.viewDiscussion': 'चर्चा देखें',
+  'lumen.issues.field.firstPublished': 'पहला प्रकाशन',
+  'lumen.issues.field.latestIssue': 'नवीनतम अंक',
+  'lumen.issues.field.pages': 'पेज',
+  'lumen.issues.field.issues': 'मुद्दे',
+  'lumen.issues.mediaUnavailable': 'मीडिया की जानकारी उपलब्ध नहीं है',
+  'lumen.availabilitySubscription.subscribe': 'उपलब्ध होने पर मुझे सूचित करें',
+  'lumen.availabilitySubscription.unsubscribe': 'उपलब्धता की सूचनाएँ बंद करें',
+  'lumen.availabilitySubscription.subscribed':
+    'यह शीर्षक उपलब्ध होने पर आपको सूचना मिलेगी।',
+  'lumen.availabilitySubscription.unsubscribed': 'उपलब्धता की सूचनाएँ बंद हैं।',
+  'lumen.availabilitySubscription.requestEnded':
+    'इस शीर्षक के लिए अब किसी दूसरे उपयोगकर्ता का कोई सक्रिय अनुरोध नहीं है।',
+  'lumen.availabilitySubscription.updateFailed':
+    'उपलब्धता की सूचनाओं की सेटिंग अपडेट नहीं हो सकी। फिर से कोशिश करें।',
+  'lumen.mediaServerCollections.title': '{server} के संग्रह',
+  'lumen.mediaServerCollections.add': '{name} में जोड़ें',
+  'lumen.mediaServerCollections.remove': '{name} से हटाएँ',
+  'lumen.mediaServerCollections.added': '{name} में जोड़ दिया गया',
+  'lumen.mediaServerCollections.removed': '{name} से हटा दिया गया',
+  'lumen.mediaServerCollections.updateFailed':
+    'संग्रह में हुए बदलाव की पुष्टि नहीं हो सकी। फिर से लोड करके कोशिश करें।',
+  'lumen.mediaServerCollections.link': 'पहले अपना {server} खाता लिंक करें।',
+  'lumen.mediaServerCollections.permission':
+    'आपके {server} खाते को संग्रह प्रबंधित करने की अनुमति नहीं है।',
+  'lumen.mediaServerCollections.missing':
+    'यह श्रृंखला {server} की उस लाइब्रेरी में नहीं है जिसकी पहुँच आपके पास है।',
+  'lumen.mediaServerCollections.limit':
+    '{server} के संग्रहों की सूची इतनी बड़ी है कि उसे सुरक्षित रूप से दिखाया नहीं जा सकता।',
+  'lumen.mediaServerCollections.unavailable':
+    'इस सर्वर पर संग्रह उपलब्ध नहीं हैं।',
+  'lumen.mediaServerCollections.empty': 'पहले {server} में एक संग्रह बनाएँ।',
+  'lumen.mediaServerCollections.loading': 'संग्रह लोड हो रहे हैं…',
+  'lumen.mediaServerCollections.loadFailed':
+    'संग्रह लोड नहीं हो सके या उनकी पुष्टि नहीं हो सकी।',
+  'lumen.mediaServerCollections.retry': 'संग्रह फिर से लोड करें',
+  'lumen.tv.episodeQueue.off': 'एपिसोड की कतार: बंद',
+  'lumen.tv.episodeQueue.one': 'एपिसोड की कतार: 1 एपिसोड',
+  'lumen.tv.episodeQueue.many': 'एपिसोड की कतार: {count} एपिसोड',
+  'lumen.videoPlayback.open': 'प्लेबैक विकल्प',
+  'lumen.videoPlayback.title': 'फ़िल्म चलाएँ',
+  'lumen.videoPlayback.quality4k': 'प्लेबैक की गुणवत्ता: 4K',
+  'lumen.videoPlayback.qualityHd': 'प्लेबैक की गुणवत्ता: HD',
+  'lumen.videoPlayback.catalog': 'चलाने के लिए उपलब्ध फ़िल्म',
+  'lumen.videoPlayback.catalogFailure':
+    'चलाने के लिए चुनी गई सामग्री लोड नहीं हो सकी',
+  'lumen.videoPlayback.devices': 'प्लेबैक डिवाइस',
+  'lumen.videoPlayback.devicesFailure': 'प्लेबैक डिवाइस लोड नहीं हो सके',
+  'lumen.videoPlayback.retry': 'फिर कोशिश करें',
+  'lumen.videoPlayback.unavailable':
+    'इस गुणवत्ता में चलाने के लिए कोई फ़िल्म उपलब्ध नहीं है।',
+  'lumen.videoPlayback.loadingDevices': 'प्लेबैक डिवाइस लोड हो रहे हैं…',
+  'lumen.videoPlayback.device': 'डिवाइस',
+  'lumen.videoPlayback.chooseDevice': 'चुनें…',
+  'lumen.videoPlayback.starting': 'शुरू हो रहा है…',
+  'lumen.videoPlayback.playOnDevice': 'डिवाइस पर चलाएँ',
+  'lumen.videoPlayback.noDevices':
+    'चलाने के लिए कोई सक्रिय और अधिकृत डिवाइस उपलब्ध नहीं है।',
+  'lumen.videoPlayback.deviceFailure':
+    'प्लेबैक शुरू नहीं हो सका। चुने गए डिवाइस की जाँच करें।',
+  'lumen.videoPlayback.playlistFailure': 'प्लेबैक प्लेलिस्ट नहीं बन सकी।',
+  'lumen.videoPlayback.started': '{device} पर प्लेबैक शुरू हो गया।',
+  'lumen.videoPlayback.playlistWarning':
+    'नई प्लेलिस्ट बनाने से मीडिया सर्वर की ‘मौजूदा चयन’ प्लेलिस्ट बदल जाएगी।',
+  'lumen.videoPlayback.creating': 'बना रहे हैं…',
+  'lumen.videoPlayback.createPlaylist': 'प्लेबैक प्लेलिस्ट बनाएँ',
+  'lumen.videoPlayback.openPlaylist': 'मीडिया सर्वर पर खोलें',
+  'lumen.videoPlayback.close': 'बंद करें',
+  'lumen.videoPlayback.invalidDevices':
+    'प्लेबैक डिवाइसों की पुष्टि नहीं हो सकी।',
+  'lumen.videoPlayback.seriesTitle': 'श्रृंखला चलाएँ',
+  'lumen.videoPlayback.catalogSeries': 'चलाए जा सकने वाले एपिसोड',
+  'lumen.videoPlayback.invalidCatalog':
+    'प्लेबैक के लिए चुने गए आइटम की पुष्टि नहीं हो सकी।',
+  'lumen.videoPlayback.episodes': 'एपिसोड',
+  'lumen.videoPlayback.episodesUnavailable':
+    'इस क्वालिटी में चलाने के लिए कोई एपिसोड उपलब्ध नहीं है।',
+  'lumen.videoPlayback.selectEpisode':
+    'कम से कम एक ऐसा एपिसोड चुनें जिसे चलाया जा सके।',
+  'lumen.videoPlayback.selectSeason': '{season} के सभी एपिसोड चुनें',
+  'lumen.issues.openIssues': 'अनसुलझी समस्याएँ',
+  'lumen.tvAvailability.title': 'एपिसोड की उपलब्धता',
+  'lumen.tvAvailability.seasonLabel': 'उपलब्धता देखने के लिए सीज़न',
+  'lumen.tvAvailability.what': 'एपिसोड की उपलब्धता',
+  'lumen.tvAvailability.loadFailure': 'एपिसोड की उपलब्धता लोड नहीं हो सकी',
+  'lumen.tvAvailability.retry': 'फिर कोशिश करें',
+  'lumen.tvAvailability.loading': 'एपिसोड लोड हो रहे हैं…',
+  'lumen.tvAvailability.empty': 'कोई एपिसोड नहीं मिला।',
+  'lumen.tvAvailability.noVisibleFile':
+    'दिखाई देने वाली किसी फ़ाइल की सूचना नहीं मिली',
+  'lumen.tvAvailability.noFile': 'किसी फ़ाइल की सूचना नहीं मिली',
+  'lumen.tvAvailability.sourceHd': '{source} HD',
+  'lumen.tvAvailability.source4k': '{source} 4K',
+  'lumen.tvAvailability.sharedHd': 'साझा HD',
+  'lumen.tvAvailability.shared4k': 'साझा 4K',
+  'lumen.quickRequest.chooseDestination': 'चुनें कि इसे कहाँ भेजना है',
+  'lumen.quickRequest.chooseQuality': 'क्वालिटी चुनें',
+  'lumen.quickRequest.entireSeries': 'पूरी श्रृंखला',
+  'lumen.quickRequest.quotaApproval':
+    'यह अनुरोध आपके कोटे से ज़्यादा है। आप अनुरोध प्रबंधक से इसे मंज़ूर करने के लिए कह सकते हैं।',
+  'lumen.quickRequest.requestAnyway': 'फिर भी अनुरोध करें',
+  'lumen.quickRequest.requestApprovalAnyway': 'फिर भी मंज़ूरी माँगें',
+  'lumen.quickRequest.title': '{title} का अनुरोध करें',
+  'lumen.gameContent.title': 'गेम सामग्री',
+  'lumen.gameContent.contentToRequest': 'किस सामग्री का अनुरोध करें',
+  'lumen.gameContent.baseGame': 'मूल गेम',
+  'lumen.gameContent.selectedAddons': 'चुने गए ऐड-ऑन',
+  'lumen.gameContent.completeEdition': 'पूर्ण संस्करण',
+  'lumen.gameContent.inLibrary': 'लाइब्रेरी में है',
+  'lumen.gameContent.storyContent': 'कहानी से जुड़ी सामग्री',
+  'lumen.gameContent.nonStoryContent': 'कहानी से अलग सामग्री',
+  'lumen.gameContent.contentTypeUnknown': 'सामग्री का प्रकार पता नहीं है',
+  'lumen.gameContent.itemsMissing': '{count} आइटम आपकी लाइब्रेरी में नहीं हैं',
+  'lumen.gameContent.itemMissing': '1 आइटम आपकी लाइब्रेरी में नहीं है।',
+  'lumen.gameContent.loading': 'संस्करणों की जाँच हो रही है…',
+  'lumen.gameContent.editionContentsUnknown':
+    'इस संस्करण में क्या शामिल है, यह पता नहीं है।',
+  'lumen.gameContent.baseOwned': 'मूल गेम आपकी लाइब्रेरी में पहले से है।',
+  'lumen.gameContent.baseNotOwned': 'मूल गेम अभी आपकी लाइब्रेरी में नहीं है।',
+  'lumen.gameContent.requestSummary': 'इस अनुरोध में क्या शामिल है',
+  'lumen.gameContent.summaryBase': 'मूल गेम का अनुरोध करें।',
+  'lumen.gameContent.summaryAddons':
+    'ज़रूरत पड़ने पर मूल गेम का अनुरोध करें, और साथ में इनके लिए भी: {titles}।',
+  'lumen.gameContent.summaryChooseAddons':
+    'कम से कम एक ऐड-ऑन चुनें या मूल गेम का विकल्प चुनें।',
+  'lumen.gameContent.summaryEdition':
+    '{title} और उसकी उस सामग्री का अनुरोध करें जो आपकी लाइब्रेरी में नहीं है।',
+  'lumen.cards.preferenceDescription':
+    'फ़िल्मों, श्रृंखलाओं, संगीत और पुस्तकों के पोस्टर के नीचे उनके शीर्षक दिखाएँ। खाता सेटिंग में हर प्रकार के लिए अलग विकल्प है।',
+  'lumen.requestEdit.title': '{title} का अनुरोध बदलें',
+  'lumen.requestEdit.askedBy': '{name} ने अनुरोध किया',
+  'lumen.requestEdit.seasons': 'सीज़न',
+  'lumen.requestEdit.requestedEpisodes': '{count} एपिसोड का अनुरोध',
+  'lumen.requestEdit.episodeCount': '{count} एपिसोड',
+  'lumen.requestEdit.approve': 'मंज़ूर करें',
+  'lumen.requestEdit.save': 'सहेजें',
+  'lumen.requestEdit.saveAndRetry': 'सहेजें और फिर कोशिश करें',
+  'lumen.requestEdit.approved': 'अनुरोध मंज़ूर हुआ',
+  'lumen.requestEdit.changedAndSent': 'अनुरोध बदलकर फिर भेज दिया गया',
+  'lumen.requestEdit.changed': 'अनुरोध बदल दिया गया',
+  'lumen.requestEdit.couldNotChange': 'अनुरोध नहीं बदला जा सका',
+  'lumen.liveTv.airings': 'लाइव टीवी प्रसारण',
+  'lumen.liveTv.checkingGuide': 'टीवी गाइड की जाँच हो रही है…',
+  'lumen.liveTv.unavailable': 'लाइव टीवी उपलब्ध नहीं है।',
+  'lumen.liveTv.guideNotReady': 'लाइव टीवी गाइड अभी तैयार नहीं है।',
+  'lumen.liveTv.checkAgain': 'फिर जाँचें',
+  'lumen.liveTv.noAirings': 'इस शीर्षक का कोई आगामी प्रसारण नहीं मिला।',
+  'lumen.liveTv.viewOnly':
+    'आप इस खाते से प्रसारणों की सूची देख सकते हैं, लेकिन रिकॉर्डिंग का अनुरोध नहीं कर सकते।',
+  'lumen.liveTv.seriesSubmitted': 'श्रृंखला का अनुरोध भेज दिया गया',
+  'lumen.liveTv.recordSeries': 'श्रृंखला रिकॉर्ड करें',
+  'lumen.liveTv.seasonEpisode': 'सीज़न {season}, एपिसोड {episode}',
+  'lumen.liveTv.requestSubmitted': 'अनुरोध भेज दिया गया',
+  'lumen.liveTv.recordAiring': 'प्रसारण रिकॉर्ड करें',
+  'lumen.liveTv.viewRecordings': 'रिकॉर्डिंग देखें',
+  'lumen.liveTv.findAirings': 'लाइव टीवी प्रसारण खोजें',
+  'lumen.liveTv.recordingPending':
+    'रिकॉर्डिंग का अनुरोध मंज़ूरी के लिए भेज दिया गया है।',
+  'lumen.liveTv.recordingScheduled': 'रिकॉर्डिंग का समय तय हो गया है।',
+  'lumen.liveTv.recordingFailed': 'रिकॉर्डिंग का अनुरोध नहीं भेजा जा सका।',
+  'lumen.continuation.title': 'मांगा और उपन्यास में आगे की कहानी',
+  'lumen.continuation.hideSources': 'स्रोत छिपाएँ',
+  'lumen.continuation.findSources': 'स्रोत खोजें',
+  'lumen.continuation.season': 'सीज़न',
+  'lumen.continuation.seasonLabel': 'आगे की कहानी के लिए सीज़न',
+  'lumen.continuation.thisEntry': 'यह ऐनिमे प्रविष्टि',
+  'lumen.continuation.seasonNumber': 'सीज़न {number}',
+  'lumen.continuation.sourceMaterial': 'मूल रचना',
+  'lumen.continuation.searching': 'मूल रचना खोजी जा रही है…',
+  'lumen.continuation.noSource': 'इस सीज़न की कोई मूल रचना नहीं मिली।',
+  'lumen.continuation.ordered':
+    'सीज़न का मिलान रिलीज़ के क्रम के आधार पर किया जाता है।',
+  'lumen.continuation.novel': 'उपन्यास',
+  'lumen.continuation.manga': 'मांगा',
+  'lumen.continuation.confidence': 'भरोसे का स्तर: {confidence}',
+  'lumen.continuation.confidence.high': 'ज़्यादा',
+  'lumen.continuation.confidence.moderate': 'मध्यम',
+  'lumen.continuation.confidence.low': 'कम',
+  'lumen.continuation.seasonEndsAt': 'सीज़न {position} पर खत्म होता है।',
+  'lumen.continuation.seasonEndUnknown':
+    'सीज़न कहाँ खत्म होता है, इसकी जानकारी नहीं है।',
+  'lumen.continuation.estimated': 'आगे पढ़ने की अनुमानित जगह',
+  'lumen.continuation.continueAt': 'यहाँ से आगे पढ़ें',
+  'lumen.continuation.estimateHint':
+    'यह अनुमान सीज़न के अंत के आधार पर लगाया गया है। कैटलॉग में दर्ज नहीं है कि आगे की कहानी कहाँ से शुरू होती है।',
+  'lumen.continuation.volumeUnconfirmed':
+    'यह पुष्टि नहीं हुई है कि कहानी किस खंड में आगे बढ़ती है।',
+  'lumen.continuation.translationPending': 'अनुवाद बाकी है',
+  'lumen.continuation.available': 'उपलब्ध',
+  'lumen.continuation.inLanguage': '{language} में',
+  'lumen.continuation.evidence': 'मिलान के प्रमाण',
+  'lumen.continuation.searchFor': '{title} खोजें',
+  'lumen.continuation.volume': 'खंड {number}',
+  'lumen.continuation.chapter': 'अध्याय {number}',
+  'lumen.continuation.target.start': 'शुरू से पढ़ें',
+  'lumen.continuation.target.continuation': 'अगला खंड खोलें',
+  'lumen.continuation.target.series': 'मूल श्रृंखला खोलें',
+  'lumen.managedPermissions.adminWarning':
+    'प्रशासकों के पास सभी अनुमतियाँ होती हैं।',
+  'lumen.managedPermissions.ageGate': 'आयु प्रतिबंध',
+  'lumen.managedPermissions.ageGate.default':
+    'सर्वर की डिफ़ॉल्ट सेटिंग इस्तेमाल करें',
+  'lumen.managedPermissions.ageGate.restricted': 'प्रतिबंधित',
+  'lumen.managedPermissions.ageGate.unrestricted': 'बिना प्रतिबंध के',
+  'lumen.managedPermissions.confirmBody': 'नई अनुमतियाँ तुरंत लागू होंगी।',
+  'lumen.managedPermissions.confirmTitle': '{name} की अनुमतियाँ सहेजें?',
+  'lumen.managedPermissions.delegationWarning':
+    'इस खाते की कुछ अनुमतियाँ आपको सौंपे गए अधिकारों के दायरे से बाहर हैं।',
+  'lumen.managedPermissions.destinationsLabel': 'अनुरोधों के गंतव्य',
+  'lumen.managedPermissions.goBack': 'वापस जाएँ',
+  'lumen.managedPermissions.groupLabel': 'सीधे दी गई अनुमतियाँ',
+  'lumen.managedPermissions.loadFailure': 'अनुमतियाँ लोड नहीं हो सकीं',
+  'lumen.managedPermissions.loading': 'अनुमतियाँ लोड हो रही हैं…',
+  'lumen.managedPermissions.radarrLoadFailure':
+    'Radarr के गंतव्य लोड नहीं हो सके',
+  'lumen.managedPermissions.retry': 'फिर कोशिश करें',
+  'lumen.managedPermissions.save': 'अनुमतियाँ सहेजें',
+  'lumen.managedPermissions.saveFailure': 'अनुमतियाँ सहेजी नहीं जा सकीं।',
+  'lumen.managedPermissions.saved': 'अनुमतियाँ सहेज दी गईं।',
+  'lumen.managedPermissions.sonarrLoadFailure':
+    'Sonarr के गंतव्य लोड नहीं हो सके',
+  'lumen.managedPermissions.title': 'सीधे दी गई अनुमतियाँ',
+  'lumen.permissions.group.4k': '4K',
+  'lumen.permissions.group.administration': 'प्रशासन',
+  'lumen.permissions.group.auto-approve': 'अपने आप मंज़ूरी',
+  'lumen.permissions.group.auto-request-from-watchlists':
+    'वॉचलिस्ट से अपने आप अनुरोध',
+  'lumen.permissions.group.issues-and-visibility': 'मुद्दे और दृश्यता',
+  'lumen.permissions.group.other': 'अन्य',
+  'lumen.permissions.group.requests': 'अनुरोध',
+  'lumen.accessibility.chooseEdition': 'संस्करण चुनें',
+  'lumen.accessibility.chooseSeasons': 'सीज़न चुनें',
+  'lumen.accessibility.browseGenre': '{name} देखें',
+  'lumen.accessibility.browseMoviesFromCompany': '{name} की फ़िल्में देखें',
+  'lumen.accessibility.browseSeriesFromCompany': '{name} की श्रृंखलाएँ देखें',
+  'lumen.accessibility.loading': 'लोड हो रहा है',
+  'lumen.accessibility.read': 'पढ़ें',
+  'lumen.accessibility.readInKavita': '{title} को Kavita में पढ़ें',
+  'lumen.accessibility.requestAnotherNarrator':
+    'किसी दूसरे वाचक का अनुरोध करें',
+  'lumen.accessibility.scrollBack': 'पीछे स्क्रॉल करें',
+  'lumen.accessibility.scrollForward': 'आगे स्क्रॉल करें',
+  'lumen.collectionDetail.added': 'कलेक्शन ब्लॉकलिस्ट में जोड़ दिया गया।',
+  'lumen.collectionDetail.blockedCount':
+    '{total} में से {blocked} ब्लॉकलिस्ट में हैं',
+  'lumen.collectionDetail.blocklist': 'कलेक्शन ब्लॉक करें',
+  'lumen.collectionDetail.blocklistExplanation':
+    'इस कलेक्शन की सभी फ़िल्मों के लिए नए अनुरोध ब्लॉक हो जाएँगे।',
+  'lumen.collectionDetail.changeUnconfirmed':
+    'बदलाव की पुष्टि नहीं हो सकी। फिर से कोशिश करने से पहले कलेक्शन की जाँच करें।',
+  'lumen.collectionDetail.checkFailure': 'मीडिया सर्वर की जाँच नहीं हो सकी।',
+  'lumen.collectionDetail.checkingLibraries':
+    'मीडिया सर्वर की लाइब्रेरी जाँची जा रही हैं…',
+  'lumen.collectionDetail.confirmBlocklist':
+    'इस कलेक्शन को ब्लॉकलिस्ट में जोड़ें?',
+  'lumen.collectionDetail.confirmUnblock': 'इस कलेक्शन को अनब्लॉक करें?',
+  'lumen.collectionDetail.item': 'यह कलेक्शन',
+  'lumen.collectionDetail.loadFailure': 'यह कलेक्शन लोड नहीं हो सका',
+  'lumen.collectionDetail.loading': 'कलेक्शन लोड हो रहा है…',
+  'lumen.collectionDetail.mediaServerCollection': 'मीडिया सर्वर का कलेक्शन',
+  'lumen.collectionDetail.mediaServerLibraries': 'मीडिया सर्वर की लाइब्रेरी',
+  'lumen.collectionDetail.movieCount': '{count} फ़िल्में',
+  'lumen.collectionDetail.movies': 'फ़िल्में',
+  'lumen.collectionDetail.noMovies': 'सूची में कोई फ़िल्म नहीं है।',
+  'lumen.collectionDetail.notFound': 'कलेक्शन नहीं मिला।',
+  'lumen.collectionDetail.oneMovie': '{count} फ़िल्म',
+  'lumen.collectionDetail.removed': 'कलेक्शन ब्लॉकलिस्ट से हटा दिया गया।',
+  'lumen.collectionDetail.retry': 'फिर कोशिश करें',
+  'lumen.collectionDetail.serverUnsupported':
+    'इस मीडिया सर्वर पर कलेक्शन में बदलाव नहीं किए जा सकते।',
+  'lumen.collectionDetail.unblock': 'कलेक्शन अनब्लॉक करें',
+  'lumen.collectionDetail.unblockExplanation':
+    'इससे इस कलेक्शन की सभी फ़िल्में ब्लॉकलिस्ट से हट जाएँगी, वे भी जिन्हें अलग से ब्लॉक किया गया था।',
+  'lumen.collectionDetail.verifyFailure':
+    'मीडिया सर्वर पर इस कलेक्शन की पुष्टि नहीं हो सकी।',
+  'lumen.collectionDetail.watchTrailer': 'ट्रेलर देखें',
+  'lumen.requestFiles.audiobook': 'ऑडियोबुक',
+  'lumen.requestFiles.availableRequests': 'उपलब्ध अनुरोध',
+  'lumen.requestFiles.checking':
+    'डाउनलोड के लिए उपलब्ध फ़ाइलें खोजी जा रही हैं…',
+  'lumen.requestFiles.checkingRequests': 'आपके अनुरोधों की जाँच हो रही है…',
+  'lumen.requestFiles.close': 'बंद करें',
+  'lumen.requestFiles.dialogLabel': 'अनुरोध की फ़ाइलें डाउनलोड करें',
+  'lumen.requestFiles.downloadAudiobook': 'ऑडियोबुक डाउनलोड करें',
+  'lumen.requestFiles.downloadEbook': 'ई-बुक डाउनलोड करें',
+  'lumen.requestFiles.ebook': 'ई-बुक',
+  'lumen.requestFiles.item': 'अनुरोध की फ़ाइलें',
+  'lumen.requestFiles.loadFailure': 'अनुरोध की फ़ाइलें लोड नहीं हो सकीं',
+  'lumen.requestFiles.none': 'डाउनलोड के लिए कोई फ़ाइल नहीं मिली।',
+  'lumen.requestFiles.request': 'अनुरोध',
+  'lumen.requestFiles.requestNumber': 'अनुरोध #{id}',
+  'lumen.requestFiles.requestsLoadFailure': 'उपलब्ध अनुरोध लोड नहीं हो सके',
+  'lumen.requestFiles.retry': 'फिर जाँचें',
+  'lumen.requestFiles.sourcesFailed': 'कुछ स्रोतों की जाँच नहीं हो सकी।',
+  'lumen.requestFiles.title': 'फ़ाइलें डाउनलोड करें',
+  'lumen.detail.serverLoadFailed': 'अनुरोध सर्वर लोड नहीं हो सके।',
+  'lumen.detail.serverSettingsFailed':
+    '{service} के अनुरोध विकल्प लोड नहीं हो सके। सेवा की जाँच करें और फिर कोशिश करें।',
+  'lumen.requests.row.comicProgress': '{total} में से {owned} लाइब्रेरी में',
+  'lumen.requests.row.partlyInLibrary': 'कुछ हिस्सा लाइब्रेरी में',
+  'lumen.requests.row.complete': 'पूरा',
+  'lumen.requests.row.inLibrary': 'लाइब्रेरी में',
+  'lumen.requests.row.fourKOn': '{server} पर 4K में',
+  'lumen.requests.row.onServer': '{server} पर',
+  'lumen.requests.row.waitingApproval': 'मंज़ूरी का इंतज़ार',
+  'lumen.requests.row.requested': 'अनुरोध भेजा गया',
+  'lumen.requests.row.approved': 'मंज़ूर',
+  'lumen.requests.row.searching': 'खोज जारी है',
+  'lumen.requests.row.queued': 'कतार में',
+  'lumen.requests.row.downloading': 'डाउनलोड हो रहा है',
+  'lumen.requests.row.downloadingPercent': 'डाउनलोड हो रहा है: {percent}%',
+  'lumen.requests.row.importing': 'इंपोर्ट हो रहा है',
+  'lumen.requests.row.differentEdition': 'लाइब्रेरी में दूसरा संस्करण है',
+  'lumen.requests.row.checkingLibrary': 'लाइब्रेरी की जाँच हो रही है',
+  'lumen.requests.row.failed': 'हासिल नहीं हो सका',
+  'lumen.requests.row.declined': 'नामंज़ूर',
+  'lumen.requests.row.cancelled': 'रद्द',
+  'lumen.requests.row.unavailable': 'उपलब्ध नहीं',
+  'lumen.requests.row.statusUnavailable': 'स्थिति उपलब्ध नहीं है',
+  'lumen.requests.row.partlyOnServer': 'कुछ हिस्सा {server} पर',
+  'lumen.people.externalLinks': 'बाहरी लिंक',
+  'lumen.people.showMoreBiography': 'जीवनी और दिखाएँ',
+  'lumen.people.showLessBiography': 'जीवनी कम दिखाएँ',
+  'lumen.collectionMetadata.cast': 'कलाकार',
+  'lumen.collectionMetadata.crew': 'निर्माण दल',
+  'lumen.collectionMetadata.subjectTags': 'विषय टैग',
+  'lumen.collectionMetadata.loading': 'संग्रह की जानकारी लोड हो रही है…',
+  'lumen.collectionMetadata.loadFailure': 'संग्रह की जानकारी लोड नहीं हो सकी।',
+  'lumen.collectionMetadata.partialFailure':
+    'फ़िल्मों की कुछ जानकारी लोड नहीं हो सकी।',
+  'lumen.collectionMetadata.retry': 'फिर कोशिश करें',
+  'lumen.collectionMetadata.noCredits':
+    'कलाकारों और निर्माण दल की जानकारी उपलब्ध नहीं है।',
+  'lumen.collectionMetadata.noTags': 'कोई विषय टैग उपलब्ध नहीं है।',
+  'lumen.music.ratings': 'रेटिंग',
+  'lumen.music.ratingsFailed': 'रेटिंग लोड नहीं हो सकीं।',
+  'lumen.music.ratingUnavailable': '{source}: फ़िलहाल उपलब्ध नहीं',
+  'lumen.music.ratingScore': '{source}: {votes} वोटों से {score}/{scale}',
+  'lumen.music.noRating': '{source}: कोई रेटिंग उपलब्ध नहीं',
+  'lumen.music.editionCompare': 'संस्करणों की तुलना करें',
+  'lumen.music.editionRequested': '{title} का अनुरोध भेज दिया गया।',
+  'lumen.music.editionRequestFailed': 'इस संस्करण का अनुरोध नहीं भेजा जा सका।',
+  'lumen.music.editionTrackCount': '{count} ट्रैक',
+  'lumen.music.extraTracks': 'अतिरिक्त ट्रैक: {tracks}',
+  'lumen.music.missingTracks': 'गायब ट्रैक: {tracks}',
+  'lumen.music.requestEdition': 'इस संस्करण का अनुरोध करें',
+  'lumen.music.editionMasteringNote':
+    'अलग-अलग रिलीज़ की ऑडियो मास्टरिंग अलग हो सकती है। सिर्फ़ ट्रैक सूची से आवाज़ की गुणवत्ता का पता नहीं चलता।',
+  'lumen.music.edition.standard': 'स्टैंडर्ड',
+  'lumen.music.edition.deluxe': 'डीलक्स',
+  'lumen.music.edition.remaster': 'रीमास्टर',
+  'lumen.music.edition.expanded': 'विस्तारित',
+  'lumen.music.edition.anniversary': 'वर्षगाँठ',
+  'lumen.music.edition.other': 'अन्य',
+  'lumen.music.health.button': 'लाइब्रेरी की सेहत',
+  'lumen.music.health.title': 'लाइब्रेरी की सेहत',
+  'lumen.music.health.loading': 'संगीत लाइब्रेरी की जाँच हो रही है…',
+  'lumen.music.health.loadFailed':
+    'इस एल्बम के लिए लाइब्रेरी की सेहत की जानकारी लोड नहीं हो सकी।',
+  'lumen.music.health.retry': 'फिर कोशिश करें',
+  'lumen.music.health.none': 'इस एल्बम में कोई अनसुलझी समस्या नहीं मिली।',
+  'lumen.music.health.severity': 'गंभीरता',
+  'lumen.music.health.status': 'स्थिति',
+  'lumen.music.health.fixable': 'अपने आप ठीक किया जा सकता है',
+  'lumen.music.health.starting': 'शुरू हो रहा है…',
+  'lumen.music.health.fixAll': 'Soulseek से {count} समस्याएँ ठीक करें',
+  'lumen.music.health.started':
+    '{count} समस्याओं को ठीक करने का काम शुरू हो गया है।',
+  'lumen.music.health.failed': 'लाइब्रेरी को ठीक करने का काम शुरू नहीं हो सका।',
+  'lumen.music.health.SuspectedTranscode': 'ट्रांसकोडिंग का संदेह',
+  'lumen.music.health.NonCanonicalVariant': 'मानक से अलग वेरिएंट',
+  'lumen.music.health.TrackNotInTaggedRelease':
+    'ट्रैक टैग में दर्ज रिलीज़ का हिस्सा नहीं है',
+  'lumen.music.health.MissingTrackInRelease': 'ट्रैक गायब है',
+  'lumen.music.health.CorruptedFile': 'फ़ाइल खराब है',
+  'lumen.music.health.MissingMetadata': 'मेटाडेटा गायब है',
+  'lumen.music.health.MultipleVariants': 'एक से ज़्यादा वेरिएंट',
+  'lumen.music.health.WrongDuration': 'गलत अवधि',
+  'lumen.music.health.fixOne': 'Soulseek की 1 समस्या ठीक करें',
+  'lumen.videoRating.critics': 'Rotten Tomatoes के समीक्षक',
+  'lumen.videoRating.audience': 'Rotten Tomatoes के दर्शक',
+  'lumen.videoRating.imdb': 'IMDb',
+  'lumen.videoRating.metacritic': 'Metacritic',
+  'lumen.videoRating.trakt': 'Trakt',
+  'lumen.videoRating.tmdb': 'TMDB',
+  'lumen.videoRating.criticsShort': 'स',
+  'lumen.videoRating.audienceShort': 'द',
+  'lumen.videoRating.heading': 'रेटिंग',
+  'lumen.videoRating.showForTitle': '{title} की रेटिंग दिखाएँ',
+  'lumen.videoRating.close': 'रेटिंग बंद करें',
+  'lumen.videoRating.loading': 'रेटिंग लोड हो रही हैं…',
+  'lumen.videoRating.unavailable': 'कोई रेटिंग उपलब्ध नहीं है',
+  'lumen.videoRating.loadFailed': 'रेटिंग लोड नहीं हो सकीं।',
+  'lumen.manageVideo.downloadClient': 'क्लाइंट: {name}',
+  'lumen.manageVideo.liveSeeds': 'सीड: {count}',
+  'lumen.admin.dest.aurral': 'Aurral की सेवाएँ',
+  'lumen.collectors.unavailableSocial':
+    'संग्रहकर्ताओं की पसंद देखने के लिए सोशल फ़ेडरेशन चालू होना ज़रूरी है।',
+  'lumen.music.all': 'सभी',
+  'lumen.music.artists': 'कलाकार',
+  'lumen.music.browseCatalog': 'कैटलॉग देखें',
+  'lumen.music.genres': 'संगीत शैलियाँ',
+  'lumen.music.genresArtists': '{genre} शैली के कलाकार',
+  'lumen.music.newReleases': 'नई रिलीज़',
+  'lumen.music.noGenreMatches': 'इस शैली का कोई कलाकार नहीं मिला।',
+  'lumen.music.noRequests': 'संगीत के लिए अभी कोई अनुरोध नहीं है।',
+  'lumen.music.noResults': 'कोई दूसरा कलाकार, एल्बम या गाना खोजें।',
+  'lumen.music.noResultsTitle': 'कुछ नहीं मिला',
+  'lumen.music.requestSong': 'गाने का अनुरोध करें',
+  'lumen.music.requestTrack': 'ट्रैक का अनुरोध करें',
+  'lumen.music.requestingTrack': 'अनुरोध भेजा जा रहा है…',
+  'lumen.music.requestedSongToast': '{title} के लिए अनुरोध भेज दिया गया',
+  'lumen.music.requestSongFailed': 'इस गाने के लिए अनुरोध नहीं भेजा जा सका।',
+  'lumen.music.requestStatus.searching': 'खोज जारी है',
+  'lumen.music.requestStatus.declined': 'अस्वीकृत',
+  'lumen.music.requestStatus.failed': 'विफल',
+  'lumen.music.requestStatus.cancelled': 'रद्द',
+  'lumen.music.searchPlaceholderAurral': 'गाने, एल्बम और कलाकार खोजें…',
+  'lumen.music.seeAllSongs': 'सभी गाने देखें',
+  'lumen.music.shortcuts': 'संगीत के शॉर्टकट',
+  'lumen.music.singlesEps': 'सिंगल और EP',
+  'lumen.music.songs': 'गाने',
+  'lumen.music.subtitleAurral':
+    'किसी एल्बम का अनुरोध करें, Aurral उसे आपकी संगीत लाइब्रेरी में जोड़ देगा।',
+  'lumen.music.topResult': 'सबसे प्रासंगिक नतीजा',
+  'lumen.music.topSongs': 'शीर्ष गाने',
+  'lumen.music.trendingArtists': 'चर्चित कलाकार',
+  'lumen.music.trendingSongs': 'चर्चित गाने',
+  'lumen.music.type.album': 'एल्बम',
+  'lumen.music.type.artist': 'कलाकार',
+  'lumen.music.type.song': 'गाना',
+  'lumen.music.viewAll': 'सभी देखें',
+  'lumen.music.yourRequests': 'आपके संगीत अनुरोध',
+  'lumen.requests.openInAurral': 'Aurral में खोलें',
+  'lumen.requests.openTrackRequests': 'ट्रैक अनुरोध खोलें',
+  'lumen.shell.searchMusic': 'एल्बम और कलाकार खोजें…',
+  'lumen.songIdentify.unavailable':
+    'गाने की पहचान के लिए व्यवस्थापक को slskdN कनेक्ट करना होगा।',
+  'lumen.songIdentify.unavailableAurral':
+    'गाने की पहचान तब तक उपलब्ध नहीं है, जब तक कोई व्यवस्थापक Aurral में ट्रैक अनुरोध चालू नहीं करता।',
+  'lumen.trackRequests.unavailable':
+    'ट्रैक अनुरोध तब तक उपलब्ध नहीं हैं, जब तक कोई व्यवस्थापक Aurral या slskdN कनेक्ट नहीं करता।',
+  'lumen.trackRequests.unavailableAurral':
+    'ट्रैक अनुरोध तब तक उपलब्ध नहीं हैं, जब तक कोई व्यवस्थापक उन्हें Aurral में चालू नहीं करता।',
+  'lumen.podcasts.allCategories': 'सभी',
+  'lumen.podcasts.becauseGenre': '{genre} के और शो',
+  'lumen.podcasts.categories': 'श्रेणियाँ',
+  'lumen.podcasts.downloadingNow': 'डाउनलोड हो रहा है',
+  'lumen.podcasts.downloads': 'डाउनलोड',
+  'lumen.podcasts.followFailed': 'इस शो को फ़ॉलो नहीं किया जा सका।',
+  'lumen.podcasts.followHelpPreview':
+    'फ़ॉलो करने पर शो आपके पॉडकास्ट में जुड़ जाएगा, उसके 3 सबसे नए एपिसोड डाउनलोड हो जाएँगे और आगे के एपिसोड रिलीज़ होते ही डाउनलोड होंगे। चाहें तो सिर्फ़ अपनी पसंद के एपिसोड डाउनलोड करें।',
+  'lumen.podcasts.followTitle': '{title} को फ़ॉलो करें?',
+  'lumen.podcasts.followedToast': 'अब आप {title} को फ़ॉलो कर रहे हैं',
+  'lumen.podcasts.inYourPodcasts': 'आपके पॉडकास्ट में',
+  'lumen.podcasts.newEpisodes': 'नए एपिसोड',
+  'lumen.podcasts.notSetUp': 'पॉडकास्ट अभी सेट अप नहीं हैं',
+  'lumen.podcasts.notSetUpHelp':
+    'पॉडकास्ट के लिए Audiobookshelf में एक पॉडकास्ट लाइब्रेरी चाहिए।',
+  'lumen.podcasts.searchPlaceholder2': 'नाम या विषय से पॉडकास्ट खोजें…',
+  'lumen.podcasts.sections': 'पॉडकास्ट के सेक्शन',
+  'lumen.podcasts.subscribeBody':
+    '3 सबसे नए एपिसोड अभी डाउनलोड होंगे और आगे के एपिसोड रिलीज़ होते ही डाउनलोड होंगे। आप बाद में पुराने एपिसोड चुन सकते हैं।',
+  'lumen.podcasts.title': 'पॉडकास्ट',
+  'lumen.podcasts.topInGenre': '{genre} के शीर्ष शो',
+  'lumen.podcasts.topPodcasts': 'शीर्ष पॉडकास्ट',
+  'lumen.podcasts.unavailable': 'पॉडकास्ट लोड नहीं हो सके',
+  'lumen.podcasts.waiting': 'इंतज़ार में',
+  'lumen.podcasts.welcomeBody':
+    'किसी शो को फ़ॉलो करें और उसके नए एपिसोड अपने आप डाउनलोड हो जाएँगे। ऊपर खोजें या नीचे की टॉप सूचियों से शुरू करें।',
+  'lumen.podcasts.welcomeTitle': 'सुनने के लिए कुछ खोजें',
+  'lumen.podcasts.yourShows': 'आपके शो',
+  'lumen.music.discover': 'खोजें और जानें',
+  'lumen.music.activity': 'गतिविधि',
+  'lumen.podcasts.openAbs': 'Audiobookshelf खोलें',
+  'lumen.podcasts.inLibrary': 'आपके पॉडकास्ट में',
+  'lumen.podcasts.episodeCount': '{count} एपिसोड',
+  'lumen.podcasts.followingShort': 'फ़ॉलो कर रहे हैं',
+  'lumen.podcasts.downloadedShort': '{count} डाउनलोड हो चुके हैं',
+  'lumen.podcasts.keepTyping': 'पॉडकास्ट खोजने के लिए थोड़ा और लिखें।',
+  'lumen.podcasts.tryAnother': 'कोई दूसरा नाम या विषय आज़माएँ।',
+  'lumen.podcasts.moreShows': 'और शो',
+  'lumen.podcasts.shows': 'शो',
+  'lumen.podcasts.openShow': 'शो खोलें',
+  'lumen.podcasts.openShowInAbs': '{title} को Audiobookshelf में खोलें',
+  'lumen.podcasts.empty': 'अभी कोई पॉडकास्ट नहीं है',
+  'lumen.podcasts.emptyHelp2':
+    '“खोजें और जानें” में कोई शो ढूँढें या सीधे खोजें। जिन शो को आप फ़ॉलो करते हैं, उनके नए एपिसोड अपने आप डाउनलोड होते हैं।',
+  'lumen.podcasts.filterShows': 'अपने शो फ़िल्टर करें',
+  'lumen.podcasts.sortAdded': 'हाल में जोड़े गए',
+  'lumen.podcasts.sortTitle': 'शीर्षक',
+  'lumen.podcasts.noShowMatch': 'आपके शो में कोई मेल नहीं मिला।',
+  'lumen.podcasts.nothingDownloading': 'अभी कुछ डाउनलोड नहीं हो रहा',
+  'lumen.podcasts.nothingDownloadingHelp':
+    'आप जो एपिसोड डाउनलोड करते हैं और जिन शो को आप फ़ॉलो करते हैं उनके नए एपिसोड, डाउनलोड होते समय यहाँ दिखेंगे।',
+  'lumen.podcasts.downloadingCount': '{count} डाउनलोड हो रहे हैं',
+  'lumen.podcasts.played': 'सुने गए',
+  'lumen.podcasts.moreFailed': 'और एपिसोड लोड नहीं हो सके।',
+  'lumen.podcasts.alreadyHaveAll': 'सभी एपिसोड पहले से आपके पास हैं',
+  'lumen.podcasts.queued': '{count} एपिसोड डाउनलोड हो रहे हैं',
+  'lumen.podcasts.getAllFailed': 'एपिसोड डाउनलोड नहीं हो सके।',
+  'lumen.podcasts.notInFeed': 'वह एपिसोड अब फ़ीड में नहीं है',
+  'lumen.podcasts.alreadyHave': 'वह एपिसोड पहले से आपके पास है',
+  'lumen.podcasts.queuedOne': '1 एपिसोड डाउनलोड हो रहा है',
+  'lumen.podcasts.getFailed': 'वह एपिसोड डाउनलोड नहीं हो सका।',
+  'lumen.podcasts.removePlayedOn':
+    '4 नए एपिसोड डाउनलोड होने पर सुने गए एपिसोड हटा दिए जाएँगे, बशर्ते कोई उन्हें अभी सुन न रहा हो',
+  'lumen.podcasts.removePlayedOff': 'सुने गए एपिसोड हटाए नहीं जाएँगे',
+  'lumen.podcasts.autoFailed': 'वह सेटिंग बदली नहीं जा सकी।',
+  'lumen.podcasts.removedShowToast': '{title} हटा दिया गया',
+  'lumen.podcasts.unfollowedToast': '{title} को फ़ॉलो करना बंद कर दिया',
+  'lumen.podcasts.removedFromShowsToast': '{title} हटा दिया गया',
+  'lumen.podcasts.removeFailed': 'शो हटाया नहीं जा सका।',
+  'lumen.podcasts.back': 'पॉडकास्ट पर वापस जाएँ',
+  'lumen.podcasts.oneDownloaded': '1 एपिसोड डाउनलोड हो चुका है',
+  'lumen.podcasts.downloadedCount': '{count} एपिसोड डाउनलोड हो चुके हैं',
+  'lumen.podcasts.listen': 'Audiobookshelf में सुनें',
+  'lumen.podcasts.following': 'फ़ॉलो कर रहे हैं',
+  'lumen.podcasts.removeFromShows': 'मेरे शो से हटाएँ',
+  'lumen.podcasts.followHelpOn':
+    'नए एपिसोड आते ही अपने आप डाउनलोड हो जाते हैं। इसे रोकने के लिए ‘फ़ॉलो कर रहे हैं’ पर टैप करें।',
+  'lumen.podcasts.followHelpOff':
+    'नए एपिसोड आते ही डाउनलोड करने के लिए फ़ॉलो करें।',
+  'lumen.podcasts.removePlayed': 'सुने जा चुके एपिसोड हटाएँ',
+  'lumen.podcasts.removePlayedHelp':
+    'जिन एपिसोड को किसी ने पूरा सुन लिया है, उनसे नए 4 एपिसोड डाउनलोड होते ही उन्हें हटा दिया जाता है। जिन्हें किसी ने पूरा नहीं सुना है या जिन्हें कोई अभी सुन रहा है, वे बने रहते हैं।',
+  'lumen.podcasts.episodes': 'एपिसोड',
+  'lumen.podcasts.noEpisodes':
+    'अभी कोई एपिसोड डाउनलोड नहीं हुआ है। नीचे से कुछ एपिसोड चुनें।',
+  'lumen.podcasts.moreEpisodes': 'डाउनलोड के लिए और एपिसोड',
+  'lumen.podcasts.getLatest': 'सबसे नए {count} डाउनलोड करें',
+  'lumen.podcasts.getAll': 'सभी {count} डाउनलोड करें',
+  'lumen.podcasts.removePlayedTitle': '{title} के सुने जा चुके एपिसोड हटाएँ?',
+  'lumen.podcasts.removePlayedBody':
+    'जिन एपिसोड को किसी ने पूरा सुन लिया है, उनसे नए 4 एपिसोड डाउनलोड होते ही उन्हें Audiobookshelf से हटा दिया जाता है, बशर्ते कोई और उन्हें अभी सुन न रहा हो। हटाए गए एपिसोड नीचे की सूची से फिर डाउनलोड किए जा सकते हैं।',
+  'lumen.podcasts.turnOn': 'चालू करें',
+  'lumen.podcasts.getAllTitle': 'सभी {count} एपिसोड डाउनलोड करें?',
+  'lumen.podcasts.getAllBody':
+    '{title} के जो एपिसोड अभी Audiobookshelf में नहीं हैं, वे सभी डाउनलोड होंगे। सबसे पुराने एपिसोड सबसे आखिर में डाउनलोड होंगे। ज़्यादा एपिसोड वाले शो में काफ़ी समय लग सकता है और काफ़ी जगह चाहिए हो सकती है।',
+  'lumen.podcasts.getAllConfirm': 'सभी डाउनलोड करें',
+  'lumen.podcasts.unfollowTitle': '{title} को फ़ॉलो करना बंद करें?',
+  'lumen.podcasts.unfollowLastBody':
+    'कोई और इस शो को फ़ॉलो नहीं करता, इसलिए यह शो और इसके डाउनलोड किए गए एपिसोड सभी के लिए Audiobookshelf से हटा दिए जाएँगे।',
+  'lumen.podcasts.unfollowSharedBody':
+    'यह आपके शो की सूची से हट जाएगा। दूसरे लोग इसे अब भी फ़ॉलो करते हैं, इसलिए यह Audiobookshelf में बना रहेगा।',
+  'lumen.podcasts.unfollowRemove': 'फ़ॉलो करना बंद करें और हटाएँ',
+  'lumen.podcasts.removeFromShowsTitle': '{title} को अपने शो की सूची से हटाएँ?',
+  'lumen.podcasts.removeLastBody':
+    'यह शो किसी और की सूची में नहीं है, इसलिए यह शो और इसके डाउनलोड किए गए एपिसोड सभी के लिए Audiobookshelf से हटा दिए जाएँगे।',
+  'lumen.podcasts.removeSharedBody':
+    'यह शो अब भी दूसरों की सूची में है, इसलिए यह Audiobookshelf में बना रहेगा।',
+  'lumen.podcasts.removeConfirm': 'हटाएँ',
+  'lumen.podcasts.noFeed': 'उस पॉडकास्ट का लिंक मौजूद नहीं है।',
+  'lumen.podcasts.notInLibraryAskAdmin':
+    'यह शो अभी आपके पॉडकास्ट में नहीं है। पॉडकास्ट प्रबंधित करने वाला कोई व्यक्ति आपके लिए इसे फ़ॉलो कर सकता है।',
+  'lumen.podcasts.feedFailed': 'वह पॉडकास्ट लोड नहीं हो सका।',
+  'lumen.podcasts.addedNoDownloads':
+    '{title} जोड़ दिया गया है, लेकिन इसके एपिसोड का डाउनलोड शुरू नहीं हो सका। इसके पेज से फिर कोशिश करें।',
+  'lumen.podcasts.followedNoDownloads':
+    'आप {title} को फ़ॉलो कर रहे हैं, लेकिन इसके शुरुआती एपिसोड का डाउनलोड शुरू नहीं हो सका। उन्हें सूची से चुनें।',
+  'lumen.podcasts.notInYourPodcasts': 'आपके पॉडकास्ट में नहीं है',
+  'lumen.podcasts.cannotSubscribe':
+    'इस पॉडकास्ट को जोड़ने के लिए एडमिन से कहें',
+  'lumen.podcasts.getAllEpisodes': 'सभी एपिसोड डाउनलोड करें',
+  'lumen.podcasts.latestEpisodes': 'सबसे नए एपिसोड',
+  'lumen.podcasts.getAllPreviewBody':
+    'शो जोड़ दिया जाता है और उसके सभी एपिसोड Audiobookshelf में डाउनलोड हो जाते हैं। नए एपिसोड तभी डाउनलोड होंगे जब आप शो को फ़ॉलो करेंगे। अगर शो में बहुत सारे एपिसोड हैं, तो डाउनलोड में काफ़ी समय लग सकता है और काफ़ी स्टोरेज भी चाहिए हो सकती है।',
+  'lumen.music.player.shelf': 'Shelf ऐप',
+  'lumen.music.playOpensIn': 'चलाने पर इसमें खुलेगा: {app}',
+  'lumen.music.player.aurralHelp':
+    'गाना या एल्बम Aurral में खुलता है। हर बार ‘चलाएँ’ दबाने पर Aurral का वही टैब इस्तेमाल होता है, ताकि ब्राउज़ करते समय संगीत चलता रहे।',
+  'lumen.music.player.aurralMissing':
+    'SeerrNG में अभी Aurral का वेब पता सेट नहीं है।',
+  'lumen.music.player.plexHelp': 'Plex में उसी टैब में इसे खोजता है।',
+  'lumen.music.player.shelfHelp':
+    'फ़ोन के लिए Shelf ऐप। ऐप में लिंक खोलने की सुविधा आने पर यह विकल्प उपलब्ध होगा।',
+  'lumen.music.whenYouPressPlay': 'जब आप ‘चलाएँ’ दबाते हैं',
+  'lumen.music.playHandoff':
+    'Lumen आपके पास मौजूद गानों को आपके संगीत ऐप में खोलता है। यह सेटिंग आपके खाते में सेव रहती है।',
+  'lumen.music.musicApp': 'संगीत ऐप',
+  'lumen.music.comingSoon': 'जल्द आ रहा है',
+  'lumen.music.previews': '30 सेकंड की झलकियाँ',
+  'lumen.music.previewsHelp':
+    'जो गाने अभी आपके पास नहीं हैं, उन्हें पाने से पहले उनकी झलक सुनें।',
+  'lumen.music.pausePreview': '{title} की झलक रोकें',
+  'lumen.music.playPreview': '{title} की झलक सुनें',
+  'lumen.music.noPreview': 'इस गाने की झलक उपलब्ध नहीं है',
+  'lumen.music.preview30': '30 सेकंड की झलक',
+  'lumen.music.previewPlayer': 'झलक प्लेयर',
+  'lumen.music.previewWord': 'झलक',
+  'lumen.music.previewProgress': 'झलक की प्रगति',
+  'lumen.music.closePreview': 'झलक बंद करें',
+  'lumen.music.playIn': '{title} को {app} में चलाएँ',
+  'lumen.music.play': 'चलाएँ',
+  'lumen.common.done': 'हो गया',
+  'lumen.music.downloaded': 'डाउनलोड हो गया',
+  'lumen.music.queued': 'कतार में',
+  'lumen.music.yourRequest': 'अनुरोध भेजा गया',
+  'lumen.music.sort.artist': 'कलाकार',
+  'lumen.music.sort.album': 'एल्बम',
+  'lumen.music.sort.released': 'रिलीज़ की तारीख',
+  'lumen.music.sort.plays': 'सबसे ज़्यादा सुने गए',
+  'lumen.music.sortBy': 'क्रम',
+  'lumen.music.libraryFilter': 'फ़िल्टर',
+  'lumen.music.libraryFilterAlbums': 'एल्बम, कलाकार या गाना',
+  'lumen.music.libraryFilterArtists': 'कलाकार का नाम',
+  'lumen.music.albumTotal': '{count} एल्बम',
+  'lumen.music.artistTotal': '{count} कलाकार',
+  'lumen.music.openInAurral': 'Aurral में खोलें',
+  'lumen.music.libraryUnavailable': 'आपकी लाइब्रेरी लोड नहीं हो सकी',
+  'lumen.music.libraryNoMatch':
+    'आपकी लाइब्रेरी में “{filter}” से मेल खाने वाला कुछ नहीं मिला।',
+  'lumen.music.libraryEmpty': 'आपकी लाइब्रेरी में अभी कुछ नहीं है।',
+  'lumen.music.activityUnavailable': 'डाउनलोड लोड नहीं हो सके',
+  'lumen.music.downloadingNow': 'अभी डाउनलोड हो रहे हैं',
+  'lumen.music.nothingDownloading': 'अभी कुछ भी डाउनलोड नहीं हो रहा है।',
+  'lumen.music.upNext': 'कतार में ({count})',
+  'lumen.music.queueEmpty': 'कतार खाली है।',
+  'lumen.music.moreQueued': 'इनके बाद कतार में {count} और हैं।',
+  'lumen.music.failedDownloads': 'डाउनलोड नहीं हो सके ({count})',
+  'lumen.music.recentlyDownloaded': 'हाल ही में डाउनलोड किए गए',
+  'lumen.music.showAllCount': 'सभी {count} दिखाएँ',
+  'lumen.music.nothingYet': 'अभी कुछ नहीं है।',
+  'lumen.music.playlist': 'प्लेलिस्ट',
+  'lumen.music.ownedOfTotal':
+    '{total} में से {owned} गाने आपकी लाइब्रेरी में हैं',
+  'lumen.music.songsOwned': 'आपके पास मौजूद गाने',
+  'lumen.music.libraryMoreFailed': 'और लोड नहीं हो सका।',
+  'lumen.music.getAlbumNamed': '{title} पाएँ',
+  'lumen.music.get': 'पाएँ',
+  'lumen.music.searchResults': 'खोज के नतीजे',
+  'lumen.music.keepTyping': 'खोजने के लिए टाइप करते रहें…',
+  'lumen.music.noResultsFor': '“{query}” के लिए कुछ नहीं मिला',
+  'lumen.music.noResultsHelp':
+    'वर्तनी जाँचें या सिर्फ़ कलाकार या गाने का नाम डालकर खोजें।',
+  'lumen.music.recentSearches': 'हाल की खोजें',
+  'lumen.music.showingResultsFor': '“{query}” के नतीजे दिख रहे हैं',
+  'lumen.music.searchDegraded':
+    'कलाकारों और एल्बमों की खोज अभी सीमित है, इसलिए कुछ नतीजे शायद न दिखें।',
+  'lumen.music.openPlaylist': 'यह प्लेलिस्ट खोलें',
+  'lumen.music.importThisPlaylist': 'यह प्लेलिस्ट इंपोर्ट करें',
+  'lumen.music.fromYourLink': 'आपके लिंक से',
+  'lumen.music.type.playlist': 'प्लेलिस्ट',
+  'lumen.music.moreSongs': 'और गाने',
+  'lumen.music.inYourLibrary': 'आपकी लाइब्रेरी में',
+  'lumen.music.sections': 'संगीत के सेक्शन',
+  'lumen.music.library': 'लाइब्रेरी',
+  'lumen.music.downloadingCount': '{count} डाउनलोड हो रहे हैं',
+  'lumen.music.clearRecent': 'मिटाएँ',
+  'lumen.music.yourGenres': 'आपकी संगीत शैलियाँ',
+  'lumen.music.madeForYou': 'Aurral में आपके लिए तैयार',
+  'lumen.music.madeForYouHelp':
+    'आपके मिक्स, Discover Weekly और Release Radar Aurral में मिलते हैं और अपने गाने खुद डाउनलोड करते हैं।',
+  'lumen.music.getMissingSongs':
+    'लाइब्रेरी में जो {count} गाने नहीं हैं, उन्हें पाएँ',
+  'lumen.music.getSingle': 'सिंगल पाएँ',
+  'lumen.music.getEp': 'EP पाएँ',
+  'lumen.music.getAlbum': 'एल्बम पाएँ',
+  'lumen.music.trackAlreadyOwned': '{title} पहले से लाइब्रेरी में है।',
+  'lumen.music.trackRequested': '{title} के लिए अनुरोध भेज दिया गया।',
+  'lumen.music.requestTrackFailed': 'इस गाने के लिए अनुरोध नहीं भेजा जा सका।',
+  'lumen.music.songCount': '{count} गाने',
+  'lumen.music.songIsOnAlbum': 'यह गाना {album} में है',
+  'lumen.music.anotherEditionOf': '{album} का एक और संस्करण',
+  'lumen.music.coveredPromptTitle':
+    'ये गाने आपको {album} से पहले ही मिल जाएँगे। फिर भी यह एल्बम चाहिए?',
+  'lumen.music.coveredPromptBody': 'इसे लेने पर वही गाने दोबारा डाउनलोड होंगे।',
+  'lumen.music.getAnyway': 'फिर भी पाएँ',
+  'lumen.music.playAlbum': 'एल्बम चलाएँ',
+  'lumen.music.partlyOwned': 'कुछ गाने लाइब्रेरी में हैं',
+  'lumen.music.moreByArtist': '{name} के और गाने',
+  'lumen.music.more': 'और',
+  'lumen.music.getting': 'मिल रहा है…',
+  'lumen.music.getSong': 'गाना पाएँ',
+  'lumen.music.partOwned': '{total} में से {owned} गाने',
+  'lumen.music.getSongOnlyHelp':
+    'इससे यह गाना डाउनलोड होगा। डाउनलोड पूरा होते ही बटन पर «चलाएँ» दिखेगा।',
+  'lumen.music.seeAlbumsAndSongs': 'एल्बम और गाने देखें',
+  'lumen.music.retryToast': '{title} के लिए फिर से अनुरोध भेजा जा रहा है',
+  'lumen.music.retryFailed':
+    'दोबारा अनुरोध नहीं भेजा जा सका। बाद में कोशिश करें।',
+  'lumen.common.tryAgain': 'फिर कोशिश करें',
+  'lumen.common.cancel': 'रद्द करें',
+  'lumen.music.readMore': 'और पढ़ें',
+  'lumen.music.unfollow': 'फ़ॉलो करना छोड़ें',
+  'lumen.music.follow': 'फ़ॉलो करें',
+  'lumen.music.fromPlaylist': '{name} से',
+  'lumen.music.fromAMix': 'एक मिक्स से',
+  'lumen.music.playlistRequested': '{count} गानों के लिए अनुरोध भेज दिया गया',
+  'lumen.music.playlistRequestFailed':
+    'इन गानों के लिए अनुरोध नहीं भेजा जा सका।',
+  'lumen.music.playlistUnavailable': 'यह प्लेलिस्ट लोड नहीं हो सकी',
+  'lumen.music.getAllSongs': 'सभी {count} गाने पाएँ',
+  'lumen.music.getMissingSong': 'बाकी गाना पाएँ',
+  'lumen.music.playInAurral': 'Aurral में चलाएँ',
+  'lumen.music.playlistFilter': 'गाने दिखाएँ',
+  'lumen.music.notInLibrary': 'लाइब्रेरी में नहीं',
+  'lumen.music.onTheWay': 'जल्द मिलेंगे',
+  'lumen.music.showMoreSongs': '{count} और दिखाएँ',
+  'lumen.music.getPlaylistTitleOne': '1 गाना चाहिए?',
+  'lumen.music.getPlaylistTitle': '{count} गाने चाहिए?',
+  'lumen.music.getPlaylistSongsBody':
+    'Aurral गाने एक-एक करके डाउनलोड करता है। आप गतिविधि में डाउनलोड की प्रगति देख सकते हैं।',
+  'lumen.music.getThem': 'मँगाएँ',
+  'lumen.music.recommended': 'आपके लिए सुझाव',
+  'lumen.music.because': 'क्योंकि आपके संग्रह में {artist} का संगीत है',
+  'lumen.music.becauseYouListen': 'क्योंकि आप {artist} को सुनते हैं',
+  'lumen.music.playlistsToExplore': 'देखने लायक प्लेलिस्ट',
+  'lumen.music.playlistGenre': 'प्लेलिस्ट की संगीत शैली',
+  'lumen.music.since': '{year} से',
+  'lumen.music.releaseCount': '{count} रिलीज़',
+  'lumen.music.ownedAlbumsPartly':
+    'आपके पास {total} में से {owned} एल्बम हैं, जिनमें से {partly} अधूरे हैं',
+  'lumen.music.getMissingReleases': 'बाकी {count} रिलीज़ मँगाएँ',
+  'lumen.music.getAllReleasesTitle': '{name} की सभी रिलीज़ मँगाएँ?',
+  'lumen.music.getAllPlanBody':
+    '{name} की इन रिलीज़ का अनुरोध भेजा जाएगा: {releases}।',
+  'lumen.music.aurralOneAfterAnother':
+    'Aurral इन्हें एक-एक करके डाउनलोड करता है।',
+  'lumen.music.oneAlbum': '1 एल्बम',
+  'lumen.music.albumCount': '{count} एल्बम',
+  'lumen.music.oneSingleOrEp': '1 सिंगल या EP',
+  'lumen.music.singlesEpsCount': '{count} सिंगल और EP',
+  'lumen.music.albumsAndSmaller': '{albums} और {smaller}',
+  'lumen.music.followingToast':
+    'अब आप {name} को फ़ॉलो कर रहे हैं। नई रिलीज़ डाउनलोड होंगी।',
+  'lumen.music.followingHelp':
+    '{name} के नए एल्बम और सिंगल अपने आप डाउनलोड होंगे। रोकने के लिए ‘फ़ॉलो कर रहे हैं’ पर टैप करें।',
+  'lumen.music.followHelp2':
+    'फ़ॉलो करें ताकि नए एल्बम और सिंगल रिलीज़ होते ही अपने आप डाउनलोड हो जाएँ।',
+  'lumen.music.ownedAlbums': 'आपके पास {total} में से {owned} एल्बम हैं',
+  'lumen.music.followingLabel': 'फ़ॉलो कर रहे हैं',
+  'lumen.music.onAlbumAndMoreReason':
+    '{title} और {count} अन्य रिलीज़ में शामिल',
+  'lumen.music.onAlbumReason': '{title} में शामिल',
+  'lumen.music.editionOfReason': '{title} का एक और संस्करण',
+  'lumen.music.promoReason': 'प्रचार के लिए रिलीज़',
+  'lumen.music.openRelease': '{title} खोलें',
+  'lumen.music.otherReleases': 'लाइव रिकॉर्डिंग, संकलन और अन्य रिलीज़',
+  'lumen.music.showOtherReleases': '{count} अन्य संस्करण और सिंगल दिखाएँ',
+  'lumen.music.hideOtherReleases': 'अन्य संस्करण और सिंगल छिपाएँ',
+  'lumen.music.otherEditionsTitle': 'अन्य संस्करण और सिंगल',
+  'lumen.music.hiddenEditions': 'अन्य संस्करण',
+  'lumen.music.hiddenCovered': 'एल्बमों में पहले से शामिल गाने',
+  'lumen.music.hiddenUnofficial': 'प्रचार वाली और अनौपचारिक रिलीज़',
+  'lumen.music.failedNoGoodMatch': '{sources} पर कोई सही मिलान नहीं मिला',
+  'lumen.music.failedNotFound': '{sources} पर नहीं मिला',
+  'lumen.music.getAllFailed': 'रिलीज़ का अनुरोध नहीं भेजा जा सका।',
+  'lumen.music.requestedSongs': '{count} गाने मँगाए जा रहे हैं',
+  'lumen.music.requestedReleases':
+    '{count} रिलीज़ के लिए अनुरोध किए जा रहे हैं',
+  'lumen.music.someRequestsFailed': '{count} रिलीज़ के लिए अनुरोध नहीं हो सका।',
+  'lumen.music.getAllPlanFailed':
+    'तय नहीं हो सका कि कौन-सी रिलीज़ लें। फिर से कोशिश करें।',
+  'lumen.music.getAllPlanning':
+    'देख रहे हैं कि किन रिलीज़ में ऐसे गाने हैं जो अभी आपके पास नहीं हैं…',
+  'lumen.music.skippedCoveredOrUnofficial':
+    '{count} छोड़ दी गईं: उनके गाने पहले से शामिल हैं या वे गैर-आधिकारिक रिलीज़ हैं।',
+  'lumen.music.getAllNothingNew':
+    'अनुरोध करने के लिए कुछ नया नहीं है: सभी गाने आपको पहले ही मिल जाएँगे।',
+  'lumen.music.oneExtraSong': '1 और गाना',
+  'lumen.music.extraSongsCount': '{count} और गाने',
+  'lumen.music.listOfThree': '{first}, {second} और {third}',
+  'lumen.music.unfollowedToast': '{name} को फ़ॉलो करना बंद कर दिया',
+  'lumen.music.followFailed': 'फ़ॉलो की स्थिति नहीं बदल सकी।',
+  'lumen.music.getSinglesEps': '{count} सिंगल और ईपी लें',
+  'lumen.music.getMoreSongs': '{count} और गाने लें',
+  'lumen.music.artistUnavailable': 'इस कलाकार की जानकारी लोड नहीं हो सकी',
+  'lumen.music.unknownArtist': 'अज्ञात कलाकार',
+  'lumen.music.allAlbumsOwned': 'सभी एल्बम आपकी लाइब्रेरी में हैं',
+  'lumen.music.requestingProgress': 'अनुरोध जारी हैं: {total} में से {done}',
+  'lumen.music.everythingHad':
+    '{name} का सारा संगीत या तो आपकी लाइब्रेरी में है या जल्द जुड़ जाएगा।',
+  'lumen.music.artistIncomplete':
+    'कैटलॉग से इस कलाकार की जानकारी अभी नहीं मिली है',
+  'lumen.music.artistIncompleteHelp':
+    'एल्बम और गाने आम तौर पर एक मिनट में दिखने लगते हैं।',
+  'lumen.music.seeAllCount': 'सभी {count} देखें',
+  'lumen.music.unfollowTitle': '{name} को फ़ॉलो करना बंद करें?',
+  'lumen.music.unfollowBody':
+    'नई रिलीज़ अब डाउनलोड नहीं होंगी। आपके पास जो संगीत है, वह आपकी लाइब्रेरी में रहेगा।',
+  'lumen.music.getSongsTitle': '{name} के और गाने लें?',
+  'lumen.music.getSinglesTitle': '{name} के सिंगल और ईपी लें?',
+  'lumen.music.fansAlsoLike': 'प्रशंसकों को ये भी पसंद हैं',
+  'lumen.common.loading': 'लोड हो रहा है…',
+  'lumen.quickRequest.cancel': 'रद्द करें',
+  'lumen.request.couldNotRequestTitle': '{title} के लिए अनुरोध नहीं हो सका।',
+  'lumen.request.failed': 'अनुरोध विफल रहा',
+  'lumen.collectors.offTitle': 'कलेक्टर की पसंद यहाँ चालू नहीं है',
+  'lumen.collectors.backToMusic': 'संगीत पर लौटें',
+  'lumen.playlist.subtitle':
+    'प्लेलिस्ट का लिंक पेस्ट करें और देखें कि कौन-से गाने आपके पास हैं, फिर बाकी गाने लें। Deezer के लिंक सीधे खुल जाते हैं; Spotify को पहले एक बार कनेक्ट करना होगा।',
+  'lumen.playlist.connectFirst':
+    'पहले Spotify कनेक्ट करें (ऊपर दिए बटन से), फिर दोबारा कोशिश करें।',
+  'lumen.playlist.linkPlaceholder':
+    'https://www.deezer.com/playlist/… या Spotify / YouTube',
+  'lumen.servarr.keepAvailabilityInSync': 'उपलब्धता सिंक में रखें',
+  'lumen.servarr.musicAndTracks': 'संगीत और ट्रैक',
+  'lumen.nav.podcasts': 'पॉडकास्ट',
+  'lumen.shell.searchPodcasts': 'पॉडकास्ट खोजें…',
+  'lumen.shell.searchSongs': 'गाने, एल्बम और कलाकार खोजें…',
+  'lumen.admin.home.general': 'सामान्य',
+  'lumen.admin.home.requestsDiscovery': 'अनुरोध और खोज',
+  'lumen.admin.home.mediaServersReaders': 'मीडिया सर्वर और रीडर',
+  'lumen.admin.home.indexersDownloads': 'इंडेक्सर और डाउनलोड',
+  'lumen.admin.home.booksAudiobooksComics': 'पुस्तकें, ऑडियोबुक और कॉमिक्स',
+  'lumen.admin.home.softwareGames': 'सॉफ्टवेयर और गेम',
+  'lumen.admin.home.system': 'सिस्टम',
+  'lumen.tv.monitorFutureSeasons': 'नए सीज़न अपने आप पाएँ',
+  'lumen.tv.monitorFutureSeasonsHelp':
+    'इस अनुरोध के बाद Sonarr में आने वाले सीज़न पर नज़र रखें।',
+  'lumen.bookDetail.quotaLoading': 'पुस्तक अनुरोधों की सीमा जाँची जा रही है…',
+  'lumen.bookDetail.quotaReached':
+    'आपने पुस्तक अनुरोधों की सीमा पूरी कर ली है।',
+  'lumen.bookDetail.quotaRemaining':
+    '{limit} में से {remaining} पुस्तक अनुरोध बाकी हैं।',
+  'lumen.bookDetail.quotaPeriod': 'अनुरोध सीमा की अवधि: {days} दिन।',
+  'lumen.bookDetail.quotaLoadFailure':
+    'पुस्तक अनुरोधों की सीमा की जाँच नहीं हो सकी। अनुरोध करने से पहले दोबारा जाँचें।',
+  'lumen.bookDetail.recheckQuota': 'सीमा दोबारा जाँचें',
+  'lumen.bulkBooks.requestBibliography': 'प्रकाशित कृतियों का अनुरोध करें',
+  'lumen.bookDetail.viewRequestFormat': '{format} का अनुरोध देखें',
+  'lumen.manageBook.title': 'पुस्तक प्रबंधित करें',
+  'lumen.manageBook.requests': 'अनुरोध',
+  'lumen.manageBook.bothFormats': 'ईबुक और ऑडियोबुक',
+  'lumen.manageBook.unknownRequester': 'अज्ञात अनुरोधकर्ता',
+  'lumen.manageBook.viewRequest': 'अनुरोध देखें',
+  'lumen.manageBook.noRequests': 'कोई सक्रिय अनुरोध नहीं है।',
+  'lumen.manageBook.downloads': 'डाउनलोड',
+  'lumen.manageBook.downloading': 'डाउनलोड हो रहा है',
+  'lumen.manageBook.noDownloads': 'कोई सक्रिय डाउनलोड नहीं है।',
+  'lumen.manageBook.openEbookService': 'Bookshelf में ईबुक खोलें',
+  'lumen.manageBook.openAudiobookService': 'Bookshelf में ऑडियोबुक खोलें',
+  'lumen.manageBook.services': 'सेवाएँ',
+  'lumen.manageBook.library': 'सत्यापित लाइब्रेरी',
+  'lumen.manageBook.libraryPlan': 'सत्यापित लाइब्रेरी योजना',
+  'lumen.manageBook.libraryFailed': 'पुस्तक की प्रतियों का सत्यापन नहीं हो सका',
+  'lumen.manageBook.retry': 'दोबारा जाँचें',
+  'lumen.manageBook.remove': 'लाइब्रेरी से मिटाएँ',
+  'lumen.manageBook.confirmRemove': 'पुस्तक की प्रतियाँ मिटाएँ?',
+  'lumen.manageBook.confirmRemoveBody':
+    'इससे पुस्तक की सत्यापित प्रतियाँ और उनकी फ़ाइलें हमेशा के लिए मिट जाएँगी। इन्हें वापस नहीं लाया जा सकता।',
+  'lumen.manageBook.keep': 'प्रतियाँ रखें',
+  'lumen.manageBook.removed': 'पुस्तक की सत्यापित प्रतियाँ हटा दी गईं।',
+  'lumen.manageBook.removeFailed':
+    'पुस्तक की सत्यापित प्रतियाँ नहीं हटाई जा सकीं। योजना रीफ़्रेश करें और फिर कोशिश करें।',
+  'lumen.manageBook.noCopies': 'सेवाओं में कोई सत्यापित प्रति नहीं मिली।',
+  'lumen.manageBook.checking': 'सेट की गई पुस्तक सेवाओं की जाँच हो रही है…',
+  'lumen.manageBook.close': 'बंद करें',
+  'lumen.manageMedia.type.book': 'पुस्तक',
+  'lumen.manageMedia.type.music': 'संगीत',
+  'lumen.manageMedia.type.comic': 'कॉमिक',
+  'lumen.manageMedia.type.magazine': 'पत्रिका',
+  'lumen.manageMedia.title.book': 'पुस्तक प्रबंधित करें',
+  'lumen.manageMedia.title.music': 'संगीत प्रबंधित करें',
+  'lumen.manageMedia.title.comic': 'कॉमिक प्रबंधित करें',
+  'lumen.manageMedia.title.magazine': 'पत्रिका प्रबंधित करें',
+  'lumen.manageMedia.openService': 'सेट की गई सेवा खोलें',
+  'lumen.manageMedia.libraryPlan': 'लाइब्रेरी की सत्यापित योजना',
+  'lumen.manageMedia.libraryFailed': 'मीडिया की प्रतियों की पुष्टि नहीं हो सकी',
+  'lumen.manageMedia.remove': 'लाइब्रेरी से हटाएँ',
+  'lumen.manageMedia.confirmRemove': '{media} की प्रतियाँ हटाएँ?',
+  'lumen.manageMedia.confirmRemoveBody':
+    'इससे {media} की सत्यापित प्रतियाँ और उनकी फ़ाइलें हमेशा के लिए हट जाएँगी। इसे वापस नहीं लिया जा सकता।',
+  'lumen.manageMedia.keep': 'प्रतियाँ रखें',
+  'lumen.manageMedia.removed': '{media} की सत्यापित प्रतियाँ हटा दी गईं।',
+  'lumen.manageMedia.removeFailed':
+    '{media} की सत्यापित प्रतियाँ हटाई नहीं जा सकीं। योजना रीफ़्रेश करके फिर कोशिश करें।',
+  'lumen.manageMedia.noCopies': 'किसी सेवा पर कोई सत्यापित प्रति नहीं मिली।',
+  'lumen.manageMedia.checking': 'सेट की गई मीडिया सेवाओं की जाँच हो रही है…',
+  'lumen.manageMedia.close': 'बंद करें',
+  'lumen.manageMedia.deleteRequest': 'अनुरोध हटाएँ',
+  'lumen.manageMedia.deleteRequestTitle': 'अनुरोध की एंट्री हटाएँ?',
+  'lumen.manageMedia.deleteRequestBody':
+    'इससे जारी काम जहाँ संभव हो, रद्द हो जाएगा और अनुरोध की एंट्री व उसका इतिहास हमेशा के लिए हट जाएँगे।',
+  'lumen.manageMedia.keepRequest': 'अनुरोध रखें',
+  'lumen.manageMedia.requestDeleted': 'अनुरोध की एंट्री हटा दी गई।',
+  'lumen.manageMedia.requestDeleteFailed':
+    'इस अनुरोध की एंट्री हटाई नहीं जा सकी।',
+  'lumen.bookRecommendations.seriesPart': '{series} #{position}',
+  'lumen.setup.step.defaults': 'नए उपयोगकर्ताओं के लिए डिफ़ॉल्ट सेटिंग्स',
+  'lumen.setup.libraryCount': '{count} लाइब्रेरी',
+  'lumen.mediaServerSavedItem.addButton': '{server} की {list} सूची में जोड़ें',
+  'lumen.mediaServerSavedItem.addLabel':
+    '{title} को {server} की {list} सूची में जोड़ें',
+  'lumen.mediaServerSavedItem.added':
+    '{server} की {list} सूची में जोड़ दिया गया',
+  'lumen.mediaServerSavedItem.changeNotConfirmed':
+    'सेव किए गए बदलाव की पुष्टि नहीं हो सकी।',
+  'lumen.mediaServerSavedItem.favorites': 'पसंदीदा',
+  'lumen.mediaServerSavedItem.linkAccount': '{server} खाता जोड़ें',
+  'lumen.mediaServerSavedItem.linkHelp':
+    'इस श्रृंखला को सेव करने से पहले अपना {server} खाता जोड़ें।',
+  'lumen.mediaServerSavedItem.loadFailed':
+    '{server} पर सेव की स्थिति लोड नहीं हो सकी।',
+  'lumen.mediaServerSavedItem.loadingButton': '{list} सूची लोड हो रही है…',
+  'lumen.mediaServerSavedItem.loadingLabel':
+    '{server} की {list} सूची लोड हो रही है',
+  'lumen.mediaServerSavedItem.missingHelp':
+    'यह श्रृंखला {server} के उस कैटलॉग में नहीं है जिसे आप देख सकते हैं।',
+  'lumen.mediaServerSavedItem.notInCatalog':
+    '{server} के उस कैटलॉग में नहीं है जिसे आप देख सकते हैं।',
+  'lumen.mediaServerSavedItem.removeButton': '{server} की {list} से हटाएँ',
+  'lumen.mediaServerSavedItem.removeLabel':
+    '{title} को {server} की {list} से हटाएँ',
+  'lumen.mediaServerSavedItem.removed': '{server} की {list} से हटा दिया गया',
+  'lumen.mediaServerSavedItem.retryBeforeChange':
+    'पुष्टि नहीं हो सकी कि यह {server} पर सेव है या नहीं। बदलाव करने से पहले फिर से जाँचें।',
+  'lumen.mediaServerSavedItem.retryButton': 'सेव स्थिति फिर से जाँचें',
+  'lumen.mediaServerSavedItem.retryHelp':
+    'फिर से जाँचने पर सिर्फ़ मौजूदा सेव स्थिति पता चलती है। इससे जोड़ने या हटाने की कार्रवाई दोबारा नहीं होती।',
+  'lumen.mediaServerSavedItem.retryLabel':
+    '{server} की {list} में स्थिति फिर से जाँचें',
+  'lumen.mediaServerSavedItem.saveHelp':
+    'पूरी श्रृंखला को {server} की अपनी {list} में सेव करें। इससे आपकी SeerrNG वॉचलिस्ट या अनुरोध की स्थिति नहीं बदलेगी।',
+  'lumen.mediaServerSavedItem.unavailableButton': '{list} उपलब्ध नहीं है',
+  'lumen.mediaServerSavedItem.unavailableLabel':
+    '{server} की {list} उपलब्ध नहीं है',
+  'lumen.mediaServerSavedItem.updateFailed':
+    '{server} पर सेव स्थिति अपडेट नहीं हो सकी।',
+  'lumen.mediaServerSavedItem.verifyFailed':
+    'पुष्टि नहीं हो सकी कि यह सेव है या नहीं।',
+  'lumen.mediaServerSavedItem.watchlist': 'वॉचलिस्ट',
+  'lumen.readerDelivery.browseIn': '{service} में {library} देखें',
+  'lumen.readerDelivery.ebooks': 'ई-पुस्तकें',
+  'lumen.readerDelivery.audiobooks': 'ऑडियोबुक',
+  'lumen.readerDelivery.comics': 'कॉमिक्स',
+  'lumen.readerDelivery.magazinePdfs': 'पत्रिकाओं की PDF फ़ाइलें',
+  'lumen.category.disabledForServer': 'इस सर्वर पर {category} श्रेणी बंद है।',
+  'lumen.settings.confirmFailed':
+    'सर्वर ने बदलाव स्वीकार कर लिया, लेकिन Lumen पुष्टि नहीं कर सका कि बदलाव सेव हुआ है। यह फ़ॉर्म खुला रखें और फिर से कोशिश करें।',
+  'components.Common.available': 'उपलब्ध',
+  'lumen.music.allSongs': 'सभी {count} गाने',
+  'lumen.detail.discoverNavigation': '‘खोजें और जानें’ के अन्य शीर्षक',
+  'lumen.videoRating.showAll': 'सभी {count} रेटिंग दिखाएँ',
+  'lumen.status.hdAnd4k': 'HD + 4K',
+  'lumen.detail.showAllCount': 'सभी दिखाएँ ({count})',
+  'lumen.detail.cast': 'कलाकार',
+  'lumen.detail.fullCastCrew': 'सभी कलाकार और टीम',
+  'lumen.detail.allDetails': 'सभी विवरण',
+  'lumen.detail.fewerDetails': 'कम विवरण',
+  'lumen.movie.fact.release': 'रिलीज़',
+  'lumen.movie.fact.studio': 'स्टूडियो',
+  'lumen.detail.castCrew': 'कलाकार और टीम',
+  'lumen.detail.details': 'विवरण',
+  'lumen.music.creditsDetails': 'क्रेडिट और विवरण',
+  'lumen.me.libraryTools': 'लाइब्रेरी और टूल',
+  'lumen.admin.home.mediaServices': 'मीडिया सेवाएँ',
+  'lumen.detail.allEditions': 'सभी {count} संस्करण',
+  'lumen.detail.showFewer': 'कम दिखाएँ',
+  'lumen.bookDetail.allNarrations': 'सभी {count} वाचन',
+  'lumen.bookDetail.edition': 'संस्करण',
+  'lumen.bookDetail.ebookEpub': 'ई-बुक · EPUB',
+  'lumen.bookDetail.pageCount': '{count} पन्ने',
+  'lumen.search.suggest.queries': 'खोजें',
+  'lumen.search.suggest.recent': 'हाल की खोजें',
+  'lumen.search.suggest.people': 'लोग',
+  'lumen.search.suggest.titles': 'शीर्षक',
+  'lumen.search.suggest.didYouMean': 'क्या आपका मतलब यह था?',
+  'lumen.search.suggest.owned': 'लाइब्रेरी में',
+  'lumen.search.suggest.label': 'खोज के सुझाव',
+  'lumen.search.suggest.artists': 'कलाकार',
+  'lumen.search.suggest.albums': 'एल्बम',
+  'lumen.search.suggest.songs': 'गाने',
+  'lumen.search.suggest.shows': 'शो',
+  'lumen.search.top.heading': 'सबसे प्रासंगिक नतीजा',
+  'lumen.search.top.person': 'व्यक्ति',
+  'lumen.search.top.series': 'श्रृंखला',
+  'lumen.search.top.movie': 'फ़िल्म',
+  'lumen.search.top.openSeason': 'सीज़न {season} खोलें',
+  'lumen.search.top.matches': 'मेल खाते नतीजे',
+  'lumen.search.top.knownFor': 'इनके लिए मशहूर',
+  'lumen.search.showingResultsFor': '{term} के लिए नतीजे दिखाए जा रहे हैं',
+  'lumen.search.didYouMean': 'क्या आपका मतलब यह था?',
+  'lumen.search.source.video': 'फ़िल्में और टीवी',
+  'lumen.search.source.music': 'संगीत',
+  'lumen.search.source.authors': 'लेखक',
+  'lumen.search.source.magazines': 'पत्रिकाएँ',
+  'lumen.search.section.podcasts': 'पॉडकास्ट',
+  'lumen.search.source.podcasts': 'पॉडकास्ट',
+  'lumen.member.adminOnlyTitle': 'यह पेज सिर्फ़ एडमिन के लिए है',
+  'lumen.member.adminOnlyBody':
+    'इसे सिर्फ़ आपके एडमिन खोल सकते हैं। आपके लिए उपलब्ध सभी सुविधाएँ ‘खोजें और जानें’, ‘खोज’, ‘अनुरोध’ और ‘आप’ में हैं।',
+  'lumen.member.notAvailable':
+    'यह इस सर्वर पर उपलब्ध नहीं है। अपने एडमिन से पूछें।',
+  'lumen.member.askAdmin': 'अगर आपको यह चाहिए, तो अपने एडमिन से पूछें।',
+  'lumen.bookRecommendations.memberUnavailable':
+    'आपके खाते के लिए पुस्तकों के सुझावों की सुविधा सेट अप नहीं है। अपने एडमिन से पूछें।',
+  'lumen.request.undo': 'पूर्ववत करें',
+  'lumen.request.undone': 'अनुरोध रद्द कर दिया गया।',
+  'lumen.request.undoFailed':
+    'यहाँ अनुरोध रद्द नहीं हो सका। आप इसे ‘अनुरोध’ में जाकर रद्द कर सकते हैं।',
+  'lumen.request.confirmMovieTitle':
+    'क्या आप {title} जोड़ने का अनुरोध करना चाहते हैं?',
+  'lumen.request.confirmMovieBody': 'डाउनलोड तुरंत शुरू हो जाएगा।',
+  'lumen.request.notNow': 'अभी नहीं',
+  'lumen.detail.thisMovie': 'यह फ़िल्म',
+  'lumen.tv.alsoGetNewSeasons': 'नए सीज़न भी प्रसारित होते ही डाउनलोड करें',
+  'lumen.tv.notAiredYet': 'अभी प्रसारित नहीं हुआ',
+  'lumen.tv.nextEpisodes.one':
+    'आपके देखते-देखते अगला एपिसोड डाउनलोड हो जाता है',
+  'lumen.tv.nextEpisodes.many':
+    'आपके देखते-देखते अगले {count} एपिसोड डाउनलोड हो जाते हैं',
+  'lumen.requests.row.nextEpisode': 'देखते-देखते अगला एपिसोड डाउनलोड',
+  'lumen.requests.row.episodesAhead':
+    'आपके देखते समय अगले {count} एपिसोड तैयार रखता है',
+  'lumen.bulkBooks.inLibrary': 'लाइब्रेरी में है',
+  'lumen.bulkBooks.requested': 'अनुरोध भेजा गया',
+  'lumen.bulkBooks.failedEarlier': 'अनुरोध नहीं हो पाया',
+  'lumen.bulkBooks.blocked': 'अनुरोध के लिए उपलब्ध नहीं',
+  'lumen.bulkBooks.outcome.created': 'अनुरोध भेजा गया',
+  'lumen.bulkBooks.outcome.inLibrary': 'पहले से लाइब्रेरी में है',
+  'lumen.bulkBooks.outcome.alreadyRequested': 'अनुरोध पहले ही भेजा जा चुका है',
+  'lumen.bulkBooks.outcome.failedRequest': 'आपका पिछला अनुरोध नहीं हो पाया',
+  'lumen.bulkBooks.outcome.blocklisted': 'अनुरोध के लिए उपलब्ध नहीं',
+  'lumen.bulkBooks.outcome.editionUnavailable':
+    'यह वाचन उपलब्ध नहीं है। “कोई भी अंग्रेज़ी वाचक” चुनकर देखें।',
+  'lumen.bulkBooks.outcome.quota': 'आपकी अनुरोध सीमा पार हो गई',
+  'lumen.bulkBooks.outcome.notAllowed':
+    'आपके खाते से इसका अनुरोध नहीं किया जा सकता',
+  'lumen.bulkBooks.outcome.unavailable':
+    'इसका अनुरोध नहीं हो पाया। बाद में फिर कोशिश करें।',
+  'lumen.bulkBooks.retryFailed': 'इसके लिए दोबारा कोशिश नहीं हो पाई',
+  'lumen.bulkBooks.retrying': 'दोबारा कोशिश हो रही है',
+  'lumen.bulkBooks.retry': 'फिर कोशिश करें',
+  'lumen.bulkBooks.narrator': 'वाचक',
+  'lumen.bulkBooks.anyNarrator': 'कोई भी अंग्रेज़ी वाचक',
+  'lumen.bulkBooks.sameNarrator': 'पूरी श्रृंखला के लिए एक ही वाचक',
+  'lumen.bulkBooks.narratorCoverage':
+    '{narrator} · {total} में से {covered} पुस्तकें',
+  'lumen.bulkBooks.sameNarratorHelp':
+    'जिन पुस्तकों को इस वाचक ने रिकॉर्ड नहीं किया है, उनके लिए कोई दूसरा अंग्रेज़ी वाचक चुना जाएगा।',
+  'lumen.cards.bookRetrying':
+    '{title} के लिए दोबारा कोशिश हो रही है · {format}',
+  'lumen.cards.retryFailed': 'इस अनुरोध के लिए दोबारा कोशिश नहीं हो पाई',
+  'lumen.cards.retryInstead':
+    '{title} के लिए आपका पिछला अनुरोध नहीं हो पाया। दोबारा कोशिश करने के लिए ‘फिर कोशिश करें’ चुनें।',
+  'lumen.cards.retryBookLabel': '{title} ({format}) के लिए फिर कोशिश करें',
+  'lumen.cards.retry': 'फिर कोशिश करें',
+  'lumen.bookDetail.retryInstead':
+    'इस पुस्तक के लिए आपका पिछला अनुरोध नहीं हो पाया। दोबारा कोशिश करने के लिए ‘फिर कोशिश करें’ चुनें।',
+  'lumen.bookDetail.retrying': '{title} के लिए दोबारा कोशिश हो रही है',
+  'lumen.bookDetail.retryFailed': 'इस अनुरोध के लिए दोबारा कोशिश नहीं हो पाई',
+  'lumen.bookDetail.askForBookAccess':
+    'पुस्तकों की ऐक्सेस के लिए अपने एडमिन से कहें',
+  'lumen.bookDetail.retryRequest': 'अनुरोध फिर भेजें',
+  'lumen.bulkBooks.retryTitle': '{title} के लिए फिर कोशिश करें',
+  'lumen.bulkBooks.outcome.editionUnavailableEbook':
+    'इस संस्करण का अनुरोध नहीं किया जा सकता।',
+  'lumen.requests.row.queuedDetail':
+    'यह डाउनलोड की कतार में है और जल्द ही शुरू होगा।',
+  'lumen.member.notOnAccount':
+    'यह आपके खाते में उपलब्ध नहीं है। अपने एडमिन से पूछें।',
+  'lumen.collectors.unavailableMember':
+    'अगर आप इन्हें चालू करवाना चाहते हैं, तो अपने एडमिन से पूछें।',
+  'lumen.swipe.turnedOff': 'इस सर्वर पर स्वाइप बंद है। अपने एडमिन से पूछें।',
+  'lumen.requestHistory.downloads.one': '{count} डाउनलोड',
+  'lumen.requestHistory.downloads.two': '{count} डाउनलोड',
+  'lumen.requestHistory.downloads.few': '{count} डाउनलोड',
+  'lumen.requestHistory.downloads.many': '{count} डाउनलोड',
+  'lumen.requestHistory.downloads.other': '{count} डाउनलोड',
+  'lumen.requestFiles.notOffered':
+    'इस सर्वर पर डाउनलोड की सुविधा नहीं है। आप फिर भी लाइब्रेरी में देख, पढ़ या सुन सकते हैं।',
+  'lumen.requestFiles.otherRequest':
+    'यह किसी और के अनुरोध पर लाइब्रेरी में जोड़ा गया है। आप सिर्फ़ अपने अनुरोधों से जुड़ी फ़ाइलें डाउनलोड कर सकते हैं, इसलिए यहाँ डाउनलोड करने के लिए कुछ नहीं है।',
+  'lumen.detail.thisSeries': 'यह श्रृंखला',
+  'lumen.requests.row.searchingDetail': 'डाउनलोड के लिए कॉपी खोजी जा रही है।',
+  'lumen.requests.row.searchingDelayedDetail':
+    'अभी तक कोई कॉपी नहीं मिली है। खोज अपने आप जारी रहेगी। नई रिलीज़ मिलने में कई दिन या हफ़्ते लग सकते हैं।',
+  'lumen.requests.row.searchingLongDelayedDetail':
+    'अभी तक कोई कॉपी नहीं मिली है। खोज अपने आप जारी रहेगी। नई रिलीज़ मिलने में कई दिन या हफ़्ते लग सकते हैं। अगर इतना लंबा इंतज़ार हो चुका है, तो आप किसी एडमिन से पूछ सकते हैं।',
+  'lumen.request.confirmSeasonTitle':
+    '{title} के सीज़न {season} का अनुरोध करें?',
+  'lumen.request.confirmAllSeasonsTitle':
+    '{title} के सभी {count} सीज़न का अनुरोध करें?',
+  'lumen.request.confirmSeasonRangeTitle':
+    '{title} के सीज़न {start}-{end} का अनुरोध करें?',
+  'lumen.request.confirmSeasonsListTitle':
+    '{title} के सीज़न {seasons} का अनुरोध करें?',
+  'lumen.bookDetail.allNarrationsSearchingLong':
+    'जिन वाचन संस्करणों का अनुरोध किया जा सकता है, उन सभी का अनुरोध कर दिया गया है, लेकिन अभी तक कोई कॉपी नहीं मिली है।',
+  'lumen.search.top.author': 'लेखक',
+  'lumen.bulkBooks.selectedOfTotal': '{total} में से {selected} चुने गए',
+  'lumen.bulkBooks.limitReached':
+    'एक बार में ज़्यादा से ज़्यादा {limit} चुन सकते हैं।',
+  'lumen.bookDetail.hardcover': 'हार्डकवर',
+  'lumen.me.resetPreferencesListHelp': 'ये सेटिंग्स रीसेट होंगी:',
+  'lumen.account.resetThemeOverridesQuestion':
+    'थीम में किए गए बदलाव रीसेट करें?',
+  'lumen.account.resetThemeOverridesConfirmHelp': 'ये सेटिंग्स रीसेट होंगी:',
+  'lumen.managedMediaCategories.restoreQuestion':
+    'सर्वर की डिफ़ॉल्ट सेटिंग्स बहाल करें?',
+  'lumen.managedMediaCategories.restoreConfirmHelp': 'ये सेटिंग्स रीसेट होंगी:',
+  'lumen.permission.manageSettingsHelp':
+    'इस अनुमति से सर्वर की सेटिंग्स का ऐक्सेस नहीं मिलता। इसके लिए एडमिन होना ज़रूरी है।',
+  'lumen.settingsSearch.placeholder': 'सेटिंग्स खोजें…',
+  'lumen.settingsSearch.suggestions': 'सुझाई गई सेटिंग्स',
+  'lumen.settingsSearch.matches': 'सेटिंग्स',
+  'lumen.settingsSearch.lookingFor': 'क्या खोज रहे हैं?',
+  'lumen.settingsSearch.noMatches':
+    'खोज से मेल खाने वाली कोई सेटिंग नहीं मिली।',
+  'lumen.settingsSearch.clearRecent': 'साफ़ करें',
+  'lumen.settingsSearch.section.overviewSetup': 'एक नज़र में और सेटअप',
+  'lumen.settingsSearch.section.peopleAccess': 'लोग और ऐक्सेस',
+  'lumen.settingsSearch.section.requestsCategories': 'अनुरोध और श्रेणियाँ',
+  'lumen.settingsSearch.section.mediaServersPlayers': 'मीडिया सर्वर और प्लेयर',
+  'lumen.settingsSearch.section.appsServices': 'ऐप और सेवाएँ',
+  'lumen.settingsSearch.section.downloadsIndexers': 'डाउनलोड और इंडेक्सर',
+  'lumen.settingsSearch.section.discoveryMetadata': 'खोज और मेटाडेटा',
+  'lumen.settingsSearch.section.memberExperience': 'सदस्य अनुभव',
+  'lumen.settingsSearch.section.notifications': 'सूचनाएँ',
+  'lumen.settingsSearch.section.system': 'सिस्टम',
+  'lumen.settingsSearch.section.account': 'खाता',
+  'lumen.settingsSearch.section.lookLanguage': 'रूप-रंग और भाषा',
+  'lumen.settingsSearch.section.requests': 'अनुरोध',
+  'lumen.settingsSearch.section.linkedAccounts': 'लिंक किए गए खाते',
+  'lumen.settingsSearch.section.playback': 'प्लेबैक',
+  'lumen.settingsSearch.section.privacy': 'गोपनीयता',
+  'lumen.settingsSearch.title.you-preferred-language-overrides':
+    'हर मीडिया के लिए पसंदीदा भाषाएँ',
+  'lumen.settingsSearch.title.you-watchlist-sync': 'वॉचलिस्ट से अपने-आप अनुरोध',
+  'lumen.settingsSearch.title.you-notification-discord': 'Discord सूचनाएँ',
+  'lumen.settingsSearch.title.you-notification-telegram': 'Telegram सूचनाएँ',
+  'lumen.settingsSearch.title.you-notification-pushbullet':
+    'Pushbullet सूचनाएँ',
+  'lumen.settingsSearch.title.you-notification-pushover': 'Pushover सूचनाएँ',
+  'lumen.settingsSearch.title.you-link-media-server':
+    'मीडिया सर्वर का खाता लिंक करें',
+  'lumen.settingsSearch.title.you-media-server-info':
+    'कनेक्ट किया गया मीडिया सर्वर',
+  'lumen.settingsSearch.title.admin-user-actions':
+    'लोकल उपयोगकर्ता इंपोर्ट करें या बनाएँ',
+  'lumen.settingsSearch.title.admin-lumen-discover-rows':
+    '‘खोजें और जानें’ की डिफ़ॉल्ट पंक्तियाँ',
+  'lumen.settingsSearch.title.admin-lumen-config-json':
+    'lumen-config.json का एक्सपोर्ट और इंपोर्ट',
+  'lumen.settingsSearch.title.admin-notifications-email':
+    'सर्वर की ईमेल सूचनाएँ',
+  'lumen.settingsSearch.title.admin-notifications-discord':
+    'सर्वर की Discord सूचनाएँ',
+  'lumen.settingsSearch.title.admin-notifications-slack':
+    'सर्वर की Slack सूचनाएँ',
+  'lumen.settingsSearch.title.admin-notifications-telegram':
+    'सर्वर की Telegram सूचनाएँ',
+  'lumen.settingsSearch.title.admin-notifications-pushbullet':
+    'सर्वर की Pushbullet सूचनाएँ',
+  'lumen.settingsSearch.title.admin-notifications-pushover':
+    'सर्वर की Pushover सूचनाएँ',
+  'lumen.settingsSearch.title.admin-notifications-gotify':
+    'सर्वर की Gotify सूचनाएँ',
+  'lumen.settingsSearch.title.admin-notifications-ntfy':
+    'सर्वर की ntfy सूचनाएँ',
+  'lumen.settingsSearch.title.admin-notifications-webhook':
+    'सर्वर की Webhook सूचनाएँ',
+  'lumen.settingsSearch.title.admin-notifications-webpush':
+    'सर्वर की Web Push सूचनाएँ',
+  'lumen.settingsSearch.help.you-my-profile':
+    'अपने घर की प्रोफ़ाइल, अनुरोधों की सीमाएँ और हाल की प्लेबैक गतिविधि देखें।',
+  'lumen.settingsSearch.help.you-account-settings':
+    'अपनी पूरी खाता प्रोफ़ाइल, भाषा, अनुरोध फ़ोल्डर और पासवर्ड वाला पेज खोलें।',
+  'lumen.settingsSearch.help.you-display-name':
+    'अपनी प्रोफ़ाइल और अनुरोधों पर दिखने वाला नाम बदलें।',
+  'lumen.settingsSearch.help.you-email':
+    'अपने लोकल खाते से जुड़ा ईमेल पता अपडेट करें।',
+  'lumen.settingsSearch.help.you-theme':
+    'Lumen के लिए डार्क या लाइट थीम चुनें, या अपने डिवाइस की थीम इस्तेमाल करें।',
+  'lumen.settingsSearch.help.you-card-title-view':
+    'चुनें कि पोस्टर कार्ड के शीर्षक सिर्फ़ कर्सर ले जाने पर दिखें या हमेशा।',
+  'lumen.settingsSearch.help.you-display-language':
+    'Lumen के मेनू, बटन और संदेशों की भाषा चुनें।',
+  'lumen.settingsSearch.help.you-metadata-language':
+    'मीडिया के विवरण के लिए इस्तेमाल होने वाला मेटाडेटा भाषा कोड बदलें।',
+  'lumen.settingsSearch.help.you-regional-format':
+    'तारीख और संख्याएँ अपने पसंदीदा फ़ॉर्मैट में दिखाने के लिए दो अक्षरों वाला देश कोड सेट करें।',
+  'lumen.settingsSearch.help.you-discover-region':
+    'खोजें और जानें की पंक्तियों में सिर्फ़ चुने हुए देश या क्षेत्र में रिलीज़ हुए शीर्षक दिखाएँ।',
+  'lumen.settingsSearch.help.you-streaming-region':
+    'चुनें कि किस देश में उपलब्ध स्ट्रीमिंग सेवाएँ दिखाई जाएँ।',
+  'lumen.settingsSearch.help.you-discover-language':
+    'खोजें और जानें में शीर्षकों को उनकी मूल बोलचाल की भाषा के आधार पर फ़िल्टर करें।',
+  'lumen.settingsSearch.help.you-preferred-language-all':
+    'शीर्षकों और विवरणों के लिए अपनी डिफ़ॉल्ट पसंदीदा भाषा सेट करें।',
+  'lumen.settingsSearch.help.you-preferred-language-overrides':
+    'फ़िल्मों, श्रृंखलाओं, संगीत या पुस्तकों के लिए अलग-अलग पसंदीदा मेटाडेटा भाषा सेट करें।',
+  'lumen.settingsSearch.help.you-card-titles-detail':
+    'फ़िल्मों, श्रृंखलाओं, एल्बमों और पुस्तकों के पोस्टर पर शीर्षक कब दिखें, यह अलग-अलग तय करें।',
+  'lumen.settingsSearch.help.you-book-home-sections':
+    'खोजें और जानें में पुस्तकों और ऑडियोबुक की पंक्तियाँ चुनें और उनका क्रम बदलें।',
+  'lumen.settingsSearch.help.you-discover-rows':
+    'खोजें और जानें की होम स्क्रीन पर अलग-अलग शेल्फ़ दिखाएँ या छिपाएँ।',
+  'lumen.settingsSearch.help.you-reset-preferences':
+    'Lumen की थीम, प्लेबैक, अनुरोध और खोजें और जानें की पंक्तियों से जुड़ी प्राथमिकताएँ डिफ़ॉल्ट पर रीसेट करें।',
+  'lumen.settingsSearch.help.you-advanced-theme-overrides':
+    'हर CSS टोकन के लिए थीम का रंग बदलें या पहले से मौजूद थीम प्रीसेट लागू करें।',
+  'lumen.settingsSearch.help.you-quick-request':
+    'मीडिया पोस्टर पर सीधे त्वरित अनुरोध का बटन दिखाएँ, ताकि विवरण पेज खोलना न पड़े।',
+  'lumen.settingsSearch.help.you-whole-series':
+    'सीज़न खुद चुनने के बजाय डिफ़ॉल्ट रूप से टीवी श्रृंखला के सभी सीज़न का अनुरोध करें।',
+  'lumen.settingsSearch.help.you-narrator-choice':
+    'ऑडियोबुक का अनुरोध करते समय पसंदीदा वाचक चुनने का विकल्प दिखाएँ।',
+  'lumen.settingsSearch.help.you-request-options':
+    'त्वरित अनुरोध करते समय सर्वर, क्वालिटी प्रोफ़ाइल और रूट फ़ोल्डर चुनने के लिए पूछें।',
+  'lumen.settingsSearch.help.you-show-books':
+    'Lumen में खोजें और जानें और खोज, दोनों में पुस्तकें और ऑडियोबुक शामिल करें।',
+  'lumen.settingsSearch.help.you-request-limits':
+    'देखें कि मौजूदा कोटा अवधि में फ़िल्मों, टीवी श्रृंखलाओं और पुस्तकों के कितने अनुरोध बाकी हैं।',
+  'lumen.settingsSearch.help.you-streaming-subscriptions':
+    'अनुरोध की उपलब्धता के नियमों के लिए वे स्ट्रीमिंग सेवाएँ चुनें जिनकी सदस्यता आपके पास पहले से है।',
+  'lumen.settingsSearch.help.you-request-root-folders':
+    'हर मीडिया सेवा के लिए पसंदीदा डेस्टिनेशन रूट फ़ोल्डर चुनें।',
+  'lumen.settingsSearch.help.you-import-lists':
+    'शीर्षकों का अपने आप अनुरोध करने के लिए IMDb की वॉचलिस्ट, Goodreads की शेल्फ़ या Hardcover की सूचियाँ जोड़ें।',
+  'lumen.settingsSearch.help.you-watchlist-sync':
+    'वॉचलिस्ट में जोड़ी गई फ़िल्मों, टीवी श्रृंखलाओं, संगीत, पुस्तकों, कॉमिक्स या पत्रिकाओं का अपने आप अनुरोध करें।',
+  'lumen.settingsSearch.help.you-tv-watch-gate':
+    'तय करें कि टीवी श्रृंखला के अगले सीज़न देखने से पहले पिछले सीज़न पूरे करने ज़रूरी हों या नहीं।',
+  'lumen.settingsSearch.help.you-tv-episode-queue':
+    'तय करें कि टीवी श्रृंखला देखते समय कितने अगले एपिसोड अपने आप कतार में रहें।',
+  'lumen.settingsSearch.help.you-notifications':
+    'चुनें कि आपको कौन-सी निजी सूचनाएँ मिलें और वे किन माध्यमों से भेजी जाएँ।',
+  'lumen.settingsSearch.help.you-notification-email':
+    'चुनें कि अनुरोधों और मीडिया से जुड़ी किन गतिविधियों पर ईमेल सूचना भेजी जाए।',
+  'lumen.settingsSearch.help.you-notification-openpgp':
+    'भेजे जाने वाले सूचना ईमेल एन्क्रिप्ट करने के लिए OpenPGP की सार्वजनिक कुंजी जोड़ें।',
+  'lumen.settingsSearch.help.you-notification-discord':
+    'अपनी Discord यूज़र ID के ज़रिए मेंशन और सूचना भेजने वाली गतिविधियाँ सेट करें।',
+  'lumen.settingsSearch.help.you-notification-telegram':
+    'अपनी Telegram चैट ID जोड़ें और चुनें कि कौन-सी सूचनाएँ भेजी जाएँ।',
+  'lumen.settingsSearch.help.you-notification-pushbullet':
+    'अपना Pushbullet ऐक्सेस टोकन डालें और चुनें कि किन गतिविधियों पर सूचना मिले।',
+  'lumen.settingsSearch.help.you-notification-pushover':
+    'अपनी Pushover कुंजियाँ, अलर्ट की आवाज़ और सूचना भेजने वाली गतिविधियाँ सेट करें।',
+  'lumen.settingsSearch.help.you-notification-webpush':
+    'इस ब्राउज़र पर Web Push अलर्ट चालू करें और उन डिवाइसों को प्रबंधित करें जिन पर ये अलर्ट मिलते हैं।',
+  'lumen.settingsSearch.help.you-linked-accounts':
+    'साइन-इन के लिए जुड़े बाहरी प्रदाता और मीडिया सर्वर खाते देखें या उनका लिंक हटाएँ।',
+  'lumen.settingsSearch.help.you-link-media-server':
+    'सिंगल साइन-ऑन के लिए अपना Plex या Jellyfin खाता इस प्रोफ़ाइल से जोड़ें।',
+  'lumen.settingsSearch.help.you-link-identity-provider':
+    'अपने खाते से OpenID Connect पहचान प्रदाता जोड़ें।',
+  'lumen.settingsSearch.help.you-tracking-accounts':
+    'देखने का इतिहास और खोजें और जानें की रेटिंग सिंक करने के लिए Trakt, AniList या Simkl जोड़ें।',
+  'lumen.settingsSearch.help.you-music-player':
+    'चुनें कि ट्रैक या एल्बम पर ‘चलाएँ’ दबाने से कौन-सा ऐप खुले।',
+  'lumen.settingsSearch.help.you-music-previews':
+    'संगीत एल्बम का अनुरोध करने से पहले उसके छोटे ऑडियो प्रीव्यू सुनने की सुविधा चालू करें।',
+  'lumen.settingsSearch.help.you-library-tools':
+    'मेरा मीडिया, देखने की सूची, कैलेंडर, डाउनलोड और मुद्दे तुरंत खोलने के लिए लिंक।',
+  'lumen.settingsSearch.help.you-password':
+    'स्थानीय SeerrNG साइन-इन का पासवर्ड सेट करें या बदलें।',
+  'lumen.settingsSearch.help.you-client-tokens':
+    'सहायक ऐप्स या स्क्रिप्ट के लिए सीमित अनुमतियों वाले निजी API टोकन बनाएँ।',
+  'lumen.settingsSearch.help.you-saved-client-tokens':
+    'सक्रिय क्लाइंट टोकन देखें और जिन पर अब भरोसा नहीं है, उन्हें रद्द करें।',
+  'lumen.settingsSearch.help.you-permissions-view':
+    'देखें कि एडमिन ने आपके खाते को कौन-सी अनुमतियाँ दी हैं।',
+  'lumen.settingsSearch.help.you-maturity-controls':
+    'इस खाते के लिए सामग्री की आयु रेटिंग के आधार पर पाबंदियाँ और वयस्क सामग्री की पहुँच तय करें।',
+  'lumen.settingsSearch.help.you-media-server-info':
+    'देखें कि आपके खाते के लिए कौन-सा मीडिया सर्वर इंस्टेंस कॉन्फ़िगर किया गया है।',
+  'lumen.settingsSearch.help.admin-setup-guide':
+    'मीडिया सर्वर, लाइब्रेरी, डाउनलोड क्लाइंट और सेवाओं का शुरुआती सेटअप चरण दर चरण पूरा करें।',
+  'lumen.settingsSearch.help.admin-general':
+    'अपने इंस्टेंस का शीर्षक, सार्वजनिक URL, साइन-इन के तरीके और इंटरफ़ेस की डिफ़ॉल्ट सेटिंग तय करें।',
+  'lumen.settingsSearch.help.admin-application-title':
+    'शीर्षकों, ईमेल और हेडर में दिखने वाला सर्वर का नाम सेट करें।',
+  'lumen.settingsSearch.help.admin-application-url':
+    'ईमेल, न्योतों और सूचनाओं के लिंक में इस्तेमाल होने वाला सार्वजनिक बेस URL सेट करें।',
+  'lumen.settingsSearch.help.admin-youtube-url':
+    'ट्रेलर लिंक अपने सर्वर पर होस्ट किए गए Invidious या YouTube फ़्रंटएंड के URL से खोलें।',
+  'lumen.settingsSearch.help.admin-default-interface':
+    'चुनें कि विज़िटर सबसे पहले पूरा SeerrNG, साथ में उपलब्ध Lumen या स्टैंडअलोन Lumen देखें।',
+  'lumen.settingsSearch.help.admin-enforce-default-frontend':
+    'सभी विज़िटर को तय किए गए डिफ़ॉल्ट इंटरफ़ेस पर भेजें और उन्हें इंटरफ़ेस बदलने न दें।',
+  'lumen.settingsSearch.help.admin-lock-lumen-non-admins':
+    'बिना साइन-इन वाले विज़िटर और गैर-एडमिन उपयोगकर्ताओं को क्लासिक SeerrNG पेजों से साथ में उपलब्ध Lumen पर भेजें और साइन-इन पेज पर SeerrNG के लिंक छिपाएँ।',
+  'lumen.settingsSearch.help.admin-other-users-availability':
+    'तय करें कि सदस्य दूसरे खातों से अनुरोध की गई सामग्री की उपलब्धता देख सकें या नहीं।',
+  'lumen.settingsSearch.help.admin-cache-images':
+    'TMDB के पोस्टर और अवतार SeerrNG सर्वर के ज़रिए दिखाएँ और वहीं कैश करें।',
+  'lumen.settingsSearch.help.admin-version-check':
+    'GitHub रिलीज़ में समय-समय पर SeerrNG के नए वर्शन की जाँच करें।',
+  'lumen.settingsSearch.help.admin-api-key':
+    'ऑटोमेशन टूल में इस्तेमाल होने वाली पूरे सर्वर की API कुंजी देखें, कॉपी करें या फिर से बनाएँ।',
+  'lumen.settingsSearch.help.admin-spotify-import':
+    'Spotify क्लाइंट के क्रेडेंशियल सेट करें ताकि उपयोगकर्ता Spotify की प्लेलिस्ट और एल्बम इंपोर्ट कर सकें।',
+  'lumen.settingsSearch.help.admin-download-path-mappings':
+    'रिमोट Radarr, Sonarr, Lidarr या Bookshelf के लाइब्रेरी पाथ को स्थानीय रीड-ओनली माउंट से जोड़ें।',
+  'lumen.settingsSearch.help.admin-users':
+    'खाते देखें, हर उपयोगकर्ता की अनुमतियाँ, कोटा और श्रेणियाँ बदलें या उपयोगकर्ताओं को हटाएँ।',
+  'lumen.settingsSearch.help.admin-user-actions':
+    'उपयोगकर्ताओं को सीधे अपने मीडिया सर्वर से इंपोर्ट करें या ईमेल और पासवर्ड वाले स्थानीय खाते बनाएँ।',
+  'lumen.settingsSearch.help.admin-default-permissions':
+    'नए बनाए या इंपोर्ट किए गए उपयोगकर्ता खातों के लिए डिफ़ॉल्ट अनुमति मास्क सेट करें।',
+  'lumen.settingsSearch.help.admin-local-login':
+    'उपयोगकर्ताओं को ईमेल या उपयोगकर्ता नाम और SeerrNG पासवर्ड से साइन इन करने दें।',
+  'lumen.settingsSearch.help.admin-media-server-login':
+    'Plex, Jellyfin या Emby के क्रेडेंशियल से साइन इन करने दें।',
+  'lumen.settingsSearch.help.admin-new-plex-login':
+    'Plex सर्वर के दोस्तों के पहली बार साइन इन करने पर उनके खाते अपने-आप बनाएँ।',
+  'lumen.settingsSearch.help.admin-jellyfin-quick-connect':
+    'Jellyfin उपयोगकर्ताओं के लिए पासवर्ड की जगह Quick Connect कोड से साइन इन करना ज़रूरी करें।',
+  'lumen.settingsSearch.help.admin-restrict-admin-signin':
+    'एडमिन साइन-इन को भरोसेमंद LAN सबनेट या VPN की CIDR रेंज तक सीमित करें।',
+  'lumen.settingsSearch.help.admin-allowed-admin-networks':
+    'एडमिन साइन-इन के लिए अनुमति वाले IP पते और CIDR रेंज दर्ज करें।',
+  'lumen.settingsSearch.help.admin-age-gate':
+    'पाबंदी वाले खातों से वयस्क सामग्री और ऊँची आयु रेटिंग वाले शीर्षक सर्वर पर ही छिपाएँ।',
+  'lumen.settingsSearch.help.admin-age-gate-default':
+    'जिन खातों के लिए अलग से कोई सेटिंग तय नहीं की गई है, उन पर आयु संबंधी पाबंदियाँ अपने-आप लागू करें।',
+  'lumen.settingsSearch.help.admin-age-gate-country':
+    'चुनें कि फ़िल्मों और टीवी की आयु रेटिंग किस देश के प्रमाणन बोर्ड के अनुसार तय होगी।',
+  'lumen.settingsSearch.help.admin-request-defaults':
+    'पूरे इंस्टेंस के लिए 4K, श्रृंखला के चुनिंदा सीज़न और विशेष एपिसोड के अनुरोधों के नियम तय करें। यह भी तय करें कि अनुरोध से पहले पिछला सीज़न देखना ज़रूरी है या नहीं।',
+  'lumen.settingsSearch.help.admin-4k-requests':
+    'पूरे इंस्टेंस में 4K फ़िल्मों और श्रृंखलाओं के अनुरोध चालू या बंद करें।',
+  'lumen.settingsSearch.help.admin-partial-requests':
+    'उपयोगकर्ताओं को पूरी टीवी श्रृंखला की जगह अलग-अलग सीज़न का अनुरोध करने दें।',
+  'lumen.settingsSearch.help.admin-special-episodes':
+    'नियमित टीवी सीज़न के साथ सीज़न 0 के विशेष एपिसोड का भी अनुरोध करने दें।',
+  'lumen.settingsSearch.help.admin-track-episode-availability':
+    'मीडिया सर्वर से सिंक हुई हर एपिसोड की उपलब्धता की स्थिति पर नज़र रखें।',
+  'lumen.settingsSearch.help.admin-tv-watch-gate-global':
+    'किसी टीवी श्रृंखला के आगे के सीज़न का अनुरोध करने से पहले उपयोगकर्ताओं के लिए पिछला सीज़न पूरा देखना ज़रूरी करें।',
+  'lumen.settingsSearch.help.admin-person-bulk-requests':
+    'किसी व्यक्ति की फ़िल्मों की सूची में शामिल सभी फ़िल्मों का एक साथ अनुरोध करने दें।',
+  'lumen.settingsSearch.help.admin-default-quotas':
+    'हर मीडिया प्रकार के लिए पूरे इंस्टेंस पर लागू अनुरोध सीमा और उसकी रोलिंग अवधि (दिनों में) तय करें।',
+  'lumen.settingsSearch.help.admin-available-categories':
+    'फ़िल्में, टीवी, संगीत, पुस्तकें, कॉमिक्स, पत्रिकाएँ, वयस्क और सॉफ्टवेयर श्रेणियाँ पूरे इंस्टेंस के लिए चालू या बंद करें।',
+  'lumen.settingsSearch.help.admin-default-user-categories':
+    'चुनें कि नए उपयोगकर्ताओं के लिए कौन-सी मीडिया श्रेणियाँ डिफ़ॉल्ट रूप से चालू रहेंगी।',
+  'lumen.settingsSearch.help.admin-override-rules':
+    'नियमों से मेल खाने वाले अनुरोधों को Radarr, Sonarr, Lidarr या Bookshelf की तय प्रोफ़ाइल और फ़ोल्डरों पर भेजें।',
+  'lumen.settingsSearch.help.admin-media-libraries':
+    'Plex, Jellyfin या Emby की कनेक्शन सेटिंग तय करें और चुनें कि कौन-सी लाइब्रेरी स्कैन होंगी।',
+  'lumen.settingsSearch.help.admin-full-library-scan':
+    'मीडिया सर्वर की सभी चालू लाइब्रेरी में उपलब्धता की पूरी जाँच शुरू या रद्द करें।',
+  'lumen.settingsSearch.help.admin-jellystat':
+    'Jellyfin और Emby के प्लेबैक आँकड़े और देखने का इतिहास दिखाने के लिए Jellystat कनेक्ट करें।',
+  'lumen.settingsSearch.help.admin-navidrome':
+    'संगीत लाइब्रेरी की उपलब्धता और प्लेबैक डेटा सिंक करने के लिए Navidrome कनेक्ट करें।',
+  'lumen.settingsSearch.help.admin-audiobookshelf':
+    'पुस्तकों और ऑडियोबुक की लाइब्रेरी सिंक करने और प्लेबैक लिंक पाने के लिए Audiobookshelf कनेक्ट करें।',
+  'lumen.settingsSearch.help.admin-kavita':
+    'अपनी लाइब्रेरी की पुस्तकों, मांगा, कॉमिक्स और पत्रिकाओं को सिंक करने के लिए Kavita कनेक्ट करें।',
+  'lumen.settingsSearch.help.admin-readmeabook':
+    'ऑडियोबुक की उपलब्धता पर नज़र रखने या उनके लिए अनुरोध भेजने के लिए ReadMeABook कनेक्ट करें।',
+  'lumen.settingsSearch.help.admin-reader-delivery':
+    'Grimmory या Bookorbit रीडर इंस्टेंस कनेक्ट करें और Kobo या OPDS रीडर की शेल्फ़ प्रबंधित करें।',
+  'lumen.settingsSearch.help.admin-managed-shelves':
+    'प्रबंधित Kobo संग्रह और ई-रीडर पर सामग्री भेजने वाली शेल्फ़ देखें और हटाएँ।',
+  'lumen.settingsSearch.help.admin-library-migration':
+    'पुस्तक या ऑडियोबुक फ़ाइलों को BookshelfNG के रूट फ़ोल्डरों के बीच सुरक्षित रूप से ले जाने से पहले उसका पूर्वावलोकन करें।',
+  'lumen.settingsSearch.help.admin-radarr':
+    'सामान्य और 4K फ़िल्मों के लिए ऑटोमेशन सेट करने हेतु Radarr इंस्टेंस कॉन्फ़िगर करें।',
+  'lumen.settingsSearch.help.admin-sonarr':
+    'टीवी श्रृंखलाओं और ऐनिमे के लिए ऑटोमेशन सेट करने हेतु Sonarr इंस्टेंस कॉन्फ़िगर करें।',
+  'lumen.settingsSearch.help.admin-lidarr':
+    'एल्बम और संगीत के लिए ऑटोमेशन सेट करने हेतु Lidarr इंस्टेंस कॉन्फ़िगर करें।',
+  'lumen.settingsSearch.help.admin-aurral':
+    'म्यूज़िक ट्रैक, प्लेलिस्ट और ब्राउज़र में प्लेबैक के लिए Aurral कनेक्शन सेट करें।',
+  'lumen.settingsSearch.help.admin-books':
+    'पुस्तकों और ऑडियोबुक के अनुरोधों के लिए BookshelfNG, Readarr, Bindery या Bookorbit सेवाएँ सेट करें।',
+  'lumen.settingsSearch.help.admin-lazylibrarian':
+    'ई-पुस्तकों और ऑडियोबुक के अनुरोधों को स्वचालित करने के लिए LazyLibrarian इंस्टेंस सेट करें।',
+  'lumen.settingsSearch.help.admin-mylar':
+    'कॉमिक्स के अंकों और श्रृंखलाओं के लिए Mylar3 सेवाएँ सेट करें।',
+  'lumen.settingsSearch.help.admin-kapowarr':
+    'डिजिटल कॉमिक्स के संग्रहों के लिए Kapowarr सेवाएँ सेट करें।',
+  'lumen.settingsSearch.help.admin-backissue':
+    'कॉमिक्स और पत्रिकाओं के अंकों के लिए BackIssue इंस्टेंस सेट करें।',
+  'lumen.settingsSearch.help.admin-whisparr':
+    'वयस्क श्रेणी के मीडिया अनुरोधों के लिए Whisparr v3 सेवाएँ सेट करें।',
+  'lumen.settingsSearch.help.admin-sportarr':
+    'खेल आयोजनों और उनकी स्वचालित रिकॉर्डिंग के लिए Sportarr कनेक्शन सेट करें।',
+  'lumen.settingsSearch.help.admin-tunerr':
+    'लाइव टीवी गाइड फ़ीड, चैनलों का मिलान और Sportarr गाइड सिंक करने के लिए Tunerr कनेक्ट करें।',
+  'lumen.settingsSearch.help.admin-soulseek':
+    'संगीत हासिल करने के लिए Soulseek इंटीग्रेशन सेट करें।',
+  'lumen.settingsSearch.help.admin-software-acquisition':
+    'Romarr, Questarr और एमुलेशन कैटलॉग सेट करें, साथ ही Steam लाइब्रेरी इंपोर्ट करने के क्रेडेंशियल तय करें।',
+  'lumen.settingsSearch.help.admin-recognition':
+    'साझा करके अनुरोध भेजने की सुविधा, लोकल OCR से टेक्स्ट पढ़ना और अपलोड किए गए स्क्रीनशॉट से विज़न AI की मदद से मिलान करना चालू करें।',
+  'lumen.settingsSearch.help.admin-swipe':
+    'सुझावों के लिए स्वाइप मोड चालू करें और Anthropic या OpenAI के सुझाव मॉडल सेट करें।',
+  'lumen.settingsSearch.help.admin-prowlarr':
+    'इंटरैक्टिव इंडेक्सर खोज, श्रेणियों का मिलान और इंडेक्सर की समस्याओं की जाँच के लिए Prowlarr कनेक्ट करें।',
+  'lumen.settingsSearch.help.admin-prowlarr-search-limits':
+    'तय करें कि एक उपयोगकर्ता Prowlarr में प्रति मिनट कितनी इंडेक्सर खोजें कर सकता है।',
+  'lumen.settingsSearch.help.admin-download-clients':
+    'डाउनलोड की मौजूदा स्थिति देखने के लिए qBittorrent, Transmission, Deluge, rTorrent, SABnzbd या TorrentNG कनेक्ट करें।',
+  'lumen.settingsSearch.help.admin-download-refresh':
+    'तय करें कि SeerrNG कनेक्ट किए गए डाउनलोड क्लाइंट से प्रगति की जानकारी कितनी बार ले।',
+  'lumen.settingsSearch.help.admin-connection-hosts':
+    'Docker या LAN की आंतरिक सेवाओं के URL में दोबारा इस्तेमाल के लिए होस्टनेम और IP पते सहेजें।',
+  'lumen.settingsSearch.help.admin-discovery-credentials':
+    'Trakt, AniList और Simkl इंटीग्रेशन के लिए सर्वर API क्रेडेंशियल सेट करें।',
+  'lumen.settingsSearch.help.admin-discovery-regions':
+    '‘खोजें और जानें’ और स्ट्रीमिंग के डिफ़ॉल्ट क्षेत्र तय करें, और चुनें कि कौन-से जॉनर या क्षेत्र दिखेंगे।',
+  'lumen.settingsSearch.help.admin-automatic-blocklist':
+    'ब्लॉक किए गए TMDB टैग या जॉनर से मेल खाने वाले टाइटल ‘खोजें और जानें’ में अपने आप छिपाएँ।',
+  'lumen.settingsSearch.help.admin-streaming-policy':
+    'जब उपयोगकर्ता किसी ऐसे टाइटल का अनुरोध करें जो उनकी स्ट्रीमिंग सेवाओं पर पहले से उपलब्ध है, तो अनुरोध रोकें या उन्हें चेतावनी दें।',
+  'lumen.settingsSearch.help.admin-curated-packs':
+    'अलग-अलग खोज स्रोतों में टाइटल का मिलान ठीक करने वाले साझा JSON पैक प्रकाशित करें या हटाएँ।',
+  'lumen.settingsSearch.help.admin-metadata-video':
+    'चुनें कि टीवी श्रृंखलाओं और ऐनिमे का मेटाडेटा TMDB से आए या TheTVDB से।',
+  'lumen.settingsSearch.help.admin-metadata-music':
+    'MusicBrainz और Cover Art Archive के लिए एक साथ और प्रति सेकंड भेजे जाने वाले अनुरोधों की संख्या तय करें।',
+  'lumen.settingsSearch.help.admin-metadata-books':
+    'पुस्तकों के अनुरोध केवल उन सत्यापित संस्करणों के लिए स्वीकार करें जिनके तीन-अक्षरीय भाषा कोड चुने गए हैं।',
+  'lumen.settingsSearch.help.admin-metadata-credentials':
+    'TVDB, MusicBrainz और Cover Art Archive के लिए वैकल्पिक API टोकन या संपर्क स्ट्रिंग दर्ज करें।',
+  'lumen.settingsSearch.help.admin-member-experience':
+    'इस इंस्टेंस की ब्रैंडिंग, सदस्यों की डिफ़ॉल्ट प्राथमिकताएँ, सेटिंग लॉक और ‘आप’ पेज की दृश्यता तय करें।',
+  'lumen.settingsSearch.help.admin-lumen-signin-server':
+    'मीडिया सर्वर के उत्पाद का नाम, साइन इन बटनों की व्यवस्था और सहयोगी सेवाओं के लिंक अपनी पसंद के अनुसार बदलें।',
+  'lumen.settingsSearch.help.admin-lumen-login-full-seerr':
+    'साइन इन पेज पर एक बटन दिखाता है, जिससे पूरा SeerrNG खुलता है। उपयोगकर्ताओं को Lumen में रखने के लिए इसे बंद करें।',
+  'lumen.settingsSearch.help.admin-lumen-branding':
+    'Lumen का ब्रैंड नाम तय करें, अपना लोगो और टैब आइकन अपलोड करें और लोगो का फ़्रेम चुनें।',
+  'lumen.settingsSearch.help.admin-lumen-defaults':
+    'सभी के लिए डिफ़ॉल्ट थीम और अनुरोधों के चालू-बंद विकल्प तय करें, या सेटिंग लॉक करें ताकि सदस्य उन्हें बदल न सकें।',
+  'lumen.settingsSearch.help.admin-lumen-discover-rows':
+    'सदस्य खातों में तय करें कि ‘खोजें और जानें’ की कौन-सी पंक्तियाँ डिफ़ॉल्ट रूप से दिखें और उनकी कौन-सी सेटिंग लॉक रहें।',
+  'lumen.settingsSearch.help.admin-lumen-music-apps':
+    'चुनें कि सदस्यों को कौन-से संगीत प्लेयर (Plex, Aurral, Hearth) दिखें और डिफ़ॉल्ट प्लेयर कौन-सा हो।',
+  'lumen.settingsSearch.help.admin-lumen-you-page':
+    'गैर-प्रशासक सदस्यों से ‘आप’ पेज के चुनिंदा सेक्शन या पूरा पेज छिपाएँ।',
+  'lumen.settingsSearch.help.admin-lumen-config-json':
+    'सभी के लिए बदलाव सेव करें, lumen-config.json कॉपी या डाउनलोड करें, या मौजूदा कॉन्फ़िगरेशन फ़ाइल इंपोर्ट करें।',
+  'lumen.settingsSearch.help.admin-notifications-email':
+    'ईमेल अलर्ट के लिए सभी पर लागू होने वाली SMTP सेटिंग, प्रेषक की पहचान, एन्क्रिप्शन और PGP हस्ताक्षर सेट करें।',
+  'lumen.settingsSearch.help.admin-notifications-discord':
+    'Discord वेबहुक का URL जोड़ें और चुनें कि सर्वर की कौन-सी घटनाएँ पोस्ट हों।',
+  'lumen.settingsSearch.help.admin-notifications-slack':
+    'Slack वेबहुक का URL जोड़ें और चैनल के लिए इंटरैक्टिव या केवल जानकारी देने वाले अलर्ट सेट करें।',
+  'lumen.settingsSearch.help.admin-notifications-telegram':
+    'सर्वर की अपने-आप भेजी जाने वाली सूचनाओं के लिए Telegram बॉट का टोकन और चैट ID सेट करें।',
+  'lumen.settingsSearch.help.admin-notifications-pushbullet':
+    'पूरे सर्वर के लिए Pushbullet एक्सेस टोकन और चैनल टैग सेट करें।',
+  'lumen.settingsSearch.help.admin-notifications-pushover':
+    'मोबाइल पुश सूचनाओं के लिए Pushover की ऐप्लिकेशन और उपयोगकर्ता कुंजियाँ सेट करें।',
+  'lumen.settingsSearch.help.admin-notifications-gotify':
+    'अपने होस्ट किए गए Gotify सर्वर का URL और ऐप्लिकेशन टोकन जोड़ें।',
+  'lumen.settingsSearch.help.admin-notifications-ntfy':
+    'सर्वर URL और टॉपिक देकर ntfy पर अलर्ट भेजें। प्रमाणीकरण वैकल्पिक है।',
+  'lumen.settingsSearch.help.admin-notifications-webhook':
+    'कस्टम हेडर के साथ किसी HTTP वेबहुक एंडपॉइंट पर कस्टम JSON पेलोड भेजें।',
+  'lumen.settingsSearch.help.admin-notifications-webpush':
+    'इस इंस्टेंस के सभी उपयोगकर्ताओं के लिए ब्राउज़र में Web Push सूचनाएँ चालू करें।',
+  'lumen.settingsSearch.help.admin-network':
+    'CSRF सुरक्षा, IPv4 की प्राथमिकता, विश्वसनीय प्रॉक्सी, टाइमआउट, आउटबाउंड प्रॉक्सी और HTTPS सेट करें।',
+  'lumen.settingsSearch.help.admin-csrf-protection':
+    'HTTPS पर चलते समय, दूसरी साइटों से आने वाले ऐसे ब्राउज़र अनुरोध अस्वीकार करें जो सर्वर की स्थिति बदलते हैं।',
+  'lumen.settingsSearch.help.admin-force-ipv4':
+    'बाहरी सेवाओं से कनेक्ट करते समय IPv6 से पहले IPv4 पतों का समाधान करें।',
+  'lumen.settingsSearch.help.admin-trust-proxy':
+    'जब SeerrNG, nginx, Caddy या Traefik के पीछे चल रहा हो, तब फ़ॉरवर्ड किए गए क्लाइंट हेडर पर भरोसा करें।',
+  'lumen.settingsSearch.help.admin-api-timeout':
+    'तय करें कि SeerrNG बाहरी API के जवाब के लिए ज़्यादा से ज़्यादा कितने सेकंड इंतज़ार करे।',
+  'lumen.settingsSearch.help.admin-dns-cache-settings':
+    'मेमोरी में DNS कैशिंग चालू करें और TTL की न्यूनतम या अधिकतम सीमा बदलें।',
+  'lumen.settingsSearch.help.admin-outbound-proxy':
+    'सेवाओं का आउटगोइंग HTTP और HTTPS ट्रैफ़िक किसी HTTP या SOCKS प्रॉक्सी के ज़रिए भेजें।',
+  'lumen.settingsSearch.help.admin-proxy-password':
+    'आउटबाउंड प्रॉक्सी के प्रमाणीकरण का पासवर्ड बदलें या हटाएँ।',
+  'lumen.settingsSearch.help.admin-proxy-bypass':
+    'लोकल सबनेट या सूची में दिए गए होस्टनामों के लिए आउटबाउंड प्रॉक्सी का इस्तेमाल न करें।',
+  'lumen.settingsSearch.help.admin-https-tls':
+    'स्व-हस्ताक्षरित या कस्टम प्रमाणपत्र के साथ सीधे SeerrNG सर्वर में HTTPS चालू करें।',
+  'lumen.settingsSearch.help.admin-jobs':
+    'cron शेड्यूल देखें, जॉब मैन्युअल रूप से चलाएँ, उन्हें रोककर रखें या चल रहे बैकग्राउंड कार्य रद्द करें।',
+  'lumen.settingsSearch.help.admin-logs':
+    'लाइव सर्वर लॉग में खोजें, गंभीरता के स्तर के हिसाब से फ़िल्टर करें और लॉग एंट्री कॉपी करें।',
+  'lumen.settingsSearch.help.admin-caches':
+    'API जवाबों की कैश हिट दरों पर नज़र रखें और अलग-अलग कैश खाली करें।',
+  'lumen.settingsSearch.help.admin-image-caches':
+    'कैश में मौजूद TMDB इमेज और अवतार की संख्या और उनकी डिस्क खपत देखें।',
+  'lumen.settingsSearch.help.admin-dns-cache-stats':
+    'रनटाइम पर DNS लुकअप कैश के आँकड़े और हिट दरें देखें।',
+  'lumen.settingsSearch.help.admin-about':
+    'सर्वर का वर्शन, कमिट की स्थिति, समय क्षेत्र, रिलीज़ नोट और श्रेय देखें।',
+  'lumen.adminSettings.lockNonAdminsTitle': 'गैर-प्रशासकों को Lumen में रखें',
+  'lumen.adminSettings.lockNonAdminsHelp':
+    'साइन इन न करने वाले आगंतुकों और गैर-प्रशासकों को क्लासिक SeerrNG पेजों से साथ में शामिल Lumen पर भेजें और साइन-इन पेज पर SeerrNG के लिंक छिपाएँ।',
+  'lumen.adminSettings.generalSettingsLink': 'सामान्य सेटिंग्स',
+  'lumen.adminSettings.signInMethodsTitle': 'साइन-इन के तरीके',
+  'lumen.adminSettings.signInMethodsHelp':
+    'साइन-इन के तरीके (सिर्फ़ Plex, लोकल और OpenID) साइन-इन के तरीकों की सेटिंग्स में तय किए जाते हैं।',
+  'lumen.adminSettings.signInMethodsLink': 'साइन-इन के तरीके',
+  'lumen.settingsSearch.help.admin-lumen-lock-non-admins':
+    'साइन इन न करने वाले आगंतुकों और गैर-प्रशासकों को क्लासिक SeerrNG पेजों से साथ में शामिल Lumen पर भेजें और साइन-इन पेज पर SeerrNG के लिंक छिपाएँ।',
+  'lumen.settingsSearch.help.admin-lumen-signin-methods':
+    'साइन-इन के तरीके (सिर्फ़ Plex, लोकल और OpenID) साइन-इन के तरीकों की सेटिंग्स में तय किए जाते हैं।',
+  'lumen.experience.template.simple.name': 'सरल',
+  'lumen.experience.template.simple.description':
+    'इसमें ‘खोजें और जानें’, खोज, अनुरोध और ‘आप’ की ज़रूरी सेटिंग्स हैं। उन्नत टूल, विकल्प चुनने वाले कंट्रोल, रेटिंग पॉपओवर और अतिरिक्त सेक्शन छिपे रहते हैं।',
+  'lumen.experience.template.standard.name': 'मानक',
+  'lumen.experience.template.standard.description':
+    'Lumen का डिफ़ॉल्ट अनुभव, जिसमें निजी बदलावों की सुविधा चालू है और कोई अतिरिक्त पाबंदी नहीं है।',
+  'lumen.experience.template.full.name': 'पूरा',
+  'lumen.experience.template.full.description':
+    'वे सभी कैटलॉग, ‘खोजें और जानें’ की पंक्तियाँ, विकल्प चुनने वाले कंट्रोल और ‘आप’ के सेक्शन दिखाता है, जिन्हें इस्तेमाल करने की अनुमति खाते को है।',
+  'lumen.experience.menu.discoverHelp':
+    'मुख्य होम फ़ीड, जिसमें चुनी हुई सामग्री की पंक्तियाँ और सुझाव हैं।',
+  'lumen.experience.menu.searchHelp':
+    'खोज बॉक्स, फ़ोन पर खोज टैब और /search पेज।',
+  'lumen.experience.menu.moviesHelp':
+    'साइडबार में ‘फ़िल्में देखें’ और ‘खोजें और जानें’ में फ़िल्मों का फ़िल्टर बटन।',
+  'lumen.experience.menu.seriesHelp':
+    'साइडबार में ‘श्रृंखला देखें’ और ‘खोजें और जानें’ में श्रृंखला का फ़िल्टर बटन।',
+  'lumen.experience.menu.booksHelp':
+    'नेविगेशन, ‘खोजें और जानें’ और खोज में पुस्तकें श्रेणी।',
+  'lumen.experience.menu.audiobooksHelp':
+    'नेविगेशन, ‘खोजें और जानें’ और खोज में ऑडियोबुक श्रेणी।',
+  'lumen.experience.menu.musicHelp': 'संगीत का कैटलॉग और अनुरोध पेज।',
+  'lumen.experience.menu.podcastsHelp': 'पॉडकास्ट का कैटलॉग और अनुरोध पेज।',
+  'lumen.experience.menu.comicsHelp': 'कॉमिक्स का कैटलॉग और अनुरोध पेज।',
+  'lumen.experience.menu.magazinesHelp': 'पत्रिकाओं का कैटलॉग और अनुरोध पेज।',
+  'lumen.experience.menu.gamesHelp': 'गेम का कैटलॉग, गेम खोजक और ‘मेरे गेम’।',
+  'lumen.experience.menu.softwareHelp':
+    '‘गेम’ के तहत सॉफ्टवेयर का अनुरोध करने का विकल्प।',
+  'lumen.experience.menu.patchesHelp':
+    'ROM के अनुवाद और प्रशंसकों के बनाए पैच का सेक्शन।',
+  'lumen.experience.menu.sportsHelp': 'खेल आयोजनों का कैटलॉग और उनके अनुरोध।',
+  'lumen.experience.menu.adultHelp':
+    'वयस्क श्रेणी (खाते को इसकी अनुमति भी चाहिए)।',
+  'lumen.experience.menu.bookRecommendationsHelp':
+    'AI और मिलती-जुलती पुस्तकों पर आधारित निजी पुस्तक सुझावों का पेज।',
+  'lumen.experience.menu.collectorPicksHelp': 'समुदाय के चुने हुए संगीत एल्बम।',
+  'lumen.experience.menu.shareHelp':
+    'मीडिया की पहचान करने के लिए लिंक या फ़ाइल हैश पेस्ट करें।',
+  'lumen.experience.menu.requestsHelp':
+    'अनुरोध इनबॉक्स का टैब और साइडबार में उसका लिंक।',
+  'lumen.experience.menu.followingHelp':
+    'फ़ॉलो किए गए कलाकार और लेखक, और उनकी आने वाली रिलीज़ के अलर्ट।',
+  'lumen.experience.menu.downloadsHelp':
+    'सक्रिय डाउनलोड की कतार (इसके लिए भी अनुमति चाहिए)।',
+  'lumen.experience.menu.indexerSearchHelp':
+    'रिलीज़ की सीधी खोज (इसके लिए भी अनुमति चाहिए)।',
+  'lumen.experience.menu.issuesHelp':
+    'प्लेबैक और फ़ाइलों से जुड़ी रिपोर्ट की गई समस्याओं की सूची।',
+  'lumen.experience.menu.blocklistHelp':
+    'ब्लॉक किए गए शीर्षकों की सूची (इसके लिए भी अनुमति चाहिए)।',
+  'lumen.experience.menu.watchlistHelp':
+    'सिंक की गई वॉचलिस्ट के शीर्षकों का पेज।',
+  'lumen.experience.menu.myMediaHelp':
+    'मीडिया लाइब्रेरी में पहले से उपलब्ध सामग्री देखें।',
+  'lumen.experience.menu.swipeHelp':
+    'फ़िल्में और श्रृंखला जल्दी चुनने के लिए स्वाइप करने वाले कार्ड।',
+  'lumen.experience.menu.watchSessionsHelp':
+    'घर के सदस्यों के साथ देखने के सत्रों के लिए वोटिंग।',
+  'lumen.experience.menu.recordingsHelp':
+    'लाइव टीवी सेट होने पर उसकी DVR रिकॉर्डिंग।',
+  'lumen.experience.menu.calendarHelp': 'आगामी एपिसोड और रिलीज़ का कैलेंडर।',
+  'lumen.experience.menu.comingSoonHelp':
+    'साइडबार में «जल्द आ रहा है» का अलग पेज।',
+  'lumen.experience.menu.providersHelp':
+    'स्ट्रीमिंग सेवा के हिसाब से कैटलॉग देखें।',
+  'lumen.experience.menu.youHelp':
+    'निजी सेटिंग्स की जगह (इसे छिपाने पर अवतार से «मेरी प्रोफ़ाइल» खुलेगी)।',
+  'lumen.experience.area.menu': 'मेनू',
+  'lumen.experience.area.discover': 'खोजें और जानें',
+  'lumen.experience.area.requesting': 'अनुरोध करना',
+  'lumen.experience.area.youPage': '«आप» पेज',
+  'lumen.experience.area.settings': 'सेटिंग्स',
+  'lumen.experience.membersSee': 'सदस्यों को दिखता है',
+  'lumen.experience.hidden': 'छिपा हुआ',
+  'lumen.experience.changed': 'बदला गया',
+  'lumen.experience.revertChoice': 'बदलाव वापस लें',
+  'lumen.experience.profileName': 'प्रोफ़ाइल का नाम',
+  'lumen.experience.basedOn': '{template} पर आधारित',
+  'lumen.experience.previewAs': '{name} के तौर पर देखें',
+  'lumen.experience.resetToTemplate': '{template} पर रीसेट करें',
+  'lumen.experience.overridesIntro':
+    'ये बदलाव {profile} की सेटिंग्स पर सिर्फ़ इस व्यक्ति के लिए लागू होते हैं।',
+  'lumen.experience.clearChanges': 'बदलाव हटाएँ',
+  'lumen.experience.areasLabel': 'अनुभव के हिस्से',
+  'lumen.experience.discover.configuredShelves':
+    '«खोजें और जानें» के लिए सेट की गई शेल्फ़',
+  'lumen.experience.discover.configuredShelvesHelp':
+    '«खोजें और जानें» में एडमिन की सेट की हुई कस्टम पंक्तियाँ।',
+  'lumen.experience.discover.bookShelves': 'पुस्तकों और ऑडियोबुक की शेल्फ़',
+  'lumen.experience.discover.bookShelvesHelp':
+    '«खोजें और जानें» में दिखने वाली निजी पठन शेल्फ़।',
+  'lumen.experience.discover.ratingsPopover': 'कार्ड पर रेटिंग के पॉप-अप',
+  'lumen.experience.discover.ratingsPopoverHelp':
+    'फ़िल्मों और श्रृंखलाओं के कार्ड पर स्कोर बैज पर कर्सर ले जाने या टैप करने से रेटिंग का ब्यौरा दिखता है।',
+  'lumen.experience.requesting.serverQualityPicker':
+    'सर्वर, क्वालिटी और 4K का चुनाव',
+  'lumen.experience.requesting.serverQualityPickerHelp':
+    'अनुमति वाले सदस्यों को Radarr/Sonarr/Readarr सर्वर, 4K या HD, क्वालिटी प्रोफ़ाइल और रूट फ़ोल्डर चुनने दें।',
+  'lumen.experience.requesting.seasonPicker': 'सीज़न और एपिसोड का चुनाव',
+  'lumen.experience.requesting.seasonPickerHelp':
+    'टीवी श्रृंखलाओं पर हर सीज़न के लिए चेकबॉक्स और «सीज़न चुनें» बटन दिखाएँ (छिपाने पर अनुरोध पूरी श्रृंखला के लिए होगा)।',
+  'lumen.experience.requesting.narratorChoice': 'ऑडियोबुक के वाचक का चुनाव',
+  'lumen.experience.requesting.narratorChoiceHelp':
+    'ऑडियोबुक का अनुरोध करने से पहले सदस्यों से वाचक के हिसाब से संस्करण चुनने को कहें।',
+  'lumen.experience.requesting.quickRequest': 'पोस्टर पर झटपट अनुरोध',
+  'lumen.experience.requesting.quickRequestHelp':
+    'पोस्टर पर कर्सर ले जाने पर और टचस्क्रीन वाले कार्ड पर झटपट अनुरोध के बटन दिखाएँ।',
+  'lumen.experience.requesting.quickRequestOptions':
+    'झटपट अनुरोध के लिए विकल्पों का पैनल',
+  'lumen.experience.requesting.quickRequestOptionsHelp':
+    'पोस्टर से झटपट अनुरोध करते समय एक टैप में डिफ़ॉल्ट सेटिंग्स इस्तेमाल करने के बजाय सर्वर और फ़ोल्डर चुनने को कहें।',
+  'lumen.experience.youPage.showPage': '«आप» पेज और टैब',
+  'lumen.experience.youPage.showPageHelp':
+    'इसे छिपाने पर «आप» टैब नहीं दिखेगा और अवतार से «मेरी प्रोफ़ाइल» खुलेगी।',
+  'lumen.experience.defaultTheme': 'शुरुआती थीम',
+  'lumen.experience.defaultThemeHelp':
+    'सदस्य जब तक अपनी थीम नहीं चुनते, तब तक यही थीम लागू रहती है।',
+  'lumen.experience.filterSettings': 'निजी सेटिंग फ़िल्टर करें',
+  'lumen.experience.sectionTitle': 'अनुभव प्रोफ़ाइलें',
+  'lumen.experience.sectionHelp':
+    'प्रोफ़ाइल के आधार पर तय करें कि सदस्यों को क्या दिखेगा। पूर्वावलोकन के अलावा, व्यवस्थापकों को हमेशा सब कुछ दिखता है।',
+  'lumen.experience.backToProfiles': 'अनुभव प्रोफ़ाइलों पर वापस जाएँ',
+  'lumen.experience.resetDone': '{template} की डिफ़ॉल्ट सेटिंग बहाल कर दी गईं।',
+  'lumen.experience.customBase': 'कस्टम',
+  'lumen.experience.onePerson': '1 व्यक्ति',
+  'lumen.experience.peopleCount': '{count} लोग',
+  'lumen.experience.defaultBadge': 'सभी के लिए डिफ़ॉल्ट',
+  'lumen.experience.edit': 'बदलें',
+  'lumen.experience.makeDefault': 'डिफ़ॉल्ट बनाएँ',
+  'lumen.experience.rename': 'नाम बदलें',
+  'lumen.experience.duplicate': 'कॉपी बनाएँ',
+  'lumen.experience.copyName': '{name} की कॉपी',
+  'lumen.experience.delete': 'हटाएँ',
+  'lumen.experience.templatesHeading': 'बिल्ट-इन टेम्पलेट',
+  'lumen.experience.templatesHelp':
+    'टेम्पलेट में सीधे बदलाव नहीं किए जा सकते। अपनी प्रोफ़ाइल बनाने के लिए किसी टेम्पलेट को आधार बनाएँ।',
+  'lumen.experience.useAsStartingPoint': 'आधार बनाएँ',
+  'lumen.experience.newFromTemplateTitle': 'प्रोफ़ाइल बनाएँ',
+  'lumen.experience.renameTitle': 'प्रोफ़ाइल का नाम बदलें',
+  'lumen.experience.duplicateTitle': 'प्रोफ़ाइल की कॉपी बनाएँ',
+  'lumen.experience.newFromTemplateBody':
+    'नई प्रोफ़ाइल को ऐसा नाम दें जिसे आप उपयोगकर्ता पेज पर आसानी से पहचान सकें।',
+  'lumen.experience.renameBody':
+    'जिन सदस्यों को यह प्रोफ़ाइल दी गई है, वे इससे जुड़े रहेंगे।',
+  'lumen.experience.duplicateBody':
+    'उन्हीं सेटिंग के साथ एक कॉपी बनेगी, जिसमें आप बदलाव कर सकेंगे।',
+  'lumen.experience.saveName': 'नाम सेव करें',
+  'lumen.experience.createProfile': 'प्रोफ़ाइल बनाएँ',
+  'lumen.experience.cancel': 'रद्द करें',
+  'lumen.experience.deleteTitle': '{name} हटाएँ?',
+  'lumen.experience.deleteMoveBody':
+    'अभी {count} लोग {name} का इस्तेमाल करते हैं। पहले चुनें कि उन्हें किस प्रोफ़ाइल पर ले जाना है।',
+  'lumen.experience.deleteEmptyBody': 'इससे {name} को Lumen से हटा दिया जाएगा।',
+  'lumen.experience.movePeopleTo': 'लोगों को इस प्रोफ़ाइल पर ले जाएँ',
+  'lumen.experience.assignmentsSaved': 'अनुभव सेटिंग अपडेट हो गईं।',
+  'lumen.experience.assignmentsSaveFailed': 'अनुभव सेटिंग सेव नहीं हो सकीं।',
+  'lumen.experience.bulkToolbarAria':
+    'एक साथ कई सदस्यों को अनुभव प्रोफ़ाइल देना',
+  'lumen.experience.selectAll': 'सभी',
+  'lumen.experience.selectJoinedMonth': 'इस महीने जुड़े',
+  'lumen.experience.selectHasChanges': 'बदलाव वाले',
+  'lumen.experience.onProfilePick': 'प्रोफ़ाइल पर मौजूद',
+  'lumen.experience.selectOnProfileAria':
+    'किसी प्रोफ़ाइल वाले लोगों को तुरंत चुनें',
+  'lumen.experience.chooseProfile': 'प्रोफ़ाइल चुनें…',
+  'lumen.experience.onProfileOption': '{name} प्रोफ़ाइल वाले',
+  'lumen.experience.clearSelection': 'चयन हटाएँ',
+  'lumen.experience.setProfileAction': 'प्रोफ़ाइल सेट करें…',
+  'lumen.experience.profilePlusOneChange': '{name} + 1 बदलाव',
+  'lumen.experience.profilePlusChanges': '{name} + {count} बदलाव',
+  'lumen.experience.selectPerson': '{name} को चुनें',
+  'lumen.experience.adminSeesAll': 'एडमिन · सब कुछ देख सकते हैं',
+  'lumen.experience.personProfileAria': '{name} की अनुभव प्रोफ़ाइल',
+  'lumen.experience.customise': 'बदलाव करें',
+  'lumen.experience.bulkConfirmOne': '1 व्यक्ति को {profile} प्रोफ़ाइल दें',
+  'lumen.experience.bulkConfirm': '{count} लोगों को {profile} प्रोफ़ाइल दें',
+  'lumen.experience.bulkTitle': 'अनुभव प्रोफ़ाइल असाइन करें',
+  'lumen.experience.bulkBodyOne':
+    'चुने गए 1 व्यक्ति के लिए अनुभव प्रोफ़ाइल चुनें।',
+  'lumen.experience.bulkBody':
+    'चुने गए {count} लोगों के लिए अनुभव प्रोफ़ाइल चुनें।',
+  'lumen.experience.targetProfile': 'प्रोफ़ाइल',
+  'lumen.experience.keepCustomChanges': 'निजी बदलाव बनाए रखें',
+  'lumen.experience.keepCustomChangesHelp':
+    'नई प्रोफ़ाइल में हर व्यक्ति की अलग-अलग सेटिंग में किए गए बदलाव बनाए रखें।',
+  'lumen.experience.clearCustomChanges': 'निजी बदलाव हटाएँ',
+  'lumen.experience.clearCustomChangesHelp':
+    'चुने गए लोगों के लिए सिर्फ़ नई प्रोफ़ाइल की डिफ़ॉल्ट सेटिंग लागू करें।',
+  'lumen.experience.preview.bannerAria': 'अनुभव के प्रीव्यू के कंट्रोल',
+  'lumen.experience.preview.banner': '{name} के तौर पर प्रीव्यू देख रहे हैं',
+  'lumen.experience.preview.exit': 'बाहर निकलें',
+  'lumen.experience.featureHidden':
+    'आपकी अनुभव प्रोफ़ाइल में यह सेक्शन छिपा हुआ है।',
+  'lumen.experience.migrationFailed':
+    'lumen-config.json से अनुभव प्रोफ़ाइलें इंपोर्ट नहीं हो सकीं।',
+  'lumen.experience.loadFailed':
+    'सर्वर से अनुभव प्रोफ़ाइलें लोड नहीं हो सकीं। प्रोफ़ाइलों में बदलाव करने से पहले फिर कोशिश करें, ताकि पहले से असाइन की गई प्रोफ़ाइलें बनी रहें।',
+  'lumen.experience.maxProfilesReached':
+    'आप ज़्यादा से ज़्यादा 50 प्रोफ़ाइलें बना सकते हैं।',
+  'lumen.admin.nav.overviewHome': 'एक नज़र में और सेटअप',
+  'lumen.admin.dest.requestRules': 'अनुरोध के नियम और डिफ़ॉल्ट सेटिंग',
+  'lumen.admin.dest.ageRating': 'आयु रेटिंग',
+  'lumen.admin.dest.aiProvider': 'AI सेवा प्रदाता',
+  'lumen.admin.dest.requestLimits': 'अनुरोध की सीमाएँ',
+  'lumen.adminRail.aria': 'प्रशासन के सेक्शन',
+  'lumen.adminRail.sectionsButton': 'सेक्शन',
+  'lumen.adminRail.moreTools': 'टूल और संबंधित पेज',
+  'lumen.adminRail.canonical': 'आधिकारिक',
+  'lumen.adminRail.summary.overview':
+    'सेटअप की चेकलिस्ट, सेवाओं की कुल स्थिति, हाल की समस्याएँ और सर्वर की पहचान।',
+  'lumen.adminRail.summary.people':
+    'खाते, अनुमतियाँ, डिफ़ॉल्ट आयु रेटिंग और अनुरोधों की डिफ़ॉल्ट सीमाएँ प्रबंधित करें।',
+  'lumen.adminRail.summary.requests':
+    'इस इंस्टेंस के अनुरोध नियम, चालू मीडिया श्रेणियाँ और गंतव्य के हिसाब से नियम बदलने की सेटिंग तय करें।',
+  'lumen.adminRail.summary.mediaServers':
+    'Plex, Jellyfin, Emby, रीडर सर्वर और संगीत सर्वर की निगरानी करें और उन्हें कॉन्फ़िगर करें।',
+  'lumen.adminRail.summary.apps':
+    'Radarr, Sonarr, Lidarr, Aurral, Bookshelf, कॉमिक्स, लाइव टीवी, सॉफ्टवेयर और टूल की मौजूदा स्थिति और सेटिंग।',
+  'lumen.adminRail.summary.downloads':
+    'डाउनलोड क्लाइंट, Prowlarr इंडेक्सर की कवरेज और दोबारा इस्तेमाल किए जा सकने वाले LAN होस्टनाम की निगरानी करें।',
+  'lumen.adminRail.summary.discovery':
+    'Trakt/AniList/Simkl इंटीग्रेशन, क्षेत्र, मेटाडेटा प्रदाता और AI प्रदाताओं की साझा सेटिंग कॉन्फ़िगर करें।',
+  'lumen.adminRail.summary.experience':
+    'अनुभव प्रोफ़ाइल, सदस्यों को दिखने वाले नेविगेशन विकल्प, ब्रांडिंग, डिफ़ॉल्ट सेटिंग और lumen-config.json।',
+  'lumen.adminRail.summary.notifications':
+    'ईमेल, Discord, Slack, Telegram और पुश चैनलों समेत पूरे सर्वर के सूचना एजेंट कॉन्फ़िगर करें।',
+  'lumen.adminRail.summary.system':
+    'नेटवर्क सुरक्षा, रिवर्स प्रॉक्सी, HTTPS, शेड्यूल किए गए काम, लॉग, कैश और सर्वर वर्शन की जानकारी।',
+  'lumen.adminRail.page.overviewHome':
+    'सेटअप चेकलिस्ट, सेवाओं की मौजूदा स्थिति का सारांश और हाल के मुद्दे देखें।',
+  'lumen.adminRail.page.setupGuide':
+    'चरण-दर-चरण गाइड की मदद से पहली बार सर्वर सेट अप करें।',
+  'lumen.adminRail.page.general':
+    'ऐप का नाम, सार्वजनिक URL, API कुंजी, Spotify से इंपोर्ट और पाथ मैपिंग।',
+  'lumen.adminRail.page.users':
+    'उपयोगकर्ता खाते, हर उपयोगकर्ता की अनुमतियाँ और कोटा, और अनुभव प्रोफ़ाइल प्रबंधित करें।',
+  'lumen.adminRail.page.ageRating':
+    'सर्वर पर उम्र के आधार पर पहुँच, रेटिंग की सीमाएँ और वयस्क सामग्री दिखाने की मुख्य सेटिंग।',
+  'lumen.adminRail.page.requestLimits':
+    'पूरे सर्वर पर सभी मीडिया श्रेणियों के डिफ़ॉल्ट अनुरोध कोटा की मुख्य सेटिंग।',
+  'lumen.adminRail.page.requests':
+    '4K, आंशिक श्रृंखला, स्पेशल एपिसोड, देखने की शर्त, स्ट्रीमिंग नीति और नए उपयोगकर्ताओं की डिफ़ॉल्ट सेटिंग का मुख्य पेज।',
+  'lumen.adminRail.page.categories':
+    'पूरे सर्वर पर और नए खातों के लिए मीडिया श्रेणियाँ चालू या बंद करें।',
+  'lumen.adminRail.page.overrideRules':
+    'नियमों से मेल खाने वाले अनुरोधों को तय क्वालिटी प्रोफ़ाइल, फ़ोल्डर और टैग पर भेजें।',
+  'lumen.adminRail.page.mediaLibraries':
+    'Plex, Jellyfin, Emby और Tautulli के कनेक्शन और लाइब्रेरी स्कैन कॉन्फ़िगर करें।',
+  'lumen.adminRail.page.jellystat':
+    'Jellyfin और Emby पर देखने के आँकड़ों के लिए Jellystat कनेक्ट करें।',
+  'lumen.adminRail.page.navidrome':
+    'संगीत लाइब्रेरी में क्या उपलब्ध है और प्लेबैक का डेटा सिंक करने के लिए Navidrome कनेक्ट करें।',
+  'lumen.adminRail.page.audiobookshelf':
+    'पुस्तकों, ऑडियोबुक और पॉडकास्ट की लाइब्रेरी सिंक करने के लिए Audiobookshelf कनेक्ट करें।',
+  'lumen.adminRail.page.kavita':
+    'कॉमिक्स, मांगा, पत्रिकाओं और ईबुक की लाइब्रेरी सिंक करने के लिए Kavita कनेक्ट करें।',
+  'lumen.adminRail.page.readmeabook':
+    'ऑडियोबुक के अनुरोध ट्रैक और पूरे करने के लिए ReadMeABook कनेक्ट करें।',
+  'lumen.adminRail.page.readerDelivery':
+    'Grimmory या BookOrbit कनेक्ट करें और Kobo व OPDS रीडर की शेल्फ़ प्रबंधित करें।',
+  'lumen.adminRail.page.libraryMigration':
+    'BookshelfNG में लेखकों की डायरेक्टरी एक रूट फ़ोल्डर से दूसरे में ले जाएँ और पहले बदलावों का प्रीव्यू देखें।',
+  'lumen.adminRail.page.radarr':
+    'स्टैंडर्ड और 4K फ़िल्में हासिल करने वाले इंस्टेंस।',
+  'lumen.adminRail.page.sonarr':
+    'टीवी श्रृंखला और ऐनिमे हासिल करने वाले इंस्टेंस।',
+  'lumen.adminRail.page.lidarr':
+    'एल्बम और कलाकारों का संगीत हासिल करने वाले इंस्टेंस।',
+  'lumen.adminRail.page.aurral':
+    'गानों के अनुरोध, प्लेलिस्ट और ब्राउज़र में प्लेबैक।',
+  'lumen.adminRail.page.readarr':
+    'BookshelfNG, Readarr, Bindery और BookOrbit के डेस्टिनेशन।',
+  'lumen.adminRail.page.lazylibrarian': 'ईबुक और ऑडियोबुक अपने-आप हासिल करें।',
+  'lumen.adminRail.page.mylar': 'कॉमिक्स की श्रृंखला और अंक हासिल करें।',
+  'lumen.adminRail.page.kapowarr': 'डिजिटल कॉमिक्स के संग्रह।',
+  'lumen.adminRail.page.backissue': 'पत्रिकाओं और कॉमिक्स के अंक हासिल करें।',
+  'lumen.adminRail.page.whisparr':
+    'वयस्क श्रेणी की सामग्री हासिल करने वाले सर्वर।',
+  'lumen.adminRail.page.sportarr':
+    'खेल आयोजनों का शेड्यूल तय करें और उनकी सामग्री हासिल करें।',
+  'lumen.adminRail.page.tunerr':
+    'लाइव टीवी गाइड की फ़ीड, चैनल और DVR रिकॉर्डिंग।',
+  'lumen.adminRail.page.soulseek':
+    'slskdN के ज़रिए पीयर-टू-पीयर संगीत हासिल करें।',
+  'lumen.adminRail.page.softwareAcquisition':
+    'Romarr, Questarr, इम्यूलेशन कैटलॉग और Steam से इंपोर्ट।',
+  'lumen.adminRail.page.recognition':
+    '‘अनुरोध के लिए साझा करें’ का कैप्चर, लोकल OCR और स्क्रीनशॉट की सीमाएँ।',
+  'lumen.adminRail.page.swipe':
+    'स्वाइप में सुझावों के कार्ड समूह चालू या बंद करें।',
+  'lumen.adminRail.page.downloadClients':
+    'qBittorrent, Transmission, Deluge, rTorrent, SABnzbd और TorrentNG कनेक्ट करें।',
+  'lumen.adminRail.page.prowlarr':
+    'इंडेक्सर खोज का कनेक्शन, अनुरोध दर की सीमाएँ, श्रेणी मैपिंग और निदान।',
+  'lumen.adminRail.page.connectionHosts':
+    'सेवा कनेक्शन के लिए दोबारा इस्तेमाल किए जा सकने वाले आंतरिक Docker और LAN होस्टनाम।',
+  'lumen.adminRail.page.discovery':
+    'Trakt, AniList और Simkl के क्रेडेंशियल, डिफ़ॉल्ट क्षेत्र, ब्लॉकलिस्ट और पहचान पैक।',
+  'lumen.adminRail.page.metadata':
+    'TVDB, TMDB, MusicBrainz, Hardcover, पुस्तकों की भाषा के नियम और क्रेडेंशियल।',
+  'lumen.adminRail.page.ai':
+    'Anthropic और OpenAI-संगत AI रैंकिंग और इमेज पहचान की मुख्य सेटिंग।',
+  'lumen.adminRail.page.lumen':
+    'अनुभव प्रोफ़ाइल, ब्रांडिंग, साइन-इन लॉक, संगीत ऐप और डिफ़ॉल्ट सेटिंग प्रबंधित करें।',
+  'lumen.adminRail.page.notifications':
+    'SMTP ईमेल, Discord, Slack, Telegram, Gotify, ntfy, Pushover और Web Push सेट करें।',
+  'lumen.adminRail.page.network':
+    'CSRF से सुरक्षा, भरोसेमंद प्रॉक्सी, एडमिन के लिए अनुमत नेटवर्क की सूचियाँ, आउटबाउंड प्रॉक्सी और TLS।',
+  'lumen.adminRail.page.jobs':
+    'शेड्यूल देखें, जॉब खुद चलाएँ या बैकग्राउंड सिंक रोकें।',
+  'lumen.adminRail.page.logs':
+    'सर्वर लॉग में खोजें और गंभीरता के स्तर के हिसाब से फ़िल्टर करें।',
+  'lumen.adminRail.page.caches': 'API, इमेज और DNS कैश देखें और साफ़ करें।',
+  'lumen.adminRail.page.about':
+    'सर्वर वर्शन, डेटा डायरेक्ट्री के आँकड़े, रिलीज़ नोट्स और क्रेडिट।',
+  'lumen.serviceStatus.heading': 'सेवाएँ और उनकी मौजूदा स्थिति',
+  'lumen.serviceStatus.connected': 'कनेक्ट है',
+  'lumen.serviceStatus.needsAttention': 'ध्यान दें',
+  'lumen.serviceStatus.off': 'बंद',
+  'lumen.serviceStatus.checking': 'जाँच जारी है…',
+  'lumen.serviceStatus.refreshing': 'सेवाओं की जाँच जारी है…',
+  'lumen.serviceStatus.refresh': 'स्थिति रीफ़्रेश करें',
+  'lumen.serviceStatus.notChecked': 'अभी तक जाँच नहीं हुई',
+  'lumen.serviceStatus.lastCheck': 'पिछली जाँच: {time}',
+  'lumen.serviceStatus.note.checking': 'स्थिति की जाँच जारी है…',
+  'lumen.serviceStatus.note.notSetUp': 'अभी सेटअप नहीं हुआ है।',
+  'lumen.serviceStatus.note.disabled': 'बंद है।',
+  'lumen.serviceStatus.note.configured':
+    'सेटअप पूरा है, इस्तेमाल के लिए तैयार है।',
+  'lumen.serviceStatus.note.instanceOne': '1 सर्वर सेट है',
+  'lumen.serviceStatus.note.instancesMany': '{count} सर्वर सेट हैं',
+  'lumen.serviceStatus.note.libraryOne': '1 लाइब्रेरी चालू है',
+  'lumen.serviceStatus.note.librariesMany': '{count} लाइब्रेरी चालू हैं',
+  'lumen.serviceStatus.note.noLibrariesEnabled':
+    'कोई चालू लाइब्रेरी नहीं मिली।',
+  'lumen.serviceStatus.note.clientHealthyOne':
+    '1 सक्रिय क्लाइंट जवाब दे रहा है',
+  'lumen.serviceStatus.note.clientsHealthyMany':
+    '{count} सक्रिय क्लाइंट जवाब दे रहे हैं',
+  'lumen.serviceStatus.note.clientFailing':
+    'मौजूदा स्थिति की जाँच में एक या ज़्यादा डाउनलोड क्लाइंट विफल रहे।',
+  'lumen.serviceStatus.note.prowlarrHealthyOne':
+    '1 सक्रिय इंडेक्सर में खोज की जा सकती है',
+  'lumen.serviceStatus.note.prowlarrHealthyMany':
+    '{count} सक्रिय इंडेक्सर में खोज की जा सकती है',
+  'lumen.serviceStatus.note.prowlarrIssue':
+    'इंडेक्सर की निदान जाँच में एक समस्या मिली।',
+  'lumen.serviceStatus.note.needsConfig':
+    'कॉन्फ़िगरेशन पर ध्यान देने की ज़रूरत है।',
+  'lumen.serviceStatus.note.syncError': 'सिंक के दौरान गड़बड़ी की सूचना मिली।',
+  'lumen.serviceStatus.note.unreachable': 'अभी स्थिति की जाँच नहीं हो सकी।',
+  'lumen.serviceCard.mediaLibraries.name':
+    'मीडिया सर्वर (Plex / Jellyfin / Emby)',
+  'lumen.serviceCard.mediaLibraries.summary':
+    'लाइब्रेरी, सिंक की स्थिति और Tautulli से कनेक्शन।',
+  'lumen.serviceCard.jellystat.name': 'Jellystat',
+  'lumen.serviceCard.jellystat.summary':
+    'Jellyfin और Emby के प्लेबैक के आँकड़े।',
+  'lumen.serviceCard.navidrome.name': 'Navidrome',
+  'lumen.serviceCard.navidrome.summary':
+    'संगीत लाइब्रेरी का सिंक और प्लेबैक की उपलब्धता।',
+  'lumen.serviceCard.audiobookshelf.name': 'Audiobookshelf',
+  'lumen.serviceCard.audiobookshelf.summary':
+    'पुस्तकों और ऑडियोबुक की लाइब्रेरी का सिंक।',
+  'lumen.serviceCard.kavita.name': 'Kavita',
+  'lumen.serviceCard.kavita.summary':
+    'कॉमिक्स, मांगा और पत्रिकाओं की लाइब्रेरी का सिंक।',
+  'lumen.serviceCard.readmeabook.name': 'ReadMeABook',
+  'lumen.serviceCard.readmeabook.summary':
+    'ऑडियोबुक के अनुरोधों का प्रबंधन और उनकी स्थिति पर नज़र।',
+  'lumen.serviceCard.readerDelivery.name': 'ई-रीडर पर पुस्तकें भेजना',
+  'lumen.serviceCard.readerDelivery.summary':
+    'Grimmory, BookOrbit और प्रबंधित Kobo शेल्फ़।',
+  'lumen.serviceCard.radarr.name': 'Radarr',
+  'lumen.serviceCard.radarr.summary': 'फ़िल्में जुटाने वाले सर्वर।',
+  'lumen.serviceCard.sonarr.name': 'Sonarr',
+  'lumen.serviceCard.sonarr.summary': 'श्रृंखलाएँ और ऐनिमे जुटाने वाले सर्वर।',
+  'lumen.serviceCard.lidarr.name': 'Lidarr',
+  'lumen.serviceCard.lidarr.summary': 'एल्बम जुटाने वाले सर्वर।',
+  'lumen.serviceCard.aurral.name': 'Aurral',
+  'lumen.serviceCard.aurral.summary': 'संगीत ट्रैक, प्लेलिस्ट और प्लेबैक।',
+  'lumen.serviceCard.readarr.name':
+    'पुस्तकें और ऑडियोबुक (Bookshelf / Readarr)',
+  'lumen.serviceCard.readarr.summary':
+    'पुस्तकों और ऑडियोबुक के ऑटोमेशन वाले सर्वर।',
+  'lumen.serviceCard.lazylibrarian.name': 'LazyLibrarian',
+  'lumen.serviceCard.lazylibrarian.summary':
+    'पुस्तकें और ऑडियोबुक अपने आप लाना।',
+  'lumen.serviceCard.mylar.name': 'Mylar',
+  'lumen.serviceCard.mylar.summary':
+    'कॉमिक्स की श्रृंखलाओं और अंकों का ऑटोमेशन।',
+  'lumen.serviceCard.kapowarr.name': 'Kapowarr',
+  'lumen.serviceCard.kapowarr.summary': 'डिजिटल कॉमिक्स के खंड।',
+  'lumen.serviceCard.backissue.name': 'BackIssue',
+  'lumen.serviceCard.backissue.summary':
+    'पत्रिकाओं और अन्य आवधिक प्रकाशनों के अंक।',
+  'lumen.serviceCard.whisparr.name': 'Whisparr',
+  'lumen.serviceCard.whisparr.summary':
+    'वयस्क श्रेणी की सामग्री जुटाने वाले सर्वर।',
+  'lumen.serviceCard.sportarr.name': 'Sportarr',
+  'lumen.serviceCard.sportarr.summary':
+    'खेल आयोजनों का शेड्यूल तय करना और उन्हें रिकॉर्ड करना।',
+  'lumen.serviceCard.tunerr.name': 'Tunerr',
+  'lumen.serviceCard.tunerr.summary': 'लाइव टीवी गाइड की फ़ीड और चैनल ट्यूनर।',
+  'lumen.serviceCard.soulseek.name': 'Soulseek (slskdN)',
+  'lumen.serviceCard.soulseek.summary':
+    'पीयर-टू-पीयर नेटवर्क पर ट्रैक के अनुरोध।',
+  'lumen.serviceCard.softwareAcquisition.name': 'सॉफ्टवेयर प्राप्ति',
+  'lumen.serviceCard.softwareAcquisition.summary':
+    'Romarr, Questarr, एमुलेशन कैटलॉग और Steam से इंपोर्ट।',
+  'lumen.serviceCard.recognition.name': 'शेयरिंग और इमेज पहचान',
+  'lumen.serviceCard.recognition.summary':
+    'शेयर करके अनुरोध दर्ज करने की सुविधा और लोकल OCR।',
+  'lumen.serviceCard.swipe.name': 'स्वाइप मोड',
+  'lumen.serviceCard.swipe.summary':
+    'स्वाइप करके सुझाव देखें और उन पर प्रतिक्रिया दें।',
+  'lumen.serviceCard.downloadClients.name': 'डाउनलोड क्लाइंट',
+  'lumen.serviceCard.downloadClients.summary':
+    'कॉन्फ़िगर किए गए टोरेंट और NZB क्लाइंट की कतारों की लाइव स्थिति।',
+  'lumen.serviceCard.prowlarr.name': 'Prowlarr',
+  'lumen.serviceCard.prowlarr.summary':
+    'इंडेक्सर खोज का दायरा और इंडेक्सरों की कार्यस्थिति की जाँच।',
+  'lumen.adminOverview.title': 'अवलोकन और सेटअप',
+  'lumen.adminOverview.subtitle':
+    'सेटअप की प्रगति, सेवाओं की लाइव स्थिति और सर्वर की हाल की समस्याएँ।',
+  'lumen.adminOverview.checklistTitle': 'सेटअप चेकलिस्ट',
+  'lumen.adminOverview.checklistProgress':
+    'सेटअप के {total} में से {done} चरण पूरे',
+  'lumen.adminOverview.setUp': 'सेट अप करें',
+  'lumen.adminOverview.servicesTitle': 'सेवाओं की स्थिति',
+  'lumen.adminOverview.problemsTitle': 'हाल की समस्याएँ',
+  'lumen.adminOverview.updateAvailable': 'सर्वर अपडेट उपलब्ध है',
+  'lumen.adminOverview.updateHelp':
+    'रिलीज़ की जानकारी ‘SeerrNG के बारे में’ पेज पर देखें।',
+  'lumen.adminOverview.serverError': 'सर्वर में गड़बड़ी',
+  'lumen.adminOverview.noProblems': 'हाल की कोई समस्या नहीं मिली।',
+  'lumen.adminOverview.checkingProblems':
+    'सर्वर की हाल की स्थिति और लॉग की जाँच हो रही है…',
+  'lumen.adminOverview.check.mediaServer':
+    'मीडिया सर्वर कनेक्ट करें और लाइब्रेरी चालू करें',
+  'lumen.adminOverview.check.general': 'सर्वर का नाम और सार्वजनिक पता सेट करें',
+  'lumen.adminOverview.check.categories':
+    'चालू रखने वाली मीडिया श्रेणियाँ और अनुरोध के नियम चुनें',
+  'lumen.adminOverview.check.apps':
+    'मीडिया प्राप्त करने के लिए कम से कम एक ऐप कनेक्ट करें',
+  'lumen.adminOverview.check.downloads':
+    'डाउनलोड क्लाइंट या Prowlarr इंडेक्सर कनेक्ट करें',
+  'lumen.ageRating.title': 'आयु रेटिंग',
+  'lumen.ageRating.subtitle':
+    'पूरे इंस्टेंस के लिए डिफ़ॉल्ट आयु प्रतिबंध, अधिकतम रेटिंग और TMDB में वयस्क सामग्री खोजने की सेटिंग, सब एक ही जगह।',
+  'lumen.ageRating.what': 'आयु रेटिंग की सेटिंग',
+  'lumen.ageRating.loading': 'आयु रेटिंग की सेटिंग लोड हो रही हैं…',
+  'lumen.ageRating.adultTitle': 'खोज और सुझावों में वयस्क सामग्री',
+  'lumen.ageRating.adultHelp':
+    'तय करें कि वयस्क शीर्षक TMDB की खोज और सुझावों के नतीजों में दिख सकते हैं या नहीं। जिन खातों पर आयु प्रतिबंध लागू हैं, वे अब भी इन शीर्षकों तक नहीं पहुँच पाएँगे।',
+  'lumen.ageRating.saveAdult': 'वयस्क सामग्री की सेटिंग सहेजें',
+  'lumen.ageRating.adultSaved': 'वयस्क सामग्री की सेटिंग सहेज दी गई।',
+  'lumen.ageRating.adultSaveFailure':
+    'वयस्क सामग्री की सेटिंग सहेजी नहीं जा सकी।',
+  'lumen.ageRating.adultConfirmFailure':
+    'पुष्टि नहीं हो सकी कि वयस्क सामग्री की सेटिंग सहेजी गई है।',
+  'lumen.ageRating.overridesTitle': 'हर उपयोगकर्ता के लिए अलग सेटिंग',
+  'lumen.ageRating.overridesHelp':
+    'किसी खाते के आयु प्रतिबंध और फ़िल्मों या श्रृंखलाओं की अधिकतम आयु रेटिंग अलग से तय करने के लिए ‘उपयोगकर्ता’ सेक्शन में उसकी प्रोफ़ाइल खोलें।',
+  'lumen.ageRating.manageUsers': 'उपयोगकर्ता प्रतिबंध प्रबंधित करें',
+  'lumen.ageRating.openCanonical': 'आयु रेटिंग में प्रबंधित करें',
+  'lumen.ageRating.instanceDefaultsLink':
+    'इस इंस्टेंस की डिफ़ॉल्ट आयु रेटिंग सेटिंग देखें',
+  'lumen.requestLimits.subtitle':
+    'सभी मीडिया श्रेणियों के लिए पूरे इंस्टेंस के डिफ़ॉल्ट अनुरोध कोटे तय करने की मुख्य जगह।',
+  'lumen.requestLimits.what': 'अनुरोध सीमाएँ',
+  'lumen.requestLimits.overridesTitle': 'उपयोगकर्ता के लिए अलग कोटा',
+  'lumen.requestLimits.overridesHelp':
+    'जिन खातों के लिए अलग कोटा तय नहीं है, उन पर सर्वर के ये डिफ़ॉल्ट कोटे अपने आप लागू होते हैं। किसी खास व्यक्ति की सीमा बदलने के लिए उपयोगकर्ता सूची पर जाएँ।',
+  'lumen.requestLimits.manageUsers': 'उपयोगकर्ताओं के कोटे बदलें',
+  'lumen.requestLimits.openRules': 'अनुरोध नियम खोलें',
+  'lumen.requestLimits.openCanonical': 'अनुरोध सीमाएँ में प्रबंधित करें',
+  'lumen.requestLimits.instanceDefaultsLink':
+    'सर्वर की डिफ़ॉल्ट अनुरोध सीमाएँ प्रबंधित करें',
+  'lumen.aiProvider.title': 'AI प्रदाता',
+  'lumen.aiProvider.subtitle':
+    'स्वाइप में सुझाए गए शीर्षकों का क्रम तय करने और स्क्रीनशॉट पहचानने के लिए इस्तेमाल होने वाले Anthropic और OpenAI-संगत AI प्रदाताओं की सेटिंग की मुख्य जगह।',
+  'lumen.aiProvider.swipeTitle': 'खोज और स्वाइप का AI प्रदाता',
+  'lumen.aiProvider.saveSwipe': 'खोज AI की सेटिंग सहेजें',
+  'lumen.aiProvider.visionTitle': 'छवि पहचान का AI प्रदाता',
+  'lumen.aiProvider.visionHelp':
+    '‘साझा करके अनुरोध करें’ में अपलोड किए गए स्क्रीनशॉट का विश्लेषण करने वाला विज़न AI प्रदाता कॉन्फ़िगर करें।',
+  'lumen.aiProvider.saveVision': 'विज़न AI की सेटिंग सहेजें',
+  'lumen.aiProvider.swipeWhat': 'खोज AI की सेटिंग',
+  'lumen.aiProvider.visionWhat': 'विज़न AI की सेटिंग',
+  'lumen.aiProvider.loadingSwipe': 'खोज AI की सेटिंग लोड हो रही हैं…',
+  'lumen.aiProvider.loadingVision': 'विज़न AI की सेटिंग लोड हो रही हैं…',
+  'lumen.aiProvider.configure': 'AI प्रदाता कॉन्फ़िगर करें',
+  'lumen.adminCategories.ageGateMoved':
+    'पूरे इंस्टेंस के लिए उम्र के आधार पर पहुँच रोकने की डिफ़ॉल्ट सेटिंग, अधिकतम रेटिंग और वयस्क सामग्री सुझाने के नियम ‘आयु रेटिंग’ में प्रबंधित किए जाते हैं।',
+  'lumen.discoveryRegions.adultMoved':
+    'TMDB की वयस्क सामग्री के सुझाव और रेटिंग की सीमाएँ यहाँ प्रबंधित करें:',
+  'lumen.adminRequests.subtitle':
+    'पूरे इंस्टेंस में अनुरोध कैसे संभाले जाएँ, स्ट्रीमिंग अनुरोधों पर कौन-से नियम लागू हों और नए उपयोगकर्ताओं की डिफ़ॉल्ट सेटिंग क्या हों, यह तय करने की मुख्य जगह।',
+  'lumen.adminRequests.quotasMoved':
+    'सभी मीडिया श्रेणियों के लिए डिफ़ॉल्ट अनुरोध सीमाएँ और कोटे की समयावधि ‘अनुरोध सीमाएँ’ में तय करें।',
+  'lumen.adminRequests.overrideRulesHelp':
+    'नियम से मेल खाने वाले अनुरोधों के लिए Radarr, Sonarr, Lidarr या Bookshelf में खास गुणवत्ता प्रोफ़ाइल, रूट फ़ोल्डर और टैग तय करें।',
+  'lumen.adminDiscovery.manageRequestRules': 'अनुरोध नियम में प्रबंधित करें',
+  'lumen.adminDiscovery.streamingPolicyMoved':
+    'स्ट्रीमिंग अनुरोधों के नियम और उन्हें अस्वीकार करने की नीतियाँ ‘अनुरोध नियम और डिफ़ॉल्ट’ में सभी अनुरोधों पर लागू होने वाले नियमों के साथ तय की जाती हैं।',
+  'lumen.adminRecognition.aiMovedHelp':
+    'AI और विज़न प्रदाताओं की सेटिंग एक ही जगह प्रबंधित करें।',
+  'lumen.adminSwipe.aiMovedHelp':
+    'Anthropic या OpenAI-संगत AI के क्रेडेंशियल ‘AI प्रदाता’ में कॉन्फ़िगर करें।',
+  'lumen.settingsSearch.help.admin-include-adult':
+    'तय करें कि पूरे इंस्टेंस में खोज नतीजों और सुझावों में TMDB के वयस्क शीर्षक दिखें या नहीं।',
+  'lumen.settingsSearch.help.admin-ai-provider':
+    'स्वाइप में सुझाव देने और छवियाँ पहचानने के लिए Anthropic या OpenAI-संगत AI प्रदाता कॉन्फ़िगर करें।',
+  'lumen.settingsSearch.help.admin-vision-ai':
+    '‘साझा करके अनुरोध करें’ में छवियों का मिलान करने के लिए विज़न AI मॉडल और सहमति की सेटिंग तय करें।',
+  'lumen.help.detail.you-my-profile':
+    'आपकी घरेलू प्रोफ़ाइल का पेज खोलता है, जहाँ अनुरोध सीमाएँ, हाल के अनुरोध, देखने की सूची और प्लेबैक इतिहास दिखते हैं। इससे खाते की सेटिंग नहीं बदलतीं।',
+  'lumen.help.detail.you-account-settings':
+    'आपके खाते की सभी सेटिंग का पेज खोलता है, जहाँ आप दिखने वाला नाम, ईमेल, भाषाएँ, स्ट्रीमिंग सेवाएँ, फ़ोल्डर, इंपोर्ट सूचियाँ और पासवर्ड बदल सकते हैं।',
+  'lumen.help.detail.you-display-name':
+    'वह नाम तय करता है जो आपकी प्रोफ़ाइल, अनुरोधों और गतिविधि सूचियों में दिखता है। इसे खाली नहीं छोड़ सकते।',
+  'lumen.help.detail.you-email':
+    'लोकल साइन-इन और ईमेल सूचनाओं के लिए इस्तेमाल होने वाला ईमेल पता तय करता है। Plex खातों के लिए यह अपने आप प्रबंधित होता है।',
+  'lumen.help.detail.you-theme':
+    '‘गहरी’ थीम में इंटरफ़ेस की सतहें गहरी और ‘हल्की’ थीम में हल्की होती हैं। ‘डिवाइस’ आपके ऑपरेटिंग सिस्टम की थीम अपनाता है। अगर किसी व्यवस्थापक ने यह सेटिंग लॉक की है, तो इसे बदल नहीं सकते।',
+  'lumen.help.detail.you-card-title-view':
+    '‘चालू’ होने पर पोस्टर के शीर्षक हमेशा दिखते हैं। ‘बंद’ होने पर डेस्कटॉप में वे तभी दिखते हैं जब आप पोस्टर पर माउस पॉइंटर ले जाते हैं या कीबोर्ड से उस पर फ़ोकस करते हैं। टच डिवाइस पर शीर्षक हमेशा दिखते हैं। Lumen की प्राथमिकताएँ रीसेट करने पर यह सेटिंग नहीं बदलती।',
+  'lumen.help.detail.you-display-language':
+    'पूरे Lumen में इंटरफ़ेस के लेबल, तारीखें और संदेश इस भाषा में दिखते हैं। ब्राउज़र की भाषा इस्तेमाल करें चुनने पर आपके ब्राउज़र की भाषा सेटिंग लागू होती है।',
+  'lumen.help.detail.you-metadata-language':
+    'इससे आपके खाते में TMDB के शीर्षक और सारांश चुनी हुई भाषा में दिखते हैं (जैसे en या fr-FR)। सर्वर की डिफ़ॉल्ट भाषा इस्तेमाल करने के लिए इसे खाली छोड़ें।',
+  'lumen.help.detail.you-regional-format':
+    'तारीखों, संख्याओं और इकाइयों का फ़ॉर्मैट तय करने के लिए US या CA जैसा दो अक्षरों का देश कोड डालें। अपनी इंटरफ़ेस भाषा का डिफ़ॉल्ट फ़ॉर्मैट इस्तेमाल करने के लिए इसे खाली छोड़ें।',
+  'lumen.help.detail.you-discover-region':
+    'US जैसा दो अक्षरों का क्षेत्र कोड डालें, सभी क्षेत्र दिखाने के लिए all डालें या सर्वर का डिफ़ॉल्ट इस्तेमाल करने के लिए इसे खाली छोड़ें।',
+  'lumen.help.detail.you-streaming-region':
+    'अपने खाते में देखने की सेवाएँ और स्ट्रीमिंग उपलब्धता देश के हिसाब से फ़िल्टर करने के लिए दो अक्षरों का देश कोड डालें। सर्वर का डिफ़ॉल्ट इस्तेमाल करने के लिए इसे खाली छोड़ें।',
+  'lumen.help.detail.you-discover-language':
+    'मूल भाषा का दो अक्षरों वाला कोड डालें (जैसे ja या en), सभी भाषाओं के लिए all डालें या सर्वर का डिफ़ॉल्ट इस्तेमाल करने के लिए इसे खाली छोड़ें।',
+  'lumen.help.detail.you-preferred-language-all':
+    'फ़िल्मों, श्रृंखलाओं, संगीत और पुस्तकों के ऑडियो या मेटाडेटा की डिफ़ॉल्ट पसंदीदा भाषा। किसी मीडिया प्रकार के लिए अलग भाषा न चुनने पर यही सेटिंग लागू होती है।',
+  'lumen.help.detail.you-preferred-language-overrides':
+    'इस मीडिया प्रकार के लिए अलग से पसंदीदा भाषा चुनें या सभी मीडिया की पसंद इस्तेमाल करें विकल्प रहने दें।',
+  'lumen.help.detail.you-card-titles-detail':
+    'हर मीडिया प्रकार के लिए तय करें कि पोस्टर कार्ड पर शीर्षक हमेशा दिखें या सिर्फ़ तब, जब पॉइंटर उनके ऊपर हो या कीबोर्ड फ़ोकस उन पर हो। टच स्क्रीन पर शीर्षक हमेशा दिखते हैं।',
+  'lumen.help.detail.you-book-home-sections':
+    'अपने खोजें और जानें पेज पर पुस्तकों और ऑडियोबुक की पंक्तियाँ जोड़ें, दिखाएँ या छिपाएँ और उनका क्रम बदलें। बदलाव सेक्शन सहेजें पर क्लिक करने के बाद लागू होते हैं।',
+  'lumen.help.detail.you-discover-rows':
+    'अपने खोजें और जानें पेज की पंक्तियाँ अलग-अलग चालू या बंद करें। बंद करने पर पंक्ति छिप जाती है, लेकिन अनुरोध या लाइब्रेरी के आइटम नहीं मिटते।',
+  'lumen.help.detail.you-reset-preferences':
+    'आपकी निजी Lumen थीम, अनुरोधों के स्विच, संगीत ऐप, प्रीव्यू, पुस्तकें दिखाने का विकल्प और खोजें और जानें की पंक्तियाँ डिफ़ॉल्ट पर लौट जाती हैं। कार्ड के शीर्षकों की सेटिंग नहीं बदलती।',
+  'lumen.help.detail.you-advanced-theme-overrides':
+    'सिर्फ़ प्रशासकों के लिए: सक्रिय Lumen थीम पर हर खाते के लिए अलग हेक्स रंग या पहले से उपलब्ध प्रीसेट लागू करें।',
+  'lumen.help.detail.you-quick-request':
+    'चालू होने पर पोस्टर पर सीधे अनुरोध करने के बटन दिखते हैं, इसलिए जानकारी का पेज खोलने की ज़रूरत नहीं पड़ती। बंद होने पर अनुरोध करने के लिए शीर्षक पर टैप करें या उसे खोलें।',
+  'lumen.help.detail.you-whole-series':
+    'चालू होने पर किसी टीवी श्रृंखला के सभी उपलब्ध सीज़न का अनुरोध एक साथ हो जाता है। बंद होने पर हर बार सीज़न या एपिसोड चुनें।',
+  'lumen.help.detail.you-narrator-choice':
+    'चालू होने पर, अगर किसी ऑडियोबुक के एक से ज़्यादा वाचक संस्करण हैं, तो अनुरोध करते समय आपको एक संस्करण चुनना होगा। बंद होने पर सबसे उपयुक्त संस्करण का अनुरोध अपने आप हो जाता है।',
+  'lumen.help.detail.you-request-options':
+    'चालू होने पर पोस्टर से तुरंत अनुरोध भेजने से पहले सर्वर, गुणवत्ता और फ़ोल्डर चुनने को कहा जाता है। बंद होने पर पोस्टर के बटन डिफ़ॉल्ट सेटिंग के साथ तुरंत अनुरोध भेजते हैं।',
+  'lumen.help.detail.you-show-books':
+    'चालू होने पर पुस्तकें और ऑडियोबुक खोजें और जानें, खोज नतीजों और अनुरोध सीमाओं में दिखती हैं। बंद होने पर आपके खाते में पुस्तकों और ऑडियोबुक के सेक्शन छिप जाते हैं।',
+  'lumen.help.detail.you-request-limits':
+    'हर श्रेणी में दिखाता है कि मौजूदा चलती समयावधि में कितने अनुरोध बाकी हैं। अनुरोध सीमाएँ प्रशासक तय करता है।',
+  'lumen.help.detail.you-streaming-subscriptions':
+    'अपने क्षेत्र की वे स्ट्रीमिंग सेवाएँ चुनें जिनका सदस्यता शुल्क आप देते हैं। इससे अनुरोध के नियम उन शीर्षकों के लिए चेतावनी दे सकते हैं या अनुरोध रोक सकते हैं, जो आपकी सेवाओं पर पहले से उपलब्ध हैं।',
+  'lumen.help.detail.you-request-root-folders':
+    'हर मीडिया सेवा को भेजे गए आपके अनुरोधों के लिए गंतव्य रूट फ़ोल्डर बदलें। सर्वर को तय करने देने के लिए सेवा का डिफ़ॉल्ट इस्तेमाल करें विकल्प रहने दें।',
+  'lumen.help.detail.you-import-lists':
+    'अपनी सार्वजनिक IMDb, Goodreads या Hardcover वॉचलिस्ट लिंक करें। नए जोड़े गए शीर्षकों की रोज़ अपने आप जाँच होगी और आपकी अनुमतियों के मुताबिक उनका अनुरोध किया जाएगा।',
+  'lumen.help.detail.you-watchlist-sync':
+    'किसी मीडिया प्रकार के लिए इसे चालू करने पर, सिंक की गई वॉचलिस्ट में जोड़े गए शीर्षकों के अनुरोध आपकी मंज़ूरी और कोटा सीमाओं के अधीन अपने आप भेजे जाते हैं।',
+  'lumen.help.detail.you-tv-watch-gate':
+    'चालू होने पर बाद के सीज़न का अनुरोध करने के लिए पिछला नियमित सीज़न देखना ज़रूरी है। स्पेशल एपिसोड इसमें नहीं गिने जाते। यह सेटिंग बदलने से पहले प्रबंधक की मंज़ूरी ज़रूरी हो सकती है।',
+  'lumen.help.detail.you-tv-episode-queue':
+    'तय करें कि इंटरैक्टिव टीवी अनुरोधों में देखते समय अगले कितने एपिसोड अपने आप कतार में रहें। यह बदलाव मौजूदा और आने वाले, दोनों तरह के इंटरैक्टिव अनुरोधों पर लागू होता है।',
+  'lumen.help.detail.you-notifications':
+    'ईमेल, OpenPGP, Discord, Telegram, Pushbullet, Pushover और ब्राउज़र पुश अलर्ट प्रबंधित करने के लिए अपनी सूचना सेटिंग खोलें।',
+  'lumen.help.detail.you-notification-email':
+    'अनुरोधों और मुद्दों से जुड़ी हर घटना के लिए ईमेल सूचनाएँ चालू या बंद करें। सूचनाएँ आपकी प्रोफ़ाइल के ईमेल पते पर भेजी जाती हैं।',
+  'lumen.help.detail.you-notification-openpgp':
+    'ASCII-आर्मर्ड OpenPGP सार्वजनिक कुंजी पेस्ट करें, ताकि आपको भेजी जाने वाली ईमेल सूचनाएँ एन्क्रिप्ट हों। कुंजी हटाने पर ईमेल एन्क्रिप्शन बंद हो जाता है।',
+  'lumen.help.detail.you-notification-discord':
+    'सर्वर जिन अलर्ट की अनुमति देता है, उनमें ज़िक्र करने के लिए Discord के अधिकतम 10 संख्यात्मक उपयोगकर्ता ID डालें। Discord में डेवलपर मोड चालू करें और उपयोगकर्ता ID कॉपी करें विकल्प चुनें।',
+  'lumen.help.detail.you-notification-telegram':
+    'सर्वर के Telegram बॉट से चैट शुरू करें, अपना संख्यात्मक चैट ID और चाहें तो फ़ोरम का टॉपिक ID डालें, फिर चुनें कि किन घटनाओं की सूचनाएँ चाहिए।',
+  'lumen.help.detail.you-notification-pushbullet':
+    'चुनी गई घटनाओं की सूचनाएँ Pushbullet पर पाने के लिए अपना Pushbullet API ऐक्सेस टोकन डालें। नया टोकन डाले बिना सहेजने पर मौजूदा टोकन बना रहता है।',
+  'lumen.help.detail.you-notification-pushover':
+    'अपना 30 वर्णों वाला Pushover ऐप्लिकेशन टोकन और उपयोगकर्ता या ग्रुप की कुंजी डालें। फिर अलर्ट की आवाज़ और वे घटनाएँ चुनें जिनकी सूचनाएँ चाहिए।',
+  'lumen.help.detail.you-notification-webpush':
+    'इस ब्राउज़र को HTTPS के ज़रिए रजिस्टर करें और चुनें कि किन घटनाओं पर डेस्कटॉप या मोबाइल ब्राउज़र में पुश अलर्ट आएँ।',
+  'lumen.help.detail.you-linked-accounts':
+    'लिंक किए गए साइन-इन तरीके दिखाता है: लोकल पासवर्ड, मीडिया सर्वर और OpenID। किसी सेवा का लिंक हटाने पर उससे साइन इन नहीं कर पाएँगे।',
+  'lumen.help.detail.you-link-media-server':
+    'अपने मौजूदा SeerrNG खाते से Plex, Jellyfin या Emby का लॉगिन लिंक करें, ताकि दोनों में से किसी भी लॉगिन से उसी प्रोफ़ाइल में साइन इन कर सकें।',
+  'lumen.help.detail.you-link-identity-provider':
+    'इस सर्वर पर कॉन्फ़िगर किए गए OpenID Connect प्रदाता को लिंक करें, ताकि आप SSO से साइन इन कर सकें।',
+  'lumen.help.detail.you-tracking-accounts':
+    'नई सामग्री ढूँढने और वॉचलिस्ट सिंक को बेहतर बनाने के लिए Trakt, AniList या Simkl कनेक्ट करें। बदलाव की अनुमति दें विकल्प से SeerrNG उस सेवा पर देखे गए शीर्षकों और सूचियों की स्थिति अपडेट कर सकता है।',
+  'lumen.help.detail.you-music-player':
+    'तय करें कि किसी संगीत आइटम पर चलाएँ दबाने से कौन-सा ऐप खुले। अगर आपके प्रशासक ने ऐप तय किया है, तो यह सेटिंग लॉक रहती है।',
+  'lumen.help.detail.you-music-previews':
+    'चालू होने पर ट्रैक कार्ड में ही 30 सेकंड के ऑडियो प्रीव्यू चल सकते हैं। बंद करने पर प्रीव्यू चलना बंद हो जाते हैं और उनके कंट्रोल छिप जाते हैं।',
+  'lumen.help.detail.you-password':
+    'अपना लोकल पासवर्ड सेट करें या बदलें। इसमें कम से कम 8 वर्ण होने चाहिए। पासवर्ड बदलने पर सभी सक्रिय क्लाइंट टोकन रद्द हो जाते हैं।',
+  'lumen.help.detail.you-client-tokens':
+    'तय अनुमतियों वाले निजी API टोकन बनाता है। एक बार में ज़्यादा से ज़्यादा 10 टोकन सक्रिय रह सकते हैं। हर टोकन सिर्फ़ बनाते समय एक बार दिखता है और उसकी अवधि अपने आप खत्म हो जाती है।',
+  'lumen.help.detail.you-saved-client-tokens':
+    'आपके सक्रिय क्लाइंट टोकन, उनकी अनुमतियाँ और उनकी समाप्ति की तारीखें दिखाता है। किसी टोकन को रद्द करने पर उससे जुड़ा क्लाइंट तुरंत डिस्कनेक्ट हो जाता है।',
+  'lumen.help.detail.you-permissions-view':
+    'आपके खाते को दी गई अनुमतियों की सूची। सिर्फ़ प्रशासक या उपयोगकर्ता प्रबंधक ही इन अनुमतियों को बदल सकते हैं।',
+  'lumen.help.detail.you-maturity-controls':
+    'तय करता है कि आपका खाता किस अधिकतम रेटिंग तक की फ़िल्में और टीवी श्रृंखलाएँ ब्राउज़ कर सकता है और उनके लिए अनुरोध भेज सकता है। तय सीमा से मेल न खाने वाली रेटिंग वाले या बिना रेटिंग वाले शीर्षक छिपे रहते हैं।',
+  'lumen.help.detail.you-media-server-info':
+    'दिखाता है कि आपके साइन-इन और प्लेबैक लिंक के लिए कौन-सा मीडिया सर्वर सेट है।',
+  'lumen.help.summary.account-current-password':
+    'अपना लोकल पासवर्ड बदलने से पहले मौजूदा पासवर्ड की पुष्टि करें।',
+  'lumen.help.detail.account-current-password':
+    'अगर इस खाते का पहले से कोई लोकल पासवर्ड है, तो यह फ़ील्ड भरना ज़रूरी है। पहली बार लोकल पासवर्ड सेट करते समय इसे खाली छोड़ें।',
+  'lumen.help.summary.account-new-password':
+    'कम से कम 8 वर्ण; मौजूदा क्लाइंट टोकन अमान्य हो जाएँगे।',
+  'lumen.help.detail.account-new-password':
+    'कम से कम 8 वर्णों का नया लोकल पासवर्ड डालें। नया पासवर्ड सेव करते ही सभी सक्रिय क्लाइंट टोकन अमान्य हो जाएँगे।',
+  'lumen.help.summary.account-confirm-password':
+    'नया पासवर्ड फिर से डालकर पक्का करें कि टाइप करने में कोई गलती नहीं हुई है।',
+  'lumen.help.detail.account-confirm-password':
+    '‘पासवर्ड सेव करें’ बटन तभी उपलब्ध होगा जब यह ‘नया पासवर्ड’ से हूबहू मेल खाएगा।',
+  'lumen.help.summary.external-list-url':
+    'IMDb वॉचलिस्ट या Goodreads शेल्फ़ का सार्वजनिक URL।',
+  'lumen.help.detail.external-list-url':
+    'किसी सार्वजनिक वॉचलिस्ट या RSS फ़ीड का URL पेस्ट करें। इसकी रोज़ जाँच होती है और मेल खाने वाले शीर्षकों के लिए आपकी सामान्य अनुरोध सीमाओं और अनुमतियों के तहत अनुरोध भेजे जाते हैं।',
+  'lumen.help.summary.external-list-token':
+    'आपका निजी Hardcover API टोकन (कम से कम 16 वर्ण)।',
+  'lumen.help.detail.external-list-token':
+    'अपनी API कुंजी hardcover.app/account/api से लें। इसका इस्तेमाल सिर्फ़ आपकी ‘पढ़ना चाहते हैं’ शेल्फ़ को सिंक करने के लिए होता है।',
+  'lumen.help.summary.book-section-add':
+    '‘खोजें और जानें’ में जोड़ने के लिए पुस्तकों या ऑडियोबुक की कोई पंक्ति चुनें।',
+  'lumen.help.detail.book-section-add':
+    'बदलाव सेव करने तक चुनी गई शेल्फ़ को ‘खोजें और जानें’ के होम सेक्शन की सूची में जोड़ता है।',
+  'lumen.help.summary.book-section-row':
+    '‘खोजें और जानें’ में पंक्ति दिखाएँ या छिपाएँ, या उसका क्रम बदलें।',
+  'lumen.help.detail.book-section-row':
+    'शेल्फ़ को सेटिंग में बनाए रखते हुए ‘खोजें और जानें’ स्क्रीन से छिपाने के लिए ‘होम पर दिखाएँ’ का सही का निशान हटाएँ।',
+  'lumen.help.summary.card-title-kind':
+    'शीर्षक हमेशा दिखाएँ या सिर्फ़ माउस ले जाने या फ़ोकस करने पर दिखाएँ।',
+  'lumen.help.detail.card-title-kind':
+    'डेस्कटॉप पर ‘माउस ले जाने या कीबोर्ड से फ़ोकस करने पर’ विकल्प में पोस्टर पर शीर्षक नहीं दिखते, जब तक आप कार्ड पर माउस न ले जाएँ या उसे फ़ोकस न करें। ‘हमेशा’ विकल्प हर कार्ड के नीचे शीर्षक दिखाता है। टच डिवाइस पर शीर्षक हमेशा दिखते हैं।',
+  'lumen.help.summary.theme-preset':
+    'अपने खाते पर पहले से उपलब्ध कोई रंग पैलेट लागू करें।',
+  'lumen.help.detail.theme-preset':
+    'प्रीसेट लागू करने पर उसके रंग आपके खाते में सेव हो जाते हैं, लेकिन आपने जो रंग अलग से तय किए हैं, वे नहीं बदलते।',
+  'lumen.help.summary.theme-color':
+    'हेक्स रंग कोड (#rrggbb) डालें या डिफ़ॉल्ट रंग के लिए खाली छोड़ें।',
+  'lumen.help.detail.theme-color':
+    '#2950e0 जैसा 6 अंकों वाला हेक्स रंग कोड डालें। सक्रिय प्रीसेट या थीम के डिफ़ॉल्ट रंग पर लौटने के लिए फ़ील्ड खाली करके सेव करें।',
+  'lumen.help.summary.theme-json':
+    'CSS वैरिएबल के नामों को हेक्स या संख्या वाले मानों से जोड़ने वाला JSON मैप।',
+  'lumen.help.detail.theme-json':
+    'इस खाते के लिए थीम की उन्नत सेटिंग। किसी सेटिंग का डिफ़ॉल्ट मान वापस लाने के लिए JSON ऑब्जेक्ट से उसकी कुंजी हटा दें।',
+  'lumen.help.summary.telegram-chat-id':
+    'Telegram उपयोगकर्ता या ग्रुप की संख्यात्मक चैट ID।',
+  'lumen.help.detail.telegram-chat-id':
+    'पहले बॉट से चैट शुरू करें, फिर अपनी संख्यात्मक चैट ID डालें (उदाहरण के लिए, @userinfobot से मिली ID)। Telegram अलर्ट चालू करने के लिए यह ज़रूरी है।',
+  'lumen.help.summary.telegram-topic-id':
+    'फ़ोरम टॉपिक थ्रेड की संख्यात्मक ID (वैकल्पिक)।',
+  'lumen.help.detail.telegram-topic-id':
+    'Telegram संदेश किसी फ़ोरम सुपरग्रुप के खास टॉपिक में भेजने के लिए उस टॉपिक का नंबर डालें।',
+  'lumen.help.summary.telegram-silent':
+    'Telegram संदेश बिना सूचना की आवाज़ के भेजें।',
+  'lumen.help.detail.telegram-silent':
+    'चालू होने पर Telegram में अलर्ट बिना आवाज़ के आते हैं। बंद होने पर Telegram आपकी सामान्य अलर्ट धुन बजाता है।',
+  'lumen.help.summary.pushbullet-remove':
+    'सेव किया गया टोकन मिटाएँ और Pushbullet इवेंट बंद करें।',
+  'lumen.help.detail.pushbullet-remove':
+    'इस विकल्प को चुनकर सेव करने पर सेव किया गया Pushbullet टोकन मिट जाता है और सभी Pushbullet इवेंट बंद हो जाते हैं।',
+  'lumen.help.summary.pushover-app-token':
+    'Pushover ऐप्लिकेशन का 30 वर्णों वाला API टोकन।',
+  'lumen.help.detail.pushover-app-token':
+    'Pushover में एक ऐप्लिकेशन बनाएँ और उसका 30 वर्णों वाला टोकन पेस्ट करें। Pushover चालू करने के लिए इस टोकन के साथ उपयोगकर्ता या ग्रुप की कुंजी भी ज़रूरी है।',
+  'lumen.help.summary.pushover-user-key':
+    'Pushover उपयोगकर्ता या डिलीवरी ग्रुप की 30 वर्णों वाली कुंजी।',
+  'lumen.help.detail.pushover-user-key':
+    'यह कुंजी आपके Pushover डैशबोर्ड पर मिलती है। एक बार सेव करने के बाद, मौजूदा कुंजी बनाए रखने के लिए यह फ़ील्ड खाली छोड़ें।',
+  'lumen.help.summary.pushover-remove':
+    'Pushover की कुंजियाँ मिटाएँ और सभी Pushover इवेंट बंद करें।',
+  'lumen.help.detail.pushover-remove':
+    'इस विकल्प को चुनकर सेव करने से Pushover के दोनों सेव किए गए क्रेडेंशियल मिट जाते हैं और उसकी सभी सूचनाएँ बंद हो जाती हैं।',
+  'lumen.help.summary.pushover-sound':
+    'Pushover ऐप में सूचना आने पर बजने वाली धुन।',
+  'lumen.help.detail.pushover-sound':
+    'उपलब्ध धुनें लोड करने के लिए Pushover का ऐप्लिकेशन टोकन सेव होना चाहिए। ‘डिवाइस डिफ़ॉल्ट’ आपके फ़ोन की Pushover सेटिंग का इस्तेमाल करता है।',
+  'lumen.help.summary.link-media-username':
+    'कनेक्ट किए गए मीडिया सर्वर पर आपका उपयोगकर्ता नाम।',
+  'lumen.help.detail.link-media-username':
+    'उस Jellyfin या Emby खाते का उपयोगकर्ता नाम डालें जिसे आप इस SeerrNG खाते से जोड़ना चाहते हैं।',
+  'lumen.help.summary.link-media-password': 'मीडिया सर्वर खाते का पासवर्ड।',
+  'lumen.help.detail.link-media-password':
+    'यह पुष्टि करने के लिए पासवर्ड सिर्फ़ एक बार भेजा जाता है कि खाता आपका है, और फिर खाते को जोड़ा जाता है। पासवर्ड कभी भी बिना एन्क्रिप्शन के स्टोर नहीं किया जाता।',
+  'lumen.help.summary.client-token-name':
+    'ऐसा नाम जिससे पता चले कि कौन-सा ऐप या स्क्रिप्ट इस टोकन का इस्तेमाल करती है।',
+  'lumen.help.detail.client-token-name':
+    'यह नाम सिर्फ़ ‘आपके टोकन’ में दिखता है, ताकि बाद में आप पहचान सकें कि कौन-सा टोकन रद्द करना है। ज़्यादा से ज़्यादा 80 वर्ण।',
+  'lumen.help.summary.client-token-access':
+    'तय करें कि यह टोकन किन एंडपॉइंट का इस्तेमाल कर सकता है।',
+  'lumen.help.detail.client-token-access':
+    '‘खोजें और जानें व अनुरोध करें’ से आप कैटलॉग देख सकते हैं और अनुरोध भेज सकते हैं। ‘सिर्फ़ खोजें और जानें’ में केवल देखने की अनुमति है। ‘सिर्फ़ अनुरोध करें’ में कैटलॉग देखने पर पाबंदी है।',
+  'lumen.help.summary.client-token-expiry':
+    'टोकन कितने दिनों बाद काम करना बंद कर देगा।',
+  'lumen.help.detail.client-token-expiry':
+    '1, 7, 30 या 90 दिन चुनें। पासवर्ड बदलने पर सभी सक्रिय टोकन तुरंत रद्द हो जाते हैं, चाहे उनकी अवधि बाकी हो।',
+  'lumen.help.detail.admin-application-title':
+    'यह नाम नेविगेशन बार, ब्राउज़र में पेज के शीर्षक और ईमेल में दिखता है। इसे खाली नहीं छोड़ सकते।',
+  'lumen.help.detail.admin-application-url':
+    'इससे आमंत्रण, पासवर्ड रीसेट और सूचनाओं के लिंक बनते हैं (उदाहरण: https://requests.example.com)।',
+  'lumen.help.detail.admin-youtube-url':
+    'Invidious या खुद होस्ट किए गए YouTube फ़्रंटएंड का वैकल्पिक बेस URL। SeerrNG वीडियो ID अपने आप जोड़ता है।',
+  'lumen.help.detail.admin-default-interface':
+    '‘पूरा SeerrNG’ क्लासिक इंटरफ़ेस खोलता है। ‘बंडल किया गया Lumen’ उसी पोर्ट पर Lumen उपलब्ध कराता है। ‘स्टैंडअलोन Lumen’ विज़िटर को Lumen Companion URL पर भेजता है।',
+  'lumen.help.summary.admin-companion-url':
+    'वह सार्वजनिक URL जहाँ आपका स्टैंडअलोन Lumen फ़्रंटएंड होस्ट किया गया है।',
+  'lumen.help.detail.admin-companion-url':
+    'अगर डिफ़ॉल्ट इंटरफ़ेस ‘स्टैंडअलोन Lumen’ है, तो यह ज़रूरी है। डिफ़ॉल्ट इंटरफ़ेस इस्तेमाल करने वाले विज़िटर यहाँ भेजे जाते हैं।',
+  'lumen.help.detail.admin-enforce-default-frontend':
+    'चालू होने पर सभी विज़िटर डिफ़ॉल्ट इंटरफ़ेस पर भेजे जाते हैं, भले ही उनके ब्राउज़र में कोई पसंद सेव हो। बंद होने पर हर उपयोगकर्ता अपना इंटरफ़ेस बदल सकता है।',
+  'lumen.help.detail.admin-lock-lumen-non-admins':
+    'चालू होने पर मेहमानों और गैर-प्रशासक सदस्यों को बंडल किए गए Lumen पर भेजा जाता है और उन्हें ‘पूरा SeerrNG’ के लिंक नहीं दिखते। प्रशासक अब भी क्लासिक SeerrNG खोल सकते हैं।',
+  'lumen.help.detail.admin-other-users-availability':
+    '‘सभी को दिखाएँ’ में सभी कॉपियाँ उपलब्ध मानी जाती हैं। ‘साझा के रूप में दिखाएँ’ में दूसरों के अनुरोधों पर साझा का लेबल लगता है। ‘साझा छिपाएँ’ में सिर्फ़ आपके अपने पूरे हो चुके अनुरोधों की उपलब्धता दिखती है।',
+  'lumen.help.detail.admin-cache-images':
+    'चालू होने पर SeerrNG, TMDB के पोस्टर और अवतार लोकल डिस्क पर रखता है, ताकि वे जल्दी लोड हों और बाहरी कॉल कम हों। बंद होने पर इमेज सीधे TMDB से लोड होती हैं।',
+  'lumen.help.detail.admin-version-check':
+    'चालू होने पर GitHub की रिलीज़ समय-समय पर जाँची जाती हैं और प्रशासकों को अपडेट बैज दिखते हैं। बंद होने पर अपडेट की जाँच नहीं होती।',
+  'lumen.help.detail.admin-local-login':
+    'चालू होने पर उपयोगकर्ता अपने लोकल ईमेल पते या उपयोगकर्ता नाम और SeerrNG पासवर्ड से साइन इन कर सकते हैं। खाते का ऐक्सेस बना रहे, इसके लिए साइन इन का कम से कम एक तरीका चालू रखें।',
+  'lumen.help.detail.admin-media-server-login':
+    'चालू होने पर उपयोगकर्ता अपने Plex, Jellyfin या Emby क्रेडेंशियल से साइन इन कर सकते हैं। इसे बंद करने पर उन्हें लोकल पासवर्ड या OpenID की ज़रूरत होगी।',
+  'lumen.help.detail.admin-new-plex-login':
+    'चालू होने पर, जब मीडिया सर्वर का कोई पात्र मित्र पहली बार साइन इन करता है, तो उसके लिए डिफ़ॉल्ट उपयोगकर्ता अनुमतियों वाला SeerrNG खाता अपने आप बन जाता है।',
+  'lumen.help.detail.admin-jellyfin-quick-connect':
+    'चालू होने पर Jellyfin में सिर्फ़ Quick Connect कोड से साइन इन किया जा सकता है, उपयोगकर्ता नाम और पासवर्ड से नहीं। इसके लिए मीडिया सर्वर से साइन इन करने का विकल्प चालू होना चाहिए।',
+  'lumen.help.detail.admin-api-key':
+    'यह कुंजी तीसरे पक्ष की स्क्रिप्ट और इंटीग्रेशन को सर्वर के पूरे API का ऐक्सेस देती है। नई कुंजी बनाते ही पुरानी कुंजी काम करना बंद कर देती है।',
+  'lumen.help.detail.admin-spotify-client-id':
+    'developer.spotify.com पर एक ऐप बनाएँ और उसकी क्लाइंट ID यहाँ पेस्ट करें, ताकि सदस्य Spotify की सार्वजनिक प्लेलिस्ट और एल्बम इंपोर्ट कर सकें।',
+  'lumen.help.detail.admin-spotify-client-secret':
+    'क्लाइंट सीक्रेट सर्वर पर एन्क्रिप्ट करके स्टोर किया जाता है और सेव करने के बाद दोबारा नहीं दिखाया जाता। मौजूदा सीक्रेट बनाए रखने के लिए यह फ़ील्ड खाली छोड़ें।',
+  'lumen.help.summary.admin-spotify-remove-secret':
+    'सेव किया गया Spotify क्लाइंट सीक्रेट मिटाएँ और Spotify से इंपोर्ट बंद करें।',
+  'lumen.help.detail.admin-spotify-remove-secret':
+    'इस विकल्प को चुनकर सेव करते ही Spotify का स्टोर किया गया क्लाइंट सीक्रेट मिट जाता है।',
+  'lumen.help.detail.admin-download-path-mappings':
+    '{serviceType, serviceId?, remoteRoot, localRoot} वाली JSON ऐरे। डाउनलोड उपलब्ध कराने के लिए रिमोट *arr पाथ को SeerrNG के अंदर रीड-ओनली माउंट से मैप करती है।',
+  'lumen.help.detail.admin-lumen-signin-server':
+    'यह Lumen के साइन-इन बटन, स्थिति बैज और Companion लिंक में अपने आप पहचाने गए मीडिया सर्वर के नाम या कस्टम लेबल की जगह दिखता है।',
+  'lumen.help.detail.admin-lumen-login-full-seerr':
+    'डिफ़ॉल्ट रूप से चालू है। अगर सदस्यों को सिर्फ़ Lumen इस्तेमाल करना है, तो इसे बंद करें। उदाहरण के लिए, जब Lumen अलग Companion के रूप में चल रहा हो और ‘गैर-प्रशासकों को Lumen में रखें’ विकल्प उपलब्ध न हो। प्रशासक अब भी Lumen मेनू से पूरा SeerrNG खोल सकते हैं।',
+  'lumen.help.summary.admin-lumen-login-style':
+    'साइन-इन प्रदाताओं के बटन दिखाएँ या सीधे साइन-इन फ़ॉर्म खोलें।',
+  'lumen.help.detail.admin-lumen-login-style':
+    '‘बटन’ में साइन-इन प्रदाताओं के बटन दिखते हैं और हर डिवाइस पर पिछला साइन-इन तरीका याद रखा जाता है। ‘फ़ॉर्म’ में Jellyfin या Emby का उपयोगकर्ता नाम और पासवर्ड डालने के फ़ील्ड तुरंत दिखते हैं।',
+  'lumen.help.summary.admin-lumen-seerr-url':
+    'वह सार्वजनिक URL जो Lumen में ‘पूरा SeerrNG’ के लिंक से खुलता है।',
+  'lumen.help.detail.admin-lumen-seerr-url':
+    'अगर स्टैंडअलोन Lumen अलग से होस्ट किया गया है, तो यहाँ अपने मुख्य SeerrNG इंस्टेंस का URL सेट करें, ताकि ‘पूरा SeerrNG’ के लिंक वहीं खुलें।',
+  'lumen.help.summary.admin-lumen-audiobookshelf-url':
+    '‘Audiobookshelf में सुनें’ बटन से खुलने वाला सार्वजनिक URL।',
+  'lumen.help.detail.admin-lumen-audiobookshelf-url':
+    'प्रशासन > Audiobookshelf में सेट किया गया बाहरी URL इस्तेमाल करने के लिए इसे खाली छोड़ें।',
+  'lumen.help.summary.admin-lumen-kavita-url':
+    '‘Kavita में पढ़ें’ बटन से खुलने वाला सार्वजनिक URL।',
+  'lumen.help.detail.admin-lumen-kavita-url':
+    'Kavita के कनेक्शन पेज पर सेव किया गया बाहरी URL इस्तेमाल करने के लिए इसे खाली छोड़ें।',
+  'lumen.help.summary.admin-lumen-branding-name':
+    'आपके लोगो के बगल में और ब्राउज़र टैब में दिखने वाला नाम।',
+  'lumen.help.detail.admin-lumen-branding-name':
+    'Lumen के हेडर और पेज शीर्षकों में SeerrNG की जगह यह नाम दिखता है। सिर्फ़ अपना लोगो दिखाने के लिए यह फ़ील्ड खाली करें।',
+  'lumen.help.summary.admin-lumen-branding-logo':
+    'हेडर के लिए अपने लोगो का URL या अपलोड की गई इमेज (अधिकतम 2 MB)।',
+  'lumen.help.detail.admin-lumen-branding-logo':
+    'PNG, JPEG या WebP फ़ाइल ऐसे Lumen स्टोरेज में अपलोड करें जिसमें लिखने की अनुमति हो, या कोई HTTPS URL या माउंट की गई /branding/ फ़ाइल चुनें।',
+  'lumen.help.summary.admin-lumen-branding-icon':
+    'ब्राउज़र टैब के लिए अपने फ़ेविकॉन का URL या अपलोड की गई इमेज (अधिकतम 2 MB)।',
+  'lumen.help.detail.admin-lumen-branding-icon':
+    'चौकोर PNG, JPEG, WebP या SVG आइकन, जो पूरे Lumen में ब्राउज़र टैब के आइकन के रूप में दिखता है।',
+  'lumen.help.summary.admin-lumen-branding-shape':
+    'हेडर में लोगो को दिखाने का आकार।',
+  'lumen.help.detail.admin-lumen-branding-shape':
+    '‘गोल किनारों वाला चौकोर’ और ‘गोल’ विकल्प चौकोर लोगो को बैज के आकार में काटते हैं। ‘जैसा अपलोड किया गया’ विकल्प पारदर्शी या चौड़े नाम वाले लोगो को बिना काटे दिखाता है।',
+  'lumen.help.summary.admin-lumen-branding-preview':
+    'नेविगेशन में आपका ब्रांड चिह्न कैसा दिखेगा, इसका लाइव पूर्वावलोकन।',
+  'lumen.help.detail.admin-lumen-branding-preview':
+    'नाम, लोगो या लोगो का आकार बदलते ही पूर्वावलोकन अपडेट हो जाता है। इसके लिए बदलाव सेव करने की ज़रूरत नहीं है।',
+  'lumen.help.summary.admin-lumen-music-app':
+    'सदस्यों को इस संगीत प्लेयर में ट्रैक और एल्बम खोलने दें।',
+  'lumen.help.detail.admin-lumen-music-app':
+    'किसी ऐप को बंद करने पर वह सदस्यों के ‘आप > प्लेबैक’ विकल्पों में नहीं दिखता। सभी ऐप बंद होने पर ‘चलाएँ’ बटन छिप जाते हैं और ट्रैक के सिर्फ़ छोटे नमूने उपलब्ध रहते हैं।',
+  'lumen.help.summary.admin-lumen-music-default':
+    'जिन सदस्यों ने कोई संगीत प्लेयर नहीं चुना है, उनके लिए डिफ़ॉल्ट प्लेयर।',
+  'lumen.help.detail.admin-lumen-music-default':
+    'सिर्फ़ ऊपर चालू किए गए ऐप चुने जा सकते हैं। जिन सदस्यों ने कोई प्लेयर नहीं चुना है, उनके लिए यह प्लेयर अपने आप इस्तेमाल होता है।',
+  'lumen.help.detail.admin-4k-requests':
+    'चालू करने पर पूरे ऐप में 4K फ़िल्मों और श्रृंखलाओं के अनुरोध के विकल्प मिलते हैं और उनकी स्थिति अलग से ट्रैक होती है। बंद करने पर 4K विकल्प हर जगह छिप जाते हैं। इसके लिए 4K Radarr/Sonarr सेवा भी ज़रूरी है।',
+  'lumen.help.detail.admin-partial-requests':
+    'चालू करने पर सदस्य टीवी अनुरोधों में अलग-अलग सीज़न या एपिसोड चुन सकते हैं। बंद करने पर सिर्फ़ पूरी श्रृंखला का अनुरोध किया जा सकता है।',
+  'lumen.help.detail.admin-special-episodes':
+    'चालू करने पर टीवी अनुरोधों की सीज़न सूची में सीज़न 0 के विशेष एपिसोड शामिल होते हैं। बंद करने पर सीज़न 0 अनुरोधों में नहीं दिखता।',
+  'lumen.help.detail.admin-track-episode-availability':
+    'चालू करने पर Sonarr और मीडिया सर्वरों में हर एपिसोड की फ़ाइल की उपलब्धता ट्रैक होती है। Sonarr में एपिसोड नंबरों का मिलान करने के लिए TheTVDB मेटाडेटा प्रदाता ज़रूरी है।',
+  'lumen.help.detail.admin-tv-watch-gate-global':
+    'चालू करने पर जिन उपयोगकर्ताओं को छूट नहीं है, उन्हें आगे के सीज़न का अनुरोध करने से पहले पिछला नियमित सीज़न पूरा देखना होगा। बंद करने पर हर खाता अपने लिए यह नियम चालू करने का अनुरोध कर सकता है।',
+  'lumen.help.detail.admin-person-bulk-requests':
+    'चालू करने पर अभिनेता और निर्देशक के पेजों से एक साथ कई फ़िल्मों का अनुरोध किया जा सकता है। अनुरोध 100 के समूहों में भेजे जाते हैं। बंद करने पर हर फ़िल्म का अलग से अनुरोध करना होगा।',
+  'lumen.help.summary.admin-quota-type':
+    'वह मीडिया श्रेणी चुनें जिसका डिफ़ॉल्ट कोटा देखना या सेव करना है।',
+  'lumen.help.detail.admin-quota-type':
+    'श्रेणी बदलने पर उसी श्रेणी की सेटिंग दिखती हैं। ‘डिफ़ॉल्ट कोटा सेव करें’ पर क्लिक करने से सिर्फ़ चुने गए मीडिया प्रकार का कोटा सेव होता है।',
+  'lumen.help.summary.admin-quota-limit':
+    'तय अवधि में किए जा सकने वाले अनुरोधों की अधिकतम संख्या (0 = असीमित)।',
+  'lumen.help.detail.admin-quota-limit':
+    'उन उपयोगकर्ताओं पर लागू होता है जिनके लिए अलग कोटा तय नहीं है। असीमित अनुरोधों के लिए 0 रखें। डिफ़ॉल्ट कोटे की अधिकतम सीमा 10,000 है और किसी एक उपयोगकर्ता के कोटे की 100,000।',
+  'lumen.help.summary.admin-quota-days':
+    'अनुरोध सीमा के लिए पिछले कितने दिन गिने जाएँ (0 = अब तक के सभी दिन)।',
+  'lumen.help.detail.admin-quota-days':
+    'अगर अनुरोध सीमा 0 से ज़्यादा है, तो 0 रखने पर अब तक के सभी अनुरोध गिने जाते हैं। इससे बड़ी संख्या रखने पर उतने पिछले दिनों के अनुरोध गिने जाते हैं।',
+  'lumen.help.detail.admin-age-gate-default':
+    'चालू करने पर जिन खातों के लिए अलग सेटिंग नहीं है, उन्हें वयस्क सामग्री और तय सीमा से ऊपर की रेटिंग वाले शीर्षक नहीं दिखते। बंद करने पर नए खातों पर डिफ़ॉल्ट रूप से कोई पाबंदी नहीं होती। एडमिन को हमेशा छूट रहती है।',
+  'lumen.help.detail.admin-age-gate-country':
+    'उस देश का दो अक्षरों वाला ISO कोड (जैसे US, GB, CA) जिसकी सामग्री रेटिंग के आधार पर पाबंदी वाले खातों के लिए सामग्री फ़िल्टर की जाती है।',
+  'lumen.help.summary.admin-age-gate-movie-max':
+    'फ़िल्मों की अधिकतम रेटिंग, जिस तक पाबंदी वाले खाते फ़िल्में ब्राउज़ कर सकते हैं या उनका अनुरोध कर सकते हैं।',
+  'lumen.help.detail.admin-age-gate-movie-max':
+    'पाबंदी वाले खातों को ऐसे शीर्षक नहीं दिखते जिनकी रेटिंग इस सीमा से ऊपर है या जिनकी चुने गए रेटिंग देश में कोई मान्य रेटिंग नहीं है।',
+  'lumen.help.summary.admin-age-gate-tv-max':
+    'टीवी की अधिकतम रेटिंग, जिस तक पाबंदी वाले खाते श्रृंखलाएँ ब्राउज़ कर सकते हैं या उनका अनुरोध कर सकते हैं।',
+  'lumen.help.detail.admin-age-gate-tv-max':
+    'सर्वर पाबंदी वाले खातों के लिए ऐसी श्रृंखलाएँ ब्लॉक करता है जिनकी रेटिंग इस सीमा से ऊपर है या जिनकी चुने गए रेटिंग देश में कोई रेटिंग नहीं है।',
+  'lumen.help.detail.admin-include-adult':
+    'चालू करने पर बिना पाबंदी वाले उपयोगकर्ताओं को खोज और ‘खोजें और जानें’ में वयस्क के तौर पर चिह्नित TMDB नतीजे दिखते हैं। बंद करने पर इस इंस्टेंस में किसी को भी ऐसे नतीजे नहीं दिखते।',
+  'lumen.help.detail.admin-category-adult':
+    'इसके लिए Whisparr v3 सेवा सेट होना और हर उपयोगकर्ता को वयस्क सामग्री की अलग से अनुमति मिलना ज़रूरी है। पाबंदी वाले खातों को वयस्क सामग्री कभी नहीं दिखती।',
+  'lumen.help.summary.admin-category-sports':
+    'लाइव खेल ढूँढने, Tunerr गाइड देखने और Sportarr में अनुरोध करने की सुविधा दें।',
+  'lumen.help.detail.admin-category-sports':
+    'नेविगेशन में ‘खेल’ सेक्शन दिखाता है और Sportarr / Tunerr के ज़रिए खेलों के अनुरोध की सुविधा चालू करता है।',
+  'lumen.help.summary.managed-user-age-gate':
+    'इस खाते के लिए इंस्टेंस की आयु पाबंदी बदलें।',
+  'lumen.help.detail.managed-user-age-gate':
+    '‘सर्वर का डिफ़ॉल्ट इस्तेमाल करें’ प्रशासन > आयु रेटिंग की सेटिंग लागू करता है। ‘प्रतिबंधित’ पर परिपक्व और वयस्क सामग्री उपलब्ध नहीं होती। ‘अप्रतिबंधित’ पर पूरी कैटलॉग उपलब्ध होती है (वयस्क अनुमति के अधीन)।',
+  'lumen.help.summary.managed-user-indexer-details':
+    'तय करें कि इस उपयोगकर्ता को खोज नतीजों में Prowlarr इंडेक्सर के नाम दिखें या नहीं।',
+  'lumen.help.detail.managed-user-indexer-details':
+    'इसके लिए Prowlarr की सेटिंग में सभी उपयोगकर्ताओं के लिए इंडेक्सर की जानकारी चालू होनी चाहिए। विकल्प चुनते ही सेटिंग सेव हो जाती है।',
+  'lumen.help.summary.managed-user-request-dest':
+    'तय करें कि इस उपयोगकर्ता के अनुरोध किन Radarr/Sonarr सेवाओं को भेजे जा सकते हैं।',
+  'lumen.help.detail.managed-user-request-dest':
+    'एक या ज़्यादा गंतव्य चुनें। सर्वर के डिफ़ॉल्ट चयन और ओवरराइड नियमों का इस्तेमाल करने के लिए कोई गंतव्य न चुनें।',
+  'lumen.help.summary.managed-user-quota-limit':
+    'इस उपयोगकर्ता के लिए इस श्रेणी में अनुरोधों की अधिकतम संख्या (खाली = सर्वर का डिफ़ॉल्ट)।',
+  'lumen.help.detail.managed-user-quota-limit':
+    'अनुरोध सीमाएँ में तय इंस्टेंस का डिफ़ॉल्ट अपनाने के लिए ‘सीमा’ और ‘दिन’ दोनों खाली छोड़ें। असीमित अनुरोधों के लिए सीमा में 0 डालें।',
+  'lumen.help.summary.managed-user-quota-days':
+    'इस उपयोगकर्ता के कोटे में पिछले कितने दिनों के अनुरोध गिने जाएँ (0 = अब तक के सभी अनुरोध)।',
+  'lumen.help.detail.managed-user-quota-days':
+    'डिफ़ॉल्ट बदलने के लिए ‘अनुरोध सीमा’ भी भरें। सर्वर का डिफ़ॉल्ट कोटा लागू करने के लिए दोनों फ़ील्ड खाली छोड़ें।',
+  'lumen.help.detail.admin-csrf-protection':
+    'चालू होने पर CSRF टोकन की मदद से दूसरी साइटों से आने वाले ऐसे अनुरोध रोके जाते हैं जो ऐप की स्थिति बदलते हैं। कुकी सही ढंग से भेजने के लिए HTTPS ज़रूरी है। इसे बंद करने से CSRF सुरक्षा कम होती है।',
+  'lumen.help.detail.admin-force-ipv4':
+    'चालू होने पर बाहर भेजे जाने वाले अनुरोधों के लिए पहले IPv4 पते आज़माए जाते हैं, फिर IPv6 पते। यह तब उपयोगी है जब Docker कंटेनरों में IPv6 रूटिंग काम नहीं करती।',
+  'lumen.help.detail.admin-trust-proxy':
+    'चालू होने पर क्लाइंट का IP पता एक ही भरोसेमंद रिवर्स प्रॉक्सी के X-Forwarded-* हेडर से लिया जाता है। अगर ऐप बिना प्रॉक्सी के सीधे उपलब्ध है, तो इसे बंद रखें।',
+  'lumen.help.detail.admin-restrict-admin-signin':
+    'चालू होने पर व्यवस्थापक सिर्फ़ ‘अनुमत व्यवस्थापक नेटवर्क’ से साइन इन कर सकते हैं। अगर रिवर्स प्रॉक्सी इस्तेमाल कर रहे हैं, तो ‘रिवर्स प्रॉक्सी पर भरोसा करें’ चालू करें और X-Forwarded-For हेडर को साफ़ करें।',
+  'lumen.help.detail.admin-allowed-admin-networks':
+    'नेटवर्क पाबंदी चालू होने पर व्यवस्थापक सिर्फ़ यहाँ दिए गए IPv4/IPv6 पतों या CIDR रेंज से साइन इन कर सकते हैं। ज़्यादा से ज़्यादा 100 प्रविष्टियाँ डालें, हर लाइन में एक।',
+  'lumen.help.detail.admin-dns-cache-settings':
+    'चालू होने पर DNS लुकअप के नतीजे नीचे दिए गए न्यूनतम और अधिकतम TTL के मुताबिक मेमोरी में कैश होते हैं। पुराने या बदलते LAN IP पतों की समस्या की जाँच करते समय इसे बंद करें।',
+  'lumen.help.detail.admin-api-timeout':
+    'बाहरी API से जवाब मिलने के लिए SeerrNG कितने सेकंड इंतज़ार करे (0 = कोई समय सीमा नहीं)। बहुत कम समय रखने पर कभी-कभी मेटाडेटा लोड नहीं हो पाता।',
+  'lumen.help.detail.admin-outbound-proxy':
+    'चालू होने पर SeerrNG के सभी आउटगोइंग HTTP/HTTPS सेवा अनुरोध सेट किए गए प्रॉक्सी होस्ट और पोर्ट से होकर जाते हैं। यह इनकमिंग HTTPS अनुरोध नहीं संभालता।',
+  'lumen.help.detail.admin-proxy-password':
+    'प्रमाणीकरण वाले आउटबाउंड HTTP/HTTPS प्रॉक्सी के लिए वैकल्पिक पासवर्ड। सेव किया हुआ पासवर्ड बनाए रखने के लिए फ़ील्ड खाली छोड़ें।',
+  'lumen.help.detail.admin-proxy-bypass':
+    'कॉमा से अलग किए गए होस्टनेम या वाइल्डकार्ड सबडोमेन (जैसे *.local), जिनसे आउटबाउंड प्रॉक्सी के बिना सीधे कनेक्ट किया जाता है।',
+  'lumen.help.detail.admin-https-tls':
+    '‘बंद’ पर सिर्फ़ HTTP उपलब्ध है। ‘स्व-हस्ताक्षरित’ HTTPS पोर्ट के लिए लोकल सर्टिफ़िकेट बनाता है। ‘अपना सर्टिफ़िकेट’ आपके दिए गए PEM सर्टिफ़िकेट और कुंजी के पाथ इस्तेमाल करता है। लिसनर की सेटिंग बदलने के बाद रीस्टार्ट करना ज़रूरी है।',
+  'lumen.help.summary.network-dns-min-ttl':
+    'DNS रिकॉर्ड को कैश में रखने की न्यूनतम अवधि, सेकंड में (अगर DNS लंबी अवधि बताए, तो वह लागू होगी)।',
+  'lumen.help.detail.network-dns-min-ttl':
+    'मेमोरी में DNS कैश प्रविष्टियाँ रखने की वैकल्पिक न्यूनतम अवधि, सेकंड में। डिफ़ॉल्ट TTL नियम लागू करने के लिए 0 डालें या फ़ील्ड खाली छोड़ें।',
+  'lumen.help.summary.network-dns-max-ttl':
+    'DNS जवाब को कैश में रखने की अधिकतम अवधि, सेकंड में।',
+  'lumen.help.detail.network-dns-max-ttl':
+    'तय करता है कि नया लुकअप करने से पहले DNS नतीजे कैश में कितनी देर तक रह सकते हैं। यह बदलते LAN या कंटेनर IP पतों के लिए उपयोगी है।',
+  'lumen.help.summary.network-proxy-host':
+    'आउटबाउंड HTTP/HTTPS प्रॉक्सी का होस्टनेम या IP पता।',
+  'lumen.help.detail.network-proxy-host':
+    '‘आउटबाउंड प्रॉक्सी’ चालू होने पर यह फ़ील्ड ज़रूरी है। http:// शामिल न करें, जब तक कि आपकी प्रॉक्सी कॉन्फ़िगरेशन को सिर्फ़ होस्ट या IP की ज़रूरत न हो।',
+  'lumen.help.summary.network-proxy-port':
+    'आउटबाउंड प्रॉक्सी सर्वर का TCP पोर्ट।',
+  'lumen.help.detail.network-proxy-port':
+    'प्रॉक्सी के लिए 8080, 3128 और 8888 आम पोर्ट हैं।',
+  'lumen.help.summary.network-proxy-ssl':
+    'प्रॉक्सी सर्वर से TLS/HTTPS के ज़रिए कनेक्ट करें।',
+  'lumen.help.detail.network-proxy-ssl':
+    'इसे तभी चालू करें जब आपका प्रॉक्सी लिसनर सीधे एन्क्रिप्ट किए गए TLS कनेक्शन स्वीकार करता हो।',
+  'lumen.help.summary.network-proxy-user':
+    'प्रमाणीकरण वाले आउटबाउंड प्रॉक्सी के लिए उपयोगकर्ता नाम।',
+  'lumen.help.detail.network-proxy-user':
+    'यह वैकल्पिक है, बशर्ते आपके प्रॉक्सी को Basic प्रमाणीकरण की ज़रूरत न हो।',
+  'lumen.help.summary.network-proxy-clear-password':
+    'सेव करते समय आउटबाउंड प्रॉक्सी का सेव किया हुआ पासवर्ड हटाएँ।',
+  'lumen.help.detail.network-proxy-clear-password':
+    'सेव किया हुआ प्रॉक्सी पासवर्ड हटाने के लिए इस विकल्प पर सही का निशान लगाएँ और सेव करें। निशान लगे रहने तक पासवर्ड फ़ील्ड बंद रहती है।',
+  'lumen.help.summary.network-proxy-bypass-local':
+    'लूपबैक और निजी LAN पतों के लिए आउटबाउंड प्रॉक्सी का इस्तेमाल न करें।',
+  'lumen.help.detail.network-proxy-bypass-local':
+    'लोकल Docker, LAN और लूपबैक से Radarr, Sonarr, Plex और Prowlarr को भेजे गए अनुरोध सीधे जाते हैं।',
+  'lumen.help.summary.network-tls-port':
+    'SeerrNG के बिल्ट-इन HTTPS लिसनर का TCP पोर्ट।',
+  'lumen.help.detail.network-tls-port':
+    'यह HTTP पोर्ट (डिफ़ॉल्ट 5056) से अलग होना चाहिए। यह पोर्ट बदलने के बाद SeerrNG को रीस्टार्ट करना ज़रूरी है।',
+  'lumen.help.summary.network-tls-hostnames':
+    'स्व-हस्ताक्षरित सर्टिफ़िकेट में शामिल SAN होस्टनेम और IP पते।',
+  'lumen.help.detail.network-tls-hostnames':
+    'कॉमा से अलग किए गए DNS नाम और IP पते, जिन्हें ब्राउज़र जनरेट किए गए सर्टिफ़िकेट की पुष्टि करते समय भरोसेमंद मानते हैं (डिफ़ॉल्ट: localhost,127.0.0.1,::1)।',
+  'lumen.help.summary.network-tls-cert-file':
+    'SeerrNG प्रोसेस के भीतर PEM सर्टिफ़िकेट फ़ाइल का पाथ।',
+  'lumen.help.detail.network-tls-cert-file':
+    'जब बिल्ट-इन HTTPS मोड ‘दिया गया सर्टिफ़िकेट’ पर सेट हो, तो SeerrNG कंटेनर या प्रोसेस इस फ़ाइल को पढ़ सके।',
+  'lumen.help.summary.network-tls-key-file':
+    'SeerrNG प्रोसेस के भीतर बिना एन्क्रिप्शन वाली निजी कुंजी का पाथ।',
+  'lumen.help.detail.network-tls-key-file':
+    'निजी कुंजी सर्टिफ़िकेट फ़ाइल से मेल खानी चाहिए और उसे सिर्फ़ SeerrNG उपयोगकर्ता ही पढ़ सके।',
+  'lumen.help.summary.network-tls-ca-file':
+    'मध्यवर्ती CA चेन की PEM फ़ाइल का वैकल्पिक पाथ।',
+  'lumen.help.detail.network-tls-ca-file':
+    'इसकी ज़रूरत तभी है जब क्लाइंट को आपके दिए हुए सर्टिफ़िकेट के साथ मध्यवर्ती सर्टिफ़िकेट भी चाहिए हों।',
+  'lumen.help.summary.network-tls-cert-notice':
+    'साइन-इन पेजों पर सर्टिफ़िकेट का SHA-256 फ़िंगरप्रिंट दिखाएँ।',
+  'lumen.help.detail.network-tls-cert-notice':
+    'इससे घर के सदस्य साइन इन करते समय स्व-हस्ताक्षरित या निजी CA से जारी सर्टिफ़िकेट के फ़िंगरप्रिंट की पुष्टि कर सकते हैं।',
+  'lumen.help.summary.network-tls-redirect-http':
+    'बिना एन्क्रिप्शन वाले HTTP ट्रैफ़िक को अपने आप HTTPS पोर्ट पर भेजें।',
+  'lumen.help.detail.network-tls-redirect-http':
+    'इसे चालू करने से पहले HTTPS सेटिंग सेव करें और जाँच लें। वरना HTTPS के काम न करने पर ब्राउज़र से इंटरफ़ेस खोलना मुमकिन नहीं होगा।',
+  'lumen.help.summary.network-tls-allow-http-auth':
+    'बिना एन्क्रिप्शन वाले HTTP पर प्रमाणित ब्राउज़र लॉगिन की कुकी इस्तेमाल करने दें।',
+  'lumen.help.detail.network-tls-allow-http-auth':
+    'इसे बंद रखना ज़्यादा सुरक्षित है। इसे सिर्फ़ ऐसे अलग-थलग LAN पर चालू करें जहाँ क्लाइंट TLS की पुष्टि नहीं कर सकते, क्योंकि HTTP पर सेशन कुकी बीच में पकड़ी जा सकती हैं।',
+  'lumen.help.summary.network-tls-http-ack':
+    'पुष्टि करें कि आप बिना एन्क्रिप्शन वाली HTTP लॉगिन कुकी का जोखिम स्वीकार करते हैं।',
+  'lumen.help.detail.network-tls-http-ack':
+    'बिल्ट-इन HTTPS बंद होने पर, अगर ‘HTTP पर प्रमाणित ब्राउज़र सेशन की अनुमति दें’ चालू है, तो यह पुष्टि ज़रूरी है।',
+  'lumen.help.summary.connection-host-name':
+    'सेवा के होस्ट चुनने वाली ड्रॉपडाउन सूचियों में दिखने वाला छोटा, आसानी से पहचाना जाने वाला नाम।',
+  'lumen.help.detail.connection-host-name':
+    'Unraid Box या Docker Host जैसा आसानी से पहचाना जाने वाला नाम चुनें (64 वर्णों तक; ज़्यादा से ज़्यादा 16 होस्ट सेव कर सकते हैं)।',
+  'lumen.help.summary.connection-host-address':
+    'स्कीम या पोर्ट के बिना होस्टनाम या IP पता।',
+  'lumen.help.detail.connection-host-address':
+    'सिर्फ़ होस्टनाम या IP पता डालें (जैसे 192.168.1.20 या media-server)। सेव किया गया होस्ट चुनने पर सेवा फ़ॉर्म में होस्टनाम फ़ील्ड अपने आप भर जाता है।',
+  'lumen.help.summary.saved-connection-host':
+    'कनेक्शन होस्ट की सूची से होस्टनाम फ़ील्ड अपने आप भरें।',
+  'lumen.help.detail.saved-connection-host':
+    'सेव किया गया होस्ट चुनने पर उसका होस्टनाम नीचे दिए गए फ़ॉर्म में भर जाता है। सेव किए गए होस्ट /admin/connection-hosts पर प्रबंधित करें।',
+  'lumen.help.summary.discovery-trakt-client-id':
+    'वॉचलिस्ट और देखने का इतिहास लिंक करने के लिए Trakt API ऐप की क्लाइंट ID।',
+  'lumen.help.detail.discovery-trakt-client-id':
+    'trakt.tv/oauth/applications पर ऐप रजिस्टर करें, ताकि उपयोगकर्ता ‘लिंक किए गए खाते’ में Trakt जोड़ सकें।',
+  'lumen.help.summary.discovery-anilist-client-id':
+    'ऐनिमे सूचियाँ सिंक करने के लिए AniList OAuth क्लाइंट ID।',
+  'lumen.help.detail.discovery-anilist-client-id':
+    'AniList की डेवलपर सेटिंग में OAuth क्लाइंट बनाएँ, ताकि उपयोगकर्ता ‘लिंक किए गए खाते’ में AniList को अनुमति दे सकें।',
+  'lumen.help.summary.discovery-anilist-client-secret':
+    'AniList OAuth क्लाइंट सीक्रेट (सेव करने के बाद नहीं दिखेगा)।',
+  'lumen.help.detail.discovery-anilist-client-secret':
+    'AniList OAuth टोकन के आदान-प्रदान के लिए क्लाइंट ID के साथ क्लाइंट सीक्रेट भी ज़रूरी है। सेव किया हुआ सीक्रेट बनाए रखने के लिए इस फ़ील्ड को खाली छोड़ें।',
+  'lumen.help.summary.discovery-simkl-client-id':
+    'PIN से देखने का रिकॉर्ड रखने के लिए Simkl API क्लाइंट ID।',
+  'lumen.help.detail.discovery-simkl-client-id':
+    'simkl.com/settings/developer पर ऐप बनाएँ, ताकि उपयोगकर्ता PIN से अपने Simkl खाते लिंक कर सकें।',
+  'lumen.help.summary.discovery-mdblist-api-key':
+    'चुनी हुई रेटिंग और सूचियों में अतिरिक्त जानकारी जोड़ने के लिए सर्वर की MDBList API कुंजी।',
+  'lumen.help.detail.discovery-mdblist-api-key':
+    'अपने MDBList खाते की प्राथमिकताओं में API कुंजी बनाएँ। सेव की हुई कुंजी बनाए रखने के लिए इस फ़ील्ड को खाली छोड़ें।',
+  'lumen.help.summary.discovery-region-discover':
+    '‘खोजें और जानें’ की पंक्तियों के लिए डिफ़ॉल्ट देश फ़िल्टर, जब तक उपयोगकर्ता इसे बदल न दें।',
+  'lumen.help.detail.discovery-region-discover':
+    '‘कोई भी क्षेत्र’ चुना रहने दें, ताकि ‘खोजें और जानें’ के नतीजे रिलीज़ के देश तक सीमित न हों।',
+  'lumen.help.summary.discovery-region-streaming':
+    'देखने की सेवाओं और स्ट्रीमिंग उपलब्धता के लिए डिफ़ॉल्ट देश।',
+  'lumen.help.detail.discovery-region-streaming':
+    'इससे तय होता है कि उपलब्धता और उपयोगकर्ताओं की सदस्यताओं के लिए कौन-से स्ट्रीमिंग कैटलॉग जाँचे जाएँगे, जब तक कोई उपयोगकर्ता अपनी सेटिंग न बदल दे।',
+  'lumen.help.summary.discovery-language-discover':
+    '‘खोजें और जानें’ में मूल रूप से बोली जाने वाली भाषा का डिफ़ॉल्ट फ़िल्टर।',
+  'lumen.help.detail.discovery-language-discover':
+    'सभी मूल भाषाओं की रिलीज़ दिखाने के लिए ‘कोई भी भाषा’ चुना रहने दें।',
+  'lumen.help.summary.discovery-language-blocklist':
+    'अपने आप ब्लॉकलिस्ट में जोड़ने के लिए टैग और शैलियाँ स्कैन करते समय इस्तेमाल होने वाली भाषा।',
+  'lumen.help.detail.discovery-language-blocklist':
+    'यह ‘खोजें और जानें’ की भाषा से अलग है। इससे तय होता है कि ब्लॉकलिस्ट की प्रक्रियाएँ TMDB के किन टैग और शैलियों के नामों और स्कैन के किन नतीजों की जाँच करेंगी।',
+  'lumen.help.summary.discovery-hide-available':
+    'लाइब्रेरी में पहले से उपलब्ध शीर्षकों को ‘खोजें और जानें’ की पंक्तियों में न दिखाएँ।',
+  'lumen.help.detail.discovery-hide-available':
+    'इसका असर पूरे इंस्टेंस में ‘खोजें और जानें’ के सभी शेल्फ़ पर पड़ता है। खोज के नतीजों में उपलब्ध शीर्षक अब भी दिखते हैं।',
+  'lumen.help.summary.discovery-hide-blocklisted':
+    'ब्लॉकलिस्ट प्रबंधकों के लिए ‘खोजें और जानें’ में ब्लॉकलिस्ट किए गए शीर्षक छिपाएँ।',
+  'lumen.help.detail.discovery-hide-blocklisted':
+    'बंद होने पर, ‘ब्लॉकलिस्ट प्रबंधित करें’ की अनुमति वाले उपयोगकर्ता ‘खोजें और जानें’ में ब्लॉकलिस्ट किए गए शीर्षक अब भी देख सकते हैं।',
+  'lumen.help.summary.discovery-blocklist-keywords':
+    'कॉमा से अलग की गई TMDB कीवर्ड आईडी, जिन्हें जॉब अपने आप ब्लॉकलिस्ट करते हैं।',
+  'lumen.help.detail.discovery-blocklist-keywords':
+    'TMDB की अधिकतम 100 संख्यात्मक कीवर्ड आईडी। नाम से आईडी ढूँढने के लिए नीचे ‘कीवर्ड खोजें’ का इस्तेमाल करें।',
+  'lumen.help.summary.discovery-blocklist-pages':
+    'हर टैग या विधा के लिए जाँचे जाने वाले TMDB नतीजों के पन्नों की संख्या (0–250)।',
+  'lumen.help.detail.discovery-blocklist-pages':
+    'ज़्यादा संख्या रखने पर ‘ब्लॉकलिस्ट के नियम लागू करें’ जॉब कैटलॉग में और आगे तक जाकर शीर्षकों को ब्लॉकलिस्ट करता है, लेकिन इसके लिए ज़्यादा API कॉल लगती हैं (डिफ़ॉल्ट 50)।',
+  'lumen.help.summary.streaming-policy-enabled':
+    'स्ट्रीमिंग सदस्यताओं के आधार पर अनुरोधों को अपने आप मंज़ूर, लंबित या अस्वीकार करने के नियम लागू करें।',
+  'lumen.help.detail.streaming-policy-enabled':
+    'बंद होने पर, उपयोगकर्ताओं की स्ट्रीमिंग सदस्यताएँ सिर्फ़ जानकारी के लिए होती हैं। वे अनुरोधों को रोकती या बदलती नहीं हैं।',
+  'lumen.help.summary.streaming-policy-when':
+    'यह शर्त अनुरोध करने वाले की सहेजी गई सदस्यताओं के आधार पर जाँची जाती है।',
+  'lumen.help.detail.streaming-policy-when':
+    'अनुरोधित फ़िल्म या शो की उपलब्धता, उपयोगकर्ता की चुनी हुई सेवाओं पर ‘उपलब्ध’ या ‘अनुपलब्ध’ वाली शर्त से मेल खाने पर नीचे चुनी गई अनुरोध कार्रवाई होती है।',
+  'lumen.help.summary.streaming-policy-action':
+    'स्ट्रीमिंग की शर्त पूरी होने पर की जाने वाली कार्रवाई।',
+  'lumen.help.detail.streaming-policy-action':
+    '‘अस्वीकार करें’ आपके संदेश के साथ अनुरोध रोकता है। ‘मंज़ूरी ज़रूरी है’ अनुरोध को लंबित रखता है। ‘मंज़ूर करें’ अनुरोध को अपने आप मंज़ूर करता है।',
+  'lumen.help.summary.streaming-policy-rejection':
+    'इस नीति के तहत अनुरोध अस्वीकार होने पर उपयोगकर्ताओं को दिखाया जाने वाला संदेश।',
+  'lumen.help.detail.streaming-policy-rejection':
+    'सादे टेक्स्ट में कारण बताएँ कि सदस्य का अनुरोध क्यों अस्वीकार हुआ (अधिकतम 1,000 वर्ण)।',
+  'lumen.help.summary.streaming-policy-override':
+    'चुनिंदा उपयोगकर्ताओं या अनुरोध प्रबंधकों को इस नियम से छूट दें।',
+  'lumen.help.detail.streaming-policy-override':
+    'चालू होने पर, छूट वाले अनुरोध स्ट्रीमिंग नीति के तहत अस्वीकार किए जाने के बावजूद आगे बढ़ सकते हैं।',
+  'lumen.help.summary.identity-pack-ack':
+    'पुष्टि करें कि आप इस सर्वर के सभी उपयोगकर्ताओं के लिए साझा मिलान प्रकाशित करना चाहते हैं।',
+  'lumen.help.detail.identity-pack-ack':
+    'यह पुष्टि ज़रूरी है, क्योंकि साझा पैक सभी उपयोगकर्ताओं पर तुरंत लागू होते हैं। फिर भी, शीर्षकों के निजी मिलान को प्राथमिकता मिलती है।',
+  'lumen.help.summary.metadata-tv-provider':
+    'टीवी श्रृंखला के पन्नों और सीज़न के लिए मेटाडेटा का मुख्य स्रोत।',
+  'lumen.help.detail.metadata-tv-provider':
+    'TMDB का डेटा The Movie Database से आता है। अगर आप Sonarr से हर एपिसोड की उपलब्धता ट्रैक करना चालू करते हैं, तो TheTVDB ज़रूरी है। बदलाव के बाद जाँचें।',
+  'lumen.help.summary.metadata-anime-provider':
+    'ऐनिमे श्रृंखलाओं और एपिसोड के लिए मेटाडेटा का मुख्य स्रोत।',
+  'lumen.help.detail.metadata-anime-provider':
+    'ऐनिमे के सीज़न और एपिसोड की नंबरिंग के लिए TMDB या TheTVDB चुनें।',
+  'lumen.help.summary.metadata-caa-concurrent':
+    'Cover Art Archive को एक साथ भेजे जा सकने वाले अनुरोधों की अधिकतम संख्या (1–5)।',
+  'lumen.help.detail.metadata-caa-concurrent':
+    'MusicBrainz / Cover Art Archive की अनुरोध दर सीमा से बचने के लिए इसे कम (1–2) रखें।',
+  'lumen.help.summary.metadata-caa-rps':
+    'Cover Art Archive को प्रति सेकंड भेजे जा सकने वाले अनुरोधों की कुल संख्या (1–50)।',
+  'lumen.help.detail.metadata-caa-rps':
+    'इसमें Internet Archive के सर्वरों तक पहुँचने के लिए सत्यापित रीडायरेक्ट के हर चरण की गिनती भी शामिल है।',
+  'lumen.help.detail.admin-metadata-books':
+    'कॉमा से अलग किए गए तीन अक्षरों वाले ISO कोड (जैसे eng, fre, ger; अधिकतम 50)। सभी भाषाओं की अनुमति देने के लिए खाली छोड़ें।',
+  'lumen.help.summary.metadata-cred-comicvine':
+    'कॉमिक्स ढूँढने और उनकी खोज के लिए मुफ़्त ComicVine API कुंजी।',
+  'lumen.help.detail.metadata-cred-comicvine':
+    'comicvine.gamespot.com/api पर रजिस्टर करें। सहेजी गई कुंजी बनाए रखने के लिए सहेजने के बाद फ़ील्ड खाली छोड़ें।',
+  'lumen.help.summary.metadata-cred-metron':
+    'कॉमिक्स के मिलान के लिए वैकल्पिक स्रोत के तौर पर इस्तेमाल होने वाला Metron टोकन। यह ज़रूरी नहीं है।',
+  'lumen.help.detail.metadata-cred-metron':
+    'ComicVine की खोज में कोई मिलान न मिलने पर Metron का इस्तेमाल होता है। इसके लिए Metron खाता ज़रूरी है।',
+  'lumen.help.summary.metadata-cred-google-books':
+    'सार्वजनिक पत्रिकाएँ और पुस्तकें खोजने के लिए Google Books API कुंजी।',
+  'lumen.help.detail.metadata-cred-google-books':
+    'पत्रिकाएँ ढूँढने के लिए LazyLibrarian के साथ इस्तेमाल करने हेतु Google Cloud Console में Books API कुंजी बनाएँ।',
+  'lumen.help.summary.metadata-cred-youtube':
+    'सार्वजनिक YouTube प्लेलिस्ट इंपोर्ट करने के लिए Google YouTube Data API v3 कुंजी।',
+  'lumen.help.detail.metadata-cred-youtube':
+    'YouTube प्लेलिस्ट के ट्रैक पहचानने के लिए ज़रूरी है, सिर्फ़ ट्रेलर लिंक के लिए नहीं।',
+  'lumen.help.summary.metadata-cred-remove':
+    'मेटाडेटा के लिए सहेजी गई इस क्रेडेंशियल को हटाने के लिए बॉक्स पर सही का निशान लगाएँ और सहेजें।',
+  'lumen.help.detail.metadata-cred-remove':
+    'बॉक्स पर सही का निशान होने पर नई कुंजी दर्ज नहीं कर सकते। सहेजने पर मौजूदा गुप्त कुंजी हट जाती है।',
+  'lumen.help.detail.admin-swipe':
+    'चालू करने पर Lumen के नेविगेशन में स्वाइप के सुझाव कार्ड उपलब्ध होते हैं। बंद करने पर स्वाइप सभी सदस्यों के लिए छिप जाता है।',
+  'lumen.help.summary.ai-swipe-provider':
+    'स्वाइप कार्ड का क्रम तय करने और सुझावों की वजह बताने के लिए इस्तेमाल होने वाली AI सेवा।',
+  'lumen.help.detail.ai-swipe-provider':
+    'बंद होने पर शीर्षक कैटलॉग के क्रम में दिखते हैं और बाहरी AI को कोई कॉल नहीं की जाती। Anthropic या OpenAI-संगत सर्वर इस्तेमाल करने पर स्वाइप डेक का क्रम तय करने के लिए उन्हें शीर्षक, पसंद से जुड़े नोट और स्वाइप इतिहास भेजे जाते हैं।',
+  'lumen.help.summary.ai-swipe-model': 'आपके AI प्रदाता के लिए ज़रूरी मॉडल ID।',
+  'lumen.help.detail.ai-swipe-model':
+    'Anthropic चुनने पर डिफ़ॉल्ट Claude मॉडल अपने आप भर जाता है और पहले दर्ज किया गया मॉडल बदल जाता है। Ollama या LM Studio के लिए डाउनलोड किए गए मॉडल का टैग डालें।',
+  'lumen.help.summary.ai-swipe-base-url':
+    'OpenAI या OpenAI-संगत लोकल सर्वर का API बेस URL।',
+  'lumen.help.detail.ai-swipe-base-url':
+    'उदाहरण: https://api.openai.com/v1 या http://ollama:11434/v1. Anthropic का इस्तेमाल करने पर यह सेटिंग लागू नहीं होती।',
+  'lumen.help.summary.ai-swipe-effort':
+    'तय करता है कि AI मॉडल को किस स्तर का तर्क-विचार करने के लिए कहा जाए।',
+  'lumen.help.detail.ai-swipe-effort':
+    'ऊँचा स्तर सुझावों को बेहतर बना सकता है, लेकिन हर स्वाइप डेक के लिए इंतज़ार और टोकन की लागत बढ़ जाती है।',
+  'lumen.help.summary.ai-swipe-api-key':
+    'Anthropic या रिमोट OpenAI प्रदाताओं की गुप्त API कुंजी।',
+  'lumen.help.detail.ai-swipe-api-key':
+    'जिन लोकल सर्वरों को प्रमाणीकरण की ज़रूरत नहीं है, जैसे Ollama, उनके लिए यह वैकल्पिक है। कुंजी सेव करने के बाद उसे बनाए रखने के लिए यह फ़ील्ड खाली छोड़ें।',
+  'lumen.help.summary.ai-swipe-clear-key':
+    'सेव करते समय डिस्कवरी AI की सेव की गई API कुंजी हटाएँ।',
+  'lumen.help.detail.ai-swipe-clear-key':
+    'इस विकल्प से सर्वर कॉन्फ़िगरेशन में सेव की गई कुंजी हट जाती है। इसे चुने बिना AI प्रदाता को बंद करने से कुंजी नहीं हटती।',
+  'lumen.help.detail.admin-recognition':
+    'चालू होने पर उपयोगकर्ता शीर्षक खोजने और उनका अनुरोध करने के लिए स्क्रीनशॉट, URL और ISBN साझा कर सकते हैं। बंद होने पर साझा की गई जानकारी से शीर्षक पहचानकर अनुरोध करने की सुविधा काम नहीं करती।',
+  'lumen.help.summary.recognition-local-ocr':
+    'अपलोड किए गए स्क्रीनशॉट से Tesseract की मदद से लोकल रूप से टेक्स्ट निकालें।',
+  'lumen.help.detail.recognition-local-ocr':
+    'चालू होने पर टेक्स्ट की पहचान SeerrNG सर्वर पर होती है। इमेज किसी तीसरे पक्ष के AI को नहीं भेजी जातीं।',
+  'lumen.help.summary.recognition-vision-provider':
+    'ऐसे स्क्रीनशॉट के लिए वैकल्पिक बाहरी विज़न AI मॉडल जिन्हें पढ़ना मुश्किल है।',
+  'lumen.help.detail.recognition-vision-provider':
+    'बंद होने पर सिर्फ़ लोकल OCR इस्तेमाल होता है। ज़रूरी: विज़न प्रदाता बदलने पर अपलोड की गई इमेज भेजने की सहमति का बॉक्स अपने आप खाली हो जाता है। आपको फिर से सहमति देनी होगी।',
+  'lumen.help.summary.recognition-vision-base-url':
+    'OpenAI-संगत विज़न सर्वर का बेस URL।',
+  'lumen.help.detail.recognition-vision-base-url':
+    'ज़रूरी: बेस URL बदलने पर अपलोड की गई इमेज भेजने की सहमति अपने आप हट जाती है, ताकि नए एंडपॉइंट के लिए आपको फिर से साफ़ तौर पर मंज़ूरी देनी पड़े।',
+  'lumen.help.summary.recognition-vision-model':
+    'इमेज समझने वाले मॉडल की ID (जैसे claude-sonnet या gpt-4o)।',
+  'lumen.help.detail.recognition-vision-model':
+    'चुने गए प्रदाता पर मॉडल को इमेज इनपुट स्वीकार करने चाहिए।',
+  'lumen.help.summary.recognition-vision-api-key':
+    'विज़न प्रदाता की गुप्त API कुंजी।',
+  'lumen.help.detail.recognition-vision-api-key':
+    'कुंजी सर्वर पर सुरक्षित रूप से सेव होती है और सेव करने के बाद दोबारा नहीं दिखाई जाती।',
+  'lumen.help.summary.recognition-vision-clear-key':
+    'सेव करते समय विज़न की सेव की गई API कुंजी हटाएँ।',
+  'lumen.help.detail.recognition-vision-clear-key':
+    'बदलाव सेव करने पर विज़न की सेव की गई API कुंजी हट जाती है।',
+  'lumen.help.summary.recognition-external-consent':
+    'उपयोगकर्ताओं की इमेज AI को भेजने से पहले स्पष्ट सहमति ज़रूरी है।',
+  'lumen.help.detail.recognition-external-consent':
+    'यह बॉक्स चुने बिना अपलोड किए गए स्क्रीनशॉट लोकल सर्वर पर ही रहते हैं। विज़न प्रदाता या बेस URL बदलने पर इस बॉक्स का चयन अपने आप हट जाता है।',
+  'lumen.help.summary.recognition-max-image':
+    'हर स्क्रीनशॉट के लिए अपलोड की अधिकतम सीमा, MiB में (0.0625–20 MiB)।',
+  'lumen.help.detail.recognition-max-image':
+    'सीमा बढ़ाने से बिना कंप्रेस किए गए स्क्रीनशॉट अपलोड किए जा सकते हैं, लेकिन अपलोड के दौरान ज़्यादा मेमोरी लगती है। डिफ़ॉल्ट सीमा 6 MiB है।',
+  'lumen.help.summary.override-service':
+    'वह गंतव्य *arr सेवा जिस पर यह ओवरराइड नियम लागू होता है।',
+  'lumen.help.detail.override-service':
+    'सेवा का प्रकार बदलने पर असंगत शर्तें हट जाती हैं और चुनी गई सेवा की क्वालिटी प्रोफ़ाइलें, रूट फ़ोल्डर और टैग लोड हो जाते हैं।',
+  'lumen.help.summary.override-condition':
+    'वैकल्पिक फ़िल्टर। जिन शर्तों में मान भरे हैं, वे सभी पूरी होनी चाहिए।',
+  'lumen.help.detail.override-condition':
+    'संख्यात्मक ID या कोड कॉमा लगाकर दर्ज करें, या मान अपने आप चुनने या हटाने के लिए नीचे दिए गए “नाम से शर्तें खोजें” विकल्प का इस्तेमाल करें।',
+  'lumen.help.summary.override-setting':
+    'शर्तें पूरी करने वाले अनुरोधों पर सेवा के डिफ़ॉल्ट मान की जगह यह मान लागू होता है।',
+  'lumen.help.detail.override-setting':
+    'नियम की सभी शर्तें पूरी होने पर गंतव्य सेवा की डिफ़ॉल्ट प्रोफ़ाइल, रूट फ़ोल्डर या टैग की जगह नियम में तय सेटिंग लागू होती है।',
+  'lumen.help.summary.override-tag':
+    'शर्तें पूरी करने वाले अनुरोधों में यह टैग अपने आप जोड़ें।',
+  'lumen.help.detail.override-tag':
+    'इस सेवा टैग की ID को नियम की टैग ID ओवरराइड सूची में जोड़ता या उससे हटाता है।',
+  'lumen.help.summary.notify-enabled':
+    'पूरे सर्वर के लिए इस सूचना चैनल को चालू या बंद करें।',
+  'lumen.help.detail.notify-enabled':
+    'बंद होने पर इस एजेंट से कोई सूचना नहीं भेजी जाती और जहाँ लागू हो, इसके व्यक्तिगत उपयोगकर्ता विकल्प छिप जाते हैं।',
+  'lumen.help.summary.notify-embed-poster':
+    'जिन सूचनाओं में पोस्टर दिखाए जा सकते हैं, उनमें मीडिया का पोस्टर शामिल करें।',
+  'lumen.help.detail.notify-embed-poster':
+    'बंद होने पर सूचनाओं में सिर्फ़ टेक्स्ट भेजा जाता है। Apprise जैसे कुछ चैनल सूचनाओं में पोस्टर नहीं दिखाते।',
+  'lumen.help.summary.notify-field-default':
+    'इस चैनल के लिए खास कनेक्शन या संदेश की सेटिंग।',
+  'lumen.help.detail.notify-field-default':
+    'पेज दोबारा लोड करने पर सहेजे गए गोपनीय मान (SMTP होस्ट, SMTP उपयोगकर्ता नाम, टोकन, साइनिंग सीक्रेट) खाली दिखते हैं। सहेजा गया मान हटाने के लिए ‘साफ़ करें’ चुनें।',
+  'lumen.help.summary.notify-email-encryption':
+    'SMTP मेल सर्वर से जुड़ने के लिए इस्तेमाल होने वाला TLS मोड।',
+  'lumen.help.detail.notify-email-encryption':
+    '‘अपने आप’ उपलब्ध होने पर STARTTLS इस्तेमाल करता है। ‘इम्प्लिसिट TLS’ SMTPS (पोर्ट 465) इस्तेमाल करता है। ‘STARTTLS अनिवार्य’ में एन्क्रिप्शन न होने पर कनेक्शन विफल हो जाता है। ‘कोई नहीं’ बिना एन्क्रिप्शन के SMTP इस्तेमाल करता है।',
+  'lumen.help.summary.notify-email-switch':
+    'सर्वर के ईमेल का फ़ॉर्मैट और उन्हें भेजने का तरीका तय करने वाली वैकल्पिक सेटिंग।',
+  'lumen.help.detail.notify-email-switch':
+    '‘उपयोगकर्ता का ईमेल अनिवार्य’ होने पर हर प्राप्तकर्ता का ईमेल पता मान्य होना चाहिए। ‘स्व-हस्ताक्षरित प्रमाणपत्रों की अनुमति’ से निजी SMTP प्रमाणपत्र इस्तेमाल किए जा सकते हैं। ‘सार्वजनिक लोगो’ इस इंस्टेंस का नाम छिपाता है।',
+  'lumen.help.summary.notify-webhook-variables':
+    'वेबहुक URL की क्वेरी या पाथ में {placeholders} की जगह उनके मान डालें।',
+  'lumen.help.detail.notify-webhook-variables':
+    'इसे चालू करने पर JSON पेलोड के साथ-साथ वेबहुक URL में भी टेम्प्लेट वैरिएबल इस्तेमाल कर सकते हैं।',
+  'lumen.help.summary.notify-discord-mentions':
+    'चुनी गई घटनाओं पर Discord उपयोगकर्ताओं और सूचना वाली भूमिका को टैग करें।',
+  'lumen.help.detail.notify-discord-mentions':
+    'बंद होने पर संदेश बिना @mentions के भेजे जाते हैं। चालू होने पर सेट की गई सूचना भूमिका ID और उपयोगकर्ताओं की Discord ID के ज़रिए उन्हें टैग किया जाता है।',
+  'lumen.help.summary.notify-discord-user-locale':
+    'जहाँ संभव हो, हर प्राप्तकर्ता को उसकी इंटरफ़ेस भाषा में अलर्ट भेजें।',
+  'lumen.help.detail.notify-discord-user-locale':
+    'अगर किसी उपयोगकर्ता ने अपनी भाषा अलग से नहीं चुनी है, तो चैनल की भाषा इस्तेमाल होती है।',
+  'lumen.help.summary.notify-slack-actions':
+    'Slack अलर्ट में ‘मंज़ूर करें’ और ‘अस्वीकार करें’ बटन जोड़ें।',
+  'lumen.help.detail.notify-slack-actions':
+    'इसके लिए Slack ऐप की वर्कस्पेस ID, साइनिंग सीक्रेट और नीचे Slack व SeerrNG के उपयोगकर्ताओं का मिलान ज़रूरी है।',
+  'lumen.help.summary.notify-auth-mode':
+    'इस सर्वर पर अनुरोध भेजने के लिए इस्तेमाल होने वाला प्रमाणीकरण का तरीका।',
+  'lumen.help.detail.notify-auth-mode':
+    '‘कोई नहीं’ में अनुरोध बिना प्रमाणीकरण के भेजे जाते हैं। ‘उपयोगकर्ता नाम और पासवर्ड’ HTTP Basic प्रमाणीकरण इस्तेमाल करता है। ‘ऐक्सेस टोकन’ बेयरर टोकन इस्तेमाल करता है।',
+  'lumen.help.summary.notify-ntfy-priority':
+    'ntfy अलर्ट की प्राथमिकता (1 न्यूनतम से 5 अति आवश्यक तक)।',
+  'lumen.help.detail.notify-ntfy-priority':
+    'इससे फ़ोन की आवाज़ और वाइब्रेशन, और ntfy ऐप में बैनर की प्राथमिकता तय होती है (डिफ़ॉल्ट: 3)।',
+  'lumen.help.summary.notify-telegram-silent':
+    'ग्रुप या चैनल में बिना आवाज़ के संदेश भेजें।',
+  'lumen.help.detail.notify-telegram-silent':
+    'यह सर्वर अलर्ट के लिए Telegram के disable_notification फ़्लैग से जुड़ा है।',
+  'lumen.help.summary.notify-pushover-sound':
+    'Pushover के सर्वर अलर्ट की डिफ़ॉल्ट सूचना ध्वनि।',
+  'lumen.help.detail.notify-pushover-sound':
+    'Pushover ऐप्लिकेशन का मान्य API टोकन सहेजने के बाद यह फ़ील्ड भर जाता है।',
+  'lumen.help.summary.servarr-backend':
+    'पुस्तकों और ऑडियोबुक के अनुरोध सँभालने वाला सर्वर सॉफ्टवेयर।',
+  'lumen.help.detail.servarr-backend':
+    'मौजूदा सेवा में बदलाव करते समय यह सेटिंग नहीं बदल सकती। बैकएंड बदलने के लिए सेवा हटाकर दोबारा जोड़ें। डिफ़ॉल्ट पोर्ट ChaptarrNG/Bindery के लिए 8787 और BookOrbit के लिए 3000 है।',
+  'lumen.help.summary.servarr-book-format':
+    'चुनें कि यह सेवा ई-पुस्तकें, ऑडियोबुक या दोनों सँभालेगी।',
+  'lumen.help.detail.servarr-book-format':
+    'ChaptarrNG/Readarr में ई-पुस्तकों और ऑडियोबुक के लिए अलग-अलग कनेक्शन चाहिए। Bindery/BookOrbit एक ही कनेक्शन में दोनों फ़ॉर्मैट सँभाल सकता है। फ़ॉर्मैट बदलने पर चुनी गई प्रोफ़ाइल और फ़ोल्डर का चयन हट जाता है।',
+  'lumen.help.summary.servarr-bookorbit-user':
+    'खाते की जानकारी से साइन इन करने के लिए वैकल्पिक BookOrbit उपयोगकर्ता नाम।',
+  'lumen.help.detail.servarr-bookorbit-user':
+    'अगर उपयोगकर्ता नाम और पासवर्ड की जगह BookOrbit API कुंजी से प्रमाणीकरण कर रहे हैं, तो इसे खाली छोड़ें।',
+  'lumen.help.summary.servarr-conn-name':
+    'SeerrNG के लॉग और अनुरोध करते समय सेवा चुनने की सूची में दिखने वाला नाम।',
+  'lumen.help.detail.servarr-conn-name':
+    'जब एक ही मीडिया प्रकार के लिए कई सेवाएँ हों, तो यह नाम उन उपयोगकर्ताओं को दिखता है जिन्हें अनुरोध करने की अनुमति है।',
+  'lumen.help.summary.servarr-conn-hostname':
+    'होस्टनाम या IP पता (http:// या पोर्ट के बिना)।',
+  'lumen.help.detail.servarr-conn-hostname':
+    'इस फ़ील्ड को भरने के लिए ऊपर से कोई सहेजा गया कनेक्शन होस्ट भी चुन सकते हैं।',
+  'lumen.help.summary.servarr-conn-port':
+    'वह TCP पोर्ट जिस पर यह सेवा कनेक्शन स्वीकार करती है।',
+  'lumen.help.detail.servarr-conn-port':
+    'मानक डिफ़ॉल्ट पोर्ट: Radarr 7878, Sonarr 8989, Lidarr 8686, Readarr 8787, BookOrbit 3000, Mylar 8090, Kapowarr 5656।',
+  'lumen.help.summary.servarr-conn-base-url':
+    'अगर सेवा रिवर्स प्रॉक्सी के किसी सबपाथ पर उपलब्ध है, तो उसका वैकल्पिक URL बेस पाथ।',
+  'lumen.help.detail.servarr-conn-base-url':
+    'उदाहरण के लिए, /radarr या /sonarr। अगर सेवा रूट / पर उपलब्ध है, तो इसे खाली छोड़ें।',
+  'lumen.help.summary.servarr-conn-external-url':
+    'प्रशासकों के लिए ‘सेवा में खोलें’ लिंक का वैकल्पिक ब्राउज़र URL।',
+  'lumen.help.detail.servarr-conn-external-url':
+    'यह URL सिर्फ़ क्लिक किए जा सकने वाले लिंक के लिए है। API अनुरोधों के लिए होस्टनाम, पोर्ट और बेस पाथ ही इस्तेमाल होते हैं।',
+  'lumen.help.summary.servarr-conn-api-key':
+    'सेवा की सेटिंग में दी गई API कुंजी (या BookOrbit का पासवर्ड या कुंजी)।',
+  'lumen.help.detail.servarr-conn-api-key':
+    'कनेक्शन की जाँच करने और उसे सहेजने के लिए यह ज़रूरी है। सहेजने के बाद मौजूदा कुंजी बनाए रखने के लिए फ़ील्ड खाली छोड़ें या उसमें दिखने वाला ‘सहेजी गई कुंजी’ संकेत देखें।',
+  'lumen.help.summary.servarr-root-folder':
+    'सेवा के फ़ाइल सिस्टम में उस फ़ोल्डर का पाथ जहाँ डाउनलोड सेव होते हैं।',
+  'lumen.help.detail.servarr-root-folder':
+    'Kapowarr के लिए ज़रूरी, Mylar के लिए वैकल्पिक।',
+  'lumen.help.summary.servarr-use-ssl':
+    'इस सेवा से HTTP की बजाय HTTPS के ज़रिए कनेक्ट करें।',
+  'lumen.help.detail.servarr-use-ssl':
+    'इसे तभी चालू करें जब सेवा का पोर्ट खुद TLS/HTTPS कनेक्शन स्वीकार करता हो।',
+  'lumen.help.summary.servarr-default':
+    'इसे इस मीडिया प्रकार के अनुरोधों का डिफ़ॉल्ट गंतव्य बनाएँ।',
+  'lumen.help.detail.servarr-default':
+    'अनुरोध अपने आप यहाँ भेजे जाते हैं, जब तक कि उपयोगकर्ता कोई दूसरा गंतव्य न चुने या अनुरोध ओवरराइड नियम उसे न बदल दे।',
+  'lumen.help.summary.servarr-4k':
+    'इस इंस्टेंस को सिर्फ़ 4K/2160p अनुरोधों के लिए रखें।',
+  'lumen.help.detail.servarr-4k':
+    'सिर्फ़ 4K अनुरोध यहाँ भेजे जाते हैं। इससे पूरे ऐप में 4K चालू नहीं होता। उसके लिए ‘अनुरोध नियम और डिफ़ॉल्ट’ में सेटिंग बदलें।',
+  'lumen.help.summary.servarr-sync':
+    'इस सेवा से लाइब्रेरी और अनुरोधों की उपलब्धता सिंक करें।',
+  'lumen.help.detail.servarr-sync':
+    '‘उपलब्धता सिंक रखें’ / ‘लाइब्रेरी स्कैन चालू करें’ सेटिंग समय-समय पर इस सेवा की जाँच करके SeerrNG में आइटम की उपलब्धता अपडेट करती है।',
+  'lumen.help.summary.servarr-search':
+    'तय करें कि मंज़ूरी मिलते ही इंडेक्सर खोज अपने आप शुरू हो या नहीं।',
+  'lumen.help.detail.servarr-search':
+    '‘अपने आप खोज न करें’ चुनने पर मंज़ूर आइटम के लिए *arr में खोज नहीं होती। कलेक्टर सेवाओं में ‘मंज़ूरी मिलते ही खोजें’ चुनने पर खोज तुरंत शुरू होती है।',
+  'lumen.help.summary.servarr-tag-requests':
+    'सेवा को भेजे गए आइटम के लिए अनुरोधकर्ता के टैग अपने आप बनाएँ और लगाएँ।',
+  'lumen.help.detail.servarr-tag-requests':
+    'Radarr/Sonarr/Lidarr/Whisparr में नई एंट्री पर अनुरोधकर्ता के उपयोगकर्ता नाम और उपयोगकर्ता ID वाले टैग लगाता है।',
+  'lumen.help.summary.servarr-anime-only':
+    'इस गंतव्य का बटन सिर्फ़ ऐनिमे शीर्षकों पर दिखाएँ।',
+  'lumen.help.detail.servarr-anime-only':
+    'ऐनिमे फ़िल्में या श्रृंखलाएँ किसी अलग इंस्टेंस पर भेजने के लिए उपयोगी।',
+  'lumen.help.summary.servarr-sonarr-option':
+    'नई अनुरोधित श्रृंखलाओं पर लागू होने वाली Sonarr की डिफ़ॉल्ट सेटिंग।',
+  'lumen.help.detail.servarr-sonarr-option':
+    'Sonarr को नई श्रृंखला भेजते समय उसका श्रृंखला प्रकार, ऐनिमे श्रृंखला प्रकार, सीज़न क्रम (आधिकारिक या स्वचालित) और निगरानी मोड सेट करता है।',
+  'lumen.help.summary.servarr-season-folders':
+    'श्रृंखला के डाउनलोड किए गए एपिसोड सीज़न के हिसाब से अलग-अलग सबफ़ोल्डर में रखें।',
+  'lumen.help.detail.servarr-season-folders':
+    'श्रृंखला बनाते समय Sonarr की ‘सीज़न फ़ोल्डर’ सेटिंग पर सीधे लागू होता है।',
+  'lumen.help.summary.servarr-min-availability':
+    'रिलीज़ का सबसे शुरुआती चरण, जब Radarr फ़िल्म को डाउनलोड के लिए उपलब्ध मानता है।',
+  'lumen.help.detail.servarr-min-availability':
+    '‘रिलीज़ हो चुकी’ होम रिलीज़ का इंतज़ार करता है, ‘सिनेमाघरों में’ कैम रिकॉर्डिंग डाउनलोड करता है और ‘घोषित’ तुरंत निगरानी शुरू करता है।',
+  'lumen.help.summary.servarr-queue-size':
+    'इस सेवा की डाउनलोड कतार से पढ़े जाने वाले सक्रिय आइटम की अधिकतम संख्या (डिफ़ॉल्ट 1000)।',
+  'lumen.help.detail.servarr-queue-size':
+    'हर स्कैन में कतार से पढ़े जाने वाले आइटम की संख्या सीमित करता है, ताकि लंबी डाउनलोड कतारों से स्टेटस सिंक धीमा न हो।',
+  'lumen.help.summary.servarr-button-label':
+    'इस सर्वर के ‘अनुरोध’ बटन पर दिखने वाला वैकल्पिक कस्टम टेक्स्ट।',
+  'lumen.help.detail.servarr-button-label':
+    'इससे सदस्य अलग-अलग Radarr/Sonarr सर्वर पहचान सकते हैं (जैसे ‘ऐनिमे 4K’)।',
+  'lumen.help.summary.servarr-bindery-mappings':
+    'SeerrNG की संख्यात्मक उपयोगकर्ता ID को Bindery की उपयोगकर्ता ID से जोड़ने वाली JSON मैपिंग।',
+  'lumen.help.detail.servarr-bindery-mappings':
+    'हर SeerrNG अनुरोधकर्ता की ID को Bindery की उपयोगकर्ता ID से जोड़ता है (उदाहरण: {"2": "user_abc"}), ताकि पता रहे कि अनुरोध किसने किया।',
+  'lumen.help.summary.servarr-tested-option':
+    '‘जाँचें’ चलाने के बाद लोड होने वाला सेवा का प्रोफ़ाइल, फ़ोल्डर या भाषा विकल्प।',
+  'lumen.help.detail.servarr-tested-option':
+    'सेव करने से पहले ऊपर ‘जाँचें’ चलाएँ, ताकि सर्वर से क्वालिटी प्रोफ़ाइल, रूट फ़ोल्डर, मेटाडेटा प्रोफ़ाइल और टैग के विकल्प रीफ़्रेश हो जाएँ।',
+  'lumen.help.summary.request-service-enable':
+    'इस सेवा का इंटीग्रेशन और इसके ज़रिए भेजे जाने वाले अनुरोध चालू या बंद करें।',
+  'lumen.help.detail.request-service-enable':
+    'बंद करने पर इस प्रदाता को नए अनुरोध नहीं भेजे जाते और इसके स्टेटस डैशबोर्ड छिप जाते हैं।',
+  'lumen.help.summary.request-service-search-filter':
+    'Soulseek की खोजों से कुछ नतीजे हटाने के लिए वैकल्पिक फ़िल्टर टेक्स्ट।',
+  'lumen.help.detail.request-service-search-filter':
+    'slskdN की खोजों से अनचाहे शब्द या फ़ाइल प्रकार हटाता है (अधिकतम 512 वर्ण)।',
+  'lumen.help.summary.url-conn-server-url':
+    'पूरा HTTP या HTTPS बेस URL, जिसमें पोर्ट और कोई भी सबपाथ शामिल हो।',
+  'lumen.help.detail.url-conn-server-url':
+    'उदाहरण: http://navidrome:4533 या https://jellystat.example.com.',
+  'lumen.help.summary.url-conn-scan':
+    'Navidrome की संगीत लाइब्रेरी में क्या उपलब्ध है, इसे समय-समय पर सिंक करें।',
+  'lumen.help.detail.url-conn-scan':
+    'बंद होने पर मौजूदा उपलब्धता लिंक हटाए जाने तक बने रहते हैं, लेकिन नए एल्बम अपने आप स्कैन नहीं होते।',
+  'lumen.help.summary.reader-abs-library':
+    'वह Audiobookshelf लाइब्रेरी जिसे उपलब्धता और प्लेबैक लिंक के लिए स्कैन किया जाता है।',
+  'lumen.help.detail.reader-abs-library':
+    'लाइब्रेरी की सूची लोड करने के लिए ‘कनेक्शन जाँचें’ चलाएँ। होस्टनेम, पोर्ट, बेस पाथ, HTTPS या API कुंजी बदलने पर लाइब्रेरी का चयन हट जाता है।',
+  'lumen.help.summary.reader-delivery-opds':
+    'बेस URL से बना केवल पढ़ने के लिए OPDS कैटलॉग एंडपॉइंट।',
+  'lumen.help.detail.reader-delivery-opds':
+    'इसे KOReader या PocketBook जैसे ई-रीडर ऐप में पेस्ट करें, जो OPDS के ज़रिए आपकी लाइब्रेरी दिखाते हैं।',
+  'lumen.help.summary.reader-delivery-komga':
+    'Grimmory से बना केवल पढ़ने के लिए Komga-संगत API एंडपॉइंट।',
+  'lumen.help.detail.reader-delivery-komga':
+    'इसे Komga API का समर्थन करने वाले कॉमिक्स रीडर ऐप में पेस्ट करें।',
+  'lumen.help.summary.reader-delivery-preferred':
+    'ई-पुस्तकें या कॉमिक्स भेजने के लिए डिफ़ॉल्ट रीडर ऐप।',
+  'lumen.help.detail.reader-delivery-preferred':
+    'रीडर की शेल्फ़ में अपने आप सामग्री भेजने के लिए Grimmory या BookOrbit चुनें।',
+  'lumen.help.summary.software-catalog-source':
+    'इम्यूलेशन प्लेटफ़ॉर्म और गेम की पहचान के लिए इस्तेमाल होने वाला मुख्य डेटाबेस।',
+  'lumen.help.detail.software-catalog-source':
+    'QuestarrNG, ROMarrNG IGDB या ROMarrNG DAT। सिस्टम की सूची देखने और उन्हें श्रेणियों में बाँटने के लिए ROMarrNG का होस्टनाम सेव होना चाहिए।',
+  'lumen.help.summary.software-system-group':
+    'इस इम्यूलेटेड प्लेटफ़ॉर्म को रेट्रो, आधुनिक या बिना श्रेणी वाला रखें।',
+  'lumen.help.detail.software-system-group':
+    'इससे तय होता है कि इस कंसोल के गेम रेट्रो सॉफ्टवेयर या आधुनिक सॉफ्टवेयर श्रेणी में दिखेंगे। बिना श्रेणी वाले गेम छिपे रहेंगे।',
+  'lumen.help.summary.software-platform-match':
+    'बदलें कि इस ROMarrNG सिस्टम से कौन-सा IGDB प्लेटफ़ॉर्म जुड़ा है।',
+  'lumen.help.detail.software-platform-match':
+    'अगर ROMarrNG ने गलत IGDB कंसोल ID चुनी है, तभी ‘अपने आप’ सेटिंग बदलें।',
+  'lumen.help.summary.software-steam-key':
+    'उपयोगकर्ता के Steam खाते में मौजूद उसके अपने गेम इंपोर्ट करने की Steam Web API कुंजी।',
+  'lumen.help.detail.software-steam-key':
+    'Steam लाइब्रेरी के गेम का मिलान चालू करने के लिए steamcommunity.com/dev/apikey से कुंजी लें।',
+  'lumen.help.summary.tunerr-enable':
+    'Tunerr के ज़रिए लाइव टीवी गाइड फ़ीड और रिकॉर्डिंग अनुरोध चालू करें।',
+  'lumen.help.detail.tunerr-enable':
+    'बंद करने पर पूरे Lumen में लाइव टीवी गाइड की पंक्तियाँ और Tunerr के रिकॉर्डिंग विकल्प छिप जाते हैं।',
+  'lumen.help.summary.tunerr-guide-window':
+    'आगे के कितने घंटों की टीवी गाइड सिंक करनी है (6 से 336 घंटे)।',
+  'lumen.help.detail.tunerr-guide-window':
+    'ज़्यादा घंटे चुनने पर लाइव टीवी का शेड्यूल और आगे तक दिखता है (अधिकतम 14 दिन = 336 घंटे)।',
+  'lumen.help.summary.download-client-type':
+    'इस डाउनलोड क्लाइंट पर चलने वाला सॉफ्टवेयर। इसे बदलने से पोर्ट रीसेट होता है और सेव किया गया पासवर्ड हट जाता है।',
+  'lumen.help.detail.download-client-type':
+    'चेतावनी: क्लाइंट का प्रकार बदलने पर पोर्ट अपने आप उस क्लाइंट के डिफ़ॉल्ट पोर्ट पर रीसेट हो जाता है और सेव किया गया पासवर्ड हटाने के लिए चिह्नित हो जाता है।',
+  'lumen.help.summary.download-client-live':
+    'डाउनलोड का ताज़ा प्रतिशत जानने के लिए इस क्लाइंट से नियमित रूप से स्थिति पूछें।',
+  'lumen.help.detail.download-client-live':
+    'डाउनलोड क्लाइंट का इस्तेमाल सिर्फ़ SeerrNG में चल रहे डाउनलोड की प्रगति दिखाने के लिए होता है। इन्हें डाउनलोड शुरू करने के निर्देश नहीं भेजे जाते।',
+  'lumen.help.summary.download-client-interval':
+    'SeerrNG चल रहे डाउनलोड की प्रगति कितने अंतराल पर अपडेट करे (1–60 सेकंड)।',
+  'lumen.help.detail.download-client-interval':
+    'यह सभी चालू डाउनलोड क्लाइंट पर लागू होता है। छोटा अंतराल रखने से प्रगति बार जल्दी अपडेट होते हैं, लेकिन क्लाइंट की स्थिति थोड़ी ज़्यादा बार जाँची जाती है।',
+  'lumen.help.summary.prowlarr-connection-field':
+    'Prowlarr से कनेक्ट करने के लिए SeerrNG जिस पते का इस्तेमाल करता है: होस्टनाम, पोर्ट और वैकल्पिक बेस पाथ।',
+  'lumen.help.detail.prowlarr-connection-field':
+    'ऐसा पता इस्तेमाल करें जिस तक SeerrNG की पहुँच हो, जैसे कंटेनर का नाम या LAN पता। सेव करने से पहले कनेक्शन जाँचें।',
+  'lumen.help.summary.prowlarr-search-rate':
+    'हर उपयोगकर्ता प्रति मिनट कितनी इंडेक्सर खोजें कर सकता है (1–60)।',
+  'lumen.help.detail.prowlarr-search-rate':
+    'यह सभी पर लागू होता है। ‘खोज की सीमाएँ’ में हर इंडेक्सर के लिए इससे कम सीमा तय की जा सकती है।',
+  'lumen.help.summary.prowlarr-api-key':
+    'Prowlarr में ‘सेटिंग्स > सामान्य’ पेज पर दी गई API कुंजी।',
+  'lumen.help.detail.prowlarr-api-key':
+    'सेव की गई कुंजी दोबारा नहीं दिखाई जाती। उसे बनाए रखने के लिए फ़ील्ड खाली छोड़ें।',
+  'lumen.help.summary.prowlarr-clear-api-key':
+    'सेव करने पर Prowlarr की सेव की गई API कुंजी हट जाती है।',
+  'lumen.help.detail.prowlarr-clear-api-key':
+    'नई कुंजी सेव करने तक Prowlarr से खोज नहीं की जा सकेगी।',
+  'lumen.help.summary.prowlarr-use-ssl':
+    'HTTPS के ज़रिए Prowlarr से कनेक्ट करें।',
+  'lumen.help.detail.prowlarr-use-ssl':
+    'इसे तभी चालू करें जब इस पते पर Prowlarr, HTTPS के ज़रिए उपलब्ध हो।',
+  'lumen.help.summary.prowlarr-show-details':
+    'खोज नतीजों में दिखाएँ कि रिलीज़ किस इंडेक्सर से मिली।',
+  'lumen.help.detail.prowlarr-show-details':
+    'बंद होने पर इंडेक्सर के नाम किसी को नहीं दिखते। चालू होने पर नाम सभी को दिखते हैं, सिवाय उन लोगों के जिनके खाते के लिए ‘उपयोगकर्ता’ में नाम छिपाने की सेटिंग चालू है।',
+  'lumen.help.summary.prowlarr-category-ids':
+    'कॉमा से अलग की गई Prowlarr श्रेणी संख्याएँ, जो इस तरह की खोज के साथ भेजी जाती हैं।',
+  'lumen.help.detail.prowlarr-category-ids':
+    'संख्याओं के लिए ऊपर ‘उपलब्ध Prowlarr श्रेणियाँ’ देखें। श्रेणी फ़िल्टर के बिना खोजने के लिए इसे खाली छोड़ें।',
+  'lumen.help.summary.prowlarr-indexer-limit':
+    'इस इंडेक्सर में हर उपयोगकर्ता के लिए प्रति मिनट खोजों की सीमा (1–60)।',
+  'lumen.help.detail.prowlarr-indexer-limit':
+    '‘प्रति उपयोगकर्ता प्रति मिनट खोजें’ की सामान्य सीमा लागू करने के लिए इसे खाली छोड़ें।',
+  'lumen.help.summary.media-server-discovered':
+    'आपके Plex सर्वरों के लिए Plex.tv से मिले कनेक्शन।',
+  'lumen.help.detail.media-server-discovered':
+    'कोई कनेक्शन चुनने पर नीचे होस्टनेम, पोर्ट और HTTPS सेटिंग अपने आप भर जाती हैं। जिन कनेक्शन तक पहुँचा नहीं जा सकता, उन्हें चुन नहीं सकते। सूची रीफ़्रेश करने के लिए ‘Plex सर्वर खोजें’ का इस्तेमाल करें।',
+  'lumen.help.summary.media-server-address':
+    'वह पता जिससे SeerrNG आपके मीडिया सर्वर से जुड़ता है।',
+  'lumen.help.detail.media-server-address':
+    'ऐसा पता डालें जिस तक SeerrNG खुद पहुँच सके, जैसे LAN पता या कंटेनर का नाम। कनेक्शन लागू करने के लिए उसे सेव करें।',
+  'lumen.help.summary.media-server-external-url':
+    'वह सार्वजनिक पता जिससे लोग ब्राउज़र में सर्वर खोलते हैं।',
+  'lumen.help.detail.media-server-external-url':
+    'मीडिया सर्वर खोलने वाले लिंक में इस पते का इस्तेमाल होता है। ऊपर दिया गया होस्टनेम इस्तेमाल करने के लिए इसे खाली छोड़ दें।',
+  'lumen.help.summary.media-server-api-key':
+    'मीडिया सर्वर की एडमिन सेटिंग में बनाई गई API कुंजी।',
+  'lumen.help.detail.media-server-api-key':
+    'सेव की गई कुंजी दोबारा नहीं दिखाई जाती। उसे बनाए रखने के लिए यह फ़ील्ड खाली छोड़ दें।',
+  'lumen.help.summary.media-server-password-reset':
+    'वैकल्पिक पेज, जो लोगों को Jellyfin का पासवर्ड भूल जाने पर दिखाया जाता है।',
+  'lumen.help.detail.media-server-password-reset':
+    'साइन-इन पेज पर पासवर्ड रीसेट करने का लिंक छिपाने के लिए इसे खाली छोड़ दें।',
+  'lumen.help.summary.media-server-use-ssl':
+    'HTTPS के ज़रिए सर्वर से कनेक्ट करें।',
+  'lumen.help.detail.media-server-use-ssl':
+    'इसे तभी चालू करें जब सर्वर इस पते और पोर्ट पर HTTPS के ज़रिए उपलब्ध हो।',
+  'lumen.help.summary.media-server-web-app':
+    '‘Plex में देखें’ लिंक के लिए Plex वेब ऐप का वैकल्पिक पता।',
+  'lumen.help.detail.media-server-web-app':
+    'https://app.plex.tv/desktop. का इस्तेमाल करने के लिए खाली छोड़ें।',
+  'lumen.help.summary.media-server-analyze-playback':
+    'जब कोई किसी टीवी सीज़न का एपिसोड चलाता है, तो Plex से उस सीज़न का विश्लेषण करने को कहता है।',
+  'lumen.help.detail.media-server-analyze-playback':
+    'सिर्फ़ चालू टीवी लाइब्रेरी का इस्तेमाल होता है। हर सीज़न के लिए दिन में ज़्यादा से ज़्यादा एक बार फिर कोशिश होती है। Plex के उसे कतार में डालने के बाद 30 दिनों तक दोबारा कोशिश नहीं होती।',
+  'lumen.help.summary.media-server-bridge':
+    'Jellyfin उपयोगकर्ताओं को सीधे Jellyfin से SeerrNG में साइन इन करने देता है।',
+  'lumen.help.detail.media-server-bridge':
+    'बदलाव तुरंत सेव हो जाता है। इसे बंद करने से ब्रिज के ज़रिए चल रहे साइन-इन सत्र खत्म हो जाते हैं। इसके लिए Jellyfin का सक्रिय मीडिया सर्वर होना और मीडिया सर्वर से साइन-इन चालू होना ज़रूरी है।',
+  'lumen.help.summary.media-library-row':
+    'चुनें कि SeerrNG किन लाइब्रेरी को स्कैन करे और हर लाइब्रेरी को कैसे पढ़े।',
+  'lumen.help.detail.media-library-row':
+    'बंद लाइब्रेरी स्कैन नहीं होतीं, इसलिए उनके शीर्षक उपलब्ध नहीं दिखते। ‘एपिसोड क्रम’ से टीवी लाइब्रेरी के लिए TMDB या TVDB की नंबरिंग चुनें (‘स्वचालित’ चुनने पर SeerrNG तय करता है)। ‘लाइब्रेरी का प्रकार’ से Plex की संगीत या पुस्तकों की लाइब्रेरी को संगीत या ऑडियोबुक के तौर पर शामिल कर सकते हैं।',
+  'lumen.help.summary.jobs-schedule-edit':
+    'काम कितनी बार चले, इसके लिए कोई प्रीसेट चुनें या 6 फ़ील्ड वाला cron एक्सप्रेशन लिखें।',
+  'lumen.help.detail.jobs-schedule-edit':
+    'यह 6 फ़ील्ड वाला cron फ़ॉर्मैट इस्तेमाल करता है, जिसमें सेकंड सबसे पहले आते हैं (जैसे 0 */5 * * * *)। किसी काम को मैन्युअल रूप से चलाने से उसका सेव किया गया शेड्यूल नहीं बदलता।',
+  'lumen.help.summary.managed-user-profile-field':
+    'इस उपयोगकर्ता के खाते में दिखने वाला नाम या साइन-इन ईमेल।',
+  'lumen.help.detail.managed-user-profile-field':
+    'बदलाव सीधे उपयोगकर्ता के SeerrNG खाते की प्रोफ़ाइल में सेव होते हैं।',
+  'lumen.help.summary.managed-user-password':
+    'SeerrNG का नया लोकल पासवर्ड सेट करें (कम से कम 8 वर्ण)।',
+  'lumen.help.detail.managed-user-password':
+    'इससे उपयोगकर्ता अपने ईमेल या उपयोगकर्ता नाम से लोकल साइन-इन कर सकते हैं। इससे Plex या Jellyfin का पासवर्ड नहीं बदलता।',
+  'lumen.help.summary.download-setup-profile':
+    'सेटअप के इस चरण में उपलब्ध डाउनलोड क्लाइंट के प्रकार।',
+  'lumen.help.detail.download-setup-profile':
+    'यह सेटअप के दौरान सिर्फ़ ‘क्लाइंट का प्रकार’ सूची के विकल्प सीमित करता है। पहले से सेव किए गए क्लाइंट नहीं बदलते।',
+  'lumen.help.summary.setup-default-toggle':
+    'सेटअप का यह चरण पूरा करने पर आपकी शुरुआती पसंद सेव हो जाती है।',
+  'lumen.help.detail.setup-default-toggle':
+    'बाद में हर विकल्प को ‘प्रशासन’ में ‘अनुरोध और श्रेणियाँ’ या ‘लोग और ऐक्सेस’ के तहत बदल सकते हैं।',
+  'lumen.permissions.fallbackHelp':
+    'किसी खाते के लिए इसे चालू करने पर खाते को यह सुविधा मिलती है।',
+  'lumen.experience.visibilityDefaultHelp':
+    'तय करता है कि इस प्रोफ़ाइल का इस्तेमाल करने वाले सदस्यों को यह आइटम दिखेगा या नहीं।',
+  'lumen.experience.visibilityAdminNote':
+    'प्रोफ़ाइल का पूर्वावलोकन करते समय छोड़कर, एडमिन के पास हमेशा पूरा ऐक्सेस रहता है।',
+  'lumen.experience.visibilityDefaultDetails':
+    '‘दिखाएँ’ से इस प्रोफ़ाइल के सदस्यों को यह सेक्शन दिखता है। ‘छिपाएँ’ से यह Lumen के नेविगेशन और पेजों से छिप जाता है, लेकिन सर्वर की अनुमतियाँ नहीं बदलतीं।',
+  'lumen.helpTip.aria': 'और मदद',
+  'lumen.helpTip.detailsAria': '{label} का विवरण',
+  'lumen.helpTip.close': 'मदद बंद करें',
+  'lumen.helpTip.thisSetting': 'यह सेटिंग',
+  'lumen.experience.bulkPhoneSummary': 'कई लोगों की प्रोफ़ाइल बदलें',
+  'lumen.tvSettings.watchGateTitle': 'देखने पर रोक',
+  'lumen.help.summary.admin-category-adult':
+    'वयस्क दृश्यों की खोज और Whisparr v3 के ज़रिए अनुरोध करने की अनुमति दें।',
+  'lumen.experience.template.kids.name': 'बच्चे',
+  'lumen.experience.template.kids.description':
+    'PG तक की फ़िल्में और TV-PG तक के टीवी शो। वयस्क सामग्री, खेल या सॉफ्टवेयर के अनुरोध नहीं। साथ में सरल प्रोफ़ाइल का मेनू।',
+  'lumen.experience.area.content': 'सामग्री और अनुरोध',
+  'lumen.experience.content.help':
+    'सर्वर यह सीमा लागू करता है। इस प्रोफ़ाइल के सदस्य इस रेटिंग से ऊपर की सामग्री न देख सकते हैं, न उसका अनुरोध कर सकते हैं।',
+  'lumen.experience.content.maxMovie': 'फ़िल्मों की अधिकतम रेटिंग',
+  'lumen.experience.content.maxMovieHelp':
+    'इस सीमा, सर्वर की आयु सीमा और सदस्य की अपनी परिपक्वता सीमा में से सबसे सख़्त सीमा लागू होती है।',
+  'lumen.experience.content.maxTv': 'टीवी शो की अधिकतम रेटिंग',
+  'lumen.experience.content.maxTvHelp':
+    'इस सीमा, सर्वर की आयु सीमा और सदस्य की अपनी परिपक्वता सीमा में से सबसे सख़्त सीमा लागू होती है।',
+  'lumen.experience.content.noLimit': 'प्रोफ़ाइल की कोई सीमा नहीं',
+  'lumen.experience.content.requestTypeHelp':
+    'सर्वर यह पाबंदी लागू करता है। अगर इस तरह के अनुरोध ब्लॉक हैं, तो इस प्रोफ़ाइल के सदस्य उन्हें नहीं भेज सकते।',
+  'lumen.experience.content.allowed': 'अनुमति है',
+  'lumen.experience.content.blocked': 'ब्लॉक है',
+  'lumen.experience.requestType.movie': 'फ़िल्में',
+  'lumen.experience.requestType.tv': 'टीवी शो',
+  'lumen.experience.requestType.music': 'संगीत',
+  'lumen.experience.requestType.book': 'पुस्तकें और ऑडियोबुक',
+  'lumen.experience.requestType.comic': 'कॉमिक्स/मांगा',
+  'lumen.experience.requestType.magazine': 'पत्रिकाएँ',
+  'lumen.experience.requestType.sports': 'खेल',
+  'lumen.experience.requestType.adult': 'वयस्क सामग्री',
+  'lumen.experience.requestType.software': 'गेम और सॉफ्टवेयर',
+  'lumen.experience.sourceInvite': 'निमंत्रण से',
+  'lumen.settings.relatedLabel': 'संबंधित:',
+  'lumen.adminSettings.musicAppsDetails':
+    'Aurral का विकल्प तभी दिखता है जब कोई Aurral सेवा सेट अप हो, और Hearth का विकल्प सिर्फ़ Android फ़ोन पर दिखता है। अगर कोई भी ऐप चालू नहीं है, तो «चलाएँ» का विकल्प बंद रहता है, लेकिन गानों के प्रीव्यू उपलब्ध रहते हैं।',
+  'lumen.adminSettings.musicAppsShortHelp':
+    'चुनें कि संगीत के लिए «चलाएँ» चुनने पर सदस्यों को किन ऐप के विकल्प दिखें।',
+  'lumen.adminOverview.check.requestServices':
+    'अनुरोध सेवाएँ और डाउनलोडर जोड़ें',
+  'lumen.adminOverview.check.usersPermissions':
+    'उपयोगकर्ता और डिफ़ॉल्ट अनुमतियाँ प्रबंधित करें',
+  'lumen.adminOverview.check.memberExperience':
+    'सदस्य अनुभव की प्रोफ़ाइलें सेट करें',
+  'lumen.adminOverview.check.notifications': 'सूचना चैनल सेट करें',
+  'lumen.adminGeneral.quotas.helpDetails':
+    'अनुरोध सीमा 0 होने पर अनुरोधों की संख्या पर कोई पाबंदी नहीं होती। अगर सीमा 0 से ज़्यादा है और कोटा अवधि 0 दिन है, तो अब तक के सभी अनुरोध गिने जाते हैं।',
+  'lumen.adminGeneral.quotas.shortHelp':
+    'डिफ़ॉल्ट कोटा उन खातों पर लागू होता है जिनके लिए अलग से कोटा तय नहीं किया गया है।',
+  'lumen.adminDiscovery.credentialsHeading': 'खोज सेवाओं के क्रेडेंशियल',
+  'lumen.refusal.movie':
+    'आपकी प्रोफ़ाइल में फ़िल्मों का अनुरोध करने की अनुमति नहीं है।',
+  'lumen.refusal.tv':
+    'आपकी प्रोफ़ाइल में टीवी शो का अनुरोध करने की अनुमति नहीं है।',
+  'lumen.refusal.music':
+    'आपकी प्रोफ़ाइल में संगीत का अनुरोध करने की अनुमति नहीं है।',
+  'lumen.refusal.book':
+    'आपकी प्रोफ़ाइल में पुस्तकों या ऑडियोबुक का अनुरोध करने की अनुमति नहीं है।',
+  'lumen.refusal.comic':
+    'आपकी प्रोफ़ाइल में कॉमिक्स का अनुरोध करने की अनुमति नहीं है।',
+  'lumen.refusal.magazine':
+    'आपकी प्रोफ़ाइल में पत्रिकाओं का अनुरोध करने की अनुमति नहीं है।',
+  'lumen.refusal.sports':
+    'आपकी प्रोफ़ाइल में खेलों का अनुरोध करने की अनुमति नहीं है।',
+  'lumen.refusal.adult':
+    'आपकी प्रोफ़ाइल में वयस्क सामग्री का अनुरोध करने की अनुमति नहीं है।',
+  'lumen.refusal.software':
+    'आपकी प्रोफ़ाइल में गेम या सॉफ्टवेयर का अनुरोध करने की अनुमति नहीं है।',
+  'lumen.refusal.recordingRating':
+    'इस रिकॉर्डिंग की आयु रेटिंग आपके खाते की सीमा से ज़्यादा है या इसकी रेटिंग की जाँच नहीं हो सकी।',
+  'lumen.refusal.maturity':
+    'यह शीर्षक चुने गए उपयोगकर्ता की आयु सीमा से ऊपर है या इसकी कोई मान्यता प्राप्त अमेरिकी रेटिंग नहीं है।',
+  'lumen.metadata.hardcoverTrending': 'Hardcover पर ट्रेंडिंग',
+  'lumen.metadata.help.hardcoverToken':
+    'पुस्तकों और ऑडियोबुक की ट्रेंडिंग पंक्तियों के लिए वैकल्पिक Hardcover API टोकन, जो पूरे सर्वर पर लागू होता है। Open Library के फ़िल्टर किए गए नतीजे इस्तेमाल करने के लिए इसे खाली छोड़ दें।',
+  'lumen.metadata.field.hardcoverToken': 'Hardcover API टोकन',
+  'lumen.metadata.removeSavedHardcoverToken':
+    'सेव किया गया Hardcover API टोकन हटाएँ',
+  'lumen.metadata.saveHardcoverToken': 'Hardcover टोकन सेव करें',
+  'lumen.metadata.hardcoverTokenSaved': 'Hardcover API टोकन सेव हो गया।',
+  'lumen.metadata.hardcoverTokenSaveFailed':
+    'Hardcover API टोकन सेव नहीं हो सका।',
+  'lumen.admin.setting.downloadInbox': 'सदस्य मेनू में डाउनलोड इनबॉक्स',
+  'lumen.admin.setting.experiencePreview': 'सदस्य अनुभव का पूर्वावलोकन',
+  'lumen.experience.defaultPermissionsLink': 'डिफ़ॉल्ट अनुमतियाँ ›',
+  'lumen.experience.permissionRequiredMissing':
+    'इसके लिए {permission} की अनुमति भी चाहिए। नए सदस्यों के पास यह अनुमति नहीं है।',
+  'lumen.experience.permissionRequiredPresent':
+    'इसके लिए {permission} की अनुमति भी चाहिए। नए सदस्यों के पास यह अनुमति है।',
+  'lumen.experience.permissionRequiredUnknown':
+    'इसके लिए {permission} की अनुमति भी चाहिए।',
+  'lumen.experience.preview.bannerDefaultPermissions':
+    '{name} के रूप में पूर्वावलोकन (डिफ़ॉल्ट सदस्य अनुमतियों के साथ)',
+  'lumen.experience.preview.bannerUserPermissions':
+    '{name} के रूप में पूर्वावलोकन (उनकी अनुमतियों के साथ)',
+  'lumen.experience.preview.permissionsFallback':
+    'सदस्य की अनुमतियाँ लोड नहीं हो सकीं। पूर्वावलोकन बिना किसी अनुमति के दिखाया जा रहा है।',
+  'lumen.experience.preview.readOnly': 'पूर्वावलोकन (सिर्फ़ देखने के लिए)',
+  'lumen.experience.profileVsPermissionNote':
+    'प्रोफ़ाइल तय करती हैं कि सदस्यों को क्या दिखेगा। अनुमतियाँ तय करती हैं कि वे क्या कर सकते हैं, जैसे दूसरे लोगों के अनुरोध देखना।',
+  'lumen.tv.pickOrEntire': 'सीज़न चुनें या पूरी श्रृंखला का अनुरोध करें।',
+  'lumen.tv.requestSelectedSeasons': 'चुने गए सीज़न का अनुरोध करें',
+  'lumen.tv.requestMissingSeason': '1 अनुपलब्ध सीज़न का अनुरोध करें',
+  'lumen.tv.pickSeasonsFirst': 'पहले सीज़न चुनें',
+  'lumen.tv.requestSpecials': 'विशेष एपिसोड का अनुरोध करें',
+  'lumen.videoRating.criticsChip': 'Rotten Tomatoes',
+  'lumen.videoRating.audienceChip': 'RT दर्शक',
+  'lumen.videoRating.moreCount': '+{count} और',
+  'lumen.mediaServerSavedItem.linkToUse':
+    '{list} इस्तेमाल करने के लिए {server} जोड़ें',
+  'lumen.tv.requestSeasonNamed': '{season} का अनुरोध करें',
+  'lumen.tv.showEpisodesOf': '{season} के एपिसोड दिखाएँ',
+  'lumen.tv.hideEpisodesOf': '{season} के एपिसोड छिपाएँ',
+  'lumen.tv.episodesLoadFailure': 'एपिसोड लोड नहीं हो सके',
+  'lumen.tv.episodeNumber': 'एपिसोड {number}',
+  'lumen.tv.minutes': '{count} मिनट',
+  'components.Layout.Sidebar.browsegames': 'गेम',
+  'i18n.password': 'पासवर्ड',
+  'i18n.remove': 'हटाएँ',
+  'i18n.search': 'खोजें',
+  'i18n.username': 'उपयोगकर्ता नाम',
+  'lumen.adminSettings.invalidNameColor':
+    'नाम के हर रंग के लिए छह अंकों का हेक्स कोड डालें।',
+  'lumen.adminSettings.nameAccentColor': 'हाइलाइट का रंग',
+  'lumen.adminSettings.nameAccentText': 'हाइलाइट किया जाने वाला टेक्स्ट',
+  'lumen.adminSettings.nameAccentTextHelp':
+    'दिखाए जाने वाले नाम का वह हिस्सा जो हाइलाइट के रंग में दिखेगा।',
+  'lumen.adminSettings.nameColor': 'नाम का रंग',
+  'lumen.adminSettings.nameColorHelp':
+    'छह अंकों का हेक्स रंग कोड डालें या डिफ़ॉल्ट रंग के लिए खाली छोड़ें।',
+  'lumen.adminSettings.nameSize': 'नाम का आकार',
+  'lumen.adminSettings.nameStyleDefault': 'डिफ़ॉल्ट',
+  'lumen.adminSettings.nameStyleReset': 'नाम की शैली रीसेट करें',
+  'lumen.adminSettings.nameWeight': 'नाम के अक्षरों की मोटाई',
+  'lumen.adminSettings.nameWeightBold': 'बोल्ड',
+  'lumen.adminSettings.nameWeightRegular': 'सामान्य',
+  'lumen.adminSettings.nameWeightSemibold': 'सेमीबोल्ड',
+  'lumen.adminSettings.nativeBranding': 'मूल इंटरफ़ेस की ब्रांडिंग',
+  'lumen.adminSettings.nativeBrandingCustom': 'अलग इमेज इस्तेमाल करें',
+  'lumen.adminSettings.nativeBrandingDefault': 'आधिकारिक ब्रांडिंग',
+  'lumen.adminSettings.nativeBrandingHelp':
+    'मूल इंटरफ़ेस के साइडबार, साइन-इन पेज और ब्राउज़र टैब पर ब्रांडिंग लागू करें। साझा ब्रांडिंग में वे इमेज इस्तेमाल होती हैं जो Lumen से इस सर्वर पर अपलोड की गई हैं।',
+  'lumen.adminSettings.nativeBrandingIcon': 'मूल इंटरफ़ेस का आइकन',
+  'lumen.adminSettings.nativeBrandingLogo': 'मूल इंटरफ़ेस का लोगो',
+  'lumen.adminSettings.nativeBrandingMode':
+    'मूल इंटरफ़ेस की ब्रांडिंग का स्रोत',
+  'lumen.adminSettings.nativeBrandingResetImage': 'इमेज रीसेट करें',
+  'lumen.adminSettings.nativeBrandingShared': 'Lumen की ब्रांडिंग साझा करें',
+  'lumen.adminSettings.uploadNativeIcon': 'मूल इंटरफ़ेस का आइकन अपलोड करें',
+  'lumen.adminSettings.uploadNativeLogo': 'मूल इंटरफ़ेस का लोगो अपलोड करें',
+  'lumen.librarySources.address': 'सर्वर URL',
+  'lumen.librarySources.apiKey': 'API क्रेडेंशियल',
+  'lumen.librarySources.category': 'श्रेणी',
+  'lumen.librarySources.empty': 'इस खोज से कोई शीर्षक नहीं मिला।',
+  'lumen.librarySources.libraryId': 'लाइब्रेरी ID',
+  'lumen.librarySources.manage': 'स्रोत प्रबंधित करें',
+  'lumen.librarySources.modern': 'आधुनिक इम्यूलेशन',
+  'lumen.librarySources.name': 'लाइब्रेरी का नाम',
+  'lumen.librarySources.noSources':
+    'कोई कनेक्ट की गई लाइब्रेरी उपलब्ध नहीं है।',
+  'lumen.librarySources.path': 'फ़ोल्डर का पाथ',
+  'lumen.librarySources.provider': 'प्रदाता',
+  'lumen.librarySources.remove': 'लाइब्रेरी स्रोत हटाएँ',
+  'lumen.librarySources.retro': 'रेट्रो इम्यूलेशन',
+  'lumen.librarySources.savedCredential': 'सेव किया गया क्रेडेंशियल',
+  'lumen.librarySources.saveError':
+    'लाइब्रेरी स्रोत सेव नहीं हो सका। उसकी सेटिंग जाँचें।',
+  'lumen.librarySources.search': 'कनेक्ट की गई लाइब्रेरी में खोजें',
+  'lumen.librarySources.source': 'लाइब्रेरी का स्रोत',
+  'lumen.librarySources.title': 'कनेक्ट की गई लाइब्रेरी',
+  'lumen.myBooks.allFormats': 'सभी फ़ॉर्मैट',
+  'lumen.myBooks.catalogDetails': 'SeerrNG में विवरण',
+  'lumen.myBooks.connect': 'Audiobookshelf कनेक्ट करें',
+  'lumen.myBooks.connectionError':
+    'Audiobookshelf का कनेक्शन अपडेट नहीं हो सका।',
+  'lumen.myBooks.declined':
+    'Audiobookshelf ने साइन इन का यह प्रयास अस्वीकार कर दिया।',
+  'lumen.myBooks.disconnect': 'Audiobookshelf का कनेक्शन हटाएँ',
+  'lumen.myBooks.empty':
+    'इस पेज पर आपके फ़िल्टर से मेल खाने वाली कोई पुस्तक नहीं है।',
+  'lumen.myBooks.format': 'फ़ॉर्मैट',
+  'lumen.myBooks.library': 'पुस्तकों की लाइब्रेरी',
+  'lumen.myBooks.noLibraries':
+    'आपके Audiobookshelf खाते से पुस्तकों की किसी भी लाइब्रेरी का ऐक्सेस नहीं है।',
+  'lumen.myBooks.openTitle': '{title} को Audiobookshelf में खोलें',
+  'lumen.myBooks.search': 'मेरी पुस्तकों में खोजें',
+  'lumen.myBooks.signInHelp':
+    'अपना Audiobookshelf खाता कनेक्ट करें और वे पुस्तकें देखें जिनका आपको ऐक्सेस है।',
+  'lumen.myBooks.title': 'मेरी पुस्तकें',
+  'lumen.myBooks.unconfigured':
+    'किसी व्यवस्थापक से सेटिंग में Audiobookshelf कॉन्फ़िगर करने को कहें।',
+  'lumen.myBooks.untitled': 'बिना शीर्षक वाली पुस्तक',
+  'lumen.nav.browseGames': 'गेम देखें',
+  'lumen.nav.browseMusic': 'संगीत देखें',
+  'lumen.nav.discoverCategories': 'श्रेणियाँ खोजें',
+  'lumen.search.audiobooks': 'ऑडियोबुक',
+  'lumen.search.books': 'पुस्तकें',
 } as const;

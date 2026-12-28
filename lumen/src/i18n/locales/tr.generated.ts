@@ -184,52 +184,52 @@ export const messages = {
     'Diğer kullanıcılar sorunları yeniden açtığında bildirim alın.',
   'components.NotificationTypeSelector.adminissueresolvedDescription':
     'Diğer kullanıcılar sorunları çözdüğünde bildirim alın.',
-  'components.NotificationTypeSelector.issuecomment': 'Sorun Yorumu',
+  'components.NotificationTypeSelector.issuecomment': 'Soruna yorum eklendi',
   'components.NotificationTypeSelector.issuecommentDescription':
     'Sorunlara yeni yorumlar geldiğinde bildirim gönder.',
-  'components.NotificationTypeSelector.issuecreated': 'Sorun Bildirildi',
+  'components.NotificationTypeSelector.issuecreated': 'Sorun bildirildi',
   'components.NotificationTypeSelector.issuecreatedDescription':
     'Sorunlar bildirildiğinde bildirim gönder.',
-  'components.NotificationTypeSelector.issuereopened': 'Sorun Yeniden Açıldı',
+  'components.NotificationTypeSelector.issuereopened': 'Sorun yeniden açıldı',
   'components.NotificationTypeSelector.issuereopenedDescription':
     'Sorunlar yeniden açıldığında bildirim gönder.',
-  'components.NotificationTypeSelector.issueresolved': 'Sorun Çözüldü',
+  'components.NotificationTypeSelector.issueresolved': 'Sorun çözüldü',
   'components.NotificationTypeSelector.issueresolvedDescription':
     'Sorunlar çözüldüğünde bildirim gönder.',
   'components.NotificationTypeSelector.mediaAutoApproved':
-    'Talep Otomatik Onaylandı',
+    'Talep otomatik olarak onaylandı',
   'components.NotificationTypeSelector.mediaAutoApprovedDescription':
     'Kullanıcılar otomatik olarak onaylanan yeni medya talepleri gönderdiğinde bildirim gönder.',
   'components.NotificationTypeSelector.mediaPendingUpdated':
     'Bekleyen talep güncellendi',
   'components.NotificationTypeSelector.mediaPendingUpdatedDescription':
     'Bekleyen bir talebin sahibi, seçimleri veya edinme seçenekleri değiştiğinde bildirim gönder.',
-  'components.NotificationTypeSelector.mediaapproved': 'Talep Onaylandı',
+  'components.NotificationTypeSelector.mediaapproved': 'Talep onaylandı',
   'components.NotificationTypeSelector.mediaapprovedDescription':
     'Medya talepleri manuel olarak onaylandığında bildirim gönder.',
   'components.NotificationTypeSelector.mediaautorequested':
-    'Talep Otomatik Gönderildi',
+    'İçerik otomatik olarak talep edildi',
   'components.NotificationTypeSelector.mediaautorequestedDescription':
     'İzleme Listenizdeki öğeler için yeni medya talepleri otomatik olarak gönderildiğinde bildirim alın.',
-  'components.NotificationTypeSelector.mediaavailable': 'Talep Kullanılabilir',
+  'components.NotificationTypeSelector.mediaavailable': 'İçerik erişilebilir',
   'components.NotificationTypeSelector.mediaavailableDescription':
     'Medya talepleri kullanılabilir olduğunda bildirim gönder.',
-  'components.NotificationTypeSelector.mediadeclined': 'Talep Reddedildi',
+  'components.NotificationTypeSelector.mediadeclined': 'Talep reddedildi',
   'components.NotificationTypeSelector.mediadeclinedDescription':
     'Medya talepleri reddedildiğinde bildirim gönder.',
-  'components.NotificationTypeSelector.mediafailed': 'Talep İşleme Başarısız',
+  'components.NotificationTypeSelector.mediafailed': 'Talep başarısız oldu',
   'components.NotificationTypeSelector.mediafailedDescription':
     "Medya talepleri Radarr veya Sonarr'a eklenemediğinde bildirim gönder.",
-  'components.NotificationTypeSelector.mediarequested': 'Talep Onay Bekliyor',
+  'components.NotificationTypeSelector.mediarequested': 'Talep onay bekliyor',
   'components.NotificationTypeSelector.mediarequestedDescription':
     'Kullanıcılar onay gerektiren yeni medya talepleri gönderdiğinde bildirim gönder.',
   'components.NotificationTypeSelector.notificationTypes': 'Bildirim Türleri',
   'components.NotificationTypeSelector.softwareStatus':
-    'Yazılım talebi güncellemeleri',
+    'Yazılım talebinin durumu değişti',
   'components.NotificationTypeSelector.softwareStatusDescription':
     'Yazılım talepleri onay beklediğinde, onaylandığında, reddedildiğinde veya başarısız olduğunda bildirim gönder.',
   'components.NotificationTypeSelector.softwareavailable':
-    'Talep edilen yazılım indirilebilir',
+    'Yazılım erişilebilir',
   'components.NotificationTypeSelector.softwareavailableDescription':
     'Talep edilen ROM’lar ve PC oyunları indirilmeye hazır olduğunda bildirim gönder.',
   'components.NotificationTypeSelector.userSoftwareStatusDescription':
@@ -310,7 +310,7 @@ export const messages = {
   'components.PermissionEdit.viewwatchlists': 'İzleme listelerini görüntüle',
   'components.Persius.audiobooks': 'Sesli kitaplar',
   'components.Persius.books': 'Kitaplar',
-  'components.Persius.comingSoon': 'Yakında',
+  'components.Persius.comingSoon': 'Çok yakında',
   'components.Persius.discover': 'Keşfet',
   'components.Persius.empty': 'Gösterilecek içerik yok.',
   'components.Persius.failed': 'Bu bölüm yüklenemedi.',
@@ -322,7 +322,7 @@ export const messages = {
   'components.Persius.popularNow': 'Şu anda popüler',
   'components.Persius.popularSeries': 'Popüler diziler',
   'components.Persius.retry': 'Tekrar dene',
-  'components.Persius.searchAll': 'Film, dizi, kitap, seslendiren kişi ara…',
+  'components.Persius.searchAll': 'Filmler, diziler, kitaplar, seslendirenler…',
   'components.Persius.seeAll': 'Tümünü gör',
   'components.Persius.series': 'Seri',
   'components.RequestEpisodeQueueControl.watchAheadLoading':
@@ -919,14 +919,15 @@ export const messages = {
   'components.Settings.SettingsNetwork.proxyUser': 'Proxy Kullanıcı Adı',
   'components.Settings.SettingsNetwork.redirectHttpToHttps':
     'HTTP’yi HTTPS’ye yönlendir',
+  'components.Settings.SettingsNetwork.redirectHttpToHttpsTip':
+    'HTTPS URL’sini doğrularken bu ayarı kapalı tutun. HTTP üzerinden uygulama açılmaz; bunun yerine güvenli bağlantıya geçme talimatı gösterilir.',
   'components.Settings.SettingsNetwork.restrictAdministratorSignInToNetworks':
     'Yönetici girişini güvenilen ağlarla sınırla',
   'components.Settings.SettingsNetwork.showProvidedCertificateNotice':
     'Girişte sertifika bildirimini göster',
   'components.Settings.SettingsNetwork.showProvidedCertificateNoticeTip':
     'Sağlanan sertifikanın parmak izi bildirimini giriş ve kurulum sayfalarında gösterir.',
-  'components.Settings.SettingsNetwork.tlsDisabled':
-    'Devre dışı (doğrudan HTTP ile giriş yapın veya ters proxy kullanın)',
+  'components.Settings.SettingsNetwork.tlsDisabled': 'Devre dışı',
   'components.Settings.SettingsNetwork.tlsHosts':
     'Kendinden imzalı HTTPS için ana makine adları ve IP adresleri',
   'components.Settings.SettingsNetwork.tlsHostsTip':
@@ -963,8 +964,7 @@ export const messages = {
   'components.Settings.SettingsSwipe.aiNone': 'Kapalı (katalog sırası)',
   'components.Settings.SettingsSwipe.aiNote':
     'İsteğe bağlı: Her kart destesini sıralamak ve bir içeriğin neden seçildiğini açıklamak için bir yapay zekâ sağlayıcısı bağlayın. Desteler yine yalnızca SeerrNG kataloglarından oluşturulur ve sağlayıcıya erişilemese bile Kaydır özelliği çalışmaya devam eder. Bu seçenek açıkken içerik adları, beğeni notları ve kaydırma geçmişi sağlayıcıya gönderilir.',
-  'components.Settings.SettingsSwipe.aiOpenAi':
-    'OpenAI veya uyumlu hizmet (Ollama, LM Studio)',
+  'components.Settings.SettingsSwipe.aiOpenAi': 'OpenAI uyumlu',
   'components.Settings.SettingsSwipe.aiProvider': 'Yapay zekâyla sıralama',
   'components.Settings.SettingsSwipe.apiKey': 'Anthropic API anahtarı',
   'components.Settings.SettingsSwipe.baseUrl': 'Temel URL',
@@ -1904,4 +1904,8882 @@ export const messages = {
   'components.Layout.Sidebar.browsecomics': 'Çizgi romanlar',
   'i18n.edit': 'Düzenle',
   'i18n.save': 'Değişiklikleri Kaydet',
+  'lumen.account.administratorAccess': 'Bu hesap yönetici yetkilerine sahip.',
+  'lumen.account.backToSettings': 'Hesap ayarlarına dön',
+  'lumen.account.backToYou': 'Siz bölümüne dön',
+  'lumen.account.cardTitleOnHover':
+    'İmleç üzerine geldiğinde veya klavyeyle odaklanıldığında',
+  'lumen.account.cardTitleSettingsLoading': 'Kart başlığı ayarları yükleniyor…',
+  'lumen.account.cardTitleSettingsConfirmFailure':
+    'Kaydedilen kart başlığı ayarları doğrulanamadı.',
+  'lumen.account.cardTitleSettingsSaveFailure':
+    'Kart başlığı ayarları kaydedilemedi. Tekrar deneyin.',
+  'lumen.account.cardTitleSettingsSaved': 'Kart başlığı ayarları kaydedildi.',
+  'lumen.account.clearShown': 'Görünenleri temizle',
+  'lumen.account.filterStreamingServices': 'Yayın hizmetlerini filtrele',
+  'lumen.account.linked.authorizationStartFailure':
+    'Yetkilendirme başlatılamadı. Sağlayıcı yapılandırmasını ve SeerrNG uygulamasının URL’sini kontrol edin.',
+  'lumen.account.linked.authorizePlex': 'Plex’i yetkilendir',
+  'lumen.account.linked.cancelAuthorization': 'Yetkilendirmeyi iptal et',
+  'lumen.account.linked.linkAccount': 'Hesabı bağla',
+  'lumen.account.linked.linkFailure':
+    'Hesap bağlanamadı. Medya sunucusu giriş bilgilerinizi kontrol edip tekrar deneyin.',
+  'lumen.account.linked.linkMediaServer': '{provider} hesabını bağla',
+  'lumen.account.linked.linkProvider': '{provider} hesabını bağla',
+  'lumen.account.linked.linkedNotice': 'Hesap bağlandı.',
+  'lumen.account.linked.linkedProviders': 'bağlı sağlayıcılar',
+  'lumen.account.linked.loading': 'Bağlı hesaplar yükleniyor…',
+  'lumen.account.linked.localPassword': 'Yerel parola',
+  'lumen.account.linked.localSignInStatus': 'yerel oturum açma durumu',
+  'lumen.account.linked.mediaServerPassword': 'Medya sunucusu parolası',
+  'lumen.account.linked.mediaServerUsername': 'Medya sunucusu kullanıcı adı',
+  'lumen.account.linked.noProviders': 'Bağlı sağlayıcı yok.',
+  'lumen.account.linked.oidcFailure':
+    'Kimlik sağlayıcısı bağlanamadı. Bağlı hesaplar bölümünden yeniden başlayın.',
+  'lumen.account.linked.plexFailure':
+    'Plex yetkilendirmesi veya hesap bağlama işlemi tamamlanamadı.',
+  'lumen.account.linked.quickConnect': 'Jellyfin Quick Connect',
+  'lumen.account.linked.quickConnectFailure':
+    'Quick Connect tamamlanamadı. Yeni bir kod almak için yeniden başlayın.',
+  'lumen.account.linked.quickConnectInstruction':
+    'Hesap bağlantısını onaylamak için oturumunuzun açık olduğu bir Jellyfin uygulamasına {code} kodunu girin.',
+  'lumen.account.linked.signInMethods': 'Oturum açma yöntemleri',
+  'lumen.account.linked.startQuickConnect': "Quick Connect'i başlat",
+  'lumen.account.linked.unlinkAccount': 'Hesap bağlantısını kaldır',
+  'lumen.account.linked.unlinkBlocked':
+    'SeerrNG hesap bağlantısının kaldırılmasını engelledi. Başka bir oturum açma yönteminizin olduğundan emin olun.',
+  'lumen.account.linked.unlinkBody':
+    'Artık bu hesapta {provider} üzerinden oturum açamayacaksınız.',
+  'lumen.account.linked.unlinkFailure':
+    'Hesap bağlantısının kaldırıldığı doğrulanamadı. Tekrar denemeden önce bağlı hesapları yenileyin.',
+  'lumen.account.linked.unlinkProvider': '{provider} bağlantısını kaldır',
+  'lumen.account.linked.unlinkTitle': 'Bu hesabın bağlantısı kaldırılsın mı?',
+  'lumen.account.linked.unlinkedNotice': 'Hesap bağlantısı kaldırıldı.',
+  'lumen.account.linked.waitingAuthorization': 'Yetkilendirme bekleniyor…',
+  'lumen.account.loadForbidden': 'Bu bilgileri görüntüleme izniniz yok.',
+  'lumen.account.loadMediaLanguagesFailure': 'Medya dilleri yüklenemedi',
+  'lumen.account.loadNetworkFailure':
+    'Sunucuya ulaşılamadı. Bağlantınızı kontrol edip tekrar deneyin.',
+  'lumen.account.loadOffline':
+    'Çevrimdışısınız. Bağlantınızı kontrol edip tekrar deneyin.',
+  'lumen.account.loadPasswordFailure': 'Parola ayarları yüklenemedi',
+  'lumen.account.loadProfileFailure': 'Profil ayarları yüklenemedi',
+  'lumen.account.loadRateLimited':
+    'Çok fazla istek gönderildi. Bir dakika bekleyip tekrar deneyin.',
+  'lumen.account.loadServerFailure':
+    'Sunucuda bir sorun oluştu. Biraz bekleyip tekrar deneyin.',
+  'lumen.account.loadSessionExpired':
+    'Oturumunuz sona erdi. Yeniden oturum açın.',
+  'lumen.account.loadTimeout':
+    'Sunucu zamanında yanıt vermedi. Tekrar deneyin.',
+  'lumen.account.loadUnknownFailure': 'Bu bilgiler yüklenemedi.',
+  'lumen.account.loading': 'Yükleniyor…',
+  'lumen.account.loadingPasswordSettings': 'Parola ayarları yükleniyor…',
+  'lumen.account.loadingProfileSettings': 'Profil ayarları yükleniyor…',
+  'lumen.account.loadingStreamingProviders': 'Yayın platformları yükleniyor…',
+  'lumen.account.managedByPlex': 'Plex tarafından yönetiliyor.',
+  'lumen.account.maxStreamingServices': 'En fazla 500 hizmet seçin.',
+  'lumen.account.noAdditionalPermissions': 'Bu hesaba ek izin verilmemiş.',
+  'lumen.account.noLocalPassword': 'Bu hesabın yerel parolası yok.',
+  'lumen.account.noMatchingStreamingServices': 'Eşleşen yayın hizmeti yok.',
+  'lumen.account.passwordChangeForbidden':
+    'Mevcut parolanızı ve hesap izinlerinizi kontrol edin.',
+  'lumen.account.passwordChangeUnconfirmed':
+    'Parola değişikliği doğrulanamadı. Tekrar denemeden önce giriş bilgilerinizi kontrol edin.',
+  'lumen.account.plexWatchlistTip':
+    'Plex izleme listesine eklenen içerikler için otomatik olarak talep oluştur.',
+  'lumen.account.profileConfirmFailure':
+    'SeerrNG kaydetme işlemini kabul etti ancak güncellenen profil yüklenemedi.',
+  'lumen.account.profileSaveFailure':
+    'Profil kaydedilemedi. Değerleri kontrol edip tekrar deneyin.',
+  'lumen.account.profileSaveForbidden': 'Bu ayarları değiştirme izniniz yok.',
+  'lumen.account.profileSaveMismatch':
+    'SeerrNG farklı değerler kaydetti. Güncellenen profili gözden geçirin.',
+  'lumen.account.retry': 'Tekrar dene',
+  'lumen.account.selectedCount': '{count} seçili',
+  'lumen.account.saveCardTitles': 'Kart başlıklarını kaydet',
+  'lumen.account.savePassword': 'Parolayı kaydet',
+  'lumen.account.saveStreamingSubscriptions': 'Yayın aboneliklerini kaydet',
+  'lumen.account.saveThemeColors': 'Tema renklerini kaydet',
+  'lumen.account.saving': 'Kaydediliyor…',
+  'lumen.account.rootFoldersTitle': 'Varsayılan talep klasörleri',
+  'lumen.account.rootFoldersDescription':
+    'Her hizmette talepler için varsayılan hedef klasörü seçin. Klasör seçilmezse hizmetin varsayılan klasörü kullanılır.',
+  'lumen.account.rootFoldersLoadFailure': 'Talep klasörü ayarları yüklenemedi.',
+  'lumen.account.rootFoldersOptionsFailure':
+    'Hizmetlerin klasör seçenekleri yüklenemedi.',
+  'lumen.account.rootFoldersMismatch':
+    'Kaydedilen klasörler seçiminizle eşleşmedi. Mevcut değerleri gözden geçirin.',
+  'lumen.account.rootFoldersSaveFailure':
+    'Talep klasörü ayarları kaydedilemedi.',
+  'lumen.account.rootFolder.movie': 'Filmler',
+  'lumen.account.rootFolder.series': 'Diziler',
+  'lumen.account.rootFolder.music': 'Müzik',
+  'lumen.account.rootFolder.books': 'Kitaplar',
+  'lumen.account.rootFolder.audiobooks': 'Sesli kitaplar',
+  'lumen.account.rootFolder.comics': 'Çizgi romanlar',
+  'lumen.account.rootFolderDefault': 'Hizmetin varsayılanını kullan',
+  'lumen.account.rootFolderUnavailable':
+    'Kayıtlı klasör (şu anda seçenekler arasında yok)',
+  'lumen.account.rootFolderServiceFailure':
+    'Bu hizmetin klasörleri yüklenemedi.',
+  'lumen.account.rootFolderNoServices': 'Talep hizmeti yapılandırılmamış.',
+  'lumen.account.saveRootFolders': 'Talep klasörlerini kaydet',
+  'lumen.account.selectShown': 'Gösterilenleri seç',
+  'lumen.account.streamingSubscriptions': 'Yayın abonelikleri',
+  'lumen.account.streamingSubscriptionsConfirmFailure':
+    'Kaydedilen abonelikler doğrulanamadı. Tekrar deneyin.',
+  'lumen.account.streamingSubscriptionsSaveFailure':
+    'Yayın abonelikleri kaydedilemedi. Tekrar deneyin.',
+  'lumen.account.streamingSubscriptionsSaved': 'Yayın abonelikleri kaydedildi.',
+  'lumen.account.streamingSubscriptionsTip':
+    '{region} bölgesinde sunulan ve abone olduğunuz hizmetleri seçin. SeerrNG, taleplerin hangi durumlarda yapılabileceğini belirlerken bu hizmetleri dikkate alır.',
+  'lumen.account.themeColor.accent': 'Vurgu rengi',
+  'lumen.account.themeColor.border': 'Kenarlık',
+  'lumen.account.themeColor.menuDialogBackground':
+    'Menü ve iletişim kutusu arka planı',
+  'lumen.account.themeColor.pageBackground': 'Sayfa arka planı',
+  'lumen.account.themeColor.primaryText': 'Birincil metin',
+  'lumen.account.themeColor.raisedSurface': 'Yükseltilmiş yüzey',
+  'lumen.account.themeColor.scrolledSearchHeader':
+    'Kaydırma sonrası arama başlığı',
+  'lumen.account.themeColor.sidebarBackgroundEnd':
+    'Kenar çubuğu arka planının bitiş rengi',
+  'lumen.account.themeColor.sidebarBackgroundStart':
+    'Kenar çubuğu arka planının başlangıç rengi',
+  'lumen.account.themeColor.sidebarBorder': 'Kenar çubuğu kenarlığı',
+  'lumen.account.themeColor.sidebarHoverBackground':
+    'Kenar çubuğunda imleç üzerine geldiğindeki arka plan',
+  'lumen.account.themeColor.surface': 'Yüzey',
+  'lumen.account.themeColorHelp':
+    '#2950e0 gibi onaltılık bir renk kodu girin veya varsayılan rengi kullanmak için alanı boş bırakın.',
+  'lumen.account.themeColorsSaveFailure': 'Tema renkleri kaydedilemedi.',
+  'lumen.account.themeColorsSaved': 'Tema renkleri kaydedildi.',
+  'lumen.account.themeEditAll': 'Tüm özel değerleri düzenle',
+  'lumen.account.themeEditColors': 'Tema renklerini düzenle',
+  'lumen.account.themeJsonHelp':
+    'Hesaba özel değerleri içeren nesneyi düzenleyin. Bir ayarı varsayılana döndürmek için ilgili anahtarı silin.',
+  'lumen.account.themeOverrideConfirmFailure':
+    'Sunucu kaydetme işlemini kabul etti ancak Lumen güncellenen renkleri doğrulayamadı.',
+  'lumen.account.themeOverrideInvalidJson':
+    'Özel değerleri metin veya sayı olan bir JSON nesnesi girin.',
+  'lumen.account.themeOverrideJson': 'Özel tema değerleri (JSON)',
+  'lumen.account.tvRequestSettings': 'Dizi talebi ayarları',
+  'lumen.actions.exploreAssociations': 'Bağlantıları keşfet',
+  'lumen.actions.searchProwlarr': "Prowlarr'da ara",
+  'lumen.admin.administrationCategories': 'Yönetim kategorileri',
+  'lumen.admin.allSettingsTools': 'Tüm ayarlar ve araçlar',
+  'lumen.admin.back': 'Yönetim',
+  'lumen.admin.dest.4k': '4K talepleri',
+  'lumen.admin.dest.about': 'SeerrNG hakkında',
+  'lumen.admin.dest.apiKey': 'Uygulama API anahtarı',
+  'lumen.admin.dest.audiobookshelf': 'Audiobookshelf ayarları',
+  'lumen.admin.dest.backIssue': 'BackIssue hizmetleri',
+  'lumen.admin.dest.books': 'Kitap ve sesli kitap hizmetleri',
+  'lumen.admin.dest.caches': 'Sistem önbellekleri',
+  'lumen.admin.dest.categories': 'Medya kategorileri',
+  'lumen.admin.dest.connectionHosts': 'Bağlantı sunucuları',
+  'lumen.admin.dest.discovery': 'Keşif entegrasyonları',
+  'lumen.admin.dest.downloadClients': 'İndirme istemcisi ayarları',
+  'lumen.admin.dest.downloadRefresh': 'İndirme istemcisi yenileme aralığı',
+  'lumen.admin.dest.general': 'Genel ayarlar',
+  'lumen.admin.dest.jellystat': 'Jellystat ayarları',
+  'lumen.admin.dest.jobs': 'Zamanlanmış görevler',
+  'lumen.admin.dest.kapowarr': 'Kapowarr servisleri',
+  'lumen.admin.dest.kavita': 'Kavita ayarları',
+  'lumen.admin.dest.lazyLibrarian': 'LazyLibrarian servisleri',
+  'lumen.admin.dest.libraryMigration': 'Kitaplık taşıma',
+  'lumen.admin.dest.lidarr': 'Lidarr servisleri',
+  'lumen.admin.dest.logs': 'Sistem günlükleri',
+  'lumen.admin.dest.lumenSettings': 'Üye deneyimi',
+  'lumen.admin.dest.mediaLibraries': 'Medya sunucusu kitaplıkları',
+  'lumen.admin.dest.metadata': 'Meta veri sağlayıcıları',
+  'lumen.admin.dest.mylar': 'Mylar servisleri',
+  'lumen.admin.dest.navidrome': 'Navidrome ayarları',
+  'lumen.admin.dest.network': 'Ağ ayarları',
+  'lumen.admin.dest.notifications': 'Uygulama örneği bildirimleri',
+  'lumen.admin.dest.overrideRules': 'Talep ayarlarını geçersiz kılma kuralları',
+  'lumen.admin.dest.prowlarr': 'Prowlarr ayarları',
+  'lumen.admin.dest.quotas': 'Varsayılan talep kotaları',
+  'lumen.admin.dest.requestDefaults': 'Varsayılan talep ayarları',
+  'lumen.admin.dest.defaultPermissions': 'Varsayılan kullanıcı izinleri',
+  'lumen.admin.dest.defaultCategories': 'Varsayılan kullanıcı kategorileri',
+  'lumen.admin.dest.radarr': 'Radarr servisleri',
+  'lumen.admin.dest.readerDelivery': 'Okuyucuya gönderim',
+  'lumen.admin.dest.readmeabook': 'ReadMeABook ayarları',
+  'lumen.admin.dest.setupGuide': 'Kurulum kılavuzu',
+  'lumen.admin.dest.shareRecognition': 'Paylaşım ve görsel tanıma',
+  'lumen.admin.dest.softwareAcquisition': 'Yazılım edinme',
+  'lumen.admin.dest.sonarr': 'Sonarr servisleri',
+  'lumen.admin.dest.soulseek': 'Soulseek ayarları',
+  'lumen.admin.dest.sportarr': 'Sportarr servisleri',
+  'lumen.admin.dest.spotifyImport': 'Spotify çalma listelerini içe aktarma',
+  'lumen.admin.dest.steamImport': 'Steam kitaplığını içe aktarma',
+  'lumen.admin.dest.swipe': 'Kaydırma ayarları',
+  'lumen.admin.dest.tunerr': 'Tunerr ayarları',
+  'lumen.admin.dest.users': 'Kullanıcılar',
+  'lumen.admin.dest.whisparr': 'Whisparr servisleri',
+  'lumen.admin.group.booksAudiobooks': 'Sesli kitaplar ve kitaplar',
+  'lumen.admin.group.music': 'Müzik',
+  'lumen.admin.group.systemServices': 'Sistem servisleri',
+  'lumen.admin.group.tvMovies': 'Diziler ve filmler',
+  'lumen.admin.noSettingsMatch': 'Aramanızla eşleşen ayar bulunamadı.',
+  'lumen.admin.open': 'Aç',
+  'lumen.admin.searchResults': 'Arama sonuçları',
+  'lumen.admin.searchSettings': 'Ayarlarda ara',
+  'lumen.admin.settingsTools': 'Ayarlar ve araçlar',
+  'lumen.admin.title': 'Yönetim',
+  'lumen.adminAbout.backToAccount': 'Yönetim',
+  'lumen.adminAbout.developmentBuild':
+    'Bu sunucu bir geliştirme derlemesi çalıştırıyor.',
+  'lumen.adminAbout.discord': 'Discord',
+  'lumen.adminAbout.loadingServerInformation': 'Sunucu bilgileri yükleniyor…',
+  'lumen.adminAbout.releaseHistory.failure': 'Sürüm geçmişi yüklenemedi.',
+  'lumen.adminAbout.releaseHistory.hide': 'Sürümleri gizle',
+  'lumen.adminAbout.releaseHistory.loading': 'Sürümler yükleniyor…',
+  'lumen.adminAbout.releaseHistory.loadingNotes': 'Sürüm notları yükleniyor…',
+  'lumen.adminAbout.releaseHistory.retry': 'Tekrar dene',
+  'lumen.adminAbout.releaseHistory.show': 'Sürümleri göster',
+  'lumen.adminAbout.releaseHistory.title': 'Sürüm geçmişi',
+  'lumen.adminAbout.releaseNotes': 'Sürüm notları',
+  'lumen.adminAbout.serverInformation': 'sunucu bilgileri',
+  'lumen.adminAbout.serverInformationTitle': 'Sunucu bilgileri',
+  'lumen.adminAbout.supportAndReleases': 'Destek ve sürümler',
+  'lumen.adminAbout.unavailable': 'Kullanılamıyor',
+  'lumen.adminAbout.updateAvailable': 'Güncelleme var',
+  'lumen.adminAbout.versionCheckDisabled': 'Sürüm kontrolü devre dışı',
+  'lumen.adminCaches.apiCaches': 'API önbellekleri',
+  'lumen.adminCaches.apiDescription':
+    'SeerrNG, performansı artırmak ve tekrarlanan çağrıları azaltmak için harici API uç noktalarından gelen yanıtları önbelleğe alır.',
+  'lumen.adminCaches.avatars': 'Profil resimleri',
+  'lumen.adminCaches.cacheFlushed': '{name} temizlendi.',
+  'lumen.adminCaches.confirmFlush': 'Önbellek temizlensin mi?',
+  'lumen.adminCaches.diskLocation': 'Disk önbelleğinin konumu',
+  'lumen.adminCaches.dnsFlushed': '{name} temizlendi.',
+  'lumen.adminCaches.dnsDescription':
+    'SeerrNG, hizmetlere bağlanırken tekrarlanan istekleri azaltmak için DNS sorgularının sonuçlarını önbelleğe alır.',
+  'lumen.adminCaches.dnsStatsDescription':
+    'Bu istatistikler tüm DNS önbellek kayıtlarından derlenir.',
+  'lumen.adminCaches.dnsUnavailable': 'DNS önbellek verilerine erişilemiyor.',
+  'lumen.adminCaches.flush': 'Temizle',
+  'lumen.adminCaches.flushDnsEntry': 'DNS kaydını temizle',
+  'lumen.adminCaches.flushFailure': 'Bu önbellek temizlenemedi.',
+  'lumen.adminCaches.imageCaches': 'Görsel önbellekleri',
+  'lumen.adminCaches.imageDescription':
+    'Önbelleğe alınan görseller SeerrNG uygulamasının depolama alanında saklanır.',
+  'lumen.adminCaches.loading': 'Sistem önbellekleri yükleniyor…',
+  'lumen.adminCaches.metric.size': 'Boyut',
+  'lumen.adminCaches.metric.cacheMaxEntries': 'Azami kayıt sayısı',
+  'lumen.adminCaches.noApiCaches': 'API önbelleği yok.',
+  'lumen.adminCaches.noDnsEntries': 'DNS önbelleğinde kayıt yok.',
+  'lumen.adminCaches.refresh': 'Yenile',
+  'lumen.adminCaches.scheduledJobs': 'Zamanlanmış görevler',
+  'lumen.adminCaches.systemCaches': 'sistem önbellekleri',
+  'lumen.adminCaches.title': 'Sistem önbellekleri',
+  'lumen.adminCaches.tmdbImages': 'TMDB görselleri',
+  'lumen.adminCategories.adultEnabledNote':
+    'Yetişkin içeriklerini keşfetmek için Whisparr v3 hizmetinin yapılandırılmış olması ve hesabın gerekli izne sahip olması gerekir. Kısıtlı hesaplar bu özelliğe erişemez.',
+  'lumen.adminCategories.ageGateConfirmFailure':
+    'Sunucu, yaş kontrolü ayarlarının kaydedildiğini doğrulamadı.',
+  'lumen.adminCategories.ageGateSaveFailure':
+    'Yaş kontrolü ayarları kaydedilemedi.',
+  'lumen.adminCategories.ageGateSaved': 'Yaş kontrolü ayarları kaydedildi.',
+  'lumen.adminCategories.backToAccount': 'Yönetim',
+  'lumen.adminCategories.categoriesWhat': 'medya kategorileri',
+  'lumen.adminCategories.confirmFailure':
+    'Sunucu, kategorilerin kaydedildiğini doğrulamadı.',
+  'lumen.adminCategories.defaultCategoriesSaved':
+    'Varsayılan kategoriler kaydedildi.',
+  'lumen.adminCategories.defaultUserCategories':
+    'Varsayılan kullanıcı kategorileri',
+  'lumen.adminCategories.defaultsDescription':
+    'Bu seçimler, varsayılan ayarları kullanan hesaplar için geçerlidir. Uygulama genelindeki kategori kısıtlamaları geçerliliğini korur.',
+  'lumen.adminCategories.loading': 'Medya kategorileri yükleniyor…',
+  'lumen.adminCategories.saveAgeGate': 'Yaş kontrolünü kaydet',
+  'lumen.adminCategories.saveCategories': 'Kategorileri kaydet',
+  'lumen.adminCategories.saveDefaultCategories':
+    'Varsayılan kategorileri kaydet',
+  'lumen.adminCategories.unavailable': 'Kategori ayarlarına erişilemiyor.',
+  'lumen.adminConnectionHosts.add': 'Sunucu ekle',
+  'lumen.adminConnectionHosts.backToAccount': 'Yönetim',
+  'lumen.adminConnectionHosts.description':
+    'Hizmet ayarlarında tekrar kullanmak üzere ana makine adlarını veya IP adreslerini kaydedin. Kayıtlı bir adresi kullanmak yalnızca ana makine adını veya IP adresini değiştirir; protokol ya da bağlantı noktası eklemez. Ana makineye bağlantı kurulmaz ve bağlantı testi yapılmaz.',
+  'lumen.adminConnectionHosts.discard': 'Değişiklikleri at',
+  'lumen.adminConnectionHosts.duplicateName':
+    'Kayıtlı sunucuların adları benzersiz olmalıdır.',
+  'lumen.adminConnectionHosts.empty': 'Kayıtlı bağlantı sunucusu yok.',
+  'lumen.adminConnectionHosts.hostname': 'Ana makine adı',
+  'lumen.adminConnectionHosts.invalidAddress':
+    'Geçerli bir kayıtlı ana makine adı veya IP adresi girin.',
+  'lumen.adminConnectionHosts.invalidHost':
+    'En fazla 64 karakterlik bir sunucu adı ve protokol ya da bağlantı noktası içermeyen bir ana makine adı veya IP adresi girin.',
+  'lumen.adminConnectionHosts.invalidPayload': 'Kayıtlı sunucular geçersiz.',
+  'lumen.adminConnectionHosts.loadFailureTitle':
+    'Bağlantı sunucuları yüklenemedi',
+  'lumen.adminConnectionHosts.loading': 'Bağlantı sunucuları yükleniyor…',
+  'lumen.adminConnectionHosts.maximumHosts':
+    'En fazla 16 bağlantı sunucusu kaydedebilirsiniz.',
+  'lumen.adminConnectionHosts.name': 'Ad',
+  'lumen.adminConnectionHosts.portIncluded':
+    'Kayıtlı ana makine adları bağlantı noktası içermemelidir.',
+  'lumen.adminConnectionHosts.remove': 'Sunucuyu kaldır',
+  'lumen.adminConnectionHosts.removeHost': '{index} numaralı sunucuyu kaldır',
+  'lumen.adminConnectionHosts.requiredFields':
+    'Kaydedilen her sunucu için bir ad ve ana makine adı gerekir.',
+  'lumen.adminConnectionHosts.retry': 'Tekrar dene',
+  'lumen.adminConnectionHosts.save': 'Değişiklikleri kaydet',
+  'lumen.adminConnectionHosts.saveFailure':
+    'Bağlantı sunucuları kaydedilemedi.',
+  'lumen.adminConnectionHosts.confirmFailure':
+    'Bağlantı sunucularının kaydedildiği doğrulanamadı.',
+  'lumen.adminConnectionHosts.saved': 'Bağlantı sunucuları kaydedildi.',
+  'lumen.adminConnectionHosts.sectionTitle': 'Kayıtlı sunucular',
+  'lumen.adminConnectionHosts.title': 'Bağlantı sunucuları',
+  'lumen.adminConnectionHosts.what': 'bağlantı sunucuları',
+  'lumen.adminDiscovery.back': 'Yönetim',
+  'lumen.adminDiscovery.clear': '{provider} kimlik bilgilerini temizle',
+  'lumen.adminDiscovery.configured': 'Yapılandırıldı',
+  'lumen.adminDiscovery.credentials': 'keşif kimlik bilgileri',
+  'lumen.adminDiscovery.field.apiKey': 'API anahtarı',
+  'lumen.adminDiscovery.field.clientId': 'İstemci kimliği',
+  'lumen.adminDiscovery.field.clientSecret': 'İstemci gizli anahtarı',
+  'lumen.adminDiscovery.forbidden':
+    'Entegrasyon kimlik bilgilerini değiştirme yetkiniz yok.',
+  'lumen.adminDiscovery.help':
+    'Yeni kimlik bilgilerini girin veya bir sağlayıcının kayıtlı kimlik bilgilerini kaldırmak için Temizle’yi seçin. Değişiklikleri uygulamak için Kaydet’i seçin.',
+  'lumen.adminDiscovery.loading': 'Keşif kimlik bilgileri yükleniyor…',
+  'lumen.adminDiscovery.provider.anilist': 'AniList',
+  'lumen.adminDiscovery.provider.mdblist': 'MDBList',
+  'lumen.adminDiscovery.provider.simkl': 'Simkl',
+  'lumen.adminDiscovery.provider.trakt': 'Trakt',
+  'lumen.adminDiscovery.save': 'Keşif kimlik bilgilerini kaydet',
+  'lumen.adminDiscovery.confirmFailure':
+    'Keşif kimlik bilgilerinin kaydedildiği doğrulanamadı. Tekrar deneyin.',
+  'lumen.adminDiscovery.saveFailure':
+    'Keşif kimlik bilgileri kaydedilemedi. Tekrar deneyin.',
+  'lumen.adminDiscovery.saved': 'Keşif kimlik bilgileri kaydedildi.',
+  'lumen.adminDiscovery.saving': 'Kaydediliyor…',
+  'lumen.adminDiscovery.title': 'Keşif entegrasyonları',
+  'lumen.adminDiscovery.unconfigured': 'Yapılandırılmadı',
+  'lumen.adminDownloadClients.addDownload': 'İndirme istemcisi ekle',
+  'lumen.adminDownloadClients.addTorrent': 'Torrent istemcisi ekle',
+  'lumen.adminDownloadClients.addUsenet': 'Usenet istemcisi ekle',
+  'lumen.adminDownloadClients.apiKey': 'API anahtarı',
+  'lumen.adminDownloadClients.apiToken': 'API belirteci',
+  'lumen.adminDownloadClients.clientType': 'İstemci türü',
+  'lumen.adminDownloadClients.discardChanges': 'Değişiklikleri yok say',
+  'lumen.adminDownloadClients.hostname': 'Ana makine adı',
+  'lumen.adminDownloadClients.lastCheckFailed': 'Son kontrol başarısız oldu.',
+  'lumen.adminDownloadClients.lastCheckPassed': 'Son kontrol başarılı oldu.',
+  'lumen.adminDownloadClients.loadFailureTitle':
+    'İndirme istemcisi ayarları yüklenemedi',
+  'lumen.adminDownloadClients.loading':
+    'İndirme istemcisi ayarları yükleniyor…',
+  'lumen.adminDownloadClients.name': 'Ad',
+  'lumen.adminDownloadClients.newClient': 'Yeni indirme istemcisi',
+  'lumen.adminDownloadClients.noClients':
+    'Yapılandırılmış indirme istemcisi yok.',
+  'lumen.adminDownloadClients.pageTitle': 'İndirme istemcisi ayarları',
+  'lumen.adminDownloadClients.password': 'Parola',
+  'lumen.adminDownloadClients.port': 'Bağlantı noktası',
+  'lumen.adminDownloadClients.profile.both': 'Usenet ve torrent',
+  'lumen.adminDownloadClients.profile.torrent': 'Torrent',
+  'lumen.adminDownloadClients.profile.usenet': 'Usenet',
+  'lumen.adminDownloadClients.readLiveProgress': 'İlerlemeyi anlık izle',
+  'lumen.adminDownloadClients.refreshInterval': 'Yenileme aralığı (saniye)',
+  'lumen.adminDownloadClients.removeClient': 'İstemciyi kaldır',
+  'lumen.adminDownloadClients.removeSavedCredential':
+    'Kayıtlı kimlik bilgisini kaldır',
+  'lumen.adminDownloadClients.saveChanges': 'Değişiklikleri kaydet',
+  'lumen.adminDownloadClients.saveFailure':
+    'İndirme istemcisi ayarları güncellenemedi.',
+  'lumen.adminDownloadClients.confirmFailure':
+    'Kaydedilen indirme istemcisi ayarları doğrulanamadı.',
+  'lumen.adminDownloadClients.savedCredential': 'Kayıtlı kimlik bilgisi',
+  'lumen.adminDownloadClients.sectionTitle': 'Anlık indirme ilerlemesi',
+  'lumen.adminDownloadClients.settingsSaved':
+    'İndirme istemcisi ayarları kaydedildi.',
+  'lumen.adminDownloadClients.setupProfile': 'İndirme kurulum profili',
+  'lumen.adminDownloadClients.testClient': 'İstemciyi test et',
+  'lumen.adminDownloadClients.testConnected': 'Bağlantı kuruldu: {client}.',
+  'lumen.adminDownloadClients.testConnectedVersion':
+    'Bağlantı kuruldu: {client} ({version}).',
+  'lumen.adminDownloadClients.urlBase': 'Temel URL',
+  'lumen.adminDownloadClients.useHttps': 'HTTPS kullan',
+  'lumen.adminDownloadClients.username': 'Kullanıcı adı',
+  'lumen.adminGeneral.apiKey.confirmBody':
+    'Mevcut anahtar hemen geçersiz olur. Bu anahtarı kullanan tüm entegrasyonları güncelleyin.',
+  'lumen.adminGeneral.apiKey.confirmFailure':
+    'Yeni API anahtarı doğrulanamadı.',
+  'lumen.adminGeneral.apiKey.confirmTitle':
+    'Uygulamanın API anahtarı yenilensin mi?',
+  'lumen.adminGeneral.apiKey.copied': 'Uygulamanın API anahtarı kopyalandı.',
+  'lumen.adminGeneral.apiKey.copy': 'Anahtarı kopyala',
+  'lumen.adminGeneral.apiKey.copyFallback':
+    'Elle kopyalamak için anahtarı görünür yapın.',
+  'lumen.adminGeneral.apiKey.hide': 'Anahtarı gizle',
+  'lumen.adminGeneral.apiKey.keepCurrent': 'Mevcut anahtarı koru',
+  'lumen.adminGeneral.apiKey.label': 'API anahtarı',
+  'lumen.adminGeneral.apiKey.regenerate': 'Anahtarı yenile',
+  'lumen.adminGeneral.apiKey.regenerateFailure':
+    'API anahtarı yeniden oluşturulamadı.',
+  'lumen.adminGeneral.apiKey.regenerated':
+    'Uygulamanın API anahtarı yeniden oluşturuldu.',
+  'lumen.adminGeneral.apiKey.reveal': 'Anahtarı göster',
+  'lumen.adminGeneral.apiKey.title': 'Uygulama API anahtarı',
+  'lumen.adminGeneral.application': 'Uygulama',
+  'lumen.adminGeneral.applicationSettings': 'uygulama ayarları',
+  'lumen.adminGeneral.applicationUrlHelp':
+    'SeerrNG’nin gönderdiği bağlantılarda kullanılan herkese açık adres.',
+  'lumen.adminGeneral.availabilityDistinguish':
+    'Paylaşılan erişilebilirliği işaretle',
+  'lumen.adminGeneral.availabilityHide': 'Paylaşılan erişilebilirliği gizle',
+  'lumen.adminGeneral.availabilityShow': 'Erişilebilirliği herkese göster',
+  'lumen.adminGeneral.backToAccount': 'Yönetim',
+  'lumen.adminGeneral.bundledLumen': 'Yerleşik Lumen',
+  'lumen.adminGeneral.companionUrl': 'Lumen yardımcı uygulamasının URL’si',
+  'lumen.adminGeneral.confirmFailure':
+    'Kaydedilen uygulama ayarları doğrulanamadı.',
+  'lumen.adminGeneral.defaultInterface': 'Varsayılan arayüz',
+  'lumen.adminGeneral.downloadMappings.confirmFailure':
+    'Kaydedilen yol eşlemeleri doğrulanamadı.',
+  'lumen.adminGeneral.downloadMappings.field': 'Kitaplık yolu eşlemeleri',
+  'lumen.adminGeneral.downloadMappings.help':
+    'Bir JSON dizisi girin. Her eşlemede serviceType, remoteRoot ve localRoot alanları ile isteğe bağlı serviceId alanı bulunur. Kapsamı dar kitaplık kök dizinleri kullanın. SeerrNG yalnızca çözümlenmiş yolu eşlenen kök dizinlerden birinin içinde kalan dosyaları sunar.',
+  'lumen.adminGeneral.downloadMappings.jsonError':
+    'En fazla 100 yol eşlemesi içeren bir JSON dizisi girin.',
+  'lumen.adminGeneral.downloadMappings.saveButton':
+    'Kitaplık yolu eşlemelerini kaydet',
+  'lumen.adminGeneral.downloadMappings.saveFailure':
+    'Kitaplık yolu eşlemeleri kaydedilemedi.',
+  'lumen.adminGeneral.downloadMappings.saved':
+    'Kitaplık yolu eşlemeleri kaydedildi.',
+  'lumen.adminGeneral.downloadMappings.title': 'Kopyaları indir',
+  'lumen.adminGeneral.field.applicationTitle': 'Uygulama başlığı',
+  'lumen.adminGeneral.field.applicationUrl': 'Uygulama URL’si',
+  'lumen.adminGeneral.field.youtubeUrl': 'YouTube fragman URL’si',
+  'lumen.adminGeneral.fullSeerr': 'Tam SeerrNG',
+  'lumen.adminGeneral.help.cacheImages':
+    'Desteklenen görselleri SeerrNG sunucusu üzerinden sun ve önbelleğe al.',
+  'lumen.adminGeneral.help.enforceDefaultFrontend':
+    'Tarayıcı farklı bir seçimi hatırlasa bile bu kurulumun varsayılan arayüzünü kullan.',
+  'lumen.adminGeneral.help.jellyfinQuickConnectOnly':
+    'Jellyfin’de oturum açmak için Quick Connect’i kullan; parola ve eklentiyle oturum açmayı devre dışı bırak.',
+  'lumen.adminGeneral.help.localLogin':
+    'Kullanıcıların SeerrNG e-posta adresleri ve parolalarıyla oturum açmasına izin ver.',
+  'lumen.adminGeneral.help.lockLumenForNonAdmins':
+    'Oturum açmamış ziyaretçileri ve yönetici olmayan kullanıcıları klasik SeerrNG sayfalarından yerleşik Lumen’e yönlendir ve oturum açma sayfasındaki SeerrNG bağlantılarını gizle.',
+  'lumen.adminGeneral.help.mediaServerLogin':
+    'Kullanıcıların bağlı medya sunucusu hesaplarıyla oturum açmasına izin ver.',
+  'lumen.adminGeneral.help.newPlexLogin':
+    'Uygun medya sunucusu kullanıcılarının, hesapları önceden içe aktarılmadan oturum açmasına izin ver.',
+  'lumen.adminGeneral.help.versionCheck':
+    'Yeni sürümler için GitHub’ı otomatik olarak kontrol et.',
+  'lumen.adminGeneral.keepSignIn':
+    'En az bir oturum açma yöntemini etkin bırakın.',
+  'lumen.adminGeneral.loadFailure': 'Uygulama ayarları yüklenemedi.',
+  'lumen.adminGeneral.loading': 'Uygulama ayarları yükleniyor…',
+  'lumen.adminGeneral.mediaCategories': 'Medya kategorileri',
+  'lumen.adminGeneral.mediaServerPasswordNeeded':
+    'Medya sunucusu hesabıyla oturum açan kullanıcıların oturum açabilmesi için bir SeerrNG parolası gerekir.',
+  'lumen.adminGeneral.otherAvailability': 'Diğer kullanıcıların erişim durumu',
+  'lumen.adminGeneral.otherAvailabilityHelp':
+    'Kullanıcının bu kopya için onaylanmış veya tamamlanmış bir talebi yoksa erişim durumunun nasıl gösterileceğini seçin.',
+  'lumen.adminGeneral.permissions.adminWarning':
+    'Bu varsayılan ayar tam yönetici erişimi verir.',
+  'lumen.adminGeneral.permissions.confirmBody':
+    'Sunucunun varsayılan ayarlarını kullanan yeni hesaplara bu izinler verilecek.',
+  'lumen.adminGeneral.permissions.confirmFailure':
+    'Kaydedilen varsayılan izinler doğrulanamadı.',
+  'lumen.adminGeneral.permissions.confirmTitle':
+    'Varsayılan izinler kaydedilsin mi?',
+  'lumen.adminGeneral.permissions.edit': 'Varsayılan izinleri düzenle',
+  'lumen.adminGeneral.permissions.goBack': 'Geri dön',
+  'lumen.adminGeneral.permissions.group': 'Varsayılan izinler',
+  'lumen.adminGeneral.permissions.help':
+    'SeerrNG, sunucunun varsayılan ayarlarını kullanan yeni hesaplara bu izinleri verir.',
+  'lumen.adminGeneral.permissions.save': 'Varsayılan izinleri kaydet',
+  'lumen.adminGeneral.permissions.saveFailure':
+    'Varsayılan izinler kaydedilemedi.',
+  'lumen.adminGeneral.permissions.saved': 'Varsayılan izinler kaydedildi.',
+  'lumen.adminGeneral.permissions.title': 'Varsayılan kullanıcı izinleri',
+  'lumen.adminGeneral.quotas.categoriesLink':
+    'Varsayılan kullanıcı kategorileri',
+  'lumen.adminGeneral.quotas.category.adult': 'Yetişkin içerikleri',
+  'lumen.adminGeneral.quotas.category.book': 'Kitaplar',
+  'lumen.adminGeneral.quotas.category.comic': 'Çizgi romanlar',
+  'lumen.adminGeneral.quotas.category.magazine': 'Dergiler',
+  'lumen.adminGeneral.quotas.category.movie': 'Filmler',
+  'lumen.adminGeneral.quotas.category.music': 'Müzik',
+  'lumen.adminGeneral.quotas.category.software': 'Yazılımlar',
+  'lumen.adminGeneral.quotas.category.tv': 'Diziler',
+  'lumen.adminGeneral.quotas.categoryLabel': 'Kotanın uygulanacağı medya türü',
+  'lumen.adminGeneral.quotas.confirmFailure':
+    'Kaydedilen varsayılan kota doğrulanamadı.',
+  'lumen.adminGeneral.quotas.help':
+    'Varsayılan kotalar, özel kota tanımlanmamış hesaplar için geçerlidir. Talep sınırı 0 ise sınırsız talep gönderilebilir. Talep sınırı 0’dan büyük, kota süresi 0 gün ise geçmişteki tüm talepler hesaba katılır.',
+  'lumen.adminGeneral.quotas.permissionsLink': 'Varsayılan kullanıcı izinleri',
+  'lumen.adminGeneral.quotas.quotaDays': 'Kota süresi (gün)',
+  'lumen.adminGeneral.quotas.quotaLimit': 'Talep sınırı',
+  'lumen.adminGeneral.quotas.save': 'Varsayılan kotayı kaydet',
+  'lumen.adminGeneral.quotas.saveFailure': 'Varsayılan kota kaydedilemedi.',
+  'lumen.adminGeneral.quotas.saved': 'Varsayılan talep kotası kaydedildi.',
+  'lumen.adminGeneral.quotas.title': 'Varsayılan talep kotaları',
+  'lumen.adminGeneral.requestDefaults.title': 'Varsayılan talep ayarları',
+  'lumen.adminGeneral.requestSettings.confirmFailure':
+    'Kaydedilen talep ayarları doğrulanamadı.',
+  'lumen.adminGeneral.requestSettings.enableSpecialEpisodes':
+    'Özel bölüm taleplerine izin ver',
+  'lumen.adminGeneral.requestSettings.enableSpecialEpisodesHelp':
+    'Kullanıcılar talep edecekleri sezonları seçerken özel bölümleri de göster.',
+  'lumen.adminGeneral.requestSettings.loading':
+    'Sunucunun talep ayarları yükleniyor…',
+  'lumen.adminGeneral.requestSettings.partialRequestsEnabled':
+    'Sezon bazında dizi taleplerine izin ver',
+  'lumen.adminGeneral.requestSettings.partialRequestsEnabledHelp':
+    'Kullanıcıların bir dizinin sezonlarını ayrı ayrı talep etmesine izin ver.',
+  'lumen.adminGeneral.requestSettings.saveButton':
+    'Sunucunun talep ayarlarını kaydet',
+  'lumen.adminGeneral.requestSettings.saveFailure':
+    'Sunucunun talep ayarları kaydedilemedi. Tekrar deneyin.',
+  'lumen.adminGeneral.requestSettings.saved':
+    'Sunucunun talep ayarları kaydedildi.',
+  'lumen.adminGeneral.requestSettings.what': 'talep ayarları',
+  'lumen.adminGeneral.requestSettings.title': 'Sunucunun talep ayarları',
+  'lumen.adminGeneral.requestSettings.trackEpisodeAvailability':
+    'Bölümlerin kullanılabilirliğini ayrı ayrı izle',
+  'lumen.adminGeneral.requestSettings.trackEpisodeAvailabilityHelp':
+    'Sonarr, Plex, Jellyfin ve Emby taramalarında bölüm dosyalarını kayda alın. Sonarr’da bu takip için TheTVDB gerekir. Her dizi kitaplığındaki bölüm numaralandırmasını meta veri sağlayıcısıyla eşleştirin.',
+  'lumen.adminGeneral.saveButton': 'Uygulama ayarlarını kaydet',
+  'lumen.adminGeneral.saveFailure': 'Uygulama ayarları kaydedilemedi.',
+  'lumen.adminGeneral.saved': 'Uygulama ayarları kaydedildi.',
+  'lumen.adminGeneral.spotify.clientIdHelp':
+    'Spotify geliştirici panelinde bir uygulama oluşturun ve istemci kimliğini kopyalayın.',
+  'lumen.adminGeneral.spotify.clientSecretHelp':
+    'Spotify istemci gizli anahtarı SeerrNG’de saklanır ve kaydedildikten sonra tamamı gösterilmez.',
+  'lumen.adminGeneral.spotify.confirmFailure':
+    'Kayıtlı Spotify kimlik bilgileri doğrulanamadı.',
+  'lumen.adminGeneral.spotify.removeSecret':
+    'Kayıtlı Spotify gizli anahtarını sil',
+  'lumen.adminGeneral.spotify.saveButton': 'Spotify kimlik bilgilerini kaydet',
+  'lumen.adminGeneral.spotify.saveFailure':
+    'Spotify kimlik bilgileri kaydedilemedi.',
+  'lumen.adminGeneral.spotify.saved': 'Spotify kimlik bilgileri kaydedildi.',
+  'lumen.adminGeneral.spotify.secretSaved':
+    'Kayıtlı bir gizli anahtar var. Korumak için alanı boş bırakın.',
+  'lumen.adminGeneral.spotify.title': 'Spotify çalma listelerini içe aktarma',
+  'lumen.adminGeneral.standaloneLumen': 'Bağımsız Lumen',
+  'lumen.adminGeneral.switch.cacheImages': 'Görselleri önbelleğe al',
+  'lumen.adminGeneral.switch.enforceDefaultFrontend':
+    'Varsayılan arayüzü zorunlu kıl',
+  'lumen.adminGeneral.switch.jellyfinQuickConnectOnly':
+    'Jellyfin Quick Connect’i zorunlu kıl',
+  'lumen.adminGeneral.switch.localLogin': 'Yerel oturum açma',
+  'lumen.adminGeneral.switch.lockLumenForNonAdmins':
+    'Yönetici olmayan kullanıcıları Lumen’de tut',
+  'lumen.adminGeneral.switch.mediaServerLogin': 'Medya sunucusuyla oturum açma',
+  'lumen.adminGeneral.switch.newPlexLogin':
+    'Yeni medya sunucusu kullanıcılarına izin ver',
+  'lumen.adminGeneral.switch.versionCheck': 'Sürüm kontrolü',
+  'lumen.adminGeneral.title': 'Genel ayarlar',
+  'lumen.adminGeneral.youtubeUrlHelp':
+    'Kendi sunucunuzda barındırdığınız YouTube oynatıcı için isteğe bağlı URL öneki. SeerrNG videonun kimliğini URL’nin sonuna ekler.',
+  'lumen.adminJobs.backToAccount': 'Yönetim',
+  'lumen.adminJobs.cancelEditing': 'Düzenlemeyi iptal et',
+  'lumen.adminJobs.cancellationUnavailable': 'İptal edilemiyor',
+  'lumen.adminJobs.cronSchedule': 'Cron zamanlaması',
+  'lumen.adminJobs.disableSchedule': 'Zamanlamayı devre dışı bırak',
+  'lumen.adminJobs.editSchedule': 'Zamanlamayı düzenle',
+  'lumen.adminJobs.empty': 'Zamanlanmış görev yok.',
+  'lumen.adminJobs.enableSchedule': 'Zamanlamayı etkinleştir',
+  'lumen.adminJobs.frequency.atSeconds': 'Her dakikanın 0. ve 45. saniyesinde',
+  'lumen.adminJobs.frequency.custom': 'Özel zamanlama',
+  'lumen.adminJobs.frequency.daily': "Her gün saat 01:00'de",
+  'lumen.adminJobs.frequency.days.few': 'Ay içinde her {count} günde bir',
+  'lumen.adminJobs.frequency.days.many': 'Ay içinde her {count} günde bir',
+  'lumen.adminJobs.frequency.days.one': 'Ay içinde her {count} günde bir',
+  'lumen.adminJobs.frequency.days.other': 'Ay içinde her {count} günde bir',
+  'lumen.adminJobs.frequency.days.two': 'Ay içinde her {count} günde bir',
+  'lumen.adminJobs.frequency.hours.few': 'Her {count} saatte bir',
+  'lumen.adminJobs.frequency.hours.many': 'Her {count} saatte bir',
+  'lumen.adminJobs.frequency.hours.one': 'Her {count} saatte bir',
+  'lumen.adminJobs.frequency.hours.other': 'Her {count} saatte bir',
+  'lumen.adminJobs.frequency.hours.two': 'Her {count} saatte bir',
+  'lumen.adminJobs.frequency.label': 'Çalışma sıklığı',
+  'lumen.adminJobs.frequency.minutes.few': 'Her {count} dakikada bir',
+  'lumen.adminJobs.frequency.minutes.many': 'Her {count} dakikada bir',
+  'lumen.adminJobs.frequency.minutes.one': 'Her {count} dakikada bir',
+  'lumen.adminJobs.frequency.minutes.other': 'Her {count} dakikada bir',
+  'lumen.adminJobs.frequency.minutes.two': 'Her {count} dakikada bir',
+  'lumen.adminJobs.frequency.seconds.few': 'Her {count} saniyede bir',
+  'lumen.adminJobs.frequency.seconds.many': 'Her {count} saniyede bir',
+  'lumen.adminJobs.frequency.seconds.one': 'Her {count} saniyede bir',
+  'lumen.adminJobs.frequency.seconds.other': 'Her {count} saniyede bir',
+  'lumen.adminJobs.frequency.seconds.two': 'Her {count} saniyede bir',
+  'lumen.adminJobs.confirmFailure':
+    'Kaydedilen zamanlama doğrulanamadı. Tekrar deneyin.',
+  'lumen.adminJobs.goBack': 'Geri dön',
+  'lumen.adminJobs.idle': 'Beklemede',
+  'lumen.adminJobs.loading': 'Zamanlanmış görevler yükleniyor…',
+  'lumen.adminJobs.nextRun': 'Sonraki çalışma: {date}',
+  'lumen.adminJobs.refresh': 'Yenile',
+  'lumen.adminJobs.running': 'Çalışıyor',
+  'lumen.adminJobs.saveSchedule': 'Zamanlamayı kaydet',
+  'lumen.adminJobs.scheduledJobs': 'zamanlanmış görevler',
+  'lumen.adminJobs.scheduleSaved': 'Zamanlama kaydedildi.',
+  'lumen.adminJobs.systemCaches': 'Sistem önbellekleri',
+  'lumen.adminJobs.title': 'Zamanlanmış görevler',
+  'lumen.adminJobs.updateFailure': 'Görev güncellenemedi.',
+  'lumen.adminLogs.backToAccount': 'Yönetim',
+  'lumen.adminLogs.copyFailure': 'Günlük kaydı kopyalanamadı.',
+  'lumen.adminLogs.level.debug': 'Hata ayıklama ve üstü',
+  'lumen.adminLogs.level.error': 'Yalnızca hatalar',
+  'lumen.adminLogs.level.info': 'Bilgi ve üstü',
+  'lumen.adminLogs.level.warn': 'Uyarılar ve hatalar',
+  'lumen.adminLogs.liveRefresh': 'Anlık yenileme',
+  'lumen.adminLogs.loading': 'Sistem günlükleri yükleniyor…',
+  'lumen.adminLogs.logLocation':
+    'Bu kayıtları doğrudan stdout üzerinden veya günlük dosyasından da görüntüleyebilirsiniz:',
+  'lumen.adminLogs.nextPage': 'Sonraki sayfa',
+  'lumen.adminLogs.noResults': 'Bu filtrelere uyan kayıt yok.',
+  'lumen.adminLogs.showAll': 'Tüm kayıtları göster',
+  'lumen.adminLogs.page': 'Sayfa {page}',
+  'lumen.adminLogs.pageSize': 'Sayfa başına kayıt',
+  'lumen.adminLogs.previousPage': 'Önceki sayfa',
+  'lumen.adminLogs.refresh': 'Yenile',
+  'lumen.adminLogs.search': 'Ara',
+  'lumen.adminLogs.systemLogs': 'sistem günlükleri',
+  'lumen.adminLogs.title': 'Sistem günlükleri',
+  'lumen.adminMediaLibraries.administration': 'Yönetim',
+  'lumen.adminMediaLibraries.audiobooks': 'Sesli kitaplar',
+  'lumen.adminMediaLibraries.automatic': 'Otomatik',
+  'lumen.adminMediaLibraries.cancelScan': 'Taramayı iptal et',
+  'lumen.adminMediaLibraries.configureServer':
+    'Kitaplıkları yönetmek için bir medya sunucusu yapılandırın.',
+  'lumen.adminMediaLibraries.disableAll': 'Tümünü devre dışı bırak',
+  'lumen.adminMediaLibraries.enableAll': 'Tümünü etkinleştir',
+  'lumen.adminMediaLibraries.enableLibrary': '{name} kitaplığını etkinleştir',
+  'lumen.adminMediaLibraries.enabled': 'Etkin',
+  'lumen.adminMediaLibraries.episodeOrder': 'Bölüm sırası',
+  'lumen.adminMediaLibraries.episodeOrderFor': '{name} için bölüm sırası',
+  'lumen.adminMediaLibraries.fullScan': 'Tam kitaplık taraması',
+  'lumen.adminMediaLibraries.libraries': 'medya sunucusu kitaplıkları',
+  'lumen.adminMediaLibraries.libraryType': 'Kitaplık türü',
+  'lumen.adminMediaLibraries.libraryTypeFor': '{name} için kitaplık türü',
+  'lumen.adminMediaLibraries.loadLibrariesFailure':
+    'Medya sunucusu kitaplıkları yüklenemedi',
+  'lumen.adminMediaLibraries.loadSettingsFailure':
+    'Medya sunucusu ayarları yüklenemedi',
+  'lumen.adminMediaLibraries.loadingLibraries': 'Kitaplıklar yükleniyor…',
+  'lumen.adminMediaLibraries.loadingServer': 'Medya sunucusu yükleniyor…',
+  'lumen.adminMediaLibraries.noLibraries':
+    'Kitaplık bulunamadı. Sunucunuzu yapılandırdıktan sonra kitaplık listesini yenileyin.',
+  'lumen.adminMediaLibraries.noScan': 'Devam eden tarama yok.',
+  'lumen.adminMediaLibraries.pageTitle': 'Medya sunucusu kitaplıkları',
+  'lumen.adminMediaLibraries.providerLibraries': '{provider} kitaplıkları',
+  'lumen.adminMediaLibraries.refreshLibraries': 'Kitaplıkları yenile',
+  'lumen.adminMediaLibraries.scanCancelRequested':
+    'Taramanın iptal edilmesi istendi.',
+  'lumen.adminMediaLibraries.scanStartRequested':
+    'Taramanın başlatılması istendi.',
+  'lumen.adminMediaLibraries.scanStatus': 'tarama durumu',
+  'lumen.adminMediaLibraries.scanStatusFailure': 'Tarama durumu yüklenemedi',
+  'lumen.adminMediaLibraries.scanning':
+    'Taranıyor{library} · {progress} / {total}',
+  'lumen.adminMediaLibraries.settings': 'medya sunucusu ayarları',
+  'lumen.adminMediaLibraries.settingsUpdated': 'Kitaplık ayarları güncellendi.',
+  'lumen.adminMediaLibraries.confirmFailure':
+    'Kaydedilen medya kitaplığı ayarları doğrulanamadı. Mevcut durumu değiştirmeden yeniden deneyin.',
+  'lumen.adminMediaLibraries.startScan': 'Tam taramayı başlat',
+  'lumen.adminMediaLibraries.tautulliLoadFailure':
+    'Tautulli ayarları yüklenemedi',
+  'lumen.adminMediaLibraries.tautulliSettings': 'Tautulli ayarları',
+  'lumen.adminMediaLibraries.type.book': 'Kitaplar',
+  'lumen.adminMediaLibraries.type.movie': 'Filmler',
+  'lumen.adminMediaLibraries.type.music': 'Müzik',
+  'lumen.adminMediaLibraries.type.show': 'Diziler',
+  'lumen.adminMediaLibraries.typeUpdated': 'Kitaplık türü güncellendi.',
+  'lumen.adminNetwork.ackRequired':
+    'HTTP üzerinden oturum açmayı etkinleştirmeden önce HTTP oturumlarının ele geçirilebileceğini onaylayın.',
+  'lumen.adminNetwork.clearProxyPassword': 'Kayıtlı proxy parolasını sil',
+  'lumen.adminNetwork.confirmFailure': 'Kaydedilen ağ ayarları doğrulanamadı.',
+  'lumen.adminNetwork.currentIpRequired':
+    'Bu kısıtlamayı etkinleştirmeden veya değiştirmeden önce istemcinizin mevcut IP adresini izin verilen ağlara ekleyin.',
+  'lumen.adminNetwork.differentHttpsPort':
+    'HTTPS bağlantı noktası HTTP bağlantı noktasından farklı olmalıdır.',
+  'lumen.adminNetwork.loadFailure': 'Ağ ayarları yüklenemedi',
+  'lumen.adminNetwork.loadTransportFailure': 'Aktarım durumu yüklenemedi',
+  'lumen.adminNetwork.loading': 'Ağ ayarları yükleniyor…',
+  'lumen.adminNetwork.outboundProxy': 'Giden bağlantı proxy’si',
+  'lumen.adminNetwork.passwordHelp':
+    'Kayıtlı parolayı korumak için boş bırakın.',
+  'lumen.adminNetwork.proxyRequired':
+    'Proxy’yi etkinleştirmeden önce sunucu adını ve bağlantı noktasını girin.',
+  'lumen.adminNetwork.retry': 'Yeniden dene',
+  'lumen.adminNetwork.save': 'Ağ ayarlarını kaydet',
+  'lumen.adminNetwork.saved':
+    'Ağ ayarları kaydedildi. Sunucunun başlatılmasını etkileyen değişiklikleri uygulamak için SeerrNG’yi yeniden başlatın.',
+  'lumen.adminNetwork.tlsUnavailable':
+    'Çalışma zamanı ayarları yüklenene kadar aktarım denetimleri kullanılamaz.',
+  'lumen.adminNetwork.whatNetwork': 'ağ ayarları',
+  'lumen.adminNetwork.whatTransport': 'aktarım durumu',
+  'lumen.adminNotifications.allChannels': 'Tüm kanallar',
+  'lumen.adminNotifications.authentication': 'Kimlik doğrulama',
+  'lumen.adminNotifications.backToAccount': 'Yönetim',
+  'lumen.adminNotifications.channelCredentialsRequired':
+    'Bildirimleri etkinleştirmeden veya test etmeden önce kanalın kimlik bilgilerini ve hedefini ayarlayın.',
+  'lumen.adminNotifications.channels': 'Bildirim kanalları',
+  'lumen.adminNotifications.clearField': '{field} alanını temizle',
+  'lumen.adminNotifications.credentialSaved':
+    'Kimlik bilgisi kayıtlı. Yeni bir değer girin veya kayıtlı değeri silin.',
+  'lumen.adminNotifications.headerName': '{number}. başlığın adı',
+  'lumen.adminNotifications.headerValue': '{number}. başlığın değeri',
+  'lumen.adminNotifications.loadChannelFailure':
+    '{channel} ayarları yüklenemedi.',
+  'lumen.adminNotifications.loadPushoverSoundsFailure':
+    'Pushover sesleri yüklenemedi.',
+  'lumen.adminNotifications.none': 'Yok',
+  'lumen.adminNotifications.notificationEvents': 'Bildirim olayları',
+  'lumen.adminNotifications.notificationLocale': 'Bildirim dili',
+  'lumen.adminNotifications.retry': 'Tekrar dene',
+  'lumen.adminNotifications.saveChannel': '{channel} ayarlarını kaydet',
+  'lumen.adminNotifications.savedValue': 'Kayıtlı değer',
+  'lumen.adminNotifications.confirmFailure':
+    'Kayıtlı bildirim ayarları doğrulanamadı. Tekrar deneyin.',
+  'lumen.adminNotifications.sendTest': '{channel} test bildirimi gönder',
+  'lumen.adminNotifications.testDeliveryWebPush':
+    'Test bildirimi göndermek için hesabınızda Web Push’a abone olmuş bir tarayıcı gerekir.',
+  'lumen.adminNotifications.title': 'Sunucu bildirimleri',
+  'lumen.adminNotifications.unknownChannel': 'Bilinmeyen bildirim kanalı.',
+  'lumen.adminNotifications.validJson': 'Geçerli bir JSON içeriği girin.',
+  'lumen.adminProwlarr.assignedCount': '{category} · {count} atama',
+  'lumen.adminProwlarr.availableCategories':
+    'Kullanılabilir Prowlarr kategorileri',
+  'lumen.adminProwlarr.backToYou': 'Yönetim',
+  'lumen.adminProwlarr.categoryIdsLabel': '{category} kategori kimlikleri',
+  'lumen.adminProwlarr.connectionHeading': 'Bağlantı',
+  'lumen.adminProwlarr.connectionTested': 'Prowlarr bağlantısı test edildi.',
+  'lumen.adminProwlarr.coverageSummary':
+    '{total} dizinden {enabled} tanesinde arama yapılabilir.',
+  'lumen.adminProwlarr.disabled': 'Devre dışı',
+  'lumen.adminProwlarr.indexer': 'Dizin {id}',
+  'lumen.adminProwlarr.indexerCount': '{count} dizin',
+  'lumen.adminProwlarr.invalidSettings':
+    'Bağlantı noktasını, arama sınırlarını, kategori kimliklerini ve dizin atamalarını kontrol edin.',
+  'lumen.adminProwlarr.loadingIndexers': 'Dizinler yükleniyor…',
+  'lumen.adminProwlarr.loadingSettings': 'Prowlarr ayarları yükleniyor…',
+  'lumen.adminProwlarr.savedApiKeyPlaceholder': 'Kayıtlı anahtar',
+  'lumen.adminProwlarr.searchEnabled': 'Arama etkin',
+  'lumen.adminProwlarr.searchLimitLabel': '{indexer} arama sınırı',
+  'lumen.adminProwlarr.searchUnavailable': 'Arama yapılamıyor',
+  'lumen.adminProwlarr.version': 'Sürüm: {version}.',
+  'lumen.adminReaderDelivery.connected':
+    '{provider} bağlantısı kuruldu. Bulunan mevcut raf sayısı: {count}.',
+  'lumen.adminReaderDelivery.discardChanges': 'Değişiklikleri at',
+  'lumen.adminReaderDelivery.field.password': '{provider} parolası',
+  'lumen.adminReaderDelivery.bookorbitApiKey': 'BookOrbit API anahtarı',
+  'lumen.adminReaderDelivery.clearBookorbitApiKey':
+    'BookOrbit API anahtarını temizle',
+  'lumen.adminReaderDelivery.field.url': '{provider} URL’si',
+  'lumen.adminReaderDelivery.field.username': '{provider} kullanıcı adı',
+  'lumen.adminReaderDelivery.items': 'Öğeler',
+  'lumen.adminReaderDelivery.keepShelf': 'Rafı tut',
+  'lumen.adminReaderDelivery.koboCollection': 'Kobo koleksiyonu',
+  'lumen.adminReaderDelivery.koboShelf': 'Kobo rafı',
+  'lumen.adminReaderDelivery.koboStatus.disabled': 'Devre dışı',
+  'lumen.adminReaderDelivery.koboStatus.error': 'İlgilenilmesi gerekiyor',
+  'lumen.adminReaderDelivery.koboStatus.pending': 'Güncelleniyor',
+  'lumen.adminReaderDelivery.koboStatus.ready': 'Hazır',
+  'lumen.adminReaderDelivery.komgaReader': 'Komga çizgi roman okuyucusu',
+  'lumen.adminReaderDelivery.loadSettingsFailure':
+    'Okuyucu ayarları yüklenemedi',
+  'lumen.adminReaderDelivery.loadShelvesFailure':
+    'Yönetilen okuyucu rafları yüklenemedi',
+  'lumen.adminReaderDelivery.loadingSettings': 'Okuyucu ayarları yükleniyor…',
+  'lumen.adminReaderDelivery.loadingShelves': 'Raflar yükleniyor…',
+  'lumen.adminReaderDelivery.managedShelves': 'Yönetilen okuyucu rafları',
+  'lumen.adminReaderDelivery.noShelves': 'Yönetilen okuyucu rafı yok.',
+  'lumen.adminReaderDelivery.opdsCatalog': '{provider} OPDS kataloğu',
+  'lumen.adminReaderDelivery.pageTitle': 'Okuyucuya gönderim',
+  'lumen.adminReaderDelivery.preferences': 'Gönderim tercihleri',
+  'lumen.adminReaderDelivery.preferredApp': 'Tercih edilen okuyucu uygulaması',
+  'lumen.adminReaderDelivery.previewMatches': 'Eşleşmeleri önizle',
+  'lumen.adminReaderDelivery.private': 'Özel',
+  'lumen.adminReaderDelivery.removeSavedCredentials':
+    '{provider} için kayıtlı erişim bilgilerini kaldır',
+  'lumen.adminReaderDelivery.removeShelf': 'Rafı kaldır',
+  'lumen.adminReaderDelivery.removeShelfConfirmFailure':
+    'Yönetilen rafın kaldırıldığı doğrulanamadı. Bu pencereyi açık tutup tekrar deneyin.',
+  'lumen.adminReaderDelivery.removeShelfBody':
+    'Okuyucu rafı kaldırılır. Kitaplık dosyaları korunur.',
+  'lumen.adminReaderDelivery.removeShelfTitle': '{name} kaldırılsın mı?',
+  'lumen.adminReaderDelivery.removeShelfWithKobo':
+    'Okuyucu rafı ve ona bağlı Kobo koleksiyonu kaldırılır. Kitaplık dosyaları korunur.',
+  'lumen.adminReaderDelivery.saveFailure': 'Okuyucu ayarları kaydedilemedi.',
+  'lumen.adminReaderDelivery.saveSettings': 'Okuyucu ayarlarını kaydet',
+  'lumen.adminReaderDelivery.savedCredential': 'Kayıtlı erişim bilgisi',
+  'lumen.adminReaderDelivery.settingsSaved': 'Okuyucu ayarları kaydedildi.',
+  'lumen.adminReaderDelivery.shared': 'Paylaşılan',
+  'lumen.adminReaderDelivery.status.error': 'İlgilenilmesi gerekiyor',
+  'lumen.adminReaderDelivery.status.pending': 'Güncelleniyor',
+  'lumen.adminReaderDelivery.status.ready': 'Hazır',
+  'lumen.adminReaderDelivery.testGroupingAccess':
+    '{provider} gruplama erişimini test et',
+  'lumen.adminReaders.actionFailed': '{service} işlemi tamamlanamadı.',
+  'lumen.adminReaders.apiKey': 'API anahtarı',
+  'lumen.adminReaders.audiobookLibrary': 'Sesli kitap kitaplığı',
+  'lumen.adminReaders.basePath': 'Temel yol',
+  'lumen.adminReaders.chooseLibrary': 'Kitaplık seç',
+  'lumen.adminReaders.confirmDisconnect': '{service} bağlantısı kesilsin mi?',
+  'lumen.adminReaders.confirmDisconnectAudiobookshelf':
+    '{service} bağlantısı kesilsin mi? Bu işlem, bu kütüphanenin sağladığı erişilebilirlik bilgilerini ve oynatma bağlantılarını kaldırır.',
+  'lumen.adminReaders.confirmDisconnectButton': 'Bağlantıyı kesmeyi onayla',
+  'lumen.adminReaders.connection': '{service} bağlantısı',
+  'lumen.adminReaders.connectionVerified': '{service} bağlantısı doğrulandı.',
+  'lumen.adminReaders.disconnect': 'Bağlantıyı kes',
+  'lumen.adminReaders.disconnected': '{service} bağlantısı kesildi.',
+  'lumen.adminReaders.enableLibraryScan': 'Kütüphane taramasını etkinleştir',
+  'lumen.adminReaders.externalUrl': 'Harici URL',
+  'lumen.adminReaders.hostname': 'Ana makine adı',
+  'lumen.adminReaders.keepConnection': 'Bağlantıyı koru',
+  'lumen.adminReaders.loadFailed': '{service} bağlantısı yüklenemedi.',
+  'lumen.adminReaders.loadFailureTitle': '{service} ayarları yüklenemedi',
+  'lumen.adminReaders.loading': '{service} ayarları yükleniyor…',
+  'lumen.adminReaders.noCompatibleLibraries': 'Uyumlu kütüphane bulunamadı.',
+  'lumen.adminReaders.port': 'Bağlantı noktası',
+  'lumen.adminReaders.saveChanges': 'Değişiklikleri kaydet',
+  'lumen.adminReaders.savedKey': 'Kayıtlı anahtar',
+  'lumen.adminReaders.selectLibraryToScan':
+    'Taranacak sesli kitap kütüphanesini seçin.',
+  'lumen.adminReaders.serviceName': 'Hizmet adı',
+  'lumen.adminReaders.settingsSaved': '{service} ayarları kaydedildi.',
+  'lumen.adminReaders.testConnection': 'Bağlantıyı test et',
+  'lumen.adminReaders.testToLoadLibraries':
+    'Sesli kitap kütüphanelerini yüklemek için bağlantıyı test edin.',
+  'lumen.adminReaders.title': '{service} ayarları',
+  'lumen.adminReaders.useHttps': 'HTTPS kullan',
+  'lumen.adminRecognition.apiKey': 'API anahtarı',
+  'lumen.adminRecognition.baseUrl': 'Temel URL',
+  'lumen.adminRecognition.discardChanges': 'Değişiklikleri at',
+  'lumen.adminRecognition.enabled': 'Paylaşarak talep oluşturmayı etkinleştir',
+  'lumen.adminRecognition.externalConsent':
+    'Yüklenen görsellerin bu sağlayıcıya gönderilmesine izin ver',
+  'lumen.adminRecognition.loadFailureTitle': 'Tanıma ayarları yüklenemedi',
+  'lumen.adminRecognition.loading': 'Tanıma ayarları yükleniyor…',
+  'lumen.adminRecognition.localOcr':
+    'Yerel metin tanımayla görsellerdeki yazıları oku',
+  'lumen.adminRecognition.maxImage': 'En büyük görsel boyutu (MiB)',
+  'lumen.adminRecognition.modelId': 'Model kimliği',
+  'lumen.adminRecognition.ocrAvailable': 'Tesseract kullanılabilir.',
+  'lumen.adminRecognition.ocrUnavailable': 'Tesseract kullanılamıyor.',
+  'lumen.adminRecognition.pageTitle': 'Paylaşım ve görsel tanıma',
+  'lumen.adminRecognition.provider': 'Görsel tanıma sağlayıcısı',
+  'lumen.adminRecognition.provider.off': 'Kapalı (yalnızca yerel)',
+  'lumen.adminRecognition.provider.openai': 'OpenAI uyumlu sunucu',
+  'lumen.adminRecognition.removeSavedKey': 'Kayıtlı API anahtarını kaldır',
+  'lumen.adminRecognition.saveChanges': 'Değişiklikleri kaydet',
+  'lumen.adminRecognition.saveFailure': 'Tanıma ayarları kaydedilemedi.',
+  'lumen.adminRecognition.confirmFailure':
+    'Kaydedilen tanıma ayarları doğrulanamadı.',
+  'lumen.adminRecognition.savedCredential': 'Kayıtlı',
+  'lumen.adminRecognition.sectionTitle': 'Paylaşarak talep et',
+  'lumen.adminRecognition.settingsSaved': 'Tanıma ayarları kaydedildi.',
+  'lumen.adminSettings.adminsOnly': 'Yalnızca yöneticiler',
+  'lumen.adminSettings.adminsOnlyHelp':
+    "Bu ayarlar Lumen'i herkes için değiştirir.",
+  'lumen.adminSettings.allowChange': 'Kullanıcılar değiştirebilir',
+  'lumen.adminSettings.alwaysOff': 'Her zaman kapalı',
+  'lumen.adminSettings.alwaysOn': 'Her zaman açık',
+  'lumen.adminSettings.audiobookshelfAddress': 'Audiobookshelf adresi',
+  'lumen.adminSettings.audiobookshelfAddressHelp':
+    "“Audiobookshelf'te dinle” bağlantısının açtığı adres",
+  'lumen.adminSettings.brandingSection': 'Logo ve sekme simgesi',
+  'lumen.adminSettings.checkStorage': 'Depolamayı yeniden kontrol et',
+  'lumen.adminSettings.composeMiddle': 'şu öğenin yanına:',
+  'lumen.adminSettings.composePrefix': 'Compose: şunu ekleyin:',
+  'lumen.adminSettings.composeSuffix':
+    ', aynı girintiyi kullanarak. Bu bir ortam değişkeni değildir.',
+  'lumen.adminSettings.containerIdentity':
+    'SeerrNG, UID {uid} ve GID {gid} ile çalışır.',
+  'lumen.adminSettings.copied': 'lumen-config.json kopyalandı',
+  'lumen.adminSettings.copy': 'Kopyala',
+  'lumen.adminSettings.copyFailed':
+    'Kopyalanamadı. Bunun yerine aşağıdaki metni seçin.',
+  'lumen.adminSettings.dark': 'Koyu',
+  'lumen.adminSettings.defaultsSection': 'Herkes için varsayılan ayarlar',
+  'lumen.adminSettings.device': 'Cihaz',
+  'lumen.adminSettings.download': 'lumen-config.json dosyasını indir',
+  'lumen.adminSettings.draftRetained':
+    'Kontrol sırasında taslağınız burada kalır.',
+  'lumen.adminSettings.fileReadFailed': 'Dosya okunamadı.',
+  'lumen.adminSettings.followSeerr': 'SeerrNG ayarını kullan',
+  'lumen.adminSettings.fullSeerrAddress': 'Tam SeerrNG arayüzünün adresi',
+  'lumen.adminSettings.fullSeerrAddressHelp':
+    '“Tam SeerrNG arayüzünü aç” bağlantısının açtığı adres',
+  'lumen.adminSettings.iconManualHelp': 'PNG veya SVG, ör. /branding/icon.png',
+  'lumen.adminSettings.iconUploadCompanion':
+    'Kare bir PNG veya SVG yükleyin ya da /branding/icon.png gibi bir adres girin',
+  'lumen.adminSettings.iconUploadEmbedded':
+    'Kare bir PNG, JPEG veya WebP yükleyin ya da görsel adresi kullanın',
+  'lumen.adminSettings.imageDraftAdded': 'Görsel taslağınıza eklendi.',
+  'lumen.adminSettings.imageSaveSuccess':
+    '{asset} yüklendi ve herkes için kaydedildi.',
+  'lumen.adminSettings.imageTooLarge':
+    'En fazla 2 MB boyutunda bir görsel seçin.',
+  'lumen.adminSettings.import': 'lumen-config.json dosyasını içe aktar',
+  'lumen.adminSettings.importLoaded':
+    'Yapılandırma taslağınıza aktarıldı. Kaydetmeden önce gözden geçirin.',
+  'lumen.adminSettings.importTooLarge':
+    'En fazla 64 KiB boyutunda bir Lumen yapılandırma dosyası seçin.',
+  'lumen.adminSettings.introApply':
+    'Herkes değişikliği Lumen’i bir sonraki açışında görür. “Her zaman açık” ve “Her zaman kapalı” seçeneklerini kimse kendi Siz sayfasından değiştiremez. Diğer seçenekler yalnızca başlangıç ayarıdır.',
+  'lumen.adminSettings.introReadOnly':
+    'Kaydetmek ve yüklemek için yazılabilir depolama alanı gerekir. Ayarlarınızı yine de indirebilirsiniz.',
+  'lumen.adminSettings.introReady':
+    'Herkes için geçerli olacak ayarları belirleyin, ardından şu düğmeyi seçin:',
+  'lumen.adminSettings.kavitaAddress': 'Kavita adresi',
+  'lumen.adminSettings.kavitaAddressHelp':
+    '“Kavita’da oku” bağlantısının açacağı adres. SeerrNG’nin Kavita adresini kullanmak için boş bırakın',
+  'lumen.adminSettings.light': 'Açık',
+  'lumen.adminSettings.loadFailed':
+    'Mevcut ayarlar yüklenemedi. Kaydetme ve yükleme, bu sayfada henüz görüntülenemeyen ayarların üzerine yazacağı için devre dışı.',
+  'lumen.adminSettings.loading': 'Mevcut ayarlar yükleniyor…',
+  'lumen.adminSettings.logo': 'Logo',
+  'lumen.adminSettings.logoAddress': 'Logo adresi',
+  'lumen.adminSettings.logoManualHelp':
+    'Kare görsel: ör. /branding/logo.png (bir marka görselleri klasörü bağlayın) veya bir https adresi',
+  'lumen.adminSettings.logoPreview': 'Logo önizlemesi',
+  'lumen.adminSettings.logoShape': 'Logo biçimi',
+  'lumen.adminSettings.logoShapeHelp':
+    'Logonun adın yanında nasıl çerçeveleneceğini belirler. “Yüklendiği gibi” seçeneği dosyayı olduğu gibi gösterir: saydamlığı ve genişliği korunur, görsel kırpılmaz.',
+  'lumen.adminSettings.logoUploadHelp':
+    'Kare bir görsel yükleyin veya /branding/logo.png ya da https://… gibi bir adres girin',
+  'lumen.adminSettings.mediaServer': 'Medya sunucusu',
+  'lumen.adminSettings.mediaServerHelp':
+    'Tüm etiketlerde ve oturum açma düğmesinde kullanılacak ad. SeerrNG’nin bildirdiği sunucu: {server}.',
+  'lumen.adminSettings.mediaServerName': 'Medya sunucusu adı',
+  'lumen.adminSettings.mediaServerNameHelp':
+    '“{product}” adının yerine her yerde kullanılır: “… üzerinde”, “… üzerinden izle”, filtreler ve oturum açma. Mevcut adı korumak için boş bırakın.',
+  'lumen.adminSettings.missingBrandingPrefix':
+    'Kaydetmeden önce şu eşlik eden görseli yükleyin:',
+  'lumen.adminSettings.missingBrandingSuffix':
+    '(PNG, JPEG veya WebP biçiminde).',
+  'lumen.adminSettings.name': 'Ad',
+  'lumen.adminSettings.nameHelp':
+    'Logonun yanında ve tarayıcı sekmesinde görünür. Metni gizlemek için boş bırakın.',
+  'lumen.adminSettings.offCanChange': 'Kapalı (kullanıcılar açabilir)',
+  'lumen.adminSettings.onCanChange': 'Açık (kullanıcılar kapatabilir)',
+  'lumen.adminSettings.preview': 'Önizleme',
+  'lumen.adminSettings.requestDefaultsLink': 'Varsayılan talep ayarları',
+  'lumen.adminSettings.requestSettingsHelp':
+    'Bu SeerrNG sunucu ayarları herkes için geçerlidir.',
+  'lumen.adminSettings.requestSettingsSummary':
+    '4K, kısmi dizi talepleri ve bölüm kuralları',
+  'lumen.adminSettings.requestSettingsTitle': 'Sunucu genelinde talep ayarları',
+  'lumen.adminSettings.reading': 'Okunuyor…',
+  'lumen.adminSettings.saveFailed': 'Kaydedilemedi',
+  'lumen.adminSettings.saveForEveryone': 'Herkes için kaydet',
+  'lumen.adminSettings.saveLoadTitle':
+    'Kaydetmek için mevcut ayarların yüklenmesi gerekiyor. Yukarıdaki mesaja bakın.',
+  'lumen.adminSettings.saveStorageTitle':
+    'Kaydetmek için yazılabilir depolama alanı gerekiyor. Yukarıdaki depolama mesajına bakın.',
+  'lumen.adminSettings.saveSuccess':
+    'Kaydedildi. Herkes değişikliği Lumen’i bir sonraki açışında görür.',
+  'lumen.adminSettings.saving': 'Kaydediliyor…',
+  'lumen.adminSettings.shape.asUploaded': 'Yüklendiği gibi',
+  'lumen.adminSettings.shape.circle': 'Daire',
+  'lumen.adminSettings.shape.roundedSquare': 'Yuvarlatılmış kare',
+  'lumen.adminSettings.signInButtons': 'Düğmeler (… ile devam et)',
+  'lumen.adminSettings.signInForm': 'Kullanıcı adı ve parola formu',
+  'lumen.adminSettings.signInHelp':
+    'Jellyfin ve Emby için medya sunucusunun adı gösterilmeden kullanıcı adı ve parola alanları doğrudan açılır. Düğmeleri seçerseniz her cihazda en son kullanılan oturum açma yöntemi açılır.',
+  'lumen.adminSettings.signInPage': 'Oturum açma sayfası',
+  'lumen.adminSettings.showFullSeerrHelp':
+    'Oturum açma sayfasında SeerrNG’nin tam arayüzünü açan bir düğme gösterir. Kullanıcıların Lumen’de kalması için bu seçeneği kapatın.',
+  'lumen.adminSettings.showFullSeerr':
+    '“SeerrNG’nin tam arayüzünü aç” düğmesini göster',
+  'lumen.adminSettings.signInSection': 'Oturum açma ve medya sunucusu',
+  'lumen.adminSettings.storageIncluded':
+    'SeerrNG ile birlikte gelen Lumen, ayarlarını kaydedemiyor. SeerrNG’nin yapılandırma biriminin yazılabilir olduğundan emin olun.',
+  'lumen.adminSettings.storageMissing':
+    'Kaydet ve Yükle seçeneklerini etkinleştirmek için ana makinedeki yazılabilir bir klasörü /lumen-data yoluna bağlayın.',
+  'lumen.adminSettings.storageReadOnly':
+    'Lumen, /lumen-data yoluna yazamıyor. Bu yolu okuma ve yazma izinleriyle bağlayın ve ana makinedeki klasörün sahipliğini UID:GID {uid}:{gid} olarak ayarlayın.',
+  'lumen.adminSettings.storageUnknown':
+    'Lumen’in depolama alanı denetlenemedi. Konteyner günlüklerini kontrol edip tekrar deneyin.',
+  'lumen.adminSettings.switch.books': 'Kitapları ve sesli kitapları göster',
+  'lumen.adminSettings.switch.narrators': 'Sesli kitap anlatıcılarını seç',
+  'lumen.adminSettings.switch.quickRequest': 'Afişlerden hızlı talep',
+  'lumen.adminSettings.switch.requestOptions':
+    'Hızlı taleplerde sunucuyu ve klasörü yöneticiler seçsin',
+  'lumen.adminSettings.switch.wholeSeries':
+    'Varsayılan olarak dizinin tamamını talep et',
+  'lumen.adminSettings.tabIcon': 'Sekme simgesi',
+  'lumen.adminSettings.tabIconAddress': 'Sekme simgesinin adresi',
+  'lumen.adminSettings.theme': 'Tema',
+  'lumen.adminSettings.title': 'Üye deneyimi',
+  'lumen.adminSettings.tryAgain': 'Tekrar dene',
+  'lumen.adminSettings.upload': 'Yükle',
+  'lumen.adminSettings.uploadFailed': 'Yüklenemedi',
+  'lumen.adminSettings.uploadLogo': 'Logo yükle',
+  'lumen.adminSettings.uploadTabIcon': 'Sekme simgesi yükle',
+  'lumen.adminSettings.uploadUnavailable':
+    'Yükleme için yazılabilir bir depolama alanı ve mevcut ayarlar gerekiyor. Yukarıdaki mesaja bakın.',
+  'lumen.adminSettings.uploading': 'Yükleniyor…',
+  'lumen.adminSettings.you': 'Siz',
+  'lumen.adminSwipe.pageTitle': 'Kaydırma ayarları',
+  'lumen.adminUrlConnection.actionFailure': '{provider} işlemi tamamlanamadı.',
+  'lumen.adminUrlConnection.apiKey': 'API anahtarı',
+  'lumen.adminUrlConnection.confirmDisconnect': 'Bağlantıyı kesmeyi onayla',
+  'lumen.adminUrlConnection.connectionVerified':
+    '{provider} bağlantısı doğrulandı.',
+  'lumen.adminUrlConnection.disconnect': 'Bağlantıyı kes',
+  'lumen.adminUrlConnection.disconnectConfirm':
+    '{provider} bağlantısı kesilsin mi?',
+  'lumen.adminUrlConnection.disconnectWithScans':
+    '{provider} bağlantısı kesilsin ve bundan sonra kitaplık taraması yapılmasın mı?',
+  'lumen.adminUrlConnection.disconnected': '{provider} bağlantısı kesildi.',
+  'lumen.adminUrlConnection.enableLibraryScan':
+    'Kitaplık taramasını etkinleştir',
+  'lumen.adminUrlConnection.keepConnection': 'Bağlantıyı koru',
+  'lumen.adminUrlConnection.loadFailure': '{provider} bağlantısı yüklenemedi.',
+  'lumen.adminUrlConnection.loadFailureTitle':
+    '{provider} ayarları yüklenemedi',
+  'lumen.adminUrlConnection.loading': '{provider} ayarları yükleniyor…',
+  'lumen.adminUrlConnection.pageTitle': '{provider} ayarları',
+  'lumen.adminUrlConnection.password': 'Parola',
+  'lumen.adminUrlConnection.saveChanges': 'Değişiklikleri kaydet',
+  'lumen.adminUrlConnection.savedCredential': 'Kayıtlı kimlik bilgisi',
+  'lumen.adminUrlConnection.sectionTitle': '{provider} bağlantısı',
+  'lumen.adminUrlConnection.serverUrl': 'Sunucu URL’si',
+  'lumen.adminUrlConnection.settingsSaved': '{provider} ayarları kaydedildi.',
+  'lumen.adminUrlConnection.testConnection': 'Bağlantıyı test et',
+  'lumen.adminUrlConnection.username': 'Kullanıcı adı',
+  'lumen.adminUsers.allUsers': 'Tüm kullanıcılar',
+  'lumen.adminUsers.ascending': 'Artan',
+  'lumen.adminUsers.backToAccount': 'Yönetim',
+  'lumen.adminUsers.cancel': 'İptal',
+  'lumen.adminUsers.createFailure': 'Hesap oluşturulamadı.',
+  'lumen.adminUsers.createConfirmFailure':
+    'Sunucu yeni hesabın oluşturulduğunu doğrulamadı. Bu formu kapatmadan tekrar deneyin.',
+  'lumen.adminUsers.createLocalUser': 'Yerel kullanıcı oluştur',
+  'lumen.adminUsers.createUser': 'Kullanıcı oluştur',
+  'lumen.adminUsers.created': '{name} oluşturuldu.',
+  'lumen.adminUsers.creating': 'Oluşturuluyor…',
+  'lumen.adminUsers.deleteFailure': 'Hesap silinemedi.',
+  'lumen.adminUsers.deleteConfirmFailure':
+    'Sunucu bu hesabın silindiğini doğrulamadı. Bu pencereyi kapatmadan tekrar deneyin.',
+  'lumen.adminUsers.deleteTitle': '{name} silinsin mi?',
+  'lumen.adminUsers.deleteUser': 'Kullanıcıyı sil',
+  'lumen.adminUsers.deleteWarning':
+    'Bu işlem hesabı ve talep geçmişini kalıcı olarak siler.',
+  'lumen.adminUsers.deleted': '{name} silindi.',
+  'lumen.adminUsers.descending': 'Azalan',
+  'lumen.adminUsers.editProfile': 'Profili düzenle',
+  'lumen.adminUsers.email': 'E-posta',
+  'lumen.adminUsers.emailRequired': 'Bir e-posta adresi girin.',
+  'lumen.adminUsers.emailSetupLink':
+    'Parola oluşturma bağlantısını e-postayla gönder',
+  'lumen.adminUsers.empty': 'Aramanızla eşleşen kullanıcı yok.',
+  'lumen.adminUsers.episodeQueue': 'Bölüm kuyruğu',
+  'lumen.adminUsers.importUsers': '{provider} kullanıcılarını içe aktar',
+  'lumen.adminUsers.invalidUserId': 'Geçersiz kullanıcı kimliği.',
+  'lumen.adminUsers.keepUser': 'Kullanıcıyı koru',
+  'lumen.adminUsers.linkedAccounts': 'Bağlı hesaplar',
+  'lumen.adminUsers.loading': 'Kullanıcılar yükleniyor…',
+  'lumen.adminUsers.manage': 'Yönet',
+  'lumen.adminUsers.manageUser': 'Yönet: {name}',
+  'lumen.adminUsers.maturityLimits': 'Yaş sınırları',
+  'lumen.adminUsers.mediaCategories': 'Medya kategorileri',
+  'lumen.adminUsers.nextPage': 'Sonraki sayfa',
+  'lumen.adminUsers.notificationSettings': 'Bildirim ayarları',
+  'lumen.adminUsers.notificationsLoading': 'Bildirim ayarları yükleniyor…',
+  'lumen.adminUsers.page': 'Sayfa {page}',
+  'lumen.adminUsers.password': 'Parola',
+  'lumen.adminUsers.permissions': 'İzinler',
+  'lumen.adminUsers.previousPage': 'Önceki sayfa',
+  'lumen.adminUsers.profile': 'profil',
+  'lumen.adminUsers.profileLoading': 'Profil yükleniyor…',
+  'lumen.adminUsers.profileSaveFailure': 'Profil kaydedilemedi.',
+  'lumen.adminUsers.profileSaved': 'Profil kaydedildi.',
+  'lumen.adminUsers.refresh': 'Yenile',
+  'lumen.adminUsers.requestCount': '{count} talep',
+  'lumen.adminUsers.requestCount.zero': '{count} talep',
+  'lumen.adminUsers.requestCount.one': '{count} talep',
+  'lumen.adminUsers.requestCount.two': '{count} talep',
+  'lumen.adminUsers.requestCount.few': '{count} talep',
+  'lumen.adminUsers.requestCount.many': '{count} talep',
+  'lumen.adminUsers.requestCount.other': '{count} talep',
+  'lumen.adminUsers.requestQuotas': 'Talep kotaları',
+  'lumen.adminUsers.requests': 'Talepler',
+  'lumen.adminUsers.role.administrator': 'Yönetici',
+  'lumen.adminUsers.role.member': 'Üye',
+  'lumen.adminUsers.role.owner': 'Sahip',
+  'lumen.adminUsers.role.userManager': 'Kullanıcı yöneticisi',
+  'lumen.adminUsers.saveProfile': 'Profili kaydet',
+  'lumen.adminUsers.search': 'Ara',
+  'lumen.adminUsers.searchUsers': 'Kullanıcı ara',
+  'lumen.adminUsers.setLocalPassword': 'Yerel parola belirle',
+  'lumen.adminUsers.setupLinkRequirement':
+    'Kurulum bağlantıları için uygulama URL’si ve e-posta bildirimleri gerekir.',
+  'lumen.adminUsers.signInLinks': 'Oturum açma bağlantıları',
+  'lumen.adminUsers.sort.created': 'Eklenme tarihi',
+  'lumen.adminUsers.sort.displayname': 'Ad',
+  'lumen.adminUsers.sort.requests': 'Talep sayısı',
+  'lumen.adminUsers.sort.role': 'Rol',
+  'lumen.adminUsers.sort.updated': 'Son güncelleme',
+  'lumen.adminUsers.sort.usertype': 'Hesap türü',
+  'lumen.adminUsers.sortBy': 'Sıralama ölçütü',
+  'lumen.adminUsers.sortDirection': 'Sıralama yönü',
+  'lumen.adminUsers.title': 'Kullanıcılar',
+  'lumen.adminUsers.tvRequestAccess': 'Dizi talep etme izni',
+  'lumen.adminUsers.username': 'Kullanıcı adı',
+  'lumen.adminUsers.usernameRequired': 'Bir kullanıcı adı girin.',
+  'lumen.adminUsers.users': 'kullanıcı',
+  'lumen.adminUsers.viewRequests': '{name} — Talepleri görüntüle',
+  'lumen.adminUsers.viewWatchlist': '{name} — İzleme listesini görüntüle',
+  'lumen.adminUsers.watchlist': 'İzleme listesi',
+  'lumen.associations.allRelationships': 'Tüm ilişkiler',
+  'lumen.associations.backToDetails': 'Ayrıntılara dön',
+  'lumen.associations.collectionPartial':
+    'Koleksiyondaki bazı öğeler kontrol edilemedi. Yeniden deneyin.',
+  'lumen.associations.collectionPartialTitle': 'Bazı bağlantılar yüklenemedi.',
+  'lumen.associations.collectionTitle': 'Koleksiyon bağlantıları',
+  'lumen.associations.collectionWhat': 'koleksiyon bağlantıları',
+  'lumen.associations.edge.recommended': 'Önerilen',
+  'lumen.associations.edge.sharedGenre': 'Ortak türler',
+  'lumen.associations.edge.sharedPerson': 'Ortak kişiler',
+  'lumen.associations.edge.similar': 'Benzer',
+  'lumen.associations.empty': 'Bağlantı bulunamadı.',
+  'lumen.associations.graph': 'Bağlantı ağı',
+  'lumen.associations.graphFor': '{title} — İlişkiler',
+  'lumen.associations.graphRegion': 'İçerik bağlantı ağı',
+  'lumen.associations.invalidTitle': 'Bağlantı başlığı geçersiz.',
+  'lumen.associations.list': 'Liste',
+  'lumen.associations.loadError': 'Bağlantılar yüklenemedi. Yeniden deneyin.',
+  'lumen.associations.loadFailed': 'Bağlantılar yüklenemedi',
+  'lumen.associations.loading': 'Bağlantılar yükleniyor…',
+  'lumen.associations.reason.alsoByAuthor':
+    '{authorName} imzalı başka bir eser',
+  'lumen.associations.reason.nearbyListenerOverlap':
+    'Yakındaki ortak dinleyiciler',
+  'lumen.associations.reason.oftenRecommended':
+    'Bu içerikle birlikte sıkça öneriliyor',
+  'lumen.associations.reason.personAlsoMakesMusic':
+    '{personName} müzik de yapıyor',
+  'lumen.associations.reason.personAppearsInThis':
+    '{personName} bu yapımda yer alıyor',
+  'lumen.associations.reason.personConnectedToThis':
+    '{personName} bu içerikle bağlantılı',
+  'lumen.associations.reason.personScoredThis':
+    '{personName} bu yapımın müziklerini besteledi',
+  'lumen.associations.reason.personWorkedOnSound':
+    '{personName} bu yapımın ses ekibinde çalıştı',
+  'lumen.associations.reason.personWorkedOnThis':
+    '{personName} bu yapımda çalıştı',
+  'lumen.associations.reason.sameAuthor': 'Aynı yazar',
+  'lumen.associations.reason.sharesGenre': 'Ortak tür: {genre}',
+  'lumen.associations.reason.similarArtist': 'Benzer sanatçı',
+  'lumen.associations.reason.similarToneAudience': 'Benzer ton ve hedef kitle',
+  'lumen.associations.relationship': 'İlişki',
+  'lumen.associations.selectNode':
+    'Neden ilişkili olduğunu görmek için bir düğüm seçin.',
+  'lumen.associations.title': 'Bağlantılar',
+  'lumen.associations.titleFor': '{title} için bağlantılar',
+  'lumen.associations.view': 'Bağlantı görünümü',
+  'lumen.associations.what': 'bağlantılar',
+  'lumen.automaticBlocklist.confirmFailure':
+    'Kaydedilen Engelleme Listesi ayarları doğrulanamadı.',
+  'lumen.automaticBlocklist.findKeywords':
+    'Engelleme Listesi için anahtar kelime bul',
+  'lumen.automaticBlocklist.genreId': 'Tür #{id}',
+  'lumen.automaticBlocklist.genres': 'türler',
+  'lumen.automaticBlocklist.keywordHelp':
+    'Virgülle ayırarak en fazla 100 kimlik girin.',
+  'lumen.automaticBlocklist.keywordSearch':
+    'Engelleme Listesi için anahtar kelime bul',
+  'lumen.automaticBlocklist.keywords':
+    'Engellenen TMDB anahtar kelime kimlikleri',
+  'lumen.automaticBlocklist.loading':
+    'Otomatik Engelleme Listesi ayarları yükleniyor…',
+  'lumen.automaticBlocklist.movieGenres': 'Engellenen film türleri',
+  'lumen.automaticBlocklist.pageLimit':
+    'Engelleme Listesi’nde etiket veya tür başına sayfa sınırı',
+  'lumen.automaticBlocklist.pageLimitHelp':
+    '0 ile 250 arasında bir tam sayı girin.',
+  'lumen.automaticBlocklist.save':
+    'Otomatik Engelleme Listesi ayarlarını kaydet',
+  'lumen.automaticBlocklist.saveFailure':
+    'Otomatik Engelleme Listesi ayarları kaydedilemedi.',
+  'lumen.automaticBlocklist.saved':
+    'Otomatik Engelleme Listesi ayarları kaydedildi.',
+  'lumen.automaticBlocklist.settings': 'otomatik Engelleme Listesi ayarları',
+  'lumen.automaticBlocklist.title': 'Otomatik Engelleme Listesi',
+  'lumen.automaticBlocklist.tvGenres': 'Engellenen dizi türleri',
+  'lumen.blocklist.action.add': 'Engelleme Listesi’ne ekle',
+  'lumen.blocklist.action.addBody':
+    '“{title}” için yeni talepler engellenecek.',
+  'lumen.blocklist.action.addQuestion': 'Engelleme Listesi’ne eklensin mi?',
+  'lumen.blocklist.action.added': 'Engelleme Listesi’ne eklendi.',
+  'lumen.blocklist.action.changeUnconfirmed':
+    'Engelleme Listesi’ndeki değişiklik doğrulanamadı. İçerik bilgileri yenilenecek.',
+  'lumen.blocklist.action.fallbackTitle': 'Bu içerik',
+  'lumen.blocklist.action.remove': 'Engelleme Listesi’nden çıkar',
+  'lumen.blocklist.action.removeBody':
+    '“{title}” listeden çıkarıldıktan sonra yeniden talep edilebilir.',
+  'lumen.blocklist.action.removeQuestion':
+    'Engelleme Listesi’nden çıkarılsın mı?',
+  'lumen.blocklist.action.removed': 'Engelleme Listesi’nden çıkarıldı.',
+  'lumen.blocklist.action.retryCheck':
+    'Engelleme Listesi’ni yeniden kontrol et',
+  'lumen.blocklist.confirmRemove': 'Engelleme Listesi’nden çıkar',
+  'lumen.blocklist.label.filter': 'Kaynak',
+  'lumen.blocklist.label.mediaType': 'Medya türü',
+  'lumen.blocklist.label.sort': 'Sıralama ölçütü',
+  'lumen.blocklist.label.sortDirection': 'Sıralama yönü',
+  'lumen.blocklist.label.timeFrame': 'Zaman aralığı',
+  'lumen.blocklist.loading': 'Engelleme Listesi yükleniyor…',
+  'lumen.blocklist.media.book': 'Kitap',
+  'lumen.blocklist.media.comic': 'Çizgi roman',
+  'lumen.blocklist.media.magazine': 'Dergi',
+  'lumen.blocklist.media.movie': 'Film',
+  'lumen.blocklist.media.music': 'Müzik',
+  'lumen.blocklist.media.tv': 'Dizi',
+  'lumen.blocklist.nextPage': 'Sonraki sayfa',
+  'lumen.blocklist.noMatches': 'Bu görünümde gösterilecek kayıt yok.',
+  'lumen.blocklist.option.filter.all': 'Tüm kaynaklar',
+  'lumen.blocklist.option.filter.blocklistedGenres': 'Türe göre otomatik',
+  'lumen.blocklist.option.filter.blocklistedTags': 'Etikete göre otomatik',
+  'lumen.blocklist.option.filter.manual': 'Elle eklenenler',
+  'lumen.blocklist.option.mediaType.all': 'Tüm medya türleri',
+  'lumen.blocklist.option.mediaType.book': 'Kitap',
+  'lumen.blocklist.option.mediaType.comic': 'Çizgi roman',
+  'lumen.blocklist.option.mediaType.magazine': 'Dergi',
+  'lumen.blocklist.option.mediaType.movie': 'Film',
+  'lumen.blocklist.option.mediaType.music': 'Müzik',
+  'lumen.blocklist.option.mediaType.tv': 'Dizi',
+  'lumen.blocklist.option.sort.date': 'Eklenme tarihi',
+  'lumen.blocklist.option.sort.mediaType': 'Medya türü',
+  'lumen.blocklist.option.sort.title': 'Başlık',
+  'lumen.blocklist.option.sortDirection.asc': 'Artan',
+  'lumen.blocklist.option.sortDirection.desc': 'Azalan',
+  'lumen.blocklist.option.timeFrame.14d': 'Son 14 gün',
+  'lumen.blocklist.option.timeFrame.30d': 'Son 30 gün',
+  'lumen.blocklist.option.timeFrame.6m': 'Son 6 ay',
+  'lumen.blocklist.option.timeFrame.7d': 'Son 7 gün',
+  'lumen.blocklist.option.timeFrame.all': 'Tüm zamanlar',
+  'lumen.blocklist.page': 'Sayfa {page}',
+  'lumen.blocklist.pages': 'Engelleme Listesi sayfaları',
+  'lumen.blocklist.previousPage': 'Önceki sayfa',
+  'lumen.blocklist.removalUnconfirmed':
+    'Öğenin kaldırıldığı doğrulanamadı. Tekrar denemeden önce Engelleme Listesi’ni kontrol edin.',
+  'lumen.blocklist.remove': 'Kaldır',
+  'lumen.blocklist.removeBody':
+    'Bu öğe kaldırıldıktan sonra yeniden talep edilebilir.',
+  'lumen.blocklist.removeBodyTitle':
+    '“{title}” listeden çıkarıldıktan sonra yeniden talep edilebilir.',
+  'lumen.blocklist.removeEntry':
+    '{title} başlığını Engelleme Listesi’nden çıkar',
+  'lumen.blocklist.removeQuestion': 'Engelleme Listesi’nden çıkarılsın mı?',
+  'lumen.blocklist.removed': 'Engelleme Listesi’nden çıkarıldı.',
+  'lumen.blocklist.search': 'Ara',
+  'lumen.blocklist.searchLabel': 'Engelleme Listesi’nde ara',
+  'lumen.blocklist.searchPlaceholder': 'Engelleme Listesi’nde ara',
+  'lumen.blocklist.serviceName': 'Engelleme Listesi',
+  'lumen.blocklist.source.genres': 'Türe göre otomatik',
+  'lumen.blocklist.source.manual': 'Manuel',
+  'lumen.blocklist.source.tags': 'Etikete göre otomatik',
+  'lumen.blocklist.title': 'Engelleme Listesi',
+  'lumen.bookDetail.allNarrationsOwned':
+    'Talep edilebilen tüm seslendirmeler zaten kitaplıkta ya da yolda.',
+  'lumen.bookDetail.anyEnglishNarrator': 'İngilizce seslendiren herhangi biri',
+  'lumen.bookDetail.approveFailed': 'Talep onaylanamadı',
+  'lumen.bookDetail.approveRequest': 'Talebi onayla',
+  'lumen.bookDetail.approving': 'Onaylanıyor…',
+  'lumen.bookDetail.audiobook': 'Sesli kitap',
+  'lumen.bookDetail.audiobookOnly':
+    'Bu kitap ChaptarrNG’de yalnızca sesli kitap olarak kayıtlı.',
+  'lumen.bookDetail.bestUnabridgedRecording':
+    'Mevcut kısaltılmamış kayıtlar arasından en iyisini alacağız.',
+  'lumen.bookDetail.blocklisted': 'Engelleme Listesi’nde',
+  'lumen.bookDetail.cannotRequestYet': 'Henüz talep edilemiyor',
+  'lumen.bookDetail.chooseAdditionalNarrator':
+    'Bu sesli kitap zaten kitaplığınızda. Ayrı bir kopya eklemek için başka bir seslendirmen seçin; mevcut kopyalarınız değişmez.',
+  'lumen.bookDetail.chooseNarrator': 'Seslendirmen seçin',
+  'lumen.bookDetail.detailsUnknown': 'Ayrıntılar bilinmiyor',
+  'lumen.bookDetail.ebook': 'E-kitap',
+  'lumen.bookDetail.ebookFormatHelp': 'EPUB, Kindle ile uyumlu',
+  'lumen.bookDetail.ebookInAudiobookshelf':
+    'E-kitap Audiobookshelf’e EPUB biçiminde eklenir. Orada okuyabilir veya Kindle’ınıza gönderebilirsiniz.',
+  'lumen.bookDetail.englishRecordingOne': '{count} İngilizce kayıt',
+  'lumen.bookDetail.englishRecordings': '{count} İngilizce kayıt',
+  'lumen.bookDetail.fastestRecording':
+    'En hızlı seçenek. Bulabildiğimiz en iyi kopyayı alırız.',
+  'lumen.bookDetail.firstPublished': 'İlk yayımlanma',
+  'lumen.bookDetail.followNewReleases': 'Yeni yayınları takip et',
+  'lumen.bookDetail.fullCast': 'Tam seslendirme kadrosu',
+  'lumen.bookDetail.inYourLibrary': 'Kitaplığınızda',
+  'lumen.bookDetail.listenDuration': '{duration} dinleme süresi',
+  'lumen.bookDetail.listenInAudiobookshelf': 'Audiobookshelf’te dinle',
+  'lumen.bookDetail.listeningTime': 'Dinleme süresi',
+  'lumen.bookDetail.lookingUpRecordings': 'Ses kayıtları aranıyor…',
+  'lumen.bookDetail.narrationCount': '{count} seslendirme{duration}',
+  'lumen.bookDetail.narrationCountOne': '{count} seslendirme{duration}',
+  'lumen.bookDetail.narrations': 'Seslendirmeler',
+  'lumen.bookDetail.narrator': 'Seslendiren',
+  'lumen.bookDetail.narratorLoadError':
+    'Seslendirenler yüklenemedi ({error}). Yine de mevcut en iyi kaydı talep edebilirsiniz.',
+  'lumen.bookDetail.narratorNotListed': 'Seslendiren listede yok',
+  'lumen.bookDetail.noEbookEdition': 'E-kitap baskısı bulunamadı',
+  'lumen.bookDetail.noEnglishNarrations':
+    'Seslendiren bilgisi bulunan İngilizce kayıt bulunamadı. Talep ederseniz mevcut en iyi İngilizce kayıt eklenir.',
+  'lumen.bookDetail.noNarratorDetails':
+    'Bu kayıtta seslendiren bilgisi yok. Talep ederseniz mevcut en iyi İngilizce kayıt eklenir.',
+  'lumen.bookDetail.openLibrary': 'Open Library',
+  'lumen.bookDetail.playsInAudiobookshelf': 'Audiobookshelf’te dinlenebilir',
+  'lumen.bookDetail.readInAudiobookshelf': 'Audiobookshelf’te oku',
+  'lumen.bookDetail.recommended': 'Önerilen',
+  'lumen.bookDetail.requestAnotherNarrator':
+    'Başka bir seslendirme talep et · {narrator}',
+  'lumen.bookDetail.requestApproved': 'Talep onaylandı',
+  'lumen.bookDetail.requestAudiobook': 'Sesli kitap talep et',
+  'lumen.bookDetail.requestEbook': 'E-kitap talep et',
+  'lumen.bookDetail.requestFailed': 'Talep başarısız oldu',
+  'lumen.bookDetail.requestNarrator': 'Talep et · {narrator}',
+  'lumen.bookDetail.requested': 'Talep edildi: {title} · {format}',
+  'lumen.bookDetail.requestedSeparateCopy':
+    'Talep edildi: {title} · {narrator}. Ayrı bir kopya olarak eklenecek.',
+  'lumen.bookDetail.requestedStatus': 'Talep edildi',
+  'lumen.bookDetail.seeAudiobook': 'Sesli kitabı gör',
+  'lumen.bookDetail.series': 'Kitap serileri',
+  'lumen.bookDetail.subjects': 'Konular',
+  'lumen.bookDetail.thisBook': 'bu kitap',
+  'lumen.bookSeries.allFormats': 'Tüm biçimler',
+  'lumen.bookSeries.approve': 'Onayla',
+  'lumen.bookSeries.audiobooks': 'Sesli kitaplar',
+  'lumen.bookSeries.backToRequests': 'Taleplere dön',
+  'lumen.bookSeries.catalog': 'Katalog',
+  'lumen.bookSeries.catalogLoadFailed': 'Kitap serisi kataloğu yüklenemedi',
+  'lumen.bookSeries.catalogLoading': 'Seri kataloğu yükleniyor…',
+  'lumen.bookSeries.catalogTitle': 'Kitap serisi kataloğu',
+  'lumen.bookSeries.catalogTruncated':
+    'Eşleşmeler için kataloğun yalnızca bir bölümü taranabildi.',
+  'lumen.bookSeries.catalogWhat': 'kitap serisi kataloğu',
+  'lumen.bookSeries.decline': 'Reddet',
+  'lumen.bookSeries.destinationUnavailable':
+    'Başlangıçta seçilen hedef hizmete erişilemiyor.',
+  'lumen.bookSeries.disabled': 'Kitap serisi araması devre dışı.',
+  'lumen.bookSeries.ebooks': 'E-kitaplar',
+  'lumen.bookSeries.findTitle': 'Kitap serisi bul',
+  'lumen.bookSeries.format': 'Biçim',
+  'lumen.bookSeries.goodreadsMonitoringNote':
+    'Goodreads ana kitapları ayrı olarak sınıflandırmadığı için takip, seriye bağlı tüm kitapları kapsar.',
+  'lumen.bookSeries.includeExtras': 'Yan kitapları ve ek içerikleri dahil et',
+  'lumen.bookSeries.includesExtras': 'Ek içerikler dahil',
+  'lumen.bookSeries.invalidCatalogLink':
+    'Serinin katalog bağlantısı eksik veya geçersiz.',
+  'lumen.bookSeries.library': 'Kitaplık',
+  'lumen.bookSeries.manageSeriesIn': 'Seriyi {service} üzerinden yönet',
+  'lumen.bookSeries.matchUnavailable': 'Eşleşme bilgisi alınamadı',
+  'lumen.bookSeries.monitorRequestFailed': 'Seri takibi talep edilemedi.',
+  'lumen.bookSeries.monitoring': 'Seri takibi',
+  'lumen.bookSeries.monitoringDescription':
+    'Bu katalogdaki mevcut ve ileride eklenecek kitapların düzenli olarak takip edilmesini isteyin. Onay gerekebilir.',
+  'lumen.bookSeries.monitoringLoadFailed': 'Seri takibi yüklenemedi',
+  'lumen.bookSeries.monitoringStatus': 'Takip durumu: {status}',
+  'lumen.bookSeries.monitoringUnsupported':
+    'Bu kitap hizmeti seri takibini desteklemiyor.',
+  'lumen.bookSeries.multipleMatches': 'Birden fazla olası eşleşme',
+  'lumen.bookSeries.noBooksPreview': 'Bu önizlemede kitap yok.',
+  'lumen.bookSeries.noMatch': 'Eşleşme yok',
+  'lumen.bookSeries.noRequests': 'Kitap serisi talebi yok.',
+  'lumen.bookSeries.noResults': 'Seri bulunamadı.',
+  'lumen.bookSeries.open': 'Aç',
+  'lumen.bookSeries.openFromTitle': '{title} — {service} üzerinden aç',
+  'lumen.bookSeries.partial': 'Bazı kitap hizmetlerinde arama yapılamadı.',
+  'lumen.bookSeries.primaryBooksOnly': 'Yalnızca ana kitaplar',
+  'lumen.bookSeries.requestMonitoring': 'Takip talep et',
+  'lumen.bookSeries.requests': 'Kitap serisi talepleri',
+  'lumen.bookSeries.requestsLoadFailed': 'Kitap serisi talepleri yüklenemedi',
+  'lumen.bookSeries.requestsLoading': 'Kitap serisi talepleri yükleniyor…',
+  'lumen.bookSeries.requestsWhat': 'kitap serisi talepleri',
+  'lumen.bookSeries.retry': 'Tekrar dene',
+  'lumen.bookSeries.search': 'Seri ara',
+  'lumen.bookSeries.searchLoadFailed': 'Kitap serisi araması yüklenemedi',
+  'lumen.bookSeries.searchUnavailable': 'Şu anda seri araması yapılamıyor.',
+  'lumen.bookSeries.searchWhat': 'kitap serisi araması',
+  'lumen.bookSeries.searching': 'Seriler aranıyor…',
+  'lumen.bookSeries.seriesEntryCount': '{count} seri kaydı',
+  'lumen.bookSeries.seriesName': 'Seri adı',
+  'lumen.bookSeries.status.active': 'Etkin',
+  'lumen.bookSeries.status.declined': 'Reddedildi',
+  'lumen.bookSeries.status.failed': 'Başarısız',
+  'lumen.bookSeries.status.pending': 'Beklemede',
+  'lumen.bookSeries.status.stopped': 'Durduruldu',
+  'lumen.bookSeries.stopMonitoring': 'Takibi durdur',
+  'lumen.bookSeries.stoppingKeepsBooks':
+    'Takibi durdurduğunuzda hizmete eklenmiş kitaplar kalır.',
+  'lumen.bookSeries.truncated':
+    'Bazı sonuçlar gösterilmedi. Daha belirgin bir kitap adıyla aramayı deneyin.',
+  'lumen.bookSeries.unsupported':
+    'Yapılandırılmış hizmetlerin hiçbiri kitap serisi aramayı desteklemiyor.',
+  'lumen.bookSeries.updateFailed': 'Serinin takip durumu güncellenemedi.',
+  'lumen.bookSeries.viewBook': 'Kitabı görüntüle',
+  'lumen.seriesNarrators.collect':
+    '{narrator} seslendirmesiyle koleksiyona ekle',
+  'lumen.seriesNarrators.complete': 'Tam set',
+  'lumen.seriesNarrators.covered': '{total} ciltten {covered} cilt',
+  'lumen.seriesNarrators.description':
+    'Hangi ciltleri kimin seslendirdiğini karşılaştırın, ardından bir seslendirmeyi takip edin veya tercih olarak ayarlayın.',
+  'lumen.seriesNarrators.follow': '{narrator} seslendirmesini takip et',
+  'lumen.seriesNarrators.fullCast': 'Tam kadro seslendirme',
+  'lumen.seriesNarrators.heading':
+    'Bu seriyi tek bir seslendirmenin sesiyle koleksiyonunuza ekleyin',
+  'lumen.seriesNarrators.loadFailed':
+    'Seslendirenlerin karşılaştırması yüklenemedi.',
+  'lumen.seriesNarrators.missing': '{count} cilt eksik',
+  'lumen.seriesNarrators.otherPerformance':
+    '{count} cilt yalnızca başka birinin seslendirmesiyle mevcut',
+  'lumen.seriesNarrators.owned': '{count} cilt zaten sizde var',
+  'lumen.seriesNarrators.saveFailed': 'Seslendirme tercihi kaydedilemedi.',
+  'lumen.seriesNarrators.saved':
+    'Bu seri için artık {narrator} seslendirmesi tercih ediliyor.',
+  'lumen.seriesNarrators.waitOrPrefer':
+    'Eksik ciltlerin aynı kişi tarafından seslendirilmesini bekleyebilir veya bu ciltler için başka bir seslendirmeyi kabul edebilirsiniz.',
+  'lumen.seriesNarrators.what': 'seslendirenlerin karşılaştırması',
+  'lumen.books.all': 'Tümü',
+  'lumen.books.audiobookNarratorNote':
+    'Gösterilen süreler, kısaltılmamış kayıtların tamamına aittir. Seslendiren kişiyi seçmek için kitabı açın.',
+  'lumen.books.audiobookRequestNote':
+    'Talep doğrudan işleme alınır ve mevcut en iyi kayıt kullanılır.',
+  'lumen.books.audiobooks': 'Sesli kitaplar',
+  'lumen.books.bookSeries': 'Kitap serileri',
+  'lumen.books.books': 'Kitaplar',
+  'lumen.books.clearBookSearch': 'Kitap aramasını temizle',
+  'lumen.books.clearSubject': 'Konu filtresini temizle',
+  'lumen.books.discoverySearch': 'Keşfet bölümünde kitap ara',
+  'lumen.books.ebookNote':
+    'E-kitaplar, Send to Kindle ile göndermeye hazır EPUB biçiminde gelir.',
+  'lumen.books.ebooks': 'E-kitaplar',
+  'lumen.books.filter.author': 'Yazar',
+  'lumen.books.filter.firstPublishYear': 'İlk yayımlanma yılı',
+  'lumen.books.filter.firstPublishYearHint':
+    'Dört basamaklı yıl veya before-1970',
+  'lumen.books.filter.language': 'Kitabın dil kodu',
+  'lumen.books.filter.languageHint': 'eng gibi üç harfli bir kod',
+  'lumen.books.filter.minimumRating': 'En düşük kitap puanı',
+  'lumen.books.filter.narrator': 'Seslendiren',
+  'lumen.books.filter.ratingHint': 'Yarım yıldızlık adımlarla 1 ile 5 arası',
+  'lumen.books.filter.title': 'Kitap adı',
+  'lumen.books.findSeries': 'Kitap serisi bul',
+  'lumen.books.format': 'Biçim',
+  'lumen.books.genre.biography': 'Biyografi',
+  'lumen.books.genre.business': 'İş dünyası',
+  'lumen.books.genre.fantasy': 'Fantastik',
+  'lumen.books.genre.historical-fiction': 'Tarihî kurgu',
+  'lumen.books.genre.history': 'Tarih',
+  'lumen.books.genre.horror': 'Korku',
+  'lumen.books.genre.mystery': 'Gizem',
+  'lumen.books.genre.poetry': 'Şiir',
+  'lumen.books.genre.romance': 'Aşk',
+  'lumen.books.genre.science-fiction': 'Bilim kurgu',
+  'lumen.books.genre.thriller': 'Gerilim',
+  'lumen.books.genre.young-adult': 'Genç yetişkin',
+  'lumen.books.genreSortHeading': '{count} tür · {sort} {catalog}',
+  'lumen.books.headingSort.fewestEditionsHeading': 'En az baskısı olan',
+  'lumen.books.headingSort.leastPopularHeading': 'En az popüler',
+  'lumen.books.headingSort.lowestRatedHeading': 'En düşük puanlı',
+  'lumen.books.headingSort.mostEditionsHeading': 'En çok baskısı olan',
+  'lumen.books.headingSort.new': 'Yeni',
+  'lumen.books.headingSort.oldest': 'En eski',
+  'lumen.books.headingSort.popular': 'Popüler',
+  'lumen.books.headingSort.random': 'Rastgele',
+  'lumen.books.headingSort.topRated': 'En yüksek puanlı',
+  'lumen.books.headingSort.trending': 'Gündemdeki',
+  'lumen.books.inLibrary': 'Kitaplıkta',
+  'lumen.books.inYourLibrary': 'Kitaplığınızda',
+  'lumen.books.library': 'Kitaplık',
+  'lumen.books.libraryCheckIncomplete': 'Kitaplık kontrolü tamamlanamadı',
+  'lumen.books.libraryCheckLimit':
+    'Kitaplık, kontrol sınırını aşıyor. Kitaplığınızdaki kitapların yanlış işaretlenmemesi için “Henüz yok” sonuçları gizlendi.',
+  'lumen.books.libraryCheckRetry':
+    'Kitaplık kontrolünü yeniden denemek için sayfayı yenileyin.',
+  'lumen.books.libraryCheckUnavailable': 'Kitaplık kontrolü yapılamıyor',
+  'lumen.books.libraryStatusUnknown':
+    'Bu sayfadaki bazı kitaplar, kitaplıkta olup olmadıkları doğrulanamadığı için gizlendi. Bunları görmek için “Tümü” seçeneğine geçin.',
+  'lumen.books.loadError': 'Kitaplar yüklenemedi',
+  'lumen.books.loadMoreBooks': 'Daha fazla kitap yükle',
+  'lumen.books.loadMoreError': 'Daha fazla sonuç yüklenemedi.',
+  'lumen.books.loadingMore': 'Daha fazla sonuç yükleniyor…',
+  'lumen.books.newReleases': 'Yeni çıkanlar',
+  'lumen.books.noFormatInLibrary': 'Bu kütüphanede {format} bulunmuyor.',
+  'lumen.books.noMatches': 'Bu görünüme uyan kitap yok.',
+  'lumen.books.notYet': 'Henüz değil',
+  'lumen.books.overview': 'Genel bakış',
+  'lumen.books.recommendations': 'Kitap önerileri',
+  'lumen.books.retry': 'Tekrar dene',
+  'lumen.books.rowLoadError': 'Bu satır yüklenemedi',
+  'lumen.books.search': 'Ara: {catalog}…',
+  'lumen.books.searchAudiobooks': 'sesli kitaplar ve seslendirenler',
+  'lumen.books.searchBooks': 'kitaplar ve yazarlar',
+  'lumen.books.searchBooksButton': 'Kitap ara',
+  'lumen.books.seeAll': 'Tümünü gör',
+  'lumen.books.sort': 'Sırala',
+  'lumen.books.sort.fewestEditions': 'En az baskısı olanlar',
+  'lumen.books.sort.leastPopular': 'En az popüler olanlar',
+  'lumen.books.sort.lowestRated': 'En düşük puanlılar',
+  'lumen.books.sort.mostEditions': 'En çok baskısı olanlar',
+  'lumen.books.sort.newest': 'En yeniler',
+  'lumen.books.sort.oldest': 'En eskiler',
+  'lumen.books.sort.popular': 'Popüler',
+  'lumen.books.sort.random': 'Rastgele',
+  'lumen.books.sort.rating': 'Puan',
+  'lumen.books.sort.trending': 'Yükselişte',
+  'lumen.books.sortBy': 'Sıralama ölçütü…',
+  'lumen.books.topRated': 'En yüksek puanlılar',
+  'lumen.books.viewAllSeriesResults': 'Tüm kitap serisi sonuçlarını gör',
+  'lumen.browse.4k': '4K',
+  'lumen.browse.4kUnavailable': '4K içerik keşfi kullanılamıyor',
+  'lumen.browse.all': 'Tümü',
+  'lumen.browse.allLanguages': 'Tüm diller',
+  'lumen.browse.allSoFar': 'Şimdilik bu kadar',
+  'lumen.browse.any': 'Fark etmez',
+  'lumen.browse.anyCountry': 'Ülke fark etmez',
+  'lumen.browse.anyNetwork': 'Yayıncı fark etmez',
+  'lumen.browse.anyRating': 'Puan fark etmez',
+  'lumen.browse.anyStatus': 'Durum fark etmez',
+  'lumen.browse.applyFilters': 'Filtreleri uygula',
+  'lumen.browse.applyTitle': 'Başlığı uygula',
+  'lumen.browse.availability': 'Mevcut olma durumu',
+  'lumen.browse.availabilityQuality': 'Mevcut sürümün kalitesi',
+  'lumen.browse.availabilitySettings': 'erişilebilirlik ayarları',
+  'lumen.browse.browseBy': 'Göz atma ölçütü',
+  'lumen.browse.browseGenres': 'Türlere göz at',
+  'lumen.browse.checkedPopular':
+    '{media} arasından en popüler {count} içerik kontrol edildi.',
+  'lumen.browse.clearFilters': 'Keşfet filtrelerini temizle',
+  'lumen.browse.filters': 'Filtreler',
+  'lumen.browse.filtersDone': 'Sonuçları göster',
+  'lumen.browse.removeFilter': '{name} filtresini kaldır',
+  'lumen.browse.notFilter': '{name} hariç',
+  'lumen.browse.activeFilters': 'Etkin filtreler',
+  'lumen.filters.clearAll': 'Tümünü temizle',
+  'lumen.search.someSourcesFailed': 'Bazı kaynaklar yanıt vermedi ({sources}).',
+  'lumen.search.source.books': 'Kitaplar',
+  'lumen.search.source.comics': 'Çizgi romanlar',
+  'lumen.search.source.titles': 'Filmler, diziler ve müzik',
+  'lumen.search.source.some': 'bazı sağlayıcılar',
+  'lumen.detail.moreActions': 'Diğer işlemler',
+  'lumen.detail.more': 'Daha fazla',
+  'lumen.detail.close': 'Kapat',
+  'lumen.detail.showMore': 'Daha fazla göster',
+  'lumen.detail.showLess': 'Daha az göster',
+  'lumen.account.jumpTo': 'Şuraya git',
+  'lumen.account.importLists': 'Listeleri içe aktar',
+  'lumen.me.importLists': 'Listeleri içe aktar',
+  'lumen.me.importListsHelp':
+    'IMDb izleme listeleri, Goodreads ve Hardcover rafları',
+  'lumen.music.player.hearth': 'Hearth uygulaması',
+  'lumen.music.player.hearthHelp':
+    'İçeriği bu telefondaki Hearth uygulamasında açar.',
+  'lumen.music.backToDiscover': 'Keşfet’e dön',
+  'lumen.adminSettings.musicAppsTitle': 'Müzik uygulamaları',
+  'lumen.adminSettings.musicAppsHelp':
+    'Kullanıcıların müzik çalmak için seçebileceği uygulamalar. Aurral yalnızca bir Aurral hizmeti yapılandırılmışsa, Hearth ise yalnızca Android telefonlarda sunulur. Hiçbiri etkin değilse Çal düğmesi devre dışı kalır, ancak şarkıların önizlemeleri kullanılabilir.',
+  'lumen.adminSettings.musicDefaultApp': 'Varsayılan uygulama',
+  'lumen.adminSettings.youPageTitle': 'Siz sayfası',
+  'lumen.adminSettings.youPageHelp':
+    'Yönetici olmayan kullanıcıların Siz sayfasında neleri göreceğini belirler. Kimse erişimini kaybetmesin diye yöneticiler her zaman her şeyi görür. Bir ayar gizlendiğinde kullanıcının kayıtlı seçimi, kayıtlı seçim yoksa varsayılan değer korunur.',
+  'lumen.adminSettings.youPageHide': 'Siz sayfasını gizle',
+  'lumen.adminSettings.youPageHideHelp':
+    'Telefonlarda Siz sekmesini gizler. Profilim ve Oturumu kapat seçenekleri menüde kalır.',
+  'lumen.adminSettings.youPageShow': '{section} bölümünü göster',
+  'lumen.podcasts.followingFilter': 'Takip ettiklerim',
+  'lumen.podcasts.filterAll': 'Tümü',
+  'lumen.podcasts.filterFollowing': 'Takip ettiklerim',
+  'lumen.podcasts.filterNotFollowing': 'Takip etmediklerim',
+  'lumen.podcasts.noneFollowed':
+    'Henüz bu programlardan hiçbirini takip etmiyorsunuz.',
+  'lumen.podcasts.allFollowed':
+    'Buradaki tüm programları zaten takip ediyorsunuz.',
+  'lumen.browse.clearNetwork': 'Yayıncı filtresini kaldır: {name}',
+  'lumen.browse.clearStudio': 'Stüdyo filtresini kaldır: {name}',
+  'lumen.browse.clearSubjectTags': 'Konu etiketlerini temizle',
+  'lumen.browse.contentRating': 'Yaş sınıflandırması',
+  'lumen.browse.countries': 'ülkeler',
+  'lumen.browse.countryOfOrigin': 'Yapım ülkesi',
+  'lumen.browse.excludeStatus': 'Durumu hariç tut',
+  'lumen.browse.excludeStudio': 'Stüdyoyu hariç tut',
+  'lumen.browse.filterByTitle': 'Ada göre filtrele',
+  'lumen.browse.follow': 'Takip et: {name}',
+  'lumen.browse.genreArtwork': 'tür görselleri',
+  'lumen.browse.genres': 'türler',
+  'lumen.browse.hd': 'HD',
+  'lumen.browse.libraryOrder': 'Kitaplık sırası',
+  'lumen.browse.loadFailed': 'Yüklenemedi: {what}',
+  'lumen.browse.loadMoreFailure': 'Daha fazla sonuç yüklenemedi.',
+  'lumen.browse.loadingMore': 'Daha fazla sonuç yükleniyor…',
+  'lumen.browse.loadingStreamingRegion': 'Yayın bölgesi yükleniyor…',
+  'lumen.browse.lookFurther': 'Aramaya devam et',
+  'lumen.browse.moreFilters': 'Daha fazla filtre',
+  'lumen.browse.movieGenreHeading': 'Film türleri',
+  'lumen.browse.movieHeading': 'Filmler',
+  'lumen.browse.network': 'Yayıncı',
+  'lumen.browse.noGenres': 'Tür bulunamadı.',
+  'lumen.browse.noneFoundYet': 'Henüz sonuç bulunamadı',
+  'lumen.browse.notOnServer': '{server} sunucusunda yok',
+  'lumen.browse.nothingHere': 'Burada bir şey yok',
+  'lumen.browse.onServer': '{server} sunucusunda var',
+  'lumen.browse.originalLanguage': 'Orijinal dil',
+  'lumen.browse.originalLanguages': 'orijinal diller',
+  'lumen.browse.productionStudios': 'Yapım stüdyoları',
+  'lumen.browse.range.apply': 'Uygula: {name}',
+  'lumen.browse.range.clear': 'Temizle: {name}',
+  'lumen.browse.range.dates.high': 'En geç bu tarihte yayımlananlar',
+  'lumen.browse.range.dates.label': 'Yayın tarihi filtresi',
+  'lumen.browse.range.dates.low': 'En erken bu tarihte yayımlananlar',
+  'lumen.browse.range.dates.name': 'Yayın tarihleri',
+  'lumen.browse.range.from': 'Başlangıç',
+  'lumen.browse.range.invalidOrder': 'Alt sınır, üst sınırı aşamaz.',
+  'lumen.browse.range.invalidSavedDate':
+    'Kaydedilen tarih filtresi geçersiz bir tarih içeriyor. Geçerli bir tarih girin veya filtreyi temizleyin.',
+  'lumen.browse.range.rating.high': 'En yüksek puan',
+  'lumen.browse.range.rating.label': 'TMDB puan filtresi',
+  'lumen.browse.range.rating.low': 'En düşük puan',
+  'lumen.browse.range.rating.name': 'Puan',
+  'lumen.browse.range.runtime.high': 'En uzun süre (dakika)',
+  'lumen.browse.range.runtime.label': 'Süre filtresi',
+  'lumen.browse.range.runtime.low': 'En kısa süre (dakika)',
+  'lumen.browse.range.runtime.name': 'Süre',
+  'lumen.browse.range.to': '–',
+  'lumen.browse.range.toPlaceholder': 'Bitiş',
+  'lumen.browse.range.votes.high': 'En yüksek oy sayısı',
+  'lumen.browse.range.votes.label': 'TMDB oy sayısı filtresi',
+  'lumen.browse.range.votes.low': 'En düşük oy sayısı',
+  'lumen.browse.range.votes.name': 'Oy sayısı',
+  'lumen.browse.ratingRange': '{low} – {high}',
+  'lumen.browse.searchMovies': 'Film ara…',
+  'lumen.browse.searchSeries': 'Dizi ara…',
+  'lumen.browse.seriesGenreHeading': 'Dizi türleri',
+  'lumen.browse.seriesHeading': 'Diziler',
+  'lumen.browse.seriesStatus': 'Dizi durumu',
+  'lumen.browse.seriesStatusOption.0': 'Devam ediyor',
+  'lumen.browse.seriesStatusOption.1': 'Planlandı',
+  'lumen.browse.seriesStatusOption.2': 'Yapım aşamasında',
+  'lumen.browse.seriesStatusOption.3': 'Sona erdi',
+  'lumen.browse.seriesStatusOption.4': 'İptal edildi',
+  'lumen.browse.seriesStatusOption.5': 'Pilot bölüm',
+  'lumen.browse.showHdResults': 'HD sonuçları göster',
+  'lumen.browse.sort': 'Sırala',
+  'lumen.browse.sortOption.earliestReleaseDate':
+    'Yayın tarihi (eskiden yeniye)',
+  'lumen.browse.sortOption.fewestVotes': 'En az oy alanlar',
+  'lumen.browse.sortOption.highestRevenue': 'En yüksek hasılat',
+  'lumen.browse.sortOption.latestReleaseDate': 'Yayın tarihi (yeniden eskiye)',
+  'lumen.browse.sortOption.leastPopular': 'En az popüler olanlar',
+  'lumen.browse.sortOption.lowestRated': 'En düşük puanlılar',
+  'lumen.browse.sortOption.lowestRevenue': 'En düşük hasılat',
+  'lumen.browse.sortOption.mostVotes': 'En çok oy alanlar',
+  'lumen.browse.sortOption.newest': 'En yeniler',
+  'lumen.browse.sortOption.oldest': 'En eskiler',
+  'lumen.browse.sortOption.popular': 'Popüler',
+  'lumen.browse.sortOption.titleAZ': 'Özgün başlık (A–Z)',
+  'lumen.browse.sortOption.titleZA': 'Özgün başlık (Z–A)',
+  'lumen.browse.sortOption.topRated': 'En yüksek puanlı',
+  'lumen.browse.streamingServices': 'Yayın servisleri',
+  'lumen.browse.subjectTags': 'Konu etiketleri',
+  'lumen.browse.subtitle.hoverOneClick':
+    'Tek tıklamayla talep etmek için imleci afişin üzerine getirin.',
+  'lumen.browse.subtitle.hoverRequest':
+    'Talep etmek için imleci afişin üzerine getirin.',
+  'lumen.browse.subtitle.openPoster': 'Talep etmek için afişi açın.',
+  'lumen.browse.subtitle.selectedSeasons':
+    'Her dizinin sayfasında istediğiniz sezonları seçin.',
+  'lumen.browse.subtitle.serverAvailability':
+    '{server} sunucusundaki tüm içerikler yeşil onay işaretiyle gösterilir.',
+  'lumen.browse.subtitle.tapOneTap':
+    'Tek dokunuşla talep etmek için afişteki + simgesine dokunun.',
+  'lumen.browse.subtitle.tapRequest':
+    'Talep etmek için afişteki + simgesine dokunun.',
+  'lumen.browse.subtitle.wholeSeries':
+    'Talep, dizinin tüm sezonlarını kapsar. Yalnızca bazı sezonları mı istiyorsunuz? Dizinin sayfasında istemediğiniz sezonların işaretini kaldırın.',
+  'lumen.browse.title': 'Başlık',
+  'lumen.browse.tryFilters': 'Filtreleri değiştirmeyi deneyin.',
+  'lumen.browse.useSavedDefault': 'Kayıtlı varsayılanı kullan',
+  'lumen.bulkBooks.advancedOptions': 'Gelişmiş talep seçenekleri',
+  'lumen.bulkBooks.audiobook': 'Sesli kitap',
+  'lumen.bulkBooks.bookService': 'Kitap servisi',
+  'lumen.bulkBooks.bookServices': 'kitap servisleri',
+  'lumen.bulkBooks.close': 'Kapat',
+  'lumen.bulkBooks.ebook': 'E-kitap',
+  'lumen.bulkBooks.format': 'Biçim',
+  'lumen.bulkBooks.ineligible': 'Kitaplıkta, talep edilmiş veya engellenmiş',
+  'lumen.bulkBooks.loadMore': 'Daha fazla kitap yükle',
+  'lumen.bulkBooks.loadMoreFailure': 'Daha fazla kitap yüklenemedi.',
+  'lumen.bulkBooks.loadingServiceOptions':
+    'Kitap servisi seçenekleri yükleniyor…',
+  'lumen.bulkBooks.me': 'Kendim',
+  'lumen.bulkBooks.metadataProfile': 'Meta veri profili',
+  'lumen.bulkBooks.optionsLoadFailed': 'Kitap talebi seçenekleri yüklenemedi.',
+  'lumen.bulkBooks.qualityProfile': 'Kalite profili',
+  'lumen.bulkBooks.requestAs': 'Kimin adına',
+  'lumen.bulkBooks.requestTags': 'Talep etiketleri',
+  'lumen.bulkBooks.resultSummary':
+    '{created} kitap talep edildi, {skipped} kitap atlandı, {failed} kitap için talep başarısız oldu.',
+  'lumen.bulkBooks.rootFolder': 'Kök klasör',
+  'lumen.bulkBooks.selectedCount': '{selected} / {limit} seçili',
+  'lumen.bulkBooks.serviceOptions': 'kitap servisi seçenekleri',
+  'lumen.bulkBooks.submit': 'Seçili kitapları talep et',
+  'lumen.bulkBooks.submitFailure': 'Toplu talep gönderilemedi.',
+  'lumen.bulkBooks.title': 'Kitap talep et',
+  'lumen.bulkBooks.useDefault': 'Varsayılanı kullan',
+  'lumen.calendar.allMonitored': 'Takip edilen tüm yayınlar',
+  'lumen.calendar.allSources': 'tüm yayın kaynakları',
+  'lumen.calendar.audiobook': 'Sesli kitap',
+  'lumen.calendar.available': 'Mevcut',
+  'lumen.calendar.category.game': 'PC oyunu',
+  'lumen.calendar.category.modern': 'Modern emülasyon',
+  'lumen.calendar.category.retro': 'Retro emülasyon',
+  'lumen.calendar.changedFrom':
+    'Tarih, {changed} tarihinde {previous} yerine {date} olarak değiştirildi.',
+  'lumen.calendar.changedTo': '{changed} tarihinde {date} olarak',
+  'lumen.calendar.dateType.albumRelease': 'Albüm yayını',
+  'lumen.calendar.dateType.bookRelease': 'Kitap yayını',
+  'lumen.calendar.dateType.digitalRelease': 'Dijital yayın',
+  'lumen.calendar.dateType.episodeRelease': 'Bölüm yayını',
+  'lumen.calendar.dateType.gameRelease': 'Oyunun çıkışı',
+  'lumen.calendar.dateType.issueRelease': 'Sayı yayını',
+  'lumen.calendar.dateType.physicalRelease': 'Fiziksel sürüm',
+  'lumen.calendar.dateType.theatricalRelease': 'Vizyona giriş',
+  'lumen.calendar.description':
+    'İçerik edinme servislerinizde yakında çıkacak filmler, diziler, müzikler, kitaplar, çizgi romanlar, dergiler, PC oyunları ve emülasyon oyunları.',
+  'lumen.calendar.episode': '{season}. sezon, {episode}. bölüm',
+  'lumen.calendar.filters': 'Takvim filtreleri',
+  'lumen.calendar.includeUnmonitored': 'Takip edilmeyen içerikleri dahil et',
+  'lumen.calendar.invalidResponse': 'Yayın takviminden geçersiz yanıt alındı.',
+  'lumen.calendar.loading': 'Yayınlar yükleniyor…',
+  'lumen.calendar.media.albums': 'Müzik albümleri',
+  'lumen.calendar.media.allMedia': 'Tüm medya',
+  'lumen.calendar.media.books': 'Kitaplar',
+  'lumen.calendar.media.comics': 'Çizgi romanlar',
+  'lumen.calendar.media.games': 'Oyunlar ve emülasyon',
+  'lumen.calendar.media.magazines': 'Dergiler',
+  'lumen.calendar.media.movies': 'Filmler',
+  'lumen.calendar.media.series': 'Diziler',
+  'lumen.calendar.mediaType': 'Medya türü',
+  'lumen.calendar.month': 'Ay',
+  'lumen.calendar.myRequests': 'Taleplerim',
+  'lumen.calendar.nextMonth': 'Sonraki ay',
+  'lumen.calendar.noMatches': 'Bu ay için seçili kapsama uyan yayın yok.',
+  'lumen.calendar.noReturned':
+    'Yanıt veren kaynaklardan hiç yayın bilgisi alınmadı.',
+  'lumen.calendar.partialSources':
+    'Bazı yayın kaynaklarına erişilemedi. Bu kaynaklardaki yayınlar takvimde eksik olabilir.',
+  'lumen.calendar.partialTitle': 'Bazı yayın kaynaklarına ulaşılamadı.',
+  'lumen.calendar.partialBody': 'Bu kaynaklardaki yayınlar eksik olabilir.',
+  'lumen.calendar.previousMonth': 'Önceki ay',
+  'lumen.calendar.releases': 'yayın',
+  'lumen.calendar.requestedFor': '{platform} için talep edildi',
+  'lumen.calendar.retryFailed':
+    'Yeniden deneme başarısız oldu: {error} Önceki sonuçlar gösteriliyor.',
+  'lumen.calendar.scope': 'Kapsam',
+  'lumen.calendar.showMore': 'Daha fazla yayın göster',
+  'lumen.calendar.title': 'Yayın takvimi',
+  'lumen.calendar.truncated':
+    'Sonuç sınırına ulaşıldı. Daha fazla yayın görmek için bir medya türü seçin.',
+  'lumen.calendar.upcoming': 'Yakında',
+  'lumen.cards.titleView': 'Başlık görünümü',
+  'lumen.cards.titleViewAction': '{view}: {action}',
+  'lumen.cards.titleViewAlways': 'Afiş başlıklarını her zaman göster',
+  'lumen.cards.titleViewOnHover':
+    'Afiş başlıklarını imleç üzerindeyken veya odaklandığında göster',
+  'lumen.cards.outOn': 'Yayın tarihi: {date}',
+  'lumen.cards.requestEarly': 'Erken talep et',
+  'lumen.cards.ebook': 'e-kitap',
+  'lumen.cards.audiobook': 'sesli kitap',
+  'lumen.cards.requestFormat': 'Talep et: {format}',
+  'lumen.cards.requestAnyway': 'Yine de talep et',
+  'lumen.cards.bookRequested': 'Talep edildi: {title} · {format}',
+  'lumen.cards.requestBookAnywayLabel':
+    '{title} için yine de talep gönder; kütüphanede olup olmadığı bilinmiyor',
+  'lumen.cards.requestBookFormatLabel': '{title} ({format}) için talep gönder',
+  'lumen.cards.listen': 'Dinle',
+  'lumen.cards.read': 'Oku',
+  'lumen.cards.chooseNarrator': 'Seslendiren kişiyi seç',
+  'lumen.requestSummary.season': 'Sezon {numbers}',
+  'lumen.requestSummary.seasons': 'Sezonlar {numbers}',
+  'lumen.requestSummary.title4k': '{title} (4K)',
+  'lumen.requestSummary.requestedSeasons': 'Talep edildi: {title} · {seasons}',
+  'lumen.requestSummary.submitted': '{title} için talep gönderildi',
+  'lumen.requestSummary.approvalRequested': '{title} için onay istendi',
+  'lumen.requestSummary.movieRequested': 'Talep edildi: {title}',
+  'lumen.requestSummary.movieRequested4k': '4K olarak talep edildi: {title}',
+  'lumen.requestSummary.episodesRequested':
+    '{title} için bölüm talebi gönderildi',
+  'lumen.category.adminHelp':
+    'Bir yönetici bu kategoriyi SeerrNG’de Ayarlar › Genel › Medya kategorileri bölümünden etkinleştirebilir.',
+  'lumen.category.backDiscover': 'Keşfet’e dön',
+  'lumen.category.disabledForAccount': 'Bu kategori hesabınız için devre dışı.',
+  'lumen.clientTokens.access': 'Erişim',
+  'lumen.clientTokens.copied': 'Belirteç kopyalandı.',
+  'lumen.clientTokens.copyFailure': 'Belirteci alandan elle kopyalayın.',
+  'lumen.clientTokens.copyToken': 'Belirteci kopyala',
+  'lumen.clientTokens.createFailure':
+    'Belirtecin oluşturulduğu doğrulanamadı. Tekrar denemeden önce belirteç listenizi kontrol edin.',
+  'lumen.clientTokens.createToken': 'Belirteç oluştur',
+  'lumen.clientTokens.day': '{count} gün',
+  'lumen.clientTokens.days': '{count} gün',
+  'lumen.clientTokens.description':
+    'Hesabınızın Keşfet veya Talep yetkileriyle bir istemci bağlayın. Aynı anda en fazla on geçerli belirteciniz olabilir. Parolanızı değiştirirseniz bu belirteçler geçersiz olur.',
+  'lumen.clientTokens.discover': 'Keşfet',
+  'lumen.clientTokens.discoverAndRequest': 'Keşfet ve Talep',
+  'lumen.clientTokens.discoverOnly': 'Yalnızca Keşfet',
+  'lumen.clientTokens.dismissToken': 'Belirteç ekranını kapat',
+  'lumen.clientTokens.empty': 'Henüz istemci belirteci yok.',
+  'lumen.clientTokens.expired': 'Süresi doldu',
+  'lumen.clientTokens.expires': 'Geçerlilik sonu',
+  'lumen.clientTokens.expiresAfter': 'Geçerlilik süresi',
+  'lumen.clientTokens.keepToken': 'Belirteci koru',
+  'lumen.clientTokens.limitReached':
+    'Yeni bir belirteç oluşturmadan önce mevcut istemci belirteçlerinden birini iptal edin.',
+  'lumen.clientTokens.loadFailureTitle': 'İstemci belirteçleri yüklenemedi',
+  'lumen.clientTokens.loadForbidden': 'Bu işlemi yapma yetkiniz yok.',
+  'lumen.clientTokens.loadNetworkFailure':
+    'Sunucuya ulaşılamadı. Bağlantınızı kontrol edip tekrar deneyin.',
+  'lumen.clientTokens.loadOffline':
+    'Çevrimdışısınız. Bağlantınızı kontrol edip tekrar deneyin.',
+  'lumen.clientTokens.loadRateLimited':
+    'Çok fazla istek gönderildi. Bir dakika bekleyip tekrar deneyin.',
+  'lumen.clientTokens.loadServerFailure':
+    'Sunucuda bir sorun oluştu. Biraz sonra tekrar deneyin.',
+  'lumen.clientTokens.loadSessionExpired':
+    'Oturumunuz sona erdi. Yeniden giriş yapın.',
+  'lumen.clientTokens.loadTimeout':
+    'Sunucu zamanında yanıt vermedi. Tekrar deneyin.',
+  'lumen.clientTokens.loadUnknownFailure': 'Yüklenemedi',
+  'lumen.clientTokens.loading': 'İstemci belirteçleri yükleniyor…',
+  'lumen.clientTokens.newToken': 'Yeni belirteç',
+  'lumen.clientTokens.newTokenLabel': 'Yeni istemci belirteci',
+  'lumen.clientTokens.request': 'Talep',
+  'lumen.clientTokens.requestOnly': 'Yalnızca Talep',
+  'lumen.clientTokens.retry': 'Tekrar dene',
+  'lumen.clientTokens.revoke': 'İptal et',
+  'lumen.clientTokens.revokeBody':
+    '“{name}” belirtecinin erişimi hemen kesilecek.',
+  'lumen.clientTokens.revokeFailure':
+    'Belirtecin iptal edildiği doğrulanamadı. Tekrar denemeden önce listeyi yenileyin.',
+  'lumen.clientTokens.revokeNamed': '“{name}” belirtecini iptal et',
+  'lumen.clientTokens.revokeTitle': 'Bu belirteç iptal edilsin mi?',
+  'lumen.clientTokens.revokeToken': 'Belirteci iptal et',
+  'lumen.clientTokens.revoked': 'Belirteç iptal edildi.',
+  'lumen.clientTokens.secretShownOnce':
+    'Bu belirteci şimdi kopyalayın. SeerrNG bu belirteci yalnızca bir kez gösterir.',
+  'lumen.clientTokens.title': 'İstemci belirteçleri',
+  'lumen.clientTokens.tokenName': 'Belirteç adı',
+  'lumen.clientTokens.yourTokens': 'Belirteçleriniz',
+  'lumen.collectors.description':
+    'Takip ettiğiniz koleksiyoncuların paylaştığı müzik yayınları. Her yayının neden burada gösterildiğini görebilirsiniz.',
+  'lumen.collectors.empty':
+    'Takip ettiğiniz koleksiyoncular henüz bir şey paylaşmadı.',
+  'lumen.collectors.followArtist': 'Sanatçının yayınlarını takip et',
+  'lumen.collectors.followFailed': 'Sanatçı takip edilemedi.',
+  'lumen.collectors.followNotConfirmed': 'Takip işlemi doğrulanamadı.',
+  'lumen.collectors.followedNotice': 'Sanatçı takip listenize eklendi.',
+  'lumen.collectors.following': 'Takip ettiklerim',
+  'lumen.collectors.followingProgress': 'Takip ediliyor…',
+  'lumen.collectors.noAlbum': 'Katalogdaki hiçbir albümle eşleşmedi',
+  'lumen.collectors.openAlbum': 'Albümü aç',
+  'lumen.collectors.openSettings': 'Soulseek ayarlarını aç',
+  'lumen.collectors.sharedMany':
+    '{count} güvenilir koleksiyoncu tarafından paylaşıldı',
+  'lumen.collectors.sharedOne':
+    '{count} güvenilir koleksiyoncu tarafından paylaşıldı',
+  'lumen.collectors.title': 'Koleksiyoncu seçkileri',
+  'lumen.collectors.unavailable':
+    "Koleksiyoncu seçkileri için slskdN'de sosyal federasyonun etkin olması gerekir. Bir yönetici, Ayarlar → Hizmetler bölümünden slskdN'yi bağlayabilir.",
+  'lumen.collectors.what': 'koleksiyoncu seçkileri',
+  'lumen.common.request': 'Talep et',
+  'lumen.common.requestFailed': 'Talep gönderilemedi.',
+  'lumen.common.requestSubmitted': 'Talep gönderildi.',
+  'lumen.common.retry': 'Yeniden dene',
+  'lumen.detail.advancedOptions': 'Gelişmiş talep seçenekleri',
+  'lumen.detail.confirmPinFailure':
+    'Kaydedilen {preference} tercihi doğrulanamadı.',
+  'lumen.detail.creditPreference': 'katkıda bulunanlar',
+  'lumen.detail.crew': 'Yapım ekibi',
+  'lumen.detail.default': 'varsayılan',
+  'lumen.detail.folder': 'Klasör',
+  'lumen.detail.ignoreQuota': 'Talep kotasını yok say',
+  'lumen.detail.keepOpen': '{label} bölümünü açık tut',
+  'lumen.detail.loadMovie': 'Bu film yüklenemedi',
+  'lumen.detail.loadSeries': 'Bu dizi yüklenemedi',
+  'lumen.detail.movieDetails': 'Film ayrıntıları',
+  'lumen.detail.movieDetailsPreference': 'film ayrıntıları',
+  'lumen.movie.collection': 'Koleksiyon',
+  'lumen.movie.collectionSize': 'Koleksiyon boyutu: {count} film',
+  'lumen.movie.collectionLoading': 'Koleksiyon ayrıntıları yükleniyor…',
+  'lumen.movie.collectionLoadFailed': 'Koleksiyon ayrıntıları yüklenemedi.',
+  'lumen.detail.tvDetails': 'Dizi ayrıntıları',
+  'lumen.detail.tvDetailsPreference': 'dizi ayrıntıları',
+  'lumen.detail.bookDetails': 'Kitap ayrıntıları',
+  'lumen.detail.bookDetailsPreference': 'kitap ayrıntıları',
+  'lumen.detail.albumDetails': 'Albüm ayrıntıları',
+  'lumen.detail.albumDetailsPreference': 'albüm ayrıntıları',
+  'lumen.detail.artistListPreference': 'sanatçı listesi',
+  'lumen.detail.collectionPreference': 'koleksiyon',
+  'lumen.bookDetail.collectionTitle': 'Koleksiyon',
+  'lumen.bookDetail.collectionSize': 'Koleksiyon boyutu: {count} kitap',
+  'lumen.bookDetail.loadingCollection': 'Koleksiyon yükleniyor…',
+  'lumen.detail.languageProfile': 'Dil profili',
+  'lumen.detail.loadingServers': 'Sunucular yükleniyor…',
+  'lumen.detail.me': 'Ben',
+  'lumen.detail.metadataLanguage': 'Meta veri dili',
+  'lumen.detail.noCredits': 'Oyuncu ve ekip bilgileri yok.',
+  'lumen.detail.noServer':
+    'Seçilebilecek {service} sunucusu yok. SeerrNG varsayılan ayarlarını kullanır.',
+  'lumen.detail.noSubjectTags': 'Konu etiketi yok.',
+  'lumen.detail.overview': 'Genel bakış',
+  'lumen.detail.overviewUnavailable': 'Genel bakış mevcut değil',
+  'lumen.detail.overviewPreference': 'genel bakış',
+  'lumen.detail.openFullCast': 'Tüm oyuncu kadrosunu göster',
+  'lumen.detail.openFullCrew': 'Tüm yapım ekibini göster',
+  'lumen.detail.quality': 'Kalite',
+  'lumen.detail.requestAs': 'Adına talep et',
+  'lumen.detail.requestTags': 'Talep etiketleri',
+  'lumen.detail.savePinFailure':
+    '“{preference}” tercihi kaydedilemedi. Tekrar deneyin.',
+  'lumen.detail.seasonOrder': 'Sezon sırası',
+  'lumen.detail.server': 'Sunucu',
+  'lumen.detail.showAllCredits': 'Kadrodaki {count} kişinin tümünü göster',
+  'lumen.detail.showFewerCredits': 'Kadroyu daralt',
+  'lumen.detail.showSubjectTags': 'Konu etiketlerini göster',
+  'lumen.detail.sonarrDefault': 'Sonarr varsayılanı',
+  'lumen.detail.starring': 'Başroldekiler',
+  'lumen.detail.subjectTagPreference': 'konu etiketi',
+  'lumen.detail.subjectTags': 'Konu etiketleri',
+  'lumen.detail.trailer': 'Fragman',
+  'lumen.discover.added': 'Eklenme tarihi: {date}',
+  'lumen.discover.browseByGenre': 'Türe göre göz at',
+  'lumen.discover.discoverTitles': 'İçerikleri keşfet',
+  'lumen.discover.newOn': '{server} sunucusuna yeni eklenenler',
+  'lumen.discover.noPopularTitles': 'Popüler içerik bulunamadı',
+  'lumen.discover.popularBooks': 'Popüler kitaplar',
+  'lumen.discover.searchVideo': 'Filmler ve diziler…',
+  'lumen.discover.shelfLoadFailed': 'Bu raf yüklenemedi',
+  'lumen.discover.trending': 'Trendler',
+  'lumen.discover.trendingThisWeek': 'Bu haftanın trendleri',
+  'lumen.discoveryAccounts.accountsWhat': 'takip hesapları',
+  'lumen.discoveryAccounts.allowWrites':
+    '{provider} hesabında değişiklik yapmaya izin ver',
+  'lumen.discoveryAccounts.anilistIncomplete':
+    'AniList yetkilendirmesi tamamlanmadı.',
+  'lumen.discoveryAccounts.applicationUrl':
+    'Trakt hesabınızı bağlamak için Lumen’i SeerrNG için yapılandırılan uygulama adresinden açın.',
+  'lumen.discoveryAccounts.askAdministrator':
+    'SeerrNG yöneticinizden entegrasyonu yapılandırmasını isteyin.',
+  'lumen.discoveryAccounts.authorizationCode': '{provider} yetkilendirme kodu',
+  'lumen.discoveryAccounts.authorizeProvider': '{provider} üzerinden yetki ver',
+  'lumen.discoveryAccounts.cancel': 'İptal',
+  'lumen.discoveryAccounts.cancelConnection':
+    '{provider} bağlantısını iptal et',
+  'lumen.discoveryAccounts.completeConnection':
+    '{provider} bağlantısını tamamla',
+  'lumen.discoveryAccounts.configurationWhat':
+    'takip sağlayıcısı yapılandırması',
+  'lumen.discoveryAccounts.connect': '{provider} hesabını bağla',
+  'lumen.discoveryAccounts.connectFailure': '{provider} hesabı bağlanamadı.',
+  'lumen.discoveryAccounts.disconnectBody':
+    'SeerrNG artık bu takip hesabını kullanmayacak.',
+  'lumen.discoveryAccounts.disconnectConfirm': 'Bağlantıyı kes',
+  'lumen.discoveryAccounts.disconnectProvider': '{provider} bağlantısını kes',
+  'lumen.discoveryAccounts.disconnectTitle':
+    '{provider} bağlantısı kesilsin mi?',
+  'lumen.discoveryAccounts.empty': 'Bağlı takip hesabı yok.',
+  'lumen.discoveryAccounts.errorNetwork':
+    'Sunucuya ulaşılamadı. Bağlantınızı kontrol edip tekrar deneyin.',
+  'lumen.discoveryAccounts.errorOffline':
+    'Çevrimdışısınız. Bağlantınızı kontrol edip tekrar deneyin.',
+  'lumen.discoveryAccounts.errorPermission': 'Bu işlemi yapma izniniz yok.',
+  'lumen.discoveryAccounts.errorRateLimit':
+    'Çok fazla istek gönderildi. Bir dakika bekleyip tekrar deneyin.',
+  'lumen.discoveryAccounts.errorServer':
+    'Sunucuda bir sorun oluştu. Biraz bekleyip tekrar deneyin.',
+  'lumen.discoveryAccounts.errorSession':
+    'Oturumunuz sona erdi. Yeniden oturum açın.',
+  'lumen.discoveryAccounts.errorTimeout':
+    'Sunucu zamanında yanıt vermedi. Tekrar deneyin.',
+  'lumen.discoveryAccounts.heading': 'Takip hesapları',
+  'lumen.discoveryAccounts.invalidAniListLink':
+    'Geçersiz AniList yetkilendirme bağlantısı.',
+  'lumen.discoveryAccounts.invalidResponse':
+    'Takip hesabıyla ilgili sunucu yanıtı geçersiz.',
+  'lumen.discoveryAccounts.invalidSimklCode': 'Geçersiz Simkl cihaz kodu.',
+  'lumen.discoveryAccounts.invalidTraktLink':
+    'Geçersiz Trakt yetkilendirme bağlantısı.',
+  'lumen.discoveryAccounts.keepConnected': 'Bağlantıyı koru',
+  'lumen.discoveryAccounts.loading': 'Takip hesapları yükleniyor…',
+  'lumen.discoveryAccounts.openDiscoverySettings': 'Keşfet ayarlarını aç',
+  'lumen.discoveryAccounts.providerUpdateFailure':
+    'Takip hesabı güncellenemedi.',
+  'lumen.discoveryAccounts.reconnect': '{provider} hesabını yeniden bağla',
+  'lumen.discoveryAccounts.setupRequiredPlural':
+    'Bağlantı kurulmadan önce {providers} için kurulum yapılmalı.',
+  'lumen.discoveryAccounts.setupRequiredSingular':
+    'Bağlantı kurulmadan önce {providers} için kurulum yapılmalı.',
+  'lumen.discoveryAccounts.simklExpired':
+    'Simkl yetkilendirmesinin süresi doldu. Yeni bir kod almak için baştan başlayın.',
+  'lumen.discoveryAccounts.simklInstruction':
+    'Simkl’de {code} kodunu girin. Kodun süresi {time} itibarıyla dolacak.',
+  'lumen.discoveryAccounts.startFailure':
+    '{provider} yetkilendirmesi başlatılamadı.',
+  'lumen.discoveryAccounts.traktDenied': 'Trakt yetkilendirmesi reddedildi.',
+  'lumen.discoveryAccounts.traktExpired':
+    'Trakt yetkilendirmesinin süresi doldu. Baştan başlayın.',
+  'lumen.discoveryAccounts.traktIncomplete':
+    'Trakt yetkilendirmesi tamamlanmadı.',
+  'lumen.discoveryRegions.any.language': 'Tüm diller',
+  'lumen.discoveryRegions.any.region': 'Tüm bölgeler',
+  'lumen.discoveryRegions.confirmFailure':
+    'Kaydedilen keşif ayarları doğrulanamadı.',
+  'lumen.discoveryRegions.field.blocklistLanguage': 'Engelleme Listesi dili',
+  'lumen.discoveryRegions.field.blocklistRegion': 'Engelleme Listesi bölgesi',
+  'lumen.discoveryRegions.field.discoverRegion': 'Keşif bölgesi',
+  'lumen.discoveryRegions.field.originalLanguage': 'Orijinal dil',
+  'lumen.discoveryRegions.field.streamingRegion': 'Yayın bölgesi',
+  'lumen.discoveryRegions.languages': 'diller',
+  'lumen.discoveryRegions.loading': 'Keşif bölgesi ayarları yükleniyor…',
+  'lumen.discoveryRegions.regions': 'Bölgeler',
+  'lumen.discoveryRegions.save': 'Keşif bölgesi ayarlarını kaydet',
+  'lumen.discoveryRegions.saveFailure': 'Keşif bölgesi ayarları kaydedilemedi.',
+  'lumen.discoveryRegions.saved': 'Keşif bölgesi ayarları kaydedildi.',
+  'lumen.discoveryRegions.settings': 'keşif bölgesi ayarları',
+  'lumen.discoveryRegions.title': 'Keşif bölgeleri ve dilleri',
+  'lumen.discoveryRegions.visibility.hideAvailable': 'Mevcut içerikleri gizle',
+  'lumen.discoveryRegions.visibility.hideBlocklisted':
+    'Engelleme Listesi’ndeki içerikleri liste yöneticilerinden gizle',
+  'lumen.discoveryRegions.visibility.hideRequested':
+    'Talep edilen içerikleri gizle',
+  'lumen.discoveryRegions.visibility.includeAdult':
+    'TMDB arama ve keşif sonuçlarına yetişkin içeriklerini dahil et',
+  'lumen.downloads.actionFailed':
+    'İşlem onaylanamadı: {message} Tekrar denemeden önce mevcut uyarıyı kontrol edin.',
+  'lumen.downloads.page': 'Sayfa {page}',
+  'lumen.downloads.previewFailed': 'Bu dosyaların önizlemesi gösterilemedi.',
+  'lumen.downloads.previewLoading': 'Dosya önizlemesi yükleniyor…',
+  'lumen.downloads.searchFailed':
+    'Bu hizmetin kütüphanesinde arama yapılamadı.',
+  'lumen.error.loadFailed': 'Bu içerik yüklenemedi.',
+  'lumen.error.loadWhat': 'Yüklenemedi: {what}',
+  'lumen.error.what.gameContent': 'oyun sürümleri ve ek içerikler',
+  'lumen.error.what.movieProviders': 'film sağlayıcıları',
+  'lumen.error.what.seriesProviders': 'dizi sağlayıcıları',
+  'lumen.error.what.thisPage': 'bu sayfa',
+  'lumen.error.what.platformMatches': 'platform eşleşmeleri',
+  'lumen.error.what.sportarrIntegration': 'Sportarr entegrasyonu',
+  'lumen.error.what.setupSettings': 'kurulum ayarları',
+  'lumen.error.what.setup': 'kurulum',
+  'lumen.error.what.accessRequests': 'TV erişim talepleri',
+  'lumen.error.noPermission': 'Bu işlemi yapma izniniz yok.',
+  'lumen.error.offline':
+    'Çevrimdışısınız. Bağlantınızı kontrol edip tekrar deneyin.',
+  'lumen.error.rateLimited':
+    'Çok fazla istek gönderildi. Bir dakika bekleyip tekrar deneyin.',
+  'lumen.error.requestFailed': 'İstek başarısız oldu. Tekrar deneyin.',
+  'lumen.error.serverProblem':
+    'Sunucuda bir sorun oluştu. Biraz bekleyip tekrar deneyin.',
+  'lumen.error.serverUnreachable':
+    'Sunucuya ulaşılamadı. Bağlantınızı kontrol edip tekrar deneyin.',
+  'lumen.error.sessionEnded': 'Oturumunuz sona erdi. Tekrar giriş yapın.',
+  'lumen.error.timeout': 'Sunucu zamanında yanıt vermedi. Tekrar deneyin.',
+  'lumen.pageBoundary.body':
+    'Lumen’in diğer sayfaları çalışmaya devam ediyor. Tekrar deneyin veya başka bir sayfa seçin.',
+  'lumen.pageBoundary.reload': 'Yeniden yükle',
+  'lumen.pageBoundary.title': 'Bu sayfada bir sorun oluştu',
+  'lumen.followButton.follow': 'Takip et',
+  'lumen.followButton.followFutureVolumes': 'Yeni ciltleri takip et',
+  'lumen.followButton.followNarrator': '{name} adlı anlatıcıyı takip et',
+  'lumen.followButton.followStoryExpansions':
+    'Hikâye genişletmelerini takip et',
+  'lumen.followButton.following': 'Takip ediliyor',
+  'lumen.followButton.confirmFailure':
+    'Takip durumundaki değişiklik doğrulanamadı. Sayfayı yeniden yükleyip tekrar deneyin.',
+  'lumen.followButton.statusRefreshed':
+    'Takip durumu yenilendi. Şu anda sunulan işlemi kontrol edin.',
+  'lumen.followButton.retryStatus': 'Takip durumunu tekrar kontrol et',
+  'lumen.followButton.updateFailed': 'Takip durumu güncellenemedi',
+  'lumen.following.accessRequired':
+    'Takip ettiklerim özelliğini kullanmak için talep oluşturma izni gerekir.',
+  'lumen.following.description':
+    'Takip ettiğiniz kişiler, yapım şirketleri, yayın ağları, türler, anlatıcılar, diziler, oyunlar, sanatçılar ve projeler hakkında size özel haberler. Her haberde neden gösterildiği açıklanır.',
+  'lumen.following.from': 'Kaynak: {subject}',
+  'lumen.following.howBody':
+    'Bir kişiyi, yapım şirketini, yayın ağını, türü, anlatıcıyı, diziyi, oyunu, sanatçıyı veya yama projesini takip etmek için Takip et’e basın. İlk kontrolde, her medya türü için o sırada yakında çıkması beklenen en fazla üç içerik gösterilebilir. Sonraki kontrollerde, kısa süre önce çıkan veya yakında çıkacak yeni içerikler eklenir. SeerrNG yaklaşık 30 dakikada bir kontrol eder. Çıkış tarihinin gösterilmesi, içeriğin kütüphanede bulunacağını garanti etmez. Yalnızca kitaplar için kullanılabilen Otomatik talep seçeneğini açmadığınız sürece adınıza hiçbir içerik talep edilmez.',
+  'lumen.following.howHeading': 'Takip ettiklerim nasıl çalışır?',
+  'lumen.following.loadingSubscriptions': 'Takip listesi yükleniyor…',
+  'lumen.following.loadingUpdates': 'Güncellemeler yükleniyor…',
+  'lumen.following.markAllSeen': 'Tümünü görüldü olarak işaretle ({count})',
+  'lumen.following.markSeen': 'Görüldü olarak işaretle: {title}',
+  'lumen.following.markSeenButton': 'Görüldü olarak işaretle',
+  'lumen.following.nextPage': 'Sonraki sayfa',
+  'lumen.following.noSubscriptions': 'Henüz hiçbir şeyi takip etmiyorsunuz.',
+  'lumen.following.noUpdates': 'Bu sayfada güncelleme yok.',
+  'lumen.following.empty': 'Takip ettiklerinizle ilgili henüz güncelleme yok.',
+  'lumen.following.notifyMe': 'Bana bildir',
+  'lumen.following.previousPage': 'Önceki sayfa',
+  'lumen.following.reason.collectorsAreSharing':
+    'Takip ettiğiniz koleksiyoncular {title} adlı içeriği paylaşıyor.',
+  'lumen.following.reason.fullCastProduction':
+    '{title} için tam kadrolu bir seslendirme var.',
+  'lumen.following.reason.newArtistRelease':
+    '{artist}, {title} adlı çalışmasını yayımladı.',
+  'lumen.following.reason.newBookByAuthor':
+    '{author} yeni bir eser çıkardı: {title}.',
+  'lumen.following.reason.newBookByNarrator':
+    '{narrator} yeni bir sesli kitap seslendiriyor: {title}.',
+  'lumen.following.reason.newExpansion': '{game} için yeni içerik: {title}.',
+  'lumen.following.reason.newFranchiseRelation':
+    '{franchise} evreninde yeni bağlantı: {relation}.',
+  'lumen.following.reason.newNarrationAvailable':
+    '{title} için farklı bir seslendirme var: {narrators}.',
+  'lumen.following.reason.newPatchVersion':
+    '{game} için {project} {version} kullanıma sunuldu.',
+  'lumen.following.reason.newVideoTitle':
+    '{subject} ile ilgili yeni film veya dizi: {title} ({date}).',
+  'lumen.following.reason.newVolumeReleased':
+    '{series} serisinin {language} dilinde yeni bir cildi çıktı: {title}.',
+  'lumen.following.reason.nextVolumeAnnounced':
+    '{series} serisinin bir sonraki cildi {language} dilinde duyuruldu: {title}.',
+  'lumen.following.reason.savedDiscoveryMatch':
+    '“{discovery}” için yeni eşleşme: {attributes}.',
+  'lumen.following.reason.upcomingVideoTitle':
+    '{subject} ile ilgili yakında çıkacak film veya dizi: {title} ({date}).',
+  'lumen.following.reason.videoReleaseDateReached':
+    '{subject} ile ilgili {title} için belirtilen çıkış tarihi ({date}) geçti.',
+  'lumen.following.requestAutomatically': 'Otomatik talep et',
+  'lumen.following.saveFailure': 'Değişiklik kaydedilemedi',
+  'lumen.following.stopFollowing': 'Takibi bırak',
+  'lumen.following.stopFollowingSubject': 'Takibi bırak: {subject}',
+  'lumen.following.updates': 'Sizin için yenilikler',
+  'lumen.following.whatYouFollow': 'Takip ettikleriniz',
+  'lumen.franchise.addError': 'Bağlantı eklenemedi',
+  'lumen.franchise.addRelationship': 'Bağlantı ekle',
+  'lumen.franchise.backToSeries': 'Seriye dön',
+  'lumen.franchise.cancel': 'İptal',
+  'lumen.franchise.catalogueId': 'Katalog kimliği',
+  'lumen.franchise.confidence': 'güven düzeyi',
+  'lumen.franchise.confidence.high': 'yüksek güven',
+  'lumen.franchise.confidence.low': 'düşük güven',
+  'lumen.franchise.confidence.moderate': 'orta düzeyde güven',
+  'lumen.franchise.confirm': 'Onayla',
+  'lumen.franchise.evidence': 'Kanıt',
+  'lumen.franchise.forTitle': '{title} için eser evreni',
+  'lumen.franchise.format.audiobook': 'Sesli kitap',
+  'lumen.franchise.format.ebook': 'E-kitap',
+  'lumen.franchise.group.adaptation': 'Uyarlamalar',
+  'lumen.franchise.group.prequel': 'Ön hikâyeler',
+  'lumen.franchise.group.related': 'İlgili içerikler',
+  'lumen.franchise.group.sequel': 'Devam yapımları',
+  'lumen.franchise.group.sideStory': 'Yan hikâyeler',
+  'lumen.franchise.group.soundtracks': 'Yapım müzikleri',
+  'lumen.franchise.group.source': 'Kaynak eserler',
+  'lumen.franchise.hide': 'Gizle',
+  'lumen.franchise.invalid': 'Geçersiz seri adı.',
+  'lumen.franchise.loading': 'Seri yükleniyor…',
+  'lumen.franchise.mediaType': 'Medya türü',
+  'lumen.franchise.noAniListMatch':
+    'AniList’te eşleşme bulunamadı. Elle eklenen bağlantılar yine de mevcut olabilir.',
+  'lumen.franchise.noRelationships': 'Seriyle ilgili bağlantı bulunamadı.',
+  'lumen.franchise.relatedTitle': 'İlgili eser',
+  'lumen.franchise.relation.adaptation': 'Uyarlama',
+  'lumen.franchise.relation.prequel': 'Ön hikâye',
+  'lumen.franchise.relation.sameFranchise': 'Aynı seriden',
+  'lumen.franchise.relation.sequel': 'Devam yapımı',
+  'lumen.franchise.relation.sideStory': 'Yan hikâye',
+  'lumen.franchise.relation.soundtrack': 'Yapım müziği',
+  'lumen.franchise.relation.sourceMaterial': 'Kaynak eser',
+  'lumen.franchise.relationship': 'Bağlantı',
+  'lumen.franchise.saveRelationship': 'Bağlantıyı kaydet',
+  'lumen.franchise.target.album': 'Albüm',
+  'lumen.franchise.target.anime': 'Anime',
+  'lumen.franchise.target.book': 'Kitap',
+  'lumen.franchise.target.game': 'Oyun',
+  'lumen.franchise.target.manga': 'Manga',
+  'lumen.franchise.target.movie': 'Film',
+  'lumen.franchise.target.novel': 'Roman',
+  'lumen.franchise.target.series': 'Dizi',
+  'lumen.franchise.title': 'Seri',
+  'lumen.franchise.updateError': 'Bağlantı güncellenemedi',
+  'lumen.franchise.validationError':
+    'Bağlantı türünü seçin, ilgili eserin adını ve katalog kimliğini girin.',
+  'lumen.franchise.verified': 'Doğrulandı',
+  'lumen.franchise.what': 'seri',
+  'lumen.gameFinder.browseGames': 'Oyunlara göz at',
+  'lumen.gameFinder.commaSeparated': 'Virgülle ayrılmış',
+  'lumen.gameFinder.deleteCancel': 'Aramayı sakla',
+  'lumen.gameFinder.deleteConfirm': 'Aramayı sil',
+  'lumen.gameFinder.deleteFailure': 'Arama silinemedi.',
+  'lumen.gameFinder.deleteNamedSearch': '{name} adlı aramayı sil',
+  'lumen.gameFinder.deleteTitle': 'Kayıtlı arama silinsin mi?',
+  'lumen.gameFinder.facet.excludeThemes': 'Hariç tutulacak temalar',
+  'lumen.gameFinder.facet.gameModes': 'Oyun modları',
+  'lumen.gameFinder.facet.genres': 'Türler',
+  'lumen.gameFinder.facet.languages': 'Diller',
+  'lumen.gameFinder.facet.perspectives': 'Bakış açıları',
+  'lumen.gameFinder.facet.themes': 'Temalar',
+  'lumen.gameFinder.filter.maxHoursToBeat': 'En fazla kaç saatte biter',
+  'lumen.gameFinder.filter.minYear': 'En erken çıkış yılı',
+  'lumen.gameFinder.invalidResponse': 'Oyun keşfi yanıtı geçersiz.',
+  'lumen.gameFinder.invalidSaved':
+    'Kayıtlı aramalar için alınan yanıt geçersiz.',
+  'lumen.gameFinder.keywords': 'Anahtar kelimeler',
+  'lumen.gameFinder.loadMore': 'Daha fazla sonuç yükle',
+  'lumen.gameFinder.loadingSaved': 'Kayıtlı aramalar yükleniyor…',
+  'lumen.gameFinder.matches': 'Eşleşen sonuçlar',
+  'lumen.gameFinder.matchingGames': 'eşleşen oyun',
+  'lumen.gameFinder.moreGames': 'oyun daha',
+  'lumen.gameFinder.noMatches': 'Bu filtrelere uyan oyun yok.',
+  'lumen.gameFinder.noSaved': 'Henüz kayıtlı arama yok.',
+  'lumen.gameFinder.notify': 'Yeni eşleşmeleri bildir',
+  'lumen.gameFinder.questarrUnavailable':
+    'Oyun bulucu QuestarrNG hizmetine bağlanamadı.',
+  'lumen.gameFinder.runSearch': '{name} aramasını çalıştır',
+  'lumen.gameFinder.saveFailure': 'Arama kaydedilemedi.',
+  'lumen.gameFinder.saveSearch': 'Aramayı kaydet',
+  'lumen.gameFinder.saved': 'Arama kaydedildi.',
+  'lumen.gameFinder.savedSearches': 'Kayıtlı aramalar',
+  'lumen.gameFinder.savedSearchesLower': 'kayıtlı arama',
+  'lumen.gameFinder.searchFailure': 'Oyun araması çalıştırılamadı.',
+  'lumen.gameFinder.searchName': 'Arama adı',
+  'lumen.gameFinder.showMatches': 'Eşleşmeleri göster',
+  'lumen.gameFinder.showingPrevious': '{error} Önceki sonuçlar gösteriliyor.',
+  'lumen.gameFinder.title': 'Oyun bulucu',
+  'lumen.gameLibrary.2Owners': 'En az 2 sahibi olanlar',
+  'lumen.gameLibrary.addAGame': 'Oyun ekle',
+  'lumen.gameLibrary.addGame': 'Oyun ekle',
+  'lumen.gameLibrary.addToMyGames': 'Oyunlarıma ekle',
+  'lumen.gameLibrary.addedAsPrivateBacklogGame':
+    'Yalnızca size görünür şekilde oynanacaklar listenize eklendi.',
+  'lumen.gameLibrary.addingToMyGames': 'Ekleniyor…',
+  'lumen.gameLibrary.allProgress': 'Tüm ilerleme durumları',
+  'lumen.gameLibrary.allSharedGames': 'Paylaşılan tüm oyunlar',
+  'lumen.gameLibrary.allTypes': 'Tüm türler',
+  'lumen.gameLibrary.alreadyInMyGames': 'Zaten Oyunlarım’da',
+  'lumen.gameLibrary.alsoOwnedOutsideSteam': 'Steam dışında da sahip olunan',
+  'lumen.gameLibrary.applyFilters': 'Filtreleri uygula',
+  'lumen.gameLibrary.backlog': 'Oynanacaklar',
+  'lumen.gameLibrary.browseGameCatalogue': 'Oyun kataloğuna göz at',
+  'lumen.gameLibrary.cancel': 'İptal',
+  'lumen.gameLibrary.checkingMyGames': 'Oyunlarım kontrol ediliyor…',
+  'lumen.gameLibrary.completed': 'Tamamlandı',
+  'lumen.gameLibrary.confirmRemoval': 'Kaldırmayı onayla',
+  'lumen.gameLibrary.confirmUnlink': 'Bağlantıyı kaldırmayı onayla',
+  'lumen.gameLibrary.couldNotAddGameToMyGames':
+    'Bu oyun Oyunlarım’a eklenemedi.',
+  'lumen.gameLibrary.couldnTLinkTheGame': 'Oyun bağlanamadı',
+  'lumen.gameLibrary.couldnTRemoveTheGame': 'Oyun kaldırılamadı',
+  'lumen.gameLibrary.couldnTSaveTheGame': 'Oyun kaydedilemedi',
+  'lumen.gameLibrary.couldnTUpdateTheSteamLibrary':
+    'Steam kütüphanesi güncellenemedi',
+  'lumen.gameLibrary.dropped': 'Yarım bırakıldı',
+  'lumen.gameLibrary.edit': 'Düzenle',
+  'lumen.gameLibrary.editNamed': '{name} — düzenle',
+  'lumen.gameLibrary.gameCatalogue': 'oyun kataloğu',
+  'lumen.gameLibrary.gameLibraryPages': 'Oyun kütüphanesi sayfaları',
+  'lumen.gameLibrary.gameLibraryViews': 'Oyun kütüphanesi görünümleri',
+  'lumen.gameLibrary.gameTitle': 'Oyun adı',
+  'lumen.gameLibrary.gameType': 'Oyun türü',
+  'lumen.gameLibrary.householdGames': 'Ev halkının oyunları',
+  'lumen.gameLibrary.lastSynced': 'Son eşitleme: {date} · {count} oyun',
+  'lumen.gameLibrary.linkACatalogueGame': 'Katalogdan oyun bağla',
+  'lumen.gameLibrary.linkGame': 'Oyunu bağla',
+  'lumen.gameLibrary.linkNamed': '{name} — bağla',
+  'lumen.gameLibrary.linkSteamAccount': 'Steam hesabını bağla',
+  'lumen.gameLibrary.loadingGames': 'Oyunlar yükleniyor…',
+  'lumen.gameLibrary.loadingSteamAccountStatus':
+    'Steam hesabının durumu yükleniyor…',
+  'lumen.gameLibrary.minutesPlayed': '{minutes} dakika oynandı',
+  'lumen.gameLibrary.minutesPlayedTogether':
+    'Birlikte {minutes} dakika oynandı',
+  'lumen.gameLibrary.modernConsoles': 'Modern konsollar',
+  'lumen.gameLibrary.myGames': 'Oyunlarım',
+  'lumen.gameLibrary.myGamesLookupFailure': 'Oyunlarım kontrol edilemedi.',
+  'lumen.gameLibrary.nextPage': 'Sonraki sayfa',
+  'lumen.gameLibrary.noGamesFound': 'Oyun bulunamadı.',
+  'lumen.gameLibrary.noLinkableGamesFound': 'Bağlanabilecek oyun bulunamadı.',
+  'lumen.gameLibrary.notMarkedOwned': 'Sahiplik işaretlenmemiş',
+  'lumen.gameLibrary.openMyGames': "Oyunlarım'ı aç",
+  'lumen.gameLibrary.owned': 'Sahip olunan',
+  'lumen.gameLibrary.ownedOnSteam': "Steam'de sahip olunan",
+  'lumen.gameLibrary.ownerCount': 'Sahip olan kişi sayısı',
+  'lumen.gameLibrary.paused': 'Ara verildi',
+  'lumen.gameLibrary.pcGames': 'PC oyunları',
+  'lumen.gameLibrary.platform': 'Platform',
+  'lumen.gameLibrary.played': 'Oynandı',
+  'lumen.gameLibrary.playing': 'Oynanıyor',
+  'lumen.gameLibrary.previousPage': 'Önceki sayfa',
+  'lumen.gameLibrary.private': 'Özel',
+  'lumen.gameLibrary.privateGameLibrary': 'Özel oyun kütüphanesi',
+  'lumen.gameLibrary.privateGameLibraryDescription':
+    'Oyunu özel oyun kütüphanenize ekleyin, ardından ilerlemenizi takip edin ve ev halkınızla paylaşıp paylaşmayacağınıza karar verin.',
+  'lumen.gameLibrary.privateLibrary': 'Özel kütüphane',
+  'lumen.gameLibrary.progress': 'İlerleme',
+  'lumen.gameLibrary.removeGame': 'Oyunu kaldır',
+  'lumen.gameLibrary.requestHistory': 'Talep geçmişi',
+  'lumen.gameLibrary.retroConsoles': 'Retro konsollar',
+  'lumen.gameLibrary.retryMyGamesCheck': 'Oyunlarım kontrolünü yinele',
+  'lumen.gameLibrary.saveChanges': 'Değişiklikleri kaydet',
+  'lumen.gameLibrary.searchCatalogue': 'Katalogda ara',
+  'lumen.gameLibrary.searchGameCatalogue': 'Oyun kataloğunda ara',
+  'lumen.gameLibrary.searchGames': 'Oyun ara',
+  'lumen.gameLibrary.searchingCatalogue': 'Katalogda aranıyor…',
+  'lumen.gameLibrary.shareWithHousehold': 'Ev halkıyla paylaş',
+  'lumen.gameLibrary.sharedWithHousehold': 'Ev halkıyla paylaşılıyor',
+  'lumen.gameLibrary.steamAccountLinkedNoSyncRecordedYet':
+    'Steam hesabı bağlandı. Henüz eşitleme kaydı yok.',
+  'lumen.gameLibrary.steamAccountLinkedSyncToImportYourGames':
+    'Steam hesabı bağlandı. Oyunlarınızı içe aktarmak için eşitleyin.',
+  'lumen.gameLibrary.steamAccountStatus': 'Steam hesabının durumu',
+  'lumen.gameLibrary.steamAccountUnlinked':
+    'Steam hesabının bağlantısı kaldırıldı.',
+  'lumen.gameLibrary.steamCouldNotBeLinkedTryAgain':
+    'Steam hesabı bağlanamadı. Tekrar deneyin.',
+  'lumen.gameLibrary.steamImportIsUnavailableUntilAnAdministratorConfiguresIt':
+    "Bir yönetici yapılandırana kadar Steam'den içe aktarma kullanılamaz.",
+  'lumen.gameLibrary.steamLibraryImport': 'Steam kütüphanesini içe aktarma',
+  'lumen.gameLibrary.steamSyncComplete':
+    'Steam eşitlemesi tamamlandı. {added} oyun eklendi, {updated} oyun güncellendi.',
+  'lumen.gameLibrary.storeOrCopy': 'Mağaza veya kopya',
+  'lumen.gameLibrary.syncSteamLibrary': 'Steam kütüphanesini eşitle',
+  'lumen.gameLibrary.unlinkSteam': 'Steam bağlantısını kaldır',
+  'lumen.games.completionist': 'Her şeyi tamamlama',
+  'lumen.games.developer': 'Geliştirici',
+  'lumen.games.gameVideo': 'Oyun videosu',
+  'lumen.games.hoursValue': '{hours} sa',
+  'lumen.games.mainStory': 'Ana hikâye',
+  'lumen.games.mainStoryEstimate': 'Ana hikâye: {hours} sa',
+  'lumen.games.platforms': 'Platformlar',
+  'lumen.games.publisher': 'Yayıncı',
+  'lumen.games.quickFinish': 'Hızlı bitirme',
+  'lumen.games.released': 'Çıkış tarihi',
+  'lumen.games.screenshots': 'Ekran görüntüleri',
+  'lumen.games.steamLibrary': 'Steam kütüphanesi',
+  'lumen.games.systemAvailable': 'Mevcut',
+  'lumen.games.systemTracked': 'Takip ediliyor',
+  'lumen.games.videos': 'Videolar',
+  'lumen.games.watchVideo': '{name} izle',
+  'lumen.genrePicker.all': 'Tüm türler',
+  'lumen.genrePicker.buttonLabel': '{title}: {summary}',
+  'lumen.genrePicker.count': '{count} tür',
+  'lumen.genrePicker.done': 'Bitti',
+  'lumen.genrePicker.excludeSelected': 'Seçili türleri hariç tut',
+  'lumen.genrePicker.excludeSummary': 'Hariç tut: {summary}',
+  'lumen.genrePicker.matchAll': 'Tümü eşleşsin',
+  'lumen.genrePicker.matchAny': 'En az biri eşleşsin',
+  'lumen.genrePicker.matchGroup': 'Eşleşecek türler',
+  'lumen.genrePicker.oneGenre': '1 tür',
+  'lumen.genrePicker.picked': '{count} seçili',
+  'lumen.genrePicker.title': 'Türler',
+  'lumen.householdProfile.changePicture': 'Profil resmini değiştir',
+  'lumen.householdProfile.editSettings': 'Ayarları düzenle',
+  'lumen.householdProfile.invalidPlayback': 'İzleme etkinliği yanıtı geçersiz.',
+  'lumen.householdProfile.invalidRequests':
+    'Son talepler için alınan yanıt geçersiz.',
+  'lumen.householdProfile.invalidUserId': 'Kullanıcı kimliği geçersiz.',
+  'lumen.householdProfile.invalidWatchlist': 'İzleme listesi yanıtı geçersiz.',
+  'lumen.householdProfile.joined': 'Katılım tarihi: {date}',
+  'lumen.householdProfile.loadingPlayback': 'İzleme etkinliği yükleniyor…',
+  'lumen.householdProfile.loadingRequests': 'Talepler yükleniyor…',
+  'lumen.householdProfile.loadingWatchlist': 'İzleme listesi yükleniyor…',
+  'lumen.householdProfile.movie': 'Film',
+  'lumen.householdProfile.noRecentlyWatched':
+    'Son izlenenlerde gösterilecek içerik yok.',
+  'lumen.householdProfile.noRequests': 'Henüz talep yok.',
+  'lumen.householdProfile.noWatchlistTitles':
+    'Bu izleme listesinde içerik yok.',
+  'lumen.householdProfile.pictureFormatError':
+    'JPEG, PNG veya WebP biçiminde bir görsel seçin.',
+  'lumen.householdProfile.pictureSizeError':
+    'Boş olmayan ve 5 MB’ı aşmayan bir resim dosyası seçin.',
+  'lumen.householdProfile.pictureUpdateError': 'Profil resmi güncellenemedi.',
+  'lumen.householdProfile.playbackActivity': 'Oynatma etkinliği',
+  'lumen.householdProfile.playbackActivityLower': 'oynatma etkinliği',
+  'lumen.householdProfile.playbackLoadError': 'Oynatma etkinliği yüklenemedi',
+  'lumen.householdProfile.profileLoadError': 'Hane profili yüklenemedi',
+  'lumen.householdProfile.profileLower': 'hane profili',
+  'lumen.householdProfile.recentRequests': 'Son talepler',
+  'lumen.householdProfile.recentRequestsLower': 'son talepler',
+  'lumen.householdProfile.recentlyWatched': 'Son izlenenler',
+  'lumen.householdProfile.requestTitlesError':
+    'Talep edilen içeriklerin adları yüklenemedi.',
+  'lumen.householdProfile.requestsLoadError': 'Son talepler yüklenemedi',
+  'lumen.householdProfile.series': 'Diziler',
+  'lumen.householdProfile.title': 'Hane profili',
+  'lumen.householdProfile.totalPlays': 'Toplam oynatma sayısı: {count}',
+  'lumen.householdProfile.uploadingPicture': 'Resim yükleniyor…',
+  'lumen.householdProfile.userId': 'Kullanıcı kimliği: {id}',
+  'lumen.householdProfile.viewWatchlist': 'İzleme listesini görüntüle',
+  'lumen.householdProfile.watchlist': 'İzleme listesi',
+  'lumen.householdProfile.watchlistLoadError': 'İzleme listesi yüklenemedi',
+  'lumen.householdProfile.watchlistLower': 'izleme listesi',
+  'lumen.identityPacks.acknowledge':
+    'Bu paketin tüm hesaplar için geçerli olduğunu anlıyorum.',
+  'lumen.identityPacks.choose': 'Paket dosyası seç',
+  'lumen.identityPacks.clear': 'Dosya seçimini kaldır',
+  'lumen.identityPacks.confirmDelete': 'Paylaşılan paketi sil',
+  'lumen.identityPacks.delete': 'Paketi sil',
+  'lumen.identityPacks.deleteFailure': 'Paket silinemedi. Tekrar deneyin.',
+  'lumen.identityPacks.deleteWarning':
+    '{name} paketini silerseniz paketteki paylaşılan eşleştirmeler tüm hesaplardan kaldırılır.',
+  'lumen.identityPacks.deleted': '{name} paketi tüm hesaplar için silindi.',
+  'lumen.identityPacks.download': 'Paketi indir',
+  'lumen.identityPacks.downloadFailure': 'Paket indirilemedi. Tekrar deneyin.',
+  'lumen.identityPacks.draftSummary':
+    '{name} ({id}) paketinde {count} içerik eşleştirmesi var.',
+  'lumen.identityPacks.empty': 'Henüz paylaşılan paket yayımlanmadı.',
+  'lumen.identityPacks.fileTooLarge': 'Paket 5 MiB’ı aşmamalıdır.',
+  'lumen.identityPacks.help':
+    'Paylaşılan paketler tüm hesaplar için geçerlidir. Kullanıcının kendi özel eşleştirmesi önceliklidir.',
+  'lumen.identityPacks.invalidFile':
+    'Desteklenen bir içerik eşleştirme paketi JSON dosyası seçin.',
+  'lumen.identityPacks.keep': 'Paylaşılan paketi tut',
+  'lumen.identityPacks.loading': 'Paylaşılan paketler yükleniyor…',
+  'lumen.identityPacks.packCount': '{id} · {count} içerik eşleştirmesi',
+  'lumen.identityPacks.publish': 'Paylaşılan paketi yayımla',
+  'lumen.identityPacks.publishFailure':
+    'Paket yayımlanamadı. Dosyayı kontrol edip tekrar deneyin.',
+  'lumen.identityPacks.published':
+    '{name} yayımlandı. {total} eşleşme: {imported} yeni, {updated} değişen, {unchanged} aynı kalan, {removed} kaldırılan.',
+  'lumen.identityPacks.readFailure': 'Seçilen dosya okunamadı.',
+  'lumen.identityPacks.replace': 'Paylaşılan paketi değiştir',
+  'lumen.identityPacks.replaceWarning':
+    'Yayımladığınızda, bu kimliğe sahip mevcut bir paket varsa tüm kayıtları değiştirilir.',
+  'lumen.identityPacks.title': 'Keşfet için paylaşılan başlık eşleşmeleri',
+  'lumen.identityPacks.what': 'paylaşılan başlık eşleştirme paketleri',
+  'lumen.importMediaServerUsers.alreadyImported': 'Zaten içe aktarıldı',
+  'lumen.importMediaServerUsers.close': 'İçe aktarmayı kapat',
+  'lumen.importMediaServerUsers.confirmTitle': '{action}?',
+  'lumen.importMediaServerUsers.failure': 'Kullanıcılar içe aktarılamadı.',
+  'lumen.importMediaServerUsers.goBack': 'Geri dön',
+  'lumen.importMediaServerUsers.importSelected':
+    'Seçili kullanıcıları içe aktar',
+  'lumen.importMediaServerUsers.imported':
+    '{added} kullanıcı içe aktarıldı, {refreshed} kullanıcı güncellendi.',
+  'lumen.importMediaServerUsers.loading':
+    'Sağlayıcıdaki kullanıcılar yükleniyor…',
+  'lumen.importMediaServerUsers.noNewUsers':
+    'İçe aktarılacak yeni kullanıcı yok.',
+  'lumen.importMediaServerUsers.selectedBody':
+    '{provider} üzerinden {count} kullanıcı seçildi.',
+  'lumen.importMediaServerUsers.sync': 'Mevcut kullanıcıları eşitle',
+  'lumen.importMediaServerUsers.syncBody':
+    'Bağlı Plex hesaplarını güncelleyin ve içe aktarma koşullarını artık karşılayan Plex kullanıcılarını içe aktarın.',
+  'lumen.importMediaServerUsers.syncExisting': 'Mevcut kullanıcıları eşitle',
+  'lumen.importMediaServerUsers.title': '{provider} kullanıcılarını içe aktar',
+  'lumen.importMediaServerUsers.userGroup': '{provider} kullanıcıları',
+  'lumen.importMediaServerUsers.what': '{provider} kullanıcıları',
+  'lumen.indexerSearch.handoffUnconfirmed':
+    'İstemciye aktarım doğrulanamadı. Yeniden arayıp denemeden önce istemciyi kontrol edin.',
+  'lumen.indexerSearch.noCategories':
+    'Bu hesabın erişebildiği etkin medya kategorisi yok.',
+  'lumen.indexerSearch.resultsFound':
+    'Prowlarr tarafından döndürülen sonuç sayısı: {count}.',
+  'lumen.issueReport.4k': '4K',
+  'lumen.issueReport.cancel': 'İptal',
+  'lumen.issueReport.chooseEpisodes': 'Bölümleri seç',
+  'lumen.issueReport.chooseScope':
+    'Sorunun görüldüğü sezonları veya bölümleri seçin.',
+  'lumen.issueReport.describe': 'Sorunu açıklayın',
+  'lumen.issueReport.description': 'Sorun açıklaması',
+  'lumen.issueReport.episode': 'Bölüm {episode}',
+  'lumen.issueReport.episodes': 'sezon bölümleri',
+  'lumen.issueReport.hd': 'HD',
+  'lumen.issueReport.issueType': 'Sorun türü',
+  'lumen.issueReport.loadingEpisodes': 'Bölümler yükleniyor…',
+  'lumen.issueReport.media': 'Medya',
+  'lumen.issueReport.myAccount': 'Hesabım',
+  'lumen.issueReport.noSeasons':
+    'Bu kalitede sorun bildirilebilecek sezon yok.',
+  'lumen.issueReport.quality': 'Kalite',
+  'lumen.issueReport.reason': 'Neden',
+  'lumen.issueReport.reason.damaged_file': 'Bozuk veya okunamayan dosya',
+  'lumen.issueReport.reason.incorrect_metadata': 'Yanlış başlık veya üst veri',
+  'lumen.issueReport.reason.missing_content': 'Eksik içerik',
+  'lumen.issueReport.reason.missing_issue': 'Eksik sayı',
+  'lumen.issueReport.reason.other': 'Diğer',
+  'lumen.issueReport.reason.wrong_edition': 'Yanlış baskı veya sürüm',
+  'lumen.issueReport.reason.wrong_issue': 'Yanlış sayı veya tarih',
+  'lumen.issueReport.reportFor': 'Bildirimin ilgili olduğu içerik',
+  'lumen.issueReport.reportIssue': 'Sorun bildir',
+  'lumen.issueReport.reporters': 'bildirenler',
+  'lumen.issueReport.search': 'Ara',
+  'lumen.issueReport.searchUsers': 'Kullanıcı ara',
+  'lumen.issueReport.season': '{season}. sezon',
+  'lumen.issueReport.submit': 'Bildirimi gönder',
+  'lumen.issueReport.type.1': 'Video',
+  'lumen.issueReport.type.2': 'Ses',
+  'lumen.issueReport.type.3': 'Altyazı',
+  'lumen.issueReport.type.4': 'Diğer',
+  'lumen.issueReport.unconfirmed':
+    'Bildirimin gönderildiği doğrulanamadı. Tekrar göndermeden önce Sorunlar sayfasını kontrol edin.',
+  'lumen.issueReport.userName': 'Kullanıcı adı',
+  'lumen.issueReport.wholeSeason': 'Tüm sezonu seç',
+  'lumen.issues.addComment': 'Yorum ekle',
+  'lumen.issues.album': 'Albüm',
+  'lumen.issues.allIssues': 'Tüm sorunlar',
+  'lumen.issues.anyAlbumType': 'Tüm albüm türleri',
+  'lumen.issues.backToIssues': 'Sorunlara dön',
+  'lumen.issues.cancelEdit': 'Düzenlemeyi iptal et',
+  'lumen.issues.comment': 'Yorum',
+  'lumen.issues.deleteComment': 'Yorumu sil',
+  'lumen.issues.deleteCommentBody': 'Bu yorum kalıcı olarak silinecek.',
+  'lumen.issues.deleteCommentQuestion': 'Bu yorum silinsin mi?',
+  'lumen.issues.deleteIssue': 'Sorunu sil',
+  'lumen.issues.deleteIssueBody':
+    'Sorun bildirimi ve ilgili tartışma kalıcı olarak silinecek.',
+  'lumen.issues.deleteIssueQuestion': 'Bu sorun silinsin mi?',
+  'lumen.issues.discussion': 'Sorun tartışması',
+  'lumen.issues.editComment': 'Yorumu düzenle',
+  'lumen.issues.editDescription': 'Açıklamayı düzenle',
+  'lumen.issues.editIssueDescription': 'Sorun açıklamasını düzenle',
+  'lumen.issues.ep': 'Böl.',
+  'lumen.issues.episode': 'Bölüm {episode}',
+  'lumen.issues.episodesLoadError': 'Bölüm ayrıntıları yüklenemedi.',
+  'lumen.issues.retryEpisodes': 'Tekrar dene',
+  'lumen.issues.loadingEpisodes': 'Bölüm ayrıntıları yükleniyor…',
+  'lumen.issues.untitledEpisode': 'Adsız bölüm',
+  'lumen.issues.noEpisodeDetails': 'Eşleşen bölüm bulunamadı.',
+  'lumen.issues.allSeasons': 'Tüm sezonlar',
+  'lumen.issues.entireSeries': 'Dizinin tamamı',
+  'lumen.issues.episodes': 'Bölümler: {episodes}',
+  'lumen.issues.filter.filter': 'Sorun durumu',
+  'lumen.issues.filter.issueType': 'Sorun türü',
+  'lumen.issues.filter.mediaType': 'Medya türü',
+  'lumen.issues.filter.sort': 'Sorunları sırala',
+  'lumen.issues.filter.sortDirection': 'Sıralama yönü',
+  'lumen.issues.filter.timeFrame': 'Bildirim dönemi',
+  'lumen.issues.group.filters': 'Filtreler',
+  'lumen.issues.group.media': 'Medya filtreleri',
+  'lumen.issues.group.sort': 'Sıralama ölçütü',
+  'lumen.issues.pinSaveFailed':
+    'Filtrenin görünüm tercihi kaydedilemedi. Tekrar deneyin.',
+  'lumen.issues.group.task': 'Görev filtreleri',
+  'lumen.issues.issue': 'Sorun',
+  'lumen.issues.issues': 'Sorunlar',
+  'lumen.issues.loadFailed': 'Sorunlar yüklenemedi',
+  'lumen.issues.detailLoadFailed': 'Bu sorun yüklenemedi',
+  'lumen.issues.loading': 'Sorunlar yükleniyor…',
+  'lumen.issues.loadingIssue': 'Sorun yükleniyor…',
+  'lumen.issues.loadingTitle': 'İçerik yükleniyor…',
+  'lumen.issues.runtimeMinutes': '{value} dk',
+  'lumen.issues.pageCount': '{value} sayfa',
+  'lumen.issues.issueCount': '{value} sorun',
+  'lumen.issues.hideDetails': 'Ayrıntıları gizle',
+  'lumen.issues.viewDetails': 'Ayrıntıları göster',
+  'lumen.issues.issueDetails': 'Sorun ayrıntıları',
+  'lumen.issues.media.album': 'Albüm',
+  'lumen.issues.media.book': 'Kitap',
+  'lumen.issues.media.comic': 'Çizgi roman',
+  'lumen.issues.media.magazine': 'Dergi',
+  'lumen.issues.media.movie': 'Film',
+  'lumen.issues.media.series': 'Dizi',
+  'lumen.issues.metadata.albumType': 'Albüm türü',
+  'lumen.issues.metadata.genre': 'Tür',
+  'lumen.issues.metadata.network': 'Yayıncı',
+  'lumen.issues.metadata.releaseYear': 'Yayın yılı',
+  'lumen.issues.metadata.studio': 'Stüdyo',
+  'lumen.issues.nextPage': 'Sonraki sayfa',
+  'lumen.issues.noMatches': 'Bu görünümde gösterilecek sorun yok.',
+  'lumen.issues.notFound': 'Sorun bulunamadı.',
+  'lumen.issues.open': 'Aç',
+  'lumen.issues.openMedia': 'Aç: {media}',
+  'lumen.issues.option.filter.all': 'Tüm durumlar',
+  'lumen.issues.option.filter.open': 'Açık',
+  'lumen.issues.option.filter.resolved': 'Çözüldü',
+  'lumen.issues.option.issueType.all': 'Tüm sorun türleri',
+  'lumen.issues.option.issueType.audio': 'Ses',
+  'lumen.issues.option.issueType.other': 'Diğer',
+  'lumen.issues.option.issueType.subtitle': 'Altyazı',
+  'lumen.issues.option.issueType.video': 'Video',
+  'lumen.issues.option.mediaType.all': 'Tüm medya',
+  'lumen.issues.option.mediaType.book': 'Kitaplar',
+  'lumen.issues.option.mediaType.comic': 'Çizgi romanlar',
+  'lumen.issues.option.mediaType.magazine': 'Dergiler',
+  'lumen.issues.option.mediaType.movie': 'Filmler',
+  'lumen.issues.option.mediaType.music': 'Müzik',
+  'lumen.issues.option.mediaType.tv': 'Diziler',
+  'lumen.issues.option.sort.all': 'Bildirim tarihi',
+  'lumen.issues.option.sort.modified': 'Son güncelleme',
+  'lumen.issues.option.sort.status': 'Durum',
+  'lumen.issues.option.sortDirection.all': 'Azalan',
+  'lumen.issues.option.sortDirection.asc': 'Artan',
+  'lumen.issues.option.timeFrame.14d': '14 gün',
+  'lumen.issues.option.timeFrame.30d': '30 gün',
+  'lumen.issues.option.timeFrame.6m': '6 ay',
+  'lumen.issues.option.timeFrame.7d': '7 gün',
+  'lumen.issues.option.timeFrame.all': 'Tüm zamanlar',
+  'lumen.issues.page': 'Sayfa {page}',
+  'lumen.issues.pages': 'Sorun listesi sayfaları',
+  'lumen.issues.previousPage': 'Önceki sayfa',
+  'lumen.issues.reopenIssue': 'Sorunu yeniden aç',
+  'lumen.issues.reporter': 'Bildiren',
+  'lumen.issues.resolveIssue': 'Sorunu çöz',
+  'lumen.issues.resolved': 'Çözüldü',
+  'lumen.issues.saveEdit': 'Değişikliği kaydet',
+  'lumen.issues.search': 'Ara',
+  'lumen.issues.searchLabel': 'Sorunları ara',
+  'lumen.issues.searchPlaceholder': 'Sorunları ara',
+  'lumen.issues.season': '{season}. sezon',
+  'lumen.issues.single': 'Tek',
+  'lumen.issues.type.0': 'Sorun',
+  'lumen.issues.type.1': 'Görüntü',
+  'lumen.issues.type.2': 'Ses',
+  'lumen.issues.type.3': 'Altyazı',
+  'lumen.issues.type.4': 'Diğer',
+  'lumen.issues.updateUnconfirmed':
+    'Güncelleme doğrulanamadı. Tekrar denemeden önce tartışmayı kontrol edin.',
+  'lumen.issues.yearPlaceholder': 'YYYY veya before-1970',
+  'lumen.keywordResults.empty': 'Eşleşen konu etiketi yok.',
+  'lumen.keywordResults.loading': 'Konu etiketleri aranıyor…',
+  'lumen.keywordResults.next': 'Sonraki etiket sayfası',
+  'lumen.keywordResults.page': 'Etiket sayfası {page}',
+  'lumen.keywordResults.pageTotal': ' / {total}',
+  'lumen.keywordResults.pages': 'Konu etiketi sayfaları',
+  'lumen.keywordResults.previous': 'Önceki etiket sayfası',
+  'lumen.keywordResults.results': 'Konu etiketi sonuçları',
+  'lumen.keywordResults.what': 'konu etiketleri',
+  'lumen.login.back': 'Geri',
+  'lumen.login.cancel': 'İptal',
+  'lumen.login.companion': 'Lumen Yardımcısı',
+  'lumen.login.continueLink': 'Giriş bağlantısıyla devam et',
+  'lumen.login.continueServer': '{serverName} ile devam et',
+  'lumen.login.disabled':
+    'Oturum açma devre dışı. Yöneticinizle iletişime geçin.',
+  'lumen.login.email': 'E-posta',
+  'lumen.login.errorConnection':
+    '{serverName} sunucusuna ulaşılamadı. Birazdan tekrar deneyin.',
+  'lumen.login.errorCredentials': 'Kullanıcı adı veya parola yanlış.',
+  'lumen.login.errorEmail': 'Geçerli bir e-posta adresi girin.',
+  'lumen.login.errorNoAccess':
+    'Bu hesabın henüz erişim izni yok. Sunucuyu yöneten kişiden sizi eklemesini isteyin.',
+  'lumen.login.errorTooMany':
+    'Çok fazla giriş denemesi yapıldı. Birkaç dakika bekleyip tekrar deneyin.',
+  'lumen.login.errorUnknown':
+    'Oturum açarken bir sorun oluştu. Tekrar deneyin.',
+  'lumen.login.familySubtitle':
+    'İçerik izlemek için kullandığınız kullanıcı adı ve parolayla giriş yapın.',
+  'lumen.login.forgotPassword': 'Parolanızı mı unuttunuz?',
+  'lumen.login.included': 'Lumen, SeerrNG ile birlikte gelir',
+  'lumen.login.moreOptions': 'Diğer giriş seçenekleri',
+  'lumen.login.oidcCallbackFailure':
+    'OpenID Connect ile giriş tamamlanamadı. Baştan başlayın.',
+  'lumen.login.oidcStartFailure':
+    "OpenID Connect ile giriş başlatılamadı. Sağlayıcı yapılandırmasını ve SeerrNG uygulama URL'sini kontrol edin.",
+  'lumen.login.openFullSeerr': 'Tam SeerrNG arayüzünü aç',
+  'lumen.login.password': 'Parola',
+  'lumen.login.plexLoading': 'Plex ile giriş tamamlanıyor…',
+  'lumen.login.quickGettingCode': 'Kod alınıyor…',
+  'lumen.login.quickInstructions':
+    '{serverName} üzerinde Ayarlar → Hızlı Bağlantı bölümünü açıp bu kodu girin.',
+  'lumen.login.quickWaiting': 'Onay bekleniyor…',
+  'lumen.login.retry': 'Tekrar dene',
+  'lumen.login.serverSubtitle':
+    '{serverName} için kullandığınız hesabı kullanın.',
+  'lumen.login.serverUnreachable':
+    'Sunucuya ulaşılamıyor. Bağlantınızı kontrol edip tekrar deneyin.',
+  'lumen.login.serverUsername': '{serverName} kullanıcı adı',
+  'lumen.login.signIn': 'Giriş yap',
+  'lumen.login.signInProvider': '{providerName} ile giriş yap',
+  'lumen.login.signInServer': '{serverName} ile giriş yap',
+  'lumen.login.signInWithCode': 'Kodla giriş yap',
+  'lumen.login.titleBooks': 'Film, dizi ve kitap talep etmek için giriş yapın',
+  'lumen.login.titleVideo': 'Film ve dizi talep etmek için giriş yapın',
+  'lumen.login.useEmailInstead': 'E-posta ve parolayla giriş yap',
+  'lumen.login.useQuickConnect': 'Hızlı Bağlantı ile giriş yap',
+  'lumen.login.useServerInstead': '{serverName} hesabınla giriş yap',
+  'lumen.login.username': 'Kullanıcı adı',
+  'lumen.magazineRequest.alreadyAvailable': 'Zaten kütüphanede',
+  'lumen.magazineRequest.alreadyRequested': 'Bu dergi daha önce talep edildi',
+  'lumen.magazineRequest.approval': 'Onay',
+  'lumen.magazineRequest.approvalRequired': 'Onay gerekiyor',
+  'lumen.magazineRequest.autoApproved': 'Otomatik olarak onaylandı',
+  'lumen.magazineRequest.backendFailure': 'Dergi talebi başarısız oldu.',
+  'lumen.magazineRequest.blocklisted': 'Bu dergi engelleme listesinde',
+  'lumen.magazineRequest.cancel': 'İptal',
+  'lumen.magazineRequest.defaultService': 'Varsayılan ({name})',
+  'lumen.magazineRequest.latestIssue': 'Son sayı',
+  'lumen.magazineRequest.noService':
+    'Dergi hizmeti yapılandırılmamış. Dergi talep edilemiyor.',
+  'lumen.magazineRequest.notAvailable': 'Mevcut değil',
+  'lumen.magazineRequest.quotaPeriod': 'Kota dönemi: {days} gün.',
+  'lumen.magazineRequest.quotaReached': 'Dergi talep kotası doldu.',
+  'lumen.magazineRequest.quotaRemaining':
+    '{limit} dergi talebi hakkınızdan {remaining} tanesi kaldı.',
+  'lumen.magazineRequest.ready': 'Talep edilebilir',
+  'lumen.magazineRequest.recheckQuota': 'Kotayı tekrar kontrol et',
+  'lumen.magazineRequest.requestFailure': 'Talep gönderilemedi',
+  'lumen.magazineRequest.requested': 'Dergi talep edildi',
+  'lumen.magazineRequest.send': 'Talep gönder',
+  'lumen.magazineRequest.service': 'Hizmet',
+  'lumen.magazineRequest.status': 'Durum',
+  'lumen.magazineRequest.title': 'Dergi talep et',
+  'lumen.magazineRequest.unavailable': 'Bu dergi talep edilemiyor',
+  'lumen.managedEpisodeQueue.confirmBody':
+    'Bu ayar, mevcut ve gelecekteki etkileşimli dizi talepleri için geçerlidir. Daha önce talep edilen bölümler kuyrukta kalır.',
+  'lumen.managedEpisodeQueue.confirmTitle':
+    '{name} için varsayılan bölüm kuyruğu ayarı kaydedilsin mi?',
+  'lumen.managedEpisodeQueue.episodesAhead': 'Sıradaki bölüm sayısı',
+  'lumen.managedEpisodeQueue.goBack': 'Geri dön',
+  'lumen.managedEpisodeQueue.loading': 'Bölüm kuyruğu yükleniyor…',
+  'lumen.managedEpisodeQueue.off': 'Kapalı',
+  'lumen.managedEpisodeQueue.saveDefault': 'Varsayılanı kaydet',
+  'lumen.managedEpisodeQueue.saveFailure':
+    'Varsayılan bölüm kuyruğu ayarı kaydedilemedi.',
+  'lumen.managedEpisodeQueue.saved':
+    'Varsayılan bölüm kuyruğu ayarı kaydedildi.',
+  'lumen.managedEpisodeQueue.title': 'Varsayılan bölüm kuyruğu ayarı',
+  'lumen.managedLinkedAccounts.confirm': 'Hesap bağlantısını kaldır',
+  'lumen.managedLinkedAccounts.confirmBody':
+    'Bu işlem, bağlı oturum açma yöntemini bu hesaptan kaldırır.',
+  'lumen.managedLinkedAccounts.confirmTitle':
+    '{name} bağlantısı kaldırılsın mı?',
+  'lumen.managedLinkedAccounts.empty': 'Bağlı hesap yok.',
+  'lumen.managedLinkedAccounts.goBack': 'Geri dön',
+  'lumen.managedLinkedAccounts.loading': 'Bağlı hesaplar yükleniyor…',
+  'lumen.managedLinkedAccounts.passwordStatus': 'parola durumu',
+  'lumen.managedLinkedAccounts.unlink': '{name} bağlantısını kaldır',
+  'lumen.managedLinkedAccounts.unlinkFailure':
+    'Hesap bağlantısı kaldırılamadı.',
+  'lumen.managedLinkedAccounts.unlinked': 'Hesap bağlantısı kaldırıldı.',
+  'lumen.managedLinkedAccounts.what': 'bağlı hesaplar',
+  'lumen.managedLoginLinks.copied': 'Oturum açma bağlantısı kopyalandı.',
+  'lumen.managedLoginLinks.copy': 'Bağlantıyı kopyala',
+  'lumen.managedLoginLinks.copyFallback':
+    'Alandaki bağlantıyı seçip kopyalayın.',
+  'lumen.managedLoginLinks.create': 'Oturum açma bağlantısı oluştur',
+  'lumen.managedLoginLinks.description':
+    'Her bağlantı 30 dakika sonra veya ilk kullanımın ardından geçersiz olur.',
+  'lumen.managedLoginLinks.empty': 'Henüz oturum açma bağlantısı yok.',
+  'lumen.managedLoginLinks.expires': 'Geçerlilik sonu: {date}',
+  'lumen.managedLoginLinks.loading': 'Oturum açma bağlantıları yükleniyor…',
+  'lumen.managedLoginLinks.newLink': 'Yeni oturum açma bağlantısı',
+  'lumen.managedLoginLinks.revoke': 'Bağlantıyı iptal et',
+  'lumen.managedLoginLinks.revoked': 'Oturum açma bağlantısı iptal edildi.',
+  'lumen.managedLoginLinks.status.active': 'Etkin',
+  'lumen.managedLoginLinks.status.expired': 'Süresi doldu',
+  'lumen.managedLoginLinks.status.revoked': 'İptal edildi',
+  'lumen.managedLoginLinks.status.used': 'Kullanıldı',
+  'lumen.managedLoginLinks.title': 'Tek kullanımlık oturum açma bağlantıları',
+  'lumen.managedLoginLinks.updateFailure':
+    'Oturum açma bağlantıları güncellenemedi.',
+  'lumen.managedLoginLinks.what': 'oturum açma bağlantıları',
+  'lumen.managedMaturity.description':
+    'Sınır, içeriklere göz atarken ve talep gönderirken uygulanır. Bir sınır belirlendiğinde, tanınan bir ABD yaş derecelendirmesi olmayan içerikler engellenir.',
+  'lumen.managedMaturity.loading': 'Yaş sınırları yükleniyor…',
+  'lumen.managedMaturity.movieMaturityRatingLimit': 'Filmler için yaş sınırı',
+  'lumen.managedMaturity.noLimit': 'Sınır yok',
+  'lumen.managedMaturity.save': 'Yaş sınırlarını kaydet',
+  'lumen.managedMaturity.saveFailure': 'Yaş sınırları kaydedilemedi.',
+  'lumen.managedMaturity.saved': 'Yaş sınırları kaydedildi.',
+  'lumen.managedMaturity.tvMaturityRatingLimit': 'Diziler için yaş sınırı',
+  'lumen.managedMaturity.what': 'yaş sınırları',
+  'lumen.managedMediaCategories.accountOverrides':
+    'Hesaba özel ayarlar kullanılıyor.',
+  'lumen.managedMediaCategories.confirmFailure':
+    'Kaydedilen ayarlar doğrulanamadı. Mevcut değerleri kontrol edip tekrar deneyin.',
+  'lumen.managedMediaCategories.hide': 'Gizle',
+  'lumen.managedMediaCategories.indexerDetails': 'Dizin ayrıntıları',
+  'lumen.managedMediaCategories.indexerDisabled':
+    'Dizin ayrıntıları sunucu tarafından devre dışı bırakıldı.',
+  'lumen.managedMediaCategories.indexerFailure':
+    'Dizin görünürlüğü kaydedilemedi.',
+  'lumen.managedMediaCategories.indexerSaved': 'Dizin görünürlüğü kaydedildi.',
+  'lumen.managedMediaCategories.loading': 'Medya kategorileri yükleniyor…',
+  'lumen.managedMediaCategories.restore': 'Sunucu varsayılanlarına dön',
+  'lumen.managedMediaCategories.retry': 'Tekrar dene',
+  'lumen.managedMediaCategories.save': 'Kategorileri kaydet',
+  'lumen.managedMediaCategories.saveFailure':
+    'Medya kategorileri kaydedilemedi.',
+  'lumen.managedMediaCategories.saved': 'Medya kategorileri kaydedildi.',
+  'lumen.managedMediaCategories.serverDefaults':
+    'Sunucunun varsayılan ayarları kullanılıyor.',
+  'lumen.managedMediaCategories.show': 'Göster',
+  'lumen.managedMediaCategories.useDefault': 'Sunucu varsayılanını kullan',
+  'lumen.managedMediaCategories.what': 'medya kategorileri',
+  'lumen.managedPassword.confirmPassword': 'Yeni yerel parolayı doğrula',
+  'lumen.managedPassword.description':
+    '{name} için SeerrNG yerel oturum açma parolasını yenileyin.',
+  'lumen.managedPassword.mismatch':
+    'En az 8 karakterden oluşan aynı parolayı iki alana da girin.',
+  'lumen.managedPassword.newPassword': 'Yeni yerel parola',
+  'lumen.managedPassword.save': 'Yerel parolayı kaydet',
+  'lumen.managedPassword.saveFailure': 'Yerel parola kaydedilemedi.',
+  'lumen.managedPassword.saved': 'Yerel parola kaydedildi.',
+  'lumen.managedQuotas.allTime': 'tüm zamanlar boyunca',
+  'lumen.managedQuotas.bothValues':
+    'Her iki değeri de girin veya sunucunun varsayılan ayarını kullanmak için iki alanı da boş bırakın.',
+  'lumen.managedQuotas.category.book': 'Kitaplar',
+  'lumen.managedQuotas.category.comic': 'Çizgi romanlar',
+  'lumen.managedQuotas.category.magazine': 'Dergiler',
+  'lumen.managedQuotas.category.movie': 'Filmler',
+  'lumen.managedQuotas.category.music': 'Müzik',
+  'lumen.managedQuotas.category.software': 'Yazılımlar',
+  'lumen.managedQuotas.category.tv': 'Diziler',
+  'lumen.managedQuotas.confirmFailure':
+    'Talep kotasının kaydedildiği doğrulanamadı. Mevcut değerleri kontrol edip tekrar deneyin.',
+  'lumen.managedQuotas.days': 'Kota süresi (gün)',
+  'lumen.managedQuotas.description':
+    'Sunucunun varsayılan ayarını kullanmak için iki alanı da boş bırakın.',
+  'lumen.managedQuotas.limit': 'Talep sınırı',
+  'lumen.managedQuotas.loading': 'Talep kotaları yükleniyor…',
+  'lumen.managedQuotas.mediaType': 'Medya türü',
+  'lumen.managedQuotas.perDay': '{count} günde bir',
+  'lumen.managedQuotas.perDays': '{count} günde bir',
+  'lumen.managedQuotas.requestWindow': '{window} {count} talep',
+  'lumen.managedQuotas.requestsWindow': '{window} {count} talep',
+  'lumen.managedQuotas.save': 'Kotayı kaydet',
+  'lumen.managedQuotas.saveFailure': 'Talep kotası kaydedilemedi.',
+  'lumen.managedQuotas.saved': 'Talep kotası kaydedildi.',
+  'lumen.managedQuotas.serverDefault': 'Sunucunun varsayılan ayarı: {value}',
+  'lumen.managedQuotas.unlimited': 'sınırsız talep',
+  'lumen.managedQuotas.what': 'talep kotaları',
+  'lumen.managedTvAccess.everyone': 'Herkes için açık',
+  'lumen.managedTvAccess.loading': 'Dizi talep etme yetkisi yükleniyor…',
+  'lumen.managedTvAccess.refresh': 'Yetkiyi yenile',
+  'lumen.managedTvAccess.requested': 'Talep tarihi: {date}',
+  'lumen.managedTvAccess.review':
+    'Dizi talep etme yetkisi başvurularını incele',
+  'lumen.managedTvAccess.status.approved': 'Onaylandı · kapalı',
+  'lumen.managedTvAccess.status.denied': 'Başvuru reddedildi',
+  'lumen.managedTvAccess.status.enabled': 'Bu hesap için açık',
+  'lumen.managedTvAccess.status.off': 'Onay gerekiyor',
+  'lumen.managedTvAccess.status.pending': 'Onay bekleniyor',
+  'lumen.managedTvAccess.title': 'Dizi talep etme yetkisi',
+  'lumen.me.accountSettings': 'Hesap ayarları',
+  'lumen.me.appearance': 'Görünüm',
+  'lumen.me.darkDefault': 'Varsayılan tema koyu',
+  'lumen.me.discoverRows': 'Keşfet satırları',
+  'lumen.me.fullSeerrNG': 'Tam SeerrNG arayüzü',
+  'lumen.me.mediaServer': 'Medya sunucusu: {name}',
+  'lumen.me.mediaServerAdmin':
+    'Yöneticiniz tarafından lumen-config.json dosyasında ayarlandı',
+  'lumen.me.mediaServerFollows': 'SeerrNG’nin medya sunucusu ayarını kullanır',
+  'lumen.me.more': 'Daha fazla',
+  'lumen.me.myProfile': 'Profilim',
+  'lumen.me.narratorHelp':
+    'Kapalı: Tek bir Talep et düğmesiyle mevcut en iyi kayıt istenir',
+  'lumen.me.narratorTitle': 'Sesli kitap anlatıcısını seç',
+  'lumen.me.open': 'Aç',
+  'lumen.me.openLink': '{resource} aç',
+  'lumen.me.preferencesSaveFailure':
+    'Lumen tercihleriniz hesabınızla eşitlenemedi.',
+  'lumen.me.quickRequestHover':
+    'İmleci afişin üzerine getirince afişi açmadan Talep et düğmesi görünür',
+  'lumen.me.quickRequestTitle': 'Afişlerden hızlı talep',
+  'lumen.me.quickRequestTouch':
+    'Her afişteki + düğmesi, afişi açmadan talep göndermenizi sağlar',
+  'lumen.me.releaseCalendar': 'Yayın takvimi',
+  'lumen.me.requestOptionsHelp':
+    'Kapalı: Afişlerdeki Talep et düğmeleri varsayılan sunucuyu, kaliteyi ve klasörü kullanır',
+  'lumen.me.requestOptionsTitle': 'Hızlı taleplerde sunucu ve klasör seç',
+  'lumen.me.requesting': 'Talep ayarları',
+  'lumen.me.reset': 'Sıfırla',
+  'lumen.me.resetDefaults': 'Varsayılanlara dön',
+  'lumen.me.resetDefaultsQuestion': 'Varsayılan ayarlara dönülsün mü?',
+  'lumen.me.retry': 'Tekrar dene',
+  'lumen.me.row.audiobooks': 'Popüler sesli kitaplar',
+  'lumen.me.row.books': 'Popüler kitaplar',
+  'lumen.me.row.comingSoon': 'Çok yakında',
+  'lumen.me.row.genres': 'Türlere göz at',
+  'lumen.me.row.hero': 'Şu sıralar popüler',
+  'lumen.me.row.newOnServer': '{server} sunucusuna yeni eklenenler',
+  'lumen.me.row.popularSeries': 'Popüler diziler',
+  'lumen.me.row.trendingMovies': 'Gündemdeki filmler',
+  'lumen.me.setByAdmin': 'Yöneticiniz tarafından ayarlandı',
+  'lumen.admin.animeShortcut': 'Diziler altında Anime kısayolu sun',
+  'lumen.admin.animeShortcutHelp':
+    'Üyeler bu kısayolu Siz bölümünden gizleyebilir. Bu, içeriklere erişimi değiştirmez.',
+  'lumen.me.showAnime': 'Diziler altında Anime’yi göster',
+  'lumen.me.showBooksHelp':
+    'Kapalı: Lumen yalnızca filmleri ve dizileri gösterir',
+  'lumen.me.showBooksTitle': 'Kitapları ve sesli kitapları göster',
+  'lumen.me.signOut': 'Oturumu kapat',
+  'lumen.me.signOutFailure': 'Oturum kapatılamadı. Tekrar deneyin.',
+  'lumen.me.signedInTo': 'SeerrNG oturumu açık',
+  'lumen.me.theme': 'Tema',
+  'lumen.me.theme.dark': 'Koyu',
+  'lumen.me.theme.light': 'Açık',
+  'lumen.me.theme.system': 'Cihaz ayarı',
+  'lumen.me.wholeSeriesHelp': 'Kapalı: Her seferinde sezonları siz seçersiniz',
+  'lumen.me.wholeSeriesTitle': 'Varsayılan olarak tüm diziyi talep et',
+  'lumen.mediaCategory.sports': 'Spor',
+  'lumen.mediaServerConnection.analyzePlayback':
+    'Oynatma sırasında medyayı analiz et',
+  'lumen.mediaServerConnection.bridgeFailed':
+    'Köprü üzerinden oturum açma ayarı değiştirilemedi. Jellyfin bağlantısını ve medya sunucusu üzerinden oturum açmanın etkin olup olmadığını kontrol edin.',
+  'lumen.mediaServerConnection.bridgeSaved':
+    'Köprü üzerinden oturum açma ayarları kaydedildi.',
+  'lumen.mediaServerConnection.chooseConnection': 'Bağlantı seçin',
+  'lumen.mediaServerConnection.connection': '{provider} bağlantısı',
+  'lumen.mediaServerConnection.confirmFailure':
+    'Kaydedilen bağlantı ayarları doğrulanamadı.',
+  'lumen.mediaServerConnection.discover': 'Plex sunucularını bul',
+  'lumen.mediaServerConnection.discoverFailed':
+    'Plex sunucuları aranamadı. Yeniden deneyin veya adresi elle girin.',
+  'lumen.mediaServerConnection.discoveredConnection': 'Bulunan Plex bağlantısı',
+  'lumen.mediaServerConnection.enableBridge':
+    'Jellyfin köprüsü üzerinden oturum açmayı etkinleştir',
+  'lumen.mediaServerConnection.enterAddress':
+    'Adresi elle girin veya aramayı yeniden deneyin.',
+  'lumen.mediaServerConnection.field.apiKey': 'Sunucu API anahtarı',
+  'lumen.mediaServerConnection.field.externalHostname':
+    'Sunucunun harici URL’si',
+  'lumen.mediaServerConnection.field.ip': 'Sunucu ana makine adı',
+  'lumen.mediaServerConnection.field.jellyfinForgotPasswordUrl':
+    'Parola sıfırlama URL’si',
+  'lumen.mediaServerConnection.field.port': 'Sunucu bağlantı noktası',
+  'lumen.mediaServerConnection.field.urlBase': 'Sunucu temel yolu',
+  'lumen.mediaServerConnection.field.webAppUrl': 'Plex web uygulaması URL’si',
+  'lumen.mediaServerConnection.local': 'Yerel',
+  'lumen.mediaServerConnection.noServers': 'Plex sunucusu bulunamadı.',
+  'lumen.mediaServerConnection.recommended': 'Önerilen',
+  'lumen.mediaServerConnection.remote': 'Uzak',
+  'lumen.mediaServerConnection.saveConnection':
+    '{provider} bağlantısını kaydet',
+  'lumen.mediaServerConnection.saveFailed':
+    '{provider} bağlantısı kaydedilemedi. Adresi ve kimlik bilgilerini kontrol edip yeniden deneyin.',
+  'lumen.mediaServerConnection.saved': 'Bağlantı ayarları kaydedildi.',
+  'lumen.mediaServerConnection.savedKey': 'Kayıtlı anahtar',
+  'lumen.mediaServerConnection.tautulliField.apiKey': 'Tautulli API anahtarı',
+  'lumen.mediaServerConnection.tautulliField.externalHostname':
+    'Tautulli harici URL’si',
+  'lumen.mediaServerConnection.tautulliField.ip': 'Tautulli ana makine adı',
+  'lumen.mediaServerConnection.tautulliField.port': 'Tautulli bağlantı noktası',
+  'lumen.mediaServerConnection.tautulliField.urlBase': 'Tautulli temel yolu',
+  'lumen.mediaServerConnection.unreachable':
+    'Bulunan Plex bağlantılarının hiçbirine erişilemiyor.',
+  'lumen.mediaServerConnection.unreachableShort': 'Erişilemiyor',
+  'lumen.mediaServerConnection.useHttps': 'HTTPS kullan',
+  'lumen.mediaServerConnection.useHttpsTautulli': 'Tautulli için HTTPS kullan',
+  'lumen.metadata.bookshelfCatalog': 'Bookshelf kataloğu',
+  'lumen.metadata.bookshelfCatalogHelp':
+    'Hardcover erişimi, bağlı BookshelfNG veya rreading-glasses sunucusunda yapılandırılır. Barındırılan ortak uç noktalar, kaynak hizmete erişmek için kullandıkları kimlik bilgilerini kendileri yönetir.',
+  'lumen.metadata.connected': 'Bağlı',
+  'lumen.metadata.credentials': 'Meta veri hizmeti kimlik bilgileri',
+  'lumen.metadata.credentialsSaveFailed':
+    'Meta veri hizmeti kimlik bilgileri kaydedilemedi.',
+  'lumen.metadata.credentialsSaved':
+    'Meta veri hizmeti kimlik bilgileri kaydedildi.',
+  'lumen.metadata.failed': 'Başarısız',
+  'lumen.metadata.field.anime': 'Anime meta veri sağlayıcısı',
+  'lumen.metadata.field.bookCatalogProvider': 'Birincil kitap kataloğu',
+  'lumen.metadata.field.languages': 'İzin verilen kitap dilleri',
+  'lumen.metadata.field.maxConcurrentRequests':
+    'En fazla eşzamanlı istek sayısı',
+  'lumen.metadata.field.maxRequestsPerSecond': 'Saniyede en fazla istek sayısı',
+  'lumen.metadata.field.tv': 'Dizi meta veri sağlayıcısı',
+  'lumen.metadata.invalidValues':
+    'Desteklenen aralıklara veya dil kodu biçimine uygun değerler girin.',
+  'lumen.metadata.loadingCredentials': 'Kimlik bilgileri yükleniyor…',
+  'lumen.metadata.notTested': 'Test edilmedi',
+  'lumen.metadata.providers': 'Sağlayıcılar',
+  'lumen.metadata.removeSaved': 'Kayıtlı bilgiyi kaldır',
+  'lumen.metadata.save': 'Kaydet',
+  'lumen.metadata.saveCredentials': 'Meta veri kimlik bilgilerini kaydet',
+  'lumen.metadata.saveFailed': 'Meta veri ayarları kaydedilemedi.',
+  'lumen.metadata.confirmFailed':
+    'Kaydedilen meta veri ayarları doğrulanamadı.',
+  'lumen.metadata.saved': 'Ayarlar kaydedildi.',
+  'lumen.metadata.savedCredential': 'Kayıtlı kimlik bilgisi',
+  'lumen.metadata.section.books': 'Kitap dili kısıtlamaları',
+  'lumen.metadata.section.music': 'Müzik meta verileri',
+  'lumen.metadata.section.video': 'Dizi ve anime',
+  'lumen.metadata.test': 'Test et',
+  'lumen.metadata.testFailed': 'Meta veri sağlayıcıları test edilemedi.',
+  'lumen.metadata.title': 'Meta veri sağlayıcıları',
+  'lumen.metadata.help.video':
+    'Dizi ve anime için meta veri sağlayıcısını seçin.',
+  'lumen.metadata.help.music':
+    'Cover Art Archive istek sınırlarını ayarlayın ve iki müzik sağlayıcısını da test edin.',
+  'lumen.metadata.help.books':
+    'Virgülle ayırarak en fazla 50 adet üç harfli dil kodu girin (örneğin eng, fre veya ger). Tüm dillere izin vermek için boş bırakın. Dil kısıtlaması uygulandığında, talepler için izin verilen bir dilde doğrulanmış bir baskı gerekir.',
+  'lumen.metadata.credential.comicVineApiKey': 'ComicVine API anahtarı',
+  'lumen.metadata.credential.metronToken': 'Metron API erişim belirteci',
+  'lumen.metadata.credential.googleBooksApiKey': 'Google Books API anahtarı',
+  'lumen.metadata.credential.youtubeApiKey': 'YouTube Data API anahtarı',
+  'lumen.metadata.loadingSettings': 'Ayarlar yükleniyor…',
+  'lumen.metadata.loadFailedTitle': 'Meta veri ayarları yüklenemedi.',
+  'lumen.metadata.credentialsLoadFailedTitle':
+    'Meta veri kimlik bilgileri yüklenemedi.',
+  'lumen.migration.addServiceFirst':
+    'Kitaplığını taşımak için SeerrNG hizmet ayarlarından bir BookshelfNG hizmeti ekleyin.',
+  'lumen.migration.allCurrentFolders': 'Mevcut klasörlerin tümü',
+  'lumen.migration.alreadyAtDestination': 'Zaten hedefte',
+  'lumen.migration.audiobooks': 'Sesli kitaplar',
+  'lumen.migration.authorFileCounts':
+    '{media} medya dosyası · {sidecars} ek dosya · {missing} eksik dosya',
+  'lumen.migration.authorPages': 'Yazar sayfaları',
+  'lumen.migration.authors': 'Yazarlar',
+  'lumen.migration.availableSpace': 'Boş alan: {space}.',
+  'lumen.migration.books': 'Kitaplar',
+  'lumen.migration.bookshelfLibrary': 'Bookshelf kitaplığı',
+  'lumen.migration.bookshelfService': 'Bookshelf hizmeti',
+  'lumen.migration.bookshelfServices': 'Bookshelf hizmetleri',
+  'lumen.migration.cannotStart':
+    'Önizlemedeki taşıma başlatılamaz. Bildirilen çakışmaları ve uyarıları gözden geçirin.',
+  'lumen.migration.chooseRootFolder': 'Kök klasör seçin',
+  'lumen.migration.clearSelection': 'Seçimi temizle',
+  'lumen.migration.confirmMove':
+    'Bu önizlemeyi inceledim ve BookshelfNG’nin bu dosyaları taşımasını istiyorum.',
+  'lumen.migration.conflict': 'Çakışma: {message}',
+  'lumen.migration.contacting': 'BookshelfNG’ye bağlanılıyor…',
+  'lumen.migration.currentFolder': 'Geçerli klasör',
+  'lumen.migration.description':
+    'Kitap veya sesli kitap dosyalarını aynı BookshelfNG veritabanındaki kök klasörler arasında taşıyın. Taşımayı onaylamadan önce önizlemede dosyalar, çakışmalar ve disk alanı kontrol edilir.',
+  'lumen.migration.destinationRootFolder': 'Hedef kök klasör',
+  'lumen.migration.filterAuthors': 'Yazarları filtrele',
+  'lumen.migration.libraryLoadFailed': 'Bookshelf kitaplığı yüklenemedi',
+  'lumen.migration.libraryLoading': 'Bookshelf kitaplığı yükleniyor…',
+  'lumen.migration.mediaFormat': 'Medya biçimi',
+  'lumen.migration.movePreview': 'Taşıma önizlemesi',
+  'lumen.migration.moveStatus': 'Taşıma {id}: {status}',
+  'lumen.migration.nextPage': 'Sonraki sayfa',
+  'lumen.migration.noAuthorsMatch': 'Bu filtrelerle eşleşen yazar yok.',
+  'lumen.migration.noIndividualFiles':
+    'BookshelfNG dosyaları tek tek listelemedi.',
+  'lumen.migration.pageOf': 'Sayfa {page} / {total}',
+  'lumen.migration.previewCounts':
+    '{authors} yazar · {media} medya dosyası · {sidecars} ek dosya · atlanacak {missing} eksik dosya',
+  'lumen.migration.previewFailed': 'Taşıma önizlemesi oluşturulamadı.',
+  'lumen.migration.previewMove': 'Taşımayı önizle',
+  'lumen.migration.previousPage': 'Önceki sayfa',
+  'lumen.migration.registeredFiles': '{count} kayıtlı dosya',
+  'lumen.migration.requiredSpace': 'Kopyalama için gereken alan: {space}.',
+  'lumen.migration.retry': 'Tekrar dene',
+  'lumen.migration.reviewAuthorsFiles': 'Yazarları ve dosyaları gözden geçir',
+  'lumen.migration.selectAuthor': 'Seç: {name}',
+  'lumen.migration.selectMatchingAuthors': 'Eşleşen yazarları seç',
+  'lumen.migration.selectedAuthors':
+    '{count} yazar seçildi. Her grupta en fazla 1.000 yazar olabilir.',
+  'lumen.migration.servicesLoadFailed': 'Bookshelf hizmetleri yüklenemedi',
+  'lumen.migration.servicesLoading': 'Bookshelf hizmetleri yükleniyor…',
+  'lumen.migration.spaceUnavailable': 'Hedefteki boş alan bilgisi alınamadı.',
+  'lumen.migration.startFailed':
+    'Taşıma başlatılamadı. Yeni bir önizleme isteği göndermeden önce BookshelfNG’yi kontrol edin.',
+  'lumen.migration.startMove': 'Taşımayı başlat',
+  'lumen.migration.statusRefreshFailed':
+    'Durum güncellenemedi. BookshelfNG dosyaları hâlâ taşıyor olabilir.',
+  'lumen.migration.title': 'Bookshelf kütüphane yolunu taşıma',
+  'lumen.migration.tooManyAuthors':
+    'BookshelfNG ilk 10.000 yazarı listeledi. Toplu seçim yapmadan önce listeyi daraltın.',
+  'lumen.migration.warning': 'Uyarı: {message}',
+  'lumen.movie.action.request': 'Talep et',
+  'lumen.movie.action.request4k': '4K talep et',
+  'lumen.movie.action.request4kApproval': '4K için onay iste',
+  'lumen.movie.3d.available': '3D sürümü kütüphanede',
+  'lumen.movie.3d.downloading': '3D sürümü indiriliyor',
+  'lumen.movie.3d.request': '3D talep et',
+  'lumen.movie.3d.requested': '3D talep edildi',
+  'lumen.movie.3d.sent': '3D talebi gönderildi',
+  'lumen.movie.action.requestApproval': 'Onay iste',
+  'lumen.movie.action.requestOnRelease': 'Talep et · Çıkınca indirilir',
+  'lumen.movie.fact.budget': 'Bütçe',
+  'lumen.movie.fact.collection': 'Koleksiyon',
+  'lumen.movie.fact.director': 'Yönetmen',
+  'lumen.movie.fact.notYet': 'Henüz değil',
+  'lumen.movie.fact.originalLanguage': 'Orijinal dil',
+  'lumen.movie.fact.productionCountries': 'Yapım ülkeleri',
+  'lumen.movie.fact.productionStudios': 'Yapım stüdyoları',
+  'lumen.movie.fact.rated': 'Yaş sınıflandırması',
+  'lumen.movie.fact.releaseDates': 'Yayın tarihleri',
+  'lumen.movie.fact.released': 'Yayınlandı',
+  'lumen.movie.fact.requested': 'Talep edildi',
+  'lumen.movie.fact.revenue': 'Gelir',
+  'lumen.movie.fact.runtime': 'Süre',
+  'lumen.movie.fact.status': 'Durum',
+  'lumen.movie.fact.streamingProviders': 'Yayın platformları',
+  'lumen.movie.playbackUnavailable': '4K oynatma kullanılamıyor.',
+  'lumen.movie.watch4kOn': '{server} üzerinden 4K izle',
+  'lumen.movie.policy.cancel': 'İptal',
+  'lumen.movie.policy.requestAnyway': 'Yine de talep et',
+  'lumen.movie.policy.title': 'Yayın platformları için talep politikası',
+  'lumen.movie.recommendations': 'Öneriler',
+  'lumen.movie.relatedTitles': 'İlgili içerikler',
+  'lumen.movie.similar': 'Benzer filmler',
+  'lumen.movie.theaters': '{date} tarihinde sinemalarda',
+  'lumen.music.albumLoadFailure': 'Bu albüm yüklenemedi',
+  'lumen.music.albums': 'Albümler',
+  'lumen.music.anyQuality': 'Tüm kaliteler',
+  'lumen.music.anyReleaseType': 'Tüm yayın türleri',
+  'lumen.music.applyFilters': 'Müzik filtrelerini uygula',
+  'lumen.music.artistLoadFailure': 'Bu sanatçı yüklenemedi',
+  'lumen.music.similarArtists': 'Benzer sanatçılar',
+  'lumen.music.artistMatch': 'Sanatçı eşleşmesi',
+  'lumen.music.clearExactArtist': 'Tam sanatçı eşleşmesini kaldır',
+  'lumen.music.clearFilters': 'Müzik filtrelerini temizle',
+  'lumen.music.clearGenre': 'Tür filtresini kaldır: {genre}',
+  'lumen.music.collectorPicks': 'Koleksiyonerlerin seçtikleri',
+  'lumen.music.discoveryFilters': 'Müzik keşif filtreleri',
+  'lumen.music.durationMinutes': '{duration} dk',
+  'lumen.music.eps': 'EP’ler',
+  'lumen.music.fact.artist': 'Sanatçı',
+  'lumen.music.fact.from': 'Köken',
+  'lumen.music.fact.label': 'Plak şirketi',
+  'lumen.music.fact.released': 'Yayın tarihi',
+  'lumen.music.fact.type': 'Tür',
+  'lumen.music.filter.artist': 'Sanatçı',
+  'lumen.music.filter.genre': 'Müzik türü',
+  'lumen.music.filter.releasedFrom': 'En erken yayın tarihi',
+  'lumen.music.filter.releasedThrough': 'En geç yayın tarihi',
+  'lumen.music.filterByArtist': 'Müziği sanatçıya göre filtrele',
+  'lumen.music.importPlaylist': 'Çalma listesi içe aktar',
+  'lumen.music.inLibrary': 'Kitaplıkta',
+  'lumen.music.loadFailureTitle': 'Müzik yüklenemedi',
+  'lumen.music.loadMoreFailure': 'Daha fazla sonuç yüklenemedi.',
+  'lumen.music.loading': 'Yükleniyor…',
+  'lumen.music.loadingMore': 'Daha fazla sonuç yükleniyor…',
+  'lumen.music.noMatchingArtists': 'Eşleşen sanatçı bulunamadı.',
+  'lumen.music.noReleases': 'Listelenen yayın yok',
+  'lumen.music.showAll': 'Tümünü göster',
+  'lumen.music.showLess': 'Daha az göster',
+  'lumen.music.nothingHere': 'Burada bir şey yok',
+  'lumen.music.plays': '{count} dinlenme',
+  'lumen.music.releaseCountMany': '{count} yayın',
+  'lumen.music.releaseCountOne': '{count} yayın',
+  'lumen.music.releaseType.album': 'Albüm',
+  'lumen.music.releaseType.audio drama': 'Sesli tiyatro',
+  'lumen.music.releaseType.audiobook': 'Sesli kitap',
+  'lumen.music.releaseType.broadcast': 'Yayın',
+  'lumen.music.releaseType.compilation': 'Derleme',
+  'lumen.music.releaseType.demo': 'Demo',
+  'lumen.music.releaseType.dj-mix': 'DJ miksi',
+  'lumen.music.releaseType.ep': 'EP',
+  'lumen.music.releaseType.field recording': 'Saha kaydı',
+  'lumen.music.releaseType.interview': 'Röportaj',
+  'lumen.music.releaseType.live': 'Canlı kayıt',
+  'lumen.music.releaseType.mixtape/street': 'Mixtape / Sokak albümü',
+  'lumen.music.releaseType.other': 'Diğer',
+  'lumen.music.releaseType.remix': 'Remiks',
+  'lumen.music.releaseType.single': 'Tekli',
+  'lumen.music.releaseType.soundtrack': 'Yapım müziği',
+  'lumen.music.releaseType.spokenword': 'Sözlü performans',
+  'lumen.music.releaseTypeHint': 'Başka bir sürüm türü deneyin.',
+  'lumen.music.releaseTypes': 'Sürüm türleri',
+  'lumen.music.requestAlbum': 'Albüm talep et',
+  'lumen.music.listenOn': '{server} üzerinden dinle',
+  'lumen.music.retry': 'Tekrar dene',
+  'lumen.music.retryArtistLookup': 'Sanatçı aramasını yinele',
+  'lumen.music.searchHint':
+    'Daha az kelimeyle veya yalnızca sanatçı adıyla aramayı deneyin.',
+  'lumen.music.searchPlaceholder': 'Albüm ve sanatçı ara…',
+  'lumen.music.showMore': 'Daha fazla müzik göster',
+  'lumen.music.sinceYear': '{year} yılından bu yana',
+  'lumen.music.singles': 'Tekliler',
+  'lumen.music.sort': 'Sırala',
+  'lumen.music.sort.leastPlayed': 'En az dinlenen',
+  'lumen.music.sort.month': 'Bu ay',
+  'lumen.music.sort.monthAscending': 'Bu ay (artan)',
+  'lumen.music.sort.mostPlayed': 'En çok dinlenen',
+  'lumen.music.sort.newest': 'En yeni',
+  'lumen.music.sort.oldest': 'En eski',
+  'lumen.music.sort.recommended': 'Önerilenler',
+  'lumen.music.sort.recommendedAscending': 'Önerilenler (artan)',
+  'lumen.music.sort.week': 'Bu hafta',
+  'lumen.music.sort.weekAscending': 'Bu hafta (artan)',
+  'lumen.music.sort.year': 'Bu yıl',
+  'lumen.music.sort.yearAscending': 'Bu yıl (artan)',
+  'lumen.music.subtitle': 'Bir albüm talep edin, müzik kitaplığınıza eklensin.',
+  'lumen.music.title': 'Müzik',
+  'lumen.music.oneSong': '1 şarkı',
+  'lumen.music.playCount': '{count} dinlenme',
+  'lumen.music.playCount.zero': '{count} dinlenme',
+  'lumen.music.playCount.one': '{count} dinlenme',
+  'lumen.music.playCount.two': '{count} dinlenme',
+  'lumen.music.playCount.few': '{count} dinlenme',
+  'lumen.music.playCount.many': '{count} dinlenme',
+  'lumen.music.playCount.other': '{count} dinlenme',
+  'lumen.music.trackCountMany': '{count} parça',
+  'lumen.music.trackCountOne': '{count} parça',
+  'lumen.music.trackRequests': 'Parça talepleri',
+  'lumen.music.tracks': 'Parçalar',
+  'lumen.music.useArtistText': 'Sanatçı adını metin olarak kullan',
+  'lumen.music.viewDiscography': 'Diskografiyi görüntüle',
+  'lumen.music.viewArtists': 'Sanatçıları görüntüle',
+  'lumen.music.albumArtist': 'Albüm sanatçısı',
+  'lumen.music.trackArtist': 'Parça sanatçısı',
+  'lumen.myMedia.catalogMatches': 'katalog eşleşmesi',
+  'lumen.myMedia.couldNotLoad': '{what} yüklenemedi',
+  'lumen.myMedia.enableWrites':
+    'Takip bilgilerinizi Medyam üzerinden güncellemek ister misiniz?',
+  'lumen.myMedia.enableWritesLink': 'Bağlı hesaplarda yazma iznini etkinleştir',
+  'lumen.myMedia.invalidAccounts': 'Bağlı hesaplar için geçersiz yanıt alındı.',
+  'lumen.myMedia.invalidLibrary': 'Kitaplık için geçersiz yanıt alındı.',
+  'lumen.myMedia.manageAccounts': 'Bağlı hesapları yönet',
+  'lumen.myMedia.noLibraries': 'Kullanılabilir medya sunucusu kitaplığı yok.',
+  'lumen.myMedia.noSource':
+    'Kitaplığınıza göz atmak için bir medya sunucusu veya takip hesabı bağlayın.',
+  'lumen.myMedia.pages': 'Kitaplık sayfaları',
+  'lumen.myMedia.scan': 'Kitaplığı tara',
+  'lumen.myMedia.scanFailed': 'Kitaplık taranamadı. Tekrar deneyin.',
+  'lumen.myMedia.scanInvalidNext':
+    'Kitaplık taramasında bir sonraki sayfa geçersiz olarak döndü.',
+  'lumen.myMedia.tracking.cancel': 'İptal',
+  'lumen.myMedia.tracking.confirmBody':
+    'Takip hesabınızda {title} için izlenme durumu güncellensin mi?',
+  'lumen.myMedia.tracking.confirmFailed':
+    'Takip güncellemesi doğrulanamadı. Tekrar denemeden önce hesabınızı kontrol edin.',
+  'lumen.myMedia.tracking.episode': 'Takip edilen bölüm',
+  'lumen.myMedia.tracking.episodeConfirmBody':
+    '{title} dizisinin {season}. sezonunun {episode}. bölümündeki «izlendi» işareti kaldırılsın mı?',
+  'lumen.myMedia.tracking.episodeConfirmTitle':
+    'Bölüm izlenmedi olarak işaretlensin mi?',
+  'lumen.myMedia.tracking.episodesWatched': 'İzlenen bölümler',
+  'lumen.myMedia.tracking.individualEpisodes': 'Bölümleri ayrı ayrı takip et',
+  'lumen.myMedia.tracking.invalidEpisodes':
+    'Bölümler için geçersiz yanıt alındı.',
+  'lumen.myMedia.tracking.invalidSeasons': 'Geçersiz sezon yanıtı.',
+  'lumen.myMedia.tracking.invalidStatus':
+    'Sağlayıcının izlenme durumu yanıtı geçersiz.',
+  'lumen.myMedia.tracking.loadingEpisodes': 'Bölümler yükleniyor…',
+  'lumen.myMedia.tracking.loadingSeasons': 'Sezonlar yükleniyor…',
+  'lumen.myMedia.tracking.loadingStatus':
+    'Sağlayıcıdaki bölüm durumu yükleniyor…',
+  'lumen.myMedia.tracking.markEpisodeUnwatched':
+    'Bölümü izlenmedi olarak işaretle',
+  'lumen.myMedia.tracking.markEpisodeWatched': 'Bölümü izlendi olarak işaretle',
+  'lumen.myMedia.tracking.markUnwatched': 'İzlenmedi olarak işaretle',
+  'lumen.myMedia.tracking.markWatched': 'İzlendi olarak işaretle',
+  'lumen.myMedia.tracking.noEpisodes': 'Bölüm yok.',
+  'lumen.myMedia.tracking.noSeasons': 'Sezon yok.',
+  'lumen.myMedia.tracking.notConfirmed':
+    'Sağlayıcı güncellemeyi onaylamadı. Tekrar denemeden önce hesabınızı kontrol edin.',
+  'lumen.myMedia.tracking.pending':
+    'Sağlayıcı güncellemeyi hâlâ işliyor. Tekrar denemeden önce hesabınızı kontrol edin.',
+  'lumen.myMedia.tracking.providerEpisodeStatus': 'sağlayıcıdaki bölüm durumu',
+  'lumen.myMedia.tracking.rating': 'Puan (0–10)',
+  'lumen.myMedia.tracking.rejected': 'Takip güncellemesi reddedildi.',
+  'lumen.myMedia.tracking.saveProgress': 'İlerlemeyi kaydet',
+  'lumen.myMedia.tracking.saveRating': 'Puanı kaydet',
+  'lumen.myMedia.tracking.season': 'Takip edilen sezon',
+  'lumen.myMedia.tracking.seasonEpisodes': 'sezonun bölümleri',
+  'lumen.myMedia.tracking.seriesSeasons': 'dizinin sezonları',
+  'lumen.myMedia.tracking.unavailable': 'İzlenme durumu alınamıyor.',
+  'lumen.myMedia.tracking.unwatched': 'Sağlayıcıda izlenmedi olarak işaretli.',
+  'lumen.myMedia.tracking.unwatchedConfirmTitle':
+    'İzlenmedi olarak işaretlensin mi?',
+  'lumen.myMedia.tracking.update': 'Takibi güncelle',
+  'lumen.myMedia.tracking.updated':
+    'Sağlayıcıdaki takip bilgileri güncellendi.',
+  'lumen.myMedia.tracking.watched': 'Sağlayıcıda izlendi olarak işaretli.',
+  'lumen.myMedia.tracking.watchedConfirmTitle':
+    'İzlendi olarak işaretlensin mi?',
+  'lumen.myMedia.yourLibrary': 'kitaplığınız',
+  'lumen.nav.administration': 'Yönetim',
+  'lumen.nav.comicsManga': 'Çizgi roman / Manga',
+  'lumen.nav.games': 'Oyunlar',
+  'lumen.manageVideo.open': 'Yönet',
+  'lumen.manageVideo.title': '{title} — Yönet',
+  'lumen.manageVideo.notAvailable': 'Mevcut değil',
+  'lumen.manageVideo.mediaFormat': 'Medya ve biçim',
+  'lumen.manageVideo.movie': 'Film',
+  'lumen.manageVideo.series': 'Dizi',
+  'lumen.manageVideo.releaseDate': 'Yayın tarihi',
+  'lumen.manageVideo.runtime': 'Süre',
+  'lumen.manageVideo.genres': 'Türler',
+  'lumen.manageVideo.director': 'Yönetmen',
+  'lumen.manageVideo.creator': 'Yaratıcı',
+  'lumen.manageVideo.studio': 'Stüdyo',
+  'lumen.manageVideo.network': 'Yayıncı',
+  'lumen.manageVideo.titleDetails': 'İçerik ayrıntıları',
+  'lumen.manageVideo.pending': 'Talep edildi',
+  'lumen.manageVideo.processing': 'İşleniyor',
+  'lumen.manageVideo.partial': 'Kısmen mevcut',
+  'lumen.manageVideo.available': 'Mevcut',
+  'lumen.manageVideo.blocklisted': 'Engelleme Listesinde',
+  'lumen.manageVideo.unknown': 'Bilinmiyor',
+  'lumen.manageVideo.waitingApproval': 'Onay bekliyor',
+  'lumen.manageVideo.approved': 'Onaylandı',
+  'lumen.manageVideo.declined': 'Reddedildi',
+  'lumen.manageVideo.failed': 'Başarısız',
+  'lumen.manageVideo.completed': 'Tamamlandı',
+  'lumen.manageVideo.availability': 'Mevcut olma durumu',
+  'lumen.manageVideo.requests': 'Talepler',
+  'lumen.manageVideo.noRequests': 'Bu içerikle ilişkili talep yok.',
+  'lumen.manageVideo.unknownUser': 'Bilinmeyen kullanıcı',
+  'lumen.manageVideo.openRequests': 'Eşleşen talepleri aç',
+  'lumen.manageVideo.downloads': 'İndirmeler',
+  'lumen.manageVideo.episodeDownloadTitle':
+    '{title}: {seasonNumber}. sezon, {episodeNumber}. bölüm',
+  'lumen.manageVideo.services': 'Servisler',
+  'lumen.manageVideo.openService': '{service} üzerinden aç',
+  'lumen.manageVideo.library': 'Doğrulanmış kütüphane',
+  'lumen.manageVideo.libraryFailed':
+    'Kütüphane servislerinin tümü doğrulanamadı.',
+  'lumen.manageVideo.libraryLoading':
+    'Yapılandırılmış kütüphane servisleri kontrol ediliyor…',
+  'lumen.manageVideo.retry': 'Tekrar dene',
+  'lumen.manageVideo.copyCount': 'Kütüphanede doğrulanmış {count} kopya',
+  'lumen.manageVideo.noCopies': 'Kütüphanede doğrulanmış kopya bulunamadı.',
+  'lumen.manageVideo.deleteFromLibrary': 'Kütüphaneden sil',
+  'lumen.manageVideo.clearStale': 'Güncel olmayan {quality} durumunu sıfırla',
+  'lumen.manageVideo.confirmRemoveTitle': 'Kütüphaneden silinsin mi?',
+  'lumen.manageVideo.confirmRemoveBody':
+    'Aşağıda listelenen doğrulanmış kopyalar, dosyalarıyla birlikte kalıcı olarak silinir. Bu işlem geri alınamaz.',
+  'lumen.manageVideo.confirmClearTitle': 'Güncel olmayan durum sıfırlansın mı?',
+  'lumen.manageVideo.confirmClearBody':
+    'Bu işlem yalnızca güncel olmadığı doğrulanan mevcut olma durumunu sıfırlar. Medya dosyalarını veya talepleri silmez.',
+  'lumen.manageVideo.clearQuality':
+    '{title} için {quality} durumu sıfırlansın mı?',
+  'lumen.manageVideo.delete': 'Doğrulanmış kopyaları sil',
+  'lumen.manageVideo.clear': 'Durumu sıfırla',
+  'lumen.manageVideo.cancel': 'İptal',
+  'lumen.manageVideo.working': 'İşlem sürüyor…',
+  'lumen.manageVideo.planChanged':
+    'Kitaplığın doğrulanan durumu değişti. Planı yenileyip tekrar gözden geçirin.',
+  'lumen.manageVideo.actionFailed':
+    'İşlem başarısız oldu. Kitaplık planını yenileyip tekrar deneyin.',
+  'lumen.manageVideo.deleteRequest': 'Talebi sil',
+  'lumen.manageVideo.deleteRequestAction': '#{id} numaralı talebi sil',
+  'lumen.manageVideo.confirmDeleteRequestTitle': 'Talep silinsin mi?',
+  'lumen.manageVideo.confirmDeleteRequestBody':
+    'Seçilen talep ve geçmişi silinir, devam eden içerik edinme işlemleri iptal edilebilir. Bu işlem geri alınamaz.',
+  'lumen.manageVideo.deleteRequestFailed':
+    'Talep silinemedi. Yenileyip tekrar deneyin.',
+  'lumen.manageVideo.playbackHistory': 'Oynatma geçmişi',
+  'lumen.manageVideo.past7Days': 'Son 7 gün',
+  'lumen.manageVideo.past30Days': 'Son 30 gün',
+  'lumen.manageVideo.allTime': 'Tüm zamanlar',
+  'lumen.manageVideo.playCount': '{count} oynatma',
+  'lumen.manageVideo.playCount.zero': '{count} oynatma',
+  'lumen.manageVideo.playCount.one': '{count} oynatma',
+  'lumen.manageVideo.playCount.two': '{count} oynatma',
+  'lumen.manageVideo.playCount.few': '{count} oynatma',
+  'lumen.manageVideo.playCount.many': '{count} oynatma',
+  'lumen.manageVideo.playCount.other': '{count} oynatma',
+  'lumen.manageVideo.playedBy': 'Oynatanlar',
+  'lumen.manageVideo.playbackHours': '{hours} saat oynatma',
+  'lumen.manageVideo.jellystatActivity': 'Jellystat izleme etkinliği',
+  'lumen.manageVideo.openTautulli': 'Tautulli’de aç',
+  'lumen.manageVideo.close': 'Kapat',
+  'lumen.manageVideo.blocklist': 'Engelleme Listesi',
+  'lumen.manageVideo.issues': 'Sorunlar',
+  'lumen.manageVideo.noIssues': 'Bu içerikle ilgili sorun yok.',
+  'lumen.manageVideo.openIssue': 'Açık',
+  'lumen.manageVideo.resolved': 'Çözüldü',
+  'lumen.manageVideo.issueLink': 'Sorun #{id} · {status}',
+  'lumen.manageVideo.closeIssues': 'Açık sorunları kapat',
+  'lumen.manageVideo.deleteIssues': 'Tüm sorunları sil',
+  'lumen.manageVideo.closeIssuesConfirm': 'Açık sorunlar kapatılsın mı?',
+  'lumen.manageVideo.deleteIssuesConfirm': 'Tüm sorunlar silinsin mi?',
+  'lumen.manageVideo.closeIssuesBody':
+    'Bu içerikle ilgili açık sorunlar çözüldü olarak işaretlenecek ve geçmişleri korunacak.',
+  'lumen.manageVideo.deleteIssuesBody':
+    'Bu içerikle ilgili tüm sorunlar ve yorumlar kalıcı olarak silinecek.',
+  'lumen.manageVideo.issueActionFailed':
+    'Bazı sorunlar bu arada değişmiş olabilir. İçeriği yenileyip kalan sorunları gözden geçirin.',
+  'lumen.manageVideo.issuesClosed': 'Açık sorunlar çözüldü olarak işaretlendi.',
+  'lumen.manageVideo.issuesDeleted': 'Tüm sorunlar silindi.',
+  'lumen.nav.lumenSettings': 'Üye deneyimi',
+  'lumen.nav.more': 'Daha fazla',
+  'lumen.nav.pendingRequests': 'Bekleyen istekler: {count}',
+  'lumen.nav.openIssues': 'Açık sorunlar: {count}',
+  'lumen.nav.unreadFollowUpdates': 'Okunmamış güncellemeler: {count}',
+  'lumen.nav.aboutVersionStatus': 'SeerrNG hakkında: {status}',
+  'lumen.nav.stableBuild': 'SeerrNG kararlı sürüm',
+  'lumen.nav.mainBuild': 'SeerrNG ana dal sürümü',
+  'lumen.nav.localBuild': 'Yerel derleme',
+  'lumen.nav.updateAvailable': 'Güncelleme var',
+  'lumen.nav.versionCheckUnavailable': 'Güncellemeler kontrol edilemiyor',
+  'lumen.nav.versionOutOfDate': 'Güncel değil',
+  'lumen.nav.oneCommitBehind': '1 commit geride',
+  'lumen.nav.commitsBehind': '{count} commit geride',
+  'lumen.nav.seerrAdministration': 'Yönetim',
+  'lumen.nav.signedIn': 'Oturum açık',
+  'lumen.notifications.accountSettings': 'Hesap ayarları',
+  'lumen.notifications.addPublicKey':
+    'Bildirim e-postalarını şifrelemek için bir açık anahtar ekleyin.',
+  'lumen.notifications.allowBrowserNotifications':
+    'Bu cihazı kaydetmek için tarayıcınızda bildirimlere izin verin.',
+  'lumen.notifications.browserDeviceName': 'Tarayıcı cihazı',
+  'lumen.notifications.browserDeviceRemoved': 'Tarayıcı cihazı kaldırıldı.',
+  'lumen.notifications.browserPushDisabled':
+    'Tarayıcı anlık bildirimleri için kayıt devre dışı. Bildirim tercihlerinizi kontrol edin.',
+  'lumen.notifications.browserRegisterFailure':
+    'Bu tarayıcı kaydedilemedi. Tekrar deneyin.',
+  'lumen.notifications.browserRegistered': 'Bu tarayıcı kayıtlı.',
+  'lumen.notifications.browserRegistrationRequirements':
+    'Tarayıcıyı kaydetmek için uyumlu bir tarayıcı ve güvenli bağlantı gerekir.',
+  'lumen.notifications.browserRemoveFailure':
+    'Tarayıcı cihazı kaldırılamadı. Tekrar deneyin.',
+  'lumen.notifications.chooseEvents':
+    'Hangi olaylarda bildirim gönderileceğini seçin.',
+  'lumen.notifications.confirmPublicKeyFailure':
+    'Kayıtlı anahtar doğrulanamadı. Ayarları yeniden yükleyip tekrar deneyin.',
+  'lumen.notifications.confirmRemoveKey': 'Anahtarı kaldırmayı onayla',
+  'lumen.notifications.confirmRemovePublicKey':
+    'Anahtar kaldırılsın ve bildirimleriniz için OpenPGP şifrelemesi kapatılsın mı?',
+  'lumen.notifications.disableThisBrowser': 'Bu tarayıcıyı devre dışı bırak',
+  'lumen.notifications.discordIdLimit':
+    'Her satıra bir tane gelecek şekilde en fazla on geçerli Discord kullanıcı kimliği girin.',
+  'lumen.notifications.discordIdRequired':
+    'Bahsedilme bildirimleri almak için en az bir Discord kullanıcı kimliği girin.',
+  'lumen.notifications.discordIdTip':
+    'Her satıra bir kullanıcı kimliği girin. Hangi olaylarda kullanıcılardan bahsedilebileceğini sunucu belirler.',
+  'lumen.notifications.emailDisabled':
+    'Bu sunucuda e-posta bildirimleri devre dışı.',
+  'lumen.notifications.keepKey': 'Anahtarı koru',
+  'lumen.notifications.keepPushbulletToken':
+    'Bir erişim belirteci yapılandırılmış. Mevcut belirteci korumak için yeni belirteç alanını boş bırakın.',
+  'lumen.notifications.keepPushoverCredentials':
+    'Mevcut kimlik bilgilerini korumak için ilgili alanları boş bırakın.',
+  'lumen.notifications.loadFailure': 'Bildirim ayarları yüklenemedi.',
+  'lumen.notifications.loading': 'Bildirim ayarları yükleniyor…',
+  'lumen.notifications.loadingBrowserDevices': 'Tarayıcı cihazları yükleniyor…',
+  'lumen.notifications.openBot': '@{bot} botunu aç',
+  'lumen.notifications.optionalForumTopic':
+    'Forum konuları için isteğe bağlıdır.',
+  'lumen.notifications.publicKeyConfigured':
+    'Bildirim e-postaları için bir açık anahtar yapılandırılmış.',
+  'lumen.notifications.publicKeyRemoved': 'Açık anahtar kaldırıldı.',
+  'lumen.notifications.publicKeySaveFailure':
+    'Açık anahtar kaydedilemedi. Tekrar deneyin.',
+  'lumen.notifications.publicKeySaved': 'Açık anahtar kaydedildi.',
+  'lumen.notifications.pushoverSounds': 'Pushover bildirim sesleri',
+  'lumen.notifications.registerThisBrowser': 'Bu tarayıcıyı kaydet',
+  'lumen.notifications.registeredAt': 'Kayıt tarihi: {date}',
+  'lumen.notifications.removeBrowserBody':
+    '{device} artık SeerrNG anlık bildirimlerini almayacak.',
+  'lumen.notifications.removeBrowserTitle':
+    'Bu tarayıcı cihazı kaldırılsın mı?',
+  'lumen.notifications.removePublicKey': 'Açık anahtarı kaldır',
+  'lumen.notifications.removePushbulletToken':
+    'Belirteci kaldır ve Pushbullet olaylarını devre dışı bırak',
+  'lumen.notifications.removePushoverCredentials':
+    'Kimlik bilgilerini kaldır ve Pushover olaylarını devre dışı bırak',
+  'lumen.notifications.replacementAccessToken': 'Yeni erişim belirteci',
+  'lumen.notifications.replacementApplicationToken': 'Yeni uygulama belirteci',
+  'lumen.notifications.replacementPublicKey': 'Yeni OpenPGP açık anahtarı',
+  'lumen.notifications.replacementUserKey': 'Yeni kullanıcı veya grup anahtarı',
+  'lumen.notifications.saveDiscord': 'Discord ayarlarını kaydet',
+  'lumen.notifications.savePreferences': '{label} tercihlerini kaydet',
+  'lumen.notifications.savePublicKey': 'Açık anahtarı kaydet',
+  'lumen.notifications.savePushbullet': 'Pushbullet ayarlarını kaydet',
+  'lumen.notifications.savePushover': 'Pushover ayarlarını kaydet',
+  'lumen.notifications.saveTelegram': 'Telegram ayarlarını kaydet',
+  'lumen.notifications.saving': 'Kaydediliyor…',
+  'lumen.notifications.telegramEvents':
+    'Telegram’a gönderilecek olayları seçin.',
+  'lumen.notifications.telegramStartChat':
+    'Bildirimleri etkinleştirmeden önce yapılandırdığınız Telegram botuyla bir sohbet başlatın.',
+  'lumen.notifications.thisBrowser': 'Bu tarayıcı',
+  'lumen.notifications.validationPushoverCredentials':
+    'Pushover olaylarını etkinleştirmek için 30 karakterli bir uygulama belirteci ve bir kullanıcı veya grup anahtarı girin.',
+  'lumen.override.cancel': 'İptal',
+  'lumen.override.choice.languageProfileId': 'Dil profili',
+  'lumen.override.choice.profileId': 'Kalite profili',
+  'lumen.override.choice.rootFolder': 'Kök klasör',
+  'lumen.override.chooseAddRemove': 'Ekleme veya kaldırmayı seçin',
+  'lumen.override.chooseService': 'Bir hizmet seçin',
+  'lumen.override.conditionHelp':
+    'Değer girilen tüm koşullar eşleşmelidir. Birden fazla değer girmek için virgül kullanın.',
+  'lumen.override.delete': 'Kuralı sil',
+  'lumen.override.deleteBody': 'Bu kural artık yeni taleplere uygulanmayacak.',
+  'lumen.override.deleteFailed': 'Talep geçersiz kılma kuralı silinemedi.',
+  'lumen.override.deleteConfirmFailure':
+    'Sunucu kuralın silindiğini onaylamadı. Bu pencereyi kapatmadan tekrar deneyin.',
+  'lumen.override.deleteTitle': 'Geçersiz kılma kuralını sil',
+  'lumen.override.destinationChoices': 'hedef seçenekleri',
+  'lumen.override.destinationLoadError': 'Hedef seçenekleri yüklenemedi',
+  'lumen.override.edit': 'Kuralı düzenle',
+  'lumen.override.editRuleId': '{id} numaralı kuralı düzenle',
+  'lumen.override.empty':
+    'Henüz talep geçersiz kılma kuralı yapılandırılmamış.',
+  'lumen.override.field.genre': 'Türler',
+  'lumen.override.field.keywords': 'Anahtar kelimeler',
+  'lumen.override.field.language': 'Diller',
+  'lumen.override.field.languageProfileId': 'Dil profili kimliği',
+  'lumen.override.field.productionCountries': 'Yapım ülkeleri',
+  'lumen.override.field.profileId': 'Kalite profili kimliği',
+  'lumen.override.field.rootFolder': 'Kök klasör',
+  'lumen.override.field.tags': 'Etiket kimlikleri',
+  'lumen.override.field.users': 'Kullanıcı kimlikleri',
+  'lumen.override.findConditions': 'Koşulları ada göre ara',
+  'lumen.override.findKeywords': 'Anahtar kelimeleri ara',
+  'lumen.override.findUsers': 'Kullanıcı bul',
+  'lumen.override.genre': 'Tür',
+  'lumen.override.language': 'Dil',
+  'lumen.override.languageCodes': 'Dil kodları',
+  'lumen.override.loading': 'Talep ayarlarını değiştiren kurallar yükleniyor…',
+  'lumen.override.lookupLoadError': 'Yüklenemedi: {what}',
+  'lumen.override.newRule': 'Yeni ayar değiştirme kuralı',
+  'lumen.override.previousService': 'Önceden seçilen hizmet',
+  'lumen.override.productionCountries': 'yapım ülkeleri',
+  'lumen.override.productionCountry': 'Yapım ülkesi',
+  'lumen.override.productionCountryCodes': 'Yapım ülkesi kodları',
+  'lumen.override.requiredConditionSetting':
+    'En az bir koşul ve değiştirilecek bir ayar belirtin.',
+  'lumen.override.retry': 'Yeniden dene',
+  'lumen.override.ruleTitle': '{service} · Kural {id}',
+  'lumen.override.rules': 'talep ayarlarını değiştiren kurallar',
+  'lumen.override.rulesLoadError':
+    'Talep ayarlarını değiştiren kurallar yüklenemedi',
+  'lumen.override.saveFailed':
+    'Talep ayarlarını değiştiren kural kaydedilemedi.',
+  'lumen.override.saveConfirmFailure':
+    'Sunucu, kuralın kaydedildiğini doğrulamadı. Bu formu kapatmadan yeniden deneyin.',
+  'lumen.override.saveRule': 'Kuralı kaydet',
+  'lumen.override.savedValue': 'Kayıtlı değer ({value})',
+  'lumen.override.searchKeywords': 'Anahtar kelime ara',
+  'lumen.override.searchUsers': 'Kullanıcı ara',
+  'lumen.override.selected': 'seçili',
+  'lumen.override.service': 'Hizmet',
+  'lumen.override.service.lidarr': 'Lidarr',
+  'lumen.override.service.radarr': 'Radarr',
+  'lumen.override.service.readarr': 'Bookshelf',
+  'lumen.override.service.sonarr': 'Sonarr',
+  'lumen.override.serviceDefault': 'Hizmetin varsayılan ayarını kullan',
+  'lumen.override.serviceLoadError': '{service} hizmetleri yüklenemedi',
+  'lumen.override.serviceNames': '{service} hizmet adları',
+  'lumen.override.serviceTags': 'Hizmet etiketleri',
+  'lumen.override.services': '{service} hizmetleri',
+  'lumen.override.title': 'Talep ayarlarını değiştiren kurallar',
+  'lumen.override.tmdbGenreIds': 'TMDB tür kimlikleri',
+  'lumen.override.tmdbKeywordIds': 'TMDB anahtar kelime kimlikleri',
+  'lumen.override.user': 'Kullanıcı',
+  'lumen.permission.manageSettings': 'Ayarları yönet',
+  'lumen.permission.vote': 'Oy ver',
+  'lumen.playlist.backToMusic': 'Müziğe dön',
+  'lumen.playlist.connect': "Spotify'ı bağla",
+  'lumen.playlist.connectFailure': 'Spotify bağlanamadı.',
+  'lumen.playlist.connected': 'Spotify bağlandı.',
+  'lumen.playlist.disconnect': 'Spotify bağlantısını kes',
+  'lumen.playlist.disconnectFailure': 'Spotify bağlantısı kesilemedi.',
+  'lumen.playlist.disconnected': 'Spotify bağlantısı kesildi.',
+  'lumen.playlist.match.ambiguous': 'Eşleşme belirsiz',
+  'lumen.playlist.match.matched': 'Eşleşti',
+  'lumen.playlist.match.unmatched': 'Eşleşmedi',
+  'lumen.playlist.noMatches': 'İncelenecek eşleşme yok.',
+  'lumen.playlist.preview': 'Eşleşmeleri önizle',
+  'lumen.playlist.reconnect': "Spotify'ı yeniden bağla",
+  'lumen.playlist.requestAlbum': 'Albümü talep et',
+  'lumen.playlist.requestFailure': 'Talep gönderilemedi.',
+  'lumen.playlist.requestSelected': 'Seçilenleri talep et ({count})',
+  'lumen.playlist.requestTrack': 'Parçayı talep et',
+  'lumen.playlist.requested': 'Talep edildi',
+  'lumen.playlist.resolveFailure': 'Çalma listesi çözümlenemedi.',
+  'lumen.playlist.sourceCount': 'Kaynak çalma listesinde {count} parça',
+  'lumen.playlist.title': 'Çalma listesini içe aktar',
+  'lumen.playlist.trackRequests': 'Parça talepleri',
+  'lumen.playlist.urlLabel': "Spotify veya YouTube çalma listesi URL'si",
+  'lumen.providerDiscovery.accessHelp':
+    'Bu sağlayıcının etkin olduğunu ve hesabınıza bağlandığını kontrol edin.',
+  'lumen.providerDiscovery.discover': 'Keşfet',
+  'lumen.providerDiscovery.exploreFranchise': 'Yapım serisini keşfet',
+  'lumen.providerDiscovery.feed': 'Sağlayıcı akışı',
+  'lumen.providerDiscovery.feed.anilistLibrary': 'AniList kitaplığı',
+  'lumen.providerDiscovery.feed.anilistNextSeason': 'AniList gelecek sezon',
+  'lumen.providerDiscovery.feed.anilistPopular': 'AniList popüler yapımlar',
+  'lumen.providerDiscovery.feed.anilistTop':
+    'AniList en yüksek puanlı yapımlar',
+  'lumen.providerDiscovery.feed.anilistTrending': 'AniList gündemdekiler',
+  'lumen.providerDiscovery.feed.mdblistPublicList':
+    'MDBList herkese açık liste',
+  'lumen.providerDiscovery.feed.traktHistory': 'Trakt izleme geçmişi',
+  'lumen.providerDiscovery.feed.traktMovieRecommendations':
+    'Trakt film önerileri',
+  'lumen.providerDiscovery.feed.traktSeriesRecommendations':
+    'Trakt dizi önerileri',
+  'lumen.providerDiscovery.feed.traktWatchlist': 'Trakt izleme listesi',
+  'lumen.providerDiscovery.linkedAccounts': 'Bağlı hesaplar',
+  'lumen.providerDiscovery.listReference': 'MDBList liste referansı',
+  'lumen.providerDiscovery.loading': 'Akış yükleniyor…',
+  'lumen.providerDiscovery.match.curated': 'Özenle seçilmiş eşleşme',
+  'lumen.providerDiscovery.match.externalId': 'Katalog kimliğiyle eşleşti',
+  'lumen.providerDiscovery.match.personal': 'Kişisel eşleşme',
+  'lumen.providerDiscovery.movie': 'Film',
+  'lumen.providerDiscovery.nextPage': 'Sonraki sayfa',
+  'lumen.providerDiscovery.noCatalogueMatch': 'Katalogda eşleşme yok',
+  'lumen.providerDiscovery.noStableId':
+    'Bu içeriğin eşleşmesini kaydetmek için gereken kalıcı sağlayıcı kimliği yok.',
+  'lumen.providerDiscovery.noTitles': 'Bu sayfada içerik yok.',
+  'lumen.providerDiscovery.noUnmatchedTitles':
+    'Bu sayfada eşleşmeyen içerik yok.',
+  'lumen.providerDiscovery.openList': 'Listeyi aç',
+  'lumen.providerDiscovery.pageNumber': 'Sayfa {page}',
+  'lumen.providerDiscovery.pages': 'Sağlayıcı akışı sayfaları',
+  'lumen.providerDiscovery.previousPage': 'Önceki sayfa',
+  'lumen.providerDiscovery.reconnectProvider': 'Sağlayıcıya yeniden bağlan',
+  'lumen.providerDiscovery.retryCountdown':
+    '{seconds} saniye sonra tekrar deneyin.',
+  'lumen.providerDiscovery.series': 'Diziler',
+  'lumen.providerDiscovery.title': 'Sağlayıcıda keşfet',
+  'lumen.providerDiscovery.unmatchedMany':
+    'Bu sayfada eşleşmeyen {count} içerik var',
+  'lumen.providerDiscovery.unmatchedOne':
+    'Bu sayfada eşleşmeyen {count} içerik var',
+  'lumen.providerDiscovery.unmatchedOnly': 'Yalnızca eşleşmeyenler',
+  'lumen.providerDiscovery.what': 'sağlayıcı akışı',
+  'lumen.providerFailure.reconnect': 'Sağlayıcıya yeniden bağlan',
+  'lumen.providerFailure.retryCountdown':
+    '{seconds} saniye sonra tekrar deneyin.',
+  'lumen.recordings.active': 'Etkin',
+  'lumen.recordings.allStatuses': 'Tüm durumlar',
+  'lumen.recordings.checking': 'Canlı TV kontrol ediliyor…',
+  'lumen.recordings.countSummary':
+    '{completed} kaydedildi · {failed} başarısız',
+  'lumen.recordings.emptyView': 'Bu görünüme uyan kayıt yok.',
+  'lumen.recordings.followUpdateFailed': 'Takımın takip durumu güncellenemedi.',
+  'lumen.recordings.keep': 'Kayda devam et',
+  'lumen.recordings.liveTvStatus': 'Canlı TV durumu',
+  'lumen.recordings.loading': 'Kayıtlar yükleniyor…',
+  'lumen.recordings.statusLoadError': 'Canlı TV durumu yüklenemedi.',
+  'lumen.recordings.loadingSchedules': 'Takımların maç takvimleri yükleniyor…',
+  'lumen.recordings.loadingTeams': 'Takip edilen takımlar yükleniyor…',
+  'lumen.recordings.maxFollowedTeams':
+    'En fazla 20 takımı takip edebilirsiniz.',
+  'lumen.recordings.refresh': 'Kayıtları yenile',
+  'lumen.recordings.scope': 'Kapsam',
+  'lumen.recordings.statusFilter': 'Durum filtresi',
+  'lumen.recordings.teamSchedules': 'takımların maç takvimleri',
+  'lumen.recordings.updated': 'Kayıt güncellendi.',
+  'lumen.relatedVideo.backToDetails': 'Ayrıntılara dön',
+  'lumen.relatedVideo.empty': 'İçerik bulunamadı',
+  'lumen.relatedVideo.recommendations': 'Öneriler',
+  'lumen.relatedVideo.similarMovies': 'Benzer filmler',
+  'lumen.relatedVideo.similarSeries': 'Benzer diziler',
+  'lumen.relatedVideo.what': 'ilgili içerikler',
+  'lumen.requestHistory.attempt': '{count}. deneme',
+  'lumen.requestHistory.audiobook': 'Sesli kitap',
+  'lumen.requestHistory.changeRequest': 'Değiştir',
+  'lumen.requestHistory.currentStatus': 'Güncel durum: {status}',
+  'lumen.requestHistory.downloadedSize': 'İndirilen: {complete} / {total}',
+  'lumen.requestHistory.ebook': 'E-kitap',
+  'lumen.requestHistory.episodes': 'Bölümler: {episodes}',
+  'lumen.requestHistory.estimatedCompletion': 'Tahmini tamamlanma zamanı',
+  'lumen.requestHistory.findDownloadFiles': 'İndirilen dosyaları bul',
+  'lumen.requestHistory.importPending': 'içe aktarma bekleniyor',
+  'lumen.requestHistory.invalid': 'Talep geçmişi yanıtı geçersiz.',
+  'lumen.requestHistory.item': 'talep geçmişi',
+  'lumen.requestHistory.loading': 'Talep geçmişi yükleniyor…',
+  'lumen.requestHistory.mediaRemoveFailed': 'Yönetilen kopya kaldırılamadı.',
+  'lumen.requestHistory.mediaRemoved':
+    'Yönetilen kopya kaldırıldı. Talep geçmişi korundu.',
+  'lumen.requestHistory.nextAttempt': 'Sonraki deneme',
+  'lumen.requestHistory.noHistory': 'Bu talep için geçmiş kaydı yok.',
+  'lumen.requestHistory.ofAttempts': '/ {count}',
+  'lumen.requestHistory.openTitle': 'İçeriği aç',
+  'lumen.requestHistory.overQuota': 'Kota aşıldı',
+  'lumen.requestHistory.refresh': 'Durumu yenile',
+  'lumen.requestHistory.removeManagedCopy': 'Hizmetten kaldır',
+  'lumen.requestHistory.removeRequest': 'Kaldır',
+  'lumen.requestHistory.requestNumber': 'Talep #{id}',
+  'lumen.requestHistory.requestedSeasons': 'Talep edilen sezonlar',
+  'lumen.requestHistory.showingLatest':
+    'Toplam {total} olaydan en son {shown} tanesi gösteriliyor.',
+  'lumen.requestHistory.unknown': 'Bilinmiyor',
+  'lumen.requestHistory.unknownTitle': 'bu içerik',
+  'lumen.requestLimits.adult': 'Yetişkin içerikleri',
+  'lumen.requestLimits.book': 'Kitaplar',
+  'lumen.requestLimits.comic': 'Çizgi romanlar',
+  'lumen.requestLimits.loadError': 'Talep sınırları yüklenemedi',
+  'lumen.requestLimits.loading': 'Talep sınırları yükleniyor…',
+  'lumen.requestLimits.lower': 'talep sınırları',
+  'lumen.requestLimits.magazine': 'Dergiler',
+  'lumen.requestLimits.movie': 'Filmler',
+  'lumen.requestLimits.music': 'Müzik',
+  'lumen.requestLimits.noLimit': 'Sınır yok',
+  'lumen.requestLimits.period': '{count} günde bir',
+  'lumen.requestLimits.remaining': '/ {count} kaldı',
+  'lumen.requestLimits.software': 'Yazılımlar',
+  'lumen.requestLimits.title': 'Talep sınırları',
+  'lumen.requestLimits.tv': 'Sezonlar',
+  'lumen.requestMapping.cancel': 'İptal',
+  'lumen.requestMapping.chooseSeason': 'Sezon seç',
+  'lumen.requestMapping.chooseSeries': 'Sonarr dizisi seç',
+  'lumen.requestMapping.explanation':
+    "Talep edilen her TMDB sezonunu TVDB'deki veya seçilen Sonarr sıralamasındaki karşılığıyla eşleştirin.",
+  'lumen.requestMapping.lookupFailed': 'Eşleşen Sonarr dizileri yüklenemedi.',
+  'lumen.requestMapping.noSeries':
+    'Bu taleple eşleşen bir Sonarr dizisi bulunamadı.',
+  'lumen.requestMapping.numberedSeason': '{season}. sezon',
+  'lumen.requestMapping.open': 'Sezonları eşleştir',
+  'lumen.requestMapping.order': 'Sonarr sıralaması',
+  'lumen.requestMapping.saveFailed':
+    'Eşleştirme kaydedilemedi veya talep yeniden denenemedi.',
+  'lumen.requestMapping.seasonsFailed': 'TVDB sezon listesi doğrulanamadı.',
+  'lumen.requestMapping.series': 'Sonarr dizisi',
+  'lumen.requestMapping.specials': '0. sezon (Özel bölümler)',
+  'lumen.requestMapping.submit': 'Sezonları eşleştir ve yeniden dene',
+  'lumen.requestMapping.success':
+    'Sezon eşleştirmesi kaydedildi ve talep yeniden denendi.',
+  'lumen.requestMapping.title': 'Dizi sezonlarını eşleştir',
+  'lumen.requestMapping.tmdbSeason': 'TMDB S{season}',
+  'lumen.requestMapping.tmdbSeasonAccessible': 'TMDB {season}. sezon',
+  'lumen.requestService.approvalConfirmFailed':
+    'Sesli kitap talebinin güncellendiği doğrulanamadı. Yeniden denemeden önce durumunu kontrol edin.',
+  'lumen.requestService.approvalFailed': 'Sesli kitap talebi güncellenemedi.',
+  'lumen.requestService.approvalLoadError': 'Sesli kitap onayları yüklenemedi',
+  'lumen.requestService.approvalWhat': 'sesli kitap onayları',
+  'lumen.requestService.approvals': 'Onay bekleyen sesli kitap talepleri',
+  'lumen.requestService.approve': 'Onayla',
+  'lumen.requestService.approveTitle': '{title} talebini onayla',
+  'lumen.requestService.checkApprovalTitle':
+    '{title} talebinin durumunu kontrol et',
+  'lumen.requestService.checkStatus': 'Durumu kontrol et',
+  'lumen.requestService.available': 'mevcut',
+  'lumen.requestService.credentialsRequired':
+    'Bağlantıyı etkinleştirmek için ana makine adı ve {credential} gerekir.',
+  'lumen.requestService.dashboard': 'İçerik edinme paneli',
+  'lumen.requestService.dashboard.activeDownloads': 'Etkin indirmeler',
+  'lumen.requestService.dashboard.metrics': 'İstatistikler',
+  'lumen.requestService.dashboard.recentRequests': 'Son talepler',
+  'lumen.requestService.dashboardLoadError': 'Edinim panosu yüklenemedi',
+  'lumen.requestService.dashboardWhat': 'edinim panosu',
+  'lumen.requestService.deny': 'Reddet',
+  'lumen.requestService.denyTitle': '{title} talebini reddet',
+  'lumen.requestService.discard': 'Değişiklikleri sil',
+  'lumen.requestService.enableRequests': '{name} taleplerini etkinleştir',
+  'lumen.requestService.feature.libraryHealth': 'Albüm düzeltmeleri',
+  'lumen.requestService.feature.songId': 'SongID',
+  'lumen.requestService.feature.wishlist': 'Parça talepleri',
+  'lumen.requestService.field.baseUrl': 'Temel URL',
+  'lumen.requestService.field.hostname': 'Ana makine adı veya IP adresi',
+  'lumen.requestService.field.searchFilter': 'Arama filtresi',
+  'lumen.requestService.https': 'HTTPS kullan',
+  'lumen.requestService.loading': '{name} ayarları yükleniyor…',
+  'lumen.requestService.loadingApprovals': 'Sesli kitap talepleri yükleniyor…',
+  'lumen.requestService.loadingDashboard': 'Edinim panosu yükleniyor…',
+  'lumen.requestService.noApprovals': 'Onay bekleyen sesli kitap talebi yok.',
+  'lumen.requestService.port': 'Bağlantı noktası',
+  'lumen.requestService.readmeConnected': 'ReadMeABook bağlantısı kuruldu.',
+  'lumen.requestService.readmeConnection': 'ReadMeABook bağlantısı',
+  'lumen.requestService.removeSaved': 'Kayıtlı olanı kaldır',
+  'lumen.requestService.retry': 'Tekrar dene',
+  'lumen.requestService.save': 'Değişiklikleri kaydet',
+  'lumen.requestService.saveFailed': '{name} ayarları kaydedilemedi.',
+  'lumen.requestService.saved': '{name} ayarları kaydedildi.',
+  'lumen.requestService.savedKey': 'Kayıtlı anahtar',
+  'lumen.requestService.secret.key': 'API anahtarı',
+  'lumen.requestService.secret.token': 'API erişim belirteci',
+  'lumen.requestService.settingsLoadError': '{name} ayarları yüklenemedi',
+  'lumen.requestService.settingsWhat': '{name} ayarları',
+  'lumen.requestService.soulseekConnected':
+    'slskdN {version} bağlantısı kuruldu.',
+  'lumen.requestService.soulseekConnection': 'slskdN bağlantısı',
+  'lumen.requestService.soulseekHelp':
+    'Parça talepleri için okuma ve yazma yetkisi olan bir slskdN API anahtarı kullanın. SongID için yönetici anahtarı gerekir.',
+  'lumen.requestService.test': 'Bağlantıyı test et',
+  'lumen.requestService.testFailed': '{name} bağlantısı test edilemedi.',
+  'lumen.requestService.title': '{name} ayarları',
+  'lumen.requestService.unavailable': 'kullanılamıyor',
+  'lumen.resetPassword.backToSignIn': 'Oturum açma ekranına dön',
+  'lumen.resetPassword.confirmPassword': 'Parolayı doğrula',
+  'lumen.resetPassword.email': 'E-posta',
+  'lumen.resetPassword.emailUnavailable':
+    'Parola kurtarma e-postası kullanılamıyor. Yöneticinizle iletişime geçin.',
+  'lumen.resetPassword.newPassword': 'Yeni parola',
+  'lumen.resetPassword.passwordReset': 'Parolanız sıfırlandı.',
+  'lumen.resetPassword.passwordsMustMatch': 'Parolalar aynı olmalıdır.',
+  'lumen.resetPassword.requestAction':
+    'Kurtarma bağlantısını e-postayla gönder',
+  'lumen.resetPassword.requestFailure':
+    'Sıfırlama bağlantısı istenemedi. Lütfen tekrar deneyin.',
+  'lumen.resetPassword.requestNewLink': 'Yeni bağlantı iste',
+  'lumen.resetPassword.requested':
+    'Bu adres bir hesaba bağlıysa e-postanıza bir parola sıfırlama bağlantısı gönderilecek.',
+  'lumen.resetPassword.resetAction': 'Parolayı sıfırla',
+  'lumen.resetPassword.resetFailure':
+    'Parolanız sıfırlanamadı. Tekrar deneyin veya yeni bir bağlantı isteyin.',
+  'lumen.resetPassword.title': 'Parolanızı sıfırlayın',
+  'lumen.resetPassword.tooManyAttempts':
+    'Çok fazla deneme yapıldı. Biraz bekleyip tekrar deneyin.',
+  'lumen.savedConnectionHost.choose': 'Kayıtlı bir sunucu seç',
+  'lumen.savedConnectionHost.label': 'Kayıtlı bağlantı sunucusu',
+  'lumen.search.bestMatch': 'En iyi eşleşme',
+  'lumen.search.bookSeries': 'Kitap serileri',
+  'lumen.search.browse': 'Göz at',
+  'lumen.search.clear': 'Temizle',
+  'lumen.search.clearFilters': 'Keşif filtrelerini temizle',
+  'lumen.search.comingSoon': 'Çok yakında',
+  'lumen.search.failed': 'Arama başarısız oldu',
+  'lumen.search.heading': 'Arama',
+  'lumen.search.inScope': 'Arama kapsamı: {scope}',
+  'lumen.search.nextPage': 'Sonraki sayfa',
+  'lumen.search.noDiscoveryResults': 'Bu keşif filtrelerine uyan içerik yok.',
+  'lumen.search.noMatches': '“{term}” için sonuç bulunamadı',
+  'lumen.search.noScopeMatches':
+    '{scope} kategorisinde “{term}” için sonuç bulunamadı',
+  'lumen.search.page': 'Sayfa {page}',
+  'lumen.search.placeholder.allBooksManga':
+    'Filmler, diziler, kitaplar, mangalar…',
+  'lumen.search.placeholder.allBooksNarrators':
+    'Filmler, diziler, kitaplar, seslendirenler…',
+  'lumen.search.placeholder.allVideo': 'Filmler ve diziler…',
+  'lumen.search.placeholder.allVideoComics':
+    'Filmler, diziler, çizgi romanlar…',
+  'lumen.search.placeholder.comics': 'Çizgi roman ve manga ara…',
+  'lumen.search.placeholder.scope': 'Ara: {scope}…',
+  'lumen.search.previousPage': 'Önceki sayfa',
+  'lumen.search.providerFailed':
+    'Arama sağlayıcılarından biri yanıt vermedi. Tekrar deneyin.',
+  'lumen.search.recent': 'Son aramalar',
+  'lumen.search.resultPages': 'Arama sonuç sayfaları',
+  'lumen.search.retry': 'Tekrar dene',
+  'lumen.search.scope.all': 'Tümü',
+  'lumen.search.scope.audio': 'Sesli kitaplar',
+  'lumen.search.scope.author': 'Yazarlar',
+  'lumen.search.scope.comic': 'Çizgi roman / Manga',
+  'lumen.search.scope.ebook': 'Kitaplar',
+  'lumen.search.scope.magazine': 'Dergiler',
+  'lumen.search.scope.movie': 'Filmler',
+  'lumen.search.scope.music': 'Müzik',
+  'lumen.search.scope.sports': 'Spor',
+  'lumen.search.scope.tv': 'Diziler',
+  'lumen.search.searchEverything': 'Tümünde ara',
+  'lumen.search.searchIn': 'Arama kapsamı',
+  'lumen.search.searching': 'Aranıyor…',
+  'lumen.search.section.albums': 'Albümler',
+  'lumen.search.section.artists': 'Sanatçılar',
+  'lumen.search.section.audiobooks': 'Sesli kitaplar',
+  'lumen.search.section.authors': 'Yazarlar',
+  'lumen.search.section.books': 'Kitaplar',
+  'lumen.search.section.booksAndAudiobooks': 'Kitaplar ve sesli kitaplar',
+  'lumen.search.section.collections': 'Koleksiyonlar',
+  'lumen.search.section.comicsManga': 'Çizgi roman ve manga',
+  'lumen.search.section.leagues': 'Ligler',
+  'lumen.search.section.magazines': 'Dergiler',
+  'lumen.search.section.movies': 'Filmler',
+  'lumen.search.section.people': 'Kişiler',
+  'lumen.search.section.series': 'Diziler',
+  'lumen.search.software': 'Yazılımlar',
+  'lumen.search.sort.artist.asc': 'Sanatçı A–Z',
+  'lumen.search.sort.artist.desc': 'Sanatçı Z–A',
+  'lumen.search.sort.author.asc': 'Yazar A–Z',
+  'lumen.search.sort.author.desc': 'Yazar Z–A',
+  'lumen.search.sort.date.asc': 'Önce en eskiler',
+  'lumen.search.sort.date.desc': 'Önce en yeniler',
+  'lumen.search.sort.director.asc': 'Yönetmen A–Z',
+  'lumen.search.sort.director.desc': 'Yönetmen Z–A',
+  'lumen.search.sort.publisher.asc': 'Yayınevi A–Z',
+  'lumen.search.sort.publisher.desc': 'Yayınevi Z–A',
+  'lumen.search.sort.rating.asc': 'En düşük puanlılar',
+  'lumen.search.sort.rating.desc': 'En yüksek puanlılar',
+  'lumen.search.sort.title.asc': 'Başlık A–Z',
+  'lumen.search.sort.title.desc': 'Başlık Z–A',
+  'lumen.search.sort.writer.asc': 'Yazar A–Z',
+  'lumen.search.sort.writer.desc': 'Yazar Z–A',
+  'lumen.search.sortGroup.artist': 'Sanatçı',
+  'lumen.search.sortGroup.author': 'Yazar',
+  'lumen.search.sortGroup.date': 'Tarih',
+  'lumen.search.sortGroup.director': 'Yönetmen',
+  'lumen.search.sortGroup.publisher': 'Yayıncı',
+  'lumen.search.sortGroup.rating': 'Puan',
+  'lumen.search.sortGroup.title': 'Başlık',
+  'lumen.search.sortGroup.writer': 'Yazar',
+  'lumen.search.sortResults': 'Sonuçları sırala',
+  'lumen.search.trending': 'Bu haftanın popüler içerikleri',
+  'lumen.search.tryFewerWords':
+    'Daha az kelimeyle, yazar adıyla veya seslendirenin adıyla aramayı deneyin.',
+  'lumen.search.viewAllSeries': 'Tüm dizi sonuçlarını gör',
+  'lumen.servarr.addService': '{service} ekle',
+  'lumen.servarr.addTitle': '{service} hizmetini ekle',
+  'lumen.servarr.all': 'Tümü',
+  'lumen.servarr.anime': 'Anime',
+  'lumen.servarr.animeLanguageProfile': 'Anime dil profili',
+  'lumen.servarr.animeQualityProfile': 'Anime kalite profili',
+  'lumen.servarr.animeRequestTags': 'Anime talep etiketleri',
+  'lumen.servarr.animeRootFolder': 'Anime kök klasörü',
+  'lumen.servarr.animeSeriesType': 'Anime dizi türü',
+  'lumen.servarr.announced': 'Duyuruldu',
+  'lumen.servarr.audiobook': 'Sesli kitap',
+  'lumen.servarr.automatic': 'Otomatik',
+  'lumen.servarr.backend': 'Arka uç',
+  'lumen.servarr.bindery': 'Bindery',
+  'lumen.servarr.binderyMappings': 'Bindery kullanıcı eşleştirmeleri (JSON)',
+  'lumen.servarr.bookFormat': 'Kitap biçimi',
+  'lumen.servarr.bookorbitPassword': 'BookOrbit parolası',
+  'lumen.servarr.bookorbitPasswordOrKey':
+    'BookOrbit parolası veya API anahtarı',
+  'lumen.servarr.bookorbitUsername': 'BookOrbit kullanıcı adı',
+  'lumen.servarr.bookorbitUsernameOptional':
+    'BookOrbit kullanıcı adı (API anahtarı kullanıyorsanız boş bırakın)',
+  'lumen.servarr.bothFormats': 'Her iki biçim',
+  'lumen.servarr.cancel': 'İptal',
+  'lumen.servarr.chooseFolder': 'Klasör seç',
+  'lumen.servarr.chooseMetadataProfile': 'Meta veri profili seç',
+  'lumen.servarr.chooseProfile': 'Profil seçin',
+  'lumen.servarr.configuredServices': 'Yapılandırılmış hizmetler',
+  'lumen.servarr.confirmRemoval': 'Kaldırmayı onayla',
+  'lumen.servarr.connection.apiKey': 'API anahtarı',
+  'lumen.servarr.connection.baseUrl': 'Temel yol',
+  'lumen.servarr.connection.externalUrl': 'Harici URL',
+  'lumen.servarr.connection.hostname': 'Ana makine adı',
+  'lumen.servarr.connection.name': 'Hizmet adı',
+  'lumen.servarr.connection.port': 'Bağlantı noktası',
+  'lumen.servarr.connectionVerified': '{service} bağlantısı doğrulandı.',
+  'lumen.servarr.daily': 'Günlük',
+  'lumen.servarr.default': 'Varsayılan',
+  'lumen.servarr.downloadQueueSize': 'İndirme kuyruğu boyutu',
+  'lumen.servarr.ebook': 'E-kitap',
+  'lumen.servarr.editTitle': '{service} ayarlarını düzenle',
+  'lumen.servarr.enableLibraryScan': 'Kitaplık taramasını etkinleştir',
+  'lumen.servarr.enableSeasonFolders': 'Sezon klasörlerini etkinleştir',
+  'lumen.servarr.excludeTagsFromSync': 'Etiketleri eşitleme dışında tut',
+  'lumen.servarr.flag.is4k': '4K sunucusu',
+  'lumen.servarr.flag.isDefault': 'Varsayılan sunucu',
+  'lumen.servarr.flag.preventSearch': 'Otomatik aramayı atla',
+  'lumen.servarr.flag.requestButtonAnimeOnly':
+    'Talep düğmesini yalnızca animelerde göster',
+  'lumen.servarr.flag.syncEnabled': 'Kitaplığı eşitle',
+  'lumen.servarr.flag.tagRequests': 'Talepleri etiketle',
+  'lumen.servarr.flag.useSsl': 'HTTPS kullan',
+  'lumen.servarr.inCinemas': 'Sinemalarda',
+  'lumen.servarr.keepService': 'Hizmeti koru',
+  'lumen.servarr.latestSeason': 'Son sezon',
+  'lumen.servarr.lazyLibrarianApiKeyHelp':
+    "LazyLibrarian'da Config → Interface bölümündeki yazma yetkisine sahip bir API anahtarı kullanın.",
+  'lumen.servarr.loadingServices': '{service} hizmetleri yükleniyor…',
+  'lumen.servarr.mappingHelp':
+    'SeerrNG kullanıcı kimliklerini Bindery kullanıcı kimlikleriyle eşleştirin.',
+  'lumen.servarr.mappingInstructions':
+    'Anahtarları pozitif tam sayı biçimindeki SeerrNG kullanıcı kimlikleri, değerleri ise Bindery kullanıcı kimlikleri olan bir JSON nesnesi girin.',
+  'lumen.servarr.metadataDiagnosticFallback':
+    'Kitap meta verileri için tanılama çalıştırılamadı. Tekrar deneyin.',
+  'lumen.servarr.metadataLanguage': 'Meta veri dili',
+  'lumen.servarr.metadataProfile': 'Meta veri profili',
+  'lumen.servarr.metadataSource': 'Meta veri kaynağı: {source}',
+  'lumen.servarr.minimumAvailability': 'Asgari erişilebilirlik',
+  'lumen.servarr.monitorNewItems': 'Yeni öğeleri takip et',
+  'lumen.servarr.noServices': 'Yapılandırılmış {service} hizmeti yok.',
+  'lumen.servarr.none': 'Yok',
+  'lumen.servarr.official': 'Resmî',
+  'lumen.servarr.provider.backissue': 'BackIssue',
+  'lumen.servarr.provider.kapowarr': 'Kapowarr',
+  'lumen.servarr.provider.lazylibrarian': 'LazyLibrarian',
+  'lumen.servarr.provider.mylar': 'Mylar',
+  'lumen.servarr.provider.readarr': 'Kitap ve sesli kitap',
+  'lumen.servarr.provider.sportarr': 'Sportarr',
+  'lumen.servarr.providerLabel': 'Sağlayıcı: {provider}',
+  'lumen.servarr.qualityProfile': 'Kalite profili',
+  'lumen.servarr.readarrBackend': 'ChaptarrNG veya Readarr uyumlu',
+  'lumen.servarr.released': 'Yayımlandı',
+  'lumen.servarr.removeConfirmation':
+    '{service} artık talep hedefi olarak kullanılmasın mı?',
+  'lumen.servarr.removeFallback': '{service} hizmeti kaldırılamadı.',
+  'lumen.servarr.removeConfirmFailure':
+    'Sunucu {service} hizmetinin kaldırıldığını doğrulamadı. Bu formu açık tutup tekrar deneyin.',
+  'lumen.servarr.removeService': 'Hizmeti kaldır',
+  'lumen.servarr.requestButtonLabel': 'Talep düğmesinin metni',
+  'lumen.servarr.requestTags': 'Talep etiketleri',
+  'lumen.servarr.retry': 'Tekrar dene',
+  'lumen.servarr.rootFolder': 'Kök klasör',
+  'lumen.servarr.runMetadataDiagnostic': 'Meta veri tanılamasını çalıştır',
+  'lumen.servarr.saveConfirmFailure':
+    'Sunucu {service} ayarlarının kaydedildiğini doğrulamadı. Bu formu açık tutup tekrar deneyin.',
+  'lumen.servarr.saveFallback': '{service} hizmeti kaydedilemedi.',
+  'lumen.servarr.saveService': '{service} hizmetini kaydet',
+  'lumen.servarr.savedKey': 'Kayıtlı anahtar',
+  'lumen.servarr.searchOnApproval': 'Onaylandığında ara',
+  'lumen.servarr.seasonOrder': 'Sezon sırası',
+  'lumen.servarr.seriesLanguageProfile': 'Dizi dil profili',
+  'lumen.servarr.seriesType': 'Dizi türü',
+  'lumen.servarr.services': '{service} hizmetleri',
+  'lumen.servarr.servicesLoadFailed': '{service} hizmetleri yüklenemedi',
+  'lumen.servarr.servicesTitle': '{service} hizmetleri',
+  'lumen.servarr.standard': 'Standart',
+  'lumen.servarr.standardRootFolder': 'Standart kök klasörü kullan',
+  'lumen.servarr.testFallback':
+    '{service} test edilemedi. Adresi ve API anahtarını kontrol edin.',
+  'lumen.servarr.testService': '{service} hizmetini test et',
+  'lumen.servarr.useDefault': 'Varsayılanı kullan',
+  'lumen.shell.back': 'Geri',
+  'lumen.shell.backToDiscover': 'Keşfet’e dön',
+  'lumen.shell.mediaServerSignInRequired':
+    'Kitaplığa yeniden erişmek ve içerik oynatabilmek için Siz bölümünden oturumu kapatın, ardından Jellyfin veya Emby hesabınızla tekrar oturum açın.',
+  'lumen.shell.nothingHere': 'Burada hiçbir şey yok',
+  'lumen.shell.openFullSeerrNG': "SeerrNG'nin tam arayüzünü aç",
+  'lumen.shell.openYou': 'Siz sayfasını aç',
+  'lumen.shell.or': 'veya',
+  'lumen.shell.pageMissing': "Bu sayfa Lumen'de yok.",
+  'lumen.shell.pageNotFound': 'Sayfa bulunamadı',
+  'lumen.shell.searchAll': 'Film, dizi, kitap, seslendiren kişi ara…',
+  'lumen.shell.searchAllWithComics': 'Film, dizi, kitap, manga ara…',
+  'lumen.shell.searchAudio': 'Sesli kitap ve seslendiren kişi ara…',
+  'lumen.shell.searchBooks': 'Kitap ve yazar ara…',
+  'lumen.shell.searchComics': 'Çizgi roman ve manga ara…',
+  'lumen.shell.searchMovies': 'Film ara…',
+  'lumen.shell.searchSeries': 'Dizi ara…',
+  'lumen.shell.searchVideo': 'Film ve dizi ara…',
+  'lumen.shell.searchVideoWithComics': 'Film, dizi, çizgi roman ara…',
+  'lumen.software.apiKey': 'API anahtarı',
+  'lumen.software.assignAll': 'Tümünü şuna ata',
+  'lumen.software.baseUrl': 'Temel yol',
+  'lumen.software.catalog': 'Emülasyon kataloğu',
+  'lumen.software.catalogSource': 'Katalog kaynağı',
+  'lumen.software.connection': 'Bağlantı',
+  'lumen.software.datReady': 'DAT kataloğu {count} sistem için hazır.',
+  'lumen.software.discard': 'Değişiklikleri iptal et',
+  'lumen.software.group': 'Grup',
+  'lumen.software.hostname': 'Ana makine adı',
+  'lumen.software.igdbReady': 'IGDB kataloğu hazır.',
+  'lumen.software.loading': 'Yazılım edinme ayarları yükleniyor…',
+  'lumen.software.loadingMatches': 'Platform eşleşmeleri yükleniyor…',
+  'lumen.software.modern': 'Modern',
+  'lumen.software.noAutomaticMatch': 'Otomatik eşleşme yok',
+  'lumen.software.operationFailed': 'Yazılım edinme işlemi başarısız oldu.',
+  'lumen.software.platform': 'Platform',
+  'lumen.software.platformMatching': 'IGDB platform eşleştirmesi',
+  'lumen.software.port': 'Bağlantı noktası',
+  'lumen.software.preview': 'Platform eşleşmelerini önizle',
+  'lumen.software.removeSaved': 'Kayıtlı olanı kaldır',
+  'lumen.software.removeSteamKey': 'Kayıtlı Steam anahtarını kaldır',
+  'lumen.software.retro': 'Retro',
+  'lumen.software.save': 'Değişiklikleri kaydet',
+  'lumen.software.saved': 'Yazılım edinme ayarları kaydedildi.',
+  'lumen.software.savedKey': 'Kaydedildi',
+  'lumen.software.savedPlatformUnavailable':
+    'Kayıtlı platform {id} kullanılamıyor',
+  'lumen.software.settings': 'yazılım edinme ayarları',
+  'lumen.software.steamImport': 'Steam kütüphanesini içe aktar',
+  'lumen.software.steamKey': 'Steam Web API anahtarı',
+  'lumen.software.systems': 'desteklenen sistemler',
+  'lumen.software.test': 'Test et',
+  'lumen.software.title': 'Yazılım edinme',
+  'lumen.software.unassigned': 'Atanmamış',
+  'lumen.software.unmatchedDat': 'Eşleşmeyen DAT adları arasında {names} var.',
+  'lumen.software.useHttpsFor': 'Şunlar için HTTPS kullan:',
+  'lumen.softwareHistory.confirmAction': 'İşlemi onayla: {action}',
+  'lumen.softwareHistory.confirmAfterNoDownload':
+    'İndirme bulunamadı — {action}',
+  'lumen.softwareHistory.confirmCancel': 'Bu yazılım talebi iptal edilsin mi?',
+  'lumen.softwareHistory.confirmDecline': 'Bu yazılım talebi reddedilsin mi?',
+  'lumen.softwareHistory.confirmStopTracking':
+    'Bu talep ve geçmişi SeerrNG’den kaldırılsın mı? Sağlayıcıdaki indirme devam edecek.',
+  'lumen.softwareHistory.confirmWithdraw':
+    'Bekleyen bu yazılım talebi geri çekilsin mi?',
+  'lumen.softwareHistory.keepOriginal': 'Orijinali koru',
+  'lumen.softwareHistory.openPatchProject': 'Yama projesini aç',
+  'lumen.softwareHistory.openPatchVersion': 'Talep edilen yama sürümünü aç',
+  'lumen.softwareHistory.replaceOriginal': 'Orijinali değiştir',
+  'lumen.softwareHistory.selectionAddons': 'Seçilen eklentiler',
+  'lumen.softwareHistory.selectionEdition': 'Tam sürüm',
+  'lumen.softwareHistory.selectionManyAddons': '{count} eklenti',
+  'lumen.softwareHistory.selectionOneAddon': '1 eklenti',
+  'lumen.songIdentify.albums': 'Albümler',
+  'lumen.songIdentify.availability':
+    'şarkı tanıma özelliğinin kullanılabilirliği',
+  'lumen.songIdentify.availabilityFailure':
+    'Şarkı tanıma özelliğinin kullanılabilirlik durumu yüklenemedi.',
+  'lumen.songIdentify.availabilityTitle': 'Şarkı tanıma kullanılamıyor',
+  'lumen.songIdentify.exactMatch': 'Tam eşleşme',
+  'lumen.songIdentify.failed': 'Şarkı tanınamadı.',
+  'lumen.songIdentify.identify': 'Tanımla',
+  'lumen.songIdentify.identifying': 'Tanımlanıyor…',
+  'lumen.songIdentify.noMatches': 'Eşleşen kayıt bulunamadı.',
+  'lumen.songIdentify.openAlbum': 'Albümü aç',
+  'lumen.songIdentify.pollFailure':
+    'Tanıma işleminin ilerleme durumu okunamadı.',
+  'lumen.songIdentify.progressName': 'tanıma işleminin ilerleme durumu',
+  'lumen.songIdentify.progressTitle':
+    'Tanıma işleminin ilerleme durumu yüklenemedi',
+  'lumen.songIdentify.queuePosition': 'Kuyrukta bekliyor (sıra: {position})',
+  'lumen.songIdentify.requestFailure': 'Parça talep edilemedi.',
+  'lumen.songIdentify.requestTrack': 'Parçayı talep et',
+  'lumen.songIdentify.requiresAccess':
+    'Şarkı tanımlamak için parça talep etme yetkisi gerekir.',
+  'lumen.songIdentify.requiresService':
+    'Şarkı tanımlamak için bir yöneticinin slskdN bağlantısını kurması gerekir.',
+  'lumen.songIdentify.retry': 'Tekrar dene',
+  'lumen.songIdentify.sourceLabel': 'Bağlantı veya açıklama',
+  'lumen.songIdentify.startFailure': 'Şarkı tanımlanamadı.',
+  'lumen.songIdentify.title': 'Şarkı tanımla',
+  'lumen.songIdentify.trackRequested': 'Parça talep edildi',
+  'lumen.songIdentify.trackRequests': 'Parça talepleri',
+  'lumen.songIdentify.tracks': 'Parçalar',
+  'lumen.soon.all': 'Tümü',
+  'lumen.soon.approvalRequested': '{title} için onay istendi',
+  'lumen.soon.description': 'Önceden talep et, çıktığı gün indirilsin.',
+  'lumen.soon.empty': 'Yakında çıkacak içerik bulunamadı.',
+  'lumen.soon.loading': 'Yakında çıkacak içerikler yükleniyor…',
+  'lumen.soon.media': 'Yakında çıkacak içerikler',
+  'lumen.soon.movie': 'Film',
+  'lumen.soon.movieTitle': 'Filmler',
+  'lumen.soon.movies': 'yakında çıkacak filmler',
+  'lumen.soon.request': 'Talep et',
+  'lumen.soon.requestFailed': 'Talep gönderilemedi',
+  'lumen.soon.requested': 'Talep edildi',
+  'lumen.soon.requestedMovie': '{title} talep edildi. Çıktığında indirilecek.',
+  'lumen.soon.series': 'yakında çıkacak diziler',
+  'lumen.soon.seriesTitle': 'Diziler',
+  'lumen.soon.showMore': 'Daha fazla göster: {media}',
+  'lumen.soon.title': 'Çok yakında',
+  'lumen.status.allInLibrary': '{count} içeriğin tümü kitaplıkta',
+  'lumen.status.blocklisted': 'Engelleme listesinde',
+  'lumen.status.complete': 'Tamamlandı',
+  'lumen.status.downloading': 'İndiriliyor',
+  'lumen.status.downloadingPercent': 'İndiriliyor: %{percent}',
+  'lumen.status.inLibrary': 'Kitaplıkta',
+  'lumen.status.onServer': 'Sunucuda: {server}',
+  'lumen.status.ownedInLibrary': '{total} içerikten {owned} tanesi kitaplıkta',
+  'lumen.status.partlyInLibrary': 'Bir kısmı kitaplıkta',
+  'lumen.status.partlyOnServer': 'Bir kısmı sunucuda: {server}',
+  'lumen.status.queued': 'Sırada',
+  'lumen.status.requested': 'Talep edildi',
+  'lumen.status.processing': 'İşleniyor',
+  'lumen.status.shared': 'Diğer kullanıcıların erişimine açık',
+  'lumen.streamingFilter.apply': 'Yayın filtresini uygula',
+  'lumen.streamingFilter.clear': 'Yayın filtresini temizle',
+  'lumen.streamingFilter.exclude': 'Hariç tut',
+  'lumen.streamingFilter.form': 'Yayın hizmeti filtresi',
+  'lumen.streamingFilter.include': 'Dahil et',
+  'lumen.streamingFilter.limit': 'En fazla 50 hizmet seçin.',
+  'lumen.streamingFilter.loading': 'Yayın hizmetleri yükleniyor…',
+  'lumen.streamingFilter.match': 'Sağlayıcı eşleşmesi',
+  'lumen.streamingFilter.region': 'Yayın bölgesi',
+  'lumen.streamingFilter.services': 'Yayın hizmetleri',
+  'lumen.streamingFilter.selectedCount': 'Seçilen: {count}',
+  'lumen.streamingFilter.servicesLower': 'yayın hizmetleri',
+  'lumen.streamingPolicy.action': 'Talep işlemi',
+  'lumen.streamingPolicy.allowOverride':
+    'Kullanıcı bazında istisnalara izin ver',
+  'lumen.streamingPolicy.approve': 'Onayla',
+  'lumen.streamingPolicy.available': 'Aboneliklerinde varsa',
+  'lumen.streamingPolicy.confirmFailure':
+    'Kaydedilen yayın talebi politikası doğrulanamadı.',
+  'lumen.streamingPolicy.description':
+    'Talepte bulunan kişinin yayın aboneliklerine göre işlem yapın.',
+  'lumen.streamingPolicy.enabled': 'Yayın talebi politikasını etkinleştir',
+  'lumen.streamingPolicy.loading': 'Yayın talebi politikası yükleniyor…',
+  'lumen.streamingPolicy.pending': 'Onay gerektir',
+  'lumen.streamingPolicy.reject': 'Reddet',
+  'lumen.streamingPolicy.rejectionMessage': 'Ret mesajı',
+  'lumen.streamingPolicy.save': 'Yayın talebi politikasını kaydet',
+  'lumen.streamingPolicy.saveFailure': 'Yayın talebi politikası kaydedilemedi.',
+  'lumen.streamingPolicy.saved': 'Yayın talebi politikası kaydedildi.',
+  'lumen.streamingPolicy.title': 'Yayın talebi politikası',
+  'lumen.streamingPolicy.unavailable': 'Aboneliklerinde yoksa',
+  'lumen.streamingPolicy.what': 'yayın talebi politikası',
+  'lumen.streamingPolicy.when': 'Talep edilen içerik',
+  'lumen.studioFilter.empty': 'Eşleşen yapım stüdyosu bulunamadı.',
+  'lumen.studioFilter.loading': 'Yapım stüdyoları aranıyor…',
+  'lumen.studioFilter.next': 'Sonraki stüdyo sayfası',
+  'lumen.studioFilter.pages': 'Stüdyo sayfaları',
+  'lumen.studioFilter.previous': 'Önceki stüdyo sayfası',
+  'lumen.studioFilter.results': 'Stüdyo sonuçları',
+  'lumen.studioFilter.search': 'Stüdyo ara',
+  'lumen.studioFilter.searchLabel': 'Yapım stüdyosu ara',
+  'lumen.studioFilter.what': 'yapım stüdyoları',
+  'lumen.subjectTags.exclude': 'Hariç tut',
+  'lumen.subjectTags.include': 'Dahil et',
+  'lumen.subjectTags.match': 'Etiket eşleşmesi',
+  'lumen.subjectTags.removeExcluded':
+    '{name} etiketini hariç tutulanlardan kaldır',
+  'lumen.subjectTags.removeIncluded':
+    '{name} etiketini dahil edilenlerden kaldır',
+  'lumen.subjectTags.search': 'Etiket ara',
+  'lumen.subjectTags.searchLabel': 'Konu etiketi ara',
+  'lumen.subjectTags.selected': 'Seçili konu etiketleri',
+  'lumen.swipeHistory.allCategories': 'Tüm kategoriler',
+  'lumen.swipeHistory.cancel': 'İptal',
+  'lumen.swipeHistory.category': 'Geçmiş kategorisi',
+  'lumen.swipeHistory.category.adult': 'Yetişkin içerikleri',
+  'lumen.swipeHistory.category.apps': 'Uygulamalar',
+  'lumen.swipeHistory.category.audiobooks': 'Sesli kitaplar',
+  'lumen.swipeHistory.category.books': 'Kitaplar',
+  'lumen.swipeHistory.category.comics': 'Çizgi romanlar',
+  'lumen.swipeHistory.category.games': 'Oyunlar',
+  'lumen.swipeHistory.category.magazines': 'Dergiler',
+  'lumen.swipeHistory.category.movies': 'Filmler',
+  'lumen.swipeHistory.category.music': 'Müzik',
+  'lumen.swipeHistory.category.retroGames': 'Retro oyunlar',
+  'lumen.swipeHistory.category.series': 'Diziler',
+  'lumen.swipeHistory.category.sports': 'Spor',
+  'lumen.swipeHistory.clearHistory': 'Geçmişi temizle',
+  'lumen.swipeHistory.clearedCount': '{count} karar silindi.',
+  'lumen.swipeHistory.confirmClearAll':
+    'Atlanan, izlenen ve okunan içerikler tüm kategorilerin geçmişinden silinsin mi?',
+  'lumen.swipeHistory.confirmClearCategory':
+    '{category} kategorisindeki atlanan, izlenen ve okunan içerikler geçmişten silinsin mi?',
+  'lumen.swipeHistory.confirmClearHistory': 'Geçmişi temizlemeyi onayla',
+  'lumen.swipeHistory.empty': 'Bu kategoride henüz karar yok.',
+  'lumen.swipeHistory.latestLimit': 'Son 200 karar gösteriliyor.',
+  'lumen.swipeHistory.loading': 'Kaydır geçmişi yükleniyor…',
+  'lumen.swipeHistory.passed': 'Atlandı',
+  'lumen.swipeHistory.requested': 'Talep edildi',
+  'lumen.swipeHistory.restore': 'Geri yükle',
+  'lumen.swipeHistory.restoreSuccess': '{title} geri yüklendi.',
+  'lumen.swipeHistory.restoreTitle': '{title} içeriğini geri yükle',
+  'lumen.swipeHistory.seenOrRead': 'İzlendi veya okundu',
+  'lumen.swipeHistory.title': 'Kaydır geçmişi',
+  'lumen.swipeHistory.updateError': 'Kaydır geçmişi güncellenemedi.',
+  'lumen.swipeHistory.viewRequests': 'Talepleri görüntüle',
+  'lumen.swipeHistory.what': 'Kaydır geçmişi',
+  'lumen.tmdbList.discover': 'Keşfet',
+  'lumen.tmdbList.empty': 'Bu sayfada içerik yok.',
+  'lumen.tmdbList.invalidId': 'Geçersiz TMDB liste kimliği.',
+  'lumen.tmdbList.loadFailed': 'TMDB listesi yüklenemedi',
+  'lumen.tmdbList.nextPage': 'Sonraki sayfa',
+  'lumen.tmdbList.pageNumber': 'Sayfa {page}',
+  'lumen.tmdbList.pages': 'TMDB listesinin sayfaları',
+  'lumen.tmdbList.previousPage': 'Önceki sayfa',
+  'lumen.tmdbList.retry': 'Tekrar dene',
+  'lumen.tmdbList.title': 'TMDB listesi',
+  'lumen.tmdbList.what': 'TMDB listesi',
+  'lumen.trackRequests.activeOnly': 'Yalnızca aktif olanlar',
+  'lumen.trackRequests.allRequests': 'Tüm talepler',
+  'lumen.trackRequests.approve': 'Onayla',
+  'lumen.trackRequests.availability': 'parça talep etme durumu',
+  'lumen.trackRequests.backToMusic': 'Müziğe dön',
+  'lumen.trackRequests.cancelRequest': 'Talebi iptal et',
+  'lumen.trackRequests.confirmTitle': 'İşlem onaylansın mı: {action}?',
+  'lumen.trackRequests.decline': 'Reddet',
+  'lumen.trackRequests.empty': 'Bu filtrelere uyan parça talebi yok.',
+  'lumen.trackRequests.goBack': 'Geri dön',
+  'lumen.trackRequests.identifySong': 'Şarkıyı tanımla',
+  'lumen.trackRequests.loadFailed': 'Parça talepleri yüklenemedi',
+  'lumen.trackRequests.loading': 'Parça talepleri yükleniyor…',
+  'lumen.trackRequests.myRequests': 'Taleplerim',
+  'lumen.trackRequests.nextPage': 'Sonraki sayfa',
+  'lumen.trackRequests.pageNumber': 'Sayfa {page}',
+  'lumen.trackRequests.pages': 'Parça taleplerinin sayfaları',
+  'lumen.trackRequests.previousPage': 'Önceki sayfa',
+  'lumen.trackRequests.requestedBy': 'Talep eden: {name}',
+  'lumen.trackRequests.requests': 'parça talepleri',
+  'lumen.trackRequests.retry': 'Tekrar dene',
+  'lumen.trackRequests.scope': 'Kapsam',
+  'lumen.trackRequests.searchCounts':
+    'Aramalar: {searches} · Son eşleşmeler: {matches}',
+  'lumen.trackRequests.showAll': 'Tümünü göster',
+  'lumen.trackRequests.status': 'Durum',
+  'lumen.trackRequests.status.cancelled': 'İptal edildi',
+  'lumen.trackRequests.status.completed': 'İndirildi',
+  'lumen.trackRequests.status.declined': 'Reddedildi',
+  'lumen.trackRequests.status.failed': 'Başarısız',
+  'lumen.trackRequests.status.pending': 'Onay bekliyor',
+  'lumen.trackRequests.status.searching': 'Aranıyor',
+  'lumen.trackRequests.statusLoadFailed': 'Parça talebinin durumu yüklenemedi',
+  'lumen.trackRequests.title': 'Parça talepleri',
+  'lumen.trackRequests.unconfigured':
+    'Bir yönetici slskdN bağlantısını kurana kadar Soulseek üzerinden parça talep edilemez.',
+  'lumen.trackRequests.updateFailed': 'Talep güncellenemedi.',
+  'lumen.trending.all': 'Tümü',
+  'lumen.trending.daily': 'Günlük',
+  'lumen.trending.loadError': 'Trend içerikler yüklenemedi',
+  'lumen.trending.loading': 'Yükleniyor…',
+  'lumen.trending.media': 'Trend içerikler',
+  'lumen.trending.movies': 'Filmler',
+  'lumen.trending.noTitles': 'Trend içerik bulunamadı.',
+  'lumen.trending.series': 'Diziler',
+  'lumen.trending.showMore': 'Daha fazla trend içerik göster',
+  'lumen.trending.timeWindow': 'Trendler için zaman aralığı',
+  'lumen.trending.title': 'Trendler',
+  'lumen.trending.weekly': 'Haftalık',
+  'lumen.tunerr.channels': '{count} kanal',
+  'lumen.tunerr.checking': 'Sportarr entegrasyonu kontrol ediliyor…',
+  'lumen.tunerr.connect': 'Sportarr akışlarını bağla',
+  'lumen.tunerr.connection': 'Tunerr bağlantısı',
+  'lumen.tunerr.deckConnected': 'Deck bağlandı.',
+  'lumen.tunerr.deckUnavailable': "Deck'e erişilemiyor.",
+  'lumen.tunerr.disabled': 'Devre dışı',
+  'lumen.tunerr.discard': 'Değişiklikleri iptal et',
+  'lumen.tunerr.enable': "Tunerr'ı etkinleştir",
+  'lumen.tunerr.enabled': 'Etkin',
+  'lumen.tunerr.eventCount': '{total} içinden {matched}',
+  'lumen.tunerr.feedLink': 'Akış bağlantısı',
+  'lumen.tunerr.feedsSynced': 'Sportarr akışları eşitlendi.',
+  'lumen.tunerr.field.baseUrl': 'Temel URL',
+  'lumen.tunerr.field.deckPort': 'Deck bağlantı noktası',
+  'lumen.tunerr.field.guideHours': 'Yayın rehberi aralığı (saat)',
+  'lumen.tunerr.field.guideUrl': "XMLTV yayın rehberi URL'si",
+  'lumen.tunerr.field.hostname': 'Ana makine adı',
+  'lumen.tunerr.field.sportarrBaseUrl':
+    "Sportarr'ın Tunerr'a erişmek için kullandığı URL",
+  'lumen.tunerr.field.tunerPort': 'Tuner bağlantı noktası',
+  'lumen.tunerr.field.username': 'Deck kullanıcı adı',
+  'lumen.tunerr.guideConnected': 'Yayın rehberi bağlandı.',
+  'lumen.tunerr.guideUnavailable': 'Yayın rehberi kullanılamıyor.',
+  'lumen.tunerr.https': 'HTTPS kullan',
+  'lumen.tunerr.linked': 'Bağlı',
+  'lumen.tunerr.loading': 'Tunerr ayarları yükleniyor…',
+  'lumen.tunerr.matchedEvents': 'Eşleşen etkinlikler',
+  'lumen.tunerr.missingFeatures':
+    'Kullanılamayan Deck özellikleri arasında şunlar var',
+  'lumen.tunerr.needsAttention': 'İlgilenilmesi gerekiyor',
+  'lumen.tunerr.notConfigured': 'Yapılandırılmadı',
+  'lumen.tunerr.operationFailed': 'Tunerr işlemi başarısız oldu.',
+  'lumen.tunerr.password': 'Deck parolası',
+  'lumen.tunerr.programs': '{count} program',
+  'lumen.tunerr.reachable': 'Erişilebilir',
+  'lumen.tunerr.refresh': 'Durumu yenile',
+  'lumen.tunerr.removePassword': 'Kayıtlı parolayı kaldır',
+  'lumen.tunerr.running': 'Etkin',
+  'lumen.tunerr.save': 'Değişiklikleri kaydet',
+  'lumen.tunerr.saved': 'Tunerr ayarları kaydedildi.',
+  'lumen.tunerr.savedPassword': 'Kayıtlı',
+  'lumen.tunerr.settings': 'Tunerr ayarları',
+  'lumen.tunerr.sportarrFeeds': 'Sportarr akışları',
+  'lumen.tunerr.sportsAutomation': 'Spor otomasyonu',
+  'lumen.tunerr.stopped': 'Devre dışı',
+  'lumen.tunerr.sync': 'Sportarr akışlarını eşitle',
+  'lumen.tunerr.test': 'Deck’i ve yayın rehberini test et',
+  'lumen.tunerr.title': 'Tunerr ayarları',
+  'lumen.tunerr.tunerSource': 'TV alıcısı kaynağı',
+  'lumen.tunerr.unavailable': 'Kullanılamıyor',
+  'lumen.tunerr.unchecked': 'Kontrol edilmedi',
+  'lumen.tunerr.unlinked': 'Bağlı değil',
+  'lumen.tunerr.unreachable': 'Erişilemiyor',
+  'lumen.tunerr.xmltvGuide': 'XMLTV yayın rehberi',
+  'lumen.tv.allMissing': 'Tümü eksik ({count})',
+  'lumen.tv.approved': 'Onaylandı',
+  'lumen.tv.availableOthers': 'Diğer kullanıcılara açık',
+  'lumen.tv.blocklisted': 'Engelleme Listesinde',
+  'lumen.tv.cancel': 'İptal',
+  'lumen.tv.clear': 'Temizle',
+  'lumen.tv.collections.empty':
+    'Bu dizi katalogda hiçbir koleksiyona dahil değil.',
+  'lumen.tv.collections.loading': 'Dizi koleksiyonları yükleniyor…',
+  'lumen.tv.collections.title': 'Dizi koleksiyonları',
+  'lumen.tv.collections.what': 'dizi koleksiyonları',
+  'lumen.tv.entireSeries': 'Dizinin tamamı',
+  'lumen.tv.episode': 'bölüm',
+  'lumen.tv.episodes': 'bölüm',
+  'lumen.tv.episodesDuration': '{duration} bölüm',
+  'lumen.tv.everythingMissingTicked': 'Henüz sizde olmayan her şey seçili.',
+  'lumen.tv.fact.createdBy': 'Yaratıcı',
+  'lumen.tv.fact.episodeLength': 'Bölüm süresi',
+  'lumen.tv.fact.episodes': 'Bölümler',
+  'lumen.tv.fact.firstAirDate': 'İlk yayın tarihi',
+  'lumen.tv.fact.genres': 'Türler',
+  'lumen.tv.fact.lastAired': 'Son yayın tarihi',
+  'lumen.tv.fact.network': 'Yayın kanalı',
+  'lumen.tv.fact.nextEpisode': 'Sonraki bölüm',
+  'lumen.tv.fact.originalLanguage': 'Orijinal dil',
+  'lumen.tv.fact.productionCountries': 'Yapım ülkeleri',
+  'lumen.tv.fact.seriesType': 'Dizi türü',
+  'lumen.tv.fact.status': 'Durum',
+  'lumen.tv.fact.stillAiring': 'Yayını sürüyor',
+  'lumen.tv.fact.streamingProviders': 'Yayın platformları',
+  'lumen.tv.franchise': 'Seri',
+  'lumen.tv.in4k': ' 4K olarak',
+  'lumen.tv.laterSeasonNote':
+    'Sonraki sezonlara geçmek için bağlı medya sunucunuzda bir önceki normal sezonu bitirmeniz gerekebilir.',
+  'lumen.tv.latestSeasonOnly': 'Yalnızca son sezon',
+  'lumen.tv.oneSeason': '{count} sezon',
+  'lumen.tv.pickSeasons': 'Sezonları seç',
+  'lumen.tv.premieres': 'İlk yayın: {date}',
+  'lumen.tv.recommendations': 'Öneriler',
+  'lumen.tv.relatedTitles': 'İlgili yapımlar',
+  'lumen.tv.requestAnyway': 'Yine de talep et',
+  'lumen.tv.requestApproval': 'Talep onayı',
+  'lumen.tv.requestEntireSeries': 'Dizinin tamamını talep et',
+  'lumen.tv.selectEntireSeries': 'Dizinin tamamını seç',
+  'lumen.tv.requestMissingSeasons': 'Eksik {count} sezonu talep et',
+  'lumen.tv.requestMoreSeasons': '{count} sezon daha talep et',
+  'lumen.tv.requestSeason': '{count} sezon talep et',
+  'lumen.tv.requestSeasons': '{count} sezon talep et',
+  'lumen.tv.requested': 'Talep edildi',
+  'lumen.tv.requestedBy': 'talep eden: {name}',
+  'lumen.tv.requestedOn': 'tarih: {date}',
+  'lumen.tv.seasonCount': '{count} sezon',
+  'lumen.tv.seasons': 'Sezonlar',
+  'lumen.tv.mediaServerDetails': 'Medya sunucusu',
+  'lumen.tv.similar': 'Benzer diziler',
+  'lumen.tv.specials': 'Özel bölümler',
+  'lumen.tv.status.everySeasonOn': 'Tüm sezonlar {server} sunucusunda',
+  'lumen.tv.status.onServer': '{server} sunucusunda mevcut',
+  'lumen.tv.status.partlyOn': '{server} sunucusunda kısmen mevcut',
+  'lumen.tv.status.partlyOnServer': '{server} sunucusunda kısmen mevcut',
+  'lumen.tv.status.partlyRequestedOnServer':
+    '{server} sunucusunda kısmen mevcut · Talep edildi',
+  'lumen.tv.status.seasonRequested': '1 sezon talep edildi',
+  'lumen.tv.status.seasonsOn':
+    '{total} sezonun {have} tanesi {server} sunucusunda',
+  'lumen.tv.status.seasonsRequested': '{count} sezon talep edildi',
+  'lumen.tv.streamingPolicy': 'Yayın talebi politikası',
+  'lumen.tv.tba': 'Daha sonra duyurulacak',
+  'lumen.tv.tickSeasons': 'İstediğiniz sezonları işaretleyin.',
+  'lumen.tv.untickSeasons': 'İstemediğiniz sezonların işaretini kaldırın.',
+  'lumen.tv.waitingApproval': 'Onay bekliyor',
+  'lumen.tv.waitingForApproval': 'Onay bekliyor',
+  'lumen.tv.watchOn': '{server} üzerinden izle',
+  'lumen.tv.wholeShowOnly':
+    'Bu sunucuda yalnızca dizinin tamamı talep edilebilir.',
+  'lumen.tv.wholeShowTicked': 'Dizinin tamamı seçili.',
+  'lumen.tvEpisodeRequest.alreadyAvailable': 'Zaten mevcut veya talep edilmiş',
+  'lumen.tvEpisodeRequest.approvalAnyway': 'Yine de onay iste',
+  'lumen.tvEpisodeRequest.clearSelection': 'Seçimi temizle',
+  'lumen.tvEpisodeRequest.close': 'Kapat',
+  'lumen.tvEpisodeRequest.collapseAll': 'Tümünü daralt',
+  'lumen.tvEpisodeRequest.deselectAll':
+    'Talep edilebilir tüm bölümlerin seçimini kaldır',
+  'lumen.tvEpisodeRequest.deselectSeason':
+    '{season} sezonundaki talep edilebilir tüm bölümlerin seçimini kaldır',
+  'lumen.tvEpisodeRequest.empty': 'Bölüm bulunamadı.',
+  'lumen.tvEpisodeRequest.episodeCount': '{count} bölüm',
+  'lumen.tvEpisodeRequest.episodes': 'bölümler',
+  'lumen.tvEpisodeRequest.expandAll': 'Tümünü genişlet',
+  'lumen.tvEpisodeRequest.latestSeason': 'Son sezon',
+  'lumen.tvEpisodeRequest.loadFailure': 'Bölümler yüklenemedi',
+  'lumen.tvEpisodeRequest.loadFailureBody':
+    'Bazı sezonların ayrıntıları yüklenemedi.',
+  'lumen.tvEpisodeRequest.loadFailurePartialBody':
+    'Bazı sezonların ayrıntılarına hâlâ erişilemiyor. Ayrıntıları yüklenen sezonların bölümleri gösterilmeye devam ediyor. Eksik ayrıntıları yüklemek için tekrar deneyin.',
+  'lumen.tvEpisodeRequest.fullSeasonFallbackTitle':
+    'Bölüm ayrıntıları olmadan sezonun tamamını talep edin',
+  'lumen.tvEpisodeRequest.fullSeasonFallbackHint':
+    'Tamamını talep etmek istediğiniz sezonu seçin. Bölümleri tek tek seçmek için yukarıdan tekrar deneyin.',
+  'lumen.tvEpisodeRequest.loading': 'Bölümler yükleniyor…',
+  'lumen.tvEpisodeRequest.open': 'Bölüm talep et',
+  'lumen.tvEpisodeRequest.requestAnyway': 'Yine de talep et',
+  'lumen.tvEpisodeRequest.requestApproval': 'Onay iste',
+  'lumen.tvEpisodeRequest.requesting': 'Talep gönderiliyor…',
+  'lumen.tvEpisodeRequest.season': 'Sezon',
+  'lumen.tvEpisodeRequest.seasonNumber': '{number}. sezon',
+  'lumen.tvEpisodeRequest.seasonSelected': '{count} bölüm seçili',
+  'lumen.tvEpisodeRequest.selectAll': 'Talep edilebilen tüm bölümleri seç',
+  'lumen.tvEpisodeRequest.selectAllShort': 'Tümünü seç',
+  'lumen.tvEpisodeRequest.selectLatestSeason':
+    'Son sezonda talep edilebilen tüm bölümleri seç',
+  'lumen.tvEpisodeRequest.selectSeason':
+    '{season} için talep edilebilen tüm bölümleri seç',
+  'lumen.tvEpisodeRequest.selected': 'Seçilen: {count}',
+  'lumen.tvEpisodeRequest.specials': 'Özel bölümler',
+  'lumen.tvEpisodeRequest.submit': 'Seçilenleri talep et',
+  'lumen.tvEpisodeRequest.title': 'Bölüm talep et',
+  'lumen.tvEpisodeRequest.title4k': 'Bölümleri 4K olarak talep et',
+  'lumen.tvRequests.episodeAhead.few': '{count} bölüm ileride',
+  'lumen.tvRequests.episodeAhead.one': '{count} bölüm ileride',
+  'lumen.tvRequests.episodeAhead.other': '{count} bölüm ileride',
+  'lumen.tvRequests.episodeAhead.two': '{count} bölüm ileride',
+  'lumen.tvRequests.episodeOption.few': '{count} bölüm',
+  'lumen.tvRequests.episodeOption.one': '{count} bölüm',
+  'lumen.tvRequests.episodeOption.other': '{count} bölüm',
+  'lumen.tvRequests.episodeOption.two': '{count} bölüm',
+  'lumen.tvRequests.cancel': 'İptal',
+  'lumen.tvRequests.loadingAccess': 'Dizi talep izinleri yükleniyor…',
+  'lumen.videoCredits.backToDetails': 'Ayrıntılara dön',
+  'lumen.videoCredits.cast': 'Oyuncu kadrosu',
+  'lumen.videoCredits.credits': 'Oyuncular ve ekip',
+  'lumen.videoCredits.crew': 'Yapım ekibi',
+  'lumen.videoCredits.empty': 'Oyuncu ve ekip bilgisi yok.',
+  'lumen.videoCredits.invalid': 'Bu oyuncu ve ekip bağlantısı geçersiz.',
+  'lumen.videoCredits.loading': 'Oyuncu ve ekip bilgileri yükleniyor…',
+  'lumen.videoCredits.viewCast': 'Oyuncu kadrosunu gör',
+  'lumen.videoCredits.viewCrew': 'Yapım ekibini gör',
+  'lumen.videoCredits.what': 'içeriğin oyuncu ve ekip bilgileri',
+  'lumen.watchSessions.active': 'Etkin',
+  'lumen.watchSessions.activeSession': 'Etkin oturum',
+  'lumen.watchSessions.backToSessions': 'İzleme oturumlarına dön',
+  'lumen.watchSessions.cancel': 'İptal',
+  'lumen.watchSessions.cancelEditing': 'Düzenlemeyi iptal et',
+  'lumen.watchSessions.confirm': 'Onayla',
+  'lumen.watchSessions.contributeWatchlist': 'İzleme listemi ekle',
+  'lumen.watchSessions.copyInviteLink': 'Davet bağlantısını kopyala',
+  'lumen.watchSessions.copyLinkFromField':
+    'Davet bağlantısını alandan kopyalayın.',
+  'lumen.watchSessions.createInviteLink': 'Davet bağlantısı oluştur',
+  'lumen.watchSessions.createSection': 'Oturum oluştur',
+  'lumen.watchSessions.createSession': 'Oturum oluştur',
+  'lumen.watchSessions.draft': 'Taslak',
+  'lumen.watchSessions.editSettings': 'Oturum ayarlarını düzenle',
+  'lumen.watchSessions.endPrompt': 'Bu oturum herkes için sonlandırılsın mı?',
+  'lumen.watchSessions.endSession': 'Oturumu sonlandır',
+  'lumen.watchSessions.expires': 'Son geçerlilik tarihi: {date}',
+  'lumen.watchSessions.fromYear': 'Başlangıç yılı',
+  'lumen.watchSessions.genresCount': 'Türler (5 türden {count})',
+  'lumen.watchSessions.genresLoadFailed': 'Film türleri yüklenemedi',
+  'lumen.watchSessions.genresLoading': 'Film türleri yükleniyor…',
+  'lumen.watchSessions.unknownGenre': 'Tür {id}',
+  'lumen.watchSessions.groupMatches': 'Grup eşleşmeleri',
+  'lumen.watchSessions.highestRated': 'En yüksek puanlı',
+  'lumen.watchSessions.host': 'Ev sahibi',
+  'lumen.watchSessions.invalidInvite':
+    'Davet bağlantısı geçersiz veya süresi dolmuş.',
+  'lumen.watchSessions.invitationId': 'Davet {id}',
+  'lumen.watchSessions.invitations': 'Davetler',
+  'lumen.watchSessions.invitationsLoadFailed': 'Davetler yüklenemedi',
+  'lumen.watchSessions.invitationsLoading': 'Davetler yükleniyor…',
+  'lumen.watchSessions.inviteLink': 'Davet bağlantısı',
+  'lumen.watchSessions.inviteLinkCopied': 'Davet bağlantısı kopyalandı.',
+  'lumen.watchSessions.inviteStatus.claimed': 'Kullanıldı',
+  'lumen.watchSessions.inviteStatus.expired': 'Süresi doldu',
+  'lumen.watchSessions.inviteStatus.open': 'Açık',
+  'lumen.watchSessions.inviteStatus.revoked': 'İptal edildi',
+  'lumen.watchSessions.inviteUpdateFailed': 'Davet güncellenemedi.',
+  'lumen.watchSessions.joinFailed':
+    'İzleme oturumuna katılınamadı. Tekrar denemek için daveti yeniden açın.',
+  'lumen.watchSessions.joinTitle': 'İzleme oturumuna katıl',
+  'lumen.watchSessions.joining': 'İzleme oturumuna katılınıyor…',
+  'lumen.watchSessions.leavePrompt':
+    'Bu oturumdan ayrılmak istiyor musunuz? Oylarınız silinir ve odada ikiden az üye kalırsa oda kapanır.',
+  'lumen.watchSessions.leaveSession': 'Oturumdan ayrıl',
+  'lumen.watchSessions.loadFailed': 'İzleme oturumları yüklenemedi',
+  'lumen.watchSessions.loadMoreMovies': 'Daha fazla film yükle',
+  'lumen.watchSessions.loading': 'İzleme oturumları yükleniyor…',
+  'lumen.watchSessions.matchesLoadFailed': 'Grup eşleşmeleri yüklenemedi',
+  'lumen.watchSessions.matchesLoading': 'Grup eşleşmeleri yükleniyor…',
+  'lumen.watchSessions.memberCount': '{count} üye',
+  'lumen.watchSessions.minimumMembers':
+    'Başlamak için en az iki kişinin katılması gerekir.',
+  'lumen.watchSessions.minimumRating': 'En düşük puan',
+  'lumen.watchSessions.mostPopular': 'En popüler',
+  'lumen.watchSessions.movieGenres': 'film türleri',
+  'lumen.watchSessions.movieRanking': 'Film sıralaması',
+  'lumen.watchSessions.moviesLoadFailed': 'Oturumdaki filmler yüklenemedi',
+  'lumen.watchSessions.moviesLoading': 'Oturumdaki filmler yükleniyor…',
+  'lumen.watchSessions.newestReleases': 'En yeni filmler',
+  'lumen.watchSessions.nextMatches': 'Sonraki eşleşmeler',
+  'lumen.watchSessions.noInvitations': 'Henüz davet oluşturulmadı.',
+  'lumen.watchSessions.noMatches': 'Bu sayfada grup eşleşmesi yok.',
+  'lumen.watchSessions.noMoviesBatch': 'Bu grupta film kalmadı.',
+  'lumen.watchSessions.noVotes': 'Henüz oy vermediniz.',
+  'lumen.watchSessions.noneJoined':
+    'Henüz hiçbir izleme oturumuna katılmadınız.',
+  'lumen.watchSessions.open': 'Aç',
+  'lumen.watchSessions.openMovie': 'Filmi aç',
+  'lumen.watchSessions.openMovieTitle': '{title} — Aç',
+  'lumen.watchSessions.openSession': '{title} — Aç',
+  'lumen.watchSessions.owner': 'Oturum sahibi',
+  'lumen.watchSessions.pass': 'Geç',
+  'lumen.watchSessions.passTitle': '{title} — Geç',
+  'lumen.watchSessions.passed': 'Geçildi',
+  'lumen.watchSessions.previousMatches': 'Önceki eşleşmeler',
+  'lumen.watchSessions.refreshMatches': 'Eşleşmeleri yenile',
+  'lumen.watchSessions.refreshRoom': 'Odayı yenile',
+  'lumen.watchSessions.remove': 'Çıkar',
+  'lumen.watchSessions.removeMember': '{name} — Çıkar',
+  'lumen.watchSessions.removeMemberPrompt':
+    '{name} bu oturumdan çıkarılsın mı? Üye sayısı ikinin altına düşerse oda kapanır.',
+  'lumen.watchSessions.retry': 'Tekrar dene',
+  'lumen.watchSessions.revoke': 'İptal et',
+  'lumen.watchSessions.revokeInvite': '{id} numaralı daveti iptal et',
+  'lumen.watchSessions.roomLoadFailed': 'İzleme oturumu yüklenemedi',
+  'lumen.watchSessions.roomLoading': 'İzleme oturumu yükleniyor…',
+  'lumen.watchSessions.saveFailed': 'İzleme oturumu kaydedilemedi.',
+  'lumen.watchSessions.saveSettings': 'Oturum ayarlarını kaydet',
+  'lumen.watchSessions.session': 'izleme oturumu',
+  'lumen.watchSessions.sessionMovies': 'oturumdaki filmler',
+  'lumen.watchSessions.sessionSettings': 'Oturum ayarları',
+  'lumen.watchSessions.sessionTitle': 'Oturum başlığı',
+  'lumen.watchSessions.sessions': 'izleme oturumları',
+  'lumen.watchSessions.startSession': 'Oturumu başlat',
+  'lumen.watchSessions.title': 'İzleme oturumları',
+  'lumen.watchSessions.toYear': 'Bitiş yılı',
+  'lumen.watchSessions.updateFailed': 'İzleme oturumu güncellenemedi.',
+  'lumen.watchSessions.voteFailed': 'Oyunuz kaydedilemedi.',
+  'lumen.watchSessions.voteOnMovies': 'Filmleri oyla',
+  'lumen.watchSessions.votes': 'oylarınız',
+  'lumen.watchSessions.votesLoadFailed': 'Oylarınız yüklenemedi',
+  'lumen.watchSessions.votesLoading': 'Oylarınız yükleniyor…',
+  'lumen.watchSessions.waitingToStart': 'Başlamayı bekliyor',
+  'lumen.watchSessions.wantForTitle': '{title} adlı içeriği izlemek istiyorum',
+  'lumen.watchSessions.wantToWatch': 'İzlemek istiyorum',
+  'lumen.watchSessions.yourSessions': 'Oturumlarınız',
+  'lumen.watchSessions.yourVotes': 'Oylarınız',
+  'lumen.watchlist.actionAddTitle':
+    '{title} adlı içeriği izleme listenize ekle',
+  'lumen.watchlist.actionAdded': 'İzleme listesine eklendi',
+  'lumen.watchlist.actionCheckAndToggle':
+    'İzleme listesini kontrol et ve ekle veya kaldır',
+  'lumen.watchlist.actionConfirmFailure':
+    'İzleme listesindeki değişiklik doğrulanamadı.',
+  'lumen.watchlist.actionFailure': 'İzleme listeniz güncellenemedi',
+  'lumen.watchlist.actionRemoveTitle':
+    '{title} adlı içeriği izleme listenizden kaldır',
+  'lumen.watchlist.actionRemoved': 'İzleme listesinden kaldırıldı',
+  'lumen.watchlist.actionUnavailable':
+    'Bu içerik için izleme listesi kullanılamıyor.',
+  'lumen.watchlist.addedOrder': 'Eklenme sırası',
+  'lumen.watchlist.allTypes': 'Tüm türler',
+  'lumen.watchlist.alreadySaved': 'Zaten izleme listesinde',
+  'lumen.watchlist.apply': 'Filtreleri uygula',
+  'lumen.watchlist.backToUser': 'Kullanıcı sayfasına dön',
+  'lumen.watchlist.books': 'Kitaplar',
+  'lumen.watchlist.clear': 'Filtreleri temizle',
+  'lumen.watchlist.comics': 'Çizgi romanlar',
+  'lumen.watchlist.discoverTitle': 'İzleme listesini keşfet',
+  'lumen.watchlist.filters': 'İzleme listesi filtreleri',
+  'lumen.watchlist.filtersUnavailable':
+    'Plex ve SeerrNG içerikleri aynı listede yer alır. Bu görünümde filtreler kullanılamaz.',
+  'lumen.watchlist.loading': '{label} yükleniyor…',
+  'lumen.watchlist.magazines': 'Dergiler',
+  'lumen.watchlist.mediaType': 'Medya türü',
+  'lumen.watchlist.movies': 'Filmler',
+  'lumen.watchlist.music': 'Müzik',
+  'lumen.watchlist.next': 'Sonraki sayfa',
+  'lumen.watchlist.noTitles': 'Bu sayfada içerik yok.',
+  'lumen.watchlist.empty': 'İzleme listeniz boş.',
+  'lumen.watchlist.page': 'Sayfa {page}',
+  'lumen.watchlist.pages': 'İzleme listesi sayfaları',
+  'lumen.watchlist.personalTitle': 'Kişisel izleme listesi',
+  'lumen.watchlist.previous': 'Önceki sayfa',
+  'lumen.watchlist.recentlyAdded': 'Son eklenenler',
+  'lumen.watchlist.remove': 'Kaldır',
+  'lumen.watchlist.removeFailure': 'Bu içerik kaldırılamadı',
+  'lumen.watchlist.removeTitle':
+    '{title} adlı içeriği izleme listesinden kaldır',
+  'lumen.watchlist.removing': 'Kaldırılıyor…',
+  'lumen.watchlist.search': 'İçerik ara',
+  'lumen.watchlist.searchPlaceholder': 'İçerik ara…',
+  'lumen.watchlist.series': 'Diziler',
+  'lumen.watchlist.sortBy': 'Sırala',
+  'lumen.watchlist.title': 'İzleme listesi',
+  'lumen.watchlist.titleAZ': 'Başlık (A–Z)',
+  'lumen.watchlist.titleFallback': 'içerik',
+  'lumen.watchlist.titleZA': 'Başlık (Z–A)',
+  'lumen.watchlist.unavailable': 'Bu izleme listesine erişilemiyor.',
+  'lumen.watchlist.userTitle': 'Kullanıcının izleme listesi',
+  'lumen.requests.filters.requester': 'Talep eden',
+  'lumen.requests.filters.previousUsers': 'Önceki kullanıcılar',
+  'lumen.requests.filters.moreUsers': 'Daha fazla kullanıcı',
+  'lumen.requests.filters.retryUsers': 'Kullanıcıları yeniden yükle',
+  'lumen.requests.filters.booksAndAudiobooks': 'Kitaplar ve sesli kitaplar',
+  'lumen.requests.filters.allFormats': 'Tüm biçimler',
+  'lumen.requests.filters.audiobook': 'Sesli kitap',
+  'lumen.requests.filters.dateAdded': 'Eklenme tarihi',
+  'lumen.requests.sort.priority': 'Talep önceliği',
+  'lumen.requests.sort.newest': 'En yeniden en eskiye',
+  'lumen.requests.sort.oldest': 'En eskiden en yeniye',
+  'lumen.requests.sort.updated': 'Son güncellenenler',
+  'lumen.requests.sort.titleAscending': 'Başlık A–Z',
+  'lumen.requests.sort.titleDescending': 'Başlık Z–A',
+  'lumen.requests.page.title': 'Talepler',
+  'lumen.requests.page.bookSeries': 'Kitap serisi talepleri',
+  'lumen.requests.page.softwareSubtitle':
+    'Yazılım ve oyun talepleriniz, en yeniden eskiye.',
+  'lumen.requests.page.softwareEveryoneSubtitle':
+    'Herkesin yazılım ve oyun talepleri, en yeniden eskiye.',
+  'lumen.requests.page.selectedOrderSubtitle':
+    'Herkesin talepleri, seçilen sıralamaya göre.',
+  'lumen.requests.page.prioritySubtitle':
+    'Herkesin talepleri: önce bekleyenler, sonra indirilenler, ardından en yeniler.',
+  'lumen.requests.page.everyoneSubtitle':
+    'Herkesin talepleri, en yeniden eskiye.',
+  'lumen.requests.page.ownSubtitle': 'Tüm talepleriniz, en yeniden eskiye.',
+  'lumen.requests.page.refreshing': 'Yenileniyor…',
+  'lumen.requests.page.releaseToRefresh': 'Yenilemek için bırakın',
+  'lumen.requests.page.pullToRefresh': 'Yenilemek için çekin',
+  'lumen.requests.page.show': 'Göster',
+  'lumen.requests.page.active': 'Aktif',
+  'lumen.requests.page.ready': 'Hazır',
+  'lumen.requests.page.all': 'Tümü',
+  'lumen.requests.page.everyone': 'Herkes',
+  'lumen.requests.page.mySoftware': 'Yazılımlarım',
+  'lumen.requests.page.loadingEveryone': 'Herkesin talepleri yükleniyor…',
+  'lumen.requests.page.loadingOwn': 'Talepleriniz yükleniyor…',
+  'lumen.requests.page.loadFailed': 'Talepler yüklenemedi',
+  'lumen.requests.page.loadEveryoneFailed':
+    'Herkesin talep geçmişini görmek için tekrar deneyin.',
+  'lumen.requests.page.loadOwnFailed':
+    'Talep geçmişinizi görmek için tekrar deneyin.',
+  'lumen.requests.page.retry': 'Tekrar dene',
+  'lumen.requests.page.loadingMore': 'Yükleniyor…',
+  'lumen.requests.page.showMore': 'Daha fazla göster',
+  'lumen.requests.page.whichRequests': 'Gösterilecek talepler',
+  'lumen.requests.page.softwareFilters': 'Yazılım talebi filtreleri',
+  'lumen.requests.page.category': 'Kategori',
+  'lumen.requests.page.status': 'Durum',
+  'lumen.requests.page.noRequestsYet': 'Henüz talep yok',
+  'lumen.requests.page.nothingHere': 'Burada bir şey yok',
+  'lumen.requests.page.nobodyRequested': 'Henüz kimse bir şey talep etmedi.',
+  'lumen.requests.page.noFilterMatches': 'Şu anda bu filtreye uyan talep yok.',
+  'lumen.requests.page.nothingReady': 'Henüz hazır olan bir şey yok',
+  'lumen.requests.page.noActiveRequests': 'Aktif talep yok',
+  'lumen.requests.page.findSomething':
+    'Bir şeyler bulmak için şu bölüme göz atın:',
+  'lumen.requests.page.discover': 'Keşfet',
+  'lumen.requests.page.period': '.',
+  'lumen.requests.filter.all': 'Tümü',
+  'lumen.requests.filter.pending': 'Bekliyor',
+  'lumen.requests.filter.processing': 'İndiriliyor',
+  'lumen.requests.filter.incomplete': 'Eksik',
+  'lumen.requests.filter.attention': 'İşlem gerekiyor',
+  'lumen.requests.filter.unavailable': 'Mevcut değil',
+  'lumen.requests.filter.failed': 'Başarısız',
+  'lumen.requests.filter.completed': 'Tamamlandı',
+  'lumen.requests.filter.available': 'Mevcut',
+  'lumen.requests.filter.software': 'Yazılımlar',
+  'lumen.requests.actions.history': 'Geçmiş',
+  'lumen.requests.actions.cancel': 'İptal et',
+  'lumen.requests.actions.cancelTitle': 'Bu talep iptal edilsin mi?',
+  'lumen.requests.actions.cancelBody':
+    '{title} getirilmeyecek. Daha sonra yeniden talep edebilirsiniz.',
+  'lumen.requests.actions.confirmCancel': 'Talebi iptal et',
+  'lumen.requests.actions.keep': 'Talebi koru',
+  'lumen.requests.actions.declineTitle': 'Bu talep reddedilsin mi?',
+  'lumen.requests.actions.declineBody':
+    '{title} getirilmeyecek ve talep eden kişi talebin reddedildiğini görecek.',
+  'lumen.requests.actions.confirmDecline': 'Talebi reddet',
+  'lumen.requests.actions.removeRequestTitle': '{title} kaldırılsın mı?',
+  'lumen.requests.actions.removeRequestBody':
+    '{title} için oluşturulan talep kalıcı olarak silinecek. Bu işlem geri alınamaz.',
+  'lumen.requests.actions.confirmRemoveRequest': 'Talebi kaldır',
+  'lumen.requests.actions.removeMediaTitle':
+    '{title} hizmetten kaldırılsın mı?',
+  'lumen.requests.actions.removeMediaBody':
+    "{title} için hizmetin yönettiği kopya kaldırılacak. SeerrNG'deki talep ve geçmişi korunacak.",
+  'lumen.requests.actions.confirmRemoveMedia': 'Hizmetten kaldır',
+  'lumen.requests.actions.approvedToast': 'Talep onaylandı',
+  'lumen.requests.actions.declinedToast': 'Talep reddedildi',
+  'lumen.requests.actions.retriedToast': 'Talep yeniden gönderildi',
+  'lumen.requests.actions.removedToast': 'Talep kaldırıldı',
+  'lumen.requests.actions.cancelledToast': 'Talep iptal edildi',
+  'lumen.requests.actions.updateFailed': 'Talep güncellenemedi',
+  'lumen.requests.actions.cancelFailed': 'İptal edilemedi',
+  'lumen.status.waitingApproval': 'Onay bekliyor',
+  'lumen.status.approved': 'Onaylandı',
+  'lumen.status.searching': 'Aranıyor',
+  'lumen.status.importing': 'İçe aktarılıyor',
+  'lumen.status.checkingLibrary': 'Kütüphane kontrol ediliyor',
+  'lumen.status.couldntGet': 'Getirilemedi',
+  'lumen.status.declined': 'Reddedildi',
+  'lumen.status.cancelled': 'İptal edildi',
+  'lumen.status.unavailable': 'Mevcut değil',
+  'lumen.status.statusUnavailable': 'Durum bilgisi alınamıyor',
+  'lumen.status.differentEdition': 'Kütüphanede farklı bir sürümü var',
+  'lumen.status.on4kServer': '{server} sunucusunda 4K',
+  'lumen.status.overQuota': 'Kota aşıldı',
+  'lumen.requests.row.autoQueued': 'Otomatik olarak sıraya alındı',
+  'lumen.requests.row.differentEditionDetail':
+    'Bu kitabın talep ettiğinizden farklı bir baskısı kütüphanenizde var.',
+  'lumen.requests.row.episodeQueueAhead':
+    'Bölüm kuyruğu · Önde {count} bölüm var',
+  'lumen.requests.row.etaAlmostDone': 'Bitmek üzere',
+  'lumen.requests.row.etaHours': 'Yaklaşık {count} sa. kaldı',
+  'lumen.requests.row.etaHoursPlural': 'Yaklaşık {count} sa. kaldı',
+  'lumen.requests.row.etaMinutes': 'Yaklaşık {count} dk. kaldı',
+  'lumen.requests.row.newEpisodesAsTheyAir':
+    'Yeni bölümler yayınlandıkça eklenir',
+  'lumen.requests.row.fewEpisodesMissing': 'Birkaç bölüm eksik',
+  'lumen.requests.row.season': '{seasons}. sezon',
+  'lumen.requests.row.seasons': '{seasons}. sezonlar',
+  'lumen.requests.row.seasonsNotFound': '{seasons} henüz bulunamadı',
+  'lumen.requests.row.seasonNotFound': '{seasons} henüz bulunamadı',
+  'lumen.requests.invalidLink': 'Bu talep bağlantısı geçersiz.',
+  'lumen.collectionRequest.chooseDestination':
+    'Talebin gönderileceği yeri seçin',
+  'lumen.collectionRequest.clearSelection': 'Seçimi temizle',
+  'lumen.collectionRequest.close': 'Kapat',
+  'lumen.collectionRequest.eligibility.alreadyRequested': 'Zaten talep edildi',
+  'lumen.collectionRequest.eligibility.blocklisted': 'Engelleme Listesinde',
+  'lumen.collectionRequest.eligibility.inLibrary': 'Kütüphanede',
+  'lumen.collectionRequest.eligibility.unavailable': 'Mevcut değil',
+  'lumen.collectionRequest.noFilterMatches': 'Bu filtrelere uyan film yok.',
+  'lumen.collectionRequest.noLongerInCollection': 'Artık bu koleksiyonda değil',
+  'lumen.collectionRequest.quality': 'Kalite',
+  'lumen.collectionRequest.requestAnyway': 'Yine de talep et ({count})',
+  'lumen.collectionRequest.requestRejected': 'Talep reddedildi',
+  'lumen.collectionRequest.requestSelected': 'Seçilenleri talep et ({count})',
+  'lumen.collectionRequest.requestSubmitted': 'Talep gönderildi',
+  'lumen.collectionRequest.resultReview':
+    'Yeniden denemeden önce her talebin sonucunu ve güncellenen koleksiyonu inceleyin.',
+  'lumen.collectionRequest.resultSummary':
+    '{total} talepten {accepted} tanesi gönderildi.',
+  'lumen.collectionRequest.resultUnconfirmed': 'Sonuç doğrulanamadı',
+  'lumen.collectionRequest.selectEligibleMovies':
+    'Talep edilebilir filmleri seç',
+  'lumen.collectionRequest.submitting': 'Talepler gönderiliyor…',
+  'lumen.collectionRequest.title': 'Koleksiyonu talep et',
+  'lumen.collectionRequest.verifyFailure':
+    'Koleksiyon doğrulanamadı. Talebi göndermeden önce tekrar deneyin.',
+  'lumen.videoCollectionFilters.any': 'Tümü',
+  'lumen.videoCollectionFilters.before1970': '1970 öncesi',
+  'lumen.videoCollectionFilters.canceled': 'İptal edildi',
+  'lumen.videoCollectionFilters.clear': 'Filtreleri temizle',
+  'lumen.videoCollectionFilters.ended': 'Sona erdi',
+  'lumen.videoCollectionFilters.genre': 'Tür',
+  'lumen.videoCollectionFilters.group': 'Koleksiyon filtreleri',
+  'lumen.videoCollectionFilters.inProduction': 'Yapım aşamasında',
+  'lumen.videoCollectionFilters.language': 'Dil',
+  'lumen.videoCollectionFilters.minimumRating': 'En düşük puan',
+  'lumen.videoCollectionFilters.pilot': 'Pilot bölüm',
+  'lumen.videoCollectionFilters.planned': 'Planlandı',
+  'lumen.videoCollectionFilters.releaseYear': 'Çıkış yılı',
+  'lumen.videoCollectionFilters.returning': 'Yeni sezonla dönecek',
+  'lumen.videoCollectionFilters.seriesStatus': 'Dizi durumu',
+  'lumen.collectionRequest.streamingPolicyBlocked':
+    'Kullandığınız yayın hizmetinde mevcut.',
+  'lumen.collectionQueue.title': 'Koleksiyonu sıraya al',
+  'lumen.collectionQueue.description':
+    'Siz izledikçe filmler, her zamanki talep ayarlarınızla çıkış sırasına göre talep edilir. Daha önce talep edilen filmler de önden talep edilecek film sayısına dahil edilir.',
+  'lumen.collectionQueue.quality': 'Kalite',
+  'lumen.collectionQueue.existing4k': '4K (mevcut kuyruk)',
+  'lumen.collectionQueue.moviesAhead': 'Önden talep edilecek film sayısı',
+  'lumen.collectionQueue.oneMovie': '1 film',
+  'lumen.collectionQueue.twoMovies': '2 film',
+  'lumen.collectionQueue.loading': 'Koleksiyon kuyruğu yükleniyor…',
+  'lumen.collectionQueue.refreshFailure':
+    'Kuyruk durumu güncellenemedi. Yeniden deneniyor…',
+  'lumen.collectionQueue.confirmFailure':
+    'Değişiklik doğrulanamadı. Yeniden denemeden önce kuyruğu kontrol edin.',
+  'lumen.collectionQueue.status.active': 'Kuyruk etkin',
+  'lumen.collectionQueue.status.waiting': 'Beklemede',
+  'lumen.collectionQueue.status.completed': 'Tüm filmler sıraya alındı',
+  'lumen.collectionQueue.status.stopped': 'Kuyruk durduruldu',
+  'lumen.collectionQueue.progress':
+    '{watched} izlendi · {requested} bu kuyruktan talep edildi · toplam {total}',
+  'lumen.collectionQueue.reason.playback-unlinked':
+    'Devam etmek için Plex, Jellyfin veya Emby hesabınızı bağlayın.',
+  'lumen.collectionQueue.reason.request-policy':
+    'Talep izinlerini, kotaları, Engelleme Listesi kayıtlarını veya hizmet ayarlarını gözden geçirin. Bekleyen taleplerin yine de onaylanması gerekir.',
+  'lumen.collectionQueue.reason.provider-unavailable':
+    'İzleme geçmişine erişilemiyor. SeerrNG otomatik olarak yeniden deneyecek.',
+  'lumen.collectionQueue.reason.request-cancelled':
+    'Önceki taleplerden biri bulunamadı veya yarıda kaldı. Eksik filmleri yeniden talep etmek için kuyruğu yeniden başlatın.',
+  'lumen.collectionQueue.accessRequired':
+    'Kuyruğu başlatmak için film talep etme izniniz ve etkin bir kalite seçeneği olmalıdır.',
+  'lumen.collectionQueue.stopExplanation':
+    'Kuyruğu durdurduğunuzda yeni talep oluşturulmaz. Mevcut talepler ve indirilen dosyalar olduğu gibi kalır.',
+  'lumen.collectionQueue.start': 'Kuyruğu başlat',
+  'lumen.collectionQueue.stop': 'Kuyruğu durdur',
+  'lumen.collectionQueue.restart': 'Kuyruğu yeniden başlat',
+  'lumen.collectionQueue.close': 'Kapat',
+  'lumen.collectionPlayback.chooseDevice': 'Seçin…',
+  'lumen.collectionPlayback.close': 'Kapat',
+  'lumen.collectionPlayback.createPlaylist': 'Oynatma listesi oluştur',
+  'lumen.collectionPlayback.device': 'Cihaz',
+  'lumen.collectionPlayback.deviceFailure':
+    'Oynatma doğrulanamadı. Seçili cihazı kontrol edin.',
+  'lumen.collectionPlayback.devices': 'Oynatma cihazları',
+  'lumen.collectionPlayback.devicesFailure': 'Oynatma cihazları yüklenemedi',
+  'lumen.collectionPlayback.loadingDevices': 'Oynatma cihazları yükleniyor…',
+  'lumen.collectionPlayback.noDevices': 'Etkin ve yetkili cihaz bulunamadı.',
+  'lumen.collectionPlayback.openPlaylist': 'Oynatma listesini aç',
+  'lumen.collectionPlayback.playOnDevice': 'Cihazda oynat',
+  'lumen.collectionPlayback.playableMovies': 'Oynatılabilir filmler',
+  'lumen.collectionPlayback.playbackDevice': 'Oynatma cihazı',
+  'lumen.collectionPlayback.playbackQuality': 'Oynatma kalitesi',
+  'lumen.collectionPlayback.playlistFailure':
+    'Bu seçim için oynatma listesi açılamadı.',
+  'lumen.collectionPlayback.playlistWarning':
+    'Yeni bir oynatma listesi oluşturduğunuzda medya sunucusundaki “Geçerli seçim” listesi yenisiyle değiştirilir.',
+  'lumen.collectionPlayback.quality': 'Kalite',
+  'lumen.collectionPlayback.retry': 'Tekrar dene',
+  'lumen.collectionPlayback.selectionLimit': 'En fazla 1.000 film seçin.',
+  'lumen.collectionPlayback.startedOn': '{device} cihazında oynatma başladı.',
+  'lumen.collectionPlayback.title': 'Koleksiyonu oynat',
+  'lumen.requests.episodeQueue.retry': 'Bölüm sırasını yeniden dene',
+  'lumen.requests.episodeQueue.identity':
+    'Bölüm sırası için TVDB eşleşmesi gerekiyor.',
+  'lumen.requests.episodeQueue.start':
+    'Bölüm sırasını başlatmak için bir bölüm seçin. Bağlı bir Plex, Jellyfin veya Emby hesabında bölümleri izledikçe sıra ilerler.',
+  'lumen.requests.episodeQueue.season': 'Başlangıç sezonu',
+  'lumen.requests.episodeQueue.empty':
+    'Bu sezonda talep edilebilecek bölüm yok.',
+  'lumen.requests.episodeQueue.episode': 'Başlangıç bölümü',
+  'lumen.requests.episodeQueue.choose': 'Bölüm seç',
+  'lumen.requests.episodeQueue.defaultOption': 'Hesap varsayılanı ({count})',
+  'lumen.requests.episodeQueue.cancel': 'İptal',
+  'lumen.requests.episodeQueue.saveFailure':
+    'Bölüm sırasındaki değişiklik doğrulanamadı. Tekrar denemeden önce talebi kontrol edin.',
+  'lumen.requests.episodeQueue.title': 'Bölüm sırası',
+  'lumen.requests.episodeQueue.saved': 'Bölüm sırası kaydedildi.',
+  'lumen.requests.episodeQueue.pendingHelp':
+    'Onay bekleyen bir talep için onaydan önce bir başlangıç bölümü seçin.',
+  'lumen.requests.episodeQueue.loading': 'Hesabın varsayılan ayarı yükleniyor…',
+  'lumen.requests.episodeQueue.off': 'Kapalı',
+  'lumen.requests.episodeQueue.description':
+    'Sıra uzunluğu, bölümleri izledikçe sıradaki kaç bölümün talep edilmiş durumda kalacağını belirler. Mevcut talepler ve indirmeler korunur.',
+  'lumen.requests.episodeQueue.length': 'Sıra uzunluğu',
+  'lumen.requests.episodeQueue.save': 'Bölüm sırasını kaydet',
+  'lumen.requests.episodeQueue.conflict':
+    'Bu talep artık bu sıra ayarına uygun değil. Talebi yeniden yükleyip tekrar deneyin.',
+  'lumen.requests.episodeQueue.accountDefault': 'hesabın varsayılan ayarı',
+  'lumen.requests.episodeQueue.oneEpisode': '1 bölüm',
+  'lumen.requests.episodeQueue.multipleEpisodes': '{count} bölüm',
+  'lumen.games.catalogTitle': 'Oyunlar',
+  'lumen.games.pcRequestHint': 'PC oyunları. Talep ederken sisteminizi seçin.',
+  'lumen.games.consoleRequestHint':
+    'Talep ederken konsolu seçin. Oyun, emülatörünüzde çalışmaya hazır olarak gelir.',
+  'lumen.games.translationsAndHacks': 'Çeviriler ve modlar',
+  'lumen.games.platformGroup': 'Platform',
+  'lumen.games.searchPc': 'PC oyunlarında ara…',
+  'lumen.games.searchRetro': 'Retro oyunlarda ara…',
+  'lumen.games.searchConsole': 'Konsol oyunlarında ara…',
+  'lumen.games.catalogueUnavailable':
+    'Oyun kataloglarının hiçbiri yanıt vermedi.',
+  'lumen.games.catalogueWhat': 'oyunlar',
+  'lumen.games.availabilityUnknown': 'Mevcut olup olmadığı bilinmiyor',
+  'lumen.games.ownedInQuestarr': 'QuestarrNG kitaplığında var',
+  'lumen.games.tracked': 'Takip ediliyor',
+  'lumen.games.noGamesFound': 'Oyun bulunamadı',
+  'lumen.games.tryFullTitle': 'Oyunun tam adını yazmayı deneyin.',
+  'lumen.games.systemLabel': 'Sistem',
+  'lumen.games.buildLabel': 'Derleme',
+  'lumen.games.consoleLabel': 'Konsol',
+  'lumen.games.chooseOption': 'Seçin…',
+  'lumen.games.chooseConsole': 'Bir konsol seçin',
+  'lumen.games.noRetroConsole':
+    'Bu oyun, sunucunun desteklediği hiçbir retro konsol için listelenmiyor.',
+  'lumen.games.noModernConsole':
+    'Bu oyun, sunucunun desteklediği hiçbir modern konsol için listelenmiyor.',
+  'lumen.games.requestAction': 'Talep et',
+  'lumen.games.translationsForGame': 'Bu oyunun çevirileri ve modları',
+  'lumen.games.waitingApproval': 'Onay bekliyor',
+  'lumen.games.requestedTitle': '{title} talep edildi',
+  'lumen.games.quotaReached': 'Oyun talebi sınırınıza ulaştınız.',
+  'lumen.games.softwareQuota': 'yazılım talebi kotası',
+  'lumen.games.softwareQuotaLoadFailure':
+    'Yazılım talebi sınırları yüklenemedi.',
+  'lumen.games.softwareQuotaReached': 'Yazılım talebi sınırınıza ulaştınız.',
+  'lumen.games.softwareQuotaRemaining':
+    '{limit} yazılım talebi hakkınızın {remaining} tanesi kaldı.',
+  'lumen.games.recheckQuota': 'Kotayı tekrar kontrol et',
+  'lumen.games.gameWhat': 'bu oyun',
+  'lumen.sports.followed': 'Takip ediliyor',
+  'lumen.sports.catalogTitle': 'Spor',
+  'lumen.sports.catalogHint':
+    'Bir lig veya turnuva bulup takip edin. Etkinlikler gerçekleşirken kaydedilir.',
+  'lumen.sports.searchPlaceholder': 'Lig ara — Premier League, NFL, F1…',
+  'lumen.sports.teamFollows': 'Takip edilen takımlar ve kayıtlar',
+  'lumen.sports.catalogWhat': 'spor',
+  'lumen.sports.searchLeague': 'Lig ara',
+  'lumen.sports.trySearch':
+    'Bir spor dalı, lig veya ülke adıyla aramayı deneyin.',
+  'lumen.sports.noLeagues': 'Lig bulunamadı',
+  'lumen.sports.tryFullName': 'Ligin tam adıyla aramayı deneyin.',
+  'lumen.sports.sendRequest': 'Talep gönder',
+  'lumen.sports.autoApproved': 'Otomatik onaylanır',
+  'lumen.sports.approvalRequired': 'Onay gerekiyor',
+  'lumen.sports.quotaReached': 'Dizi talebi kotasına ulaştınız.',
+  'lumen.sports.quotaRemaining':
+    '{limit} dizi talebi hakkınızın {remaining} tanesi kaldı.',
+  'lumen.sports.recheckQuota': 'Kotayı tekrar kontrol et',
+  'lumen.sports.defaultService': 'Varsayılan hizmet',
+  'lumen.sports.followLeague': 'Ligi takip et',
+  'lumen.sports.chooseService': 'Sportarr hizmetini seç',
+  'components.SportarrDetails.previousPage': 'Önceki sayfa',
+  'components.SportarrDetails.page': 'Sayfa {page}',
+  'components.SportarrDetails.nextPage': 'Sonraki sayfa',
+  'lumen.sports.requestedToast': 'Lig talebi gönderildi',
+  'lumen.sports.unmonitoredHint':
+    "Bu lig Sportarr'da var ancak izlenmiyor. Etkinliklerini burada görmek için Sportarr'da izlemeyi etkinleştirin.",
+  'lumen.swipe.allSeasons': 'Tüm sezonlar',
+  'lumen.swipe.alreadyRead': 'Okudum',
+  'lumen.swipe.alreadySeen': 'İzledim',
+  'lumen.swipe.applyFilters': 'Filtreleri uygula',
+  'lumen.swipe.audiobook': 'Sesli kitap',
+  'lumen.swipe.backToRecommendations': 'Önerilere dön',
+  'lumen.swipe.bookRequestFormat': 'Kitap talebi biçimi',
+  'lumen.swipe.cancel': 'İptal',
+  'lumen.swipe.category.adult': 'Yetişkin içerikleri',
+  'lumen.swipe.category.audiobook': 'Sesli kitaplar',
+  'lumen.swipe.category.book': 'Kitaplar',
+  'lumen.swipe.category.comic': 'Çizgi romanlar',
+  'lumen.swipe.category.magazine': 'Dergiler',
+  'lumen.swipe.category.movie': 'Filmler',
+  'lumen.swipe.category.music': 'Müzik',
+  'lumen.swipe.category.software-game': 'PC oyunları',
+  'lumen.swipe.category.software-modern': 'Uygulamalar',
+  'lumen.swipe.category.software-retro': 'Retro oyunlar',
+  'lumen.swipe.category.sports': 'Spor',
+  'lumen.swipe.category.tv': 'Diziler',
+  'lumen.swipe.categoryLabel': 'Kategori',
+  'lumen.swipe.chooseTarget': 'Talebin gönderileceği yeri seç',
+  'lumen.swipe.deckFilters': 'Öneri kartı filtreleri',
+  'lumen.swipe.ebook': 'E-kitap',
+  'lumen.swipe.favoriteCategory': 'Favori kategori',
+  'lumen.swipe.favoriteTitles': 'Favori başlıklar ({count}/25)',
+  'lumen.swipe.favoriteTitlesLabel': 'favori başlıklar',
+  'lumen.swipe.firstSeason': 'İlk sezon',
+  'lumen.swipe.fromYear': 'Başlangıç yılı',
+  'lumen.swipe.fullHistory': 'Tüm geçmiş',
+  'lumen.swipe.genreSubject': 'Tür veya konu',
+  'lumen.swipe.historySaveError':
+    'Talep oluşturuldu ancak Kaydır bu işlemi geçmişe kaydedemedi.',
+  'lumen.swipe.invalidYearRange': 'Başlangıç yılı bitiş yılından sonra olamaz.',
+  'lumen.swipe.loadMore': 'Daha fazla öneri yükle',
+  'lumen.swipe.loading': 'Kaydır yükleniyor…',
+  'lumen.swipe.loadingFavorites': 'Favori başlıklar yükleniyor…',
+  'lumen.swipe.loadingRecommendations': 'Öneriler yükleniyor…',
+  'lumen.swipe.magazineCatalog': 'Dergi kataloğu',
+  'lumen.swipe.minimumRating': 'En düşük puan',
+  'lumen.swipe.noCategories': 'Öneri kategorisi bulunmuyor.',
+  'lumen.swipe.noFavorites':
+    'Kitaplığınızda veya taleplerinizde seçilebilecek başlık yok.',
+  'lumen.swipe.noFilteredTitles':
+    'Bu sayfada filtrelere uyan başka başlık yok.',
+  'lumen.swipe.noRecommendations': 'Bu destede başka öneri yok.',
+  'lumen.swipe.pass': 'Geç',
+  'lumen.swipe.pcVariant': 'PC sürümü',
+  'lumen.swipe.preferences': 'Kaydır tercihleri',
+  'lumen.swipe.preferencesSaveError': 'Kaydır tercihleri kaydedilemedi.',
+  'lumen.swipe.preferencesSaved': 'Kaydır tercihleri kaydedildi.',
+  'lumen.swipe.previousDecisions': 'önceki kararlar',
+  'lumen.swipe.publicCatalog': 'Herkese açık katalog',
+  'lumen.swipe.publisher': 'Yayıncı',
+  'lumen.swipe.ratedTitles': 'Puanlanan başlıklar',
+  'lumen.swipe.recommendationSources': 'Öneri kaynakları',
+  'lumen.swipe.recommendations': 'öneriler',
+  'lumen.swipe.request': 'Talep et',
+  'lumen.swipe.requestAnyway': 'Yine de talep et',
+  'lumen.swipe.requestPreferences': 'talep tercihleri',
+  'lumen.swipe.requestedTitle': '{title} için talep oluşturuldu.',
+  'lumen.swipe.resetFilters': 'Filtreleri sıfırla',
+  'lumen.swipe.savePreferences': 'Kaydır tercihlerini kaydet',
+  'lumen.swipe.searchDeck': 'Destede ara',
+  'lumen.swipe.searchTitles': 'Başlıklarda ara',
+  'lumen.swipe.selectedFavorites': 'Seçili favoriler',
+  'lumen.swipe.seriesRequestDefault': 'Varsayılan dizi talebi ayarı',
+  'lumen.swipe.shortcutHelp':
+    'Klavye kısayollarını kullanmak için odağı buraya getirin. Sol ok içeriği geçer, sağ ok talep eder, yukarı ok izlendi veya okundu olarak işaretler. Backspace son işlemi geri alır.',
+  'lumen.swipe.shortcuts': 'Kaydır kısayolları',
+  'lumen.swipe.streamingPolicy':
+    'Yayın platformu içerikleri için talep politikası',
+  'lumen.swipe.targetSystem': 'Hedef sistem',
+  'lumen.swipe.tasteNotes': 'Zevk notları',
+  'lumen.swipe.title': 'Kaydır',
+  'lumen.swipe.toYear': 'Bitiş yılı',
+  'lumen.swipe.trackedMagazines': 'Takip edilen dergiler',
+  'lumen.swipe.unavailable':
+    'Kaydır özelliği hesabınızda kullanılamıyor. Yöneticinize danışın.',
+  'lumen.swipe.undoDecision': 'Son kararı geri al',
+  'lumen.swipe.updateError': 'Kaydır güncellenemedi. Tekrar deneyin.',
+  'lumen.swipe.viewHistory': 'Kaydır geçmişini göster',
+  'lumen.adult.bookmarkedService': 'Yer imlerine eklenen hizmet',
+  'lumen.adult.serverFilter': 'Hizmet',
+  'lumen.adult.allServices': 'Tümü',
+  'lumen.adult.sceneLoadFailed': 'Bu sahne yüklenemedi',
+  'lumen.adult.quota': 'Yetişkin içerikleri için talep kotası',
+  'lumen.adult.quotaLoadFailure':
+    'Yetişkin içerikleri için talep kotası yüklenemedi.',
+  'lumen.adult.quotaLoading':
+    'Yetişkin içerikleri için talep kotası kontrol ediliyor…',
+  'lumen.adult.quotaReached': 'Yetişkin içerikleri için talep kotası doldu.',
+  'lumen.adult.quotaRemaining':
+    'Yetişkin içerikleri için {limit} talep hakkınızın {remaining} kadarı kaldı.',
+  'lumen.adult.quotaPeriod': 'Kota dönemi: {days} gün.',
+  'lumen.adult.recheckQuota': 'Kotayı tekrar kontrol et',
+  'lumen.adult.requestTitle': 'Yetişkin içerikli sahne talep et',
+  'lumen.adult.requestBackendFailure':
+    'Yetişkin içeriği talebi işlenirken hata oluştu.',
+  'lumen.adult.requestFailure': 'Yetişkin içeriği talebi gönderilemedi.',
+  'lumen.adult.requestSubmitted': 'Yetişkin içeriği talebi gönderildi.',
+  'lumen.comics.title': 'Çizgi roman / Manga',
+  'lumen.comics.guidance':
+    'Bir manga veya çizgi roman serisi talep edin. Yeni ciltler ve sayılar yayımlandıkça eklenir. Başka bir sürüm seçmediğiniz sürece mangalar İngilizce sürümüyle eklenir.',
+  'lumen.comics.search': 'Çizgi roman ve manga ara…',
+  'lumen.comics.catalogue': 'Çizgi roman kataloğu',
+  'lumen.comics.type': 'Tür',
+  'lumen.comics.all': 'Tümü',
+  'lumen.comics.manga': 'Manga',
+  'lumen.comics.library': 'Kitaplık',
+  'lumen.comics.inLibrary': 'Kitaplıkta',
+  'lumen.comics.notYet': 'Henüz yok',
+  'lumen.comics.sort': 'Sırala',
+  'lumen.comics.status': 'Durum',
+  'lumen.comics.any': 'Fark etmez',
+  'lumen.comics.ongoing': 'Devam ediyor',
+  'lumen.comics.finished': 'Tamamlandı',
+  'lumen.comics.searchCatalogue': 'Çizgi roman kataloğunda ara',
+  'lumen.comics.catalogueFilters': 'Çizgi roman kataloğu filtreleri',
+  'lumen.comics.back': 'Çizgi roman ve mangaya dön',
+  'lumen.comics.yourLibrary': 'Çizgi romanlarınız ve mangalarınız',
+  'lumen.comics.seeAll': 'Tümünü gör',
+  'lumen.comics.trendingManga': 'Gündemdeki mangalar',
+  'lumen.comics.newManga': 'Yeni mangalar',
+  'lumen.comics.western': 'Batı çizgi romanları',
+  'lumen.comics.indexedOf':
+    '{expected} ciltten {indexed} tanesi dizine eklendi.',
+  'lumen.comics.indexed': '{indexed} cilt dizine eklendi.',
+  'lumen.comics.checkAgain': 'Tekrar kontrol et',
+  'lumen.comics.noComics': 'Çizgi roman bulunamadı',
+  'lumen.comics.tryFilters':
+    'Farklı filtreler deneyin veya kataloğun dizine eklenip eklenmediğini kontrol edin.',
+  'lumen.comics.libraryEmpty': 'Kitaplık henüz boş',
+  'lumen.comics.requestSeries': 'Bir seri talep ettiğinizde burada görünür.',
+  'lumen.comics.allOwned': 'Bunların hepsi sizde var',
+  'lumen.comics.tryGenre': 'Başka bir tür deneyin veya Tümü seçeneğine geçin.',
+  'lumen.comics.cataloguing': 'Batı çizgi romanları hâlâ kataloglanıyor',
+  'lumen.comics.cataloguingHint':
+    'SeerrNG arka planda ComicVine kataloğunu okuyor. Bu sırada arama yaparak bir seri bulabilirsiniz.',
+  'lumen.comics.nothingHere': 'Burada bir şey yok',
+  'lumen.comics.sort.popular': 'Popüler',
+  'lumen.comics.sort.trending': 'Gündemde',
+  'lumen.comics.sort.newest': 'En yeni',
+  'lumen.comics.sort.title': 'A–Z',
+  'lumen.comics.sort.issues': 'Sayı adedi en yüksek',
+  'lumen.comics.libraryGrid': 'Kitaplığınızda',
+  'lumen.comics.notYetGrid': 'Henüz kitaplığınızda yok',
+  'lumen.comics.keyHelp':
+    'Bir yönetici SeerrNG’de Ayarlar › Genel bölümünden ekleyebilir. Mangalara göz atmaya devam edebilirsiniz.',
+  'lumen.comics.popularManga': 'Popüler mangalar',
+  'lumen.bookRecommendations.noToken':
+    'Profilinizdeki bir Hardcover listesine Hardcover API erişim belirteci ekleyin.',
+  'lumen.bookRecommendations.scope':
+    'Hardcover erişim belirtecinizin öneri akışlarını okuma izni olmalı.',
+  'lumen.bookRecommendations.rejected':
+    'Hardcover, API erişim belirtecinizi reddetti.',
+  'lumen.bookRecommendations.unavailable':
+    'Hardcover önerilerine erişilemiyor.',
+  'lumen.bookRecommendations.standalones': 'Yalnızca bağımsız kitaplar',
+  'lumen.bookRecommendations.firstInSeries':
+    'Bağımsız kitaplar ve serilerin ilk kitapları',
+  'lumen.bookRecommendations.lessPopular': 'Daha az bilinen kitaplar',
+  'lumen.bookRecommendations.title': 'Kitap önerileri',
+  'lumen.bookRecommendations.feeds': 'öneri akışları',
+  'lumen.bookRecommendations.feedsHeading': 'Hardcover akışları',
+  'lumen.bookRecommendations.yours': 'Sizin akışlarınız',
+  'lumen.bookRecommendations.featured': 'Öne çıkanlar',
+  'lumen.bookRecommendations.popular': 'Popüler',
+  'lumen.bookRecommendations.likes': '{count} beğeni',
+  'lumen.bookRecommendations.showBooksFor': 'Kitapları göster: {title}',
+  'lumen.bookRecommendations.showBooks': 'Kitapları göster',
+  'lumen.bookRecommendations.feedUnavailable': 'Bu öneri akışına erişilemiyor.',
+  'lumen.bookRecommendations.refreshFeeds': 'Akışları yenile',
+  'lumen.bookRecommendations.clearFeed': 'Akış seçimini temizle',
+  'lumen.bookRecommendations.noFeeds': 'Öneri akışı bulunamadı.',
+  'lumen.bookRecommendations.onlyAuthors': 'Yalnızca bu yazarlar',
+  'lumen.bookRecommendations.commaNames': 'Adları virgülle ayırın',
+  'lumen.bookRecommendations.excludeAuthors': 'Bu yazarları hariç tut',
+  'lumen.bookRecommendations.format': 'Biçim',
+  'lumen.bookRecommendations.ebook': 'E-kitap',
+  'lumen.bookRecommendations.audiobook': 'Sesli kitap',
+  'lumen.bookRecommendations.applyFilters': 'Filtreleri uygula',
+  'lumen.bookRecommendations.showingBooks':
+    '{total} kitaptan {shown} tanesi gösteriliyor.',
+  'lumen.bookRecommendations.noBooksMatch': 'Bu filtrelere uyan kitap yok.',
+  'lumen.bookRecommendations.moreLike': 'Daha çok benzer öneri',
+  'lumen.bookRecommendations.lessLike': 'Daha az benzer öneri',
+  'lumen.bookRecommendations.openBook': 'Kitabı aç',
+  'lumen.bookRecommendations.createHeading': 'Öneri akışı oluştur',
+  'lumen.bookRecommendations.titleField': 'Başlık',
+  'lumen.bookRecommendations.mood': 'Ruh hâli (isteğe bağlı)',
+  'lumen.bookRecommendations.description': 'Açıklama (isteğe bağlı)',
+  'lumen.bookRecommendations.genresInclude': 'Dahil edilecek türler',
+  'lumen.bookRecommendations.commaGenres': 'Türleri virgülle ayırın',
+  'lumen.bookRecommendations.genresAvoid': 'Hariç tutulacak türler',
+  'lumen.bookRecommendations.seriesPosition': 'Kitabın serideki sırası',
+  'lumen.bookRecommendations.anyPosition': 'Sıra fark etmez',
+  'lumen.bookRecommendations.firstOrStandalone':
+    'Bağımsız kitaplar ve serilerin ilk kitapları',
+  'lumen.bookRecommendations.preferLessPopular':
+    'Daha az popüler kitapları tercih et',
+  'lumen.bookRecommendations.createOnHardcover': "Hardcover'da oluştur",
+  'lumen.bookRecommendations.created': 'Öneri akışı oluşturuldu.',
+  'lumen.bookRecommendations.loadError': 'Bu akış yüklenemedi.',
+  'lumen.bookRecommendations.noMatch': 'Katalogda eşleşme bulunamadı.',
+  'lumen.bookRecommendations.openError': 'Bu kitap bulunamadı.',
+  'lumen.bookRecommendations.createError': 'Akış oluşturulamadı.',
+  'lumen.comicDetail.cancelled': 'İptal edildi',
+  'lumen.comicDetail.chooseEdition': 'Bir baskı seçin',
+  'lumen.comicDetail.comic': 'Çizgi roman',
+  'lumen.comicDetail.comicLanguageEdition': 'Çizgi roman, {language} baskısı',
+  'lumen.comicDetail.downloadProgress': 'İndirme ilerlemesi',
+  'lumen.comicDetail.edition': 'Baskı',
+  'lumen.comicDetail.editionCount': '{count} baskı',
+  'lumen.comicDetail.editionLookupFailed':
+    'Baskılar şu anda sorgulanamadı. Bir dakika sonra tekrar deneyin.',
+  'lumen.comicDetail.editions': 'Baskılar',
+  'lumen.comicDetail.configuredRootFolder':
+    'Yapılandırılmış varsayılan ({path})',
+  'lumen.comicDetail.defaultService': 'Varsayılan ({name})',
+  'lumen.comicDetail.finished': 'Tamamlandı',
+  'lumen.comicDetail.inLibrary': 'Kütüphanede',
+  'lumen.comicDetail.issue': 'Sayı',
+  'lumen.comicDetail.issueCount': '{count} sayı',
+  'lumen.comicDetail.issueUnit': 'sayı',
+  'lumen.comicDetail.issueUnitPlural': 'sayı',
+  'lumen.comicDetail.issues': 'Sayılar',
+  'lumen.comicDetail.lookingUpEditions': 'Baskılar sorgulanıyor…',
+  'lumen.comicDetail.manga': 'Manga',
+  'lumen.comicDetail.mangaLanguageEdition': 'Manga, {language} baskısı',
+  'lumen.comicDetail.noComicService':
+    'Çizgi roman hizmeti yapılandırılmamış. Çizgi roman talep edilemiyor.',
+  'lumen.comicDetail.quota': 'çizgi roman talep kotası',
+  'lumen.comicDetail.quotaLoadFailure':
+    'Çizgi roman talep sınırları yüklenemedi.',
+  'lumen.comicDetail.quotaReached': 'Çizgi roman talep sınırınıza ulaştınız.',
+  'lumen.comicDetail.quotaRemaining':
+    '{limit} çizgi roman talep hakkınızın {remaining} tanesi kaldı.',
+  'lumen.comicDetail.quotaPeriod': 'Kota dönemi: {days} gün.',
+  'lumen.comicDetail.quotaLoading':
+    'Çizgi roman talep kotası kontrol ediliyor…',
+  'lumen.comicDetail.recheckQuota': 'Kotayı tekrar kontrol et',
+  'lumen.comicDetail.confirmRequestTitle': 'Çizgi roman talep et',
+  'lumen.comicDetail.confirmRequestHelp':
+    'Çizgi roman talep kotanızı gözden geçirip bu talebi onaylayın.',
+  'lumen.comicDetail.noComicVineEdition':
+    'ComicVine’da bu serinin henüz bir baskısı yok, bu yüzden seri talep edilemiyor.',
+  'lumen.comicDetail.noEdition': 'Henüz talep edilebilecek bir baskı yok',
+  'lumen.comicDetail.onHiatus': 'Yayına ara verildi',
+  'lumen.comicDetail.oneIssue': '1 sayı',
+  'lumen.comicDetail.oneVolume': '1 cilt',
+  'lumen.comicDetail.ongoing': 'Yayını sürüyor',
+  'lumen.comicDetail.publisher': 'Yayınevi',
+  'lumen.comicDetail.readInKavita': 'Kavita’da oku',
+  'lumen.comicDetail.recommended': 'Önerilen',
+  'lumen.comicDetail.requestEdition': 'Talep et · {edition}',
+  'lumen.comicDetail.requestFailed': 'Talep başarısız oldu',
+  'lumen.comicDetail.requestOptionsHelp':
+    'Bir çizgi roman hizmeti seçin. Kapowarr için kök klasörü de seçin.',
+  'lumen.comicDetail.requestOptionsTitle': 'Çizgi roman talep seçenekleri',
+  'lumen.comicDetail.requestManga': 'Manga talep et',
+  'lumen.comicDetail.requestSeries': 'Seriyi talep et',
+  'lumen.comicDetail.serviceFailure':
+    'Talep gönderildi ancak çizgi roman hizmeti talebi işlerken reddetti.',
+  'lumen.comicDetail.service': 'Çizgi roman hizmeti',
+  'lumen.comicDetail.serviceLoadFailure':
+    'Çizgi roman hizmeti seçenekleri yüklenemedi. Talep için varsayılan hizmet kullanılacak.',
+  'lumen.comicDetail.rootFolder': 'Kapowarr kök klasörü',
+  'lumen.comicDetail.submitRequest': 'Talebi gönder',
+  'lumen.comicDetail.started': 'Başlangıç',
+  'lumen.comicDetail.status': 'Durum',
+  'lumen.comicDetail.theIssues': 'sayıları',
+  'lumen.comicDetail.theVolumes': 'ciltleri',
+  'lumen.comicDetail.thisComic': 'bu çizgi romanı',
+  'lumen.comicDetail.type': 'Tür',
+  'lumen.comicDetail.volUnit': 'cilt',
+  'lumen.comicDetail.volume': 'Cilt',
+  'lumen.comicDetail.volumeCount': '{count} cilt',
+  'lumen.comicDetail.volumeUnitPlural': 'cilt',
+  'lumen.comicDetail.volumes': 'Ciltler',
+  'lumen.readerShelf.manage': 'Okuyucu rafını yönet',
+  'lumen.readerShelf.title': 'Okuyucu rafı',
+  'lumen.readerShelf.connections': 'okuyucu bağlantıları',
+  'lumen.readerShelf.shelves': 'okuyucu rafları',
+  'lumen.readerShelf.loading': 'Okuyucu ayarları yükleniyor…',
+  'lumen.readerShelf.description':
+    'Okuyucu kitaplığına ölçütlere uyan eserler eklendikçe güncellenen bir raf oluşturun.',
+  'lumen.readerShelf.service': 'Okuyucu hizmeti',
+  'lumen.readerShelf.shareUsers': 'Diğer okuyucu kullanıcılarıyla paylaş',
+  'lumen.readerShelf.visibilityLocked':
+    "BookOrbit'te raf oluşturulduktan sonra görünürlük değiştirilemez.",
+  'lumen.readerShelf.syncKobo': 'Kobo ile eşitle',
+  'lumen.readerShelf.saved': 'Okuyucu rafı kaydedildi',
+  'lumen.readerShelf.confirmedCount': 'Doğrulanan öğe sayısı: {count}.',
+  'lumen.readerShelf.previewCount':
+    'Önizlemede {count} eşleşme var. Okuyucu hizmeti kesin sayıyı henüz doğrulamadı.',
+  'lumen.readerShelf.openProvider': '{provider} hizmetini aç',
+  'lumen.readerShelf.createShelf': 'Raf oluştur',
+  'lumen.readerShelf.saveUpdates': 'Raf değişikliklerini kaydet',
+  'lumen.readerShelf.currentMatches': 'Mevcut eşleşme sayısı: {count}',
+  'lumen.readerShelf.createEmpty':
+    'Gelecekteki eşleşmeler için boş raf oluştur',
+  'lumen.readerShelf.previewMatches': 'Eşleşmeleri önizle',
+  'lumen.readerShelf.close': 'Kapat',
+  'lumen.readerShelf.configure': 'Okuyucuya gönderim ayarları',
+  'lumen.readerShelf.saveFailed': 'Okuyucu rafı kaydedilemedi.',
+  'lumen.readerShelf.previewFailed': 'Okuyucu kitaplığı kontrol edilemedi.',
+  'lumen.magazines.title': 'Dergiler',
+  'lumen.magazines.searchResultsGuidance':
+    'Arama sonuçları. Yeni sayıları almaya başlamak için bir dergi talep edin.',
+  'lumen.magazines.publicGuidance': 'Google Books’ta dergi arayın.',
+  'lumen.magazines.trackedGuidance': 'Kitaplığın takip ettiği dergiler.',
+  'lumen.magazines.search': 'Dergi ara…',
+  'lumen.magazines.catalogue': 'Dergi kataloğu',
+  'lumen.magazines.trackedTitles': 'Takip edilen dergiler',
+  'lumen.magazines.publicCatalogue': 'Herkese açık katalog',
+  'lumen.magazines.suggestedSearches': 'Dergi arama önerileri',
+  'lumen.magazines.requestedTitle': 'Talep edildi: {title}',
+  'lumen.magazines.requestTitle': '“{title}” için talep oluştur',
+  'lumen.magazines.magazines': 'dergi',
+  'lumen.magazines.noResults': 'Dergi bulunamadı',
+  'lumen.magazines.noTracked': 'Henüz takip edilen dergi yok',
+  'lumen.magazines.tryFullTitle': 'Derginin tam adını yazmayı deneyin.',
+  'lumen.magazines.searchToRequest': 'Talep etmek istediğiniz dergiyi arayın.',
+  'lumen.magazines.thisMagazine': 'bu dergi',
+  'lumen.magazines.requestMagazine': 'Dergi talep et',
+  'lumen.magazines.issueCount': '{count} sayı',
+  'lumen.magazines.issuesInLibrary': 'Kitaplıkta {count} sayı',
+  'lumen.magazines.notYet': 'Henüz yok',
+  'lumen.magazines.latestIssue': 'Son sayı',
+  'lumen.magazines.source': 'Kaynak',
+  'lumen.bookGrouping.author': 'Yazar',
+  'lumen.bookGrouping.bibliography': 'Bibliyografya',
+  'lumen.bookGrouping.bibliographyPages': 'Bibliyografya sayfaları',
+  'lumen.bookGrouping.previous': 'Önceki',
+  'lumen.bookGrouping.next': 'Sonraki',
+  'lumen.bookGrouping.format': 'Biçim',
+  'lumen.bookGrouping.ebooks': 'E-kitaplar',
+  'lumen.bookGrouping.audiobooks': 'Sesli kitaplar',
+  'lumen.bookGrouping.firstPublished': 'İlk yayın tarihi',
+  'lumen.bookGrouping.before1970': '1970 öncesi',
+  'lumen.bookGrouping.subject': 'Konu',
+  'lumen.bookGrouping.minimumRating': 'En düşük puan',
+  'lumen.bookGrouping.language': 'Dil',
+  'lumen.bookGrouping.filters': 'Kitap serisi filtreleri',
+  'lumen.bookGrouping.any': 'Tümü',
+  'lumen.bookGrouping.clearFilters': 'Filtreleri temizle',
+  'lumen.bookGrouping.booksInSeries': 'Bu serideki kitaplar',
+  'lumen.bookGrouping.noFilterMatches': 'Bu filtrelere uyan kitap yok.',
+  'lumen.bookGrouping.noBooks': 'Kitap bulunamadı.',
+  'lumen.bookGrouping.bookSeries': 'Kitap serisi',
+  'lumen.bookGrouping.bookCountOne': '1 kitap',
+  'lumen.bookGrouping.bookCount': '{count} kitap',
+  'lumen.patches.title': 'Çeviriler ve modlar',
+  'lumen.patches.filteredContext':
+    'Seçili oyun ve konsola ait projeler gösteriliyor.',
+  'lumen.patches.browseAll': 'Tüm projelere göz at',
+  'lumen.patches.searchTitles': 'Ada göre ara',
+  'lumen.patches.kind': 'Tür',
+  'lumen.patches.anyKind': 'Tüm türler',
+  'lumen.patches.kind.translation': 'Çeviriler',
+  'lumen.patches.kind.hack': 'ROM modları',
+  'lumen.patches.kind.improvement': 'İyileştirmeler',
+  'lumen.patches.language': 'Dil',
+  'lumen.patches.anyLanguage': 'Tüm diller',
+  'lumen.patches.completeOnly': 'Yalnızca tamamlanan projeler',
+  'lumen.patches.applyFilters': 'Filtreleri uygula',
+  'lumen.patches.catalog': 'yama kataloğu',
+  'lumen.patches.loadingProjects': 'Projeler yükleniyor…',
+  'lumen.patches.catalogUnavailable':
+    'Bu SeerrNG kurulumu ROMarrNG yama kataloğunu yükleyemedi.',
+  'lumen.patches.noMatches': 'Eşleşen proje bulunamadı.',
+  'lumen.patches.invalidCatalogResponse':
+    'Yama kataloğundan geçersiz yanıt alındı.',
+  'lumen.patches.status.complete': 'Tamamlandı',
+  'lumen.patches.status.partial': 'Kısmen tamamlandı',
+  'lumen.patches.status.in-progress': 'Devam ediyor',
+  'lumen.patches.status.abandoned': 'Yarım bırakıldı',
+  'lumen.patches.status.unknown': 'Tamamlanma durumu bilinmiyor',
+  'lumen.patches.latestVersion': 'En son sürüm: {version}',
+  'lumen.patches.chooseVersion': 'Sürüm seç',
+  'lumen.patches.openGame': 'Oyunu aç',
+  'lumen.patches.pages': 'Yama kataloğu sayfaları',
+  'lumen.patches.firstPage': 'İlk sayfa',
+  'lumen.patches.nextPage': 'Sonraki sayfa',
+  'lumen.patches.invalidProjectResponse':
+    'Yama projesi için geçersiz yanıt alındı.',
+  'lumen.patches.waitingApproval': 'Onay bekliyor',
+  'lumen.patches.requested': 'Yama talep edildi',
+  'lumen.patches.requestFailed': 'Bu yama talep edilemedi',
+  'lumen.patches.project': 'Yama projesi',
+  'lumen.patches.browse': 'Yamalara göz at',
+  'lumen.patches.notFound': 'Yama projesi bulunamadı.',
+  'lumen.patches.loadingProject': 'Yama projesi yükleniyor…',
+  'lumen.patches.version': 'Yama sürümü',
+  'lumen.patches.chooseVersionOption': 'Bir sürüm seçin',
+  'lumen.patches.gameType': 'Oyun türü',
+  'lumen.patches.retroGames': 'Retro oyunlar',
+  'lumen.patches.modernGames': 'Modern oyunlar',
+  'lumen.patches.system': 'Sistem',
+  'lumen.patches.chooseSystem': 'Bir sistem seçin',
+  'lumen.patches.versionRemoved':
+    'Bu yama sürümü artık listede yok. Başka bir sürüm seçin.',
+  'lumen.patches.baseUnavailable': 'Gerekli temel oyun sürümü mevcut değil.',
+  'lumen.patches.gameIdentityUnavailable':
+    'Bu projenin desteklenen bir oyun kataloğu kimliği yok.',
+  'lumen.patches.gameMismatch': 'Katalog farklı bir temel oyun döndürdü.',
+  'lumen.patches.associatedGame': 'ilişkili oyun',
+  'lumen.patches.noCompatibleSystem':
+    'Bu oyun türünde uyumlu sistem bulunamadı.',
+  'lumen.patches.systemIncompatible':
+    'Seçilen konsol bu yamayla uyumlu değil. Uyumlu bir sistem seçin.',
+  'lumen.patches.keepOriginal': 'Orijinali koru',
+  'lumen.patches.requestPatch': 'Yama talep et',
+  'lumen.patches.requestHistory': 'Talep geçmişi',
+  'lumen.curatedCollection.albums': 'albümler',
+  'lumen.curatedCollection.series': 'diziler',
+  'lumen.curatedCollection.blocklistResult':
+    'Engelleme Listesi’ne {added} öğe eklendi, {failed} öğe eklenemedi.',
+  'lumen.curatedCollection.blocklistCollection': 'Koleksiyonu engelle',
+  'lumen.curatedCollection.blocklistConfirmTitle':
+    'Bu koleksiyon engellensin mi?',
+  'lumen.curatedCollection.blocklistConfirmBody':
+    'Bu koleksiyonda engellemeye uygun {count} öğe ({noun}) için yeni talepler engellenecek.',
+  'lumen.curatedCollection.releaseType': 'Yayın türü',
+  'lumen.curatedCollection.genre': 'Tür',
+  'lumen.curatedCollection.releaseYear': 'Yayın yılı',
+  'lumen.curatedCollection.unknown': 'Bilinmiyor',
+  'lumen.curatedCollection.releases': 'Yayınlar',
+  'lumen.curatedCollection.filters': 'Koleksiyon filtreleri',
+  'lumen.curatedCollection.any': 'Tümü',
+  'lumen.curatedCollection.clearFilters': 'Filtreleri temizle',
+  'lumen.curatedCollection.noReleaseMatches': 'Bu filtrelere uyan yayın yok.',
+  'lumen.curatedCollection.noReleases':
+    'Bu koleksiyonda hiçbir müzik yayını mevcut değil.',
+  'lumen.curatedCollection.refreshFailed':
+    'Koleksiyonun erişilebilirlik durumu yenilenemedi.',
+  'lumen.curatedCollection.discography': 'Diskografi',
+  'lumen.curatedCollection.seriesCollection': 'Dizi koleksiyonu',
+  'lumen.curatedCollection.thisCollection': 'bu koleksiyon',
+  'lumen.curatedCollection.loading': 'Koleksiyon yükleniyor…',
+  'lumen.curatedCollection.releasesLower': 'müzik yayını',
+  'lumen.curatedCollection.memberCount': '{count} {noun}',
+  'lumen.curatedCollection.watchTrailer': 'Fragmanı izle',
+  'lumen.curatedCollection.backToAlbum': 'Albüme dön',
+  'lumen.curatedCollection.checkingAvailability':
+    'Erişilebilirlik kontrol ediliyor…',
+  'lumen.curatedCollection.refreshAvailability': 'Erişilebilirliği yenile',
+  'lumen.curatedCollection.seriesInCollection': 'Bu koleksiyondaki diziler',
+  'lumen.curatedCollection.noTitles':
+    'Bu koleksiyonda hiçbir içerik mevcut değil.',
+  'lumen.curatedCollection.notFound': 'Koleksiyon bulunamadı.',
+  'lumen.collectionServer.add': 'Medya sunucusuna ekle',
+  'lumen.collectionServer.remove': 'Medya sunucusundan kaldır',
+  'lumen.collectionServer.addTitle': 'Koleksiyonu medya sunucusuna ekle',
+  'lumen.collectionServer.removeTitle': 'Koleksiyonu medya sunucusundan kaldır',
+  'lumen.collectionServer.verified':
+    '{count} kitaplıktan {verified} tanesi doğrulandı.',
+  'lumen.collectionServer.verifyFailed':
+    'Koleksiyondaki değişiklik doğrulanamadı.',
+  'lumen.collectionServer.availableCount': '{count} adet mevcut',
+  'lumen.collectionServer.done': 'Tamam',
+  'lumen.collectionServer.cancel': 'İptal',
+  'lumen.musicCollectionRequests.submitFailed':
+    'Müzik talepleri gönderilemedi.',
+  'lumen.musicCollectionRequests.title': 'Müzik yayını talep et',
+  'lumen.musicCollectionRequests.services': 'müzik hizmetleri',
+  'lumen.musicCollectionRequests.loadingServices':
+    'Müzik hizmetleri yükleniyor…',
+  'lumen.musicCollectionRequests.noServices':
+    'Müzik talepleri için yapılandırılmış hizmet yok.',
+  'lumen.musicCollectionRequests.result':
+    '{requested} talep edildi, {skipped} atlandı, {failed} başarısız oldu.',
+  'lumen.musicCollectionRequests.quality': 'Kalite',
+  'lumen.musicCollectionRequests.unavailable':
+    "Bu kalitede mevcut veya Engelleme Listesi'nde",
+  'lumen.musicCollectionRequests.selected':
+    '{limit} öğeden {count} tanesi seçildi',
+  'lumen.musicCollectionRequests.submit': 'Seçili yayınları talep et',
+  'lumen.musicCollectionRequests.close': 'Kapat',
+  'lumen.tvCollectionRequests.sessionChanged': 'Oturum değişti',
+  'lumen.tvCollectionRequests.requestFailed': 'Talep başarısız oldu',
+  'lumen.tvCollectionRequests.title': 'Dizi talep et',
+  'lumen.tvCollectionRequests.result':
+    '{requested} talep edildi, {failed} başarısız oldu.',
+  'lumen.tvCollectionRequests.quality': 'Kalite',
+  'lumen.tvCollectionRequests.quota': 'talep kotası',
+  'lumen.tvCollectionRequests.loadingQuota': 'Talep kotası yükleniyor…',
+  'lumen.tvCollectionRequests.loadingSeries': 'Diziler yükleniyor…',
+  'lumen.tvCollectionRequests.noMatches': 'Bu filtrelere uyan dizi yok.',
+  'lumen.tvCollectionRequests.clearSelection': 'Seçimi temizle',
+  'lumen.tvCollectionRequests.selectAll': 'Tümünü seç',
+  'lumen.tvCollectionRequests.detailsUnavailable':
+    'Dizi ayrıntılarına ulaşılamıyor',
+  'lumen.tvCollectionRequests.tvdbMatch':
+    'TVDB eşleşmesini seçmek için diziyi ayrı olarak talep edin',
+  'lumen.tvCollectionRequests.requestableOne': '{count} sezon talep edilebilir',
+  'lumen.tvCollectionRequests.requestableMany':
+    '{count} sezon talep edilebilir',
+  'lumen.tvCollectionRequests.noneRequestable': 'Talep edilebilecek sezon yok',
+  'lumen.tvCollectionRequests.retryDetails': 'Dizi ayrıntılarını yeniden yükle',
+  'lumen.tvCollectionRequests.selectedOne': '{count} sezon seçildi',
+  'lumen.tvCollectionRequests.selectedMany': '{count} sezon seçildi',
+  'lumen.tvCollectionRequests.quotaExceeded': 'Talep kotası aşıldı',
+  'lumen.tvCollectionRequests.requesting': 'Talep gönderiliyor…',
+  'lumen.tvCollectionRequests.requestAnyway': 'Yine de talep et ({count})',
+  'lumen.tvCollectionRequests.submit': 'Seçili dizileri talep et',
+  'lumen.tvCollectionRequests.close': 'Kapat',
+  'lumen.people.unknown': 'Bilinmeyen kişi',
+  'lumen.people.credits': 'Yer aldığı yapımlar',
+  'lumen.people.cast': 'Oyuncular',
+  'lumen.people.crew': 'Yapım ekibi',
+  'lumen.people.mediaType': 'İçerik türü',
+  'lumen.people.all': 'Tümü',
+  'lumen.people.movies': 'Filmler',
+  'lumen.people.series': 'Diziler',
+  'lumen.people.sortCredits': 'Yapımları sırala',
+  'lumen.people.votes': 'Oy sayısı',
+  'lumen.people.popularity': 'Popülerlik',
+  'lumen.people.releaseDate': 'Yayın tarihi',
+  'lumen.people.rating': 'Puan',
+  'lumen.people.title': 'Başlık',
+  'lumen.people.zToA': 'Z–A',
+  'lumen.people.newest': 'En yeni',
+  'lumen.people.highToLow': 'Yüksekten düşüğe',
+  'lumen.people.aToZ': 'A–Z',
+  'lumen.people.oldest': 'En eski',
+  'lumen.people.lowToHigh': 'Düşükten yükseğe',
+  'lumen.people.noMatchingCredits': 'Eşleşen yapım yok.',
+  'lumen.people.submitted': '{count} gönderildi',
+  'lumen.people.skipped': '{count} atlandı',
+  'lumen.people.failed': '{count} başarısız oldu',
+  'lumen.people.unconfirmed': '{count} doğrulanmadı',
+  'lumen.people.notSubmitted': '{count} gönderilmedi',
+  'lumen.people.requestAllMovies': 'Tüm filmleri talep et',
+  'lumen.people.requestMoviesBy': '{name} adlı kişinin filmlerini talep et',
+  'lumen.people.requestConfirmation':
+    'SeerrNG, bu kişinin yer aldığı {count} filmin talep edilip edilemeyeceğini kontrol edecek ve uygun filmleri varsayılan film ayarlarınızla talep edecek.',
+  'lumen.people.requestAll': 'Tümünü talep et',
+  'lumen.people.cancel': 'İptal',
+  'lumen.people.notFound': 'Kişi bulunamadı.',
+  'lumen.people.people': 'Kişiler',
+  'lumen.people.person': 'Kişi',
+  'lumen.people.bornIn': 'Doğum yeri: {place}',
+  'lumen.people.personDetails': 'kişi ayrıntıları',
+  'lumen.people.loadingPerson': 'Kişi bilgileri yükleniyor…',
+  'lumen.people.loadingCredits': 'Yapım bilgileri yükleniyor…',
+  'lumen.share.readableImage': 'Okunabilir bir görsel dosyası seçin.',
+  'lumen.share.imageTooLarge': 'Bu görsel, sunucunun yükleme sınırını aşıyor.',
+  'lumen.share.foundIsbn': 'ISBN bulundu: {isbn}.',
+  'lumen.share.foundIsbnTooLong':
+    'ISBN bulundu: {isbn}. Eklemek için metni kısaltın.',
+  'lumen.share.noIsbn': 'Bu görselde ISBN barkodu bulunamadı.',
+  'lumen.share.openFailed':
+    'Paylaşılan içerik açılamadı. Yeniden paylaşmayı deneyin veya içeriği buraya yapıştırın.',
+  'lumen.share.sharedImageTooLarge':
+    'Paylaşılan görsel yükleme sınırını aşıyor.',
+  'lumen.share.imageUnavailable':
+    'Görsel tanıma kullanılamıyor. Paylaşılan metni yine de kullanabilirsiniz.',
+  'lumen.share.imageReadFailed':
+    'Görsel okunamadı. Metindeki eşleşmeler gösteriliyor.',
+  'lumen.share.readFailed': 'Paylaşılan içerik okunamadı.',
+  'lumen.share.requestFailed': '{title} için talep gönderilemedi.',
+  'lumen.share.submittedOne': '1 talep gönderildi.',
+  'lumen.share.submittedMany': '{count} talep gönderildi.',
+  'lumen.share.streamingPolicy': 'Yayın hizmetleri için talep politikası',
+  'lumen.share.requestAnyway': 'Yine de talep et',
+  'lumen.share.cancel': 'İptal',
+  'lumen.share.title': 'Paylaş',
+  'lumen.share.recognitionSettings': 'tanıma ayarları',
+  'lumen.share.disabled': 'Bu sunucuda bağlantı ve liste tanıma kapalı.',
+  'lumen.share.input': "İçerik adları, bağlantılar veya ISBN'ler",
+  'lumen.share.image': 'Görsel',
+  'lumen.share.removeImage': 'Görseli kaldır',
+  'lumen.share.bookFormat': 'Kitap biçimi',
+  'lumen.share.ebook': 'E-kitap',
+  'lumen.share.audiobook': 'Sesli kitap',
+  'lumen.share.findMatches': 'Eşleşmeleri bul',
+  'lumen.share.matches': 'Eşleşmeler',
+  'lumen.share.noMatches': 'Eşleşme bulunamadı.',
+  'lumen.share.requestSubmitted': 'Talep gönderildi',
+  'lumen.share.matchFor': '{input} için eşleşme',
+  'lumen.share.chooseMatch': 'Bir eşleşme seçin',
+  'lumen.share.openTitle': 'İçeriği aç',
+  'lumen.share.seriesSeasons': 'Dizi sezonları',
+  'lumen.share.firstSeason': 'İlk sezon',
+  'lumen.share.allSeasons': 'Tüm sezonlar',
+  'lumen.share.requestSelected': 'Seçilenleri talep et ({count})',
+  'lumen.setup.adminGuideOnly':
+    'Kurulum kılavuzunu yalnızca yöneticiler açabilir.',
+  'lumen.setup.adminMustFinish': 'Kurulumu bir yönetici tamamlamalı.',
+  'lumen.setup.allRequestServices': 'Tüm talep hizmetleri',
+  'lumen.setup.checking': 'Kontrol ediliyor…',
+  'lumen.setup.checkingLibraries':
+    'Kayıtlı medya kitaplıkları kontrol ediliyor…',
+  'lumen.setup.checkingServices': 'Kayıtlı hizmetler kontrol ediliyor…',
+  'lumen.setup.completionUnconfirmed':
+    'Sunucu, kurulumun tamamlandığını doğrulamadı.',
+  'lumen.setup.configureCategories': 'Medya kategorilerini yapılandır',
+  'lumen.setup.configureDownloadClients': 'İndirme istemcilerini yapılandır',
+  'lumen.setup.configureProwlarr': "Prowlarr'ı yapılandır",
+  'lumen.setup.configureRequestServices': 'Talep hizmetlerini yapılandır',
+  'lumen.setup.configured': 'Yapılandırıldı',
+  'lumen.setup.connectSignIn': 'Bağlan ve oturum aç',
+  'lumen.setup.couldNotContinue': 'Kuruluma devam edilemedi.',
+  'lumen.setup.downloadClients': 'İndirme istemcileri',
+  'lumen.setup.email': 'E-posta',
+  'lumen.setup.enabledCount': '{count} etkin',
+  'lumen.setup.enabledLibraries': 'Etkin medya kitaplıkları',
+  'lumen.setup.finishSetup': 'Kurulumu tamamla',
+  'lumen.setup.hostname': 'Ana makine adı',
+  'lumen.setup.libraryRequired':
+    'Kurulumu tamamlamadan önce en az bir medya kitaplığını etkinleştirin.',
+  'lumen.setup.loadingServices': 'Hizmetler yükleniyor…',
+  'lumen.setup.mediaServer': 'Medya sunucusu',
+  'lumen.setup.musicGroup': 'Müzik',
+  'lumen.setup.nextStep': 'Sonraki adım',
+  'lumen.setup.noServices': 'Yapılandırılmış hizmet yok.',
+  'lumen.setup.notConfigured': 'Yapılandırılmadı',
+  'lumen.setup.optionalServices':
+    'Talep hizmetleri, indirme istemcileri ve Prowlarr isteğe bağlıdır.',
+  'lumen.setup.otherGroup': 'Spor ve yetişkin içerikleri',
+  'lumen.setup.password': 'Parola',
+  'lumen.setup.port': 'Bağlantı noktası',
+  'lumen.setup.previousStep': 'Önceki adım',
+  'lumen.setup.prowlarr': 'Prowlarr',
+  'lumen.setup.readingGroup':
+    'Kitaplar, sesli kitaplar, çizgi romanlar ve dergiler',
+  'lumen.setup.recommendedFirst':
+    'Etkinleştirdiğiniz kategorilere ait hizmetler önce gösterilir.',
+  'lumen.setup.returnToAdmin': 'Yönetime dön',
+  'lumen.setup.reviewRequestServices': 'Talep hizmetlerini gözden geçir',
+  'lumen.setup.reviewSetup': 'Kurulumu gözden geçir',
+  'lumen.setup.saveOrDiscardDownloads':
+    'Kuruluma devam etmeden önce indirme istemcilerindeki değişiklikleri kaydedin veya iptal edin.',
+  'lumen.setup.savedDownloadClients': 'kayıtlı indirme istemcileri',
+  'lumen.setup.savedLibraries': 'kayıtlı medya kitaplıkları',
+  'lumen.setup.savedProwlarr': 'kayıtlı Prowlarr ayarları',
+  'lumen.setup.savedServiceSettings': 'kayıtlı {service} ayarları',
+  'lumen.setup.serviceGroup': 'Hizmet grubu',
+  'lumen.setup.setUpSeerrNG': 'SeerrNG’yi kur',
+  'lumen.setup.setupGuide': 'Kurulum kılavuzu',
+  'lumen.setup.setupSteps': 'Kurulum adımları',
+  'lumen.setup.showAllOptions': 'Tüm kurulum seçeneklerini göster',
+  'lumen.setup.signInPlex': 'Plex ile oturum aç',
+  'lumen.setup.startGuided': 'Kurulum sihirbazını başlat',
+  'lumen.setup.step.categories': 'Medya kategorileri',
+  'lumen.setup.step.downloads': 'İndirme istemcileri',
+  'lumen.setup.step.indexer': 'Prowlarr',
+  'lumen.setup.step.libraries': 'Medya sunucusu kitaplıkları',
+  'lumen.setup.step.review': 'Gözden geçir',
+  'lumen.setup.step.services': 'Talep hizmetleri',
+  'lumen.setup.unavailable': 'Kullanılamıyor',
+  'lumen.setup.urlBase': 'Temel URL',
+  'lumen.setup.useHttps': 'HTTPS kullan',
+  'lumen.setup.username': 'Kullanıcı adı',
+  'lumen.setup.videoGroup': 'Filmler ve diziler',
+  'lumen.account.themePreset': 'Hazır tema',
+  'lumen.account.themePresetPlaceholder': 'Hazır tema seçin',
+  'lumen.account.themePresetHelp':
+    'Hazır temayı uyguladığınızda tema hesabınıza kaydedilir. Mevcut özel ayarlar korunur ve hazır tema ayarlarına göre öncelikli olmaya devam eder.',
+  'lumen.account.applyThemePreset': 'Hazır temayı uygula',
+  'lumen.account.resetThemeOverrides': 'Özel tema ayarlarını sıfırla',
+  'lumen.account.themeOverridesReset': 'Özel tema ayarları temizlendi.',
+  'lumen.account.external.title': 'Harici talep listeleri',
+  'lumen.account.external.description':
+    "Herkese açık bir IMDb izleme listesini, Goodreads Okunacaklar rafını veya Hardcover Okumak İstediklerim rafını bağlayın. Yeni içerikler her gün kontrol edilir ve mevcut izinleriniz ile onay ayarlarınıza göre talep edilir. Sunucu tarafında eşitleme yapılamadığında IMDb'den dışa aktarılan CSV dosyalarını içe aktarabilirsiniz.",
+  'lumen.account.external.url': "Herkese açık liste URL'si",
+  'lumen.account.external.add': 'Liste ekle',
+  'lumen.account.external.token': 'Hardcover API belirteci',
+  'lumen.account.external.connect': "Hardcover'ı bağla",
+  'lumen.account.external.empty': 'Bağlı harici liste yok.',
+  'lumen.account.external.error':
+    'Harici liste güncellenemedi. Tekrar deneyin.',
+  'lumen.account.external.added': 'Harici liste eklendi.',
+  'lumen.account.external.connected':
+    'Hardcover bağlandı. Rafınızda bulunan kitap sayısı: {count}.',
+  'lumen.account.external.removed': 'Harici liste kaldırıldı.',
+  'lumen.account.external.summary':
+    'Eşitleme tamamlandı: {requested} yeni talep, {already} önceden talep edilmiş, {unmatched} bulunamadı, {failed} başarısız.',
+  'lumen.account.external.tooLarge':
+    'IMDb dışa aktarım dosyası en fazla 5 MB olabilir.',
+  'lumen.account.external.import': 'IMDb CSV dosyasını içe aktar',
+  'lumen.account.external.sync': 'Şimdi eşitle',
+  'lumen.account.external.remove': 'Kaldır',
+  'lumen.account.external.never': 'Henüz eşitlenmedi',
+  'lumen.account.external.imdb': 'IMDb izleme listesi',
+  'lumen.account.external.csv': 'IMDb izleme listesi (CSV içe aktarma)',
+  'lumen.account.external.goodreads': 'Goodreads Okunacaklar rafı',
+  'lumen.account.external.hardcover': 'Hardcover Okumak İstediklerim rafı',
+  'lumen.account.bookSections.title':
+    'Ana sayfadaki kitap ve sesli kitap bölümleri',
+  'lumen.account.bookSections.description':
+    "Keşfet'teki kitap ve sesli kitap satırlarını seçin, dilediklerinizi gizleyin ve sıralarını düzenleyin.",
+  'lumen.account.bookSections.add': 'Bölüm ekle',
+  'lumen.account.bookSections.choose': 'Bölüm seçin',
+  'lumen.account.bookSections.enabled': 'Ana sayfada göster',
+  'lumen.account.bookSections.up': 'Yukarı taşı',
+  'lumen.account.bookSections.down': 'Aşağı taşı',
+  'lumen.account.bookSections.empty':
+    "Henüz bölüm seçilmedi. Keşfet'te kitapları göstermek için bir bölüm ekleyin.",
+  'lumen.account.bookSections.save': 'Bölümleri kaydet',
+  'lumen.account.bookSections.saved':
+    'Ana sayfadaki kitap bölümleri kaydedildi.',
+  'lumen.account.bookSections.loadFailure':
+    'Ana sayfadaki kitap bölümleri yüklenemedi.',
+  'lumen.account.bookSections.saveFailure':
+    'Ana sayfadaki kitap bölümleri kaydedilemedi.',
+  'lumen.account.bookSections.mismatch':
+    'Kaydedilen bölümler seçimlerinizle eşleşmedi. Mevcut değerleri gözden geçirin.',
+  'lumen.account.bookSections.option.popular:ebook': 'Popüler kitaplar',
+  'lumen.account.bookSections.option.new:ebook': 'Yeni kitaplar',
+  'lumen.account.bookSections.option.popular:audiobook':
+    'Popüler sesli kitaplar',
+  'lumen.account.bookSections.option.new:audiobook': 'Yeni sesli kitaplar',
+  'lumen.account.bookSections.option.subject:fantasy:ebook':
+    'Fantastik kitaplar',
+  'lumen.account.bookSections.option.subject:mystery:ebook': 'Gizem kitapları',
+  'lumen.account.bookSections.option.subject:romance:ebook': 'Aşk romanları',
+  'lumen.account.bookSections.option.subject:science_fiction:ebook':
+    'Bilim kurgu kitapları',
+  'lumen.account.bookSections.option.subject:history:ebook': 'Tarih kitapları',
+  'lumen.account.bookSections.option.subject:biography:ebook':
+    'Biyografi kitapları',
+  'lumen.account.bookSections.option.subject:fantasy:audiobook':
+    'Fantastik sesli kitaplar',
+  'lumen.account.bookSections.option.subject:mystery:audiobook':
+    'Gizem türünde sesli kitaplar',
+  'lumen.account.bookSections.option.subject:romance:audiobook':
+    'Sesli aşk romanları',
+  'lumen.account.bookSections.option.subject:science_fiction:audiobook':
+    'Bilim kurgu türünde sesli kitaplar',
+  'lumen.account.bookSections.option.subject:history:audiobook':
+    'Sesli tarih kitapları',
+  'lumen.account.bookSections.option.subject:biography:audiobook':
+    'Sesli biyografi kitapları',
+  'lumen.discover.audiobookRequested': '{title} için talep oluşturuldu.',
+  'lumen.discover.audiobookRequestFailed': 'Sesli kitap talebi oluşturulamadı.',
+  'lumen.discover.audiobookLoadFailed': 'Bu sesli kitap bölümü yüklenemedi.',
+  'lumen.discover.requesting': 'Talep gönderiliyor…',
+  'lumen.discover.requested': 'Talep edildi',
+  'lumen.discover.request': 'Talep et',
+  'lumen.discover.bookSectionsFailed': 'Kişisel kitap rafları yüklenemedi.',
+  'lumen.tunerr.saveFailed': 'Tunerr ayarları kaydedilemedi.',
+  'lumen.software.saveFailed': 'Yazılım edinme ayarları kaydedilemedi.',
+  'lumen.automaticBlocklist.what': 'otomatik Engelleme Listesi ayarları',
+  'lumen.automaticBlocklist.keywordIds':
+    'Engelleme Listesi’ndeki TMDB anahtar kelime kimlikleri',
+  'lumen.automaticBlocklist.find': 'Anahtar kelime ara',
+  'lumen.automaticBlocklist.limit':
+    'Engelleme Listesi’nde etiket veya tür başına sayfa sınırı',
+  'lumen.automaticBlocklist.limitHelp':
+    '0 ile 250 arasında bir tam sayı girin.',
+  'lumen.automaticBlocklist.genreWhat': 'türler',
+  'lumen.music.requestQuotaReached': 'Müzik talebi sınırına ulaşıldı.',
+  'lumen.music.requestsRemaining':
+    '{limit} müzik talebi hakkınızın {remaining} tanesi kaldı.',
+  'lumen.issues.field.releaseDate': 'Yayın tarihi',
+  'lumen.issues.field.runtime': 'Süre',
+  'lumen.issues.field.createdBy': 'Oluşturan',
+  'lumen.issues.field.createdDate': 'Oluşturulma tarihi',
+  'lumen.issues.field.description': 'Açıklama',
+  'lumen.issues.field.type': 'Tür',
+  'lumen.issues.field.affectedSeasons': 'Etkilenen sezonlar',
+  'lumen.issues.field.status': 'Durum',
+  'lumen.issues.field.details': 'Ayrıntılar',
+  'lumen.issues.unavailable': 'Mevcut değil',
+  'lumen.issues.viewDiscussion': 'Tartışmayı görüntüle',
+  'lumen.issues.field.firstPublished': 'İlk yayın tarihi',
+  'lumen.issues.field.latestIssue': 'Son sayı',
+  'lumen.issues.field.pages': 'Sayfalar',
+  'lumen.issues.field.issues': 'Sorunlar',
+  'lumen.issues.mediaUnavailable': 'Medya bilgileri mevcut değil',
+  'lumen.availabilitySubscription.subscribe': 'Erişime açılınca bildir',
+  'lumen.availabilitySubscription.unsubscribe': 'Erişim bildirimlerini kapat',
+  'lumen.availabilitySubscription.subscribed':
+    'Bu içerik erişime açıldığında size bildirim gönderilecek.',
+  'lumen.availabilitySubscription.unsubscribed': 'Erişim bildirimleri kapalı.',
+  'lumen.availabilitySubscription.requestEnded':
+    'Başka bir kullanıcının bu içerik için artık etkin bir talebi yok.',
+  'lumen.availabilitySubscription.updateFailed':
+    'Erişim bildirimleri güncellenemedi. Lütfen tekrar deneyin.',
+  'lumen.mediaServerCollections.title': '{server} koleksiyonları',
+  'lumen.mediaServerCollections.add': '{name} koleksiyonuna ekle',
+  'lumen.mediaServerCollections.remove': '{name} koleksiyonundan çıkar',
+  'lumen.mediaServerCollections.added': '{name} koleksiyonuna eklendi',
+  'lumen.mediaServerCollections.removed': '{name} koleksiyonundan çıkarıldı',
+  'lumen.mediaServerCollections.updateFailed':
+    'Koleksiyondaki değişiklik doğrulanamadı. Yeniden yükleyip tekrar deneyin.',
+  'lumen.mediaServerCollections.link': 'Önce {server} hesabınızı bağlayın.',
+  'lumen.mediaServerCollections.permission':
+    '{server} hesabınızın koleksiyonları yönetme yetkisi yok.',
+  'lumen.mediaServerCollections.missing':
+    'Bu dizi, erişebildiğiniz {server} kitaplığında yok.',
+  'lumen.mediaServerCollections.limit':
+    '{server} koleksiyon listesi güvenli bir şekilde gösterilemeyecek kadar büyük.',
+  'lumen.mediaServerCollections.unavailable':
+    'Bu sunucuda koleksiyonlar kullanılamıyor.',
+  'lumen.mediaServerCollections.empty':
+    'Önce {server} üzerinde bir koleksiyon oluşturun.',
+  'lumen.mediaServerCollections.loading': 'Koleksiyonlar yükleniyor…',
+  'lumen.mediaServerCollections.loadFailed':
+    'Koleksiyonlar yüklenemedi veya doğrulanamadı.',
+  'lumen.mediaServerCollections.retry': 'Koleksiyonları yeniden yükle',
+  'lumen.tv.episodeQueue.off': 'Bölüm kuyruğu: kapalı',
+  'lumen.tv.episodeQueue.one': 'Bölüm kuyruğu: 1 bölüm',
+  'lumen.tv.episodeQueue.many': 'Bölüm kuyruğu: {count} bölüm',
+  'lumen.videoPlayback.open': 'Oynatma seçenekleri',
+  'lumen.videoPlayback.title': 'Filmi oynat',
+  'lumen.videoPlayback.quality4k': 'Oynatma kalitesi: 4K',
+  'lumen.videoPlayback.qualityHd': 'Oynatma kalitesi: HD',
+  'lumen.videoPlayback.catalog': 'Oynatılabilir film',
+  'lumen.videoPlayback.catalogFailure': 'Oynatılacak içerik yüklenemedi',
+  'lumen.videoPlayback.devices': 'Oynatma cihazları',
+  'lumen.videoPlayback.devicesFailure': 'Oynatma cihazları yüklenemedi',
+  'lumen.videoPlayback.retry': 'Tekrar dene',
+  'lumen.videoPlayback.unavailable': 'Bu kalitede oynatılabilecek film yok.',
+  'lumen.videoPlayback.loadingDevices': 'Oynatma cihazları yükleniyor…',
+  'lumen.videoPlayback.device': 'Cihaz',
+  'lumen.videoPlayback.chooseDevice': 'Seçin…',
+  'lumen.videoPlayback.starting': 'Başlatılıyor…',
+  'lumen.videoPlayback.playOnDevice': 'Cihazda oynat',
+  'lumen.videoPlayback.noDevices':
+    'Oynatma için kullanılabilecek etkin ve yetkili cihaz yok.',
+  'lumen.videoPlayback.deviceFailure':
+    'Oynatma başlatılamadı. Seçili cihazı kontrol edin.',
+  'lumen.videoPlayback.playlistFailure': 'Oynatma listesi oluşturulamadı.',
+  'lumen.videoPlayback.started': 'Oynatma şu cihazda başladı: {device}.',
+  'lumen.videoPlayback.playlistWarning':
+    'Yeni liste, medya sunucusundaki “Geçerli seçim” oynatma listesinin yerini alır.',
+  'lumen.videoPlayback.creating': 'Oluşturuluyor…',
+  'lumen.videoPlayback.createPlaylist': 'Oynatma listesi oluştur',
+  'lumen.videoPlayback.openPlaylist': 'Medya sunucusunda aç',
+  'lumen.videoPlayback.close': 'Kapat',
+  'lumen.videoPlayback.invalidDevices': 'Oynatma cihazları doğrulanamadı.',
+  'lumen.videoPlayback.seriesTitle': 'Diziyi oynat',
+  'lumen.videoPlayback.catalogSeries': 'Oynatılabilir bölümler',
+  'lumen.videoPlayback.invalidCatalog': 'Oynatılacak öğeler doğrulanamadı.',
+  'lumen.videoPlayback.episodes': 'Bölümler',
+  'lumen.videoPlayback.episodesUnavailable':
+    'Bu kalitede oynatılabilir bölüm yok.',
+  'lumen.videoPlayback.selectEpisode': 'Oynatılabilir en az bir bölüm seçin.',
+  'lumen.videoPlayback.selectSeason': '{season} sezonundaki tüm bölümleri seç',
+  'lumen.issues.openIssues': 'Açık sorunlar',
+  'lumen.tvAvailability.title': 'Bölüm durumu',
+  'lumen.tvAvailability.seasonLabel': 'Durumu gösterilecek sezon',
+  'lumen.tvAvailability.what': 'bölüm durumu',
+  'lumen.tvAvailability.loadFailure': 'Bölüm durumu yüklenemedi',
+  'lumen.tvAvailability.retry': 'Tekrar dene',
+  'lumen.tvAvailability.loading': 'Bölümler yükleniyor…',
+  'lumen.tvAvailability.empty': 'Bölüm bulunamadı.',
+  'lumen.tvAvailability.noVisibleFile': 'Görünür bir dosya bildirilmedi',
+  'lumen.tvAvailability.noFile': 'Dosya bildirilmedi',
+  'lumen.tvAvailability.sourceHd': '{source} HD',
+  'lumen.tvAvailability.source4k': '{source} 4K',
+  'lumen.tvAvailability.sharedHd': 'Paylaşılan HD',
+  'lumen.tvAvailability.shared4k': 'Paylaşılan 4K',
+  'lumen.quickRequest.chooseDestination': 'Nereye ekleneceğini seçin',
+  'lumen.quickRequest.chooseQuality': 'Kaliteyi seçin',
+  'lumen.quickRequest.entireSeries': 'Dizinin tamamı',
+  'lumen.quickRequest.quotaApproval':
+    'Bu talep kotanızı aşıyor. Talep yöneticisinden onay isteyebilirsiniz.',
+  'lumen.quickRequest.requestAnyway': 'Yine de talep et',
+  'lumen.quickRequest.requestApprovalAnyway': 'Yine de onay iste',
+  'lumen.quickRequest.title': '{title} için talep oluştur',
+  'lumen.gameContent.title': 'Oyun içeriği',
+  'lumen.gameContent.contentToRequest': 'Talep edilecek içerik',
+  'lumen.gameContent.baseGame': 'Ana oyun',
+  'lumen.gameContent.selectedAddons': 'Seçili ek içerikler',
+  'lumen.gameContent.completeEdition': 'Tam sürüm',
+  'lumen.gameContent.inLibrary': 'Kitaplıkta',
+  'lumen.gameContent.storyContent': 'Hikâye içeriği',
+  'lumen.gameContent.nonStoryContent': 'Hikâye dışı içerik',
+  'lumen.gameContent.contentTypeUnknown': 'İçerik türü bilinmiyor',
+  'lumen.gameContent.itemsMissing': 'Kitaplığınızda {count} içerik eksik',
+  'lumen.gameContent.itemMissing': 'Kitaplığınızda 1 içerik eksik.',
+  'lumen.gameContent.loading': 'Sürümler kontrol ediliyor…',
+  'lumen.gameContent.editionContentsUnknown': 'Sürümün içeriği bilinmiyor.',
+  'lumen.gameContent.baseOwned': 'Ana oyun zaten kitaplığınızda.',
+  'lumen.gameContent.baseNotOwned': 'Ana oyun henüz kitaplığınızda yok.',
+  'lumen.gameContent.requestSummary': 'Talebe dahil olanlar',
+  'lumen.gameContent.summaryBase': 'Ana oyunu talep edin.',
+  'lumen.gameContent.summaryAddons':
+    'Şu içerikleri ve gerekiyorsa ana oyunu talep edin: {titles}.',
+  'lumen.gameContent.summaryChooseAddons':
+    'En az bir ek içerik seçin veya ana oyun seçeneğine geçin.',
+  'lumen.gameContent.summaryEdition':
+    '{title} ve kitaplığınızda eksik olan içeriklerini talep edin.',
+  'lumen.cards.preferenceDescription':
+    'Film, dizi, müzik ve kitap afişlerinin altında başlıkları gösterir. Hesap ayarlarında her tür için ayrı bir seçim yapabilirsiniz.',
+  'lumen.requestEdit.title': '{title} için talebi düzenle',
+  'lumen.requestEdit.askedBy': 'Talep eden: {name}',
+  'lumen.requestEdit.seasons': 'Sezonlar',
+  'lumen.requestEdit.requestedEpisodes': 'Talep edilen bölüm sayısı: {count}',
+  'lumen.requestEdit.episodeCount': '{count} bölüm',
+  'lumen.requestEdit.approve': 'Onayla',
+  'lumen.requestEdit.save': 'Kaydet',
+  'lumen.requestEdit.saveAndRetry': 'Kaydet ve tekrar dene',
+  'lumen.requestEdit.approved': 'Talep onaylandı',
+  'lumen.requestEdit.changedAndSent': 'Talep güncellendi ve yeniden gönderildi',
+  'lumen.requestEdit.changed': 'Talep güncellendi',
+  'lumen.requestEdit.couldNotChange': 'Talep güncellenemedi',
+  'lumen.liveTv.airings': 'Canlı TV yayınları',
+  'lumen.liveTv.checkingGuide': 'Yayın rehberi kontrol ediliyor…',
+  'lumen.liveTv.unavailable': 'Canlı TV kullanılamıyor.',
+  'lumen.liveTv.guideNotReady': 'Canlı TV yayın rehberi henüz hazır değil.',
+  'lumen.liveTv.checkAgain': 'Tekrar kontrol et',
+  'lumen.liveTv.noAirings':
+    'Yaklaşan yayınlar arasında bu başlıkla eşleşen yayın yok.',
+  'lumen.liveTv.viewOnly':
+    'Hesabınızla yayınları görüntüleyebilirsiniz, ancak kayıt talebinde bulunamazsınız.',
+  'lumen.liveTv.seriesSubmitted': 'Dizi kayıt talebi gönderildi',
+  'lumen.liveTv.recordSeries': 'Diziyi kaydet',
+  'lumen.liveTv.seasonEpisode': '{season}. sezon, {episode}. bölüm',
+  'lumen.liveTv.requestSubmitted': 'Talep gönderildi',
+  'lumen.liveTv.recordAiring': 'Yayını kaydet',
+  'lumen.liveTv.viewRecordings': 'Kayıtları görüntüle',
+  'lumen.liveTv.findAirings': 'Canlı TV yayınlarını bul',
+  'lumen.liveTv.recordingPending': 'Kayıt talebi onaya gönderildi.',
+  'lumen.liveTv.recordingScheduled': 'Kayıt planlandı.',
+  'lumen.liveTv.recordingFailed': 'Kayıt talebi gönderilemedi.',
+  'lumen.continuation.title': 'Manga ve romanda hikâyenin devamı',
+  'lumen.continuation.hideSources': 'Kaynakları gizle',
+  'lumen.continuation.findSources': 'Kaynakları bul',
+  'lumen.continuation.season': 'Sezon',
+  'lumen.continuation.seasonLabel': 'Devamı aranacak sezon',
+  'lumen.continuation.thisEntry': 'Bu anime kaydı',
+  'lumen.continuation.seasonNumber': '{number}. sezon',
+  'lumen.continuation.sourceMaterial': 'kaynak eser',
+  'lumen.continuation.searching': 'Kaynak eser aranıyor…',
+  'lumen.continuation.noSource': 'Bu sezon için kaynak eser bulunamadı.',
+  'lumen.continuation.ordered': 'Sezonlar yayın sırasına göre eşleştirilir.',
+  'lumen.continuation.novel': 'Roman',
+  'lumen.continuation.manga': 'Manga',
+  'lumen.continuation.confidence': 'Güven düzeyi: {confidence}',
+  'lumen.continuation.confidence.high': 'yüksek',
+  'lumen.continuation.confidence.moderate': 'orta',
+  'lumen.continuation.confidence.low': 'düşük',
+  'lumen.continuation.seasonEndsAt': 'Sezonun bittiği yer: {position}.',
+  'lumen.continuation.seasonEndUnknown': 'Sezonun nerede bittiği bilinmiyor.',
+  'lumen.continuation.estimated': 'Tahmini devam noktası',
+  'lumen.continuation.continueAt': 'Devam noktası',
+  'lumen.continuation.estimateHint':
+    'Devam noktası, sezonun bittiği yere göre tahmin edildi. Katalogda nereden devam edileceği belirtilmiyor.',
+  'lumen.continuation.volumeUnconfirmed':
+    'Hikâyenin hangi ciltten devam ettiği doğrulanmadı.',
+  'lumen.continuation.translationPending': 'Çeviri bekleniyor',
+  'lumen.continuation.available': 'Mevcut',
+  'lumen.continuation.inLanguage': '({language} dilinde)',
+  'lumen.continuation.evidence': 'Eşleşme dayanakları',
+  'lumen.continuation.searchFor': '{title} için arama yap',
+  'lumen.continuation.volume': '{number}. cilt',
+  'lumen.continuation.chapter': '{number}. bölüm',
+  'lumen.continuation.target.start': 'Baştan başla',
+  'lumen.continuation.target.continuation': 'Devam cildini aç',
+  'lumen.continuation.target.series': 'Kaynağı aç',
+  'lumen.managedPermissions.adminWarning': 'Yöneticiler tüm izinlere sahiptir.',
+  'lumen.managedPermissions.ageGate': 'Yaş kısıtlaması',
+  'lumen.managedPermissions.ageGate.default': 'Sunucu varsayılanını kullan',
+  'lumen.managedPermissions.ageGate.restricted': 'Kısıtlı',
+  'lumen.managedPermissions.ageGate.unrestricted': 'Kısıtlamasız',
+  'lumen.managedPermissions.confirmBody': 'Yeni izinler hemen geçerli olur.',
+  'lumen.managedPermissions.confirmTitle':
+    '{name} için izinler kaydedilsin mi?',
+  'lumen.managedPermissions.delegationWarning':
+    'Bu hesabın, size verilen yetkilerin dışında kalan izinleri var.',
+  'lumen.managedPermissions.destinationsLabel': 'Talep hedefleri',
+  'lumen.managedPermissions.goBack': 'Geri dön',
+  'lumen.managedPermissions.groupLabel': 'Doğrudan atanan izinler',
+  'lumen.managedPermissions.loadFailure': 'İzinler yüklenemedi',
+  'lumen.managedPermissions.loading': 'İzinler yükleniyor…',
+  'lumen.managedPermissions.radarrLoadFailure': 'Radarr hedefleri yüklenemedi',
+  'lumen.managedPermissions.retry': 'Tekrar dene',
+  'lumen.managedPermissions.save': 'İzinleri kaydet',
+  'lumen.managedPermissions.saveFailure': 'İzinler kaydedilemedi.',
+  'lumen.managedPermissions.saved': 'İzinler kaydedildi.',
+  'lumen.managedPermissions.sonarrLoadFailure': 'Sonarr hedefleri yüklenemedi',
+  'lumen.managedPermissions.title': 'Doğrudan atanan izinler',
+  'lumen.permissions.group.4k': '4K',
+  'lumen.permissions.group.administration': 'Yönetim',
+  'lumen.permissions.group.auto-approve': 'Otomatik onay',
+  'lumen.permissions.group.auto-request-from-watchlists':
+    'İzleme listelerinden otomatik talep',
+  'lumen.permissions.group.issues-and-visibility': 'Sorunlar ve görünürlük',
+  'lumen.permissions.group.other': 'Diğer',
+  'lumen.permissions.group.requests': 'Talepler',
+  'lumen.accessibility.chooseEdition': 'Baskı seç',
+  'lumen.accessibility.chooseSeasons': 'Sezonları seç',
+  'lumen.accessibility.browseGenre': 'Göz at: {name}',
+  'lumen.accessibility.browseMoviesFromCompany': '{name} filmlerine göz at',
+  'lumen.accessibility.browseSeriesFromCompany': '{name} dizilerine göz at',
+  'lumen.accessibility.loading': 'Yükleniyor',
+  'lumen.accessibility.read': 'Oku',
+  'lumen.accessibility.readInKavita': 'Kavita’da oku: {title}',
+  'lumen.accessibility.requestAnotherNarrator':
+    'Başka bir seslendirmen talep et',
+  'lumen.accessibility.scrollBack': 'Geri kaydır',
+  'lumen.accessibility.scrollForward': 'İleri kaydır',
+  'lumen.collectionDetail.added': 'Koleksiyon Engelleme Listesi’ne eklendi.',
+  'lumen.collectionDetail.blockedCount':
+    '{total} filmden {blocked} tanesi Engelleme Listesi’nde',
+  'lumen.collectionDetail.blocklist': 'Koleksiyonu engelle',
+  'lumen.collectionDetail.blocklistExplanation':
+    'Bu koleksiyondaki tüm filmler için yeni talepler engellenecek.',
+  'lumen.collectionDetail.changeUnconfirmed':
+    'Değişiklik doğrulanamadı. Tekrar denemeden önce koleksiyonu kontrol edin.',
+  'lumen.collectionDetail.checkFailure': 'Medya sunucusu kontrol edilemedi.',
+  'lumen.collectionDetail.checkingLibraries':
+    'Medya sunucusunun kütüphaneleri kontrol ediliyor…',
+  'lumen.collectionDetail.confirmBlocklist':
+    'Bu koleksiyon Engelleme Listesi’ne eklensin mi?',
+  'lumen.collectionDetail.confirmUnblock':
+    'Bu koleksiyonun engeli kaldırılsın mı?',
+  'lumen.collectionDetail.item': 'bu koleksiyon',
+  'lumen.collectionDetail.loadFailure': 'Bu koleksiyon yüklenemedi',
+  'lumen.collectionDetail.loading': 'Koleksiyon yükleniyor…',
+  'lumen.collectionDetail.mediaServerCollection': 'Medya sunucusu koleksiyonu',
+  'lumen.collectionDetail.mediaServerLibraries': 'medya sunucusu kütüphaneleri',
+  'lumen.collectionDetail.movieCount': '{count} film',
+  'lumen.collectionDetail.movies': 'Filmler',
+  'lumen.collectionDetail.noMovies': 'Listelenen film yok.',
+  'lumen.collectionDetail.notFound': 'Koleksiyon bulunamadı.',
+  'lumen.collectionDetail.oneMovie': '{count} film',
+  'lumen.collectionDetail.removed':
+    'Koleksiyon Engelleme Listesi’nden çıkarıldı.',
+  'lumen.collectionDetail.retry': 'Tekrar dene',
+  'lumen.collectionDetail.serverUnsupported':
+    'Bu medya sunucusu koleksiyon değişikliklerini desteklemiyor.',
+  'lumen.collectionDetail.unblock': 'Koleksiyonun engelini kaldır',
+  'lumen.collectionDetail.unblockExplanation':
+    'Bu işlem, ayrı ayrı engellenen filmler de dahil olmak üzere koleksiyondaki tüm filmleri Engelleme Listesi’nden çıkarır.',
+  'lumen.collectionDetail.verifyFailure':
+    'Bu koleksiyon medya sunucusunda doğrulanamadı.',
+  'lumen.collectionDetail.watchTrailer': 'Fragmanı izle',
+  'lumen.requestFiles.audiobook': 'Sesli kitap',
+  'lumen.requestFiles.availableRequests': 'mevcut talepler',
+  'lumen.requestFiles.checking': 'İndirilebilir dosyalar aranıyor…',
+  'lumen.requestFiles.checkingRequests': 'Talepleriniz kontrol ediliyor…',
+  'lumen.requestFiles.close': 'Kapat',
+  'lumen.requestFiles.dialogLabel': 'Talep dosyalarını indir',
+  'lumen.requestFiles.downloadAudiobook': 'Sesli kitabı indir',
+  'lumen.requestFiles.downloadEbook': 'E-kitabı indir',
+  'lumen.requestFiles.ebook': 'E-kitap',
+  'lumen.requestFiles.item': 'talep dosyaları',
+  'lumen.requestFiles.loadFailure': 'Talep dosyaları yüklenemedi',
+  'lumen.requestFiles.none': 'İndirilebilir dosya bulunamadı.',
+  'lumen.requestFiles.request': 'Talep',
+  'lumen.requestFiles.requestNumber': 'Talep #{id}',
+  'lumen.requestFiles.requestsLoadFailure': 'Mevcut talepler yüklenemedi',
+  'lumen.requestFiles.retry': 'Tekrar kontrol et',
+  'lumen.requestFiles.sourcesFailed': 'Bazı kaynaklar kontrol edilemedi.',
+  'lumen.requestFiles.title': 'Dosyaları indir',
+  'lumen.detail.serverLoadFailed': 'Talep sunucuları yüklenemedi.',
+  'lumen.detail.serverSettingsFailed':
+    '{service} için talep seçenekleri yüklenemedi. Servisi kontrol edip tekrar deneyin.',
+  'lumen.requests.row.comicProgress':
+    '{total} içerikten {owned} tanesi kitaplıkta',
+  'lumen.requests.row.partlyInLibrary': 'Bir kısmı kitaplıkta',
+  'lumen.requests.row.complete': 'Tamamlandı',
+  'lumen.requests.row.inLibrary': 'Kitaplıkta',
+  'lumen.requests.row.fourKOn': '{server} sunucusunda 4K',
+  'lumen.requests.row.onServer': '{server} sunucusunda',
+  'lumen.requests.row.waitingApproval': 'Onay bekliyor',
+  'lumen.requests.row.requested': 'Talep edildi',
+  'lumen.requests.row.approved': 'Onaylandı',
+  'lumen.requests.row.searching': 'Aranıyor',
+  'lumen.requests.row.queued': 'Sırada',
+  'lumen.requests.row.downloading': 'İndiriliyor',
+  'lumen.requests.row.downloadingPercent': 'İndiriliyor: %{percent}',
+  'lumen.requests.row.importing': 'İçe aktarılıyor',
+  'lumen.requests.row.differentEdition': 'Farklı bir baskısı kitaplıkta',
+  'lumen.requests.row.checkingLibrary': 'Kitaplık kontrol ediliyor',
+  'lumen.requests.row.failed': 'Alınamadı',
+  'lumen.requests.row.declined': 'Reddedildi',
+  'lumen.requests.row.cancelled': 'İptal edildi',
+  'lumen.requests.row.unavailable': 'Mevcut değil',
+  'lumen.requests.row.statusUnavailable': 'Durum bilgisi yok',
+  'lumen.requests.row.partlyOnServer': 'Bir kısmı {server} sunucusunda',
+  'lumen.people.externalLinks': 'Dış bağlantılar',
+  'lumen.people.showMoreBiography': 'Biyografinin devamını göster',
+  'lumen.people.showLessBiography': 'Biyografiyi kısalt',
+  'lumen.collectionMetadata.cast': 'Oyuncular',
+  'lumen.collectionMetadata.crew': 'Yapım ekibi',
+  'lumen.collectionMetadata.subjectTags': 'Konu etiketleri',
+  'lumen.collectionMetadata.loading': 'Koleksiyon ayrıntıları yükleniyor…',
+  'lumen.collectionMetadata.loadFailure': 'Koleksiyon ayrıntıları yüklenemedi.',
+  'lumen.collectionMetadata.partialFailure':
+    'Bazı film ayrıntıları yüklenemedi.',
+  'lumen.collectionMetadata.retry': 'Tekrar dene',
+  'lumen.collectionMetadata.noCredits': 'Oyuncu veya yapım ekibi bilgisi yok.',
+  'lumen.collectionMetadata.noTags': 'Konu etiketi yok.',
+  'lumen.music.ratings': 'Puanlar',
+  'lumen.music.ratingsFailed': 'Puanlar yüklenemedi.',
+  'lumen.music.ratingUnavailable': '{source}: geçici olarak kullanılamıyor',
+  'lumen.music.ratingScore': '{source}: {votes} oyla {score}/{scale}',
+  'lumen.music.noRating': '{source}: puan yok',
+  'lumen.music.editionCompare': 'Sürümleri karşılaştır',
+  'lumen.music.editionRequested': '{title} için talep oluşturuldu.',
+  'lumen.music.editionRequestFailed': 'Bu sürüm için talep oluşturulamadı.',
+  'lumen.music.editionTrackCount': '{count} parça',
+  'lumen.music.extraTracks': 'Ek parçalar: {tracks}',
+  'lumen.music.missingTracks': 'Eksik parçalar: {tracks}',
+  'lumen.music.requestEdition': 'Bu sürümü talep et',
+  'lumen.music.editionMasteringNote':
+    'Mastering işlemi sürümden sürüme değişebilir. Parça listesi tek başına ses kalitesini belirlemez.',
+  'lumen.music.edition.standard': 'Standart',
+  'lumen.music.edition.deluxe': 'Delüks',
+  'lumen.music.edition.remaster': 'Yeniden masterlanmış',
+  'lumen.music.edition.expanded': 'Genişletilmiş',
+  'lumen.music.edition.anniversary': 'Yıl dönümü',
+  'lumen.music.edition.other': 'Diğer',
+  'lumen.music.health.button': 'Kitaplık durumu',
+  'lumen.music.health.title': 'Kitaplık durumu',
+  'lumen.music.health.loading': 'Müzik kitaplığı kontrol ediliyor…',
+  'lumen.music.health.loadFailed': 'Bu albümün kitaplık durumu yüklenemedi.',
+  'lumen.music.health.retry': 'Tekrar dene',
+  'lumen.music.health.none': 'Bu albümde açık sorun bulunamadı.',
+  'lumen.music.health.severity': 'Önem derecesi',
+  'lumen.music.health.status': 'Durum',
+  'lumen.music.health.fixable': 'Otomatik düzeltilebilir',
+  'lumen.music.health.starting': 'Başlatılıyor…',
+  'lumen.music.health.fixAll': '{count} sorunu Soulseek ile düzelt',
+  'lumen.music.health.started': '{count} sorun için düzeltme başlatıldı.',
+  'lumen.music.health.failed': 'Kitaplık onarımı başlatılamadı.',
+  'lumen.music.health.SuspectedTranscode': 'Yeniden kodlama şüphesi',
+  'lumen.music.health.NonCanonicalVariant': 'Standart dışı varyant',
+  'lumen.music.health.TrackNotInTaggedRelease':
+    'Parça, etikette belirtilen sürümde yok',
+  'lumen.music.health.MissingTrackInRelease': 'Eksik parça',
+  'lumen.music.health.CorruptedFile': 'Bozuk dosya',
+  'lumen.music.health.MissingMetadata': 'Eksik üst veri',
+  'lumen.music.health.MultipleVariants': 'Birden fazla varyant',
+  'lumen.music.health.WrongDuration': 'Süre hatalı',
+  'lumen.music.health.fixOne': 'Soulseek ile 1 sorunu düzelt',
+  'lumen.videoRating.critics': 'Rotten Tomatoes eleştirmen puanı',
+  'lumen.videoRating.audience': 'Rotten Tomatoes izleyici puanı',
+  'lumen.videoRating.imdb': 'IMDb',
+  'lumen.videoRating.metacritic': 'Metacritic',
+  'lumen.videoRating.trakt': 'Trakt',
+  'lumen.videoRating.tmdb': 'TMDB',
+  'lumen.videoRating.criticsShort': 'E',
+  'lumen.videoRating.audienceShort': 'İ',
+  'lumen.videoRating.heading': 'Puanlar',
+  'lumen.videoRating.showForTitle': '{title} için puanları göster',
+  'lumen.videoRating.close': 'Puanları kapat',
+  'lumen.videoRating.loading': 'Puanlar yükleniyor…',
+  'lumen.videoRating.unavailable': 'Puan yok',
+  'lumen.videoRating.loadFailed': 'Puanlar yüklenemedi.',
+  'lumen.manageVideo.downloadClient': 'İstemci: {name}',
+  'lumen.manageVideo.liveSeeds': 'Gönderici sayısı: {count}',
+  'lumen.admin.dest.aurral': 'Aurral hizmetleri',
+  'lumen.collectors.unavailableSocial':
+    'Koleksiyoncu seçkilerini görmek için sosyal federasyon etkin olmalı.',
+  'lumen.music.all': 'Tümü',
+  'lumen.music.artists': 'Sanatçılar',
+  'lumen.music.browseCatalog': 'Kataloğa göz at',
+  'lumen.music.genres': 'Türler',
+  'lumen.music.genresArtists': '{genre} türündeki sanatçılar',
+  'lumen.music.newReleases': 'Yeni çıkanlar',
+  'lumen.music.noGenreMatches': 'Bu türde sanatçı bulunamadı.',
+  'lumen.music.noRequests': 'Henüz müzik talebi yok.',
+  'lumen.music.noResults': 'Başka bir sanatçı, albüm veya şarkı arayın.',
+  'lumen.music.noResultsTitle': 'Sonuç bulunamadı',
+  'lumen.music.requestSong': 'Şarkıyı talep et',
+  'lumen.music.requestTrack': 'Parçayı talep et',
+  'lumen.music.requestingTrack': 'Talep gönderiliyor…',
+  'lumen.music.requestedSongToast': '{title} için talep gönderildi',
+  'lumen.music.requestSongFailed': 'Bu şarkı için talep gönderilemedi.',
+  'lumen.music.requestStatus.searching': 'Aranıyor',
+  'lumen.music.requestStatus.declined': 'Reddedildi',
+  'lumen.music.requestStatus.failed': 'Başarısız',
+  'lumen.music.requestStatus.cancelled': 'İptal edildi',
+  'lumen.music.searchPlaceholderAurral': 'Şarkı, albüm ve sanatçı ara…',
+  'lumen.music.seeAllSongs': 'Tüm şarkıları gör',
+  'lumen.music.shortcuts': 'Müzik kısayolları',
+  'lumen.music.singlesEps': "Tekliler ve EP'ler",
+  'lumen.music.songs': 'Şarkılar',
+  'lumen.music.subtitleAurral':
+    'Albüm talep edin, Aurral müzik kitaplığınıza eklesin.',
+  'lumen.music.topResult': 'En iyi sonuç',
+  'lumen.music.topSongs': 'En popüler şarkılar',
+  'lumen.music.trendingArtists': 'Gündemdeki sanatçılar',
+  'lumen.music.trendingSongs': 'Gündemdeki şarkılar',
+  'lumen.music.type.album': 'Albüm',
+  'lumen.music.type.artist': 'Sanatçı',
+  'lumen.music.type.song': 'Şarkı',
+  'lumen.music.viewAll': 'Tümünü gör',
+  'lumen.music.yourRequests': 'Müzik talepleriniz',
+  'lumen.requests.openInAurral': "Aurral'da aç",
+  'lumen.requests.openTrackRequests': 'Şarkı taleplerini aç',
+  'lumen.shell.searchMusic': 'Albüm ve sanatçı ara…',
+  'lumen.songIdentify.unavailable':
+    'Şarkı tanımlama için bir yöneticinin slskdN bağlantısını kurması gerekiyor.',
+  'lumen.songIdentify.unavailableAurral':
+    "Bir yönetici Aurral'da şarkı taleplerini etkinleştirene kadar şarkı tanımlama kullanılamaz.",
+  'lumen.trackRequests.unavailable':
+    'Bir yönetici Aurral veya slskdN bağlantısını kurana kadar şarkı talepleri kullanılamaz.',
+  'lumen.trackRequests.unavailableAurral':
+    "Bir yönetici Aurral'da etkinleştirene kadar şarkı talepleri kullanılamaz.",
+  'lumen.podcasts.allCategories': 'Tümü',
+  'lumen.podcasts.becauseGenre': '{genre} kategorisinden daha fazla podcast',
+  'lumen.podcasts.categories': 'Kategoriler',
+  'lumen.podcasts.downloadingNow': 'İndiriliyor',
+  'lumen.podcasts.downloads': 'İndirmeler',
+  'lumen.podcasts.followFailed': 'Bu podcast takip edilemedi.',
+  'lumen.podcasts.followHelpPreview':
+    'Takip ettiğinizde podcast listenize eklenir, en yeni 3 bölüm hemen, yeni bölümler ise yayımlandıkça indirilir. Dilerseniz yalnızca istediğiniz bölümleri indirebilirsiniz.',
+  'lumen.podcasts.followTitle': '{title} takip edilsin mi?',
+  'lumen.podcasts.followedToast': '{title} takip listenize eklendi',
+  'lumen.podcasts.inYourPodcasts': 'Podcast listenizde',
+  'lumen.podcasts.newEpisodes': 'Yeni bölümler',
+  'lumen.podcasts.notSetUp': "Podcast'ler henüz yapılandırılmadı",
+  'lumen.podcasts.notSetUpHelp':
+    "Podcast'leri kullanmak için Audiobookshelf'te bir podcast kitaplığı gerekiyor.",
+  'lumen.podcasts.searchPlaceholder2': 'Ada veya konuya göre podcast ara…',
+  'lumen.podcasts.sections': 'Podcast bölümleri',
+  'lumen.podcasts.subscribeBody':
+    'En yeni 3 bölüm şimdi, yeni bölümler ise yayımlandıkça indirilir. Daha eski bölümleri sonradan seçebilirsiniz.',
+  'lumen.podcasts.title': "Podcast'ler",
+  'lumen.podcasts.topInGenre': '{genre} kategorisinin en popülerleri',
+  'lumen.podcasts.topPodcasts': "En popüler podcast'ler",
+  'lumen.podcasts.unavailable': "Podcast'ler yüklenemedi",
+  'lumen.podcasts.waiting': 'Bekliyor',
+  'lumen.podcasts.welcomeBody':
+    "Bir podcast'i takip ettiğinizde yeni bölümleri otomatik olarak indirilir. Yukarıdan arama yapabilir veya aşağıdaki listelere göz atabilirsiniz.",
+  'lumen.podcasts.welcomeTitle': 'Dinleyecek bir şey bulun',
+  'lumen.podcasts.yourShows': "Podcast'leriniz",
+  'lumen.music.discover': 'Keşfet',
+  'lumen.music.activity': 'Etkinlik',
+  'lumen.podcasts.openAbs': "Audiobookshelf'i aç",
+  'lumen.podcasts.inLibrary': "Podcast'leriniz arasında",
+  'lumen.podcasts.episodeCount': '{count} bölüm',
+  'lumen.podcasts.followingShort': 'Takip ediliyor',
+  'lumen.podcasts.downloadedShort': '{count} bölüm indirildi',
+  'lumen.podcasts.keepTyping': 'Podcast aramak için yazmaya devam edin.',
+  'lumen.podcasts.tryAnother': 'Başka bir ad veya konu deneyin.',
+  'lumen.podcasts.moreShows': 'Daha fazla podcast',
+  'lumen.podcasts.shows': "Podcast'ler",
+  'lumen.podcasts.openShow': "Podcast'i aç",
+  'lumen.podcasts.openShowInAbs': "{title} adlı podcast'i Audiobookshelf'te aç",
+  'lumen.podcasts.empty': 'Henüz podcast yok',
+  'lumen.podcasts.emptyHelp2':
+    "Keşfet bölümünden bir podcast bulun veya arama yapın. Takip ettiğiniz podcast'lerin yeni bölümleri otomatik olarak indirilir.",
+  'lumen.podcasts.filterShows': "Podcast'lerinizi filtreleyin",
+  'lumen.podcasts.sortAdded': 'Son eklenenler',
+  'lumen.podcasts.sortTitle': 'Başlık',
+  'lumen.podcasts.noShowMatch':
+    "Podcast'leriniz arasında buna uyan bir sonuç yok.",
+  'lumen.podcasts.nothingDownloading': 'İndirilen bölüm yok',
+  'lumen.podcasts.nothingDownloadingHelp':
+    "İndirmeyi seçtiğiniz bölümler ve takip ettiğiniz podcast'lerin yeni bölümleri indirme sırasında burada görünür.",
+  'lumen.podcasts.downloadingCount': '{count} bölüm indiriliyor',
+  'lumen.podcasts.played': 'Dinlendi',
+  'lumen.podcasts.moreFailed': 'Daha fazla bölüm yüklenemedi.',
+  'lumen.podcasts.alreadyHaveAll': 'Tüm bölümler zaten sizde var',
+  'lumen.podcasts.queued': '{count} bölüm indiriliyor',
+  'lumen.podcasts.getAllFailed': 'Bölümler indirilemedi.',
+  'lumen.podcasts.notInFeed': 'Bu bölüm artık podcast akışında yok',
+  'lumen.podcasts.alreadyHave': 'Bu bölüm zaten sizde var',
+  'lumen.podcasts.queuedOne': '1 bölüm indiriliyor',
+  'lumen.podcasts.getFailed': 'Bu bölüm indirilemedi.',
+  'lumen.podcasts.removePlayedOn':
+    'Dinlenmiş bölümler, kendilerinden daha yeni 4 bölüm indirildiğinde kaldırılır. Hâlâ dinleyen biri varsa bölüm kaldırılmaz.',
+  'lumen.podcasts.removePlayedOff': 'Dinlenmiş bölümler kaldırılmayacak',
+  'lumen.podcasts.autoFailed': 'Ayar değiştirilemedi.',
+  'lumen.podcasts.removedShowToast': '{title} kaldırıldı',
+  'lumen.podcasts.unfollowedToast': '{title} artık takip edilmiyor',
+  'lumen.podcasts.removedFromShowsToast': '{title} kaldırıldı',
+  'lumen.podcasts.removeFailed': 'Podcast kaldırılamadı.',
+  'lumen.podcasts.back': "Podcast'lere dön",
+  'lumen.podcasts.oneDownloaded': '1 bölüm indirildi',
+  'lumen.podcasts.downloadedCount': '{count} bölüm indirildi',
+  'lumen.podcasts.listen': "Audiobookshelf'te dinle",
+  'lumen.podcasts.following': 'Takip ettiklerim',
+  'lumen.podcasts.removeFromShows': "Podcast'lerimden kaldır",
+  'lumen.podcasts.followHelpOn':
+    'Yeni bölümler yayımlandıkça otomatik olarak indirilir. Bunu durdurmak için “Takip ettiklerim” düğmesine dokunun.',
+  'lumen.podcasts.followHelpOff':
+    'Yeni bölümleri yayımlandıkça indirmek için takip edin.',
+  'lumen.podcasts.removePlayed': 'Dinlenen bölümleri kaldır',
+  'lumen.podcasts.removePlayedHelp':
+    'En az bir kişinin sonuna kadar dinlediği bölümler, 4 yeni bölüm indirildiğinde silinir. Kimsenin bitirmediği veya hâlâ dinlemekte olduğu bölümler silinmez.',
+  'lumen.podcasts.episodes': 'Bölümler',
+  'lumen.podcasts.noEpisodes':
+    'Henüz bölüm indirilmedi. Aşağıdan indirmek istediğiniz bölümleri seçin.',
+  'lumen.podcasts.moreEpisodes': 'İndirilebilecek diğer bölümler',
+  'lumen.podcasts.getLatest': 'Son {count} bölümü indir',
+  'lumen.podcasts.getAll': '{count} bölümün tümünü indir',
+  'lumen.podcasts.removePlayedTitle':
+    "{title} podcast'inin dinlenen bölümleri kaldırılsın mı?",
+  'lumen.podcasts.removePlayedBody':
+    "En az bir kişinin sonuna kadar dinlediği bölümler, 4 yeni bölüm indirildiğinde Audiobookshelf'ten silinir. Ancak başka biri hâlâ dinliyorsa bölüm silinmez. Silinen bölümleri aşağıdaki listeden yeniden indirebilirsiniz.",
+  'lumen.podcasts.turnOn': 'Etkinleştir',
+  'lumen.podcasts.getAllTitle': '{count} bölümün tümü indirilsin mi?',
+  'lumen.podcasts.getAllBody':
+    "{title} podcast'inin henüz indirilmemiş tüm bölümleri, en eski bölüm en sona kalacak şekilde Audiobookshelf'e indirilir. Çok bölümlü podcast'leri indirmek zaman alabilir ve çok yer kaplayabilir.",
+  'lumen.podcasts.getAllConfirm': 'Tümünü indir',
+  'lumen.podcasts.unfollowTitle': '{title} takibi bırakılsın mı?',
+  'lumen.podcasts.unfollowLastBody':
+    "Bu podcast'i başka kimse takip etmediği için podcast ve indirilen bölümleri herkes için Audiobookshelf'ten kaldırılır.",
+  'lumen.podcasts.unfollowSharedBody':
+    "Podcast'lerinizden kaldırılır. Başkaları hâlâ takip ettiği için Audiobookshelf'te kalır.",
+  'lumen.podcasts.unfollowRemove': 'Takibi bırak ve kaldır',
+  'lumen.podcasts.removeFromShowsTitle':
+    "{title} podcast'lerinizden kaldırılsın mı?",
+  'lumen.podcasts.removeLastBody':
+    "Bu podcast başka kimsenin listesinde olmadığı için podcast ve indirilen bölümleri herkes için Audiobookshelf'ten kaldırılır.",
+  'lumen.podcasts.removeSharedBody':
+    "Başkalarının listesinde de olduğu için Audiobookshelf'te kalır.",
+  'lumen.podcasts.removeConfirm': 'Kaldır',
+  'lumen.podcasts.noFeed': "Bu podcast'in bağlantısı eksik.",
+  'lumen.podcasts.notInLibraryAskAdmin':
+    "Bu podcast henüz podcast'leriniz arasında değil. Podcast'leri yöneten biri sizin için takibe alabilir.",
+  'lumen.podcasts.feedFailed': 'Bu podcast yüklenemedi.',
+  'lumen.podcasts.addedNoDownloads':
+    "{title} eklendi ancak bölümleri indirilmeye başlanamadı. Podcast'in sayfasından tekrar deneyin.",
+  'lumen.podcasts.followedNoDownloads':
+    '{title} takibe alındı ancak ilk bölümleri indirilmeye başlanamadı. Bu bölümleri listeden seçin.',
+  'lumen.podcasts.notInYourPodcasts': "Podcast'leriniz arasında değil",
+  'lumen.podcasts.cannotSubscribe':
+    "Bu podcast'i eklemesini bir yöneticiden isteyin",
+  'lumen.podcasts.getAllEpisodes': 'Tüm bölümleri indir',
+  'lumen.podcasts.latestEpisodes': 'Son bölümler',
+  'lumen.podcasts.getAllPreviewBody':
+    "Podcast eklenir ve tüm bölümleri Audiobookshelf'e indirilir. Yeni bölümler yalnızca podcast'i takip ederseniz indirilir. Çok bölümlü bir podcast'i indirmek uzun sürebilir ve çok yer kaplayabilir.",
+  'lumen.music.player.shelf': 'Shelf uygulaması',
+  'lumen.music.playOpensIn': 'Oynatma uygulaması: {app}',
+  'lumen.music.player.aurralHelp':
+    "Şarkıyı veya albümü Aurral'da açar. Oynat'a her bastığınızda aynı Aurral sekmesi kullanılır, böylece siz gezinirken müzik çalmaya devam eder.",
+  'lumen.music.player.aurralMissing':
+    "Aurral'ın web adresi SeerrNG'de henüz ayarlanmamış.",
+  'lumen.music.player.plexHelp':
+    "Şarkıyı veya albümü Plex'te, her seferinde aynı sekmeyi kullanarak arar.",
+  'lumen.music.player.shelfHelp':
+    "Shelf'in telefon uygulaması. Uygulama bağlantıları açabildiğinde bu seçenek kullanılabilecek.",
+  'lumen.music.whenYouPressPlay': "Oynat'a bastığınızda",
+  'lumen.music.playHandoff':
+    'Lumen, kitaplığınızdaki şarkıları müzik uygulamanızda açar. Bu tercih hesabınıza kaydedilir.',
+  'lumen.music.musicApp': 'Müzik uygulaması',
+  'lumen.music.comingSoon': 'Yakında',
+  'lumen.music.previews': '30 saniyelik ön dinlemeler',
+  'lumen.music.previewsHelp':
+    'Kitaplığınızda olmayan şarkıları edinmeden önce dinleyin.',
+  'lumen.music.pausePreview': '{title} ön dinlemesini duraklat',
+  'lumen.music.playPreview': '{title} ön dinlemesini başlat',
+  'lumen.music.noPreview': 'Bu şarkı için ön dinleme yok',
+  'lumen.music.preview30': '30 saniyelik ön dinleme',
+  'lumen.music.previewPlayer': 'Ön dinleme oynatıcısı',
+  'lumen.music.previewWord': 'Ön dinleme',
+  'lumen.music.previewProgress': 'Ön dinleme ilerlemesi',
+  'lumen.music.closePreview': 'Ön dinlemeyi kapat',
+  'lumen.music.playIn': '{title} parçasını {app} uygulamasında çal',
+  'lumen.music.play': 'Oynat',
+  'lumen.common.done': 'Bitti',
+  'lumen.music.downloaded': 'İndirildi',
+  'lumen.music.queued': 'Sırada',
+  'lumen.music.yourRequest': 'Talep edildi',
+  'lumen.music.sort.artist': 'Sanatçı',
+  'lumen.music.sort.album': 'Albüm',
+  'lumen.music.sort.released': 'Yayın tarihi',
+  'lumen.music.sort.plays': 'En çok çalınanlar',
+  'lumen.music.sortBy': 'Sırala',
+  'lumen.music.libraryFilter': 'Filtrele',
+  'lumen.music.libraryFilterAlbums': 'Albüm, sanatçı veya şarkı',
+  'lumen.music.libraryFilterArtists': 'Sanatçı adı',
+  'lumen.music.albumTotal': '{count} albüm',
+  'lumen.music.artistTotal': '{count} sanatçı',
+  'lumen.music.openInAurral': "Aurral'da aç",
+  'lumen.music.libraryUnavailable': 'Kitaplığınız yüklenemedi',
+  'lumen.music.libraryNoMatch':
+    'Kitaplığınızda “{filter}” ile eşleşen bir sonuç yok.',
+  'lumen.music.libraryEmpty': 'Kitaplığınızda henüz hiçbir şey yok.',
+  'lumen.music.activityUnavailable': 'İndirmeler yüklenemedi',
+  'lumen.music.downloadingNow': 'İndirilenler',
+  'lumen.music.nothingDownloading': 'Şu anda indirilen bir şey yok.',
+  'lumen.music.upNext': 'İndirme sırası ({count})',
+  'lumen.music.queueEmpty': 'Sırada bekleyen bir şey yok.',
+  'lumen.music.moreQueued': 'Bunların ardından {count} öğe daha bekliyor.',
+  'lumen.music.failedDownloads': 'İndirilemedi ({count})',
+  'lumen.music.recentlyDownloaded': 'Son indirilenler',
+  'lumen.music.showAllCount': '{count} öğenin tümünü göster',
+  'lumen.music.nothingYet': 'Henüz hiçbir şey yok.',
+  'lumen.music.playlist': 'Çalma listesi',
+  'lumen.music.ownedOfTotal': '{total} şarkının {owned} tanesi kitaplığınızda',
+  'lumen.music.songsOwned': 'Kitaplığınızdaki şarkılar',
+  'lumen.music.libraryMoreFailed': 'Daha fazla öğe yüklenemedi.',
+  'lumen.music.getAlbumNamed': '{title} albümünü edin',
+  'lumen.music.get': 'Edin',
+  'lumen.music.searchResults': 'Arama sonuçları',
+  'lumen.music.keepTyping': 'Aramak için yazmaya devam edin…',
+  'lumen.music.noResultsFor': '“{query}” için sonuç bulunamadı',
+  'lumen.music.noResultsHelp':
+    'Yazımı kontrol edin veya yalnızca sanatçının ya da şarkının adıyla aramayı deneyin.',
+  'lumen.music.recentSearches': 'Son aramalar',
+  'lumen.music.showingResultsFor': '“{query}” için sonuçlar gösteriliyor',
+  'lumen.music.searchDegraded':
+    'Sanatçı ve albüm araması şu anda sınırlı olduğundan bazı sonuçlar görünmeyebilir.',
+  'lumen.music.openPlaylist': 'Bu çalma listesini aç',
+  'lumen.music.importThisPlaylist': 'Bu çalma listesini içe aktar',
+  'lumen.music.fromYourLink': 'Bağlantınızdan',
+  'lumen.music.type.playlist': 'Çalma listesi',
+  'lumen.music.moreSongs': 'Daha fazla şarkı',
+  'lumen.music.inYourLibrary': 'Kitaplığınızda',
+  'lumen.music.sections': 'Müzik bölümleri',
+  'lumen.music.library': 'Kitaplık',
+  'lumen.music.downloadingCount': '{count} öğe indiriliyor',
+  'lumen.music.clearRecent': 'Temizle',
+  'lumen.music.yourGenres': 'Müzik türleriniz',
+  'lumen.music.madeForYou': "Aurral'da size özel",
+  'lumen.music.madeForYouHelp':
+    "Size özel miksler, Haftalık Keşif ve Release Radar listeleri Aurral'da yer alır ve kendi şarkılarını indirir.",
+  'lumen.music.getMissingSongs': 'Eksik {count} şarkıyı edin',
+  'lumen.music.getSingle': 'Tekliyi edin',
+  'lumen.music.getEp': 'EP’yi indir',
+  'lumen.music.getAlbum': 'Albümü indir',
+  'lumen.music.trackAlreadyOwned': '{title} zaten kitaplıkta.',
+  'lumen.music.trackRequested': '{title} için talep gönderildi.',
+  'lumen.music.requestTrackFailed': 'Bu şarkı için talep gönderilemedi.',
+  'lumen.music.songCount': '{count} şarkı',
+  'lumen.music.songIsOnAlbum': 'Bu şarkı şu albümde yer alıyor: {album}',
+  'lumen.music.anotherEditionOf': '{album} albümünün başka bir sürümü',
+  'lumen.music.coveredPromptTitle':
+    '{album} albümüyle bu şarkılara zaten sahip olacaksınız. Yine de indirmek ister misiniz?',
+  'lumen.music.coveredPromptBody':
+    'İndirirseniz aynı şarkılar ikinci kez indirilir.',
+  'lumen.music.getAnyway': 'Yine de indir',
+  'lumen.music.playAlbum': 'Albümü çal',
+  'lumen.music.partlyOwned': 'Bir kısmı kitaplıkta',
+  'lumen.music.moreByArtist': '{name} – Daha fazla müzik',
+  'lumen.music.more': 'Daha fazla',
+  'lumen.music.getting': 'İndiriliyor…',
+  'lumen.music.getSong': 'Şarkıyı indir',
+  'lumen.music.partOwned': '{total} şarkının {owned} tanesi',
+  'lumen.music.getSongOnlyHelp':
+    'Bu şarkıyı indirir. İndirme tamamlanınca düğme Çal olarak değişir.',
+  'lumen.music.seeAlbumsAndSongs': 'Albümleri ve şarkıları gör',
+  'lumen.music.retryToast': '{title} için yeniden talep gönderiliyor',
+  'lumen.music.retryFailed':
+    'Talep yeniden gönderilemedi. Daha sonra tekrar deneyin.',
+  'lumen.common.tryAgain': 'Tekrar dene',
+  'lumen.common.cancel': 'İptal',
+  'lumen.music.readMore': 'Devamını oku',
+  'lumen.music.unfollow': 'Takibi bırak',
+  'lumen.music.follow': 'Takip et',
+  'lumen.music.fromPlaylist': 'Kaynak: {name}',
+  'lumen.music.fromAMix': 'Bir miksten',
+  'lumen.music.playlistRequested': '{count} şarkı indiriliyor',
+  'lumen.music.playlistRequestFailed': 'Bu şarkılar için talep gönderilemedi.',
+  'lumen.music.playlistUnavailable': 'Bu çalma listesi yüklenemedi',
+  'lumen.music.getAllSongs': '{count} şarkının tümünü indir',
+  'lumen.music.getMissingSong': 'Eksik şarkıyı indir',
+  'lumen.music.playInAurral': 'Aurral’da çal',
+  'lumen.music.playlistFilter': 'Şarkıları göster',
+  'lumen.music.notInLibrary': 'Kitaplıkta yok',
+  'lumen.music.onTheWay': 'Yolda',
+  'lumen.music.showMoreSongs': '{count} şarkı daha göster',
+  'lumen.music.getPlaylistTitleOne': '1 şarkı indirilsin mi?',
+  'lumen.music.getPlaylistTitle': '{count} şarkı indirilsin mi?',
+  'lumen.music.getPlaylistSongsBody':
+    'Aurral şarkıları sırayla indirir. İndirmeleri Etkinlik bölümünden takip edebilirsiniz.',
+  'lumen.music.getThem': 'İndir',
+  'lumen.music.recommended': 'Size özel öneriler',
+  'lumen.music.because': 'Arşivinizde {artist} olduğu için',
+  'lumen.music.becauseYouListen': '{artist} dinlediğiniz için',
+  'lumen.music.playlistsToExplore': 'Keşfedilecek çalma listeleri',
+  'lumen.music.playlistGenre': 'Çalma listesinin türü',
+  'lumen.music.since': '{year} yılından beri',
+  'lumen.music.releaseCount': '{count} yayın',
+  'lumen.music.ownedAlbumsPartly':
+    '{total} albümün {owned} tanesi arşivinizde. Bunların {partly} tanesi eksik.',
+  'lumen.music.getMissingReleases': 'Eksik {count} yayını indir',
+  'lumen.music.getAllReleasesTitle':
+    '{name} sanatçısının tüm yayınları indirilsin mi?',
+  'lumen.music.getAllPlanBody':
+    '{name} sanatçısına ait şu yayınlar talep edilecek: {releases}.',
+  'lumen.music.aurralOneAfterAnother': 'Aurral bunları sırayla indirir.',
+  'lumen.music.oneAlbum': '1 albüm',
+  'lumen.music.albumCount': '{count} albüm',
+  'lumen.music.oneSingleOrEp': '1 single veya EP',
+  'lumen.music.singlesEpsCount': '{count} single ve EP',
+  'lumen.music.albumsAndSmaller': '{albums} ve {smaller}',
+  'lumen.music.followingToast':
+    '{name} takibe alındı. Yeni yayınlar indirilecek.',
+  'lumen.music.followingHelp':
+    '{name} sanatçısının yeni albüm ve single’ları otomatik olarak indirilir. Durdurmak için Takip ettiklerim’e dokunun.',
+  'lumen.music.followHelp2':
+    'Yeni albüm ve single’lar çıkar çıkmaz otomatik olarak indirilsin istiyorsanız sanatçıyı takip edin.',
+  'lumen.music.ownedAlbums': '{total} albümün {owned} tanesi arşivinizde',
+  'lumen.music.followingLabel': 'Takip ettiklerim',
+  'lumen.music.onAlbumAndMoreReason':
+    '{title} ve {count} albümde daha yer alıyor',
+  'lumen.music.onAlbumReason': '{title} albümünde yer alıyor',
+  'lumen.music.editionOfReason': '{title} albümünün başka bir baskısı',
+  'lumen.music.promoReason': 'Tanıtım yayını',
+  'lumen.music.openRelease': 'Aç: {title}',
+  'lumen.music.otherReleases': 'Konser kayıtları, derlemeler ve daha fazlası',
+  'lumen.music.showOtherReleases':
+    'Diğer baskı ve single’ları göster ({count})',
+  'lumen.music.hideOtherReleases': 'Diğer baskı ve single’ları gizle',
+  'lumen.music.otherEditionsTitle': 'Diğer baskılar ve single’lar',
+  'lumen.music.hiddenEditions': 'Diğer baskılar',
+  'lumen.music.hiddenCovered': 'Albümlerde zaten yer alan şarkılar',
+  'lumen.music.hiddenUnofficial': 'Tanıtım amaçlı ve resmî olmayan yayınlar',
+  'lumen.music.failedNoGoodMatch':
+    '{sources} kaynaklarında uygun eşleşme bulunamadı',
+  'lumen.music.failedNotFound': '{sources} kaynaklarında bulunamadı',
+  'lumen.music.getAllFailed': 'Yayınlar talep edilemedi.',
+  'lumen.music.requestedSongs': '{count} şarkı alınıyor',
+  'lumen.music.requestedReleases': '{count} yayın alınıyor',
+  'lumen.music.someRequestsFailed': '{count} öğe için talep oluşturulamadı.',
+  'lumen.music.getAllPlanFailed':
+    'Hangi yayınların alınacağı belirlenemedi. Tekrar deneyin.',
+  'lumen.music.getAllPlanning':
+    'Sizde henüz olmayan şarkıları içeren yayınlar belirleniyor…',
+  'lumen.music.skippedCoveredOrUnofficial':
+    '{count} yayın atlandı: Şarkıları zaten kapsanıyor veya yayın resmî değil.',
+  'lumen.music.getAllNothingNew':
+    'Talep edilecek yeni bir şey yok: Zaten tüm şarkılar sizde olacak.',
+  'lumen.music.oneExtraSong': '1 ek şarkı',
+  'lumen.music.extraSongsCount': '{count} ek şarkı',
+  'lumen.music.listOfThree': '{first}, {second} ve {third}',
+  'lumen.music.unfollowedToast': '{name} artık takip edilmiyor',
+  'lumen.music.followFailed': 'Takip durumu değiştirilemedi.',
+  'lumen.music.getSinglesEps': '{count} single ve EP al',
+  'lumen.music.getMoreSongs': '{count} şarkı daha al',
+  'lumen.music.artistUnavailable': 'Bu sanatçı yüklenemedi',
+  'lumen.music.unknownArtist': 'Bilinmeyen sanatçı',
+  'lumen.music.allAlbumsOwned': 'Tüm albümler kitaplığınızda',
+  'lumen.music.requestingProgress': 'Talepler gönderiliyor: {done} / {total}',
+  'lumen.music.everythingHad':
+    '{name} adlı sanatçının tüm müzikleri ya kitaplığınızda ya da yolda.',
+  'lumen.music.artistIncomplete':
+    'Katalogdan bu sanatçı için henüz yanıt gelmedi',
+  'lumen.music.artistIncompleteHelp':
+    'Albümler ve şarkılar genellikle bir dakika içinde görünür.',
+  'lumen.music.seeAllCount': '{count} öğenin tümünü gör',
+  'lumen.music.unfollowTitle': '{name} takibi bırakılsın mı?',
+  'lumen.music.unfollowBody':
+    'Yeni yayınlar artık indirilmeyecek. Mevcut müzikleriniz kitaplığınızda kalacak.',
+  'lumen.music.getSongsTitle':
+    '{name} adlı sanatçıdan daha fazla şarkı almak ister misiniz?',
+  'lumen.music.getSinglesTitle':
+    '{name} adlı sanatçının single ve EP’lerini almak ister misiniz?',
+  'lumen.music.fansAlsoLike': 'Hayranların sevdiği diğer sanatçılar',
+  'lumen.common.loading': 'Yükleniyor…',
+  'lumen.quickRequest.cancel': 'İptal',
+  'lumen.request.couldNotRequestTitle': '{title} için talep oluşturulamadı.',
+  'lumen.request.failed': 'Talep başarısız oldu',
+  'lumen.collectors.offTitle': 'Koleksiyoncu seçkileri burada etkin değil',
+  'lumen.collectors.backToMusic': 'Müziğe dön',
+  'lumen.playlist.subtitle':
+    'Hangi şarkıların kitaplığınızda olduğunu görmek ve eksik olanları almak için bir çalma listesi bağlantısı yapıştırın. Deezer bağlantıları doğrudan açılır. Spotify için önce bir kez bağlantı kurmanız gerekir.',
+  'lumen.playlist.connectFirst':
+    'Önce yukarıdaki düğmeyle Spotify’ı bağlayın, ardından tekrar deneyin.',
+  'lumen.playlist.linkPlaceholder':
+    'https://www.deezer.com/playlist/… veya Spotify / YouTube',
+  'lumen.servarr.keepAvailabilityInSync': 'Kullanılabilirlik durumunu eşitle',
+  'lumen.servarr.musicAndTracks': 'Müzik ve parçalar',
+  'lumen.nav.podcasts': "Podcast'ler",
+  'lumen.shell.searchPodcasts': 'Podcast ara…',
+  'lumen.shell.searchSongs': 'Şarkı, albüm ve sanatçı ara…',
+  'lumen.admin.home.general': 'Genel',
+  'lumen.admin.home.requestsDiscovery': 'Talepler ve keşif',
+  'lumen.admin.home.mediaServersReaders': 'Medya sunucuları ve okuyucular',
+  'lumen.admin.home.indexersDownloads': 'Dizinleyiciler ve indirmeler',
+  'lumen.admin.home.booksAudiobooksComics':
+    'Kitaplar, sesli kitaplar ve çizgi romanlar',
+  'lumen.admin.home.softwareGames': 'Yazılımlar ve oyunlar',
+  'lumen.admin.home.system': 'Sistem',
+  'lumen.tv.monitorFutureSeasons': 'Yeni sezonları otomatik al',
+  'lumen.tv.monitorFutureSeasonsHelp':
+    "Bu talepten sonra yeni sezonları Sonarr'da takip et.",
+  'lumen.bookDetail.quotaLoading': 'Kitap talep kotası kontrol ediliyor…',
+  'lumen.bookDetail.quotaReached': 'Kitap talep kotanız doldu.',
+  'lumen.bookDetail.quotaRemaining':
+    '{limit} kitap talebi hakkınızın {remaining} tanesi kaldı.',
+  'lumen.bookDetail.quotaPeriod': 'Kota dönemi: {days} gün.',
+  'lumen.bookDetail.quotaLoadFailure':
+    'Kitap talep kotası kontrol edilemedi. Talep göndermeden önce tekrar deneyin.',
+  'lumen.bookDetail.recheckQuota': 'Kotayı tekrar kontrol et',
+  'lumen.bulkBooks.requestBibliography': 'Tüm eserleri talep et',
+  'lumen.bookDetail.viewRequestFormat': '{format} talebini görüntüle',
+  'lumen.manageBook.title': 'Kitabı yönet',
+  'lumen.manageBook.requests': 'Talepler',
+  'lumen.manageBook.bothFormats': 'E-kitap ve sesli kitap',
+  'lumen.manageBook.unknownRequester': 'Talep eden bilinmiyor',
+  'lumen.manageBook.viewRequest': 'Talebi görüntüle',
+  'lumen.manageBook.noRequests': 'Etkin talep yok.',
+  'lumen.manageBook.downloads': 'İndirmeler',
+  'lumen.manageBook.downloading': 'İndiriliyor',
+  'lumen.manageBook.noDownloads': 'Etkin indirme yok.',
+  'lumen.manageBook.openEbookService': "E-kitabı Bookshelf'te aç",
+  'lumen.manageBook.openAudiobookService': "Sesli kitabı Bookshelf'te aç",
+  'lumen.manageBook.services': 'Hizmetler',
+  'lumen.manageBook.library': 'Doğrulanmış kütüphane',
+  'lumen.manageBook.libraryPlan': 'doğrulanmış kütüphane planı',
+  'lumen.manageBook.libraryFailed': 'Kitap kopyaları doğrulanamadı',
+  'lumen.manageBook.retry': 'Tekrar kontrol et',
+  'lumen.manageBook.remove': 'Kütüphaneden sil',
+  'lumen.manageBook.confirmRemove': 'Kitap kopyaları silinsin mi?',
+  'lumen.manageBook.confirmRemoveBody':
+    'Doğrulanmış kitap kopyaları ve bunlara ait dosyalar kalıcı olarak silinecek. Bu işlem geri alınamaz.',
+  'lumen.manageBook.keep': 'Kopyaları sakla',
+  'lumen.manageBook.removed': 'Doğrulanmış kitap kopyaları silindi.',
+  'lumen.manageBook.removeFailed':
+    'Doğrulanmış kitap kopyaları silinemedi. Planı yenileyip tekrar deneyin.',
+  'lumen.manageBook.noCopies':
+    'Hizmetlerde doğrulanmış kitap kopyası bulunamadı.',
+  'lumen.manageBook.checking':
+    'Yapılandırılmış kitap servisleri kontrol ediliyor…',
+  'lumen.manageBook.close': 'Kapat',
+  'lumen.manageMedia.type.book': 'Kitap',
+  'lumen.manageMedia.type.music': 'Müzik',
+  'lumen.manageMedia.type.comic': 'Çizgi roman',
+  'lumen.manageMedia.type.magazine': 'Dergi',
+  'lumen.manageMedia.title.book': 'Kitabı yönet',
+  'lumen.manageMedia.title.music': 'Müziği yönet',
+  'lumen.manageMedia.title.comic': 'Çizgi romanı yönet',
+  'lumen.manageMedia.title.magazine': 'Dergiyi yönet',
+  'lumen.manageMedia.openService': 'Yapılandırılmış servisi aç',
+  'lumen.manageMedia.libraryPlan': 'doğrulanmış kütüphane planı',
+  'lumen.manageMedia.libraryFailed': 'Medya kopyaları doğrulanamadı',
+  'lumen.manageMedia.remove': 'Kütüphaneden sil',
+  'lumen.manageMedia.confirmRemove': '{media} kopyaları silinsin mi?',
+  'lumen.manageMedia.confirmRemoveBody':
+    'Bu işlem, doğrulanmış {media} kopyalarını ve ilgili dosyaları kalıcı olarak siler. Bu işlem geri alınamaz.',
+  'lumen.manageMedia.keep': 'Kopyaları tut',
+  'lumen.manageMedia.removed': 'Doğrulanmış {media} kopyaları silindi.',
+  'lumen.manageMedia.removeFailed':
+    'Doğrulanmış {media} kopyaları silinemedi. Planı yenileyip tekrar deneyin.',
+  'lumen.manageMedia.noCopies': 'Servislerde doğrulanmış kopya bulunamadı.',
+  'lumen.manageMedia.checking':
+    'Yapılandırılmış medya servisleri kontrol ediliyor…',
+  'lumen.manageMedia.close': 'Kapat',
+  'lumen.manageMedia.deleteRequest': 'Talebi sil',
+  'lumen.manageMedia.deleteRequestTitle': 'Talep kaydı silinsin mi?',
+  'lumen.manageMedia.deleteRequestBody':
+    'Bu işlem, devam eden işlemleri mümkünse iptal eder ve talep kaydını geçmişiyle birlikte kalıcı olarak siler.',
+  'lumen.manageMedia.keepRequest': 'Talebi tut',
+  'lumen.manageMedia.requestDeleted': 'Talep kaydı silindi.',
+  'lumen.manageMedia.requestDeleteFailed': 'Bu talep kaydı silinemedi.',
+  'lumen.bookRecommendations.seriesPart': '{series} #{position}',
+  'lumen.setup.step.defaults': 'Yeni kullanıcılar için varsayılan ayarlar',
+  'lumen.setup.libraryCount': '{count} kütüphane',
+  'lumen.mediaServerSavedItem.addButton': '{server} {list} listesine ekle',
+  'lumen.mediaServerSavedItem.addLabel':
+    '{title} içeriğini {server} {list} listesine ekle',
+  'lumen.mediaServerSavedItem.added': '{server} {list} listesine eklendi',
+  'lumen.mediaServerSavedItem.changeNotConfirmed':
+    'Kaydedilen değişiklik doğrulanamadı.',
+  'lumen.mediaServerSavedItem.favorites': 'Favoriler',
+  'lumen.mediaServerSavedItem.linkAccount': '{server} hesabını bağla',
+  'lumen.mediaServerSavedItem.linkHelp':
+    'Bu diziyi kaydetmeden önce kendi {server} hesabınızı bağlayın.',
+  'lumen.mediaServerSavedItem.loadFailed': '{server} kayıt durumu yüklenemedi.',
+  'lumen.mediaServerSavedItem.loadingButton': '{list} yükleniyor…',
+  'lumen.mediaServerSavedItem.loadingLabel': '{server} {list} yükleniyor',
+  'lumen.mediaServerSavedItem.missingHelp':
+    'Bu dizi, {server} kataloğunun erişebildiğiniz bölümünde yer almıyor.',
+  'lumen.mediaServerSavedItem.notInCatalog':
+    '{server} kataloğunun erişebildiğiniz bölümünde yer almıyor.',
+  'lumen.mediaServerSavedItem.removeButton':
+    '{server} {list} listesinden kaldır',
+  'lumen.mediaServerSavedItem.removeLabel':
+    '{title} başlığını {server} {list} listesinden kaldır',
+  'lumen.mediaServerSavedItem.removed':
+    '{server} {list} listesinden kaldırıldı',
+  'lumen.mediaServerSavedItem.retryBeforeChange':
+    '{server} kayıt durumu doğrulanamadı. Değişiklik yapmadan önce tekrar kontrol edin.',
+  'lumen.mediaServerSavedItem.retryButton': 'Kayıt durumunu tekrar kontrol et',
+  'lumen.mediaServerSavedItem.retryHelp':
+    'Tekrar kontrol etmek yalnızca mevcut kayıt durumunu gösterir; ekleme veya kaldırma işlemini yinelemez.',
+  'lumen.mediaServerSavedItem.retryLabel':
+    '{server} {list} durumunu tekrar kontrol et',
+  'lumen.mediaServerSavedItem.saveHelp':
+    'Bu dizinin tamamını {server} {list} listenize kaydedin. Bu işlem SeerrNG İzleme Listenizi veya talep durumunuzu değiştirmez.',
+  'lumen.mediaServerSavedItem.unavailableButton': '{list} kullanılamıyor',
+  'lumen.mediaServerSavedItem.unavailableLabel':
+    '{server} {list} kullanılamıyor',
+  'lumen.mediaServerSavedItem.updateFailed':
+    '{server} kayıt durumu güncellenemedi.',
+  'lumen.mediaServerSavedItem.verifyFailed': 'Kayıt durumu doğrulanamadı.',
+  'lumen.mediaServerSavedItem.watchlist': 'İzleme Listesi',
+  'lumen.readerDelivery.browseIn':
+    '{service} üzerinden {library} kitaplığına göz at',
+  'lumen.readerDelivery.ebooks': 'E-kitaplar',
+  'lumen.readerDelivery.audiobooks': 'Sesli kitaplar',
+  'lumen.readerDelivery.comics': 'Çizgi romanlar',
+  'lumen.readerDelivery.magazinePdfs': 'PDF dergiler',
+  'lumen.category.disabledForServer':
+    'Bu sunucuda {category} kategorisi devre dışı.',
+  'lumen.settings.confirmFailed':
+    'Sunucu değişikliği kabul etti ancak Lumen kaydedildiğini doğrulayamadı. Formu açık tutup tekrar deneyin.',
+  'components.Common.available': 'Mevcut',
+  'lumen.music.allSongs': '{count} şarkının tamamı',
+  'lumen.detail.discoverNavigation': 'Keşfet’teki diğer içerikler',
+  'lumen.videoRating.showAll': '{count} puanın tamamını göster',
+  'lumen.status.hdAnd4k': 'HD + 4K',
+  'lumen.detail.showAllCount': 'Tümünü göster ({count})',
+  'lumen.detail.cast': 'Oyuncular',
+  'lumen.detail.fullCastCrew': 'Tüm oyuncular ve ekip',
+  'lumen.detail.allDetails': 'Tüm ayrıntılar',
+  'lumen.detail.fewerDetails': 'Daha az ayrıntı',
+  'lumen.movie.fact.release': 'Vizyon tarihi',
+  'lumen.movie.fact.studio': 'Stüdyo',
+  'lumen.detail.castCrew': 'Oyuncular ve ekip',
+  'lumen.detail.details': 'Ayrıntılar',
+  'lumen.music.creditsDetails': 'Katkıda bulunanlar ve ayrıntılar',
+  'lumen.me.libraryTools': 'Kitaplık ve araçlar',
+  'lumen.admin.home.mediaServices': 'Medya hizmetleri',
+  'lumen.detail.allEditions': '{count} baskının tümü',
+  'lumen.detail.showFewer': 'Daha az göster',
+  'lumen.bookDetail.allNarrations': '{count} seslendirmenin tümü',
+  'lumen.bookDetail.edition': 'Baskı',
+  'lumen.bookDetail.ebookEpub': 'E-kitap · EPUB',
+  'lumen.bookDetail.pageCount': '{count} sayfa',
+  'lumen.search.suggest.queries': 'Aramalar',
+  'lumen.search.suggest.recent': 'Son aramalar',
+  'lumen.search.suggest.people': 'Kişiler',
+  'lumen.search.suggest.titles': 'Başlıklar',
+  'lumen.search.suggest.didYouMean': 'Bunu mu demek istediniz?',
+  'lumen.search.suggest.owned': 'Kitaplıkta',
+  'lumen.search.suggest.label': 'Arama önerileri',
+  'lumen.search.suggest.artists': 'Sanatçılar',
+  'lumen.search.suggest.albums': 'Albümler',
+  'lumen.search.suggest.songs': 'Şarkılar',
+  'lumen.search.suggest.shows': 'Diziler',
+  'lumen.search.top.heading': 'En iyi sonuç',
+  'lumen.search.top.person': 'Kişi',
+  'lumen.search.top.series': 'Dizi',
+  'lumen.search.top.movie': 'Film',
+  'lumen.search.top.openSeason': '{season}. sezonu aç',
+  'lumen.search.top.matches': 'Eşleşmeler',
+  'lumen.search.top.knownFor': 'Öne çıkan yapımları',
+  'lumen.search.showingResultsFor': '{term} için sonuçlar gösteriliyor',
+  'lumen.search.didYouMean': 'Bunu mu demek istediniz?',
+  'lumen.search.source.video': 'Filmler ve diziler',
+  'lumen.search.source.music': 'Müzik',
+  'lumen.search.source.authors': 'Yazarlar',
+  'lumen.search.source.magazines': 'Dergiler',
+  'lumen.search.section.podcasts': "Podcast'ler",
+  'lumen.search.source.podcasts': "Podcast'ler",
+  'lumen.member.adminOnlyTitle': 'Bu sayfa yöneticilere özel',
+  'lumen.member.adminOnlyBody':
+    'Bu sayfayı yalnızca yöneticiniz açabilir. Kullanabileceğiniz her şey Keşfet, Ara, Talepler ve Siz bölümlerinde.',
+  'lumen.member.notAvailable':
+    'Bu özellik bu sunucuda kullanılamıyor. Yöneticinize danışın.',
+  'lumen.member.askAdmin':
+    'Bu özelliği kullanmak isterseniz yöneticinize danışın.',
+  'lumen.bookRecommendations.memberUnavailable':
+    'Hesabınız için kitap önerileri ayarlanmamış. Yöneticinize danışın.',
+  'lumen.request.undo': 'Geri al',
+  'lumen.request.undone': 'Talep iptal edildi.',
+  'lumen.request.undoFailed':
+    'Talep buradan iptal edilemedi. Talepler bölümünden iptal edebilirsiniz.',
+  'lumen.request.confirmMovieTitle': '{title} için talep oluşturulsun mu?',
+  'lumen.request.confirmMovieBody': 'İndirme hemen başlar.',
+  'lumen.request.notNow': 'Şimdi değil',
+  'lumen.detail.thisMovie': 'bu film',
+  'lumen.tv.alsoGetNewSeasons': 'Yeni sezonları da yayınlandığında indir',
+  'lumen.tv.notAiredYet': 'Henüz yayınlanmadı',
+  'lumen.tv.nextEpisodes.one': 'Siz izlerken sonraki bölümü indirir',
+  'lumen.tv.nextEpisodes.many': 'Siz izlerken sonraki {count} bölümü indirir',
+  'lumen.requests.row.nextEpisode': 'Siz izlerken sonraki bölüm indirilir',
+  'lumen.requests.row.episodesAhead':
+    'Siz izlerken sonraki {count} bölümü hazır tutar',
+  'lumen.bulkBooks.inLibrary': 'Kitaplıkta',
+  'lumen.bulkBooks.requested': 'Talep edildi',
+  'lumen.bulkBooks.failedEarlier': 'Talep başarısız oldu',
+  'lumen.bulkBooks.blocked': 'Talep edilemiyor',
+  'lumen.bulkBooks.outcome.created': 'Talep edildi',
+  'lumen.bulkBooks.outcome.inLibrary': 'Zaten kitaplıkta',
+  'lumen.bulkBooks.outcome.alreadyRequested': 'Zaten talep edilmiş',
+  'lumen.bulkBooks.outcome.failedRequest': 'Önceki talebiniz başarısız oldu',
+  'lumen.bulkBooks.outcome.blocklisted': 'Talep edilemiyor',
+  'lumen.bulkBooks.outcome.editionUnavailable':
+    'Bu seslendirme mevcut değil. “Herhangi bir İngilizce anlatıcı” seçeneğini deneyin.',
+  'lumen.bulkBooks.outcome.quota': 'Talep sınırınızı aştınız',
+  'lumen.bulkBooks.outcome.notAllowed':
+    'Hesabınızla bu kitabı talep edemezsiniz',
+  'lumen.bulkBooks.outcome.unavailable':
+    'Bu kitap talep edilemedi. Daha sonra tekrar deneyin.',
+  'lumen.bulkBooks.retryFailed': 'Bu kitap için talep yeniden denenemedi',
+  'lumen.bulkBooks.retrying': 'Yeniden deneniyor',
+  'lumen.bulkBooks.retry': 'Yeniden dene',
+  'lumen.bulkBooks.narrator': 'Anlatıcı',
+  'lumen.bulkBooks.anyNarrator': 'Herhangi bir İngilizce anlatıcı',
+  'lumen.bulkBooks.sameNarrator': 'Tüm seri için aynı anlatıcı',
+  'lumen.bulkBooks.narratorCoverage':
+    '{narrator} · {total} kitaptan {covered} tanesi',
+  'lumen.bulkBooks.sameNarratorHelp':
+    'Bu anlatıcının seslendirmediği kitaplar için başka bir İngilizce anlatıcı seçilir.',
+  'lumen.cards.bookRetrying': '{title} için talep yeniden deneniyor · {format}',
+  'lumen.cards.retryFailed': 'Bu talep yeniden denenemedi',
+  'lumen.cards.retryInstead':
+    '{title} için önceki talebiniz başarısız oldu. Tekrar denemek için “Yeniden dene”yi seçin.',
+  'lumen.cards.retryBookLabel': '{title} ({format}) için talebi yeniden dene',
+  'lumen.cards.retry': 'Yeniden dene',
+  'lumen.bookDetail.retryInstead':
+    'Bu kitap için önceki talebiniz başarısız oldu. Tekrar denemek için “Yeniden dene”yi seçin.',
+  'lumen.bookDetail.retrying': '{title} için talep yeniden deneniyor',
+  'lumen.bookDetail.retryFailed': 'Bu talep yeniden denenemedi',
+  'lumen.bookDetail.askForBookAccess':
+    'Yöneticinizden kitaplara erişim isteyin',
+  'lumen.bookDetail.retryRequest': 'Talebi yeniden dene',
+  'lumen.bulkBooks.retryTitle': 'Yeniden dene: {title}',
+  'lumen.bulkBooks.outcome.editionUnavailableEbook':
+    'Bu baskı talep edilemiyor.',
+  'lumen.requests.row.queuedDetail': 'İndirme sırada ve yakında başlayacak.',
+  'lumen.member.notOnAccount':
+    'Bu özellik hesabınızda kullanılamıyor. Yöneticinize danışın.',
+  'lumen.collectors.unavailableMember':
+    'Bu özellikleri açtırmak isterseniz yöneticinize danışın.',
+  'lumen.swipe.turnedOff': 'Kaydır bu sunucuda kapalı. Yöneticinize danışın.',
+  'lumen.requestHistory.downloads.one': '{count} indirme',
+  'lumen.requestHistory.downloads.two': '{count} indirme',
+  'lumen.requestHistory.downloads.few': '{count} indirme',
+  'lumen.requestHistory.downloads.many': '{count} indirme',
+  'lumen.requestHistory.downloads.other': '{count} indirme',
+  'lumen.requestFiles.notOffered':
+    'Bu sunucuda indirme yapılamıyor. Yine de kütüphaneden içerik izleyebilir, okuyabilir veya dinleyebilirsiniz.',
+  'lumen.requestFiles.otherRequest':
+    'Bu içerik başka birinin talebiyle kütüphaneye eklendi. Yalnızca kendi taleplerinize ait dosyaları indirebildiğiniz için burada indirebileceğiniz bir dosya yok.',
+  'lumen.detail.thisSeries': 'bu dizi',
+  'lumen.requests.row.searchingDetail': 'İndirilebilecek bir kopya aranıyor.',
+  'lumen.requests.row.searchingDelayedDetail':
+    'Henüz bir kopya bulunamadı. Arama otomatik olarak sürüyor. Yeni çıkan içerikleri bulmak günler veya haftalar sürebilir.',
+  'lumen.requests.row.searchingLongDelayedDetail':
+    'Henüz bir kopya bulunamadı. Arama otomatik olarak sürüyor. Yeni çıkan içerikleri bulmak günler veya haftalar sürebilir. Bu kadar uzun süredir bekliyorsanız bir yöneticiye danışabilirsiniz.',
+  'lumen.request.confirmSeasonTitle':
+    '{title} dizisinin {season}. sezonu talep edilsin mi?',
+  'lumen.request.confirmAllSeasonsTitle':
+    '{title} dizisinin {count} sezonunun tamamı talep edilsin mi?',
+  'lumen.request.confirmSeasonRangeTitle':
+    '{title} dizisinin {start}-{end} aralığındaki sezonları talep edilsin mi?',
+  'lumen.request.confirmSeasonsListTitle':
+    '{title} dizisinin şu sezonları talep edilsin mi: {seasons}?',
+  'lumen.bookDetail.allNarrationsSearchingLong':
+    'Sesli kitabın talep edilebilen tüm seslendirmeleri talep edildi, ancak henüz bir kopya bulunamadı.',
+  'lumen.search.top.author': 'Yazar',
+  'lumen.bulkBooks.selectedOfTotal': '{total} öğenin {selected} tanesi seçili',
+  'lumen.bulkBooks.limitReached':
+    'Bir seferde en fazla {limit} öğe seçilebilir.',
+  'lumen.bookDetail.hardcover': 'Sert kapak',
+  'lumen.me.resetPreferencesListHelp': 'Şu ayarlar sıfırlanacak:',
+  'lumen.account.resetThemeOverridesQuestion':
+    'Temaya özel ayarlar sıfırlansın mı?',
+  'lumen.account.resetThemeOverridesConfirmHelp': 'Şu ayarlar sıfırlanacak:',
+  'lumen.managedMediaCategories.restoreQuestion':
+    'Sunucunun varsayılan ayarları geri yüklensin mi?',
+  'lumen.managedMediaCategories.restoreConfirmHelp': 'Şu ayarlar sıfırlanacak:',
+  'lumen.permission.manageSettingsHelp':
+    'Sunucu ayarlarına erişim sağlamaz. Bu ayarlara yalnızca yöneticiler erişebilir.',
+  'lumen.settingsSearch.placeholder': 'Ayarlarda ara…',
+  'lumen.settingsSearch.suggestions': 'Ayar önerileri',
+  'lumen.settingsSearch.matches': 'Ayarlar',
+  'lumen.settingsSearch.lookingFor': 'Aranan',
+  'lumen.settingsSearch.noMatches': 'Aramayla eşleşen ayar bulunamadı.',
+  'lumen.settingsSearch.clearRecent': 'Temizle',
+  'lumen.settingsSearch.section.overviewSetup': 'Genel bakış ve kurulum',
+  'lumen.settingsSearch.section.peopleAccess': 'Kullanıcılar ve erişim',
+  'lumen.settingsSearch.section.requestsCategories': 'Talepler ve kategoriler',
+  'lumen.settingsSearch.section.mediaServersPlayers':
+    'Medya sunucuları ve oynatıcılar',
+  'lumen.settingsSearch.section.appsServices': 'Uygulamalar ve hizmetler',
+  'lumen.settingsSearch.section.downloadsIndexers': 'İndirmeler ve dizinler',
+  'lumen.settingsSearch.section.discoveryMetadata': 'Keşif ve meta veriler',
+  'lumen.settingsSearch.section.memberExperience': 'Üye deneyimi',
+  'lumen.settingsSearch.section.notifications': 'Bildirimler',
+  'lumen.settingsSearch.section.system': 'Sistem',
+  'lumen.settingsSearch.section.account': 'Hesap',
+  'lumen.settingsSearch.section.lookLanguage': 'Görünüm ve dil',
+  'lumen.settingsSearch.section.requests': 'Talepler',
+  'lumen.settingsSearch.section.linkedAccounts': 'Bağlı hesaplar',
+  'lumen.settingsSearch.section.playback': 'Oynatma',
+  'lumen.settingsSearch.section.privacy': 'Gizlilik',
+  'lumen.settingsSearch.title.you-preferred-language-overrides':
+    'İçeriğe özel dil tercihleri',
+  'lumen.settingsSearch.title.you-watchlist-sync':
+    'İzleme listelerinden otomatik talep',
+  'lumen.settingsSearch.title.you-notification-discord': 'Discord bildirimleri',
+  'lumen.settingsSearch.title.you-notification-telegram':
+    'Telegram bildirimleri',
+  'lumen.settingsSearch.title.you-notification-pushbullet':
+    'Pushbullet bildirimleri',
+  'lumen.settingsSearch.title.you-notification-pushover':
+    'Pushover bildirimleri',
+  'lumen.settingsSearch.title.you-link-media-server':
+    'Medya sunucusu hesabını bağla',
+  'lumen.settingsSearch.title.you-media-server-info': 'Bağlı medya sunucusu',
+  'lumen.settingsSearch.title.admin-user-actions':
+    'Yerel kullanıcıları içe aktar veya oluştur',
+  'lumen.settingsSearch.title.admin-lumen-discover-rows':
+    'Varsayılan Keşfet satırları',
+  'lumen.settingsSearch.title.admin-lumen-config-json':
+    'lumen-config.json içe ve dışa aktarma',
+  'lumen.settingsSearch.title.admin-notifications-email':
+    'Sunucu e-posta bildirimleri',
+  'lumen.settingsSearch.title.admin-notifications-discord':
+    'Sunucu Discord bildirimleri',
+  'lumen.settingsSearch.title.admin-notifications-slack':
+    'Sunucu Slack bildirimleri',
+  'lumen.settingsSearch.title.admin-notifications-telegram':
+    'Sunucu Telegram bildirimleri',
+  'lumen.settingsSearch.title.admin-notifications-pushbullet':
+    'Sunucu Pushbullet bildirimleri',
+  'lumen.settingsSearch.title.admin-notifications-pushover':
+    'Sunucu Pushover bildirimleri',
+  'lumen.settingsSearch.title.admin-notifications-gotify':
+    'Sunucu Gotify bildirimleri',
+  'lumen.settingsSearch.title.admin-notifications-ntfy':
+    'Sunucu ntfy bildirimleri',
+  'lumen.settingsSearch.title.admin-notifications-webhook':
+    'Sunucu webhook bildirimleri',
+  'lumen.settingsSearch.title.admin-notifications-webpush':
+    'Sunucu web anlık bildirimleri',
+  'lumen.settingsSearch.help.you-my-profile':
+    'Hane profilinizi, talep sınırlarınızı ve son oynatma etkinliklerinizi görüntüleyin.',
+  'lumen.settingsSearch.help.you-account-settings':
+    'Hesap profilinizin tamamına, dil ayarlarınıza, talep klasörlerinize ve parola sayfanıza erişin.',
+  'lumen.settingsSearch.help.you-display-name':
+    'Profilinizde ve taleplerinizde görünen adı değiştirin.',
+  'lumen.settingsSearch.help.you-email':
+    'Yerel hesabınıza bağlı e-posta adresini güncelleyin.',
+  'lumen.settingsSearch.help.you-theme':
+    'Lumen için koyu temayı, açık temayı veya cihazınızın temasını seçin.',
+  'lumen.settingsSearch.help.you-card-title-view':
+    'Afiş kartlarındaki başlıkların yalnızca fareyle üzerine gelindiğinde mi yoksa her zaman mı görüneceğini seçin.',
+  'lumen.settingsSearch.help.you-display-language':
+    'Lumen menülerinde, düğmelerinde ve mesajlarında kullanılan dili seçin.',
+  'lumen.settingsSearch.help.you-metadata-language':
+    'Medya açıklamaları için kullanılan varsayılan meta veri dil kodunu değiştirin.',
+  'lumen.settingsSearch.help.you-regional-format':
+    'Kişisel tarih ve sayı biçimleriniz için iki harfli bir ülke kodu belirleyin.',
+  'lumen.settingsSearch.help.you-discover-region':
+    'Keşfet satırlarını belirli bir ülke veya bölgede yayımlanan içeriklere göre filtreleyin.',
+  'lumen.settingsSearch.help.you-streaming-region':
+    'İçeriklerin hangi yayın servislerinde izlenebildiğini gösterirken kullanılacak ülkeyi seçin.',
+  'lumen.settingsSearch.help.you-discover-language':
+    "Keşfet'teki içerikleri orijinal konuşma diline göre filtreleyin.",
+  'lumen.settingsSearch.help.you-preferred-language-all':
+    'Başlıklar ve açıklamalar için varsayılan dil tercihinizi belirleyin.',
+  'lumen.settingsSearch.help.you-preferred-language-overrides':
+    'Filmler, diziler, müzik veya kitaplar için meta veri dili tercihinizi ayrı ayrı değiştirin.',
+  'lumen.settingsSearch.help.you-card-titles-detail':
+    'Afiş başlıklarının görünürlüğünü filmler, diziler, albümler ve kitaplar için ayrı ayrı ayarlayın.',
+  'lumen.settingsSearch.help.you-book-home-sections':
+    "Keşfet'te gösterilen kitap ve sesli kitap satırlarını seçip sıralayın.",
+  'lumen.settingsSearch.help.you-discover-rows':
+    'Keşfet ana ekranındaki rafları tek tek gösterin veya gizleyin.',
+  'lumen.settingsSearch.help.you-reset-preferences':
+    "Lumen'deki tema, oynatma, talep ve Keşfet satırı tercihlerinizi varsayılan ayarlara döndürün.",
+  'lumen.settingsSearch.help.you-advanced-theme-overrides':
+    'Tema renklerini CSS değişkeni bazında özelleştirin veya hazır temalardan birini uygulayın.',
+  'lumen.settingsSearch.help.you-quick-request':
+    'Ayrıntı sayfasını açmadan talep göndermek için içerik afişlerinde hızlı talep düğmesini gösterin.',
+  'lumen.settingsSearch.help.you-whole-series':
+    'Sezonları tek tek seçmek yerine varsayılan olarak dizinin tüm sezonlarını talep edin.',
+  'lumen.settingsSearch.help.you-narrator-choice':
+    'Sesli kitap talep ederken tercih ettiğiniz anlatıcıyı seçmeniz istensin.',
+  'lumen.settingsSearch.help.you-request-options':
+    'Hızlı taleplerde hangi sunucunun, kalite profilinin ve kök klasörün kullanılacağı sorulsun.',
+  'lumen.settingsSearch.help.you-show-books':
+    "Kitapları ve sesli kitapları Lumen'de Keşfet'e ve arama sonuçlarına dahil edin.",
+  'lumen.settingsSearch.help.you-request-limits':
+    'Geçerli kota döneminde kaç film, dizi ve kitap talebi hakkınızın kaldığını kontrol edin.',
+  'lumen.settingsSearch.help.you-streaming-subscriptions':
+    'İçeriklerin talep edilip edilemeyeceğini belirleyen kurallar için abone olduğunuz yayın servislerini seçin.',
+  'lumen.settingsSearch.help.you-request-root-folders':
+    'Her medya hizmeti için tercih ettiğiniz hedef kök klasörü seçin.',
+  'lumen.settingsSearch.help.you-import-lists':
+    'İçerikleri otomatik olarak talep etmek için IMDb izleme listelerinizi, Goodreads raflarınızı veya Hardcover listelerinizi bağlayın.',
+  'lumen.settingsSearch.help.you-watchlist-sync':
+    'İzleme listelerinize eklediğiniz filmleri, dizileri, müzikleri, kitapları, çizgi romanları veya dergileri otomatik olarak talep edin.',
+  'lumen.settingsSearch.help.you-tv-watch-gate':
+    'Dizilerin sonraki sezonlarını izlemek için önceki sezonları bitirmenin gerekip gerekmediğini belirleyin.',
+  'lumen.settingsSearch.help.you-tv-episode-queue':
+    'Dizi izlerken sıradaki bölümlerden kaçının otomatik olarak oynatma kuyruğunda tutulacağını belirleyin.',
+  'lumen.settingsSearch.help.you-notifications':
+    'Almak istediğiniz kişisel bildirimleri seçin ve bildirim kanallarını yapılandırın.',
+  'lumen.settingsSearch.help.you-notification-email':
+    'Hangi talep ve medya olaylarının e-posta bildirimi göndereceğini seçin.',
+  'lumen.settingsSearch.help.you-notification-openpgp':
+    'Gönderilen bildirim e-postalarını şifrelemek için bir OpenPGP açık anahtarı ekleyin.',
+  'lumen.settingsSearch.help.you-notification-discord':
+    'Discord kullanıcı kimliğinizle etiketlenme ayarlarını ve hangi olaylarda bildirim alacağınızı yapılandırın.',
+  'lumen.settingsSearch.help.you-notification-telegram':
+    'Telegram sohbet kimliğinizi bağlayın ve hangi bildirimleri alacağınızı seçin.',
+  'lumen.settingsSearch.help.you-notification-pushbullet':
+    'Pushbullet erişim belirtecinizi girin ve hangi olaylarda bildirim alacağınızı seçin.',
+  'lumen.settingsSearch.help.you-notification-pushover':
+    'Pushover anahtarlarınızı, bildirim sesini ve hangi olaylarda bildirim alacağınızı ayarlayın.',
+  'lumen.settingsSearch.help.you-notification-webpush':
+    'Bu tarayıcıyı Web Push bildirimlerine abone edin ve bu bildirimleri alan cihazları yönetin.',
+  'lumen.settingsSearch.help.you-linked-accounts':
+    'Oturum açmak için bağladığınız harici sağlayıcıları ve medya sunucusu hesaplarını görüntüleyin veya bunların bağlantısını kaldırın.',
+  'lumen.settingsSearch.help.you-link-media-server':
+    'Tek oturum açma için Plex veya Jellyfin hesabınızı bu profile bağlayın.',
+  'lumen.settingsSearch.help.you-link-identity-provider':
+    'Hesabınızı bir OpenID Connect kimlik sağlayıcısına bağlayın.',
+  'lumen.settingsSearch.help.you-tracking-accounts':
+    'İzleme geçmişinizi ve keşif puanlarınızı eşitlemek için Trakt, AniList veya Simkl hesabınızı bağlayın.',
+  'lumen.settingsSearch.help.you-music-player':
+    "Parçalarda ve albümlerde Oynat'a bastığınızda hangi uygulamanın açılacağını seçin.",
+  'lumen.settingsSearch.help.you-music-previews':
+    'Müzik albümü talep etmeden önce kısa ses önizlemelerini etkinleştirin.',
+  'lumen.settingsSearch.help.you-library-tools':
+    'Medyam, İzleme listesi, Takvim, İndirmeler ve Sorunlar sayfalarına hızlı erişim bağlantıları.',
+  'lumen.settingsSearch.help.you-password':
+    'Yerel SeerrNG oturum açma parolanızı belirleyin veya değiştirin.',
+  'lumen.settingsSearch.help.you-client-tokens':
+    'Yardımcı uygulamalar veya betikler için kapsamı sınırlı kişisel API belirteçleri oluşturun.',
+  'lumen.settingsSearch.help.you-saved-client-tokens':
+    'Etkin istemci belirteçlerini gözden geçirin ve artık güvenmediklerinizi iptal edin.',
+  'lumen.settingsSearch.help.you-permissions-view':
+    'Bir yöneticinin hesabınıza verdiği izinleri inceleyin.',
+  'lumen.settingsSearch.help.you-maturity-controls':
+    'Bu hesap için yaş derecelendirmesi kısıtlamalarını ve yetişkin içeriklerine erişimi ayarlayın.',
+  'lumen.settingsSearch.help.you-media-server-info':
+    'Hesabınız için hangi medya sunucusunun yapılandırıldığını görün.',
+  'lumen.settingsSearch.help.admin-setup-guide':
+    'Medya sunucusu, kitaplık, indirme istemcisi ve hizmetlerin ilk kurulumunu adım adım tamamlayın.',
+  'lumen.settingsSearch.help.admin-general':
+    'SeerrNG kurulumunuzun adını, herkese açık URL’sini, oturum açma yöntemlerini ve varsayılan arayüz ayarlarını yapılandırın.',
+  'lumen.settingsSearch.help.admin-application-title':
+    'Sayfa başlıklarında, e-postalarda ve üst bilgilerde gösterilen sunucu adını belirleyin.',
+  'lumen.settingsSearch.help.admin-application-url':
+    'E-postalarda, davetlerde ve bildirim bağlantılarında kullanılan herkese açık temel URL’yi belirleyin.',
+  'lumen.settingsSearch.help.admin-youtube-url':
+    'Fragman bağlantılarını kendi sunucunuzda barındırdığınız bir Invidious veya YouTube arayüzünün URL’si üzerinden açın.',
+  'lumen.settingsSearch.help.admin-default-interface':
+    'Ziyaretçilerin ilk olarak hangi arayüzü göreceğini seçin: tam SeerrNG, yerleşik Lumen veya bağımsız Lumen.',
+  'lumen.settingsSearch.help.admin-enforce-default-frontend':
+    'Tüm ziyaretçileri yapılandırılmış varsayılan arayüze yönlendirin ve arayüz değiştirmelerine izin vermeyin.',
+  'lumen.settingsSearch.help.admin-lock-lumen-non-admins':
+    'Oturum açmamış ziyaretçileri ve yönetici olmayan kullanıcıları klasik SeerrNG sayfalarından yerleşik Lumen’e yönlendirin ve oturum açma sayfasındaki SeerrNG bağlantılarını gizleyin.',
+  'lumen.settingsSearch.help.admin-other-users-availability':
+    'Üyelerin diğer hesapların talep ettiği içeriklerin erişilebilirlik durumunu görüp göremeyeceğini belirleyin.',
+  'lumen.settingsSearch.help.admin-cache-images':
+    'TMDB afişlerini ve profil görsellerini SeerrNG sunucusu üzerinden sunun ve sunucuda önbelleğe alın.',
+  'lumen.settingsSearch.help.admin-version-check':
+    'SeerrNG’nin daha yeni sürümleri olup olmadığını GitHub sürümlerinden düzenli olarak kontrol edin.',
+  'lumen.settingsSearch.help.admin-api-key':
+    'Otomasyon araçlarının kullandığı sunucu genelindeki API anahtarını görüntüleyin, kopyalayın veya yeniden oluşturun.',
+  'lumen.settingsSearch.help.admin-spotify-import':
+    'Kullanıcıların Spotify çalma listelerini ve albümlerini içe aktarabilmesi için Spotify istemci kimlik bilgilerini yapılandırın.',
+  'lumen.settingsSearch.help.admin-download-path-mappings':
+    'Uzak Radarr, Sonarr, Lidarr veya Bookshelf kitaplık yollarını yerel, salt okunur bağlama noktalarıyla eşleyin.',
+  'lumen.settingsSearch.help.admin-users':
+    'Hesaplara göz atın, kullanıcıların izinlerini, kotalarını ve kategorilerini düzenleyin veya kullanıcıları kaldırın.',
+  'lumen.settingsSearch.help.admin-user-actions':
+    'Kullanıcıları doğrudan medya sunucunuzdan içe aktarın veya e-posta adresi ve parolayla oturum açılan yerel hesaplar oluşturun.',
+  'lumen.settingsSearch.help.admin-default-permissions':
+    'Yeni oluşturulan veya içe aktarılan kullanıcı hesaplarına atanacak varsayılan izin maskesini belirleyin.',
+  'lumen.settingsSearch.help.admin-local-login':
+    'Kullanıcıların e-posta adresi veya kullanıcı adı ve SeerrNG parolasıyla oturum açmasına izin verin.',
+  'lumen.settingsSearch.help.admin-media-server-login':
+    'Plex, Jellyfin veya Emby kimlik bilgileriyle oturum açmaya izin verin.',
+  'lumen.settingsSearch.help.admin-new-plex-login':
+    'Plex sunucusundaki arkadaşlar ilk kez oturum açtığında otomatik olarak hesap oluşturun.',
+  'lumen.settingsSearch.help.admin-jellyfin-quick-connect':
+    'Jellyfin kullanıcılarının parola yerine Quick Connect koduyla oturum açmasını zorunlu tutun.',
+  'lumen.settingsSearch.help.admin-restrict-admin-signin':
+    'Yönetici oturumlarını güvenilir yerel ağ alt ağlarıyla veya VPN CIDR aralıklarıyla sınırlayın.',
+  'lumen.settingsSearch.help.admin-allowed-admin-networks':
+    'Yönetici oturumu açmaya izin verilen IP adreslerini ve CIDR aralıklarını listeleyin.',
+  'lumen.settingsSearch.help.admin-age-gate':
+    'Yetişkin içeriklerini ve yüksek yaş derecelendirmesine sahip yapımları kısıtlı hesaplar için sunucu tarafında gizleyin.',
+  'lumen.settingsSearch.help.admin-age-gate-default':
+    'Yaş kısıtlamalarını, bu konuda özel bir ayar yapılmamış hesaplara otomatik olarak uygulayın.',
+  'lumen.settingsSearch.help.admin-age-gate-country':
+    'Film ve dizilerin yaş derecelendirmesinde hangi ülkenin sınıflandırma kurulunun esas alınacağını seçin.',
+  'lumen.settingsSearch.help.admin-request-defaults':
+    '4K içerik, tek tek sezonlar ve özel bölümler için genel talep kurallarını ve izleme koşullarını ayarlayın.',
+  'lumen.settingsSearch.help.admin-4k-requests':
+    '4K film ve dizi taleplerini SeerrNG kurulumunuz genelinde etkinleştirin veya devre dışı bırakın.',
+  'lumen.settingsSearch.help.admin-partial-requests':
+    'Kullanıcıların dizinin tamamı yerine tek tek sezonları talep etmesine izin verin.',
+  'lumen.settingsSearch.help.admin-special-episodes':
+    '0. sezondaki özel bölümlerin normal dizi sezonlarıyla birlikte talep edilmesine izin verin.',
+  'lumen.settingsSearch.help.admin-track-episode-availability':
+    'Medya sunucunuzla eşitlenen bölüm bazındaki erişilebilirlik durumlarını takip edin.',
+  'lumen.settingsSearch.help.admin-tv-watch-gate-global':
+    'Kullanıcıların bir dizinin sonraki sezonlarını talep etmeden önce bir önceki sezonu bitirmesini zorunlu tutun.',
+  'lumen.settingsSearch.help.admin-person-bulk-requests':
+    'Bir kişinin filmografisindeki tüm filmlerin tek seferde talep edilmesine izin verin.',
+  'lumen.settingsSearch.help.admin-default-quotas':
+    'Medya türüne göre sistem genelinde geçerli talep sınırlarını ve geriye dönük hesaplama sürelerini gün cinsinden belirleyin.',
+  'lumen.settingsSearch.help.admin-available-categories':
+    'Film, dizi, müzik, kitap, çizgi roman, dergi, yetişkin içerikleri veya yazılım kategorilerini sistem genelinde etkinleştirin ya da devre dışı bırakın.',
+  'lumen.settingsSearch.help.admin-default-user-categories':
+    'Yeni kullanıcılar için varsayılan olarak hangi medya kategorilerinin etkin olacağını seçin.',
+  'lumen.settingsSearch.help.admin-override-rules':
+    'Kurallara uyan talepleri belirli Radarr, Sonarr, Lidarr veya Bookshelf profillerine ve klasörlerine yönlendirin.',
+  'lumen.settingsSearch.help.admin-media-libraries':
+    'Plex, Jellyfin veya Emby bağlantılarını yapılandırın ve taranacak kitaplıkları seçin.',
+  'lumen.settingsSearch.help.admin-full-library-scan':
+    'Medya sunucularındaki tüm etkin kitaplıklarda içerik mevcudiyetini denetleyen tam taramayı başlatın veya iptal edin.',
+  'lumen.settingsSearch.help.admin-jellystat':
+    "Jellyfin ve Emby oynatma istatistiklerini ve izleme geçmişini göstermek için Jellystat'ı bağlayın.",
+  'lumen.settingsSearch.help.admin-navidrome':
+    "Müzik kitaplığındaki içeriklerin mevcudiyetini ve oynatma verilerini eşitlemek için Navidrome'u bağlayın.",
+  'lumen.settingsSearch.help.admin-audiobookshelf':
+    "Kitap ve sesli kitap kitaplıklarını eşitlemek ve oynatma bağlantıları sunmak için Audiobookshelf'i bağlayın.",
+  'lumen.settingsSearch.help.admin-kavita':
+    "Kitaplığınızdaki kitapları, mangaları, çizgi romanları ve dergileri eşitlemek için Kavita'yı bağlayın.",
+  'lumen.settingsSearch.help.admin-readmeabook':
+    "Sesli kitapların mevcut olup olmadığını takip etmek veya sesli kitap talep etmek için ReadMeABook'u bağlayın.",
+  'lumen.settingsSearch.help.admin-reader-delivery':
+    'Grimmory veya Bookorbit okuyucu sunucularını bağlayın ve Kobo veya OPDS okuyucu raflarını yönetin.',
+  'lumen.settingsSearch.help.admin-managed-shelves':
+    'Yönetilen Kobo koleksiyonlarını ve e-okuyucuya gönderim raflarını inceleyin ve kaldırın.',
+  'lumen.settingsSearch.help.admin-library-migration':
+    'Kitap veya sesli kitap dosyalarını BookshelfNG kök klasörleri arasında taşımadan önce işlemi önizleyin ve güvenle taşıyın.',
+  'lumen.settingsSearch.help.admin-radarr':
+    'Standart ve 4K film otomasyonu için Radarr sunucularını yapılandırın.',
+  'lumen.settingsSearch.help.admin-sonarr':
+    'Dizi ve anime otomasyonu için Sonarr sunucularını yapılandırın.',
+  'lumen.settingsSearch.help.admin-lidarr':
+    'Albüm ve müzik otomasyonu için Lidarr sunucularını yapılandırın.',
+  'lumen.settingsSearch.help.admin-aurral':
+    'Müzik parçaları, çalma listeleri ve tarayıcıda oynatma için Aurral bağlantılarını yapılandırın.',
+  'lumen.settingsSearch.help.admin-books':
+    'Kitap ve sesli kitap talepleri için BookshelfNG, Readarr, Bindery veya Bookorbit hizmetlerini yapılandırın.',
+  'lumen.settingsSearch.help.admin-lazylibrarian':
+    'E-kitap ve sesli kitap taleplerini otomatikleştirmek için LazyLibrarian sunucularını yapılandırın.',
+  'lumen.settingsSearch.help.admin-mylar':
+    'Çizgi roman sayıları ve serileri için Mylar3 hizmetlerini yapılandırın.',
+  'lumen.settingsSearch.help.admin-kapowarr':
+    'Dijital çizgi roman koleksiyonları için Kapowarr hizmetlerini yapılandırın.',
+  'lumen.settingsSearch.help.admin-backissue':
+    'Çizgi roman ve dergi sayıları için BackIssue sunucularını yapılandırın.',
+  'lumen.settingsSearch.help.admin-whisparr':
+    'Yetişkin içerikleri kategorisindeki talepler için Whisparr v3 hizmetlerini yapılandırın.',
+  'lumen.settingsSearch.help.admin-sportarr':
+    'Spor etkinlikleri ve otomatik kayıt için Sportarr bağlantılarını yapılandırın.',
+  'lumen.settingsSearch.help.admin-tunerr':
+    "Canlı TV yayın akışı kaynakları, kanal eşleştirme ve Sportarr yayın akışı eşitlemesi için Tunerr'ı bağlayın.",
+  'lumen.settingsSearch.help.admin-soulseek':
+    'Müzik edinmek için Soulseek entegrasyonunu yapılandırın.',
+  'lumen.settingsSearch.help.admin-software-acquisition':
+    'Romarr ve Questarr bağlantılarını, emülasyon kataloglarını ve Steam kitaplığını içe aktarmak için gereken kimlik bilgilerini yapılandırın.',
+  'lumen.settingsSearch.help.admin-recognition':
+    'Paylaşarak talep oluşturmayı, yerel OCR ile metin okumayı ve yüklenen ekran görüntülerini görsel yapay zekâyla eşleştirmeyi etkinleştirin.',
+  'lumen.settingsSearch.help.admin-swipe':
+    'Öneriler için Kaydır modunu etkinleştirin ve Anthropic veya OpenAI öneri modellerini yapılandırın.',
+  'lumen.settingsSearch.help.admin-prowlarr':
+    "Dizinlerde etkileşimli arama, kategori eşleştirme ve dizin sorunlarını tanılama için Prowlarr'ı bağlayın.",
+  'lumen.settingsSearch.help.admin-prowlarr-search-limits':
+    'Bir kullanıcının Prowlarr dizinlerinde dakikada yapabileceği arama sayısını sınırlayın.',
+  'lumen.settingsSearch.help.admin-download-clients':
+    "İndirmelerin durumunu anlık olarak görmek için qBittorrent, Transmission, Deluge, rTorrent, SABnzbd veya TorrentNG'yi bağlayın.",
+  'lumen.settingsSearch.help.admin-download-refresh':
+    "SeerrNG'nin ilerlemeyi güncellemek için bağlı indirme istemcilerini ne sıklıkta sorgulayacağını belirleyin.",
+  'lumen.settingsSearch.help.admin-connection-hosts':
+    "Dahili Docker veya yerel ağ hizmetlerinin URL'lerinde yeniden kullanabileceğiniz ana makine adlarını ve IP adreslerini kaydedin.",
+  'lumen.settingsSearch.help.admin-discovery-credentials':
+    'Trakt, AniList ve Simkl entegrasyonları için sunucu API kimlik bilgilerini yapılandırın.',
+  'lumen.settingsSearch.help.admin-discovery-regions':
+    'Keşfet ve yayın hizmetleri için varsayılan bölgeleri, ayrıca hangi türlerin veya bölgelerin gösterileceğini belirleyin.',
+  'lumen.settingsSearch.help.admin-automatic-blocklist':
+    "Engellenen TMDB etiketleriyle veya türleriyle eşleşen içerikleri Keşfet'te otomatik olarak gizleyin.",
+  'lumen.settingsSearch.help.admin-streaming-policy':
+    'Kullanıcılar kendi yayın hizmetlerinde zaten bulunan içerikleri talep ettiğinde talebi engelleyin veya kullanıcıyı uyarın.',
+  'lumen.settingsSearch.help.admin-curated-packs':
+    'Keşif kaynakları arasında başlık eşleştirmelerini düzelten paylaşımlı JSON paketlerini yayımlayın veya kaldırın.',
+  'lumen.settingsSearch.help.admin-metadata-video':
+    'Diziler ve animeler için meta veri kaynağı olarak TMDB veya TheTVDB’yi seçin.',
+  'lumen.settingsSearch.help.admin-metadata-music':
+    'MusicBrainz ve Cover Art Archive için eşzamanlı istek sayısını ve saniye başına istek sayısını ayarlayın.',
+  'lumen.settingsSearch.help.admin-metadata-books':
+    'Kitap taleplerini, belirttiğiniz üç harfli dil kodlarına sahip doğrulanmış baskılarla sınırlayın.',
+  'lumen.settingsSearch.help.admin-metadata-credentials':
+    'TVDB, MusicBrainz ve Cover Art Archive için isteğe bağlı API belirteçlerini veya iletişim bilgilerini girin.',
+  'lumen.settingsSearch.help.admin-member-experience':
+    'Bu kurulumun marka kimliğini, üye tercihlerinin varsayılan değerlerini, ayar kilitlerini ve Siz sayfasının görünürlüğünü yapılandırın.',
+  'lumen.settingsSearch.help.admin-lumen-signin-server':
+    'Medya sunucusunun ürün adını, oturum açma düğmelerinin düzenini ve ilgili bağlantıları özelleştirin.',
+  'lumen.settingsSearch.help.admin-lumen-login-full-seerr':
+    'Oturum açma sayfasında tam SeerrNG arayüzünü açan bir düğme gösterir. Kullanıcıların Lumen’de kalmasını istiyorsanız bu seçeneği kapatın.',
+  'lumen.settingsSearch.help.admin-lumen-branding':
+    'Lumen’in marka adını belirleyin, özel bir logo ve sekme simgesi yükleyin, logonun çerçevesini seçin.',
+  'lumen.settingsSearch.help.admin-lumen-defaults':
+    'Herkes için varsayılan temayı ve talep seçeneklerini belirleyin veya üyelerin değiştirmesini önlemek için ayarları kilitleyin.',
+  'lumen.settingsSearch.help.admin-lumen-discover-rows':
+    'Üye hesaplarında Keşfet raflarının varsayılan görünürlüğünü ve hangi raf ayarlarının kilitli olacağını belirleyin.',
+  'lumen.settingsSearch.help.admin-lumen-music-apps':
+    'Üyelerin hangi müzik oynatıcılarını (Plex, Aurral, Hearth) göreceğini ve hangisinin varsayılan olacağını seçin.',
+  'lumen.settingsSearch.help.admin-lumen-you-page':
+    'Yönetici olmayan üyeler için Siz sayfasının belirli bölümlerini veya tamamını gizleyin.',
+  'lumen.settingsSearch.help.admin-lumen-config-json':
+    'Değişiklikleri herkes için kaydedin, lumen-config.json dosyasını kopyalayın veya indirin ya da mevcut bir yapılandırma dosyasını içe aktarın.',
+  'lumen.settingsSearch.help.admin-notifications-email':
+    'E-posta bildirimleri için genel SMTP ayarlarını, gönderen kimliğini, şifrelemeyi ve PGP imzalamayı yapılandırın.',
+  'lumen.settingsSearch.help.admin-notifications-discord':
+    'Discord webhook URL’sini girin ve hangi sunucu olaylarının paylaşılacağını seçin.',
+  'lumen.settingsSearch.help.admin-notifications-slack':
+    'Slack webhook URL’sini girin ve kanala gönderilecek etkileşimli veya bilgilendirici bildirimleri yapılandırın.',
+  'lumen.settingsSearch.help.admin-notifications-telegram':
+    'Otomatik sunucu bildirimleri için Telegram bot belirtecini ve sohbet kimliğini girin.',
+  'lumen.settingsSearch.help.admin-notifications-pushbullet':
+    'Sunucu genelinde kullanılacak Pushbullet erişim belirtecini ve kanal etiketini ayarlayın.',
+  'lumen.settingsSearch.help.admin-notifications-pushover':
+    'Mobil anlık bildirimler için Pushover uygulama ve kullanıcı anahtarlarını ayarlayın.',
+  'lumen.settingsSearch.help.admin-notifications-gotify':
+    'Kendi barındırdığınız Gotify sunucusuna bağlanmak için sunucu URL’sini ve uygulama belirtecini girin.',
+  'lumen.settingsSearch.help.admin-notifications-ntfy':
+    'Bildirimleri bir ntfy sunucusunun URL’sine ve konusuna gönderin. İsterseniz kimlik doğrulama kullanın.',
+  'lumen.settingsSearch.help.admin-notifications-webhook':
+    'Bir HTTP webhook uç noktasına özel üstbilgilerle özel JSON verileri gönderin.',
+  'lumen.settingsSearch.help.admin-notifications-webpush':
+    'Bu kurulumdaki tüm kullanıcılar için tarayıcıda Web Push bildirimlerini etkinleştirin.',
+  'lumen.settingsSearch.help.admin-network':
+    'CSRF korumasını, IPv4 önceliğini, güvenilen proxy’leri, zaman aşımlarını, giden trafik proxy’sini ve HTTPS’yi yapılandırın.',
+  'lumen.settingsSearch.help.admin-csrf-protection':
+    'HTTPS kullanılırken başka sitelerden gelen ve durum değişikliğine yol açan tarayıcı isteklerini reddedin.',
+  'lumen.settingsSearch.help.admin-force-ipv4':
+    'Harici hizmetlere bağlanırken adres çözümlemede IPv4’e IPv6’dan önce öncelik verin.',
+  'lumen.settingsSearch.help.admin-trust-proxy':
+    'SeerrNG, nginx, Caddy veya Traefik arkasında çalışırken iletilen istemci üstbilgilerini dikkate alın.',
+  'lumen.settingsSearch.help.admin-api-timeout':
+    'SeerrNG’nin harici API yanıtları için en fazla kaç saniye bekleyeceğini belirleyin.',
+  'lumen.settingsSearch.help.admin-dns-cache-settings':
+    'Bellek içi DNS önbelleğini etkinleştirin ve varsayılan alt veya üst TTL sınırını değiştirin.',
+  'lumen.settingsSearch.help.admin-outbound-proxy':
+    'Hizmetlere giden HTTP ve HTTPS trafiğini bir HTTP veya SOCKS proxy’si üzerinden yönlendirin.',
+  'lumen.settingsSearch.help.admin-proxy-password':
+    'Giden trafik proxy’sinde kimlik doğrulama için kullanılan parolayı güncelleyin veya silin.',
+  'lumen.settingsSearch.help.admin-proxy-bypass':
+    'Yerel alt ağları veya listelenen ana makine adlarını giden trafik proxy’sinin dışında tutun.',
+  'lumen.settingsSearch.help.admin-https-tls':
+    'Kendinden imzalı veya özel bir sertifikayla HTTPS’yi doğrudan SeerrNG sunucusunda etkinleştirin.',
+  'lumen.settingsSearch.help.admin-jobs':
+    'Cron zamanlamalarını inceleyin, görevleri elle başlatın, duraklatın veya çalışan arka plan görevlerini iptal edin.',
+  'lumen.settingsSearch.help.admin-logs':
+    'Canlı sunucu günlüklerinde arama yapın, önem düzeyine göre filtreleyin ve günlük kayıtlarını kopyalayın.',
+  'lumen.settingsSearch.help.admin-caches':
+    'API yanıtlarının önbellekten karşılanma oranlarını izleyin ve önbellekleri tek tek temizleyin.',
+  'lumen.settingsSearch.help.admin-image-caches':
+    'Önbellekteki TMDB görsellerinin ve profil resimlerinin sayısını ve kapladıkları disk alanını kontrol edin.',
+  'lumen.settingsSearch.help.admin-dns-cache-stats':
+    'Çalışma sırasında DNS sorgu önbelleğinin ölçümlerini ve sorguların önbellekten karşılanma oranlarını inceleyin.',
+  'lumen.settingsSearch.help.admin-about':
+    'Sunucu sürümünü, commit durumunu, saat dilimini, sürüm notlarını ve katkıda bulunanları görüntüleyin.',
+  'lumen.adminSettings.lockNonAdminsTitle':
+    "Yönetici olmayan kullanıcıları Lumen'de tut",
+  'lumen.adminSettings.lockNonAdminsHelp':
+    "Oturumu açık olmayan ziyaretçileri ve yönetici olmayan kullanıcıları klasik SeerrNG sayfalarından uygulamayla birlikte gelen Lumen'e yönlendirir ve oturum açma sayfasındaki SeerrNG bağlantılarını gizler.",
+  'lumen.adminSettings.generalSettingsLink': 'Genel ayarlar',
+  'lumen.adminSettings.signInMethodsTitle': 'Oturum açma yöntemleri',
+  'lumen.adminSettings.signInMethodsHelp':
+    'Oturum açma yöntemleri (yalnızca Plex, yerel ve OpenID), Oturum açma yöntemleri ayarlarından yapılandırılır.',
+  'lumen.adminSettings.signInMethodsLink': 'Oturum açma yöntemleri',
+  'lumen.settingsSearch.help.admin-lumen-lock-non-admins':
+    "Oturumu açık olmayan ziyaretçileri ve yönetici olmayan kullanıcıları klasik SeerrNG sayfalarından uygulamayla birlikte gelen Lumen'e yönlendirir ve oturum açma sayfasındaki SeerrNG bağlantılarını gizler.",
+  'lumen.settingsSearch.help.admin-lumen-signin-methods':
+    'Oturum açma yöntemleri (yalnızca Plex, yerel ve OpenID), Oturum açma yöntemleri ayarlarından yapılandırılır.',
+  'lumen.experience.template.simple.name': 'Basit',
+  'lumen.experience.template.simple.description':
+    'Keşfet, Arama, Talepler ve Siz bölümündeki temel ayarlar. Gelişmiş araçları, seçim menülerini, puan açılır pencerelerini ve ek bölümleri gizler.',
+  'lumen.experience.template.standard.name': 'Standart',
+  'lumen.experience.template.standard.description':
+    "Lumen'in varsayılan deneyimini sunar. Kişiselleştirme açıktır ve ek kısıtlama yoktur.",
+  'lumen.experience.template.full.name': 'Tam',
+  'lumen.experience.template.full.description':
+    'Hesabın erişim izni olan tüm katalogları, Keşfet sıralarını, seçim menülerini ve Siz alt bölümlerini gösterir.',
+  'lumen.experience.menu.discoverHelp':
+    'Özenle seçilmiş içerik sıraları ve öneriler içeren ana sayfa akışı.',
+  'lumen.experience.menu.searchHelp':
+    'Arama kutusu, telefonlardaki Arama sekmesi ve /search sayfası.',
+  'lumen.experience.menu.moviesHelp':
+    "Kenar çubuğundaki Filmlere göz at seçeneği ve Keşfet'teki film filtresi.",
+  'lumen.experience.menu.seriesHelp':
+    "Kenar çubuğundaki Dizilere göz at seçeneği ve Keşfet'teki dizi filtresi.",
+  'lumen.experience.menu.booksHelp':
+    "Gezinme menüsünde, Keşfet'te ve Arama'da Kitaplar kategorisi.",
+  'lumen.experience.menu.audiobooksHelp':
+    "Gezinme menüsünde, Keşfet'te ve Arama'da Sesli kitaplar kategorisi.",
+  'lumen.experience.menu.musicHelp': 'Müzik kataloğu ve talep sayfaları.',
+  'lumen.experience.menu.podcastsHelp': 'Podcast kataloğu ve talep sayfaları.',
+  'lumen.experience.menu.comicsHelp':
+    'Çizgi roman kataloğu ve talep sayfaları.',
+  'lumen.experience.menu.magazinesHelp': 'Dergi kataloğu ve talep sayfaları.',
+  'lumen.experience.menu.gamesHelp': 'Oyun kataloğu, Oyun bulucu ve Oyunlarım.',
+  'lumen.experience.menu.softwareHelp':
+    'Oyunlar altındaki yazılım talebi seçeneği.',
+  'lumen.experience.menu.patchesHelp':
+    'ROM çevirileri ve hayran yapımı yamalar bölümü.',
+  'lumen.experience.menu.sportsHelp':
+    'Spor etkinlikleri kataloğu ve talepleri.',
+  'lumen.experience.menu.adultHelp':
+    'Yetişkin içerikleri kategorisi (hesap izni de gerekir).',
+  'lumen.experience.menu.bookRecommendationsHelp':
+    'Yapay zekâya ve kitap benzerliğine dayalı kişiselleştirilmiş kitap önerileri sayfası.',
+  'lumen.experience.menu.collectorPicksHelp':
+    'Topluluğun özenle seçtiği müzik albümleri.',
+  'lumen.experience.menu.shareHelp':
+    'İçeriği eşleştirmek için bir bağlantı veya dosya karma değeri yapıştırın.',
+  'lumen.experience.menu.requestsHelp':
+    'Talepler için gelen kutusu sekmesi ve kenar çubuğu bağlantısı.',
+  'lumen.experience.menu.followingHelp':
+    'Takip edilen sanatçılar ve yazarlar ile yakında çıkacak içeriklere ilişkin bildirimler.',
+  'lumen.experience.menu.downloadsHelp':
+    'Etkin indirme kuyruğu (ayrıca izin gerekir).',
+  'lumen.experience.menu.indexerSearchHelp':
+    'Yayımlanan sürümleri doğrudan arama (ayrıca izin gerekir).',
+  'lumen.experience.menu.issuesHelp':
+    'Bildirilen oynatma ve dosya sorunlarının listesi.',
+  'lumen.experience.menu.blocklistHelp':
+    'Engellenen içeriklerin listesi (ayrıca izin gerekir).',
+  'lumen.experience.menu.watchlistHelp':
+    'Eşitlenen izleme listesindeki içeriklerin sayfası.',
+  'lumen.experience.menu.myMediaHelp':
+    'Medya kitaplığında bulunan içeriklere göz atın.',
+  'lumen.experience.menu.swipeHelp':
+    'Hızlıca film ve dizi seçmek için kaydırılabilir kartlar.',
+  'lumen.experience.menu.watchSessionsHelp':
+    'Evdekilerle ortak izleme oturumlarında oylama.',
+  'lumen.experience.menu.recordingsHelp':
+    'Canlı TV yapılandırıldığında kullanılabilen DVR kayıtları.',
+  'lumen.experience.menu.calendarHelp':
+    'Yaklaşan bölümleri ve yeni çıkacak içerikleri gösteren takvim.',
+  'lumen.experience.menu.comingSoonHelp':
+    'Kenar çubuğunda ayrı bir Çok yakında sayfası.',
+  'lumen.experience.menu.providersHelp':
+    'Kataloğa yayın hizmetine göre filtreleyerek göz atın.',
+  'lumen.experience.menu.youHelp':
+    'Kişisel ayarlar merkezi (gizlendiğinde profil resmine tıklamak Profilim sayfasını açar).',
+  'lumen.experience.area.menu': 'Menü',
+  'lumen.experience.area.discover': 'Keşfet',
+  'lumen.experience.area.requesting': 'Talep oluşturma',
+  'lumen.experience.area.youPage': 'Siz sayfası',
+  'lumen.experience.area.settings': 'Ayarlar',
+  'lumen.experience.membersSee': 'Üyelerin gördükleri',
+  'lumen.experience.hidden': 'Gizli',
+  'lumen.experience.changed': 'Değiştirildi',
+  'lumen.experience.revertChoice': 'Değişikliği geri al',
+  'lumen.experience.profileName': 'Profil adı',
+  'lumen.experience.basedOn': 'Temel şablon: {template}',
+  'lumen.experience.previewAs': '{name} olarak önizle',
+  'lumen.experience.resetToTemplate': '{template} şablonuna dön',
+  'lumen.experience.overridesIntro':
+    'Bu değişiklikler, {profile} profilinin ayarlarına ek olarak yalnızca bu kişi için geçerlidir.',
+  'lumen.experience.clearChanges': 'Değişiklikleri temizle',
+  'lumen.experience.areasLabel': 'Deneyim alanları',
+  'lumen.experience.discover.configuredShelves':
+    'Yapılandırılmış Keşfet rafları',
+  'lumen.experience.discover.configuredShelvesHelp':
+    'Keşfet sayfasında yöneticinin yapılandırdığı özel satırlar.',
+  'lumen.experience.discover.bookShelves': 'Kitap ve sesli kitap rafları',
+  'lumen.experience.discover.bookShelvesHelp':
+    'Keşfet sayfasında gösterilen kişisel okuma rafları.',
+  'lumen.experience.discover.ratingsPopover':
+    'Kartlarda puan ayrıntısı pencereleri',
+  'lumen.experience.discover.ratingsPopoverHelp':
+    'Film ve dizi kartlarındaki puan rozetine dokununca veya imleci üzerine getirince gösterilen ayrıntılar.',
+  'lumen.experience.requesting.serverQualityPicker':
+    'Sunucu, kalite ve 4K seçimi',
+  'lumen.experience.requesting.serverQualityPickerHelp':
+    'Yetkili üyelerin Radarr/Sonarr/Readarr sunucularını, 4K veya HD çözünürlüğü, kalite profillerini ve kök klasörleri seçmesine izin verin.',
+  'lumen.experience.requesting.seasonPicker': 'Sezon ve bölüm seçimi',
+  'lumen.experience.requesting.seasonPickerHelp':
+    'Dizilerde her sezon için onay kutusu ve Sezonları seç düğmelerini gösterin (gizlendiğinde dizinin tamamı talep edilir).',
+  'lumen.experience.requesting.narratorChoice': 'Sesli kitap anlatıcısı seçimi',
+  'lumen.experience.requesting.narratorChoiceHelp':
+    'Üyelerden sesli kitap talep etmeden önce hangi anlatıcının seslendirdiği sürümü istediklerini seçmelerini isteyin.',
+  'lumen.experience.requesting.quickRequest': 'Afişlerden hızlı talep',
+  'lumen.experience.requesting.quickRequestHelp':
+    'İmleç afişin üzerine geldiğinde ve dokunmatik ekranlardaki kartlarda hızlı talep düğmelerini gösterin.',
+  'lumen.experience.requesting.quickRequestOptions':
+    'Hızlı talep seçenekleri paneli',
+  'lumen.experience.requesting.quickRequestOptionsHelp':
+    'Afişten hızlı talep oluştururken tek dokunuşla varsayılanları kullanmak yerine sunucu ve klasör seçimini sorun.',
+  'lumen.experience.youPage.showPage': 'Siz sayfası ve sekmesi',
+  'lumen.experience.youPage.showPageHelp':
+    'Bu ayar kapalıyken Siz sekmesi görünmez ve profil resmine tıklamak Profilim sayfasını açar.',
+  'lumen.experience.defaultTheme': 'Başlangıç teması',
+  'lumen.experience.defaultThemeHelp':
+    'Üye kendi temasını seçene kadar kullanılır.',
+  'lumen.experience.filterSettings': 'Kişisel ayarları filtrele',
+  'lumen.experience.sectionTitle': 'Deneyim profilleri',
+  'lumen.experience.sectionHelp':
+    'Üyelerin profillerine göre neleri göreceğini belirleyin. Yöneticiler, önizleme dışında her zaman her şeyi görür.',
+  'lumen.experience.backToProfiles': 'Deneyim profillerine dön',
+  'lumen.experience.resetDone':
+    '{template} şablonunun varsayılan ayarlarına dönüldü.',
+  'lumen.experience.customBase': 'Özel',
+  'lumen.experience.onePerson': '1 kişi',
+  'lumen.experience.peopleCount': '{count} kişi',
+  'lumen.experience.defaultBadge': 'Herkes için varsayılan',
+  'lumen.experience.edit': 'Düzenle',
+  'lumen.experience.makeDefault': 'Varsayılan yap',
+  'lumen.experience.rename': 'Yeniden adlandır',
+  'lumen.experience.duplicate': 'Çoğalt',
+  'lumen.experience.copyName': '{name} kopyası',
+  'lumen.experience.delete': 'Sil',
+  'lumen.experience.templatesHeading': 'Yerleşik şablonlar',
+  'lumen.experience.templatesHelp':
+    'Şablonlar doğrudan düzenlenemez. Kendi profilinizi oluşturmak için bir şablonu temel alın.',
+  'lumen.experience.useAsStartingPoint': 'Temel al',
+  'lumen.experience.newFromTemplateTitle': 'Profil oluştur',
+  'lumen.experience.renameTitle': 'Profili yeniden adlandır',
+  'lumen.experience.duplicateTitle': 'Profili çoğalt',
+  'lumen.experience.newFromTemplateBody':
+    'Yeni profile, Kullanıcılar sayfasında kolayca tanıyabileceğiniz bir ad verin.',
+  'lumen.experience.renameBody':
+    'Bu profile atanmış üyeler aynı profilde kalır.',
+  'lumen.experience.duplicateBody':
+    'Aynı ayarlara sahip, düzenlenebilir bir kopya oluşturur.',
+  'lumen.experience.saveName': 'Adı kaydet',
+  'lumen.experience.createProfile': 'Profil oluştur',
+  'lumen.experience.cancel': 'İptal',
+  'lumen.experience.deleteTitle': '{name} silinsin mi?',
+  'lumen.experience.deleteMoveBody':
+    'Şu anda {count} kişi {name} profilini kullanıyor. Önce bu kişilerin hangi profile taşınacağını seçin.',
+  'lumen.experience.deleteEmptyBody':
+    "Bu işlem {name} profilini Lumen'den kaldırır.",
+  'lumen.experience.movePeopleTo': 'Kişilerin taşınacağı profil',
+  'lumen.experience.assignmentsSaved': 'Deneyim ayarları güncellendi.',
+  'lumen.experience.assignmentsSaveFailed': 'Deneyim ayarları kaydedilemedi.',
+  'lumen.experience.bulkToolbarAria': 'Toplu deneyim profili atama',
+  'lumen.experience.selectAll': 'Tümü',
+  'lumen.experience.selectJoinedMonth': 'Bu ay katılanlar',
+  'lumen.experience.selectHasChanges': 'Değişiklik olanlar',
+  'lumen.experience.onProfilePick': 'Profile göre',
+  'lumen.experience.selectOnProfileAria':
+    'Belirli bir profili kullanan kişileri hızlıca seç',
+  'lumen.experience.chooseProfile': 'Profil seç…',
+  'lumen.experience.onProfileOption': '{name} profilindekiler',
+  'lumen.experience.clearSelection': 'Seçimi temizle',
+  'lumen.experience.setProfileAction': 'Profil ata…',
+  'lumen.experience.profilePlusOneChange': '{name} + 1 değişiklik',
+  'lumen.experience.profilePlusChanges': '{name} + {count} değişiklik',
+  'lumen.experience.selectPerson': '{name} adlı kişiyi seç',
+  'lumen.experience.adminSeesAll': 'Yönetici · her şeyi görür',
+  'lumen.experience.personProfileAria': '{name} için deneyim profili',
+  'lumen.experience.customise': 'Özelleştir',
+  'lumen.experience.bulkConfirmOne': '{profile} profilini 1 kişiye ata',
+  'lumen.experience.bulkConfirm': '{profile} profilini {count} kişiye ata',
+  'lumen.experience.bulkTitle': 'Deneyim profili ata',
+  'lumen.experience.bulkBodyOne':
+    'Seçilen 1 kişi için deneyim profilini seçin.',
+  'lumen.experience.bulkBody':
+    'Seçilen {count} kişi için deneyim profilini seçin.',
+  'lumen.experience.targetProfile': 'Profil',
+  'lumen.experience.keepCustomChanges': 'Özel ayarları koru',
+  'lumen.experience.keepCustomChangesHelp':
+    'Her kişinin ayrı ayrı özelleştirdiği ayarları yeni profilde korur.',
+  'lumen.experience.clearCustomChanges': 'Özel ayarları temizle',
+  'lumen.experience.clearCustomChangesHelp':
+    'Seçilen kişilerin tüm ayarlarını yeni profilin varsayılanlarına sıfırlar.',
+  'lumen.experience.preview.bannerAria': 'Deneyim önizleme denetimleri',
+  'lumen.experience.preview.banner': '{name} olarak önizliyorsunuz',
+  'lumen.experience.preview.exit': 'Çık',
+  'lumen.experience.featureHidden': 'Deneyim profiliniz bu bölümü gizliyor.',
+  'lumen.experience.migrationFailed':
+    'Deneyim profilleri lumen-config.json dosyasından içe aktarılamadı.',
+  'lumen.experience.loadFailed':
+    'Sunucudaki deneyim profilleri yüklenemedi. Mevcut profil atamalarını kaybetmemek için profilleri düzenlemeden önce tekrar deneyin.',
+  'lumen.experience.maxProfilesReached':
+    'En fazla 50 profil oluşturabilirsiniz.',
+  'lumen.admin.nav.overviewHome': 'Genel bakış ve kurulum',
+  'lumen.admin.dest.requestRules': 'Talep kuralları ve varsayılanlar',
+  'lumen.admin.dest.ageRating': 'Yaş sınıflandırması',
+  'lumen.admin.dest.aiProvider': 'Yapay zekâ sağlayıcısı',
+  'lumen.admin.dest.requestLimits': 'Talep sınırları',
+  'lumen.adminRail.aria': 'Yönetim bölümleri',
+  'lumen.adminRail.sectionsButton': 'Bölümler',
+  'lumen.adminRail.moreTools': 'Araçlar ve ilgili sayfalar',
+  'lumen.adminRail.canonical': 'Ana sayfa',
+  'lumen.adminRail.summary.overview':
+    'Kurulum kontrol listesi, hizmetlerin genel durumu, son sorunlar ve sunucu kimliği.',
+  'lumen.adminRail.summary.people':
+    'Hesapları, izinleri, varsayılan yaş sınıflandırmalarını ve varsayılan talep sınırlarını yönetin.',
+  'lumen.adminRail.summary.requests':
+    'Sunucunun talep kurallarını, etkin medya kategorilerini ve hedef değiştirme kurallarını yönetin.',
+  'lumen.adminRail.summary.mediaServers':
+    'Plex, Jellyfin, Emby, okuma ve müzik sunucularını izleyin ve yapılandırın.',
+  'lumen.adminRail.summary.apps':
+    'Radarr, Sonarr, Lidarr, Aurral, Bookshelf, çizgi romanlar, canlı TV, yazılımlar ve araçlar için anlık durum ve ayarlar.',
+  'lumen.adminRail.summary.downloads':
+    'İndirme istemcilerini, Prowlarr dizin kapsamını ve yeniden kullanılabilir yerel ağ ana makine adlarını takip edin.',
+  'lumen.adminRail.summary.discovery':
+    'Trakt, AniList ve Simkl entegrasyonlarını, bölgeleri, meta veri sağlayıcılarını ve ortak yapay zekâ sağlayıcısı ayarlarını yapılandırın.',
+  'lumen.adminRail.summary.experience':
+    'Deneyim profilleri, üye menülerinin görünürlüğü, marka ayarları, varsayılanlar ve lumen-config.json.',
+  'lumen.adminRail.summary.notifications':
+    'E-posta, Discord, Slack, Telegram ve anlık bildirim kanalları dahil olmak üzere tüm sunucunun bildirim hizmetlerini yapılandırın.',
+  'lumen.adminRail.summary.system':
+    'Ağ güvenliği, ters vekil sunucu, HTTPS, zamanlanmış görevler, günlükler, önbellekler ve sunucu sürüm bilgileri.',
+  'lumen.adminRail.page.overviewHome':
+    'Kurulum kontrol listesini, hizmetlerin anlık durum özetini ve son sorunları görüntüleyin.',
+  'lumen.adminRail.page.setupGuide':
+    'Sunucunun ilk kurulumunu adım adım tamamlayın.',
+  'lumen.adminRail.page.general':
+    "Uygulama adı, herkese açık URL, API anahtarı, Spotify'dan içe aktarma ve dosya yolu eşlemeleri.",
+  'lumen.adminRail.page.users':
+    'Kullanıcı hesaplarını, kullanıcıya özel izinleri, kotaları ve deneyim profillerini yönetin.',
+  'lumen.adminRail.page.ageRating':
+    'Sunucu genelindeki yaş kısıtlamalarını, yaş derecelendirmesi sınırlarını ve yetişkin içeriklerinin görünürlüğünü buradan yönetin.',
+  'lumen.adminRail.page.requestLimits':
+    'Tüm medya kategorileri için sunucu genelinde geçerli varsayılan talep kotalarını buradan yönetin.',
+  'lumen.adminRail.page.requests':
+    '4K, kısmi dizi talepleri, özel bölümler, izleme koşulları, yayın politikası ve yeni kullanıcı varsayılanlarını buradan yönetin.',
+  'lumen.adminRail.page.categories':
+    'Medya kategorilerini sunucu genelinde ve yeni hesaplar için etkinleştirin veya devre dışı bırakın.',
+  'lumen.adminRail.page.overrideRules':
+    'Kurallarla eşleşen talepleri belirli kalite profillerine, klasörlere ve etiketlere yönlendirin.',
+  'lumen.adminRail.page.mediaLibraries':
+    'Plex, Jellyfin, Emby ve Tautulli bağlantılarını ve kitaplık taramalarını yapılandırın.',
+  'lumen.adminRail.page.jellystat':
+    "Jellyfin ve Emby izleme istatistikleri için Jellystat'ı bağlayın.",
+  'lumen.adminRail.page.navidrome':
+    "Müzik kitaplığında hangi içeriklerin bulunduğunu ve çalma verilerini eşitlemek için Navidrome'u bağlayın.",
+  'lumen.adminRail.page.audiobookshelf':
+    "Kitap, sesli kitap ve podcast kitaplıklarını eşitlemek için Audiobookshelf'i bağlayın.",
+  'lumen.adminRail.page.kavita':
+    "Çizgi roman, manga, dergi ve e-kitap kitaplıklarını eşitlemek için Kavita'yı bağlayın.",
+  'lumen.adminRail.page.readmeabook':
+    "Sesli kitap taleplerini takip etmek ve karşılamak için ReadMeABook'u bağlayın.",
+  'lumen.adminRail.page.readerDelivery':
+    "Grimmory veya BookOrbit'i bağlayın, Kobo ve OPDS okuma raflarını yönetin.",
+  'lumen.adminRail.page.libraryMigration':
+    'BookshelfNG yazar klasörlerini kök klasörler arasında taşımadan önce önizleyin ve taşıyın.',
+  'lumen.adminRail.page.radarr':
+    'Standart ve 4K filmleri edinmek için kullanılan sunucu örnekleri.',
+  'lumen.adminRail.page.sonarr':
+    'Dizi ve anime edinmek için kullanılan sunucu örnekleri.',
+  'lumen.adminRail.page.lidarr':
+    'Albüm ve sanatçı içeriklerini edinmek için kullanılan sunucu örnekleri.',
+  'lumen.adminRail.page.aurral':
+    'Parça talepleri, çalma listeleri ve tarayıcıda müzik çalma.',
+  'lumen.adminRail.page.readarr':
+    'BookshelfNG, Readarr, Bindery ve BookOrbit hedefleri.',
+  'lumen.adminRail.page.lazylibrarian':
+    'Otomatik e-kitap ve sesli kitap edinme.',
+  'lumen.adminRail.page.mylar': 'Çizgi roman serileri ve sayıları edinme.',
+  'lumen.adminRail.page.kapowarr': 'Dijital çizgi roman koleksiyonları.',
+  'lumen.adminRail.page.backissue': 'Dergi ve çizgi roman sayıları edinme.',
+  'lumen.adminRail.page.whisparr':
+    'Yetişkin içerikleri edinmek için kullanılan sunucular.',
+  'lumen.adminRail.page.sportarr': 'Spor etkinliklerini planlama ve edinme.',
+  'lumen.adminRail.page.tunerr':
+    'Canlı TV yayın akışı kaynakları, kanallar ve DVR kayıtları.',
+  'lumen.adminRail.page.soulseek': 'slskdN ile eşler arası müzik edinme.',
+  'lumen.adminRail.page.softwareAcquisition':
+    "Romarr, Questarr, emülasyon katalogları ve Steam'den içe aktarma.",
+  'lumen.adminRail.page.recognition':
+    'Paylaşarak talep oluşturma, yerel OCR ve ekran görüntüsü sınırları.',
+  'lumen.adminRail.page.swipe':
+    'Kaydır öneri kartları için açma ve kapatma ayarları.',
+  'lumen.adminRail.page.downloadClients':
+    'qBittorrent, Transmission, Deluge, rTorrent, SABnzbd ve TorrentNG istemcilerini bağlayın.',
+  'lumen.adminRail.page.prowlarr':
+    'Dizin arama bağlantısı, istek sınırları, kategori eşlemeleri ve tanılama.',
+  'lumen.adminRail.page.connectionHosts':
+    'Hizmet bağlantılarında yeniden kullanılabilen dahili Docker ve yerel ağ ana makine adları.',
+  'lumen.adminRail.page.discovery':
+    'Trakt, AniList ve Simkl erişim bilgileri, varsayılan bölgeler, Engelleme Listeleri ve kimlik paketleri.',
+  'lumen.adminRail.page.metadata':
+    'TVDB, TMDB, MusicBrainz ve Hardcover ayarları, kitap dili kuralları ve erişim bilgileri.',
+  'lumen.adminRail.page.ai':
+    'Anthropic ve OpenAI uyumlu yapay zekâyla sıralama ve görsel tanıma için merkezi ayarlar.',
+  'lumen.adminRail.page.lumen':
+    'Deneyim profillerini, marka görünümünü, oturum açma kilitlerini, müzik uygulamalarını ve varsayılan ayarları yönetin.',
+  'lumen.adminRail.page.notifications':
+    'SMTP e-posta, Discord, Slack, Telegram, Gotify, ntfy, Pushover ve Web Push bildirimlerini yapılandırın.',
+  'lumen.adminRail.page.network':
+    'CSRF koruması, güvenilen proxy, yönetim erişimine izin verilen ağlar, giden bağlantı proxy’si ve TLS.',
+  'lumen.adminRail.page.jobs':
+    'Zamanlamaları inceleyin, görevleri elle çalıştırın veya arka plandaki eşitlemeleri duraklatın.',
+  'lumen.adminRail.page.logs':
+    'Sunucu günlüklerinde arama yapın ve kayıtları önem düzeyine göre filtreleyin.',
+  'lumen.adminRail.page.caches':
+    'API, görsel ve DNS önbelleklerini inceleyin ve temizleyin.',
+  'lumen.adminRail.page.about':
+    'Sunucu sürümü, veri dizini istatistikleri, sürüm notları ve katkıda bulunanlar.',
+  'lumen.serviceStatus.heading': 'Hizmetler ve anlık durum',
+  'lumen.serviceStatus.connected': 'Bağlı',
+  'lumen.serviceStatus.needsAttention': 'İlgilenilmesi gerekiyor',
+  'lumen.serviceStatus.off': 'Kapalı',
+  'lumen.serviceStatus.checking': 'Kontrol ediliyor…',
+  'lumen.serviceStatus.refreshing': 'Hizmetler kontrol ediliyor…',
+  'lumen.serviceStatus.refresh': 'Durumu yenile',
+  'lumen.serviceStatus.notChecked': 'Henüz kontrol edilmedi',
+  'lumen.serviceStatus.lastCheck': 'Son kontrol: {time}',
+  'lumen.serviceStatus.note.checking': 'Durum kontrol ediliyor…',
+  'lumen.serviceStatus.note.notSetUp': 'Henüz yapılandırılmadı.',
+  'lumen.serviceStatus.note.disabled': 'Devre dışı.',
+  'lumen.serviceStatus.note.configured': 'Yapılandırıldı ve kullanıma hazır.',
+  'lumen.serviceStatus.note.instanceOne': '1 sunucu yapılandırıldı',
+  'lumen.serviceStatus.note.instancesMany': '{count} sunucu yapılandırıldı',
+  'lumen.serviceStatus.note.libraryOne': '1 kitaplık etkin',
+  'lumen.serviceStatus.note.librariesMany': '{count} kitaplık etkin',
+  'lumen.serviceStatus.note.noLibrariesEnabled': 'Etkin kitaplık bulunamadı.',
+  'lumen.serviceStatus.note.clientHealthyOne': '1 etkin istemci yanıt veriyor',
+  'lumen.serviceStatus.note.clientsHealthyMany':
+    '{count} etkin istemci yanıt veriyor',
+  'lumen.serviceStatus.note.clientFailing':
+    'Bir veya daha fazla indirme istemcisi anlık kontrolden geçemedi.',
+  'lumen.serviceStatus.note.prowlarrHealthyOne':
+    'Arama yapılabilen 1 dizin etkin',
+  'lumen.serviceStatus.note.prowlarrHealthyMany':
+    'Arama yapılabilen {count} dizin etkin',
+  'lumen.serviceStatus.note.prowlarrIssue':
+    'Dizin tanılamasında bir sorun saptandı.',
+  'lumen.serviceStatus.note.needsConfig':
+    'Yapılandırmanın gözden geçirilmesi gerekiyor.',
+  'lumen.serviceStatus.note.syncError':
+    'Eşitleme sırasında bir hata bildirildi.',
+  'lumen.serviceStatus.note.unreachable': 'Durum şu anda kontrol edilemedi.',
+  'lumen.serviceCard.mediaLibraries.name':
+    'Medya sunucusu (Plex / Jellyfin / Emby)',
+  'lumen.serviceCard.mediaLibraries.summary':
+    'Kitaplıklar, eşitleme durumu ve Tautulli bağlantısı.',
+  'lumen.serviceCard.jellystat.name': 'Jellystat',
+  'lumen.serviceCard.jellystat.summary':
+    'Jellyfin ve Emby oynatma istatistikleri.',
+  'lumen.serviceCard.navidrome.name': 'Navidrome',
+  'lumen.serviceCard.navidrome.summary':
+    'Müzik kitaplığının eşitlenmesi ve oynatma durumu.',
+  'lumen.serviceCard.audiobookshelf.name': 'Audiobookshelf',
+  'lumen.serviceCard.audiobookshelf.summary':
+    'Kitap ve sesli kitap kitaplıklarının eşitlenmesi.',
+  'lumen.serviceCard.kavita.name': 'Kavita',
+  'lumen.serviceCard.kavita.summary':
+    'Çizgi roman, manga ve dergi kitaplıklarının eşitlenmesi.',
+  'lumen.serviceCard.readmeabook.name': 'ReadMeABook',
+  'lumen.serviceCard.readmeabook.summary':
+    'Sesli kitap taleplerinin yönetimi ve takibi.',
+  'lumen.serviceCard.readerDelivery.name': 'E-okuyucuya gönderim',
+  'lumen.serviceCard.readerDelivery.summary':
+    'Grimmory, BookOrbit ve yönetilen Kobo rafları.',
+  'lumen.serviceCard.radarr.name': 'Radarr',
+  'lumen.serviceCard.radarr.summary': 'Film edinme sunucuları.',
+  'lumen.serviceCard.sonarr.name': 'Sonarr',
+  'lumen.serviceCard.sonarr.summary': 'Dizi ve anime edinme sunucuları.',
+  'lumen.serviceCard.lidarr.name': 'Lidarr',
+  'lumen.serviceCard.lidarr.summary': 'Albüm edinme sunucuları.',
+  'lumen.serviceCard.aurral.name': 'Aurral',
+  'lumen.serviceCard.aurral.summary':
+    'Müzik parçaları, çalma listeleri ve oynatma.',
+  'lumen.serviceCard.readarr.name':
+    'Kitap ve sesli kitap (Bookshelf / Readarr)',
+  'lumen.serviceCard.readarr.summary':
+    'Kitap ve sesli kitap otomasyon sunucuları.',
+  'lumen.serviceCard.lazylibrarian.name': 'LazyLibrarian',
+  'lumen.serviceCard.lazylibrarian.summary':
+    'Kitap ve sesli kitapların otomatik olarak alınması.',
+  'lumen.serviceCard.mylar.name': 'Mylar',
+  'lumen.serviceCard.mylar.summary':
+    'Çizgi roman serileri ve sayıları için otomasyon.',
+  'lumen.serviceCard.kapowarr.name': 'Kapowarr',
+  'lumen.serviceCard.kapowarr.summary': 'Dijital çizgi roman ciltleri.',
+  'lumen.serviceCard.backissue.name': 'BackIssue',
+  'lumen.serviceCard.backissue.summary':
+    'Dergi ve diğer süreli yayınların sayıları.',
+  'lumen.serviceCard.whisparr.name': 'Whisparr',
+  'lumen.serviceCard.whisparr.summary':
+    'Yetişkin içeriklerini edinme sunucuları.',
+  'lumen.serviceCard.sportarr.name': 'Sportarr',
+  'lumen.serviceCard.sportarr.summary':
+    'Spor etkinliklerinin planlanması ve kaydedilmesi.',
+  'lumen.serviceCard.tunerr.name': 'Tunerr',
+  'lumen.serviceCard.tunerr.summary':
+    'Canlı TV yayın rehberi akışları ve kanal alıcısı.',
+  'lumen.serviceCard.soulseek.name': 'Soulseek (slskdN)',
+  'lumen.serviceCard.soulseek.summary': 'Eşler arası müzik parçası talepleri.',
+  'lumen.serviceCard.softwareAcquisition.name': 'Yazılım edinme',
+  'lumen.serviceCard.softwareAcquisition.summary':
+    'Romarr, Questarr, emülasyon katalogları ve Steam’den içe aktarma.',
+  'lumen.serviceCard.recognition.name': 'Paylaşım ve görüntü tanıma',
+  'lumen.serviceCard.recognition.summary':
+    'Paylaşarak talep oluşturma ve yerel OCR.',
+  'lumen.serviceCard.swipe.name': 'Kaydırma modu',
+  'lumen.serviceCard.swipe.summary':
+    'Önerileri kaydırarak değerlendirebileceğiniz etkileşimli mod.',
+  'lumen.serviceCard.downloadClients.name': 'İndirme istemcileri',
+  'lumen.serviceCard.downloadClients.summary':
+    'Yapılandırılmış torrent ve NZB istemcilerinin anlık kuyruk durumu.',
+  'lumen.serviceCard.prowlarr.name': 'Prowlarr',
+  'lumen.serviceCard.prowlarr.summary':
+    'Dizinlerde arama kapsamı ve dizin sağlığı tanılaması.',
+  'lumen.adminOverview.title': 'Genel bakış ve kurulum',
+  'lumen.adminOverview.subtitle':
+    'Kurulum ilerlemesi, hizmetlerin anlık durumu ve son sunucu sorunları.',
+  'lumen.adminOverview.checklistTitle': 'Kurulum kontrol listesi',
+  'lumen.adminOverview.checklistProgress':
+    '{total} kurulum adımından {done} tanesi tamamlandı',
+  'lumen.adminOverview.setUp': 'Kur',
+  'lumen.adminOverview.servicesTitle': 'Hizmet durumu',
+  'lumen.adminOverview.problemsTitle': 'Son sorunlar',
+  'lumen.adminOverview.updateAvailable': 'Sunucu güncellemesi var',
+  'lumen.adminOverview.updateHelp':
+    'Sürüm ayrıntılarına SeerrNG hakkında sayfasından bakın.',
+  'lumen.adminOverview.serverError': 'Sunucu hatası',
+  'lumen.adminOverview.noProblems':
+    'Yakın zamanda herhangi bir sorun tespit edilmedi.',
+  'lumen.adminOverview.checkingProblems':
+    'Sunucunun son durumu ve günlükleri kontrol ediliyor…',
+  'lumen.adminOverview.check.mediaServer':
+    'Medya sunucusunu bağlayın ve kitaplıkları etkinleştirin',
+  'lumen.adminOverview.check.general':
+    'Sunucu adını ve genel erişim adresini ayarlayın',
+  'lumen.adminOverview.check.categories':
+    'Etkin medya kategorilerini ve talep kurallarını seçin',
+  'lumen.adminOverview.check.apps':
+    'En az bir içerik edinme uygulaması bağlayın',
+  'lumen.adminOverview.check.downloads':
+    'İndirme istemcilerini veya Prowlarr dizinlerini bağlayın',
+  'lumen.ageRating.title': 'Yaş derecelendirmesi',
+  'lumen.ageRating.subtitle':
+    'Sunucu genelindeki varsayılan yaş kısıtlamalarını, yaş derecelendirmesi üst sınırlarını ve TMDB’de yetişkin içeriklerinin keşfini tek yerden yönetin.',
+  'lumen.ageRating.what': 'yaş derecelendirmesi ayarları',
+  'lumen.ageRating.loading': 'Yaş derecelendirmesi ayarları yükleniyor…',
+  'lumen.ageRating.adultTitle': 'Arama ve Keşfet’te yetişkin içerikleri',
+  'lumen.ageRating.adultHelp':
+    'Yetişkin içeriklerinin TMDB arama ve keşif sonuçlarında görünüp görünmeyeceğini belirler. Yaş kısıtlaması olan hesaplar bu içeriklere yine erişemez.',
+  'lumen.ageRating.saveAdult': 'Yetişkin içerik ayarını kaydet',
+  'lumen.ageRating.adultSaved': 'Yetişkin içerik ayarı kaydedildi.',
+  'lumen.ageRating.adultSaveFailure': 'Yetişkin içerik ayarı kaydedilemedi.',
+  'lumen.ageRating.adultConfirmFailure':
+    'Kaydedilen yetişkin içerik ayarı doğrulanamadı.',
+  'lumen.ageRating.overridesTitle': 'Kullanıcıya özel ayarlar',
+  'lumen.ageRating.overridesHelp':
+    'Varsayılan yaş kısıtlamasını ve film ya da dizi yaş derecelendirmesi üst sınırlarını Kullanıcılar bölümünde her kullanıcının profilinden değiştirebilirsiniz.',
+  'lumen.ageRating.manageUsers': 'Kullanıcı kısıtlamalarını yönet',
+  'lumen.ageRating.openCanonical': 'Yaş Sınıflandırması’nda yönet',
+  'lumen.ageRating.instanceDefaultsLink':
+    'Sunucunun varsayılan yaş sınıflandırması ayarlarını görüntüle',
+  'lumen.requestLimits.subtitle':
+    'Tüm medya kategorileri için sunucu genelinde geçerli varsayılan talep kotaları buradan yönetilir.',
+  'lumen.requestLimits.what': 'talep sınırları',
+  'lumen.requestLimits.overridesTitle': 'Kullanıcıya özel kotalar',
+  'lumen.requestLimits.overridesHelp':
+    'Özel kotası olmayan hesaplar, sunucunun bu varsayılan ayarlarını otomatik olarak kullanır. Belirli bir kullanıcının sınırlarını Kullanıcılar listesinden değiştirebilirsiniz.',
+  'lumen.requestLimits.manageUsers': 'Kullanıcı kotalarını düzenle',
+  'lumen.requestLimits.openRules': 'Talep kurallarını aç',
+  'lumen.requestLimits.openCanonical': 'Talep Sınırları’nda yönet',
+  'lumen.requestLimits.instanceDefaultsLink':
+    'Sunucunun varsayılan talep sınırlarını yönet',
+  'lumen.aiProvider.title': 'Yapay zekâ sağlayıcısı',
+  'lumen.aiProvider.subtitle':
+    'Kaydır’da keşif sonuçlarını sıralamak ve ekran görüntülerini tanımak için kullanılan Anthropic ve OpenAI uyumlu yapay zekâ sağlayıcıları buradan yönetilir.',
+  'lumen.aiProvider.swipeTitle': 'Keşfet ve Kaydır için yapay zekâ sağlayıcısı',
+  'lumen.aiProvider.saveSwipe': 'Keşif ayarlarını kaydet',
+  'lumen.aiProvider.visionTitle': 'Görüntü tanıma için yapay zekâ sağlayıcısı',
+  'lumen.aiProvider.visionHelp':
+    'Paylaş ve Talep Et özelliğinin yüklenen ekran görüntülerini analiz ederken kullanacağı yapay zekâ sağlayıcısını yapılandırın.',
+  'lumen.aiProvider.saveVision': 'Görüntü tanıma ayarlarını kaydet',
+  'lumen.aiProvider.swipeWhat': 'Keşif için yapay zekâ ayarları',
+  'lumen.aiProvider.visionWhat': 'Görüntü tanıma için yapay zekâ ayarları',
+  'lumen.aiProvider.loadingSwipe': 'Keşif için yapay zekâ ayarları yükleniyor…',
+  'lumen.aiProvider.loadingVision':
+    'Görüntü tanıma için yapay zekâ ayarları yükleniyor…',
+  'lumen.aiProvider.configure': 'Yapay zekâ sağlayıcısını yapılandır',
+  'lumen.adminCategories.ageGateMoved':
+    'Sunucu genelinde geçerli varsayılan yaş kısıtlamaları, izin verilen en yüksek yaş sınıflandırmaları ve yetişkin içeriklerini keşfetme kuralları Yaş Sınıflandırması’nda yönetilir.',
+  'lumen.discoveryRegions.adultMoved':
+    'TMDB’deki yetişkin içeriklerini keşfetme ayarlarının ve yaş sınıflandırması sınırlarının yönetildiği sayfa:',
+  'lumen.adminRequests.subtitle':
+    'Sunucu genelinde taleplerin nasıl işleneceği, yayın hizmetlerine ilişkin talep kuralları ve yeni kullanıcılar için varsayılan ayarlar buradan yönetilir.',
+  'lumen.adminRequests.quotasMoved':
+    'Tüm medya kategorileri için varsayılan talep sınırları ve kota dönemleri Talep Sınırları’nda ayarlanır.',
+  'lumen.adminRequests.overrideRulesHelp':
+    'Kurallarla eşleşen talepleri Radarr, Sonarr, Lidarr veya Bookshelf’te belirli kalite profillerine, kök klasörlere ve etiketlere yönlendirin.',
+  'lumen.adminDiscovery.manageRequestRules': 'Talep Kuralları’nda yönet',
+  'lumen.adminDiscovery.streamingPolicyMoved':
+    'Yayın hizmetlerine ilişkin talep kuralları ve ret politikaları, genel talep kurallarıyla birlikte Talep Kuralları ve Varsayılanlar sayfasında ayarlanır.',
+  'lumen.adminRecognition.aiMovedHelp':
+    'Yapay zekâ ve görüntü tanıma sağlayıcılarının ayarlarını tek bir yerden yönetin.',
+  'lumen.adminSwipe.aiMovedHelp':
+    'Anthropic veya OpenAI uyumlu sağlayıcıların erişim bilgilerini Yapay Zekâ Sağlayıcısı sayfasında yapılandırın.',
+  'lumen.settingsSearch.help.admin-include-adult':
+    'TMDB’deki yetişkin içeriklerinin sunucu genelinde arama sonuçlarında ve Keşfet’te görünüp görünmeyeceğini belirleyin.',
+  'lumen.settingsSearch.help.admin-ai-provider':
+    'Kaydır’da keşif ve görüntü tanıma için Anthropic veya OpenAI uyumlu yapay zekâ sağlayıcılarını yapılandırın.',
+  'lumen.settingsSearch.help.admin-vision-ai':
+    'Paylaş ve Talep Et özelliğinde görselleri eşleştirmek için kullanılan yapay zekâ modelini ve onay ayarlarını yapılandırın.',
+  'lumen.help.detail.you-my-profile':
+    'Talep sınırlarınızı, son taleplerinizi, izleme listenizi ve oynatma geçmişinizi gösteren hane profilinizi açar. Hesap ayarlarınızı değiştirmez.',
+  'lumen.help.detail.you-account-settings':
+    'Görünen adınızı, e-posta adresinizi, dillerinizi, yayın hizmetlerinizi, klasörlerinizi, içe aktarma listelerinizi ve parolanızı yönetebileceğiniz hesap ayarları sayfasını açar.',
+  'lumen.help.detail.you-display-name':
+    'Profilinizde, taleplerinizde ve etkinlik listelerinde görünen adı belirler. Boş bırakılamaz.',
+  'lumen.help.detail.you-email':
+    'Yerel oturum açma ve e-posta bildirimleri için kullanılan adresi belirler. Plex hesaplarında otomatik olarak yönetilir.',
+  'lumen.help.detail.you-theme':
+    'Koyu tema koyu, Açık tema açık renkli yüzeyler kullanır. Cihaz seçeneği işletim sisteminizin temasını izler. Yönetici bu ayarı kilitlediyse değiştirilemez.',
+  'lumen.help.detail.you-card-title-view':
+    'Açıkken afişlerdeki başlıklar her zaman görünür. Kapalıyken masaüstünde yalnızca imleç afişin üzerindeyken veya afiş klavyeyle odaklandığında görünür. Dokunmatik cihazlarda başlıklar her zaman görünür. Lumen tercihleri sıfırlandığında bu ayar değişmez.',
+  'lumen.help.detail.you-display-language':
+    'Lumen genelinde arayüz etiketlerinin, tarihlerin ve mesajların dilini değiştirir. Tarayıcı dilini kullan seçeneği, tarayıcınızın dil ayarını izler.',
+  'lumen.help.detail.you-metadata-language':
+    'Hesabınızda TMDB başlıkları ve özetleri için kullanılacak dili belirler (ör. en veya fr-FR). Sunucunun varsayılanını kullanmak için boş bırakın.',
+  'lumen.help.detail.you-regional-format':
+    'Tarihler, sayılar ve ölçü birimleri için US veya CA gibi iki harfli bir ülke kodu girin. Arayüz dilinizin varsayılan biçimini kullanmak için boş bırakın.',
+  'lumen.help.detail.you-discover-region':
+    'US gibi iki harfli bir bölge kodu girin. Tüm bölgeleri göstermek için all yazın, sunucunun varsayılanını kullanmak için boş bırakın.',
+  'lumen.help.detail.you-streaming-region':
+    'Hesabınızda yayın sağlayıcılarını ve hangi içeriklerin izlenebildiğini filtrelemek için iki harfli bir ülke kodu girin. Sunucunun varsayılanını kullanmak için boş bırakın.',
+  'lumen.help.detail.you-discover-language':
+    'ja veya en gibi iki harfli bir orijinal dil kodu girin. Tüm dilleri dahil etmek için all yazın, sunucunun varsayılanını kullanmak için boş bırakın.',
+  'lumen.help.detail.you-preferred-language-all':
+    'Filmler, diziler, müzik ve kitaplar için varsayılan ses veya meta veri dilini belirler. Medya türüne özel bir dil seçilmezse bu tercih kullanılır.',
+  'lumen.help.detail.you-preferred-language-overrides':
+    'Bu medya türü için bir dil seçin veya genel dil tercihinizi kullanmak için Tüm medya türleri için geçerli tercihi kullan seçeneğini değiştirmeyin.',
+  'lumen.help.detail.you-card-titles-detail':
+    'Her medya türü için afiş kartlarındaki başlıkların her zaman mı, yoksa yalnızca imleç kartın üzerindeyken veya kart klavyeyle odaklandığında mı görüneceğini seçin. Dokunmatik ekranlarda başlıklar her zaman görünür.',
+  'lumen.help.detail.you-book-home-sections':
+    'Keşfet sayfanızdaki kitap ve sesli kitap satırlarını ekleyin, gösterin, gizleyin veya yeniden sıralayın. Değişiklikler, Bölümleri kaydet düğmesine tıkladığınızda uygulanır.',
+  'lumen.help.detail.you-discover-rows':
+    'Keşfet sayfanızdaki satırları ayrı ayrı açıp kapatın. Bir satırı kapatmak onu gizler; talepleri veya kitaplık öğelerini silmez.',
+  'lumen.help.detail.you-reset-preferences':
+    'Lumen temanızı, talep ayarlarınızı, müzik uygulaması tercihinizi, önizleme ve kitap ayarlarınızı ve Keşfet satırlarınızı varsayılana döndürür. Kart başlıkları ayarı sıfırlanmaz.',
+  'lumen.help.detail.you-advanced-theme-overrides':
+    'Yalnızca yöneticiler: Etkin Lumen temasının üzerine hesaba özel onaltılık renkler veya hazır bir renk ayarı uygular.',
+  'lumen.help.detail.you-quick-request':
+    'Açıkken ayrıntı sayfasını açmadan afişteki Talep et düğmesiyle hızlıca talep gönderebilirsiniz. Kapalıyken talep etmek istediğiniz içeriğe dokunun veya içeriği açın.',
+  'lumen.help.detail.you-whole-series':
+    'Açıkken bir diziyi talep ettiğinizde mevcut tüm sezonlar tek seferde talep edilir. Kapalıyken her seferinde sezonları veya bölümleri siz seçersiniz.',
+  'lumen.help.detail.you-narrator-choice':
+    'Açıkken bir sesli kitabın farklı anlatıcılara sahip sürümleri varsa talep sırasında sürümü siz seçersiniz. Kapalıyken en iyi eşleşme otomatik olarak talep edilir.',
+  'lumen.help.detail.you-request-options':
+    'Açıkken afişten hızlı talep gönderilmeden önce sunucu, kalite ve klasör seçmeniz istenir. Kapalıyken afişteki düğmeler talebi varsayılan ayarlarla hemen gönderir.',
+  'lumen.help.detail.you-show-books':
+    "Açıkken kitaplar ve sesli kitaplar Keşfet'te, aramada ve kota bilgilerinde görünür. Kapalıyken kitap ve sesli kitap bölümleri hesabınızda gizlenir.",
+  'lumen.help.detail.you-request-limits':
+    'Kategori başına, geçerli kayan kota dönemi içinde kaç talep hakkınız kaldığını gösterir. Kotaları yönetici belirler.',
+  'lumen.help.detail.you-streaming-subscriptions':
+    'Bölgenizde abone olduğunuz yayın hizmetlerini seçin. Böylece talep kuralları, bu hizmetlerde zaten bulunan içeriklere yönelik taleplerde sizi uyarabilir veya talepleri engelleyebilir.',
+  'lumen.help.detail.you-request-root-folders':
+    'Talepleriniz her medya hizmetine gönderildiğinde kullanılacak hedef kök klasörü değiştirir. Kararı sunucuya bırakmak için Hizmet varsayılanını kullan seçeneğini değiştirmeyin.',
+  'lumen.help.detail.you-import-lists':
+    'Herkese açık IMDb, Goodreads veya Hardcover izleme listelerini bağlar. Listelere eklenen yeni içerikler her gün otomatik olarak kontrol edilir ve yetkileriniz dahilinde talep edilir.',
+  'lumen.help.detail.you-watchlist-sync':
+    'Bir medya türü için etkinleştirildiğinde, eşitlenen izleme listenize eklenen içerikler onay ve kota sınırlarınız dahilinde otomatik olarak talep edilir.',
+  'lumen.help.detail.you-tv-watch-gate':
+    'Etkinleştirildiğinde, sonraki bir sezonu talep etmek için bir önceki normal sezonu izlemeniz gerekir. Özel bölümler buna dahil değildir. Bu ayarı değiştirmek için yönetici onayı gerekebilir.',
+  'lumen.help.detail.you-tv-episode-queue':
+    'Etkileşimli dizi taleplerinde, izleme sırasında sıradaki kaç bölümün otomatik olarak kuyrukta tutulacağını belirler. Bu ayarı değiştirmek mevcut ve gelecekteki etkileşimli talepleri etkiler.',
+  'lumen.help.detail.you-notifications':
+    'E-posta, OpenPGP, Discord, Telegram, Pushbullet, Pushover ve tarayıcı anlık bildirimlerini yönetmek için kişisel bildirim ayarlarını açın.',
+  'lumen.help.detail.you-notification-email':
+    'Profilinizdeki e-posta adresine hangi talep ve sorun olayları için bildirim gönderileceğini seçin.',
+  'lumen.help.detail.you-notification-openpgp':
+    'Size gönderilen bildirim e-postalarının şifrelenmesi için ASCII zırhlı bir OpenPGP açık anahtarı yapıştırın. Anahtarı kaldırırsanız e-postalar artık şifrelenmez.',
+  'lumen.help.detail.you-notification-discord':
+    "Sunucunun izin verdiği bildirimlerde etiketlenecek en fazla 10 sayısal Discord kullanıcı kimliği girin. Discord'da Geliştirici Modu'nu açıp Kullanıcı Kimliğini Kopyala'yı seçin.",
+  'lumen.help.detail.you-notification-telegram':
+    'Sunucunun Telegram botuyla sohbet başlatın, sayısal sohbet kimliğinizi ve isteğe bağlı olarak forum konu kimliğinizi girin. Ardından hangi olaylar için bildirim almak istediğinizi seçin.',
+  'lumen.help.detail.you-notification-pushbullet':
+    "Seçtiğiniz olayların bildirimlerini Pushbullet'a göndermek için Pushbullet API erişim belirtecinizi girin. Yeni belirteç alanını boş bırakıp kaydederseniz mevcut belirteç korunur.",
+  'lumen.help.detail.you-notification-pushover':
+    '30 karakterli Pushover uygulama belirtecinizi ve kullanıcı ya da grup anahtarınızı girin. Ardından bir bildirim sesi ve bildirim almak istediğiniz olayları seçin.',
+  'lumen.help.detail.you-notification-webpush':
+    'Bu tarayıcıyı HTTPS üzerinden kaydedin ve hangi olayların masaüstü veya mobil tarayıcınızda anlık bildirim göndereceğini seçin.',
+  'lumen.help.detail.you-linked-accounts':
+    'Hesabınıza bağlı yerel parola, medya sunucusu ve OpenID oturum açma yöntemlerini gösterir. Bir sağlayıcının bağlantısını kaldırırsanız artık o sağlayıcı üzerinden oturum açamazsınız.',
+  'lumen.help.detail.you-link-media-server':
+    'Plex, Jellyfin veya Emby hesabınızı mevcut SeerrNG hesabınıza bağlar. Böylece her iki hesapla da aynı profilde oturum açabilirsiniz.',
+  'lumen.help.detail.you-link-identity-provider':
+    'Bu sunucuda yapılandırılmış bir OpenID Connect sağlayıcısını bağlayarak tek oturum açma (SSO) ile giriş yapmanızı sağlar.',
+  'lumen.help.detail.you-tracking-accounts':
+    "İçerik keşfini ve izleme listesi eşitlemesini iyileştirmek için Trakt, AniList veya Simkl hesabınızı bağlar. Yazmaya izin ver seçeneği, SeerrNG'nin o hizmette izlenme ve liste durumunu güncellemesini sağlar.",
+  'lumen.help.detail.you-music-player':
+    "Müzik öğelerinde Oynat'a bastığınızda hangi müzik uygulamasının açılacağını belirler. Yöneticiniz belirlediyse bu ayarı değiştiremezsiniz.",
+  'lumen.help.detail.you-music-previews':
+    'Açıkken parça kartlarında 30 saniyelik ses önizlemeleri doğrudan oynatılabilir. Kapalıyken önizleme oynatımı durur ve oynatma seçeneği gizlenir.',
+  'lumen.help.detail.you-password':
+    'Yerel parolanızı oluşturur veya değiştirir. Parola en az 8 karakter olmalıdır. Parolanızı değiştirdiğinizde tüm etkin istemci belirteçleri iptal edilir.',
+  'lumen.help.detail.you-client-tokens':
+    'Belirli yetki kapsamlarına sahip kişisel API belirteçleri oluşturur. Aynı anda en fazla 10 belirteç etkin olabilir. Belirteçler yalnızca oluşturulurken bir kez gösterilir ve süreleri otomatik olarak dolar.',
+  'lumen.help.detail.you-saved-client-tokens':
+    'Etkin istemci belirteçlerinizi, yetki kapsamlarını ve son geçerlilik tarihlerini listeler. Bir belirteci iptal ettiğinizde ilgili istemcinin bağlantısı hemen kesilir.',
+  'lumen.help.detail.you-permissions-view':
+    'Hesabınıza verilen izinlerin salt okunur listesi. İzinleri yalnızca yöneticiler veya kullanıcı yönetiminden sorumlu kişiler düzenleyebilir.',
+  'lumen.help.detail.you-maturity-controls':
+    'Hesabınızda filmlere ve dizilere göz atarken veya bunları talep ederken geçerli olan üst yaş sınırını belirler. Bu sınıra uygun yaş derecelendirmesi olmayan içerikler gizlenir.',
+  'lumen.help.detail.you-media-server-info':
+    'Oturum açma ve oynatma bağlantılarınız için hangi medya sunucusunun yapılandırıldığını gösterir.',
+  'lumen.help.summary.account-current-password':
+    'Değiştirmeden önce mevcut yerel parolanızı doğrulayın.',
+  'lumen.help.detail.account-current-password':
+    'Hesabınızın zaten bir yerel parolası varsa bu alan zorunludur. İlk kez yerel parola oluşturuyorsanız boş bırakın.',
+  'lumen.help.summary.account-new-password':
+    'En az 8 karakter olmalıdır. Mevcut istemci belirteçlerini geçersiz kılar.',
+  'lumen.help.detail.account-new-password':
+    'En az 8 karakterden oluşan yeni bir yerel parola girin. Yeni parolayı kaydettiğinizde tüm etkin istemci belirteçleri hemen geçersiz kılınır.',
+  'lumen.help.summary.account-confirm-password':
+    'Yazım hatası olmadığından emin olmak için yeni parolayı tekrar girin.',
+  'lumen.help.detail.account-confirm-password':
+    'Parolayı kaydet düğmesinin etkinleşmesi için bu alan Yeni parola alanıyla birebir eşleşmelidir.',
+  'lumen.help.summary.external-list-url':
+    'Herkese açık bir IMDb izleme listesinin veya Goodreads rafının URL’si.',
+  'lumen.help.detail.external-list-url':
+    'Herkese açık bir izleme listesinin veya RSS akışının URL’sini yapıştırın. Bağlantı her gün kontrol edilir. Eşleşen içerikler, mevcut kotalarınız ve izinleriniz dahilinde talep edilir.',
+  'lumen.help.summary.external-list-token':
+    'Kişisel Hardcover API belirteci (en az 16 karakter).',
+  'lumen.help.detail.external-list-token':
+    'API anahtarınızı hardcover.app/account/api adresinden alın. Bu anahtar yalnızca Okumak istediklerim rafınızı eşitlemek için kullanılır.',
+  'lumen.help.summary.book-section-add':
+    'Keşfet’e eklemek için bir kitap veya sesli kitap satırı seçin.',
+  'lumen.help.detail.book-section-add':
+    'Seçtiğiniz rafı, değişiklikleri kaydedene kadar Keşfet ana sayfa bölümleri listenize ekler.',
+  'lumen.help.summary.book-section-row':
+    'Keşfet’te görünüp görünmeyeceğini veya gösterim sırasını değiştirin.',
+  'lumen.help.detail.book-section-row':
+    'Rafı ayarlarınızdan kaldırmadan Keşfet ekranında gizlemek için Ana sayfada göster seçeneğinin işaretini kaldırın.',
+  'lumen.help.summary.card-title-kind':
+    'Başlıkları her zaman veya yalnızca fareyle üzerine gelindiğinde ya da klavyeyle odaklanıldığında gösterin.',
+  'lumen.help.detail.card-title-kind':
+    'Fareyle üzerine gelindiğinde veya klavyeyle odaklanıldığında gösterme seçeneği masaüstünde afişlerin sade görünmesini sağlar. Her zaman seçeneği, her kartın altında başlığını gösterir. Dokunmatik cihazlarda başlıklar her zaman görünür.',
+  'lumen.help.summary.theme-preset':
+    'Hazır renk paletlerinden birini hesabınıza uygulayın.',
+  'lumen.help.detail.theme-preset':
+    'Hazır bir palet uyguladığınızda paletin renkleri hesabınıza kaydedilir, ancak daha önce elle belirlediğiniz renkler korunur.',
+  'lumen.help.summary.theme-color':
+    'Onaltılık renk kodu (#rrggbb). Varsayılan rengi kullanmak için boş bırakın.',
+  'lumen.help.detail.theme-color':
+    '#2950e0 gibi 6 basamaklı bir onaltılık renk kodu girin. Etkin paletin veya temanın varsayılan rengine dönmek için alanı temizleyip kaydedin.',
+  'lumen.help.summary.theme-json':
+    'CSS değişken adlarını onaltılık veya sayısal değerlerle eşleştiren JSON nesnesi.',
+  'lumen.help.detail.theme-json':
+    'Hesaba özel gelişmiş tema ayarları. Bir ayarı varsayılana döndürmek için ilgili anahtarı JSON nesnesinden kaldırın.',
+  'lumen.help.summary.telegram-chat-id':
+    'Telegram kullanıcısının veya grup sohbetinin sayısal kimliği.',
+  'lumen.help.detail.telegram-chat-id':
+    'Önce botla bir sohbet başlatın, ardından sayısal sohbet kimliğinizi girin (örneğin @userinfobot üzerinden öğrenebilirsiniz). Telegram bildirimlerini etkinleştirmek için bu alan zorunludur.',
+  'lumen.help.summary.telegram-topic-id':
+    'Forum konu dizisinin sayısal kimliği (isteğe bağlı).',
+  'lumen.help.detail.telegram-topic-id':
+    'Telegram mesajlarını bir forum süper grubundaki belirli bir konuya yönlendirmek için konu numarasını girin.',
+  'lumen.help.summary.telegram-silent':
+    'Telegram mesajlarını bildirim sesi olmadan gönderin.',
+  'lumen.help.detail.telegram-silent':
+    'Bu seçenek açıkken Telegram bildirimleri sessiz gelir. Kapalıyken Telegram her zamanki bildirim sesinizi çalar.',
+  'lumen.help.summary.pushbullet-remove':
+    'Kayıtlı belirtecinizi silin ve Pushbullet etkinlik bildirimlerini kapatın.',
+  'lumen.help.detail.pushbullet-remove':
+    'Bu seçeneği işaretleyip kaydettiğinizde kayıtlı Pushbullet belirteci silinir ve tüm Pushbullet etkinlik bildirimleri kapatılır.',
+  'lumen.help.summary.pushover-app-token':
+    '30 karakterlik Pushover uygulama API belirteci.',
+  'lumen.help.detail.pushover-app-token':
+    'Pushover’da bir uygulama oluşturun ve 30 karakterlik belirtecini yapıştırın. Pushover’ı etkinleştirmek için bu belirteçle birlikte kullanıcı veya grup anahtarı da gerekir.',
+  'lumen.help.summary.pushover-user-key':
+    '30 karakterlik Pushover kullanıcı veya bildirim grubu anahtarı.',
+  'lumen.help.detail.pushover-user-key':
+    'Anahtarınızı Pushover kontrol panelinde bulabilirsiniz. Kaydettikten sonra mevcut anahtarı korumak için bu alanı boş bırakın.',
+  'lumen.help.summary.pushover-remove':
+    'Pushover anahtarlarını silin ve tüm Pushover bildirimlerini kapatın.',
+  'lumen.help.detail.pushover-remove':
+    'Bu seçeneği işaretleyip kaydettiğinizde kayıtlı iki Pushover kimlik bilgisi de silinir ve tüm Pushover bildirimleri kapatılır.',
+  'lumen.help.summary.pushover-sound':
+    'Pushover uygulamasının çaldığı bildirim sesi.',
+  'lumen.help.detail.pushover-sound':
+    'Kullanılabilir sesleri yüklemek için kayıtlı bir Pushover uygulama belirteci gerekir. Cihaz varsayılanı, telefonunuzdaki Pushover ses ayarını kullanır.',
+  'lumen.help.summary.link-media-username':
+    'Bağlı medya sunucusundaki kullanıcı adınız.',
+  'lumen.help.detail.link-media-username':
+    'Bu SeerrNG hesabına bağlamak istediğiniz Jellyfin veya Emby hesabının kullanıcı adını girin.',
+  'lumen.help.summary.link-media-password':
+    'Medya sunucusu hesabınızın parolası.',
+  'lumen.help.detail.link-media-password':
+    'Hesabın size ait olduğunu doğrulamak ve hesabı bağlamak için yalnızca bir kez gönderilir. Hiçbir zaman düz metin olarak saklanmaz.',
+  'lumen.help.summary.client-token-name':
+    'Bu belirteci hangi uygulamanın veya betiğin kullandığını gösteren, kolayca tanıyabileceğiniz bir ad.',
+  'lumen.help.detail.client-token-name':
+    'Yalnızca Belirteçleriniz bölümünde bu belirteci adlandırmak için kullanılır. Böylece daha sonra hangisini iptal edeceğinizi bilirsiniz. En fazla 80 karakter.',
+  'lumen.help.summary.client-token-access':
+    'Bu belirtecin erişebileceği uç noktaları sınırlayın.',
+  'lumen.help.detail.client-token-access':
+    'Keşfet ve talep et, içeriklere göz atmaya ve talep göndermeye izin verir. Yalnızca keşfet, salt okunur erişim sağlar. Yalnızca talep et, içeriklere göz atmayı kısıtlar.',
+  'lumen.help.summary.client-token-expiry':
+    'Belirtecin geçerliliğini yitirmesine kalan gün sayısı.',
+  'lumen.help.detail.client-token-expiry':
+    '1, 7, 30 veya 90 gün seçin. Parolanızı değiştirdiğinizde, geçerlilik süresi ne olursa olsun tüm etkin belirteçler anında iptal edilir.',
+  'lumen.help.detail.admin-application-title':
+    'Gezinme çubuğunda, tarayıcıdaki sayfa başlıklarında ve e-postalarda gösterilir. Boş bırakılamaz.',
+  'lumen.help.detail.admin-application-url':
+    'Davet, parola sıfırlama ve bildirim bağlantılarını oluşturmak için kullanılır (örneğin https://requests.example.com).',
+  'lumen.help.detail.admin-youtube-url':
+    'Invidious veya kendi sunucunuzda barındırdığınız bir YouTube arayüzü için isteğe bağlı temel URL. SeerrNG, video kimliklerini otomatik olarak ekler.',
+  'lumen.help.detail.admin-default-interface':
+    'Tam SeerrNG, klasik arayüzü açar. Yerleşik Lumen, Lumen’i aynı bağlantı noktasında sunar. Bağımsız Lumen, ziyaretçileri Lumen Companion URL’sine yönlendirir.',
+  'lumen.help.summary.admin-companion-url':
+    'Bağımsız Lumen arayüzünüzün barındırıldığı herkese açık URL.',
+  'lumen.help.detail.admin-companion-url':
+    'Varsayılan arayüz olarak Bağımsız Lumen seçildiğinde gereklidir. Varsayılan arayüzü kullanan ziyaretçiler bu adrese yönlendirilir.',
+  'lumen.help.detail.admin-enforce-default-frontend':
+    'Açıkken, tarayıcıda kayıtlı bir tercih olsa bile tüm ziyaretçiler varsayılan arayüze yönlendirilir. Kapalıyken herkes arayüzünü değiştirebilir.',
+  'lumen.help.detail.admin-lock-lumen-non-admins':
+    'Açıkken misafirler ve yönetici olmayan üyeler yerleşik Lumen’e yönlendirilir ve Tam SeerrNG bağlantıları gizlenir. Yöneticiler klasik SeerrNG’yi açmaya devam edebilir.',
+  'lumen.help.detail.admin-other-users-availability':
+    'Herkese göster, tüm kopyaları mevcut sayar. Paylaşılanları işaretle, başkalarının taleplerini etiketler. Paylaşılanları gizle, yalnızca kendi tamamlanmış talepleriniz için erişilebilirlik durumunu gösterir.',
+  'lumen.help.detail.admin-cache-images':
+    'Açıkken TMDB afişleri ve profil resimleri SeerrNG’nin diskinde saklanır. Böylece görseller daha hızlı yüklenir ve dış istekler azalır. Kapalıyken görseller doğrudan TMDB’den alınır.',
+  'lumen.help.detail.admin-version-check':
+    'Açıkken GitHub sürümleri düzenli olarak kontrol edilir ve yöneticilere güncelleme rozetleri gösterilir. Kapalıyken güncellemeler kontrol edilmez.',
+  'lumen.help.detail.admin-local-login':
+    'Açıkken kullanıcılar yerel e-posta adresi veya kullanıcı adı ve SeerrNG parolasıyla oturum açabilir. Hesaplara erişimin kesilmemesi için en az bir oturum açma yöntemini etkin tutun.',
+  'lumen.help.detail.admin-media-server-login':
+    'Açıkken kullanıcılar Plex, Jellyfin veya Emby kimlik bilgileriyle oturum açabilir. Bu seçeneği kapatırsanız kullanıcıların yerel bir parolası olması veya OpenID kullanması gerekir.',
+  'lumen.help.detail.admin-new-plex-login':
+    'Açıkken, medya sunucusundaki uygun bir arkadaş ilk kez oturum açtığında varsayılan kullanıcı izinleriyle otomatik olarak bir SeerrNG hesabı oluşturulur.',
+  'lumen.help.detail.admin-jellyfin-quick-connect':
+    'Açıkken Jellyfin’de yalnızca Quick Connect kodlarıyla oturum açılabilir. Kullanıcı adı ve parolayla oturum açma engellenir. Medya sunucusuyla oturum açma seçeneğinin etkin olması gerekir.',
+  'lumen.help.detail.admin-api-key':
+    'Üçüncü taraf betiklere ve entegrasyonlara sunucu düzeyinde tam API erişimi verir. Yeni bir anahtar oluşturduğunuzda önceki anahtar anında geçersiz olur.',
+  'lumen.help.detail.admin-spotify-client-id':
+    'Üyelerin herkese açık Spotify çalma listelerini ve albümlerini içe aktarabilmesi için developer.spotify.com adresinde bir uygulama oluşturup istemci kimliğini buraya yapıştırın.',
+  'lumen.help.detail.admin-spotify-client-secret':
+    'Sunucuda şifrelenerek saklanır ve kaydedildikten sonra bir daha gösterilmez. Mevcut gizli anahtarı korumak için boş bırakın.',
+  'lumen.help.summary.admin-spotify-remove-secret':
+    'Kayıtlı Spotify istemci gizli anahtarını silin ve Spotify’dan içe aktarmayı kapatın.',
+  'lumen.help.detail.admin-spotify-remove-secret':
+    'Bu seçeneği işaretleyip kaydettiğinizde kayıtlı Spotify istemci gizli anahtarı anında silinir.',
+  'lumen.help.detail.admin-download-path-mappings':
+    '{serviceType, serviceId?, remoteRoot, localRoot} alanlarını içeren bir JSON dizisi. İndirmeleri sunmak için uzak *arr yollarını SeerrNG içindeki salt okunur bağlama noktalarıyla eşler.',
+  'lumen.help.detail.admin-lumen-signin-server':
+    'Lumen oturum açma düğmelerinde, durum rozetlerinde ve Companion bağlantılarında algılanan medya sunucusunun adı veya özel görünen ad yerine burada belirttiğiniz adı gösterir.',
+  'lumen.help.detail.admin-lumen-login-full-seerr':
+    'Varsayılan olarak açıktır. Üyelerin yalnızca Lumen’i kullanmasını istiyorsanız bu seçeneği kapatın. Örneğin, Lumen ayrı bir yardımcı arayüz olarak çalışıyorsa ve Yöneticiler dışındaki kullanıcıları Lumen’de tut seçeneği kullanılamıyorsa bunu yapabilirsiniz. Yöneticiler Lumen menüsünden Tam SeerrNG’ye erişmeye devam edebilir.',
+  'lumen.help.summary.admin-lumen-login-style':
+    'Oturum açma sağlayıcılarının düğmelerini veya doğrudan kimlik bilgisi formunu göstermeyi seçin.',
+  'lumen.help.detail.admin-lumen-login-style':
+    'Düğmeler seçeneği, sağlayıcı düğmelerini gösterir ve her cihazda son kullanılan oturum açma yöntemini hatırlar. Form seçeneği, Jellyfin veya Emby kullanıcı adı ve parola alanlarını doğrudan gösterir.',
+  'lumen.help.summary.admin-lumen-seerr-url':
+    'Lumen’deki Tam SeerrNG bağlantılarının açtığı herkese açık URL.',
+  'lumen.help.detail.admin-lumen-seerr-url':
+    'Bağımsız Lumen ayrı bir yerde barındırılıyorsa, Tam SeerrNG bağlantılarının ana SeerrNG örneğinizin URL’sine yönlendirmesi için bu alanı ayarlayın.',
+  'lumen.help.summary.admin-lumen-audiobookshelf-url':
+    'Audiobookshelf’te dinle düğmelerinin açtığı herkese açık URL.',
+  'lumen.help.detail.admin-lumen-audiobookshelf-url':
+    'Yönetim > Audiobookshelf bölümünde ayarlanan harici URL’yi kullanmak için boş bırakın.',
+  'lumen.help.summary.admin-lumen-kavita-url':
+    'Kavita’da oku düğmelerinin açtığı herkese açık URL.',
+  'lumen.help.detail.admin-lumen-kavita-url':
+    'Kavita bağlantı sayfasında kayıtlı harici URL’yi kullanmak için boş bırakın.',
+  'lumen.help.summary.admin-lumen-branding-name':
+    'Logonuzun yanında ve tarayıcı sekmelerinde gösterilen başlık.',
+  'lumen.help.detail.admin-lumen-branding-name':
+    'Lumen üst çubuklarında ve sayfa başlıklarında SeerrNG adının yerine geçer. Yalnızca logonuzu göstermek için alanı temizleyin.',
+  'lumen.help.summary.admin-lumen-branding-logo':
+    'Üst çubukta kullanılacak özel logo URL’si veya yüklenen görsel (en fazla 2 MB).',
+  'lumen.help.detail.admin-lumen-branding-logo':
+    'PNG, JPEG veya WebP dosyalarını yazılabilir Lumen depolama alanına yükleyin ya da bir HTTPS URL’si veya bağlı /branding/ dizinindeki bir dosyayı belirtin.',
+  'lumen.help.summary.admin-lumen-branding-icon':
+    'Tarayıcı sekmesinde kullanılacak özel simgenin URL’si veya yüklenen görsel (en fazla 2 MB).',
+  'lumen.help.detail.admin-lumen-branding-icon':
+    'Lumen genelinde tarayıcı sekmesi simgesi olarak kullanılan kare PNG, JPEG, WebP veya SVG görseli.',
+  'lumen.help.summary.admin-lumen-branding-shape':
+    'Üst çubuktaki logoya uygulanan biçim maskesi.',
+  'lumen.help.detail.admin-lumen-branding-shape':
+    'Yuvarlatılmış kare ve Daire seçenekleri kare logoları rozet biçiminde kırpar. Yüklendiği gibi seçeneği ise şeffaf veya geniş yazı logolarını kırpmadan gösterir.',
+  'lumen.help.summary.admin-lumen-branding-preview':
+    'Logonuzun gezinme menüsünde nasıl görüneceğini anlık olarak gösterir.',
+  'lumen.help.detail.admin-lumen-branding-preview':
+    'Kaydetmeden önce Ad, Logo veya Logo biçimi ayarını değiştirdiğinizde anında güncellenir.',
+  'lumen.help.summary.admin-lumen-music-app':
+    'Üyelerin parçaları ve albümleri bu müzik oynatıcıda açmasına izin verir.',
+  'lumen.help.detail.admin-lumen-music-app':
+    'Bir uygulamayı kapattığınızda uygulama, üyelerin Siz > Oynatma seçeneklerinden gizlenir. Tüm uygulamalar kapalıysa Çal düğmeleri gizlenir ve parçalar için yalnızca önizlemeler kalır.',
+  'lumen.help.summary.admin-lumen-music-default':
+    'Henüz bir oynatıcı seçmemiş üyeler için kullanılan varsayılan müzik oynatıcı.',
+  'lumen.help.detail.admin-lumen-music-default':
+    'Yalnızca yukarıda etkinleştirilen uygulamalar seçilebilir. Üyeler başka bir seçim yapmadığında bu oynatıcı otomatik olarak kullanılır.',
+  'lumen.help.detail.admin-4k-requests':
+    'Açıkken 4K film ve dizi talebi seçenekleri ile ayrı 4K takibi uygulama genelinde etkinleşir. Kapalıyken 4K seçenekleri her yerde gizlenir. Yine de 4K için bir Radarr/Sonarr hizmeti gerekir.',
+  'lumen.help.detail.admin-partial-requests':
+    'Açıkken üyeler dizi taleplerinde tek tek sezon veya bölüm seçebilir. Kapalıyken yalnızca dizinin tamamı talep edilebilir.',
+  'lumen.help.detail.admin-special-episodes':
+    'Açıkken 0. sezondaki özel bölümler, dizi talebindeki sezon seçicisine eklenir. Kapalıyken 0. sezon taleplerde gizlenir.',
+  'lumen.help.detail.admin-track-episode-availability':
+    'Açıkken her bölümün dosyasının Sonarr ve medya sunucularında bulunup bulunmadığı izlenir. Sonarr’da bölüm numaralarını eşleştirebilmek için meta veri sağlayıcısı olarak TheTVDB kullanılmalıdır.',
+  'lumen.help.detail.admin-tv-watch-gate-global':
+    'Açıkken muafiyeti olmayan tüm kullanıcılar, sonraki sezonları talep etmeden önce bir önceki normal sezonu izlemeyi bitirmelidir. Kapalıyken kullanıcılar bu koşulu kendi hesapları için etkinleştirmeyi talep edebilir.',
+  'lumen.help.detail.admin-person-bulk-requests':
+    'Açıkken oyuncu ve yönetmen sayfalarına toplu talep seçeneği eklenir. Talepler 100’lük gruplar hâlinde gönderilir. Kapalıyken filmler tek tek talep edilmelidir.',
+  'lumen.help.summary.admin-quota-type':
+    'Varsayılan kotasını görüntülemek veya kaydetmek istediğiniz medya kategorisini seçin.',
+  'lumen.help.detail.admin-quota-type':
+    'Kategoriyi değiştirdiğinizde düzenleyicide gösterilen kota değişir. Varsayılan kotayı kaydet düğmesi yalnızca seçili medya türünün kotasını kaydeder.',
+  'lumen.help.summary.admin-quota-limit':
+    'Belirtilen süre içinde izin verilen en fazla talep sayısı (0 = sınırsız).',
+  'lumen.help.detail.admin-quota-limit':
+    'Kendilerine özel kota tanımlanmamış kullanıcılar için geçerlidir. Sınırsız talep için 0 girin. Üst sınır varsayılan kotada 10.000, kullanıcıya özel kotada 100.000’dir.',
+  'lumen.help.summary.admin-quota-days':
+    'Talep sınırının hesaplandığı, gün cinsinden kayan dönem (0 = tüm zamanlar).',
+  'lumen.help.detail.admin-quota-days':
+    'Talep sınırı 0’dan büyükse 0 değeri bugüne kadarki tüm talepleri, pozitif bir değer ise son N gündeki talepleri sayar.',
+  'lumen.help.detail.admin-age-gate-default':
+    'Açıkken, kendileri için farklı bir ayar yapılmamış hesaplar Yetişkin içeriklerine ve derecelendirme üst sınırını aşan yapımlara erişemez. Kapalıyken yeni hesaplar varsayılan olarak kısıtlanmaz. Yöneticiler her zaman muaftır.',
+  'lumen.help.detail.admin-age-gate-country':
+    'Kısıtlı hesaplar için içerik filtrelenirken derecelendirmeleri esas alınacak ülkenin iki harfli ISO kodu (ör. US, GB, CA).',
+  'lumen.help.summary.admin-age-gate-movie-max':
+    'Kısıtlı hesapların görüntüleyebileceği veya talep edebileceği filmler için en yüksek derecelendirme.',
+  'lumen.help.detail.admin-age-gate-movie-max':
+    'Bu sınırı aşan veya derecelendirme ülkesinde tanınan bir derecelendirmesi olmayan yapımlar kısıtlı hesaplardan gizlenir.',
+  'lumen.help.summary.admin-age-gate-tv-max':
+    'Kısıtlı hesapların görüntüleyebileceği veya talep edebileceği diziler için en yüksek derecelendirme.',
+  'lumen.help.detail.admin-age-gate-tv-max':
+    'Bu sınırı aşan veya derecelendirme ülkesinde derecelendirilmemiş diziler, kısıtlı hesaplar için sunucu tarafında engellenir.',
+  'lumen.help.detail.admin-include-adult':
+    'Açıkken TMDB’de yetişkinlere yönelik olarak işaretlenen sonuçlar, kısıtlanmamış kullanıcıların aramalarında ve Keşfet bölümünde gösterilir. Kapalıyken bu sonuçlar uygulama genelinde gizlenir.',
+  'lumen.help.detail.admin-category-adult':
+    'Yapılandırılmış bir Whisparr v3 hizmeti ve her kullanıcı için ayrıca verilmiş Yetişkin içerikleri izni gerekir. Kısıtlı hesaplar Yetişkin içeriklerini hiçbir zaman göremez.',
+  'lumen.help.summary.admin-category-sports':
+    'Canlı spor yayınlarını keşfetmeye, Tunerr yayın rehberini kullanmaya ve Sportarr üzerinden talepte bulunmaya izin verir.',
+  'lumen.help.detail.admin-category-sports':
+    'Gezinme menüsünde Spor bölümünü gösterir ve Sportarr / Tunerr üzerinden spor içeriği talep etmeyi etkinleştirir.',
+  'lumen.help.summary.managed-user-age-gate':
+    'Bu hesap için sunucunun yaş kısıtlaması ayarını geçersiz kılın.',
+  'lumen.help.detail.managed-user-age-gate':
+    'Sunucu varsayılanını kullan, Yönetim > Yaş derecelendirmesi ayarını izler. Kısıtlı, olgun izleyicilere yönelik içerikleri ve yetişkin içeriklerini kilitler. Kısıtlamasız, Yetişkin içerikleri iznine bağlı olarak tüm kataloğa erişim sağlar.',
+  'lumen.help.summary.managed-user-indexer-details':
+    'Bu kullanıcının arama sonuçlarında Prowlarr dizinlerinin adlarını görüp görmeyeceğini belirleyin.',
+  'lumen.help.detail.managed-user-indexer-details':
+    'Prowlarr ayarlarında dizin ayrıntılarının genel olarak etkinleştirilmiş olması gerekir. Seçiminiz hemen kaydedilir.',
+  'lumen.help.summary.managed-user-request-dest':
+    'Bu kullanıcının taleplerinin hangi Radarr/Sonarr hizmetlerine gönderilebileceğini sınırlayın.',
+  'lumen.help.detail.managed-user-request-dest':
+    'Bir veya daha fazla hedef seçin. Sunucunun varsayılan seçimini ve Geçersiz kılma kurallarını kullanmak için hiçbir hedef seçmeyin.',
+  'lumen.help.summary.managed-user-quota-limit':
+    'Bu kullanıcı ve kategori için en fazla talep sayısı (boş bırakılırsa sunucu varsayılanı kullanılır).',
+  'lumen.help.detail.managed-user-quota-limit':
+    'Talep sınırları bölümündeki sunucu varsayılanını kullanmak için Sınır ve Gün alanlarını boş bırakın. Sınırsız talep için Sınır alanına 0 girin.',
+  'lumen.help.summary.managed-user-quota-days':
+    'Bu kullanıcının kotasının hesaplandığı geriye dönük gün sayısı (0 = tüm zamanlar).',
+  'lumen.help.detail.managed-user-quota-days':
+    'Varsayılanı geçersiz kılmak için Talep sınırı da girilmelidir. Sunucunun varsayılan kotasını kullanmak için iki alanı da boş bırakın.',
+  'lumen.help.detail.admin-csrf-protection':
+    'Açıkken, durum değiştiren siteler arası istekleri CSRF belirteçleriyle engeller. Çerezlerin düzgün iletilmesi için HTTPS gerekir. Bu ayarı kapatmak CSRF korumasını zayıflatır.',
+  'lumen.help.detail.admin-force-ipv4':
+    'Açıkken, giden bağlantılarda IPv6 adreslerinden önce IPv4 adreslerini dener. Docker kapsayıcılarında IPv6 yönlendirmesi çalışmıyorsa kullanışlıdır.',
+  'lumen.help.detail.admin-trust-proxy':
+    "Açıkken, istemci IP adresini tek bir güvenilir ters proxy'nin X-Forwarded-* başlıklarından okur. Sunucuya proxy olmadan doğrudan erişiliyorsa bu ayarı kapalı tutun.",
+  'lumen.help.detail.admin-restrict-admin-signin':
+    "Açıkken, İzin verilen yönetici ağları dışından yönetici oturumu açılmasını engeller. Ters proxy kullanıyorsanız Ters proxy'ye güven ayarını etkinleştirin ve X-Forwarded-For başlığını güvenli biçimde düzenleyin.",
+  'lumen.help.detail.admin-allowed-admin-networks':
+    'Ağ kısıtlaması açıkken yöneticilerin oturum açmasına izin verilen en fazla 100 IPv4/IPv6 adresi veya CIDR aralığı (her satıra bir tane).',
+  'lumen.help.detail.admin-dns-cache-settings':
+    'Açıkken, DNS sorgu sonuçlarını aşağıdaki minimum ve maksimum TTL değerlerine göre bellekte önbelleğe alır. Güncelliğini yitiren veya değişen LAN IP adresleriyle ilgili sorunları araştırırken kapatın.',
+  'lumen.help.detail.admin-api-timeout':
+    "SeerrNG'nin harici API'lerden yanıt almak için bekleyeceği süre (saniye). 0, zaman aşımını devre dışı bırakır. Çok düşük bir değer, meta veri alımında zaman zaman hatalara yol açabilir.",
+  'lumen.help.detail.admin-outbound-proxy':
+    "Açıkken, SeerrNG'nin hizmetlere gönderdiği tüm HTTP/HTTPS isteklerini yapılandırılan proxy sunucusu ve portu üzerinden iletir. Gelen HTTPS isteklerini işlemez.",
+  'lumen.help.detail.admin-proxy-password':
+    "Kimlik doğrulaması kullanan giden HTTP/HTTPS proxy'leri için isteğe bağlı parola. Kaydedilmiş parolayı korumak için kayıttan sonra bu alanı boş bırakın.",
+  'lumen.help.detail.admin-proxy-bypass':
+    'Giden proxy kullanılmadan doğrudan erişilecek, virgülle ayrılmış sunucu adları veya joker karakterli alt alan adları (örneğin *.local).',
+  'lumen.help.detail.admin-https-tls':
+    'Devre dışı: Yalnızca HTTP kullanılır. Kendinden imzalı: HTTPS portu için yerel bir sertifika oluşturulur. Sağlanan: PEM sertifikanızın ve anahtarınızın dosya yolları kullanılır. Dinleyici ayarlarındaki değişiklikler yeniden başlatma gerektirir.',
+  'lumen.help.summary.network-dns-min-ttl':
+    'DNS daha uzun bir süre belirtmediği sürece, bir DNS kaydının önbellekte tutulacağı en kısa süre (saniye).',
+  'lumen.help.detail.network-dns-min-ttl':
+    'Bellekteki DNS önbelleği kayıtları için isteğe bağlı alt sınır (saniye). Varsayılan TTL davranışını kullanmak için 0 girin veya alanı boş bırakın.',
+  'lumen.help.summary.network-dns-max-ttl':
+    'Bir DNS yanıtının önbellekte tutulacağı en uzun süre (saniye).',
+  'lumen.help.detail.network-dns-max-ttl':
+    'DNS sonuçlarının önbellekte ne kadar süre kalabileceğini sınırlar. Bu süre dolunca yeniden sorgulama yapılır. LAN veya kapsayıcı IP adresleri değişiyorsa kullanışlıdır.',
+  'lumen.help.summary.network-proxy-host':
+    "Giden HTTP/HTTPS proxy'sinin sunucu adı veya IP adresi.",
+  'lumen.help.detail.network-proxy-host':
+    'Giden proxy etkinse zorunludur. Proxy yapılandırmanız yalnızca sunucu adı veya IP adresi beklemiyorsa http:// eklemeyin.',
+  'lumen.help.summary.network-proxy-port': 'Giden proxy sunucusunun TCP portu.',
+  'lumen.help.detail.network-proxy-port':
+    'Yaygın proxy portları arasında 8080, 3128 ve 8888 bulunur.',
+  'lumen.help.summary.network-proxy-ssl':
+    'Proxy sunucusuna TLS/HTTPS üzerinden bağlanır.',
+  'lumen.help.detail.network-proxy-ssl':
+    'Yalnızca proxy dinleyiciniz şifreli TLS bağlantılarını doğrudan kabul ediyorsa etkinleştirin.',
+  'lumen.help.summary.network-proxy-user':
+    "Kimlik doğrulaması kullanan giden proxy'ler için kullanıcı adı.",
+  'lumen.help.detail.network-proxy-user':
+    "Proxy'niz Basic kimlik doğrulaması gerektirmiyorsa isteğe bağlıdır.",
+  'lumen.help.summary.network-proxy-clear-password':
+    "Kaydederken giden proxy'nin kayıtlı parolasını siler.",
+  'lumen.help.detail.network-proxy-clear-password':
+    'Kayıtlı proxy parolasını silmek için bu seçeneği işaretleyip kaydedin. Seçenek işaretliyken parola alanı devre dışı kalır.',
+  'lumen.help.summary.network-proxy-bypass-local':
+    "Geri döngü (loopback) ve özel LAN adresleri için giden proxy'yi kullanmaz.",
+  'lumen.help.detail.network-proxy-bypass-local':
+    'Yerel Docker, LAN ve geri döngü bağlantılarında Radarr, Sonarr, Plex ve Prowlarr isteklerini doğrudan gönderir.',
+  'lumen.help.summary.network-tls-port':
+    "SeerrNG'nin yerleşik HTTPS dinleyicisinin kullandığı TCP portu.",
+  'lumen.help.detail.network-tls-port':
+    "HTTP portundan (varsayılan: 5056) farklı olmalıdır. Bu portu değiştirdikten sonra SeerrNG'yi yeniden başlatmanız gerekir.",
+  'lumen.help.summary.network-tls-hostnames':
+    'Kendinden imzalı sertifikanın SAN alanındaki ana makine adları ve IP adresleri.',
+  'lumen.help.detail.network-tls-hostnames':
+    'Tarayıcıların oluşturulan sertifikayı doğrularken kabul edeceği, virgülle ayrılmış DNS adları ve IP adresleri (varsayılan: localhost,127.0.0.1,::1).',
+  'lumen.help.summary.network-tls-cert-file':
+    'PEM sertifika dosyasının SeerrNG işlemi içinden erişilen yolu.',
+  'lumen.help.detail.network-tls-cert-file':
+    'Yerleşik HTTPS modu Sağlanan sertifika olarak ayarlandığında dosya, SeerrNG konteyneri veya işlemi tarafından okunabilmelidir.',
+  'lumen.help.summary.network-tls-key-file':
+    'Şifrelenmemiş özel anahtar dosyasının SeerrNG işlemi içinden erişilen yolu.',
+  'lumen.help.detail.network-tls-key-file':
+    'Özel anahtar, sertifika dosyasıyla eşleşmeli ve yalnızca SeerrNG kullanıcısı tarafından okunabilmelidir.',
+  'lumen.help.summary.network-tls-ca-file':
+    'Ara sertifika yetkilileri zincirini içeren PEM dosyasının yolu (isteğe bağlı).',
+  'lumen.help.detail.network-tls-ca-file':
+    'Yalnızca istemcilerin sağladığınız sertifikayla birlikte ara sertifikalara da ihtiyaç duyması durumunda gereklidir.',
+  'lumen.help.summary.network-tls-cert-notice':
+    'Oturum açma sayfalarında sertifikanın SHA-256 parmak izini göster.',
+  'lumen.help.detail.network-tls-cert-notice':
+    'Ev halkının oturum açarken kendinden imzalı veya özel bir sertifika yetkilisince imzalanmış sertifikanın parmak izini doğrulamasına yardımcı olur.',
+  'lumen.help.summary.network-tls-redirect-http':
+    'Şifrelenmemiş HTTP trafiğini otomatik olarak HTTPS bağlantı noktasına yönlendir.',
+  'lumen.help.detail.network-tls-redirect-http':
+    'Etkinleştirmeden önce HTTPS ayarlarını kaydedip test edin. Aksi hâlde HTTPS çalışmazsa tarayıcılar arayüze erişemeyebilir.',
+  'lumen.help.summary.network-tls-allow-http-auth':
+    'Tarayıcıların oturum çerezlerini şifrelenmemiş HTTP üzerinden kullanmasına izin ver.',
+  'lumen.help.detail.network-tls-allow-http-auth':
+    "Kapalı tutmak daha güvenlidir. HTTP üzerinden iletilen oturum çerezleri ele geçirilebileceğinden bu ayarı yalnızca istemcilerin TLS'yi doğrulayamadığı yalıtılmış yerel ağlarda açın.",
+  'lumen.help.summary.network-tls-http-ack':
+    'Şifrelenmemiş HTTP üzerinden oturum çerezi kullanmanın riskini kabul ettiğinizi onaylayın.',
+  'lumen.help.detail.network-tls-http-ack':
+    'HTTP üzerinden kimlik doğrulamalı tarayıcı oturumlarına izin verildiğinde ve yerleşik HTTPS kapalı olduğunda bu onay zorunludur.',
+  'lumen.help.summary.connection-host-name':
+    'Servislerdeki ana makine seçim menülerinde gösterilen kısa ad.',
+  'lumen.help.detail.connection-host-name':
+    'Unraid Box veya Docker Host gibi kolay tanınan bir ad seçin (en fazla 64 karakter; en fazla 16 ana makine kaydedilebilir).',
+  'lumen.help.summary.connection-host-address':
+    'Protokol veya bağlantı noktası içermeyen ana makine adı ya da IP adresi.',
+  'lumen.help.detail.connection-host-address':
+    'Yalnızca ana makine adını veya IP adresini girin (ör. 192.168.1.20 veya media-server). Kayıtlı bir ana makine seçtiğinizde servis formlarındaki Ana makine adı alanı otomatik olarak doldurulur.',
+  'lumen.help.summary.saved-connection-host':
+    'Ana makine adı alanını Bağlantı sunucuları listenizden otomatik doldurun.',
+  'lumen.help.detail.saved-connection-host':
+    'Kayıtlı bir ana makine seçtiğinizde adı aşağıdaki forma kopyalanır. Kayıtlı ana makineleri /admin/connection-hosts sayfasından yönetebilirsiniz.',
+  'lumen.help.summary.discovery-trakt-client-id':
+    'İzleme listesini ve geçmişini bağlamak için kullanılan Trakt API uygulamasının istemci kimliği.',
+  'lumen.help.detail.discovery-trakt-client-id':
+    'Kullanıcıların Bağlı hesaplar bölümünden Trakt hesaplarını bağlayabilmesi için trakt.tv/oauth/applications adresinden bir uygulama kaydedin.',
+  'lumen.help.summary.discovery-anilist-client-id':
+    'Anime listelerini eşitlemek için kullanılan AniList OAuth istemci kimliği.',
+  'lumen.help.detail.discovery-anilist-client-id':
+    "Kullanıcıların Bağlı hesaplar bölümünden AniList'e erişim izni verebilmesi için AniList geliştirici ayarlarında bir OAuth istemcisi oluşturun.",
+  'lumen.help.summary.discovery-anilist-client-secret':
+    'AniList OAuth istemci sırrı (kaydedildikten sonra gizlenir).',
+  'lumen.help.detail.discovery-anilist-client-secret':
+    'AniList OAuth belirteci değişimi için istemci kimliğiyle birlikte gereklidir. Kayıtlı değeri korumak için alanı boş bırakın.',
+  'lumen.help.summary.discovery-simkl-client-id':
+    'PIN ile izleme takibi için kullanılan Simkl API istemci kimliği.',
+  'lumen.help.detail.discovery-simkl-client-id':
+    'Kullanıcıların Simkl hesaplarını PIN ile eşleştirebilmesi için simkl.com/settings/developer adresinden bir uygulama oluşturun.',
+  'lumen.help.summary.discovery-mdblist-api-key':
+    'Seçili puanlamalar ve listeleri zenginleştirmek için sunucuda kullanılan MDBList API anahtarı.',
+  'lumen.help.detail.discovery-mdblist-api-key':
+    'MDBList hesap ayarlarınızdan bir API anahtarı oluşturun. Kayıtlı anahtarı korumak için alanı boş bırakın.',
+  'lumen.help.summary.discovery-region-discover':
+    'Kullanıcılar değiştirmediği sürece Keşfet satırlarında kullanılan varsayılan ülke filtresi.',
+  'lumen.help.detail.discovery-region-discover':
+    'Keşfet sonuçlarını yayın ülkesine göre kısıtlamamak için Tüm bölgeler seçeneğini değiştirmeyin.',
+  'lumen.help.summary.discovery-region-streaming':
+    'İzleme platformları ve çevrimiçi izleme seçenekleri için varsayılan ülke.',
+  'lumen.help.detail.discovery-region-streaming':
+    'Kullanıcı kendi ayarında başka bir ülke seçmedikçe, içeriklerin izlenebilirliği ve kullanıcı abonelikleri için hangi yayın kataloglarının kontrol edileceğini belirler.',
+  'lumen.help.summary.discovery-language-discover':
+    'Keşfet için varsayılan orijinal konuşma dili filtresi.',
+  'lumen.help.detail.discovery-language-discover':
+    'İçerikleri orijinal dillerine göre kısıtlamamak için Tüm diller seçeneğini değiştirmeyin.',
+  'lumen.help.summary.discovery-language-blocklist':
+    "Engelleme Listesi'ne otomatik ekleme için etiketler ve türler taranırken kullanılan dil.",
+  'lumen.help.detail.discovery-language-blocklist':
+    'Keşfet dili ayarından bağımsızdır. Engelleme Listesi görevlerinin hangi dildeki TMDB etiket ve tür adlarını, ayrıca tarama sonuçlarını değerlendireceğini belirler.',
+  'lumen.help.summary.discovery-hide-available':
+    'Kitaplıklarda zaten bulunan içerikleri Keşfet satırlarında gizler.',
+  'lumen.help.detail.discovery-hide-available':
+    'Sunucudaki tüm kullanıcıların Keşfet bölümlerini etkiler. Kitaplıklarda bulunan içerikler arama sonuçlarında görünmeye devam eder.',
+  'lumen.help.summary.discovery-hide-blocklisted':
+    'Engelleme Listesi yöneticileri için listedeki içerikleri Keşfet’te gizler.',
+  'lumen.help.detail.discovery-hide-blocklisted':
+    'Bu ayar kapalıyken Engelleme Listesini Yönet iznine sahip kullanıcılar, listedeki içerikleri Keşfet’te görmeye devam eder.',
+  'lumen.help.summary.discovery-blocklist-keywords':
+    'Otomatik görevlerin Engelleme Listesine eklemek için kullandığı, virgülle ayrılmış TMDB anahtar kelime kimlikleri.',
+  'lumen.help.detail.discovery-blocklist-keywords':
+    'En fazla 100 sayısal TMDB anahtar kelime kimliği girebilirsiniz. Ada göre kimlik aramak için aşağıdaki Anahtar kelime bul seçeneğini kullanın.',
+  'lumen.help.summary.discovery-blocklist-pages':
+    'Etiket veya tür başına taranacak TMDB sonuç sayfası sayısı (0–250).',
+  'lumen.help.detail.discovery-blocklist-pages':
+    'Daha yüksek bir değer, Engelleme Listesi kurallarını işle görevinin kataloğun daha ilerideki sayfalarından da içerik eklemesini sağlar ancak daha fazla API çağrısı gerektirir (varsayılan: 50).',
+  'lumen.help.summary.streaming-policy-enabled':
+    'Yayın aboneliklerine göre talepleri otomatik olarak onaylayan, beklemeye alan veya reddeden kuralları uygular.',
+  'lumen.help.detail.streaming-policy-enabled':
+    'Bu ayar kapalıyken kullanıcıların yayın abonelikleri yalnızca bilgi amaçlıdır; talepleri engellemez veya değiştirmez.',
+  'lumen.help.summary.streaming-policy-when':
+    'Talepte bulunan kullanıcının kayıtlı aboneliklerine göre değerlendirilen koşul.',
+  'lumen.help.detail.streaming-policy-when':
+    'Talep edilen film veya dizinin, kullanıcının seçtiği hizmetlerdeki durumu «Mevcut» ya da «Mevcut değil» koşuluyla eşleştiğinde aşağıdaki talep işlemi uygulanır.',
+  'lumen.help.summary.streaming-policy-action':
+    'Yayın koşulu karşılandığında uygulanacak işlem.',
+  'lumen.help.detail.streaming-policy-action':
+    '«Reddet» talebi engeller ve mesajınızı gösterir. «Onay iste» talebi beklemeye alır. «Onayla» talebi otomatik olarak onaylar.',
+  'lumen.help.summary.streaming-policy-rejection':
+    'Bu kural bir talebi reddettiğinde kullanıcılara gösterilecek mesaj.',
+  'lumen.help.detail.streaming-policy-rejection':
+    'Üyelere talebin neden reddedildiğini açıklayan düz metin (en fazla 1.000 karakter).',
+  'lumen.help.summary.streaming-policy-override':
+    'Belirli kullanıcıların veya talep yöneticilerinin bu kuralı geçersiz kılmasına izin verir.',
+  'lumen.help.detail.streaming-policy-override':
+    'Bu ayar açıkken izin verilen talepler, yayın kuralı nedeniyle reddedilmiş olsa da işleme alınabilir.',
+  'lumen.help.summary.identity-pack-ack':
+    'Paylaşılan eşleştirmeleri bu sunucudaki tüm kullanıcılar için yayımlamayı onaylayın.',
+  'lumen.help.detail.identity-pack-ack':
+    'Paylaşılan paketler tüm kullanıcılara hemen uygulandığı için bu onay zorunludur. Kişisel içerik eşleştirmeleri önceliğini korur.',
+  'lumen.help.summary.metadata-tv-provider':
+    'Dizi sayfaları ve sezonlar için birincil meta veri kaynağı.',
+  'lumen.help.detail.metadata-tv-provider':
+    'TMDB, The Movie Database’i kullanır. Sonarr ile bölüm bazında kullanılabilirlik takibini etkinleştirirseniz TheTVDB gerekir. Değişiklikten sonra ayarı test edin.',
+  'lumen.help.summary.metadata-anime-provider':
+    'Anime dizileri ve bölümleri için birincil meta veri kaynağı.',
+  'lumen.help.detail.metadata-anime-provider':
+    'Anime sezon ve bölüm numaralandırması için TMDB veya TheTVDB’yi seçin.',
+  'lumen.help.summary.metadata-caa-concurrent':
+    'Cover Art Archive’a aynı anda gönderilebilecek en fazla istek sayısı (1–5).',
+  'lumen.help.detail.metadata-caa-concurrent':
+    'MusicBrainz / Cover Art Archive istek sınırına takılmamak için bu değeri düşük tutun (1–2).',
+  'lumen.help.summary.metadata-caa-rps':
+    'Cover Art Archive’a saniyede gönderilmesine izin verilen toplam istek sayısı (1–50).',
+  'lumen.help.detail.metadata-caa-rps':
+    'Internet Archive sunucularına yapılan doğrulanmış yönlendirme adımları da bu sınıra dahildir.',
+  'lumen.help.detail.admin-metadata-books':
+    'Virgülle ayrılmış üç harfli ISO kodları (örneğin eng, fre, ger; en fazla 50 kod). Tüm dillere izin vermek için boş bırakın.',
+  'lumen.help.summary.metadata-cred-comicvine':
+    'Çizgi roman keşfetmek ve aramak için kullanılan ücretsiz ComicVine API anahtarı.',
+  'lumen.help.detail.metadata-cred-comicvine':
+    'comicvine.gamespot.com/api adresinden kaydolun. Kayıtlı anahtarı korumak için kaydettikten sonra alanı boş bırakın.',
+  'lumen.help.summary.metadata-cred-metron':
+    'Çizgi roman eşleştirmede yedek olarak kullanılan isteğe bağlı Metron erişim belirteci.',
+  'lumen.help.detail.metadata-cred-metron':
+    'ComicVine aramasında eşleşme bulunamazsa Metron kullanılır. Metron hesabı gerekir.',
+  'lumen.help.summary.metadata-cred-google-books':
+    'Herkese açık dergi ve kitap aramaları için kullanılan Google Books API anahtarı.',
+  'lumen.help.detail.metadata-cred-google-books':
+    'Dergi keşfinde LazyLibrarian ile birlikte kullanmak üzere Google Cloud Console’da bir Books API anahtarı oluşturun.',
+  'lumen.help.summary.metadata-cred-youtube':
+    'Herkese açık YouTube oynatma listelerini içe aktarmak için kullanılan Google YouTube Data API v3 anahtarı.',
+  'lumen.help.detail.metadata-cred-youtube':
+    'YouTube oynatma listelerindeki parçaları belirlemek için gereklidir. Yalnızca fragman bağlantıları için gerekmez.',
+  'lumen.help.summary.metadata-cred-remove':
+    'Bu kayıtlı meta veri erişim bilgisini silmek için kutuyu işaretleyip kaydedin.',
+  'lumen.help.detail.metadata-cred-remove':
+    'Kutu işaretliyken yeni anahtar girilemez. Kaydettiğinizde saklanan gizli erişim bilgisi silinir.',
+  'lumen.help.detail.admin-swipe':
+    'Bu ayar açıkken Kaydır öneri kartları Lumen menüsünde görünür. Kapalıyken Kaydır tüm üyelerden gizlenir.',
+  'lumen.help.summary.ai-swipe-provider':
+    'Kaydır kartlarını sıralayan ve önerilerin neden seçildiğini açıklayan yapay zekâ servisi.',
+  'lumen.help.detail.ai-swipe-provider':
+    'Kapalıyken harici yapay zekâ çağrısı yapılmaz ve katalog sırası kullanılır. Anthropic veya OpenAI uyumlu bir sunucu seçildiğinde, kart destelerini sıralamak için içerik adları, beğeni notları ve kaydırma geçmişi seçilen servise gönderilir.',
+  'lumen.help.summary.ai-swipe-model':
+    'Yapay zekâ sağlayıcınızın beklediği model kimliği.',
+  'lumen.help.detail.ai-swipe-model':
+    'Anthropic’i seçtiğinizde varsayılan Claude modeli otomatik olarak doldurulur ve daha önce girdiğiniz modelin yerini alır. Ollama veya LM Studio için indirdiğiniz modelin etiketini girin.',
+  'lumen.help.summary.ai-swipe-base-url':
+    'OpenAI veya uyumlu yerel sunucuların API temel URL’si.',
+  'lumen.help.detail.ai-swipe-base-url':
+    'Örnek: https://api.openai.com/v1 veya http://ollama:11434/v1. Anthropic kullanıldığında bu ayar dikkate alınmaz.',
+  'lumen.help.summary.ai-swipe-effort':
+    'Yapay zekâ modeline iletilen akıl yürütme düzeyini belirler.',
+  'lumen.help.detail.ai-swipe-effort':
+    'Daha yüksek bir düzey önerileri iyileştirebilir ancak her Kaydır destesi için bekleme süresini ve token maliyetini artırır.',
+  'lumen.help.summary.ai-swipe-api-key':
+    'Anthropic veya uzak OpenAI sağlayıcıları için gizli API anahtarı.',
+  'lumen.help.detail.ai-swipe-api-key':
+    'Kimlik doğrulaması gerektirmeyen yerel sunucularda (ör. Ollama) isteğe bağlıdır. Kayıtlı anahtarı korumak için bu alanı boş bırakın.',
+  'lumen.help.summary.ai-swipe-clear-key':
+    'Kaydederken Keşfet için kayıtlı yapay zekâ API anahtarını sil.',
+  'lumen.help.detail.ai-swipe-clear-key':
+    'Kayıtlı anahtarı sunucu yapılandırmasından kaldırır. Bu kutu işaretlenmedikçe Yapay zekâ sağlayıcısı ayarını Kapalı konuma getirmek anahtarı silmez.',
+  'lumen.help.detail.admin-recognition':
+    'Açıkken kullanıcılar ekran görüntüsü, URL ve ISBN paylaşarak içerik bulabilir ve talep edebilir. Kapalıyken Paylaş ve talep et özelliğinin tanımlama işlevi devre dışı kalır.',
+  'lumen.help.summary.recognition-local-ocr':
+    'Yüklenen ekran görüntülerindeki metni Tesseract ile yerel olarak çıkarır.',
+  'lumen.help.detail.recognition-local-ocr':
+    'Açıkken metin tanıma SeerrNG sunucusunda çalışır ve görseller üçüncü taraf yapay zekâ servislerine gönderilmez.',
+  'lumen.help.summary.recognition-vision-provider':
+    'Okunması zor ekran görüntüleri için isteğe bağlı harici görsel yapay zekâ modeli.',
+  'lumen.help.detail.recognition-vision-provider':
+    'Kapalıyken yalnızca yerel OCR kullanılır. Önemli: Görsel tanıma sağlayıcısını değiştirdiğinizde yüklenen görselleri gönderme onayının işareti otomatik olarak kaldırılır. Yeniden onay vermeniz gerekir.',
+  'lumen.help.summary.recognition-vision-base-url':
+    'OpenAI uyumlu görsel tanıma sunucusunun temel URL’si.',
+  'lumen.help.detail.recognition-vision-base-url':
+    'Önemli: Temel URL’yi düzenlediğinizde yüklenen görselleri gönderme onayının işareti otomatik olarak kaldırılır. Yeni uç noktalar için yeniden açık onay gerekir.',
+  'lumen.help.summary.recognition-vision-model':
+    'Görsel girdi destekleyen modelin kimliği (ör. claude-sonnet veya gpt-4o).',
+  'lumen.help.detail.recognition-vision-model':
+    'Model, seçilen sağlayıcıda görsel girdileri desteklemelidir.',
+  'lumen.help.summary.recognition-vision-api-key':
+    'Görsel tanıma sağlayıcısının gizli API anahtarı.',
+  'lumen.help.detail.recognition-vision-api-key':
+    'Sunucuda güvenli biçimde saklanır ve kaydedildikten sonra bir daha gösterilmez.',
+  'lumen.help.summary.recognition-vision-clear-key':
+    'Kaydederken kayıtlı görsel tanıma API anahtarını sil.',
+  'lumen.help.detail.recognition-vision-clear-key':
+    'Değişiklikler kaydedildiğinde saklanan görsel tanıma API anahtarını siler.',
+  'lumen.help.summary.recognition-external-consent':
+    'Kullanıcı görselleri yapay zekâya gönderilmeden önce açık onay gerekir.',
+  'lumen.help.detail.recognition-external-consent':
+    'Bu kutu işaretlenmedikçe yüklenen ekran görüntüleri sunucuda kalır. Görsel tanıma sağlayıcısı veya temel URL değiştiğinde kutunun işareti otomatik olarak kaldırılır.',
+  'lumen.help.summary.recognition-max-image':
+    'Ekran görüntüsü başına izin verilen en büyük yükleme boyutu (0.0625–20 MiB).',
+  'lumen.help.detail.recognition-max-image':
+    'Boyut sınırını artırmak, sıkıştırılmamış ekran görüntülerinin yüklenmesine olanak tanır ancak yükleme sırasında daha fazla bellek kullanılır. Varsayılan sınır 6 MiB’dir.',
+  'lumen.help.summary.override-service':
+    'Bu geçersiz kılma kuralının uygulanacağı hedef *arr servisi.',
+  'lumen.help.detail.override-service':
+    'Servis türünü değiştirmek uyumsuz koşulları temizler ve seçilen servisin kalite profillerini, kök klasörlerini ve etiketlerini getirir.',
+  'lumen.help.summary.override-condition':
+    'İsteğe bağlı filtre. Boş bırakılmayan tüm koşullar karşılanmalıdır.',
+  'lumen.help.detail.override-condition':
+    'Sayısal kimlikleri veya kodları virgülle ayırarak girin ya da değerleri otomatik olarak seçmek veya seçimden çıkarmak için aşağıdaki Koşulları ada göre bul seçeneğini kullanın.',
+  'lumen.help.summary.override-setting':
+    'Eşleşen taleplerde servisin varsayılan değeri yerine uygulanacak değer.',
+  'lumen.help.detail.override-setting':
+    'Kuralın tüm koşulları karşılandığında hedef servisin varsayılan profili, kök klasörü veya etiketleri yerine bu ayarı uygular.',
+  'lumen.help.summary.override-tag':
+    'Eşleşen taleplere bu etiketi otomatik olarak ekle.',
+  'lumen.help.detail.override-tag':
+    'Bu servis etiketinin kimliğini, kuralın varsayılanları geçersiz kılan etiket kimlikleri listesine ekler veya listeden çıkarır.',
+  'lumen.help.summary.notify-enabled':
+    'Bu bildirim kanalını sunucu genelinde açar veya kapatır.',
+  'lumen.help.detail.notify-enabled':
+    'Kapalıyken bu kanal üzerinden bildirim gönderilmez ve varsa kanala özel kullanıcı ayarları gizlenir.',
+  'lumen.help.summary.notify-embed-poster':
+    'Desteklenen bildirimlere içeriğin afişini ekler.',
+  'lumen.help.detail.notify-embed-poster':
+    'Kapalıyken bildirimler yalnızca metin olarak gönderilir. Apprise gibi bazı kanallar bildirimlere afiş eklemez.',
+  'lumen.help.summary.notify-field-default':
+    'Kanala özel bağlantı veya mesaj ayarı.',
+  'lumen.help.detail.notify-field-default':
+    'Sayfa yeniden yüklendiğinde kayıtlı gizli bilgiler (SMTP sunucusu, SMTP kullanıcı adı, erişim belirteçleri ve imzalama sırları) boş görünür. Kayıtlı bir değeri silmek için Temizle’yi kullanın.',
+  'lumen.help.summary.notify-email-encryption':
+    'SMTP posta sunucusuna bağlanırken kullanılan TLS modu.',
+  'lumen.help.detail.notify-email-encryption':
+    'Otomatik, sunucu destekliyorsa STARTTLS kullanır. Örtük TLS, SMTPS kullanır (465 numaralı bağlantı noktası). STARTTLS zorunlu seçeneğinde şifreleme sağlanamazsa bağlantı başarısız olur. Yok seçeneği, SMTP ile şifrelemeden gönderir.',
+  'lumen.help.summary.notify-email-switch':
+    'Sunucu e-postaları için isteğe bağlı biçimlendirme ve gönderim ayarları.',
+  'lumen.help.detail.notify-email-switch':
+    'Kullanıcı e-postası zorunlu seçeneği, alıcıların geçerli bir e-posta adresi olmasını gerektirir. Kendinden imzalı sertifikalara izin ver seçeneği, özel SMTP sertifikalarının kullanılmasına izin verir. Herkese açık logo seçeneği, sunucu örneğinin adını gizler.',
+  'lumen.help.summary.notify-webhook-variables':
+    'Webhook URL’sinin sorgu bölümündeki veya yolundaki {placeholders} yer tutucularını değerleriyle değiştirin.',
+  'lumen.help.detail.notify-webhook-variables':
+    'Açıkken şablon değişkenlerini JSON yükünün yanı sıra Webhook URL’sinde de kullanabilirsiniz.',
+  'lumen.help.summary.notify-discord-mentions':
+    'Seçili olaylarda Discord kullanıcılarını ve bildirim rolünü etiketleyin.',
+  'lumen.help.detail.notify-discord-mentions':
+    'Kapalıyken mesajlar @etiketi olmadan gönderilir. Açıkken ayarlanan bildirim rolü kimliği ve kullanıcıların Discord kimlikleri kullanılarak etiketleme yapılır.',
+  'lumen.help.summary.notify-discord-user-locale':
+    'Mümkün olduğunda bildirimleri her alıcının arayüz dilinde gönderin.',
+  'lumen.help.detail.notify-discord-user-locale':
+    'Kullanıcı farklı bir dil seçmediyse kanalın dili kullanılır.',
+  'lumen.help.summary.notify-slack-actions':
+    'Slack bildirimlerine etkileşimli Onayla ve Reddet düğmeleri ekleyin.',
+  'lumen.help.detail.notify-slack-actions':
+    'Slack uygulamasının çalışma alanı kimliği, imzalama sırrı ve aşağıdaki Slack–SeerrNG kullanıcı eşleştirmeleri gerekir.',
+  'lumen.help.summary.notify-auth-mode':
+    'Bu sunucuya gönderim yaparken kullanılan kimlik doğrulama yöntemi.',
+  'lumen.help.detail.notify-auth-mode':
+    'Yok seçeneği, istekleri kimlik doğrulamadan gönderir. Kullanıcı adı ve parola seçeneği, HTTP Basic kimlik doğrulaması kullanır. Erişim belirteci seçeneği, Bearer belirteci kullanır.',
+  'lumen.help.summary.notify-ntfy-priority':
+    'ntfy bildirimlerinin öncelik düzeyi (1 En düşük, 5 Acil).',
+  'lumen.help.detail.notify-ntfy-priority':
+    'Telefondaki bildirim sesini ve titreşimi, ayrıca ntfy uygulamasındaki bildirim başlığının önceliğini belirler (varsayılan: 3).',
+  'lumen.help.summary.notify-telegram-silent':
+    'Grup veya kanal mesajlarını bildirim sesi olmadan gönderin.',
+  'lumen.help.detail.notify-telegram-silent':
+    'Sunucu bildirimlerinde Telegram’ın disable_notification bayrağına karşılık gelir.',
+  'lumen.help.summary.notify-pushover-sound':
+    'Pushover sunucu bildirimlerinde çalınan varsayılan ses.',
+  'lumen.help.detail.notify-pushover-sound':
+    'Geçerli bir Pushover uygulama API belirteci kaydedildikten sonra doldurulur.',
+  'lumen.help.summary.servarr-backend':
+    'Kitap ve sesli kitap taleplerini işleyen sunucu yazılımı.',
+  'lumen.help.detail.servarr-backend':
+    'Mevcut bir hizmeti düzenlerken değiştirilemez. Sunucu yazılımını değiştirmek için hizmeti kaldırıp yeniden ekleyin. Varsayılan bağlantı noktası ChaptarrNG/Bindery için 8787, BookOrbit için 3000’dir.',
+  'lumen.help.summary.servarr-book-format':
+    'Bu hizmetin e-kitapları, sesli kitapları veya her iki biçimi de işlemesini seçin.',
+  'lumen.help.detail.servarr-book-format':
+    'ChaptarrNG/Readarr, e-kitaplar ve sesli kitaplar için ayrı bağlantılar gerektirir. Bindery/BookOrbit her iki biçimi de destekler. Biçimi değiştirdiğinizde profil ve klasör seçimleri temizlenir.',
+  'lumen.help.summary.servarr-bookorbit-user':
+    'Hesap bilgilerinizle oturum açarken kullanılabilecek isteğe bağlı BookOrbit kullanıcı adı.',
+  'lumen.help.detail.servarr-bookorbit-user':
+    'Kullanıcı adı ve parola yerine BookOrbit API anahtarıyla kimlik doğruluyorsanız boş bırakın.',
+  'lumen.help.summary.servarr-conn-name':
+    'SeerrNG günlüklerinde ve talep sırasında hizmet seçiminde görünen ad.',
+  'lumen.help.detail.servarr-conn-name':
+    'Aynı medya türü için birden fazla hizmet varsa talep gönderme yetkisi olan kullanıcılara gösterilir.',
+  'lumen.help.summary.servarr-conn-hostname':
+    'Sunucu adı veya IP adresi (http:// ve bağlantı noktası olmadan).',
+  'lumen.help.detail.servarr-conn-hostname':
+    'Bu alanı doldurmak için yukarıdan kayıtlı bir bağlantı sunucusu da seçebilirsiniz.',
+  'lumen.help.summary.servarr-conn-port':
+    'Hizmetin dinlediği TCP bağlantı noktası.',
+  'lumen.help.detail.servarr-conn-port':
+    'Varsayılan bağlantı noktaları: Radarr 7878, Sonarr 8989, Lidarr 8686, Readarr 8787, BookOrbit 3000, Mylar 8090, Kapowarr 5656.',
+  'lumen.help.summary.servarr-conn-base-url':
+    'Hizmet bir ters proxy üzerinden bir alt yolda sunuluyorsa kullanılabilecek isteğe bağlı URL temel yolu.',
+  'lumen.help.detail.servarr-conn-base-url':
+    'Örneğin /radarr veya /sonarr. Hizmet kök yolda (/) sunuluyorsa boş bırakın.',
+  'lumen.help.summary.servarr-conn-external-url':
+    'Yöneticilere gösterilen Hizmette aç bağlantılarının tarayıcıda açacağı isteğe bağlı URL.',
+  'lumen.help.detail.servarr-conn-external-url':
+    'Yalnızca tıklanabilir bağlantılarda kullanılır. API trafiği sunucu adını, bağlantı noktasını ve temel yolu kullanmaya devam eder.',
+  'lumen.help.summary.servarr-conn-api-key':
+    'Hizmetin Ayarlar bölümünden alınan API anahtarı (BookOrbit için parola veya anahtar).',
+  'lumen.help.detail.servarr-conn-api-key':
+    'Bağlantıları test etmek ve kaydetmek için gereklidir. Kayıtlı anahtarı korumak için, kaydettikten sonra alanı boş bırakın veya alanda «Kayıtlı anahtar» yazıyorsa alanı değiştirmeyin.',
+  'lumen.help.summary.servarr-root-folder':
+    'Hizmetin dosya sisteminde indirilen dosyaların saklandığı klasörün yolu.',
+  'lumen.help.detail.servarr-root-folder':
+    'Kapowarr için zorunlu, Mylar için isteğe bağlıdır.',
+  'lumen.help.summary.servarr-use-ssl':
+    'Bu hizmete HTTP yerine HTTPS üzerinden bağlanın.',
+  'lumen.help.detail.servarr-use-ssl':
+    'Yalnızca hizmet, belirtilen bağlantı noktasında doğrudan TLS/HTTPS sunuyorsa etkinleştirin.',
+  'lumen.help.summary.servarr-default':
+    'Bu medya türündeki talepler için varsayılan hedef olarak işaretleyin.',
+  'lumen.help.detail.servarr-default':
+    'Kullanıcı başka bir hedef seçmedikçe veya bir Talep Yönlendirme Kuralı farklı bir hedef belirlemedikçe talepler otomatik olarak buraya yönlendirilir.',
+  'lumen.help.summary.servarr-4k':
+    'Bu sunucuyu yalnızca 4K/2160p taleplerine ayırın.',
+  'lumen.help.detail.servarr-4k':
+    'Yalnızca 4K taleplerini yönlendirir; 4K’yı uygulama genelinde etkinleştirmez. Genel 4K ayarını «Talep kuralları ve varsayılanlar» bölümünden yapın.',
+  'lumen.help.summary.servarr-sync':
+    'Kütüphanedeki ve taleplerdeki içeriklerin erişilebilirlik durumunu bu hizmetle eşitleyin.',
+  'lumen.help.detail.servarr-sync':
+    '«Erişilebilirliği eşitle» / «Kütüphane taramasını etkinleştir» seçeneği, SeerrNG’deki içeriklerin erişilebilirlik durumunu güncellemek için bu hizmeti düzenli olarak kontrol eder.',
+  'lumen.help.summary.servarr-search':
+    'Onayın hemen ardından dizinlerde otomatik arama yapılıp yapılmayacağını belirleyin.',
+  'lumen.help.detail.servarr-search':
+    '«Otomatik aramayı atla» seçeneği, onaylanan içeriklerin *arr hizmetlerinde otomatik olarak aranmasını engeller. Koleksiyon hizmetlerinde ise «Onayda ara» seçeneği, talep onaylanır onaylanmaz arama başlatır.',
+  'lumen.help.summary.servarr-tag-requests':
+    'Gönderilen içerikler için talep sahibine ait etiketleri otomatik olarak oluşturup ekleyin.',
+  'lumen.help.detail.servarr-tag-requests':
+    'Radarr/Sonarr/Lidarr/Whisparr’daki yeni kayıtlara talep sahibinin kullanıcı adını ve kullanıcı kimliğini etiket olarak ekler.',
+  'lumen.help.summary.servarr-anime-only':
+    'Bu hedefin düğmesini yalnızca anime içeriklerinde gösterin.',
+  'lumen.help.detail.servarr-anime-only':
+    'Anime filmlerini veya dizilerini bunlara ayrılmış bir sunucuya yönlendirmek için kullanışlıdır.',
+  'lumen.help.summary.servarr-sonarr-option':
+    'Yeni talep edilen dizilere uygulanan varsayılan Sonarr ayarları.',
+  'lumen.help.detail.servarr-sonarr-option':
+    'Yeni diziler Sonarr’a gönderilirken dizi türünü, anime dizi türünü, sezon sıralamasını (resmî veya otomatik) ve takip modunu belirler.',
+  'lumen.help.summary.servarr-season-folders':
+    'İndirilen dizi bölümlerini sezon alt klasörlerine ayırın.',
+  'lumen.help.detail.servarr-season-folders':
+    'Dizi oluşturulurken doğrudan Sonarr’daki «Sezon klasörleri» ayarına karşılık gelir.',
+  'lumen.help.summary.servarr-min-availability':
+    'Radarr’ın bir filmi indirmeye uygun saydığı en erken yayın aşaması.',
+  'lumen.help.detail.servarr-min-availability':
+    '«Yayımlandı» evde izlenebilen sürümü bekler; «Sinemalarda» sinema salonunda kamerayla çekilmiş kopyaları indirir; «Duyuruldu» filmi hemen takibe alır.',
+  'lumen.help.summary.servarr-queue-size':
+    'Bu hizmetin etkin indirme kuyruğundan okunacak en fazla öğe sayısı (varsayılan: 1000).',
+  'lumen.help.detail.servarr-queue-size':
+    'Büyük indirme kuyruklarının durum eşitlemesini yavaşlatmaması için her taramada kontrol edilen kuyruk öğesi sayısını sınırlar.',
+  'lumen.help.summary.servarr-button-label':
+    'Bu sunucunun «Talep et» düğmesinde gösterilecek isteğe bağlı özel metin.',
+  'lumen.help.detail.servarr-button-label':
+    'Üyelerin birden fazla Radarr/Sonarr sunucusunu birbirinden ayırt etmesini kolaylaştırır (ör. "Anime 4K").',
+  'lumen.help.summary.servarr-bindery-mappings':
+    'Sayısal SeerrNG kullanıcı kimliklerini Bindery kullanıcı kimlikleriyle eşleyen JSON nesnesi.',
+  'lumen.help.detail.servarr-bindery-mappings':
+    'Taleplerin doğru kullanıcıya atanması için her SeerrNG talep sahibinin kimliğini bir Bindery kullanıcı kimliğiyle eşler (ör. {"2": "user_abc"}).',
+  'lumen.help.summary.servarr-tested-option':
+    'Testten sonra hizmetten yüklenen profil, klasör veya dil.',
+  'lumen.help.detail.servarr-tested-option':
+    'Kaydetmeden önce kalite profili, kök klasör, meta veri profili ve etiket seçeneklerini sunucudan yenilemek için yukarıdaki «Test et» düğmesini kullanın.',
+  'lumen.help.summary.request-service-enable':
+    'Bu hizmetle entegrasyonu ve hizmet üzerinden talep göndermeyi etkinleştirin veya devre dışı bırakın.',
+  'lumen.help.detail.request-service-enable':
+    'Devre dışı bırakıldığında bu sağlayıcıya yeni talep gönderilmez ve sağlayıcının durum panoları gizlenir.',
+  'lumen.help.summary.request-service-search-filter':
+    'Soulseek sorguları için isteğe bağlı hariç tutma filtresi metni.',
+  'lumen.help.detail.request-service-search-filter':
+    'slskdN arama sorgularında istenmeyen terimleri veya dosya türlerini hariç tutar (en fazla 512 karakter).',
+  'lumen.help.summary.url-conn-server-url':
+    'Bağlantı noktasını ve varsa alt yolu içeren tam HTTP veya HTTPS temel URL’si.',
+  'lumen.help.detail.url-conn-server-url':
+    'Örnek: http://navidrome:4533 veya https://jellystat.example.com.',
+  'lumen.help.summary.url-conn-scan':
+    'Müzik kütüphanesindeki içeriklerin erişilebilirlik durumunu Navidrome’dan düzenli olarak eşitleyin.',
+  'lumen.help.detail.url-conn-scan':
+    'Bu seçenek kapalıyken mevcut erişim bağlantıları temizlenene kadar kalır, ancak yeni albümler otomatik olarak taranmaz.',
+  'lumen.help.summary.reader-abs-library':
+    'İçeriklerin erişilebilirlik durumunu ve oynatma bağlantılarını belirlemek için taranan Audiobookshelf kütüphanesi.',
+  'lumen.help.detail.reader-abs-library':
+    'Kitaplıkları listelemek için Bağlantıyı test et seçeneğini kullanın. Sunucu adı, bağlantı noktası, temel yol, HTTPS veya API anahtarı değiştiğinde kitaplık seçimi temizlenir.',
+  'lumen.help.summary.reader-delivery-opds':
+    "Temel URL'den oluşturulan salt okunur OPDS katalog uç noktası.",
+  'lumen.help.detail.reader-delivery-opds':
+    'Bu adresi, kitaplığınıza OPDS üzerinden göz atabilen KOReader veya PocketBook gibi e-kitap okuma uygulamalarına kopyalayın.',
+  'lumen.help.summary.reader-delivery-komga':
+    "Grimmory'den türetilen, Komga uyumlu salt okunur API uç noktası.",
+  'lumen.help.detail.reader-delivery-komga':
+    "Bu adresi Komga API'sini destekleyen çizgi roman okuma uygulamalarına kopyalayın.",
+  'lumen.help.summary.reader-delivery-preferred':
+    'E-kitap veya çizgi roman gönderiminde kullanılan varsayılan okuma uygulaması.',
+  'lumen.help.detail.reader-delivery-preferred':
+    "İçeriklerin otomatik olarak okuma rafına gönderilmesi için Grimmory veya BookOrbit'i seçin.",
+  'lumen.help.summary.software-catalog-source':
+    'Emülasyon platformlarını ve oyunları tanımlamak için kullanılan birincil veritabanı.',
+  'lumen.help.detail.software-catalog-source':
+    'QuestarrNG, ROMarrNG IGDB veya ROMarrNG DAT. Sistemleri listelemek ve sınıflandırmak için ROMarrNG sunucu adı kayıtlı olmalıdır.',
+  'lumen.help.summary.software-system-group':
+    'Bu emülasyon platformunu Retro, Modern veya Atanmamış olarak sınıflandırın.',
+  'lumen.help.detail.software-system-group':
+    'Bu konsolun oyunlarının Retro yazılımlar veya Modern yazılımlar kategorisinde gösterilmesini belirler. Atanmamış olarak bırakıldığında oyunlar gizli kalır.',
+  'lumen.help.summary.software-platform-match':
+    'Bu ROMarrNG sisteminin eşleştirildiği IGDB platformunu elle seçin.',
+  'lumen.help.detail.software-platform-match':
+    'ROMarrNG yanlış IGDB konsol kimliğini eşleştirmediyse Otomatik seçeneğini değiştirmeyin.',
+  'lumen.help.summary.software-steam-key':
+    'Kullanıcının sahip olduğu Steam oyunlarını içe aktarmak için kullanılan Steam Web API anahtarı.',
+  'lumen.help.detail.software-steam-key':
+    'Steam kitaplığı eşleştirmesini etkinleştirmek için steamcommunity.com/dev/apikey adresinden bir anahtar alın.',
+  'lumen.help.summary.tunerr-enable':
+    'Tunerr üzerinden Canlı TV yayın akışını ve kayıt taleplerini etkinleştirin.',
+  'lumen.help.detail.tunerr-enable':
+    'Kapalı olduğunda Canlı TV yayın akışı satırları ve Tunerr kayıt işlemleri Lumen genelinde gizlenir.',
+  'lumen.help.summary.tunerr-guide-window':
+    'Eşitlenecek ileri tarihli TV yayın akışının saat cinsinden kapsamı (6–336 saat).',
+  'lumen.help.detail.tunerr-guide-window':
+    'Süreyi artırarak Canlı TV yayın akışında daha ilerideki programları görebilirsiniz (en fazla 14 gün = 336 saat).',
+  'lumen.help.summary.download-client-type':
+    'Bu indirme istemcisinde çalışan yazılım. Değiştirildiğinde bağlantı noktası sıfırlanır ve kayıtlı parola temizlenir.',
+  'lumen.help.detail.download-client-type':
+    'Uyarı: İstemci türünü değiştirdiğinizde bağlantı noktası otomatik olarak yeni istemcinin varsayılan değerine döner ve varsa kayıtlı parola silinmek üzere işaretlenir.',
+  'lumen.help.summary.download-client-live':
+    'Devam eden indirmelerin ilerleme yüzdesini bu istemciden düzenli olarak sorgulayın.',
+  'lumen.help.detail.download-client-live':
+    "İndirme istemcileri yalnızca SeerrNG'de devam eden indirmelerin ilerleme çubuklarını göstermek için kullanılır; indirme başlatmaz.",
+  'lumen.help.summary.download-client-interval':
+    "SeerrNG'nin devam eden indirmelerin ilerleme durumunu ne sıklıkla yenileyeceği (1–60 saniye).",
+  'lumen.help.detail.download-client-interval':
+    'Etkin olan tüm indirme istemcileri için geçerlidir. Daha kısa aralıklar ilerleme çubuklarını daha hızlı günceller, ancak sorgu sayısını biraz artırır.',
+  'lumen.help.summary.prowlarr-connection-field':
+    "SeerrNG'nin Prowlarr'a erişmek için kullandığı sunucu adı, bağlantı noktası ve isteğe bağlı temel yol.",
+  'lumen.help.detail.prowlarr-connection-field':
+    "Kapsayıcı adı veya yerel ağ adresi gibi, SeerrNG'nin erişebileceği bir adres kullanın. Kaydetmeden önce bağlantıyı test edin.",
+  'lumen.help.summary.prowlarr-search-rate':
+    'Her kullanıcının dizinlerde dakikada yapabileceği arama sayısı (1–60).',
+  'lumen.help.detail.prowlarr-search-rate':
+    'Herkes için geçerlidir. Arama sınırları bölümünde her dizin için daha düşük bir sınır belirlenebilir.',
+  'lumen.help.summary.prowlarr-api-key':
+    "Prowlarr'da Ayarlar > Genel sayfasında bulunan API anahtarı.",
+  'lumen.help.detail.prowlarr-api-key':
+    'Anahtar kaydedildikten sonra bir daha gösterilmez. Kayıtlı anahtarı korumak için alanı boş bırakın.',
+  'lumen.help.summary.prowlarr-clear-api-key':
+    'Kaydettiğinizde kayıtlı Prowlarr API anahtarı silinir.',
+  'lumen.help.detail.prowlarr-clear-api-key':
+    'Yeni bir anahtar kaydedilene kadar Prowlarr üzerinden arama yapılamaz.',
+  'lumen.help.summary.prowlarr-use-ssl': "Prowlarr'a HTTPS üzerinden bağlanın.",
+  'lumen.help.detail.prowlarr-use-ssl':
+    'Yalnızca Prowlarr bu adreste HTTPS üzerinden sunuluyorsa etkinleştirin.',
+  'lumen.help.summary.prowlarr-show-details':
+    'Arama sonuçlarında her sürümün hangi dizinden geldiğini gösterir.',
+  'lumen.help.detail.prowlarr-show-details':
+    'Kapalıyken dizin adlarını kimse göremez. Açıkken, Kullanıcılar bölümünde hesabı dizin adlarını gizleyecek şekilde ayarlanmamış herkes bu adları görebilir.',
+  'lumen.help.summary.prowlarr-category-ids':
+    'Bu tür aramalarla birlikte gönderilen, virgülle ayrılmış Prowlarr kategori numaraları.',
+  'lumen.help.detail.prowlarr-category-ids':
+    'Numaraları yukarıdaki Kullanılabilir Prowlarr kategorileri bölümünde bulabilirsiniz. Kategori filtresi olmadan aramak için alanı boş bırakın.',
+  'lumen.help.summary.prowlarr-indexer-limit':
+    'Bu dizinde kullanıcı başına dakikada yapılabilecek arama sayısı (1–60).',
+  'lumen.help.detail.prowlarr-indexer-limit':
+    'Kullanıcı başına dakikadaki genel arama sınırını kullanmak için boş bırakın.',
+  'lumen.help.summary.media-server-discovered':
+    'Plex.tv’nin Plex sunucularınız için bildirdiği bağlantılar.',
+  'lumen.help.detail.media-server-discovered':
+    'Bir bağlantı seçtiğinizde aşağıdaki ana makine adı, bağlantı noktası ve HTTPS ayarı otomatik olarak doldurulur. Erişilemeyen bağlantılar seçilemez. Listeyi yenilemek için Plex sunucularını keşfet seçeneğini kullanın.',
+  'lumen.help.summary.media-server-address':
+    'SeerrNG’nin medya sunucunuza bağlanmak için kullandığı adres.',
+  'lumen.help.detail.media-server-address':
+    'Yerel ağ adresi veya kapsayıcı adı gibi, SeerrNG’nin erişebildiği bir adres kullanın. Ayarı uygulamak için bağlantıyı kaydedin.',
+  'lumen.help.summary.media-server-external-url':
+    'Kullanıcıların sunucuyu tarayıcıda açmak için kullandığı genel adres.',
+  'lumen.help.detail.media-server-external-url':
+    'Medya sunucusunu açan bağlantılarda kullanılır. Yukarıdaki ana makine adını kullanmak için boş bırakın.',
+  'lumen.help.summary.media-server-api-key':
+    'Medya sunucusunun yönetim ayarlarında oluşturulan bir API anahtarı.',
+  'lumen.help.detail.media-server-api-key':
+    'Kaydedilen anahtar bir daha gösterilmez. Kaydedilen anahtarı kullanmaya devam etmek için alanı boş bırakın.',
+  'lumen.help.summary.media-server-password-reset':
+    'Jellyfin parolasını unutan kullanıcıların yönlendirileceği isteğe bağlı sayfa.',
+  'lumen.help.detail.media-server-password-reset':
+    'Oturum açma sayfasındaki parola sıfırlama bağlantısını gizlemek için boş bırakın.',
+  'lumen.help.summary.media-server-use-ssl':
+    'Sunucuya HTTPS üzerinden bağlanın.',
+  'lumen.help.detail.media-server-use-ssl':
+    'Yalnızca sunucu bu adres ve bağlantı noktasında HTTPS üzerinden hizmet veriyorsa etkinleştirin.',
+  'lumen.help.summary.media-server-web-app':
+    'Plex’te izle bağlantılarında kullanılan isteğe bağlı Plex web uygulaması adresi.',
+  'lumen.help.detail.media-server-web-app':
+    'Boş bırakırsanız şu adres kullanılır: https://app.plex.tv/desktop.',
+  'lumen.help.summary.media-server-analyze-playback':
+    'Bir dizinin bölümü oynatıldığında Plex’ten o bölümün ait olduğu sezonu analiz etmesini ister.',
+  'lumen.help.detail.media-server-analyze-playback':
+    'Yalnızca etkin dizi kitaplıkları kullanılır. Her sezon için günde en fazla bir kez yeniden denenir. Plex sezonu sıraya aldıktan sonra 30 gün boyunca yeniden denenmez.',
+  'lumen.help.summary.media-server-bridge':
+    'Jellyfin kullanıcılarının doğrudan Jellyfin üzerinden SeerrNG’de oturum açmasını sağlar.',
+  'lumen.help.detail.media-server-bridge':
+    'Değişiklik anında kaydedilir. Bu ayarı kapatmak, köprü üzerinden açılmış oturumları sonlandırır. Jellyfin etkin medya sunucusu olmalı ve medya sunucusu üzerinden oturum açma etkinleştirilmiş olmalıdır.',
+  'lumen.help.summary.media-library-row':
+    'SeerrNG’nin hangi kitaplıkları tarayacağını ve her birini nasıl okuyacağını seçin.',
+  'lumen.help.detail.media-library-row':
+    'Etkinleştirilmemiş kitaplıklar taranmaz, bu nedenle içerikleri mevcut olarak görünmez. Bölüm sırası, dizi kitaplığında TMDB veya TVDB numaralandırmasını kullanmanızı sağlar (Otomatik seçeneğinde kararı SeerrNG verir). Kitaplık türü, Plex’teki bir müzik veya kitap kitaplığını Müzik ya da Sesli kitaplar olarak değerlendirmenizi sağlar.',
+  'lumen.help.summary.jobs-schedule-edit':
+    'Hazır bir çalışma sıklığı seçin veya 6 alanlı bir cron ifadesi yazın.',
+  'lumen.help.detail.jobs-schedule-edit':
+    'İlk alanı saniye olan 6 alanlı cron biçimi kullanılır (örneğin 0 */5 * * * *). Bir görevi elle çalıştırmak, kayıtlı zamanlamasını değiştirmez.',
+  'lumen.help.summary.managed-user-profile-field':
+    'Bu kullanıcının hesapta görünen adı veya oturum açmak için kullandığı e-posta adresi.',
+  'lumen.help.detail.managed-user-profile-field':
+    'Değişiklikler doğrudan kullanıcının SeerrNG hesap profiline kaydedilir.',
+  'lumen.help.summary.managed-user-password':
+    'SeerrNG için yeni bir yerel parola belirleyin (en az 8 karakter).',
+  'lumen.help.detail.managed-user-password':
+    'Bu kullanıcının e-posta adresi veya kullanıcı adıyla yerel olarak oturum açmasını sağlar. Plex veya Jellyfin parolalarını değiştirmez.',
+  'lumen.help.summary.download-setup-profile':
+    'Bu kurulum adımında sunulan indirme istemcisi türleri.',
+  'lumen.help.detail.download-setup-profile':
+    'Yalnızca kurulum sırasında İstemci türü listesini daraltır. Daha önce kaydettiğiniz istemcileri değiştirmez.',
+  'lumen.help.summary.setup-default-toggle':
+    'Bu kurulum adımını tamamladığınızda kaydedilen başlangıç seçimi.',
+  'lumen.help.detail.setup-default-toggle':
+    'Her seçimi daha sonra Yönetim’deki Talepler ve kategoriler veya Kişiler ve erişim bölümünden değiştirebilirsiniz.',
+  'lumen.permissions.fallbackHelp':
+    'Bir hesap için etkinleştirildiğinde o hesaba bu yetkiyi verir.',
+  'lumen.experience.visibilityDefaultHelp':
+    'Bu profili kullanan üyelerin bu öğeyi görüp görmeyeceğini belirler.',
+  'lumen.experience.visibilityAdminNote':
+    'Yöneticiler, bir profili önizlemedikleri sürece her zaman tam erişime sahiptir.',
+  'lumen.experience.visibilityDefaultDetails':
+    'Göster seçeneği bu alanı profili kullanan üyelere gösterir. Gizli seçeneği ise sunucu izinlerini değiştirmeden alanı Lumen menülerinden ve sayfalarından gizler.',
+  'lumen.helpTip.aria': 'Daha fazla yardım',
+  'lumen.helpTip.detailsAria': '{label} ayrıntıları',
+  'lumen.helpTip.close': 'Yardımı kapat',
+  'lumen.helpTip.thisSetting': 'bu ayar',
+  'lumen.experience.bulkPhoneSummary':
+    'Birden fazla kişinin profilini değiştir',
+  'lumen.tvSettings.watchGateTitle': 'İzleme kısıtlaması',
+  'lumen.help.summary.admin-category-adult':
+    'Yetişkin içerikli sahnelerin keşfedilmesine ve Whisparr v3 üzerinden talep gönderilmesine izin ver.',
+  'lumen.experience.template.kids.name': 'Çocuklar',
+  'lumen.experience.template.kids.description':
+    'Filmlerde en fazla PG, dizilerde en fazla TV-PG. Yetişkin içeriği, spor ve yazılım talepleri kapalı. Basit profilinin menüsü kullanılır.',
+  'lumen.experience.area.content': 'İçerik ve talepler',
+  'lumen.experience.content.help':
+    'Bu sınır sunucu tarafından uygulanır. Bu profildeki üyeler, belirlenen derecenin üzerindeki içerikleri göremez veya talep edemez.',
+  'lumen.experience.content.maxMovie': 'Filmler için en yüksek yaş derecesi',
+  'lumen.experience.content.maxMovieHelp':
+    'Sunucunun yaş kısıtlaması ve üyenin kendi yaş derecesi sınırı da dikkate alınır. En sıkı sınır geçerli olur.',
+  'lumen.experience.content.maxTv': 'Diziler için en yüksek yaş derecesi',
+  'lumen.experience.content.maxTvHelp':
+    'Sunucunun yaş kısıtlaması ve üyenin kendi yaş derecesi sınırı da dikkate alınır. En sıkı sınır geçerli olur.',
+  'lumen.experience.content.noLimit': 'Profil sınırı yok',
+  'lumen.experience.content.requestTypeHelp':
+    'Bu ayar sunucu tarafından uygulanır. Bu tür engellendiğinde profildeki üyeler bu türde talep gönderemez.',
+  'lumen.experience.content.allowed': 'İzinli',
+  'lumen.experience.content.blocked': 'Engelli',
+  'lumen.experience.requestType.movie': 'Filmler',
+  'lumen.experience.requestType.tv': 'Diziler',
+  'lumen.experience.requestType.music': 'Müzik',
+  'lumen.experience.requestType.book': 'Kitaplar ve sesli kitaplar',
+  'lumen.experience.requestType.comic': 'Çizgi roman / Manga',
+  'lumen.experience.requestType.magazine': 'Dergiler',
+  'lumen.experience.requestType.sports': 'Spor',
+  'lumen.experience.requestType.adult': 'Yetişkin içerikleri',
+  'lumen.experience.requestType.software': 'Oyunlar ve yazılımlar',
+  'lumen.experience.sourceInvite': 'Davet üzerinden',
+  'lumen.settings.relatedLabel': 'İlgili:',
+  'lumen.adminSettings.musicAppsDetails':
+    'Aurral yalnızca bir Aurral hizmeti yapılandırıldığında, Hearth ise yalnızca Android telefonlarda sunulur. Hiçbiri etkin değilse Çal seçeneği devre dışı kalır, ancak şarkıların önizlemeleri kullanılabilir.',
+  'lumen.adminSettings.musicAppsShortHelp':
+    'Üyelerin müzik için Çal seçeneğine tıkladığında hangi uygulamaları seçebileceğini belirleyin.',
+  'lumen.adminOverview.check.requestServices':
+    'Talep ve indirme servislerini bağlayın',
+  'lumen.adminOverview.check.usersPermissions':
+    'Kullanıcıları ve varsayılan izinleri yönetin',
+  'lumen.adminOverview.check.memberExperience':
+    'Üye deneyimi profillerini yapılandırın',
+  'lumen.adminOverview.check.notifications':
+    'Bildirim kanallarını yapılandırın',
+  'lumen.adminGeneral.quotas.helpDetails':
+    'Talep sınırı 0 ise sınırsız talep gönderilebilir. Talep sınırı 0’dan büyük ve kota süresi 0 gün ise geçmişteki tüm talepler kotaya dahil edilir.',
+  'lumen.adminGeneral.quotas.shortHelp':
+    'Varsayılan kotalar, özel kota ayarı olmayan hesaplar için geçerlidir.',
+  'lumen.adminDiscovery.credentialsHeading': 'Keşfet için erişim bilgileri',
+  'lumen.refusal.movie': 'Profiliniz film talep etmenize izin vermiyor.',
+  'lumen.refusal.tv': 'Profiliniz dizi talep etmenize izin vermiyor.',
+  'lumen.refusal.music': 'Profiliniz müzik talep etmenize izin vermiyor.',
+  'lumen.refusal.book':
+    'Profiliniz kitap veya sesli kitap talep etmenize izin vermiyor.',
+  'lumen.refusal.comic': 'Profiliniz çizgi roman talep etmenize izin vermiyor.',
+  'lumen.refusal.magazine': 'Profiliniz dergi talep etmenize izin vermiyor.',
+  'lumen.refusal.sports':
+    'Profiliniz spor içeriği talep etmenize izin vermiyor.',
+  'lumen.refusal.adult':
+    'Profiliniz yetişkin içeriği talep etmenize izin vermiyor.',
+  'lumen.refusal.software':
+    'Profiliniz oyun veya yazılım talep etmenize izin vermiyor.',
+  'lumen.refusal.recordingRating':
+    'Bu kaydın yaş derecelendirmesi hesabınız için izin verilen sınırı aşıyor veya doğrulanamadı.',
+  'lumen.refusal.maturity':
+    "Bu içerik, seçili kullanıcının yaş sınırını aşıyor veya ABD'de geçerli bir yaş derecelendirmesine sahip değil.",
+  'lumen.metadata.hardcoverTrending': "Hardcover'da popüler",
+  'lumen.metadata.help.hardcoverToken':
+    'Kitaplar ve Sesli kitaplar bölümlerindeki Popüler satırları için sunucu genelinde kullanılan isteğe bağlı Hardcover API anahtarı. Filtrelenmiş Open Library sonuçlarını kullanmak için boş bırakın.',
+  'lumen.metadata.field.hardcoverToken': 'Hardcover API anahtarı',
+  'lumen.metadata.removeSavedHardcoverToken':
+    'Kayıtlı Hardcover API anahtarını kaldır',
+  'lumen.metadata.saveHardcoverToken': 'Hardcover anahtarını kaydet',
+  'lumen.metadata.hardcoverTokenSaved': 'Hardcover API anahtarı kaydedildi.',
+  'lumen.metadata.hardcoverTokenSaveFailed':
+    'Hardcover API anahtarı kaydedilemedi.',
+  'lumen.admin.setting.downloadInbox': 'Üye menüsünde Gelen indirmeler',
+  'lumen.admin.setting.experiencePreview': 'Üye deneyimini önizle',
+  'lumen.experience.defaultPermissionsLink': 'Varsayılan izinler ›',
+  'lumen.experience.permissionRequiredMissing':
+    'Ayrıca {permission} izni gerekiyor. Yeni üyelerde bu izin yok.',
+  'lumen.experience.permissionRequiredPresent':
+    'Ayrıca {permission} izni gerekiyor. Yeni üyelerde bu izin var.',
+  'lumen.experience.permissionRequiredUnknown':
+    'Ayrıca {permission} izni gerekiyor.',
+  'lumen.experience.preview.bannerDefaultPermissions':
+    '{name} olarak önizleniyor (varsayılan üye izinleriyle)',
+  'lumen.experience.preview.bannerUserPermissions':
+    '{name} olarak önizleniyor (üyenin kendi izinleriyle)',
+  'lumen.experience.preview.permissionsFallback':
+    'Üye izinleri yüklenemedi. Önizleme hiçbir izin olmadan gösteriliyor.',
+  'lumen.experience.preview.readOnly': 'Salt okunur önizleme',
+  'lumen.experience.profileVsPermissionNote':
+    'Profiller, üyelerin neleri göreceğini belirler. İzinler ise başkalarının taleplerini görmek gibi hangi işlemleri yapabileceklerini belirler.',
+  'lumen.tv.pickOrEntire': 'Sezonları seçin veya dizinin tamamını talep edin.',
+  'lumen.tv.requestSelectedSeasons': 'Seçili sezonları talep et',
+  'lumen.tv.requestMissingSeason': 'Eksik olan 1 sezonu talep et',
+  'lumen.tv.pickSeasonsFirst': 'Önce sezonları seçin',
+  'lumen.tv.requestSpecials': 'Özel bölümleri talep et',
+  'lumen.videoRating.criticsChip': 'Rotten Tomatoes',
+  'lumen.videoRating.audienceChip': 'RT izleyici puanı',
+  'lumen.videoRating.moreCount': '+{count} tane daha',
+  'lumen.mediaServerSavedItem.linkToUse':
+    '{list} listesini kullanmak için {server} sunucusunu bağlayın',
+  'lumen.tv.requestSeasonNamed': '{season} için talep gönder',
+  'lumen.tv.showEpisodesOf': '{season} bölümlerini göster',
+  'lumen.tv.hideEpisodesOf': '{season} bölümlerini gizle',
+  'lumen.tv.episodesLoadFailure': 'Bölümler yüklenemedi',
+  'lumen.tv.episodeNumber': 'Bölüm {number}',
+  'lumen.tv.minutes': '{count} dk',
+  'components.Layout.Sidebar.browsegames': 'Oyunlar',
+  'i18n.password': 'Parola',
+  'i18n.remove': 'Kaldır',
+  'i18n.search': 'Ara',
+  'i18n.username': 'Kullanıcı adı',
+  'lumen.adminSettings.invalidNameColor':
+    'Her ad rengi için altı haneli bir onaltılık renk kodu girin.',
+  'lumen.adminSettings.nameAccentColor': 'Vurgu rengi',
+  'lumen.adminSettings.nameAccentText': 'Vurgulanacak metin',
+  'lumen.adminSettings.nameAccentTextHelp':
+    'Görünen adın vurgu rengiyle gösterilecek bölümü.',
+  'lumen.adminSettings.nameColor': 'Ad rengi',
+  'lumen.adminSettings.nameColorHelp':
+    'Altı haneli bir onaltılık renk kodu girin veya varsayılan rengi kullanmak için boş bırakın.',
+  'lumen.adminSettings.nameSize': 'Ad yazı boyutu',
+  'lumen.adminSettings.nameStyleDefault': 'Varsayılan',
+  'lumen.adminSettings.nameStyleReset': 'Ad biçimini sıfırla',
+  'lumen.adminSettings.nameWeight': 'Ad yazı kalınlığı',
+  'lumen.adminSettings.nameWeightBold': 'Kalın',
+  'lumen.adminSettings.nameWeightRegular': 'Normal',
+  'lumen.adminSettings.nameWeightSemibold': 'Yarı kalın',
+  'lumen.adminSettings.nativeBranding': 'Yerleşik arayüz markası',
+  'lumen.adminSettings.nativeBrandingCustom': 'Ayrı görseller kullan',
+  'lumen.adminSettings.nativeBrandingDefault': 'Resmî marka görselleri',
+  'lumen.adminSettings.nativeBrandingHelp':
+    'Marka görsellerini yerleşik arayüzün kenar çubuğuna, oturum açma sayfasına ve tarayıcı sekmesine uygulayın. Paylaşılan marka görselleri, Lumen üzerinden bu sunucuya yüklenen görselleri kullanır.',
+  'lumen.adminSettings.nativeBrandingIcon': 'Yerleşik arayüz simgesi',
+  'lumen.adminSettings.nativeBrandingLogo': 'Yerleşik arayüz logosu',
+  'lumen.adminSettings.nativeBrandingMode':
+    'Yerleşik arayüzün marka görseli kaynağı',
+  'lumen.adminSettings.nativeBrandingResetImage': 'Görseli sıfırla',
+  'lumen.adminSettings.nativeBrandingShared': 'Lumen marka görsellerini kullan',
+  'lumen.adminSettings.uploadNativeIcon': 'Yerleşik arayüz simgesi yükle',
+  'lumen.adminSettings.uploadNativeLogo': 'Yerleşik arayüz logosu yükle',
+  'lumen.librarySources.address': 'Sunucu URL’si',
+  'lumen.librarySources.apiKey': 'API erişim bilgisi',
+  'lumen.librarySources.category': 'Kategori',
+  'lumen.librarySources.empty': 'Aramanızla eşleşen içerik bulunamadı.',
+  'lumen.librarySources.libraryId': 'Kitaplık kimliği',
+  'lumen.librarySources.manage': 'Kaynakları yönet',
+  'lumen.librarySources.modern': 'Modern emülasyon',
+  'lumen.librarySources.name': 'Kitaplık adı',
+  'lumen.librarySources.noSources': 'Bağlı kitaplık yok.',
+  'lumen.librarySources.path': 'Klasör yolu',
+  'lumen.librarySources.provider': 'Sağlayıcı',
+  'lumen.librarySources.remove': 'Kitaplık kaynağını kaldır',
+  'lumen.librarySources.retro': 'Retro emülasyon',
+  'lumen.librarySources.savedCredential': 'Kayıtlı erişim bilgisi',
+  'lumen.librarySources.saveError':
+    'Kütüphane kaynağı kaydedilemedi. Kaynak ayarlarını kontrol edin.',
+  'lumen.librarySources.search': 'Bağlı kütüphanede ara',
+  'lumen.librarySources.source': 'Kütüphane kaynağı',
+  'lumen.librarySources.title': 'Bağlı kütüphaneler',
+  'lumen.myBooks.allFormats': 'Tüm biçimler',
+  'lumen.myBooks.catalogDetails': 'SeerrNG ayrıntıları',
+  'lumen.myBooks.connect': "Audiobookshelf'i bağla",
+  'lumen.myBooks.connectionError': 'Audiobookshelf bağlantısı güncellenemedi.',
+  'lumen.myBooks.declined': 'Audiobookshelf oturum açma isteğini reddetti.',
+  'lumen.myBooks.disconnect': 'Audiobookshelf bağlantısını kes',
+  'lumen.myBooks.empty': 'Bu sayfada filtrelerinize uyan kitap yok.',
+  'lumen.myBooks.format': 'Biçim',
+  'lumen.myBooks.library': 'Kitap kütüphanesi',
+  'lumen.myBooks.noLibraries':
+    'Audiobookshelf hesabınızın erişebildiği kitap kütüphanesi yok.',
+  'lumen.myBooks.openTitle': "{title} – Audiobookshelf'te aç",
+  'lumen.myBooks.search': 'Kitaplarımda ara',
+  'lumen.myBooks.signInHelp':
+    'Erişebildiğiniz kitaplara göz atmak için kendi Audiobookshelf hesabınızı bağlayın.',
+  'lumen.myBooks.title': 'Kitaplarım',
+  'lumen.myBooks.unconfigured':
+    "Bir yöneticiden Audiobookshelf'i Ayarlar bölümünde yapılandırmasını isteyin.",
+  'lumen.myBooks.untitled': 'Adsız kitap',
+  'lumen.nav.browseGames': 'Oyunlara göz at',
+  'lumen.nav.browseMusic': 'Müziğe göz at',
+  'lumen.nav.discoverCategories': 'Kategorileri keşfet',
+  'lumen.search.audiobooks': 'Sesli kitaplar',
+  'lumen.search.books': 'Kitaplar',
 } as const;

@@ -189,7 +189,8 @@ export const messages = {
     'Prejmi obvestilo, ko drugi uporabniki znova odprejo prijavljene težave.',
   'components.NotificationTypeSelector.adminissueresolvedDescription':
     'Prejmi obvestilo, ko drugi uporabniki razrešijo prijavljene težave.',
-  'components.NotificationTypeSelector.issuecomment': 'Komentar k težavi',
+  'components.NotificationTypeSelector.issuecomment':
+    'Dodan je komentar k težavi',
   'components.NotificationTypeSelector.issuecommentDescription':
     'Pošlji obvestila ob novih komentarjih k prijavljenim težavam.',
   'components.NotificationTypeSelector.issuecreated': 'Težava je prijavljena',
@@ -198,7 +199,7 @@ export const messages = {
   'components.NotificationTypeSelector.issuereopened': 'Težava je znova odprta',
   'components.NotificationTypeSelector.issuereopenedDescription':
     'Pošlji obvestila ob ponovnem odprtju težav.',
-  'components.NotificationTypeSelector.issueresolved': 'Težava je razrešena',
+  'components.NotificationTypeSelector.issueresolved': 'Težava je odpravljena',
   'components.NotificationTypeSelector.issueresolvedDescription':
     'Pošlji obvestila ob razrešitvi težav.',
   'components.NotificationTypeSelector.mediaAutoApproved':
@@ -213,18 +214,16 @@ export const messages = {
   'components.NotificationTypeSelector.mediaapprovedDescription':
     'Pošlji obvestila ob ročni odobritvi zahtev za vsebine.',
   'components.NotificationTypeSelector.mediaautorequested':
-    'Zahteva je samodejno oddana',
+    'Zahteva za vsebino je samodejno oddana',
   'components.NotificationTypeSelector.mediaautorequestedDescription':
     'Prejmi obvestilo, ko so samodejno oddane nove zahteve za vsebine s tvojega seznama za ogled.',
-  'components.NotificationTypeSelector.mediaavailable':
-    'Zahtevana vsebina je na voljo',
+  'components.NotificationTypeSelector.mediaavailable': 'Vsebina je na voljo',
   'components.NotificationTypeSelector.mediaavailableDescription':
     'Pošlji obvestila, ko je zahtevana vsebina na voljo.',
   'components.NotificationTypeSelector.mediadeclined': 'Zahteva je zavrnjena',
   'components.NotificationTypeSelector.mediadeclinedDescription':
     'Pošlji obvestila, ko so zahteve za vsebino zavrnjene.',
-  'components.NotificationTypeSelector.mediafailed':
-    'Obdelava zahteve ni uspela',
+  'components.NotificationTypeSelector.mediafailed': 'Zahteva ni uspela',
   'components.NotificationTypeSelector.mediafailedDescription':
     'Pošlji obvestila, če zahtev za vsebino ni mogoče dodati v Radarr, Sonarr, Lidarr ali Bookshelf.',
   'components.NotificationTypeSelector.mediarequested':
@@ -233,11 +232,11 @@ export const messages = {
     'Pošlji obvestila, ko uporabniki oddajo nove zahteve za vsebino, ki jih je treba odobriti.',
   'components.NotificationTypeSelector.notificationTypes': 'Vrste obvestil',
   'components.NotificationTypeSelector.softwareStatus':
-    'Stanje zahtev za programsko opremo',
+    'Stanje zahteve za programsko opremo se je spremenilo',
   'components.NotificationTypeSelector.softwareStatusDescription':
     'Pošlji obvestila o zahtevah za programsko opremo, ki čakajo na odobritev, so odobrene ali zavrnjene ali pa njihova obdelava ni uspela.',
   'components.NotificationTypeSelector.softwareavailable':
-    'Zahtevana programska oprema je na voljo',
+    'Programska oprema je na voljo',
   'components.NotificationTypeSelector.softwareavailableDescription':
     'Pošlji obvestila, ko so zahtevani ROM-i in računalniške igre pripravljeni za prenos.',
   'components.NotificationTypeSelector.userSoftwareStatusDescription':
@@ -333,7 +332,7 @@ export const messages = {
   'components.Persius.popularNow': 'Trenutno priljubljeno',
   'components.Persius.popularSeries': 'Priljubljene serije',
   'components.Persius.retry': 'Poskusi znova',
-  'components.Persius.searchAll': 'Išči filme, serije, knjige, pripovedovalce…',
+  'components.Persius.searchAll': 'Filmi, serije, knjige, pripovedovalci…',
   'components.Persius.seeAll': 'Prikaži vse',
   'components.Persius.series': 'Serije',
   'components.RequestEpisodeQueueControl.watchAheadLoading':
@@ -942,20 +941,23 @@ export const messages = {
     'Uporabniško ime za posredniški strežnik',
   'components.Settings.SettingsNetwork.redirectHttpToHttps':
     'Preusmeri HTTP na HTTPS',
+  'components.Settings.SettingsNetwork.redirectHttpToHttpsTip':
+    'Med preverjanjem naslova HTTPS naj ta možnost ostane izklopljena. Ob dostopu prek HTTP se namesto aplikacije prikaže navodilo za prehod na varno povezavo.',
   'components.Settings.SettingsNetwork.restrictAdministratorSignInToNetworks':
     'Omeji prijavo skrbnikov na zaupanja vredna omrežja',
   'components.Settings.SettingsNetwork.showProvidedCertificateNotice':
     'Ob prijavi prikaži obvestilo o potrdilu',
   'components.Settings.SettingsNetwork.showProvidedCertificateNoticeTip':
     'Na straneh za prijavo in začetno nastavitev prikaže obvestilo s prstnim odtisom predloženega potrdila.',
-  'components.Settings.SettingsNetwork.tlsDisabled':
-    'Izklopljeno (neposredna prijava prek HTTP ali uporaba povratnega posredniškega strežnika)',
+  'components.Settings.SettingsNetwork.tlsDisabled': 'Onemogočeno',
   'components.Settings.SettingsNetwork.tlsHosts':
     'Imena gostiteljev in naslovi IP za samopodpisani HTTPS',
   'components.Settings.SettingsNetwork.tlsHostsTip':
     'Z vejicami ločena imena in naslovi, ki so vključeni v ustvarjeno potrdilo in jih sprejema poslušalnik HTTP. Predložena potrdila uporabljajo lastne vnose SAN.',
   'components.Settings.SettingsNetwork.tlsMode': 'Način vgrajenega HTTPS',
   'components.Settings.SettingsNetwork.tlsProvided': 'Predloženo potrdilo',
+  'components.Settings.SettingsNetwork.tlsSaveRestart':
+    'Shranite izbiro, znova zaženite SeerrNG in preverite delovanje prek HTTPS. Nato po želji omogočite preusmeritev za HTTP.',
   'components.Settings.SettingsNetwork.tlsSelfSigned':
     'Lokalni HTTPS s samopodpisanim potrdilom',
   'components.Settings.SettingsNetwork.toastSettingsFailure':
@@ -985,8 +987,7 @@ export const messages = {
     'Izklopljeno (vrstni red kataloga)',
   'components.Settings.SettingsSwipe.aiNote':
     'Po želji poveži ponudnika umetne inteligence, ki bo razvrstil naslove v vsakem naboru in pojasnil, zakaj je bil posamezen naslov izbran. Nabori še vedno vsebujejo samo naslove iz katalogov SeerrNG, drsenje pa deluje tudi, če ponudnik ni na voljo. Ko je možnost vklopljena, se ponudniku pošiljajo naslovi, opombe o tvojem okusu in zgodovina drsenja.',
-  'components.Settings.SettingsSwipe.aiOpenAi':
-    'OpenAI ali združljiva storitev (Ollama, LM Studio)',
+  'components.Settings.SettingsSwipe.aiOpenAi': 'Združljivo z OpenAI',
   'components.Settings.SettingsSwipe.aiProvider':
     'Razvrščanje z umetno inteligenco',
   'components.Settings.SettingsSwipe.apiKey': 'Ključ API za Anthropic',
@@ -1936,4 +1937,9109 @@ export const messages = {
   'components.Layout.Sidebar.browsecomics': 'Stripi',
   'i18n.edit': 'Uredi',
   'i18n.save': 'Shrani spremembe',
+  'lumen.account.administratorAccess': 'Ta račun ima skrbniške pravice.',
+  'lumen.account.backToSettings': 'Nazaj na nastavitve računa',
+  'lumen.account.backToYou': 'Nazaj v razdelek Ti',
+  'lumen.account.cardTitleOnHover':
+    'Ko je kazalec nad kartico ali je ta v fokusu tipkovnice',
+  'lumen.account.cardTitleSettingsLoading':
+    'Nalaganje nastavitev naslovov kartic…',
+  'lumen.account.cardTitleSettingsConfirmFailure':
+    'Shranjenih nastavitev naslovov kartic ni bilo mogoče potrditi.',
+  'lumen.account.cardTitleSettingsSaveFailure':
+    'Nastavitev naslovov kartic ni bilo mogoče shraniti. Poskusite znova.',
+  'lumen.account.cardTitleSettingsSaved':
+    'Nastavitve naslovov kartic so shranjene.',
+  'lumen.account.clearShown': 'Počisti prikazano',
+  'lumen.account.filterStreamingServices': 'Filtriraj storitve pretakanja',
+  'lumen.account.linked.authorizationStartFailure':
+    'Avtorizacije ni bilo mogoče začeti. Preverite nastavitve ponudnika in URL aplikacije SeerrNG.',
+  'lumen.account.linked.authorizePlex': 'Avtoriziraj Plex',
+  'lumen.account.linked.cancelAuthorization': 'Prekliči avtorizacijo',
+  'lumen.account.linked.linkAccount': 'Poveži račun',
+  'lumen.account.linked.linkFailure':
+    'Računa ni bilo mogoče povezati. Preverite prijavne podatke za medijski strežnik in poskusite znova.',
+  'lumen.account.linked.linkMediaServer': 'Poveži: {provider}',
+  'lumen.account.linked.linkProvider': 'Poveži: {provider}',
+  'lumen.account.linked.linkedNotice': 'Račun je povezan.',
+  'lumen.account.linked.linkedProviders': 'povezani ponudniki',
+  'lumen.account.linked.loading': 'Nalaganje povezanih računov…',
+  'lumen.account.linked.localPassword': 'Lokalno geslo',
+  'lumen.account.linked.localSignInStatus': 'stanje lokalne prijave',
+  'lumen.account.linked.mediaServerPassword': 'Geslo za medijski strežnik',
+  'lumen.account.linked.mediaServerUsername':
+    'Uporabniško ime za medijski strežnik',
+  'lumen.account.linked.noProviders': 'Ni povezanih ponudnikov.',
+  'lumen.account.linked.oidcFailure':
+    'Povezave s ponudnikom identitete ni bilo mogoče dokončati. Začni znova v razdelku Povezani računi.',
+  'lumen.account.linked.plexFailure':
+    'Avtorizacije za Plex ali povezave računa ni bilo mogoče dokončati.',
+  'lumen.account.linked.quickConnect': 'Jellyfin Quick Connect',
+  'lumen.account.linked.quickConnectFailure':
+    'Postopka Quick Connect ni bilo mogoče dokončati. Za novo kodo začni znova.',
+  'lumen.account.linked.quickConnectInstruction':
+    'V aplikaciji Jellyfin, v kateri si že prijavljen, vnesi kodo {code} in potrdi povezavo.',
+  'lumen.account.linked.signInMethods': 'Načini prijave',
+  'lumen.account.linked.startQuickConnect': 'Začni Quick Connect',
+  'lumen.account.linked.unlinkAccount': 'Odstrani povezavo z računom',
+  'lumen.account.linked.unlinkBlocked':
+    'SeerrNG je preprečil odstranitev povezave. Preveri, ali imaš na voljo drug način prijave.',
+  'lumen.account.linked.unlinkBody':
+    'V ta račun se ne boš več mogel prijaviti prek ponudnika {provider}.',
+  'lumen.account.linked.unlinkFailure':
+    'Odstranitve povezave ni bilo mogoče potrditi. Preden poskusiš znova, osveži seznam povezanih računov.',
+  'lumen.account.linked.unlinkProvider': 'Odstrani povezavo: {provider}',
+  'lumen.account.linked.unlinkTitle':
+    'Želiš odstraniti povezavo s tem računom?',
+  'lumen.account.linked.unlinkedNotice': 'Povezava z računom je odstranjena.',
+  'lumen.account.linked.waitingAuthorization': 'Čakanje na avtorizacijo…',
+  'lumen.account.loadForbidden': 'Nimaš dovoljenja za ogled teh podatkov.',
+  'lumen.account.loadMediaLanguagesFailure':
+    'Jezikov predstavnosti ni bilo mogoče naložiti',
+  'lumen.account.loadNetworkFailure':
+    'Povezava s strežnikom ni uspela. Preveri povezavo in poskusi znova.',
+  'lumen.account.loadOffline':
+    'Trenutno nimaš internetne povezave. Preveri povezavo in poskusi znova.',
+  'lumen.account.loadPasswordFailure':
+    'Nastavitev gesla ni bilo mogoče naložiti',
+  'lumen.account.loadProfileFailure':
+    'Nastavitev profila ni bilo mogoče naložiti',
+  'lumen.account.loadRateLimited':
+    'Preveč zahtev. Počakaj minuto in poskusi znova.',
+  'lumen.account.loadServerFailure':
+    'Na strežniku je prišlo do težave. Poskusi znova čez trenutek.',
+  'lumen.account.loadSessionExpired':
+    'Tvoja seja se je končala. Prijavi se znova.',
+  'lumen.account.loadTimeout':
+    'Strežnik se ni pravočasno odzval. Poskusi znova.',
+  'lumen.account.loadUnknownFailure': 'Teh podatkov ni bilo mogoče naložiti.',
+  'lumen.account.loading': 'Nalaganje…',
+  'lumen.account.loadingPasswordSettings': 'Nalaganje nastavitev gesla…',
+  'lumen.account.loadingProfileSettings': 'Nalaganje nastavitev profila…',
+  'lumen.account.loadingStreamingProviders':
+    'Nalaganje ponudnikov pretočnih vsebin…',
+  'lumen.account.managedByPlex': 'Račun upravlja Plex.',
+  'lumen.account.maxStreamingServices': 'Izberite največ 500 storitev.',
+  'lumen.account.noAdditionalPermissions': 'Ta račun nima dodatnih dovoljenj.',
+  'lumen.account.noLocalPassword': 'Ta račun nima lokalnega gesla.',
+  'lumen.account.noMatchingStreamingServices':
+    'Ni ustreznih pretočnih storitev.',
+  'lumen.account.passwordChangeForbidden':
+    'Preverite trenutno geslo in dovoljenja računa.',
+  'lumen.account.passwordChangeUnconfirmed':
+    'Spremembe gesla ni bilo mogoče potrditi. Pred ponovnim poskusom preverite prijavne podatke.',
+  'lumen.account.plexWatchlistTip':
+    'Samodejno pošlji zahteve za naslove, dodane na seznam za ogled v Plexu.',
+  'lumen.account.profileConfirmFailure':
+    'SeerrNG je sprejel spremembe, vendar posodobljenega profila ni bilo mogoče naložiti.',
+  'lumen.account.profileSaveFailure':
+    'Profila ni bilo mogoče shraniti. Preverite vrednosti in poskusite znova.',
+  'lumen.account.profileSaveForbidden':
+    'Nimate dovoljenja za spreminjanje teh nastavitev.',
+  'lumen.account.profileSaveMismatch':
+    'SeerrNG je shranil drugačne vrednosti. Preglejte posodobljeni profil.',
+  'lumen.account.retry': 'Poskusi znova',
+  'lumen.account.selectedCount': 'Izbrano: {count}',
+  'lumen.account.saveCardTitles': 'Shrani naslove kartic',
+  'lumen.account.savePassword': 'Shrani geslo',
+  'lumen.account.saveStreamingSubscriptions': 'Shrani naročnine',
+  'lumen.account.saveThemeColors': 'Shrani barve teme',
+  'lumen.account.saving': 'Shranjevanje…',
+  'lumen.account.rootFoldersTitle': 'Privzete ciljne mape za zahteve',
+  'lumen.account.rootFoldersDescription':
+    'Za vsako storitev izberite privzeto ciljno mapo za zahteve. Če mape ne izberete, se uporabi privzeta mapa storitve.',
+  'lumen.account.rootFoldersLoadFailure':
+    'Nastavitev map za zahteve ni bilo mogoče naložiti.',
+  'lumen.account.rootFoldersOptionsFailure':
+    'Razpoložljivih map storitev ni bilo mogoče naložiti.',
+  'lumen.account.rootFoldersMismatch':
+    'Shranjene mape se ne ujemajo z izbranimi. Preglejte trenutne vrednosti.',
+  'lumen.account.rootFoldersSaveFailure':
+    'Nastavitev map za zahteve ni bilo mogoče shraniti.',
+  'lumen.account.rootFolder.movie': 'Filmi',
+  'lumen.account.rootFolder.series': 'Serije',
+  'lumen.account.rootFolder.music': 'Glasba',
+  'lumen.account.rootFolder.books': 'Knjige',
+  'lumen.account.rootFolder.audiobooks': 'Zvočne knjige',
+  'lumen.account.rootFolder.comics': 'Stripi',
+  'lumen.account.rootFolderDefault': 'Uporabi privzeto mapo storitve',
+  'lumen.account.rootFolderUnavailable':
+    'Shranjena mapa (trenutno ni med možnostmi)',
+  'lumen.account.rootFolderServiceFailure':
+    'Map za to storitev ni bilo mogoče naložiti.',
+  'lumen.account.rootFolderNoServices':
+    'Nobena storitev za zahteve ni nastavljena.',
+  'lumen.account.saveRootFolders': 'Shrani mape za zahteve',
+  'lumen.account.selectShown': 'Izberi prikazane',
+  'lumen.account.streamingSubscriptions': 'Naročnine na pretočne storitve',
+  'lumen.account.streamingSubscriptionsConfirmFailure':
+    'Shranjevanja naročnin ni bilo mogoče potrditi. Poskusite znova.',
+  'lumen.account.streamingSubscriptionsSaveFailure':
+    'Naročnin na pretočne storitve ni bilo mogoče shraniti. Poskusite znova.',
+  'lumen.account.streamingSubscriptionsSaved':
+    'Naročnine na pretočne storitve so shranjene.',
+  'lumen.account.streamingSubscriptionsTip':
+    'Izberi storitve, ki so na voljo v regiji {region} in na katere si naročen. SeerrNG jih upošteva v pravilih, ki določajo, kdaj je mogoče oddati zahtevo.',
+  'lumen.account.themeColor.accent': 'Poudarek',
+  'lumen.account.themeColor.border': 'Obroba',
+  'lumen.account.themeColor.menuDialogBackground':
+    'Ozadje menijev in pogovornih oken',
+  'lumen.account.themeColor.pageBackground': 'Ozadje strani',
+  'lumen.account.themeColor.primaryText': 'Glavno besedilo',
+  'lumen.account.themeColor.raisedSurface': 'Dvignjena površina',
+  'lumen.account.themeColor.scrolledSearchHeader': 'Glava iskanja po pomiku',
+  'lumen.account.themeColor.sidebarBackgroundEnd':
+    'Končna barva ozadja stranske vrstice',
+  'lumen.account.themeColor.sidebarBackgroundStart':
+    'Začetna barva ozadja stranske vrstice',
+  'lumen.account.themeColor.sidebarBorder': 'Obroba stranske vrstice',
+  'lumen.account.themeColor.sidebarHoverBackground':
+    'Ozadje stranske vrstice ob prehodu kazalca',
+  'lumen.account.themeColor.surface': 'Površina',
+  'lumen.account.themeColorHelp':
+    'Vnesi šestnajstiško kodo barve, na primer #2950e0, ali izprazni polje za privzeto barvo.',
+  'lumen.account.themeColorsSaveFailure': 'Barv teme ni bilo mogoče shraniti.',
+  'lumen.account.themeColorsSaved': 'Barve teme so shranjene.',
+  'lumen.account.themeEditAll': 'Uredi vse prilagoditve',
+  'lumen.account.themeEditColors': 'Uredi barve teme',
+  'lumen.account.themeJsonHelp':
+    'Uredi objekt s prilagoditvami računa. Če želiš obnoviti privzeto vrednost, odstrani ustrezni ključ.',
+  'lumen.account.themeOverrideConfirmFailure':
+    'Strežnik je sprejel shranjevanje, vendar Lumen ni mogel potrditi posodobljenih barv.',
+  'lumen.account.themeOverrideInvalidJson':
+    'Vnesi objekt JSON, v katerem so vrednosti prilagoditev nizi ali števila.',
+  'lumen.account.themeOverrideJson': 'Prilagoditve teme (JSON)',
+  'lumen.account.tvRequestSettings': 'Nastavitve zahtev za serije',
+  'lumen.actions.exploreAssociations': 'Razišči povezave',
+  'lumen.actions.searchProwlarr': 'Išči v Prowlarrju',
+  'lumen.admin.administrationCategories': 'Kategorije skrbništva',
+  'lumen.admin.allSettingsTools': 'Vse nastavitve in orodja',
+  'lumen.admin.back': 'Skrbništvo',
+  'lumen.admin.dest.4k': 'Zahteve za 4K',
+  'lumen.admin.dest.about': 'O SeerrNG',
+  'lumen.admin.dest.apiKey': 'Ključ API aplikacije',
+  'lumen.admin.dest.audiobookshelf': 'Nastavitve za Audiobookshelf',
+  'lumen.admin.dest.backIssue': 'Storitve BackIssue',
+  'lumen.admin.dest.books': 'Storitve za knjige in zvočne knjige',
+  'lumen.admin.dest.caches': 'Sistemski predpomnilniki',
+  'lumen.admin.dest.categories': 'Kategorije vsebin',
+  'lumen.admin.dest.connectionHosts': 'Gostitelji povezav',
+  'lumen.admin.dest.discovery': 'Integracije za odkrivanje vsebin',
+  'lumen.admin.dest.downloadClients': 'Nastavitve odjemalcev za prenos',
+  'lumen.admin.dest.downloadRefresh':
+    'Interval osveževanja odjemalca za prenose',
+  'lumen.admin.dest.general': 'Splošne nastavitve',
+  'lumen.admin.dest.jellystat': 'Nastavitve za Jellystat',
+  'lumen.admin.dest.jobs': 'Načrtovana opravila',
+  'lumen.admin.dest.kapowarr': 'Storitve Kapowarr',
+  'lumen.admin.dest.kavita': 'Nastavitve za Kavita',
+  'lumen.admin.dest.lazyLibrarian': 'Storitve LazyLibrarian',
+  'lumen.admin.dest.libraryMigration': 'Selitev knjižnice',
+  'lumen.admin.dest.lidarr': 'Storitve Lidarr',
+  'lumen.admin.dest.logs': 'Sistemski dnevniki',
+  'lumen.admin.dest.lumenSettings': 'Uporabniška izkušnja članov',
+  'lumen.admin.dest.mediaLibraries': 'Knjižnice predstavnostnega strežnika',
+  'lumen.admin.dest.metadata': 'Ponudniki metapodatkov',
+  'lumen.admin.dest.mylar': 'Storitve Mylar',
+  'lumen.admin.dest.navidrome': 'Nastavitve za Navidrome',
+  'lumen.admin.dest.network': 'Omrežne nastavitve',
+  'lumen.admin.dest.notifications': 'Obvestila instance',
+  'lumen.admin.dest.overrideRules': 'Pravila za preglasitev nastavitev zahtev',
+  'lumen.admin.dest.prowlarr': 'Nastavitve za Prowlarr',
+  'lumen.admin.dest.quotas': 'Privzete kvote za zahteve',
+  'lumen.admin.dest.requestDefaults': 'Privzete nastavitve zahtev',
+  'lumen.admin.dest.defaultPermissions': 'Privzeta dovoljenja uporabnikov',
+  'lumen.admin.dest.defaultCategories': 'Privzete kategorije uporabnikov',
+  'lumen.admin.dest.radarr': 'Storitve Radarr',
+  'lumen.admin.dest.readerDelivery': 'Dostava na bralnike',
+  'lumen.admin.dest.readmeabook': 'Nastavitve za ReadMeABook',
+  'lumen.admin.dest.setupGuide': 'Vodnik za nastavitev',
+  'lumen.admin.dest.shareRecognition': 'Deljenje in prepoznavanje slik',
+  'lumen.admin.dest.softwareAcquisition': 'Pridobivanje programske opreme',
+  'lumen.admin.dest.sonarr': 'Storitve Sonarr',
+  'lumen.admin.dest.soulseek': 'Nastavitve za Soulseek',
+  'lumen.admin.dest.sportarr': 'Storitve Sportarr',
+  'lumen.admin.dest.spotifyImport': 'Uvoz seznamov predvajanja iz Spotifyja',
+  'lumen.admin.dest.steamImport': 'Uvoz knjižnice iz Steama',
+  'lumen.admin.dest.swipe': 'Nastavitve funkcije Podrsaj',
+  'lumen.admin.dest.tunerr': 'Nastavitve za Tunerr',
+  'lumen.admin.dest.users': 'Uporabniki',
+  'lumen.admin.dest.whisparr': 'Storitve Whisparr',
+  'lumen.admin.group.booksAudiobooks': 'Zvočne knjige in knjige',
+  'lumen.admin.group.music': 'Glasba',
+  'lumen.admin.group.systemServices': 'Sistemske storitve',
+  'lumen.admin.group.tvMovies': 'Serije in filmi',
+  'lumen.admin.noSettingsMatch': 'Nobena nastavitev ne ustreza iskanju.',
+  'lumen.admin.open': 'Odpri',
+  'lumen.admin.searchResults': 'Rezultati iskanja',
+  'lumen.admin.searchSettings': 'Iskanje po nastavitvah',
+  'lumen.admin.settingsTools': 'Nastavitve in orodja',
+  'lumen.admin.title': 'Skrbništvo',
+  'lumen.adminAbout.backToAccount': 'Skrbništvo',
+  'lumen.adminAbout.developmentBuild':
+    'Na tem strežniku teče razvojna različica.',
+  'lumen.adminAbout.discord': 'Discord',
+  'lumen.adminAbout.loadingServerInformation':
+    'Nalaganje podatkov o strežniku…',
+  'lumen.adminAbout.releaseHistory.failure':
+    'Zgodovine izdaj ni bilo mogoče naložiti.',
+  'lumen.adminAbout.releaseHistory.hide': 'Skrij izdaje',
+  'lumen.adminAbout.releaseHistory.loading': 'Nalaganje izdaj…',
+  'lumen.adminAbout.releaseHistory.loadingNotes': 'Nalaganje opomb ob izdaji…',
+  'lumen.adminAbout.releaseHistory.retry': 'Poskusi znova',
+  'lumen.adminAbout.releaseHistory.show': 'Prikaži izdaje',
+  'lumen.adminAbout.releaseHistory.title': 'Zgodovina izdaj',
+  'lumen.adminAbout.releaseNotes': 'Opombe ob izdaji',
+  'lumen.adminAbout.serverInformation': 'podatki o strežniku',
+  'lumen.adminAbout.serverInformationTitle': 'Podatki o strežniku',
+  'lumen.adminAbout.supportAndReleases': 'Podpora in izdaje',
+  'lumen.adminAbout.unavailable': 'Ni na voljo',
+  'lumen.adminAbout.updateAvailable': 'Na voljo je posodobitev',
+  'lumen.adminAbout.versionCheckDisabled':
+    'Preverjanje različice je izklopljeno',
+  'lumen.adminCaches.apiCaches': 'Predpomnilniki API',
+  'lumen.adminCaches.apiDescription':
+    'SeerrNG shranjuje odzive zunanjih končnih točk API v predpomnilnik, da izboljša zmogljivost in zmanjša število ponovljenih klicev.',
+  'lumen.adminCaches.avatars': 'Profilne slike',
+  'lumen.adminCaches.cacheFlushed':
+    'Brisanje iz predpomnilnika je končano: {name}.',
+  'lumen.adminCaches.confirmFlush': 'Želiš izprazniti predpomnilnik?',
+  'lumen.adminCaches.diskLocation': 'Mesto predpomnilnika na disku',
+  'lumen.adminCaches.dnsFlushed':
+    'Brisanje iz predpomnilnika je končano: {name}.',
+  'lumen.adminCaches.dnsDescription':
+    'SeerrNG shranjuje rezultate poizvedb DNS v predpomnilnik, da pri povezovanju s storitvami zmanjša število ponovljenih poizvedb.',
+  'lumen.adminCaches.dnsStatsDescription':
+    'Ta statistika zajema vse vnose v predpomnilniku DNS.',
+  'lumen.adminCaches.dnsUnavailable':
+    'Podatki o predpomnilniku DNS niso na voljo.',
+  'lumen.adminCaches.flush': 'Izprazni',
+  'lumen.adminCaches.flushDnsEntry': 'Izbriši vnos DNS',
+  'lumen.adminCaches.flushFailure': 'Predpomnilnika ni bilo mogoče izprazniti.',
+  'lumen.adminCaches.imageCaches': 'Predpomnilniki slik',
+  'lumen.adminCaches.imageDescription':
+    'Predpomnjene slike so shranjene v shrambi aplikacije SeerrNG.',
+  'lumen.adminCaches.loading': 'Nalaganje sistemskih predpomnilnikov…',
+  'lumen.adminCaches.metric.size': 'Velikost',
+  'lumen.adminCaches.metric.cacheMaxEntries': 'Največje število vnosov',
+  'lumen.adminCaches.noApiCaches': 'Ni predpomnilnikov API.',
+  'lumen.adminCaches.noDnsEntries': 'V predpomnilniku DNS ni vnosov.',
+  'lumen.adminCaches.refresh': 'Osveži',
+  'lumen.adminCaches.scheduledJobs': 'Načrtovana opravila',
+  'lumen.adminCaches.systemCaches': 'sistemski predpomnilniki',
+  'lumen.adminCaches.title': 'Sistemski predpomnilniki',
+  'lumen.adminCaches.tmdbImages': 'Slike TMDB',
+  'lumen.adminCategories.adultEnabledNote':
+    'Za odkrivanje vsebin za odrasle mora biti storitev Whisparr v3 nastavljena, račun pa mora imeti ustrezno dovoljenje. Računi z omejitvami do teh vsebin ne morejo dostopati.',
+  'lumen.adminCategories.ageGateConfirmFailure':
+    'Strežnik ni potrdil shranjenih nastavitev preverjanja starosti.',
+  'lumen.adminCategories.ageGateSaveFailure':
+    'Nastavitev preverjanja starosti ni bilo mogoče shraniti.',
+  'lumen.adminCategories.ageGateSaved':
+    'Nastavitve preverjanja starosti so shranjene.',
+  'lumen.adminCategories.backToAccount': 'Skrbništvo',
+  'lumen.adminCategories.categoriesWhat': 'kategorije vsebin',
+  'lumen.adminCategories.confirmFailure':
+    'Strežnik ni potrdil shranjenih kategorij.',
+  'lumen.adminCategories.defaultCategoriesSaved':
+    'Privzete kategorije so shranjene.',
+  'lumen.adminCategories.defaultUserCategories':
+    'Privzete kategorije za uporabnike',
+  'lumen.adminCategories.defaultsDescription':
+    'Ta izbira velja za račune, ki podedujejo privzete nastavitve. Omejitve kategorij na ravni instance še vedno veljajo.',
+  'lumen.adminCategories.loading': 'Nalaganje kategorij vsebin…',
+  'lumen.adminCategories.saveAgeGate': 'Shrani preverjanje starosti',
+  'lumen.adminCategories.saveCategories': 'Shrani kategorije',
+  'lumen.adminCategories.saveDefaultCategories': 'Shrani privzete kategorije',
+  'lumen.adminCategories.unavailable': 'Nastavitve kategorij niso na voljo.',
+  'lumen.adminConnectionHosts.add': 'Dodaj gostitelja',
+  'lumen.adminConnectionHosts.backToAccount': 'Skrbništvo',
+  'lumen.adminConnectionHosts.description':
+    'Imena gostiteljev ali naslove IP lahko shranite za ponovno uporabo v nastavitvah storitev. Če izberete shranjeni naslov, se spremeni samo ime gostitelja ali naslov IP, ne pa tudi shema ali vrata. S tem gostitelja ne preverite in z njim ne vzpostavite povezave.',
+  'lumen.adminConnectionHosts.discard': 'Zavrzi spremembe',
+  'lumen.adminConnectionHosts.duplicateName':
+    'Imena shranjenih gostiteljev se ne smejo ponavljati.',
+  'lumen.adminConnectionHosts.empty': 'Ni shranjenih gostiteljev za povezavo.',
+  'lumen.adminConnectionHosts.hostname': 'Ime gostitelja',
+  'lumen.adminConnectionHosts.invalidAddress':
+    'Vnesite veljavno shranjeno ime gostitelja ali naslov IP.',
+  'lumen.adminConnectionHosts.invalidHost':
+    'Vnesite naziv gostitelja z največ 64 znaki ter ime gostitelja ali naslov IP brez sheme in vrat.',
+  'lumen.adminConnectionHosts.invalidPayload':
+    'Shranjeni gostitelji niso veljavni.',
+  'lumen.adminConnectionHosts.loadFailureTitle':
+    'Gostiteljev za povezavo ni bilo mogoče naložiti',
+  'lumen.adminConnectionHosts.loading': 'Nalaganje gostiteljev za povezavo…',
+  'lumen.adminConnectionHosts.maximumHosts':
+    'Shranite lahko največ 16 gostiteljev za povezavo.',
+  'lumen.adminConnectionHosts.name': 'Naziv',
+  'lumen.adminConnectionHosts.portIncluded':
+    'Shranjena imena gostiteljev ne smejo vsebovati številke vrat.',
+  'lumen.adminConnectionHosts.remove': 'Odstrani gostitelja',
+  'lumen.adminConnectionHosts.removeHost': 'Odstrani gostitelja {index}',
+  'lumen.adminConnectionHosts.requiredFields':
+    'Za vsakega shranjenega gostitelja sta obvezna naziv in ime gostitelja.',
+  'lumen.adminConnectionHosts.retry': 'Poskusi znova',
+  'lumen.adminConnectionHosts.save': 'Shrani spremembe',
+  'lumen.adminConnectionHosts.saveFailure':
+    'Gostiteljev za povezavo ni bilo mogoče shraniti.',
+  'lumen.adminConnectionHosts.confirmFailure':
+    'Shranjevanja gostiteljev za povezavo ni bilo mogoče potrditi.',
+  'lumen.adminConnectionHosts.saved': 'Gostitelji za povezavo so shranjeni.',
+  'lumen.adminConnectionHosts.sectionTitle': 'Shranjeni gostitelji',
+  'lumen.adminConnectionHosts.title': 'Gostitelji za povezavo',
+  'lumen.adminConnectionHosts.what': 'gostitelji za povezavo',
+  'lumen.adminDiscovery.back': 'Skrbništvo',
+  'lumen.adminDiscovery.clear': 'Odstrani poverilnice ({provider})',
+  'lumen.adminDiscovery.configured': 'Nastavljeno',
+  'lumen.adminDiscovery.credentials': 'poverilnice za odkrivanje',
+  'lumen.adminDiscovery.field.apiKey': 'Ključ API',
+  'lumen.adminDiscovery.field.clientId': 'ID odjemalca',
+  'lumen.adminDiscovery.field.clientSecret': 'Skrivnost odjemalca',
+  'lumen.adminDiscovery.forbidden':
+    'Nimate dovoljenja za spreminjanje poverilnic za integracije.',
+  'lumen.adminDiscovery.help':
+    'Vnesite nove poverilnice ali izberite »Odstrani«, da odstranite shranjene poverilnice ponudnika. Za uveljavitev sprememb izberite »Shrani«.',
+  'lumen.adminDiscovery.loading': 'Nalaganje poverilnic za odkrivanje…',
+  'lumen.adminDiscovery.provider.anilist': 'AniList',
+  'lumen.adminDiscovery.provider.mdblist': 'MDBList',
+  'lumen.adminDiscovery.provider.simkl': 'Simkl',
+  'lumen.adminDiscovery.provider.trakt': 'Trakt',
+  'lumen.adminDiscovery.save': 'Shrani poverilnice za odkrivanje',
+  'lumen.adminDiscovery.confirmFailure':
+    'Shranjevanja poverilnic za odkrivanje ni bilo mogoče potrditi. Poskusite znova.',
+  'lumen.adminDiscovery.saveFailure':
+    'Poverilnic za odkrivanje ni bilo mogoče shraniti. Poskusite znova.',
+  'lumen.adminDiscovery.saved': 'Poverilnice za odkrivanje so shranjene.',
+  'lumen.adminDiscovery.saving': 'Shranjevanje…',
+  'lumen.adminDiscovery.title': 'Integracije za odkrivanje',
+  'lumen.adminDiscovery.unconfigured': 'Ni nastavljeno',
+  'lumen.adminDownloadClients.addDownload': 'Dodaj odjemalca za prenose',
+  'lumen.adminDownloadClients.addTorrent': 'Dodaj odjemalca za torrente',
+  'lumen.adminDownloadClients.addUsenet': 'Dodaj odjemalca za Usenet',
+  'lumen.adminDownloadClients.apiKey': 'Ključ API',
+  'lumen.adminDownloadClients.apiToken': 'Žeton API',
+  'lumen.adminDownloadClients.clientType': 'Vrsta odjemalca',
+  'lumen.adminDownloadClients.discardChanges': 'Zavrzi spremembe',
+  'lumen.adminDownloadClients.hostname': 'Ime gostitelja',
+  'lumen.adminDownloadClients.lastCheckFailed': 'Zadnje preverjanje ni uspelo.',
+  'lumen.adminDownloadClients.lastCheckPassed': 'Zadnje preverjanje je uspelo.',
+  'lumen.adminDownloadClients.loadFailureTitle':
+    'Nastavitev odjemalcev za prenose ni bilo mogoče naložiti',
+  'lumen.adminDownloadClients.loading':
+    'Nalaganje nastavitev odjemalcev za prenose…',
+  'lumen.adminDownloadClients.name': 'Ime',
+  'lumen.adminDownloadClients.newClient': 'Nov odjemalec za prenose',
+  'lumen.adminDownloadClients.noClients':
+    'Noben odjemalec za prenose ni nastavljen.',
+  'lumen.adminDownloadClients.pageTitle': 'Nastavitve odjemalcev za prenose',
+  'lumen.adminDownloadClients.password': 'Geslo',
+  'lumen.adminDownloadClients.port': 'Vrata',
+  'lumen.adminDownloadClients.profile.both': 'Usenet in torrenti',
+  'lumen.adminDownloadClients.profile.torrent': 'Torrenti',
+  'lumen.adminDownloadClients.profile.usenet': 'Usenet',
+  'lumen.adminDownloadClients.readLiveProgress': 'Spremljaj napredek v živo',
+  'lumen.adminDownloadClients.refreshInterval':
+    'Interval osveževanja (v sekundah)',
+  'lumen.adminDownloadClients.removeClient': 'Odstrani odjemalca',
+  'lumen.adminDownloadClients.removeSavedCredential':
+    'Odstrani shranjeni prijavni podatek',
+  'lumen.adminDownloadClients.saveChanges': 'Shrani spremembe',
+  'lumen.adminDownloadClients.saveFailure':
+    'Nastavitev odjemalcev za prenose ni bilo mogoče posodobiti.',
+  'lumen.adminDownloadClients.confirmFailure':
+    'Shr a njenih nastavitev odjemalcev za prenose ni bilo mogoče potrditi.',
+  'lumen.adminDownloadClients.savedCredential': 'Shranjeni prijavni podatek',
+  'lumen.adminDownloadClients.sectionTitle': 'Napredek prenosov v živo',
+  'lumen.adminDownloadClients.settingsSaved':
+    'Nastavitve odjemalcev za prenose so shranjene.',
+  'lumen.adminDownloadClients.setupProfile': 'Profil nastavitev prenosa',
+  'lumen.adminDownloadClients.testClient': 'Preizkusi odjemalca',
+  'lumen.adminDownloadClients.testConnected':
+    'Povezava z odjemalcem {client} je vzpostavljena.',
+  'lumen.adminDownloadClients.testConnectedVersion':
+    'Povezava z odjemalcem {client} ({version}) je vzpostavljena.',
+  'lumen.adminDownloadClients.urlBase': 'Osnovna pot URL-ja',
+  'lumen.adminDownloadClients.useHttps': 'Uporabi HTTPS',
+  'lumen.adminDownloadClients.username': 'Uporabniško ime',
+  'lumen.adminGeneral.apiKey.confirmBody':
+    'Trenutni ključ bo takoj prenehal delovati. Posodobi vse integracije, ki ga uporabljajo.',
+  'lumen.adminGeneral.apiKey.confirmFailure':
+    'Novega ključa API ni bilo mogoče potrditi.',
+  'lumen.adminGeneral.apiKey.confirmTitle':
+    'Želiš ustvariti nov ključ API za aplikacijo?',
+  'lumen.adminGeneral.apiKey.copied': 'Ključ API za aplikacijo je kopiran.',
+  'lumen.adminGeneral.apiKey.copy': 'Kopiraj ključ',
+  'lumen.adminGeneral.apiKey.copyFallback':
+    'Prikaži ključ, da ga lahko ročno kopiraš.',
+  'lumen.adminGeneral.apiKey.hide': 'Skrij ključ',
+  'lumen.adminGeneral.apiKey.keepCurrent': 'Obdrži trenutni ključ',
+  'lumen.adminGeneral.apiKey.label': 'Ključ API',
+  'lumen.adminGeneral.apiKey.regenerate': 'Ustvari nov ključ',
+  'lumen.adminGeneral.apiKey.regenerateFailure':
+    'Novega ključa API ni bilo mogoče ustvariti.',
+  'lumen.adminGeneral.apiKey.regenerated':
+    'Novi ključ API aplikacije je ustvarjen.',
+  'lumen.adminGeneral.apiKey.reveal': 'Pokaži ključ',
+  'lumen.adminGeneral.apiKey.title': 'Ključ API aplikacije',
+  'lumen.adminGeneral.application': 'Aplikacija',
+  'lumen.adminGeneral.applicationSettings': 'nastavitve aplikacije',
+  'lumen.adminGeneral.applicationUrlHelp':
+    'Javni naslov, ki ga SeerrNG uporablja v povezavah, ki jih pošilja.',
+  'lumen.adminGeneral.availabilityDistinguish':
+    'Označi razpoložljivost v deljenih knjižnicah',
+  'lumen.adminGeneral.availabilityHide':
+    'Skrij razpoložljivost v deljenih knjižnicah',
+  'lumen.adminGeneral.availabilityShow': 'Prikaži razpoložljivost vsem',
+  'lumen.adminGeneral.backToAccount': 'Skrbništvo',
+  'lumen.adminGeneral.bundledLumen': 'Vgrajeni Lumen',
+  'lumen.adminGeneral.companionUrl': 'URL spremljevalne aplikacije Lumen',
+  'lumen.adminGeneral.confirmFailure':
+    'Shranjenih nastavitev aplikacije ni bilo mogoče potrditi.',
+  'lumen.adminGeneral.defaultInterface': 'Privzeti vmesnik',
+  'lumen.adminGeneral.downloadMappings.confirmFailure':
+    'Shranjenih preslikav poti ni bilo mogoče potrditi.',
+  'lumen.adminGeneral.downloadMappings.field': 'Preslikave poti knjižnic',
+  'lumen.adminGeneral.downloadMappings.help':
+    'Vnesite polje JSON. Vsaka preslikava vsebuje serviceType, remoteRoot in localRoot ter neobvezni serviceId. Kot korenske mape določite le ožje mape knjižnic. SeerrNG ponudi le datoteke, katerih razrešena pot je znotraj ene od preslikanih korenskih map.',
+  'lumen.adminGeneral.downloadMappings.jsonError':
+    'Vnesite polje JSON z največ 100 preslikavami poti.',
+  'lumen.adminGeneral.downloadMappings.saveButton': 'Shrani preslikave poti',
+  'lumen.adminGeneral.downloadMappings.saveFailure':
+    'Preslikav poti knjižnic ni bilo mogoče shraniti.',
+  'lumen.adminGeneral.downloadMappings.saved':
+    'Preslikave poti knjižnic so shranjene.',
+  'lumen.adminGeneral.downloadMappings.title': 'Prenos kopij',
+  'lumen.adminGeneral.field.applicationTitle': 'Naslov aplikacije',
+  'lumen.adminGeneral.field.applicationUrl': 'URL aplikacije',
+  'lumen.adminGeneral.field.youtubeUrl': 'URL napovednika na YouTubu',
+  'lumen.adminGeneral.fullSeerr': 'Polni vmesnik SeerrNG',
+  'lumen.adminGeneral.help.cacheImages':
+    'Podprte slike posredujte in predpomnite na strežniku SeerrNG.',
+  'lumen.adminGeneral.help.enforceDefaultFrontend':
+    'Uporabi privzeti vmesnik te namestitve, tudi če si je brskalnik zapomnil drugo izbiro.',
+  'lumen.adminGeneral.help.jellyfinQuickConnectOnly':
+    'Za prijavo v Jellyfin uporabi Quick Connect ter onemogoči prijavo z geslom in prek vtičnikov.',
+  'lumen.adminGeneral.help.localLogin':
+    'Uporabnikom omogoči prijavo z e-poštnim naslovom in geslom za SeerrNG.',
+  'lumen.adminGeneral.help.lockLumenForNonAdmins':
+    'Neprijavljene obiskovalce in uporabnike brez skrbniških pravic preusmeri s strani klasičnega vmesnika SeerrNG v vgrajeni Lumen ter skrij povezave do SeerrNG na strani za prijavo.',
+  'lumen.adminGeneral.help.mediaServerLogin':
+    'Uporabnikom omogoči prijavo s povezanim računom na predstavnostnem strežniku.',
+  'lumen.adminGeneral.help.newPlexLogin':
+    'Uporabnikom predstavnostnega strežnika, ki izpolnjujejo pogoje, omogoči prijavo brez predhodnega uvoza računov.',
+  'lumen.adminGeneral.help.versionCheck':
+    'Samodejno preverjaj, ali so na GitHubu na voljo nove različice.',
+  'lumen.adminGeneral.keepSignIn':
+    'Vsaj en način prijave mora ostati omogočen.',
+  'lumen.adminGeneral.loadFailure':
+    'Nastavitev aplikacije ni bilo mogoče naložiti.',
+  'lumen.adminGeneral.loading': 'Nalaganje nastavitev aplikacije…',
+  'lumen.adminGeneral.mediaCategories': 'Kategorije vsebin',
+  'lumen.adminGeneral.mediaServerPasswordNeeded':
+    'Uporabniki, ki se prijavljajo prek medijskega strežnika, za prijavo potrebujejo geslo za SeerrNG.',
+  'lumen.adminGeneral.otherAvailability': 'Razpoložljivost za druge uporabnike',
+  'lumen.adminGeneral.otherAvailabilityHelp':
+    'Izberite, kako se prikaže razpoložljivost, če uporabnik za to kopijo nima odobrene ali izpolnjene zahteve.',
+  'lumen.adminGeneral.permissions.adminWarning':
+    'Ta privzeta nastavitev omogoča poln skrbniški dostop.',
+  'lumen.adminGeneral.permissions.confirmBody':
+    'Ta dovoljenja bodo dodeljena novim računom, ki uporabljajo privzete nastavitve instance.',
+  'lumen.adminGeneral.permissions.confirmFailure':
+    'Shranjevanja privzetih dovoljenj ni bilo mogoče potrditi.',
+  'lumen.adminGeneral.permissions.confirmTitle':
+    'Želite shraniti privzeta dovoljenja?',
+  'lumen.adminGeneral.permissions.edit': 'Uredi privzeta dovoljenja',
+  'lumen.adminGeneral.permissions.goBack': 'Nazaj',
+  'lumen.adminGeneral.permissions.group': 'Privzeta dovoljenja',
+  'lumen.adminGeneral.permissions.help':
+    'SeerrNG ta dovoljenja dodeli novim računom, ki uporabljajo privzete nastavitve instance.',
+  'lumen.adminGeneral.permissions.save': 'Shrani privzeta dovoljenja',
+  'lumen.adminGeneral.permissions.saveFailure':
+    'Privzetih dovoljenj ni bilo mogoče shraniti.',
+  'lumen.adminGeneral.permissions.saved': 'Privzeta dovoljenja so shranjena.',
+  'lumen.adminGeneral.permissions.title': 'Privzeta uporabniška dovoljenja',
+  'lumen.adminGeneral.quotas.categoriesLink':
+    'Privzete kategorije za uporabnike',
+  'lumen.adminGeneral.quotas.category.adult': 'Za odrasle',
+  'lumen.adminGeneral.quotas.category.book': 'Knjige',
+  'lumen.adminGeneral.quotas.category.comic': 'Stripi',
+  'lumen.adminGeneral.quotas.category.magazine': 'Revije',
+  'lumen.adminGeneral.quotas.category.movie': 'Filmi',
+  'lumen.adminGeneral.quotas.category.music': 'Glasba',
+  'lumen.adminGeneral.quotas.category.software': 'Programska oprema',
+  'lumen.adminGeneral.quotas.category.tv': 'Serije',
+  'lumen.adminGeneral.quotas.categoryLabel': 'Vrsta vsebine za kvoto',
+  'lumen.adminGeneral.quotas.confirmFailure':
+    'Shranjevanja privzete kvote ni bilo mogoče potrditi.',
+  'lumen.adminGeneral.quotas.help':
+    'Privzete kvote veljajo za račune brez lastne nastavitve kvote. Omejitev 0 pomeni neomejeno število zahtev. Če je omejitev večja od 0 in je obdobje kvote 0 dni, se štejejo vse zahteve ne glede na datum.',
+  'lumen.adminGeneral.quotas.permissionsLink':
+    'Privzeta uporabniška dovoljenja',
+  'lumen.adminGeneral.quotas.quotaDays': 'Obdobje kvote (v dneh)',
+  'lumen.adminGeneral.quotas.quotaLimit': 'Največje število zahtev',
+  'lumen.adminGeneral.quotas.save': 'Shrani privzeto kvoto',
+  'lumen.adminGeneral.quotas.saveFailure':
+    'Privzete kvote ni bilo mogoče shraniti.',
+  'lumen.adminGeneral.quotas.saved': 'Privzeta kvota zahtev je shranjena.',
+  'lumen.adminGeneral.quotas.title': 'Privzete kvote zahtev',
+  'lumen.adminGeneral.requestDefaults.title': 'Privzete nastavitve zahtev',
+  'lumen.adminGeneral.requestSettings.confirmFailure':
+    'Shranjevanja nastavitev zahtev ni bilo mogoče potrditi.',
+  'lumen.adminGeneral.requestSettings.enableSpecialEpisodes':
+    'Dovoli zahteve za posebne epizode',
+  'lumen.adminGeneral.requestSettings.enableSpecialEpisodesHelp':
+    'Pri izbiri sezon za zahtevo prikaži tudi posebne epizode.',
+  'lumen.adminGeneral.requestSettings.loading':
+    'Nalaganje nastavitev zahtev za to instanco…',
+  'lumen.adminGeneral.requestSettings.partialRequestsEnabled':
+    'Dovoli zahteve za del serije',
+  'lumen.adminGeneral.requestSettings.partialRequestsEnabledHelp':
+    'Uporabnikom dovolite, da zahtevajo posamezne sezone serije.',
+  'lumen.adminGeneral.requestSettings.saveButton':
+    'Shrani nastavitve zahtev za instanco',
+  'lumen.adminGeneral.requestSettings.saveFailure':
+    'Nastavitev zahtev za instanco ni bilo mogoče shraniti. Poskusite znova.',
+  'lumen.adminGeneral.requestSettings.saved':
+    'Nastavitve zahtev za instanco so shranjene.',
+  'lumen.adminGeneral.requestSettings.what': 'nastavitve zahtev',
+  'lumen.adminGeneral.requestSettings.title': 'Nastavitve zahtev za instanco',
+  'lumen.adminGeneral.requestSettings.trackEpisodeAvailability':
+    'Spremljaj razpoložljivost posameznih epizod',
+  'lumen.adminGeneral.requestSettings.trackEpisodeAvailabilityHelp':
+    'Med pregledovanjem knjižnic v Sonarr, Plex, Jellyfin in Emby se beležijo datoteke epizod. Za spremljanje v Sonarr je potreben TheTVDB. Uskladite številčenje epizod v vsaki knjižnici serij s številčenjem ponudnika metapodatkov.',
+  'lumen.adminGeneral.saveButton': 'Shrani nastavitve aplikacije',
+  'lumen.adminGeneral.saveFailure':
+    'Nastavitev aplikacije ni bilo mogoče shraniti.',
+  'lumen.adminGeneral.saved': 'Nastavitve aplikacije so shranjene.',
+  'lumen.adminGeneral.spotify.clientIdHelp':
+    'Na nadzorni plošči Spotify Developer Dashboard ustvarite aplikacijo in kopirajte njen ID odjemalca.',
+  'lumen.adminGeneral.spotify.clientSecretHelp':
+    'Skrivnost odjemalca Spotify se shrani v SeerrNG in po shranjevanju ni nikoli prikazana v celoti.',
+  'lumen.adminGeneral.spotify.confirmFailure':
+    'Shranjene poverilnice za Spotify ni bilo mogoče potrditi.',
+  'lumen.adminGeneral.spotify.removeSecret':
+    'Odstrani shranjeno skrivnost za Spotify',
+  'lumen.adminGeneral.spotify.saveButton': 'Shrani poverilnice za Spotify',
+  'lumen.adminGeneral.spotify.saveFailure':
+    'Poverilnic za Spotify ni bilo mogoče shraniti.',
+  'lumen.adminGeneral.spotify.saved': 'Poverilnice za Spotify so shranjene.',
+  'lumen.adminGeneral.spotify.secretSaved':
+    'Skrivnost je shranjena. Če jo želite obdržati, pustite polje prazno.',
+  'lumen.adminGeneral.spotify.title': 'Uvoz seznamov predvajanja iz Spotifyja',
+  'lumen.adminGeneral.standaloneLumen': 'Samostojni Lumen',
+  'lumen.adminGeneral.switch.cacheImages': 'Predpomni slike',
+  'lumen.adminGeneral.switch.enforceDefaultFrontend': 'Vsili privzeti vmesnik',
+  'lumen.adminGeneral.switch.jellyfinQuickConnectOnly':
+    'Zahtevaj Jellyfin Quick Connect',
+  'lumen.adminGeneral.switch.localLogin': 'Lokalna prijava',
+  'lumen.adminGeneral.switch.lockLumenForNonAdmins':
+    'Uporabnike brez skrbniških pravic zadrži v vmesniku Lumen',
+  'lumen.adminGeneral.switch.mediaServerLogin':
+    'Prijava prek predstavnostnega strežnika',
+  'lumen.adminGeneral.switch.newPlexLogin':
+    'Dovoli nove uporabnike predstavnostnega strežnika',
+  'lumen.adminGeneral.switch.versionCheck': 'Preverjanje različice',
+  'lumen.adminGeneral.title': 'Splošne nastavitve',
+  'lumen.adminGeneral.youtubeUrlHelp':
+    'Neobvezna predpona URL-ja za predvajalnik YouTube na lastnem strežniku. SeerrNG na konec doda ID videoposnetka.',
+  'lumen.adminJobs.backToAccount': 'Skrbništvo',
+  'lumen.adminJobs.cancelEditing': 'Prekliči urejanje',
+  'lumen.adminJobs.cancellationUnavailable': 'Preklic ni na voljo',
+  'lumen.adminJobs.cronSchedule': 'Urnik cron',
+  'lumen.adminJobs.disableSchedule': 'Onemogoči urnik',
+  'lumen.adminJobs.editSchedule': 'Uredi urnik',
+  'lumen.adminJobs.empty': 'Ni načrtovanih opravil.',
+  'lumen.adminJobs.enableSchedule': 'Omogoči urnik',
+  'lumen.adminJobs.frequency.atSeconds': 'Vsako minuto ob 0. in 45. sekundi',
+  'lumen.adminJobs.frequency.custom': 'Urnik po meri',
+  'lumen.adminJobs.frequency.daily': 'Vsak dan ob 01:00',
+  'lumen.adminJobs.frequency.days.few': 'Vsake {count} dni v mesecu',
+  'lumen.adminJobs.frequency.days.many': 'Vsakih {count} dni v mesecu',
+  'lumen.adminJobs.frequency.days.one': 'Vsak {count} dan v mesecu',
+  'lumen.adminJobs.frequency.days.other': 'Vsakih {count} dni v mesecu',
+  'lumen.adminJobs.frequency.days.two': 'Vsaka {count} dneva v mesecu',
+  'lumen.adminJobs.frequency.hours.few': 'Vsake {count} ure',
+  'lumen.adminJobs.frequency.hours.many': 'Vsakih {count} ur',
+  'lumen.adminJobs.frequency.hours.one': 'Vsako {count} uro',
+  'lumen.adminJobs.frequency.hours.other': 'Vsakih {count} ur',
+  'lumen.adminJobs.frequency.hours.two': 'Vsaki {count} uri',
+  'lumen.adminJobs.frequency.label': 'Pogostost',
+  'lumen.adminJobs.frequency.minutes.few': 'Vsake {count} minute',
+  'lumen.adminJobs.frequency.minutes.many': 'Vsakih {count} minut',
+  'lumen.adminJobs.frequency.minutes.one': 'Vsako {count} minuto',
+  'lumen.adminJobs.frequency.minutes.other': 'Vsakih {count} minut',
+  'lumen.adminJobs.frequency.minutes.two': 'Vsaki {count} minuti',
+  'lumen.adminJobs.frequency.seconds.few': 'Vsake {count} sekunde',
+  'lumen.adminJobs.frequency.seconds.many': 'Vsakih {count} sekund',
+  'lumen.adminJobs.frequency.seconds.one': 'Vsako {count} sekundo',
+  'lumen.adminJobs.frequency.seconds.other': 'Vsakih {count} sekund',
+  'lumen.adminJobs.frequency.seconds.two': 'Vsaki {count} sekundi',
+  'lumen.adminJobs.confirmFailure':
+    'Shranjeni urnik ni bil potrjen. Poskusi znova.',
+  'lumen.adminJobs.goBack': 'Nazaj',
+  'lumen.adminJobs.idle': 'V mirovanju',
+  'lumen.adminJobs.loading': 'Nalaganje načrtovanih opravil…',
+  'lumen.adminJobs.nextRun': 'Naslednji zagon: {date}',
+  'lumen.adminJobs.refresh': 'Osveži',
+  'lumen.adminJobs.running': 'Se izvaja',
+  'lumen.adminJobs.saveSchedule': 'Shrani urnik',
+  'lumen.adminJobs.scheduledJobs': 'načrtovana opravila',
+  'lumen.adminJobs.scheduleSaved': 'Urnik je shranjen.',
+  'lumen.adminJobs.systemCaches': 'Sistemski predpomnilniki',
+  'lumen.adminJobs.title': 'Načrtovana opravila',
+  'lumen.adminJobs.updateFailure': 'Opravila ni bilo mogoče posodobiti.',
+  'lumen.adminLogs.backToAccount': 'Skrbništvo',
+  'lumen.adminLogs.copyFailure': 'Dnevniškega vnosa ni bilo mogoče kopirati.',
+  'lumen.adminLogs.level.debug': 'Razhroščevanje in višje ravni',
+  'lumen.adminLogs.level.error': 'Samo napake',
+  'lumen.adminLogs.level.info': 'Informacije in višje ravni',
+  'lumen.adminLogs.level.warn': 'Opozorila in napake',
+  'lumen.adminLogs.liveRefresh': 'Osveževanje v živo',
+  'lumen.adminLogs.loading': 'Nalaganje sistemskih dnevnikov…',
+  'lumen.adminLogs.logLocation':
+    'Te dnevnike si lahko ogledate tudi neposredno v standardnem izhodu (stdout) ali v dnevniški datoteki:',
+  'lumen.adminLogs.nextPage': 'Naslednja stran',
+  'lumen.adminLogs.noResults': 'Noben zapis ne ustreza izbranim filtrom.',
+  'lumen.adminLogs.showAll': 'Prikaži vse zapise',
+  'lumen.adminLogs.page': 'Stran {page}',
+  'lumen.adminLogs.pageSize': 'Število zapisov na stran',
+  'lumen.adminLogs.previousPage': 'Prejšnja stran',
+  'lumen.adminLogs.refresh': 'Osveži',
+  'lumen.adminLogs.search': 'Iskanje',
+  'lumen.adminLogs.systemLogs': 'sistemski dnevniki',
+  'lumen.adminLogs.title': 'Sistemski dnevniki',
+  'lumen.adminMediaLibraries.administration': 'Skrbništvo',
+  'lumen.adminMediaLibraries.audiobooks': 'Zvočne knjige',
+  'lumen.adminMediaLibraries.automatic': 'Samodejno',
+  'lumen.adminMediaLibraries.cancelScan': 'Prekliči pregled',
+  'lumen.adminMediaLibraries.configureServer':
+    'Za upravljanje knjižnic nastavite medijski strežnik.',
+  'lumen.adminMediaLibraries.disableAll': 'Onemogoči vse',
+  'lumen.adminMediaLibraries.enableAll': 'Omogoči vse',
+  'lumen.adminMediaLibraries.enableLibrary': 'Omogoči knjižnico {name}',
+  'lumen.adminMediaLibraries.enabled': 'Omogočeno',
+  'lumen.adminMediaLibraries.episodeOrder': 'Vrstni red epizod',
+  'lumen.adminMediaLibraries.episodeOrderFor': 'Vrstni red epizod za {name}',
+  'lumen.adminMediaLibraries.fullScan': 'Celoten pregled knjižnic',
+  'lumen.adminMediaLibraries.libraries': 'knjižnice medijskega strežnika',
+  'lumen.adminMediaLibraries.libraryType': 'Vrsta knjižnice',
+  'lumen.adminMediaLibraries.libraryTypeFor': 'Vrsta knjižnice za {name}',
+  'lumen.adminMediaLibraries.loadLibrariesFailure':
+    'Knjižnic medijskega strežnika ni bilo mogoče naložiti',
+  'lumen.adminMediaLibraries.loadSettingsFailure':
+    'Nastavitev medijskega strežnika ni bilo mogoče naložiti',
+  'lumen.adminMediaLibraries.loadingLibraries': 'Nalaganje knjižnic…',
+  'lumen.adminMediaLibraries.loadingServer': 'Nalaganje medijskega strežnika…',
+  'lumen.adminMediaLibraries.noLibraries':
+    'Ni najdenih knjižnic. Ko nastavite strežnik, osvežite seznam knjižnic.',
+  'lumen.adminMediaLibraries.noScan': 'Trenutno ne poteka noben pregled.',
+  'lumen.adminMediaLibraries.pageTitle': 'Knjižnice medijskega strežnika',
+  'lumen.adminMediaLibraries.providerLibraries': 'Knjižnice – {provider}',
+  'lumen.adminMediaLibraries.refreshLibraries': 'Osveži knjižnice',
+  'lumen.adminMediaLibraries.scanCancelRequested':
+    'Zahteva za preklic pregleda je bila poslana.',
+  'lumen.adminMediaLibraries.scanStartRequested':
+    'Zahteva za začetek pregleda je bila poslana.',
+  'lumen.adminMediaLibraries.scanStatus': 'stanje pregleda',
+  'lumen.adminMediaLibraries.scanStatusFailure':
+    'Stanja pregleda ni bilo mogoče naložiti',
+  'lumen.adminMediaLibraries.scanning':
+    'Pregledovanje{library} · {progress} od {total}',
+  'lumen.adminMediaLibraries.settings': 'nastavitve medijskega strežnika',
+  'lumen.adminMediaLibraries.settingsUpdated':
+    'Nastavitve knjižnice so posodobljene.',
+  'lumen.adminMediaLibraries.confirmFailure':
+    'Shranjenih nastavitev medijske knjižnice ni bilo mogoče potrditi. Ohranite trenutno stanje in poskusite znova.',
+  'lumen.adminMediaLibraries.startScan': 'Začni celoten pregled',
+  'lumen.adminMediaLibraries.tautulliLoadFailure':
+    'Nastavitev za Tautulli ni bilo mogoče naložiti',
+  'lumen.adminMediaLibraries.tautulliSettings': 'Nastavitve za Tautulli',
+  'lumen.adminMediaLibraries.type.book': 'Knjige',
+  'lumen.adminMediaLibraries.type.movie': 'Filmi',
+  'lumen.adminMediaLibraries.type.music': 'Glasba',
+  'lumen.adminMediaLibraries.type.show': 'Serije',
+  'lumen.adminMediaLibraries.typeUpdated': 'Vrsta knjižnice je posodobljena.',
+  'lumen.adminNetwork.ackRequired':
+    'Preden omogočite prijavo prek HTTP, potrdite, da se zavedate, da je prijavne seje prek HTTP mogoče prestreči.',
+  'lumen.adminNetwork.clearProxyPassword':
+    'Izbriši shranjeno geslo posredniškega strežnika',
+  'lumen.adminNetwork.confirmFailure':
+    'Shranjenih omrežnih nastavitev ni bilo mogoče potrditi.',
+  'lumen.adminNetwork.currentIpRequired':
+    'Preden omogočite ali spremenite to omejitev, dodajte trenutni naslov IP odjemalca na seznam dovoljenih omrežij.',
+  'lumen.adminNetwork.differentHttpsPort':
+    'Vrata HTTPS se morajo razlikovati od vrat HTTP.',
+  'lumen.adminNetwork.loadFailure':
+    'Omrežnih nastavitev ni bilo mogoče naložiti',
+  'lumen.adminNetwork.loadTransportFailure':
+    'Stanja povezave ni bilo mogoče naložiti',
+  'lumen.adminNetwork.loading': 'Nalaganje omrežnih nastavitev…',
+  'lumen.adminNetwork.outboundProxy': 'Posredniški strežnik za odhodni promet',
+  'lumen.adminNetwork.passwordHelp':
+    'Pustite prazno, če želite obdržati shranjeno geslo.',
+  'lumen.adminNetwork.proxyRequired':
+    'Preden omogočite posredniški strežnik, vnesite njegovo ime gostitelja in vrata.',
+  'lumen.adminNetwork.retry': 'Poskusi znova',
+  'lumen.adminNetwork.save': 'Shrani omrežne nastavitve',
+  'lumen.adminNetwork.saved':
+    'Omrežne nastavitve so shranjene. Znova zaženite SeerrNG, da uveljavite spremembe, ki vplivajo na zagon strežnika.',
+  'lumen.adminNetwork.tlsUnavailable':
+    'Nastavitve povezave niso na voljo, dokler se ne naložijo nastavitve izvajanja.',
+  'lumen.adminNetwork.whatNetwork': 'omrežne nastavitve',
+  'lumen.adminNetwork.whatTransport': 'stanje povezave',
+  'lumen.adminNotifications.allChannels': 'Vsi kanali',
+  'lumen.adminNotifications.authentication': 'Preverjanje pristnosti',
+  'lumen.adminNotifications.backToAccount': 'Skrbništvo',
+  'lumen.adminNotifications.channelCredentialsRequired':
+    'Preden omogočite ali preizkusite obvestila, nastavite podatke za preverjanje pristnosti in cilj kanala.',
+  'lumen.adminNotifications.channels': 'Kanali za obvestila',
+  'lumen.adminNotifications.clearField': 'Počisti {field}',
+  'lumen.adminNotifications.credentialSaved':
+    'Podatek za preverjanje pristnosti je shranjen. Vnesite novega ali izbrišite obstoječega.',
+  'lumen.adminNotifications.headerName': 'Ime glave {number}',
+  'lumen.adminNotifications.headerValue': 'Vrednost glave {number}',
+  'lumen.adminNotifications.loadChannelFailure':
+    'Nastavitev za {channel} ni bilo mogoče naložiti.',
+  'lumen.adminNotifications.loadPushoverSoundsFailure':
+    'Zvokov Pushover ni bilo mogoče naložiti.',
+  'lumen.adminNotifications.none': 'Brez',
+  'lumen.adminNotifications.notificationEvents': 'Dogodki za obveščanje',
+  'lumen.adminNotifications.notificationLocale': 'Jezik obvestil',
+  'lumen.adminNotifications.retry': 'Poskusi znova',
+  'lumen.adminNotifications.saveChannel': 'Shrani {channel}',
+  'lumen.adminNotifications.savedValue': 'Shranjena vrednost',
+  'lumen.adminNotifications.confirmFailure':
+    'Shajenih nastavitev obvestil ni bilo mogoče potrditi. Poskusite znova.',
+  'lumen.adminNotifications.sendTest': 'Pošlji test prek {channel}',
+  'lumen.adminNotifications.testDeliveryWebPush':
+    'Za prejem testnega obvestila potrebujete brskalnik, ki je v vašem računu naročen na obvestila Web Push.',
+  'lumen.adminNotifications.title': 'Obvestila instance',
+  'lumen.adminNotifications.unknownChannel': 'Neznan kanal za obvestila.',
+  'lumen.adminNotifications.validJson':
+    'Vnesite veljavno vsebino v obliki JSON.',
+  'lumen.adminProwlarr.assignedCount': '{category} · dodeljenih: {count}',
+  'lumen.adminProwlarr.availableCategories':
+    'Razpoložljive kategorije Prowlarr',
+  'lumen.adminProwlarr.backToYou': 'Skrbništvo',
+  'lumen.adminProwlarr.categoryIdsLabel': 'ID-ji kategorij za {category}',
+  'lumen.adminProwlarr.connectionHeading': 'Povezava',
+  'lumen.adminProwlarr.connectionTested':
+    'Povezava s Prowlarr je bila preizkušena.',
+  'lumen.adminProwlarr.coverageSummary':
+    'Iskanje je na voljo v {enabled} od {total} indeksatorjev.',
+  'lumen.adminProwlarr.disabled': 'Onemogočeno',
+  'lumen.adminProwlarr.indexer': 'Indeksator {id}',
+  'lumen.adminProwlarr.indexerCount': 'Št. indeksatorjev: {count}',
+  'lumen.adminProwlarr.invalidSettings':
+    'Preverite vrata, omejitve iskanja, ID-je kategorij in dodelitve indeksatorjev.',
+  'lumen.adminProwlarr.loadingIndexers': 'Nalaganje indeksatorjev…',
+  'lumen.adminProwlarr.loadingSettings': 'Nalaganje nastavitev Prowlarr…',
+  'lumen.adminProwlarr.savedApiKeyPlaceholder': 'Shranjeni ključ',
+  'lumen.adminProwlarr.searchEnabled': 'Iskanje je omogočeno',
+  'lumen.adminProwlarr.searchLimitLabel': 'Omejitev iskanja za {indexer}',
+  'lumen.adminProwlarr.searchUnavailable': 'Iskanje ni na voljo',
+  'lumen.adminProwlarr.version': 'Različica {version}.',
+  'lumen.adminReaderDelivery.connected':
+    'Povezava s ponudnikom {provider} je vzpostavljena. Število najdenih obstoječih polic: {count}.',
+  'lumen.adminReaderDelivery.discardChanges': 'Zavrzi spremembe',
+  'lumen.adminReaderDelivery.field.password': 'Geslo za {provider}',
+  'lumen.adminReaderDelivery.bookorbitApiKey': 'Ključ API za BookOrbit',
+  'lumen.adminReaderDelivery.clearBookorbitApiKey':
+    'Odstrani ključ API za BookOrbit',
+  'lumen.adminReaderDelivery.field.url': 'URL za {provider}',
+  'lumen.adminReaderDelivery.field.username': 'Uporabniško ime za {provider}',
+  'lumen.adminReaderDelivery.items': 'Naslovi',
+  'lumen.adminReaderDelivery.keepShelf': 'Obdrži polico',
+  'lumen.adminReaderDelivery.koboCollection': 'Zbirka Kobo',
+  'lumen.adminReaderDelivery.koboShelf': 'Polica Kobo',
+  'lumen.adminReaderDelivery.koboStatus.disabled': 'Onemogočeno',
+  'lumen.adminReaderDelivery.koboStatus.error': 'Potreben je pregled',
+  'lumen.adminReaderDelivery.koboStatus.pending': 'Posodabljanje',
+  'lumen.adminReaderDelivery.koboStatus.ready': 'Pripravljeno',
+  'lumen.adminReaderDelivery.komgaReader': 'Bralnik stripov Komga',
+  'lumen.adminReaderDelivery.loadSettingsFailure':
+    'Nastavitev bralnika ni bilo mogoče naložiti',
+  'lumen.adminReaderDelivery.loadShelvesFailure':
+    'Upravljanih polic bralnika ni bilo mogoče naložiti',
+  'lumen.adminReaderDelivery.loadingSettings': 'Nalaganje nastavitev bralnika…',
+  'lumen.adminReaderDelivery.loadingShelves': 'Nalaganje polic…',
+  'lumen.adminReaderDelivery.managedShelves': 'Upravljane police bralnika',
+  'lumen.adminReaderDelivery.noShelves': 'Ni upravljanih polic bralnika.',
+  'lumen.adminReaderDelivery.opdsCatalog': 'Katalog OPDS ({provider})',
+  'lumen.adminReaderDelivery.pageTitle': 'Dostava v bralnik',
+  'lumen.adminReaderDelivery.preferences': 'Nastavitve dostave',
+  'lumen.adminReaderDelivery.preferredApp': 'Prednostna aplikacija za branje',
+  'lumen.adminReaderDelivery.previewMatches': 'Predogled ujemanj',
+  'lumen.adminReaderDelivery.private': 'Zasebno',
+  'lumen.adminReaderDelivery.removeSavedCredentials':
+    'Odstrani shranjene prijavne podatke za {provider}',
+  'lumen.adminReaderDelivery.removeShelf': 'Odstrani polico',
+  'lumen.adminReaderDelivery.removeShelfConfirmFailure':
+    'Odstranitve upravljane police ni bilo mogoče potrditi. Pusti to okno odprto in poskusi znova.',
+  'lumen.adminReaderDelivery.removeShelfBody':
+    'S tem odstraniš polico bralnika. Datoteke v knjižnici ostanejo.',
+  'lumen.adminReaderDelivery.removeShelfTitle': 'Odstraniš »{name}«?',
+  'lumen.adminReaderDelivery.removeShelfWithKobo':
+    'S tem odstraniš polico bralnika in pripadajočo zbirko Kobo. Datoteke v knjižnici ostanejo.',
+  'lumen.adminReaderDelivery.saveFailure':
+    'Nastavitev bralnika ni bilo mogoče shraniti.',
+  'lumen.adminReaderDelivery.saveSettings': 'Shrani nastavitve bralnika',
+  'lumen.adminReaderDelivery.savedCredential': 'Shranjeni prijavni podatki',
+  'lumen.adminReaderDelivery.settingsSaved':
+    'Nastavitve bralnika so shranjene.',
+  'lumen.adminReaderDelivery.shared': 'V skupni rabi',
+  'lumen.adminReaderDelivery.status.error': 'Potreben je pregled',
+  'lumen.adminReaderDelivery.status.pending': 'Posodabljanje',
+  'lumen.adminReaderDelivery.status.ready': 'Pripravljeno',
+  'lumen.adminReaderDelivery.testGroupingAccess':
+    'Preveri dostop do združevanja v {provider}',
+  'lumen.adminReaders.actionFailed':
+    'Dejanja v storitvi {service} ni bilo mogoče dokončati.',
+  'lumen.adminReaders.apiKey': 'Ključ API',
+  'lumen.adminReaders.audiobookLibrary': 'Knjižnica zvočnih knjig',
+  'lumen.adminReaders.basePath': 'Osnovna pot',
+  'lumen.adminReaders.chooseLibrary': 'Izberi knjižnico',
+  'lumen.adminReaders.confirmDisconnect':
+    'Želiš prekiniti povezavo s storitvijo {service}?',
+  'lumen.adminReaders.confirmDisconnectAudiobookshelf':
+    'Želiš prekiniti povezavo s storitvijo {service}? S tem odstraniš podatke o razpoložljivosti in povezave za predvajanje, ki jih zagotavlja ta knjižnica.',
+  'lumen.adminReaders.confirmDisconnectButton': 'Potrdi prekinitev',
+  'lumen.adminReaders.connection': 'Povezava s storitvijo {service}',
+  'lumen.adminReaders.connectionVerified':
+    'Povezava s storitvijo {service} je preverjena.',
+  'lumen.adminReaders.disconnect': 'Prekini povezavo',
+  'lumen.adminReaders.disconnected':
+    'Povezava s storitvijo {service} je prekinjena.',
+  'lumen.adminReaders.enableLibraryScan': 'Omogoči pregled knjižnice',
+  'lumen.adminReaders.externalUrl': 'Zunanji URL',
+  'lumen.adminReaders.hostname': 'Ime gostitelja',
+  'lumen.adminReaders.keepConnection': 'Ohrani povezavo',
+  'lumen.adminReaders.loadFailed':
+    'Povezave s storitvijo {service} ni bilo mogoče naložiti.',
+  'lumen.adminReaders.loadFailureTitle':
+    'Nastavitev storitve {service} ni bilo mogoče naložiti',
+  'lumen.adminReaders.loading': 'Nalaganje nastavitev storitve {service}…',
+  'lumen.adminReaders.noCompatibleLibraries': 'Ni združljivih knjižnic.',
+  'lumen.adminReaders.port': 'Vrata',
+  'lumen.adminReaders.saveChanges': 'Shrani spremembe',
+  'lumen.adminReaders.savedKey': 'Shranjeni ključ',
+  'lumen.adminReaders.selectLibraryToScan':
+    'Izberi knjižnico zvočnih knjig za pregled.',
+  'lumen.adminReaders.serviceName': 'Ime storitve',
+  'lumen.adminReaders.settingsSaved':
+    'Nastavitve storitve {service} so shranjene.',
+  'lumen.adminReaders.testConnection': 'Preizkusi povezavo',
+  'lumen.adminReaders.testToLoadLibraries':
+    'Preizkusi povezavo, da se naložijo knjižnice zvočnih knjig.',
+  'lumen.adminReaders.title': 'Nastavitve storitve {service}',
+  'lumen.adminReaders.useHttps': 'Uporabi HTTPS',
+  'lumen.adminRecognition.apiKey': 'Ključ API',
+  'lumen.adminRecognition.baseUrl': 'Osnovni URL',
+  'lumen.adminRecognition.discardChanges': 'Zavrzi spremembe',
+  'lumen.adminRecognition.enabled': 'Omogoči oddajo zahteve prek deljenja',
+  'lumen.adminRecognition.externalConsent':
+    'Dovoli pošiljanje naloženih slik temu ponudniku',
+  'lumen.adminRecognition.loadFailureTitle':
+    'Nastavitev prepoznavanja ni bilo mogoče naložiti',
+  'lumen.adminRecognition.loading': 'Nalaganje nastavitev prepoznavanja…',
+  'lumen.adminRecognition.localOcr':
+    'Uporabi lokalno prepoznavanje besedila na slikah',
+  'lumen.adminRecognition.maxImage': 'Največja velikost slike (MiB)',
+  'lumen.adminRecognition.modelId': 'ID modela',
+  'lumen.adminRecognition.ocrAvailable': 'Tesseract je na voljo.',
+  'lumen.adminRecognition.ocrUnavailable': 'Tesseract ni na voljo.',
+  'lumen.adminRecognition.pageTitle': 'Deljenje in prepoznavanje slik',
+  'lumen.adminRecognition.provider': 'Ponudnik prepoznavanja slik',
+  'lumen.adminRecognition.provider.off': 'Izklopljeno (samo lokalno)',
+  'lumen.adminRecognition.provider.openai': 'Strežnik, združljiv z OpenAI',
+  'lumen.adminRecognition.removeSavedKey': 'Odstrani shranjeni ključ API',
+  'lumen.adminRecognition.saveChanges': 'Shrani spremembe',
+  'lumen.adminRecognition.saveFailure':
+    'Nastavitev prepoznavanja ni bilo mogoče shraniti.',
+  'lumen.adminRecognition.confirmFailure':
+    'Shranjevanja nastavitev prepoznavanja ni bilo mogoče potrditi.',
+  'lumen.adminRecognition.savedCredential': 'Shranjeno',
+  'lumen.adminRecognition.sectionTitle': 'Deli in oddaj zahtevo',
+  'lumen.adminRecognition.settingsSaved':
+    'Nastavitve prepoznavanja so shranjene.',
+  'lumen.adminSettings.adminsOnly': 'Samo za skrbnike',
+  'lumen.adminSettings.adminsOnlyHelp':
+    'Te nastavitve veljajo za vse uporabnike Lumna.',
+  'lumen.adminSettings.allowChange': 'Uporabniki lahko spremenijo nastavitev',
+  'lumen.adminSettings.alwaysOff': 'Vedno izklopljeno',
+  'lumen.adminSettings.alwaysOn': 'Vedno vklopljeno',
+  'lumen.adminSettings.audiobookshelfAddress': 'Naslov Audiobookshelf',
+  'lumen.adminSettings.audiobookshelfAddressHelp':
+    'Cilj povezave »Poslušaj v Audiobookshelf«',
+  'lumen.adminSettings.brandingSection': 'Logotip in ikona zavihka',
+  'lumen.adminSettings.checkStorage': 'Znova preveri shrambo',
+  'lumen.adminSettings.composeMiddle': 'ob',
+  'lumen.adminSettings.composePrefix': 'V datoteki Compose dodaj',
+  'lumen.adminSettings.composeSuffix':
+    ', z enakim zamikom. To ni okoljska spremenljivka.',
+  'lumen.adminSettings.containerIdentity':
+    'SeerrNG se izvaja z UID {uid} in GID {gid}.',
+  'lumen.adminSettings.copied': 'lumen-config.json je kopiran',
+  'lumen.adminSettings.copy': 'Kopiraj',
+  'lumen.adminSettings.copyFailed':
+    'Kopiranje ni uspelo. Namesto tega označi spodnje besedilo.',
+  'lumen.adminSettings.dark': 'Temno',
+  'lumen.adminSettings.defaultsSection': 'Privzete nastavitve za vse',
+  'lumen.adminSettings.device': 'Naprava',
+  'lumen.adminSettings.download': 'Prenesi lumen-config.json',
+  'lumen.adminSettings.draftRetained': 'Med preverjanjem osnutek ostane tukaj.',
+  'lumen.adminSettings.fileReadFailed': 'Datoteke ni bilo mogoče prebrati.',
+  'lumen.adminSettings.followSeerr': 'Uporabi nastavitev SeerrNG',
+  'lumen.adminSettings.fullSeerrAddress': 'Naslov polnega vmesnika SeerrNG',
+  'lumen.adminSettings.fullSeerrAddressHelp':
+    'Cilj povezave »Odpri polni vmesnik SeerrNG«',
+  'lumen.adminSettings.iconManualHelp': 'PNG ali SVG, npr. /branding/icon.png',
+  'lumen.adminSettings.iconUploadCompanion':
+    'Naloži kvadratno sliko PNG ali SVG ali vnesi naslov, na primer /branding/icon.png',
+  'lumen.adminSettings.iconUploadEmbedded':
+    'Naloži kvadratno sliko PNG, JPEG ali WebP ali vnesi njen naslov',
+  'lumen.adminSettings.imageDraftAdded': 'Slika je dodana v osnutek.',
+  'lumen.adminSettings.imageSaveSuccess':
+    'Nalaganje in shranjevanje za vse uporabnike je uspelo: {asset}.',
+  'lumen.adminSettings.imageTooLarge': 'Izberi sliko velikosti največ 2 MB.',
+  'lumen.adminSettings.import': 'Uvozi lumen-config.json',
+  'lumen.adminSettings.importLoaded':
+    'Konfiguracija je naložena v osnutek. Pred shranjevanjem jo preglejte.',
+  'lumen.adminSettings.importTooLarge':
+    'Izberite konfiguracijsko datoteko za Lumen, veliko največ 64 KiB.',
+  'lumen.adminSettings.introApply':
+    'Uporabniki bodo spremembo videli, ko naslednjič odprejo Lumen. Možnosti »Vedno vklopljeno« in »Vedno izklopljeno« na strani »Ti« ni mogoče spremeniti. Druge možnosti določajo le začetne nastavitve za vse.',
+  'lumen.adminSettings.introReadOnly':
+    'Za shranjevanje in nalaganje datotek mora biti v shrambo mogoče pisati. Nastavitve lahko še vedno prenesete.',
+  'lumen.adminSettings.introReady':
+    'Izberite nastavitve za vse in nato kliknite',
+  'lumen.adminSettings.kavitaAddress': 'Naslov Kavite',
+  'lumen.adminSettings.kavitaAddressHelp':
+    'Cilj povezave »Beri v Kavita«. Če polje pustite prazno, se uporabi naslov Kavite iz SeerrNG',
+  'lumen.adminSettings.light': 'Svetla',
+  'lumen.adminSettings.loadFailed':
+    'Trenutnih nastavitev ni bilo mogoče naložiti. Shranjevanje in nalaganje datotek sta zato onemogočena, saj bi prepisala nastavitve, ki jih ta stran ni prebrala.',
+  'lumen.adminSettings.loading': 'Nalaganje trenutnih nastavitev…',
+  'lumen.adminSettings.logo': 'Logotip',
+  'lumen.adminSettings.logoAddress': 'Naslov logotipa',
+  'lumen.adminSettings.logoManualHelp':
+    'Naslov kvadratne slike, npr. /branding/logo.png (priklopite mapo z grafičnimi elementi), ali naslov https',
+  'lumen.adminSettings.logoPreview': 'Predogled logotipa',
+  'lumen.adminSettings.logoShape': 'Oblika logotipa',
+  'lumen.adminSettings.logoShapeHelp':
+    'Določa, kako je logotip prikazan ob imenu. Možnost »Kot naloženo« ohrani prosojnost in izvirno širino slike ter je ne obreže.',
+  'lumen.adminSettings.logoUploadHelp':
+    'Naložite kvadratno sliko ali vnesite njen naslov, npr. /branding/logo.png ali https://…',
+  'lumen.adminSettings.mediaServer': 'Predstavnostni strežnik',
+  'lumen.adminSettings.mediaServerHelp':
+    'Ime v vseh oznakah in na gumbu za prijavo. SeerrNG sporoča: {server}.',
+  'lumen.adminSettings.mediaServerName': 'Ime predstavnostnega strežnika',
+  'lumen.adminSettings.mediaServerNameHelp':
+    'Povsod nadomesti »{product}«: v oznakah »Na …« in »Glej na …«, filtrih in pri prijavi. Če želite obdržati trenutno ime, pustite polje prazno.',
+  'lumen.adminSettings.missingBrandingPrefix': 'Naložite pripadajočo datoteko:',
+  'lumen.adminSettings.missingBrandingSuffix':
+    'v obliki PNG, JPEG ali WebP pred shranjevanjem.',
+  'lumen.adminSettings.name': 'Ime',
+  'lumen.adminSettings.nameHelp':
+    'Prikaže se ob logotipu in na zavihku brskalnika. Če želite skriti besedilo, pustite polje prazno.',
+  'lumen.adminSettings.offCanChange': 'Izklopljeno (uporabniki lahko vklopijo)',
+  'lumen.adminSettings.onCanChange': 'Vklopljeno (uporabniki lahko izklopijo)',
+  'lumen.adminSettings.preview': 'Predogled',
+  'lumen.adminSettings.requestDefaultsLink': 'Privzete nastavitve zahtev',
+  'lumen.adminSettings.requestSettingsHelp':
+    'Te nastavitve strežnika SeerrNG veljajo za vse.',
+  'lumen.adminSettings.requestSettingsSummary':
+    '4K, nepopolne serije in pravila za epizode',
+  'lumen.adminSettings.requestSettingsTitle':
+    'Nastavitve zahtev za ta primerek',
+  'lumen.adminSettings.reading': 'Branje…',
+  'lumen.adminSettings.saveFailed': 'Shranjevanje ni uspelo',
+  'lumen.adminSettings.saveForEveryone': 'Shrani za vse',
+  'lumen.adminSettings.saveLoadTitle':
+    'Shranjevanje je mogoče šele, ko se naložijo trenutne nastavitve. Glejte zgornje sporočilo.',
+  'lumen.adminSettings.saveStorageTitle':
+    'Za shranjevanje mora biti v shrambo mogoče pisati. Glejte zgornje sporočilo o shrambi.',
+  'lumen.adminSettings.saveSuccess':
+    'Nastavitve so shranjene. Za vse bodo začele veljati, ko naslednjič odprejo Lumen.',
+  'lumen.adminSettings.saving': 'Shranjevanje…',
+  'lumen.adminSettings.shape.asUploaded': 'Izvirna oblika',
+  'lumen.adminSettings.shape.circle': 'Krog',
+  'lumen.adminSettings.shape.roundedSquare': 'Kvadrat z zaobljenimi vogali',
+  'lumen.adminSettings.signInButtons': 'Gumbi (Nadaljuj z …)',
+  'lumen.adminSettings.signInForm': 'Obrazec za uporabniško ime in geslo',
+  'lumen.adminSettings.signInHelp':
+    'Pri Jellyfin in Emby se polji za uporabniško ime in geslo prikažeta takoj, brez imena medijskega strežnika. Pri uporabi gumbov vsaka naprava odpre način prijave, ki je bil na njej nazadnje uporabljen.',
+  'lumen.adminSettings.signInPage': 'Stran za prijavo',
+  'lumen.adminSettings.showFullSeerrHelp':
+    'Na strani za prijavo prikaže gumb za odpiranje polnega vmesnika SeerrNG. Če želite, da uporabniki ostanejo v Lumen, to možnost izklopite.',
+  'lumen.adminSettings.showFullSeerr': 'Prikaži gumb »Odpri polni SeerrNG«',
+  'lumen.adminSettings.signInSection': 'Prijava in medijski strežnik',
+  'lumen.adminSettings.storageIncluded':
+    'Vgrajeni Lumen ne more shraniti nastavitev. Preverite, ali je v konfiguracijski nosilec SeerrNG mogoče pisati.',
+  'lumen.adminSettings.storageMissing':
+    'Če želite omogočiti shranjevanje in nalaganje, na /lumen-data priklopite mapo gostitelja z dovoljenjem za pisanje.',
+  'lumen.adminSettings.storageReadOnly':
+    'Lumen ne more pisati v /lumen-data. Priklopite ga z dovoljenjem za branje in pisanje ter nastavite lastnika mape na gostitelju na UID:GID {uid}:{gid}.',
+  'lumen.adminSettings.storageUnknown':
+    'Shrambe za Lumen ni bilo mogoče preveriti. Preverite dnevnike vsebnika in poskusite znova.',
+  'lumen.adminSettings.switch.books': 'Prikaži knjige in zvočne knjige',
+  'lumen.adminSettings.switch.narrators':
+    'Izbira pripovedovalcev zvočnih knjig',
+  'lumen.adminSettings.switch.quickRequest': 'Hitra zahteva na plakatih',
+  'lumen.adminSettings.switch.requestOptions':
+    'Skrbniki pri hitrih zahtevah izberejo strežnik in mapo',
+  'lumen.adminSettings.switch.wholeSeries': 'Privzeto zahtevaj celotno serijo',
+  'lumen.adminSettings.tabIcon': 'Ikona zavihka',
+  'lumen.adminSettings.tabIconAddress': 'Naslov ikone zavihka',
+  'lumen.adminSettings.theme': 'Tema',
+  'lumen.adminSettings.title': 'Uporabniška izkušnja članov',
+  'lumen.adminSettings.tryAgain': 'Poskusi znova',
+  'lumen.adminSettings.upload': 'Naloži',
+  'lumen.adminSettings.uploadFailed': 'Nalaganje ni uspelo',
+  'lumen.adminSettings.uploadLogo': 'Naloži logotip',
+  'lumen.adminSettings.uploadTabIcon': 'Naloži ikono zavihka',
+  'lumen.adminSettings.uploadUnavailable':
+    'Za nalaganje potrebujete shrambo z dovoljenjem za pisanje in trenutne nastavitve. Glejte zgornje sporočilo.',
+  'lumen.adminSettings.uploading': 'Nalaganje…',
+  'lumen.adminSettings.you': 'Ti',
+  'lumen.adminSwipe.pageTitle': 'Nastavitve funkcije Podrsaj',
+  'lumen.adminUrlConnection.actionFailure':
+    'Dejanja za {provider} ni bilo mogoče dokončati.',
+  'lumen.adminUrlConnection.apiKey': 'Ključ API',
+  'lumen.adminUrlConnection.confirmDisconnect': 'Potrdi prekinitev povezave',
+  'lumen.adminUrlConnection.connectionVerified':
+    'Povezava z {provider} je preverjena.',
+  'lumen.adminUrlConnection.disconnect': 'Prekini povezavo',
+  'lumen.adminUrlConnection.disconnectConfirm':
+    'Želite prekiniti povezavo z {provider}?',
+  'lumen.adminUrlConnection.disconnectWithScans':
+    'Želite prekiniti povezavo z {provider} in ustaviti nadaljnje preglede knjižnice?',
+  'lumen.adminUrlConnection.disconnected':
+    'Povezava z {provider} je prekinjena.',
+  'lumen.adminUrlConnection.enableLibraryScan': 'Omogoči pregled knjižnice',
+  'lumen.adminUrlConnection.keepConnection': 'Obdrži povezavo',
+  'lumen.adminUrlConnection.loadFailure':
+    'Povezave s ponudnikom {provider} ni bilo mogoče naložiti.',
+  'lumen.adminUrlConnection.loadFailureTitle':
+    'Nastavitev za {provider} ni bilo mogoče naložiti',
+  'lumen.adminUrlConnection.loading': 'Nalaganje nastavitev za {provider}…',
+  'lumen.adminUrlConnection.pageTitle': 'Nastavitve za {provider}',
+  'lumen.adminUrlConnection.password': 'Geslo',
+  'lumen.adminUrlConnection.saveChanges': 'Shrani spremembe',
+  'lumen.adminUrlConnection.savedCredential': 'Shranjeni prijavni podatki',
+  'lumen.adminUrlConnection.sectionTitle': 'Povezava s ponudnikom {provider}',
+  'lumen.adminUrlConnection.serverUrl': 'URL strežnika',
+  'lumen.adminUrlConnection.settingsSaved':
+    'Nastavitve za {provider} so shranjene.',
+  'lumen.adminUrlConnection.testConnection': 'Preizkusi povezavo',
+  'lumen.adminUrlConnection.username': 'Uporabniško ime',
+  'lumen.adminUsers.allUsers': 'Vsi uporabniki',
+  'lumen.adminUsers.ascending': 'Naraščajoče',
+  'lumen.adminUsers.backToAccount': 'Skrbništvo',
+  'lumen.adminUsers.cancel': 'Prekliči',
+  'lumen.adminUsers.createFailure': 'Računa ni bilo mogoče ustvariti.',
+  'lumen.adminUsers.createConfirmFailure':
+    'Strežnik ni potrdil ustvarjanja novega računa. Pustite obrazec odprt in poskusite znova.',
+  'lumen.adminUsers.createLocalUser': 'Ustvari lokalnega uporabnika',
+  'lumen.adminUsers.createUser': 'Ustvari uporabnika',
+  'lumen.adminUsers.created': 'Uporabnik {name} je bil ustvarjen.',
+  'lumen.adminUsers.creating': 'Ustvarjanje…',
+  'lumen.adminUsers.deleteFailure': 'Računa ni bilo mogoče izbrisati.',
+  'lumen.adminUsers.deleteConfirmFailure':
+    'Strežnik ni potrdil izbrisa tega računa. Pustite pogovorno okno odprto in poskusite znova.',
+  'lumen.adminUsers.deleteTitle': 'Želite izbrisati uporabnika {name}?',
+  'lumen.adminUsers.deleteUser': 'Izbriši uporabnika',
+  'lumen.adminUsers.deleteWarning':
+    'S tem boste trajno izbrisali račun in zgodovino njegovih zahtev.',
+  'lumen.adminUsers.deleted': 'Uporabnik {name} je bil izbrisan.',
+  'lumen.adminUsers.descending': 'Padajoče',
+  'lumen.adminUsers.editProfile': 'Uredi profil',
+  'lumen.adminUsers.email': 'E-pošta',
+  'lumen.adminUsers.emailRequired': 'Vnesite e-poštni naslov.',
+  'lumen.adminUsers.emailSetupLink':
+    'Pošlji povezavo za nastavitev gesla po e-pošti',
+  'lumen.adminUsers.empty': 'Noben uporabnik ne ustreza iskanju.',
+  'lumen.adminUsers.episodeQueue': 'Čakalna vrsta epizod',
+  'lumen.adminUsers.importUsers': 'Uvozi uporabnike iz {provider}',
+  'lumen.adminUsers.invalidUserId': 'Neveljaven ID uporabnika.',
+  'lumen.adminUsers.keepUser': 'Obdrži uporabnika',
+  'lumen.adminUsers.linkedAccounts': 'Povezani računi',
+  'lumen.adminUsers.loading': 'Nalaganje uporabnikov…',
+  'lumen.adminUsers.manage': 'Upravljaj',
+  'lumen.adminUsers.manageUser': 'Upravljaj račun {name}',
+  'lumen.adminUsers.maturityLimits': 'Starostne omejitve',
+  'lumen.adminUsers.mediaCategories': 'Kategorije vsebin',
+  'lumen.adminUsers.nextPage': 'Naslednja stran',
+  'lumen.adminUsers.notificationSettings': 'Nastavitve obvestil',
+  'lumen.adminUsers.notificationsLoading': 'Nalaganje nastavitev obvestil…',
+  'lumen.adminUsers.page': 'Stran {page}',
+  'lumen.adminUsers.password': 'Geslo',
+  'lumen.adminUsers.permissions': 'Dovoljenja',
+  'lumen.adminUsers.previousPage': 'Prejšnja stran',
+  'lumen.adminUsers.profile': 'profil',
+  'lumen.adminUsers.profileLoading': 'Nalaganje profila…',
+  'lumen.adminUsers.profileSaveFailure': 'Profila ni bilo mogoče shraniti.',
+  'lumen.adminUsers.profileSaved': 'Profil je shranjen.',
+  'lumen.adminUsers.refresh': 'Osveži',
+  'lumen.adminUsers.requestCount': 'Število zahtev: {count}',
+  'lumen.adminUsers.requestCount.zero': '{count} zahtev',
+  'lumen.adminUsers.requestCount.one': '{count} zahteva',
+  'lumen.adminUsers.requestCount.two': '{count} zahtevi',
+  'lumen.adminUsers.requestCount.few': '{count} zahteve',
+  'lumen.adminUsers.requestCount.many': '{count} zahtev',
+  'lumen.adminUsers.requestCount.other': '{count} zahtev',
+  'lumen.adminUsers.requestQuotas': 'Omejitve števila zahtev',
+  'lumen.adminUsers.requests': 'Zahteve',
+  'lumen.adminUsers.role.administrator': 'Skrbnik',
+  'lumen.adminUsers.role.member': 'Član',
+  'lumen.adminUsers.role.owner': 'Lastnik',
+  'lumen.adminUsers.role.userManager': 'Upravitelj uporabnikov',
+  'lumen.adminUsers.saveProfile': 'Shrani profil',
+  'lumen.adminUsers.search': 'Išči',
+  'lumen.adminUsers.searchUsers': 'Išči uporabnike',
+  'lumen.adminUsers.setLocalPassword': 'Nastavi lokalno geslo',
+  'lumen.adminUsers.setupLinkRequirement':
+    'Za nastavitvene povezave sta potrebna URL aplikacije in omogočeno obveščanje po e-pošti.',
+  'lumen.adminUsers.signInLinks': 'Povezave za prijavo',
+  'lumen.adminUsers.sort.created': 'Datum dodajanja',
+  'lumen.adminUsers.sort.displayname': 'Ime',
+  'lumen.adminUsers.sort.requests': 'Število zahtev',
+  'lumen.adminUsers.sort.role': 'Vloga',
+  'lumen.adminUsers.sort.updated': 'Zadnja posodobitev',
+  'lumen.adminUsers.sort.usertype': 'Vrsta računa',
+  'lumen.adminUsers.sortBy': 'Razvrsti po',
+  'lumen.adminUsers.sortDirection': 'Smer razvrščanja',
+  'lumen.adminUsers.title': 'Uporabniki',
+  'lumen.adminUsers.tvRequestAccess': 'Dovoljenje za zahteve za serije',
+  'lumen.adminUsers.username': 'Uporabniško ime',
+  'lumen.adminUsers.usernameRequired': 'Vnesite uporabniško ime.',
+  'lumen.adminUsers.users': 'uporabniki',
+  'lumen.adminUsers.viewRequests': 'Prikaži zahteve: {name}',
+  'lumen.adminUsers.viewWatchlist': 'Prikaži seznam za ogled: {name}',
+  'lumen.adminUsers.watchlist': 'Seznam za ogled',
+  'lumen.associations.allRelationships': 'Vse povezave',
+  'lumen.associations.backToDetails': 'Nazaj na podrobnosti',
+  'lumen.associations.collectionPartial':
+    'Nekaterih naslovov v zbirki ni bilo mogoče preveriti. Poskusite znova.',
+  'lumen.associations.collectionPartialTitle':
+    'Nekaterih povezav ni bilo mogoče naložiti.',
+  'lumen.associations.collectionTitle': 'Povezave v zbirki',
+  'lumen.associations.collectionWhat': 'povezave v zbirki',
+  'lumen.associations.edge.recommended': 'Priporočeno',
+  'lumen.associations.edge.sharedGenre': 'Skupni žanri',
+  'lumen.associations.edge.sharedPerson': 'Skupne osebe',
+  'lumen.associations.edge.similar': 'Podobno',
+  'lumen.associations.empty': 'Ni najdenih povezav.',
+  'lumen.associations.graph': 'Graf',
+  'lumen.associations.graphFor': 'Povezave za naslov {title}',
+  'lumen.associations.graphRegion': 'Graf povezav',
+  'lumen.associations.invalidTitle': 'Neveljaven naslov povezave.',
+  'lumen.associations.list': 'Seznam',
+  'lumen.associations.loadError':
+    'Povezav ni bilo mogoče naložiti. Poskusite znova.',
+  'lumen.associations.loadFailed': 'Povezav ni bilo mogoče naložiti',
+  'lumen.associations.loading': 'Nalaganje povezav…',
+  'lumen.associations.reason.alsoByAuthor': 'Druga dela avtorja: {authorName}',
+  'lumen.associations.reason.nearbyListenerOverlap':
+    'Prekrivanje med poslušalci v bližini',
+  'lumen.associations.reason.oftenRecommended':
+    'Pogosto priporočeno skupaj s tem naslovom',
+  'lumen.associations.reason.personAlsoMakesMusic':
+    '{personName} ustvarja tudi glasbo',
+  'lumen.associations.reason.personAppearsInThis':
+    '{personName} nastopa v tem delu',
+  'lumen.associations.reason.personConnectedToThis':
+    '{personName} je povezan s tem delom',
+  'lumen.associations.reason.personScoredThis':
+    'Glasbo za to delo je ustvaril/-a {personName}',
+  'lumen.associations.reason.personWorkedOnSound':
+    'Pri zvoku je sodeloval/-a {personName}',
+  'lumen.associations.reason.personWorkedOnThis':
+    'Pri tem naslovu je sodeloval/-a {personName}',
+  'lumen.associations.reason.sameAuthor': 'Isti avtor',
+  'lumen.associations.reason.sharesGenre': 'Skupni žanr: {genre}',
+  'lumen.associations.reason.similarArtist': 'Podoben izvajalec',
+  'lumen.associations.reason.similarToneAudience':
+    'Podoben ton in podobno občinstvo',
+  'lumen.associations.relationship': 'Povezava',
+  'lumen.associations.selectNode':
+    'Izberi vozlišče, da vidiš, zakaj je povezano.',
+  'lumen.associations.title': 'Povezave',
+  'lumen.associations.titleFor': 'Povezave za »{title}«',
+  'lumen.associations.view': 'Prikaz povezav',
+  'lumen.associations.what': 'povezave',
+  'lumen.automaticBlocklist.confirmFailure':
+    'Shranjenih nastavitev seznama skritih naslovov ni bilo mogoče potrditi.',
+  'lumen.automaticBlocklist.findKeywords':
+    'Poišči ključne besede za seznam skritih naslovov',
+  'lumen.automaticBlocklist.genreId': 'Žanr št. {id}',
+  'lumen.automaticBlocklist.genres': 'žanri',
+  'lumen.automaticBlocklist.keywordHelp':
+    'Vnesi največ 100 ID-jev, ločenih z vejicami.',
+  'lumen.automaticBlocklist.keywordSearch':
+    'Poišči ključne besede za seznam skritih naslovov',
+  'lumen.automaticBlocklist.keywords':
+    'ID-ji ključnih besed TMDB za skrivanje naslovov',
+  'lumen.automaticBlocklist.loading':
+    'Nalaganje nastavitev samodejnega seznama skritih naslovov…',
+  'lumen.automaticBlocklist.movieGenres': 'Filmski žanri za skrivanje',
+  'lumen.automaticBlocklist.pageLimit':
+    'Omejitev števila strani na oznako ali žanr s seznama skritih naslovov',
+  'lumen.automaticBlocklist.pageLimitHelp': 'Vnesi celo število od 0 do 250.',
+  'lumen.automaticBlocklist.save':
+    'Shrani nastavitve samodejnega seznama skritih naslovov',
+  'lumen.automaticBlocklist.saveFailure':
+    'Nastavitev samodejnega seznama skritih naslovov ni bilo mogoče shraniti.',
+  'lumen.automaticBlocklist.saved':
+    'Nastavitve samodejnega seznama skritih naslovov so shranjene.',
+  'lumen.automaticBlocklist.settings':
+    'nastavitve samodejnega seznama skritih naslovov',
+  'lumen.automaticBlocklist.title': 'Samodejni seznam skritih naslovov',
+  'lumen.automaticBlocklist.tvGenres': 'Žanri serij za skrivanje',
+  'lumen.blocklist.action.add': 'Dodaj na seznam skritih naslovov',
+  'lumen.blocklist.action.addBody': 'Nove zahteve za »{title}« bodo blokirane.',
+  'lumen.blocklist.action.addQuestion':
+    'Želiš dodati na seznam skritih naslovov?',
+  'lumen.blocklist.action.added': 'Dodano na seznam skritih naslovov.',
+  'lumen.blocklist.action.changeUnconfirmed':
+    'Spremembe seznama skritih naslovov ni bilo mogoče potrditi. Podatki o naslovu se bodo osvežili.',
+  'lumen.blocklist.action.fallbackTitle': 'Ta naslov',
+  'lumen.blocklist.action.remove': 'Odstrani s seznama skritih naslovov',
+  'lumen.blocklist.action.removeBody':
+    'Po odstranitvi bo mogoče znova oddati zahtevo za »{title}«.',
+  'lumen.blocklist.action.removeQuestion':
+    'Želiš odstraniti s seznama skritih naslovov?',
+  'lumen.blocklist.action.removed': 'Odstranjeno s seznama skritih naslovov.',
+  'lumen.blocklist.action.retryCheck': 'Znova preveri seznam skritih naslovov',
+  'lumen.blocklist.confirmRemove': 'Odstrani s seznama skritih naslovov',
+  'lumen.blocklist.label.filter': 'Vir',
+  'lumen.blocklist.label.mediaType': 'Vrsta vsebine',
+  'lumen.blocklist.label.sort': 'Razvrsti po',
+  'lumen.blocklist.label.sortDirection': 'Smer razvrščanja',
+  'lumen.blocklist.label.timeFrame': 'Časovno obdobje',
+  'lumen.blocklist.loading': 'Nalaganje seznama skritih naslovov…',
+  'lumen.blocklist.media.book': 'Knjiga',
+  'lumen.blocklist.media.comic': 'Strip',
+  'lumen.blocklist.media.magazine': 'Revija',
+  'lumen.blocklist.media.movie': 'Film',
+  'lumen.blocklist.media.music': 'Glasba',
+  'lumen.blocklist.media.tv': 'Serija',
+  'lumen.blocklist.nextPage': 'Naslednja stran',
+  'lumen.blocklist.noMatches': 'V tem pogledu ni zadetkov.',
+  'lumen.blocklist.option.filter.all': 'Vsi viri',
+  'lumen.blocklist.option.filter.blocklistedGenres': 'Samodejno po žanrih',
+  'lumen.blocklist.option.filter.blocklistedTags': 'Samodejno po oznakah',
+  'lumen.blocklist.option.filter.manual': 'Ročno',
+  'lumen.blocklist.option.mediaType.all': 'Vse vrste vsebine',
+  'lumen.blocklist.option.mediaType.book': 'Knjiga',
+  'lumen.blocklist.option.mediaType.comic': 'Strip',
+  'lumen.blocklist.option.mediaType.magazine': 'Revija',
+  'lumen.blocklist.option.mediaType.movie': 'Film',
+  'lumen.blocklist.option.mediaType.music': 'Glasba',
+  'lumen.blocklist.option.mediaType.tv': 'Serija',
+  'lumen.blocklist.option.sort.date': 'Datum dodajanja',
+  'lumen.blocklist.option.sort.mediaType': 'Vrsta vsebine',
+  'lumen.blocklist.option.sort.title': 'Naslov',
+  'lumen.blocklist.option.sortDirection.asc': 'Naraščajoče',
+  'lumen.blocklist.option.sortDirection.desc': 'Padajoče',
+  'lumen.blocklist.option.timeFrame.14d': 'Zadnjih 14 dni',
+  'lumen.blocklist.option.timeFrame.30d': 'Zadnjih 30 dni',
+  'lumen.blocklist.option.timeFrame.6m': 'Zadnjih 6 mesecev',
+  'lumen.blocklist.option.timeFrame.7d': 'Zadnjih 7 dni',
+  'lumen.blocklist.option.timeFrame.all': 'Kadar koli',
+  'lumen.blocklist.page': 'Stran {page}',
+  'lumen.blocklist.pages': 'Strani seznama skritih naslovov',
+  'lumen.blocklist.previousPage': 'Prejšnja stran',
+  'lumen.blocklist.removalUnconfirmed':
+    'Odstranitve ni bilo mogoče potrditi. Pred ponovnim poskusom preveri seznam skritih naslovov.',
+  'lumen.blocklist.remove': 'Odstrani',
+  'lumen.blocklist.removeBody':
+    'Po odstranitvi bo mogoče znova oddati zahtevo za ta naslov.',
+  'lumen.blocklist.removeBodyTitle':
+    'Po odstranitvi bo mogoče znova oddati zahtevo za »{title}«.',
+  'lumen.blocklist.removeEntry': 'Odstrani {title} s seznama skritih naslovov',
+  'lumen.blocklist.removeQuestion':
+    'Želiš naslov odstraniti s seznama skritih naslovov?',
+  'lumen.blocklist.removed': 'Naslov je odstranjen s seznama skritih naslovov.',
+  'lumen.blocklist.search': 'Išči',
+  'lumen.blocklist.searchLabel': 'Iskanje po seznamu skritih naslovov',
+  'lumen.blocklist.searchPlaceholder': 'Išči po seznamu skritih naslovov',
+  'lumen.blocklist.serviceName': 'seznam skritih naslovov',
+  'lumen.blocklist.source.genres': 'Samodejno po žanrih',
+  'lumen.blocklist.source.manual': 'Ročno',
+  'lumen.blocklist.source.tags': 'Samodejno po oznakah',
+  'lumen.blocklist.title': 'Seznam skritih naslovov',
+  'lumen.bookDetail.allNarrationsOwned':
+    'Vsi posnetki, za katere lahko oddamo zahtevo, so že v zbirki ali na poti.',
+  'lumen.bookDetail.anyEnglishNarrator':
+    'Kateri koli pripovedovalec v angleščini',
+  'lumen.bookDetail.approveFailed': 'Zahteve ni bilo mogoče odobriti',
+  'lumen.bookDetail.approveRequest': 'Odobri zahtevo',
+  'lumen.bookDetail.approving': 'Odobravanje…',
+  'lumen.bookDetail.audiobook': 'Zvočna knjiga',
+  'lumen.bookDetail.audiobookOnly':
+    'ChaptarrNG pozna to knjigo le kot zvočno knjigo.',
+  'lumen.bookDetail.bestUnabridgedRecording':
+    'Pridobili bomo najboljši razpoložljivi neskrajšani posnetek.',
+  'lumen.bookDetail.blocklisted': 'Na seznamu skritih naslovov',
+  'lumen.bookDetail.cannotRequestYet': 'Zahteve še ni mogoče oddati',
+  'lumen.bookDetail.chooseAdditionalNarrator':
+    'To zvočno knjigo že imaš. Izberi drugega pripovedovalca in posnetek bomo dodali kot ločen izvod, ne da bi nadomestili obstoječe.',
+  'lumen.bookDetail.chooseNarrator': 'Izberi pripovedovalca',
+  'lumen.bookDetail.detailsUnknown': 'Podrobnosti niso znane',
+  'lumen.bookDetail.ebook': 'E-knjiga',
+  'lumen.bookDetail.ebookFormatHelp': 'EPUB, združljiv s Kindlom',
+  'lumen.bookDetail.ebookInAudiobookshelf':
+    'E-knjiga bo v Audiobookshelf na voljo v obliki EPUB. Tam jo lahko bereš ali pošlješ na Kindle.',
+  'lumen.bookDetail.englishRecordingOne': '{count} posnetek v angleščini',
+  'lumen.bookDetail.englishRecordings':
+    'Število posnetkov v angleščini: {count}',
+  'lumen.bookDetail.fastestRecording':
+    'Najhitrejša možnost. Pridobili bomo najboljši izvod, ki ga najdemo.',
+  'lumen.bookDetail.firstPublished': 'Prva izdaja',
+  'lumen.bookDetail.followNewReleases': 'Spremljaj nove izdaje',
+  'lumen.bookDetail.fullCast': 'Polna igralska zasedba',
+  'lumen.bookDetail.inYourLibrary': 'V tvoji zbirki',
+  'lumen.bookDetail.listenDuration': '{duration} poslušanja',
+  'lumen.bookDetail.listenInAudiobookshelf': 'Poslušaj v Audiobookshelf',
+  'lumen.bookDetail.listeningTime': 'Trajanje poslušanja',
+  'lumen.bookDetail.lookingUpRecordings': 'Iskanje posnetkov…',
+  'lumen.bookDetail.narrationCount': 'Št. pripovedi: {count}{duration}',
+  'lumen.bookDetail.narrationCountOne': '{count} pripoved{duration}',
+  'lumen.bookDetail.narrations': 'Pripovedi',
+  'lumen.bookDetail.narrator': 'Pripovedovalec',
+  'lumen.bookDetail.narratorLoadError':
+    'Pripovedovalcev ni bilo mogoče naložiti ({error}). Še vedno lahko zahtevaš najboljši razpoložljivi posnetek.',
+  'lumen.bookDetail.narratorNotListed': 'Pripovedovalec ni naveden',
+  'lumen.bookDetail.noEbookEdition':
+    'Izdaje v obliki e-knjige ni bilo mogoče najti',
+  'lumen.bookDetail.noEnglishNarrations':
+    'Ni bilo mogoče najti posnetkov v angleščini s podatki o pripovedovalcu. Če oddaš zahtevo, prejmeš najboljši razpoložljivi posnetek v angleščini.',
+  'lumen.bookDetail.noNarratorDetails':
+    'Pri tem vnosu ni podatkov o pripovedovalcu. Če oddaš zahtevo, prejmeš najboljši razpoložljivi posnetek v angleščini.',
+  'lumen.bookDetail.openLibrary': 'Open Library',
+  'lumen.bookDetail.playsInAudiobookshelf': 'Predvajanje v Audiobookshelf',
+  'lumen.bookDetail.readInAudiobookshelf': 'Beri v Audiobookshelf',
+  'lumen.bookDetail.recommended': 'Priporočeno',
+  'lumen.bookDetail.requestAnotherNarrator':
+    'Zahtevaj drugega pripovedovalca · {narrator}',
+  'lumen.bookDetail.requestApproved': 'Zahteva odobrena',
+  'lumen.bookDetail.requestAudiobook': 'Zahtevaj zvočno knjigo',
+  'lumen.bookDetail.requestEbook': 'Zahtevaj e-knjigo',
+  'lumen.bookDetail.requestFailed': 'Zahteva ni uspela',
+  'lumen.bookDetail.requestNarrator': 'Zahtevaj · {narrator}',
+  'lumen.bookDetail.requested': 'Zahteva oddana: {title} · {format}',
+  'lumen.bookDetail.requestedSeparateCopy':
+    'Zahteva oddana: {title} · {narrator}. Dodana bo kot ločen izvod.',
+  'lumen.bookDetail.requestedStatus': 'Zahteva oddana',
+  'lumen.bookDetail.seeAudiobook': 'Prikaži zvočno knjigo',
+  'lumen.bookDetail.series': 'Serije',
+  'lumen.bookDetail.subjects': 'Teme',
+  'lumen.bookDetail.thisBook': 'ta knjiga',
+  'lumen.bookSeries.allFormats': 'Vsi formati',
+  'lumen.bookSeries.approve': 'Odobri',
+  'lumen.bookSeries.audiobooks': 'Zvočne knjige',
+  'lumen.bookSeries.backToRequests': 'Nazaj na zahteve',
+  'lumen.bookSeries.catalog': 'Katalog',
+  'lumen.bookSeries.catalogLoadFailed':
+    'Kataloga knjižnih serij ni bilo mogoče naložiti',
+  'lumen.bookSeries.catalogLoading': 'Nalaganje kataloga serij…',
+  'lumen.bookSeries.catalogTitle': 'Katalog knjižnih serij',
+  'lumen.bookSeries.catalogTruncated':
+    'Ujemanja je bilo mogoče poiskati le v delu tega kataloga.',
+  'lumen.bookSeries.catalogWhat': 'katalog knjižnih serij',
+  'lumen.bookSeries.decline': 'Zavrni',
+  'lumen.bookSeries.destinationUnavailable':
+    'Prvotno izbrani cilj v storitvi ni na voljo.',
+  'lumen.bookSeries.disabled': 'Iskanje knjižnih serij je onemogočeno.',
+  'lumen.bookSeries.ebooks': 'E-knjige',
+  'lumen.bookSeries.findTitle': 'Poišči knjižno serijo',
+  'lumen.bookSeries.format': 'Oblika',
+  'lumen.bookSeries.goodreadsMonitoringNote':
+    'Spremljanje v Goodreads vključuje vse povezane knjige, ker knjige glavne serije niso posebej označene.',
+  'lumen.bookSeries.includeExtras': 'Vključi spremljevalne knjige in dodatke',
+  'lumen.bookSeries.includesExtras': 'Vključuje dodatke',
+  'lumen.bookSeries.invalidCatalogLink':
+    'Povezava do kataloga serije je nepopolna ali neveljavna.',
+  'lumen.bookSeries.library': 'Knjižnica',
+  'lumen.bookSeries.manageSeriesIn': 'Upravljaj serijo v storitvi {service}',
+  'lumen.bookSeries.matchUnavailable': 'Ujemanje ni na voljo',
+  'lumen.bookSeries.monitorRequestFailed':
+    'Zahteve za spremljanje serije ni bilo mogoče oddati.',
+  'lumen.bookSeries.monitoring': 'Spremljanje serije',
+  'lumen.bookSeries.monitoringDescription':
+    'Oddaj zahtevo za stalno spremljanje obstoječih in prihodnjih knjig v tem katalogu. Morda bo potrebna odobritev.',
+  'lumen.bookSeries.monitoringLoadFailed':
+    'Podatkov o spremljanju serije ni bilo mogoče naložiti',
+  'lumen.bookSeries.monitoringStatus': 'Stanje spremljanja: {status}',
+  'lumen.bookSeries.monitoringUnsupported':
+    'Ta knjižna storitev ne podpira spremljanja serij.',
+  'lumen.bookSeries.multipleMatches': 'Več možnih ujemanj',
+  'lumen.bookSeries.noBooksPreview': 'V tem predogledu ni knjig.',
+  'lumen.bookSeries.noMatch': 'Ni ujemanja',
+  'lumen.bookSeries.noRequests': 'Ni zahtev za knjižne serije.',
+  'lumen.bookSeries.noResults': 'Iskanje ni našlo nobene serije.',
+  'lumen.bookSeries.open': 'Odpri',
+  'lumen.bookSeries.openFromTitle': 'Odpri {title} iz storitve {service}',
+  'lumen.bookSeries.partial':
+    'Iskanje po nekaterih knjižnih storitvah ni bilo mogoče.',
+  'lumen.bookSeries.primaryBooksOnly': 'Samo knjige glavne serije',
+  'lumen.bookSeries.requestMonitoring': 'Zahtevaj spremljanje',
+  'lumen.bookSeries.requests': 'Zahteve za knjižne serije',
+  'lumen.bookSeries.requestsLoadFailed':
+    'Zahtev za knjižne serije ni bilo mogoče naložiti',
+  'lumen.bookSeries.requestsLoading': 'Nalaganje zahtev za knjižne serije…',
+  'lumen.bookSeries.requestsWhat': 'zahteve za knjižne serije',
+  'lumen.bookSeries.retry': 'Poskusi znova',
+  'lumen.bookSeries.search': 'Poišči serijo',
+  'lumen.bookSeries.searchLoadFailed':
+    'Iskalnika knjižnih serij ni bilo mogoče naložiti',
+  'lumen.bookSeries.searchUnavailable': 'Iskanje serij ni na voljo.',
+  'lumen.bookSeries.searchWhat': 'iskanje knjižnih serij',
+  'lumen.bookSeries.searching': 'Iskanje serij…',
+  'lumen.bookSeries.seriesEntryCount': 'Število vnosov v seriji: {count}',
+  'lumen.bookSeries.seriesName': 'Ime serije',
+  'lumen.bookSeries.status.active': 'Aktivno',
+  'lumen.bookSeries.status.declined': 'Zavrnjeno',
+  'lumen.bookSeries.status.failed': 'Neuspešno',
+  'lumen.bookSeries.status.pending': 'V čakanju',
+  'lumen.bookSeries.status.stopped': 'Ustavljeno',
+  'lumen.bookSeries.stopMonitoring': 'Ustavi spremljanje',
+  'lumen.bookSeries.stoppingKeepsBooks':
+    'Ko ustavite spremljanje, že dodane knjige ostanejo v storitvi.',
+  'lumen.bookSeries.truncated':
+    'Nekateri rezultati niso prikazani. Poskusite z natančnejšim naslovom.',
+  'lumen.bookSeries.unsupported':
+    'Nobena od nastavljenih storitev ne podpira iskanja knjižnih serij.',
+  'lumen.bookSeries.updateFailed':
+    'Spremljanja serije ni bilo mogoče posodobiti.',
+  'lumen.bookSeries.viewBook': 'Prikaži knjigo',
+  'lumen.seriesNarrators.collect': 'Zbiraj v izvedbi: {narrator}',
+  'lumen.seriesNarrators.complete': 'Celotna serija',
+  'lumen.seriesNarrators.covered': '{covered} od {total} zvezkov',
+  'lumen.seriesNarrators.description':
+    'Primerjajte, kateri zvezki so na voljo pri posameznem pripovedovalcu, nato pa izbrano izvedbo spremljajte ali ji dajte prednost.',
+  'lumen.seriesNarrators.follow': 'Spremljaj: {narrator}',
+  'lumen.seriesNarrators.fullCast': 'Celotna igralska zasedba',
+  'lumen.seriesNarrators.heading':
+    'Zberite serijo v izvedbi enega pripovedovalca',
+  'lumen.seriesNarrators.loadFailed':
+    'Primerjave pripovedovalcev ni bilo mogoče naložiti.',
+  'lumen.seriesNarrators.missing': 'Število manjkajočih zvezkov: {count}',
+  'lumen.seriesNarrators.otherPerformance':
+    'Število zvezkov, ki so na voljo le z drugim pripovedovalcem: {count}',
+  'lumen.seriesNarrators.owned': 'Že v zbirki: {count}',
+  'lumen.seriesNarrators.saveFailed':
+    'Izbire prednostnega pripovedovalca ni bilo mogoče shraniti.',
+  'lumen.seriesNarrators.saved':
+    'Prednostni pripovedovalec za to serijo: {narrator}.',
+  'lumen.seriesNarrators.waitOrPrefer':
+    'Na manjkajoče zvezke lahko počakate v tej izvedbi ali pa jih izberete v izvedbi drugega pripovedovalca.',
+  'lumen.seriesNarrators.what': 'primerjava pripovedovalcev',
+  'lumen.books.all': 'Vse',
+  'lumen.books.audiobookNarratorNote':
+    'Prikazano je trajanje celotnega, neskrajšanega posnetka. Za izbiro pripovedovalca odprite knjigo.',
+  'lumen.books.audiobookRequestNote':
+    'Zahteva se odda takoj in uporabi se najboljši razpoložljivi posnetek.',
+  'lumen.books.audiobooks': 'Zvočne knjige',
+  'lumen.books.bookSeries': 'Knjižne serije',
+  'lumen.books.books': 'Knjige',
+  'lumen.books.clearBookSearch': 'Počisti iskanje knjig',
+  'lumen.books.clearSubject': 'Počisti tematiko',
+  'lumen.books.discoverySearch': 'Iskanje v razdelku Odkrij knjige',
+  'lumen.books.ebookNote':
+    'E-knjige prejmete v obliki EPUB, pripravljene za Send to Kindle.',
+  'lumen.books.ebooks': 'E-knjige',
+  'lumen.books.filter.author': 'Avtor',
+  'lumen.books.filter.firstPublishYear': 'Leto prve izdaje',
+  'lumen.books.filter.firstPublishYearHint': 'Štiri števke ali before-1970',
+  'lumen.books.filter.language': 'Jezikovna koda knjige',
+  'lumen.books.filter.languageHint': 'Tričrkovna koda, na primer eng',
+  'lumen.books.filter.minimumRating': 'Najnižja ocena knjige',
+  'lumen.books.filter.narrator': 'Pripovedovalec',
+  'lumen.books.filter.ratingHint': 'Od 1 do 5 v korakih po pol zvezdice',
+  'lumen.books.filter.title': 'Naslov',
+  'lumen.books.findSeries': 'Poišči knjižno serijo',
+  'lumen.books.format': 'Format',
+  'lumen.books.genre.biography': 'Biografija',
+  'lumen.books.genre.business': 'Poslovanje',
+  'lumen.books.genre.fantasy': 'Fantazija',
+  'lumen.books.genre.historical-fiction': 'Zgodovinsko leposlovje',
+  'lumen.books.genre.history': 'Zgodovina',
+  'lumen.books.genre.horror': 'Grozljivke',
+  'lumen.books.genre.mystery': 'Skrivnosti',
+  'lumen.books.genre.poetry': 'Poezija',
+  'lumen.books.genre.romance': 'Ljubezensko leposlovje',
+  'lumen.books.genre.science-fiction': 'Znanstvena fantastika',
+  'lumen.books.genre.thriller': 'Trilerji',
+  'lumen.books.genre.young-adult': 'Za mlade odrasle',
+  'lumen.books.genreSortHeading': 'Št. žanrov: {count} · {catalog} ({sort})',
+  'lumen.books.headingSort.fewestEditionsHeading': 'Najmanj izdaj',
+  'lumen.books.headingSort.leastPopularHeading': 'Najmanj priljubljeno',
+  'lumen.books.headingSort.lowestRatedHeading': 'Najslabše ocenjeno',
+  'lumen.books.headingSort.mostEditionsHeading': 'Največ izdaj',
+  'lumen.books.headingSort.new': 'Novo',
+  'lumen.books.headingSort.oldest': 'Najstarejše',
+  'lumen.books.headingSort.popular': 'Priljubljeno',
+  'lumen.books.headingSort.random': 'Naključno',
+  'lumen.books.headingSort.topRated': 'Najbolje ocenjeno',
+  'lumen.books.headingSort.trending': 'V trendu',
+  'lumen.books.inLibrary': 'V knjižnici',
+  'lumen.books.inYourLibrary': 'V tvoji knjižnici',
+  'lumen.books.library': 'Knjižnica',
+  'lumen.books.libraryCheckIncomplete':
+    'Preverjanje knjižnice ni bilo dokončano',
+  'lumen.books.libraryCheckLimit':
+    'Knjižnica presega omejitev preverjanja. Rezultati v pogledu »Še ni v knjižnici« so skriti, da knjige, ki so že v knjižnici, ne bi bile napačno označene.',
+  'lumen.books.libraryCheckRetry':
+    'Osveži stran, da znova poskusiš preveriti knjižnico.',
+  'lumen.books.libraryCheckUnavailable': 'Preverjanje knjižnice ni na voljo',
+  'lumen.books.libraryStatusUnknown':
+    'Nekatere knjige na tej strani so skrite, ker ni bilo mogoče preveriti, ali so v knjižnici. Za ogled izberi »Vse«.',
+  'lumen.books.loadError': 'Knjig ni bilo mogoče naložiti',
+  'lumen.books.loadMoreBooks': 'Naloži več knjig',
+  'lumen.books.loadMoreError': 'Dodatnih knjig ni bilo mogoče naložiti.',
+  'lumen.books.loadingMore': 'Nalaganje dodatnih knjig…',
+  'lumen.books.newReleases': 'Nove izdaje',
+  'lumen.books.noFormatInLibrary':
+    'V tej knjižnici ni gradiva v kategoriji »{format}«.',
+  'lumen.books.noMatches': 'V tem pogledu ni ustreznih knjig.',
+  'lumen.books.notYet': 'Še ne',
+  'lumen.books.overview': 'Pregled',
+  'lumen.books.recommendations': 'Priporočila za knjige',
+  'lumen.books.retry': 'Poskusi znova',
+  'lumen.books.rowLoadError': 'Te vrstice ni bilo mogoče naložiti',
+  'lumen.books.search': 'Išči: {catalog}…',
+  'lumen.books.searchAudiobooks': 'zvočne knjige in pripovedovalci',
+  'lumen.books.searchBooks': 'knjige in avtorji',
+  'lumen.books.searchBooksButton': 'Išči knjige',
+  'lumen.books.seeAll': 'Prikaži vse',
+  'lumen.books.sort': 'Razvrsti',
+  'lumen.books.sort.fewestEditions': 'Najmanj izdaj',
+  'lumen.books.sort.leastPopular': 'Najmanj priljubljeno',
+  'lumen.books.sort.lowestRated': 'Najslabše ocenjeno',
+  'lumen.books.sort.mostEditions': 'Največ izdaj',
+  'lumen.books.sort.newest': 'Najnovejše',
+  'lumen.books.sort.oldest': 'Najstarejše',
+  'lumen.books.sort.popular': 'Priljubljeno',
+  'lumen.books.sort.random': 'Naključno',
+  'lumen.books.sort.rating': 'Ocena',
+  'lumen.books.sort.trending': 'V trendu',
+  'lumen.books.sortBy': 'Razvrsti po…',
+  'lumen.books.topRated': 'Najbolje ocenjeno',
+  'lumen.books.viewAllSeriesResults': 'Prikaži vse rezultate za serije',
+  'lumen.browse.4k': '4K',
+  'lumen.browse.4kUnavailable': 'Odkrivanje vsebin v 4K ni na voljo',
+  'lumen.browse.all': 'Vse',
+  'lumen.browse.allLanguages': 'Vsi jeziki',
+  'lumen.browse.allSoFar': 'Za zdaj je to vse',
+  'lumen.browse.any': 'Poljubno',
+  'lumen.browse.anyCountry': 'Poljubna država',
+  'lumen.browse.anyNetwork': 'Poljubna televizijska mreža',
+  'lumen.browse.anyRating': 'Poljubna ocena',
+  'lumen.browse.anyStatus': 'Poljubno stanje',
+  'lumen.browse.applyFilters': 'Uporabi filtre',
+  'lumen.browse.applyTitle': 'Uporabi naslov',
+  'lumen.browse.availability': 'Razpoložljivost',
+  'lumen.browse.availabilityQuality': 'Kakovost razpoložljivih različic',
+  'lumen.browse.availabilitySettings': 'nastavitve razpoložljivosti',
+  'lumen.browse.browseBy': 'Brskaj po',
+  'lumen.browse.browseGenres': 'Brskaj po žanrih',
+  'lumen.browse.checkedPopular':
+    'Preverjenih je bilo {count} najbolj priljubljenih naslovov ({media}).',
+  'lumen.browse.clearFilters': 'Počisti filtre za odkrivanje',
+  'lumen.browse.filters': 'Filtri',
+  'lumen.browse.filtersDone': 'Prikaži rezultate',
+  'lumen.browse.removeFilter': 'Odstrani: {name}',
+  'lumen.browse.notFilter': 'Brez: {name}',
+  'lumen.browse.activeFilters': 'Aktivni filtri',
+  'lumen.filters.clearAll': 'Počisti vse',
+  'lumen.search.someSourcesFailed':
+    'Nekateri viri se niso odzvali ({sources}).',
+  'lumen.search.source.books': 'Knjige',
+  'lumen.search.source.comics': 'Stripi',
+  'lumen.search.source.titles': 'Filmi, serije in glasba',
+  'lumen.search.source.some': 'nekateri ponudniki',
+  'lumen.detail.moreActions': 'Več dejanj',
+  'lumen.detail.more': 'Več',
+  'lumen.detail.close': 'Zapri',
+  'lumen.detail.showMore': 'Prikaži več',
+  'lumen.detail.showLess': 'Prikaži manj',
+  'lumen.account.jumpTo': 'Skoči na',
+  'lumen.account.importLists': 'Uvozi sezname',
+  'lumen.me.importLists': 'Uvozi sezname',
+  'lumen.me.importListsHelp':
+    'Seznami za ogled iz IMDb ter knjižne police iz Goodreads in Hardcover',
+  'lumen.music.player.hearth': 'Aplikacija Hearth',
+  'lumen.music.player.hearthHelp': 'Odpre v aplikaciji Hearth na tem telefonu.',
+  'lumen.music.backToDiscover': 'Nazaj na Odkrij',
+  'lumen.adminSettings.musicAppsTitle': 'Glasbene aplikacije',
+  'lumen.adminSettings.musicAppsHelp':
+    'Aplikacije, ki jih uporabniki lahko izberejo za predvajanje glasbe. Aurral je na voljo le, če je nastavljena storitev Aurral, Hearth pa le na telefonih Android. Če ni omogočena nobena aplikacija, je predvajanje izklopljeno, predogledi skladb pa ostanejo na voljo.',
+  'lumen.adminSettings.musicDefaultApp': 'Privzeta aplikacija',
+  'lumen.adminSettings.youPageTitle': 'Stran »Ti«',
+  'lumen.adminSettings.youPageHelp':
+    'Določa, kaj uporabniki brez skrbniških pravic vidijo na strani »Ti«. Skrbniki vedno vidijo vse, tako da nihče ne ostane brez dostopa. Če je nastavitev skrita, za vsakega uporabnika še naprej velja njegova shranjena izbira oziroma privzeta vrednost.',
+  'lumen.adminSettings.youPageHide': 'Skrij stran »Ti«',
+  'lumen.adminSettings.youPageHideHelp':
+    'Na telefonih skrije zavihek »Ti«. Možnosti »Moj profil« in »Odjava« ostaneta v meniju.',
+  'lumen.adminSettings.youPageShow': 'Prikaži razdelek: {section}',
+  'lumen.podcasts.followingFilter': 'Spremljam',
+  'lumen.podcasts.filterAll': 'Vsi',
+  'lumen.podcasts.filterFollowing': 'Spremljam',
+  'lumen.podcasts.filterNotFollowing': 'Ne spremljam',
+  'lumen.podcasts.noneFollowed': 'Ne spremljaš še nobenega od teh podkastov.',
+  'lumen.podcasts.allFollowed': 'Spremljaš že vse podkaste na tem seznamu.',
+  'lumen.browse.clearNetwork': 'Odstrani filter za mrežo {name}',
+  'lumen.browse.clearStudio': 'Odstrani filter za studio {name}',
+  'lumen.browse.clearSubjectTags': 'Počisti tematske oznake',
+  'lumen.browse.contentRating': 'Starostna oznaka',
+  'lumen.browse.countries': 'države',
+  'lumen.browse.countryOfOrigin': 'Država izvora',
+  'lumen.browse.excludeStatus': 'Izključi stanje',
+  'lumen.browse.excludeStudio': 'Izključi studio',
+  'lumen.browse.filterByTitle': 'Filtriraj po naslovu',
+  'lumen.browse.follow': 'Spremljaj {name}',
+  'lumen.browse.genreArtwork': 'slike žanrov',
+  'lumen.browse.genres': 'žanri',
+  'lumen.browse.hd': 'HD',
+  'lumen.browse.libraryOrder': 'Vrstni red v zbirki',
+  'lumen.browse.loadFailed': 'Nalaganje ni uspelo: {what}',
+  'lumen.browse.loadMoreFailure':
+    'Dodatnih rezultatov ni bilo mogoče naložiti.',
+  'lumen.browse.loadingMore': 'Nalaganje dodatnih rezultatov…',
+  'lumen.browse.loadingStreamingRegion': 'Nalaganje regije za pretakanje…',
+  'lumen.browse.lookFurther': 'Išči naprej',
+  'lumen.browse.moreFilters': 'Več filtrov',
+  'lumen.browse.movieGenreHeading': 'Filmski žanri',
+  'lumen.browse.movieHeading': 'Filmi',
+  'lumen.browse.network': 'Mreža',
+  'lumen.browse.noGenres': 'Ni najdenih žanrov.',
+  'lumen.browse.noneFoundYet': 'Za zdaj brez rezultatov',
+  'lumen.browse.notOnServer': 'Ni na strežniku {server}',
+  'lumen.browse.nothingHere': 'Tukaj ni ničesar',
+  'lumen.browse.onServer': 'Na strežniku {server}',
+  'lumen.browse.originalLanguage': 'Izvirni jezik',
+  'lumen.browse.originalLanguages': 'izvirni jeziki',
+  'lumen.browse.productionStudios': 'Produkcijski studii',
+  'lumen.browse.range.apply': 'Uporabi: {name}',
+  'lumen.browse.range.clear': 'Počisti: {name}',
+  'lumen.browse.range.dates.high': 'Izdano najpozneje',
+  'lumen.browse.range.dates.label': 'Filter po datumu izida',
+  'lumen.browse.range.dates.low': 'Izdano najprej',
+  'lumen.browse.range.dates.name': 'Datumi izida',
+  'lumen.browse.range.from': 'Od',
+  'lumen.browse.range.invalidOrder': 'Spodnja meja ne sme presegati zgornje.',
+  'lumen.browse.range.invalidSavedDate':
+    'Shranjeni datumski filter vsebuje neveljaven datum. Vnesi veljaven datum ali počisti filter.',
+  'lumen.browse.range.rating.high': 'Najvišja ocena',
+  'lumen.browse.range.rating.label': 'Filter po oceni TMDB',
+  'lumen.browse.range.rating.low': 'Najnižja ocena',
+  'lumen.browse.range.rating.name': 'Ocena',
+  'lumen.browse.range.runtime.high': 'Najdaljše trajanje (v minutah)',
+  'lumen.browse.range.runtime.label': 'Filter po trajanju',
+  'lumen.browse.range.runtime.low': 'Najkrajše trajanje (v minutah)',
+  'lumen.browse.range.runtime.name': 'Trajanje',
+  'lumen.browse.range.to': 'do',
+  'lumen.browse.range.toPlaceholder': 'Do',
+  'lumen.browse.range.votes.high': 'Največje število glasov',
+  'lumen.browse.range.votes.label': 'Filter po številu glasov na TMDB',
+  'lumen.browse.range.votes.low': 'Najmanjše število glasov',
+  'lumen.browse.range.votes.name': 'Število glasov',
+  'lumen.browse.ratingRange': '{low} do {high}',
+  'lumen.browse.searchMovies': 'Išči filme…',
+  'lumen.browse.searchSeries': 'Išči serije…',
+  'lumen.browse.seriesGenreHeading': 'Žanri serij',
+  'lumen.browse.seriesHeading': 'Serije',
+  'lumen.browse.seriesStatus': 'Stanje serije',
+  'lumen.browse.seriesStatusOption.0': 'Se nadaljuje',
+  'lumen.browse.seriesStatusOption.1': 'Načrtovana',
+  'lumen.browse.seriesStatusOption.2': 'V produkciji',
+  'lumen.browse.seriesStatusOption.3': 'Zaključena',
+  'lumen.browse.seriesStatusOption.4': 'Ukinjena',
+  'lumen.browse.seriesStatusOption.5': 'Pilotna epizoda',
+  'lumen.browse.showHdResults': 'Prikaži rezultate v HD',
+  'lumen.browse.sort': 'Razvrsti',
+  'lumen.browse.sortOption.earliestReleaseDate': 'Najzgodnejši datum izida',
+  'lumen.browse.sortOption.fewestVotes': 'Najmanj glasov',
+  'lumen.browse.sortOption.highestRevenue': 'Najvišji prihodek',
+  'lumen.browse.sortOption.latestReleaseDate': 'Najnovejši datum izida',
+  'lumen.browse.sortOption.leastPopular': 'Najmanj priljubljeno',
+  'lumen.browse.sortOption.lowestRated': 'Najslabše ocenjeno',
+  'lumen.browse.sortOption.lowestRevenue': 'Najnižji prihodek',
+  'lumen.browse.sortOption.mostVotes': 'Največ glasov',
+  'lumen.browse.sortOption.newest': 'Najnovejše',
+  'lumen.browse.sortOption.oldest': 'Najstarejše',
+  'lumen.browse.sortOption.popular': 'Priljubljeno',
+  'lumen.browse.sortOption.titleAZ': 'Izvirni naslov A–Ž',
+  'lumen.browse.sortOption.titleZA': 'Izvirni naslov Ž–A',
+  'lumen.browse.sortOption.topRated': 'Najbolje ocenjeno',
+  'lumen.browse.streamingServices': 'Storitve pretakanja',
+  'lumen.browse.subjectTags': 'Tematske oznake',
+  'lumen.browse.subtitle.hoverOneClick':
+    'Postavi kazalec na plakat in oddaj zahtevo z enim klikom.',
+  'lumen.browse.subtitle.hoverRequest':
+    'Postavi kazalec na plakat, da lahko oddaš zahtevo.',
+  'lumen.browse.subtitle.openPoster': 'Odpri plakat, da oddaš zahtevo.',
+  'lumen.browse.subtitle.selectedSeasons':
+    'Na strani vsake serije izberi želene sezone.',
+  'lumen.browse.subtitle.serverAvailability':
+    'Vse, kar je na voljo na strežniku {server}, ima zeleno kljukico.',
+  'lumen.browse.subtitle.tapOneTap':
+    'Na plakatu tapni + in oddaj zahtevo z enim dotikom.',
+  'lumen.browse.subtitle.tapRequest': 'Za oddajo zahteve tapni + na plakatu.',
+  'lumen.browse.subtitle.wholeSeries':
+    'Zahteva zajema celotno serijo. Želiš le nekaj sezon? Na strani serije odkljukaj tiste, ki jih ne želiš.',
+  'lumen.browse.title': 'Naslov',
+  'lumen.browse.tryFilters': 'Poskusi spremeniti filtre.',
+  'lumen.browse.useSavedDefault': 'Uporabi shranjene privzete nastavitve',
+  'lumen.bulkBooks.advancedOptions': 'Napredne možnosti zahteve',
+  'lumen.bulkBooks.audiobook': 'Zvočna knjiga',
+  'lumen.bulkBooks.bookService': 'Storitev za knjige',
+  'lumen.bulkBooks.bookServices': 'storitve za knjige',
+  'lumen.bulkBooks.close': 'Zapri',
+  'lumen.bulkBooks.ebook': 'E-knjiga',
+  'lumen.bulkBooks.format': 'Oblika',
+  'lumen.bulkBooks.ineligible': 'V zbirki, že zahtevano ali skrito',
+  'lumen.bulkBooks.loadMore': 'Naloži več knjig',
+  'lumen.bulkBooks.loadMoreFailure': 'Dodatnih knjig ni bilo mogoče naložiti.',
+  'lumen.bulkBooks.loadingServiceOptions':
+    'Nalaganje možnosti storitve za knjige…',
+  'lumen.bulkBooks.me': 'Jaz',
+  'lumen.bulkBooks.metadataProfile': 'Profil metapodatkov',
+  'lumen.bulkBooks.optionsLoadFailed':
+    'Možnosti za oddajo zahteve za knjige ni bilo mogoče naložiti.',
+  'lumen.bulkBooks.qualityProfile': 'Profil kakovosti',
+  'lumen.bulkBooks.requestAs': 'Oddaj zahtevo kot',
+  'lumen.bulkBooks.requestTags': 'Oznake zahteve',
+  'lumen.bulkBooks.resultSummary':
+    'Oddane zahteve: {created}, preskočeno: {skipped}, neuspešno: {failed}.',
+  'lumen.bulkBooks.rootFolder': 'Korenska mapa',
+  'lumen.bulkBooks.selectedCount': 'Izbrano: {selected} od {limit}',
+  'lumen.bulkBooks.serviceOptions': 'možnosti storitve za knjige',
+  'lumen.bulkBooks.submit': 'Zahtevaj izbrane knjige',
+  'lumen.bulkBooks.submitFailure': 'Množične zahteve ni bilo mogoče oddati.',
+  'lumen.bulkBooks.title': 'Zahtevaj knjige',
+  'lumen.bulkBooks.useDefault': 'Uporabi privzeto',
+  'lumen.calendar.allMonitored': 'Vse spremljane izdaje',
+  'lumen.calendar.allSources': 'vsi viri izdaj',
+  'lumen.calendar.audiobook': 'Zvočna knjiga',
+  'lumen.calendar.available': 'Na voljo',
+  'lumen.calendar.category.game': 'Računalniška igra',
+  'lumen.calendar.category.modern': 'Sodobna emulacija',
+  'lumen.calendar.category.retro': 'Retro emulacija',
+  'lumen.calendar.changedFrom':
+    'Datum je bil dne {changed} spremenjen z {previous} na {date}.',
+  'lumen.calendar.changedTo': 'na {date} dne {changed}',
+  'lumen.calendar.dateType.albumRelease': 'Izid albuma',
+  'lumen.calendar.dateType.bookRelease': 'Izid knjige',
+  'lumen.calendar.dateType.digitalRelease': 'Digitalni izid',
+  'lumen.calendar.dateType.episodeRelease': 'Izid epizode',
+  'lumen.calendar.dateType.gameRelease': 'Izid igre',
+  'lumen.calendar.dateType.issueRelease': 'Izid številke',
+  'lumen.calendar.dateType.physicalRelease': 'Izid na fizičnem nosilcu',
+  'lumen.calendar.dateType.theatricalRelease': 'Izid v kinih',
+  'lumen.calendar.description':
+    'Prihajajoči izidi filmov, serij, glasbe, knjig, stripov, revij ter iger za računalnike in emulatorje iz tvojih storitev za pridobivanje vsebin.',
+  'lumen.calendar.episode': 'Sezona {season}, epizoda {episode}',
+  'lumen.calendar.filters': 'Filtri koledarja',
+  'lumen.calendar.includeUnmonitored': 'Vključi nespremljane naslove',
+  'lumen.calendar.invalidResponse': 'Neveljaven odgovor koledarja izidov.',
+  'lumen.calendar.loading': 'Nalaganje izidov…',
+  'lumen.calendar.media.albums': 'Glasbeni albumi',
+  'lumen.calendar.media.allMedia': 'Vse vrste vsebin',
+  'lumen.calendar.media.books': 'Knjige',
+  'lumen.calendar.media.comics': 'Stripi',
+  'lumen.calendar.media.games': 'Igre in emulacija',
+  'lumen.calendar.media.magazines': 'Revije',
+  'lumen.calendar.media.movies': 'Filmi',
+  'lumen.calendar.media.series': 'Serije',
+  'lumen.calendar.mediaType': 'Vrsta vsebine',
+  'lumen.calendar.month': 'Mesec',
+  'lumen.calendar.myRequests': 'Moje zahteve',
+  'lumen.calendar.nextMonth': 'Naslednji mesec',
+  'lumen.calendar.noMatches': 'Za izbrani mesec in obseg ni izidov.',
+  'lumen.calendar.noReturned':
+    'Viri, ki so se odzvali, niso vrnili nobenega izida.',
+  'lumen.calendar.partialSources':
+    'Nekateri viri podatkov o izidih niso dosegljivi, zato njihovi izidi morda niso prikazani.',
+  'lumen.calendar.partialTitle':
+    'Nekateri viri podatkov o izidih niso dosegljivi.',
+  'lumen.calendar.partialBody': 'Izidi iz teh virov morda niso prikazani.',
+  'lumen.calendar.previousMonth': 'Prejšnji mesec',
+  'lumen.calendar.releases': 'izidov',
+  'lumen.calendar.requestedFor': 'Zahtevano za {platform}',
+  'lumen.calendar.retryFailed':
+    'Ponovni poskus ni uspel: {error} Prikazani so prejšnji rezultati.',
+  'lumen.calendar.scope': 'Obseg',
+  'lumen.calendar.showMore': 'Prikaži več izidov',
+  'lumen.calendar.title': 'Koledar izidov',
+  'lumen.calendar.truncated':
+    'Doseženo je največje število rezultatov. Za več izidov izberi vrsto vsebine.',
+  'lumen.calendar.upcoming': 'Prihajajoči izidi',
+  'lumen.cards.titleView': 'Prikaz naslovov',
+  'lumen.cards.titleViewAction': '{view}: {action}',
+  'lumen.cards.titleViewAlways': 'Vedno prikaži naslove na plakatih',
+  'lumen.cards.titleViewOnHover':
+    'Prikaži naslove, ko je kazalec nad plakatom ali je plakat v fokusu',
+  'lumen.cards.outOn': 'Izid: {date}',
+  'lumen.cards.requestEarly': 'Zahtevaj pred izidom',
+  'lumen.cards.ebook': 'e-knjiga',
+  'lumen.cards.audiobook': 'zvočna knjiga',
+  'lumen.cards.requestFormat': 'Zahtevaj: {format}',
+  'lumen.cards.requestAnyway': 'Vseeno zahtevaj',
+  'lumen.cards.bookRequested': 'Oddana zahteva: {title} · {format}',
+  'lumen.cards.requestBookAnywayLabel':
+    'Vseeno zahtevaj {title}; ni znano, ali je naslov v knjižnici',
+  'lumen.cards.requestBookFormatLabel': 'Zahtevaj {title} ({format})',
+  'lumen.cards.listen': 'Poslušaj',
+  'lumen.cards.read': 'Beri',
+  'lumen.cards.chooseNarrator': 'Izberi pripovedovalca',
+  'lumen.requestSummary.season': 'Sezona {numbers}',
+  'lumen.requestSummary.seasons': 'Sezone {numbers}',
+  'lumen.requestSummary.title4k': '{title} v 4K',
+  'lumen.requestSummary.requestedSeasons':
+    'Oddana zahteva: {title} · {seasons}',
+  'lumen.requestSummary.submitted': 'Zahteva za {title} je oddana',
+  'lumen.requestSummary.approvalRequested':
+    'Oddana je zahteva za odobritev naslova {title}',
+  'lumen.requestSummary.movieRequested': 'Oddana zahteva: {title}',
+  'lumen.requestSummary.movieRequested4k': 'Oddana zahteva: {title} v 4K',
+  'lumen.requestSummary.episodesRequested':
+    'Oddana je zahteva za epizode serije {title}',
+  'lumen.category.adminHelp':
+    'Skrbnik jo lahko v SeerrNG vklopi pod Nastavitve › Splošno › Kategorije vsebin.',
+  'lumen.category.backDiscover': 'Nazaj na Odkrij',
+  'lumen.category.disabledForAccount':
+    'Ta kategorija je za tvoj račun izklopljena.',
+  'lumen.clientTokens.access': 'Dostop',
+  'lumen.clientTokens.copied': 'Žeton je kopiran.',
+  'lumen.clientTokens.copyFailure': 'Ročno kopirajte žeton iz polja.',
+  'lumen.clientTokens.copyToken': 'Kopiraj žeton',
+  'lumen.clientTokens.createFailure':
+    'Ustvarjanja žetona ni bilo mogoče potrditi. Pred ponovnim poskusom preverite seznam žetonov.',
+  'lumen.clientTokens.createToken': 'Ustvari žeton',
+  'lumen.clientTokens.day': '{count} dan',
+  'lumen.clientTokens.days': '{count} dni',
+  'lumen.clientTokens.description':
+    'Povežite odjemalca in mu omogočite uporabo dovoljenj za odkrivanje ali oddajanje zahtev iz svojega računa. Hkrati je lahko veljavnih največ deset žetonov. Če spremenite geslo, vsi postanejo neveljavni.',
+  'lumen.clientTokens.discover': 'Odkrij',
+  'lumen.clientTokens.discoverAndRequest': 'Odkrivanje in oddajanje zahtev',
+  'lumen.clientTokens.discoverOnly': 'Samo odkrivanje',
+  'lumen.clientTokens.dismissToken': 'Skrij žeton',
+  'lumen.clientTokens.empty': 'Žetonov za odjemalce še ni.',
+  'lumen.clientTokens.expired': 'Potekel',
+  'lumen.clientTokens.expires': 'Velja do',
+  'lumen.clientTokens.expiresAfter': 'Velja še',
+  'lumen.clientTokens.keepToken': 'Obdrži žeton',
+  'lumen.clientTokens.limitReached':
+    'Preden ustvarite nov žeton, prekličite enega od obstoječih.',
+  'lumen.clientTokens.loadFailureTitle':
+    'Žetonov za odjemalce ni bilo mogoče naložiti',
+  'lumen.clientTokens.loadForbidden': 'Za to nimate dovoljenja.',
+  'lumen.clientTokens.loadNetworkFailure':
+    'Povezava s strežnikom ni uspela. Preverite povezavo in poskusite znova.',
+  'lumen.clientTokens.loadOffline':
+    'Niste povezani v omrežje. Preverite povezavo in poskusite znova.',
+  'lumen.clientTokens.loadRateLimited':
+    'Preveč zahtevkov. Počakajte minuto in poskusite znova.',
+  'lumen.clientTokens.loadServerFailure':
+    'Na strežniku je prišlo do napake. Poskusite znova čez trenutek.',
+  'lumen.clientTokens.loadSessionExpired':
+    'Seja se je končala. Znova se prijavite.',
+  'lumen.clientTokens.loadTimeout':
+    'Strežnik se ni odzval pravočasno. Poskusite znova.',
+  'lumen.clientTokens.loadUnknownFailure': 'Nalaganje ni uspelo',
+  'lumen.clientTokens.loading': 'Nalaganje žetonov za odjemalce…',
+  'lumen.clientTokens.newToken': 'Nov žeton',
+  'lumen.clientTokens.newTokenLabel': 'Nov žeton za odjemalca',
+  'lumen.clientTokens.request': 'Oddaj zahtevo',
+  'lumen.clientTokens.requestOnly': 'Samo oddajanje zahtev',
+  'lumen.clientTokens.retry': 'Poskusi znova',
+  'lumen.clientTokens.revoke': 'Prekliči',
+  'lumen.clientTokens.revokeBody': 'Žeton »{name}« bo takoj izgubil dostop.',
+  'lumen.clientTokens.revokeFailure':
+    'Preklica žetona ni bilo mogoče potrditi. Pred ponovnim poskusom osvežite seznam.',
+  'lumen.clientTokens.revokeNamed': 'Prekliči žeton {name}',
+  'lumen.clientTokens.revokeTitle': 'Želite preklicati ta žeton?',
+  'lumen.clientTokens.revokeToken': 'Prekliči žeton',
+  'lumen.clientTokens.revoked': 'Žeton je preklican.',
+  'lumen.clientTokens.secretShownOnce':
+    'Kopiraj ta žeton zdaj. SeerrNG ga prikaže samo enkrat.',
+  'lumen.clientTokens.title': 'Žetoni odjemalcev',
+  'lumen.clientTokens.tokenName': 'Ime žetona',
+  'lumen.clientTokens.yourTokens': 'Tvoji žetoni',
+  'lumen.collectors.description':
+    'Izdaje, ki jih delijo zbiratelji, ki jih spremljaš. Pri vsaki je navedeno, zakaj je prikazana.',
+  'lumen.collectors.empty':
+    'Zbiratelji, ki jih spremljaš, še ne delijo nobene izdaje.',
+  'lumen.collectors.followArtist': 'Spremljaj izdaje izvajalca',
+  'lumen.collectors.followFailed':
+    'Izvajalca ni bilo mogoče začeti spremljati.',
+  'lumen.collectors.followNotConfirmed': 'Spremljanje ni bilo potrjeno.',
+  'lumen.collectors.followedNotice': 'Zdaj spremljaš izvajalca.',
+  'lumen.collectors.following': 'Spremljam',
+  'lumen.collectors.followingProgress': 'Vklapljanje spremljanja…',
+  'lumen.collectors.noAlbum': 'Ni ujemanja z albumom v katalogu',
+  'lumen.collectors.openAlbum': 'Odpri album',
+  'lumen.collectors.openSettings': 'Odpri nastavitve za Soulseek',
+  'lumen.collectors.sharedMany':
+    'Delijo zaupanja vredni zbiratelji (št. zbirateljev: {count})',
+  'lumen.collectors.sharedOne': 'Deli {count} zaupanja vreden zbiratelj',
+  'lumen.collectors.title': 'Izbor zbirateljev',
+  'lumen.collectors.unavailable':
+    'Za izbor zbirateljev potrebuješ slskd z omogočeno družabno federacijo. Skrbnik ga lahko poveže v Nastavitve → Storitve.',
+  'lumen.collectors.what': 'izbor zbirateljev',
+  'lumen.common.request': 'Zahtevaj',
+  'lumen.common.requestFailed': 'Zahteve ni bilo mogoče oddati.',
+  'lumen.common.requestSubmitted': 'Zahteva je oddana.',
+  'lumen.common.retry': 'Poskusi znova',
+  'lumen.detail.advancedOptions': 'Napredne možnosti zahteve',
+  'lumen.detail.confirmPinFailure':
+    'Shranjene nastavitve »{preference}« ni bilo mogoče potrditi.',
+  'lumen.detail.creditPreference': 'zasluge',
+  'lumen.detail.crew': 'Ekipa',
+  'lumen.detail.default': 'privzeto',
+  'lumen.detail.folder': 'Mapa',
+  'lumen.detail.ignoreQuota': 'Prezri omejitev števila zahtev',
+  'lumen.detail.keepOpen': 'Pusti »{label}« odprto',
+  'lumen.detail.loadMovie': 'Filma ni bilo mogoče naložiti',
+  'lumen.detail.loadSeries': 'Serije ni bilo mogoče naložiti',
+  'lumen.detail.movieDetails': 'Podrobnosti o filmu',
+  'lumen.detail.movieDetailsPreference': 'podrobnosti o filmu',
+  'lumen.movie.collection': 'Zbirka',
+  'lumen.movie.collectionSize': 'Število filmov v zbirki: {count}',
+  'lumen.movie.collectionLoading': 'Nalaganje podrobnosti o zbirki…',
+  'lumen.movie.collectionLoadFailed':
+    'Podrobnosti zbirke ni bilo mogoče naložiti.',
+  'lumen.detail.tvDetails': 'Podrobnosti serije',
+  'lumen.detail.tvDetailsPreference': 'podrobnosti serije',
+  'lumen.detail.bookDetails': 'Podrobnosti knjige',
+  'lumen.detail.bookDetailsPreference': 'podrobnosti knjige',
+  'lumen.detail.albumDetails': 'Podrobnosti albuma',
+  'lumen.detail.albumDetailsPreference': 'podrobnosti albuma',
+  'lumen.detail.artistListPreference': 'seznam izvajalcev',
+  'lumen.detail.collectionPreference': 'zbirka',
+  'lumen.bookDetail.collectionTitle': 'Zbirka',
+  'lumen.bookDetail.collectionSize': 'Število knjig v zbirki: {count}',
+  'lumen.bookDetail.loadingCollection': 'Nalaganje zbirke…',
+  'lumen.detail.languageProfile': 'Jezikovni profil',
+  'lumen.detail.loadingServers': 'Nalaganje strežnikov…',
+  'lumen.detail.me': 'Jaz',
+  'lumen.detail.metadataLanguage': 'Jezik metapodatkov',
+  'lumen.detail.noCredits': 'Podatki o zasedbi in ekipi niso na voljo.',
+  'lumen.detail.noServer':
+    'Na izbiro ni nobenega strežnika za {service}; SeerrNG uporabi privzete nastavitve.',
+  'lumen.detail.noSubjectTags': 'Ni tematskih oznak.',
+  'lumen.detail.overview': 'Pregled',
+  'lumen.detail.overviewUnavailable': 'Pregled ni na voljo',
+  'lumen.detail.overviewPreference': 'pregled',
+  'lumen.detail.openFullCast': 'Prikaži celotno igralsko zasedbo',
+  'lumen.detail.openFullCrew': 'Prikaži celotno ekipo',
+  'lumen.detail.quality': 'Kakovost',
+  'lumen.detail.requestAs': 'Oddaj zahtevo kot',
+  'lumen.detail.requestTags': 'Oznake zahteve',
+  'lumen.detail.savePinFailure':
+    'Nastavitve »{preference}« ni bilo mogoče shraniti. Poskusi znova.',
+  'lumen.detail.seasonOrder': 'Vrstni red sezon',
+  'lumen.detail.server': 'Strežnik',
+  'lumen.detail.showAllCredits': 'Prikaži vse sodelujoče ({count})',
+  'lumen.detail.showFewerCredits': 'Prikaži manj sodelujočih',
+  'lumen.detail.showSubjectTags': 'Prikaži tematske oznake',
+  'lumen.detail.sonarrDefault': 'Privzeta nastavitev za Sonarr',
+  'lumen.detail.starring': 'V glavnih vlogah',
+  'lumen.detail.subjectTagPreference': 'tematska oznaka',
+  'lumen.detail.subjectTags': 'Tematske oznake',
+  'lumen.detail.trailer': 'Napovednik',
+  'lumen.discover.added': 'Datum dodajanja: {date}',
+  'lumen.discover.browseByGenre': 'Brskaj po žanrih',
+  'lumen.discover.discoverTitles': 'Odkrij naslove',
+  'lumen.discover.newOn': 'Novo na strežniku {server}',
+  'lumen.discover.noPopularTitles': 'Ni priljubljenih naslovov',
+  'lumen.discover.popularBooks': 'Priljubljene knjige',
+  'lumen.discover.searchVideo': 'Filmi in serije…',
+  'lumen.discover.shelfLoadFailed': 'Te police ni bilo mogoče naložiti',
+  'lumen.discover.trending': 'V trendu',
+  'lumen.discover.trendingThisWeek': 'V trendu ta teden',
+  'lumen.discoveryAccounts.accountsWhat': 'računi za spremljanje',
+  'lumen.discoveryAccounts.allowWrites': 'Dovoli zapisovanje v {provider}',
+  'lumen.discoveryAccounts.anilistIncomplete':
+    'Pooblastitev za AniList ni bila dokončana.',
+  'lumen.discoveryAccounts.applicationUrl':
+    'Za povezavo s Trakt odprite Lumen na nastavljenem naslovu URL aplikacije SeerrNG.',
+  'lumen.discoveryAccounts.askAdministrator':
+    'Prosite skrbnika SeerrNG, naj nastavi integracijo.',
+  'lumen.discoveryAccounts.authorizationCode':
+    'Koda za pooblastitev za {provider}',
+  'lumen.discoveryAccounts.authorizeProvider': 'Odobri dostop v {provider}',
+  'lumen.discoveryAccounts.cancel': 'Prekliči',
+  'lumen.discoveryAccounts.cancelConnection':
+    'Prekliči povezovanje z računom {provider}',
+  'lumen.discoveryAccounts.completeConnection':
+    'Dokončaj povezovanje z računom {provider}',
+  'lumen.discoveryAccounts.configurationWhat':
+    'nastavitve ponudnika spremljanja',
+  'lumen.discoveryAccounts.connect': 'Poveži račun {provider}',
+  'lumen.discoveryAccounts.connectFailure':
+    'Računa {provider} ni bilo mogoče povezati.',
+  'lumen.discoveryAccounts.disconnectBody':
+    'SeerrNG tega računa za spremljanje ne bo več uporabljal.',
+  'lumen.discoveryAccounts.disconnectConfirm': 'Prekini povezavo',
+  'lumen.discoveryAccounts.disconnectProvider':
+    'Prekini povezavo z računom {provider}',
+  'lumen.discoveryAccounts.disconnectTitle':
+    'Želite prekiniti povezavo z računom {provider}?',
+  'lumen.discoveryAccounts.empty': 'Noben račun za spremljanje ni povezan.',
+  'lumen.discoveryAccounts.errorNetwork':
+    'Strežnik ni dosegljiv. Preverite povezavo in poskusite znova.',
+  'lumen.discoveryAccounts.errorOffline':
+    'Niste povezani z internetom. Preverite povezavo in poskusite znova.',
+  'lumen.discoveryAccounts.errorPermission': 'Za to dejanje nimate dovoljenja.',
+  'lumen.discoveryAccounts.errorRateLimit':
+    'Preveč zahtev. Počakajte minuto in poskusite znova.',
+  'lumen.discoveryAccounts.errorServer':
+    'Na strežniku je prišlo do težave. Čez trenutek poskusite znova.',
+  'lumen.discoveryAccounts.errorSession':
+    'Vaša seja se je končala. Znova se prijavite.',
+  'lumen.discoveryAccounts.errorTimeout':
+    'Strežnik se ni pravočasno odzval. Poskusite znova.',
+  'lumen.discoveryAccounts.heading': 'Računi za spremljanje',
+  'lumen.discoveryAccounts.invalidAniListLink':
+    'Neveljavna povezava za pooblastitev za AniList.',
+  'lumen.discoveryAccounts.invalidResponse':
+    'Neveljaven odgovor za račun za spremljanje.',
+  'lumen.discoveryAccounts.invalidSimklCode':
+    'Neveljavna koda naprave za Simkl.',
+  'lumen.discoveryAccounts.invalidTraktLink':
+    'Neveljavna povezava za pooblastitev za Trakt.',
+  'lumen.discoveryAccounts.keepConnected': 'Ohrani povezavo',
+  'lumen.discoveryAccounts.loading': 'Nalaganje računov za spremljanje…',
+  'lumen.discoveryAccounts.openDiscoverySettings':
+    'Odpri nastavitve odkrivanja',
+  'lumen.discoveryAccounts.providerUpdateFailure':
+    'Računa za spremljanje ni bilo mogoče posodobiti.',
+  'lumen.discoveryAccounts.reconnect': 'Znova poveži {provider}',
+  'lumen.discoveryAccounts.setupRequiredPlural':
+    'Pred povezavo je treba nastaviti te storitve: {providers}.',
+  'lumen.discoveryAccounts.setupRequiredSingular':
+    'Pred povezavo je treba nastaviti to storitev: {providers}.',
+  'lumen.discoveryAccounts.simklExpired':
+    'Čas za avtorizacijo v storitvi Simkl je potekel. Za novo kodo znova zaženi postopek.',
+  'lumen.discoveryAccounts.simklInstruction':
+    'V storitvi Simkl vnesi kodo {code}. Koda poteče ob {time}.',
+  'lumen.discoveryAccounts.startFailure':
+    'Avtorizacije za {provider} ni bilo mogoče začeti.',
+  'lumen.discoveryAccounts.traktDenied':
+    'Avtorizacija v storitvi Trakt je bila zavrnjena.',
+  'lumen.discoveryAccounts.traktExpired':
+    'Čas za avtorizacijo v storitvi Trakt je potekel. Znova zaženi postopek.',
+  'lumen.discoveryAccounts.traktIncomplete':
+    'Avtorizacija v storitvi Trakt se ni dokončala.',
+  'lumen.discoveryRegions.any.language': 'Kateri koli jezik',
+  'lumen.discoveryRegions.any.region': 'Katera koli regija',
+  'lumen.discoveryRegions.confirmFailure':
+    'Shranjevanja nastavitev odkrivanja ni bilo mogoče potrditi.',
+  'lumen.discoveryRegions.field.blocklistLanguage':
+    'Jezik za seznam skritih naslovov',
+  'lumen.discoveryRegions.field.blocklistRegion':
+    'Regija za seznam skritih naslovov',
+  'lumen.discoveryRegions.field.discoverRegion': 'Regija za odkrivanje',
+  'lumen.discoveryRegions.field.originalLanguage': 'Izvirni jezik',
+  'lumen.discoveryRegions.field.streamingRegion': 'Regija za pretočne vsebine',
+  'lumen.discoveryRegions.languages': 'jeziki',
+  'lumen.discoveryRegions.loading':
+    'Nalaganje regionalnih nastavitev odkrivanja…',
+  'lumen.discoveryRegions.regions': 'Regije',
+  'lumen.discoveryRegions.save': 'Shrani regionalne nastavitve odkrivanja',
+  'lumen.discoveryRegions.saveFailure':
+    'Regionalnih nastavitev odkrivanja ni bilo mogoče shraniti.',
+  'lumen.discoveryRegions.saved':
+    'Regionalne nastavitve odkrivanja so shranjene.',
+  'lumen.discoveryRegions.settings': 'regionalne nastavitve odkrivanja',
+  'lumen.discoveryRegions.title': 'Regije in jeziki za odkrivanje',
+  'lumen.discoveryRegions.visibility.hideAvailable':
+    'Skrij razpoložljive naslove',
+  'lumen.discoveryRegions.visibility.hideBlocklisted':
+    'Skrij naslove s seznama skritih naslovov tudi njegovim upravljavcem',
+  'lumen.discoveryRegions.visibility.hideRequested':
+    'Skrij naslove z zahtevami',
+  'lumen.discoveryRegions.visibility.includeAdult':
+    'Vključi vsebine za odrasle pri iskanju in odkrivanju v TMDB',
+  'lumen.downloads.actionFailed':
+    'Dejanja ni bilo mogoče potrditi: {message} Pred ponovnim poskusom preveri trenutno opozorilo.',
+  'lumen.downloads.page': 'Stran {page}',
+  'lumen.downloads.previewFailed':
+    'Predogleda teh datotek ni bilo mogoče prikazati.',
+  'lumen.downloads.previewLoading': 'Nalaganje predogleda datotek…',
+  'lumen.downloads.searchFailed':
+    'Iskanja po knjižnici te storitve ni bilo mogoče izvesti.',
+  'lumen.error.loadFailed': 'Te vsebine ni bilo mogoče naložiti.',
+  'lumen.error.loadWhat': 'Nalaganje ni uspelo: {what}',
+  'lumen.error.what.gameContent': 'izdaje iger in dodatki',
+  'lumen.error.what.movieProviders': 'ponudniki filmov',
+  'lumen.error.what.seriesProviders': 'ponudniki serij',
+  'lumen.error.what.thisPage': 'ta stran',
+  'lumen.error.what.platformMatches': 'ujemanja platform',
+  'lumen.error.what.sportarrIntegration': 'integracija s Sportarr',
+  'lumen.error.what.setupSettings': 'nastavitve namestitve',
+  'lumen.error.what.setup': 'začetna nastavitev',
+  'lumen.error.what.accessRequests': 'zahteve za dostop do TV-vsebin',
+  'lumen.error.noPermission': 'Za to dejanje nimate dovoljenja.',
+  'lumen.error.offline':
+    'Niste povezani z internetom. Preverite povezavo in poskusite znova.',
+  'lumen.error.rateLimited':
+    'Preveč zahtev. Počakajte minuto in poskusite znova.',
+  'lumen.error.requestFailed': 'Zahteva ni uspela. Poskusite znova.',
+  'lumen.error.serverProblem':
+    'Na strežniku je prišlo do težave. Poskusite znova čez trenutek.',
+  'lumen.error.serverUnreachable':
+    'Povezava s strežnikom ni uspela. Preverite povezavo in poskusite znova.',
+  'lumen.error.sessionEnded': 'Vaša seja se je končala. Znova se prijavite.',
+  'lumen.error.timeout': 'Strežnik ni odgovoril pravočasno. Poskusite znova.',
+  'lumen.pageBoundary.body':
+    'Preostali deli Lumena še vedno delujejo. Poskusite znova ali izberite drugo stran.',
+  'lumen.pageBoundary.reload': 'Znova naloži',
+  'lumen.pageBoundary.title': 'Na tej strani je prišlo do napake',
+  'lumen.followButton.follow': 'Spremljaj',
+  'lumen.followButton.followFutureVolumes': 'Spremljaj prihodnje zvezke',
+  'lumen.followButton.followNarrator': 'Spremljaj: {name}',
+  'lumen.followButton.followStoryExpansions': 'Spremljaj razširitve zgodbe',
+  'lumen.followButton.following': 'Spremljam',
+  'lumen.followButton.confirmFailure':
+    'Spremembe spremljanja ni bilo mogoče potrditi. Znova naložite stran in poskusite znova.',
+  'lumen.followButton.statusRefreshed':
+    'Stanje spremljanja je osveženo. Preverite, katero dejanje je zdaj na voljo.',
+  'lumen.followButton.retryStatus': 'Znova preveri spremljanje',
+  'lumen.followButton.updateFailed': 'Spremljanja ni bilo mogoče posodobiti',
+  'lumen.following.accessRequired':
+    'Za uporabo razdelka »Spremljam« potrebujete dovoljenje za oddajanje zahtev.',
+  'lumen.following.description':
+    'Novosti o osebah, produkcijskih hišah, televizijskih mrežah, žanrih, pripovedovalcih, serijah, igrah, izvajalcih in projektih, ki jih spremljate. Pri vsaki novosti je navedeno, zakaj je prikazana.',
+  'lumen.following.from': 'Vir: {subject}',
+  'lumen.following.howBody':
+    'Pri osebi, produkcijski hiši, televizijski mreži, žanru, pripovedovalcu, seriji, igri, izvajalcu ali projektu popravkov izberite »Spremljaj«. Ob prvem preverjanju se lahko prikažejo do trije trenutno napovedani naslovi za vsako vrsto vsebine. Ob poznejših preverjanjih se dodajo naslovi, ki so izšli pred kratkim ali šele prihajajo. SeerrNG preverja novosti približno vsakih 30 minut. Prikazani datum izida ne pomeni, da je naslov na voljo v knjižnici. Zahteve se v vašem imenu ne oddajo, razen če vklopite možnost »Samodejno zahtevaj«, ki je na voljo samo za knjige.',
+  'lumen.following.howHeading': 'Kako deluje spremljanje',
+  'lumen.following.loadingSubscriptions': 'Nalaganje naročnin…',
+  'lumen.following.loadingUpdates': 'Nalaganje novosti…',
+  'lumen.following.markAllSeen': 'Označi vse kot videno ({count})',
+  'lumen.following.markSeen': 'Označi kot videno: {title}',
+  'lumen.following.markSeenButton': 'Označi kot videno',
+  'lumen.following.nextPage': 'Naslednja stran',
+  'lumen.following.noSubscriptions': 'Za zdaj še ničesar ne spremljate.',
+  'lumen.following.noUpdates': 'Na tej strani ni novosti.',
+  'lumen.following.empty': 'Za vsebine, ki jih spremljaš, še ni novosti.',
+  'lumen.following.notifyMe': 'Obvesti me',
+  'lumen.following.previousPage': 'Prejšnja stran',
+  'lumen.following.reason.collectorsAreSharing':
+    'Zbiratelji, ki jih spremljaš, delijo {title}.',
+  'lumen.following.reason.fullCastProduction':
+    'Obstaja različica naslova {title} s polno igralsko zasedbo.',
+  'lumen.following.reason.newArtistRelease':
+    'Izvajalec {artist} je izdal {title}.',
+  'lumen.following.reason.newBookByAuthor':
+    'Novo delo avtorja {author}: {title}.',
+  'lumen.following.reason.newBookByNarrator':
+    'Nova zvočna knjiga v izvedbi pripovedovalca {narrator}: {title}.',
+  'lumen.following.reason.newExpansion':
+    'Nova vsebina za igro {game}: {title}.',
+  'lumen.following.reason.newFranchiseRelation':
+    'Nova povezava v franšizi {franchise}: {relation}.',
+  'lumen.following.reason.newNarrationAvailable':
+    'Obstaja druga zvočna izvedba naslova {title}: {narrators}.',
+  'lumen.following.reason.newPatchVersion':
+    'Za igro {game} je na voljo {project} {version}.',
+  'lumen.following.reason.newVideoTitle':
+    'Nov film ali serija v povezavi z »{subject}«: {title} ({date}).',
+  'lumen.following.reason.newVolumeReleased':
+    'Izšel je nov zvezek serije {series} v jeziku {language}: {title}.',
+  'lumen.following.reason.nextVolumeAnnounced':
+    'Napovedan je naslednji zvezek serije {series} v jeziku {language}: {title}.',
+  'lumen.following.reason.savedDiscoveryMatch':
+    'Novo ujemanje za »{discovery}«: {attributes}.',
+  'lumen.following.reason.upcomingVideoTitle':
+    'Prihajajoči film ali serija v povezavi z »{subject}«: {title} ({date}).',
+  'lumen.following.reason.videoReleaseDateReached':
+    'Navedeni datum izida ({date}) za {title}, ki je povezan z »{subject}«, je že minil.',
+  'lumen.following.requestAutomatically': 'Samodejno zahtevaj',
+  'lumen.following.saveFailure': 'Spremembe ni bilo mogoče shraniti',
+  'lumen.following.stopFollowing': 'Nehaj spremljati',
+  'lumen.following.stopFollowingSubject': 'Nehaj spremljati: {subject}',
+  'lumen.following.updates': 'Novosti zate',
+  'lumen.following.whatYouFollow': 'Kaj spremljaš',
+  'lumen.franchise.addError': 'Povezave ni bilo mogoče dodati',
+  'lumen.franchise.addRelationship': 'Dodaj povezavo',
+  'lumen.franchise.backToSeries': 'Nazaj na serijo',
+  'lumen.franchise.cancel': 'Prekliči',
+  'lumen.franchise.catalogueId': 'ID v katalogu',
+  'lumen.franchise.confidence': 'zanesljivost',
+  'lumen.franchise.confidence.high': 'visoka zanesljivost',
+  'lumen.franchise.confidence.low': 'nizka zanesljivost',
+  'lumen.franchise.confidence.moderate': 'srednja zanesljivost',
+  'lumen.franchise.confirm': 'Potrdi',
+  'lumen.franchise.evidence': 'Dokazi',
+  'lumen.franchise.forTitle': 'Franšiza za {title}',
+  'lumen.franchise.format.audiobook': 'Zvočna knjiga',
+  'lumen.franchise.format.ebook': 'E-knjiga',
+  'lumen.franchise.group.adaptation': 'Priredbe',
+  'lumen.franchise.group.prequel': 'Predzgodbe',
+  'lumen.franchise.group.related': 'Povezani naslovi',
+  'lumen.franchise.group.sequel': 'Nadaljevanja',
+  'lumen.franchise.group.sideStory': 'Stranske zgodbe',
+  'lumen.franchise.group.soundtracks': 'Glasbene podlage',
+  'lumen.franchise.group.source': 'Izvorna dela',
+  'lumen.franchise.hide': 'Skrij',
+  'lumen.franchise.invalid': 'Neveljaven naslov franšize.',
+  'lumen.franchise.loading': 'Nalaganje franšize…',
+  'lumen.franchise.mediaType': 'Vrsta vsebine',
+  'lumen.franchise.noAniListMatch':
+    'Na AniListu ni bilo zadetka. Morda so še vedno na voljo ročno izbrane povezave.',
+  'lumen.franchise.noRelationships': 'Ni najdenih povezav v franšizi.',
+  'lumen.franchise.relatedTitle': 'Povezani naslov',
+  'lumen.franchise.relation.adaptation': 'Priredba',
+  'lumen.franchise.relation.prequel': 'Predzgodba',
+  'lumen.franchise.relation.sameFranchise': 'Ista franšiza',
+  'lumen.franchise.relation.sequel': 'Nadaljevanje',
+  'lumen.franchise.relation.sideStory': 'Stranska zgodba',
+  'lumen.franchise.relation.soundtrack': 'Glasbena podlaga',
+  'lumen.franchise.relation.sourceMaterial': 'Izvorno delo',
+  'lumen.franchise.relationship': 'Povezava',
+  'lumen.franchise.saveRelationship': 'Shrani povezavo',
+  'lumen.franchise.target.album': 'Album',
+  'lumen.franchise.target.anime': 'Anime',
+  'lumen.franchise.target.book': 'Knjiga',
+  'lumen.franchise.target.game': 'Igra',
+  'lumen.franchise.target.manga': 'Manga',
+  'lumen.franchise.target.movie': 'Film',
+  'lumen.franchise.target.novel': 'Roman',
+  'lumen.franchise.target.series': 'Serija',
+  'lumen.franchise.title': 'Franšiza',
+  'lumen.franchise.updateError': 'Povezave ni bilo mogoče posodobiti',
+  'lumen.franchise.validationError':
+    'Izberite vrsto povezave ter vnesite povezani naslov in njegov ID v katalogu.',
+  'lumen.franchise.verified': 'Preverjeno',
+  'lumen.franchise.what': 'franšiza',
+  'lumen.gameFinder.browseGames': 'Brskaj po igrah',
+  'lumen.gameFinder.commaSeparated': 'Ločeno z vejicami',
+  'lumen.gameFinder.deleteCancel': 'Obdrži iskanje',
+  'lumen.gameFinder.deleteConfirm': 'Izbriši iskanje',
+  'lumen.gameFinder.deleteFailure': 'Iskanja ni bilo mogoče izbrisati.',
+  'lumen.gameFinder.deleteNamedSearch': 'Izbriši {name}',
+  'lumen.gameFinder.deleteTitle': 'Izbrišem shranjeno iskanje?',
+  'lumen.gameFinder.facet.excludeThemes': 'Izključi teme',
+  'lumen.gameFinder.facet.gameModes': 'Načini igranja',
+  'lumen.gameFinder.facet.genres': 'Žanri',
+  'lumen.gameFinder.facet.languages': 'Jeziki',
+  'lumen.gameFinder.facet.perspectives': 'Perspektive',
+  'lumen.gameFinder.facet.themes': 'Teme',
+  'lumen.gameFinder.filter.maxHoursToBeat': 'Največ ur do konca igre',
+  'lumen.gameFinder.filter.minYear': 'Najzgodnejše leto izida',
+  'lumen.gameFinder.invalidResponse': 'Neveljaven odziv pri iskanju iger.',
+  'lumen.gameFinder.invalidSaved':
+    'Neveljaven odziv pri pridobivanju shranjenih iskanj.',
+  'lumen.gameFinder.keywords': 'Ključne besede',
+  'lumen.gameFinder.loadMore': 'Naloži več rezultatov',
+  'lumen.gameFinder.loadingSaved': 'Nalaganje shranjenih iskanj…',
+  'lumen.gameFinder.matches': 'Rezultati',
+  'lumen.gameFinder.matchingGames': 'iger, ki ustrezajo merilom',
+  'lumen.gameFinder.moreGames': 'dodatnih iger',
+  'lumen.gameFinder.noMatches': 'Nobena igra ne ustreza tem filtrom.',
+  'lumen.gameFinder.noSaved': 'Ni še shranjenih iskanj.',
+  'lumen.gameFinder.notify': 'Obvesti me o novih rezultatih',
+  'lumen.gameFinder.questarrUnavailable':
+    'Iskalnik iger se ni mogel povezati s storitvijo QuestarrNG.',
+  'lumen.gameFinder.runSearch': 'Zaženi iskanje {name}',
+  'lumen.gameFinder.saveFailure': 'Iskanja ni bilo mogoče shraniti.',
+  'lumen.gameFinder.saveSearch': 'Shrani iskanje',
+  'lumen.gameFinder.saved': 'Iskanje je shranjeno.',
+  'lumen.gameFinder.savedSearches': 'Shranjena iskanja',
+  'lumen.gameFinder.savedSearchesLower': 'shranjenih iskanj',
+  'lumen.gameFinder.searchFailure': 'Iskanja iger ni bilo mogoče izvesti.',
+  'lumen.gameFinder.searchName': 'Ime iskanja',
+  'lumen.gameFinder.showMatches': 'Prikaži rezultate',
+  'lumen.gameFinder.showingPrevious':
+    '{error} Prikazani so prejšnji rezultati.',
+  'lumen.gameFinder.title': 'Iskalnik iger',
+  'lumen.gameLibrary.2Owners': '2 ali več lastnikov',
+  'lumen.gameLibrary.addAGame': 'Dodaj igro',
+  'lumen.gameLibrary.addGame': 'Dodaj igro',
+  'lumen.gameLibrary.addToMyGames': 'Dodaj v Moje igre',
+  'lumen.gameLibrary.addedAsPrivateBacklogGame':
+    'Igra je dodana na zasebni seznam iger za pozneje.',
+  'lumen.gameLibrary.addingToMyGames': 'Dodajanje…',
+  'lumen.gameLibrary.allProgress': 'Vse stopnje napredka',
+  'lumen.gameLibrary.allSharedGames': 'Vse igre v skupni rabi',
+  'lumen.gameLibrary.allTypes': 'Vse vrste',
+  'lumen.gameLibrary.alreadyInMyGames': 'Že na seznamu Moje igre',
+  'lumen.gameLibrary.alsoOwnedOutsideSteam': 'V lasti tudi zunaj Steama',
+  'lumen.gameLibrary.applyFilters': 'Uporabi filtre',
+  'lumen.gameLibrary.backlog': 'Za pozneje',
+  'lumen.gameLibrary.browseGameCatalogue': 'Brskaj po katalogu iger',
+  'lumen.gameLibrary.cancel': 'Prekliči',
+  'lumen.gameLibrary.checkingMyGames': 'Preverjanje seznama Moje igre…',
+  'lumen.gameLibrary.completed': 'Dokončano',
+  'lumen.gameLibrary.confirmRemoval': 'Potrdi odstranitev',
+  'lumen.gameLibrary.confirmUnlink': 'Potrdi prekinitev povezave',
+  'lumen.gameLibrary.couldNotAddGameToMyGames':
+    'Igre ni bilo mogoče dodati na seznam Moje igre.',
+  'lumen.gameLibrary.couldnTLinkTheGame': 'Igre ni bilo mogoče povezati',
+  'lumen.gameLibrary.couldnTRemoveTheGame': 'Igre ni bilo mogoče odstraniti',
+  'lumen.gameLibrary.couldnTSaveTheGame': 'Igre ni bilo mogoče shraniti',
+  'lumen.gameLibrary.couldnTUpdateTheSteamLibrary':
+    'Knjižnice Steam ni bilo mogoče posodobiti',
+  'lumen.gameLibrary.dropped': 'Opuščeno',
+  'lumen.gameLibrary.edit': 'Uredi',
+  'lumen.gameLibrary.editNamed': 'Uredi {name}',
+  'lumen.gameLibrary.gameCatalogue': 'katalog iger',
+  'lumen.gameLibrary.gameLibraryPages': 'Strani knjižnice iger',
+  'lumen.gameLibrary.gameLibraryViews': 'Pogledi knjižnice iger',
+  'lumen.gameLibrary.gameTitle': 'Naslov igre',
+  'lumen.gameLibrary.gameType': 'Vrsta igre',
+  'lumen.gameLibrary.householdGames': 'Igre gospodinjstva',
+  'lumen.gameLibrary.lastSynced':
+    'Zadnja sinhronizacija: {date} · Št. iger: {count}',
+  'lumen.gameLibrary.linkACatalogueGame': 'Poveži igro iz kataloga',
+  'lumen.gameLibrary.linkGame': 'Poveži igro',
+  'lumen.gameLibrary.linkNamed': 'Poveži {name}',
+  'lumen.gameLibrary.linkSteamAccount': 'Poveži račun Steam',
+  'lumen.gameLibrary.loadingGames': 'Nalaganje iger…',
+  'lumen.gameLibrary.loadingSteamAccountStatus':
+    'Nalaganje stanja računa Steam…',
+  'lumen.gameLibrary.minutesPlayed': 'Čas igranja (min): {minutes}',
+  'lumen.gameLibrary.minutesPlayedTogether':
+    'Čas skupnega igranja (min): {minutes}',
+  'lumen.gameLibrary.modernConsoles': 'Sodobne konzole',
+  'lumen.gameLibrary.myGames': 'Moje igre',
+  'lumen.gameLibrary.myGamesLookupFailure':
+    'Seznama Moje igre ni bilo mogoče preveriti.',
+  'lumen.gameLibrary.nextPage': 'Naslednja stran',
+  'lumen.gameLibrary.noGamesFound': 'Ni najdenih iger.',
+  'lumen.gameLibrary.noLinkableGamesFound':
+    'Ni najdenih iger, ki bi jih bilo mogoče povezati.',
+  'lumen.gameLibrary.notMarkedOwned': 'Ni označeno kot v lasti',
+  'lumen.gameLibrary.openMyGames': 'Odpri Moje igre',
+  'lumen.gameLibrary.owned': 'V lasti',
+  'lumen.gameLibrary.ownedOnSteam': 'V lasti na Steamu',
+  'lumen.gameLibrary.ownerCount': 'Število lastnikov',
+  'lumen.gameLibrary.paused': 'Začasno prekinjeno',
+  'lumen.gameLibrary.pcGames': 'Računalniške igre',
+  'lumen.gameLibrary.platform': 'Platforma',
+  'lumen.gameLibrary.played': 'Že igrano',
+  'lumen.gameLibrary.playing': 'Trenutno igram',
+  'lumen.gameLibrary.previousPage': 'Prejšnja stran',
+  'lumen.gameLibrary.private': 'Zasebno',
+  'lumen.gameLibrary.privateGameLibrary': 'Zasebna zbirka iger',
+  'lumen.gameLibrary.privateGameLibraryDescription':
+    'Dodaj igro v svojo zasebno zbirko, nato spremljaj napredek in izberi, ali jo želiš deliti z gospodinjstvom.',
+  'lumen.gameLibrary.privateLibrary': 'Zasebna zbirka',
+  'lumen.gameLibrary.progress': 'Napredek',
+  'lumen.gameLibrary.removeGame': 'Odstrani igro',
+  'lumen.gameLibrary.requestHistory': 'Zgodovina zahtev',
+  'lumen.gameLibrary.retroConsoles': 'Retro konzole',
+  'lumen.gameLibrary.retryMyGamesCheck': 'Znova preveri Moje igre',
+  'lumen.gameLibrary.saveChanges': 'Shrani spremembe',
+  'lumen.gameLibrary.searchCatalogue': 'Išči po katalogu',
+  'lumen.gameLibrary.searchGameCatalogue': 'Išči po katalogu iger',
+  'lumen.gameLibrary.searchGames': 'Išči igre',
+  'lumen.gameLibrary.searchingCatalogue': 'Iskanje po katalogu…',
+  'lumen.gameLibrary.shareWithHousehold': 'Deli z gospodinjstvom',
+  'lumen.gameLibrary.sharedWithHousehold': 'V skupni rabi z gospodinjstvom',
+  'lumen.gameLibrary.steamAccountLinkedNoSyncRecordedYet':
+    'Račun Steam je povezan. Sinhronizacija še ni zabeležena.',
+  'lumen.gameLibrary.steamAccountLinkedSyncToImportYourGames':
+    'Račun Steam je povezan. Za uvoz iger zaženi sinhronizacijo.',
+  'lumen.gameLibrary.steamAccountStatus': 'Stanje računa Steam',
+  'lumen.gameLibrary.steamAccountUnlinked':
+    'Povezava z računom Steam je prekinjena.',
+  'lumen.gameLibrary.steamCouldNotBeLinkedTryAgain':
+    'Računa Steam ni bilo mogoče povezati. Poskusi znova.',
+  'lumen.gameLibrary.steamImportIsUnavailableUntilAnAdministratorConfiguresIt':
+    'Uvoz iz Steama ne bo na voljo, dokler ga skrbnik ne nastavi.',
+  'lumen.gameLibrary.steamLibraryImport': 'Uvoz zbirke iz Steama',
+  'lumen.gameLibrary.steamSyncComplete':
+    'Sinhronizacija s Steamom je končana. Dodano: {added}, posodobljeno: {updated}.',
+  'lumen.gameLibrary.storeOrCopy': 'Trgovina ali izvod',
+  'lumen.gameLibrary.syncSteamLibrary': 'Sinhroniziraj zbirko Steam',
+  'lumen.gameLibrary.unlinkSteam': 'Prekini povezavo s Steamom',
+  'lumen.games.completionist': 'Z vsemi dosežki',
+  'lumen.games.developer': 'Razvijalec',
+  'lumen.games.gameVideo': 'Videoposnetek igre',
+  'lumen.games.hoursValue': '{hours} h',
+  'lumen.games.mainStory': 'Glavna zgodba',
+  'lumen.games.mainStoryEstimate': 'Glavna zgodba: {hours} h',
+  'lumen.games.platforms': 'Platforme',
+  'lumen.games.publisher': 'Založnik',
+  'lumen.games.quickFinish': 'Hitro dokončanje',
+  'lumen.games.released': 'Datum izida',
+  'lumen.games.screenshots': 'Posnetki zaslona',
+  'lumen.games.steamLibrary': 'Knjižnica Steam',
+  'lumen.games.systemAvailable': 'Na voljo',
+  'lumen.games.systemTracked': 'Spremljano',
+  'lumen.games.videos': 'Videoposnetki',
+  'lumen.games.watchVideo': 'Oglej si {name}',
+  'lumen.genrePicker.all': 'Vsi žanri',
+  'lumen.genrePicker.buttonLabel': '{title}: {summary}',
+  'lumen.genrePicker.count': 'Št. žanrov: {count}',
+  'lumen.genrePicker.done': 'Končano',
+  'lumen.genrePicker.excludeSelected': 'Izključi izbrane žanre',
+  'lumen.genrePicker.excludeSummary': 'Izključi: {summary}',
+  'lumen.genrePicker.matchAll': 'Ujemanje z vsemi',
+  'lumen.genrePicker.matchAny': 'Ujemanje z vsaj enim',
+  'lumen.genrePicker.matchGroup': 'Žanri za ujemanje',
+  'lumen.genrePicker.oneGenre': '1 žanr',
+  'lumen.genrePicker.picked': 'Izbrano: {count}',
+  'lumen.genrePicker.title': 'Žanri',
+  'lumen.householdProfile.changePicture': 'Spremeni profilno sliko',
+  'lumen.householdProfile.editSettings': 'Uredi nastavitve',
+  'lumen.householdProfile.invalidPlayback':
+    'Neveljaven odziv pri pridobivanju podatkov o predvajanju.',
+  'lumen.householdProfile.invalidRequests':
+    'Neveljaven odziv pri pridobivanju nedavnih zahtev.',
+  'lumen.householdProfile.invalidUserId': 'Neveljaven ID uporabnika.',
+  'lumen.householdProfile.invalidWatchlist':
+    'Neveljaven odziv pri pridobivanju seznama za ogled.',
+  'lumen.householdProfile.joined': 'Članstvo od {date}',
+  'lumen.householdProfile.loadingPlayback': 'Nalaganje podatkov o predvajanju…',
+  'lumen.householdProfile.loadingRequests': 'Nalaganje zahtev…',
+  'lumen.householdProfile.loadingWatchlist': 'Nalaganje seznama za ogled…',
+  'lumen.householdProfile.movie': 'Film',
+  'lumen.householdProfile.noRecentlyWatched':
+    'Ni nedavno ogledanih naslovov za prikaz.',
+  'lumen.householdProfile.noRequests': 'Za zdaj ni zahtev.',
+  'lumen.householdProfile.noWatchlistTitles':
+    'Na tem seznamu za ogled ni naslovov.',
+  'lumen.householdProfile.pictureFormatError':
+    'Izberi sliko v obliki JPEG, PNG ali WebP.',
+  'lumen.householdProfile.pictureSizeError':
+    'Izberi sliko, ki ni prazna in ne presega 5 MB.',
+  'lumen.householdProfile.pictureUpdateError':
+    'Slike profila ni bilo mogoče posodobiti.',
+  'lumen.householdProfile.playbackActivity': 'Zgodovina predvajanja',
+  'lumen.householdProfile.playbackActivityLower': 'zgodovina predvajanja',
+  'lumen.householdProfile.playbackLoadError':
+    'Zgodovine predvajanja ni bilo mogoče naložiti',
+  'lumen.householdProfile.profileLoadError':
+    'Profila gospodinjstva ni bilo mogoče naložiti',
+  'lumen.householdProfile.profileLower': 'profil gospodinjstva',
+  'lumen.householdProfile.recentRequests': 'Nedavne zahteve',
+  'lumen.householdProfile.recentRequestsLower': 'nedavne zahteve',
+  'lumen.householdProfile.recentlyWatched': 'Nedavno ogledano',
+  'lumen.householdProfile.requestTitlesError':
+    'Naslovov iz zahtev ni bilo mogoče naložiti.',
+  'lumen.householdProfile.requestsLoadError':
+    'Nedavnih zahtev ni bilo mogoče naložiti',
+  'lumen.householdProfile.series': 'Serije',
+  'lumen.householdProfile.title': 'Profil gospodinjstva',
+  'lumen.householdProfile.totalPlays': 'Skupaj predvajanj: {count}',
+  'lumen.householdProfile.uploadingPicture': 'Nalaganje slike…',
+  'lumen.householdProfile.userId': 'ID uporabnika: {id}',
+  'lumen.householdProfile.viewWatchlist': 'Odpri seznam za ogled',
+  'lumen.householdProfile.watchlist': 'Seznam za ogled',
+  'lumen.householdProfile.watchlistLoadError':
+    'Seznama za ogled ni bilo mogoče naložiti',
+  'lumen.householdProfile.watchlistLower': 'seznam za ogled',
+  'lumen.identityPacks.acknowledge':
+    'Razumem, da ta paket velja za vse račune.',
+  'lumen.identityPacks.choose': 'Izberi datoteko paketa',
+  'lumen.identityPacks.clear': 'Počisti izbiro datoteke',
+  'lumen.identityPacks.confirmDelete': 'Izbriši skupni paket',
+  'lumen.identityPacks.delete': 'Izbriši paket',
+  'lumen.identityPacks.deleteFailure':
+    'Paketa ni bilo mogoče izbrisati. Poskusi znova.',
+  'lumen.identityPacks.deleteWarning':
+    'Če izbrišeš paket {name}, bodo njegove skupne povezave med naslovi odstranjene iz vseh računov.',
+  'lumen.identityPacks.deleted': 'Paket {name} je bil izbrisan za vse račune.',
+  'lumen.identityPacks.download': 'Prenesi paket',
+  'lumen.identityPacks.downloadFailure':
+    'Paketa ni bilo mogoče prenesti. Poskusi znova.',
+  'lumen.identityPacks.draftSummary':
+    'Število povezav med naslovi v paketu {name} ({id}): {count}.',
+  'lumen.identityPacks.empty': 'Objavljen ni še noben skupni paket.',
+  'lumen.identityPacks.fileTooLarge': 'Paket ne sme presegati 5 MiB.',
+  'lumen.identityPacks.help':
+    'Skupni paketi veljajo za vse račune. Uporabnikova zasebna povezava med naslovi ima prednost.',
+  'lumen.identityPacks.invalidFile':
+    'Izberi podprto datoteko JSON s paketom povezav med naslovi.',
+  'lumen.identityPacks.keep': 'Obdrži skupni paket',
+  'lumen.identityPacks.loading': 'Nalaganje skupnih paketov…',
+  'lumen.identityPacks.packCount': '{id} · Št. povezav med naslovi: {count}',
+  'lumen.identityPacks.publish': 'Objavi skupni paket',
+  'lumen.identityPacks.publishFailure':
+    'Paketa ni bilo mogoče objaviti. Preveri datoteko in poskusi znova.',
+  'lumen.identityPacks.published':
+    'Paket {name} je objavljen. Skupaj ujemanj: {total}, novih: {imported}, spremenjenih: {updated}, nespremenjenih: {unchanged}, odstranjenih: {removed}.',
+  'lumen.identityPacks.readFailure':
+    'Izbrane datoteke ni bilo mogoče prebrati.',
+  'lumen.identityPacks.replace': 'Zamenjaj skupni paket',
+  'lumen.identityPacks.replaceWarning':
+    'Objava zamenja vse vnose v obstoječem paketu z istim ID-jem.',
+  'lumen.identityPacks.title': 'Skupna ujemanja naslovov v razdelku Odkrij',
+  'lumen.identityPacks.what': 'skupni paketi ujemanj naslovov',
+  'lumen.importMediaServerUsers.alreadyImported': 'Že uvoženi',
+  'lumen.importMediaServerUsers.close': 'Zapri uvoz',
+  'lumen.importMediaServerUsers.confirmTitle': '{action}?',
+  'lumen.importMediaServerUsers.failure': 'Uporabnikov ni bilo mogoče uvoziti.',
+  'lumen.importMediaServerUsers.goBack': 'Nazaj',
+  'lumen.importMediaServerUsers.importSelected': 'Uvozi izbrane uporabnike',
+  'lumen.importMediaServerUsers.imported':
+    'Uvoženih: {added}, osveženih: {refreshed}.',
+  'lumen.importMediaServerUsers.loading': 'Nalaganje uporabnikov ponudnika…',
+  'lumen.importMediaServerUsers.noNewUsers': 'Ni novih uporabnikov za uvoz.',
+  'lumen.importMediaServerUsers.selectedBody':
+    'Izbrani uporabniki ({provider}): {count}.',
+  'lumen.importMediaServerUsers.sync': 'Sinhroniziraj obstoječe uporabnike',
+  'lumen.importMediaServerUsers.syncBody':
+    'Osveži povezane račune Plex in uvozi uporabnike Plex, ki po novem izpolnjujejo pogoje.',
+  'lumen.importMediaServerUsers.syncExisting':
+    'Sinhroniziraj obstoječe uporabnike',
+  'lumen.importMediaServerUsers.title': 'Uvozi uporabnike ({provider})',
+  'lumen.importMediaServerUsers.userGroup': 'uporabniki ({provider})',
+  'lumen.importMediaServerUsers.what': 'uporabniki ({provider})',
+  'lumen.indexerSearch.handoffUnconfirmed':
+    'Predaje odjemalcu ni bilo mogoče potrditi. Pred ponovnim iskanjem in poskusom preveri odjemalca.',
+  'lumen.indexerSearch.noCategories':
+    'Za ta račun ni na voljo nobene omogočene kategorije vsebin.',
+  'lumen.indexerSearch.resultsFound':
+    'Število rezultatov iz Prowlarrja: {count}.',
+  'lumen.issueReport.4k': '4K',
+  'lumen.issueReport.cancel': 'Prekliči',
+  'lumen.issueReport.chooseEpisodes': 'Izberi epizode',
+  'lumen.issueReport.chooseScope':
+    'Izberi sezone ali epizode, pri katerih se pojavlja težava.',
+  'lumen.issueReport.describe': 'Opiši težavo',
+  'lumen.issueReport.description': 'Opis težave',
+  'lumen.issueReport.episode': 'Epizoda {episode}',
+  'lumen.issueReport.episodes': 'epizode sezone',
+  'lumen.issueReport.hd': 'HD',
+  'lumen.issueReport.issueType': 'Vrsta težave',
+  'lumen.issueReport.loadingEpisodes': 'Nalaganje epizod…',
+  'lumen.issueReport.media': 'Vsebina',
+  'lumen.issueReport.myAccount': 'Moj račun',
+  'lumen.issueReport.noSeasons':
+    'Pri tej kakovosti ni sezon, za katere bi lahko prijavili težavo.',
+  'lumen.issueReport.quality': 'Kakovost',
+  'lumen.issueReport.reason': 'Razlog',
+  'lumen.issueReport.reason.damaged_file':
+    'Poškodovana ali neberljiva datoteka',
+  'lumen.issueReport.reason.incorrect_metadata':
+    'Napačen naslov ali metapodatki',
+  'lumen.issueReport.reason.missing_content': 'Manjkajoča vsebina',
+  'lumen.issueReport.reason.missing_issue': 'Manjkajoča številka',
+  'lumen.issueReport.reason.other': 'Drugo',
+  'lumen.issueReport.reason.wrong_edition': 'Napačna izdaja ali različica',
+  'lumen.issueReport.reason.wrong_issue': 'Napačna številka ali datum',
+  'lumen.issueReport.reportFor': 'Prijava za',
+  'lumen.issueReport.reportIssue': 'Prijavi težavo',
+  'lumen.issueReport.reporters': 'prijavitelji',
+  'lumen.issueReport.search': 'Iskanje',
+  'lumen.issueReport.searchUsers': 'Poišči uporabnike',
+  'lumen.issueReport.season': '{season}. sezona',
+  'lumen.issueReport.submit': 'Pošlji prijavo',
+  'lumen.issueReport.type.1': 'Slika',
+  'lumen.issueReport.type.2': 'Zvok',
+  'lumen.issueReport.type.3': 'Podnapisi',
+  'lumen.issueReport.type.4': 'Drugo',
+  'lumen.issueReport.unconfirmed':
+    'Prijave ni bilo mogoče potrditi. Pred ponovnim pošiljanjem preverite razdelek Težave.',
+  'lumen.issueReport.userName': 'Uporabniško ime',
+  'lumen.issueReport.wholeSeason': 'Izberi celotno sezono',
+  'lumen.issues.addComment': 'Dodaj komentar',
+  'lumen.issues.album': 'Album',
+  'lumen.issues.allIssues': 'Vse težave',
+  'lumen.issues.anyAlbumType': 'Vse vrste albumov',
+  'lumen.issues.backToIssues': 'Nazaj na težave',
+  'lumen.issues.cancelEdit': 'Prekliči urejanje',
+  'lumen.issues.comment': 'Komentar',
+  'lumen.issues.deleteComment': 'Izbriši komentar',
+  'lumen.issues.deleteCommentBody': 'Komentar bo trajno izbrisan.',
+  'lumen.issues.deleteCommentQuestion': 'Želite izbrisati ta komentar?',
+  'lumen.issues.deleteIssue': 'Izbriši prijavo',
+  'lumen.issues.deleteIssueBody':
+    'Prijava in pripadajoča razprava bosta trajno izbrisani.',
+  'lumen.issues.deleteIssueQuestion': 'Želite izbrisati to prijavo?',
+  'lumen.issues.discussion': 'Razprava o težavi',
+  'lumen.issues.editComment': 'Uredi komentar',
+  'lumen.issues.editDescription': 'Uredi opis',
+  'lumen.issues.editIssueDescription': 'Uredi opis težave',
+  'lumen.issues.ep': 'EP',
+  'lumen.issues.episode': 'Epizoda {episode}',
+  'lumen.issues.episodesLoadError':
+    'Podrobnosti o epizodah ni bilo mogoče naložiti.',
+  'lumen.issues.retryEpisodes': 'Poskusi znova',
+  'lumen.issues.loadingEpisodes': 'Nalaganje podrobnosti o epizodah…',
+  'lumen.issues.untitledEpisode': 'Epizoda brez naslova',
+  'lumen.issues.noEpisodeDetails': 'Ni ustreznih epizod.',
+  'lumen.issues.allSeasons': 'Vse sezone',
+  'lumen.issues.entireSeries': 'Celotna serija',
+  'lumen.issues.episodes': 'Epizode {episodes}',
+  'lumen.issues.filter.filter': 'Stanje težave',
+  'lumen.issues.filter.issueType': 'Vrsta težave',
+  'lumen.issues.filter.mediaType': 'Vrsta vsebine',
+  'lumen.issues.filter.sort': 'Razvrsti težave',
+  'lumen.issues.filter.sortDirection': 'Smer razvrščanja',
+  'lumen.issues.filter.timeFrame': 'Obdobje prijave',
+  'lumen.issues.group.filters': 'Filtri',
+  'lumen.issues.group.media': 'Filtri vsebine',
+  'lumen.issues.group.sort': 'Razvrsti po',
+  'lumen.issues.pinSaveFailed':
+    'Nastavitve prikaza tega filtra ni bilo mogoče shraniti. Poskusi znova.',
+  'lumen.issues.group.task': 'Filtri opravil',
+  'lumen.issues.issue': 'Težava',
+  'lumen.issues.issues': 'Težave',
+  'lumen.issues.loadFailed': 'Težav ni bilo mogoče naložiti',
+  'lumen.issues.detailLoadFailed': 'Te težave ni bilo mogoče naložiti',
+  'lumen.issues.loading': 'Nalaganje težav…',
+  'lumen.issues.loadingIssue': 'Nalaganje težave…',
+  'lumen.issues.loadingTitle': 'Nalaganje naslova…',
+  'lumen.issues.runtimeMinutes': '{value} min',
+  'lumen.issues.pageCount': 'Št. strani: {value}',
+  'lumen.issues.issueCount': 'Št. težav: {value}',
+  'lumen.issues.hideDetails': 'Skrij podrobnosti',
+  'lumen.issues.viewDetails': 'Prikaži podrobnosti',
+  'lumen.issues.issueDetails': 'Podrobnosti o težavi',
+  'lumen.issues.media.album': 'Album',
+  'lumen.issues.media.book': 'Knjiga',
+  'lumen.issues.media.comic': 'Strip',
+  'lumen.issues.media.magazine': 'Revija',
+  'lumen.issues.media.movie': 'Film',
+  'lumen.issues.media.series': 'Serije',
+  'lumen.issues.metadata.albumType': 'Vrsta albuma',
+  'lumen.issues.metadata.genre': 'Žanr',
+  'lumen.issues.metadata.network': 'Televizijska mreža',
+  'lumen.issues.metadata.releaseYear': 'Leto izdaje',
+  'lumen.issues.metadata.studio': 'Studio',
+  'lumen.issues.nextPage': 'Naslednja stran',
+  'lumen.issues.noMatches': 'V tem pogledu ni ustreznih težav.',
+  'lumen.issues.notFound': 'Težave ni bilo mogoče najti.',
+  'lumen.issues.open': 'Odprta',
+  'lumen.issues.openMedia': 'Odpri {media}',
+  'lumen.issues.option.filter.all': 'Vsa stanja',
+  'lumen.issues.option.filter.open': 'Odprte',
+  'lumen.issues.option.filter.resolved': 'Rešene',
+  'lumen.issues.option.issueType.all': 'Vse vrste težav',
+  'lumen.issues.option.issueType.audio': 'Zvok',
+  'lumen.issues.option.issueType.other': 'Drugo',
+  'lumen.issues.option.issueType.subtitle': 'Podnapisi',
+  'lumen.issues.option.issueType.video': 'Video',
+  'lumen.issues.option.mediaType.all': 'Vse vsebine',
+  'lumen.issues.option.mediaType.book': 'Knjige',
+  'lumen.issues.option.mediaType.comic': 'Stripi',
+  'lumen.issues.option.mediaType.magazine': 'Revije',
+  'lumen.issues.option.mediaType.movie': 'Filmi',
+  'lumen.issues.option.mediaType.music': 'Glasba',
+  'lumen.issues.option.mediaType.tv': 'Serije',
+  'lumen.issues.option.sort.all': 'Datum prijave',
+  'lumen.issues.option.sort.modified': 'Zadnja posodobitev',
+  'lumen.issues.option.sort.status': 'Stanje',
+  'lumen.issues.option.sortDirection.all': 'Padajoče',
+  'lumen.issues.option.sortDirection.asc': 'Naraščajoče',
+  'lumen.issues.option.timeFrame.14d': '14 dni',
+  'lumen.issues.option.timeFrame.30d': '30 dni',
+  'lumen.issues.option.timeFrame.6m': '6 mesecev',
+  'lumen.issues.option.timeFrame.7d': '7 dni',
+  'lumen.issues.option.timeFrame.all': 'Kadar koli',
+  'lumen.issues.page': 'Stran {page}',
+  'lumen.issues.pages': 'Strani s težavami',
+  'lumen.issues.previousPage': 'Prejšnja stran',
+  'lumen.issues.reopenIssue': 'Znova odpri težavo',
+  'lumen.issues.reporter': 'Prijavitelj',
+  'lumen.issues.resolveIssue': 'Označi kot rešeno',
+  'lumen.issues.resolved': 'Rešeno',
+  'lumen.issues.saveEdit': 'Shrani spremembe',
+  'lumen.issues.search': 'Išči',
+  'lumen.issues.searchLabel': 'Iskanje težav',
+  'lumen.issues.searchPlaceholder': 'Poišči težave',
+  'lumen.issues.season': 'Sezona {season}',
+  'lumen.issues.single': 'Posamezno',
+  'lumen.issues.type.0': 'Težava',
+  'lumen.issues.type.1': 'Slika',
+  'lumen.issues.type.2': 'Zvok',
+  'lumen.issues.type.3': 'Podnapisi',
+  'lumen.issues.type.4': 'Drugo',
+  'lumen.issues.updateUnconfirmed':
+    'Posodobitve ni bilo mogoče potrditi. Pred ponovnim poskusom preveri razpravo.',
+  'lumen.issues.yearPlaceholder': 'YYYY ali before-1970',
+  'lumen.keywordResults.empty': 'Ni zadetkov med tematskimi oznakami.',
+  'lumen.keywordResults.loading': 'Iskanje tematskih oznak…',
+  'lumen.keywordResults.next': 'Naslednja stran oznak',
+  'lumen.keywordResults.page': 'Stran oznak {page}',
+  'lumen.keywordResults.pageTotal': ' od {total}',
+  'lumen.keywordResults.pages': 'Strani s tematskimi oznakami',
+  'lumen.keywordResults.previous': 'Prejšnja stran oznak',
+  'lumen.keywordResults.results': 'Najdene tematske oznake',
+  'lumen.keywordResults.what': 'tematske oznake',
+  'lumen.login.back': 'Nazaj',
+  'lumen.login.cancel': 'Prekliči',
+  'lumen.login.companion': 'Lumen Companion',
+  'lumen.login.continueLink': 'Nadaljuj s povezavo za prijavo',
+  'lumen.login.continueServer': 'Nadaljuj prek {serverName}',
+  'lumen.login.disabled': 'Prijava je onemogočena. Obrni se na skrbnika.',
+  'lumen.login.email': 'E-poštni naslov',
+  'lumen.login.errorConnection':
+    'Povezava s strežnikom {serverName} ni uspela. Poskusi znova čez trenutek.',
+  'lumen.login.errorCredentials': 'Uporabniško ime ali geslo ni pravilno.',
+  'lumen.login.errorEmail': 'Vnesi veljaven e-poštni naslov.',
+  'lumen.login.errorNoAccess':
+    'Ta račun še nima dostopa. Prosi skrbnika strežnika, naj te doda.',
+  'lumen.login.errorTooMany':
+    'Preveč poskusov prijave. Počakaj nekaj minut in poskusi znova.',
+  'lumen.login.errorUnknown': 'Pri prijavi je prišlo do napake. Poskusi znova.',
+  'lumen.login.familySubtitle':
+    'Uporabi uporabniško ime in geslo, ki ju uporabljaš za gledanje.',
+  'lumen.login.forgotPassword': 'Pozabljeno geslo?',
+  'lumen.login.included': 'Lumen je del SeerrNG',
+  'lumen.login.moreOptions': 'Več možnosti prijave',
+  'lumen.login.oidcCallbackFailure':
+    'Prijave prek OpenID Connect ni bilo mogoče dokončati. Začnite znova.',
+  'lumen.login.oidcStartFailure':
+    'Prijave prek OpenID Connect ni bilo mogoče začeti. Preverite nastavitve ponudnika in URL aplikacije SeerrNG.',
+  'lumen.login.openFullSeerr': 'Odpri polni vmesnik SeerrNG',
+  'lumen.login.password': 'Geslo',
+  'lumen.login.plexLoading': 'Dokončevanje prijave prek Plexa…',
+  'lumen.login.quickGettingCode': 'Pridobivanje kode…',
+  'lumen.login.quickInstructions':
+    'V strežniku {serverName} odprite Nastavitve → Quick Connect in vnesite to kodo.',
+  'lumen.login.quickWaiting': 'Čakanje na odobritev…',
+  'lumen.login.retry': 'Poskusi znova',
+  'lumen.login.serverSubtitle': 'Uporabite isti račun kot za {serverName}.',
+  'lumen.login.serverUnreachable':
+    'Povezave s strežnikom ni mogoče vzpostaviti. Preverite povezavo in poskusite znova.',
+  'lumen.login.serverUsername': 'Uporabniško ime za {serverName}',
+  'lumen.login.signIn': 'Prijava',
+  'lumen.login.signInProvider': 'Prijava prek {providerName}',
+  'lumen.login.signInServer': 'Prijava z računom za {serverName}',
+  'lumen.login.signInWithCode': 'Prijava s kodo',
+  'lumen.login.titleBooks':
+    'Prijavite se za oddajo zahtev za filme, serije in knjige',
+  'lumen.login.titleVideo': 'Prijavite se za oddajo zahtev za filme in serije',
+  'lumen.login.useEmailInstead': 'Raje uporabi e-poštni naslov in geslo',
+  'lumen.login.useQuickConnect': 'Raje uporabi Quick Connect',
+  'lumen.login.useServerInstead': 'Raje uporabi račun za {serverName}',
+  'lumen.login.username': 'Uporabniško ime',
+  'lumen.magazineRequest.alreadyAvailable': 'Že v knjižnici',
+  'lumen.magazineRequest.alreadyRequested': 'Zahteva za to revijo je že oddana',
+  'lumen.magazineRequest.approval': 'Odobritev',
+  'lumen.magazineRequest.approvalRequired': 'Potrebna je odobritev',
+  'lumen.magazineRequest.autoApproved': 'Samodejno odobreno',
+  'lumen.magazineRequest.backendFailure': 'Oddaja zahteve za revijo ni uspela.',
+  'lumen.magazineRequest.blocklisted':
+    'Ta revija je na seznamu skritih naslovov',
+  'lumen.magazineRequest.cancel': 'Prekliči',
+  'lumen.magazineRequest.defaultService': 'Privzeto ({name})',
+  'lumen.magazineRequest.latestIssue': 'Najnovejša številka',
+  'lumen.magazineRequest.noService':
+    'Storitev za revije ni nastavljena. Zahtev za revije ni mogoče oddati.',
+  'lumen.magazineRequest.notAvailable': 'Ni na voljo',
+  'lumen.magazineRequest.quotaPeriod': 'Obdobje kvote (v dneh): {days}.',
+  'lumen.magazineRequest.quotaReached': 'Dosežena je kvota zahtev za revije.',
+  'lumen.magazineRequest.quotaRemaining':
+    'Preostalo število zahtev za revije: {remaining} od {limit}.',
+  'lumen.magazineRequest.ready': 'Zahtevo je mogoče oddati',
+  'lumen.magazineRequest.recheckQuota': 'Znova preveri kvoto',
+  'lumen.magazineRequest.requestFailure': 'Oddaja zahteve ni uspela',
+  'lumen.magazineRequest.requested': 'Zahteva za revijo je oddana',
+  'lumen.magazineRequest.send': 'Pošlji zahtevo',
+  'lumen.magazineRequest.service': 'Storitev',
+  'lumen.magazineRequest.status': 'Stanje',
+  'lumen.magazineRequest.title': 'Zahtevaj revijo',
+  'lumen.magazineRequest.unavailable': 'Za to revijo ni mogoče oddati zahteve',
+  'lumen.managedEpisodeQueue.confirmBody':
+    'To velja za obstoječe in prihodnje interaktivne zahteve za serije. Že zahtevane epizode ostanejo v čakalni vrsti.',
+  'lumen.managedEpisodeQueue.confirmTitle':
+    'Shranim privzeto nastavitev čakalne vrste epizod za {name}?',
+  'lumen.managedEpisodeQueue.episodesAhead': 'Število epizod vnaprej',
+  'lumen.managedEpisodeQueue.goBack': 'Nazaj',
+  'lumen.managedEpisodeQueue.loading': 'Nalaganje čakalne vrste epizod…',
+  'lumen.managedEpisodeQueue.off': 'Izklopljeno',
+  'lumen.managedEpisodeQueue.saveDefault': 'Shrani kot privzeto',
+  'lumen.managedEpisodeQueue.saveFailure':
+    'Privzete nastavitve čakalne vrste epizod ni bilo mogoče shraniti.',
+  'lumen.managedEpisodeQueue.saved':
+    'Privzeta nastavitev čakalne vrste epizod je shranjena.',
+  'lumen.managedEpisodeQueue.title': 'Privzeta nastavitev čakalne vrste epizod',
+  'lumen.managedLinkedAccounts.confirm': 'Odveži račun',
+  'lumen.managedLinkedAccounts.confirmBody':
+    'S tem iz računa odstraniš povezani način prijave.',
+  'lumen.managedLinkedAccounts.confirmTitle': 'Odvežem račun {name}?',
+  'lumen.managedLinkedAccounts.empty': 'Ni povezanih računov.',
+  'lumen.managedLinkedAccounts.goBack': 'Nazaj',
+  'lumen.managedLinkedAccounts.loading': 'Nalaganje povezanih računov…',
+  'lumen.managedLinkedAccounts.passwordStatus': 'stanje gesla',
+  'lumen.managedLinkedAccounts.unlink': 'Odveži račun {name}',
+  'lumen.managedLinkedAccounts.unlinkFailure':
+    'Računa ni bilo mogoče odvezati.',
+  'lumen.managedLinkedAccounts.unlinked': 'Račun je odvezan.',
+  'lumen.managedLinkedAccounts.what': 'povezani računi',
+  'lumen.managedLoginLinks.copied': 'Povezava za prijavo je kopirana.',
+  'lumen.managedLoginLinks.copy': 'Kopiraj povezavo',
+  'lumen.managedLoginLinks.copyFallback':
+    'Označi povezavo v polju in jo kopiraj.',
+  'lumen.managedLoginLinks.create': 'Ustvari povezavo za prijavo',
+  'lumen.managedLoginLinks.description':
+    'Vsaka povezava poteče po 30 minutah ali po prvi uporabi.',
+  'lumen.managedLoginLinks.empty': 'Povezav za prijavo še ni.',
+  'lumen.managedLoginLinks.expires': 'Poteče: {date}',
+  'lumen.managedLoginLinks.loading': 'Nalaganje povezav za prijavo…',
+  'lumen.managedLoginLinks.newLink': 'Nova povezava za prijavo',
+  'lumen.managedLoginLinks.revoke': 'Prekliči povezavo',
+  'lumen.managedLoginLinks.revoked': 'Povezava za prijavo je preklicana.',
+  'lumen.managedLoginLinks.status.active': 'Aktivna',
+  'lumen.managedLoginLinks.status.expired': 'Potekla',
+  'lumen.managedLoginLinks.status.revoked': 'Preklicana',
+  'lumen.managedLoginLinks.status.used': 'Uporabljena',
+  'lumen.managedLoginLinks.title': 'Povezave za enkratno prijavo',
+  'lumen.managedLoginLinks.updateFailure':
+    'Povezav za prijavo ni bilo mogoče posodobiti.',
+  'lumen.managedLoginLinks.what': 'povezave za prijavo',
+  'lumen.managedMaturity.description':
+    'Omejitev velja pri brskanju in oddajanju zahtev. Če je nastavljena, so naslovi brez priznane ameriške starostne oznake blokirani.',
+  'lumen.managedMaturity.loading': 'Nalaganje starostnih omejitev…',
+  'lumen.managedMaturity.movieMaturityRatingLimit':
+    'Starostna omejitev za filme',
+  'lumen.managedMaturity.noLimit': 'Brez omejitve',
+  'lumen.managedMaturity.save': 'Shrani starostne omejitve',
+  'lumen.managedMaturity.saveFailure':
+    'Starostnih omejitev ni bilo mogoče shraniti.',
+  'lumen.managedMaturity.saved': 'Starostne omejitve so shranjene.',
+  'lumen.managedMaturity.tvMaturityRatingLimit': 'Starostna omejitev za serije',
+  'lumen.managedMaturity.what': 'starostne omejitve',
+  'lumen.managedMediaCategories.accountOverrides': 'Veljajo nastavitve računa.',
+  'lumen.managedMediaCategories.confirmFailure':
+    'Shranjevanja nastavitev ni bilo mogoče potrditi. Preverite trenutne vrednosti in poskusite znova.',
+  'lumen.managedMediaCategories.hide': 'Skrij',
+  'lumen.managedMediaCategories.indexerDetails': 'Podrobnosti o indeksatorjih',
+  'lumen.managedMediaCategories.indexerDisabled':
+    'Prikaz podrobnosti o indeksatorjih je na strežniku onemogočen.',
+  'lumen.managedMediaCategories.indexerFailure':
+    'Nastavitve prikaza indeksatorjev ni bilo mogoče shraniti.',
+  'lumen.managedMediaCategories.indexerSaved':
+    'Nastavitev prikaza indeksatorjev je shranjena.',
+  'lumen.managedMediaCategories.loading': 'Nalaganje kategorij vsebin…',
+  'lumen.managedMediaCategories.restore':
+    'Obnovi privzete nastavitve strežnika',
+  'lumen.managedMediaCategories.retry': 'Poskusi znova',
+  'lumen.managedMediaCategories.save': 'Shrani kategorije',
+  'lumen.managedMediaCategories.saveFailure':
+    'Kategorij vsebin ni bilo mogoče shraniti.',
+  'lumen.managedMediaCategories.saved': 'Kategorije vsebin so shranjene.',
+  'lumen.managedMediaCategories.serverDefaults':
+    'Veljajo privzete nastavitve strežnika.',
+  'lumen.managedMediaCategories.show': 'Prikaži',
+  'lumen.managedMediaCategories.useDefault':
+    'Uporabi privzeto nastavitev strežnika',
+  'lumen.managedMediaCategories.what': 'kategorije vsebin',
+  'lumen.managedPassword.confirmPassword': 'Potrdi novo lokalno geslo',
+  'lumen.managedPassword.description':
+    'Nastavite novo geslo za lokalno prijavo v SeerrNG za račun {name}.',
+  'lumen.managedPassword.mismatch':
+    'Vnesite enako geslo v obe polji. Geslo mora imeti vsaj 8 znakov.',
+  'lumen.managedPassword.newPassword': 'Novo lokalno geslo',
+  'lumen.managedPassword.save': 'Shrani lokalno geslo',
+  'lumen.managedPassword.saveFailure':
+    'Lokalnega gesla ni bilo mogoče shraniti.',
+  'lumen.managedPassword.saved': 'Lokalno geslo je shranjeno.',
+  'lumen.managedQuotas.allTime': 'brez časovne omejitve',
+  'lumen.managedQuotas.bothValues':
+    'Vnesite obe vrednosti ali izpraznite obe polji, da uporabite privzeto nastavitev strežnika.',
+  'lumen.managedQuotas.category.book': 'Knjige',
+  'lumen.managedQuotas.category.comic': 'Stripi',
+  'lumen.managedQuotas.category.magazine': 'Revije',
+  'lumen.managedQuotas.category.movie': 'Filmi',
+  'lumen.managedQuotas.category.music': 'Glasba',
+  'lumen.managedQuotas.category.software': 'Programska oprema',
+  'lumen.managedQuotas.category.tv': 'Serije',
+  'lumen.managedQuotas.confirmFailure':
+    'Shranjene omejitve zahtev ni bilo mogoče potrditi. Preverite trenutne vrednosti in poskusite znova.',
+  'lumen.managedQuotas.days': 'Obdobje omejitve (v dneh)',
+  'lumen.managedQuotas.description':
+    'Pustite obe polji prazni, da uporabite privzeto nastavitev strežnika.',
+  'lumen.managedQuotas.limit': 'Največje število zahtev',
+  'lumen.managedQuotas.loading': 'Nalaganje omejitev zahtev…',
+  'lumen.managedQuotas.mediaType': 'Vrsta vsebine',
+  'lumen.managedQuotas.perDay': 'na {count} dan',
+  'lumen.managedQuotas.perDays': 'na {count} dni',
+  'lumen.managedQuotas.requestWindow': '{count} zahteva {window}',
+  'lumen.managedQuotas.requestsWindow': 'Št. zahtev: {count} {window}',
+  'lumen.managedQuotas.save': 'Shrani omejitev',
+  'lumen.managedQuotas.saveFailure': 'Omejitve zahtev ni bilo mogoče shraniti.',
+  'lumen.managedQuotas.saved': 'Omejitev zahtev je shranjena.',
+  'lumen.managedQuotas.serverDefault': 'Privzeta nastavitev strežnika: {value}',
+  'lumen.managedQuotas.unlimited': 'neomejeno število zahtev',
+  'lumen.managedQuotas.what': 'omejitve zahtev',
+  'lumen.managedTvAccess.everyone': 'Omogočeno za vse',
+  'lumen.managedTvAccess.loading': 'Nalaganje dostopa do zahtev za serije…',
+  'lumen.managedTvAccess.refresh': 'Osveži dostop',
+  'lumen.managedTvAccess.requested': 'Zahteva oddana: {date}',
+  'lumen.managedTvAccess.review': 'Preglej zahteve za dostop do serij',
+  'lumen.managedTvAccess.status.approved': 'Odobreno · izklopljeno',
+  'lumen.managedTvAccess.status.denied': 'Zahteva je zavrnjena',
+  'lumen.managedTvAccess.status.enabled': 'Omogočeno za ta račun',
+  'lumen.managedTvAccess.status.off': 'Potrebna je odobritev',
+  'lumen.managedTvAccess.status.pending': 'Čaka na odobritev',
+  'lumen.managedTvAccess.title': 'Dostop do zahtev za serije',
+  'lumen.me.accountSettings': 'Nastavitve računa',
+  'lumen.me.appearance': 'Videz',
+  'lumen.me.darkDefault': 'Temni način je privzet',
+  'lumen.me.discoverRows': 'Vrstice na strani Odkrij',
+  'lumen.me.fullSeerrNG': 'Polni vmesnik SeerrNG',
+  'lumen.me.mediaServer': 'Predstavnostni strežnik: {name}',
+  'lumen.me.mediaServerAdmin':
+    'Nastavitev je določil skrbnik v datoteki lumen-config.json',
+  'lumen.me.mediaServerFollows':
+    'Uporablja nastavitev predstavnostnega strežnika iz SeerrNG',
+  'lumen.me.more': 'Več',
+  'lumen.me.myProfile': 'Moj profil',
+  'lumen.me.narratorHelp':
+    'Izklopljeno: en sam gumb »Zahtevaj« za najboljši razpoložljivi posnetek',
+  'lumen.me.narratorTitle': 'Izbira pripovedovalcev zvočnih knjig',
+  'lumen.me.open': 'Odpri',
+  'lumen.me.openLink': 'Odpri {resource}',
+  'lumen.me.preferencesSaveFailure':
+    'Nastavitev Lumen ni bilo mogoče sinhronizirati z vašim računom.',
+  'lumen.me.quickRequestHover':
+    'Ko se s kazalcem pomakneš nad plakat, se prikaže gumb »Zahtevaj«, ne da bi odprl plakat',
+  'lumen.me.quickRequestTitle': 'Hitre zahteve na plakatih',
+  'lumen.me.quickRequestTouch':
+    'Z dotikom znaka + na plakatu oddaš zahtevo za naslov, ne da bi odprl plakat',
+  'lumen.me.releaseCalendar': 'Koledar izidov',
+  'lumen.me.requestOptionsHelp':
+    'Izklopljeno: gumbi »Zahtevaj« na plakatih uporabijo privzeti strežnik, kakovost in mapo',
+  'lumen.me.requestOptionsTitle':
+    'Izbira strežnika in mape pri hitrih zahtevah',
+  'lumen.me.requesting': 'Oddajanje zahtev',
+  'lumen.me.reset': 'Ponastavi',
+  'lumen.me.resetDefaults': 'Obnovi privzete nastavitve',
+  'lumen.me.resetDefaultsQuestion': 'Želite obnoviti privzete nastavitve?',
+  'lumen.me.retry': 'Poskusi znova',
+  'lumen.me.row.audiobooks': 'Priljubljene zvočne knjige',
+  'lumen.me.row.books': 'Priljubljene knjige',
+  'lumen.me.row.comingSoon': 'Kmalu na voljo',
+  'lumen.me.row.genres': 'Brskaj po žanrih',
+  'lumen.me.row.hero': 'Trenutno priljubljeno',
+  'lumen.me.row.newOnServer': 'Novo na strežniku {server}',
+  'lumen.me.row.popularSeries': 'Priljubljene serije',
+  'lumen.me.row.trendingMovies': 'Filmi v trendu',
+  'lumen.me.setByAdmin': 'Nastavitev je določil skrbnik',
+  'lumen.admin.animeShortcut':
+    'Omogoči bližnjico do animejev v razdelku Serije',
+  'lumen.admin.animeShortcutHelp':
+    'Člani lahko to bližnjico skrijejo v razdelku Ti. To ne vpliva na dostop do naslovov.',
+  'lumen.me.showAnime': 'Prikaži animeje v razdelku Serije',
+  'lumen.me.showBooksHelp': 'Izklopljeno: Lumen prikazuje samo filme in serije',
+  'lumen.me.showBooksTitle': 'Prikaži knjige in zvočne knjige',
+  'lumen.me.signOut': 'Odjava',
+  'lumen.me.signOutFailure': 'Odjava ni uspela. Poskusite znova.',
+  'lumen.me.signedInTo': 'Prijava v SeerrNG je aktivna',
+  'lumen.me.theme': 'Tema',
+  'lumen.me.theme.dark': 'Temna',
+  'lumen.me.theme.light': 'Svetla',
+  'lumen.me.theme.system': 'Po nastavitvi naprave',
+  'lumen.me.wholeSeriesHelp': 'Izklopljeno: sezone vsakič izbereš sam',
+  'lumen.me.wholeSeriesTitle': 'Privzeto zahtevaj celotno serijo',
+  'lumen.mediaCategory.sports': 'Šport',
+  'lumen.mediaServerConnection.analyzePlayback':
+    'Analiziraj predstavnost ob predvajanju',
+  'lumen.mediaServerConnection.bridgeFailed':
+    'Prijave prek mostu ni bilo mogoče spremeniti. Preverite, ali je Jellyfin povezan in ali je prijava prek predstavnostnega strežnika omogočena.',
+  'lumen.mediaServerConnection.bridgeSaved':
+    'Nastavitve prijave prek mostu so shranjene.',
+  'lumen.mediaServerConnection.chooseConnection': 'Izberite povezavo',
+  'lumen.mediaServerConnection.connection': 'Povezava: {provider}',
+  'lumen.mediaServerConnection.confirmFailure':
+    'Shranjenih nastavitev povezave ni bilo mogoče potrditi.',
+  'lumen.mediaServerConnection.discover': 'Poišči strežnike Plex',
+  'lumen.mediaServerConnection.discoverFailed':
+    'Strežnikov Plex ni bilo mogoče poiskati. Poskusite znova ali ročno vnesite naslov.',
+  'lumen.mediaServerConnection.discoveredConnection':
+    'Najdena povezava s strežnikom Plex',
+  'lumen.mediaServerConnection.enableBridge':
+    'Omogoči prijavo prek mostu Jellyfin',
+  'lumen.mediaServerConnection.enterAddress':
+    'Ročno vnesite naslov ali ponovite iskanje.',
+  'lumen.mediaServerConnection.field.apiKey': 'Ključ API strežnika',
+  'lumen.mediaServerConnection.field.externalHostname': 'Zunanji URL strežnika',
+  'lumen.mediaServerConnection.field.ip': 'Ime gostitelja strežnika',
+  'lumen.mediaServerConnection.field.jellyfinForgotPasswordUrl':
+    'URL za ponastavitev gesla',
+  'lumen.mediaServerConnection.field.port': 'Vrata strežnika',
+  'lumen.mediaServerConnection.field.urlBase': 'Osnovna pot strežnika',
+  'lumen.mediaServerConnection.field.webAppUrl': 'URL spletne aplikacije Plex',
+  'lumen.mediaServerConnection.local': 'Lokalno',
+  'lumen.mediaServerConnection.noServers':
+    'Ni bilo mogoče najti nobenega strežnika Plex.',
+  'lumen.mediaServerConnection.recommended': 'Priporočeno',
+  'lumen.mediaServerConnection.remote': 'Oddaljeno',
+  'lumen.mediaServerConnection.saveConnection': 'Shrani povezavo: {provider}',
+  'lumen.mediaServerConnection.saveFailed':
+    'Povezave ({provider}) ni bilo mogoče shraniti. Preverite naslov in prijavne podatke ter poskusite znova.',
+  'lumen.mediaServerConnection.saved': 'Nastavitve povezave so shranjene.',
+  'lumen.mediaServerConnection.savedKey': 'Shranjeni ključ',
+  'lumen.mediaServerConnection.tautulliField.apiKey': 'Ključ API za Tautulli',
+  'lumen.mediaServerConnection.tautulliField.externalHostname':
+    'Zunanji URL za Tautulli',
+  'lumen.mediaServerConnection.tautulliField.ip': 'Ime gostitelja za Tautulli',
+  'lumen.mediaServerConnection.tautulliField.port': 'Vrata za Tautulli',
+  'lumen.mediaServerConnection.tautulliField.urlBase':
+    'Osnovna pot za Tautulli',
+  'lumen.mediaServerConnection.unreachable':
+    'Nobena od najdenih povezav s strežniki Plex ni dosegljiva.',
+  'lumen.mediaServerConnection.unreachableShort': 'Nedosegljivo',
+  'lumen.mediaServerConnection.useHttps': 'Uporabi HTTPS',
+  'lumen.mediaServerConnection.useHttpsTautulli': 'Uporabi HTTPS za Tautulli',
+  'lumen.metadata.bookshelfCatalog': 'Katalog Bookshelf',
+  'lumen.metadata.bookshelfCatalogHelp':
+    'Dostop do Hardcover se nastavi na povezanem strežniku BookshelfNG ali rreading-glasses. Gostovane končne točke v skupni rabi same upravljajo svoje poverilnice za dostop do vira.',
+  'lumen.metadata.connected': 'Povezano',
+  'lumen.metadata.credentials': 'Poverilnice za dostop do metapodatkov',
+  'lumen.metadata.credentialsSaveFailed':
+    'Poverilnic za dostop do metapodatkov ni bilo mogoče shraniti.',
+  'lumen.metadata.credentialsSaved': 'Poverilnice za metapodatke so shranjene.',
+  'lumen.metadata.failed': 'Neuspešno',
+  'lumen.metadata.field.anime': 'Ponudnik metapodatkov za anime',
+  'lumen.metadata.field.bookCatalogProvider': 'Glavni katalog knjig',
+  'lumen.metadata.field.languages': 'Dovoljeni jeziki knjig',
+  'lumen.metadata.field.maxConcurrentRequests':
+    'Največje število sočasnih poizvedb',
+  'lumen.metadata.field.maxRequestsPerSecond':
+    'Največje število poizvedb na sekundo',
+  'lumen.metadata.field.tv': 'Ponudnik metapodatkov za serije',
+  'lumen.metadata.invalidValues':
+    'Vnesite vrednosti v dovoljenih razponih oziroma uporabite predpisano obliko jezikovnih kod.',
+  'lumen.metadata.loadingCredentials': 'Nalaganje poverilnic…',
+  'lumen.metadata.notTested': 'Ni preizkušeno',
+  'lumen.metadata.providers': 'Ponudniki',
+  'lumen.metadata.removeSaved': 'Odstrani shranjeno',
+  'lumen.metadata.save': 'Shrani',
+  'lumen.metadata.saveCredentials': 'Shrani poverilnice za metapodatke',
+  'lumen.metadata.saveFailed':
+    'Nastavitev metapodatkov ni bilo mogoče shraniti.',
+  'lumen.metadata.confirmFailed':
+    'Shranjevanja nastavitev metapodatkov ni bilo mogoče potrditi.',
+  'lumen.metadata.saved': 'Nastavitve so shranjene.',
+  'lumen.metadata.savedCredential': 'Shranjena poverilnica',
+  'lumen.metadata.section.books': 'Jezikovne omejitve za knjige',
+  'lumen.metadata.section.music': 'Metapodatki za glasbo',
+  'lumen.metadata.section.video': 'Serije in anime',
+  'lumen.metadata.test': 'Preizkusi',
+  'lumen.metadata.testFailed':
+    'Ponudnikov metapodatkov ni bilo mogoče preizkusiti.',
+  'lumen.metadata.title': 'Ponudniki metapodatkov',
+  'lumen.metadata.help.video':
+    'Izberite ponudnika metapodatkov za serije in anime.',
+  'lumen.metadata.help.music':
+    'Nastavite omejitve poizvedb za Cover Art Archive in preizkusite oba ponudnika glasbenih metapodatkov.',
+  'lumen.metadata.help.books':
+    'Vnesite največ 50 tričrkovnih jezikovnih kod, ločenih z vejicami, na primer eng, fre ali ger. Če želite dovoliti vse jezike, pustite polje prazno. Če jezik omejite, je za zahtevo potrebna preverjena izdaja v dovoljenem jeziku.',
+  'lumen.metadata.credential.comicVineApiKey': 'Ključ API za ComicVine',
+  'lumen.metadata.credential.metronToken': 'Žeton API za Metron',
+  'lumen.metadata.credential.googleBooksApiKey': 'Ključ API za Google Books',
+  'lumen.metadata.credential.youtubeApiKey': 'Ključ za YouTube Data API',
+  'lumen.metadata.loadingSettings': 'Nalaganje nastavitev…',
+  'lumen.metadata.loadFailedTitle':
+    'Nastavitev metapodatkov ni bilo mogoče naložiti.',
+  'lumen.metadata.credentialsLoadFailedTitle':
+    'Poverilnic za metapodatke ni bilo mogoče naložiti.',
+  'lumen.migration.addServiceFirst':
+    'Če želite preseliti knjižnico BookshelfNG, dodajte to storitev v nastavitvah storitev SeerrNG.',
+  'lumen.migration.allCurrentFolders': 'Vse trenutne mape',
+  'lumen.migration.alreadyAtDestination': 'Že na ciljnem mestu',
+  'lumen.migration.audiobooks': 'Zvočne knjige',
+  'lumen.migration.authorFileCounts':
+    'Predstavnostne: {media} · spremljevalne: {sidecars} · manjkajoče: {missing}',
+  'lumen.migration.authorPages': 'Strani avtorjev',
+  'lumen.migration.authors': 'Avtorji',
+  'lumen.migration.availableSpace': 'Na voljo: {space}.',
+  'lumen.migration.books': 'Knjige',
+  'lumen.migration.bookshelfLibrary': 'Knjižnica Bookshelf',
+  'lumen.migration.bookshelfService': 'Storitev Bookshelf',
+  'lumen.migration.bookshelfServices': 'Storitve Bookshelf',
+  'lumen.migration.cannotStart':
+    'Premika iz tega predogleda ni mogoče začeti. Preglejte prikazane konflikte in opozorila.',
+  'lumen.migration.chooseRootFolder': 'Izberi korensko mapo',
+  'lumen.migration.clearSelection': 'Počisti izbor',
+  'lumen.migration.confirmMove':
+    'Pregledal sem predogled in želim, da BookshelfNG premakne te datoteke.',
+  'lumen.migration.conflict': 'Konflikt: {message}',
+  'lumen.migration.contacting': 'Vzpostavljanje povezave z BookshelfNG…',
+  'lumen.migration.currentFolder': 'Trenutna mapa',
+  'lumen.migration.description':
+    'Premaknite datoteke knjig ali zvočnih knjig med korenskimi mapami v isti podatkovni zbirki BookshelfNG. Pred potrditvijo premika predogled preveri datoteke, morebitne konflikte in prostor na disku.',
+  'lumen.migration.destinationRootFolder': 'Ciljna korenska mapa',
+  'lumen.migration.filterAuthors': 'Filtriraj avtorje',
+  'lumen.migration.libraryLoadFailed':
+    'Knjižnice Bookshelf ni bilo mogoče naložiti',
+  'lumen.migration.libraryLoading': 'Nalaganje knjižnice Bookshelf…',
+  'lumen.migration.mediaFormat': 'Oblika predstavnosti',
+  'lumen.migration.movePreview': 'Predogled premika',
+  'lumen.migration.moveStatus': 'Premik {id}: {status}',
+  'lumen.migration.nextPage': 'Naslednja stran',
+  'lumen.migration.noAuthorsMatch': 'Noben avtor ne ustreza izbranim filtrom.',
+  'lumen.migration.noIndividualFiles':
+    'BookshelfNG ni navedel posameznih datotek.',
+  'lumen.migration.pageOf': 'Stran {page} od {total}',
+  'lumen.migration.previewCounts':
+    'Avtorji: {authors} · predstavnostne datoteke: {media} · spremljevalne datoteke: {sidecars} · manjkajoče datoteke za preskok: {missing}',
+  'lumen.migration.previewFailed':
+    'Predogleda premika ni bilo mogoče pripraviti.',
+  'lumen.migration.previewMove': 'Prikaži predogled premika',
+  'lumen.migration.previousPage': 'Prejšnja stran',
+  'lumen.migration.registeredFiles': 'Evidentirane datoteke: {count}',
+  'lumen.migration.requiredSpace': 'Prostor, potreben za kopiranje: {space}.',
+  'lumen.migration.retry': 'Poskusi znova',
+  'lumen.migration.reviewAuthorsFiles': 'Preglej avtorje in datoteke',
+  'lumen.migration.selectAuthor': 'Izberi: {name}',
+  'lumen.migration.selectMatchingAuthors':
+    'Izberi avtorje, ki ustrezajo filtrom',
+  'lumen.migration.selectedAuthors':
+    'Število izbranih avtorjev: {count}. Posamezen paket lahko vključuje največ 1.000 avtorjev.',
+  'lumen.migration.servicesLoadFailed':
+    'Storitev Bookshelf ni bilo mogoče naložiti',
+  'lumen.migration.servicesLoading': 'Nalaganje storitev Bookshelf…',
+  'lumen.migration.spaceUnavailable':
+    'Podatek o prostem prostoru na cilju ni bil na voljo.',
+  'lumen.migration.startFailed':
+    'Premika ni bilo mogoče začeti. Preden pošlješ nov predogled, preveri BookshelfNG.',
+  'lumen.migration.startMove': 'Začni premik',
+  'lumen.migration.statusRefreshFailed':
+    'Stanja ni bilo mogoče osvežiti. BookshelfNG morda še vedno premika datoteke.',
+  'lumen.migration.title': 'Selitev knjižnice Bookshelf na novo pot',
+  'lumen.migration.tooManyAuthors':
+    'BookshelfNG je vrnil prvih 10.000 avtorjev. Pred izbiro skupine zoži seznam.',
+  'lumen.migration.warning': 'Opozorilo: {message}',
+  'lumen.movie.action.request': 'Zahtevaj',
+  'lumen.movie.action.request4k': 'Zahtevaj v 4K',
+  'lumen.movie.action.request4kApproval': 'Zaprosi za odobritev različice 4K',
+  'lumen.movie.3d.available': 'Na voljo v 3D v knjižnici',
+  'lumen.movie.3d.downloading': 'Različica 3D se prenaša',
+  'lumen.movie.3d.request': 'Zahtevaj v 3D',
+  'lumen.movie.3d.requested': 'Različica 3D je zahtevana',
+  'lumen.movie.3d.sent': 'Zahteva za različico 3D je poslana',
+  'lumen.movie.action.requestApproval': 'Zaprosi za odobritev',
+  'lumen.movie.action.requestOnRelease': 'Zahtevaj · prenos ob izidu',
+  'lumen.movie.fact.budget': 'Proračun',
+  'lumen.movie.fact.collection': 'Zbirka',
+  'lumen.movie.fact.director': 'Režija',
+  'lumen.movie.fact.notYet': 'Še ne',
+  'lumen.movie.fact.originalLanguage': 'Izvirni jezik',
+  'lumen.movie.fact.productionCountries': 'Države produkcije',
+  'lumen.movie.fact.productionStudios': 'Produkcijski studii',
+  'lumen.movie.fact.rated': 'Starostna oznaka',
+  'lumen.movie.fact.releaseDates': 'Datumi izida',
+  'lumen.movie.fact.released': 'Izid',
+  'lumen.movie.fact.requested': 'Zahtevano',
+  'lumen.movie.fact.revenue': 'Prihodki',
+  'lumen.movie.fact.runtime': 'Trajanje',
+  'lumen.movie.fact.status': 'Stanje',
+  'lumen.movie.fact.streamingProviders': 'Ponudniki pretakanja',
+  'lumen.movie.playbackUnavailable': 'Predvajanje v 4K ni na voljo.',
+  'lumen.movie.watch4kOn': 'Glej v 4K na strežniku {server}',
+  'lumen.movie.policy.cancel': 'Prekliči',
+  'lumen.movie.policy.requestAnyway': 'Vseeno zahtevaj',
+  'lumen.movie.policy.title': 'Pravila za zahteve za pretočne vsebine',
+  'lumen.movie.recommendations': 'Priporočila',
+  'lumen.movie.relatedTitles': 'Sorodni naslovi',
+  'lumen.movie.similar': 'Podobni filmi',
+  'lumen.movie.theaters': 'V kinu {date}',
+  'lumen.music.albumLoadFailure': 'Albuma ni bilo mogoče naložiti',
+  'lumen.music.albums': 'Albumi',
+  'lumen.music.anyQuality': 'Katera koli kakovost',
+  'lumen.music.anyReleaseType': 'Katera koli vrsta izdaje',
+  'lumen.music.applyFilters': 'Uporabi filtre za glasbo',
+  'lumen.music.artistLoadFailure': 'Izvajalca ni bilo mogoče naložiti',
+  'lumen.music.similarArtists': 'Podobni izvajalci',
+  'lumen.music.artistMatch': 'Ujemanje izvajalca',
+  'lumen.music.clearExactArtist': 'Počisti izbiro točnega izvajalca',
+  'lumen.music.clearFilters': 'Počisti filtre za glasbo',
+  'lumen.music.clearGenre': 'Odstrani žanr: {genre}',
+  'lumen.music.collectorPicks': 'Izbor zbirateljev',
+  'lumen.music.discoveryFilters': 'Filtri za odkrivanje glasbe',
+  'lumen.music.durationMinutes': '{duration} min',
+  'lumen.music.eps': 'EP-ji',
+  'lumen.music.fact.artist': 'Izvajalec',
+  'lumen.music.fact.from': 'Poreklo',
+  'lumen.music.fact.label': 'Založba',
+  'lumen.music.fact.released': 'Datum izdaje',
+  'lumen.music.fact.type': 'Vrsta',
+  'lumen.music.filter.artist': 'Izvajalec',
+  'lumen.music.filter.genre': 'Žanr',
+  'lumen.music.filter.releasedFrom': 'Datum izdaje od',
+  'lumen.music.filter.releasedThrough': 'Datum izdaje do vključno',
+  'lumen.music.filterByArtist': 'Filtriraj glasbo po izvajalcu',
+  'lumen.music.importPlaylist': 'Uvozi seznam predvajanja',
+  'lumen.music.inLibrary': 'V zbirki',
+  'lumen.music.loadFailureTitle': 'Glasbe ni bilo mogoče naložiti',
+  'lumen.music.loadMoreFailure': 'Dodatnih rezultatov ni bilo mogoče naložiti.',
+  'lumen.music.loading': 'Nalaganje…',
+  'lumen.music.loadingMore': 'Nalaganje dodatnih rezultatov…',
+  'lumen.music.noMatchingArtists': 'Ni izvajalcev, ki bi ustrezali iskanju.',
+  'lumen.music.noReleases': 'Ni navedenih izdaj',
+  'lumen.music.showAll': 'Prikaži vse',
+  'lumen.music.showLess': 'Prikaži manj',
+  'lumen.music.nothingHere': 'Tukaj ni ničesar',
+  'lumen.music.plays': 'Št. predvajanj: {count}',
+  'lumen.music.releaseCountMany': 'Št. izdaj: {count}',
+  'lumen.music.releaseCountOne': '{count} izdaja',
+  'lumen.music.releaseType.album': 'Album',
+  'lumen.music.releaseType.audio drama': 'Zvočna igra',
+  'lumen.music.releaseType.audiobook': 'Zvočna knjiga',
+  'lumen.music.releaseType.broadcast': 'Oddaja',
+  'lumen.music.releaseType.compilation': 'Kompilacija',
+  'lumen.music.releaseType.demo': 'Demo posnetek',
+  'lumen.music.releaseType.dj-mix': 'DJ miks',
+  'lumen.music.releaseType.ep': 'EP',
+  'lumen.music.releaseType.field recording': 'Terenski posnetek',
+  'lumen.music.releaseType.interview': 'Intervju',
+  'lumen.music.releaseType.live': 'V živo',
+  'lumen.music.releaseType.mixtape/street': 'Mixtape/ulična izdaja',
+  'lumen.music.releaseType.other': 'Drugo',
+  'lumen.music.releaseType.remix': 'Remiks',
+  'lumen.music.releaseType.single': 'Singel',
+  'lumen.music.releaseType.soundtrack': 'Glasba iz filma ali igre',
+  'lumen.music.releaseType.spokenword': 'Govorjena beseda',
+  'lumen.music.releaseTypeHint': 'Poskusi z drugo vrsto izdaje.',
+  'lumen.music.releaseTypes': 'Vrste izdaj',
+  'lumen.music.requestAlbum': 'Zahtevaj album',
+  'lumen.music.listenOn': 'Poslušaj na {server}',
+  'lumen.music.retry': 'Poskusi znova',
+  'lumen.music.retryArtistLookup': 'Znova poišči izvajalca',
+  'lumen.music.searchHint':
+    'Poskusi z manj besedami ali samo z imenom izvajalca.',
+  'lumen.music.searchPlaceholder': 'Išči albume in izvajalce…',
+  'lumen.music.showMore': 'Prikaži več glasbe',
+  'lumen.music.sinceYear': 'Od leta {year}',
+  'lumen.music.singles': 'Singli',
+  'lumen.music.sort': 'Razvrsti',
+  'lumen.music.sort.leastPlayed': 'Najmanj predvajano',
+  'lumen.music.sort.month': 'Ta mesec',
+  'lumen.music.sort.monthAscending': 'Ta mesec (naraščajoče)',
+  'lumen.music.sort.mostPlayed': 'Največkrat predvajano',
+  'lumen.music.sort.newest': 'Najnovejše',
+  'lumen.music.sort.oldest': 'Najstarejše',
+  'lumen.music.sort.recommended': 'Priporočeno',
+  'lumen.music.sort.recommendedAscending': 'Priporočeno (naraščajoče)',
+  'lumen.music.sort.week': 'Ta teden',
+  'lumen.music.sort.weekAscending': 'Ta teden (naraščajoče)',
+  'lumen.music.sort.year': 'Letos',
+  'lumen.music.sort.yearAscending': 'Letos (naraščajoče)',
+  'lumen.music.subtitle':
+    'Zahtevajte album in dodan bo v vašo glasbeno knjižnico.',
+  'lumen.music.title': 'Glasba',
+  'lumen.music.oneSong': '1 skladba',
+  'lumen.music.playCount': 'Št. predvajanj: {count}',
+  'lumen.music.playCount.zero': '{count} predvajanj',
+  'lumen.music.playCount.one': '{count} predvajanje',
+  'lumen.music.playCount.two': '{count} predvajanji',
+  'lumen.music.playCount.few': '{count} predvajanja',
+  'lumen.music.playCount.many': '{count} predvajanj',
+  'lumen.music.playCount.other': '{count} predvajanj',
+  'lumen.music.trackCountMany': 'Št. skladb: {count}',
+  'lumen.music.trackCountOne': '{count} skladba',
+  'lumen.music.trackRequests': 'Zahteve za skladbe',
+  'lumen.music.tracks': 'Skladbe',
+  'lumen.music.useArtistText': 'Uporabi vneseno ime izvajalca',
+  'lumen.music.viewDiscography': 'Prikaži diskografijo',
+  'lumen.music.viewArtists': 'Prikaži izvajalce',
+  'lumen.music.albumArtist': 'Izvajalec albuma',
+  'lumen.music.trackArtist': 'Izvajalec skladbe',
+  'lumen.myMedia.catalogMatches': 'ujemanja v katalogu',
+  'lumen.myMedia.couldNotLoad': 'Ni bilo mogoče naložiti: {what}',
+  'lumen.myMedia.enableWrites':
+    'Želite posodabljati podatke o ogledih iz razdelka Moja zbirka?',
+  'lumen.myMedia.enableWritesLink': 'Dovoli spremembe v povezanih računih',
+  'lumen.myMedia.invalidAccounts':
+    'Neveljaven odgovor s podatki o povezanih računih.',
+  'lumen.myMedia.invalidLibrary': 'Neveljaven odgovor s podatki o knjižnici.',
+  'lumen.myMedia.manageAccounts': 'Upravljaj povezane račune',
+  'lumen.myMedia.noLibraries': 'Knjižnice medijskih strežnikov niso na voljo.',
+  'lumen.myMedia.noSource':
+    'Za brskanje po knjižnici povežite medijski strežnik ali račun za beleženje ogledov.',
+  'lumen.myMedia.pages': 'Strani knjižnice',
+  'lumen.myMedia.scan': 'Preglej knjižnico',
+  'lumen.myMedia.scanFailed':
+    'Knjižnice ni bilo mogoče pregledati. Poskusite znova.',
+  'lumen.myMedia.scanInvalidNext':
+    'Pregled knjižnice je vrnil neveljavno naslednjo stran.',
+  'lumen.myMedia.tracking.cancel': 'Prekliči',
+  'lumen.myMedia.tracking.confirmBody':
+    'Želite posodobiti stanje ogleda za {title} v računu za beleženje ogledov?',
+  'lumen.myMedia.tracking.confirmFailed':
+    'Posodobitve podatkov o ogledu ni bilo mogoče potrditi. Pred ponovnim poskusom preverite račun.',
+  'lumen.myMedia.tracking.episode': 'Epizoda za beleženje ogleda',
+  'lumen.myMedia.tracking.episodeConfirmBody':
+    'Želite odstraniti oznako ogleda za {title} (sezona {season}, epizoda {episode})?',
+  'lumen.myMedia.tracking.episodeConfirmTitle':
+    'Označim epizodo kot neogledano?',
+  'lumen.myMedia.tracking.episodesWatched': 'Ogledane epizode',
+  'lumen.myMedia.tracking.individualEpisodes':
+    'Beleži oglede posameznih epizod',
+  'lumen.myMedia.tracking.invalidEpisodes':
+    'Neveljaven odgovor s podatki o epizodah.',
+  'lumen.myMedia.tracking.invalidSeasons':
+    'Neveljaven odgovor s podatki o sezonah.',
+  'lumen.myMedia.tracking.invalidStatus':
+    'Neveljaven odgovor ponudnika o stanju ogleda.',
+  'lumen.myMedia.tracking.loadingEpisodes': 'Nalaganje epizod…',
+  'lumen.myMedia.tracking.loadingSeasons': 'Nalaganje sezon…',
+  'lumen.myMedia.tracking.loadingStatus':
+    'Nalaganje stanja ogleda epizode pri ponudniku…',
+  'lumen.myMedia.tracking.markEpisodeUnwatched':
+    'Označi epizodo kot neogledano',
+  'lumen.myMedia.tracking.markEpisodeWatched': 'Označi epizodo kot ogledano',
+  'lumen.myMedia.tracking.markUnwatched': 'Označi kot neogledano',
+  'lumen.myMedia.tracking.markWatched': 'Označi kot ogledano',
+  'lumen.myMedia.tracking.noEpisodes': 'Ni epizod.',
+  'lumen.myMedia.tracking.noSeasons': 'Ni sezon.',
+  'lumen.myMedia.tracking.notConfirmed':
+    'Ponudnik ni potrdil posodobitve. Pred ponovnim poskusom preveri svoj račun.',
+  'lumen.myMedia.tracking.pending':
+    'Ponudnik še obdeluje posodobitev. Pred ponovnim poskusom preveri svoj račun.',
+  'lumen.myMedia.tracking.providerEpisodeStatus':
+    'stanje ogleda epizode pri ponudniku',
+  'lumen.myMedia.tracking.rating': 'Ocena (0–10)',
+  'lumen.myMedia.tracking.rejected':
+    'Posodobitev podatkov o ogledih je bila zavrnjena.',
+  'lumen.myMedia.tracking.saveProgress': 'Shrani napredek',
+  'lumen.myMedia.tracking.saveRating': 'Shrani oceno',
+  'lumen.myMedia.tracking.season': 'Sezona za spremljanje',
+  'lumen.myMedia.tracking.seasonEpisodes': 'epizode sezone',
+  'lumen.myMedia.tracking.seriesSeasons': 'sezone serije',
+  'lumen.myMedia.tracking.unavailable': 'Stanje ogleda ni na voljo.',
+  'lumen.myMedia.tracking.unwatched': 'Pri ponudniku označeno kot neogledano.',
+  'lumen.myMedia.tracking.unwatchedConfirmTitle': 'Označi kot neogledano?',
+  'lumen.myMedia.tracking.update': 'Posodobi podatke o ogledih',
+  'lumen.myMedia.tracking.updated':
+    'Podatki o ogledih pri ponudniku so posodobljeni.',
+  'lumen.myMedia.tracking.watched': 'Pri ponudniku označeno kot ogledano.',
+  'lumen.myMedia.tracking.watchedConfirmTitle': 'Označi kot ogledano?',
+  'lumen.myMedia.yourLibrary': 'tvoja knjižnica',
+  'lumen.nav.administration': 'Skrbništvo',
+  'lumen.nav.comicsManga': 'Stripi in mange',
+  'lumen.nav.games': 'Igre',
+  'lumen.manageVideo.open': 'Upravljaj',
+  'lumen.manageVideo.title': 'Upravljanje naslova {title}',
+  'lumen.manageVideo.notAvailable': 'Ni na voljo',
+  'lumen.manageVideo.mediaFormat': 'Medij in format',
+  'lumen.manageVideo.movie': 'Film',
+  'lumen.manageVideo.series': 'Serija',
+  'lumen.manageVideo.releaseDate': 'Datum izida',
+  'lumen.manageVideo.runtime': 'Trajanje',
+  'lumen.manageVideo.genres': 'Žanri',
+  'lumen.manageVideo.director': 'Režija',
+  'lumen.manageVideo.creator': 'Ustvarjalec',
+  'lumen.manageVideo.studio': 'Studio',
+  'lumen.manageVideo.network': 'Televizijska mreža',
+  'lumen.manageVideo.titleDetails': 'Podrobnosti o naslovu',
+  'lumen.manageVideo.pending': 'Zahtevano',
+  'lumen.manageVideo.processing': 'V obdelavi',
+  'lumen.manageVideo.partial': 'Delno na voljo',
+  'lumen.manageVideo.available': 'Na voljo',
+  'lumen.manageVideo.blocklisted': 'Na seznamu skritih naslovov',
+  'lumen.manageVideo.unknown': 'Neznano',
+  'lumen.manageVideo.waitingApproval': 'Čaka na odobritev',
+  'lumen.manageVideo.approved': 'Odobreno',
+  'lumen.manageVideo.declined': 'Zavrnjeno',
+  'lumen.manageVideo.failed': 'Ni uspelo',
+  'lumen.manageVideo.completed': 'Končano',
+  'lumen.manageVideo.availability': 'Razpoložljivost',
+  'lumen.manageVideo.requests': 'Zahteve',
+  'lumen.manageVideo.noRequests': 'S tem naslovom ni povezana nobena zahteva.',
+  'lumen.manageVideo.unknownUser': 'Neznani uporabnik',
+  'lumen.manageVideo.openRequests': 'Odpri ujemajoče se zahteve',
+  'lumen.manageVideo.downloads': 'Prenosi',
+  'lumen.manageVideo.episodeDownloadTitle':
+    '{title}: {seasonNumber}. sezona, {episodeNumber}. epizoda',
+  'lumen.manageVideo.services': 'Storitve',
+  'lumen.manageVideo.openService': 'Odpri v storitvi {service}',
+  'lumen.manageVideo.library': 'Preverjeno v knjižnici',
+  'lumen.manageVideo.libraryFailed':
+    'Vseh knjižničnih storitev ni bilo mogoče preveriti.',
+  'lumen.manageVideo.libraryLoading':
+    'Preverjanje nastavljenih knjižničnih storitev…',
+  'lumen.manageVideo.retry': 'Poskusi znova',
+  'lumen.manageVideo.copyCount':
+    'Število preverjenih kopij v knjižnici: {count}',
+  'lumen.manageVideo.noCopies':
+    'Ni bilo mogoče najti nobene preverjene kopije v knjižnici.',
+  'lumen.manageVideo.deleteFromLibrary': 'Izbriši iz knjižnice',
+  'lumen.manageVideo.clearStale':
+    'Počisti zastareli podatek o razpoložljivosti za kakovost {quality}',
+  'lumen.manageVideo.confirmRemoveTitle': 'Izbrišem iz knjižnice?',
+  'lumen.manageVideo.confirmRemoveBody':
+    'S tem trajno izbrišeš spodaj navedene preverjene kopije skupaj z njihovimi datotekami. Tega dejanja ni mogoče razveljaviti.',
+  'lumen.manageVideo.confirmClearTitle':
+    'Počistim zastareli podatek o razpoložljivosti?',
+  'lumen.manageVideo.confirmClearBody':
+    'S tem ponastaviš le podatek o razpoložljivosti, za katerega je bilo potrjeno, da je zastarel. Predstavnostne datoteke in zahteve se ne izbrišejo.',
+  'lumen.manageVideo.clearQuality':
+    'Počistim podatek o razpoložljivosti naslova {title} v kakovosti {quality}?',
+  'lumen.manageVideo.delete': 'Izbriši preverjene kopije',
+  'lumen.manageVideo.clear': 'Počisti razpoložljivost',
+  'lumen.manageVideo.cancel': 'Prekliči',
+  'lumen.manageVideo.working': 'Obdelava…',
+  'lumen.manageVideo.planChanged':
+    'Preverjeno stanje knjižnice se je spremenilo. Osvežite načrt in ga znova preglejte.',
+  'lumen.manageVideo.actionFailed':
+    'Dejanje ni uspelo. Osvežite načrt knjižnice in poskusite znova.',
+  'lumen.manageVideo.deleteRequest': 'Izbriši zahtevo',
+  'lumen.manageVideo.deleteRequestAction': 'Izbriši zahtevo št. {id}',
+  'lumen.manageVideo.confirmDeleteRequestTitle': 'Želite izbrisati zahtevo?',
+  'lumen.manageVideo.confirmDeleteRequestBody':
+    'S tem izbrišete izbrano zahtevo in njeno zgodovino, morebitno pridobivanje vsebine v teku pa se lahko prekliče. Tega dejanja ni mogoče razveljaviti.',
+  'lumen.manageVideo.deleteRequestFailed':
+    'Zahteve ni bilo mogoče izbrisati. Osvežite in poskusite znova.',
+  'lumen.manageVideo.playbackHistory': 'Zgodovina predvajanja',
+  'lumen.manageVideo.past7Days': 'Zadnjih 7 dni',
+  'lumen.manageVideo.past30Days': 'Zadnjih 30 dni',
+  'lumen.manageVideo.allTime': 'Celotno obdobje',
+  'lumen.manageVideo.playCount': 'Št. predvajanj: {count}',
+  'lumen.manageVideo.playCount.zero': '{count} predvajanj',
+  'lumen.manageVideo.playCount.one': '{count} predvajanje',
+  'lumen.manageVideo.playCount.two': '{count} predvajanji',
+  'lumen.manageVideo.playCount.few': '{count} predvajanja',
+  'lumen.manageVideo.playCount.many': '{count} predvajanj',
+  'lumen.manageVideo.playCount.other': '{count} predvajanj',
+  'lumen.manageVideo.playedBy': 'Kdo je predvajal',
+  'lumen.manageVideo.playbackHours': 'Predvajanje (v urah): {hours}',
+  'lumen.manageVideo.jellystatActivity': 'Ogledi v Jellystatu',
+  'lumen.manageVideo.openTautulli': 'Odpri v Tautulliju',
+  'lumen.manageVideo.close': 'Zapri',
+  'lumen.manageVideo.blocklist': 'Seznam skritih naslovov',
+  'lumen.manageVideo.issues': 'Težave',
+  'lumen.manageVideo.noIssues': 'Za ta naslov ni prijavljenih težav.',
+  'lumen.manageVideo.openIssue': 'Odprta',
+  'lumen.manageVideo.resolved': 'Rešena',
+  'lumen.manageVideo.issueLink': 'Težava št. {id} · {status}',
+  'lumen.manageVideo.closeIssues': 'Zapri odprte težave',
+  'lumen.manageVideo.deleteIssues': 'Izbriši vse težave',
+  'lumen.manageVideo.closeIssuesConfirm': 'Želite zapreti odprte težave?',
+  'lumen.manageVideo.deleteIssuesConfirm': 'Želite izbrisati vse težave?',
+  'lumen.manageVideo.closeIssuesBody':
+    'Odprte težave za ta naslov bodo označene kot rešene, njihova zgodovina pa bo ohranjena.',
+  'lumen.manageVideo.deleteIssuesBody':
+    'Vse težave in komentarji za ta naslov bodo trajno izbrisani.',
+  'lumen.manageVideo.issueActionFailed':
+    'Nekatere težave so se morda že spremenile. Osvežite stran naslova in preglejte preostale težave.',
+  'lumen.manageVideo.issuesClosed': 'Odprte težave so označene kot rešene.',
+  'lumen.manageVideo.issuesDeleted': 'Vse težave so bile izbrisane.',
+  'lumen.nav.lumenSettings': 'Uporabniška izkušnja članov',
+  'lumen.nav.more': 'Več',
+  'lumen.nav.pendingRequests': 'Zahtevki v čakanju: {count}',
+  'lumen.nav.openIssues': 'Odprte težave: {count}',
+  'lumen.nav.unreadFollowUpdates': 'Neprebrane novosti: {count}',
+  'lumen.nav.aboutVersionStatus': 'O SeerrNG: {status}',
+  'lumen.nav.stableBuild': 'SeerrNG (stabilna različica)',
+  'lumen.nav.mainBuild': 'SeerrNG (veja main)',
+  'lumen.nav.localBuild': 'Lokalna izdaja',
+  'lumen.nav.updateAvailable': 'Na voljo je posodobitev',
+  'lumen.nav.versionCheckUnavailable': 'Preverjanje posodobitev ni na voljo',
+  'lumen.nav.versionOutOfDate': 'Zastarelo',
+  'lumen.nav.oneCommitBehind': 'Zaostaja za 1 spremembo',
+  'lumen.nav.commitsBehind': 'Zaostanek (št. sprememb): {count}',
+  'lumen.nav.seerrAdministration': 'Skrbništvo',
+  'lumen.nav.signedIn': 'Prijava je aktivna',
+  'lumen.notifications.accountSettings': 'Nastavitve računa',
+  'lumen.notifications.addPublicKey':
+    'Dodajte javni ključ za šifriranje e-poštnih obvestil.',
+  'lumen.notifications.allowBrowserNotifications':
+    'Za registracijo te naprave dovolite obvestila v brskalniku.',
+  'lumen.notifications.browserDeviceName': 'Brskalnik',
+  'lumen.notifications.browserDeviceRemoved': 'Brskalnik je odstranjen.',
+  'lumen.notifications.browserPushDisabled':
+    'Registracija brskalnika za potisna obvestila je onemogočena. Preverite nastavitve obvestil.',
+  'lumen.notifications.browserRegisterFailure':
+    'Brskalnika ni bilo mogoče registrirati. Poskusite znova.',
+  'lumen.notifications.browserRegistered': 'Ta brskalnik je registriran.',
+  'lumen.notifications.browserRegistrationRequirements':
+    'Za registracijo potrebujete združljiv brskalnik in varno povezavo.',
+  'lumen.notifications.browserRemoveFailure':
+    'Brskalnika ni bilo mogoče odstraniti. Poskusite znova.',
+  'lumen.notifications.chooseEvents':
+    'Izberite, kateri dogodki sprožijo obvestila.',
+  'lumen.notifications.confirmPublicKeyFailure':
+    'Shranje­nega ključa ni bilo mogoče potrditi. Znova naložite nastavitve in poskusite še enkrat.',
+  'lumen.notifications.confirmRemoveKey': 'Potrdite odstranitev ključa',
+  'lumen.notifications.confirmRemovePublicKey':
+    'Želite odstraniti ključ in izklopiti šifriranje obvestil z OpenPGP?',
+  'lumen.notifications.disableThisBrowser': 'Onemogoči ta brskalnik',
+  'lumen.notifications.discordIdLimit':
+    'Vnesite največ deset veljavnih ID-jev uporabnikov Discorda, vsakega v svojo vrstico.',
+  'lumen.notifications.discordIdRequired':
+    'Za prejemanje omemb vnesite vsaj en ID uporabnika Discorda.',
+  'lumen.notifications.discordIdTip':
+    'V vsako vrstico vnesite en ID uporabnika. Strežnik določa, kateri dogodki lahko sprožijo omembe.',
+  'lumen.notifications.emailDisabled':
+    'E-poštna obvestila so na tem strežniku onemogočena.',
+  'lumen.notifications.keepKey': 'Obdrži ključ',
+  'lumen.notifications.keepPushbulletToken':
+    'Žeton za dostop je nastavljen. Če ga želite obdržati, pustite polje za zamenjavo prazno.',
+  'lumen.notifications.keepPushoverCredentials':
+    'Če želite obdržati nastavljene poverilnice, pustite polja zanje prazna.',
+  'lumen.notifications.loadFailure':
+    'Nastavitev obvestil ni bilo mogoče naložiti.',
+  'lumen.notifications.loading': 'Nalaganje nastavitev obvestil…',
+  'lumen.notifications.loadingBrowserDevices': 'Nalaganje brskalnikov…',
+  'lumen.notifications.openBot': 'Odpri @{bot}',
+  'lumen.notifications.optionalForumTopic': 'Neobvezno za forumske teme.',
+  'lumen.notifications.publicKeyConfigured':
+    'Javni ključ za e-poštna obvestila je nastavljen.',
+  'lumen.notifications.publicKeyRemoved': 'Javni ključ je odstranjen.',
+  'lumen.notifications.publicKeySaveFailure':
+    'Javnega ključa ni bilo mogoče shraniti. Poskusite znova.',
+  'lumen.notifications.publicKeySaved': 'Javni ključ je shranjen.',
+  'lumen.notifications.pushoverSounds': 'Zvoki obvestil Pushover',
+  'lumen.notifications.registerThisBrowser': 'Registriraj ta brskalnik',
+  'lumen.notifications.registeredAt': 'Registrirano: {date}',
+  'lumen.notifications.removeBrowserBody':
+    '{device} ne bo več prejemal potisnih obvestil SeerrNG.',
+  'lumen.notifications.removeBrowserTitle': 'Želite odstraniti ta brskalnik?',
+  'lumen.notifications.removePublicKey': 'Odstrani javni ključ',
+  'lumen.notifications.removePushbulletToken':
+    'Odstrani žeton in izklopi obvestila Pushbullet',
+  'lumen.notifications.removePushoverCredentials':
+    'Odstrani poverilnice in izklopi obvestila Pushover',
+  'lumen.notifications.replacementAccessToken': 'Novi žeton za dostop',
+  'lumen.notifications.replacementApplicationToken': 'Novi žeton aplikacije',
+  'lumen.notifications.replacementPublicKey': 'Nadomestni javni ključ OpenPGP',
+  'lumen.notifications.replacementUserKey':
+    'Nadomestni ključ uporabnika ali skupine',
+  'lumen.notifications.saveDiscord': 'Shrani nastavitve za Discord',
+  'lumen.notifications.savePreferences': 'Shrani nastavitve za {label}',
+  'lumen.notifications.savePublicKey': 'Shrani javni ključ',
+  'lumen.notifications.savePushbullet': 'Shrani nastavitve za Pushbullet',
+  'lumen.notifications.savePushover': 'Shrani nastavitve za Pushover',
+  'lumen.notifications.saveTelegram': 'Shrani nastavitve za Telegram',
+  'lumen.notifications.saving': 'Shranjevanje…',
+  'lumen.notifications.telegramEvents':
+    'Izberite dogodke, za katere želite prejemati obvestila v Telegramu.',
+  'lumen.notifications.telegramStartChat':
+    'Preden omogočite obvestila, začnite pogovor z nastavljenim botom v Telegramu.',
+  'lumen.notifications.thisBrowser': 'Ta brskalnik',
+  'lumen.notifications.validationPushoverCredentials':
+    'Za obvestila o dogodkih prek storitve Pushover vnesite 30-mestni žeton aplikacije in ključ uporabnika ali skupine.',
+  'lumen.override.cancel': 'Prekliči',
+  'lumen.override.choice.languageProfileId': 'Jezikovni profil',
+  'lumen.override.choice.profileId': 'Profil kakovosti',
+  'lumen.override.choice.rootFolder': 'Korenska mapa',
+  'lumen.override.chooseAddRemove': 'Izberite dodajanje ali odstranjevanje',
+  'lumen.override.chooseService': 'Izberite storitev',
+  'lumen.override.conditionHelp':
+    'Izpolnjeni morajo biti vsi vneseni pogoji. Več vrednosti ločite z vejicami.',
+  'lumen.override.delete': 'Izbriši pravilo',
+  'lumen.override.deleteBody':
+    'To pravilo za prihodnje zahteve ne bo več veljalo.',
+  'lumen.override.deleteFailed':
+    'Pravila za preglasitev nastavitev zahtev ni bilo mogoče izbrisati.',
+  'lumen.override.deleteConfirmFailure':
+    'Strežnik ni potrdil izbrisa pravila. Ne zaprite tega okna in poskusite znova.',
+  'lumen.override.deleteTitle': 'Izbriši pravilo preglasitve',
+  'lumen.override.destinationChoices': 'možnosti cilja',
+  'lumen.override.destinationLoadError':
+    'Možnosti cilja ni bilo mogoče naložiti',
+  'lumen.override.edit': 'Uredi pravilo',
+  'lumen.override.editRuleId': 'Uredi pravilo {id}',
+  'lumen.override.empty':
+    'Ni nastavljenih pravil za preglasitev nastavitev zahtev.',
+  'lumen.override.field.genre': 'Žanri',
+  'lumen.override.field.keywords': 'Ključne besede',
+  'lumen.override.field.language': 'Jeziki',
+  'lumen.override.field.languageProfileId': 'ID jezikovnega profila',
+  'lumen.override.field.productionCountries': 'Države produkcije',
+  'lumen.override.field.profileId': 'ID profila kakovosti',
+  'lumen.override.field.rootFolder': 'Korenska mapa',
+  'lumen.override.field.tags': 'ID-ji oznak',
+  'lumen.override.field.users': 'ID-ji uporabnikov',
+  'lumen.override.findConditions': 'Poišči pogoje po imenu',
+  'lumen.override.findKeywords': 'Poišči ključne besede',
+  'lumen.override.findUsers': 'Poišči uporabnike',
+  'lumen.override.genre': 'Žanr',
+  'lumen.override.language': 'Jezik',
+  'lumen.override.languageCodes': 'Jezikovne kode',
+  'lumen.override.loading':
+    'Nalaganje pravil za preglasitev nastavitev zahtev…',
+  'lumen.override.lookupLoadError': 'Nalaganje ni uspelo: {what}',
+  'lumen.override.newRule': 'Novo pravilo za preglasitev',
+  'lumen.override.previousService': 'Prej izbrana storitev',
+  'lumen.override.productionCountries': 'države produkcije',
+  'lumen.override.productionCountry': 'Država produkcije',
+  'lumen.override.productionCountryCodes': 'Kode držav produkcije',
+  'lumen.override.requiredConditionSetting':
+    'Vnesi vsaj en pogoj in vsaj eno nastavitev, ki jo želiš preglasiti.',
+  'lumen.override.retry': 'Poskusi znova',
+  'lumen.override.ruleTitle': '{service} · Pravilo {id}',
+  'lumen.override.rules': 'pravila za preglasitev nastavitev zahtev',
+  'lumen.override.rulesLoadError':
+    'Nalaganje pravil za preglasitev nastavitev zahtev ni uspelo',
+  'lumen.override.saveFailed':
+    'Pravila za preglasitev nastavitev zahtev ni bilo mogoče shraniti.',
+  'lumen.override.saveConfirmFailure':
+    'Strežnik ni potrdil, da je pravilo shranjeno. Pusti obrazec odprt in poskusi znova.',
+  'lumen.override.saveRule': 'Shrani pravilo',
+  'lumen.override.savedValue': 'Shranjena vrednost ({value})',
+  'lumen.override.searchKeywords': 'Išči ključne besede',
+  'lumen.override.searchUsers': 'Išči uporabnike',
+  'lumen.override.selected': 'izbrano',
+  'lumen.override.service': 'Storitev',
+  'lumen.override.service.lidarr': 'Lidarr',
+  'lumen.override.service.radarr': 'Radarr',
+  'lumen.override.service.readarr': 'Bookshelf',
+  'lumen.override.service.sonarr': 'Sonarr',
+  'lumen.override.serviceDefault': 'Uporabi privzeto nastavitev storitve',
+  'lumen.override.serviceLoadError': 'Nalaganje storitev {service} ni uspelo',
+  'lumen.override.serviceNames': 'imena storitev {service}',
+  'lumen.override.serviceTags': 'Oznake storitve',
+  'lumen.override.services': 'storitve {service}',
+  'lumen.override.title': 'Pravila za preglasitev nastavitev zahtev',
+  'lumen.override.tmdbGenreIds': 'ID-ji žanrov TMDB',
+  'lumen.override.tmdbKeywordIds': 'ID-ji ključnih besed TMDB',
+  'lumen.override.user': 'Uporabnik',
+  'lumen.permission.manageSettings': 'Upravljanje nastavitev',
+  'lumen.permission.vote': 'Glasovanje',
+  'lumen.playlist.backToMusic': 'Nazaj na glasbo',
+  'lumen.playlist.connect': 'Poveži Spotify',
+  'lumen.playlist.connectFailure': 'Spotifyja ni bilo mogoče povezati.',
+  'lumen.playlist.connected': 'Spotify je povezan.',
+  'lumen.playlist.disconnect': 'Prekini povezavo s Spotifyjem',
+  'lumen.playlist.disconnectFailure':
+    'Povezave s Spotifyjem ni bilo mogoče prekiniti.',
+  'lumen.playlist.disconnected': 'Povezava s Spotifyjem je prekinjena.',
+  'lumen.playlist.match.ambiguous': 'Nejasno ujemanje',
+  'lumen.playlist.match.matched': 'Najdeno ujemanje',
+  'lumen.playlist.match.unmatched': 'Brez ujemanja',
+  'lumen.playlist.noMatches': 'Ni ujemanj za pregled.',
+  'lumen.playlist.preview': 'Predogled ujemanj',
+  'lumen.playlist.reconnect': 'Znova poveži Spotify',
+  'lumen.playlist.requestAlbum': 'Zahtevaj album',
+  'lumen.playlist.requestFailure': 'Zahteve ni bilo mogoče oddati.',
+  'lumen.playlist.requestSelected': 'Zahtevaj izbrano ({count})',
+  'lumen.playlist.requestTrack': 'Zahtevaj skladbo',
+  'lumen.playlist.requested': 'Zahteva oddana',
+  'lumen.playlist.resolveFailure':
+    'Seznama predvajanja ni bilo mogoče razbrati.',
+  'lumen.playlist.sourceCount':
+    'Število skladb na izvornem seznamu predvajanja: {count}',
+  'lumen.playlist.title': 'Uvozi seznam predvajanja',
+  'lumen.playlist.trackRequests': 'Zahteve za skladbe',
+  'lumen.playlist.urlLabel': 'URL seznama predvajanja v Spotifyju ali YouTubu',
+  'lumen.providerDiscovery.accessHelp':
+    'Preveri, ali je ponudnik omogočen in povezan s tvojim računom.',
+  'lumen.providerDiscovery.discover': 'Odkrij',
+  'lumen.providerDiscovery.exploreFranchise': 'Razišči franšizo',
+  'lumen.providerDiscovery.feed': 'Vir ponudnika',
+  'lumen.providerDiscovery.feed.anilistLibrary': 'AniList: knjižnica',
+  'lumen.providerDiscovery.feed.anilistNextSeason': 'AniList: naslednja sezona',
+  'lumen.providerDiscovery.feed.anilistPopular': 'AniList: priljubljeno',
+  'lumen.providerDiscovery.feed.anilistTop': 'AniList: najbolje ocenjeno',
+  'lumen.providerDiscovery.feed.anilistTrending': 'AniList: v trendu',
+  'lumen.providerDiscovery.feed.mdblistPublicList': 'MDBList: javni seznam',
+  'lumen.providerDiscovery.feed.traktHistory': 'Trakt: zgodovina ogledov',
+  'lumen.providerDiscovery.feed.traktMovieRecommendations':
+    'Trakt: priporočeni filmi',
+  'lumen.providerDiscovery.feed.traktSeriesRecommendations':
+    'Trakt: priporočene serije',
+  'lumen.providerDiscovery.feed.traktWatchlist': 'Trakt: seznam za ogled',
+  'lumen.providerDiscovery.linkedAccounts': 'Povezani računi',
+  'lumen.providerDiscovery.listReference': 'Sklic na seznam MDBList',
+  'lumen.providerDiscovery.loading': 'Nalaganje vira…',
+  'lumen.providerDiscovery.match.curated': 'Izbrano ujemanje',
+  'lumen.providerDiscovery.match.externalId': 'Ujemanje po ID-ju iz kataloga',
+  'lumen.providerDiscovery.match.personal': 'Osebno ujemanje',
+  'lumen.providerDiscovery.movie': 'Film',
+  'lumen.providerDiscovery.nextPage': 'Naslednja stran',
+  'lumen.providerDiscovery.noCatalogueMatch': 'Ni ujemanja v katalogu',
+  'lumen.providerDiscovery.noStableId':
+    'Ta naslov pri ponudniku nima stalnega ID-ja, potrebnega za shranjevanje ujemanja.',
+  'lumen.providerDiscovery.noTitles': 'Na tej strani ni naslovov.',
+  'lumen.providerDiscovery.noUnmatchedTitles':
+    'Na tej strani ni naslovov brez ujemanja.',
+  'lumen.providerDiscovery.openList': 'Odpri seznam',
+  'lumen.providerDiscovery.pageNumber': 'Stran {page}',
+  'lumen.providerDiscovery.pages': 'Strani ponudnikovega vira',
+  'lumen.providerDiscovery.previousPage': 'Prejšnja stran',
+  'lumen.providerDiscovery.reconnectProvider': 'Znova poveži ponudnika',
+  'lumen.providerDiscovery.retryCountdown': 'Ponovni poskus čez {seconds} s.',
+  'lumen.providerDiscovery.series': 'Serije',
+  'lumen.providerDiscovery.title': 'Razišči ponudbo',
+  'lumen.providerDiscovery.unmatchedMany':
+    'Na tej strani je toliko naslovov brez ujemanja: {count}',
+  'lumen.providerDiscovery.unmatchedOne':
+    'Na tej strani je {count} naslov brez ujemanja',
+  'lumen.providerDiscovery.unmatchedOnly': 'Samo brez ujemanja',
+  'lumen.providerDiscovery.what': 'ponudnikov vir',
+  'lumen.providerFailure.reconnect': 'Znova poveži ponudnika',
+  'lumen.providerFailure.retryCountdown': 'Ponovni poskus čez {seconds} s.',
+  'lumen.recordings.active': 'Aktivno',
+  'lumen.recordings.allStatuses': 'Vsa stanja',
+  'lumen.recordings.checking': 'Preverjanje TV v živo…',
+  'lumen.recordings.countSummary': 'Posneto: {completed} · Neuspešno: {failed}',
+  'lumen.recordings.emptyView': 'V tem pogledu ni posnetkov.',
+  'lumen.recordings.followUpdateFailed':
+    'Spremljanja ekipe ni bilo mogoče posodobiti.',
+  'lumen.recordings.keep': 'Nadaljuj snemanje',
+  'lumen.recordings.liveTvStatus': 'Stanje TV v živo',
+  'lumen.recordings.loading': 'Nalaganje posnetkov…',
+  'lumen.recordings.statusLoadError':
+    'Stanja TV v živo ni bilo mogoče naložiti.',
+  'lumen.recordings.loadingSchedules': 'Nalaganje razporedov ekip…',
+  'lumen.recordings.loadingTeams': 'Nalaganje ekip, ki jih spremljaš…',
+  'lumen.recordings.maxFollowedTeams': 'Spremljaš lahko največ 20 ekip.',
+  'lumen.recordings.refresh': 'Osveži posnetke',
+  'lumen.recordings.scope': 'Obseg',
+  'lumen.recordings.statusFilter': 'Filter po stanju',
+  'lumen.recordings.teamSchedules': 'razporedi ekip',
+  'lumen.recordings.updated': 'Posnetek je bil posodobljen.',
+  'lumen.relatedVideo.backToDetails': 'Nazaj na podrobnosti',
+  'lumen.relatedVideo.empty': 'Ni najdenih naslovov',
+  'lumen.relatedVideo.recommendations': 'Priporočila',
+  'lumen.relatedVideo.similarMovies': 'Podobni filmi',
+  'lumen.relatedVideo.similarSeries': 'Podobne serije',
+  'lumen.relatedVideo.what': 'sorodni naslovi',
+  'lumen.requestHistory.attempt': 'Poskus {count}',
+  'lumen.requestHistory.audiobook': 'Zvočna knjiga',
+  'lumen.requestHistory.changeRequest': 'Spremeni',
+  'lumen.requestHistory.currentStatus': 'Trenutno stanje: {status}',
+  'lumen.requestHistory.downloadedSize': 'Preneseno: {complete} od {total}',
+  'lumen.requestHistory.ebook': 'E-knjiga',
+  'lumen.requestHistory.episodes': 'Epizode {episodes}',
+  'lumen.requestHistory.estimatedCompletion': 'Predvideni čas dokončanja',
+  'lumen.requestHistory.findDownloadFiles': 'Poišči prenesene datoteke',
+  'lumen.requestHistory.importPending': 'čaka na uvoz',
+  'lumen.requestHistory.invalid':
+    'Neveljaven odgovor pri pridobivanju zgodovine zahteve.',
+  'lumen.requestHistory.item': 'zgodovina zahteve',
+  'lumen.requestHistory.loading': 'Nalaganje zgodovine zahteve…',
+  'lumen.requestHistory.mediaRemoveFailed':
+    'Upravljane kopije ni bilo mogoče odstraniti.',
+  'lumen.requestHistory.mediaRemoved':
+    'Upravljana kopija je bila odstranjena. Zgodovina zahteve je ohranjena.',
+  'lumen.requestHistory.nextAttempt': 'Naslednji poskus',
+  'lumen.requestHistory.noHistory': 'Za to zahtevo še ni zapisov v zgodovini.',
+  'lumen.requestHistory.ofAttempts': 'od {count}',
+  'lumen.requestHistory.openTitle': 'Odpri naslov',
+  'lumen.requestHistory.overQuota': 'Kvota presežena',
+  'lumen.requestHistory.refresh': 'Osveži stanje',
+  'lumen.requestHistory.removeManagedCopy': 'Odstrani iz storitve',
+  'lumen.requestHistory.removeRequest': 'Odstrani',
+  'lumen.requestHistory.requestNumber': 'Zahteva št. {id}',
+  'lumen.requestHistory.requestedSeasons': 'Zahtevane sezone',
+  'lumen.requestHistory.showingLatest':
+    'Prikaz najnovejših dogodkov: {shown} od {total}.',
+  'lumen.requestHistory.unknown': 'Neznano',
+  'lumen.requestHistory.unknownTitle': 'ta element',
+  'lumen.requestLimits.adult': 'Za odrasle',
+  'lumen.requestLimits.book': 'Knjige',
+  'lumen.requestLimits.comic': 'Stripi',
+  'lumen.requestLimits.loadError': 'Omejitev zahtev ni bilo mogoče naložiti',
+  'lumen.requestLimits.loading': 'Nalaganje omejitev zahtev…',
+  'lumen.requestLimits.lower': 'omejitve zahtev',
+  'lumen.requestLimits.magazine': 'Revije',
+  'lumen.requestLimits.movie': 'Filmi',
+  'lumen.requestLimits.music': 'Glasba',
+  'lumen.requestLimits.noLimit': 'Brez omejitve',
+  'lumen.requestLimits.period': 'Vsakih {count} dni',
+  'lumen.requestLimits.remaining': 'od {count} še na voljo',
+  'lumen.requestLimits.software': 'Programska oprema',
+  'lumen.requestLimits.title': 'Omejitve zahtev',
+  'lumen.requestLimits.tv': 'Sezone',
+  'lumen.requestMapping.cancel': 'Prekliči',
+  'lumen.requestMapping.chooseSeason': 'Izberi sezono',
+  'lumen.requestMapping.chooseSeries': 'Izberi serijo v Sonarrju',
+  'lumen.requestMapping.explanation':
+    'Vsako zahtevano sezono iz TMDB poveži z ustrezno sezono v TVDB ali po izbranem vrstnem redu v Sonarrju.',
+  'lumen.requestMapping.lookupFailed':
+    'Ustreznih serij iz Sonarrja ni bilo mogoče naložiti.',
+  'lumen.requestMapping.noSeries':
+    'Za to zahtevo v Sonarrju ni bilo mogoče najti ustrezne serije.',
+  'lumen.requestMapping.numberedSeason': 'Sezona {season}',
+  'lumen.requestMapping.open': 'Poveži sezone',
+  'lumen.requestMapping.order': 'Vrstni red v Sonarrju',
+  'lumen.requestMapping.saveFailed':
+    'Povezav ni bilo mogoče shraniti ali zahteve znova poslati.',
+  'lumen.requestMapping.seasonsFailed':
+    'Seznama sezon v TVDB ni bilo mogoče preveriti.',
+  'lumen.requestMapping.series': 'Serija v Sonarrju',
+  'lumen.requestMapping.specials': 'Sezona 0 (posebne epizode)',
+  'lumen.requestMapping.submit': 'Poveži sezone in ponovi zahtevo',
+  'lumen.requestMapping.success':
+    'Povezave med sezonami so shranjene, zahteva pa je bila znova poslana.',
+  'lumen.requestMapping.title': 'Poveži sezone TV-serije',
+  'lumen.requestMapping.tmdbSeason': 'TMDB S{season}',
+  'lumen.requestMapping.tmdbSeasonAccessible': 'Sezona {season} v TMDB',
+  'lumen.requestService.approvalConfirmFailed':
+    'Posodobitve te zahteve za zvočno knjigo ni bilo mogoče potrditi. Pred ponovnim poskusom preveri stanje zahteve.',
+  'lumen.requestService.approvalFailed':
+    'Zahteve za zvočno knjigo ni bilo mogoče posodobiti.',
+  'lumen.requestService.approvalLoadError':
+    'Odobritev zahtev za zvočne knjige ni bilo mogoče naložiti',
+  'lumen.requestService.approvalWhat': 'odobritve zahtev za zvočne knjige',
+  'lumen.requestService.approvals':
+    'Zahteve za zvočne knjige, ki čakajo na odobritev',
+  'lumen.requestService.approve': 'Odobri',
+  'lumen.requestService.approveTitle': 'Odobri zahtevo za {title}',
+  'lumen.requestService.checkApprovalTitle': 'Preveri stanje za {title}',
+  'lumen.requestService.checkStatus': 'Preveri stanje',
+  'lumen.requestService.available': 'na voljo',
+  'lumen.requestService.credentialsRequired':
+    'Za omogočeno povezavo sta potrebna ime gostitelja in {credential}.',
+  'lumen.requestService.dashboard': 'Nadzorna plošča za pridobivanje vsebin',
+  'lumen.requestService.dashboard.activeDownloads': 'Aktivni prenosi',
+  'lumen.requestService.dashboard.metrics': 'Kazalniki',
+  'lumen.requestService.dashboard.recentRequests': 'Nedavne zahteve',
+  'lumen.requestService.dashboardLoadError':
+    'Nadzorne plošče za pridobivanje vsebin ni bilo mogoče naložiti',
+  'lumen.requestService.dashboardWhat':
+    'nadzorna plošča za pridobivanje vsebin',
+  'lumen.requestService.deny': 'Zavrni',
+  'lumen.requestService.denyTitle': 'Zavrni {title}',
+  'lumen.requestService.discard': 'Zavrzi spremembe',
+  'lumen.requestService.enableRequests': 'Omogoči zahteve prek {name}',
+  'lumen.requestService.feature.libraryHealth': 'Popravki albumov',
+  'lumen.requestService.feature.songId': 'SongID',
+  'lumen.requestService.feature.wishlist': 'Zahteve za skladbe',
+  'lumen.requestService.field.baseUrl': 'Osnovni URL',
+  'lumen.requestService.field.hostname': 'Ime gostitelja ali naslov IP',
+  'lumen.requestService.field.searchFilter': 'Iskalni filter',
+  'lumen.requestService.https': 'Uporabi HTTPS',
+  'lumen.requestService.loading': 'Nalaganje nastavitev za {name}…',
+  'lumen.requestService.loadingApprovals': 'Nalaganje zahtev za zvočne knjige…',
+  'lumen.requestService.loadingDashboard':
+    'Nalaganje nadzorne plošče za pridobivanje vsebin…',
+  'lumen.requestService.noApprovals':
+    'Nobena zahteva za zvočne knjige ne čaka na odobritev.',
+  'lumen.requestService.port': 'Vrata',
+  'lumen.requestService.readmeConnected':
+    'Povezava z ReadMeABook je vzpostavljena.',
+  'lumen.requestService.readmeConnection': 'Povezava z ReadMeABook',
+  'lumen.requestService.removeSaved': 'Odstrani shranjeno',
+  'lumen.requestService.retry': 'Poskusi znova',
+  'lumen.requestService.save': 'Shrani spremembe',
+  'lumen.requestService.saveFailed':
+    'Nastavitev za {name} ni bilo mogoče shraniti.',
+  'lumen.requestService.saved': 'Nastavitve za {name} so shranjene.',
+  'lumen.requestService.savedKey': 'Shranjeni ključ',
+  'lumen.requestService.secret.key': 'Ključ API',
+  'lumen.requestService.secret.token': 'Žeton API',
+  'lumen.requestService.settingsLoadError':
+    'Nastavitev za {name} ni bilo mogoče naložiti',
+  'lumen.requestService.settingsWhat': 'nastavitve za {name}',
+  'lumen.requestService.soulseekConnected':
+    'Povezava s slskdN {version} je vzpostavljena.',
+  'lumen.requestService.soulseekConnection': 'Povezava s slskdN',
+  'lumen.requestService.soulseekHelp':
+    'Za zahteve za skladbe uporabi ključ API za slskdN z dovoljenjem za branje in pisanje. SongID zahteva skrbniški ključ.',
+  'lumen.requestService.test': 'Preizkusi povezavo',
+  'lumen.requestService.testFailed':
+    'Povezave s storitvijo {name} ni bilo mogoče preizkusiti.',
+  'lumen.requestService.title': 'Nastavitve za {name}',
+  'lumen.requestService.unavailable': 'ni na voljo',
+  'lumen.resetPassword.backToSignIn': 'Nazaj na prijavo',
+  'lumen.resetPassword.confirmPassword': 'Potrdite geslo',
+  'lumen.resetPassword.email': 'E-poštni naslov',
+  'lumen.resetPassword.emailUnavailable':
+    'Pošiljanje e-pošte za ponastavitev gesla ni na voljo. Obrnite se na skrbnika.',
+  'lumen.resetPassword.newPassword': 'Novo geslo',
+  'lumen.resetPassword.passwordReset': 'Vaše geslo je bilo ponastavljeno.',
+  'lumen.resetPassword.passwordsMustMatch': 'Gesli se morata ujemati.',
+  'lumen.resetPassword.requestAction': 'Pošlji povezavo po e-pošti',
+  'lumen.resetPassword.requestFailure':
+    'Povezave za ponastavitev ni bilo mogoče zahtevati. Poskusite znova.',
+  'lumen.resetPassword.requestNewLink': 'Zahtevaj novo povezavo',
+  'lumen.resetPassword.requested':
+    'Če je s tem e-poštnim naslovom povezan račun, boste prejeli povezavo za ponastavitev gesla.',
+  'lumen.resetPassword.resetAction': 'Ponastavi geslo',
+  'lumen.resetPassword.resetFailure':
+    'Gesla ni bilo mogoče ponastaviti. Poskusite znova ali zahtevajte novo povezavo.',
+  'lumen.resetPassword.title': 'Ponastavitev gesla',
+  'lumen.resetPassword.tooManyAttempts':
+    'Preveč poskusov. Počakajte nekaj trenutkov in poskusite znova.',
+  'lumen.savedConnectionHost.choose': 'Izberite shranjenega gostitelja',
+  'lumen.savedConnectionHost.label': 'Gostitelj shranjene povezave',
+  'lumen.search.bestMatch': 'Najboljše ujemanje',
+  'lumen.search.bookSeries': 'Knjižne serije',
+  'lumen.search.browse': 'Brskaj',
+  'lumen.search.clear': 'Počisti',
+  'lumen.search.clearFilters': 'Počisti filtre za odkrivanje',
+  'lumen.search.comingSoon': 'Kmalu na voljo',
+  'lumen.search.failed': 'Iskanje ni uspelo',
+  'lumen.search.heading': 'Iskanje',
+  'lumen.search.inScope': 'Področje: {scope}',
+  'lumen.search.nextPage': 'Naslednja stran',
+  'lumen.search.noDiscoveryResults':
+    'Noben naslov ne ustreza tem filtrom za odkrivanje.',
+  'lumen.search.noMatches': 'Ni zadetkov za »{term}«',
+  'lumen.search.noScopeMatches': '{scope}: ni zadetkov za »{term}«',
+  'lumen.search.page': 'Stran {page}',
+  'lumen.search.placeholder.allBooksManga': 'Filmi, serije, knjige, mange…',
+  'lumen.search.placeholder.allBooksNarrators':
+    'Filmi, serije, knjige, pripovedovalci…',
+  'lumen.search.placeholder.allVideo': 'Filmi in serije…',
+  'lumen.search.placeholder.allVideoComics': 'Filmi, serije, stripi…',
+  'lumen.search.placeholder.comics': 'Išči stripe in mange…',
+  'lumen.search.placeholder.scope': 'Išči v kategoriji {scope}…',
+  'lumen.search.previousPage': 'Prejšnja stran',
+  'lumen.search.providerFailed':
+    'Eden od ponudnikov iskanja se ni odzval. Poskusite znova.',
+  'lumen.search.recent': 'Nedavna iskanja',
+  'lumen.search.resultPages': 'Strani z rezultati iskanja',
+  'lumen.search.retry': 'Poskusi znova',
+  'lumen.search.scope.all': 'Vse',
+  'lumen.search.scope.audio': 'Zvočne knjige',
+  'lumen.search.scope.author': 'Avtorji',
+  'lumen.search.scope.comic': 'Stripi in mange',
+  'lumen.search.scope.ebook': 'Knjige',
+  'lumen.search.scope.magazine': 'Revije',
+  'lumen.search.scope.movie': 'Filmi',
+  'lumen.search.scope.music': 'Glasba',
+  'lumen.search.scope.sports': 'Šport',
+  'lumen.search.scope.tv': 'Serije',
+  'lumen.search.searchEverything': 'Išči povsod',
+  'lumen.search.searchIn': 'Išči v',
+  'lumen.search.searching': 'Iskanje…',
+  'lumen.search.section.albums': 'Albumi',
+  'lumen.search.section.artists': 'Izvajalci',
+  'lumen.search.section.audiobooks': 'Zvočne knjige',
+  'lumen.search.section.authors': 'Avtorji',
+  'lumen.search.section.books': 'Knjige',
+  'lumen.search.section.booksAndAudiobooks': 'Knjige in zvočne knjige',
+  'lumen.search.section.collections': 'Zbirke',
+  'lumen.search.section.comicsManga': 'Stripi in mange',
+  'lumen.search.section.leagues': 'Lige',
+  'lumen.search.section.magazines': 'Revije',
+  'lumen.search.section.movies': 'Filmi',
+  'lumen.search.section.people': 'Osebe',
+  'lumen.search.section.series': 'Serije',
+  'lumen.search.software': 'Programska oprema',
+  'lumen.search.sort.artist.asc': 'Izvajalec A–Ž',
+  'lumen.search.sort.artist.desc': 'Izvajalec Ž–A',
+  'lumen.search.sort.author.asc': 'Avtor A–Ž',
+  'lumen.search.sort.author.desc': 'Avtor Ž–A',
+  'lumen.search.sort.date.asc': 'Najprej najstarejši',
+  'lumen.search.sort.date.desc': 'Najprej najnovejši',
+  'lumen.search.sort.director.asc': 'Režiser A–Ž',
+  'lumen.search.sort.director.desc': 'Režiser Ž–A',
+  'lumen.search.sort.publisher.asc': 'Založnik A–Ž',
+  'lumen.search.sort.publisher.desc': 'Založnik Ž–A',
+  'lumen.search.sort.rating.asc': 'Najprej najslabše ocenjeni',
+  'lumen.search.sort.rating.desc': 'Najvišje ocenjeno',
+  'lumen.search.sort.title.asc': 'Naslov od A do Ž',
+  'lumen.search.sort.title.desc': 'Naslov od Ž do A',
+  'lumen.search.sort.writer.asc': 'Pisec od A do Ž',
+  'lumen.search.sort.writer.desc': 'Pisec od Ž do A',
+  'lumen.search.sortGroup.artist': 'Izvajalec',
+  'lumen.search.sortGroup.author': 'Avtor',
+  'lumen.search.sortGroup.date': 'Datum',
+  'lumen.search.sortGroup.director': 'Režiser',
+  'lumen.search.sortGroup.publisher': 'Založnik',
+  'lumen.search.sortGroup.rating': 'Ocena',
+  'lumen.search.sortGroup.title': 'Naslov',
+  'lumen.search.sortGroup.writer': 'Pisec',
+  'lumen.search.sortResults': 'Razvrsti rezultate',
+  'lumen.search.trending': 'Priljubljeno ta teden',
+  'lumen.search.tryFewerWords':
+    'Poskusi z manj besedami ali vnesi ime avtorja ali pripovedovalca.',
+  'lumen.search.viewAllSeries': 'Prikaži vse rezultate za serije',
+  'lumen.servarr.addService': 'Dodaj {service}',
+  'lumen.servarr.addTitle': 'Dodaj storitev {service}',
+  'lumen.servarr.all': 'Vse',
+  'lumen.servarr.anime': 'Anime',
+  'lumen.servarr.animeLanguageProfile': 'Jezikovni profil za anime',
+  'lumen.servarr.animeQualityProfile': 'Profil kakovosti za anime',
+  'lumen.servarr.animeRequestTags': 'Oznake zahtev za anime',
+  'lumen.servarr.animeRootFolder': 'Korenska mapa za anime',
+  'lumen.servarr.animeSeriesType': 'Vrsta serije za anime',
+  'lumen.servarr.announced': 'Napovedano',
+  'lumen.servarr.audiobook': 'Zvočna knjiga',
+  'lumen.servarr.automatic': 'Samodejno',
+  'lumen.servarr.backend': 'Zaledni sistem',
+  'lumen.servarr.bindery': 'Bindery',
+  'lumen.servarr.binderyMappings': 'Preslikave uporabnikov za Bindery (JSON)',
+  'lumen.servarr.bookFormat': 'Oblika knjige',
+  'lumen.servarr.bookorbitPassword': 'Geslo za BookOrbit',
+  'lumen.servarr.bookorbitPasswordOrKey': 'Geslo ali ključ API za BookOrbit',
+  'lumen.servarr.bookorbitUsername': 'Uporabniško ime za BookOrbit',
+  'lumen.servarr.bookorbitUsernameOptional':
+    'Uporabniško ime za BookOrbit (pri uporabi ključa API pusti prazno)',
+  'lumen.servarr.bothFormats': 'Obe obliki',
+  'lumen.servarr.cancel': 'Prekliči',
+  'lumen.servarr.chooseFolder': 'Izberi mapo',
+  'lumen.servarr.chooseMetadataProfile': 'Izberi profil metapodatkov',
+  'lumen.servarr.chooseProfile': 'Izberi profil',
+  'lumen.servarr.configuredServices': 'Nastavljene storitve',
+  'lumen.servarr.confirmRemoval': 'Potrdi odstranitev',
+  'lumen.servarr.connection.apiKey': 'Ključ API',
+  'lumen.servarr.connection.baseUrl': 'Osnovna pot',
+  'lumen.servarr.connection.externalUrl': 'Zunanji URL',
+  'lumen.servarr.connection.hostname': 'Ime gostitelja',
+  'lumen.servarr.connection.name': 'Ime storitve',
+  'lumen.servarr.connection.port': 'Vrata',
+  'lumen.servarr.connectionVerified':
+    'Povezava s storitvijo {service} je preverjena.',
+  'lumen.servarr.daily': 'Dnevno',
+  'lumen.servarr.default': 'Privzeto',
+  'lumen.servarr.downloadQueueSize': 'Velikost čakalne vrste za prenose',
+  'lumen.servarr.ebook': 'E-knjiga',
+  'lumen.servarr.editTitle': 'Uredi storitev {service}',
+  'lumen.servarr.enableLibraryScan': 'Omogoči pregled knjižnice',
+  'lumen.servarr.enableSeasonFolders': 'Omogoči mape za posamezne sezone',
+  'lumen.servarr.excludeTagsFromSync': 'Izključi oznake iz sinhronizacije',
+  'lumen.servarr.flag.is4k': 'Strežnik 4K',
+  'lumen.servarr.flag.isDefault': 'Privzeti strežnik',
+  'lumen.servarr.flag.preventSearch': 'Preskoči samodejno iskanje',
+  'lumen.servarr.flag.requestButtonAnimeOnly':
+    'Prikaži gumb za oddajo zahteve samo pri animejih',
+  'lumen.servarr.flag.syncEnabled': 'Sinhroniziraj knjižnico',
+  'lumen.servarr.flag.tagRequests': 'Označi zahteve',
+  'lumen.servarr.flag.useSsl': 'Uporabi HTTPS',
+  'lumen.servarr.inCinemas': 'V kinu',
+  'lumen.servarr.keepService': 'Obdrži storitev',
+  'lumen.servarr.latestSeason': 'Najnovejša sezona',
+  'lumen.servarr.lazyLibrarianApiKeyHelp':
+    'Uporabi ključ API z dovoljenjem za pisanje, ki ga v LazyLibrarian najdeš pod Config → Interface.',
+  'lumen.servarr.loadingServices': 'Nalaganje storitev {service}…',
+  'lumen.servarr.mappingHelp':
+    'Poveži ID-je uporabnikov v SeerrNG z ID-ji uporabnikov v Bindery.',
+  'lumen.servarr.mappingInstructions':
+    'Vnesi objekt JSON, v katerem so ključi pozitivni celoštevilski ID-ji uporabnikov v SeerrNG, vrednosti pa ID-ji uporabnikov v Bindery.',
+  'lumen.servarr.metadataDiagnosticFallback':
+    'Diagnostičnega pregleda metapodatkov knjig ni bilo mogoče izvesti. Poskusi znova.',
+  'lumen.servarr.metadataLanguage': 'Jezik metapodatkov',
+  'lumen.servarr.metadataProfile': 'Profil metapodatkov',
+  'lumen.servarr.metadataSource': 'Vir metapodatkov: {source}',
+  'lumen.servarr.minimumAvailability': 'Najnižja stopnja razpoložljivosti',
+  'lumen.servarr.monitorNewItems': 'Spremljaj nove naslove',
+  'lumen.servarr.noServices': 'Nobena storitev {service} ni nastavljena.',
+  'lumen.servarr.none': 'Brez',
+  'lumen.servarr.official': 'Uradno',
+  'lumen.servarr.provider.backissue': 'BackIssue',
+  'lumen.servarr.provider.kapowarr': 'Kapowarr',
+  'lumen.servarr.provider.lazylibrarian': 'LazyLibrarian',
+  'lumen.servarr.provider.mylar': 'Mylar',
+  'lumen.servarr.provider.readarr': 'Knjige in zvočne knjige',
+  'lumen.servarr.provider.sportarr': 'Sportarr',
+  'lumen.servarr.providerLabel': 'Ponudnik: {provider}',
+  'lumen.servarr.qualityProfile': 'Profil kakovosti',
+  'lumen.servarr.readarrBackend':
+    'ChaptarrNG ali storitev, združljiva z Readarr',
+  'lumen.servarr.released': 'Izdano',
+  'lumen.servarr.removeConfirmation':
+    'Želite odstraniti {service} kot ciljno storitev za zahteve?',
+  'lumen.servarr.removeFallback':
+    'Storitve {service} ni bilo mogoče odstraniti.',
+  'lumen.servarr.removeConfirmFailure':
+    'Strežnik ni potrdil odstranitve storitve {service}. Pustite obrazec odprt in poskusite znova.',
+  'lumen.servarr.removeService': 'Odstrani storitev',
+  'lumen.servarr.requestButtonLabel': 'Besedilo gumba za zahtevo',
+  'lumen.servarr.requestTags': 'Oznake zahtev',
+  'lumen.servarr.retry': 'Poskusi znova',
+  'lumen.servarr.rootFolder': 'Korenska mapa',
+  'lumen.servarr.runMetadataDiagnostic': 'Zaženi diagnostiko metapodatkov',
+  'lumen.servarr.saveConfirmFailure':
+    'Strežnik ni potrdil shranjevanja nastavitev za {service}. Pustite obrazec odprt in poskusite znova.',
+  'lumen.servarr.saveFallback': 'Storitve {service} ni bilo mogoče shraniti.',
+  'lumen.servarr.saveService': 'Shrani {service}',
+  'lumen.servarr.savedKey': 'Shranjeni ključ',
+  'lumen.servarr.searchOnApproval': 'Iskanje ob odobritvi',
+  'lumen.servarr.seasonOrder': 'Vrstni red sezon',
+  'lumen.servarr.seriesLanguageProfile': 'Jezikovni profil serije',
+  'lumen.servarr.seriesType': 'Vrsta serije',
+  'lumen.servarr.services': 'storitve {service}',
+  'lumen.servarr.servicesLoadFailed':
+    'Storitev {service} ni bilo mogoče naložiti',
+  'lumen.servarr.servicesTitle': 'Storitve {service}',
+  'lumen.servarr.standard': 'Standardno',
+  'lumen.servarr.standardRootFolder': 'Uporabi standardno korensko mapo',
+  'lumen.servarr.testFallback':
+    'Storitve {service} ni bilo mogoče preizkusiti. Preverite naslov in ključ API.',
+  'lumen.servarr.testService': 'Preizkusi {service}',
+  'lumen.servarr.useDefault': 'Uporabi privzeto',
+  'lumen.shell.back': 'Nazaj',
+  'lumen.shell.backToDiscover': 'Nazaj na Odkrij',
+  'lumen.shell.mediaServerSignInRequired':
+    'Na strani »Ti« se odjavite, nato pa se znova prijavite z računom Jellyfin ali Emby, da obnovite dostop do zbirke in predvajanje.',
+  'lumen.shell.nothingHere': 'Tu ni ničesar',
+  'lumen.shell.openFullSeerrNG': 'odpri polno različico SeerrNG',
+  'lumen.shell.openYou': 'Odpri razdelek Ti',
+  'lumen.shell.or': 'ali',
+  'lumen.shell.pageMissing': 'Ta stran v Lumenu ne obstaja.',
+  'lumen.shell.pageNotFound': 'Strani ni mogoče najti',
+  'lumen.shell.searchAll': 'Išči filme, serije, knjige, pripovedovalce…',
+  'lumen.shell.searchAllWithComics': 'Išči filme, serije, knjige, mange…',
+  'lumen.shell.searchAudio': 'Išči zvočne knjige in pripovedovalce…',
+  'lumen.shell.searchBooks': 'Išči knjige in avtorje…',
+  'lumen.shell.searchComics': 'Išči stripe in mange…',
+  'lumen.shell.searchMovies': 'Išči filme…',
+  'lumen.shell.searchSeries': 'Išči serije…',
+  'lumen.shell.searchVideo': 'Išči filme in serije…',
+  'lumen.shell.searchVideoWithComics': 'Išči filme, serije, stripe…',
+  'lumen.software.apiKey': 'Ključ API',
+  'lumen.software.assignAll': 'Dodeli vse v',
+  'lumen.software.baseUrl': 'Osnovna pot',
+  'lumen.software.catalog': 'Katalog za emulacijo',
+  'lumen.software.catalogSource': 'Vir kataloga',
+  'lumen.software.connection': 'Povezava',
+  'lumen.software.datReady':
+    'Katalog DAT je pripravljen (št. sistemov: {count}).',
+  'lumen.software.discard': 'Zavrzi spremembe',
+  'lumen.software.group': 'Skupina',
+  'lumen.software.hostname': 'Ime gostitelja',
+  'lumen.software.igdbReady': 'Katalog IGDB je pripravljen.',
+  'lumen.software.loading':
+    'Nalaganje nastavitev pridobivanja programske opreme…',
+  'lumen.software.loadingMatches': 'Nalaganje ujemanj platform…',
+  'lumen.software.modern': 'Sodobno',
+  'lumen.software.noAutomaticMatch': 'Brez samodejnega ujemanja',
+  'lumen.software.operationFailed': 'Pridobivanje programske opreme ni uspelo.',
+  'lumen.software.platform': 'Platforma',
+  'lumen.software.platformMatching': 'Ujemanje platform z IGDB',
+  'lumen.software.port': 'Vrata',
+  'lumen.software.preview': 'Predogled ujemanj platform',
+  'lumen.software.removeSaved': 'Odstrani shranjeno',
+  'lumen.software.removeSteamKey': 'Odstrani shranjeni ključ Steam',
+  'lumen.software.retro': 'Retro',
+  'lumen.software.save': 'Shrani spremembe',
+  'lumen.software.saved':
+    'Nastavitve pridobivanja programske opreme so shranjene.',
+  'lumen.software.savedKey': 'Shranjeno',
+  'lumen.software.savedPlatformUnavailable':
+    'Shranjena platforma {id} ni na voljo',
+  'lumen.software.settings': 'nastavitve pridobivanja programske opreme',
+  'lumen.software.steamImport': 'Uvoz knjižnice Steam',
+  'lumen.software.steamKey': 'Ključ za Steam Web API',
+  'lumen.software.systems': 'podprti sistemi',
+  'lumen.software.test': 'Preizkusi',
+  'lumen.software.title': 'Pridobivanje programske opreme',
+  'lumen.software.unassigned': 'Brez dodelitve',
+  'lumen.software.unmatchedDat': 'Med imeni DAT brez ujemanja so: {names}.',
+  'lumen.software.useHttpsFor': 'Uporabi HTTPS za',
+  'lumen.softwareHistory.confirmAction': 'Potrdi: {action}',
+  'lumen.softwareHistory.confirmAfterNoDownload':
+    'Ni najdenih prenosov — {action}',
+  'lumen.softwareHistory.confirmCancel':
+    'Želite preklicati to zahtevo za programsko opremo?',
+  'lumen.softwareHistory.confirmDecline':
+    'Želite zavrniti to zahtevo za programsko opremo?',
+  'lumen.softwareHistory.confirmStopTracking':
+    'Želite odstraniti to zahtevo in njeno zgodovino iz SeerrNG? Prenos pri ponudniku se bo nadaljeval.',
+  'lumen.softwareHistory.confirmWithdraw':
+    'Želite umakniti to zahtevo za programsko opremo, ki je še v čakanju?',
+  'lumen.softwareHistory.keepOriginal': 'Obdrži izvirnik',
+  'lumen.softwareHistory.openPatchProject': 'Odpri projekt popravka',
+  'lumen.softwareHistory.openPatchVersion':
+    'Odpri zahtevano različico popravka',
+  'lumen.softwareHistory.replaceOriginal': 'Zamenjaj izvirnik',
+  'lumen.softwareHistory.selectionAddons': 'Izbrani dodatki',
+  'lumen.softwareHistory.selectionEdition': 'Popolna izdaja',
+  'lumen.softwareHistory.selectionManyAddons': 'Št. dodatkov: {count}',
+  'lumen.softwareHistory.selectionOneAddon': '1 dodatek',
+  'lumen.songIdentify.albums': 'Albumi',
+  'lumen.songIdentify.availability': 'razpoložljivost prepoznavanja skladb',
+  'lumen.songIdentify.availabilityFailure':
+    'Podatkov o razpoložljivosti prepoznavanja skladb ni bilo mogoče naložiti.',
+  'lumen.songIdentify.availabilityTitle': 'Prepoznavanje skladb ni na voljo',
+  'lumen.songIdentify.exactMatch': 'Točno ujemanje',
+  'lumen.songIdentify.failed': 'Prepoznavanje skladbe ni uspelo.',
+  'lumen.songIdentify.identify': 'Prepoznaj',
+  'lumen.songIdentify.identifying': 'Prepoznavanje…',
+  'lumen.songIdentify.noMatches': 'Ni najdenih posnetkov, ki bi se ujemali.',
+  'lumen.songIdentify.openAlbum': 'Odpri album',
+  'lumen.songIdentify.pollFailure':
+    'Napredka prepoznavanja ni bilo mogoče prebrati.',
+  'lumen.songIdentify.progressName': 'napredek prepoznavanja',
+  'lumen.songIdentify.progressTitle':
+    'Napredka prepoznavanja ni bilo mogoče naložiti',
+  'lumen.songIdentify.queuePosition': 'Čakanje v vrsti (mesto: {position})',
+  'lumen.songIdentify.requestFailure':
+    'Zahteve za skladbo ni bilo mogoče oddati.',
+  'lumen.songIdentify.requestTrack': 'Zahtevaj skladbo',
+  'lumen.songIdentify.requiresAccess':
+    'Za prepoznavanje skladb potrebuješ dovoljenje za oddajo zahtev za skladbe.',
+  'lumen.songIdentify.requiresService':
+    'Za prepoznavanje skladb mora skrbnik povezati slskdN.',
+  'lumen.songIdentify.retry': 'Poskusi znova',
+  'lumen.songIdentify.sourceLabel': 'Povezava ali opis',
+  'lumen.songIdentify.startFailure': 'Prepoznavanje skladbe ni uspelo.',
+  'lumen.songIdentify.title': 'Prepoznaj skladbo',
+  'lumen.songIdentify.trackRequested': 'Zahteva za skladbo je oddana',
+  'lumen.songIdentify.trackRequests': 'Zahteve za skladbe',
+  'lumen.songIdentify.tracks': 'Skladbe',
+  'lumen.soon.all': 'Vse',
+  'lumen.soon.approvalRequested':
+    'Zahteva za odobritev naslova {title} je oddana',
+  'lumen.soon.description':
+    'Oddaj zahtevo vnaprej in naslov se bo prenesel na dan izida.',
+  'lumen.soon.empty': 'Ni najdenih prihajajočih naslovov.',
+  'lumen.soon.loading': 'Nalaganje prihajajočih naslovov…',
+  'lumen.soon.media': 'Prihajajoči naslovi',
+  'lumen.soon.movie': 'Film',
+  'lumen.soon.movieTitle': 'Filmi',
+  'lumen.soon.movies': 'prihajajočih filmov',
+  'lumen.soon.request': 'Zahtevaj',
+  'lumen.soon.requestFailed': 'Oddaja zahteve ni uspela',
+  'lumen.soon.requested': 'Zahteva oddana',
+  'lumen.soon.requestedMovie':
+    'Zahteva za {title} je oddana. Naslov se bo prenesel ob izidu.',
+  'lumen.soon.series': 'prihajajočih serij',
+  'lumen.soon.seriesTitle': 'Serije',
+  'lumen.soon.showMore': 'Prikaži več {media}',
+  'lumen.soon.title': 'Kmalu na voljo',
+  'lumen.status.allInLibrary': 'V zbirki so vsi naslovi ({count})',
+  'lumen.status.blocklisted': 'Na seznamu skritih naslovov',
+  'lumen.status.complete': 'Dokončano',
+  'lumen.status.downloading': 'Prenašanje',
+  'lumen.status.downloadingPercent': 'Prenašanje: {percent} %',
+  'lumen.status.inLibrary': 'V zbirki',
+  'lumen.status.onServer': 'Na strežniku {server}',
+  'lumen.status.ownedInLibrary': 'V zbirki: {owned} od {total}',
+  'lumen.status.partlyInLibrary': 'Delno v zbirki',
+  'lumen.status.partlyOnServer': 'Delno na strežniku {server}',
+  'lumen.status.queued': 'V čakalni vrsti',
+  'lumen.status.requested': 'Zahteva oddana',
+  'lumen.status.processing': 'V obdelavi',
+  'lumen.status.shared': 'Na voljo drugim uporabnikom',
+  'lumen.streamingFilter.apply': 'Uporabi filter storitev',
+  'lumen.streamingFilter.clear': 'Počisti filter storitev',
+  'lumen.streamingFilter.exclude': 'Izključi',
+  'lumen.streamingFilter.form': 'Filter storitev pretakanja',
+  'lumen.streamingFilter.include': 'Vključi',
+  'lumen.streamingFilter.limit': 'Izberi največ 50 storitev.',
+  'lumen.streamingFilter.loading': 'Nalaganje storitev pretakanja…',
+  'lumen.streamingFilter.match': 'Ujemanje ponudnikov',
+  'lumen.streamingFilter.region': 'Regija pretakanja',
+  'lumen.streamingFilter.services': 'Storitve pretakanja',
+  'lumen.streamingFilter.selectedCount': 'Izbrano: {count}',
+  'lumen.streamingFilter.servicesLower': 'storitve pretakanja',
+  'lumen.streamingPolicy.action': 'Dejanje ob zahtevi',
+  'lumen.streamingPolicy.allowOverride':
+    'Dovoli izjeme za posamezne uporabnike',
+  'lumen.streamingPolicy.approve': 'Odobri',
+  'lumen.streamingPolicy.available': 'Na voljo v okviru naročnin uporabnika',
+  'lumen.streamingPolicy.confirmFailure':
+    'Shranjevanja pravilnika za zahteve glede pretakanja ni bilo mogoče potrditi.',
+  'lumen.streamingPolicy.description':
+    'Izvedi dejanje glede na naročnine na storitve pretakanja uporabnika, ki je oddal zahtevo.',
+  'lumen.streamingPolicy.enabled':
+    'Omogoči pravilnik za zahteve glede pretakanja',
+  'lumen.streamingPolicy.loading':
+    'Nalaganje pravilnika za zahteve glede pretakanja…',
+  'lumen.streamingPolicy.pending': 'Zahtevaj odobritev',
+  'lumen.streamingPolicy.reject': 'Zavrni',
+  'lumen.streamingPolicy.rejectionMessage': 'Sporočilo ob zavrnitvi',
+  'lumen.streamingPolicy.save': 'Shrani pravilnik za zahteve glede pretakanja',
+  'lumen.streamingPolicy.saveFailure':
+    'Pravilnika za zahteve glede pretakanja ni bilo mogoče shraniti.',
+  'lumen.streamingPolicy.saved':
+    'Pravilnik za zahteve glede pretakanja je shranjen.',
+  'lumen.streamingPolicy.title': 'Pravilnik za zahteve glede pretakanja',
+  'lumen.streamingPolicy.unavailable':
+    'Ni na voljo v okviru naročnin uporabnika',
+  'lumen.streamingPolicy.what': 'pravilnik za zahteve glede pretakanja',
+  'lumen.streamingPolicy.when': 'Ko je naslov',
+  'lumen.studioFilter.empty':
+    'Ni produkcijskih studiev, ki bi ustrezali iskanju.',
+  'lumen.studioFilter.loading': 'Iskanje produkcijskih studiev…',
+  'lumen.studioFilter.next': 'Naslednja stran studiev',
+  'lumen.studioFilter.pages': 'Strani s studii',
+  'lumen.studioFilter.previous': 'Prejšnja stran studiev',
+  'lumen.studioFilter.results': 'Rezultati iskanja studiev',
+  'lumen.studioFilter.search': 'Poišči studie',
+  'lumen.studioFilter.searchLabel': 'Poišči produkcijske studie',
+  'lumen.studioFilter.what': 'produkcijski studii',
+  'lumen.subjectTags.exclude': 'Izključi',
+  'lumen.subjectTags.include': 'Vključi',
+  'lumen.subjectTags.match': 'Ujemanje oznak',
+  'lumen.subjectTags.removeExcluded': 'Odstrani izključeno oznako {name}',
+  'lumen.subjectTags.removeIncluded': 'Odstrani vključeno oznako {name}',
+  'lumen.subjectTags.search': 'Poišči oznake',
+  'lumen.subjectTags.searchLabel': 'Poišči tematske oznake',
+  'lumen.subjectTags.selected': 'Izbrane tematske oznake',
+  'lumen.swipeHistory.allCategories': 'Vse kategorije',
+  'lumen.swipeHistory.cancel': 'Prekliči',
+  'lumen.swipeHistory.category': 'Kategorija zgodovine',
+  'lumen.swipeHistory.category.adult': 'Za odrasle',
+  'lumen.swipeHistory.category.apps': 'Aplikacije',
+  'lumen.swipeHistory.category.audiobooks': 'Zvočne knjige',
+  'lumen.swipeHistory.category.books': 'Knjige',
+  'lumen.swipeHistory.category.comics': 'Stripi',
+  'lumen.swipeHistory.category.games': 'Igre',
+  'lumen.swipeHistory.category.magazines': 'Revije',
+  'lumen.swipeHistory.category.movies': 'Filmi',
+  'lumen.swipeHistory.category.music': 'Glasba',
+  'lumen.swipeHistory.category.retroGames': 'Retro igre',
+  'lumen.swipeHistory.category.series': 'Serije',
+  'lumen.swipeHistory.category.sports': 'Šport',
+  'lumen.swipeHistory.clearHistory': 'Počisti zgodovino',
+  'lumen.swipeHistory.clearedCount': 'Število izbrisanih odločitev: {count}.',
+  'lumen.swipeHistory.confirmClearAll':
+    'Želiš iz zgodovine vseh kategorij odstraniti preskočene, ogledane in prebrane naslove?',
+  'lumen.swipeHistory.confirmClearCategory':
+    'Želiš iz zgodovine kategorije {category} odstraniti preskočene, ogledane in prebrane naslove?',
+  'lumen.swipeHistory.confirmClearHistory': 'Potrdi brisanje zgodovine',
+  'lumen.swipeHistory.empty': 'V tej kategoriji še ni odločitev.',
+  'lumen.swipeHistory.latestLimit': 'Prikazanih je zadnjih 200 odločitev.',
+  'lumen.swipeHistory.loading': 'Nalaganje zgodovine potegov…',
+  'lumen.swipeHistory.passed': 'Preskočeno',
+  'lumen.swipeHistory.requested': 'Zahtevano',
+  'lumen.swipeHistory.restore': 'Obnovi',
+  'lumen.swipeHistory.restoreSuccess': 'Naslov {title} je obnovljen.',
+  'lumen.swipeHistory.restoreTitle': 'Obnovi {title}',
+  'lumen.swipeHistory.seenOrRead': 'Ogledano ali prebrano',
+  'lumen.swipeHistory.title': 'Zgodovina potegov',
+  'lumen.swipeHistory.updateError':
+    'Zgodovine potegov ni bilo mogoče posodobiti.',
+  'lumen.swipeHistory.viewRequests': 'Poglej zahteve',
+  'lumen.swipeHistory.what': 'Zgodovina podrsov',
+  'lumen.tmdbList.discover': 'Odkrij',
+  'lumen.tmdbList.empty': 'Na tej strani ni naslovov.',
+  'lumen.tmdbList.invalidId': 'Neveljaven ID seznama TMDB.',
+  'lumen.tmdbList.loadFailed': 'Seznama TMDB ni bilo mogoče naložiti',
+  'lumen.tmdbList.nextPage': 'Naslednja stran',
+  'lumen.tmdbList.pageNumber': 'Stran {page}',
+  'lumen.tmdbList.pages': 'Strani seznama TMDB',
+  'lumen.tmdbList.previousPage': 'Prejšnja stran',
+  'lumen.tmdbList.retry': 'Poskusi znova',
+  'lumen.tmdbList.title': 'Seznam TMDB',
+  'lumen.tmdbList.what': 'seznam TMDB',
+  'lumen.trackRequests.activeOnly': 'Samo aktivne',
+  'lumen.trackRequests.allRequests': 'Vse zahteve',
+  'lumen.trackRequests.approve': 'Odobri',
+  'lumen.trackRequests.availability': 'razpoložljivost zahtev za skladbe',
+  'lumen.trackRequests.backToMusic': 'Nazaj na glasbo',
+  'lumen.trackRequests.cancelRequest': 'Prekliči zahtevo',
+  'lumen.trackRequests.confirmTitle': 'Potrdi dejanje: {action}?',
+  'lumen.trackRequests.decline': 'Zavrni',
+  'lumen.trackRequests.empty':
+    'Nobena zahteva za skladbo ne ustreza tem filtrom.',
+  'lumen.trackRequests.goBack': 'Nazaj',
+  'lumen.trackRequests.identifySong': 'Prepoznaj skladbo',
+  'lumen.trackRequests.loadFailed': 'Zahtev za skladbe ni bilo mogoče naložiti',
+  'lumen.trackRequests.loading': 'Nalaganje zahtev za skladbe…',
+  'lumen.trackRequests.myRequests': 'Moje zahteve',
+  'lumen.trackRequests.nextPage': 'Naslednja stran',
+  'lumen.trackRequests.pageNumber': 'Stran {page}',
+  'lumen.trackRequests.pages': 'Strani z zahtevami za skladbe',
+  'lumen.trackRequests.previousPage': 'Prejšnja stran',
+  'lumen.trackRequests.requestedBy': 'Zahtevo je oddal/-a {name}',
+  'lumen.trackRequests.requests': 'zahteve za skladbe',
+  'lumen.trackRequests.retry': 'Poskusi znova',
+  'lumen.trackRequests.scope': 'Obseg',
+  'lumen.trackRequests.searchCounts':
+    'Iskanja: {searches} · Zadnji zadetki: {matches}',
+  'lumen.trackRequests.showAll': 'Prikaži vse',
+  'lumen.trackRequests.status': 'Stanje',
+  'lumen.trackRequests.status.cancelled': 'Preklicano',
+  'lumen.trackRequests.status.completed': 'Preneseno',
+  'lumen.trackRequests.status.declined': 'Zavrnjeno',
+  'lumen.trackRequests.status.failed': 'Neuspešno',
+  'lumen.trackRequests.status.pending': 'Čaka na odobritev',
+  'lumen.trackRequests.status.searching': 'Iskanje',
+  'lumen.trackRequests.statusLoadFailed':
+    'Stanja zahteve za skladbo ni bilo mogoče naložiti',
+  'lumen.trackRequests.title': 'Zahteve za skladbe',
+  'lumen.trackRequests.unconfigured':
+    'Zahteve za skladbe prek Soulseek niso na voljo, dokler skrbnik ne poveže slskdN.',
+  'lumen.trackRequests.updateFailed': 'Zahteve ni bilo mogoče posodobiti.',
+  'lumen.trending.all': 'Vse',
+  'lumen.trending.daily': 'Dnevno',
+  'lumen.trending.loadError': 'Priljubljenih naslovov ni bilo mogoče naložiti',
+  'lumen.trending.loading': 'Nalaganje…',
+  'lumen.trending.media': 'Priljubljene vsebine',
+  'lumen.trending.movies': 'Filmi',
+  'lumen.trending.noTitles': 'Ni najdenih priljubljenih naslovov.',
+  'lumen.trending.series': 'Serije',
+  'lumen.trending.showMore': 'Prikaži več priljubljenih naslovov',
+  'lumen.trending.timeWindow': 'Obdobje priljubljenosti',
+  'lumen.trending.title': 'Trenutno priljubljeno',
+  'lumen.trending.weekly': 'Tedensko',
+  'lumen.tunerr.channels': 'Št. kanalov: {count}',
+  'lumen.tunerr.checking': 'Preverjanje povezave s Sportarr…',
+  'lumen.tunerr.connect': 'Poveži vire Sportarr',
+  'lumen.tunerr.connection': 'Povezava s Tunerr',
+  'lumen.tunerr.deckConnected': 'Deck je povezan.',
+  'lumen.tunerr.deckUnavailable': 'Deck ni na voljo.',
+  'lumen.tunerr.disabled': 'Onemogočeno',
+  'lumen.tunerr.discard': 'Zavrzi spremembe',
+  'lumen.tunerr.enable': 'Omogoči Tunerr',
+  'lumen.tunerr.enabled': 'Omogočeno',
+  'lumen.tunerr.eventCount': '{matched} od {total}',
+  'lumen.tunerr.feedLink': 'Povezava do vira',
+  'lumen.tunerr.feedsSynced': 'Viri Sportarr so sinhronizirani.',
+  'lumen.tunerr.field.baseUrl': 'Osnovni URL',
+  'lumen.tunerr.field.deckPort': 'Vrata za Deck',
+  'lumen.tunerr.field.guideHours': 'Obdobje sporeda (ure)',
+  'lumen.tunerr.field.guideUrl': 'URL sporeda XMLTV',
+  'lumen.tunerr.field.hostname': 'Ime gostitelja',
+  'lumen.tunerr.field.sportarrBaseUrl': 'URL za dostop do Tunerr iz Sportarr',
+  'lumen.tunerr.field.tunerPort': 'Vrata sprejemnika',
+  'lumen.tunerr.field.username': 'Uporabniško ime za Deck',
+  'lumen.tunerr.guideConnected': 'Spored je povezan.',
+  'lumen.tunerr.guideUnavailable': 'Spored ni na voljo.',
+  'lumen.tunerr.https': 'Uporabi HTTPS',
+  'lumen.tunerr.linked': 'Povezano',
+  'lumen.tunerr.loading': 'Nalaganje nastavitev za Tunerr…',
+  'lumen.tunerr.matchedEvents': 'Ujemajoči se dogodki',
+  'lumen.tunerr.missingFeatures': 'Funkcije sistema Deck, ki niso na voljo:',
+  'lumen.tunerr.needsAttention': 'Zahteva pozornost',
+  'lumen.tunerr.notConfigured': 'Ni nastavljeno',
+  'lumen.tunerr.operationFailed': 'Dejanje v Tunerrju ni uspelo.',
+  'lumen.tunerr.password': 'Geslo za Deck',
+  'lumen.tunerr.programs': 'Število oddaj: {count}',
+  'lumen.tunerr.reachable': 'Dosegljivo',
+  'lumen.tunerr.refresh': 'Osveži stanje',
+  'lumen.tunerr.removePassword': 'Odstrani shranjeno geslo',
+  'lumen.tunerr.running': 'Omogočeno',
+  'lumen.tunerr.save': 'Shrani spremembe',
+  'lumen.tunerr.saved': 'Nastavitve za Tunerr so shranjene.',
+  'lumen.tunerr.savedPassword': 'Shranjeno',
+  'lumen.tunerr.settings': 'Nastavitve za Tunerr',
+  'lumen.tunerr.sportarrFeeds': 'Viri Sportarr',
+  'lumen.tunerr.sportsAutomation': 'Avtomatizacija športnih vsebin',
+  'lumen.tunerr.stopped': 'Onemogočeno',
+  'lumen.tunerr.sync': 'Sinhroniziraj vire Sportarr',
+  'lumen.tunerr.test': 'Preveri Deck in spored',
+  'lumen.tunerr.title': 'Nastavitve za Tunerr',
+  'lumen.tunerr.tunerSource': 'Vir televizijskega signala',
+  'lumen.tunerr.unavailable': 'Ni na voljo',
+  'lumen.tunerr.unchecked': 'Ni preverjeno',
+  'lumen.tunerr.unlinked': 'Ni povezano',
+  'lumen.tunerr.unreachable': 'Nedosegljivo',
+  'lumen.tunerr.xmltvGuide': 'Spored XMLTV',
+  'lumen.tv.allMissing': 'Vse manjkajoče ({count})',
+  'lumen.tv.approved': 'Odobreno',
+  'lumen.tv.availableOthers': 'Na voljo drugim uporabnikom',
+  'lumen.tv.blocklisted': 'Na seznamu skritih naslovov',
+  'lumen.tv.cancel': 'Prekliči',
+  'lumen.tv.clear': 'Počisti',
+  'lumen.tv.collections.empty': 'Ta serija ni v nobeni zbirki v katalogu.',
+  'lumen.tv.collections.loading': 'Nalaganje zbirk za serijo…',
+  'lumen.tv.collections.title': 'Zbirke serij',
+  'lumen.tv.collections.what': 'zbirke serij',
+  'lumen.tv.entireSeries': 'Celotna serija',
+  'lumen.tv.episode': 'epizoda',
+  'lumen.tv.episodes': 'epizode',
+  'lumen.tv.episodesDuration': 'Št. epizod: {duration}',
+  'lumen.tv.everythingMissingTicked': 'Vse, česar še nimaš, je označeno.',
+  'lumen.tv.fact.createdBy': 'Ustvarjalci',
+  'lumen.tv.fact.episodeLength': 'Trajanje epizode',
+  'lumen.tv.fact.episodes': 'Epizode',
+  'lumen.tv.fact.firstAirDate': 'Datum prvega predvajanja',
+  'lumen.tv.fact.genres': 'Žanri',
+  'lumen.tv.fact.lastAired': 'Zadnje predvajanje',
+  'lumen.tv.fact.network': 'TV-mreža',
+  'lumen.tv.fact.nextEpisode': 'Naslednja epizoda',
+  'lumen.tv.fact.originalLanguage': 'Izvirni jezik',
+  'lumen.tv.fact.productionCountries': 'Države produkcije',
+  'lumen.tv.fact.seriesType': 'Vrsta serije',
+  'lumen.tv.fact.status': 'Stanje',
+  'lumen.tv.fact.stillAiring': 'Še na sporedu',
+  'lumen.tv.fact.streamingProviders': 'Ponudniki pretočnih vsebin',
+  'lumen.tv.franchise': 'Franšiza',
+  'lumen.tv.in4k': ' v 4K',
+  'lumen.tv.laterSeasonNote':
+    'Za poznejše sezone bo morda treba na povezanem medijskem strežniku do konca pogledati prejšnjo redno sezono.',
+  'lumen.tv.latestSeasonOnly': 'Samo najnovejša sezona',
+  'lumen.tv.oneSeason': '{count} sezona',
+  'lumen.tv.pickSeasons': 'Izberi sezone',
+  'lumen.tv.premieres': 'Premiera: {date}',
+  'lumen.tv.recommendations': 'Priporočila',
+  'lumen.tv.relatedTitles': 'Sorodni naslovi',
+  'lumen.tv.requestAnyway': 'Vseeno oddaj zahtevo',
+  'lumen.tv.requestApproval': 'Zaprosi za odobritev',
+  'lumen.tv.requestEntireSeries': 'Zahtevaj celotno serijo',
+  'lumen.tv.selectEntireSeries': 'Izberi celotno serijo',
+  'lumen.tv.requestMissingSeasons': 'Zahtevaj manjkajoče sezone ({count})',
+  'lumen.tv.requestMoreSeasons': 'Zahtevaj dodatne sezone ({count})',
+  'lumen.tv.requestSeason': 'Zahtevaj {count} sezono',
+  'lumen.tv.requestSeasons': 'Zahtevaj sezone ({count})',
+  'lumen.tv.requested': 'Zahteva oddana',
+  'lumen.tv.requestedBy': 'zahtevo oddal/-a: {name}',
+  'lumen.tv.requestedOn': 'dne {date}',
+  'lumen.tv.seasonCount': 'Št. sezon: {count}',
+  'lumen.tv.seasons': 'Sezone',
+  'lumen.tv.mediaServerDetails': 'Predstavnostni strežnik',
+  'lumen.tv.similar': 'Podobne serije',
+  'lumen.tv.specials': 'Posebne epizode',
+  'lumen.tv.status.everySeasonOn': 'Vse sezone na strežniku {server}',
+  'lumen.tv.status.onServer': 'Na strežniku {server}',
+  'lumen.tv.status.partlyOn': 'Delno na strežniku {server}',
+  'lumen.tv.status.partlyOnServer': 'Delno na strežniku {server}',
+  'lumen.tv.status.partlyRequestedOnServer':
+    'Delno na strežniku {server} · Zahteva oddana',
+  'lumen.tv.status.seasonRequested': 'Zahtevana je 1 sezona',
+  'lumen.tv.status.seasonsOn': 'Na strežniku {server}: {have} od {total} sezon',
+  'lumen.tv.status.seasonsRequested': 'Št. zahtevanih sezon: {count}',
+  'lumen.tv.streamingPolicy': 'Pravila za zahteve za pretočne vsebine',
+  'lumen.tv.tba': 'Še ni objavljeno',
+  'lumen.tv.tickSeasons': 'Označi sezone, ki jih želiš.',
+  'lumen.tv.untickSeasons': 'Odstrani kljukice pri sezonah, ki jih ne želiš.',
+  'lumen.tv.waitingApproval': 'Čaka na odobritev',
+  'lumen.tv.waitingForApproval': 'Čaka na odobritev',
+  'lumen.tv.watchOn': 'Glej na strežniku {server}',
+  'lumen.tv.wholeShowOnly':
+    'Na tem strežniku lahko zahtevaš le celotne serije.',
+  'lumen.tv.wholeShowTicked': 'Označena je celotna serija.',
+  'lumen.tvEpisodeRequest.alreadyAvailable': 'Že na voljo ali zahtevano',
+  'lumen.tvEpisodeRequest.approvalAnyway': 'Vseeno zaprosi za odobritev',
+  'lumen.tvEpisodeRequest.clearSelection': 'Počisti izbor',
+  'lumen.tvEpisodeRequest.close': 'Zapri',
+  'lumen.tvEpisodeRequest.collapseAll': 'Strni vse',
+  'lumen.tvEpisodeRequest.deselectAll':
+    'Odstrani iz izbora vse epizode, ki jih lahko zahtevaš',
+  'lumen.tvEpisodeRequest.deselectSeason':
+    'Odstrani iz izbora vse epizode, ki jih lahko zahtevaš ({season})',
+  'lumen.tvEpisodeRequest.empty': 'Ni najdenih epizod.',
+  'lumen.tvEpisodeRequest.episodeCount': 'Št. epizod: {count}',
+  'lumen.tvEpisodeRequest.episodes': 'epizode',
+  'lumen.tvEpisodeRequest.expandAll': 'Razširi vse',
+  'lumen.tvEpisodeRequest.latestSeason': 'Najnovejša sezona',
+  'lumen.tvEpisodeRequest.loadFailure': 'Epizod ni bilo mogoče naložiti',
+  'lumen.tvEpisodeRequest.loadFailureBody':
+    'Podrobnosti nekaterih sezon ni bilo mogoče naložiti.',
+  'lumen.tvEpisodeRequest.loadFailurePartialBody':
+    'Podrobnosti nekaterih sezon še vedno niso na voljo. Epizode iz naloženih sezon so še vedno prikazane. Poskusi znova naložiti manjkajoče podrobnosti.',
+  'lumen.tvEpisodeRequest.fullSeasonFallbackTitle':
+    'Zahtevaj celotne sezone brez podrobnosti o epizodah',
+  'lumen.tvEpisodeRequest.fullSeasonFallbackHint':
+    'Izberi sezono, ki jo želiš zahtevati v celoti. Za izbiro posameznih epizod zgoraj ponovi nalaganje.',
+  'lumen.tvEpisodeRequest.loading': 'Nalaganje epizod…',
+  'lumen.tvEpisodeRequest.open': 'Zahtevaj epizode',
+  'lumen.tvEpisodeRequest.requestAnyway': 'Vseeno zahtevaj',
+  'lumen.tvEpisodeRequest.requestApproval': 'Zaprosi za odobritev',
+  'lumen.tvEpisodeRequest.requesting': 'Pošiljanje zahteve…',
+  'lumen.tvEpisodeRequest.season': 'Sezona',
+  'lumen.tvEpisodeRequest.seasonNumber': 'Sezona {number}',
+  'lumen.tvEpisodeRequest.seasonSelected': 'Izbrano: {count}',
+  'lumen.tvEpisodeRequest.selectAll':
+    'Izberi vse epizode, ki jih je mogoče zahtevati',
+  'lumen.tvEpisodeRequest.selectAllShort': 'Izberi vse',
+  'lumen.tvEpisodeRequest.selectLatestSeason':
+    'Izberi vse epizode najnovejše sezone, ki jih je mogoče zahtevati',
+  'lumen.tvEpisodeRequest.selectSeason':
+    'Izberi vse epizode, ki jih je mogoče zahtevati (sezona: {season})',
+  'lumen.tvEpisodeRequest.selected': 'Izbrano: {count}',
+  'lumen.tvEpisodeRequest.specials': 'Posebne epizode',
+  'lumen.tvEpisodeRequest.submit': 'Zahtevaj izbrano',
+  'lumen.tvEpisodeRequest.title': 'Zahtevaj epizode',
+  'lumen.tvEpisodeRequest.title4k': 'Zahtevaj epizode v 4K',
+  'lumen.tvRequests.episodeAhead.few': '{count} epizode naprej',
+  'lumen.tvRequests.episodeAhead.one': '{count} epizoda naprej',
+  'lumen.tvRequests.episodeAhead.other': '{count} epizod naprej',
+  'lumen.tvRequests.episodeAhead.two': '{count} epizodi naprej',
+  'lumen.tvRequests.episodeOption.few': '{count} epizode',
+  'lumen.tvRequests.episodeOption.one': '{count} epizoda',
+  'lumen.tvRequests.episodeOption.other': '{count} epizod',
+  'lumen.tvRequests.episodeOption.two': '{count} epizodi',
+  'lumen.tvRequests.cancel': 'Prekliči',
+  'lumen.tvRequests.loadingAccess':
+    'Nalaganje podatkov o dostopu do zahtev za serije…',
+  'lumen.videoCredits.backToDetails': 'Nazaj na podrobnosti',
+  'lumen.videoCredits.cast': 'Igralska zasedba',
+  'lumen.videoCredits.credits': 'Zasedba in ekipa',
+  'lumen.videoCredits.crew': 'Ekipa',
+  'lumen.videoCredits.empty': 'Podatki o zasedbi in ekipi niso na voljo.',
+  'lumen.videoCredits.invalid': 'Povezava do zasedbe in ekipe ni veljavna.',
+  'lumen.videoCredits.loading': 'Nalaganje podatkov o zasedbi in ekipi…',
+  'lumen.videoCredits.viewCast': 'Prikaži zasedbo',
+  'lumen.videoCredits.viewCrew': 'Prikaži ekipo',
+  'lumen.videoCredits.what': 'zasedba in ekipa naslova',
+  'lumen.watchSessions.active': 'Aktivno',
+  'lumen.watchSessions.activeSession': 'Aktiven ogled',
+  'lumen.watchSessions.backToSessions': 'Nazaj na oglede',
+  'lumen.watchSessions.cancel': 'Prekliči',
+  'lumen.watchSessions.cancelEditing': 'Prekliči urejanje',
+  'lumen.watchSessions.confirm': 'Potrdi',
+  'lumen.watchSessions.contributeWatchlist': 'Prispevaj svoj seznam za ogled',
+  'lumen.watchSessions.copyInviteLink': 'Kopiraj povezavo do povabila',
+  'lumen.watchSessions.copyLinkFromField':
+    'Kopiraj povezavo do povabila iz polja.',
+  'lumen.watchSessions.createInviteLink': 'Ustvari povezavo do povabila',
+  'lumen.watchSessions.createSection': 'Ustvari ogled',
+  'lumen.watchSessions.createSession': 'Ustvari ogled',
+  'lumen.watchSessions.draft': 'Osnutek',
+  'lumen.watchSessions.editSettings': 'Uredi nastavitve ogleda',
+  'lumen.watchSessions.endPrompt': 'Želiš končati ogled za vse?',
+  'lumen.watchSessions.endSession': 'Končaj ogled',
+  'lumen.watchSessions.expires': 'Poteče {date}',
+  'lumen.watchSessions.fromYear': 'Od leta',
+  'lumen.watchSessions.genresCount': 'Žanri ({count} od 5)',
+  'lumen.watchSessions.genresLoadFailed':
+    'Žanrov filmov ni bilo mogoče naložiti',
+  'lumen.watchSessions.genresLoading': 'Nalaganje žanrov filmov…',
+  'lumen.watchSessions.unknownGenre': 'Žanr {id}',
+  'lumen.watchSessions.groupMatches': 'Zadetki skupine',
+  'lumen.watchSessions.highestRated': 'Najbolje ocenjeni',
+  'lumen.watchSessions.host': 'Gostitelj',
+  'lumen.watchSessions.invalidInvite':
+    'Povezava do povabila je neveljavna ali pa je potekla.',
+  'lumen.watchSessions.invitationId': 'Povabilo {id}',
+  'lumen.watchSessions.invitations': 'Povabila',
+  'lumen.watchSessions.invitationsLoadFailed':
+    'Povabil ni bilo mogoče naložiti',
+  'lumen.watchSessions.invitationsLoading': 'Nalaganje povabil…',
+  'lumen.watchSessions.inviteLink': 'Povezava do povabila',
+  'lumen.watchSessions.inviteLinkCopied': 'Povezava do povabila je kopirana.',
+  'lumen.watchSessions.inviteStatus.claimed': 'Sprejeto',
+  'lumen.watchSessions.inviteStatus.expired': 'Poteklo',
+  'lumen.watchSessions.inviteStatus.open': 'Odprto',
+  'lumen.watchSessions.inviteStatus.revoked': 'Preklicano',
+  'lumen.watchSessions.inviteUpdateFailed':
+    'Povabila ni bilo mogoče posodobiti.',
+  'lumen.watchSessions.joinFailed':
+    'Ogledu se ni bilo mogoče pridružiti. Znova odpri povabilo in poskusi še enkrat.',
+  'lumen.watchSessions.joinTitle': 'Pridruži se ogledu',
+  'lumen.watchSessions.joining': 'Pridruževanje ogledu…',
+  'lumen.watchSessions.leavePrompt':
+    'Želiš zapustiti ogled? Tvoji glasovi bodo odstranjeni. Če ostaneta manj kot dva člana, se soba zapre.',
+  'lumen.watchSessions.leaveSession': 'Zapusti ogled',
+  'lumen.watchSessions.loadFailed': 'Ogledov ni bilo mogoče naložiti',
+  'lumen.watchSessions.loadMoreMovies': 'Naloži več filmov',
+  'lumen.watchSessions.loading': 'Nalaganje ogledov…',
+  'lumen.watchSessions.matchesLoadFailed':
+    'Skupnih zadetkov ni bilo mogoče naložiti',
+  'lumen.watchSessions.matchesLoading': 'Nalaganje skupnih zadetkov…',
+  'lumen.watchSessions.memberCount': 'Število članov: {count}',
+  'lumen.watchSessions.minimumMembers':
+    'Pred začetkom se morata pridružiti vsaj dve osebi.',
+  'lumen.watchSessions.minimumRating': 'Najnižja ocena',
+  'lumen.watchSessions.mostPopular': 'Najbolj priljubljeni',
+  'lumen.watchSessions.movieGenres': 'filmske zvrsti',
+  'lumen.watchSessions.movieRanking': 'Razvrstitev filmov',
+  'lumen.watchSessions.moviesLoadFailed':
+    'Filmov za ta ogled ni bilo mogoče naložiti',
+  'lumen.watchSessions.moviesLoading': 'Nalaganje filmov za ogled…',
+  'lumen.watchSessions.newestReleases': 'Najnovejši filmi',
+  'lumen.watchSessions.nextMatches': 'Naslednji zadetki',
+  'lumen.watchSessions.noInvitations': 'Ni ustvarjenih povabil.',
+  'lumen.watchSessions.noMatches': 'Na tej strani ni skupnih zadetkov.',
+  'lumen.watchSessions.noMoviesBatch': 'V tem naboru ni več filmov.',
+  'lumen.watchSessions.noVotes': 'Še niste glasovali.',
+  'lumen.watchSessions.noneJoined': 'Niste se še pridružili nobenemu ogledu.',
+  'lumen.watchSessions.open': 'Odpri',
+  'lumen.watchSessions.openMovie': 'Odpri film',
+  'lumen.watchSessions.openMovieTitle': 'Odpri {title}',
+  'lumen.watchSessions.openSession': 'Odpri {title}',
+  'lumen.watchSessions.owner': 'Lastnik',
+  'lumen.watchSessions.pass': 'Preskoči',
+  'lumen.watchSessions.passTitle': 'Preskoči {title}',
+  'lumen.watchSessions.passed': 'Preskočeno',
+  'lumen.watchSessions.previousMatches': 'Prejšnji zadetki',
+  'lumen.watchSessions.refreshMatches': 'Osveži zadetke',
+  'lumen.watchSessions.refreshRoom': 'Osveži sobo',
+  'lumen.watchSessions.remove': 'Odstrani',
+  'lumen.watchSessions.removeMember': 'Odstrani: {name}',
+  'lumen.watchSessions.removeMemberPrompt':
+    'Želite iz tega ogleda odstraniti osebo {name}? Če ostaneta manj kot dva člana, se soba zapre.',
+  'lumen.watchSessions.retry': 'Poskusi znova',
+  'lumen.watchSessions.revoke': 'Prekliči',
+  'lumen.watchSessions.revokeInvite': 'Prekliči povabilo {id}',
+  'lumen.watchSessions.roomLoadFailed': 'Ogleda ni bilo mogoče naložiti',
+  'lumen.watchSessions.roomLoading': 'Nalaganje ogleda…',
+  'lumen.watchSessions.saveFailed': 'Ogleda ni bilo mogoče shraniti.',
+  'lumen.watchSessions.saveSettings': 'Shrani nastavitve ogleda',
+  'lumen.watchSessions.session': 'ogled',
+  'lumen.watchSessions.sessionMovies': 'filmi za ogled',
+  'lumen.watchSessions.sessionSettings': 'Nastavitve ogleda',
+  'lumen.watchSessions.sessionTitle': 'Naslov ogleda',
+  'lumen.watchSessions.sessions': 'ogledi',
+  'lumen.watchSessions.startSession': 'Začni ogled',
+  'lumen.watchSessions.title': 'Ogledi',
+  'lumen.watchSessions.toYear': 'Do leta',
+  'lumen.watchSessions.updateFailed': 'Ogleda ni bilo mogoče posodobiti.',
+  'lumen.watchSessions.voteFailed': 'Glasu ni bilo mogoče shraniti.',
+  'lumen.watchSessions.voteOnMovies': 'Glasuj za filme',
+  'lumen.watchSessions.votes': 'tvoji glasovi',
+  'lumen.watchSessions.votesLoadFailed':
+    'Tvojih glasov ni bilo mogoče naložiti',
+  'lumen.watchSessions.votesLoading': 'Nalaganje tvojih glasov…',
+  'lumen.watchSessions.waitingToStart': 'Čaka na začetek',
+  'lumen.watchSessions.wantForTitle': 'Želim si ogledati {title}',
+  'lumen.watchSessions.wantToWatch': 'Želim si ogledati',
+  'lumen.watchSessions.yourSessions': 'Tvoji ogledi',
+  'lumen.watchSessions.yourVotes': 'Tvoji glasovi',
+  'lumen.watchlist.actionAddTitle': 'Dodaj {title} na seznam za ogled',
+  'lumen.watchlist.actionAdded': 'Dodano na seznam za ogled',
+  'lumen.watchlist.actionCheckAndToggle':
+    'Preveri seznam za ogled in dodaj ali odstrani naslov',
+  'lumen.watchlist.actionConfirmFailure':
+    'Spremembe seznama za ogled ni bilo mogoče potrditi.',
+  'lumen.watchlist.actionFailure':
+    'Tvojega seznama za ogled ni bilo mogoče posodobiti',
+  'lumen.watchlist.actionRemoveTitle': 'Odstrani {title} s seznama za ogled',
+  'lumen.watchlist.actionRemoved': 'Odstranjeno s seznama za ogled',
+  'lumen.watchlist.actionUnavailable':
+    'Seznam za ogled za ta naslov ni na voljo.',
+  'lumen.watchlist.addedOrder': 'Po vrstnem redu dodajanja',
+  'lumen.watchlist.allTypes': 'Vse vrste',
+  'lumen.watchlist.alreadySaved': 'Že na seznamu za ogled',
+  'lumen.watchlist.apply': 'Uporabi filtre',
+  'lumen.watchlist.backToUser': 'Nazaj k uporabniku',
+  'lumen.watchlist.books': 'Knjige',
+  'lumen.watchlist.clear': 'Počisti filtre',
+  'lumen.watchlist.comics': 'Stripi',
+  'lumen.watchlist.discoverTitle': 'Razišči seznam za ogled',
+  'lumen.watchlist.filters': 'Filtri seznama za ogled',
+  'lumen.watchlist.filtersUnavailable':
+    'Na tem seznamu so združeni naslovi iz Plexa in SeerrNG. V tem pogledu filtri niso na voljo.',
+  'lumen.watchlist.loading': 'Nalaganje: {label}…',
+  'lumen.watchlist.magazines': 'Revije',
+  'lumen.watchlist.mediaType': 'Vrsta vsebine',
+  'lumen.watchlist.movies': 'Filmi',
+  'lumen.watchlist.music': 'Glasba',
+  'lumen.watchlist.next': 'Naslednja stran',
+  'lumen.watchlist.noTitles': 'Na tej strani ni naslovov.',
+  'lumen.watchlist.empty': 'Tvoj seznam za ogled je prazen.',
+  'lumen.watchlist.page': 'Stran {page}',
+  'lumen.watchlist.pages': 'Strani seznama za ogled',
+  'lumen.watchlist.personalTitle': 'Osebni seznam za ogled',
+  'lumen.watchlist.previous': 'Prejšnja stran',
+  'lumen.watchlist.recentlyAdded': 'Nedavno dodano',
+  'lumen.watchlist.remove': 'Odstrani',
+  'lumen.watchlist.removeFailure': 'Naslova ni bilo mogoče odstraniti',
+  'lumen.watchlist.removeTitle': 'Odstrani {title} s seznama za ogled',
+  'lumen.watchlist.removing': 'Odstranjevanje…',
+  'lumen.watchlist.search': 'Poišči naslove',
+  'lumen.watchlist.searchPlaceholder': 'Poišči naslove…',
+  'lumen.watchlist.series': 'Serije',
+  'lumen.watchlist.sortBy': 'Razvrsti po',
+  'lumen.watchlist.title': 'Seznam za ogled',
+  'lumen.watchlist.titleAZ': 'Naslov (A–Ž)',
+  'lumen.watchlist.titleFallback': 'naslov',
+  'lumen.watchlist.titleZA': 'Naslov (Ž–A)',
+  'lumen.watchlist.unavailable': 'Ta seznam za ogled ni na voljo.',
+  'lumen.watchlist.userTitle': 'Uporabnikov seznam za ogled',
+  'lumen.requests.filters.requester': 'Vlagatelj zahteve',
+  'lumen.requests.filters.previousUsers': 'Prejšnji uporabniki',
+  'lumen.requests.filters.moreUsers': 'Več uporabnikov',
+  'lumen.requests.filters.retryUsers': 'Znova naloži uporabnike',
+  'lumen.requests.filters.booksAndAudiobooks': 'Knjige in zvočne knjige',
+  'lumen.requests.filters.allFormats': 'Vsi formati',
+  'lumen.requests.filters.audiobook': 'Zvočna knjiga',
+  'lumen.requests.filters.dateAdded': 'Datum dodajanja',
+  'lumen.requests.sort.priority': 'Prednost zahteve',
+  'lumen.requests.sort.newest': 'Najprej najnovejše',
+  'lumen.requests.sort.oldest': 'Najprej najstarejše',
+  'lumen.requests.sort.updated': 'Nedavno posodobljeno',
+  'lumen.requests.sort.titleAscending': 'Naslov A–Ž',
+  'lumen.requests.sort.titleDescending': 'Naslov Ž–A',
+  'lumen.requests.page.title': 'Zahteve',
+  'lumen.requests.page.bookSeries': 'Zahteve za knjižne serije',
+  'lumen.requests.page.softwareSubtitle':
+    'Tvoje zahteve za programsko opremo in igre, od najnovejših naprej.',
+  'lumen.requests.page.softwareEveryoneSubtitle':
+    'Zahteve vseh uporabnikov za programsko opremo in igre, od najnovejših naprej.',
+  'lumen.requests.page.selectedOrderSubtitle':
+    'Zahteve vseh uporabnikov v izbranem vrstnem redu.',
+  'lumen.requests.page.prioritySubtitle':
+    'Zahteve vseh uporabnikov: najprej čakajoče, nato tiste v prenosu, na koncu najnovejše.',
+  'lumen.requests.page.everyoneSubtitle':
+    'Zahteve vseh uporabnikov, od najnovejših naprej.',
+  'lumen.requests.page.ownSubtitle':
+    'Vse tvoje zahteve, od najnovejših naprej.',
+  'lumen.requests.page.refreshing': 'Osveževanje…',
+  'lumen.requests.page.releaseToRefresh': 'Spusti za osvežitev',
+  'lumen.requests.page.pullToRefresh': 'Povleci za osvežitev',
+  'lumen.requests.page.show': 'Prikaži',
+  'lumen.requests.page.active': 'Aktivne',
+  'lumen.requests.page.ready': 'Pripravljene',
+  'lumen.requests.page.all': 'Vse',
+  'lumen.requests.page.everyone': 'Vsi uporabniki',
+  'lumen.requests.page.mySoftware': 'Moja programska oprema',
+  'lumen.requests.page.loadingEveryone': 'Nalaganje zahtev vseh uporabnikov…',
+  'lumen.requests.page.loadingOwn': 'Nalaganje tvojih zahtev…',
+  'lumen.requests.page.loadFailed': 'Zahtev ni bilo mogoče naložiti',
+  'lumen.requests.page.loadEveryoneFailed':
+    'Poskusi znova za ogled zgodovine zahtev vseh uporabnikov.',
+  'lumen.requests.page.loadOwnFailed':
+    'Poskusi znova za ogled zgodovine svojih zahtev.',
+  'lumen.requests.page.retry': 'Poskusi znova',
+  'lumen.requests.page.loadingMore': 'Nalaganje…',
+  'lumen.requests.page.showMore': 'Prikaži več',
+  'lumen.requests.page.whichRequests': 'Izbor zahtev',
+  'lumen.requests.page.softwareFilters': 'Filtri zahtev za programsko opremo',
+  'lumen.requests.page.category': 'Kategorija',
+  'lumen.requests.page.status': 'Stanje',
+  'lumen.requests.page.noRequestsYet': 'Za zdaj še ni zahtev',
+  'lumen.requests.page.nothingHere': 'Tu ni ničesar',
+  'lumen.requests.page.nobodyRequested': 'Nihče še ni oddal zahteve.',
+  'lumen.requests.page.noFilterMatches':
+    'Trenutno nobena zahteva ne ustreza temu filtru.',
+  'lumen.requests.page.nothingReady': 'Za zdaj še ni pripravljenih zahtev',
+  'lumen.requests.page.noActiveRequests': 'Ni aktivnih zahtev',
+  'lumen.requests.page.findSomething': 'Poišči kaj zase na strani',
+  'lumen.requests.page.discover': 'Odkrij',
+  'lumen.requests.page.period': '.',
+  'lumen.requests.filter.all': 'Vse',
+  'lumen.requests.filter.pending': 'V čakanju',
+  'lumen.requests.filter.processing': 'V prenosu',
+  'lumen.requests.filter.incomplete': 'Nedokončano',
+  'lumen.requests.filter.attention': 'Zahteva pozornost',
+  'lumen.requests.filter.unavailable': 'Ni na voljo',
+  'lumen.requests.filter.failed': 'Neuspešno',
+  'lumen.requests.filter.completed': 'Dokončano',
+  'lumen.requests.filter.available': 'Na voljo',
+  'lumen.requests.filter.software': 'Programska oprema',
+  'lumen.requests.actions.history': 'Zgodovina',
+  'lumen.requests.actions.cancel': 'Prekliči',
+  'lumen.requests.actions.cancelTitle': 'Želiš preklicati to zahtevo?',
+  'lumen.requests.actions.cancelBody':
+    'Naslova {title} ne bomo pridobili. Zanj lahko pozneje znova oddaš zahtevo.',
+  'lumen.requests.actions.confirmCancel': 'Prekliči zahtevo',
+  'lumen.requests.actions.keep': 'Obdrži zahtevo',
+  'lumen.requests.actions.declineTitle': 'Želiš zavrniti to zahtevo?',
+  'lumen.requests.actions.declineBody':
+    'Naslova {title} ne bomo pridobili, oseba, ki je oddala zahtevo, pa bo videla, da je bila zavrnjena.',
+  'lumen.requests.actions.confirmDecline': 'Zavrni zahtevo',
+  'lumen.requests.actions.removeRequestTitle': 'Želiš odstraniti {title}?',
+  'lumen.requests.actions.removeRequestBody':
+    'S tem trajno izbrišeš zahtevo za naslov {title}. Tega ni mogoče razveljaviti.',
+  'lumen.requests.actions.confirmRemoveRequest': 'Odstrani zahtevo',
+  'lumen.requests.actions.removeMediaTitle':
+    'Želiš odstraniti {title} iz storitve?',
+  'lumen.requests.actions.removeMediaBody':
+    'S tem odstraniš upravljano kopijo naslova {title}. Zahteva za ta naslov in njena zgodovina bosta ostali v SeerrNG.',
+  'lumen.requests.actions.confirmRemoveMedia': 'Odstrani iz storitve',
+  'lumen.requests.actions.approvedToast': 'Zahteva je odobrena',
+  'lumen.requests.actions.declinedToast': 'Zahteva je zavrnjena',
+  'lumen.requests.actions.retriedToast': 'Zahteva je znova poslana',
+  'lumen.requests.actions.removedToast': 'Zahteva je odstranjena',
+  'lumen.requests.actions.cancelledToast': 'Zahteva je preklicana',
+  'lumen.requests.actions.updateFailed': 'Zahteve ni bilo mogoče posodobiti',
+  'lumen.requests.actions.cancelFailed': 'Preklic ni uspel',
+  'lumen.status.waitingApproval': 'Čaka na odobritev',
+  'lumen.status.approved': 'Odobreno',
+  'lumen.status.searching': 'Iskanje',
+  'lumen.status.importing': 'Uvažanje',
+  'lumen.status.checkingLibrary': 'Preverjanje knjižnice',
+  'lumen.status.couldntGet': 'Vsebine ni bilo mogoče pridobiti',
+  'lumen.status.declined': 'Zavrnjeno',
+  'lumen.status.cancelled': 'Preklicano',
+  'lumen.status.unavailable': 'Ni na voljo',
+  'lumen.status.statusUnavailable': 'Stanje ni na voljo',
+  'lumen.status.differentEdition': 'V knjižnici je druga izdaja',
+  'lumen.status.on4kServer': '4K na strežniku {server}',
+  'lumen.status.overQuota': 'Kvota presežena',
+  'lumen.requests.row.autoQueued': 'Samodejno dodano v čakalno vrsto',
+  'lumen.requests.row.differentEditionDetail':
+    'V knjižnici je druga izdaja te knjige od zahtevane.',
+  'lumen.requests.row.episodeQueueAhead':
+    'Čakalna vrsta epizod · pred vami: {count}',
+  'lumen.requests.row.etaAlmostDone': 'Skoraj končano',
+  'lumen.requests.row.etaHours': 'Še približno {count} h',
+  'lumen.requests.row.etaHoursPlural': 'Še približno {count} h',
+  'lumen.requests.row.etaMinutes': 'Še približno {count} min',
+  'lumen.requests.row.newEpisodesAsTheyAir':
+    'Nove epizode se dodajajo ob predvajanju',
+  'lumen.requests.row.fewEpisodesMissing': 'Manjka nekaj epizod',
+  'lumen.requests.row.season': 'Sezona {seasons}',
+  'lumen.requests.row.seasons': 'Sezone {seasons}',
+  'lumen.requests.row.seasonsNotFound': 'Sezone {seasons} še niso najdene',
+  'lumen.requests.row.seasonNotFound': 'Sezona {seasons} še ni najdena',
+  'lumen.requests.invalidLink': 'Povezava do zahteve ni veljavna.',
+  'lumen.collectionRequest.chooseDestination': 'Izberite cilj zahteve',
+  'lumen.collectionRequest.clearSelection': 'Počisti izbor',
+  'lumen.collectionRequest.close': 'Zapri',
+  'lumen.collectionRequest.eligibility.alreadyRequested': 'Zahteva že oddana',
+  'lumen.collectionRequest.eligibility.blocklisted':
+    'Na seznamu skritih naslovov',
+  'lumen.collectionRequest.eligibility.inLibrary': 'V knjižnici',
+  'lumen.collectionRequest.eligibility.unavailable': 'Ni na voljo',
+  'lumen.collectionRequest.noFilterMatches':
+    'Noben film ne ustreza tem filtrom.',
+  'lumen.collectionRequest.noLongerInCollection': 'Ni več v tej zbirki',
+  'lumen.collectionRequest.quality': 'Kakovost',
+  'lumen.collectionRequest.requestAnyway': 'Vseeno zahtevaj ({count})',
+  'lumen.collectionRequest.requestRejected': 'Zahteva zavrnjena',
+  'lumen.collectionRequest.requestSelected': 'Zahtevaj izbrane ({count})',
+  'lumen.collectionRequest.requestSubmitted': 'Zahteva oddana',
+  'lumen.collectionRequest.resultReview':
+    'Preden poskusite znova, preglejte posamezne rezultate in osveženo zbirko.',
+  'lumen.collectionRequest.resultSummary':
+    'Oddane zahteve: {accepted} od {total}.',
+  'lumen.collectionRequest.resultUnconfirmed': 'Rezultat ni potrjen',
+  'lumen.collectionRequest.selectEligibleMovies':
+    'Izberi filme, ki jih je mogoče zahtevati',
+  'lumen.collectionRequest.submitting': 'Oddajanje zahtev…',
+  'lumen.collectionRequest.title': 'Zahtevaj zbirko',
+  'lumen.collectionRequest.verifyFailure':
+    'Zbirke ni bilo mogoče preveriti. Pred oddajo poskusite znova.',
+  'lumen.videoCollectionFilters.any': 'Vse',
+  'lumen.videoCollectionFilters.before1970': 'Pred letom 1970',
+  'lumen.videoCollectionFilters.canceled': 'Preklicano',
+  'lumen.videoCollectionFilters.clear': 'Počisti filtre',
+  'lumen.videoCollectionFilters.ended': 'Zaključena',
+  'lumen.videoCollectionFilters.genre': 'Žanr',
+  'lumen.videoCollectionFilters.group': 'Filtri zbirke',
+  'lumen.videoCollectionFilters.inProduction': 'V produkciji',
+  'lumen.videoCollectionFilters.language': 'Jezik',
+  'lumen.videoCollectionFilters.minimumRating': 'Najnižja ocena',
+  'lumen.videoCollectionFilters.pilot': 'Pilotna epizoda',
+  'lumen.videoCollectionFilters.planned': 'Načrtovana',
+  'lumen.videoCollectionFilters.releaseYear': 'Leto izida',
+  'lumen.videoCollectionFilters.returning': 'Serija se nadaljuje',
+  'lumen.videoCollectionFilters.seriesStatus': 'Stanje serije',
+  'lumen.collectionRequest.streamingPolicyBlocked':
+    'Na voljo v tvoji storitvi za pretočno predvajanje.',
+  'lumen.collectionQueue.title': 'Čakalna vrsta za zbirko',
+  'lumen.collectionQueue.description':
+    'Med gledanjem se zahteve za filme oddajajo po vrstnem redu izida s tvojimi običajnimi privzetimi nastavitvami. V nastavljeno število filmov vnaprej se štejejo tudi filmi, za katere je bila zahteva že oddana.',
+  'lumen.collectionQueue.quality': 'Kakovost',
+  'lumen.collectionQueue.existing4k': '4K (obstoječa čakalna vrsta)',
+  'lumen.collectionQueue.moviesAhead': 'Filmi vnaprej',
+  'lumen.collectionQueue.oneMovie': '1 film',
+  'lumen.collectionQueue.twoMovies': '2 filma',
+  'lumen.collectionQueue.loading': 'Nalaganje čakalne vrste za zbirko…',
+  'lumen.collectionQueue.refreshFailure':
+    'Stanja čakalne vrste ni bilo mogoče osvežiti. Ponovni poskus…',
+  'lumen.collectionQueue.confirmFailure':
+    'Spremembe ni bilo mogoče potrditi. Pred ponovnim poskusom preveri čakalno vrsto.',
+  'lumen.collectionQueue.status.active': 'Čakalna vrsta je aktivna',
+  'lumen.collectionQueue.status.waiting': 'Čakanje',
+  'lumen.collectionQueue.status.completed': 'Vsi filmi so v čakalni vrsti',
+  'lumen.collectionQueue.status.stopped': 'Čakalna vrsta je ustavljena',
+  'lumen.collectionQueue.progress':
+    'Ogledani: {watched} · Zahtevani prek te čakalne vrste: {requested} · Skupaj: {total}',
+  'lumen.collectionQueue.reason.playback-unlinked':
+    'Za nadaljevanje poveži svoj račun Plex, Jellyfin ali Emby.',
+  'lumen.collectionQueue.reason.request-policy':
+    'Preveri dovoljenja za oddajo zahtev, kvote, vnose na seznamu skritih naslovov ali nastavitve storitve. Zahteve v čakanju še vedno potrebujejo odobritev.',
+  'lumen.collectionQueue.reason.provider-unavailable':
+    'Zgodovina predvajanja ni na voljo. SeerrNG bo samodejno poskusil znova.',
+  'lumen.collectionQueue.reason.request-cancelled':
+    'Ena od prejšnjih zahtev manjka ali pa je bila prekinjena. Znova zaženi čakalno vrsto, da bodo zahteve za manjkajoče filme znova oddane.',
+  'lumen.collectionQueue.accessRequired':
+    'Za zagon čakalne vrste potrebuješ dovoljenje za oddajo zahtev za filme in omogočeno možnost kakovosti.',
+  'lumen.collectionQueue.stopExplanation':
+    'Po ustavitvi se nove zahteve ne bodo več oddajale. Obstoječe zahteve in prenesene datoteke ostanejo.',
+  'lumen.collectionQueue.start': 'Zaženi čakalno vrsto',
+  'lumen.collectionQueue.stop': 'Ustavi čakalno vrsto',
+  'lumen.collectionQueue.restart': 'Znova zaženi čakalno vrsto',
+  'lumen.collectionQueue.close': 'Zapri',
+  'lumen.collectionPlayback.chooseDevice': 'Izberi…',
+  'lumen.collectionPlayback.close': 'Zapri',
+  'lumen.collectionPlayback.createPlaylist': 'Ustvari seznam za predvajanje',
+  'lumen.collectionPlayback.device': 'Naprava',
+  'lumen.collectionPlayback.deviceFailure':
+    'Predvajanja ni bilo mogoče potrditi. Preveri izbrano napravo.',
+  'lumen.collectionPlayback.devices': 'Naprave za predvajanje',
+  'lumen.collectionPlayback.devicesFailure':
+    'Nalaganje naprav za predvajanje ni uspelo',
+  'lumen.collectionPlayback.loadingDevices': 'Nalaganje naprav za predvajanje…',
+  'lumen.collectionPlayback.noDevices':
+    'Na voljo ni nobene aktivne naprave z dovoljenjem za predvajanje.',
+  'lumen.collectionPlayback.openPlaylist': 'Odpri seznam',
+  'lumen.collectionPlayback.playOnDevice': 'Predvajaj v napravi',
+  'lumen.collectionPlayback.playableMovies':
+    'Filmi, ki jih je mogoče predvajati',
+  'lumen.collectionPlayback.playbackDevice': 'Naprava za predvajanje',
+  'lumen.collectionPlayback.playbackQuality': 'Kakovost predvajanja',
+  'lumen.collectionPlayback.playlistFailure':
+    'Seznama za predvajanje za ta izbor ni bilo mogoče odpreti.',
+  'lumen.collectionPlayback.playlistWarning':
+    'Z ustvarjanjem seznama za predvajanje nadomestiš seznam »Trenutni izbor« na medijskem strežniku.',
+  'lumen.collectionPlayback.quality': 'Kakovost',
+  'lumen.collectionPlayback.retry': 'Poskusi znova',
+  'lumen.collectionPlayback.selectionLimit': 'Izberi največ 1.000 filmov.',
+  'lumen.collectionPlayback.startedOn':
+    'Predvajanje se je začelo v napravi {device}.',
+  'lumen.collectionPlayback.title': 'Predvajaj zbirko',
+  'lumen.requests.episodeQueue.retry': 'Znova poskusi z vrsto epizod',
+  'lumen.requests.episodeQueue.identity':
+    'Za vrsto epizod je potreben ujemajoč se vnos v TVDB.',
+  'lumen.requests.episodeQueue.start':
+    'Izberi eno epizodo, s katero se začne vrsta epizod. Predvajanje prek povezanega računa Plex, Jellyfin ali Emby pomakne vrsto naprej.',
+  'lumen.requests.episodeQueue.season': 'Začetna sezona',
+  'lumen.requests.episodeQueue.empty':
+    'V tej sezoni ni epizod, za katere bi lahko oddal zahtevo.',
+  'lumen.requests.episodeQueue.episode': 'Začetna epizoda',
+  'lumen.requests.episodeQueue.choose': 'Izberi epizodo',
+  'lumen.requests.episodeQueue.defaultOption':
+    'Privzeta nastavitev računa ({count})',
+  'lumen.requests.episodeQueue.cancel': 'Prekliči',
+  'lumen.requests.episodeQueue.saveFailure':
+    'Spremembe vrste epizod ni bilo mogoče potrditi. Pred ponovnim poskusom preveri zahtevo.',
+  'lumen.requests.episodeQueue.title': 'Vrsta epizod',
+  'lumen.requests.episodeQueue.saved': 'Vrsta epizod je shranjena.',
+  'lumen.requests.episodeQueue.pendingHelp':
+    'Če zahteva še čaka na odobritev, pred odobritvijo izberi eno začetno epizodo.',
+  'lumen.requests.episodeQueue.loading':
+    'Nalaganje privzete nastavitve računa…',
+  'lumen.requests.episodeQueue.off': 'Izklopljeno',
+  'lumen.requests.episodeQueue.description':
+    'Dolžina vrste določa, za koliko naslednjih epizod se med predvajanjem sproti oddajajo zahteve. Obstoječe zahteve in prenosi ostanejo nespremenjeni.',
+  'lumen.requests.episodeQueue.length': 'Dolžina vrste',
+  'lumen.requests.episodeQueue.save': 'Shrani vrsto epizod',
+  'lumen.requests.episodeQueue.conflict':
+    'Te nastavitve vrste za to zahtevo ni več mogoče uporabiti. Znova naloži zahtevo in poskusi še enkrat.',
+  'lumen.requests.episodeQueue.accountDefault': 'privzeta nastavitev računa',
+  'lumen.requests.episodeQueue.oneEpisode': '1 epizoda',
+  'lumen.requests.episodeQueue.multipleEpisodes': 'Št. epizod: {count}',
+  'lumen.games.catalogTitle': 'Igre',
+  'lumen.games.pcRequestHint': 'Igre za PC. Ob oddaji zahteve izberi sistem.',
+  'lumen.games.consoleRequestHint':
+    'Ob oddaji zahteve izberi konzolo. Igra bo pripravljena za uporabo v tvojem emulatorju.',
+  'lumen.games.translationsAndHacks': 'Prevodi in predelave',
+  'lumen.games.platformGroup': 'Platforma',
+  'lumen.games.searchPc': 'Poišči igre za PC…',
+  'lumen.games.searchRetro': 'Poišči retro igre…',
+  'lumen.games.searchConsole': 'Poišči igre za konzole…',
+  'lumen.games.catalogueUnavailable': 'Noben katalog iger se ni odzval.',
+  'lumen.games.catalogueWhat': 'igre',
+  'lumen.games.availabilityUnknown': 'Razpoložljivost ni znana',
+  'lumen.games.ownedInQuestarr': 'V zbirki v QuestarrNG',
+  'lumen.games.tracked': 'Spremljano',
+  'lumen.games.noGamesFound': 'Ni najdenih iger',
+  'lumen.games.tryFullTitle': 'Poskusi s polnim naslovom igre.',
+  'lumen.games.systemLabel': 'Sistem',
+  'lumen.games.buildLabel': 'Izdaja',
+  'lumen.games.consoleLabel': 'Konzola',
+  'lumen.games.chooseOption': 'Izberi…',
+  'lumen.games.chooseConsole': 'Izberi konzolo',
+  'lumen.games.noRetroConsole':
+    'Igra ni navedena za nobeno retro konzolo, ki jo podpira ta strežnik.',
+  'lumen.games.noModernConsole':
+    'Igra ni navedena za nobeno sodobno konzolo, ki jo podpira ta strežnik.',
+  'lumen.games.requestAction': 'Zahtevaj',
+  'lumen.games.translationsForGame': 'Prevodi in predelave za to igro',
+  'lumen.games.waitingApproval': 'Čaka na odobritev',
+  'lumen.games.requestedTitle': 'Zahteva za »{title}« je oddana',
+  'lumen.games.quotaReached': 'Dosežena je tvoja omejitev zahtev za igre.',
+  'lumen.games.softwareQuota': 'kvota zahtev za programsko opremo',
+  'lumen.games.softwareQuotaLoadFailure':
+    'Omejitev zahtev za programsko opremo ni bilo mogoče naložiti.',
+  'lumen.games.softwareQuotaReached':
+    'Dosežena je tvoja omejitev zahtev za programsko opremo.',
+  'lumen.games.softwareQuotaRemaining':
+    'Preostale zahteve za programsko opremo: {remaining} od {limit}.',
+  'lumen.games.recheckQuota': 'Znova preveri kvoto',
+  'lumen.games.gameWhat': 'ta igra',
+  'lumen.sports.followed': 'Spremljam',
+  'lumen.sports.catalogTitle': 'Šport',
+  'lumen.sports.catalogHint':
+    'Poišči ligo ali tekmovanje in ga začni spremljati. Dogodki se snemajo med predvajanjem v živo.',
+  'lumen.sports.searchPlaceholder': 'Poišči lige — Premier League, NFL, F1…',
+  'lumen.sports.teamFollows': 'Spremljanje ekip in posnetki',
+  'lumen.sports.catalogWhat': 'šport',
+  'lumen.sports.searchLeague': 'Poišči ligo',
+  'lumen.sports.trySearch': 'Poskusi z imenom športa, lige ali države.',
+  'lumen.sports.noLeagues': 'Ni zadetkov za lige',
+  'lumen.sports.tryFullName': 'Poskusi s polnim imenom lige.',
+  'lumen.sports.sendRequest': 'Pošlji zahtevo',
+  'lumen.sports.autoApproved': 'Samodejno odobreno',
+  'lumen.sports.approvalRequired': 'Potrebna je odobritev',
+  'lumen.sports.quotaReached': 'Dosežena je omejitev zahtev za TV-vsebine.',
+  'lumen.sports.quotaRemaining':
+    'Preostalo število zahtev za TV-vsebine: {remaining} od {limit}.',
+  'lumen.sports.recheckQuota': 'Znova preveri kvoto',
+  'lumen.sports.defaultService': 'Privzeta storitev',
+  'lumen.sports.followLeague': 'Spremljaj ligo',
+  'lumen.sports.chooseService': 'Izberi storitev Sportarr',
+  'components.SportarrDetails.previousPage': 'Prejšnja stran',
+  'components.SportarrDetails.page': 'Stran {page}',
+  'components.SportarrDetails.nextPage': 'Naslednja stran',
+  'lumen.sports.requestedToast': 'Zahteva za ligo je poslana',
+  'lumen.sports.unmonitoredHint':
+    'Ta liga je v Sportarr, vendar spremljanje ni vklopljeno. Vklopi ga v Sportarr, da se bodo njeni dogodki prikazali tukaj.',
+  'lumen.swipe.allSeasons': 'Vse sezone',
+  'lumen.swipe.alreadyRead': 'Že prebrano',
+  'lumen.swipe.alreadySeen': 'Že ogledano',
+  'lumen.swipe.applyFilters': 'Uporabi filtre',
+  'lumen.swipe.audiobook': 'Zvočna knjiga',
+  'lumen.swipe.backToRecommendations': 'Nazaj na priporočila',
+  'lumen.swipe.bookRequestFormat': 'Oblika knjige za zahtevo',
+  'lumen.swipe.cancel': 'Prekliči',
+  'lumen.swipe.category.adult': 'Za odrasle',
+  'lumen.swipe.category.audiobook': 'Zvočne knjige',
+  'lumen.swipe.category.book': 'Knjige',
+  'lumen.swipe.category.comic': 'Stripi',
+  'lumen.swipe.category.magazine': 'Revije',
+  'lumen.swipe.category.movie': 'Filmi',
+  'lumen.swipe.category.music': 'Glasba',
+  'lumen.swipe.category.software-game': 'Igre za PC',
+  'lumen.swipe.category.software-modern': 'Aplikacije',
+  'lumen.swipe.category.software-retro': 'Retro igre',
+  'lumen.swipe.category.sports': 'Šport',
+  'lumen.swipe.category.tv': 'Serije',
+  'lumen.swipe.categoryLabel': 'Kategorija',
+  'lumen.swipe.chooseTarget': 'Izberi cilj zahteve',
+  'lumen.swipe.deckFilters': 'Filtri nabora',
+  'lumen.swipe.ebook': 'E-knjiga',
+  'lumen.swipe.favoriteCategory': 'Priljubljena kategorija',
+  'lumen.swipe.favoriteTitles': 'Priljubljeni naslovi ({count} od 25)',
+  'lumen.swipe.favoriteTitlesLabel': 'priljubljeni naslovi',
+  'lumen.swipe.firstSeason': 'Prva sezona',
+  'lumen.swipe.fromYear': 'Od leta',
+  'lumen.swipe.fullHistory': 'Celotna zgodovina',
+  'lumen.swipe.genreSubject': 'Žanr ali tema',
+  'lumen.swipe.historySaveError':
+    'Zahteva je bila ustvarjena, vendar je funkcija Podrsaj ni mogla shraniti v zgodovino.',
+  'lumen.swipe.invalidYearRange':
+    'Začetno leto ne sme biti poznejše od končnega.',
+  'lumen.swipe.loadMore': 'Naloži več priporočil',
+  'lumen.swipe.loading': 'Nalaganje funkcije Podrsaj…',
+  'lumen.swipe.loadingFavorites': 'Nalaganje priljubljenih naslovov…',
+  'lumen.swipe.loadingRecommendations': 'Nalaganje priporočil…',
+  'lumen.swipe.magazineCatalog': 'Katalog revij',
+  'lumen.swipe.minimumRating': 'Najnižja ocena',
+  'lumen.swipe.noCategories': 'Na voljo ni nobene kategorije priporočil.',
+  'lumen.swipe.noFavorites': 'V tvoji zbirki ali zahtevah ni naslovov.',
+  'lumen.swipe.noFilteredTitles':
+    'Na tej strani ni več naslovov, ki ustrezajo tem filtrom.',
+  'lumen.swipe.noRecommendations': 'V tem naboru ni več priporočil.',
+  'lumen.swipe.pass': 'Preskoči',
+  'lumen.swipe.pcVariant': 'Različica za PC',
+  'lumen.swipe.preferences': 'Nastavitve za Podrsaj',
+  'lumen.swipe.preferencesSaveError':
+    'Nastavitev za Podrsaj ni bilo mogoče shraniti.',
+  'lumen.swipe.preferencesSaved': 'Nastavitve za Podrsaj so shranjene.',
+  'lumen.swipe.previousDecisions': 'prejšnje odločitve',
+  'lumen.swipe.publicCatalog': 'Javni katalog',
+  'lumen.swipe.publisher': 'Založnik',
+  'lumen.swipe.ratedTitles': 'Ocenjeni naslovi',
+  'lumen.swipe.recommendationSources': 'Viri priporočil',
+  'lumen.swipe.recommendations': 'priporočila',
+  'lumen.swipe.request': 'Zahtevaj',
+  'lumen.swipe.requestAnyway': 'Vseeno zahtevaj',
+  'lumen.swipe.requestPreferences': 'nastavitve zahtev',
+  'lumen.swipe.requestedTitle': 'Zahteva za »{title}« je oddana.',
+  'lumen.swipe.resetFilters': 'Ponastavi filtre',
+  'lumen.swipe.savePreferences': 'Shrani nastavitve za Podrsaj',
+  'lumen.swipe.searchDeck': 'Išči po naboru',
+  'lumen.swipe.searchTitles': 'Išči naslove',
+  'lumen.swipe.selectedFavorites': 'Izbrane priljubljene vsebine',
+  'lumen.swipe.seriesRequestDefault':
+    'Privzeta nastavitev za zahteve za serije',
+  'lumen.swipe.shortcutHelp':
+    'Za uporabo bližnjic s tipkovnico se pomaknite sem. S puščico levo preskočite naslov, s puščico desno ga zahtevate, s puščico gor ga označite kot ogledanega ali prebranega, s tipko Backspace pa razveljavite zadnjo odločitev.',
+  'lumen.swipe.shortcuts': 'Bližnjice za Podrsaj',
+  'lumen.swipe.streamingPolicy': 'Pravila za zahteve za pretočne vsebine',
+  'lumen.swipe.targetSystem': 'Ciljni sistem',
+  'lumen.swipe.tasteNotes': 'Opombe o okusu',
+  'lumen.swipe.title': 'Podrsaj',
+  'lumen.swipe.toYear': 'Do leta',
+  'lumen.swipe.trackedMagazines': 'Revije, ki jih spremljate',
+  'lumen.swipe.unavailable':
+    'Funkcija Podrsaj za vaš račun ni na voljo. Obrnite se na skrbnika.',
+  'lumen.swipe.undoDecision': 'Razveljavi zadnjo odločitev',
+  'lumen.swipe.updateError':
+    'Funkcije Podrsaj ni bilo mogoče posodobiti. Poskusite znova.',
+  'lumen.swipe.viewHistory': 'Zgodovina odločitev',
+  'lumen.adult.bookmarkedService': 'Storitev med zaznamki',
+  'lumen.adult.serverFilter': 'Storitev',
+  'lumen.adult.allServices': 'Vse',
+  'lumen.adult.sceneLoadFailed': 'Prizora ni bilo mogoče naložiti',
+  'lumen.adult.quota': 'Omejitev zahtev za vsebine za odrasle',
+  'lumen.adult.quotaLoadFailure':
+    'Omejitve zahtev za vsebine za odrasle ni bilo mogoče naložiti.',
+  'lumen.adult.quotaLoading':
+    'Preverjanje omejitve zahtev za vsebine za odrasle…',
+  'lumen.adult.quotaReached':
+    'Dosegli ste omejitev zahtev za vsebine za odrasle.',
+  'lumen.adult.quotaRemaining':
+    'Preostale zahteve za vsebine za odrasle: {remaining} od {limit}.',
+  'lumen.adult.quotaPeriod': 'Obdobje omejitve (v dneh): {days}.',
+  'lumen.adult.recheckQuota': 'Znova preveri omejitev',
+  'lumen.adult.requestTitle': 'Zahtevaj prizor za odrasle',
+  'lumen.adult.requestBackendFailure':
+    'Pri obdelavi zahteve za vsebino za odrasle je prišlo do napake.',
+  'lumen.adult.requestFailure':
+    'Zahteve za vsebino za odrasle ni bilo mogoče oddati.',
+  'lumen.adult.requestSubmitted': 'Zahteva za vsebino za odrasle je oddana.',
+  'lumen.comics.title': 'Stripi in mange',
+  'lumen.comics.guidance':
+    'Zahtevajte serijo mang ali stripov. Novi zvezki in številke se dodajajo sproti ob izidu. Mange so privzeto v angleški izdaji, lahko pa izberete drugo.',
+  'lumen.comics.search': 'Išči po stripih in mangah…',
+  'lumen.comics.catalogue': 'Katalog stripov',
+  'lumen.comics.type': 'Vrsta',
+  'lumen.comics.all': 'Vse',
+  'lumen.comics.manga': 'Mange',
+  'lumen.comics.library': 'Knjižnica',
+  'lumen.comics.inLibrary': 'V knjižnici',
+  'lumen.comics.notYet': 'Še ni v knjižnici',
+  'lumen.comics.sort': 'Razvrsti',
+  'lumen.comics.status': 'Stanje',
+  'lumen.comics.any': 'Vsa stanja',
+  'lumen.comics.ongoing': 'Še izhaja',
+  'lumen.comics.finished': 'Zaključeno',
+  'lumen.comics.searchCatalogue': 'Išči po katalogu stripov',
+  'lumen.comics.catalogueFilters': 'Filtri kataloga stripov',
+  'lumen.comics.back': 'Nazaj na stripe in mange',
+  'lumen.comics.yourLibrary': 'Tvoji stripi in mange',
+  'lumen.comics.seeAll': 'Prikaži vse',
+  'lumen.comics.trendingManga': 'Trenutno priljubljene mange',
+  'lumen.comics.newManga': 'Nove mange',
+  'lumen.comics.western': 'Zahodni stripi',
+  'lumen.comics.indexedOf':
+    'Število indeksiranih zvezkov: {indexed} od {expected}.',
+  'lumen.comics.indexed': 'Število indeksiranih zvezkov: {indexed}.',
+  'lumen.comics.checkAgain': 'Preveri znova',
+  'lumen.comics.noComics': 'Ni najdenih stripov',
+  'lumen.comics.tryFilters':
+    'Poskusi z drugimi filtri ali preveri, ali je indeksiranje kataloga končano.',
+  'lumen.comics.libraryEmpty': 'Knjižnica je še prazna',
+  'lumen.comics.requestSeries':
+    'Oddaj zahtevo za serijo in prikazala se bo tukaj.',
+  'lumen.comics.allOwned': 'Vse to že imaš',
+  'lumen.comics.tryGenre': 'Poskusi z drugo zvrstjo ali izberi »Vse«.',
+  'lumen.comics.cataloguing': 'Zahodni stripi se še dodajajo v katalog',
+  'lumen.comics.cataloguingHint':
+    'SeerrNG v ozadju bere katalog ComicVine. Medtem lahko serijo poiščeš z iskalnikom.',
+  'lumen.comics.nothingHere': 'Tukaj ni ničesar',
+  'lumen.comics.sort.popular': 'Priljubljeno',
+  'lumen.comics.sort.trending': 'Trenutno priljubljeno',
+  'lumen.comics.sort.newest': 'Najnovejše',
+  'lumen.comics.sort.title': 'A–Ž',
+  'lumen.comics.sort.issues': 'Največ številk',
+  'lumen.comics.libraryGrid': 'V tvoji knjižnici',
+  'lumen.comics.notYetGrid': 'Še ni v tvoji knjižnici',
+  'lumen.comics.keyHelp':
+    'Skrbnik ga lahko doda v SeerrNG pod Nastavitve › Splošno. Medtem lahko še vedno brskaš po mangah.',
+  'lumen.comics.popularManga': 'Priljubljene mange',
+  'lumen.bookRecommendations.noToken':
+    'V profilu dodaj žeton API za Hardcover na seznam Hardcover.',
+  'lumen.bookRecommendations.scope':
+    'Tvoj žeton za Hardcover mora imeti dovoljenje za branje virov priporočil.',
+  'lumen.bookRecommendations.rejected': 'Hardcover je zavrnil tvoj žeton API.',
+  'lumen.bookRecommendations.unavailable':
+    'Priporočila Hardcover niso na voljo.',
+  'lumen.bookRecommendations.standalones': 'Samo samostojne knjige',
+  'lumen.bookRecommendations.firstInSeries':
+    'Samostojne knjige in prve knjige v serijah',
+  'lumen.bookRecommendations.lessPopular': 'Manj priljubljena odkritja',
+  'lumen.bookRecommendations.title': 'Priporočila za knjige',
+  'lumen.bookRecommendations.feeds': 'viri priporočil',
+  'lumen.bookRecommendations.feedsHeading': 'Viri priporočil na Hardcoverju',
+  'lumen.bookRecommendations.yours': 'Tvoji',
+  'lumen.bookRecommendations.featured': 'Izpostavljeni',
+  'lumen.bookRecommendations.popular': 'Priljubljeni',
+  'lumen.bookRecommendations.likes': 'Všečki: {count}',
+  'lumen.bookRecommendations.showBooksFor': 'Prikaži knjige: {title}',
+  'lumen.bookRecommendations.showBooks': 'Prikaži knjige',
+  'lumen.bookRecommendations.feedUnavailable': 'Ta vir priporočil ni na voljo.',
+  'lumen.bookRecommendations.refreshFeeds': 'Osveži vire',
+  'lumen.bookRecommendations.clearFeed': 'Počisti izbiro vira',
+  'lumen.bookRecommendations.noFeeds': 'Ni najdenih virov priporočil.',
+  'lumen.bookRecommendations.onlyAuthors': 'Samo ti avtorji',
+  'lumen.bookRecommendations.commaNames': 'Imena, ločena z vejicami',
+  'lumen.bookRecommendations.excludeAuthors': 'Izključi te avtorje',
+  'lumen.bookRecommendations.format': 'Oblika',
+  'lumen.bookRecommendations.ebook': 'E-knjiga',
+  'lumen.bookRecommendations.audiobook': 'Zvočna knjiga',
+  'lumen.bookRecommendations.applyFilters': 'Uporabi filtre',
+  'lumen.bookRecommendations.showingBooks': 'Prikazano: {shown} od {total}.',
+  'lumen.bookRecommendations.noBooksMatch':
+    'Nobena knjiga ne ustreza tem filtrom.',
+  'lumen.bookRecommendations.moreLike': 'Več podobnih',
+  'lumen.bookRecommendations.lessLike': 'Manj podobnih',
+  'lumen.bookRecommendations.openBook': 'Odpri knjigo',
+  'lumen.bookRecommendations.createHeading': 'Ustvari vir priporočil',
+  'lumen.bookRecommendations.titleField': 'Naslov',
+  'lumen.bookRecommendations.mood': 'Vzdušje (neobvezno)',
+  'lumen.bookRecommendations.description': 'Opis (neobvezno)',
+  'lumen.bookRecommendations.genresInclude': 'Vključi žanre',
+  'lumen.bookRecommendations.commaGenres': 'Žanri, ločeni z vejicami',
+  'lumen.bookRecommendations.genresAvoid': 'Izključi žanre',
+  'lumen.bookRecommendations.seriesPosition': 'Mesto v knjižni seriji',
+  'lumen.bookRecommendations.anyPosition': 'Poljubno mesto',
+  'lumen.bookRecommendations.firstOrStandalone':
+    'Samostojne knjige in prve knjige v serijah',
+  'lumen.bookRecommendations.preferLessPopular':
+    'Daj prednost manj priljubljenim knjigam',
+  'lumen.bookRecommendations.createOnHardcover': 'Ustvari na Hardcoverju',
+  'lumen.bookRecommendations.created': 'Vir priporočil je ustvarjen.',
+  'lumen.bookRecommendations.loadError': 'Tega vira ni bilo mogoče naložiti.',
+  'lumen.bookRecommendations.noMatch':
+    'V katalogu ni bilo mogoče najti ujemanja.',
+  'lumen.bookRecommendations.openError': 'Te knjige ni bilo mogoče najti.',
+  'lumen.bookRecommendations.createError': 'Vira ni bilo mogoče ustvariti.',
+  'lumen.comicDetail.cancelled': 'Preklicano',
+  'lumen.comicDetail.chooseEdition': 'Izberi izdajo',
+  'lumen.comicDetail.comic': 'Strip',
+  'lumen.comicDetail.comicLanguageEdition': 'Strip (jezik izdaje: {language})',
+  'lumen.comicDetail.downloadProgress': 'Potek prenosa',
+  'lumen.comicDetail.edition': 'Izdaja',
+  'lumen.comicDetail.editionCount': 'Št. izdaj: {count}',
+  'lumen.comicDetail.editionLookupFailed':
+    'Izdaj trenutno ni mogoče poiskati. Poskusi znova čez minuto.',
+  'lumen.comicDetail.editions': 'Izdaje',
+  'lumen.comicDetail.configuredRootFolder':
+    'Nastavljena privzeta mapa ({path})',
+  'lumen.comicDetail.defaultService': 'Privzeto ({name})',
+  'lumen.comicDetail.finished': 'Zaključeno',
+  'lumen.comicDetail.inLibrary': 'V zbirki',
+  'lumen.comicDetail.issue': 'Številka',
+  'lumen.comicDetail.issueCount': 'Št. številk: {count}',
+  'lumen.comicDetail.issueUnit': 'številka',
+  'lumen.comicDetail.issueUnitPlural': 'številke',
+  'lumen.comicDetail.issues': 'Številke',
+  'lumen.comicDetail.lookingUpEditions': 'Iskanje izdaj…',
+  'lumen.comicDetail.manga': 'Manga',
+  'lumen.comicDetail.mangaLanguageEdition': 'Manga (jezik izdaje: {language})',
+  'lumen.comicDetail.noComicService':
+    'Nobena storitev za stripe ni nastavljena. Zahtev za stripe ni mogoče oddati.',
+  'lumen.comicDetail.quota': 'kvota zahtev za stripe',
+  'lumen.comicDetail.quotaLoadFailure':
+    'Omejitev zahtev za stripe ni bilo mogoče naložiti.',
+  'lumen.comicDetail.quotaReached': 'Dosegel si omejitev zahtev za stripe.',
+  'lumen.comicDetail.quotaRemaining':
+    'Preostale zahteve za stripe: {remaining} od {limit}.',
+  'lumen.comicDetail.quotaPeriod': 'Obdobje kvote (v dnevih): {days}.',
+  'lumen.comicDetail.quotaLoading': 'Preverjanje kvote zahtev za stripe…',
+  'lumen.comicDetail.recheckQuota': 'Znova preveri kvoto',
+  'lumen.comicDetail.confirmRequestTitle': 'Zahtevaj strip',
+  'lumen.comicDetail.confirmRequestHelp':
+    'Preveri kvoto zahtev za stripe in potrdi zahtevo.',
+  'lumen.comicDetail.noComicVineEdition':
+    'V ComicVine še ni nobene izdaje te serije, zato zahteve ni mogoče oddati.',
+  'lumen.comicDetail.noEdition': 'Za zdaj ni izdaje, ki bi jo lahko zahteval',
+  'lumen.comicDetail.onHiatus': 'Izhajanje je začasno prekinjeno',
+  'lumen.comicDetail.oneIssue': '1 številka',
+  'lumen.comicDetail.oneVolume': '1 zvezek',
+  'lumen.comicDetail.ongoing': 'Še izhaja',
+  'lumen.comicDetail.publisher': 'Založnik',
+  'lumen.comicDetail.readInKavita': 'Beri v Kaviti',
+  'lumen.comicDetail.recommended': 'Priporočeno',
+  'lumen.comicDetail.requestEdition': 'Zahtevaj · {edition}',
+  'lumen.comicDetail.requestFailed': 'Zahteva ni uspela',
+  'lumen.comicDetail.requestOptionsHelp':
+    'Izberi storitev za stripe. Če izbereš Kapowarr, izberi še korensko mapo.',
+  'lumen.comicDetail.requestOptionsTitle': 'Možnosti zahteve za strip',
+  'lumen.comicDetail.requestManga': 'Zahtevaj mango',
+  'lumen.comicDetail.requestSeries': 'Zahtevaj serijo',
+  'lumen.comicDetail.serviceFailure':
+    'Zahteva je bila oddana, vendar jo je storitev za stripe med obdelavo zavrnila.',
+  'lumen.comicDetail.service': 'Storitev za stripe',
+  'lumen.comicDetail.serviceLoadFailure':
+    'Možnosti storitve za stripe ni bilo mogoče naložiti. Zahteva bo poslana privzeti storitvi.',
+  'lumen.comicDetail.rootFolder': 'Korenska mapa za Kapowarr',
+  'lumen.comicDetail.submitRequest': 'Oddaj zahtevo',
+  'lumen.comicDetail.started': 'Začeto',
+  'lumen.comicDetail.status': 'Stanje',
+  'lumen.comicDetail.theIssues': 'številke',
+  'lumen.comicDetail.theVolumes': 'zvezke',
+  'lumen.comicDetail.thisComic': 'ta strip',
+  'lumen.comicDetail.type': 'Vrsta',
+  'lumen.comicDetail.volUnit': 'zv.',
+  'lumen.comicDetail.volume': 'Zvezek',
+  'lumen.comicDetail.volumeCount': 'Št. zvezkov: {count}',
+  'lumen.comicDetail.volumeUnitPlural': 'zv.',
+  'lumen.comicDetail.volumes': 'Zvezki',
+  'lumen.readerShelf.manage': 'Upravljaj bralno polico',
+  'lumen.readerShelf.title': 'Bralna polica',
+  'lumen.readerShelf.connections': 'povezave z bralnimi storitvami',
+  'lumen.readerShelf.shelves': 'bralne police',
+  'lumen.readerShelf.loading': 'Nalaganje nastavitev bralne storitve…',
+  'lumen.readerShelf.description':
+    'Ustvari polico, ki se samodejno posodobi, ko so v knjižnico bralne storitve dodani naslovi, ki ustrezajo merilom.',
+  'lumen.readerShelf.service': 'Bralna storitev',
+  'lumen.readerShelf.shareUsers': 'Deli z drugimi uporabniki bralne storitve',
+  'lumen.readerShelf.visibilityLocked':
+    'BookOrbit po ustvarjanju police zaklene njeno vidnost.',
+  'lumen.readerShelf.syncKobo': 'Sinhroniziraj s Kobo',
+  'lumen.readerShelf.saved': 'Bralna polica je shranjena',
+  'lumen.readerShelf.confirmedCount': 'Potrjeni naslovi: {count}.',
+  'lumen.readerShelf.previewCount':
+    'Zadetki v predogledu: {count}. Bralna storitev še ni potrdila končnega števila.',
+  'lumen.readerShelf.openProvider': 'Odpri {provider}',
+  'lumen.readerShelf.createShelf': 'Ustvari polico',
+  'lumen.readerShelf.saveUpdates': 'Shrani spremembe police',
+  'lumen.readerShelf.currentMatches': 'Trenutna ujemanja: {count}',
+  'lumen.readerShelf.createEmpty':
+    'Ustvari prazno polico za prihodnja ujemanja',
+  'lumen.readerShelf.previewMatches': 'Predogled ujemanj',
+  'lumen.readerShelf.close': 'Zapri',
+  'lumen.readerShelf.configure': 'Nastavi pošiljanje v bralnik',
+  'lumen.readerShelf.saveFailed': 'Police bralnika ni bilo mogoče shraniti.',
+  'lumen.readerShelf.previewFailed':
+    'Knjižnice bralnika ni bilo mogoče preveriti.',
+  'lumen.magazines.title': 'Revije',
+  'lumen.magazines.searchResultsGuidance':
+    'Rezultati iskanja. Zahtevaj naslov, da začneš prejemati nove številke.',
+  'lumen.magazines.publicGuidance': 'Poišči naslove revij v Google Books.',
+  'lumen.magazines.trackedGuidance': 'Naslovi, ki jih spremlja knjižnica.',
+  'lumen.magazines.search': 'Poišči revije…',
+  'lumen.magazines.catalogue': 'Katalog revij',
+  'lumen.magazines.trackedTitles': 'Spremljani naslovi',
+  'lumen.magazines.publicCatalogue': 'Javni katalog',
+  'lumen.magazines.suggestedSearches': 'Predlogi za iskanje revij',
+  'lumen.magazines.requestedTitle': 'Zahteva za »{title}« je oddana',
+  'lumen.magazines.requestTitle': 'Zahtevaj »{title}«',
+  'lumen.magazines.magazines': 'revije',
+  'lumen.magazines.noResults': 'Ni najdenih revij',
+  'lumen.magazines.noTracked': 'Za zdaj ni revij',
+  'lumen.magazines.tryFullTitle': 'Poskusi s polnim naslovom revije.',
+  'lumen.magazines.searchToRequest':
+    'Poišči naslov, za katerega želiš oddati zahtevo.',
+  'lumen.magazines.thisMagazine': 'to revijo',
+  'lumen.magazines.requestMagazine': 'Zahtevaj revijo',
+  'lumen.magazines.issueCount': 'Število številk: {count}',
+  'lumen.magazines.issuesInLibrary': 'Število številk v knjižnici: {count}',
+  'lumen.magazines.notYet': 'Še ne',
+  'lumen.magazines.latestIssue': 'Najnovejša številka',
+  'lumen.magazines.source': 'Vir',
+  'lumen.bookGrouping.author': 'Avtor',
+  'lumen.bookGrouping.bibliography': 'Bibliografija',
+  'lumen.bookGrouping.bibliographyPages': 'Strani bibliografije',
+  'lumen.bookGrouping.previous': 'Nazaj',
+  'lumen.bookGrouping.next': 'Naprej',
+  'lumen.bookGrouping.format': 'Oblika',
+  'lumen.bookGrouping.ebooks': 'E-knjige',
+  'lumen.bookGrouping.audiobooks': 'Zvočne knjige',
+  'lumen.bookGrouping.firstPublished': 'Prva izdaja',
+  'lumen.bookGrouping.before1970': 'Pred letom 1970',
+  'lumen.bookGrouping.subject': 'Tema',
+  'lumen.bookGrouping.minimumRating': 'Najnižja ocena',
+  'lumen.bookGrouping.language': 'Jezik',
+  'lumen.bookGrouping.filters': 'Filtri za knjižne serije',
+  'lumen.bookGrouping.any': 'Vse',
+  'lumen.bookGrouping.clearFilters': 'Počisti filtre',
+  'lumen.bookGrouping.booksInSeries': 'Knjige v tej seriji',
+  'lumen.bookGrouping.noFilterMatches': 'Nobena knjiga ne ustreza tem filtrom.',
+  'lumen.bookGrouping.noBooks': 'Ni najdenih knjig.',
+  'lumen.bookGrouping.bookSeries': 'Knjižne serije',
+  'lumen.bookGrouping.bookCountOne': '1 knjiga',
+  'lumen.bookGrouping.bookCount': 'Število knjig: {count}',
+  'lumen.patches.title': 'Prevodi in predelave',
+  'lumen.patches.filteredContext':
+    'Prikazani so projekti za izbrano igro in konzolo.',
+  'lumen.patches.browseAll': 'Brskaj po vseh projektih',
+  'lumen.patches.searchTitles': 'Išči po naslovih',
+  'lumen.patches.kind': 'Vrsta',
+  'lumen.patches.anyKind': 'Vse vrste',
+  'lumen.patches.kind.translation': 'Prevodi',
+  'lumen.patches.kind.hack': 'Predelave ROM-ov',
+  'lumen.patches.kind.improvement': 'Izboljšave',
+  'lumen.patches.language': 'Jezik',
+  'lumen.patches.anyLanguage': 'Vsi jeziki',
+  'lumen.patches.completeOnly': 'Samo dokončani projekti',
+  'lumen.patches.applyFilters': 'Uporabi filtre',
+  'lumen.patches.catalog': 'katalog popravkov',
+  'lumen.patches.loadingProjects': 'Nalaganje projektov…',
+  'lumen.patches.catalogUnavailable':
+    'Ta primerek SeerrNG ni mogel naložiti kataloga popravkov ROMarrNG.',
+  'lumen.patches.noMatches': 'Ni ujemajočih se projektov.',
+  'lumen.patches.invalidCatalogResponse':
+    'Neveljaven odgovor kataloga popravkov.',
+  'lumen.patches.status.complete': 'Dokončano',
+  'lumen.patches.status.partial': 'Delno dokončano',
+  'lumen.patches.status.in-progress': 'V razvoju',
+  'lumen.patches.status.abandoned': 'Opuščeno',
+  'lumen.patches.status.unknown': 'Ni podatka o dokončanosti',
+  'lumen.patches.latestVersion': 'Najnovejša različica: {version}',
+  'lumen.patches.chooseVersion': 'Izberi različico',
+  'lumen.patches.openGame': 'Odpri igro',
+  'lumen.patches.pages': 'Strani kataloga popravkov',
+  'lumen.patches.firstPage': 'Prva stran',
+  'lumen.patches.nextPage': 'Naslednja stran',
+  'lumen.patches.invalidProjectResponse':
+    'Neveljaven odziv za projekt popravka.',
+  'lumen.patches.waitingApproval': 'Čaka na odobritev',
+  'lumen.patches.requested': 'Zahteva za popravek je oddana',
+  'lumen.patches.requestFailed': 'Zahteve za ta popravek ni bilo mogoče oddati',
+  'lumen.patches.project': 'Projekt popravka',
+  'lumen.patches.browse': 'Brskaj po popravkih',
+  'lumen.patches.notFound': 'Projekta popravka ni bilo mogoče najti.',
+  'lumen.patches.loadingProject': 'Nalaganje projekta popravka…',
+  'lumen.patches.version': 'Različica popravka',
+  'lumen.patches.chooseVersionOption': 'Izberi različico',
+  'lumen.patches.gameType': 'Vrsta iger',
+  'lumen.patches.retroGames': 'Retro igre',
+  'lumen.patches.modernGames': 'Sodobne igre',
+  'lumen.patches.system': 'Sistem',
+  'lumen.patches.chooseSystem': 'Izberi sistem',
+  'lumen.patches.versionRemoved':
+    'Te različice popravka ni več na seznamu. Izberi drugo različico.',
+  'lumen.patches.baseUnavailable':
+    'Zahtevana različica osnovne igre ni na voljo.',
+  'lumen.patches.gameIdentityUnavailable':
+    'Ta projekt nima podprtega identifikatorja igre v katalogu.',
+  'lumen.patches.gameMismatch': 'Katalog je vrnil drugo osnovno igro.',
+  'lumen.patches.associatedGame': 'povezana igra',
+  'lumen.patches.noCompatibleSystem':
+    'Za to vrsto iger ni bilo mogoče najti združljivega sistema.',
+  'lumen.patches.systemIncompatible':
+    'Izbrana konzola ni združljiva s tem popravkom. Izberi združljiv sistem.',
+  'lumen.patches.keepOriginal': 'Obdrži izvirnik',
+  'lumen.patches.requestPatch': 'Zahtevaj popravek',
+  'lumen.patches.requestHistory': 'Zgodovina zahtev',
+  'lumen.curatedCollection.albums': 'albumi',
+  'lumen.curatedCollection.series': 'serije',
+  'lumen.curatedCollection.blocklistResult':
+    'Dodano na seznam skritih naslovov: {added}. Neuspešno: {failed}.',
+  'lumen.curatedCollection.blocklistCollection': 'Skrij zbirko',
+  'lumen.curatedCollection.blocklistConfirmTitle': 'Želiš skriti to zbirko?',
+  'lumen.curatedCollection.blocklistConfirmBody':
+    'Nove zahteve bodo blokirane za naslove v tej zbirki, ki izpolnjujejo pogoje ({noun}: {count}).',
+  'lumen.curatedCollection.releaseType': 'Vrsta izdaje',
+  'lumen.curatedCollection.genre': 'Žanr',
+  'lumen.curatedCollection.releaseYear': 'Leto izdaje',
+  'lumen.curatedCollection.unknown': 'Neznano',
+  'lumen.curatedCollection.releases': 'Izdaje',
+  'lumen.curatedCollection.filters': 'Filtri zbirke',
+  'lumen.curatedCollection.any': 'Vse',
+  'lumen.curatedCollection.clearFilters': 'Počisti filtre',
+  'lumen.curatedCollection.noReleaseMatches':
+    'Nobena izdaja ne ustreza izbranim filtrom.',
+  'lumen.curatedCollection.noReleases':
+    'V tej zbirki ni na voljo nobene izdaje.',
+  'lumen.curatedCollection.refreshFailed':
+    'Razpoložljivosti zbirke ni bilo mogoče osvežiti.',
+  'lumen.curatedCollection.discography': 'Diskografija',
+  'lumen.curatedCollection.seriesCollection': 'Zbirka serij',
+  'lumen.curatedCollection.thisCollection': 'ta zbirka',
+  'lumen.curatedCollection.loading': 'Nalaganje zbirke…',
+  'lumen.curatedCollection.releasesLower': 'izdaje',
+  'lumen.curatedCollection.memberCount': '{count} {noun}',
+  'lumen.curatedCollection.watchTrailer': 'Oglej si napovednik',
+  'lumen.curatedCollection.backToAlbum': 'Nazaj na album',
+  'lumen.curatedCollection.checkingAvailability':
+    'Preverjanje razpoložljivosti…',
+  'lumen.curatedCollection.refreshAvailability': 'Osveži razpoložljivost',
+  'lumen.curatedCollection.seriesInCollection': 'Serije v tej zbirki',
+  'lumen.curatedCollection.noTitles':
+    'V tej zbirki ni na voljo nobenega naslova.',
+  'lumen.curatedCollection.notFound': 'Zbirke ni bilo mogoče najti.',
+  'lumen.collectionServer.add': 'Dodaj v medijski strežnik',
+  'lumen.collectionServer.remove': 'Odstrani iz medijskega strežnika',
+  'lumen.collectionServer.addTitle': 'Dodaj zbirko v medijski strežnik',
+  'lumen.collectionServer.removeTitle':
+    'Odstrani zbirko iz medijskega strežnika',
+  'lumen.collectionServer.verified':
+    'Preverjene knjižnice: {verified} od {count}.',
+  'lumen.collectionServer.verifyFailed':
+    'Spremembe zbirke ni bilo mogoče preveriti.',
+  'lumen.collectionServer.availableCount': 'Na voljo: {count}',
+  'lumen.collectionServer.done': 'Končano',
+  'lumen.collectionServer.cancel': 'Prekliči',
+  'lumen.musicCollectionRequests.submitFailed':
+    'Zahtev za glasbo ni bilo mogoče poslati.',
+  'lumen.musicCollectionRequests.title': 'Zahtevaj izdaje',
+  'lumen.musicCollectionRequests.services': 'glasbene storitve',
+  'lumen.musicCollectionRequests.loadingServices':
+    'Nalaganje glasbenih storitev…',
+  'lumen.musicCollectionRequests.noServices':
+    'Nastavljena ni nobena storitev za zahteve za glasbo.',
+  'lumen.musicCollectionRequests.result':
+    'Zahtevano: {requested}, preskočeno: {skipped}, neuspešno: {failed}.',
+  'lumen.musicCollectionRequests.quality': 'Kakovost',
+  'lumen.musicCollectionRequests.unavailable':
+    'Na voljo v tej kakovosti ali na seznamu skritih naslovov',
+  'lumen.musicCollectionRequests.selected': 'Izbrano: {count} od {limit}',
+  'lumen.musicCollectionRequests.submit': 'Zahtevaj izbrane izdaje',
+  'lumen.musicCollectionRequests.close': 'Zapri',
+  'lumen.tvCollectionRequests.sessionChanged': 'Seja se je spremenila',
+  'lumen.tvCollectionRequests.requestFailed': 'Zahteva ni uspela',
+  'lumen.tvCollectionRequests.title': 'Zahtevaj serije',
+  'lumen.tvCollectionRequests.result':
+    'Zahtevano: {requested}, neuspešno: {failed}.',
+  'lumen.tvCollectionRequests.quality': 'Kakovost',
+  'lumen.tvCollectionRequests.quota': 'kvota zahtev',
+  'lumen.tvCollectionRequests.loadingQuota': 'Nalaganje kvote zahtev…',
+  'lumen.tvCollectionRequests.loadingSeries': 'Nalaganje serij…',
+  'lumen.tvCollectionRequests.noMatches':
+    'Nobena serija ne ustreza tem filtrom.',
+  'lumen.tvCollectionRequests.clearSelection': 'Počisti izbor',
+  'lumen.tvCollectionRequests.selectAll': 'Izberi vse',
+  'lumen.tvCollectionRequests.detailsUnavailable':
+    'Podrobnosti o seriji niso na voljo',
+  'lumen.tvCollectionRequests.tvdbMatch':
+    'Oddaj ločeno zahtevo za serijo, da izbereš ujemanje v TVDB',
+  'lumen.tvCollectionRequests.requestableOne':
+    'Sezona, za katero lahko oddaš zahtevo: {count}',
+  'lumen.tvCollectionRequests.requestableMany':
+    'Sezone, za katere lahko oddaš zahtevo: {count}',
+  'lumen.tvCollectionRequests.noneRequestable':
+    'Za nobeno sezono ni mogoče oddati zahteve',
+  'lumen.tvCollectionRequests.retryDetails': 'Znova naloži podrobnosti',
+  'lumen.tvCollectionRequests.selectedOne': 'Izbrana sezona: {count}',
+  'lumen.tvCollectionRequests.selectedMany': 'Izbrane sezone: {count}',
+  'lumen.tvCollectionRequests.quotaExceeded': 'Kvota zahtev je presežena',
+  'lumen.tvCollectionRequests.requesting': 'Oddajanje zahtev…',
+  'lumen.tvCollectionRequests.requestAnyway': 'Vseeno oddaj ({count})',
+  'lumen.tvCollectionRequests.submit': 'Zahtevaj izbrane serije',
+  'lumen.tvCollectionRequests.close': 'Zapri',
+  'lumen.people.unknown': 'Neznana oseba',
+  'lumen.people.credits': 'Sodelovanja',
+  'lumen.people.cast': 'Igralska zasedba',
+  'lumen.people.crew': 'Ekipa',
+  'lumen.people.mediaType': 'Vrsta vsebine',
+  'lumen.people.all': 'Vse',
+  'lumen.people.movies': 'Filmi',
+  'lumen.people.series': 'Serije',
+  'lumen.people.sortCredits': 'Razvrsti sodelovanja',
+  'lumen.people.votes': 'Število glasov',
+  'lumen.people.popularity': 'Priljubljenost',
+  'lumen.people.releaseDate': 'Datum izida',
+  'lumen.people.rating': 'Ocena',
+  'lumen.people.title': 'Naslov',
+  'lumen.people.zToA': 'Ž–A',
+  'lumen.people.newest': 'Najnovejše',
+  'lumen.people.highToLow': 'Od najvišje do najnižje',
+  'lumen.people.aToZ': 'A–Ž',
+  'lumen.people.oldest': 'Najstarejše',
+  'lumen.people.lowToHigh': 'Od najnižje do najvišje',
+  'lumen.people.noMatchingCredits': 'Ni ustreznih filmskih zaslug.',
+  'lumen.people.submitted': 'Oddano: {count}',
+  'lumen.people.skipped': 'Preskočeno: {count}',
+  'lumen.people.failed': 'Neuspešno: {count}',
+  'lumen.people.unconfirmed': 'Nepotrjeno: {count}',
+  'lumen.people.notSubmitted': 'Ni oddano: {count}',
+  'lumen.people.requestAllMovies': 'Zahtevaj vse filme',
+  'lumen.people.requestMoviesBy': 'Zahtevaj filme osebe {name}',
+  'lumen.people.requestConfirmation':
+    'SeerrNG bo preveril, kateri od filmov ({count}), pri katerih je oseba sodelovala, izpolnjujejo pogoje, in zanje oddal zahteve z vašimi privzetimi nastavitvami za filme.',
+  'lumen.people.requestAll': 'Zahtevaj vse',
+  'lumen.people.cancel': 'Prekliči',
+  'lumen.people.notFound': 'Osebe ni bilo mogoče najti.',
+  'lumen.people.people': 'Osebe',
+  'lumen.people.person': 'Oseba',
+  'lumen.people.bornIn': 'Kraj rojstva: {place}',
+  'lumen.people.personDetails': 'podatki o osebi',
+  'lumen.people.loadingPerson': 'Nalaganje podatkov o osebi…',
+  'lumen.people.loadingCredits': 'Nalaganje filmskih zaslug…',
+  'lumen.share.readableImage':
+    'Izberite slikovno datoteko, ki jo je mogoče prebrati.',
+  'lumen.share.imageTooLarge':
+    'Slika presega omejitev velikosti za nalaganje na strežnik.',
+  'lumen.share.foundIsbn': 'Najden je ISBN {isbn}.',
+  'lumen.share.foundIsbnTooLong':
+    'Najden je ISBN {isbn}. Če ga želite dodati, skrajšajte besedilo.',
+  'lumen.share.noIsbn': 'Na sliki ni bilo mogoče najti črtne kode ISBN.',
+  'lumen.share.openFailed':
+    'Deljene vsebine ni bilo mogoče odpreti. Poskusite jo znova deliti ali jo prilepite sem.',
+  'lumen.share.sharedImageTooLarge':
+    'Deljena slika presega omejitev velikosti za nalaganje.',
+  'lumen.share.imageUnavailable':
+    'Prepoznavanje slik ni na voljo. Še vedno lahko uporabite deljeno besedilo.',
+  'lumen.share.imageReadFailed':
+    'Slike ni bilo mogoče prebrati. Prikazani so zadetki na podlagi besedila.',
+  'lumen.share.readFailed': 'Deljenega vnosa ni bilo mogoče prebrati.',
+  'lumen.share.requestFailed':
+    'Zahteve za naslov {title} ni bilo mogoče oddati.',
+  'lumen.share.submittedOne': 'Oddana je bila 1 zahteva.',
+  'lumen.share.submittedMany': 'Število oddanih zahtev: {count}.',
+  'lumen.share.streamingPolicy': 'Pravila za zahteve za pretočne vsebine',
+  'lumen.share.requestAnyway': 'Vseeno zahtevaj',
+  'lumen.share.cancel': 'Prekliči',
+  'lumen.share.title': 'Deli',
+  'lumen.share.recognitionSettings': 'nastavitve prepoznavanja',
+  'lumen.share.disabled':
+    'Prepoznavanje povezav in seznamov je na tem strežniku izklopljeno.',
+  'lumen.share.input': 'Naslovi, povezave ali številke ISBN',
+  'lumen.share.image': 'Slika',
+  'lumen.share.removeImage': 'Odstrani sliko',
+  'lumen.share.bookFormat': 'Oblika knjige',
+  'lumen.share.ebook': 'E-knjiga',
+  'lumen.share.audiobook': 'Zvočna knjiga',
+  'lumen.share.findMatches': 'Poišči ujemanja',
+  'lumen.share.matches': 'Ujemanja',
+  'lumen.share.noMatches': 'Ni zadetkov.',
+  'lumen.share.requestSubmitted': 'Zahteva je bila oddana',
+  'lumen.share.matchFor': 'Ujemanje za {input}',
+  'lumen.share.chooseMatch': 'Izberi ujemanje',
+  'lumen.share.openTitle': 'Odpri naslov',
+  'lumen.share.seriesSeasons': 'Sezone serije',
+  'lumen.share.firstSeason': 'Prva sezona',
+  'lumen.share.allSeasons': 'Vse sezone',
+  'lumen.share.requestSelected': 'Zahtevaj izbrano ({count})',
+  'lumen.setup.adminGuideOnly':
+    'Vodnik za nastavitev lahko odprejo le skrbniki.',
+  'lumen.setup.adminMustFinish': 'Nastavitev mora dokončati skrbnik.',
+  'lumen.setup.allRequestServices': 'Vse storitve za zahteve',
+  'lumen.setup.checking': 'Preverjanje…',
+  'lumen.setup.checkingLibraries':
+    'Preverjanje shranjenih predstavnostnih knjižnic…',
+  'lumen.setup.checkingServices': 'Preverjanje shranjenih storitev…',
+  'lumen.setup.completionUnconfirmed':
+    'Strežnik ni potrdil, da je nastavitev končana.',
+  'lumen.setup.configureCategories': 'Nastavi kategorije vsebin',
+  'lumen.setup.configureDownloadClients': 'Nastavi odjemalce za prenos',
+  'lumen.setup.configureProwlarr': 'Nastavi Prowlarr',
+  'lumen.setup.configureRequestServices': 'Nastavi storitve za zahteve',
+  'lumen.setup.configured': 'Nastavljeno',
+  'lumen.setup.connectSignIn': 'Poveži se in se prijavi',
+  'lumen.setup.couldNotContinue': 'Nastavitve ni bilo mogoče nadaljevati.',
+  'lumen.setup.downloadClients': 'Odjemalci za prenos',
+  'lumen.setup.email': 'E-poštni naslov',
+  'lumen.setup.enabledCount': 'Omogočeno: {count}',
+  'lumen.setup.enabledLibraries': 'Omogočene predstavnostne knjižnice',
+  'lumen.setup.finishSetup': 'Dokončaj nastavitev',
+  'lumen.setup.hostname': 'Ime gostitelja',
+  'lumen.setup.libraryRequired':
+    'Preden dokončate nastavitev, omogočite vsaj eno predstavnostno knjižnico.',
+  'lumen.setup.loadingServices': 'Nalaganje storitev…',
+  'lumen.setup.mediaServer': 'Predstavnostni strežnik',
+  'lumen.setup.musicGroup': 'Glasba',
+  'lumen.setup.nextStep': 'Naslednji korak',
+  'lumen.setup.noServices': 'Nobena storitev ni nastavljena.',
+  'lumen.setup.notConfigured': 'Ni nastavljeno',
+  'lumen.setup.optionalServices':
+    'Storitve za zahteve, odjemalci za prenose in Prowlarr niso obvezni.',
+  'lumen.setup.otherGroup': 'Šport in vsebine za odrasle',
+  'lumen.setup.password': 'Geslo',
+  'lumen.setup.port': 'Vrata',
+  'lumen.setup.previousStep': 'Prejšnji korak',
+  'lumen.setup.prowlarr': 'Prowlarr',
+  'lumen.setup.readingGroup': 'Knjige, zvočne knjige, stripi in revije',
+  'lumen.setup.recommendedFirst':
+    'Najprej so prikazane storitve za omogočene kategorije.',
+  'lumen.setup.returnToAdmin': 'Nazaj v skrbništvo',
+  'lumen.setup.reviewRequestServices': 'Preglej storitve za zahteve',
+  'lumen.setup.reviewSetup': 'Preglej nastavitve',
+  'lumen.setup.saveOrDiscardDownloads':
+    'Pred nadaljevanjem nastavitve shrani ali zavrzi spremembe odjemalcev za prenose.',
+  'lumen.setup.savedDownloadClients': 'shranjeni odjemalci za prenose',
+  'lumen.setup.savedLibraries': 'shranjene predstavnostne knjižnice',
+  'lumen.setup.savedProwlarr': 'shranjene nastavitve za Prowlarr',
+  'lumen.setup.savedServiceSettings': 'shranjene nastavitve za {service}',
+  'lumen.setup.serviceGroup': 'Skupina storitev',
+  'lumen.setup.setUpSeerrNG': 'Nastavi SeerrNG',
+  'lumen.setup.setupGuide': 'Vodnik za nastavitev',
+  'lumen.setup.setupSteps': 'Koraki nastavitve',
+  'lumen.setup.showAllOptions': 'Prikaži vse možnosti nastavitve',
+  'lumen.setup.signInPlex': 'Prijavi se s Plexom',
+  'lumen.setup.startGuided': 'Začni vodeno nastavitev',
+  'lumen.setup.step.categories': 'Kategorije vsebin',
+  'lumen.setup.step.downloads': 'Odjemalci za prenose',
+  'lumen.setup.step.indexer': 'Prowlarr',
+  'lumen.setup.step.libraries': 'Knjižnice predstavnostnega strežnika',
+  'lumen.setup.step.review': 'Pregled',
+  'lumen.setup.step.services': 'Storitve za zahteve',
+  'lumen.setup.unavailable': 'Ni na voljo',
+  'lumen.setup.urlBase': 'Osnovna pot URL-ja',
+  'lumen.setup.useHttps': 'Uporabi HTTPS',
+  'lumen.setup.username': 'Uporabniško ime',
+  'lumen.setup.videoGroup': 'Filmi in serije',
+  'lumen.account.themePreset': 'Vgrajena predloga teme',
+  'lumen.account.themePresetPlaceholder': 'Izberi predlogo',
+  'lumen.account.themePresetHelp':
+    'Ko uporabiš predlogo, se ta shrani v tvoj račun. Obstoječe prilagoditve se ohranijo in imajo še naprej prednost pred predlogo.',
+  'lumen.account.applyThemePreset': 'Uporabi predlogo teme',
+  'lumen.account.resetThemeOverrides': 'Ponastavi prilagoditve teme',
+  'lumen.account.themeOverridesReset': 'Prilagoditve teme so ponastavljene.',
+  'lumen.account.external.title': 'Zunanji seznami za zahteve',
+  'lumen.account.external.description':
+    'Poveži javni seznam za ogled na IMDb, polico za branje na Goodreads ali polico »Want to Read« na Hardcover. Nove naslove sistem preveri vsak dan in zanje odda zahteve v skladu s tvojimi običajnimi dovoljenji in nastavitvami odobritve. Če sinhronizacija na strežniku ni na voljo, lahko uvoziš izvoz CSV iz IMDb.',
+  'lumen.account.external.url': 'URL javnega seznama',
+  'lumen.account.external.add': 'Dodaj seznam',
+  'lumen.account.external.token': 'Žeton API za Hardcover',
+  'lumen.account.external.connect': 'Poveži Hardcover',
+  'lumen.account.external.empty': 'Noben zunanji seznam ni povezan.',
+  'lumen.account.external.error':
+    'Zunanjega seznama ni bilo mogoče posodobiti. Poskusi znova.',
+  'lumen.account.external.added': 'Zunanji seznam je dodan.',
+  'lumen.account.external.connected':
+    'Hardcover je povezan. Število najdenih knjig na tvoji polici: {count}.',
+  'lumen.account.external.removed': 'Zunanji seznam je odstranjen.',
+  'lumen.account.external.summary':
+    'Sinhronizacija je končana: nove zahteve: {requested}, že zahtevano: {already}, brez zadetka: {unmatched}, neuspešno: {failed}.',
+  'lumen.account.external.tooLarge':
+    'Izvozna datoteka IMDb ne sme presegati 5 MB.',
+  'lumen.account.external.import': 'Uvozi CSV iz IMDb',
+  'lumen.account.external.sync': 'Sinhroniziraj zdaj',
+  'lumen.account.external.remove': 'Odstrani',
+  'lumen.account.external.never': 'Še ni sinhronizirano',
+  'lumen.account.external.imdb': 'Seznam za ogled na IMDb',
+  'lumen.account.external.csv': 'Seznam za ogled na IMDb (uvoz CSV)',
+  'lumen.account.external.goodreads': 'Polica za branje na Goodreads',
+  'lumen.account.external.hardcover': 'Polica »Want to Read« na Hardcover',
+  'lumen.account.bookSections.title':
+    'Razdelki za knjige in zvočne knjige na začetni strani',
+  'lumen.account.bookSections.description':
+    'Na strani Odkrij izberi, skrij in razvrsti vrstice s knjigami in zvočnimi knjigami.',
+  'lumen.account.bookSections.add': 'Dodaj razdelek',
+  'lumen.account.bookSections.choose': 'Izberi razdelek',
+  'lumen.account.bookSections.enabled': 'Prikaži na začetni strani',
+  'lumen.account.bookSections.up': 'Premakni navzgor',
+  'lumen.account.bookSections.down': 'Premakni navzdol',
+  'lumen.account.bookSections.empty':
+    'Noben razdelek ni izbran. Dodaj razdelek, da se knjige prikažejo na strani Odkrij.',
+  'lumen.account.bookSections.save': 'Shrani razdelke',
+  'lumen.account.bookSections.saved':
+    'Razdelki za knjige na začetni strani so shranjeni.',
+  'lumen.account.bookSections.loadFailure':
+    'Razdelkov za knjige na začetni strani ni bilo mogoče naložiti.',
+  'lumen.account.bookSections.saveFailure':
+    'Razdelkov za knjige na začetni strani ni bilo mogoče shraniti.',
+  'lumen.account.bookSections.mismatch':
+    'Shranjeni razdelki se ne ujemajo z izbranimi. Preveri trenutne nastavitve.',
+  'lumen.account.bookSections.option.popular:ebook': 'Priljubljene knjige',
+  'lumen.account.bookSections.option.new:ebook': 'Nove knjige',
+  'lumen.account.bookSections.option.popular:audiobook':
+    'Priljubljene zvočne knjige',
+  'lumen.account.bookSections.option.new:audiobook': 'Nove zvočne knjige',
+  'lumen.account.bookSections.option.subject:fantasy:ebook':
+    'Fantazijske knjige',
+  'lumen.account.bookSections.option.subject:mystery:ebook':
+    'Skrivnostne knjige',
+  'lumen.account.bookSections.option.subject:romance:ebook':
+    'Ljubezenske knjige',
+  'lumen.account.bookSections.option.subject:science_fiction:ebook':
+    'Znanstvenofantastične knjige',
+  'lumen.account.bookSections.option.subject:history:ebook':
+    'Zgodovinske knjige',
+  'lumen.account.bookSections.option.subject:biography:ebook':
+    'Biografske knjige',
+  'lumen.account.bookSections.option.subject:fantasy:audiobook':
+    'Fantazijske zvočne knjige',
+  'lumen.account.bookSections.option.subject:mystery:audiobook':
+    'Skrivnostne zvočne knjige',
+  'lumen.account.bookSections.option.subject:romance:audiobook':
+    'Ljubezenske zvočne knjige',
+  'lumen.account.bookSections.option.subject:science_fiction:audiobook':
+    'Znanstvenofantastične zvočne knjige',
+  'lumen.account.bookSections.option.subject:history:audiobook':
+    'Zgodovinske zvočne knjige',
+  'lumen.account.bookSections.option.subject:biography:audiobook':
+    'Biografske zvočne knjige',
+  'lumen.discover.audiobookRequested': 'Zahteva za »{title}« je oddana.',
+  'lumen.discover.audiobookRequestFailed':
+    'Zahteve za zvočno knjigo ni bilo mogoče oddati.',
+  'lumen.discover.audiobookLoadFailed':
+    'Tega razdelka z zvočnimi knjigami ni bilo mogoče naložiti.',
+  'lumen.discover.requesting': 'Oddajanje zahteve…',
+  'lumen.discover.requested': 'Zahteva oddana',
+  'lumen.discover.request': 'Oddaj zahtevo',
+  'lumen.discover.bookSectionsFailed':
+    'Osebnih knjižnih polic ni bilo mogoče naložiti.',
+  'lumen.tunerr.saveFailed': 'Nastavitev za Tunerr ni bilo mogoče shraniti.',
+  'lumen.software.saveFailed':
+    'Nastavitev za pridobivanje programske opreme ni bilo mogoče shraniti.',
+  'lumen.automaticBlocklist.what':
+    'nastavitve samodejnega seznama skritih naslovov',
+  'lumen.automaticBlocklist.keywordIds':
+    'ID-ji ključnih besed TMDB na seznamu skritih naslovov',
+  'lumen.automaticBlocklist.find': 'Poišči ključne besede',
+  'lumen.automaticBlocklist.limit':
+    'Omejitev strani na oznako ali žanr na seznamu skritih naslovov',
+  'lumen.automaticBlocklist.limitHelp': 'Vnesite celo število od 0 do 250.',
+  'lumen.automaticBlocklist.genreWhat': 'žanri',
+  'lumen.music.requestQuotaReached':
+    'Dosežena je omejitev števila zahtev za glasbo.',
+  'lumen.music.requestsRemaining':
+    'Preostalo število zahtev za glasbo: {remaining} od {limit}.',
+  'lumen.issues.field.releaseDate': 'Datum izida',
+  'lumen.issues.field.runtime': 'Trajanje',
+  'lumen.issues.field.createdBy': 'Ustvaril',
+  'lumen.issues.field.createdDate': 'Datum ustvarjanja',
+  'lumen.issues.field.description': 'Opis',
+  'lumen.issues.field.type': 'Vrsta',
+  'lumen.issues.field.affectedSeasons': 'Zadevne sezone',
+  'lumen.issues.field.status': 'Stanje',
+  'lumen.issues.field.details': 'Podrobnosti',
+  'lumen.issues.unavailable': 'Ni na voljo',
+  'lumen.issues.viewDiscussion': 'Poglej razpravo',
+  'lumen.issues.field.firstPublished': 'Prva objava',
+  'lumen.issues.field.latestIssue': 'Najnovejša številka',
+  'lumen.issues.field.pages': 'Strani',
+  'lumen.issues.field.issues': 'Številke',
+  'lumen.issues.mediaUnavailable': 'Podatki o vsebini niso na voljo',
+  'lumen.availabilitySubscription.subscribe': 'Obvesti me, ko bo na voljo',
+  'lumen.availabilitySubscription.unsubscribe':
+    'Izklopi obvestila o razpoložljivosti',
+  'lumen.availabilitySubscription.subscribed':
+    'Ko bo ta naslov na voljo, boste prejeli obvestilo.',
+  'lumen.availabilitySubscription.unsubscribed':
+    'Obvestila o razpoložljivosti so izklopljena.',
+  'lumen.availabilitySubscription.requestEnded':
+    'Za ta naslov ni več aktivne zahteve drugega uporabnika.',
+  'lumen.availabilitySubscription.updateFailed':
+    'Obvestil o razpoložljivosti ni bilo mogoče posodobiti. Poskusite znova.',
+  'lumen.mediaServerCollections.title': 'Zbirke v {server}',
+  'lumen.mediaServerCollections.add': 'Dodaj v zbirko {name}',
+  'lumen.mediaServerCollections.remove': 'Odstrani iz zbirke {name}',
+  'lumen.mediaServerCollections.added': 'Dodano v zbirko {name}',
+  'lumen.mediaServerCollections.removed': 'Odstranjeno iz zbirke {name}',
+  'lumen.mediaServerCollections.updateFailed':
+    'Spremembe zbirke ni bilo mogoče potrditi. Znova naložite in poskusite še enkrat.',
+  'lumen.mediaServerCollections.link':
+    'Najprej povežite svoj račun za {server}.',
+  'lumen.mediaServerCollections.permission':
+    'Vaš račun za {server} nima dovoljenja za upravljanje zbirk.',
+  'lumen.mediaServerCollections.missing':
+    'Te serije ni v knjižnici, do katere imate dostop v {server}.',
+  'lumen.mediaServerCollections.limit':
+    'Seznam zbirk v {server} je predolg za varen prikaz.',
+  'lumen.mediaServerCollections.unavailable':
+    'Zbirke za ta strežnik niso na voljo.',
+  'lumen.mediaServerCollections.empty': 'Najprej ustvarite zbirko v {server}.',
+  'lumen.mediaServerCollections.loading': 'Nalaganje zbirk…',
+  'lumen.mediaServerCollections.loadFailed':
+    'Zbirk ni bilo mogoče naložiti ali potrditi.',
+  'lumen.mediaServerCollections.retry': 'Znova naloži zbirke',
+  'lumen.tv.episodeQueue.off': 'Čakalna vrsta epizod: izklopljena',
+  'lumen.tv.episodeQueue.one': 'Čakalna vrsta epizod: 1 epizoda',
+  'lumen.tv.episodeQueue.many': 'Čakalna vrsta epizod (št. epizod): {count}',
+  'lumen.videoPlayback.open': 'Možnosti predvajanja',
+  'lumen.videoPlayback.title': 'Predvajaj film',
+  'lumen.videoPlayback.quality4k': 'Kakovost predvajanja: 4K',
+  'lumen.videoPlayback.qualityHd': 'Kakovost predvajanja: HD',
+  'lumen.videoPlayback.catalog': 'Film za predvajanje',
+  'lumen.videoPlayback.catalogFailure':
+    'Vsebine za predvajanje ni bilo mogoče naložiti',
+  'lumen.videoPlayback.devices': 'Naprave za predvajanje',
+  'lumen.videoPlayback.devicesFailure':
+    'Naprav za predvajanje ni bilo mogoče naložiti',
+  'lumen.videoPlayback.retry': 'Poskusi znova',
+  'lumen.videoPlayback.unavailable':
+    'Noben film ni na voljo za predvajanje v tej kakovosti.',
+  'lumen.videoPlayback.loadingDevices': 'Nalaganje naprav za predvajanje…',
+  'lumen.videoPlayback.device': 'Naprava',
+  'lumen.videoPlayback.chooseDevice': 'Izberi…',
+  'lumen.videoPlayback.starting': 'Zaganjanje…',
+  'lumen.videoPlayback.playOnDevice': 'Predvajaj v napravi',
+  'lumen.videoPlayback.noDevices':
+    'Ni dejavnih naprav z dovoljenjem za predvajanje.',
+  'lumen.videoPlayback.deviceFailure':
+    'Predvajanja ni bilo mogoče zagnati. Preveri izbrano napravo.',
+  'lumen.videoPlayback.playlistFailure':
+    'Seznama predvajanja ni bilo mogoče ustvariti.',
+  'lumen.videoPlayback.started': 'Predvajanje se je začelo v napravi {device}.',
+  'lumen.videoPlayback.playlistWarning':
+    'Ustvarjanje seznama predvajanja zamenja seznam »Trenutni izbor« v medijskem strežniku.',
+  'lumen.videoPlayback.creating': 'Ustvarjanje…',
+  'lumen.videoPlayback.createPlaylist': 'Ustvari seznam predvajanja',
+  'lumen.videoPlayback.openPlaylist': 'Odpri v medijskem strežniku',
+  'lumen.videoPlayback.close': 'Zapri',
+  'lumen.videoPlayback.invalidDevices':
+    'Naprav za predvajanje ni bilo mogoče preveriti.',
+  'lumen.videoPlayback.seriesTitle': 'Predvajaj serijo',
+  'lumen.videoPlayback.catalogSeries': 'Epizode za predvajanje',
+  'lumen.videoPlayback.invalidCatalog':
+    'Vsebin za predvajanje ni bilo mogoče preveriti.',
+  'lumen.videoPlayback.episodes': 'Epizode',
+  'lumen.videoPlayback.episodesUnavailable':
+    'V tej kakovosti ni epizod za predvajanje.',
+  'lumen.videoPlayback.selectEpisode':
+    'Izberi vsaj eno epizodo, ki jo je mogoče predvajati.',
+  'lumen.videoPlayback.selectSeason': 'Izberi vse epizode sezone {season}',
+  'lumen.issues.openIssues': 'Odprte težave',
+  'lumen.tvAvailability.title': 'Razpoložljivost epizod',
+  'lumen.tvAvailability.seasonLabel': 'Sezona za prikaz razpoložljivosti',
+  'lumen.tvAvailability.what': 'razpoložljivost epizod',
+  'lumen.tvAvailability.loadFailure':
+    'Podatkov o razpoložljivosti epizod ni bilo mogoče naložiti',
+  'lumen.tvAvailability.retry': 'Poskusi znova',
+  'lumen.tvAvailability.loading': 'Nalaganje epizod…',
+  'lumen.tvAvailability.empty': 'Ni najdenih epizod.',
+  'lumen.tvAvailability.noVisibleFile': 'Ni podatka o vidni datoteki',
+  'lumen.tvAvailability.noFile': 'Ni podatka o datoteki',
+  'lumen.tvAvailability.sourceHd': '{source} HD',
+  'lumen.tvAvailability.source4k': '{source} 4K',
+  'lumen.tvAvailability.sharedHd': 'HD v skupni rabi',
+  'lumen.tvAvailability.shared4k': '4K v skupni rabi',
+  'lumen.quickRequest.chooseDestination': 'Izberi cilj',
+  'lumen.quickRequest.chooseQuality': 'Izberi kakovost',
+  'lumen.quickRequest.entireSeries': 'Celotna serija',
+  'lumen.quickRequest.quotaApproval':
+    'Ta zahteva presega tvojo kvoto. Za odobritev lahko prosiš skrbnika zahtev.',
+  'lumen.quickRequest.requestAnyway': 'Vseeno oddaj zahtevo',
+  'lumen.quickRequest.requestApprovalAnyway': 'Vseeno prosi za odobritev',
+  'lumen.quickRequest.title': 'Zahtevaj: {title}',
+  'lumen.gameContent.title': 'Vsebina igre',
+  'lumen.gameContent.contentToRequest': 'Vsebina za zahtevo',
+  'lumen.gameContent.baseGame': 'Osnovna igra',
+  'lumen.gameContent.selectedAddons': 'Izbrani dodatki',
+  'lumen.gameContent.completeEdition': 'Popolna izdaja',
+  'lumen.gameContent.inLibrary': 'V zbirki',
+  'lumen.gameContent.storyContent': 'Zgodbeni dodatki',
+  'lumen.gameContent.nonStoryContent': 'Dodatki brez zgodbe',
+  'lumen.gameContent.contentTypeUnknown': 'Neznana vrsta vsebine',
+  'lumen.gameContent.itemsMissing':
+    'Število manjkajočih elementov v zbirki: {count}',
+  'lumen.gameContent.itemMissing': 'V tvoji zbirki manjka 1 element.',
+  'lumen.gameContent.loading': 'Preverjanje izdaj…',
+  'lumen.gameContent.editionContentsUnknown': 'Vsebina izdaje ni znana.',
+  'lumen.gameContent.baseOwned': 'Osnovno igro že imaš.',
+  'lumen.gameContent.baseNotOwned': 'Osnovne igre še ni v tvoji zbirki.',
+  'lumen.gameContent.requestSummary': 'Kaj vključuje zahteva',
+  'lumen.gameContent.summaryBase': 'Zahtevaj osnovno igro.',
+  'lumen.gameContent.summaryAddons':
+    'Zahtevaj osnovno igro, če je še nimaš, in naslednje dodatke: {titles}.',
+  'lumen.gameContent.summaryChooseAddons':
+    'Izberi vsaj en dodatek ali preklopi na osnovno igro.',
+  'lumen.gameContent.summaryEdition':
+    'Zahtevaj {title} in pripadajočo vsebino, ki je še nimaš.',
+  'lumen.cards.preferenceDescription':
+    'Prikaži naslove pod naslovnicami filmov, serij, glasbe in knjig. V nastavitvah računa lahko prikaz nastaviš za vsako vrsto posebej.',
+  'lumen.requestEdit.title': 'Spremeni zahtevo za {title}',
+  'lumen.requestEdit.askedBy': 'Zahtevo je oddal uporabnik {name}',
+  'lumen.requestEdit.seasons': 'Sezone',
+  'lumen.requestEdit.requestedEpisodes': 'Število zahtevanih epizod: {count}',
+  'lumen.requestEdit.episodeCount': 'Število epizod: {count}',
+  'lumen.requestEdit.approve': 'Odobri',
+  'lumen.requestEdit.save': 'Shrani',
+  'lumen.requestEdit.saveAndRetry': 'Shrani in poskusi znova',
+  'lumen.requestEdit.approved': 'Zahteva je odobrena',
+  'lumen.requestEdit.changedAndSent': 'Zahteva je spremenjena in znova poslana',
+  'lumen.requestEdit.changed': 'Zahteva je spremenjena',
+  'lumen.requestEdit.couldNotChange': 'Zahteve ni bilo mogoče spremeniti',
+  'lumen.liveTv.airings': 'Predvajanja na televiziji',
+  'lumen.liveTv.checkingGuide': 'Preverjanje TV-sporeda…',
+  'lumen.liveTv.unavailable': 'Televizija v živo ni na voljo.',
+  'lumen.liveTv.guideNotReady': 'TV-spored še ni pripravljen.',
+  'lumen.liveTv.checkAgain': 'Preveri znova',
+  'lumen.liveTv.noAirings': 'Za ta naslov ni napovedanih predvajanj.',
+  'lumen.liveTv.viewOnly':
+    'S svojim računom si lahko ogledaš termine predvajanja, ne moreš pa zahtevati snemanja.',
+  'lumen.liveTv.seriesSubmitted': 'Zahteva za snemanje serije je oddana',
+  'lumen.liveTv.recordSeries': 'Posnemi serijo',
+  'lumen.liveTv.seasonEpisode': '{season}. sezona, {episode}. epizoda',
+  'lumen.liveTv.requestSubmitted': 'Zahteva je oddana',
+  'lumen.liveTv.recordAiring': 'Posnemi predvajanje',
+  'lumen.liveTv.viewRecordings': 'Prikaži posnetke',
+  'lumen.liveTv.findAirings': 'Poišči termine TV-predvajanja',
+  'lumen.liveTv.recordingPending': 'Zahteva za snemanje čaka na odobritev.',
+  'lumen.liveTv.recordingScheduled': 'Snemanje je načrtovano.',
+  'lumen.liveTv.recordingFailed': 'Zahteve za snemanje ni bilo mogoče oddati.',
+  'lumen.continuation.title': 'Nadaljevanje v mangah in romanih',
+  'lumen.continuation.hideSources': 'Skrij predloge',
+  'lumen.continuation.findSources': 'Poišči predloge',
+  'lumen.continuation.season': 'Sezona',
+  'lumen.continuation.seasonLabel': 'Sezona za iskanje nadaljevanja',
+  'lumen.continuation.thisEntry': 'Ta vnos animeja',
+  'lumen.continuation.seasonNumber': '{number}. sezona',
+  'lumen.continuation.sourceMaterial': 'izvirna predloga',
+  'lumen.continuation.searching': 'Iskanje izvirne predloge…',
+  'lumen.continuation.noSource':
+    'Za to sezono ni bilo mogoče najti izvirne predloge.',
+  'lumen.continuation.ordered': 'Ujemanje sezon temelji na vrstnem redu izida.',
+  'lumen.continuation.novel': 'Roman',
+  'lumen.continuation.manga': 'Manga',
+  'lumen.continuation.confidence': 'Zanesljivost: {confidence}',
+  'lumen.continuation.confidence.high': 'visoka',
+  'lumen.continuation.confidence.moderate': 'srednja',
+  'lumen.continuation.confidence.low': 'nizka',
+  'lumen.continuation.seasonEndsAt': 'Sezona se konča na mestu: {position}.',
+  'lumen.continuation.seasonEndUnknown':
+    'Ni znano, kje v predlogi se sezona konča.',
+  'lumen.continuation.estimated': 'Predvideno mesto nadaljevanja',
+  'lumen.continuation.continueAt': 'Nadaljuj od',
+  'lumen.continuation.estimateHint':
+    'Ocena temelji na mestu, kjer se sezona konča. V katalogu ni podatka, kje se začne nadaljevanje.',
+  'lumen.continuation.volumeUnconfirmed':
+    'Ni potrjeno, v katerem zvezku se zgodba nadaljuje.',
+  'lumen.continuation.translationPending': 'Prevod še ni na voljo',
+  'lumen.continuation.available': 'Na voljo',
+  'lumen.continuation.inLanguage': 'v jeziku: {language}',
+  'lumen.continuation.evidence': 'Podlaga za ujemanje',
+  'lumen.continuation.searchFor': 'Poišči {title}',
+  'lumen.continuation.volume': '{number}. zvezek',
+  'lumen.continuation.chapter': 'Poglavje {number}',
+  'lumen.continuation.target.start': 'Začni od začetka',
+  'lumen.continuation.target.continuation': 'Odpri naslednji zvezek',
+  'lumen.continuation.target.series': 'Odpri izvorni naslov',
+  'lumen.managedPermissions.adminWarning': 'Skrbniki imajo vsa dovoljenja.',
+  'lumen.managedPermissions.ageGate': 'Starostna omejitev',
+  'lumen.managedPermissions.ageGate.default':
+    'Uporabi privzeto nastavitev strežnika',
+  'lumen.managedPermissions.ageGate.restricted': 'Z omejitvijo',
+  'lumen.managedPermissions.ageGate.unrestricted': 'Brez omejitve',
+  'lumen.managedPermissions.confirmBody':
+    'Nova dovoljenja začnejo veljati takoj.',
+  'lumen.managedPermissions.confirmTitle':
+    'Želiš shraniti dovoljenja za {name}?',
+  'lumen.managedPermissions.delegationWarning':
+    'Ta račun ima dovoljenja, ki jih nimaš pravice upravljati.',
+  'lumen.managedPermissions.destinationsLabel': 'Cilji zahtev',
+  'lumen.managedPermissions.goBack': 'Nazaj',
+  'lumen.managedPermissions.groupLabel': 'Izrecno dodeljena dovoljenja',
+  'lumen.managedPermissions.loadFailure': 'Dovoljenj ni bilo mogoče naložiti',
+  'lumen.managedPermissions.loading': 'Nalaganje dovoljenj…',
+  'lumen.managedPermissions.radarrLoadFailure':
+    'Ciljev Radarr ni bilo mogoče naložiti',
+  'lumen.managedPermissions.retry': 'Poskusi znova',
+  'lumen.managedPermissions.save': 'Shrani dovoljenja',
+  'lumen.managedPermissions.saveFailure': 'Dovoljenj ni bilo mogoče shraniti.',
+  'lumen.managedPermissions.saved': 'Dovoljenja so shranjena.',
+  'lumen.managedPermissions.sonarrLoadFailure':
+    'Ciljev Sonarr ni bilo mogoče naložiti',
+  'lumen.managedPermissions.title': 'Izrecno dodeljena dovoljenja',
+  'lumen.permissions.group.4k': '4K',
+  'lumen.permissions.group.administration': 'Skrbništvo',
+  'lumen.permissions.group.auto-approve': 'Samodejna odobritev',
+  'lumen.permissions.group.auto-request-from-watchlists':
+    'Samodejne zahteve s seznamov za ogled',
+  'lumen.permissions.group.issues-and-visibility': 'Težave in vidnost',
+  'lumen.permissions.group.other': 'Drugo',
+  'lumen.permissions.group.requests': 'Zahteve',
+  'lumen.accessibility.chooseEdition': 'Izberi izdajo',
+  'lumen.accessibility.chooseSeasons': 'Izberi sezone',
+  'lumen.accessibility.browseGenre': 'Razišči kategorijo {name}',
+  'lumen.accessibility.browseMoviesFromCompany':
+    'Brskaj po filmih podjetja {name}',
+  'lumen.accessibility.browseSeriesFromCompany':
+    'Brskaj po serijah podjetja {name}',
+  'lumen.accessibility.loading': 'Nalaganje',
+  'lumen.accessibility.read': 'Beri',
+  'lumen.accessibility.readInKavita': 'Beri {title} v Kavita',
+  'lumen.accessibility.requestAnotherNarrator':
+    'Zahtevaj drugega pripovedovalca',
+  'lumen.accessibility.scrollBack': 'Pomakni nazaj',
+  'lumen.accessibility.scrollForward': 'Pomakni naprej',
+  'lumen.collectionDetail.added':
+    'Zbirka je bila dodana na seznam skritih naslovov.',
+  'lumen.collectionDetail.blockedCount': 'Skritih: {blocked} od {total}',
+  'lumen.collectionDetail.blocklist': 'Skrij zbirko',
+  'lumen.collectionDetail.blocklistExplanation':
+    'Nove zahteve za vse filme v tej zbirki bodo blokirane.',
+  'lumen.collectionDetail.changeUnconfirmed':
+    'Spremembe ni bilo mogoče potrditi. Pred ponovnim poskusom preveri zbirko.',
+  'lumen.collectionDetail.checkFailure':
+    'Predstavnostnega strežnika ni bilo mogoče preveriti.',
+  'lumen.collectionDetail.checkingLibraries':
+    'Preverjanje knjižnic predstavnostnega strežnika…',
+  'lumen.collectionDetail.confirmBlocklist': 'Želiš skriti to zbirko?',
+  'lumen.collectionDetail.confirmUnblock': 'Želiš razkriti to zbirko?',
+  'lumen.collectionDetail.item': 'ta zbirka',
+  'lumen.collectionDetail.loadFailure': 'Te zbirke ni bilo mogoče naložiti',
+  'lumen.collectionDetail.loading': 'Nalaganje zbirke…',
+  'lumen.collectionDetail.mediaServerCollection':
+    'Zbirka na predstavnostnem strežniku',
+  'lumen.collectionDetail.mediaServerLibraries':
+    'knjižnice predstavnostnega strežnika',
+  'lumen.collectionDetail.movieCount': 'Število filmov: {count}',
+  'lumen.collectionDetail.movies': 'Filmi',
+  'lumen.collectionDetail.noMovies': 'Na seznamu ni filmov.',
+  'lumen.collectionDetail.notFound': 'Zbirke ni bilo mogoče najti.',
+  'lumen.collectionDetail.oneMovie': '{count} film',
+  'lumen.collectionDetail.removed':
+    'Zbirka je bila odstranjena s seznama skritih naslovov.',
+  'lumen.collectionDetail.retry': 'Poskusi znova',
+  'lumen.collectionDetail.serverUnsupported':
+    'Ta predstavnostni strežnik ne podpira spreminjanja zbirk.',
+  'lumen.collectionDetail.unblock': 'Razkrij zbirko',
+  'lumen.collectionDetail.unblockExplanation':
+    'S tem s seznama skritih naslovov odstraniš vse filme v tej zbirki, tudi tiste, ki so bili skriti posamično.',
+  'lumen.collectionDetail.verifyFailure':
+    'Te zbirke ni bilo mogoče preveriti na predstavnostnem strežniku.',
+  'lumen.collectionDetail.watchTrailer': 'Poglej napovednik',
+  'lumen.requestFiles.audiobook': 'Zvočna knjiga',
+  'lumen.requestFiles.availableRequests': 'razpoložljive zahteve',
+  'lumen.requestFiles.checking':
+    'Preverjanje, ali so na voljo datoteke za prenos…',
+  'lumen.requestFiles.checkingRequests': 'Preverjanje tvojih zahtev…',
+  'lumen.requestFiles.close': 'Zapri',
+  'lumen.requestFiles.dialogLabel': 'Prenesi datoteke iz zahtev',
+  'lumen.requestFiles.downloadAudiobook': 'Prenesi zvočno knjigo',
+  'lumen.requestFiles.downloadEbook': 'Prenesi e-knjigo',
+  'lumen.requestFiles.ebook': 'E-knjiga',
+  'lumen.requestFiles.item': 'datoteke iz zahtev',
+  'lumen.requestFiles.loadFailure': 'Datotek iz zahtev ni bilo mogoče naložiti',
+  'lumen.requestFiles.none': 'Ni datotek za prenos.',
+  'lumen.requestFiles.request': 'Zahteva',
+  'lumen.requestFiles.requestNumber': 'Zahteva št. {id}',
+  'lumen.requestFiles.requestsLoadFailure':
+    'Razpoložljivih zahtev ni bilo mogoče naložiti',
+  'lumen.requestFiles.retry': 'Preveri znova',
+  'lumen.requestFiles.sourcesFailed':
+    'Nekaterih virov ni bilo mogoče preveriti.',
+  'lumen.requestFiles.title': 'Prenesi datoteke',
+  'lumen.detail.serverLoadFailed':
+    'Strežnikov za zahteve ni bilo mogoče naložiti.',
+  'lumen.detail.serverSettingsFailed':
+    'Možnosti zahtev za storitev {service} ni bilo mogoče naložiti. Preveri storitev in poskusi znova.',
+  'lumen.requests.row.comicProgress': '{owned} od {total} v zbirki',
+  'lumen.requests.row.partlyInLibrary': 'Delno v zbirki',
+  'lumen.requests.row.complete': 'Dokončano',
+  'lumen.requests.row.inLibrary': 'V zbirki',
+  'lumen.requests.row.fourKOn': 'V ločljivosti 4K na strežniku {server}',
+  'lumen.requests.row.onServer': 'Na strežniku {server}',
+  'lumen.requests.row.waitingApproval': 'Čaka na odobritev',
+  'lumen.requests.row.requested': 'Zahtevano',
+  'lumen.requests.row.approved': 'Odobreno',
+  'lumen.requests.row.searching': 'Iskanje',
+  'lumen.requests.row.queued': 'V čakalni vrsti',
+  'lumen.requests.row.downloading': 'Prenašanje',
+  'lumen.requests.row.downloadingPercent': 'Prenašanje: {percent}%',
+  'lumen.requests.row.importing': 'Uvažanje',
+  'lumen.requests.row.differentEdition': 'V zbirki je druga izdaja',
+  'lumen.requests.row.checkingLibrary': 'Preverjanje zbirke',
+  'lumen.requests.row.failed': 'Pridobivanje ni uspelo',
+  'lumen.requests.row.declined': 'Zavrnjeno',
+  'lumen.requests.row.cancelled': 'Preklicano',
+  'lumen.requests.row.unavailable': 'Ni na voljo',
+  'lumen.requests.row.statusUnavailable': 'Stanje ni na voljo',
+  'lumen.requests.row.partlyOnServer': 'Delno na strežniku {server}',
+  'lumen.people.externalLinks': 'Zunanje povezave',
+  'lumen.people.showMoreBiography': 'Prikaži več življenjepisa',
+  'lumen.people.showLessBiography': 'Prikaži manj življenjepisa',
+  'lumen.collectionMetadata.cast': 'Igralska zasedba',
+  'lumen.collectionMetadata.crew': 'Filmska ekipa',
+  'lumen.collectionMetadata.subjectTags': 'Tematske oznake',
+  'lumen.collectionMetadata.loading': 'Nalaganje podrobnosti o zbirki…',
+  'lumen.collectionMetadata.loadFailure':
+    'Podrobnosti o zbirki ni bilo mogoče naložiti.',
+  'lumen.collectionMetadata.partialFailure':
+    'Nekaterih podrobnosti o filmih ni bilo mogoče naložiti.',
+  'lumen.collectionMetadata.retry': 'Poskusi znova',
+  'lumen.collectionMetadata.noCredits': 'Podatki o sodelujočih niso na voljo.',
+  'lumen.collectionMetadata.noTags': 'Tematske oznake niso na voljo.',
+  'lumen.music.ratings': 'Ocene',
+  'lumen.music.ratingsFailed': 'Ocen ni bilo mogoče naložiti.',
+  'lumen.music.ratingUnavailable': '{source}: začasno ni na voljo',
+  'lumen.music.ratingScore': '{source}: {score}/{scale} (št. glasov: {votes})',
+  'lumen.music.noRating': '{source}: ocena ni na voljo',
+  'lumen.music.editionCompare': 'Primerjaj izdaje',
+  'lumen.music.editionRequested': 'Zahteva za {title} je bila oddana.',
+  'lumen.music.editionRequestFailed':
+    'Zahteve za to izdajo ni bilo mogoče oddati.',
+  'lumen.music.editionTrackCount': 'Št. skladb: {count}',
+  'lumen.music.extraTracks': 'Dodatne skladbe: {tracks}',
+  'lumen.music.missingTracks': 'Manjkajoče skladbe: {tracks}',
+  'lumen.music.requestEdition': 'Zahtevaj to izdajo',
+  'lumen.music.editionMasteringNote':
+    'Končna obdelava zvoka se lahko med izdajami razlikuje. Sam seznam skladb ne pove, kakšna je kakovost zvoka.',
+  'lumen.music.edition.standard': 'Standardna',
+  'lumen.music.edition.deluxe': 'Deluxe',
+  'lumen.music.edition.remaster': 'Remasterirana',
+  'lumen.music.edition.expanded': 'Razširjena',
+  'lumen.music.edition.anniversary': 'Jubilejna',
+  'lumen.music.edition.other': 'Druga',
+  'lumen.music.health.button': 'Stanje knjižnice',
+  'lumen.music.health.title': 'Stanje knjižnice',
+  'lumen.music.health.loading': 'Preverjanje glasbene knjižnice…',
+  'lumen.music.health.loadFailed':
+    'Podatkov o stanju albuma v knjižnici ni bilo mogoče naložiti.',
+  'lumen.music.health.retry': 'Poskusi znova',
+  'lumen.music.health.none': 'Pri tem albumu ni odprtih težav.',
+  'lumen.music.health.severity': 'Resnost',
+  'lumen.music.health.status': 'Stanje',
+  'lumen.music.health.fixable': 'Mogoče je samodejno odpraviti',
+  'lumen.music.health.starting': 'Zaganjanje…',
+  'lumen.music.health.fixAll': 'Odpravi težave s Soulseek (št. težav: {count})',
+  'lumen.music.health.started':
+    'Odpravljanje težav se je začelo (št. težav: {count}).',
+  'lumen.music.health.failed': 'Popravila knjižnice ni bilo mogoče zagnati.',
+  'lumen.music.health.SuspectedTranscode': 'Sum na prekodiranje',
+  'lumen.music.health.NonCanonicalVariant': 'Nekanonična različica',
+  'lumen.music.health.TrackNotInTaggedRelease':
+    'Skladbe ni na izdaji, navedeni v oznakah',
+  'lumen.music.health.MissingTrackInRelease': 'Manjkajoča skladba',
+  'lumen.music.health.CorruptedFile': 'Poškodovana datoteka',
+  'lumen.music.health.MissingMetadata': 'Manjkajoči metapodatki',
+  'lumen.music.health.MultipleVariants': 'Več različic',
+  'lumen.music.health.WrongDuration': 'Napačno trajanje',
+  'lumen.music.health.fixOne': 'Odpravi 1 težavo s Soulseekom',
+  'lumen.videoRating.critics': 'Kritiki na Rotten Tomatoes',
+  'lumen.videoRating.audience': 'Občinstvo na Rotten Tomatoes',
+  'lumen.videoRating.imdb': 'IMDb',
+  'lumen.videoRating.metacritic': 'Metacritic',
+  'lumen.videoRating.trakt': 'Trakt',
+  'lumen.videoRating.tmdb': 'TMDB',
+  'lumen.videoRating.criticsShort': 'K',
+  'lumen.videoRating.audienceShort': 'O',
+  'lumen.videoRating.heading': 'Ocene',
+  'lumen.videoRating.showForTitle': 'Prikaži ocene za {title}',
+  'lumen.videoRating.close': 'Zapri ocene',
+  'lumen.videoRating.loading': 'Nalaganje ocen…',
+  'lumen.videoRating.unavailable': 'Ni ocen',
+  'lumen.videoRating.loadFailed': 'Ocen ni bilo mogoče naložiti.',
+  'lumen.manageVideo.downloadClient': 'Odjemalec: {name}',
+  'lumen.manageVideo.liveSeeds': 'Sejalci: {count}',
+  'lumen.admin.dest.aurral': 'Storitve Aurral',
+  'lumen.collectors.unavailableSocial':
+    'Za priporočila zbirateljev mora biti omogočena družbena federacija.',
+  'lumen.music.all': 'Vse',
+  'lumen.music.artists': 'Izvajalci',
+  'lumen.music.browseCatalog': 'Brskaj po katalogu',
+  'lumen.music.genres': 'Žanri',
+  'lumen.music.genresArtists': 'Izvajalci v žanru {genre}',
+  'lumen.music.newReleases': 'Nove izdaje',
+  'lumen.music.noGenreMatches': 'Za ta žanr ni bilo mogoče najti izvajalcev.',
+  'lumen.music.noRequests': 'Zahtev za glasbo še ni.',
+  'lumen.music.noResults': 'Poskusi z drugim izvajalcem, albumom ali skladbo.',
+  'lumen.music.noResultsTitle': 'Ni zadetkov',
+  'lumen.music.requestSong': 'Zahtevaj skladbo',
+  'lumen.music.requestTrack': 'Zahtevaj skladbo',
+  'lumen.music.requestingTrack': 'Pošiljanje zahteve…',
+  'lumen.music.requestedSongToast': 'Zahteva za {title} je poslana',
+  'lumen.music.requestSongFailed':
+    'Zahteve za to skladbo ni bilo mogoče poslati.',
+  'lumen.music.requestStatus.searching': 'Iskanje',
+  'lumen.music.requestStatus.declined': 'Zavrnjeno',
+  'lumen.music.requestStatus.failed': 'Neuspešno',
+  'lumen.music.requestStatus.cancelled': 'Preklicano',
+  'lumen.music.searchPlaceholderAurral': 'Išči skladbe, albume in izvajalce…',
+  'lumen.music.seeAllSongs': 'Prikaži vse skladbe',
+  'lumen.music.shortcuts': 'Bližnjice za glasbo',
+  'lumen.music.singlesEps': 'Singli in EP-ji',
+  'lumen.music.songs': 'Skladbe',
+  'lumen.music.subtitleAurral':
+    'Zahtevaj album in Aurral ga bo dodal v tvojo glasbeno zbirko.',
+  'lumen.music.topResult': 'Najboljši zadetek',
+  'lumen.music.topSongs': 'Najbolj priljubljene skladbe',
+  'lumen.music.trendingArtists': 'Trenutno priljubljeni izvajalci',
+  'lumen.music.trendingSongs': 'Trenutno priljubljene skladbe',
+  'lumen.music.type.album': 'Album',
+  'lumen.music.type.artist': 'Izvajalec',
+  'lumen.music.type.song': 'Skladba',
+  'lumen.music.viewAll': 'Prikaži vse',
+  'lumen.music.yourRequests': 'Tvoje zahteve za glasbo',
+  'lumen.requests.openInAurral': 'Odpri v Aurral',
+  'lumen.requests.openTrackRequests': 'Odpri zahteve za skladbe',
+  'lumen.shell.searchMusic': 'Išči albume in izvajalce…',
+  'lumen.songIdentify.unavailable':
+    'Za prepoznavanje skladb mora skrbnik povezati slskdN.',
+  'lumen.songIdentify.unavailableAurral':
+    'Prepoznavanje skladb ni na voljo, dokler skrbnik v Aurral ne omogoči zahtev za skladbe.',
+  'lumen.trackRequests.unavailable':
+    'Zahteve za skladbe niso na voljo, dokler skrbnik ne poveže Aurral ali slskdN.',
+  'lumen.trackRequests.unavailableAurral':
+    'Zahteve za skladbe niso na voljo, dokler jih skrbnik ne omogoči v Aurral.',
+  'lumen.podcasts.allCategories': 'Vse',
+  'lumen.podcasts.becauseGenre': 'Več oddaj v kategoriji {genre}',
+  'lumen.podcasts.categories': 'Kategorije',
+  'lumen.podcasts.downloadingNow': 'Prenos v teku',
+  'lumen.podcasts.downloads': 'Prenosi',
+  'lumen.podcasts.followFailed': 'Oddaje ni bilo mogoče začeti spremljati.',
+  'lumen.podcasts.followHelpPreview':
+    'Če začneš spremljati oddajo, se doda med tvoje podkaste, prenesejo pa se tri najnovejše epizode in nato še nove ob izidu. Lahko pa preneseš le epizode, ki jih želiš.',
+  'lumen.podcasts.followTitle': 'Želiš spremljati {title}?',
+  'lumen.podcasts.followedToast': 'Spremljaš {title}',
+  'lumen.podcasts.inYourPodcasts': 'Med tvojimi podkasti',
+  'lumen.podcasts.newEpisodes': 'Nove epizode',
+  'lumen.podcasts.notSetUp': 'Podkasti še niso nastavljeni',
+  'lumen.podcasts.notSetUpHelp':
+    'Za podkaste potrebuješ zbirko podkastov v Audiobookshelf.',
+  'lumen.podcasts.searchPlaceholder2': 'Išči podkaste po imenu ali temi…',
+  'lumen.podcasts.sections': 'Razdelki podkastov',
+  'lumen.podcasts.subscribeBody':
+    'Tri najnovejše epizode se prenesejo takoj, nove pa ob izidu. Starejše epizode lahko izbereš pozneje.',
+  'lumen.podcasts.title': 'Podkasti',
+  'lumen.podcasts.topInGenre': 'Najbolj priljubljeno v kategoriji {genre}',
+  'lumen.podcasts.topPodcasts': 'Najbolj priljubljeni podkasti',
+  'lumen.podcasts.unavailable': 'Podkastov ni bilo mogoče naložiti',
+  'lumen.podcasts.waiting': 'V čakanju',
+  'lumen.podcasts.welcomeBody':
+    'Začni spremljati podkast in nove epizode se bodo prenesle samodejno. Uporabi iskanje zgoraj ali si oglej lestvice spodaj.',
+  'lumen.podcasts.welcomeTitle': 'Najdi kaj za poslušanje',
+  'lumen.podcasts.yourShows': 'Tvoji podkasti',
+  'lumen.music.discover': 'Odkrij',
+  'lumen.music.activity': 'Dejavnost',
+  'lumen.podcasts.openAbs': 'Odpri Audiobookshelf',
+  'lumen.podcasts.inLibrary': 'Med tvojimi podkasti',
+  'lumen.podcasts.episodeCount': 'Št. epizod: {count}',
+  'lumen.podcasts.followingShort': 'Spremljam',
+  'lumen.podcasts.downloadedShort': 'Preneseno: {count}',
+  'lumen.podcasts.keepTyping': 'Za iskanje podkastov vnesi še nekaj znakov.',
+  'lumen.podcasts.tryAnother': 'Poskusi z drugim imenom ali temo.',
+  'lumen.podcasts.moreShows': 'Več podkastov',
+  'lumen.podcasts.shows': 'Podkasti',
+  'lumen.podcasts.openShow': 'Odpri podkast',
+  'lumen.podcasts.openShowInAbs': 'Odpri {title} v Audiobookshelf',
+  'lumen.podcasts.empty': 'Še ni podkastov',
+  'lumen.podcasts.emptyHelp2':
+    'Podkast poišči v razdelku Odkrij ali z iskalnikom. Nove epizode podkastov, ki jih spremljaš, se prenesejo samodejno.',
+  'lumen.podcasts.filterShows': 'Filtriraj svoje podkaste',
+  'lumen.podcasts.sortAdded': 'Nedavno dodano',
+  'lumen.podcasts.sortTitle': 'Naslov',
+  'lumen.podcasts.noShowMatch': 'Noben od tvojih podkastov ne ustreza filtru.',
+  'lumen.podcasts.nothingDownloading': 'Ni aktivnih prenosov',
+  'lumen.podcasts.nothingDownloadingHelp':
+    'Tu se med prenosom prikažejo epizode, ki jih izbereš za prenos, in nove epizode podkastov, ki jih spremljaš.',
+  'lumen.podcasts.downloadingCount': 'V prenosu: {count}',
+  'lumen.podcasts.played': 'Predvajano',
+  'lumen.podcasts.moreFailed': 'Dodatnih epizod ni bilo mogoče naložiti.',
+  'lumen.podcasts.alreadyHaveAll': 'Vse epizode že imaš',
+  'lumen.podcasts.queued': 'Št. epizod v prenosu: {count}',
+  'lumen.podcasts.getAllFailed': 'Epizod ni bilo mogoče prenesti.',
+  'lumen.podcasts.notInFeed': 'Te epizode ni več v viru',
+  'lumen.podcasts.alreadyHave': 'To epizodo že imaš',
+  'lumen.podcasts.queuedOne': 'Prenaša se 1 epizoda',
+  'lumen.podcasts.getFailed': 'Te epizode ni bilo mogoče prenesti.',
+  'lumen.podcasts.removePlayedOn':
+    'Predvajana epizoda se odstrani, ko se prenesejo 4 novejše epizode, razen če jo kdo še posluša',
+  'lumen.podcasts.removePlayedOff': 'Predvajane epizode bodo ostale',
+  'lumen.podcasts.autoFailed': 'Nastavitve ni bilo mogoče spremeniti.',
+  'lumen.podcasts.removedShowToast': 'Odstranjeno: {title}',
+  'lumen.podcasts.unfollowedToast': 'Podkasta {title} ne spremljaš več',
+  'lumen.podcasts.removedFromShowsToast': 'Odstranjeno: {title}',
+  'lumen.podcasts.removeFailed': 'Podkasta ni bilo mogoče odstraniti.',
+  'lumen.podcasts.back': 'Nazaj na podkaste',
+  'lumen.podcasts.oneDownloaded': 'Prenesena je 1 epizoda',
+  'lumen.podcasts.downloadedCount': 'Število prenesenih epizod: {count}',
+  'lumen.podcasts.listen': 'Poslušaj v Audiobookshelf',
+  'lumen.podcasts.following': 'Spremljam',
+  'lumen.podcasts.removeFromShows': 'Odstrani iz mojih podkastov',
+  'lumen.podcasts.followHelpOn':
+    'Nove epizode se ob izidu samodejno prenesejo. Za konec spremljanja izberi »Spremljam«.',
+  'lumen.podcasts.followHelpOff':
+    'Spremljaj podkast, da se nove epizode prenesejo ob izidu.',
+  'lumen.podcasts.removePlayed': 'Odstranjuj poslušane epizode',
+  'lumen.podcasts.removePlayedHelp':
+    'Epizoda, ki jo je kdo poslušal do konca, se izbriše, ko so prenesene 4 novejše. Epizode, ki jih nihče ni poslušal do konca ali jih kdo še posluša, ostanejo.',
+  'lumen.podcasts.episodes': 'Epizode',
+  'lumen.podcasts.noEpisodes':
+    'Prenesenih epizod še ni. Izberi jih na spodnjem seznamu.',
+  'lumen.podcasts.moreEpisodes': 'Druge epizode za prenos',
+  'lumen.podcasts.getLatest': 'Prenesi najnovejše ({count})',
+  'lumen.podcasts.getAll': 'Prenesi vse ({count})',
+  'lumen.podcasts.removePlayedTitle':
+    'Želiš vklopiti odstranjevanje poslušanih epizod podkasta {title}?',
+  'lumen.podcasts.removePlayedBody':
+    'Epizoda, ki jo je kdo poslušal do konca, se izbriše iz Audiobookshelf, ko so prenesene 4 novejše epizode, razen če jo kdo drug še posluša. Izbrisane epizode lahko znova preneseš s spodnjega seznama.',
+  'lumen.podcasts.turnOn': 'Vklopi',
+  'lumen.podcasts.getAllTitle': 'Želiš prenesti vse epizode ({count})?',
+  'lumen.podcasts.getAllBody':
+    'V Audiobookshelf se prenesejo vse manjkajoče epizode podkasta {title}, od najnovejše do najstarejše. Pri podkastu z veliko epizodami lahko prenos traja dlje in zasede veliko prostora.',
+  'lumen.podcasts.getAllConfirm': 'Prenesi vse',
+  'lumen.podcasts.unfollowTitle': 'Želiš nehati spremljati podkast {title}?',
+  'lumen.podcasts.unfollowLastBody':
+    'Tega podkasta ne spremlja nihče drug, zato bo za vse odstranjen iz Audiobookshelf skupaj s prenesenimi epizodami.',
+  'lumen.podcasts.unfollowSharedBody':
+    'Podkast bo odstranjen s tvojega seznama. Ker ga drugi še spremljajo, bo ostal v Audiobookshelf.',
+  'lumen.podcasts.unfollowRemove': 'Nehaj spremljati in odstrani',
+  'lumen.podcasts.removeFromShowsTitle':
+    'Želiš odstraniti {title} iz svojih podkastov?',
+  'lumen.podcasts.removeLastBody':
+    'Tega podkasta nima nihče drug na svojem seznamu, zato bo za vse odstranjen iz Audiobookshelf skupaj s prenesenimi epizodami.',
+  'lumen.podcasts.removeSharedBody':
+    'Drugi ga še imajo na seznamu, zato bo ostal v Audiobookshelf.',
+  'lumen.podcasts.removeConfirm': 'Odstrani',
+  'lumen.podcasts.noFeed': 'Manjka povezava do podkasta.',
+  'lumen.podcasts.notInLibraryAskAdmin':
+    'Tega podkasta še ni med tvojimi podkasti. Oseba, ki upravlja podkaste, ga lahko začne spremljati v tvojem imenu.',
+  'lumen.podcasts.feedFailed': 'Podkasta ni bilo mogoče naložiti.',
+  'lumen.podcasts.addedNoDownloads':
+    'Podkast {title} je dodan, vendar prenosa epizod ni bilo mogoče začeti. Poskusi znova na strani podkasta.',
+  'lumen.podcasts.followedNoDownloads':
+    'Podkast {title} zdaj spremljaš, vendar prenosa prvih epizod ni bilo mogoče začeti. Izberi jih na seznamu.',
+  'lumen.podcasts.notInYourPodcasts': 'Ni med tvojimi podkasti',
+  'lumen.podcasts.cannotSubscribe': 'Prosi skrbnika, naj doda podkast',
+  'lumen.podcasts.getAllEpisodes': 'Prenesi vse epizode',
+  'lumen.podcasts.latestEpisodes': 'Najnovejše epizode',
+  'lumen.podcasts.getAllPreviewBody':
+    'Podkast bo dodan in vse epizode se bodo prenesle v Audiobookshelf. Nove epizode se prenesejo le, če podkast spremljaš. Če ima podkast veliko epizod, lahko prenos traja dlje in zasede veliko prostora.',
+  'lumen.music.player.shelf': 'Aplikacija Shelf',
+  'lumen.music.playOpensIn': 'Predvajanje se odpre v: {app}',
+  'lumen.music.player.aurralHelp':
+    'Skladbo ali album odpre v Aurral. Za predvajanje se vedno uporabi isti zavihek Aurral, zato glasba med brskanjem igra naprej.',
+  'lumen.music.player.aurralMissing':
+    'Spletni naslov za Aurral v SeerrNG še ni nastavljen.',
+  'lumen.music.player.plexHelp':
+    'Skladbo ali album poišče v Plexu, vedno v istem zavihku.',
+  'lumen.music.player.shelfHelp':
+    'Mobilna aplikacija Shelf. Na voljo bo, ko bo aplikacija podpirala odpiranje povezav.',
+  'lumen.music.whenYouPressPlay': 'Ko klikneš Predvajaj',
+  'lumen.music.playHandoff':
+    'Lumen odpre skladbe iz tvoje zbirke v izbrani glasbeni aplikaciji. Izbira se shrani v tvoj račun.',
+  'lumen.music.musicApp': 'Glasbena aplikacija',
+  'lumen.music.comingSoon': 'Kmalu na voljo',
+  'lumen.music.previews': '30-sekundni izseki',
+  'lumen.music.previewsHelp':
+    'Preden dodaš skladbe v zbirko, prisluhni njihovim izsekom.',
+  'lumen.music.pausePreview': 'Začasno ustavi izsek: {title}',
+  'lumen.music.playPreview': 'Predvajaj izsek: {title}',
+  'lumen.music.noPreview': 'Za to skladbo ni izseka',
+  'lumen.music.preview30': '30-sekundni izsek',
+  'lumen.music.previewPlayer': 'Predvajalnik izsekov',
+  'lumen.music.previewWord': 'Izsek',
+  'lumen.music.previewProgress': 'Napredek predvajanja izseka',
+  'lumen.music.closePreview': 'Zapri izsek',
+  'lumen.music.playIn': 'Predvajaj {title} v aplikaciji {app}',
+  'lumen.music.play': 'Predvajaj',
+  'lumen.common.done': 'Končano',
+  'lumen.music.downloaded': 'Preneseno',
+  'lumen.music.queued': 'V čakalni vrsti',
+  'lumen.music.yourRequest': 'Zahtevano',
+  'lumen.music.sort.artist': 'Izvajalec',
+  'lumen.music.sort.album': 'Album',
+  'lumen.music.sort.released': 'Datum izida',
+  'lumen.music.sort.plays': 'Največkrat predvajano',
+  'lumen.music.sortBy': 'Razvrsti',
+  'lumen.music.libraryFilter': 'Filtriraj',
+  'lumen.music.libraryFilterAlbums': 'Album, izvajalec ali skladba',
+  'lumen.music.libraryFilterArtists': 'Ime izvajalca',
+  'lumen.music.albumTotal': 'Število albumov: {count}',
+  'lumen.music.artistTotal': 'Število izvajalcev: {count}',
+  'lumen.music.openInAurral': 'Odpri v Aurral',
+  'lumen.music.libraryUnavailable': 'Zbirke ni bilo mogoče naložiti',
+  'lumen.music.libraryNoMatch': 'V tvoji zbirki ni zadetkov za »{filter}«.',
+  'lumen.music.libraryEmpty': 'Tvoja zbirka je še prazna.',
+  'lumen.music.activityUnavailable': 'Prenosov ni bilo mogoče naložiti',
+  'lumen.music.downloadingNow': 'Prenosi v teku',
+  'lumen.music.nothingDownloading': 'Trenutno ni prenosov.',
+  'lumen.music.upNext': 'V čakalni vrsti ({count})',
+  'lumen.music.queueEmpty': 'Čakalna vrsta je prazna.',
+  'lumen.music.moreQueued': 'Za temi jih v vrsti čaka še {count}.',
+  'lumen.music.failedDownloads': 'Neuspeli prenosi ({count})',
+  'lumen.music.recentlyDownloaded': 'Nedavno preneseno',
+  'lumen.music.showAllCount': 'Prikaži vse ({count})',
+  'lumen.music.nothingYet': 'Za zdaj še nič.',
+  'lumen.music.playlist': 'Seznam predvajanja',
+  'lumen.music.ownedOfTotal': 'V tvoji zbirki: {owned} od {total} skladb',
+  'lumen.music.songsOwned': 'Skladbe v zbirki',
+  'lumen.music.libraryMoreFailed': 'Dodatne vsebine ni bilo mogoče naložiti.',
+  'lumen.music.getAlbumNamed': 'Pridobi {title}',
+  'lumen.music.get': 'Pridobi',
+  'lumen.music.searchResults': 'Rezultati iskanja',
+  'lumen.music.keepTyping': 'Za iskanje vnesi še nekaj znakov…',
+  'lumen.music.noResultsFor': 'Ni zadetkov za »{query}«',
+  'lumen.music.noResultsHelp':
+    'Preveri zapis ali poskusi samo z imenom izvajalca ali naslovom skladbe.',
+  'lumen.music.recentSearches': 'Nedavna iskanja',
+  'lumen.music.showingResultsFor': 'Prikazani so rezultati za »{query}«',
+  'lumen.music.searchDegraded':
+    'Iskanje izvajalcev in albumov je trenutno omejeno, zato nekateri rezultati morda manjkajo.',
+  'lumen.music.openPlaylist': 'Odpri ta seznam predvajanja',
+  'lumen.music.importThisPlaylist': 'Uvozi ta seznam predvajanja',
+  'lumen.music.fromYourLink': 'S tvoje povezave',
+  'lumen.music.type.playlist': 'Seznam predvajanja',
+  'lumen.music.moreSongs': 'Več skladb',
+  'lumen.music.inYourLibrary': 'V tvoji zbirki',
+  'lumen.music.sections': 'Razdelki glasbe',
+  'lumen.music.library': 'Zbirka',
+  'lumen.music.downloadingCount': 'Prenosi v teku: {count}',
+  'lumen.music.clearRecent': 'Počisti',
+  'lumen.music.yourGenres': 'Tvoji žanri',
+  'lumen.music.madeForYou': 'Zate v Aurral',
+  'lumen.music.madeForYouHelp':
+    'Tvoji miksi ter seznama Discover Weekly in Release Radar so v aplikaciji Aurral in samodejno prenašajo skladbe s svojih seznamov.',
+  'lumen.music.getMissingSongs': 'Pridobi manjkajoče skladbe ({count})',
+  'lumen.music.getSingle': 'Pridobi singel',
+  'lumen.music.getEp': 'Pridobi EP',
+  'lumen.music.getAlbum': 'Pridobi album',
+  'lumen.music.trackAlreadyOwned': '{title} je že v zbirki.',
+  'lumen.music.trackRequested': 'Zahteva za {title} je poslana.',
+  'lumen.music.requestTrackFailed':
+    'Zahteve za to skladbo ni bilo mogoče poslati.',
+  'lumen.music.songCount': 'Skladbe: {count}',
+  'lumen.music.songIsOnAlbum': 'Ta skladba je na albumu {album}',
+  'lumen.music.anotherEditionOf': 'Druga izdaja albuma {album}',
+  'lumen.music.coveredPromptTitle':
+    'Te skladbe boš že imel z albuma {album}. Želiš vseeno nadaljevati?',
+  'lumen.music.coveredPromptBody': 'Iste skladbe se bodo prenesle še enkrat.',
+  'lumen.music.getAnyway': 'Vseeno pridobi',
+  'lumen.music.playAlbum': 'Predvajaj album',
+  'lumen.music.partlyOwned': 'Delno v zbirki',
+  'lumen.music.moreByArtist': 'Več od izvajalca {name}',
+  'lumen.music.more': 'Več',
+  'lumen.music.getting': 'Pridobivanje…',
+  'lumen.music.getSong': 'Pridobi skladbo',
+  'lumen.music.partOwned': 'V zbirki: {owned} od {total}',
+  'lumen.music.getSongOnlyHelp':
+    'Prenese to skladbo. Ko je prenos končan, na gumbu piše »Predvajaj«.',
+  'lumen.music.seeAlbumsAndSongs': 'Prikaži albume in skladbe',
+  'lumen.music.retryToast': 'Ponovno pošiljanje zahteve za {title}',
+  'lumen.music.retryFailed':
+    'Zahteve ni bilo mogoče znova poslati. Poskusi pozneje.',
+  'lumen.common.tryAgain': 'Poskusi znova',
+  'lumen.common.cancel': 'Prekliči',
+  'lumen.music.readMore': 'Preberi več',
+  'lumen.music.unfollow': 'Nehaj spremljati',
+  'lumen.music.follow': 'Spremljaj',
+  'lumen.music.fromPlaylist': 'S seznama {name}',
+  'lumen.music.fromAMix': 'Iz glasbenega miksa',
+  'lumen.music.playlistRequested': 'Pridobivanje skladb: {count}',
+  'lumen.music.playlistRequestFailed':
+    'Zahteve za te skladbe ni bilo mogoče poslati.',
+  'lumen.music.playlistUnavailable':
+    'Seznama predvajanja ni bilo mogoče naložiti',
+  'lumen.music.getAllSongs': 'Pridobi vse skladbe ({count})',
+  'lumen.music.getMissingSong': 'Pridobi manjkajočo skladbo',
+  'lumen.music.playInAurral': 'Predvajaj v aplikaciji Aurral',
+  'lumen.music.playlistFilter': 'Prikaži skladbe',
+  'lumen.music.notInLibrary': 'Ni v zbirki',
+  'lumen.music.onTheWay': 'Na poti',
+  'lumen.music.showMoreSongs': 'Prikaži še {count}',
+  'lumen.music.getPlaylistTitleOne': 'Preneseš 1 skladbo?',
+  'lumen.music.getPlaylistTitle': 'Preneseš skladbe ({count})?',
+  'lumen.music.getPlaylistSongsBody':
+    'Aurral prenaša skladbe eno za drugo. Potek prenosa lahko spremljaš v razdelku Dejavnost.',
+  'lumen.music.getThem': 'Prenesi',
+  'lumen.music.recommended': 'Priporočeno zate',
+  'lumen.music.because': 'Ker imaš v zbirki glasbo izvajalca {artist}',
+  'lumen.music.becauseYouListen': 'Ker poslušaš glasbo izvajalca {artist}',
+  'lumen.music.playlistsToExplore': 'Seznami predvajanja za raziskovanje',
+  'lumen.music.playlistGenre': 'Zvrst seznama predvajanja',
+  'lumen.music.since': 'Od leta {year}',
+  'lumen.music.releaseCount': 'Št. izdaj: {count}',
+  'lumen.music.ownedAlbumsPartly':
+    'V zbirki imaš {owned} od skupno {total} albumov, od tega {partly} nepopolnih',
+  'lumen.music.getMissingReleases': 'Prenesi manjkajoče izdaje ({count})',
+  'lumen.music.getAllReleasesTitle':
+    'Želiš prenesti vse izdaje izvajalca {name}?',
+  'lumen.music.getAllPlanBody':
+    'Za izvajalca {name} bo oddana zahteva za naslednje: {releases}.',
+  'lumen.music.aurralOneAfterAnother': 'Aurral jih prenaša eno za drugo.',
+  'lumen.music.oneAlbum': '1 album',
+  'lumen.music.albumCount': 'Št. albumov: {count}',
+  'lumen.music.oneSingleOrEp': '1 singel ali EP',
+  'lumen.music.singlesEpsCount': 'Št. singlov in EP-jev: {count}',
+  'lumen.music.albumsAndSmaller': '{albums} in {smaller}',
+  'lumen.music.followingToast':
+    'Spremljaš izvajalca {name}: nove izdaje se bodo prenesle samodejno',
+  'lumen.music.followingHelp':
+    'Novi albumi in singli izvajalca {name} se prenesejo samodejno. Za konec spremljanja tapni »Spremljam«.',
+  'lumen.music.followHelp2':
+    'Spremljaj izvajalca, da se novi albumi in singli samodejno prenesejo ob izidu.',
+  'lumen.music.ownedAlbums': 'V zbirki imaš {owned} od skupno {total} albumov',
+  'lumen.music.followingLabel': 'Spremljam',
+  'lumen.music.onAlbumAndMoreReason':
+    'Na izdaji {title} in še na drugih ({count})',
+  'lumen.music.onAlbumReason': 'Na izdaji {title}',
+  'lumen.music.editionOfReason': 'Druga izdaja: {title}',
+  'lumen.music.promoReason': 'Promocijska izdaja',
+  'lumen.music.openRelease': 'Odpri {title}',
+  'lumen.music.otherReleases': 'Posnetki v živo, kompilacije in drugo',
+  'lumen.music.showOtherReleases': 'Pokaži druge izdaje in single ({count})',
+  'lumen.music.hideOtherReleases': 'Skrij druge izdaje in single',
+  'lumen.music.otherEditionsTitle': 'Druge izdaje in singli',
+  'lumen.music.hiddenEditions': 'Druge izdaje',
+  'lumen.music.hiddenCovered': 'Skladbe, ki so že na albumih',
+  'lumen.music.hiddenUnofficial': 'Promocijske in neuradne izdaje',
+  'lumen.music.failedNoGoodMatch': 'Ni ustreznega zadetka v virih: {sources}',
+  'lumen.music.failedNotFound': 'Ni zadetkov v virih: {sources}',
+  'lumen.music.getAllFailed': 'Zahtev za izdaje ni bilo mogoče oddati.',
+  'lumen.music.requestedSongs': 'Pridobivanje skladb: {count}',
+  'lumen.music.requestedReleases': 'Pridobivanje izdaj: {count}',
+  'lumen.music.someRequestsFailed':
+    'Ni bilo mogoče oddati vseh zahtev. Neuspešnih: {count}.',
+  'lumen.music.getAllPlanFailed':
+    'Ni bilo mogoče ugotoviti, katere izdaje pridobiti. Poskusi znova.',
+  'lumen.music.getAllPlanning':
+    'Preverjamo, katere izdaje vsebujejo skladbe, ki jih še nimaš…',
+  'lumen.music.skippedCoveredOrUnofficial':
+    'Preskočene izdaje: {count} (skladbe so že zajete ali pa gre za neuradne izdaje).',
+  'lumen.music.getAllNothingNew':
+    'Ni treba oddati novih zahtev: vse skladbe že imaš ali pa so na poti.',
+  'lumen.music.oneExtraSong': '1 dodatna skladba',
+  'lumen.music.extraSongsCount': 'Dodatne skladbe: {count}',
+  'lumen.music.listOfThree': '{first}, {second} in {third}',
+  'lumen.music.unfollowedToast': 'Izvajalca {name} ne spremljaš več',
+  'lumen.music.followFailed':
+    'Nastavitve spremljanja ni bilo mogoče spremeniti.',
+  'lumen.music.getSinglesEps': 'Pridobi single in EP-je ({count})',
+  'lumen.music.getMoreSongs': 'Pridobi še več skladb ({count})',
+  'lumen.music.artistUnavailable':
+    'Podatkov o izvajalcu ni bilo mogoče naložiti',
+  'lumen.music.unknownArtist': 'Neznan izvajalec',
+  'lumen.music.allAlbumsOwned': 'Vsi albumi so v tvoji zbirki',
+  'lumen.music.requestingProgress': 'Oddajanje zahtev: {done} od {total}',
+  'lumen.music.everythingHad':
+    'Vsa glasba izvajalca {name} je v tvoji zbirki ali na poti.',
+  'lumen.music.artistIncomplete':
+    'Katalog še ni vrnil podatkov o tem izvajalcu',
+  'lumen.music.artistIncompleteHelp':
+    'Albumi in skladbe se običajno prikažejo v eni minuti.',
+  'lumen.music.seeAllCount': 'Prikaži vse ({count})',
+  'lumen.music.unfollowTitle': 'Želiš prenehati spremljati izvajalca {name}?',
+  'lumen.music.unfollowBody':
+    'Nove izdaje se ne bodo več prenašale. Glasba, ki jo že imaš, ostane v tvoji zbirki.',
+  'lumen.music.getSongsTitle': 'Želiš več skladb izvajalca {name}?',
+  'lumen.music.getSinglesTitle': 'Želiš single in EP-je izvajalca {name}?',
+  'lumen.music.fansAlsoLike': 'Oboževalci poslušajo tudi',
+  'lumen.common.loading': 'Nalaganje…',
+  'lumen.quickRequest.cancel': 'Prekliči',
+  'lumen.request.couldNotRequestTitle':
+    'Zahteve za »{title}« ni bilo mogoče oddati.',
+  'lumen.request.failed': 'Zahteva ni uspela',
+  'lumen.collectors.offTitle': 'Izbori zbirateljev tukaj niso omogočeni',
+  'lumen.collectors.backToMusic': 'Nazaj na glasbo',
+  'lumen.playlist.subtitle':
+    'Prilepi povezavo do seznama predvajanja, da vidiš, katere skladbe že imaš, in pridobiš preostale. Povezave Deezer se odprejo takoj, Spotify pa moraš najprej enkrat povezati.',
+  'lumen.playlist.connectFirst':
+    'Najprej poveži Spotify (z gumbom zgoraj), nato poskusi znova.',
+  'lumen.playlist.linkPlaceholder':
+    'https://www.deezer.com/playlist/… ali Spotify / YouTube',
+  'lumen.servarr.keepAvailabilityInSync':
+    'Sinhroniziraj stanje razpoložljivosti',
+  'lumen.servarr.musicAndTracks': 'Glasba in skladbe',
+  'lumen.nav.podcasts': 'Podkasti',
+  'lumen.shell.searchPodcasts': 'Išči podkaste…',
+  'lumen.shell.searchSongs': 'Išči skladbe, albume in izvajalce…',
+  'lumen.admin.home.general': 'Splošno',
+  'lumen.admin.home.requestsDiscovery': 'Zahteve in odkrivanje',
+  'lumen.admin.home.mediaServersReaders': 'Medijski strežniki in bralniki',
+  'lumen.admin.home.indexersDownloads': 'Indeksatorji in prenosi',
+  'lumen.admin.home.booksAudiobooksComics': 'Knjige, zvočne knjige in stripi',
+  'lumen.admin.home.softwareGames': 'Programska oprema in igre',
+  'lumen.admin.home.system': 'Sistem',
+  'lumen.tv.monitorFutureSeasons': 'Samodejno pridobi nove sezone',
+  'lumen.tv.monitorFutureSeasonsHelp':
+    'Po oddaji te zahteve bo Sonarr spremljal tudi prihodnje sezone.',
+  'lumen.bookDetail.quotaLoading': 'Preverjanje omejitve zahtev za knjige…',
+  'lumen.bookDetail.quotaReached': 'Dosegli ste omejitev zahtev za knjige.',
+  'lumen.bookDetail.quotaRemaining':
+    'Na voljo je še {remaining} od {limit} zahtev za knjige.',
+  'lumen.bookDetail.quotaPeriod': 'Obdobje omejitve (v dneh): {days}.',
+  'lumen.bookDetail.quotaLoadFailure':
+    'Omejitve zahtev za knjige ni bilo mogoče preveriti. Pred oddajo zahteve poskusite znova.',
+  'lumen.bookDetail.recheckQuota': 'Znova preveri omejitev',
+  'lumen.bulkBooks.requestBibliography': 'Zahtevaj vsa dela',
+  'lumen.bookDetail.viewRequestFormat': 'Prikaži zahtevo ({format})',
+  'lumen.manageBook.title': 'Upravljanje knjige',
+  'lumen.manageBook.requests': 'Zahteve',
+  'lumen.manageBook.bothFormats': 'E-knjiga in zvočna knjiga',
+  'lumen.manageBook.unknownRequester': 'Neznan vlagatelj zahteve',
+  'lumen.manageBook.viewRequest': 'Prikaži zahtevo',
+  'lumen.manageBook.noRequests': 'Ni aktivnih zahtev.',
+  'lumen.manageBook.downloads': 'Prenosi',
+  'lumen.manageBook.downloading': 'Prenos poteka',
+  'lumen.manageBook.noDownloads': 'Ni aktivnih prenosov.',
+  'lumen.manageBook.openEbookService': 'Odpri e-knjigo v Bookshelf',
+  'lumen.manageBook.openAudiobookService': 'Odpri zvočno knjigo v Bookshelf',
+  'lumen.manageBook.services': 'Storitve',
+  'lumen.manageBook.library': 'Preverjena knjižnica',
+  'lumen.manageBook.libraryPlan': 'načrt za preverjeno knjižnico',
+  'lumen.manageBook.libraryFailed': 'Izvodov knjige ni bilo mogoče preveriti',
+  'lumen.manageBook.retry': 'Preveri znova',
+  'lumen.manageBook.remove': 'Izbriši iz knjižnice',
+  'lumen.manageBook.confirmRemove': 'Želite izbrisati izvode knjige?',
+  'lumen.manageBook.confirmRemoveBody':
+    'S tem boste trajno izbrisali preverjene izvode knjige in njihove datoteke. Tega ni mogoče razveljaviti.',
+  'lumen.manageBook.keep': 'Obdrži izvode',
+  'lumen.manageBook.removed': 'Preverjeni izvodi knjige so izbrisani.',
+  'lumen.manageBook.removeFailed':
+    'Preverjenih izvodov knjige ni bilo mogoče izbrisati. Osvežite načrt in poskusite znova.',
+  'lumen.manageBook.noCopies':
+    'V storitvah ni bilo mogoče najti nobenega preverjenega izvoda.',
+  'lumen.manageBook.checking': 'Preverjanje nastavljenih knjižnih storitev…',
+  'lumen.manageBook.close': 'Zapri',
+  'lumen.manageMedia.type.book': 'Knjiga',
+  'lumen.manageMedia.type.music': 'Glasba',
+  'lumen.manageMedia.type.comic': 'Strip',
+  'lumen.manageMedia.type.magazine': 'Revija',
+  'lumen.manageMedia.title.book': 'Upravljanje knjige',
+  'lumen.manageMedia.title.music': 'Upravljanje glasbe',
+  'lumen.manageMedia.title.comic': 'Upravljanje stripa',
+  'lumen.manageMedia.title.magazine': 'Upravljanje revije',
+  'lumen.manageMedia.openService': 'Odpri nastavljeno storitev',
+  'lumen.manageMedia.libraryPlan': 'preverjen načrt za knjižnico',
+  'lumen.manageMedia.libraryFailed':
+    'Kopij predstavnosti ni bilo mogoče preveriti',
+  'lumen.manageMedia.remove': 'Izbriši iz knjižnice',
+  'lumen.manageMedia.confirmRemove': 'Želite izbrisati kopije ({media})?',
+  'lumen.manageMedia.confirmRemoveBody':
+    'S tem trajno izbrišete preverjene kopije ({media}) in njihove datoteke. Tega dejanja ni mogoče razveljaviti.',
+  'lumen.manageMedia.keep': 'Obdrži kopije',
+  'lumen.manageMedia.removed': 'Preverjene kopije ({media}) so bile izbrisane.',
+  'lumen.manageMedia.removeFailed':
+    'Preverjenih kopij ({media}) ni bilo mogoče izbrisati. Osvežite načrt in poskusite znova.',
+  'lumen.manageMedia.noCopies':
+    'V storitvah ni bilo mogoče najti nobene preverjene kopije.',
+  'lumen.manageMedia.checking':
+    'Preverjanje nastavljenih predstavnostnih storitev…',
+  'lumen.manageMedia.close': 'Zapri',
+  'lumen.manageMedia.deleteRequest': 'Izbriši zahtevo',
+  'lumen.manageMedia.deleteRequestTitle': 'Želite izbrisati zapis zahteve?',
+  'lumen.manageMedia.deleteRequestBody':
+    'S tem prekinete opravila v teku, kjer je to mogoče, ter trajno izbrišete zapis zahteve in njeno zgodovino.',
+  'lumen.manageMedia.keepRequest': 'Obdrži zahtevo',
+  'lumen.manageMedia.requestDeleted': 'Zapis zahteve je bil izbrisan.',
+  'lumen.manageMedia.requestDeleteFailed':
+    'Tega zapisa zahteve ni bilo mogoče izbrisati.',
+  'lumen.bookRecommendations.seriesPart': '{series} #{position}',
+  'lumen.setup.step.defaults': 'Privzete nastavitve za nove uporabnike',
+  'lumen.setup.libraryCount': 'Število knjižnic: {count}',
+  'lumen.mediaServerSavedItem.addButton': 'Dodaj na seznam »{list}« ({server})',
+  'lumen.mediaServerSavedItem.addLabel':
+    'Dodaj »{title}« na seznam »{list}« ({server})',
+  'lumen.mediaServerSavedItem.added': 'Dodano na seznam »{list}« ({server})',
+  'lumen.mediaServerSavedItem.changeNotConfirmed':
+    'Shranjene spremembe ni bilo mogoče potrditi.',
+  'lumen.mediaServerSavedItem.favorites': 'Priljubljeno',
+  'lumen.mediaServerSavedItem.linkAccount': 'Poveži račun za {server}',
+  'lumen.mediaServerSavedItem.linkHelp':
+    'Preden shranite to serijo, povežite svoj račun za {server}.',
+  'lumen.mediaServerSavedItem.loadFailed':
+    'Podatka o tem, ali je naslov shranjen v storitvi {server}, ni bilo mogoče naložiti.',
+  'lumen.mediaServerSavedItem.loadingButton': 'Nalaganje: {list}…',
+  'lumen.mediaServerSavedItem.loadingLabel':
+    'Nalaganje seznama »{list}« na strežniku {server}',
+  'lumen.mediaServerSavedItem.missingHelp':
+    'Te serije ni v delu kataloga strežnika {server}, do katerega imaš dostop.',
+  'lumen.mediaServerSavedItem.notInCatalog':
+    'Ni v delu kataloga strežnika {server}, do katerega imaš dostop.',
+  'lumen.mediaServerSavedItem.removeButton':
+    'Odstrani s seznama »{list}« na strežniku {server}',
+  'lumen.mediaServerSavedItem.removeLabel':
+    'Odstrani »{title}« s seznama »{list}« na strežniku {server}',
+  'lumen.mediaServerSavedItem.removed':
+    'Odstranjeno s seznama »{list}« na strežniku {server}',
+  'lumen.mediaServerSavedItem.retryBeforeChange':
+    'Stanja shranjevanja na strežniku {server} ni bilo mogoče potrditi. Pred spremembo ga znova preveri.',
+  'lumen.mediaServerSavedItem.retryButton': 'Znova preveri stanje',
+  'lumen.mediaServerSavedItem.retryHelp':
+    'Ponovno preverjanje le prebere trenutno stanje shranjevanja. Dodajanja ali odstranjevanja ne ponovi.',
+  'lumen.mediaServerSavedItem.retryLabel':
+    'Znova preveri stanje na seznamu »{list}« na strežniku {server}',
+  'lumen.mediaServerSavedItem.saveHelp':
+    'Shrani celotno serijo na svoj seznam »{list}« na strežniku {server}. To ne spremeni tvojega seznama za ogled v SeerrNG ali stanja zahteve.',
+  'lumen.mediaServerSavedItem.unavailableButton': 'Seznam »{list}« ni na voljo',
+  'lumen.mediaServerSavedItem.unavailableLabel':
+    'Seznam »{list}« na strežniku {server} ni na voljo',
+  'lumen.mediaServerSavedItem.updateFailed':
+    'Stanja shranjevanja na strežniku {server} ni bilo mogoče posodobiti.',
+  'lumen.mediaServerSavedItem.verifyFailed':
+    'Stanja shranjevanja ni bilo mogoče preveriti.',
+  'lumen.mediaServerSavedItem.watchlist': 'Seznam za ogled',
+  'lumen.readerDelivery.browseIn':
+    'Brskaj po knjižnici »{library}« v storitvi {service}',
+  'lumen.readerDelivery.ebooks': 'E-knjige',
+  'lumen.readerDelivery.audiobooks': 'Zvočne knjige',
+  'lumen.readerDelivery.comics': 'Stripi',
+  'lumen.readerDelivery.magazinePdfs': 'Revije v obliki PDF',
+  'lumen.category.disabledForServer':
+    'Kategorija »{category}« je na tem strežniku izklopljena.',
+  'lumen.settings.confirmFailed':
+    'Strežnik je sprejel spremembo, vendar Lumen ni mogel potrditi, da je bila shranjena. Obrazec pusti odprt in poskusi znova.',
+  'components.Common.available': 'Na voljo',
+  'lumen.music.allSongs': 'Vse skladbe ({count})',
+  'lumen.detail.discoverNavigation': 'Drugi naslovi iz razdelka Odkrij',
+  'lumen.videoRating.showAll': 'Prikaži vse ocene ({count})',
+  'lumen.status.hdAnd4k': 'HD + 4K',
+  'lumen.detail.showAllCount': 'Prikaži vse ({count})',
+  'lumen.detail.cast': 'Igralska zasedba',
+  'lumen.detail.fullCastCrew': 'Celotna zasedba in ekipa',
+  'lumen.detail.allDetails': 'Vse podrobnosti',
+  'lumen.detail.fewerDetails': 'Manj podrobnosti',
+  'lumen.movie.fact.release': 'Izid',
+  'lumen.movie.fact.studio': 'Studio',
+  'lumen.detail.castCrew': 'Zasedba in ekipa',
+  'lumen.detail.details': 'Podrobnosti',
+  'lumen.music.creditsDetails': 'Sodelujoči in podrobnosti',
+  'lumen.me.libraryTools': 'Knjižnica in orodja',
+  'lumen.admin.home.mediaServices': 'Predstavnostne storitve',
+  'lumen.detail.allEditions': 'Vse izdaje ({count})',
+  'lumen.detail.showFewer': 'Prikaži manj',
+  'lumen.bookDetail.allNarrations': 'Vse pripovedi ({count})',
+  'lumen.bookDetail.edition': 'Izdaja',
+  'lumen.bookDetail.ebookEpub': 'E-knjiga · EPUB',
+  'lumen.bookDetail.pageCount': 'Št. strani: {count}',
+  'lumen.search.suggest.queries': 'Iskanja',
+  'lumen.search.suggest.recent': 'Nedavno',
+  'lumen.search.suggest.people': 'Osebe',
+  'lumen.search.suggest.titles': 'Naslovi',
+  'lumen.search.suggest.didYouMean': 'Ali si mislil/a',
+  'lumen.search.suggest.owned': 'V zbirki',
+  'lumen.search.suggest.label': 'Predlogi za iskanje',
+  'lumen.search.suggest.artists': 'Izvajalci',
+  'lumen.search.suggest.albums': 'Albumi',
+  'lumen.search.suggest.songs': 'Skladbe',
+  'lumen.search.suggest.shows': 'Serije',
+  'lumen.search.top.heading': 'Najboljši zadetek',
+  'lumen.search.top.person': 'Oseba',
+  'lumen.search.top.series': 'Serija',
+  'lumen.search.top.movie': 'Film',
+  'lumen.search.top.openSeason': 'Odpri sezono {season}',
+  'lumen.search.top.matches': 'Zadetki',
+  'lumen.search.top.knownFor': 'Prepoznavni naslovi',
+  'lumen.search.showingResultsFor': 'Prikaz rezultatov za »{term}«',
+  'lumen.search.didYouMean': 'Ali si mislil/a',
+  'lumen.search.source.video': 'Filmi in serije',
+  'lumen.search.source.music': 'Glasba',
+  'lumen.search.source.authors': 'Avtorji',
+  'lumen.search.source.magazines': 'Revije',
+  'lumen.search.section.podcasts': 'Podkasti',
+  'lumen.search.source.podcasts': 'Podkasti',
+  'lumen.member.adminOnlyTitle': 'Ta stran je namenjena skrbnikom',
+  'lumen.member.adminOnlyBody':
+    'Odpre jo lahko le tvoj skrbnik. Vse, kar ti je na voljo, najdeš v razdelkih Odkrij, Iskanje, Zahteve in Ti.',
+  'lumen.member.notAvailable':
+    'To na tem strežniku ni na voljo. Obrni se na skrbnika.',
+  'lumen.member.askAdmin': 'Če to želiš, se obrni na skrbnika.',
+  'lumen.bookRecommendations.memberUnavailable':
+    'Knjižna priporočila za tvoj račun niso nastavljena. Obrni se na skrbnika.',
+  'lumen.request.undo': 'Razveljavi',
+  'lumen.request.undone': 'Zahteva je preklicana.',
+  'lumen.request.undoFailed':
+    'Zahteve tukaj ni bilo mogoče preklicati. Prekličeš jo lahko v razdelku Zahteve.',
+  'lumen.request.confirmMovieTitle': 'Želiš zahtevati naslov {title}?',
+  'lumen.request.confirmMovieBody': 'Prenos se začne takoj.',
+  'lumen.request.notNow': 'Ne zdaj',
+  'lumen.detail.thisMovie': 'ta film',
+  'lumen.tv.alsoGetNewSeasons': 'Prenesi tudi nove sezone, ko bodo na sporedu',
+  'lumen.tv.notAiredYet': 'Še ni bilo predvajano',
+  'lumen.tv.nextEpisodes.one': 'Med ogledom se prenese naslednja epizoda',
+  'lumen.tv.nextEpisodes.many':
+    'Med ogledom se prenesejo epizode vnaprej (št. epizod: {count})',
+  'lumen.requests.row.nextEpisode': 'Naslednja epizoda med ogledom',
+  'lumen.requests.row.episodesAhead':
+    'Med ogledom ohranja zalogo epizod (št. epizod: {count})',
+  'lumen.bulkBooks.inLibrary': 'V zbirki',
+  'lumen.bulkBooks.requested': 'Zahteva oddana',
+  'lumen.bulkBooks.failedEarlier': 'Zahteva ni uspela',
+  'lumen.bulkBooks.blocked': 'Zahteve ni mogoče oddati',
+  'lumen.bulkBooks.outcome.created': 'Zahteva oddana',
+  'lumen.bulkBooks.outcome.inLibrary': 'Že v zbirki',
+  'lumen.bulkBooks.outcome.alreadyRequested': 'Zahteva je že oddana',
+  'lumen.bulkBooks.outcome.failedRequest': 'Tvoja prejšnja zahteva ni uspela',
+  'lumen.bulkBooks.outcome.blocklisted': 'Zahteve ni mogoče oddati',
+  'lumen.bulkBooks.outcome.editionUnavailable':
+    'Ta pripovedovalec ni na voljo. Poskusi z možnostjo »Kateri koli pripovedovalec v angleščini«.',
+  'lumen.bulkBooks.outcome.quota': 'Omejitev števila zahtev je presežena',
+  'lumen.bulkBooks.outcome.notAllowed':
+    'Tvoj račun ne dovoljuje zahteve za ta naslov',
+  'lumen.bulkBooks.outcome.unavailable':
+    'Zahteve za ta naslov ni bilo mogoče oddati. Poskusi znova pozneje.',
+  'lumen.bulkBooks.retryFailed': 'Zahteve za ta naslov ni bilo mogoče ponoviti',
+  'lumen.bulkBooks.retrying': 'Ponovni poskus',
+  'lumen.bulkBooks.retry': 'Poskusi znova',
+  'lumen.bulkBooks.narrator': 'Pripovedovalec',
+  'lumen.bulkBooks.anyNarrator': 'Kateri koli pripovedovalec v angleščini',
+  'lumen.bulkBooks.sameNarrator': 'Isti pripovedovalec za vso serijo',
+  'lumen.bulkBooks.narratorCoverage': '{narrator} · {covered} od {total} knjig',
+  'lumen.bulkBooks.sameNarratorHelp':
+    'Knjige, ki jih ta pripovedovalec ni posnel, bere drug pripovedovalec v angleščini.',
+  'lumen.cards.bookRetrying': 'Ponovni poskus za {title} · {format}',
+  'lumen.cards.retryFailed': 'Zahteve ni bilo mogoče ponoviti',
+  'lumen.cards.retryInstead':
+    'Tvoja prejšnja zahteva za {title} ni uspela. Za nov poskus izberi »Poskusi znova«.',
+  'lumen.cards.retryBookLabel': 'Poskusi znova: {title} ({format})',
+  'lumen.cards.retry': 'Poskusi znova',
+  'lumen.bookDetail.retryInstead':
+    'Tvoja prejšnja zahteva za to knjigo ni uspela. Za nov poskus izberi »Poskusi znova«.',
+  'lumen.bookDetail.retrying': 'Ponovni poskus za {title}',
+  'lumen.bookDetail.retryFailed': 'Zahteve ni bilo mogoče ponoviti',
+  'lumen.bookDetail.askForBookAccess': 'Za dostop do knjige prosi skrbnika',
+  'lumen.bookDetail.retryRequest': 'Znova pošlji zahtevo',
+  'lumen.bulkBooks.retryTitle': 'Poskusi znova: {title}',
+  'lumen.bulkBooks.outcome.editionUnavailableEbook':
+    'Za to izdajo ni mogoče oddati zahteve.',
+  'lumen.requests.row.queuedDetail':
+    'Prenos je v čakalni vrsti in se bo kmalu začel.',
+  'lumen.member.notOnAccount':
+    'Ta možnost za tvoj račun ni na voljo. Obrni se na skrbnika.',
+  'lumen.collectors.unavailableMember':
+    'Če želiš, da se te možnosti vklopijo, prosi skrbnika.',
+  'lumen.swipe.turnedOff':
+    'Funkcija Podrsaj je na tem strežniku izklopljena. Obrni se na skrbnika.',
+  'lumen.requestHistory.downloads.one': '{count} prenos',
+  'lumen.requestHistory.downloads.two': '{count} prenosa',
+  'lumen.requestHistory.downloads.few': '{count} prenosi',
+  'lumen.requestHistory.downloads.many': '{count} prenosov',
+  'lumen.requestHistory.downloads.other': '{count} prenosov',
+  'lumen.requestFiles.notOffered':
+    'Ta strežnik ne omogoča prenosov. Vsebino v knjižnici lahko še vedno gledaš, bereš ali poslušaš.',
+  'lumen.requestFiles.otherRequest':
+    'Ta naslov je v knjižnici na zahtevo drugega uporabnika. Preneseš lahko le naslove iz svojih zahtev, zato tu ni ničesar za prenos.',
+  'lumen.detail.thisSeries': 'ta serija',
+  'lumen.requests.row.searchingDetail': 'Iskanje kopije za prenos.',
+  'lumen.requests.row.searchingDelayedDetail':
+    'Sistem še ni našel kopije. Iskanje se nadaljuje samodejno — pri novih izdajah lahko traja več dni ali tednov.',
+  'lumen.requests.row.searchingLongDelayedDetail':
+    'Sistem še ni našel kopije. Iskanje se nadaljuje samodejno — pri novih izdajah lahko traja več dni ali tednov. Če čakaš že tako dolgo, se lahko obrneš na skrbnika.',
+  'lumen.request.confirmSeasonTitle':
+    'Želiš oddati zahtevo za {season}. sezono serije {title}?',
+  'lumen.request.confirmAllSeasonsTitle':
+    'Želiš oddati zahtevo za vse sezone serije {title} ({count})?',
+  'lumen.request.confirmSeasonRangeTitle':
+    'Želiš oddati zahtevo za sezone {start}–{end} serije {title}?',
+  'lumen.request.confirmSeasonsListTitle':
+    'Želiš oddati zahtevo za sezone {seasons} serije {title}?',
+  'lumen.bookDetail.allNarrationsSearchingLong':
+    'Oddane so zahteve za vse pripovedi, ki jih je mogoče zahtevati, vendar sistem še ni našel nobene kopije.',
+  'lumen.search.top.author': 'Avtor',
+  'lumen.bulkBooks.selectedOfTotal': 'Izbrano: {selected} od {total}',
+  'lumen.bulkBooks.limitReached':
+    'Hkrati lahko izbereš največ {limit} naslovov.',
+  'lumen.bookDetail.hardcover': 'Trda vezava',
+  'lumen.me.resetPreferencesListHelp':
+    'Ponastavljene bodo naslednje nastavitve:',
+  'lumen.account.resetThemeOverridesQuestion': 'Ponastavim prilagoditve teme?',
+  'lumen.account.resetThemeOverridesConfirmHelp':
+    'Ponastavljene bodo naslednje nastavitve:',
+  'lumen.managedMediaCategories.restoreQuestion':
+    'Obnovim privzete nastavitve strežnika?',
+  'lumen.managedMediaCategories.restoreConfirmHelp':
+    'Ponastavljene bodo naslednje nastavitve:',
+  'lumen.permission.manageSettingsHelp':
+    'To dovoljenje ne omogoča dostopa do nastavitev strežnika. Zanje potrebuješ skrbniške pravice.',
+  'lumen.settingsSearch.placeholder': 'Išči po nastavitvah…',
+  'lumen.settingsSearch.suggestions': 'Predlogi nastavitev',
+  'lumen.settingsSearch.matches': 'Nastavitve',
+  'lumen.settingsSearch.lookingFor': 'Iščeš',
+  'lumen.settingsSearch.noMatches': 'Nobena nastavitev ne ustreza iskanju.',
+  'lumen.settingsSearch.clearRecent': 'Počisti',
+  'lumen.settingsSearch.section.overviewSetup': 'Pregled in nastavitev',
+  'lumen.settingsSearch.section.peopleAccess': 'Uporabniki in dostop',
+  'lumen.settingsSearch.section.requestsCategories': 'Zahteve in kategorije',
+  'lumen.settingsSearch.section.mediaServersPlayers':
+    'Medijski strežniki in predvajalniki',
+  'lumen.settingsSearch.section.appsServices': 'Aplikacije in storitve',
+  'lumen.settingsSearch.section.downloadsIndexers': 'Prenosi in indeksatorji',
+  'lumen.settingsSearch.section.discoveryMetadata': 'Odkrivanje in metapodatki',
+  'lumen.settingsSearch.section.memberExperience':
+    'Uporabniška izkušnja članov',
+  'lumen.settingsSearch.section.notifications': 'Obvestila',
+  'lumen.settingsSearch.section.system': 'Sistem',
+  'lumen.settingsSearch.section.account': 'Račun',
+  'lumen.settingsSearch.section.lookLanguage': 'Videz in jezik',
+  'lumen.settingsSearch.section.requests': 'Zahteve',
+  'lumen.settingsSearch.section.linkedAccounts': 'Povezani računi',
+  'lumen.settingsSearch.section.playback': 'Predvajanje',
+  'lumen.settingsSearch.section.privacy': 'Zasebnost',
+  'lumen.settingsSearch.title.you-preferred-language-overrides':
+    'Prednostni jeziki po vrsti vsebine',
+  'lumen.settingsSearch.title.you-watchlist-sync':
+    'Samodejne zahteve s seznamov za ogled',
+  'lumen.settingsSearch.title.you-notification-discord':
+    'Obvestila prek storitve Discord',
+  'lumen.settingsSearch.title.you-notification-telegram':
+    'Obvestila prek storitve Telegram',
+  'lumen.settingsSearch.title.you-notification-pushbullet':
+    'Obvestila prek storitve Pushbullet',
+  'lumen.settingsSearch.title.you-notification-pushover':
+    'Obvestila prek storitve Pushover',
+  'lumen.settingsSearch.title.you-link-media-server':
+    'Poveži račun medijskega strežnika',
+  'lumen.settingsSearch.title.you-media-server-info':
+    'Povezani medijski strežnik',
+  'lumen.settingsSearch.title.admin-user-actions':
+    'Uvozi ali ustvari lokalne uporabnike',
+  'lumen.settingsSearch.title.admin-lumen-discover-rows':
+    'Privzete vrstice v razdelku Odkrij',
+  'lumen.settingsSearch.title.admin-lumen-config-json':
+    'Izvoz in uvoz datoteke lumen-config.json',
+  'lumen.settingsSearch.title.admin-notifications-email':
+    'Strežniška obvestila po e-pošti',
+  'lumen.settingsSearch.title.admin-notifications-discord':
+    'Strežniška obvestila prek storitve Discord',
+  'lumen.settingsSearch.title.admin-notifications-slack':
+    'Strežniška obvestila prek storitve Slack',
+  'lumen.settingsSearch.title.admin-notifications-telegram':
+    'Strežniška obvestila prek storitve Telegram',
+  'lumen.settingsSearch.title.admin-notifications-pushbullet':
+    'Strežniška obvestila prek storitve Pushbullet',
+  'lumen.settingsSearch.title.admin-notifications-pushover':
+    'Strežniška obvestila prek storitve Pushover',
+  'lumen.settingsSearch.title.admin-notifications-gotify':
+    'Strežniška obvestila prek storitve Gotify',
+  'lumen.settingsSearch.title.admin-notifications-ntfy':
+    'Strežniška obvestila prek storitve ntfy',
+  'lumen.settingsSearch.title.admin-notifications-webhook':
+    'Strežniška obvestila prek spletnih kavljev',
+  'lumen.settingsSearch.title.admin-notifications-webpush':
+    'Strežniška potisna obvestila v brskalniku',
+  'lumen.settingsSearch.help.you-my-profile':
+    'Oglej si profil svojega gospodinjstva, omejitve zahtev in nedavna predvajanja.',
+  'lumen.settingsSearch.help.you-account-settings':
+    'Odpri stran s celotnim profilom računa ter nastavitvami jezika, map za zahteve in gesla.',
+  'lumen.settingsSearch.help.you-display-name':
+    'Spremeni ime, ki je prikazano v tvojem profilu in pri tvojih zahtevah.',
+  'lumen.settingsSearch.help.you-email':
+    'Posodobite e-poštni naslov, povezan z lokalnim računom.',
+  'lumen.settingsSearch.help.you-theme':
+    'Izberite temno ali svetlo temo za Lumen ali uporabite temo naprave.',
+  'lumen.settingsSearch.help.you-card-title-view':
+    'Izberite, ali naj bodo naslovi na plakatih vidni vedno ali le, ko nanje pokažete s kazalcem.',
+  'lumen.settingsSearch.help.you-display-language':
+    'Izberite jezik menijev, gumbov in sporočil v Lumenu.',
+  'lumen.settingsSearch.help.you-metadata-language':
+    'Za opise vsebin določite drugo jezikovno kodo metapodatkov.',
+  'lumen.settingsSearch.help.you-regional-format':
+    'Vnesite dvočrkovno kodo države za prikaz datumov in števil.',
+  'lumen.settingsSearch.help.you-discover-region':
+    'Filtrirajte vrstice v razdelku Odkrij glede na to, v kateri državi ali regiji so vsebine izšle.',
+  'lumen.settingsSearch.help.you-streaming-region':
+    'Izberite državo, za katero naj se prikažejo ponudniki pretakanja, pri katerih je vsebina na voljo.',
+  'lumen.settingsSearch.help.you-discover-language':
+    'Filtrirajte naslove v razdelku Odkrij po izvirnem jeziku govora.',
+  'lumen.settingsSearch.help.you-preferred-language-all':
+    'Nastavite privzeti jezik naslovov in opisov.',
+  'lumen.settingsSearch.help.you-preferred-language-overrides':
+    'Nastavite drug jezik metapodatkov ločeno za filme, serije, glasbo ali knjige.',
+  'lumen.settingsSearch.help.you-card-titles-detail':
+    'Nastavite prikaz naslovov na plakatih ločeno za filme, serije, albume in knjige.',
+  'lumen.settingsSearch.help.you-book-home-sections':
+    'Izberite in razvrstite vrstice s knjigami in zvočnimi knjigami v razdelku Odkrij.',
+  'lumen.settingsSearch.help.you-discover-rows':
+    'Prikažite ali skrijte posamezne police na začetni strani razdelka Odkrij.',
+  'lumen.settingsSearch.help.you-reset-preferences':
+    'Obnovite privzete nastavitve teme, predvajanja, zahtev in vrstic v razdelku Odkrij.',
+  'lumen.settingsSearch.help.you-advanced-theme-overrides':
+    'Prilagodite barve posameznih žetonov teme CSS ali uporabite eno od vgrajenih prednastavitev.',
+  'lumen.settingsSearch.help.you-quick-request':
+    'Prikažite gumb za hitro zahtevo neposredno na plakatu, da vam ni treba odpreti strani s podrobnostmi.',
+  'lumen.settingsSearch.help.you-whole-series':
+    'Privzeto zahtevajte vse sezone serije, namesto da jih izbirate ročno.',
+  'lumen.settingsSearch.help.you-narrator-choice':
+    'Ob oddaji zahteve za zvočno knjigo prikažite izbiro pripovedovalca.',
+  'lumen.settingsSearch.help.you-request-options':
+    'Pri hitrih zahtevah prikažite izbiro strežnika, profila kakovosti in korenske mape.',
+  'lumen.settingsSearch.help.you-show-books':
+    'Vključite knjige in zvočne knjige v razdelek Odkrij in rezultate iskanja v Lumenu.',
+  'lumen.settingsSearch.help.you-request-limits':
+    'Preverite, koliko zahtev za filme, serije in knjige lahko še oddate v trenutnem obdobju.',
+  'lumen.settingsSearch.help.you-streaming-subscriptions':
+    'Izberite storitve pretakanja, na katere ste že naročeni, da se upoštevajo pri pravilih razpoložljivosti za zahteve.',
+  'lumen.settingsSearch.help.you-request-root-folders':
+    'Za vsako medijsko storitev izberite želeno ciljno korensko mapo.',
+  'lumen.settingsSearch.help.you-import-lists':
+    'Povežite sezname za ogled iz IMDb, police iz Goodreads ali sezname iz Hardcover, da se zahteve za naslove oddajo samodejno.',
+  'lumen.settingsSearch.help.you-watchlist-sync':
+    'Samodejno oddajte zahteve za filme, serije, glasbo, knjige, stripe ali revije, ki jih dodate na sezname za ogled.',
+  'lumen.settingsSearch.help.you-tv-watch-gate':
+    'Določite, ali si morate pred ogledom poznejših sezon serije ogledati vse prejšnje sezone.',
+  'lumen.settingsSearch.help.you-tv-episode-queue':
+    'Nastavite, koliko naslednjih epizod naj med predvajanjem serije samodejno ostane v čakalni vrsti.',
+  'lumen.settingsSearch.help.you-notifications':
+    'Izberite, katera osebna obvestila želite prejemati, in nastavite načine dostave.',
+  'lumen.settingsSearch.help.you-notification-email':
+    'Izberite, kateri dogodki v zvezi z zahtevami in vsebinami sprožijo e-poštna obvestila.',
+  'lumen.settingsSearch.help.you-notification-openpgp':
+    'Dodajte javni ključ OpenPGP za šifriranje odhodnih e-poštnih obvestil.',
+  'lumen.settingsSearch.help.you-notification-discord':
+    'Nastavite svoj uporabniški ID za omembe v Discordu in izberite dogodke, za katere želite prejemati obvestila.',
+  'lumen.settingsSearch.help.you-notification-telegram':
+    'Povežite ID klepeta v Telegramu in izberite, katera obvestila želite prejemati.',
+  'lumen.settingsSearch.help.you-notification-pushbullet':
+    'Vnesite dostopni žeton za Pushbullet in izberite dogodke, za katere želite prejemati obvestila.',
+  'lumen.settingsSearch.help.you-notification-pushover':
+    'Nastavite ključe za Pushover in zvok obvestil ter izberite, kateri dogodki jih sprožijo.',
+  'lumen.settingsSearch.help.you-notification-webpush':
+    'Naročite ta brskalnik na obvestila Web Push in upravljajte naprave, ki jih prejemajo.',
+  'lumen.settingsSearch.help.you-linked-accounts':
+    'Oglejte si zunanje ponudnike in račune medijskih strežnikov, povezane za prijavo, ali prekinite povezavo z njimi.',
+  'lumen.settingsSearch.help.you-link-media-server':
+    'Povežite račun Plex ali Jellyfin s tem profilom za enotno prijavo.',
+  'lumen.settingsSearch.help.you-link-identity-provider':
+    'Povežite ponudnika identitete OpenID Connect s svojim računom.',
+  'lumen.settingsSearch.help.you-tracking-accounts':
+    'Povežite Trakt, AniList ali Simkl za sinhronizacijo zgodovine ogledov in ocen iz razdelka Odkrij.',
+  'lumen.settingsSearch.help.you-music-player':
+    'Izberite aplikacijo, ki se odpre, ko pri skladbi ali albumu kliknete Predvajaj.',
+  'lumen.settingsSearch.help.you-music-previews':
+    'Omogočite kratke zvočne predoglede albumov, preden jih zahtevate.',
+  'lumen.settingsSearch.help.you-library-tools':
+    'Bližnjice do razdelkov Moja zbirka, Seznam za ogled, Koledar, Prenosi in Težave.',
+  'lumen.settingsSearch.help.you-password':
+    'Nastavite ali spremenite geslo za lokalno prijavo v SeerrNG.',
+  'lumen.settingsSearch.help.you-client-tokens':
+    'Ustvarite osebne žetone API z omejenimi dovoljenji za spremljevalne aplikacije ali skripte.',
+  'lumen.settingsSearch.help.you-saved-client-tokens':
+    'Preglejte aktivne žetone odjemalcev in prekličite tiste, ki jim ne zaupate več.',
+  'lumen.settingsSearch.help.you-permissions-view':
+    'Preglejte dovoljenja, ki jih je skrbnik dodelil vašemu računu.',
+  'lumen.settingsSearch.help.you-maturity-controls':
+    'Za ta račun nastavite omejitve glede na starostne ocene in dostop do vsebin za odrasle.',
+  'lumen.settingsSearch.help.you-media-server-info':
+    'Preverite, kateri primerek medijskega strežnika je nastavljen za vaš račun.',
+  'lumen.settingsSearch.help.admin-setup-guide':
+    'Po korakih nastavite medijski strežnik, knjižnico, odjemalca za prenose in storitve.',
+  'lumen.settingsSearch.help.admin-general':
+    'Nastavite ime primerka, javni URL, načine prijave in privzete nastavitve vmesnika.',
+  'lumen.settingsSearch.help.admin-application-title':
+    'Nastavite ime strežnika, ki bo prikazano v naslovih, e-poštnih sporočilih in glavah strani.',
+  'lumen.settingsSearch.help.admin-application-url':
+    'Nastavite javni osnovni URL za povezave v e-poštnih sporočilih, povabilih in obvestilih.',
+  'lumen.settingsSearch.help.admin-youtube-url':
+    'Povezave do napovednikov preusmerite prek URL-ja vmesnika Invidious ali YouTube, ki ga gostite sami.',
+  'lumen.settingsSearch.help.admin-default-interface':
+    'Izberite, kateri vmesnik se odpre obiskovalcem: polni SeerrNG, vgrajeni Lumen ali samostojni Lumen.',
+  'lumen.settingsSearch.help.admin-enforce-default-frontend':
+    'Vse obiskovalce preusmerite na nastavljeni privzeti vmesnik in jim onemogočite preklapljanje.',
+  'lumen.settingsSearch.help.admin-lock-lumen-non-admins':
+    'Neprijavljene obiskovalce in uporabnike brez skrbniških pravic preusmerite s klasičnih strani SeerrNG na vgrajeni Lumen ter skrijte povezave do SeerrNG na strani za prijavo.',
+  'lumen.settingsSearch.help.admin-other-users-availability':
+    'Določite, ali lahko člani vidijo razpoložljivost vsebin, ki so jih zahtevali drugi uporabniki.',
+  'lumen.settingsSearch.help.admin-cache-images':
+    'Plakate in profilne slike iz TMDB posredujte prek strežnika SeerrNG in jih tam shranjujte v predpomnilnik.',
+  'lumen.settingsSearch.help.admin-version-check':
+    'Redno preverjajte, ali so na GitHubu na voljo novejše izdaje SeerrNG.',
+  'lumen.settingsSearch.help.admin-api-key':
+    'Prikažite, kopirajte ali znova ustvarite ključ API za celoten strežnik, ki ga uporabljajo orodja za avtomatizacijo.',
+  'lumen.settingsSearch.help.admin-spotify-import':
+    'Nastavite poverilnice odjemalca Spotify, da bodo uporabniki lahko uvažali sezname predvajanja in albume iz Spotifyja.',
+  'lumen.settingsSearch.help.admin-download-path-mappings':
+    'Povežite oddaljene poti do knjižnic v storitvah Radarr, Sonarr, Lidarr ali Bookshelf z lokalnimi priklopi samo za branje.',
+  'lumen.settingsSearch.help.admin-users':
+    'Brskajte po računih, urejajte dovoljenja, kvote in kategorije posameznih uporabnikov ali jih odstranite.',
+  'lumen.settingsSearch.help.admin-user-actions':
+    'Uvozite uporabnike neposredno iz medijskega strežnika ali ustvarite lokalne račune z e-poštnim naslovom in geslom.',
+  'lumen.settingsSearch.help.admin-default-permissions':
+    'Nastavite privzeto masko dovoljenj za nove in uvožene uporabniške račune.',
+  'lumen.settingsSearch.help.admin-local-login':
+    'Uporabnikom omogočite prijavo z e-poštnim naslovom ali uporabniškim imenom in geslom za SeerrNG.',
+  'lumen.settingsSearch.help.admin-media-server-login':
+    'Omogočite prijavo s poverilnicami za Plex, Jellyfin ali Emby.',
+  'lumen.settingsSearch.help.admin-new-plex-login':
+    'Samodejno ustvarite račune za prijatelje na strežniku Plex, ko se prvič prijavijo.',
+  'lumen.settingsSearch.help.admin-jellyfin-quick-connect':
+    'Od uporabnikov Jellyfina zahtevajte, da se namesto z geslom prijavijo s kodo Quick Connect.',
+  'lumen.settingsSearch.help.admin-restrict-admin-signin':
+    'Prijavo skrbnikov omejite na zaupanja vredna podomrežja LAN ali obsege CIDR omrežij VPN.',
+  'lumen.settingsSearch.help.admin-allowed-admin-networks':
+    'Navedite naslove IP in obsege CIDR, s katerih je dovoljena prijava skrbnikov.',
+  'lumen.settingsSearch.help.admin-age-gate':
+    'Za račune z omejitvami na strani strežnika skrijte vsebine za odrasle in naslove z višjimi starostnimi ocenami.',
+  'lumen.settingsSearch.help.admin-age-gate-default':
+    'Samodejno uporabite starostne omejitve za račune, pri katerih ni izrecno določeno drugače.',
+  'lumen.settingsSearch.help.admin-age-gate-country':
+    'Izberite državo, katere klasifikacijski organ določa starostne ocene filmov in serij.',
+  'lumen.settingsSearch.help.admin-request-defaults':
+    'Za celoten primerek nastavite pravila za zahteve za vsebine v 4K, posamezne sezone in posebne epizode ter pogoje glede ogledov.',
+  'lumen.settingsSearch.help.admin-4k-requests':
+    'Za celoten primerek omogočite ali onemogočite zahteve za filme in serije v 4K.',
+  'lumen.settingsSearch.help.admin-partial-requests':
+    'Uporabnikom omogočite, da namesto celotne serije zahtevajo posamezne sezone.',
+  'lumen.settingsSearch.help.admin-special-episodes':
+    'Omogočite zahteve za posebne epizode iz sezone 0 poleg rednih sezon serij.',
+  'lumen.settingsSearch.help.admin-track-episode-availability':
+    'Spremljajte razpoložljivost posameznih epizod na podlagi podatkov, sinhroniziranih z medijskega strežnika.',
+  'lumen.settingsSearch.help.admin-tv-watch-gate-global':
+    'Zahtevajte, da si uporabniki ogledajo prejšnjo sezono do konca, preden lahko zahtevajo poznejše sezone serije.',
+  'lumen.settingsSearch.help.admin-person-bulk-requests':
+    'Omogočite oddajo zahteve za vse filme iz filmografije posamezne osebe z enim dejanjem.',
+  'lumen.settingsSearch.help.admin-default-quotas':
+    'Za vsako vrsto vsebine nastavite omejitve zahtev in dolžino drsečega obdobja v dnevih za celotno namestitev.',
+  'lumen.settingsSearch.help.admin-available-categories':
+    'Za celotno namestitev omogočite ali onemogočite filme, serije, glasbo, knjige, stripe, revije, vsebine za odrasle ali programsko opremo.',
+  'lumen.settingsSearch.help.admin-default-user-categories':
+    'Izberite, katere kategorije vsebin so privzeto omogočene za nove uporabnike.',
+  'lumen.settingsSearch.help.admin-override-rules':
+    'Zahteve, ki ustrezajo pravilom, usmerite v določene profile in mape v storitvah Radarr, Sonarr, Lidarr ali Bookshelf.',
+  'lumen.settingsSearch.help.admin-media-libraries':
+    'Nastavite povezave s Plexom, Jellyfinom ali Embyjem in izberite knjižnice za pregled.',
+  'lumen.settingsSearch.help.admin-full-library-scan':
+    'Zaženite ali prekličite celovit pregled razpoložljivosti v vseh omogočenih knjižnicah medijskih strežnikov.',
+  'lumen.settingsSearch.help.admin-jellystat':
+    'Povežite Jellystat za prikaz statistike predvajanja in zgodovine ogledov iz Jellyfina in Embyja.',
+  'lumen.settingsSearch.help.admin-navidrome':
+    'Povežite Navidrome za sinhronizacijo podatkov o razpoložljivosti glasbe v knjižnici in predvajanju.',
+  'lumen.settingsSearch.help.admin-audiobookshelf':
+    'Povežite Audiobookshelf za sinhronizacijo knjižnice knjig in zvočnih knjig ter dostop do povezav za predvajanje.',
+  'lumen.settingsSearch.help.admin-kavita':
+    'Povežite Kavito za sinhronizacijo knjig, mang, stripov in revij v knjižnici.',
+  'lumen.settingsSearch.help.admin-readmeabook':
+    'Povežite ReadMeABook za spremljanje razpoložljivosti zvočnih knjig ali oddajo zahtev zanje.',
+  'lumen.settingsSearch.help.admin-reader-delivery':
+    'Povežite bralne storitve Grimmory ali Bookorbit in upravljajte police za bralnike Kobo ali OPDS.',
+  'lumen.settingsSearch.help.admin-managed-shelves':
+    'Preglejte in odstranite upravljane zbirke Kobo ter police za pošiljanje vsebin na e-bralnike.',
+  'lumen.settingsSearch.help.admin-library-migration':
+    'Predogledajte si selitev datotek knjig ali zvočnih knjig med korenskimi mapami BookshelfNG in jih varno premaknite.',
+  'lumen.settingsSearch.help.admin-radarr':
+    'Nastavite instance Radarr za avtomatizacijo pridobivanja filmov v običajni kakovosti in v ločljivosti 4K.',
+  'lumen.settingsSearch.help.admin-sonarr':
+    'Nastavite instance Sonarr za avtomatizacijo pridobivanja TV-serij in animejev.',
+  'lumen.settingsSearch.help.admin-lidarr':
+    'Nastavite instance Lidarr za avtomatizacijo pridobivanja albumov in druge glasbe.',
+  'lumen.settingsSearch.help.admin-aurral':
+    'Nastavite povezave z Aurralom za skladbe, sezname predvajanja in predvajanje v brskalniku.',
+  'lumen.settingsSearch.help.admin-books':
+    'Nastavite storitve BookshelfNG, Readarr, Bindery ali Bookorbit za zahteve za knjige in zvočne knjige.',
+  'lumen.settingsSearch.help.admin-lazylibrarian':
+    'Nastavite instance LazyLibrarian za samodejno oddajanje zahtev za e-knjige in zvočne knjige.',
+  'lumen.settingsSearch.help.admin-mylar':
+    'Nastavite storitve Mylar3 za posamezne številke stripov in stripovske serije.',
+  'lumen.settingsSearch.help.admin-kapowarr':
+    'Nastavite storitve Kapowarr za zbirke digitalnih stripov.',
+  'lumen.settingsSearch.help.admin-backissue':
+    'Nastavite instance BackIssue za stripe in posamezne številke revij.',
+  'lumen.settingsSearch.help.admin-whisparr':
+    'Nastavite storitve Whisparr v3 za zahteve za vsebine iz kategorije Za odrasle.',
+  'lumen.settingsSearch.help.admin-sportarr':
+    'Nastavite povezave s Sportarrom za športne dogodke in samodejno snemanje.',
+  'lumen.settingsSearch.help.admin-tunerr':
+    'Povežite Tunerr za vire sporeda televizije v živo, ujemanje kanalov in sinhronizacijo sporeda s Sportarrom.',
+  'lumen.settingsSearch.help.admin-soulseek':
+    'Nastavite povezavo s storitvijo Soulseek za pridobivanje glasbe.',
+  'lumen.settingsSearch.help.admin-software-acquisition':
+    'Nastavite Romarr, Questarr, kataloge za emulacijo in poverilnice za uvoz knjižnice Steam.',
+  'lumen.settingsSearch.help.admin-recognition':
+    'Omogočite oddajo zahtev prek deljenja, lokalno optično prepoznavanje besedila in prepoznavanje naslovov na naloženih posnetkih zaslona z umetno inteligenco.',
+  'lumen.settingsSearch.help.admin-swipe':
+    'Omogočite način Podrsaj za priporočila in nastavite modele Anthropic ali OpenAI za njihovo ustvarjanje.',
+  'lumen.settingsSearch.help.admin-prowlarr':
+    'Povežite Prowlarr za interaktivno iskanje po indeksatorjih, preslikavo kategorij in diagnostiko indeksatorjev.',
+  'lumen.settingsSearch.help.admin-prowlarr-search-limits':
+    'Omejite število iskanj po indeksatorjih Prowlarr na uporabnika na minuto.',
+  'lumen.settingsSearch.help.admin-download-clients':
+    'Povežite qBittorrent, Transmission, Deluge, rTorrent, SABnzbd ali TorrentNG za spremljanje stanja prenosov v živo.',
+  'lumen.settingsSearch.help.admin-download-refresh':
+    'Nastavite, kako pogosto SeerrNG pri povezanih odjemalcih za prenose preverja napredek.',
+  'lumen.settingsSearch.help.admin-connection-hosts':
+    'Shranite imena gostiteljev in naslove IP za večkratno uporabo v URL-jih internih storitev v Dockerju ali lokalnem omrežju.',
+  'lumen.settingsSearch.help.admin-discovery-credentials':
+    'Nastavite strežniške poverilnice API za povezave s storitvami Trakt, AniList in Simkl.',
+  'lumen.settingsSearch.help.admin-discovery-regions':
+    'Nastavite privzete regije za razdelek Odkrij in pretočne storitve ter izberite, kateri žanri ali regije se prikažejo.',
+  'lumen.settingsSearch.help.admin-automatic-blocklist':
+    'V razdelku Odkrij samodejno skrijte naslove z oznakami ali žanri TMDB s seznama skritih naslovov.',
+  'lumen.settingsSearch.help.admin-streaming-policy':
+    'Blokirajte zahteve za naslove, ki so že na voljo v pretočnih storitvah uporabnikov, ali jih na to opozorite.',
+  'lumen.settingsSearch.help.admin-curated-packs':
+    'Objavite ali odstranite skupne pakete JSON, ki popravijo ujemanje naslovov med viri za odkrivanje vsebin.',
+  'lumen.settingsSearch.help.admin-metadata-video':
+    'Izberite TMDB ali TheTVDB kot vir metapodatkov za TV-serije in anime.',
+  'lumen.settingsSearch.help.admin-metadata-music':
+    'Nastavite število sočasnih zahtev in zahtev na sekundo za MusicBrainz in Cover Art Archive.',
+  'lumen.settingsSearch.help.admin-metadata-books':
+    'Omejite zahteve za knjige na preverjene izdaje v jezikih, določenih s tričrkovnimi kodami.',
+  'lumen.settingsSearch.help.admin-metadata-credentials':
+    'Po želji vnesite žetone API ali nize s kontaktnimi podatki za TVDB, MusicBrainz in Cover Art Archive.',
+  'lumen.settingsSearch.help.admin-member-experience':
+    'Prilagodite podobo instance, določite privzete nastavitve članov in jih po potrebi zaklenite ter nastavite vidnost strani »Ti«.',
+  'lumen.settingsSearch.help.admin-lumen-signin-server':
+    'Prilagodite ime izdelka za predstavnostni strežnik, razporeditev gumbov za prijavo in spremljevalne povezave.',
+  'lumen.settingsSearch.help.admin-lumen-login-full-seerr':
+    'Na prijavni strani prikaže gumb za odpiranje polnega vmesnika SeerrNG. Izklopite ga, da uporabniki ostanejo v Lumenu.',
+  'lumen.settingsSearch.help.admin-lumen-branding':
+    'Nastavite ime znamke Lumen, naložite logotip in ikono zavihka po meri ter izberite okvir logotipa.',
+  'lumen.settingsSearch.help.admin-lumen-defaults':
+    'Za vse uporabnike nastavite privzeto temo in privzeta stikala za zahteve ali zaklenite nastavitve, da jih člani ne morejo spreminjati.',
+  'lumen.settingsSearch.help.admin-lumen-discover-rows':
+    'Določite, katere police na strani »Odkrij« so privzeto vidne članom in katere nastavitve vidnosti so zaklenjene.',
+  'lumen.settingsSearch.help.admin-lumen-music-apps':
+    'Izberite, katere predvajalnike glasbe (Plex, Aurral, Hearth) vidijo člani in kateri je privzet.',
+  'lumen.settingsSearch.help.admin-lumen-you-page':
+    'Članom brez skrbniških pravic skrijte posamezne razdelke ali celotno stran »Ti«.',
+  'lumen.settingsSearch.help.admin-lumen-config-json':
+    'Shranite spremembe za vse uporabnike, kopirajte ali prenesite datoteko lumen-config.json ali uvozite obstoječo konfiguracijsko datoteko.',
+  'lumen.settingsSearch.help.admin-notifications-email':
+    'Za e-poštna obvestila nastavite skupne nastavitve SMTP, identiteto pošiljatelja, šifriranje in podpisovanje s PGP.',
+  'lumen.settingsSearch.help.admin-notifications-discord':
+    'Vnesite URL spletnega kavlja za Discord in izberite dogodke strežnika, ki naj se objavijo.',
+  'lumen.settingsSearch.help.admin-notifications-slack':
+    'Vnesite URL spletnega kavlja za Slack in nastavite interaktivna ali informativna obvestila v kanalu.',
+  'lumen.settingsSearch.help.admin-notifications-telegram':
+    'Za samodejna obvestila strežnika vnesite žeton bota Telegram in ID klepeta.',
+  'lumen.settingsSearch.help.admin-notifications-pushbullet':
+    'Nastavite žeton za dostop do Pushbullet in oznako kanala za celoten strežnik.',
+  'lumen.settingsSearch.help.admin-notifications-pushover':
+    'Nastavite aplikacijski in uporabniški ključ Pushover za potisna obvestila na mobilnih napravah.',
+  'lumen.settingsSearch.help.admin-notifications-gotify':
+    'Vnesite URL lastnega strežnika Gotify in žeton aplikacije.',
+  'lumen.settingsSearch.help.admin-notifications-ntfy':
+    'Pošiljajte obvestila na izbrani URL strežnika ntfy in temo, po želji s preverjanjem pristnosti.',
+  'lumen.settingsSearch.help.admin-notifications-webhook':
+    'Pošiljajte podatke JSON po meri na končno točko spletnega kavlja HTTP z glavami po meri.',
+  'lumen.settingsSearch.help.admin-notifications-webpush':
+    'Omogočite potisna obvestila Web Push v brskalniku za uporabnike celotne instance.',
+  'lumen.settingsSearch.help.admin-network':
+    'Nastavite zaščito pred CSRF, prednost za IPv4, zaupanja vredne posredniške strežnike, časovne omejitve, izhodni posredniški strežnik in HTTPS.',
+  'lumen.settingsSearch.help.admin-csrf-protection':
+    'Pri uporabi HTTPS zavrnite zahteve brskalnika z drugih spletnih mest, ki spreminjajo stanje.',
+  'lumen.settingsSearch.help.admin-force-ipv4':
+    'Pri povezovanju z zunanjimi storitvami naj se naslovi IPv4 razrešijo pred naslovi IPv6.',
+  'lumen.settingsSearch.help.admin-trust-proxy':
+    'Upoštevajte posredovane glave odjemalca, kadar SeerrNG deluje za nginx, Caddy ali Traefik.',
+  'lumen.settingsSearch.help.admin-api-timeout':
+    'Določite, koliko sekund SeerrNG največ čaka na odziv zunanjega API-ja.',
+  'lumen.settingsSearch.help.admin-dns-cache-settings':
+    'Omogočite predpomnjenje DNS v pomnilniku in po potrebi spremenite najkrajši ali najdaljši čas veljavnosti (TTL).',
+  'lumen.settingsSearch.help.admin-outbound-proxy':
+    'Usmerite odhodni promet HTTP in HTTPS do storitev prek posredniškega strežnika HTTP ali SOCKS.',
+  'lumen.settingsSearch.help.admin-proxy-password':
+    'Spremenite ali odstranite geslo za preverjanje pristnosti pri izhodnem posredniškem strežniku.',
+  'lumen.settingsSearch.help.admin-proxy-bypass':
+    'Za lokalna podomrežja ali navedena imena gostiteljev obidite izhodni posredniški strežnik.',
+  'lumen.settingsSearch.help.admin-https-tls':
+    'Omogočite HTTPS neposredno v strežniku SeerrNG s samopodpisanim potrdilom ali potrdilom po meri.',
+  'lumen.settingsSearch.help.admin-jobs':
+    'Preglejte urnike cron, ročno zaženite opravila, jih začasno ustavite ali prekličite opravila, ki se izvajajo v ozadju.',
+  'lumen.settingsSearch.help.admin-logs':
+    'Iščite po sprotnih dnevnikih strežnika, filtrirajte zapise po stopnji resnosti in jih kopirajte.',
+  'lumen.settingsSearch.help.admin-caches':
+    'Spremljajte delež zadetkov v predpomnilnikih odzivov API-ja in po potrebi izpraznite posamezne predpomnilnike.',
+  'lumen.settingsSearch.help.admin-image-caches':
+    'Preverite število predpomnjenih slik TMDB in avatarjev ter porabo prostora na disku.',
+  'lumen.settingsSearch.help.admin-dns-cache-stats':
+    'Preglejte sprotne kazalnike predpomnilnika poizvedb DNS in deleže zadetkov.',
+  'lumen.settingsSearch.help.admin-about':
+    'Preverite različico strežnika, stanje sprememb, časovni pas, opombe ob izdaji in navedbe avtorstva.',
+  'lumen.adminSettings.lockNonAdminsTitle':
+    'Uporabnike brez skrbniških pravic zadrži v Lumenu',
+  'lumen.adminSettings.lockNonAdminsHelp':
+    'Neprijavljene obiskovalce in uporabnike brez skrbniških pravic preusmeri s klasičnih strani SeerrNG v vgrajeni Lumen in skrije povezave do SeerrNG na strani za prijavo.',
+  'lumen.adminSettings.generalSettingsLink': 'Splošne nastavitve',
+  'lumen.adminSettings.signInMethodsTitle': 'Načini prijave',
+  'lumen.adminSettings.signInMethodsHelp':
+    'Načine prijave (samo prek Plexa, lokalno ali prek OpenID) določite v nastavitvah načinov prijave.',
+  'lumen.adminSettings.signInMethodsLink': 'Načini prijave',
+  'lumen.settingsSearch.help.admin-lumen-lock-non-admins':
+    'Neprijavljene obiskovalce in uporabnike brez skrbniških pravic preusmeri s klasičnih strani SeerrNG v vgrajeni Lumen in skrije povezave do SeerrNG na strani za prijavo.',
+  'lumen.settingsSearch.help.admin-lumen-signin-methods':
+    'Načine prijave (samo prek Plexa, lokalno ali prek OpenID) določite v nastavitvah načinov prijave.',
+  'lumen.experience.template.simple.name': 'Preprosto',
+  'lumen.experience.template.simple.description':
+    'Odkrij, Iskanje, Zahteve in osnovne nastavitve v razdelku Ti. Skrije napredna orodja, izbirnike, pojavna okna z ocenami in dodatne razdelke.',
+  'lumen.experience.template.standard.name': 'Standardno',
+  'lumen.experience.template.standard.description':
+    'Ohrani privzeto delovanje Lumena, omogoča osebne prilagoditve in ne uvaja dodatnih omejitev.',
+  'lumen.experience.template.full.name': 'Polno',
+  'lumen.experience.template.full.description':
+    'Prikaže vse kataloge, police v razdelku Odkrij, izbirnike in vsebine razdelka Ti, do katerih ima račun dostop.',
+  'lumen.experience.menu.discoverHelp':
+    'Glavni vir na domači strani z izbranimi zbirkami in priporočili.',
+  'lumen.experience.menu.searchHelp':
+    'Iskalno polje, zavihek Iskanje na telefonih in stran /search.',
+  'lumen.experience.menu.moviesHelp':
+    'Možnost Brskaj po filmih v stranski vrstici in filter v razdelku Odkrij.',
+  'lumen.experience.menu.seriesHelp':
+    'Možnost Brskaj po serijah v stranski vrstici in filter v razdelku Odkrij.',
+  'lumen.experience.menu.booksHelp':
+    'Kategorija Knjige v meniju ter razdelkih Odkrij in Iskanje.',
+  'lumen.experience.menu.audiobooksHelp':
+    'Kategorija Zvočne knjige v meniju ter razdelkih Odkrij in Iskanje.',
+  'lumen.experience.menu.musicHelp': 'Glasbeni katalog in strani z zahtevami.',
+  'lumen.experience.menu.podcastsHelp':
+    'Katalog podkastov in strani z zahtevami.',
+  'lumen.experience.menu.comicsHelp': 'Katalog stripov in strani z zahtevami.',
+  'lumen.experience.menu.magazinesHelp': 'Katalog revij in strani z zahtevami.',
+  'lumen.experience.menu.gamesHelp':
+    'Katalog iger, Iskalnik iger in Moje igre.',
+  'lumen.experience.menu.softwareHelp':
+    'Možnost za oddajo zahtev za programsko opremo v razdelku Igre.',
+  'lumen.experience.menu.patchesHelp':
+    'Razdelek s prevodi za ROM-e in popravki, ki jih pripravijo oboževalci.',
+  'lumen.experience.menu.sportsHelp':
+    'Katalog športnih dogodkov in zahteve zanje.',
+  'lumen.experience.menu.adultHelp':
+    'Kategorija Za odrasle (račun mora imeti tudi ustrezno dovoljenje).',
+  'lumen.experience.menu.bookRecommendationsHelp':
+    'Stran s prilagojenimi priporočili za knjige na podlagi umetne inteligence ali podobnosti med knjigami.',
+  'lumen.experience.menu.collectorPicksHelp':
+    'Izbor glasbenih albumov, ki jih priporoča skupnost.',
+  'lumen.experience.menu.shareHelp':
+    'Prilepite povezavo ali zgoščeno vrednost datoteke, da prepoznate vsebino.',
+  'lumen.experience.menu.requestsHelp':
+    'Zavihek s prejetimi zahtevami in povezava do zahtev v stranski vrstici.',
+  'lumen.experience.menu.followingHelp':
+    'Izvajalci in avtorji, ki jih spremljate, ter obvestila o prihajajočih izdajah.',
+  'lumen.experience.menu.downloadsHelp':
+    'Čakalna vrsta aktivnih prenosov (potrebno je tudi dovoljenje).',
+  'lumen.experience.menu.indexerSearchHelp':
+    'Neposredno iskanje izdaj (potrebno je tudi dovoljenje).',
+  'lumen.experience.menu.issuesHelp':
+    'Seznam prijavljenih težav s predvajanjem in datotekami.',
+  'lumen.experience.menu.blocklistHelp':
+    'Seznam skritih naslovov (potrebno je tudi dovoljenje).',
+  'lumen.experience.menu.watchlistHelp':
+    'Stran z naslovi s sinhroniziranega seznama za ogled.',
+  'lumen.experience.menu.myMediaHelp':
+    'Brskajte po vsebinah, ki so že na voljo v zbirki.',
+  'lumen.experience.menu.swipeHelp':
+    'S podrsavanjem hitro izberete filme in serije.',
+  'lumen.experience.menu.watchSessionsHelp':
+    'Člani gospodinjstva glasujejo o tem, kaj si bodo ogledali skupaj.',
+  'lumen.experience.menu.recordingsHelp':
+    'Posnetki DVR so na voljo, če je televizija v živo nastavljena.',
+  'lumen.experience.menu.calendarHelp':
+    'Koledarski pregled prihajajočih epizod in izidov.',
+  'lumen.experience.menu.comingSoonHelp':
+    'Ločena stran »Kmalu na voljo« v stranski vrstici.',
+  'lumen.experience.menu.providersHelp':
+    'Brskajte po katalogu glede na ponudnika pretočnih vsebin.',
+  'lumen.experience.menu.youHelp':
+    'Središče za osebne nastavitve. Če ga skrijete, klik na avatar odpre Moj profil.',
+  'lumen.experience.area.menu': 'Meni',
+  'lumen.experience.area.discover': 'Odkrij',
+  'lumen.experience.area.requesting': 'Oddajanje zahtev',
+  'lumen.experience.area.youPage': 'Stran »Ti«',
+  'lumen.experience.area.settings': 'Nastavitve',
+  'lumen.experience.membersSee': 'Člani vidijo',
+  'lumen.experience.hidden': 'Skrito',
+  'lumen.experience.changed': 'Spremenjeno',
+  'lumen.experience.revertChoice': 'Razveljavi spremembo',
+  'lumen.experience.profileName': 'Ime profila',
+  'lumen.experience.basedOn': 'Na podlagi predloge {template}',
+  'lumen.experience.previewAs': 'Predogled kot {name}',
+  'lumen.experience.resetToTemplate': 'Ponastavi na predlogo {template}',
+  'lumen.experience.overridesIntro':
+    'Te spremembe dopolnjujejo nastavitve profila {profile} in veljajo samo za to osebo.',
+  'lumen.experience.clearChanges': 'Počisti spremembe',
+  'lumen.experience.areasLabel': 'Področja uporabniške izkušnje',
+  'lumen.experience.discover.configuredShelves':
+    'Prilagojene police na strani Odkrij',
+  'lumen.experience.discover.configuredShelvesHelp':
+    'Prilagojene vrstice na strani Odkrij, ki jih nastavi skrbnik.',
+  'lumen.experience.discover.bookShelves':
+    'Police s knjigami in zvočnimi knjigami',
+  'lumen.experience.discover.bookShelvesHelp':
+    'Osebne bralne police na strani Odkrij.',
+  'lumen.experience.discover.ratingsPopover': 'Pojavni prikaz ocen na karticah',
+  'lumen.experience.discover.ratingsPopoverHelp':
+    'Podrobnosti o oceni se prikažejo, ko se na kartici filma ali serije z miško pomaknete na oznako z oceno ali se je dotaknete.',
+  'lumen.experience.requesting.serverQualityPicker':
+    'Izbira strežnika, kakovosti in ločljivosti 4K',
+  'lumen.experience.requesting.serverQualityPickerHelp':
+    'Člani z ustreznimi dovoljenji lahko izberejo strežnike Radarr/Sonarr/Readarr, ločljivost 4K ali HD, profile kakovosti in korenske mape.',
+  'lumen.experience.requesting.seasonPicker': 'Izbira sezon in epizod',
+  'lumen.experience.requesting.seasonPickerHelp':
+    'Pri serijah prikaže potrditvena polja za posamezne sezone in gumbe »Izberi sezone«. Če je izbira skrita, zahteva velja za celotno serijo.',
+  'lumen.experience.requesting.narratorChoice':
+    'Izbira pripovedovalca zvočne knjige',
+  'lumen.experience.requesting.narratorChoiceHelp':
+    'Pred oddajo zahteve za zvočno knjigo člane pozove k izbiri izdaje glede na pripovedovalca.',
+  'lumen.experience.requesting.quickRequest': 'Hitra zahteva na plakatih',
+  'lumen.experience.requesting.quickRequestHelp':
+    'Gumbe za hitro zahtevo prikaže ob prehodu miške čez plakat in na karticah za zaslone na dotik.',
+  'lumen.experience.requesting.quickRequestOptions':
+    'Podokno z možnostmi za hitre zahteve',
+  'lumen.experience.requesting.quickRequestOptionsHelp':
+    'Pri hitri zahtevi s plakata pozove k izbiri strežnika in mape, namesto da bi zahtevo oddal z enim dotikom in s privzetimi nastavitvami.',
+  'lumen.experience.youPage.showPage': 'Stran in zavihek »Ti«',
+  'lumen.experience.youPage.showPageHelp':
+    'Če to možnost skrijete, zavihka »Ti« ni, klik na avatar pa odpre »Moj profil«.',
+  'lumen.experience.defaultTheme': 'Začetna tema',
+  'lumen.experience.defaultThemeHelp':
+    'Velja, dokler si član ne izbere svoje teme.',
+  'lumen.experience.filterSettings': 'Filtriraj osebne nastavitve',
+  'lumen.experience.sectionTitle': 'Profili uporabniške izkušnje',
+  'lumen.experience.sectionHelp':
+    'Izberite, kaj člani vidijo glede na svoj profil. Skrbniki vedno vidijo vse, razen v predogledu.',
+  'lumen.experience.backToProfiles': 'Nazaj na profile uporabniške izkušnje',
+  'lumen.experience.resetDone':
+    'Obnovljene so privzete nastavitve predloge {template}.',
+  'lumen.experience.customBase': 'Po meri',
+  'lumen.experience.onePerson': '1 oseba',
+  'lumen.experience.peopleCount': 'Število oseb: {count}',
+  'lumen.experience.defaultBadge': 'Privzeto za vse',
+  'lumen.experience.edit': 'Uredi',
+  'lumen.experience.makeDefault': 'Nastavi kot privzeto',
+  'lumen.experience.rename': 'Preimenuj',
+  'lumen.experience.duplicate': 'Podvoji',
+  'lumen.experience.copyName': 'Kopija profila {name}',
+  'lumen.experience.delete': 'Izbriši',
+  'lumen.experience.templatesHeading': 'Vgrajene predloge',
+  'lumen.experience.templatesHelp':
+    'Predlog ni mogoče urejati neposredno. Uporabite eno kot izhodišče za svoj profil.',
+  'lumen.experience.useAsStartingPoint': 'Uporabi kot izhodišče',
+  'lumen.experience.newFromTemplateTitle': 'Ustvari profil',
+  'lumen.experience.renameTitle': 'Preimenuj profil',
+  'lumen.experience.duplicateTitle': 'Podvoji profil',
+  'lumen.experience.newFromTemplateBody':
+    'Novemu profilu dajte ime, po katerem ga boste prepoznali na strani »Uporabniki«.',
+  'lumen.experience.renameBody':
+    'Člani, ki jim je dodeljen ta profil, ga bodo obdržali.',
+  'lumen.experience.duplicateBody':
+    'Ustvari kopijo z enakimi nastavitvami, ki jo lahko urejate.',
+  'lumen.experience.saveName': 'Shrani ime',
+  'lumen.experience.createProfile': 'Ustvari profil',
+  'lumen.experience.cancel': 'Prekliči',
+  'lumen.experience.deleteTitle': 'Želite izbrisati profil {name}?',
+  'lumen.experience.deleteMoveBody':
+    'Profil {name} je trenutno dodeljen naslednjemu številu oseb: {count}. Najprej izberite profil, v katerega jih želite premakniti.',
+  'lumen.experience.deleteEmptyBody':
+    'S tem boste profil {name} odstranili iz vmesnika Lumen.',
+  'lumen.experience.movePeopleTo': 'Premakni osebe v profil',
+  'lumen.experience.assignmentsSaved':
+    'Nastavitve uporabniške izkušnje so posodobljene.',
+  'lumen.experience.assignmentsSaveFailed':
+    'Nastavitev uporabniške izkušnje ni bilo mogoče shraniti.',
+  'lumen.experience.bulkToolbarAria':
+    'Množično dodeljevanje profilov uporabniške izkušnje',
+  'lumen.experience.selectAll': 'Vsi',
+  'lumen.experience.selectJoinedMonth': 'Pridružili so se ta mesec',
+  'lumen.experience.selectHasChanges': 'S spremembami',
+  'lumen.experience.onProfilePick': 'Po profilu',
+  'lumen.experience.selectOnProfileAria':
+    'Hitro izberite uporabnike z določenim profilom',
+  'lumen.experience.chooseProfile': 'Izberite profil…',
+  'lumen.experience.onProfileOption': 'S profilom {name}',
+  'lumen.experience.clearSelection': 'Počisti izbor',
+  'lumen.experience.setProfileAction': 'Dodeli profil…',
+  'lumen.experience.profilePlusOneChange': '{name} + 1 sprememba',
+  'lumen.experience.profilePlusChanges': '{name} + spremembe ({count})',
+  'lumen.experience.selectPerson': 'Izberite: {name}',
+  'lumen.experience.adminSeesAll': 'Skrbnik · vidi vse',
+  'lumen.experience.personProfileAria': 'Profil uporabniške izkušnje za {name}',
+  'lumen.experience.customise': 'Prilagodi',
+  'lumen.experience.bulkConfirmOne': 'Dodeli profil {profile} enemu uporabniku',
+  'lumen.experience.bulkConfirm':
+    'Dodeli profil {profile} (št. uporabnikov: {count})',
+  'lumen.experience.bulkTitle': 'Dodelitev profila uporabniške izkušnje',
+  'lumen.experience.bulkBodyOne':
+    'Izberite profil uporabniške izkušnje za izbranega uporabnika.',
+  'lumen.experience.bulkBody':
+    'Izberite profil uporabniške izkušnje za izbrane uporabnike ({count}).',
+  'lumen.experience.targetProfile': 'Profil',
+  'lumen.experience.keepCustomChanges': 'Ohrani prilagoditve',
+  'lumen.experience.keepCustomChangesHelp':
+    'Ohrani prilagojene vrednosti posameznih nastavitev vsakega uporabnika tudi v novem profilu.',
+  'lumen.experience.clearCustomChanges': 'Odstrani prilagoditve',
+  'lumen.experience.clearCustomChangesHelp':
+    'Za izbrane uporabnike uporabi vse privzete nastavitve novega profila brez prilagoditev.',
+  'lumen.experience.preview.bannerAria':
+    'Kontrolniki predogleda uporabniške izkušnje',
+  'lumen.experience.preview.banner': 'Predogled v vlogi: {name}',
+  'lumen.experience.preview.exit': 'Zapri predogled',
+  'lumen.experience.featureHidden':
+    'Vaš profil uporabniške izkušnje skriva ta razdelek.',
+  'lumen.experience.migrationFailed':
+    'Uvoz profilov uporabniške izkušnje iz datoteke lumen-config.json ni uspel.',
+  'lumen.experience.loadFailed':
+    'Nalaganje profilov uporabniške izkušnje s strežnika ni uspelo. Pred urejanjem profilov poskusite znova, da ne izgubite obstoječih dodelitev.',
+  'lumen.experience.maxProfilesReached': 'Ustvarite lahko največ 50 profilov.',
+  'lumen.admin.nav.overviewHome': 'Pregled in nastavitev',
+  'lumen.admin.dest.requestRules': 'Pravila in privzete nastavitve zahtev',
+  'lumen.admin.dest.ageRating': 'Starostna oznaka',
+  'lumen.admin.dest.aiProvider': 'Ponudnik umetne inteligence',
+  'lumen.admin.dest.requestLimits': 'Omejitve zahtev',
+  'lumen.adminRail.aria': 'Razdelki skrbništva',
+  'lumen.adminRail.sectionsButton': 'Razdelki',
+  'lumen.adminRail.moreTools': 'Orodja in povezane strani',
+  'lumen.adminRail.canonical': 'Kanonično',
+  'lumen.adminRail.summary.overview':
+    'Kontrolni seznam za nastavitev, splošno stanje storitev, nedavne težave in identiteta strežnika.',
+  'lumen.adminRail.summary.people':
+    'Upravljajte račune, dovoljenja, privzete nastavitve starostnih oznak in privzete omejitve zahtev.',
+  'lumen.adminRail.summary.requests':
+    'Upravljajte pravila za zahteve na strežniku, omogočene kategorije vsebin in pravila za preusmerjanje zahtev.',
+  'lumen.adminRail.summary.mediaServers':
+    'Spremljajte in nastavljajte Plex, Jellyfin, Emby ter strežnike za branje in glasbo.',
+  'lumen.adminRail.summary.apps':
+    'Stanje v živo in nastavitve za Radarr, Sonarr, Lidarr, Aurral, Bookshelf, stripe, televizijo v živo, programsko opremo in orodja.',
+  'lumen.adminRail.summary.downloads':
+    'Spremljajte odjemalce za prenose, pokritost indeksatorjev v Prowlarr in imena gostiteljev v lokalnem omrežju, ki jih lahko znova uporabite.',
+  'lumen.adminRail.summary.discovery':
+    'Nastavite povezave s Trakt, AniList in Simkl, regije, ponudnike metapodatkov ter skupne nastavitve ponudnikov umetne inteligence.',
+  'lumen.adminRail.summary.experience':
+    'Profili uporabniške izkušnje, vidnost navigacije za člane, podoba aplikacije, privzete nastavitve in lumen-config.json.',
+  'lumen.adminRail.summary.notifications':
+    'Nastavite skupne kanale za obvestila, vključno z e-pošto, Discordom, Slackom, Telegramom in potisnimi obvestili.',
+  'lumen.adminRail.summary.system':
+    'Varnost omrežja, povratni posredniški strežnik, HTTPS, načrtovana opravila, dnevniki, predpomnilniki in podatki o različici strežnika.',
+  'lumen.adminRail.page.overviewHome':
+    'Oglejte si kontrolni seznam za nastavitev, trenutno stanje storitev in nedavne težave.',
+  'lumen.adminRail.page.setupGuide':
+    'Sledite vodenim korakom za prvo nastavitev strežnika.',
+  'lumen.adminRail.page.general':
+    'Ime aplikacije, javni URL, ključ API, uvoz iz Spotifyja in preslikave poti.',
+  'lumen.adminRail.page.users':
+    'Upravljajte uporabniške račune, dovoljenja in kvote posameznih uporabnikov ter profile uporabniške izkušnje.',
+  'lumen.adminRail.page.ageRating':
+    'Osrednje mesto za starostne omejitve dostopa, omejitve glede na starostne oznake in vidnost vsebin za odrasle na strežniku.',
+  'lumen.adminRail.page.requestLimits':
+    'Osrednje mesto za privzete kvote zahtev v vseh kategorijah vsebin na strežniku.',
+  'lumen.adminRail.page.requests':
+    'Osrednje mesto za nastavitve 4K, delov serij, posebnih epizod, pogojev za ogled, pravil pretakanja in privzetih nastavitev za nove uporabnike.',
+  'lumen.adminRail.page.categories':
+    'Omogočite ali onemogočite kategorije vsebin na celotnem strežniku in za nove račune.',
+  'lumen.adminRail.page.overrideRules':
+    'Zahtevam, ki ustrezajo pravilom, dodelite določene profile kakovosti, mape in oznake.',
+  'lumen.adminRail.page.mediaLibraries':
+    'Nastavite povezave s Plexom, Jellyfinom, Embyjem in Tautullijem ter pregledovanje knjižnic.',
+  'lumen.adminRail.page.jellystat':
+    'Povežite Jellystat za statistiko ogledov v Jellyfinu in Embyju.',
+  'lumen.adminRail.page.navidrome':
+    'Povežite Navidrome za sinhronizacijo podatkov o razpoložljivi glasbi v knjižnici in predvajanju.',
+  'lumen.adminRail.page.audiobookshelf':
+    'Povežite Audiobookshelf za sinhronizacijo knjižnic knjig, zvočnih knjig in podkastov.',
+  'lumen.adminRail.page.kavita':
+    'Povežite Kavito za sinhronizacijo knjižnic stripov, mang, revij in e-knjig.',
+  'lumen.adminRail.page.readmeabook':
+    'Povežite ReadMeABook za sledenje in izpolnjevanje zahtev za zvočne knjige.',
+  'lumen.adminRail.page.readerDelivery':
+    'Povežite Grimmory ali BookOrbit in upravljajte knjižne police za bralnike Kobo in OPDS.',
+  'lumen.adminRail.page.libraryMigration':
+    'Oglejte si predogled selitve map avtorjev v BookshelfNG med korenskimi mapami in izvedite selitev.',
+  'lumen.adminRail.page.radarr':
+    'Instance za pridobivanje filmov v običajni ločljivosti in ločljivosti 4K.',
+  'lumen.adminRail.page.sonarr':
+    'Instance za pridobivanje TV-serij in animejev.',
+  'lumen.adminRail.page.lidarr':
+    'Instance za pridobivanje albumov in glasbe posameznih izvajalcev.',
+  'lumen.adminRail.page.aurral':
+    'Zahteve za posamezne skladbe, seznami predvajanja in predvajanje v brskalniku.',
+  'lumen.adminRail.page.readarr':
+    'Cilji: BookshelfNG, Readarr, Bindery in BookOrbit.',
+  'lumen.adminRail.page.lazylibrarian':
+    'Samodejno pridobivanje e-knjig in zvočnih knjig.',
+  'lumen.adminRail.page.mylar':
+    'Pridobivanje stripovskih serij in posameznih številk.',
+  'lumen.adminRail.page.kapowarr': 'Zbirke digitalnih stripov.',
+  'lumen.adminRail.page.backissue':
+    'Pridobivanje posameznih številk revij in stripov.',
+  'lumen.adminRail.page.whisparr':
+    'Strežniki za pridobivanje vsebin iz kategorije Za odrasle.',
+  'lumen.adminRail.page.sportarr':
+    'Načrtovanje in pridobivanje športnih dogodkov.',
+  'lumen.adminRail.page.tunerr':
+    'Viri TV-sporeda za televizijo v živo, kanali in posnetki DVR.',
+  'lumen.adminRail.page.soulseek':
+    'Pridobivanje glasbe prek omrežja P2P s slskdN.',
+  'lumen.adminRail.page.softwareAcquisition':
+    'Romarr, Questarr, katalogi za emulacijo in uvoz iz Steama.',
+  'lumen.adminRail.page.recognition':
+    'Zajem vsebine prek funkcije Deli za zahtevo, lokalno prepoznavanje besedila (OCR) in omejitve za posnetke zaslona.',
+  'lumen.adminRail.page.swipe': 'Stikala za priporočila v pogledu Podrsaj.',
+  'lumen.adminRail.page.downloadClients':
+    'Povežite qBittorrent, Transmission, Deluge, rTorrent, SABnzbd in TorrentNG.',
+  'lumen.adminRail.page.prowlarr':
+    'Povezava za iskanje po indeksatorjih, omejitve pogostosti zahtev, preslikave kategorij in diagnostika.',
+  'lumen.adminRail.page.connectionHosts':
+    'Imena gostiteljev v notranjem omrežju Docker in lokalnem omrežju za večkratno uporabo pri povezovanju storitev.',
+  'lumen.adminRail.page.discovery':
+    'Podatki za dostop do Trakt, AniList in Simkl, privzete regije, seznami skritih naslovov in paketi identitet.',
+  'lumen.adminRail.page.metadata':
+    'TVDB, TMDB, MusicBrainz, Hardcover, pravila za jezike knjig in podatki za dostop.',
+  'lumen.adminRail.page.ai':
+    'Osrednje nastavitve za razvrščanje z umetno inteligenco in prepoznavanje slik prek Anthropic in storitev, združljivih z OpenAI.',
+  'lumen.adminRail.page.lumen':
+    'Upravljajte profile uporabniške izkušnje, vizualno podobo, zaklepe prijave, glasbene aplikacije in privzete nastavitve.',
+  'lumen.adminRail.page.notifications':
+    'Nastavite e-pošto prek SMTP, Discord, Slack, Telegram, Gotify, ntfy, Pushover in Web Push.',
+  'lumen.adminRail.page.network':
+    'Zaščita pred CSRF, zaupanja vreden posredniški strežnik, seznami dovoljenih skrbniških omrežij, izhodni posredniški strežnik in TLS.',
+  'lumen.adminRail.page.jobs':
+    'Preglejte urnike, ročno zaženite opravila ali začasno ustavite sinhronizacijo v ozadju.',
+  'lumen.adminRail.page.logs':
+    'Iščite po dnevnikih strežnika in jih filtrirajte po stopnji resnosti.',
+  'lumen.adminRail.page.caches':
+    'Preglejte in počistite predpomnilnike API-ja, slik in DNS-ja.',
+  'lumen.adminRail.page.about':
+    'Različica strežnika, statistika podatkovne mape, opombe ob izdaji in zasluge.',
+  'lumen.serviceStatus.heading': 'Storitve in trenutno stanje',
+  'lumen.serviceStatus.connected': 'Povezano',
+  'lumen.serviceStatus.needsAttention': 'Potreben je pregled',
+  'lumen.serviceStatus.off': 'Izklopljeno',
+  'lumen.serviceStatus.checking': 'Preverjanje…',
+  'lumen.serviceStatus.refreshing': 'Preverjanje storitev…',
+  'lumen.serviceStatus.refresh': 'Osveži stanje',
+  'lumen.serviceStatus.notChecked': 'Še ni preverjeno',
+  'lumen.serviceStatus.lastCheck': 'Zadnje preverjanje: {time}',
+  'lumen.serviceStatus.note.checking': 'Preverjanje stanja…',
+  'lumen.serviceStatus.note.notSetUp': 'Še ni nastavljeno.',
+  'lumen.serviceStatus.note.disabled': 'Izklopljeno.',
+  'lumen.serviceStatus.note.configured': 'Nastavljeno in pripravljeno.',
+  'lumen.serviceStatus.note.instanceOne': 'Nastavljen je 1 strežnik',
+  'lumen.serviceStatus.note.instancesMany':
+    'Št. nastavljenih strežnikov: {count}',
+  'lumen.serviceStatus.note.libraryOne': 'Omogočena je 1 knjižnica',
+  'lumen.serviceStatus.note.librariesMany': 'Št. omogočenih knjižnic: {count}',
+  'lumen.serviceStatus.note.noLibrariesEnabled':
+    'Ni bilo mogoče najti nobene omogočene knjižnice.',
+  'lumen.serviceStatus.note.clientHealthyOne': 'Odziva se 1 aktiven odjemalec',
+  'lumen.serviceStatus.note.clientsHealthyMany':
+    'Št. aktivnih odjemalcev, ki se odzivajo: {count}',
+  'lumen.serviceStatus.note.clientFailing':
+    'Vsaj en odjemalec za prenose ni prestal preverjanja trenutnega stanja.',
+  'lumen.serviceStatus.note.prowlarrHealthyOne':
+    'Aktiven je 1 indeksator, ki omogoča iskanje',
+  'lumen.serviceStatus.note.prowlarrHealthyMany':
+    'Št. aktivnih indeksatorjev, ki omogočajo iskanje: {count}',
+  'lumen.serviceStatus.note.prowlarrIssue':
+    'Diagnostika indeksatorja je zaznala težavo.',
+  'lumen.serviceStatus.note.needsConfig': 'Preverite nastavitve.',
+  'lumen.serviceStatus.note.syncError':
+    'Pri sinhronizaciji je prišlo do napake.',
+  'lumen.serviceStatus.note.unreachable':
+    'Stanja trenutno ni mogoče preveriti.',
+  'lumen.serviceCard.mediaLibraries.name':
+    'Predstavnostni strežnik (Plex / Jellyfin / Emby)',
+  'lumen.serviceCard.mediaLibraries.summary':
+    'Zbirke, stanje sinhronizacije in povezava s Tautullijem.',
+  'lumen.serviceCard.jellystat.name': 'Jellystat',
+  'lumen.serviceCard.jellystat.summary':
+    'Statistika predvajanja v Jellyfinu in Embyju.',
+  'lumen.serviceCard.navidrome.name': 'Navidrome',
+  'lumen.serviceCard.navidrome.summary':
+    'Sinhronizacija glasbene zbirke in razpoložljivost predvajanja.',
+  'lumen.serviceCard.audiobookshelf.name': 'Audiobookshelf',
+  'lumen.serviceCard.audiobookshelf.summary':
+    'Sinhronizacija zbirke knjig in zvočnih knjig.',
+  'lumen.serviceCard.kavita.name': 'Kavita',
+  'lumen.serviceCard.kavita.summary':
+    'Sinhronizacija zbirke stripov, mang in revij.',
+  'lumen.serviceCard.readmeabook.name': 'ReadMeABook',
+  'lumen.serviceCard.readmeabook.summary':
+    'Obravnava zahtev za zvočne knjige in spremljanje njihovega stanja.',
+  'lumen.serviceCard.readerDelivery.name': 'Pošiljanje na bralnike',
+  'lumen.serviceCard.readerDelivery.summary':
+    'Grimmory, BookOrbit in upravljane police Kobo.',
+  'lumen.serviceCard.radarr.name': 'Radarr',
+  'lumen.serviceCard.radarr.summary': 'Strežniki za pridobivanje filmov.',
+  'lumen.serviceCard.sonarr.name': 'Sonarr',
+  'lumen.serviceCard.sonarr.summary':
+    'Strežniki za pridobivanje serij in animejev.',
+  'lumen.serviceCard.lidarr.name': 'Lidarr',
+  'lumen.serviceCard.lidarr.summary': 'Strežniki za pridobivanje albumov.',
+  'lumen.serviceCard.aurral.name': 'Aurral',
+  'lumen.serviceCard.aurral.summary':
+    'Skladbe, seznami predvajanja in predvajanje.',
+  'lumen.serviceCard.readarr.name':
+    'Knjige in zvočne knjige (Bookshelf / Readarr)',
+  'lumen.serviceCard.readarr.summary':
+    'Strežniki za avtomatizacijo pridobivanja knjig in zvočnih knjig.',
+  'lumen.serviceCard.lazylibrarian.name': 'LazyLibrarian',
+  'lumen.serviceCard.lazylibrarian.summary':
+    'Samodejno pridobivanje knjig in zvočnih knjig.',
+  'lumen.serviceCard.mylar.name': 'Mylar',
+  'lumen.serviceCard.mylar.summary':
+    'Avtomatizacija pridobivanja stripovskih serij in posameznih številk.',
+  'lumen.serviceCard.kapowarr.name': 'Kapowarr',
+  'lumen.serviceCard.kapowarr.summary': 'Digitalni zvezki stripov.',
+  'lumen.serviceCard.backissue.name': 'BackIssue',
+  'lumen.serviceCard.backissue.summary':
+    'Številke revij in drugih periodičnih publikacij.',
+  'lumen.serviceCard.whisparr.name': 'Whisparr',
+  'lumen.serviceCard.whisparr.summary':
+    'Strežniki za pridobivanje vsebin za odrasle.',
+  'lumen.serviceCard.sportarr.name': 'Sportarr',
+  'lumen.serviceCard.sportarr.summary':
+    'Načrtovanje in snemanje športnih dogodkov.',
+  'lumen.serviceCard.tunerr.name': 'Tunerr',
+  'lumen.serviceCard.tunerr.summary':
+    'Viri TV-sporeda za oddaje v živo in sprejemnik TV-kanalov.',
+  'lumen.serviceCard.soulseek.name': 'Soulseek (slskdN)',
+  'lumen.serviceCard.soulseek.summary': 'Zahteve za skladbe prek omrežja P2P.',
+  'lumen.serviceCard.softwareAcquisition.name':
+    'Pridobivanje programske opreme',
+  'lumen.serviceCard.softwareAcquisition.summary':
+    'Romarr, Questarr, katalogi za emulacijo in uvoz iz Steama.',
+  'lumen.serviceCard.recognition.name': 'Deljenje in prepoznavanje slik',
+  'lumen.serviceCard.recognition.summary':
+    'Zajem zahtev prek možnosti »Deli v zahtevo« in lokalno optično prepoznavanje besedila.',
+  'lumen.serviceCard.swipe.name': 'Način drsenja',
+  'lumen.serviceCard.swipe.summary':
+    'Interaktivno pregledovanje priporočil s podrsavanjem.',
+  'lumen.serviceCard.downloadClients.name': 'Odjemalci za prenose',
+  'lumen.serviceCard.downloadClients.summary':
+    'Stanje čakalnih vrst v realnem času za nastavljene odjemalce za torrente in NZB.',
+  'lumen.serviceCard.prowlarr.name': 'Prowlarr',
+  'lumen.serviceCard.prowlarr.summary':
+    'Pokritost iskanja po indeksatorjih in diagnostika njihovega delovanja.',
+  'lumen.adminOverview.title': 'Pregled in nastavitev',
+  'lumen.adminOverview.subtitle':
+    'Napredek nastavitve, trenutno stanje storitev in nedavne težave s strežnikom.',
+  'lumen.adminOverview.checklistTitle': 'Kontrolni seznam za nastavitev',
+  'lumen.adminOverview.checklistProgress':
+    'Dokončani koraki nastavitve: {done} od {total}',
+  'lumen.adminOverview.setUp': 'Nastavi',
+  'lumen.adminOverview.servicesTitle': 'Stanje storitev',
+  'lumen.adminOverview.problemsTitle': 'Nedavne težave',
+  'lumen.adminOverview.updateAvailable': 'Na voljo je posodobitev strežnika',
+  'lumen.adminOverview.updateHelp':
+    'Podrobnosti o izdaji si oglejte na strani »O SeerrNG«.',
+  'lumen.adminOverview.serverError': 'Napaka strežnika',
+  'lumen.adminOverview.noProblems': 'Ni zaznanih nedavnih težav.',
+  'lumen.adminOverview.checkingProblems':
+    'Preverjanje nedavnega stanja strežnika in dnevnikov…',
+  'lumen.adminOverview.check.mediaServer':
+    'Poveži medijski strežnik in omogoči knjižnice',
+  'lumen.adminOverview.check.general': 'Nastavi ime strežnika in javni naslov',
+  'lumen.adminOverview.check.categories':
+    'Izberi kategorije vsebin in nastavi pravila za zahteve',
+  'lumen.adminOverview.check.apps':
+    'Poveži vsaj eno aplikacijo za pridobivanje vsebin',
+  'lumen.adminOverview.check.downloads':
+    'Poveži odjemalce za prenose ali indeksatorje Prowlarr',
+  'lumen.ageRating.title': 'Starostne oznake',
+  'lumen.ageRating.subtitle':
+    'Na enem mestu nastavite privzete starostne omejitve za celotno namestitev, najvišje dovoljene starostne oznake in odkrivanje vsebin za odrasle v TMDB.',
+  'lumen.ageRating.what': 'nastavitve starostnih oznak',
+  'lumen.ageRating.loading': 'Nalaganje nastavitev starostnih oznak…',
+  'lumen.ageRating.adultTitle': 'Vsebine za odrasle pri iskanju in odkrivanju',
+  'lumen.ageRating.adultHelp':
+    'Določa, ali se lahko naslovi za odrasle prikažejo med rezultati iskanja in odkrivanja v TMDB. Za račune s starostnimi omejitvami te še naprej veljajo.',
+  'lumen.ageRating.saveAdult': 'Shrani nastavitev za vsebine za odrasle',
+  'lumen.ageRating.adultSaved':
+    'Nastavitev za vsebine za odrasle je shranjena.',
+  'lumen.ageRating.adultSaveFailure':
+    'Nastavitve za vsebine za odrasle ni bilo mogoče shraniti.',
+  'lumen.ageRating.adultConfirmFailure':
+    'Shranjene nastavitve za vsebine za odrasle ni bilo mogoče potrditi.',
+  'lumen.ageRating.overridesTitle': 'Izjeme za posamezne uporabnike',
+  'lumen.ageRating.overridesHelp':
+    'Starostno preverjanje ter najvišje dovoljene starostne ocene za filme in serije lahko za vsak račun posebej nastavite v profilu uporabnika v razdelku Uporabniki.',
+  'lumen.ageRating.manageUsers': 'Upravljaj omejitve uporabnikov',
+  'lumen.ageRating.openCanonical': 'Upravljaj v razdelku Starostne ocene',
+  'lumen.ageRating.instanceDefaultsLink':
+    'Prikaži privzete starostne nastavitve strežnika',
+  'lumen.requestLimits.subtitle':
+    'Osrednje mesto za nastavitev privzetih kvot zahtev za vse kategorije vsebin na strežniku.',
+  'lumen.requestLimits.what': 'omejitve zahtev',
+  'lumen.requestLimits.overridesTitle': 'Posamezne uporabniške kvote',
+  'lumen.requestLimits.overridesHelp':
+    'Za račune brez lastne kvote samodejno veljajo te privzete nastavitve strežnika. Omejitve za posameznega uporabnika lahko spremenite na seznamu uporabnikov.',
+  'lumen.requestLimits.manageUsers': 'Uredi uporabniške kvote',
+  'lumen.requestLimits.openRules': 'Odpri pravila za zahteve',
+  'lumen.requestLimits.openCanonical': 'Upravljaj v razdelku Omejitve zahtev',
+  'lumen.requestLimits.instanceDefaultsLink':
+    'Upravljaj privzete omejitve zahtev na strežniku',
+  'lumen.aiProvider.title': 'Ponudnik UI',
+  'lumen.aiProvider.subtitle':
+    'Osrednje mesto za nastavitve ponudnikov UI Anthropic in ponudnikov, združljivih z OpenAI, ki skrbijo za razvrščanje predlogov v razdelku Podrsaj in prepoznavanje posnetkov zaslona.',
+  'lumen.aiProvider.swipeTitle': 'Ponudnik UI za odkrivanje in Podrsaj',
+  'lumen.aiProvider.saveSwipe': 'Shrani nastavitve UI za odkrivanje',
+  'lumen.aiProvider.visionTitle': 'Ponudnik UI za prepoznavanje slik',
+  'lumen.aiProvider.visionHelp':
+    'Nastavite ponudnika UI, ki ga funkcija Deli za zahtevo uporablja za analizo naloženih posnetkov zaslona.',
+  'lumen.aiProvider.saveVision': 'Shrani nastavitve UI za slike',
+  'lumen.aiProvider.swipeWhat': 'Nastavitve UI za odkrivanje',
+  'lumen.aiProvider.visionWhat': 'Nastavitve UI za prepoznavanje slik',
+  'lumen.aiProvider.loadingSwipe': 'Nalaganje nastavitev UI za odkrivanje…',
+  'lumen.aiProvider.loadingVision':
+    'Nalaganje nastavitev UI za prepoznavanje slik…',
+  'lumen.aiProvider.configure': 'Nastavi ponudnika UI',
+  'lumen.adminCategories.ageGateMoved':
+    'Privzete nastavitve starostnega preverjanja, najvišje dovoljene starostne ocene in pravila za prikaz vsebin za odrasle pri odkrivanju na celotnem strežniku upravljate v razdelku Starostne ocene.',
+  'lumen.discoveryRegions.adultMoved':
+    'Prikaz vsebin za odrasle iz TMDB pri odkrivanju in omejitve starostnih ocen upravljate v razdelku',
+  'lumen.adminRequests.subtitle':
+    'Osrednje mesto za nastavitve obdelave zahtev na celotnem strežniku, pravila za zahteve za pretočne vsebine in privzete nastavitve za nove uporabnike.',
+  'lumen.adminRequests.quotasMoved':
+    'Privzete omejitve zahtev in obdobja veljavnosti kvot za vse kategorije vsebin nastavite v razdelku Omejitve zahtev.',
+  'lumen.adminRequests.overrideRulesHelp':
+    'Zahteve, ki ustrezajo pravilom, usmerite v določene profile kakovosti in korenske mape ter jim dodelite oznake v aplikacijah Radarr, Sonarr, Lidarr ali Bookshelf.',
+  'lumen.adminDiscovery.manageRequestRules':
+    'Upravljaj v razdelku Pravila za zahteve',
+  'lumen.adminDiscovery.streamingPolicyMoved':
+    'Pravila za zahteve za pretočne vsebine in pravila za zavrnitev nastavite skupaj s splošnimi pravili za zahteve v razdelku Pravila in privzete nastavitve zahtev.',
+  'lumen.adminRecognition.aiMovedHelp':
+    'Nastavitve ponudnikov UI za odkrivanje in prepoznavanje slik upravljajte na enem mestu.',
+  'lumen.adminSwipe.aiMovedHelp':
+    'Dostopne podatke za Anthropic ali ponudnika UI, združljivega z OpenAI, nastavite v razdelku Ponudnik UI.',
+  'lumen.settingsSearch.help.admin-include-adult':
+    'Določite, ali se naslovi za odrasle iz TMDB prikazujejo v iskanju in pri odkrivanju na celotnem strežniku.',
+  'lumen.settingsSearch.help.admin-ai-provider':
+    'Nastavite Anthropic ali ponudnike UI, združljive z OpenAI, za odkrivanje v razdelku Podrsaj in prepoznavanje slik.',
+  'lumen.settingsSearch.help.admin-vision-ai':
+    'Nastavite model UI in soglasje za prepoznavanje naslovov na slikah v funkciji Deli za zahtevo.',
+  'lumen.help.detail.you-my-profile':
+    'Odpre stran vašega profila v gospodinjstvu z omejitvami zahtev, nedavnimi zahtevami, seznamom za ogled in zgodovino predvajanja. Nastavitev računa ne spremeni.',
+  'lumen.help.detail.you-account-settings':
+    'Odpre stran z vsemi nastavitvami računa: prikazno ime, e-poštni naslov, jeziki, pretočne storitve, mape, uvozni seznami in geslo.',
+  'lumen.help.detail.you-display-name':
+    'Določa prikazno ime na vašem profilu, pri zahtevah in na seznamih dejavnosti. Polje ne sme biti prazno.',
+  'lumen.help.detail.you-email':
+    'Določa e-poštni naslov za lokalno prijavo in e-poštna obvestila. Za račune Plex se naslov upravlja samodejno.',
+  'lumen.help.detail.you-theme':
+    'Temna tema uporablja temne površine, svetla svetle, možnost »Naprava« pa sledi temi operacijskega sistema. Nastavitve ni mogoče spremeniti, če jo je zaklenil skrbnik.',
+  'lumen.help.detail.you-card-title-view':
+    'Če je možnost vklopljena, so naslovi na plakatih vedno vidni. Če je izklopljena, se na namizju prikažejo le, ko se s kazalcem pomaknete nad plakat ali ga izberete s tipkovnico. Na napravah z zaslonom na dotik so naslovi vedno vidni. Ponastavitev nastavitev Lumena te možnosti ne spremeni.',
+  'lumen.help.detail.you-display-language':
+    'Spremeni jezik oznak, zapis datumov in jezik sporočil v celotnem Lumenu. Možnost »Uporabi jezik brskalnika« upošteva jezikovne nastavitve brskalnika.',
+  'lumen.help.detail.you-metadata-language':
+    'Določa jezik naslovov in opisov iz TMDB za vaš račun (na primer en ali fr-FR). Če polje pustite prazno, se uporabi privzeta nastavitev strežnika.',
+  'lumen.help.detail.you-regional-format':
+    'Vnesite dvočrkovno kodo države, na primer US ali CA, za zapis datumov, števil in merskih enot. Če polje pustite prazno, se uporabi oblika, privzeta za jezik vmesnika.',
+  'lumen.help.detail.you-discover-region':
+    'Vnesite dvočrkovno kodo regije (na primer US) ali all za prikaz vseh regij. Če polje pustite prazno, se uporabi privzeta nastavitev strežnika.',
+  'lumen.help.detail.you-streaming-region':
+    'Vnesite dvočrkovno kodo države, da določite, kateri ponudniki in podatki o razpoložljivosti pretočnih vsebin se prikazujejo v vašem računu. Če polje pustite prazno, se uporabi privzeta nastavitev strežnika.',
+  'lumen.help.detail.you-discover-language':
+    'Vnesite dvočrkovno kodo izvirnega jezika (na primer ja ali en) ali all za vse jezike. Če polje pustite prazno, se uporabi privzeta nastavitev strežnika.',
+  'lumen.help.detail.you-preferred-language-all':
+    'Privzeti prednostni jezik zvoka ali metapodatkov za filme, serije, glasbo in knjige. Če za posamezno vrsto vsebine ne določite drugega jezika, se uporabi ta nastavitev.',
+  'lumen.help.detail.you-preferred-language-overrides':
+    'Izberite prednostni jezik za to vrsto vsebine ali obdržite možnost »Uporabi skupno nastavitev«, da se uporabi jezik, izbran za vse vrste vsebine.',
+  'lumen.help.detail.you-card-titles-detail':
+    'Za vsako vrsto vsebine določite, ali so naslovi na plakatih vidni vedno ali le, ko se s kazalcem pomaknete nad plakat ali ga izberete s tipkovnico. Na zaslonih na dotik so naslovi vedno vidni.',
+  'lumen.help.detail.you-book-home-sections':
+    'Na strani »Odkrij« lahko dodajate, prikazujete, skrivate in prerazporejate vrstice s knjigami in zvočnimi knjigami. Spremembe začnejo veljati, ko kliknete »Shrani razdelke«.',
+  'lumen.help.detail.you-discover-rows':
+    'Vklopite ali izklopite posamezne vrstice na strani »Odkrij«. Izklop vrstico skrije, ne da bi izbrisal zahteve ali vsebino iz zbirke.',
+  'lumen.help.detail.you-reset-preferences':
+    'Obnovi privzete nastavitve vaše teme v Lumenu, možnosti za oddajo zahtev, glasbene aplikacije, predogledov, prikaza knjig in vrstic na strani »Odkrij«. Nastavitve prikaza naslovov na plakatih se ne spremenijo.',
+  'lumen.help.detail.you-advanced-theme-overrides':
+    'Samo za skrbnike: za posamezen račun lahko barve aktivne teme Lumen spremenite s šestnajstiškimi kodami ali uporabite vgrajeno prednastavitev.',
+  'lumen.help.detail.you-quick-request':
+    'Ko je možnost vklopljena, lahko zahtevo oddate z gumbom na plakatu, ne da bi odprli stran s podrobnostmi. Ko je izklopljena, za oddajo zahteve tapnite ali odprite naslov.',
+  'lumen.help.detail.you-whole-series':
+    'Ko je možnost vklopljena, z eno zahtevo za serijo zahtevate vse razpoložljive sezone. Ko je izklopljena, ob vsaki zahtevi izberete sezone ali epizode.',
+  'lumen.help.detail.you-narrator-choice':
+    'Ko je možnost vklopljena, pri zahtevi za zvočno knjigo izberete izdajo glede na pripovedovalca, če je na voljo več izdaj. Ko je izklopljena, se samodejno zahteva izdaja, ki se najbolje ujema.',
+  'lumen.help.detail.you-request-options':
+    'Ko je možnost vklopljena, pri hitri zahtevi s plakata pred oddajo izberete strežnik, kakovost in mapo. Ko je izklopljena, gumb na plakatu takoj odda zahtevo s privzetimi nastavitvami.',
+  'lumen.help.detail.you-show-books':
+    'Ko je možnost vklopljena, so knjige in zvočne knjige prikazane na strani »Odkrij«, v iskanju in pri omejitvah zahtev. Ko je izklopljena, so razdelki s knjigami in zvočnimi knjigami v vašem računu skriti.',
+  'lumen.help.detail.you-request-limits':
+    'Za vsako kategorijo prikaže, koliko zahtev lahko še oddate v trenutnem drsečem obdobju. Omejitve nastavi skrbnik.',
+  'lumen.help.detail.you-streaming-subscriptions':
+    'Izberite pretočne storitve, na katere ste naročeni v svoji regiji, da vas lahko pravila opozorijo na zahteve za naslove, ki so tam že na voljo, ali preprečijo njihovo oddajo.',
+  'lumen.help.detail.you-request-root-folders':
+    'Za vsako medijsko storitev določa drugo ciljno korensko mapo za vaše zahteve. Obdržite možnost »Uporabi privzeto nastavitev storitve«, če želite izbiro prepustiti strežniku.',
+  'lumen.help.detail.you-import-lists':
+    'Poveže javne sezname v storitvah IMDb, Goodreads ali Hardcover. Novi naslovi na teh seznamih se samodejno preverjajo vsak dan, zahteve zanje pa se oddajo v skladu z vašimi dovoljenji.',
+  'lumen.help.detail.you-watchlist-sync':
+    'Ko je možnost za določeno vrsto vsebine vklopljena, se za naslove, dodane na sinhronizirani seznam, samodejno oddajo zahteve v skladu z vašimi pravili odobritve in omejitvami števila zahtev.',
+  'lumen.help.detail.you-tv-watch-gate':
+    'Ko je možnost vklopljena, si morate pred oddajo zahteve za poznejšo sezono ogledati prejšnjo redno sezono. Posebne epizode se ne upoštevajo. Za spremembo nastavitve je morda potrebna odobritev upravitelja.',
+  'lumen.help.detail.you-tv-episode-queue':
+    'Določa, koliko naslednjih epizod se med predvajanjem samodejno ohranja v čakalni vrsti pri interaktivnih zahtevah za serije. Sprememba velja za obstoječe in prihodnje interaktivne zahteve.',
+  'lumen.help.detail.you-notifications':
+    'Odprite osebne nastavitve obvestil ter upravljajte obvestila po e-pošti in prek OpenPGP, Discorda, Telegrama, Pushbulleta, Pushoverja ter potisna obvestila brskalnika.',
+  'lumen.help.detail.you-notification-email':
+    'Za vsako vrsto dogodka v zvezi z zahtevami ali težavami lahko vklopite ali izklopite pošiljanje obvestil na e-poštni naslov v svojem profilu.',
+  'lumen.help.detail.you-notification-openpgp':
+    'Prilepite javni ključ OpenPGP v besedilni obliki ASCII, da bodo e-poštna obvestila za vas šifrirana. Če ključ odstranite, se obvestila ne bodo več šifrirala.',
+  'lumen.help.detail.you-notification-discord':
+    'Vnesite do 10 številskih ID-jev uporabnikov Discorda, ki naj bodo omenjeni v obvestilih, ki jih strežnik dovoljuje. V Discordu vklopite razvijalski način in izberite »Kopiraj ID uporabnika«.',
+  'lumen.help.detail.you-notification-telegram':
+    'Začnite klepet s strežniškim botom v Telegramu, vnesite številski ID klepeta in po želji ID teme na forumu ter izberite dogodke, za katere želite prejemati obvestila.',
+  'lumen.help.detail.you-notification-pushbullet':
+    'Vnesite žeton za dostop do API-ja Pushbullet, da boste v Pushbullet prejemali obvestila o izbranih dogodkih. Če ob shranjevanju polje za novi žeton pustite prazno, se obstoječi žeton ohrani.',
+  'lumen.help.detail.you-notification-pushover':
+    'Vnesite 30-mestni žeton aplikacije Pushover in ključ uporabnika ali skupine, nato izberite zvok obvestila in dogodke.',
+  'lumen.help.detail.you-notification-webpush':
+    'Registrirajte ta brskalnik prek HTTPS in izberite, kateri dogodki sprožijo potisna obvestila v namiznem ali mobilnem brskalniku.',
+  'lumen.help.detail.you-linked-accounts':
+    'Prikaže povezane načine prijave: lokalno geslo, medijski strežnik in OpenID. Če ponudnika odvežete, prijava prek njega ni več mogoča.',
+  'lumen.help.detail.you-link-media-server':
+    'Poveže prijavo prek Plexa, Jellyfina ali Embyja z vašim obstoječim računom SeerrNG, tako da z obema načinoma prijave dostopate do istega profila.',
+  'lumen.help.detail.you-link-identity-provider':
+    'Poveže ponudnika OpenID Connect, nastavljenega na tem strežniku, da se lahko prijavite z enotno prijavo (SSO).',
+  'lumen.help.detail.you-tracking-accounts':
+    'Poveže Trakt, AniList ali Simkl za boljše odkrivanje vsebin in sinhronizacijo seznamov za ogled. Možnost »Dovoli zapisovanje« aplikaciji SeerrNG omogoča, da v tej storitvi posodablja stanje ogledov in sezname.',
+  'lumen.help.detail.you-music-player':
+    'Določa, katera glasbena aplikacija se odpre, ko pri glasbeni vsebini izberete »Predvajaj«. Nastavitve ne morete spremeniti, če jo je določil skrbnik.',
+  'lumen.help.detail.you-music-previews':
+    'Ko je možnost vklopljena, lahko 30-sekundne zvočne predoglede predvajate neposredno na karticah skladb. Ko jo izklopite, se predvajanje ustavi, predogledi pa se skrijejo.',
+  'lumen.help.detail.you-password':
+    'Nastavite ali spremenite lokalno geslo. Vsebovati mora vsaj 8 znakov. Sprememba gesla prekliče vse aktivne žetone odjemalcev.',
+  'lumen.help.detail.you-client-tokens':
+    'Ustvarite osebne žetone API z določenim obsegom dostopa (hkrati je lahko aktivnih največ 10). Vsak žeton se prikaže le ob ustvarjanju in samodejno poteče.',
+  'lumen.help.detail.you-saved-client-tokens':
+    'Prikaže aktivne žetone odjemalcev, njihov obseg dostopa in datume poteka. Preklic žetona takoj prekine povezavo z ustreznim odjemalcem.',
+  'lumen.help.detail.you-permissions-view':
+    'Seznam dovoljenj vašega računa je samo za branje. Dovoljenja lahko urejajo le skrbniki ali upravitelji uporabnikov.',
+  'lumen.help.detail.you-maturity-controls':
+    'Nastavite najvišjo dovoljeno starostno oznako za filme in serije pri brskanju in oddajanju zahtev v svojem računu. Naslovi brez ustrezne oznake so skriti.',
+  'lumen.help.detail.you-media-server-info':
+    'Prikaže, kateri predstavnostni strežnik je nastavljen za prijavo in povezave za predvajanje.',
+  'lumen.help.summary.account-current-password':
+    'Pred spremembo potrdite trenutno lokalno geslo.',
+  'lumen.help.detail.account-current-password':
+    'Obvezno, če ima račun že nastavljeno lokalno geslo. Če ga nastavljate prvič, pustite polje prazno.',
+  'lumen.help.summary.account-new-password':
+    'Vsaj 8 znakov. Sprememba razveljavi obstoječe žetone odjemalcev.',
+  'lumen.help.detail.account-new-password':
+    'Vnesite novo lokalno geslo z vsaj 8 znaki. Ko ga shranite, se vsi aktivni žetoni odjemalcev takoj razveljavijo.',
+  'lumen.help.summary.account-confirm-password':
+    'Znova vnesite novo geslo, da preverite, ali ste ga pravilno vtipkali.',
+  'lumen.help.detail.account-confirm-password':
+    'Gesli se morata popolnoma ujemati, da se omogoči gumb »Shrani geslo«.',
+  'lumen.help.summary.external-list-url':
+    'Javni URL seznama za ogled na IMDb ali knjižne police na Goodreads.',
+  'lumen.help.detail.external-list-url':
+    'Prilepite URL javnega seznama za ogled ali vira RSS. Seznam se preveri vsak dan, za najdene naslove pa se zahteve oddajo v okviru vaših običajnih kvot in dovoljenj.',
+  'lumen.help.summary.external-list-token':
+    'Osebni žeton API za Hardcover (vsaj 16 znakov).',
+  'lumen.help.detail.external-list-token':
+    'Ključ API dobite na hardcover.app/account/api. Uporablja se samo za sinhronizacijo police »Želim prebrati«.',
+  'lumen.help.summary.book-section-add':
+    'Izberite vrstico s knjigami ali zvočnimi knjigami, ki jo želite dodati v razdelek Odkrij.',
+  'lumen.help.detail.book-section-add':
+    'Izbrano polico doda na seznam razdelkov začetne strani Odkrij. Sprememba se uveljavi, ko jo shranite.',
+  'lumen.help.summary.book-section-row':
+    'Nastavite vidnost v razdelku Odkrij ali spremenite vrstni red prikaza.',
+  'lumen.help.detail.book-section-row':
+    'Počistite možnost »Prikaži na začetni strani«, če želite polico obdržati v nastavitvah, a jo skriti v razdelku Odkrij.',
+  'lumen.help.summary.card-title-kind':
+    'Prikažite naslove vedno ali le ob prehodu kazalca ali prejemu fokusa.',
+  'lumen.help.detail.card-title-kind':
+    'Možnost »Ob prehodu kazalca ali fokusu s tipkovnico« na namizju ne zakriva plakatov, možnost »Vedno« pa prikaže naslov pod vsako kartico. Na napravah z zaslonom na dotik so naslovi vedno vidni.',
+  'lumen.help.summary.theme-preset':
+    'Za svoj račun uporabite eno od vgrajenih barvnih palet.',
+  'lumen.help.detail.theme-preset':
+    'Barve izbrane palete se shranijo v vaš račun, barve, ki ste jih nastavili ročno, pa ostanejo nespremenjene.',
+  'lumen.help.summary.theme-color':
+    'Šestnajstiška barvna vrednost (#rrggbb). Za privzeto barvo pustite polje prazno.',
+  'lumen.help.detail.theme-color':
+    'Vnesite 6-mestno šestnajstiško barvno vrednost, na primer #2950e0. Če polje izpraznite in spremembo shranite, se uporabi barva izbrane palete ali privzeta barva teme.',
+  'lumen.help.summary.theme-json':
+    'Objekt JSON, ki imenom spremenljivk CSS priredi šestnajstiške ali številske vrednosti.',
+  'lumen.help.detail.theme-json':
+    'Napredne prilagoditve teme za posamezen račun. Če želite obnoviti privzeto vrednost, odstranite ustrezni ključ iz objekta JSON.',
+  'lumen.help.summary.telegram-chat-id':
+    'Številski ID uporabnika ali skupinskega klepeta v Telegramu.',
+  'lumen.help.detail.telegram-chat-id':
+    'Najprej začnite pogovor z botom, nato vnesite številski ID klepeta (dobite ga na primer pri @userinfobot). ID je obvezen za vklop obvestil v Telegramu.',
+  'lumen.help.summary.telegram-topic-id':
+    'Neobvezni številski ID niti forumske teme.',
+  'lumen.help.detail.telegram-topic-id':
+    'Če želite sporočila v Telegramu usmeriti v določeno temo forumske superskupine, vnesite številko teme.',
+  'lumen.help.summary.telegram-silent':
+    'Pošiljajte sporočila v Telegramu brez zvoka obvestila.',
+  'lumen.help.detail.telegram-silent':
+    'Ko je možnost vklopljena, obvestila v Telegramu prispejo brez zvoka. Ko je izklopljena, Telegram predvaja običajni zvok obvestila.',
+  'lumen.help.summary.pushbullet-remove':
+    'Izbrišite shranjeni žeton in izklopite dogodke za Pushbullet.',
+  'lumen.help.detail.pushbullet-remove':
+    'Če označite to možnost in shranite spremembe, se shranjeni žeton Pushbullet izbriše, vse nastavitve dogodkov za Pushbullet pa se izklopijo.',
+  'lumen.help.summary.pushover-app-token':
+    '30-mestni žeton API aplikacije Pushover.',
+  'lumen.help.detail.pushover-app-token':
+    'V Pushoverju ustvarite aplikacijo in prilepite njen 30-mestni žeton. Za vklop Pushoverja potrebujete ta žeton in uporabniški ali skupinski ključ.',
+  'lumen.help.summary.pushover-user-key':
+    '30-mestni ključ uporabnika ali skupine prejemnikov v Pushoverju.',
+  'lumen.help.detail.pushover-user-key':
+    'Ključ najdete na nadzorni plošči Pushover. Po shranjevanju pustite polje prazno, če želite obdržati obstoječi ključ.',
+  'lumen.help.summary.pushover-remove':
+    'Izbrišite ključe Pushover in izklopite obvestila Pushover za vse dogodke.',
+  'lumen.help.detail.pushover-remove':
+    'Če označite to možnost in shranite nastavitve, se izbrišeta oba shranjena ključa Pushover in izklopijo vsa obvestila Pushover.',
+  'lumen.help.summary.pushover-sound':
+    'Zvok, ki ga ob obvestilu predvaja aplikacija Pushover.',
+  'lumen.help.detail.pushover-sound':
+    'Za prikaz razpoložljivih zvokov mora biti žeton aplikacije Pushover shranjen. Možnost »Privzeto za napravo« uporabi nastavitev Pushover v telefonu.',
+  'lumen.help.summary.link-media-username':
+    'Vaše uporabniško ime na povezanem medijskem strežniku.',
+  'lumen.help.detail.link-media-username':
+    'Vnesite uporabniško ime za Jellyfin ali Emby, ki ga želite povezati s tem računom SeerrNG.',
+  'lumen.help.summary.link-media-password':
+    'Geslo računa na medijskem strežniku.',
+  'lumen.help.detail.link-media-password':
+    'Geslo se pošlje samo enkrat, da se preveri lastništvo in poveže račun. Nikoli se ne shrani v nešifrirani obliki.',
+  'lumen.help.summary.client-token-name':
+    'Opisno ime, po katerem prepoznate aplikacijo ali skript, ki uporablja ta žeton.',
+  'lumen.help.detail.client-token-name':
+    'Ime služi samo kot oznaka na seznamu »Vaši žetoni«, da boste pozneje vedeli, kateri žeton preklicati. Največ 80 znakov.',
+  'lumen.help.summary.client-token-access':
+    'Omejite, katere končne točke lahko kliče ta žeton.',
+  'lumen.help.detail.client-token-access':
+    '»Odkrivanje in zahteve« omogoča brskanje in oddajanje zahtev, »Samo odkrivanje« dovoljuje le branje, »Samo zahteve« pa omeji brskanje.',
+  'lumen.help.summary.client-token-expiry':
+    'Število dni, po katerih žeton preneha veljati.',
+  'lumen.help.detail.client-token-expiry':
+    'Izberite 1, 7, 30 ali 90 dni. Sprememba gesla takoj prekliče vse aktivne žetone ne glede na njihov rok veljavnosti.',
+  'lumen.help.detail.admin-application-title':
+    'Prikazan je v navigacijski vrstici, naslovih strani v brskalniku in e-poštnih sporočilih. Polje ne sme biti prazno.',
+  'lumen.help.detail.admin-application-url':
+    'Uporablja se za ustvarjanje povezav za povabila, ponastavitev gesla in obvestila (na primer https://requests.example.com).',
+  'lumen.help.detail.admin-youtube-url':
+    'Izbirni osnovni URL za Invidious ali drug vmesnik za YouTube, ki ga gostite sami. SeerrNG samodejno doda ID-je videoposnetkov.',
+  'lumen.help.detail.admin-default-interface':
+    '»Polni SeerrNG« odpre klasični vmesnik, »Vgrajeni Lumen« je na voljo na istih vratih, »Samostojni Lumen« pa obiskovalce preusmeri na URL spremljevalnega vmesnika Lumen.',
+  'lumen.help.summary.admin-companion-url':
+    'Javni URL, na katerem gostujete samostojni vmesnik Lumen.',
+  'lumen.help.detail.admin-companion-url':
+    'Obvezno, če je privzeti vmesnik nastavljen na »Samostojni Lumen«. Obiskovalci, ki uporabljajo privzeti vmesnik, so preusmerjeni na ta URL.',
+  'lumen.help.detail.admin-enforce-default-frontend':
+    'Če je možnost vklopljena, se vsi obiskovalci preusmerijo na privzeti vmesnik, tudi če imajo v brskalniku shranjeno drugo izbiro. Če je izklopljena, lahko vsak sam preklaplja med vmesniki.',
+  'lumen.help.detail.admin-lock-lumen-non-admins':
+    'Če je možnost vklopljena, se gostje in člani brez skrbniških pravic preusmerijo v vgrajeni Lumen, povezave do polnega vmesnika SeerrNG pa se jim skrijejo. Skrbniki lahko še vedno odprejo klasični SeerrNG.',
+  'lumen.help.detail.admin-other-users-availability':
+    '»Prikaži vsem« vse kopije obravnava kot razpoložljive, »Označi skupne« označi zahteve drugih uporabnikov, »Skrij skupne« pa prikaže razpoložljivost samo za vaše izpolnjene zahteve.',
+  'lumen.help.detail.admin-cache-images':
+    'Če je možnost vklopljena, SeerrNG shranjuje plakate in avatarje iz TMDB na disk za hitrejše nalaganje in manj zunanjih poizvedb. Če je izklopljena, slike pridobiva neposredno iz TMDB.',
+  'lumen.help.detail.admin-version-check':
+    'Če je možnost vklopljena, SeerrNG občasno preveri izdaje na GitHubu in skrbnikom prikaže oznake za posodobitve. Če je izklopljena, posodobitev ne preverja.',
+  'lumen.help.detail.admin-local-login':
+    'Če je možnost vklopljena, se lahko uporabniki prijavijo z lokalnim e-poštnim naslovom ali uporabniškim imenom in geslom za SeerrNG. Naj bo omogočen vsaj en način prijave, da ne izgubite dostopa.',
+  'lumen.help.detail.admin-media-server-login':
+    'Če je možnost vklopljena, se lahko uporabniki prijavijo s podatki za Plex, Jellyfin ali Emby. Če jo izklopite, bodo za prijavo potrebovali lokalno geslo ali OpenID.',
+  'lumen.help.detail.admin-new-plex-login':
+    'Če je možnost vklopljena, se upravičenemu prijatelju z medijskega strežnika ob prvi prijavi samodejno ustvari račun SeerrNG s privzetimi uporabniškimi dovoljenji.',
+  'lumen.help.detail.admin-jellyfin-quick-connect':
+    'Če je možnost vklopljena, je prijava v Jellyfin možna samo s kodo Quick Connect, ne pa z uporabniškim imenom in geslom. Prijava prek medijskega strežnika mora biti omogočena.',
+  'lumen.help.detail.admin-api-key':
+    'Skriptom in integracijam drugih ponudnikov omogoča poln dostop do API-ja na ravni strežnika. Če ustvarite nov ključ, prejšnji takoj preneha veljati.',
+  'lumen.help.detail.admin-spotify-client-id':
+    'Na developer.spotify.com ustvarite aplikacijo in sem prilepite njen ID odjemalca, da bodo člani lahko uvažali javne sezname predvajanja in albume iz Spotifyja.',
+  'lumen.help.detail.admin-spotify-client-secret':
+    'Skrivnost se na strežniku shrani v šifrirani obliki in po shranjevanju ni več prikazana. Če želite obdržati obstoječo skrivnost, pustite polje prazno.',
+  'lumen.help.summary.admin-spotify-remove-secret':
+    'Izbrišite shranjeno skrivnost odjemalca Spotify in onemogočite uvoz iz Spotifyja.',
+  'lumen.help.detail.admin-spotify-remove-secret':
+    'Če označite to možnost in shranite nastavitve, se shranjena skrivnost odjemalca Spotify takoj izbriše.',
+  'lumen.help.detail.admin-download-path-mappings':
+    'Polje JSON z elementi {serviceType, serviceId?, remoteRoot, localRoot}. Oddaljene poti storitev *arr preslika na priklope samo za branje v SeerrNG, da so datoteke na voljo za prenos.',
+  'lumen.help.detail.admin-lumen-signin-server':
+    'Nadomesti samodejno zaznano ime vrste medijskega strežnika ali prikazno ime po meri na gumbih za prijavo v Lumen, oznakah stanja in povezavah do spremljevalnega vmesnika.',
+  'lumen.help.detail.admin-lumen-login-full-seerr':
+    'Privzeto je vklopljeno. Možnost izklopite, če naj člani uporabljajo samo Lumen, na primer če Lumen deluje kot ločen spremljevalni vmesnik in možnost »Ohrani uporabnike brez skrbniških pravic v Lumenu« ni na voljo. Skrbniki lahko še vedno odprejo polni SeerrNG iz menija Lumen.',
+  'lumen.help.summary.admin-lumen-login-style':
+    'Izberite prikaz gumbov ponudnikov prijave ali takojšen prikaz prijavnega obrazca.',
+  'lumen.help.detail.admin-lumen-login-style':
+    'Možnost »Gumbi« prikaže gumbe ponudnikov in si za vsako napravo zapomni zadnji način prijave. Možnost »Obrazec« takoj prikaže polji za uporabniško ime in geslo za Jellyfin ali Emby.',
+  'lumen.help.summary.admin-lumen-seerr-url':
+    'Javni URL, ki ga v Lumnu odprejo povezave »Celotni SeerrNG«.',
+  'lumen.help.detail.admin-lumen-seerr-url':
+    'Če je samostojni Lumen nameščen ločeno, vnesite URL glavne instance SeerrNG, da bodo povezave »Celotni SeerrNG« vodile do nje.',
+  'lumen.help.summary.admin-lumen-audiobookshelf-url':
+    'Javni URL, ki ga odprejo gumbi »Poslušaj v Audiobookshelf«.',
+  'lumen.help.detail.admin-lumen-audiobookshelf-url':
+    'Pustite prazno, če želite uporabiti zunanji URL, nastavljen v razdelku Skrbništvo > Audiobookshelf.',
+  'lumen.help.summary.admin-lumen-kavita-url':
+    'Javni URL, ki ga odprejo gumbi »Beri v Kavita«.',
+  'lumen.help.detail.admin-lumen-kavita-url':
+    'Pustite prazno, če želite uporabiti zunanji URL, shranjen na strani z nastavitvami povezave s Kavito.',
+  'lumen.help.summary.admin-lumen-branding-name':
+    'Naslov, prikazan ob logotipu in na zavihkih brskalnika.',
+  'lumen.help.detail.admin-lumen-branding-name':
+    'Nadomesti ime SeerrNG v glavah in naslovih strani v Lumnu. Če želite prikazati samo logotip, izpraznite polje.',
+  'lumen.help.summary.admin-lumen-branding-logo':
+    'URL logotipa po meri za glavo ali naložena slika (do 2 MB).',
+  'lumen.help.detail.admin-lumen-branding-logo':
+    'Datoteko PNG, JPEG ali WebP naložite v shrambo Lumna z omogočenim pisanjem ali pa uporabite URL HTTPS oziroma datoteko v priklopljeni mapi /branding/.',
+  'lumen.help.summary.admin-lumen-branding-icon':
+    'URL ikone po meri za zavihek brskalnika ali naložena slika (do 2 MB).',
+  'lumen.help.detail.admin-lumen-branding-icon':
+    'Kvadratna ikona v obliki PNG, JPEG, WebP ali SVG, ki se uporablja na zavihkih brskalnika za vse strani Lumna.',
+  'lumen.help.summary.admin-lumen-branding-shape':
+    'Maska, ki določa obliko logotipa v glavi.',
+  'lumen.help.detail.admin-lumen-branding-shape':
+    'Možnosti »Zaobljen kvadrat« in »Krog« obrežeta kvadratne logotipe v obliko značke. Možnost »Kot naloženo« prikaže prosojne ali široke besedne logotipe brez obrezovanja.',
+  'lumen.help.summary.admin-lumen-branding-preview':
+    'Predogled prikaza vašega znaka v navigaciji v živo.',
+  'lumen.help.detail.admin-lumen-branding-preview':
+    'Predogled se posodobi takoj, ko spremenite ime, logotip ali obliko logotipa, še preden shranite spremembe.',
+  'lumen.help.summary.admin-lumen-music-app':
+    'Članom dovolite, da skladbe in albume odprejo v tem predvajalniku glasbe.',
+  'lumen.help.detail.admin-lumen-music-app':
+    'Če izklopite aplikacijo, je člani ne morejo več izbrati v razdelku Ti > Predvajanje. Če izklopite vse aplikacije, se gumbi »Predvajaj« skrijejo, pri skladbah pa ostanejo na voljo le zvočni predogledi.',
+  'lumen.help.summary.admin-lumen-music-default':
+    'Privzeti predvajalnik glasbe za člane, ki še niso izbrali svojega.',
+  'lumen.help.detail.admin-lumen-music-default':
+    'Izberete lahko le eno od zgoraj omogočenih aplikacij. Če člani nimajo svoje izbire, samodejno uporabljajo ta predvajalnik.',
+  'lumen.help.detail.admin-4k-requests':
+    'Vklop povsod omogoči zahteve za filme in serije v 4K ter ločeno spremljanje različic v 4K. Izklop povsod skrije možnosti 4K. Še vedno potrebujete storitev Radarr ali Sonarr za 4K.',
+  'lumen.help.detail.admin-partial-requests':
+    'Če je možnost vklopljena, lahko člani v zahtevah za serije izberejo posamezne sezone ali epizode. Če je izklopljena, lahko zahtevajo le celotne serije.',
+  'lumen.help.detail.admin-special-episodes':
+    'Vklop v izbirnik sezon za zahteve doda posebne epizode iz sezone 0. Izklop sezono 0 skrije iz zahtev.',
+  'lumen.help.detail.admin-track-episode-availability':
+    'Vklop omogoči spremljanje, ali so datoteke posameznih epizod na voljo v Sonarru in predstavnostnih strežnikih. Za ujemanje številk epizod pri spremljanju v Sonarru mora biti ponudnik metapodatkov TheTVDB.',
+  'lumen.help.detail.admin-tv-watch-gate-global':
+    'Če je možnost vklopljena, morajo vsi uporabniki brez pravice do obhoda pred oddajo zahteve za poznejšo sezono do konca pogledati prejšnjo redno sezono. Če je izklopljena, lahko posamezni uporabniki zaprosijo za vklop te omejitve za svoj račun.',
+  'lumen.help.detail.admin-person-bulk-requests':
+    'Vklop na strani igralcev in režiserjev doda možnost množične oddaje zahtev (pošiljajo se v svežnjih po 100). Če je možnost izklopljena, je treba zahtevo oddati za vsak film posebej.',
+  'lumen.help.summary.admin-quota-type':
+    'Izberite kategorijo vsebine, za katero želite pregledati ali shraniti privzeto kvoto.',
+  'lumen.help.detail.admin-quota-type':
+    'Ko zamenjate kategorijo, se prikaže urejevalnik za izbrano kategorijo. Gumb »Shrani privzeto kvoto« shrani kvoto SAMO za trenutno izbrano vrsto vsebine.',
+  'lumen.help.summary.admin-quota-limit':
+    'Največje število zahtev v obdobju (0 = brez omejitve).',
+  'lumen.help.detail.admin-quota-limit':
+    'Velja za uporabnike, ki nimajo nastavljene lastne kvote. Vnesite 0 za neomejeno število zahtev. Privzeta kvota je lahko največ 10.000, kvota za posameznega uporabnika pa največ 100.000.',
+  'lumen.help.summary.admin-quota-days':
+    'Dolžina drsečega obdobja za omejitev zahtev v dnevih (0 = ves čas).',
+  'lumen.help.detail.admin-quota-days':
+    'Če je »Omejitev zahtev« večja od 0, se pri vrednosti 0 štejejo vse dosedanje zahteve, pri pozitivni vrednosti N pa le zahteve v zadnjih N dneh.',
+  'lumen.help.detail.admin-age-gate-default':
+    'Vklop računom brez izrecne izjeme skrije vsebino kategorije »Za odrasle« in naslove z višjo starostno oznako od dovoljene. Pri izklopu so novi računi privzeto brez omejitev. Za skrbnike omejitve nikoli ne veljajo.',
+  'lumen.help.detail.admin-age-gate-country':
+    'Dvočrkovna koda države po standardu ISO (npr. US, GB, CA), katere starostne oznake se uporabljajo za filtriranje vsebin za račune z omejitvami.',
+  'lumen.help.summary.admin-age-gate-movie-max':
+    'Najvišja starostna oznaka, pri kateri lahko uporabniki računov z omejitvami brskajo po filmih ali jih zahtevajo.',
+  'lumen.help.detail.admin-age-gate-movie-max':
+    'Naslovi z višjo oznako od dovoljene ali brez priznane oznake v izbrani državi za starostne oznake so skriti računom z omejitvami.',
+  'lumen.help.summary.admin-age-gate-tv-max':
+    'Najvišja starostna oznaka, pri kateri lahko uporabniki računov z omejitvami brskajo po serijah ali jih zahtevajo.',
+  'lumen.help.detail.admin-age-gate-tv-max':
+    'Strežnik računom z omejitvami blokira serije z višjo oznako od dovoljene ali brez oznake v izbrani državi za starostne oznake.',
+  'lumen.help.detail.admin-include-adult':
+    'Vklop uporabnikom brez omejitev prikaže rezultate iz TMDB, označene kot vsebina za odrasle, v iskanju in razdelku Odkrij. Izklop te rezultate skrije v celotni instanci.',
+  'lumen.help.detail.admin-category-adult':
+    'Potrebna sta nastavljena storitev Whisparr v3 in izrecno dovoljenje »Za odrasle« za posameznega uporabnika. Računi z omejitvami nikoli ne vidijo vsebine kategorije »Za odrasle«.',
+  'lumen.help.summary.admin-category-sports':
+    'Omogoči odkrivanje športnih prenosov v živo, spored Tunerr in zahteve prek Sportarr.',
+  'lumen.help.detail.admin-category-sports':
+    'V navigaciji prikaže razdelek Šport in omogoči oddajanje zahtev za športne vsebine prek Sportarr in Tunerr.',
+  'lumen.help.summary.managed-user-age-gate':
+    'Uporabi drugačno starostno omejitev za ta račun, kot je nastavljena za strežnik.',
+  'lumen.help.detail.managed-user-age-gate':
+    'Uporabi privzeto nastavitev strežnika upošteva nastavitev Skrbništvo > Starostna oznaka; Omejeno blokira vsebine za zrelo občinstvo in odrasle; Neomejeno omogoča dostop do celotnega kataloga (ob upoštevanju dovoljenja Za odrasle).',
+  'lumen.help.summary.managed-user-indexer-details':
+    'Določa, ali so temu uporabniku v rezultatih iskanja prikazana imena indeksatorjev Prowlarr.',
+  'lumen.help.detail.managed-user-indexer-details':
+    'V nastavitvah Prowlarr mora biti omogočen globalni prikaz podrobnosti o indeksatorjih. Izbira se takoj shrani.',
+  'lumen.help.summary.managed-user-request-dest':
+    'Omeji, v katere storitve Radarr ali Sonarr se pošiljajo zahteve tega uporabnika.',
+  'lumen.help.detail.managed-user-request-dest':
+    'Izberite enega ali več ciljev. Če ne izberete nobenega, se uporabijo privzeta izbira strežnika in pravila preglasitve.',
+  'lumen.help.summary.managed-user-quota-limit':
+    'Največje število zahtev za tega uporabnika v tej kategoriji (prazno = privzeta nastavitev strežnika).',
+  'lumen.help.detail.managed-user-quota-limit':
+    'Polji Omejitev in Dnevi pustite prazni, če želite uporabiti privzeto vrednost iz nastavitev Omejitve zahtev. Za neomejeno število zahtev vnesite 0 v polje Omejitev.',
+  'lumen.help.summary.managed-user-quota-days':
+    'Drseče obdobje v dnevih za omejitev zahtev tega uporabnika (0 = celotno obdobje).',
+  'lumen.help.detail.managed-user-quota-days':
+    'Če želite nastaviti drugo obdobje, morate določiti tudi omejitev števila zahtev. Za privzeto omejitev strežnika pustite obe polji prazni.',
+  'lumen.help.detail.admin-csrf-protection':
+    'Ko je zaščita vklopljena, z žetoni CSRF blokira zahteve z drugih spletnih mest, ki bi spremenile stanje. Za pravilen prenos piškotkov je potreben HTTPS. Izklop zmanjša zaščito pred napadi CSRF.',
+  'lumen.help.detail.admin-force-ipv4':
+    'Ko je možnost vklopljena, se pri odhodnih povezavah najprej poskusijo naslovi IPv4 in šele nato IPv6. To je uporabno, če vsebniki Docker nimajo delujočega usmerjanja IPv6.',
+  'lumen.help.detail.admin-trust-proxy':
+    'Ko je možnost vklopljena, se naslovi IP odjemalcev preberejo iz glav X-Forwarded-* enega zaupanja vrednega obratnega posredniškega strežnika. Če je aplikacija neposredno dostopna brez posrednika, pustite možnost izklopljeno.',
+  'lumen.help.detail.admin-restrict-admin-signin':
+    'Ko je možnost vklopljena, so skrbniške prijave zunaj dovoljenih omrežij za skrbnike blokirane. Če uporabljate obratni posredniški strežnik, vklopite možnost Zaupaj obratnemu posredniškemu strežniku in poskrbite za čiščenje glave X-Forwarded-For.',
+  'lumen.help.detail.admin-allowed-admin-networks':
+    'Največ 100 naslovov IPv4/IPv6 ali obsegov CIDR (vsak v svoji vrstici), iz katerih je dovoljena skrbniška prijava, kadar je omejitev po omrežju vklopljena.',
+  'lumen.help.detail.admin-dns-cache-settings':
+    'Ko je možnost vklopljena, se rezultati poizvedb DNS predpomnijo v pomnilniku glede na spodnji najmanjši in največji TTL. Izklopite jo pri odpravljanju težav z zastarelimi ali spreminjajočimi se naslovi IP v krajevnem omrežju.',
+  'lumen.help.detail.admin-api-timeout':
+    'Koliko sekund SeerrNG čaka na odziv zunanjega API-ja, preden prekine zahtevo (0 izklopi časovno omejitev). Prenizka vrednost lahko povzroči občasne napake pri pridobivanju metapodatkov.',
+  'lumen.help.detail.admin-outbound-proxy':
+    'Ko je možnost vklopljena, SeerrNG vse odhodne zahteve HTTP/HTTPS do storitev pošilja prek nastavljenega gostitelja in vrat posredniškega strežnika. Ta ne sprejema dohodnih povezav HTTPS.',
+  'lumen.help.detail.admin-proxy-password':
+    'Neobvezno geslo za odhodni posredniški strežnik HTTP/HTTPS s preverjanjem pristnosti. Če je geslo že shranjeno, pustite polje prazno, da ga obdržite.',
+  'lumen.help.detail.admin-proxy-bypass':
+    'Z vejicami ločena imena gostiteljev ali poddomene z nadomestnim znakom (na primer *.local), do katerih se dostopa neposredno, brez odhodnega posredniškega strežnika.',
+  'lumen.help.detail.admin-https-tls':
+    'Onemogočeno omogoča samo HTTP; Samopodpisano ustvari lokalno potrdilo za vrata HTTPS; Priloženo uporabi navedeni poti do potrdila PEM in ključa. Spremembe nastavitev poslušanja zahtevajo ponovni zagon.',
+  'lumen.help.summary.network-dns-min-ttl':
+    'Najkrajši čas predpomnjenja zapisa DNS v sekundah (razen če DNS določa daljši čas).',
+  'lumen.help.detail.network-dns-min-ttl':
+    'Neobvezna spodnja meja v sekundah za zapise DNS v pomnilniškem predpomnilniku. Za privzeto obravnavo TTL vnesite 0 ali pustite polje prazno.',
+  'lumen.help.summary.network-dns-max-ttl':
+    'Najdaljši čas hranjenja odgovora DNS v predpomnilniku v sekundah.',
+  'lumen.help.detail.network-dns-max-ttl':
+    'Omeji, kako dolgo se rezultati DNS hranijo v predpomnilniku, preden je potrebna nova poizvedba. Uporabno pri dinamičnih naslovih IP v krajevnem omrežju ali vsebnikih.',
+  'lumen.help.summary.network-proxy-host':
+    'Ime gostitelja ali naslov IP odhodnega posredniškega strežnika HTTP/HTTPS.',
+  'lumen.help.detail.network-proxy-host':
+    'Obvezno, če je odhodni posredniški strežnik vklopljen. Ne dodajte http://, razen če konfiguracija posredniškega strežnika pričakuje samo ime gostitelja ali naslov IP.',
+  'lumen.help.summary.network-proxy-port':
+    'Vrata TCP odhodnega posredniškega strežnika.',
+  'lumen.help.detail.network-proxy-port':
+    'Običajna vrata posredniških strežnikov so 8080, 3128 ali 8888.',
+  'lumen.help.summary.network-proxy-ssl':
+    'Vzpostavi povezavo s samim posredniškim strežnikom prek TLS/HTTPS.',
+  'lumen.help.detail.network-proxy-ssl':
+    'Vklopite le, če posredniški strežnik neposredno sprejema šifrirane povezave TLS.',
+  'lumen.help.summary.network-proxy-user':
+    'Uporabniško ime za odhodni posredniški strežnik s preverjanjem pristnosti.',
+  'lumen.help.detail.network-proxy-user':
+    'Neobvezno, razen če posredniški strežnik zahteva osnovno preverjanje pristnosti (Basic).',
+  'lumen.help.summary.network-proxy-clear-password':
+    'Ob shranjevanju odstrani shranjeno geslo odhodnega posredniškega strežnika.',
+  'lumen.help.detail.network-proxy-clear-password':
+    'Označite možnost in shranite nastavitve, da izbrišete shranjeno geslo posredniškega strežnika. Ko je možnost označena, je polje za geslo onemogočeno.',
+  'lumen.help.summary.network-proxy-bypass-local':
+    'Za naslove povratne zanke in zasebne naslove krajevnega omrežja ne uporabi odhodnega posredniškega strežnika.',
+  'lumen.help.detail.network-proxy-bypass-local':
+    'Zahteve do storitev Radarr, Sonarr, Plex in Prowlarr prek lokalnega omrežja Docker, krajevnega omrežja ali povratne zanke se pošiljajo neposredno.',
+  'lumen.help.summary.network-tls-port':
+    'Vrata TCP, na katerih vgrajeni strežnik HTTPS v SeerrNG sprejema povezave.',
+  'lumen.help.detail.network-tls-port':
+    'Vrata se morajo razlikovati od vrat HTTP (privzeto 5056). Po spremembi vrat je treba znova zagnati SeerrNG.',
+  'lumen.help.summary.network-tls-hostnames':
+    'Imena gostiteljev in naslovi IP, navedeni v polju SAN samopodpisanega potrdila.',
+  'lumen.help.detail.network-tls-hostnames':
+    'Z vejicami ločena imena DNS in naslovi IP (privzeto localhost,127.0.0.1,::1), ki jih brskalniki pri preverjanju ustvarjenega potrdila sprejmejo kot veljavne.',
+  'lumen.help.summary.network-tls-cert-file':
+    'Pot do datoteke s potrdilom v obliki PEM, kot jo vidi proces SeerrNG.',
+  'lumen.help.detail.network-tls-cert-file':
+    'Ko je vgrajeni HTTPS nastavljen na Lastno potrdilo, mora imeti vsebnik ali proces SeerrNG dovoljenje za branje datoteke.',
+  'lumen.help.summary.network-tls-key-file':
+    'Pot do nešifriranega zasebnega ključa, kot jo vidi proces SeerrNG.',
+  'lumen.help.detail.network-tls-key-file':
+    'Ključ se mora ujemati s potrdilom v datoteki, dovoljenje za branje pa sme imeti le uporabnik, pod katerim teče SeerrNG.',
+  'lumen.help.summary.network-tls-ca-file':
+    'Izbirna pot do datoteke PEM z verigo vmesnih potrdil overiteljev (CA).',
+  'lumen.help.detail.network-tls-ca-file':
+    'Potrebno le, če odjemalci zahtevajo, da so vašemu potrdilu priložena vmesna potrdila.',
+  'lumen.help.summary.network-tls-cert-notice':
+    'Na prijavnih straneh prikaže prstni odtis potrdila SHA-256.',
+  'lumen.help.detail.network-tls-cert-notice':
+    'Članom gospodinjstva pomaga, da ob prijavi preverijo prstni odtis samopodpisanega potrdila ali potrdila zasebnega overitelja (CA).',
+  'lumen.help.summary.network-tls-redirect-http':
+    'Samodejno preusmeri nešifriran promet HTTP na vrata HTTPS.',
+  'lumen.help.detail.network-tls-redirect-http':
+    'Pred vklopom preusmeritve shranite nastavitve HTTPS in preverite, ali povezava deluje. Če HTTPS ne deluje, spletni vmesnik morda ne bo dostopen.',
+  'lumen.help.summary.network-tls-allow-http-auth':
+    'Dovoli pošiljanje prijavnih piškotkov brskalnika prek nešifriranega HTTP.',
+  'lumen.help.detail.network-tls-allow-http-auth':
+    'Varneje je, da to možnost pustite izklopljeno. Vklopite jo le v izoliranih lokalnih omrežjih, kjer odjemalci ne morejo preveriti povezave TLS, saj je sejne piškotke prek HTTP mogoče prestreči.',
+  'lumen.help.summary.network-tls-http-ack':
+    'Potrdite, da sprejemate tveganje pošiljanja prijavnih piškotkov prek nešifriranega HTTP.',
+  'lumen.help.detail.network-tls-http-ack':
+    'Potrditev je obvezna, če so prijavljene seje brskalnika prek HTTP dovoljene, vgrajeni HTTPS pa je izklopljen.',
+  'lumen.help.summary.connection-host-name':
+    'Kratko, prepoznavno ime v spustnih seznamih gostiteljev storitev.',
+  'lumen.help.detail.connection-host-name':
+    'Izberite prepoznavno ime, na primer Unraid Box ali Docker Host. Ime ima lahko do 64 znakov, shranite pa lahko največ 16 gostiteljev.',
+  'lumen.help.summary.connection-host-address':
+    'Ime gostitelja ali naslov IP brez protokola ali vrat.',
+  'lumen.help.detail.connection-host-address':
+    'Vnesite samo ime gostitelja ali naslov IP (npr. 192.168.1.20 ali media-server). Ko izberete shranjenega gostitelja, se v obrazcih za storitve izpolni polje Ime gostitelja.',
+  'lumen.help.summary.saved-connection-host':
+    'Samodejno izpolni polje Ime gostitelja s podatkom s seznama gostiteljev za povezave.',
+  'lumen.help.detail.saved-connection-host':
+    'Ko izberete shranjenega gostitelja, se njegovo ime prekopira v spodnji obrazec. Shranjene gostitelje lahko upravljate na /admin/connection-hosts.',
+  'lumen.help.summary.discovery-trakt-client-id':
+    'ID odjemalca aplikacije za API Trakt za povezovanje seznama za ogled in zgodovine ogledov.',
+  'lumen.help.detail.discovery-trakt-client-id':
+    'Registrirajte aplikacijo na trakt.tv/oauth/applications, da bodo uporabniki lahko povezali Trakt v razdelku Povezani računi.',
+  'lumen.help.summary.discovery-anilist-client-id':
+    'ID odjemalca OAuth za AniList za sinhronizacijo seznamov animejev.',
+  'lumen.help.detail.discovery-anilist-client-id':
+    'V razvijalskih nastavitvah AniList ustvarite odjemalca OAuth, da bodo uporabniki lahko odobrili dostop do AniList v razdelku Povezani računi.',
+  'lumen.help.summary.discovery-anilist-client-secret':
+    'Skrivnost odjemalca OAuth za AniList (po shranjevanju je skrita).',
+  'lumen.help.detail.discovery-anilist-client-secret':
+    'Za izmenjavo žetonov OAuth za AniList sta potrebna ID in skrivnost odjemalca. Po shranjevanju pustite polje prazno, da obdržite trenutno vrednost.',
+  'lumen.help.summary.discovery-simkl-client-id':
+    'ID odjemalca za API Simkl za spremljanje ogledov s povezavo prek kode PIN.',
+  'lumen.help.detail.discovery-simkl-client-id':
+    'Ustvarite aplikacijo na simkl.com/settings/developer, da bodo uporabniki lahko povezali račune Simkl s kodo PIN.',
+  'lumen.help.summary.discovery-mdblist-api-key':
+    'Strežniški ključ API za MDBList za prikaz izbranih ocen in dopolnjevanje seznamov.',
+  'lumen.help.detail.discovery-mdblist-api-key':
+    'Ustvarite ključ API v nastavitvah računa MDBList. Po shranjevanju pustite polje prazno, da obdržite trenutni ključ.',
+  'lumen.help.summary.discovery-region-discover':
+    'Privzeti filter po državi za vrstice v razdelku Odkrij, če ga uporabniki ne spremenijo.',
+  'lumen.help.detail.discovery-region-discover':
+    'Pustite izbrano možnost Katera koli regija, da rezultati v razdelku Odkrij ne bodo omejeni na državo izida.',
+  'lumen.help.summary.discovery-region-streaming':
+    'Privzeta država za ponudnike pretočnih vsebin in preverjanje razpoložljivosti.',
+  'lumen.help.detail.discovery-region-streaming':
+    'Določa, v katerih katalogih pretočnih storitev se preverjajo razpoložljivost vsebin in naročnine uporabnikov, razen če uporabnik izbere drugo državo.',
+  'lumen.help.summary.discovery-language-discover':
+    'Privzeti filter po izvirnem govorjenem jeziku v razdelku Odkrij.',
+  'lumen.help.detail.discovery-language-discover':
+    'Pustite izbrano možnost Kateri koli jezik, da se prikažejo naslovi v vseh izvirnih jezikih.',
+  'lumen.help.summary.discovery-language-blocklist':
+    'Jezik za pregled oznak in žanrov pri samodejnem dodajanju na seznam skritih naslovov.',
+  'lumen.help.detail.discovery-language-blocklist':
+    'Neodvisno od jezika razdelka Odkrij določa, katere oznake in imena žanrov iz TMDB ter katere rezultate pregleda upoštevajo opravila za seznam skritih naslovov.',
+  'lumen.help.summary.discovery-hide-available':
+    'V vrsticah razdelka Odkrij skrije naslove, ki so že na voljo v knjižnicah.',
+  'lumen.help.detail.discovery-hide-available':
+    'Velja za vse vrstice razdelka Odkrij v tej namestitvi. Naslovi, ki so že na voljo, so še vedno prikazani med rezultati iskanja.',
+  'lumen.help.summary.discovery-hide-blocklisted':
+    'V razdelku Odkrij skrije naslove s seznama skritih naslovov tudi uporabnikom, ki ga lahko upravljajo.',
+  'lumen.help.detail.discovery-hide-blocklisted':
+    'Če je možnost izklopljena, uporabniki z dovoljenjem za upravljanje seznama skritih naslovov te naslove v razdelku Odkrij še vedno vidijo.',
+  'lumen.help.summary.discovery-blocklist-keywords':
+    'Z vejicami ločeni ID-ji ključnih besed TMDB, ki jih opravila samodejno dodajo na seznam skritih naslovov.',
+  'lumen.help.detail.discovery-blocklist-keywords':
+    'Vnesete lahko največ 100 številskih ID-jev ključnih besed TMDB. Če želite poiskati ID po imenu, spodaj izberite »Poišči ključne besede«.',
+  'lumen.help.summary.discovery-blocklist-pages':
+    'Število strani z rezultati TMDB (0–250), ki se pregledajo za posamezno oznako ali žanr.',
+  'lumen.help.detail.discovery-blocklist-pages':
+    'Pri višji vrednosti opravilo »Obdelaj pravila seznama skritih naslovov« na seznam uvrsti tudi naslove z nadaljnjih strani kataloga, vendar pri tem izvede več klicev API-ja (privzeto 50).',
+  'lumen.help.summary.streaming-policy-enabled':
+    'Uporabi pravila za samodejno odobritev, čakanje na odobritev ali zavrnitev zahtev glede na naročnine na pretočne storitve.',
+  'lumen.help.detail.streaming-policy-enabled':
+    'Če je možnost izklopljena, so naročnine uporabnikov na pretočne storitve le informativne ter ne preprečujejo oddaje zahtev in jih ne spreminjajo.',
+  'lumen.help.summary.streaming-policy-when':
+    'Pogoj, ki se preveri glede na shranjene naročnine uporabnika, ki je oddal zahtevo.',
+  'lumen.help.detail.streaming-policy-when':
+    'Spodaj izbrano dejanje za zahtevo se izvede, če je zahtevani film ali serija v izbranih storitvah uporabnika na voljo ali ni na voljo, odvisno od nastavitve pogoja.',
+  'lumen.help.summary.streaming-policy-action':
+    'Dejanje, ki se izvede, ko je pogoj glede pretočnih storitev izpolnjen.',
+  'lumen.help.detail.streaming-policy-action':
+    '»Zavrni« zavrne zahtevo in prikaže vaše sporočilo, »Zahtevaj odobritev« jo pusti v čakanju, »Odobri« pa jo samodejno odobri.',
+  'lumen.help.summary.streaming-policy-rejection':
+    'Sporočilo, ki ga uporabniki vidijo, ko to pravilo zavrne zahtevo.',
+  'lumen.help.detail.streaming-policy-rejection':
+    'Pojasnilo v navadnem besedilu (največ 1.000 znakov), ki članom pove, zakaj je bila zahteva zavrnjena.',
+  'lumen.help.summary.streaming-policy-override':
+    'Posameznim uporabnikom ali upravljavcem zahtev omogoči izjemo od tega pravila.',
+  'lumen.help.detail.streaming-policy-override':
+    'Če je možnost vklopljena, se lahko pri zahtevah z ustreznim dovoljenjem zavrnitev po pravilu za pretočne storitve razveljavi.',
+  'lumen.help.summary.identity-pack-ack':
+    'Potrdite objavo skupnih ujemanj za vse uporabnike tega strežnika.',
+  'lumen.help.detail.identity-pack-ack':
+    'Potrditev je obvezna, ker skupni paketi takoj začnejo veljati za vse uporabnike. Osebna ujemanja naslovov imajo še vedno prednost.',
+  'lumen.help.summary.metadata-tv-provider':
+    'Glavni vir metapodatkov za strani TV-serij in njihove sezone.',
+  'lumen.help.detail.metadata-tv-provider':
+    'TMDB uporablja The Movie Database. Če vklopite spremljanje razpoložljivosti posameznih epizod s Sonarr, potrebujete TheTVDB. Po spremembi preverite delovanje.',
+  'lumen.help.summary.metadata-anime-provider':
+    'Glavni vir metapodatkov za anime serije in epizode.',
+  'lumen.help.detail.metadata-anime-provider':
+    'Za številčenje sezon in epizod anime serij izberite TMDB ali TheTVDB.',
+  'lumen.help.summary.metadata-caa-concurrent':
+    'Največje število sočasnih zahtev do Cover Art Archive (1–5).',
+  'lumen.help.detail.metadata-caa-concurrent':
+    'Uporabite nizko vrednost (1–2), da se izognete omejevanju pogostosti zahtev v MusicBrainz oziroma Cover Art Archive.',
+  'lumen.help.summary.metadata-caa-rps':
+    'Skupno dovoljeno število zahtev do Cover Art Archive na sekundo (1–50).',
+  'lumen.help.detail.metadata-caa-rps':
+    'V omejitev štejejo tudi preverjeni koraki preusmeritev na strežnike Internet Archive.',
+  'lumen.help.detail.admin-metadata-books':
+    'Tričrkovne kode ISO, ločene z vejicami (na primer eng, fre, ger; največ 50). Če želite dovoliti vse jezike, pustite polje prazno.',
+  'lumen.help.summary.metadata-cred-comicvine':
+    'Brezplačni ključ API-ja ComicVine za odkrivanje in iskanje stripov.',
+  'lumen.help.detail.metadata-cred-comicvine':
+    'Registrirajte se na comicvine.gamespot.com/api. Po shranjevanju pustite polje prazno, če želite obdržati shranjeni ključ.',
+  'lumen.help.summary.metadata-cred-metron':
+    'Izbirni žeton Metron za nadomestno iskanje ujemanj stripov.',
+  'lumen.help.detail.metadata-cred-metron':
+    'Metron se uporabi, če iskanje v ComicVine ne najde ujemanja. Potrebujete račun Metron.',
+  'lumen.help.summary.metadata-cred-google-books':
+    'Ključ API-ja Google Books za javno iskanje revij in knjig.',
+  'lumen.help.detail.metadata-cred-google-books':
+    'V Google Cloud Console ustvarite ključ za Books API, ki se za odkrivanje revij uporablja skupaj z LazyLibrarian.',
+  'lumen.help.summary.metadata-cred-youtube':
+    'Ključ za Google YouTube Data API v3 za uvoz javnih seznamov predvajanja YouTube.',
+  'lumen.help.detail.metadata-cred-youtube':
+    'Potreben je za prepoznavanje skladb na seznamih predvajanja YouTube, ne pa tudi za prikaz samih povezav do napovednikov.',
+  'lumen.help.summary.metadata-cred-remove':
+    'Označite polje in shranite spremembe, da izbrišete ta shranjeni dostopni podatek za metapodatke.',
+  'lumen.help.detail.metadata-cred-remove':
+    'Dokler je polje označeno, vnos nadomestnega ključa ni mogoč. Ob shranjevanju se shranjeni skrivni podatek izbriše.',
+  'lumen.help.detail.admin-swipe':
+    'Ko je možnost vklopljena, je v navigaciji Lumna na voljo nabor priporočil Podrsaj. Ko je izklopljena, je Podrsaj skrit vsem članom.',
+  'lumen.help.summary.ai-swipe-provider':
+    'Storitev umetne inteligence, ki razvršča kartice v razdelku Podrsaj in pojasni izbor.',
+  'lumen.help.detail.ai-swipe-provider':
+    'Ko je možnost izklopljena, se uporabi vrstni red iz kataloga brez klicev zunanjih storitev umetne inteligence. Za razvrščanje kartic se ponudniku Anthropic ali strežniku, združljivemu z OpenAI, pošljejo naslovi, zapiski o okusu in zgodovina podrsavanja.',
+  'lumen.help.summary.ai-swipe-model':
+    'Identifikator modela, ki ga pričakuje ponudnik umetne inteligence.',
+  'lumen.help.detail.ai-swipe-model':
+    'Če izberete Anthropic, se samodejno vnese privzeti model Claude in prepiše morebitni predhodni vnos. Za Ollama ali LM Studio vnesite oznako prenesenega modela.',
+  'lumen.help.summary.ai-swipe-base-url':
+    'Osnovni URL API-ja za OpenAI ali združljive lokalne strežnike.',
+  'lumen.help.detail.ai-swipe-base-url':
+    'Primer: https://api.openai.com/v1 ali http://ollama:11434/v1. Pri uporabi ponudnika Anthropic se ta nastavitev ne upošteva.',
+  'lumen.help.summary.ai-swipe-effort':
+    'Določa stopnjo razmišljanja, ki se posreduje modelu umetne inteligence.',
+  'lumen.help.detail.ai-swipe-effort':
+    'Višja stopnja razmišljanja lahko izboljša priporočila, vendar podaljša odzivni čas in poveča strošek žetonov za vsak nabor kartic v razdelku Podrsaj.',
+  'lumen.help.summary.ai-swipe-api-key':
+    'Skrivni ključ API za Anthropic ali oddaljene ponudnike storitev OpenAI.',
+  'lumen.help.detail.ai-swipe-api-key':
+    'Za lokalne strežnike, ki ne zahtevajo preverjanja pristnosti (npr. Ollama), ključ ni obvezen. Če želite obdržati shranjeni ključ, pustite polje prazno.',
+  'lumen.help.summary.ai-swipe-clear-key':
+    'Ob shranjevanju izbriše shranjeni ključ API za umetno inteligenco v razdelku Odkrij.',
+  'lumen.help.detail.ai-swipe-clear-key':
+    'Odstrani shranjeni ključ iz nastavitev strežnika. Izklop ponudnika umetne inteligence ključa ne izbriše, če ta možnost ni označena.',
+  'lumen.help.detail.admin-recognition':
+    'Ko je možnost vklopljena, lahko uporabniki delijo posnetke zaslona, URL-je in številke ISBN ter tako poiščejo naslove in oddajo zahteve zanje. Ko je izklopljena, je prepoznavanje naslovov iz deljene vsebine onemogočeno.',
+  'lumen.help.summary.recognition-local-ocr':
+    'Lokalno prepozna besedilo na naloženih posnetkih zaslona s pomočjo programa Tesseract.',
+  'lumen.help.detail.recognition-local-ocr':
+    'Ko je možnost vklopljena, prepoznavanje besedila poteka na strežniku SeerrNG, slike pa se ne pošiljajo zunanjim storitvam umetne inteligence.',
+  'lumen.help.summary.recognition-vision-provider':
+    'Izbirni zunanji model umetne inteligence za obdelavo težko berljivih posnetkov zaslona.',
+  'lumen.help.detail.recognition-vision-provider':
+    'Ko je možnost izklopljena, se uporablja samo lokalno optično prepoznavanje besedila. Pomembno: če zamenjate ponudnika za obdelavo slik, se potrditveno polje za pošiljanje naloženih slik samodejno odznači. Soglasje morate znova potrditi.',
+  'lumen.help.summary.recognition-vision-base-url':
+    'Osnovni URL strežnika za obdelavo slik, združljivega z OpenAI.',
+  'lumen.help.detail.recognition-vision-base-url':
+    'Pomembno: sprememba osnovnega URL-ja samodejno prekliče soglasje za pošiljanje naloženih slik, zato morate novo končno točko izrecno odobriti.',
+  'lumen.help.summary.recognition-vision-model':
+    'ID modela, ki podpira obdelavo slik (na primer claude-sonnet ali gpt-4o).',
+  'lumen.help.detail.recognition-vision-model':
+    'Model mora pri izbranem ponudniku podpirati slike kot vhodne podatke.',
+  'lumen.help.summary.recognition-vision-api-key':
+    'Skrivni ključ API ponudnika za obdelavo slik.',
+  'lumen.help.detail.recognition-vision-api-key':
+    'Ključ je varno shranjen na strežniku in se po shranjevanju ne prikaže več.',
+  'lumen.help.summary.recognition-vision-clear-key':
+    'Ob shranjevanju izbriše shranjeni ključ API za obdelavo slik.',
+  'lumen.help.detail.recognition-vision-clear-key':
+    'Ko shranite spremembe, se shranjeni ključ API za obdelavo slik izbriše.',
+  'lumen.help.summary.recognition-external-consent':
+    'Za pošiljanje slik uporabnikov storitvi umetne inteligence je potrebno izrecno soglasje.',
+  'lumen.help.detail.recognition-external-consent':
+    'Naloženi posnetki zaslona ostanejo na lokalnem strežniku, če polje ni označeno. Če spremenite ponudnika za obdelavo slik ali osnovni URL, se polje samodejno odznači.',
+  'lumen.help.summary.recognition-max-image':
+    'Največja dovoljena velikost posameznega posnetka zaslona pri nalaganju (0,0625–20 MiB).',
+  'lumen.help.detail.recognition-max-image':
+    'Višja omejitev omogoča nalaganje nestisnjenih posnetkov zaslona (privzeta omejitev je 6 MiB), vendar nalaganje porabi več pomnilnika.',
+  'lumen.help.summary.override-service':
+    'Ciljna storitev *arr, za katero velja to pravilo za preglasitev nastavitev.',
+  'lumen.help.detail.override-service':
+    'Sprememba vrste storitve odstrani nezdružljive pogoje ter pridobi profile kakovosti, korenske mape in oznake izbrane storitve.',
+  'lumen.help.summary.override-condition':
+    'Izbirni filter. Zahteva mora izpolnjevati vse navedene pogoje.',
+  'lumen.help.detail.override-condition':
+    'Vnesite številske ID-je ali kode, ločene z vejicami, ali spodaj izberite »Poišči pogoje po imenu«, da samodejno dodate ali odstranite vrednosti.',
+  'lumen.help.summary.override-setting':
+    'Vrednost, ki se za zahteve, ki izpolnjujejo pogoje, uporabi namesto privzete nastavitve storitve.',
+  'lumen.help.detail.override-setting':
+    'Preglasi privzeti profil, korensko mapo ali oznake ciljne storitve, kadar zahteva izpolnjuje vse pogoje pravila.',
+  'lumen.help.summary.override-tag':
+    'Samodejno doda to oznako zahtevam, ki izpolnjujejo pogoje.',
+  'lumen.help.detail.override-tag':
+    'Doda ali odstrani ID te oznake storitve s seznama ID-jev oznak za preglasitev v tem pravilu.',
+  'lumen.help.summary.notify-enabled':
+    'Vklopi ali izklopi ta kanal za obvestila za celoten strežnik.',
+  'lumen.help.detail.notify-enabled':
+    'Ko je kanal izklopljen, se prek njega ne pošiljajo obvestila, njegove nastavitve za posamezne uporabnike pa so skrite, kjer je to primerno.',
+  'lumen.help.summary.notify-embed-poster':
+    'V podprta obvestila vključi plakate vsebin.',
+  'lumen.help.detail.notify-embed-poster':
+    'Če je možnost izklopljena, se pošiljajo samo besedilna obvestila. Nekateri kanali, na primer Apprise, ne podpirajo vdelanih plakatov.',
+  'lumen.help.summary.notify-field-default':
+    'Nastavitev povezave ali sporočila za ta kanal.',
+  'lumen.help.detail.notify-field-default':
+    'Polja s shranjenimi skrivnostmi (gostitelj SMTP, uporabniško ime SMTP, žetoni in skrivnosti za podpisovanje) so po ponovnem nalaganju videti prazna. Shranjeno vrednost izbrišete z možnostjo »Počisti«.',
+  'lumen.help.summary.notify-email-encryption':
+    'Način TLS za povezavo s poštnim strežnikom SMTP.',
+  'lumen.help.detail.notify-email-encryption':
+    '»Samodejno« uporabi STARTTLS, če ga strežnik ponuja; »Implicitni TLS« uporabi SMTPS (vrata 465); »Zahtevaj STARTTLS« prekine povezavo, če je ni mogoče šifrirati; »Brez« uporabi nešifrirani SMTP.',
+  'lumen.help.summary.notify-email-switch':
+    'Izbirne nastavitve oblikovanja in dostave strežniške e-pošte.',
+  'lumen.help.detail.notify-email-switch':
+    '»Zahtevaj e-poštni naslov« zahteva veljaven naslov prejemnikov; »Dovoli samopodpisana potrdila« dopušča zasebna potrdila SMTP; »Javni logotip« skrije ime instance.',
+  'lumen.help.summary.notify-webhook-variables':
+    'Zamenja {placeholders} v poizvedbenih parametrih ali poti URL-ja webhooka.',
+  'lumen.help.detail.notify-webhook-variables':
+    'Ko je možnost vklopljena, lahko spremenljivke predloge uporabite tako v URL-ju webhooka kot v telesu zahteve JSON.',
+  'lumen.help.summary.notify-discord-mentions':
+    'Ob izbranih dogodkih omeni uporabnike in vlogo za obvestila v Discordu.',
+  'lumen.help.detail.notify-discord-mentions':
+    'Če je možnost izklopljena, sporočila ne vsebujejo @omemb. Če je vklopljena, se omenijo vloga in uporabniki z nastavljenimi ID-ji v Discordu.',
+  'lumen.help.summary.notify-discord-user-locale':
+    'Ko je mogoče, pošlje obvestila v jeziku prikaza posameznega prejemnika.',
+  'lumen.help.detail.notify-discord-user-locale':
+    'Če uporabnik nima lastne jezikovne nastavitve, uporabi jezik kanala.',
+  'lumen.help.summary.notify-slack-actions':
+    'Obvestilom v Slacku doda gumba »Odobri« in »Zavrni«.',
+  'lumen.help.detail.notify-slack-actions':
+    'Zahteva ID delovnega prostora aplikacije Slack, skrivnost za podpisovanje in spodaj nastavljene povezave med uporabniki Slacka in SeerrNG.',
+  'lumen.help.summary.notify-auth-mode':
+    'Način preverjanja pristnosti pri pošiljanju zahtev na ta strežnik.',
+  'lumen.help.detail.notify-auth-mode':
+    '»Brez« pošlje zahteve brez preverjanja pristnosti; »Uporabniško ime in geslo« uporabi osnovno preverjanje pristnosti HTTP; »Dostopni žeton« uporabi žeton Bearer.',
+  'lumen.help.summary.notify-ntfy-priority':
+    'Stopnja nujnosti obvestil ntfy (od 1 – najnižja do 5 – nujno).',
+  'lumen.help.detail.notify-ntfy-priority':
+    'Določa zvok in vibriranje telefona ter prednost pasice v aplikaciji ntfy (privzeto 3).',
+  'lumen.help.summary.notify-telegram-silent':
+    'Pošlje sporočila v skupino ali kanal brez zvočnega opozorila.',
+  'lumen.help.detail.notify-telegram-silent':
+    'Za strežniška obvestila uporabi Telegramovo zastavico disable_notification.',
+  'lumen.help.summary.notify-pushover-sound':
+    'Privzeti zvok za strežniška obvestila Pushover.',
+  'lumen.help.detail.notify-pushover-sound':
+    'Nabor zvokov se prikaže, ko shranite veljaven žeton API aplikacije Pushover.',
+  'lumen.help.summary.servarr-backend':
+    'Strežniška programska oprema za obdelavo zahtev za knjige in zvočne knjige.',
+  'lumen.help.detail.servarr-backend':
+    'Pri urejanju obstoječe storitve te nastavitve ni mogoče spremeniti. Če želite zamenjati programsko opremo, storitev odstranite in jo znova dodajte. Privzeta vrata so 8787 za ChaptarrNG/Bindery in 3000 za BookOrbit.',
+  'lumen.help.summary.servarr-book-format':
+    'Izberite, ali ta storitev obravnava e-knjige, zvočne knjige ali obe obliki.',
+  'lumen.help.detail.servarr-book-format':
+    'ChaptarrNG/Readarr zahteva ločeni povezavi za e-knjige in zvočne knjige, Bindery/BookOrbit pa podpira obe obliki. Ob spremembi se izbira profila in mape ponastavi.',
+  'lumen.help.summary.servarr-bookorbit-user':
+    'Izbirno uporabniško ime za prijavo v BookOrbit z uporabniškim imenom in geslom.',
+  'lumen.help.detail.servarr-bookorbit-user':
+    'Pustite prazno, če namesto uporabniškega imena in gesla uporabljate ključ API za BookOrbit.',
+  'lumen.help.summary.servarr-conn-name':
+    'Prikazno ime v dnevnikih SeerrNG in pri izbiri storitve za zahtevo.',
+  'lumen.help.detail.servarr-conn-name':
+    'Prikaže se uporabnikom z dovoljenjem za oddajo zahtev, kadar je za isto vrsto vsebine na voljo več storitev.',
+  'lumen.help.summary.servarr-conn-hostname':
+    'Ime gostitelja ali naslov IP (brez http:// in številke vrat).',
+  'lumen.help.detail.servarr-conn-hostname':
+    'Polje lahko izpolnite tudi tako, da zgoraj izberete gostitelja shranjene povezave.',
+  'lumen.help.summary.servarr-conn-port':
+    'Vrata TCP, na katerih storitev posluša.',
+  'lumen.help.detail.servarr-conn-port':
+    'Običajna privzeta vrata: Radarr 7878, Sonarr 8989, Lidarr 8686, Readarr 8787, BookOrbit 3000, Mylar 8090, Kapowarr 5656.',
+  'lumen.help.summary.servarr-conn-base-url':
+    'Izbirna osnovna pot URL-ja, če je storitev prek povratnega posredniškega strežnika dostopna na podrejeni poti.',
+  'lumen.help.detail.servarr-conn-base-url':
+    'Na primer /radarr ali /sonarr. Če je storitev dostopna na korenski poti /, pustite polje prazno.',
+  'lumen.help.summary.servarr-conn-external-url':
+    'Izbirni URL za skrbniške povezave »Odpri v storitvi«, ki se odprejo v brskalniku.',
+  'lumen.help.detail.servarr-conn-external-url':
+    'Uporablja se samo za povezave, ki jih je mogoče klikniti. Zahteve API še naprej uporabljajo ime gostitelja, vrata in osnovno pot.',
+  'lumen.help.summary.servarr-conn-api-key':
+    'Ključ API (ali geslo oziroma ključ za BookOrbit) iz nastavitev storitve.',
+  'lumen.help.detail.servarr-conn-api-key':
+    'Potreben je za preizkus in shranjevanje povezave. Če želiš po shranjevanju obdržati ključ, pusti polje prazno ali ne spreminjaj oznake »Shranjeni ključ«.',
+  'lumen.help.summary.servarr-root-folder':
+    'Pot do mape v datotečnem sistemu storitve, kamor se shranjujejo prenosi.',
+  'lumen.help.detail.servarr-root-folder':
+    'Obvezno za Kapowarr, neobvezno za Mylar.',
+  'lumen.help.summary.servarr-use-ssl':
+    'Za povezavo s storitvijo uporabi HTTPS namesto HTTP.',
+  'lumen.help.detail.servarr-use-ssl':
+    'Omogoči le, če storitev na teh vratih neposredno podpira TLS/HTTPS.',
+  'lumen.help.summary.servarr-default':
+    'Nastavi kot privzeti cilj zahtev za to vrsto vsebine.',
+  'lumen.help.detail.servarr-default':
+    'Zahteve se samodejno pošljejo na ta cilj, razen če drugega določi uporabnik ali pravilo za preusmerjanje zahtev.',
+  'lumen.help.summary.servarr-4k':
+    'To instanco nameni izključno zahtevam za 4K/2160p.',
+  'lumen.help.detail.servarr-4k':
+    'Sem preusmeri le zahteve za 4K. S tem ne omogočiš 4K za celotno aplikacijo; to nastavi v razdelku »Pravila in privzete nastavitve zahtev«.',
+  'lumen.help.summary.servarr-sync':
+    'Sinhroniziraj podatke te storitve o knjižnici in razpoložljivosti zahtevanih naslovov.',
+  'lumen.help.detail.servarr-sync':
+    'Možnost »Sinhroniziraj razpoložljivost« oziroma »Omogoči pregled knjižnice« redno preverja storitev in posodablja podatke o razpoložljivosti naslovov v SeerrNG.',
+  'lumen.help.summary.servarr-search':
+    'Nastavi, ali naj se iskanje po indeksatorjih samodejno zažene takoj po odobritvi.',
+  'lumen.help.detail.servarr-search':
+    'Če izbereš »Preskoči samodejno iskanje«, *arr ne poišče odobrenih naslovov. V zbiralnikih možnost »Išči ob odobritvi« takoj zažene iskanje.',
+  'lumen.help.summary.servarr-tag-requests':
+    'Samodejno ustvari oznake vlagatelja zahteve in jih dodaj poslanim naslovom.',
+  'lumen.help.detail.servarr-tag-requests':
+    'Novim vnosom v Radarr/Sonarr/Lidarr/Whisparr doda oznake z uporabniškim imenom in ID-jem vlagatelja zahteve.',
+  'lumen.help.summary.servarr-anime-only':
+    'Gumb za ta cilj prikaži samo pri anime naslovih.',
+  'lumen.help.detail.servarr-anime-only':
+    'Uporabno za pošiljanje anime filmov ali serij v namensko instanco.',
+  'lumen.help.summary.servarr-sonarr-option':
+    'Privzete nastavitve Sonarr za novo zahtevane serije.',
+  'lumen.help.detail.servarr-sonarr-option':
+    'Ob pošiljanju novih serij v Sonarr nastavi vrsto serije, vrsto anime serije, vrstni red sezon (uradni ali samodejni) in način spremljanja.',
+  'lumen.help.summary.servarr-season-folders':
+    'Prenesene epizode serij razvrsti v podmape po sezonah.',
+  'lumen.help.detail.servarr-season-folders':
+    'Ob ustvarjanju serije neposredno nastavi možnost »Mape sezon« v Sonarr.',
+  'lumen.help.summary.servarr-min-availability':
+    'Najzgodnejša faza izida, v kateri Radarr šteje film za razpoložljiv za prenos.',
+  'lumen.help.detail.servarr-min-availability':
+    '»Izdano« počaka na izdajo za domači ogled, »V kinu« omogoča prenos posnetkov iz kinodvoran, »Napovedano« pa takoj začne spremljanje.',
+  'lumen.help.summary.servarr-queue-size':
+    'Največje število aktivnih vnosov, ki jih prebere iz čakalne vrste prenosov te storitve (privzeto 1000).',
+  'lumen.help.detail.servarr-queue-size':
+    'Omeji število vnosov, ki jih prebere ob vsakem pregledu, da dolge čakalne vrste ne upočasnijo sinhronizacije stanja.',
+  'lumen.help.summary.servarr-button-label':
+    'Izbirno besedilo po meri za gumb »Zahtevaj« tega strežnika.',
+  'lumen.help.detail.servarr-button-label':
+    'Članom pomaga razlikovati med več strežniki Radarr/Sonarr (npr. »Anime 4K«).',
+  'lumen.help.summary.servarr-bindery-mappings':
+    'Preslikava številskih ID-jev uporabnikov SeerrNG v ID-je uporabnikov Bindery v obliki JSON.',
+  'lumen.help.detail.servarr-bindery-mappings':
+    'Vsakemu ID-ju vlagatelja zahteve v SeerrNG priredi uporabniški ID v Bindery (na primer {"2": "user_abc"}), da se zahteva pripiše pravemu uporabniku.',
+  'lumen.help.summary.servarr-tested-option':
+    'Profil, mapa ali jezik, ki se naloži iz storitve po preizkusu.',
+  'lumen.help.detail.servarr-tested-option':
+    'Pred shranjevanjem zgoraj klikni »Preizkusi«, da s strežnika osvežiš seznam profilov kakovosti, korenskih map, profilov metapodatkov in oznak.',
+  'lumen.help.summary.request-service-enable':
+    'Omogoči ali onemogoči integracijo in oddajanje zahtev prek te storitve.',
+  'lumen.help.detail.request-service-enable':
+    'Če storitev izklopiš, nove zahteve prek tega ponudnika niso več mogoče, nadzorne plošče s stanjem pa se skrijejo.',
+  'lumen.help.summary.request-service-search-filter':
+    'Izbirni niz za izločanje neželenih zadetkov pri iskanju v Soulseek.',
+  'lumen.help.detail.request-service-search-filter':
+    'Iz iskanj v slskdN izloči neželene izraze ali vrste datotek (do 512 znakov).',
+  'lumen.help.summary.url-conn-server-url':
+    'Celoten osnovni URL s protokolom HTTP ali HTTPS, vrati in morebitno podpotjo.',
+  'lumen.help.detail.url-conn-server-url':
+    'Primer: http://navidrome:4533 ali https://jellystat.example.com.',
+  'lumen.help.summary.url-conn-scan':
+    'Redno sinhroniziraj podatke o razpoložljivosti glasbe v knjižnici Navidrome.',
+  'lumen.help.detail.url-conn-scan':
+    'Ko je možnost izklopljena, obstoječe povezave s podatki o razpoložljivosti ostanejo, dokler jih ne odstraniš, novih albumov pa sistem ne pregleduje samodejno.',
+  'lumen.help.summary.reader-abs-library':
+    'Knjižnica Audiobookshelf, v kateri se preverja razpoložljivost naslovov in iščejo povezave za predvajanje.',
+  'lumen.help.detail.reader-abs-library':
+    'Klikni »Preizkusi povezavo«, da se prikaže seznam knjižnic. Če spremeniš ime gostitelja, vrata, osnovno pot, nastavitev HTTPS ali ključ API, se izbira knjižnice počisti.',
+  'lumen.help.summary.reader-delivery-opds':
+    'Naslov kataloga OPDS, ki temelji na osnovnem URL-ju in omogoča le branje.',
+  'lumen.help.detail.reader-delivery-opds':
+    'Kopiraj naslov v aplikacijo za e-branje, ki omogoča brskanje po knjižnici prek OPDS, na primer KOReader ali PocketBook.',
+  'lumen.help.summary.reader-delivery-komga':
+    'Naslov API-ja, ki temelji na Grimmoryju, je združljiv s Komgo in omogoča le branje.',
+  'lumen.help.detail.reader-delivery-komga':
+    'Kopiraj naslov v aplikacijo za branje stripov, ki podpira API Komga.',
+  'lumen.help.summary.reader-delivery-preferred':
+    'Privzeta bralna aplikacija za dostavo e-knjig ali stripov.',
+  'lumen.help.detail.reader-delivery-preferred':
+    'Izberi Grimmory ali BookOrbit za samodejno dostavo na knjižno polico v bralni aplikaciji.',
+  'lumen.help.summary.software-catalog-source':
+    'Glavna zbirka podatkov za prepoznavanje emuliranih platform in njihovih naslovov.',
+  'lumen.help.detail.software-catalog-source':
+    'QuestarrNG, ROMarrNG IGDB ali ROMarrNG DAT. Za prikaz in razvrščanje sistemov mora biti ime gostitelja ROMarrNG shranjeno.',
+  'lumen.help.summary.software-system-group':
+    'Razvrsti emulirano platformo med retro ali sodobne platforme ali jo pusti nerazvrščeno.',
+  'lumen.help.detail.software-system-group':
+    'Določa, ali so igre za to konzolo prikazane v kategoriji »Retro programska oprema« ali »Sodobna programska oprema«. Če konzola ni razvrščena, so igre skrite.',
+  'lumen.help.summary.software-platform-match':
+    'Ročno določi, katera platforma IGDB ustreza temu sistemu ROMarrNG.',
+  'lumen.help.detail.software-platform-match':
+    'Pusti možnost »Samodejno«, razen če je ROMarrNG izbral napačen ID konzole v IGDB.',
+  'lumen.help.summary.software-steam-key':
+    'Ključ Steam Web API za uvoz iger, ki jih ima uporabnik v lasti na Steamu.',
+  'lumen.help.detail.software-steam-key':
+    'Pridobi ključ na steamcommunity.com/dev/apikey, da omogočiš ujemanje iger s knjižnico Steam.',
+  'lumen.help.summary.tunerr-enable':
+    'Omogoči vire TV-sporeda v živo in zahteve za snemanje prek Tunerrja.',
+  'lumen.help.detail.tunerr-enable':
+    'Če je možnost izklopljena, so v celotnem Lumenu skrite vrstice s TV-sporedom v živo in možnosti snemanja prek Tunerrja.',
+  'lumen.help.summary.tunerr-guide-window':
+    'Za koliko ur vnaprej se sinhronizira TV-spored (od 6 do 336 ur).',
+  'lumen.help.detail.tunerr-guide-window':
+    'Daljše obdobje prikaže TV-spored dlje vnaprej (največ 14 dni oziroma 336 ur).',
+  'lumen.help.summary.download-client-type':
+    'Programska oprema tega odjemalca za prenose. Sprememba ponastavi vrata in izbriše shranjeno geslo.',
+  'lumen.help.detail.download-client-type':
+    'Opozorilo: če spremeniš vrsto odjemalca, se vrata samodejno ponastavijo na privzeto vrednost za izbrani odjemalec, morebitno shranjeno geslo pa se označi za izbris.',
+  'lumen.help.summary.download-client-live':
+    'Redno preverjaj napredek prenosov pri tem odjemalcu in ga prikazuj v odstotkih.',
+  'lumen.help.detail.download-client-live':
+    'SeerrNG uporablja odjemalce za prenose le za prikaz napredka tekočih prenosov, ne pa za njihovo zaganjanje.',
+  'lumen.help.summary.download-client-interval':
+    'Kako pogosto SeerrNG osveži napredek tekočih prenosov (vsakih 1–60 sekund).',
+  'lumen.help.detail.download-client-interval':
+    'Velja za vse omogočene odjemalce za prenose. Pri krajših intervalih se vrstice napredka osvežujejo hitreje, poizvedbe pa so nekoliko pogostejše.',
+  'lumen.help.summary.prowlarr-connection-field':
+    'Podatki za povezavo SeerrNG s Prowlarrjem: ime gostitelja, vrata in neobvezna osnovna pot.',
+  'lumen.help.detail.prowlarr-connection-field':
+    'Uporabi naslov, ki ga lahko doseže sam SeerrNG, na primer ime vsebnika ali naslov v lokalnem omrežju. Pred shranjevanjem preizkusi povezavo.',
+  'lumen.help.summary.prowlarr-search-rate':
+    'Koliko iskanj po indeksatorjih lahko posamezni uporabnik opravi na minuto (1–60).',
+  'lumen.help.detail.prowlarr-search-rate':
+    'Velja za vse uporabnike. Za vsak indeksator lahko v razdelku »Omejitve iskanja« nastaviš nižjo omejitev.',
+  'lumen.help.summary.prowlarr-api-key':
+    'Ključ API v Prowlarrju na strani Nastavitve > Splošno.',
+  'lumen.help.detail.prowlarr-api-key':
+    'Ko ključ shraniš, se ne prikaže več. Če želiš obdržati shranjeni ključ, pusti polje prazno.',
+  'lumen.help.summary.prowlarr-clear-api-key':
+    'Ob shranjevanju odstrani shranjeni ključ API za Prowlarr.',
+  'lumen.help.detail.prowlarr-clear-api-key':
+    'Iskanje prek Prowlarrja ne bo delovalo, dokler ne shraniš novega ključa.',
+  'lumen.help.summary.prowlarr-use-ssl':
+    'Vzpostavi povezavo s Prowlarrjem prek HTTPS.',
+  'lumen.help.detail.prowlarr-use-ssl':
+    'Vklopi le, če je Prowlarr na tem naslovu dostopen prek HTTPS.',
+  'lumen.help.summary.prowlarr-show-details':
+    'Omogoča prikaz indeksatorja, iz katerega izvira posamezna izdaja v rezultatih iskanja.',
+  'lumen.help.detail.prowlarr-show-details':
+    'Če je možnost izklopljena, imen indeksatorjev ne vidi nihče. Če je vklopljena, jih uporabniki vidijo, razen če so za njihov račun skrita v razdelku »Uporabniki«.',
+  'lumen.help.summary.prowlarr-category-ids':
+    'Z vejicami ločene številke kategorij Prowlarr, ki se pošljejo pri iskanjih te vrste.',
+  'lumen.help.detail.prowlarr-category-ids':
+    'Številke najdeš zgoraj v razdelku »Razpoložljive kategorije Prowlarr«. Za iskanje brez omejitve na kategorije pusti polje prazno.',
+  'lumen.help.summary.prowlarr-indexer-limit':
+    'Število iskanj na uporabnika na minuto (1–60) za ta indeksator.',
+  'lumen.help.detail.prowlarr-indexer-limit':
+    'Pustite prazno, če želite uporabiti splošno omejitev iskanj na uporabnika na minuto.',
+  'lumen.help.summary.media-server-discovered':
+    'Povezave do vaših strežnikov Plex, ki jih je sporočil Plex.tv.',
+  'lumen.help.detail.media-server-discovered':
+    'Z izbiro povezave se spodaj samodejno izpolnijo ime gostitelja, vrata in nastavitev HTTPS. Nedosegljivih povezav ni mogoče izbrati. Za osvežitev seznama uporabite »Odkrij strežnike Plex«.',
+  'lumen.help.summary.media-server-address':
+    'Naslov, prek katerega SeerrNG dostopa do vašega predstavnostnega strežnika.',
+  'lumen.help.detail.media-server-address':
+    'Uporabite naslov, ki ga SeerrNG lahko doseže, na primer naslov v lokalnem omrežju ali ime vsebnika. Povezavo shranite, da uveljavite nastavitev.',
+  'lumen.help.summary.media-server-external-url':
+    'Javni naslov, na katerem uporabniki odprejo strežnik v brskalniku.',
+  'lumen.help.detail.media-server-external-url':
+    'Uporablja se za povezave do predstavnostnega strežnika. Če polje pustite prazno, se uporabi zgornje ime gostitelja.',
+  'lumen.help.summary.media-server-api-key':
+    'Ključ API, ustvarjen v skrbniških nastavitvah predstavnostnega strežnika.',
+  'lumen.help.detail.media-server-api-key':
+    'Ko ključ shranite, se ne prikaže več. Če želite obdržati shranjeni ključ, pustite polje prazno.',
+  'lumen.help.summary.media-server-password-reset':
+    'Izbirna stran, na katero so preusmerjeni uporabniki, ki pozabijo geslo za Jellyfin.',
+  'lumen.help.detail.media-server-password-reset':
+    'Pustite prazno, da skrijete povezavo za ponastavitev gesla na strani za prijavo.',
+  'lumen.help.summary.media-server-use-ssl':
+    'Povezava s strežnikom prek HTTPS.',
+  'lumen.help.detail.media-server-use-ssl':
+    'Vklopite le, če je strežnik na tem naslovu in teh vratih dostopen prek HTTPS.',
+  'lumen.help.summary.media-server-web-app':
+    'Izbirni naslov spletne aplikacije Plex za povezave »Glej v Plexu«.',
+  'lumen.help.detail.media-server-web-app':
+    'Če polje pustite prazno, se uporabi https://app.plex.tv/desktop.',
+  'lumen.help.summary.media-server-analyze-playback':
+    'Ko nekdo predvaja epizodo, SeerrNG prosi Plex, naj analizira sezono, ki ji epizoda pripada.',
+  'lumen.help.detail.media-server-analyze-playback':
+    'Upoštevajo se le omogočene knjižnice serij. Poskus se za vsako sezono ponovi največ enkrat na dan. Ko Plex uvrsti sezono v čakalno vrsto, se poskus 30 dni ne ponovi.',
+  'lumen.help.summary.media-server-bridge':
+    'Uporabnikom Jellyfina omogoča prijavo v SeerrNG neposredno iz Jellyfina.',
+  'lumen.help.detail.media-server-bridge':
+    'Sprememba se takoj shrani. Izklop konča obstoječe seje, vzpostavljene prek te povezave. Jellyfin mora biti izbran kot aktivni predstavnostni strežnik, prijava prek predstavnostnega strežnika pa mora biti omogočena.',
+  'lumen.help.summary.media-library-row':
+    'Izberite, katere knjižnice SeerrNG pregleda in kako obravnava vsako od njih.',
+  'lumen.help.detail.media-library-row':
+    'Onemogočene knjižnice se pri pregledovanju preskočijo, zato njihovi naslovi niso prikazani kot razpoložljivi. Z nastavitvijo »Vrstni red epizod« za knjižnico serij izberete številčenje po TMDB ali TVDB (pri možnosti »Samodejno« odloči SeerrNG). Z nastavitvijo »Vrsta knjižnice« lahko knjižnico glasbe ali knjig v Plexu obravnavate kot Glasbo ali Zvočne knjige.',
+  'lumen.help.summary.jobs-schedule-edit':
+    'Izberite prednastavljeno pogostost ali vnesite izraz cron s šestimi polji.',
+  'lumen.help.detail.jobs-schedule-edit':
+    'Uporablja se izraz cron s šestimi polji, pri čemer prvo polje določa sekunde (na primer 0 */5 * * * *). Ročni zagon opravila ne spremeni shranjenega urnika.',
+  'lumen.help.summary.managed-user-profile-field':
+    'Prikazno ime računa ali e-poštni naslov za prijavo tega uporabnika.',
+  'lumen.help.detail.managed-user-profile-field':
+    'Spremembe se shranijo neposredno v profil uporabnikovega računa SeerrNG.',
+  'lumen.help.summary.managed-user-password':
+    'Nastavite novo lokalno geslo za SeerrNG (najmanj 8 znakov).',
+  'lumen.help.detail.managed-user-password':
+    'Uporabniku omogoča lokalno prijavo z e-poštnim naslovom ali uporabniškim imenom. Gesel za Plex ali Jellyfin ne spremeni.',
+  'lumen.help.summary.download-setup-profile':
+    'Vrste odjemalcev za prenose, ki so na voljo v tem koraku nastavitve.',
+  'lumen.help.detail.download-setup-profile':
+    'Omeji le seznam »Vrsta odjemalca« med nastavljanjem. Že shranjenih odjemalcev ne spremeni.',
+  'lumen.help.summary.setup-default-toggle':
+    'Začetna izbira, ki se shrani ob zaključku tega koraka nastavitve.',
+  'lumen.help.detail.setup-default-toggle':
+    'Vsako izbiro lahko pozneje spremenite v Skrbništvu, v razdelku »Zahteve in kategorije« ali »Uporabniki in dostop«.',
+  'lumen.permissions.fallbackHelp':
+    'Če to omogočite za račun, mu dodelite to zmožnost.',
+  'lumen.experience.visibilityDefaultHelp':
+    'Določa, ali je ta element viden članom s tem profilom.',
+  'lumen.experience.visibilityAdminNote':
+    'Skrbniki imajo vedno poln dostop, razen med predogledom profila.',
+  'lumen.experience.visibilityDefaultDetails':
+    'Možnost »Vidno« prikaže ta razdelek članom s tem profilom. Možnost »Skrito« ga skrije iz menijev in s strani Lumna, ne da bi spremenila dovoljenja na strežniku.',
+  'lumen.helpTip.aria': 'Več pomoči',
+  'lumen.helpTip.detailsAria': 'Podrobnosti: {label}',
+  'lumen.helpTip.close': 'Zapri pomoč',
+  'lumen.helpTip.thisSetting': 'ta nastavitev',
+  'lumen.experience.bulkPhoneSummary': 'Spremeni profile več osebam',
+  'lumen.tvSettings.watchGateTitle': 'Omejitev ogleda',
+  'lumen.help.summary.admin-category-adult':
+    'Dovoli odkrivanje prizorov za odrasle in oddajo zahtev prek Whisparr v3.',
+  'lumen.experience.template.kids.name': 'Otroci',
+  'lumen.experience.template.kids.description':
+    'Filmi do oznake PG, serije do oznake TV-PG, brez zahtev za vsebine za odrasle, šport ali programsko opremo, z menijem profila Preprosto.',
+  'lumen.experience.area.content': 'Vsebina in zahteve',
+  'lumen.experience.content.help':
+    'Omejitev uveljavlja strežnik. Člani s tem profilom ne morejo videti vsebin z višjo starostno oznako ali oddati zahtev zanje.',
+  'lumen.experience.content.maxMovie': 'Najvišja starostna oznaka za filme',
+  'lumen.experience.content.maxMovieHelp':
+    'Upoštevata se tudi starostna omejitev strežnika in osebna starostna omejitev. Velja najstrožja.',
+  'lumen.experience.content.maxTv': 'Najvišja starostna oznaka za serije',
+  'lumen.experience.content.maxTvHelp':
+    'Upoštevata se tudi starostna omejitev strežnika in osebna starostna omejitev. Velja najstrožja.',
+  'lumen.experience.content.noLimit': 'Brez omejitve profila',
+  'lumen.experience.content.requestTypeHelp':
+    'Omejitev uveljavlja strežnik. Če je ta vrsta zahtev blokirana, jih člani s tem profilom ne morejo oddati.',
+  'lumen.experience.content.allowed': 'Dovoljeno',
+  'lumen.experience.content.blocked': 'Blokirano',
+  'lumen.experience.requestType.movie': 'Filmi',
+  'lumen.experience.requestType.tv': 'Serije',
+  'lumen.experience.requestType.music': 'Glasba',
+  'lumen.experience.requestType.book': 'Knjige in zvočne knjige',
+  'lumen.experience.requestType.comic': 'Stripi in mange',
+  'lumen.experience.requestType.magazine': 'Revije',
+  'lumen.experience.requestType.sports': 'Šport',
+  'lumen.experience.requestType.adult': 'Vsebine za odrasle',
+  'lumen.experience.requestType.software': 'Igre in programska oprema',
+  'lumen.experience.sourceInvite': 'Iz povabila',
+  'lumen.settings.relatedLabel': 'Povezano:',
+  'lumen.adminSettings.musicAppsDetails':
+    'Aurral je na voljo le, če je storitev Aurral nastavljena, Hearth pa le na telefonih Android. Če ni omogočena nobena aplikacija, je možnost »Predvajaj« izklopljena, predogledi skladb pa ostanejo na voljo.',
+  'lumen.adminSettings.musicAppsShortHelp':
+    'Izberi, katere aplikacije lahko člani izberejo, ko pri glasbi kliknejo »Predvajaj«.',
+  'lumen.adminOverview.check.requestServices':
+    'Poveži storitve za zahteve in odjemalce za prenos',
+  'lumen.adminOverview.check.usersPermissions':
+    'Upravljaj uporabnike in privzeta dovoljenja',
+  'lumen.adminOverview.check.memberExperience':
+    'Nastavi profile uporabniške izkušnje članov',
+  'lumen.adminOverview.check.notifications': 'Nastavi kanale za obvestila',
+  'lumen.adminGeneral.quotas.helpDetails':
+    'Omejitev 0 dovoljuje neomejeno število zahtev. Če je omejitev večja od 0, vrednost 0 dni pomeni, da se štejejo vse dosedanje zahteve.',
+  'lumen.adminGeneral.quotas.shortHelp':
+    'Privzete kvote veljajo za račune brez posebej nastavljene kvote.',
+  'lumen.adminDiscovery.credentialsHeading': 'Poverilnice za odkrivanje',
+  'lumen.refusal.movie': 'Tvoj profil ne dovoljuje oddaje zahtev za filme.',
+  'lumen.refusal.tv': 'Tvoj profil ne dovoljuje oddaje zahtev za serije.',
+  'lumen.refusal.music': 'Tvoj profil ne dovoljuje oddaje zahtev za glasbo.',
+  'lumen.refusal.book':
+    'Tvoj profil ne dovoljuje oddaje zahtev za knjige ali zvočne knjige.',
+  'lumen.refusal.comic': 'Tvoj profil ne dovoljuje oddaje zahtev za stripe.',
+  'lumen.refusal.magazine':
+    'Tvoj profil ne dovoljuje oddajanja zahtev za revije.',
+  'lumen.refusal.sports':
+    'Tvoj profil ne dovoljuje oddajanja zahtev za športne vsebine.',
+  'lumen.refusal.adult':
+    'Tvoj profil ne dovoljuje oddajanja zahtev za vsebine za odrasle.',
+  'lumen.refusal.software':
+    'Tvoj profil ne dovoljuje oddajanja zahtev za igre ali programsko opremo.',
+  'lumen.refusal.recordingRating':
+    'Starostna oznaka tega posnetka presega omejitev za tvoj račun ali pa je ni bilo mogoče preveriti.',
+  'lumen.refusal.maturity':
+    'Ta naslov presega starostno omejitev izbranega uporabnika ali nima priznane ameriške starostne oznake.',
+  'lumen.metadata.hardcoverTrending': 'Priljubljeno na Hardcoverju',
+  'lumen.metadata.help.hardcoverToken':
+    'Neobvezen žeton API za Hardcover, ki se na celotnem strežniku uporablja za vrstice s priljubljenimi knjigami in zvočnimi knjigami. Če polje pustiš prazno, bodo prikazani filtrirani rezultati iz Open Library.',
+  'lumen.metadata.field.hardcoverToken': 'Žeton API za Hardcover',
+  'lumen.metadata.removeSavedHardcoverToken':
+    'Odstrani shranjeni žeton API za Hardcover',
+  'lumen.metadata.saveHardcoverToken': 'Shrani žeton za Hardcover',
+  'lumen.metadata.hardcoverTokenSaved': 'Žeton API za Hardcover je shranjen.',
+  'lumen.metadata.hardcoverTokenSaveFailed':
+    'Žetona API za Hardcover ni bilo mogoče shraniti.',
+  'lumen.admin.setting.downloadInbox': 'Prejeti prenosi v meniju za člane',
+  'lumen.admin.setting.experiencePreview':
+    'Predogled uporabniške izkušnje članov',
+  'lumen.experience.defaultPermissionsLink': 'Privzeta dovoljenja ›',
+  'lumen.experience.permissionRequiredMissing':
+    'Potrebno je tudi dovoljenje »{permission}«. Novi člani ga nimajo.',
+  'lumen.experience.permissionRequiredPresent':
+    'Potrebno je tudi dovoljenje »{permission}«. Novi člani ga imajo.',
+  'lumen.experience.permissionRequiredUnknown':
+    'Potrebno je tudi dovoljenje »{permission}«.',
+  'lumen.experience.preview.bannerDefaultPermissions':
+    'Predogled za {name} (s privzetimi dovoljenji za člane)',
+  'lumen.experience.preview.bannerUserPermissions':
+    'Predogled za {name} (z dovoljenji tega uporabnika)',
+  'lumen.experience.preview.permissionsFallback':
+    'Dovoljenj člana ni bilo mogoče naložiti. Predogled je prikazan brez dovoljenj.',
+  'lumen.experience.preview.readOnly': 'Predogled brez možnosti urejanja',
+  'lumen.experience.profileVsPermissionNote':
+    'Profili določajo, kaj člani vidijo. Dovoljenja določajo, kaj lahko počnejo, na primer ali si lahko ogledajo zahteve drugih.',
+  'lumen.tv.pickOrEntire':
+    'Izberi posamezne sezone ali oddaj zahtevo za celotno serijo.',
+  'lumen.tv.requestSelectedSeasons': 'Zahtevaj izbrane sezone',
+  'lumen.tv.requestMissingSeason': 'Zahtevaj 1 manjkajočo sezono',
+  'lumen.tv.pickSeasonsFirst': 'Najprej izberi sezone',
+  'lumen.tv.requestSpecials': 'Zahtevaj posebne epizode',
+  'lumen.videoRating.criticsChip': 'Rotten Tomatoes',
+  'lumen.videoRating.audienceChip': 'Občinstvo RT',
+  'lumen.videoRating.moreCount': 'Še +{count}',
+  'lumen.mediaServerSavedItem.linkToUse':
+    'Za uporabo seznama »{list}« poveži strežnik {server}',
+  'lumen.tv.requestSeasonNamed': 'Oddaj zahtevo: {season}',
+  'lumen.tv.showEpisodesOf': 'Prikaži epizode: {season}',
+  'lumen.tv.hideEpisodesOf': 'Skrij epizode: {season}',
+  'lumen.tv.episodesLoadFailure': 'Epizod ni bilo mogoče naložiti',
+  'lumen.tv.episodeNumber': 'Epizoda {number}',
+  'lumen.tv.minutes': '{count} min',
+  'components.Layout.Sidebar.browsegames': 'Igre',
+  'i18n.password': 'Geslo',
+  'i18n.remove': 'Odstrani',
+  'i18n.search': 'Išči',
+  'i18n.username': 'Uporabniško ime',
+  'lumen.adminSettings.invalidNameColor':
+    'Za vsako barvo imena vnesite šestmestno šestnajstiško kodo.',
+  'lumen.adminSettings.nameAccentColor': 'Poudarna barva',
+  'lumen.adminSettings.nameAccentText': 'Poudarjeno besedilo',
+  'lumen.adminSettings.nameAccentTextHelp':
+    'Del prikaznega imena, ki bo prikazan v poudarni barvi.',
+  'lumen.adminSettings.nameColor': 'Barva imena',
+  'lumen.adminSettings.nameColorHelp':
+    'Vnesite šestmestno šestnajstiško kodo barve ali pustite polje prazno za privzeto barvo.',
+  'lumen.adminSettings.nameSize': 'Velikost imena',
+  'lumen.adminSettings.nameStyleDefault': 'Privzeto',
+  'lumen.adminSettings.nameStyleReset': 'Ponastavi oblikovanje imena',
+  'lumen.adminSettings.nameWeight': 'Debelina pisave imena',
+  'lumen.adminSettings.nameWeightBold': 'Krepko',
+  'lumen.adminSettings.nameWeightRegular': 'Navadno',
+  'lumen.adminSettings.nameWeightSemibold': 'Polkrepko',
+  'lumen.adminSettings.nativeBranding': 'Podoba izvornega vmesnika',
+  'lumen.adminSettings.nativeBrandingCustom': 'Uporabi ločene slike',
+  'lumen.adminSettings.nativeBrandingDefault': 'Uradna podoba',
+  'lumen.adminSettings.nativeBrandingHelp':
+    'Uporabi podobo v stranski vrstici izvornega vmesnika, na prijavni strani in na zavihku brskalnika. Skupna podoba uporablja slike, naložene iz Lumena na ta strežnik.',
+  'lumen.adminSettings.nativeBrandingIcon': 'Ikona izvornega vmesnika',
+  'lumen.adminSettings.nativeBrandingLogo': 'Logotip izvornega vmesnika',
+  'lumen.adminSettings.nativeBrandingMode': 'Vir podobe izvornega vmesnika',
+  'lumen.adminSettings.nativeBrandingResetImage': 'Ponastavi sliko',
+  'lumen.adminSettings.nativeBrandingShared': 'Uporabi podobo Lumena',
+  'lumen.adminSettings.uploadNativeIcon': 'Naloži ikono izvornega vmesnika',
+  'lumen.adminSettings.uploadNativeLogo': 'Naloži logotip izvornega vmesnika',
+  'lumen.librarySources.address': 'URL strežnika',
+  'lumen.librarySources.apiKey': 'Poverilnica za API',
+  'lumen.librarySources.category': 'Kategorija',
+  'lumen.librarySources.empty': 'Noben naslov ne ustreza iskanju.',
+  'lumen.librarySources.libraryId': 'ID knjižnice',
+  'lumen.librarySources.manage': 'Upravljaj vire',
+  'lumen.librarySources.modern': 'Sodobna emulacija',
+  'lumen.librarySources.name': 'Ime knjižnice',
+  'lumen.librarySources.noSources': 'Na voljo ni nobene povezane knjižnice.',
+  'lumen.librarySources.path': 'Pot do mape',
+  'lumen.librarySources.provider': 'Ponudnik',
+  'lumen.librarySources.remove': 'Odstrani vir knjižnice',
+  'lumen.librarySources.retro': 'Retro emulacija',
+  'lumen.librarySources.savedCredential': 'Shranjeni prijavni podatki',
+  'lumen.librarySources.saveError':
+    'Vira knjižnice ni bilo mogoče shraniti. Preveri njegove nastavitve.',
+  'lumen.librarySources.search': 'Išči po povezani knjižnici',
+  'lumen.librarySources.source': 'Vir knjižnice',
+  'lumen.librarySources.title': 'Povezane knjižnice',
+  'lumen.myBooks.allFormats': 'Vsi formati',
+  'lumen.myBooks.catalogDetails': 'Podrobnosti v SeerrNG',
+  'lumen.myBooks.connect': 'Poveži Audiobookshelf',
+  'lumen.myBooks.connectionError':
+    'Povezave z Audiobookshelf ni bilo mogoče posodobiti.',
+  'lumen.myBooks.declined': 'Audiobookshelf je zavrnil prijavo.',
+  'lumen.myBooks.disconnect': 'Prekini povezavo z Audiobookshelf',
+  'lumen.myBooks.empty':
+    'Na tej strani ni knjig, ki bi ustrezale izbranim filtrom.',
+  'lumen.myBooks.format': 'Format',
+  'lumen.myBooks.library': 'Knjižnica knjig',
+  'lumen.myBooks.noLibraries':
+    'S svojim računom Audiobookshelf nimaš dostopa do nobene knjižnice knjig.',
+  'lumen.myBooks.openTitle': 'Odpri {title} v Audiobookshelf',
+  'lumen.myBooks.search': 'Išči po mojih knjigah',
+  'lumen.myBooks.signInHelp':
+    'Poveži svoj račun Audiobookshelf, da lahko brskaš po knjigah, do katerih imaš dostop.',
+  'lumen.myBooks.title': 'Moje knjige',
+  'lumen.myBooks.unconfigured':
+    'Prosi skrbnika, naj v nastavitvah konfigurira Audiobookshelf.',
+  'lumen.myBooks.untitled': 'Knjiga brez naslova',
+  'lumen.nav.browseGames': 'Brskaj po igrah',
+  'lumen.nav.browseMusic': 'Brskaj po glasbi',
+  'lumen.nav.discoverCategories': 'Razišči kategorije',
+  'lumen.search.audiobooks': 'Zvočne knjige',
+  'lumen.search.books': 'Knjige',
 } as const;

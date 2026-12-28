@@ -192,16 +192,17 @@ export const messages = {
     'Nhận thông báo khi vấn đề được mở lại bởi người dùng khác.',
   'components.NotificationTypeSelector.adminissueresolvedDescription':
     'Nhận thông báo khi vấn đề được giải quyết bởi người dùng khác.',
-  'components.NotificationTypeSelector.issuecomment': 'Bình luận về vấn đề',
+  'components.NotificationTypeSelector.issuecomment':
+    'Đã thêm bình luận vào sự cố',
   'components.NotificationTypeSelector.issuecommentDescription':
     'Gửi thông báo khi có bình luận mới về các vấn đề.',
-  'components.NotificationTypeSelector.issuecreated': 'Vấn đề đã được báo cáo',
+  'components.NotificationTypeSelector.issuecreated': 'Đã báo cáo sự cố',
   'components.NotificationTypeSelector.issuecreatedDescription':
     'Gửi thông báo khi có vấn đề được báo cáo.',
-  'components.NotificationTypeSelector.issuereopened': 'Vấn đề được mở lại',
+  'components.NotificationTypeSelector.issuereopened': 'Đã mở lại sự cố',
   'components.NotificationTypeSelector.issuereopenedDescription':
     'Gửi thông báo khi vấn đề được mở lại.',
-  'components.NotificationTypeSelector.issueresolved': 'Vấn đề được giải quyết',
+  'components.NotificationTypeSelector.issueresolved': 'Đã xử lý sự cố',
   'components.NotificationTypeSelector.issueresolvedDescription':
     'Gửi thông báo khi vấn đề được giải quyết.',
   'components.NotificationTypeSelector.mediaAutoApproved':
@@ -209,25 +210,25 @@ export const messages = {
   'components.NotificationTypeSelector.mediaAutoApprovedDescription':
     'Gửi thông báo khi người dùng gửi yêu cầu phương tiện mới được tự động phê duyệt.',
   'components.NotificationTypeSelector.mediaPendingUpdated':
-    'Yêu cầu đang chờ được cập nhật',
+    'Đã cập nhật yêu cầu đang chờ',
   'components.NotificationTypeSelector.mediaPendingUpdatedDescription':
     'Gửi thông báo khi người sở hữu, nội dung đã chọn hoặc tùy chọn tải về của một yêu cầu đang chờ thay đổi.',
-  'components.NotificationTypeSelector.mediaapproved': 'Yêu cầu được chấp nhận',
+  'components.NotificationTypeSelector.mediaapproved':
+    'Yêu cầu đã được phê duyệt',
   'components.NotificationTypeSelector.mediaapprovedDescription':
     'Gửi thông báo khi các yêu cầu phương tiện được phê duyệt thủ công.',
   'components.NotificationTypeSelector.mediaautorequested':
-    'Yêu cầu được tự động gửi',
+    'Đã tự động gửi yêu cầu thêm nội dung',
   'components.NotificationTypeSelector.mediaautorequestedDescription':
     'Nhận thông báo khi yêu cầu phương tiện mới được gửi tự động cho các mục trong danh sách theo dõi của bạn.',
-  'components.NotificationTypeSelector.mediaavailable':
-    'Nội dung đã yêu cầu đã có sẵn',
+  'components.NotificationTypeSelector.mediaavailable': 'Nội dung đã có sẵn',
   'components.NotificationTypeSelector.mediaavailableDescription':
     'Gửi thông báo khi nội dung được yêu cầu có sẵn.',
   'components.NotificationTypeSelector.mediadeclined': 'Yêu cầu bị từ chối',
   'components.NotificationTypeSelector.mediadeclinedDescription':
     'Gửi thông báo khi yêu cầu phương tiện bị từ chối.',
   'components.NotificationTypeSelector.mediafailed':
-    'Việc xử lý yêu cầu bị lỗi',
+    'Không thể thực hiện yêu cầu',
   'components.NotificationTypeSelector.mediafailedDescription':
     'Gửi thông báo khi yêu cầu phương tiện không được thêm vào Radarr, Sonarr, Lidarr hoặc Bookshelf.',
   'components.NotificationTypeSelector.mediarequested':
@@ -236,11 +237,10 @@ export const messages = {
     'Gửi thông báo khi người dùng gửi yêu cầu nội dung mới cần được phê duyệt.',
   'components.NotificationTypeSelector.notificationTypes': 'Loại thông báo',
   'components.NotificationTypeSelector.softwareStatus':
-    'Cập nhật về các yêu cầu phần mềm',
+    'Trạng thái yêu cầu phần mềm đã thay đổi',
   'components.NotificationTypeSelector.softwareStatusDescription':
     'Gửi thông báo về các yêu cầu phần mềm đang chờ phê duyệt, đã được phê duyệt, bị từ chối hoặc xử lý thất bại.',
-  'components.NotificationTypeSelector.softwareavailable':
-    'Yêu cầu phần mềm sẵn sàng',
+  'components.NotificationTypeSelector.softwareavailable': 'Phần mềm đã có sẵn',
   'components.NotificationTypeSelector.softwareavailableDescription':
     'Gửi thông báo khi ROM và trò chơi PC bạn yêu cầu đã sẵn sàng để tải xuống.',
   'components.NotificationTypeSelector.userSoftwareStatusDescription':
@@ -320,7 +320,7 @@ export const messages = {
   'components.PermissionEdit.viewwatchlists': 'Xem danh sách theo dõi',
   'components.Persius.audiobooks': 'Sách nói',
   'components.Persius.books': 'Sách',
-  'components.Persius.comingSoon': 'Sắp phát hành',
+  'components.Persius.comingSoon': 'Sắp ra mắt',
   'components.Persius.discover': 'Khám phá',
   'components.Persius.empty': 'Không có tựa nào để hiển thị.',
   'components.Persius.failed': 'Không tải được mục này.',
@@ -332,8 +332,7 @@ export const messages = {
   'components.Persius.popularNow': 'Đang thịnh hành',
   'components.Persius.popularSeries': 'Loạt phim thịnh hành',
   'components.Persius.retry': 'Thử lại',
-  'components.Persius.searchAll':
-    'Tìm phim, loạt phim, sách, người đọc sách nói…',
+  'components.Persius.searchAll': 'Phim, loạt phim, sách, người đọc sách…',
   'components.Persius.seeAll': 'Xem tất cả',
   'components.Persius.series': 'Loạt phim',
   'components.RequestEpisodeQueueControl.watchAheadLoading':
@@ -929,8 +928,7 @@ export const messages = {
     'Hiển thị thông báo chứng chỉ khi đăng nhập',
   'components.Settings.SettingsNetwork.showProvidedCertificateNoticeTip':
     'Hiển thị thông báo dấu vân tay chứng chỉ được cung cấp trên trang đăng nhập và cài đặt.',
-  'components.Settings.SettingsNetwork.tlsDisabled':
-    'Đã tắt (di chuyển dấu hiệu HTTP sang hay dùng ủy nhiệm ngược)',
+  'components.Settings.SettingsNetwork.tlsDisabled': 'Đã tắt',
   'components.Settings.SettingsNetwork.tlsHosts':
     'Tên máy HTTPS tự ký và địa chỉ IP',
   'components.Settings.SettingsNetwork.tlsHostsTip':
@@ -965,8 +963,7 @@ export const messages = {
   'components.Settings.SettingsSwipe.aiNone': 'Tắt',
   'components.Settings.SettingsSwipe.aiNote':
     'Tùy chọn: Hãy kết nối một nhà cung cấp AI để đặt hàng và giải thích tại sao một tiêu đề được chọn. Các khoang vẫn chỉ có trong danh mục của ông SeerrNG, và tiếp tục làm việc nếu nhà cung cấp AI không có. Các tiêu đề, ghi chú thị giác và lịch sử ăn cắp được gửi cho nhà cung cấp khi chuyện này xảy ra.',
-  'components.Settings.SettingsSwipe.aiOpenAi':
-    'OpenAI hay tương thích (Ollama, LM Studio)',
+  'components.Settings.SettingsSwipe.aiOpenAi': 'Tương thích với OpenAI',
   'components.Settings.SettingsSwipe.aiProvider': 'Đặt hàng AI',
   'components.Settings.SettingsSwipe.apiKey': 'Khóa API nhân loại',
   'components.Settings.SettingsSwipe.baseUrl': 'URL cơ bản',
@@ -1903,4 +1900,8884 @@ export const messages = {
   'components.Layout.Sidebar.browsecomics': 'Truyện tranh',
   'i18n.edit': 'Chỉnh sửa',
   'i18n.save': 'Lưu thay đổi',
+  'lumen.account.administratorAccess': 'Tài khoản này có quyền quản trị.',
+  'lumen.account.backToSettings': 'Về cài đặt tài khoản',
+  'lumen.account.backToYou': 'Về mục Bạn',
+  'lumen.account.cardTitleOnHover':
+    'Khi di chuột qua hoặc chuyển tiêu điểm bằng bàn phím',
+  'lumen.account.cardTitleSettingsLoading': 'Đang tải cài đặt tiêu đề thẻ…',
+  'lumen.account.cardTitleSettingsConfirmFailure':
+    'Không thể xác nhận cài đặt tiêu đề thẻ đã lưu.',
+  'lumen.account.cardTitleSettingsSaveFailure':
+    'Không thể lưu cài đặt tiêu đề thẻ. Hãy thử lại.',
+  'lumen.account.cardTitleSettingsSaved': 'Đã lưu cài đặt tiêu đề thẻ.',
+  'lumen.account.clearShown': 'Xóa mục đang hiển thị',
+  'lumen.account.filterStreamingServices': 'Lọc dịch vụ phát trực tuyến',
+  'lumen.account.linked.authorizationStartFailure':
+    'Không thể bắt đầu cấp quyền. Hãy kiểm tra cấu hình nhà cung cấp và URL của ứng dụng SeerrNG.',
+  'lumen.account.linked.authorizePlex': 'Cấp quyền cho Plex',
+  'lumen.account.linked.cancelAuthorization': 'Hủy cấp quyền',
+  'lumen.account.linked.linkAccount': 'Liên kết tài khoản',
+  'lumen.account.linked.linkFailure':
+    'Không thể liên kết tài khoản. Hãy kiểm tra thông tin đăng nhập máy chủ phương tiện rồi thử lại.',
+  'lumen.account.linked.linkMediaServer': 'Liên kết {provider}',
+  'lumen.account.linked.linkProvider': 'Liên kết {provider}',
+  'lumen.account.linked.linkedNotice': 'Đã liên kết tài khoản.',
+  'lumen.account.linked.linkedProviders': 'nhà cung cấp đã liên kết',
+  'lumen.account.linked.loading': 'Đang tải tài khoản đã liên kết…',
+  'lumen.account.linked.localPassword': 'Mật khẩu cục bộ',
+  'lumen.account.linked.localSignInStatus': 'trạng thái đăng nhập cục bộ',
+  'lumen.account.linked.mediaServerPassword': 'Mật khẩu máy chủ phương tiện',
+  'lumen.account.linked.mediaServerUsername':
+    'Tên người dùng trên máy chủ phương tiện',
+  'lumen.account.linked.noProviders': 'Chưa liên kết với nhà cung cấp nào.',
+  'lumen.account.linked.oidcFailure':
+    'Không thể hoàn tất liên kết với nhà cung cấp danh tính. Hãy bắt đầu lại từ mục Tài khoản đã liên kết.',
+  'lumen.account.linked.plexFailure':
+    'Không thể hoàn tất việc cấp quyền qua Plex hoặc liên kết tài khoản.',
+  'lumen.account.linked.quickConnect': 'Jellyfin Quick Connect',
+  'lumen.account.linked.quickConnectFailure':
+    'Không thể hoàn tất Quick Connect. Hãy bắt đầu lại để lấy mã mới.',
+  'lumen.account.linked.quickConnectInstruction':
+    'Nhập {code} vào ứng dụng Jellyfin mà bạn đã đăng nhập để xác nhận liên kết.',
+  'lumen.account.linked.signInMethods': 'Phương thức đăng nhập',
+  'lumen.account.linked.startQuickConnect': 'Bắt đầu Quick Connect',
+  'lumen.account.linked.unlinkAccount': 'Hủy liên kết tài khoản',
+  'lumen.account.linked.unlinkBlocked':
+    'SeerrNG đã chặn việc hủy liên kết. Hãy kiểm tra xem bạn còn cách nào khác để đăng nhập không.',
+  'lumen.account.linked.unlinkBody':
+    'Bạn sẽ không thể đăng nhập vào tài khoản này qua {provider} nữa.',
+  'lumen.account.linked.unlinkFailure':
+    'Không thể xác nhận đã hủy liên kết. Hãy tải lại danh sách tài khoản đã liên kết trước khi thử lại.',
+  'lumen.account.linked.unlinkProvider': 'Hủy liên kết với {provider}',
+  'lumen.account.linked.unlinkTitle': 'Hủy liên kết tài khoản này?',
+  'lumen.account.linked.unlinkedNotice': 'Đã hủy liên kết tài khoản.',
+  'lumen.account.linked.waitingAuthorization': 'Đang chờ cấp quyền…',
+  'lumen.account.loadForbidden': 'Bạn không có quyền xem thông tin này.',
+  'lumen.account.loadMediaLanguagesFailure':
+    'Không thể tải danh sách ngôn ngữ của nội dung',
+  'lumen.account.loadNetworkFailure':
+    'Không thể kết nối với máy chủ. Hãy kiểm tra kết nối rồi thử lại.',
+  'lumen.account.loadOffline':
+    'Bạn đang ngoại tuyến. Hãy kiểm tra kết nối rồi thử lại.',
+  'lumen.account.loadPasswordFailure': 'Không thể tải cài đặt mật khẩu',
+  'lumen.account.loadProfileFailure': 'Không thể tải cài đặt hồ sơ',
+  'lumen.account.loadRateLimited':
+    'Có quá nhiều yêu cầu. Hãy đợi một phút rồi thử lại.',
+  'lumen.account.loadServerFailure':
+    'Máy chủ gặp sự cố. Hãy đợi một lát rồi thử lại.',
+  'lumen.account.loadSessionExpired':
+    'Phiên đăng nhập đã kết thúc. Hãy đăng nhập lại.',
+  'lumen.account.loadTimeout': 'Máy chủ phản hồi quá chậm. Hãy thử lại.',
+  'lumen.account.loadUnknownFailure': 'Không thể tải thông tin này.',
+  'lumen.account.loading': 'Đang tải…',
+  'lumen.account.loadingPasswordSettings': 'Đang tải cài đặt mật khẩu…',
+  'lumen.account.loadingProfileSettings': 'Đang tải cài đặt hồ sơ…',
+  'lumen.account.loadingStreamingProviders':
+    'Đang tải danh sách nhà cung cấp dịch vụ phát trực tuyến…',
+  'lumen.account.managedByPlex': 'Do Plex quản lý.',
+  'lumen.account.maxStreamingServices': 'Chọn tối đa 500 dịch vụ.',
+  'lumen.account.noAdditionalPermissions':
+    'Tài khoản này không được cấp thêm quyền nào.',
+  'lumen.account.noLocalPassword': 'Tài khoản này không có mật khẩu cục bộ.',
+  'lumen.account.noMatchingStreamingServices':
+    'Không có dịch vụ phát trực tuyến nào phù hợp.',
+  'lumen.account.passwordChangeForbidden':
+    'Hãy kiểm tra mật khẩu hiện tại và quyền của tài khoản.',
+  'lumen.account.passwordChangeUnconfirmed':
+    'Không thể xác nhận việc đổi mật khẩu. Hãy kiểm tra thông tin đăng nhập trước khi thử lại.',
+  'lumen.account.plexWatchlistTip':
+    'Tự động gửi yêu cầu cho nội dung được thêm vào danh sách xem của Plex.',
+  'lumen.account.profileConfirmFailure':
+    'SeerrNG đã chấp nhận lưu nhưng không thể tải hồ sơ đã cập nhật.',
+  'lumen.account.profileSaveFailure':
+    'Không thể lưu hồ sơ. Hãy kiểm tra thông tin đã nhập rồi thử lại.',
+  'lumen.account.profileSaveForbidden':
+    'Bạn không có quyền thay đổi các cài đặt này.',
+  'lumen.account.profileSaveMismatch':
+    'SeerrNG đã lưu các giá trị khác với giá trị bạn chọn. Hãy kiểm tra hồ sơ đã cập nhật.',
+  'lumen.account.retry': 'Thử lại',
+  'lumen.account.selectedCount': 'Đã chọn {count}',
+  'lumen.account.saveCardTitles': 'Lưu tiêu đề thẻ',
+  'lumen.account.savePassword': 'Lưu mật khẩu',
+  'lumen.account.saveStreamingSubscriptions': 'Lưu dịch vụ đã đăng ký',
+  'lumen.account.saveThemeColors': 'Lưu màu giao diện',
+  'lumen.account.saving': 'Đang lưu…',
+  'lumen.account.rootFoldersTitle': 'Thư mục mặc định cho yêu cầu',
+  'lumen.account.rootFoldersDescription':
+    'Chọn thư mục đích mặc định cho yêu cầu trên từng dịch vụ. Nếu không chọn thư mục, hệ thống sẽ dùng thư mục mặc định của dịch vụ.',
+  'lumen.account.rootFoldersLoadFailure':
+    'Không thể tải cài đặt thư mục cho yêu cầu.',
+  'lumen.account.rootFoldersOptionsFailure':
+    'Không thể tải các tùy chọn thư mục của dịch vụ.',
+  'lumen.account.rootFoldersMismatch':
+    'Thư mục đã lưu không khớp với lựa chọn của bạn. Hãy kiểm tra lại các giá trị hiện tại.',
+  'lumen.account.rootFoldersSaveFailure':
+    'Không thể lưu cài đặt thư mục cho yêu cầu.',
+  'lumen.account.rootFolder.movie': 'Phim',
+  'lumen.account.rootFolder.series': 'Loạt phim',
+  'lumen.account.rootFolder.music': 'Âm nhạc',
+  'lumen.account.rootFolder.books': 'Sách',
+  'lumen.account.rootFolder.audiobooks': 'Sách nói',
+  'lumen.account.rootFolder.comics': 'Truyện tranh',
+  'lumen.account.rootFolderDefault': 'Dùng mặc định của dịch vụ',
+  'lumen.account.rootFolderUnavailable':
+    'Thư mục đã lưu (hiện không có trong danh sách)',
+  'lumen.account.rootFolderServiceFailure':
+    'Không thể tải thư mục cho dịch vụ này.',
+  'lumen.account.rootFolderNoServices':
+    'Chưa có dịch vụ nào được cấu hình để xử lý yêu cầu.',
+  'lumen.account.saveRootFolders': 'Lưu thư mục cho yêu cầu',
+  'lumen.account.selectShown': 'Chọn các mục đang hiển thị',
+  'lumen.account.streamingSubscriptions': 'Dịch vụ phát trực tuyến đã đăng ký',
+  'lumen.account.streamingSubscriptionsConfirmFailure':
+    'Không thể xác nhận danh sách dịch vụ đã lưu. Hãy thử lại.',
+  'lumen.account.streamingSubscriptionsSaveFailure':
+    'Không thể lưu danh sách dịch vụ phát trực tuyến đã đăng ký. Hãy thử lại.',
+  'lumen.account.streamingSubscriptionsSaved':
+    'Đã lưu danh sách dịch vụ phát trực tuyến đã đăng ký.',
+  'lumen.account.streamingSubscriptionsTip':
+    'Chọn các dịch vụ có mặt tại {region} mà bạn đã đăng ký. SeerrNG dùng danh sách này để xác định nội dung nào có thể yêu cầu.',
+  'lumen.account.themeColor.accent': 'Màu nhấn',
+  'lumen.account.themeColor.border': 'Viền',
+  'lumen.account.themeColor.menuDialogBackground': 'Nền menu và hộp thoại',
+  'lumen.account.themeColor.pageBackground': 'Nền trang',
+  'lumen.account.themeColor.primaryText': 'Văn bản chính',
+  'lumen.account.themeColor.raisedSurface': 'Bề mặt nổi',
+  'lumen.account.themeColor.scrolledSearchHeader': 'Đầu mục tìm kiếm khi cuộn',
+  'lumen.account.themeColor.sidebarBackgroundEnd': 'Màu cuối dải nền thanh bên',
+  'lumen.account.themeColor.sidebarBackgroundStart':
+    'Màu đầu dải nền thanh bên',
+  'lumen.account.themeColor.sidebarBorder': 'Viền thanh bên',
+  'lumen.account.themeColor.sidebarHoverBackground':
+    'Nền thanh bên khi rê chuột',
+  'lumen.account.themeColor.surface': 'Bề mặt',
+  'lumen.account.themeColorHelp':
+    'Nhập mã màu hex như #2950e0 hoặc để trống để dùng màu mặc định.',
+  'lumen.account.themeColorsSaveFailure': 'Không thể lưu màu giao diện.',
+  'lumen.account.themeColorsSaved': 'Đã lưu màu giao diện.',
+  'lumen.account.themeEditAll': 'Sửa tất cả giá trị ghi đè',
+  'lumen.account.themeEditColors': 'Sửa màu giao diện',
+  'lumen.account.themeJsonHelp':
+    'Chỉnh sửa đối tượng ghi đè của tài khoản. Xóa một khóa để khôi phục giá trị mặc định của khóa đó.',
+  'lumen.account.themeOverrideConfirmFailure':
+    'Máy chủ đã chấp nhận lưu, nhưng Lumen không thể xác nhận màu đã cập nhật.',
+  'lumen.account.themeOverrideInvalidJson':
+    'Nhập một đối tượng JSON có các giá trị ghi đè là chuỗi hoặc số.',
+  'lumen.account.themeOverrideJson': 'JSON ghi đè giao diện',
+  'lumen.account.tvRequestSettings': 'Cài đặt yêu cầu loạt phim',
+  'lumen.actions.exploreAssociations': 'Khám phá các mối liên hệ',
+  'lumen.actions.searchProwlarr': 'Tìm kiếm trên Prowlarr',
+  'lumen.admin.administrationCategories': 'Danh mục quản trị',
+  'lumen.admin.allSettingsTools': 'Tất cả cài đặt và công cụ',
+  'lumen.admin.back': 'Quản trị',
+  'lumen.admin.dest.4k': 'Yêu cầu 4K',
+  'lumen.admin.dest.about': 'Giới thiệu về SeerrNG',
+  'lumen.admin.dest.apiKey': 'Khóa API của ứng dụng',
+  'lumen.admin.dest.audiobookshelf': 'Cài đặt Audiobookshelf',
+  'lumen.admin.dest.backIssue': 'Dịch vụ BackIssue',
+  'lumen.admin.dest.books': 'Dịch vụ sách và sách nói',
+  'lumen.admin.dest.caches': 'Bộ nhớ đệm hệ thống',
+  'lumen.admin.dest.categories': 'Danh mục phương tiện',
+  'lumen.admin.dest.connectionHosts': 'Máy chủ kết nối',
+  'lumen.admin.dest.discovery': 'Tích hợp khám phá',
+  'lumen.admin.dest.downloadClients': 'Cài đặt trình tải xuống',
+  'lumen.admin.dest.downloadRefresh': 'Chu kỳ làm mới trình tải xuống',
+  'lumen.admin.dest.general': 'Cài đặt chung',
+  'lumen.admin.dest.jellystat': 'Cài đặt Jellystat',
+  'lumen.admin.dest.jobs': 'Tác vụ theo lịch',
+  'lumen.admin.dest.kapowarr': 'Dịch vụ Kapowarr',
+  'lumen.admin.dest.kavita': 'Cài đặt Kavita',
+  'lumen.admin.dest.lazyLibrarian': 'Dịch vụ LazyLibrarian',
+  'lumen.admin.dest.libraryMigration': 'Di chuyển thư viện',
+  'lumen.admin.dest.lidarr': 'Dịch vụ Lidarr',
+  'lumen.admin.dest.logs': 'Nhật ký hệ thống',
+  'lumen.admin.dest.lumenSettings': 'Trải nghiệm thành viên',
+  'lumen.admin.dest.mediaLibraries': 'Thư viện trên máy chủ phương tiện',
+  'lumen.admin.dest.metadata': 'Nhà cung cấp siêu dữ liệu',
+  'lumen.admin.dest.mylar': 'Dịch vụ Mylar',
+  'lumen.admin.dest.navidrome': 'Cài đặt Navidrome',
+  'lumen.admin.dest.network': 'Cài đặt mạng',
+  'lumen.admin.dest.notifications': 'Thông báo của phiên bản đang chạy',
+  'lumen.admin.dest.overrideRules': 'Quy tắc ghi đè thiết lập yêu cầu',
+  'lumen.admin.dest.prowlarr': 'Cài đặt Prowlarr',
+  'lumen.admin.dest.quotas': 'Hạn mức yêu cầu mặc định',
+  'lumen.admin.dest.requestDefaults': 'Thiết lập mặc định cho yêu cầu',
+  'lumen.admin.dest.defaultPermissions': 'Quyền mặc định của người dùng',
+  'lumen.admin.dest.defaultCategories': 'Danh mục mặc định của người dùng',
+  'lumen.admin.dest.radarr': 'Dịch vụ Radarr',
+  'lumen.admin.dest.readerDelivery': 'Gửi sách đến thiết bị đọc',
+  'lumen.admin.dest.readmeabook': 'Cài đặt ReadMeABook',
+  'lumen.admin.dest.setupGuide': 'Hướng dẫn thiết lập',
+  'lumen.admin.dest.shareRecognition': 'Chia sẻ và nhận dạng hình ảnh',
+  'lumen.admin.dest.softwareAcquisition': 'Tìm và tải phần mềm',
+  'lumen.admin.dest.sonarr': 'Dịch vụ Sonarr',
+  'lumen.admin.dest.soulseek': 'Cài đặt Soulseek',
+  'lumen.admin.dest.sportarr': 'Dịch vụ Sportarr',
+  'lumen.admin.dest.spotifyImport': 'Nhập danh sách phát Spotify',
+  'lumen.admin.dest.steamImport': 'Nhập thư viện Steam',
+  'lumen.admin.dest.swipe': 'Cài đặt thao tác vuốt',
+  'lumen.admin.dest.tunerr': 'Cài đặt Tunerr',
+  'lumen.admin.dest.users': 'Người dùng',
+  'lumen.admin.dest.whisparr': 'Dịch vụ Whisparr',
+  'lumen.admin.group.booksAudiobooks': 'Sách nói và sách',
+  'lumen.admin.group.music': 'Âm nhạc',
+  'lumen.admin.group.systemServices': 'Dịch vụ hệ thống',
+  'lumen.admin.group.tvMovies': 'Loạt phim và phim',
+  'lumen.admin.noSettingsMatch': 'Không có cài đặt nào khớp với tìm kiếm này.',
+  'lumen.admin.open': 'Mở',
+  'lumen.admin.searchResults': 'Kết quả tìm kiếm',
+  'lumen.admin.searchSettings': 'Tìm trong cài đặt',
+  'lumen.admin.settingsTools': 'Cài đặt và công cụ',
+  'lumen.admin.title': 'Quản trị',
+  'lumen.adminAbout.backToAccount': 'Quản trị',
+  'lumen.adminAbout.developmentBuild':
+    'Máy chủ này đang chạy bản dựng phát triển.',
+  'lumen.adminAbout.discord': 'Discord',
+  'lumen.adminAbout.loadingServerInformation': 'Đang tải thông tin máy chủ…',
+  'lumen.adminAbout.releaseHistory.failure': 'Không thể tải lịch sử phát hành.',
+  'lumen.adminAbout.releaseHistory.hide': 'Ẩn các bản phát hành',
+  'lumen.adminAbout.releaseHistory.loading': 'Đang tải các bản phát hành…',
+  'lumen.adminAbout.releaseHistory.loadingNotes': 'Đang tải ghi chú phát hành…',
+  'lumen.adminAbout.releaseHistory.retry': 'Thử lại',
+  'lumen.adminAbout.releaseHistory.show': 'Hiện các bản phát hành',
+  'lumen.adminAbout.releaseHistory.title': 'Lịch sử phát hành',
+  'lumen.adminAbout.releaseNotes': 'Ghi chú phát hành',
+  'lumen.adminAbout.serverInformation': 'thông tin máy chủ',
+  'lumen.adminAbout.serverInformationTitle': 'Thông tin máy chủ',
+  'lumen.adminAbout.supportAndReleases': 'Hỗ trợ và bản phát hành',
+  'lumen.adminAbout.unavailable': 'Không có sẵn',
+  'lumen.adminAbout.updateAvailable': 'Có bản cập nhật',
+  'lumen.adminAbout.versionCheckDisabled': 'Đã tắt kiểm tra phiên bản',
+  'lumen.adminCaches.apiCaches': 'Bộ nhớ đệm API',
+  'lumen.adminCaches.apiDescription':
+    'SeerrNG lưu phản hồi từ các điểm cuối API bên ngoài vào bộ nhớ đệm để cải thiện hiệu suất và giảm số lần gọi lặp lại.',
+  'lumen.adminCaches.avatars': 'Ảnh đại diện',
+  'lumen.adminCaches.cacheFlushed': 'Đã xóa {name}.',
+  'lumen.adminCaches.confirmFlush': 'Xóa bộ nhớ đệm?',
+  'lumen.adminCaches.diskLocation': 'Vị trí bộ nhớ đệm trên đĩa',
+  'lumen.adminCaches.dnsFlushed': 'Đã xóa {name}.',
+  'lumen.adminCaches.dnsDescription':
+    'SeerrNG lưu kết quả tra cứu DNS vào bộ nhớ đệm để giảm số lần truy vấn lặp lại khi kết nối với các dịch vụ.',
+  'lumen.adminCaches.dnsStatsDescription':
+    'Các số liệu này được tổng hợp từ tất cả các mục trong bộ nhớ đệm DNS.',
+  'lumen.adminCaches.dnsUnavailable': 'Không có dữ liệu bộ nhớ đệm DNS.',
+  'lumen.adminCaches.flush': 'Xóa',
+  'lumen.adminCaches.flushDnsEntry': 'Xóa mục DNS khỏi bộ nhớ đệm',
+  'lumen.adminCaches.flushFailure': 'Không thể xóa bộ nhớ đệm này.',
+  'lumen.adminCaches.imageCaches': 'Bộ nhớ đệm hình ảnh',
+  'lumen.adminCaches.imageDescription':
+    'Hình ảnh trong bộ nhớ đệm được lưu trong vùng lưu trữ của ứng dụng SeerrNG.',
+  'lumen.adminCaches.loading': 'Đang tải bộ nhớ đệm hệ thống…',
+  'lumen.adminCaches.metric.size': 'Kích thước',
+  'lumen.adminCaches.metric.cacheMaxEntries': 'Số mục tối đa',
+  'lumen.adminCaches.noApiCaches': 'Không có bộ nhớ đệm API.',
+  'lumen.adminCaches.noDnsEntries': 'Không có mục nào trong bộ nhớ đệm DNS.',
+  'lumen.adminCaches.refresh': 'Làm mới',
+  'lumen.adminCaches.scheduledJobs': 'Tác vụ theo lịch',
+  'lumen.adminCaches.systemCaches': 'bộ nhớ đệm hệ thống',
+  'lumen.adminCaches.title': 'Bộ nhớ đệm hệ thống',
+  'lumen.adminCaches.tmdbImages': 'Hình ảnh TMDB',
+  'lumen.adminCategories.adultEnabledNote':
+    'Để khám phá nội dung người lớn, cần cấu hình dịch vụ Whisparr v3 và cấp quyền cho tài khoản. Tài khoản bị hạn chế không thể truy cập tính năng này.',
+  'lumen.adminCategories.ageGateConfirmFailure':
+    'Máy chủ chưa xác nhận đã lưu cài đặt giới hạn độ tuổi.',
+  'lumen.adminCategories.ageGateSaveFailure':
+    'Không thể lưu cài đặt giới hạn độ tuổi.',
+  'lumen.adminCategories.ageGateSaved': 'Đã lưu cài đặt giới hạn độ tuổi.',
+  'lumen.adminCategories.backToAccount': 'Quản trị',
+  'lumen.adminCategories.categoriesWhat': 'danh mục nội dung',
+  'lumen.adminCategories.confirmFailure':
+    'Máy chủ chưa xác nhận đã lưu các danh mục.',
+  'lumen.adminCategories.defaultCategoriesSaved': 'Đã lưu danh mục mặc định.',
+  'lumen.adminCategories.defaultUserCategories':
+    'Danh mục mặc định cho người dùng',
+  'lumen.adminCategories.defaultsDescription':
+    'Các lựa chọn này áp dụng cho những tài khoản dùng cài đặt mặc định. Giới hạn danh mục trên toàn hệ thống vẫn có hiệu lực.',
+  'lumen.adminCategories.loading': 'Đang tải danh mục nội dung…',
+  'lumen.adminCategories.saveAgeGate': 'Lưu giới hạn độ tuổi',
+  'lumen.adminCategories.saveCategories': 'Lưu danh mục',
+  'lumen.adminCategories.saveDefaultCategories': 'Lưu danh mục mặc định',
+  'lumen.adminCategories.unavailable': 'Không thể truy cập cài đặt danh mục.',
+  'lumen.adminConnectionHosts.add': 'Thêm máy chủ',
+  'lumen.adminConnectionHosts.backToAccount': 'Quản trị',
+  'lumen.adminConnectionHosts.description':
+    'Lưu tên máy chủ hoặc địa chỉ IP để dùng lại trong cài đặt dịch vụ. Khi dùng lại địa chỉ đã lưu, chỉ tên máy chủ hoặc địa chỉ IP thay đổi, không kèm giao thức hay cổng. Thao tác này không kiểm tra hay kết nối với máy chủ.',
+  'lumen.adminConnectionHosts.discard': 'Bỏ thay đổi',
+  'lumen.adminConnectionHosts.duplicateName':
+    'Tên đặt cho các máy chủ đã lưu không được trùng nhau.',
+  'lumen.adminConnectionHosts.empty': 'Chưa lưu máy chủ kết nối nào.',
+  'lumen.adminConnectionHosts.hostname': 'Tên máy chủ',
+  'lumen.adminConnectionHosts.invalidAddress':
+    'Nhập tên máy chủ hoặc địa chỉ IP hợp lệ để lưu.',
+  'lumen.adminConnectionHosts.invalidHost':
+    'Nhập tên tối đa 64 ký tự cho máy chủ, cùng với tên máy chủ hoặc địa chỉ IP không kèm giao thức hay cổng.',
+  'lumen.adminConnectionHosts.invalidPayload':
+    'Danh sách máy chủ đã lưu không hợp lệ.',
+  'lumen.adminConnectionHosts.loadFailureTitle':
+    'Không thể tải danh sách máy chủ kết nối',
+  'lumen.adminConnectionHosts.loading': 'Đang tải danh sách máy chủ kết nối…',
+  'lumen.adminConnectionHosts.maximumHosts':
+    'Chỉ có thể lưu tối đa 16 máy chủ kết nối.',
+  'lumen.adminConnectionHosts.name': 'Tên',
+  'lumen.adminConnectionHosts.portIncluded':
+    'Tên máy chủ đã lưu không được kèm số cổng.',
+  'lumen.adminConnectionHosts.remove': 'Xóa máy chủ',
+  'lumen.adminConnectionHosts.removeHost': 'Xóa máy chủ {index}',
+  'lumen.adminConnectionHosts.requiredFields':
+    'Mỗi máy chủ phải có tên hiển thị và tên máy chủ.',
+  'lumen.adminConnectionHosts.retry': 'Thử lại',
+  'lumen.adminConnectionHosts.save': 'Lưu thay đổi',
+  'lumen.adminConnectionHosts.saveFailure':
+    'Không thể lưu các máy chủ kết nối.',
+  'lumen.adminConnectionHosts.confirmFailure':
+    'Không thể xác nhận các máy chủ kết nối đã lưu.',
+  'lumen.adminConnectionHosts.saved': 'Đã lưu các máy chủ kết nối.',
+  'lumen.adminConnectionHosts.sectionTitle': 'Máy chủ đã lưu',
+  'lumen.adminConnectionHosts.title': 'Máy chủ kết nối',
+  'lumen.adminConnectionHosts.what': 'máy chủ kết nối',
+  'lumen.adminDiscovery.back': 'Quản trị',
+  'lumen.adminDiscovery.clear': 'Xóa thông tin xác thực của {provider}',
+  'lumen.adminDiscovery.configured': 'Đã cấu hình',
+  'lumen.adminDiscovery.credentials':
+    'thông tin xác thực cho tính năng khám phá',
+  'lumen.adminDiscovery.field.apiKey': 'Khóa API',
+  'lumen.adminDiscovery.field.clientId': 'ID ứng dụng khách',
+  'lumen.adminDiscovery.field.clientSecret': 'Mã bí mật của ứng dụng khách',
+  'lumen.adminDiscovery.forbidden':
+    'Bạn không có quyền thay đổi thông tin xác thực của các tích hợp.',
+  'lumen.adminDiscovery.help':
+    'Nhập thông tin xác thực mới hoặc chọn Xóa để xóa thông tin xác thực đã lưu của nhà cung cấp. Chọn Lưu để áp dụng thay đổi.',
+  'lumen.adminDiscovery.loading':
+    'Đang tải thông tin xác thực cho tính năng khám phá…',
+  'lumen.adminDiscovery.provider.anilist': 'AniList',
+  'lumen.adminDiscovery.provider.mdblist': 'MDBList',
+  'lumen.adminDiscovery.provider.simkl': 'Simkl',
+  'lumen.adminDiscovery.provider.trakt': 'Trakt',
+  'lumen.adminDiscovery.save': 'Lưu thông tin xác thực cho tính năng khám phá',
+  'lumen.adminDiscovery.confirmFailure':
+    'Không thể xác nhận thông tin xác thực đã lưu cho tính năng khám phá. Hãy thử lại.',
+  'lumen.adminDiscovery.saveFailure':
+    'Không thể lưu thông tin xác thực cho tính năng khám phá. Hãy thử lại.',
+  'lumen.adminDiscovery.saved':
+    'Đã lưu thông tin xác thực cho tính năng khám phá.',
+  'lumen.adminDiscovery.saving': 'Đang lưu…',
+  'lumen.adminDiscovery.title': 'Tích hợp cho tính năng khám phá',
+  'lumen.adminDiscovery.unconfigured': 'Chưa cấu hình',
+  'lumen.adminDownloadClients.addDownload': 'Thêm ứng dụng tải xuống',
+  'lumen.adminDownloadClients.addTorrent': 'Thêm ứng dụng tải torrent',
+  'lumen.adminDownloadClients.addUsenet': 'Thêm ứng dụng tải Usenet',
+  'lumen.adminDownloadClients.apiKey': 'Khóa API',
+  'lumen.adminDownloadClients.apiToken': 'Token API',
+  'lumen.adminDownloadClients.clientType': 'Loại ứng dụng khách',
+  'lumen.adminDownloadClients.discardChanges': 'Bỏ thay đổi',
+  'lumen.adminDownloadClients.hostname': 'Tên máy chủ',
+  'lumen.adminDownloadClients.lastCheckFailed':
+    'Lần kiểm tra gần nhất không thành công.',
+  'lumen.adminDownloadClients.lastCheckPassed':
+    'Lần kiểm tra gần nhất thành công.',
+  'lumen.adminDownloadClients.loadFailureTitle':
+    'Không thể tải cài đặt trình tải xuống',
+  'lumen.adminDownloadClients.loading': 'Đang tải cài đặt trình tải xuống…',
+  'lumen.adminDownloadClients.name': 'Tên',
+  'lumen.adminDownloadClients.newClient': 'Thêm trình tải xuống',
+  'lumen.adminDownloadClients.noClients': 'Chưa cấu hình trình tải xuống nào.',
+  'lumen.adminDownloadClients.pageTitle': 'Cài đặt trình tải xuống',
+  'lumen.adminDownloadClients.password': 'Mật khẩu',
+  'lumen.adminDownloadClients.port': 'Cổng',
+  'lumen.adminDownloadClients.profile.both': 'Usenet và torrent',
+  'lumen.adminDownloadClients.profile.torrent': 'Torrent',
+  'lumen.adminDownloadClients.profile.usenet': 'Usenet',
+  'lumen.adminDownloadClients.readLiveProgress':
+    'Đọc tiến độ theo thời gian thực',
+  'lumen.adminDownloadClients.refreshInterval':
+    'Khoảng thời gian làm mới (giây)',
+  'lumen.adminDownloadClients.removeClient': 'Xóa trình tải xuống',
+  'lumen.adminDownloadClients.removeSavedCredential':
+    'Xóa thông tin xác thực đã lưu',
+  'lumen.adminDownloadClients.saveChanges': 'Lưu thay đổi',
+  'lumen.adminDownloadClients.saveFailure':
+    'Không thể cập nhật cài đặt trình tải xuống.',
+  'lumen.adminDownloadClients.confirmFailure':
+    'Không thể xác nhận cài đặt trình tải xuống đã lưu.',
+  'lumen.adminDownloadClients.savedCredential': 'Thông tin xác thực đã lưu',
+  'lumen.adminDownloadClients.sectionTitle':
+    'Tiến độ tải xuống theo thời gian thực',
+  'lumen.adminDownloadClients.settingsSaved': 'Đã lưu cài đặt trình tải xuống.',
+  'lumen.adminDownloadClients.setupProfile': 'Hồ sơ cấu hình tải xuống',
+  'lumen.adminDownloadClients.testClient': 'Kiểm tra kết nối',
+  'lumen.adminDownloadClients.testConnected': 'Đã kết nối với {client}.',
+  'lumen.adminDownloadClients.testConnectedVersion':
+    'Đã kết nối với {client} ({version}).',
+  'lumen.adminDownloadClients.urlBase': 'Đường dẫn gốc của URL',
+  'lumen.adminDownloadClients.useHttps': 'Dùng HTTPS',
+  'lumen.adminDownloadClients.username': 'Tên người dùng',
+  'lumen.adminGeneral.apiKey.confirmBody':
+    'Khóa hiện tại sẽ mất hiệu lực ngay lập tức. Hãy cập nhật mọi tích hợp đang dùng khóa này.',
+  'lumen.adminGeneral.apiKey.confirmFailure':
+    'Không thể xác nhận khóa API thay thế.',
+  'lumen.adminGeneral.apiKey.confirmTitle': 'Tạo lại khóa API của ứng dụng?',
+  'lumen.adminGeneral.apiKey.copied': 'Đã sao chép khóa API của ứng dụng.',
+  'lumen.adminGeneral.apiKey.copy': 'Sao chép khóa',
+  'lumen.adminGeneral.apiKey.copyFallback': 'Hiện khóa để sao chép thủ công.',
+  'lumen.adminGeneral.apiKey.hide': 'Ẩn khóa',
+  'lumen.adminGeneral.apiKey.keepCurrent': 'Giữ khóa hiện tại',
+  'lumen.adminGeneral.apiKey.label': 'Khóa API',
+  'lumen.adminGeneral.apiKey.regenerate': 'Tạo lại khóa',
+  'lumen.adminGeneral.apiKey.regenerateFailure': 'Không thể tạo lại khóa API.',
+  'lumen.adminGeneral.apiKey.regenerated': 'Đã tạo lại khóa API ứng dụng.',
+  'lumen.adminGeneral.apiKey.reveal': 'Hiện khóa',
+  'lumen.adminGeneral.apiKey.title': 'Khóa API ứng dụng',
+  'lumen.adminGeneral.application': 'Ứng dụng',
+  'lumen.adminGeneral.applicationSettings': 'cài đặt ứng dụng',
+  'lumen.adminGeneral.applicationUrlHelp':
+    'Địa chỉ công khai dùng trong các liên kết do SeerrNG gửi.',
+  'lumen.adminGeneral.availabilityDistinguish':
+    'Đánh dấu nội dung có sẵn qua chia sẻ',
+  'lumen.adminGeneral.availabilityHide': 'Ẩn trạng thái có sẵn qua chia sẻ',
+  'lumen.adminGeneral.availabilityShow': 'Hiện trạng thái có sẵn của mọi người',
+  'lumen.adminGeneral.backToAccount': 'Quản trị',
+  'lumen.adminGeneral.bundledLumen': 'Lumen tích hợp',
+  'lumen.adminGeneral.companionUrl': 'URL của Lumen Companion',
+  'lumen.adminGeneral.confirmFailure':
+    'Không thể xác nhận cài đặt ứng dụng đã lưu.',
+  'lumen.adminGeneral.defaultInterface': 'Giao diện mặc định',
+  'lumen.adminGeneral.downloadMappings.confirmFailure':
+    'Không thể xác nhận các ánh xạ đường dẫn đã lưu.',
+  'lumen.adminGeneral.downloadMappings.field': 'Ánh xạ đường dẫn thư viện',
+  'lumen.adminGeneral.downloadMappings.help':
+    'Nhập một mảng JSON. Mỗi ánh xạ gồm serviceType, serviceId (không bắt buộc), remoteRoot và localRoot. Chọn các thư mục gốc có phạm vi hẹp trong thư viện; SeerrNG chỉ cung cấp những tệp có đường dẫn thực nằm trong thư mục gốc đã ánh xạ.',
+  'lumen.adminGeneral.downloadMappings.jsonError':
+    'Nhập một mảng JSON có tối đa 100 ánh xạ đường dẫn.',
+  'lumen.adminGeneral.downloadMappings.saveButton':
+    'Lưu ánh xạ đường dẫn thư viện',
+  'lumen.adminGeneral.downloadMappings.saveFailure':
+    'Không thể lưu các ánh xạ đường dẫn thư viện.',
+  'lumen.adminGeneral.downloadMappings.saved':
+    'Đã lưu các ánh xạ đường dẫn thư viện.',
+  'lumen.adminGeneral.downloadMappings.title': 'Tải xuống bản sao',
+  'lumen.adminGeneral.field.applicationTitle': 'Tên ứng dụng',
+  'lumen.adminGeneral.field.applicationUrl': 'URL ứng dụng',
+  'lumen.adminGeneral.field.youtubeUrl': 'URL trailer trên YouTube',
+  'lumen.adminGeneral.fullSeerr': 'SeerrNG đầy đủ',
+  'lumen.adminGeneral.help.cacheImages':
+    'Chuyển tiếp và lưu vào bộ nhớ đệm các hình ảnh được hỗ trợ trên máy chủ SeerrNG.',
+  'lumen.adminGeneral.help.enforceDefaultFrontend':
+    'Dùng giao diện mặc định của phiên bản đang chạy, ngay cả khi trình duyệt đã lưu lựa chọn khác.',
+  'lumen.adminGeneral.help.jellyfinQuickConnectOnly':
+    'Dùng Quick Connect để đăng nhập Jellyfin và tắt đăng nhập Jellyfin bằng mật khẩu hoặc plugin.',
+  'lumen.adminGeneral.help.localLogin':
+    'Cho phép người dùng đăng nhập bằng email và mật khẩu SeerrNG của họ.',
+  'lumen.adminGeneral.help.lockLumenForNonAdmins':
+    'Chuyển khách chưa đăng nhập và người dùng không có quyền quản trị từ các trang SeerrNG cổ điển sang Lumen tích hợp, đồng thời ẩn các liên kết SeerrNG trên trang đăng nhập.',
+  'lumen.adminGeneral.help.mediaServerLogin':
+    'Cho phép người dùng đăng nhập bằng tài khoản máy chủ phương tiện đã liên kết.',
+  'lumen.adminGeneral.help.newPlexLogin':
+    'Cho phép người dùng đủ điều kiện trên máy chủ phương tiện đăng nhập mà không cần nhập tài khoản của họ vào SeerrNG trước.',
+  'lumen.adminGeneral.help.versionCheck':
+    'Tự động kiểm tra phiên bản mới trên GitHub.',
+  'lumen.adminGeneral.keepSignIn': 'Hãy bật ít nhất một phương thức đăng nhập.',
+  'lumen.adminGeneral.loadFailure': 'Không thể tải cài đặt ứng dụng.',
+  'lumen.adminGeneral.loading': 'Đang tải cài đặt ứng dụng…',
+  'lumen.adminGeneral.mediaCategories': 'Danh mục phương tiện',
+  'lumen.adminGeneral.mediaServerPasswordNeeded':
+    'Người dùng đăng nhập qua máy chủ phương tiện cần có mật khẩu SeerrNG để đăng nhập.',
+  'lumen.adminGeneral.otherAvailability':
+    'Trạng thái có sẵn đối với người dùng khác',
+  'lumen.adminGeneral.otherAvailabilityHelp':
+    'Chọn cách hiển thị tình trạng có sẵn khi người xem chưa có yêu cầu nào được duyệt hoặc hoàn tất cho bản này.',
+  'lumen.adminGeneral.permissions.adminWarning':
+    'Thiết lập mặc định này cấp toàn quyền quản trị.',
+  'lumen.adminGeneral.permissions.confirmBody':
+    'Các tài khoản mới dùng thiết lập mặc định của phiên bản này sẽ được cấp những quyền sau.',
+  'lumen.adminGeneral.permissions.confirmFailure':
+    'Không thể xác nhận quyền mặc định đã lưu.',
+  'lumen.adminGeneral.permissions.confirmTitle': 'Lưu quyền mặc định?',
+  'lumen.adminGeneral.permissions.edit': 'Chỉnh sửa quyền mặc định',
+  'lumen.adminGeneral.permissions.goBack': 'Quay lại',
+  'lumen.adminGeneral.permissions.group': 'Quyền mặc định',
+  'lumen.adminGeneral.permissions.help':
+    'SeerrNG cấp các quyền này cho tài khoản mới dùng thiết lập mặc định của phiên bản này.',
+  'lumen.adminGeneral.permissions.save': 'Lưu quyền mặc định',
+  'lumen.adminGeneral.permissions.saveFailure': 'Không thể lưu quyền mặc định.',
+  'lumen.adminGeneral.permissions.saved': 'Đã lưu quyền mặc định.',
+  'lumen.adminGeneral.permissions.title': 'Quyền mặc định của người dùng',
+  'lumen.adminGeneral.quotas.categoriesLink':
+    'Danh mục mặc định của người dùng',
+  'lumen.adminGeneral.quotas.category.adult': 'Nội dung người lớn',
+  'lumen.adminGeneral.quotas.category.book': 'Sách',
+  'lumen.adminGeneral.quotas.category.comic': 'Truyện tranh',
+  'lumen.adminGeneral.quotas.category.magazine': 'Tạp chí',
+  'lumen.adminGeneral.quotas.category.movie': 'Phim',
+  'lumen.adminGeneral.quotas.category.music': 'Âm nhạc',
+  'lumen.adminGeneral.quotas.category.software': 'Phần mềm',
+  'lumen.adminGeneral.quotas.category.tv': 'Loạt phim',
+  'lumen.adminGeneral.quotas.categoryLabel': 'Loại phương tiện áp dụng hạn mức',
+  'lumen.adminGeneral.quotas.confirmFailure':
+    'Không thể xác nhận hạn mức mặc định đã lưu.',
+  'lumen.adminGeneral.quotas.help':
+    'Hạn mức mặc định áp dụng cho các tài khoản không có hạn mức riêng. Đặt giới hạn yêu cầu là 0 để cho phép gửi yêu cầu không giới hạn. Nếu giới hạn lớn hơn 0, đặt số ngày là 0 để tính tất cả yêu cầu từ trước đến nay.',
+  'lumen.adminGeneral.quotas.permissionsLink': 'Quyền mặc định của người dùng',
+  'lumen.adminGeneral.quotas.quotaDays': 'Số ngày tính hạn mức',
+  'lumen.adminGeneral.quotas.quotaLimit': 'Giới hạn yêu cầu',
+  'lumen.adminGeneral.quotas.save': 'Lưu hạn mức mặc định',
+  'lumen.adminGeneral.quotas.saveFailure': 'Không thể lưu hạn mức mặc định.',
+  'lumen.adminGeneral.quotas.saved': 'Đã lưu hạn mức yêu cầu mặc định.',
+  'lumen.adminGeneral.quotas.title': 'Hạn mức yêu cầu mặc định',
+  'lumen.adminGeneral.requestDefaults.title': 'Thiết lập yêu cầu mặc định',
+  'lumen.adminGeneral.requestSettings.confirmFailure':
+    'Không thể xác nhận cài đặt yêu cầu đã lưu.',
+  'lumen.adminGeneral.requestSettings.enableSpecialEpisodes':
+    'Cho phép yêu cầu tập đặc biệt',
+  'lumen.adminGeneral.requestSettings.enableSpecialEpisodesHelp':
+    'Hiển thị cả các tập đặc biệt khi người dùng chọn mùa để yêu cầu.',
+  'lumen.adminGeneral.requestSettings.loading':
+    'Đang tải cài đặt yêu cầu của phiên bản này…',
+  'lumen.adminGeneral.requestSettings.partialRequestsEnabled':
+    'Cho phép yêu cầu theo mùa',
+  'lumen.adminGeneral.requestSettings.partialRequestsEnabledHelp':
+    'Cho phép người dùng yêu cầu từng mùa của một loạt phim.',
+  'lumen.adminGeneral.requestSettings.saveButton':
+    'Lưu cài đặt yêu cầu của phiên bản này',
+  'lumen.adminGeneral.requestSettings.saveFailure':
+    'Không thể lưu cài đặt yêu cầu của phiên bản triển khai này. Hãy thử lại.',
+  'lumen.adminGeneral.requestSettings.saved':
+    'Đã lưu cài đặt yêu cầu của phiên bản triển khai này.',
+  'lumen.adminGeneral.requestSettings.what': 'cài đặt yêu cầu',
+  'lumen.adminGeneral.requestSettings.title':
+    'Cài đặt yêu cầu của phiên bản triển khai',
+  'lumen.adminGeneral.requestSettings.trackEpisodeAvailability':
+    'Theo dõi tình trạng sẵn có của từng tập',
+  'lumen.adminGeneral.requestSettings.trackEpisodeAvailabilityHelp':
+    'Ghi nhận tệp của từng tập khi quét bằng Sonarr, Plex, Jellyfin và Emby. Tính năng theo dõi qua Sonarr cần TheTVDB. Hãy đặt cách đánh số tập của mỗi thư viện phim truyền hình sao cho khớp với nguồn siêu dữ liệu của thư viện đó.',
+  'lumen.adminGeneral.saveButton': 'Lưu cài đặt ứng dụng',
+  'lumen.adminGeneral.saveFailure': 'Không thể lưu cài đặt ứng dụng.',
+  'lumen.adminGeneral.saved': 'Đã lưu cài đặt ứng dụng.',
+  'lumen.adminGeneral.spotify.clientIdHelp':
+    'Tạo ứng dụng trong Spotify Developer Dashboard rồi sao chép mã định danh ứng dụng khách.',
+  'lumen.adminGeneral.spotify.clientSecretHelp':
+    'Khóa bí mật của ứng dụng khách Spotify được lưu trong SeerrNG và không bao giờ hiển thị đầy đủ sau khi lưu.',
+  'lumen.adminGeneral.spotify.confirmFailure':
+    'Không thể xác minh thông tin xác thực Spotify đã lưu.',
+  'lumen.adminGeneral.spotify.removeSecret': 'Xóa khóa bí mật Spotify đã lưu',
+  'lumen.adminGeneral.spotify.saveButton': 'Lưu thông tin xác thực Spotify',
+  'lumen.adminGeneral.spotify.saveFailure':
+    'Không thể lưu thông tin xác thực Spotify.',
+  'lumen.adminGeneral.spotify.saved': 'Đã lưu thông tin xác thực Spotify.',
+  'lumen.adminGeneral.spotify.secretSaved':
+    'Đã lưu khóa bí mật. Để trống nếu muốn giữ nguyên.',
+  'lumen.adminGeneral.spotify.title': 'Nhập danh sách phát Spotify',
+  'lumen.adminGeneral.standaloneLumen': 'Lumen độc lập',
+  'lumen.adminGeneral.switch.cacheImages': 'Lưu ảnh vào bộ nhớ đệm',
+  'lumen.adminGeneral.switch.enforceDefaultFrontend':
+    'Bắt buộc dùng giao diện mặc định',
+  'lumen.adminGeneral.switch.jellyfinQuickConnectOnly':
+    'Bắt buộc dùng Jellyfin Quick Connect',
+  'lumen.adminGeneral.switch.localLogin': 'Đăng nhập cục bộ',
+  'lumen.adminGeneral.switch.lockLumenForNonAdmins':
+    'Giữ người dùng không phải quản trị viên ở giao diện Lumen',
+  'lumen.adminGeneral.switch.mediaServerLogin':
+    'Đăng nhập qua máy chủ phương tiện',
+  'lumen.adminGeneral.switch.newPlexLogin':
+    'Cho phép người dùng mới từ máy chủ phương tiện',
+  'lumen.adminGeneral.switch.versionCheck': 'Kiểm tra phiên bản',
+  'lumen.adminGeneral.title': 'Cài đặt chung',
+  'lumen.adminGeneral.youtubeUrlHelp':
+    'Tiền tố URL không bắt buộc cho trình phát YouTube tự lưu trữ. SeerrNG sẽ nối mã video vào sau tiền tố này.',
+  'lumen.adminJobs.backToAccount': 'Quản trị',
+  'lumen.adminJobs.cancelEditing': 'Hủy chỉnh sửa',
+  'lumen.adminJobs.cancellationUnavailable': 'Không thể hủy',
+  'lumen.adminJobs.cronSchedule': 'Lịch chạy cron',
+  'lumen.adminJobs.disableSchedule': 'Tắt lịch chạy',
+  'lumen.adminJobs.editSchedule': 'Sửa lịch chạy',
+  'lumen.adminJobs.empty': 'Không có tác vụ nào được lên lịch.',
+  'lumen.adminJobs.enableSchedule': 'Bật lịch chạy',
+  'lumen.adminJobs.frequency.atSeconds': 'Vào giây thứ 0 và 45 mỗi phút',
+  'lumen.adminJobs.frequency.custom': 'Lịch chạy tùy chỉnh',
+  'lumen.adminJobs.frequency.daily': 'Hằng ngày lúc 01:00',
+  'lumen.adminJobs.frequency.days.few': 'Mỗi {count} ngày trong tháng',
+  'lumen.adminJobs.frequency.days.many': 'Mỗi {count} ngày trong tháng',
+  'lumen.adminJobs.frequency.days.one': 'Mỗi {count} ngày trong tháng',
+  'lumen.adminJobs.frequency.days.other': 'Mỗi {count} ngày trong tháng',
+  'lumen.adminJobs.frequency.days.two': 'Mỗi {count} ngày trong tháng',
+  'lumen.adminJobs.frequency.hours.few': 'Mỗi {count} giờ',
+  'lumen.adminJobs.frequency.hours.many': 'Mỗi {count} giờ',
+  'lumen.adminJobs.frequency.hours.one': 'Mỗi {count} giờ',
+  'lumen.adminJobs.frequency.hours.other': 'Mỗi {count} giờ',
+  'lumen.adminJobs.frequency.hours.two': 'Mỗi {count} giờ',
+  'lumen.adminJobs.frequency.label': 'Tần suất',
+  'lumen.adminJobs.frequency.minutes.few': 'Mỗi {count} phút',
+  'lumen.adminJobs.frequency.minutes.many': 'Mỗi {count} phút',
+  'lumen.adminJobs.frequency.minutes.one': 'Mỗi {count} phút',
+  'lumen.adminJobs.frequency.minutes.other': 'Mỗi {count} phút',
+  'lumen.adminJobs.frequency.minutes.two': 'Mỗi {count} phút',
+  'lumen.adminJobs.frequency.seconds.few': 'Mỗi {count} giây',
+  'lumen.adminJobs.frequency.seconds.many': 'Mỗi {count} giây',
+  'lumen.adminJobs.frequency.seconds.one': 'Mỗi {count} giây',
+  'lumen.adminJobs.frequency.seconds.other': 'Mỗi {count} giây',
+  'lumen.adminJobs.frequency.seconds.two': 'Mỗi {count} giây',
+  'lumen.adminJobs.confirmFailure':
+    'Không thể xác nhận lịch đã lưu. Hãy thử lại.',
+  'lumen.adminJobs.goBack': 'Quay lại',
+  'lumen.adminJobs.idle': 'Đang chờ',
+  'lumen.adminJobs.loading': 'Đang tải các tác vụ đã lên lịch…',
+  'lumen.adminJobs.nextRun': 'Lần chạy tiếp theo: {date}',
+  'lumen.adminJobs.refresh': 'Làm mới',
+  'lumen.adminJobs.running': 'Đang chạy',
+  'lumen.adminJobs.saveSchedule': 'Lưu lịch',
+  'lumen.adminJobs.scheduledJobs': 'tác vụ đã lên lịch',
+  'lumen.adminJobs.scheduleSaved': 'Đã lưu lịch.',
+  'lumen.adminJobs.systemCaches': 'Bộ nhớ đệm hệ thống',
+  'lumen.adminJobs.title': 'Tác vụ đã lên lịch',
+  'lumen.adminJobs.updateFailure': 'Không thể cập nhật tác vụ.',
+  'lumen.adminLogs.backToAccount': 'Quản trị',
+  'lumen.adminLogs.copyFailure': 'Không thể sao chép mục nhật ký.',
+  'lumen.adminLogs.level.debug': 'Từ mức gỡ lỗi trở lên',
+  'lumen.adminLogs.level.error': 'Chỉ lỗi',
+  'lumen.adminLogs.level.info': 'Từ mức thông tin trở lên',
+  'lumen.adminLogs.level.warn': 'Cảnh báo và lỗi',
+  'lumen.adminLogs.liveRefresh': 'Cập nhật trực tiếp',
+  'lumen.adminLogs.loading': 'Đang tải nhật ký hệ thống…',
+  'lumen.adminLogs.logLocation':
+    'Bạn cũng có thể xem các nhật ký này trực tiếp qua stdout hoặc trong tệp nhật ký:',
+  'lumen.adminLogs.nextPage': 'Trang sau',
+  'lumen.adminLogs.noResults': 'Không có nhật ký nào khớp với bộ lọc.',
+  'lumen.adminLogs.showAll': 'Hiện tất cả nhật ký',
+  'lumen.adminLogs.page': 'Trang {page}',
+  'lumen.adminLogs.pageSize': 'Số mục mỗi trang',
+  'lumen.adminLogs.previousPage': 'Trang trước',
+  'lumen.adminLogs.refresh': 'Làm mới',
+  'lumen.adminLogs.search': 'Tìm kiếm',
+  'lumen.adminLogs.systemLogs': 'nhật ký hệ thống',
+  'lumen.adminLogs.title': 'Nhật ký hệ thống',
+  'lumen.adminMediaLibraries.administration': 'Quản trị',
+  'lumen.adminMediaLibraries.audiobooks': 'Sách nói',
+  'lumen.adminMediaLibraries.automatic': 'Tự động',
+  'lumen.adminMediaLibraries.cancelScan': 'Hủy quét',
+  'lumen.adminMediaLibraries.configureServer':
+    'Hãy cấu hình máy chủ phương tiện để quản lý các thư viện trên đó.',
+  'lumen.adminMediaLibraries.disableAll': 'Tắt tất cả',
+  'lumen.adminMediaLibraries.enableAll': 'Bật tất cả',
+  'lumen.adminMediaLibraries.enableLibrary': 'Bật {name}',
+  'lumen.adminMediaLibraries.enabled': 'Đã bật',
+  'lumen.adminMediaLibraries.episodeOrder': 'Thứ tự tập',
+  'lumen.adminMediaLibraries.episodeOrderFor': 'Thứ tự tập của {name}',
+  'lumen.adminMediaLibraries.fullScan': 'Quét toàn bộ thư viện',
+  'lumen.adminMediaLibraries.libraries': 'thư viện trên máy chủ phương tiện',
+  'lumen.adminMediaLibraries.libraryType': 'Loại thư viện',
+  'lumen.adminMediaLibraries.libraryTypeFor': 'Loại thư viện của {name}',
+  'lumen.adminMediaLibraries.loadLibrariesFailure':
+    'Không thể tải thư viện trên máy chủ phương tiện',
+  'lumen.adminMediaLibraries.loadSettingsFailure':
+    'Không thể tải cài đặt máy chủ phương tiện',
+  'lumen.adminMediaLibraries.loadingLibraries': 'Đang tải thư viện…',
+  'lumen.adminMediaLibraries.loadingServer': 'Đang tải máy chủ phương tiện…',
+  'lumen.adminMediaLibraries.noLibraries':
+    'Không tìm thấy thư viện nào. Hãy làm mới danh sách thư viện sau khi cấu hình máy chủ.',
+  'lumen.adminMediaLibraries.noScan': 'Không có lượt quét nào đang chạy.',
+  'lumen.adminMediaLibraries.pageTitle': 'Thư viện trên máy chủ phương tiện',
+  'lumen.adminMediaLibraries.providerLibraries': 'Thư viện trên {provider}',
+  'lumen.adminMediaLibraries.refreshLibraries': 'Làm mới thư viện',
+  'lumen.adminMediaLibraries.scanCancelRequested': 'Đã gửi yêu cầu hủy quét.',
+  'lumen.adminMediaLibraries.scanStartRequested':
+    'Đã gửi yêu cầu bắt đầu quét.',
+  'lumen.adminMediaLibraries.scanStatus': 'trạng thái quét',
+  'lumen.adminMediaLibraries.scanStatusFailure':
+    'Không thể tải trạng thái quét',
+  'lumen.adminMediaLibraries.scanning':
+    'Đang quét{library} · {progress}/{total}',
+  'lumen.adminMediaLibraries.settings': 'cài đặt máy chủ đa phương tiện',
+  'lumen.adminMediaLibraries.settingsUpdated': 'Đã cập nhật cài đặt thư viện.',
+  'lumen.adminMediaLibraries.confirmFailure':
+    'Không thể xác nhận cài đặt thư viện đa phương tiện đã lưu. Hãy giữ nguyên trạng thái hiện tại và thử lại.',
+  'lumen.adminMediaLibraries.startScan': 'Bắt đầu quét toàn bộ',
+  'lumen.adminMediaLibraries.tautulliLoadFailure':
+    'Không thể tải cài đặt Tautulli',
+  'lumen.adminMediaLibraries.tautulliSettings': 'cài đặt Tautulli',
+  'lumen.adminMediaLibraries.type.book': 'Sách',
+  'lumen.adminMediaLibraries.type.movie': 'Phim',
+  'lumen.adminMediaLibraries.type.music': 'Âm nhạc',
+  'lumen.adminMediaLibraries.type.show': 'Loạt phim',
+  'lumen.adminMediaLibraries.typeUpdated': 'Đã cập nhật loại thư viện.',
+  'lumen.adminNetwork.ackRequired':
+    'Hãy xác nhận rằng các phiên đăng nhập qua HTTP có thể bị chặn bắt trước khi bật tính năng đăng nhập qua HTTP.',
+  'lumen.adminNetwork.clearProxyPassword': 'Xóa mật khẩu proxy đã lưu',
+  'lumen.adminNetwork.confirmFailure':
+    'Không thể xác nhận cài đặt mạng đã lưu.',
+  'lumen.adminNetwork.currentIpRequired':
+    'Hãy thêm địa chỉ IP của thiết bị bạn đang dùng vào danh sách mạng được phép trước khi bật hoặc thay đổi giới hạn này.',
+  'lumen.adminNetwork.differentHttpsPort': 'Cổng HTTPS phải khác cổng HTTP.',
+  'lumen.adminNetwork.loadFailure': 'Không thể tải cài đặt mạng',
+  'lumen.adminNetwork.loadTransportFailure': 'Không thể tải trạng thái kết nối',
+  'lumen.adminNetwork.loading': 'Đang tải cài đặt mạng…',
+  'lumen.adminNetwork.outboundProxy': 'Proxy cho kết nối đi',
+  'lumen.adminNetwork.passwordHelp': 'Để trống nếu muốn giữ mật khẩu đã lưu.',
+  'lumen.adminNetwork.proxyRequired':
+    'Hãy nhập tên máy chủ và cổng trước khi bật proxy.',
+  'lumen.adminNetwork.retry': 'Thử lại',
+  'lumen.adminNetwork.save': 'Lưu cài đặt mạng',
+  'lumen.adminNetwork.saved':
+    'Đã lưu cài đặt mạng. Hãy khởi động lại SeerrNG để áp dụng các thay đổi ảnh hưởng đến quá trình khởi động máy chủ.',
+  'lumen.adminNetwork.tlsUnavailable':
+    'Chỉ có thể thay đổi tùy chọn kết nối sau khi tải xong cài đặt khi chạy.',
+  'lumen.adminNetwork.whatNetwork': 'cài đặt mạng',
+  'lumen.adminNetwork.whatTransport': 'trạng thái kết nối',
+  'lumen.adminNotifications.allChannels': 'Tất cả kênh',
+  'lumen.adminNotifications.authentication': 'Xác thực',
+  'lumen.adminNotifications.backToAccount': 'Quản trị',
+  'lumen.adminNotifications.channelCredentialsRequired':
+    'Hãy thiết lập thông tin xác thực và đích nhận của kênh trước khi bật hoặc thử gửi thông báo.',
+  'lumen.adminNotifications.channels': 'Kênh thông báo',
+  'lumen.adminNotifications.clearField': 'Xóa {field}',
+  'lumen.adminNotifications.credentialSaved':
+    'Đã lưu thông tin xác thực. Bạn có thể nhập thông tin mới để thay thế hoặc xóa thông tin đã lưu.',
+  'lumen.adminNotifications.headerName': 'Tên tiêu đề HTTP {number}',
+  'lumen.adminNotifications.headerValue': 'Giá trị tiêu đề HTTP {number}',
+  'lumen.adminNotifications.loadChannelFailure':
+    'Không thể tải cài đặt của {channel}.',
+  'lumen.adminNotifications.loadPushoverSoundsFailure':
+    'Không thể tải âm báo Pushover.',
+  'lumen.adminNotifications.none': 'Không có',
+  'lumen.adminNotifications.notificationEvents': 'Sự kiện gửi thông báo',
+  'lumen.adminNotifications.notificationLocale': 'Ngôn ngữ thông báo',
+  'lumen.adminNotifications.retry': 'Thử lại',
+  'lumen.adminNotifications.saveChannel': 'Lưu {channel}',
+  'lumen.adminNotifications.savedValue': 'Giá trị đã lưu',
+  'lumen.adminNotifications.confirmFailure':
+    'Không thể xác nhận cài đặt thông báo đã lưu. Hãy thử lại.',
+  'lumen.adminNotifications.sendTest': 'Gửi thử qua {channel}',
+  'lumen.adminNotifications.testDeliveryWebPush':
+    'Để gửi thử, bạn cần có trình duyệt đã đăng ký nhận thông báo Web Push bằng tài khoản của mình.',
+  'lumen.adminNotifications.title': 'Thông báo của phiên bản triển khai',
+  'lumen.adminNotifications.unknownChannel': 'Kênh thông báo không xác định.',
+  'lumen.adminNotifications.validJson': 'Nhập nội dung JSON hợp lệ.',
+  'lumen.adminProwlarr.assignedCount': '{category} · Đã gán {count}',
+  'lumen.adminProwlarr.availableCategories': 'Danh mục có sẵn trong Prowlarr',
+  'lumen.adminProwlarr.backToYou': 'Quản trị',
+  'lumen.adminProwlarr.categoryIdsLabel': 'ID danh mục {category}',
+  'lumen.adminProwlarr.connectionHeading': 'Kết nối',
+  'lumen.adminProwlarr.connectionTested': 'Đã kiểm tra kết nối với Prowlarr.',
+  'lumen.adminProwlarr.coverageSummary':
+    'Có thể tìm kiếm qua {enabled} trên tổng số {total} indexer.',
+  'lumen.adminProwlarr.disabled': 'Đã tắt',
+  'lumen.adminProwlarr.indexer': 'Indexer {id}',
+  'lumen.adminProwlarr.indexerCount': '{count} indexer',
+  'lumen.adminProwlarr.invalidSettings':
+    'Kiểm tra cổng, giới hạn tìm kiếm, ID danh mục và cách gán indexer.',
+  'lumen.adminProwlarr.loadingIndexers': 'Đang tải danh sách indexer…',
+  'lumen.adminProwlarr.loadingSettings': 'Đang tải cài đặt Prowlarr…',
+  'lumen.adminProwlarr.savedApiKeyPlaceholder': 'Khóa đã lưu',
+  'lumen.adminProwlarr.searchEnabled': 'Đã bật tìm kiếm',
+  'lumen.adminProwlarr.searchLimitLabel': 'Giới hạn tìm kiếm của {indexer}',
+  'lumen.adminProwlarr.searchUnavailable': 'Không thể tìm kiếm',
+  'lumen.adminProwlarr.version': 'Phiên bản {version}.',
+  'lumen.adminReaderDelivery.connected':
+    'Đã kết nối với {provider}. Tìm thấy {count} kệ sách hiện có.',
+  'lumen.adminReaderDelivery.discardChanges': 'Bỏ thay đổi',
+  'lumen.adminReaderDelivery.field.password': 'Mật khẩu {provider}',
+  'lumen.adminReaderDelivery.bookorbitApiKey': 'Khóa API BookOrbit',
+  'lumen.adminReaderDelivery.clearBookorbitApiKey': 'Xóa khóa API BookOrbit',
+  'lumen.adminReaderDelivery.field.url': 'URL của {provider}',
+  'lumen.adminReaderDelivery.field.username': 'Tên người dùng {provider}',
+  'lumen.adminReaderDelivery.items': 'Mục',
+  'lumen.adminReaderDelivery.keepShelf': 'Giữ lại',
+  'lumen.adminReaderDelivery.koboCollection': 'Bộ sưu tập Kobo',
+  'lumen.adminReaderDelivery.koboShelf': 'Kệ sách Kobo',
+  'lumen.adminReaderDelivery.koboStatus.disabled': 'Đã tắt',
+  'lumen.adminReaderDelivery.koboStatus.error': 'Cần kiểm tra',
+  'lumen.adminReaderDelivery.koboStatus.pending': 'Đang cập nhật',
+  'lumen.adminReaderDelivery.koboStatus.ready': 'Sẵn sàng',
+  'lumen.adminReaderDelivery.komgaReader': 'Trình đọc truyện tranh Komga',
+  'lumen.adminReaderDelivery.loadSettingsFailure':
+    'Không thể tải cài đặt trình đọc',
+  'lumen.adminReaderDelivery.loadShelvesFailure':
+    'Không thể tải danh sách kệ sách được quản lý',
+  'lumen.adminReaderDelivery.loadingSettings': 'Đang tải cài đặt trình đọc…',
+  'lumen.adminReaderDelivery.loadingShelves': 'Đang tải danh sách kệ sách…',
+  'lumen.adminReaderDelivery.managedShelves': 'Kệ sách được quản lý',
+  'lumen.adminReaderDelivery.noShelves': 'Không có kệ sách nào được quản lý.',
+  'lumen.adminReaderDelivery.opdsCatalog': 'Danh mục OPDS của {provider}',
+  'lumen.adminReaderDelivery.pageTitle': 'Gửi sách đến trình đọc',
+  'lumen.adminReaderDelivery.preferences': 'Tùy chọn gửi sách',
+  'lumen.adminReaderDelivery.preferredApp': 'Ứng dụng đọc ưu tiên',
+  'lumen.adminReaderDelivery.previewMatches': 'Xem trước kết quả phù hợp',
+  'lumen.adminReaderDelivery.private': 'Riêng tư',
+  'lumen.adminReaderDelivery.removeSavedCredentials':
+    'Xóa thông tin đăng nhập {provider} đã lưu',
+  'lumen.adminReaderDelivery.removeShelf': 'Xóa kệ sách',
+  'lumen.adminReaderDelivery.removeShelfConfirmFailure':
+    'Không thể xác nhận kệ sách được quản lý đã bị xóa. Hãy giữ hộp thoại này mở và thử lại.',
+  'lumen.adminReaderDelivery.removeShelfBody':
+    'Thao tác này sẽ xóa kệ sách khỏi trình đọc. Các tệp trong thư viện vẫn được giữ lại.',
+  'lumen.adminReaderDelivery.removeShelfTitle': 'Xóa {name}?',
+  'lumen.adminReaderDelivery.removeShelfWithKobo':
+    'Thao tác này sẽ xóa kệ sách khỏi trình đọc và xóa bộ sưu tập Kobo tương ứng. Các tệp trong thư viện vẫn được giữ lại.',
+  'lumen.adminReaderDelivery.saveFailure': 'Không thể lưu cài đặt trình đọc.',
+  'lumen.adminReaderDelivery.saveSettings': 'Lưu cài đặt trình đọc',
+  'lumen.adminReaderDelivery.savedCredential': 'Thông tin đăng nhập đã lưu',
+  'lumen.adminReaderDelivery.settingsSaved': 'Đã lưu cài đặt trình đọc.',
+  'lumen.adminReaderDelivery.shared': 'Dùng chung',
+  'lumen.adminReaderDelivery.status.error': 'Cần kiểm tra',
+  'lumen.adminReaderDelivery.status.pending': 'Đang cập nhật',
+  'lumen.adminReaderDelivery.status.ready': 'Sẵn sàng',
+  'lumen.adminReaderDelivery.testGroupingAccess':
+    'Kiểm tra quyền nhóm nội dung trên {provider}',
+  'lumen.adminReaders.actionFailed':
+    'Không thể hoàn tất thao tác trên {service}.',
+  'lumen.adminReaders.apiKey': 'Khóa API',
+  'lumen.adminReaders.audiobookLibrary': 'Thư viện sách nói',
+  'lumen.adminReaders.basePath': 'Đường dẫn cơ sở',
+  'lumen.adminReaders.chooseLibrary': 'Chọn thư viện',
+  'lumen.adminReaders.confirmDisconnect': 'Ngắt kết nối với {service}?',
+  'lumen.adminReaders.confirmDisconnectAudiobookshelf':
+    'Ngắt kết nối với {service}? Thông tin về nội dung có sẵn và các liên kết phát do thư viện này cung cấp sẽ bị xóa.',
+  'lumen.adminReaders.confirmDisconnectButton': 'Xác nhận ngắt kết nối',
+  'lumen.adminReaders.connection': 'Kết nối với {service}',
+  'lumen.adminReaders.connectionVerified': 'Đã xác minh kết nối với {service}.',
+  'lumen.adminReaders.disconnect': 'Ngắt kết nối',
+  'lumen.adminReaders.disconnected': 'Đã ngắt kết nối với {service}.',
+  'lumen.adminReaders.enableLibraryScan': 'Bật quét thư viện',
+  'lumen.adminReaders.externalUrl': 'URL bên ngoài',
+  'lumen.adminReaders.hostname': 'Tên máy chủ',
+  'lumen.adminReaders.keepConnection': 'Giữ kết nối',
+  'lumen.adminReaders.loadFailed':
+    'Không thể tải thông tin kết nối với {service}.',
+  'lumen.adminReaders.loadFailureTitle': 'Không thể tải cài đặt của {service}',
+  'lumen.adminReaders.loading': 'Đang tải cài đặt của {service}…',
+  'lumen.adminReaders.noCompatibleLibraries':
+    'Không tìm thấy thư viện tương thích.',
+  'lumen.adminReaders.port': 'Cổng',
+  'lumen.adminReaders.saveChanges': 'Lưu thay đổi',
+  'lumen.adminReaders.savedKey': 'Khóa đã lưu',
+  'lumen.adminReaders.selectLibraryToScan': 'Chọn thư viện sách nói cần quét.',
+  'lumen.adminReaders.serviceName': 'Tên dịch vụ',
+  'lumen.adminReaders.settingsSaved': 'Đã lưu cài đặt của {service}.',
+  'lumen.adminReaders.testConnection': 'Kiểm tra kết nối',
+  'lumen.adminReaders.testToLoadLibraries':
+    'Kiểm tra kết nối để tải danh sách thư viện sách nói.',
+  'lumen.adminReaders.title': 'Cài đặt {service}',
+  'lumen.adminReaders.useHttps': 'Dùng HTTPS',
+  'lumen.adminRecognition.apiKey': 'Khóa API',
+  'lumen.adminRecognition.baseUrl': 'URL cơ sở',
+  'lumen.adminRecognition.discardChanges': 'Hủy thay đổi',
+  'lumen.adminRecognition.enabled': 'Bật tính năng chia sẻ để gửi yêu cầu',
+  'lumen.adminRecognition.externalConsent':
+    'Cho phép gửi ảnh tải lên đến nhà cung cấp này',
+  'lumen.adminRecognition.loadFailureTitle': 'Không thể tải cài đặt nhận diện',
+  'lumen.adminRecognition.loading': 'Đang tải cài đặt nhận diện…',
+  'lumen.adminRecognition.localOcr':
+    'Đọc chữ trong ảnh bằng tính năng nhận dạng văn bản cục bộ',
+  'lumen.adminRecognition.maxImage': 'Dung lượng ảnh tối đa (MiB)',
+  'lumen.adminRecognition.modelId': 'ID mô hình',
+  'lumen.adminRecognition.ocrAvailable': 'Có thể sử dụng Tesseract.',
+  'lumen.adminRecognition.ocrUnavailable': 'Không thể sử dụng Tesseract.',
+  'lumen.adminRecognition.pageTitle': 'Chia sẻ và nhận diện ảnh',
+  'lumen.adminRecognition.provider': 'Nhà cung cấp dịch vụ nhận diện ảnh',
+  'lumen.adminRecognition.provider.off': 'Tắt (chỉ xử lý cục bộ)',
+  'lumen.adminRecognition.provider.openai': 'Máy chủ tương thích với OpenAI',
+  'lumen.adminRecognition.removeSavedKey': 'Xóa khóa API đã lưu',
+  'lumen.adminRecognition.saveChanges': 'Lưu thay đổi',
+  'lumen.adminRecognition.saveFailure': 'Không thể lưu cài đặt nhận diện.',
+  'lumen.adminRecognition.confirmFailure':
+    'Không thể xác nhận cài đặt nhận diện đã lưu.',
+  'lumen.adminRecognition.savedCredential': 'Đã lưu',
+  'lumen.adminRecognition.sectionTitle': 'Chia sẻ để gửi yêu cầu',
+  'lumen.adminRecognition.settingsSaved': 'Đã lưu cài đặt nhận diện.',
+  'lumen.adminSettings.adminsOnly': 'Chỉ quản trị viên',
+  'lumen.adminSettings.adminsOnlyHelp':
+    'Các cài đặt này áp dụng cho tất cả người dùng Lumen.',
+  'lumen.adminSettings.allowChange': 'Cho phép người dùng thay đổi',
+  'lumen.adminSettings.alwaysOff': 'Luôn tắt',
+  'lumen.adminSettings.alwaysOn': 'Luôn bật',
+  'lumen.adminSettings.audiobookshelfAddress': 'Địa chỉ Audiobookshelf',
+  'lumen.adminSettings.audiobookshelfAddressHelp':
+    'Địa chỉ mở khi chọn “Nghe trong Audiobookshelf”',
+  'lumen.adminSettings.brandingSection': 'Logo và biểu tượng thẻ',
+  'lumen.adminSettings.checkStorage': 'Kiểm tra lại bộ nhớ',
+  'lumen.adminSettings.composeMiddle': 'cạnh',
+  'lumen.adminSettings.composePrefix': 'Compose: đặt',
+  'lumen.adminSettings.composeSuffix':
+    ', với cùng mức thụt lề. Đây không phải là biến môi trường.',
+  'lumen.adminSettings.containerIdentity':
+    'SeerrNG chạy với UID {uid} và GID {gid}.',
+  'lumen.adminSettings.copied': 'Đã sao chép lumen-config.json',
+  'lumen.adminSettings.copy': 'Sao chép',
+  'lumen.adminSettings.copyFailed':
+    'Không thể sao chép. Hãy chọn văn bản bên dưới.',
+  'lumen.adminSettings.dark': 'Tối',
+  'lumen.adminSettings.defaultsSection': 'Mặc định cho mọi người',
+  'lumen.adminSettings.device': 'Thiết bị',
+  'lumen.adminSettings.download': 'Tải xuống lumen-config.json',
+  'lumen.adminSettings.draftRetained':
+    'Bản nháp vẫn ở đây trong lúc bạn kiểm tra.',
+  'lumen.adminSettings.fileReadFailed': 'Không thể đọc tệp.',
+  'lumen.adminSettings.followSeerr': 'Theo SeerrNG',
+  'lumen.adminSettings.fullSeerrAddress': 'Địa chỉ SeerrNG đầy đủ',
+  'lumen.adminSettings.fullSeerrAddressHelp':
+    'Địa chỉ mở khi chọn “Mở SeerrNG đầy đủ”',
+  'lumen.adminSettings.iconManualHelp':
+    'PNG hoặc SVG, ví dụ: /branding/icon.png',
+  'lumen.adminSettings.iconUploadCompanion':
+    'Ảnh PNG hoặc SVG hình vuông: tải ảnh lên hoặc dùng địa chỉ như /branding/icon.png',
+  'lumen.adminSettings.iconUploadEmbedded':
+    'Ảnh PNG, JPEG hoặc WebP hình vuông: tải ảnh lên hoặc dùng địa chỉ ảnh',
+  'lumen.adminSettings.imageDraftAdded': 'Đã thêm ảnh vào bản nháp.',
+  'lumen.adminSettings.imageSaveSuccess':
+    'Đã tải {asset} lên và lưu cho mọi người.',
+  'lumen.adminSettings.imageTooLarge': 'Chọn ảnh có dung lượng tối đa 2 MB.',
+  'lumen.adminSettings.import': 'Nhập lumen-config.json',
+  'lumen.adminSettings.importLoaded':
+    'Đã nạp cấu hình vào bản nháp. Hãy xem lại trước khi lưu.',
+  'lumen.adminSettings.importTooLarge':
+    'Chọn tệp cấu hình Lumen có dung lượng tối đa 64 KiB.',
+  'lumen.adminSettings.introApply':
+    'Mọi người sẽ thấy thay đổi vào lần tiếp theo mở Lumen. Không ai có thể thay đổi tùy chọn “Luôn bật” hoặc “Luôn tắt” trên trang Bạn của mình. Các tùy chọn còn lại chỉ là thiết lập mặc định ban đầu.',
+  'lumen.adminSettings.introReadOnly':
+    'Để lưu hoặc tải lên, bộ nhớ lưu trữ phải cho phép ghi. Bạn vẫn có thể tải xuống phần cài đặt của mình.',
+  'lumen.adminSettings.introReady':
+    'Chọn thiết lập áp dụng cho mọi người, rồi chọn',
+  'lumen.adminSettings.kavitaAddress': 'Địa chỉ Kavita',
+  'lumen.adminSettings.kavitaAddressHelp':
+    'Địa chỉ mà nút “Đọc trong Kavita” mở. Để trống để dùng địa chỉ Kavita của SeerrNG',
+  'lumen.adminSettings.light': 'Sáng',
+  'lumen.adminSettings.loadFailed':
+    'Không tải được cài đặt hiện tại. Tính năng lưu và tải lên đã bị tắt để tránh ghi đè lên cài đặt mà trang này chưa đọc được.',
+  'lumen.adminSettings.loading': 'Đang tải cài đặt hiện tại…',
+  'lumen.adminSettings.logo': 'Logo',
+  'lumen.adminSettings.logoAddress': 'Địa chỉ logo',
+  'lumen.adminSettings.logoManualHelp':
+    'Ảnh vuông, ví dụ /branding/logo.png (gắn thư mục branding) hoặc địa chỉ https',
+  'lumen.adminSettings.logoPreview': 'Xem trước logo',
+  'lumen.adminSettings.logoShape': 'Hình dạng logo',
+  'lumen.adminSettings.logoShapeHelp':
+    'Cách đóng khung logo bên cạnh tên. “Giữ nguyên ảnh” giữ nguyên độ trong suốt và chiều rộng của ảnh, không cắt xén.',
+  'lumen.adminSettings.logoUploadHelp':
+    'Dùng ảnh vuông: tải ảnh lên hoặc nhập địa chỉ như /branding/logo.png hay https://…',
+  'lumen.adminSettings.mediaServer': 'Máy chủ phương tiện',
+  'lumen.adminSettings.mediaServerHelp':
+    'Tên dùng trong mọi nhãn và trên nút đăng nhập. SeerrNG báo máy chủ là {server}.',
+  'lumen.adminSettings.mediaServerName': 'Tên máy chủ phương tiện',
+  'lumen.adminSettings.mediaServerNameHelp':
+    'Thay “{product}” ở mọi nơi: “Có trên …”, “Xem trên …”, bộ lọc và phần đăng nhập. Để trống để giữ nguyên tên.',
+  'lumen.adminSettings.missingBrandingPrefix': 'Tải tệp đi kèm',
+  'lumen.adminSettings.missingBrandingSuffix':
+    'lên ở định dạng PNG, JPEG hoặc WebP trước khi lưu.',
+  'lumen.adminSettings.name': 'Tên',
+  'lumen.adminSettings.nameHelp':
+    'Hiển thị cạnh logo và trên thẻ trình duyệt. Để trống để ẩn tên.',
+  'lumen.adminSettings.offCanChange': 'Tắt (mọi người có thể bật)',
+  'lumen.adminSettings.onCanChange': 'Bật (mọi người có thể tắt)',
+  'lumen.adminSettings.preview': 'Xem trước',
+  'lumen.adminSettings.requestDefaultsLink': 'Mặc định cho yêu cầu',
+  'lumen.adminSettings.requestSettingsHelp':
+    'Đây là cài đặt máy chủ SeerrNG áp dụng cho mọi người.',
+  'lumen.adminSettings.requestSettingsSummary':
+    'Quy tắc về 4K, yêu cầu một phần loạt phim và yêu cầu theo tập',
+  'lumen.adminSettings.requestSettingsTitle':
+    'Cài đặt yêu cầu cho phiên bản này',
+  'lumen.adminSettings.reading': 'Đang đọc…',
+  'lumen.adminSettings.saveFailed': 'Không lưu được',
+  'lumen.adminSettings.saveForEveryone': 'Lưu cho mọi người',
+  'lumen.adminSettings.saveLoadTitle':
+    'Cần tải cài đặt hiện tại trước khi lưu. Xem thông báo ở trên.',
+  'lumen.adminSettings.saveStorageTitle':
+    'Để lưu, bộ nhớ lưu trữ phải cho phép ghi. Xem thông báo về bộ nhớ ở trên.',
+  'lumen.adminSettings.saveSuccess':
+    'Đã lưu. Thay đổi sẽ áp dụng cho mọi người vào lần tiếp theo họ mở Lumen.',
+  'lumen.adminSettings.saving': 'Đang lưu…',
+  'lumen.adminSettings.shape.asUploaded': 'Giữ nguyên ảnh',
+  'lumen.adminSettings.shape.circle': 'Hình tròn',
+  'lumen.adminSettings.shape.roundedSquare': 'Hình vuông bo góc',
+  'lumen.adminSettings.signInButtons': 'Nút (Tiếp tục với …)',
+  'lumen.adminSettings.signInForm': 'Biểu mẫu tên người dùng và mật khẩu',
+  'lumen.adminSettings.signInHelp':
+    'Với Jellyfin và Emby, hiển thị ngay ô tên người dùng và mật khẩu mà không nêu tên máy chủ đa phương tiện. Nếu dùng nút, mỗi thiết bị sẽ mở phương thức đăng nhập đã dùng lần trước.',
+  'lumen.adminSettings.signInPage': 'Trang đăng nhập',
+  'lumen.adminSettings.showFullSeerrHelp':
+    'Hiển thị nút mở giao diện đầy đủ của SeerrNG trên trang đăng nhập. Tắt tùy chọn này để người dùng tiếp tục dùng Lumen.',
+  'lumen.adminSettings.showFullSeerr': 'Hiện nút Mở SeerrNG đầy đủ',
+  'lumen.adminSettings.signInSection': 'Đăng nhập và máy chủ đa phương tiện',
+  'lumen.adminSettings.storageIncluded':
+    'Lumen đi kèm không thể lưu cài đặt. Kiểm tra xem ổ lưu cấu hình của SeerrNG có cho phép ghi không.',
+  'lumen.adminSettings.storageMissing':
+    'Gắn một thư mục có quyền ghi trên máy chủ vào /lumen-data để bật tính năng Lưu và Tải lên.',
+  'lumen.adminSettings.storageReadOnly':
+    'Lumen không thể ghi vào /lumen-data. Hãy gắn thư mục ở chế độ đọc/ghi và đặt chủ sở hữu của thư mục trên máy chủ thành UID:GID {uid}:{gid}.',
+  'lumen.adminSettings.storageUnknown':
+    'Không thể kiểm tra bộ nhớ lưu trữ của Lumen. Hãy xem nhật ký container rồi thử lại.',
+  'lumen.adminSettings.switch.books': 'Hiện sách và sách nói',
+  'lumen.adminSettings.switch.narrators': 'Chọn người đọc sách nói',
+  'lumen.adminSettings.switch.quickRequest': 'Yêu cầu nhanh ngay trên áp phích',
+  'lumen.adminSettings.switch.requestOptions':
+    'Cho quản trị viên chọn máy chủ và thư mục khi yêu cầu nhanh',
+  'lumen.adminSettings.switch.wholeSeries': 'Mặc định yêu cầu cả loạt phim',
+  'lumen.adminSettings.tabIcon': 'Biểu tượng thẻ',
+  'lumen.adminSettings.tabIconAddress': 'Địa chỉ biểu tượng thẻ',
+  'lumen.adminSettings.theme': 'Giao diện',
+  'lumen.adminSettings.title': 'Trải nghiệm thành viên',
+  'lumen.adminSettings.tryAgain': 'Thử lại',
+  'lumen.adminSettings.upload': 'Tải lên',
+  'lumen.adminSettings.uploadFailed': 'Không thể tải lên',
+  'lumen.adminSettings.uploadLogo': 'Tải logo lên',
+  'lumen.adminSettings.uploadTabIcon': 'Tải biểu tượng thẻ lên',
+  'lumen.adminSettings.uploadUnavailable':
+    'Để tải lên, cần có bộ nhớ lưu trữ cho phép ghi và cài đặt hiện tại. Xem thông báo ở trên.',
+  'lumen.adminSettings.uploading': 'Đang tải lên…',
+  'lumen.adminSettings.you': 'Bạn',
+  'lumen.adminSwipe.pageTitle': 'Cài đặt Vuốt',
+  'lumen.adminUrlConnection.actionFailure':
+    'Không thể hoàn tất thao tác với {provider}.',
+  'lumen.adminUrlConnection.apiKey': 'Khóa API',
+  'lumen.adminUrlConnection.confirmDisconnect': 'Xác nhận ngắt kết nối',
+  'lumen.adminUrlConnection.connectionVerified':
+    'Đã xác minh kết nối với {provider}.',
+  'lumen.adminUrlConnection.disconnect': 'Ngắt kết nối',
+  'lumen.adminUrlConnection.disconnectConfirm': 'Ngắt kết nối với {provider}?',
+  'lumen.adminUrlConnection.disconnectWithScans':
+    'Ngắt kết nối với {provider} và dừng các lần quét thư viện sau này?',
+  'lumen.adminUrlConnection.disconnected': 'Đã ngắt kết nối với {provider}.',
+  'lumen.adminUrlConnection.enableLibraryScan': 'Bật quét thư viện',
+  'lumen.adminUrlConnection.keepConnection': 'Giữ kết nối',
+  'lumen.adminUrlConnection.loadFailure': 'Không thể tải kết nối {provider}.',
+  'lumen.adminUrlConnection.loadFailureTitle':
+    'Không thể tải cài đặt {provider}',
+  'lumen.adminUrlConnection.loading': 'Đang tải cài đặt {provider}…',
+  'lumen.adminUrlConnection.pageTitle': 'Cài đặt {provider}',
+  'lumen.adminUrlConnection.password': 'Mật khẩu',
+  'lumen.adminUrlConnection.saveChanges': 'Lưu thay đổi',
+  'lumen.adminUrlConnection.savedCredential': 'Thông tin xác thực đã lưu',
+  'lumen.adminUrlConnection.sectionTitle': 'Kết nối {provider}',
+  'lumen.adminUrlConnection.serverUrl': 'URL máy chủ',
+  'lumen.adminUrlConnection.settingsSaved': 'Đã lưu cài đặt {provider}.',
+  'lumen.adminUrlConnection.testConnection': 'Kiểm tra kết nối',
+  'lumen.adminUrlConnection.username': 'Tên người dùng',
+  'lumen.adminUsers.allUsers': 'Tất cả người dùng',
+  'lumen.adminUsers.ascending': 'Tăng dần',
+  'lumen.adminUsers.backToAccount': 'Quản trị',
+  'lumen.adminUsers.cancel': 'Hủy',
+  'lumen.adminUsers.createFailure': 'Không thể tạo tài khoản.',
+  'lumen.adminUsers.createConfirmFailure':
+    'Máy chủ chưa xác nhận việc tạo tài khoản mới. Hãy giữ biểu mẫu này mở và thử lại.',
+  'lumen.adminUsers.createLocalUser': 'Tạo người dùng cục bộ',
+  'lumen.adminUsers.createUser': 'Tạo người dùng',
+  'lumen.adminUsers.created': 'Đã tạo {name}.',
+  'lumen.adminUsers.creating': 'Đang tạo…',
+  'lumen.adminUsers.deleteFailure': 'Không thể xóa tài khoản.',
+  'lumen.adminUsers.deleteConfirmFailure':
+    'Máy chủ chưa xác nhận việc xóa tài khoản này. Hãy giữ hộp thoại này mở và thử lại.',
+  'lumen.adminUsers.deleteTitle': 'Xóa {name}?',
+  'lumen.adminUsers.deleteUser': 'Xóa người dùng',
+  'lumen.adminUsers.deleteWarning':
+    'Thao tác này sẽ xóa vĩnh viễn tài khoản và lịch sử yêu cầu của tài khoản đó.',
+  'lumen.adminUsers.deleted': 'Đã xóa {name}.',
+  'lumen.adminUsers.descending': 'Giảm dần',
+  'lumen.adminUsers.editProfile': 'Chỉnh sửa hồ sơ',
+  'lumen.adminUsers.email': 'Email',
+  'lumen.adminUsers.emailRequired': 'Nhập địa chỉ email.',
+  'lumen.adminUsers.emailSetupLink': 'Gửi liên kết đặt mật khẩu qua email',
+  'lumen.adminUsers.empty': 'Không tìm thấy người dùng phù hợp.',
+  'lumen.adminUsers.episodeQueue': 'Hàng đợi tập phim',
+  'lumen.adminUsers.importUsers': 'Nhập người dùng từ {provider}',
+  'lumen.adminUsers.invalidUserId': 'ID người dùng không hợp lệ.',
+  'lumen.adminUsers.keepUser': 'Giữ người dùng',
+  'lumen.adminUsers.linkedAccounts': 'Tài khoản liên kết',
+  'lumen.adminUsers.loading': 'Đang tải danh sách người dùng…',
+  'lumen.adminUsers.manage': 'Quản lý',
+  'lumen.adminUsers.manageUser': 'Quản lý {name}',
+  'lumen.adminUsers.maturityLimits': 'Giới hạn độ tuổi',
+  'lumen.adminUsers.mediaCategories': 'Danh mục phương tiện',
+  'lumen.adminUsers.nextPage': 'Trang sau',
+  'lumen.adminUsers.notificationSettings': 'Cài đặt thông báo',
+  'lumen.adminUsers.notificationsLoading': 'Đang tải cài đặt thông báo…',
+  'lumen.adminUsers.page': 'Trang {page}',
+  'lumen.adminUsers.password': 'Mật khẩu',
+  'lumen.adminUsers.permissions': 'Quyền hạn',
+  'lumen.adminUsers.previousPage': 'Trang trước',
+  'lumen.adminUsers.profile': 'hồ sơ',
+  'lumen.adminUsers.profileLoading': 'Đang tải hồ sơ…',
+  'lumen.adminUsers.profileSaveFailure': 'Không thể lưu hồ sơ.',
+  'lumen.adminUsers.profileSaved': 'Đã lưu hồ sơ.',
+  'lumen.adminUsers.refresh': 'Làm mới',
+  'lumen.adminUsers.requestCount': '{count} yêu cầu',
+  'lumen.adminUsers.requestCount.zero': '{count} yêu cầu',
+  'lumen.adminUsers.requestCount.one': '{count} yêu cầu',
+  'lumen.adminUsers.requestCount.two': '{count} yêu cầu',
+  'lumen.adminUsers.requestCount.few': '{count} yêu cầu',
+  'lumen.adminUsers.requestCount.many': '{count} yêu cầu',
+  'lumen.adminUsers.requestCount.other': '{count} yêu cầu',
+  'lumen.adminUsers.requestQuotas': 'Hạn mức yêu cầu',
+  'lumen.adminUsers.requests': 'Yêu cầu',
+  'lumen.adminUsers.role.administrator': 'Quản trị viên',
+  'lumen.adminUsers.role.member': 'Thành viên',
+  'lumen.adminUsers.role.owner': 'Chủ sở hữu',
+  'lumen.adminUsers.role.userManager': 'Người quản lý người dùng',
+  'lumen.adminUsers.saveProfile': 'Lưu hồ sơ',
+  'lumen.adminUsers.search': 'Tìm kiếm',
+  'lumen.adminUsers.searchUsers': 'Tìm người dùng',
+  'lumen.adminUsers.setLocalPassword': 'Đặt mật khẩu cục bộ',
+  'lumen.adminUsers.setupLinkRequirement':
+    'Để dùng liên kết thiết lập, cần có URL ứng dụng và bật thông báo qua email.',
+  'lumen.adminUsers.signInLinks': 'Liên kết đăng nhập',
+  'lumen.adminUsers.sort.created': 'Ngày thêm',
+  'lumen.adminUsers.sort.displayname': 'Tên',
+  'lumen.adminUsers.sort.requests': 'Số yêu cầu',
+  'lumen.adminUsers.sort.role': 'Vai trò',
+  'lumen.adminUsers.sort.updated': 'Cập nhật lần cuối',
+  'lumen.adminUsers.sort.usertype': 'Loại tài khoản',
+  'lumen.adminUsers.sortBy': 'Sắp xếp theo',
+  'lumen.adminUsers.sortDirection': 'Thứ tự sắp xếp',
+  'lumen.adminUsers.title': 'Người dùng',
+  'lumen.adminUsers.tvRequestAccess': 'Quyền yêu cầu loạt phim',
+  'lumen.adminUsers.username': 'Tên người dùng',
+  'lumen.adminUsers.usernameRequired': 'Hãy nhập tên người dùng.',
+  'lumen.adminUsers.users': 'người dùng',
+  'lumen.adminUsers.viewRequests': 'Xem yêu cầu của {name}',
+  'lumen.adminUsers.viewWatchlist': 'Xem danh sách muốn xem của {name}',
+  'lumen.adminUsers.watchlist': 'Danh sách muốn xem',
+  'lumen.associations.allRelationships': 'Tất cả mối liên hệ',
+  'lumen.associations.backToDetails': 'Quay lại chi tiết',
+  'lumen.associations.collectionPartial':
+    'Không thể kiểm tra một số mục trong bộ sưu tập. Hãy thử lại.',
+  'lumen.associations.collectionPartialTitle':
+    'Không thể tải một số mối liên hệ.',
+  'lumen.associations.collectionTitle': 'Mối liên hệ trong bộ sưu tập',
+  'lumen.associations.collectionWhat': 'mối liên hệ trong bộ sưu tập',
+  'lumen.associations.edge.recommended': 'Được đề xuất',
+  'lumen.associations.edge.sharedGenre': 'Cùng thể loại',
+  'lumen.associations.edge.sharedPerson': 'Có người tham gia chung',
+  'lumen.associations.edge.similar': 'Tương tự',
+  'lumen.associations.empty': 'Không tìm thấy mối liên hệ nào.',
+  'lumen.associations.graph': 'Sơ đồ',
+  'lumen.associations.graphFor': 'Các mối liên hệ của {title}',
+  'lumen.associations.graphRegion': 'Sơ đồ mối liên hệ',
+  'lumen.associations.invalidTitle': 'Tiêu đề của mục liên quan không hợp lệ.',
+  'lumen.associations.list': 'Danh sách',
+  'lumen.associations.loadError': 'Không thể tải các mối liên hệ. Hãy thử lại.',
+  'lumen.associations.loadFailed': 'Không thể tải các mối liên hệ',
+  'lumen.associations.loading': 'Đang tải các mối liên hệ…',
+  'lumen.associations.reason.alsoByAuthor': 'Cũng của {authorName}',
+  'lumen.associations.reason.nearbyListenerOverlap':
+    'Trùng nhóm người nghe ở khu vực lân cận',
+  'lumen.associations.reason.oftenRecommended':
+    'Thường được đề xuất cùng mục này',
+  'lumen.associations.reason.personAlsoMakesMusic':
+    '{personName} cũng làm nhạc',
+  'lumen.associations.reason.personAppearsInThis':
+    '{personName} xuất hiện trong tác phẩm này',
+  'lumen.associations.reason.personConnectedToThis':
+    '{personName} có liên quan đến tác phẩm này',
+  'lumen.associations.reason.personScoredThis':
+    '{personName} soạn nhạc nền cho tác phẩm này',
+  'lumen.associations.reason.personWorkedOnSound':
+    '{personName} phụ trách phần âm thanh',
+  'lumen.associations.reason.personWorkedOnThis':
+    '{personName} tham gia thực hiện tác phẩm này',
+  'lumen.associations.reason.sameAuthor': 'Cùng tác giả',
+  'lumen.associations.reason.sharesGenre': 'Cùng thể loại {genre}',
+  'lumen.associations.reason.similarArtist': 'Nghệ sĩ tương tự',
+  'lumen.associations.reason.similarToneAudience':
+    'Phong cách và đối tượng khán giả tương tự',
+  'lumen.associations.relationship': 'Mối liên hệ',
+  'lumen.associations.selectNode':
+    'Chọn một nút để xem vì sao mục đó có liên quan.',
+  'lumen.associations.title': 'Mối liên hệ',
+  'lumen.associations.titleFor': 'Mối liên hệ của {title}',
+  'lumen.associations.view': 'Chế độ xem mối liên hệ',
+  'lumen.associations.what': 'mối liên hệ',
+  'lumen.automaticBlocklist.confirmFailure':
+    'Không thể xác nhận cài đặt danh sách chặn đã lưu.',
+  'lumen.automaticBlocklist.findKeywords': 'Tìm từ khóa để chặn',
+  'lumen.automaticBlocklist.genreId': 'Thể loại #{id}',
+  'lumen.automaticBlocklist.genres': 'thể loại',
+  'lumen.automaticBlocklist.keywordHelp':
+    'Nhập tối đa 100 ID, phân cách bằng dấu phẩy.',
+  'lumen.automaticBlocklist.keywordSearch': 'Tìm từ khóa để chặn',
+  'lumen.automaticBlocklist.keywords': 'ID từ khóa TMDB trong danh sách chặn',
+  'lumen.automaticBlocklist.loading':
+    'Đang tải cài đặt danh sách chặn tự động…',
+  'lumen.automaticBlocklist.movieGenres': 'Thể loại phim trong danh sách chặn',
+  'lumen.automaticBlocklist.pageLimit':
+    'Giới hạn số trang cho mỗi thẻ hoặc thể loại trong danh sách chặn',
+  'lumen.automaticBlocklist.pageLimitHelp': 'Nhập số nguyên từ 0 đến 250.',
+  'lumen.automaticBlocklist.save': 'Lưu cài đặt danh sách chặn tự động',
+  'lumen.automaticBlocklist.saveFailure':
+    'Không thể lưu cài đặt danh sách chặn tự động.',
+  'lumen.automaticBlocklist.saved': 'Đã lưu cài đặt danh sách chặn tự động.',
+  'lumen.automaticBlocklist.settings': 'cài đặt danh sách chặn tự động',
+  'lumen.automaticBlocklist.title': 'Danh sách chặn tự động',
+  'lumen.automaticBlocklist.tvGenres':
+    'Thể loại loạt phim trong danh sách chặn',
+  'lumen.blocklist.action.add': 'Thêm vào danh sách chặn',
+  'lumen.blocklist.action.addBody': 'Các yêu cầu mới cho “{title}” sẽ bị chặn.',
+  'lumen.blocklist.action.addQuestion': 'Thêm vào danh sách chặn?',
+  'lumen.blocklist.action.added': 'Đã thêm vào danh sách chặn.',
+  'lumen.blocklist.action.changeUnconfirmed':
+    'Không thể xác nhận thay đổi trong danh sách chặn. Thông tin về mục này sẽ được tải lại.',
+  'lumen.blocklist.action.fallbackTitle': 'Mục này',
+  'lumen.blocklist.action.remove': 'Gỡ khỏi danh sách chặn',
+  'lumen.blocklist.action.removeBody':
+    'Bạn có thể yêu cầu lại “{title}” sau khi gỡ khỏi danh sách chặn.',
+  'lumen.blocklist.action.removeQuestion': 'Gỡ khỏi danh sách chặn?',
+  'lumen.blocklist.action.removed': 'Đã gỡ khỏi danh sách chặn.',
+  'lumen.blocklist.action.retryCheck': 'Kiểm tra lại danh sách chặn',
+  'lumen.blocklist.confirmRemove': 'Gỡ khỏi danh sách chặn',
+  'lumen.blocklist.label.filter': 'Nguồn',
+  'lumen.blocklist.label.mediaType': 'Loại phương tiện',
+  'lumen.blocklist.label.sort': 'Sắp xếp theo',
+  'lumen.blocklist.label.sortDirection': 'Thứ tự sắp xếp',
+  'lumen.blocklist.label.timeFrame': 'Khoảng thời gian',
+  'lumen.blocklist.loading': 'Đang tải danh sách chặn…',
+  'lumen.blocklist.media.book': 'Sách',
+  'lumen.blocklist.media.comic': 'Truyện tranh',
+  'lumen.blocklist.media.magazine': 'Tạp chí',
+  'lumen.blocklist.media.movie': 'Phim',
+  'lumen.blocklist.media.music': 'Âm nhạc',
+  'lumen.blocklist.media.tv': 'Loạt phim',
+  'lumen.blocklist.nextPage': 'Trang sau',
+  'lumen.blocklist.noMatches': 'Không có mục nào phù hợp với chế độ xem này.',
+  'lumen.blocklist.option.filter.all': 'Tất cả nguồn',
+  'lumen.blocklist.option.filter.blocklistedGenres':
+    'Tự động chặn theo thể loại',
+  'lumen.blocklist.option.filter.blocklistedTags': 'Tự động chặn theo thẻ',
+  'lumen.blocklist.option.filter.manual': 'Thủ công',
+  'lumen.blocklist.option.mediaType.all': 'Tất cả loại phương tiện',
+  'lumen.blocklist.option.mediaType.book': 'Sách',
+  'lumen.blocklist.option.mediaType.comic': 'Truyện tranh',
+  'lumen.blocklist.option.mediaType.magazine': 'Tạp chí',
+  'lumen.blocklist.option.mediaType.movie': 'Phim',
+  'lumen.blocklist.option.mediaType.music': 'Âm nhạc',
+  'lumen.blocklist.option.mediaType.tv': 'Loạt phim',
+  'lumen.blocklist.option.sort.date': 'Ngày thêm',
+  'lumen.blocklist.option.sort.mediaType': 'Loại phương tiện',
+  'lumen.blocklist.option.sort.title': 'Tiêu đề',
+  'lumen.blocklist.option.sortDirection.asc': 'Tăng dần',
+  'lumen.blocklist.option.sortDirection.desc': 'Giảm dần',
+  'lumen.blocklist.option.timeFrame.14d': '14 ngày qua',
+  'lumen.blocklist.option.timeFrame.30d': '30 ngày qua',
+  'lumen.blocklist.option.timeFrame.6m': '6 tháng qua',
+  'lumen.blocklist.option.timeFrame.7d': '7 ngày qua',
+  'lumen.blocklist.option.timeFrame.all': 'Mọi thời điểm',
+  'lumen.blocklist.page': 'Trang {page}',
+  'lumen.blocklist.pages': 'Các trang của danh sách chặn',
+  'lumen.blocklist.previousPage': 'Trang trước',
+  'lumen.blocklist.removalUnconfirmed':
+    'Không thể xác nhận mục đã được gỡ. Hãy kiểm tra danh sách chặn trước khi thử lại.',
+  'lumen.blocklist.remove': 'Gỡ',
+  'lumen.blocklist.removeBody': 'Sau khi gỡ, bạn có thể yêu cầu lại mục này.',
+  'lumen.blocklist.removeBodyTitle':
+    'Sau khi gỡ, bạn có thể yêu cầu lại “{title}”.',
+  'lumen.blocklist.removeEntry': 'Gỡ {title} khỏi danh sách chặn',
+  'lumen.blocklist.removeQuestion': 'Gỡ khỏi danh sách chặn?',
+  'lumen.blocklist.removed': 'Đã gỡ khỏi danh sách chặn.',
+  'lumen.blocklist.search': 'Tìm kiếm',
+  'lumen.blocklist.searchLabel': 'Tìm trong danh sách chặn',
+  'lumen.blocklist.searchPlaceholder': 'Tìm trong danh sách chặn',
+  'lumen.blocklist.serviceName': 'danh sách chặn',
+  'lumen.blocklist.source.genres': 'Tự động theo thể loại',
+  'lumen.blocklist.source.manual': 'Thủ công',
+  'lumen.blocklist.source.tags': 'Tự động theo thẻ',
+  'lumen.blocklist.title': 'Danh sách chặn',
+  'lumen.bookDetail.allNarrationsOwned':
+    'Mọi bản đọc có thể yêu cầu đều đã có trong thư viện hoặc đang được thêm.',
+  'lumen.bookDetail.anyEnglishNarrator': 'Giọng đọc tiếng Anh bất kỳ',
+  'lumen.bookDetail.approveFailed': 'Không thể duyệt yêu cầu',
+  'lumen.bookDetail.approveRequest': 'Duyệt yêu cầu',
+  'lumen.bookDetail.approving': 'Đang duyệt…',
+  'lumen.bookDetail.audiobook': 'Sách nói',
+  'lumen.bookDetail.audiobookOnly':
+    'ChaptarrNG chỉ ghi nhận sách này ở dạng sách nói.',
+  'lumen.bookDetail.bestUnabridgedRecording':
+    'Ứng dụng sẽ lấy bản thu đầy đủ tốt nhất hiện có.',
+  'lumen.bookDetail.blocklisted': 'Đã chặn',
+  'lumen.bookDetail.cannotRequestYet': 'Chưa thể yêu cầu',
+  'lumen.bookDetail.chooseAdditionalNarrator':
+    'Bạn đã có sách nói này. Hãy chọn người đọc khác để thêm một bản riêng mà không thay thế bản hiện có.',
+  'lumen.bookDetail.chooseNarrator': 'Chọn người đọc',
+  'lumen.bookDetail.detailsUnknown': 'Chưa rõ chi tiết',
+  'lumen.bookDetail.ebook': 'Sách điện tử',
+  'lumen.bookDetail.ebookFormatHelp': 'EPUB, dùng được với Kindle',
+  'lumen.bookDetail.ebookInAudiobookshelf':
+    'Sách điện tử sẽ có trong Audiobookshelf ở định dạng EPUB. Bạn có thể đọc ngay hoặc gửi sang Kindle.',
+  'lumen.bookDetail.englishRecordingOne': '{count} bản thu tiếng Anh',
+  'lumen.bookDetail.englishRecordings': '{count} bản thu tiếng Anh',
+  'lumen.bookDetail.fastestRecording':
+    'Nhanh nhất. Ứng dụng sẽ lấy bản tốt nhất tìm được.',
+  'lumen.bookDetail.firstPublished': 'Xuất bản lần đầu',
+  'lumen.bookDetail.followNewReleases': 'Theo dõi ấn phẩm mới',
+  'lumen.bookDetail.fullCast': 'Đầy đủ dàn diễn viên',
+  'lumen.bookDetail.inYourLibrary': 'Có trong thư viện của bạn',
+  'lumen.bookDetail.listenDuration': 'Nghe trong {duration}',
+  'lumen.bookDetail.listenInAudiobookshelf': 'Nghe trên Audiobookshelf',
+  'lumen.bookDetail.listeningTime': 'Thời lượng nghe',
+  'lumen.bookDetail.lookingUpRecordings': 'Đang tìm bản thu…',
+  'lumen.bookDetail.narrationCount': '{count} bản đọc{duration}',
+  'lumen.bookDetail.narrationCountOne': '{count} bản đọc{duration}',
+  'lumen.bookDetail.narrations': 'Các bản đọc',
+  'lumen.bookDetail.narrator': 'Người đọc',
+  'lumen.bookDetail.narratorLoadError':
+    'Không thể tải thông tin người đọc ({error}). Bạn vẫn có thể yêu cầu bản thu âm tốt nhất hiện có.',
+  'lumen.bookDetail.narratorNotListed': 'Không có thông tin người đọc',
+  'lumen.bookDetail.noEbookEdition': 'Không tìm thấy phiên bản sách điện tử',
+  'lumen.bookDetail.noEnglishNarrations':
+    'Không tìm thấy bản thu âm tiếng Anh nào có thông tin người đọc. Nếu gửi yêu cầu, bạn sẽ nhận được bản thu âm tiếng Anh tốt nhất hiện có.',
+  'lumen.bookDetail.noNarratorDetails':
+    'Mục này không có thông tin người đọc. Nếu gửi yêu cầu, bạn sẽ nhận được bản thu âm tiếng Anh tốt nhất hiện có.',
+  'lumen.bookDetail.openLibrary': 'Open Library',
+  'lumen.bookDetail.playsInAudiobookshelf': 'Phát trong Audiobookshelf',
+  'lumen.bookDetail.readInAudiobookshelf': 'Đọc trong Audiobookshelf',
+  'lumen.bookDetail.recommended': 'Đề xuất',
+  'lumen.bookDetail.requestAnotherNarrator':
+    'Yêu cầu người đọc khác · {narrator}',
+  'lumen.bookDetail.requestApproved': 'Yêu cầu đã được duyệt',
+  'lumen.bookDetail.requestAudiobook': 'Yêu cầu sách nói',
+  'lumen.bookDetail.requestEbook': 'Yêu cầu sách điện tử',
+  'lumen.bookDetail.requestFailed': 'Gửi yêu cầu thất bại',
+  'lumen.bookDetail.requestNarrator': 'Yêu cầu · {narrator}',
+  'lumen.bookDetail.requested': 'Đã yêu cầu {title} · {format}',
+  'lumen.bookDetail.requestedSeparateCopy':
+    'Đã yêu cầu {title} · {narrator}. Bản này sẽ được thêm riêng.',
+  'lumen.bookDetail.requestedStatus': 'Đã yêu cầu',
+  'lumen.bookDetail.seeAudiobook': 'Xem sách nói',
+  'lumen.bookDetail.series': 'Bộ sách',
+  'lumen.bookDetail.subjects': 'Chủ đề',
+  'lumen.bookDetail.thisBook': 'cuốn sách này',
+  'lumen.bookSeries.allFormats': 'Tất cả định dạng',
+  'lumen.bookSeries.approve': 'Duyệt',
+  'lumen.bookSeries.audiobooks': 'Sách nói',
+  'lumen.bookSeries.backToRequests': 'Về trang yêu cầu',
+  'lumen.bookSeries.catalog': 'Danh mục',
+  'lumen.bookSeries.catalogLoadFailed': 'Không thể tải danh mục bộ sách',
+  'lumen.bookSeries.catalogLoading': 'Đang tải danh mục bộ sách…',
+  'lumen.bookSeries.catalogTitle': 'Danh mục bộ sách',
+  'lumen.bookSeries.catalogTruncated':
+    'Chỉ có thể tìm mục phù hợp trong một phần danh mục này.',
+  'lumen.bookSeries.catalogWhat': 'danh mục bộ sách',
+  'lumen.bookSeries.decline': 'Từ chối',
+  'lumen.bookSeries.destinationUnavailable':
+    'Đích đến ban đầu của dịch vụ hiện không khả dụng.',
+  'lumen.bookSeries.disabled': 'Tính năng tìm kiếm bộ sách đã bị tắt.',
+  'lumen.bookSeries.ebooks': 'Sách điện tử',
+  'lumen.bookSeries.findTitle': 'Tìm bộ sách',
+  'lumen.bookSeries.format': 'Định dạng',
+  'lumen.bookSeries.goodreadsMonitoringNote':
+    'Tính năng theo dõi trên Goodreads bao gồm tất cả sách được liên kết vì Goodreads không phân loại sách thuộc bộ chính.',
+  'lumen.bookSeries.includeExtras': 'Bao gồm sách đi kèm và nội dung bổ sung',
+  'lumen.bookSeries.includesExtras': 'Có nội dung bổ sung',
+  'lumen.bookSeries.invalidCatalogLink':
+    'Liên kết đến danh mục của bộ sách không đầy đủ hoặc không hợp lệ.',
+  'lumen.bookSeries.library': 'Thư viện',
+  'lumen.bookSeries.manageSeriesIn': 'Quản lý bộ sách trên {service}',
+  'lumen.bookSeries.matchUnavailable': 'Không thể đối chiếu',
+  'lumen.bookSeries.monitorRequestFailed':
+    'Không thể gửi yêu cầu theo dõi bộ sách.',
+  'lumen.bookSeries.monitoring': 'Theo dõi bộ sách',
+  'lumen.bookSeries.monitoringDescription':
+    'Gửi yêu cầu theo dõi liên tục các sách hiện có và các sách được thêm vào danh mục này sau này. Yêu cầu có thể cần được phê duyệt.',
+  'lumen.bookSeries.monitoringLoadFailed':
+    'Không thể tải thông tin theo dõi bộ sách',
+  'lumen.bookSeries.monitoringStatus': 'Trạng thái theo dõi: {status}',
+  'lumen.bookSeries.monitoringUnsupported':
+    'Dịch vụ sách này không hỗ trợ theo dõi bộ sách.',
+  'lumen.bookSeries.multipleMatches': 'Có nhiều kết quả có thể khớp',
+  'lumen.bookSeries.noBooksPreview':
+    'Không có sách nào trong bản xem trước này.',
+  'lumen.bookSeries.noMatch': 'Không có kết quả khớp',
+  'lumen.bookSeries.noRequests': 'Chưa có yêu cầu nào cho bộ sách.',
+  'lumen.bookSeries.noResults': 'Không tìm thấy bộ sách nào.',
+  'lumen.bookSeries.open': 'Mở',
+  'lumen.bookSeries.openFromTitle': 'Mở {title} trên {service}',
+  'lumen.bookSeries.partial': 'Không thể tìm kiếm trên một số dịch vụ sách.',
+  'lumen.bookSeries.primaryBooksOnly': 'Chỉ sách thuộc bộ chính',
+  'lumen.bookSeries.requestMonitoring': 'Yêu cầu theo dõi',
+  'lumen.bookSeries.requests': 'Yêu cầu bộ sách',
+  'lumen.bookSeries.requestsLoadFailed': 'Không thể tải yêu cầu bộ sách',
+  'lumen.bookSeries.requestsLoading': 'Đang tải yêu cầu bộ sách…',
+  'lumen.bookSeries.requestsWhat': 'yêu cầu bộ sách',
+  'lumen.bookSeries.retry': 'Thử lại',
+  'lumen.bookSeries.search': 'Tìm bộ sách',
+  'lumen.bookSeries.searchLoadFailed':
+    'Không thể tải tính năng tìm kiếm bộ sách',
+  'lumen.bookSeries.searchUnavailable':
+    'Tính năng tìm kiếm bộ sách hiện không khả dụng.',
+  'lumen.bookSeries.searchWhat': 'tính năng tìm kiếm bộ sách',
+  'lumen.bookSeries.searching': 'Đang tìm bộ sách…',
+  'lumen.bookSeries.seriesEntryCount': '{count} mục trong bộ sách',
+  'lumen.bookSeries.seriesName': 'Tên bộ sách',
+  'lumen.bookSeries.status.active': 'Đang theo dõi',
+  'lumen.bookSeries.status.declined': 'Đã từ chối',
+  'lumen.bookSeries.status.failed': 'Thất bại',
+  'lumen.bookSeries.status.pending': 'Đang chờ',
+  'lumen.bookSeries.status.stopped': 'Đã dừng',
+  'lumen.bookSeries.stopMonitoring': 'Ngừng theo dõi',
+  'lumen.bookSeries.stoppingKeepsBooks':
+    'Khi ngừng theo dõi, sách đã thêm vào dịch vụ vẫn được giữ lại.',
+  'lumen.bookSeries.truncated':
+    'Một số kết quả không được hiển thị. Hãy thử tìm theo tên sách cụ thể hơn.',
+  'lumen.bookSeries.unsupported':
+    'Không có dịch vụ nào đã thiết lập hỗ trợ tìm kiếm bộ sách.',
+  'lumen.bookSeries.updateFailed':
+    'Không thể cập nhật chế độ theo dõi bộ sách.',
+  'lumen.bookSeries.viewBook': 'Xem sách',
+  'lumen.seriesNarrators.collect': 'Sưu tầm bản đọc của {narrator}',
+  'lumen.seriesNarrators.complete': 'Trọn bộ',
+  'lumen.seriesNarrators.covered': '{covered}/{total} tập',
+  'lumen.seriesNarrators.description':
+    'So sánh các tập hiện có theo từng người đọc, rồi chọn bản đọc muốn theo dõi hoặc ưu tiên.',
+  'lumen.seriesNarrators.follow': 'Theo dõi {narrator}',
+  'lumen.seriesNarrators.fullCast': 'Đầy đủ dàn diễn viên',
+  'lumen.seriesNarrators.heading': 'Sưu tầm bộ sách này với cùng một người đọc',
+  'lumen.seriesNarrators.loadFailed': 'Không thể tải bảng so sánh người đọc.',
+  'lumen.seriesNarrators.missing': 'Còn thiếu {count} tập',
+  'lumen.seriesNarrators.otherPerformance':
+    '{count} tập chỉ có bản do người khác đọc',
+  'lumen.seriesNarrators.owned': 'Đã sở hữu {count} tập',
+  'lumen.seriesNarrators.saveFailed':
+    'Không thể lưu lựa chọn người đọc ưu tiên.',
+  'lumen.seriesNarrators.saved':
+    'Bộ sách này hiện ưu tiên bản đọc của {narrator}.',
+  'lumen.seriesNarrators.waitOrPrefer':
+    'Bạn có thể chờ người này đọc các tập còn thiếu hoặc chấp nhận bản do người khác đọc.',
+  'lumen.seriesNarrators.what': 'so sánh người đọc',
+  'lumen.books.all': 'Tất cả',
+  'lumen.books.audiobookNarratorNote':
+    'Thời lượng hiển thị là của bản thu đầy đủ, không rút gọn. Mở sách để chọn người đọc.',
+  'lumen.books.audiobookRequestNote':
+    'Yêu cầu được xử lý ngay và sử dụng bản thu tốt nhất hiện có.',
+  'lumen.books.audiobooks': 'Sách nói',
+  'lumen.books.bookSeries': 'Bộ sách',
+  'lumen.books.books': 'Sách',
+  'lumen.books.clearBookSearch': 'Xóa tìm kiếm sách',
+  'lumen.books.clearSubject': 'Bỏ chọn chủ đề',
+  'lumen.books.discoverySearch': 'Tìm sách để khám phá',
+  'lumen.books.ebookNote':
+    'Sách điện tử có định dạng EPUB, sẵn sàng để dùng với Send to Kindle.',
+  'lumen.books.ebooks': 'Sách điện tử',
+  'lumen.books.filter.author': 'Tác giả',
+  'lumen.books.filter.firstPublishYear': 'Năm xuất bản lần đầu',
+  'lumen.books.filter.firstPublishYearHint':
+    'Nhập năm có 4 chữ số hoặc before-1970',
+  'lumen.books.filter.language': 'Mã ngôn ngữ của sách',
+  'lumen.books.filter.languageHint': 'Mã gồm 3 chữ cái, ví dụ eng',
+  'lumen.books.filter.minimumRating': 'Điểm đánh giá sách tối thiểu',
+  'lumen.books.filter.narrator': 'Người đọc',
+  'lumen.books.filter.ratingHint': 'Từ 1 đến 5 sao, mỗi bước nửa sao',
+  'lumen.books.filter.title': 'Nhan đề',
+  'lumen.books.findSeries': 'Tìm bộ sách',
+  'lumen.books.format': 'Định dạng',
+  'lumen.books.genre.biography': 'Tiểu sử',
+  'lumen.books.genre.business': 'Kinh doanh',
+  'lumen.books.genre.fantasy': 'Kỳ ảo',
+  'lumen.books.genre.historical-fiction': 'Tiểu thuyết lịch sử',
+  'lumen.books.genre.history': 'Lịch sử',
+  'lumen.books.genre.horror': 'Kinh dị',
+  'lumen.books.genre.mystery': 'Bí ẩn',
+  'lumen.books.genre.poetry': 'Thơ',
+  'lumen.books.genre.romance': 'Lãng mạn',
+  'lumen.books.genre.science-fiction': 'Khoa học viễn tưởng',
+  'lumen.books.genre.thriller': 'Giật gân',
+  'lumen.books.genre.young-adult': 'Sách cho tuổi mới lớn',
+  'lumen.books.genreSortHeading': '{count} thể loại · {catalog} — {sort}',
+  'lumen.books.headingSort.fewestEditionsHeading': 'Ít ấn bản nhất',
+  'lumen.books.headingSort.leastPopularHeading': 'Ít phổ biến nhất',
+  'lumen.books.headingSort.lowestRatedHeading': 'Điểm đánh giá thấp nhất',
+  'lumen.books.headingSort.mostEditionsHeading': 'Nhiều ấn bản nhất',
+  'lumen.books.headingSort.new': 'Mới',
+  'lumen.books.headingSort.oldest': 'Cũ nhất',
+  'lumen.books.headingSort.popular': 'Phổ biến',
+  'lumen.books.headingSort.random': 'Ngẫu nhiên',
+  'lumen.books.headingSort.topRated': 'Điểm đánh giá cao nhất',
+  'lumen.books.headingSort.trending': 'Đang thịnh hành',
+  'lumen.books.inLibrary': 'Có trong thư viện',
+  'lumen.books.inYourLibrary': 'Có trong thư viện của bạn',
+  'lumen.books.library': 'Thư viện',
+  'lumen.books.libraryCheckIncomplete': 'Chưa kiểm tra hết thư viện',
+  'lumen.books.libraryCheckLimit':
+    'Thư viện vượt quá giới hạn kiểm tra. Kết quả trong mục «Chưa có» được ẩn để tránh đánh dấu nhầm sách đã có.',
+  'lumen.books.libraryCheckRetry':
+    'Tải lại trang để thử kiểm tra thư viện lần nữa.',
+  'lumen.books.libraryCheckUnavailable': 'Không thể kiểm tra thư viện',
+  'lumen.books.libraryStatusUnknown':
+    'Một số sách trên trang này đã bị ẩn vì không thể xác nhận chúng có trong thư viện hay không. Chuyển sang «Tất cả» để xem các sách đó.',
+  'lumen.books.loadError': 'Không thể tải sách',
+  'lumen.books.loadMoreBooks': 'Tải thêm sách',
+  'lumen.books.loadMoreError': 'Không thể tải thêm.',
+  'lumen.books.loadingMore': 'Đang tải thêm…',
+  'lumen.books.newReleases': 'Sách mới phát hành',
+  'lumen.books.noFormatInLibrary':
+    'Thư viện này không có sách ở định dạng {format}.',
+  'lumen.books.noMatches': 'Không có sách nào phù hợp với chế độ xem này.',
+  'lumen.books.notYet': 'Chưa',
+  'lumen.books.overview': 'Tổng quan',
+  'lumen.books.recommendations': 'Sách đề xuất',
+  'lumen.books.retry': 'Thử lại',
+  'lumen.books.rowLoadError': 'Không tải được hàng này',
+  'lumen.books.search': 'Tìm {catalog}…',
+  'lumen.books.searchAudiobooks': 'sách nói và người đọc',
+  'lumen.books.searchBooks': 'sách và tác giả',
+  'lumen.books.searchBooksButton': 'Tìm sách',
+  'lumen.books.seeAll': 'Xem tất cả',
+  'lumen.books.sort': 'Sắp xếp',
+  'lumen.books.sort.fewestEditions': 'Ít ấn bản nhất',
+  'lumen.books.sort.leastPopular': 'Ít phổ biến nhất',
+  'lumen.books.sort.lowestRated': 'Điểm đánh giá thấp nhất',
+  'lumen.books.sort.mostEditions': 'Nhiều ấn bản nhất',
+  'lumen.books.sort.newest': 'Mới nhất',
+  'lumen.books.sort.oldest': 'Cũ nhất',
+  'lumen.books.sort.popular': 'Phổ biến',
+  'lumen.books.sort.random': 'Ngẫu nhiên',
+  'lumen.books.sort.rating': 'Điểm đánh giá',
+  'lumen.books.sort.trending': 'Đang thịnh hành',
+  'lumen.books.sortBy': 'Sắp xếp theo…',
+  'lumen.books.topRated': 'Được đánh giá cao nhất',
+  'lumen.books.viewAllSeriesResults': 'Xem tất cả kết quả về bộ sách',
+  'lumen.browse.4k': '4K',
+  'lumen.browse.4kUnavailable': 'Không thể khám phá nội dung 4K',
+  'lumen.browse.all': 'Tất cả',
+  'lumen.browse.allLanguages': 'Tất cả ngôn ngữ',
+  'lumen.browse.allSoFar': 'Hiện chỉ có vậy',
+  'lumen.browse.any': 'Bất kỳ',
+  'lumen.browse.anyCountry': 'Quốc gia bất kỳ',
+  'lumen.browse.anyNetwork': 'Kênh bất kỳ',
+  'lumen.browse.anyRating': 'Mức phân loại bất kỳ',
+  'lumen.browse.anyStatus': 'Trạng thái bất kỳ',
+  'lumen.browse.applyFilters': 'Áp dụng bộ lọc',
+  'lumen.browse.applyTitle': 'Áp dụng tiêu đề',
+  'lumen.browse.availability': 'Tình trạng có sẵn',
+  'lumen.browse.availabilityQuality': 'Chất lượng bản có sẵn',
+  'lumen.browse.availabilitySettings': 'cài đặt tình trạng có sẵn',
+  'lumen.browse.browseBy': 'Duyệt theo',
+  'lumen.browse.browseGenres': 'Duyệt theo thể loại',
+  'lumen.browse.checkedPopular': 'Đã kiểm tra {count} {media} phổ biến nhất.',
+  'lumen.browse.clearFilters': 'Xóa bộ lọc Khám phá',
+  'lumen.browse.filters': 'Bộ lọc',
+  'lumen.browse.filtersDone': 'Hiện kết quả',
+  'lumen.browse.removeFilter': 'Bỏ {name}',
+  'lumen.browse.notFilter': 'Không gồm {name}',
+  'lumen.browse.activeFilters': 'Bộ lọc đang áp dụng',
+  'lumen.filters.clearAll': 'Xóa tất cả',
+  'lumen.search.someSourcesFailed': 'Một số nguồn không phản hồi ({sources}).',
+  'lumen.search.source.books': 'Sách',
+  'lumen.search.source.comics': 'Truyện tranh',
+  'lumen.search.source.titles': 'Phim, loạt phim và âm nhạc',
+  'lumen.search.source.some': 'một số nhà cung cấp',
+  'lumen.detail.moreActions': 'Thao tác khác',
+  'lumen.detail.more': 'Thêm',
+  'lumen.detail.close': 'Đóng',
+  'lumen.detail.showMore': 'Xem thêm',
+  'lumen.detail.showLess': 'Thu gọn',
+  'lumen.account.jumpTo': 'Đi đến',
+  'lumen.account.importLists': 'Nhập danh sách',
+  'lumen.me.importLists': 'Nhập danh sách',
+  'lumen.me.importListsHelp':
+    'Danh sách muốn xem trên IMDb và kệ sách trên Goodreads và Hardcover',
+  'lumen.music.player.hearth': 'Ứng dụng Hearth',
+  'lumen.music.player.hearthHelp':
+    'Mở trong ứng dụng Hearth trên điện thoại này.',
+  'lumen.music.backToDiscover': 'Quay lại Khám phá',
+  'lumen.adminSettings.musicAppsTitle': 'Ứng dụng nghe nhạc',
+  'lumen.adminSettings.musicAppsHelp':
+    'Các ứng dụng người dùng có thể chọn khi bấm Phát nhạc. Aurral chỉ xuất hiện khi đã thiết lập dịch vụ Aurral, còn Hearth chỉ có trên điện thoại Android. Nếu không bật ứng dụng nào, nút Phát sẽ bị tắt nhưng vẫn có thể nghe thử các bài hát.',
+  'lumen.adminSettings.musicDefaultApp': 'Ứng dụng mặc định',
+  'lumen.adminSettings.youPageTitle': 'Trang Bạn',
+  'lumen.adminSettings.youPageHelp':
+    'Nội dung hiển thị trên trang Bạn đối với người không phải quản trị viên. Quản trị viên luôn thấy mọi mục để không bị mất quyền truy cập. Khi ẩn một tùy chọn, hệ thống vẫn dùng lựa chọn đã lưu của từng người hoặc giá trị mặc định nếu chưa có lựa chọn.',
+  'lumen.adminSettings.youPageHide': 'Ẩn trang Bạn',
+  'lumen.adminSettings.youPageHideHelp':
+    'Ẩn thẻ Bạn trên điện thoại. Hồ sơ của tôi và Đăng xuất vẫn có trong menu.',
+  'lumen.adminSettings.youPageShow': 'Hiện {section}',
+  'lumen.podcasts.followingFilter': 'Đang theo dõi',
+  'lumen.podcasts.filterAll': 'Tất cả',
+  'lumen.podcasts.filterFollowing': 'Đang theo dõi',
+  'lumen.podcasts.filterNotFollowing': 'Không theo dõi',
+  'lumen.podcasts.noneFollowed':
+    'Bạn chưa theo dõi chương trình nào trong số này.',
+  'lumen.podcasts.allFollowed':
+    'Bạn đã theo dõi tất cả các chương trình ở đây.',
+  'lumen.browse.clearNetwork': 'Bỏ lọc theo nhà đài {name}',
+  'lumen.browse.clearStudio': 'Bỏ lọc theo hãng {name}',
+  'lumen.browse.clearSubjectTags': 'Bỏ lọc theo thẻ chủ đề',
+  'lumen.browse.contentRating': 'Phân loại độ tuổi',
+  'lumen.browse.countries': 'quốc gia',
+  'lumen.browse.countryOfOrigin': 'Quốc gia xuất xứ',
+  'lumen.browse.excludeStatus': 'Loại trừ theo trạng thái',
+  'lumen.browse.excludeStudio': 'Loại trừ theo hãng sản xuất',
+  'lumen.browse.filterByTitle': 'Lọc theo tên',
+  'lumen.browse.follow': 'Theo dõi {name}',
+  'lumen.browse.genreArtwork': 'ảnh minh họa thể loại',
+  'lumen.browse.genres': 'thể loại',
+  'lumen.browse.hd': 'HD',
+  'lumen.browse.libraryOrder': 'Thứ tự trong thư viện',
+  'lumen.browse.loadFailed': 'Không tải được {what}',
+  'lumen.browse.loadMoreFailure': 'Không tải thêm được.',
+  'lumen.browse.loadingMore': 'Đang tải thêm…',
+  'lumen.browse.loadingStreamingRegion': 'Đang tải khu vực phát trực tuyến…',
+  'lumen.browse.lookFurther': 'Khám phá thêm',
+  'lumen.browse.moreFilters': 'Thêm bộ lọc',
+  'lumen.browse.movieGenreHeading': 'Thể loại phim',
+  'lumen.browse.movieHeading': 'Phim',
+  'lumen.browse.network': 'Nhà đài',
+  'lumen.browse.noGenres': 'Không tìm thấy thể loại nào.',
+  'lumen.browse.noneFoundYet': 'Chưa tìm thấy mục nào',
+  'lumen.browse.notOnServer': 'Không có trên {server}',
+  'lumen.browse.nothingHere': 'Không có gì ở đây',
+  'lumen.browse.onServer': 'Có trên {server}',
+  'lumen.browse.originalLanguage': 'Ngôn ngữ gốc',
+  'lumen.browse.originalLanguages': 'ngôn ngữ gốc',
+  'lumen.browse.productionStudios': 'Hãng sản xuất',
+  'lumen.browse.range.apply': 'Áp dụng {name}',
+  'lumen.browse.range.clear': 'Xóa {name}',
+  'lumen.browse.range.dates.high': 'Ra mắt vào hoặc trước ngày',
+  'lumen.browse.range.dates.label': 'Bộ lọc ngày ra mắt',
+  'lumen.browse.range.dates.low': 'Ra mắt vào hoặc sau ngày',
+  'lumen.browse.range.dates.name': 'Ngày ra mắt',
+  'lumen.browse.range.from': 'Từ',
+  'lumen.browse.range.invalidOrder':
+    'Giới hạn dưới không được lớn hơn giới hạn trên.',
+  'lumen.browse.range.invalidSavedDate':
+    'Bộ lọc ngày đã lưu chứa ngày không hợp lệ. Hãy nhập ngày hợp lệ hoặc xóa bộ lọc.',
+  'lumen.browse.range.rating.high': 'Điểm đánh giá tối đa',
+  'lumen.browse.range.rating.label': 'Bộ lọc điểm đánh giá TMDB',
+  'lumen.browse.range.rating.low': 'Điểm đánh giá tối thiểu',
+  'lumen.browse.range.rating.name': 'Điểm đánh giá',
+  'lumen.browse.range.runtime.high': 'Thời lượng tối đa (phút)',
+  'lumen.browse.range.runtime.label': 'Bộ lọc thời lượng',
+  'lumen.browse.range.runtime.low': 'Thời lượng tối thiểu (phút)',
+  'lumen.browse.range.runtime.name': 'Thời lượng',
+  'lumen.browse.range.to': 'đến',
+  'lumen.browse.range.toPlaceholder': 'Đến',
+  'lumen.browse.range.votes.high': 'Số lượt bình chọn tối đa',
+  'lumen.browse.range.votes.label': 'Bộ lọc số lượt bình chọn TMDB',
+  'lumen.browse.range.votes.low': 'Số lượt bình chọn tối thiểu',
+  'lumen.browse.range.votes.name': 'Số lượt bình chọn',
+  'lumen.browse.ratingRange': '{low} đến {high}',
+  'lumen.browse.searchMovies': 'Tìm phim…',
+  'lumen.browse.searchSeries': 'Tìm loạt phim…',
+  'lumen.browse.seriesGenreHeading': 'Thể loại loạt phim',
+  'lumen.browse.seriesHeading': 'Loạt phim',
+  'lumen.browse.seriesStatus': 'Trạng thái loạt phim',
+  'lumen.browse.seriesStatusOption.0': 'Đang tiếp diễn',
+  'lumen.browse.seriesStatusOption.1': 'Đã lên kế hoạch',
+  'lumen.browse.seriesStatusOption.2': 'Đang sản xuất',
+  'lumen.browse.seriesStatusOption.3': 'Đã kết thúc',
+  'lumen.browse.seriesStatusOption.4': 'Đã hủy',
+  'lumen.browse.seriesStatusOption.5': 'Tập thử nghiệm',
+  'lumen.browse.showHdResults': 'Hiện kết quả HD',
+  'lumen.browse.sort': 'Sắp xếp',
+  'lumen.browse.sortOption.earliestReleaseDate': 'Ngày phát hành sớm nhất',
+  'lumen.browse.sortOption.fewestVotes': 'Ít lượt bình chọn nhất',
+  'lumen.browse.sortOption.highestRevenue': 'Doanh thu cao nhất',
+  'lumen.browse.sortOption.latestReleaseDate': 'Ngày phát hành muộn nhất',
+  'lumen.browse.sortOption.leastPopular': 'Ít phổ biến nhất',
+  'lumen.browse.sortOption.lowestRated': 'Điểm đánh giá thấp nhất',
+  'lumen.browse.sortOption.lowestRevenue': 'Doanh thu thấp nhất',
+  'lumen.browse.sortOption.mostVotes': 'Nhiều lượt bình chọn nhất',
+  'lumen.browse.sortOption.newest': 'Mới nhất',
+  'lumen.browse.sortOption.oldest': 'Cũ nhất',
+  'lumen.browse.sortOption.popular': 'Phổ biến',
+  'lumen.browse.sortOption.titleAZ': 'Tựa gốc A–Z',
+  'lumen.browse.sortOption.titleZA': 'Tựa gốc Z–A',
+  'lumen.browse.sortOption.topRated': 'Đánh giá cao nhất',
+  'lumen.browse.streamingServices': 'Dịch vụ phát trực tuyến',
+  'lumen.browse.subjectTags': 'Thẻ chủ đề',
+  'lumen.browse.subtitle.hoverOneClick':
+    'Di chuột lên áp phích để gửi yêu cầu chỉ với một cú nhấp.',
+  'lumen.browse.subtitle.hoverRequest': 'Di chuột lên áp phích để gửi yêu cầu.',
+  'lumen.browse.subtitle.openPoster': 'Mở áp phích để gửi yêu cầu.',
+  'lumen.browse.subtitle.selectedSeasons':
+    'Chọn các mùa bạn muốn trên trang của từng loạt phim.',
+  'lumen.browse.subtitle.serverAvailability':
+    'Mọi nội dung có trên {server} đều có dấu tích xanh.',
+  'lumen.browse.subtitle.tapOneTap':
+    'Chạm vào dấu + trên áp phích để gửi yêu cầu chỉ với một lần chạm.',
+  'lumen.browse.subtitle.tapRequest':
+    'Chạm vào dấu + trên áp phích để gửi yêu cầu.',
+  'lumen.browse.subtitle.wholeSeries':
+    'Yêu cầu sẽ bao gồm toàn bộ loạt phim. Chỉ muốn một vài mùa? Bỏ chọn những mùa không muốn trên trang của loạt phim.',
+  'lumen.browse.title': 'Tựa đề',
+  'lumen.browse.tryFilters': 'Thử thay đổi bộ lọc.',
+  'lumen.browse.useSavedDefault': 'Dùng mặc định đã lưu',
+  'lumen.bulkBooks.advancedOptions': 'Tùy chọn yêu cầu nâng cao',
+  'lumen.bulkBooks.audiobook': 'Sách nói',
+  'lumen.bulkBooks.bookService': 'Dịch vụ sách',
+  'lumen.bulkBooks.bookServices': 'dịch vụ sách',
+  'lumen.bulkBooks.close': 'Đóng',
+  'lumen.bulkBooks.ebook': 'Sách điện tử',
+  'lumen.bulkBooks.format': 'Định dạng',
+  'lumen.bulkBooks.ineligible':
+    'Đã có trong thư viện, đã được yêu cầu hoặc bị chặn',
+  'lumen.bulkBooks.loadMore': 'Tải thêm sách',
+  'lumen.bulkBooks.loadMoreFailure': 'Không thể tải thêm sách.',
+  'lumen.bulkBooks.loadingServiceOptions': 'Đang tải tùy chọn dịch vụ sách…',
+  'lumen.bulkBooks.me': 'Tôi',
+  'lumen.bulkBooks.metadataProfile': 'Hồ sơ siêu dữ liệu',
+  'lumen.bulkBooks.optionsLoadFailed': 'Không thể tải tùy chọn yêu cầu sách.',
+  'lumen.bulkBooks.qualityProfile': 'Hồ sơ chất lượng',
+  'lumen.bulkBooks.requestAs': 'Yêu cầu thay mặt',
+  'lumen.bulkBooks.requestTags': 'Thẻ yêu cầu',
+  'lumen.bulkBooks.resultSummary':
+    'Đã yêu cầu {created}, bỏ qua {skipped}, thất bại {failed}.',
+  'lumen.bulkBooks.rootFolder': 'Thư mục gốc',
+  'lumen.bulkBooks.selectedCount': 'Đã chọn {selected}/{limit}',
+  'lumen.bulkBooks.serviceOptions': 'tùy chọn dịch vụ sách',
+  'lumen.bulkBooks.submit': 'Yêu cầu sách đã chọn',
+  'lumen.bulkBooks.submitFailure': 'Không thể gửi yêu cầu hàng loạt.',
+  'lumen.bulkBooks.title': 'Yêu cầu sách',
+  'lumen.bulkBooks.useDefault': 'Dùng mặc định',
+  'lumen.calendar.allMonitored': 'Tất cả bản phát hành đang theo dõi',
+  'lumen.calendar.allSources': 'tất cả nguồn phát hành',
+  'lumen.calendar.audiobook': 'Sách nói',
+  'lumen.calendar.available': 'Đã có',
+  'lumen.calendar.category.game': 'Trò chơi PC',
+  'lumen.calendar.category.modern': 'Giả lập hệ máy hiện đại',
+  'lumen.calendar.category.retro': 'Giả lập hệ máy cổ điển',
+  'lumen.calendar.changedFrom':
+    'Vào ngày {changed}, lịch phát hành đã đổi từ {previous} sang {date}.',
+  'lumen.calendar.changedTo': 'sang {date} vào ngày {changed}',
+  'lumen.calendar.dateType.albumRelease': 'Phát hành album',
+  'lumen.calendar.dateType.bookRelease': 'Phát hành sách',
+  'lumen.calendar.dateType.digitalRelease': 'Phát hành bản kỹ thuật số',
+  'lumen.calendar.dateType.episodeRelease': 'Phát hành tập phim',
+  'lumen.calendar.dateType.gameRelease': 'Phát hành trò chơi',
+  'lumen.calendar.dateType.issueRelease': 'Phát hành số mới',
+  'lumen.calendar.dateType.physicalRelease': 'Phát hành bản vật lý',
+  'lumen.calendar.dateType.theatricalRelease': 'Chiếu rạp',
+  'lumen.calendar.description':
+    'Lịch phát hành sắp tới của phim, loạt phim, nhạc, sách, truyện tranh, tạp chí, trò chơi PC và trò chơi giả lập từ các dịch vụ thu thập nội dung của bạn.',
+  'lumen.calendar.episode': 'Mùa {season}, tập {episode}',
+  'lumen.calendar.filters': 'Bộ lọc lịch',
+  'lumen.calendar.includeUnmonitored': 'Hiện cả nội dung không theo dõi',
+  'lumen.calendar.invalidResponse': 'Phản hồi lịch phát hành không hợp lệ.',
+  'lumen.calendar.loading': 'Đang tải lịch phát hành…',
+  'lumen.calendar.media.albums': 'Album nhạc',
+  'lumen.calendar.media.allMedia': 'Tất cả nội dung',
+  'lumen.calendar.media.books': 'Sách',
+  'lumen.calendar.media.comics': 'Truyện tranh',
+  'lumen.calendar.media.games': 'Trò chơi và giả lập',
+  'lumen.calendar.media.magazines': 'Tạp chí',
+  'lumen.calendar.media.movies': 'Phim',
+  'lumen.calendar.media.series': 'Loạt phim',
+  'lumen.calendar.mediaType': 'Loại nội dung',
+  'lumen.calendar.month': 'Tháng',
+  'lumen.calendar.myRequests': 'Yêu cầu của tôi',
+  'lumen.calendar.nextMonth': 'Tháng sau',
+  'lumen.calendar.noMatches':
+    'Không có bản phát hành nào phù hợp với tháng và phạm vi đã chọn.',
+  'lumen.calendar.noReturned':
+    'Các nguồn đã phản hồi không trả về bản phát hành nào.',
+  'lumen.calendar.partialSources':
+    'Không thể kết nối với một số nguồn phát hành. Lịch có thể thiếu các bản phát hành từ những nguồn này.',
+  'lumen.calendar.partialTitle':
+    'Không thể kết nối với một số nguồn phát hành.',
+  'lumen.calendar.partialBody':
+    'Các nội dung do họ phát hành có thể không xuất hiện.',
+  'lumen.calendar.previousMonth': 'Tháng trước',
+  'lumen.calendar.releases': 'mục phát hành',
+  'lumen.calendar.requestedFor': 'Đã yêu cầu cho {platform}',
+  'lumen.calendar.retryFailed':
+    'Thử lại không thành công: {error} Đang hiển thị kết quả trước đó.',
+  'lumen.calendar.scope': 'Phạm vi',
+  'lumen.calendar.showMore': 'Xem thêm mục phát hành',
+  'lumen.calendar.title': 'Lịch phát hành',
+  'lumen.calendar.truncated':
+    'Đã đạt giới hạn kết quả. Chọn một loại phương tiện để xem thêm các mục phát hành.',
+  'lumen.calendar.upcoming': 'Sắp ra mắt',
+  'lumen.cards.titleView': 'Hiển thị tiêu đề',
+  'lumen.cards.titleViewAction': '{view}: {action}',
+  'lumen.cards.titleViewAlways': 'Luôn hiện tiêu đề trên áp phích',
+  'lumen.cards.titleViewOnHover':
+    'Hiện tiêu đề khi rê chuột hoặc chuyển tiêu điểm đến áp phích',
+  'lumen.cards.outOn': 'Phát hành ngày {date}',
+  'lumen.cards.requestEarly': 'Yêu cầu trước',
+  'lumen.cards.ebook': 'sách điện tử',
+  'lumen.cards.audiobook': 'sách nói',
+  'lumen.cards.requestFormat': 'Yêu cầu {format}',
+  'lumen.cards.requestAnyway': 'Vẫn yêu cầu',
+  'lumen.cards.bookRequested': 'Đã yêu cầu {title} · {format}',
+  'lumen.cards.requestBookAnywayLabel':
+    'Vẫn yêu cầu {title}; chưa rõ tình trạng trong thư viện',
+  'lumen.cards.requestBookFormatLabel': 'Yêu cầu {title} ({format})',
+  'lumen.cards.listen': 'Nghe',
+  'lumen.cards.read': 'Đọc',
+  'lumen.cards.chooseNarrator': 'Chọn người đọc',
+  'lumen.requestSummary.season': 'Mùa {numbers}',
+  'lumen.requestSummary.seasons': 'Các mùa {numbers}',
+  'lumen.requestSummary.title4k': '{title} bản 4K',
+  'lumen.requestSummary.requestedSeasons': 'Đã yêu cầu {title} · {seasons}',
+  'lumen.requestSummary.submitted': 'Đã gửi yêu cầu cho {title}',
+  'lumen.requestSummary.approvalRequested':
+    'Đã gửi đề nghị phê duyệt cho {title}',
+  'lumen.requestSummary.movieRequested': 'Đã yêu cầu {title}',
+  'lumen.requestSummary.movieRequested4k': 'Đã yêu cầu {title} bản 4K',
+  'lumen.requestSummary.episodesRequested': 'Đã yêu cầu các tập của {title}',
+  'lumen.category.adminHelp':
+    'Quản trị viên có thể bật mục này trong SeerrNG tại Cài đặt › Chung › Danh mục phương tiện.',
+  'lumen.category.backDiscover': 'Về trang Khám phá',
+  'lumen.category.disabledForAccount':
+    'Danh mục này đang tắt đối với tài khoản của bạn.',
+  'lumen.clientTokens.access': 'Quyền truy cập',
+  'lumen.clientTokens.copied': 'Đã sao chép mã thông báo.',
+  'lumen.clientTokens.copyFailure': 'Hãy sao chép token thủ công từ ô này.',
+  'lumen.clientTokens.copyToken': 'Sao chép token',
+  'lumen.clientTokens.createFailure':
+    'Không thể xác nhận token đã được tạo. Hãy kiểm tra danh sách token trước khi thử lại.',
+  'lumen.clientTokens.createToken': 'Tạo token',
+  'lumen.clientTokens.day': '{count} ngày',
+  'lumen.clientTokens.days': '{count} ngày',
+  'lumen.clientTokens.description':
+    'Kết nối ứng dụng khách bằng quyền Khám phá hoặc Yêu cầu của tài khoản. Bạn có thể có tối đa 10 token còn hiệu lực. Khi bạn đổi mật khẩu, các token này sẽ mất hiệu lực.',
+  'lumen.clientTokens.discover': 'Khám phá',
+  'lumen.clientTokens.discoverAndRequest': 'Khám phá và Yêu cầu',
+  'lumen.clientTokens.discoverOnly': 'Chỉ khám phá',
+  'lumen.clientTokens.dismissToken': 'Đóng',
+  'lumen.clientTokens.empty': 'Chưa có token ứng dụng khách.',
+  'lumen.clientTokens.expired': 'Đã hết hạn',
+  'lumen.clientTokens.expires': 'Hết hạn',
+  'lumen.clientTokens.expiresAfter': 'Hết hạn sau',
+  'lumen.clientTokens.keepToken': 'Giữ token',
+  'lumen.clientTokens.limitReached':
+    'Hãy thu hồi một token ứng dụng khách hiện có trước khi tạo token mới.',
+  'lumen.clientTokens.loadFailureTitle': 'Không thể tải token ứng dụng khách',
+  'lumen.clientTokens.loadForbidden':
+    'Bạn không có quyền thực hiện thao tác này.',
+  'lumen.clientTokens.loadNetworkFailure':
+    'Không thể kết nối với máy chủ. Hãy kiểm tra kết nối rồi thử lại.',
+  'lumen.clientTokens.loadOffline':
+    'Bạn đang ngoại tuyến. Hãy kiểm tra kết nối rồi thử lại.',
+  'lumen.clientTokens.loadRateLimited':
+    'Quá nhiều lượt gửi yêu cầu. Hãy chờ một phút rồi thử lại.',
+  'lumen.clientTokens.loadServerFailure':
+    'Máy chủ gặp sự cố. Hãy thử lại sau giây lát.',
+  'lumen.clientTokens.loadSessionExpired':
+    'Phiên đăng nhập của bạn đã kết thúc. Hãy đăng nhập lại.',
+  'lumen.clientTokens.loadTimeout': 'Máy chủ phản hồi quá lâu. Hãy thử lại.',
+  'lumen.clientTokens.loadUnknownFailure': 'Tải không thành công',
+  'lumen.clientTokens.loading': 'Đang tải token ứng dụng khách…',
+  'lumen.clientTokens.newToken': 'Token mới',
+  'lumen.clientTokens.newTokenLabel': 'Token ứng dụng khách mới',
+  'lumen.clientTokens.request': 'Yêu cầu',
+  'lumen.clientTokens.requestOnly': 'Chỉ yêu cầu',
+  'lumen.clientTokens.retry': 'Thử lại',
+  'lumen.clientTokens.revoke': 'Thu hồi',
+  'lumen.clientTokens.revokeBody':
+    '“{name}” sẽ mất quyền truy cập ngay lập tức.',
+  'lumen.clientTokens.revokeFailure':
+    'Không thể xác nhận token đã được thu hồi. Hãy tải lại danh sách trước khi thử lại.',
+  'lumen.clientTokens.revokeNamed': 'Thu hồi token {name}',
+  'lumen.clientTokens.revokeTitle': 'Thu hồi token này?',
+  'lumen.clientTokens.revokeToken': 'Thu hồi token',
+  'lumen.clientTokens.revoked': 'Đã thu hồi token.',
+  'lumen.clientTokens.secretShownOnce':
+    'Hãy sao chép token này ngay. SeerrNG chỉ hiển thị token một lần.',
+  'lumen.clientTokens.title': 'Token ứng dụng khách',
+  'lumen.clientTokens.tokenName': 'Tên token',
+  'lumen.clientTokens.yourTokens': 'Token của bạn',
+  'lumen.collectors.description':
+    'Các bản phát hành được chia sẻ bởi những nhà sưu tầm bạn theo dõi. Mỗi bản đều cho biết lý do xuất hiện.',
+  'lumen.collectors.empty':
+    'Các nhà sưu tầm bạn theo dõi chưa chia sẻ bản phát hành nào.',
+  'lumen.collectors.followArtist': 'Theo dõi bản phát hành của nghệ sĩ',
+  'lumen.collectors.followFailed': 'Không thể theo dõi nghệ sĩ.',
+  'lumen.collectors.followNotConfirmed': 'Chưa xác nhận được việc theo dõi.',
+  'lumen.collectors.followedNotice': 'Đã theo dõi nghệ sĩ.',
+  'lumen.collectors.following': 'Đang theo dõi',
+  'lumen.collectors.followingProgress': 'Đang thiết lập theo dõi…',
+  'lumen.collectors.noAlbum': 'Không tìm thấy album tương ứng trong danh mục',
+  'lumen.collectors.openAlbum': 'Mở album',
+  'lumen.collectors.openSettings': 'Mở cài đặt Soulseek',
+  'lumen.collectors.sharedMany': 'Do {count} nhà sưu tầm đáng tin cậy chia sẻ',
+  'lumen.collectors.sharedOne': 'Do {count} nhà sưu tầm đáng tin cậy chia sẻ',
+  'lumen.collectors.title': 'Đề xuất từ nhà sưu tầm',
+  'lumen.collectors.unavailable':
+    'Đề xuất từ nhà sưu tầm cần bật tính năng liên kết mạng xã hội trên slskdN. Quản trị viên có thể kết nối slskdN trong Cài đặt → Dịch vụ.',
+  'lumen.collectors.what': 'đề xuất từ nhà sưu tầm',
+  'lumen.common.request': 'Yêu cầu',
+  'lumen.common.requestFailed': 'Không thể gửi yêu cầu.',
+  'lumen.common.requestSubmitted': 'Đã gửi yêu cầu.',
+  'lumen.common.retry': 'Thử lại',
+  'lumen.detail.advancedOptions': 'Tùy chọn yêu cầu nâng cao',
+  'lumen.detail.confirmPinFailure':
+    'Không thể xác nhận tùy chọn đã lưu cho mục {preference}.',
+  'lumen.detail.creditPreference': 'thông tin ghi công',
+  'lumen.detail.crew': 'Ê-kíp',
+  'lumen.detail.default': 'mặc định',
+  'lumen.detail.folder': 'Thư mục',
+  'lumen.detail.ignoreQuota': 'Bỏ qua hạn mức yêu cầu',
+  'lumen.detail.keepOpen': 'Giữ mục {label} luôn mở',
+  'lumen.detail.loadMovie': 'Không thể tải phim này',
+  'lumen.detail.loadSeries': 'Không thể tải loạt phim này',
+  'lumen.detail.movieDetails': 'Chi tiết phim',
+  'lumen.detail.movieDetailsPreference': 'chi tiết phim',
+  'lumen.movie.collection': 'Bộ sưu tập',
+  'lumen.movie.collectionSize': 'Bộ sưu tập có {count} phim',
+  'lumen.movie.collectionLoading': 'Đang tải chi tiết bộ sưu tập…',
+  'lumen.movie.collectionLoadFailed': 'Không thể tải chi tiết bộ sưu tập.',
+  'lumen.detail.tvDetails': 'Chi tiết loạt phim',
+  'lumen.detail.tvDetailsPreference': 'chi tiết loạt phim',
+  'lumen.detail.bookDetails': 'Chi tiết sách',
+  'lumen.detail.bookDetailsPreference': 'chi tiết sách',
+  'lumen.detail.albumDetails': 'Chi tiết album',
+  'lumen.detail.albumDetailsPreference': 'chi tiết album',
+  'lumen.detail.artistListPreference': 'danh sách nghệ sĩ',
+  'lumen.detail.collectionPreference': 'bộ sưu tập',
+  'lumen.bookDetail.collectionTitle': 'Bộ sưu tập',
+  'lumen.bookDetail.collectionSize': 'Số sách trong bộ sưu tập: {count}',
+  'lumen.bookDetail.loadingCollection': 'Đang tải bộ sưu tập…',
+  'lumen.detail.languageProfile': 'Hồ sơ ngôn ngữ',
+  'lumen.detail.loadingServers': 'Đang tải danh sách máy chủ…',
+  'lumen.detail.me': 'Tôi',
+  'lumen.detail.metadataLanguage': 'Ngôn ngữ siêu dữ liệu',
+  'lumen.detail.noCredits': 'Không có thông tin về người tham gia.',
+  'lumen.detail.noServer':
+    'Không có máy chủ {service} để chọn; SeerrNG sẽ dùng thiết lập mặc định.',
+  'lumen.detail.noSubjectTags': 'Không có thẻ chủ đề.',
+  'lumen.detail.overview': 'Tổng quan',
+  'lumen.detail.overviewUnavailable': 'Không có nội dung tổng quan',
+  'lumen.detail.overviewPreference': 'tổng quan',
+  'lumen.detail.openFullCast': 'Xem toàn bộ dàn diễn viên',
+  'lumen.detail.openFullCrew': 'Xem toàn bộ ê-kíp',
+  'lumen.detail.quality': 'Chất lượng',
+  'lumen.detail.requestAs': 'Yêu cầu dưới tên',
+  'lumen.detail.requestTags': 'Thẻ yêu cầu',
+  'lumen.detail.savePinFailure':
+    'Không thể lưu tùy chọn {preference}. Hãy thử lại.',
+  'lumen.detail.seasonOrder': 'Thứ tự các mùa',
+  'lumen.detail.server': 'Máy chủ',
+  'lumen.detail.showAllCredits': 'Hiện tất cả {count} người tham gia',
+  'lumen.detail.showFewerCredits': 'Hiện ít người tham gia hơn',
+  'lumen.detail.showSubjectTags': 'Hiện thẻ chủ đề',
+  'lumen.detail.sonarrDefault': 'Mặc định của Sonarr',
+  'lumen.detail.starring': 'Diễn viên chính',
+  'lumen.detail.subjectTagPreference': 'thẻ chủ đề',
+  'lumen.detail.subjectTags': 'Thẻ chủ đề',
+  'lumen.detail.trailer': 'Trailer',
+  'lumen.discover.added': 'Đã thêm ngày {date}',
+  'lumen.discover.browseByGenre': 'Duyệt theo thể loại',
+  'lumen.discover.discoverTitles': 'Khám phá nội dung',
+  'lumen.discover.newOn': 'Mới trên {server}',
+  'lumen.discover.noPopularTitles': 'Không có tựa nào phổ biến',
+  'lumen.discover.popularBooks': 'Sách phổ biến',
+  'lumen.discover.searchVideo': 'Phim và loạt phim…',
+  'lumen.discover.shelfLoadFailed': 'Không thể tải kệ này',
+  'lumen.discover.trending': 'Đang thịnh hành',
+  'lumen.discover.trendingThisWeek': 'Thịnh hành tuần này',
+  'lumen.discoveryAccounts.accountsWhat': 'tài khoản theo dõi',
+  'lumen.discoveryAccounts.allowWrites': 'Cho phép ghi dữ liệu vào {provider}',
+  'lumen.discoveryAccounts.anilistIncomplete':
+    'Chưa hoàn tất cấp quyền cho AniList.',
+  'lumen.discoveryAccounts.applicationUrl':
+    'Mở Lumen tại URL ứng dụng SeerrNG đã được cấu hình để kết nối Trakt.',
+  'lumen.discoveryAccounts.askAdministrator':
+    'Hãy nhờ quản trị viên SeerrNG cấu hình tích hợp này.',
+  'lumen.discoveryAccounts.authorizationCode': 'Mã cấp quyền {provider}',
+  'lumen.discoveryAccounts.authorizeProvider': 'Cấp quyền trên {provider}',
+  'lumen.discoveryAccounts.cancel': 'Hủy',
+  'lumen.discoveryAccounts.cancelConnection': 'Hủy kết nối với {provider}',
+  'lumen.discoveryAccounts.completeConnection':
+    'Hoàn tất kết nối với {provider}',
+  'lumen.discoveryAccounts.configurationWhat': 'cấu hình dịch vụ theo dõi',
+  'lumen.discoveryAccounts.connect': 'Kết nối {provider}',
+  'lumen.discoveryAccounts.connectFailure': 'Không thể kết nối với {provider}.',
+  'lumen.discoveryAccounts.disconnectBody':
+    'SeerrNG sẽ ngừng sử dụng tài khoản theo dõi này.',
+  'lumen.discoveryAccounts.disconnectConfirm': 'Ngắt kết nối',
+  'lumen.discoveryAccounts.disconnectProvider': 'Ngắt kết nối với {provider}',
+  'lumen.discoveryAccounts.disconnectTitle': 'Ngắt kết nối với {provider}?',
+  'lumen.discoveryAccounts.empty': 'Chưa kết nối tài khoản theo dõi nào.',
+  'lumen.discoveryAccounts.errorNetwork':
+    'Không thể kết nối với máy chủ. Hãy kiểm tra kết nối mạng rồi thử lại.',
+  'lumen.discoveryAccounts.errorOffline':
+    'Bạn đang ngoại tuyến. Hãy kiểm tra kết nối mạng rồi thử lại.',
+  'lumen.discoveryAccounts.errorPermission':
+    'Bạn không có quyền thực hiện thao tác này.',
+  'lumen.discoveryAccounts.errorRateLimit':
+    'Có quá nhiều yêu cầu. Hãy đợi một phút rồi thử lại.',
+  'lumen.discoveryAccounts.errorServer':
+    'Máy chủ gặp sự cố. Vui lòng thử lại sau ít phút.',
+  'lumen.discoveryAccounts.errorSession':
+    'Phiên của bạn đã kết thúc. Vui lòng đăng nhập lại.',
+  'lumen.discoveryAccounts.errorTimeout':
+    'Máy chủ phản hồi quá chậm. Vui lòng thử lại.',
+  'lumen.discoveryAccounts.heading': 'Tài khoản theo dõi',
+  'lumen.discoveryAccounts.invalidAniListLink':
+    'Liên kết cấp quyền AniList không hợp lệ.',
+  'lumen.discoveryAccounts.invalidResponse':
+    'Phản hồi về tài khoản theo dõi không hợp lệ.',
+  'lumen.discoveryAccounts.invalidSimklCode': 'Mã thiết bị Simkl không hợp lệ.',
+  'lumen.discoveryAccounts.invalidTraktLink':
+    'Liên kết cấp quyền Trakt không hợp lệ.',
+  'lumen.discoveryAccounts.keepConnected': 'Giữ kết nối',
+  'lumen.discoveryAccounts.loading': 'Đang tải tài khoản theo dõi…',
+  'lumen.discoveryAccounts.openDiscoverySettings': 'Mở cài đặt Khám phá',
+  'lumen.discoveryAccounts.providerUpdateFailure':
+    'Không thể cập nhật tài khoản theo dõi.',
+  'lumen.discoveryAccounts.reconnect': 'Kết nối lại với {provider}',
+  'lumen.discoveryAccounts.setupRequiredPlural':
+    'Các dịch vụ {providers} cần được thiết lập trước khi kết nối.',
+  'lumen.discoveryAccounts.setupRequiredSingular':
+    '{providers} cần được thiết lập trước khi kết nối.',
+  'lumen.discoveryAccounts.simklExpired':
+    'Phiên cấp quyền cho Simkl đã hết hạn. Hãy bắt đầu lại để lấy mã mới.',
+  'lumen.discoveryAccounts.simklInstruction':
+    'Nhập mã {code} trên Simkl. Mã này hết hạn lúc {time}.',
+  'lumen.discoveryAccounts.startFailure':
+    'Không thể bắt đầu cấp quyền cho {provider}.',
+  'lumen.discoveryAccounts.traktDenied':
+    'Yêu cầu cấp quyền cho Trakt đã bị từ chối.',
+  'lumen.discoveryAccounts.traktExpired':
+    'Phiên cấp quyền cho Trakt đã hết hạn. Hãy bắt đầu lại.',
+  'lumen.discoveryAccounts.traktIncomplete':
+    'Chưa hoàn tất việc cấp quyền cho Trakt.',
+  'lumen.discoveryRegions.any.language': 'Ngôn ngữ bất kỳ',
+  'lumen.discoveryRegions.any.region': 'Khu vực bất kỳ',
+  'lumen.discoveryRegions.confirmFailure':
+    'Không thể xác nhận cài đặt khám phá đã lưu.',
+  'lumen.discoveryRegions.field.blocklistLanguage':
+    'Ngôn ngữ trong danh sách chặn',
+  'lumen.discoveryRegions.field.blocklistRegion':
+    'Khu vực trong danh sách chặn',
+  'lumen.discoveryRegions.field.discoverRegion': 'Khu vực khám phá',
+  'lumen.discoveryRegions.field.originalLanguage': 'Ngôn ngữ gốc',
+  'lumen.discoveryRegions.field.streamingRegion': 'Khu vực phát trực tuyến',
+  'lumen.discoveryRegions.languages': 'ngôn ngữ',
+  'lumen.discoveryRegions.loading': 'Đang tải cài đặt khu vực khám phá…',
+  'lumen.discoveryRegions.regions': 'Khu vực',
+  'lumen.discoveryRegions.save': 'Lưu cài đặt khu vực khám phá',
+  'lumen.discoveryRegions.saveFailure':
+    'Không thể lưu cài đặt khu vực khám phá.',
+  'lumen.discoveryRegions.saved': 'Đã lưu cài đặt khu vực khám phá.',
+  'lumen.discoveryRegions.settings': 'cài đặt khu vực khám phá',
+  'lumen.discoveryRegions.title': 'Khu vực và ngôn ngữ khám phá',
+  'lumen.discoveryRegions.visibility.hideAvailable': 'Ẩn nội dung có sẵn',
+  'lumen.discoveryRegions.visibility.hideBlocklisted':
+    'Ẩn nội dung bị chặn với người quản lý danh sách chặn',
+  'lumen.discoveryRegions.visibility.hideRequested':
+    'Ẩn nội dung đã được yêu cầu',
+  'lumen.discoveryRegions.visibility.includeAdult':
+    'Hiển thị nội dung người lớn khi tìm kiếm và khám phá trên TMDB',
+  'lumen.downloads.actionFailed':
+    'Không thể xác nhận thao tác: {message} Hãy kiểm tra cảnh báo hiện tại trước khi thử lại.',
+  'lumen.downloads.page': 'Trang {page}',
+  'lumen.downloads.previewFailed': 'Không thể xem trước các tệp này.',
+  'lumen.downloads.previewLoading': 'Đang tải bản xem trước của tệp…',
+  'lumen.downloads.searchFailed':
+    'Không thể tìm kiếm trong thư viện của dịch vụ này.',
+  'lumen.error.loadFailed': 'Không thể tải nội dung này.',
+  'lumen.error.loadWhat': 'Không thể tải {what}',
+  'lumen.error.what.gameContent':
+    'các phiên bản và nội dung bổ sung của trò chơi',
+  'lumen.error.what.movieProviders': 'các dịch vụ cung cấp phim',
+  'lumen.error.what.seriesProviders': 'các dịch vụ cung cấp loạt phim',
+  'lumen.error.what.thisPage': 'trang này',
+  'lumen.error.what.platformMatches': 'kết quả khớp nền tảng',
+  'lumen.error.what.sportarrIntegration': 'tích hợp Sportarr',
+  'lumen.error.what.setupSettings': 'cài đặt thiết lập',
+  'lumen.error.what.setup': 'thiết lập',
+  'lumen.error.what.accessRequests': 'yêu cầu quyền truy cập TV',
+  'lumen.error.noPermission': 'Bạn không có quyền thực hiện thao tác này.',
+  'lumen.error.offline':
+    'Bạn đang ngoại tuyến. Hãy kiểm tra kết nối rồi thử lại.',
+  'lumen.error.rateLimited':
+    'Có quá nhiều yêu cầu. Hãy đợi một phút rồi thử lại.',
+  'lumen.error.requestFailed': 'Yêu cầu không thành công. Hãy thử lại.',
+  'lumen.error.serverProblem':
+    'Máy chủ gặp sự cố. Hãy đợi một lát rồi thử lại.',
+  'lumen.error.serverUnreachable':
+    'Không thể kết nối với máy chủ. Hãy kiểm tra kết nối rồi thử lại.',
+  'lumen.error.sessionEnded': 'Phiên của bạn đã kết thúc. Hãy đăng nhập lại.',
+  'lumen.error.timeout': 'Máy chủ phản hồi quá chậm. Hãy thử lại.',
+  'lumen.pageBoundary.body':
+    'Các phần khác của Lumen vẫn hoạt động. Hãy thử lại hoặc chọn trang khác.',
+  'lumen.pageBoundary.reload': 'Tải lại',
+  'lumen.pageBoundary.title': 'Trang này gặp sự cố',
+  'lumen.followButton.follow': 'Theo dõi',
+  'lumen.followButton.followFutureVolumes': 'Theo dõi các tập tiếp theo',
+  'lumen.followButton.followNarrator': 'Theo dõi {name}',
+  'lumen.followButton.followStoryExpansions':
+    'Theo dõi phần mở rộng cốt truyện',
+  'lumen.followButton.following': 'Đang theo dõi',
+  'lumen.followButton.confirmFailure':
+    'Không thể xác nhận thay đổi trạng thái theo dõi. Hãy tải lại rồi thử lại.',
+  'lumen.followButton.statusRefreshed':
+    'Trạng thái theo dõi đã được làm mới. Hãy xem lại thao tác hiện tại.',
+  'lumen.followButton.retryStatus': 'Kiểm tra lại trạng thái theo dõi',
+  'lumen.followButton.updateFailed': 'Không thể cập nhật trạng thái theo dõi',
+  'lumen.following.accessRequired':
+    'Bạn cần có quyền gửi yêu cầu để dùng mục Đang theo dõi.',
+  'lumen.following.description':
+    'Tin tức dành riêng cho bạn về những người, hãng sản xuất, đài truyền hình, thể loại, người đọc sách, loạt tác phẩm, trò chơi, nghệ sĩ và dự án bạn theo dõi. Mỗi mục cho biết lý do xuất hiện.',
+  'lumen.following.from': 'Từ {subject}',
+  'lumen.following.howBody':
+    'Nhấn Theo dõi trên trang của một người, hãng sản xuất, đài truyền hình, thể loại, người đọc sách, loạt tác phẩm, trò chơi, nghệ sĩ hoặc dự án bản vá. Lần kiểm tra đầu tiên có thể hiển thị tối đa ba tựa sắp ra mắt cho mỗi loại nội dung. Các lần kiểm tra sau sẽ bổ sung những tựa mới phát hiện, dù đã ra mắt gần đây hay vẫn chưa ra mắt. SeerrNG kiểm tra khoảng 30 phút một lần. Có ngày phát hành không có nghĩa là tựa đó đã có trong thư viện. Hệ thống chỉ gửi yêu cầu thay bạn nếu bạn bật Tự động yêu cầu. Tính năng này chỉ áp dụng cho sách.',
+  'lumen.following.howHeading': 'Cách mục Đang theo dõi hoạt động',
+  'lumen.following.loadingSubscriptions': 'Đang tải danh sách theo dõi…',
+  'lumen.following.loadingUpdates': 'Đang tải cập nhật…',
+  'lumen.following.markAllSeen': 'Đánh dấu tất cả là đã xem ({count})',
+  'lumen.following.markSeen': 'Đánh dấu đã xem: {title}',
+  'lumen.following.markSeenButton': 'Đánh dấu đã xem',
+  'lumen.following.nextPage': 'Trang sau',
+  'lumen.following.noSubscriptions': 'Bạn chưa theo dõi nội dung nào.',
+  'lumen.following.noUpdates': 'Trang này không có cập nhật.',
+  'lumen.following.empty': 'Chưa có cập nhật nào từ các mục bạn theo dõi.',
+  'lumen.following.notifyMe': 'Thông báo cho tôi',
+  'lumen.following.previousPage': 'Trang trước',
+  'lumen.following.reason.collectorsAreSharing':
+    'Những nhà sưu tầm bạn theo dõi đang chia sẻ {title}.',
+  'lumen.following.reason.fullCastProduction':
+    'Có bản chuyển thể {title} với dàn diễn viên đọc phân vai đầy đủ.',
+  'lumen.following.reason.newArtistRelease': '{artist} đã phát hành {title}.',
+  'lumen.following.reason.newBookByAuthor':
+    '{author} có tác phẩm mới: {title}.',
+  'lumen.following.reason.newBookByNarrator':
+    '{narrator} đọc sách nói mới: {title}.',
+  'lumen.following.reason.newExpansion': 'Nội dung mới cho {game}: {title}.',
+  'lumen.following.reason.newFranchiseRelation':
+    'Mối liên hệ mới trong thương hiệu {franchise}: {relation}.',
+  'lumen.following.reason.newNarrationAvailable':
+    'Có bản đọc khác của {title}, do {narrators} thể hiện.',
+  'lumen.following.reason.newPatchVersion':
+    'Đã có {project} {version} cho {game}.',
+  'lumen.following.reason.newVideoTitle':
+    'Phim hoặc loạt phim mới liên quan đến {subject}: {title} ({date}).',
+  'lumen.following.reason.newVolumeReleased':
+    'Tập mới bằng tiếng {language} của bộ {series} đã phát hành: {title}.',
+  'lumen.following.reason.nextVolumeAnnounced':
+    'Đã công bố tập tiếp theo bằng tiếng {language} của bộ {series}: {title}.',
+  'lumen.following.reason.savedDiscoveryMatch':
+    'Kết quả mới khớp với “{discovery}”: {attributes}.',
+  'lumen.following.reason.upcomingVideoTitle':
+    'Phim hoặc loạt phim sắp ra mắt có liên quan đến {subject}: {title} ({date}).',
+  'lumen.following.reason.videoReleaseDateReached':
+    'Đã qua ngày phát hành ghi trên danh mục của {title} ({date}), tác phẩm liên quan đến {subject}.',
+  'lumen.following.requestAutomatically': 'Tự động yêu cầu',
+  'lumen.following.saveFailure': 'Không thể lưu thay đổi',
+  'lumen.following.stopFollowing': 'Bỏ theo dõi',
+  'lumen.following.stopFollowingSubject': 'Bỏ theo dõi: {subject}',
+  'lumen.following.updates': 'Mới dành cho bạn',
+  'lumen.following.whatYouFollow': 'Nội dung bạn theo dõi',
+  'lumen.franchise.addError': 'Không thể thêm mối liên hệ',
+  'lumen.franchise.addRelationship': 'Thêm mối liên hệ',
+  'lumen.franchise.backToSeries': 'Quay lại loạt phim',
+  'lumen.franchise.cancel': 'Hủy',
+  'lumen.franchise.catalogueId': 'ID danh mục',
+  'lumen.franchise.confidence': 'độ tin cậy',
+  'lumen.franchise.confidence.high': 'độ tin cậy cao',
+  'lumen.franchise.confidence.low': 'độ tin cậy thấp',
+  'lumen.franchise.confidence.moderate': 'độ tin cậy trung bình',
+  'lumen.franchise.confirm': 'Xác nhận',
+  'lumen.franchise.evidence': 'Bằng chứng',
+  'lumen.franchise.forTitle': 'Thương hiệu của {title}',
+  'lumen.franchise.format.audiobook': 'Sách nói',
+  'lumen.franchise.format.ebook': 'Sách điện tử',
+  'lumen.franchise.group.adaptation': 'Bản chuyển thể',
+  'lumen.franchise.group.prequel': 'Tiền truyện',
+  'lumen.franchise.group.related': 'Tác phẩm liên quan',
+  'lumen.franchise.group.sequel': 'Hậu truyện',
+  'lumen.franchise.group.sideStory': 'Ngoại truyện',
+  'lumen.franchise.group.soundtracks': 'Nhạc phim',
+  'lumen.franchise.group.source': 'Tác phẩm gốc',
+  'lumen.franchise.hide': 'Ẩn',
+  'lumen.franchise.invalid': 'Tên thương hiệu không hợp lệ.',
+  'lumen.franchise.loading': 'Đang tải thương hiệu…',
+  'lumen.franchise.mediaType': 'Loại phương tiện',
+  'lumen.franchise.noAniListMatch':
+    'Không tìm thấy mục tương ứng trên AniList. Vẫn có thể có liên kết được tuyển chọn.',
+  'lumen.franchise.noRelationships':
+    'Không tìm thấy mối liên hệ nào giữa các tác phẩm trong thương hiệu.',
+  'lumen.franchise.relatedTitle': 'Tên tác phẩm liên quan',
+  'lumen.franchise.relation.adaptation': 'Bản chuyển thể',
+  'lumen.franchise.relation.prequel': 'Tiền truyện',
+  'lumen.franchise.relation.sameFranchise': 'Cùng thương hiệu',
+  'lumen.franchise.relation.sequel': 'Phần tiếp theo',
+  'lumen.franchise.relation.sideStory': 'Ngoại truyện',
+  'lumen.franchise.relation.soundtrack': 'Nhạc phim',
+  'lumen.franchise.relation.sourceMaterial': 'Tác phẩm gốc',
+  'lumen.franchise.relationship': 'Mối liên hệ',
+  'lumen.franchise.saveRelationship': 'Lưu mối liên hệ',
+  'lumen.franchise.target.album': 'Album',
+  'lumen.franchise.target.anime': 'Anime',
+  'lumen.franchise.target.book': 'Sách',
+  'lumen.franchise.target.game': 'Trò chơi',
+  'lumen.franchise.target.manga': 'Manga',
+  'lumen.franchise.target.movie': 'Phim',
+  'lumen.franchise.target.novel': 'Tiểu thuyết',
+  'lumen.franchise.target.series': 'Loạt phim',
+  'lumen.franchise.title': 'Thương hiệu',
+  'lumen.franchise.updateError': 'Không thể cập nhật mối liên hệ',
+  'lumen.franchise.validationError':
+    'Chọn mối liên hệ rồi nhập tên tác phẩm liên quan và ID danh mục.',
+  'lumen.franchise.verified': 'Đã xác minh',
+  'lumen.franchise.what': 'thương hiệu',
+  'lumen.gameFinder.browseGames': 'Duyệt trò chơi',
+  'lumen.gameFinder.commaSeparated': 'Phân cách bằng dấu phẩy',
+  'lumen.gameFinder.deleteCancel': 'Giữ lại tìm kiếm',
+  'lumen.gameFinder.deleteConfirm': 'Xóa tìm kiếm',
+  'lumen.gameFinder.deleteFailure': 'Không thể xóa tìm kiếm.',
+  'lumen.gameFinder.deleteNamedSearch': 'Xóa {name}',
+  'lumen.gameFinder.deleteTitle': 'Xóa tìm kiếm đã lưu?',
+  'lumen.gameFinder.facet.excludeThemes': 'Loại trừ chủ đề',
+  'lumen.gameFinder.facet.gameModes': 'Chế độ chơi',
+  'lumen.gameFinder.facet.genres': 'Thể loại',
+  'lumen.gameFinder.facet.languages': 'Ngôn ngữ',
+  'lumen.gameFinder.facet.perspectives': 'Góc nhìn',
+  'lumen.gameFinder.facet.themes': 'Chủ đề',
+  'lumen.gameFinder.filter.maxHoursToBeat': 'Số giờ tối đa để hoàn thành',
+  'lumen.gameFinder.filter.minYear': 'Năm phát hành sớm nhất',
+  'lumen.gameFinder.invalidResponse':
+    'Phản hồi từ tính năng tìm trò chơi không hợp lệ.',
+  'lumen.gameFinder.invalidSaved':
+    'Phản hồi về các tìm kiếm đã lưu không hợp lệ.',
+  'lumen.gameFinder.keywords': 'Từ khóa',
+  'lumen.gameFinder.loadMore': 'Tải thêm kết quả',
+  'lumen.gameFinder.loadingSaved': 'Đang tải các tìm kiếm đã lưu…',
+  'lumen.gameFinder.matches': 'Kết quả phù hợp',
+  'lumen.gameFinder.matchingGames': 'trò chơi phù hợp',
+  'lumen.gameFinder.moreGames': 'trò chơi khác',
+  'lumen.gameFinder.noMatches':
+    'Không có trò chơi nào phù hợp với các bộ lọc này.',
+  'lumen.gameFinder.noSaved': 'Chưa có tìm kiếm nào được lưu.',
+  'lumen.gameFinder.notify': 'Thông báo khi có kết quả mới',
+  'lumen.gameFinder.questarrUnavailable':
+    'Công cụ tìm trò chơi không kết nối được với QuestarrNG.',
+  'lumen.gameFinder.runSearch': 'Chạy {name}',
+  'lumen.gameFinder.saveFailure': 'Không thể lưu tìm kiếm.',
+  'lumen.gameFinder.saveSearch': 'Lưu tìm kiếm',
+  'lumen.gameFinder.saved': 'Đã lưu tìm kiếm.',
+  'lumen.gameFinder.savedSearches': 'Tìm kiếm đã lưu',
+  'lumen.gameFinder.savedSearchesLower': 'tìm kiếm đã lưu',
+  'lumen.gameFinder.searchFailure': 'Không thể thực hiện tìm kiếm trò chơi.',
+  'lumen.gameFinder.searchName': 'Tên tìm kiếm',
+  'lumen.gameFinder.showMatches': 'Xem kết quả',
+  'lumen.gameFinder.showingPrevious':
+    '{error} Đang hiển thị các kết quả trước đó.',
+  'lumen.gameFinder.title': 'Tìm trò chơi',
+  'lumen.gameLibrary.2Owners': 'Từ 2 người sở hữu',
+  'lumen.gameLibrary.addAGame': 'Thêm trò chơi',
+  'lumen.gameLibrary.addGame': 'Thêm trò chơi',
+  'lumen.gameLibrary.addToMyGames': 'Thêm vào Trò chơi của tôi',
+  'lumen.gameLibrary.addedAsPrivateBacklogGame':
+    'Đã thêm vào danh sách trò chơi chờ chơi riêng tư.',
+  'lumen.gameLibrary.addingToMyGames': 'Đang thêm…',
+  'lumen.gameLibrary.allProgress': 'Mọi trạng thái tiến độ',
+  'lumen.gameLibrary.allSharedGames': 'Tất cả trò chơi được chia sẻ',
+  'lumen.gameLibrary.allTypes': 'Tất cả loại',
+  'lumen.gameLibrary.alreadyInMyGames': 'Đã có trong Trò chơi của tôi',
+  'lumen.gameLibrary.alsoOwnedOutsideSteam': 'Cũng sở hữu ngoài Steam',
+  'lumen.gameLibrary.applyFilters': 'Áp dụng bộ lọc',
+  'lumen.gameLibrary.backlog': 'Để chơi sau',
+  'lumen.gameLibrary.browseGameCatalogue': 'Duyệt danh mục trò chơi',
+  'lumen.gameLibrary.cancel': 'Hủy',
+  'lumen.gameLibrary.checkingMyGames': 'Đang kiểm tra Trò chơi của tôi…',
+  'lumen.gameLibrary.completed': 'Đã hoàn thành',
+  'lumen.gameLibrary.confirmRemoval': 'Xác nhận xóa',
+  'lumen.gameLibrary.confirmUnlink': 'Xác nhận hủy liên kết',
+  'lumen.gameLibrary.couldNotAddGameToMyGames':
+    'Không thể thêm trò chơi này vào Trò chơi của tôi.',
+  'lumen.gameLibrary.couldnTLinkTheGame': 'Không thể liên kết trò chơi',
+  'lumen.gameLibrary.couldnTRemoveTheGame': 'Không thể xóa trò chơi',
+  'lumen.gameLibrary.couldnTSaveTheGame': 'Không thể lưu trò chơi',
+  'lumen.gameLibrary.couldnTUpdateTheSteamLibrary':
+    'Không thể cập nhật thư viện Steam',
+  'lumen.gameLibrary.dropped': 'Đã bỏ chơi',
+  'lumen.gameLibrary.edit': 'Chỉnh sửa',
+  'lumen.gameLibrary.editNamed': 'Chỉnh sửa {name}',
+  'lumen.gameLibrary.gameCatalogue': 'danh mục trò chơi',
+  'lumen.gameLibrary.gameLibraryPages': 'Các trang thư viện trò chơi',
+  'lumen.gameLibrary.gameLibraryViews': 'Các chế độ xem thư viện trò chơi',
+  'lumen.gameLibrary.gameTitle': 'Tên trò chơi',
+  'lumen.gameLibrary.gameType': 'Loại trò chơi',
+  'lumen.gameLibrary.householdGames': 'Trò chơi của cả nhà',
+  'lumen.gameLibrary.lastSynced': 'Đồng bộ lần cuối: {date} · {count} trò chơi',
+  'lumen.gameLibrary.linkACatalogueGame': 'Liên kết trò chơi từ danh mục',
+  'lumen.gameLibrary.linkGame': 'Liên kết trò chơi',
+  'lumen.gameLibrary.linkNamed': 'Liên kết {name}',
+  'lumen.gameLibrary.linkSteamAccount': 'Liên kết tài khoản Steam',
+  'lumen.gameLibrary.loadingGames': 'Đang tải trò chơi…',
+  'lumen.gameLibrary.loadingSteamAccountStatus':
+    'Đang tải trạng thái tài khoản Steam…',
+  'lumen.gameLibrary.minutesPlayed': 'Đã chơi {minutes} phút',
+  'lumen.gameLibrary.minutesPlayedTogether': 'Đã chơi cùng nhau {minutes} phút',
+  'lumen.gameLibrary.modernConsoles': 'Máy chơi game hiện đại',
+  'lumen.gameLibrary.myGames': 'Trò chơi của tôi',
+  'lumen.gameLibrary.myGamesLookupFailure':
+    'Không thể kiểm tra Trò chơi của tôi.',
+  'lumen.gameLibrary.nextPage': 'Trang sau',
+  'lumen.gameLibrary.noGamesFound': 'Không tìm thấy trò chơi nào.',
+  'lumen.gameLibrary.noLinkableGamesFound':
+    'Không tìm thấy trò chơi nào có thể liên kết.',
+  'lumen.gameLibrary.notMarkedOwned': 'Chưa đánh dấu là đã sở hữu',
+  'lumen.gameLibrary.openMyGames': 'Mở Trò chơi của tôi',
+  'lumen.gameLibrary.owned': 'Đã sở hữu',
+  'lumen.gameLibrary.ownedOnSteam': 'Đã sở hữu trên Steam',
+  'lumen.gameLibrary.ownerCount': 'Số người sở hữu',
+  'lumen.gameLibrary.paused': 'Tạm dừng',
+  'lumen.gameLibrary.pcGames': 'Trò chơi PC',
+  'lumen.gameLibrary.platform': 'Nền tảng',
+  'lumen.gameLibrary.played': 'Đã chơi',
+  'lumen.gameLibrary.playing': 'Đang chơi',
+  'lumen.gameLibrary.previousPage': 'Trang trước',
+  'lumen.gameLibrary.private': 'Riêng tư',
+  'lumen.gameLibrary.privateGameLibrary': 'Thư viện trò chơi riêng tư',
+  'lumen.gameLibrary.privateGameLibraryDescription':
+    'Thêm trò chơi vào thư viện riêng tư, rồi theo dõi tiến độ và chọn có chia sẻ với gia đình hay không.',
+  'lumen.gameLibrary.privateLibrary': 'Thư viện riêng tư',
+  'lumen.gameLibrary.progress': 'Tiến độ',
+  'lumen.gameLibrary.removeGame': 'Xóa trò chơi',
+  'lumen.gameLibrary.requestHistory': 'Lịch sử yêu cầu',
+  'lumen.gameLibrary.retroConsoles': 'Máy chơi game đời cũ',
+  'lumen.gameLibrary.retryMyGamesCheck': 'Kiểm tra lại Trò chơi của tôi',
+  'lumen.gameLibrary.saveChanges': 'Lưu thay đổi',
+  'lumen.gameLibrary.searchCatalogue': 'Tìm trong danh mục',
+  'lumen.gameLibrary.searchGameCatalogue': 'Tìm trong danh mục trò chơi',
+  'lumen.gameLibrary.searchGames': 'Tìm trò chơi',
+  'lumen.gameLibrary.searchingCatalogue': 'Đang tìm trong danh mục…',
+  'lumen.gameLibrary.shareWithHousehold': 'Chia sẻ với gia đình',
+  'lumen.gameLibrary.sharedWithHousehold': 'Đã chia sẻ với gia đình',
+  'lumen.gameLibrary.steamAccountLinkedNoSyncRecordedYet':
+    'Đã liên kết tài khoản Steam. Chưa ghi nhận lần đồng bộ nào.',
+  'lumen.gameLibrary.steamAccountLinkedSyncToImportYourGames':
+    'Đã liên kết tài khoản Steam. Hãy đồng bộ để nhập trò chơi của bạn.',
+  'lumen.gameLibrary.steamAccountStatus': 'Trạng thái tài khoản Steam',
+  'lumen.gameLibrary.steamAccountUnlinked': 'Đã hủy liên kết tài khoản Steam.',
+  'lumen.gameLibrary.steamCouldNotBeLinkedTryAgain':
+    'Không thể liên kết với Steam. Hãy thử lại.',
+  'lumen.gameLibrary.steamImportIsUnavailableUntilAnAdministratorConfiguresIt':
+    'Chưa thể nhập từ Steam cho đến khi quản trị viên thiết lập tính năng này.',
+  'lumen.gameLibrary.steamLibraryImport': 'Nhập thư viện Steam',
+  'lumen.gameLibrary.steamSyncComplete':
+    'Đã đồng bộ Steam. Đã thêm {added} và cập nhật {updated} trò chơi.',
+  'lumen.gameLibrary.storeOrCopy': 'Cửa hàng hoặc bản game',
+  'lumen.gameLibrary.syncSteamLibrary': 'Đồng bộ thư viện Steam',
+  'lumen.gameLibrary.unlinkSteam': 'Hủy liên kết Steam',
+  'lumen.games.completionist': 'Hoàn thành 100%',
+  'lumen.games.developer': 'Nhà phát triển',
+  'lumen.games.gameVideo': 'Video trò chơi',
+  'lumen.games.hoursValue': '{hours} h',
+  'lumen.games.mainStory': 'Cốt truyện chính',
+  'lumen.games.mainStoryEstimate': 'Cốt truyện chính: {hours} giờ',
+  'lumen.games.platforms': 'Nền tảng',
+  'lumen.games.publisher': 'Nhà phát hành',
+  'lumen.games.quickFinish': 'Hoàn thành nhanh',
+  'lumen.games.released': 'Ngày phát hành',
+  'lumen.games.screenshots': 'Ảnh chụp màn hình',
+  'lumen.games.steamLibrary': 'Thư viện Steam',
+  'lumen.games.systemAvailable': 'Có sẵn',
+  'lumen.games.systemTracked': 'Đang theo dõi',
+  'lumen.games.videos': 'Video',
+  'lumen.games.watchVideo': 'Xem {name}',
+  'lumen.genrePicker.all': 'Tất cả thể loại',
+  'lumen.genrePicker.buttonLabel': '{title}: {summary}',
+  'lumen.genrePicker.count': '{count} thể loại',
+  'lumen.genrePicker.done': 'Xong',
+  'lumen.genrePicker.excludeSelected': 'Loại trừ các thể loại đã chọn',
+  'lumen.genrePicker.excludeSummary': 'Loại trừ {summary}',
+  'lumen.genrePicker.matchAll': 'Khớp tất cả',
+  'lumen.genrePicker.matchAny': 'Khớp ít nhất một',
+  'lumen.genrePicker.matchGroup': 'Thể loại cần khớp',
+  'lumen.genrePicker.oneGenre': '1 thể loại',
+  'lumen.genrePicker.picked': 'Đã chọn {count}',
+  'lumen.genrePicker.title': 'Thể loại',
+  'lumen.householdProfile.changePicture': 'Đổi ảnh hồ sơ',
+  'lumen.householdProfile.editSettings': 'Chỉnh sửa cài đặt',
+  'lumen.householdProfile.invalidPlayback':
+    'Phản hồi về hoạt động phát không hợp lệ.',
+  'lumen.householdProfile.invalidRequests':
+    'Phản hồi về yêu cầu gần đây không hợp lệ.',
+  'lumen.householdProfile.invalidUserId': 'ID người dùng không hợp lệ.',
+  'lumen.householdProfile.invalidWatchlist':
+    'Phản hồi về danh sách xem không hợp lệ.',
+  'lumen.householdProfile.joined': 'Tham gia ngày {date}',
+  'lumen.householdProfile.loadingPlayback': 'Đang tải hoạt động phát…',
+  'lumen.householdProfile.loadingRequests': 'Đang tải yêu cầu…',
+  'lumen.householdProfile.loadingWatchlist': 'Đang tải danh sách xem…',
+  'lumen.householdProfile.movie': 'Phim',
+  'lumen.householdProfile.noRecentlyWatched':
+    'Không có nội dung nào được xem gần đây để hiển thị.',
+  'lumen.householdProfile.noRequests': 'Chưa có yêu cầu nào.',
+  'lumen.householdProfile.noWatchlistTitles':
+    'Danh sách xem này không có nội dung nào.',
+  'lumen.householdProfile.pictureFormatError':
+    'Chọn ảnh định dạng JPEG, PNG hoặc WebP.',
+  'lumen.householdProfile.pictureSizeError':
+    'Chọn tệp ảnh có dung lượng lớn hơn 0 và không quá 5 MB.',
+  'lumen.householdProfile.pictureUpdateError': 'Không thể cập nhật ảnh hồ sơ.',
+  'lumen.householdProfile.playbackActivity': 'Hoạt động phát',
+  'lumen.householdProfile.playbackActivityLower': 'hoạt động phát',
+  'lumen.householdProfile.playbackLoadError': 'Không thể tải hoạt động phát',
+  'lumen.householdProfile.profileLoadError': 'Không thể tải hồ sơ hộ gia đình',
+  'lumen.householdProfile.profileLower': 'hồ sơ hộ gia đình',
+  'lumen.householdProfile.recentRequests': 'Yêu cầu gần đây',
+  'lumen.householdProfile.recentRequestsLower': 'yêu cầu gần đây',
+  'lumen.householdProfile.recentlyWatched': 'Đã xem gần đây',
+  'lumen.householdProfile.requestTitlesError':
+    'Không thể tải các tựa được yêu cầu.',
+  'lumen.householdProfile.requestsLoadError': 'Không thể tải yêu cầu gần đây',
+  'lumen.householdProfile.series': 'Loạt phim',
+  'lumen.householdProfile.title': 'Hồ sơ hộ gia đình',
+  'lumen.householdProfile.totalPlays': 'Tổng lượt phát: {count}',
+  'lumen.householdProfile.uploadingPicture': 'Đang tải ảnh lên…',
+  'lumen.householdProfile.userId': 'ID người dùng: {id}',
+  'lumen.householdProfile.viewWatchlist': 'Xem danh sách muốn xem',
+  'lumen.householdProfile.watchlist': 'Danh sách muốn xem',
+  'lumen.householdProfile.watchlistLoadError':
+    'Không thể tải danh sách muốn xem',
+  'lumen.householdProfile.watchlistLower': 'danh sách muốn xem',
+  'lumen.identityPacks.acknowledge':
+    'Tôi hiểu rằng gói này áp dụng cho mọi tài khoản.',
+  'lumen.identityPacks.choose': 'Chọn tệp gói',
+  'lumen.identityPacks.clear': 'Bỏ chọn tệp',
+  'lumen.identityPacks.confirmDelete': 'Xóa gói dùng chung',
+  'lumen.identityPacks.delete': 'Xóa gói',
+  'lumen.identityPacks.deleteFailure': 'Không thể xóa gói. Hãy thử lại.',
+  'lumen.identityPacks.deleteWarning':
+    'Xóa {name} sẽ gỡ các mục đối chiếu dùng chung của gói khỏi mọi tài khoản.',
+  'lumen.identityPacks.deleted': 'Đã xóa {name} cho mọi tài khoản.',
+  'lumen.identityPacks.download': 'Tải gói xuống',
+  'lumen.identityPacks.downloadFailure':
+    'Không thể tải gói xuống. Hãy thử lại.',
+  'lumen.identityPacks.draftSummary':
+    '{name} ({id}) chứa {count} mục đối chiếu tựa.',
+  'lumen.identityPacks.empty': 'Chưa có gói dùng chung nào được công bố.',
+  'lumen.identityPacks.fileTooLarge': 'Gói không được vượt quá 5 MiB.',
+  'lumen.identityPacks.help':
+    'Gói dùng chung áp dụng cho mọi tài khoản. Mục đối chiếu riêng của người dùng được ưu tiên.',
+  'lumen.identityPacks.invalidFile':
+    'Hãy chọn tệp JSON của gói đối chiếu tựa được hỗ trợ.',
+  'lumen.identityPacks.keep': 'Giữ gói dùng chung',
+  'lumen.identityPacks.loading': 'Đang tải các gói dùng chung…',
+  'lumen.identityPacks.packCount': '{id} · {count} mục đối chiếu tựa',
+  'lumen.identityPacks.publish': 'Công bố gói dùng chung',
+  'lumen.identityPacks.publishFailure':
+    'Không thể công bố gói. Hãy kiểm tra tệp rồi thử lại.',
+  'lumen.identityPacks.published':
+    'Đã xuất bản {name}. {total} mục khớp: {imported} mục mới, {updated} mục đã thay đổi, {unchanged} mục giữ nguyên, {removed} mục đã xóa.',
+  'lumen.identityPacks.readFailure': 'Không thể đọc tệp đã chọn.',
+  'lumen.identityPacks.replace': 'Thay thế gói dùng chung',
+  'lumen.identityPacks.replaceWarning':
+    'Khi xuất bản, tất cả mục trong mọi gói hiện có mang ID này sẽ bị thay thế.',
+  'lumen.identityPacks.title': 'Kết quả ghép tựa dùng chung trong Khám phá',
+  'lumen.identityPacks.what': 'gói ghép tựa dùng chung',
+  'lumen.importMediaServerUsers.alreadyImported': 'Đã nhập',
+  'lumen.importMediaServerUsers.close': 'Đóng cửa sổ nhập',
+  'lumen.importMediaServerUsers.confirmTitle': '{action}?',
+  'lumen.importMediaServerUsers.failure': 'Không thể nhập người dùng.',
+  'lumen.importMediaServerUsers.goBack': 'Quay lại',
+  'lumen.importMediaServerUsers.importSelected': 'Nhập người dùng đã chọn',
+  'lumen.importMediaServerUsers.imported':
+    'Đã nhập {added} và làm mới {refreshed} người dùng.',
+  'lumen.importMediaServerUsers.loading':
+    'Đang tải danh sách người dùng từ nhà cung cấp…',
+  'lumen.importMediaServerUsers.noNewUsers': 'Không có người dùng mới để nhập.',
+  'lumen.importMediaServerUsers.selectedBody':
+    'Đã chọn {count} người dùng từ {provider}.',
+  'lumen.importMediaServerUsers.sync': 'Đồng bộ người dùng hiện có',
+  'lumen.importMediaServerUsers.syncBody':
+    'Làm mới các tài khoản Plex đã liên kết và nhập những người dùng Plex mới đủ điều kiện.',
+  'lumen.importMediaServerUsers.syncExisting': 'Đồng bộ người dùng hiện có',
+  'lumen.importMediaServerUsers.title': 'Nhập người dùng {provider}',
+  'lumen.importMediaServerUsers.userGroup': 'người dùng {provider}',
+  'lumen.importMediaServerUsers.what': 'người dùng {provider}',
+  'lumen.indexerSearch.handoffUnconfirmed':
+    'Không thể xác nhận đã chuyển yêu cầu. Hãy kiểm tra ứng dụng nhận trước khi tìm kiếm và thử lại.',
+  'lumen.indexerSearch.noCategories':
+    'Tài khoản này không có quyền truy cập danh mục phương tiện nào đang bật.',
+  'lumen.indexerSearch.resultsFound': 'Số kết quả Prowlarr trả về: {count}.',
+  'lumen.issueReport.4k': '4K',
+  'lumen.issueReport.cancel': 'Hủy',
+  'lumen.issueReport.chooseEpisodes': 'Chọn tập',
+  'lumen.issueReport.chooseScope': 'Chọn các mùa hoặc tập gặp sự cố.',
+  'lumen.issueReport.describe': 'Mô tả sự cố',
+  'lumen.issueReport.description': 'Mô tả sự cố',
+  'lumen.issueReport.episode': 'Tập {episode}',
+  'lumen.issueReport.episodes': 'các tập trong mùa',
+  'lumen.issueReport.hd': 'HD',
+  'lumen.issueReport.issueType': 'Loại sự cố',
+  'lumen.issueReport.loadingEpisodes': 'Đang tải danh sách tập…',
+  'lumen.issueReport.media': 'Phương tiện',
+  'lumen.issueReport.myAccount': 'Tài khoản của tôi',
+  'lumen.issueReport.noSeasons':
+    'Không có mùa nào có thể báo cáo sự cố ở chất lượng này.',
+  'lumen.issueReport.quality': 'Chất lượng',
+  'lumen.issueReport.reason': 'Lý do',
+  'lumen.issueReport.reason.damaged_file': 'Tệp bị hỏng hoặc không đọc được',
+  'lumen.issueReport.reason.incorrect_metadata':
+    'Sai tiêu đề hoặc siêu dữ liệu',
+  'lumen.issueReport.reason.missing_content': 'Thiếu nội dung',
+  'lumen.issueReport.reason.missing_issue': 'Thiếu số phát hành',
+  'lumen.issueReport.reason.other': 'Khác',
+  'lumen.issueReport.reason.wrong_edition': 'Sai ấn bản hoặc phiên bản',
+  'lumen.issueReport.reason.wrong_issue':
+    'Sai số phát hành hoặc ngày phát hành',
+  'lumen.issueReport.reportFor': 'Báo cáo cho',
+  'lumen.issueReport.reportIssue': 'Báo cáo sự cố',
+  'lumen.issueReport.reporters': 'người báo cáo',
+  'lumen.issueReport.search': 'Tìm kiếm',
+  'lumen.issueReport.searchUsers': 'Tìm người dùng',
+  'lumen.issueReport.season': 'Mùa {season}',
+  'lumen.issueReport.submit': 'Gửi báo cáo',
+  'lumen.issueReport.type.1': 'Video',
+  'lumen.issueReport.type.2': 'Âm thanh',
+  'lumen.issueReport.type.3': 'Phụ đề',
+  'lumen.issueReport.type.4': 'Khác',
+  'lumen.issueReport.unconfirmed':
+    'Không thể xác nhận báo cáo. Hãy kiểm tra mục Sự cố trước khi gửi lại.',
+  'lumen.issueReport.userName': 'Tên người dùng',
+  'lumen.issueReport.wholeSeason': 'Chọn cả mùa',
+  'lumen.issues.addComment': 'Thêm bình luận',
+  'lumen.issues.album': 'Album',
+  'lumen.issues.allIssues': 'Tất cả sự cố',
+  'lumen.issues.anyAlbumType': 'Mọi loại album',
+  'lumen.issues.backToIssues': 'Quay lại mục Sự cố',
+  'lumen.issues.cancelEdit': 'Hủy chỉnh sửa',
+  'lumen.issues.comment': 'Bình luận',
+  'lumen.issues.deleteComment': 'Xóa bình luận',
+  'lumen.issues.deleteCommentBody': 'Bình luận này sẽ bị xóa vĩnh viễn.',
+  'lumen.issues.deleteCommentQuestion': 'Xóa bình luận này?',
+  'lumen.issues.deleteIssue': 'Xóa sự cố',
+  'lumen.issues.deleteIssueBody':
+    'Báo cáo và phần thảo luận về báo cáo này sẽ bị xóa vĩnh viễn.',
+  'lumen.issues.deleteIssueQuestion': 'Xóa sự cố này?',
+  'lumen.issues.discussion': 'Thảo luận về sự cố',
+  'lumen.issues.editComment': 'Sửa bình luận',
+  'lumen.issues.editDescription': 'Sửa mô tả',
+  'lumen.issues.editIssueDescription': 'Sửa mô tả sự cố',
+  'lumen.issues.ep': 'EP',
+  'lumen.issues.episode': 'Tập {episode}',
+  'lumen.issues.episodesLoadError': 'Không thể tải chi tiết tập phim.',
+  'lumen.issues.retryEpisodes': 'Thử lại',
+  'lumen.issues.loadingEpisodes': 'Đang tải chi tiết tập phim…',
+  'lumen.issues.untitledEpisode': 'Tập phim chưa có tiêu đề',
+  'lumen.issues.noEpisodeDetails': 'Không tìm thấy tập phim phù hợp.',
+  'lumen.issues.allSeasons': 'Tất cả các mùa',
+  'lumen.issues.entireSeries': 'Toàn bộ loạt phim',
+  'lumen.issues.episodes': 'Các tập {episodes}',
+  'lumen.issues.filter.filter': 'Trạng thái sự cố',
+  'lumen.issues.filter.issueType': 'Loại sự cố',
+  'lumen.issues.filter.mediaType': 'Loại phương tiện',
+  'lumen.issues.filter.sort': 'Sắp xếp sự cố',
+  'lumen.issues.filter.sortDirection': 'Thứ tự sắp xếp',
+  'lumen.issues.filter.timeFrame': 'Được báo cáo trong vòng',
+  'lumen.issues.group.filters': 'Bộ lọc',
+  'lumen.issues.group.media': 'Bộ lọc phương tiện',
+  'lumen.issues.group.sort': 'Sắp xếp theo',
+  'lumen.issues.pinSaveFailed':
+    'Không thể lưu tùy chọn hiển thị bộ lọc này. Hãy thử lại.',
+  'lumen.issues.group.task': 'Bộ lọc tác vụ',
+  'lumen.issues.issue': 'Sự cố',
+  'lumen.issues.issues': 'Sự cố',
+  'lumen.issues.loadFailed': 'Không thể tải danh sách sự cố',
+  'lumen.issues.detailLoadFailed': 'Không thể tải sự cố này',
+  'lumen.issues.loading': 'Đang tải danh sách sự cố…',
+  'lumen.issues.loadingIssue': 'Đang tải sự cố…',
+  'lumen.issues.loadingTitle': 'Đang tải tiêu đề…',
+  'lumen.issues.runtimeMinutes': '{value} phút',
+  'lumen.issues.pageCount': '{value} trang',
+  'lumen.issues.issueCount': '{value} sự cố',
+  'lumen.issues.hideDetails': 'Ẩn chi tiết',
+  'lumen.issues.viewDetails': 'Xem chi tiết',
+  'lumen.issues.issueDetails': 'Chi tiết sự cố',
+  'lumen.issues.media.album': 'Album',
+  'lumen.issues.media.book': 'Sách',
+  'lumen.issues.media.comic': 'Truyện tranh',
+  'lumen.issues.media.magazine': 'Tạp chí',
+  'lumen.issues.media.movie': 'Phim',
+  'lumen.issues.media.series': 'Loạt phim',
+  'lumen.issues.metadata.albumType': 'Loại album',
+  'lumen.issues.metadata.genre': 'Thể loại',
+  'lumen.issues.metadata.network': 'Đài phát sóng',
+  'lumen.issues.metadata.releaseYear': 'Năm phát hành',
+  'lumen.issues.metadata.studio': 'Hãng sản xuất',
+  'lumen.issues.nextPage': 'Trang tiếp theo',
+  'lumen.issues.noMatches': 'Không có sự cố nào phù hợp với chế độ xem này.',
+  'lumen.issues.notFound': 'Không tìm thấy sự cố.',
+  'lumen.issues.open': 'Chưa xử lý',
+  'lumen.issues.openMedia': 'Mở {media}',
+  'lumen.issues.option.filter.all': 'Tất cả trạng thái',
+  'lumen.issues.option.filter.open': 'Chưa xử lý',
+  'lumen.issues.option.filter.resolved': 'Đã xử lý',
+  'lumen.issues.option.issueType.all': 'Tất cả loại sự cố',
+  'lumen.issues.option.issueType.audio': 'Âm thanh',
+  'lumen.issues.option.issueType.other': 'Khác',
+  'lumen.issues.option.issueType.subtitle': 'Phụ đề',
+  'lumen.issues.option.issueType.video': 'Video',
+  'lumen.issues.option.mediaType.all': 'Tất cả phương tiện',
+  'lumen.issues.option.mediaType.book': 'Sách',
+  'lumen.issues.option.mediaType.comic': 'Truyện tranh',
+  'lumen.issues.option.mediaType.magazine': 'Tạp chí',
+  'lumen.issues.option.mediaType.movie': 'Phim',
+  'lumen.issues.option.mediaType.music': 'Âm nhạc',
+  'lumen.issues.option.mediaType.tv': 'Loạt phim',
+  'lumen.issues.option.sort.all': 'Ngày báo cáo',
+  'lumen.issues.option.sort.modified': 'Cập nhật lần cuối',
+  'lumen.issues.option.sort.status': 'Trạng thái',
+  'lumen.issues.option.sortDirection.all': 'Giảm dần',
+  'lumen.issues.option.sortDirection.asc': 'Tăng dần',
+  'lumen.issues.option.timeFrame.14d': '14 ngày',
+  'lumen.issues.option.timeFrame.30d': '30 ngày',
+  'lumen.issues.option.timeFrame.6m': '6 tháng',
+  'lumen.issues.option.timeFrame.7d': '7 ngày',
+  'lumen.issues.option.timeFrame.all': 'Mọi thời điểm',
+  'lumen.issues.page': 'Trang {page}',
+  'lumen.issues.pages': 'Các trang sự cố',
+  'lumen.issues.previousPage': 'Trang trước',
+  'lumen.issues.reopenIssue': 'Mở lại sự cố',
+  'lumen.issues.reporter': 'Người báo cáo',
+  'lumen.issues.resolveIssue': 'Đánh dấu đã xử lý',
+  'lumen.issues.resolved': 'Đã xử lý',
+  'lumen.issues.saveEdit': 'Lưu chỉnh sửa',
+  'lumen.issues.search': 'Tìm kiếm',
+  'lumen.issues.searchLabel': 'Tìm sự cố',
+  'lumen.issues.searchPlaceholder': 'Tìm sự cố',
+  'lumen.issues.season': 'Mùa {season}',
+  'lumen.issues.single': 'Đơn lẻ',
+  'lumen.issues.type.0': 'Sự cố',
+  'lumen.issues.type.1': 'Video',
+  'lumen.issues.type.2': 'Âm thanh',
+  'lumen.issues.type.3': 'Phụ đề',
+  'lumen.issues.type.4': 'Khác',
+  'lumen.issues.updateUnconfirmed':
+    'Không thể xác nhận bản cập nhật. Hãy kiểm tra cuộc thảo luận trước khi thử lại.',
+  'lumen.issues.yearPlaceholder': 'YYYY hoặc before-1970',
+  'lumen.keywordResults.empty': 'Không có thẻ chủ đề phù hợp.',
+  'lumen.keywordResults.loading': 'Đang tìm thẻ chủ đề…',
+  'lumen.keywordResults.next': 'Trang thẻ tiếp theo',
+  'lumen.keywordResults.page': 'Trang thẻ {page}',
+  'lumen.keywordResults.pageTotal': ' trên {total}',
+  'lumen.keywordResults.pages': 'Các trang thẻ chủ đề',
+  'lumen.keywordResults.previous': 'Trang thẻ trước',
+  'lumen.keywordResults.results': 'Kết quả tìm thẻ chủ đề',
+  'lumen.keywordResults.what': 'thẻ chủ đề',
+  'lumen.login.back': 'Quay lại',
+  'lumen.login.cancel': 'Hủy',
+  'lumen.login.companion': 'Ứng dụng đồng hành Lumen',
+  'lumen.login.continueLink': 'Tiếp tục bằng liên kết đăng nhập',
+  'lumen.login.continueServer': 'Tiếp tục với {serverName}',
+  'lumen.login.disabled':
+    'Tính năng đăng nhập đã bị tắt. Hãy liên hệ với quản trị viên.',
+  'lumen.login.email': 'Email',
+  'lumen.login.errorConnection':
+    'Không thể kết nối với {serverName}. Vui lòng thử lại sau giây lát.',
+  'lumen.login.errorCredentials': 'Tên người dùng hoặc mật khẩu không đúng.',
+  'lumen.login.errorEmail': 'Hãy nhập địa chỉ email hợp lệ.',
+  'lumen.login.errorNoAccess':
+    'Tài khoản này chưa có quyền truy cập. Hãy nhờ người quản lý máy chủ thêm bạn.',
+  'lumen.login.errorTooMany':
+    'Bạn đã thử đăng nhập quá nhiều lần. Hãy đợi vài phút rồi thử lại.',
+  'lumen.login.errorUnknown': 'Đã xảy ra lỗi khi đăng nhập. Vui lòng thử lại.',
+  'lumen.login.familySubtitle':
+    'Hãy dùng tên người dùng và mật khẩu bạn vẫn dùng để xem.',
+  'lumen.login.forgotPassword': 'Quên mật khẩu?',
+  'lumen.login.included': 'Lumen đi kèm SeerrNG',
+  'lumen.login.moreOptions': 'Cách đăng nhập khác',
+  'lumen.login.oidcCallbackFailure':
+    'Không thể hoàn tất đăng nhập bằng OpenID Connect. Hãy bắt đầu lại.',
+  'lumen.login.oidcStartFailure':
+    'Không thể bắt đầu đăng nhập bằng OpenID Connect. Hãy kiểm tra cấu hình nhà cung cấp và URL ứng dụng SeerrNG.',
+  'lumen.login.openFullSeerr': 'Mở SeerrNG đầy đủ',
+  'lumen.login.password': 'Mật khẩu',
+  'lumen.login.plexLoading': 'Đang hoàn tất đăng nhập Plex…',
+  'lumen.login.quickGettingCode': 'Đang lấy mã…',
+  'lumen.login.quickInstructions':
+    'Trên {serverName}, mở Cài đặt → Quick Connect và nhập mã này.',
+  'lumen.login.quickWaiting': 'Đang chờ phê duyệt…',
+  'lumen.login.retry': 'Thử lại',
+  'lumen.login.serverSubtitle':
+    'Dùng cùng tài khoản bạn dùng trên {serverName}.',
+  'lumen.login.serverUnreachable':
+    'Không thể kết nối với máy chủ. Hãy kiểm tra kết nối rồi thử lại.',
+  'lumen.login.serverUsername': 'Tên người dùng trên {serverName}',
+  'lumen.login.signIn': 'Đăng nhập',
+  'lumen.login.signInProvider': 'Đăng nhập bằng {providerName}',
+  'lumen.login.signInServer': 'Đăng nhập bằng {serverName}',
+  'lumen.login.signInWithCode': 'Đăng nhập bằng mã',
+  'lumen.login.titleBooks': 'Đăng nhập để yêu cầu phim, loạt phim và sách',
+  'lumen.login.titleVideo': 'Đăng nhập để yêu cầu phim và loạt phim',
+  'lumen.login.useEmailInstead': 'Dùng email và mật khẩu thay thế',
+  'lumen.login.useQuickConnect': 'Dùng Quick Connect thay thế',
+  'lumen.login.useServerInstead':
+    'Dùng tài khoản {serverName} của bạn thay thế',
+  'lumen.login.username': 'Tên người dùng',
+  'lumen.magazineRequest.alreadyAvailable': 'Đã có trong thư viện',
+  'lumen.magazineRequest.alreadyRequested': 'Tạp chí này đã được yêu cầu',
+  'lumen.magazineRequest.approval': 'Phê duyệt',
+  'lumen.magazineRequest.approvalRequired': 'Cần phê duyệt',
+  'lumen.magazineRequest.autoApproved': 'Được tự động phê duyệt',
+  'lumen.magazineRequest.backendFailure': 'Không thể gửi yêu cầu tạp chí.',
+  'lumen.magazineRequest.blocklisted': 'Tạp chí này nằm trong danh sách chặn',
+  'lumen.magazineRequest.cancel': 'Hủy',
+  'lumen.magazineRequest.defaultService': 'Mặc định ({name})',
+  'lumen.magazineRequest.latestIssue': 'Số mới nhất',
+  'lumen.magazineRequest.noService':
+    'Chưa cấu hình dịch vụ tạp chí. Hiện không thể gửi yêu cầu tạp chí.',
+  'lumen.magazineRequest.notAvailable': 'Không có sẵn',
+  'lumen.magazineRequest.quotaPeriod': 'Chu kỳ hạn mức: {days} ngày.',
+  'lumen.magazineRequest.quotaReached': 'Đã đạt hạn mức yêu cầu tạp chí.',
+  'lumen.magazineRequest.quotaRemaining':
+    'Còn {remaining} trên {limit} lượt yêu cầu tạp chí.',
+  'lumen.magazineRequest.ready': 'Có thể gửi yêu cầu',
+  'lumen.magazineRequest.recheckQuota': 'Kiểm tra lại hạn mức',
+  'lumen.magazineRequest.requestFailure': 'Gửi yêu cầu thất bại',
+  'lumen.magazineRequest.requested': 'Đã yêu cầu tạp chí',
+  'lumen.magazineRequest.send': 'Gửi yêu cầu',
+  'lumen.magazineRequest.service': 'Dịch vụ',
+  'lumen.magazineRequest.status': 'Trạng thái',
+  'lumen.magazineRequest.title': 'Yêu cầu tạp chí',
+  'lumen.magazineRequest.unavailable': 'Không thể yêu cầu tạp chí này',
+  'lumen.managedEpisodeQueue.confirmBody':
+    'Thiết lập này áp dụng cho các yêu cầu truyền hình tương tác hiện có và sau này. Các tập đã yêu cầu vẫn được giữ nguyên.',
+  'lumen.managedEpisodeQueue.confirmTitle':
+    'Lưu thiết lập hàng đợi tập mặc định cho {name}?',
+  'lumen.managedEpisodeQueue.episodesAhead': 'Số tập xếp trước',
+  'lumen.managedEpisodeQueue.goBack': 'Quay lại',
+  'lumen.managedEpisodeQueue.loading': 'Đang tải hàng đợi tập…',
+  'lumen.managedEpisodeQueue.off': 'Tắt',
+  'lumen.managedEpisodeQueue.saveDefault': 'Lưu mặc định',
+  'lumen.managedEpisodeQueue.saveFailure':
+    'Không thể lưu thiết lập hàng đợi tập mặc định.',
+  'lumen.managedEpisodeQueue.saved': 'Đã lưu thiết lập hàng đợi tập mặc định.',
+  'lumen.managedEpisodeQueue.title': 'Hàng đợi tập mặc định',
+  'lumen.managedLinkedAccounts.confirm': 'Hủy liên kết tài khoản',
+  'lumen.managedLinkedAccounts.confirmBody':
+    'Thao tác này sẽ xóa phương thức đăng nhập đã liên kết khỏi tài khoản này.',
+  'lumen.managedLinkedAccounts.confirmTitle': 'Hủy liên kết với {name}?',
+  'lumen.managedLinkedAccounts.empty': 'Không có tài khoản liên kết.',
+  'lumen.managedLinkedAccounts.goBack': 'Quay lại',
+  'lumen.managedLinkedAccounts.loading': 'Đang tải tài khoản liên kết…',
+  'lumen.managedLinkedAccounts.passwordStatus': 'trạng thái mật khẩu',
+  'lumen.managedLinkedAccounts.unlink': 'Hủy liên kết với {name}',
+  'lumen.managedLinkedAccounts.unlinkFailure':
+    'Không thể hủy liên kết tài khoản.',
+  'lumen.managedLinkedAccounts.unlinked': 'Đã hủy liên kết tài khoản.',
+  'lumen.managedLinkedAccounts.what': 'tài khoản liên kết',
+  'lumen.managedLoginLinks.copied': 'Đã sao chép liên kết đăng nhập.',
+  'lumen.managedLoginLinks.copy': 'Sao chép liên kết',
+  'lumen.managedLoginLinks.copyFallback': 'Chọn và sao chép liên kết trong ô.',
+  'lumen.managedLoginLinks.create': 'Tạo liên kết đăng nhập',
+  'lumen.managedLoginLinks.description':
+    'Mỗi liên kết hết hạn sau 30 phút hoặc ngay khi được dùng một lần.',
+  'lumen.managedLoginLinks.empty': 'Chưa có liên kết đăng nhập.',
+  'lumen.managedLoginLinks.expires': 'Hết hạn vào {date}',
+  'lumen.managedLoginLinks.loading': 'Đang tải liên kết đăng nhập…',
+  'lumen.managedLoginLinks.newLink': 'Liên kết đăng nhập mới',
+  'lumen.managedLoginLinks.revoke': 'Thu hồi liên kết',
+  'lumen.managedLoginLinks.revoked': 'Đã thu hồi liên kết đăng nhập.',
+  'lumen.managedLoginLinks.status.active': 'Còn hiệu lực',
+  'lumen.managedLoginLinks.status.expired': 'Đã hết hạn',
+  'lumen.managedLoginLinks.status.revoked': 'Đã thu hồi',
+  'lumen.managedLoginLinks.status.used': 'Đã sử dụng',
+  'lumen.managedLoginLinks.title': 'Liên kết đăng nhập một lần',
+  'lumen.managedLoginLinks.updateFailure':
+    'Không thể cập nhật liên kết đăng nhập.',
+  'lumen.managedLoginLinks.what': 'liên kết đăng nhập',
+  'lumen.managedMaturity.description':
+    'Giới hạn áp dụng khi duyệt và gửi yêu cầu. Khi đặt giới hạn, nội dung không có mức phân loại độ tuổi được công nhận tại Hoa Kỳ sẽ bị chặn.',
+  'lumen.managedMaturity.loading': 'Đang tải giới hạn độ tuổi…',
+  'lumen.managedMaturity.movieMaturityRatingLimit': 'Giới hạn độ tuổi cho phim',
+  'lumen.managedMaturity.noLimit': 'Không giới hạn',
+  'lumen.managedMaturity.save': 'Lưu giới hạn độ tuổi',
+  'lumen.managedMaturity.saveFailure': 'Không thể lưu giới hạn độ tuổi.',
+  'lumen.managedMaturity.saved': 'Đã lưu giới hạn độ tuổi.',
+  'lumen.managedMaturity.tvMaturityRatingLimit':
+    'Giới hạn độ tuổi cho loạt phim',
+  'lumen.managedMaturity.what': 'giới hạn độ tuổi',
+  'lumen.managedMediaCategories.accountOverrides':
+    'Đang dùng cài đặt riêng của tài khoản.',
+  'lumen.managedMediaCategories.confirmFailure':
+    'Không thể xác nhận cài đặt đã lưu. Hãy kiểm tra các giá trị hiện tại rồi thử lại.',
+  'lumen.managedMediaCategories.hide': 'Ẩn',
+  'lumen.managedMediaCategories.indexerDetails': 'Chi tiết indexer',
+  'lumen.managedMediaCategories.indexerDisabled':
+    'Máy chủ đã tắt tính năng hiển thị chi tiết indexer.',
+  'lumen.managedMediaCategories.indexerFailure':
+    'Không thể lưu cài đặt hiển thị indexer.',
+  'lumen.managedMediaCategories.indexerSaved':
+    'Đã lưu cài đặt hiển thị indexer.',
+  'lumen.managedMediaCategories.loading': 'Đang tải danh mục phương tiện…',
+  'lumen.managedMediaCategories.restore': 'Khôi phục mặc định của máy chủ',
+  'lumen.managedMediaCategories.retry': 'Thử lại',
+  'lumen.managedMediaCategories.save': 'Lưu danh mục',
+  'lumen.managedMediaCategories.saveFailure':
+    'Không thể lưu danh mục phương tiện.',
+  'lumen.managedMediaCategories.saved': 'Đã lưu danh mục phương tiện.',
+  'lumen.managedMediaCategories.serverDefaults':
+    'Đang dùng mặc định của máy chủ.',
+  'lumen.managedMediaCategories.show': 'Hiện',
+  'lumen.managedMediaCategories.useDefault': 'Dùng mặc định của máy chủ',
+  'lumen.managedMediaCategories.what': 'danh mục phương tiện',
+  'lumen.managedPassword.confirmPassword': 'Xác nhận mật khẩu cục bộ mới',
+  'lumen.managedPassword.description':
+    'Đặt mật khẩu mới cho tài khoản đăng nhập cục bộ SeerrNG của {name}.',
+  'lumen.managedPassword.mismatch':
+    'Nhập hai mật khẩu giống nhau, dài ít nhất 8 ký tự.',
+  'lumen.managedPassword.newPassword': 'Mật khẩu cục bộ mới',
+  'lumen.managedPassword.save': 'Lưu mật khẩu cục bộ',
+  'lumen.managedPassword.saveFailure': 'Không thể lưu mật khẩu cục bộ.',
+  'lumen.managedPassword.saved': 'Đã lưu mật khẩu cục bộ.',
+  'lumen.managedQuotas.allTime': 'tính từ trước đến nay',
+  'lumen.managedQuotas.bothValues':
+    'Nhập cả hai giá trị hoặc để trống cả hai để dùng mặc định của máy chủ.',
+  'lumen.managedQuotas.category.book': 'Sách',
+  'lumen.managedQuotas.category.comic': 'Truyện tranh',
+  'lumen.managedQuotas.category.magazine': 'Tạp chí',
+  'lumen.managedQuotas.category.movie': 'Phim',
+  'lumen.managedQuotas.category.music': 'Âm nhạc',
+  'lumen.managedQuotas.category.software': 'Phần mềm',
+  'lumen.managedQuotas.category.tv': 'Loạt phim',
+  'lumen.managedQuotas.confirmFailure':
+    'Không thể xác nhận hạn mức yêu cầu đã lưu. Hãy kiểm tra các giá trị hiện tại rồi thử lại.',
+  'lumen.managedQuotas.days': 'Số ngày tính hạn mức',
+  'lumen.managedQuotas.description':
+    'Để trống cả hai trường để dùng giá trị mặc định của máy chủ.',
+  'lumen.managedQuotas.limit': 'Số yêu cầu tối đa',
+  'lumen.managedQuotas.loading': 'Đang tải hạn mức yêu cầu…',
+  'lumen.managedQuotas.mediaType': 'Loại phương tiện',
+  'lumen.managedQuotas.perDay': 'mỗi {count} ngày',
+  'lumen.managedQuotas.perDays': 'mỗi {count} ngày',
+  'lumen.managedQuotas.requestWindow': '{count} yêu cầu {window}',
+  'lumen.managedQuotas.requestsWindow': '{count} yêu cầu {window}',
+  'lumen.managedQuotas.save': 'Lưu hạn mức',
+  'lumen.managedQuotas.saveFailure': 'Không thể lưu hạn mức yêu cầu.',
+  'lumen.managedQuotas.saved': 'Đã lưu hạn mức yêu cầu.',
+  'lumen.managedQuotas.serverDefault': 'Mặc định của máy chủ: {value}',
+  'lumen.managedQuotas.unlimited': 'không giới hạn số yêu cầu',
+  'lumen.managedQuotas.what': 'hạn mức yêu cầu',
+  'lumen.managedTvAccess.everyone': 'Đã bật cho mọi người',
+  'lumen.managedTvAccess.loading': 'Đang tải quyền yêu cầu loạt phim…',
+  'lumen.managedTvAccess.refresh': 'Cập nhật quyền',
+  'lumen.managedTvAccess.requested': 'Đã gửi yêu cầu ngày {date}',
+  'lumen.managedTvAccess.review': 'Xét duyệt quyền yêu cầu loạt phim',
+  'lumen.managedTvAccess.status.approved': 'Đã duyệt · đang tắt',
+  'lumen.managedTvAccess.status.denied': 'Yêu cầu bị từ chối',
+  'lumen.managedTvAccess.status.enabled': 'Đã bật cho tài khoản này',
+  'lumen.managedTvAccess.status.off': 'Cần phê duyệt',
+  'lumen.managedTvAccess.status.pending': 'Đang chờ phê duyệt',
+  'lumen.managedTvAccess.title': 'Quyền yêu cầu loạt phim',
+  'lumen.me.accountSettings': 'Cài đặt tài khoản',
+  'lumen.me.appearance': 'Giao diện',
+  'lumen.me.darkDefault': 'Chế độ tối là mặc định',
+  'lumen.me.discoverRows': 'Các hàng mục Khám phá',
+  'lumen.me.fullSeerrNG': 'SeerrNG đầy đủ',
+  'lumen.me.mediaServer': 'Máy chủ phương tiện: {name}',
+  'lumen.me.mediaServerAdmin':
+    'Do quản trị viên thiết lập trong lumen-config.json',
+  'lumen.me.mediaServerFollows': 'Dùng cài đặt máy chủ phương tiện của SeerrNG',
+  'lumen.me.more': 'Thêm',
+  'lumen.me.myProfile': 'Hồ sơ của tôi',
+  'lumen.me.narratorHelp':
+    'Khi tắt: chỉ có một nút Yêu cầu để chọn ngay bản thu tốt nhất hiện có',
+  'lumen.me.narratorTitle': 'Chọn người đọc sách nói',
+  'lumen.me.open': 'Mở',
+  'lumen.me.openLink': 'Mở {resource}',
+  'lumen.me.preferencesSaveFailure':
+    'Không thể đồng bộ tùy chọn Lumen với tài khoản của bạn.',
+  'lumen.me.quickRequestHover':
+    'Di chuột lên áp phích để hiện nút Yêu cầu mà không cần mở',
+  'lumen.me.quickRequestTitle': 'Yêu cầu nhanh trên áp phích',
+  'lumen.me.quickRequestTouch':
+    'Chạm vào dấu + trên mỗi áp phích để gửi yêu cầu mà không cần mở',
+  'lumen.me.releaseCalendar': 'Lịch phát hành',
+  'lumen.me.requestOptionsHelp':
+    'Khi tắt: nút Yêu cầu trên áp phích dùng máy chủ, chất lượng và thư mục mặc định',
+  'lumen.me.requestOptionsTitle': 'Chọn máy chủ và thư mục khi yêu cầu nhanh',
+  'lumen.me.requesting': 'Đang gửi yêu cầu',
+  'lumen.me.reset': 'Đặt lại',
+  'lumen.me.resetDefaults': 'Khôi phục mặc định',
+  'lumen.me.resetDefaultsQuestion': 'Đặt lại về mặc định?',
+  'lumen.me.retry': 'Thử lại',
+  'lumen.me.row.audiobooks': 'Sách nói phổ biến',
+  'lumen.me.row.books': 'Sách phổ biến',
+  'lumen.me.row.comingSoon': 'Sắp ra mắt',
+  'lumen.me.row.genres': 'Duyệt theo thể loại',
+  'lumen.me.row.hero': 'Đang thịnh hành',
+  'lumen.me.row.newOnServer': 'Mới trên {server}',
+  'lumen.me.row.popularSeries': 'Loạt phim phổ biến',
+  'lumen.me.row.trendingMovies': 'Phim thịnh hành',
+  'lumen.me.setByAdmin': 'Do quản trị viên thiết lập',
+  'lumen.admin.animeShortcut': 'Thêm lối tắt Anime vào mục Loạt phim',
+  'lumen.admin.animeShortcutHelp':
+    'Thành viên có thể ẩn lối tắt này trong mục Bạn. Việc này không ảnh hưởng đến quyền truy cập nội dung.',
+  'lumen.me.showAnime': 'Hiện Anime trong mục Loạt phim',
+  'lumen.me.showBooksHelp': 'Khi tắt: Lumen chỉ hiển thị phim và loạt phim',
+  'lumen.me.showBooksTitle': 'Hiển thị sách và sách nói',
+  'lumen.me.signOut': 'Đăng xuất',
+  'lumen.me.signOutFailure': 'Không thể đăng xuất. Hãy thử lại.',
+  'lumen.me.signedInTo': 'Đã đăng nhập vào SeerrNG',
+  'lumen.me.theme': 'Giao diện',
+  'lumen.me.theme.dark': 'Tối',
+  'lumen.me.theme.light': 'Sáng',
+  'lumen.me.theme.system': 'Theo thiết bị',
+  'lumen.me.wholeSeriesHelp':
+    'Khi tắt: bạn tự chọn các mùa mỗi lần gửi yêu cầu',
+  'lumen.me.wholeSeriesTitle': 'Mặc định yêu cầu trọn bộ',
+  'lumen.mediaCategory.sports': 'Thể thao',
+  'lumen.mediaServerConnection.analyzePlayback': 'Phân tích nội dung khi phát',
+  'lumen.mediaServerConnection.bridgeFailed':
+    'Không thể thay đổi cài đặt đăng nhập qua cầu nối. Hãy kiểm tra xem Jellyfin đã được kết nối và tính năng đăng nhập qua máy chủ phương tiện đã được bật chưa.',
+  'lumen.mediaServerConnection.bridgeSaved':
+    'Đã lưu cài đặt đăng nhập qua cầu nối.',
+  'lumen.mediaServerConnection.chooseConnection': 'Chọn kết nối',
+  'lumen.mediaServerConnection.connection': 'Kết nối {provider}',
+  'lumen.mediaServerConnection.confirmFailure':
+    'Không thể xác nhận cài đặt kết nối đã lưu.',
+  'lumen.mediaServerConnection.discover': 'Tìm máy chủ Plex',
+  'lumen.mediaServerConnection.discoverFailed':
+    'Không thể tìm máy chủ Plex. Hãy thử lại hoặc nhập địa chỉ thủ công.',
+  'lumen.mediaServerConnection.discoveredConnection': 'Kết nối Plex tìm được',
+  'lumen.mediaServerConnection.enableBridge':
+    'Bật đăng nhập qua cầu nối Jellyfin',
+  'lumen.mediaServerConnection.enterAddress':
+    'Nhập địa chỉ thủ công hoặc tìm lại.',
+  'lumen.mediaServerConnection.field.apiKey': 'Khóa API của máy chủ',
+  'lumen.mediaServerConnection.field.externalHostname':
+    'URL bên ngoài của máy chủ',
+  'lumen.mediaServerConnection.field.ip': 'Tên máy chủ',
+  'lumen.mediaServerConnection.field.jellyfinForgotPasswordUrl':
+    'URL đặt lại mật khẩu',
+  'lumen.mediaServerConnection.field.port': 'Cổng máy chủ',
+  'lumen.mediaServerConnection.field.urlBase': 'Đường dẫn cơ sở của máy chủ',
+  'lumen.mediaServerConnection.field.webAppUrl': 'URL ứng dụng web Plex',
+  'lumen.mediaServerConnection.local': 'Cục bộ',
+  'lumen.mediaServerConnection.noServers': 'Không tìm thấy máy chủ Plex nào.',
+  'lumen.mediaServerConnection.recommended': 'Đề xuất',
+  'lumen.mediaServerConnection.remote': 'Từ xa',
+  'lumen.mediaServerConnection.saveConnection': 'Lưu kết nối {provider}',
+  'lumen.mediaServerConnection.saveFailed':
+    'Không thể lưu kết nối {provider}. Hãy kiểm tra địa chỉ và thông tin xác thực rồi thử lại.',
+  'lumen.mediaServerConnection.saved': 'Đã lưu cài đặt kết nối.',
+  'lumen.mediaServerConnection.savedKey': 'Khóa đã lưu',
+  'lumen.mediaServerConnection.tautulliField.apiKey': 'Khóa API của Tautulli',
+  'lumen.mediaServerConnection.tautulliField.externalHostname':
+    'URL bên ngoài của Tautulli',
+  'lumen.mediaServerConnection.tautulliField.ip': 'Tên máy chủ Tautulli',
+  'lumen.mediaServerConnection.tautulliField.port': 'Cổng Tautulli',
+  'lumen.mediaServerConnection.tautulliField.urlBase':
+    'Đường dẫn cơ sở của Tautulli',
+  'lumen.mediaServerConnection.unreachable':
+    'Không thể truy cập kết nối Plex nào đã tìm thấy.',
+  'lumen.mediaServerConnection.unreachableShort': 'Không thể truy cập',
+  'lumen.mediaServerConnection.useHttps': 'Dùng HTTPS',
+  'lumen.mediaServerConnection.useHttpsTautulli': 'Dùng HTTPS cho Tautulli',
+  'lumen.metadata.bookshelfCatalog': 'Danh mục Bookshelf',
+  'lumen.metadata.bookshelfCatalogHelp':
+    'Quyền truy cập Hardcover được cấu hình trên máy chủ BookshelfNG hoặc rreading-glasses đã kết nối. Các điểm cuối được lưu trữ dùng chung tự quản lý thông tin xác thực để kết nối với dịch vụ nguồn.',
+  'lumen.metadata.connected': 'Đã kết nối',
+  'lumen.metadata.credentials': 'Thông tin xác thực cho siêu dữ liệu',
+  'lumen.metadata.credentialsSaveFailed':
+    'Không thể lưu thông tin xác thực cho siêu dữ liệu.',
+  'lumen.metadata.credentialsSaved':
+    'Đã lưu thông tin xác thực cho siêu dữ liệu.',
+  'lumen.metadata.failed': 'Thất bại',
+  'lumen.metadata.field.anime': 'Nhà cung cấp siêu dữ liệu anime',
+  'lumen.metadata.field.bookCatalogProvider': 'Danh mục sách chính',
+  'lumen.metadata.field.languages': 'Ngôn ngữ sách được phép',
+  'lumen.metadata.field.maxConcurrentRequests': 'Số yêu cầu đồng thời tối đa',
+  'lumen.metadata.field.maxRequestsPerSecond': 'Số yêu cầu tối đa mỗi giây',
+  'lumen.metadata.field.tv': 'Nhà cung cấp siêu dữ liệu truyền hình',
+  'lumen.metadata.invalidValues':
+    'Nhập giá trị trong phạm vi hỗ trợ hoặc theo đúng định dạng mã ngôn ngữ.',
+  'lumen.metadata.loadingCredentials': 'Đang tải thông tin xác thực…',
+  'lumen.metadata.notTested': 'Chưa kiểm tra',
+  'lumen.metadata.providers': 'Nhà cung cấp',
+  'lumen.metadata.removeSaved': 'Xóa mục đã lưu',
+  'lumen.metadata.save': 'Lưu',
+  'lumen.metadata.saveCredentials': 'Lưu thông tin xác thực cho siêu dữ liệu',
+  'lumen.metadata.saveFailed': 'Không thể lưu cài đặt siêu dữ liệu.',
+  'lumen.metadata.confirmFailed':
+    'Không thể xác nhận cài đặt siêu dữ liệu đã lưu.',
+  'lumen.metadata.saved': 'Đã lưu cài đặt.',
+  'lumen.metadata.savedCredential': 'Thông tin xác thực đã lưu',
+  'lumen.metadata.section.books': 'Giới hạn ngôn ngữ sách',
+  'lumen.metadata.section.music': 'Siêu dữ liệu âm nhạc',
+  'lumen.metadata.section.video': 'Truyền hình và anime',
+  'lumen.metadata.test': 'Kiểm tra',
+  'lumen.metadata.testFailed':
+    'Không thể kiểm tra các nhà cung cấp siêu dữ liệu.',
+  'lumen.metadata.title': 'Nhà cung cấp siêu dữ liệu',
+  'lumen.metadata.help.video':
+    'Chọn nhà cung cấp siêu dữ liệu cho truyền hình và anime.',
+  'lumen.metadata.help.music':
+    'Đặt giới hạn yêu cầu cho Cover Art Archive và kiểm tra cả hai nhà cung cấp siêu dữ liệu âm nhạc.',
+  'lumen.metadata.help.books':
+    'Nhập tối đa 50 mã ngôn ngữ gồm ba chữ cái, phân cách bằng dấu phẩy, chẳng hạn như eng, fre hoặc ger. Để trống để cho phép mọi ngôn ngữ. Khi áp dụng giới hạn, yêu cầu sách chỉ được chấp nhận nếu có ấn bản đã được xác minh bằng một ngôn ngữ được phép.',
+  'lumen.metadata.credential.comicVineApiKey': 'Khóa API ComicVine',
+  'lumen.metadata.credential.metronToken': 'Token API Metron',
+  'lumen.metadata.credential.googleBooksApiKey': 'Khóa API Google Books',
+  'lumen.metadata.credential.youtubeApiKey': 'Khóa API YouTube Data',
+  'lumen.metadata.loadingSettings': 'Đang tải cài đặt…',
+  'lumen.metadata.loadFailedTitle': 'Không thể tải cài đặt siêu dữ liệu.',
+  'lumen.metadata.credentialsLoadFailedTitle':
+    'Không thể tải thông tin xác thực cho siêu dữ liệu.',
+  'lumen.migration.addServiceFirst':
+    'Thêm dịch vụ BookshelfNG trong phần Cài đặt dịch vụ của SeerrNG để di chuyển thư viện của dịch vụ đó.',
+  'lumen.migration.allCurrentFolders': 'Tất cả thư mục hiện tại',
+  'lumen.migration.alreadyAtDestination': 'Đã có ở đích',
+  'lumen.migration.audiobooks': 'Sách nói',
+  'lumen.migration.authorFileCounts':
+    '{media} tệp phương tiện · {sidecars} tệp đi kèm · thiếu {missing} tệp',
+  'lumen.migration.authorPages': 'Trang tác giả',
+  'lumen.migration.authors': 'Tác giả',
+  'lumen.migration.availableSpace': 'Dung lượng trống: {space}.',
+  'lumen.migration.books': 'Sách',
+  'lumen.migration.bookshelfLibrary': 'Thư viện Bookshelf',
+  'lumen.migration.bookshelfService': 'Dịch vụ Bookshelf',
+  'lumen.migration.bookshelfServices': 'Các dịch vụ Bookshelf',
+  'lumen.migration.cannotStart':
+    'Không thể bắt đầu lượt di chuyển này. Hãy xem lại các xung đột và cảnh báo đã được báo cáo.',
+  'lumen.migration.chooseRootFolder': 'Chọn thư mục gốc',
+  'lumen.migration.clearSelection': 'Bỏ chọn tất cả',
+  'lumen.migration.confirmMove':
+    'Tôi đã xem trước và muốn BookshelfNG di chuyển các tệp này.',
+  'lumen.migration.conflict': 'Xung đột: {message}',
+  'lumen.migration.contacting': 'Đang kết nối với BookshelfNG…',
+  'lumen.migration.currentFolder': 'Thư mục hiện tại',
+  'lumen.migration.description':
+    'Di chuyển tệp sách hoặc sách nói giữa các thư mục gốc trong cùng một cơ sở dữ liệu BookshelfNG. Bản xem trước giúp kiểm tra tệp, xung đột và dung lượng ổ đĩa trước khi bạn xác nhận di chuyển.',
+  'lumen.migration.destinationRootFolder': 'Thư mục gốc đích',
+  'lumen.migration.filterAuthors': 'Lọc tác giả',
+  'lumen.migration.libraryLoadFailed': 'Không tải được thư viện Bookshelf',
+  'lumen.migration.libraryLoading': 'Đang tải thư viện Bookshelf…',
+  'lumen.migration.mediaFormat': 'Định dạng phương tiện',
+  'lumen.migration.movePreview': 'Bản xem trước lượt di chuyển',
+  'lumen.migration.moveStatus': 'Lượt di chuyển {id}: {status}',
+  'lumen.migration.nextPage': 'Trang sau',
+  'lumen.migration.noAuthorsMatch': 'Không có tác giả nào khớp với bộ lọc.',
+  'lumen.migration.noIndividualFiles':
+    'BookshelfNG không cung cấp thông tin về từng tệp.',
+  'lumen.migration.pageOf': 'Trang {page} trên {total}',
+  'lumen.migration.previewCounts':
+    '{authors} tác giả · {media} tệp phương tiện · {sidecars} tệp đi kèm · {missing} tệp bị thiếu sẽ được bỏ qua',
+  'lumen.migration.previewFailed': 'Không thể xem trước lượt di chuyển.',
+  'lumen.migration.previewMove': 'Xem trước lượt di chuyển',
+  'lumen.migration.previousPage': 'Trang trước',
+  'lumen.migration.registeredFiles': '{count} tệp đã đăng ký',
+  'lumen.migration.requiredSpace': 'Dung lượng cần để sao chép: {space}.',
+  'lumen.migration.retry': 'Thử lại',
+  'lumen.migration.reviewAuthorsFiles': 'Xem lại tác giả và tệp',
+  'lumen.migration.selectAuthor': 'Chọn {name}',
+  'lumen.migration.selectMatchingAuthors': 'Chọn tác giả khớp bộ lọc',
+  'lumen.migration.selectedAuthors':
+    'Đã chọn {count} tác giả. Mỗi đợt có thể gồm tối đa 1.000 tác giả.',
+  'lumen.migration.servicesLoadFailed': 'Không tải được các dịch vụ Bookshelf',
+  'lumen.migration.servicesLoading': 'Đang tải các dịch vụ Bookshelf…',
+  'lumen.migration.spaceUnavailable':
+    'Không xác định được dung lượng trống tại đích.',
+  'lumen.migration.startFailed':
+    'Không thể bắt đầu di chuyển. Hãy kiểm tra BookshelfNG trước khi gửi yêu cầu xem trước mới.',
+  'lumen.migration.startMove': 'Bắt đầu di chuyển',
+  'lumen.migration.statusRefreshFailed':
+    'Không thể cập nhật trạng thái. BookshelfNG có thể vẫn đang di chuyển tệp.',
+  'lumen.migration.title': 'Chuyển đường dẫn thư viện Bookshelf',
+  'lumen.migration.tooManyAuthors':
+    'BookshelfNG chỉ trả về 10.000 tác giả đầu tiên. Hãy thu hẹp danh sách trước khi chọn một nhóm.',
+  'lumen.migration.warning': 'Cảnh báo: {message}',
+  'lumen.movie.action.request': 'Yêu cầu',
+  'lumen.movie.action.request4k': 'Yêu cầu bản 4K',
+  'lumen.movie.action.request4kApproval': 'Xin duyệt bản 4K',
+  'lumen.movie.3d.available': 'Có bản 3D trong thư viện',
+  'lumen.movie.3d.downloading': 'Đang tải bản 3D',
+  'lumen.movie.3d.request': 'Yêu cầu bản 3D',
+  'lumen.movie.3d.requested': 'Đã yêu cầu bản 3D',
+  'lumen.movie.3d.sent': 'Đã gửi yêu cầu bản 3D',
+  'lumen.movie.action.requestApproval': 'Xin phê duyệt',
+  'lumen.movie.action.requestOnRelease': 'Yêu cầu · tải khi phát hành',
+  'lumen.movie.fact.budget': 'Kinh phí',
+  'lumen.movie.fact.collection': 'Bộ sưu tập',
+  'lumen.movie.fact.director': 'Đạo diễn',
+  'lumen.movie.fact.notYet': 'Chưa',
+  'lumen.movie.fact.originalLanguage': 'Ngôn ngữ gốc',
+  'lumen.movie.fact.productionCountries': 'Quốc gia sản xuất',
+  'lumen.movie.fact.productionStudios': 'Hãng sản xuất',
+  'lumen.movie.fact.rated': 'Phân loại độ tuổi',
+  'lumen.movie.fact.releaseDates': 'Các ngày phát hành',
+  'lumen.movie.fact.released': 'Đã phát hành',
+  'lumen.movie.fact.requested': 'Đã yêu cầu',
+  'lumen.movie.fact.revenue': 'Doanh thu',
+  'lumen.movie.fact.runtime': 'Thời lượng',
+  'lumen.movie.fact.status': 'Trạng thái',
+  'lumen.movie.fact.streamingProviders': 'Nền tảng phát trực tuyến',
+  'lumen.movie.playbackUnavailable': 'Không thể phát bản 4K.',
+  'lumen.movie.watch4kOn': 'Xem bản 4K trên {server}',
+  'lumen.movie.policy.cancel': 'Hủy',
+  'lumen.movie.policy.requestAnyway': 'Vẫn gửi yêu cầu',
+  'lumen.movie.policy.title': 'Chính sách yêu cầu nội dung phát trực tuyến',
+  'lumen.movie.recommendations': 'Đề xuất',
+  'lumen.movie.relatedTitles': 'Nội dung liên quan',
+  'lumen.movie.similar': 'Phim tương tự',
+  'lumen.movie.theaters': 'Chiếu rạp từ {date}',
+  'lumen.music.albumLoadFailure': 'Không thể tải album này',
+  'lumen.music.albums': 'Album',
+  'lumen.music.anyQuality': 'Mọi chất lượng',
+  'lumen.music.anyReleaseType': 'Mọi loại bản phát hành',
+  'lumen.music.applyFilters': 'Áp dụng bộ lọc nhạc',
+  'lumen.music.artistLoadFailure': 'Không tải được thông tin nghệ sĩ này',
+  'lumen.music.similarArtists': 'Nghệ sĩ tương tự',
+  'lumen.music.artistMatch': 'Khớp tên nghệ sĩ',
+  'lumen.music.clearExactArtist': 'Bỏ lọc theo đúng nghệ sĩ',
+  'lumen.music.clearFilters': 'Xóa bộ lọc nhạc',
+  'lumen.music.clearGenre': 'Bỏ lọc thể loại: {genre}',
+  'lumen.music.collectorPicks': 'Lựa chọn của nhà sưu tầm',
+  'lumen.music.discoveryFilters': 'Bộ lọc khám phá nhạc',
+  'lumen.music.durationMinutes': '{duration} phút',
+  'lumen.music.eps': 'EP',
+  'lumen.music.fact.artist': 'Nghệ sĩ',
+  'lumen.music.fact.from': 'Đến từ',
+  'lumen.music.fact.label': 'Hãng thu âm',
+  'lumen.music.fact.released': 'Ngày phát hành',
+  'lumen.music.fact.type': 'Loại',
+  'lumen.music.filter.artist': 'Nghệ sĩ',
+  'lumen.music.filter.genre': 'Thể loại',
+  'lumen.music.filter.releasedFrom': 'Phát hành từ',
+  'lumen.music.filter.releasedThrough': 'Phát hành đến hết',
+  'lumen.music.filterByArtist': 'Lọc nhạc theo nghệ sĩ',
+  'lumen.music.importPlaylist': 'Nhập danh sách phát',
+  'lumen.music.inLibrary': 'Có trong thư viện',
+  'lumen.music.loadFailureTitle': 'Không tải được nhạc',
+  'lumen.music.loadMoreFailure': 'Không tải thêm được.',
+  'lumen.music.loading': 'Đang tải…',
+  'lumen.music.loadingMore': 'Đang tải thêm…',
+  'lumen.music.noMatchingArtists': 'Không có nghệ sĩ nào phù hợp.',
+  'lumen.music.noReleases': 'Không có bản phát hành nào trong danh sách',
+  'lumen.music.showAll': 'Xem tất cả',
+  'lumen.music.showLess': 'Thu gọn',
+  'lumen.music.nothingHere': 'Không có gì ở đây',
+  'lumen.music.plays': '{count} lượt phát',
+  'lumen.music.releaseCountMany': '{count} bản phát hành',
+  'lumen.music.releaseCountOne': '{count} bản phát hành',
+  'lumen.music.releaseType.album': 'Album',
+  'lumen.music.releaseType.audio drama': 'Kịch nói',
+  'lumen.music.releaseType.audiobook': 'Sách nói',
+  'lumen.music.releaseType.broadcast': 'Bản phát sóng',
+  'lumen.music.releaseType.compilation': 'Tuyển tập',
+  'lumen.music.releaseType.demo': 'Bản thu thử',
+  'lumen.music.releaseType.dj-mix': 'Bản phối DJ',
+  'lumen.music.releaseType.ep': 'EP',
+  'lumen.music.releaseType.field recording': 'Bản thu hiện trường',
+  'lumen.music.releaseType.interview': 'Phỏng vấn',
+  'lumen.music.releaseType.live': 'Bản thu trực tiếp',
+  'lumen.music.releaseType.mixtape/street': 'Mixtape/Đường phố',
+  'lumen.music.releaseType.other': 'Khác',
+  'lumen.music.releaseType.remix': 'Bản phối lại',
+  'lumen.music.releaseType.single': 'Đĩa đơn',
+  'lumen.music.releaseType.soundtrack': 'Nhạc phim',
+  'lumen.music.releaseType.spokenword': 'Lời nói',
+  'lumen.music.releaseTypeHint': 'Hãy thử chọn loại phát hành khác.',
+  'lumen.music.releaseTypes': 'Loại phát hành',
+  'lumen.music.requestAlbum': 'Yêu cầu album',
+  'lumen.music.listenOn': 'Nghe trên {server}',
+  'lumen.music.retry': 'Thử lại',
+  'lumen.music.retryArtistLookup': 'Tìm lại nghệ sĩ',
+  'lumen.music.searchHint': 'Hãy thử dùng ít từ hơn hoặc chỉ nhập tên nghệ sĩ.',
+  'lumen.music.searchPlaceholder': 'Tìm album và nghệ sĩ…',
+  'lumen.music.showMore': 'Hiện thêm nhạc',
+  'lumen.music.sinceYear': 'Từ năm {year}',
+  'lumen.music.singles': 'Đĩa đơn',
+  'lumen.music.sort': 'Sắp xếp',
+  'lumen.music.sort.leastPlayed': 'Ít lượt nghe nhất',
+  'lumen.music.sort.month': 'Tháng này',
+  'lumen.music.sort.monthAscending': 'Tháng này (tăng dần)',
+  'lumen.music.sort.mostPlayed': 'Nhiều lượt nghe nhất',
+  'lumen.music.sort.newest': 'Mới nhất',
+  'lumen.music.sort.oldest': 'Cũ nhất',
+  'lumen.music.sort.recommended': 'Đề xuất',
+  'lumen.music.sort.recommendedAscending': 'Đề xuất (tăng dần)',
+  'lumen.music.sort.week': 'Tuần này',
+  'lumen.music.sort.weekAscending': 'Tuần này (tăng dần)',
+  'lumen.music.sort.year': 'Năm nay',
+  'lumen.music.sort.yearAscending': 'Năm nay (tăng dần)',
+  'lumen.music.subtitle': 'Yêu cầu album để thêm vào thư viện nhạc của bạn.',
+  'lumen.music.title': 'Âm nhạc',
+  'lumen.music.oneSong': '1 bài hát',
+  'lumen.music.playCount': '{count} lượt phát',
+  'lumen.music.playCount.zero': '{count} lượt nghe',
+  'lumen.music.playCount.one': '{count} lượt nghe',
+  'lumen.music.playCount.two': '{count} lượt nghe',
+  'lumen.music.playCount.few': '{count} lượt nghe',
+  'lumen.music.playCount.many': '{count} lượt nghe',
+  'lumen.music.playCount.other': '{count} lượt nghe',
+  'lumen.music.trackCountMany': '{count} bản nhạc',
+  'lumen.music.trackCountOne': '{count} bản nhạc',
+  'lumen.music.trackRequests': 'Yêu cầu bản nhạc',
+  'lumen.music.tracks': 'Bản nhạc',
+  'lumen.music.useArtistText': 'Dùng tên nghệ sĩ dạng văn bản',
+  'lumen.music.viewDiscography': 'Xem danh sách phát hành',
+  'lumen.music.viewArtists': 'Xem nghệ sĩ',
+  'lumen.music.albumArtist': 'Nghệ sĩ của album',
+  'lumen.music.trackArtist': 'Nghệ sĩ của bản nhạc',
+  'lumen.myMedia.catalogMatches': 'mục khớp trong danh mục',
+  'lumen.myMedia.couldNotLoad': 'Không thể tải {what}',
+  'lumen.myMedia.enableWrites':
+    'Bạn muốn cập nhật trạng thái theo dõi từ Phương tiện của tôi?',
+  'lumen.myMedia.enableWritesLink': 'Bật quyền ghi trong Tài khoản liên kết',
+  'lumen.myMedia.invalidAccounts':
+    'Phản hồi về tài khoản liên kết không hợp lệ.',
+  'lumen.myMedia.invalidLibrary': 'Phản hồi về thư viện không hợp lệ.',
+  'lumen.myMedia.manageAccounts': 'Quản lý tài khoản liên kết',
+  'lumen.myMedia.noLibraries':
+    'Không có thư viện nào từ máy chủ đa phương tiện.',
+  'lumen.myMedia.noSource':
+    'Liên kết máy chủ đa phương tiện hoặc tài khoản theo dõi để duyệt thư viện.',
+  'lumen.myMedia.pages': 'Các trang thư viện',
+  'lumen.myMedia.scan': 'Quét thư viện',
+  'lumen.myMedia.scanFailed': 'Không thể quét thư viện. Hãy thử lại.',
+  'lumen.myMedia.scanInvalidNext':
+    'Kết quả quét thư viện trả về trang tiếp theo không hợp lệ.',
+  'lumen.myMedia.tracking.cancel': 'Hủy',
+  'lumen.myMedia.tracking.confirmBody':
+    'Cập nhật trạng thái đã xem của {title} trên tài khoản theo dõi của bạn?',
+  'lumen.myMedia.tracking.confirmFailed':
+    'Không thể xác nhận việc cập nhật trạng thái theo dõi. Hãy kiểm tra tài khoản trước khi thử lại.',
+  'lumen.myMedia.tracking.episode': 'Tập đang theo dõi',
+  'lumen.myMedia.tracking.episodeConfirmBody':
+    'Bỏ đánh dấu đã xem cho {title}, mùa {season}, tập {episode}?',
+  'lumen.myMedia.tracking.episodeConfirmTitle': 'Đánh dấu tập là chưa xem?',
+  'lumen.myMedia.tracking.episodesWatched': 'Số tập đã xem',
+  'lumen.myMedia.tracking.individualEpisodes': 'Theo dõi từng tập',
+  'lumen.myMedia.tracking.invalidEpisodes': 'Phản hồi về các tập không hợp lệ.',
+  'lumen.myMedia.tracking.invalidSeasons': 'Phản hồi về các mùa không hợp lệ.',
+  'lumen.myMedia.tracking.invalidStatus':
+    'Phản hồi về trạng thái xem từ nhà cung cấp không hợp lệ.',
+  'lumen.myMedia.tracking.loadingEpisodes': 'Đang tải các tập…',
+  'lumen.myMedia.tracking.loadingSeasons': 'Đang tải các mùa…',
+  'lumen.myMedia.tracking.loadingStatus':
+    'Đang tải trạng thái xem tập phim từ nhà cung cấp…',
+  'lumen.myMedia.tracking.markEpisodeUnwatched': 'Đánh dấu tập là chưa xem',
+  'lumen.myMedia.tracking.markEpisodeWatched': 'Đánh dấu tập là đã xem',
+  'lumen.myMedia.tracking.markUnwatched': 'Đánh dấu chưa xem',
+  'lumen.myMedia.tracking.markWatched': 'Đánh dấu đã xem',
+  'lumen.myMedia.tracking.noEpisodes': 'Không có tập nào.',
+  'lumen.myMedia.tracking.noSeasons': 'Không có mùa nào.',
+  'lumen.myMedia.tracking.notConfirmed':
+    'Nhà cung cấp chưa xác nhận cập nhật. Hãy kiểm tra tài khoản trước khi thử lại.',
+  'lumen.myMedia.tracking.pending':
+    'Nhà cung cấp vẫn đang xử lý cập nhật. Hãy kiểm tra tài khoản trước khi thử lại.',
+  'lumen.myMedia.tracking.providerEpisodeStatus':
+    'trạng thái xem tập phim từ nhà cung cấp',
+  'lumen.myMedia.tracking.rating': 'Điểm đánh giá (0–10)',
+  'lumen.myMedia.tracking.rejected': 'Bản cập nhật theo dõi đã bị từ chối.',
+  'lumen.myMedia.tracking.saveProgress': 'Lưu tiến độ',
+  'lumen.myMedia.tracking.saveRating': 'Lưu điểm đánh giá',
+  'lumen.myMedia.tracking.season': 'Mùa đang theo dõi',
+  'lumen.myMedia.tracking.seasonEpisodes': 'các tập trong mùa',
+  'lumen.myMedia.tracking.seriesSeasons': 'các mùa của loạt phim',
+  'lumen.myMedia.tracking.unavailable': 'Không có thông tin về trạng thái xem.',
+  'lumen.myMedia.tracking.unwatched': 'Chưa xem trên dịch vụ của nhà cung cấp.',
+  'lumen.myMedia.tracking.unwatchedConfirmTitle': 'Đánh dấu chưa xem?',
+  'lumen.myMedia.tracking.update': 'Cập nhật theo dõi',
+  'lumen.myMedia.tracking.updated':
+    'Đã cập nhật thông tin theo dõi trên dịch vụ của nhà cung cấp.',
+  'lumen.myMedia.tracking.watched': 'Đã xem trên dịch vụ của nhà cung cấp.',
+  'lumen.myMedia.tracking.watchedConfirmTitle': 'Đánh dấu đã xem?',
+  'lumen.myMedia.yourLibrary': 'thư viện của bạn',
+  'lumen.nav.administration': 'Quản trị',
+  'lumen.nav.comicsManga': 'Truyện tranh/Manga',
+  'lumen.nav.games': 'Trò chơi',
+  'lumen.manageVideo.open': 'Quản lý',
+  'lumen.manageVideo.title': 'Quản lý {title}',
+  'lumen.manageVideo.notAvailable': 'Không có sẵn',
+  'lumen.manageVideo.mediaFormat': 'Phương tiện & định dạng',
+  'lumen.manageVideo.movie': 'Phim',
+  'lumen.manageVideo.series': 'Loạt phim',
+  'lumen.manageVideo.releaseDate': 'Ngày phát hành',
+  'lumen.manageVideo.runtime': 'Thời lượng',
+  'lumen.manageVideo.genres': 'Thể loại',
+  'lumen.manageVideo.director': 'Đạo diễn',
+  'lumen.manageVideo.creator': 'Nhà sáng tạo',
+  'lumen.manageVideo.studio': 'Hãng sản xuất',
+  'lumen.manageVideo.network': 'Đài phát sóng',
+  'lumen.manageVideo.titleDetails': 'Chi tiết nội dung',
+  'lumen.manageVideo.pending': 'Đã yêu cầu',
+  'lumen.manageVideo.processing': 'Đang xử lý',
+  'lumen.manageVideo.partial': 'Có sẵn một phần',
+  'lumen.manageVideo.available': 'Có sẵn',
+  'lumen.manageVideo.blocklisted': 'Trong danh sách chặn',
+  'lumen.manageVideo.unknown': 'Không xác định',
+  'lumen.manageVideo.waitingApproval': 'Đang chờ duyệt',
+  'lumen.manageVideo.approved': 'Đã duyệt',
+  'lumen.manageVideo.declined': 'Đã từ chối',
+  'lumen.manageVideo.failed': 'Thất bại',
+  'lumen.manageVideo.completed': 'Đã hoàn tất',
+  'lumen.manageVideo.availability': 'Tình trạng sẵn có',
+  'lumen.manageVideo.requests': 'Yêu cầu',
+  'lumen.manageVideo.noRequests':
+    'Không có yêu cầu nào liên kết với nội dung này.',
+  'lumen.manageVideo.unknownUser': 'Người dùng không xác định',
+  'lumen.manageVideo.openRequests': 'Mở các yêu cầu khớp',
+  'lumen.manageVideo.downloads': 'Lượt tải xuống',
+  'lumen.manageVideo.episodeDownloadTitle':
+    '{title}: Mùa {seasonNumber}, tập {episodeNumber}',
+  'lumen.manageVideo.services': 'Dịch vụ',
+  'lumen.manageVideo.openService': 'Mở trong {service}',
+  'lumen.manageVideo.library': 'Thư viện đã xác minh',
+  'lumen.manageVideo.libraryFailed':
+    'Không thể xác minh tất cả dịch vụ thư viện.',
+  'lumen.manageVideo.libraryLoading':
+    'Đang kiểm tra các dịch vụ thư viện đã cấu hình…',
+  'lumen.manageVideo.retry': 'Thử lại',
+  'lumen.manageVideo.copyCount': '{count} bản sao đã xác minh trong thư viện',
+  'lumen.manageVideo.noCopies':
+    'Không tìm thấy bản sao nào đã xác minh trong thư viện.',
+  'lumen.manageVideo.deleteFromLibrary': 'Xóa khỏi thư viện',
+  'lumen.manageVideo.clearStale':
+    'Xóa trạng thái sẵn có đã lỗi thời của bản {quality}',
+  'lumen.manageVideo.confirmRemoveTitle': 'Xóa khỏi thư viện?',
+  'lumen.manageVideo.confirmRemoveBody':
+    'Thao tác này sẽ xóa vĩnh viễn các bản sao đã xác minh bên dưới, bao gồm cả tệp của chúng. Không thể hoàn tác.',
+  'lumen.manageVideo.confirmClearTitle': 'Xóa trạng thái sẵn có đã lỗi thời?',
+  'lumen.manageVideo.confirmClearBody':
+    'Thao tác này chỉ đặt lại trạng thái sẵn có đã được xác minh là lỗi thời, không xóa tệp phương tiện hay yêu cầu.',
+  'lumen.manageVideo.clearQuality':
+    'Xóa trạng thái sẵn có của bản {quality} cho {title}?',
+  'lumen.manageVideo.delete': 'Xóa bản sao đã xác minh',
+  'lumen.manageVideo.clear': 'Xóa trạng thái sẵn có',
+  'lumen.manageVideo.cancel': 'Hủy',
+  'lumen.manageVideo.working': 'Đang xử lý…',
+  'lumen.manageVideo.planChanged':
+    'Trạng thái thư viện đã xác minh đã thay đổi. Hãy làm mới kế hoạch rồi xem lại.',
+  'lumen.manageVideo.actionFailed':
+    'Thao tác thất bại. Hãy làm mới kế hoạch thư viện rồi thử lại.',
+  'lumen.manageVideo.deleteRequest': 'Xóa yêu cầu',
+  'lumen.manageVideo.deleteRequestAction': 'Xóa yêu cầu #{id}',
+  'lumen.manageVideo.confirmDeleteRequestTitle': 'Xóa yêu cầu?',
+  'lumen.manageVideo.confirmDeleteRequestBody':
+    'Yêu cầu đã chọn và lịch sử của yêu cầu đó sẽ bị xóa. Quá trình tải nội dung đang diễn ra có thể bị hủy. Không thể hoàn tác thao tác này.',
+  'lumen.manageVideo.deleteRequestFailed':
+    'Không thể xóa yêu cầu. Hãy làm mới rồi thử lại.',
+  'lumen.manageVideo.playbackHistory': 'Lịch sử phát',
+  'lumen.manageVideo.past7Days': '7 ngày qua',
+  'lumen.manageVideo.past30Days': '30 ngày qua',
+  'lumen.manageVideo.allTime': 'Toàn bộ thời gian',
+  'lumen.manageVideo.playCount': '{count} lượt phát',
+  'lumen.manageVideo.playCount.zero': '{count} lượt phát',
+  'lumen.manageVideo.playCount.one': '{count} lượt phát',
+  'lumen.manageVideo.playCount.two': '{count} lượt phát',
+  'lumen.manageVideo.playCount.few': '{count} lượt phát',
+  'lumen.manageVideo.playCount.many': '{count} lượt phát',
+  'lumen.manageVideo.playCount.other': '{count} lượt phát',
+  'lumen.manageVideo.playedBy': 'Người đã xem',
+  'lumen.manageVideo.playbackHours': '{hours} giờ phát',
+  'lumen.manageVideo.jellystatActivity': 'Hoạt động xem trên Jellystat',
+  'lumen.manageVideo.openTautulli': 'Mở trong Tautulli',
+  'lumen.manageVideo.close': 'Đóng',
+  'lumen.manageVideo.blocklist': 'Danh sách chặn',
+  'lumen.manageVideo.issues': 'Sự cố',
+  'lumen.manageVideo.noIssues': 'Nội dung này không có sự cố nào.',
+  'lumen.manageVideo.openIssue': 'Chưa xử lý',
+  'lumen.manageVideo.resolved': 'Đã xử lý',
+  'lumen.manageVideo.issueLink': 'Sự cố #{id} · {status}',
+  'lumen.manageVideo.closeIssues': 'Đóng các sự cố chưa xử lý',
+  'lumen.manageVideo.deleteIssues': 'Xóa tất cả sự cố',
+  'lumen.manageVideo.closeIssuesConfirm': 'Đóng các sự cố chưa xử lý?',
+  'lumen.manageVideo.deleteIssuesConfirm': 'Xóa tất cả sự cố?',
+  'lumen.manageVideo.closeIssuesBody':
+    'Các sự cố chưa xử lý của nội dung này sẽ được đánh dấu là đã xử lý và vẫn giữ nguyên lịch sử.',
+  'lumen.manageVideo.deleteIssuesBody':
+    'Tất cả sự cố và bình luận của nội dung này sẽ bị xóa vĩnh viễn.',
+  'lumen.manageVideo.issueActionFailed':
+    'Một số sự cố có thể đã thay đổi. Hãy làm mới trang nội dung và kiểm tra các sự cố còn lại.',
+  'lumen.manageVideo.issuesClosed':
+    'Đã đánh dấu các sự cố chưa xử lý là đã xử lý.',
+  'lumen.manageVideo.issuesDeleted': 'Đã xóa tất cả sự cố.',
+  'lumen.nav.lumenSettings': 'Trải nghiệm thành viên',
+  'lumen.nav.more': 'Thêm',
+  'lumen.nav.pendingRequests': 'Yêu cầu đang chờ: {count}',
+  'lumen.nav.openIssues': 'Sự cố chưa xử lý: {count}',
+  'lumen.nav.unreadFollowUpdates': 'Cập nhật chưa đọc: {count}',
+  'lumen.nav.aboutVersionStatus': 'Giới thiệu về SeerrNG: {status}',
+  'lumen.nav.stableBuild': 'SeerrNG ổn định',
+  'lumen.nav.mainBuild': 'SeerrNG nhánh chính',
+  'lumen.nav.localBuild': 'Bản dựng cục bộ',
+  'lumen.nav.updateAvailable': 'Có bản cập nhật',
+  'lumen.nav.versionCheckUnavailable': 'Không thể kiểm tra bản cập nhật',
+  'lumen.nav.versionOutOfDate': 'Đã lỗi thời',
+  'lumen.nav.oneCommitBehind': 'Chậm hơn 1 commit',
+  'lumen.nav.commitsBehind': 'Chậm hơn {count} commit',
+  'lumen.nav.seerrAdministration': 'Quản trị',
+  'lumen.nav.signedIn': 'Đã đăng nhập',
+  'lumen.notifications.accountSettings': 'Cài đặt tài khoản',
+  'lumen.notifications.addPublicKey':
+    'Thêm khóa công khai để mã hóa email thông báo.',
+  'lumen.notifications.allowBrowserNotifications':
+    'Cho phép thông báo trong trình duyệt để đăng ký thiết bị này.',
+  'lumen.notifications.browserDeviceName': 'Thiết bị trình duyệt',
+  'lumen.notifications.browserDeviceRemoved': 'Đã gỡ thiết bị trình duyệt.',
+  'lumen.notifications.browserPushDisabled':
+    'Tính năng đăng ký nhận thông báo đẩy qua trình duyệt đang tắt. Hãy kiểm tra tùy chọn thông báo của bạn.',
+  'lumen.notifications.browserRegisterFailure':
+    'Không thể đăng ký trình duyệt này. Hãy thử lại.',
+  'lumen.notifications.browserRegistered': 'Trình duyệt này đã được đăng ký.',
+  'lumen.notifications.browserRegistrationRequirements':
+    'Để đăng ký, bạn cần trình duyệt tương thích và kết nối bảo mật.',
+  'lumen.notifications.browserRemoveFailure':
+    'Không thể gỡ thiết bị trình duyệt. Hãy thử lại.',
+  'lumen.notifications.chooseEvents': 'Chọn sự kiện sẽ gửi thông báo.',
+  'lumen.notifications.confirmPublicKeyFailure':
+    'Không thể xác nhận khóa đã lưu. Hãy tải lại phần cài đặt rồi thử lại.',
+  'lumen.notifications.confirmRemoveKey': 'Xác nhận xóa khóa',
+  'lumen.notifications.confirmRemovePublicKey':
+    'Xóa khóa và tắt mã hóa OpenPGP cho thông báo của bạn?',
+  'lumen.notifications.disableThisBrowser':
+    'Tắt thông báo trên trình duyệt này',
+  'lumen.notifications.discordIdLimit':
+    'Nhập tối đa 10 ID người dùng Discord hợp lệ, mỗi dòng một ID.',
+  'lumen.notifications.discordIdRequired':
+    'Nhập ít nhất một ID người dùng Discord để nhận lượt nhắc tên.',
+  'lumen.notifications.discordIdTip':
+    'Nhập mỗi ID người dùng trên một dòng. Máy chủ quyết định sự kiện nào có thể gửi lượt nhắc tên.',
+  'lumen.notifications.emailDisabled':
+    'Thông báo qua email đã bị tắt trên máy chủ này.',
+  'lumen.notifications.keepKey': 'Giữ khóa',
+  'lumen.notifications.keepPushbulletToken':
+    'Đã thiết lập mã truy cập. Để trống ô nhập mã thay thế nếu muốn giữ mã hiện tại.',
+  'lumen.notifications.keepPushoverCredentials':
+    'Để trống các ô thông tin xác thực nếu muốn giữ thông tin hiện tại.',
+  'lumen.notifications.loadFailure': 'Không thể tải cài đặt thông báo.',
+  'lumen.notifications.loading': 'Đang tải cài đặt thông báo…',
+  'lumen.notifications.loadingBrowserDevices':
+    'Đang tải danh sách thiết bị trình duyệt…',
+  'lumen.notifications.openBot': 'Mở @{bot}',
+  'lumen.notifications.optionalForumTopic':
+    'Không bắt buộc đối với chủ đề diễn đàn.',
+  'lumen.notifications.publicKeyConfigured':
+    'Đã thiết lập khóa công khai cho email thông báo.',
+  'lumen.notifications.publicKeyRemoved': 'Đã xóa khóa công khai.',
+  'lumen.notifications.publicKeySaveFailure':
+    'Không thể lưu khóa công khai. Hãy thử lại.',
+  'lumen.notifications.publicKeySaved': 'Đã lưu khóa công khai.',
+  'lumen.notifications.pushoverSounds': 'Âm báo Pushover',
+  'lumen.notifications.registerThisBrowser': 'Đăng ký trình duyệt này',
+  'lumen.notifications.registeredAt': 'Đã đăng ký vào {date}',
+  'lumen.notifications.removeBrowserBody':
+    '{device} sẽ không còn nhận thông báo đẩy từ SeerrNG.',
+  'lumen.notifications.removeBrowserTitle': 'Gỡ thiết bị trình duyệt này?',
+  'lumen.notifications.removePublicKey': 'Xóa khóa công khai',
+  'lumen.notifications.removePushbulletToken':
+    'Xóa mã và tắt sự kiện Pushbullet',
+  'lumen.notifications.removePushoverCredentials':
+    'Xóa thông tin xác thực và tắt sự kiện Pushover',
+  'lumen.notifications.replacementAccessToken': 'Mã truy cập thay thế',
+  'lumen.notifications.replacementApplicationToken': 'Mã ứng dụng thay thế',
+  'lumen.notifications.replacementPublicKey': 'Khóa công khai OpenPGP thay thế',
+  'lumen.notifications.replacementUserKey':
+    'Khóa người dùng hoặc nhóm thay thế',
+  'lumen.notifications.saveDiscord': 'Lưu cài đặt Discord',
+  'lumen.notifications.savePreferences': 'Lưu tùy chọn {label}',
+  'lumen.notifications.savePublicKey': 'Lưu khóa công khai',
+  'lumen.notifications.savePushbullet': 'Lưu cài đặt Pushbullet',
+  'lumen.notifications.savePushover': 'Lưu cài đặt Pushover',
+  'lumen.notifications.saveTelegram': 'Lưu cài đặt Telegram',
+  'lumen.notifications.saving': 'Đang lưu…',
+  'lumen.notifications.telegramEvents': 'Chọn các sự kiện sẽ gửi đến Telegram.',
+  'lumen.notifications.telegramStartChat':
+    'Hãy bắt đầu trò chuyện với bot Telegram đã được cấu hình trước khi bật thông báo.',
+  'lumen.notifications.thisBrowser': 'Trình duyệt này',
+  'lumen.notifications.validationPushoverCredentials':
+    'Nhập mã thông báo ứng dụng gồm 30 ký tự và khóa người dùng hoặc khóa nhóm để bật sự kiện Pushover.',
+  'lumen.override.cancel': 'Hủy',
+  'lumen.override.choice.languageProfileId': 'Hồ sơ ngôn ngữ',
+  'lumen.override.choice.profileId': 'Hồ sơ chất lượng',
+  'lumen.override.choice.rootFolder': 'Thư mục gốc',
+  'lumen.override.chooseAddRemove': 'Chọn thêm hoặc xóa',
+  'lumen.override.chooseService': 'Chọn dịch vụ',
+  'lumen.override.conditionHelp':
+    'Phải khớp tất cả các điều kiện đã điền. Dùng dấu phẩy để phân cách các giá trị.',
+  'lumen.override.delete': 'Xóa quy tắc',
+  'lumen.override.deleteBody':
+    'Các yêu cầu sau này sẽ không áp dụng quy tắc này nữa.',
+  'lumen.override.deleteFailed': 'Không thể xóa quy tắc ghi đè yêu cầu.',
+  'lumen.override.deleteConfirmFailure':
+    'Máy chủ chưa xác nhận đã xóa quy tắc. Hãy giữ hộp thoại này mở và thử lại.',
+  'lumen.override.deleteTitle': 'Xóa quy tắc ghi đè',
+  'lumen.override.destinationChoices': 'tùy chọn đích',
+  'lumen.override.destinationLoadError': 'Không thể tải tùy chọn đích',
+  'lumen.override.edit': 'Sửa quy tắc',
+  'lumen.override.editRuleId': 'Sửa quy tắc {id}',
+  'lumen.override.empty': 'Chưa thiết lập quy tắc ghi đè yêu cầu nào.',
+  'lumen.override.field.genre': 'Thể loại',
+  'lumen.override.field.keywords': 'Từ khóa',
+  'lumen.override.field.language': 'Ngôn ngữ',
+  'lumen.override.field.languageProfileId': 'ID hồ sơ ngôn ngữ',
+  'lumen.override.field.productionCountries': 'Quốc gia sản xuất',
+  'lumen.override.field.profileId': 'ID hồ sơ chất lượng',
+  'lumen.override.field.rootFolder': 'Thư mục gốc',
+  'lumen.override.field.tags': 'ID thẻ',
+  'lumen.override.field.users': 'ID người dùng',
+  'lumen.override.findConditions': 'Tìm điều kiện theo tên',
+  'lumen.override.findKeywords': 'Tìm từ khóa',
+  'lumen.override.findUsers': 'Tìm người dùng',
+  'lumen.override.genre': 'Thể loại',
+  'lumen.override.language': 'Ngôn ngữ',
+  'lumen.override.languageCodes': 'Mã ngôn ngữ',
+  'lumen.override.loading': 'Đang tải quy tắc ghi đè cho yêu cầu…',
+  'lumen.override.lookupLoadError': 'Không thể tải {what}',
+  'lumen.override.newRule': 'Quy tắc ghi đè mới',
+  'lumen.override.previousService': 'Dịch vụ đã chọn trước đó',
+  'lumen.override.productionCountries': 'quốc gia sản xuất',
+  'lumen.override.productionCountry': 'Quốc gia sản xuất',
+  'lumen.override.productionCountryCodes': 'Mã quốc gia sản xuất',
+  'lumen.override.requiredConditionSetting':
+    'Nhập ít nhất một điều kiện và một tùy chọn cần ghi đè.',
+  'lumen.override.retry': 'Thử lại',
+  'lumen.override.ruleTitle': '{service} · Quy tắc {id}',
+  'lumen.override.rules': 'quy tắc ghi đè cho yêu cầu',
+  'lumen.override.rulesLoadError': 'Không thể tải quy tắc ghi đè cho yêu cầu',
+  'lumen.override.saveFailed': 'Không thể lưu quy tắc ghi đè cho yêu cầu.',
+  'lumen.override.saveConfirmFailure':
+    'Máy chủ chưa xác nhận đã lưu quy tắc. Hãy giữ biểu mẫu này mở và thử lại.',
+  'lumen.override.saveRule': 'Lưu quy tắc',
+  'lumen.override.savedValue': 'Giá trị đã lưu ({value})',
+  'lumen.override.searchKeywords': 'Tìm từ khóa',
+  'lumen.override.searchUsers': 'Tìm người dùng',
+  'lumen.override.selected': 'đã chọn',
+  'lumen.override.service': 'Dịch vụ',
+  'lumen.override.service.lidarr': 'Lidarr',
+  'lumen.override.service.radarr': 'Radarr',
+  'lumen.override.service.readarr': 'Bookshelf',
+  'lumen.override.service.sonarr': 'Sonarr',
+  'lumen.override.serviceDefault': 'Dùng mặc định của dịch vụ',
+  'lumen.override.serviceLoadError': 'Không thể tải các dịch vụ {service}',
+  'lumen.override.serviceNames': 'tên các dịch vụ {service}',
+  'lumen.override.serviceTags': 'Thẻ dịch vụ',
+  'lumen.override.services': 'các dịch vụ {service}',
+  'lumen.override.title': 'Quy tắc ghi đè cho yêu cầu',
+  'lumen.override.tmdbGenreIds': 'ID thể loại trên TMDB',
+  'lumen.override.tmdbKeywordIds': 'ID từ khóa trên TMDB',
+  'lumen.override.user': 'Người dùng',
+  'lumen.permission.manageSettings': 'Quản lý cài đặt',
+  'lumen.permission.vote': 'Bình chọn',
+  'lumen.playlist.backToMusic': 'Quay lại Âm nhạc',
+  'lumen.playlist.connect': 'Kết nối Spotify',
+  'lumen.playlist.connectFailure': 'Không thể kết nối với Spotify.',
+  'lumen.playlist.connected': 'Đã kết nối với Spotify.',
+  'lumen.playlist.disconnect': 'Ngắt kết nối Spotify',
+  'lumen.playlist.disconnectFailure': 'Không thể ngắt kết nối Spotify.',
+  'lumen.playlist.disconnected': 'Đã ngắt kết nối Spotify.',
+  'lumen.playlist.match.ambiguous': 'Chưa rõ kết quả khớp',
+  'lumen.playlist.match.matched': 'Đã khớp',
+  'lumen.playlist.match.unmatched': 'Không tìm thấy bản khớp',
+  'lumen.playlist.noMatches': 'Không có kết quả khớp nào để rà soát.',
+  'lumen.playlist.preview': 'Xem trước kết quả khớp',
+  'lumen.playlist.reconnect': 'Kết nối lại Spotify',
+  'lumen.playlist.requestAlbum': 'Yêu cầu album',
+  'lumen.playlist.requestFailure': 'Không thể gửi yêu cầu này.',
+  'lumen.playlist.requestSelected': 'Yêu cầu mục đã chọn ({count})',
+  'lumen.playlist.requestTrack': 'Yêu cầu bản nhạc',
+  'lumen.playlist.requested': 'Đã yêu cầu',
+  'lumen.playlist.resolveFailure': 'Không thể xác định danh sách phát.',
+  'lumen.playlist.sourceCount': '{count} bản nhạc trong danh sách phát nguồn',
+  'lumen.playlist.title': 'Nhập danh sách phát',
+  'lumen.playlist.trackRequests': 'Yêu cầu bản nhạc',
+  'lumen.playlist.urlLabel': 'URL danh sách phát Spotify hoặc YouTube',
+  'lumen.providerDiscovery.accessHelp':
+    'Kiểm tra xem dịch vụ này đã được bật và liên kết với tài khoản của bạn chưa.',
+  'lumen.providerDiscovery.discover': 'Khám phá',
+  'lumen.providerDiscovery.exploreFranchise': 'Khám phá thương hiệu',
+  'lumen.providerDiscovery.feed': 'Nguồn nội dung từ dịch vụ',
+  'lumen.providerDiscovery.feed.anilistLibrary': 'Thư viện AniList',
+  'lumen.providerDiscovery.feed.anilistNextSeason': 'Mùa tới trên AniList',
+  'lumen.providerDiscovery.feed.anilistPopular': 'Phổ biến trên AniList',
+  'lumen.providerDiscovery.feed.anilistTop':
+    'Được đánh giá cao nhất trên AniList',
+  'lumen.providerDiscovery.feed.anilistTrending': 'Thịnh hành trên AniList',
+  'lumen.providerDiscovery.feed.mdblistPublicList':
+    'Danh sách công khai trên MDBList',
+  'lumen.providerDiscovery.feed.traktHistory': 'Lịch sử xem trên Trakt',
+  'lumen.providerDiscovery.feed.traktMovieRecommendations':
+    'Phim đề xuất trên Trakt',
+  'lumen.providerDiscovery.feed.traktSeriesRecommendations':
+    'Loạt phim đề xuất trên Trakt',
+  'lumen.providerDiscovery.feed.traktWatchlist':
+    'Danh sách muốn xem trên Trakt',
+  'lumen.providerDiscovery.linkedAccounts': 'Tài khoản đã liên kết',
+  'lumen.providerDiscovery.listReference': 'Tham chiếu danh sách MDBList',
+  'lumen.providerDiscovery.loading': 'Đang tải nguồn nội dung…',
+  'lumen.providerDiscovery.match.curated': 'Kết quả khớp được tuyển chọn',
+  'lumen.providerDiscovery.match.externalId': 'Khớp theo ID danh mục',
+  'lumen.providerDiscovery.match.personal': 'Đối sánh cá nhân',
+  'lumen.providerDiscovery.movie': 'Phim',
+  'lumen.providerDiscovery.nextPage': 'Trang sau',
+  'lumen.providerDiscovery.noCatalogueMatch':
+    'Không có mục khớp trong danh mục',
+  'lumen.providerDiscovery.noStableId':
+    'Nội dung này không có ID ổn định từ nhà cung cấp để lưu kết quả đối sánh.',
+  'lumen.providerDiscovery.noTitles': 'Không có nội dung nào trên trang này.',
+  'lumen.providerDiscovery.noUnmatchedTitles':
+    'Không có nội dung nào chưa được đối sánh trên trang này.',
+  'lumen.providerDiscovery.openList': 'Mở danh sách',
+  'lumen.providerDiscovery.pageNumber': 'Trang {page}',
+  'lumen.providerDiscovery.pages': 'Các trang nguồn cấp của nhà cung cấp',
+  'lumen.providerDiscovery.previousPage': 'Trang trước',
+  'lumen.providerDiscovery.reconnectProvider': 'Kết nối lại nhà cung cấp',
+  'lumen.providerDiscovery.retryCountdown': 'Thử lại sau {seconds} giây.',
+  'lumen.providerDiscovery.series': 'Loạt phim',
+  'lumen.providerDiscovery.title': 'Khám phá theo nhà cung cấp',
+  'lumen.providerDiscovery.unmatchedMany':
+    '{count} nội dung chưa được đối sánh trên trang này',
+  'lumen.providerDiscovery.unmatchedOne':
+    '{count} nội dung chưa được đối sánh trên trang này',
+  'lumen.providerDiscovery.unmatchedOnly': 'Chỉ hiện mục chưa đối sánh',
+  'lumen.providerDiscovery.what': 'nguồn cấp của nhà cung cấp',
+  'lumen.providerFailure.reconnect': 'Kết nối lại nhà cung cấp',
+  'lumen.providerFailure.retryCountdown': 'Thử lại sau {seconds} giây.',
+  'lumen.recordings.active': 'Đang hoạt động',
+  'lumen.recordings.allStatuses': 'Tất cả trạng thái',
+  'lumen.recordings.checking': 'Đang kiểm tra TV trực tiếp…',
+  'lumen.recordings.countSummary': '{completed} đã ghi · {failed} thất bại',
+  'lumen.recordings.emptyView':
+    'Không có bản ghi nào phù hợp với chế độ xem này.',
+  'lumen.recordings.followUpdateFailed':
+    'Không thể cập nhật trạng thái theo dõi đội.',
+  'lumen.recordings.keep': 'Tiếp tục ghi',
+  'lumen.recordings.liveTvStatus': 'Trạng thái TV trực tiếp',
+  'lumen.recordings.loading': 'Đang tải bản ghi…',
+  'lumen.recordings.statusLoadError': 'Không thể tải trạng thái TV trực tiếp.',
+  'lumen.recordings.loadingSchedules': 'Đang tải lịch thi đấu của các đội…',
+  'lumen.recordings.loadingTeams': 'Đang tải các đội bạn theo dõi…',
+  'lumen.recordings.maxFollowedTeams': 'Bạn có thể theo dõi tối đa 20 đội.',
+  'lumen.recordings.refresh': 'Làm mới bản ghi',
+  'lumen.recordings.scope': 'Phạm vi',
+  'lumen.recordings.statusFilter': 'Lọc theo trạng thái',
+  'lumen.recordings.teamSchedules': 'lịch thi đấu của các đội',
+  'lumen.recordings.updated': 'Đã cập nhật bản ghi.',
+  'lumen.relatedVideo.backToDetails': 'Về trang chi tiết',
+  'lumen.relatedVideo.empty': 'Không tìm thấy tựa nào',
+  'lumen.relatedVideo.recommendations': 'Đề xuất',
+  'lumen.relatedVideo.similarMovies': 'Phim tương tự',
+  'lumen.relatedVideo.similarSeries': 'Loạt phim tương tự',
+  'lumen.relatedVideo.what': 'tựa liên quan',
+  'lumen.requestHistory.attempt': 'Lần thử {count}',
+  'lumen.requestHistory.audiobook': 'Sách nói',
+  'lumen.requestHistory.changeRequest': 'Thay đổi',
+  'lumen.requestHistory.currentStatus': 'Trạng thái hiện tại: {status}',
+  'lumen.requestHistory.downloadedSize': 'Đã tải xuống {complete} / {total}',
+  'lumen.requestHistory.ebook': 'Sách điện tử',
+  'lumen.requestHistory.episodes': 'Tập {episodes}',
+  'lumen.requestHistory.estimatedCompletion': 'Dự kiến hoàn tất',
+  'lumen.requestHistory.findDownloadFiles': 'Tìm tệp tải xuống',
+  'lumen.requestHistory.importPending': 'đang chờ nhập',
+  'lumen.requestHistory.invalid': 'Phản hồi về lịch sử yêu cầu không hợp lệ.',
+  'lumen.requestHistory.item': 'lịch sử yêu cầu',
+  'lumen.requestHistory.loading': 'Đang tải lịch sử yêu cầu…',
+  'lumen.requestHistory.mediaRemoveFailed':
+    'Không thể xóa bản sao do dịch vụ quản lý.',
+  'lumen.requestHistory.mediaRemoved':
+    'Đã xóa bản sao do dịch vụ quản lý. Lịch sử yêu cầu vẫn được giữ lại.',
+  'lumen.requestHistory.nextAttempt': 'Lần thử tiếp theo',
+  'lumen.requestHistory.noHistory': 'Chưa ghi nhận lịch sử cho yêu cầu này.',
+  'lumen.requestHistory.ofAttempts': 'trên tổng số {count} lần',
+  'lumen.requestHistory.openTitle': 'Mở trang chi tiết',
+  'lumen.requestHistory.overQuota': 'Vượt hạn mức',
+  'lumen.requestHistory.refresh': 'Làm mới trạng thái',
+  'lumen.requestHistory.removeManagedCopy': 'Xóa khỏi dịch vụ',
+  'lumen.requestHistory.removeRequest': 'Xóa',
+  'lumen.requestHistory.requestNumber': 'Yêu cầu #{id}',
+  'lumen.requestHistory.requestedSeasons': 'Các mùa đã yêu cầu',
+  'lumen.requestHistory.showingLatest':
+    'Đang hiển thị {shown} sự kiện gần nhất trong tổng số {total} sự kiện.',
+  'lumen.requestHistory.unknown': 'Không rõ',
+  'lumen.requestHistory.unknownTitle': 'mục này',
+  'lumen.requestLimits.adult': 'Nội dung người lớn',
+  'lumen.requestLimits.book': 'Sách',
+  'lumen.requestLimits.comic': 'Truyện tranh',
+  'lumen.requestLimits.loadError': 'Không thể tải hạn mức yêu cầu',
+  'lumen.requestLimits.loading': 'Đang tải hạn mức yêu cầu…',
+  'lumen.requestLimits.lower': 'hạn mức yêu cầu',
+  'lumen.requestLimits.magazine': 'Tạp chí',
+  'lumen.requestLimits.movie': 'Phim',
+  'lumen.requestLimits.music': 'Âm nhạc',
+  'lumen.requestLimits.noLimit': 'Không giới hạn',
+  'lumen.requestLimits.period': 'Mỗi {count} ngày',
+  'lumen.requestLimits.remaining': 'trong tổng số {count} còn lại',
+  'lumen.requestLimits.software': 'Phần mềm',
+  'lumen.requestLimits.title': 'Giới hạn yêu cầu',
+  'lumen.requestLimits.tv': 'Mùa',
+  'lumen.requestMapping.cancel': 'Hủy',
+  'lumen.requestMapping.chooseSeason': 'Chọn mùa',
+  'lumen.requestMapping.chooseSeries': 'Chọn loạt phim trong Sonarr',
+  'lumen.requestMapping.explanation':
+    'Ghép từng mùa được yêu cầu trên TMDB với mùa tương ứng trong TVDB hoặc theo thứ tự đã chọn trong Sonarr.',
+  'lumen.requestMapping.lookupFailed':
+    'Không thể tải các loạt phim phù hợp từ Sonarr.',
+  'lumen.requestMapping.noSeries':
+    'Không tìm thấy loạt phim phù hợp trong Sonarr cho yêu cầu này.',
+  'lumen.requestMapping.numberedSeason': 'Mùa {season}',
+  'lumen.requestMapping.open': 'Ghép mùa',
+  'lumen.requestMapping.order': 'Thứ tự trong Sonarr',
+  'lumen.requestMapping.saveFailed':
+    'Không thể lưu cách ghép mùa hoặc gửi lại yêu cầu.',
+  'lumen.requestMapping.seasonsFailed':
+    'Không thể xác minh danh sách mùa trên TVDB.',
+  'lumen.requestMapping.series': 'Loạt phim trong Sonarr',
+  'lumen.requestMapping.specials': 'Mùa 0 (Tập đặc biệt)',
+  'lumen.requestMapping.submit': 'Ghép mùa và gửi lại yêu cầu',
+  'lumen.requestMapping.success': 'Đã lưu cách ghép mùa và gửi lại yêu cầu.',
+  'lumen.requestMapping.title': 'Ghép mùa phim truyền hình',
+  'lumen.requestMapping.tmdbSeason': 'TMDB M{season}',
+  'lumen.requestMapping.tmdbSeasonAccessible': 'Mùa {season} trên TMDB',
+  'lumen.requestService.approvalConfirmFailed':
+    'Không thể xác nhận yêu cầu sách nói này đã được cập nhật. Hãy kiểm tra trạng thái trước khi thử lại.',
+  'lumen.requestService.approvalFailed': 'Không thể cập nhật yêu cầu sách nói.',
+  'lumen.requestService.approvalLoadError':
+    'Không thể tải danh sách yêu cầu sách nói cần duyệt',
+  'lumen.requestService.approvalWhat': 'yêu cầu sách nói cần duyệt',
+  'lumen.requestService.approvals': 'Yêu cầu sách nói đang chờ duyệt',
+  'lumen.requestService.approve': 'Duyệt',
+  'lumen.requestService.approveTitle': 'Duyệt {title}',
+  'lumen.requestService.checkApprovalTitle': 'Kiểm tra trạng thái của {title}',
+  'lumen.requestService.checkStatus': 'Kiểm tra trạng thái',
+  'lumen.requestService.available': 'có sẵn',
+  'lumen.requestService.credentialsRequired':
+    'Để bật kết nối, cần có tên máy chủ và {credential}.',
+  'lumen.requestService.dashboard': 'Bảng điều khiển thu thập nội dung',
+  'lumen.requestService.dashboard.activeDownloads': 'Đang tải xuống',
+  'lumen.requestService.dashboard.metrics': 'Chỉ số',
+  'lumen.requestService.dashboard.recentRequests': 'Yêu cầu gần đây',
+  'lumen.requestService.dashboardLoadError':
+    'Không thể tải bảng điều khiển thu thập nội dung',
+  'lumen.requestService.dashboardWhat': 'bảng điều khiển thu thập nội dung',
+  'lumen.requestService.deny': 'Từ chối',
+  'lumen.requestService.denyTitle': 'Từ chối {title}',
+  'lumen.requestService.discard': 'Hủy thay đổi',
+  'lumen.requestService.enableRequests': 'Bật yêu cầu qua {name}',
+  'lumen.requestService.feature.libraryHealth': 'Sửa lỗi album',
+  'lumen.requestService.feature.songId': 'SongID',
+  'lumen.requestService.feature.wishlist': 'Yêu cầu bài hát',
+  'lumen.requestService.field.baseUrl': 'URL cơ sở',
+  'lumen.requestService.field.hostname': 'Tên máy chủ hoặc địa chỉ IP',
+  'lumen.requestService.field.searchFilter': 'Bộ lọc tìm kiếm',
+  'lumen.requestService.https': 'Dùng HTTPS',
+  'lumen.requestService.loading': 'Đang tải cài đặt của {name}…',
+  'lumen.requestService.loadingApprovals': 'Đang tải yêu cầu sách nói…',
+  'lumen.requestService.loadingDashboard':
+    'Đang tải bảng điều khiển thu thập nội dung…',
+  'lumen.requestService.noApprovals':
+    'Không có yêu cầu sách nói nào đang chờ duyệt.',
+  'lumen.requestService.port': 'Cổng',
+  'lumen.requestService.readmeConnected': 'Đã kết nối với ReadMeABook.',
+  'lumen.requestService.readmeConnection': 'Kết nối ReadMeABook',
+  'lumen.requestService.removeSaved': 'Xóa thông tin đã lưu',
+  'lumen.requestService.retry': 'Thử lại',
+  'lumen.requestService.save': 'Lưu thay đổi',
+  'lumen.requestService.saveFailed': 'Không thể lưu cài đặt của {name}.',
+  'lumen.requestService.saved': 'Đã lưu cài đặt của {name}.',
+  'lumen.requestService.savedKey': 'Khóa đã lưu',
+  'lumen.requestService.secret.key': 'Khóa API',
+  'lumen.requestService.secret.token': 'Token API',
+  'lumen.requestService.settingsLoadError': 'Không thể tải cài đặt của {name}',
+  'lumen.requestService.settingsWhat': 'cài đặt của {name}',
+  'lumen.requestService.soulseekConnected': 'Đã kết nối với slskdN {version}.',
+  'lumen.requestService.soulseekConnection': 'Kết nối slskdN',
+  'lumen.requestService.soulseekHelp':
+    'Dùng khóa API slskdN có quyền đọc và ghi cho yêu cầu bài hát. SongID cần khóa có quyền quản trị.',
+  'lumen.requestService.test': 'Kiểm tra kết nối',
+  'lumen.requestService.testFailed': 'Không thể kiểm tra kết nối với {name}.',
+  'lumen.requestService.title': 'Cài đặt của {name}',
+  'lumen.requestService.unavailable': 'không khả dụng',
+  'lumen.resetPassword.backToSignIn': 'Quay lại trang đăng nhập',
+  'lumen.resetPassword.confirmPassword': 'Xác nhận mật khẩu',
+  'lumen.resetPassword.email': 'Email',
+  'lumen.resetPassword.emailUnavailable':
+    'Không thể khôi phục mật khẩu qua email. Hãy liên hệ với quản trị viên.',
+  'lumen.resetPassword.newPassword': 'Mật khẩu mới',
+  'lumen.resetPassword.passwordReset': 'Mật khẩu của bạn đã được đặt lại.',
+  'lumen.resetPassword.passwordsMustMatch': 'Hai mật khẩu phải trùng khớp.',
+  'lumen.resetPassword.requestAction': 'Gửi liên kết qua email',
+  'lumen.resetPassword.requestFailure':
+    'Không thể yêu cầu liên kết đặt lại mật khẩu. Vui lòng thử lại.',
+  'lumen.resetPassword.requestNewLink': 'Yêu cầu liên kết mới',
+  'lumen.resetPassword.requested':
+    'Nếu có tài khoản dùng địa chỉ email này, bạn sẽ nhận được liên kết đặt lại mật khẩu.',
+  'lumen.resetPassword.resetAction': 'Đặt lại mật khẩu',
+  'lumen.resetPassword.resetFailure':
+    'Không thể đặt lại mật khẩu. Hãy thử lại hoặc yêu cầu liên kết mới.',
+  'lumen.resetPassword.title': 'Đặt lại mật khẩu của bạn',
+  'lumen.resetPassword.tooManyAttempts':
+    'Bạn đã thử quá nhiều lần. Hãy đợi một lát rồi thử lại.',
+  'lumen.savedConnectionHost.choose': 'Chọn máy chủ đã lưu',
+  'lumen.savedConnectionHost.label': 'Máy chủ kết nối đã lưu',
+  'lumen.search.bestMatch': 'Phù hợp nhất',
+  'lumen.search.bookSeries': 'Bộ sách',
+  'lumen.search.browse': 'Duyệt',
+  'lumen.search.clear': 'Xóa',
+  'lumen.search.clearFilters': 'Xóa bộ lọc khám phá',
+  'lumen.search.comingSoon': 'Sắp ra mắt',
+  'lumen.search.failed': 'Không thể tìm kiếm',
+  'lumen.search.heading': 'Tìm kiếm',
+  'lumen.search.inScope': 'Trong {scope}',
+  'lumen.search.nextPage': 'Trang sau',
+  'lumen.search.noDiscoveryResults':
+    'Không có nội dung nào phù hợp với các bộ lọc khám phá này.',
+  'lumen.search.noMatches': 'Không tìm thấy kết quả cho “{term}”',
+  'lumen.search.noScopeMatches':
+    'Không tìm thấy kết quả trong {scope} cho “{term}”',
+  'lumen.search.page': 'Trang {page}',
+  'lumen.search.placeholder.allBooksManga': 'Phim, loạt phim, sách, manga…',
+  'lumen.search.placeholder.allBooksNarrators':
+    'Phim, loạt phim, sách, người đọc sách nói…',
+  'lumen.search.placeholder.allVideo': 'Phim và loạt phim…',
+  'lumen.search.placeholder.allVideoComics': 'Phim, loạt phim, truyện tranh…',
+  'lumen.search.placeholder.comics': 'Tìm truyện tranh và manga…',
+  'lumen.search.placeholder.scope': 'Tìm trong {scope}…',
+  'lumen.search.previousPage': 'Trang trước',
+  'lumen.search.providerFailed':
+    'Một nhà cung cấp dịch vụ tìm kiếm không phản hồi. Hãy thử lại.',
+  'lumen.search.recent': 'Tìm kiếm gần đây',
+  'lumen.search.resultPages': 'Các trang kết quả tìm kiếm',
+  'lumen.search.retry': 'Thử lại',
+  'lumen.search.scope.all': 'Tất cả',
+  'lumen.search.scope.audio': 'Sách nói',
+  'lumen.search.scope.author': 'Tác giả',
+  'lumen.search.scope.comic': 'Truyện tranh/Manga',
+  'lumen.search.scope.ebook': 'Sách',
+  'lumen.search.scope.magazine': 'Tạp chí',
+  'lumen.search.scope.movie': 'Phim',
+  'lumen.search.scope.music': 'Âm nhạc',
+  'lumen.search.scope.sports': 'Thể thao',
+  'lumen.search.scope.tv': 'Loạt phim',
+  'lumen.search.searchEverything': 'Tìm kiếm tất cả',
+  'lumen.search.searchIn': 'Tìm trong',
+  'lumen.search.searching': 'Đang tìm kiếm…',
+  'lumen.search.section.albums': 'Album',
+  'lumen.search.section.artists': 'Nghệ sĩ',
+  'lumen.search.section.audiobooks': 'Sách nói',
+  'lumen.search.section.authors': 'Tác giả',
+  'lumen.search.section.books': 'Sách',
+  'lumen.search.section.booksAndAudiobooks': 'Sách và sách nói',
+  'lumen.search.section.collections': 'Bộ sưu tập',
+  'lumen.search.section.comicsManga': 'Truyện tranh và manga',
+  'lumen.search.section.leagues': 'Giải đấu',
+  'lumen.search.section.magazines': 'Tạp chí',
+  'lumen.search.section.movies': 'Phim',
+  'lumen.search.section.people': 'Nhân sự',
+  'lumen.search.section.series': 'Loạt phim',
+  'lumen.search.software': 'Phần mềm',
+  'lumen.search.sort.artist.asc': 'Nghệ sĩ A–Z',
+  'lumen.search.sort.artist.desc': 'Nghệ sĩ Z–A',
+  'lumen.search.sort.author.asc': 'Tác giả A–Z',
+  'lumen.search.sort.author.desc': 'Tác giả Z–A',
+  'lumen.search.sort.date.asc': 'Cũ nhất trước',
+  'lumen.search.sort.date.desc': 'Mới nhất trước',
+  'lumen.search.sort.director.asc': 'Đạo diễn A–Z',
+  'lumen.search.sort.director.desc': 'Đạo diễn Z–A',
+  'lumen.search.sort.publisher.asc': 'Nhà xuất bản A–Z',
+  'lumen.search.sort.publisher.desc': 'Nhà xuất bản Z–A',
+  'lumen.search.sort.rating.asc': 'Điểm đánh giá thấp nhất',
+  'lumen.search.sort.rating.desc': 'Điểm đánh giá cao nhất',
+  'lumen.search.sort.title.asc': 'Tiêu đề A–Z',
+  'lumen.search.sort.title.desc': 'Tiêu đề Z–A',
+  'lumen.search.sort.writer.asc': 'Người viết A–Z',
+  'lumen.search.sort.writer.desc': 'Người viết Z–A',
+  'lumen.search.sortGroup.artist': 'Nghệ sĩ',
+  'lumen.search.sortGroup.author': 'Tác giả',
+  'lumen.search.sortGroup.date': 'Ngày',
+  'lumen.search.sortGroup.director': 'Đạo diễn',
+  'lumen.search.sortGroup.publisher': 'Nhà xuất bản',
+  'lumen.search.sortGroup.rating': 'Điểm đánh giá',
+  'lumen.search.sortGroup.title': 'Tiêu đề',
+  'lumen.search.sortGroup.writer': 'Người viết',
+  'lumen.search.sortResults': 'Sắp xếp kết quả',
+  'lumen.search.trending': 'Thịnh hành tuần này',
+  'lumen.search.tryFewerWords':
+    'Thử dùng ít từ hơn hoặc tìm theo tên tác giả hay người đọc.',
+  'lumen.search.viewAllSeries': 'Xem tất cả kết quả về loạt phim',
+  'lumen.servarr.addService': 'Thêm {service}',
+  'lumen.servarr.addTitle': 'Thêm dịch vụ {service}',
+  'lumen.servarr.all': 'Tất cả',
+  'lumen.servarr.anime': 'Anime',
+  'lumen.servarr.animeLanguageProfile': 'Hồ sơ ngôn ngữ cho anime',
+  'lumen.servarr.animeQualityProfile': 'Hồ sơ chất lượng cho anime',
+  'lumen.servarr.animeRequestTags': 'Thẻ yêu cầu anime',
+  'lumen.servarr.animeRootFolder': 'Thư mục gốc cho anime',
+  'lumen.servarr.animeSeriesType': 'Loại loạt phim anime',
+  'lumen.servarr.announced': 'Đã công bố',
+  'lumen.servarr.audiobook': 'Sách nói',
+  'lumen.servarr.automatic': 'Tự động',
+  'lumen.servarr.backend': 'Backend',
+  'lumen.servarr.bindery': 'Bindery',
+  'lumen.servarr.binderyMappings': 'Ánh xạ người dùng Bindery (JSON)',
+  'lumen.servarr.bookFormat': 'Định dạng sách',
+  'lumen.servarr.bookorbitPassword': 'Mật khẩu BookOrbit',
+  'lumen.servarr.bookorbitPasswordOrKey':
+    'Mật khẩu hoặc khóa API của BookOrbit',
+  'lumen.servarr.bookorbitUsername': 'Tên người dùng BookOrbit',
+  'lumen.servarr.bookorbitUsernameOptional':
+    'Tên người dùng BookOrbit (để trống nếu dùng khóa API)',
+  'lumen.servarr.bothFormats': 'Cả hai định dạng',
+  'lumen.servarr.cancel': 'Hủy',
+  'lumen.servarr.chooseFolder': 'Chọn thư mục',
+  'lumen.servarr.chooseMetadataProfile': 'Chọn hồ sơ siêu dữ liệu',
+  'lumen.servarr.chooseProfile': 'Chọn hồ sơ',
+  'lumen.servarr.configuredServices': 'Dịch vụ đã cấu hình',
+  'lumen.servarr.confirmRemoval': 'Xác nhận gỡ bỏ',
+  'lumen.servarr.connection.apiKey': 'Khóa API',
+  'lumen.servarr.connection.baseUrl': 'Đường dẫn cơ sở',
+  'lumen.servarr.connection.externalUrl': 'URL bên ngoài',
+  'lumen.servarr.connection.hostname': 'Tên máy chủ',
+  'lumen.servarr.connection.name': 'Tên dịch vụ',
+  'lumen.servarr.connection.port': 'Cổng',
+  'lumen.servarr.connectionVerified': 'Đã xác minh kết nối với {service}.',
+  'lumen.servarr.daily': 'Hằng ngày',
+  'lumen.servarr.default': 'Mặc định',
+  'lumen.servarr.downloadQueueSize': 'Số mục trong hàng đợi tải xuống',
+  'lumen.servarr.ebook': 'Sách điện tử',
+  'lumen.servarr.editTitle': 'Chỉnh sửa {service}',
+  'lumen.servarr.enableLibraryScan': 'Bật quét thư viện',
+  'lumen.servarr.enableSeasonFolders': 'Dùng thư mục riêng cho từng mùa',
+  'lumen.servarr.excludeTagsFromSync': 'Loại trừ thẻ khi đồng bộ',
+  'lumen.servarr.flag.is4k': 'Máy chủ 4K',
+  'lumen.servarr.flag.isDefault': 'Máy chủ mặc định',
+  'lumen.servarr.flag.preventSearch': 'Bỏ qua tìm kiếm tự động',
+  'lumen.servarr.flag.requestButtonAnimeOnly': 'Chỉ hiện nút yêu cầu cho anime',
+  'lumen.servarr.flag.syncEnabled': 'Đồng bộ thư viện',
+  'lumen.servarr.flag.tagRequests': 'Gắn thẻ cho yêu cầu',
+  'lumen.servarr.flag.useSsl': 'Dùng HTTPS',
+  'lumen.servarr.inCinemas': 'Đang chiếu rạp',
+  'lumen.servarr.keepService': 'Giữ lại dịch vụ',
+  'lumen.servarr.latestSeason': 'Mùa mới nhất',
+  'lumen.servarr.lazyLibrarianApiKeyHelp':
+    'Dùng khóa API có quyền ghi trong mục Config → Interface của LazyLibrarian.',
+  'lumen.servarr.loadingServices': 'Đang tải các dịch vụ {service}…',
+  'lumen.servarr.mappingHelp':
+    'Ánh xạ ID người dùng SeerrNG sang ID người dùng Bindery.',
+  'lumen.servarr.mappingInstructions':
+    'Nhập một đối tượng JSON có khóa là ID người dùng SeerrNG (số nguyên dương) và giá trị là ID người dùng Bindery.',
+  'lumen.servarr.metadataDiagnosticFallback':
+    'Không thể chạy chẩn đoán siêu dữ liệu sách. Hãy thử lại.',
+  'lumen.servarr.metadataLanguage': 'Ngôn ngữ siêu dữ liệu',
+  'lumen.servarr.metadataProfile': 'Hồ sơ siêu dữ liệu',
+  'lumen.servarr.metadataSource': 'Nguồn siêu dữ liệu: {source}',
+  'lumen.servarr.minimumAvailability': 'Mức độ sẵn có tối thiểu',
+  'lumen.servarr.monitorNewItems': 'Theo dõi mục mới',
+  'lumen.servarr.noServices': 'Chưa cấu hình dịch vụ {service} nào.',
+  'lumen.servarr.none': 'Không có',
+  'lumen.servarr.official': 'Chính thức',
+  'lumen.servarr.provider.backissue': 'BackIssue',
+  'lumen.servarr.provider.kapowarr': 'Kapowarr',
+  'lumen.servarr.provider.lazylibrarian': 'LazyLibrarian',
+  'lumen.servarr.provider.mylar': 'Mylar',
+  'lumen.servarr.provider.readarr': 'Sách và sách nói',
+  'lumen.servarr.provider.sportarr': 'Sportarr',
+  'lumen.servarr.providerLabel': 'Nhà cung cấp: {provider}',
+  'lumen.servarr.qualityProfile': 'Hồ sơ chất lượng',
+  'lumen.servarr.readarrBackend':
+    'ChaptarrNG hoặc dịch vụ tương thích với Readarr',
+  'lumen.servarr.released': 'Đã phát hành',
+  'lumen.servarr.removeConfirmation': 'Ngừng gửi yêu cầu đến {service}?',
+  'lumen.servarr.removeFallback': 'Không thể xóa dịch vụ {service}.',
+  'lumen.servarr.removeConfirmFailure':
+    'Máy chủ chưa xác nhận việc xóa dịch vụ {service} này. Hãy giữ biểu mẫu này mở và thử lại.',
+  'lumen.servarr.removeService': 'Xóa dịch vụ',
+  'lumen.servarr.requestButtonLabel': 'Nhãn nút yêu cầu',
+  'lumen.servarr.requestTags': 'Thẻ yêu cầu',
+  'lumen.servarr.retry': 'Thử lại',
+  'lumen.servarr.rootFolder': 'Thư mục gốc',
+  'lumen.servarr.runMetadataDiagnostic': 'Chẩn đoán siêu dữ liệu',
+  'lumen.servarr.saveConfirmFailure':
+    'Máy chủ chưa xác nhận đã lưu cài đặt của {service}. Hãy giữ biểu mẫu này mở và thử lại.',
+  'lumen.servarr.saveFallback': 'Không thể lưu dịch vụ {service}.',
+  'lumen.servarr.saveService': 'Lưu {service}',
+  'lumen.servarr.savedKey': 'Khóa đã lưu',
+  'lumen.servarr.searchOnApproval': 'Tìm kiếm khi yêu cầu được duyệt',
+  'lumen.servarr.seasonOrder': 'Thứ tự các mùa',
+  'lumen.servarr.seriesLanguageProfile': 'Hồ sơ ngôn ngữ của loạt phim',
+  'lumen.servarr.seriesType': 'Loại loạt phim',
+  'lumen.servarr.services': 'Dịch vụ {service}',
+  'lumen.servarr.servicesLoadFailed':
+    'Không thể tải danh sách dịch vụ {service}',
+  'lumen.servarr.servicesTitle': 'Dịch vụ {service}',
+  'lumen.servarr.standard': 'Tiêu chuẩn',
+  'lumen.servarr.standardRootFolder': 'Dùng thư mục gốc tiêu chuẩn',
+  'lumen.servarr.testFallback':
+    'Không thể kiểm tra kết nối với {service}. Hãy kiểm tra địa chỉ và khóa API.',
+  'lumen.servarr.testService': 'Kiểm tra {service}',
+  'lumen.servarr.useDefault': 'Dùng mặc định',
+  'lumen.shell.back': 'Quay lại',
+  'lumen.shell.backToDiscover': 'Về trang Khám phá',
+  'lumen.shell.mediaServerSignInRequired':
+    'Hãy đăng xuất ở mục Bạn, rồi đăng nhập lại bằng tài khoản Jellyfin hoặc Emby để có thể truy cập thư viện và phát nội dung trở lại.',
+  'lumen.shell.nothingHere': 'Chưa có gì ở đây',
+  'lumen.shell.openFullSeerrNG': 'mở giao diện đầy đủ của SeerrNG',
+  'lumen.shell.openYou': 'Mở mục Bạn',
+  'lumen.shell.or': 'hoặc',
+  'lumen.shell.pageMissing': 'Trang này không tồn tại trong Lumen.',
+  'lumen.shell.pageNotFound': 'Không tìm thấy trang',
+  'lumen.shell.searchAll': 'Tìm phim, loạt phim, sách, người đọc sách…',
+  'lumen.shell.searchAllWithComics': 'Tìm phim, loạt phim, sách, manga…',
+  'lumen.shell.searchAudio': 'Tìm sách nói và người đọc sách…',
+  'lumen.shell.searchBooks': 'Tìm sách và tác giả…',
+  'lumen.shell.searchComics': 'Tìm truyện tranh và manga…',
+  'lumen.shell.searchMovies': 'Tìm phim…',
+  'lumen.shell.searchSeries': 'Tìm loạt phim…',
+  'lumen.shell.searchVideo': 'Tìm phim và loạt phim…',
+  'lumen.shell.searchVideoWithComics': 'Tìm phim, loạt phim, truyện tranh…',
+  'lumen.software.apiKey': 'Khóa API',
+  'lumen.software.assignAll': 'Gán tất cả cho',
+  'lumen.software.baseUrl': 'Đường dẫn gốc',
+  'lumen.software.catalog': 'Danh mục giả lập',
+  'lumen.software.catalogSource': 'Nguồn danh mục',
+  'lumen.software.connection': 'Kết nối',
+  'lumen.software.datReady': 'Danh mục DAT đã sẵn sàng cho {count} hệ máy.',
+  'lumen.software.discard': 'Hủy thay đổi',
+  'lumen.software.group': 'Nhóm',
+  'lumen.software.hostname': 'Tên máy chủ',
+  'lumen.software.igdbReady': 'Danh mục IGDB đã sẵn sàng.',
+  'lumen.software.loading': 'Đang tải cài đặt tải phần mềm…',
+  'lumen.software.loadingMatches': 'Đang tải kết quả ghép nền tảng…',
+  'lumen.software.modern': 'Hiện đại',
+  'lumen.software.noAutomaticMatch': 'Không có kết quả ghép tự động',
+  'lumen.software.operationFailed': 'Không thể hoàn tất thao tác lấy phần mềm.',
+  'lumen.software.platform': 'Nền tảng',
+  'lumen.software.platformMatching': 'Ghép nền tảng với IGDB',
+  'lumen.software.port': 'Cổng',
+  'lumen.software.preview': 'Xem trước kết quả ghép nền tảng',
+  'lumen.software.removeSaved': 'Xóa khóa đã lưu',
+  'lumen.software.removeSteamKey': 'Xóa khóa Steam đã lưu',
+  'lumen.software.retro': 'Cổ điển',
+  'lumen.software.save': 'Lưu thay đổi',
+  'lumen.software.saved': 'Đã lưu cài đặt tải phần mềm.',
+  'lumen.software.savedKey': 'Đã lưu',
+  'lumen.software.savedPlatformUnavailable':
+    'Nền tảng đã lưu {id} không khả dụng',
+  'lumen.software.settings': 'cài đặt thu nhận phần mềm',
+  'lumen.software.steamImport': 'Nhập thư viện Steam',
+  'lumen.software.steamKey': 'Khóa Steam Web API',
+  'lumen.software.systems': 'hệ máy được hỗ trợ',
+  'lumen.software.test': 'Kiểm tra',
+  'lumen.software.title': 'Thu nhận phần mềm',
+  'lumen.software.unassigned': 'Chưa gán',
+  'lumen.software.unmatchedDat': 'Các tên DAT không khớp gồm {names}.',
+  'lumen.software.useHttpsFor': 'Dùng HTTPS cho',
+  'lumen.softwareHistory.confirmAction': 'Xác nhận {action}',
+  'lumen.softwareHistory.confirmAfterNoDownload':
+    'Không tìm thấy lượt tải xuống — {action}',
+  'lumen.softwareHistory.confirmCancel': 'Hủy yêu cầu phần mềm này?',
+  'lumen.softwareHistory.confirmDecline': 'Từ chối yêu cầu phần mềm này?',
+  'lumen.softwareHistory.confirmStopTracking':
+    'Xóa yêu cầu này và lịch sử của nó khỏi SeerrNG? Quá trình tải xuống ở nhà cung cấp vẫn sẽ tiếp tục.',
+  'lumen.softwareHistory.confirmWithdraw': 'Rút yêu cầu phần mềm đang chờ này?',
+  'lumen.softwareHistory.keepOriginal': 'Giữ bản gốc',
+  'lumen.softwareHistory.openPatchProject': 'Mở dự án bản vá',
+  'lumen.softwareHistory.openPatchVersion': 'Mở phiên bản bản vá đã yêu cầu',
+  'lumen.softwareHistory.replaceOriginal': 'Thay thế bản gốc',
+  'lumen.softwareHistory.selectionAddons': 'Nội dung bổ sung đã chọn',
+  'lumen.softwareHistory.selectionEdition': 'Phiên bản đầy đủ',
+  'lumen.softwareHistory.selectionManyAddons': '{count} nội dung bổ sung',
+  'lumen.softwareHistory.selectionOneAddon': '1 nội dung bổ sung',
+  'lumen.songIdentify.albums': 'Album',
+  'lumen.songIdentify.availability':
+    'trạng thái khả dụng của tính năng nhận diện bài hát',
+  'lumen.songIdentify.availabilityFailure':
+    'Không thể kiểm tra tính khả dụng của tính năng nhận diện bài hát.',
+  'lumen.songIdentify.availabilityTitle':
+    'Tính năng nhận diện bài hát không khả dụng',
+  'lumen.songIdentify.exactMatch': 'Khớp chính xác',
+  'lumen.songIdentify.failed': 'Không thể nhận diện bài hát.',
+  'lumen.songIdentify.identify': 'Nhận diện',
+  'lumen.songIdentify.identifying': 'Đang nhận diện…',
+  'lumen.songIdentify.noMatches': 'Không tìm thấy bản thu nào khớp.',
+  'lumen.songIdentify.openAlbum': 'Mở album',
+  'lumen.songIdentify.pollFailure': 'Không thể đọc tiến độ nhận diện.',
+  'lumen.songIdentify.progressName': 'tiến độ nhận diện',
+  'lumen.songIdentify.progressTitle': 'Không thể tải tiến độ nhận diện',
+  'lumen.songIdentify.queuePosition':
+    'Đang chờ trong hàng đợi (vị trí {position})',
+  'lumen.songIdentify.requestFailure': 'Không thể gửi yêu cầu thêm bản nhạc.',
+  'lumen.songIdentify.requestTrack': 'Yêu cầu thêm bản nhạc',
+  'lumen.songIdentify.requiresAccess':
+    'Cần có quyền yêu cầu thêm bản nhạc để nhận diện bài hát.',
+  'lumen.songIdentify.requiresService':
+    'Quản trị viên cần kết nối slskdN để dùng tính năng nhận diện bài hát.',
+  'lumen.songIdentify.retry': 'Thử lại',
+  'lumen.songIdentify.sourceLabel': 'Liên kết hoặc mô tả',
+  'lumen.songIdentify.startFailure': 'Không thể nhận diện bài hát.',
+  'lumen.songIdentify.title': 'Nhận diện bài hát',
+  'lumen.songIdentify.trackRequested': 'Đã yêu cầu bản nhạc',
+  'lumen.songIdentify.trackRequests': 'Yêu cầu bản nhạc',
+  'lumen.songIdentify.tracks': 'Bản nhạc',
+  'lumen.soon.all': 'Tất cả',
+  'lumen.soon.approvalRequested': 'Đã gửi yêu cầu phê duyệt {title}',
+  'lumen.soon.description':
+    'Yêu cầu trước để tự động tải xuống ngay ngày phát hành.',
+  'lumen.soon.empty': 'Không tìm thấy nội dung nào sắp ra mắt.',
+  'lumen.soon.loading': 'Đang tải nội dung sắp ra mắt…',
+  'lumen.soon.media': 'Nội dung sắp ra mắt',
+  'lumen.soon.movie': 'Phim',
+  'lumen.soon.movieTitle': 'Phim',
+  'lumen.soon.movies': 'phim sắp ra mắt',
+  'lumen.soon.request': 'Yêu cầu',
+  'lumen.soon.requestFailed': 'Không thể gửi yêu cầu',
+  'lumen.soon.requested': 'Đã yêu cầu',
+  'lumen.soon.requestedMovie':
+    'Đã yêu cầu {title}. Nội dung sẽ tự động tải xuống khi phát hành.',
+  'lumen.soon.series': 'loạt phim sắp ra mắt',
+  'lumen.soon.seriesTitle': 'Loạt phim',
+  'lumen.soon.showMore': 'Xem thêm {media}',
+  'lumen.soon.title': 'Sắp ra mắt',
+  'lumen.status.allInLibrary': 'Cả {count} mục đều có trong thư viện',
+  'lumen.status.blocklisted': 'Trong danh sách chặn',
+  'lumen.status.complete': 'Hoàn tất',
+  'lumen.status.downloading': 'Đang tải xuống',
+  'lumen.status.downloadingPercent': 'Đang tải xuống {percent}%',
+  'lumen.status.inLibrary': 'Có trong thư viện',
+  'lumen.status.onServer': 'Có trên {server}',
+  'lumen.status.ownedInLibrary': 'Có {owned}/{total} mục trong thư viện',
+  'lumen.status.partlyInLibrary': 'Có một phần trong thư viện',
+  'lumen.status.partlyOnServer': 'Có một phần trên {server}',
+  'lumen.status.queued': 'Đang chờ',
+  'lumen.status.requested': 'Đã yêu cầu',
+  'lumen.status.processing': 'Đang xử lý',
+  'lumen.status.shared': 'Người dùng khác có thể truy cập',
+  'lumen.streamingFilter.apply': 'Áp dụng bộ lọc dịch vụ phát trực tuyến',
+  'lumen.streamingFilter.clear': 'Xóa bộ lọc dịch vụ phát trực tuyến',
+  'lumen.streamingFilter.exclude': 'Loại trừ',
+  'lumen.streamingFilter.form': 'Bộ lọc dịch vụ phát trực tuyến',
+  'lumen.streamingFilter.include': 'Bao gồm',
+  'lumen.streamingFilter.limit': 'Chọn tối đa 50 dịch vụ.',
+  'lumen.streamingFilter.loading': 'Đang tải dịch vụ phát trực tuyến…',
+  'lumen.streamingFilter.match': 'Cách khớp nhà cung cấp',
+  'lumen.streamingFilter.region': 'Khu vực phát trực tuyến',
+  'lumen.streamingFilter.services': 'Dịch vụ phát trực tuyến',
+  'lumen.streamingFilter.selectedCount': 'Đã chọn: {count}',
+  'lumen.streamingFilter.servicesLower': 'dịch vụ phát trực tuyến',
+  'lumen.streamingPolicy.action': 'Cách xử lý yêu cầu',
+  'lumen.streamingPolicy.allowOverride':
+    'Cho phép thiết lập ngoại lệ theo người dùng',
+  'lumen.streamingPolicy.approve': 'Phê duyệt',
+  'lumen.streamingPolicy.available':
+    'Có trên các dịch vụ người yêu cầu đã đăng ký',
+  'lumen.streamingPolicy.confirmFailure':
+    'Không thể xác nhận chính sách yêu cầu phát trực tuyến đã lưu.',
+  'lumen.streamingPolicy.description':
+    'Xử lý yêu cầu dựa trên các dịch vụ phát trực tuyến mà người yêu cầu đã đăng ký.',
+  'lumen.streamingPolicy.enabled': 'Bật chính sách yêu cầu phát trực tuyến',
+  'lumen.streamingPolicy.loading':
+    'Đang tải chính sách yêu cầu phát trực tuyến…',
+  'lumen.streamingPolicy.pending': 'Cần phê duyệt',
+  'lumen.streamingPolicy.reject': 'Từ chối',
+  'lumen.streamingPolicy.rejectionMessage': 'Thông báo từ chối',
+  'lumen.streamingPolicy.save': 'Lưu chính sách yêu cầu phát trực tuyến',
+  'lumen.streamingPolicy.saveFailure':
+    'Không thể lưu chính sách yêu cầu phát trực tuyến.',
+  'lumen.streamingPolicy.saved': 'Đã lưu chính sách yêu cầu phát trực tuyến.',
+  'lumen.streamingPolicy.title': 'Chính sách yêu cầu phát trực tuyến',
+  'lumen.streamingPolicy.unavailable':
+    'Không có trên các dịch vụ người yêu cầu đã đăng ký',
+  'lumen.streamingPolicy.what': 'chính sách yêu cầu phát trực tuyến',
+  'lumen.streamingPolicy.when': 'Khi nội dung được yêu cầu',
+  'lumen.studioFilter.empty': 'Không tìm thấy hãng sản xuất phù hợp.',
+  'lumen.studioFilter.loading': 'Đang tìm hãng sản xuất…',
+  'lumen.studioFilter.next': 'Trang hãng sản xuất tiếp theo',
+  'lumen.studioFilter.pages': 'Các trang hãng sản xuất',
+  'lumen.studioFilter.previous': 'Trang hãng sản xuất trước',
+  'lumen.studioFilter.results': 'Kết quả tìm hãng sản xuất',
+  'lumen.studioFilter.search': 'Tìm hãng',
+  'lumen.studioFilter.searchLabel': 'Tìm hãng sản xuất',
+  'lumen.studioFilter.what': 'hãng sản xuất',
+  'lumen.subjectTags.exclude': 'Loại trừ',
+  'lumen.subjectTags.include': 'Bao gồm',
+  'lumen.subjectTags.match': 'Khớp thẻ',
+  'lumen.subjectTags.removeExcluded': 'Bỏ loại trừ {name}',
+  'lumen.subjectTags.removeIncluded': 'Bỏ chọn {name}',
+  'lumen.subjectTags.search': 'Tìm thẻ',
+  'lumen.subjectTags.searchLabel': 'Tìm thẻ chủ đề',
+  'lumen.subjectTags.selected': 'Thẻ chủ đề đã chọn',
+  'lumen.swipeHistory.allCategories': 'Tất cả danh mục',
+  'lumen.swipeHistory.cancel': 'Hủy',
+  'lumen.swipeHistory.category': 'Danh mục lịch sử',
+  'lumen.swipeHistory.category.adult': 'Nội dung người lớn',
+  'lumen.swipeHistory.category.apps': 'Ứng dụng',
+  'lumen.swipeHistory.category.audiobooks': 'Sách nói',
+  'lumen.swipeHistory.category.books': 'Sách',
+  'lumen.swipeHistory.category.comics': 'Truyện tranh',
+  'lumen.swipeHistory.category.games': 'Trò chơi',
+  'lumen.swipeHistory.category.magazines': 'Tạp chí',
+  'lumen.swipeHistory.category.movies': 'Phim',
+  'lumen.swipeHistory.category.music': 'Âm nhạc',
+  'lumen.swipeHistory.category.retroGames': 'Trò chơi cổ điển',
+  'lumen.swipeHistory.category.series': 'Loạt phim',
+  'lumen.swipeHistory.category.sports': 'Thể thao',
+  'lumen.swipeHistory.clearHistory': 'Xóa lịch sử',
+  'lumen.swipeHistory.clearedCount': 'Đã xóa {count} quyết định.',
+  'lumen.swipeHistory.confirmClearAll':
+    'Xóa các mục đã bỏ qua, đã xem và đã đọc khỏi lịch sử của tất cả danh mục?',
+  'lumen.swipeHistory.confirmClearCategory':
+    'Xóa các mục đã bỏ qua, đã xem và đã đọc khỏi lịch sử của danh mục {category}?',
+  'lumen.swipeHistory.confirmClearHistory': 'Xác nhận xóa lịch sử',
+  'lumen.swipeHistory.empty': 'Chưa có quyết định nào trong danh mục này.',
+  'lumen.swipeHistory.latestLimit': 'Đang hiển thị 200 quyết định gần nhất.',
+  'lumen.swipeHistory.loading': 'Đang tải lịch sử vuốt…',
+  'lumen.swipeHistory.passed': 'Đã bỏ qua',
+  'lumen.swipeHistory.requested': 'Đã yêu cầu',
+  'lumen.swipeHistory.restore': 'Khôi phục',
+  'lumen.swipeHistory.restoreSuccess': 'Đã khôi phục {title}.',
+  'lumen.swipeHistory.restoreTitle': 'Khôi phục {title}',
+  'lumen.swipeHistory.seenOrRead': 'Đã xem hoặc đã đọc',
+  'lumen.swipeHistory.title': 'Lịch sử vuốt',
+  'lumen.swipeHistory.updateError': 'Không thể cập nhật lịch sử vuốt.',
+  'lumen.swipeHistory.viewRequests': 'Xem yêu cầu',
+  'lumen.swipeHistory.what': 'Lịch sử vuốt',
+  'lumen.tmdbList.discover': 'Khám phá',
+  'lumen.tmdbList.empty': 'Không có tựa nào trên trang này.',
+  'lumen.tmdbList.invalidId': 'ID danh sách TMDB không hợp lệ.',
+  'lumen.tmdbList.loadFailed': 'Không thể tải danh sách TMDB',
+  'lumen.tmdbList.nextPage': 'Trang sau',
+  'lumen.tmdbList.pageNumber': 'Trang {page}',
+  'lumen.tmdbList.pages': 'Các trang của danh sách TMDB',
+  'lumen.tmdbList.previousPage': 'Trang trước',
+  'lumen.tmdbList.retry': 'Thử lại',
+  'lumen.tmdbList.title': 'Danh sách TMDB',
+  'lumen.tmdbList.what': 'danh sách TMDB',
+  'lumen.trackRequests.activeOnly': 'Chỉ yêu cầu đang xử lý',
+  'lumen.trackRequests.allRequests': 'Tất cả yêu cầu',
+  'lumen.trackRequests.approve': 'Duyệt',
+  'lumen.trackRequests.availability': 'khả năng gửi yêu cầu thêm bản nhạc',
+  'lumen.trackRequests.backToMusic': 'Về mục Âm nhạc',
+  'lumen.trackRequests.cancelRequest': 'Hủy yêu cầu',
+  'lumen.trackRequests.confirmTitle': 'Xác nhận {action}?',
+  'lumen.trackRequests.decline': 'Từ chối',
+  'lumen.trackRequests.empty':
+    'Không có yêu cầu thêm bản nhạc nào khớp với các bộ lọc này.',
+  'lumen.trackRequests.goBack': 'Quay lại',
+  'lumen.trackRequests.identifySong': 'Nhận diện bài hát',
+  'lumen.trackRequests.loadFailed': 'Không thể tải yêu cầu thêm bản nhạc',
+  'lumen.trackRequests.loading': 'Đang tải yêu cầu thêm bản nhạc…',
+  'lumen.trackRequests.myRequests': 'Yêu cầu của tôi',
+  'lumen.trackRequests.nextPage': 'Trang sau',
+  'lumen.trackRequests.pageNumber': 'Trang {page}',
+  'lumen.trackRequests.pages': 'Các trang yêu cầu thêm bản nhạc',
+  'lumen.trackRequests.previousPage': 'Trang trước',
+  'lumen.trackRequests.requestedBy': '{name} đã yêu cầu',
+  'lumen.trackRequests.requests': 'yêu cầu thêm bản nhạc',
+  'lumen.trackRequests.retry': 'Thử lại',
+  'lumen.trackRequests.scope': 'Phạm vi',
+  'lumen.trackRequests.searchCounts':
+    'Lượt tìm kiếm: {searches} · Số kết quả khớp lần cuối: {matches}',
+  'lumen.trackRequests.showAll': 'Hiện tất cả',
+  'lumen.trackRequests.status': 'Trạng thái',
+  'lumen.trackRequests.status.cancelled': 'Đã hủy',
+  'lumen.trackRequests.status.completed': 'Đã tải xuống',
+  'lumen.trackRequests.status.declined': 'Đã từ chối',
+  'lumen.trackRequests.status.failed': 'Thất bại',
+  'lumen.trackRequests.status.pending': 'Chờ duyệt',
+  'lumen.trackRequests.status.searching': 'Đang tìm kiếm',
+  'lumen.trackRequests.statusLoadFailed':
+    'Không thể tải trạng thái yêu cầu bài hát',
+  'lumen.trackRequests.title': 'Yêu cầu bài hát',
+  'lumen.trackRequests.unconfigured':
+    'Chỉ có thể yêu cầu bài hát qua Soulseek sau khi quản trị viên kết nối slskdN.',
+  'lumen.trackRequests.updateFailed': 'Không thể cập nhật yêu cầu.',
+  'lumen.trending.all': 'Tất cả',
+  'lumen.trending.daily': 'Theo ngày',
+  'lumen.trending.loadError': 'Không thể tải nội dung thịnh hành',
+  'lumen.trending.loading': 'Đang tải…',
+  'lumen.trending.media': 'Nội dung thịnh hành',
+  'lumen.trending.movies': 'Phim',
+  'lumen.trending.noTitles': 'Không tìm thấy nội dung thịnh hành.',
+  'lumen.trending.series': 'Loạt phim',
+  'lumen.trending.showMore': 'Xem thêm nội dung thịnh hành',
+  'lumen.trending.timeWindow': 'Khoảng thời gian tính xu hướng',
+  'lumen.trending.title': 'Thịnh hành',
+  'lumen.trending.weekly': 'Theo tuần',
+  'lumen.tunerr.channels': '{count} kênh',
+  'lumen.tunerr.checking': 'Đang kiểm tra tích hợp Sportarr…',
+  'lumen.tunerr.connect': 'Kết nối nguồn cấp Sportarr',
+  'lumen.tunerr.connection': 'Kết nối Tunerr',
+  'lumen.tunerr.deckConnected': 'Đã kết nối với Deck.',
+  'lumen.tunerr.deckUnavailable': 'Deck không khả dụng.',
+  'lumen.tunerr.disabled': 'Đã tắt',
+  'lumen.tunerr.discard': 'Hủy thay đổi',
+  'lumen.tunerr.enable': 'Bật Tunerr',
+  'lumen.tunerr.enabled': 'Đã bật',
+  'lumen.tunerr.eventCount': '{matched} trên {total}',
+  'lumen.tunerr.feedLink': 'Liên kết nguồn cấp',
+  'lumen.tunerr.feedsSynced': 'Đã đồng bộ nguồn cấp Sportarr.',
+  'lumen.tunerr.field.baseUrl': 'URL cơ sở',
+  'lumen.tunerr.field.deckPort': 'Cổng Deck',
+  'lumen.tunerr.field.guideHours': 'Khoảng thời gian của lịch phát sóng (giờ)',
+  'lumen.tunerr.field.guideUrl': 'URL lịch phát sóng XMLTV',
+  'lumen.tunerr.field.hostname': 'Tên máy chủ',
+  'lumen.tunerr.field.sportarrBaseUrl': 'URL Tunerr từ Sportarr',
+  'lumen.tunerr.field.tunerPort': 'Cổng bộ dò kênh',
+  'lumen.tunerr.field.username': 'Tên người dùng Deck',
+  'lumen.tunerr.guideConnected': 'Đã kết nối với lịch phát sóng.',
+  'lumen.tunerr.guideUnavailable': 'Lịch phát sóng không khả dụng.',
+  'lumen.tunerr.https': 'Dùng HTTPS',
+  'lumen.tunerr.linked': 'Đã liên kết',
+  'lumen.tunerr.loading': 'Đang tải cài đặt Tunerr…',
+  'lumen.tunerr.matchedEvents': 'Sự kiện khớp',
+  'lumen.tunerr.missingFeatures': 'Các tính năng không khả dụng của Deck gồm',
+  'lumen.tunerr.needsAttention': 'Cần chú ý',
+  'lumen.tunerr.notConfigured': 'Chưa cấu hình',
+  'lumen.tunerr.operationFailed': 'Thao tác trên Tunerr thất bại.',
+  'lumen.tunerr.password': 'Mật khẩu Deck',
+  'lumen.tunerr.programs': '{count} chương trình',
+  'lumen.tunerr.reachable': 'Có thể kết nối',
+  'lumen.tunerr.refresh': 'Làm mới trạng thái',
+  'lumen.tunerr.removePassword': 'Xóa mật khẩu đã lưu',
+  'lumen.tunerr.running': 'Đã bật',
+  'lumen.tunerr.save': 'Lưu thay đổi',
+  'lumen.tunerr.saved': 'Đã lưu cài đặt Tunerr.',
+  'lumen.tunerr.savedPassword': 'Đã lưu',
+  'lumen.tunerr.settings': 'Cài đặt Tunerr',
+  'lumen.tunerr.sportarrFeeds': 'Nguồn cấp dữ liệu Sportarr',
+  'lumen.tunerr.sportsAutomation': 'Tự động hóa thể thao',
+  'lumen.tunerr.stopped': 'Đã tắt',
+  'lumen.tunerr.sync': 'Đồng bộ nguồn cấp Sportarr',
+  'lumen.tunerr.test': 'Kiểm tra Deck và lịch phát sóng',
+  'lumen.tunerr.title': 'Cài đặt Tunerr',
+  'lumen.tunerr.tunerSource': 'Nguồn bộ dò kênh',
+  'lumen.tunerr.unavailable': 'Không khả dụng',
+  'lumen.tunerr.unchecked': 'Chưa kiểm tra',
+  'lumen.tunerr.unlinked': 'Chưa liên kết',
+  'lumen.tunerr.unreachable': 'Không thể kết nối',
+  'lumen.tunerr.xmltvGuide': 'Lịch phát sóng XMLTV',
+  'lumen.tv.allMissing': 'Thiếu tất cả ({count})',
+  'lumen.tv.approved': 'Đã duyệt',
+  'lumen.tv.availableOthers': 'Có sẵn cho người dùng khác',
+  'lumen.tv.blocklisted': 'Nằm trong danh sách chặn',
+  'lumen.tv.cancel': 'Hủy',
+  'lumen.tv.clear': 'Xóa',
+  'lumen.tv.collections.empty':
+    'Loạt phim này không thuộc bộ sưu tập nào trong danh mục.',
+  'lumen.tv.collections.loading': 'Đang tải bộ sưu tập loạt phim…',
+  'lumen.tv.collections.title': 'Bộ sưu tập loạt phim',
+  'lumen.tv.collections.what': 'bộ sưu tập loạt phim',
+  'lumen.tv.entireSeries': 'Toàn bộ loạt phim',
+  'lumen.tv.episode': 'tập',
+  'lumen.tv.episodes': 'tập',
+  'lumen.tv.episodesDuration': '{duration} tập',
+  'lumen.tv.everythingMissingTicked':
+    'Mọi nội dung bạn chưa có đều đã được chọn.',
+  'lumen.tv.fact.createdBy': 'Nhà sáng tạo',
+  'lumen.tv.fact.episodeLength': 'Thời lượng mỗi tập',
+  'lumen.tv.fact.episodes': 'Số tập',
+  'lumen.tv.fact.firstAirDate': 'Ngày phát sóng đầu tiên',
+  'lumen.tv.fact.genres': 'Thể loại',
+  'lumen.tv.fact.lastAired': 'Phát sóng gần nhất',
+  'lumen.tv.fact.network': 'Kênh phát sóng',
+  'lumen.tv.fact.nextEpisode': 'Tập tiếp theo',
+  'lumen.tv.fact.originalLanguage': 'Ngôn ngữ gốc',
+  'lumen.tv.fact.productionCountries': 'Quốc gia sản xuất',
+  'lumen.tv.fact.seriesType': 'Loại loạt phim',
+  'lumen.tv.fact.status': 'Trạng thái',
+  'lumen.tv.fact.stillAiring': 'Đang phát sóng',
+  'lumen.tv.fact.streamingProviders': 'Nền tảng phát trực tuyến',
+  'lumen.tv.franchise': 'Thương hiệu',
+  'lumen.tv.in4k': ' ở chất lượng 4K',
+  'lumen.tv.laterSeasonNote':
+    'Để yêu cầu các mùa sau, có thể bạn cần xem hết mùa chính liền trước trên máy chủ phương tiện đã liên kết.',
+  'lumen.tv.latestSeasonOnly': 'Chỉ mùa mới nhất',
+  'lumen.tv.oneSeason': '{count} mùa',
+  'lumen.tv.pickSeasons': 'Chọn mùa',
+  'lumen.tv.premieres': 'Ra mắt ngày {date}',
+  'lumen.tv.recommendations': 'Đề xuất',
+  'lumen.tv.relatedTitles': 'Tựa liên quan',
+  'lumen.tv.requestAnyway': 'Vẫn yêu cầu',
+  'lumen.tv.requestApproval': 'Duyệt yêu cầu',
+  'lumen.tv.requestEntireSeries': 'Yêu cầu toàn bộ loạt phim',
+  'lumen.tv.selectEntireSeries': 'Chọn toàn bộ loạt phim',
+  'lumen.tv.requestMissingSeasons': 'Yêu cầu {count} mùa còn thiếu',
+  'lumen.tv.requestMoreSeasons': 'Yêu cầu thêm {count} mùa',
+  'lumen.tv.requestSeason': 'Yêu cầu {count} mùa',
+  'lumen.tv.requestSeasons': 'Yêu cầu {count} mùa',
+  'lumen.tv.requested': 'Đã yêu cầu',
+  'lumen.tv.requestedBy': 'do {name} yêu cầu',
+  'lumen.tv.requestedOn': 'vào ngày {date}',
+  'lumen.tv.seasonCount': '{count} mùa',
+  'lumen.tv.seasons': 'Mùa phim',
+  'lumen.tv.mediaServerDetails': 'Máy chủ đa phương tiện',
+  'lumen.tv.similar': 'Loạt phim tương tự',
+  'lumen.tv.specials': 'Tập đặc biệt',
+  'lumen.tv.status.everySeasonOn': 'Có đủ các mùa trên {server}',
+  'lumen.tv.status.onServer': 'Có trên {server}',
+  'lumen.tv.status.partlyOn': 'Có một phần trên {server}',
+  'lumen.tv.status.partlyOnServer': 'Có một phần trên {server}',
+  'lumen.tv.status.partlyRequestedOnServer':
+    'Có một phần trên {server} · Đã yêu cầu',
+  'lumen.tv.status.seasonRequested': 'Đã yêu cầu 1 mùa',
+  'lumen.tv.status.seasonsOn': 'Có {have}/{total} mùa trên {server}',
+  'lumen.tv.status.seasonsRequested': 'Đã yêu cầu {count} mùa',
+  'lumen.tv.streamingPolicy': 'Chính sách yêu cầu nội dung phát trực tuyến',
+  'lumen.tv.tba': 'Chưa công bố',
+  'lumen.tv.tickSeasons': 'Đánh dấu các mùa bạn muốn.',
+  'lumen.tv.untickSeasons': 'Bỏ chọn những mùa bạn không muốn.',
+  'lumen.tv.waitingApproval': 'Đang chờ duyệt',
+  'lumen.tv.waitingForApproval': 'Đang chờ duyệt',
+  'lumen.tv.watchOn': 'Xem trên {server}',
+  'lumen.tv.wholeShowOnly': 'Máy chủ này chỉ hỗ trợ yêu cầu trọn bộ.',
+  'lumen.tv.wholeShowTicked': 'Đã chọn trọn bộ.',
+  'lumen.tvEpisodeRequest.alreadyAvailable': 'Đã có hoặc đã được yêu cầu',
+  'lumen.tvEpisodeRequest.approvalAnyway': 'Vẫn gửi yêu cầu duyệt',
+  'lumen.tvEpisodeRequest.clearSelection': 'Bỏ chọn tất cả',
+  'lumen.tvEpisodeRequest.close': 'Đóng',
+  'lumen.tvEpisodeRequest.collapseAll': 'Thu gọn tất cả',
+  'lumen.tvEpisodeRequest.deselectAll': 'Bỏ chọn tất cả các tập có thể yêu cầu',
+  'lumen.tvEpisodeRequest.deselectSeason':
+    'Bỏ chọn tất cả các tập có thể yêu cầu trong {season}',
+  'lumen.tvEpisodeRequest.empty': 'Không tìm thấy tập nào.',
+  'lumen.tvEpisodeRequest.episodeCount': '{count} tập',
+  'lumen.tvEpisodeRequest.episodes': 'tập',
+  'lumen.tvEpisodeRequest.expandAll': 'Mở rộng tất cả',
+  'lumen.tvEpisodeRequest.latestSeason': 'Mùa mới nhất',
+  'lumen.tvEpisodeRequest.loadFailure': 'Không tải được danh sách tập',
+  'lumen.tvEpisodeRequest.loadFailureBody':
+    'Không tải được thông tin chi tiết của một số mùa.',
+  'lumen.tvEpisodeRequest.loadFailurePartialBody':
+    'Thông tin chi tiết của một số mùa vẫn chưa tải được. Các tập thuộc những mùa đã tải vẫn hiển thị. Hãy thử lại để tải thông tin còn thiếu.',
+  'lumen.tvEpisodeRequest.fullSeasonFallbackTitle':
+    'Yêu cầu trọn mùa khi không có thông tin chi tiết về từng tập',
+  'lumen.tvEpisodeRequest.fullSeasonFallbackHint':
+    'Chọn một mùa để yêu cầu toàn bộ mùa đó. Thử tải lại ở trên để chọn từng tập.',
+  'lumen.tvEpisodeRequest.loading': 'Đang tải danh sách tập…',
+  'lumen.tvEpisodeRequest.open': 'Yêu cầu tập phim',
+  'lumen.tvEpisodeRequest.requestAnyway': 'Vẫn gửi yêu cầu',
+  'lumen.tvEpisodeRequest.requestApproval': 'Xin phê duyệt',
+  'lumen.tvEpisodeRequest.requesting': 'Đang gửi yêu cầu…',
+  'lumen.tvEpisodeRequest.season': 'Mùa',
+  'lumen.tvEpisodeRequest.seasonNumber': 'Mùa {number}',
+  'lumen.tvEpisodeRequest.seasonSelected': 'Đã chọn {count}',
+  'lumen.tvEpisodeRequest.selectAll': 'Chọn tất cả tập có thể yêu cầu',
+  'lumen.tvEpisodeRequest.selectAllShort': 'Chọn tất cả',
+  'lumen.tvEpisodeRequest.selectLatestSeason':
+    'Chọn tất cả tập có thể yêu cầu trong mùa mới nhất',
+  'lumen.tvEpisodeRequest.selectSeason':
+    'Chọn tất cả tập có thể yêu cầu trong {season}',
+  'lumen.tvEpisodeRequest.selected': 'Đã chọn: {count}',
+  'lumen.tvEpisodeRequest.specials': 'Tập đặc biệt',
+  'lumen.tvEpisodeRequest.submit': 'Gửi yêu cầu cho các mục đã chọn',
+  'lumen.tvEpisodeRequest.title': 'Yêu cầu tập phim',
+  'lumen.tvEpisodeRequest.title4k': 'Yêu cầu tập phim bản 4K',
+  'lumen.tvRequests.episodeAhead.few': '{count} tập tiếp theo',
+  'lumen.tvRequests.episodeAhead.one': '{count} tập tiếp theo',
+  'lumen.tvRequests.episodeAhead.other': '{count} tập tiếp theo',
+  'lumen.tvRequests.episodeAhead.two': '{count} tập tiếp theo',
+  'lumen.tvRequests.episodeOption.few': '{count} tập',
+  'lumen.tvRequests.episodeOption.one': '{count} tập',
+  'lumen.tvRequests.episodeOption.other': '{count} tập',
+  'lumen.tvRequests.episodeOption.two': '{count} tập',
+  'lumen.tvRequests.cancel': 'Hủy',
+  'lumen.tvRequests.loadingAccess': 'Đang tải quyền yêu cầu loạt phim…',
+  'lumen.videoCredits.backToDetails': 'Quay lại chi tiết',
+  'lumen.videoCredits.cast': 'Dàn diễn viên',
+  'lumen.videoCredits.credits': 'Thông tin ê-kíp',
+  'lumen.videoCredits.crew': 'Ê-kíp sản xuất',
+  'lumen.videoCredits.empty': 'Không có thông tin ê-kíp.',
+  'lumen.videoCredits.invalid': 'Liên kết đến thông tin ê-kíp không hợp lệ.',
+  'lumen.videoCredits.loading': 'Đang tải thông tin ê-kíp…',
+  'lumen.videoCredits.viewCast': 'Xem dàn diễn viên',
+  'lumen.videoCredits.viewCrew': 'Xem ê-kíp sản xuất',
+  'lumen.videoCredits.what': 'thông tin ê-kíp của phim',
+  'lumen.watchSessions.active': 'Đang hoạt động',
+  'lumen.watchSessions.activeSession': 'Phiên đang hoạt động',
+  'lumen.watchSessions.backToSessions': 'Quay lại danh sách phiên xem',
+  'lumen.watchSessions.cancel': 'Hủy',
+  'lumen.watchSessions.cancelEditing': 'Hủy chỉnh sửa',
+  'lumen.watchSessions.confirm': 'Xác nhận',
+  'lumen.watchSessions.contributeWatchlist': 'Chia sẻ danh sách muốn xem',
+  'lumen.watchSessions.copyInviteLink': 'Sao chép liên kết mời',
+  'lumen.watchSessions.copyLinkFromField': 'Sao chép liên kết mời trong ô.',
+  'lumen.watchSessions.createInviteLink': 'Tạo liên kết mời',
+  'lumen.watchSessions.createSection': 'Tạo phiên xem',
+  'lumen.watchSessions.createSession': 'Tạo phiên',
+  'lumen.watchSessions.draft': 'Bản nháp',
+  'lumen.watchSessions.editSettings': 'Chỉnh sửa cài đặt phiên',
+  'lumen.watchSessions.endPrompt': 'Kết thúc phiên này cho tất cả mọi người?',
+  'lumen.watchSessions.endSession': 'Kết thúc phiên',
+  'lumen.watchSessions.expires': 'Hết hạn vào {date}',
+  'lumen.watchSessions.fromYear': 'Từ năm',
+  'lumen.watchSessions.genresCount': 'Thể loại ({count}/5)',
+  'lumen.watchSessions.genresLoadFailed': 'Không thể tải thể loại phim',
+  'lumen.watchSessions.genresLoading': 'Đang tải thể loại phim…',
+  'lumen.watchSessions.unknownGenre': 'Thể loại {id}',
+  'lumen.watchSessions.groupMatches': 'Lựa chọn trùng khớp của nhóm',
+  'lumen.watchSessions.highestRated': 'Điểm cao nhất',
+  'lumen.watchSessions.host': 'Chủ phiên',
+  'lumen.watchSessions.invalidInvite':
+    'Liên kết mời không hợp lệ hoặc đã hết hạn.',
+  'lumen.watchSessions.invitationId': 'Lời mời {id}',
+  'lumen.watchSessions.invitations': 'Lời mời',
+  'lumen.watchSessions.invitationsLoadFailed': 'Không thể tải lời mời',
+  'lumen.watchSessions.invitationsLoading': 'Đang tải lời mời…',
+  'lumen.watchSessions.inviteLink': 'Liên kết mời',
+  'lumen.watchSessions.inviteLinkCopied': 'Đã sao chép liên kết mời.',
+  'lumen.watchSessions.inviteStatus.claimed': 'Đã được sử dụng',
+  'lumen.watchSessions.inviteStatus.expired': 'Đã hết hạn',
+  'lumen.watchSessions.inviteStatus.open': 'Chưa sử dụng',
+  'lumen.watchSessions.inviteStatus.revoked': 'Đã thu hồi',
+  'lumen.watchSessions.inviteUpdateFailed': 'Không thể cập nhật lời mời.',
+  'lumen.watchSessions.joinFailed':
+    'Không thể tham gia phiên xem. Hãy mở lại lời mời để thử lại.',
+  'lumen.watchSessions.joinTitle': 'Tham gia phiên xem',
+  'lumen.watchSessions.joining': 'Đang tham gia phiên xem…',
+  'lumen.watchSessions.leavePrompt':
+    'Rời phiên này? Các lượt bình chọn của bạn sẽ bị xóa và phòng sẽ đóng nếu còn ít hơn hai thành viên.',
+  'lumen.watchSessions.leaveSession': 'Rời phiên',
+  'lumen.watchSessions.loadFailed': 'Không thể tải các phiên xem',
+  'lumen.watchSessions.loadMoreMovies': 'Tải thêm phim',
+  'lumen.watchSessions.loading': 'Đang tải các phiên xem…',
+  'lumen.watchSessions.matchesLoadFailed':
+    'Không thể tải danh sách phim cả nhóm cùng chọn',
+  'lumen.watchSessions.matchesLoading':
+    'Đang tải danh sách phim cả nhóm cùng chọn…',
+  'lumen.watchSessions.memberCount': '{count} thành viên',
+  'lumen.watchSessions.minimumMembers':
+    'Cần ít nhất hai người tham gia thì mới bắt đầu được.',
+  'lumen.watchSessions.minimumRating': 'Điểm đánh giá tối thiểu',
+  'lumen.watchSessions.mostPopular': 'Phổ biến nhất',
+  'lumen.watchSessions.movieGenres': 'thể loại phim',
+  'lumen.watchSessions.movieRanking': 'Xếp hạng phim',
+  'lumen.watchSessions.moviesLoadFailed':
+    'Không thể tải danh sách phim của phiên xem',
+  'lumen.watchSessions.moviesLoading': 'Đang tải danh sách phim của phiên xem…',
+  'lumen.watchSessions.newestReleases': 'Mới phát hành nhất',
+  'lumen.watchSessions.nextMatches': 'Kết quả tiếp theo',
+  'lumen.watchSessions.noInvitations': 'Chưa tạo lời mời nào.',
+  'lumen.watchSessions.noMatches':
+    'Không có phim nào cả nhóm cùng chọn trên trang này.',
+  'lumen.watchSessions.noMoviesBatch': 'Không còn phim nào trong đợt này.',
+  'lumen.watchSessions.noVotes': 'Bạn chưa bình chọn.',
+  'lumen.watchSessions.noneJoined': 'Bạn chưa tham gia phiên xem nào.',
+  'lumen.watchSessions.open': 'Mở',
+  'lumen.watchSessions.openMovie': 'Mở phim',
+  'lumen.watchSessions.openMovieTitle': 'Mở {title}',
+  'lumen.watchSessions.openSession': 'Mở {title}',
+  'lumen.watchSessions.owner': 'Chủ phiên',
+  'lumen.watchSessions.pass': 'Bỏ qua',
+  'lumen.watchSessions.passTitle': 'Bỏ qua {title}',
+  'lumen.watchSessions.passed': 'Đã bỏ qua',
+  'lumen.watchSessions.previousMatches': 'Kết quả trước',
+  'lumen.watchSessions.refreshMatches': 'Làm mới kết quả',
+  'lumen.watchSessions.refreshRoom': 'Làm mới phòng',
+  'lumen.watchSessions.remove': 'Xóa',
+  'lumen.watchSessions.removeMember': 'Xóa {name}',
+  'lumen.watchSessions.removeMemberPrompt':
+    'Xóa {name} khỏi phiên xem này? Phòng sẽ đóng nếu còn dưới hai thành viên.',
+  'lumen.watchSessions.retry': 'Thử lại',
+  'lumen.watchSessions.revoke': 'Thu hồi',
+  'lumen.watchSessions.revokeInvite': 'Thu hồi lời mời {id}',
+  'lumen.watchSessions.roomLoadFailed': 'Không thể tải phiên xem',
+  'lumen.watchSessions.roomLoading': 'Đang tải phiên xem…',
+  'lumen.watchSessions.saveFailed': 'Không thể lưu phiên xem.',
+  'lumen.watchSessions.saveSettings': 'Lưu cài đặt phiên xem',
+  'lumen.watchSessions.session': 'phiên xem',
+  'lumen.watchSessions.sessionMovies': 'phim trong phiên xem',
+  'lumen.watchSessions.sessionSettings': 'Cài đặt phiên xem',
+  'lumen.watchSessions.sessionTitle': 'Tiêu đề phiên xem',
+  'lumen.watchSessions.sessions': 'phiên xem',
+  'lumen.watchSessions.startSession': 'Bắt đầu phiên xem',
+  'lumen.watchSessions.title': 'Phiên xem',
+  'lumen.watchSessions.toYear': 'Đến năm',
+  'lumen.watchSessions.updateFailed': 'Không thể cập nhật phiên xem.',
+  'lumen.watchSessions.voteFailed': 'Không thể lưu phiếu bầu của bạn.',
+  'lumen.watchSessions.voteOnMovies': 'Bình chọn phim',
+  'lumen.watchSessions.votes': 'phiếu bầu của bạn',
+  'lumen.watchSessions.votesLoadFailed': 'Không thể tải phiếu bầu của bạn',
+  'lumen.watchSessions.votesLoading': 'Đang tải phiếu bầu của bạn…',
+  'lumen.watchSessions.waitingToStart': 'Đang chờ bắt đầu',
+  'lumen.watchSessions.wantForTitle': 'Muốn xem {title}',
+  'lumen.watchSessions.wantToWatch': 'Muốn xem',
+  'lumen.watchSessions.yourSessions': 'Phiên xem của bạn',
+  'lumen.watchSessions.yourVotes': 'Phiếu bầu của bạn',
+  'lumen.watchlist.actionAddTitle': 'Thêm {title} vào danh sách xem của bạn',
+  'lumen.watchlist.actionAdded': 'Đã thêm vào danh sách xem',
+  'lumen.watchlist.actionCheckAndToggle':
+    'Kiểm tra danh sách xem rồi thêm hoặc xóa',
+  'lumen.watchlist.actionConfirmFailure':
+    'Không thể xác nhận thay đổi trong danh sách xem.',
+  'lumen.watchlist.actionFailure': 'Không thể cập nhật danh sách xem của bạn',
+  'lumen.watchlist.actionRemoveTitle': 'Xóa {title} khỏi danh sách xem của bạn',
+  'lumen.watchlist.actionRemoved': 'Đã xóa khỏi danh sách xem',
+  'lumen.watchlist.actionUnavailable':
+    'Không thể dùng danh sách xem cho mục này.',
+  'lumen.watchlist.addedOrder': 'Thứ tự thêm',
+  'lumen.watchlist.allTypes': 'Tất cả loại',
+  'lumen.watchlist.alreadySaved': 'Đã có trong danh sách xem',
+  'lumen.watchlist.apply': 'Áp dụng bộ lọc',
+  'lumen.watchlist.backToUser': 'Quay lại trang người dùng',
+  'lumen.watchlist.books': 'Sách',
+  'lumen.watchlist.clear': 'Xóa bộ lọc',
+  'lumen.watchlist.comics': 'Truyện tranh',
+  'lumen.watchlist.discoverTitle': 'Khám phá danh sách xem',
+  'lumen.watchlist.filters': 'Bộ lọc danh sách xem',
+  'lumen.watchlist.filtersUnavailable':
+    'Danh sách này chứa cả các mục từ Plex và SeerrNG. Không thể dùng bộ lọc ở chế độ xem này.',
+  'lumen.watchlist.loading': 'Đang tải {label}…',
+  'lumen.watchlist.magazines': 'Tạp chí',
+  'lumen.watchlist.mediaType': 'Loại phương tiện',
+  'lumen.watchlist.movies': 'Phim',
+  'lumen.watchlist.music': 'Âm nhạc',
+  'lumen.watchlist.next': 'Trang sau',
+  'lumen.watchlist.noTitles': 'Trang này không có tựa nào.',
+  'lumen.watchlist.empty': 'Danh sách muốn xem của bạn đang trống.',
+  'lumen.watchlist.page': 'Trang {page}',
+  'lumen.watchlist.pages': 'Các trang của danh sách muốn xem',
+  'lumen.watchlist.personalTitle': 'Danh sách muốn xem cá nhân',
+  'lumen.watchlist.previous': 'Trang trước',
+  'lumen.watchlist.recentlyAdded': 'Mới thêm gần đây',
+  'lumen.watchlist.remove': 'Xóa',
+  'lumen.watchlist.removeFailure': 'Không thể xóa tựa này',
+  'lumen.watchlist.removeTitle': 'Xóa {title} khỏi danh sách muốn xem',
+  'lumen.watchlist.removing': 'Đang xóa…',
+  'lumen.watchlist.search': 'Tìm theo tựa',
+  'lumen.watchlist.searchPlaceholder': 'Tìm theo tựa…',
+  'lumen.watchlist.series': 'Loạt phim',
+  'lumen.watchlist.sortBy': 'Sắp xếp theo',
+  'lumen.watchlist.title': 'Danh sách muốn xem',
+  'lumen.watchlist.titleAZ': 'Tựa (A đến Z)',
+  'lumen.watchlist.titleFallback': 'tựa',
+  'lumen.watchlist.titleZA': 'Tựa (Z đến A)',
+  'lumen.watchlist.unavailable': 'Không thể truy cập danh sách muốn xem này.',
+  'lumen.watchlist.userTitle': 'Danh sách muốn xem của người dùng',
+  'lumen.requests.filters.requester': 'Người yêu cầu',
+  'lumen.requests.filters.previousUsers': 'Nhóm người dùng trước',
+  'lumen.requests.filters.moreUsers': 'Xem thêm người dùng',
+  'lumen.requests.filters.retryUsers': 'Tải lại danh sách người dùng',
+  'lumen.requests.filters.booksAndAudiobooks': 'Sách và sách nói',
+  'lumen.requests.filters.allFormats': 'Tất cả định dạng',
+  'lumen.requests.filters.audiobook': 'Sách nói',
+  'lumen.requests.filters.dateAdded': 'Ngày thêm',
+  'lumen.requests.sort.priority': 'Mức ưu tiên của yêu cầu',
+  'lumen.requests.sort.newest': 'Mới nhất trước',
+  'lumen.requests.sort.oldest': 'Cũ nhất trước',
+  'lumen.requests.sort.updated': 'Mới cập nhật gần đây',
+  'lumen.requests.sort.titleAscending': 'Tựa A–Z',
+  'lumen.requests.sort.titleDescending': 'Tựa Z–A',
+  'lumen.requests.page.title': 'Yêu cầu',
+  'lumen.requests.page.bookSeries': 'Yêu cầu bộ sách',
+  'lumen.requests.page.softwareSubtitle':
+    'Yêu cầu phần mềm và trò chơi của bạn, xếp từ mới nhất đến cũ nhất.',
+  'lumen.requests.page.softwareEveryoneSubtitle':
+    'Yêu cầu phần mềm và trò chơi của mọi người, mới nhất trước.',
+  'lumen.requests.page.selectedOrderSubtitle':
+    'Yêu cầu của mọi người theo thứ tự đã chọn.',
+  'lumen.requests.page.prioritySubtitle':
+    'Yêu cầu của mọi người: đang chờ trước, tiếp đến là đang tải xuống, rồi đến mới nhất.',
+  'lumen.requests.page.everyoneSubtitle':
+    'Yêu cầu của mọi người, mới nhất trước.',
+  'lumen.requests.page.ownSubtitle': 'Tất cả yêu cầu của bạn, mới nhất trước.',
+  'lumen.requests.page.refreshing': 'Đang làm mới…',
+  'lumen.requests.page.releaseToRefresh': 'Thả để làm mới',
+  'lumen.requests.page.pullToRefresh': 'Kéo để làm mới',
+  'lumen.requests.page.show': 'Hiển thị',
+  'lumen.requests.page.active': 'Đang xử lý',
+  'lumen.requests.page.ready': 'Sẵn sàng',
+  'lumen.requests.page.all': 'Tất cả',
+  'lumen.requests.page.everyone': 'Mọi người',
+  'lumen.requests.page.mySoftware': 'Phần mềm của tôi',
+  'lumen.requests.page.loadingEveryone': 'Đang tải yêu cầu của mọi người…',
+  'lumen.requests.page.loadingOwn': 'Đang tải yêu cầu của bạn…',
+  'lumen.requests.page.loadFailed': 'Không thể tải yêu cầu',
+  'lumen.requests.page.loadEveryoneFailed':
+    'Hãy thử lại để xem lịch sử yêu cầu của mọi người.',
+  'lumen.requests.page.loadOwnFailed':
+    'Hãy thử lại để xem lịch sử yêu cầu của bạn.',
+  'lumen.requests.page.retry': 'Thử lại',
+  'lumen.requests.page.loadingMore': 'Đang tải…',
+  'lumen.requests.page.showMore': 'Xem thêm',
+  'lumen.requests.page.whichRequests': 'Yêu cầu muốn xem',
+  'lumen.requests.page.softwareFilters': 'Bộ lọc yêu cầu phần mềm',
+  'lumen.requests.page.category': 'Danh mục',
+  'lumen.requests.page.status': 'Trạng thái',
+  'lumen.requests.page.noRequestsYet': 'Chưa có yêu cầu nào',
+  'lumen.requests.page.nothingHere': 'Không có gì ở đây',
+  'lumen.requests.page.nobodyRequested': 'Chưa ai gửi yêu cầu nào.',
+  'lumen.requests.page.noFilterMatches':
+    'Hiện không có yêu cầu nào khớp với bộ lọc này.',
+  'lumen.requests.page.nothingReady': 'Chưa có mục nào sẵn sàng',
+  'lumen.requests.page.noActiveRequests': 'Không có yêu cầu nào đang xử lý',
+  'lumen.requests.page.findSomething': 'Tìm nội dung ở mục',
+  'lumen.requests.page.discover': 'Khám phá',
+  'lumen.requests.page.period': '.',
+  'lumen.requests.filter.all': 'Tất cả',
+  'lumen.requests.filter.pending': 'Đang chờ',
+  'lumen.requests.filter.processing': 'Đang tải xuống',
+  'lumen.requests.filter.incomplete': 'Chưa hoàn tất',
+  'lumen.requests.filter.attention': 'Cần xem xét',
+  'lumen.requests.filter.unavailable': 'Không có sẵn',
+  'lumen.requests.filter.failed': 'Thất bại',
+  'lumen.requests.filter.completed': 'Đã hoàn tất',
+  'lumen.requests.filter.available': 'Có sẵn',
+  'lumen.requests.filter.software': 'Phần mềm',
+  'lumen.requests.actions.history': 'Lịch sử',
+  'lumen.requests.actions.cancel': 'Hủy',
+  'lumen.requests.actions.cancelTitle': 'Hủy yêu cầu này?',
+  'lumen.requests.actions.cancelBody':
+    '{title} sẽ không được tải về. Bạn có thể yêu cầu lại sau.',
+  'lumen.requests.actions.confirmCancel': 'Hủy yêu cầu',
+  'lumen.requests.actions.keep': 'Giữ lại',
+  'lumen.requests.actions.declineTitle': 'Từ chối yêu cầu này?',
+  'lumen.requests.actions.declineBody':
+    '{title} sẽ không được tải về và người gửi sẽ thấy yêu cầu đã bị từ chối.',
+  'lumen.requests.actions.confirmDecline': 'Từ chối yêu cầu',
+  'lumen.requests.actions.removeRequestTitle': 'Xóa yêu cầu cho {title}?',
+  'lumen.requests.actions.removeRequestBody':
+    'Yêu cầu cho {title} sẽ bị xóa vĩnh viễn. Bạn không thể hoàn tác.',
+  'lumen.requests.actions.confirmRemoveRequest': 'Xóa yêu cầu',
+  'lumen.requests.actions.removeMediaTitle': 'Xóa {title} khỏi dịch vụ?',
+  'lumen.requests.actions.removeMediaBody':
+    'Bản sao của {title} do dịch vụ quản lý sẽ bị xóa. Yêu cầu và lịch sử trên SeerrNG vẫn được giữ lại.',
+  'lumen.requests.actions.confirmRemoveMedia': 'Xóa khỏi dịch vụ',
+  'lumen.requests.actions.approvedToast': 'Đã duyệt yêu cầu',
+  'lumen.requests.actions.declinedToast': 'Đã từ chối yêu cầu',
+  'lumen.requests.actions.retriedToast': 'Đã gửi lại yêu cầu',
+  'lumen.requests.actions.removedToast': 'Đã xóa yêu cầu',
+  'lumen.requests.actions.cancelledToast': 'Đã hủy yêu cầu',
+  'lumen.requests.actions.updateFailed': 'Không thể cập nhật yêu cầu',
+  'lumen.requests.actions.cancelFailed': 'Không thể hủy',
+  'lumen.status.waitingApproval': 'Đang chờ duyệt',
+  'lumen.status.approved': 'Đã duyệt',
+  'lumen.status.searching': 'Đang tìm kiếm',
+  'lumen.status.importing': 'Đang nhập',
+  'lumen.status.checkingLibrary': 'Đang kiểm tra thư viện',
+  'lumen.status.couldntGet': 'Không thể tải về',
+  'lumen.status.declined': 'Đã từ chối',
+  'lumen.status.cancelled': 'Đã hủy',
+  'lumen.status.unavailable': 'Không có sẵn',
+  'lumen.status.statusUnavailable': 'Không có thông tin trạng thái',
+  'lumen.status.differentEdition': 'Thư viện có phiên bản khác',
+  'lumen.status.on4kServer': '4K trên {server}',
+  'lumen.status.overQuota': 'Vượt hạn mức',
+  'lumen.requests.row.autoQueued': 'Đã tự động xếp hàng',
+  'lumen.requests.row.differentEditionDetail':
+    'Thư viện của bạn có sách này, nhưng là ấn bản khác với ấn bản được yêu cầu.',
+  'lumen.requests.row.episodeQueueAhead':
+    'Hàng đợi tập phim · Còn {count} tập phía trước',
+  'lumen.requests.row.etaAlmostDone': 'Sắp xong',
+  'lumen.requests.row.etaHours': 'Còn khoảng {count} giờ',
+  'lumen.requests.row.etaHoursPlural': 'Còn khoảng {count} giờ',
+  'lumen.requests.row.etaMinutes': 'Còn khoảng {count} phút',
+  'lumen.requests.row.newEpisodesAsTheyAir': 'Tập mới được thêm khi phát sóng',
+  'lumen.requests.row.fewEpisodesMissing': 'Còn thiếu vài tập',
+  'lumen.requests.row.season': 'Mùa {seasons}',
+  'lumen.requests.row.seasons': 'Các mùa {seasons}',
+  'lumen.requests.row.seasonsNotFound': 'Chưa tìm thấy {seasons}',
+  'lumen.requests.row.seasonNotFound': 'Chưa tìm thấy {seasons}',
+  'lumen.requests.invalidLink': 'Liên kết yêu cầu này không hợp lệ.',
+  'lumen.collectionRequest.chooseDestination': 'Chọn nơi gửi yêu cầu',
+  'lumen.collectionRequest.clearSelection': 'Bỏ chọn tất cả',
+  'lumen.collectionRequest.close': 'Đóng',
+  'lumen.collectionRequest.eligibility.alreadyRequested': 'Đã yêu cầu',
+  'lumen.collectionRequest.eligibility.blocklisted': 'Trong danh sách chặn',
+  'lumen.collectionRequest.eligibility.inLibrary': 'Có trong thư viện',
+  'lumen.collectionRequest.eligibility.unavailable': 'Không có sẵn',
+  'lumen.collectionRequest.noFilterMatches':
+    'Không có phim nào khớp với các bộ lọc này.',
+  'lumen.collectionRequest.noLongerInCollection':
+    'Không còn trong bộ sưu tập này',
+  'lumen.collectionRequest.quality': 'Chất lượng',
+  'lumen.collectionRequest.requestAnyway': 'Vẫn yêu cầu ({count})',
+  'lumen.collectionRequest.requestRejected': 'Yêu cầu bị từ chối',
+  'lumen.collectionRequest.requestSelected': 'Yêu cầu phim đã chọn ({count})',
+  'lumen.collectionRequest.requestSubmitted': 'Đã gửi yêu cầu',
+  'lumen.collectionRequest.resultReview':
+    'Kiểm tra kết quả của từng yêu cầu và bộ sưu tập đã được làm mới trước khi thử lại.',
+  'lumen.collectionRequest.resultSummary':
+    'Đã gửi {accepted} trên {total} yêu cầu.',
+  'lumen.collectionRequest.resultUnconfirmed': 'Chưa xác nhận kết quả',
+  'lumen.collectionRequest.selectEligibleMovies': 'Chọn phim đủ điều kiện',
+  'lumen.collectionRequest.submitting': 'Đang gửi yêu cầu…',
+  'lumen.collectionRequest.title': 'Yêu cầu bộ sưu tập',
+  'lumen.collectionRequest.verifyFailure':
+    'Không thể xác minh bộ sưu tập. Hãy thử lại trước khi gửi yêu cầu.',
+  'lumen.videoCollectionFilters.any': 'Bất kỳ',
+  'lumen.videoCollectionFilters.before1970': 'Trước năm 1970',
+  'lumen.videoCollectionFilters.canceled': 'Đã bị hủy',
+  'lumen.videoCollectionFilters.clear': 'Xóa bộ lọc',
+  'lumen.videoCollectionFilters.ended': 'Đã kết thúc',
+  'lumen.videoCollectionFilters.genre': 'Thể loại',
+  'lumen.videoCollectionFilters.group': 'Bộ lọc bộ sưu tập',
+  'lumen.videoCollectionFilters.inProduction': 'Đang sản xuất',
+  'lumen.videoCollectionFilters.language': 'Ngôn ngữ',
+  'lumen.videoCollectionFilters.minimumRating': 'Điểm đánh giá tối thiểu',
+  'lumen.videoCollectionFilters.pilot': 'Tập thử nghiệm',
+  'lumen.videoCollectionFilters.planned': 'Đã lên kế hoạch',
+  'lumen.videoCollectionFilters.releaseYear': 'Năm phát hành',
+  'lumen.videoCollectionFilters.returning': 'Tiếp tục phát sóng',
+  'lumen.videoCollectionFilters.seriesStatus': 'Trạng thái loạt phim',
+  'lumen.collectionRequest.streamingPolicyBlocked':
+    'Có trên dịch vụ phát trực tuyến của bạn.',
+  'lumen.collectionQueue.title': 'Xếp bộ sưu tập vào hàng đợi',
+  'lumen.collectionQueue.description':
+    'Khi bạn xem, hàng đợi sẽ yêu cầu phim theo thứ tự phát hành và dùng các tùy chọn yêu cầu mặc định của bạn. Phim đã được yêu cầu cũng tính vào số phim chuẩn bị trước.',
+  'lumen.collectionQueue.quality': 'Chất lượng',
+  'lumen.collectionQueue.existing4k': '4K (hàng đợi hiện có)',
+  'lumen.collectionQueue.moviesAhead': 'Số phim chuẩn bị trước',
+  'lumen.collectionQueue.oneMovie': '1 phim',
+  'lumen.collectionQueue.twoMovies': '2 phim',
+  'lumen.collectionQueue.loading': 'Đang tải hàng đợi của bộ sưu tập…',
+  'lumen.collectionQueue.refreshFailure':
+    'Không thể cập nhật trạng thái hàng đợi. Đang thử lại…',
+  'lumen.collectionQueue.confirmFailure':
+    'Không thể xác nhận thay đổi. Hãy kiểm tra hàng đợi trước khi thử lại.',
+  'lumen.collectionQueue.status.active': 'Hàng đợi đang hoạt động',
+  'lumen.collectionQueue.status.waiting': 'Đang chờ',
+  'lumen.collectionQueue.status.completed': 'Đã xếp tất cả phim vào hàng đợi',
+  'lumen.collectionQueue.status.stopped': 'Hàng đợi đã dừng',
+  'lumen.collectionQueue.progress':
+    '{watched} đã xem · {requested} do hàng đợi này yêu cầu · tổng cộng {total}',
+  'lumen.collectionQueue.reason.playback-unlinked':
+    'Hãy liên kết tài khoản Plex, Jellyfin hoặc Emby để tiếp tục.',
+  'lumen.collectionQueue.reason.request-policy':
+    'Hãy kiểm tra quyền gửi yêu cầu, hạn mức, các mục trong Danh sách chặn hoặc cài đặt dịch vụ. Các yêu cầu đang chờ vẫn cần được duyệt.',
+  'lumen.collectionQueue.reason.provider-unavailable':
+    'Không có lịch sử phát. SeerrNG sẽ tự động thử lại.',
+  'lumen.collectionQueue.reason.request-cancelled':
+    'Một yêu cầu trước đó bị thiếu hoặc đã bị gián đoạn. Hãy khởi động lại hàng đợi để gửi lại yêu cầu cho các phim còn thiếu.',
+  'lumen.collectionQueue.accessRequired':
+    'Để bật hàng đợi, bạn cần có quyền yêu cầu phim và bật ít nhất một mức chất lượng.',
+  'lumen.collectionQueue.stopExplanation':
+    'Khi dừng, hàng đợi sẽ không gửi thêm yêu cầu. Các yêu cầu hiện có và tệp đã tải xuống vẫn được giữ nguyên.',
+  'lumen.collectionQueue.start': 'Bật hàng đợi',
+  'lumen.collectionQueue.stop': 'Dừng hàng đợi',
+  'lumen.collectionQueue.restart': 'Khởi động lại hàng đợi',
+  'lumen.collectionQueue.close': 'Đóng',
+  'lumen.collectionPlayback.chooseDevice': 'Chọn…',
+  'lumen.collectionPlayback.close': 'Đóng',
+  'lumen.collectionPlayback.createPlaylist': 'Tạo danh sách phát',
+  'lumen.collectionPlayback.device': 'Thiết bị',
+  'lumen.collectionPlayback.deviceFailure':
+    'Không thể xác nhận trạng thái phát. Hãy kiểm tra thiết bị đã chọn.',
+  'lumen.collectionPlayback.devices': 'Thiết bị phát',
+  'lumen.collectionPlayback.devicesFailure':
+    'Không thể tải danh sách thiết bị phát',
+  'lumen.collectionPlayback.loadingDevices':
+    'Đang tải danh sách thiết bị phát…',
+  'lumen.collectionPlayback.noDevices':
+    'Không có thiết bị nào đang hoạt động và được cấp quyền.',
+  'lumen.collectionPlayback.openPlaylist': 'Mở danh sách phát',
+  'lumen.collectionPlayback.playOnDevice': 'Phát trên thiết bị',
+  'lumen.collectionPlayback.playableMovies': 'Phim có thể phát',
+  'lumen.collectionPlayback.playbackDevice': 'Thiết bị phát',
+  'lumen.collectionPlayback.playbackQuality': 'Chất lượng phát',
+  'lumen.collectionPlayback.playlistFailure':
+    'Không thể mở danh sách phát cho các mục đã chọn.',
+  'lumen.collectionPlayback.playlistWarning':
+    'Khi tạo danh sách phát, danh sách «Mục đã chọn» trên máy chủ phương tiện sẽ bị thay thế.',
+  'lumen.collectionPlayback.quality': 'Chất lượng',
+  'lumen.collectionPlayback.retry': 'Thử lại',
+  'lumen.collectionPlayback.selectionLimit': 'Chọn tối đa 1.000 phim.',
+  'lumen.collectionPlayback.startedOn': 'Đã bắt đầu phát trên {device}.',
+  'lumen.collectionPlayback.title': 'Phát bộ sưu tập',
+  'lumen.requests.episodeQueue.retry': 'Thử lại hàng đợi tập phim',
+  'lumen.requests.episodeQueue.identity':
+    'Hàng đợi tập phim cần có mục tương ứng trên TVDB.',
+  'lumen.requests.episodeQueue.start':
+    'Chọn một tập để bắt đầu hàng đợi tập phim. Khi bạn phát tập qua tài khoản Plex, Jellyfin hoặc Emby đã liên kết, hàng đợi sẽ tự tiến lên.',
+  'lumen.requests.episodeQueue.season': 'Mùa bắt đầu',
+  'lumen.requests.episodeQueue.empty':
+    'Không có tập nào trong mùa này có thể yêu cầu.',
+  'lumen.requests.episodeQueue.episode': 'Tập bắt đầu',
+  'lumen.requests.episodeQueue.choose': 'Chọn tập',
+  'lumen.requests.episodeQueue.defaultOption':
+    'Mặc định của tài khoản ({count})',
+  'lumen.requests.episodeQueue.cancel': 'Hủy',
+  'lumen.requests.episodeQueue.saveFailure':
+    'Không thể xác nhận thay đổi đối với hàng đợi tập phim. Hãy kiểm tra yêu cầu trước khi thử lại.',
+  'lumen.requests.episodeQueue.title': 'Hàng đợi tập phim',
+  'lumen.requests.episodeQueue.saved': 'Đã lưu hàng đợi tập phim.',
+  'lumen.requests.episodeQueue.pendingHelp':
+    'Nếu yêu cầu đang chờ duyệt, hãy chọn một tập để bắt đầu trước khi yêu cầu được duyệt.',
+  'lumen.requests.episodeQueue.loading':
+    'Đang tải thiết lập mặc định của tài khoản…',
+  'lumen.requests.episodeQueue.off': 'Tắt',
+  'lumen.requests.episodeQueue.description':
+    'Độ dài hàng đợi quyết định số tập tiếp theo luôn được yêu cầu khi bạn xem. Các yêu cầu và lượt tải xuống hiện có vẫn được giữ nguyên.',
+  'lumen.requests.episodeQueue.length': 'Độ dài hàng đợi',
+  'lumen.requests.episodeQueue.save': 'Lưu hàng đợi tập phim',
+  'lumen.requests.episodeQueue.conflict':
+    'Yêu cầu này không còn đáp ứng điều kiện để áp dụng thiết lập hàng đợi đó. Hãy tải lại yêu cầu rồi thử lại.',
+  'lumen.requests.episodeQueue.accountDefault':
+    'thiết lập mặc định của tài khoản',
+  'lumen.requests.episodeQueue.oneEpisode': '1 tập',
+  'lumen.requests.episodeQueue.multipleEpisodes': '{count} tập',
+  'lumen.games.catalogTitle': 'Trò chơi',
+  'lumen.games.pcRequestHint':
+    'Trò chơi PC. Chọn hệ điều hành khi gửi yêu cầu.',
+  'lumen.games.consoleRequestHint':
+    'Chọn hệ máy khi gửi yêu cầu. Trò chơi nhận được sẽ sẵn sàng chạy trên trình giả lập của bạn.',
+  'lumen.games.translationsAndHacks': 'Bản dịch & Mod',
+  'lumen.games.platformGroup': 'Nền tảng',
+  'lumen.games.searchPc': 'Tìm trò chơi PC…',
+  'lumen.games.searchRetro': 'Tìm trò chơi retro…',
+  'lumen.games.searchConsole': 'Tìm trò chơi console…',
+  'lumen.games.catalogueUnavailable': 'Không danh mục trò chơi nào phản hồi.',
+  'lumen.games.catalogueWhat': 'trò chơi',
+  'lumen.games.availabilityUnknown': 'Chưa rõ có sẵn hay không',
+  'lumen.games.ownedInQuestarr': 'Đã có trong QuestarrNG',
+  'lumen.games.tracked': 'Đang theo dõi',
+  'lumen.games.noGamesFound': 'Không tìm thấy trò chơi nào',
+  'lumen.games.tryFullTitle': 'Thử nhập tên đầy đủ của trò chơi.',
+  'lumen.games.systemLabel': 'Hệ điều hành',
+  'lumen.games.buildLabel': 'Bản dựng',
+  'lumen.games.consoleLabel': 'Hệ máy',
+  'lumen.games.chooseOption': 'Chọn…',
+  'lumen.games.chooseConsole': 'Chọn hệ máy',
+  'lumen.games.noRetroConsole':
+    'Trò chơi này không có trong danh mục của bất kỳ hệ máy retro nào mà máy chủ hỗ trợ.',
+  'lumen.games.noModernConsole':
+    'Trò chơi này không có trong danh mục của bất kỳ hệ máy hiện đại nào mà máy chủ hỗ trợ.',
+  'lumen.games.requestAction': 'Yêu cầu',
+  'lumen.games.translationsForGame': 'Bản dịch & Mod cho trò chơi này',
+  'lumen.games.waitingApproval': 'Đang chờ duyệt',
+  'lumen.games.requestedTitle': 'Đã yêu cầu {title}',
+  'lumen.games.quotaReached': 'Bạn đã dùng hết lượt yêu cầu trò chơi.',
+  'lumen.games.softwareQuota': 'hạn mức yêu cầu phần mềm',
+  'lumen.games.softwareQuotaLoadFailure':
+    'Không thể tải thông tin về hạn mức yêu cầu phần mềm.',
+  'lumen.games.softwareQuotaReached': 'Bạn đã dùng hết lượt yêu cầu phần mềm.',
+  'lumen.games.softwareQuotaRemaining':
+    'Còn {remaining}/{limit} lượt yêu cầu phần mềm.',
+  'lumen.games.recheckQuota': 'Kiểm tra lại hạn mức',
+  'lumen.games.gameWhat': 'trò chơi này',
+  'lumen.sports.followed': 'Đang theo dõi',
+  'lumen.sports.catalogTitle': 'Thể thao',
+  'lumen.sports.catalogHint':
+    'Tìm và theo dõi một giải đấu hoặc cuộc thi. Các sự kiện sẽ được ghi lại khi diễn ra.',
+  'lumen.sports.searchPlaceholder': 'Tìm giải đấu — Premier League, NFL, F1…',
+  'lumen.sports.teamFollows': 'Đội đang theo dõi và bản ghi',
+  'lumen.sports.catalogWhat': 'thể thao',
+  'lumen.sports.searchLeague': 'Tìm giải đấu',
+  'lumen.sports.trySearch':
+    'Thử tìm theo môn thể thao, giải đấu hoặc quốc gia.',
+  'lumen.sports.noLeagues': 'Không tìm thấy giải đấu nào',
+  'lumen.sports.tryFullName': 'Thử nhập tên đầy đủ của giải đấu.',
+  'lumen.sports.sendRequest': 'Gửi yêu cầu',
+  'lumen.sports.autoApproved': 'Tự động phê duyệt',
+  'lumen.sports.approvalRequired': 'Cần phê duyệt',
+  'lumen.sports.quotaReached': 'Đã hết lượt yêu cầu loạt phim.',
+  'lumen.sports.quotaRemaining':
+    'Còn {remaining} trên {limit} lượt yêu cầu loạt phim.',
+  'lumen.sports.recheckQuota': 'Kiểm tra lại hạn mức',
+  'lumen.sports.defaultService': 'Dịch vụ mặc định',
+  'lumen.sports.followLeague': 'Theo dõi giải đấu',
+  'lumen.sports.chooseService': 'Chọn dịch vụ Sportarr',
+  'components.SportarrDetails.previousPage': 'Trang trước',
+  'components.SportarrDetails.page': 'Trang {page}',
+  'components.SportarrDetails.nextPage': 'Trang sau',
+  'lumen.sports.requestedToast': 'Đã gửi yêu cầu thêm giải đấu',
+  'lumen.sports.unmonitoredHint':
+    'Giải đấu này đã có trong Sportarr nhưng chưa được giám sát. Hãy bật tính năng giám sát trong Sportarr để xem các sự kiện của giải đấu tại đây.',
+  'lumen.swipe.allSeasons': 'Tất cả các mùa',
+  'lumen.swipe.alreadyRead': 'Đã đọc',
+  'lumen.swipe.alreadySeen': 'Đã xem',
+  'lumen.swipe.applyFilters': 'Áp dụng bộ lọc',
+  'lumen.swipe.audiobook': 'Sách nói',
+  'lumen.swipe.backToRecommendations': 'Quay lại mục đề xuất',
+  'lumen.swipe.bookRequestFormat': 'Định dạng sách yêu cầu',
+  'lumen.swipe.cancel': 'Hủy',
+  'lumen.swipe.category.adult': 'Nội dung người lớn',
+  'lumen.swipe.category.audiobook': 'Sách nói',
+  'lumen.swipe.category.book': 'Sách',
+  'lumen.swipe.category.comic': 'Truyện tranh',
+  'lumen.swipe.category.magazine': 'Tạp chí',
+  'lumen.swipe.category.movie': 'Phim',
+  'lumen.swipe.category.music': 'Âm nhạc',
+  'lumen.swipe.category.software-game': 'Trò chơi PC',
+  'lumen.swipe.category.software-modern': 'Ứng dụng',
+  'lumen.swipe.category.software-retro': 'Trò chơi cổ điển',
+  'lumen.swipe.category.sports': 'Thể thao',
+  'lumen.swipe.category.tv': 'Loạt phim',
+  'lumen.swipe.categoryLabel': 'Danh mục',
+  'lumen.swipe.chooseTarget': 'Chọn nơi gửi yêu cầu',
+  'lumen.swipe.deckFilters': 'Bộ lọc thẻ đề xuất',
+  'lumen.swipe.ebook': 'Sách điện tử',
+  'lumen.swipe.favoriteCategory': 'Danh mục yêu thích',
+  'lumen.swipe.favoriteTitles': 'Tựa yêu thích ({count}/25)',
+  'lumen.swipe.favoriteTitlesLabel': 'tựa yêu thích',
+  'lumen.swipe.firstSeason': 'Mùa đầu tiên',
+  'lumen.swipe.fromYear': 'Từ năm',
+  'lumen.swipe.fullHistory': 'Toàn bộ lịch sử',
+  'lumen.swipe.genreSubject': 'Thể loại hoặc chủ đề',
+  'lumen.swipe.historySaveError':
+    'Đã tạo yêu cầu, nhưng Vuốt không lưu được lịch sử.',
+  'lumen.swipe.invalidYearRange': 'Năm bắt đầu không được sau năm kết thúc.',
+  'lumen.swipe.loadMore': 'Tải thêm đề xuất',
+  'lumen.swipe.loading': 'Đang tải Vuốt…',
+  'lumen.swipe.loadingFavorites': 'Đang tải các tựa yêu thích…',
+  'lumen.swipe.loadingRecommendations': 'Đang tải đề xuất…',
+  'lumen.swipe.magazineCatalog': 'Danh mục tạp chí',
+  'lumen.swipe.minimumRating': 'Điểm đánh giá tối thiểu',
+  'lumen.swipe.noCategories': 'Không có danh mục đề xuất nào.',
+  'lumen.swipe.noFavorites':
+    'Không có tựa nào từ thư viện hoặc các yêu cầu của bạn.',
+  'lumen.swipe.noFilteredTitles':
+    'Trang này không còn tựa nào khớp với các bộ lọc này.',
+  'lumen.swipe.noRecommendations': 'Không còn đề xuất nào trong bộ thẻ này.',
+  'lumen.swipe.pass': 'Bỏ qua',
+  'lumen.swipe.pcVariant': 'Phiên bản PC',
+  'lumen.swipe.preferences': 'Tùy chọn Vuốt',
+  'lumen.swipe.preferencesSaveError': 'Không lưu được tùy chọn Vuốt.',
+  'lumen.swipe.preferencesSaved': 'Đã lưu tùy chọn Vuốt.',
+  'lumen.swipe.previousDecisions': 'quyết định trước đây',
+  'lumen.swipe.publicCatalog': 'Danh mục công khai',
+  'lumen.swipe.publisher': 'Nhà xuất bản',
+  'lumen.swipe.ratedTitles': 'Tựa đã được đánh giá',
+  'lumen.swipe.recommendationSources': 'Nguồn đề xuất',
+  'lumen.swipe.recommendations': 'đề xuất',
+  'lumen.swipe.request': 'Yêu cầu',
+  'lumen.swipe.requestAnyway': 'Vẫn yêu cầu',
+  'lumen.swipe.requestPreferences': 'tùy chọn yêu cầu',
+  'lumen.swipe.requestedTitle': 'Đã yêu cầu {title}.',
+  'lumen.swipe.resetFilters': 'Đặt lại bộ lọc',
+  'lumen.swipe.savePreferences': 'Lưu tùy chọn Vuốt',
+  'lumen.swipe.searchDeck': 'Tìm trong bộ thẻ',
+  'lumen.swipe.searchTitles': 'Tìm tựa',
+  'lumen.swipe.selectedFavorites': 'Tựa yêu thích đã chọn',
+  'lumen.swipe.seriesRequestDefault': 'Tùy chọn mặc định khi yêu cầu loạt phim',
+  'lumen.swipe.shortcutHelp':
+    'Đặt tiêu điểm tại đây để dùng phím tắt. Mũi tên trái để bỏ qua, mũi tên phải để gửi yêu cầu, mũi tên lên để đánh dấu đã xem hoặc đã đọc, và Backspace để hoàn tác.',
+  'lumen.swipe.shortcuts': 'Phím tắt khi vuốt',
+  'lumen.swipe.streamingPolicy': 'Chính sách yêu cầu nội dung phát trực tuyến',
+  'lumen.swipe.targetSystem': 'Hệ máy đích',
+  'lumen.swipe.tasteNotes': 'Ghi chú về sở thích',
+  'lumen.swipe.title': 'Vuốt',
+  'lumen.swipe.toYear': 'Đến năm',
+  'lumen.swipe.trackedMagazines': 'Tạp chí đang theo dõi',
+  'lumen.swipe.unavailable':
+    'Tính năng Vuốt không khả dụng cho tài khoản của bạn. Hãy liên hệ quản trị viên.',
+  'lumen.swipe.undoDecision': 'Hoàn tác lựa chọn gần nhất',
+  'lumen.swipe.updateError': 'Không thể cập nhật Vuốt. Hãy thử lại.',
+  'lumen.swipe.viewHistory': 'Xem lịch sử vuốt',
+  'lumen.adult.bookmarkedService': 'Dịch vụ đã đánh dấu',
+  'lumen.adult.serverFilter': 'Dịch vụ',
+  'lumen.adult.allServices': 'Tất cả',
+  'lumen.adult.sceneLoadFailed': 'Không thể tải cảnh này',
+  'lumen.adult.quota': 'Hạn mức yêu cầu nội dung người lớn',
+  'lumen.adult.quotaLoadFailure':
+    'Không thể tải hạn mức yêu cầu nội dung người lớn.',
+  'lumen.adult.quotaLoading':
+    'Đang kiểm tra hạn mức yêu cầu nội dung người lớn…',
+  'lumen.adult.quotaReached': 'Đã đạt hạn mức yêu cầu nội dung người lớn.',
+  'lumen.adult.quotaRemaining':
+    'Còn {remaining}/{limit} yêu cầu nội dung người lớn.',
+  'lumen.adult.quotaPeriod': 'Kỳ tính hạn mức: {days} ngày.',
+  'lumen.adult.recheckQuota': 'Kiểm tra lại hạn mức',
+  'lumen.adult.requestTitle': 'Yêu cầu cảnh dành cho người lớn',
+  'lumen.adult.requestBackendFailure':
+    'Đã xảy ra lỗi khi xử lý yêu cầu nội dung người lớn.',
+  'lumen.adult.requestFailure': 'Không thể gửi yêu cầu nội dung người lớn.',
+  'lumen.adult.requestSubmitted': 'Đã gửi yêu cầu nội dung người lớn.',
+  'lumen.comics.title': 'Truyện tranh/Manga',
+  'lumen.comics.guidance':
+    'Yêu cầu một bộ manga hoặc truyện tranh. Các tập và số mới sẽ được thêm khi phát hành. Manga mặc định là bản tiếng Anh, trừ khi bạn chọn bản khác.',
+  'lumen.comics.search': 'Tìm truyện tranh và manga…',
+  'lumen.comics.catalogue': 'Danh mục truyện tranh',
+  'lumen.comics.type': 'Loại',
+  'lumen.comics.all': 'Tất cả',
+  'lumen.comics.manga': 'Manga',
+  'lumen.comics.library': 'Thư viện',
+  'lumen.comics.inLibrary': 'Có trong thư viện',
+  'lumen.comics.notYet': 'Chưa có',
+  'lumen.comics.sort': 'Sắp xếp',
+  'lumen.comics.status': 'Trạng thái',
+  'lumen.comics.any': 'Bất kỳ',
+  'lumen.comics.ongoing': 'Đang phát hành',
+  'lumen.comics.finished': 'Đã kết thúc',
+  'lumen.comics.searchCatalogue': 'Tìm trong danh mục truyện tranh',
+  'lumen.comics.catalogueFilters': 'Bộ lọc danh mục truyện tranh',
+  'lumen.comics.back': 'Quay lại Truyện tranh/Manga',
+  'lumen.comics.yourLibrary': 'Truyện tranh và manga của bạn',
+  'lumen.comics.seeAll': 'Xem tất cả',
+  'lumen.comics.trendingManga': 'Manga đang thịnh hành',
+  'lumen.comics.newManga': 'Manga mới',
+  'lumen.comics.western': 'Truyện tranh phương Tây',
+  'lumen.comics.indexedOf': 'Đã lập chỉ mục {indexed}/{expected} tập.',
+  'lumen.comics.indexed': 'Đã lập chỉ mục {indexed} tập.',
+  'lumen.comics.checkAgain': 'Kiểm tra lại',
+  'lumen.comics.noComics': 'Không tìm thấy truyện tranh',
+  'lumen.comics.tryFilters':
+    'Thử dùng bộ lọc khác hoặc kiểm tra xem danh mục đã được lập chỉ mục xong chưa.',
+  'lumen.comics.libraryEmpty': 'Thư viện chưa có gì',
+  'lumen.comics.requestSeries': 'Bộ truyện bạn yêu cầu sẽ xuất hiện ở đây.',
+  'lumen.comics.allOwned': 'Bạn đã có tất cả các bộ truyện này',
+  'lumen.comics.tryGenre': 'Thử chọn thể loại khác hoặc chuyển sang Tất cả.',
+  'lumen.comics.cataloguing':
+    'Truyện tranh phương Tây vẫn đang được lập danh mục',
+  'lumen.comics.cataloguingHint':
+    'SeerrNG đang đọc danh mục của ComicVine trong nền. Trong lúc chờ, bạn có thể dùng tính năng tìm kiếm để tìm bộ truyện.',
+  'lumen.comics.nothingHere': 'Không có gì ở đây',
+  'lumen.comics.sort.popular': 'Phổ biến',
+  'lumen.comics.sort.trending': 'Đang thịnh hành',
+  'lumen.comics.sort.newest': 'Mới nhất',
+  'lumen.comics.sort.title': 'A–Z',
+  'lumen.comics.sort.issues': 'Nhiều số nhất',
+  'lumen.comics.libraryGrid': 'Có trong thư viện của bạn',
+  'lumen.comics.notYetGrid': 'Chưa có trong thư viện của bạn',
+  'lumen.comics.keyHelp':
+    'Quản trị viên có thể thêm khóa trong SeerrNG tại Cài đặt › Chung. Bạn vẫn có thể duyệt manga.',
+  'lumen.comics.popularManga': 'Manga phổ biến',
+  'lumen.bookRecommendations.noToken':
+    'Thêm token API Hardcover vào một danh sách Hardcover trong hồ sơ của bạn.',
+  'lumen.bookRecommendations.scope':
+    'Token Hardcover của bạn cần có quyền đọc nguồn cấp đề xuất.',
+  'lumen.bookRecommendations.rejected':
+    'Hardcover đã từ chối token API của bạn.',
+  'lumen.bookRecommendations.unavailable':
+    'Đề xuất từ Hardcover không khả dụng.',
+  'lumen.bookRecommendations.standalones': 'Chỉ sách độc lập',
+  'lumen.bookRecommendations.firstInSeries':
+    'Sách độc lập và tập đầu của các bộ sách',
+  'lumen.bookRecommendations.lessPopular': 'Khám phá sách ít phổ biến hơn',
+  'lumen.bookRecommendations.title': 'Đề xuất sách',
+  'lumen.bookRecommendations.feeds': 'nguồn cấp đề xuất',
+  'lumen.bookRecommendations.feedsHeading': 'Luồng đề xuất trên Hardcover',
+  'lumen.bookRecommendations.yours': 'Của bạn',
+  'lumen.bookRecommendations.featured': 'Nổi bật',
+  'lumen.bookRecommendations.popular': 'Phổ biến',
+  'lumen.bookRecommendations.likes': '{count} lượt thích',
+  'lumen.bookRecommendations.showBooksFor': 'Hiện sách: {title}',
+  'lumen.bookRecommendations.showBooks': 'Hiện sách',
+  'lumen.bookRecommendations.feedUnavailable':
+    'Luồng đề xuất này không khả dụng.',
+  'lumen.bookRecommendations.refreshFeeds': 'Làm mới các luồng',
+  'lumen.bookRecommendations.clearFeed': 'Bỏ chọn luồng',
+  'lumen.bookRecommendations.noFeeds': 'Không tìm thấy luồng đề xuất nào.',
+  'lumen.bookRecommendations.onlyAuthors': 'Chỉ lấy sách của các tác giả này',
+  'lumen.bookRecommendations.commaNames': 'Tên cách nhau bằng dấu phẩy',
+  'lumen.bookRecommendations.excludeAuthors':
+    'Loại trừ sách của các tác giả này',
+  'lumen.bookRecommendations.format': 'Định dạng',
+  'lumen.bookRecommendations.ebook': 'Sách điện tử',
+  'lumen.bookRecommendations.audiobook': 'Sách nói',
+  'lumen.bookRecommendations.applyFilters': 'Áp dụng bộ lọc',
+  'lumen.bookRecommendations.showingBooks':
+    'Đang hiển thị {shown}/{total} sách.',
+  'lumen.bookRecommendations.noBooksMatch':
+    'Không có sách nào khớp với bộ lọc này.',
+  'lumen.bookRecommendations.moreLike': 'Thêm sách tương tự',
+  'lumen.bookRecommendations.lessLike': 'Bớt sách tương tự',
+  'lumen.bookRecommendations.openBook': 'Mở sách',
+  'lumen.bookRecommendations.createHeading': 'Tạo luồng đề xuất',
+  'lumen.bookRecommendations.titleField': 'Tiêu đề',
+  'lumen.bookRecommendations.mood': 'Tâm trạng (không bắt buộc)',
+  'lumen.bookRecommendations.description': 'Mô tả (không bắt buộc)',
+  'lumen.bookRecommendations.genresInclude': 'Thể loại muốn xem',
+  'lumen.bookRecommendations.commaGenres': 'Thể loại cách nhau bằng dấu phẩy',
+  'lumen.bookRecommendations.genresAvoid': 'Thể loại muốn tránh',
+  'lumen.bookRecommendations.seriesPosition': 'Vị trí trong bộ sách',
+  'lumen.bookRecommendations.anyPosition': 'Vị trí bất kỳ',
+  'lumen.bookRecommendations.firstOrStandalone': 'Sách độc lập và tập đầu',
+  'lumen.bookRecommendations.preferLessPopular': 'Ưu tiên sách ít phổ biến hơn',
+  'lumen.bookRecommendations.createOnHardcover': 'Tạo trên Hardcover',
+  'lumen.bookRecommendations.created': 'Đã tạo luồng đề xuất.',
+  'lumen.bookRecommendations.loadError': 'Không thể tải luồng này.',
+  'lumen.bookRecommendations.noMatch':
+    'Không tìm thấy sách tương ứng trong danh mục.',
+  'lumen.bookRecommendations.openError': 'Không tìm thấy sách này.',
+  'lumen.bookRecommendations.createError': 'Không thể tạo luồng đề xuất.',
+  'lumen.comicDetail.cancelled': 'Đã hủy',
+  'lumen.comicDetail.chooseEdition': 'Chọn ấn bản',
+  'lumen.comicDetail.comic': 'Truyện tranh',
+  'lumen.comicDetail.comicLanguageEdition':
+    'Truyện tranh, ấn bản tiếng {language}',
+  'lumen.comicDetail.downloadProgress': 'Tiến độ tải xuống',
+  'lumen.comicDetail.edition': 'Ấn bản',
+  'lumen.comicDetail.editionCount': '{count} ấn bản',
+  'lumen.comicDetail.editionLookupFailed':
+    'Hiện không thể tra cứu các ấn bản. Vui lòng thử lại sau một phút.',
+  'lumen.comicDetail.editions': 'Các ấn bản',
+  'lumen.comicDetail.configuredRootFolder': 'Mặc định theo cấu hình ({path})',
+  'lumen.comicDetail.defaultService': 'Mặc định ({name})',
+  'lumen.comicDetail.finished': 'Đã kết thúc',
+  'lumen.comicDetail.inLibrary': 'Có trong thư viện',
+  'lumen.comicDetail.issue': 'Số truyện',
+  'lumen.comicDetail.issueCount': '{count} số truyện',
+  'lumen.comicDetail.issueUnit': 'số truyện',
+  'lumen.comicDetail.issueUnitPlural': 'số truyện',
+  'lumen.comicDetail.issues': 'Các số truyện',
+  'lumen.comicDetail.lookingUpEditions': 'Đang tra cứu các ấn bản…',
+  'lumen.comicDetail.manga': 'Manga',
+  'lumen.comicDetail.mangaLanguageEdition': 'Manga, ấn bản tiếng {language}',
+  'lumen.comicDetail.noComicService':
+    'Chưa cấu hình dịch vụ truyện tranh. Hiện không thể gửi yêu cầu thêm truyện tranh.',
+  'lumen.comicDetail.quota': 'hạn mức yêu cầu thêm truyện tranh',
+  'lumen.comicDetail.quotaLoadFailure':
+    'Không thể tải thông tin về hạn mức yêu cầu thêm truyện tranh.',
+  'lumen.comicDetail.quotaReached':
+    'Bạn đã dùng hết hạn mức yêu cầu thêm truyện tranh.',
+  'lumen.comicDetail.quotaRemaining':
+    'Bạn còn {remaining}/{limit} lượt yêu cầu thêm truyện tranh.',
+  'lumen.comicDetail.quotaPeriod': 'Chu kỳ hạn mức: {days} ngày.',
+  'lumen.comicDetail.quotaLoading':
+    'Đang kiểm tra hạn mức yêu cầu thêm truyện tranh…',
+  'lumen.comicDetail.recheckQuota': 'Kiểm tra lại hạn mức',
+  'lumen.comicDetail.confirmRequestTitle': 'Yêu cầu thêm truyện tranh',
+  'lumen.comicDetail.confirmRequestHelp':
+    'Xem lại hạn mức yêu cầu thêm truyện tranh rồi xác nhận yêu cầu này.',
+  'lumen.comicDetail.noComicVineEdition':
+    'ComicVine chưa có ấn bản nào của bộ truyện này nên bạn chưa thể gửi yêu cầu.',
+  'lumen.comicDetail.noEdition': 'Chưa có ấn bản để yêu cầu',
+  'lumen.comicDetail.onHiatus': 'Tạm ngừng phát hành',
+  'lumen.comicDetail.oneIssue': '1 số truyện',
+  'lumen.comicDetail.oneVolume': '1 tập',
+  'lumen.comicDetail.ongoing': 'Đang phát hành',
+  'lumen.comicDetail.publisher': 'Nhà xuất bản',
+  'lumen.comicDetail.readInKavita': 'Đọc trên Kavita',
+  'lumen.comicDetail.recommended': 'Đề xuất',
+  'lumen.comicDetail.requestEdition': 'Yêu cầu · {edition}',
+  'lumen.comicDetail.requestFailed': 'Yêu cầu thất bại',
+  'lumen.comicDetail.requestOptionsHelp':
+    'Chọn dịch vụ truyện tranh. Nếu dùng Kapowarr, hãy chọn thêm thư mục gốc.',
+  'lumen.comicDetail.requestOptionsTitle': 'Tùy chọn yêu cầu truyện tranh',
+  'lumen.comicDetail.requestManga': 'Yêu cầu manga',
+  'lumen.comicDetail.requestSeries': 'Yêu cầu bộ truyện',
+  'lumen.comicDetail.serviceFailure':
+    'Yêu cầu đã được gửi, nhưng dịch vụ truyện tranh đã từ chối trong quá trình xử lý.',
+  'lumen.comicDetail.service': 'Dịch vụ truyện tranh',
+  'lumen.comicDetail.serviceLoadFailure':
+    'Không thể tải các tùy chọn dịch vụ truyện tranh. Yêu cầu sẽ dùng dịch vụ mặc định.',
+  'lumen.comicDetail.rootFolder': 'Thư mục gốc của Kapowarr',
+  'lumen.comicDetail.submitRequest': 'Gửi yêu cầu',
+  'lumen.comicDetail.started': 'Đã bắt đầu',
+  'lumen.comicDetail.status': 'Trạng thái',
+  'lumen.comicDetail.theIssues': 'các số truyện',
+  'lumen.comicDetail.theVolumes': 'các tập',
+  'lumen.comicDetail.thisComic': 'truyện này',
+  'lumen.comicDetail.type': 'Loại',
+  'lumen.comicDetail.volUnit': 'tập',
+  'lumen.comicDetail.volume': 'Tập',
+  'lumen.comicDetail.volumeCount': '{count} tập',
+  'lumen.comicDetail.volumeUnitPlural': 'tập',
+  'lumen.comicDetail.volumes': 'Các tập',
+  'lumen.readerShelf.manage': 'Quản lý kệ sách',
+  'lumen.readerShelf.title': 'Kệ sách',
+  'lumen.readerShelf.connections': 'kết nối dịch vụ đọc sách',
+  'lumen.readerShelf.shelves': 'kệ sách',
+  'lumen.readerShelf.loading': 'Đang tải cài đặt dịch vụ đọc sách…',
+  'lumen.readerShelf.description':
+    'Tạo kệ sách tự cập nhật khi có tựa sách phù hợp được thêm vào thư viện của dịch vụ đọc sách.',
+  'lumen.readerShelf.service': 'Dịch vụ đọc sách',
+  'lumen.readerShelf.shareUsers': 'Chia sẻ với người dùng khác của dịch vụ',
+  'lumen.readerShelf.visibilityLocked':
+    'BookOrbit không cho thay đổi quyền hiển thị sau khi tạo kệ.',
+  'lumen.readerShelf.syncKobo': 'Đồng bộ với Kobo',
+  'lumen.readerShelf.saved': 'Đã lưu kệ sách',
+  'lumen.readerShelf.confirmedCount': 'Số mục đã xác nhận: {count}.',
+  'lumen.readerShelf.previewCount':
+    'Bản xem trước có {count} mục phù hợp. Dịch vụ đọc sách chưa xác nhận số lượng cuối cùng.',
+  'lumen.readerShelf.openProvider': 'Mở {provider}',
+  'lumen.readerShelf.createShelf': 'Tạo kệ sách',
+  'lumen.readerShelf.saveUpdates': 'Lưu thay đổi của kệ',
+  'lumen.readerShelf.currentMatches': 'Số mục phù hợp hiện tại: {count}',
+  'lumen.readerShelf.createEmpty': 'Tạo kệ trống cho các mục phù hợp sau này',
+  'lumen.readerShelf.previewMatches': 'Xem trước kết quả khớp',
+  'lumen.readerShelf.close': 'Đóng',
+  'lumen.readerShelf.configure': 'Cấu hình gửi sách đến thiết bị đọc',
+  'lumen.readerShelf.saveFailed': 'Không thể lưu kệ sách trên thiết bị đọc.',
+  'lumen.readerShelf.previewFailed':
+    'Không thể kiểm tra thư viện trên thiết bị đọc.',
+  'lumen.magazines.title': 'Tạp chí',
+  'lumen.magazines.searchResultsGuidance':
+    'Kết quả tìm kiếm. Gửi yêu cầu thêm tạp chí để bắt đầu nhận các số mới.',
+  'lumen.magazines.publicGuidance': 'Tìm tạp chí theo tên trên Google Books.',
+  'lumen.magazines.trackedGuidance': 'Các tạp chí thư viện đang theo dõi.',
+  'lumen.magazines.search': 'Tìm tạp chí…',
+  'lumen.magazines.catalogue': 'Danh mục tạp chí',
+  'lumen.magazines.trackedTitles': 'Tạp chí đang theo dõi',
+  'lumen.magazines.publicCatalogue': 'Danh mục công khai',
+  'lumen.magazines.suggestedSearches': 'Gợi ý tìm kiếm tạp chí',
+  'lumen.magazines.requestedTitle': 'Đã yêu cầu thêm {title}',
+  'lumen.magazines.requestTitle': 'Yêu cầu thêm “{title}”',
+  'lumen.magazines.magazines': 'tạp chí',
+  'lumen.magazines.noResults': 'Không tìm thấy tạp chí nào',
+  'lumen.magazines.noTracked': 'Chưa có tạp chí nào',
+  'lumen.magazines.tryFullTitle': 'Thử tìm bằng tên đầy đủ của tạp chí.',
+  'lumen.magazines.searchToRequest': 'Tìm tạp chí để gửi yêu cầu thêm.',
+  'lumen.magazines.thisMagazine': 'tạp chí này',
+  'lumen.magazines.requestMagazine': 'Yêu cầu thêm tạp chí',
+  'lumen.magazines.issueCount': '{count} số',
+  'lumen.magazines.issuesInLibrary': '{count} số trong thư viện',
+  'lumen.magazines.notYet': 'Chưa có',
+  'lumen.magazines.latestIssue': 'Số mới nhất',
+  'lumen.magazines.source': 'Nguồn',
+  'lumen.bookGrouping.author': 'Tác giả',
+  'lumen.bookGrouping.bibliography': 'Danh mục tác phẩm',
+  'lumen.bookGrouping.bibliographyPages': 'Các trang danh mục tác phẩm',
+  'lumen.bookGrouping.previous': 'Trước',
+  'lumen.bookGrouping.next': 'Tiếp',
+  'lumen.bookGrouping.format': 'Định dạng',
+  'lumen.bookGrouping.ebooks': 'Sách điện tử',
+  'lumen.bookGrouping.audiobooks': 'Sách nói',
+  'lumen.bookGrouping.firstPublished': 'Xuất bản lần đầu',
+  'lumen.bookGrouping.before1970': 'Trước năm 1970',
+  'lumen.bookGrouping.subject': 'Chủ đề',
+  'lumen.bookGrouping.minimumRating': 'Điểm đánh giá tối thiểu',
+  'lumen.bookGrouping.language': 'Ngôn ngữ',
+  'lumen.bookGrouping.filters': 'Bộ lọc bộ sách',
+  'lumen.bookGrouping.any': 'Bất kỳ',
+  'lumen.bookGrouping.clearFilters': 'Xóa bộ lọc',
+  'lumen.bookGrouping.booksInSeries': 'Sách trong bộ này',
+  'lumen.bookGrouping.noFilterMatches':
+    'Không có sách nào khớp với bộ lọc này.',
+  'lumen.bookGrouping.noBooks': 'Không tìm thấy sách nào.',
+  'lumen.bookGrouping.bookSeries': 'Bộ sách',
+  'lumen.bookGrouping.bookCountOne': '1 cuốn sách',
+  'lumen.bookGrouping.bookCount': '{count} cuốn sách',
+  'lumen.patches.title': 'Bản dịch & Mod',
+  'lumen.patches.filteredContext':
+    'Đang hiển thị các dự án dành cho trò chơi và hệ máy đã chọn.',
+  'lumen.patches.browseAll': 'Duyệt tất cả dự án',
+  'lumen.patches.searchTitles': 'Tìm theo tên',
+  'lumen.patches.kind': 'Loại',
+  'lumen.patches.anyKind': 'Mọi loại',
+  'lumen.patches.kind.translation': 'Bản dịch',
+  'lumen.patches.kind.hack': 'Mod ROM',
+  'lumen.patches.kind.improvement': 'Bản cải tiến',
+  'lumen.patches.language': 'Ngôn ngữ',
+  'lumen.patches.anyLanguage': 'Mọi ngôn ngữ',
+  'lumen.patches.completeOnly': 'Chỉ hiện dự án đã hoàn thành',
+  'lumen.patches.applyFilters': 'Áp dụng bộ lọc',
+  'lumen.patches.catalog': 'danh mục bản vá',
+  'lumen.patches.loadingProjects': 'Đang tải dự án…',
+  'lumen.patches.catalogUnavailable':
+    'Phiên bản SeerrNG đang chạy không tải được danh mục bản vá từ ROMarrNG.',
+  'lumen.patches.noMatches': 'Không có dự án nào phù hợp.',
+  'lumen.patches.invalidCatalogResponse':
+    'Phản hồi về danh mục bản vá không hợp lệ.',
+  'lumen.patches.status.complete': 'Hoàn thành',
+  'lumen.patches.status.partial': 'Hoàn thành một phần',
+  'lumen.patches.status.in-progress': 'Đang thực hiện',
+  'lumen.patches.status.abandoned': 'Đã bỏ dở',
+  'lumen.patches.status.unknown': 'Chưa rõ mức độ hoàn thành',
+  'lumen.patches.latestVersion': 'Mới nhất: {version}',
+  'lumen.patches.chooseVersion': 'Chọn phiên bản',
+  'lumen.patches.openGame': 'Mở trò chơi',
+  'lumen.patches.pages': 'Các trang danh mục bản vá',
+  'lumen.patches.firstPage': 'Trang đầu',
+  'lumen.patches.nextPage': 'Trang tiếp theo',
+  'lumen.patches.invalidProjectResponse':
+    'Phản hồi về dự án bản vá không hợp lệ.',
+  'lumen.patches.waitingApproval': 'Đang chờ phê duyệt',
+  'lumen.patches.requested': 'Đã yêu cầu bản vá',
+  'lumen.patches.requestFailed': 'Không thể yêu cầu bản vá này',
+  'lumen.patches.project': 'Dự án bản vá',
+  'lumen.patches.browse': 'Duyệt bản vá',
+  'lumen.patches.notFound': 'Không tìm thấy dự án bản vá.',
+  'lumen.patches.loadingProject': 'Đang tải dự án bản vá…',
+  'lumen.patches.version': 'Phiên bản bản vá',
+  'lumen.patches.chooseVersionOption': 'Chọn phiên bản',
+  'lumen.patches.gameType': 'Loại trò chơi',
+  'lumen.patches.retroGames': 'Trò chơi cổ điển',
+  'lumen.patches.modernGames': 'Trò chơi hiện đại',
+  'lumen.patches.system': 'Hệ máy',
+  'lumen.patches.chooseSystem': 'Chọn hệ máy',
+  'lumen.patches.versionRemoved':
+    'Phiên bản bản vá này không còn trong danh sách. Hãy chọn phiên bản khác.',
+  'lumen.patches.baseUnavailable': 'Không có phiên bản gốc cần thiết.',
+  'lumen.patches.gameIdentityUnavailable':
+    'Dự án này không có mã định danh trò chơi thuộc danh mục được hỗ trợ.',
+  'lumen.patches.gameMismatch': 'Danh mục trả về một trò chơi gốc khác.',
+  'lumen.patches.associatedGame': 'trò chơi liên kết',
+  'lumen.patches.noCompatibleSystem':
+    'Không tìm thấy hệ máy tương thích cho loại trò chơi này.',
+  'lumen.patches.systemIncompatible':
+    'Hệ máy đã chọn không tương thích với bản vá này. Hãy chọn hệ máy tương thích.',
+  'lumen.patches.keepOriginal': 'Giữ bản gốc',
+  'lumen.patches.requestPatch': 'Yêu cầu bản vá',
+  'lumen.patches.requestHistory': 'Lịch sử yêu cầu',
+  'lumen.curatedCollection.albums': 'album',
+  'lumen.curatedCollection.series': 'loạt phim',
+  'lumen.curatedCollection.blocklistResult':
+    'Đã thêm {added} mục vào danh sách chặn, {failed} mục không thêm được.',
+  'lumen.curatedCollection.blocklistCollection': 'Chặn bộ sưu tập',
+  'lumen.curatedCollection.blocklistConfirmTitle':
+    'Thêm bộ sưu tập này vào danh sách chặn?',
+  'lumen.curatedCollection.blocklistConfirmBody':
+    'Các yêu cầu mới đối với {count} {noun} đủ điều kiện trong bộ sưu tập này sẽ bị chặn.',
+  'lumen.curatedCollection.releaseType': 'Loại phát hành',
+  'lumen.curatedCollection.genre': 'Thể loại',
+  'lumen.curatedCollection.releaseYear': 'Năm phát hành',
+  'lumen.curatedCollection.unknown': 'Không rõ',
+  'lumen.curatedCollection.releases': 'Bản phát hành',
+  'lumen.curatedCollection.filters': 'Bộ lọc bộ sưu tập',
+  'lumen.curatedCollection.any': 'Bất kỳ',
+  'lumen.curatedCollection.clearFilters': 'Xóa bộ lọc',
+  'lumen.curatedCollection.noReleaseMatches':
+    'Không có bản phát hành nào khớp với các bộ lọc này.',
+  'lumen.curatedCollection.noReleases':
+    'Không có bản phát hành nào trong bộ sưu tập này.',
+  'lumen.curatedCollection.refreshFailed':
+    'Không thể cập nhật tình trạng sẵn có của bộ sưu tập.',
+  'lumen.curatedCollection.discography': 'Danh mục phát hành',
+  'lumen.curatedCollection.seriesCollection': 'Bộ sưu tập loạt phim',
+  'lumen.curatedCollection.thisCollection': 'bộ sưu tập này',
+  'lumen.curatedCollection.loading': 'Đang tải bộ sưu tập…',
+  'lumen.curatedCollection.releasesLower': 'bản phát hành',
+  'lumen.curatedCollection.memberCount': '{count} {noun}',
+  'lumen.curatedCollection.watchTrailer': 'Xem trailer',
+  'lumen.curatedCollection.backToAlbum': 'Quay lại album',
+  'lumen.curatedCollection.checkingAvailability':
+    'Đang kiểm tra tình trạng sẵn có…',
+  'lumen.curatedCollection.refreshAvailability': 'Cập nhật tình trạng sẵn có',
+  'lumen.curatedCollection.seriesInCollection':
+    'Các loạt phim trong bộ sưu tập này',
+  'lumen.curatedCollection.noTitles': 'Không có tựa nào trong bộ sưu tập này.',
+  'lumen.curatedCollection.notFound': 'Không tìm thấy bộ sưu tập.',
+  'lumen.collectionServer.add': 'Thêm vào máy chủ phương tiện',
+  'lumen.collectionServer.remove': 'Gỡ khỏi máy chủ phương tiện',
+  'lumen.collectionServer.addTitle': 'Thêm bộ sưu tập vào máy chủ phương tiện',
+  'lumen.collectionServer.removeTitle':
+    'Gỡ bộ sưu tập khỏi máy chủ phương tiện',
+  'lumen.collectionServer.verified': 'Đã xác minh {verified}/{count} thư viện.',
+  'lumen.collectionServer.verifyFailed':
+    'Không thể xác minh thay đổi đối với bộ sưu tập.',
+  'lumen.collectionServer.availableCount': '{count} mục có sẵn',
+  'lumen.collectionServer.done': 'Xong',
+  'lumen.collectionServer.cancel': 'Hủy',
+  'lumen.musicCollectionRequests.submitFailed':
+    'Không thể gửi yêu cầu thêm nhạc.',
+  'lumen.musicCollectionRequests.title': 'Yêu cầu thêm bản phát hành',
+  'lumen.musicCollectionRequests.services': 'dịch vụ âm nhạc',
+  'lumen.musicCollectionRequests.loadingServices': 'Đang tải dịch vụ âm nhạc…',
+  'lumen.musicCollectionRequests.noServices':
+    'Chưa cấu hình dịch vụ yêu cầu nhạc nào.',
+  'lumen.musicCollectionRequests.result':
+    'Đã gửi {requested} yêu cầu, bỏ qua {skipped}, thất bại {failed}.',
+  'lumen.musicCollectionRequests.quality': 'Chất lượng',
+  'lumen.musicCollectionRequests.unavailable':
+    'Đã có ở chất lượng này hoặc nằm trong danh sách chặn',
+  'lumen.musicCollectionRequests.selected': 'Đã chọn {count}/{limit}',
+  'lumen.musicCollectionRequests.submit': 'Yêu cầu thêm bản phát hành đã chọn',
+  'lumen.musicCollectionRequests.close': 'Đóng',
+  'lumen.tvCollectionRequests.sessionChanged': 'Phiên đã thay đổi',
+  'lumen.tvCollectionRequests.requestFailed': 'Yêu cầu thất bại',
+  'lumen.tvCollectionRequests.title': 'Yêu cầu thêm loạt phim',
+  'lumen.tvCollectionRequests.result':
+    'Đã gửi {requested} yêu cầu, thất bại {failed}.',
+  'lumen.tvCollectionRequests.quality': 'Chất lượng',
+  'lumen.tvCollectionRequests.quota': 'hạn mức yêu cầu',
+  'lumen.tvCollectionRequests.loadingQuota': 'Đang tải hạn mức yêu cầu…',
+  'lumen.tvCollectionRequests.loadingSeries': 'Đang tải loạt phim…',
+  'lumen.tvCollectionRequests.noMatches':
+    'Không có loạt phim nào khớp với bộ lọc.',
+  'lumen.tvCollectionRequests.clearSelection': 'Bỏ chọn tất cả',
+  'lumen.tvCollectionRequests.selectAll': 'Chọn tất cả',
+  'lumen.tvCollectionRequests.detailsUnavailable':
+    'Không có thông tin chi tiết về loạt phim',
+  'lumen.tvCollectionRequests.tvdbMatch':
+    'Gửi yêu cầu riêng để chọn mục tương ứng trên TVDB',
+  'lumen.tvCollectionRequests.requestableOne': 'Có thể yêu cầu {count} mùa',
+  'lumen.tvCollectionRequests.requestableMany': 'Có thể yêu cầu {count} mùa',
+  'lumen.tvCollectionRequests.noneRequestable':
+    'Không có mùa nào có thể yêu cầu',
+  'lumen.tvCollectionRequests.retryDetails': 'Thử tải lại chi tiết loạt phim',
+  'lumen.tvCollectionRequests.selectedOne': 'Đã chọn {count} mùa',
+  'lumen.tvCollectionRequests.selectedMany': 'Đã chọn {count} mùa',
+  'lumen.tvCollectionRequests.quotaExceeded': 'Đã vượt hạn mức yêu cầu',
+  'lumen.tvCollectionRequests.requesting': 'Đang gửi yêu cầu…',
+  'lumen.tvCollectionRequests.requestAnyway': 'Vẫn gửi yêu cầu ({count})',
+  'lumen.tvCollectionRequests.submit': 'Yêu cầu các loạt phim đã chọn',
+  'lumen.tvCollectionRequests.close': 'Đóng',
+  'lumen.people.unknown': 'Người chưa xác định',
+  'lumen.people.credits': 'Tác phẩm tham gia',
+  'lumen.people.cast': 'Diễn viên',
+  'lumen.people.crew': 'Ê-kíp',
+  'lumen.people.mediaType': 'Loại nội dung',
+  'lumen.people.all': 'Tất cả',
+  'lumen.people.movies': 'Phim',
+  'lumen.people.series': 'Loạt phim',
+  'lumen.people.sortCredits': 'Sắp xếp tác phẩm',
+  'lumen.people.votes': 'Lượt bình chọn',
+  'lumen.people.popularity': 'Độ phổ biến',
+  'lumen.people.releaseDate': 'Ngày phát hành',
+  'lumen.people.rating': 'Điểm đánh giá',
+  'lumen.people.title': 'Tên tác phẩm',
+  'lumen.people.zToA': 'Z–A',
+  'lumen.people.newest': 'Mới nhất',
+  'lumen.people.highToLow': 'Từ cao đến thấp',
+  'lumen.people.aToZ': 'A–Z',
+  'lumen.people.oldest': 'Cũ nhất',
+  'lumen.people.lowToHigh': 'Từ thấp đến cao',
+  'lumen.people.noMatchingCredits': 'Không có tác phẩm nào phù hợp.',
+  'lumen.people.submitted': 'Đã gửi {count} yêu cầu',
+  'lumen.people.skipped': '{count} mục đã bỏ qua',
+  'lumen.people.failed': '{count} mục thất bại',
+  'lumen.people.unconfirmed': '{count} mục chưa xác nhận',
+  'lumen.people.notSubmitted': '{count} mục chưa gửi',
+  'lumen.people.requestAllMovies': 'Yêu cầu tất cả phim',
+  'lumen.people.requestMoviesBy': 'Yêu cầu phim có {name} tham gia',
+  'lumen.people.requestConfirmation':
+    'SeerrNG sẽ kiểm tra xem {count} phim có người này tham gia có đủ điều kiện hay không, rồi yêu cầu những phim đủ điều kiện theo cài đặt phim mặc định của bạn.',
+  'lumen.people.requestAll': 'Yêu cầu tất cả',
+  'lumen.people.cancel': 'Hủy',
+  'lumen.people.notFound': 'Không tìm thấy người này.',
+  'lumen.people.people': 'Nhân vật',
+  'lumen.people.person': 'Nhân vật',
+  'lumen.people.bornIn': 'Sinh tại {place}',
+  'lumen.people.personDetails': 'thông tin nhân vật',
+  'lumen.people.loadingPerson': 'Đang tải thông tin nhân vật…',
+  'lumen.people.loadingCredits': 'Đang tải danh sách tác phẩm đã tham gia…',
+  'lumen.share.readableImage': 'Chọn một tệp ảnh có thể đọc được.',
+  'lumen.share.imageTooLarge': 'Ảnh này vượt quá giới hạn tải lên của máy chủ.',
+  'lumen.share.foundIsbn': 'Đã tìm thấy ISBN {isbn}.',
+  'lumen.share.foundIsbnTooLong':
+    'Đã tìm thấy ISBN {isbn}. Hãy rút ngắn văn bản để thêm mã này.',
+  'lumen.share.noIsbn': 'Không tìm thấy mã vạch ISBN trong ảnh này.',
+  'lumen.share.openFailed':
+    'Không thể mở nội dung được chia sẻ. Hãy thử chia sẻ lại hoặc dán nội dung vào đây.',
+  'lumen.share.sharedImageTooLarge':
+    'Ảnh được chia sẻ vượt quá giới hạn tải lên.',
+  'lumen.share.imageUnavailable':
+    'Không thể nhận dạng ảnh. Bạn vẫn có thể dùng văn bản được chia sẻ.',
+  'lumen.share.imageReadFailed':
+    'Không thể đọc ảnh. Đang hiển thị các kết quả khớp với văn bản.',
+  'lumen.share.readFailed': 'Không thể đọc nội dung được chia sẻ.',
+  'lumen.share.requestFailed': 'Không thể gửi yêu cầu cho {title}.',
+  'lumen.share.submittedOne': 'Đã gửi 1 yêu cầu.',
+  'lumen.share.submittedMany': 'Đã gửi {count} yêu cầu.',
+  'lumen.share.streamingPolicy': 'Chính sách yêu cầu nội dung phát trực tuyến',
+  'lumen.share.requestAnyway': 'Vẫn gửi yêu cầu',
+  'lumen.share.cancel': 'Hủy',
+  'lumen.share.title': 'Chia sẻ',
+  'lumen.share.recognitionSettings': 'cài đặt nhận dạng',
+  'lumen.share.disabled':
+    'Tính năng nhận dạng liên kết và danh sách đã bị tắt trên máy chủ này.',
+  'lumen.share.input': 'Tên tác phẩm, liên kết hoặc ISBN',
+  'lumen.share.image': 'Ảnh',
+  'lumen.share.removeImage': 'Bỏ ảnh',
+  'lumen.share.bookFormat': 'Định dạng sách',
+  'lumen.share.ebook': 'Sách điện tử',
+  'lumen.share.audiobook': 'Sách nói',
+  'lumen.share.findMatches': 'Tìm kết quả khớp',
+  'lumen.share.matches': 'Kết quả khớp',
+  'lumen.share.noMatches': 'Không tìm thấy kết quả khớp.',
+  'lumen.share.requestSubmitted': 'Đã gửi yêu cầu',
+  'lumen.share.matchFor': 'Kết quả khớp với {input}',
+  'lumen.share.chooseMatch': 'Chọn kết quả khớp',
+  'lumen.share.openTitle': 'Mở mục',
+  'lumen.share.seriesSeasons': 'Các mùa của loạt phim',
+  'lumen.share.firstSeason': 'Mùa đầu tiên',
+  'lumen.share.allSeasons': 'Tất cả các mùa',
+  'lumen.share.requestSelected': 'Yêu cầu mục đã chọn ({count})',
+  'lumen.setup.adminGuideOnly':
+    'Chỉ quản trị viên mới có thể mở hướng dẫn thiết lập.',
+  'lumen.setup.adminMustFinish': 'Quản trị viên cần hoàn tất thiết lập.',
+  'lumen.setup.allRequestServices': 'Tất cả dịch vụ yêu cầu',
+  'lumen.setup.checking': 'Đang kiểm tra…',
+  'lumen.setup.checkingLibraries':
+    'Đang kiểm tra các thư viện phương tiện đã lưu…',
+  'lumen.setup.checkingServices': 'Đang kiểm tra các dịch vụ đã lưu…',
+  'lumen.setup.completionUnconfirmed':
+    'Máy chủ chưa xác nhận đã hoàn tất thiết lập.',
+  'lumen.setup.configureCategories': 'Cấu hình danh mục phương tiện',
+  'lumen.setup.configureDownloadClients': 'Cấu hình trình tải xuống',
+  'lumen.setup.configureProwlarr': 'Cấu hình Prowlarr',
+  'lumen.setup.configureRequestServices': 'Cấu hình dịch vụ yêu cầu',
+  'lumen.setup.configured': 'Đã cấu hình',
+  'lumen.setup.connectSignIn': 'Kết nối và đăng nhập',
+  'lumen.setup.couldNotContinue': 'Không thể tiếp tục thiết lập.',
+  'lumen.setup.downloadClients': 'Trình tải xuống',
+  'lumen.setup.email': 'Email',
+  'lumen.setup.enabledCount': 'Đã bật: {count}',
+  'lumen.setup.enabledLibraries': 'Thư viện phương tiện đã bật',
+  'lumen.setup.finishSetup': 'Hoàn tất thiết lập',
+  'lumen.setup.hostname': 'Tên máy chủ',
+  'lumen.setup.libraryRequired':
+    'Hãy bật ít nhất một thư viện phương tiện trước khi hoàn tất thiết lập.',
+  'lumen.setup.loadingServices': 'Đang tải danh sách dịch vụ…',
+  'lumen.setup.mediaServer': 'Máy chủ phương tiện',
+  'lumen.setup.musicGroup': 'Âm nhạc',
+  'lumen.setup.nextStep': 'Bước tiếp theo',
+  'lumen.setup.noServices': 'Chưa cấu hình dịch vụ nào.',
+  'lumen.setup.notConfigured': 'Chưa cấu hình',
+  'lumen.setup.optionalServices':
+    'Không bắt buộc cấu hình dịch vụ yêu cầu, trình tải xuống và Prowlarr.',
+  'lumen.setup.otherGroup': 'Thể thao và nội dung người lớn',
+  'lumen.setup.password': 'Mật khẩu',
+  'lumen.setup.port': 'Cổng',
+  'lumen.setup.previousStep': 'Bước trước',
+  'lumen.setup.prowlarr': 'Prowlarr',
+  'lumen.setup.readingGroup': 'Sách, sách nói, truyện tranh và tạp chí',
+  'lumen.setup.recommendedFirst':
+    'Dịch vụ dành cho các danh mục bạn đã bật sẽ hiển thị trước.',
+  'lumen.setup.returnToAdmin': 'Quay lại trang quản trị',
+  'lumen.setup.reviewRequestServices': 'Kiểm tra dịch vụ xử lý yêu cầu',
+  'lumen.setup.reviewSetup': 'Kiểm tra thiết lập',
+  'lumen.setup.saveOrDiscardDownloads':
+    'Lưu hoặc hủy các thay đổi đối với trình tải xuống trước khi tiếp tục thiết lập.',
+  'lumen.setup.savedDownloadClients': 'trình tải xuống đã lưu',
+  'lumen.setup.savedLibraries': 'thư viện phương tiện đã lưu',
+  'lumen.setup.savedProwlarr': 'cài đặt Prowlarr đã lưu',
+  'lumen.setup.savedServiceSettings': 'cài đặt {service} đã lưu',
+  'lumen.setup.serviceGroup': 'Nhóm dịch vụ',
+  'lumen.setup.setUpSeerrNG': 'Thiết lập SeerrNG',
+  'lumen.setup.setupGuide': 'Hướng dẫn thiết lập',
+  'lumen.setup.setupSteps': 'Các bước thiết lập',
+  'lumen.setup.showAllOptions': 'Hiện tất cả tùy chọn thiết lập',
+  'lumen.setup.signInPlex': 'Đăng nhập bằng Plex',
+  'lumen.setup.startGuided': 'Bắt đầu thiết lập có hướng dẫn',
+  'lumen.setup.step.categories': 'Danh mục phương tiện',
+  'lumen.setup.step.downloads': 'Trình tải xuống',
+  'lumen.setup.step.indexer': 'Prowlarr',
+  'lumen.setup.step.libraries': 'Thư viện trên máy chủ phương tiện',
+  'lumen.setup.step.review': 'Kiểm tra',
+  'lumen.setup.step.services': 'Dịch vụ xử lý yêu cầu',
+  'lumen.setup.unavailable': 'Không khả dụng',
+  'lumen.setup.urlBase': 'Đường dẫn gốc của URL',
+  'lumen.setup.useHttps': 'Dùng HTTPS',
+  'lumen.setup.username': 'Tên đăng nhập',
+  'lumen.setup.videoGroup': 'Phim và loạt phim',
+  'lumen.account.themePreset': 'Mẫu giao diện có sẵn',
+  'lumen.account.themePresetPlaceholder': 'Chọn mẫu giao diện',
+  'lumen.account.themePresetHelp':
+    'Khi áp dụng, mẫu giao diện sẽ được lưu vào tài khoản của bạn. Các tùy chỉnh hiện có được giữ nguyên và vẫn được ưu tiên.',
+  'lumen.account.applyThemePreset': 'Áp dụng mẫu giao diện',
+  'lumen.account.resetThemeOverrides': 'Xóa tùy chỉnh giao diện',
+  'lumen.account.themeOverridesReset': 'Đã xóa các tùy chỉnh giao diện.',
+  'lumen.account.external.title': 'Danh sách yêu cầu từ nguồn ngoài',
+  'lumen.account.external.description':
+    'Kết nối danh sách xem công khai trên IMDb, kệ sách muốn đọc trên Goodreads hoặc kệ Want to Read trên Hardcover. Mục mới được kiểm tra hằng ngày và gửi yêu cầu theo quyền hạn và cài đặt phê duyệt hiện tại của bạn. Bạn có thể nhập tệp CSV xuất từ IMDb khi không thể đồng bộ từ máy chủ.',
+  'lumen.account.external.url': 'URL danh sách công khai',
+  'lumen.account.external.add': 'Thêm danh sách',
+  'lumen.account.external.token': 'Mã thông báo API của Hardcover',
+  'lumen.account.external.connect': 'Kết nối Hardcover',
+  'lumen.account.external.empty': 'Chưa kết nối danh sách bên ngoài nào.',
+  'lumen.account.external.error':
+    'Không thể cập nhật danh sách bên ngoài. Hãy thử lại.',
+  'lumen.account.external.added': 'Đã thêm danh sách bên ngoài.',
+  'lumen.account.external.connected':
+    'Đã kết nối Hardcover. Tìm thấy {count} sách trên kệ của bạn.',
+  'lumen.account.external.removed': 'Đã gỡ danh sách bên ngoài.',
+  'lumen.account.external.summary':
+    'Đã đồng bộ: {requested} mục vừa được yêu cầu, {already} mục đã được yêu cầu trước đó, {unmatched} mục không tìm thấy, {failed} mục thất bại.',
+  'lumen.account.external.tooLarge':
+    'Tệp xuất từ IMDb không được vượt quá 5 MB.',
+  'lumen.account.external.import': 'Nhập CSV từ IMDb',
+  'lumen.account.external.sync': 'Đồng bộ ngay',
+  'lumen.account.external.remove': 'Gỡ bỏ',
+  'lumen.account.external.never': 'Chưa đồng bộ',
+  'lumen.account.external.imdb': 'Danh sách xem trên IMDb',
+  'lumen.account.external.csv': 'Danh sách xem trên IMDb (nhập từ CSV)',
+  'lumen.account.external.goodreads': 'Kệ sách muốn đọc trên Goodreads',
+  'lumen.account.external.hardcover': 'Kệ sách muốn đọc trên Hardcover',
+  'lumen.account.bookSections.title': 'Các mục sách và sách nói trên trang chủ',
+  'lumen.account.bookSections.description':
+    'Chọn, ẩn và sắp xếp thứ tự các hàng sách và sách nói trên trang Khám phá.',
+  'lumen.account.bookSections.add': 'Thêm mục',
+  'lumen.account.bookSections.choose': 'Chọn một mục',
+  'lumen.account.bookSections.enabled': 'Hiện trên trang chủ',
+  'lumen.account.bookSections.up': 'Di chuyển lên',
+  'lumen.account.bookSections.down': 'Di chuyển xuống',
+  'lumen.account.bookSections.empty':
+    'Chưa chọn mục nào. Hãy thêm một mục để hiển thị sách trên trang Khám phá.',
+  'lumen.account.bookSections.save': 'Lưu các mục',
+  'lumen.account.bookSections.saved': 'Đã lưu các mục sách trên trang chủ.',
+  'lumen.account.bookSections.loadFailure':
+    'Không thể tải các mục sách trên trang chủ.',
+  'lumen.account.bookSections.saveFailure':
+    'Không thể lưu các mục sách trên trang chủ.',
+  'lumen.account.bookSections.mismatch':
+    'Các mục đã lưu không khớp. Hãy kiểm tra lại cài đặt hiện tại.',
+  'lumen.account.bookSections.option.popular:ebook': 'Sách phổ biến',
+  'lumen.account.bookSections.option.new:ebook': 'Sách mới',
+  'lumen.account.bookSections.option.popular:audiobook': 'Sách nói phổ biến',
+  'lumen.account.bookSections.option.new:audiobook': 'Sách nói mới',
+  'lumen.account.bookSections.option.subject:fantasy:ebook': 'Sách kỳ ảo',
+  'lumen.account.bookSections.option.subject:mystery:ebook': 'Sách trinh thám',
+  'lumen.account.bookSections.option.subject:romance:ebook': 'Sách lãng mạn',
+  'lumen.account.bookSections.option.subject:science_fiction:ebook':
+    'Sách khoa học viễn tưởng',
+  'lumen.account.bookSections.option.subject:history:ebook': 'Sách lịch sử',
+  'lumen.account.bookSections.option.subject:biography:ebook': 'Sách tiểu sử',
+  'lumen.account.bookSections.option.subject:fantasy:audiobook':
+    'Sách nói kỳ ảo',
+  'lumen.account.bookSections.option.subject:mystery:audiobook':
+    'Sách nói trinh thám',
+  'lumen.account.bookSections.option.subject:romance:audiobook':
+    'Sách nói lãng mạn',
+  'lumen.account.bookSections.option.subject:science_fiction:audiobook':
+    'Sách nói khoa học viễn tưởng',
+  'lumen.account.bookSections.option.subject:history:audiobook':
+    'Sách nói lịch sử',
+  'lumen.account.bookSections.option.subject:biography:audiobook':
+    'Sách nói tiểu sử',
+  'lumen.discover.audiobookRequested': 'Đã gửi yêu cầu cho {title}.',
+  'lumen.discover.audiobookRequestFailed': 'Không thể gửi yêu cầu sách nói.',
+  'lumen.discover.audiobookLoadFailed': 'Không thể tải mục sách nói này.',
+  'lumen.discover.requesting': 'Đang gửi yêu cầu…',
+  'lumen.discover.requested': 'Đã yêu cầu',
+  'lumen.discover.request': 'Yêu cầu',
+  'lumen.discover.bookSectionsFailed': 'Không thể tải các kệ sách cá nhân.',
+  'lumen.tunerr.saveFailed': 'Không thể lưu cài đặt Tunerr.',
+  'lumen.software.saveFailed': 'Không thể lưu cài đặt tải phần mềm.',
+  'lumen.automaticBlocklist.what': 'cài đặt danh sách chặn tự động',
+  'lumen.automaticBlocklist.keywordIds': 'ID từ khóa TMDB trong danh sách chặn',
+  'lumen.automaticBlocklist.find': 'Tìm từ khóa',
+  'lumen.automaticBlocklist.limit':
+    'Giới hạn số trang cho mỗi thẻ hoặc thể loại trong danh sách chặn',
+  'lumen.automaticBlocklist.limitHelp': 'Nhập số nguyên từ 0 đến 250.',
+  'lumen.automaticBlocklist.genreWhat': 'thể loại',
+  'lumen.music.requestQuotaReached': 'Đã hết lượt yêu cầu nhạc.',
+  'lumen.music.requestsRemaining': 'Còn {remaining}/{limit} lượt yêu cầu nhạc.',
+  'lumen.issues.field.releaseDate': 'Ngày phát hành',
+  'lumen.issues.field.runtime': 'Thời lượng',
+  'lumen.issues.field.createdBy': 'Người tạo',
+  'lumen.issues.field.createdDate': 'Ngày tạo',
+  'lumen.issues.field.description': 'Mô tả',
+  'lumen.issues.field.type': 'Loại',
+  'lumen.issues.field.affectedSeasons': 'Các mùa bị ảnh hưởng',
+  'lumen.issues.field.status': 'Trạng thái',
+  'lumen.issues.field.details': 'Chi tiết',
+  'lumen.issues.unavailable': 'Không có',
+  'lumen.issues.viewDiscussion': 'Xem thảo luận',
+  'lumen.issues.field.firstPublished': 'Xuất bản lần đầu',
+  'lumen.issues.field.latestIssue': 'Số mới nhất',
+  'lumen.issues.field.pages': 'Số trang',
+  'lumen.issues.field.issues': 'Sự cố',
+  'lumen.issues.mediaUnavailable': 'Không có thông tin về nội dung này',
+  'lumen.availabilitySubscription.subscribe': 'Báo tôi khi có',
+  'lumen.availabilitySubscription.unsubscribe': 'Tắt thông báo khi có',
+  'lumen.availabilitySubscription.subscribed':
+    'Bạn sẽ nhận được thông báo khi nội dung này có sẵn.',
+  'lumen.availabilitySubscription.unsubscribed':
+    'Đã tắt thông báo khi có nội dung.',
+  'lumen.availabilitySubscription.requestEnded':
+    'Nội dung này không còn yêu cầu nào đang hoạt động từ người dùng khác.',
+  'lumen.availabilitySubscription.updateFailed':
+    'Không thể cập nhật cài đặt thông báo khi có nội dung. Vui lòng thử lại.',
+  'lumen.mediaServerCollections.title': 'Bộ sưu tập trên {server}',
+  'lumen.mediaServerCollections.add': 'Thêm vào {name}',
+  'lumen.mediaServerCollections.remove': 'Xóa khỏi {name}',
+  'lumen.mediaServerCollections.added': 'Đã thêm vào {name}',
+  'lumen.mediaServerCollections.removed': 'Đã xóa khỏi {name}',
+  'lumen.mediaServerCollections.updateFailed':
+    'Không thể xác nhận thay đổi đối với bộ sưu tập. Hãy tải lại rồi thử lại.',
+  'lumen.mediaServerCollections.link':
+    'Hãy liên kết tài khoản {server} của bạn trước.',
+  'lumen.mediaServerCollections.permission':
+    'Tài khoản {server} của bạn không có quyền quản lý bộ sưu tập.',
+  'lumen.mediaServerCollections.missing':
+    'Loạt phim này không có trong thư viện {server} mà bạn có quyền truy cập.',
+  'lumen.mediaServerCollections.limit':
+    'Danh sách bộ sưu tập trên {server} quá lớn để hiển thị an toàn.',
+  'lumen.mediaServerCollections.unavailable':
+    'Không thể sử dụng bộ sưu tập trên máy chủ này.',
+  'lumen.mediaServerCollections.empty':
+    'Hãy tạo một bộ sưu tập trên {server} trước.',
+  'lumen.mediaServerCollections.loading': 'Đang tải bộ sưu tập…',
+  'lumen.mediaServerCollections.loadFailed':
+    'Không thể tải hoặc xác nhận bộ sưu tập.',
+  'lumen.mediaServerCollections.retry': 'Tải lại bộ sưu tập',
+  'lumen.tv.episodeQueue.off': 'Hàng đợi tập phim: tắt',
+  'lumen.tv.episodeQueue.one': 'Hàng đợi tập phim: 1 tập',
+  'lumen.tv.episodeQueue.many': 'Hàng đợi tập phim: {count} tập',
+  'lumen.videoPlayback.open': 'Tùy chọn phát',
+  'lumen.videoPlayback.title': 'Phát phim',
+  'lumen.videoPlayback.quality4k': 'Chất lượng phát: 4K',
+  'lumen.videoPlayback.qualityHd': 'Chất lượng phát: HD',
+  'lumen.videoPlayback.catalog': 'Phim có thể phát',
+  'lumen.videoPlayback.catalogFailure': 'Không thể tải nội dung để phát',
+  'lumen.videoPlayback.devices': 'Thiết bị phát',
+  'lumen.videoPlayback.devicesFailure': 'Không thể tải danh sách thiết bị phát',
+  'lumen.videoPlayback.retry': 'Thử lại',
+  'lumen.videoPlayback.unavailable':
+    'Không có phim nào có thể phát ở chất lượng này.',
+  'lumen.videoPlayback.loadingDevices': 'Đang tải danh sách thiết bị phát…',
+  'lumen.videoPlayback.device': 'Thiết bị',
+  'lumen.videoPlayback.chooseDevice': 'Chọn…',
+  'lumen.videoPlayback.starting': 'Đang bắt đầu…',
+  'lumen.videoPlayback.playOnDevice': 'Phát trên thiết bị',
+  'lumen.videoPlayback.noDevices':
+    'Không có thiết bị phát nào đang hoạt động và được cấp quyền.',
+  'lumen.videoPlayback.deviceFailure':
+    'Không thể bắt đầu phát. Hãy kiểm tra thiết bị đã chọn.',
+  'lumen.videoPlayback.playlistFailure': 'Không thể tạo danh sách phát.',
+  'lumen.videoPlayback.started': 'Đã bắt đầu phát trên {device}.',
+  'lumen.videoPlayback.playlistWarning':
+    'Việc tạo danh sách phát sẽ thay thế danh sách phát «Lựa chọn hiện tại» trên máy chủ phương tiện.',
+  'lumen.videoPlayback.creating': 'Đang tạo…',
+  'lumen.videoPlayback.createPlaylist': 'Tạo danh sách phát',
+  'lumen.videoPlayback.openPlaylist': 'Mở trên máy chủ phương tiện',
+  'lumen.videoPlayback.close': 'Đóng',
+  'lumen.videoPlayback.invalidDevices': 'Không thể xác minh các thiết bị phát.',
+  'lumen.videoPlayback.seriesTitle': 'Phát loạt phim',
+  'lumen.videoPlayback.catalogSeries': 'Các tập có thể phát',
+  'lumen.videoPlayback.invalidCatalog': 'Không thể xác minh các mục để phát.',
+  'lumen.videoPlayback.episodes': 'Các tập',
+  'lumen.videoPlayback.episodesUnavailable':
+    'Không có tập nào có thể phát ở chất lượng này.',
+  'lumen.videoPlayback.selectEpisode': 'Chọn ít nhất một tập có thể phát.',
+  'lumen.videoPlayback.selectSeason': 'Chọn tất cả các tập của {season}',
+  'lumen.issues.openIssues': 'Sự cố chưa xử lý',
+  'lumen.tvAvailability.title': 'Tình trạng tập phim',
+  'lumen.tvAvailability.seasonLabel': 'Mùa cần kiểm tra',
+  'lumen.tvAvailability.what': 'tình trạng tập phim',
+  'lumen.tvAvailability.loadFailure': 'Không thể tải tình trạng tập phim',
+  'lumen.tvAvailability.retry': 'Thử lại',
+  'lumen.tvAvailability.loading': 'Đang tải các tập…',
+  'lumen.tvAvailability.empty': 'Không tìm thấy tập nào.',
+  'lumen.tvAvailability.noVisibleFile':
+    'Không ghi nhận tệp nào mà bạn có thể thấy',
+  'lumen.tvAvailability.noFile': 'Không ghi nhận tệp nào',
+  'lumen.tvAvailability.sourceHd': '{source} HD',
+  'lumen.tvAvailability.source4k': '{source} 4K',
+  'lumen.tvAvailability.sharedHd': 'HD được chia sẻ',
+  'lumen.tvAvailability.shared4k': '4K được chia sẻ',
+  'lumen.quickRequest.chooseDestination': 'Chọn nơi thêm nội dung',
+  'lumen.quickRequest.chooseQuality': 'Chọn chất lượng',
+  'lumen.quickRequest.entireSeries': 'Toàn bộ loạt phim',
+  'lumen.quickRequest.quotaApproval':
+    'Yêu cầu này vượt hạn mức của bạn. Bạn có thể nhờ người quản lý yêu cầu phê duyệt.',
+  'lumen.quickRequest.requestAnyway': 'Vẫn gửi yêu cầu',
+  'lumen.quickRequest.requestApprovalAnyway': 'Vẫn xin phê duyệt',
+  'lumen.quickRequest.title': 'Yêu cầu thêm {title}',
+  'lumen.gameContent.title': 'Nội dung trò chơi',
+  'lumen.gameContent.contentToRequest': 'Nội dung cần yêu cầu',
+  'lumen.gameContent.baseGame': 'Trò chơi gốc',
+  'lumen.gameContent.selectedAddons': 'Nội dung bổ sung đã chọn',
+  'lumen.gameContent.completeEdition': 'Phiên bản đầy đủ',
+  'lumen.gameContent.inLibrary': 'Có trong thư viện',
+  'lumen.gameContent.storyContent': 'Nội dung cốt truyện',
+  'lumen.gameContent.nonStoryContent': 'Nội dung ngoài cốt truyện',
+  'lumen.gameContent.contentTypeUnknown': 'Chưa rõ loại nội dung',
+  'lumen.gameContent.itemsMissing': 'Thư viện của bạn còn thiếu {count} mục',
+  'lumen.gameContent.itemMissing': 'Thư viện của bạn còn thiếu 1 mục.',
+  'lumen.gameContent.loading': 'Đang kiểm tra các phiên bản…',
+  'lumen.gameContent.editionContentsUnknown':
+    'Chưa rõ phiên bản này gồm những nội dung nào.',
+  'lumen.gameContent.baseOwned': 'Bạn đã có trò chơi gốc.',
+  'lumen.gameContent.baseNotOwned':
+    'Trò chơi gốc chưa có trong thư viện của bạn.',
+  'lumen.gameContent.requestSummary': 'Nội dung trong yêu cầu này',
+  'lumen.gameContent.summaryBase': 'Yêu cầu trò chơi gốc.',
+  'lumen.gameContent.summaryAddons':
+    'Yêu cầu trò chơi gốc nếu cần, cùng với: {titles}.',
+  'lumen.gameContent.summaryChooseAddons':
+    'Chọn ít nhất một nội dung bổ sung hoặc chuyển sang trò chơi gốc.',
+  'lumen.gameContent.summaryEdition':
+    'Yêu cầu {title} và các nội dung còn thiếu của phiên bản này.',
+  'lumen.cards.preferenceDescription':
+    'Hiện tên phim, loạt phim, nhạc và sách bên dưới ảnh bìa. Bạn có thể tùy chỉnh riêng từng loại trong phần Cài đặt tài khoản.',
+  'lumen.requestEdit.title': 'Chỉnh sửa yêu cầu cho {title}',
+  'lumen.requestEdit.askedBy': 'Người yêu cầu: {name}',
+  'lumen.requestEdit.seasons': 'Các mùa',
+  'lumen.requestEdit.requestedEpisodes': '{count} tập được yêu cầu',
+  'lumen.requestEdit.episodeCount': '{count} tập',
+  'lumen.requestEdit.approve': 'Phê duyệt',
+  'lumen.requestEdit.save': 'Lưu',
+  'lumen.requestEdit.saveAndRetry': 'Lưu và thử lại',
+  'lumen.requestEdit.approved': 'Đã phê duyệt yêu cầu',
+  'lumen.requestEdit.changedAndSent': 'Đã chỉnh sửa và gửi lại yêu cầu',
+  'lumen.requestEdit.changed': 'Đã chỉnh sửa yêu cầu',
+  'lumen.requestEdit.couldNotChange': 'Không thể chỉnh sửa yêu cầu',
+  'lumen.liveTv.airings': 'Lịch phát sóng truyền hình trực tiếp',
+  'lumen.liveTv.checkingGuide': 'Đang kiểm tra lịch phát sóng…',
+  'lumen.liveTv.unavailable': 'Không thể truy cập truyền hình trực tiếp.',
+  'lumen.liveTv.guideNotReady':
+    'Lịch phát sóng truyền hình trực tiếp chưa sẵn sàng.',
+  'lumen.liveTv.checkAgain': 'Kiểm tra lại',
+  'lumen.liveTv.noAirings':
+    'Không có suất phát sóng sắp tới nào khớp với tên này.',
+  'lumen.liveTv.viewOnly':
+    'Tài khoản của bạn có thể xem lịch phát sóng nhưng không thể yêu cầu ghi hình.',
+  'lumen.liveTv.seriesSubmitted': 'Đã gửi yêu cầu ghi hình loạt phim',
+  'lumen.liveTv.recordSeries': 'Ghi cả loạt phim',
+  'lumen.liveTv.seasonEpisode': 'Mùa {season}, tập {episode}',
+  'lumen.liveTv.requestSubmitted': 'Đã gửi yêu cầu',
+  'lumen.liveTv.recordAiring': 'Ghi lần phát sóng này',
+  'lumen.liveTv.viewRecordings': 'Xem bản ghi',
+  'lumen.liveTv.findAirings': 'Tìm lịch phát sóng truyền hình',
+  'lumen.liveTv.recordingPending': 'Yêu cầu ghi hình đang chờ duyệt.',
+  'lumen.liveTv.recordingScheduled': 'Đã lên lịch ghi hình.',
+  'lumen.liveTv.recordingFailed': 'Không thể gửi yêu cầu ghi hình.',
+  'lumen.continuation.title': 'Đọc tiếp manga và tiểu thuyết',
+  'lumen.continuation.hideSources': 'Ẩn nguyên tác',
+  'lumen.continuation.findSources': 'Tìm nguyên tác',
+  'lumen.continuation.season': 'Mùa',
+  'lumen.continuation.seasonLabel': 'Mùa muốn đọc tiếp',
+  'lumen.continuation.thisEntry': 'Mục anime này',
+  'lumen.continuation.seasonNumber': 'Mùa {number}',
+  'lumen.continuation.sourceMaterial': 'nguyên tác',
+  'lumen.continuation.searching': 'Đang tìm nguyên tác…',
+  'lumen.continuation.noSource': 'Không tìm thấy nguyên tác cho mùa này.',
+  'lumen.continuation.ordered': 'Các mùa được đối chiếu theo thứ tự phát hành.',
+  'lumen.continuation.novel': 'Tiểu thuyết',
+  'lumen.continuation.manga': 'Manga',
+  'lumen.continuation.confidence': 'Độ tin cậy: {confidence}',
+  'lumen.continuation.confidence.high': 'cao',
+  'lumen.continuation.confidence.moderate': 'trung bình',
+  'lumen.continuation.confidence.low': 'thấp',
+  'lumen.continuation.seasonEndsAt': 'Mùa này kết thúc ở {position}.',
+  'lumen.continuation.seasonEndUnknown': 'Chưa rõ mùa này kết thúc ở đâu.',
+  'lumen.continuation.estimated': 'Điểm đọc tiếp ước tính',
+  'lumen.continuation.continueAt': 'Đọc tiếp từ',
+  'lumen.continuation.estimateHint':
+    'Ước tính dựa trên điểm kết thúc của mùa. Danh mục không ghi rõ nên đọc tiếp từ đâu.',
+  'lumen.continuation.volumeUnconfirmed':
+    'Chưa xác nhận được tập cần đọc tiếp.',
+  'lumen.continuation.translationPending': 'Đang chờ bản dịch',
+  'lumen.continuation.available': 'Đã có',
+  'lumen.continuation.inLanguage': 'bằng {language}',
+  'lumen.continuation.evidence': 'Căn cứ đối chiếu',
+  'lumen.continuation.searchFor': 'Tìm {title}',
+  'lumen.continuation.volume': 'Tập {number}',
+  'lumen.continuation.chapter': 'Chương {number}',
+  'lumen.continuation.target.start': 'Đọc từ đầu',
+  'lumen.continuation.target.continuation': 'Mở tập tiếp nối',
+  'lumen.continuation.target.series': 'Mở tác phẩm gốc',
+  'lumen.managedPermissions.adminWarning': 'Quản trị viên có mọi quyền.',
+  'lumen.managedPermissions.ageGate': 'Giới hạn độ tuổi',
+  'lumen.managedPermissions.ageGate.default': 'Dùng mặc định của máy chủ',
+  'lumen.managedPermissions.ageGate.restricted': 'Có giới hạn',
+  'lumen.managedPermissions.ageGate.unrestricted': 'Không giới hạn',
+  'lumen.managedPermissions.confirmBody': 'Quyền mới có hiệu lực ngay.',
+  'lumen.managedPermissions.confirmTitle': 'Lưu quyền cho {name}?',
+  'lumen.managedPermissions.delegationWarning':
+    'Tài khoản này có quyền nằm ngoài phạm vi bạn được ủy quyền.',
+  'lumen.managedPermissions.destinationsLabel': 'Đích gửi yêu cầu',
+  'lumen.managedPermissions.goBack': 'Quay lại',
+  'lumen.managedPermissions.groupLabel': 'Quyền được cấp trực tiếp',
+  'lumen.managedPermissions.loadFailure': 'Không thể tải quyền',
+  'lumen.managedPermissions.loading': 'Đang tải quyền…',
+  'lumen.managedPermissions.radarrLoadFailure':
+    'Không thể tải các đích gửi của Radarr',
+  'lumen.managedPermissions.retry': 'Thử lại',
+  'lumen.managedPermissions.save': 'Lưu quyền',
+  'lumen.managedPermissions.saveFailure': 'Không thể lưu quyền.',
+  'lumen.managedPermissions.saved': 'Đã lưu quyền.',
+  'lumen.managedPermissions.sonarrLoadFailure':
+    'Không thể tải các đích gửi của Sonarr',
+  'lumen.managedPermissions.title': 'Quyền được cấp trực tiếp',
+  'lumen.permissions.group.4k': '4K',
+  'lumen.permissions.group.administration': 'Quản trị',
+  'lumen.permissions.group.auto-approve': 'Tự động duyệt',
+  'lumen.permissions.group.auto-request-from-watchlists':
+    'Tự động gửi yêu cầu từ danh sách xem',
+  'lumen.permissions.group.issues-and-visibility': 'Sự cố và quyền hiển thị',
+  'lumen.permissions.group.other': 'Khác',
+  'lumen.permissions.group.requests': 'Yêu cầu',
+  'lumen.accessibility.chooseEdition': 'Chọn ấn bản',
+  'lumen.accessibility.chooseSeasons': 'Chọn mùa',
+  'lumen.accessibility.browseGenre': 'Duyệt thể loại {name}',
+  'lumen.accessibility.browseMoviesFromCompany': 'Duyệt phim của {name}',
+  'lumen.accessibility.browseSeriesFromCompany': 'Duyệt loạt phim của {name}',
+  'lumen.accessibility.loading': 'Đang tải',
+  'lumen.accessibility.read': 'Đọc',
+  'lumen.accessibility.readInKavita': 'Đọc {title} trong Kavita',
+  'lumen.accessibility.requestAnotherNarrator': 'Yêu cầu người đọc khác',
+  'lumen.accessibility.scrollBack': 'Cuộn lùi',
+  'lumen.accessibility.scrollForward': 'Cuộn tới',
+  'lumen.collectionDetail.added': 'Đã thêm bộ sưu tập vào danh sách chặn.',
+  'lumen.collectionDetail.blockedCount': 'Đã chặn {blocked}/{total}',
+  'lumen.collectionDetail.blocklist': 'Chặn bộ sưu tập',
+  'lumen.collectionDetail.blocklistExplanation':
+    'Mọi yêu cầu mới đối với các phim trong bộ sưu tập này sẽ bị chặn.',
+  'lumen.collectionDetail.changeUnconfirmed':
+    'Không thể xác nhận thay đổi. Hãy kiểm tra bộ sưu tập trước khi thử lại.',
+  'lumen.collectionDetail.checkFailure':
+    'Không thể kiểm tra máy chủ phương tiện.',
+  'lumen.collectionDetail.checkingLibraries':
+    'Đang kiểm tra các thư viện trên máy chủ phương tiện…',
+  'lumen.collectionDetail.confirmBlocklist': 'Chặn bộ sưu tập này?',
+  'lumen.collectionDetail.confirmUnblock': 'Bỏ chặn bộ sưu tập này?',
+  'lumen.collectionDetail.item': 'bộ sưu tập này',
+  'lumen.collectionDetail.loadFailure': 'Không thể tải bộ sưu tập này',
+  'lumen.collectionDetail.loading': 'Đang tải bộ sưu tập…',
+  'lumen.collectionDetail.mediaServerCollection':
+    'Bộ sưu tập trên máy chủ phương tiện',
+  'lumen.collectionDetail.mediaServerLibraries':
+    'các thư viện trên máy chủ phương tiện',
+  'lumen.collectionDetail.movieCount': '{count} phim',
+  'lumen.collectionDetail.movies': 'Phim',
+  'lumen.collectionDetail.noMovies': 'Không có phim nào trong danh sách.',
+  'lumen.collectionDetail.notFound': 'Không tìm thấy bộ sưu tập.',
+  'lumen.collectionDetail.oneMovie': '{count} phim',
+  'lumen.collectionDetail.removed': 'Đã gỡ bộ sưu tập khỏi danh sách chặn.',
+  'lumen.collectionDetail.retry': 'Thử lại',
+  'lumen.collectionDetail.serverUnsupported':
+    'Máy chủ phương tiện này không hỗ trợ thay đổi bộ sưu tập.',
+  'lumen.collectionDetail.unblock': 'Bỏ chặn bộ sưu tập',
+  'lumen.collectionDetail.unblockExplanation':
+    'Thao tác này sẽ gỡ tất cả phim trong bộ sưu tập khỏi danh sách chặn, kể cả những phim đã bị chặn riêng lẻ.',
+  'lumen.collectionDetail.verifyFailure':
+    'Không thể xác minh bộ sưu tập này trên máy chủ phương tiện.',
+  'lumen.collectionDetail.watchTrailer': 'Xem trailer',
+  'lumen.requestFiles.audiobook': 'Sách nói',
+  'lumen.requestFiles.availableRequests': 'các yêu cầu hiện có',
+  'lumen.requestFiles.checking': 'Đang tìm tệp có thể tải xuống…',
+  'lumen.requestFiles.checkingRequests': 'Đang kiểm tra các yêu cầu của bạn…',
+  'lumen.requestFiles.close': 'Đóng',
+  'lumen.requestFiles.dialogLabel': 'Tải xuống tệp theo yêu cầu',
+  'lumen.requestFiles.downloadAudiobook': 'Tải sách nói',
+  'lumen.requestFiles.downloadEbook': 'Tải sách điện tử',
+  'lumen.requestFiles.ebook': 'Sách điện tử',
+  'lumen.requestFiles.item': 'tệp theo yêu cầu',
+  'lumen.requestFiles.loadFailure': 'Không thể tải tệp theo yêu cầu',
+  'lumen.requestFiles.none': 'Không tìm thấy tệp nào có thể tải xuống.',
+  'lumen.requestFiles.request': 'Yêu cầu',
+  'lumen.requestFiles.requestNumber': 'Yêu cầu #{id}',
+  'lumen.requestFiles.requestsLoadFailure': 'Không thể tải các yêu cầu hiện có',
+  'lumen.requestFiles.retry': 'Kiểm tra lại',
+  'lumen.requestFiles.sourcesFailed': 'Không thể kiểm tra một số nguồn.',
+  'lumen.requestFiles.title': 'Tải tệp xuống',
+  'lumen.detail.serverLoadFailed':
+    'Không thể tải danh sách máy chủ xử lý yêu cầu.',
+  'lumen.detail.serverSettingsFailed':
+    'Không thể tải các tùy chọn yêu cầu của {service}. Hãy kiểm tra dịch vụ rồi thử lại.',
+  'lumen.requests.row.comicProgress': 'Có {owned}/{total} trong thư viện',
+  'lumen.requests.row.partlyInLibrary': 'Có một phần trong thư viện',
+  'lumen.requests.row.complete': 'Đầy đủ',
+  'lumen.requests.row.inLibrary': 'Có trong thư viện',
+  'lumen.requests.row.fourKOn': 'Có bản 4K trên {server}',
+  'lumen.requests.row.onServer': 'Có trên {server}',
+  'lumen.requests.row.waitingApproval': 'Đang chờ duyệt',
+  'lumen.requests.row.requested': 'Đã yêu cầu',
+  'lumen.requests.row.approved': 'Đã duyệt',
+  'lumen.requests.row.searching': 'Đang tìm kiếm',
+  'lumen.requests.row.queued': 'Đang trong hàng đợi',
+  'lumen.requests.row.downloading': 'Đang tải xuống',
+  'lumen.requests.row.downloadingPercent': 'Đang tải xuống {percent}%',
+  'lumen.requests.row.importing': 'Đang nhập vào thư viện',
+  'lumen.requests.row.differentEdition': 'Thư viện có ấn bản khác',
+  'lumen.requests.row.checkingLibrary': 'Đang kiểm tra thư viện',
+  'lumen.requests.row.failed': 'Không lấy được nội dung',
+  'lumen.requests.row.declined': 'Đã từ chối',
+  'lumen.requests.row.cancelled': 'Đã hủy',
+  'lumen.requests.row.unavailable': 'Không có sẵn',
+  'lumen.requests.row.statusUnavailable': 'Không có thông tin trạng thái',
+  'lumen.requests.row.partlyOnServer': 'Có một phần trên {server}',
+  'lumen.people.externalLinks': 'Liên kết bên ngoài',
+  'lumen.people.showMoreBiography': 'Xem thêm tiểu sử',
+  'lumen.people.showLessBiography': 'Thu gọn tiểu sử',
+  'lumen.collectionMetadata.cast': 'Diễn viên',
+  'lumen.collectionMetadata.crew': 'Ê-kíp',
+  'lumen.collectionMetadata.subjectTags': 'Thẻ chủ đề',
+  'lumen.collectionMetadata.loading': 'Đang tải thông tin bộ sưu tập…',
+  'lumen.collectionMetadata.loadFailure': 'Không thể tải thông tin bộ sưu tập.',
+  'lumen.collectionMetadata.partialFailure':
+    'Không thể tải một số thông tin về phim.',
+  'lumen.collectionMetadata.retry': 'Thử lại',
+  'lumen.collectionMetadata.noCredits':
+    'Không có thông tin về diễn viên và ê-kíp.',
+  'lumen.collectionMetadata.noTags': 'Không có thẻ chủ đề.',
+  'lumen.music.ratings': 'Đánh giá',
+  'lumen.music.ratingsFailed': 'Không tải được đánh giá.',
+  'lumen.music.ratingUnavailable': '{source}: tạm thời không có dữ liệu',
+  'lumen.music.ratingScore':
+    '{source}: {score}/{scale} từ {votes} lượt chấm điểm',
+  'lumen.music.noRating': '{source}: chưa có đánh giá',
+  'lumen.music.editionCompare': 'So sánh các ấn bản',
+  'lumen.music.editionRequested': 'Đã gửi yêu cầu cho {title}.',
+  'lumen.music.editionRequestFailed': 'Không gửi được yêu cầu cho ấn bản này.',
+  'lumen.music.editionTrackCount': '{count} bản nhạc',
+  'lumen.music.extraTracks': 'Bản nhạc bổ sung: {tracks}',
+  'lumen.music.missingTracks': 'Bản nhạc còn thiếu: {tracks}',
+  'lumen.music.requestEdition': 'Yêu cầu ấn bản này',
+  'lumen.music.editionMasteringNote':
+    'Khâu hoàn thiện âm thanh (mastering) có thể khác nhau giữa các bản phát hành; chỉ dựa vào danh sách bản nhạc thì không thể xác định chất lượng âm thanh.',
+  'lumen.music.edition.standard': 'Tiêu chuẩn',
+  'lumen.music.edition.deluxe': 'Cao cấp',
+  'lumen.music.edition.remaster': 'Remaster',
+  'lumen.music.edition.expanded': 'Mở rộng',
+  'lumen.music.edition.anniversary': 'Kỷ niệm',
+  'lumen.music.edition.other': 'Khác',
+  'lumen.music.health.button': 'Tình trạng thư viện',
+  'lumen.music.health.title': 'Tình trạng thư viện',
+  'lumen.music.health.loading': 'Đang kiểm tra thư viện nhạc…',
+  'lumen.music.health.loadFailed':
+    'Không tải được thông tin về tình trạng album này trong thư viện.',
+  'lumen.music.health.retry': 'Thử lại',
+  'lumen.music.health.none':
+    'Không tìm thấy sự cố nào chưa xử lý đối với album này.',
+  'lumen.music.health.severity': 'Mức độ nghiêm trọng',
+  'lumen.music.health.status': 'Trạng thái',
+  'lumen.music.health.fixable': 'Có thể tự động khắc phục',
+  'lumen.music.health.starting': 'Đang bắt đầu…',
+  'lumen.music.health.fixAll': 'Khắc phục {count} sự cố bằng Soulseek',
+  'lumen.music.health.started': 'Đã bắt đầu khắc phục {count} sự cố.',
+  'lumen.music.health.failed': 'Không thể bắt đầu sửa lỗi thư viện.',
+  'lumen.music.health.SuspectedTranscode': 'Nghi đã chuyển mã',
+  'lumen.music.health.NonCanonicalVariant': 'Biến thể không chuẩn',
+  'lumen.music.health.TrackNotInTaggedRelease':
+    'Bản nhạc không thuộc bản phát hành ghi trong thẻ',
+  'lumen.music.health.MissingTrackInRelease': 'Thiếu bản nhạc',
+  'lumen.music.health.CorruptedFile': 'Tệp bị hỏng',
+  'lumen.music.health.MissingMetadata': 'Thiếu siêu dữ liệu',
+  'lumen.music.health.MultipleVariants': 'Có nhiều biến thể',
+  'lumen.music.health.WrongDuration': 'Thời lượng không đúng',
+  'lumen.music.health.fixOne': 'Khắc phục 1 sự cố với Soulseek',
+  'lumen.videoRating.critics': 'Giới phê bình trên Rotten Tomatoes',
+  'lumen.videoRating.audience': 'Khán giả trên Rotten Tomatoes',
+  'lumen.videoRating.imdb': 'IMDb',
+  'lumen.videoRating.metacritic': 'Metacritic',
+  'lumen.videoRating.trakt': 'Trakt',
+  'lumen.videoRating.tmdb': 'TMDB',
+  'lumen.videoRating.criticsShort': 'P',
+  'lumen.videoRating.audienceShort': 'K',
+  'lumen.videoRating.heading': 'Điểm đánh giá',
+  'lumen.videoRating.showForTitle': 'Xem điểm đánh giá của {title}',
+  'lumen.videoRating.close': 'Đóng điểm đánh giá',
+  'lumen.videoRating.loading': 'Đang tải điểm đánh giá…',
+  'lumen.videoRating.unavailable': 'Chưa có điểm đánh giá',
+  'lumen.videoRating.loadFailed': 'Không thể tải điểm đánh giá.',
+  'lumen.manageVideo.downloadClient': 'Ứng dụng tải xuống: {name}',
+  'lumen.manageVideo.liveSeeds': 'Nguồn chia sẻ: {count}',
+  'lumen.admin.dest.aurral': 'Dịch vụ Aurral',
+  'lumen.collectors.unavailableSocial':
+    'Để xem đề xuất của nhà sưu tầm, cần bật tính năng liên kết mạng xã hội.',
+  'lumen.music.all': 'Tất cả',
+  'lumen.music.artists': 'Nghệ sĩ',
+  'lumen.music.browseCatalog': 'Duyệt danh mục',
+  'lumen.music.genres': 'Thể loại',
+  'lumen.music.genresArtists': 'Nghệ sĩ thuộc thể loại {genre}',
+  'lumen.music.newReleases': 'Mới phát hành',
+  'lumen.music.noGenreMatches':
+    'Không tìm thấy nghệ sĩ nào thuộc thể loại này.',
+  'lumen.music.noRequests': 'Chưa có yêu cầu nhạc nào.',
+  'lumen.music.noResults': 'Hãy thử tìm nghệ sĩ, album hoặc bài hát khác.',
+  'lumen.music.noResultsTitle': 'Không tìm thấy kết quả',
+  'lumen.music.requestSong': 'Yêu cầu bài hát',
+  'lumen.music.requestTrack': 'Yêu cầu bản nhạc',
+  'lumen.music.requestingTrack': 'Đang gửi yêu cầu…',
+  'lumen.music.requestedSongToast': 'Đã yêu cầu {title}',
+  'lumen.music.requestSongFailed': 'Không thể gửi yêu cầu cho bài hát này.',
+  'lumen.music.requestStatus.searching': 'Đang tìm kiếm',
+  'lumen.music.requestStatus.declined': 'Đã từ chối',
+  'lumen.music.requestStatus.failed': 'Thất bại',
+  'lumen.music.requestStatus.cancelled': 'Đã hủy',
+  'lumen.music.searchPlaceholderAurral': 'Tìm bài hát, album và nghệ sĩ…',
+  'lumen.music.seeAllSongs': 'Xem tất cả bài hát',
+  'lumen.music.shortcuts': 'Lối tắt âm nhạc',
+  'lumen.music.singlesEps': 'Đĩa đơn & EP',
+  'lumen.music.songs': 'Bài hát',
+  'lumen.music.subtitleAurral':
+    'Yêu cầu một album, Aurral sẽ thêm album đó vào thư viện nhạc của bạn.',
+  'lumen.music.topResult': 'Kết quả hàng đầu',
+  'lumen.music.topSongs': 'Bài hát hàng đầu',
+  'lumen.music.trendingArtists': 'Nghệ sĩ đang thịnh hành',
+  'lumen.music.trendingSongs': 'Bài hát đang thịnh hành',
+  'lumen.music.type.album': 'Album',
+  'lumen.music.type.artist': 'Nghệ sĩ',
+  'lumen.music.type.song': 'Bài hát',
+  'lumen.music.viewAll': 'Xem tất cả',
+  'lumen.music.yourRequests': 'Yêu cầu nhạc của bạn',
+  'lumen.requests.openInAurral': 'Mở trong Aurral',
+  'lumen.requests.openTrackRequests': 'Mở yêu cầu bài hát',
+  'lumen.shell.searchMusic': 'Tìm album và nghệ sĩ…',
+  'lumen.songIdentify.unavailable':
+    'Quản trị viên cần kết nối slskdN để có thể nhận diện bài hát.',
+  'lumen.songIdentify.unavailableAurral':
+    'Chưa thể nhận diện bài hát cho đến khi quản trị viên bật tính năng yêu cầu bài hát trong Aurral.',
+  'lumen.trackRequests.unavailable':
+    'Chưa thể yêu cầu bài hát cho đến khi quản trị viên kết nối Aurral hoặc slskdN.',
+  'lumen.trackRequests.unavailableAurral':
+    'Chưa thể yêu cầu bài hát cho đến khi quản trị viên bật tính năng này trong Aurral.',
+  'lumen.podcasts.allCategories': 'Tất cả',
+  'lumen.podcasts.becauseGenre': 'Thêm podcast thuộc thể loại {genre}',
+  'lumen.podcasts.categories': 'Danh mục',
+  'lumen.podcasts.downloadingNow': 'Đang tải xuống',
+  'lumen.podcasts.downloads': 'Nội dung tải xuống',
+  'lumen.podcasts.followFailed': 'Không thể theo dõi podcast này.',
+  'lumen.podcasts.followHelpPreview':
+    'Khi theo dõi, podcast sẽ được thêm vào danh sách của bạn, 3 tập mới nhất sẽ được tải xuống và các tập mới sẽ tự tải khi phát hành. Bạn cũng có thể chỉ tải những tập mình muốn.',
+  'lumen.podcasts.followTitle': 'Theo dõi {title}?',
+  'lumen.podcasts.followedToast': 'Đang theo dõi {title}',
+  'lumen.podcasts.inYourPodcasts': 'Trong danh sách podcast của bạn',
+  'lumen.podcasts.newEpisodes': 'Tập mới',
+  'lumen.podcasts.notSetUp': 'Podcast chưa được thiết lập',
+  'lumen.podcasts.notSetUpHelp':
+    'Cần có thư viện podcast trong Audiobookshelf.',
+  'lumen.podcasts.searchPlaceholder2': 'Tìm podcast theo tên hoặc chủ đề…',
+  'lumen.podcasts.sections': 'Các mục podcast',
+  'lumen.podcasts.subscribeBody':
+    '3 tập mới nhất sẽ được tải xuống ngay, còn các tập mới sẽ tự tải khi phát hành. Bạn có thể chọn tải các tập cũ sau.',
+  'lumen.podcasts.title': 'Podcast',
+  'lumen.podcasts.topInGenre': 'Hàng đầu trong thể loại {genre}',
+  'lumen.podcasts.topPodcasts': 'Podcast hàng đầu',
+  'lumen.podcasts.unavailable': 'Không thể tải podcast',
+  'lumen.podcasts.waiting': 'Đang chờ',
+  'lumen.podcasts.welcomeBody':
+    'Theo dõi một chương trình để tự động tải các tập mới. Hãy tìm kiếm ở trên hoặc xem bảng xếp hạng bên dưới.',
+  'lumen.podcasts.welcomeTitle': 'Tìm nội dung để nghe',
+  'lumen.podcasts.yourShows': 'Chương trình của bạn',
+  'lumen.music.discover': 'Khám phá',
+  'lumen.music.activity': 'Hoạt động',
+  'lumen.podcasts.openAbs': 'Mở Audiobookshelf',
+  'lumen.podcasts.inLibrary': 'Có trong thư viện podcast của bạn',
+  'lumen.podcasts.episodeCount': '{count} tập',
+  'lumen.podcasts.followingShort': 'Đang theo dõi',
+  'lumen.podcasts.downloadedShort': 'Đã tải {count} tập',
+  'lumen.podcasts.keepTyping': 'Nhập thêm để tìm podcast.',
+  'lumen.podcasts.tryAnother': 'Thử tên hoặc chủ đề khác.',
+  'lumen.podcasts.moreShows': 'Chương trình khác',
+  'lumen.podcasts.shows': 'Chương trình',
+  'lumen.podcasts.openShow': 'Mở chương trình',
+  'lumen.podcasts.openShowInAbs': 'Mở {title} trong Audiobookshelf',
+  'lumen.podcasts.empty': 'Chưa có podcast',
+  'lumen.podcasts.emptyHelp2':
+    'Tìm chương trình trong mục Khám phá hoặc dùng ô tìm kiếm. Khi bạn theo dõi, các tập mới sẽ tự động được tải xuống.',
+  'lumen.podcasts.filterShows': 'Lọc chương trình của bạn',
+  'lumen.podcasts.sortAdded': 'Mới thêm',
+  'lumen.podcasts.sortTitle': 'Tiêu đề',
+  'lumen.podcasts.noShowMatch':
+    'Không có chương trình nào của bạn khớp với bộ lọc.',
+  'lumen.podcasts.nothingDownloading': 'Không có tập nào đang tải',
+  'lumen.podcasts.nothingDownloadingHelp':
+    'Các tập bạn chọn tải và các tập mới của chương trình bạn theo dõi sẽ xuất hiện ở đây trong khi tải xuống.',
+  'lumen.podcasts.downloadingCount': 'Đang tải {count} tập',
+  'lumen.podcasts.played': 'Đã nghe',
+  'lumen.podcasts.moreFailed': 'Không thể tải thêm tập.',
+  'lumen.podcasts.alreadyHaveAll': 'Bạn đã có đủ các tập',
+  'lumen.podcasts.queued': 'Đang tải {count} tập',
+  'lumen.podcasts.getAllFailed': 'Không thể tải các tập xuống.',
+  'lumen.podcasts.notInFeed': 'Tập đó không còn trong nguồn cấp',
+  'lumen.podcasts.alreadyHave': 'Bạn đã có tập đó',
+  'lumen.podcasts.queuedOne': 'Đang tải 1 tập',
+  'lumen.podcasts.getFailed': 'Không thể tải tập đó xuống.',
+  'lumen.podcasts.removePlayedOn':
+    'Mỗi tập đã nghe sẽ bị xóa khi có 4 tập mới hơn, trừ khi vẫn có người đang nghe tập đó',
+  'lumen.podcasts.removePlayedOff': 'Các tập đã nghe sẽ được giữ lại',
+  'lumen.podcasts.autoFailed': 'Không thể thay đổi tùy chọn đó.',
+  'lumen.podcasts.removedShowToast': 'Đã gỡ {title}',
+  'lumen.podcasts.unfollowedToast': 'Đã ngừng theo dõi {title}',
+  'lumen.podcasts.removedFromShowsToast': 'Đã gỡ {title}',
+  'lumen.podcasts.removeFailed': 'Không thể gỡ podcast.',
+  'lumen.podcasts.back': 'Quay lại mục Podcast',
+  'lumen.podcasts.oneDownloaded': 'Đã tải xuống 1 tập',
+  'lumen.podcasts.downloadedCount': 'Đã tải xuống {count} tập',
+  'lumen.podcasts.listen': 'Nghe trên Audiobookshelf',
+  'lumen.podcasts.following': 'Đang theo dõi',
+  'lumen.podcasts.removeFromShows': 'Gỡ khỏi danh sách của tôi',
+  'lumen.podcasts.followHelpOn':
+    'Các tập mới sẽ tự động được tải xuống khi phát hành. Nhấn Đang theo dõi để dừng.',
+  'lumen.podcasts.followHelpOff':
+    'Theo dõi để tải xuống các tập mới khi phát hành.',
+  'lumen.podcasts.removePlayed': 'Xóa các tập đã nghe hết',
+  'lumen.podcasts.removePlayedHelp':
+    'Tập đã có người nghe hết sẽ bị xóa khi tải đủ 4 tập mới hơn. Tập chưa ai nghe hết hoặc vẫn có người đang nghe sẽ được giữ lại.',
+  'lumen.podcasts.episodes': 'Các tập',
+  'lumen.podcasts.noEpisodes': 'Chưa tải tập nào. Hãy chọn tập bên dưới.',
+  'lumen.podcasts.moreEpisodes': 'Các tập khác có thể tải',
+  'lumen.podcasts.getLatest': 'Tải {count} tập mới nhất',
+  'lumen.podcasts.getAll': 'Tải cả {count} tập',
+  'lumen.podcasts.removePlayedTitle': 'Xóa các tập đã nghe hết của {title}?',
+  'lumen.podcasts.removePlayedBody':
+    'Tập đã có người nghe hết sẽ bị xóa khỏi Audiobookshelf khi tải đủ 4 tập mới hơn, trừ khi vẫn có người khác đang nghe tập đó. Bạn có thể tải lại các tập đã xóa từ danh sách bên dưới.',
+  'lumen.podcasts.turnOn': 'Bật',
+  'lumen.podcasts.getAllTitle': 'Tải cả {count} tập?',
+  'lumen.podcasts.getAllBody':
+    'Tất cả các tập của {title} chưa có trên Audiobookshelf sẽ được tải xuống, bắt đầu từ tập mới nhất. Nếu podcast có nhiều tập, quá trình này có thể mất nhiều thời gian và tốn nhiều dung lượng.',
+  'lumen.podcasts.getAllConfirm': 'Tải tất cả',
+  'lumen.podcasts.unfollowTitle': 'Bỏ theo dõi {title}?',
+  'lumen.podcasts.unfollowLastBody':
+    'Không còn ai khác theo dõi podcast này, nên podcast và các tập đã tải sẽ bị xóa khỏi Audiobookshelf đối với tất cả mọi người.',
+  'lumen.podcasts.unfollowSharedBody':
+    'Podcast sẽ bị gỡ khỏi danh sách của bạn. Vì vẫn có người khác theo dõi nên podcast sẽ được giữ lại trên Audiobookshelf.',
+  'lumen.podcasts.unfollowRemove': 'Bỏ theo dõi và gỡ',
+  'lumen.podcasts.removeFromShowsTitle': 'Gỡ {title} khỏi danh sách của bạn?',
+  'lumen.podcasts.removeLastBody':
+    'Không ai khác có podcast này trong danh sách, nên podcast và các tập đã tải sẽ bị xóa khỏi Audiobookshelf đối với tất cả mọi người.',
+  'lumen.podcasts.removeSharedBody':
+    'Podcast này vẫn có trong danh sách của người khác nên sẽ được giữ lại trên Audiobookshelf.',
+  'lumen.podcasts.removeConfirm': 'Gỡ',
+  'lumen.podcasts.noFeed': 'Thiếu liên kết đến podcast này.',
+  'lumen.podcasts.notInLibraryAskAdmin':
+    'Podcast này chưa có trong danh sách của bạn. Người quản lý podcast có thể theo dõi giúp bạn.',
+  'lumen.podcasts.feedFailed': 'Không thể tải podcast này.',
+  'lumen.podcasts.addedNoDownloads':
+    'Đã thêm {title}, nhưng chưa thể bắt đầu tải các tập. Hãy thử lại trên trang của podcast.',
+  'lumen.podcasts.followedNoDownloads':
+    'Đã theo dõi {title}, nhưng chưa thể bắt đầu tải các tập đầu tiên. Hãy chọn các tập đó trong danh sách.',
+  'lumen.podcasts.notInYourPodcasts': 'Chưa có trong danh sách podcast của bạn',
+  'lumen.podcasts.cannotSubscribe': 'Nhờ quản trị viên thêm podcast này',
+  'lumen.podcasts.getAllEpisodes': 'Tải tất cả các tập',
+  'lumen.podcasts.latestEpisodes': 'Các tập mới nhất',
+  'lumen.podcasts.getAllPreviewBody':
+    'Podcast sẽ được thêm và tất cả tập sẽ được tải xuống Audiobookshelf. Các tập mới chỉ tự tải xuống nếu bạn theo dõi podcast. Podcast có nhiều tập có thể mất nhiều thời gian tải và chiếm nhiều dung lượng.',
+  'lumen.music.player.shelf': 'Ứng dụng Shelf',
+  'lumen.music.playOpensIn': 'Phát bằng: {app}',
+  'lumen.music.player.aurralHelp':
+    'Mở bài hát hoặc album trong Aurral. Mỗi lần nhấn Phát, Lumen dùng lại cùng một tab Aurral để nhạc tiếp tục phát trong lúc bạn duyệt.',
+  'lumen.music.player.aurralMissing':
+    'Aurral chưa có địa chỉ web trong SeerrNG.',
+  'lumen.music.player.plexHelp':
+    'Tìm bài hát hoặc album trong Plex và dùng lại cùng một tab.',
+  'lumen.music.player.shelfHelp':
+    'Ứng dụng Shelf trên điện thoại. Sẽ khả dụng khi ứng dụng hỗ trợ mở liên kết.',
+  'lumen.music.whenYouPressPlay': 'Khi bạn nhấn Phát',
+  'lumen.music.playHandoff':
+    'Lumen mở các bài hát bạn có trong ứng dụng nghe nhạc của bạn. Tùy chọn này được lưu theo tài khoản.',
+  'lumen.music.musicApp': 'Ứng dụng nghe nhạc',
+  'lumen.music.comingSoon': 'Sắp ra mắt',
+  'lumen.music.previews': 'Đoạn nghe thử 30 giây',
+  'lumen.music.previewsHelp':
+    'Nghe thử những bài hát bạn chưa có trước khi thêm vào thư viện.',
+  'lumen.music.pausePreview': 'Tạm dừng nghe thử {title}',
+  'lumen.music.playPreview': 'Nghe thử {title}',
+  'lumen.music.noPreview': 'Bài hát này không có đoạn nghe thử',
+  'lumen.music.preview30': 'Đoạn nghe thử 30 giây',
+  'lumen.music.previewPlayer': 'Trình phát đoạn nghe thử',
+  'lumen.music.previewWord': 'Nghe thử',
+  'lumen.music.previewProgress': 'Tiến độ phát đoạn nghe thử',
+  'lumen.music.closePreview': 'Đóng đoạn nghe thử',
+  'lumen.music.playIn': 'Phát {title} trong {app}',
+  'lumen.music.play': 'Phát',
+  'lumen.common.done': 'Xong',
+  'lumen.music.downloaded': 'Đã tải xuống',
+  'lumen.music.queued': 'Đang chờ tải',
+  'lumen.music.yourRequest': 'Đã yêu cầu',
+  'lumen.music.sort.artist': 'Nghệ sĩ',
+  'lumen.music.sort.album': 'Album',
+  'lumen.music.sort.released': 'Ngày phát hành',
+  'lumen.music.sort.plays': 'Phát nhiều nhất',
+  'lumen.music.sortBy': 'Sắp xếp',
+  'lumen.music.libraryFilter': 'Lọc',
+  'lumen.music.libraryFilterAlbums': 'Album, nghệ sĩ hoặc bài hát',
+  'lumen.music.libraryFilterArtists': 'Tên nghệ sĩ',
+  'lumen.music.albumTotal': '{count} album',
+  'lumen.music.artistTotal': '{count} nghệ sĩ',
+  'lumen.music.openInAurral': 'Mở trong Aurral',
+  'lumen.music.libraryUnavailable': 'Không thể tải thư viện của bạn',
+  'lumen.music.libraryNoMatch':
+    'Không có mục nào trong thư viện của bạn khớp với “{filter}”.',
+  'lumen.music.libraryEmpty': 'Thư viện của bạn chưa có gì.',
+  'lumen.music.activityUnavailable': 'Không thể tải thông tin tải xuống',
+  'lumen.music.downloadingNow': 'Đang tải xuống',
+  'lumen.music.nothingDownloading': 'Hiện không có mục nào đang tải xuống.',
+  'lumen.music.upNext': 'Sắp tải xuống ({count})',
+  'lumen.music.queueEmpty': 'Không có mục nào đang chờ.',
+  'lumen.music.moreQueued': 'Còn {count} mục nữa đang chờ sau các mục này.',
+  'lumen.music.failedDownloads': 'Tải xuống thất bại ({count})',
+  'lumen.music.recentlyDownloaded': 'Đã tải xuống gần đây',
+  'lumen.music.showAllCount': 'Xem tất cả {count} mục',
+  'lumen.music.nothingYet': 'Chưa có gì.',
+  'lumen.music.playlist': 'Danh sách phát',
+  'lumen.music.ownedOfTotal':
+    'Thư viện của bạn có {owned} trên tổng số {total} bài hát',
+  'lumen.music.songsOwned': 'Bài hát đã có',
+  'lumen.music.libraryMoreFailed': 'Không thể tải thêm.',
+  'lumen.music.getAlbumNamed': 'Lấy {title}',
+  'lumen.music.get': 'Lấy',
+  'lumen.music.searchResults': 'Kết quả tìm kiếm',
+  'lumen.music.keepTyping': 'Nhập tiếp để tìm kiếm…',
+  'lumen.music.noResultsFor': 'Không tìm thấy kết quả cho “{query}”',
+  'lumen.music.noResultsHelp':
+    'Kiểm tra chính tả hoặc thử chỉ nhập tên nghệ sĩ hay tên bài hát.',
+  'lumen.music.recentSearches': 'Tìm kiếm gần đây',
+  'lumen.music.showingResultsFor': 'Đang hiển thị kết quả cho “{query}”',
+  'lumen.music.searchDegraded':
+    'Tính năng tìm kiếm nghệ sĩ và album hiện bị hạn chế, nên có thể thiếu một số kết quả.',
+  'lumen.music.openPlaylist': 'Mở danh sách phát này',
+  'lumen.music.importThisPlaylist': 'Nhập danh sách phát này',
+  'lumen.music.fromYourLink': 'Từ liên kết của bạn',
+  'lumen.music.type.playlist': 'Danh sách phát',
+  'lumen.music.moreSongs': 'Thêm bài hát',
+  'lumen.music.inYourLibrary': 'Có trong thư viện của bạn',
+  'lumen.music.sections': 'Các mục âm nhạc',
+  'lumen.music.library': 'Thư viện',
+  'lumen.music.downloadingCount': 'Đang tải xuống {count} mục',
+  'lumen.music.clearRecent': 'Xóa',
+  'lumen.music.yourGenres': 'Thể loại của bạn',
+  'lumen.music.madeForYou': 'Dành riêng cho bạn trên Aurral',
+  'lumen.music.madeForYouHelp':
+    'Các bản mix dành cho bạn, Discover Weekly và Release Radar đều có trên Aurral và tự tải xuống các bài hát trong từng danh sách.',
+  'lumen.music.getMissingSongs': 'Lấy {count} bài hát còn thiếu',
+  'lumen.music.getSingle': 'Lấy đĩa đơn',
+  'lumen.music.getEp': 'Lấy EP',
+  'lumen.music.getAlbum': 'Tải album',
+  'lumen.music.trackAlreadyOwned': '{title} đã có trong thư viện.',
+  'lumen.music.trackRequested': 'Đã gửi yêu cầu thêm {title}.',
+  'lumen.music.requestTrackFailed': 'Không thể gửi yêu cầu thêm bài hát này.',
+  'lumen.music.songCount': '{count} bài hát',
+  'lumen.music.songIsOnAlbum': 'Bài hát này có trong album {album}',
+  'lumen.music.anotherEditionOf': 'Một phiên bản khác của {album}',
+  'lumen.music.coveredPromptTitle':
+    'Bạn sẽ có những bài hát này từ album {album}. Vẫn tải chứ?',
+  'lumen.music.coveredPromptBody':
+    'Nếu tải, các bài hát này sẽ được tải thêm một lần nữa.',
+  'lumen.music.getAnyway': 'Vẫn tải',
+  'lumen.music.playAlbum': 'Phát album',
+  'lumen.music.partlyOwned': 'Đã có một phần trong thư viện',
+  'lumen.music.moreByArtist': 'Xem thêm của {name}',
+  'lumen.music.more': 'Thêm',
+  'lumen.music.getting': 'Đang tải…',
+  'lumen.music.getSong': 'Tải bài hát',
+  'lumen.music.partOwned': '{owned} trên {total} bài hát',
+  'lumen.music.getSongOnlyHelp':
+    'Tải bài hát này. Khi tải xong, nút sẽ chuyển thành Phát.',
+  'lumen.music.seeAlbumsAndSongs': 'Xem album và bài hát',
+  'lumen.music.retryToast': 'Đang gửi lại yêu cầu thêm {title}',
+  'lumen.music.retryFailed': 'Không thể gửi lại yêu cầu. Hãy thử lại sau.',
+  'lumen.common.tryAgain': 'Thử lại',
+  'lumen.common.cancel': 'Hủy',
+  'lumen.music.readMore': 'Đọc thêm',
+  'lumen.music.unfollow': 'Bỏ theo dõi',
+  'lumen.music.follow': 'Theo dõi',
+  'lumen.music.fromPlaylist': 'Từ {name}',
+  'lumen.music.fromAMix': 'Từ một bản phối',
+  'lumen.music.playlistRequested': 'Đang tải {count} bài hát',
+  'lumen.music.playlistRequestFailed':
+    'Không thể gửi yêu cầu thêm các bài hát này.',
+  'lumen.music.playlistUnavailable': 'Không thể tải danh sách phát này',
+  'lumen.music.getAllSongs': 'Tải cả {count} bài hát',
+  'lumen.music.getMissingSong': 'Tải bài hát còn thiếu',
+  'lumen.music.playInAurral': 'Phát trong Aurral',
+  'lumen.music.playlistFilter': 'Hiện bài hát',
+  'lumen.music.notInLibrary': 'Chưa có trong thư viện',
+  'lumen.music.onTheWay': 'Sắp có',
+  'lumen.music.showMoreSongs': 'Hiện thêm {count} bài',
+  'lumen.music.getPlaylistTitleOne': 'Tải 1 bài hát?',
+  'lumen.music.getPlaylistTitle': 'Tải {count} bài hát?',
+  'lumen.music.getPlaylistSongsBody':
+    'Aurral tải lần lượt từng bài hát. Bạn có thể theo dõi tiến độ trong mục Hoạt động.',
+  'lumen.music.getThem': 'Tải các bài hát',
+  'lumen.music.recommended': 'Đề xuất cho bạn',
+  'lumen.music.because': 'Vì bạn có nhạc của {artist}',
+  'lumen.music.becauseYouListen': 'Vì bạn nghe nhạc của {artist}',
+  'lumen.music.playlistsToExplore': 'Danh sách phát để khám phá',
+  'lumen.music.playlistGenre': 'Thể loại của danh sách phát',
+  'lumen.music.since': 'Từ năm {year}',
+  'lumen.music.releaseCount': '{count} bản phát hành',
+  'lumen.music.ownedAlbumsPartly':
+    'Bạn có {owned} trên tổng số {total} album, trong đó {partly} album chưa đủ bài',
+  'lumen.music.getMissingReleases': 'Tải {count} bản phát hành còn thiếu',
+  'lumen.music.getAllReleasesTitle': 'Tải tất cả bản phát hành của {name}?',
+  'lumen.music.getAllPlanBody':
+    'Yêu cầu thêm {releases} của {name} sẽ được gửi.',
+  'lumen.music.aurralOneAfterAnother': 'Aurral sẽ tải lần lượt từng bản.',
+  'lumen.music.oneAlbum': '1 album',
+  'lumen.music.albumCount': '{count} album',
+  'lumen.music.oneSingleOrEp': '1 đĩa đơn hoặc EP',
+  'lumen.music.singlesEpsCount': '{count} đĩa đơn và EP',
+  'lumen.music.albumsAndSmaller': '{albums} và {smaller}',
+  'lumen.music.followingToast':
+    'Đang theo dõi {name}: bản phát hành mới sẽ được tự động tải xuống',
+  'lumen.music.followingHelp':
+    'Album và đĩa đơn mới của {name} sẽ được tự động tải xuống. Nhấn Đang theo dõi để dừng.',
+  'lumen.music.followHelp2':
+    'Theo dõi để tự động tải album và đĩa đơn mới ngay khi phát hành.',
+  'lumen.music.ownedAlbums': 'Bạn có {owned} trên tổng số {total} album',
+  'lumen.music.followingLabel': 'Đang theo dõi',
+  'lumen.music.onAlbumAndMoreReason':
+    'Có trong {title} và {count} bản phát hành khác',
+  'lumen.music.onAlbumReason': 'Có trong {title}',
+  'lumen.music.editionOfReason': 'Ấn bản khác của {title}',
+  'lumen.music.promoReason': 'Bản phát hành quảng bá',
+  'lumen.music.openRelease': 'Mở {title}',
+  'lumen.music.otherReleases': 'Bản thu trực tiếp, tuyển tập và các bản khác',
+  'lumen.music.showOtherReleases': 'Hiện {count} ấn bản khác và đĩa đơn',
+  'lumen.music.hideOtherReleases': 'Ẩn các ấn bản khác và đĩa đơn',
+  'lumen.music.otherEditionsTitle': 'Ấn bản khác và đĩa đơn',
+  'lumen.music.hiddenEditions': 'Ấn bản khác',
+  'lumen.music.hiddenCovered': 'Bài hát đã có trong các album',
+  'lumen.music.hiddenUnofficial': 'Bản phát hành quảng bá và không chính thức',
+  'lumen.music.failedNoGoodMatch':
+    'Không tìm thấy kết quả phù hợp trên {sources}',
+  'lumen.music.failedNotFound': 'Không tìm thấy trên {sources}',
+  'lumen.music.getAllFailed': 'Không thể gửi yêu cầu thêm các bản phát hành.',
+  'lumen.music.requestedSongs': 'Đang tải {count} bài hát',
+  'lumen.music.requestedReleases': 'Đang lấy {count} bản phát hành',
+  'lumen.music.someRequestsFailed': 'Không thể gửi {count} yêu cầu.',
+  'lumen.music.getAllPlanFailed':
+    'Không xác định được nên lấy những bản phát hành nào. Hãy thử lại.',
+  'lumen.music.getAllPlanning':
+    'Đang tìm những bản phát hành có bài hát bạn chưa có…',
+  'lumen.music.skippedCoveredOrUnofficial':
+    'Đã bỏ qua {count} bản phát hành: các bài hát đã có trong bản khác hoặc bản phát hành không chính thức.',
+  'lumen.music.getAllNothingNew':
+    'Không có gì mới để yêu cầu: bạn sẽ có đủ tất cả các bài hát.',
+  'lumen.music.oneExtraSong': 'Thêm 1 bài hát',
+  'lumen.music.extraSongsCount': 'Thêm {count} bài hát',
+  'lumen.music.listOfThree': '{first}, {second} và {third}',
+  'lumen.music.unfollowedToast': 'Đã bỏ theo dõi {name}',
+  'lumen.music.followFailed': 'Không thể cập nhật trạng thái theo dõi.',
+  'lumen.music.getSinglesEps': 'Lấy {count} đĩa đơn và EP',
+  'lumen.music.getMoreSongs': 'Lấy thêm {count} bài hát',
+  'lumen.music.artistUnavailable': 'Không tải được thông tin nghệ sĩ này',
+  'lumen.music.unknownArtist': 'Nghệ sĩ chưa rõ tên',
+  'lumen.music.allAlbumsOwned': 'Thư viện của bạn đã có đủ album',
+  'lumen.music.requestingProgress': 'Đang gửi yêu cầu: {done}/{total}',
+  'lumen.music.everythingHad':
+    'Toàn bộ nhạc của {name} đã có trong thư viện hoặc sắp được thêm vào.',
+  'lumen.music.artistIncomplete':
+    'Danh mục chưa trả về dữ liệu cho nghệ sĩ này',
+  'lumen.music.artistIncompleteHelp':
+    'Album và bài hát thường xuất hiện trong vòng một phút.',
+  'lumen.music.seeAllCount': 'Xem tất cả ({count})',
+  'lumen.music.unfollowTitle': 'Bỏ theo dõi {name}?',
+  'lumen.music.unfollowBody':
+    'Các bản phát hành mới sẽ không được tải xuống nữa. Nhạc bạn đã có vẫn nằm trong thư viện.',
+  'lumen.music.getSongsTitle': 'Lấy thêm bài hát của {name}?',
+  'lumen.music.getSinglesTitle': 'Lấy các đĩa đơn và EP của {name}?',
+  'lumen.music.fansAlsoLike': 'Người hâm mộ cũng thích',
+  'lumen.common.loading': 'Đang tải…',
+  'lumen.quickRequest.cancel': 'Hủy',
+  'lumen.request.couldNotRequestTitle': 'Không thể gửi yêu cầu cho {title}.',
+  'lumen.request.failed': 'Gửi yêu cầu thất bại',
+  'lumen.collectors.offTitle':
+    'Tính năng Tuyển chọn của nhà sưu tầm chưa được bật ở đây',
+  'lumen.collectors.backToMusic': 'Về mục Âm nhạc',
+  'lumen.playlist.subtitle':
+    'Dán liên kết danh sách phát để xem bạn đã có những bài nào và lấy các bài còn lại. Liên kết Deezer mở được ngay; với Spotify, bạn cần kết nối một lần trước khi mở.',
+  'lumen.playlist.connectFirst':
+    'Hãy kết nối Spotify bằng nút phía trên rồi thử lại.',
+  'lumen.playlist.linkPlaceholder':
+    'https://www.deezer.com/playlist/… hoặc Spotify / YouTube',
+  'lumen.servarr.keepAvailabilityInSync': 'Luôn đồng bộ trạng thái có sẵn',
+  'lumen.servarr.musicAndTracks': 'Âm nhạc và bản nhạc',
+  'lumen.nav.podcasts': 'Podcast',
+  'lumen.shell.searchPodcasts': 'Tìm podcast…',
+  'lumen.shell.searchSongs': 'Tìm bài hát, album và nghệ sĩ…',
+  'lumen.admin.home.general': 'Chung',
+  'lumen.admin.home.requestsDiscovery': 'Yêu cầu và khám phá',
+  'lumen.admin.home.mediaServersReaders': 'Máy chủ phương tiện và trình đọc',
+  'lumen.admin.home.indexersDownloads': 'Indexer và tải xuống',
+  'lumen.admin.home.booksAudiobooksComics': 'Sách, sách nói và truyện tranh',
+  'lumen.admin.home.softwareGames': 'Phần mềm và trò chơi',
+  'lumen.admin.home.system': 'Hệ thống',
+  'lumen.tv.monitorFutureSeasons': 'Tự động tải các mùa mới',
+  'lumen.tv.monitorFutureSeasonsHelp':
+    'Theo dõi các mùa mới trong Sonarr sau khi gửi yêu cầu này.',
+  'lumen.bookDetail.quotaLoading': 'Đang kiểm tra hạn mức yêu cầu sách…',
+  'lumen.bookDetail.quotaReached': 'Bạn đã dùng hết hạn mức yêu cầu sách.',
+  'lumen.bookDetail.quotaRemaining':
+    'Còn {remaining}/{limit} lượt yêu cầu sách.',
+  'lumen.bookDetail.quotaPeriod': 'Chu kỳ hạn mức: {days} ngày.',
+  'lumen.bookDetail.quotaLoadFailure':
+    'Không thể kiểm tra hạn mức yêu cầu sách. Hãy thử lại trước khi gửi yêu cầu.',
+  'lumen.bookDetail.recheckQuota': 'Kiểm tra lại hạn mức',
+  'lumen.bulkBooks.requestBibliography': 'Yêu cầu toàn bộ tác phẩm',
+  'lumen.bookDetail.viewRequestFormat': 'Xem yêu cầu ({format})',
+  'lumen.manageBook.title': 'Quản lý sách',
+  'lumen.manageBook.requests': 'Yêu cầu',
+  'lumen.manageBook.bothFormats': 'Sách điện tử và sách nói',
+  'lumen.manageBook.unknownRequester': 'Không rõ người yêu cầu',
+  'lumen.manageBook.viewRequest': 'Xem yêu cầu',
+  'lumen.manageBook.noRequests': 'Không có yêu cầu nào đang hoạt động.',
+  'lumen.manageBook.downloads': 'Tải xuống',
+  'lumen.manageBook.downloading': 'Đang tải xuống',
+  'lumen.manageBook.noDownloads': 'Không có lượt tải nào đang diễn ra.',
+  'lumen.manageBook.openEbookService': 'Mở sách điện tử trong Bookshelf',
+  'lumen.manageBook.openAudiobookService': 'Mở sách nói trong Bookshelf',
+  'lumen.manageBook.services': 'Dịch vụ',
+  'lumen.manageBook.library': 'Thư viện đã xác minh',
+  'lumen.manageBook.libraryPlan': 'phương án xử lý thư viện đã xác minh',
+  'lumen.manageBook.libraryFailed': 'Không thể xác minh các bản sách',
+  'lumen.manageBook.retry': 'Kiểm tra lại',
+  'lumen.manageBook.remove': 'Xóa khỏi thư viện',
+  'lumen.manageBook.confirmRemove': 'Xóa các bản sách?',
+  'lumen.manageBook.confirmRemoveBody':
+    'Các bản sách đã xác minh và tệp tương ứng sẽ bị xóa vĩnh viễn. Không thể hoàn tác thao tác này.',
+  'lumen.manageBook.keep': 'Giữ lại các bản sách',
+  'lumen.manageBook.removed': 'Đã xóa các bản sách đã xác minh.',
+  'lumen.manageBook.removeFailed':
+    'Không thể xóa các bản sách đã xác minh. Hãy làm mới phương án xử lý rồi thử lại.',
+  'lumen.manageBook.noCopies':
+    'Không tìm thấy bản sách nào đã được xác minh trên các dịch vụ.',
+  'lumen.manageBook.checking': 'Đang kiểm tra các dịch vụ sách đã cấu hình…',
+  'lumen.manageBook.close': 'Đóng',
+  'lumen.manageMedia.type.book': 'Sách',
+  'lumen.manageMedia.type.music': 'Âm nhạc',
+  'lumen.manageMedia.type.comic': 'Truyện tranh',
+  'lumen.manageMedia.type.magazine': 'Tạp chí',
+  'lumen.manageMedia.title.book': 'Quản lý sách',
+  'lumen.manageMedia.title.music': 'Quản lý âm nhạc',
+  'lumen.manageMedia.title.comic': 'Quản lý truyện tranh',
+  'lumen.manageMedia.title.magazine': 'Quản lý tạp chí',
+  'lumen.manageMedia.openService': 'Mở dịch vụ đã cấu hình',
+  'lumen.manageMedia.libraryPlan': 'kế hoạch thư viện đã xác minh',
+  'lumen.manageMedia.libraryFailed':
+    'Không thể xác minh các bản sao phương tiện',
+  'lumen.manageMedia.remove': 'Xóa khỏi thư viện',
+  'lumen.manageMedia.confirmRemove': 'Xóa các bản sao của {media}?',
+  'lumen.manageMedia.confirmRemoveBody':
+    'Thao tác này sẽ xóa vĩnh viễn các bản sao đã xác minh của {media} cùng các tệp tương ứng. Không thể hoàn tác.',
+  'lumen.manageMedia.keep': 'Giữ bản sao',
+  'lumen.manageMedia.removed': 'Đã xóa các bản sao đã xác minh của {media}.',
+  'lumen.manageMedia.removeFailed':
+    'Không thể xóa các bản sao đã xác minh của {media}. Hãy làm mới kế hoạch rồi thử lại.',
+  'lumen.manageMedia.noCopies':
+    'Không tìm thấy bản sao đã xác minh nào trên các dịch vụ.',
+  'lumen.manageMedia.checking':
+    'Đang kiểm tra các dịch vụ phương tiện đã cấu hình…',
+  'lumen.manageMedia.close': 'Đóng',
+  'lumen.manageMedia.deleteRequest': 'Xóa yêu cầu',
+  'lumen.manageMedia.deleteRequestTitle': 'Xóa mục yêu cầu?',
+  'lumen.manageMedia.deleteRequestBody':
+    'Thao tác này sẽ hủy các tác vụ đang chạy nếu có thể và xóa vĩnh viễn mục yêu cầu cùng lịch sử của mục đó.',
+  'lumen.manageMedia.keepRequest': 'Giữ yêu cầu',
+  'lumen.manageMedia.requestDeleted': 'Đã xóa mục yêu cầu.',
+  'lumen.manageMedia.requestDeleteFailed': 'Không thể xóa mục yêu cầu này.',
+  'lumen.bookRecommendations.seriesPart': '{series} #{position}',
+  'lumen.setup.step.defaults': 'Mặc định cho người dùng mới',
+  'lumen.setup.libraryCount': '{count} thư viện',
+  'lumen.mediaServerSavedItem.addButton': 'Thêm vào {list} trên {server}',
+  'lumen.mediaServerSavedItem.addLabel':
+    'Thêm {title} vào {list} trên {server}',
+  'lumen.mediaServerSavedItem.added': 'Đã thêm vào {list} trên {server}',
+  'lumen.mediaServerSavedItem.changeNotConfirmed':
+    'Không thể xác nhận thay đổi khi lưu.',
+  'lumen.mediaServerSavedItem.favorites': 'Yêu thích',
+  'lumen.mediaServerSavedItem.linkAccount': 'Liên kết tài khoản {server}',
+  'lumen.mediaServerSavedItem.linkHelp':
+    'Hãy liên kết tài khoản {server} của bạn trước khi lưu loạt phim này.',
+  'lumen.mediaServerSavedItem.loadFailed':
+    'Không thể tải trạng thái lưu trên {server}.',
+  'lumen.mediaServerSavedItem.loadingButton': 'Đang tải {list}…',
+  'lumen.mediaServerSavedItem.loadingLabel': 'Đang tải {list} trên {server}',
+  'lumen.mediaServerSavedItem.missingHelp':
+    'Loạt phim này không có trong danh mục {server} mà bạn có quyền truy cập.',
+  'lumen.mediaServerSavedItem.notInCatalog':
+    'Không có trong danh mục {server} mà bạn có quyền truy cập.',
+  'lumen.mediaServerSavedItem.removeButton': 'Xóa khỏi {list} trên {server}',
+  'lumen.mediaServerSavedItem.removeLabel':
+    'Xóa {title} khỏi {list} trên {server}',
+  'lumen.mediaServerSavedItem.removed': 'Đã xóa khỏi {list} trên {server}',
+  'lumen.mediaServerSavedItem.retryBeforeChange':
+    'Không thể xác nhận trạng thái lưu trên {server}. Hãy kiểm tra lại trước khi thay đổi.',
+  'lumen.mediaServerSavedItem.retryButton': 'Kiểm tra lại trạng thái lưu',
+  'lumen.mediaServerSavedItem.retryHelp':
+    'Thao tác này chỉ kiểm tra trạng thái lưu hiện tại, không lặp lại thao tác thêm hoặc xóa.',
+  'lumen.mediaServerSavedItem.retryLabel':
+    'Kiểm tra lại trạng thái {list} trên {server}',
+  'lumen.mediaServerSavedItem.saveHelp':
+    'Lưu toàn bộ loạt phim này vào {list} của bạn trên {server}. Thao tác này không thay đổi Danh sách muốn xem hay trạng thái yêu cầu của bạn trên SeerrNG.',
+  'lumen.mediaServerSavedItem.unavailableButton': '{list} không khả dụng',
+  'lumen.mediaServerSavedItem.unavailableLabel':
+    '{list} trên {server} không khả dụng',
+  'lumen.mediaServerSavedItem.updateFailed':
+    'Không thể cập nhật trạng thái lưu trên {server}.',
+  'lumen.mediaServerSavedItem.verifyFailed':
+    'Không thể xác minh trạng thái lưu.',
+  'lumen.mediaServerSavedItem.watchlist': 'Danh sách muốn xem',
+  'lumen.readerDelivery.browseIn': 'Duyệt {library} trên {service}',
+  'lumen.readerDelivery.ebooks': 'Sách điện tử',
+  'lumen.readerDelivery.audiobooks': 'Sách nói',
+  'lumen.readerDelivery.comics': 'Truyện tranh',
+  'lumen.readerDelivery.magazinePdfs': 'Tạp chí PDF',
+  'lumen.category.disabledForServer': '{category} đã bị tắt trên máy chủ này.',
+  'lumen.settings.confirmFailed':
+    'Máy chủ đã chấp nhận thay đổi, nhưng Lumen không thể xác nhận trạng thái lưu. Hãy giữ biểu mẫu này mở và thử lại.',
+  'components.Common.available': 'Có sẵn',
+  'lumen.music.allSongs': 'Tất cả {count} bài hát',
+  'lumen.detail.discoverNavigation': 'Nội dung khác trong mục Khám phá',
+  'lumen.videoRating.showAll': 'Xem tất cả {count} lượt đánh giá',
+  'lumen.status.hdAnd4k': 'HD + 4K',
+  'lumen.detail.showAllCount': 'Xem tất cả ({count})',
+  'lumen.detail.cast': 'Diễn viên',
+  'lumen.detail.fullCastCrew': 'Toàn bộ diễn viên và ê-kíp',
+  'lumen.detail.allDetails': 'Tất cả chi tiết',
+  'lumen.detail.fewerDetails': 'Ẩn bớt chi tiết',
+  'lumen.movie.fact.release': 'Phát hành',
+  'lumen.movie.fact.studio': 'Hãng sản xuất',
+  'lumen.detail.castCrew': 'Diễn viên và ê-kíp',
+  'lumen.detail.details': 'Chi tiết',
+  'lumen.music.creditsDetails': 'Thông tin ghi công và chi tiết',
+  'lumen.me.libraryTools': 'Thư viện và công cụ',
+  'lumen.admin.home.mediaServices': 'Dịch vụ phương tiện',
+  'lumen.detail.allEditions': 'Tất cả {count} ấn bản',
+  'lumen.detail.showFewer': 'Hiện ít hơn',
+  'lumen.bookDetail.allNarrations': 'Tất cả {count} bản đọc',
+  'lumen.bookDetail.edition': 'Ấn bản',
+  'lumen.bookDetail.ebookEpub': 'Sách điện tử · EPUB',
+  'lumen.bookDetail.pageCount': '{count} trang',
+  'lumen.search.suggest.queries': 'Từ khóa tìm kiếm',
+  'lumen.search.suggest.recent': 'Gần đây',
+  'lumen.search.suggest.people': 'Mọi người',
+  'lumen.search.suggest.titles': 'Tựa đề',
+  'lumen.search.suggest.didYouMean': 'Có phải bạn muốn tìm',
+  'lumen.search.suggest.owned': 'Có trong thư viện',
+  'lumen.search.suggest.label': 'Gợi ý tìm kiếm',
+  'lumen.search.suggest.artists': 'Nghệ sĩ',
+  'lumen.search.suggest.albums': 'Album',
+  'lumen.search.suggest.songs': 'Bài hát',
+  'lumen.search.suggest.shows': 'Chương trình',
+  'lumen.search.top.heading': 'Kết quả phù hợp nhất',
+  'lumen.search.top.person': 'Cá nhân',
+  'lumen.search.top.series': 'Loạt phim',
+  'lumen.search.top.movie': 'Phim',
+  'lumen.search.top.openSeason': 'Mở mùa {season}',
+  'lumen.search.top.matches': 'Kết quả trùng khớp',
+  'lumen.search.top.knownFor': 'Được biết đến qua',
+  'lumen.search.showingResultsFor': 'Đang hiển thị kết quả cho {term}',
+  'lumen.search.didYouMean': 'Có phải bạn muốn tìm',
+  'lumen.search.source.video': 'Phim & truyền hình',
+  'lumen.search.source.music': 'Âm nhạc',
+  'lumen.search.source.authors': 'Tác giả',
+  'lumen.search.source.magazines': 'Tạp chí',
+  'lumen.search.section.podcasts': 'Podcast',
+  'lumen.search.source.podcasts': 'Podcast',
+  'lumen.member.adminOnlyTitle': 'Trang này dành cho quản trị viên',
+  'lumen.member.adminOnlyBody':
+    'Chỉ quản trị viên của bạn mới có thể mở trang này. Bạn có thể tìm thấy mọi tính năng mình được dùng trong các mục Khám phá, Tìm kiếm, Yêu cầu và Bạn.',
+  'lumen.member.notAvailable':
+    'Tính năng này không có trên máy chủ này. Hãy hỏi quản trị viên của bạn.',
+  'lumen.member.askAdmin': 'Nếu muốn dùng, hãy hỏi quản trị viên của bạn.',
+  'lumen.bookRecommendations.memberUnavailable':
+    'Tính năng gợi ý sách chưa được thiết lập cho tài khoản của bạn. Hãy hỏi quản trị viên của bạn.',
+  'lumen.request.undo': 'Hoàn tác',
+  'lumen.request.undone': 'Đã hủy yêu cầu.',
+  'lumen.request.undoFailed':
+    'Không thể hủy tại đây. Bạn có thể hủy trong mục Yêu cầu.',
+  'lumen.request.confirmMovieTitle': 'Yêu cầu thêm {title}?',
+  'lumen.request.confirmMovieBody': 'Phim sẽ được tải xuống ngay.',
+  'lumen.request.notNow': 'Để sau',
+  'lumen.detail.thisMovie': 'phim này',
+  'lumen.tv.alsoGetNewSeasons': 'Tải cả các mùa mới khi phát sóng',
+  'lumen.tv.notAiredYet': 'Chưa phát sóng',
+  'lumen.tv.nextEpisodes.one': 'Tự tải tập kế tiếp trong lúc bạn xem',
+  'lumen.tv.nextEpisodes.many': 'Tự tải {count} tập kế tiếp trong lúc bạn xem',
+  'lumen.requests.row.nextEpisode': 'Tải tập kế tiếp trong lúc xem',
+  'lumen.requests.row.episodesAhead':
+    'Luôn tải sẵn {count} tập kế tiếp trong lúc bạn xem',
+  'lumen.bulkBooks.inLibrary': 'Có trong thư viện',
+  'lumen.bulkBooks.requested': 'Đã yêu cầu',
+  'lumen.bulkBooks.failedEarlier': 'Gửi yêu cầu không thành công',
+  'lumen.bulkBooks.blocked': 'Không thể yêu cầu',
+  'lumen.bulkBooks.outcome.created': 'Đã yêu cầu',
+  'lumen.bulkBooks.outcome.inLibrary': 'Đã có trong thư viện',
+  'lumen.bulkBooks.outcome.alreadyRequested': 'Đã được yêu cầu trước đó',
+  'lumen.bulkBooks.outcome.failedRequest':
+    'Yêu cầu trước đó của bạn chưa gửi thành công',
+  'lumen.bulkBooks.outcome.blocklisted': 'Không thể yêu cầu',
+  'lumen.bulkBooks.outcome.editionUnavailable':
+    'Không có bản đọc đó. Hãy thử chọn “Người đọc tiếng Anh bất kỳ”.',
+  'lumen.bulkBooks.outcome.quota': 'Vượt quá giới hạn yêu cầu của bạn',
+  'lumen.bulkBooks.outcome.notAllowed':
+    'Tài khoản của bạn không thể yêu cầu sách này',
+  'lumen.bulkBooks.outcome.unavailable':
+    'Không thể gửi yêu cầu cho sách này. Hãy thử lại sau.',
+  'lumen.bulkBooks.retryFailed': 'Không thể gửi lại yêu cầu cho sách này',
+  'lumen.bulkBooks.retrying': 'Đang thử lại',
+  'lumen.bulkBooks.retry': 'Thử lại',
+  'lumen.bulkBooks.narrator': 'Người đọc',
+  'lumen.bulkBooks.anyNarrator': 'Người đọc tiếng Anh bất kỳ',
+  'lumen.bulkBooks.sameNarrator': 'Cùng một người đọc cho cả bộ sách',
+  'lumen.bulkBooks.narratorCoverage': '{narrator} · {covered}/{total} cuốn',
+  'lumen.bulkBooks.sameNarratorHelp':
+    'Những cuốn chưa được người này thu âm sẽ dùng bản đọc của một người đọc tiếng Anh khác.',
+  'lumen.cards.bookRetrying': 'Đang thử yêu cầu lại {title} · {format}',
+  'lumen.cards.retryFailed': 'Không thể gửi lại yêu cầu này',
+  'lumen.cards.retryInstead':
+    'Yêu cầu trước đó của bạn cho {title} chưa gửi thành công. Chọn Thử lại để gửi lại yêu cầu.',
+  'lumen.cards.retryBookLabel': 'Thử yêu cầu lại {title} ({format})',
+  'lumen.cards.retry': 'Thử lại',
+  'lumen.bookDetail.retryInstead':
+    'Yêu cầu trước đó của bạn cho sách này chưa gửi thành công. Chọn Thử lại để gửi lại yêu cầu.',
+  'lumen.bookDetail.retrying': 'Đang thử yêu cầu lại {title}',
+  'lumen.bookDetail.retryFailed': 'Không thể gửi lại yêu cầu này',
+  'lumen.bookDetail.askForBookAccess':
+    'Liên hệ quản trị viên để được cấp quyền truy cập sách',
+  'lumen.bookDetail.retryRequest': 'Gửi lại yêu cầu',
+  'lumen.bulkBooks.retryTitle': 'Thử lại {title}',
+  'lumen.bulkBooks.outcome.editionUnavailableEbook':
+    'Không thể yêu cầu ấn bản này.',
+  'lumen.requests.row.queuedDetail': 'Đang chờ tải xuống và sẽ sớm bắt đầu.',
+  'lumen.member.notOnAccount':
+    'Tài khoản của bạn không dùng được tính năng này. Hãy hỏi quản trị viên.',
+  'lumen.collectors.unavailableMember':
+    'Nếu muốn bật các tính năng này, hãy hỏi quản trị viên.',
+  'lumen.swipe.turnedOff':
+    'Tính năng Vuốt đã bị tắt trên máy chủ này. Hãy hỏi quản trị viên.',
+  'lumen.requestHistory.downloads.one': '{count} lượt tải xuống',
+  'lumen.requestHistory.downloads.two': '{count} lượt tải xuống',
+  'lumen.requestHistory.downloads.few': '{count} lượt tải xuống',
+  'lumen.requestHistory.downloads.many': '{count} lượt tải xuống',
+  'lumen.requestHistory.downloads.other': '{count} lượt tải xuống',
+  'lumen.requestFiles.notOffered':
+    'Máy chủ này không hỗ trợ tải xuống. Bạn vẫn có thể xem, đọc hoặc nghe trong thư viện.',
+  'lumen.requestFiles.otherRequest':
+    'Nội dung này có trong thư viện nhờ yêu cầu của người khác. Bạn chỉ có thể tải xuống nội dung do mình yêu cầu, nên ở đây không có gì để tải.',
+  'lumen.detail.thisSeries': 'loạt phim này',
+  'lumen.requests.row.searchingDetail': 'Đang tìm bản để tải xuống.',
+  'lumen.requests.row.searchingDelayedDetail':
+    'Chưa tìm thấy bản nào. Hệ thống sẽ tự động tìm tiếp — nội dung mới phát hành có thể mất vài ngày hoặc vài tuần mới tìm được.',
+  'lumen.requests.row.searchingLongDelayedDetail':
+    'Chưa tìm thấy bản nào. Hệ thống sẽ tự động tìm tiếp — nội dung mới phát hành có thể mất vài ngày hoặc vài tuần mới tìm được. Nếu đã chờ lâu như vậy, bạn có thể hỏi quản trị viên.',
+  'lumen.request.confirmSeasonTitle': 'Yêu cầu mùa {season} của {title}?',
+  'lumen.request.confirmAllSeasonsTitle': 'Yêu cầu cả {count} mùa của {title}?',
+  'lumen.request.confirmSeasonRangeTitle':
+    'Yêu cầu các mùa {start}–{end} của {title}?',
+  'lumen.request.confirmSeasonsListTitle':
+    'Yêu cầu các mùa {seasons} của {title}?',
+  'lumen.bookDetail.allNarrationsSearchingLong':
+    'Đã gửi yêu cầu cho tất cả phiên bản giọng đọc có thể yêu cầu, nhưng vẫn chưa tìm thấy bản nào.',
+  'lumen.search.top.author': 'Tác giả',
+  'lumen.bulkBooks.selectedOfTotal': 'Đã chọn {selected}/{total}',
+  'lumen.bulkBooks.limitReached': 'Mỗi lần chỉ có thể chọn tối đa {limit} mục.',
+  'lumen.bookDetail.hardcover': 'Bìa cứng',
+  'lumen.me.resetPreferencesListHelp': 'Các cài đặt sau sẽ được đặt lại:',
+  'lumen.account.resetThemeOverridesQuestion':
+    'Đặt lại các tùy chỉnh giao diện?',
+  'lumen.account.resetThemeOverridesConfirmHelp':
+    'Các cài đặt sau sẽ được đặt lại:',
+  'lumen.managedMediaCategories.restoreQuestion':
+    'Khôi phục mặc định của máy chủ?',
+  'lumen.managedMediaCategories.restoreConfirmHelp':
+    'Các cài đặt sau sẽ được đặt lại:',
+  'lumen.permission.manageSettingsHelp':
+    'Quyền này không cho phép truy cập cài đặt máy chủ. Chỉ quản trị viên mới có quyền truy cập.',
+  'lumen.settingsSearch.placeholder': 'Tìm trong cài đặt…',
+  'lumen.settingsSearch.suggestions': 'Gợi ý cài đặt',
+  'lumen.settingsSearch.matches': 'Cài đặt',
+  'lumen.settingsSearch.lookingFor': 'Đang tìm',
+  'lumen.settingsSearch.noMatches': 'Không tìm thấy cài đặt phù hợp.',
+  'lumen.settingsSearch.clearRecent': 'Xóa',
+  'lumen.settingsSearch.section.overviewSetup': 'Tổng quan & thiết lập',
+  'lumen.settingsSearch.section.peopleAccess': 'Người dùng & quyền truy cập',
+  'lumen.settingsSearch.section.requestsCategories': 'Yêu cầu & danh mục',
+  'lumen.settingsSearch.section.mediaServersPlayers':
+    'Máy chủ & trình phát phương tiện',
+  'lumen.settingsSearch.section.appsServices': 'Ứng dụng & dịch vụ',
+  'lumen.settingsSearch.section.downloadsIndexers': 'Tải xuống & indexer',
+  'lumen.settingsSearch.section.discoveryMetadata': 'Khám phá & siêu dữ liệu',
+  'lumen.settingsSearch.section.memberExperience': 'Trải nghiệm thành viên',
+  'lumen.settingsSearch.section.notifications': 'Thông báo',
+  'lumen.settingsSearch.section.system': 'Hệ thống',
+  'lumen.settingsSearch.section.account': 'Tài khoản',
+  'lumen.settingsSearch.section.lookLanguage': 'Giao diện & ngôn ngữ',
+  'lumen.settingsSearch.section.requests': 'Yêu cầu',
+  'lumen.settingsSearch.section.linkedAccounts': 'Tài khoản liên kết',
+  'lumen.settingsSearch.section.playback': 'Phát nội dung',
+  'lumen.settingsSearch.section.privacy': 'Quyền riêng tư',
+  'lumen.settingsSearch.title.you-preferred-language-overrides':
+    'Ngôn ngữ ưu tiên cho từng nội dung',
+  'lumen.settingsSearch.title.you-watchlist-sync':
+    'Tự động gửi yêu cầu từ danh sách muốn xem',
+  'lumen.settingsSearch.title.you-notification-discord':
+    'Thông báo qua Discord',
+  'lumen.settingsSearch.title.you-notification-telegram':
+    'Thông báo qua Telegram',
+  'lumen.settingsSearch.title.you-notification-pushbullet':
+    'Thông báo qua Pushbullet',
+  'lumen.settingsSearch.title.you-notification-pushover':
+    'Thông báo qua Pushover',
+  'lumen.settingsSearch.title.you-link-media-server':
+    'Liên kết tài khoản máy chủ phương tiện',
+  'lumen.settingsSearch.title.you-media-server-info':
+    'Máy chủ phương tiện đã kết nối',
+  'lumen.settingsSearch.title.admin-user-actions':
+    'Nhập hoặc tạo người dùng cục bộ',
+  'lumen.settingsSearch.title.admin-lumen-discover-rows':
+    'Các hàng mặc định trên trang Khám phá',
+  'lumen.settingsSearch.title.admin-lumen-config-json':
+    'Xuất & nhập lumen-config.json',
+  'lumen.settingsSearch.title.admin-notifications-email':
+    'Thông báo máy chủ qua email',
+  'lumen.settingsSearch.title.admin-notifications-discord':
+    'Thông báo máy chủ qua Discord',
+  'lumen.settingsSearch.title.admin-notifications-slack':
+    'Thông báo máy chủ qua Slack',
+  'lumen.settingsSearch.title.admin-notifications-telegram':
+    'Thông báo máy chủ qua Telegram',
+  'lumen.settingsSearch.title.admin-notifications-pushbullet':
+    'Thông báo máy chủ qua Pushbullet',
+  'lumen.settingsSearch.title.admin-notifications-pushover':
+    'Thông báo máy chủ qua Pushover',
+  'lumen.settingsSearch.title.admin-notifications-gotify':
+    'Thông báo máy chủ qua Gotify',
+  'lumen.settingsSearch.title.admin-notifications-ntfy':
+    'Thông báo máy chủ qua ntfy',
+  'lumen.settingsSearch.title.admin-notifications-webhook':
+    'Thông báo máy chủ qua webhook',
+  'lumen.settingsSearch.title.admin-notifications-webpush':
+    'Thông báo máy chủ qua Web Push',
+  'lumen.settingsSearch.help.you-my-profile':
+    'Xem hồ sơ hộ gia đình, giới hạn yêu cầu và hoạt động phát nội dung gần đây của bạn.',
+  'lumen.settingsSearch.help.you-account-settings':
+    'Mở trang cài đặt tài khoản để xem đầy đủ hồ sơ, ngôn ngữ, thư mục yêu cầu và mật khẩu.',
+  'lumen.settingsSearch.help.you-display-name':
+    'Đổi tên hiển thị trên hồ sơ và các yêu cầu của bạn.',
+  'lumen.settingsSearch.help.you-email':
+    'Cập nhật địa chỉ email gắn với tài khoản cục bộ của bạn.',
+  'lumen.settingsSearch.help.you-theme':
+    'Chuyển giao diện Lumen sang chế độ tối, sáng hoặc theo cài đặt của thiết bị.',
+  'lumen.settingsSearch.help.you-card-title-view':
+    'Chọn luôn hiển thị tiêu đề trên thẻ áp phích hoặc chỉ hiển thị khi di chuột qua.',
+  'lumen.settingsSearch.help.you-display-language':
+    'Chọn ngôn ngữ dùng cho menu, nút và thông báo trong Lumen.',
+  'lumen.settingsSearch.help.you-metadata-language':
+    'Thay đổi mã ngôn ngữ siêu dữ liệu dùng cho phần mô tả nội dung.',
+  'lumen.settingsSearch.help.you-regional-format':
+    'Đặt mã quốc gia gồm hai chữ cái để định dạng ngày tháng và số theo khu vực của bạn.',
+  'lumen.settingsSearch.help.you-discover-region':
+    'Lọc các hàng trong Khám phá theo nội dung phát hành tại một quốc gia hoặc khu vực cụ thể.',
+  'lumen.settingsSearch.help.you-streaming-region':
+    'Chọn quốc gia để xác định những dịch vụ phát trực tuyến có cung cấp nội dung.',
+  'lumen.settingsSearch.help.you-discover-language':
+    'Lọc nội dung trong Khám phá theo ngôn ngữ gốc của lời thoại.',
+  'lumen.settingsSearch.help.you-preferred-language-all':
+    'Đặt ngôn ngữ ưu tiên mặc định cho tiêu đề và phần mô tả.',
+  'lumen.settingsSearch.help.you-preferred-language-overrides':
+    'Đặt ngôn ngữ siêu dữ liệu ưu tiên riêng cho phim, loạt phim, âm nhạc hoặc sách.',
+  'lumen.settingsSearch.help.you-card-titles-detail':
+    'Tùy chỉnh riêng cách hiển thị tiêu đề trên áp phích phim, loạt phim, album và sách.',
+  'lumen.settingsSearch.help.you-book-home-sections':
+    'Chọn và sắp xếp lại các hàng sách và sách nói trong Khám phá.',
+  'lumen.settingsSearch.help.you-discover-rows':
+    'Hiện hoặc ẩn từng kệ nội dung trên trang chính của Khám phá.',
+  'lumen.settingsSearch.help.you-reset-preferences':
+    'Khôi phục tùy chọn mặc định của Lumen cho giao diện, phát nội dung, gửi yêu cầu và các hàng trong Khám phá.',
+  'lumen.settingsSearch.help.you-advanced-theme-overrides':
+    'Tùy chỉnh màu giao diện cho từng token CSS hoặc áp dụng một mẫu giao diện có sẵn.',
+  'lumen.settingsSearch.help.you-quick-request':
+    'Hiển thị nút yêu cầu nhanh ngay trên áp phích để không cần mở trang chi tiết.',
+  'lumen.settingsSearch.help.you-whole-series':
+    'Mặc định yêu cầu tất cả các mùa của một loạt phim thay vì chọn từng mùa.',
+  'lumen.settingsSearch.help.you-narrator-choice':
+    'Hiện lời nhắc chọn giọng đọc ưa thích khi yêu cầu sách nói.',
+  'lumen.settingsSearch.help.you-request-options':
+    'Hỏi bạn muốn dùng máy chủ, cấu hình chất lượng và thư mục gốc nào khi gửi yêu cầu nhanh.',
+  'lumen.settingsSearch.help.you-show-books':
+    'Hiển thị sách và sách nói trong Khám phá và kết quả tìm kiếm của Lumen.',
+  'lumen.settingsSearch.help.you-request-limits':
+    'Xem số lượt yêu cầu phim, loạt phim và sách còn lại trong kỳ hạn mức hiện tại.',
+  'lumen.settingsSearch.help.you-streaming-subscriptions':
+    'Chọn các dịch vụ phát trực tuyến bạn đã đăng ký để áp dụng quy tắc về khả năng gửi yêu cầu.',
+  'lumen.settingsSearch.help.you-request-root-folders':
+    'Chọn thư mục gốc đích ưu tiên cho từng dịch vụ quản lý nội dung.',
+  'lumen.settingsSearch.help.you-import-lists':
+    'Kết nối danh sách muốn xem trên IMDb, kệ sách trên Goodreads hoặc danh sách trên Hardcover để tự động gửi yêu cầu.',
+  'lumen.settingsSearch.help.you-watchlist-sync':
+    'Tự động gửi yêu cầu cho phim, loạt phim, nhạc, sách, truyện tranh hoặc tạp chí bạn thêm vào danh sách theo dõi.',
+  'lumen.settingsSearch.help.you-tv-watch-gate':
+    'Chọn có cần xem hết các mùa trước mới được xem các mùa sau của loạt phim hay không.',
+  'lumen.settingsSearch.help.you-tv-episode-queue':
+    'Đặt số tập tiếp theo được tự động giữ trong hàng đợi khi xem loạt phim.',
+  'lumen.settingsSearch.help.you-notifications':
+    'Chọn thông báo cá nhân bạn muốn nhận và thiết lập các kênh gửi.',
+  'lumen.settingsSearch.help.you-notification-email':
+    'Chọn những sự kiện liên quan đến yêu cầu và nội dung sẽ kích hoạt thông báo qua email.',
+  'lumen.settingsSearch.help.you-notification-openpgp':
+    'Thêm khóa công khai OpenPGP để mã hóa email thông báo gửi đi.',
+  'lumen.settingsSearch.help.you-notification-discord':
+    'Dùng ID người dùng Discord để thiết lập lượt nhắc đến bạn và chọn sự kiện cần thông báo.',
+  'lumen.settingsSearch.help.you-notification-telegram':
+    'Liên kết ID cuộc trò chuyện Telegram và chọn thông báo bạn muốn nhận.',
+  'lumen.settingsSearch.help.you-notification-pushbullet':
+    'Nhập token truy cập Pushbullet và chọn các sự kiện bạn muốn nhận thông báo.',
+  'lumen.settingsSearch.help.you-notification-pushover':
+    'Thiết lập khóa Pushover, âm báo và các sự kiện kích hoạt thông báo.',
+  'lumen.settingsSearch.help.you-notification-webpush':
+    'Đăng ký nhận thông báo Web Push trên trình duyệt này và quản lý các thiết bị nhận thông báo.',
+  'lumen.settingsSearch.help.you-linked-accounts':
+    'Xem hoặc hủy liên kết các nhà cung cấp bên ngoài và tài khoản máy chủ nội dung đã kết nối để đăng nhập.',
+  'lumen.settingsSearch.help.you-link-media-server':
+    'Kết nối tài khoản Plex hoặc Jellyfin với hồ sơ này để đăng nhập một lần.',
+  'lumen.settingsSearch.help.you-link-identity-provider':
+    'Liên kết nhà cung cấp danh tính OpenID Connect với tài khoản của bạn.',
+  'lumen.settingsSearch.help.you-tracking-accounts':
+    'Kết nối Trakt, AniList hoặc Simkl để đồng bộ lịch sử xem và điểm đánh giá trong Khám phá.',
+  'lumen.settingsSearch.help.you-music-player':
+    'Chọn ứng dụng sẽ mở khi bạn nhấn Phát trên bài hát hoặc album.',
+  'lumen.settingsSearch.help.you-music-previews':
+    'Bật tính năng nghe thử đoạn nhạc ngắn trước khi yêu cầu album.',
+  'lumen.settingsSearch.help.you-library-tools':
+    'Liên kết truy cập nhanh vào Phương tiện của tôi, Danh sách xem, Lịch, Tải xuống và Sự cố.',
+  'lumen.settingsSearch.help.you-password':
+    'Đặt hoặc đổi mật khẩu đăng nhập cục bộ vào SeerrNG.',
+  'lumen.settingsSearch.help.you-client-tokens':
+    'Tạo mã thông báo API cá nhân có phạm vi quyền giới hạn cho ứng dụng đi kèm hoặc tập lệnh.',
+  'lumen.settingsSearch.help.you-saved-client-tokens':
+    'Xem các mã thông báo ứng dụng khách đang hoạt động và thu hồi những mã bạn không còn tin cậy.',
+  'lumen.settingsSearch.help.you-permissions-view':
+    'Xem các quyền mà quản trị viên đã cấp cho tài khoản của bạn.',
+  'lumen.settingsSearch.help.you-maturity-controls':
+    'Thiết lập giới hạn theo phân loại độ tuổi và quyền truy cập nội dung người lớn cho tài khoản này.',
+  'lumen.settingsSearch.help.you-media-server-info':
+    'Xem máy chủ phương tiện nào được cấu hình cho tài khoản của bạn.',
+  'lumen.settingsSearch.help.admin-setup-guide':
+    'Làm theo từng bước để thiết lập máy chủ phương tiện, thư viện, ứng dụng tải xuống và các dịch vụ lần đầu.',
+  'lumen.settingsSearch.help.admin-general':
+    'Thiết lập tên phiên bản triển khai, URL công khai, phương thức đăng nhập và các tùy chọn giao diện mặc định.',
+  'lumen.settingsSearch.help.admin-application-title':
+    'Đặt tên máy chủ hiển thị trong tiêu đề, email và phần đầu trang.',
+  'lumen.settingsSearch.help.admin-application-url':
+    'Đặt URL gốc công khai dùng trong email, lời mời và liên kết trong thông báo.',
+  'lumen.settingsSearch.help.admin-youtube-url':
+    'Chuyển các liên kết trailer qua URL của giao diện Invidious hoặc YouTube tự lưu trữ.',
+  'lumen.settingsSearch.help.admin-default-interface':
+    'Chọn giao diện mở khi khách truy cập: SeerrNG đầy đủ, Lumen tích hợp hoặc Lumen độc lập.',
+  'lumen.settingsSearch.help.admin-enforce-default-frontend':
+    'Chuyển hướng mọi khách truy cập đến giao diện mặc định đã chọn và không cho phép đổi giao diện.',
+  'lumen.settingsSearch.help.admin-lock-lumen-non-admins':
+    'Chuyển khách chưa đăng nhập và người dùng không phải quản trị viên từ các trang SeerrNG cổ điển sang Lumen tích hợp, đồng thời ẩn các liên kết SeerrNG trên trang đăng nhập.',
+  'lumen.settingsSearch.help.admin-other-users-availability':
+    'Quy định thành viên có được xem trạng thái sẵn có của nội dung do tài khoản khác yêu cầu hay không.',
+  'lumen.settingsSearch.help.admin-cache-images':
+    'Chuyển tiếp và lưu bộ nhớ đệm cho áp phích và ảnh đại diện từ TMDB ngay trên máy chủ SeerrNG.',
+  'lumen.settingsSearch.help.admin-version-check':
+    'Định kỳ kiểm tra các bản phát hành trên GitHub để xem có phiên bản SeerrNG mới hơn không.',
+  'lumen.settingsSearch.help.admin-api-key':
+    'Xem, sao chép hoặc tạo lại khóa API dùng chung cho toàn máy chủ để các công cụ tự động hóa sử dụng.',
+  'lumen.settingsSearch.help.admin-spotify-import':
+    'Thiết lập thông tin xác thực ứng dụng Spotify để người dùng có thể nhập danh sách phát và album từ Spotify.',
+  'lumen.settingsSearch.help.admin-download-path-mappings':
+    'Ánh xạ đường dẫn thư viện từ xa của Radarr, Sonarr, Lidarr hoặc Bookshelf sang các điểm gắn kết cục bộ chỉ đọc.',
+  'lumen.settingsSearch.help.admin-users':
+    'Duyệt danh sách tài khoản, chỉnh sửa quyền, hạn mức và danh mục của từng người dùng hoặc xóa người dùng.',
+  'lumen.settingsSearch.help.admin-user-actions':
+    'Nhập người dùng trực tiếp từ máy chủ phương tiện hoặc tạo tài khoản cục bộ bằng email và mật khẩu.',
+  'lumen.settingsSearch.help.admin-default-permissions':
+    'Đặt mặt nạ quyền mặc định cho các tài khoản mới tạo hoặc mới nhập.',
+  'lumen.settingsSearch.help.admin-local-login':
+    'Cho phép người dùng đăng nhập bằng email hoặc tên người dùng cùng với mật khẩu SeerrNG.',
+  'lumen.settingsSearch.help.admin-media-server-login':
+    'Cho phép đăng nhập bằng thông tin xác thực Plex, Jellyfin hoặc Emby.',
+  'lumen.settingsSearch.help.admin-new-plex-login':
+    'Tự động tạo tài khoản khi bạn bè trên máy chủ Plex đăng nhập lần đầu.',
+  'lumen.settingsSearch.help.admin-jellyfin-quick-connect':
+    'Yêu cầu người dùng Jellyfin đăng nhập bằng mã Quick Connect thay cho mật khẩu.',
+  'lumen.settingsSearch.help.admin-restrict-admin-signin':
+    'Chỉ cho phép quản trị viên đăng nhập từ các mạng con LAN đáng tin cậy hoặc các dải CIDR của VPN.',
+  'lumen.settingsSearch.help.admin-allowed-admin-networks':
+    'Liệt kê các địa chỉ IP và dải CIDR được phép dùng để đăng nhập với tư cách quản trị viên.',
+  'lumen.settingsSearch.help.admin-age-gate':
+    'Ẩn nội dung người lớn và các tựa có phân loại độ tuổi cao ngay trên máy chủ đối với tài khoản bị giới hạn.',
+  'lumen.settingsSearch.help.admin-age-gate-default':
+    'Tự động áp dụng giới hạn độ tuổi cho những tài khoản không có thiết lập ghi đè riêng.',
+  'lumen.settingsSearch.help.admin-age-gate-country':
+    'Chọn quốc gia có cơ quan phân loại được dùng để xác định độ tuổi phù hợp cho phim và chương trình truyền hình.',
+  'lumen.settingsSearch.help.admin-request-defaults':
+    'Thiết lập quy tắc chung cho yêu cầu 4K, yêu cầu từng mùa, tập đặc biệt và điều kiện xem trước khi yêu cầu.',
+  'lumen.settingsSearch.help.admin-4k-requests':
+    'Bật hoặc tắt tính năng yêu cầu phim và loạt phim 4K trên toàn hệ thống.',
+  'lumen.settingsSearch.help.admin-partial-requests':
+    'Cho phép người dùng yêu cầu từng mùa thay vì toàn bộ loạt phim.',
+  'lumen.settingsSearch.help.admin-special-episodes':
+    'Cho phép yêu cầu các tập đặc biệt thuộc mùa 0 cùng với các mùa thông thường.',
+  'lumen.settingsSearch.help.admin-track-episode-availability':
+    'Theo dõi trạng thái sẵn có của từng tập, được đồng bộ từ máy chủ phương tiện.',
+  'lumen.settingsSearch.help.admin-tv-watch-gate-global':
+    'Yêu cầu người dùng xem hết mùa trước đó trước khi yêu cầu các mùa tiếp theo của loạt phim.',
+  'lumen.settingsSearch.help.admin-person-bulk-requests':
+    'Cho phép yêu cầu tất cả các phim trong danh mục phim của một người chỉ với một thao tác.',
+  'lumen.settingsSearch.help.admin-default-quotas':
+    'Đặt giới hạn yêu cầu và số ngày tính hạn mức luân phiên cho từng loại phương tiện trên toàn hệ thống.',
+  'lumen.settingsSearch.help.admin-available-categories':
+    'Bật hoặc tắt các danh mục phim, truyền hình, âm nhạc, sách, truyện tranh, tạp chí, nội dung người lớn hoặc phần mềm trên toàn hệ thống.',
+  'lumen.settingsSearch.help.admin-default-user-categories':
+    'Chọn các danh mục phương tiện được bật mặc định cho người dùng mới.',
+  'lumen.settingsSearch.help.admin-override-rules':
+    'Chuyển các yêu cầu khớp quy tắc đến hồ sơ và thư mục cụ thể trong Radarr, Sonarr, Lidarr hoặc Bookshelf.',
+  'lumen.settingsSearch.help.admin-media-libraries':
+    'Cấu hình kết nối Plex, Jellyfin hoặc Emby và chọn thư viện cần quét.',
+  'lumen.settingsSearch.help.admin-full-library-scan':
+    'Bắt đầu hoặc hủy quét toàn bộ các thư viện máy chủ phương tiện đang bật để kiểm tra nội dung hiện có.',
+  'lumen.settingsSearch.help.admin-jellystat':
+    'Kết nối Jellystat để hiển thị số liệu phát và lịch sử xem trên Jellyfin và Emby.',
+  'lumen.settingsSearch.help.admin-navidrome':
+    'Kết nối Navidrome để đồng bộ danh sách nhạc hiện có trong thư viện và dữ liệu phát nhạc.',
+  'lumen.settingsSearch.help.admin-audiobookshelf':
+    'Kết nối Audiobookshelf để đồng bộ thư viện sách và sách nói, đồng thời cung cấp liên kết phát.',
+  'lumen.settingsSearch.help.admin-kavita':
+    'Kết nối Kavita để đồng bộ sách, manga, truyện tranh và tạp chí trong thư viện.',
+  'lumen.settingsSearch.help.admin-readmeabook':
+    'Kết nối ReadMeABook để theo dõi sách nói hiện có hoặc yêu cầu thêm sách nói.',
+  'lumen.settingsSearch.help.admin-reader-delivery':
+    'Kết nối các máy chủ đọc sách Grimmory hoặc Bookorbit và quản lý kệ sách Kobo hoặc OPDS.',
+  'lumen.settingsSearch.help.admin-managed-shelves':
+    'Kiểm tra và xóa các bộ sưu tập Kobo và kệ gửi sách đến máy đọc sách do hệ thống quản lý.',
+  'lumen.settingsSearch.help.admin-library-migration':
+    'Xem trước và di chuyển an toàn tệp sách hoặc sách nói giữa các thư mục gốc của BookshelfNG.',
+  'lumen.settingsSearch.help.admin-radarr':
+    'Cấu hình các máy chủ Radarr để tự động hóa việc thêm phim bản thường và bản 4K.',
+  'lumen.settingsSearch.help.admin-sonarr':
+    'Cấu hình các máy chủ Sonarr để tự động hóa việc thêm loạt phim truyền hình và anime.',
+  'lumen.settingsSearch.help.admin-lidarr':
+    'Cấu hình các máy chủ Lidarr để tự động hóa việc thêm album và nhạc.',
+  'lumen.settingsSearch.help.admin-aurral':
+    'Cấu hình kết nối Aurral để sử dụng bài nhạc, danh sách phát và phát nhạc trên trình duyệt.',
+  'lumen.settingsSearch.help.admin-books':
+    'Cấu hình các dịch vụ BookshelfNG, Readarr, Bindery hoặc Bookorbit để xử lý yêu cầu sách và sách nói.',
+  'lumen.settingsSearch.help.admin-lazylibrarian':
+    'Cấu hình các máy chủ LazyLibrarian để tự động xử lý yêu cầu sách điện tử và sách nói.',
+  'lumen.settingsSearch.help.admin-mylar':
+    'Cấu hình các dịch vụ Mylar3 cho các số và bộ truyện tranh.',
+  'lumen.settingsSearch.help.admin-kapowarr':
+    'Cấu hình các dịch vụ Kapowarr cho các bộ sưu tập truyện tranh kỹ thuật số.',
+  'lumen.settingsSearch.help.admin-backissue':
+    'Cấu hình các máy chủ BackIssue cho truyện tranh và các số tạp chí.',
+  'lumen.settingsSearch.help.admin-whisparr':
+    'Cấu hình các dịch vụ Whisparr v3 để xử lý yêu cầu trong danh mục nội dung người lớn.',
+  'lumen.settingsSearch.help.admin-sportarr':
+    'Cấu hình kết nối Sportarr cho các sự kiện thể thao và tính năng ghi hình tự động.',
+  'lumen.settingsSearch.help.admin-tunerr':
+    'Kết nối Tunerr để lấy dữ liệu lịch phát sóng truyền hình trực tiếp, đối chiếu kênh và đồng bộ lịch phát sóng với Sportarr.',
+  'lumen.settingsSearch.help.admin-soulseek':
+    'Cấu hình tích hợp Soulseek để tải nhạc.',
+  'lumen.settingsSearch.help.admin-software-acquisition':
+    'Cấu hình Romarr, Questarr, danh mục giả lập và thông tin xác thực để nhập thư viện Steam.',
+  'lumen.settingsSearch.help.admin-recognition':
+    'Bật tính năng Chia sẻ để yêu cầu, nhận dạng văn bản cục bộ bằng OCR và đối chiếu nội dung từ ảnh chụp màn hình tải lên bằng AI thị giác.',
+  'lumen.settingsSearch.help.admin-swipe':
+    'Bật chế độ Vuốt để xem đề xuất và cấu hình mô hình đề xuất của Anthropic hoặc OpenAI.',
+  'lumen.settingsSearch.help.admin-prowlarr':
+    'Kết nối Prowlarr để tìm kiếm indexer tương tác, ánh xạ danh mục và chẩn đoán indexer.',
+  'lumen.settingsSearch.help.admin-prowlarr-search-limits':
+    'Giới hạn số lượt tìm kiếm indexer qua Prowlarr mà mỗi người dùng có thể thực hiện trong một phút.',
+  'lumen.settingsSearch.help.admin-download-clients':
+    'Kết nối qBittorrent, Transmission, Deluge, rTorrent, SABnzbd hoặc TorrentNG để xem trạng thái tải xuống theo thời gian thực.',
+  'lumen.settingsSearch.help.admin-download-refresh':
+    'Đặt tần suất SeerrNG kiểm tra tiến độ trên các trình tải xuống đã kết nối.',
+  'lumen.settingsSearch.help.admin-connection-hosts':
+    'Lưu tên máy chủ và địa chỉ IP để dùng lại trong URL của các dịch vụ nội bộ trên Docker hoặc mạng LAN.',
+  'lumen.settingsSearch.help.admin-discovery-credentials':
+    'Cấu hình thông tin xác thực API phía máy chủ cho các tích hợp Trakt, AniList và Simkl.',
+  'lumen.settingsSearch.help.admin-discovery-regions':
+    'Đặt khu vực mặc định cho mục Khám phá và dịch vụ phát trực tuyến, đồng thời chọn thể loại hoặc khu vực được hiển thị.',
+  'lumen.settingsSearch.help.admin-automatic-blocklist':
+    'Tự động ẩn các tựa nội dung trong mục Khám phá nếu khớp với thẻ hoặc thể loại TMDB bị chặn.',
+  'lumen.settingsSearch.help.admin-streaming-policy':
+    'Chặn hoặc cảnh báo khi người dùng yêu cầu tựa nội dung đã có trên các dịch vụ phát trực tuyến của họ.',
+  'lumen.settingsSearch.help.admin-curated-packs':
+    'Công bố hoặc gỡ các gói JSON dùng chung để sửa lỗi đối chiếu tựa nội dung giữa các nguồn khám phá.',
+  'lumen.settingsSearch.help.admin-metadata-video':
+    'Chọn TMDB hoặc TheTVDB làm nguồn siêu dữ liệu cho loạt phim truyền hình và anime.',
+  'lumen.settingsSearch.help.admin-metadata-music':
+    'Điều chỉnh số yêu cầu đồng thời và số yêu cầu mỗi giây cho MusicBrainz và Cover Art Archive.',
+  'lumen.settingsSearch.help.admin-metadata-books':
+    'Chỉ cho phép yêu cầu các ấn bản sách đã được xác minh, theo mã ngôn ngữ gồm ba chữ cái chỉ định.',
+  'lumen.settingsSearch.help.admin-metadata-credentials':
+    'Nhập mã thông báo API hoặc thông tin liên hệ cho TVDB, MusicBrainz và Cover Art Archive (không bắt buộc).',
+  'lumen.settingsSearch.help.admin-member-experience':
+    'Thiết lập nhận diện của phiên bản Lumen này, tùy chọn mặc định cho thành viên, khóa cài đặt và chế độ hiển thị trang Bạn.',
+  'lumen.settingsSearch.help.admin-lumen-signin-server':
+    'Tùy chỉnh tên sản phẩm máy chủ phương tiện, bố cục các nút đăng nhập và các liên kết đi kèm.',
+  'lumen.settingsSearch.help.admin-lumen-login-full-seerr':
+    'Hiển thị nút mở giao diện SeerrNG đầy đủ trên trang đăng nhập. Tắt tùy chọn này để người dùng ở lại Lumen.',
+  'lumen.settingsSearch.help.admin-lumen-branding':
+    'Đặt tên thương hiệu Lumen, tải lên logo và biểu tượng thẻ tùy chỉnh, rồi chọn khung cho logo.',
+  'lumen.settingsSearch.help.admin-lumen-defaults':
+    'Đặt giao diện và trạng thái bật/tắt các tùy chọn yêu cầu mặc định cho mọi người, hoặc khóa cài đặt để thành viên không thể thay đổi.',
+  'lumen.settingsSearch.help.admin-lumen-discover-rows':
+    'Chọn chế độ hiển thị mặc định và khóa cài đặt cho các hàng nội dung trên trang Khám phá của thành viên.',
+  'lumen.settingsSearch.help.admin-lumen-music-apps':
+    'Chọn trình phát nhạc mà thành viên nhìn thấy (Plex, Aurral, Hearth) và đặt trình phát mặc định.',
+  'lumen.settingsSearch.help.admin-lumen-you-page':
+    'Ẩn từng mục hoặc toàn bộ trang Bạn đối với thành viên không phải quản trị viên.',
+  'lumen.settingsSearch.help.admin-lumen-config-json':
+    'Lưu thay đổi cho mọi người, sao chép hoặc tải xuống lumen-config.json, hoặc nhập tệp cấu hình có sẵn.',
+  'lumen.settingsSearch.help.admin-notifications-email':
+    'Cấu hình SMTP, danh tính người gửi, mã hóa và chữ ký PGP dùng chung cho thông báo qua email.',
+  'lumen.settingsSearch.help.admin-notifications-discord':
+    'Kết nối URL webhook Discord và chọn các sự kiện máy chủ để đăng.',
+  'lumen.settingsSearch.help.admin-notifications-slack':
+    'Kết nối URL webhook Slack và thiết lập thông báo tương tác hoặc thông báo cung cấp thông tin cho kênh.',
+  'lumen.settingsSearch.help.admin-notifications-telegram':
+    'Đặt mã thông báo bot Telegram và ID cuộc trò chuyện để tự động gửi thông báo từ máy chủ.',
+  'lumen.settingsSearch.help.admin-notifications-pushbullet':
+    'Thiết lập mã thông báo truy cập và thẻ kênh Pushbullet dùng chung cho toàn máy chủ.',
+  'lumen.settingsSearch.help.admin-notifications-pushover':
+    'Thiết lập khóa ứng dụng và khóa người dùng Pushover để gửi thông báo đẩy đến thiết bị di động.',
+  'lumen.settingsSearch.help.admin-notifications-gotify':
+    'Kết nối với máy chủ Gotify tự lưu trữ bằng URL và mã thông báo ứng dụng.',
+  'lumen.settingsSearch.help.admin-notifications-ntfy':
+    'Gửi thông báo đến URL máy chủ và chủ đề ntfy, có thể dùng xác thực.',
+  'lumen.settingsSearch.help.admin-notifications-webhook':
+    'Gửi dữ liệu JSON tùy chỉnh đến điểm cuối webhook HTTP với các tiêu đề tùy chỉnh.',
+  'lumen.settingsSearch.help.admin-notifications-webpush':
+    'Bật thông báo Web Push trên trình duyệt cho tất cả người dùng của phiên bản này.',
+  'lumen.settingsSearch.help.admin-network':
+    'Cấu hình bảo vệ CSRF, ưu tiên IPv4, proxy tin cậy, thời gian chờ, proxy cho kết nối đi và HTTPS.',
+  'lumen.settingsSearch.help.admin-csrf-protection':
+    'Từ chối các yêu cầu từ trình duyệt gửi từ trang web khác có thể làm thay đổi trạng thái khi chạy qua HTTPS.',
+  'lumen.settingsSearch.help.admin-force-ipv4':
+    'Phân giải địa chỉ IPv4 trước IPv6 khi kết nối với dịch vụ bên ngoài.',
+  'lumen.settingsSearch.help.admin-trust-proxy':
+    'Chấp nhận thông tin máy khách trong các tiêu đề được chuyển tiếp khi SeerrNG chạy sau nginx, Caddy hoặc Traefik.',
+  'lumen.settingsSearch.help.admin-api-timeout':
+    'Đặt số giây tối đa SeerrNG chờ phản hồi từ API bên ngoài trước khi báo hết thời gian chờ.',
+  'lumen.settingsSearch.help.admin-dns-cache-settings':
+    'Bật bộ nhớ đệm DNS trong RAM và đặt lại giới hạn TTL tối thiểu hoặc tối đa.',
+  'lumen.settingsSearch.help.admin-outbound-proxy':
+    'Định tuyến lưu lượng HTTP và HTTPS đi tới các dịch vụ qua proxy HTTP hoặc SOCKS.',
+  'lumen.settingsSearch.help.admin-proxy-password':
+    'Cập nhật hoặc xóa mật khẩu xác thực cho proxy dùng cho kết nối đi.',
+  'lumen.settingsSearch.help.admin-proxy-bypass':
+    'Bỏ qua proxy cho kết nối đi tới các mạng con cục bộ hoặc tên máy chủ trong danh sách.',
+  'lumen.settingsSearch.help.admin-https-tls':
+    'Bật HTTPS ngay trên máy chủ SeerrNG bằng chứng chỉ tự ký hoặc chứng chỉ tùy chỉnh.',
+  'lumen.settingsSearch.help.admin-jobs':
+    'Xem lịch cron, chạy tác vụ thủ công, tạm dừng hoặc hủy các tác vụ nền đang chạy.',
+  'lumen.settingsSearch.help.admin-logs':
+    'Tìm kiếm trong nhật ký máy chủ theo thời gian thực, lọc theo mức độ nghiêm trọng và sao chép các mục nhật ký.',
+  'lumen.settingsSearch.help.admin-caches':
+    'Theo dõi tỷ lệ phản hồi API lấy được từ bộ nhớ đệm và xóa dữ liệu của từng bộ nhớ đệm.',
+  'lumen.settingsSearch.help.admin-image-caches':
+    'Kiểm tra số lượng ảnh TMDB và ảnh đại diện trong bộ nhớ đệm, cùng dung lượng đĩa đã dùng.',
+  'lumen.settingsSearch.help.admin-dns-cache-stats':
+    'Xem số liệu và tỷ lệ tra cứu DNS được đáp ứng từ bộ nhớ đệm trong khi máy chủ hoạt động.',
+  'lumen.settingsSearch.help.admin-about':
+    'Kiểm tra phiên bản máy chủ, trạng thái commit, múi giờ, ghi chú phát hành và thông tin ghi công.',
+  'lumen.adminSettings.lockNonAdminsTitle':
+    'Giữ người dùng không phải quản trị viên ở lại Lumen',
+  'lumen.adminSettings.lockNonAdminsHelp':
+    'Chuyển khách chưa đăng nhập và người dùng không có quyền quản trị từ các trang SeerrNG cổ điển sang Lumen tích hợp sẵn, đồng thời ẩn các liên kết SeerrNG trên trang đăng nhập.',
+  'lumen.adminSettings.generalSettingsLink': 'Cài đặt chung',
+  'lumen.adminSettings.signInMethodsTitle': 'Phương thức đăng nhập',
+  'lumen.adminSettings.signInMethodsHelp':
+    'Các phương thức đăng nhập (chỉ Plex, cục bộ và OpenID) được thiết lập trong phần cài đặt phương thức đăng nhập.',
+  'lumen.adminSettings.signInMethodsLink': 'Phương thức đăng nhập',
+  'lumen.settingsSearch.help.admin-lumen-lock-non-admins':
+    'Chuyển khách chưa đăng nhập và người dùng không có quyền quản trị từ các trang SeerrNG cổ điển sang Lumen tích hợp sẵn, đồng thời ẩn các liên kết SeerrNG trên trang đăng nhập.',
+  'lumen.settingsSearch.help.admin-lumen-signin-methods':
+    'Các phương thức đăng nhập (chỉ Plex, cục bộ và OpenID) được thiết lập trong phần cài đặt phương thức đăng nhập.',
+  'lumen.experience.template.simple.name': 'Đơn giản',
+  'lumen.experience.template.simple.description':
+    'Gồm Khám phá, Tìm kiếm, Yêu cầu và các cài đặt thiết yếu trong mục Bạn. Ẩn công cụ nâng cao, bộ chọn, khung đánh giá bật lên và các mục bổ sung.',
+  'lumen.experience.template.standard.name': 'Tiêu chuẩn',
+  'lumen.experience.template.standard.description':
+    'Giữ nguyên cách hoạt động mặc định của Lumen, cho phép tùy chỉnh cá nhân và không áp dụng hạn chế bổ sung.',
+  'lumen.experience.template.full.name': 'Đầy đủ',
+  'lumen.experience.template.full.description':
+    'Hiển thị mọi danh mục, hàng nội dung trong Khám phá, bộ chọn và mục trong Bạn mà tài khoản được phép sử dụng.',
+  'lumen.experience.menu.discoverHelp':
+    'Luồng nội dung chính trên trang chủ, gồm các hàng nội dung tuyển chọn và đề xuất.',
+  'lumen.experience.menu.searchHelp':
+    'Ô tìm kiếm, thẻ Tìm kiếm trên điện thoại và trang /search.',
+  'lumen.experience.menu.moviesHelp':
+    'Mục Duyệt phim trên thanh bên và nút lọc trong Khám phá.',
+  'lumen.experience.menu.seriesHelp':
+    'Mục Duyệt loạt phim trên thanh bên và nút lọc trong Khám phá.',
+  'lumen.experience.menu.booksHelp':
+    'Danh mục Sách trong menu điều hướng, Khám phá và Tìm kiếm.',
+  'lumen.experience.menu.audiobooksHelp':
+    'Danh mục Sách nói trong menu điều hướng, Khám phá và Tìm kiếm.',
+  'lumen.experience.menu.musicHelp': 'Danh mục Âm nhạc và các trang yêu cầu.',
+  'lumen.experience.menu.podcastsHelp':
+    'Danh mục Podcast và các trang yêu cầu.',
+  'lumen.experience.menu.comicsHelp':
+    'Danh mục Truyện tranh và các trang yêu cầu.',
+  'lumen.experience.menu.magazinesHelp':
+    'Danh mục Tạp chí và các trang yêu cầu.',
+  'lumen.experience.menu.gamesHelp':
+    'Danh mục Trò chơi, công cụ Tìm trò chơi và Trò chơi của tôi.',
+  'lumen.experience.menu.softwareHelp': 'Mục yêu cầu Phần mềm trong Trò chơi.',
+  'lumen.experience.menu.patchesHelp':
+    'Mục bản dịch ROM và bản vá do người hâm mộ thực hiện.',
+  'lumen.experience.menu.sportsHelp':
+    'Danh mục sự kiện thể thao và các yêu cầu.',
+  'lumen.experience.menu.adultHelp':
+    'Danh mục Nội dung người lớn (tài khoản cũng phải có quyền truy cập).',
+  'lumen.experience.menu.bookRecommendationsHelp':
+    'Trang gợi ý sách cá nhân hóa bằng AI hoặc dựa trên sách tương tự.',
+  'lumen.experience.menu.collectorPicksHelp':
+    'Các album nhạc do cộng đồng tuyển chọn.',
+  'lumen.experience.menu.shareHelp':
+    'Dán liên kết hoặc mã băm của tệp để xác định nội dung tương ứng.',
+  'lumen.experience.menu.requestsHelp':
+    'Thẻ hộp thư Yêu cầu và mục Yêu cầu trên thanh bên.',
+  'lumen.experience.menu.followingHelp':
+    'Nghệ sĩ và tác giả đang theo dõi, cùng thông báo về các nội dung sắp ra mắt.',
+  'lumen.experience.menu.downloadsHelp':
+    'Hàng đợi tải xuống đang hoạt động (cũng cần có quyền truy cập).',
+  'lumen.experience.menu.indexerSearchHelp':
+    'Tìm trực tiếp các bản phát hành (cũng cần có quyền truy cập).',
+  'lumen.experience.menu.issuesHelp':
+    'Danh sách sự cố phát nội dung và sự cố về tệp đã được báo cáo.',
+  'lumen.experience.menu.blocklistHelp':
+    'Danh sách nội dung bị chặn (cũng cần có quyền truy cập).',
+  'lumen.experience.menu.watchlistHelp':
+    'Trang hiển thị nội dung trong danh sách xem đã đồng bộ.',
+  'lumen.experience.menu.myMediaHelp':
+    'Duyệt nội dung đã có trong thư viện phương tiện.',
+  'lumen.experience.menu.swipeHelp':
+    'Bộ thẻ có thể vuốt để chọn nhanh phim và loạt phim.',
+  'lumen.experience.menu.watchSessionsHelp':
+    'Bình chọn cho các phiên xem chung trong gia đình.',
+  'lumen.experience.menu.recordingsHelp':
+    'Bản ghi DVR của truyền hình trực tiếp khi tính năng này đã được thiết lập.',
+  'lumen.experience.menu.calendarHelp':
+    'Lịch các tập phim và nội dung sắp phát hành.',
+  'lumen.experience.menu.comingSoonHelp':
+    'Trang Sắp ra mắt riêng trên thanh bên.',
+  'lumen.experience.menu.providersHelp':
+    'Duyệt danh mục theo dịch vụ phát trực tuyến.',
+  'lumen.experience.menu.youHelp':
+    'Nơi quản lý cài đặt cá nhân (nếu ẩn, ảnh đại diện sẽ mở Hồ sơ của tôi).',
+  'lumen.experience.area.menu': 'Menu',
+  'lumen.experience.area.discover': 'Khám phá',
+  'lumen.experience.area.requesting': 'Gửi yêu cầu',
+  'lumen.experience.area.youPage': 'Trang Bạn',
+  'lumen.experience.area.settings': 'Cài đặt',
+  'lumen.experience.membersSee': 'Thành viên nhìn thấy',
+  'lumen.experience.hidden': 'Đã ẩn',
+  'lumen.experience.changed': 'Đã thay đổi',
+  'lumen.experience.revertChoice': 'Hoàn tác thay đổi',
+  'lumen.experience.profileName': 'Tên hồ sơ',
+  'lumen.experience.basedOn': 'Dựa trên {template}',
+  'lumen.experience.previewAs': 'Xem trước với tư cách {name}',
+  'lumen.experience.resetToTemplate': 'Đặt lại theo {template}',
+  'lumen.experience.overridesIntro':
+    'Các thay đổi trên nền hồ sơ {profile} chỉ áp dụng cho người này.',
+  'lumen.experience.clearChanges': 'Xóa thay đổi',
+  'lumen.experience.areasLabel': 'Các mục trải nghiệm',
+  'lumen.experience.discover.configuredShelves': 'Kệ tùy chỉnh trên Khám phá',
+  'lumen.experience.discover.configuredShelvesHelp':
+    'Các hàng nội dung tùy chỉnh do quản trị viên thiết lập trên trang Khám phá.',
+  'lumen.experience.discover.bookShelves': 'Kệ sách và sách nói',
+  'lumen.experience.discover.bookShelvesHelp':
+    'Các kệ sách cá nhân hiển thị trên trang Khám phá.',
+  'lumen.experience.discover.ratingsPopover': 'Chi tiết điểm đánh giá trên thẻ',
+  'lumen.experience.discover.ratingsPopoverHelp':
+    'Hiện chi tiết khi di chuột qua hoặc chạm vào huy hiệu điểm đánh giá trên thẻ phim và loạt phim.',
+  'lumen.experience.requesting.serverQualityPicker':
+    'Chọn máy chủ, chất lượng và 4K',
+  'lumen.experience.requesting.serverQualityPickerHelp':
+    'Cho phép thành viên có quyền chọn máy chủ Radarr/Sonarr/Readarr, chọn giữa 4K và HD, cũng như chọn cấu hình chất lượng và thư mục gốc.',
+  'lumen.experience.requesting.seasonPicker': 'Chọn mùa và tập',
+  'lumen.experience.requesting.seasonPickerHelp':
+    'Hiện ô chọn cho từng mùa và nút Chọn mùa trên loạt phim (nếu ẩn, yêu cầu sẽ áp dụng cho cả loạt).',
+  'lumen.experience.requesting.narratorChoice': 'Chọn giọng đọc sách nói',
+  'lumen.experience.requesting.narratorChoiceHelp':
+    'Yêu cầu thành viên chọn phiên bản theo người đọc trước khi gửi yêu cầu sách nói.',
+  'lumen.experience.requesting.quickRequest': 'Yêu cầu nhanh trên áp phích',
+  'lumen.experience.requesting.quickRequestHelp':
+    'Hiện nút yêu cầu nhanh khi di chuột qua áp phích và trên thẻ dùng thao tác chạm.',
+  'lumen.experience.requesting.quickRequestOptions':
+    'Bảng tùy chọn khi yêu cầu nhanh',
+  'lumen.experience.requesting.quickRequestOptionsHelp':
+    'Hỏi chọn máy chủ và thư mục khi gửi yêu cầu nhanh từ áp phích, thay vì dùng tùy chọn mặc định chỉ với một lần chạm.',
+  'lumen.experience.youPage.showPage': 'Trang và thẻ Bạn',
+  'lumen.experience.youPage.showPageHelp':
+    'Khi ẩn, thẻ Bạn không hiển thị và ảnh đại diện sẽ mở Hồ sơ của tôi.',
+  'lumen.experience.defaultTheme': 'Giao diện ban đầu',
+  'lumen.experience.defaultThemeHelp':
+    'Áp dụng cho đến khi thành viên tự chọn giao diện.',
+  'lumen.experience.filterSettings': 'Lọc cài đặt cá nhân',
+  'lumen.experience.sectionTitle': 'Hồ sơ trải nghiệm',
+  'lumen.experience.sectionHelp':
+    'Chọn nội dung hiển thị cho thành viên theo hồ sơ. Quản trị viên luôn thấy mọi nội dung, trừ khi dùng chế độ Xem trước.',
+  'lumen.experience.backToProfiles': 'Quay lại hồ sơ trải nghiệm',
+  'lumen.experience.resetDone':
+    'Đã khôi phục cài đặt mặc định của mẫu {template}.',
+  'lumen.experience.customBase': 'Tùy chỉnh',
+  'lumen.experience.onePerson': '1 người',
+  'lumen.experience.peopleCount': '{count} người',
+  'lumen.experience.defaultBadge': 'Mặc định cho mọi người',
+  'lumen.experience.edit': 'Chỉnh sửa',
+  'lumen.experience.makeDefault': 'Đặt làm mặc định',
+  'lumen.experience.rename': 'Đổi tên',
+  'lumen.experience.duplicate': 'Nhân bản',
+  'lumen.experience.copyName': 'Bản sao của {name}',
+  'lumen.experience.delete': 'Xóa',
+  'lumen.experience.templatesHeading': 'Mẫu có sẵn',
+  'lumen.experience.templatesHelp':
+    'Không thể chỉnh sửa trực tiếp các mẫu. Bạn có thể dùng một mẫu làm cơ sở để tạo hồ sơ riêng.',
+  'lumen.experience.useAsStartingPoint': 'Dùng mẫu này',
+  'lumen.experience.newFromTemplateTitle': 'Tạo hồ sơ',
+  'lumen.experience.renameTitle': 'Đổi tên hồ sơ',
+  'lumen.experience.duplicateTitle': 'Nhân bản hồ sơ',
+  'lumen.experience.newFromTemplateBody':
+    'Đặt tên dễ nhận ra cho hồ sơ mới trên trang Người dùng.',
+  'lumen.experience.renameBody':
+    'Các thành viên đã được gán hồ sơ này vẫn tiếp tục sử dụng hồ sơ đó.',
+  'lumen.experience.duplicateBody':
+    'Tạo bản sao có cùng cài đặt và có thể chỉnh sửa.',
+  'lumen.experience.saveName': 'Lưu tên',
+  'lumen.experience.createProfile': 'Tạo hồ sơ',
+  'lumen.experience.cancel': 'Hủy',
+  'lumen.experience.deleteTitle': 'Xóa {name}?',
+  'lumen.experience.deleteMoveBody':
+    'Hiện có {count} người dùng hồ sơ {name}. Trước tiên, hãy chọn hồ sơ để chuyển họ sang.',
+  'lumen.experience.deleteEmptyBody': 'Thao tác này sẽ xóa {name} khỏi Lumen.',
+  'lumen.experience.movePeopleTo': 'Chuyển thành viên sang',
+  'lumen.experience.assignmentsSaved': 'Đã cập nhật cài đặt trải nghiệm.',
+  'lumen.experience.assignmentsSaveFailed':
+    'Không thể lưu cài đặt trải nghiệm.',
+  'lumen.experience.bulkToolbarAria': 'Gán hồ sơ trải nghiệm hàng loạt',
+  'lumen.experience.selectAll': 'Tất cả',
+  'lumen.experience.selectJoinedMonth': 'Tham gia trong tháng này',
+  'lumen.experience.selectHasChanges': 'Có thay đổi',
+  'lumen.experience.onProfilePick': 'Đang dùng hồ sơ',
+  'lumen.experience.selectOnProfileAria': 'Chọn nhanh người dùng theo hồ sơ',
+  'lumen.experience.chooseProfile': 'Chọn hồ sơ…',
+  'lumen.experience.onProfileOption': 'Đang dùng {name}',
+  'lumen.experience.clearSelection': 'Bỏ chọn tất cả',
+  'lumen.experience.setProfileAction': 'Gán hồ sơ…',
+  'lumen.experience.profilePlusOneChange': '{name} + 1 thay đổi',
+  'lumen.experience.profilePlusChanges': '{name} + {count} thay đổi',
+  'lumen.experience.selectPerson': 'Chọn {name}',
+  'lumen.experience.adminSeesAll': 'Quản trị viên · xem được tất cả',
+  'lumen.experience.personProfileAria': 'Hồ sơ trải nghiệm của {name}',
+  'lumen.experience.customise': 'Tùy chỉnh',
+  'lumen.experience.bulkConfirmOne': 'Gán hồ sơ {profile} cho 1 người',
+  'lumen.experience.bulkConfirm': 'Gán hồ sơ {profile} cho {count} người',
+  'lumen.experience.bulkTitle': 'Gán hồ sơ trải nghiệm',
+  'lumen.experience.bulkBodyOne': 'Chọn hồ sơ trải nghiệm cho 1 người đã chọn.',
+  'lumen.experience.bulkBody':
+    'Chọn hồ sơ trải nghiệm cho {count} người đã chọn.',
+  'lumen.experience.targetProfile': 'Hồ sơ',
+  'lumen.experience.keepCustomChanges': 'Giữ tùy chỉnh',
+  'lumen.experience.keepCustomChangesHelp':
+    'Giữ nguyên các thiết lập riêng của từng người khi chuyển sang hồ sơ mới.',
+  'lumen.experience.clearCustomChanges': 'Xóa tùy chỉnh',
+  'lumen.experience.clearCustomChangesHelp':
+    'Đặt lại toàn bộ thiết lập của những người đã chọn về đúng giá trị mặc định của hồ sơ mới.',
+  'lumen.experience.preview.bannerAria':
+    'Điều khiển chế độ xem trước trải nghiệm',
+  'lumen.experience.preview.banner': 'Đang xem trước dưới tên {name}',
+  'lumen.experience.preview.exit': 'Thoát',
+  'lumen.experience.featureHidden': 'Hồ sơ trải nghiệm của bạn ẩn mục này.',
+  'lumen.experience.migrationFailed':
+    'Không thể nhập hồ sơ trải nghiệm từ lumen-config.json.',
+  'lumen.experience.loadFailed':
+    'Không thể tải hồ sơ trải nghiệm từ máy chủ. Hãy thử tải lại trước khi chỉnh sửa để không mất các thiết lập gán hồ sơ hiện có.',
+  'lumen.experience.maxProfilesReached': 'Bạn có thể tạo tối đa 50 hồ sơ.',
+  'lumen.admin.nav.overviewHome': 'Tổng quan và thiết lập',
+  'lumen.admin.dest.requestRules': 'Quy tắc và mặc định cho yêu cầu',
+  'lumen.admin.dest.ageRating': 'Phân loại độ tuổi',
+  'lumen.admin.dest.aiProvider': 'Nhà cung cấp AI',
+  'lumen.admin.dest.requestLimits': 'Giới hạn yêu cầu',
+  'lumen.adminRail.aria': 'Các mục quản trị',
+  'lumen.adminRail.sectionsButton': 'Các mục',
+  'lumen.adminRail.moreTools': 'Công cụ và trang liên quan',
+  'lumen.adminRail.canonical': 'Chính thức',
+  'lumen.adminRail.summary.overview':
+    'Danh sách việc cần làm khi thiết lập, tình trạng chung của dịch vụ, sự cố gần đây và thông tin nhận dạng máy chủ.',
+  'lumen.adminRail.summary.people':
+    'Quản lý tài khoản, quyền truy cập, phân loại độ tuổi mặc định và giới hạn yêu cầu mặc định.',
+  'lumen.adminRail.summary.requests':
+    'Thiết lập quy tắc yêu cầu cho hệ thống, các danh mục nội dung được bật và quy tắc ghi đè đích đến.',
+  'lumen.adminRail.summary.mediaServers':
+    'Giám sát và cấu hình các máy chủ Plex, Jellyfin, Emby, máy chủ đọc sách và máy chủ nhạc.',
+  'lumen.adminRail.summary.apps':
+    'Trạng thái theo thời gian thực và cài đặt cho Radarr, Sonarr, Lidarr, Aurral, Bookshelf, truyện tranh, TV trực tiếp, phần mềm và công cụ.',
+  'lumen.adminRail.summary.downloads':
+    'Theo dõi các ứng dụng tải xuống, phạm vi lập chỉ mục của Prowlarr và các tên máy chủ LAN có thể dùng lại.',
+  'lumen.adminRail.summary.discovery':
+    'Cấu hình tích hợp Trakt/AniList/Simkl, khu vực, nhà cung cấp siêu dữ liệu và cài đặt dùng chung cho nhà cung cấp AI.',
+  'lumen.adminRail.summary.experience':
+    'Hồ sơ trải nghiệm, tùy chọn hiển thị mục điều hướng cho thành viên, nhận diện thương hiệu, cài đặt mặc định và lumen-config.json.',
+  'lumen.adminRail.summary.notifications':
+    'Cấu hình các kênh thông báo toàn hệ thống, gồm email, Discord, Slack, Telegram và thông báo đẩy.',
+  'lumen.adminRail.summary.system':
+    'Bảo mật mạng, proxy ngược, HTTPS, tác vụ theo lịch, nhật ký, bộ nhớ đệm và thông tin phiên bản máy chủ.',
+  'lumen.adminRail.page.overviewHome':
+    'Xem danh sách kiểm tra thiết lập, tổng quan trạng thái dịch vụ theo thời gian thực và các sự cố gần đây.',
+  'lumen.adminRail.page.setupGuide':
+    'Làm theo hướng dẫn từng bước để cấu hình máy chủ lần đầu.',
+  'lumen.adminRail.page.general':
+    'Tên ứng dụng, URL công khai, khóa API, nhập từ Spotify và ánh xạ đường dẫn.',
+  'lumen.adminRail.page.users':
+    'Quản lý tài khoản, quyền và hạn mức của từng người dùng, cùng hồ sơ trải nghiệm.',
+  'lumen.adminRail.page.ageRating':
+    'Nơi quản lý các giới hạn theo độ tuổi, giới hạn phân loại độ tuổi và chế độ hiển thị nội dung người lớn trên toàn máy chủ.',
+  'lumen.adminRail.page.requestLimits':
+    'Nơi đặt hạn mức yêu cầu mặc định trên toàn máy chủ cho mọi danh mục phương tiện.',
+  'lumen.adminRail.page.requests':
+    'Nơi quản lý cài đặt 4K, yêu cầu một phần loạt phim, tập đặc biệt, điều kiện cho phép xem, chính sách phát trực tuyến và mặc định cho người dùng mới.',
+  'lumen.adminRail.page.categories':
+    'Bật hoặc tắt các danh mục phương tiện trên toàn máy chủ và cho tài khoản mới.',
+  'lumen.adminRail.page.overrideRules':
+    'Chuyển các yêu cầu khớp quy tắc đến hồ sơ chất lượng, thư mục và thẻ tương ứng.',
+  'lumen.adminRail.page.mediaLibraries':
+    'Cấu hình kết nối và quét thư viện cho Plex, Jellyfin, Emby và Tautulli.',
+  'lumen.adminRail.page.jellystat':
+    'Kết nối Jellystat để lấy thống kê lượt xem từ Jellyfin và Emby.',
+  'lumen.adminRail.page.navidrome':
+    'Kết nối Navidrome để đồng bộ thông tin nhạc có sẵn trong thư viện và dữ liệu phát nhạc.',
+  'lumen.adminRail.page.audiobookshelf':
+    'Kết nối Audiobookshelf để đồng bộ thư viện sách, sách nói và podcast.',
+  'lumen.adminRail.page.kavita':
+    'Kết nối Kavita để đồng bộ thư viện truyện tranh, manga, tạp chí và sách điện tử.',
+  'lumen.adminRail.page.readmeabook':
+    'Kết nối ReadMeABook để theo dõi và đáp ứng yêu cầu sách nói.',
+  'lumen.adminRail.page.readerDelivery':
+    'Kết nối Grimmory hoặc BookOrbit và quản lý kệ sách cho trình đọc Kobo và OPDS.',
+  'lumen.adminRail.page.libraryMigration':
+    'Xem trước và di chuyển thư mục tác giả của BookshelfNG giữa các thư mục gốc.',
+  'lumen.adminRail.page.radarr':
+    'Các phiên bản máy chủ dùng để tải phim chất lượng tiêu chuẩn và 4K.',
+  'lumen.adminRail.page.sonarr':
+    'Các phiên bản máy chủ dùng để tải loạt phim truyền hình và anime.',
+  'lumen.adminRail.page.lidarr':
+    'Các phiên bản máy chủ dùng để tải album và nhạc theo nghệ sĩ.',
+  'lumen.adminRail.page.aurral':
+    'Yêu cầu bài hát, danh sách phát và phát nhạc trong trình duyệt.',
+  'lumen.adminRail.page.readarr':
+    'Các đích gửi yêu cầu BookshelfNG, Readarr, Bindery và BookOrbit.',
+  'lumen.adminRail.page.lazylibrarian': 'Tự động tải sách điện tử và sách nói.',
+  'lumen.adminRail.page.mylar': 'Tải bộ và số phát hành truyện tranh.',
+  'lumen.adminRail.page.kapowarr': 'Bộ sưu tập truyện tranh kỹ thuật số.',
+  'lumen.adminRail.page.backissue':
+    'Tải các số phát hành tạp chí và truyện tranh.',
+  'lumen.adminRail.page.whisparr': 'Máy chủ tải nội dung người lớn.',
+  'lumen.adminRail.page.sportarr': 'Lên lịch và tải các sự kiện thể thao.',
+  'lumen.adminRail.page.tunerr':
+    'Nguồn dữ liệu lịch phát sóng TV trực tiếp, kênh và bản ghi DVR.',
+  'lumen.adminRail.page.soulseek': 'Tải nhạc ngang hàng qua slskdN.',
+  'lumen.adminRail.page.softwareAcquisition':
+    'Romarr, Questarr, danh mục giả lập và nhập từ Steam.',
+  'lumen.adminRail.page.recognition':
+    'Tiếp nhận nội dung qua tính năng Chia sẻ để yêu cầu, OCR cục bộ và giới hạn ảnh chụp màn hình.',
+  'lumen.adminRail.page.swipe':
+    'Bật hoặc tắt các bộ thẻ đề xuất trong tính năng Vuốt.',
+  'lumen.adminRail.page.downloadClients':
+    'Kết nối qBittorrent, Transmission, Deluge, rTorrent, SABnzbd và TorrentNG.',
+  'lumen.adminRail.page.prowlarr':
+    'Kết nối tìm kiếm indexer, giới hạn tần suất, ánh xạ danh mục và chẩn đoán.',
+  'lumen.adminRail.page.connectionHosts':
+    'Tên máy chủ nội bộ trên Docker và LAN có thể dùng lại khi kết nối dịch vụ.',
+  'lumen.adminRail.page.discovery':
+    'Thông tin xác thực Trakt, AniList và Simkl, khu vực mặc định, danh sách chặn và gói nhận dạng.',
+  'lumen.adminRail.page.metadata':
+    'TVDB, TMDB, MusicBrainz, Hardcover, chính sách ngôn ngữ sách và thông tin xác thực.',
+  'lumen.adminRail.page.ai':
+    'Nơi thiết lập tính năng xếp hạng và nhận dạng hình ảnh bằng AI của Anthropic hoặc qua dịch vụ tương thích với OpenAI.',
+  'lumen.adminRail.page.lumen':
+    'Quản lý hồ sơ trải nghiệm, nhận diện thương hiệu, khóa đăng nhập, ứng dụng nhạc và cài đặt mặc định.',
+  'lumen.adminRail.page.notifications':
+    'Cấu hình email qua SMTP, Discord, Slack, Telegram, Gotify, ntfy, Pushover và Web Push.',
+  'lumen.adminRail.page.network':
+    'Bảo vệ chống CSRF, proxy tin cậy, danh sách mạng được phép truy cập trang quản trị, proxy cho kết nối đi và TLS.',
+  'lumen.adminRail.page.jobs':
+    'Xem lịch chạy, chạy tác vụ thủ công hoặc tạm dừng đồng bộ nền.',
+  'lumen.adminRail.page.logs':
+    'Tìm kiếm nhật ký máy chủ và lọc theo mức độ nghiêm trọng.',
+  'lumen.adminRail.page.caches': 'Xem và xóa bộ nhớ đệm API, hình ảnh và DNS.',
+  'lumen.adminRail.page.about':
+    'Phiên bản máy chủ, số liệu về thư mục dữ liệu, ghi chú phát hành và ghi công.',
+  'lumen.serviceStatus.heading': 'Dịch vụ & trạng thái hiện tại',
+  'lumen.serviceStatus.connected': 'Đã kết nối',
+  'lumen.serviceStatus.needsAttention': 'Cần kiểm tra',
+  'lumen.serviceStatus.off': 'Tắt',
+  'lumen.serviceStatus.checking': 'Đang kiểm tra…',
+  'lumen.serviceStatus.refreshing': 'Đang kiểm tra dịch vụ…',
+  'lumen.serviceStatus.refresh': 'Làm mới trạng thái',
+  'lumen.serviceStatus.notChecked': 'Chưa kiểm tra',
+  'lumen.serviceStatus.lastCheck': 'Kiểm tra lần cuối: {time}',
+  'lumen.serviceStatus.note.checking': 'Đang kiểm tra trạng thái…',
+  'lumen.serviceStatus.note.notSetUp': 'Chưa thiết lập.',
+  'lumen.serviceStatus.note.disabled': 'Đã tắt.',
+  'lumen.serviceStatus.note.configured': 'Đã cấu hình và sẵn sàng.',
+  'lumen.serviceStatus.note.instanceOne': 'Đã cấu hình 1 máy chủ',
+  'lumen.serviceStatus.note.instancesMany': 'Đã cấu hình {count} máy chủ',
+  'lumen.serviceStatus.note.libraryOne': 'Đã bật 1 thư viện',
+  'lumen.serviceStatus.note.librariesMany': 'Đã bật {count} thư viện',
+  'lumen.serviceStatus.note.noLibrariesEnabled':
+    'Không tìm thấy thư viện nào đang bật.',
+  'lumen.serviceStatus.note.clientHealthyOne':
+    '1 ứng dụng tải xuống đang bật có phản hồi',
+  'lumen.serviceStatus.note.clientsHealthyMany':
+    '{count} ứng dụng tải xuống đang bật có phản hồi',
+  'lumen.serviceStatus.note.clientFailing':
+    'Có ít nhất một ứng dụng tải xuống không vượt qua lượt kiểm tra trực tiếp.',
+  'lumen.serviceStatus.note.prowlarrHealthyOne':
+    '1 indexer đang hoạt động và có thể tìm kiếm',
+  'lumen.serviceStatus.note.prowlarrHealthyMany':
+    '{count} indexer đang hoạt động và có thể tìm kiếm',
+  'lumen.serviceStatus.note.prowlarrIssue':
+    'Chẩn đoán indexer phát hiện sự cố.',
+  'lumen.serviceStatus.note.needsConfig': 'Cần kiểm tra cấu hình.',
+  'lumen.serviceStatus.note.syncError': 'Đồng bộ báo lỗi.',
+  'lumen.serviceStatus.note.unreachable': 'Hiện không thể kiểm tra trạng thái.',
+  'lumen.serviceCard.mediaLibraries.name':
+    'Máy chủ phương tiện (Plex / Jellyfin / Emby)',
+  'lumen.serviceCard.mediaLibraries.summary':
+    'Thư viện, trạng thái đồng bộ và kết nối với Tautulli.',
+  'lumen.serviceCard.jellystat.name': 'Jellystat',
+  'lumen.serviceCard.jellystat.summary':
+    'Thống kê phát nội dung trên Jellyfin và Emby.',
+  'lumen.serviceCard.navidrome.name': 'Navidrome',
+  'lumen.serviceCard.navidrome.summary':
+    'Đồng bộ thư viện nhạc và kiểm tra khả năng phát.',
+  'lumen.serviceCard.audiobookshelf.name': 'Audiobookshelf',
+  'lumen.serviceCard.audiobookshelf.summary':
+    'Đồng bộ thư viện sách và sách nói.',
+  'lumen.serviceCard.kavita.name': 'Kavita',
+  'lumen.serviceCard.kavita.summary':
+    'Đồng bộ thư viện truyện tranh, manga và tạp chí.',
+  'lumen.serviceCard.readmeabook.name': 'ReadMeABook',
+  'lumen.serviceCard.readmeabook.summary':
+    'Xử lý và theo dõi yêu cầu sách nói.',
+  'lumen.serviceCard.readerDelivery.name': 'Gửi sách đến thiết bị đọc',
+  'lumen.serviceCard.readerDelivery.summary':
+    'Grimmory, BookOrbit và các kệ sách Kobo được quản lý.',
+  'lumen.serviceCard.radarr.name': 'Radarr',
+  'lumen.serviceCard.radarr.summary': 'Máy chủ tìm và tải phim.',
+  'lumen.serviceCard.sonarr.name': 'Sonarr',
+  'lumen.serviceCard.sonarr.summary': 'Máy chủ tìm và tải loạt phim và anime.',
+  'lumen.serviceCard.lidarr.name': 'Lidarr',
+  'lumen.serviceCard.lidarr.summary': 'Máy chủ tìm và tải album.',
+  'lumen.serviceCard.aurral.name': 'Aurral',
+  'lumen.serviceCard.aurral.summary': 'Bản nhạc, danh sách phát và phát nhạc.',
+  'lumen.serviceCard.readarr.name': 'Sách & sách nói (Bookshelf / Readarr)',
+  'lumen.serviceCard.readarr.summary':
+    'Máy chủ tự động quản lý sách và sách nói.',
+  'lumen.serviceCard.lazylibrarian.name': 'LazyLibrarian',
+  'lumen.serviceCard.lazylibrarian.summary': 'Tự động tải sách và sách nói.',
+  'lumen.serviceCard.mylar.name': 'Mylar',
+  'lumen.serviceCard.mylar.summary':
+    'Tự động quản lý bộ truyện tranh và từng số.',
+  'lumen.serviceCard.kapowarr.name': 'Kapowarr',
+  'lumen.serviceCard.kapowarr.summary': 'Các tập truyện tranh kỹ thuật số.',
+  'lumen.serviceCard.backissue.name': 'BackIssue',
+  'lumen.serviceCard.backissue.summary': 'Các số tạp chí và ấn phẩm định kỳ.',
+  'lumen.serviceCard.whisparr.name': 'Whisparr',
+  'lumen.serviceCard.whisparr.summary':
+    'Máy chủ tìm và tải nội dung người lớn.',
+  'lumen.serviceCard.sportarr.name': 'Sportarr',
+  'lumen.serviceCard.sportarr.summary':
+    'Lên lịch và ghi hình các sự kiện thể thao.',
+  'lumen.serviceCard.tunerr.name': 'Tunerr',
+  'lumen.serviceCard.tunerr.summary':
+    'Nguồn lịch phát sóng truyền hình trực tiếp và bộ dò kênh.',
+  'lumen.serviceCard.soulseek.name': 'Soulseek (slskdN)',
+  'lumen.serviceCard.soulseek.summary': 'Yêu cầu bản nhạc qua mạng ngang hàng.',
+  'lumen.serviceCard.softwareAcquisition.name': 'Thu thập phần mềm',
+  'lumen.serviceCard.softwareAcquisition.summary':
+    'Romarr, Questarr, danh mục giả lập và nhập từ Steam.',
+  'lumen.serviceCard.recognition.name': 'Chia sẻ & nhận dạng hình ảnh',
+  'lumen.serviceCard.recognition.summary':
+    'Tiếp nhận nội dung qua tính năng Chia sẻ để yêu cầu và nhận dạng văn bản (OCR) cục bộ.',
+  'lumen.serviceCard.swipe.name': 'Chế độ vuốt',
+  'lumen.serviceCard.swipe.summary':
+    'Tương tác với các đề xuất bằng thao tác vuốt.',
+  'lumen.serviceCard.downloadClients.name': 'Ứng dụng tải xuống',
+  'lumen.serviceCard.downloadClients.summary':
+    'Trạng thái hàng đợi theo thời gian thực của các ứng dụng tải torrent và NZB đã cấu hình.',
+  'lumen.serviceCard.prowlarr.name': 'Prowlarr',
+  'lumen.serviceCard.prowlarr.summary':
+    'Phạm vi tìm kiếm và chẩn đoán tình trạng hoạt động của các indexer.',
+  'lumen.adminOverview.title': 'Tổng quan & thiết lập',
+  'lumen.adminOverview.subtitle':
+    'Tiến độ thiết lập, trạng thái dịch vụ theo thời gian thực và các sự cố máy chủ gần đây.',
+  'lumen.adminOverview.checklistTitle': 'Danh sách bước thiết lập',
+  'lumen.adminOverview.checklistProgress':
+    'Đã hoàn thành {done}/{total} bước thiết lập',
+  'lumen.adminOverview.setUp': 'Thiết lập',
+  'lumen.adminOverview.servicesTitle': 'Trạng thái dịch vụ',
+  'lumen.adminOverview.problemsTitle': 'Sự cố gần đây',
+  'lumen.adminOverview.updateAvailable': 'Có bản cập nhật máy chủ',
+  'lumen.adminOverview.updateHelp':
+    'Xem thông tin bản phát hành trong mục Giới thiệu về SeerrNG.',
+  'lumen.adminOverview.serverError': 'Lỗi máy chủ',
+  'lumen.adminOverview.noProblems': 'Không phát hiện sự cố nào gần đây.',
+  'lumen.adminOverview.checkingProblems':
+    'Đang kiểm tra trạng thái và nhật ký máy chủ gần đây…',
+  'lumen.adminOverview.check.mediaServer':
+    'Kết nối máy chủ phương tiện và bật thư viện',
+  'lumen.adminOverview.check.general':
+    'Đặt tên và địa chỉ công khai cho máy chủ',
+  'lumen.adminOverview.check.categories':
+    'Chọn danh mục phương tiện cần bật và quy tắc yêu cầu',
+  'lumen.adminOverview.check.apps':
+    'Kết nối ít nhất một ứng dụng thu thập nội dung',
+  'lumen.adminOverview.check.downloads':
+    'Kết nối ứng dụng tải xuống hoặc indexer Prowlarr',
+  'lumen.ageRating.title': 'Phân loại độ tuổi',
+  'lumen.ageRating.subtitle':
+    'Nơi duy nhất để đặt giới hạn độ tuổi mặc định, mức phân loại tối đa và tùy chọn khám phá nội dung người lớn trên TMDB cho toàn bộ hệ thống.',
+  'lumen.ageRating.what': 'cài đặt phân loại độ tuổi',
+  'lumen.ageRating.loading': 'Đang tải cài đặt phân loại độ tuổi…',
+  'lumen.ageRating.adultTitle': 'Nội dung người lớn trong Tìm kiếm & Khám phá',
+  'lumen.ageRating.adultHelp':
+    'Cho phép hoặc không cho phép nội dung người lớn xuất hiện trong kết quả tìm kiếm và khám phá trên TMDB. Các tài khoản bị giới hạn độ tuổi vẫn không thể truy cập nội dung này.',
+  'lumen.ageRating.saveAdult': 'Lưu cài đặt nội dung người lớn',
+  'lumen.ageRating.adultSaved': 'Đã lưu cài đặt nội dung người lớn.',
+  'lumen.ageRating.adultSaveFailure':
+    'Không thể lưu cài đặt nội dung người lớn.',
+  'lumen.ageRating.adultConfirmFailure':
+    'Không thể xác nhận cài đặt nội dung người lớn đã lưu.',
+  'lumen.ageRating.overridesTitle': 'Thiết lập riêng theo người dùng',
+  'lumen.ageRating.overridesHelp':
+    'Có thể đặt riêng giới hạn độ tuổi và mức phân loại tối đa cho phim hoặc loạt phim trong hồ sơ của từng tài khoản ở mục Người dùng.',
+  'lumen.ageRating.manageUsers': 'Quản lý giới hạn người dùng',
+  'lumen.ageRating.openCanonical': 'Quản lý trong Phân loại độ tuổi',
+  'lumen.ageRating.instanceDefaultsLink':
+    'Xem phân loại độ tuổi mặc định của máy chủ',
+  'lumen.requestLimits.subtitle':
+    'Nơi thiết lập hạn mức yêu cầu mặc định cho mọi danh mục phương tiện trên toàn máy chủ.',
+  'lumen.requestLimits.what': 'hạn mức yêu cầu',
+  'lumen.requestLimits.overridesTitle': 'Hạn mức riêng theo người dùng',
+  'lumen.requestLimits.overridesHelp':
+    'Tài khoản không có hạn mức riêng sẽ tự động áp dụng hạn mức mặc định của máy chủ. Để đặt hạn mức riêng cho một người, hãy vào Danh sách người dùng.',
+  'lumen.requestLimits.manageUsers': 'Sửa hạn mức từng người dùng',
+  'lumen.requestLimits.openRules': 'Mở Quy tắc yêu cầu',
+  'lumen.requestLimits.openCanonical': 'Quản lý trong Hạn mức yêu cầu',
+  'lumen.requestLimits.instanceDefaultsLink':
+    'Quản lý hạn mức yêu cầu mặc định của máy chủ',
+  'lumen.aiProvider.title': 'Nhà cung cấp AI',
+  'lumen.aiProvider.subtitle':
+    'Nơi quản lý các nhà cung cấp AI Anthropic và tương thích với OpenAI dùng để xếp hạng nội dung khám phá trong Vuốt và nhận dạng ảnh chụp màn hình.',
+  'lumen.aiProvider.swipeTitle': 'Nhà cung cấp AI cho Khám phá và Vuốt',
+  'lumen.aiProvider.saveSwipe': 'Lưu AI khám phá',
+  'lumen.aiProvider.visionTitle': 'Nhà cung cấp AI nhận dạng hình ảnh',
+  'lumen.aiProvider.visionHelp':
+    'Cấu hình nhà cung cấp AI nhận dạng hình ảnh dùng khi Chia sẻ để yêu cầu phân tích ảnh chụp màn hình đã tải lên.',
+  'lumen.aiProvider.saveVision': 'Lưu AI nhận dạng hình ảnh',
+  'lumen.aiProvider.swipeWhat': 'Cài đặt AI khám phá',
+  'lumen.aiProvider.visionWhat': 'Cài đặt AI nhận dạng hình ảnh',
+  'lumen.aiProvider.loadingSwipe': 'Đang tải cài đặt AI khám phá…',
+  'lumen.aiProvider.loadingVision': 'Đang tải cài đặt AI nhận dạng hình ảnh…',
+  'lumen.aiProvider.configure': 'Cấu hình nhà cung cấp AI',
+  'lumen.adminCategories.ageGateMoved':
+    'Ngưỡng tuổi mặc định, mức phân loại tối đa và quy tắc khám phá nội dung người lớn trên toàn máy chủ được quản lý trong Phân loại độ tuổi.',
+  'lumen.discoveryRegions.adultMoved':
+    'Tùy chọn khám phá nội dung người lớn trên TMDB và giới hạn phân loại độ tuổi được quản lý tại',
+  'lumen.adminRequests.subtitle':
+    'Nơi thiết lập cách xử lý yêu cầu trên toàn máy chủ, quy tắc yêu cầu nội dung phát trực tuyến và cài đặt mặc định cho người dùng mới.',
+  'lumen.adminRequests.quotasMoved':
+    'Hạn mức yêu cầu mặc định và chu kỳ tính hạn mức cho mọi danh mục phương tiện được thiết lập trong Hạn mức yêu cầu.',
+  'lumen.adminRequests.overrideRulesHelp':
+    'Chuyển các yêu cầu khớp quy tắc đến hồ sơ chất lượng, thư mục gốc và thẻ cụ thể trong Radarr, Sonarr, Lidarr hoặc Bookshelf.',
+  'lumen.adminDiscovery.manageRequestRules': 'Quản lý trong Quy tắc yêu cầu',
+  'lumen.adminDiscovery.streamingPolicyMoved':
+    'Quy tắc yêu cầu nội dung phát trực tuyến và chính sách từ chối được thiết lập cùng với các quy tắc yêu cầu chung trong Quy tắc yêu cầu và mặc định.',
+  'lumen.adminRecognition.aiMovedHelp':
+    'Quản lý tập trung cài đặt nhà cung cấp AI và AI nhận dạng hình ảnh.',
+  'lumen.adminSwipe.aiMovedHelp':
+    'Thiết lập thông tin xác thực cho Anthropic hoặc nhà cung cấp AI tương thích với OpenAI trong Nhà cung cấp AI.',
+  'lumen.settingsSearch.help.admin-include-adult':
+    'Chọn có hiển thị nội dung người lớn từ TMDB trong kết quả tìm kiếm và mục Khám phá trên toàn máy chủ hay không.',
+  'lumen.settingsSearch.help.admin-ai-provider':
+    'Cấu hình nhà cung cấp AI Anthropic hoặc tương thích với OpenAI để khám phá nội dung trong Vuốt và nhận dạng hình ảnh.',
+  'lumen.settingsSearch.help.admin-vision-ai':
+    'Cấu hình mô hình AI thị giác và tùy chọn đồng ý cho tính năng đối chiếu hình ảnh trong Chia sẻ để yêu cầu.',
+  'lumen.help.detail.you-my-profile':
+    'Mở trang hồ sơ của bạn trong hộ gia đình để xem hạn mức yêu cầu, yêu cầu gần đây, danh sách muốn xem và lịch sử phát. Không thay đổi cài đặt tài khoản.',
+  'lumen.help.detail.you-account-settings':
+    'Mở trang cài đặt tài khoản đầy đủ để quản lý tên hiển thị, email, ngôn ngữ, dịch vụ phát trực tuyến, thư mục, danh sách nhập và mật khẩu.',
+  'lumen.help.detail.you-display-name':
+    'Đặt tên hiển thị trên hồ sơ, yêu cầu và danh sách hoạt động. Không được để trống.',
+  'lumen.help.detail.you-email':
+    'Đặt địa chỉ email dùng để đăng nhập cục bộ và nhận thông báo qua email. Địa chỉ này được quản lý tự động đối với tài khoản Plex.',
+  'lumen.help.detail.you-theme':
+    'Tối dùng nền tối, Sáng dùng nền sáng, còn Theo thiết bị dùng giao diện của hệ điều hành. Bạn không thể thay đổi tùy chọn này nếu quản trị viên đã khóa.',
+  'lumen.help.detail.you-card-title-view':
+    'Bật: luôn hiện tên trên áp phích. Tắt: trên máy tính, chỉ hiện tên khi rê chuột lên áp phích hoặc dùng bàn phím để đưa tiêu điểm đến đó. Thiết bị cảm ứng luôn hiện tên. Tùy chọn này không bị đặt lại khi bạn đặt lại tùy chọn Lumen.',
+  'lumen.help.detail.you-display-language':
+    'Thay đổi ngôn ngữ của nhãn giao diện, ngày tháng và thông báo trong Lumen. Chọn Dùng ngôn ngữ trình duyệt để dùng ngôn ngữ đã đặt trong trình duyệt.',
+  'lumen.help.detail.you-metadata-language':
+    'Đặt ngôn ngữ riêng cho tiêu đề và phần tóm tắt từ TMDB trên tài khoản của bạn (ví dụ: en hoặc fr-FR). Để trống để dùng mặc định của máy chủ.',
+  'lumen.help.detail.you-regional-format':
+    'Nhập mã quốc gia gồm hai chữ cái, chẳng hạn US hoặc CA, để định dạng ngày tháng, số và đơn vị. Để trống để dùng định dạng mặc định của ngôn ngữ hiển thị.',
+  'lumen.help.detail.you-discover-region':
+    'Nhập mã khu vực gồm hai chữ cái (chẳng hạn US), nhập all để hiện mọi khu vực hoặc để trống để dùng mặc định của máy chủ.',
+  'lumen.help.detail.you-streaming-region':
+    'Nhập mã quốc gia gồm hai chữ cái để lọc các dịch vụ xem và nội dung có thể phát trực tuyến trên tài khoản của bạn. Để trống để dùng mặc định của máy chủ.',
+  'lumen.help.detail.you-discover-language':
+    'Nhập mã ngôn ngữ gốc gồm hai chữ cái (chẳng hạn ja hoặc en), nhập all để chấp nhận mọi ngôn ngữ hoặc để trống để dùng mặc định của máy chủ.',
+  'lumen.help.detail.you-preferred-language-all':
+    'Ngôn ngữ ưu tiên mặc định cho âm thanh hoặc siêu dữ liệu của phim, loạt phim, nhạc và sách. Loại nội dung nào không đặt ngôn ngữ riêng sẽ dùng tùy chọn này.',
+  'lumen.help.detail.you-preferred-language-overrides':
+    'Chọn ngôn ngữ ưu tiên riêng cho loại nội dung này hoặc giữ tùy chọn Dùng ngôn ngữ ưu tiên chung để áp dụng lựa chọn chung của bạn.',
+  'lumen.help.detail.you-card-titles-detail':
+    'Chọn hiển thị tiêu đề trên thẻ áp phích theo từng loại nội dung: Luôn hiển thị hoặc Chỉ khi rê chuột hoặc chọn bằng bàn phím. Tiêu đề luôn hiện trên màn hình cảm ứng.',
+  'lumen.help.detail.you-book-home-sections':
+    'Thêm, hiện, ẩn hoặc sắp xếp lại các hàng sách và sách nói trên trang Khám phá. Thay đổi có hiệu lực sau khi bấm Lưu các mục.',
+  'lumen.help.detail.you-discover-rows':
+    'Bật hoặc tắt từng hàng trên trang Khám phá. Tắt một hàng chỉ ẩn hàng đó, không xóa yêu cầu hay nội dung trong thư viện.',
+  'lumen.help.detail.you-reset-preferences':
+    'Đưa giao diện Lumen cá nhân, các tùy chọn yêu cầu, ứng dụng nhạc, bản nghe thử, tùy chọn hiển thị sách và các hàng trên trang Khám phá về mặc định. Không đặt lại tùy chọn Tiêu đề trên thẻ.',
+  'lumen.help.detail.you-advanced-theme-overrides':
+    'Chỉ dành cho quản trị viên: tùy chỉnh giao diện Lumen đang dùng bằng mã màu hex riêng cho từng tài khoản hoặc bằng bộ màu có sẵn.',
+  'lumen.help.detail.you-quick-request':
+    'Khi bật, thẻ áp phích có nút Yêu cầu để bạn gửi yêu cầu nhanh mà không cần mở trang chi tiết. Khi tắt, hãy chạm vào hoặc mở mục nội dung để gửi yêu cầu.',
+  'lumen.help.detail.you-whole-series':
+    'Khi bật, yêu cầu một loạt phim sẽ gửi yêu cầu cho tất cả các mùa hiện có cùng lúc. Khi tắt, bạn chọn mùa hoặc tập mỗi lần gửi yêu cầu.',
+  'lumen.help.detail.you-narrator-choice':
+    'Khi bật, nếu sách nói có nhiều phiên bản với người đọc khác nhau, bạn sẽ được chọn phiên bản khi gửi yêu cầu. Khi tắt, phiên bản phù hợp nhất sẽ được yêu cầu tự động.',
+  'lumen.help.detail.you-request-options':
+    'Khi bật, nút yêu cầu nhanh trên áp phích sẽ hỏi máy chủ, chất lượng và thư mục trước khi gửi. Khi tắt, nút này gửi yêu cầu ngay với các tùy chọn mặc định.',
+  'lumen.help.detail.you-show-books':
+    'Khi bật, sách và sách nói xuất hiện trong Khám phá, kết quả tìm kiếm và hạn mức yêu cầu. Khi tắt, các mục sách và sách nói sẽ bị ẩn trên tài khoản của bạn.',
+  'lumen.help.detail.you-request-limits':
+    'Hiển thị số yêu cầu còn lại trong khoảng thời gian tính hạn mức hiện tại của từng danh mục. Hạn mức được thiết lập bởi quản trị viên.',
+  'lumen.help.detail.you-streaming-subscriptions':
+    'Chọn các dịch vụ phát trực tuyến mà bạn trả phí tại khu vực của mình để hệ thống có thể cảnh báo hoặc chặn yêu cầu trùng đối với nội dung đã có trên các dịch vụ đó.',
+  'lumen.help.detail.you-request-root-folders':
+    'Đặt thư mục gốc đích riêng cho các yêu cầu gửi đến từng dịch vụ quản lý nội dung. Giữ tùy chọn Dùng mặc định của dịch vụ để máy chủ tự quyết định.',
+  'lumen.help.detail.you-import-lists':
+    'Liên kết danh sách theo dõi công khai trên IMDb, Goodreads hoặc Hardcover. Nội dung mới thêm sẽ được tự động kiểm tra hằng ngày và gửi yêu cầu theo quyền của bạn.',
+  'lumen.help.detail.you-watchlist-sync':
+    'Khi bật cho một loại nội dung, các mục được thêm vào danh sách theo dõi đã đồng bộ sẽ tự động được yêu cầu theo quyền phê duyệt và hạn mức của bạn.',
+  'lumen.help.detail.you-tv-watch-gate':
+    'Khi bật, bạn phải xem mùa chính liền trước thì mới có thể yêu cầu mùa tiếp theo (không tính các tập đặc biệt). Có thể cần người quản lý phê duyệt trước khi thay đổi tùy chọn này.',
+  'lumen.help.detail.you-tv-episode-queue':
+    'Đặt số tập tiếp theo tự động được giữ trong hàng đợi khi xem loạt phim được yêu cầu ở chế độ tương tác. Thay đổi này áp dụng cho cả yêu cầu tương tác hiện có và sau này.',
+  'lumen.help.detail.you-notifications':
+    'Mở cài đặt thông báo cá nhân để quản lý thông báo qua email, OpenPGP, Discord, Telegram, Pushbullet, Pushover và thông báo đẩy của trình duyệt.',
+  'lumen.help.detail.you-notification-email':
+    'Bật hoặc tắt thông báo qua email cho từng loại sự kiện liên quan đến yêu cầu và sự cố. Thông báo được gửi đến địa chỉ email trong hồ sơ của bạn.',
+  'lumen.help.detail.you-notification-openpgp':
+    'Dán khóa công khai OpenPGP ở định dạng ASCII armor để mã hóa email thông báo gửi cho bạn. Xóa khóa sẽ ngừng mã hóa email.',
+  'lumen.help.detail.you-notification-discord':
+    'Nhập tối đa 10 ID người dùng Discord dạng số để nhắc đến họ trong các thông báo mà máy chủ cho phép. Trong Discord, bật Chế độ nhà phát triển rồi chọn Sao chép ID người dùng.',
+  'lumen.help.detail.you-notification-telegram':
+    'Bắt đầu trò chuyện với bot Telegram của máy chủ, nhập ID cuộc trò chuyện dạng số và ID chủ đề diễn đàn nếu cần, rồi chọn các sự kiện muốn nhận thông báo.',
+  'lumen.help.detail.you-notification-pushbullet':
+    'Nhập token truy cập API Pushbullet để nhận thông báo về các sự kiện đã chọn qua Pushbullet. Nếu để trống ô token mới khi lưu, token hiện tại sẽ được giữ nguyên.',
+  'lumen.help.detail.you-notification-pushover':
+    'Nhập token ứng dụng Pushover gồm 30 ký tự và khóa người dùng hoặc khóa nhóm, sau đó chọn âm báo và các sự kiện muốn nhận thông báo.',
+  'lumen.help.detail.you-notification-webpush':
+    'Đăng ký trình duyệt này qua HTTPS rồi chọn các sự kiện sẽ gửi thông báo đẩy đến trình duyệt trên máy tính hoặc thiết bị di động.',
+  'lumen.help.detail.you-linked-accounts':
+    'Hiển thị các phương thức đăng nhập đã liên kết: mật khẩu cục bộ, máy chủ phương tiện và OpenID. Sau khi hủy liên kết, bạn không thể đăng nhập qua nhà cung cấp đó nữa.',
+  'lumen.help.detail.you-link-media-server':
+    'Liên kết thông tin đăng nhập Plex, Jellyfin hoặc Emby với tài khoản SeerrNG hiện có để bạn có thể dùng một trong hai cách đăng nhập vào cùng một hồ sơ.',
+  'lumen.help.detail.you-link-identity-provider':
+    'Liên kết với nhà cung cấp OpenID Connect đã được cấu hình trên máy chủ này để bạn có thể đăng nhập một lần (SSO).',
+  'lumen.help.detail.you-tracking-accounts':
+    'Kết nối Trakt, AniList hoặc Simkl để cải thiện khả năng khám phá nội dung và đồng bộ danh sách theo dõi. Tùy chọn Cho phép ghi cho phép SeerrNG cập nhật trạng thái đã xem và trạng thái trong danh sách trên dịch vụ đó.',
+  'lumen.help.detail.you-music-player':
+    'Chọn ứng dụng nhạc sẽ mở khi bạn bấm Phát trên một mục nhạc. Tùy chọn này bị khóa nếu quản trị viên đã thiết lập sẵn.',
+  'lumen.help.detail.you-music-previews':
+    'Khi bật, bạn có thể phát bản nghe thử 30 giây ngay trên thẻ bài nhạc. Khi tắt, bản nghe thử đang phát sẽ dừng và tùy chọn nghe thử sẽ bị ẩn.',
+  'lumen.help.detail.you-password':
+    'Đặt hoặc đổi mật khẩu cục bộ của bạn. Mật khẩu phải có ít nhất 8 ký tự. Đổi mật khẩu sẽ thu hồi tất cả token ứng dụng khách đang hoạt động.',
+  'lumen.help.detail.you-client-tokens':
+    'Tạo token API cá nhân có phạm vi quyền giới hạn (tối đa 10 token đang hoạt động). Mỗi token chỉ hiển thị một lần khi tạo và sẽ tự động hết hạn.',
+  'lumen.help.detail.you-saved-client-tokens':
+    'Liệt kê các token ứng dụng khách đang hoạt động, phạm vi quyền và ngày hết hạn. Khi thu hồi token, ứng dụng khách tương ứng sẽ bị ngắt kết nối ngay.',
+  'lumen.help.detail.you-permissions-view':
+    'Danh sách quyền được cấp cho tài khoản của bạn, chỉ để xem. Chỉ quản trị viên hoặc người quản lý người dùng mới có thể chỉnh sửa quyền.',
+  'lumen.help.detail.you-maturity-controls':
+    'Đặt mức phân loại độ tuổi tối đa cho phim và loạt phim mà tài khoản của bạn có thể duyệt và yêu cầu. Các tựa không có mức phân loại phù hợp sẽ bị ẩn.',
+  'lumen.help.detail.you-media-server-info':
+    'Hiển thị tên sản phẩm máy chủ phương tiện đã được cấu hình cho các liên kết đăng nhập và phát nội dung của bạn.',
+  'lumen.help.summary.account-current-password':
+    'Xác minh mật khẩu cục bộ hiện tại trước khi đổi.',
+  'lumen.help.detail.account-current-password':
+    'Bắt buộc nếu tài khoản đã có mật khẩu cục bộ. Để trống nếu đây là lần đầu thiết lập mật khẩu cục bộ.',
+  'lumen.help.summary.account-new-password':
+    'Tối thiểu 8 ký tự; đặt mật khẩu mới sẽ vô hiệu hóa các token ứng dụng khách hiện có.',
+  'lumen.help.detail.account-new-password':
+    'Nhập mật khẩu cục bộ mới có ít nhất 8 ký tự. Khi lưu, tất cả token ứng dụng khách đang hoạt động sẽ bị vô hiệu hóa ngay.',
+  'lumen.help.summary.account-confirm-password':
+    'Nhập lại mật khẩu mới để chắc chắn không gõ nhầm.',
+  'lumen.help.detail.account-confirm-password':
+    'Phải khớp hoàn toàn với Mật khẩu mới thì mới có thể chọn Lưu mật khẩu.',
+  'lumen.help.summary.external-list-url':
+    'URL công khai của danh sách muốn xem trên IMDb hoặc kệ sách trên Goodreads.',
+  'lumen.help.detail.external-list-url':
+    'Dán URL của danh sách muốn xem công khai hoặc nguồn cấp RSS. Danh sách được kiểm tra hằng ngày; yêu cầu cho các tựa khớp sẽ dùng hạn mức và quyền hiện có của bạn.',
+  'lumen.help.summary.external-list-token':
+    'Token API cá nhân của Hardcover (ít nhất 16 ký tự).',
+  'lumen.help.detail.external-list-token':
+    'Lấy khóa API tại hardcover.app/account/api. Khóa chỉ dùng để đồng bộ kệ Muốn đọc của bạn.',
+  'lumen.help.summary.book-section-add':
+    'Chọn một hàng sách hoặc sách nói để thêm vào Khám phá.',
+  'lumen.help.detail.book-section-add':
+    'Thêm kệ đã chọn vào danh sách mục trên trang chủ Khám phá. Thay đổi chưa được lưu cho đến khi bạn chọn lưu.',
+  'lumen.help.summary.book-section-row':
+    'Bật hoặc tắt hiển thị trên Khám phá hoặc đổi thứ tự hiển thị.',
+  'lumen.help.detail.book-section-row':
+    'Bỏ chọn Hiện trên trang chủ để ẩn kệ khỏi màn hình Khám phá mà vẫn giữ nguyên cấu hình.',
+  'lumen.help.summary.card-title-kind':
+    'Luôn hiện tiêu đề hoặc chỉ hiện khi di chuột qua hay đưa tiêu điểm vào thẻ.',
+  'lumen.help.detail.card-title-kind':
+    'Trên máy tính, tùy chọn Khi di chuột qua hoặc đưa tiêu điểm bằng bàn phím giúp áp phích trông gọn hơn; tùy chọn Luôn hiển thị đặt tiêu đề dưới mỗi thẻ. Thiết bị cảm ứng luôn hiện tiêu đề.',
+  'lumen.help.summary.theme-preset':
+    'Áp dụng bảng màu có sẵn cho tài khoản của bạn.',
+  'lumen.help.detail.theme-preset':
+    'Khi áp dụng bảng màu có sẵn, các màu trong bảng sẽ được lưu vào tài khoản mà không thay đổi những màu bạn đã đặt riêng.',
+  'lumen.help.summary.theme-color':
+    'Mã màu hex (#rrggbb) hoặc để trống để dùng màu mặc định.',
+  'lumen.help.detail.theme-color':
+    'Nhập mã màu hex 6 chữ số, chẳng hạn #2950e0. Xóa nội dung ô rồi lưu để dùng lại màu của bảng màu đang áp dụng hoặc màu mặc định của giao diện.',
+  'lumen.help.summary.theme-json':
+    'Đối tượng JSON ánh xạ tên biến CSS với giá trị hex hoặc giá trị số.',
+  'lumen.help.detail.theme-json':
+    'Tùy chỉnh giao diện nâng cao theo tài khoản. Xóa một khóa khỏi đối tượng JSON để khôi phục giá trị mặc định tương ứng.',
+  'lumen.help.summary.telegram-chat-id':
+    'ID dạng số của người dùng hoặc nhóm chat Telegram.',
+  'lumen.help.detail.telegram-chat-id':
+    'Trước tiên, hãy bắt đầu trò chuyện với bot, sau đó nhập ID chat dạng số của bạn (ví dụ: lấy từ @userinfobot). Cần có ID này để bật thông báo Telegram.',
+  'lumen.help.summary.telegram-topic-id':
+    'ID luồng dạng số của chủ đề trong diễn đàn (không bắt buộc).',
+  'lumen.help.detail.telegram-topic-id':
+    'Nhập số của chủ đề để gửi tin nhắn Telegram vào chủ đề đó trong một siêu nhóm có bật chế độ diễn đàn.',
+  'lumen.help.summary.telegram-silent':
+    'Gửi tin nhắn Telegram mà không phát âm báo.',
+  'lumen.help.detail.telegram-silent':
+    'Khi bật, thông báo Telegram sẽ đến mà không phát âm thanh. Khi tắt, Telegram sẽ phát âm báo như thường lệ.',
+  'lumen.help.summary.pushbullet-remove':
+    'Xóa token đã lưu và tắt thông báo sự kiện qua Pushbullet.',
+  'lumen.help.detail.pushbullet-remove':
+    'Đánh dấu ô này rồi lưu để xóa token Pushbullet đã lưu và đặt lại tất cả tùy chọn thông báo sự kiện qua Pushbullet về trạng thái tắt.',
+  'lumen.help.summary.pushover-app-token':
+    'Token API gồm 30 ký tự của ứng dụng Pushover.',
+  'lumen.help.detail.pushover-app-token':
+    'Tạo ứng dụng trong Pushover rồi dán token 30 ký tự của ứng dụng đó. Cần có cả token này và Khóa người dùng hoặc nhóm để bật Pushover.',
+  'lumen.help.summary.pushover-user-key':
+    'Khóa Pushover gồm 30 ký tự của người dùng hoặc nhóm nhận thông báo.',
+  'lumen.help.detail.pushover-user-key':
+    'Bạn có thể tìm khóa trên bảng điều khiển Pushover. Sau khi lưu, hãy để trống ô này nếu muốn giữ nguyên khóa hiện có.',
+  'lumen.help.summary.pushover-remove':
+    'Xóa các khóa Pushover và tắt toàn bộ thông báo sự kiện qua Pushover.',
+  'lumen.help.detail.pushover-remove':
+    'Đánh dấu ô này rồi lưu để xóa cả hai thông tin xác thực Pushover đã lưu và tắt mọi thông báo qua Pushover.',
+  'lumen.help.summary.pushover-sound':
+    'Âm báo do ứng dụng Pushover phát khi có thông báo.',
+  'lumen.help.detail.pushover-sound':
+    'Cần lưu token ứng dụng Pushover để tải danh sách âm báo. Tùy chọn Mặc định của thiết bị dùng âm báo đã thiết lập trong Pushover trên điện thoại của bạn.',
+  'lumen.help.summary.link-media-username':
+    'Tên người dùng của bạn trên máy chủ phương tiện đã kết nối.',
+  'lumen.help.detail.link-media-username':
+    'Nhập tên người dùng Jellyfin hoặc Emby mà bạn muốn liên kết với tài khoản SeerrNG này.',
+  'lumen.help.summary.link-media-password':
+    'Mật khẩu của tài khoản trên máy chủ phương tiện.',
+  'lumen.help.detail.link-media-password':
+    'Mật khẩu chỉ được gửi một lần để xác minh bạn là chủ tài khoản và thực hiện liên kết. Mật khẩu không bao giờ được lưu dưới dạng văn bản thuần.',
+  'lumen.help.summary.client-token-name':
+    'Tên dễ nhận biết để phân biệt ứng dụng hoặc tập lệnh nào dùng token này.',
+  'lumen.help.detail.client-token-name':
+    'Tên này chỉ dùng để gắn nhãn trong mục Token của bạn, giúp bạn biết cần thu hồi token nào sau này. Tối đa 80 ký tự.',
+  'lumen.help.summary.client-token-access':
+    'Giới hạn các điểm cuối API mà token này có thể gọi.',
+  'lumen.help.detail.client-token-access':
+    'Khám phá và yêu cầu cho phép duyệt nội dung và gửi yêu cầu; Chỉ khám phá chỉ cho phép đọc; Chỉ yêu cầu giới hạn việc duyệt nội dung.',
+  'lumen.help.summary.client-token-expiry':
+    'Số ngày trước khi token hết hiệu lực.',
+  'lumen.help.detail.client-token-expiry':
+    'Chọn 1, 7, 30 hoặc 90 ngày. Khi bạn đổi mật khẩu, mọi token đang hoạt động đều bị thu hồi ngay, bất kể thời hạn.',
+  'lumen.help.detail.admin-application-title':
+    'Hiển thị trên thanh điều hướng, trong tiêu đề trang trên trình duyệt và trong email. Không được để trống.',
+  'lumen.help.detail.admin-application-url':
+    'Dùng để tạo liên kết mời, đặt lại mật khẩu và thông báo (ví dụ: https://requests.example.com).',
+  'lumen.help.detail.admin-youtube-url':
+    'URL cơ sở không bắt buộc cho Invidious hoặc giao diện YouTube tự lưu trữ. SeerrNG tự động nối thêm ID video.',
+  'lumen.help.detail.admin-default-interface':
+    'SeerrNG đầy đủ mở giao diện cổ điển; Lumen tích hợp chạy trên cùng cổng; Lumen độc lập chuyển khách truy cập đến URL Lumen Companion.',
+  'lumen.help.summary.admin-companion-url':
+    'URL công khai của giao diện Lumen độc lập mà bạn lưu trữ.',
+  'lumen.help.detail.admin-companion-url':
+    'Bắt buộc khi Giao diện mặc định được đặt thành Lumen độc lập. Khách truy cập dùng giao diện mặc định sẽ được chuyển đến URL này.',
+  'lumen.help.detail.admin-enforce-default-frontend':
+    'Khi bật, mọi khách truy cập đều được chuyển đến Giao diện mặc định, kể cả khi trình duyệt đã lưu lựa chọn khác. Khi tắt, mỗi người có thể tự chuyển đổi giao diện.',
+  'lumen.help.detail.admin-lock-lumen-non-admins':
+    'Khi bật, khách và thành viên không có quyền quản trị sẽ được chuyển đến Lumen tích hợp và không thấy liên kết SeerrNG đầy đủ. Quản trị viên vẫn có thể mở giao diện SeerrNG cổ điển.',
+  'lumen.help.detail.admin-other-users-availability':
+    'Hiện cho mọi người coi mọi bản sao là có sẵn; Đánh dấu nội dung dùng chung gắn nhãn cho các yêu cầu của người khác; Ẩn nội dung dùng chung chỉ hiển thị trạng thái có sẵn cho những yêu cầu đã hoàn tất của chính bạn.',
+  'lumen.help.detail.admin-cache-images':
+    'Khi bật, SeerrNG lưu áp phích và ảnh đại diện từ TMDB vào ổ đĩa để tải nhanh hơn và giảm số lượt truy cập bên ngoài. Khi tắt, ảnh được tải trực tiếp từ TMDB.',
+  'lumen.help.detail.admin-version-check':
+    'Khi bật, SeerrNG định kỳ kiểm tra các bản phát hành trên GitHub và hiển thị huy hiệu cập nhật cho quản trị viên. Khi tắt, SeerrNG không kiểm tra bản cập nhật.',
+  'lumen.help.detail.admin-local-login':
+    'Khi bật, người dùng có thể đăng nhập bằng email hoặc tên người dùng của tài khoản cục bộ cùng mật khẩu SeerrNG. Hãy bật ít nhất một phương thức đăng nhập để tránh mất quyền truy cập.',
+  'lumen.help.detail.admin-media-server-login':
+    'Khi bật, người dùng có thể đăng nhập bằng thông tin xác thực Plex, Jellyfin hoặc Emby. Nếu tắt, người dùng phải có mật khẩu cục bộ hoặc dùng OpenID.',
+  'lumen.help.detail.admin-new-plex-login':
+    'Khi bật, SeerrNG tự tạo tài khoản với Quyền người dùng mặc định khi một người bạn đủ điều kiện trên máy chủ phương tiện đăng nhập lần đầu.',
+  'lumen.help.detail.admin-jellyfin-quick-connect':
+    'Khi bật, người dùng Jellyfin chỉ có thể đăng nhập bằng mã Quick Connect, không thể dùng tên người dùng và mật khẩu. Cần bật Đăng nhập qua máy chủ phương tiện.',
+  'lumen.help.detail.admin-api-key':
+    'Cấp toàn quyền truy cập API cấp máy chủ cho các tập lệnh và tích hợp bên thứ ba. Tạo khóa mới sẽ vô hiệu hóa khóa cũ ngay lập tức.',
+  'lumen.help.detail.admin-spotify-client-id':
+    'Tạo ứng dụng tại developer.spotify.com rồi dán Client ID của ứng dụng vào đây để thành viên có thể nhập danh sách phát và album công khai trên Spotify.',
+  'lumen.help.detail.admin-spotify-client-secret':
+    'Giá trị này được mã hóa khi lưu trên máy chủ và sẽ không hiển thị lại sau khi lưu. Để trống nếu muốn giữ nguyên khóa bí mật hiện tại.',
+  'lumen.help.summary.admin-spotify-remove-secret':
+    'Xóa Client Secret đã lưu của Spotify và tắt tính năng nhập từ Spotify.',
+  'lumen.help.detail.admin-spotify-remove-secret':
+    'Đánh dấu ô này rồi lưu để xóa ngay Client Secret đã lưu của Spotify.',
+  'lumen.help.detail.admin-download-path-mappings':
+    'Mảng JSON chứa các mục có dạng {serviceType, serviceId?, remoteRoot, localRoot}. Ánh xạ đường dẫn *arr từ xa đến các điểm gắn kết chỉ đọc trong SeerrNG để cung cấp tệp tải xuống.',
+  'lumen.help.detail.admin-lumen-signin-server':
+    'Thay thế tên sản phẩm máy chủ phương tiện được tự động nhận diện hoặc nhãn hiển thị tùy chỉnh trên các nút đăng nhập, huy hiệu trạng thái và liên kết Companion trong Lumen.',
+  'lumen.help.detail.admin-lumen-login-full-seerr':
+    'Được bật theo mặc định. Hãy tắt tùy chọn này nếu thành viên chỉ nên dùng Lumen, chẳng hạn khi Lumen chạy dưới dạng ứng dụng đồng hành riêng và không có tùy chọn Giữ người dùng không có quyền quản trị trong Lumen. Quản trị viên vẫn có thể mở SeerrNG đầy đủ từ menu Lumen.',
+  'lumen.help.summary.admin-lumen-login-style':
+    'Chọn hiển thị các nút đăng nhập theo nhà cung cấp hoặc mở ngay biểu mẫu đăng nhập.',
+  'lumen.help.detail.admin-lumen-login-style':
+    'Tùy chọn Nút hiển thị các nút đăng nhập theo nhà cung cấp và ghi nhớ phương thức đăng nhập gần nhất trên từng thiết bị. Tùy chọn Biểu mẫu hiển thị ngay các ô nhập tên người dùng và mật khẩu Jellyfin hoặc Emby.',
+  'lumen.help.summary.admin-lumen-seerr-url':
+    'URL công khai mà các liên kết SeerrNG đầy đủ trong Lumen sẽ mở.',
+  'lumen.help.detail.admin-lumen-seerr-url':
+    'Thiết lập URL này nếu Lumen độc lập được lưu trữ riêng để các liên kết SeerrNG đầy đủ trỏ đến phiên bản SeerrNG chính của bạn.',
+  'lumen.help.summary.admin-lumen-audiobookshelf-url':
+    'URL công khai mà các nút Nghe trong Audiobookshelf sẽ mở.',
+  'lumen.help.detail.admin-lumen-audiobookshelf-url':
+    'Để trống để dùng URL bên ngoài đã cấu hình trong Quản trị > Audiobookshelf.',
+  'lumen.help.summary.admin-lumen-kavita-url':
+    'URL công khai mà các nút Đọc trong Kavita sẽ mở.',
+  'lumen.help.detail.admin-lumen-kavita-url':
+    'Để trống để dùng URL bên ngoài đã lưu trên trang kết nối Kavita.',
+  'lumen.help.summary.admin-lumen-branding-name':
+    'Tên hiển thị cạnh logo và trên các thẻ trình duyệt.',
+  'lumen.help.detail.admin-lumen-branding-name':
+    'Thay tên SeerrNG trong đầu trang và tiêu đề trang của Lumen. Xóa nội dung trường này để chỉ hiện logo.',
+  'lumen.help.summary.admin-lumen-branding-logo':
+    'URL hoặc ảnh tải lên dùng làm logo tùy chỉnh ở đầu trang (tối đa 2 MB).',
+  'lumen.help.detail.admin-lumen-branding-logo':
+    'Tải tệp PNG, JPEG hoặc WebP lên vùng lưu trữ có quyền ghi của Lumen, hoặc dùng URL HTTPS hay tệp được gắn tại /branding/.',
+  'lumen.help.summary.admin-lumen-branding-icon':
+    'URL hoặc ảnh tải lên dùng làm biểu tượng tùy chỉnh cho thẻ trình duyệt (tối đa 2 MB).',
+  'lumen.help.detail.admin-lumen-branding-icon':
+    'Dùng ảnh vuông định dạng PNG, JPEG, WebP hoặc SVG làm biểu tượng thẻ trình duyệt trên toàn bộ Lumen.',
+  'lumen.help.summary.admin-lumen-branding-shape':
+    'Hình dạng dùng để cắt logo ở đầu trang.',
+  'lumen.help.detail.admin-lumen-branding-shape':
+    'Vuông bo góc và Hình tròn cắt logo vuông theo hình tương ứng; Giữ nguyên ảnh tải lên không cắt logo chữ có nền trong suốt hoặc khổ ngang.',
+  'lumen.help.summary.admin-lumen-branding-preview':
+    'Xem trước ngay cách logo hiển thị trên thanh điều hướng.',
+  'lumen.help.detail.admin-lumen-branding-preview':
+    'Bản xem trước cập nhật ngay khi bạn đổi Tên, Logo hoặc Hình dạng logo, trước cả khi lưu.',
+  'lumen.help.summary.admin-lumen-music-app':
+    'Cho phép thành viên mở bài hát và album trong trình phát nhạc này.',
+  'lumen.help.detail.admin-lumen-music-app':
+    'Khi tắt một ứng dụng, ứng dụng đó sẽ không còn trong các lựa chọn ở Bạn > Phát của thành viên. Nếu tắt tất cả ứng dụng, các nút Phát sẽ ẩn và bài hát chỉ còn bản nghe thử.',
+  'lumen.help.summary.admin-lumen-music-default':
+    'Trình phát nhạc mặc định cho thành viên chưa chọn trình phát.',
+  'lumen.help.detail.admin-lumen-music-default':
+    'Chỉ có thể chọn các ứng dụng đã bật ở trên. Thành viên chưa chọn sẽ tự động dùng trình phát này.',
+  'lumen.help.detail.admin-4k-requests':
+    'Khi bật, tùy chọn yêu cầu Phim và Loạt phim bản 4K sẽ xuất hiện trên toàn hệ thống và các bản 4K được theo dõi riêng. Khi tắt, mọi tùy chọn 4K sẽ ẩn. Vẫn cần dịch vụ Radarr/Sonarr dành cho 4K.',
+  'lumen.help.detail.admin-partial-requests':
+    'Khi bật, thành viên có thể chọn từng mùa hoặc từng tập khi yêu cầu loạt phim. Khi tắt, chỉ có thể yêu cầu cả loạt phim.',
+  'lumen.help.detail.admin-special-episodes':
+    'Khi bật, danh sách chọn mùa để yêu cầu có cả các tập đặc biệt thuộc Mùa 0. Khi tắt, Mùa 0 không xuất hiện trong các tùy chọn yêu cầu.',
+  'lumen.help.detail.admin-track-episode-availability':
+    'Khi bật, hệ thống kiểm tra tệp của từng tập trên Sonarr và các máy chủ phương tiện. Để theo dõi trên Sonarr, cần dùng nhà cung cấp siêu dữ liệu TheTVDB để đối chiếu số tập.',
+  'lumen.help.detail.admin-tv-watch-gate-global':
+    'Khi bật, mọi người dùng không được miễn trừ phải xem hết mùa chính liền trước mới có thể yêu cầu các mùa sau. Khi tắt, từng tài khoản có thể đề nghị áp dụng quy định này cho mình.',
+  'lumen.help.detail.admin-person-bulk-requests':
+    'Khi bật, trang diễn viên và đạo diễn có tùy chọn yêu cầu hàng loạt (gửi theo lô 100 yêu cầu). Khi tắt, phải yêu cầu từng phim.',
+  'lumen.help.summary.admin-quota-type':
+    'Chọn loại phương tiện có hạn mức mặc định bạn muốn xem hoặc lưu.',
+  'lumen.help.detail.admin-quota-type':
+    'Khi đổi loại phương tiện, trình chỉnh sửa sẽ hiển thị hạn mức tương ứng. Nút Lưu hạn mức mặc định CHỈ lưu hạn mức của loại đang chọn.',
+  'lumen.help.summary.admin-quota-limit':
+    'Số yêu cầu tối đa trong khoảng thời gian áp dụng (0 = không giới hạn).',
+  'lumen.help.detail.admin-quota-limit':
+    'Áp dụng cho người dùng không có hạn mức riêng. Đặt 0 để không giới hạn số yêu cầu. Mức tối đa là 10.000 cho hạn mức mặc định và 100.000 cho hạn mức riêng.',
+  'lumen.help.summary.admin-quota-days':
+    'Số ngày gần nhất dùng để tính giới hạn yêu cầu (0 = từ trước đến nay).',
+  'lumen.help.detail.admin-quota-days':
+    'Nếu Giới hạn yêu cầu lớn hơn 0, đặt số ngày là 0 để tính tổng số yêu cầu từ trước đến nay, hoặc nhập N lớn hơn 0 để chỉ tính N ngày gần nhất.',
+  'lumen.help.detail.admin-age-gate-default':
+    'Khi bật, các tài khoản không có thiết lập riêng sẽ không thấy Nội dung người lớn và các tựa vượt mức phân loại cho phép. Khi tắt, tài khoản mới mặc định không bị hạn chế. Quản trị viên luôn được miễn trừ.',
+  'lumen.help.detail.admin-age-gate-country':
+    'Mã quốc gia ISO gồm hai chữ cái (ví dụ: US, GB, CA). Hệ thống dùng phân loại nội dung của quốc gia này để lọc nội dung cho các tài khoản bị hạn chế.',
+  'lumen.help.summary.admin-age-gate-movie-max':
+    'Mức phân loại cao nhất của phim mà tài khoản bị hạn chế có thể duyệt hoặc yêu cầu.',
+  'lumen.help.detail.admin-age-gate-movie-max':
+    'Các tựa vượt mức này hoặc không có phân loại được công nhận tại Quốc gia phân loại sẽ bị ẩn với tài khoản bị hạn chế.',
+  'lumen.help.summary.admin-age-gate-tv-max':
+    'Mức phân loại cao nhất của loạt phim mà tài khoản bị hạn chế có thể duyệt hoặc yêu cầu.',
+  'lumen.help.detail.admin-age-gate-tv-max':
+    'Máy chủ chặn tài khoản bị hạn chế truy cập các loạt phim vượt mức này hoặc chưa được phân loại tại Quốc gia phân loại.',
+  'lumen.help.detail.admin-include-adult':
+    'Khi bật, người dùng không bị hạn chế có thể thấy các kết quả được TMDB gắn cờ là nội dung người lớn trong mục tìm kiếm và Khám phá. Khi tắt, các kết quả đó sẽ bị ẩn trên toàn hệ thống.',
+  'lumen.help.detail.admin-category-adult':
+    'Cần cấu hình dịch vụ Whisparr v3 và cấp riêng quyền Nội dung người lớn cho từng người dùng. Tài khoản bị hạn chế không bao giờ thấy Nội dung người lớn.',
+  'lumen.help.summary.admin-category-sports':
+    'Cho phép khám phá thể thao trực tiếp, xem lịch phát sóng Tunerr và gửi yêu cầu qua Sportarr.',
+  'lumen.help.detail.admin-category-sports':
+    'Hiện mục Thể thao trên thanh điều hướng và bật tính năng yêu cầu nội dung thể thao qua Sportarr / Tunerr.',
+  'lumen.help.summary.managed-user-age-gate':
+    'Đặt giới hạn độ tuổi riêng cho tài khoản này thay cho thiết lập của máy chủ.',
+  'lumen.help.detail.managed-user-age-gate':
+    'Dùng mặc định của máy chủ áp dụng thiết lập trong Quản trị > Phân loại độ tuổi; Có giới hạn chặn nội dung trưởng thành và nội dung người lớn; Không giới hạn cho phép xem toàn bộ danh mục (tùy theo quyền Nội dung người lớn).',
+  'lumen.help.summary.managed-user-indexer-details':
+    'Chọn có hiển thị tên indexer Prowlarr trong kết quả tìm kiếm của người dùng này hay không.',
+  'lumen.help.detail.managed-user-indexer-details':
+    'Cần bật hiển thị thông tin indexer cho toàn hệ thống trong phần cài đặt Prowlarr. Lựa chọn được lưu ngay.',
+  'lumen.help.summary.managed-user-request-dest':
+    'Giới hạn các dịch vụ Radarr/Sonarr có thể nhận yêu cầu của người dùng này.',
+  'lumen.help.detail.managed-user-request-dest':
+    'Chọn một hoặc nhiều đích nhận yêu cầu, hoặc để trống để dùng lựa chọn mặc định của máy chủ và Quy tắc ghi đè.',
+  'lumen.help.summary.managed-user-quota-limit':
+    'Số yêu cầu tối đa của người dùng này trong danh mục này (để trống để dùng mặc định của máy chủ).',
+  'lumen.help.detail.managed-user-quota-limit':
+    'Để trống cả Giới hạn và Số ngày để dùng thiết lập mặc định của máy chủ trong Giới hạn yêu cầu. Nhập 0 vào ô Giới hạn để không giới hạn.',
+  'lumen.help.summary.managed-user-quota-days':
+    'Số ngày gần nhất dùng để tính hạn mức yêu cầu của người dùng này (0 = tính từ trước đến nay).',
+  'lumen.help.detail.managed-user-quota-days':
+    'Để đặt số ngày riêng, cần nhập Giới hạn yêu cầu. Để trống cả hai để dùng hạn mức mặc định của máy chủ.',
+  'lumen.help.detail.admin-csrf-protection':
+    'Khi bật, hệ thống dùng mã thông báo CSRF để chặn các yêu cầu từ trang web khác làm thay đổi trạng thái. Cần dùng HTTPS để cookie được gửi đúng cách. Tắt tùy chọn này sẽ làm giảm khả năng chống CSRF.',
+  'lumen.help.detail.admin-force-ipv4':
+    'Khi bật, các kết nối đi sẽ thử địa chỉ IPv4 trước IPv6. Hữu ích khi vùng chứa Docker không định tuyến được qua IPv6.',
+  'lumen.help.detail.admin-trust-proxy':
+    'Khi bật, hệ thống đọc địa chỉ IP máy khách từ các tiêu đề X-Forwarded-* do một proxy ngược đáng tin cậy gửi. Hãy để tắt nếu máy chủ cho phép truy cập trực tiếp mà không qua proxy.',
+  'lumen.help.detail.admin-restrict-admin-signin':
+    'Khi bật, quản trị viên không thể đăng nhập từ bên ngoài các mạng được phép. Nếu dùng proxy ngược, hãy bật Tin cậy proxy ngược và lọc giá trị của tiêu đề X-Forwarded-For.',
+  'lumen.help.detail.admin-allowed-admin-networks':
+    'Tối đa 100 địa chỉ IPv4/IPv6 hoặc dải CIDR (mỗi dòng một mục) được phép đăng nhập với tư cách quản trị viên khi bật giới hạn theo mạng.',
+  'lumen.help.detail.admin-dns-cache-settings':
+    'Khi bật, kết quả tra cứu DNS được lưu trong bộ nhớ theo TTL tối thiểu và tối đa bên dưới. Hãy tắt khi khắc phục sự cố do địa chỉ IP trong LAN đã cũ hoặc hay thay đổi.',
+  'lumen.help.detail.admin-api-timeout':
+    'Số giây SeerrNG chờ API bên ngoài phản hồi trước khi hủy yêu cầu (0 để tắt thời gian chờ). Giá trị quá thấp có thể khiến việc lấy siêu dữ liệu đôi lúc thất bại.',
+  'lumen.help.detail.admin-outbound-proxy':
+    'Khi bật, mọi yêu cầu HTTP/HTTPS từ SeerrNG đến các dịch vụ đều đi qua máy chủ và cổng proxy đã cấu hình. Tùy chọn này không xử lý kết nối HTTPS đến.',
+  'lumen.help.detail.admin-proxy-password':
+    'Mật khẩu tùy chọn cho proxy HTTP/HTTPS dùng để kết nối ra ngoài có yêu cầu xác thực. Sau khi lưu, để trống để giữ nguyên mật khẩu đã lưu.',
+  'lumen.help.detail.admin-proxy-bypass':
+    'Danh sách tên máy chủ hoặc tên miền phụ có ký tự đại diện (ví dụ: *.local), phân tách bằng dấu phẩy. Các địa chỉ này được truy cập trực tiếp, không qua proxy đi.',
+  'lumen.help.detail.admin-https-tls':
+    'Tắt chỉ phục vụ qua HTTP; Tự ký tạo chứng chỉ cục bộ cho Cổng HTTPS; Dùng chứng chỉ có sẵn sử dụng đường dẫn đến chứng chỉ PEM và khóa của bạn. Thay đổi thiết lập lắng nghe yêu cầu khởi động lại.',
+  'lumen.help.summary.network-dns-min-ttl':
+    'Số giây tối thiểu lưu bản ghi DNS trong bộ nhớ đệm (trừ khi DNS chỉ định thời gian dài hơn).',
+  'lumen.help.detail.network-dns-min-ttl':
+    'Thời gian tối thiểu tùy chọn (tính bằng giây) để giữ bản ghi DNS trong bộ nhớ đệm. Nhập 0 hoặc để trống để áp dụng cách xử lý TTL mặc định.',
+  'lumen.help.summary.network-dns-max-ttl':
+    'Số giây tối đa lưu phản hồi DNS trong bộ nhớ đệm.',
+  'lumen.help.detail.network-dns-max-ttl':
+    'Giới hạn thời gian lưu kết quả DNS trong bộ nhớ đệm trước khi phải tra cứu lại. Hữu ích khi địa chỉ IP trong LAN hoặc của vùng chứa thay đổi.',
+  'lumen.help.summary.network-proxy-host':
+    'Tên máy chủ hoặc địa chỉ IP của proxy HTTP/HTTPS dùng để kết nối ra ngoài.',
+  'lumen.help.detail.network-proxy-host':
+    'Bắt buộc khi bật Proxy đi. Không thêm http:// trừ khi cấu hình proxy của bạn chỉ chấp nhận tên máy chủ hoặc địa chỉ IP.',
+  'lumen.help.summary.network-proxy-port':
+    'Cổng TCP của máy chủ proxy dùng để kết nối ra ngoài.',
+  'lumen.help.detail.network-proxy-port':
+    'Các cổng proxy thường dùng là 8080, 3128 hoặc 8888.',
+  'lumen.help.summary.network-proxy-ssl':
+    'Kết nối với chính máy chủ proxy qua TLS/HTTPS.',
+  'lumen.help.detail.network-proxy-ssl':
+    'Chỉ bật nếu proxy chấp nhận trực tiếp các kết nối được mã hóa bằng TLS.',
+  'lumen.help.summary.network-proxy-user':
+    'Tên người dùng cho proxy đi có yêu cầu xác thực.',
+  'lumen.help.detail.network-proxy-user':
+    'Không bắt buộc, trừ khi proxy yêu cầu xác thực Basic.',
+  'lumen.help.summary.network-proxy-clear-password':
+    'Xóa mật khẩu proxy đi đã lưu khi lưu cài đặt.',
+  'lumen.help.detail.network-proxy-clear-password':
+    'Đánh dấu rồi lưu để xóa mật khẩu proxy đã lưu. Khi mục này được đánh dấu, ô mật khẩu sẽ bị vô hiệu hóa.',
+  'lumen.help.summary.network-proxy-bypass-local':
+    'Không dùng proxy đi khi kết nối đến địa chỉ loopback và địa chỉ LAN riêng.',
+  'lumen.help.detail.network-proxy-bypass-local':
+    'Các yêu cầu nội bộ đến Radarr, Sonarr, Plex và Prowlarr qua Docker, LAN hoặc loopback vẫn đi thẳng, không qua proxy.',
+  'lumen.help.summary.network-tls-port':
+    'Cổng TCP mà SeerrNG dùng để nhận kết nối HTTPS trực tiếp.',
+  'lumen.help.detail.network-tls-port':
+    'Phải khác cổng HTTP (mặc định là 5056). Đổi cổng này yêu cầu khởi động lại SeerrNG.',
+  'lumen.help.summary.network-tls-hostnames':
+    'Các tên máy chủ và địa chỉ IP được ghi trong trường SAN của chứng chỉ tự ký.',
+  'lumen.help.detail.network-tls-hostnames':
+    'Các tên DNS và địa chỉ IP được tin cậy khi trình duyệt xác minh chứng chỉ đã tạo, phân cách bằng dấu phẩy (mặc định: localhost,127.0.0.1,::1).',
+  'lumen.help.summary.network-tls-cert-file':
+    'Đường dẫn đến tệp chứng chỉ PEM trong môi trường chạy SeerrNG.',
+  'lumen.help.detail.network-tls-cert-file':
+    'Container hoặc tiến trình SeerrNG phải đọc được tệp này khi chế độ HTTPS tích hợp được đặt thành Dùng chứng chỉ có sẵn.',
+  'lumen.help.summary.network-tls-key-file':
+    'Đường dẫn đến khóa riêng không mã hóa trong môi trường chạy SeerrNG.',
+  'lumen.help.detail.network-tls-key-file':
+    'Khóa phải khớp với tệp chứng chỉ và chỉ tài khoản chạy SeerrNG được phép đọc.',
+  'lumen.help.summary.network-tls-ca-file':
+    'Đường dẫn tùy chọn đến tệp PEM chứa chuỗi chứng chỉ CA trung gian.',
+  'lumen.help.detail.network-tls-ca-file':
+    'Chỉ cần nếu ứng dụng khách yêu cầu gửi kèm chứng chỉ trung gian với chứng chỉ bạn cung cấp.',
+  'lumen.help.summary.network-tls-cert-notice':
+    'Hiển thị dấu vân tay SHA-256 của chứng chỉ trên các trang đăng nhập.',
+  'lumen.help.detail.network-tls-cert-notice':
+    'Giúp các thành viên trong nhà đối chiếu dấu vân tay của chứng chỉ tự ký hoặc chứng chỉ do CA riêng cấp khi đăng nhập.',
+  'lumen.help.summary.network-tls-redirect-http':
+    'Tự động chuyển hướng lưu lượng HTTP không mã hóa sang cổng HTTPS.',
+  'lumen.help.detail.network-tls-redirect-http':
+    'Hãy lưu cấu hình và kiểm tra HTTPS trước khi bật tùy chọn này. Nếu HTTPS gặp lỗi, trình duyệt có thể không truy cập được giao diện.',
+  'lumen.help.summary.network-tls-allow-http-auth':
+    'Cho phép gửi cookie phiên đăng nhập của trình duyệt qua HTTP không mã hóa.',
+  'lumen.help.detail.network-tls-allow-http-auth':
+    'Tắt tùy chọn này sẽ an toàn hơn. Chỉ bật trên mạng LAN biệt lập khi ứng dụng khách không thể xác minh TLS, vì cookie phiên gửi qua HTTP có thể bị chặn đọc.',
+  'lumen.help.summary.network-tls-http-ack':
+    'Xác nhận bạn chấp nhận rủi ro khi gửi cookie đăng nhập qua HTTP không mã hóa.',
+  'lumen.help.detail.network-tls-http-ack':
+    'Bắt buộc khi bật tùy chọn Cho phép phiên đăng nhập trên trình duyệt qua HTTP và tắt HTTPS tích hợp.',
+  'lumen.help.summary.connection-host-name':
+    'Tên ngắn, dễ nhận biết, hiển thị trong danh sách chọn máy chủ của dịch vụ.',
+  'lumen.help.detail.connection-host-name':
+    'Chọn tên dễ nhận biết, chẳng hạn như Máy Unraid hoặc Máy chủ Docker (tối đa 64 ký tự, lưu được tối đa 16 máy chủ).',
+  'lumen.help.summary.connection-host-address':
+    'Tên máy chủ hoặc địa chỉ IP, không kèm giao thức hay cổng.',
+  'lumen.help.detail.connection-host-address':
+    'Chỉ nhập tên máy chủ hoặc địa chỉ IP (ví dụ: 192.168.1.20 hoặc media-server). Khi chọn máy chủ đã lưu, trường Tên máy chủ trong biểu mẫu dịch vụ sẽ tự động được điền.',
+  'lumen.help.summary.saved-connection-host':
+    'Tự động điền trường Tên máy chủ từ danh sách Máy chủ kết nối.',
+  'lumen.help.detail.saved-connection-host':
+    'Khi chọn máy chủ đã lưu, tên máy chủ sẽ được điền vào biểu mẫu bên dưới. Quản lý máy chủ đã lưu tại /admin/connection-hosts.',
+  'lumen.help.summary.discovery-trakt-client-id':
+    'Client ID của ứng dụng API Trakt để liên kết danh sách muốn xem và lịch sử xem.',
+  'lumen.help.detail.discovery-trakt-client-id':
+    'Đăng ký ứng dụng tại trakt.tv/oauth/applications để người dùng có thể kết nối Trakt trong mục Tài khoản liên kết.',
+  'lumen.help.summary.discovery-anilist-client-id':
+    'Client ID OAuth của AniList để đồng bộ danh sách anime.',
+  'lumen.help.detail.discovery-anilist-client-id':
+    'Tạo ứng dụng OAuth trong phần cài đặt dành cho nhà phát triển của AniList để người dùng có thể cấp quyền cho AniList trong mục Tài khoản liên kết.',
+  'lumen.help.summary.discovery-anilist-client-secret':
+    'Client Secret OAuth của AniList (ẩn sau khi lưu).',
+  'lumen.help.detail.discovery-anilist-client-secret':
+    'Cần dùng cùng Client ID để trao đổi token OAuth với AniList. Sau khi lưu, hãy để trống để giữ nguyên giá trị đã lưu.',
+  'lumen.help.summary.discovery-simkl-client-id':
+    'Client ID API của Simkl để theo dõi nội dung đã xem thông qua liên kết bằng mã PIN.',
+  'lumen.help.detail.discovery-simkl-client-id':
+    'Tạo ứng dụng tại simkl.com/settings/developer để người dùng có thể liên kết tài khoản Simkl bằng mã PIN.',
+  'lumen.help.summary.discovery-mdblist-api-key':
+    'Khóa API MDBList của máy chủ để lấy điểm đánh giá chọn lọc và bổ sung thông tin cho danh sách.',
+  'lumen.help.detail.discovery-mdblist-api-key':
+    'Tạo khóa API trong phần cài đặt tài khoản MDBList. Sau khi lưu, hãy để trống để giữ nguyên khóa đã lưu.',
+  'lumen.help.summary.discovery-region-discover':
+    'Bộ lọc quốc gia mặc định cho các hàng trong Khám phá, trừ khi người dùng chọn khác.',
+  'lumen.help.detail.discovery-region-discover':
+    'Giữ tùy chọn Mọi khu vực để không giới hạn kết quả Khám phá theo quốc gia phát hành.',
+  'lumen.help.summary.discovery-region-streaming':
+    'Quốc gia mặc định để xác định các dịch vụ xem và nội dung có thể xem trực tuyến.',
+  'lumen.help.detail.discovery-region-streaming':
+    'Xác định những danh mục phát trực tuyến cần tra cứu để kiểm tra nội dung có thể xem và các gói đăng ký của người dùng, trừ khi người dùng chọn quốc gia khác.',
+  'lumen.help.summary.discovery-language-discover':
+    'Bộ lọc ngôn ngữ lời thoại gốc mặc định cho Khám phá.',
+  'lumen.help.detail.discovery-language-discover':
+    'Giữ tùy chọn Mọi ngôn ngữ để hiển thị nội dung phát hành bằng tất cả các ngôn ngữ gốc.',
+  'lumen.help.summary.discovery-language-blocklist':
+    'Ngôn ngữ dùng để quét thẻ và thể loại khi tự động thêm nội dung vào Danh sách chặn.',
+  'lumen.help.detail.discovery-language-blocklist':
+    'Không phụ thuộc vào Ngôn ngữ Khám phá. Tùy chọn này xác định tên thẻ, tên thể loại và kết quả quét nào từ TMDB được các tác vụ Danh sách chặn xem xét.',
+  'lumen.help.summary.discovery-hide-available':
+    'Ẩn nội dung đã có trong thư viện khỏi các hàng trong Khám phá.',
+  'lumen.help.detail.discovery-hide-available':
+    'Áp dụng cho các hàng nội dung trên trang Khám phá của toàn máy chủ; kết quả tìm kiếm vẫn hiển thị các tựa có sẵn.',
+  'lumen.help.summary.discovery-hide-blocklisted':
+    'Ẩn các tựa trong danh sách chặn trên trang Khám phá đối với người quản lý danh sách chặn.',
+  'lumen.help.detail.discovery-hide-blocklisted':
+    'Khi tắt, người có quyền Quản lý danh sách chặn vẫn thấy các tựa bị chặn trên trang Khám phá.',
+  'lumen.help.summary.discovery-blocklist-keywords':
+    'Các ID từ khóa TMDB, phân cách bằng dấu phẩy, dùng để tự động đưa các tựa tương ứng vào danh sách chặn khi tác vụ chạy.',
+  'lumen.help.detail.discovery-blocklist-keywords':
+    'Tối đa 100 ID từ khóa TMDB dạng số. Dùng mục Tìm từ khóa bên dưới để tra ID theo tên.',
+  'lumen.help.summary.discovery-blocklist-pages':
+    'Số trang kết quả TMDB được quét cho mỗi thẻ hoặc thể loại (0–250).',
+  'lumen.help.detail.discovery-blocklist-pages':
+    'Giá trị càng cao, tác vụ Xử lý quy tắc danh sách chặn càng quét được nhiều trang sâu hơn trong danh mục để chặn tựa, nhưng cần thêm lượt gọi API (mặc định là 50).',
+  'lumen.help.summary.streaming-policy-enabled':
+    'Áp dụng quy tắc tự động duyệt, chờ duyệt hoặc từ chối yêu cầu dựa trên các dịch vụ phát trực tuyến đã đăng ký.',
+  'lumen.help.detail.streaming-policy-enabled':
+    'Khi tắt, thông tin đăng ký dịch vụ phát trực tuyến chỉ để tham khảo, không chặn hay thay đổi yêu cầu.',
+  'lumen.help.summary.streaming-policy-when':
+    'Điều kiện được kiểm tra dựa trên các dịch vụ đăng ký mà người gửi yêu cầu đã lưu.',
+  'lumen.help.detail.streaming-policy-when':
+    'Thực hiện hành động với yêu cầu ở bên dưới nếu phim hoặc loạt phim được yêu cầu đáp ứng điều kiện Có sẵn hoặc Không có sẵn trên các dịch vụ họ đã chọn.',
+  'lumen.help.summary.streaming-policy-action':
+    'Hành động thực hiện khi điều kiện về dịch vụ phát trực tuyến được đáp ứng.',
+  'lumen.help.detail.streaming-policy-action':
+    'Từ chối sẽ chặn yêu cầu và hiển thị thông báo của bạn; Yêu cầu phê duyệt sẽ giữ yêu cầu ở trạng thái chờ duyệt; Phê duyệt sẽ tự động duyệt yêu cầu.',
+  'lumen.help.summary.streaming-policy-rejection':
+    'Thông báo hiển thị cho người dùng khi yêu cầu bị chính sách này từ chối.',
+  'lumen.help.detail.streaming-policy-rejection':
+    'Lời giải thích bằng văn bản thuần (tối đa 1.000 ký tự) cho thành viên biết vì sao yêu cầu bị từ chối.',
+  'lumen.help.summary.streaming-policy-override':
+    'Cho phép từng người dùng hoặc người quản lý yêu cầu bỏ qua quy tắc này.',
+  'lumen.help.detail.streaming-policy-override':
+    'Khi bật, các yêu cầu được phép vẫn có thể được chấp nhận dù bị chính sách phát trực tuyến từ chối.',
+  'lumen.help.summary.identity-pack-ack':
+    'Xác nhận công bố các kết quả ghép chung cho mọi người dùng trên máy chủ này.',
+  'lumen.help.detail.identity-pack-ack':
+    'Cần xác nhận vì các gói dùng chung sẽ được áp dụng ngay cho mọi người dùng (kết quả ghép tựa của từng người vẫn được ưu tiên).',
+  'lumen.help.summary.metadata-tv-provider':
+    'Nguồn siêu dữ liệu chính cho trang loạt phim truyền hình và các mùa.',
+  'lumen.help.detail.metadata-tv-provider':
+    'TMDB dùng dữ liệu từ The Movie Database. Nếu bật theo dõi tình trạng có sẵn của từng tập bằng Sonarr, bạn phải dùng TheTVDB. Hãy kiểm tra sau khi thay đổi.',
+  'lumen.help.summary.metadata-anime-provider':
+    'Nguồn siêu dữ liệu chính cho các loạt anime và từng tập.',
+  'lumen.help.detail.metadata-anime-provider':
+    'Chọn TMDB hoặc TheTVDB làm nguồn đánh số mùa và tập anime.',
+  'lumen.help.summary.metadata-caa-concurrent':
+    'Số yêu cầu đồng thời tối đa gửi đến Cover Art Archive (1–5).',
+  'lumen.help.detail.metadata-caa-concurrent':
+    'Nên đặt thấp (1–2) để tránh bị MusicBrainz / Cover Art Archive giới hạn tốc độ gửi yêu cầu.',
+  'lumen.help.summary.metadata-caa-rps':
+    'Tổng số yêu cầu được phép gửi đến Cover Art Archive mỗi giây (1–50).',
+  'lumen.help.detail.metadata-caa-rps':
+    'Tính cả các lượt chuyển hướng đã được xác thực đến máy chủ Internet Archive.',
+  'lumen.help.detail.admin-metadata-books':
+    'Các mã ISO gồm ba chữ cái, phân cách bằng dấu phẩy (ví dụ: eng, fre, ger; tối đa 50 mã). Để trống để cho phép mọi ngôn ngữ.',
+  'lumen.help.summary.metadata-cred-comicvine':
+    'Khóa API ComicVine miễn phí để khám phá và tìm kiếm truyện tranh.',
+  'lumen.help.detail.metadata-cred-comicvine':
+    'Đăng ký tại comicvine.gamespot.com/api. Sau khi lưu, hãy để trống trường này để giữ nguyên khóa đã lưu.',
+  'lumen.help.summary.metadata-cred-metron':
+    'Token Metron tùy chọn, dùng làm phương án dự phòng để tìm truyện tranh khớp.',
+  'lumen.help.detail.metadata-cred-metron':
+    'Dùng khi tìm kiếm trên ComicVine không có kết quả khớp. Cần có tài khoản Metron.',
+  'lumen.help.summary.metadata-cred-google-books':
+    'Khóa API Google Books để tìm kiếm tạp chí và sách công khai.',
+  'lumen.help.detail.metadata-cred-google-books':
+    'Tạo khóa Books API trong Google Cloud Console để dùng cùng LazyLibrarian khi khám phá tạp chí.',
+  'lumen.help.summary.metadata-cred-youtube':
+    'Khóa Google YouTube Data API v3 để nhập danh sách phát công khai trên YouTube.',
+  'lumen.help.detail.metadata-cred-youtube':
+    'Cần để tra cứu các mục trong danh sách phát YouTube; không cần nếu chỉ dùng liên kết trailer.',
+  'lumen.help.summary.metadata-cred-remove':
+    'Đánh dấu rồi lưu để xóa thông tin xác thực đã lưu cho nguồn siêu dữ liệu này.',
+  'lumen.help.detail.metadata-cred-remove':
+    'Khi đánh dấu, bạn không thể nhập khóa thay thế. Thông tin xác thực đã lưu sẽ bị xóa khi lưu thay đổi.',
+  'lumen.help.detail.admin-swipe':
+    'Bật để hiển thị bộ thẻ đề xuất Vuốt trong menu điều hướng Lumen. Tắt để ẩn Vuốt với mọi thành viên.',
+  'lumen.help.summary.ai-swipe-provider':
+    'Dịch vụ AI dùng để xếp hạng thẻ Vuốt và giải thích lý do đề xuất.',
+  'lumen.help.detail.ai-swipe-provider':
+    'Khi tắt, các tựa được xếp theo thứ tự trong danh mục mà không gọi AI bên ngoài. Khi dùng Anthropic hoặc máy chủ tương thích OpenAI, tên tựa, ghi chú về sở thích và lịch sử vuốt được gửi đi để sắp xếp các bộ thẻ.',
+  'lumen.help.summary.ai-swipe-model':
+    'Mã định danh mô hình mà nhà cung cấp AI yêu cầu.',
+  'lumen.help.detail.ai-swipe-model':
+    'Khi chọn Anthropic, hệ thống tự điền mô hình Claude mặc định và ghi đè mô hình đã nhập trước đó. Với Ollama hoặc LM Studio, hãy nhập thẻ của mô hình đã tải về.',
+  'lumen.help.summary.ai-swipe-base-url':
+    'URL cơ sở của API OpenAI hoặc máy chủ cục bộ tương thích.',
+  'lumen.help.detail.ai-swipe-base-url':
+    'Ví dụ: https://api.openai.com/v1 hoặc http://ollama:11434/v1. Không dùng khi chọn Anthropic.',
+  'lumen.help.summary.ai-swipe-effort':
+    'Điều chỉnh mức độ suy luận yêu cầu ở mô hình AI.',
+  'lumen.help.detail.ai-swipe-effort':
+    'Mức suy luận cao hơn có thể cải thiện đề xuất, nhưng làm tăng thời gian chờ và chi phí token cho mỗi bộ thẻ Vuốt.',
+  'lumen.help.summary.ai-swipe-api-key':
+    'Khóa API bí mật cho Anthropic hoặc nhà cung cấp OpenAI từ xa.',
+  'lumen.help.detail.ai-swipe-api-key':
+    'Không bắt buộc với máy chủ cục bộ không yêu cầu xác thực (như Ollama). Sau khi lưu khóa, hãy để trống ô này để giữ nguyên khóa.',
+  'lumen.help.summary.ai-swipe-clear-key':
+    'Xóa khóa API AI Khám phá đã lưu khi lưu thay đổi.',
+  'lumen.help.detail.ai-swipe-clear-key':
+    'Xóa khóa đã lưu khỏi cấu hình máy chủ. Chuyển Nhà cung cấp AI sang Tắt không xóa khóa đã lưu nếu không chọn ô này.',
+  'lumen.help.detail.admin-recognition':
+    'Khi bật, người dùng có thể chia sẻ ảnh chụp màn hình, URL và ISBN để tìm và yêu cầu thêm tựa. Khi tắt, hệ thống không còn tra cứu tựa qua tính năng Chia sẻ để yêu cầu.',
+  'lumen.help.summary.recognition-local-ocr':
+    'Dùng Tesseract để trích xuất văn bản cục bộ từ ảnh chụp màn hình tải lên.',
+  'lumen.help.detail.recognition-local-ocr':
+    'Khi bật, tính năng nhận dạng văn bản chạy trên máy chủ SeerrNG mà không gửi ảnh đến bất kỳ AI bên thứ ba nào.',
+  'lumen.help.summary.recognition-vision-provider':
+    'Mô hình AI xử lý ảnh bên ngoài, không bắt buộc, dùng cho ảnh chụp màn hình khó đọc.',
+  'lumen.help.detail.recognition-vision-provider':
+    'Khi tắt, hệ thống chỉ dùng OCR cục bộ. Quan trọng: Đổi Nhà cung cấp AI xử lý ảnh sẽ tự động bỏ chọn ô Đồng ý gửi ảnh tải lên. Bạn cần xác nhận lại.',
+  'lumen.help.summary.recognition-vision-base-url':
+    'URL cơ sở của máy chủ AI xử lý ảnh tương thích OpenAI.',
+  'lumen.help.detail.recognition-vision-base-url':
+    'Quan trọng: Sửa URL cơ sở sẽ tự động bỏ chọn ô Đồng ý gửi ảnh tải lên. Bạn phải xác nhận lại thì hệ thống mới được phép gửi ảnh đến điểm cuối mới.',
+  'lumen.help.summary.recognition-vision-model':
+    'Mã mô hình có khả năng xử lý ảnh (ví dụ: claude-sonnet hoặc gpt-4o).',
+  'lumen.help.detail.recognition-vision-model':
+    'Mô hình phải hỗ trợ đầu vào là hình ảnh trên nhà cung cấp đã chọn.',
+  'lumen.help.summary.recognition-vision-api-key':
+    'Khóa API bí mật của nhà cung cấp AI xử lý ảnh.',
+  'lumen.help.detail.recognition-vision-api-key':
+    'Khóa được lưu an toàn trên máy chủ và không hiển thị lại sau khi lưu.',
+  'lumen.help.summary.recognition-vision-clear-key':
+    'Xóa khóa API xử lý ảnh đã lưu khi lưu thay đổi.',
+  'lumen.help.detail.recognition-vision-clear-key':
+    'Xóa khóa API xử lý ảnh đã lưu khi bạn lưu thay đổi.',
+  'lumen.help.summary.recognition-external-consent':
+    'Chỉ gửi ảnh của người dùng đến AI khi có sự đồng ý rõ ràng.',
+  'lumen.help.detail.recognition-external-consent':
+    'Ảnh chụp màn hình tải lên chỉ lưu trên máy chủ cục bộ nếu không chọn ô này. Đổi Nhà cung cấp AI xử lý ảnh hoặc URL cơ sở sẽ tự động bỏ chọn ô này.',
+  'lumen.help.summary.recognition-max-image':
+    'Dung lượng tải lên tối đa cho mỗi ảnh chụp màn hình, tính bằng MiB (0,0625–20 MiB).',
+  'lumen.help.detail.recognition-max-image':
+    'Tăng giới hạn (mặc định 6 MiB) để hỗ trợ ảnh chụp màn hình chưa nén, nhưng sẽ tốn thêm bộ nhớ khi tải lên.',
+  'lumen.help.summary.override-service':
+    'Dịch vụ *arr đích mà quy tắc ghi đè này áp dụng.',
+  'lumen.help.detail.override-service':
+    'Đổi loại dịch vụ sẽ xóa các điều kiện không tương thích và tải hồ sơ chất lượng, thư mục gốc và thẻ của dịch vụ đã chọn.',
+  'lumen.help.summary.override-condition':
+    'Bộ lọc không bắt buộc. Yêu cầu phải đáp ứng mọi điều kiện không để trống.',
+  'lumen.help.detail.override-condition':
+    'Nhập các ID dạng số hoặc mã, phân cách bằng dấu phẩy, hoặc dùng mục Tìm điều kiện theo tên bên dưới để tự động chọn hoặc bỏ chọn các giá trị.',
+  'lumen.help.summary.override-setting':
+    'Giá trị dùng thay cho mặc định của dịch vụ đối với các yêu cầu đáp ứng điều kiện.',
+  'lumen.help.detail.override-setting':
+    'Ghi đè hồ sơ, thư mục gốc hoặc thẻ mặc định của dịch vụ đích khi yêu cầu đáp ứng tất cả điều kiện của quy tắc.',
+  'lumen.help.summary.override-tag':
+    'Tự động gắn thẻ này cho các yêu cầu đáp ứng điều kiện.',
+  'lumen.help.detail.override-tag':
+    'Thêm hoặc gỡ ID của thẻ dịch vụ này trong danh sách ID thẻ dùng để ghi đè của quy tắc.',
+  'lumen.help.summary.notify-enabled':
+    'Bật hoặc tắt kênh thông báo này trên toàn máy chủ.',
+  'lumen.help.detail.notify-enabled':
+    'Khi tắt, hệ thống không gửi thông báo qua kênh này và ẩn các tùy chọn tương ứng của từng người dùng, nếu có.',
+  'lumen.help.summary.notify-embed-poster':
+    'Hiển thị áp phích của tựa ngay trong thông báo nếu kênh hỗ trợ.',
+  'lumen.help.detail.notify-embed-poster':
+    'Khi tắt, thông báo chỉ có văn bản. Một số kênh (như Apprise) không nhúng áp phích.',
+  'lumen.help.summary.notify-field-default':
+    'Cài đặt kết nối hoặc nội dung tin nhắn riêng cho từng kênh.',
+  'lumen.help.detail.notify-field-default':
+    'Các giá trị bí mật đã lưu (máy chủ SMTP, tên người dùng SMTP, token, khóa bí mật dùng để ký) sẽ hiển thị trống khi tải lại trang. Chọn Xóa để xóa giá trị đã lưu.',
+  'lumen.help.summary.notify-email-encryption':
+    'Chế độ TLS dùng khi kết nối với máy chủ thư SMTP.',
+  'lumen.help.detail.notify-email-encryption':
+    'Tự động dùng STARTTLS nếu máy chủ hỗ trợ; TLS ngầm định dùng SMTPS (cổng 465); Bắt buộc STARTTLS sẽ báo lỗi nếu kết nối không được mã hóa; Không dùng sẽ gửi qua SMTP không mã hóa.',
+  'lumen.help.summary.notify-email-switch':
+    'Các tùy chọn định dạng và gửi email của máy chủ.',
+  'lumen.help.detail.notify-email-switch':
+    'Yêu cầu email người dùng buộc người nhận phải có địa chỉ email hợp lệ; Cho phép chứng chỉ tự ký chấp nhận chứng chỉ SMTP riêng; Logo công khai ẩn tên phiên bản triển khai.',
+  'lumen.help.summary.notify-webhook-variables':
+    'Thay thế {placeholders} trong chuỗi truy vấn hoặc đường dẫn của URL webhook.',
+  'lumen.help.detail.notify-webhook-variables':
+    'Khi bật, bạn có thể dùng biến mẫu trong cả URL webhook lẫn nội dung JSON.',
+  'lumen.help.summary.notify-discord-mentions':
+    'Gắn thẻ người dùng Discord và vai trò nhận thông báo khi xảy ra các sự kiện đã chọn.',
+  'lumen.help.detail.notify-discord-mentions':
+    'Khi tắt, tin nhắn không có lượt nhắc @; khi bật, tin nhắn gắn thẻ theo ID vai trò nhận thông báo và ID Discord của người dùng đã cấu hình.',
+  'lumen.help.summary.notify-discord-user-locale':
+    'Gửi thông báo bằng ngôn ngữ hiển thị của từng người nhận khi có thể.',
+  'lumen.help.detail.notify-discord-user-locale':
+    'Dùng ngôn ngữ của kênh nếu người dùng không đặt ngôn ngữ riêng.',
+  'lumen.help.summary.notify-slack-actions':
+    'Thêm nút Duyệt và Từ chối có thể bấm trực tiếp trong thông báo Slack.',
+  'lumen.help.detail.notify-slack-actions':
+    'Cần có ID không gian làm việc của ứng dụng Slack, khóa bí mật dùng để ký và thông tin liên kết tài khoản Slack với người dùng SeerrNG ở bên dưới.',
+  'lumen.help.summary.notify-auth-mode':
+    'Phương thức xác thực khi gửi đến máy chủ này.',
+  'lumen.help.detail.notify-auth-mode':
+    'Không xác thực sẽ gửi yêu cầu mà không xác thực; Tên người dùng và mật khẩu dùng xác thực HTTP Basic; Token truy cập dùng bearer token.',
+  'lumen.help.summary.notify-ntfy-priority':
+    'Mức độ khẩn cấp của thông báo ntfy, từ 1 (Thấp nhất) đến 5 (Khẩn cấp).',
+  'lumen.help.detail.notify-ntfy-priority':
+    'Điều chỉnh âm thanh, chế độ rung trên điện thoại và mức ưu tiên của biểu ngữ thông báo trong ứng dụng ntfy (mặc định là 3).',
+  'lumen.help.summary.notify-telegram-silent':
+    'Gửi tin nhắn đến nhóm hoặc kênh mà không phát âm báo.',
+  'lumen.help.detail.notify-telegram-silent':
+    'Tương ứng với cờ disable_notification của Telegram cho thông báo từ máy chủ.',
+  'lumen.help.summary.notify-pushover-sound':
+    'Âm báo mặc định cho thông báo từ máy chủ qua Pushover.',
+  'lumen.help.detail.notify-pushover-sound':
+    'Được điền sau khi lưu token API hợp lệ của ứng dụng Pushover.',
+  'lumen.help.summary.servarr-backend':
+    'Phần mềm máy chủ xử lý yêu cầu sách và sách nói.',
+  'lumen.help.detail.servarr-backend':
+    'Không thể đổi khi chỉnh sửa dịch vụ đã có. Để đổi phần mềm máy chủ, hãy xóa dịch vụ rồi thêm lại. Cổng mặc định là 8787 cho ChaptarrNG/Bindery hoặc 3000 cho BookOrbit.',
+  'lumen.help.summary.servarr-book-format':
+    'Chọn để dịch vụ này xử lý sách điện tử, sách nói hoặc cả hai.',
+  'lumen.help.detail.servarr-book-format':
+    'ChaptarrNG/Readarr cần kết nối riêng cho sách điện tử và sách nói; Bindery/BookOrbit hỗ trợ cả hai định dạng. Khi đổi định dạng, lựa chọn hồ sơ và thư mục sẽ bị xóa.',
+  'lumen.help.summary.servarr-bookorbit-user':
+    'Tên người dùng BookOrbit (không bắt buộc) khi đăng nhập bằng thông tin tài khoản.',
+  'lumen.help.detail.servarr-bookorbit-user':
+    'Để trống nếu dùng khóa API BookOrbit thay cho tên người dùng và mật khẩu.',
+  'lumen.help.summary.servarr-conn-name':
+    'Tên hiển thị trong nhật ký SeerrNG và danh sách chọn dịch vụ khi gửi yêu cầu.',
+  'lumen.help.detail.servarr-conn-name':
+    'Hiển thị cho người có quyền gửi yêu cầu khi có nhiều dịch vụ cho cùng một loại phương tiện.',
+  'lumen.help.summary.servarr-conn-hostname':
+    'Tên máy chủ hoặc địa chỉ IP (không kèm http:// hay số cổng).',
+  'lumen.help.detail.servarr-conn-hostname':
+    'Bạn cũng có thể chọn một máy chủ kết nối đã lưu ở trên để tự động điền trường này.',
+  'lumen.help.summary.servarr-conn-port': 'Cổng TCP mà dịch vụ này lắng nghe.',
+  'lumen.help.detail.servarr-conn-port':
+    'Các cổng mặc định: Radarr 7878, Sonarr 8989, Lidarr 8686, Readarr 8787, BookOrbit 3000, Mylar 8090, Kapowarr 5656.',
+  'lumen.help.summary.servarr-conn-base-url':
+    'Đường dẫn cơ sở của URL (không bắt buộc) nếu dịch vụ chạy ở đường dẫn con qua proxy ngược.',
+  'lumen.help.detail.servarr-conn-base-url':
+    'Ví dụ: /radarr hoặc /sonarr. Để trống nếu dịch vụ chạy ở đường dẫn gốc /.',
+  'lumen.help.summary.servarr-conn-external-url':
+    'URL mở trong trình duyệt (không bắt buộc) cho các liên kết Mở trong dịch vụ của quản trị viên.',
+  'lumen.help.detail.servarr-conn-external-url':
+    'Chỉ dùng cho các liên kết có thể bấm. Các yêu cầu API vẫn dùng Tên máy chủ, Cổng và Đường dẫn cơ sở.',
+  'lumen.help.summary.servarr-conn-api-key':
+    'Khóa API (hoặc mật khẩu/khóa BookOrbit) lấy từ phần Cài đặt của dịch vụ.',
+  'lumen.help.detail.servarr-conn-api-key':
+    'Cần có khóa để kiểm tra và lưu kết nối. Sau khi lưu, hãy để trống hoặc giữ nguyên khi trường hiển thị chữ gợi ý Khóa đã lưu để tiếp tục dùng khóa đó.',
+  'lumen.help.summary.servarr-root-folder':
+    'Đường dẫn thư mục lưu nội dung tải xuống trên hệ thống tệp của dịch vụ.',
+  'lumen.help.detail.servarr-root-folder':
+    'Bắt buộc với Kapowarr, không bắt buộc với Mylar.',
+  'lumen.help.summary.servarr-use-ssl':
+    'Kết nối với dịch vụ này qua HTTPS thay vì HTTP.',
+  'lumen.help.detail.servarr-use-ssl':
+    'Chỉ bật nếu cổng của dịch vụ trực tiếp hỗ trợ TLS/HTTPS.',
+  'lumen.help.summary.servarr-default':
+    'Đặt làm đích mặc định cho yêu cầu thuộc loại nội dung này.',
+  'lumen.help.detail.servarr-default':
+    'Yêu cầu tự động được gửi đến đây, trừ khi người dùng chọn đích khác hoặc có quy tắc ghi đè yêu cầu.',
+  'lumen.help.summary.servarr-4k':
+    'Dành riêng máy chủ này cho yêu cầu 4K/2160p.',
+  'lumen.help.detail.servarr-4k':
+    'Chỉ chuyển yêu cầu 4K đến đây, không bật 4K trên toàn hệ thống. Hãy thiết lập 4K toàn hệ thống trong Quy tắc và mặc định cho yêu cầu.',
+  'lumen.help.summary.servarr-sync':
+    'Đồng bộ trạng thái sẵn có của thư viện và các mục được yêu cầu từ dịch vụ này.',
+  'lumen.help.detail.servarr-sync':
+    'Tùy chọn Đồng bộ trạng thái sẵn có / Bật quét thư viện sẽ định kỳ kiểm tra dịch vụ này để cập nhật trạng thái sẵn có của các mục trong SeerrNG.',
+  'lumen.help.summary.servarr-search':
+    'Kiểm soát việc tự động tìm trên indexer ngay sau khi yêu cầu được duyệt.',
+  'lumen.help.detail.servarr-search':
+    'Tùy chọn Bỏ qua tìm kiếm tự động sẽ không tìm các mục đã duyệt trong *arr. Với các dịch vụ thu thập nội dung, tùy chọn Tìm khi duyệt sẽ tìm ngay khi yêu cầu được duyệt.',
+  'lumen.help.summary.servarr-tag-requests':
+    'Tự động tạo và gắn thẻ người yêu cầu vào các mục được gửi đi.',
+  'lumen.help.detail.servarr-tag-requests':
+    'Gắn thẻ chứa tên người dùng và ID của người yêu cầu vào các mục mới trong Radarr/Sonarr/Lidarr/Whisparr.',
+  'lumen.help.summary.servarr-anime-only':
+    'Chỉ hiển thị nút chọn đích này trên các tựa anime.',
+  'lumen.help.detail.servarr-anime-only':
+    'Hữu ích khi muốn gửi yêu cầu phim hoặc loạt phim anime đến một máy chủ riêng.',
+  'lumen.help.summary.servarr-sonarr-option':
+    'Thiết lập mặc định của Sonarr cho các loạt phim mới được yêu cầu.',
+  'lumen.help.detail.servarr-sonarr-option':
+    'Đặt Loại loạt phim, Loại loạt phim anime, Thứ tự mùa (Chính thức hoặc Tự động) và Chế độ theo dõi khi gửi loạt phim mới đến Sonarr.',
+  'lumen.help.summary.servarr-season-folders':
+    'Sắp xếp các tập đã tải xuống vào thư mục con theo mùa.',
+  'lumen.help.detail.servarr-season-folders':
+    'Tương ứng trực tiếp với tùy chọn Thư mục theo mùa của Sonarr khi thêm loạt phim.',
+  'lumen.help.summary.servarr-min-availability':
+    'Giai đoạn phát hành sớm nhất mà Radarr có thể lấy bản tải xuống.',
+  'lumen.help.detail.servarr-min-availability':
+    'Đã phát hành: chờ bản phát hành tại gia; Đang chiếu rạp: lấy bản quay lén tại rạp; Đã công bố: theo dõi ngay.',
+  'lumen.help.summary.servarr-queue-size':
+    'Số mục đang hoạt động tối đa được đọc từ hàng đợi tải xuống của dịch vụ này (mặc định 1000).',
+  'lumen.help.detail.servarr-queue-size':
+    'Giới hạn số mục được kiểm tra trong hàng đợi mỗi lần quét để hàng đợi lớn không làm chậm quá trình đồng bộ trạng thái.',
+  'lumen.help.summary.servarr-button-label':
+    'Nhãn tùy chỉnh không bắt buộc cho nút Yêu cầu của máy chủ này.',
+  'lumen.help.detail.servarr-button-label':
+    'Giúp thành viên phân biệt các máy chủ Radarr/Sonarr (ví dụ: "Anime 4K").',
+  'lumen.help.summary.servarr-bindery-mappings':
+    'Ánh xạ JSON từ ID người dùng dạng số trong SeerrNG sang ID người dùng Bindery.',
+  'lumen.help.detail.servarr-bindery-mappings':
+    'Ánh xạ ID của từng người yêu cầu trong SeerrNG sang ID người dùng Bindery (ví dụ: {"2": "user_abc"}) để ghi nhận đúng người gửi yêu cầu.',
+  'lumen.help.summary.servarr-tested-option':
+    'Hồ sơ, thư mục hoặc ngôn ngữ của dịch vụ được tải sau khi chạy Kiểm tra.',
+  'lumen.help.detail.servarr-tested-option':
+    'Chạy Kiểm tra ở trên để cập nhật các lựa chọn Hồ sơ chất lượng, Thư mục gốc, Hồ sơ siêu dữ liệu và Thẻ từ máy chủ trước khi lưu.',
+  'lumen.help.summary.request-service-enable':
+    'Bật hoặc tắt tích hợp và gửi yêu cầu qua dịch vụ này.',
+  'lumen.help.detail.request-service-enable':
+    'Khi tắt, không thể gửi yêu cầu mới qua nhà cung cấp này và các bảng theo dõi trạng thái sẽ bị ẩn.',
+  'lumen.help.summary.request-service-search-filter':
+    'Chuỗi bộ lọc loại trừ không bắt buộc cho truy vấn Soulseek.',
+  'lumen.help.detail.request-service-search-filter':
+    'Loại bỏ từ khóa hoặc loại tệp không mong muốn khỏi truy vấn tìm kiếm slskdN (tối đa 512 ký tự).',
+  'lumen.help.summary.url-conn-server-url':
+    'URL cơ sở HTTP hoặc HTTPS đầy đủ, bao gồm cổng và mọi đường dẫn con.',
+  'lumen.help.detail.url-conn-server-url':
+    'Ví dụ: http://navidrome:4533 hoặc https://jellystat.example.com.',
+  'lumen.help.summary.url-conn-scan':
+    'Định kỳ đồng bộ trạng thái sẵn có của thư viện nhạc từ Navidrome.',
+  'lumen.help.detail.url-conn-scan':
+    'Khi tắt, các liên kết đến nội dung hiện có vẫn được giữ cho đến khi bị xóa, nhưng album mới sẽ không được quét tự động.',
+  'lumen.help.summary.reader-abs-library':
+    'Thư viện Audiobookshelf được quét để xác định nội dung sẵn có và lấy liên kết phát.',
+  'lumen.help.detail.reader-abs-library':
+    'Chạy Kiểm tra kết nối để tải danh sách thư viện. Khi thay đổi tên máy chủ, cổng, đường dẫn cơ sở, HTTPS hoặc khóa API, lựa chọn thư viện sẽ bị xóa.',
+  'lumen.help.summary.reader-delivery-opds':
+    'Điểm cuối danh mục OPDS chỉ đọc, được tạo từ URL gốc.',
+  'lumen.help.detail.reader-delivery-opds':
+    'Sao chép địa chỉ này vào ứng dụng đọc sách (như KOReader hoặc PocketBook) có hỗ trợ duyệt thư viện qua OPDS.',
+  'lumen.help.summary.reader-delivery-komga':
+    'Điểm cuối API chỉ đọc lấy từ Grimmory, tương thích với Komga.',
+  'lumen.help.detail.reader-delivery-komga':
+    'Sao chép địa chỉ này vào ứng dụng đọc truyện tranh có hỗ trợ API Komga.',
+  'lumen.help.summary.reader-delivery-preferred':
+    'Ứng dụng đọc mặc định dùng để nhận sách điện tử hoặc truyện tranh.',
+  'lumen.help.detail.reader-delivery-preferred':
+    'Chọn Grimmory hoặc BookOrbit để tự động gửi nội dung đến kệ sách trong ứng dụng đọc.',
+  'lumen.help.summary.software-catalog-source':
+    'Cơ sở dữ liệu chính dùng để nhận diện hệ máy giả lập và trò chơi.',
+  'lumen.help.detail.software-catalog-source':
+    'QuestarrNG, ROMarrNG IGDB hoặc ROMarrNG DAT. Cần lưu tên máy chủ ROMarrNG để liệt kê và phân loại các hệ máy.',
+  'lumen.help.summary.software-system-group':
+    'Xếp hệ máy giả lập này vào nhóm Cổ điển, Hiện đại hoặc Chưa phân loại.',
+  'lumen.help.detail.software-system-group':
+    'Quyết định trò chơi của hệ máy này sẽ xuất hiện trong danh mục Phần mềm cổ điển hay Phần mềm hiện đại (hoặc bị ẩn nếu chọn Chưa phân loại).',
+  'lumen.help.summary.software-platform-match':
+    'Chọn lại nền tảng IGDB tương ứng với hệ máy ROMarrNG này.',
+  'lumen.help.detail.software-platform-match':
+    'Giữ tùy chọn Tự động trừ khi ROMarrNG ghép nhầm ID hệ máy trên IGDB.',
+  'lumen.help.summary.software-steam-key':
+    'Khóa Steam Web API dùng để nhập danh sách trò chơi Steam mà người dùng sở hữu.',
+  'lumen.help.detail.software-steam-key':
+    'Lấy khóa tại steamcommunity.com/dev/apikey để bật tính năng đối chiếu thư viện Steam.',
+  'lumen.help.summary.tunerr-enable':
+    'Bật nguồn dữ liệu lịch phát sóng truyền hình trực tiếp và tính năng yêu cầu ghi hình qua Tunerr.',
+  'lumen.help.detail.tunerr-enable':
+    'Khi tắt, các dòng lịch phát sóng truyền hình trực tiếp và thao tác ghi hình qua Tunerr sẽ bị ẩn trên toàn bộ Lumen.',
+  'lumen.help.summary.tunerr-guide-window':
+    'Số giờ dữ liệu lịch phát sóng sắp tới cần đồng bộ (từ 6 đến 336 giờ).',
+  'lumen.help.detail.tunerr-guide-window':
+    'Khoảng thời gian càng dài, bạn càng xem được lịch phát sóng xa hơn (tối đa 14 ngày = 336 giờ).',
+  'lumen.help.summary.download-client-type':
+    'Phần mềm chạy trên trình tải xuống này (đặt lại cổng và xóa mật khẩu đã lưu).',
+  'lumen.help.detail.download-client-type':
+    'Cảnh báo: khi đổi loại trình tải xuống, cổng sẽ tự động trở về giá trị mặc định của loại mới và mật khẩu đã lưu, nếu có, sẽ được đánh dấu để xóa.',
+  'lumen.help.summary.download-client-live':
+    'Định kỳ truy vấn trình tải xuống này để cập nhật phần trăm tiến độ.',
+  'lumen.help.detail.download-client-live':
+    'Các trình tải xuống chỉ dùng để hiển thị thanh tiến độ của các lượt tải đang chạy trong SeerrNG, không dùng để khởi chạy lượt tải.',
+  'lumen.help.summary.download-client-interval':
+    'Khoảng thời gian giữa các lần SeerrNG cập nhật tiến độ tải xuống (1–60 giây).',
+  'lumen.help.detail.download-client-interval':
+    'Áp dụng cho tất cả trình tải xuống đã bật. Khoảng thời gian càng ngắn, thanh tiến độ cập nhật càng nhanh, nhưng số lượt truy vấn sẽ tăng nhẹ.',
+  'lumen.help.summary.prowlarr-connection-field':
+    'Địa chỉ SeerrNG dùng để kết nối với Prowlarr: tên máy chủ, cổng và đường dẫn gốc nếu có.',
+  'lumen.help.detail.prowlarr-connection-field':
+    'Dùng địa chỉ mà chính SeerrNG có thể truy cập, chẳng hạn như tên vùng chứa hoặc địa chỉ LAN. Kiểm tra kết nối trước khi lưu.',
+  'lumen.help.summary.prowlarr-search-rate':
+    'Số lượt tìm kiếm qua indexer mà mỗi người được phép thực hiện mỗi phút (1–60).',
+  'lumen.help.detail.prowlarr-search-rate':
+    'Áp dụng cho mọi người. Bạn có thể đặt giới hạn thấp hơn cho từng indexer trong mục Giới hạn tìm kiếm.',
+  'lumen.help.summary.prowlarr-api-key':
+    'Khóa API lấy từ trang Cài đặt > Chung của Prowlarr.',
+  'lumen.help.detail.prowlarr-api-key':
+    'Khóa đã lưu sẽ không hiển thị lại. Để trống ô này nếu muốn giữ nguyên khóa đã lưu.',
+  'lumen.help.summary.prowlarr-clear-api-key':
+    'Xóa khóa API Prowlarr đã lưu khi bạn lưu thay đổi.',
+  'lumen.help.detail.prowlarr-clear-api-key':
+    'Tính năng tìm kiếm qua Prowlarr sẽ ngừng hoạt động cho đến khi bạn lưu khóa mới.',
+  'lumen.help.summary.prowlarr-use-ssl': 'Kết nối với Prowlarr qua HTTPS.',
+  'lumen.help.detail.prowlarr-use-ssl':
+    'Chỉ bật nếu Prowlarr dùng HTTPS tại địa chỉ này.',
+  'lumen.help.summary.prowlarr-show-details':
+    'Cho phép hiển thị trong kết quả tìm kiếm tên indexer cung cấp từng bản phát hành.',
+  'lumen.help.detail.prowlarr-show-details':
+    'Khi tắt, không ai thấy tên indexer. Khi bật, mọi người đều thấy tên indexer, trừ những tài khoản được đặt ẩn tên trong mục Người dùng.',
+  'lumen.help.summary.prowlarr-category-ids':
+    'Các mã số danh mục Prowlarr được gửi kèm lượt tìm kiếm thuộc loại này, phân cách bằng dấu phẩy.',
+  'lumen.help.detail.prowlarr-category-ids':
+    'Xem mã số trong mục Danh mục Prowlarr có sẵn ở trên. Để trống nếu muốn tìm kiếm mà không lọc theo danh mục.',
+  'lumen.help.summary.prowlarr-indexer-limit':
+    'Số lượt tìm kiếm mỗi người được phép thực hiện mỗi phút qua indexer này (1–60).',
+  'lumen.help.detail.prowlarr-indexer-limit':
+    'Để trống để dùng giới hạn chung Số lượt tìm kiếm mỗi phút cho mỗi người dùng.',
+  'lumen.help.summary.media-server-discovered':
+    'Các kết nối đến máy chủ Plex của bạn do Plex.tv cung cấp.',
+  'lumen.help.detail.media-server-discovered':
+    'Chọn một kết nối để tự điền tên máy chủ, cổng và tùy chọn HTTPS bên dưới. Chỉ có thể chọn các kết nối truy cập được. Dùng Khám phá máy chủ Plex để làm mới danh sách.',
+  'lumen.help.summary.media-server-address':
+    'Địa chỉ SeerrNG dùng để kết nối với máy chủ phương tiện.',
+  'lumen.help.detail.media-server-address':
+    'Dùng địa chỉ mà chính SeerrNG có thể truy cập, chẳng hạn như địa chỉ LAN hoặc tên vùng chứa. Lưu kết nối để áp dụng.',
+  'lumen.help.summary.media-server-external-url':
+    'Địa chỉ công khai để người dùng mở máy chủ trong trình duyệt.',
+  'lumen.help.detail.media-server-external-url':
+    'Dùng cho các liên kết mở máy chủ phương tiện. Để trống để dùng tên máy chủ ở trên.',
+  'lumen.help.summary.media-server-api-key':
+    'Khóa API được tạo trong phần cài đặt quản trị của máy chủ phương tiện.',
+  'lumen.help.detail.media-server-api-key':
+    'Khóa đã lưu sẽ không hiển thị lại. Để trống ô này để giữ nguyên khóa đã lưu.',
+  'lumen.help.summary.media-server-password-reset':
+    'Trang tùy chọn để chuyển người dùng đến khi họ quên mật khẩu Jellyfin.',
+  'lumen.help.detail.media-server-password-reset':
+    'Để trống để ẩn liên kết đặt lại mật khẩu trên trang đăng nhập.',
+  'lumen.help.summary.media-server-use-ssl': 'Kết nối với máy chủ qua HTTPS.',
+  'lumen.help.detail.media-server-use-ssl':
+    'Chỉ bật khi máy chủ hỗ trợ HTTPS tại địa chỉ và cổng này.',
+  'lumen.help.summary.media-server-web-app':
+    'Địa chỉ tùy chọn của ứng dụng web Plex cho các liên kết Xem trên Plex.',
+  'lumen.help.detail.media-server-web-app':
+    'Để trống để dùng https://app.plex.tv/desktop.',
+  'lumen.help.summary.media-server-analyze-playback':
+    'Yêu cầu Plex phân tích một mùa phim khi có người phát một tập trong mùa đó.',
+  'lumen.help.detail.media-server-analyze-playback':
+    'Chỉ áp dụng cho các thư viện loạt phim đã bật. Mỗi mùa chỉ được thử lại tối đa một lần mỗi ngày. Sau khi Plex đưa mùa đó vào hàng đợi, hệ thống sẽ không thử lại trong 30 ngày.',
+  'lumen.help.summary.media-server-bridge':
+    'Cho phép người dùng Jellyfin đăng nhập vào SeerrNG ngay từ Jellyfin.',
+  'lumen.help.detail.media-server-bridge':
+    'Thay đổi được lưu ngay. Khi tắt, các phiên đăng nhập qua Jellyfin hiện tại sẽ kết thúc. Jellyfin phải là máy chủ phương tiện đang dùng và tùy chọn đăng nhập qua máy chủ phương tiện phải được bật.',
+  'lumen.help.summary.media-library-row':
+    'Chọn thư viện để SeerrNG quét và cách đọc từng thư viện.',
+  'lumen.help.detail.media-library-row':
+    'Khi quét, hệ thống bỏ qua các thư viện chưa bật, nên nội dung trong đó không hiển thị là có sẵn. Thứ tự tập dùng cách đánh số của TMDB hoặc TVDB cho thư viện loạt phim (chọn Tự động để SeerrNG quyết định). Loại thư viện cho phép xếp thư viện nhạc hoặc sách trên Plex vào Âm nhạc hoặc Sách nói.',
+  'lumen.help.summary.jobs-schedule-edit':
+    'Chọn tần suất có sẵn hoặc nhập biểu thức cron 6 trường.',
+  'lumen.help.detail.jobs-schedule-edit':
+    'Dùng cron 6 trường, với trường giây đứng đầu (ví dụ: 0 */5 * * * *). Chạy tác vụ thủ công không làm thay đổi lịch đã lưu.',
+  'lumen.help.summary.managed-user-profile-field':
+    'Tên hiển thị hoặc email đăng nhập của người dùng này.',
+  'lumen.help.detail.managed-user-profile-field':
+    'Thay đổi được lưu trực tiếp vào hồ sơ tài khoản SeerrNG của người dùng.',
+  'lumen.help.summary.managed-user-password':
+    'Đặt mật khẩu cục bộ mới cho SeerrNG (ít nhất 8 ký tự).',
+  'lumen.help.detail.managed-user-password':
+    'Cho phép người dùng này đăng nhập cục bộ bằng email hoặc tên người dùng. Không thay đổi mật khẩu Plex hay Jellyfin.',
+  'lumen.help.summary.download-setup-profile':
+    'Các loại ứng dụng tải xuống có thể chọn ở bước thiết lập này.',
+  'lumen.help.detail.download-setup-profile':
+    'Chỉ giới hạn các lựa chọn trong danh sách Loại ứng dụng khi thiết lập. Không thay đổi các ứng dụng tải xuống đã lưu.',
+  'lumen.help.summary.setup-default-toggle':
+    'Lựa chọn ban đầu được lưu khi bạn hoàn tất bước thiết lập này.',
+  'lumen.help.detail.setup-default-toggle':
+    'Bạn có thể thay đổi từng lựa chọn sau trong Quản trị, ở mục Yêu cầu & danh mục hoặc Người dùng & quyền truy cập.',
+  'lumen.permissions.fallbackHelp':
+    'Bật tùy chọn này để cấp quyền tương ứng cho tài khoản.',
+  'lumen.experience.visibilityDefaultHelp':
+    'Quy định thành viên dùng hồ sơ này có thấy mục này hay không.',
+  'lumen.experience.visibilityAdminNote':
+    'Quản trị viên luôn có toàn quyền truy cập, trừ khi đang xem trước một hồ sơ.',
+  'lumen.experience.visibilityDefaultDetails':
+    'Hiển thị cho phép thành viên dùng hồ sơ này thấy khu vực này. Ẩn sẽ bỏ khu vực này khỏi thanh điều hướng và các trang của Lumen mà không thay đổi quyền trên máy chủ.',
+  'lumen.helpTip.aria': 'Trợ giúp thêm',
+  'lumen.helpTip.detailsAria': 'Chi tiết về {label}',
+  'lumen.helpTip.close': 'Đóng trợ giúp',
+  'lumen.helpTip.thisSetting': 'tùy chọn này',
+  'lumen.experience.bulkPhoneSummary': 'Đổi hồ sơ cho nhiều người',
+  'lumen.tvSettings.watchGateTitle': 'Điều kiện xem',
+  'lumen.help.summary.admin-category-adult':
+    'Cho phép khám phá các cảnh dành cho người lớn và gửi yêu cầu qua Whisparr v3.',
+  'lumen.experience.template.kids.name': 'Trẻ em',
+  'lumen.experience.template.kids.description':
+    'Phim tối đa PG, chương trình truyền hình tối đa TV-PG, không cho phép yêu cầu nội dung người lớn, thể thao hoặc phần mềm, và dùng menu của hồ sơ Đơn giản.',
+  'lumen.experience.area.content': 'Nội dung và yêu cầu',
+  'lumen.experience.content.help':
+    'Máy chủ áp dụng giới hạn này. Thành viên dùng hồ sơ này không thể xem hoặc yêu cầu nội dung có mức phân loại cao hơn.',
+  'lumen.experience.content.maxMovie': 'Mức phân loại phim tối đa',
+  'lumen.experience.content.maxMovieHelp':
+    'Áp dụng cùng với giới hạn độ tuổi của máy chủ và giới hạn phân loại nội dung của từng người; giới hạn nghiêm ngặt nhất sẽ được áp dụng.',
+  'lumen.experience.content.maxTv':
+    'Mức phân loại chương trình truyền hình tối đa',
+  'lumen.experience.content.maxTvHelp':
+    'Áp dụng cùng với giới hạn độ tuổi của máy chủ và giới hạn phân loại nội dung của từng người; giới hạn nghiêm ngặt nhất sẽ được áp dụng.',
+  'lumen.experience.content.noLimit': 'Hồ sơ không đặt giới hạn',
+  'lumen.experience.content.requestTypeHelp':
+    'Máy chủ áp dụng quy tắc này. Khi loại yêu cầu này bị chặn, thành viên dùng hồ sơ này không thể gửi yêu cầu thuộc loại đó.',
+  'lumen.experience.content.allowed': 'Cho phép',
+  'lumen.experience.content.blocked': 'Bị chặn',
+  'lumen.experience.requestType.movie': 'Phim',
+  'lumen.experience.requestType.tv': 'Chương trình truyền hình',
+  'lumen.experience.requestType.music': 'Âm nhạc',
+  'lumen.experience.requestType.book': 'Sách & Sách nói',
+  'lumen.experience.requestType.comic': 'Truyện tranh/Manga',
+  'lumen.experience.requestType.magazine': 'Tạp chí',
+  'lumen.experience.requestType.sports': 'Thể thao',
+  'lumen.experience.requestType.adult': 'Nội dung người lớn',
+  'lumen.experience.requestType.software': 'Trò chơi & Phần mềm',
+  'lumen.experience.sourceInvite': 'Từ lời mời',
+  'lumen.settings.relatedLabel': 'Liên quan:',
+  'lumen.adminSettings.musicAppsDetails':
+    'Aurral chỉ có khi đã thiết lập dịch vụ Aurral, còn Hearth chỉ có trên điện thoại Android. Nếu không bật ứng dụng nào, nút Phát sẽ bị tắt và vẫn có thể nghe thử các bài hát.',
+  'lumen.adminSettings.musicAppsShortHelp':
+    'Chọn những ứng dụng mà thành viên có thể dùng khi bấm Phát để nghe nhạc.',
+  'lumen.adminOverview.check.requestServices':
+    'Kết nối dịch vụ xử lý yêu cầu và trình tải xuống',
+  'lumen.adminOverview.check.usersPermissions':
+    'Quản lý người dùng và quyền mặc định',
+  'lumen.adminOverview.check.memberExperience':
+    'Thiết lập hồ sơ trải nghiệm thành viên',
+  'lumen.adminOverview.check.notifications': 'Thiết lập kênh thông báo',
+  'lumen.adminGeneral.quotas.helpDetails':
+    'Đặt giới hạn yêu cầu là 0 để không giới hạn số yêu cầu. Nếu giới hạn lớn hơn 0, đặt số ngày của hạn mức là 0 để tính tất cả yêu cầu từ trước đến nay.',
+  'lumen.adminGeneral.quotas.shortHelp':
+    'Hạn mức mặc định áp dụng cho các tài khoản không có hạn mức riêng.',
+  'lumen.adminDiscovery.credentialsHeading':
+    'Thông tin xác thực cho tính năng Khám phá',
+  'lumen.refusal.movie': 'Hồ sơ của bạn không cho phép gửi yêu cầu thêm phim.',
+  'lumen.refusal.tv':
+    'Hồ sơ của bạn không cho phép gửi yêu cầu thêm chương trình truyền hình.',
+  'lumen.refusal.music': 'Hồ sơ của bạn không cho phép gửi yêu cầu thêm nhạc.',
+  'lumen.refusal.book':
+    'Hồ sơ của bạn không cho phép gửi yêu cầu thêm sách hoặc sách nói.',
+  'lumen.refusal.comic':
+    'Hồ sơ của bạn không cho phép gửi yêu cầu thêm truyện tranh.',
+  'lumen.refusal.magazine':
+    'Hồ sơ của bạn không cho phép gửi yêu cầu thêm tạp chí.',
+  'lumen.refusal.sports':
+    'Hồ sơ của bạn không cho phép gửi yêu cầu thêm nội dung thể thao.',
+  'lumen.refusal.adult':
+    'Hồ sơ của bạn không cho phép yêu cầu nội dung người lớn.',
+  'lumen.refusal.software':
+    'Hồ sơ của bạn không cho phép yêu cầu trò chơi hoặc phần mềm.',
+  'lumen.refusal.recordingRating':
+    'Bản ghi này vượt quá mức phân loại độ tuổi mà tài khoản của bạn cho phép hoặc không thể xác minh mức phân loại.',
+  'lumen.refusal.maturity':
+    'Nội dung này vượt quá giới hạn độ tuổi của người dùng đã chọn hoặc không có mức phân loại được công nhận tại Hoa Kỳ.',
+  'lumen.metadata.hardcoverTrending': 'Thịnh hành trên Hardcover',
+  'lumen.metadata.help.hardcoverToken':
+    'Token API Hardcover (không bắt buộc), dùng chung trên toàn máy chủ cho các hàng Sách và Sách nói thịnh hành. Để trống để dùng kết quả đã lọc từ Open Library.',
+  'lumen.metadata.field.hardcoverToken': 'Token API Hardcover',
+  'lumen.metadata.removeSavedHardcoverToken': 'Xóa token API Hardcover đã lưu',
+  'lumen.metadata.saveHardcoverToken': 'Lưu token Hardcover',
+  'lumen.metadata.hardcoverTokenSaved': 'Đã lưu token API Hardcover.',
+  'lumen.metadata.hardcoverTokenSaveFailed':
+    'Không thể lưu token API Hardcover.',
+  'lumen.admin.setting.downloadInbox':
+    'Hộp thư tải xuống trong menu thành viên',
+  'lumen.admin.setting.experiencePreview': 'Xem trước trải nghiệm thành viên',
+  'lumen.experience.defaultPermissionsLink': 'Quyền mặc định ›',
+  'lumen.experience.permissionRequiredMissing':
+    'Cần thêm quyền {permission}. Thành viên mới không có quyền này.',
+  'lumen.experience.permissionRequiredPresent':
+    'Cần thêm quyền {permission}. Thành viên mới có quyền này.',
+  'lumen.experience.permissionRequiredUnknown': 'Cần thêm quyền {permission}.',
+  'lumen.experience.preview.bannerDefaultPermissions':
+    'Đang xem trước với tư cách {name} (quyền mặc định của thành viên)',
+  'lumen.experience.preview.bannerUserPermissions':
+    'Đang xem trước với tư cách {name} (dùng quyền của người này)',
+  'lumen.experience.preview.permissionsFallback':
+    'Không thể tải quyền của thành viên. Bản xem trước không áp dụng quyền nào.',
+  'lumen.experience.preview.readOnly': 'Bản xem trước chỉ đọc',
+  'lumen.experience.profileVsPermissionNote':
+    'Hồ sơ quyết định thành viên thấy gì. Quyền quyết định thành viên được làm gì, chẳng hạn như xem yêu cầu của người khác.',
+  'lumen.tv.pickOrEntire': 'Chọn các mùa hoặc yêu cầu cả loạt phim.',
+  'lumen.tv.requestSelectedSeasons': 'Yêu cầu các mùa đã chọn',
+  'lumen.tv.requestMissingSeason': 'Yêu cầu 1 mùa còn thiếu',
+  'lumen.tv.pickSeasonsFirst': 'Hãy chọn mùa trước',
+  'lumen.tv.requestSpecials': 'Yêu cầu các tập đặc biệt',
+  'lumen.videoRating.criticsChip': 'Rotten Tomatoes',
+  'lumen.videoRating.audienceChip': 'Khán giả RT',
+  'lumen.videoRating.moreCount': '+{count} mục khác',
+  'lumen.mediaServerSavedItem.linkToUse': 'Liên kết {server} để dùng {list}',
+  'lumen.tv.requestSeasonNamed': 'Yêu cầu {season}',
+  'lumen.tv.showEpisodesOf': 'Hiện các tập của {season}',
+  'lumen.tv.hideEpisodesOf': 'Ẩn các tập của {season}',
+  'lumen.tv.episodesLoadFailure': 'Không thể tải các tập',
+  'lumen.tv.episodeNumber': 'Tập {number}',
+  'lumen.tv.minutes': '{count} phút',
+  'components.Layout.Sidebar.browsegames': 'Trò chơi',
+  'i18n.password': 'Mật khẩu',
+  'i18n.remove': 'Xóa',
+  'i18n.search': 'Tìm kiếm',
+  'i18n.username': 'Tên người dùng',
+  'lumen.adminSettings.invalidNameColor':
+    'Nhập mã màu hex gồm 6 ký tự cho từng màu của tên.',
+  'lumen.adminSettings.nameAccentColor': 'Màu nhấn',
+  'lumen.adminSettings.nameAccentText': 'Phần tên nhấn',
+  'lumen.adminSettings.nameAccentTextHelp':
+    'Phần tên hiển thị sẽ dùng màu nhấn.',
+  'lumen.adminSettings.nameColor': 'Màu tên',
+  'lumen.adminSettings.nameColorHelp':
+    'Nhập mã màu hex gồm 6 ký tự hoặc để trống để dùng màu mặc định.',
+  'lumen.adminSettings.nameSize': 'Cỡ chữ của tên',
+  'lumen.adminSettings.nameStyleDefault': 'Mặc định',
+  'lumen.adminSettings.nameStyleReset': 'Đặt lại kiểu hiển thị tên',
+  'lumen.adminSettings.nameWeight': 'Độ đậm của tên',
+  'lumen.adminSettings.nameWeightBold': 'Đậm',
+  'lumen.adminSettings.nameWeightRegular': 'Thường',
+  'lumen.adminSettings.nameWeightSemibold': 'Bán đậm',
+  'lumen.adminSettings.nativeBranding':
+    'Nhận diện thương hiệu của giao diện gốc',
+  'lumen.adminSettings.nativeBrandingCustom': 'Dùng ảnh riêng',
+  'lumen.adminSettings.nativeBrandingDefault':
+    'Nhận diện thương hiệu chính thức',
+  'lumen.adminSettings.nativeBrandingHelp':
+    'Áp dụng nhận diện thương hiệu cho thanh bên, trang đăng nhập và thẻ trình duyệt của giao diện gốc. Khi dùng chung nhận diện thương hiệu, hệ thống sẽ dùng ảnh đã tải từ Lumen lên máy chủ này.',
+  'lumen.adminSettings.nativeBrandingIcon': 'Biểu tượng giao diện gốc',
+  'lumen.adminSettings.nativeBrandingLogo': 'Logo giao diện gốc',
+  'lumen.adminSettings.nativeBrandingMode':
+    'Nguồn nhận diện thương hiệu của giao diện gốc',
+  'lumen.adminSettings.nativeBrandingResetImage': 'Đặt lại ảnh',
+  'lumen.adminSettings.nativeBrandingShared':
+    'Dùng chung nhận diện thương hiệu với Lumen',
+  'lumen.adminSettings.uploadNativeIcon': 'Tải lên biểu tượng giao diện gốc',
+  'lumen.adminSettings.uploadNativeLogo': 'Tải lên logo giao diện gốc',
+  'lumen.librarySources.address': 'URL máy chủ',
+  'lumen.librarySources.apiKey': 'Thông tin xác thực API',
+  'lumen.librarySources.category': 'Danh mục',
+  'lumen.librarySources.empty':
+    'Không tìm thấy tựa nào khớp với nội dung tìm kiếm.',
+  'lumen.librarySources.libraryId': 'ID thư viện',
+  'lumen.librarySources.manage': 'Quản lý nguồn',
+  'lumen.librarySources.modern': 'Giả lập hệ máy hiện đại',
+  'lumen.librarySources.name': 'Tên thư viện',
+  'lumen.librarySources.noSources': 'Không có thư viện nào được kết nối.',
+  'lumen.librarySources.path': 'Đường dẫn thư mục',
+  'lumen.librarySources.provider': 'Nhà cung cấp',
+  'lumen.librarySources.remove': 'Xóa nguồn thư viện',
+  'lumen.librarySources.retro': 'Giả lập hệ máy cổ điển',
+  'lumen.librarySources.savedCredential': 'Thông tin xác thực đã lưu',
+  'lumen.librarySources.saveError':
+    'Không thể lưu nguồn thư viện. Hãy kiểm tra cài đặt của nguồn này.',
+  'lumen.librarySources.search': 'Tìm trong thư viện đã kết nối',
+  'lumen.librarySources.source': 'Nguồn thư viện',
+  'lumen.librarySources.title': 'Thư viện đã kết nối',
+  'lumen.myBooks.allFormats': 'Tất cả định dạng',
+  'lumen.myBooks.catalogDetails': 'Chi tiết trên SeerrNG',
+  'lumen.myBooks.connect': 'Kết nối Audiobookshelf',
+  'lumen.myBooks.connectionError':
+    'Không thể cập nhật kết nối với Audiobookshelf.',
+  'lumen.myBooks.declined': 'Audiobookshelf đã từ chối lần đăng nhập này.',
+  'lumen.myBooks.disconnect': 'Ngắt kết nối Audiobookshelf',
+  'lumen.myBooks.empty':
+    'Không có sách nào trên trang này khớp với bộ lọc của bạn.',
+  'lumen.myBooks.format': 'Định dạng',
+  'lumen.myBooks.library': 'Thư viện sách',
+  'lumen.myBooks.noLibraries':
+    'Tài khoản Audiobookshelf của bạn không có quyền truy cập vào thư viện sách nào.',
+  'lumen.myBooks.openTitle': 'Mở {title} trong Audiobookshelf',
+  'lumen.myBooks.search': 'Tìm trong sách của tôi',
+  'lumen.myBooks.signInHelp':
+    'Kết nối tài khoản Audiobookshelf của bạn để duyệt những sách bạn có quyền truy cập.',
+  'lumen.myBooks.title': 'Sách của tôi',
+  'lumen.myBooks.unconfigured':
+    'Hãy nhờ quản trị viên thiết lập Audiobookshelf trong phần Cài đặt.',
+  'lumen.myBooks.untitled': 'Sách chưa có tiêu đề',
+  'lumen.nav.browseGames': 'Duyệt trò chơi',
+  'lumen.nav.browseMusic': 'Duyệt nhạc',
+  'lumen.nav.discoverCategories': 'Khám phá danh mục',
+  'lumen.search.audiobooks': 'Sách nói',
+  'lumen.search.books': 'Sách',
 } as const;

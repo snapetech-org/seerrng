@@ -10996,5 +10996,6 @@
   "utils.ApiMessage.mfe9c9f9123a3e9be0422": "{value0} ID 不能重复。",
   "utils.ApiMessage.mfed5205e44181ba560b9": "请求者仅标签模式只适用于直接提交的电影或剧集请求。",
   "utils.ApiMessage.mfef7034f70cde1f21b02": "此目标位置无法在保留现有版本的同时保存另一个版本。",
-  "utils.ApiMessage.mff7b5fb06da0dde15d2e": "defaults 必须是对象。"
+  "utils.ApiMessage.mff7b5fb06da0dde15d2e": "defaults 必须是对象。",
+  "utils.ApiMessage.m2bdd0d34ba097b575f4b": "播客需要使用 http 或 https 的订阅源 URL。"
 }

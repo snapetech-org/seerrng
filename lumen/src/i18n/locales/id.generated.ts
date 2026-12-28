@@ -192,55 +192,54 @@ export const messages = {
     'Dapatkan diberitahu ketika masalah dibuka kembali oleh pengguna lain.',
   'components.NotificationTypeSelector.adminissueresolvedDescription':
     'Dapatkan diberitahu ketika masalah diselesaikan oleh pengguna lain.',
-  'components.NotificationTypeSelector.issuecomment': 'Komentar Isu',
+  'components.NotificationTypeSelector.issuecomment':
+    'Komentar ditambahkan pada masalah',
   'components.NotificationTypeSelector.issuecommentDescription':
     'Kirim pemberitahuan ketika isu menerima komentar baru.',
-  'components.NotificationTypeSelector.issuecreated': 'Isu Dilaporkan',
+  'components.NotificationTypeSelector.issuecreated': 'Masalah dilaporkan',
   'components.NotificationTypeSelector.issuecreatedDescription':
     'Kirim pemberitahuan ketika masalah dilaporkan.',
-  'components.NotificationTypeSelector.issuereopened': 'Isu Dibuka Ulang',
+  'components.NotificationTypeSelector.issuereopened': 'Masalah dibuka kembali',
   'components.NotificationTypeSelector.issuereopenedDescription':
     'Kirim pemberitahuan ketika masalah dibuka kembali.',
-  'components.NotificationTypeSelector.issueresolved': 'Isu Diselesaikan',
+  'components.NotificationTypeSelector.issueresolved': 'Masalah diselesaikan',
   'components.NotificationTypeSelector.issueresolvedDescription':
     'Kirim pemberitahuan ketika masalah diselesaikan.',
   'components.NotificationTypeSelector.mediaAutoApproved':
-    'Permintaan Otomatis Disetujui',
+    'Permintaan disetujui secara otomatis',
   'components.NotificationTypeSelector.mediaAutoApprovedDescription':
     'Kirim pemberitahuan ketika pengguna mengajukan permintaan media baru yang secara otomatis disetujui.',
   'components.NotificationTypeSelector.mediaPendingUpdated':
     'Permintaan tertunda diperbarui',
   'components.NotificationTypeSelector.mediaPendingUpdatedDescription':
     'Kirim pemberitahuan saat pemilik, pilihan, atau opsi akuisisi permintaan tertunda berubah.',
-  'components.NotificationTypeSelector.mediaapproved': 'Permintaan Disetujui',
+  'components.NotificationTypeSelector.mediaapproved': 'Permintaan disetujui',
   'components.NotificationTypeSelector.mediaapprovedDescription':
     'Kirim pemberitahuan ketika permintaan media secara manual disetujui.',
   'components.NotificationTypeSelector.mediaautorequested':
-    'Permintaan Otomatis Dikirimkan',
+    'Media diminta secara otomatis',
   'components.NotificationTypeSelector.mediaautorequestedDescription':
     'Dapatkan pemberitahuan saat permintaan media baru otomatis diajukan untuk item di daftar tontonan Anda.',
-  'components.NotificationTypeSelector.mediaavailable':
-    'Media yang diminta tersedia',
+  'components.NotificationTypeSelector.mediaavailable': 'Media tersedia',
   'components.NotificationTypeSelector.mediaavailableDescription':
     'Kirim pemberitahuan saat media yang diminta tersedia.',
-  'components.NotificationTypeSelector.mediadeclined': 'Permintaan Ditolak',
+  'components.NotificationTypeSelector.mediadeclined': 'Permintaan ditolak',
   'components.NotificationTypeSelector.mediadeclinedDescription':
     'Kirim pemberitahuan ketika permintaan media ditolak.',
-  'components.NotificationTypeSelector.mediafailed':
-    'Pemrosesan Permintaan Gagal',
+  'components.NotificationTypeSelector.mediafailed': 'Permintaan gagal',
   'components.NotificationTypeSelector.mediafailedDescription':
     'Kirim pemberitahuan saat permintaan media gagal ditambahkan ke Radarr, Sonarr, Lidarr, atau Bookshelf.',
   'components.NotificationTypeSelector.mediarequested':
-    'Permintaan Menunggu Persetujuan',
+    'Permintaan menunggu persetujuan',
   'components.NotificationTypeSelector.mediarequestedDescription':
     'Kirim pemberitahuan ketika pengguna mengirimkan permintaan media baru yang membutuhkan persetujuan.',
   'components.NotificationTypeSelector.notificationTypes': 'Tipe Pemberitahuan',
   'components.NotificationTypeSelector.softwareStatus':
-    'Pemutakhiran Permintaan Perangkat Lunak',
+    'Status permintaan perangkat lunak berubah',
   'components.NotificationTypeSelector.softwareStatusDescription':
     'Kirim pemberitahuan untuk permintaan perangkat lunak menunggu persetujuan atau yang disetujui, ditolak, atau gagal.',
   'components.NotificationTypeSelector.softwareavailable':
-    'Permintaan Perangkat Lunak Tersedia',
+    'Perangkat lunak tersedia',
   'components.NotificationTypeSelector.softwareavailableDescription':
     'Kirim pemberitahuan ketika ROM dan game PC yang diminta siap diunduh.',
   'components.NotificationTypeSelector.userSoftwareStatusDescription':
@@ -332,10 +331,10 @@ export const messages = {
   'components.Persius.movies': 'Film',
   'components.Persius.popularAudio': 'Buku audio populer',
   'components.Persius.popularMovies': 'Film populer',
-  'components.Persius.popularNow': 'Sedang populer',
+  'components.Persius.popularNow': 'Populer saat ini',
   'components.Persius.popularSeries': 'Serial populer',
   'components.Persius.retry': 'Coba lagi',
-  'components.Persius.searchAll': 'Cari film, serial, buku, narator…',
+  'components.Persius.searchAll': 'Film, serial, buku, narator…',
   'components.Persius.seeAll': 'Lihat semua',
   'components.Persius.series': 'Serial',
   'components.RequestEpisodeQueueControl.watchAheadLoading':
@@ -928,8 +927,7 @@ export const messages = {
     'Tampilkan Pemberitahuan Sertifikat saat Login',
   'components.Settings.SettingsNetwork.showProvidedCertificateNoticeTip':
     'Tampilkan pemberitahuan sidik jari sertifikat yang disediakan di halaman login dan pengaturan.',
-  'components.Settings.SettingsNetwork.tlsDisabled':
-    'Dinonaktifkan (tanda HTTP langsung atau gunakan proksi terbalik)',
+  'components.Settings.SettingsNetwork.tlsDisabled': 'Nonaktif',
   'components.Settings.SettingsNetwork.tlsHosts':
     'Nama host HTTPS dan alamat IP yang ditandatangani sendiri',
   'components.Settings.SettingsNetwork.tlsHostsTip':
@@ -965,8 +963,7 @@ export const messages = {
   'components.Settings.SettingsSwipe.aiNone': 'Off (perintah katalog)',
   'components.Settings.SettingsSwipe.aiNote':
     'Opsional: sambungkan penyedia AI untuk memesan setiap dek dan jelaskan alasan judul dipilih. Dek masih hanya berasal dari katalog SeerrNG, dan gesekan tetap berfungsi jika penyedia AI tidak tersedia. Judul, catatan rasa, dan riwayat gesek dikirim ke penyedia saat ini aktif.',
-  'components.Settings.SettingsSwipe.aiOpenAi':
-    'OpenAI atau kompatibel (Ollama, LM Studio)',
+  'components.Settings.SettingsSwipe.aiOpenAi': 'Kompatibel dengan OpenAI',
   'components.Settings.SettingsSwipe.aiProvider': 'Ordering AI',
   'components.Settings.SettingsSwipe.apiKey': 'Kunci API Anthropic',
   'components.Settings.SettingsSwipe.baseUrl': 'URL Dasar',
@@ -1899,4 +1896,8923 @@ export const messages = {
   'components.Layout.Sidebar.browsecomics': 'Komik',
   'i18n.edit': 'Sunting',
   'i18n.save': 'Simpan perubahan',
+  'lumen.account.administratorAccess': 'Akun ini memiliki akses administrator.',
+  'lumen.account.backToSettings': 'Kembali ke pengaturan akun',
+  'lumen.account.backToYou': 'Kembali ke Anda',
+  'lumen.account.cardTitleOnHover':
+    'Saat kursor diarahkan atau kartu difokuskan lewat keyboard',
+  'lumen.account.cardTitleSettingsLoading': 'Memuat pengaturan judul kartu…',
+  'lumen.account.cardTitleSettingsConfirmFailure':
+    'Tidak dapat mengonfirmasi pengaturan judul kartu yang tersimpan.',
+  'lumen.account.cardTitleSettingsSaveFailure':
+    'Tidak dapat menyimpan pengaturan judul kartu. Coba lagi.',
+  'lumen.account.cardTitleSettingsSaved': 'Pengaturan judul kartu tersimpan.',
+  'lumen.account.clearShown': 'Kosongkan yang ditampilkan',
+  'lumen.account.filterStreamingServices': 'Filter layanan streaming',
+  'lumen.account.linked.authorizationStartFailure':
+    'Tidak dapat memulai otorisasi. Periksa konfigurasi penyedia dan URL aplikasi SeerrNG.',
+  'lumen.account.linked.authorizePlex': 'Otorisasi Plex',
+  'lumen.account.linked.cancelAuthorization': 'Batalkan otorisasi',
+  'lumen.account.linked.linkAccount': 'Tautkan akun',
+  'lumen.account.linked.linkFailure':
+    'Tidak dapat menautkan akun. Periksa kredensial server media Anda, lalu coba lagi.',
+  'lumen.account.linked.linkMediaServer': 'Tautkan {provider}',
+  'lumen.account.linked.linkProvider': 'Tautkan {provider}',
+  'lumen.account.linked.linkedNotice': 'Akun berhasil ditautkan.',
+  'lumen.account.linked.linkedProviders': 'penyedia yang ditautkan',
+  'lumen.account.linked.loading': 'Memuat akun tertaut…',
+  'lumen.account.linked.localPassword': 'Kata sandi lokal',
+  'lumen.account.linked.localSignInStatus': 'status masuk lokal',
+  'lumen.account.linked.mediaServerPassword': 'Kata sandi server media',
+  'lumen.account.linked.mediaServerUsername': 'Nama pengguna server media',
+  'lumen.account.linked.noProviders': 'Tidak ada penyedia yang ditautkan.',
+  'lumen.account.linked.oidcFailure':
+    'Tidak dapat menautkan penyedia identitas. Mulai lagi dari menu Akun tertaut.',
+  'lumen.account.linked.plexFailure':
+    'Tidak dapat menyelesaikan otorisasi Plex atau menautkan akun.',
+  'lumen.account.linked.quickConnect': 'Jellyfin Quick Connect',
+  'lumen.account.linked.quickConnectFailure':
+    'Tidak dapat menyelesaikan Quick Connect. Mulai lagi untuk mendapatkan kode baru.',
+  'lumen.account.linked.quickConnectInstruction':
+    'Masukkan {code} di aplikasi Jellyfin yang sudah Anda masuki untuk menyetujui penautan.',
+  'lumen.account.linked.signInMethods': 'Metode masuk',
+  'lumen.account.linked.startQuickConnect': 'Mulai Quick Connect',
+  'lumen.account.linked.unlinkAccount': 'Putuskan tautan akun',
+  'lumen.account.linked.unlinkBlocked':
+    'SeerrNG memblokir pemutusan tautan. Pastikan Anda punya cara lain untuk masuk.',
+  'lumen.account.linked.unlinkBody':
+    'Anda tidak akan bisa lagi masuk ke akun ini melalui {provider}.',
+  'lumen.account.linked.unlinkFailure':
+    'Tidak dapat memastikan tautan telah diputus. Muat ulang daftar akun tertaut sebelum mencoba lagi.',
+  'lumen.account.linked.unlinkProvider': 'Putuskan tautan {provider}',
+  'lumen.account.linked.unlinkTitle': 'Putuskan tautan akun ini?',
+  'lumen.account.linked.unlinkedNotice': 'Tautan akun telah diputus.',
+  'lumen.account.linked.waitingAuthorization': 'Menunggu otorisasi…',
+  'lumen.account.loadForbidden':
+    'Anda tidak memiliki izin untuk melihat informasi ini.',
+  'lumen.account.loadMediaLanguagesFailure': 'Tidak dapat memuat bahasa media',
+  'lumen.account.loadNetworkFailure':
+    'Tidak dapat terhubung ke server. Periksa koneksi Anda, lalu coba lagi.',
+  'lumen.account.loadOffline':
+    'Anda sedang offline. Periksa koneksi Anda, lalu coba lagi.',
+  'lumen.account.loadPasswordFailure':
+    'Tidak dapat memuat pengaturan kata sandi',
+  'lumen.account.loadProfileFailure': 'Tidak dapat memuat pengaturan profil',
+  'lumen.account.loadRateLimited':
+    'Terlalu banyak permintaan. Tunggu satu menit, lalu coba lagi.',
+  'lumen.account.loadServerFailure':
+    'Server mengalami masalah. Coba lagi sebentar lagi.',
+  'lumen.account.loadSessionExpired':
+    'Sesi Anda telah berakhir. Silakan masuk lagi.',
+  'lumen.account.loadTimeout': 'Server terlalu lama merespons. Coba lagi.',
+  'lumen.account.loadUnknownFailure': 'Tidak dapat memuat informasi ini.',
+  'lumen.account.loading': 'Memuat…',
+  'lumen.account.loadingPasswordSettings': 'Memuat pengaturan kata sandi…',
+  'lumen.account.loadingProfileSettings': 'Memuat pengaturan profil…',
+  'lumen.account.loadingStreamingProviders': 'Memuat penyedia streaming…',
+  'lumen.account.managedByPlex': 'Dikelola oleh Plex.',
+  'lumen.account.maxStreamingServices': 'Pilih maksimal 500 layanan.',
+  'lumen.account.noAdditionalPermissions':
+    'Akun ini tidak memiliki izin tambahan.',
+  'lumen.account.noLocalPassword': 'Akun ini tidak memiliki kata sandi lokal.',
+  'lumen.account.noMatchingStreamingServices':
+    'Tidak ada layanan streaming yang cocok.',
+  'lumen.account.passwordChangeForbidden':
+    'Periksa kata sandi saat ini dan izin akun Anda.',
+  'lumen.account.passwordChangeUnconfirmed':
+    'Perubahan kata sandi tidak dapat dikonfirmasi. Periksa kredensial Anda sebelum mencoba lagi.',
+  'lumen.account.plexWatchlistTip':
+    'Ajukan permintaan secara otomatis untuk judul yang ditambahkan ke daftar tontonan Plex.',
+  'lumen.account.profileConfirmFailure':
+    'SeerrNG menerima perubahan, tetapi profil terbaru tidak dapat dimuat.',
+  'lumen.account.profileSaveFailure':
+    'Profil tidak dapat disimpan. Periksa nilai yang dimasukkan, lalu coba lagi.',
+  'lumen.account.profileSaveForbidden':
+    'Anda tidak memiliki izin untuk mengubah pengaturan ini.',
+  'lumen.account.profileSaveMismatch':
+    'SeerrNG menyimpan nilai yang berbeda. Tinjau profil terbaru.',
+  'lumen.account.retry': 'Coba lagi',
+  'lumen.account.selectedCount': '{count} dipilih',
+  'lumen.account.saveCardTitles': 'Simpan judul kartu',
+  'lumen.account.savePassword': 'Simpan kata sandi',
+  'lumen.account.saveStreamingSubscriptions': 'Simpan langganan streaming',
+  'lumen.account.saveThemeColors': 'Simpan warna tema',
+  'lumen.account.saving': 'Menyimpan…',
+  'lumen.account.rootFoldersTitle': 'Folder bawaan untuk permintaan',
+  'lumen.account.rootFoldersDescription':
+    'Pilih folder tujuan bawaan untuk permintaan di setiap layanan. Jika tidak dipilih, folder bawaan layanan akan digunakan.',
+  'lumen.account.rootFoldersLoadFailure':
+    'Pengaturan folder permintaan tidak dapat dimuat.',
+  'lumen.account.rootFoldersOptionsFailure':
+    'Pilihan folder layanan tidak dapat dimuat.',
+  'lumen.account.rootFoldersMismatch':
+    'Folder yang disimpan tidak sesuai. Tinjau pengaturan saat ini.',
+  'lumen.account.rootFoldersSaveFailure':
+    'Pengaturan folder permintaan tidak dapat disimpan.',
+  'lumen.account.rootFolder.movie': 'Film',
+  'lumen.account.rootFolder.series': 'Serial',
+  'lumen.account.rootFolder.music': 'Musik',
+  'lumen.account.rootFolder.books': 'Buku',
+  'lumen.account.rootFolder.audiobooks': 'Buku audio',
+  'lumen.account.rootFolder.comics': 'Komik',
+  'lumen.account.rootFolderDefault': 'Gunakan bawaan layanan',
+  'lumen.account.rootFolderUnavailable':
+    'Folder tersimpan (tidak tersedia saat ini)',
+  'lumen.account.rootFolderServiceFailure':
+    'Folder untuk layanan ini tidak dapat dimuat.',
+  'lumen.account.rootFolderNoServices':
+    'Belum ada layanan permintaan yang dikonfigurasi.',
+  'lumen.account.saveRootFolders': 'Simpan folder permintaan',
+  'lumen.account.selectShown': 'Pilih yang ditampilkan',
+  'lumen.account.streamingSubscriptions': 'Langganan streaming',
+  'lumen.account.streamingSubscriptionsConfirmFailure':
+    'Langganan yang disimpan tidak dapat dikonfirmasi. Coba lagi.',
+  'lumen.account.streamingSubscriptionsSaveFailure':
+    'Langganan streaming tidak dapat disimpan. Coba lagi.',
+  'lumen.account.streamingSubscriptionsSaved':
+    'Langganan streaming telah disimpan.',
+  'lumen.account.streamingSubscriptionsTip':
+    'Pilih layanan yang tersedia di {region} dan Anda langgani. SeerrNG menggunakan pilihan ini dalam aturan ketersediaan permintaan.',
+  'lumen.account.themeColor.accent': 'Aksen',
+  'lumen.account.themeColor.border': 'Garis tepi',
+  'lumen.account.themeColor.menuDialogBackground': 'Latar menu dan dialog',
+  'lumen.account.themeColor.pageBackground': 'Latar halaman',
+  'lumen.account.themeColor.primaryText': 'Teks utama',
+  'lumen.account.themeColor.raisedSurface': 'Permukaan timbul',
+  'lumen.account.themeColor.scrolledSearchHeader':
+    'Header pencarian saat digulir',
+  'lumen.account.themeColor.sidebarBackgroundEnd':
+    'Warna akhir latar bilah sisi',
+  'lumen.account.themeColor.sidebarBackgroundStart':
+    'Warna awal latar bilah sisi',
+  'lumen.account.themeColor.sidebarBorder': 'Garis tepi bilah sisi',
+  'lumen.account.themeColor.sidebarHoverBackground':
+    'Latar bilah sisi saat disorot',
+  'lumen.account.themeColor.surface': 'Permukaan',
+  'lumen.account.themeColorHelp':
+    'Masukkan kode warna heksadesimal seperti #2950e0, atau kosongkan kolom untuk menggunakan warna bawaan.',
+  'lumen.account.themeColorsSaveFailure': 'Warna tema tidak dapat disimpan.',
+  'lumen.account.themeColorsSaved': 'Warna tema disimpan.',
+  'lumen.account.themeEditAll': 'Edit semua penyesuaian',
+  'lumen.account.themeEditColors': 'Edit warna tema',
+  'lumen.account.themeJsonHelp':
+    'Edit objek penyesuaian akun. Hapus kunci untuk mengembalikan nilai bawaannya.',
+  'lumen.account.themeOverrideConfirmFailure':
+    'Server menerima penyimpanan, tetapi Lumen tidak dapat mengonfirmasi warna yang diperbarui.',
+  'lumen.account.themeOverrideInvalidJson':
+    'Masukkan objek JSON dengan nilai penyesuaian berupa string atau angka.',
+  'lumen.account.themeOverrideJson': 'JSON penyesuaian tema',
+  'lumen.account.tvRequestSettings': 'Pengaturan permintaan serial TV',
+  'lumen.actions.exploreAssociations': 'Jelajahi keterkaitan',
+  'lumen.actions.searchProwlarr': 'Cari di Prowlarr',
+  'lumen.admin.administrationCategories': 'Kategori administrasi',
+  'lumen.admin.allSettingsTools': 'Semua pengaturan dan alat',
+  'lumen.admin.back': 'Administrasi',
+  'lumen.admin.dest.4k': 'Permintaan 4K',
+  'lumen.admin.dest.about': 'Tentang SeerrNG',
+  'lumen.admin.dest.apiKey': 'Kunci API aplikasi',
+  'lumen.admin.dest.audiobookshelf': 'Pengaturan Audiobookshelf',
+  'lumen.admin.dest.backIssue': 'Layanan BackIssue',
+  'lumen.admin.dest.books': 'Layanan buku dan buku audio',
+  'lumen.admin.dest.caches': 'Cache sistem',
+  'lumen.admin.dest.categories': 'Kategori media',
+  'lumen.admin.dest.connectionHosts': 'Host koneksi',
+  'lumen.admin.dest.discovery': 'Integrasi penemuan',
+  'lumen.admin.dest.downloadClients': 'Pengaturan klien unduhan',
+  'lumen.admin.dest.downloadRefresh': 'Interval penyegaran klien unduhan',
+  'lumen.admin.dest.general': 'Pengaturan umum',
+  'lumen.admin.dest.jellystat': 'Pengaturan Jellystat',
+  'lumen.admin.dest.jobs': 'Tugas terjadwal',
+  'lumen.admin.dest.kapowarr': 'Layanan Kapowarr',
+  'lumen.admin.dest.kavita': 'Pengaturan Kavita',
+  'lumen.admin.dest.lazyLibrarian': 'Layanan LazyLibrarian',
+  'lumen.admin.dest.libraryMigration': 'Migrasi pustaka',
+  'lumen.admin.dest.lidarr': 'Layanan Lidarr',
+  'lumen.admin.dest.logs': 'Log sistem',
+  'lumen.admin.dest.lumenSettings': 'Pengalaman anggota',
+  'lumen.admin.dest.mediaLibraries': 'Pustaka server media',
+  'lumen.admin.dest.metadata': 'Penyedia metadata',
+  'lumen.admin.dest.mylar': 'Layanan Mylar',
+  'lumen.admin.dest.navidrome': 'Pengaturan Navidrome',
+  'lumen.admin.dest.network': 'Pengaturan jaringan',
+  'lumen.admin.dest.notifications': 'Notifikasi instans',
+  'lumen.admin.dest.overrideRules': 'Aturan pengecualian permintaan',
+  'lumen.admin.dest.prowlarr': 'Pengaturan Prowlarr',
+  'lumen.admin.dest.quotas': 'Kuota bawaan permintaan',
+  'lumen.admin.dest.requestDefaults': 'Pengaturan bawaan permintaan',
+  'lumen.admin.dest.defaultPermissions': 'Izin bawaan pengguna',
+  'lumen.admin.dest.defaultCategories': 'Kategori bawaan pengguna',
+  'lumen.admin.dest.radarr': 'Layanan Radarr',
+  'lumen.admin.dest.readerDelivery': 'Pengiriman ke perangkat baca',
+  'lumen.admin.dest.readmeabook': 'Pengaturan ReadMeABook',
+  'lumen.admin.dest.setupGuide': 'Panduan penyiapan',
+  'lumen.admin.dest.shareRecognition': 'Berbagi dan pengenalan gambar',
+  'lumen.admin.dest.softwareAcquisition': 'Perolehan perangkat lunak',
+  'lumen.admin.dest.sonarr': 'Layanan Sonarr',
+  'lumen.admin.dest.soulseek': 'Pengaturan Soulseek',
+  'lumen.admin.dest.sportarr': 'Layanan Sportarr',
+  'lumen.admin.dest.spotifyImport': 'Impor daftar putar Spotify',
+  'lumen.admin.dest.steamImport': 'Impor pustaka Steam',
+  'lumen.admin.dest.swipe': 'Pengaturan Geser',
+  'lumen.admin.dest.tunerr': 'Pengaturan Tunerr',
+  'lumen.admin.dest.users': 'Pengguna',
+  'lumen.admin.dest.whisparr': 'Layanan Whisparr',
+  'lumen.admin.group.booksAudiobooks': 'Buku audio dan buku',
+  'lumen.admin.group.music': 'Musik',
+  'lumen.admin.group.systemServices': 'Layanan sistem',
+  'lumen.admin.group.tvMovies': 'TV dan film',
+  'lumen.admin.noSettingsMatch':
+    'Tidak ada pengaturan yang cocok dengan pencarian ini.',
+  'lumen.admin.open': 'Buka',
+  'lumen.admin.searchResults': 'Hasil pencarian',
+  'lumen.admin.searchSettings': 'Cari pengaturan',
+  'lumen.admin.settingsTools': 'Pengaturan dan alat',
+  'lumen.admin.title': 'Administrasi',
+  'lumen.adminAbout.backToAccount': 'Administrasi',
+  'lumen.adminAbout.developmentBuild':
+    'Server ini menjalankan build pengembangan.',
+  'lumen.adminAbout.discord': 'Discord',
+  'lumen.adminAbout.loadingServerInformation': 'Memuat informasi server…',
+  'lumen.adminAbout.releaseHistory.failure':
+    'Riwayat rilis tidak dapat dimuat.',
+  'lumen.adminAbout.releaseHistory.hide': 'Sembunyikan rilis',
+  'lumen.adminAbout.releaseHistory.loading': 'Memuat rilis…',
+  'lumen.adminAbout.releaseHistory.loadingNotes': 'Memuat catatan rilis…',
+  'lumen.adminAbout.releaseHistory.retry': 'Coba lagi',
+  'lumen.adminAbout.releaseHistory.show': 'Tampilkan rilis',
+  'lumen.adminAbout.releaseHistory.title': 'Riwayat rilis',
+  'lumen.adminAbout.releaseNotes': 'Catatan rilis',
+  'lumen.adminAbout.serverInformation': 'informasi server',
+  'lumen.adminAbout.serverInformationTitle': 'Informasi server',
+  'lumen.adminAbout.supportAndReleases': 'Dukungan dan rilis',
+  'lumen.adminAbout.unavailable': 'Tidak tersedia',
+  'lumen.adminAbout.updateAvailable': 'Pembaruan tersedia',
+  'lumen.adminAbout.versionCheckDisabled': 'Pemeriksaan versi dinonaktifkan',
+  'lumen.adminCaches.apiCaches': 'Cache API',
+  'lumen.adminCaches.apiDescription':
+    'SeerrNG menyimpan respons dari endpoint API eksternal dalam cache untuk meningkatkan kinerja dan mengurangi panggilan berulang.',
+  'lumen.adminCaches.avatars': 'Avatar',
+  'lumen.adminCaches.cacheFlushed': 'Cache {name} telah dikosongkan.',
+  'lumen.adminCaches.confirmFlush': 'Kosongkan cache?',
+  'lumen.adminCaches.diskLocation': 'Lokasi cache di disk',
+  'lumen.adminCaches.dnsFlushed': 'Cache {name} telah dikosongkan.',
+  'lumen.adminCaches.dnsDescription':
+    'SeerrNG menyimpan hasil pencarian DNS dalam cache untuk mengurangi permintaan berulang saat terhubung ke layanan.',
+  'lumen.adminCaches.dnsStatsDescription':
+    'Statistik ini merangkum data dari semua entri cache DNS.',
+  'lumen.adminCaches.dnsUnavailable': 'Data cache DNS tidak tersedia.',
+  'lumen.adminCaches.flush': 'Kosongkan',
+  'lumen.adminCaches.flushDnsEntry': 'Hapus entri DNS',
+  'lumen.adminCaches.flushFailure': 'Cache ini tidak dapat dikosongkan.',
+  'lumen.adminCaches.imageCaches': 'Cache gambar',
+  'lumen.adminCaches.imageDescription':
+    'Gambar dalam cache disimpan di penyimpanan aplikasi SeerrNG.',
+  'lumen.adminCaches.loading': 'Memuat cache sistem…',
+  'lumen.adminCaches.metric.size': 'Ukuran',
+  'lumen.adminCaches.metric.cacheMaxEntries': 'Jumlah entri maksimum',
+  'lumen.adminCaches.noApiCaches': 'Tidak ada cache API.',
+  'lumen.adminCaches.noDnsEntries': 'Tidak ada entri cache DNS.',
+  'lumen.adminCaches.refresh': 'Muat ulang',
+  'lumen.adminCaches.scheduledJobs': 'Tugas terjadwal',
+  'lumen.adminCaches.systemCaches': 'cache sistem',
+  'lumen.adminCaches.title': 'Cache sistem',
+  'lumen.adminCaches.tmdbImages': 'Gambar TMDB',
+  'lumen.adminCategories.adultEnabledNote':
+    'Untuk menjelajahi konten Dewasa, layanan Whisparr v3 harus sudah dikonfigurasi dan akun harus memiliki izin. Akun dengan pembatasan tidak dapat mengaksesnya.',
+  'lumen.adminCategories.ageGateConfirmFailure':
+    'Server tidak mengonfirmasi penyimpanan pengaturan batas usia.',
+  'lumen.adminCategories.ageGateSaveFailure':
+    'Pengaturan batas usia tidak dapat disimpan.',
+  'lumen.adminCategories.ageGateSaved': 'Pengaturan batas usia tersimpan.',
+  'lumen.adminCategories.backToAccount': 'Administrasi',
+  'lumen.adminCategories.categoriesWhat': 'kategori media',
+  'lumen.adminCategories.confirmFailure':
+    'Server tidak mengonfirmasi penyimpanan kategori.',
+  'lumen.adminCategories.defaultCategoriesSaved': 'Kategori bawaan tersimpan.',
+  'lumen.adminCategories.defaultUserCategories': 'Kategori bawaan pengguna',
+  'lumen.adminCategories.defaultsDescription':
+    'Pilihan ini berlaku untuk akun yang mengikuti pengaturan bawaan. Pembatasan kategori di seluruh instans tetap berlaku.',
+  'lumen.adminCategories.loading': 'Memuat kategori media…',
+  'lumen.adminCategories.saveAgeGate': 'Simpan batas usia',
+  'lumen.adminCategories.saveCategories': 'Simpan kategori',
+  'lumen.adminCategories.saveDefaultCategories': 'Simpan kategori bawaan',
+  'lumen.adminCategories.unavailable': 'Pengaturan kategori tidak tersedia.',
+  'lumen.adminConnectionHosts.add': 'Tambah host',
+  'lumen.adminConnectionHosts.backToAccount': 'Administrasi',
+  'lumen.adminConnectionHosts.description':
+    'Simpan hostname atau alamat IP untuk digunakan kembali di pengaturan layanan. Penggunaan kembali alamat tersimpan hanya mengubah hostname atau alamat IP, tanpa skema atau port. Tindakan ini tidak menguji host atau membuat koneksi ke host.',
+  'lumen.adminConnectionHosts.discard': 'Buang perubahan',
+  'lumen.adminConnectionHosts.duplicateName':
+    'Setiap host yang disimpan harus memiliki nama yang unik.',
+  'lumen.adminConnectionHosts.empty': 'Belum ada host koneksi yang disimpan.',
+  'lumen.adminConnectionHosts.hostname': 'Hostname',
+  'lumen.adminConnectionHosts.invalidAddress':
+    'Masukkan hostname atau alamat IP tersimpan yang valid.',
+  'lumen.adminConnectionHosts.invalidHost':
+    'Masukkan nama host maksimal 64 karakter dan hostname atau alamat IP tanpa skema atau port.',
+  'lumen.adminConnectionHosts.invalidPayload':
+    'Host yang disimpan tidak valid.',
+  'lumen.adminConnectionHosts.loadFailureTitle':
+    'Host koneksi tidak dapat dimuat',
+  'lumen.adminConnectionHosts.loading': 'Memuat host koneksi…',
+  'lumen.adminConnectionHosts.maximumHosts':
+    'Anda dapat menyimpan maksimal 16 host koneksi.',
+  'lumen.adminConnectionHosts.name': 'Nama',
+  'lumen.adminConnectionHosts.portIncluded':
+    'Hostname yang disimpan tidak boleh menyertakan port.',
+  'lumen.adminConnectionHosts.remove': 'Hapus host',
+  'lumen.adminConnectionHosts.removeHost': 'Hapus host {index}',
+  'lumen.adminConnectionHosts.requiredFields':
+    'Setiap host yang disimpan harus memiliki nama dan nama host.',
+  'lumen.adminConnectionHosts.retry': 'Coba lagi',
+  'lumen.adminConnectionHosts.save': 'Simpan perubahan',
+  'lumen.adminConnectionHosts.saveFailure':
+    'Tidak dapat menyimpan host koneksi.',
+  'lumen.adminConnectionHosts.confirmFailure':
+    'Tidak dapat memastikan host koneksi sudah tersimpan.',
+  'lumen.adminConnectionHosts.saved': 'Host koneksi telah disimpan.',
+  'lumen.adminConnectionHosts.sectionTitle': 'Host tersimpan',
+  'lumen.adminConnectionHosts.title': 'Host koneksi',
+  'lumen.adminConnectionHosts.what': 'host koneksi',
+  'lumen.adminDiscovery.back': 'Administrasi',
+  'lumen.adminDiscovery.clear': 'Hapus kredensial {provider}',
+  'lumen.adminDiscovery.configured': 'Sudah dikonfigurasi',
+  'lumen.adminDiscovery.credentials': 'kredensial penemuan',
+  'lumen.adminDiscovery.field.apiKey': 'Kunci API',
+  'lumen.adminDiscovery.field.clientId': 'ID klien',
+  'lumen.adminDiscovery.field.clientSecret': 'Rahasia klien',
+  'lumen.adminDiscovery.forbidden':
+    'Anda tidak memiliki izin untuk mengubah kredensial integrasi.',
+  'lumen.adminDiscovery.help':
+    'Masukkan kredensial baru atau pilih Hapus untuk menghapus kredensial penyedia yang tersimpan. Pilih Simpan untuk menerapkan perubahan.',
+  'lumen.adminDiscovery.loading': 'Memuat kredensial penemuan…',
+  'lumen.adminDiscovery.provider.anilist': 'AniList',
+  'lumen.adminDiscovery.provider.mdblist': 'MDBList',
+  'lumen.adminDiscovery.provider.simkl': 'Simkl',
+  'lumen.adminDiscovery.provider.trakt': 'Trakt',
+  'lumen.adminDiscovery.save': 'Simpan kredensial penemuan',
+  'lumen.adminDiscovery.confirmFailure':
+    'Tidak dapat memastikan kredensial penemuan sudah tersimpan. Coba lagi.',
+  'lumen.adminDiscovery.saveFailure':
+    'Tidak dapat menyimpan kredensial penemuan. Coba lagi.',
+  'lumen.adminDiscovery.saved': 'Kredensial penemuan telah disimpan.',
+  'lumen.adminDiscovery.saving': 'Menyimpan…',
+  'lumen.adminDiscovery.title': 'Integrasi penemuan',
+  'lumen.adminDiscovery.unconfigured': 'Belum dikonfigurasi',
+  'lumen.adminDownloadClients.addDownload': 'Tambah klien unduhan',
+  'lumen.adminDownloadClients.addTorrent': 'Tambah klien torrent',
+  'lumen.adminDownloadClients.addUsenet': 'Tambah klien Usenet',
+  'lumen.adminDownloadClients.apiKey': 'Kunci API',
+  'lumen.adminDownloadClients.apiToken': 'Token API',
+  'lumen.adminDownloadClients.clientType': 'Jenis klien',
+  'lumen.adminDownloadClients.discardChanges': 'Buang perubahan',
+  'lumen.adminDownloadClients.hostname': 'Nama host',
+  'lumen.adminDownloadClients.lastCheckFailed': 'Pemeriksaan terakhir gagal.',
+  'lumen.adminDownloadClients.lastCheckPassed':
+    'Pemeriksaan terakhir berhasil.',
+  'lumen.adminDownloadClients.loadFailureTitle':
+    'Tidak dapat memuat pengaturan klien unduhan',
+  'lumen.adminDownloadClients.loading': 'Memuat pengaturan klien unduhan…',
+  'lumen.adminDownloadClients.name': 'Nama',
+  'lumen.adminDownloadClients.newClient': 'Klien unduhan baru',
+  'lumen.adminDownloadClients.noClients':
+    'Belum ada klien unduhan yang dikonfigurasi.',
+  'lumen.adminDownloadClients.pageTitle': 'Pengaturan klien unduhan',
+  'lumen.adminDownloadClients.password': 'Kata sandi',
+  'lumen.adminDownloadClients.port': 'Port',
+  'lumen.adminDownloadClients.profile.both': 'Usenet dan torrent',
+  'lumen.adminDownloadClients.profile.torrent': 'Torrent',
+  'lumen.adminDownloadClients.profile.usenet': 'Usenet',
+  'lumen.adminDownloadClients.readLiveProgress':
+    'Pantau progres secara langsung',
+  'lumen.adminDownloadClients.refreshInterval': 'Interval penyegaran (detik)',
+  'lumen.adminDownloadClients.removeClient': 'Hapus klien',
+  'lumen.adminDownloadClients.removeSavedCredential':
+    'Hapus kredensial tersimpan',
+  'lumen.adminDownloadClients.saveChanges': 'Simpan perubahan',
+  'lumen.adminDownloadClients.saveFailure':
+    'Tidak dapat memperbarui pengaturan klien unduhan.',
+  'lumen.adminDownloadClients.confirmFailure':
+    'Tidak dapat memverifikasi pengaturan klien unduhan yang tersimpan.',
+  'lumen.adminDownloadClients.savedCredential': 'Kredensial tersimpan',
+  'lumen.adminDownloadClients.sectionTitle': 'Progres unduhan langsung',
+  'lumen.adminDownloadClients.settingsSaved':
+    'Pengaturan klien unduhan berhasil disimpan.',
+  'lumen.adminDownloadClients.setupProfile': 'Profil konfigurasi unduhan',
+  'lumen.adminDownloadClients.testClient': 'Uji klien',
+  'lumen.adminDownloadClients.testConnected': 'Terhubung ke {client}.',
+  'lumen.adminDownloadClients.testConnectedVersion':
+    'Terhubung ke {client} ({version}).',
+  'lumen.adminDownloadClients.urlBase': 'URL dasar',
+  'lumen.adminDownloadClients.useHttps': 'Gunakan HTTPS',
+  'lumen.adminDownloadClients.username': 'Nama pengguna',
+  'lumen.adminGeneral.apiKey.confirmBody':
+    'Kunci saat ini akan langsung berhenti berfungsi. Perbarui semua integrasi yang menggunakannya.',
+  'lumen.adminGeneral.apiKey.confirmFailure':
+    'Tidak dapat memverifikasi kunci API pengganti.',
+  'lumen.adminGeneral.apiKey.confirmTitle': 'Buat ulang kunci API aplikasi?',
+  'lumen.adminGeneral.apiKey.copied': 'Kunci API aplikasi berhasil disalin.',
+  'lumen.adminGeneral.apiKey.copy': 'Salin kunci',
+  'lumen.adminGeneral.apiKey.copyFallback':
+    'Tampilkan kunci untuk menyalinnya secara manual.',
+  'lumen.adminGeneral.apiKey.hide': 'Sembunyikan kunci',
+  'lumen.adminGeneral.apiKey.keepCurrent': 'Pertahankan kunci saat ini',
+  'lumen.adminGeneral.apiKey.label': 'Kunci API',
+  'lumen.adminGeneral.apiKey.regenerate': 'Buat ulang kunci',
+  'lumen.adminGeneral.apiKey.regenerateFailure':
+    'Tidak dapat membuat ulang kunci API.',
+  'lumen.adminGeneral.apiKey.regenerated':
+    'Kunci API aplikasi telah dibuat ulang.',
+  'lumen.adminGeneral.apiKey.reveal': 'Tampilkan kunci',
+  'lumen.adminGeneral.apiKey.title': 'Kunci API aplikasi',
+  'lumen.adminGeneral.application': 'Aplikasi',
+  'lumen.adminGeneral.applicationSettings': 'pengaturan aplikasi',
+  'lumen.adminGeneral.applicationUrlHelp':
+    'Alamat publik yang digunakan dalam tautan yang dikirim oleh SeerrNG.',
+  'lumen.adminGeneral.availabilityDistinguish': 'Tandai ketersediaan bersama',
+  'lumen.adminGeneral.availabilityHide': 'Sembunyikan ketersediaan bersama',
+  'lumen.adminGeneral.availabilityShow':
+    'Tampilkan ketersediaan untuk semua pengguna',
+  'lumen.adminGeneral.backToAccount': 'Administrasi',
+  'lumen.adminGeneral.bundledLumen': 'Lumen bawaan',
+  'lumen.adminGeneral.companionUrl': 'URL pendamping Lumen',
+  'lumen.adminGeneral.confirmFailure':
+    'Tidak dapat mengonfirmasi pengaturan aplikasi yang tersimpan.',
+  'lumen.adminGeneral.defaultInterface': 'Antarmuka default',
+  'lumen.adminGeneral.downloadMappings.confirmFailure':
+    'Tidak dapat mengonfirmasi pemetaan jalur yang tersimpan.',
+  'lumen.adminGeneral.downloadMappings.field': 'Pemetaan jalur pustaka',
+  'lumen.adminGeneral.downloadMappings.help':
+    'Masukkan array JSON. Setiap pemetaan berisi serviceType, serviceId (opsional), remoteRoot, dan localRoot. Pilih direktori akar yang cakupannya terbatas pada pustaka. SeerrNG hanya menawarkan file yang lokasi akhirnya berada di dalam direktori akar yang dipetakan.',
+  'lumen.adminGeneral.downloadMappings.jsonError':
+    'Masukkan array JSON dengan maksimal 100 pemetaan jalur.',
+  'lumen.adminGeneral.downloadMappings.saveButton':
+    'Simpan pemetaan jalur pustaka',
+  'lumen.adminGeneral.downloadMappings.saveFailure':
+    'Tidak dapat menyimpan pemetaan jalur pustaka.',
+  'lumen.adminGeneral.downloadMappings.saved':
+    'Pemetaan jalur pustaka telah disimpan.',
+  'lumen.adminGeneral.downloadMappings.title': 'Unduh salinan',
+  'lumen.adminGeneral.field.applicationTitle': 'Judul aplikasi',
+  'lumen.adminGeneral.field.applicationUrl': 'URL aplikasi',
+  'lumen.adminGeneral.field.youtubeUrl': 'URL trailer YouTube',
+  'lumen.adminGeneral.fullSeerr': 'SeerrNG lengkap',
+  'lumen.adminGeneral.help.cacheImages':
+    'Layani gambar yang didukung melalui proksi dan simpan dalam cache di server SeerrNG.',
+  'lumen.adminGeneral.help.enforceDefaultFrontend':
+    'Gunakan pengaturan default instans meskipun browser menyimpan pilihan lain.',
+  'lumen.adminGeneral.help.jellyfinQuickConnectOnly':
+    'Gunakan Quick Connect untuk masuk ke Jellyfin dan nonaktifkan opsi masuk dengan kata sandi atau plugin Jellyfin.',
+  'lumen.adminGeneral.help.localLogin':
+    'Izinkan pengguna masuk dengan email dan kata sandi SeerrNG mereka.',
+  'lumen.adminGeneral.help.lockLumenForNonAdmins':
+    'Alihkan pengunjung yang belum masuk dan pengguna nonadmin dari halaman SeerrNG klasik ke Lumen bawaan, serta sembunyikan tautan SeerrNG di halaman masuk.',
+  'lumen.adminGeneral.help.mediaServerLogin':
+    'Izinkan pengguna masuk dengan akun server media yang telah ditautkan.',
+  'lumen.adminGeneral.help.newPlexLogin':
+    'Izinkan pengguna server media yang memenuhi syarat untuk masuk tanpa perlu mengimpor akun mereka terlebih dahulu.',
+  'lumen.adminGeneral.help.versionCheck':
+    'Periksa versi baru di GitHub secara otomatis.',
+  'lumen.adminGeneral.keepSignIn':
+    'Pastikan setidaknya satu metode masuk tetap aktif.',
+  'lumen.adminGeneral.loadFailure': 'Tidak dapat memuat pengaturan aplikasi.',
+  'lumen.adminGeneral.loading': 'Memuat pengaturan aplikasi…',
+  'lumen.adminGeneral.mediaCategories': 'Kategori media',
+  'lumen.adminGeneral.mediaServerPasswordNeeded':
+    'Pengguna yang biasanya masuk lewat server media memerlukan kata sandi SeerrNG untuk masuk.',
+  'lumen.adminGeneral.otherAvailability': 'Ketersediaan bagi pengguna lain',
+  'lumen.adminGeneral.otherAvailabilityHelp':
+    'Pilih cara menampilkan ketersediaan jika pengguna belum memiliki permintaan yang disetujui atau selesai untuk salinan tersebut.',
+  'lumen.adminGeneral.permissions.adminWarning':
+    'Setelan bawaan ini memberikan akses administrator penuh.',
+  'lumen.adminGeneral.permissions.confirmBody':
+    'Akun baru yang menggunakan setelan bawaan instans akan mendapat izin ini.',
+  'lumen.adminGeneral.permissions.confirmFailure':
+    'Tidak dapat memverifikasi izin bawaan yang telah disimpan.',
+  'lumen.adminGeneral.permissions.confirmTitle': 'Simpan izin bawaan?',
+  'lumen.adminGeneral.permissions.edit': 'Ubah izin bawaan',
+  'lumen.adminGeneral.permissions.goBack': 'Kembali',
+  'lumen.adminGeneral.permissions.group': 'Izin bawaan',
+  'lumen.adminGeneral.permissions.help':
+    'SeerrNG memberikan izin ini kepada akun baru yang menggunakan setelan bawaan instans.',
+  'lumen.adminGeneral.permissions.save': 'Simpan izin bawaan',
+  'lumen.adminGeneral.permissions.saveFailure':
+    'Tidak dapat menyimpan izin bawaan.',
+  'lumen.adminGeneral.permissions.saved': 'Izin bawaan disimpan.',
+  'lumen.adminGeneral.permissions.title': 'Izin bawaan pengguna',
+  'lumen.adminGeneral.quotas.categoriesLink': 'Kategori bawaan pengguna',
+  'lumen.adminGeneral.quotas.category.adult': 'Dewasa',
+  'lumen.adminGeneral.quotas.category.book': 'Buku',
+  'lumen.adminGeneral.quotas.category.comic': 'Komik',
+  'lumen.adminGeneral.quotas.category.magazine': 'Majalah',
+  'lumen.adminGeneral.quotas.category.movie': 'Film',
+  'lumen.adminGeneral.quotas.category.music': 'Musik',
+  'lumen.adminGeneral.quotas.category.software': 'Perangkat Lunak',
+  'lumen.adminGeneral.quotas.category.tv': 'Serial',
+  'lumen.adminGeneral.quotas.categoryLabel': 'Jenis media untuk kuota',
+  'lumen.adminGeneral.quotas.confirmFailure':
+    'Tidak dapat memverifikasi kuota bawaan yang telah disimpan.',
+  'lumen.adminGeneral.quotas.help':
+    'Kuota bawaan berlaku untuk akun tanpa kuota khusus. Batas permintaan 0 berarti jumlah permintaan tidak dibatasi. Jika batasnya lebih dari 0, periode kuota 0 hari berarti semua permintaan dihitung tanpa batas waktu.',
+  'lumen.adminGeneral.quotas.permissionsLink': 'Izin bawaan pengguna',
+  'lumen.adminGeneral.quotas.quotaDays': 'Periode kuota (hari)',
+  'lumen.adminGeneral.quotas.quotaLimit': 'Batas permintaan',
+  'lumen.adminGeneral.quotas.save': 'Simpan kuota bawaan',
+  'lumen.adminGeneral.quotas.saveFailure':
+    'Tidak dapat menyimpan kuota bawaan.',
+  'lumen.adminGeneral.quotas.saved': 'Kuota permintaan bawaan disimpan.',
+  'lumen.adminGeneral.quotas.title': 'Kuota permintaan bawaan',
+  'lumen.adminGeneral.requestDefaults.title': 'Setelan bawaan permintaan',
+  'lumen.adminGeneral.requestSettings.confirmFailure':
+    'Tidak dapat memverifikasi setelan permintaan yang telah disimpan.',
+  'lumen.adminGeneral.requestSettings.enableSpecialEpisodes':
+    'Izinkan permintaan episode spesial',
+  'lumen.adminGeneral.requestSettings.enableSpecialEpisodesHelp':
+    'Sertakan episode spesial saat pengguna memilih musim yang ingin diminta.',
+  'lumen.adminGeneral.requestSettings.loading':
+    'Memuat setelan permintaan instans…',
+  'lumen.adminGeneral.requestSettings.partialRequestsEnabled':
+    'Izinkan permintaan sebagian musim serial',
+  'lumen.adminGeneral.requestSettings.partialRequestsEnabledHelp':
+    'Pengguna dapat meminta musim tertentu tanpa meminta seluruh serial.',
+  'lumen.adminGeneral.requestSettings.saveButton':
+    'Simpan setelan permintaan instans',
+  'lumen.adminGeneral.requestSettings.saveFailure':
+    'Pengaturan permintaan instans tidak dapat disimpan. Coba lagi.',
+  'lumen.adminGeneral.requestSettings.saved':
+    'Pengaturan permintaan instans disimpan.',
+  'lumen.adminGeneral.requestSettings.what': 'pengaturan permintaan',
+  'lumen.adminGeneral.requestSettings.title': 'Pengaturan permintaan instans',
+  'lumen.adminGeneral.requestSettings.trackEpisodeAvailability':
+    'Lacak ketersediaan tiap episode',
+  'lumen.adminGeneral.requestSettings.trackEpisodeAvailabilityHelp':
+    'Catat file episode saat pemindaian Sonarr, Plex, Jellyfin, dan Emby. Pelacakan di Sonarr memerlukan TheTVDB. Sesuaikan penomoran episode di setiap pustaka serial dengan penyedia metadatanya.',
+  'lumen.adminGeneral.saveButton': 'Simpan pengaturan aplikasi',
+  'lumen.adminGeneral.saveFailure': 'Pengaturan aplikasi tidak dapat disimpan.',
+  'lumen.adminGeneral.saved': 'Pengaturan aplikasi disimpan.',
+  'lumen.adminGeneral.spotify.clientIdHelp':
+    'Buat aplikasi di Spotify Developer Dashboard, lalu salin ID kliennya.',
+  'lumen.adminGeneral.spotify.clientSecretHelp':
+    'Rahasia klien Spotify disimpan di SeerrNG dan tidak pernah ditampilkan secara lengkap setelah disimpan.',
+  'lumen.adminGeneral.spotify.confirmFailure':
+    'Kredensial Spotify yang tersimpan tidak dapat diverifikasi.',
+  'lumen.adminGeneral.spotify.removeSecret':
+    'Hapus rahasia Spotify yang tersimpan',
+  'lumen.adminGeneral.spotify.saveButton': 'Simpan kredensial Spotify',
+  'lumen.adminGeneral.spotify.saveFailure':
+    'Kredensial Spotify tidak dapat disimpan.',
+  'lumen.adminGeneral.spotify.saved': 'Kredensial Spotify disimpan.',
+  'lumen.adminGeneral.spotify.secretSaved':
+    'Sudah ada rahasia yang tersimpan. Biarkan kolom ini kosong untuk tetap menggunakannya.',
+  'lumen.adminGeneral.spotify.title': 'Impor daftar putar Spotify',
+  'lumen.adminGeneral.standaloneLumen': 'Lumen mandiri',
+  'lumen.adminGeneral.switch.cacheImages': 'Simpan gambar di cache',
+  'lumen.adminGeneral.switch.enforceDefaultFrontend':
+    'Wajibkan antarmuka bawaan',
+  'lumen.adminGeneral.switch.jellyfinQuickConnectOnly':
+    'Wajibkan Jellyfin Quick Connect',
+  'lumen.adminGeneral.switch.localLogin': 'Masuk secara lokal',
+  'lumen.adminGeneral.switch.lockLumenForNonAdmins':
+    'Batasi pengguna nonadmin ke Lumen',
+  'lumen.adminGeneral.switch.mediaServerLogin': 'Masuk melalui server media',
+  'lumen.adminGeneral.switch.newPlexLogin':
+    'Izinkan pengguna baru dari server media',
+  'lumen.adminGeneral.switch.versionCheck': 'Pemeriksaan versi',
+  'lumen.adminGeneral.title': 'Pengaturan umum',
+  'lumen.adminGeneral.youtubeUrlHelp':
+    'Awalan URL opsional untuk pemutar YouTube yang dihosting sendiri. SeerrNG menambahkan ID video di akhir URL.',
+  'lumen.adminJobs.backToAccount': 'Administrasi',
+  'lumen.adminJobs.cancelEditing': 'Batalkan pengeditan',
+  'lumen.adminJobs.cancellationUnavailable': 'Tidak dapat dibatalkan',
+  'lumen.adminJobs.cronSchedule': 'Jadwal cron',
+  'lumen.adminJobs.disableSchedule': 'Nonaktifkan jadwal',
+  'lumen.adminJobs.editSchedule': 'Edit jadwal',
+  'lumen.adminJobs.empty': 'Tidak ada tugas terjadwal.',
+  'lumen.adminJobs.enableSchedule': 'Aktifkan jadwal',
+  'lumen.adminJobs.frequency.atSeconds':
+    'Pada detik ke-0 dan ke-45 setiap menit',
+  'lumen.adminJobs.frequency.custom': 'Jadwal khusus',
+  'lumen.adminJobs.frequency.daily': 'Setiap hari pukul 01:00',
+  'lumen.adminJobs.frequency.days.few': 'Setiap {count} hari dalam sebulan',
+  'lumen.adminJobs.frequency.days.many': 'Setiap {count} hari dalam sebulan',
+  'lumen.adminJobs.frequency.days.one': 'Setiap {count} hari dalam sebulan',
+  'lumen.adminJobs.frequency.days.other': 'Setiap {count} hari dalam sebulan',
+  'lumen.adminJobs.frequency.days.two': 'Setiap {count} hari dalam sebulan',
+  'lumen.adminJobs.frequency.hours.few': 'Setiap {count} jam',
+  'lumen.adminJobs.frequency.hours.many': 'Setiap {count} jam',
+  'lumen.adminJobs.frequency.hours.one': 'Setiap {count} jam',
+  'lumen.adminJobs.frequency.hours.other': 'Setiap {count} jam',
+  'lumen.adminJobs.frequency.hours.two': 'Setiap {count} jam',
+  'lumen.adminJobs.frequency.label': 'Frekuensi',
+  'lumen.adminJobs.frequency.minutes.few': 'Setiap {count} menit',
+  'lumen.adminJobs.frequency.minutes.many': 'Setiap {count} menit',
+  'lumen.adminJobs.frequency.minutes.one': 'Setiap {count} menit',
+  'lumen.adminJobs.frequency.minutes.other': 'Setiap {count} menit',
+  'lumen.adminJobs.frequency.minutes.two': 'Setiap {count} menit',
+  'lumen.adminJobs.frequency.seconds.few': 'Setiap {count} detik',
+  'lumen.adminJobs.frequency.seconds.many': 'Setiap {count} detik',
+  'lumen.adminJobs.frequency.seconds.one': 'Setiap {count} detik',
+  'lumen.adminJobs.frequency.seconds.other': 'Setiap {count} detik',
+  'lumen.adminJobs.frequency.seconds.two': 'Setiap {count} detik',
+  'lumen.adminJobs.confirmFailure':
+    'Tidak dapat mengonfirmasi jadwal yang tersimpan. Coba lagi.',
+  'lumen.adminJobs.goBack': 'Kembali',
+  'lumen.adminJobs.idle': 'Tidak aktif',
+  'lumen.adminJobs.loading': 'Memuat tugas terjadwal…',
+  'lumen.adminJobs.nextRun': 'Eksekusi berikutnya: {date}',
+  'lumen.adminJobs.refresh': 'Muat ulang',
+  'lumen.adminJobs.running': 'Sedang berjalan',
+  'lumen.adminJobs.saveSchedule': 'Simpan jadwal',
+  'lumen.adminJobs.scheduledJobs': 'tugas terjadwal',
+  'lumen.adminJobs.scheduleSaved': 'Jadwal tersimpan.',
+  'lumen.adminJobs.systemCaches': 'Cache sistem',
+  'lumen.adminJobs.title': 'Tugas terjadwal',
+  'lumen.adminJobs.updateFailure': 'Tugas tidak dapat diperbarui.',
+  'lumen.adminLogs.backToAccount': 'Administrasi',
+  'lumen.adminLogs.copyFailure': 'Tidak dapat menyalin entri log.',
+  'lumen.adminLogs.level.debug': 'Debug dan level di atasnya',
+  'lumen.adminLogs.level.error': 'Hanya kesalahan',
+  'lumen.adminLogs.level.info': 'Info dan level di atasnya',
+  'lumen.adminLogs.level.warn': 'Peringatan dan kesalahan',
+  'lumen.adminLogs.liveRefresh': 'Muat ulang otomatis',
+  'lumen.adminLogs.loading': 'Memuat log sistem…',
+  'lumen.adminLogs.logLocation':
+    'Anda juga dapat melihat log ini langsung melalui stdout atau di berkas log:',
+  'lumen.adminLogs.nextPage': 'Halaman berikutnya',
+  'lumen.adminLogs.noResults': 'Tidak ada log yang cocok dengan filter ini.',
+  'lumen.adminLogs.showAll': 'Tampilkan semua log',
+  'lumen.adminLogs.page': 'Halaman {page}',
+  'lumen.adminLogs.pageSize': 'Jumlah entri per halaman',
+  'lumen.adminLogs.previousPage': 'Halaman sebelumnya',
+  'lumen.adminLogs.refresh': 'Muat ulang',
+  'lumen.adminLogs.search': 'Cari',
+  'lumen.adminLogs.systemLogs': 'log sistem',
+  'lumen.adminLogs.title': 'Log sistem',
+  'lumen.adminMediaLibraries.administration': 'Administrasi',
+  'lumen.adminMediaLibraries.audiobooks': 'Buku audio',
+  'lumen.adminMediaLibraries.automatic': 'Otomatis',
+  'lumen.adminMediaLibraries.cancelScan': 'Batalkan pemindaian',
+  'lumen.adminMediaLibraries.configureServer':
+    'Konfigurasikan server media untuk mengelola pustakanya.',
+  'lumen.adminMediaLibraries.disableAll': 'Nonaktifkan semua',
+  'lumen.adminMediaLibraries.enableAll': 'Aktifkan semua',
+  'lumen.adminMediaLibraries.enableLibrary': 'Aktifkan {name}',
+  'lumen.adminMediaLibraries.enabled': 'Aktif',
+  'lumen.adminMediaLibraries.episodeOrder': 'Urutan episode',
+  'lumen.adminMediaLibraries.episodeOrderFor': 'Urutan episode untuk {name}',
+  'lumen.adminMediaLibraries.fullScan': 'Pemindaian pustaka menyeluruh',
+  'lumen.adminMediaLibraries.libraries': 'pustaka server media',
+  'lumen.adminMediaLibraries.libraryType': 'Jenis pustaka',
+  'lumen.adminMediaLibraries.libraryTypeFor': 'Jenis pustaka untuk {name}',
+  'lumen.adminMediaLibraries.loadLibrariesFailure':
+    'Tidak dapat memuat pustaka server media',
+  'lumen.adminMediaLibraries.loadSettingsFailure':
+    'Tidak dapat memuat pengaturan server media',
+  'lumen.adminMediaLibraries.loadingLibraries': 'Memuat pustaka…',
+  'lumen.adminMediaLibraries.loadingServer': 'Memuat server media…',
+  'lumen.adminMediaLibraries.noLibraries':
+    'Tidak ada pustaka yang ditemukan. Muat ulang daftar pustaka setelah mengonfigurasi server Anda.',
+  'lumen.adminMediaLibraries.noScan':
+    'Tidak ada pemindaian yang sedang berjalan.',
+  'lumen.adminMediaLibraries.pageTitle': 'Pustaka server media',
+  'lumen.adminMediaLibraries.providerLibraries': 'Pustaka {provider}',
+  'lumen.adminMediaLibraries.refreshLibraries': 'Muat ulang pustaka',
+  'lumen.adminMediaLibraries.scanCancelRequested':
+    'Permintaan untuk membatalkan pemindaian telah dikirim.',
+  'lumen.adminMediaLibraries.scanStartRequested':
+    'Permintaan untuk memulai pemindaian telah dikirim.',
+  'lumen.adminMediaLibraries.scanStatus': 'status pemindaian',
+  'lumen.adminMediaLibraries.scanStatusFailure':
+    'Tidak dapat memuat status pemindaian',
+  'lumen.adminMediaLibraries.scanning':
+    'Memindai{library} · {progress} dari {total}',
+  'lumen.adminMediaLibraries.settings': 'pengaturan server media',
+  'lumen.adminMediaLibraries.settingsUpdated': 'Pengaturan pustaka diperbarui.',
+  'lumen.adminMediaLibraries.confirmFailure':
+    'Tidak dapat mengonfirmasi pengaturan pustaka media yang tersimpan. Biarkan pengaturan seperti sekarang, lalu coba lagi.',
+  'lumen.adminMediaLibraries.startScan': 'Mulai pemindaian penuh',
+  'lumen.adminMediaLibraries.tautulliLoadFailure':
+    'Tidak dapat memuat pengaturan Tautulli',
+  'lumen.adminMediaLibraries.tautulliSettings': 'pengaturan Tautulli',
+  'lumen.adminMediaLibraries.type.book': 'Buku',
+  'lumen.adminMediaLibraries.type.movie': 'Film',
+  'lumen.adminMediaLibraries.type.music': 'Musik',
+  'lumen.adminMediaLibraries.type.show': 'Serial',
+  'lumen.adminMediaLibraries.typeUpdated': 'Jenis pustaka diperbarui.',
+  'lumen.adminNetwork.ackRequired':
+    'Sebelum mengaktifkan login lewat HTTP, konfirmasikan bahwa Anda memahami sesi login lewat HTTP dapat disadap.',
+  'lumen.adminNetwork.clearProxyPassword': 'Hapus kata sandi proksi tersimpan',
+  'lumen.adminNetwork.confirmFailure':
+    'Tidak dapat mengonfirmasi pengaturan jaringan yang tersimpan.',
+  'lumen.adminNetwork.currentIpRequired':
+    'Tambahkan alamat IP klien Anda saat ini ke daftar jaringan yang diizinkan sebelum mengaktifkan atau mengubah pembatasan ini.',
+  'lumen.adminNetwork.differentHttpsPort':
+    'Port HTTPS harus berbeda dari port HTTP.',
+  'lumen.adminNetwork.loadFailure': 'Tidak dapat memuat pengaturan jaringan',
+  'lumen.adminNetwork.loadTransportFailure':
+    'Tidak dapat memuat status transport',
+  'lumen.adminNetwork.loading': 'Memuat pengaturan jaringan…',
+  'lumen.adminNetwork.outboundProxy': 'Proksi keluar',
+  'lumen.adminNetwork.passwordHelp':
+    'Kosongkan untuk tetap menggunakan kata sandi yang tersimpan.',
+  'lumen.adminNetwork.proxyRequired':
+    'Masukkan nama host dan port proksi sebelum mengaktifkannya.',
+  'lumen.adminNetwork.retry': 'Coba lagi',
+  'lumen.adminNetwork.save': 'Simpan pengaturan jaringan',
+  'lumen.adminNetwork.saved':
+    'Pengaturan jaringan disimpan. Mulai ulang SeerrNG untuk menerapkan perubahan yang memengaruhi proses mulai server.',
+  'lumen.adminNetwork.tlsUnavailable':
+    'Kontrol transport belum tersedia hingga pengaturan runtime dimuat.',
+  'lumen.adminNetwork.whatNetwork': 'pengaturan jaringan',
+  'lumen.adminNetwork.whatTransport': 'status transport',
+  'lumen.adminNotifications.allChannels': 'Semua kanal',
+  'lumen.adminNotifications.authentication': 'Autentikasi',
+  'lumen.adminNotifications.backToAccount': 'Administrasi',
+  'lumen.adminNotifications.channelCredentialsRequired':
+    'Atur kredensial dan tujuan kanal sebelum mengaktifkan atau menguji notifikasi.',
+  'lumen.adminNotifications.channels': 'Kanal notifikasi',
+  'lumen.adminNotifications.clearField': 'Hapus {field}',
+  'lumen.adminNotifications.credentialSaved':
+    'Kredensial disimpan. Masukkan kredensial baru atau hapus yang tersimpan.',
+  'lumen.adminNotifications.headerName': 'Nama header {number}',
+  'lumen.adminNotifications.headerValue': 'Nilai header {number}',
+  'lumen.adminNotifications.loadChannelFailure':
+    'Tidak dapat memuat pengaturan {channel}.',
+  'lumen.adminNotifications.loadPushoverSoundsFailure':
+    'Tidak dapat memuat suara Pushover.',
+  'lumen.adminNotifications.none': 'Tidak ada',
+  'lumen.adminNotifications.notificationEvents': 'Peristiwa pemicu notifikasi',
+  'lumen.adminNotifications.notificationLocale': 'Bahasa notifikasi',
+  'lumen.adminNotifications.retry': 'Coba lagi',
+  'lumen.adminNotifications.saveChannel': 'Simpan {channel}',
+  'lumen.adminNotifications.savedValue': 'Nilai tersimpan',
+  'lumen.adminNotifications.confirmFailure':
+    'Tidak dapat memastikan pengaturan notifikasi telah tersimpan. Coba lagi.',
+  'lumen.adminNotifications.sendTest': 'Kirim notifikasi uji {channel}',
+  'lumen.adminNotifications.testDeliveryWebPush':
+    'Pengiriman uji memerlukan browser yang sudah berlangganan Web Push di akun Anda.',
+  'lumen.adminNotifications.title': 'Notifikasi instans',
+  'lumen.adminNotifications.unknownChannel': 'Kanal notifikasi tidak dikenal.',
+  'lumen.adminNotifications.validJson': 'Masukkan payload JSON yang valid.',
+  'lumen.adminProwlarr.assignedCount': '{category} · {count} ditetapkan',
+  'lumen.adminProwlarr.availableCategories': 'Kategori Prowlarr yang tersedia',
+  'lumen.adminProwlarr.backToYou': 'Administrasi',
+  'lumen.adminProwlarr.categoryIdsLabel': 'ID kategori {category}',
+  'lumen.adminProwlarr.connectionHeading': 'Koneksi',
+  'lumen.adminProwlarr.connectionTested': 'Koneksi Prowlarr telah diuji.',
+  'lumen.adminProwlarr.coverageSummary':
+    '{enabled} dari {total} indexer dapat digunakan untuk pencarian.',
+  'lumen.adminProwlarr.disabled': 'Nonaktif',
+  'lumen.adminProwlarr.indexer': 'Indexer {id}',
+  'lumen.adminProwlarr.indexerCount': '{count} indexer',
+  'lumen.adminProwlarr.invalidSettings':
+    'Periksa port, batas pencarian, ID kategori, dan penetapan indexer.',
+  'lumen.adminProwlarr.loadingIndexers': 'Memuat indexer…',
+  'lumen.adminProwlarr.loadingSettings': 'Memuat pengaturan Prowlarr…',
+  'lumen.adminProwlarr.savedApiKeyPlaceholder': 'Kunci tersimpan',
+  'lumen.adminProwlarr.searchEnabled': 'Pencarian aktif',
+  'lumen.adminProwlarr.searchLimitLabel': 'Batas pencarian {indexer}',
+  'lumen.adminProwlarr.searchUnavailable': 'Pencarian tidak tersedia',
+  'lumen.adminProwlarr.version': 'Versi {version}.',
+  'lumen.adminReaderDelivery.connected':
+    '{provider} terhubung. Rak yang sudah ada: {count}.',
+  'lumen.adminReaderDelivery.discardChanges': 'Buang perubahan',
+  'lumen.adminReaderDelivery.field.password': 'Kata sandi {provider}',
+  'lumen.adminReaderDelivery.bookorbitApiKey': 'Kunci API BookOrbit',
+  'lumen.adminReaderDelivery.clearBookorbitApiKey': 'Hapus kunci API BookOrbit',
+  'lumen.adminReaderDelivery.field.url': 'URL {provider}',
+  'lumen.adminReaderDelivery.field.username': 'Nama pengguna {provider}',
+  'lumen.adminReaderDelivery.items': 'Item',
+  'lumen.adminReaderDelivery.keepShelf': 'Pertahankan rak',
+  'lumen.adminReaderDelivery.koboCollection': 'Koleksi Kobo',
+  'lumen.adminReaderDelivery.koboShelf': 'Rak Kobo',
+  'lumen.adminReaderDelivery.koboStatus.disabled': 'Nonaktif',
+  'lumen.adminReaderDelivery.koboStatus.error': 'Perlu perhatian',
+  'lumen.adminReaderDelivery.koboStatus.pending': 'Sedang diperbarui',
+  'lumen.adminReaderDelivery.koboStatus.ready': 'Siap',
+  'lumen.adminReaderDelivery.komgaReader': 'Pembaca komik Komga',
+  'lumen.adminReaderDelivery.loadSettingsFailure':
+    'Pengaturan pembaca tidak dapat dimuat',
+  'lumen.adminReaderDelivery.loadShelvesFailure':
+    'Rak pembaca terkelola tidak dapat dimuat',
+  'lumen.adminReaderDelivery.loadingSettings': 'Memuat pengaturan pembaca…',
+  'lumen.adminReaderDelivery.loadingShelves': 'Memuat rak…',
+  'lumen.adminReaderDelivery.managedShelves': 'Rak pembaca terkelola',
+  'lumen.adminReaderDelivery.noShelves': 'Tidak ada rak pembaca terkelola.',
+  'lumen.adminReaderDelivery.opdsCatalog': 'Katalog OPDS {provider}',
+  'lumen.adminReaderDelivery.pageTitle': 'Pengiriman ke pembaca',
+  'lumen.adminReaderDelivery.preferences': 'Preferensi pengiriman',
+  'lumen.adminReaderDelivery.preferredApp': 'Aplikasi pembaca pilihan',
+  'lumen.adminReaderDelivery.previewMatches': 'Pratinjau hasil yang cocok',
+  'lumen.adminReaderDelivery.private': 'Pribadi',
+  'lumen.adminReaderDelivery.removeSavedCredentials':
+    'Hapus kredensial {provider} yang tersimpan',
+  'lumen.adminReaderDelivery.removeShelf': 'Hapus rak',
+  'lumen.adminReaderDelivery.removeShelfConfirmFailure':
+    'Tidak dapat memastikan rak terkelola sudah dihapus. Biarkan dialog ini terbuka, lalu coba lagi.',
+  'lumen.adminReaderDelivery.removeShelfBody':
+    'Rak pembaca akan dihapus. File pustaka tetap tersimpan.',
+  'lumen.adminReaderDelivery.removeShelfTitle': 'Hapus {name}?',
+  'lumen.adminReaderDelivery.removeShelfWithKobo':
+    'Rak pembaca beserta koleksi Kobo-nya akan dihapus. File pustaka tetap tersimpan.',
+  'lumen.adminReaderDelivery.saveFailure':
+    'Pengaturan pembaca tidak dapat disimpan.',
+  'lumen.adminReaderDelivery.saveSettings': 'Simpan pengaturan pembaca',
+  'lumen.adminReaderDelivery.savedCredential': 'Kredensial tersimpan',
+  'lumen.adminReaderDelivery.settingsSaved': 'Pengaturan pembaca tersimpan.',
+  'lumen.adminReaderDelivery.shared': 'Dibagikan',
+  'lumen.adminReaderDelivery.status.error': 'Perlu perhatian',
+  'lumen.adminReaderDelivery.status.pending': 'Sedang diperbarui',
+  'lumen.adminReaderDelivery.status.ready': 'Siap',
+  'lumen.adminReaderDelivery.testGroupingAccess':
+    'Uji akses pengelompokan di {provider}',
+  'lumen.adminReaders.actionFailed':
+    'Tindakan untuk {service} tidak dapat diselesaikan.',
+  'lumen.adminReaders.apiKey': 'Kunci API',
+  'lumen.adminReaders.audiobookLibrary': 'Pustaka buku audio',
+  'lumen.adminReaders.basePath': 'Jalur dasar',
+  'lumen.adminReaders.chooseLibrary': 'Pilih pustaka',
+  'lumen.adminReaders.confirmDisconnect': 'Putuskan koneksi ke {service}?',
+  'lumen.adminReaders.confirmDisconnectAudiobookshelf':
+    'Putuskan koneksi ke {service}? Informasi ketersediaan dan tautan pemutaran dari pustaka ini akan dihapus.',
+  'lumen.adminReaders.confirmDisconnectButton': 'Konfirmasi pemutusan koneksi',
+  'lumen.adminReaders.connection': 'Koneksi {service}',
+  'lumen.adminReaders.connectionVerified':
+    'Koneksi ke {service} terverifikasi.',
+  'lumen.adminReaders.disconnect': 'Putuskan koneksi',
+  'lumen.adminReaders.disconnected': 'Koneksi ke {service} telah diputus.',
+  'lumen.adminReaders.enableLibraryScan': 'Aktifkan pemindaian pustaka',
+  'lumen.adminReaders.externalUrl': 'URL eksternal',
+  'lumen.adminReaders.hostname': 'Nama host',
+  'lumen.adminReaders.keepConnection': 'Pertahankan koneksi',
+  'lumen.adminReaders.loadFailed': 'Tidak dapat memuat koneksi {service}.',
+  'lumen.adminReaders.loadFailureTitle':
+    'Tidak dapat memuat pengaturan {service}',
+  'lumen.adminReaders.loading': 'Memuat pengaturan {service}…',
+  'lumen.adminReaders.noCompatibleLibraries':
+    'Tidak ada pustaka yang kompatibel.',
+  'lumen.adminReaders.port': 'Port',
+  'lumen.adminReaders.saveChanges': 'Simpan perubahan',
+  'lumen.adminReaders.savedKey': 'Kunci tersimpan',
+  'lumen.adminReaders.selectLibraryToScan':
+    'Pilih pustaka buku audio yang akan dipindai.',
+  'lumen.adminReaders.serviceName': 'Nama layanan',
+  'lumen.adminReaders.settingsSaved': 'Pengaturan {service} telah disimpan.',
+  'lumen.adminReaders.testConnection': 'Uji koneksi',
+  'lumen.adminReaders.testToLoadLibraries':
+    'Uji koneksi untuk memuat daftar pustaka buku audio.',
+  'lumen.adminReaders.title': 'Pengaturan {service}',
+  'lumen.adminReaders.useHttps': 'Gunakan HTTPS',
+  'lumen.adminRecognition.apiKey': 'Kunci API',
+  'lumen.adminRecognition.baseUrl': 'URL dasar',
+  'lumen.adminRecognition.discardChanges': 'Buang perubahan',
+  'lumen.adminRecognition.enabled':
+    'Aktifkan fitur berbagi untuk membuat permintaan',
+  'lumen.adminRecognition.externalConsent':
+    'Izinkan pengiriman gambar yang diunggah ke penyedia ini',
+  'lumen.adminRecognition.loadFailureTitle':
+    'Tidak dapat memuat pengaturan pengenalan',
+  'lumen.adminRecognition.loading': 'Memuat pengaturan pengenalan…',
+  'lumen.adminRecognition.localOcr':
+    'Baca teks pada gambar dengan pengenalan teks lokal',
+  'lumen.adminRecognition.maxImage': 'Ukuran maksimum gambar (MiB)',
+  'lumen.adminRecognition.modelId': 'ID model',
+  'lumen.adminRecognition.ocrAvailable': 'Tesseract tersedia.',
+  'lumen.adminRecognition.ocrUnavailable': 'Tesseract tidak tersedia.',
+  'lumen.adminRecognition.pageTitle': 'Berbagi dan pengenalan gambar',
+  'lumen.adminRecognition.provider': 'Penyedia pengenalan gambar',
+  'lumen.adminRecognition.provider.off': 'Nonaktif (hanya lokal)',
+  'lumen.adminRecognition.provider.openai':
+    'Server yang kompatibel dengan OpenAI',
+  'lumen.adminRecognition.removeSavedKey': 'Hapus kunci API tersimpan',
+  'lumen.adminRecognition.saveChanges': 'Simpan perubahan',
+  'lumen.adminRecognition.saveFailure':
+    'Pengaturan pengenalan tidak dapat disimpan.',
+  'lumen.adminRecognition.confirmFailure':
+    'Pengaturan pengenalan yang tersimpan tidak dapat dikonfirmasi.',
+  'lumen.adminRecognition.savedCredential': 'Tersimpan',
+  'lumen.adminRecognition.sectionTitle': 'Bagikan untuk meminta',
+  'lumen.adminRecognition.settingsSaved': 'Pengaturan pengenalan tersimpan.',
+  'lumen.adminSettings.adminsOnly': 'Khusus admin',
+  'lumen.adminSettings.adminsOnlyHelp':
+    'Pengaturan ini mengubah Lumen untuk semua pengguna.',
+  'lumen.adminSettings.allowChange': 'Izinkan pengguna mengubahnya',
+  'lumen.adminSettings.alwaysOff': 'Selalu nonaktif',
+  'lumen.adminSettings.alwaysOn': 'Selalu aktif',
+  'lumen.adminSettings.audiobookshelfAddress': 'Alamat Audiobookshelf',
+  'lumen.adminSettings.audiobookshelfAddressHelp':
+    'Tujuan tautan “Dengarkan di Audiobookshelf”',
+  'lumen.adminSettings.brandingSection': 'Logo dan ikon tab',
+  'lumen.adminSettings.checkStorage': 'Periksa ulang penyimpanan',
+  'lumen.adminSettings.composeMiddle': 'di samping',
+  'lumen.adminSettings.composePrefix': 'Compose: letakkan',
+  'lumen.adminSettings.composeSuffix':
+    ', dengan indentasi yang sama. Ini bukan variabel lingkungan.',
+  'lumen.adminSettings.containerIdentity':
+    'SeerrNG berjalan dengan UID {uid} dan GID {gid}.',
+  'lumen.adminSettings.copied': 'lumen-config.json disalin',
+  'lumen.adminSettings.copy': 'Salin',
+  'lumen.adminSettings.copyFailed':
+    'Tidak dapat menyalin. Pilih teks di bawah sebagai gantinya.',
+  'lumen.adminSettings.dark': 'Gelap',
+  'lumen.adminSettings.defaultsSection': 'Setelan bawaan untuk semua pengguna',
+  'lumen.adminSettings.device': 'Perangkat',
+  'lumen.adminSettings.download': 'Unduh lumen-config.json',
+  'lumen.adminSettings.draftRetained':
+    'Draf Anda tetap di sini selama pemeriksaan.',
+  'lumen.adminSettings.fileReadFailed': 'File tidak dapat dibaca.',
+  'lumen.adminSettings.followSeerr': 'Ikuti SeerrNG',
+  'lumen.adminSettings.fullSeerrAddress': 'Alamat SeerrNG lengkap',
+  'lumen.adminSettings.fullSeerrAddressHelp':
+    'Tujuan tautan “Buka SeerrNG lengkap”',
+  'lumen.adminSettings.iconManualHelp':
+    'PNG atau SVG, misalnya /branding/icon.png',
+  'lumen.adminSettings.iconUploadCompanion':
+    'PNG atau SVG persegi: unggah gambar atau masukkan alamat seperti /branding/icon.png',
+  'lumen.adminSettings.iconUploadEmbedded':
+    'PNG, JPEG, atau WebP persegi: unggah gambar atau gunakan alamat gambar',
+  'lumen.adminSettings.imageDraftAdded': 'Gambar ditambahkan ke draf Anda.',
+  'lumen.adminSettings.imageSaveSuccess':
+    '{asset} diunggah dan disimpan untuk semua pengguna.',
+  'lumen.adminSettings.imageTooLarge': 'Pilih gambar berukuran maksimal 2 MB.',
+  'lumen.adminSettings.import': 'Impor lumen-config.json',
+  'lumen.adminSettings.importLoaded':
+    'Konfigurasi dimuat ke draf Anda. Tinjau sebelum menyimpan.',
+  'lumen.adminSettings.importTooLarge':
+    'Pilih berkas konfigurasi Lumen berukuran maksimal 64 KiB.',
+  'lumen.adminSettings.introApply':
+    'Perubahan berlaku saat pengguna membuka Lumen lagi. “Selalu aktif” dan “Selalu nonaktif” tidak bisa diubah di halaman Anda masing-masing pengguna. Opsi lain hanya menentukan setelan awal.',
+  'lumen.adminSettings.introReadOnly':
+    'Simpan dan Unggah memerlukan penyimpanan yang bisa ditulisi. Anda masih bisa mengunduh setelan.',
+  'lumen.adminSettings.introReady':
+    'Pilih setelan untuk semua pengguna, lalu pilih',
+  'lumen.adminSettings.kavitaAddress': 'Alamat Kavita',
+  'lumen.adminSettings.kavitaAddressHelp':
+    'Tujuan tautan “Baca di Kavita”. Kosongkan untuk menggunakan alamat Kavita di SeerrNG',
+  'lumen.adminSettings.light': 'Terang',
+  'lumen.adminSettings.loadFailed':
+    'Setelan saat ini tidak bisa dimuat. Simpan dan Unggah dinonaktifkan agar tidak menimpa setelan yang belum dimuat di halaman ini.',
+  'lumen.adminSettings.loading': 'Memuat setelan saat ini…',
+  'lumen.adminSettings.logo': 'Logo',
+  'lumen.adminSettings.logoAddress': 'Alamat logo',
+  'lumen.adminSettings.logoManualHelp':
+    'Gambar persegi, misalnya /branding/logo.png (pasang folder branding) atau alamat https',
+  'lumen.adminSettings.logoPreview': 'Pratinjau logo',
+  'lumen.adminSettings.logoShape': 'Bentuk logo',
+  'lumen.adminSettings.logoShapeHelp':
+    'Menentukan tampilan logo di samping nama. “Sesuai unggahan” menampilkan logo apa adanya: transparan, tanpa dipotong, dan dengan lebar asli.',
+  'lumen.adminSettings.logoUploadHelp':
+    'Unggah gambar persegi atau masukkan alamat seperti /branding/logo.png atau https://…',
+  'lumen.adminSettings.mediaServer': 'Server media',
+  'lumen.adminSettings.mediaServerHelp':
+    'Nama server media ditampilkan di semua label dan tombol masuk. Server yang dilaporkan SeerrNG: {server}.',
+  'lumen.adminSettings.mediaServerName': 'Nama server media',
+  'lumen.adminSettings.mediaServerNameHelp':
+    'Mengganti “{product}” di semua tempat: “Di …”, “Tonton di …”, filter, dan tombol masuk. Kosongkan untuk tetap menggunakan nama itu.',
+  'lumen.adminSettings.missingBrandingPrefix': 'Unggah berkas pendamping',
+  'lumen.adminSettings.missingBrandingSuffix':
+    'dalam format PNG, JPEG, atau WebP sebelum menyimpan.',
+  'lumen.adminSettings.name': 'Nama',
+  'lumen.adminSettings.nameHelp':
+    'Ditampilkan di samping logo dan di tab browser. Kosongkan untuk menyembunyikan teks.',
+  'lumen.adminSettings.offCanChange': 'Nonaktif (bisa diaktifkan pengguna)',
+  'lumen.adminSettings.onCanChange': 'Aktif (bisa dinonaktifkan pengguna)',
+  'lumen.adminSettings.preview': 'Pratinjau',
+  'lumen.adminSettings.requestDefaultsLink': 'Setelan bawaan permintaan',
+  'lumen.adminSettings.requestSettingsHelp':
+    'Setelan server SeerrNG ini berlaku untuk semua pengguna.',
+  'lumen.adminSettings.requestSettingsSummary':
+    '4K, permintaan sebagian serial, dan aturan episode',
+  'lumen.adminSettings.requestSettingsTitle': 'Setelan permintaan instans',
+  'lumen.adminSettings.reading': 'Membaca…',
+  'lumen.adminSettings.saveFailed': 'Tidak dapat menyimpan',
+  'lumen.adminSettings.saveForEveryone': 'Simpan untuk semua',
+  'lumen.adminSettings.saveLoadTitle':
+    'Setelan saat ini harus dimuat sebelum Anda bisa menyimpan. Lihat pesan di atas.',
+  'lumen.adminSettings.saveStorageTitle':
+    'Penyimpanan harus bisa ditulisi agar setelan bisa disimpan. Lihat pesan tentang penyimpanan di atas.',
+  'lumen.adminSettings.saveSuccess':
+    'Setelan tersimpan dan berlaku untuk semua pengguna saat mereka membuka Lumen lagi.',
+  'lumen.adminSettings.saving': 'Menyimpan…',
+  'lumen.adminSettings.shape.asUploaded': 'Sesuai unggahan',
+  'lumen.adminSettings.shape.circle': 'Lingkaran',
+  'lumen.adminSettings.shape.roundedSquare': 'Persegi bersudut bulat',
+  'lumen.adminSettings.signInButtons': 'Tombol (Lanjutkan dengan …)',
+  'lumen.adminSettings.signInForm': 'Formulir nama pengguna dan kata sandi',
+  'lumen.adminSettings.signInHelp':
+    'Jellyfin dan Emby: langsung tampilkan kolom nama pengguna dan kata sandi tanpa menyebut nama server media. Jika menggunakan tombol, tiap perangkat akan membuka metode masuk yang terakhir digunakan.',
+  'lumen.adminSettings.signInPage': 'Halaman masuk',
+  'lumen.adminSettings.showFullSeerrHelp':
+    'Menampilkan tombol di halaman masuk untuk membuka versi lengkap SeerrNG. Nonaktifkan agar pengguna tetap di Lumen.',
+  'lumen.adminSettings.showFullSeerr': 'Tampilkan tombol Buka SeerrNG lengkap',
+  'lumen.adminSettings.signInSection': 'Pengaturan masuk dan server media',
+  'lumen.adminSettings.storageIncluded':
+    'Lumen bawaan tidak dapat menyimpan pengaturannya. Pastikan volume konfigurasi SeerrNG dapat ditulisi.',
+  'lumen.adminSettings.storageMissing':
+    'Pasang folder host yang dapat ditulisi di /lumen-data untuk mengaktifkan Simpan dan Unggah.',
+  'lumen.adminSettings.storageReadOnly':
+    'Lumen tidak dapat menulis ke /lumen-data. Pasang folder tersebut dengan akses baca-tulis dan tetapkan UID:GID {uid}:{gid} sebagai pemilik folder di host.',
+  'lumen.adminSettings.storageUnknown':
+    'Penyimpanan Lumen tidak dapat diperiksa. Periksa log kontainer, lalu coba lagi.',
+  'lumen.adminSettings.switch.books': 'Tampilkan buku dan buku audio',
+  'lumen.adminSettings.switch.narrators': 'Pilih narator buku audio',
+  'lumen.adminSettings.switch.quickRequest': 'Permintaan cepat dari poster',
+  'lumen.adminSettings.switch.requestOptions':
+    'Admin memilih server dan folder saat membuat permintaan cepat',
+  'lumen.adminSettings.switch.wholeSeries':
+    'Minta seluruh serial secara default',
+  'lumen.adminSettings.tabIcon': 'Ikon tab',
+  'lumen.adminSettings.tabIconAddress': 'Alamat ikon tab',
+  'lumen.adminSettings.theme': 'Tema',
+  'lumen.adminSettings.title': 'Pengalaman anggota',
+  'lumen.adminSettings.tryAgain': 'Coba lagi',
+  'lumen.adminSettings.upload': 'Unggah',
+  'lumen.adminSettings.uploadFailed': 'Tidak dapat mengunggah',
+  'lumen.adminSettings.uploadLogo': 'Unggah logo',
+  'lumen.adminSettings.uploadTabIcon': 'Unggah ikon tab',
+  'lumen.adminSettings.uploadUnavailable':
+    'Untuk mengunggah, diperlukan penyimpanan yang dapat ditulisi dan pengaturan saat ini. Lihat pesan di atas.',
+  'lumen.adminSettings.uploading': 'Mengunggah…',
+  'lumen.adminSettings.you': 'Anda',
+  'lumen.adminSwipe.pageTitle': 'Pengaturan geser',
+  'lumen.adminUrlConnection.actionFailure':
+    'Tindakan untuk {provider} tidak dapat diselesaikan.',
+  'lumen.adminUrlConnection.apiKey': 'Kunci API',
+  'lumen.adminUrlConnection.confirmDisconnect': 'Konfirmasi pemutusan koneksi',
+  'lumen.adminUrlConnection.connectionVerified':
+    'Koneksi ke {provider} telah diverifikasi.',
+  'lumen.adminUrlConnection.disconnect': 'Putuskan koneksi',
+  'lumen.adminUrlConnection.disconnectConfirm':
+    'Putuskan koneksi ke {provider}?',
+  'lumen.adminUrlConnection.disconnectWithScans':
+    'Putuskan koneksi ke {provider} dan hentikan pemindaian pustaka berikutnya?',
+  'lumen.adminUrlConnection.disconnected':
+    'Koneksi ke {provider} telah diputus.',
+  'lumen.adminUrlConnection.enableLibraryScan': 'Aktifkan pemindaian pustaka',
+  'lumen.adminUrlConnection.keepConnection': 'Pertahankan koneksi',
+  'lumen.adminUrlConnection.loadFailure':
+    'Tidak dapat memuat koneksi {provider}.',
+  'lumen.adminUrlConnection.loadFailureTitle':
+    'Tidak dapat memuat pengaturan {provider}',
+  'lumen.adminUrlConnection.loading': 'Memuat pengaturan {provider}…',
+  'lumen.adminUrlConnection.pageTitle': 'Pengaturan {provider}',
+  'lumen.adminUrlConnection.password': 'Kata sandi',
+  'lumen.adminUrlConnection.saveChanges': 'Simpan perubahan',
+  'lumen.adminUrlConnection.savedCredential': 'Kredensial tersimpan',
+  'lumen.adminUrlConnection.sectionTitle': 'Koneksi {provider}',
+  'lumen.adminUrlConnection.serverUrl': 'URL server',
+  'lumen.adminUrlConnection.settingsSaved':
+    'Pengaturan {provider} berhasil disimpan.',
+  'lumen.adminUrlConnection.testConnection': 'Uji koneksi',
+  'lumen.adminUrlConnection.username': 'Nama pengguna',
+  'lumen.adminUsers.allUsers': 'Semua pengguna',
+  'lumen.adminUsers.ascending': 'Menaik',
+  'lumen.adminUsers.backToAccount': 'Administrasi',
+  'lumen.adminUsers.cancel': 'Batal',
+  'lumen.adminUsers.createFailure': 'Tidak dapat membuat akun.',
+  'lumen.adminUsers.createConfirmFailure':
+    'Server tidak mengonfirmasi pembuatan akun baru. Biarkan formulir ini terbuka, lalu coba lagi.',
+  'lumen.adminUsers.createLocalUser': 'Buat pengguna lokal',
+  'lumen.adminUsers.createUser': 'Buat pengguna',
+  'lumen.adminUsers.created': '{name} berhasil dibuat.',
+  'lumen.adminUsers.creating': 'Membuat…',
+  'lumen.adminUsers.deleteFailure': 'Tidak dapat menghapus akun.',
+  'lumen.adminUsers.deleteConfirmFailure':
+    'Server tidak mengonfirmasi penghapusan akun ini. Biarkan dialog ini terbuka, lalu coba lagi.',
+  'lumen.adminUsers.deleteTitle': 'Hapus {name}?',
+  'lumen.adminUsers.deleteUser': 'Hapus pengguna',
+  'lumen.adminUsers.deleteWarning':
+    'Akun dan riwayat permintaannya akan dihapus secara permanen.',
+  'lumen.adminUsers.deleted': '{name} berhasil dihapus.',
+  'lumen.adminUsers.descending': 'Menurun',
+  'lumen.adminUsers.editProfile': 'Edit profil',
+  'lumen.adminUsers.email': 'Email',
+  'lumen.adminUsers.emailRequired': 'Masukkan alamat email.',
+  'lumen.adminUsers.emailSetupLink':
+    'Kirim tautan untuk membuat kata sandi lewat email',
+  'lumen.adminUsers.empty':
+    'Tidak ada pengguna yang cocok dengan pencarian ini.',
+  'lumen.adminUsers.episodeQueue': 'Antrean episode',
+  'lumen.adminUsers.importUsers': 'Impor pengguna {provider}',
+  'lumen.adminUsers.invalidUserId': 'ID pengguna tidak valid.',
+  'lumen.adminUsers.keepUser': 'Pertahankan pengguna',
+  'lumen.adminUsers.linkedAccounts': 'Akun tertaut',
+  'lumen.adminUsers.loading': 'Memuat pengguna…',
+  'lumen.adminUsers.manage': 'Kelola',
+  'lumen.adminUsers.manageUser': 'Kelola {name}',
+  'lumen.adminUsers.maturityLimits': 'Batas usia',
+  'lumen.adminUsers.mediaCategories': 'Kategori media',
+  'lumen.adminUsers.nextPage': 'Halaman berikutnya',
+  'lumen.adminUsers.notificationSettings': 'Pengaturan notifikasi',
+  'lumen.adminUsers.notificationsLoading': 'Memuat pengaturan notifikasi…',
+  'lumen.adminUsers.page': 'Halaman {page}',
+  'lumen.adminUsers.password': 'Kata sandi',
+  'lumen.adminUsers.permissions': 'Izin',
+  'lumen.adminUsers.previousPage': 'Halaman sebelumnya',
+  'lumen.adminUsers.profile': 'profil',
+  'lumen.adminUsers.profileLoading': 'Memuat profil…',
+  'lumen.adminUsers.profileSaveFailure': 'Profil tidak dapat disimpan.',
+  'lumen.adminUsers.profileSaved': 'Profil disimpan.',
+  'lumen.adminUsers.refresh': 'Muat ulang',
+  'lumen.adminUsers.requestCount': '{count} permintaan',
+  'lumen.adminUsers.requestCount.zero': '{count} permintaan',
+  'lumen.adminUsers.requestCount.one': '{count} permintaan',
+  'lumen.adminUsers.requestCount.two': '{count} permintaan',
+  'lumen.adminUsers.requestCount.few': '{count} permintaan',
+  'lumen.adminUsers.requestCount.many': '{count} permintaan',
+  'lumen.adminUsers.requestCount.other': '{count} permintaan',
+  'lumen.adminUsers.requestQuotas': 'Kuota permintaan',
+  'lumen.adminUsers.requests': 'Permintaan',
+  'lumen.adminUsers.role.administrator': 'Administrator',
+  'lumen.adminUsers.role.member': 'Anggota',
+  'lumen.adminUsers.role.owner': 'Pemilik',
+  'lumen.adminUsers.role.userManager': 'Pengelola pengguna',
+  'lumen.adminUsers.saveProfile': 'Simpan profil',
+  'lumen.adminUsers.search': 'Cari',
+  'lumen.adminUsers.searchUsers': 'Cari pengguna',
+  'lumen.adminUsers.setLocalPassword': 'Atur kata sandi lokal',
+  'lumen.adminUsers.setupLinkRequirement':
+    'Tautan penyiapan memerlukan URL aplikasi dan notifikasi email.',
+  'lumen.adminUsers.signInLinks': 'Tautan masuk',
+  'lumen.adminUsers.sort.created': 'Tanggal ditambahkan',
+  'lumen.adminUsers.sort.displayname': 'Nama',
+  'lumen.adminUsers.sort.requests': 'Jumlah permintaan',
+  'lumen.adminUsers.sort.role': 'Peran',
+  'lumen.adminUsers.sort.updated': 'Terakhir diperbarui',
+  'lumen.adminUsers.sort.usertype': 'Jenis akun',
+  'lumen.adminUsers.sortBy': 'Urutkan berdasarkan',
+  'lumen.adminUsers.sortDirection': 'Arah pengurutan',
+  'lumen.adminUsers.title': 'Pengguna',
+  'lumen.adminUsers.tvRequestAccess': 'Akses untuk meminta serial',
+  'lumen.adminUsers.username': 'Nama pengguna',
+  'lumen.adminUsers.usernameRequired': 'Masukkan nama pengguna.',
+  'lumen.adminUsers.users': 'pengguna',
+  'lumen.adminUsers.viewRequests': 'Lihat permintaan {name}',
+  'lumen.adminUsers.viewWatchlist': 'Lihat daftar tontonan {name}',
+  'lumen.adminUsers.watchlist': 'Daftar tontonan',
+  'lumen.associations.allRelationships': 'Semua keterkaitan',
+  'lumen.associations.backToDetails': 'Kembali ke detail',
+  'lumen.associations.collectionPartial':
+    'Beberapa item koleksi tidak dapat diperiksa. Coba lagi.',
+  'lumen.associations.collectionPartialTitle':
+    'Beberapa keterkaitan tidak dapat dimuat.',
+  'lumen.associations.collectionTitle': 'Keterkaitan koleksi',
+  'lumen.associations.collectionWhat': 'keterkaitan koleksi',
+  'lumen.associations.edge.recommended': 'Direkomendasikan',
+  'lumen.associations.edge.sharedGenre': 'Genre yang sama',
+  'lumen.associations.edge.sharedPerson': 'Orang yang sama',
+  'lumen.associations.edge.similar': 'Serupa',
+  'lumen.associations.empty': 'Tidak ada keterkaitan yang ditemukan.',
+  'lumen.associations.graph': 'Graf',
+  'lumen.associations.graphFor': 'Keterkaitan untuk {title}',
+  'lumen.associations.graphRegion': 'Graf keterkaitan',
+  'lumen.associations.invalidTitle': 'Judul keterkaitan tidak valid.',
+  'lumen.associations.list': 'Daftar',
+  'lumen.associations.loadError': 'Keterkaitan tidak dapat dimuat. Coba lagi.',
+  'lumen.associations.loadFailed': 'Keterkaitan tidak dapat dimuat',
+  'lumen.associations.loading': 'Memuat keterkaitan…',
+  'lumen.associations.reason.alsoByAuthor': 'Karya lain oleh {authorName}',
+  'lumen.associations.reason.nearbyListenerOverlap':
+    'Sebagian pendengar di sekitar sama',
+  'lumen.associations.reason.oftenRecommended':
+    'Sering direkomendasikan bersama judul ini',
+  'lumen.associations.reason.personAlsoMakesMusic':
+    '{personName} juga berkarya di bidang musik',
+  'lumen.associations.reason.personAppearsInThis':
+    '{personName} tampil di judul ini',
+  'lumen.associations.reason.personConnectedToThis':
+    '{personName} terkait dengan judul ini',
+  'lumen.associations.reason.personScoredThis':
+    '{personName} menggubah musik untuk judul ini',
+  'lumen.associations.reason.personWorkedOnSound':
+    '{personName} mengerjakan tata suara',
+  'lumen.associations.reason.personWorkedOnThis':
+    '{personName} ikut mengerjakan judul ini',
+  'lumen.associations.reason.sameAuthor': 'Penulis yang sama',
+  'lumen.associations.reason.sharesGenre': 'Sama-sama bergenre {genre}',
+  'lumen.associations.reason.similarArtist': 'Artis serupa',
+  'lumen.associations.reason.similarToneAudience': 'Nuansa dan audiens serupa',
+  'lumen.associations.relationship': 'Hubungan',
+  'lumen.associations.selectNode':
+    'Pilih simpul untuk melihat alasan keterkaitannya.',
+  'lumen.associations.title': 'Keterkaitan',
+  'lumen.associations.titleFor': 'Keterkaitan untuk {title}',
+  'lumen.associations.view': 'Tampilan keterkaitan',
+  'lumen.associations.what': 'keterkaitan',
+  'lumen.automaticBlocklist.confirmFailure':
+    'Tidak dapat mengonfirmasi pengaturan daftar blokir yang tersimpan.',
+  'lumen.automaticBlocklist.findKeywords': 'Cari kata kunci daftar blokir',
+  'lumen.automaticBlocklist.genreId': 'Genre #{id}',
+  'lumen.automaticBlocklist.genres': 'genre',
+  'lumen.automaticBlocklist.keywordHelp':
+    'Masukkan maksimal 100 ID, pisahkan dengan koma.',
+  'lumen.automaticBlocklist.keywordSearch': 'Cari kata kunci daftar blokir',
+  'lumen.automaticBlocklist.keywords': 'ID kata kunci TMDB dalam daftar blokir',
+  'lumen.automaticBlocklist.loading':
+    'Memuat pengaturan daftar blokir otomatis…',
+  'lumen.automaticBlocklist.movieGenres': 'Genre film dalam daftar blokir',
+  'lumen.automaticBlocklist.pageLimit':
+    'Batas halaman per tag atau genre dalam daftar blokir',
+  'lumen.automaticBlocklist.pageLimitHelp':
+    'Masukkan bilangan bulat dari 0 hingga 250.',
+  'lumen.automaticBlocklist.save': 'Simpan pengaturan daftar blokir otomatis',
+  'lumen.automaticBlocklist.saveFailure':
+    'Tidak dapat menyimpan pengaturan daftar blokir otomatis.',
+  'lumen.automaticBlocklist.saved':
+    'Pengaturan daftar blokir otomatis tersimpan.',
+  'lumen.automaticBlocklist.settings': 'pengaturan daftar blokir otomatis',
+  'lumen.automaticBlocklist.title': 'Daftar blokir otomatis',
+  'lumen.automaticBlocklist.tvGenres': 'Genre serial TV dalam daftar blokir',
+  'lumen.blocklist.action.add': 'Tambahkan ke daftar blokir',
+  'lumen.blocklist.action.addBody':
+    'Permintaan baru untuk “{title}” akan diblokir.',
+  'lumen.blocklist.action.addQuestion': 'Tambahkan ke daftar blokir?',
+  'lumen.blocklist.action.added': 'Judul ditambahkan ke daftar blokir.',
+  'lumen.blocklist.action.changeUnconfirmed':
+    'Tidak dapat mengonfirmasi perubahan daftar blokir. Judul akan dimuat ulang.',
+  'lumen.blocklist.action.fallbackTitle': 'Judul ini',
+  'lumen.blocklist.action.remove': 'Hapus dari daftar blokir',
+  'lumen.blocklist.action.removeBody':
+    '“{title}” bisa diminta lagi setelah dihapus dari daftar blokir.',
+  'lumen.blocklist.action.removeQuestion': 'Hapus dari daftar blokir?',
+  'lumen.blocklist.action.removed': 'Judul dihapus dari daftar blokir.',
+  'lumen.blocklist.action.retryCheck': 'Periksa ulang daftar blokir',
+  'lumen.blocklist.confirmRemove': 'Hapus dari daftar blokir',
+  'lumen.blocklist.label.filter': 'Sumber',
+  'lumen.blocklist.label.mediaType': 'Jenis media',
+  'lumen.blocklist.label.sort': 'Urutkan berdasarkan',
+  'lumen.blocklist.label.sortDirection': 'Arah pengurutan',
+  'lumen.blocklist.label.timeFrame': 'Rentang waktu',
+  'lumen.blocklist.loading': 'Memuat daftar blokir…',
+  'lumen.blocklist.media.book': 'Buku',
+  'lumen.blocklist.media.comic': 'Komik',
+  'lumen.blocklist.media.magazine': 'Majalah',
+  'lumen.blocklist.media.movie': 'Film',
+  'lumen.blocklist.media.music': 'Musik',
+  'lumen.blocklist.media.tv': 'Serial',
+  'lumen.blocklist.nextPage': 'Halaman berikutnya',
+  'lumen.blocklist.noMatches':
+    'Tidak ada entri yang cocok dengan tampilan ini.',
+  'lumen.blocklist.option.filter.all': 'Semua sumber',
+  'lumen.blocklist.option.filter.blocklistedGenres':
+    'Otomatis berdasarkan genre',
+  'lumen.blocklist.option.filter.blocklistedTags': 'Otomatis berdasarkan tag',
+  'lumen.blocklist.option.filter.manual': 'Manual',
+  'lumen.blocklist.option.mediaType.all': 'Semua media',
+  'lumen.blocklist.option.mediaType.book': 'Buku',
+  'lumen.blocklist.option.mediaType.comic': 'Komik',
+  'lumen.blocklist.option.mediaType.magazine': 'Majalah',
+  'lumen.blocklist.option.mediaType.movie': 'Film',
+  'lumen.blocklist.option.mediaType.music': 'Musik',
+  'lumen.blocklist.option.mediaType.tv': 'Serial',
+  'lumen.blocklist.option.sort.date': 'Tanggal ditambahkan',
+  'lumen.blocklist.option.sort.mediaType': 'Jenis media',
+  'lumen.blocklist.option.sort.title': 'Judul',
+  'lumen.blocklist.option.sortDirection.asc': 'Menaik',
+  'lumen.blocklist.option.sortDirection.desc': 'Menurun',
+  'lumen.blocklist.option.timeFrame.14d': '14 hari terakhir',
+  'lumen.blocklist.option.timeFrame.30d': '30 hari terakhir',
+  'lumen.blocklist.option.timeFrame.6m': '6 bulan terakhir',
+  'lumen.blocklist.option.timeFrame.7d': '7 hari terakhir',
+  'lumen.blocklist.option.timeFrame.all': 'Kapan saja',
+  'lumen.blocklist.page': 'Halaman {page}',
+  'lumen.blocklist.pages': 'Halaman daftar blokir',
+  'lumen.blocklist.previousPage': 'Halaman sebelumnya',
+  'lumen.blocklist.removalUnconfirmed':
+    'Penghapusan tidak dapat dikonfirmasi. Periksa daftar blokir sebelum mencoba lagi.',
+  'lumen.blocklist.remove': 'Hapus',
+  'lumen.blocklist.removeBody': 'Item ini bisa diminta lagi setelah dihapus.',
+  'lumen.blocklist.removeBodyTitle':
+    '“{title}” bisa diminta lagi setelah dihapus.',
+  'lumen.blocklist.removeEntry': 'Hapus {title} dari daftar blokir',
+  'lumen.blocklist.removeQuestion': 'Hapus dari daftar blokir?',
+  'lumen.blocklist.removed': 'Dihapus dari daftar blokir.',
+  'lumen.blocklist.search': 'Cari',
+  'lumen.blocklist.searchLabel': 'Cari di daftar blokir',
+  'lumen.blocklist.searchPlaceholder': 'Cari di daftar blokir',
+  'lumen.blocklist.serviceName': 'daftar blokir',
+  'lumen.blocklist.source.genres': 'Otomatis berdasarkan genre',
+  'lumen.blocklist.source.manual': 'Manual',
+  'lumen.blocklist.source.tags': 'Otomatis berdasarkan tag',
+  'lumen.blocklist.title': 'Daftar blokir',
+  'lumen.bookDetail.allNarrationsOwned':
+    'Semua versi narasi yang bisa diminta sudah ada di pustaka atau sedang diproses.',
+  'lumen.bookDetail.anyEnglishNarrator': 'Narator bahasa Inggris mana saja',
+  'lumen.bookDetail.approveFailed': 'Permintaan tidak dapat disetujui',
+  'lumen.bookDetail.approveRequest': 'Setujui permintaan',
+  'lumen.bookDetail.approving': 'Menyetujui…',
+  'lumen.bookDetail.audiobook': 'Buku audio',
+  'lumen.bookDetail.audiobookOnly':
+    'ChaptarrNG hanya mengenali buku ini dalam format buku audio.',
+  'lumen.bookDetail.bestUnabridgedRecording':
+    'Kami akan mengambil rekaman utuh terbaik yang tersedia.',
+  'lumen.bookDetail.blocklisted': 'Masuk daftar blokir',
+  'lumen.bookDetail.cannotRequestYet': 'Belum bisa diminta',
+  'lumen.bookDetail.chooseAdditionalNarrator':
+    'Anda sudah punya buku audio ini. Pilih narator lain untuk menambahkan salinan terpisah tanpa mengganti salinan yang sudah ada.',
+  'lumen.bookDetail.chooseNarrator': 'Pilih narator',
+  'lumen.bookDetail.detailsUnknown': 'Detail belum diketahui',
+  'lumen.bookDetail.ebook': 'Buku elektronik',
+  'lumen.bookDetail.ebookFormatHelp': 'EPUB, kompatibel dengan Kindle',
+  'lumen.bookDetail.ebookInAudiobookshelf':
+    'Buku elektronik akan tersedia di Audiobookshelf dalam format EPUB, siap dibaca atau dikirim ke Kindle Anda.',
+  'lumen.bookDetail.englishRecordingOne': '{count} rekaman berbahasa Inggris',
+  'lumen.bookDetail.englishRecordings': '{count} rekaman berbahasa Inggris',
+  'lumen.bookDetail.fastestRecording':
+    'Opsi tercepat. Kami akan mengambil salinan terbaik yang kami temukan.',
+  'lumen.bookDetail.firstPublished': 'Pertama kali terbit',
+  'lumen.bookDetail.followNewReleases': 'Ikuti terbitan baru',
+  'lumen.bookDetail.fullCast': 'Narasi dengan pemeran lengkap',
+  'lumen.bookDetail.inYourLibrary': 'Ada di pustaka Anda',
+  'lumen.bookDetail.listenDuration': 'Durasi audio: {duration}',
+  'lumen.bookDetail.listenInAudiobookshelf': 'Dengarkan di Audiobookshelf',
+  'lumen.bookDetail.listeningTime': 'Durasi audio',
+  'lumen.bookDetail.lookingUpRecordings': 'Mencari rekaman…',
+  'lumen.bookDetail.narrationCount': '{count} versi narasi{duration}',
+  'lumen.bookDetail.narrationCountOne': '{count} versi narasi{duration}',
+  'lumen.bookDetail.narrations': 'Pilihan narasi',
+  'lumen.bookDetail.narrator': 'Narator',
+  'lumen.bookDetail.narratorLoadError':
+    'Tidak dapat memuat daftar narator ({error}). Anda tetap bisa meminta rekaman terbaik yang tersedia.',
+  'lumen.bookDetail.narratorNotListed': 'Narator tidak tercantum',
+  'lumen.bookDetail.noEbookEdition': 'Edisi buku elektronik tidak ditemukan',
+  'lumen.bookDetail.noEnglishNarrations':
+    'Tidak ditemukan rekaman berbahasa Inggris yang mencantumkan narator. Jika Anda mengajukan permintaan, Anda akan mendapat rekaman berbahasa Inggris terbaik yang tersedia.',
+  'lumen.bookDetail.noNarratorDetails':
+    'Entri ini tidak mencantumkan narator. Jika Anda mengajukan permintaan, Anda akan mendapat rekaman berbahasa Inggris terbaik yang tersedia.',
+  'lumen.bookDetail.openLibrary': 'Open Library',
+  'lumen.bookDetail.playsInAudiobookshelf': 'Dapat diputar di Audiobookshelf',
+  'lumen.bookDetail.readInAudiobookshelf': 'Baca di Audiobookshelf',
+  'lumen.bookDetail.recommended': 'Direkomendasikan',
+  'lumen.bookDetail.requestAnotherNarrator': 'Minta narator lain · {narrator}',
+  'lumen.bookDetail.requestApproved': 'Permintaan disetujui',
+  'lumen.bookDetail.requestAudiobook': 'Minta buku audio',
+  'lumen.bookDetail.requestEbook': 'Minta buku elektronik',
+  'lumen.bookDetail.requestFailed': 'Permintaan gagal',
+  'lumen.bookDetail.requestNarrator': 'Minta · {narrator}',
+  'lumen.bookDetail.requested': 'Permintaan diajukan untuk {title} · {format}',
+  'lumen.bookDetail.requestedSeparateCopy':
+    'Permintaan diajukan untuk {title} · {narrator}. Rekaman ini akan ditambahkan sebagai salinan terpisah.',
+  'lumen.bookDetail.requestedStatus': 'Sudah diminta',
+  'lumen.bookDetail.seeAudiobook': 'Lihat buku audio',
+  'lumen.bookDetail.series': 'Seri',
+  'lumen.bookDetail.subjects': 'Topik',
+  'lumen.bookDetail.thisBook': 'buku ini',
+  'lumen.bookSeries.allFormats': 'Semua format',
+  'lumen.bookSeries.approve': 'Setujui',
+  'lumen.bookSeries.audiobooks': 'Buku audio',
+  'lumen.bookSeries.backToRequests': 'Kembali ke Permintaan',
+  'lumen.bookSeries.catalog': 'Katalog',
+  'lumen.bookSeries.catalogLoadFailed': 'Tidak dapat memuat katalog seri buku',
+  'lumen.bookSeries.catalogLoading': 'Memuat katalog seri buku…',
+  'lumen.bookSeries.catalogTitle': 'Katalog seri buku',
+  'lumen.bookSeries.catalogTruncated':
+    'Pencarian kecocokan hanya dapat dilakukan pada sebagian katalog ini.',
+  'lumen.bookSeries.catalogWhat': 'katalog seri buku',
+  'lumen.bookSeries.decline': 'Tolak',
+  'lumen.bookSeries.destinationUnavailable':
+    'Layanan tujuan semula tidak tersedia.',
+  'lumen.bookSeries.disabled': 'Pencarian seri buku dinonaktifkan.',
+  'lumen.bookSeries.ebooks': 'Buku elektronik',
+  'lumen.bookSeries.findTitle': 'Cari seri buku',
+  'lumen.bookSeries.format': 'Format',
+  'lumen.bookSeries.goodreadsMonitoringNote':
+    'Pemantauan Goodreads mencakup semua buku yang tertaut karena buku utama tidak ditandai.',
+  'lumen.bookSeries.includeExtras': 'Sertakan buku pendamping dan tambahan',
+  'lumen.bookSeries.includesExtras': 'Termasuk buku tambahan',
+  'lumen.bookSeries.invalidCatalogLink':
+    'Tautan katalog serial tidak lengkap atau tidak valid.',
+  'lumen.bookSeries.library': 'Perpustakaan',
+  'lumen.bookSeries.manageSeriesIn': 'Kelola serial di {service}',
+  'lumen.bookSeries.matchUnavailable': 'Pencocokan tidak tersedia',
+  'lumen.bookSeries.monitorRequestFailed':
+    'Tidak dapat mengajukan permintaan pemantauan serial.',
+  'lumen.bookSeries.monitoring': 'Pemantauan serial',
+  'lumen.bookSeries.monitoringDescription':
+    'Ajukan pemantauan berkelanjutan untuk buku yang sudah ada dan yang akan ditambahkan ke katalog ini. Persetujuan mungkin diperlukan.',
+  'lumen.bookSeries.monitoringLoadFailed':
+    'Tidak dapat memuat pemantauan serial',
+  'lumen.bookSeries.monitoringStatus': 'Status pemantauan: {status}',
+  'lumen.bookSeries.monitoringUnsupported':
+    'Layanan buku ini tidak mendukung pemantauan serial.',
+  'lumen.bookSeries.multipleMatches': 'Beberapa kemungkinan kecocokan',
+  'lumen.bookSeries.noBooksPreview': 'Tidak ada buku dalam pratinjau ini.',
+  'lumen.bookSeries.noMatch': 'Tidak ada kecocokan',
+  'lumen.bookSeries.noRequests': 'Tidak ada permintaan serial buku.',
+  'lumen.bookSeries.noResults': 'Tidak ada serial yang ditemukan.',
+  'lumen.bookSeries.open': 'Buka',
+  'lumen.bookSeries.openFromTitle': 'Buka {title} dari {service}',
+  'lumen.bookSeries.partial':
+    'Pencarian tidak dapat dilakukan di beberapa layanan buku.',
+  'lumen.bookSeries.primaryBooksOnly': 'Hanya buku utama',
+  'lumen.bookSeries.requestMonitoring': 'Ajukan pemantauan',
+  'lumen.bookSeries.requests': 'Permintaan serial buku',
+  'lumen.bookSeries.requestsLoadFailed':
+    'Tidak dapat memuat permintaan serial buku',
+  'lumen.bookSeries.requestsLoading': 'Memuat permintaan serial buku…',
+  'lumen.bookSeries.requestsWhat': 'permintaan serial buku',
+  'lumen.bookSeries.retry': 'Coba lagi',
+  'lumen.bookSeries.search': 'Cari serial',
+  'lumen.bookSeries.searchLoadFailed':
+    'Tidak dapat memuat pencarian serial buku',
+  'lumen.bookSeries.searchUnavailable': 'Pencarian serial tidak tersedia.',
+  'lumen.bookSeries.searchWhat': 'pencarian serial buku',
+  'lumen.bookSeries.searching': 'Mencari serial…',
+  'lumen.bookSeries.seriesEntryCount': '{count} entri serial',
+  'lumen.bookSeries.seriesName': 'Nama serial',
+  'lumen.bookSeries.status.active': 'Aktif',
+  'lumen.bookSeries.status.declined': 'Ditolak',
+  'lumen.bookSeries.status.failed': 'Gagal',
+  'lumen.bookSeries.status.pending': 'Tertunda',
+  'lumen.bookSeries.status.stopped': 'Dihentikan',
+  'lumen.bookSeries.stopMonitoring': 'Hentikan pemantauan',
+  'lumen.bookSeries.stoppingKeepsBooks':
+    'Buku yang sudah ditambahkan ke layanan tetap tersedia saat pemantauan dihentikan.',
+  'lumen.bookSeries.truncated':
+    'Sebagian hasil tidak ditampilkan. Coba judul yang lebih spesifik.',
+  'lumen.bookSeries.unsupported':
+    'Tidak ada layanan yang dikonfigurasi yang mendukung pencarian serial buku.',
+  'lumen.bookSeries.updateFailed': 'Gagal memperbarui pemantauan serial.',
+  'lumen.bookSeries.viewBook': 'Lihat buku',
+  'lumen.seriesNarrators.collect': 'Koleksi dengan narasi {narrator}',
+  'lumen.seriesNarrators.complete': 'Koleksi lengkap',
+  'lumen.seriesNarrators.covered': '{covered} dari {total} volume',
+  'lumen.seriesNarrators.description':
+    'Bandingkan volume yang tersedia untuk tiap narator, lalu ikuti narator atau pilih versi narasi yang ingin diutamakan.',
+  'lumen.seriesNarrators.follow': 'Ikuti {narrator}',
+  'lumen.seriesNarrators.fullCast': 'Pemeran lengkap',
+  'lumen.seriesNarrators.heading': 'Koleksi serial ini dengan satu narator',
+  'lumen.seriesNarrators.loadFailed': 'Gagal memuat perbandingan narator.',
+  'lumen.seriesNarrators.missing': '{count} volume belum tersedia',
+  'lumen.seriesNarrators.otherPerformance':
+    '{count} volume hanya tersedia dengan narator lain',
+  'lumen.seriesNarrators.owned': '{count} volume sudah dimiliki',
+  'lumen.seriesNarrators.saveFailed': 'Gagal menyimpan preferensi narator.',
+  'lumen.seriesNarrators.saved':
+    'Serial ini kini mengutamakan narasi {narrator}.',
+  'lumen.seriesNarrators.waitOrPrefer':
+    'Anda bisa menunggu volume yang belum tersedia dalam versi narasi ini atau memilih narator lain untuk volume tersebut.',
+  'lumen.seriesNarrators.what': 'perbandingan narator',
+  'lumen.books.all': 'Semua',
+  'lumen.books.audiobookNarratorNote':
+    'Durasi yang ditampilkan adalah durasi rekaman lengkap tanpa pemangkasan. Buka buku untuk memilih narator.',
+  'lumen.books.audiobookRequestNote':
+    'Permintaan langsung diproses dengan rekaman terbaik yang tersedia.',
+  'lumen.books.audiobooks': 'Buku audio',
+  'lumen.books.bookSeries': 'Serial buku',
+  'lumen.books.books': 'Buku',
+  'lumen.books.clearBookSearch': 'Kosongkan pencarian buku',
+  'lumen.books.clearSubject': 'Hapus filter topik',
+  'lumen.books.discoverySearch': 'Pencarian buku baru',
+  'lumen.books.ebookNote':
+    'Buku digital tersedia dalam format EPUB, siap dikirim lewat Send to Kindle.',
+  'lumen.books.ebooks': 'Buku digital',
+  'lumen.books.filter.author': 'Penulis',
+  'lumen.books.filter.firstPublishYear': 'Tahun terbit pertama',
+  'lumen.books.filter.firstPublishYearHint': 'Empat digit atau before-1970',
+  'lumen.books.filter.language': 'Kode bahasa buku',
+  'lumen.books.filter.languageHint': 'Kode tiga huruf, misalnya eng',
+  'lumen.books.filter.minimumRating': 'Rating minimum buku',
+  'lumen.books.filter.narrator': 'Narator',
+  'lumen.books.filter.ratingHint':
+    '1 hingga 5 bintang, dengan kelipatan setengah bintang',
+  'lumen.books.filter.title': 'Judul',
+  'lumen.books.findSeries': 'Cari seri buku',
+  'lumen.books.format': 'Format',
+  'lumen.books.genre.biography': 'Biografi',
+  'lumen.books.genre.business': 'Bisnis',
+  'lumen.books.genre.fantasy': 'Fantasi',
+  'lumen.books.genre.historical-fiction': 'Fiksi sejarah',
+  'lumen.books.genre.history': 'Sejarah',
+  'lumen.books.genre.horror': 'Horor',
+  'lumen.books.genre.mystery': 'Misteri',
+  'lumen.books.genre.poetry': 'Puisi',
+  'lumen.books.genre.romance': 'Romansa',
+  'lumen.books.genre.science-fiction': 'Fiksi ilmiah',
+  'lumen.books.genre.thriller': 'Thriller',
+  'lumen.books.genre.young-adult': 'Remaja',
+  'lumen.books.genreSortHeading': '{count} genre · {catalog} — {sort}',
+  'lumen.books.headingSort.fewestEditionsHeading': 'Edisi paling sedikit',
+  'lumen.books.headingSort.leastPopularHeading': 'Paling tidak populer',
+  'lumen.books.headingSort.lowestRatedHeading': 'Penilaian terendah',
+  'lumen.books.headingSort.mostEditionsHeading': 'Edisi terbanyak',
+  'lumen.books.headingSort.new': 'Baru',
+  'lumen.books.headingSort.oldest': 'Terlama',
+  'lumen.books.headingSort.popular': 'Populer',
+  'lumen.books.headingSort.random': 'Acak',
+  'lumen.books.headingSort.topRated': 'Penilaian tertinggi',
+  'lumen.books.headingSort.trending': 'Sedang tren',
+  'lumen.books.inLibrary': 'Ada di pustaka',
+  'lumen.books.inYourLibrary': 'Ada di pustaka Anda',
+  'lumen.books.library': 'Pustaka',
+  'lumen.books.libraryCheckIncomplete': 'Pemeriksaan pustaka belum tuntas',
+  'lumen.books.libraryCheckLimit':
+    'Pustaka melebihi batas pemeriksaan. Hasil untuk filter “Belum ada” disembunyikan agar buku yang sudah dimiliki tidak salah ditandai.',
+  'lumen.books.libraryCheckRetry':
+    'Muat ulang halaman untuk mencoba memeriksa pustaka lagi.',
+  'lumen.books.libraryCheckUnavailable': 'Pustaka tidak dapat diperiksa',
+  'lumen.books.libraryStatusUnknown':
+    'Beberapa buku di halaman ini disembunyikan karena belum dapat dipastikan apakah buku tersebut ada di pustaka. Pilih “Semua” untuk melihatnya.',
+  'lumen.books.loadError': 'Tidak dapat memuat buku',
+  'lumen.books.loadMoreBooks': 'Muat lebih banyak buku',
+  'lumen.books.loadMoreError': 'Tidak dapat memuat hasil lainnya.',
+  'lumen.books.loadingMore': 'Memuat lebih banyak…',
+  'lumen.books.newReleases': 'Rilisan baru',
+  'lumen.books.noFormatInLibrary': 'Tidak ada {format} di pustaka ini.',
+  'lumen.books.noMatches': 'Tidak ada buku yang cocok dengan tampilan ini.',
+  'lumen.books.notYet': 'Belum',
+  'lumen.books.overview': 'Ringkasan',
+  'lumen.books.recommendations': 'Rekomendasi buku',
+  'lumen.books.retry': 'Coba lagi',
+  'lumen.books.rowLoadError': 'Baris ini tidak dapat dimuat',
+  'lumen.books.search': 'Cari {catalog}…',
+  'lumen.books.searchAudiobooks': 'buku audio dan narator',
+  'lumen.books.searchBooks': 'buku dan penulis',
+  'lumen.books.searchBooksButton': 'Cari buku',
+  'lumen.books.seeAll': 'Lihat semua',
+  'lumen.books.sort': 'Urutkan',
+  'lumen.books.sort.fewestEditions': 'Edisi paling sedikit',
+  'lumen.books.sort.leastPopular': 'Paling tidak populer',
+  'lumen.books.sort.lowestRated': 'Rating terendah',
+  'lumen.books.sort.mostEditions': 'Edisi terbanyak',
+  'lumen.books.sort.newest': 'Terbaru',
+  'lumen.books.sort.oldest': 'Terlama',
+  'lumen.books.sort.popular': 'Populer',
+  'lumen.books.sort.random': 'Acak',
+  'lumen.books.sort.rating': 'Rating',
+  'lumen.books.sort.trending': 'Sedang tren',
+  'lumen.books.sortBy': 'Urutkan berdasarkan…',
+  'lumen.books.topRated': 'Rating tertinggi',
+  'lumen.books.viewAllSeriesResults': 'Lihat semua hasil pencarian serial',
+  'lumen.browse.4k': '4K',
+  'lumen.browse.4kUnavailable': 'Penjelajahan konten 4K tidak tersedia',
+  'lumen.browse.all': 'Semua',
+  'lumen.browse.allLanguages': 'Semua bahasa',
+  'lumen.browse.allSoFar': 'Itu saja untuk saat ini',
+  'lumen.browse.any': 'Apa saja',
+  'lumen.browse.anyCountry': 'Semua negara',
+  'lumen.browse.anyNetwork': 'Semua jaringan',
+  'lumen.browse.anyRating': 'Semua rating',
+  'lumen.browse.anyStatus': 'Semua status',
+  'lumen.browse.applyFilters': 'Terapkan filter',
+  'lumen.browse.applyTitle': 'Terapkan judul',
+  'lumen.browse.availability': 'Ketersediaan',
+  'lumen.browse.availabilityQuality': 'Kualitas yang tersedia',
+  'lumen.browse.availabilitySettings': 'pengaturan ketersediaan',
+  'lumen.browse.browseBy': 'Jelajahi berdasarkan',
+  'lumen.browse.browseGenres': 'Jelajahi genre',
+  'lumen.browse.checkedPopular': '{count} {media} terpopuler telah diperiksa.',
+  'lumen.browse.clearFilters': 'Hapus filter Temukan',
+  'lumen.browse.filters': 'Filter',
+  'lumen.browse.filtersDone': 'Tampilkan hasil',
+  'lumen.browse.removeFilter': 'Hapus {name}',
+  'lumen.browse.notFilter': 'Selain {name}',
+  'lumen.browse.activeFilters': 'Filter aktif',
+  'lumen.filters.clearAll': 'Hapus semua',
+  'lumen.search.someSourcesFailed':
+    'Beberapa sumber tidak merespons ({sources}).',
+  'lumen.search.source.books': 'Buku',
+  'lumen.search.source.comics': 'Komik',
+  'lumen.search.source.titles': 'Film, serial, dan musik',
+  'lumen.search.source.some': 'beberapa penyedia',
+  'lumen.detail.moreActions': 'Tindakan lainnya',
+  'lumen.detail.more': 'Lainnya',
+  'lumen.detail.close': 'Tutup',
+  'lumen.detail.showMore': 'Tampilkan lebih banyak',
+  'lumen.detail.showLess': 'Tampilkan lebih sedikit',
+  'lumen.account.jumpTo': 'Langsung ke',
+  'lumen.account.importLists': 'Impor daftar',
+  'lumen.me.importLists': 'Impor daftar',
+  'lumen.me.importListsHelp':
+    'Daftar tontonan IMDb serta rak buku Goodreads dan Hardcover',
+  'lumen.music.player.hearth': 'Aplikasi Hearth',
+  'lumen.music.player.hearthHelp':
+    'Membukanya di aplikasi Hearth di ponsel ini.',
+  'lumen.music.backToDiscover': 'Kembali ke Temukan',
+  'lumen.adminSettings.musicAppsTitle': 'Aplikasi musik',
+  'lumen.adminSettings.musicAppsHelp':
+    'Aplikasi yang dapat dipilih pengguna saat menekan Putar pada musik. Aurral hanya tersedia jika layanannya sudah dikonfigurasi, sedangkan Hearth hanya tersedia di ponsel Android. Jika tidak ada aplikasi yang diaktifkan, tombol Putar dinonaktifkan, tetapi cuplikan lagu tetap tersedia.',
+  'lumen.adminSettings.musicDefaultApp': 'Aplikasi bawaan',
+  'lumen.adminSettings.youPageTitle': 'Halaman Anda',
+  'lumen.adminSettings.youPageHelp':
+    'Mengatur apa yang dilihat pengguna nonadmin di halaman Anda. Admin selalu dapat melihat semuanya agar tidak kehilangan akses. Jika suatu pengaturan disembunyikan, pilihan masing-masing pengguna tetap berlaku, atau nilai bawaan digunakan jika belum ada pilihan.',
+  'lumen.adminSettings.youPageHide': 'Sembunyikan halaman Anda',
+  'lumen.adminSettings.youPageHideHelp':
+    'Menyembunyikan tab Anda di ponsel. Profil saya dan Keluar tetap tersedia di menu.',
+  'lumen.adminSettings.youPageShow': 'Tampilkan {section}',
+  'lumen.podcasts.followingFilter': 'Mengikuti',
+  'lumen.podcasts.filterAll': 'Semua',
+  'lumen.podcasts.filterFollowing': 'Mengikuti',
+  'lumen.podcasts.filterNotFollowing': 'Tidak mengikuti',
+  'lumen.podcasts.noneFollowed': 'Anda belum mengikuti satu pun podcast ini.',
+  'lumen.podcasts.allFollowed': 'Anda sudah mengikuti semua acara di sini.',
+  'lumen.browse.clearNetwork': 'Hapus filter jaringan {name}',
+  'lumen.browse.clearStudio': 'Hapus filter studio {name}',
+  'lumen.browse.clearSubjectTags': 'Hapus tag topik',
+  'lumen.browse.contentRating': 'Klasifikasi usia',
+  'lumen.browse.countries': 'negara',
+  'lumen.browse.countryOfOrigin': 'Negara asal',
+  'lumen.browse.excludeStatus': 'Kecualikan status',
+  'lumen.browse.excludeStudio': 'Kecualikan studio',
+  'lumen.browse.filterByTitle': 'Filter berdasarkan judul',
+  'lumen.browse.follow': 'Ikuti {name}',
+  'lumen.browse.genreArtwork': 'ilustrasi genre',
+  'lumen.browse.genres': 'genre',
+  'lumen.browse.hd': 'HD',
+  'lumen.browse.libraryOrder': 'Urutan pustaka',
+  'lumen.browse.loadFailed': 'Tidak dapat memuat {what}',
+  'lumen.browse.loadMoreFailure': 'Tidak dapat memuat hasil lainnya.',
+  'lumen.browse.loadingMore': 'Memuat hasil lainnya…',
+  'lumen.browse.loadingStreamingRegion': 'Memuat wilayah streaming…',
+  'lumen.browse.lookFurther': 'Jelajahi lebih lanjut',
+  'lumen.browse.moreFilters': 'Filter lainnya',
+  'lumen.browse.movieGenreHeading': 'Genre film',
+  'lumen.browse.movieHeading': 'Film',
+  'lumen.browse.network': 'Jaringan',
+  'lumen.browse.noGenres': 'Tidak ada genre yang ditemukan.',
+  'lumen.browse.noneFoundYet': 'Belum ada yang ditemukan',
+  'lumen.browse.notOnServer': 'Tidak tersedia di {server}',
+  'lumen.browse.nothingHere': 'Tidak ada apa pun di sini',
+  'lumen.browse.onServer': 'Tersedia di {server}',
+  'lumen.browse.originalLanguage': 'Bahasa asli',
+  'lumen.browse.originalLanguages': 'bahasa asli',
+  'lumen.browse.productionStudios': 'Studio produksi',
+  'lumen.browse.range.apply': 'Terapkan {name}',
+  'lumen.browse.range.clear': 'Hapus {name}',
+  'lumen.browse.range.dates.high': 'Dirilis paling lambat',
+  'lumen.browse.range.dates.label': 'Filter tanggal rilis',
+  'lumen.browse.range.dates.low': 'Dirilis paling awal',
+  'lumen.browse.range.dates.name': 'Tanggal rilis',
+  'lumen.browse.range.from': 'Dari',
+  'lumen.browse.range.invalidOrder':
+    'Batas bawah tidak boleh melebihi batas atas.',
+  'lumen.browse.range.invalidSavedDate':
+    'Filter tanggal yang tersimpan berisi tanggal yang tidak valid. Masukkan tanggal yang valid atau hapus filter.',
+  'lumen.browse.range.rating.high': 'Rating maksimum',
+  'lumen.browse.range.rating.label': 'Filter rating TMDB',
+  'lumen.browse.range.rating.low': 'Rating minimum',
+  'lumen.browse.range.rating.name': 'Rating',
+  'lumen.browse.range.runtime.high': 'Durasi maksimum (menit)',
+  'lumen.browse.range.runtime.label': 'Filter durasi',
+  'lumen.browse.range.runtime.low': 'Durasi minimum (menit)',
+  'lumen.browse.range.runtime.name': 'Durasi',
+  'lumen.browse.range.to': 'hingga',
+  'lumen.browse.range.toPlaceholder': 'Hingga',
+  'lumen.browse.range.votes.high': 'Jumlah suara maksimum',
+  'lumen.browse.range.votes.label': 'Filter jumlah suara TMDB',
+  'lumen.browse.range.votes.low': 'Jumlah suara minimum',
+  'lumen.browse.range.votes.name': 'Jumlah suara',
+  'lumen.browse.ratingRange': '{low} hingga {high}',
+  'lumen.browse.searchMovies': 'Cari film…',
+  'lumen.browse.searchSeries': 'Cari serial…',
+  'lumen.browse.seriesGenreHeading': 'Genre serial',
+  'lumen.browse.seriesHeading': 'Serial',
+  'lumen.browse.seriesStatus': 'Status serial',
+  'lumen.browse.seriesStatusOption.0': 'Berlanjut',
+  'lumen.browse.seriesStatusOption.1': 'Direncanakan',
+  'lumen.browse.seriesStatusOption.2': 'Sedang diproduksi',
+  'lumen.browse.seriesStatusOption.3': 'Tamat',
+  'lumen.browse.seriesStatusOption.4': 'Dibatalkan',
+  'lumen.browse.seriesStatusOption.5': 'Episode percontohan',
+  'lumen.browse.showHdResults': 'Tampilkan hasil HD',
+  'lumen.browse.sort': 'Urutkan',
+  'lumen.browse.sortOption.earliestReleaseDate': 'Tanggal rilis terawal',
+  'lumen.browse.sortOption.fewestVotes': 'Suara paling sedikit',
+  'lumen.browse.sortOption.highestRevenue': 'Pendapatan tertinggi',
+  'lumen.browse.sortOption.latestReleaseDate': 'Tanggal rilis terbaru',
+  'lumen.browse.sortOption.leastPopular': 'Paling tidak populer',
+  'lumen.browse.sortOption.lowestRated': 'Rating terendah',
+  'lumen.browse.sortOption.lowestRevenue': 'Pendapatan terendah',
+  'lumen.browse.sortOption.mostVotes': 'Suara terbanyak',
+  'lumen.browse.sortOption.newest': 'Terbaru',
+  'lumen.browse.sortOption.oldest': 'Terlama',
+  'lumen.browse.sortOption.popular': 'Populer',
+  'lumen.browse.sortOption.titleAZ': 'Judul asli A–Z',
+  'lumen.browse.sortOption.titleZA': 'Judul asli Z–A',
+  'lumen.browse.sortOption.topRated': 'Rating tertinggi',
+  'lumen.browse.streamingServices': 'Layanan streaming',
+  'lumen.browse.subjectTags': 'Tag topik',
+  'lumen.browse.subtitle.hoverOneClick':
+    'Arahkan kursor ke poster untuk meminta dengan satu klik.',
+  'lumen.browse.subtitle.hoverRequest':
+    'Arahkan kursor ke poster untuk meminta judulnya.',
+  'lumen.browse.subtitle.openPoster': 'Buka poster untuk meminta judulnya.',
+  'lumen.browse.subtitle.selectedSeasons':
+    'Pilih musim yang Anda inginkan di halaman masing-masing serial.',
+  'lumen.browse.subtitle.serverAvailability':
+    'Semua judul yang tersedia di {server} ditandai dengan centang hijau.',
+  'lumen.browse.subtitle.tapOneTap':
+    'Ketuk + pada poster untuk meminta dengan sekali ketuk.',
+  'lumen.browse.subtitle.tapRequest':
+    'Ketuk + pada poster untuk meminta judulnya.',
+  'lumen.browse.subtitle.wholeSeries':
+    'Permintaan mencakup semua musim. Hanya ingin beberapa? Hapus centang pada musim yang tidak diinginkan di halaman serial.',
+  'lumen.browse.title': 'Judul',
+  'lumen.browse.tryFilters': 'Coba ubah filter Anda.',
+  'lumen.browse.useSavedDefault': 'Gunakan setelan bawaan tersimpan',
+  'lumen.bulkBooks.advancedOptions': 'Opsi permintaan lanjutan',
+  'lumen.bulkBooks.audiobook': 'Buku audio',
+  'lumen.bulkBooks.bookService': 'Layanan buku',
+  'lumen.bulkBooks.bookServices': 'layanan buku',
+  'lumen.bulkBooks.close': 'Tutup',
+  'lumen.bulkBooks.ebook': 'Buku elektronik',
+  'lumen.bulkBooks.format': 'Format',
+  'lumen.bulkBooks.ineligible': 'Ada di pustaka, sudah diminta, atau diblokir',
+  'lumen.bulkBooks.loadMore': 'Muat lebih banyak buku',
+  'lumen.bulkBooks.loadMoreFailure': 'Tidak dapat memuat lebih banyak buku.',
+  'lumen.bulkBooks.loadingServiceOptions': 'Memuat opsi layanan buku…',
+  'lumen.bulkBooks.me': 'Saya',
+  'lumen.bulkBooks.metadataProfile': 'Profil metadata',
+  'lumen.bulkBooks.optionsLoadFailed':
+    'Tidak dapat memuat opsi permintaan buku.',
+  'lumen.bulkBooks.qualityProfile': 'Profil kualitas',
+  'lumen.bulkBooks.requestAs': 'Minta atas nama',
+  'lumen.bulkBooks.requestTags': 'Tag permintaan',
+  'lumen.bulkBooks.resultSummary':
+    '{created} diminta, {skipped} dilewati, {failed} gagal.',
+  'lumen.bulkBooks.rootFolder': 'Folder akar',
+  'lumen.bulkBooks.selectedCount': '{selected} dari {limit} dipilih',
+  'lumen.bulkBooks.serviceOptions': 'opsi layanan buku',
+  'lumen.bulkBooks.submit': 'Minta buku terpilih',
+  'lumen.bulkBooks.submitFailure': 'Tidak dapat mengirim permintaan massal.',
+  'lumen.bulkBooks.title': 'Minta buku',
+  'lumen.bulkBooks.useDefault': 'Gunakan bawaan',
+  'lumen.calendar.allMonitored': 'Semua rilis yang dipantau',
+  'lumen.calendar.allSources': 'semua sumber rilis',
+  'lumen.calendar.audiobook': 'Buku audio',
+  'lumen.calendar.available': 'Tersedia',
+  'lumen.calendar.category.game': 'Gim PC',
+  'lumen.calendar.category.modern': 'Emulasi modern',
+  'lumen.calendar.category.retro': 'Emulasi retro',
+  'lumen.calendar.changedFrom':
+    'Tanggal diubah dari {previous} menjadi {date} pada {changed}.',
+  'lumen.calendar.changedTo': 'menjadi {date} pada {changed}',
+  'lumen.calendar.dateType.albumRelease': 'Rilis album',
+  'lumen.calendar.dateType.bookRelease': 'Rilis buku',
+  'lumen.calendar.dateType.digitalRelease': 'Rilis digital',
+  'lumen.calendar.dateType.episodeRelease': 'Rilis episode',
+  'lumen.calendar.dateType.gameRelease': 'Rilis gim',
+  'lumen.calendar.dateType.issueRelease': 'Rilis edisi',
+  'lumen.calendar.dateType.physicalRelease': 'Rilis fisik',
+  'lumen.calendar.dateType.theatricalRelease': 'Rilis bioskop',
+  'lumen.calendar.description':
+    'Jadwal rilis mendatang untuk film, serial, musik, buku, komik, majalah, gim PC, dan emulasi dari layanan pengadaan media Anda.',
+  'lumen.calendar.episode': 'Musim {season}, episode {episode}',
+  'lumen.calendar.filters': 'Filter kalender',
+  'lumen.calendar.includeUnmonitored': 'Sertakan judul yang tidak dipantau',
+  'lumen.calendar.invalidResponse': 'Respons kalender rilis tidak valid.',
+  'lumen.calendar.loading': 'Memuat rilis…',
+  'lumen.calendar.media.albums': 'Album musik',
+  'lumen.calendar.media.allMedia': 'Semua media',
+  'lumen.calendar.media.books': 'Buku',
+  'lumen.calendar.media.comics': 'Komik',
+  'lumen.calendar.media.games': 'Gim dan emulasi',
+  'lumen.calendar.media.magazines': 'Majalah',
+  'lumen.calendar.media.movies': 'Film',
+  'lumen.calendar.media.series': 'Serial',
+  'lumen.calendar.mediaType': 'Jenis media',
+  'lumen.calendar.month': 'Bulan',
+  'lumen.calendar.myRequests': 'Permintaan saya',
+  'lumen.calendar.nextMonth': 'Bulan berikutnya',
+  'lumen.calendar.noMatches':
+    'Tidak ada rilis yang sesuai dengan bulan dan cakupan yang dipilih.',
+  'lumen.calendar.noReturned':
+    'Sumber yang merespons tidak mengembalikan data rilis apa pun.',
+  'lumen.calendar.partialSources':
+    'Beberapa sumber rilis tidak dapat dihubungi. Rilis dari sumber tersebut mungkin tidak ditampilkan.',
+  'lumen.calendar.partialTitle': 'Beberapa sumber rilis tidak dapat dihubungi.',
+  'lumen.calendar.partialBody':
+    'Rilisan dari sumber tersebut mungkin tidak ditampilkan.',
+  'lumen.calendar.previousMonth': 'Bulan sebelumnya',
+  'lumen.calendar.releases': 'rilisan',
+  'lumen.calendar.requestedFor': 'Diminta untuk {platform}',
+  'lumen.calendar.retryFailed':
+    'Percobaan ulang gagal: {error} Hasil sebelumnya tetap ditampilkan.',
+  'lumen.calendar.scope': 'Cakupan',
+  'lumen.calendar.showMore': 'Tampilkan lebih banyak rilisan',
+  'lumen.calendar.title': 'Kalender rilis',
+  'lumen.calendar.truncated':
+    'Batas jumlah hasil tercapai. Pilih jenis media untuk melihat lebih banyak rilisan.',
+  'lumen.calendar.upcoming': 'Akan datang',
+  'lumen.cards.titleView': 'Tampilan judul',
+  'lumen.cards.titleViewAction': '{view}: {action}',
+  'lumen.cards.titleViewAlways': 'Selalu tampilkan judul pada poster',
+  'lumen.cards.titleViewOnHover':
+    'Tampilkan judul saat poster disorot atau mendapat fokus',
+  'lumen.cards.outOn': 'Rilis {date}',
+  'lumen.cards.requestEarly': 'Minta sebelum rilis',
+  'lumen.cards.ebook': 'buku elektronik',
+  'lumen.cards.audiobook': 'buku audio',
+  'lumen.cards.requestFormat': 'Minta {format}',
+  'lumen.cards.requestAnyway': 'Tetap minta',
+  'lumen.cards.bookRequested': '{title} · {format} telah diminta',
+  'lumen.cards.requestBookAnywayLabel':
+    'Tetap minta {title}; ketersediaannya di pustaka belum diketahui',
+  'lumen.cards.requestBookFormatLabel': 'Minta {title} ({format})',
+  'lumen.cards.listen': 'Dengarkan',
+  'lumen.cards.read': 'Baca',
+  'lumen.cards.chooseNarrator': 'Pilih narator',
+  'lumen.requestSummary.season': 'Musim {numbers}',
+  'lumen.requestSummary.seasons': 'Musim {numbers}',
+  'lumen.requestSummary.title4k': '{title} dalam 4K',
+  'lumen.requestSummary.requestedSeasons': '{title} · {seasons} telah diminta',
+  'lumen.requestSummary.submitted': 'Permintaan untuk {title} telah diajukan',
+  'lumen.requestSummary.approvalRequested':
+    'Persetujuan untuk {title} telah diminta',
+  'lumen.requestSummary.movieRequested': '{title} telah diminta',
+  'lumen.requestSummary.movieRequested4k': '{title} dalam 4K telah diminta',
+  'lumen.requestSummary.episodesRequested':
+    'Permintaan episode untuk {title} telah diajukan',
+  'lumen.category.adminHelp':
+    'Admin dapat mengaktifkannya di SeerrNG melalui Pengaturan › Umum › Kategori media.',
+  'lumen.category.backDiscover': 'Kembali ke Temukan',
+  'lumen.category.disabledForAccount':
+    'Kategori ini dinonaktifkan untuk akun Anda.',
+  'lumen.clientTokens.access': 'Akses',
+  'lumen.clientTokens.copied': 'Token disalin.',
+  'lumen.clientTokens.copyFailure': 'Salin token secara manual dari kolom.',
+  'lumen.clientTokens.copyToken': 'Salin token',
+  'lumen.clientTokens.createFailure':
+    'Pembuatan token tidak dapat dikonfirmasi. Periksa daftar token Anda sebelum mencoba lagi.',
+  'lumen.clientTokens.createToken': 'Buat token',
+  'lumen.clientTokens.day': '{count} hari',
+  'lumen.clientTokens.days': '{count} hari',
+  'lumen.clientTokens.description':
+    'Hubungkan klien dengan akses Temukan atau Permintaan dari akun Anda. Maksimal sepuluh token yang belum kedaluwarsa diizinkan. Mengubah kata sandi akan membuat token tersebut tidak berlaku.',
+  'lumen.clientTokens.discover': 'Temukan',
+  'lumen.clientTokens.discoverAndRequest': 'Temukan dan Permintaan',
+  'lumen.clientTokens.discoverOnly': 'Hanya Temukan',
+  'lumen.clientTokens.dismissToken': 'Tutup token',
+  'lumen.clientTokens.empty': 'Belum ada token klien.',
+  'lumen.clientTokens.expired': 'Kedaluwarsa',
+  'lumen.clientTokens.expires': 'Kedaluwarsa pada',
+  'lumen.clientTokens.expiresAfter': 'Kedaluwarsa setelah',
+  'lumen.clientTokens.keepToken': 'Pertahankan token',
+  'lumen.clientTokens.limitReached':
+    'Cabut salah satu token klien sebelum membuat token baru.',
+  'lumen.clientTokens.loadFailureTitle': 'Tidak dapat memuat token klien',
+  'lumen.clientTokens.loadForbidden':
+    'Anda tidak memiliki izin untuk melakukan tindakan ini.',
+  'lumen.clientTokens.loadNetworkFailure':
+    'Server tidak dapat dihubungi. Periksa koneksi Anda, lalu coba lagi.',
+  'lumen.clientTokens.loadOffline':
+    'Anda sedang offline. Periksa koneksi Anda, lalu coba lagi.',
+  'lumen.clientTokens.loadRateLimited':
+    'Terlalu banyak permintaan. Tunggu satu menit, lalu coba lagi.',
+  'lumen.clientTokens.loadServerFailure':
+    'Server mengalami masalah. Coba lagi sebentar lagi.',
+  'lumen.clientTokens.loadSessionExpired':
+    'Sesi Anda telah berakhir. Silakan masuk lagi.',
+  'lumen.clientTokens.loadTimeout': 'Server terlalu lama merespons. Coba lagi.',
+  'lumen.clientTokens.loadUnknownFailure': 'Gagal memuat',
+  'lumen.clientTokens.loading': 'Memuat token klien…',
+  'lumen.clientTokens.newToken': 'Token baru',
+  'lumen.clientTokens.newTokenLabel': 'Token klien baru',
+  'lumen.clientTokens.request': 'Permintaan',
+  'lumen.clientTokens.requestOnly': 'Hanya Permintaan',
+  'lumen.clientTokens.retry': 'Coba lagi',
+  'lumen.clientTokens.revoke': 'Cabut',
+  'lumen.clientTokens.revokeBody': '“{name}” akan langsung kehilangan akses.',
+  'lumen.clientTokens.revokeFailure':
+    'Pencabutan token tidak dapat dikonfirmasi. Muat ulang daftar sebelum mencoba lagi.',
+  'lumen.clientTokens.revokeNamed': 'Cabut token {name}',
+  'lumen.clientTokens.revokeTitle': 'Cabut token ini?',
+  'lumen.clientTokens.revokeToken': 'Cabut token',
+  'lumen.clientTokens.revoked': 'Token telah dicabut.',
+  'lumen.clientTokens.secretShownOnce':
+    'Salin token ini sekarang. SeerrNG hanya menampilkannya sekali.',
+  'lumen.clientTokens.title': 'Token klien',
+  'lumen.clientTokens.tokenName': 'Nama token',
+  'lumen.clientTokens.yourTokens': 'Token Anda',
+  'lumen.collectors.description':
+    'Rilisan yang dibagikan oleh kolektor yang Anda ikuti. Setiap rilisan menampilkan alasan kemunculannya.',
+  'lumen.collectors.empty':
+    'Kolektor yang Anda ikuti belum membagikan rilisan apa pun.',
+  'lumen.collectors.followArtist': 'Ikuti rilisan artis',
+  'lumen.collectors.followFailed': 'Gagal mengikuti artis.',
+  'lumen.collectors.followNotConfirmed':
+    'Status mengikuti artis belum terkonfirmasi.',
+  'lumen.collectors.followedNotice': 'Artis berhasil diikuti.',
+  'lumen.collectors.following': 'Mengikuti',
+  'lumen.collectors.followingProgress': 'Sedang mengikuti…',
+  'lumen.collectors.noAlbum': 'Tidak cocok dengan album mana pun di katalog',
+  'lumen.collectors.openAlbum': 'Buka album',
+  'lumen.collectors.openSettings': 'Buka pengaturan Soulseek',
+  'lumen.collectors.sharedMany': 'Dibagikan oleh {count} kolektor tepercaya',
+  'lumen.collectors.sharedOne': 'Dibagikan oleh {count} kolektor tepercaya',
+  'lumen.collectors.title': 'Pilihan kolektor',
+  'lumen.collectors.unavailable':
+    'Pilihan kolektor memerlukan slskdN dengan federasi sosial yang diaktifkan. Administrator dapat menghubungkannya di Pengaturan → Layanan.',
+  'lumen.collectors.what': 'pilihan kolektor',
+  'lumen.common.request': 'Ajukan permintaan',
+  'lumen.common.requestFailed': 'Permintaan tidak dapat diajukan.',
+  'lumen.common.requestSubmitted': 'Permintaan berhasil diajukan.',
+  'lumen.common.retry': 'Coba lagi',
+  'lumen.detail.advancedOptions': 'Opsi lanjutan permintaan',
+  'lumen.detail.confirmPinFailure':
+    'Preferensi {preference} yang tersimpan tidak dapat dikonfirmasi.',
+  'lumen.detail.creditPreference': 'kredit',
+  'lumen.detail.crew': 'Kru',
+  'lumen.detail.default': 'bawaan',
+  'lumen.detail.folder': 'Folder',
+  'lumen.detail.ignoreQuota': 'Abaikan kuota permintaan',
+  'lumen.detail.keepOpen': 'Biarkan {label} tetap terbuka',
+  'lumen.detail.loadMovie': 'Film ini tidak dapat dimuat',
+  'lumen.detail.loadSeries': 'Serial ini tidak dapat dimuat',
+  'lumen.detail.movieDetails': 'Detail film',
+  'lumen.detail.movieDetailsPreference': 'detail film',
+  'lumen.movie.collection': 'Koleksi',
+  'lumen.movie.collectionSize': 'Ukuran koleksi: {count} film',
+  'lumen.movie.collectionLoading': 'Memuat detail koleksi…',
+  'lumen.movie.collectionLoadFailed': 'Detail koleksi tidak dapat dimuat.',
+  'lumen.detail.tvDetails': 'Detail serial',
+  'lumen.detail.tvDetailsPreference': 'detail serial',
+  'lumen.detail.bookDetails': 'Detail buku',
+  'lumen.detail.bookDetailsPreference': 'detail buku',
+  'lumen.detail.albumDetails': 'Detail album',
+  'lumen.detail.albumDetailsPreference': 'detail album',
+  'lumen.detail.artistListPreference': 'daftar artis',
+  'lumen.detail.collectionPreference': 'koleksi',
+  'lumen.bookDetail.collectionTitle': 'Koleksi',
+  'lumen.bookDetail.collectionSize': 'Jumlah buku dalam koleksi: {count}',
+  'lumen.bookDetail.loadingCollection': 'Memuat koleksi…',
+  'lumen.detail.languageProfile': 'Profil bahasa',
+  'lumen.detail.loadingServers': 'Memuat server…',
+  'lumen.detail.me': 'Saya',
+  'lumen.detail.metadataLanguage': 'Bahasa metadata',
+  'lumen.detail.noCredits': 'Tidak ada kredit.',
+  'lumen.detail.noServer':
+    'Tidak ada server {service} yang bisa dipilih; SeerrNG menggunakan pengaturan bawaannya.',
+  'lumen.detail.noSubjectTags': 'Tidak ada tag topik.',
+  'lumen.detail.overview': 'Ringkasan',
+  'lumen.detail.overviewUnavailable': 'Ringkasan tidak tersedia',
+  'lumen.detail.overviewPreference': 'ringkasan',
+  'lumen.detail.openFullCast': 'Lihat semua pemeran',
+  'lumen.detail.openFullCrew': 'Lihat semua kru',
+  'lumen.detail.quality': 'Kualitas',
+  'lumen.detail.requestAs': 'Ajukan sebagai',
+  'lumen.detail.requestTags': 'Tag permintaan',
+  'lumen.detail.savePinFailure':
+    'Tidak dapat menyimpan preferensi {preference}. Coba lagi.',
+  'lumen.detail.seasonOrder': 'Urutan musim',
+  'lumen.detail.server': 'Server',
+  'lumen.detail.showAllCredits': 'Tampilkan semua kredit ({count})',
+  'lumen.detail.showFewerCredits': 'Tampilkan lebih sedikit kredit',
+  'lumen.detail.showSubjectTags': 'Tampilkan tag topik',
+  'lumen.detail.sonarrDefault': 'Bawaan Sonarr',
+  'lumen.detail.starring': 'Dibintangi oleh',
+  'lumen.detail.subjectTagPreference': 'tag topik',
+  'lumen.detail.subjectTags': 'Tag topik',
+  'lumen.detail.trailer': 'Trailer',
+  'lumen.discover.added': 'Ditambahkan pada {date}',
+  'lumen.discover.browseByGenre': 'Jelajahi berdasarkan genre',
+  'lumen.discover.discoverTitles': 'Temukan judul',
+  'lumen.discover.newOn': 'Baru di {server}',
+  'lumen.discover.noPopularTitles': 'Tidak ada judul populer yang tersedia',
+  'lumen.discover.popularBooks': 'Buku populer',
+  'lumen.discover.searchVideo': 'Film dan serial…',
+  'lumen.discover.shelfLoadFailed': 'Rak ini tidak dapat dimuat',
+  'lumen.discover.trending': 'Sedang tren',
+  'lumen.discover.trendingThisWeek': 'Sedang tren minggu ini',
+  'lumen.discoveryAccounts.accountsWhat': 'akun pelacakan',
+  'lumen.discoveryAccounts.allowWrites': 'Izinkan penulisan data ke {provider}',
+  'lumen.discoveryAccounts.anilistIncomplete':
+    'Otorisasi AniList belum selesai.',
+  'lumen.discoveryAccounts.applicationUrl':
+    'Buka Lumen melalui URL aplikasi SeerrNG yang telah dikonfigurasi untuk menghubungkan Trakt.',
+  'lumen.discoveryAccounts.askAdministrator':
+    'Minta administrator SeerrNG Anda untuk menyiapkan integrasi ini.',
+  'lumen.discoveryAccounts.authorizationCode': 'Kode otorisasi {provider}',
+  'lumen.discoveryAccounts.authorizeProvider': 'Beri izin di {provider}',
+  'lumen.discoveryAccounts.cancel': 'Batal',
+  'lumen.discoveryAccounts.cancelConnection': 'Batalkan koneksi {provider}',
+  'lumen.discoveryAccounts.completeConnection': 'Selesaikan koneksi {provider}',
+  'lumen.discoveryAccounts.configurationWhat':
+    'konfigurasi penyedia layanan pelacakan',
+  'lumen.discoveryAccounts.connect': 'Hubungkan {provider}',
+  'lumen.discoveryAccounts.connectFailure':
+    'Tidak dapat menghubungkan {provider}.',
+  'lumen.discoveryAccounts.disconnectBody':
+    'SeerrNG akan berhenti menggunakan akun pelacakan ini.',
+  'lumen.discoveryAccounts.disconnectConfirm': 'Putuskan koneksi',
+  'lumen.discoveryAccounts.disconnectProvider': 'Putuskan koneksi {provider}',
+  'lumen.discoveryAccounts.disconnectTitle': 'Putuskan koneksi {provider}?',
+  'lumen.discoveryAccounts.empty': 'Belum ada akun pelacakan yang terhubung.',
+  'lumen.discoveryAccounts.errorNetwork':
+    'Server tidak dapat dihubungi. Periksa koneksi Anda, lalu coba lagi.',
+  'lumen.discoveryAccounts.errorOffline':
+    'Anda sedang offline. Periksa koneksi Anda, lalu coba lagi.',
+  'lumen.discoveryAccounts.errorPermission':
+    'Anda tidak memiliki izin untuk melakukan tindakan ini.',
+  'lumen.discoveryAccounts.errorRateLimit':
+    'Terlalu banyak permintaan. Tunggu satu menit, lalu coba lagi.',
+  'lumen.discoveryAccounts.errorServer':
+    'Server mengalami masalah. Coba lagi sebentar lagi.',
+  'lumen.discoveryAccounts.errorSession':
+    'Sesi Anda telah berakhir. Silakan masuk kembali.',
+  'lumen.discoveryAccounts.errorTimeout':
+    'Server terlalu lama merespons. Coba lagi.',
+  'lumen.discoveryAccounts.heading': 'Akun pelacakan',
+  'lumen.discoveryAccounts.invalidAniListLink':
+    'Tautan otorisasi AniList tidak valid.',
+  'lumen.discoveryAccounts.invalidResponse':
+    'Respons akun pelacakan tidak valid.',
+  'lumen.discoveryAccounts.invalidSimklCode':
+    'Kode perangkat Simkl tidak valid.',
+  'lumen.discoveryAccounts.invalidTraktLink':
+    'Tautan otorisasi Trakt tidak valid.',
+  'lumen.discoveryAccounts.keepConnected': 'Tetap terhubung',
+  'lumen.discoveryAccounts.loading': 'Memuat akun pelacakan…',
+  'lumen.discoveryAccounts.openDiscoverySettings': 'Buka pengaturan Temukan',
+  'lumen.discoveryAccounts.providerUpdateFailure':
+    'Akun pelacakan tidak dapat diperbarui.',
+  'lumen.discoveryAccounts.reconnect': 'Hubungkan ulang {provider}',
+  'lumen.discoveryAccounts.setupRequiredPlural':
+    '{providers} perlu dikonfigurasi sebelum dapat dihubungkan.',
+  'lumen.discoveryAccounts.setupRequiredSingular':
+    '{providers} perlu dikonfigurasi sebelum dapat dihubungkan.',
+  'lumen.discoveryAccounts.simklExpired':
+    'Otorisasi Simkl kedaluwarsa. Mulai lagi untuk mendapatkan kode baru.',
+  'lumen.discoveryAccounts.simklInstruction':
+    'Masukkan {code} di Simkl. Kode ini berlaku hingga {time}.',
+  'lumen.discoveryAccounts.startFailure':
+    'Tidak dapat memulai otorisasi {provider}.',
+  'lumen.discoveryAccounts.traktDenied': 'Otorisasi Trakt ditolak.',
+  'lumen.discoveryAccounts.traktExpired':
+    'Otorisasi Trakt kedaluwarsa. Mulai lagi.',
+  'lumen.discoveryAccounts.traktIncomplete': 'Otorisasi Trakt tidak selesai.',
+  'lumen.discoveryRegions.any.language': 'Bahasa apa pun',
+  'lumen.discoveryRegions.any.region': 'Wilayah mana pun',
+  'lumen.discoveryRegions.confirmFailure':
+    'Tidak dapat memastikan pengaturan penemuan yang tersimpan.',
+  'lumen.discoveryRegions.field.blocklistLanguage': 'Bahasa daftar blokir',
+  'lumen.discoveryRegions.field.blocklistRegion': 'Wilayah daftar blokir',
+  'lumen.discoveryRegions.field.discoverRegion': 'Wilayah penemuan',
+  'lumen.discoveryRegions.field.originalLanguage': 'Bahasa asli',
+  'lumen.discoveryRegions.field.streamingRegion': 'Wilayah streaming',
+  'lumen.discoveryRegions.languages': 'bahasa',
+  'lumen.discoveryRegions.loading': 'Memuat pengaturan wilayah penemuan…',
+  'lumen.discoveryRegions.regions': 'Wilayah',
+  'lumen.discoveryRegions.save': 'Simpan pengaturan wilayah penemuan',
+  'lumen.discoveryRegions.saveFailure':
+    'Tidak dapat menyimpan pengaturan wilayah penemuan.',
+  'lumen.discoveryRegions.saved': 'Pengaturan wilayah penemuan disimpan.',
+  'lumen.discoveryRegions.settings': 'pengaturan wilayah penemuan',
+  'lumen.discoveryRegions.title': 'Wilayah dan bahasa penemuan',
+  'lumen.discoveryRegions.visibility.hideAvailable':
+    'Sembunyikan judul yang tersedia',
+  'lumen.discoveryRegions.visibility.hideBlocklisted':
+    'Sembunyikan judul yang diblokir dari pengelola daftar blokir',
+  'lumen.discoveryRegions.visibility.hideRequested':
+    'Sembunyikan judul yang sudah diminta',
+  'lumen.discoveryRegions.visibility.includeAdult':
+    'Sertakan konten dewasa dalam pencarian dan penemuan TMDB',
+  'lumen.downloads.actionFailed':
+    'Tidak dapat mengonfirmasi tindakan: {message} Periksa peringatan yang ditampilkan sebelum mencoba lagi.',
+  'lumen.downloads.page': 'Halaman {page}',
+  'lumen.downloads.previewFailed':
+    'Tidak dapat menampilkan pratinjau berkas ini.',
+  'lumen.downloads.previewLoading': 'Memuat pratinjau berkas…',
+  'lumen.downloads.searchFailed':
+    'Tidak dapat melakukan pencarian di pustaka layanan ini.',
+  'lumen.error.loadFailed': 'Tidak dapat memuat konten ini.',
+  'lumen.error.loadWhat': 'Tidak dapat memuat {what}',
+  'lumen.error.what.gameContent': 'edisi dan konten tambahan gim',
+  'lumen.error.what.movieProviders': 'penyedia film',
+  'lumen.error.what.seriesProviders': 'penyedia serial',
+  'lumen.error.what.thisPage': 'halaman ini',
+  'lumen.error.what.platformMatches': 'kecocokan platform',
+  'lumen.error.what.sportarrIntegration': 'integrasi Sportarr',
+  'lumen.error.what.setupSettings': 'pengaturan penyiapan',
+  'lumen.error.what.setup': 'penyiapan',
+  'lumen.error.what.accessRequests': 'permintaan akses TV',
+  'lumen.error.noPermission':
+    'Anda tidak memiliki izin untuk melakukan tindakan ini.',
+  'lumen.error.offline':
+    'Anda sedang offline. Periksa koneksi Anda, lalu coba lagi.',
+  'lumen.error.rateLimited':
+    'Terlalu banyak permintaan. Tunggu satu menit, lalu coba lagi.',
+  'lumen.error.requestFailed': 'Permintaan gagal. Coba lagi.',
+  'lumen.error.serverProblem': 'Server mengalami masalah. Coba lagi sebentar.',
+  'lumen.error.serverUnreachable':
+    'Server tidak dapat dihubungi. Periksa koneksi Anda, lalu coba lagi.',
+  'lumen.error.sessionEnded': 'Sesi Anda telah berakhir. Masuk kembali.',
+  'lumen.error.timeout': 'Server terlalu lama merespons. Coba lagi.',
+  'lumen.pageBoundary.body':
+    'Halaman Lumen lainnya masih berfungsi. Coba lagi atau pilih halaman lain.',
+  'lumen.pageBoundary.reload': 'Muat ulang',
+  'lumen.pageBoundary.title': 'Terjadi masalah pada halaman ini',
+  'lumen.followButton.follow': 'Ikuti',
+  'lumen.followButton.followFutureVolumes': 'Ikuti volume berikutnya',
+  'lumen.followButton.followNarrator': 'Ikuti {name}',
+  'lumen.followButton.followStoryExpansions': 'Ikuti perluasan cerita',
+  'lumen.followButton.following': 'Mengikuti',
+  'lumen.followButton.confirmFailure':
+    'Perubahan status Mengikuti tidak dapat dikonfirmasi. Muat ulang, lalu coba lagi.',
+  'lumen.followButton.statusRefreshed':
+    'Status Mengikuti telah diperbarui. Tinjau tindakan yang tersedia saat ini.',
+  'lumen.followButton.retryStatus': 'Cek ulang status Mengikuti',
+  'lumen.followButton.updateFailed': 'Tidak dapat memperbarui status Mengikuti',
+  'lumen.following.accessRequired':
+    'Anda memerlukan izin untuk mengajukan permintaan agar dapat menggunakan fitur Mengikuti.',
+  'lumen.following.description':
+    'Kabar khusus untuk Anda tentang orang, rumah produksi, jaringan TV, genre, narator, serial, gim, artis, dan proyek yang Anda ikuti. Setiap kabar menjelaskan alasan kemunculannya.',
+  'lumen.following.from': 'Dari {subject}',
+  'lumen.following.howBody':
+    'Tekan Ikuti pada orang, rumah produksi, jaringan TV, genre, narator, serial, gim, artis, atau proyek patch. Pemeriksaan pertama dapat menampilkan hingga tiga judul yang dijadwalkan rilis untuk setiap jenis media. Pemeriksaan berikutnya menambahkan judul baru yang baru saja rilis atau akan segera rilis. SeerrNG memeriksa sekitar setiap 30 menit. Tanggal rilis yang tercantum tidak menjamin judul tersedia di pustaka. Tidak ada permintaan yang diajukan atas nama Anda kecuali Anda mengaktifkan Minta otomatis, yang hanya berlaku untuk buku.',
+  'lumen.following.howHeading': 'Cara kerja fitur Mengikuti',
+  'lumen.following.loadingSubscriptions': 'Memuat daftar yang diikuti…',
+  'lumen.following.loadingUpdates': 'Memuat kabar…',
+  'lumen.following.markAllSeen': 'Tandai semua sudah dilihat ({count})',
+  'lumen.following.markSeen': 'Tandai sudah dilihat: {title}',
+  'lumen.following.markSeenButton': 'Tandai sudah dilihat',
+  'lumen.following.nextPage': 'Halaman berikutnya',
+  'lumen.following.noSubscriptions': 'Anda belum mengikuti apa pun.',
+  'lumen.following.noUpdates': 'Tidak ada kabar di halaman ini.',
+  'lumen.following.empty': 'Belum ada kabar dari yang Anda ikuti.',
+  'lumen.following.notifyMe': 'Beri tahu saya',
+  'lumen.following.previousPage': 'Halaman sebelumnya',
+  'lumen.following.reason.collectorsAreSharing':
+    'Kolektor yang Anda ikuti sedang membagikan {title}.',
+  'lumen.following.reason.fullCastProduction':
+    'Ada versi {title} dengan jajaran pengisi suara lengkap.',
+  'lumen.following.reason.newArtistRelease': '{artist} merilis {title}.',
+  'lumen.following.reason.newBookByAuthor':
+    '{author} punya karya baru: {title}.',
+  'lumen.following.reason.newBookByNarrator':
+    '{narrator} membacakan buku audio baru: {title}.',
+  'lumen.following.reason.newExpansion': 'Konten baru untuk {game}: {title}.',
+  'lumen.following.reason.newFranchiseRelation':
+    'Kaitan baru dalam waralaba {franchise}: {relation}.',
+  'lumen.following.reason.newNarrationAvailable':
+    'Ada versi {title} dengan narasi berbeda, dibacakan oleh {narrators}.',
+  'lumen.following.reason.newPatchVersion':
+    '{project} {version} tersedia untuk {game}.',
+  'lumen.following.reason.newVideoTitle':
+    'Film atau serial baru terkait {subject}: {title} ({date}).',
+  'lumen.following.reason.newVolumeReleased':
+    'Volume baru {series} dalam bahasa {language} sudah terbit: {title}.',
+  'lumen.following.reason.nextVolumeAnnounced':
+    'Volume berikutnya dari {series} dalam bahasa {language} telah diumumkan: {title}.',
+  'lumen.following.reason.savedDiscoveryMatch':
+    'Hasil baru yang cocok dengan “{discovery}”: {attributes}.',
+  'lumen.following.reason.upcomingVideoTitle':
+    'Film atau serial terkait {subject} yang akan hadir: {title} ({date}).',
+  'lumen.following.reason.videoReleaseDateReached':
+    'Tanggal rilis yang tercantum untuk {title}, yang terkait dengan {subject}, sudah lewat ({date}).',
+  'lumen.following.requestAutomatically': 'Minta otomatis',
+  'lumen.following.saveFailure': 'Perubahan tidak dapat disimpan',
+  'lumen.following.stopFollowing': 'Berhenti mengikuti',
+  'lumen.following.stopFollowingSubject': 'Berhenti mengikuti: {subject}',
+  'lumen.following.updates': 'Kabar baru untuk Anda',
+  'lumen.following.whatYouFollow': 'Yang Anda ikuti',
+  'lumen.franchise.addError': 'Kaitan tidak dapat ditambahkan',
+  'lumen.franchise.addRelationship': 'Tambah kaitan',
+  'lumen.franchise.backToSeries': 'Kembali ke serial',
+  'lumen.franchise.cancel': 'Batal',
+  'lumen.franchise.catalogueId': 'ID katalog',
+  'lumen.franchise.confidence': 'tingkat keyakinan',
+  'lumen.franchise.confidence.high': 'tingkat keyakinan tinggi',
+  'lumen.franchise.confidence.low': 'tingkat keyakinan rendah',
+  'lumen.franchise.confidence.moderate': 'tingkat keyakinan sedang',
+  'lumen.franchise.confirm': 'Konfirmasi',
+  'lumen.franchise.evidence': 'Bukti',
+  'lumen.franchise.forTitle': 'Waralaba untuk {title}',
+  'lumen.franchise.format.audiobook': 'Buku audio',
+  'lumen.franchise.format.ebook': 'Buku elektronik',
+  'lumen.franchise.group.adaptation': 'Adaptasi',
+  'lumen.franchise.group.prequel': 'Prekuel',
+  'lumen.franchise.group.related': 'Judul terkait',
+  'lumen.franchise.group.sequel': 'Sekuel',
+  'lumen.franchise.group.sideStory': 'Cerita sampingan',
+  'lumen.franchise.group.soundtracks': 'Trek suara',
+  'lumen.franchise.group.source': 'Materi sumber',
+  'lumen.franchise.hide': 'Sembunyikan',
+  'lumen.franchise.invalid': 'Judul waralaba tidak valid.',
+  'lumen.franchise.loading': 'Memuat waralaba…',
+  'lumen.franchise.mediaType': 'Jenis media',
+  'lumen.franchise.noAniListMatch':
+    'Tidak ada hasil yang cocok di AniList. Tautan pilihan mungkin masih tersedia.',
+  'lumen.franchise.noRelationships':
+    'Tidak ditemukan hubungan antarjudul dalam waralaba.',
+  'lumen.franchise.relatedTitle': 'Judul terkait',
+  'lumen.franchise.relation.adaptation': 'Adaptasi',
+  'lumen.franchise.relation.prequel': 'Prekuel',
+  'lumen.franchise.relation.sameFranchise': 'Satu waralaba',
+  'lumen.franchise.relation.sequel': 'Sekuel',
+  'lumen.franchise.relation.sideStory': 'Cerita sampingan',
+  'lumen.franchise.relation.soundtrack': 'Trek suara',
+  'lumen.franchise.relation.sourceMaterial': 'Materi sumber',
+  'lumen.franchise.relationship': 'Hubungan',
+  'lumen.franchise.saveRelationship': 'Simpan hubungan',
+  'lumen.franchise.target.album': 'Album',
+  'lumen.franchise.target.anime': 'Anime',
+  'lumen.franchise.target.book': 'Buku',
+  'lumen.franchise.target.game': 'Gim',
+  'lumen.franchise.target.manga': 'Manga',
+  'lumen.franchise.target.movie': 'Film',
+  'lumen.franchise.target.novel': 'Novel',
+  'lumen.franchise.target.series': 'Serial',
+  'lumen.franchise.title': 'Waralaba',
+  'lumen.franchise.updateError': 'Tidak dapat memperbarui hubungan',
+  'lumen.franchise.validationError':
+    'Pilih hubungan, lalu masukkan judul terkait dan ID katalog.',
+  'lumen.franchise.verified': 'Terverifikasi',
+  'lumen.franchise.what': 'waralaba',
+  'lumen.gameFinder.browseGames': 'Jelajahi gim',
+  'lumen.gameFinder.commaSeparated': 'Dipisahkan dengan koma',
+  'lumen.gameFinder.deleteCancel': 'Pertahankan pencarian',
+  'lumen.gameFinder.deleteConfirm': 'Hapus pencarian',
+  'lumen.gameFinder.deleteFailure': 'Tidak dapat menghapus pencarian.',
+  'lumen.gameFinder.deleteNamedSearch': 'Hapus {name}',
+  'lumen.gameFinder.deleteTitle': 'Hapus pencarian tersimpan?',
+  'lumen.gameFinder.facet.excludeThemes': 'Kecualikan tema',
+  'lumen.gameFinder.facet.gameModes': 'Mode permainan',
+  'lumen.gameFinder.facet.genres': 'Genre',
+  'lumen.gameFinder.facet.languages': 'Bahasa',
+  'lumen.gameFinder.facet.perspectives': 'Sudut pandang',
+  'lumen.gameFinder.facet.themes': 'Tema',
+  'lumen.gameFinder.filter.maxHoursToBeat': 'Durasi maksimal (jam)',
+  'lumen.gameFinder.filter.minYear': 'Tahun paling awal',
+  'lumen.gameFinder.invalidResponse': 'Respons pencarian gim tidak valid.',
+  'lumen.gameFinder.invalidSaved':
+    'Respons untuk pencarian tersimpan tidak valid.',
+  'lumen.gameFinder.keywords': 'Kata kunci',
+  'lumen.gameFinder.loadMore': 'Muat lebih banyak hasil',
+  'lumen.gameFinder.loadingSaved': 'Memuat pencarian tersimpan…',
+  'lumen.gameFinder.matches': 'Hasil yang cocok',
+  'lumen.gameFinder.matchingGames': 'gim yang cocok',
+  'lumen.gameFinder.moreGames': 'gim lainnya',
+  'lumen.gameFinder.noMatches': 'Tidak ada gim yang cocok dengan filter ini.',
+  'lumen.gameFinder.noSaved': 'Belum ada pencarian tersimpan.',
+  'lumen.gameFinder.notify': 'Beri tahu saya jika ada hasil baru',
+  'lumen.gameFinder.questarrUnavailable':
+    'Pencari gim tidak dapat terhubung ke QuestarrNG.',
+  'lumen.gameFinder.runSearch': 'Jalankan {name}',
+  'lumen.gameFinder.saveFailure': 'Tidak dapat menyimpan pencarian.',
+  'lumen.gameFinder.saveSearch': 'Simpan pencarian',
+  'lumen.gameFinder.saved': 'Pencarian tersimpan.',
+  'lumen.gameFinder.savedSearches': 'Pencarian tersimpan',
+  'lumen.gameFinder.savedSearchesLower': 'pencarian tersimpan',
+  'lumen.gameFinder.searchFailure': 'Tidak dapat menjalankan pencarian gim.',
+  'lumen.gameFinder.searchName': 'Nama pencarian',
+  'lumen.gameFinder.showMatches': 'Tampilkan hasil',
+  'lumen.gameFinder.showingPrevious': '{error} Menampilkan hasil sebelumnya.',
+  'lumen.gameFinder.title': 'Pencari gim',
+  'lumen.gameLibrary.2Owners': '2+ pemilik',
+  'lumen.gameLibrary.addAGame': 'Tambahkan gim',
+  'lumen.gameLibrary.addGame': 'Tambah gim',
+  'lumen.gameLibrary.addToMyGames': 'Tambahkan ke Permainan saya',
+  'lumen.gameLibrary.addedAsPrivateBacklogGame':
+    'Ditambahkan ke daftar gim pribadi untuk dimainkan nanti.',
+  'lumen.gameLibrary.addingToMyGames': 'Menambahkan…',
+  'lumen.gameLibrary.allProgress': 'Semua status progres',
+  'lumen.gameLibrary.allSharedGames': 'Semua gim yang dibagikan',
+  'lumen.gameLibrary.allTypes': 'Semua jenis',
+  'lumen.gameLibrary.alreadyInMyGames': 'Sudah ada di Permainan saya',
+  'lumen.gameLibrary.alsoOwnedOutsideSteam': 'Juga dimiliki di luar Steam',
+  'lumen.gameLibrary.applyFilters': 'Terapkan filter',
+  'lumen.gameLibrary.backlog': 'Belum dimainkan',
+  'lumen.gameLibrary.browseGameCatalogue': 'Jelajahi katalog gim',
+  'lumen.gameLibrary.cancel': 'Batal',
+  'lumen.gameLibrary.checkingMyGames': 'Memeriksa Permainan saya…',
+  'lumen.gameLibrary.completed': 'Tamat',
+  'lumen.gameLibrary.confirmRemoval': 'Konfirmasi penghapusan',
+  'lumen.gameLibrary.confirmUnlink': 'Konfirmasi pemutusan tautan',
+  'lumen.gameLibrary.couldNotAddGameToMyGames':
+    'Gim ini tidak dapat ditambahkan ke Permainan saya.',
+  'lumen.gameLibrary.couldnTLinkTheGame': 'Gagal menautkan gim',
+  'lumen.gameLibrary.couldnTRemoveTheGame': 'Gagal menghapus gim',
+  'lumen.gameLibrary.couldnTSaveTheGame': 'Gagal menyimpan gim',
+  'lumen.gameLibrary.couldnTUpdateTheSteamLibrary':
+    'Gagal memperbarui pustaka Steam',
+  'lumen.gameLibrary.dropped': 'Berhenti dimainkan',
+  'lumen.gameLibrary.edit': 'Edit',
+  'lumen.gameLibrary.editNamed': 'Edit {name}',
+  'lumen.gameLibrary.gameCatalogue': 'katalog gim',
+  'lumen.gameLibrary.gameLibraryPages': 'Halaman pustaka gim',
+  'lumen.gameLibrary.gameLibraryViews': 'Tampilan pustaka gim',
+  'lumen.gameLibrary.gameTitle': 'Judul gim',
+  'lumen.gameLibrary.gameType': 'Jenis gim',
+  'lumen.gameLibrary.householdGames': 'Gim keluarga',
+  'lumen.gameLibrary.lastSynced':
+    'Terakhir disinkronkan pada {date} · {count} gim',
+  'lumen.gameLibrary.linkACatalogueGame': 'Tautkan gim dari katalog',
+  'lumen.gameLibrary.linkGame': 'Tautkan gim',
+  'lumen.gameLibrary.linkNamed': 'Tautkan {name}',
+  'lumen.gameLibrary.linkSteamAccount': 'Tautkan akun Steam',
+  'lumen.gameLibrary.loadingGames': 'Memuat gim…',
+  'lumen.gameLibrary.loadingSteamAccountStatus': 'Memuat status akun Steam…',
+  'lumen.gameLibrary.minutesPlayed': 'Dimainkan selama {minutes} menit',
+  'lumen.gameLibrary.minutesPlayedTogether':
+    'Dimainkan bersama selama {minutes} menit',
+  'lumen.gameLibrary.modernConsoles': 'Konsol modern',
+  'lumen.gameLibrary.myGames': 'Permainan saya',
+  'lumen.gameLibrary.myGamesLookupFailure':
+    'Tidak dapat memeriksa Permainan saya.',
+  'lumen.gameLibrary.nextPage': 'Halaman berikutnya',
+  'lumen.gameLibrary.noGamesFound': 'Tidak ada gim yang ditemukan.',
+  'lumen.gameLibrary.noLinkableGamesFound':
+    'Tidak ada gim yang bisa ditautkan.',
+  'lumen.gameLibrary.notMarkedOwned': 'Tidak ditandai sebagai dimiliki',
+  'lumen.gameLibrary.openMyGames': 'Buka Permainan saya',
+  'lumen.gameLibrary.owned': 'Dimiliki',
+  'lumen.gameLibrary.ownedOnSteam': 'Dimiliki di Steam',
+  'lumen.gameLibrary.ownerCount': 'Jumlah pemilik',
+  'lumen.gameLibrary.paused': 'Dijeda',
+  'lumen.gameLibrary.pcGames': 'Gim PC',
+  'lumen.gameLibrary.platform': 'Platform',
+  'lumen.gameLibrary.played': 'Sudah dimainkan',
+  'lumen.gameLibrary.playing': 'Sedang dimainkan',
+  'lumen.gameLibrary.previousPage': 'Halaman sebelumnya',
+  'lumen.gameLibrary.private': 'Pribadi',
+  'lumen.gameLibrary.privateGameLibrary': 'Koleksi gim pribadi',
+  'lumen.gameLibrary.privateGameLibraryDescription':
+    'Tambahkan gim ini ke koleksi gim pribadi Anda, lalu pantau progres dan pilih apakah akan membagikannya dengan anggota rumah tangga.',
+  'lumen.gameLibrary.privateLibrary': 'Koleksi pribadi',
+  'lumen.gameLibrary.progress': 'Progres',
+  'lumen.gameLibrary.removeGame': 'Hapus gim',
+  'lumen.gameLibrary.requestHistory': 'Riwayat permintaan',
+  'lumen.gameLibrary.retroConsoles': 'Konsol retro',
+  'lumen.gameLibrary.retryMyGamesCheck': 'Ulangi pemeriksaan Permainan saya',
+  'lumen.gameLibrary.saveChanges': 'Simpan perubahan',
+  'lumen.gameLibrary.searchCatalogue': 'Cari di katalog',
+  'lumen.gameLibrary.searchGameCatalogue': 'Telusuri katalog gim',
+  'lumen.gameLibrary.searchGames': 'Cari gim',
+  'lumen.gameLibrary.searchingCatalogue': 'Mencari di katalog…',
+  'lumen.gameLibrary.shareWithHousehold': 'Bagikan dengan anggota rumah tangga',
+  'lumen.gameLibrary.sharedWithHousehold':
+    'Dibagikan dengan anggota rumah tangga',
+  'lumen.gameLibrary.steamAccountLinkedNoSyncRecordedYet':
+    'Akun Steam tertaut. Belum ada sinkronisasi yang tercatat.',
+  'lumen.gameLibrary.steamAccountLinkedSyncToImportYourGames':
+    'Akun Steam tertaut. Sinkronkan untuk mengimpor gim Anda.',
+  'lumen.gameLibrary.steamAccountStatus': 'Status akun Steam',
+  'lumen.gameLibrary.steamAccountUnlinked': 'Tautan akun Steam telah dilepas.',
+  'lumen.gameLibrary.steamCouldNotBeLinkedTryAgain':
+    'Steam gagal ditautkan. Coba lagi.',
+  'lumen.gameLibrary.steamImportIsUnavailableUntilAnAdministratorConfiguresIt':
+    'Impor dari Steam belum tersedia sampai administrator mengaturnya.',
+  'lumen.gameLibrary.steamLibraryImport': 'Impor koleksi Steam',
+  'lumen.gameLibrary.steamSyncComplete':
+    'Sinkronisasi Steam selesai. {added} ditambahkan, {updated} diperbarui.',
+  'lumen.gameLibrary.storeOrCopy': 'Toko atau salinan',
+  'lumen.gameLibrary.syncSteamLibrary': 'Sinkronkan koleksi Steam',
+  'lumen.gameLibrary.unlinkSteam': 'Lepas tautan Steam',
+  'lumen.games.completionist': 'Tamat 100%',
+  'lumen.games.developer': 'Pengembang',
+  'lumen.games.gameVideo': 'Video gim',
+  'lumen.games.hoursValue': '{hours} h',
+  'lumen.games.mainStory': 'Cerita utama',
+  'lumen.games.mainStoryEstimate': 'Cerita utama: {hours} jam',
+  'lumen.games.platforms': 'Platform',
+  'lumen.games.publisher': 'Penerbit',
+  'lumen.games.quickFinish': 'Tamat cepat',
+  'lumen.games.released': 'Tanggal rilis',
+  'lumen.games.screenshots': 'Tangkapan layar',
+  'lumen.games.steamLibrary': 'Koleksi Steam',
+  'lumen.games.systemAvailable': 'Tersedia',
+  'lumen.games.systemTracked': 'Dipantau',
+  'lumen.games.videos': 'Video',
+  'lumen.games.watchVideo': 'Tonton {name}',
+  'lumen.genrePicker.all': 'Semua genre',
+  'lumen.genrePicker.buttonLabel': '{title}: {summary}',
+  'lumen.genrePicker.count': '{count} genre',
+  'lumen.genrePicker.done': 'Selesai',
+  'lumen.genrePicker.excludeSelected': 'Kecualikan genre terpilih',
+  'lumen.genrePicker.excludeSummary': 'Kecualikan {summary}',
+  'lumen.genrePicker.matchAll': 'Cocok dengan semua',
+  'lumen.genrePicker.matchAny': 'Cocok dengan salah satu',
+  'lumen.genrePicker.matchGroup': 'Genre yang dicocokkan',
+  'lumen.genrePicker.oneGenre': '1 genre',
+  'lumen.genrePicker.picked': '{count} dipilih',
+  'lumen.genrePicker.title': 'Genre',
+  'lumen.householdProfile.changePicture': 'Ubah foto profil',
+  'lumen.householdProfile.editSettings': 'Ubah pengaturan',
+  'lumen.householdProfile.invalidPlayback':
+    'Respons aktivitas pemutaran tidak valid.',
+  'lumen.householdProfile.invalidRequests':
+    'Respons permintaan terbaru tidak valid.',
+  'lumen.householdProfile.invalidUserId': 'ID pengguna tidak valid.',
+  'lumen.householdProfile.invalidWatchlist':
+    'Respons daftar tontonan tidak valid.',
+  'lumen.householdProfile.joined': 'Bergabung pada {date}',
+  'lumen.householdProfile.loadingPlayback': 'Memuat aktivitas pemutaran…',
+  'lumen.householdProfile.loadingRequests': 'Memuat permintaan…',
+  'lumen.householdProfile.loadingWatchlist': 'Memuat daftar tontonan…',
+  'lumen.householdProfile.movie': 'Film',
+  'lumen.householdProfile.noRecentlyWatched':
+    'Tidak ada judul yang baru ditonton untuk ditampilkan.',
+  'lumen.householdProfile.noRequests': 'Belum ada permintaan.',
+  'lumen.householdProfile.noWatchlistTitles':
+    'Tidak ada judul dalam daftar tontonan ini.',
+  'lumen.householdProfile.pictureFormatError':
+    'Pilih gambar berformat JPEG, PNG, atau WebP.',
+  'lumen.householdProfile.pictureSizeError':
+    'Pilih file gambar yang tidak kosong dan berukuran maksimal 5 MB.',
+  'lumen.householdProfile.pictureUpdateError':
+    'Foto profil tidak dapat diperbarui.',
+  'lumen.householdProfile.playbackActivity': 'Aktivitas pemutaran',
+  'lumen.householdProfile.playbackActivityLower': 'aktivitas pemutaran',
+  'lumen.householdProfile.playbackLoadError':
+    'Tidak dapat memuat aktivitas pemutaran',
+  'lumen.householdProfile.profileLoadError':
+    'Tidak dapat memuat profil rumah tangga',
+  'lumen.householdProfile.profileLower': 'profil rumah tangga',
+  'lumen.householdProfile.recentRequests': 'Permintaan terbaru',
+  'lumen.householdProfile.recentRequestsLower': 'permintaan terbaru',
+  'lumen.householdProfile.recentlyWatched': 'Baru saja ditonton',
+  'lumen.householdProfile.requestTitlesError':
+    'Tidak dapat memuat judul yang diminta.',
+  'lumen.householdProfile.requestsLoadError':
+    'Tidak dapat memuat permintaan terbaru',
+  'lumen.householdProfile.series': 'Serial',
+  'lumen.householdProfile.title': 'Profil rumah tangga',
+  'lumen.householdProfile.totalPlays': 'Total pemutaran: {count}',
+  'lumen.householdProfile.uploadingPicture': 'Mengunggah foto…',
+  'lumen.householdProfile.userId': 'ID pengguna: {id}',
+  'lumen.householdProfile.viewWatchlist': 'Lihat daftar tontonan',
+  'lumen.householdProfile.watchlist': 'Daftar tontonan',
+  'lumen.householdProfile.watchlistLoadError':
+    'Tidak dapat memuat daftar tontonan',
+  'lumen.householdProfile.watchlistLower': 'daftar tontonan',
+  'lumen.identityPacks.acknowledge':
+    'Saya memahami bahwa paket ini berlaku untuk semua akun.',
+  'lumen.identityPacks.choose': 'Pilih file paket',
+  'lumen.identityPacks.clear': 'Batalkan pilihan file',
+  'lumen.identityPacks.confirmDelete': 'Hapus paket bersama',
+  'lumen.identityPacks.delete': 'Hapus paket',
+  'lumen.identityPacks.deleteFailure': 'Paket tidak dapat dihapus. Coba lagi.',
+  'lumen.identityPacks.deleteWarning':
+    'Menghapus {name} akan menghapus pencocokan judul yang dibagikan melalui paket ini untuk semua akun.',
+  'lumen.identityPacks.deleted': '{name} telah dihapus untuk semua akun.',
+  'lumen.identityPacks.download': 'Unduh paket',
+  'lumen.identityPacks.downloadFailure':
+    'Paket tidak dapat diunduh. Coba lagi.',
+  'lumen.identityPacks.draftSummary':
+    '{name} ({id}) berisi {count} pencocokan judul.',
+  'lumen.identityPacks.empty': 'Belum ada paket bersama yang diterbitkan.',
+  'lumen.identityPacks.fileTooLarge':
+    'Ukuran paket tidak boleh melebihi 5 MiB.',
+  'lumen.identityPacks.help':
+    'Paket bersama berlaku untuk semua akun. Pencocokan judul pribadi pengguna diutamakan.',
+  'lumen.identityPacks.invalidFile':
+    'Pilih file JSON paket pencocokan judul yang didukung.',
+  'lumen.identityPacks.keep': 'Simpan paket bersama',
+  'lumen.identityPacks.loading': 'Memuat paket bersama…',
+  'lumen.identityPacks.packCount': '{id} · {count} pencocokan judul',
+  'lumen.identityPacks.publish': 'Terbitkan paket bersama',
+  'lumen.identityPacks.publishFailure':
+    'Paket tidak dapat diterbitkan. Periksa file, lalu coba lagi.',
+  'lumen.identityPacks.published':
+    '{name} dipublikasikan. {total} kecocokan: {imported} baru, {updated} berubah, {unchanged} tetap, {removed} dihapus.',
+  'lumen.identityPacks.readFailure': 'File yang dipilih tidak dapat dibaca.',
+  'lumen.identityPacks.replace': 'Ganti paket bersama',
+  'lumen.identityPacks.replaceWarning':
+    'Publikasi akan mengganti semua entri dalam paket yang sudah ada dengan ID ini.',
+  'lumen.identityPacks.title': 'Kecocokan judul bersama di Temukan',
+  'lumen.identityPacks.what': 'paket kecocokan judul bersama',
+  'lumen.importMediaServerUsers.alreadyImported': 'Sudah diimpor',
+  'lumen.importMediaServerUsers.close': 'Tutup impor',
+  'lumen.importMediaServerUsers.confirmTitle': '{action}?',
+  'lumen.importMediaServerUsers.failure': 'Pengguna tidak dapat diimpor.',
+  'lumen.importMediaServerUsers.goBack': 'Kembali',
+  'lumen.importMediaServerUsers.importSelected': 'Impor pengguna terpilih',
+  'lumen.importMediaServerUsers.imported':
+    '{added} pengguna diimpor, {refreshed} diperbarui.',
+  'lumen.importMediaServerUsers.loading': 'Memuat pengguna dari penyedia…',
+  'lumen.importMediaServerUsers.noNewUsers':
+    'Tidak ada pengguna baru untuk diimpor.',
+  'lumen.importMediaServerUsers.selectedBody':
+    '{count} pengguna dipilih dari {provider}.',
+  'lumen.importMediaServerUsers.sync': 'Sinkronkan pengguna yang ada',
+  'lumen.importMediaServerUsers.syncBody':
+    'Perbarui akun Plex yang terhubung dan impor pengguna Plex yang baru memenuhi syarat.',
+  'lumen.importMediaServerUsers.syncExisting': 'Sinkronkan pengguna yang ada',
+  'lumen.importMediaServerUsers.title': 'Impor pengguna {provider}',
+  'lumen.importMediaServerUsers.userGroup': 'pengguna {provider}',
+  'lumen.importMediaServerUsers.what': 'pengguna {provider}',
+  'lumen.indexerSearch.handoffUnconfirmed':
+    'Pengiriman ke klien tidak dapat dikonfirmasi. Periksa klien sebelum mencari dan mencoba lagi.',
+  'lumen.indexerSearch.noCategories':
+    'Tidak ada kategori media aktif yang tersedia untuk akun ini.',
+  'lumen.indexerSearch.resultsFound': 'Hasil dari Prowlarr: {count}.',
+  'lumen.issueReport.4k': '4K',
+  'lumen.issueReport.cancel': 'Batal',
+  'lumen.issueReport.chooseEpisodes': 'Pilih episode',
+  'lumen.issueReport.chooseScope': 'Pilih musim atau episode yang bermasalah.',
+  'lumen.issueReport.describe': 'Jelaskan masalahnya',
+  'lumen.issueReport.description': 'Deskripsi masalah',
+  'lumen.issueReport.episode': 'Episode {episode}',
+  'lumen.issueReport.episodes': 'episode dalam musim',
+  'lumen.issueReport.hd': 'HD',
+  'lumen.issueReport.issueType': 'Jenis masalah',
+  'lumen.issueReport.loadingEpisodes': 'Memuat episode…',
+  'lumen.issueReport.media': 'Media',
+  'lumen.issueReport.myAccount': 'Akun saya',
+  'lumen.issueReport.noSeasons':
+    'Tidak ada musim yang dapat dilaporkan untuk kualitas ini.',
+  'lumen.issueReport.quality': 'Kualitas',
+  'lumen.issueReport.reason': 'Alasan',
+  'lumen.issueReport.reason.damaged_file': 'File rusak atau tidak dapat dibaca',
+  'lumen.issueReport.reason.incorrect_metadata': 'Judul atau metadata keliru',
+  'lumen.issueReport.reason.missing_content': 'Konten tidak lengkap',
+  'lumen.issueReport.reason.missing_issue': 'Nomor terbitan tidak tersedia',
+  'lumen.issueReport.reason.other': 'Lainnya',
+  'lumen.issueReport.reason.wrong_edition': 'Edisi atau varian keliru',
+  'lumen.issueReport.reason.wrong_issue': 'Nomor terbitan atau tanggal keliru',
+  'lumen.issueReport.reportFor': 'Laporan untuk',
+  'lumen.issueReport.reportIssue': 'Laporkan masalah',
+  'lumen.issueReport.reporters': 'pelapor',
+  'lumen.issueReport.search': 'Cari',
+  'lumen.issueReport.searchUsers': 'Cari pengguna',
+  'lumen.issueReport.season': 'Musim {season}',
+  'lumen.issueReport.submit': 'Kirim laporan',
+  'lumen.issueReport.type.1': 'Video',
+  'lumen.issueReport.type.2': 'Audio',
+  'lumen.issueReport.type.3': 'Takarir',
+  'lumen.issueReport.type.4': 'Lainnya',
+  'lumen.issueReport.unconfirmed':
+    'Laporan tidak dapat dikonfirmasi. Periksa halaman Masalah sebelum mengirim ulang.',
+  'lumen.issueReport.userName': 'Nama pengguna',
+  'lumen.issueReport.wholeSeason': 'Gunakan seluruh musim',
+  'lumen.issues.addComment': 'Tambah komentar',
+  'lumen.issues.album': 'Album',
+  'lumen.issues.allIssues': 'Semua masalah',
+  'lumen.issues.anyAlbumType': 'Semua jenis album',
+  'lumen.issues.backToIssues': 'Kembali ke Masalah',
+  'lumen.issues.cancelEdit': 'Batalkan pengeditan',
+  'lumen.issues.comment': 'Komentar',
+  'lumen.issues.deleteComment': 'Hapus komentar',
+  'lumen.issues.deleteCommentBody':
+    'Komentar ini akan dihapus secara permanen.',
+  'lumen.issues.deleteCommentQuestion': 'Hapus komentar ini?',
+  'lumen.issues.deleteIssue': 'Hapus masalah',
+  'lumen.issues.deleteIssueBody':
+    'Laporan dan diskusinya akan dihapus secara permanen.',
+  'lumen.issues.deleteIssueQuestion': 'Hapus masalah ini?',
+  'lumen.issues.discussion': 'Diskusi masalah',
+  'lumen.issues.editComment': 'Edit komentar',
+  'lumen.issues.editDescription': 'Edit deskripsi',
+  'lumen.issues.editIssueDescription': 'Edit deskripsi masalah',
+  'lumen.issues.ep': 'EP',
+  'lumen.issues.episode': 'Episode {episode}',
+  'lumen.issues.episodesLoadError': 'Detail episode tidak dapat dimuat.',
+  'lumen.issues.retryEpisodes': 'Coba lagi',
+  'lumen.issues.loadingEpisodes': 'Memuat detail episode…',
+  'lumen.issues.untitledEpisode': 'Episode tanpa judul',
+  'lumen.issues.noEpisodeDetails': 'Tidak ada episode yang cocok.',
+  'lumen.issues.allSeasons': 'Semua musim',
+  'lumen.issues.entireSeries': 'Seluruh serial',
+  'lumen.issues.episodes': 'Episode {episodes}',
+  'lumen.issues.filter.filter': 'Status masalah',
+  'lumen.issues.filter.issueType': 'Jenis masalah',
+  'lumen.issues.filter.mediaType': 'Jenis media',
+  'lumen.issues.filter.sort': 'Urutkan masalah',
+  'lumen.issues.filter.sortDirection': 'Arah pengurutan',
+  'lumen.issues.filter.timeFrame': 'Rentang waktu pelaporan',
+  'lumen.issues.group.filters': 'Filter',
+  'lumen.issues.group.media': 'Filter media',
+  'lumen.issues.group.sort': 'Urutkan berdasarkan',
+  'lumen.issues.pinSaveFailed':
+    'Preferensi tampilan filter ini tidak dapat disimpan. Coba lagi.',
+  'lumen.issues.group.task': 'Filter tugas',
+  'lumen.issues.issue': 'Masalah',
+  'lumen.issues.issues': 'Masalah',
+  'lumen.issues.loadFailed': 'Tidak dapat memuat daftar masalah',
+  'lumen.issues.detailLoadFailed': 'Tidak dapat memuat masalah ini',
+  'lumen.issues.loading': 'Memuat daftar masalah…',
+  'lumen.issues.loadingIssue': 'Memuat masalah…',
+  'lumen.issues.loadingTitle': 'Memuat judul…',
+  'lumen.issues.runtimeMinutes': '{value} menit',
+  'lumen.issues.pageCount': '{value} halaman',
+  'lumen.issues.issueCount': '{value} masalah',
+  'lumen.issues.hideDetails': 'Sembunyikan detail',
+  'lumen.issues.viewDetails': 'Lihat detail',
+  'lumen.issues.issueDetails': 'Detail masalah',
+  'lumen.issues.media.album': 'Album',
+  'lumen.issues.media.book': 'Buku',
+  'lumen.issues.media.comic': 'Komik',
+  'lumen.issues.media.magazine': 'Majalah',
+  'lumen.issues.media.movie': 'Film',
+  'lumen.issues.media.series': 'Serial',
+  'lumen.issues.metadata.albumType': 'Jenis album',
+  'lumen.issues.metadata.genre': 'Genre',
+  'lumen.issues.metadata.network': 'Jaringan TV',
+  'lumen.issues.metadata.releaseYear': 'Tahun rilis',
+  'lumen.issues.metadata.studio': 'Studio',
+  'lumen.issues.nextPage': 'Halaman berikutnya',
+  'lumen.issues.noMatches': 'Tidak ada masalah yang cocok dengan tampilan ini.',
+  'lumen.issues.notFound': 'Masalah tidak ditemukan.',
+  'lumen.issues.open': 'Buka',
+  'lumen.issues.openMedia': 'Buka {media}',
+  'lumen.issues.option.filter.all': 'Semua status',
+  'lumen.issues.option.filter.open': 'Terbuka',
+  'lumen.issues.option.filter.resolved': 'Terselesaikan',
+  'lumen.issues.option.issueType.all': 'Semua jenis masalah',
+  'lumen.issues.option.issueType.audio': 'Audio',
+  'lumen.issues.option.issueType.other': 'Lainnya',
+  'lumen.issues.option.issueType.subtitle': 'Takarir',
+  'lumen.issues.option.issueType.video': 'Video',
+  'lumen.issues.option.mediaType.all': 'Semua media',
+  'lumen.issues.option.mediaType.book': 'Buku',
+  'lumen.issues.option.mediaType.comic': 'Komik',
+  'lumen.issues.option.mediaType.magazine': 'Majalah',
+  'lumen.issues.option.mediaType.movie': 'Film',
+  'lumen.issues.option.mediaType.music': 'Musik',
+  'lumen.issues.option.mediaType.tv': 'Serial',
+  'lumen.issues.option.sort.all': 'Tanggal laporan',
+  'lumen.issues.option.sort.modified': 'Terakhir diperbarui',
+  'lumen.issues.option.sort.status': 'Status',
+  'lumen.issues.option.sortDirection.all': 'Menurun',
+  'lumen.issues.option.sortDirection.asc': 'Menaik',
+  'lumen.issues.option.timeFrame.14d': '14 hari',
+  'lumen.issues.option.timeFrame.30d': '30 hari',
+  'lumen.issues.option.timeFrame.6m': '6 bulan',
+  'lumen.issues.option.timeFrame.7d': '7 hari',
+  'lumen.issues.option.timeFrame.all': 'Kapan saja',
+  'lumen.issues.page': 'Halaman {page}',
+  'lumen.issues.pages': 'Halaman daftar masalah',
+  'lumen.issues.previousPage': 'Halaman sebelumnya',
+  'lumen.issues.reopenIssue': 'Buka kembali masalah',
+  'lumen.issues.reporter': 'Pelapor',
+  'lumen.issues.resolveIssue': 'Tandai masalah selesai',
+  'lumen.issues.resolved': 'Terselesaikan',
+  'lumen.issues.saveEdit': 'Simpan perubahan',
+  'lumen.issues.search': 'Cari',
+  'lumen.issues.searchLabel': 'Cari masalah',
+  'lumen.issues.searchPlaceholder': 'Cari masalah',
+  'lumen.issues.season': 'Musim {season}',
+  'lumen.issues.single': 'Tunggal',
+  'lumen.issues.type.0': 'Masalah',
+  'lumen.issues.type.1': 'Video',
+  'lumen.issues.type.2': 'Audio',
+  'lumen.issues.type.3': 'Takarir',
+  'lumen.issues.type.4': 'Lainnya',
+  'lumen.issues.updateUnconfirmed':
+    'Pembaruan tidak dapat dikonfirmasi. Periksa diskusi sebelum mencoba lagi.',
+  'lumen.issues.yearPlaceholder': 'YYYY atau before-1970',
+  'lumen.keywordResults.empty': 'Tidak ada tag topik yang cocok.',
+  'lumen.keywordResults.loading': 'Mencari tag topik…',
+  'lumen.keywordResults.next': 'Halaman tag berikutnya',
+  'lumen.keywordResults.page': 'Halaman tag {page}',
+  'lumen.keywordResults.pageTotal': ' dari {total}',
+  'lumen.keywordResults.pages': 'Halaman tag topik',
+  'lumen.keywordResults.previous': 'Halaman tag sebelumnya',
+  'lumen.keywordResults.results': 'Hasil pencarian tag topik',
+  'lumen.keywordResults.what': 'tag topik',
+  'lumen.login.back': 'Kembali',
+  'lumen.login.cancel': 'Batal',
+  'lumen.login.companion': 'Pendamping Lumen',
+  'lumen.login.continueLink': 'Lanjutkan dengan tautan masuk',
+  'lumen.login.continueServer': 'Lanjutkan dengan {serverName}',
+  'lumen.login.disabled':
+    'Fitur masuk dinonaktifkan. Hubungi administrator Anda.',
+  'lumen.login.email': 'Email',
+  'lumen.login.errorConnection':
+    'Tidak dapat terhubung ke {serverName}. Coba lagi sebentar.',
+  'lumen.login.errorCredentials': 'Nama pengguna atau kata sandi salah.',
+  'lumen.login.errorEmail': 'Masukkan alamat email yang valid.',
+  'lumen.login.errorNoAccess':
+    'Akun ini belum punya akses. Minta pengelola server ini untuk menambahkan Anda.',
+  'lumen.login.errorTooMany':
+    'Terlalu banyak percobaan masuk. Tunggu beberapa menit, lalu coba lagi.',
+  'lumen.login.errorUnknown': 'Terjadi kesalahan saat masuk. Coba lagi.',
+  'lumen.login.familySubtitle':
+    'Gunakan nama pengguna dan kata sandi yang biasa Anda pakai untuk menonton.',
+  'lumen.login.forgotPassword': 'Lupa kata sandi?',
+  'lumen.login.included': 'Lumen disertakan dalam SeerrNG',
+  'lumen.login.moreOptions': 'Opsi masuk lainnya',
+  'lumen.login.oidcCallbackFailure':
+    'Tidak dapat menyelesaikan proses masuk dengan OpenID Connect. Mulai lagi.',
+  'lumen.login.oidcStartFailure':
+    'Tidak dapat memulai proses masuk dengan OpenID Connect. Periksa konfigurasi penyedia dan URL aplikasi SeerrNG.',
+  'lumen.login.openFullSeerr': 'Buka SeerrNG versi lengkap',
+  'lumen.login.password': 'Kata sandi',
+  'lumen.login.plexLoading': 'Menyelesaikan proses masuk dengan Plex…',
+  'lumen.login.quickGettingCode': 'Mengambil kode…',
+  'lumen.login.quickInstructions':
+    'Di {serverName}, buka Pengaturan → Quick Connect, lalu masukkan kode ini.',
+  'lumen.login.quickWaiting': 'Menunggu persetujuan…',
+  'lumen.login.retry': 'Coba lagi',
+  'lumen.login.serverSubtitle':
+    'Gunakan akun yang sama dengan yang Anda gunakan untuk {serverName}.',
+  'lumen.login.serverUnreachable':
+    'Tidak dapat terhubung ke server. Periksa koneksi Anda dan coba lagi.',
+  'lumen.login.serverUsername': 'Nama pengguna {serverName}',
+  'lumen.login.signIn': 'Masuk',
+  'lumen.login.signInProvider': 'Masuk dengan {providerName}',
+  'lumen.login.signInServer': 'Masuk dengan {serverName}',
+  'lumen.login.signInWithCode': 'Masuk dengan kode',
+  'lumen.login.titleBooks': 'Masuk untuk meminta film, serial, dan buku',
+  'lumen.login.titleVideo': 'Masuk untuk meminta film dan serial',
+  'lumen.login.useEmailInstead': 'Gunakan email dan kata sandi',
+  'lumen.login.useQuickConnect': 'Gunakan Quick Connect',
+  'lumen.login.useServerInstead': 'Gunakan akun {serverName} Anda',
+  'lumen.login.username': 'Nama pengguna',
+  'lumen.magazineRequest.alreadyAvailable': 'Sudah ada di pustaka',
+  'lumen.magazineRequest.alreadyRequested': 'Majalah ini sudah diminta',
+  'lumen.magazineRequest.approval': 'Persetujuan',
+  'lumen.magazineRequest.approvalRequired': 'Perlu persetujuan',
+  'lumen.magazineRequest.autoApproved': 'Disetujui otomatis',
+  'lumen.magazineRequest.backendFailure': 'Permintaan majalah gagal.',
+  'lumen.magazineRequest.blocklisted': 'Majalah ini ada dalam daftar blokir',
+  'lumen.magazineRequest.cancel': 'Batal',
+  'lumen.magazineRequest.defaultService': 'Bawaan ({name})',
+  'lumen.magazineRequest.latestIssue': 'Edisi terbaru',
+  'lumen.magazineRequest.noService':
+    'Belum ada layanan majalah yang dikonfigurasi. Permintaan majalah tidak tersedia.',
+  'lumen.magazineRequest.notAvailable': 'Tidak tersedia',
+  'lumen.magazineRequest.quotaPeriod': 'Periode kuota: {days} hari.',
+  'lumen.magazineRequest.quotaReached': 'Kuota permintaan majalah telah habis.',
+  'lumen.magazineRequest.quotaRemaining':
+    'Tersisa {remaining} dari {limit} permintaan majalah.',
+  'lumen.magazineRequest.ready': 'Siap diajukan',
+  'lumen.magazineRequest.recheckQuota': 'Periksa ulang kuota',
+  'lumen.magazineRequest.requestFailure': 'Permintaan gagal',
+  'lumen.magazineRequest.requested': 'Majalah sudah diminta',
+  'lumen.magazineRequest.send': 'Kirim permintaan',
+  'lumen.magazineRequest.service': 'Layanan',
+  'lumen.magazineRequest.status': 'Status',
+  'lumen.magazineRequest.title': 'Minta majalah',
+  'lumen.magazineRequest.unavailable': 'Majalah ini tidak bisa diminta',
+  'lumen.managedEpisodeQueue.confirmBody':
+    'Ini berlaku untuk permintaan TV interaktif yang sudah ada maupun yang akan datang. Episode yang sudah diminta tetap dalam antrean.',
+  'lumen.managedEpisodeQueue.confirmTitle':
+    'Simpan pengaturan bawaan antrean episode untuk {name}?',
+  'lumen.managedEpisodeQueue.episodesAhead': 'Jumlah episode berikutnya',
+  'lumen.managedEpisodeQueue.goBack': 'Kembali',
+  'lumen.managedEpisodeQueue.loading': 'Memuat antrean episode…',
+  'lumen.managedEpisodeQueue.off': 'Nonaktif',
+  'lumen.managedEpisodeQueue.saveDefault': 'Simpan pengaturan bawaan',
+  'lumen.managedEpisodeQueue.saveFailure':
+    'Gagal menyimpan pengaturan bawaan antrean episode.',
+  'lumen.managedEpisodeQueue.saved':
+    'Pengaturan bawaan antrean episode disimpan.',
+  'lumen.managedEpisodeQueue.title': 'Pengaturan bawaan antrean episode',
+  'lumen.managedLinkedAccounts.confirm': 'Putuskan tautan akun',
+  'lumen.managedLinkedAccounts.confirmBody':
+    'Tindakan ini menghapus metode masuk yang tertaut dari akun ini.',
+  'lumen.managedLinkedAccounts.confirmTitle': 'Putuskan tautan {name}?',
+  'lumen.managedLinkedAccounts.empty': 'Tidak ada akun tertaut.',
+  'lumen.managedLinkedAccounts.goBack': 'Kembali',
+  'lumen.managedLinkedAccounts.loading': 'Memuat akun tertaut…',
+  'lumen.managedLinkedAccounts.passwordStatus': 'status kata sandi',
+  'lumen.managedLinkedAccounts.unlink': 'Putuskan tautan {name}',
+  'lumen.managedLinkedAccounts.unlinkFailure': 'Gagal memutuskan tautan akun.',
+  'lumen.managedLinkedAccounts.unlinked': 'Tautan akun diputus.',
+  'lumen.managedLinkedAccounts.what': 'akun tertaut',
+  'lumen.managedLoginLinks.copied': 'Tautan masuk disalin.',
+  'lumen.managedLoginLinks.copy': 'Salin tautan',
+  'lumen.managedLoginLinks.copyFallback':
+    'Pilih dan salin tautan dari kolom tersebut.',
+  'lumen.managedLoginLinks.create': 'Buat tautan masuk',
+  'lumen.managedLoginLinks.description':
+    'Setiap tautan kedaluwarsa setelah 30 menit atau setelah digunakan sekali.',
+  'lumen.managedLoginLinks.empty': 'Belum ada tautan masuk.',
+  'lumen.managedLoginLinks.expires': 'Kedaluwarsa pada {date}',
+  'lumen.managedLoginLinks.loading': 'Memuat tautan masuk…',
+  'lumen.managedLoginLinks.newLink': 'Tautan masuk baru',
+  'lumen.managedLoginLinks.revoke': 'Cabut tautan',
+  'lumen.managedLoginLinks.revoked': 'Tautan masuk dicabut.',
+  'lumen.managedLoginLinks.status.active': 'Aktif',
+  'lumen.managedLoginLinks.status.expired': 'Kedaluwarsa',
+  'lumen.managedLoginLinks.status.revoked': 'Dicabut',
+  'lumen.managedLoginLinks.status.used': 'Sudah digunakan',
+  'lumen.managedLoginLinks.title': 'Tautan masuk sekali pakai',
+  'lumen.managedLoginLinks.updateFailure':
+    'Tidak dapat memperbarui tautan masuk.',
+  'lumen.managedLoginLinks.what': 'tautan masuk',
+  'lumen.managedMaturity.description':
+    'Batas berlaku saat menjelajahi dan mengajukan permintaan. Jika batas ditetapkan, judul tanpa rating usia AS yang dikenali akan diblokir.',
+  'lumen.managedMaturity.loading': 'Memuat batas rating usia…',
+  'lumen.managedMaturity.movieMaturityRatingLimit': 'Batas rating usia film',
+  'lumen.managedMaturity.noLimit': 'Tanpa batas',
+  'lumen.managedMaturity.save': 'Simpan batas rating usia',
+  'lumen.managedMaturity.saveFailure':
+    'Tidak dapat menyimpan batas rating usia.',
+  'lumen.managedMaturity.saved': 'Batas rating usia tersimpan.',
+  'lumen.managedMaturity.tvMaturityRatingLimit': 'Batas rating usia serial',
+  'lumen.managedMaturity.what': 'batas rating usia',
+  'lumen.managedMediaCategories.accountOverrides':
+    'Menggunakan pengaturan khusus akun.',
+  'lumen.managedMediaCategories.confirmFailure':
+    'Tidak dapat mengonfirmasi pengaturan yang tersimpan. Periksa nilai saat ini, lalu coba lagi.',
+  'lumen.managedMediaCategories.hide': 'Sembunyikan',
+  'lumen.managedMediaCategories.indexerDetails': 'Detail indexer',
+  'lumen.managedMediaCategories.indexerDisabled':
+    'Detail indexer dinonaktifkan oleh server.',
+  'lumen.managedMediaCategories.indexerFailure':
+    'Tidak dapat menyimpan pengaturan tampilan indexer.',
+  'lumen.managedMediaCategories.indexerSaved':
+    'Pengaturan tampilan indexer tersimpan.',
+  'lumen.managedMediaCategories.loading': 'Memuat kategori media…',
+  'lumen.managedMediaCategories.restore': 'Pulihkan pengaturan bawaan server',
+  'lumen.managedMediaCategories.retry': 'Coba lagi',
+  'lumen.managedMediaCategories.save': 'Simpan kategori',
+  'lumen.managedMediaCategories.saveFailure':
+    'Tidak dapat menyimpan kategori media.',
+  'lumen.managedMediaCategories.saved': 'Kategori media tersimpan.',
+  'lumen.managedMediaCategories.serverDefaults':
+    'Menggunakan pengaturan bawaan server.',
+  'lumen.managedMediaCategories.show': 'Tampilkan',
+  'lumen.managedMediaCategories.useDefault': 'Gunakan bawaan server',
+  'lumen.managedMediaCategories.what': 'kategori media',
+  'lumen.managedPassword.confirmPassword': 'Konfirmasi kata sandi lokal baru',
+  'lumen.managedPassword.description':
+    'Atur kata sandi baru untuk akses masuk lokal {name} di SeerrNG.',
+  'lumen.managedPassword.mismatch':
+    'Masukkan kata sandi yang sama di kedua kolom, minimal 8 karakter.',
+  'lumen.managedPassword.newPassword': 'Kata sandi lokal baru',
+  'lumen.managedPassword.save': 'Simpan kata sandi lokal',
+  'lumen.managedPassword.saveFailure':
+    'Tidak dapat menyimpan kata sandi lokal.',
+  'lumen.managedPassword.saved': 'Kata sandi lokal tersimpan.',
+  'lumen.managedQuotas.allTime': 'sepanjang waktu',
+  'lumen.managedQuotas.bothValues':
+    'Isi kedua nilai atau kosongkan keduanya untuk menggunakan pengaturan bawaan server.',
+  'lumen.managedQuotas.category.book': 'Buku',
+  'lumen.managedQuotas.category.comic': 'Komik',
+  'lumen.managedQuotas.category.magazine': 'Majalah',
+  'lumen.managedQuotas.category.movie': 'Film',
+  'lumen.managedQuotas.category.music': 'Musik',
+  'lumen.managedQuotas.category.software': 'Perangkat Lunak',
+  'lumen.managedQuotas.category.tv': 'Serial',
+  'lumen.managedQuotas.confirmFailure':
+    'Kuota permintaan yang disimpan tidak dapat dikonfirmasi. Periksa nilai saat ini, lalu coba lagi.',
+  'lumen.managedQuotas.days': 'Periode kuota (hari)',
+  'lumen.managedQuotas.description':
+    'Kosongkan kedua kolom untuk menggunakan pengaturan bawaan server.',
+  'lumen.managedQuotas.limit': 'Batas permintaan',
+  'lumen.managedQuotas.loading': 'Memuat kuota permintaan…',
+  'lumen.managedQuotas.mediaType': 'Jenis media',
+  'lumen.managedQuotas.perDay': 'per {count} hari',
+  'lumen.managedQuotas.perDays': 'per {count} hari',
+  'lumen.managedQuotas.requestWindow': '{count} permintaan {window}',
+  'lumen.managedQuotas.requestsWindow': '{count} permintaan {window}',
+  'lumen.managedQuotas.save': 'Simpan kuota',
+  'lumen.managedQuotas.saveFailure': 'Kuota permintaan tidak dapat disimpan.',
+  'lumen.managedQuotas.saved': 'Kuota permintaan disimpan.',
+  'lumen.managedQuotas.serverDefault': 'Bawaan server: {value}',
+  'lumen.managedQuotas.unlimited': 'permintaan tanpa batas',
+  'lumen.managedQuotas.what': 'kuota permintaan',
+  'lumen.managedTvAccess.everyone': 'Aktif untuk semua orang',
+  'lumen.managedTvAccess.loading': 'Memuat akses permintaan serial…',
+  'lumen.managedTvAccess.refresh': 'Perbarui akses',
+  'lumen.managedTvAccess.requested': 'Diajukan pada {date}',
+  'lumen.managedTvAccess.review': 'Tinjau permintaan akses serial',
+  'lumen.managedTvAccess.status.approved': 'Disetujui · nonaktif',
+  'lumen.managedTvAccess.status.denied': 'Permintaan ditolak',
+  'lumen.managedTvAccess.status.enabled': 'Aktif untuk akun ini',
+  'lumen.managedTvAccess.status.off': 'Perlu persetujuan',
+  'lumen.managedTvAccess.status.pending': 'Menunggu persetujuan',
+  'lumen.managedTvAccess.title': 'Akses untuk meminta serial',
+  'lumen.me.accountSettings': 'Pengaturan akun',
+  'lumen.me.appearance': 'Tampilan',
+  'lumen.me.darkDefault': 'Tema gelap digunakan secara bawaan',
+  'lumen.me.discoverRows': 'Baris di halaman Temukan',
+  'lumen.me.fullSeerrNG': 'SeerrNG lengkap',
+  'lumen.me.mediaServer': 'Server media: {name}',
+  'lumen.me.mediaServerAdmin': 'Diatur oleh admin Anda di lumen-config.json',
+  'lumen.me.mediaServerFollows': 'Mengikuti pengaturan server media SeerrNG',
+  'lumen.me.more': 'Lainnya',
+  'lumen.me.myProfile': 'Profil saya',
+  'lumen.me.narratorHelp':
+    'Nonaktif: satu tombol Minta untuk langsung meminta rekaman terbaik yang tersedia',
+  'lumen.me.narratorTitle': 'Pilih narator buku audio',
+  'lumen.me.open': 'Buka',
+  'lumen.me.openLink': 'Buka {resource}',
+  'lumen.me.preferencesSaveFailure':
+    'Preferensi Lumen tidak dapat disinkronkan ke akun Anda.',
+  'lumen.me.quickRequestHover':
+    'Arahkan kursor ke poster untuk menampilkan tombol Minta tanpa membuka poster',
+  'lumen.me.quickRequestTitle': 'Permintaan cepat dari poster',
+  'lumen.me.quickRequestTouch':
+    'Ketuk + pada poster untuk meminta judul tanpa membuka poster',
+  'lumen.me.releaseCalendar': 'Kalender rilis',
+  'lumen.me.requestOptionsHelp':
+    'Nonaktif: tombol Minta pada poster menggunakan server, kualitas, dan folder bawaan',
+  'lumen.me.requestOptionsTitle':
+    'Pilih server dan folder saat membuat permintaan cepat',
+  'lumen.me.requesting': 'Pengajuan permintaan',
+  'lumen.me.reset': 'Atur ulang',
+  'lumen.me.resetDefaults': 'Kembalikan ke setelan bawaan',
+  'lumen.me.resetDefaultsQuestion': 'Kembalikan ke setelan bawaan?',
+  'lumen.me.retry': 'Coba lagi',
+  'lumen.me.row.audiobooks': 'Buku audio populer',
+  'lumen.me.row.books': 'Buku populer',
+  'lumen.me.row.comingSoon': 'Segera hadir',
+  'lumen.me.row.genres': 'Jelajahi berdasarkan genre',
+  'lumen.me.row.hero': 'Populer saat ini',
+  'lumen.me.row.newOnServer': 'Baru di {server}',
+  'lumen.me.row.popularSeries': 'Serial populer',
+  'lumen.me.row.trendingMovies': 'Film yang sedang tren',
+  'lumen.me.setByAdmin': 'Diatur oleh admin Anda',
+  'lumen.admin.animeShortcut': 'Sediakan pintasan Anime di bawah Serial',
+  'lumen.admin.animeShortcutHelp':
+    'Anggota dapat menyembunyikan pintasan ini di menu Anda. Ini tidak mengubah akses ke judul.',
+  'lumen.me.showAnime': 'Tampilkan Anime di bawah Serial',
+  'lumen.me.showBooksHelp': 'Nonaktif: Lumen hanya menampilkan film dan serial',
+  'lumen.me.showBooksTitle': 'Tampilkan buku dan buku audio',
+  'lumen.me.signOut': 'Keluar',
+  'lumen.me.signOutFailure': 'Gagal keluar. Coba lagi.',
+  'lumen.me.signedInTo': 'Sudah masuk ke SeerrNG',
+  'lumen.me.theme': 'Tema',
+  'lumen.me.theme.dark': 'Gelap',
+  'lumen.me.theme.light': 'Terang',
+  'lumen.me.theme.system': 'Ikuti perangkat',
+  'lumen.me.wholeSeriesHelp':
+    'Nonaktif: pilih sendiri season setiap kali membuat permintaan',
+  'lumen.me.wholeSeriesTitle': 'Minta seluruh serial secara default',
+  'lumen.mediaCategory.sports': 'Olahraga',
+  'lumen.mediaServerConnection.analyzePlayback': 'Analisis media saat diputar',
+  'lumen.mediaServerConnection.bridgeFailed':
+    'Tidak dapat mengubah pengaturan masuk melalui penghubung. Pastikan Jellyfin terhubung dan fitur masuk melalui server media diaktifkan.',
+  'lumen.mediaServerConnection.bridgeSaved':
+    'Pengaturan masuk melalui Bridge disimpan.',
+  'lumen.mediaServerConnection.chooseConnection': 'Pilih koneksi',
+  'lumen.mediaServerConnection.connection': 'Koneksi {provider}',
+  'lumen.mediaServerConnection.confirmFailure':
+    'Tidak dapat mengonfirmasi pengaturan koneksi yang tersimpan.',
+  'lumen.mediaServerConnection.discover': 'Cari server Plex',
+  'lumen.mediaServerConnection.discoverFailed':
+    'Tidak dapat menemukan server Plex. Coba lagi atau masukkan alamat secara manual.',
+  'lumen.mediaServerConnection.discoveredConnection':
+    'Koneksi Plex yang ditemukan',
+  'lumen.mediaServerConnection.enableBridge':
+    'Aktifkan masuk melalui Jellyfin Bridge',
+  'lumen.mediaServerConnection.enterAddress':
+    'Masukkan alamat secara manual atau ulangi pencarian.',
+  'lumen.mediaServerConnection.field.apiKey': 'Kunci API server',
+  'lumen.mediaServerConnection.field.externalHostname': 'URL eksternal server',
+  'lumen.mediaServerConnection.field.ip': 'Nama host server',
+  'lumen.mediaServerConnection.field.jellyfinForgotPasswordUrl':
+    'URL pengaturan ulang kata sandi',
+  'lumen.mediaServerConnection.field.port': 'Port server',
+  'lumen.mediaServerConnection.field.urlBase': 'Jalur dasar server',
+  'lumen.mediaServerConnection.field.webAppUrl': 'URL aplikasi web Plex',
+  'lumen.mediaServerConnection.local': 'Lokal',
+  'lumen.mediaServerConnection.noServers':
+    'Tidak ada server Plex yang ditemukan.',
+  'lumen.mediaServerConnection.recommended': 'Direkomendasikan',
+  'lumen.mediaServerConnection.remote': 'Jarak jauh',
+  'lumen.mediaServerConnection.saveConnection': 'Simpan koneksi {provider}',
+  'lumen.mediaServerConnection.saveFailed':
+    'Tidak dapat menyimpan koneksi {provider}. Periksa alamat dan kredensial, lalu coba lagi.',
+  'lumen.mediaServerConnection.saved': 'Pengaturan koneksi disimpan.',
+  'lumen.mediaServerConnection.savedKey': 'Kunci tersimpan',
+  'lumen.mediaServerConnection.tautulliField.apiKey': 'Kunci API Tautulli',
+  'lumen.mediaServerConnection.tautulliField.externalHostname':
+    'URL eksternal Tautulli',
+  'lumen.mediaServerConnection.tautulliField.ip': 'Nama host Tautulli',
+  'lumen.mediaServerConnection.tautulliField.port': 'Port Tautulli',
+  'lumen.mediaServerConnection.tautulliField.urlBase': 'Jalur dasar Tautulli',
+  'lumen.mediaServerConnection.unreachable':
+    'Tidak ada koneksi Plex yang ditemukan yang dapat dijangkau.',
+  'lumen.mediaServerConnection.unreachableShort': 'Tidak terjangkau',
+  'lumen.mediaServerConnection.useHttps': 'Gunakan HTTPS',
+  'lumen.mediaServerConnection.useHttpsTautulli':
+    'Gunakan HTTPS untuk Tautulli',
+  'lumen.metadata.bookshelfCatalog': 'Katalog Bookshelf',
+  'lumen.metadata.bookshelfCatalogHelp':
+    'Akses ke Hardcover diatur di server BookshelfNG atau rreading-glasses yang terhubung. Endpoint hosting bersama mengelola sendiri kredensial untuk mengakses layanan sumber.',
+  'lumen.metadata.connected': 'Terhubung',
+  'lumen.metadata.credentials': 'Kredensial metadata',
+  'lumen.metadata.credentialsSaveFailed':
+    'Tidak dapat menyimpan kredensial metadata.',
+  'lumen.metadata.credentialsSaved': 'Kredensial metadata disimpan.',
+  'lumen.metadata.failed': 'Gagal',
+  'lumen.metadata.field.anime': 'Penyedia metadata anime',
+  'lumen.metadata.field.bookCatalogProvider': 'Katalog buku utama',
+  'lumen.metadata.field.languages': 'Bahasa buku yang diizinkan',
+  'lumen.metadata.field.maxConcurrentRequests':
+    'Jumlah maksimum permintaan serentak',
+  'lumen.metadata.field.maxRequestsPerSecond':
+    'Jumlah maksimum permintaan per detik',
+  'lumen.metadata.field.tv': 'Penyedia metadata TV',
+  'lumen.metadata.invalidValues':
+    'Masukkan nilai dalam rentang yang didukung atau gunakan format bahasa yang sesuai.',
+  'lumen.metadata.loadingCredentials': 'Memuat kredensial…',
+  'lumen.metadata.notTested': 'Belum diuji',
+  'lumen.metadata.providers': 'Penyedia',
+  'lumen.metadata.removeSaved': 'Hapus kredensial tersimpan',
+  'lumen.metadata.save': 'Simpan',
+  'lumen.metadata.saveCredentials': 'Simpan kredensial metadata',
+  'lumen.metadata.saveFailed': 'Tidak dapat menyimpan pengaturan metadata.',
+  'lumen.metadata.confirmFailed':
+    'Tidak dapat mengonfirmasi pengaturan metadata yang tersimpan.',
+  'lumen.metadata.saved': 'Pengaturan tersimpan.',
+  'lumen.metadata.savedCredential': 'Kredensial tersimpan',
+  'lumen.metadata.section.books': 'Pembatasan bahasa buku',
+  'lumen.metadata.section.music': 'Metadata musik',
+  'lumen.metadata.section.video': 'TV dan anime',
+  'lumen.metadata.test': 'Uji',
+  'lumen.metadata.testFailed': 'Tidak dapat menguji penyedia metadata.',
+  'lumen.metadata.title': 'Penyedia metadata',
+  'lumen.metadata.help.video': 'Pilih penyedia metadata untuk TV dan anime.',
+  'lumen.metadata.help.music':
+    'Atur batas permintaan ke Cover Art Archive dan uji kedua penyedia metadata musik.',
+  'lumen.metadata.help.books':
+    'Masukkan hingga 50 kode bahasa tiga huruf yang dipisahkan koma, seperti eng, fre, atau ger. Kosongkan untuk mengizinkan semua bahasa. Jika bahasa dibatasi, permintaan hanya dapat diajukan untuk buku yang memiliki edisi terverifikasi dalam bahasa yang diizinkan.',
+  'lumen.metadata.credential.comicVineApiKey': 'Kunci API ComicVine',
+  'lumen.metadata.credential.metronToken': 'Token API Metron',
+  'lumen.metadata.credential.googleBooksApiKey': 'Kunci API Google Books',
+  'lumen.metadata.credential.youtubeApiKey': 'Kunci YouTube Data API',
+  'lumen.metadata.loadingSettings': 'Memuat pengaturan…',
+  'lumen.metadata.loadFailedTitle': 'Tidak dapat memuat pengaturan metadata.',
+  'lumen.metadata.credentialsLoadFailedTitle':
+    'Tidak dapat memuat kredensial metadata.',
+  'lumen.migration.addServiceFirst':
+    'Tambahkan layanan BookshelfNG di Pengaturan layanan SeerrNG untuk memigrasikan pustakanya.',
+  'lumen.migration.allCurrentFolders': 'Semua folder saat ini',
+  'lumen.migration.alreadyAtDestination': 'Sudah di lokasi tujuan',
+  'lumen.migration.audiobooks': 'Buku audio',
+  'lumen.migration.authorFileCounts':
+    '{media} media · {sidecars} berkas pendamping · {missing} hilang',
+  'lumen.migration.authorPages': 'Halaman penulis',
+  'lumen.migration.authors': 'Penulis',
+  'lumen.migration.availableSpace': 'Ruang tersedia: {space}.',
+  'lumen.migration.books': 'Buku',
+  'lumen.migration.bookshelfLibrary': 'Koleksi Bookshelf',
+  'lumen.migration.bookshelfService': 'Layanan Bookshelf',
+  'lumen.migration.bookshelfServices': 'Layanan Bookshelf',
+  'lumen.migration.cannotStart':
+    'Pratinjau ini tidak dapat dijalankan. Tinjau konflik dan peringatan yang dilaporkan.',
+  'lumen.migration.chooseRootFolder': 'Pilih folder akar',
+  'lumen.migration.clearSelection': 'Hapus pilihan',
+  'lumen.migration.confirmMove':
+    'Saya sudah meninjau pratinjau ini dan ingin BookshelfNG memindahkan file-file ini.',
+  'lumen.migration.conflict': 'Konflik: {message}',
+  'lumen.migration.contacting': 'Menghubungi BookshelfNG…',
+  'lumen.migration.currentFolder': 'Folder saat ini',
+  'lumen.migration.description':
+    'Pindahkan file buku atau buku audio antar folder akar dalam satu basis data BookshelfNG. Pratinjau memeriksa file, konflik, dan ruang disk sebelum Anda mengonfirmasi pemindahan.',
+  'lumen.migration.destinationRootFolder': 'Folder akar tujuan',
+  'lumen.migration.filterAuthors': 'Filter penulis',
+  'lumen.migration.libraryLoadFailed': 'Tidak dapat memuat koleksi Bookshelf',
+  'lumen.migration.libraryLoading': 'Memuat koleksi Bookshelf…',
+  'lumen.migration.mediaFormat': 'Format media',
+  'lumen.migration.movePreview': 'Pratinjau pemindahan',
+  'lumen.migration.moveStatus': 'Pemindahan {id}: {status}',
+  'lumen.migration.nextPage': 'Halaman berikutnya',
+  'lumen.migration.noAuthorsMatch':
+    'Tidak ada penulis yang cocok dengan filter ini.',
+  'lumen.migration.noIndividualFiles':
+    'BookshelfNG tidak menyertakan rincian per file.',
+  'lumen.migration.pageOf': 'Halaman {page} dari {total}',
+  'lumen.migration.previewCounts':
+    '{authors} penulis · {media} file media · {sidecars} file pendamping · {missing} file tidak ditemukan dan akan dilewati',
+  'lumen.migration.previewFailed':
+    'Tidak dapat menampilkan pratinjau pemindahan.',
+  'lumen.migration.previewMove': 'Pratinjau pemindahan',
+  'lumen.migration.previousPage': 'Halaman sebelumnya',
+  'lumen.migration.registeredFiles': '{count} file terdaftar',
+  'lumen.migration.requiredSpace':
+    'Ruang yang diperlukan untuk menyalin: {space}.',
+  'lumen.migration.retry': 'Coba lagi',
+  'lumen.migration.reviewAuthorsFiles': 'Tinjau penulis dan file',
+  'lumen.migration.selectAuthor': 'Pilih {name}',
+  'lumen.migration.selectMatchingAuthors': 'Pilih penulis yang cocok',
+  'lumen.migration.selectedAuthors':
+    '{count} penulis dipilih. Setiap kelompok dapat memuat hingga 1.000 penulis.',
+  'lumen.migration.servicesLoadFailed': 'Tidak dapat memuat layanan Bookshelf',
+  'lumen.migration.servicesLoading': 'Memuat layanan Bookshelf…',
+  'lumen.migration.spaceUnavailable':
+    'Informasi ruang kosong di lokasi tujuan tidak tersedia.',
+  'lumen.migration.startFailed':
+    'Tidak dapat memulai pemindahan. Periksa BookshelfNG sebelum meminta pratinjau baru.',
+  'lumen.migration.startMove': 'Mulai pemindahan',
+  'lumen.migration.statusRefreshFailed':
+    'Gagal memperbarui status. BookshelfNG mungkin masih memindahkan file.',
+  'lumen.migration.title': 'Migrasi jalur pustaka Bookshelf',
+  'lumen.migration.tooManyAuthors':
+    'BookshelfNG menampilkan 10.000 penulis pertama. Persempit daftar sebelum memilih satu kelompok.',
+  'lumen.migration.warning': 'Peringatan: {message}',
+  'lumen.movie.action.request': 'Minta',
+  'lumen.movie.action.request4k': 'Minta 4K',
+  'lumen.movie.action.request4kApproval': 'Minta persetujuan 4K',
+  'lumen.movie.3d.available': 'Versi 3D ada di pustaka',
+  'lumen.movie.3d.downloading': 'Versi 3D sedang diunduh',
+  'lumen.movie.3d.request': 'Minta versi 3D',
+  'lumen.movie.3d.requested': 'Versi 3D sudah diminta',
+  'lumen.movie.3d.sent': 'Permintaan versi 3D terkirim',
+  'lumen.movie.action.requestApproval': 'Minta persetujuan',
+  'lumen.movie.action.requestOnRelease': 'Minta · diunduh saat rilis',
+  'lumen.movie.fact.budget': 'Anggaran',
+  'lumen.movie.fact.collection': 'Koleksi',
+  'lumen.movie.fact.director': 'Sutradara',
+  'lumen.movie.fact.notYet': 'Belum',
+  'lumen.movie.fact.originalLanguage': 'Bahasa asli',
+  'lumen.movie.fact.productionCountries': 'Negara produksi',
+  'lumen.movie.fact.productionStudios': 'Studio produksi',
+  'lumen.movie.fact.rated': 'Klasifikasi usia',
+  'lumen.movie.fact.releaseDates': 'Tanggal rilis',
+  'lumen.movie.fact.released': 'Sudah dirilis',
+  'lumen.movie.fact.requested': 'Sudah diminta',
+  'lumen.movie.fact.revenue': 'Pendapatan',
+  'lumen.movie.fact.runtime': 'Durasi',
+  'lumen.movie.fact.status': 'Status',
+  'lumen.movie.fact.streamingProviders': 'Layanan streaming',
+  'lumen.movie.playbackUnavailable': 'Pemutaran 4K tidak tersedia.',
+  'lumen.movie.watch4kOn': 'Tonton dalam 4K di {server}',
+  'lumen.movie.policy.cancel': 'Batal',
+  'lumen.movie.policy.requestAnyway': 'Tetap minta',
+  'lumen.movie.policy.title': 'Kebijakan permintaan streaming',
+  'lumen.movie.recommendations': 'Rekomendasi',
+  'lumen.movie.relatedTitles': 'Judul terkait',
+  'lumen.movie.similar': 'Film serupa',
+  'lumen.movie.theaters': 'Tayang di bioskop pada {date}',
+  'lumen.music.albumLoadFailure': 'Album ini tidak dapat dimuat',
+  'lumen.music.albums': 'Album',
+  'lumen.music.anyQuality': 'Semua kualitas',
+  'lumen.music.anyReleaseType': 'Semua jenis rilisan',
+  'lumen.music.applyFilters': 'Terapkan filter musik',
+  'lumen.music.artistLoadFailure': 'Tidak dapat memuat artis ini',
+  'lumen.music.similarArtists': 'Artis serupa',
+  'lumen.music.artistMatch': 'Kecocokan artis',
+  'lumen.music.clearExactArtist': 'Hapus filter artis spesifik',
+  'lumen.music.clearFilters': 'Hapus filter musik',
+  'lumen.music.clearGenre': 'Hapus genre: {genre}',
+  'lumen.music.collectorPicks': 'Pilihan kolektor',
+  'lumen.music.discoveryFilters': 'Filter jelajah musik',
+  'lumen.music.durationMinutes': '{duration} mnt',
+  'lumen.music.eps': 'EP',
+  'lumen.music.fact.artist': 'Artis',
+  'lumen.music.fact.from': 'Asal',
+  'lumen.music.fact.label': 'Label',
+  'lumen.music.fact.released': 'Dirilis',
+  'lumen.music.fact.type': 'Jenis',
+  'lumen.music.filter.artist': 'Artis',
+  'lumen.music.filter.genre': 'Genre',
+  'lumen.music.filter.releasedFrom': 'Dirilis mulai',
+  'lumen.music.filter.releasedThrough': 'Dirilis hingga',
+  'lumen.music.filterByArtist': 'Filter musik menurut artis',
+  'lumen.music.importPlaylist': 'Impor daftar putar',
+  'lumen.music.inLibrary': 'Ada di pustaka',
+  'lumen.music.loadFailureTitle': 'Tidak dapat memuat musik',
+  'lumen.music.loadMoreFailure': 'Tidak dapat memuat hasil tambahan.',
+  'lumen.music.loading': 'Memuat…',
+  'lumen.music.loadingMore': 'Memuat hasil tambahan…',
+  'lumen.music.noMatchingArtists': 'Tidak ada artis yang cocok.',
+  'lumen.music.noReleases': 'Tidak ada rilisan yang tercantum',
+  'lumen.music.showAll': 'Tampilkan semua',
+  'lumen.music.showLess': 'Tampilkan lebih sedikit',
+  'lumen.music.nothingHere': 'Tidak ada apa pun di sini',
+  'lumen.music.plays': '{count} kali diputar',
+  'lumen.music.releaseCountMany': '{count} rilisan',
+  'lumen.music.releaseCountOne': '{count} rilisan',
+  'lumen.music.releaseType.album': 'Album',
+  'lumen.music.releaseType.audio drama': 'Drama audio',
+  'lumen.music.releaseType.audiobook': 'Buku audio',
+  'lumen.music.releaseType.broadcast': 'Siaran',
+  'lumen.music.releaseType.compilation': 'Kompilasi',
+  'lumen.music.releaseType.demo': 'Demo',
+  'lumen.music.releaseType.dj-mix': 'Mix DJ',
+  'lumen.music.releaseType.ep': 'EP',
+  'lumen.music.releaseType.field recording': 'Rekaman lapangan',
+  'lumen.music.releaseType.interview': 'Wawancara',
+  'lumen.music.releaseType.live': 'Rekaman langsung',
+  'lumen.music.releaseType.mixtape/street': 'Mixtape/Street',
+  'lumen.music.releaseType.other': 'Lainnya',
+  'lumen.music.releaseType.remix': 'Remix',
+  'lumen.music.releaseType.single': 'Singel',
+  'lumen.music.releaseType.soundtrack': 'Soundtrack',
+  'lumen.music.releaseType.spokenword': 'Tuturan',
+  'lumen.music.releaseTypeHint': 'Coba jenis rilisan lain.',
+  'lumen.music.releaseTypes': 'Jenis rilisan',
+  'lumen.music.requestAlbum': 'Minta album',
+  'lumen.music.listenOn': 'Dengarkan di {server}',
+  'lumen.music.retry': 'Coba lagi',
+  'lumen.music.retryArtistLookup': 'Cari artis lagi',
+  'lumen.music.searchHint':
+    'Coba gunakan lebih sedikit kata atau cukup nama artis.',
+  'lumen.music.searchPlaceholder': 'Cari album dan artis…',
+  'lumen.music.showMore': 'Tampilkan lebih banyak musik',
+  'lumen.music.sinceYear': 'Sejak {year}',
+  'lumen.music.singles': 'Singel',
+  'lumen.music.sort': 'Urutkan',
+  'lumen.music.sort.leastPlayed': 'Paling jarang diputar',
+  'lumen.music.sort.month': 'Bulan ini',
+  'lumen.music.sort.monthAscending': 'Bulan ini (menaik)',
+  'lumen.music.sort.mostPlayed': 'Paling sering diputar',
+  'lumen.music.sort.newest': 'Terbaru',
+  'lumen.music.sort.oldest': 'Terlama',
+  'lumen.music.sort.recommended': 'Direkomendasikan',
+  'lumen.music.sort.recommendedAscending': 'Direkomendasikan (menaik)',
+  'lumen.music.sort.week': 'Minggu ini',
+  'lumen.music.sort.weekAscending': 'Minggu ini (menaik)',
+  'lumen.music.sort.year': 'Tahun ini',
+  'lumen.music.sort.yearAscending': 'Tahun ini (menaik)',
+  'lumen.music.subtitle':
+    'Minta album, lalu album itu akan ditambahkan ke koleksi musik Anda.',
+  'lumen.music.title': 'Musik',
+  'lumen.music.oneSong': '1 lagu',
+  'lumen.music.playCount': '{count} kali diputar',
+  'lumen.music.playCount.zero': '{count} kali didengarkan',
+  'lumen.music.playCount.one': '{count} kali didengarkan',
+  'lumen.music.playCount.two': '{count} kali didengarkan',
+  'lumen.music.playCount.few': '{count} kali didengarkan',
+  'lumen.music.playCount.many': '{count} kali didengarkan',
+  'lumen.music.playCount.other': '{count} kali didengarkan',
+  'lumen.music.trackCountMany': '{count} trek',
+  'lumen.music.trackCountOne': '{count} trek',
+  'lumen.music.trackRequests': 'Permintaan trek',
+  'lumen.music.tracks': 'Trek',
+  'lumen.music.useArtistText': 'Gunakan teks artis',
+  'lumen.music.viewDiscography': 'Lihat diskografi',
+  'lumen.music.viewArtists': 'Lihat artis',
+  'lumen.music.albumArtist': 'Artis album',
+  'lumen.music.trackArtist': 'Artis trek',
+  'lumen.myMedia.catalogMatches': 'kecocokan katalog',
+  'lumen.myMedia.couldNotLoad': 'Tidak dapat memuat {what}',
+  'lumen.myMedia.enableWrites':
+    'Ingin memperbarui status tontonan dari Media saya?',
+  'lumen.myMedia.enableWritesLink': 'Aktifkan izin tulis di Akun tertaut',
+  'lumen.myMedia.invalidAccounts': 'Respons akun tertaut tidak valid.',
+  'lumen.myMedia.invalidLibrary': 'Respons pustaka tidak valid.',
+  'lumen.myMedia.manageAccounts': 'Kelola akun tertaut',
+  'lumen.myMedia.noLibraries': 'Tidak ada pustaka server media yang tersedia.',
+  'lumen.myMedia.noSource':
+    'Tautkan server media atau akun pelacak untuk menjelajahi pustaka Anda.',
+  'lumen.myMedia.pages': 'Halaman pustaka',
+  'lumen.myMedia.scan': 'Pindai pustaka',
+  'lumen.myMedia.scanFailed': 'Tidak dapat memindai pustaka. Coba lagi.',
+  'lumen.myMedia.scanInvalidNext':
+    'Pemindaian pustaka mengembalikan halaman berikutnya yang tidak valid.',
+  'lumen.myMedia.tracking.cancel': 'Batal',
+  'lumen.myMedia.tracking.confirmBody':
+    'Perbarui status tontonan {title} di akun pelacak Anda?',
+  'lumen.myMedia.tracking.confirmFailed':
+    'Tidak dapat mengonfirmasi pembaruan status tontonan. Periksa akun Anda sebelum mencoba lagi.',
+  'lumen.myMedia.tracking.episode': 'Episode yang dilacak',
+  'lumen.myMedia.tracking.episodeConfirmBody':
+    'Hapus tanda sudah ditonton dari {title}, musim {season}, episode {episode}?',
+  'lumen.myMedia.tracking.episodeConfirmTitle':
+    'Tandai episode sebagai belum ditonton?',
+  'lumen.myMedia.tracking.episodesWatched': 'Episode yang sudah ditonton',
+  'lumen.myMedia.tracking.individualEpisodes': 'Lacak episode satu per satu',
+  'lumen.myMedia.tracking.invalidEpisodes':
+    'Respons daftar episode tidak valid.',
+  'lumen.myMedia.tracking.invalidSeasons': 'Respons daftar musim tidak valid.',
+  'lumen.myMedia.tracking.invalidStatus':
+    'Respons penyedia untuk status tontonan tidak valid.',
+  'lumen.myMedia.tracking.loadingEpisodes': 'Memuat episode…',
+  'lumen.myMedia.tracking.loadingSeasons': 'Memuat musim…',
+  'lumen.myMedia.tracking.loadingStatus':
+    'Memuat status tontonan episode dari penyedia…',
+  'lumen.myMedia.tracking.markEpisodeUnwatched':
+    'Tandai episode belum ditonton',
+  'lumen.myMedia.tracking.markEpisodeWatched': 'Tandai episode sudah ditonton',
+  'lumen.myMedia.tracking.markUnwatched': 'Tandai belum ditonton',
+  'lumen.myMedia.tracking.markWatched': 'Tandai sudah ditonton',
+  'lumen.myMedia.tracking.noEpisodes': 'Tidak ada episode yang tersedia.',
+  'lumen.myMedia.tracking.noSeasons': 'Tidak ada musim yang tersedia.',
+  'lumen.myMedia.tracking.notConfirmed':
+    'Penyedia belum mengonfirmasi pembaruan. Periksa akun Anda sebelum mencoba lagi.',
+  'lumen.myMedia.tracking.pending':
+    'Penyedia masih memproses pembaruan. Periksa akun Anda sebelum mencoba lagi.',
+  'lumen.myMedia.tracking.providerEpisodeStatus':
+    'status tontonan episode dari penyedia',
+  'lumen.myMedia.tracking.rating': 'Nilai (0–10)',
+  'lumen.myMedia.tracking.rejected': 'Pembaruan catatan tontonan ditolak.',
+  'lumen.myMedia.tracking.saveProgress': 'Simpan progres',
+  'lumen.myMedia.tracking.saveRating': 'Simpan nilai',
+  'lumen.myMedia.tracking.season': 'Musim yang dilacak',
+  'lumen.myMedia.tracking.seasonEpisodes': 'episode dalam musim',
+  'lumen.myMedia.tracking.seriesSeasons': 'musim dalam serial',
+  'lumen.myMedia.tracking.unavailable': 'Status tontonan tidak tersedia.',
+  'lumen.myMedia.tracking.unwatched': 'Tercatat belum ditonton di penyedia.',
+  'lumen.myMedia.tracking.unwatchedConfirmTitle': 'Tandai belum ditonton?',
+  'lumen.myMedia.tracking.update': 'Perbarui catatan tontonan',
+  'lumen.myMedia.tracking.updated':
+    'Catatan tontonan di penyedia telah diperbarui.',
+  'lumen.myMedia.tracking.watched': 'Tercatat sudah ditonton di penyedia.',
+  'lumen.myMedia.tracking.watchedConfirmTitle': 'Tandai sudah ditonton?',
+  'lumen.myMedia.yourLibrary': 'koleksi Anda',
+  'lumen.nav.administration': 'Administrasi',
+  'lumen.nav.comicsManga': 'Komik/Manga',
+  'lumen.nav.games': 'Gim',
+  'lumen.manageVideo.open': 'Kelola',
+  'lumen.manageVideo.title': 'Kelola {title}',
+  'lumen.manageVideo.notAvailable': 'Tidak tersedia',
+  'lumen.manageVideo.mediaFormat': 'Media & format',
+  'lumen.manageVideo.movie': 'Film',
+  'lumen.manageVideo.series': 'Serial',
+  'lumen.manageVideo.releaseDate': 'Tanggal rilis',
+  'lumen.manageVideo.runtime': 'Durasi',
+  'lumen.manageVideo.genres': 'Genre',
+  'lumen.manageVideo.director': 'Sutradara',
+  'lumen.manageVideo.creator': 'Kreator',
+  'lumen.manageVideo.studio': 'Studio',
+  'lumen.manageVideo.network': 'Stasiun TV',
+  'lumen.manageVideo.titleDetails': 'Detail judul',
+  'lumen.manageVideo.pending': 'Diminta',
+  'lumen.manageVideo.processing': 'Sedang diproses',
+  'lumen.manageVideo.partial': 'Tersedia sebagian',
+  'lumen.manageVideo.available': 'Tersedia',
+  'lumen.manageVideo.blocklisted': 'Dalam daftar blokir',
+  'lumen.manageVideo.unknown': 'Tidak diketahui',
+  'lumen.manageVideo.waitingApproval': 'Menunggu persetujuan',
+  'lumen.manageVideo.approved': 'Disetujui',
+  'lumen.manageVideo.declined': 'Ditolak',
+  'lumen.manageVideo.failed': 'Gagal',
+  'lumen.manageVideo.completed': 'Selesai',
+  'lumen.manageVideo.availability': 'Ketersediaan',
+  'lumen.manageVideo.requests': 'Permintaan',
+  'lumen.manageVideo.noRequests':
+    'Tidak ada permintaan yang terkait dengan judul ini.',
+  'lumen.manageVideo.unknownUser': 'Pengguna tidak dikenal',
+  'lumen.manageVideo.openRequests': 'Buka permintaan terkait',
+  'lumen.manageVideo.downloads': 'Unduhan',
+  'lumen.manageVideo.episodeDownloadTitle':
+    '{title}: Musim {seasonNumber} Episode {episodeNumber}',
+  'lumen.manageVideo.services': 'Layanan',
+  'lumen.manageVideo.openService': 'Buka di {service}',
+  'lumen.manageVideo.library': 'Pustaka terverifikasi',
+  'lumen.manageVideo.libraryFailed':
+    'Tidak semua layanan pustaka dapat diverifikasi.',
+  'lumen.manageVideo.libraryLoading':
+    'Memeriksa layanan pustaka yang dikonfigurasi…',
+  'lumen.manageVideo.retry': 'Coba lagi',
+  'lumen.manageVideo.copyCount': '{count} salinan terverifikasi di pustaka',
+  'lumen.manageVideo.noCopies': 'Tidak ada salinan terverifikasi di pustaka.',
+  'lumen.manageVideo.deleteFromLibrary': 'Hapus dari pustaka',
+  'lumen.manageVideo.clearStale':
+    'Reset status ketersediaan {quality} yang sudah usang',
+  'lumen.manageVideo.confirmRemoveTitle': 'Hapus dari pustaka?',
+  'lumen.manageVideo.confirmRemoveBody':
+    'Salinan terverifikasi yang tercantum di bawah ini akan dihapus secara permanen, beserta berkasnya. Tindakan ini tidak dapat dibatalkan.',
+  'lumen.manageVideo.confirmClearTitle':
+    'Reset status ketersediaan yang sudah usang?',
+  'lumen.manageVideo.confirmClearBody':
+    'Tindakan ini hanya mereset status ketersediaan yang dipastikan sudah usang. Berkas media dan permintaan tidak akan dihapus.',
+  'lumen.manageVideo.clearQuality':
+    'Reset status ketersediaan {quality} untuk {title}?',
+  'lumen.manageVideo.delete': 'Hapus salinan terverifikasi',
+  'lumen.manageVideo.clear': 'Reset status ketersediaan',
+  'lumen.manageVideo.cancel': 'Batal',
+  'lumen.manageVideo.working': 'Sedang memproses…',
+  'lumen.manageVideo.planChanged':
+    'Status pustaka yang telah diverifikasi berubah. Muat ulang rencana dan tinjau kembali.',
+  'lumen.manageVideo.actionFailed':
+    'Tindakan gagal. Muat ulang rencana pustaka, lalu coba lagi.',
+  'lumen.manageVideo.deleteRequest': 'Hapus permintaan',
+  'lumen.manageVideo.deleteRequestAction': 'Hapus permintaan #{id}',
+  'lumen.manageVideo.confirmDeleteRequestTitle': 'Hapus permintaan?',
+  'lumen.manageVideo.confirmDeleteRequestBody':
+    'Permintaan yang dipilih beserta riwayatnya akan dihapus. Proses pengadaan yang sedang berjalan mungkin dibatalkan. Tindakan ini tidak dapat diurungkan.',
+  'lumen.manageVideo.deleteRequestFailed':
+    'Permintaan tidak dapat dihapus. Muat ulang, lalu coba lagi.',
+  'lumen.manageVideo.playbackHistory': 'Riwayat pemutaran',
+  'lumen.manageVideo.past7Days': '7 hari terakhir',
+  'lumen.manageVideo.past30Days': '30 hari terakhir',
+  'lumen.manageVideo.allTime': 'Sepanjang waktu',
+  'lumen.manageVideo.playCount': '{count} kali diputar',
+  'lumen.manageVideo.playCount.zero': '{count} kali diputar',
+  'lumen.manageVideo.playCount.one': '{count} kali diputar',
+  'lumen.manageVideo.playCount.two': '{count} kali diputar',
+  'lumen.manageVideo.playCount.few': '{count} kali diputar',
+  'lumen.manageVideo.playCount.many': '{count} kali diputar',
+  'lumen.manageVideo.playCount.other': '{count} kali diputar',
+  'lumen.manageVideo.playedBy': 'Diputar oleh',
+  'lumen.manageVideo.playbackHours': '{hours} jam pemutaran',
+  'lumen.manageVideo.jellystatActivity': 'Aktivitas menonton di Jellystat',
+  'lumen.manageVideo.openTautulli': 'Buka di Tautulli',
+  'lumen.manageVideo.close': 'Tutup',
+  'lumen.manageVideo.blocklist': 'Daftar blokir',
+  'lumen.manageVideo.issues': 'Masalah',
+  'lumen.manageVideo.noIssues': 'Tidak ada masalah untuk judul ini.',
+  'lumen.manageVideo.openIssue': 'Terbuka',
+  'lumen.manageVideo.resolved': 'Selesai',
+  'lumen.manageVideo.issueLink': 'Masalah #{id} · {status}',
+  'lumen.manageVideo.closeIssues': 'Tutup masalah terbuka',
+  'lumen.manageVideo.deleteIssues': 'Hapus semua masalah',
+  'lumen.manageVideo.closeIssuesConfirm': 'Tutup masalah terbuka?',
+  'lumen.manageVideo.deleteIssuesConfirm': 'Hapus semua masalah?',
+  'lumen.manageVideo.closeIssuesBody':
+    'Masalah terbuka untuk judul ini akan ditandai selesai. Riwayatnya tetap disimpan.',
+  'lumen.manageVideo.deleteIssuesBody':
+    'Semua masalah dan komentar untuk judul ini akan dihapus secara permanen.',
+  'lumen.manageVideo.issueActionFailed':
+    'Beberapa masalah mungkin sudah berubah. Muat ulang halaman judul ini, lalu tinjau masalah yang tersisa.',
+  'lumen.manageVideo.issuesClosed': 'Masalah terbuka telah ditandai selesai.',
+  'lumen.manageVideo.issuesDeleted': 'Semua masalah telah dihapus.',
+  'lumen.nav.lumenSettings': 'Pengalaman anggota',
+  'lumen.nav.more': 'Lainnya',
+  'lumen.nav.pendingRequests': 'Permintaan tertunda: {count}',
+  'lumen.nav.openIssues': 'Masalah terbuka: {count}',
+  'lumen.nav.unreadFollowUpdates': 'Kabar yang belum dibaca: {count}',
+  'lumen.nav.aboutVersionStatus': 'Tentang SeerrNG: {status}',
+  'lumen.nav.stableBuild': 'SeerrNG Stable',
+  'lumen.nav.mainBuild': 'SeerrNG Main',
+  'lumen.nav.localBuild': 'Build lokal',
+  'lumen.nav.updateAvailable': 'Pembaruan tersedia',
+  'lumen.nav.versionCheckUnavailable': 'Tidak dapat memeriksa pembaruan',
+  'lumen.nav.versionOutOfDate': 'Versi lawas',
+  'lumen.nav.oneCommitBehind': 'Tertinggal 1 commit',
+  'lumen.nav.commitsBehind': 'Tertinggal {count} commit',
+  'lumen.nav.seerrAdministration': 'Administrasi',
+  'lumen.nav.signedIn': 'Sudah masuk',
+  'lumen.notifications.accountSettings': 'Pengaturan akun',
+  'lumen.notifications.addPublicKey':
+    'Tambahkan kunci publik untuk mengenkripsi email notifikasi.',
+  'lumen.notifications.allowBrowserNotifications':
+    'Izinkan notifikasi di browser untuk mendaftarkan perangkat ini.',
+  'lumen.notifications.browserDeviceName': 'Perangkat browser',
+  'lumen.notifications.browserDeviceRemoved': 'Perangkat browser dihapus.',
+  'lumen.notifications.browserPushDisabled':
+    'Pendaftaran notifikasi push untuk browser dinonaktifkan. Periksa preferensi notifikasi Anda.',
+  'lumen.notifications.browserRegisterFailure':
+    'Tidak dapat mendaftarkan browser ini. Coba lagi.',
+  'lumen.notifications.browserRegistered': 'Browser ini sudah terdaftar.',
+  'lumen.notifications.browserRegistrationRequirements':
+    'Pendaftaran memerlukan browser yang kompatibel dan koneksi yang aman.',
+  'lumen.notifications.browserRemoveFailure':
+    'Tidak dapat menghapus perangkat browser. Coba lagi.',
+  'lumen.notifications.chooseEvents': 'Pilih peristiwa yang memicu notifikasi.',
+  'lumen.notifications.confirmPublicKeyFailure':
+    'Tidak dapat mengonfirmasi kunci yang tersimpan. Muat ulang pengaturan dan coba lagi.',
+  'lumen.notifications.confirmRemoveKey': 'Konfirmasi penghapusan kunci',
+  'lumen.notifications.confirmRemovePublicKey':
+    'Hapus kunci dan nonaktifkan enkripsi OpenPGP untuk notifikasi Anda?',
+  'lumen.notifications.disableThisBrowser': 'Nonaktifkan browser ini',
+  'lumen.notifications.discordIdLimit':
+    'Masukkan maksimal sepuluh ID pengguna Discord yang valid, satu per baris.',
+  'lumen.notifications.discordIdRequired':
+    'Masukkan setidaknya satu ID pengguna Discord agar bisa menerima sebutan.',
+  'lumen.notifications.discordIdTip':
+    'Masukkan satu ID pengguna per baris. Server menentukan peristiwa yang dapat memicu sebutan.',
+  'lumen.notifications.emailDisabled':
+    'Notifikasi email dinonaktifkan di server ini.',
+  'lumen.notifications.keepKey': 'Pertahankan kunci',
+  'lumen.notifications.keepPushbulletToken':
+    'Token akses sudah diatur. Kosongkan kolom pengganti untuk tetap menggunakannya.',
+  'lumen.notifications.keepPushoverCredentials':
+    'Kosongkan kolom kredensial untuk tetap menggunakan kredensial yang sudah diatur.',
+  'lumen.notifications.loadFailure':
+    'Tidak dapat memuat pengaturan notifikasi.',
+  'lumen.notifications.loading': 'Memuat pengaturan notifikasi…',
+  'lumen.notifications.loadingBrowserDevices': 'Memuat perangkat browser…',
+  'lumen.notifications.openBot': 'Buka @{bot}',
+  'lumen.notifications.optionalForumTopic': 'Opsional untuk topik forum.',
+  'lumen.notifications.publicKeyConfigured':
+    'Kunci publik sudah diatur untuk email notifikasi.',
+  'lumen.notifications.publicKeyRemoved': 'Kunci publik dihapus.',
+  'lumen.notifications.publicKeySaveFailure':
+    'Tidak dapat menyimpan kunci publik. Coba lagi.',
+  'lumen.notifications.publicKeySaved': 'Kunci publik disimpan.',
+  'lumen.notifications.pushoverSounds': 'Suara Pushover',
+  'lumen.notifications.registerThisBrowser': 'Daftarkan browser ini',
+  'lumen.notifications.registeredAt': 'Terdaftar pada {date}',
+  'lumen.notifications.removeBrowserBody':
+    '{device} tidak akan lagi menerima notifikasi push SeerrNG.',
+  'lumen.notifications.removeBrowserTitle': 'Hapus perangkat browser ini?',
+  'lumen.notifications.removePublicKey': 'Hapus kunci publik',
+  'lumen.notifications.removePushbulletToken':
+    'Hapus token dan nonaktifkan peristiwa Pushbullet',
+  'lumen.notifications.removePushoverCredentials':
+    'Hapus kredensial dan nonaktifkan peristiwa Pushover',
+  'lumen.notifications.replacementAccessToken': 'Token akses pengganti',
+  'lumen.notifications.replacementApplicationToken': 'Token aplikasi pengganti',
+  'lumen.notifications.replacementPublicKey': 'Kunci publik OpenPGP pengganti',
+  'lumen.notifications.replacementUserKey':
+    'Kunci pengguna atau grup pengganti',
+  'lumen.notifications.saveDiscord': 'Simpan pengaturan Discord',
+  'lumen.notifications.savePreferences': 'Simpan preferensi {label}',
+  'lumen.notifications.savePublicKey': 'Simpan kunci publik',
+  'lumen.notifications.savePushbullet': 'Simpan pengaturan Pushbullet',
+  'lumen.notifications.savePushover': 'Simpan pengaturan Pushover',
+  'lumen.notifications.saveTelegram': 'Simpan pengaturan Telegram',
+  'lumen.notifications.saving': 'Menyimpan…',
+  'lumen.notifications.telegramEvents':
+    'Pilih peristiwa yang akan dikirim ke Telegram.',
+  'lumen.notifications.telegramStartChat':
+    'Mulai percakapan dengan bot Telegram yang telah dikonfigurasi sebelum mengaktifkan notifikasi.',
+  'lumen.notifications.thisBrowser': 'Browser ini',
+  'lumen.notifications.validationPushoverCredentials':
+    'Masukkan token aplikasi 30 karakter dan kunci pengguna atau grup untuk mengaktifkan peristiwa Pushover.',
+  'lumen.override.cancel': 'Batal',
+  'lumen.override.choice.languageProfileId': 'Profil bahasa',
+  'lumen.override.choice.profileId': 'Profil kualitas',
+  'lumen.override.choice.rootFolder': 'Folder induk',
+  'lumen.override.chooseAddRemove': 'Pilih tambah atau hapus',
+  'lumen.override.chooseService': 'Pilih layanan',
+  'lumen.override.conditionHelp':
+    'Semua kondisi yang diisi harus terpenuhi. Pisahkan beberapa nilai dengan koma.',
+  'lumen.override.delete': 'Hapus aturan',
+  'lumen.override.deleteBody':
+    'Permintaan berikutnya tidak akan lagi menggunakan aturan ini.',
+  'lumen.override.deleteFailed':
+    'Tidak dapat menghapus aturan penggantian untuk permintaan.',
+  'lumen.override.deleteConfirmFailure':
+    'Server tidak mengonfirmasi penghapusan aturan. Biarkan dialog ini tetap terbuka, lalu coba lagi.',
+  'lumen.override.deleteTitle': 'Hapus aturan penggantian',
+  'lumen.override.destinationChoices': 'pilihan tujuan',
+  'lumen.override.destinationLoadError': 'Tidak dapat memuat pilihan tujuan',
+  'lumen.override.edit': 'Edit aturan',
+  'lumen.override.editRuleId': 'Edit aturan {id}',
+  'lumen.override.empty':
+    'Belum ada aturan penggantian yang dikonfigurasi untuk permintaan.',
+  'lumen.override.field.genre': 'Genre',
+  'lumen.override.field.keywords': 'Kata kunci',
+  'lumen.override.field.language': 'Bahasa',
+  'lumen.override.field.languageProfileId': 'ID profil bahasa',
+  'lumen.override.field.productionCountries': 'Negara produksi',
+  'lumen.override.field.profileId': 'ID profil kualitas',
+  'lumen.override.field.rootFolder': 'Folder induk',
+  'lumen.override.field.tags': 'ID tag',
+  'lumen.override.field.users': 'ID pengguna',
+  'lumen.override.findConditions': 'Cari kondisi berdasarkan nama',
+  'lumen.override.findKeywords': 'Cari kata kunci',
+  'lumen.override.findUsers': 'Cari pengguna',
+  'lumen.override.genre': 'Genre',
+  'lumen.override.language': 'Bahasa',
+  'lumen.override.languageCodes': 'Kode bahasa',
+  'lumen.override.loading': 'Memuat aturan penggantian pengaturan permintaan…',
+  'lumen.override.lookupLoadError': 'Tidak bisa memuat {what}',
+  'lumen.override.newRule': 'Aturan penggantian baru',
+  'lumen.override.previousService': 'Layanan yang sebelumnya dipilih',
+  'lumen.override.productionCountries': 'negara produksi',
+  'lumen.override.productionCountry': 'Negara produksi',
+  'lumen.override.productionCountryCodes': 'Kode negara produksi',
+  'lumen.override.requiredConditionSetting':
+    'Masukkan setidaknya satu kondisi dan satu pengaturan yang akan diganti.',
+  'lumen.override.retry': 'Coba lagi',
+  'lumen.override.ruleTitle': '{service} · Aturan {id}',
+  'lumen.override.rules': 'aturan penggantian pengaturan permintaan',
+  'lumen.override.rulesLoadError':
+    'Tidak bisa memuat aturan penggantian pengaturan permintaan',
+  'lumen.override.saveFailed':
+    'Tidak bisa menyimpan aturan penggantian pengaturan permintaan.',
+  'lumen.override.saveConfirmFailure':
+    'Server tidak mengonfirmasi bahwa aturan telah disimpan. Biarkan formulir ini tetap terbuka dan coba lagi.',
+  'lumen.override.saveRule': 'Simpan aturan',
+  'lumen.override.savedValue': 'Nilai tersimpan ({value})',
+  'lumen.override.searchKeywords': 'Cari kata kunci',
+  'lumen.override.searchUsers': 'Cari pengguna',
+  'lumen.override.selected': 'dipilih',
+  'lumen.override.service': 'Layanan',
+  'lumen.override.service.lidarr': 'Lidarr',
+  'lumen.override.service.radarr': 'Radarr',
+  'lumen.override.service.readarr': 'Bookshelf',
+  'lumen.override.service.sonarr': 'Sonarr',
+  'lumen.override.serviceDefault': 'Gunakan bawaan layanan',
+  'lumen.override.serviceLoadError': 'Tidak bisa memuat layanan {service}',
+  'lumen.override.serviceNames': 'nama layanan {service}',
+  'lumen.override.serviceTags': 'Tag layanan',
+  'lumen.override.services': 'layanan {service}',
+  'lumen.override.title': 'Aturan penggantian pengaturan permintaan',
+  'lumen.override.tmdbGenreIds': 'ID genre TMDB',
+  'lumen.override.tmdbKeywordIds': 'ID kata kunci TMDB',
+  'lumen.override.user': 'Pengguna',
+  'lumen.permission.manageSettings': 'Kelola pengaturan',
+  'lumen.permission.vote': 'Beri suara',
+  'lumen.playlist.backToMusic': 'Kembali ke musik',
+  'lumen.playlist.connect': 'Hubungkan Spotify',
+  'lumen.playlist.connectFailure': 'Spotify tidak dapat dihubungkan.',
+  'lumen.playlist.connected': 'Spotify terhubung.',
+  'lumen.playlist.disconnect': 'Putuskan koneksi Spotify',
+  'lumen.playlist.disconnectFailure': 'Koneksi Spotify tidak dapat diputus.',
+  'lumen.playlist.disconnected': 'Koneksi Spotify diputus.',
+  'lumen.playlist.match.ambiguous': 'Kecocokan tidak pasti',
+  'lumen.playlist.match.matched': 'Cocok',
+  'lumen.playlist.match.unmatched': 'Tidak ada kecocokan',
+  'lumen.playlist.noMatches': 'Tidak ada kecocokan untuk ditinjau.',
+  'lumen.playlist.preview': 'Pratinjau kecocokan',
+  'lumen.playlist.reconnect': 'Hubungkan ulang Spotify',
+  'lumen.playlist.requestAlbum': 'Minta album',
+  'lumen.playlist.requestFailure': 'Permintaan ini tidak dapat dikirim.',
+  'lumen.playlist.requestSelected': 'Minta pilihan ({count})',
+  'lumen.playlist.requestTrack': 'Minta lagu',
+  'lumen.playlist.requested': 'Sudah diminta',
+  'lumen.playlist.resolveFailure': 'Daftar putar tidak dapat ditemukan.',
+  'lumen.playlist.sourceCount': '{count} lagu dalam daftar putar sumber',
+  'lumen.playlist.title': 'Impor daftar putar',
+  'lumen.playlist.trackRequests': 'Permintaan lagu',
+  'lumen.playlist.urlLabel': 'URL daftar putar Spotify atau YouTube',
+  'lumen.providerDiscovery.accessHelp':
+    'Pastikan penyedia ini aktif dan tertaut ke akun Anda.',
+  'lumen.providerDiscovery.discover': 'Temukan',
+  'lumen.providerDiscovery.exploreFranchise': 'Jelajahi waralaba',
+  'lumen.providerDiscovery.feed': 'Feed penyedia',
+  'lumen.providerDiscovery.feed.anilistLibrary': 'Pustaka AniList',
+  'lumen.providerDiscovery.feed.anilistNextSeason':
+    'Musim berikutnya di AniList',
+  'lumen.providerDiscovery.feed.anilistPopular': 'Populer di AniList',
+  'lumen.providerDiscovery.feed.anilistTop': 'Rating tertinggi di AniList',
+  'lumen.providerDiscovery.feed.anilistTrending': 'Sedang tren di AniList',
+  'lumen.providerDiscovery.feed.mdblistPublicList': 'Daftar publik MDBList',
+  'lumen.providerDiscovery.feed.traktHistory': 'Riwayat Trakt',
+  'lumen.providerDiscovery.feed.traktMovieRecommendations':
+    'Rekomendasi film Trakt',
+  'lumen.providerDiscovery.feed.traktSeriesRecommendations':
+    'Rekomendasi serial Trakt',
+  'lumen.providerDiscovery.feed.traktWatchlist': 'Daftar tontonan Trakt',
+  'lumen.providerDiscovery.linkedAccounts': 'Akun tertaut',
+  'lumen.providerDiscovery.listReference': 'Referensi MDBList',
+  'lumen.providerDiscovery.loading': 'Memuat feed…',
+  'lumen.providerDiscovery.match.curated': 'Kecocokan hasil kurasi',
+  'lumen.providerDiscovery.match.externalId': 'Cocok berdasarkan ID katalog',
+  'lumen.providerDiscovery.match.personal': 'Kecocokan pribadi',
+  'lumen.providerDiscovery.movie': 'Film',
+  'lumen.providerDiscovery.nextPage': 'Halaman berikutnya',
+  'lumen.providerDiscovery.noCatalogueMatch': 'Tidak ada kecocokan di katalog',
+  'lumen.providerDiscovery.noStableId':
+    'Judul ini tidak memiliki ID penyedia yang tetap untuk menyimpan kecocokan.',
+  'lumen.providerDiscovery.noTitles': 'Tidak ada judul di halaman ini.',
+  'lumen.providerDiscovery.noUnmatchedTitles':
+    'Tidak ada judul tanpa kecocokan di halaman ini.',
+  'lumen.providerDiscovery.openList': 'Buka daftar',
+  'lumen.providerDiscovery.pageNumber': 'Halaman {page}',
+  'lumen.providerDiscovery.pages': 'Halaman feed penyedia',
+  'lumen.providerDiscovery.previousPage': 'Halaman sebelumnya',
+  'lumen.providerDiscovery.reconnectProvider': 'Hubungkan ulang penyedia',
+  'lumen.providerDiscovery.retryCountdown': 'Coba lagi dalam {seconds} detik.',
+  'lumen.providerDiscovery.series': 'Serial',
+  'lumen.providerDiscovery.title': 'Jelajahi penyedia',
+  'lumen.providerDiscovery.unmatchedMany':
+    '{count} judul tanpa kecocokan di halaman ini',
+  'lumen.providerDiscovery.unmatchedOne':
+    '{count} judul tanpa kecocokan di halaman ini',
+  'lumen.providerDiscovery.unmatchedOnly': 'Hanya yang belum cocok',
+  'lumen.providerDiscovery.what': 'feed penyedia',
+  'lumen.providerFailure.reconnect': 'Hubungkan ulang penyedia',
+  'lumen.providerFailure.retryCountdown': 'Coba lagi dalam {seconds} detik.',
+  'lumen.recordings.active': 'Aktif',
+  'lumen.recordings.allStatuses': 'Semua status',
+  'lumen.recordings.checking': 'Memeriksa TV langsung…',
+  'lumen.recordings.countSummary': '{completed} terekam · {failed} gagal',
+  'lumen.recordings.emptyView':
+    'Tidak ada rekaman yang sesuai dengan tampilan ini.',
+  'lumen.recordings.followUpdateFailed': 'Gagal memperbarui status ikuti tim.',
+  'lumen.recordings.keep': 'Lanjutkan perekaman',
+  'lumen.recordings.liveTvStatus': 'Status TV langsung',
+  'lumen.recordings.loading': 'Memuat rekaman…',
+  'lumen.recordings.statusLoadError': 'Status TV langsung tidak dapat dimuat.',
+  'lumen.recordings.loadingSchedules': 'Memuat jadwal tim…',
+  'lumen.recordings.loadingTeams': 'Memuat tim yang diikuti…',
+  'lumen.recordings.maxFollowedTeams': 'Anda dapat mengikuti hingga 20 tim.',
+  'lumen.recordings.refresh': 'Segarkan rekaman',
+  'lumen.recordings.scope': 'Cakupan',
+  'lumen.recordings.statusFilter': 'Filter status',
+  'lumen.recordings.teamSchedules': 'jadwal tim',
+  'lumen.recordings.updated': 'Rekaman diperbarui.',
+  'lumen.relatedVideo.backToDetails': 'Kembali ke detail',
+  'lumen.relatedVideo.empty': 'Tidak ada judul yang ditemukan',
+  'lumen.relatedVideo.recommendations': 'Rekomendasi',
+  'lumen.relatedVideo.similarMovies': 'Film serupa',
+  'lumen.relatedVideo.similarSeries': 'Serial serupa',
+  'lumen.relatedVideo.what': 'judul terkait',
+  'lumen.requestHistory.attempt': 'Percobaan ke-{count}',
+  'lumen.requestHistory.audiobook': 'Buku audio',
+  'lumen.requestHistory.changeRequest': 'Ubah',
+  'lumen.requestHistory.currentStatus': 'Status saat ini: {status}',
+  'lumen.requestHistory.downloadedSize':
+    '{complete} dari {total} telah diunduh',
+  'lumen.requestHistory.ebook': 'Buku elektronik',
+  'lumen.requestHistory.episodes': 'Episode {episodes}',
+  'lumen.requestHistory.estimatedCompletion': 'Perkiraan waktu selesai',
+  'lumen.requestHistory.findDownloadFiles': 'Cari file unduhan',
+  'lumen.requestHistory.importPending': 'menunggu impor',
+  'lumen.requestHistory.invalid': 'Respons riwayat permintaan tidak valid.',
+  'lumen.requestHistory.item': 'riwayat permintaan',
+  'lumen.requestHistory.loading': 'Memuat riwayat permintaan…',
+  'lumen.requestHistory.mediaRemoveFailed':
+    'Tidak dapat menghapus salinan yang dikelola.',
+  'lumen.requestHistory.mediaRemoved':
+    'Salinan yang dikelola telah dihapus. Riwayat permintaan tetap tersimpan.',
+  'lumen.requestHistory.nextAttempt': 'Percobaan berikutnya',
+  'lumen.requestHistory.noHistory':
+    'Belum ada riwayat yang tercatat untuk permintaan ini.',
+  'lumen.requestHistory.ofAttempts': 'dari {count}',
+  'lumen.requestHistory.openTitle': 'Buka judul',
+  'lumen.requestHistory.overQuota': 'Melebihi kuota',
+  'lumen.requestHistory.refresh': 'Segarkan status',
+  'lumen.requestHistory.removeManagedCopy': 'Hapus dari layanan',
+  'lumen.requestHistory.removeRequest': 'Hapus',
+  'lumen.requestHistory.requestNumber': 'Permintaan #{id}',
+  'lumen.requestHistory.requestedSeasons': 'Musim yang diminta',
+  'lumen.requestHistory.showingLatest':
+    'Menampilkan {shown} dari {total} peristiwa, mulai dari yang terbaru.',
+  'lumen.requestHistory.unknown': 'Tidak diketahui',
+  'lumen.requestHistory.unknownTitle': 'item ini',
+  'lumen.requestLimits.adult': 'Dewasa',
+  'lumen.requestLimits.book': 'Buku',
+  'lumen.requestLimits.comic': 'Komik',
+  'lumen.requestLimits.loadError': 'Tidak dapat memuat batas permintaan',
+  'lumen.requestLimits.loading': 'Memuat batas permintaan…',
+  'lumen.requestLimits.lower': 'batas permintaan',
+  'lumen.requestLimits.magazine': 'Majalah',
+  'lumen.requestLimits.movie': 'Film',
+  'lumen.requestLimits.music': 'Musik',
+  'lumen.requestLimits.noLimit': 'Tanpa batas',
+  'lumen.requestLimits.period': 'Setiap {count} hari',
+  'lumen.requestLimits.remaining': 'dari {count} tersisa',
+  'lumen.requestLimits.software': 'Perangkat Lunak',
+  'lumen.requestLimits.title': 'Batas permintaan',
+  'lumen.requestLimits.tv': 'Musim',
+  'lumen.requestMapping.cancel': 'Batal',
+  'lumen.requestMapping.chooseSeason': 'Pilih musim',
+  'lumen.requestMapping.chooseSeries': 'Pilih serial Sonarr',
+  'lumen.requestMapping.explanation':
+    'Cocokkan setiap musim TMDB yang diminta dengan musim yang sesuai di TVDB atau dalam urutan Sonarr yang dipilih.',
+  'lumen.requestMapping.lookupFailed':
+    'Tidak dapat memuat serial Sonarr yang cocok.',
+  'lumen.requestMapping.noSeries':
+    'Tidak ada serial Sonarr yang cocok dengan permintaan ini.',
+  'lumen.requestMapping.numberedSeason': 'Musim {season}',
+  'lumen.requestMapping.open': 'Petakan musim',
+  'lumen.requestMapping.order': 'Urutan Sonarr',
+  'lumen.requestMapping.saveFailed':
+    'Tidak dapat menyimpan pemetaan atau mencoba kembali permintaan.',
+  'lumen.requestMapping.seasonsFailed':
+    'Tidak dapat memverifikasi daftar musim TVDB.',
+  'lumen.requestMapping.series': 'Serial Sonarr',
+  'lumen.requestMapping.specials': 'Musim 0 (Episode spesial)',
+  'lumen.requestMapping.submit': 'Petakan musim dan coba lagi',
+  'lumen.requestMapping.success':
+    'Pemetaan musim disimpan dan permintaan telah dicoba kembali.',
+  'lumen.requestMapping.title': 'Petakan musim serial TV',
+  'lumen.requestMapping.tmdbSeason': 'TMDB S{season}',
+  'lumen.requestMapping.tmdbSeasonAccessible': 'Musim {season} di TMDB',
+  'lumen.requestService.approvalConfirmFailed':
+    'Tidak dapat memastikan pembaruan permintaan buku audio ini. Periksa statusnya sebelum mencoba lagi.',
+  'lumen.requestService.approvalFailed':
+    'Tidak dapat memperbarui permintaan buku audio.',
+  'lumen.requestService.approvalLoadError':
+    'Tidak dapat memuat persetujuan buku audio',
+  'lumen.requestService.approvalWhat': 'persetujuan buku audio',
+  'lumen.requestService.approvals':
+    'Permintaan buku audio menunggu persetujuan',
+  'lumen.requestService.approve': 'Setujui',
+  'lumen.requestService.approveTitle': 'Setujui {title}',
+  'lumen.requestService.checkApprovalTitle': 'Periksa status {title}',
+  'lumen.requestService.checkStatus': 'Periksa status',
+  'lumen.requestService.available': 'tersedia',
+  'lumen.requestService.credentialsRequired':
+    'Koneksi yang diaktifkan memerlukan nama host dan {credential}.',
+  'lumen.requestService.dashboard': 'Dasbor pengadaan',
+  'lumen.requestService.dashboard.activeDownloads': 'Unduhan aktif',
+  'lumen.requestService.dashboard.metrics': 'Metrik',
+  'lumen.requestService.dashboard.recentRequests': 'Permintaan terbaru',
+  'lumen.requestService.dashboardLoadError':
+    'Dasbor pengadaan tidak dapat dimuat',
+  'lumen.requestService.dashboardWhat': 'dasbor pengadaan',
+  'lumen.requestService.deny': 'Tolak',
+  'lumen.requestService.denyTitle': 'Tolak {title}',
+  'lumen.requestService.discard': 'Buang perubahan',
+  'lumen.requestService.enableRequests': 'Aktifkan permintaan {name}',
+  'lumen.requestService.feature.libraryHealth': 'Perbaikan album',
+  'lumen.requestService.feature.songId': 'SongID',
+  'lumen.requestService.feature.wishlist': 'Permintaan lagu',
+  'lumen.requestService.field.baseUrl': 'URL dasar',
+  'lumen.requestService.field.hostname': 'Nama host atau alamat IP',
+  'lumen.requestService.field.searchFilter': 'Filter pencarian',
+  'lumen.requestService.https': 'Gunakan HTTPS',
+  'lumen.requestService.loading': 'Memuat pengaturan {name}…',
+  'lumen.requestService.loadingApprovals': 'Memuat permintaan buku audio…',
+  'lumen.requestService.loadingDashboard': 'Memuat dasbor pengadaan…',
+  'lumen.requestService.noApprovals':
+    'Tidak ada permintaan buku audio yang menunggu persetujuan.',
+  'lumen.requestService.port': 'Port',
+  'lumen.requestService.readmeConnected': 'Terhubung ke ReadMeABook.',
+  'lumen.requestService.readmeConnection': 'Koneksi ReadMeABook',
+  'lumen.requestService.removeSaved': 'Hapus yang tersimpan',
+  'lumen.requestService.retry': 'Coba lagi',
+  'lumen.requestService.save': 'Simpan perubahan',
+  'lumen.requestService.saveFailed': 'Pengaturan {name} tidak dapat disimpan.',
+  'lumen.requestService.saved': 'Pengaturan {name} disimpan.',
+  'lumen.requestService.savedKey': 'Kunci tersimpan',
+  'lumen.requestService.secret.key': 'Kunci API',
+  'lumen.requestService.secret.token': 'Token API',
+  'lumen.requestService.settingsLoadError':
+    'Pengaturan {name} tidak dapat dimuat',
+  'lumen.requestService.settingsWhat': 'pengaturan {name}',
+  'lumen.requestService.soulseekConnected': 'Terhubung ke slskdN {version}.',
+  'lumen.requestService.soulseekConnection': 'Koneksi slskdN',
+  'lumen.requestService.soulseekHelp':
+    'Gunakan kunci API slskdN dengan akses baca dan tulis untuk permintaan lagu. SongID memerlukan kunci administrator.',
+  'lumen.requestService.test': 'Uji koneksi',
+  'lumen.requestService.testFailed': 'Koneksi {name} tidak dapat diuji.',
+  'lumen.requestService.title': 'Pengaturan {name}',
+  'lumen.requestService.unavailable': 'tidak tersedia',
+  'lumen.resetPassword.backToSignIn': 'Kembali ke halaman masuk',
+  'lumen.resetPassword.confirmPassword': 'Konfirmasi kata sandi',
+  'lumen.resetPassword.email': 'Email',
+  'lumen.resetPassword.emailUnavailable':
+    'Email pemulihan kata sandi tidak tersedia. Hubungi administrator Anda.',
+  'lumen.resetPassword.newPassword': 'Kata sandi baru',
+  'lumen.resetPassword.passwordReset': 'Kata sandi Anda telah diatur ulang.',
+  'lumen.resetPassword.passwordsMustMatch': 'Kedua kata sandi harus sama.',
+  'lumen.resetPassword.requestAction': 'Kirim tautan pemulihan',
+  'lumen.resetPassword.requestFailure':
+    'Tidak dapat meminta tautan untuk mengatur ulang kata sandi. Silakan coba lagi.',
+  'lumen.resetPassword.requestNewLink': 'Minta tautan baru',
+  'lumen.resetPassword.requested':
+    'Jika alamat email itu terkait dengan akun, Anda akan menerima tautan untuk mengatur ulang kata sandi.',
+  'lumen.resetPassword.resetAction': 'Atur ulang kata sandi',
+  'lumen.resetPassword.resetFailure':
+    'Tidak dapat mengatur ulang kata sandi Anda. Coba lagi atau minta tautan baru.',
+  'lumen.resetPassword.title': 'Atur ulang kata sandi Anda',
+  'lumen.resetPassword.tooManyAttempts':
+    'Terlalu banyak percobaan. Tunggu sebentar, lalu coba lagi.',
+  'lumen.savedConnectionHost.choose': 'Pilih host tersimpan',
+  'lumen.savedConnectionHost.label': 'Host koneksi tersimpan',
+  'lumen.search.bestMatch': 'Paling relevan',
+  'lumen.search.bookSeries': 'Seri buku',
+  'lumen.search.browse': 'Jelajahi',
+  'lumen.search.clear': 'Hapus',
+  'lumen.search.clearFilters': 'Hapus filter jelajah',
+  'lumen.search.comingSoon': 'Segera hadir',
+  'lumen.search.failed': 'Pencarian gagal',
+  'lumen.search.heading': 'Pencarian',
+  'lumen.search.inScope': 'Di {scope}',
+  'lumen.search.nextPage': 'Halaman berikutnya',
+  'lumen.search.noDiscoveryResults':
+    'Tidak ada judul yang sesuai dengan filter jelajah ini.',
+  'lumen.search.noMatches': 'Tidak ada hasil untuk “{term}”',
+  'lumen.search.noScopeMatches': 'Tidak ada hasil {scope} untuk “{term}”',
+  'lumen.search.page': 'Halaman {page}',
+  'lumen.search.placeholder.allBooksManga': 'Film, serial, buku, manga…',
+  'lumen.search.placeholder.allBooksNarrators': 'Film, serial, buku, narator…',
+  'lumen.search.placeholder.allVideo': 'Film dan serial…',
+  'lumen.search.placeholder.allVideoComics': 'Film, serial, komik…',
+  'lumen.search.placeholder.comics': 'Cari komik dan manga…',
+  'lumen.search.placeholder.scope': 'Cari {scope}…',
+  'lumen.search.previousPage': 'Halaman sebelumnya',
+  'lumen.search.providerFailed':
+    'Salah satu penyedia pencarian tidak merespons. Coba lagi.',
+  'lumen.search.recent': 'Pencarian terbaru',
+  'lumen.search.resultPages': 'Halaman hasil pencarian',
+  'lumen.search.retry': 'Coba lagi',
+  'lumen.search.scope.all': 'Semua',
+  'lumen.search.scope.audio': 'Buku audio',
+  'lumen.search.scope.author': 'Penulis',
+  'lumen.search.scope.comic': 'Komik/Manga',
+  'lumen.search.scope.ebook': 'Buku',
+  'lumen.search.scope.magazine': 'Majalah',
+  'lumen.search.scope.movie': 'Film',
+  'lumen.search.scope.music': 'Musik',
+  'lumen.search.scope.sports': 'Olahraga',
+  'lumen.search.scope.tv': 'Serial',
+  'lumen.search.searchEverything': 'Cari di semua kategori',
+  'lumen.search.searchIn': 'Cari di',
+  'lumen.search.searching': 'Mencari…',
+  'lumen.search.section.albums': 'Album',
+  'lumen.search.section.artists': 'Artis',
+  'lumen.search.section.audiobooks': 'Buku audio',
+  'lumen.search.section.authors': 'Penulis',
+  'lumen.search.section.books': 'Buku',
+  'lumen.search.section.booksAndAudiobooks': 'Buku & buku audio',
+  'lumen.search.section.collections': 'Koleksi',
+  'lumen.search.section.comicsManga': 'Komik & manga',
+  'lumen.search.section.leagues': 'Liga',
+  'lumen.search.section.magazines': 'Majalah',
+  'lumen.search.section.movies': 'Film',
+  'lumen.search.section.people': 'Tokoh',
+  'lumen.search.section.series': 'Serial',
+  'lumen.search.software': 'Perangkat Lunak',
+  'lumen.search.sort.artist.asc': 'Artis A–Z',
+  'lumen.search.sort.artist.desc': 'Artis Z–A',
+  'lumen.search.sort.author.asc': 'Penulis A–Z',
+  'lumen.search.sort.author.desc': 'Penulis Z–A',
+  'lumen.search.sort.date.asc': 'Terlama dulu',
+  'lumen.search.sort.date.desc': 'Terbaru dulu',
+  'lumen.search.sort.director.asc': 'Sutradara A–Z',
+  'lumen.search.sort.director.desc': 'Sutradara Z–A',
+  'lumen.search.sort.publisher.asc': 'Penerbit A–Z',
+  'lumen.search.sort.publisher.desc': 'Penerbit Z–A',
+  'lumen.search.sort.rating.asc': 'Nilai terendah',
+  'lumen.search.sort.rating.desc': 'Nilai tertinggi',
+  'lumen.search.sort.title.asc': 'Judul A–Z',
+  'lumen.search.sort.title.desc': 'Judul Z–A',
+  'lumen.search.sort.writer.asc': 'Penulis A–Z',
+  'lumen.search.sort.writer.desc': 'Penulis Z–A',
+  'lumen.search.sortGroup.artist': 'Artis',
+  'lumen.search.sortGroup.author': 'Pengarang',
+  'lumen.search.sortGroup.date': 'Tanggal',
+  'lumen.search.sortGroup.director': 'Sutradara',
+  'lumen.search.sortGroup.publisher': 'Penerbit',
+  'lumen.search.sortGroup.rating': 'Penilaian',
+  'lumen.search.sortGroup.title': 'Judul',
+  'lumen.search.sortGroup.writer': 'Penulis',
+  'lumen.search.sortResults': 'Urutkan hasil',
+  'lumen.search.trending': 'Tren minggu ini',
+  'lumen.search.tryFewerWords':
+    'Coba gunakan lebih sedikit kata, nama pengarang, atau nama narator.',
+  'lumen.search.viewAllSeries': 'Lihat semua hasil serial',
+  'lumen.servarr.addService': 'Tambahkan {service}',
+  'lumen.servarr.addTitle': 'Tambahkan layanan {service}',
+  'lumen.servarr.all': 'Semua',
+  'lumen.servarr.anime': 'Anime',
+  'lumen.servarr.animeLanguageProfile': 'Profil bahasa anime',
+  'lumen.servarr.animeQualityProfile': 'Profil kualitas anime',
+  'lumen.servarr.animeRequestTags': 'Tag permintaan anime',
+  'lumen.servarr.animeRootFolder': 'Folder induk anime',
+  'lumen.servarr.animeSeriesType': 'Jenis serial anime',
+  'lumen.servarr.announced': 'Diumumkan',
+  'lumen.servarr.audiobook': 'Buku audio',
+  'lumen.servarr.automatic': 'Otomatis',
+  'lumen.servarr.backend': 'Backend',
+  'lumen.servarr.bindery': 'Bindery',
+  'lumen.servarr.binderyMappings': 'Pemetaan pengguna Bindery (JSON)',
+  'lumen.servarr.bookFormat': 'Format buku',
+  'lumen.servarr.bookorbitPassword': 'Kata sandi BookOrbit',
+  'lumen.servarr.bookorbitPasswordOrKey': 'Kata sandi atau kunci API BookOrbit',
+  'lumen.servarr.bookorbitUsername': 'Nama pengguna BookOrbit',
+  'lumen.servarr.bookorbitUsernameOptional':
+    'Nama pengguna BookOrbit (kosongkan jika memakai kunci API)',
+  'lumen.servarr.bothFormats': 'Kedua format',
+  'lumen.servarr.cancel': 'Batal',
+  'lumen.servarr.chooseFolder': 'Pilih folder',
+  'lumen.servarr.chooseMetadataProfile': 'Pilih profil metadata',
+  'lumen.servarr.chooseProfile': 'Pilih profil',
+  'lumen.servarr.configuredServices': 'Layanan yang dikonfigurasi',
+  'lumen.servarr.confirmRemoval': 'Konfirmasi penghapusan',
+  'lumen.servarr.connection.apiKey': 'Kunci API',
+  'lumen.servarr.connection.baseUrl': 'Jalur dasar',
+  'lumen.servarr.connection.externalUrl': 'URL eksternal',
+  'lumen.servarr.connection.hostname': 'Nama host',
+  'lumen.servarr.connection.name': 'Nama layanan',
+  'lumen.servarr.connection.port': 'Port',
+  'lumen.servarr.connectionVerified':
+    'Koneksi ke {service} berhasil diverifikasi.',
+  'lumen.servarr.daily': 'Harian',
+  'lumen.servarr.default': 'Bawaan',
+  'lumen.servarr.downloadQueueSize': 'Ukuran antrean unduhan',
+  'lumen.servarr.ebook': 'Buku elektronik',
+  'lumen.servarr.editTitle': 'Edit {service}',
+  'lumen.servarr.enableLibraryScan': 'Aktifkan pemindaian pustaka',
+  'lumen.servarr.enableSeasonFolders': 'Gunakan folder per musim',
+  'lumen.servarr.excludeTagsFromSync': 'Kecualikan tag dari sinkronisasi',
+  'lumen.servarr.flag.is4k': 'Server 4K',
+  'lumen.servarr.flag.isDefault': 'Server bawaan',
+  'lumen.servarr.flag.preventSearch': 'Lewati pencarian otomatis',
+  'lumen.servarr.flag.requestButtonAnimeOnly':
+    'Tampilkan tombol permintaan hanya untuk anime',
+  'lumen.servarr.flag.syncEnabled': 'Sinkronkan pustaka',
+  'lumen.servarr.flag.tagRequests': 'Beri tag pada permintaan',
+  'lumen.servarr.flag.useSsl': 'Gunakan HTTPS',
+  'lumen.servarr.inCinemas': 'Tayang di bioskop',
+  'lumen.servarr.keepService': 'Pertahankan layanan',
+  'lumen.servarr.latestSeason': 'Musim terbaru',
+  'lumen.servarr.lazyLibrarianApiKeyHelp':
+    'Gunakan kunci API dengan izin tulis dari menu Config → Interface di LazyLibrarian.',
+  'lumen.servarr.loadingServices': 'Memuat layanan {service}…',
+  'lumen.servarr.mappingHelp':
+    'Petakan ID pengguna SeerrNG ke ID pengguna Bindery.',
+  'lumen.servarr.mappingInstructions':
+    'Masukkan objek JSON dengan ID pengguna SeerrNG berupa bilangan bulat positif sebagai kunci dan ID pengguna Bindery sebagai nilai.',
+  'lumen.servarr.metadataDiagnosticFallback':
+    'Diagnostik metadata buku tidak dapat dijalankan. Coba lagi.',
+  'lumen.servarr.metadataLanguage': 'Bahasa metadata',
+  'lumen.servarr.metadataProfile': 'Profil metadata',
+  'lumen.servarr.metadataSource': 'Sumber metadata: {source}',
+  'lumen.servarr.minimumAvailability': 'Ketersediaan minimum',
+  'lumen.servarr.monitorNewItems': 'Pantau item baru',
+  'lumen.servarr.noServices': 'Belum ada layanan {service} yang dikonfigurasi.',
+  'lumen.servarr.none': 'Tidak ada',
+  'lumen.servarr.official': 'Resmi',
+  'lumen.servarr.provider.backissue': 'BackIssue',
+  'lumen.servarr.provider.kapowarr': 'Kapowarr',
+  'lumen.servarr.provider.lazylibrarian': 'LazyLibrarian',
+  'lumen.servarr.provider.mylar': 'Mylar',
+  'lumen.servarr.provider.readarr': 'Buku dan buku audio',
+  'lumen.servarr.provider.sportarr': 'Sportarr',
+  'lumen.servarr.providerLabel': 'Penyedia: {provider}',
+  'lumen.servarr.qualityProfile': 'Profil kualitas',
+  'lumen.servarr.readarrBackend':
+    'ChaptarrNG atau layanan yang kompatibel dengan Readarr',
+  'lumen.servarr.released': 'Sudah dirilis',
+  'lumen.servarr.removeConfirmation': 'Hapus {service} dari tujuan permintaan?',
+  'lumen.servarr.removeFallback': 'Layanan {service} tidak dapat dihapus.',
+  'lumen.servarr.removeConfirmFailure':
+    'Server tidak mengonfirmasi penghapusan layanan {service} ini. Biarkan formulir ini tetap terbuka, lalu coba lagi.',
+  'lumen.servarr.removeService': 'Hapus layanan',
+  'lumen.servarr.requestButtonLabel': 'Label tombol permintaan',
+  'lumen.servarr.requestTags': 'Tag permintaan',
+  'lumen.servarr.retry': 'Coba lagi',
+  'lumen.servarr.rootFolder': 'Folder akar',
+  'lumen.servarr.runMetadataDiagnostic': 'Jalankan diagnostik metadata',
+  'lumen.servarr.saveConfirmFailure':
+    'Server tidak mengonfirmasi bahwa pengaturan {service} telah disimpan. Biarkan formulir ini tetap terbuka, lalu coba lagi.',
+  'lumen.servarr.saveFallback': 'Layanan {service} tidak dapat disimpan.',
+  'lumen.servarr.saveService': 'Simpan {service}',
+  'lumen.servarr.savedKey': 'Kunci tersimpan',
+  'lumen.servarr.searchOnApproval': 'Cari saat disetujui',
+  'lumen.servarr.seasonOrder': 'Urutan musim',
+  'lumen.servarr.seriesLanguageProfile': 'Profil bahasa serial',
+  'lumen.servarr.seriesType': 'Jenis serial',
+  'lumen.servarr.services': 'Layanan {service}',
+  'lumen.servarr.servicesLoadFailed': 'Layanan {service} tidak dapat dimuat',
+  'lumen.servarr.servicesTitle': 'Layanan {service}',
+  'lumen.servarr.standard': 'Standar',
+  'lumen.servarr.standardRootFolder': 'Gunakan folder akar standar',
+  'lumen.servarr.testFallback':
+    '{service} tidak dapat diuji. Periksa alamat dan kunci API.',
+  'lumen.servarr.testService': 'Uji {service}',
+  'lumen.servarr.useDefault': 'Gunakan bawaan',
+  'lumen.shell.back': 'Kembali',
+  'lumen.shell.backToDiscover': 'Kembali ke Temukan',
+  'lumen.shell.mediaServerSignInRequired':
+    'Keluar dari akun melalui menu Anda, lalu masuk lagi dengan akun Jellyfin atau Emby untuk memulihkan akses ke pustaka dan pemutaran.',
+  'lumen.shell.nothingHere': 'Tidak ada apa pun di sini',
+  'lumen.shell.openFullSeerrNG': 'Buka SeerrNG versi lengkap',
+  'lumen.shell.openYou': 'Buka Anda',
+  'lumen.shell.or': 'atau',
+  'lumen.shell.pageMissing': 'Halaman ini tidak ada di Lumen.',
+  'lumen.shell.pageNotFound': 'Halaman tidak ditemukan',
+  'lumen.shell.searchAll': 'Cari film, serial, buku, narator…',
+  'lumen.shell.searchAllWithComics': 'Cari film, serial, buku, manga…',
+  'lumen.shell.searchAudio': 'Cari buku audio dan narator…',
+  'lumen.shell.searchBooks': 'Cari buku dan penulis…',
+  'lumen.shell.searchComics': 'Cari komik dan manga…',
+  'lumen.shell.searchMovies': 'Cari film…',
+  'lumen.shell.searchSeries': 'Cari serial…',
+  'lumen.shell.searchVideo': 'Cari film dan serial…',
+  'lumen.shell.searchVideoWithComics': 'Cari film, serial, komik…',
+  'lumen.software.apiKey': 'Kunci API',
+  'lumen.software.assignAll': 'Tetapkan semua ke',
+  'lumen.software.baseUrl': 'Path dasar',
+  'lumen.software.catalog': 'Katalog emulasi',
+  'lumen.software.catalogSource': 'Sumber katalog',
+  'lumen.software.connection': 'Koneksi',
+  'lumen.software.datReady': 'Katalog DAT siap untuk {count} sistem.',
+  'lumen.software.discard': 'Buang perubahan',
+  'lumen.software.group': 'Grup',
+  'lumen.software.hostname': 'Nama host',
+  'lumen.software.igdbReady': 'Katalog IGDB siap.',
+  'lumen.software.loading': 'Memuat pengaturan perolehan perangkat lunak…',
+  'lumen.software.loadingMatches': 'Memuat hasil pencocokan platform…',
+  'lumen.software.modern': 'Modern',
+  'lumen.software.noAutomaticMatch': 'Tidak ada kecocokan otomatis',
+  'lumen.software.operationFailed': 'Operasi perolehan perangkat lunak gagal.',
+  'lumen.software.platform': 'Platform',
+  'lumen.software.platformMatching': 'Pencocokan platform IGDB',
+  'lumen.software.port': 'Port',
+  'lumen.software.preview': 'Pratinjau hasil pencocokan platform',
+  'lumen.software.removeSaved': 'Hapus yang tersimpan',
+  'lumen.software.removeSteamKey': 'Hapus kunci Steam yang tersimpan',
+  'lumen.software.retro': 'Retro',
+  'lumen.software.save': 'Simpan perubahan',
+  'lumen.software.saved':
+    'Pengaturan perolehan perangkat lunak telah disimpan.',
+  'lumen.software.savedKey': 'Tersimpan',
+  'lumen.software.savedPlatformUnavailable':
+    'Platform tersimpan {id} tidak tersedia',
+  'lumen.software.settings': 'pengaturan pengadaan perangkat lunak',
+  'lumen.software.steamImport': 'Impor pustaka Steam',
+  'lumen.software.steamKey': 'Kunci Steam Web API',
+  'lumen.software.systems': 'sistem yang didukung',
+  'lumen.software.test': 'Uji',
+  'lumen.software.title': 'Pengadaan perangkat lunak',
+  'lumen.software.unassigned': 'Belum ditetapkan',
+  'lumen.software.unmatchedDat': 'Nama DAT yang tidak cocok mencakup {names}.',
+  'lumen.software.useHttpsFor': 'Gunakan HTTPS untuk',
+  'lumen.softwareHistory.confirmAction': 'Konfirmasi {action}',
+  'lumen.softwareHistory.confirmAfterNoDownload':
+    'Unduhan tidak ditemukan — {action}',
+  'lumen.softwareHistory.confirmCancel':
+    'Batalkan permintaan perangkat lunak ini?',
+  'lumen.softwareHistory.confirmDecline':
+    'Tolak permintaan perangkat lunak ini?',
+  'lumen.softwareHistory.confirmStopTracking':
+    'Hapus permintaan ini beserta riwayatnya dari SeerrNG? Unduhan dari penyedia akan tetap berjalan.',
+  'lumen.softwareHistory.confirmWithdraw':
+    'Tarik permintaan perangkat lunak yang tertunda ini?',
+  'lumen.softwareHistory.keepOriginal': 'Pertahankan versi asli',
+  'lumen.softwareHistory.openPatchProject': 'Buka proyek patch',
+  'lumen.softwareHistory.openPatchVersion': 'Buka versi patch yang diminta',
+  'lumen.softwareHistory.replaceOriginal': 'Ganti versi asli',
+  'lumen.softwareHistory.selectionAddons': 'Konten tambahan yang dipilih',
+  'lumen.softwareHistory.selectionEdition': 'Edisi lengkap',
+  'lumen.softwareHistory.selectionManyAddons': '{count} konten tambahan',
+  'lumen.softwareHistory.selectionOneAddon': '1 konten tambahan',
+  'lumen.songIdentify.albums': 'Album',
+  'lumen.songIdentify.availability': 'ketersediaan identifikasi lagu',
+  'lumen.songIdentify.availabilityFailure':
+    'Tidak dapat memuat status ketersediaan identifikasi lagu.',
+  'lumen.songIdentify.availabilityTitle': 'Identifikasi lagu tidak tersedia',
+  'lumen.songIdentify.exactMatch': 'Cocok persis',
+  'lumen.songIdentify.failed': 'Gagal mengidentifikasi lagu.',
+  'lumen.songIdentify.identify': 'Identifikasi',
+  'lumen.songIdentify.identifying': 'Mengidentifikasi…',
+  'lumen.songIdentify.noMatches': 'Tidak ada rekaman yang cocok.',
+  'lumen.songIdentify.openAlbum': 'Buka album',
+  'lumen.songIdentify.pollFailure': 'Tidak dapat membaca progres identifikasi.',
+  'lumen.songIdentify.progressName': 'progres identifikasi',
+  'lumen.songIdentify.progressTitle': 'Tidak dapat memuat progres identifikasi',
+  'lumen.songIdentify.queuePosition':
+    'Menunggu dalam antrean (posisi {position})',
+  'lumen.songIdentify.requestFailure': 'Lagu tidak dapat diminta.',
+  'lumen.songIdentify.requestTrack': 'Minta lagu',
+  'lumen.songIdentify.requiresAccess':
+    'Identifikasi lagu memerlukan izin untuk meminta lagu.',
+  'lumen.songIdentify.requiresService':
+    'Administrator perlu menghubungkan slskdN agar lagu dapat diidentifikasi.',
+  'lumen.songIdentify.retry': 'Coba lagi',
+  'lumen.songIdentify.sourceLabel': 'Tautan atau deskripsi',
+  'lumen.songIdentify.startFailure': 'Gagal mengidentifikasi lagu.',
+  'lumen.songIdentify.title': 'Identifikasi lagu',
+  'lumen.songIdentify.trackRequested': 'Trek diminta',
+  'lumen.songIdentify.trackRequests': 'Permintaan trek',
+  'lumen.songIdentify.tracks': 'Trek',
+  'lumen.soon.all': 'Semua',
+  'lumen.soon.approvalRequested': 'Persetujuan untuk {title} telah diminta',
+  'lumen.soon.description':
+    'Ajukan permintaan lebih awal agar media diunduh pada hari perilisannya.',
+  'lumen.soon.empty': 'Tidak ada judul yang akan segera hadir.',
+  'lumen.soon.loading': 'Memuat judul yang akan segera hadir…',
+  'lumen.soon.media': 'Media yang akan segera hadir',
+  'lumen.soon.movie': 'Film',
+  'lumen.soon.movieTitle': 'Film',
+  'lumen.soon.movies': 'film yang akan segera hadir',
+  'lumen.soon.request': 'Minta',
+  'lumen.soon.requestFailed': 'Permintaan gagal',
+  'lumen.soon.requested': 'Diminta',
+  'lumen.soon.requestedMovie':
+    '{title} telah diminta. Judul ini akan diunduh saat dirilis.',
+  'lumen.soon.series': 'serial yang akan segera hadir',
+  'lumen.soon.seriesTitle': 'Serial',
+  'lumen.soon.showMore': 'Tampilkan lebih banyak {media}',
+  'lumen.soon.title': 'Segera hadir',
+  'lumen.status.allInLibrary': 'Semua ({count}) ada di koleksi',
+  'lumen.status.blocklisted': 'Masuk daftar blokir',
+  'lumen.status.complete': 'Selesai',
+  'lumen.status.downloading': 'Mengunduh',
+  'lumen.status.downloadingPercent': 'Mengunduh {percent}%',
+  'lumen.status.inLibrary': 'Ada di koleksi',
+  'lumen.status.onServer': 'Ada di {server}',
+  'lumen.status.ownedInLibrary': '{owned} dari {total} ada di koleksi',
+  'lumen.status.partlyInLibrary': 'Sebagian ada di koleksi',
+  'lumen.status.partlyOnServer': 'Sebagian ada di {server}',
+  'lumen.status.queued': 'Dalam antrean',
+  'lumen.status.requested': 'Diminta',
+  'lumen.status.processing': 'Sedang diproses',
+  'lumen.status.shared': 'Tersedia untuk pengguna lain',
+  'lumen.streamingFilter.apply': 'Terapkan filter streaming',
+  'lumen.streamingFilter.clear': 'Hapus filter streaming',
+  'lumen.streamingFilter.exclude': 'Kecualikan',
+  'lumen.streamingFilter.form': 'Filter layanan streaming',
+  'lumen.streamingFilter.include': 'Sertakan',
+  'lumen.streamingFilter.limit': 'Pilih hingga 50 layanan.',
+  'lumen.streamingFilter.loading': 'Memuat layanan streaming…',
+  'lumen.streamingFilter.match': 'Kecocokan penyedia',
+  'lumen.streamingFilter.region': 'Wilayah streaming',
+  'lumen.streamingFilter.services': 'Layanan streaming',
+  'lumen.streamingFilter.selectedCount': 'Dipilih: {count}',
+  'lumen.streamingFilter.servicesLower': 'layanan streaming',
+  'lumen.streamingPolicy.action': 'Tindakan untuk permintaan',
+  'lumen.streamingPolicy.allowOverride': 'Izinkan pengecualian per pengguna',
+  'lumen.streamingPolicy.approve': 'Setujui',
+  'lumen.streamingPolicy.available': 'Tersedia di layanan yang dilanggan',
+  'lumen.streamingPolicy.confirmFailure':
+    'Tidak dapat mengonfirmasi kebijakan permintaan streaming yang disimpan.',
+  'lumen.streamingPolicy.description':
+    'Terapkan tindakan berdasarkan langganan streaming pengguna yang mengajukan permintaan.',
+  'lumen.streamingPolicy.enabled': 'Aktifkan kebijakan permintaan streaming',
+  'lumen.streamingPolicy.loading': 'Memuat kebijakan permintaan streaming…',
+  'lumen.streamingPolicy.pending': 'Wajibkan persetujuan',
+  'lumen.streamingPolicy.reject': 'Tolak',
+  'lumen.streamingPolicy.rejectionMessage': 'Pesan penolakan',
+  'lumen.streamingPolicy.save': 'Simpan kebijakan permintaan streaming',
+  'lumen.streamingPolicy.saveFailure':
+    'Tidak dapat menyimpan kebijakan permintaan streaming.',
+  'lumen.streamingPolicy.saved':
+    'Kebijakan permintaan streaming telah disimpan.',
+  'lumen.streamingPolicy.title': 'Kebijakan permintaan streaming',
+  'lumen.streamingPolicy.unavailable':
+    'Tidak tersedia di layanan yang dilanggan',
+  'lumen.streamingPolicy.what': 'kebijakan permintaan streaming',
+  'lumen.streamingPolicy.when': 'Jika judul',
+  'lumen.studioFilter.empty': 'Tidak ada studio produksi yang cocok.',
+  'lumen.studioFilter.loading': 'Mencari studio produksi…',
+  'lumen.studioFilter.next': 'Halaman studio berikutnya',
+  'lumen.studioFilter.pages': 'Halaman studio',
+  'lumen.studioFilter.previous': 'Halaman studio sebelumnya',
+  'lumen.studioFilter.results': 'Hasil pencarian studio',
+  'lumen.studioFilter.search': 'Cari studio',
+  'lumen.studioFilter.searchLabel': 'Cari studio produksi',
+  'lumen.studioFilter.what': 'studio produksi',
+  'lumen.subjectTags.exclude': 'Kecualikan',
+  'lumen.subjectTags.include': 'Sertakan',
+  'lumen.subjectTags.match': 'Kecocokan tag',
+  'lumen.subjectTags.removeExcluded': 'Hapus {name} dari tag yang dikecualikan',
+  'lumen.subjectTags.removeIncluded': 'Hapus {name} dari tag yang disertakan',
+  'lumen.subjectTags.search': 'Cari tag',
+  'lumen.subjectTags.searchLabel': 'Cari tag topik',
+  'lumen.subjectTags.selected': 'Tag topik terpilih',
+  'lumen.swipeHistory.allCategories': 'Semua kategori',
+  'lumen.swipeHistory.cancel': 'Batal',
+  'lumen.swipeHistory.category': 'Kategori riwayat',
+  'lumen.swipeHistory.category.adult': 'Dewasa',
+  'lumen.swipeHistory.category.apps': 'Aplikasi',
+  'lumen.swipeHistory.category.audiobooks': 'Buku audio',
+  'lumen.swipeHistory.category.books': 'Buku',
+  'lumen.swipeHistory.category.comics': 'Komik',
+  'lumen.swipeHistory.category.games': 'Gim',
+  'lumen.swipeHistory.category.magazines': 'Majalah',
+  'lumen.swipeHistory.category.movies': 'Film',
+  'lumen.swipeHistory.category.music': 'Musik',
+  'lumen.swipeHistory.category.retroGames': 'Gim retro',
+  'lumen.swipeHistory.category.series': 'Serial',
+  'lumen.swipeHistory.category.sports': 'Olahraga',
+  'lumen.swipeHistory.clearHistory': 'Hapus riwayat',
+  'lumen.swipeHistory.clearedCount': '{count} keputusan dihapus.',
+  'lumen.swipeHistory.confirmClearAll':
+    'Hapus riwayat judul yang dilewati, ditonton, atau dibaca dari semua kategori?',
+  'lumen.swipeHistory.confirmClearCategory':
+    'Hapus riwayat judul yang dilewati, ditonton, atau dibaca dari kategori {category}?',
+  'lumen.swipeHistory.confirmClearHistory': 'Konfirmasi penghapusan riwayat',
+  'lumen.swipeHistory.empty': 'Belum ada keputusan dalam kategori ini.',
+  'lumen.swipeHistory.latestLimit': 'Menampilkan 200 keputusan terbaru.',
+  'lumen.swipeHistory.loading': 'Memuat riwayat Geser…',
+  'lumen.swipeHistory.passed': 'Dilewati',
+  'lumen.swipeHistory.requested': 'Diminta',
+  'lumen.swipeHistory.restore': 'Pulihkan',
+  'lumen.swipeHistory.restoreSuccess': '{title} dipulihkan.',
+  'lumen.swipeHistory.restoreTitle': 'Pulihkan {title}',
+  'lumen.swipeHistory.seenOrRead': 'Sudah ditonton atau dibaca',
+  'lumen.swipeHistory.title': 'Riwayat Geser',
+  'lumen.swipeHistory.updateError': 'Riwayat Geser tidak dapat diperbarui.',
+  'lumen.swipeHistory.viewRequests': 'Lihat permintaan',
+  'lumen.swipeHistory.what': 'Riwayat Geser',
+  'lumen.tmdbList.discover': 'Temukan',
+  'lumen.tmdbList.empty': 'Tidak ada judul di halaman ini.',
+  'lumen.tmdbList.invalidId': 'ID daftar TMDB tidak valid.',
+  'lumen.tmdbList.loadFailed': 'Tidak dapat memuat daftar TMDB',
+  'lumen.tmdbList.nextPage': 'Halaman berikutnya',
+  'lumen.tmdbList.pageNumber': 'Halaman {page}',
+  'lumen.tmdbList.pages': 'Halaman daftar TMDB',
+  'lumen.tmdbList.previousPage': 'Halaman sebelumnya',
+  'lumen.tmdbList.retry': 'Coba lagi',
+  'lumen.tmdbList.title': 'Daftar TMDB',
+  'lumen.tmdbList.what': 'daftar TMDB',
+  'lumen.trackRequests.activeOnly': 'Hanya yang aktif',
+  'lumen.trackRequests.allRequests': 'Semua permintaan',
+  'lumen.trackRequests.approve': 'Setujui',
+  'lumen.trackRequests.availability': 'ketersediaan fitur permintaan lagu',
+  'lumen.trackRequests.backToMusic': 'Kembali ke Musik',
+  'lumen.trackRequests.cancelRequest': 'Batalkan permintaan',
+  'lumen.trackRequests.confirmTitle': 'Konfirmasi {action}?',
+  'lumen.trackRequests.decline': 'Tolak',
+  'lumen.trackRequests.empty':
+    'Tidak ada permintaan lagu yang sesuai dengan filter ini.',
+  'lumen.trackRequests.goBack': 'Kembali',
+  'lumen.trackRequests.identifySong': 'Identifikasi lagu',
+  'lumen.trackRequests.loadFailed': 'Tidak dapat memuat permintaan lagu',
+  'lumen.trackRequests.loading': 'Memuat permintaan lagu…',
+  'lumen.trackRequests.myRequests': 'Permintaan saya',
+  'lumen.trackRequests.nextPage': 'Halaman berikutnya',
+  'lumen.trackRequests.pageNumber': 'Halaman {page}',
+  'lumen.trackRequests.pages': 'Halaman permintaan lagu',
+  'lumen.trackRequests.previousPage': 'Halaman sebelumnya',
+  'lumen.trackRequests.requestedBy': 'Diminta oleh {name}',
+  'lumen.trackRequests.requests': 'permintaan lagu',
+  'lumen.trackRequests.retry': 'Coba lagi',
+  'lumen.trackRequests.scope': 'Cakupan',
+  'lumen.trackRequests.searchCounts':
+    'Pencarian: {searches} · Hasil yang cocok terakhir kali: {matches}',
+  'lumen.trackRequests.showAll': 'Tampilkan semua',
+  'lumen.trackRequests.status': 'Status',
+  'lumen.trackRequests.status.cancelled': 'Dibatalkan',
+  'lumen.trackRequests.status.completed': 'Sudah diunduh',
+  'lumen.trackRequests.status.declined': 'Ditolak',
+  'lumen.trackRequests.status.failed': 'Gagal',
+  'lumen.trackRequests.status.pending': 'Menunggu persetujuan',
+  'lumen.trackRequests.status.searching': 'Sedang mencari',
+  'lumen.trackRequests.statusLoadFailed':
+    'Tidak dapat memuat status permintaan lagu',
+  'lumen.trackRequests.title': 'Permintaan lagu',
+  'lumen.trackRequests.unconfigured':
+    'Permintaan lagu melalui Soulseek tidak tersedia sampai administrator menghubungkan slskdN.',
+  'lumen.trackRequests.updateFailed': 'Permintaan tidak dapat diperbarui.',
+  'lumen.trending.all': 'Semua',
+  'lumen.trending.daily': 'Harian',
+  'lumen.trending.loadError': 'Tidak dapat memuat judul yang sedang tren',
+  'lumen.trending.loading': 'Memuat…',
+  'lumen.trending.media': 'Media yang sedang tren',
+  'lumen.trending.movies': 'Film',
+  'lumen.trending.noTitles': 'Tidak ada judul yang sedang tren.',
+  'lumen.trending.series': 'Serial',
+  'lumen.trending.showMore': 'Tampilkan lebih banyak judul yang sedang tren',
+  'lumen.trending.timeWindow': 'Periode tren',
+  'lumen.trending.title': 'Sedang tren',
+  'lumen.trending.weekly': 'Mingguan',
+  'lumen.tunerr.channels': '{count} saluran',
+  'lumen.tunerr.checking': 'Memeriksa integrasi Sportarr…',
+  'lumen.tunerr.connect': 'Hubungkan umpan Sportarr',
+  'lumen.tunerr.connection': 'Koneksi Tunerr',
+  'lumen.tunerr.deckConnected': 'Deck terhubung.',
+  'lumen.tunerr.deckUnavailable': 'Deck tidak tersedia.',
+  'lumen.tunerr.disabled': 'Nonaktif',
+  'lumen.tunerr.discard': 'Buang perubahan',
+  'lumen.tunerr.enable': 'Aktifkan Tunerr',
+  'lumen.tunerr.enabled': 'Aktif',
+  'lumen.tunerr.eventCount': '{matched} dari {total}',
+  'lumen.tunerr.feedLink': 'Tautan umpan',
+  'lumen.tunerr.feedsSynced': 'Umpan Sportarr sudah disinkronkan.',
+  'lumen.tunerr.field.baseUrl': 'URL dasar',
+  'lumen.tunerr.field.deckPort': 'Port Deck',
+  'lumen.tunerr.field.guideHours': 'Rentang panduan (jam)',
+  'lumen.tunerr.field.guideUrl': 'URL panduan XMLTV',
+  'lumen.tunerr.field.hostname': 'Nama host',
+  'lumen.tunerr.field.sportarrBaseUrl': 'URL Tunerr dari Sportarr',
+  'lumen.tunerr.field.tunerPort': 'Port tuner',
+  'lumen.tunerr.field.username': 'Nama pengguna Deck',
+  'lumen.tunerr.guideConnected': 'Panduan terhubung.',
+  'lumen.tunerr.guideUnavailable': 'Panduan tidak tersedia.',
+  'lumen.tunerr.https': 'Gunakan HTTPS',
+  'lumen.tunerr.linked': 'Tertaut',
+  'lumen.tunerr.loading': 'Memuat pengaturan Tunerr…',
+  'lumen.tunerr.matchedEvents': 'Acara yang cocok',
+  'lumen.tunerr.missingFeatures': 'Fitur deck yang tidak tersedia antara lain',
+  'lumen.tunerr.needsAttention': 'Perlu perhatian',
+  'lumen.tunerr.notConfigured': 'Belum dikonfigurasi',
+  'lumen.tunerr.operationFailed': 'Operasi Tunerr gagal.',
+  'lumen.tunerr.password': 'Kata sandi deck',
+  'lumen.tunerr.programs': '{count} program',
+  'lumen.tunerr.reachable': 'Dapat dijangkau',
+  'lumen.tunerr.refresh': 'Perbarui status',
+  'lumen.tunerr.removePassword': 'Hapus kata sandi tersimpan',
+  'lumen.tunerr.running': 'Aktif',
+  'lumen.tunerr.save': 'Simpan perubahan',
+  'lumen.tunerr.saved': 'Pengaturan Tunerr disimpan.',
+  'lumen.tunerr.savedPassword': 'Tersimpan',
+  'lumen.tunerr.settings': 'Pengaturan Tunerr',
+  'lumen.tunerr.sportarrFeeds': 'Feed Sportarr',
+  'lumen.tunerr.sportsAutomation': 'Otomatisasi olahraga',
+  'lumen.tunerr.stopped': 'Nonaktif',
+  'lumen.tunerr.sync': 'Sinkronkan feed Sportarr',
+  'lumen.tunerr.test': 'Uji deck dan panduan',
+  'lumen.tunerr.title': 'Pengaturan Tunerr',
+  'lumen.tunerr.tunerSource': 'Sumber tuner',
+  'lumen.tunerr.unavailable': 'Tidak tersedia',
+  'lumen.tunerr.unchecked': 'Belum diperiksa',
+  'lumen.tunerr.unlinked': 'Tidak tertaut',
+  'lumen.tunerr.unreachable': 'Tidak dapat dijangkau',
+  'lumen.tunerr.xmltvGuide': 'Panduan XMLTV',
+  'lumen.tv.allMissing': 'Semua belum tersedia ({count})',
+  'lumen.tv.approved': 'Disetujui',
+  'lumen.tv.availableOthers': 'Tersedia untuk pengguna lain',
+  'lumen.tv.blocklisted': 'Dalam daftar blokir',
+  'lumen.tv.cancel': 'Batal',
+  'lumen.tv.clear': 'Bersihkan',
+  'lumen.tv.collections.empty': 'Serial ini tidak memiliki koleksi katalog.',
+  'lumen.tv.collections.loading': 'Memuat koleksi serial…',
+  'lumen.tv.collections.title': 'Koleksi serial',
+  'lumen.tv.collections.what': 'koleksi serial',
+  'lumen.tv.entireSeries': 'Seluruh serial',
+  'lumen.tv.episode': 'episode',
+  'lumen.tv.episodes': 'episode',
+  'lumen.tv.episodesDuration': '{duration} episode',
+  'lumen.tv.everythingMissingTicked':
+    'Semua yang belum Anda miliki sudah dicentang.',
+  'lumen.tv.fact.createdBy': 'Kreator',
+  'lumen.tv.fact.episodeLength': 'Durasi episode',
+  'lumen.tv.fact.episodes': 'Episode',
+  'lumen.tv.fact.firstAirDate': 'Tanggal tayang perdana',
+  'lumen.tv.fact.genres': 'Genre',
+  'lumen.tv.fact.lastAired': 'Terakhir tayang',
+  'lumen.tv.fact.network': 'Jaringan TV',
+  'lumen.tv.fact.nextEpisode': 'Episode berikutnya',
+  'lumen.tv.fact.originalLanguage': 'Bahasa asli',
+  'lumen.tv.fact.productionCountries': 'Negara produksi',
+  'lumen.tv.fact.seriesType': 'Jenis serial',
+  'lumen.tv.fact.status': 'Status',
+  'lumen.tv.fact.stillAiring': 'Masih tayang',
+  'lumen.tv.fact.streamingProviders': 'Layanan streaming',
+  'lumen.tv.franchise': 'Waralaba',
+  'lumen.tv.in4k': ' dalam 4K',
+  'lumen.tv.laterSeasonNote':
+    'Untuk musim berikutnya, Anda mungkin perlu menuntaskan musim reguler sebelumnya di server media yang terhubung.',
+  'lumen.tv.latestSeasonOnly': 'Hanya musim terbaru',
+  'lumen.tv.oneSeason': '{count} musim',
+  'lumen.tv.pickSeasons': 'Pilih musim',
+  'lumen.tv.premieres': 'Tayang perdana {date}',
+  'lumen.tv.recommendations': 'Rekomendasi',
+  'lumen.tv.relatedTitles': 'Judul terkait',
+  'lumen.tv.requestAnyway': 'Tetap minta',
+  'lumen.tv.requestApproval': 'Minta persetujuan',
+  'lumen.tv.requestEntireSeries': 'Minta seluruh serial',
+  'lumen.tv.selectEntireSeries': 'Pilih seluruh serial',
+  'lumen.tv.requestMissingSeasons': 'Minta {count} musim yang belum tersedia',
+  'lumen.tv.requestMoreSeasons': 'Minta {count} musim lagi',
+  'lumen.tv.requestSeason': 'Minta {count} musim',
+  'lumen.tv.requestSeasons': 'Minta {count} musim',
+  'lumen.tv.requested': 'Sudah diminta',
+  'lumen.tv.requestedBy': 'diminta oleh {name}',
+  'lumen.tv.requestedOn': 'pada {date}',
+  'lumen.tv.seasonCount': '{count} musim',
+  'lumen.tv.seasons': 'Musim',
+  'lumen.tv.mediaServerDetails': 'Server media',
+  'lumen.tv.similar': 'Serial serupa',
+  'lumen.tv.specials': 'Episode spesial',
+  'lumen.tv.status.everySeasonOn': 'Semua musim tersedia di {server}',
+  'lumen.tv.status.onServer': 'Tersedia di {server}',
+  'lumen.tv.status.partlyOn': 'Sebagian tersedia di {server}',
+  'lumen.tv.status.partlyOnServer': 'Sebagian tersedia di {server}',
+  'lumen.tv.status.partlyRequestedOnServer':
+    'Sebagian tersedia di {server} · Sudah diminta',
+  'lumen.tv.status.seasonRequested': '1 musim sudah diminta',
+  'lumen.tv.status.seasonsOn': '{have} dari {total} musim tersedia di {server}',
+  'lumen.tv.status.seasonsRequested': '{count} musim sudah diminta',
+  'lumen.tv.streamingPolicy': 'Kebijakan permintaan streaming',
+  'lumen.tv.tba': 'Akan diumumkan',
+  'lumen.tv.tickSeasons': 'Centang musim yang Anda inginkan.',
+  'lumen.tv.untickSeasons':
+    'Hapus centang pada musim yang tidak Anda inginkan.',
+  'lumen.tv.waitingApproval': 'Menunggu persetujuan',
+  'lumen.tv.waitingForApproval': 'Menunggu persetujuan',
+  'lumen.tv.watchOn': 'Tonton di {server}',
+  'lumen.tv.wholeShowOnly':
+    'Di server ini, permintaan hanya bisa diajukan untuk seluruh serial.',
+  'lumen.tv.wholeShowTicked': 'Seluruh serial sudah dicentang.',
+  'lumen.tvEpisodeRequest.alreadyAvailable':
+    'Sudah tersedia atau sudah diminta',
+  'lumen.tvEpisodeRequest.approvalAnyway': 'Tetap minta persetujuan',
+  'lumen.tvEpisodeRequest.clearSelection': 'Kosongkan pilihan',
+  'lumen.tvEpisodeRequest.close': 'Tutup',
+  'lumen.tvEpisodeRequest.collapseAll': 'Ciutkan semua',
+  'lumen.tvEpisodeRequest.deselectAll':
+    'Hapus centang pada semua episode yang bisa diminta',
+  'lumen.tvEpisodeRequest.deselectSeason':
+    'Hapus centang pada semua episode yang bisa diminta di {season}',
+  'lumen.tvEpisodeRequest.empty': 'Tidak ada episode yang ditemukan.',
+  'lumen.tvEpisodeRequest.episodeCount': '{count} episode',
+  'lumen.tvEpisodeRequest.episodes': 'episode',
+  'lumen.tvEpisodeRequest.expandAll': 'Bentangkan semua',
+  'lumen.tvEpisodeRequest.latestSeason': 'Musim terbaru',
+  'lumen.tvEpisodeRequest.loadFailure': 'Gagal memuat episode',
+  'lumen.tvEpisodeRequest.loadFailureBody':
+    'Detail beberapa musim gagal dimuat.',
+  'lumen.tvEpisodeRequest.loadFailurePartialBody':
+    'Detail beberapa musim masih belum tersedia. Episode dari musim yang berhasil dimuat tetap ditampilkan. Coba lagi untuk memuat detail yang belum tersedia.',
+  'lumen.tvEpisodeRequest.fullSeasonFallbackTitle':
+    'Minta musim lengkap tanpa detail episode',
+  'lumen.tvEpisodeRequest.fullSeasonFallbackHint':
+    'Pilih satu musim untuk meminta semua episodenya. Coba lagi di atas untuk memilih episode satu per satu.',
+  'lumen.tvEpisodeRequest.loading': 'Memuat episode…',
+  'lumen.tvEpisodeRequest.open': 'Minta episode',
+  'lumen.tvEpisodeRequest.requestAnyway': 'Tetap ajukan',
+  'lumen.tvEpisodeRequest.requestApproval': 'Minta persetujuan',
+  'lumen.tvEpisodeRequest.requesting': 'Mengajukan permintaan…',
+  'lumen.tvEpisodeRequest.season': 'Musim',
+  'lumen.tvEpisodeRequest.seasonNumber': 'Musim {number}',
+  'lumen.tvEpisodeRequest.seasonSelected': '{count} dipilih',
+  'lumen.tvEpisodeRequest.selectAll': 'Pilih semua episode yang bisa diminta',
+  'lumen.tvEpisodeRequest.selectAllShort': 'Pilih semua',
+  'lumen.tvEpisodeRequest.selectLatestSeason':
+    'Pilih semua episode yang bisa diminta dari musim terbaru',
+  'lumen.tvEpisodeRequest.selectSeason':
+    'Pilih semua episode yang bisa diminta dari {season}',
+  'lumen.tvEpisodeRequest.selected': 'Dipilih: {count}',
+  'lumen.tvEpisodeRequest.specials': 'Episode spesial',
+  'lumen.tvEpisodeRequest.submit': 'Minta item terpilih',
+  'lumen.tvEpisodeRequest.title': 'Minta episode',
+  'lumen.tvEpisodeRequest.title4k': 'Minta episode dalam 4K',
+  'lumen.tvRequests.episodeAhead.few': '{count} episode ke depan',
+  'lumen.tvRequests.episodeAhead.one': '{count} episode ke depan',
+  'lumen.tvRequests.episodeAhead.other': '{count} episode ke depan',
+  'lumen.tvRequests.episodeAhead.two': '{count} episode ke depan',
+  'lumen.tvRequests.episodeOption.few': '{count} episode',
+  'lumen.tvRequests.episodeOption.one': '{count} episode',
+  'lumen.tvRequests.episodeOption.other': '{count} episode',
+  'lumen.tvRequests.episodeOption.two': '{count} episode',
+  'lumen.tvRequests.cancel': 'Batal',
+  'lumen.tvRequests.loadingAccess': 'Memuat akses untuk meminta serial…',
+  'lumen.videoCredits.backToDetails': 'Kembali ke detail',
+  'lumen.videoCredits.cast': 'Pemeran',
+  'lumen.videoCredits.credits': 'Kredit',
+  'lumen.videoCredits.crew': 'Kru',
+  'lumen.videoCredits.empty': 'Kredit tidak tersedia.',
+  'lumen.videoCredits.invalid': 'Tautan kredit ini tidak valid.',
+  'lumen.videoCredits.loading': 'Memuat kredit…',
+  'lumen.videoCredits.viewCast': 'Lihat pemeran',
+  'lumen.videoCredits.viewCrew': 'Lihat kru',
+  'lumen.videoCredits.what': 'kredit judul',
+  'lumen.watchSessions.active': 'Aktif',
+  'lumen.watchSessions.activeSession': 'Sesi aktif',
+  'lumen.watchSessions.backToSessions': 'Kembali ke sesi menonton',
+  'lumen.watchSessions.cancel': 'Batal',
+  'lumen.watchSessions.cancelEditing': 'Batalkan pengeditan',
+  'lumen.watchSessions.confirm': 'Konfirmasi',
+  'lumen.watchSessions.contributeWatchlist': 'Bagikan daftar tontonan saya',
+  'lumen.watchSessions.copyInviteLink': 'Salin tautan undangan',
+  'lumen.watchSessions.copyLinkFromField': 'Salin tautan undangan dari kolom.',
+  'lumen.watchSessions.createInviteLink': 'Buat tautan undangan',
+  'lumen.watchSessions.createSection': 'Buat sesi',
+  'lumen.watchSessions.createSession': 'Buat sesi',
+  'lumen.watchSessions.draft': 'Draf',
+  'lumen.watchSessions.editSettings': 'Edit pengaturan sesi',
+  'lumen.watchSessions.endPrompt': 'Akhiri sesi ini untuk semua peserta?',
+  'lumen.watchSessions.endSession': 'Akhiri sesi',
+  'lumen.watchSessions.expires': 'Kedaluwarsa pada {date}',
+  'lumen.watchSessions.fromYear': 'Mulai tahun',
+  'lumen.watchSessions.genresCount': 'Genre ({count} dari 5)',
+  'lumen.watchSessions.genresLoadFailed': 'Tidak dapat memuat genre film',
+  'lumen.watchSessions.genresLoading': 'Memuat genre film…',
+  'lumen.watchSessions.unknownGenre': 'Genre {id}',
+  'lumen.watchSessions.groupMatches': 'Pilihan yang cocok untuk grup',
+  'lumen.watchSessions.highestRated': 'Rating tertinggi',
+  'lumen.watchSessions.host': 'Tuan rumah',
+  'lumen.watchSessions.invalidInvite':
+    'Tautan undangan tidak valid atau sudah kedaluwarsa.',
+  'lumen.watchSessions.invitationId': 'Undangan {id}',
+  'lumen.watchSessions.invitations': 'Undangan',
+  'lumen.watchSessions.invitationsLoadFailed': 'Tidak dapat memuat undangan',
+  'lumen.watchSessions.invitationsLoading': 'Memuat undangan…',
+  'lumen.watchSessions.inviteLink': 'Tautan undangan',
+  'lumen.watchSessions.inviteLinkCopied': 'Tautan undangan disalin.',
+  'lumen.watchSessions.inviteStatus.claimed': 'Sudah digunakan',
+  'lumen.watchSessions.inviteStatus.expired': 'Kedaluwarsa',
+  'lumen.watchSessions.inviteStatus.open': 'Terbuka',
+  'lumen.watchSessions.inviteStatus.revoked': 'Dicabut',
+  'lumen.watchSessions.inviteUpdateFailed': 'Tidak dapat memperbarui undangan.',
+  'lumen.watchSessions.joinFailed':
+    'Tidak dapat bergabung ke sesi menonton. Buka kembali undangan untuk mencoba lagi.',
+  'lumen.watchSessions.joinTitle': 'Gabung ke sesi menonton',
+  'lumen.watchSessions.joining': 'Sedang bergabung ke sesi menonton…',
+  'lumen.watchSessions.leavePrompt':
+    'Keluar dari sesi ini? Suara Anda akan dihapus, dan ruang akan ditutup jika anggota yang tersisa kurang dari dua orang.',
+  'lumen.watchSessions.leaveSession': 'Keluar dari sesi',
+  'lumen.watchSessions.loadFailed': 'Tidak dapat memuat sesi menonton',
+  'lumen.watchSessions.loadMoreMovies': 'Muat lebih banyak film',
+  'lumen.watchSessions.loading': 'Memuat sesi menonton…',
+  'lumen.watchSessions.matchesLoadFailed':
+    'Tidak dapat memuat film pilihan bersama',
+  'lumen.watchSessions.matchesLoading': 'Memuat film pilihan bersama…',
+  'lumen.watchSessions.memberCount': '{count} anggota',
+  'lumen.watchSessions.minimumMembers':
+    'Setidaknya dua orang harus bergabung sebelum sesi bisa dimulai.',
+  'lumen.watchSessions.minimumRating': 'Rating minimum',
+  'lumen.watchSessions.mostPopular': 'Terpopuler',
+  'lumen.watchSessions.movieGenres': 'genre film',
+  'lumen.watchSessions.movieRanking': 'Peringkat film',
+  'lumen.watchSessions.moviesLoadFailed':
+    'Tidak dapat memuat film untuk sesi ini',
+  'lumen.watchSessions.moviesLoading': 'Memuat film untuk sesi ini…',
+  'lumen.watchSessions.newestReleases': 'Rilisan terbaru',
+  'lumen.watchSessions.nextMatches': 'Pilihan bersama berikutnya',
+  'lumen.watchSessions.noInvitations': 'Belum ada undangan yang dibuat.',
+  'lumen.watchSessions.noMatches':
+    'Tidak ada film pilihan bersama di halaman ini.',
+  'lumen.watchSessions.noMoviesBatch':
+    'Tidak ada lagi film dalam kumpulan ini.',
+  'lumen.watchSessions.noVotes': 'Anda belum memberikan suara.',
+  'lumen.watchSessions.noneJoined':
+    'Anda belum bergabung dengan sesi menonton mana pun.',
+  'lumen.watchSessions.open': 'Buka',
+  'lumen.watchSessions.openMovie': 'Buka film',
+  'lumen.watchSessions.openMovieTitle': 'Buka {title}',
+  'lumen.watchSessions.openSession': 'Buka {title}',
+  'lumen.watchSessions.owner': 'Pemilik',
+  'lumen.watchSessions.pass': 'Lewati',
+  'lumen.watchSessions.passTitle': 'Lewati {title}',
+  'lumen.watchSessions.passed': 'Dilewati',
+  'lumen.watchSessions.previousMatches': 'Pilihan bersama sebelumnya',
+  'lumen.watchSessions.refreshMatches': 'Muat ulang pilihan bersama',
+  'lumen.watchSessions.refreshRoom': 'Muat ulang ruang',
+  'lumen.watchSessions.remove': 'Keluarkan',
+  'lumen.watchSessions.removeMember': 'Keluarkan {name}',
+  'lumen.watchSessions.removeMemberPrompt':
+    'Keluarkan {name} dari sesi ini? Ruang akan ditutup jika anggota yang tersisa kurang dari dua orang.',
+  'lumen.watchSessions.retry': 'Coba lagi',
+  'lumen.watchSessions.revoke': 'Cabut',
+  'lumen.watchSessions.revokeInvite': 'Cabut undangan {id}',
+  'lumen.watchSessions.roomLoadFailed': 'Tidak dapat memuat sesi menonton',
+  'lumen.watchSessions.roomLoading': 'Memuat sesi menonton…',
+  'lumen.watchSessions.saveFailed': 'Tidak dapat menyimpan sesi menonton.',
+  'lumen.watchSessions.saveSettings': 'Simpan pengaturan sesi',
+  'lumen.watchSessions.session': 'sesi menonton',
+  'lumen.watchSessions.sessionMovies': 'film untuk sesi ini',
+  'lumen.watchSessions.sessionSettings': 'Pengaturan sesi',
+  'lumen.watchSessions.sessionTitle': 'Judul sesi',
+  'lumen.watchSessions.sessions': 'sesi menonton',
+  'lumen.watchSessions.startSession': 'Mulai sesi',
+  'lumen.watchSessions.title': 'Sesi menonton',
+  'lumen.watchSessions.toYear': 'Hingga tahun',
+  'lumen.watchSessions.updateFailed': 'Sesi menonton tidak dapat diperbarui.',
+  'lumen.watchSessions.voteFailed': 'Suara Anda tidak dapat disimpan.',
+  'lumen.watchSessions.voteOnMovies': 'Beri suara untuk film',
+  'lumen.watchSessions.votes': 'suara Anda',
+  'lumen.watchSessions.votesLoadFailed': 'Suara Anda tidak dapat dimuat',
+  'lumen.watchSessions.votesLoading': 'Memuat suara Anda…',
+  'lumen.watchSessions.waitingToStart': 'Menunggu sesi dimulai',
+  'lumen.watchSessions.wantForTitle': 'Ingin menonton {title}',
+  'lumen.watchSessions.wantToWatch': 'Ingin menonton',
+  'lumen.watchSessions.yourSessions': 'Sesi Anda',
+  'lumen.watchSessions.yourVotes': 'Suara Anda',
+  'lumen.watchlist.actionAddTitle': 'Tambahkan {title} ke daftar tontonan Anda',
+  'lumen.watchlist.actionAdded': 'Ditambahkan ke daftar tontonan',
+  'lumen.watchlist.actionCheckAndToggle':
+    'Periksa daftar tontonan, lalu tambahkan atau hapus',
+  'lumen.watchlist.actionConfirmFailure':
+    'Perubahan pada daftar tontonan tidak dapat dikonfirmasi.',
+  'lumen.watchlist.actionFailure':
+    'Daftar tontonan Anda tidak dapat diperbarui',
+  'lumen.watchlist.actionRemoveTitle':
+    'Hapus {title} dari daftar tontonan Anda',
+  'lumen.watchlist.actionRemoved': 'Dihapus dari daftar tontonan',
+  'lumen.watchlist.actionUnavailable':
+    'Daftar tontonan tidak tersedia untuk judul ini.',
+  'lumen.watchlist.addedOrder': 'Urutan penambahan',
+  'lumen.watchlist.allTypes': 'Semua jenis',
+  'lumen.watchlist.alreadySaved': 'Sudah ada di daftar tontonan',
+  'lumen.watchlist.apply': 'Terapkan filter',
+  'lumen.watchlist.backToUser': 'Kembali ke pengguna',
+  'lumen.watchlist.books': 'Buku',
+  'lumen.watchlist.clear': 'Hapus filter',
+  'lumen.watchlist.comics': 'Komik',
+  'lumen.watchlist.discoverTitle': 'Jelajahi daftar tontonan',
+  'lumen.watchlist.filters': 'Filter daftar tontonan',
+  'lumen.watchlist.filtersUnavailable':
+    'Item dari Plex dan SeerrNG digabung dalam daftar ini. Filter tidak tersedia di tampilan ini.',
+  'lumen.watchlist.loading': 'Memuat {label}…',
+  'lumen.watchlist.magazines': 'Majalah',
+  'lumen.watchlist.mediaType': 'Jenis media',
+  'lumen.watchlist.movies': 'Film',
+  'lumen.watchlist.music': 'Musik',
+  'lumen.watchlist.next': 'Halaman berikutnya',
+  'lumen.watchlist.noTitles': 'Tidak ada judul di halaman ini.',
+  'lumen.watchlist.empty': 'Daftar tontonan Anda kosong.',
+  'lumen.watchlist.page': 'Halaman {page}',
+  'lumen.watchlist.pages': 'Halaman daftar tontonan',
+  'lumen.watchlist.personalTitle': 'Daftar tontonan pribadi',
+  'lumen.watchlist.previous': 'Halaman sebelumnya',
+  'lumen.watchlist.recentlyAdded': 'Baru ditambahkan',
+  'lumen.watchlist.remove': 'Hapus',
+  'lumen.watchlist.removeFailure': 'Judul ini tidak dapat dihapus',
+  'lumen.watchlist.removeTitle': 'Hapus {title} dari daftar tontonan',
+  'lumen.watchlist.removing': 'Menghapus…',
+  'lumen.watchlist.search': 'Cari judul',
+  'lumen.watchlist.searchPlaceholder': 'Cari judul…',
+  'lumen.watchlist.series': 'Serial',
+  'lumen.watchlist.sortBy': 'Urutkan menurut',
+  'lumen.watchlist.title': 'Daftar tontonan',
+  'lumen.watchlist.titleAZ': 'Judul (A–Z)',
+  'lumen.watchlist.titleFallback': 'judul',
+  'lumen.watchlist.titleZA': 'Judul (Z–A)',
+  'lumen.watchlist.unavailable': 'Daftar tontonan ini tidak tersedia.',
+  'lumen.watchlist.userTitle': 'Daftar tontonan pengguna',
+  'lumen.requests.filters.requester': 'Pemohon',
+  'lumen.requests.filters.previousUsers': 'Pengguna sebelumnya',
+  'lumen.requests.filters.moreUsers': 'Pengguna lainnya',
+  'lumen.requests.filters.retryUsers': 'Coba muat ulang pengguna',
+  'lumen.requests.filters.booksAndAudiobooks': 'Buku dan buku audio',
+  'lumen.requests.filters.allFormats': 'Semua format',
+  'lumen.requests.filters.audiobook': 'Buku audio',
+  'lumen.requests.filters.dateAdded': 'Tanggal ditambahkan',
+  'lumen.requests.sort.priority': 'Prioritas permintaan',
+  'lumen.requests.sort.newest': 'Terbaru dulu',
+  'lumen.requests.sort.oldest': 'Terlama dulu',
+  'lumen.requests.sort.updated': 'Baru diperbarui',
+  'lumen.requests.sort.titleAscending': 'Judul A–Z',
+  'lumen.requests.sort.titleDescending': 'Judul Z–A',
+  'lumen.requests.page.title': 'Permintaan',
+  'lumen.requests.page.bookSeries': 'Permintaan seri buku',
+  'lumen.requests.page.softwareSubtitle':
+    'Permintaan perangkat lunak dan gim Anda, diurutkan dari yang terbaru.',
+  'lumen.requests.page.softwareEveryoneSubtitle':
+    'Permintaan perangkat lunak dan gim dari semua pengguna, mulai dari yang terbaru.',
+  'lumen.requests.page.selectedOrderSubtitle':
+    'Permintaan semua pengguna sesuai urutan yang dipilih.',
+  'lumen.requests.page.prioritySubtitle':
+    'Permintaan semua pengguna: yang menunggu lebih dulu, lalu yang sedang diunduh, kemudian yang terbaru.',
+  'lumen.requests.page.everyoneSubtitle':
+    'Permintaan semua pengguna, mulai dari yang terbaru.',
+  'lumen.requests.page.ownSubtitle':
+    'Semua permintaan Anda, mulai dari yang terbaru.',
+  'lumen.requests.page.refreshing': 'Memperbarui…',
+  'lumen.requests.page.releaseToRefresh': 'Lepas untuk memperbarui',
+  'lumen.requests.page.pullToRefresh': 'Tarik untuk memperbarui',
+  'lumen.requests.page.show': 'Tampilkan',
+  'lumen.requests.page.active': 'Aktif',
+  'lumen.requests.page.ready': 'Siap',
+  'lumen.requests.page.all': 'Semua',
+  'lumen.requests.page.everyone': 'Semua pengguna',
+  'lumen.requests.page.mySoftware': 'Perangkat lunak saya',
+  'lumen.requests.page.loadingEveryone': 'Memuat permintaan semua pengguna…',
+  'lumen.requests.page.loadingOwn': 'Memuat permintaan Anda…',
+  'lumen.requests.page.loadFailed': 'Permintaan tidak dapat dimuat',
+  'lumen.requests.page.loadEveryoneFailed':
+    'Coba lagi untuk melihat riwayat permintaan semua pengguna.',
+  'lumen.requests.page.loadOwnFailed':
+    'Coba lagi untuk melihat riwayat permintaan Anda.',
+  'lumen.requests.page.retry': 'Coba lagi',
+  'lumen.requests.page.loadingMore': 'Memuat…',
+  'lumen.requests.page.showMore': 'Tampilkan lagi',
+  'lumen.requests.page.whichRequests': 'Pilihan permintaan',
+  'lumen.requests.page.softwareFilters': 'Filter permintaan perangkat lunak',
+  'lumen.requests.page.category': 'Kategori',
+  'lumen.requests.page.status': 'Status',
+  'lumen.requests.page.noRequestsYet': 'Belum ada permintaan',
+  'lumen.requests.page.nothingHere': 'Tidak ada apa pun di sini',
+  'lumen.requests.page.nobodyRequested':
+    'Belum ada yang mengajukan permintaan.',
+  'lumen.requests.page.noFilterMatches':
+    'Saat ini tidak ada permintaan yang cocok dengan filter ini.',
+  'lumen.requests.page.nothingReady': 'Belum ada yang siap',
+  'lumen.requests.page.noActiveRequests': 'Tidak ada permintaan aktif',
+  'lumen.requests.page.findSomething': 'Cari sesuatu di',
+  'lumen.requests.page.discover': 'Temukan',
+  'lumen.requests.page.period': '.',
+  'lumen.requests.filter.all': 'Semua',
+  'lumen.requests.filter.pending': 'Menunggu',
+  'lumen.requests.filter.processing': 'Sedang diunduh',
+  'lumen.requests.filter.incomplete': 'Belum lengkap',
+  'lumen.requests.filter.attention': 'Perlu perhatian',
+  'lumen.requests.filter.unavailable': 'Tidak tersedia',
+  'lumen.requests.filter.failed': 'Gagal',
+  'lumen.requests.filter.completed': 'Selesai',
+  'lumen.requests.filter.available': 'Tersedia',
+  'lumen.requests.filter.software': 'Perangkat Lunak',
+  'lumen.requests.actions.history': 'Riwayat',
+  'lumen.requests.actions.cancel': 'Batalkan',
+  'lumen.requests.actions.cancelTitle': 'Batalkan permintaan ini?',
+  'lumen.requests.actions.cancelBody':
+    '{title} tidak akan diambil. Anda bisa memintanya lagi nanti.',
+  'lumen.requests.actions.confirmCancel': 'Batalkan permintaan',
+  'lumen.requests.actions.keep': 'Pertahankan',
+  'lumen.requests.actions.declineTitle': 'Tolak permintaan ini?',
+  'lumen.requests.actions.declineBody':
+    '{title} tidak akan diambil, dan pengguna yang memintanya akan melihat bahwa permintaannya ditolak.',
+  'lumen.requests.actions.confirmDecline': 'Tolak permintaan',
+  'lumen.requests.actions.removeRequestTitle': 'Hapus {title}?',
+  'lumen.requests.actions.removeRequestBody':
+    'Permintaan untuk {title} akan dihapus secara permanen. Tindakan ini tidak bisa dibatalkan.',
+  'lumen.requests.actions.confirmRemoveRequest': 'Hapus permintaan',
+  'lumen.requests.actions.removeMediaTitle': 'Hapus {title} dari layanan?',
+  'lumen.requests.actions.removeMediaBody':
+    'Salinan {title} yang dikelola akan dihapus. Permintaan dan riwayatnya di SeerrNG akan tetap ada.',
+  'lumen.requests.actions.confirmRemoveMedia': 'Hapus dari layanan',
+  'lumen.requests.actions.approvedToast': 'Permintaan disetujui',
+  'lumen.requests.actions.declinedToast': 'Permintaan ditolak',
+  'lumen.requests.actions.retriedToast': 'Permintaan dikirim ulang',
+  'lumen.requests.actions.removedToast': 'Permintaan dihapus',
+  'lumen.requests.actions.cancelledToast': 'Permintaan dibatalkan',
+  'lumen.requests.actions.updateFailed': 'Permintaan tidak dapat diperbarui',
+  'lumen.requests.actions.cancelFailed': 'Tidak dapat membatalkan',
+  'lumen.status.waitingApproval': 'Menunggu persetujuan',
+  'lumen.status.approved': 'Disetujui',
+  'lumen.status.searching': 'Sedang mencari',
+  'lumen.status.importing': 'Sedang mengimpor',
+  'lumen.status.checkingLibrary': 'Sedang memeriksa pustaka',
+  'lumen.status.couldntGet': 'Tidak berhasil didapatkan',
+  'lumen.status.declined': 'Ditolak',
+  'lumen.status.cancelled': 'Dibatalkan',
+  'lumen.status.unavailable': 'Tidak tersedia',
+  'lumen.status.statusUnavailable': 'Status tidak tersedia',
+  'lumen.status.differentEdition': 'Edisi lain ada di pustaka',
+  'lumen.status.on4kServer': '4K di {server}',
+  'lumen.status.overQuota': 'Melebihi kuota',
+  'lumen.requests.row.autoQueued': 'Otomatis masuk antrean',
+  'lumen.requests.row.differentEditionDetail':
+    'Buku ini sudah ada di pustaka Anda, tetapi edisinya berbeda dari yang diminta.',
+  'lumen.requests.row.episodeQueueAhead': 'Antrean episode · {count} di depan',
+  'lumen.requests.row.etaAlmostDone': 'Hampir selesai',
+  'lumen.requests.row.etaHours': 'Tersisa sekitar {count} jam',
+  'lumen.requests.row.etaHoursPlural': 'Tersisa sekitar {count} jam',
+  'lumen.requests.row.etaMinutes': 'Tersisa sekitar {count} menit',
+  'lumen.requests.row.newEpisodesAsTheyAir':
+    'Episode baru ditambahkan saat tayang',
+  'lumen.requests.row.fewEpisodesMissing': 'Beberapa episode belum ada',
+  'lumen.requests.row.season': 'Musim {seasons}',
+  'lumen.requests.row.seasons': 'Musim {seasons}',
+  'lumen.requests.row.seasonsNotFound': '{seasons} belum ditemukan',
+  'lumen.requests.row.seasonNotFound': '{seasons} belum ditemukan',
+  'lumen.requests.invalidLink': 'Tautan permintaan ini tidak valid.',
+  'lumen.collectionRequest.chooseDestination': 'Pilih tujuan permintaan',
+  'lumen.collectionRequest.clearSelection': 'Kosongkan pilihan',
+  'lumen.collectionRequest.close': 'Tutup',
+  'lumen.collectionRequest.eligibility.alreadyRequested': 'Sudah diminta',
+  'lumen.collectionRequest.eligibility.blocklisted': 'Masuk daftar blokir',
+  'lumen.collectionRequest.eligibility.inLibrary': 'Ada di pustaka',
+  'lumen.collectionRequest.eligibility.unavailable': 'Tidak tersedia',
+  'lumen.collectionRequest.noFilterMatches':
+    'Tidak ada film yang cocok dengan filter ini.',
+  'lumen.collectionRequest.noLongerInCollection':
+    'Tidak lagi ada di koleksi ini',
+  'lumen.collectionRequest.quality': 'Kualitas',
+  'lumen.collectionRequest.requestAnyway': 'Tetap minta ({count})',
+  'lumen.collectionRequest.requestRejected': 'Permintaan ditolak',
+  'lumen.collectionRequest.requestSelected': 'Minta yang dipilih ({count})',
+  'lumen.collectionRequest.requestSubmitted': 'Permintaan terkirim',
+  'lumen.collectionRequest.resultReview':
+    'Periksa hasil tiap permintaan dan koleksi yang sudah diperbarui sebelum mencoba lagi.',
+  'lumen.collectionRequest.resultSummary':
+    '{accepted} dari {total} permintaan terkirim.',
+  'lumen.collectionRequest.resultUnconfirmed': 'Hasil belum terkonfirmasi',
+  'lumen.collectionRequest.selectEligibleMovies':
+    'Pilih film yang bisa diminta',
+  'lumen.collectionRequest.submitting': 'Mengirim permintaan…',
+  'lumen.collectionRequest.title': 'Minta koleksi',
+  'lumen.collectionRequest.verifyFailure':
+    'Koleksi tidak dapat diverifikasi. Coba lagi sebelum mengirim permintaan.',
+  'lumen.videoCollectionFilters.any': 'Apa saja',
+  'lumen.videoCollectionFilters.before1970': 'Sebelum 1970',
+  'lumen.videoCollectionFilters.canceled': 'Dibatalkan',
+  'lumen.videoCollectionFilters.clear': 'Hapus filter',
+  'lumen.videoCollectionFilters.ended': 'Tamat',
+  'lumen.videoCollectionFilters.genre': 'Genre',
+  'lumen.videoCollectionFilters.group': 'Filter koleksi',
+  'lumen.videoCollectionFilters.inProduction': 'Dalam produksi',
+  'lumen.videoCollectionFilters.language': 'Bahasa',
+  'lumen.videoCollectionFilters.minimumRating': 'Rating minimum',
+  'lumen.videoCollectionFilters.pilot': 'Episode percontohan',
+  'lumen.videoCollectionFilters.planned': 'Direncanakan',
+  'lumen.videoCollectionFilters.releaseYear': 'Tahun rilis',
+  'lumen.videoCollectionFilters.returning': 'Berlanjut',
+  'lumen.videoCollectionFilters.seriesStatus': 'Status serial',
+  'lumen.collectionRequest.streamingPolicyBlocked':
+    'Tersedia di layanan streaming Anda.',
+  'lumen.collectionQueue.title': 'Antrekan koleksi',
+  'lumen.collectionQueue.description':
+    'Ajukan permintaan film sesuai urutan rilis sambil menonton, dengan pengaturan permintaan yang biasa Anda gunakan. Film yang sudah diminta tetap dihitung dalam jumlah film yang disiapkan.',
+  'lumen.collectionQueue.quality': 'Kualitas',
+  'lumen.collectionQueue.existing4k': '4K (antrean yang sudah ada)',
+  'lumen.collectionQueue.moviesAhead': 'Jumlah film yang disiapkan',
+  'lumen.collectionQueue.oneMovie': '1 film',
+  'lumen.collectionQueue.twoMovies': '2 film',
+  'lumen.collectionQueue.loading': 'Memuat antrean koleksi…',
+  'lumen.collectionQueue.refreshFailure':
+    'Status antrean tidak dapat diperbarui. Mencoba lagi…',
+  'lumen.collectionQueue.confirmFailure':
+    'Perubahan tidak dapat dikonfirmasi. Periksa antrean sebelum mencoba lagi.',
+  'lumen.collectionQueue.status.active': 'Antrean aktif',
+  'lumen.collectionQueue.status.waiting': 'Menunggu',
+  'lumen.collectionQueue.status.completed': 'Semua film sudah masuk antrean',
+  'lumen.collectionQueue.status.stopped': 'Antrean dihentikan',
+  'lumen.collectionQueue.progress':
+    '{watched} ditonton · {requested} diminta lewat antrean ini · {total} total',
+  'lumen.collectionQueue.reason.playback-unlinked':
+    'Tautkan akun Plex, Jellyfin, atau Emby Anda untuk melanjutkan.',
+  'lumen.collectionQueue.reason.request-policy':
+    'Periksa izin mengajukan permintaan, kuota, entri Daftar blokir, atau pengaturan layanan. Permintaan yang tertunda tetap memerlukan persetujuan.',
+  'lumen.collectionQueue.reason.provider-unavailable':
+    'Riwayat pemutaran tidak tersedia. SeerrNG akan mencoba lagi secara otomatis.',
+  'lumen.collectionQueue.reason.request-cancelled':
+    'Ada permintaan sebelumnya yang hilang atau terputus. Mulai ulang antrean untuk meminta kembali film yang belum tersedia.',
+  'lumen.collectionQueue.accessRequired':
+    'Untuk memulai antrean, Anda harus memiliki izin meminta film dan setidaknya satu opsi kualitas harus aktif.',
+  'lumen.collectionQueue.stopExplanation':
+    'Jika antrean dihentikan, tidak ada permintaan baru yang akan diajukan. Permintaan yang sudah ada dan file yang sudah diunduh tetap tersimpan.',
+  'lumen.collectionQueue.start': 'Mulai antrean',
+  'lumen.collectionQueue.stop': 'Hentikan antrean',
+  'lumen.collectionQueue.restart': 'Mulai ulang antrean',
+  'lumen.collectionQueue.close': 'Tutup',
+  'lumen.collectionPlayback.chooseDevice': 'Pilih…',
+  'lumen.collectionPlayback.close': 'Tutup',
+  'lumen.collectionPlayback.createPlaylist': 'Buat daftar putar',
+  'lumen.collectionPlayback.device': 'Perangkat',
+  'lumen.collectionPlayback.deviceFailure':
+    'Pemutaran tidak dapat dikonfirmasi. Periksa perangkat yang dipilih.',
+  'lumen.collectionPlayback.devices': 'Daftar perangkat pemutaran',
+  'lumen.collectionPlayback.devicesFailure':
+    'Tidak dapat memuat perangkat pemutaran',
+  'lumen.collectionPlayback.loadingDevices': 'Memuat perangkat pemutaran…',
+  'lumen.collectionPlayback.noDevices':
+    'Tidak ada perangkat aktif yang memiliki izin.',
+  'lumen.collectionPlayback.openPlaylist': 'Buka daftar putar',
+  'lumen.collectionPlayback.playOnDevice': 'Putar di perangkat',
+  'lumen.collectionPlayback.playableMovies': 'Film yang dapat diputar',
+  'lumen.collectionPlayback.playbackDevice': 'Perangkat pemutaran',
+  'lumen.collectionPlayback.playbackQuality': 'Kualitas pemutaran',
+  'lumen.collectionPlayback.playlistFailure':
+    'Tidak dapat membuka daftar putar untuk pilihan ini.',
+  'lumen.collectionPlayback.playlistWarning':
+    'Membuat daftar putar akan mengganti daftar putar Pilihan Saat Ini di server media.',
+  'lumen.collectionPlayback.quality': 'Kualitas',
+  'lumen.collectionPlayback.retry': 'Coba lagi',
+  'lumen.collectionPlayback.selectionLimit': 'Pilih maksimal 1.000 film.',
+  'lumen.collectionPlayback.startedOn': 'Pemutaran dimulai di {device}.',
+  'lumen.collectionPlayback.title': 'Putar koleksi',
+  'lumen.requests.episodeQueue.retry': 'Coba lagi antrean episode',
+  'lumen.requests.episodeQueue.identity':
+    'Antrean episode memerlukan kecocokan dengan data TVDB.',
+  'lumen.requests.episodeQueue.start':
+    'Pilih satu episode untuk memulai antrean episode. Pemutaran melalui akun Plex, Jellyfin, atau Emby yang tertaut akan memajukan antrean.',
+  'lumen.requests.episodeQueue.season': 'Musim awal',
+  'lumen.requests.episodeQueue.empty':
+    'Tidak ada episode yang bisa diminta di musim ini.',
+  'lumen.requests.episodeQueue.episode': 'Episode awal',
+  'lumen.requests.episodeQueue.choose': 'Pilih episode',
+  'lumen.requests.episodeQueue.defaultOption': 'Bawaan akun ({count})',
+  'lumen.requests.episodeQueue.cancel': 'Batal',
+  'lumen.requests.episodeQueue.saveFailure':
+    'Perubahan antrean episode tidak dapat dikonfirmasi. Periksa permintaan sebelum mencoba lagi.',
+  'lumen.requests.episodeQueue.title': 'Antrean episode',
+  'lumen.requests.episodeQueue.saved': 'Antrean episode disimpan.',
+  'lumen.requests.episodeQueue.pendingHelp':
+    'Untuk permintaan yang masih tertunda, pilih satu episode awal sebelum permintaan disetujui.',
+  'lumen.requests.episodeQueue.loading': 'Memuat pengaturan bawaan akun…',
+  'lumen.requests.episodeQueue.off': 'Nonaktif',
+  'lumen.requests.episodeQueue.description':
+    'Panjang antrean menentukan jumlah episode berikutnya yang tetap masuk dalam permintaan seiring pemutaran. Permintaan dan unduhan yang sudah ada tidak berubah.',
+  'lumen.requests.episodeQueue.length': 'Panjang antrean',
+  'lumen.requests.episodeQueue.save': 'Simpan antrean episode',
+  'lumen.requests.episodeQueue.conflict':
+    'Pengaturan antrean itu tidak lagi berlaku untuk permintaan ini. Muat ulang permintaan, lalu coba lagi.',
+  'lumen.requests.episodeQueue.accountDefault': 'pengaturan bawaan akun',
+  'lumen.requests.episodeQueue.oneEpisode': '1 episode',
+  'lumen.requests.episodeQueue.multipleEpisodes': '{count} episode',
+  'lumen.games.catalogTitle': 'Gim',
+  'lumen.games.pcRequestHint':
+    'Gim PC. Pilih sistem saat mengajukan permintaan.',
+  'lumen.games.consoleRequestHint':
+    'Pilih konsol saat mengajukan permintaan. Gim akan tersedia dalam format yang siap dimainkan di emulator Anda.',
+  'lumen.games.translationsAndHacks': 'Terjemahan & Hacks',
+  'lumen.games.platformGroup': 'Platform',
+  'lumen.games.searchPc': 'Cari gim PC…',
+  'lumen.games.searchRetro': 'Cari gim retro…',
+  'lumen.games.searchConsole': 'Cari gim konsol…',
+  'lumen.games.catalogueUnavailable': 'Tidak ada katalog gim yang merespons.',
+  'lumen.games.catalogueWhat': 'gim',
+  'lumen.games.availabilityUnknown': 'Ketersediaan tidak diketahui',
+  'lumen.games.ownedInQuestarr': 'Sudah dimiliki di QuestarrNG',
+  'lumen.games.tracked': 'Dipantau',
+  'lumen.games.noGamesFound': 'Tidak ada gim yang ditemukan',
+  'lumen.games.tryFullTitle': 'Coba cari dengan judul lengkap gim.',
+  'lumen.games.systemLabel': 'Sistem',
+  'lumen.games.buildLabel': 'Build',
+  'lumen.games.consoleLabel': 'Konsol',
+  'lumen.games.chooseOption': 'Pilih…',
+  'lumen.games.chooseConsole': 'Pilih konsol',
+  'lumen.games.noRetroConsole':
+    'Gim ini tidak tercantum untuk konsol retro mana pun yang didukung server ini.',
+  'lumen.games.noModernConsole':
+    'Gim ini tidak tercantum untuk konsol modern mana pun yang didukung server ini.',
+  'lumen.games.requestAction': 'Ajukan permintaan',
+  'lumen.games.translationsForGame': 'Terjemahan & Hacks untuk gim ini',
+  'lumen.games.waitingApproval': 'Menunggu persetujuan',
+  'lumen.games.requestedTitle': 'Permintaan untuk {title} diajukan',
+  'lumen.games.quotaReached': 'Anda telah mencapai batas permintaan gim.',
+  'lumen.games.softwareQuota': 'kuota permintaan perangkat lunak',
+  'lumen.games.softwareQuotaLoadFailure':
+    'Batas permintaan perangkat lunak tidak dapat dimuat.',
+  'lumen.games.softwareQuotaReached':
+    'Anda telah mencapai batas permintaan perangkat lunak.',
+  'lumen.games.softwareQuotaRemaining':
+    'Tersisa {remaining} dari {limit} permintaan perangkat lunak.',
+  'lumen.games.recheckQuota': 'Periksa ulang kuota',
+  'lumen.games.gameWhat': 'gim ini',
+  'lumen.sports.followed': 'Diikuti',
+  'lumen.sports.catalogTitle': 'Olahraga',
+  'lumen.sports.catalogHint':
+    'Temukan dan ikuti liga atau kompetisi. Pertandingan atau acara akan direkam saat berlangsung.',
+  'lumen.sports.searchPlaceholder': 'Cari liga — Premier League, NFL, F1…',
+  'lumen.sports.teamFollows': 'Tim yang diikuti dan rekaman',
+  'lumen.sports.catalogWhat': 'olahraga',
+  'lumen.sports.searchLeague': 'Cari liga',
+  'lumen.sports.trySearch':
+    'Coba cari berdasarkan olahraga, liga, atau negara.',
+  'lumen.sports.noLeagues': 'Tidak ada liga yang ditemukan',
+  'lumen.sports.tryFullName': 'Coba gunakan nama lengkap liga.',
+  'lumen.sports.sendRequest': 'Kirim permintaan',
+  'lumen.sports.autoApproved': 'Disetujui otomatis',
+  'lumen.sports.approvalRequired': 'Perlu persetujuan',
+  'lumen.sports.quotaReached': 'Kuota permintaan TV sudah habis.',
+  'lumen.sports.quotaRemaining':
+    'Tersisa {remaining} dari {limit} permintaan TV.',
+  'lumen.sports.recheckQuota': 'Cek ulang kuota',
+  'lumen.sports.defaultService': 'Layanan bawaan',
+  'lumen.sports.followLeague': 'Ikuti liga',
+  'lumen.sports.chooseService': 'Pilih layanan Sportarr',
+  'components.SportarrDetails.previousPage': 'Halaman sebelumnya',
+  'components.SportarrDetails.page': 'Halaman {page}',
+  'components.SportarrDetails.nextPage': 'Halaman berikutnya',
+  'lumen.sports.requestedToast': 'Permintaan liga terkirim',
+  'lumen.sports.unmonitoredHint':
+    'Liga ini ada di Sportarr, tetapi tidak dipantau. Aktifkan pemantauan di Sportarr untuk melihat pertandingannya di sini.',
+  'lumen.swipe.allSeasons': 'Semua musim',
+  'lumen.swipe.alreadyRead': 'Sudah dibaca',
+  'lumen.swipe.alreadySeen': 'Sudah ditonton',
+  'lumen.swipe.applyFilters': 'Terapkan filter',
+  'lumen.swipe.audiobook': 'Buku audio',
+  'lumen.swipe.backToRecommendations': 'Kembali ke rekomendasi',
+  'lumen.swipe.bookRequestFormat': 'Format buku yang diminta',
+  'lumen.swipe.cancel': 'Batal',
+  'lumen.swipe.category.adult': 'Dewasa',
+  'lumen.swipe.category.audiobook': 'Buku audio',
+  'lumen.swipe.category.book': 'Buku',
+  'lumen.swipe.category.comic': 'Komik',
+  'lumen.swipe.category.magazine': 'Majalah',
+  'lumen.swipe.category.movie': 'Film',
+  'lumen.swipe.category.music': 'Musik',
+  'lumen.swipe.category.software-game': 'Gim PC',
+  'lumen.swipe.category.software-modern': 'Aplikasi',
+  'lumen.swipe.category.software-retro': 'Gim retro',
+  'lumen.swipe.category.sports': 'Olahraga',
+  'lumen.swipe.category.tv': 'Serial',
+  'lumen.swipe.categoryLabel': 'Kategori',
+  'lumen.swipe.chooseTarget': 'Pilih tujuan permintaan',
+  'lumen.swipe.deckFilters': 'Filter kartu',
+  'lumen.swipe.ebook': 'Buku elektronik',
+  'lumen.swipe.favoriteCategory': 'Kategori favorit',
+  'lumen.swipe.favoriteTitles': 'Judul favorit ({count} dari 25)',
+  'lumen.swipe.favoriteTitlesLabel': 'judul favorit',
+  'lumen.swipe.firstSeason': 'Musim pertama',
+  'lumen.swipe.fromYear': 'Dari tahun',
+  'lumen.swipe.fullHistory': 'Riwayat lengkap',
+  'lumen.swipe.genreSubject': 'Genre atau topik',
+  'lumen.swipe.historySaveError':
+    'Permintaan berhasil dibuat, tetapi Geser tidak dapat menyimpan riwayatnya.',
+  'lumen.swipe.invalidYearRange':
+    'Tahun awal tidak boleh lebih baru dari tahun akhir.',
+  'lumen.swipe.loadMore': 'Muat rekomendasi lainnya',
+  'lumen.swipe.loading': 'Memuat Geser…',
+  'lumen.swipe.loadingFavorites': 'Memuat judul favorit…',
+  'lumen.swipe.loadingRecommendations': 'Memuat rekomendasi…',
+  'lumen.swipe.magazineCatalog': 'Katalog majalah',
+  'lumen.swipe.minimumRating': 'Nilai minimum',
+  'lumen.swipe.noCategories': 'Tidak ada kategori rekomendasi yang tersedia.',
+  'lumen.swipe.noFavorites':
+    'Tidak ada judul yang tersedia dari pustaka atau permintaan Anda.',
+  'lumen.swipe.noFilteredTitles':
+    'Tidak ada lagi judul yang cocok dengan filter ini di halaman ini.',
+  'lumen.swipe.noRecommendations':
+    'Tidak ada lagi rekomendasi di tumpukan kartu ini.',
+  'lumen.swipe.pass': 'Lewati',
+  'lumen.swipe.pcVariant': 'Varian PC',
+  'lumen.swipe.preferences': 'Preferensi Geser',
+  'lumen.swipe.preferencesSaveError': 'Preferensi Geser tidak dapat disimpan.',
+  'lumen.swipe.preferencesSaved': 'Preferensi Geser tersimpan.',
+  'lumen.swipe.previousDecisions': 'keputusan sebelumnya',
+  'lumen.swipe.publicCatalog': 'Katalog publik',
+  'lumen.swipe.publisher': 'Penerbit',
+  'lumen.swipe.ratedTitles': 'Judul yang sudah dinilai',
+  'lumen.swipe.recommendationSources': 'Sumber rekomendasi',
+  'lumen.swipe.recommendations': 'rekomendasi',
+  'lumen.swipe.request': 'Minta',
+  'lumen.swipe.requestAnyway': 'Tetap minta',
+  'lumen.swipe.requestPreferences': 'preferensi permintaan',
+  'lumen.swipe.requestedTitle': '{title} sudah diminta.',
+  'lumen.swipe.resetFilters': 'Setel ulang filter',
+  'lumen.swipe.savePreferences': 'Simpan preferensi Geser',
+  'lumen.swipe.searchDeck': 'Cari di tumpukan kartu',
+  'lumen.swipe.searchTitles': 'Cari judul',
+  'lumen.swipe.selectedFavorites': 'Favorit yang dipilih',
+  'lumen.swipe.seriesRequestDefault': 'Setelan bawaan permintaan serial',
+  'lumen.swipe.shortcutHelp':
+    'Arahkan fokus ke sini untuk menggunakan pintasan keyboard. Panah kiri melewati judul, panah kanan memintanya, panah atas menandainya sebagai sudah ditonton atau dibaca, dan Backspace membatalkan tindakan terakhir.',
+  'lumen.swipe.shortcuts': 'Pintasan Geser',
+  'lumen.swipe.streamingPolicy': 'Kebijakan permintaan streaming',
+  'lumen.swipe.targetSystem': 'Sistem tujuan',
+  'lumen.swipe.tasteNotes': 'Catatan selera',
+  'lumen.swipe.title': 'Geser',
+  'lumen.swipe.toYear': 'Hingga tahun',
+  'lumen.swipe.trackedMagazines': 'Majalah yang diikuti',
+  'lumen.swipe.unavailable':
+    'Geser tidak tersedia untuk akun Anda. Hubungi admin Anda.',
+  'lumen.swipe.undoDecision': 'Batalkan keputusan terakhir',
+  'lumen.swipe.updateError': 'Geser tidak dapat diperbarui. Coba lagi.',
+  'lumen.swipe.viewHistory': 'Lihat riwayat Geser',
+  'lumen.adult.bookmarkedService': 'Layanan yang ditandai',
+  'lumen.adult.serverFilter': 'Layanan',
+  'lumen.adult.allServices': 'Semua',
+  'lumen.adult.sceneLoadFailed': 'Adegan ini tidak dapat dimuat',
+  'lumen.adult.quota': 'Kuota permintaan Dewasa',
+  'lumen.adult.quotaLoadFailure': 'Kuota permintaan Dewasa tidak dapat dimuat.',
+  'lumen.adult.quotaLoading': 'Memeriksa kuota permintaan Dewasa…',
+  'lumen.adult.quotaReached': 'Kuota permintaan Dewasa sudah habis.',
+  'lumen.adult.quotaRemaining':
+    'Tersisa {remaining} dari {limit} permintaan Dewasa.',
+  'lumen.adult.quotaPeriod': 'Periode kuota: {days} hari.',
+  'lumen.adult.recheckQuota': 'Periksa ulang kuota',
+  'lumen.adult.requestTitle': 'Minta adegan Dewasa',
+  'lumen.adult.requestBackendFailure': 'Permintaan Dewasa gagal diproses.',
+  'lumen.adult.requestFailure': 'Permintaan Dewasa tidak dapat diajukan.',
+  'lumen.adult.requestSubmitted': 'Permintaan Dewasa telah diajukan.',
+  'lumen.comics.title': 'Komik/Manga',
+  'lumen.comics.guidance':
+    'Ajukan permintaan untuk seri manga atau komik. Volume dan edisi baru tersedia saat terbit. Manga tersedia dalam edisi bahasa Inggris, kecuali Anda memilih edisi lain.',
+  'lumen.comics.search': 'Cari komik dan manga…',
+  'lumen.comics.catalogue': 'Katalog komik',
+  'lumen.comics.type': 'Jenis',
+  'lumen.comics.all': 'Semua',
+  'lumen.comics.manga': 'Manga',
+  'lumen.comics.library': 'Pustaka',
+  'lumen.comics.inLibrary': 'Ada di pustaka',
+  'lumen.comics.notYet': 'Belum ada',
+  'lumen.comics.sort': 'Urutkan',
+  'lumen.comics.status': 'Status',
+  'lumen.comics.any': 'Apa saja',
+  'lumen.comics.ongoing': 'Masih terbit',
+  'lumen.comics.finished': 'Tamat',
+  'lumen.comics.searchCatalogue': 'Cari di katalog komik',
+  'lumen.comics.catalogueFilters': 'Filter katalog komik',
+  'lumen.comics.back': 'Kembali ke komik dan manga',
+  'lumen.comics.yourLibrary': 'Komik & manga Anda',
+  'lumen.comics.seeAll': 'Lihat semua',
+  'lumen.comics.trendingManga': 'Manga yang sedang tren',
+  'lumen.comics.newManga': 'Manga baru',
+  'lumen.comics.western': 'Komik Barat',
+  'lumen.comics.indexedOf': '{indexed} dari {expected} volume telah diindeks.',
+  'lumen.comics.indexed': '{indexed} volume telah diindeks.',
+  'lumen.comics.checkAgain': 'Periksa lagi',
+  'lumen.comics.noComics': 'Tidak ada komik yang ditemukan',
+  'lumen.comics.tryFilters':
+    'Coba filter lain atau periksa apakah pengindeksan katalog sudah selesai.',
+  'lumen.comics.libraryEmpty': 'Pustaka masih kosong',
+  'lumen.comics.requestSeries':
+    'Ajukan permintaan untuk sebuah serial, lalu serial itu akan muncul di sini.',
+  'lumen.comics.allOwned': 'Semuanya sudah ada di pustaka Anda',
+  'lumen.comics.tryGenre': 'Coba genre lain atau pilih Semua.',
+  'lumen.comics.cataloguing': 'Komik Barat masih didata',
+  'lumen.comics.cataloguingHint':
+    'SeerrNG sedang membaca katalog ComicVine di latar belakang. Sementara itu, gunakan pencarian untuk menemukan serial.',
+  'lumen.comics.nothingHere': 'Tidak ada apa-apa di sini',
+  'lumen.comics.sort.popular': 'Populer',
+  'lumen.comics.sort.trending': 'Sedang tren',
+  'lumen.comics.sort.newest': 'Terbaru',
+  'lumen.comics.sort.title': 'A–Z',
+  'lumen.comics.sort.issues': 'Edisi terbanyak',
+  'lumen.comics.libraryGrid': 'Ada di pustaka Anda',
+  'lumen.comics.notYetGrid': 'Belum ada di pustaka Anda',
+  'lumen.comics.keyHelp':
+    'Admin dapat menambahkannya di SeerrNG melalui Pengaturan › Umum. Anda tetap bisa menjelajahi manga.',
+  'lumen.comics.popularManga': 'Manga populer',
+  'lumen.bookRecommendations.noToken':
+    'Tambahkan token API Hardcover ke daftar Hardcover di profil Anda.',
+  'lumen.bookRecommendations.scope':
+    'Token Hardcover Anda harus memiliki izin untuk membaca umpan rekomendasi.',
+  'lumen.bookRecommendations.rejected': 'Hardcover menolak token API Anda.',
+  'lumen.bookRecommendations.unavailable':
+    'Rekomendasi Hardcover tidak tersedia.',
+  'lumen.bookRecommendations.standalones':
+    'Hanya buku yang bukan bagian dari serial',
+  'lumen.bookRecommendations.firstInSeries':
+    'Buku yang bukan bagian dari serial dan buku pertama dalam serial',
+  'lumen.bookRecommendations.lessPopular': 'Temukan buku yang kurang populer',
+  'lumen.bookRecommendations.title': 'Rekomendasi buku',
+  'lumen.bookRecommendations.feeds': 'umpan rekomendasi',
+  'lumen.bookRecommendations.feedsHeading': 'Feed Hardcover',
+  'lumen.bookRecommendations.yours': 'Milik Anda',
+  'lumen.bookRecommendations.featured': 'Pilihan',
+  'lumen.bookRecommendations.popular': 'Populer',
+  'lumen.bookRecommendations.likes': '{count} suka',
+  'lumen.bookRecommendations.showBooksFor': 'Tampilkan buku: {title}',
+  'lumen.bookRecommendations.showBooks': 'Tampilkan buku',
+  'lumen.bookRecommendations.feedUnavailable':
+    'Feed rekomendasi ini tidak tersedia.',
+  'lumen.bookRecommendations.refreshFeeds': 'Muat ulang feed',
+  'lumen.bookRecommendations.clearFeed': 'Batal pilih feed',
+  'lumen.bookRecommendations.noFeeds': 'Tidak ada feed rekomendasi.',
+  'lumen.bookRecommendations.onlyAuthors': 'Hanya penulis ini',
+  'lumen.bookRecommendations.commaNames': 'Pisahkan nama dengan koma',
+  'lumen.bookRecommendations.excludeAuthors': 'Kecualikan penulis ini',
+  'lumen.bookRecommendations.format': 'Format',
+  'lumen.bookRecommendations.ebook': 'Buku elektronik',
+  'lumen.bookRecommendations.audiobook': 'Buku audio',
+  'lumen.bookRecommendations.applyFilters': 'Terapkan filter',
+  'lumen.bookRecommendations.showingBooks':
+    'Menampilkan {shown} dari {total} buku.',
+  'lumen.bookRecommendations.noBooksMatch':
+    'Tidak ada buku yang cocok dengan filter ini.',
+  'lumen.bookRecommendations.moreLike': 'Lebih banyak yang serupa',
+  'lumen.bookRecommendations.lessLike': 'Lebih sedikit yang serupa',
+  'lumen.bookRecommendations.openBook': 'Buka buku',
+  'lumen.bookRecommendations.createHeading': 'Buat feed rekomendasi',
+  'lumen.bookRecommendations.titleField': 'Judul',
+  'lumen.bookRecommendations.mood': 'Suasana (opsional)',
+  'lumen.bookRecommendations.description': 'Deskripsi (opsional)',
+  'lumen.bookRecommendations.genresInclude': 'Genre yang disertakan',
+  'lumen.bookRecommendations.commaGenres': 'Pisahkan genre dengan koma',
+  'lumen.bookRecommendations.genresAvoid': 'Genre yang dihindari',
+  'lumen.bookRecommendations.seriesPosition': 'Urutan dalam seri',
+  'lumen.bookRecommendations.anyPosition': 'Urutan apa saja',
+  'lumen.bookRecommendations.firstOrStandalone':
+    'Buku lepas dan buku pertama dalam seri',
+  'lumen.bookRecommendations.preferLessPopular':
+    'Utamakan buku yang kurang populer',
+  'lumen.bookRecommendations.createOnHardcover': 'Buat di Hardcover',
+  'lumen.bookRecommendations.created': 'Feed rekomendasi berhasil dibuat.',
+  'lumen.bookRecommendations.loadError': 'Tidak dapat memuat feed ini.',
+  'lumen.bookRecommendations.noMatch': 'Tidak ada judul yang cocok di katalog.',
+  'lumen.bookRecommendations.openError': 'Buku ini tidak ditemukan.',
+  'lumen.bookRecommendations.createError': 'Tidak dapat membuat feed.',
+  'lumen.comicDetail.cancelled': 'Dibatalkan',
+  'lumen.comicDetail.chooseEdition': 'Pilih edisi',
+  'lumen.comicDetail.comic': 'Komik',
+  'lumen.comicDetail.comicLanguageEdition': 'Komik, edisi bahasa {language}',
+  'lumen.comicDetail.downloadProgress': 'Progres unduhan',
+  'lumen.comicDetail.edition': 'Edisi',
+  'lumen.comicDetail.editionCount': '{count} edisi',
+  'lumen.comicDetail.editionLookupFailed':
+    'Edisi tidak dapat dicari saat ini. Coba lagi dalam satu menit.',
+  'lumen.comicDetail.editions': 'Edisi',
+  'lumen.comicDetail.configuredRootFolder':
+    'Bawaan yang dikonfigurasi ({path})',
+  'lumen.comicDetail.defaultService': 'Bawaan ({name})',
+  'lumen.comicDetail.finished': 'Tamat',
+  'lumen.comicDetail.inLibrary': 'Ada di pustaka',
+  'lumen.comicDetail.issue': 'Terbitan',
+  'lumen.comicDetail.issueCount': '{count} terbitan',
+  'lumen.comicDetail.issueUnit': 'terbitan',
+  'lumen.comicDetail.issueUnitPlural': 'terbitan',
+  'lumen.comicDetail.issues': 'Terbitan',
+  'lumen.comicDetail.lookingUpEditions': 'Mencari edisi…',
+  'lumen.comicDetail.manga': 'Manga',
+  'lumen.comicDetail.mangaLanguageEdition': 'Manga, edisi bahasa {language}',
+  'lumen.comicDetail.noComicService':
+    'Belum ada layanan komik yang dikonfigurasi. Permintaan komik tidak tersedia.',
+  'lumen.comicDetail.quota': 'kuota permintaan komik',
+  'lumen.comicDetail.quotaLoadFailure':
+    'Tidak dapat memuat batas permintaan komik.',
+  'lumen.comicDetail.quotaReached':
+    'Anda telah mencapai batas permintaan komik.',
+  'lumen.comicDetail.quotaRemaining':
+    'Tersisa {remaining} dari {limit} permintaan komik.',
+  'lumen.comicDetail.quotaPeriod': 'Periode kuota: {days} hari.',
+  'lumen.comicDetail.quotaLoading': 'Memeriksa kuota permintaan komik…',
+  'lumen.comicDetail.recheckQuota': 'Periksa ulang kuota',
+  'lumen.comicDetail.confirmRequestTitle': 'Minta komik',
+  'lumen.comicDetail.confirmRequestHelp':
+    'Periksa kuota permintaan komik dan konfirmasi permintaan ini.',
+  'lumen.comicDetail.noComicVineEdition':
+    'Belum ada edisi serial ini di ComicVine, jadi serial ini belum bisa diminta.',
+  'lumen.comicDetail.noEdition': 'Belum ada edisi yang bisa diminta',
+  'lumen.comicDetail.onHiatus': 'Jeda terbit',
+  'lumen.comicDetail.oneIssue': '1 terbitan',
+  'lumen.comicDetail.oneVolume': '1 volume',
+  'lumen.comicDetail.ongoing': 'Masih terbit',
+  'lumen.comicDetail.publisher': 'Penerbit',
+  'lumen.comicDetail.readInKavita': 'Baca di Kavita',
+  'lumen.comicDetail.recommended': 'Rekomendasi',
+  'lumen.comicDetail.requestEdition': 'Minta · {edition}',
+  'lumen.comicDetail.requestFailed': 'Permintaan gagal',
+  'lumen.comicDetail.requestOptionsHelp':
+    'Pilih layanan komik. Jika memilih Kapowarr, pilih juga folder induk.',
+  'lumen.comicDetail.requestOptionsTitle': 'Opsi permintaan komik',
+  'lumen.comicDetail.requestManga': 'Minta manga',
+  'lumen.comicDetail.requestSeries': 'Minta serial',
+  'lumen.comicDetail.serviceFailure':
+    'Permintaan sudah dikirim, tetapi ditolak oleh layanan komik saat diproses.',
+  'lumen.comicDetail.service': 'Layanan komik',
+  'lumen.comicDetail.serviceLoadFailure':
+    'Opsi layanan komik tidak dapat dimuat. Permintaan akan menggunakan layanan bawaan.',
+  'lumen.comicDetail.rootFolder': 'Folder induk Kapowarr',
+  'lumen.comicDetail.submitRequest': 'Kirim permintaan',
+  'lumen.comicDetail.started': 'Dimulai',
+  'lumen.comicDetail.status': 'Status',
+  'lumen.comicDetail.theIssues': 'edisi komik ini',
+  'lumen.comicDetail.theVolumes': 'volume komik ini',
+  'lumen.comicDetail.thisComic': 'komik ini',
+  'lumen.comicDetail.type': 'Jenis',
+  'lumen.comicDetail.volUnit': 'vol',
+  'lumen.comicDetail.volume': 'Volume',
+  'lumen.comicDetail.volumeCount': '{count} volume',
+  'lumen.comicDetail.volumeUnitPlural': 'vol',
+  'lumen.comicDetail.volumes': 'Volume',
+  'lumen.readerShelf.manage': 'Kelola rak bacaan',
+  'lumen.readerShelf.title': 'Rak bacaan',
+  'lumen.readerShelf.connections': 'koneksi layanan baca',
+  'lumen.readerShelf.shelves': 'rak bacaan',
+  'lumen.readerShelf.loading': 'Memuat pengaturan layanan baca…',
+  'lumen.readerShelf.description':
+    'Buat rak yang diperbarui otomatis saat judul yang cocok ditambahkan ke pustaka layanan baca.',
+  'lumen.readerShelf.service': 'Layanan baca',
+  'lumen.readerShelf.shareUsers':
+    'Bagikan dengan pengguna lain di layanan baca',
+  'lumen.readerShelf.visibilityLocked':
+    'Pengaturan visibilitas dikunci oleh BookOrbit setelah rak dibuat.',
+  'lumen.readerShelf.syncKobo': 'Sinkronkan ke Kobo',
+  'lumen.readerShelf.saved': 'Rak bacaan disimpan',
+  'lumen.readerShelf.confirmedCount': 'Item terkonfirmasi: {count}.',
+  'lumen.readerShelf.previewCount':
+    '{count} judul cocok dalam pratinjau. Layanan baca belum mengonfirmasi jumlah akhirnya.',
+  'lumen.readerShelf.openProvider': 'Buka {provider}',
+  'lumen.readerShelf.createShelf': 'Buat rak',
+  'lumen.readerShelf.saveUpdates': 'Simpan perubahan rak',
+  'lumen.readerShelf.currentMatches': 'Judul yang cocok saat ini: {count}',
+  'lumen.readerShelf.createEmpty':
+    'Buat rak kosong untuk judul yang cocok nanti',
+  'lumen.readerShelf.previewMatches': 'Pratinjau hasil yang cocok',
+  'lumen.readerShelf.close': 'Tutup',
+  'lumen.readerShelf.configure': 'Atur pengiriman ke perangkat baca',
+  'lumen.readerShelf.saveFailed': 'Rak bacaan tidak dapat disimpan.',
+  'lumen.readerShelf.previewFailed':
+    'Pustaka di perangkat baca tidak dapat diperiksa.',
+  'lumen.magazines.title': 'Majalah',
+  'lumen.magazines.searchResultsGuidance':
+    'Hasil pencarian. Ajukan permintaan untuk judul yang diinginkan agar mulai menerima edisi baru.',
+  'lumen.magazines.publicGuidance': 'Cari judul majalah di Google Books.',
+  'lumen.magazines.trackedGuidance': 'Judul yang diikuti pustaka.',
+  'lumen.magazines.search': 'Cari majalah…',
+  'lumen.magazines.catalogue': 'Katalog majalah',
+  'lumen.magazines.trackedTitles': 'Judul yang diikuti',
+  'lumen.magazines.publicCatalogue': 'Katalog publik',
+  'lumen.magazines.suggestedSearches': 'Saran pencarian majalah',
+  'lumen.magazines.requestedTitle': 'Permintaan untuk {title} telah diajukan',
+  'lumen.magazines.requestTitle': 'Minta “{title}”',
+  'lumen.magazines.magazines': 'majalah',
+  'lumen.magazines.noResults': 'Tidak ada majalah yang ditemukan',
+  'lumen.magazines.noTracked': 'Belum ada majalah',
+  'lumen.magazines.tryFullTitle': 'Coba gunakan judul lengkap majalah.',
+  'lumen.magazines.searchToRequest': 'Cari judul untuk mengajukan permintaan.',
+  'lumen.magazines.thisMagazine': 'majalah ini',
+  'lumen.magazines.requestMagazine': 'Minta majalah',
+  'lumen.magazines.issueCount': '{count} edisi',
+  'lumen.magazines.issuesInLibrary': '{count} edisi di pustaka',
+  'lumen.magazines.notYet': 'Belum',
+  'lumen.magazines.latestIssue': 'Edisi terbaru',
+  'lumen.magazines.source': 'Sumber',
+  'lumen.bookGrouping.author': 'Penulis',
+  'lumen.bookGrouping.bibliography': 'Bibliografi',
+  'lumen.bookGrouping.bibliographyPages': 'Halaman bibliografi',
+  'lumen.bookGrouping.previous': 'Sebelumnya',
+  'lumen.bookGrouping.next': 'Berikutnya',
+  'lumen.bookGrouping.format': 'Format',
+  'lumen.bookGrouping.ebooks': 'Buku elektronik',
+  'lumen.bookGrouping.audiobooks': 'Buku audio',
+  'lumen.bookGrouping.firstPublished': 'Terbit pertama kali',
+  'lumen.bookGrouping.before1970': 'Sebelum 1970',
+  'lumen.bookGrouping.subject': 'Topik',
+  'lumen.bookGrouping.minimumRating': 'Rating minimum',
+  'lumen.bookGrouping.language': 'Bahasa',
+  'lumen.bookGrouping.filters': 'Filter seri buku',
+  'lumen.bookGrouping.any': 'Semua',
+  'lumen.bookGrouping.clearFilters': 'Hapus filter',
+  'lumen.bookGrouping.booksInSeries': 'Buku dalam seri ini',
+  'lumen.bookGrouping.noFilterMatches':
+    'Tidak ada buku yang cocok dengan filter ini.',
+  'lumen.bookGrouping.noBooks': 'Tidak ada buku yang ditemukan.',
+  'lumen.bookGrouping.bookSeries': 'Seri buku',
+  'lumen.bookGrouping.bookCountOne': '1 buku',
+  'lumen.bookGrouping.bookCount': '{count} buku',
+  'lumen.patches.title': 'Terjemahan & Hacks',
+  'lumen.patches.filteredContext':
+    'Menampilkan proyek untuk gim dan konsol yang dipilih.',
+  'lumen.patches.browseAll': 'Jelajahi semua proyek',
+  'lumen.patches.searchTitles': 'Cari judul',
+  'lumen.patches.kind': 'Jenis',
+  'lumen.patches.anyKind': 'Semua jenis',
+  'lumen.patches.kind.translation': 'Terjemahan',
+  'lumen.patches.kind.hack': 'Hack ROM',
+  'lumen.patches.kind.improvement': 'Penyempurnaan',
+  'lumen.patches.language': 'Bahasa',
+  'lumen.patches.anyLanguage': 'Semua bahasa',
+  'lumen.patches.completeOnly': 'Hanya proyek yang sudah selesai',
+  'lumen.patches.applyFilters': 'Terapkan filter',
+  'lumen.patches.catalog': 'katalog patch',
+  'lumen.patches.loadingProjects': 'Memuat proyek…',
+  'lumen.patches.catalogUnavailable':
+    'Instans SeerrNG ini tidak dapat memuat katalog patch ROMarrNG.',
+  'lumen.patches.noMatches': 'Tidak ada proyek yang cocok.',
+  'lumen.patches.invalidCatalogResponse': 'Respons katalog patch tidak valid.',
+  'lumen.patches.status.complete': 'Selesai',
+  'lumen.patches.status.partial': 'Sebagian selesai',
+  'lumen.patches.status.in-progress': 'Dalam pengerjaan',
+  'lumen.patches.status.abandoned': 'Ditinggalkan',
+  'lumen.patches.status.unknown': 'Tingkat penyelesaian tidak diketahui',
+  'lumen.patches.latestVersion': 'Versi terbaru: {version}',
+  'lumen.patches.chooseVersion': 'Pilih versi',
+  'lumen.patches.openGame': 'Buka gim',
+  'lumen.patches.pages': 'Halaman katalog patch',
+  'lumen.patches.firstPage': 'Halaman pertama',
+  'lumen.patches.nextPage': 'Halaman berikutnya',
+  'lumen.patches.invalidProjectResponse': 'Respons proyek patch tidak valid.',
+  'lumen.patches.waitingApproval': 'Menunggu persetujuan',
+  'lumen.patches.requested': 'Patch telah diminta',
+  'lumen.patches.requestFailed': 'Tidak dapat meminta patch ini',
+  'lumen.patches.project': 'Proyek patch',
+  'lumen.patches.browse': 'Jelajahi patch',
+  'lumen.patches.notFound': 'Proyek patch tidak ditemukan.',
+  'lumen.patches.loadingProject': 'Memuat proyek patch…',
+  'lumen.patches.version': 'Versi patch',
+  'lumen.patches.chooseVersionOption': 'Pilih versi',
+  'lumen.patches.gameType': 'Jenis gim',
+  'lumen.patches.retroGames': 'Gim retro',
+  'lumen.patches.modernGames': 'Gim modern',
+  'lumen.patches.system': 'Sistem',
+  'lumen.patches.chooseSystem': 'Pilih sistem',
+  'lumen.patches.versionRemoved':
+    'Versi patch ini tidak lagi tercantum. Pilih versi lain.',
+  'lumen.patches.baseUnavailable':
+    'Revisi gim dasar yang diperlukan tidak tersedia.',
+  'lumen.patches.gameIdentityUnavailable':
+    'Proyek ini tidak memiliki identitas gim yang didukung di katalog.',
+  'lumen.patches.gameMismatch': 'Katalog menampilkan gim dasar yang berbeda.',
+  'lumen.patches.associatedGame': 'gim terkait',
+  'lumen.patches.noCompatibleSystem':
+    'Tidak ditemukan sistem yang kompatibel untuk jenis gim ini.',
+  'lumen.patches.systemIncompatible':
+    'Konsol yang dipilih tidak kompatibel dengan patch ini. Pilih sistem yang kompatibel.',
+  'lumen.patches.keepOriginal': 'Pertahankan versi asli',
+  'lumen.patches.requestPatch': 'Minta patch',
+  'lumen.patches.requestHistory': 'Riwayat permintaan',
+  'lumen.curatedCollection.albums': 'album',
+  'lumen.curatedCollection.series': 'serial',
+  'lumen.curatedCollection.blocklistResult':
+    '{added} berhasil ditambahkan ke daftar blokir, {failed} gagal.',
+  'lumen.curatedCollection.blocklistCollection': 'Blokir koleksi',
+  'lumen.curatedCollection.blocklistConfirmTitle':
+    'Tambahkan koleksi ini ke daftar blokir?',
+  'lumen.curatedCollection.blocklistConfirmBody':
+    'Permintaan baru untuk {count} {noun} yang memenuhi syarat dalam koleksi ini akan diblokir.',
+  'lumen.curatedCollection.releaseType': 'Jenis rilis',
+  'lumen.curatedCollection.genre': 'Genre',
+  'lumen.curatedCollection.releaseYear': 'Tahun rilis',
+  'lumen.curatedCollection.unknown': 'Tidak diketahui',
+  'lumen.curatedCollection.releases': 'Rilis',
+  'lumen.curatedCollection.filters': 'Filter koleksi',
+  'lumen.curatedCollection.any': 'Semua',
+  'lumen.curatedCollection.clearFilters': 'Hapus filter',
+  'lumen.curatedCollection.noReleaseMatches':
+    'Tidak ada rilis yang cocok dengan filter ini.',
+  'lumen.curatedCollection.noReleases':
+    'Tidak ada rilis yang tersedia dalam koleksi ini.',
+  'lumen.curatedCollection.refreshFailed':
+    'Tidak dapat memperbarui status ketersediaan koleksi.',
+  'lumen.curatedCollection.discography': 'Diskografi',
+  'lumen.curatedCollection.seriesCollection': 'Koleksi serial',
+  'lumen.curatedCollection.thisCollection': 'koleksi ini',
+  'lumen.curatedCollection.loading': 'Memuat koleksi…',
+  'lumen.curatedCollection.releasesLower': 'rilisan',
+  'lumen.curatedCollection.memberCount': '{count} {noun}',
+  'lumen.curatedCollection.watchTrailer': 'Tonton trailer',
+  'lumen.curatedCollection.backToAlbum': 'Kembali ke album',
+  'lumen.curatedCollection.checkingAvailability': 'Memeriksa ketersediaan…',
+  'lumen.curatedCollection.refreshAvailability': 'Perbarui ketersediaan',
+  'lumen.curatedCollection.seriesInCollection': 'Serial dalam koleksi ini',
+  'lumen.curatedCollection.noTitles':
+    'Tidak ada judul yang tersedia dalam koleksi ini.',
+  'lumen.curatedCollection.notFound': 'Koleksi tidak ditemukan.',
+  'lumen.collectionServer.add': 'Tambahkan ke server media',
+  'lumen.collectionServer.remove': 'Hapus dari server media',
+  'lumen.collectionServer.addTitle': 'Tambahkan koleksi ke server media',
+  'lumen.collectionServer.removeTitle': 'Hapus koleksi dari server media',
+  'lumen.collectionServer.verified':
+    '{verified} dari {count} pustaka terverifikasi.',
+  'lumen.collectionServer.verifyFailed':
+    'Tidak dapat memverifikasi perubahan koleksi.',
+  'lumen.collectionServer.availableCount': '{count} tersedia',
+  'lumen.collectionServer.done': 'Selesai',
+  'lumen.collectionServer.cancel': 'Batal',
+  'lumen.musicCollectionRequests.submitFailed':
+    'Tidak dapat mengirim permintaan musik.',
+  'lumen.musicCollectionRequests.title': 'Minta rilisan',
+  'lumen.musicCollectionRequests.services': 'layanan musik',
+  'lumen.musicCollectionRequests.loadingServices': 'Memuat layanan musik…',
+  'lumen.musicCollectionRequests.noServices':
+    'Belum ada layanan permintaan musik yang dikonfigurasi.',
+  'lumen.musicCollectionRequests.result':
+    '{requested} diminta, {skipped} dilewati, {failed} gagal.',
+  'lumen.musicCollectionRequests.quality': 'Kualitas',
+  'lumen.musicCollectionRequests.unavailable':
+    'Tersedia dalam kualitas ini atau masuk daftar blokir',
+  'lumen.musicCollectionRequests.selected': '{count} dari {limit} dipilih',
+  'lumen.musicCollectionRequests.submit': 'Minta rilisan terpilih',
+  'lumen.musicCollectionRequests.close': 'Tutup',
+  'lumen.tvCollectionRequests.sessionChanged': 'Sesi berubah',
+  'lumen.tvCollectionRequests.requestFailed': 'Permintaan gagal',
+  'lumen.tvCollectionRequests.title': 'Minta serial',
+  'lumen.tvCollectionRequests.result': '{requested} diminta, {failed} gagal.',
+  'lumen.tvCollectionRequests.quality': 'Kualitas',
+  'lumen.tvCollectionRequests.quota': 'kuota permintaan',
+  'lumen.tvCollectionRequests.loadingQuota': 'Memuat kuota permintaan…',
+  'lumen.tvCollectionRequests.loadingSeries': 'Memuat serial…',
+  'lumen.tvCollectionRequests.noMatches':
+    'Tidak ada serial yang cocok dengan filter ini.',
+  'lumen.tvCollectionRequests.clearSelection': 'Hapus pilihan',
+  'lumen.tvCollectionRequests.selectAll': 'Pilih semua',
+  'lumen.tvCollectionRequests.detailsUnavailable':
+    'Detail serial tidak tersedia',
+  'lumen.tvCollectionRequests.tvdbMatch':
+    'Ajukan permintaan satu per satu untuk memilih entri yang cocok di TVDB',
+  'lumen.tvCollectionRequests.requestableOne': '{count} musim dapat diminta',
+  'lumen.tvCollectionRequests.requestableMany': '{count} musim dapat diminta',
+  'lumen.tvCollectionRequests.noneRequestable':
+    'Tidak ada musim yang dapat diminta',
+  'lumen.tvCollectionRequests.retryDetails': 'Muat ulang detail serial',
+  'lumen.tvCollectionRequests.selectedOne': '{count} musim dipilih',
+  'lumen.tvCollectionRequests.selectedMany': '{count} musim dipilih',
+  'lumen.tvCollectionRequests.quotaExceeded': 'Kuota permintaan terlampaui',
+  'lumen.tvCollectionRequests.requesting': 'Mengajukan permintaan…',
+  'lumen.tvCollectionRequests.requestAnyway': 'Tetap ajukan ({count})',
+  'lumen.tvCollectionRequests.submit': 'Minta serial terpilih',
+  'lumen.tvCollectionRequests.close': 'Tutup',
+  'lumen.people.unknown': 'Orang tidak dikenal',
+  'lumen.people.credits': 'Kredit',
+  'lumen.people.cast': 'Pemeran',
+  'lumen.people.crew': 'Kru',
+  'lumen.people.mediaType': 'Jenis media',
+  'lumen.people.all': 'Semua',
+  'lumen.people.movies': 'Film',
+  'lumen.people.series': 'Serial',
+  'lumen.people.sortCredits': 'Urutkan kredit',
+  'lumen.people.votes': 'Jumlah suara',
+  'lumen.people.popularity': 'Popularitas',
+  'lumen.people.releaseDate': 'Tanggal rilis',
+  'lumen.people.rating': 'Penilaian',
+  'lumen.people.title': 'Judul',
+  'lumen.people.zToA': 'Z–A',
+  'lumen.people.newest': 'Terbaru',
+  'lumen.people.highToLow': 'Tertinggi ke terendah',
+  'lumen.people.aToZ': 'A–Z',
+  'lumen.people.oldest': 'Terlama',
+  'lumen.people.lowToHigh': 'Terendah ke tertinggi',
+  'lumen.people.noMatchingCredits': 'Tidak ada kredit yang cocok.',
+  'lumen.people.submitted': '{count} diajukan',
+  'lumen.people.skipped': '{count} dilewati',
+  'lumen.people.failed': '{count} gagal',
+  'lumen.people.unconfirmed': '{count} belum dikonfirmasi',
+  'lumen.people.notSubmitted': '{count} tidak diajukan',
+  'lumen.people.requestAllMovies': 'Minta semua film',
+  'lumen.people.requestMoviesBy': 'Minta film karya {name}',
+  'lumen.people.requestConfirmation':
+    'SeerrNG akan memeriksa apakah {count} film yang mencantumkan nama orang ini memenuhi syarat, lalu meminta film yang memenuhi syarat dengan pengaturan film bawaan Anda.',
+  'lumen.people.requestAll': 'Minta semua',
+  'lumen.people.cancel': 'Batal',
+  'lumen.people.notFound': 'Orang tidak ditemukan.',
+  'lumen.people.people': 'Orang',
+  'lumen.people.person': 'Orang',
+  'lumen.people.bornIn': 'Lahir di {place}',
+  'lumen.people.personDetails': 'detail orang',
+  'lumen.people.loadingPerson': 'Memuat profil…',
+  'lumen.people.loadingCredits': 'Memuat kredit…',
+  'lumen.share.readableImage': 'Pilih file gambar yang dapat dibaca.',
+  'lumen.share.imageTooLarge':
+    'Ukuran gambar ini melebihi batas unggahan server.',
+  'lumen.share.foundIsbn': 'ISBN {isbn} ditemukan.',
+  'lumen.share.foundIsbnTooLong':
+    'ISBN {isbn} ditemukan. Persingkat teks untuk menambahkan ISBN ini.',
+  'lumen.share.noIsbn':
+    'Tidak ada kode batang ISBN yang ditemukan di gambar ini.',
+  'lumen.share.openFailed':
+    'Konten yang dibagikan tidak dapat dibuka. Coba bagikan lagi atau tempel di sini.',
+  'lumen.share.sharedImageTooLarge':
+    'Ukuran gambar yang dibagikan melebihi batas unggahan.',
+  'lumen.share.imageUnavailable':
+    'Pengenalan gambar tidak tersedia. Anda masih bisa menggunakan teks yang dibagikan.',
+  'lumen.share.imageReadFailed':
+    'Gambar tidak dapat dibaca. Menampilkan hasil yang cocok berdasarkan teks.',
+  'lumen.share.readFailed': 'Konten yang dibagikan tidak dapat dibaca.',
+  'lumen.share.requestFailed': 'Tidak dapat meminta {title}.',
+  'lumen.share.submittedOne': '1 permintaan diajukan.',
+  'lumen.share.submittedMany': '{count} permintaan diajukan.',
+  'lumen.share.streamingPolicy': 'Kebijakan permintaan streaming',
+  'lumen.share.requestAnyway': 'Tetap minta',
+  'lumen.share.cancel': 'Batal',
+  'lumen.share.title': 'Bagikan',
+  'lumen.share.recognitionSettings': 'pengaturan pengenalan',
+  'lumen.share.disabled':
+    'Pengenalan tautan dan daftar dinonaktifkan di server ini.',
+  'lumen.share.input': 'Judul, tautan, atau ISBN',
+  'lumen.share.image': 'Gambar',
+  'lumen.share.removeImage': 'Hapus gambar',
+  'lumen.share.bookFormat': 'Format buku',
+  'lumen.share.ebook': 'Buku elektronik',
+  'lumen.share.audiobook': 'Buku audio',
+  'lumen.share.findMatches': 'Cari kecocokan',
+  'lumen.share.matches': 'Hasil pencocokan',
+  'lumen.share.noMatches': 'Tidak ada hasil yang cocok.',
+  'lumen.share.requestSubmitted': 'Permintaan diajukan',
+  'lumen.share.matchFor': 'Hasil yang cocok untuk {input}',
+  'lumen.share.chooseMatch': 'Pilih hasil yang cocok',
+  'lumen.share.openTitle': 'Buka judul',
+  'lumen.share.seriesSeasons': 'Musim serial',
+  'lumen.share.firstSeason': 'Musim pertama',
+  'lumen.share.allSeasons': 'Semua musim',
+  'lumen.share.requestSelected': 'Minta yang dipilih ({count})',
+  'lumen.setup.adminGuideOnly':
+    'Hanya administrator yang dapat membuka panduan penyiapan.',
+  'lumen.setup.adminMustFinish': 'Administrator harus menyelesaikan penyiapan.',
+  'lumen.setup.allRequestServices': 'Semua layanan permintaan',
+  'lumen.setup.checking': 'Memeriksa…',
+  'lumen.setup.checkingLibraries': 'Memeriksa pustaka media yang tersimpan…',
+  'lumen.setup.checkingServices': 'Memeriksa layanan yang tersimpan…',
+  'lumen.setup.completionUnconfirmed':
+    'Server tidak mengonfirmasi bahwa penyiapan telah selesai.',
+  'lumen.setup.configureCategories': 'Atur kategori media',
+  'lumen.setup.configureDownloadClients': 'Atur klien unduhan',
+  'lumen.setup.configureProwlarr': 'Atur Prowlarr',
+  'lumen.setup.configureRequestServices': 'Atur layanan permintaan',
+  'lumen.setup.configured': 'Sudah diatur',
+  'lumen.setup.connectSignIn': 'Hubungkan dan masuk',
+  'lumen.setup.couldNotContinue': 'Penyiapan tidak dapat dilanjutkan.',
+  'lumen.setup.downloadClients': 'Klien unduhan',
+  'lumen.setup.email': 'Email',
+  'lumen.setup.enabledCount': '{count} aktif',
+  'lumen.setup.enabledLibraries': 'Pustaka media aktif',
+  'lumen.setup.finishSetup': 'Selesaikan penyiapan',
+  'lumen.setup.hostname': 'Nama host',
+  'lumen.setup.libraryRequired':
+    'Aktifkan setidaknya satu pustaka media sebelum menyelesaikan penyiapan.',
+  'lumen.setup.loadingServices': 'Memuat layanan…',
+  'lumen.setup.mediaServer': 'Server media',
+  'lumen.setup.musicGroup': 'Musik',
+  'lumen.setup.nextStep': 'Langkah berikutnya',
+  'lumen.setup.noServices': 'Belum ada layanan yang diatur.',
+  'lumen.setup.notConfigured': 'Belum diatur',
+  'lumen.setup.optionalServices':
+    'Layanan permintaan, klien unduhan, dan Prowlarr bersifat opsional.',
+  'lumen.setup.otherGroup': 'Olahraga dan Dewasa',
+  'lumen.setup.password': 'Kata sandi',
+  'lumen.setup.port': 'Port',
+  'lumen.setup.previousStep': 'Langkah sebelumnya',
+  'lumen.setup.prowlarr': 'Prowlarr',
+  'lumen.setup.readingGroup': 'Buku, buku audio, komik, dan majalah',
+  'lumen.setup.recommendedFirst':
+    'Layanan untuk kategori yang Anda aktifkan ditampilkan lebih dulu.',
+  'lumen.setup.returnToAdmin': 'Kembali ke Administrasi',
+  'lumen.setup.reviewRequestServices': 'Tinjau layanan permintaan',
+  'lumen.setup.reviewSetup': 'Tinjau penyiapan',
+  'lumen.setup.saveOrDiscardDownloads':
+    'Simpan atau buang perubahan pada klien unduhan sebelum melanjutkan penyiapan.',
+  'lumen.setup.savedDownloadClients': 'klien unduhan yang tersimpan',
+  'lumen.setup.savedLibraries': 'pustaka media yang tersimpan',
+  'lumen.setup.savedProwlarr': 'pengaturan Prowlarr yang tersimpan',
+  'lumen.setup.savedServiceSettings': 'pengaturan {service} yang tersimpan',
+  'lumen.setup.serviceGroup': 'Grup layanan',
+  'lumen.setup.setUpSeerrNG': 'Siapkan SeerrNG',
+  'lumen.setup.setupGuide': 'Panduan penyiapan',
+  'lumen.setup.setupSteps': 'Langkah penyiapan',
+  'lumen.setup.showAllOptions': 'Tampilkan semua opsi penyiapan',
+  'lumen.setup.signInPlex': 'Masuk dengan Plex',
+  'lumen.setup.startGuided': 'Mulai penyiapan terpandu',
+  'lumen.setup.step.categories': 'Kategori media',
+  'lumen.setup.step.downloads': 'Klien unduhan',
+  'lumen.setup.step.indexer': 'Prowlarr',
+  'lumen.setup.step.libraries': 'Pustaka server media',
+  'lumen.setup.step.review': 'Tinjau',
+  'lumen.setup.step.services': 'Layanan permintaan',
+  'lumen.setup.unavailable': 'Tidak tersedia',
+  'lumen.setup.urlBase': 'URL dasar',
+  'lumen.setup.useHttps': 'Gunakan HTTPS',
+  'lumen.setup.username': 'Nama pengguna',
+  'lumen.setup.videoGroup': 'Film dan serial',
+  'lumen.account.themePreset': 'Prasetel tema bawaan',
+  'lumen.account.themePresetPlaceholder': 'Pilih prasetel',
+  'lumen.account.themePresetHelp':
+    'Saat diterapkan, prasetel disimpan ke akun Anda. Penyesuaian yang sudah ada tetap disimpan dan diprioritaskan.',
+  'lumen.account.applyThemePreset': 'Terapkan prasetel tema',
+  'lumen.account.resetThemeOverrides': 'Reset penyesuaian tema',
+  'lumen.account.themeOverridesReset': 'Penyesuaian tema telah dihapus.',
+  'lumen.account.external.title': 'Daftar permintaan eksternal',
+  'lumen.account.external.description':
+    'Hubungkan daftar tontonan publik IMDb, rak To-Read Goodreads, atau rak Want to Read Hardcover. Item baru diperiksa setiap hari dan diajukan sebagai permintaan sesuai izin dan pengaturan persetujuan Anda. File CSV hasil ekspor IMDb dapat diimpor jika sinkronisasi di server tidak tersedia.',
+  'lumen.account.external.url': 'URL daftar publik',
+  'lumen.account.external.add': 'Tambah daftar',
+  'lumen.account.external.token': 'Token API Hardcover',
+  'lumen.account.external.connect': 'Hubungkan Hardcover',
+  'lumen.account.external.empty': 'Belum ada daftar eksternal yang terhubung.',
+  'lumen.account.external.error':
+    'Daftar eksternal tidak dapat diperbarui. Coba lagi.',
+  'lumen.account.external.added': 'Daftar eksternal ditambahkan.',
+  'lumen.account.external.connected':
+    'Hardcover terhubung. Buku yang ditemukan di rak Anda: {count}.',
+  'lumen.account.external.removed': 'Daftar eksternal dihapus.',
+  'lumen.account.external.summary':
+    'Sinkronisasi selesai: {requested} diajukan, {already} sudah pernah diajukan, {unmatched} tidak ditemukan, {failed} gagal.',
+  'lumen.account.external.tooLarge':
+    'Ukuran file ekspor IMDb tidak boleh lebih dari 5 MB.',
+  'lumen.account.external.import': 'Impor CSV IMDb',
+  'lumen.account.external.sync': 'Sinkronkan sekarang',
+  'lumen.account.external.remove': 'Hapus',
+  'lumen.account.external.never': 'Belum disinkronkan',
+  'lumen.account.external.imdb': 'Daftar tontonan IMDb',
+  'lumen.account.external.csv': 'Daftar tontonan IMDb (impor CSV)',
+  'lumen.account.external.goodreads': 'Rak To-Read Goodreads',
+  'lumen.account.external.hardcover': 'Rak Want to Read Hardcover',
+  'lumen.account.bookSections.title': 'Bagian buku dan buku audio di beranda',
+  'lumen.account.bookSections.description':
+    'Pilih baris buku dan buku audio di halaman Temukan, sembunyikan baris, dan atur urutannya.',
+  'lumen.account.bookSections.add': 'Tambah bagian',
+  'lumen.account.bookSections.choose': 'Pilih bagian',
+  'lumen.account.bookSections.enabled': 'Tampilkan di beranda',
+  'lumen.account.bookSections.up': 'Pindah ke atas',
+  'lumen.account.bookSections.down': 'Pindah ke bawah',
+  'lumen.account.bookSections.empty':
+    'Belum ada bagian yang dipilih. Tambahkan bagian untuk menampilkan buku di halaman Temukan.',
+  'lumen.account.bookSections.save': 'Simpan bagian',
+  'lumen.account.bookSections.saved': 'Bagian buku di beranda telah disimpan.',
+  'lumen.account.bookSections.loadFailure':
+    'Bagian buku di beranda tidak dapat dimuat.',
+  'lumen.account.bookSections.saveFailure':
+    'Bagian buku di beranda tidak dapat disimpan.',
+  'lumen.account.bookSections.mismatch':
+    'Bagian yang tersimpan tidak sesuai. Periksa pengaturan saat ini.',
+  'lumen.account.bookSections.option.popular:ebook': 'Buku populer',
+  'lumen.account.bookSections.option.new:ebook': 'Buku baru',
+  'lumen.account.bookSections.option.popular:audiobook': 'Buku audio populer',
+  'lumen.account.bookSections.option.new:audiobook': 'Buku audio baru',
+  'lumen.account.bookSections.option.subject:fantasy:ebook': 'Buku fantasi',
+  'lumen.account.bookSections.option.subject:mystery:ebook': 'Buku misteri',
+  'lumen.account.bookSections.option.subject:romance:ebook': 'Buku romansa',
+  'lumen.account.bookSections.option.subject:science_fiction:ebook':
+    'Buku fiksi ilmiah',
+  'lumen.account.bookSections.option.subject:history:ebook': 'Buku sejarah',
+  'lumen.account.bookSections.option.subject:biography:ebook': 'Buku biografi',
+  'lumen.account.bookSections.option.subject:fantasy:audiobook':
+    'Buku audio fantasi',
+  'lumen.account.bookSections.option.subject:mystery:audiobook':
+    'Buku audio misteri',
+  'lumen.account.bookSections.option.subject:romance:audiobook':
+    'Buku audio roman',
+  'lumen.account.bookSections.option.subject:science_fiction:audiobook':
+    'Buku audio fiksi ilmiah',
+  'lumen.account.bookSections.option.subject:history:audiobook':
+    'Buku audio sejarah',
+  'lumen.account.bookSections.option.subject:biography:audiobook':
+    'Buku audio biografi',
+  'lumen.discover.audiobookRequested':
+    'Permintaan untuk {title} telah diajukan.',
+  'lumen.discover.audiobookRequestFailed':
+    'Permintaan buku audio tidak dapat diproses.',
+  'lumen.discover.audiobookLoadFailed':
+    'Bagian buku audio ini tidak dapat dimuat.',
+  'lumen.discover.requesting': 'Mengajukan…',
+  'lumen.discover.requested': 'Sudah diajukan',
+  'lumen.discover.request': 'Ajukan',
+  'lumen.discover.bookSectionsFailed': 'Rak buku pribadi tidak dapat dimuat.',
+  'lumen.tunerr.saveFailed': 'Pengaturan Tunerr tidak dapat disimpan.',
+  'lumen.software.saveFailed':
+    'Pengaturan pengadaan perangkat lunak tidak dapat disimpan.',
+  'lumen.automaticBlocklist.what': 'pengaturan daftar blokir otomatis',
+  'lumen.automaticBlocklist.keywordIds': 'ID kata kunci TMDB yang diblokir',
+  'lumen.automaticBlocklist.find': 'Cari kata kunci',
+  'lumen.automaticBlocklist.limit':
+    'Batas halaman per tag atau genre dalam daftar blokir',
+  'lumen.automaticBlocklist.limitHelp':
+    'Masukkan bilangan bulat dari 0 hingga 250.',
+  'lumen.automaticBlocklist.genreWhat': 'genre',
+  'lumen.music.requestQuotaReached': 'Kuota permintaan musik telah habis.',
+  'lumen.music.requestsRemaining':
+    'Tersisa {remaining} dari {limit} permintaan musik.',
+  'lumen.issues.field.releaseDate': 'Tanggal rilis',
+  'lumen.issues.field.runtime': 'Durasi',
+  'lumen.issues.field.createdBy': 'Dibuat oleh',
+  'lumen.issues.field.createdDate': 'Tanggal pembuatan',
+  'lumen.issues.field.description': 'Deskripsi',
+  'lumen.issues.field.type': 'Jenis',
+  'lumen.issues.field.affectedSeasons': 'Musim yang terdampak',
+  'lumen.issues.field.status': 'Status',
+  'lumen.issues.field.details': 'Detail',
+  'lumen.issues.unavailable': 'Tidak tersedia',
+  'lumen.issues.viewDiscussion': 'Lihat diskusi',
+  'lumen.issues.field.firstPublished': 'Pertama kali terbit',
+  'lumen.issues.field.latestIssue': 'Edisi terbaru',
+  'lumen.issues.field.pages': 'Halaman',
+  'lumen.issues.field.issues': 'Masalah',
+  'lumen.issues.mediaUnavailable': 'Informasi media tidak tersedia',
+  'lumen.availabilitySubscription.subscribe': 'Beri tahu saya saat tersedia',
+  'lumen.availabilitySubscription.unsubscribe':
+    'Matikan notifikasi ketersediaan',
+  'lumen.availabilitySubscription.subscribed':
+    'Anda akan diberi tahu saat judul ini tersedia.',
+  'lumen.availabilitySubscription.unsubscribed':
+    'Notifikasi ketersediaan nonaktif.',
+  'lumen.availabilitySubscription.requestEnded':
+    'Tidak ada lagi permintaan aktif dari pengguna lain untuk judul ini.',
+  'lumen.availabilitySubscription.updateFailed':
+    'Tidak dapat memperbarui notifikasi ketersediaan. Coba lagi.',
+  'lumen.mediaServerCollections.title': 'Koleksi {server}',
+  'lumen.mediaServerCollections.add': 'Tambahkan ke {name}',
+  'lumen.mediaServerCollections.remove': 'Hapus dari {name}',
+  'lumen.mediaServerCollections.added': 'Ditambahkan ke {name}',
+  'lumen.mediaServerCollections.removed': 'Dihapus dari {name}',
+  'lumen.mediaServerCollections.updateFailed':
+    'Perubahan koleksi tidak dapat dikonfirmasi. Muat ulang lalu coba lagi.',
+  'lumen.mediaServerCollections.link':
+    'Tautkan akun {server} Anda terlebih dahulu.',
+  'lumen.mediaServerCollections.permission':
+    'Akun {server} Anda tidak memiliki izin untuk mengelola koleksi.',
+  'lumen.mediaServerCollections.missing':
+    'Serial ini tidak ada di pustaka {server} yang dapat Anda akses.',
+  'lumen.mediaServerCollections.limit':
+    'Daftar koleksi {server} terlalu besar untuk ditampilkan dengan aman.',
+  'lumen.mediaServerCollections.unavailable':
+    'Koleksi tidak tersedia untuk server ini.',
+  'lumen.mediaServerCollections.empty':
+    'Buat koleksi di {server} terlebih dahulu.',
+  'lumen.mediaServerCollections.loading': 'Memuat koleksi…',
+  'lumen.mediaServerCollections.loadFailed':
+    'Koleksi tidak dapat dimuat atau dikonfirmasi.',
+  'lumen.mediaServerCollections.retry': 'Muat ulang koleksi',
+  'lumen.tv.episodeQueue.off': 'Antrean episode: nonaktif',
+  'lumen.tv.episodeQueue.one': 'Antrean episode: 1 episode',
+  'lumen.tv.episodeQueue.many': 'Antrean episode: {count} episode',
+  'lumen.videoPlayback.open': 'Opsi pemutaran',
+  'lumen.videoPlayback.title': 'Putar film',
+  'lumen.videoPlayback.quality4k': 'Kualitas pemutaran: 4K',
+  'lumen.videoPlayback.qualityHd': 'Kualitas pemutaran: HD',
+  'lumen.videoPlayback.catalog': 'Film yang bisa diputar',
+  'lumen.videoPlayback.catalogFailure':
+    'Tidak dapat memuat media untuk diputar',
+  'lumen.videoPlayback.devices': 'Perangkat pemutaran',
+  'lumen.videoPlayback.devicesFailure':
+    'Tidak dapat memuat perangkat pemutaran',
+  'lumen.videoPlayback.retry': 'Coba lagi',
+  'lumen.videoPlayback.unavailable':
+    'Tidak ada film yang bisa diputar dengan kualitas ini.',
+  'lumen.videoPlayback.loadingDevices': 'Memuat perangkat pemutaran…',
+  'lumen.videoPlayback.device': 'Perangkat',
+  'lumen.videoPlayback.chooseDevice': 'Pilih…',
+  'lumen.videoPlayback.starting': 'Memulai…',
+  'lumen.videoPlayback.playOnDevice': 'Putar di perangkat',
+  'lumen.videoPlayback.noDevices':
+    'Tidak ada perangkat pemutaran aktif yang memiliki izin.',
+  'lumen.videoPlayback.deviceFailure':
+    'Tidak dapat memulai pemutaran. Periksa perangkat yang dipilih.',
+  'lumen.videoPlayback.playlistFailure': 'Tidak dapat membuat daftar putar.',
+  'lumen.videoPlayback.started': 'Pemutaran dimulai di {device}.',
+  'lumen.videoPlayback.playlistWarning':
+    'Membuat daftar putar akan menggantikan daftar putar Pilihan Saat Ini di server media.',
+  'lumen.videoPlayback.creating': 'Sedang membuat…',
+  'lumen.videoPlayback.createPlaylist': 'Buat daftar putar',
+  'lumen.videoPlayback.openPlaylist': 'Buka di server media',
+  'lumen.videoPlayback.close': 'Tutup',
+  'lumen.videoPlayback.invalidDevices':
+    'Perangkat pemutaran tidak dapat diverifikasi.',
+  'lumen.videoPlayback.seriesTitle': 'Putar serial',
+  'lumen.videoPlayback.catalogSeries': 'Episode yang bisa diputar',
+  'lumen.videoPlayback.invalidCatalog':
+    'Item pemutaran tidak dapat diverifikasi.',
+  'lumen.videoPlayback.episodes': 'Episode',
+  'lumen.videoPlayback.episodesUnavailable':
+    'Tidak ada episode yang bisa diputar pada kualitas ini.',
+  'lumen.videoPlayback.selectEpisode':
+    'Pilih setidaknya satu episode yang bisa diputar.',
+  'lumen.videoPlayback.selectSeason': 'Pilih semua episode dari {season}',
+  'lumen.issues.openIssues': 'Masalah terbuka',
+  'lumen.tvAvailability.title': 'Ketersediaan episode',
+  'lumen.tvAvailability.seasonLabel': 'Musim untuk dicek',
+  'lumen.tvAvailability.what': 'ketersediaan episode',
+  'lumen.tvAvailability.loadFailure': 'Tidak dapat memuat ketersediaan episode',
+  'lumen.tvAvailability.retry': 'Coba lagi',
+  'lumen.tvAvailability.loading': 'Memuat episode…',
+  'lumen.tvAvailability.empty': 'Tidak ada episode yang ditemukan.',
+  'lumen.tvAvailability.noVisibleFile':
+    'Tidak ada laporan file yang dapat dilihat',
+  'lumen.tvAvailability.noFile': 'Tidak ada file yang dilaporkan',
+  'lumen.tvAvailability.sourceHd': '{source} HD',
+  'lumen.tvAvailability.source4k': '{source} 4K',
+  'lumen.tvAvailability.sharedHd': 'HD bersama',
+  'lumen.tvAvailability.shared4k': '4K bersama',
+  'lumen.quickRequest.chooseDestination': 'Pilih tujuan',
+  'lumen.quickRequest.chooseQuality': 'Pilih kualitas',
+  'lumen.quickRequest.entireSeries': 'Seluruh serial',
+  'lumen.quickRequest.quotaApproval':
+    'Permintaan ini melebihi kuota Anda. Anda bisa meminta persetujuan dari pengelola permintaan.',
+  'lumen.quickRequest.requestAnyway': 'Tetap ajukan permintaan',
+  'lumen.quickRequest.requestApprovalAnyway': 'Tetap minta persetujuan',
+  'lumen.quickRequest.title': 'Minta {title}',
+  'lumen.gameContent.title': 'Konten gim',
+  'lumen.gameContent.contentToRequest': 'Konten yang ingin diminta',
+  'lumen.gameContent.baseGame': 'Gim dasar',
+  'lumen.gameContent.selectedAddons': 'Konten tambahan yang dipilih',
+  'lumen.gameContent.completeEdition': 'Edisi lengkap',
+  'lumen.gameContent.inLibrary': 'Ada di pustaka',
+  'lumen.gameContent.storyContent': 'Konten cerita',
+  'lumen.gameContent.nonStoryContent': 'Konten noncerita',
+  'lumen.gameContent.contentTypeUnknown': 'Jenis konten tidak diketahui',
+  'lumen.gameContent.itemsMissing': '{count} item belum ada di pustaka Anda',
+  'lumen.gameContent.itemMissing': '1 item belum ada di pustaka Anda.',
+  'lumen.gameContent.loading': 'Memeriksa edisi…',
+  'lumen.gameContent.editionContentsUnknown': 'Isi edisi ini tidak diketahui.',
+  'lumen.gameContent.baseOwned': 'Anda sudah punya gim dasarnya.',
+  'lumen.gameContent.baseNotOwned': 'Gim dasar belum ada di pustaka Anda.',
+  'lumen.gameContent.requestSummary': 'Isi permintaan ini',
+  'lumen.gameContent.summaryBase': 'Minta gim dasar.',
+  'lumen.gameContent.summaryAddons':
+    'Minta gim dasar jika diperlukan, beserta: {titles}.',
+  'lumen.gameContent.summaryChooseAddons':
+    'Pilih minimal satu konten tambahan, atau beralih ke gim dasar.',
+  'lumen.gameContent.summaryEdition':
+    'Minta {title} beserta kontennya yang belum ada di pustaka.',
+  'lumen.cards.preferenceDescription':
+    'Tampilkan judul di bawah poster film, serial, musik, dan buku. Anda bisa mengatur tiap jenis media di Pengaturan akun.',
+  'lumen.requestEdit.title': 'Ubah permintaan untuk {title}',
+  'lumen.requestEdit.askedBy': 'Diminta oleh {name}',
+  'lumen.requestEdit.seasons': 'Musim',
+  'lumen.requestEdit.requestedEpisodes': '{count} episode diminta',
+  'lumen.requestEdit.episodeCount': '{count} episode',
+  'lumen.requestEdit.approve': 'Setujui',
+  'lumen.requestEdit.save': 'Simpan',
+  'lumen.requestEdit.saveAndRetry': 'Simpan dan coba lagi',
+  'lumen.requestEdit.approved': 'Permintaan disetujui',
+  'lumen.requestEdit.changedAndSent': 'Permintaan diubah dan dikirim ulang',
+  'lumen.requestEdit.changed': 'Permintaan diubah',
+  'lumen.requestEdit.couldNotChange': 'Permintaan tidak dapat diubah',
+  'lumen.liveTv.airings': 'Jadwal siaran TV langsung',
+  'lumen.liveTv.checkingGuide': 'Memeriksa panduan siaran…',
+  'lumen.liveTv.unavailable': 'TV langsung tidak tersedia.',
+  'lumen.liveTv.guideNotReady': 'Panduan siaran TV langsung belum siap.',
+  'lumen.liveTv.checkAgain': 'Periksa lagi',
+  'lumen.liveTv.noAirings':
+    'Tidak ada jadwal siaran mendatang yang cocok dengan judul ini.',
+  'lumen.liveTv.viewOnly':
+    'Akun Anda dapat melihat jadwal siaran, tetapi tidak dapat meminta rekaman.',
+  'lumen.liveTv.seriesSubmitted': 'Permintaan serial dikirim',
+  'lumen.liveTv.recordSeries': 'Rekam serial',
+  'lumen.liveTv.seasonEpisode': 'Musim {season}, episode {episode}',
+  'lumen.liveTv.requestSubmitted': 'Permintaan diajukan',
+  'lumen.liveTv.recordAiring': 'Rekam tayangan',
+  'lumen.liveTv.viewRecordings': 'Lihat rekaman',
+  'lumen.liveTv.findAirings': 'Cari tayangan TV langsung',
+  'lumen.liveTv.recordingPending': 'Permintaan rekaman menunggu persetujuan.',
+  'lumen.liveTv.recordingScheduled': 'Perekaman dijadwalkan.',
+  'lumen.liveTv.recordingFailed': 'Tidak dapat mengajukan permintaan rekaman.',
+  'lumen.continuation.title': 'Kelanjutan di manga dan novel',
+  'lumen.continuation.hideSources': 'Sembunyikan sumber',
+  'lumen.continuation.findSources': 'Cari sumber',
+  'lumen.continuation.season': 'Musim',
+  'lumen.continuation.seasonLabel': 'Musim untuk pencarian kelanjutan',
+  'lumen.continuation.thisEntry': 'Entri anime ini',
+  'lumen.continuation.seasonNumber': 'Musim {number}',
+  'lumen.continuation.sourceMaterial': 'materi sumber',
+  'lumen.continuation.searching': 'Mencari materi sumber…',
+  'lumen.continuation.noSource':
+    'Tidak ditemukan materi sumber untuk musim ini.',
+  'lumen.continuation.ordered':
+    'Pencocokan musim didasarkan pada urutan rilis.',
+  'lumen.continuation.novel': 'Novel',
+  'lumen.continuation.manga': 'Manga',
+  'lumen.continuation.confidence': 'Tingkat keyakinan: {confidence}',
+  'lumen.continuation.confidence.high': 'tinggi',
+  'lumen.continuation.confidence.moderate': 'sedang',
+  'lumen.continuation.confidence.low': 'rendah',
+  'lumen.continuation.seasonEndsAt': 'Musim berakhir di {position}.',
+  'lumen.continuation.seasonEndUnknown': 'Bagian akhir musim belum diketahui.',
+  'lumen.continuation.estimated': 'Perkiraan titik kelanjutan',
+  'lumen.continuation.continueAt': 'Lanjutkan dari',
+  'lumen.continuation.estimateHint':
+    'Perkiraan ini didasarkan pada bagian akhir musim. Katalog tidak mencantumkan titik awal kelanjutannya.',
+  'lumen.continuation.volumeUnconfirmed':
+    'Volume kelanjutannya belum terkonfirmasi.',
+  'lumen.continuation.translationPending': 'Menunggu terjemahan',
+  'lumen.continuation.available': 'Tersedia',
+  'lumen.continuation.inLanguage': 'dalam bahasa {language}',
+  'lumen.continuation.evidence': 'Bukti kecocokan',
+  'lumen.continuation.searchFor': 'Cari {title}',
+  'lumen.continuation.volume': 'Volume {number}',
+  'lumen.continuation.chapter': 'Bab {number}',
+  'lumen.continuation.target.start': 'Mulai dari awal',
+  'lumen.continuation.target.continuation': 'Buka volume lanjutan',
+  'lumen.continuation.target.series': 'Buka sumber',
+  'lumen.managedPermissions.adminWarning': 'Administrator memiliki semua izin.',
+  'lumen.managedPermissions.ageGate': 'Pembatasan usia',
+  'lumen.managedPermissions.ageGate.default': 'Gunakan setelan bawaan server',
+  'lumen.managedPermissions.ageGate.restricted': 'Dibatasi',
+  'lumen.managedPermissions.ageGate.unrestricted': 'Tanpa batasan',
+  'lumen.managedPermissions.confirmBody': 'Izin baru langsung berlaku.',
+  'lumen.managedPermissions.confirmTitle': 'Simpan izin untuk {name}?',
+  'lumen.managedPermissions.delegationWarning':
+    'Akun ini memiliki izin di luar cakupan akses yang didelegasikan kepada Anda.',
+  'lumen.managedPermissions.destinationsLabel': 'Tujuan permintaan',
+  'lumen.managedPermissions.goBack': 'Kembali',
+  'lumen.managedPermissions.groupLabel': 'Izin eksplisit',
+  'lumen.managedPermissions.loadFailure': 'Tidak dapat memuat izin',
+  'lumen.managedPermissions.loading': 'Memuat izin…',
+  'lumen.managedPermissions.radarrLoadFailure':
+    'Tidak dapat memuat tujuan Radarr',
+  'lumen.managedPermissions.retry': 'Coba lagi',
+  'lumen.managedPermissions.save': 'Simpan izin',
+  'lumen.managedPermissions.saveFailure': 'Tidak dapat menyimpan izin.',
+  'lumen.managedPermissions.saved': 'Izin disimpan.',
+  'lumen.managedPermissions.sonarrLoadFailure':
+    'Tidak dapat memuat tujuan Sonarr',
+  'lumen.managedPermissions.title': 'Izin eksplisit',
+  'lumen.permissions.group.4k': '4K',
+  'lumen.permissions.group.administration': 'Administrasi',
+  'lumen.permissions.group.auto-approve': 'Persetujuan otomatis',
+  'lumen.permissions.group.auto-request-from-watchlists':
+    'Permintaan otomatis dari daftar tontonan',
+  'lumen.permissions.group.issues-and-visibility': 'Masalah dan visibilitas',
+  'lumen.permissions.group.other': 'Lainnya',
+  'lumen.permissions.group.requests': 'Permintaan',
+  'lumen.accessibility.chooseEdition': 'Pilih edisi',
+  'lumen.accessibility.chooseSeasons': 'Pilih musim',
+  'lumen.accessibility.browseGenre': 'Jelajahi {name}',
+  'lumen.accessibility.browseMoviesFromCompany': 'Jelajahi film dari {name}',
+  'lumen.accessibility.browseSeriesFromCompany': 'Jelajahi serial dari {name}',
+  'lumen.accessibility.loading': 'Memuat',
+  'lumen.accessibility.read': 'Baca',
+  'lumen.accessibility.readInKavita': 'Baca {title} di Kavita',
+  'lumen.accessibility.requestAnotherNarrator': 'Minta narator lain',
+  'lumen.accessibility.scrollBack': 'Gulir mundur',
+  'lumen.accessibility.scrollForward': 'Gulir maju',
+  'lumen.collectionDetail.added': 'Koleksi ditambahkan ke daftar blokir.',
+  'lumen.collectionDetail.blockedCount': '{blocked} dari {total} diblokir',
+  'lumen.collectionDetail.blocklist': 'Blokir koleksi',
+  'lumen.collectionDetail.blocklistExplanation':
+    'Permintaan baru untuk semua film dalam koleksi ini akan diblokir.',
+  'lumen.collectionDetail.changeUnconfirmed':
+    'Perubahan tidak dapat dikonfirmasi. Periksa koleksi sebelum mencoba lagi.',
+  'lumen.collectionDetail.checkFailure': 'Tidak dapat memeriksa server media.',
+  'lumen.collectionDetail.checkingLibraries':
+    'Memeriksa pustaka di server media…',
+  'lumen.collectionDetail.confirmBlocklist': 'Blokir koleksi ini?',
+  'lumen.collectionDetail.confirmUnblock': 'Buka blokir koleksi ini?',
+  'lumen.collectionDetail.item': 'koleksi ini',
+  'lumen.collectionDetail.loadFailure': 'Tidak dapat memuat koleksi ini',
+  'lumen.collectionDetail.loading': 'Memuat koleksi…',
+  'lumen.collectionDetail.mediaServerCollection': 'Koleksi server media',
+  'lumen.collectionDetail.mediaServerLibraries': 'pustaka di server media',
+  'lumen.collectionDetail.movieCount': '{count} film',
+  'lumen.collectionDetail.movies': 'Film',
+  'lumen.collectionDetail.noMovies': 'Tidak ada film dalam daftar.',
+  'lumen.collectionDetail.notFound': 'Koleksi tidak ditemukan.',
+  'lumen.collectionDetail.oneMovie': '{count} film',
+  'lumen.collectionDetail.removed': 'Koleksi dihapus dari daftar blokir.',
+  'lumen.collectionDetail.retry': 'Coba lagi',
+  'lumen.collectionDetail.serverUnsupported':
+    'Server media ini tidak mendukung perubahan koleksi.',
+  'lumen.collectionDetail.unblock': 'Buka blokir koleksi',
+  'lumen.collectionDetail.unblockExplanation':
+    'Tindakan ini menghapus semua film dalam koleksi ini dari daftar blokir, termasuk film yang diblokir satu per satu.',
+  'lumen.collectionDetail.verifyFailure':
+    'Tidak dapat memverifikasi koleksi ini di server media.',
+  'lumen.collectionDetail.watchTrailer': 'Tonton trailer',
+  'lumen.requestFiles.audiobook': 'Buku audio',
+  'lumen.requestFiles.availableRequests': 'permintaan yang tersedia',
+  'lumen.requestFiles.checking': 'Memeriksa apakah ada file yang bisa diunduh…',
+  'lumen.requestFiles.checkingRequests': 'Memeriksa permintaan Anda…',
+  'lumen.requestFiles.close': 'Tutup',
+  'lumen.requestFiles.dialogLabel': 'Unduh file permintaan',
+  'lumen.requestFiles.downloadAudiobook': 'Unduh buku audio',
+  'lumen.requestFiles.downloadEbook': 'Unduh buku elektronik',
+  'lumen.requestFiles.ebook': 'Buku elektronik',
+  'lumen.requestFiles.item': 'file permintaan',
+  'lumen.requestFiles.loadFailure': 'Tidak dapat memuat file permintaan',
+  'lumen.requestFiles.none': 'Tidak ditemukan file yang bisa diunduh.',
+  'lumen.requestFiles.request': 'Permintaan',
+  'lumen.requestFiles.requestNumber': 'Permintaan #{id}',
+  'lumen.requestFiles.requestsLoadFailure':
+    'Tidak dapat memuat permintaan yang tersedia',
+  'lumen.requestFiles.retry': 'Periksa lagi',
+  'lumen.requestFiles.sourcesFailed': 'Beberapa sumber tidak dapat diperiksa.',
+  'lumen.requestFiles.title': 'Unduh file',
+  'lumen.detail.serverLoadFailed':
+    'Tidak dapat memuat server untuk permintaan.',
+  'lumen.detail.serverSettingsFailed':
+    'Tidak dapat memuat opsi permintaan untuk {service}. Periksa layanan tersebut, lalu coba lagi.',
+  'lumen.requests.row.comicProgress': '{owned} dari {total} ada di pustaka',
+  'lumen.requests.row.partlyInLibrary': 'Sebagian ada di pustaka',
+  'lumen.requests.row.complete': 'Lengkap',
+  'lumen.requests.row.inLibrary': 'Ada di pustaka',
+  'lumen.requests.row.fourKOn': '4K di {server}',
+  'lumen.requests.row.onServer': 'Ada di {server}',
+  'lumen.requests.row.waitingApproval': 'Menunggu persetujuan',
+  'lumen.requests.row.requested': 'Sudah diminta',
+  'lumen.requests.row.approved': 'Disetujui',
+  'lumen.requests.row.searching': 'Sedang mencari',
+  'lumen.requests.row.queued': 'Dalam antrean',
+  'lumen.requests.row.downloading': 'Sedang mengunduh',
+  'lumen.requests.row.downloadingPercent': 'Mengunduh {percent}%',
+  'lumen.requests.row.importing': 'Sedang mengimpor',
+  'lumen.requests.row.differentEdition': 'Edisi lain ada di pustaka',
+  'lumen.requests.row.checkingLibrary': 'Sedang memeriksa pustaka',
+  'lumen.requests.row.failed': 'Gagal diperoleh',
+  'lumen.requests.row.declined': 'Ditolak',
+  'lumen.requests.row.cancelled': 'Dibatalkan',
+  'lumen.requests.row.unavailable': 'Tidak tersedia',
+  'lumen.requests.row.statusUnavailable': 'Status tidak tersedia',
+  'lumen.requests.row.partlyOnServer': 'Sebagian ada di {server}',
+  'lumen.people.externalLinks': 'Tautan eksternal',
+  'lumen.people.showMoreBiography': 'Baca selengkapnya',
+  'lumen.people.showLessBiography': 'Ringkas biografi',
+  'lumen.collectionMetadata.cast': 'Pemeran',
+  'lumen.collectionMetadata.crew': 'Kru',
+  'lumen.collectionMetadata.subjectTags': 'Tag topik',
+  'lumen.collectionMetadata.loading': 'Memuat detail koleksi…',
+  'lumen.collectionMetadata.loadFailure': 'Tidak dapat memuat detail koleksi.',
+  'lumen.collectionMetadata.partialFailure':
+    'Sebagian detail film tidak dapat dimuat.',
+  'lumen.collectionMetadata.retry': 'Coba lagi',
+  'lumen.collectionMetadata.noCredits': 'Tidak ada kredit yang tersedia.',
+  'lumen.collectionMetadata.noTags': 'Tidak ada tag topik yang tersedia.',
+  'lumen.music.ratings': 'Penilaian',
+  'lumen.music.ratingsFailed': 'Penilaian tidak dapat dimuat.',
+  'lumen.music.ratingUnavailable': '{source}: tidak tersedia untuk sementara',
+  'lumen.music.ratingScore': '{source}: {score}/{scale} dari {votes} suara',
+  'lumen.music.noRating': '{source}: tidak ada penilaian',
+  'lumen.music.editionCompare': 'Bandingkan edisi',
+  'lumen.music.editionRequested': 'Permintaan untuk {title} telah diajukan.',
+  'lumen.music.editionRequestFailed': 'Edisi ini tidak dapat diminta.',
+  'lumen.music.editionTrackCount': '{count} trek',
+  'lumen.music.extraTracks': 'Trek tambahan: {tracks}',
+  'lumen.music.missingTracks': 'Trek yang hilang: {tracks}',
+  'lumen.music.requestEdition': 'Minta edisi ini',
+  'lumen.music.editionMasteringNote':
+    'Mastering audio bisa berbeda antar rilisan; kualitas suara tidak bisa ditentukan hanya dari daftar trek.',
+  'lumen.music.edition.standard': 'Standar',
+  'lumen.music.edition.deluxe': 'Deluxe',
+  'lumen.music.edition.remaster': 'Remaster',
+  'lumen.music.edition.expanded': 'Diperluas',
+  'lumen.music.edition.anniversary': 'Ulang tahun',
+  'lumen.music.edition.other': 'Lainnya',
+  'lumen.music.health.button': 'Kondisi pustaka',
+  'lumen.music.health.title': 'Kondisi pustaka',
+  'lumen.music.health.loading': 'Memeriksa pustaka musik…',
+  'lumen.music.health.loadFailed':
+    'Kondisi album di pustaka tidak dapat dimuat.',
+  'lumen.music.health.retry': 'Coba lagi',
+  'lumen.music.health.none': 'Tidak ditemukan masalah terbuka untuk album ini.',
+  'lumen.music.health.severity': 'Tingkat keparahan',
+  'lumen.music.health.status': 'Status',
+  'lumen.music.health.fixable': 'Dapat diperbaiki secara otomatis',
+  'lumen.music.health.starting': 'Memulai…',
+  'lumen.music.health.fixAll': 'Perbaiki {count} masalah dengan Soulseek',
+  'lumen.music.health.started':
+    'Perbaikan untuk {count} masalah telah dimulai.',
+  'lumen.music.health.failed': 'Perbaikan pustaka tidak dapat dimulai.',
+  'lumen.music.health.SuspectedTranscode': 'Diduga hasil transkode',
+  'lumen.music.health.NonCanonicalVariant': 'Varian nonkanonis',
+  'lumen.music.health.TrackNotInTaggedRelease':
+    'Trek tidak ada dalam rilisan yang tercantum di tag',
+  'lumen.music.health.MissingTrackInRelease': 'Trek hilang',
+  'lumen.music.health.CorruptedFile': 'File rusak',
+  'lumen.music.health.MissingMetadata': 'Metadata hilang',
+  'lumen.music.health.MultipleVariants': 'Beberapa varian',
+  'lumen.music.health.WrongDuration': 'Durasi tidak sesuai',
+  'lumen.music.health.fixOne': 'Perbaiki 1 masalah pada Soulseek',
+  'lumen.videoRating.critics': 'Kritikus Rotten Tomatoes',
+  'lumen.videoRating.audience': 'Penonton Rotten Tomatoes',
+  'lumen.videoRating.imdb': 'IMDb',
+  'lumen.videoRating.metacritic': 'Metacritic',
+  'lumen.videoRating.trakt': 'Trakt',
+  'lumen.videoRating.tmdb': 'TMDB',
+  'lumen.videoRating.criticsShort': 'K',
+  'lumen.videoRating.audienceShort': 'P',
+  'lumen.videoRating.heading': 'Penilaian',
+  'lumen.videoRating.showForTitle': 'Tampilkan penilaian untuk {title}',
+  'lumen.videoRating.close': 'Tutup penilaian',
+  'lumen.videoRating.loading': 'Memuat penilaian…',
+  'lumen.videoRating.unavailable': 'Tidak ada penilaian',
+  'lumen.videoRating.loadFailed': 'Penilaian tidak dapat dimuat.',
+  'lumen.manageVideo.downloadClient': 'Klien: {name}',
+  'lumen.manageVideo.liveSeeds': 'Seeder: {count}',
+  'lumen.admin.dest.aurral': 'Layanan Aurral',
+  'lumen.collectors.unavailableSocial':
+    'Pilihan kolektor hanya tersedia jika federasi sosial diaktifkan.',
+  'lumen.music.all': 'Semua',
+  'lumen.music.artists': 'Artis',
+  'lumen.music.browseCatalog': 'Jelajahi katalog',
+  'lumen.music.genres': 'Genre',
+  'lumen.music.genresArtists': 'Artis bergenre {genre}',
+  'lumen.music.newReleases': 'Rilisan baru',
+  'lumen.music.noGenreMatches':
+    'Tidak ada artis yang ditemukan untuk genre ini.',
+  'lumen.music.noRequests': 'Belum ada permintaan musik.',
+  'lumen.music.noResults': 'Coba cari artis, album, atau lagu lain.',
+  'lumen.music.noResultsTitle': 'Tidak ada hasil',
+  'lumen.music.requestSong': 'Minta lagu',
+  'lumen.music.requestTrack': 'Minta trek',
+  'lumen.music.requestingTrack': 'Mengirim permintaan…',
+  'lumen.music.requestedSongToast': 'Permintaan untuk {title} terkirim',
+  'lumen.music.requestSongFailed':
+    'Permintaan untuk lagu ini tidak dapat dikirim.',
+  'lumen.music.requestStatus.searching': 'Sedang mencari',
+  'lumen.music.requestStatus.declined': 'Ditolak',
+  'lumen.music.requestStatus.failed': 'Gagal',
+  'lumen.music.requestStatus.cancelled': 'Dibatalkan',
+  'lumen.music.searchPlaceholderAurral': 'Cari lagu, album, dan artis…',
+  'lumen.music.seeAllSongs': 'Lihat semua lagu',
+  'lumen.music.shortcuts': 'Pintasan musik',
+  'lumen.music.singlesEps': 'Singel & EP',
+  'lumen.music.songs': 'Lagu',
+  'lumen.music.subtitleAurral':
+    'Minta album, lalu Aurral akan menambahkannya ke pustaka musik Anda.',
+  'lumen.music.topResult': 'Hasil teratas',
+  'lumen.music.topSongs': 'Lagu teratas',
+  'lumen.music.trendingArtists': 'Artis yang sedang tren',
+  'lumen.music.trendingSongs': 'Lagu yang sedang tren',
+  'lumen.music.type.album': 'Album',
+  'lumen.music.type.artist': 'Artis',
+  'lumen.music.type.song': 'Lagu',
+  'lumen.music.viewAll': 'Lihat semua',
+  'lumen.music.yourRequests': 'Permintaan musik Anda',
+  'lumen.requests.openInAurral': 'Buka di Aurral',
+  'lumen.requests.openTrackRequests': 'Buka permintaan lagu',
+  'lumen.shell.searchMusic': 'Cari album dan artis…',
+  'lumen.songIdentify.unavailable':
+    'Identifikasi lagu memerlukan koneksi ke slskdN yang disiapkan oleh admin.',
+  'lumen.songIdentify.unavailableAurral':
+    'Identifikasi lagu belum tersedia sampai admin mengaktifkan fitur permintaan lagu di Aurral.',
+  'lumen.trackRequests.unavailable':
+    'Permintaan lagu belum tersedia sampai admin menghubungkan Aurral atau slskdN.',
+  'lumen.trackRequests.unavailableAurral':
+    'Permintaan lagu belum tersedia sampai admin mengaktifkan fitur ini di Aurral.',
+  'lumen.podcasts.allCategories': 'Semua',
+  'lumen.podcasts.becauseGenre': 'Podcast {genre} lainnya',
+  'lumen.podcasts.categories': 'Kategori',
+  'lumen.podcasts.downloadingNow': 'Sedang mengunduh',
+  'lumen.podcasts.downloads': 'Unduhan',
+  'lumen.podcasts.followFailed': 'Tidak dapat mengikuti podcast ini.',
+  'lumen.podcasts.followHelpPreview':
+    'Dengan mengikuti, podcast ini akan ditambahkan ke koleksi podcast Anda. Tiga episode terbaru dan setiap episode baru akan diunduh otomatis. Atau, unduh saja episode yang Anda inginkan.',
+  'lumen.podcasts.followTitle': 'Ikuti {title}?',
+  'lumen.podcasts.followedToast': 'Mengikuti {title}',
+  'lumen.podcasts.inYourPodcasts': 'Di koleksi podcast Anda',
+  'lumen.podcasts.newEpisodes': 'Episode baru',
+  'lumen.podcasts.notSetUp': 'Podcast belum disiapkan',
+  'lumen.podcasts.notSetUpHelp':
+    'Fitur podcast memerlukan pustaka podcast di Audiobookshelf.',
+  'lumen.podcasts.searchPlaceholder2':
+    'Cari podcast berdasarkan nama atau topik…',
+  'lumen.podcasts.sections': 'Bagian podcast',
+  'lumen.podcasts.subscribeBody':
+    'Tiga episode terbaru akan diunduh sekarang. Episode baru akan diunduh saat terbit. Anda bisa memilih episode lama setelahnya.',
+  'lumen.podcasts.title': 'Podcast',
+  'lumen.podcasts.topInGenre': 'Teratas di kategori {genre}',
+  'lumen.podcasts.topPodcasts': 'Podcast teratas',
+  'lumen.podcasts.unavailable': 'Podcast tidak dapat dimuat',
+  'lumen.podcasts.waiting': 'Menunggu',
+  'lumen.podcasts.welcomeBody':
+    'Ikuti sebuah podcast agar episode barunya diunduh otomatis. Cari di atas atau mulai dari tangga peringkat di bawah.',
+  'lumen.podcasts.welcomeTitle': 'Cari yang ingin Anda dengarkan',
+  'lumen.podcasts.yourShows': 'Podcast Anda',
+  'lumen.music.discover': 'Temukan',
+  'lumen.music.activity': 'Aktivitas',
+  'lumen.podcasts.openAbs': 'Buka Audiobookshelf',
+  'lumen.podcasts.inLibrary': 'Ada di koleksi podcast Anda',
+  'lumen.podcasts.episodeCount': '{count} episode',
+  'lumen.podcasts.followingShort': 'Mengikuti',
+  'lumen.podcasts.downloadedShort': '{count} sudah diunduh',
+  'lumen.podcasts.keepTyping': 'Lanjutkan mengetik untuk mencari podcast.',
+  'lumen.podcasts.tryAnother': 'Coba nama atau topik lain.',
+  'lumen.podcasts.moreShows': 'Podcast lainnya',
+  'lumen.podcasts.shows': 'Podcast',
+  'lumen.podcasts.openShow': 'Buka podcast',
+  'lumen.podcasts.openShowInAbs': 'Buka {title} di Audiobookshelf',
+  'lumen.podcasts.empty': 'Belum ada podcast',
+  'lumen.podcasts.emptyHelp2':
+    'Cari podcast di tab Temukan atau lewat pencarian. Ikuti podcast agar episode barunya diunduh otomatis.',
+  'lumen.podcasts.filterShows': 'Filter podcast Anda',
+  'lumen.podcasts.sortAdded': 'Terakhir ditambahkan',
+  'lumen.podcasts.sortTitle': 'Judul',
+  'lumen.podcasts.noShowMatch': 'Tidak ada podcast Anda yang cocok.',
+  'lumen.podcasts.nothingDownloading': 'Tidak ada unduhan yang berjalan',
+  'lumen.podcasts.nothingDownloadingHelp':
+    'Episode yang Anda pilih untuk diunduh dan episode baru dari podcast yang Anda ikuti akan muncul di sini selama proses unduh.',
+  'lumen.podcasts.downloadingCount': 'Sedang mengunduh {count}',
+  'lumen.podcasts.played': 'Sudah diputar',
+  'lumen.podcasts.moreFailed': 'Tidak dapat memuat episode lainnya.',
+  'lumen.podcasts.alreadyHaveAll': 'Anda sudah punya semua episode',
+  'lumen.podcasts.queued': 'Sedang mengunduh {count} episode',
+  'lumen.podcasts.getAllFailed': 'Tidak dapat mengunduh episode.',
+  'lumen.podcasts.notInFeed': 'Episode itu sudah tidak ada di feed',
+  'lumen.podcasts.alreadyHave': 'Anda sudah punya episode itu',
+  'lumen.podcasts.queuedOne': 'Sedang mengunduh 1 episode',
+  'lumen.podcasts.getFailed': 'Tidak dapat mengunduh episode itu.',
+  'lumen.podcasts.removePlayedOn':
+    'Episode yang sudah diputar akan dihapus setelah 4 episode yang lebih baru diunduh, kecuali jika masih ada yang mendengarkannya',
+  'lumen.podcasts.removePlayedOff':
+    'Episode yang sudah diputar tidak akan dihapus',
+  'lumen.podcasts.autoFailed': 'Tidak dapat mengubah pengaturan itu.',
+  'lumen.podcasts.removedShowToast': '{title} telah dihapus',
+  'lumen.podcasts.unfollowedToast': 'Berhenti mengikuti {title}',
+  'lumen.podcasts.removedFromShowsToast': '{title} telah dihapus',
+  'lumen.podcasts.removeFailed': 'Podcast tidak dapat dihapus.',
+  'lumen.podcasts.back': 'Kembali ke podcast',
+  'lumen.podcasts.oneDownloaded': '1 episode sudah diunduh',
+  'lumen.podcasts.downloadedCount': '{count} episode sudah diunduh',
+  'lumen.podcasts.listen': 'Dengarkan di Audiobookshelf',
+  'lumen.podcasts.following': 'Mengikuti',
+  'lumen.podcasts.removeFromShows': 'Hapus dari podcast saya',
+  'lumen.podcasts.followHelpOn':
+    'Episode baru otomatis diunduh saat terbit. Ketuk Mengikuti untuk berhenti mengikuti.',
+  'lumen.podcasts.followHelpOff':
+    'Ikuti agar episode baru otomatis diunduh saat terbit.',
+  'lumen.podcasts.removePlayed': 'Hapus episode yang sudah selesai didengarkan',
+  'lumen.podcasts.removePlayedHelp':
+    'Episode yang sudah selesai didengarkan seseorang akan dihapus setelah 4 episode yang lebih baru diunduh. Episode yang belum selesai didengarkan siapa pun atau masih didengarkan seseorang tetap disimpan.',
+  'lumen.podcasts.episodes': 'Episode',
+  'lumen.podcasts.noEpisodes':
+    'Belum ada episode yang diunduh. Pilih episode dari daftar di bawah.',
+  'lumen.podcasts.moreEpisodes': 'Episode lain yang bisa diunduh',
+  'lumen.podcasts.getLatest': 'Unduh {count} terbaru',
+  'lumen.podcasts.getAll': 'Unduh semua ({count})',
+  'lumen.podcasts.removePlayedTitle':
+    'Hapus episode {title} yang sudah selesai didengarkan?',
+  'lumen.podcasts.removePlayedBody':
+    'Episode yang sudah selesai didengarkan seseorang akan dihapus dari Audiobookshelf setelah 4 episode yang lebih baru diunduh, kecuali masih ada orang lain yang mendengarkannya. Episode yang dihapus bisa diunduh lagi dari daftar di bawah.',
+  'lumen.podcasts.turnOn': 'Aktifkan',
+  'lumen.podcasts.getAllTitle': 'Unduh semua {count} episode?',
+  'lumen.podcasts.getAllBody':
+    'Semua episode {title} yang belum ada akan diunduh ke Audiobookshelf, dengan episode terlama diunduh terakhir. Jika episodenya banyak, proses ini bisa memakan waktu dan ruang penyimpanan yang cukup besar.',
+  'lumen.podcasts.getAllConfirm': 'Unduh semua',
+  'lumen.podcasts.unfollowTitle': 'Berhenti mengikuti {title}?',
+  'lumen.podcasts.unfollowLastBody':
+    'Tidak ada orang lain yang mengikuti podcast ini, jadi podcast beserta semua episode yang sudah diunduh akan dihapus dari Audiobookshelf untuk semua pengguna.',
+  'lumen.podcasts.unfollowSharedBody':
+    'Podcast ini akan dihapus dari daftar Anda. Karena masih diikuti orang lain, podcast ini tetap ada di Audiobookshelf.',
+  'lumen.podcasts.unfollowRemove': 'Berhenti mengikuti dan hapus',
+  'lumen.podcasts.removeFromShowsTitle':
+    'Hapus {title} dari daftar podcast Anda?',
+  'lumen.podcasts.removeLastBody':
+    'Podcast ini tidak ada di daftar orang lain, jadi podcast beserta semua episode yang sudah diunduh akan dihapus dari Audiobookshelf untuk semua pengguna.',
+  'lumen.podcasts.removeSharedBody':
+    'Podcast ini masih ada di daftar orang lain, jadi tetap tersedia di Audiobookshelf.',
+  'lumen.podcasts.removeConfirm': 'Hapus',
+  'lumen.podcasts.noFeed': 'Tautan podcast tersebut tidak tersedia.',
+  'lumen.podcasts.notInLibraryAskAdmin':
+    'Podcast ini belum ada di daftar Anda. Pengelola podcast bisa mengikuti podcast ini untuk Anda.',
+  'lumen.podcasts.feedFailed': 'Podcast tersebut tidak dapat dimuat.',
+  'lumen.podcasts.addedNoDownloads':
+    '{title} sudah ditambahkan, tetapi unduhan episodenya tidak dapat dimulai. Coba lagi dari halaman podcast tersebut.',
+  'lumen.podcasts.followedNoDownloads':
+    'Anda sudah mengikuti {title}, tetapi unduhan episode awalnya tidak dapat dimulai. Pilih episodenya dari daftar.',
+  'lumen.podcasts.notInYourPodcasts': 'Belum ada di daftar podcast Anda',
+  'lumen.podcasts.cannotSubscribe': 'Minta admin menambahkan podcast ini',
+  'lumen.podcasts.getAllEpisodes': 'Unduh semua episode',
+  'lumen.podcasts.latestEpisodes': 'Episode terbaru',
+  'lumen.podcasts.getAllPreviewBody':
+    'Podcast ditambahkan dan semua episodenya diunduh ke Audiobookshelf. Episode baru hanya diunduh jika Anda mengikuti podcast ini. Jika episodenya banyak, unduhan bisa memakan waktu dan ruang penyimpanan yang cukup besar.',
+  'lumen.music.player.shelf': 'Aplikasi Shelf',
+  'lumen.music.playOpensIn': 'Pemutaran dibuka di: {app}',
+  'lumen.music.player.aurralHelp':
+    'Membuka lagu atau album di Aurral. Tombol Putar selalu menggunakan tab Aurral yang sama, jadi musik tetap diputar saat Anda menjelajah.',
+  'lumen.music.player.aurralMissing':
+    'Alamat web Aurral belum diatur di SeerrNG.',
+  'lumen.music.player.plexHelp':
+    'Mencari lagu atau album di Plex menggunakan tab yang sama.',
+  'lumen.music.player.shelfHelp':
+    'Aplikasi Shelf untuk ponsel. Fitur ini akan tersedia setelah Shelf bisa membuka tautan.',
+  'lumen.music.whenYouPressPlay': 'Saat Anda menekan Putar',
+  'lumen.music.playHandoff':
+    'Lumen membuka lagu yang sudah Anda miliki di aplikasi musik pilihan Anda. Pilihan ini disimpan di akun Anda.',
+  'lumen.music.musicApp': 'Aplikasi musik',
+  'lumen.music.comingSoon': 'Segera hadir',
+  'lumen.music.previews': 'Cuplikan 30 detik',
+  'lumen.music.previewsHelp':
+    'Dengarkan cuplikan lagu yang belum Anda miliki sebelum mendapatkannya.',
+  'lumen.music.pausePreview': 'Jeda cuplikan {title}',
+  'lumen.music.playPreview': 'Putar cuplikan {title}',
+  'lumen.music.noPreview': 'Tidak ada cuplikan untuk lagu ini',
+  'lumen.music.preview30': 'Cuplikan 30 detik',
+  'lumen.music.previewPlayer': 'Pemutar cuplikan',
+  'lumen.music.previewWord': 'Cuplikan',
+  'lumen.music.previewProgress': 'Progres pemutaran cuplikan',
+  'lumen.music.closePreview': 'Tutup cuplikan',
+  'lumen.music.playIn': 'Putar {title} di {app}',
+  'lumen.music.play': 'Putar',
+  'lumen.common.done': 'Selesai',
+  'lumen.music.downloaded': 'Sudah diunduh',
+  'lumen.music.queued': 'Dalam antrean',
+  'lumen.music.yourRequest': 'Sudah diminta',
+  'lumen.music.sort.artist': 'Artis',
+  'lumen.music.sort.album': 'Album',
+  'lumen.music.sort.released': 'Tanggal rilis',
+  'lumen.music.sort.plays': 'Paling sering diputar',
+  'lumen.music.sortBy': 'Urutkan',
+  'lumen.music.libraryFilter': 'Filter',
+  'lumen.music.libraryFilterAlbums': 'Album, artis, atau lagu',
+  'lumen.music.libraryFilterArtists': 'Nama artis',
+  'lumen.music.albumTotal': '{count} album',
+  'lumen.music.artistTotal': '{count} artis',
+  'lumen.music.openInAurral': 'Buka di Aurral',
+  'lumen.music.libraryUnavailable': 'Koleksi Anda tidak dapat dimuat',
+  'lumen.music.libraryNoMatch':
+    'Tidak ada yang cocok dengan “{filter}” di koleksi Anda.',
+  'lumen.music.libraryEmpty': 'Pustaka Anda masih kosong.',
+  'lumen.music.activityUnavailable': 'Daftar unduhan tidak dapat dimuat',
+  'lumen.music.downloadingNow': 'Sedang diunduh',
+  'lumen.music.nothingDownloading': 'Tidak ada unduhan yang sedang berjalan.',
+  'lumen.music.upNext': 'Antrean berikutnya ({count})',
+  'lumen.music.queueEmpty': 'Tidak ada yang mengantre.',
+  'lumen.music.moreQueued': 'Ada {count} lagi di belakang antrean ini.',
+  'lumen.music.failedDownloads': 'Gagal diunduh ({count})',
+  'lumen.music.recentlyDownloaded': 'Baru saja diunduh',
+  'lumen.music.showAllCount': 'Tampilkan semua ({count})',
+  'lumen.music.nothingYet': 'Belum ada.',
+  'lumen.music.playlist': 'Daftar putar',
+  'lumen.music.ownedOfTotal': '{owned} dari {total} lagu ada di pustaka Anda',
+  'lumen.music.songsOwned': 'Lagu yang dimiliki',
+  'lumen.music.libraryMoreFailed': 'Tidak dapat memuat lebih banyak.',
+  'lumen.music.getAlbumNamed': 'Dapatkan {title}',
+  'lumen.music.get': 'Dapatkan',
+  'lumen.music.searchResults': 'Hasil pencarian',
+  'lumen.music.keepTyping': 'Lanjutkan mengetik untuk mencari…',
+  'lumen.music.noResultsFor': 'Tidak ada hasil untuk “{query}”',
+  'lumen.music.noResultsHelp':
+    'Periksa ejaannya, atau coba cari hanya dengan nama artis atau judul lagu.',
+  'lumen.music.recentSearches': 'Pencarian terbaru',
+  'lumen.music.showingResultsFor': 'Menampilkan hasil untuk “{query}”',
+  'lumen.music.searchDegraded':
+    'Pencarian artis dan album sedang terbatas, sehingga sebagian hasil mungkin tidak muncul.',
+  'lumen.music.openPlaylist': 'Buka daftar putar ini',
+  'lumen.music.importThisPlaylist': 'Impor daftar putar ini',
+  'lumen.music.fromYourLink': 'Dari tautan Anda',
+  'lumen.music.type.playlist': 'Daftar putar',
+  'lumen.music.moreSongs': 'Lagu lainnya',
+  'lumen.music.inYourLibrary': 'Ada di pustaka Anda',
+  'lumen.music.sections': 'Bagian musik',
+  'lumen.music.library': 'Pustaka',
+  'lumen.music.downloadingCount': '{count} sedang diunduh',
+  'lumen.music.clearRecent': 'Hapus',
+  'lumen.music.yourGenres': 'Genre Anda',
+  'lumen.music.madeForYou': 'Dibuat untuk Anda di Aurral',
+  'lumen.music.madeForYouHelp':
+    'Mix Anda, Discover Weekly, dan Release Radar tersedia di Aurral dan mengunduh lagu masing-masing secara otomatis.',
+  'lumen.music.getMissingSongs': 'Dapatkan {count} lagu yang belum ada',
+  'lumen.music.getSingle': 'Dapatkan singel',
+  'lumen.music.getEp': 'Dapatkan EP',
+  'lumen.music.getAlbum': 'Dapatkan album',
+  'lumen.music.trackAlreadyOwned': '{title} sudah ada di koleksi.',
+  'lumen.music.trackRequested': 'Permintaan untuk {title} telah dikirim.',
+  'lumen.music.requestTrackFailed': 'Tidak dapat meminta lagu ini.',
+  'lumen.music.songCount': '{count} lagu',
+  'lumen.music.songIsOnAlbum': 'Lagu ini ada di album {album}',
+  'lumen.music.anotherEditionOf': 'Edisi lain dari {album}',
+  'lumen.music.coveredPromptTitle':
+    'Anda sudah akan mendapatkan lagu-lagu ini dari {album}. Tetap dapatkan edisi ini?',
+  'lumen.music.coveredPromptBody':
+    'Jika dilanjutkan, lagu-lagu yang sama akan diunduh lagi.',
+  'lumen.music.getAnyway': 'Tetap dapatkan',
+  'lumen.music.playAlbum': 'Putar album',
+  'lumen.music.partlyOwned': 'Sebagian ada di koleksi',
+  'lumen.music.moreByArtist': 'Lainnya dari {name}',
+  'lumen.music.more': 'Lainnya',
+  'lumen.music.getting': 'Sedang diproses…',
+  'lumen.music.getSong': 'Dapatkan lagu',
+  'lumen.music.partOwned': '{owned} dari {total} lagu',
+  'lumen.music.getSongOnlyHelp':
+    'Mengunduh lagu ini. Tombolnya berubah menjadi Putar setelah unduhan selesai.',
+  'lumen.music.seeAlbumsAndSongs': 'Lihat album dan lagu',
+  'lumen.music.retryToast': 'Meminta {title} lagi',
+  'lumen.music.retryFailed':
+    'Tidak dapat mengirim ulang permintaan. Coba lagi nanti.',
+  'lumen.common.tryAgain': 'Coba lagi',
+  'lumen.common.cancel': 'Batal',
+  'lumen.music.readMore': 'Baca selengkapnya',
+  'lumen.music.unfollow': 'Berhenti mengikuti',
+  'lumen.music.follow': 'Ikuti',
+  'lumen.music.fromPlaylist': 'Dari {name}',
+  'lumen.music.fromAMix': 'Dari sebuah mix',
+  'lumen.music.playlistRequested': 'Sedang mendapatkan {count} lagu',
+  'lumen.music.playlistRequestFailed': 'Tidak dapat meminta lagu-lagu ini.',
+  'lumen.music.playlistUnavailable': 'Daftar putar ini tidak dapat dimuat',
+  'lumen.music.getAllSongs': 'Dapatkan semua {count} lagu',
+  'lumen.music.getMissingSong': 'Dapatkan lagu yang belum ada',
+  'lumen.music.playInAurral': 'Putar di Aurral',
+  'lumen.music.playlistFilter': 'Tampilkan lagu',
+  'lumen.music.notInLibrary': 'Tidak ada di koleksi',
+  'lumen.music.onTheWay': 'Sedang diproses',
+  'lumen.music.showMoreSongs': 'Tampilkan {count} lagi',
+  'lumen.music.getPlaylistTitleOne': 'Dapatkan 1 lagu?',
+  'lumen.music.getPlaylistTitle': 'Dapatkan {count} lagu?',
+  'lumen.music.getPlaylistSongsBody':
+    'Aurral mengunduh lagu satu per satu. Anda bisa memantau progresnya di Aktivitas.',
+  'lumen.music.getThem': 'Dapatkan',
+  'lumen.music.recommended': 'Rekomendasi untuk Anda',
+  'lumen.music.because': 'Karena Anda punya rilisan dari {artist}',
+  'lumen.music.becauseYouListen': 'Karena Anda mendengarkan {artist}',
+  'lumen.music.playlistsToExplore': 'Playlist untuk dijelajahi',
+  'lumen.music.playlistGenre': 'Genre playlist',
+  'lumen.music.since': 'Sejak {year}',
+  'lumen.music.releaseCount': '{count} rilisan',
+  'lumen.music.ownedAlbumsPartly':
+    'Anda punya {owned} dari {total} album, dengan {partly} album yang belum lengkap',
+  'lumen.music.getMissingReleases': 'Dapatkan {count} rilisan yang belum ada',
+  'lumen.music.getAllReleasesTitle': 'Dapatkan semua rilisan dari {name}?',
+  'lumen.music.getAllPlanBody':
+    'Permintaan akan diajukan untuk {releases} dari {name}.',
+  'lumen.music.aurralOneAfterAnother': 'Aurral mengunduhnya satu per satu.',
+  'lumen.music.oneAlbum': '1 album',
+  'lumen.music.albumCount': '{count} album',
+  'lumen.music.oneSingleOrEp': '1 singel atau EP',
+  'lumen.music.singlesEpsCount': '{count} singel dan EP',
+  'lumen.music.albumsAndSmaller': '{albums} dan {smaller}',
+  'lumen.music.followingToast': 'Mengikuti {name}: rilisan baru akan diunduh',
+  'lumen.music.followingHelp':
+    'Album dan singel baru dari {name} diunduh secara otomatis. Ketuk Mengikuti untuk berhenti.',
+  'lumen.music.followHelp2':
+    'Ikuti untuk mendapatkan album dan singel baru secara otomatis saat dirilis.',
+  'lumen.music.ownedAlbums': 'Anda punya {owned} dari {total} album',
+  'lumen.music.followingLabel': 'Mengikuti',
+  'lumen.music.onAlbumAndMoreReason': 'Ada di {title} dan {count} rilisan lain',
+  'lumen.music.onAlbumReason': 'Ada di {title}',
+  'lumen.music.editionOfReason': 'Edisi lain dari {title}',
+  'lumen.music.promoReason': 'Rilisan promosi',
+  'lumen.music.openRelease': 'Buka {title}',
+  'lumen.music.otherReleases': 'Rekaman live, kompilasi, dan lainnya',
+  'lumen.music.showOtherReleases': 'Tampilkan {count} edisi lain dan singel',
+  'lumen.music.hideOtherReleases': 'Sembunyikan edisi lain dan singel',
+  'lumen.music.otherEditionsTitle': 'Edisi lain dan singel',
+  'lumen.music.hiddenEditions': 'Edisi lain',
+  'lumen.music.hiddenCovered': 'Lagu yang sudah ada di album',
+  'lumen.music.hiddenUnofficial': 'Rilisan promosi dan tidak resmi',
+  'lumen.music.failedNoGoodMatch': 'Tidak ada hasil yang cocok di {sources}',
+  'lumen.music.failedNotFound': 'Tidak ditemukan di {sources}',
+  'lumen.music.getAllFailed': 'Gagal mengajukan permintaan rilisan.',
+  'lumen.music.requestedSongs': 'Sedang mengambil {count} lagu',
+  'lumen.music.requestedReleases': 'Meminta {count} rilisan',
+  'lumen.music.someRequestsFailed': '{count} rilisan tidak dapat diminta.',
+  'lumen.music.getAllPlanFailed':
+    'Tidak dapat menentukan rilisan mana yang perlu diminta. Coba lagi.',
+  'lumen.music.getAllPlanning':
+    'Mencari rilisan yang berisi lagu yang belum Anda miliki…',
+  'lumen.music.skippedCoveredOrUnofficial':
+    '{count} rilisan dilewati: lagunya sudah tercakup atau rilisannya tidak resmi.',
+  'lumen.music.getAllNothingNew':
+    'Tidak ada lagi yang perlu diminta: semua lagu sudah atau akan tersedia.',
+  'lumen.music.oneExtraSong': '1 lagu tambahan',
+  'lumen.music.extraSongsCount': '{count} lagu tambahan',
+  'lumen.music.listOfThree': '{first}, {second}, dan {third}',
+  'lumen.music.unfollowedToast': 'Berhenti mengikuti {name}',
+  'lumen.music.followFailed': 'Tidak dapat mengubah status mengikuti.',
+  'lumen.music.getSinglesEps': 'Minta {count} singel & EP',
+  'lumen.music.getMoreSongs': 'Minta {count} lagu lagi',
+  'lumen.music.artistUnavailable': 'Artis ini tidak dapat dimuat',
+  'lumen.music.unknownArtist': 'Artis tidak dikenal',
+  'lumen.music.allAlbumsOwned': 'Semua album sudah ada di pustaka Anda',
+  'lumen.music.requestingProgress': 'Meminta {done} dari {total}',
+  'lumen.music.everythingHad':
+    'Semua karya {name} sudah ada di pustaka Anda atau sedang diproses.',
+  'lumen.music.artistIncomplete':
+    'Katalog belum mengirimkan data untuk artis ini',
+  'lumen.music.artistIncompleteHelp':
+    'Album dan lagu biasanya muncul dalam satu menit.',
+  'lumen.music.seeAllCount': 'Lihat semua ({count})',
+  'lumen.music.unfollowTitle': 'Berhenti mengikuti {name}?',
+  'lumen.music.unfollowBody':
+    'Rilisan baru tidak akan diunduh lagi. Musik yang sudah Anda miliki tetap ada di pustaka Anda.',
+  'lumen.music.getSongsTitle': 'Minta lebih banyak lagu dari {name}?',
+  'lumen.music.getSinglesTitle': 'Minta singel dan EP dari {name}?',
+  'lumen.music.fansAlsoLike': 'Juga disukai penggemar',
+  'lumen.common.loading': 'Memuat…',
+  'lumen.quickRequest.cancel': 'Batal',
+  'lumen.request.couldNotRequestTitle': 'Tidak dapat meminta {title}.',
+  'lumen.request.failed': 'Permintaan gagal',
+  'lumen.collectors.offTitle': 'Pilihan kolektor tidak diaktifkan di sini',
+  'lumen.collectors.backToMusic': 'Kembali ke Musik',
+  'lumen.playlist.subtitle':
+    'Tempel tautan daftar putar untuk melihat lagu yang sudah Anda miliki dan meminta sisanya. Tautan Deezer langsung terbuka, sedangkan Spotify perlu dihubungkan sekali saja.',
+  'lumen.playlist.connectFirst':
+    'Hubungkan Spotify terlebih dahulu lewat tombol di atas, lalu coba lagi.',
+  'lumen.playlist.linkPlaceholder':
+    'https://www.deezer.com/playlist/… atau Spotify / YouTube',
+  'lumen.servarr.keepAvailabilityInSync': 'Jaga ketersediaan tetap sinkron',
+  'lumen.servarr.musicAndTracks': 'Musik & lagu',
+  'lumen.nav.podcasts': 'Podcast',
+  'lumen.shell.searchPodcasts': 'Cari podcast…',
+  'lumen.shell.searchSongs': 'Cari lagu, album, dan artis…',
+  'lumen.admin.home.general': 'Umum',
+  'lumen.admin.home.requestsDiscovery': 'Permintaan dan penelusuran',
+  'lumen.admin.home.mediaServersReaders': 'Server media dan aplikasi pembaca',
+  'lumen.admin.home.indexersDownloads': 'Indexer dan unduhan',
+  'lumen.admin.home.booksAudiobooksComics': 'Buku, buku audio, dan komik',
+  'lumen.admin.home.softwareGames': 'Perangkat lunak dan gim',
+  'lumen.admin.home.system': 'Sistem',
+  'lumen.tv.monitorFutureSeasons': 'Dapatkan musim baru secara otomatis',
+  'lumen.tv.monitorFutureSeasonsHelp':
+    'Pantau musim mendatang di Sonarr setelah permintaan ini diajukan.',
+  'lumen.bookDetail.quotaLoading': 'Memeriksa kuota permintaan buku…',
+  'lumen.bookDetail.quotaReached': 'Kuota permintaan buku Anda sudah habis.',
+  'lumen.bookDetail.quotaRemaining':
+    'Tersisa {remaining} dari {limit} permintaan buku.',
+  'lumen.bookDetail.quotaPeriod': 'Periode kuota: {days} hari.',
+  'lumen.bookDetail.quotaLoadFailure':
+    'Kuota permintaan buku tidak dapat diperiksa. Coba lagi sebelum mengajukan permintaan.',
+  'lumen.bookDetail.recheckQuota': 'Periksa ulang kuota',
+  'lumen.bulkBooks.requestBibliography': 'Minta semua karya',
+  'lumen.bookDetail.viewRequestFormat': 'Lihat permintaan {format}',
+  'lumen.manageBook.title': 'Kelola buku',
+  'lumen.manageBook.requests': 'Permintaan',
+  'lumen.manageBook.bothFormats': 'Buku digital dan buku audio',
+  'lumen.manageBook.unknownRequester': 'Pemohon tidak diketahui',
+  'lumen.manageBook.viewRequest': 'Lihat permintaan',
+  'lumen.manageBook.noRequests': 'Tidak ada permintaan aktif.',
+  'lumen.manageBook.downloads': 'Unduhan',
+  'lumen.manageBook.downloading': 'Sedang mengunduh',
+  'lumen.manageBook.noDownloads': 'Tidak ada unduhan aktif.',
+  'lumen.manageBook.openEbookService': 'Buka buku digital di Bookshelf',
+  'lumen.manageBook.openAudiobookService': 'Buka buku audio di Bookshelf',
+  'lumen.manageBook.services': 'Layanan',
+  'lumen.manageBook.library': 'Pustaka terverifikasi',
+  'lumen.manageBook.libraryPlan': 'rencana pustaka terverifikasi',
+  'lumen.manageBook.libraryFailed': 'Salinan buku tidak dapat diverifikasi',
+  'lumen.manageBook.retry': 'Periksa lagi',
+  'lumen.manageBook.remove': 'Hapus dari pustaka',
+  'lumen.manageBook.confirmRemove': 'Hapus salinan buku?',
+  'lumen.manageBook.confirmRemoveBody':
+    'Salinan buku yang telah diverifikasi beserta berkasnya akan dihapus secara permanen. Tindakan ini tidak dapat dibatalkan.',
+  'lumen.manageBook.keep': 'Simpan salinan',
+  'lumen.manageBook.removed':
+    'Salinan buku yang telah diverifikasi berhasil dihapus.',
+  'lumen.manageBook.removeFailed':
+    'Salinan buku yang telah diverifikasi tidak dapat dihapus. Perbarui rencana, lalu coba lagi.',
+  'lumen.manageBook.noCopies':
+    'Tidak ditemukan salinan terverifikasi di layanan.',
+  'lumen.manageBook.checking':
+    'Memeriksa layanan buku yang telah dikonfigurasi…',
+  'lumen.manageBook.close': 'Tutup',
+  'lumen.manageMedia.type.book': 'Buku',
+  'lumen.manageMedia.type.music': 'Musik',
+  'lumen.manageMedia.type.comic': 'Komik',
+  'lumen.manageMedia.type.magazine': 'Majalah',
+  'lumen.manageMedia.title.book': 'Kelola buku',
+  'lumen.manageMedia.title.music': 'Kelola musik',
+  'lumen.manageMedia.title.comic': 'Kelola komik',
+  'lumen.manageMedia.title.magazine': 'Kelola majalah',
+  'lumen.manageMedia.openService': 'Buka layanan yang telah dikonfigurasi',
+  'lumen.manageMedia.libraryPlan': 'rencana pustaka terverifikasi',
+  'lumen.manageMedia.libraryFailed': 'Salinan media tidak dapat diverifikasi',
+  'lumen.manageMedia.remove': 'Hapus dari pustaka',
+  'lumen.manageMedia.confirmRemove': 'Hapus salinan {media}?',
+  'lumen.manageMedia.confirmRemoveBody':
+    'Salinan {media} yang terverifikasi beserta filenya akan dihapus secara permanen. Tindakan ini tidak dapat dibatalkan.',
+  'lumen.manageMedia.keep': 'Pertahankan salinan',
+  'lumen.manageMedia.removed':
+    'Salinan {media} yang terverifikasi telah dihapus.',
+  'lumen.manageMedia.removeFailed':
+    'Salinan {media} yang terverifikasi tidak dapat dihapus. Muat ulang rencana, lalu coba lagi.',
+  'lumen.manageMedia.noCopies':
+    'Tidak ada salinan terverifikasi yang ditemukan di layanan.',
+  'lumen.manageMedia.checking':
+    'Memeriksa layanan media yang telah dikonfigurasi…',
+  'lumen.manageMedia.close': 'Tutup',
+  'lumen.manageMedia.deleteRequest': 'Hapus permintaan',
+  'lumen.manageMedia.deleteRequestTitle': 'Hapus entri permintaan?',
+  'lumen.manageMedia.deleteRequestBody':
+    'Proses yang sedang berjalan akan dibatalkan jika memungkinkan, lalu entri permintaan beserta riwayatnya akan dihapus secara permanen.',
+  'lumen.manageMedia.keepRequest': 'Pertahankan permintaan',
+  'lumen.manageMedia.requestDeleted': 'Entri permintaan telah dihapus.',
+  'lumen.manageMedia.requestDeleteFailed':
+    'Entri permintaan ini tidak dapat dihapus.',
+  'lumen.bookRecommendations.seriesPart': '{series} #{position}',
+  'lumen.setup.step.defaults': 'Setelan bawaan untuk pengguna baru',
+  'lumen.setup.libraryCount': '{count} pustaka',
+  'lumen.mediaServerSavedItem.addButton': 'Tambahkan ke {list} di {server}',
+  'lumen.mediaServerSavedItem.addLabel':
+    'Tambahkan {title} ke {list} di {server}',
+  'lumen.mediaServerSavedItem.added': 'Ditambahkan ke {list} di {server}',
+  'lumen.mediaServerSavedItem.changeNotConfirmed':
+    'Perubahan yang disimpan tidak dapat dikonfirmasi.',
+  'lumen.mediaServerSavedItem.favorites': 'Favorit',
+  'lumen.mediaServerSavedItem.linkAccount': 'Tautkan akun {server}',
+  'lumen.mediaServerSavedItem.linkHelp':
+    'Tautkan akun {server} Anda sendiri sebelum menyimpan serial ini.',
+  'lumen.mediaServerSavedItem.loadFailed':
+    'Status penyimpanan di {server} tidak dapat dimuat.',
+  'lumen.mediaServerSavedItem.loadingButton': 'Memuat {list}…',
+  'lumen.mediaServerSavedItem.loadingLabel': 'Memuat {list} dari {server}',
+  'lumen.mediaServerSavedItem.missingHelp':
+    'Serial ini tidak ada di katalog {server} yang dapat Anda akses.',
+  'lumen.mediaServerSavedItem.notInCatalog':
+    'Tidak ada di katalog {server} yang dapat Anda akses.',
+  'lumen.mediaServerSavedItem.removeButton': 'Hapus dari {list} di {server}',
+  'lumen.mediaServerSavedItem.removeLabel':
+    'Hapus {title} dari {list} di {server}',
+  'lumen.mediaServerSavedItem.removed': 'Dihapus dari {list} di {server}',
+  'lumen.mediaServerSavedItem.retryBeforeChange':
+    'Status tersimpan di {server} tidak dapat dikonfirmasi. Periksa lagi sebelum mengubahnya.',
+  'lumen.mediaServerSavedItem.retryButton': 'Periksa lagi status tersimpan',
+  'lumen.mediaServerSavedItem.retryHelp':
+    'Pemeriksaan ulang hanya membaca status tersimpan saat ini, tanpa mengulangi tindakan tambah atau hapus.',
+  'lumen.mediaServerSavedItem.retryLabel':
+    'Periksa lagi status {list} di {server}',
+  'lumen.mediaServerSavedItem.saveHelp':
+    'Simpan seluruh serial ini ke {list} Anda di {server}. Ini tidak mengubah daftar tontonan Anda di SeerrNG atau status permintaan Anda.',
+  'lumen.mediaServerSavedItem.unavailableButton': '{list} tidak tersedia',
+  'lumen.mediaServerSavedItem.unavailableLabel':
+    '{list} di {server} tidak tersedia',
+  'lumen.mediaServerSavedItem.updateFailed':
+    'Status tersimpan di {server} tidak dapat diperbarui.',
+  'lumen.mediaServerSavedItem.verifyFailed':
+    'Status tersimpan tidak dapat diverifikasi.',
+  'lumen.mediaServerSavedItem.watchlist': 'Daftar tontonan',
+  'lumen.readerDelivery.browseIn': 'Jelajahi {library} di {service}',
+  'lumen.readerDelivery.ebooks': 'Buku digital',
+  'lumen.readerDelivery.audiobooks': 'Buku audio',
+  'lumen.readerDelivery.comics': 'Komik',
+  'lumen.readerDelivery.magazinePdfs': 'Majalah PDF',
+  'lumen.category.disabledForServer': '{category} dinonaktifkan di server ini.',
+  'lumen.settings.confirmFailed':
+    'Server menerima perubahan, tetapi Lumen tidak dapat memastikan perubahan itu sudah tersimpan. Biarkan formulir ini tetap terbuka, lalu coba lagi.',
+  'components.Common.available': 'Tersedia',
+  'lumen.music.allSongs': 'Semua {count} lagu',
+  'lumen.detail.discoverNavigation': 'Judul lain dari Temukan',
+  'lumen.videoRating.showAll': 'Tampilkan semua {count} penilaian',
+  'lumen.status.hdAnd4k': 'HD + 4K',
+  'lumen.detail.showAllCount': 'Tampilkan semua ({count})',
+  'lumen.detail.cast': 'Pemeran',
+  'lumen.detail.fullCastCrew': 'Daftar lengkap pemeran & kru',
+  'lumen.detail.allDetails': 'Semua detail',
+  'lumen.detail.fewerDetails': 'Ringkas detail',
+  'lumen.movie.fact.release': 'Rilis',
+  'lumen.movie.fact.studio': 'Studio',
+  'lumen.detail.castCrew': 'Pemeran & kru',
+  'lumen.detail.details': 'Detail',
+  'lumen.music.creditsDetails': 'Kredit & detail',
+  'lumen.me.libraryTools': 'Pustaka & alat',
+  'lumen.admin.home.mediaServices': 'Layanan media',
+  'lumen.detail.allEditions': 'Semua {count} edisi',
+  'lumen.detail.showFewer': 'Tampilkan lebih sedikit',
+  'lumen.bookDetail.allNarrations': 'Semua {count} narasi',
+  'lumen.bookDetail.edition': 'Edisi',
+  'lumen.bookDetail.ebookEpub': 'Buku digital · EPUB',
+  'lumen.bookDetail.pageCount': '{count} halaman',
+  'lumen.search.suggest.queries': 'Kata kunci pencarian',
+  'lumen.search.suggest.recent': 'Terbaru',
+  'lumen.search.suggest.people': 'Tokoh',
+  'lumen.search.suggest.titles': 'Judul',
+  'lumen.search.suggest.didYouMean': 'Mungkin maksud Anda',
+  'lumen.search.suggest.owned': 'Ada di pustaka',
+  'lumen.search.suggest.label': 'Saran pencarian',
+  'lumen.search.suggest.artists': 'Artis',
+  'lumen.search.suggest.albums': 'Album',
+  'lumen.search.suggest.songs': 'Lagu',
+  'lumen.search.suggest.shows': 'Acara',
+  'lumen.search.top.heading': 'Hasil teratas',
+  'lumen.search.top.person': 'Tokoh',
+  'lumen.search.top.series': 'Serial',
+  'lumen.search.top.movie': 'Film',
+  'lumen.search.top.openSeason': 'Buka musim {season}',
+  'lumen.search.top.matches': 'Hasil yang cocok',
+  'lumen.search.top.knownFor': 'Dikenal lewat',
+  'lumen.search.showingResultsFor': 'Menampilkan hasil untuk {term}',
+  'lumen.search.didYouMean': 'Mungkin maksud Anda',
+  'lumen.search.source.video': 'Film & TV',
+  'lumen.search.source.music': 'Musik',
+  'lumen.search.source.authors': 'Penulis',
+  'lumen.search.source.magazines': 'Majalah',
+  'lumen.search.section.podcasts': 'Podcast',
+  'lumen.search.source.podcasts': 'Podcast',
+  'lumen.member.adminOnlyTitle': 'Halaman ini khusus admin',
+  'lumen.member.adminOnlyBody':
+    'Hanya admin Anda yang bisa membukanya. Semua fitur yang bisa Anda gunakan ada di Temukan, Cari, Permintaan, dan Anda.',
+  'lumen.member.notAvailable':
+    'Fitur ini tidak tersedia di server ini. Hubungi admin Anda.',
+  'lumen.member.askAdmin': 'Hubungi admin jika Anda menginginkannya.',
+  'lumen.bookRecommendations.memberUnavailable':
+    'Rekomendasi buku belum disiapkan untuk akun Anda. Hubungi admin Anda.',
+  'lumen.request.undo': 'Urungkan',
+  'lumen.request.undone': 'Permintaan dibatalkan.',
+  'lumen.request.undoFailed':
+    'Permintaan tidak bisa dibatalkan dari sini. Anda bisa membatalkannya di Permintaan.',
+  'lumen.request.confirmMovieTitle': 'Minta {title}?',
+  'lumen.request.confirmMovieBody': 'Film akan langsung diunduh.',
+  'lumen.request.notNow': 'Nanti saja',
+  'lumen.detail.thisMovie': 'film ini',
+  'lumen.tv.alsoGetNewSeasons': 'Unduh juga musim baru saat tayang',
+  'lumen.tv.notAiredYet': 'Belum tayang',
+  'lumen.tv.nextEpisodes.one':
+    'Mengunduh episode berikutnya saat Anda menonton',
+  'lumen.tv.nextEpisodes.many':
+    'Mengunduh {count} episode berikutnya saat Anda menonton',
+  'lumen.requests.row.nextEpisode':
+    'Episode berikutnya diunduh saat Anda menonton',
+  'lumen.requests.row.episodesAhead':
+    'Selalu menyiapkan {count} episode berikutnya saat Anda menonton',
+  'lumen.bulkBooks.inLibrary': 'Ada di pustaka',
+  'lumen.bulkBooks.requested': 'Sudah diminta',
+  'lumen.bulkBooks.failedEarlier': 'Permintaan gagal',
+  'lumen.bulkBooks.blocked': 'Tidak bisa diminta',
+  'lumen.bulkBooks.outcome.created': 'Sudah diminta',
+  'lumen.bulkBooks.outcome.inLibrary': 'Sudah ada di pustaka',
+  'lumen.bulkBooks.outcome.alreadyRequested': 'Sudah pernah diminta',
+  'lumen.bulkBooks.outcome.failedRequest': 'Permintaan Anda sebelumnya gagal',
+  'lumen.bulkBooks.outcome.blocklisted': 'Tidak bisa diminta',
+  'lumen.bulkBooks.outcome.editionUnavailable':
+    'Versi dengan narator itu tidak tersedia. Coba pilih “Narator bahasa Inggris mana saja”.',
+  'lumen.bulkBooks.outcome.quota': 'Melebihi batas permintaan Anda',
+  'lumen.bulkBooks.outcome.notAllowed': 'Akun Anda tidak bisa meminta buku ini',
+  'lumen.bulkBooks.outcome.unavailable':
+    'Buku ini tidak bisa diminta. Coba lagi nanti.',
+  'lumen.bulkBooks.retryFailed': 'Tidak bisa mencoba lagi untuk buku ini',
+  'lumen.bulkBooks.retrying': 'Sedang mencoba lagi',
+  'lumen.bulkBooks.retry': 'Coba lagi',
+  'lumen.bulkBooks.narrator': 'Narator',
+  'lumen.bulkBooks.anyNarrator': 'Narator bahasa Inggris mana saja',
+  'lumen.bulkBooks.sameNarrator': 'Narator yang sama untuk seluruh seri',
+  'lumen.bulkBooks.narratorCoverage':
+    '{narrator} · {covered} dari {total} buku',
+  'lumen.bulkBooks.sameNarratorHelp':
+    'Buku yang tidak dibacakan narator ini akan menggunakan narator bahasa Inggris lain.',
+  'lumen.cards.bookRetrying': 'Sedang meminta ulang {title} · {format}',
+  'lumen.cards.retryFailed': 'Tidak bisa mengirim ulang permintaan ini',
+  'lumen.cards.retryInstead':
+    'Permintaan Anda sebelumnya untuk {title} gagal. Pilih Coba lagi untuk mengirim ulang permintaan.',
+  'lumen.cards.retryBookLabel': 'Minta ulang {title} ({format})',
+  'lumen.cards.retry': 'Coba lagi',
+  'lumen.bookDetail.retryInstead':
+    'Permintaan Anda sebelumnya untuk buku ini gagal. Pilih Coba lagi untuk mengirim ulang permintaan.',
+  'lumen.bookDetail.retrying': 'Sedang meminta ulang {title}',
+  'lumen.bookDetail.retryFailed': 'Tidak bisa mengirim ulang permintaan ini',
+  'lumen.bookDetail.askForBookAccess': 'Minta akses buku kepada admin',
+  'lumen.bookDetail.retryRequest': 'Kirim ulang permintaan',
+  'lumen.bulkBooks.retryTitle': 'Coba lagi: {title}',
+  'lumen.bulkBooks.outcome.editionUnavailableEbook':
+    'Edisi itu tidak bisa diminta.',
+  'lumen.requests.row.queuedDetail':
+    'Unduhan masuk antrean dan akan segera dimulai.',
+  'lumen.member.notOnAccount':
+    'Fitur ini tidak tersedia di akun Anda. Hubungi admin.',
+  'lumen.collectors.unavailableMember':
+    'Hubungi admin jika Anda ingin fitur tersebut diaktifkan.',
+  'lumen.swipe.turnedOff': 'Geser dinonaktifkan di server ini. Hubungi admin.',
+  'lumen.requestHistory.downloads.one': '{count} unduhan',
+  'lumen.requestHistory.downloads.two': '{count} unduhan',
+  'lumen.requestHistory.downloads.few': '{count} unduhan',
+  'lumen.requestHistory.downloads.many': '{count} unduhan',
+  'lumen.requestHistory.downloads.other': '{count} unduhan',
+  'lumen.requestFiles.notOffered':
+    'Unduhan tidak tersedia di server ini. Anda tetap bisa menonton, membaca, atau mendengarkan media di pustaka.',
+  'lumen.requestFiles.otherRequest':
+    'Judul ini ada di pustaka berkat permintaan orang lain. Anda hanya bisa mengunduh judul yang Anda minta sendiri, jadi tidak ada yang bisa diunduh di sini.',
+  'lumen.detail.thisSeries': 'serial ini',
+  'lumen.requests.row.searchingDetail':
+    'Sedang mencari salinan yang bisa diunduh.',
+  'lumen.requests.row.searchingDelayedDetail':
+    'Belum ada salinan yang ditemukan. Pencarian berlanjut secara otomatis — rilisan baru bisa memerlukan waktu berhari-hari atau berminggu-minggu.',
+  'lumen.requests.row.searchingLongDelayedDetail':
+    'Belum ada salinan yang ditemukan. Pencarian berlanjut secara otomatis — rilisan baru bisa memerlukan waktu berhari-hari atau berminggu-minggu. Jika sudah menunggu selama ini, Anda bisa menghubungi admin.',
+  'lumen.request.confirmSeasonTitle': 'Minta musim {season} dari {title}?',
+  'lumen.request.confirmAllSeasonsTitle':
+    'Minta semua {count} musim dari {title}?',
+  'lumen.request.confirmSeasonRangeTitle':
+    'Minta musim {start}-{end} dari {title}?',
+  'lumen.request.confirmSeasonsListTitle':
+    'Minta musim {seasons} dari {title}?',
+  'lumen.bookDetail.allNarrationsSearchingLong':
+    'Semua versi narasi yang bisa diminta sudah diminta, tetapi belum ada salinan yang ditemukan.',
+  'lumen.search.top.author': 'Penulis',
+  'lumen.bulkBooks.selectedOfTotal': '{selected} dari {total} dipilih',
+  'lumen.bulkBooks.limitReached': 'Maksimal {limit} pilihan sekaligus.',
+  'lumen.bookDetail.hardcover': 'Sampul keras',
+  'lumen.me.resetPreferencesListHelp':
+    'Pengaturan berikut akan dikembalikan ke nilai bawaan:',
+  'lumen.account.resetThemeOverridesQuestion': 'Hapus penyesuaian tema?',
+  'lumen.account.resetThemeOverridesConfirmHelp':
+    'Pengaturan berikut akan dikembalikan ke nilai bawaan:',
+  'lumen.managedMediaCategories.restoreQuestion':
+    'Pulihkan setelan bawaan server?',
+  'lumen.managedMediaCategories.restoreConfirmHelp':
+    'Pengaturan berikut akan dikembalikan ke nilai bawaan:',
+  'lumen.permission.manageSettingsHelp':
+    'Tidak memberikan akses ke pengaturan server, yang memerlukan hak Admin.',
+  'lumen.settingsSearch.placeholder': 'Cari pengaturan…',
+  'lumen.settingsSearch.suggestions': 'Saran pengaturan',
+  'lumen.settingsSearch.matches': 'Pengaturan',
+  'lumen.settingsSearch.lookingFor': 'Mencari',
+  'lumen.settingsSearch.noMatches': 'Tidak ada pengaturan yang cocok.',
+  'lumen.settingsSearch.clearRecent': 'Hapus',
+  'lumen.settingsSearch.section.overviewSetup': 'Ringkasan & penyiapan',
+  'lumen.settingsSearch.section.peopleAccess': 'Pengguna & akses',
+  'lumen.settingsSearch.section.requestsCategories': 'Permintaan & kategori',
+  'lumen.settingsSearch.section.mediaServersPlayers': 'Server & pemutar media',
+  'lumen.settingsSearch.section.appsServices': 'Aplikasi & layanan',
+  'lumen.settingsSearch.section.downloadsIndexers': 'Unduhan & indexer',
+  'lumen.settingsSearch.section.discoveryMetadata': 'Penjelajahan & metadata',
+  'lumen.settingsSearch.section.memberExperience': 'Pengalaman anggota',
+  'lumen.settingsSearch.section.notifications': 'Notifikasi',
+  'lumen.settingsSearch.section.system': 'Sistem',
+  'lumen.settingsSearch.section.account': 'Akun',
+  'lumen.settingsSearch.section.lookLanguage': 'Tampilan & bahasa',
+  'lumen.settingsSearch.section.requests': 'Permintaan',
+  'lumen.settingsSearch.section.linkedAccounts': 'Akun tertaut',
+  'lumen.settingsSearch.section.playback': 'Pemutaran',
+  'lumen.settingsSearch.section.privacy': 'Privasi',
+  'lumen.settingsSearch.title.you-preferred-language-overrides':
+    'Bahasa pilihan per media',
+  'lumen.settingsSearch.title.you-watchlist-sync':
+    'Permintaan otomatis dari daftar tontonan',
+  'lumen.settingsSearch.title.you-notification-discord': 'Notifikasi Discord',
+  'lumen.settingsSearch.title.you-notification-telegram': 'Notifikasi Telegram',
+  'lumen.settingsSearch.title.you-notification-pushbullet':
+    'Notifikasi Pushbullet',
+  'lumen.settingsSearch.title.you-notification-pushover': 'Notifikasi Pushover',
+  'lumen.settingsSearch.title.you-link-media-server':
+    'Tautkan akun server media',
+  'lumen.settingsSearch.title.you-media-server-info': 'Server media terhubung',
+  'lumen.settingsSearch.title.admin-user-actions':
+    'Impor atau buat pengguna lokal',
+  'lumen.settingsSearch.title.admin-lumen-discover-rows':
+    'Baris bawaan di Temukan',
+  'lumen.settingsSearch.title.admin-lumen-config-json':
+    'Ekspor & impor lumen-config.json',
+  'lumen.settingsSearch.title.admin-notifications-email':
+    'Notifikasi email dari server',
+  'lumen.settingsSearch.title.admin-notifications-discord':
+    'Notifikasi Discord dari server',
+  'lumen.settingsSearch.title.admin-notifications-slack':
+    'Notifikasi Slack dari server',
+  'lumen.settingsSearch.title.admin-notifications-telegram':
+    'Notifikasi Telegram dari server',
+  'lumen.settingsSearch.title.admin-notifications-pushbullet':
+    'Notifikasi Pushbullet dari server',
+  'lumen.settingsSearch.title.admin-notifications-pushover':
+    'Notifikasi Pushover dari server',
+  'lumen.settingsSearch.title.admin-notifications-gotify':
+    'Notifikasi Gotify dari server',
+  'lumen.settingsSearch.title.admin-notifications-ntfy':
+    'Notifikasi ntfy dari server',
+  'lumen.settingsSearch.title.admin-notifications-webhook':
+    'Notifikasi webhook dari server',
+  'lumen.settingsSearch.title.admin-notifications-webpush':
+    'Notifikasi Web Push dari server',
+  'lumen.settingsSearch.help.you-my-profile':
+    'Lihat profil rumah tangga, batas permintaan, dan aktivitas pemutaran terbaru Anda.',
+  'lumen.settingsSearch.help.you-account-settings':
+    'Buka halaman profil lengkap, bahasa, folder permintaan, dan kata sandi akun Anda.',
+  'lumen.settingsSearch.help.you-display-name':
+    'Ubah nama tampilan yang muncul di profil dan permintaan Anda.',
+  'lumen.settingsSearch.help.you-email':
+    'Perbarui alamat email yang terhubung dengan akun lokal Anda.',
+  'lumen.settingsSearch.help.you-theme':
+    'Atur tema Lumen ke Gelap, Terang, atau ikuti tema perangkat Anda.',
+  'lumen.settingsSearch.help.you-card-title-view':
+    'Pilih apakah judul pada kartu poster selalu terlihat atau hanya saat kursor diarahkan ke kartu.',
+  'lumen.settingsSearch.help.you-display-language':
+    'Pilih bahasa untuk menu, tombol, dan pesan di seluruh Lumen.',
+  'lumen.settingsSearch.help.you-metadata-language':
+    'Ganti kode bahasa metadata yang digunakan untuk deskripsi media.',
+  'lumen.settingsSearch.help.you-regional-format':
+    'Tetapkan kode negara dua huruf untuk format tanggal dan angka Anda.',
+  'lumen.settingsSearch.help.you-discover-region':
+    'Filter baris di Temukan berdasarkan rilisan di negara atau wilayah tertentu.',
+  'lumen.settingsSearch.help.you-streaming-region':
+    'Pilih negara yang dijadikan acuan untuk menampilkan layanan streaming yang menyediakan judul.',
+  'lumen.settingsSearch.help.you-discover-language':
+    'Filter judul di Temukan berdasarkan bahasa lisan aslinya.',
+  'lumen.settingsSearch.help.you-preferred-language-all':
+    'Tetapkan bahasa pilihan utama untuk judul dan deskripsi.',
+  'lumen.settingsSearch.help.you-preferred-language-overrides':
+    'Atur bahasa metadata pilihan secara terpisah untuk film, serial, musik, atau buku.',
+  'lumen.settingsSearch.help.you-card-titles-detail':
+    'Atur tampilan judul pada poster secara terpisah untuk film, serial, album, dan buku.',
+  'lumen.settingsSearch.help.you-book-home-sections':
+    'Pilih dan atur urutan baris buku dan buku audio yang ditampilkan di Temukan.',
+  'lumen.settingsSearch.help.you-discover-rows':
+    'Tampilkan atau sembunyikan setiap rak di halaman utama Temukan.',
+  'lumen.settingsSearch.help.you-reset-preferences':
+    'Kembalikan pengaturan tema, pemutaran, permintaan, dan baris Temukan di Lumen ke pengaturan bawaan.',
+  'lumen.settingsSearch.help.you-advanced-theme-overrides':
+    'Sesuaikan warna tema untuk tiap token CSS atau terapkan salah satu preset tema bawaan.',
+  'lumen.settingsSearch.help.you-quick-request':
+    'Tampilkan tombol permintaan cepat langsung pada poster media tanpa perlu membuka halaman detail.',
+  'lumen.settingsSearch.help.you-whole-series':
+    'Secara bawaan, minta semua musim serial TV sekaligus tanpa harus memilihnya satu per satu.',
+  'lumen.settingsSearch.help.you-narrator-choice':
+    'Tampilkan pilihan narator saat Anda meminta buku audio.',
+  'lumen.settingsSearch.help.you-request-options':
+    'Tanyakan server, profil kualitas, dan folder akar yang akan digunakan untuk permintaan cepat.',
+  'lumen.settingsSearch.help.you-show-books':
+    'Sertakan buku dan buku audio di Temukan dan hasil pencarian Lumen.',
+  'lumen.settingsSearch.help.you-request-limits':
+    'Periksa sisa kuota permintaan film, serial TV, dan buku untuk periode saat ini.',
+  'lumen.settingsSearch.help.you-streaming-subscriptions':
+    'Pilih layanan streaming yang sudah Anda langgani sebagai acuan aturan ketersediaan untuk permintaan.',
+  'lumen.settingsSearch.help.you-request-root-folders':
+    'Pilih folder akar tujuan yang Anda inginkan untuk masing-masing layanan media.',
+  'lumen.settingsSearch.help.you-import-lists':
+    'Hubungkan daftar tontonan IMDb, rak Goodreads, atau daftar Hardcover untuk meminta judul secara otomatis.',
+  'lumen.settingsSearch.help.you-watchlist-sync':
+    'Minta secara otomatis film, serial, musik, buku, komik, atau majalah yang Anda tambahkan ke daftar tontonan.',
+  'lumen.settingsSearch.help.you-tv-watch-gate':
+    'Atur apakah Anda harus menuntaskan musim sebelumnya sebelum menonton musim berikutnya.',
+  'lumen.settingsSearch.help.you-tv-episode-queue':
+    'Atur berapa banyak episode berikutnya yang otomatis disiapkan dalam antrean saat menonton serial TV.',
+  'lumen.settingsSearch.help.you-notifications':
+    'Pilih notifikasi pribadi yang ingin Anda terima dan atur saluran pengirimannya.',
+  'lumen.settingsSearch.help.you-notification-email':
+    'Pilih peristiwa terkait permintaan dan media yang memicu notifikasi email.',
+  'lumen.settingsSearch.help.you-notification-openpgp':
+    'Tambahkan kunci publik OpenPGP untuk mengenkripsi email notifikasi yang dikirim.',
+  'lumen.settingsSearch.help.you-notification-discord':
+    'Atur ID pengguna Discord Anda untuk penyebutan dan pilih peristiwa yang memicu notifikasi.',
+  'lumen.settingsSearch.help.you-notification-telegram':
+    'Hubungkan ID chat Telegram Anda dan pilih notifikasi yang akan dikirim.',
+  'lumen.settingsSearch.help.you-notification-pushbullet':
+    'Masukkan token akses Pushbullet Anda dan pilih peristiwa yang memicu notifikasi.',
+  'lumen.settingsSearch.help.you-notification-pushover':
+    'Atur kunci Pushover, suara notifikasi, dan peristiwa yang memicu notifikasi.',
+  'lumen.settingsSearch.help.you-notification-webpush':
+    'Aktifkan langganan Web Push untuk browser ini dan kelola perangkat yang menerima notifikasi.',
+  'lumen.settingsSearch.help.you-linked-accounts':
+    'Lihat atau putuskan tautan ke penyedia eksternal dan akun server media yang digunakan untuk masuk.',
+  'lumen.settingsSearch.help.you-link-media-server':
+    'Hubungkan akun Plex atau Jellyfin ke profil ini untuk menggunakan masuk tunggal.',
+  'lumen.settingsSearch.help.you-link-identity-provider':
+    'Tautkan penyedia identitas OpenID Connect ke akun Anda.',
+  'lumen.settingsSearch.help.you-tracking-accounts':
+    'Hubungkan Trakt, AniList, atau Simkl untuk menyinkronkan riwayat tontonan dan penilaian di Temukan.',
+  'lumen.settingsSearch.help.you-music-player':
+    'Pilih aplikasi yang dibuka saat Anda menekan Putar pada lagu atau album.',
+  'lumen.settingsSearch.help.you-music-previews':
+    'Aktifkan cuplikan audio singkat untuk didengarkan sebelum meminta album musik.',
+  'lumen.settingsSearch.help.you-library-tools':
+    'Tautan cepat ke Media saya, Daftar tontonan, Kalender, Unduhan, dan Masalah.',
+  'lumen.settingsSearch.help.you-password':
+    'Atur atau ubah kata sandi untuk masuk ke akun lokal SeerrNG Anda.',
+  'lumen.settingsSearch.help.you-client-tokens':
+    'Buat token API pribadi dengan izin terbatas untuk aplikasi pendamping atau skrip.',
+  'lumen.settingsSearch.help.you-saved-client-tokens':
+    'Tinjau token klien yang aktif dan cabut token yang tidak lagi Anda percayai.',
+  'lumen.settingsSearch.help.you-permissions-view':
+    'Lihat izin yang diberikan administrator kepada akun Anda.',
+  'lumen.settingsSearch.help.you-maturity-controls':
+    'Atur batas rating konten dan akses ke konten dewasa untuk akun ini.',
+  'lumen.settingsSearch.help.you-media-server-info':
+    'Lihat instans server media yang dikonfigurasi untuk akun Anda.',
+  'lumen.settingsSearch.help.admin-setup-guide':
+    'Ikuti panduan langkah demi langkah untuk menyiapkan server media, pustaka, klien unduhan, dan layanan.',
+  'lumen.settingsSearch.help.admin-general':
+    'Atur judul instans, URL publik, metode masuk, dan pengaturan bawaan antarmuka.',
+  'lumen.settingsSearch.help.admin-application-title':
+    'Atur judul server yang ditampilkan pada judul halaman, email, dan bagian header.',
+  'lumen.settingsSearch.help.admin-application-url':
+    'Atur URL dasar publik yang digunakan di email, undangan, dan tautan notifikasi.',
+  'lumen.settingsSearch.help.admin-youtube-url':
+    'Arahkan tautan cuplikan melalui URL antarmuka Invidious atau YouTube yang Anda hosting sendiri.',
+  'lumen.settingsSearch.help.admin-default-interface':
+    'Pilih antarmuka yang pertama kali dilihat pengunjung: SeerrNG lengkap, Lumen bawaan, atau Lumen mandiri.',
+  'lumen.settingsSearch.help.admin-enforce-default-frontend':
+    'Alihkan semua pengunjung ke antarmuka bawaan yang telah dipilih tanpa mengizinkan mereka beralih.',
+  'lumen.settingsSearch.help.admin-lock-lumen-non-admins':
+    'Alihkan pengunjung yang belum masuk dan pengguna nonadministrator dari halaman SeerrNG klasik ke Lumen bawaan, lalu sembunyikan tautan SeerrNG di halaman masuk.',
+  'lumen.settingsSearch.help.admin-other-users-availability':
+    'Tentukan apakah anggota dapat melihat ketersediaan judul yang diminta oleh akun lain.',
+  'lumen.settingsSearch.help.admin-cache-images':
+    'Layani poster dan avatar TMDB melalui server SeerrNG dan simpan salinannya di cache lokal.',
+  'lumen.settingsSearch.help.admin-version-check':
+    'Periksa rilis di GitHub secara berkala untuk mencari versi SeerrNG yang lebih baru.',
+  'lumen.settingsSearch.help.admin-api-key':
+    'Lihat, salin, atau buat ulang kunci API tingkat server yang digunakan oleh alat otomatisasi.',
+  'lumen.settingsSearch.help.admin-spotify-import':
+    'Atur kredensial klien Spotify agar pengguna dapat mengimpor daftar putar dan album Spotify.',
+  'lumen.settingsSearch.help.admin-download-path-mappings':
+    'Petakan jalur pustaka Radarr, Sonarr, Lidarr, atau Bookshelf di server lain ke titik kait lokal baca-saja.',
+  'lumen.settingsSearch.help.admin-users':
+    'Jelajahi akun, ubah izin, kuota, dan kategori tiap pengguna, atau hapus pengguna.',
+  'lumen.settingsSearch.help.admin-user-actions':
+    'Impor pengguna langsung dari server media Anda atau buat akun lokal dengan email dan kata sandi.',
+  'lumen.settingsSearch.help.admin-default-permissions':
+    'Atur mask izin bawaan untuk akun pengguna yang baru dibuat atau diimpor.',
+  'lumen.settingsSearch.help.admin-local-login':
+    'Izinkan pengguna masuk dengan email atau nama pengguna dan kata sandi SeerrNG.',
+  'lumen.settingsSearch.help.admin-media-server-login':
+    'Izinkan pengguna masuk dengan kredensial Plex, Jellyfin, atau Emby.',
+  'lumen.settingsSearch.help.admin-new-plex-login':
+    'Buat akun secara otomatis saat teman di server Plex masuk untuk pertama kalinya.',
+  'lumen.settingsSearch.help.admin-jellyfin-quick-connect':
+    'Wajibkan pengguna Jellyfin masuk dengan kode Quick Connect, bukan kata sandi.',
+  'lumen.settingsSearch.help.admin-restrict-admin-signin':
+    'Batasi akses masuk administrator ke subnet LAN tepercaya atau rentang CIDR VPN.',
+  'lumen.settingsSearch.help.admin-allowed-admin-networks':
+    'Cantumkan alamat IP dan rentang CIDR yang diizinkan untuk akses masuk administrator.',
+  'lumen.settingsSearch.help.admin-age-gate':
+    'Sembunyikan konten dewasa dan judul dengan rating usia dewasa di sisi server untuk akun yang dibatasi.',
+  'lumen.settingsSearch.help.admin-age-gate-default':
+    'Terapkan pembatasan usia secara otomatis pada akun yang tidak memiliki pengaturan khusus.',
+  'lumen.settingsSearch.help.admin-age-gate-country':
+    'Pilih negara yang lembaga klasifikasinya digunakan untuk menentukan rating usia film dan serial TV.',
+  'lumen.settingsSearch.help.admin-request-defaults':
+    'Atur aturan permintaan untuk seluruh instans, termasuk 4K, musim tertentu, episode spesial, dan syarat menonton.',
+  'lumen.settingsSearch.help.admin-4k-requests':
+    'Aktifkan atau nonaktifkan permintaan film dan serial 4K untuk seluruh instans.',
+  'lumen.settingsSearch.help.admin-partial-requests':
+    'Izinkan pengguna meminta musim tertentu tanpa harus meminta seluruh serial TV.',
+  'lumen.settingsSearch.help.admin-special-episodes':
+    'Izinkan pengguna meminta episode spesial di Musim 0 selain musim reguler serial TV.',
+  'lumen.settingsSearch.help.admin-track-episode-availability':
+    'Lacak status ketersediaan tiap episode yang disinkronkan dari server media Anda.',
+  'lumen.settingsSearch.help.admin-tv-watch-gate-global':
+    'Wajibkan pengguna menuntaskan musim sebelumnya sebelum meminta musim berikutnya dari serial yang sama.',
+  'lumen.settingsSearch.help.admin-person-bulk-requests':
+    'Izinkan pengguna meminta semua film dalam filmografi seseorang sekaligus.',
+  'lumen.settingsSearch.help.admin-default-quotas':
+    'Tetapkan batas permintaan dan periode penghitungan bergulir dalam hari untuk tiap jenis media di seluruh instans.',
+  'lumen.settingsSearch.help.admin-available-categories':
+    'Aktifkan atau nonaktifkan kategori film, TV, musik, buku, komik, majalah, dewasa, atau perangkat lunak untuk seluruh instans.',
+  'lumen.settingsSearch.help.admin-default-user-categories':
+    'Pilih kategori media yang otomatis aktif untuk pengguna baru.',
+  'lumen.settingsSearch.help.admin-override-rules':
+    'Arahkan permintaan yang memenuhi aturan ke profil dan folder tertentu di Radarr, Sonarr, Lidarr, atau Bookshelf.',
+  'lumen.settingsSearch.help.admin-media-libraries':
+    'Atur koneksi ke Plex, Jellyfin, atau Emby dan pilih pustaka yang akan dipindai.',
+  'lumen.settingsSearch.help.admin-full-library-scan':
+    'Mulai atau batalkan pemindaian menyeluruh untuk memeriksa ketersediaan media di semua pustaka server media yang aktif.',
+  'lumen.settingsSearch.help.admin-jellystat':
+    'Hubungkan Jellystat untuk menampilkan statistik pemutaran dan riwayat tontonan dari Jellyfin dan Emby.',
+  'lumen.settingsSearch.help.admin-navidrome':
+    'Hubungkan Navidrome untuk menyinkronkan ketersediaan musik di pustaka dan data pemutaran.',
+  'lumen.settingsSearch.help.admin-audiobookshelf':
+    'Hubungkan Audiobookshelf untuk menyinkronkan pustaka buku dan buku audio serta menyediakan tautan pemutaran.',
+  'lumen.settingsSearch.help.admin-kavita':
+    'Hubungkan Kavita untuk menyinkronkan buku, manga, komik, dan majalah di pustaka Anda.',
+  'lumen.settingsSearch.help.admin-readmeabook':
+    'Hubungkan ReadMeABook untuk memantau ketersediaan atau mengajukan permintaan buku audio.',
+  'lumen.settingsSearch.help.admin-reader-delivery':
+    'Hubungkan instans Grimmory atau Bookorbit dan kelola rak bacaan Kobo atau OPDS.',
+  'lumen.settingsSearch.help.admin-managed-shelves':
+    'Periksa dan hapus koleksi Kobo terkelola serta rak untuk pengiriman ke perangkat baca.',
+  'lumen.settingsSearch.help.admin-library-migration':
+    'Pratinjau dan pindahkan file buku atau buku audio dengan aman antar folder akar BookshelfNG.',
+  'lumen.settingsSearch.help.admin-radarr':
+    'Atur instans Radarr untuk otomatisasi film standar dan 4K.',
+  'lumen.settingsSearch.help.admin-sonarr':
+    'Atur instans Sonarr untuk otomatisasi serial TV dan anime.',
+  'lumen.settingsSearch.help.admin-lidarr':
+    'Atur instans Lidarr untuk otomatisasi album dan musik.',
+  'lumen.settingsSearch.help.admin-aurral':
+    'Atur koneksi Aurral untuk lagu, daftar putar, dan pemutaran di peramban.',
+  'lumen.settingsSearch.help.admin-books':
+    'Atur layanan BookshelfNG, Readarr, Bindery, atau Bookorbit untuk permintaan buku dan buku audio.',
+  'lumen.settingsSearch.help.admin-lazylibrarian':
+    'Atur instans LazyLibrarian untuk mengotomatiskan permintaan buku digital dan buku audio.',
+  'lumen.settingsSearch.help.admin-mylar':
+    'Atur layanan Mylar3 untuk edisi dan seri komik.',
+  'lumen.settingsSearch.help.admin-kapowarr':
+    'Atur layanan Kapowarr untuk koleksi komik digital.',
+  'lumen.settingsSearch.help.admin-backissue':
+    'Atur instans BackIssue untuk edisi komik dan majalah.',
+  'lumen.settingsSearch.help.admin-whisparr':
+    'Atur layanan Whisparr v3 untuk permintaan media kategori Dewasa.',
+  'lumen.settingsSearch.help.admin-sportarr':
+    'Atur koneksi Sportarr untuk acara olahraga dan perekaman otomatis.',
+  'lumen.settingsSearch.help.admin-tunerr':
+    'Hubungkan Tunerr untuk mendapatkan umpan panduan siaran TV langsung, mencocokkan saluran, dan menyinkronkan panduan Sportarr.',
+  'lumen.settingsSearch.help.admin-soulseek':
+    'Atur integrasi Soulseek untuk mendapatkan musik.',
+  'lumen.settingsSearch.help.admin-software-acquisition':
+    'Atur Romarr, Questarr, katalog emulasi, dan kredensial untuk mengimpor pustaka Steam.',
+  'lumen.settingsSearch.help.admin-recognition':
+    'Aktifkan Bagikan untuk Meminta, pembacaan teks dengan OCR lokal, dan pencocokan dengan AI visi dari tangkapan layar yang diunggah.',
+  'lumen.settingsSearch.help.admin-swipe':
+    'Aktifkan mode rekomendasi Geser dan atur model rekomendasi dari Anthropic atau OpenAI.',
+  'lumen.settingsSearch.help.admin-prowlarr':
+    'Hubungkan Prowlarr untuk pencarian indexer interaktif, pemetaan kategori, dan diagnostik indexer.',
+  'lumen.settingsSearch.help.admin-prowlarr-search-limits':
+    'Batasi jumlah pencarian indexer Prowlarr yang dapat dilakukan setiap pengguna per menit.',
+  'lumen.settingsSearch.help.admin-download-clients':
+    'Hubungkan qBittorrent, Transmission, Deluge, rTorrent, SABnzbd, atau TorrentNG untuk melihat status unduhan secara langsung.',
+  'lumen.settingsSearch.help.admin-download-refresh':
+    'Atur seberapa sering SeerrNG memeriksa progres unduhan di klien yang terhubung.',
+  'lumen.settingsSearch.help.admin-connection-hosts':
+    'Simpan nama host dan alamat IP agar dapat digunakan kembali dalam URL layanan internal Docker atau LAN.',
+  'lumen.settingsSearch.help.admin-discovery-credentials':
+    'Atur kredensial API server untuk integrasi Trakt, AniList, dan Simkl.',
+  'lumen.settingsSearch.help.admin-discovery-regions':
+    'Atur wilayah default untuk Temukan dan streaming, serta pilih genre atau wilayah yang ditampilkan.',
+  'lumen.settingsSearch.help.admin-automatic-blocklist':
+    'Otomatis sembunyikan judul di Temukan yang cocok dengan tag atau genre TMDB yang diblokir.',
+  'lumen.settingsSearch.help.admin-streaming-policy':
+    'Blokir permintaan atau beri peringatan saat pengguna meminta judul yang sudah tersedia di layanan streaming mereka.',
+  'lumen.settingsSearch.help.admin-curated-packs':
+    'Publikasikan atau hapus paket JSON bersama yang memperbaiki pencocokan judul antar sumber penemuan.',
+  'lumen.settingsSearch.help.admin-metadata-video':
+    'Pilih TMDB atau TheTVDB sebagai sumber metadata untuk serial TV dan anime.',
+  'lumen.settingsSearch.help.admin-metadata-music':
+    'Atur jumlah permintaan serentak dan permintaan per detik untuk MusicBrainz dan Cover Art Archive.',
+  'lumen.settingsSearch.help.admin-metadata-books':
+    'Batasi permintaan buku pada edisi terverifikasi dengan kode bahasa tiga huruf tertentu.',
+  'lumen.settingsSearch.help.admin-metadata-credentials':
+    'Masukkan token API atau informasi kontak opsional untuk TVDB, MusicBrainz, dan Cover Art Archive.',
+  'lumen.settingsSearch.help.admin-member-experience':
+    'Atur identitas visual instans, preferensi bawaan anggota, penguncian pengaturan, dan visibilitas halaman Anda.',
+  'lumen.settingsSearch.help.admin-lumen-signin-server':
+    'Sesuaikan nama produk server media, tata letak tombol masuk, dan tautan pendamping.',
+  'lumen.settingsSearch.help.admin-lumen-login-full-seerr':
+    'Tampilkan tombol di halaman masuk untuk membuka SeerrNG versi lengkap. Nonaktifkan agar pengguna tetap di Lumen.',
+  'lumen.settingsSearch.help.admin-lumen-branding':
+    'Atur nama merek Lumen, unggah logo dan ikon tab kustom, serta pilih bingkai logo.',
+  'lumen.settingsSearch.help.admin-lumen-defaults':
+    'Atur tema dan opsi permintaan bawaan untuk semua pengguna, atau kunci pengaturan agar anggota tidak dapat mengubahnya.',
+  'lumen.settingsSearch.help.admin-lumen-discover-rows':
+    'Atur visibilitas bawaan dan penguncian baris di halaman Temukan untuk semua akun anggota.',
+  'lumen.settingsSearch.help.admin-lumen-music-apps':
+    'Pilih pemutar musik yang ditampilkan kepada anggota (Plex, Aurral, Hearth) dan tentukan pemutar bawaan.',
+  'lumen.settingsSearch.help.admin-lumen-you-page':
+    'Sembunyikan bagian tertentu atau seluruh halaman Anda dari anggota non-admin.',
+  'lumen.settingsSearch.help.admin-lumen-config-json':
+    'Simpan perubahan untuk semua pengguna, salin atau unduh lumen-config.json, atau impor file konfigurasi yang sudah ada.',
+  'lumen.settingsSearch.help.admin-notifications-email':
+    'Atur SMTP global, identitas pengirim, enkripsi, dan penandatanganan PGP untuk notifikasi email.',
+  'lumen.settingsSearch.help.admin-notifications-discord':
+    'Hubungkan URL webhook Discord dan pilih peristiwa server yang akan diposting.',
+  'lumen.settingsSearch.help.admin-notifications-slack':
+    'Hubungkan URL webhook Slack dan atur notifikasi kanal yang interaktif atau informatif.',
+  'lumen.settingsSearch.help.admin-notifications-telegram':
+    'Atur token bot Telegram dan ID chat untuk notifikasi server otomatis.',
+  'lumen.settingsSearch.help.admin-notifications-pushbullet':
+    'Atur token akses dan tag kanal Pushbullet untuk seluruh server.',
+  'lumen.settingsSearch.help.admin-notifications-pushover':
+    'Atur kunci aplikasi dan kunci pengguna Pushover untuk notifikasi push di perangkat seluler.',
+  'lumen.settingsSearch.help.admin-notifications-gotify':
+    'Hubungkan URL server Gotify yang dihosting sendiri dan token aplikasinya.',
+  'lumen.settingsSearch.help.admin-notifications-ntfy':
+    'Kirim notifikasi ke URL server dan topik ntfy dengan autentikasi opsional.',
+  'lumen.settingsSearch.help.admin-notifications-webhook':
+    'Kirim payload JSON kustom ke endpoint webhook HTTP dengan header kustom.',
+  'lumen.settingsSearch.help.admin-notifications-webpush':
+    'Aktifkan notifikasi Web Push di browser untuk pengguna di seluruh instans.',
+  'lumen.settingsSearch.help.admin-network':
+    'Atur perlindungan CSRF, prioritas IPv4, proksi tepercaya, batas waktu, proksi keluar, dan HTTPS.',
+  'lumen.settingsSearch.help.admin-csrf-protection':
+    'Tolak permintaan lintas situs dari browser yang mengubah data saat menggunakan HTTPS.',
+  'lumen.settingsSearch.help.admin-force-ipv4':
+    'Utamakan resolusi alamat IPv4 sebelum IPv6 saat menghubungkan ke layanan eksternal.',
+  'lumen.settingsSearch.help.admin-trust-proxy':
+    'Gunakan header klien yang diteruskan saat SeerrNG berada di belakang nginx, Caddy, atau Traefik.',
+  'lumen.settingsSearch.help.admin-api-timeout':
+    'Atur batas waktu dalam detik bagi SeerrNG untuk menunggu respons API eksternal.',
+  'lumen.settingsSearch.help.admin-dns-cache-settings':
+    'Aktifkan cache DNS di memori dan sesuaikan batas minimum atau maksimum TTL.',
+  'lumen.settingsSearch.help.admin-outbound-proxy':
+    'Rutekan lalu lintas HTTP dan HTTPS keluar ke layanan melalui proksi HTTP atau SOCKS.',
+  'lumen.settingsSearch.help.admin-proxy-password':
+    'Perbarui atau hapus kata sandi untuk autentikasi proksi keluar.',
+  'lumen.settingsSearch.help.admin-proxy-bypass':
+    'Kecualikan subnet lokal atau nama host yang tercantum agar tidak melewati proksi keluar.',
+  'lumen.settingsSearch.help.admin-https-tls':
+    'Aktifkan HTTPS langsung di server SeerrNG dengan sertifikat yang ditandatangani sendiri atau sertifikat kustom.',
+  'lumen.settingsSearch.help.admin-jobs':
+    'Periksa jadwal cron, jalankan tugas secara manual, jeda tugas, atau batalkan tugas latar belakang yang sedang berjalan.',
+  'lumen.settingsSearch.help.admin-logs':
+    'Telusuri log server secara langsung, filter berdasarkan tingkat keparahan, dan salin entri log.',
+  'lumen.settingsSearch.help.admin-caches':
+    'Pantau rasio hit cache respons API dan kosongkan cache satu per satu.',
+  'lumen.settingsSearch.help.admin-image-caches':
+    'Periksa jumlah gambar TMDB dan avatar yang tersimpan di cache serta penggunaan ruang disk.',
+  'lumen.settingsSearch.help.admin-dns-cache-stats':
+    'Periksa metrik dan rasio hit cache pencarian DNS saat server berjalan.',
+  'lumen.settingsSearch.help.admin-about':
+    'Periksa versi server, status commit, zona waktu, catatan rilis, dan atribusi.',
+  'lumen.adminSettings.lockNonAdminsTitle':
+    'Batasi pengguna non-admin ke Lumen',
+  'lumen.adminSettings.lockNonAdminsHelp':
+    'Alihkan pengunjung yang belum masuk dan pengguna yang bukan administrator dari halaman SeerrNG klasik ke Lumen yang disertakan, lalu sembunyikan tautan SeerrNG di halaman masuk.',
+  'lumen.adminSettings.generalSettingsLink': 'Pengaturan umum',
+  'lumen.adminSettings.signInMethodsTitle': 'Metode masuk',
+  'lumen.adminSettings.signInMethodsHelp':
+    'Metode masuk (khusus Plex, lokal, dan OpenID) dapat diatur di pengaturan metode masuk.',
+  'lumen.adminSettings.signInMethodsLink': 'Metode masuk',
+  'lumen.settingsSearch.help.admin-lumen-lock-non-admins':
+    'Alihkan pengunjung yang belum masuk dan pengguna yang bukan administrator dari halaman SeerrNG klasik ke Lumen yang disertakan, lalu sembunyikan tautan SeerrNG di halaman masuk.',
+  'lumen.settingsSearch.help.admin-lumen-signin-methods':
+    'Metode masuk (khusus Plex, lokal, dan OpenID) dapat diatur di pengaturan metode masuk.',
+  'lumen.experience.template.simple.name': 'Sederhana',
+  'lumen.experience.template.simple.description':
+    'Mencakup Temukan, Pencarian, Permintaan, dan pengaturan penting di bagian Anda. Menyembunyikan alat lanjutan, pemilih, panel pop-up penilaian, dan bagian tambahan.',
+  'lumen.experience.template.standard.name': 'Standar',
+  'lumen.experience.template.standard.description':
+    'Mengikuti pengaturan bawaan Lumen, dengan penyesuaian pribadi diaktifkan dan tanpa batasan tambahan.',
+  'lumen.experience.template.full.name': 'Lengkap',
+  'lumen.experience.template.full.description':
+    'Menampilkan semua katalog, deretan konten di Temukan, pemilih, dan bagian di menu Anda yang dapat diakses oleh akun.',
+  'lumen.experience.menu.discoverHelp':
+    'Linimasa beranda utama dengan deretan konten pilihan dan rekomendasi.',
+  'lumen.experience.menu.searchHelp':
+    'Kotak pencarian, tab Pencarian di ponsel, dan halaman /search.',
+  'lumen.experience.menu.moviesHelp':
+    'Menu Jelajahi film di bilah samping dan tombol filter di Temukan.',
+  'lumen.experience.menu.seriesHelp':
+    'Menu Jelajahi serial di bilah samping dan tombol filter di Temukan.',
+  'lumen.experience.menu.booksHelp':
+    'Kategori Buku di navigasi, Temukan, dan Pencarian.',
+  'lumen.experience.menu.audiobooksHelp':
+    'Kategori Buku audio di navigasi, Temukan, dan Pencarian.',
+  'lumen.experience.menu.musicHelp': 'Katalog dan halaman permintaan musik.',
+  'lumen.experience.menu.podcastsHelp':
+    'Katalog dan halaman permintaan podcast.',
+  'lumen.experience.menu.comicsHelp': 'Katalog dan halaman permintaan komik.',
+  'lumen.experience.menu.magazinesHelp':
+    'Katalog dan halaman permintaan majalah.',
+  'lumen.experience.menu.gamesHelp':
+    'Katalog gim, Pencari gim, dan Permainan saya.',
+  'lumen.experience.menu.softwareHelp':
+    'Opsi permintaan Perangkat Lunak di menu Gim.',
+  'lumen.experience.menu.patchesHelp':
+    'Bagian terjemahan ROM dan patch buatan penggemar.',
+  'lumen.experience.menu.sportsHelp': 'Katalog dan permintaan acara olahraga.',
+  'lumen.experience.menu.adultHelp':
+    'Kategori Dewasa (juga memerlukan izin akun).',
+  'lumen.experience.menu.bookRecommendationsHelp':
+    'Halaman rekomendasi buku yang dipersonalisasi dengan AI atau berdasarkan kemiripan.',
+  'lumen.experience.menu.collectorPicksHelp':
+    'Pilihan album musik yang dikurasi komunitas.',
+  'lumen.experience.menu.shareHelp':
+    'Tempel tautan atau hash file untuk mencari media yang cocok.',
+  'lumen.experience.menu.requestsHelp':
+    'Tab kotak masuk Permintaan dan tautannya di bilah samping.',
+  'lumen.experience.menu.followingHelp':
+    'Artis dan penulis yang diikuti, serta notifikasi rilis mendatang.',
+  'lumen.experience.menu.downloadsHelp':
+    'Antrean unduhan aktif (juga memerlukan izin).',
+  'lumen.experience.menu.indexerSearchHelp':
+    'Pencarian rilis langsung (juga memerlukan izin).',
+  'lumen.experience.menu.issuesHelp':
+    'Daftar masalah pemutaran dan file yang dilaporkan.',
+  'lumen.experience.menu.blocklistHelp':
+    'Daftar judul yang diblokir (juga memerlukan izin).',
+  'lumen.experience.menu.watchlistHelp':
+    'Halaman judul dari daftar tontonan yang disinkronkan.',
+  'lumen.experience.menu.myMediaHelp':
+    'Jelajahi konten yang sudah tersedia di pustaka media.',
+  'lumen.experience.menu.swipeHelp':
+    'Kartu yang bisa digeser untuk memilih film dan serial dengan cepat.',
+  'lumen.experience.menu.watchSessionsHelp':
+    'Pemungutan suara untuk sesi menonton bersama di rumah.',
+  'lumen.experience.menu.recordingsHelp':
+    'Rekaman DVR TV langsung jika fitur TV langsung sudah disiapkan.',
+  'lumen.experience.menu.calendarHelp':
+    'Tampilan kalender untuk episode dan rilis mendatang.',
+  'lumen.experience.menu.comingSoonHelp':
+    'Halaman khusus Segera hadir di bilah samping.',
+  'lumen.experience.menu.providersHelp':
+    'Jelajahi katalog berdasarkan layanan streaming.',
+  'lumen.experience.menu.youHelp':
+    'Pusat pengaturan pribadi. Jika disembunyikan, avatar akan membuka Profil saya.',
+  'lumen.experience.area.menu': 'Menu',
+  'lumen.experience.area.discover': 'Temukan',
+  'lumen.experience.area.requesting': 'Pengajuan permintaan',
+  'lumen.experience.area.youPage': 'Halaman Anda',
+  'lumen.experience.area.settings': 'Pengaturan',
+  'lumen.experience.membersSee': 'Yang dilihat anggota',
+  'lumen.experience.hidden': 'Tersembunyi',
+  'lumen.experience.changed': 'Diubah',
+  'lumen.experience.revertChoice': 'Urungkan perubahan',
+  'lumen.experience.profileName': 'Nama profil',
+  'lumen.experience.basedOn': 'Berdasarkan {template}',
+  'lumen.experience.previewAs': 'Pratinjau sebagai {name}',
+  'lumen.experience.resetToTemplate': 'Setel ulang ke {template}',
+  'lumen.experience.overridesIntro':
+    'Perubahan ini menyesuaikan {profile} hanya untuk orang ini.',
+  'lumen.experience.clearChanges': 'Hapus perubahan',
+  'lumen.experience.areasLabel': 'Bagian pengalaman',
+  'lumen.experience.discover.configuredShelves':
+    'Rak yang dikonfigurasi di Temukan',
+  'lumen.experience.discover.configuredShelvesHelp':
+    'Deretan khusus di Temukan yang diatur oleh admin.',
+  'lumen.experience.discover.bookShelves': 'Rak buku dan buku audio',
+  'lumen.experience.discover.bookShelvesHelp':
+    'Rak bacaan pribadi yang ditampilkan di Temukan.',
+  'lumen.experience.discover.ratingsPopover': 'Detail penilaian di kartu',
+  'lumen.experience.discover.ratingsPopoverHelp':
+    'Detail nilai muncul saat penunjuk diarahkan ke lencana nilai atau saat lencana diketuk di kartu film dan serial.',
+  'lumen.experience.requesting.serverQualityPicker':
+    'Pilihan server, kualitas, dan 4K',
+  'lumen.experience.requesting.serverQualityPickerHelp':
+    'Izinkan anggota yang memiliki izin memilih server Radarr/Sonarr/Readarr, 4K atau HD, profil kualitas, dan folder akar.',
+  'lumen.experience.requesting.seasonPicker': 'Pilihan musim dan episode',
+  'lumen.experience.requesting.seasonPickerHelp':
+    'Tampilkan kotak centang untuk tiap musim dan tombol Pilih musim pada serial TV. Jika disembunyikan, permintaan mencakup seluruh serial.',
+  'lumen.experience.requesting.narratorChoice': 'Pilihan narator buku audio',
+  'lumen.experience.requesting.narratorChoiceHelp':
+    'Minta anggota memilih edisi berdasarkan narator sebelum mengajukan permintaan buku audio.',
+  'lumen.experience.requesting.quickRequest': 'Permintaan cepat dari poster',
+  'lumen.experience.requesting.quickRequestHelp':
+    'Tampilkan tombol permintaan cepat saat penunjuk diarahkan ke poster dan pada kartu di perangkat layar sentuh.',
+  'lumen.experience.requesting.quickRequestOptions':
+    'Panel opsi permintaan cepat',
+  'lumen.experience.requesting.quickRequestOptionsHelp':
+    'Minta pengguna memilih server atau folder saat mengajukan permintaan cepat dari poster, alih-alih langsung memakai setelan bawaan dengan sekali ketuk.',
+  'lumen.experience.youPage.showPage': 'Halaman & tab Anda',
+  'lumen.experience.youPage.showPageHelp':
+    'Jika disembunyikan, tab Anda tidak ditampilkan dan avatar akan membuka Profil saya.',
+  'lumen.experience.defaultTheme': 'Tema awal',
+  'lumen.experience.defaultThemeHelp':
+    'Berlaku sampai anggota memilih tema sendiri.',
+  'lumen.experience.filterSettings': 'Filter pengaturan pribadi',
+  'lumen.experience.sectionTitle': 'Profil pengalaman',
+  'lumen.experience.sectionHelp':
+    'Tentukan apa yang ditampilkan kepada anggota berdasarkan profilnya. Administrator selalu dapat melihat semuanya, kecuali saat menggunakan Pratinjau.',
+  'lumen.experience.backToProfiles': 'Kembali ke profil pengalaman',
+  'lumen.experience.resetDone': 'Pengaturan dikembalikan ke bawaan {template}.',
+  'lumen.experience.customBase': 'Kustom',
+  'lumen.experience.onePerson': '1 orang',
+  'lumen.experience.peopleCount': '{count} orang',
+  'lumen.experience.defaultBadge': 'Bawaan untuk semua orang',
+  'lumen.experience.edit': 'Edit',
+  'lumen.experience.makeDefault': 'Jadikan bawaan',
+  'lumen.experience.rename': 'Ubah nama',
+  'lumen.experience.duplicate': 'Gandakan',
+  'lumen.experience.copyName': 'Salinan {name}',
+  'lumen.experience.delete': 'Hapus',
+  'lumen.experience.templatesHeading': 'Templat bawaan',
+  'lumen.experience.templatesHelp':
+    'Templat tidak dapat diedit secara langsung. Gunakan salah satunya sebagai dasar untuk membuat profil sendiri.',
+  'lumen.experience.useAsStartingPoint': 'Gunakan sebagai dasar',
+  'lumen.experience.newFromTemplateTitle': 'Buat profil',
+  'lumen.experience.renameTitle': 'Ubah nama profil',
+  'lumen.experience.duplicateTitle': 'Gandakan profil',
+  'lumen.experience.newFromTemplateBody':
+    'Beri profil baru nama yang mudah Anda kenali di halaman Pengguna.',
+  'lumen.experience.renameBody':
+    'Anggota yang sudah ditetapkan ke profil ini tetap terhubung.',
+  'lumen.experience.duplicateBody':
+    'Membuat salinan yang dapat diedit dengan pengaturan yang sama.',
+  'lumen.experience.saveName': 'Simpan nama',
+  'lumen.experience.createProfile': 'Buat profil',
+  'lumen.experience.cancel': 'Batal',
+  'lumen.experience.deleteTitle': 'Hapus {name}?',
+  'lumen.experience.deleteMoveBody':
+    '{count} orang sedang menggunakan {name}. Pilih dulu profil tujuan mereka.',
+  'lumen.experience.deleteEmptyBody':
+    'Tindakan ini akan menghapus {name} dari Lumen.',
+  'lumen.experience.movePeopleTo': 'Pindahkan anggota ke',
+  'lumen.experience.assignmentsSaved': 'Pengaturan pengalaman diperbarui.',
+  'lumen.experience.assignmentsSaveFailed':
+    'Pengaturan pengalaman tidak dapat disimpan.',
+  'lumen.experience.bulkToolbarAria':
+    'Penetapan profil pengalaman secara massal',
+  'lumen.experience.selectAll': 'Semua',
+  'lumen.experience.selectJoinedMonth': 'Bergabung bulan ini',
+  'lumen.experience.selectHasChanges': 'Ada perubahan',
+  'lumen.experience.onProfilePick': 'Menggunakan profil',
+  'lumen.experience.selectOnProfileAria':
+    'Pilih pengguna dengan cepat berdasarkan profil',
+  'lumen.experience.chooseProfile': 'Pilih profil…',
+  'lumen.experience.onProfileOption': 'Memakai profil {name}',
+  'lumen.experience.clearSelection': 'Kosongkan pilihan',
+  'lumen.experience.setProfileAction': 'Atur profil…',
+  'lumen.experience.profilePlusOneChange': '{name} + 1 perubahan',
+  'lumen.experience.profilePlusChanges': '{name} + {count} perubahan',
+  'lumen.experience.selectPerson': 'Pilih {name}',
+  'lumen.experience.adminSeesAll': 'Admin · dapat melihat semuanya',
+  'lumen.experience.personProfileAria': 'Profil pengalaman untuk {name}',
+  'lumen.experience.customise': 'Sesuaikan',
+  'lumen.experience.bulkConfirmOne': 'Terapkan {profile} untuk 1 pengguna',
+  'lumen.experience.bulkConfirm': 'Terapkan {profile} untuk {count} pengguna',
+  'lumen.experience.bulkTitle': 'Tetapkan profil pengalaman',
+  'lumen.experience.bulkBodyOne':
+    'Pilih profil pengalaman untuk 1 pengguna yang dipilih.',
+  'lumen.experience.bulkBody':
+    'Pilih profil pengalaman untuk {count} pengguna yang dipilih.',
+  'lumen.experience.targetProfile': 'Profil',
+  'lumen.experience.keepCustomChanges': 'Pertahankan penyesuaian',
+  'lumen.experience.keepCustomChangesHelp':
+    'Pertahankan penyesuaian tiap pengaturan untuk masing-masing pengguna saat beralih ke profil baru.',
+  'lumen.experience.clearCustomChanges': 'Hapus penyesuaian',
+  'lumen.experience.clearCustomChangesHelp':
+    'Terapkan pengaturan bawaan profil baru sepenuhnya kepada pengguna yang dipilih.',
+  'lumen.experience.preview.bannerAria': 'Kontrol pratinjau pengalaman',
+  'lumen.experience.preview.banner': 'Melihat pratinjau sebagai {name}',
+  'lumen.experience.preview.exit': 'Keluar',
+  'lumen.experience.featureHidden':
+    'Bagian ini disembunyikan oleh profil pengalaman Anda.',
+  'lumen.experience.migrationFailed':
+    'Tidak dapat mengimpor profil pengalaman dari lumen-config.json.',
+  'lumen.experience.loadFailed':
+    'Tidak dapat memuat profil pengalaman dari server. Coba lagi sebelum mengedit profil agar penetapan profil yang sudah ada tidak hilang.',
+  'lumen.experience.maxProfilesReached': 'Anda dapat membuat hingga 50 profil.',
+  'lumen.admin.nav.overviewHome': 'Ringkasan & penyiapan',
+  'lumen.admin.dest.requestRules': 'Aturan & setelan bawaan permintaan',
+  'lumen.admin.dest.ageRating': 'Klasifikasi usia',
+  'lumen.admin.dest.aiProvider': 'Penyedia AI',
+  'lumen.admin.dest.requestLimits': 'Batas permintaan',
+  'lumen.adminRail.aria': 'Bagian administrasi',
+  'lumen.adminRail.sectionsButton': 'Bagian',
+  'lumen.adminRail.moreTools': 'Alat & halaman terkait',
+  'lumen.adminRail.canonical': 'Kanonis',
+  'lumen.adminRail.summary.overview':
+    'Daftar periksa penyiapan, kondisi layanan secara keseluruhan, masalah terbaru, dan identitas server.',
+  'lumen.adminRail.summary.people':
+    'Kelola akun, izin, klasifikasi usia bawaan, dan batas permintaan bawaan.',
+  'lumen.adminRail.summary.requests':
+    'Atur aturan permintaan untuk instans ini, kategori media yang aktif, dan aturan penggantian tujuan.',
+  'lumen.adminRail.summary.mediaServers':
+    'Pantau dan atur Plex, Jellyfin, Emby, serta server bacaan dan musik.',
+  'lumen.adminRail.summary.apps':
+    'Status terkini dan pengaturan Radarr, Sonarr, Lidarr, Aurral, Bookshelf, komik, siaran TV langsung, perangkat lunak, dan alat.',
+  'lumen.adminRail.summary.downloads':
+    'Pantau klien unduhan, cakupan indexer Prowlarr, dan nama host LAN yang dapat digunakan kembali.',
+  'lumen.adminRail.summary.discovery':
+    'Atur integrasi Trakt/AniList/Simkl, wilayah, penyedia metadata, dan pengaturan bersama untuk penyedia AI.',
+  'lumen.adminRail.summary.experience':
+    'Profil pengalaman, visibilitas menu navigasi anggota, identitas merek, pengaturan bawaan, dan lumen-config.json.',
+  'lumen.adminRail.summary.notifications':
+    'Atur layanan notifikasi global, termasuk email, Discord, Slack, Telegram, dan kanal notifikasi push.',
+  'lumen.adminRail.summary.system':
+    'Keamanan jaringan, proksi balik, HTTPS, tugas terjadwal, log, cache, dan info versi server.',
+  'lumen.adminRail.page.overviewHome':
+    'Lihat daftar periksa penyiapan, ringkasan status layanan saat ini, dan masalah terbaru.',
+  'lumen.adminRail.page.setupGuide':
+    'Ikuti panduan langkah demi langkah untuk menyiapkan server pertama kali.',
+  'lumen.adminRail.page.general':
+    'Judul aplikasi, URL publik, kunci API, impor Spotify, dan pemetaan jalur.',
+  'lumen.adminRail.page.users':
+    'Kelola akun, izin dan kuota tiap pengguna, serta profil pengalaman.',
+  'lumen.adminRail.page.ageRating':
+    'Pusat pengaturan pembatasan akses berdasarkan usia, batas klasifikasi usia, dan visibilitas konten dewasa di server ini.',
+  'lumen.adminRail.page.requestLimits':
+    'Pusat pengaturan kuota permintaan bawaan untuk semua kategori media di server ini.',
+  'lumen.adminRail.page.requests':
+    'Pusat pengaturan 4K, permintaan sebagian serial, episode spesial, syarat menonton, kebijakan streaming, dan pengaturan bawaan pengguna baru.',
+  'lumen.adminRail.page.categories':
+    'Aktifkan atau nonaktifkan kategori media untuk seluruh server dan akun baru.',
+  'lumen.adminRail.page.overrideRules':
+    'Arahkan permintaan yang cocok ke profil kualitas, folder, dan tag tertentu.',
+  'lumen.adminRail.page.mediaLibraries':
+    'Atur koneksi ke Plex, Jellyfin, Emby, dan Tautulli serta pemindaian pustaka.',
+  'lumen.adminRail.page.jellystat':
+    'Hubungkan Jellystat untuk mendapatkan statistik tontonan dari Jellyfin dan Emby.',
+  'lumen.adminRail.page.navidrome':
+    'Hubungkan Navidrome untuk menyinkronkan ketersediaan musik di pustaka dan data pemutaran.',
+  'lumen.adminRail.page.audiobookshelf':
+    'Hubungkan Audiobookshelf untuk menyinkronkan pustaka buku, buku audio, dan podcast.',
+  'lumen.adminRail.page.kavita':
+    'Hubungkan Kavita untuk menyinkronkan pustaka komik, manga, majalah, dan buku digital.',
+  'lumen.adminRail.page.readmeabook':
+    'Hubungkan ReadMeABook untuk melacak dan memenuhi permintaan buku audio.',
+  'lumen.adminRail.page.readerDelivery':
+    'Hubungkan Grimmory atau BookOrbit dan kelola rak bacaan Kobo dan OPDS.',
+  'lumen.adminRail.page.libraryMigration':
+    'Pratinjau dan pindahkan direktori penulis BookshelfNG antarfolder akar.',
+  'lumen.adminRail.page.radarr':
+    'Instans untuk memperoleh film standar dan 4K.',
+  'lumen.adminRail.page.sonarr':
+    'Instans untuk memperoleh serial TV dan anime.',
+  'lumen.adminRail.page.lidarr':
+    'Instans untuk memperoleh album dan musik dari artis.',
+  'lumen.adminRail.page.aurral':
+    'Permintaan lagu, daftar putar, dan pemutaran di browser.',
+  'lumen.adminRail.page.readarr':
+    'Tujuan permintaan untuk BookshelfNG, Readarr, Bindery, dan BookOrbit.',
+  'lumen.adminRail.page.lazylibrarian':
+    'Pengadaan buku digital dan buku audio secara otomatis.',
+  'lumen.adminRail.page.mylar': 'Pengadaan seri komik dan edisi satuan.',
+  'lumen.adminRail.page.kapowarr': 'Koleksi komik digital.',
+  'lumen.adminRail.page.backissue': 'Pengadaan edisi majalah dan komik.',
+  'lumen.adminRail.page.whisparr': 'Server pengadaan konten kategori Dewasa.',
+  'lumen.adminRail.page.sportarr':
+    'Penjadwalan dan pengadaan tayangan acara olahraga.',
+  'lumen.adminRail.page.tunerr':
+    'Feed panduan siaran TV langsung, saluran, dan rekaman DVR.',
+  'lumen.adminRail.page.soulseek':
+    'Pengadaan musik antarpengguna melalui slskdN.',
+  'lumen.adminRail.page.softwareAcquisition':
+    'Romarr, Questarr, katalog emulasi, dan impor Steam.',
+  'lumen.adminRail.page.recognition':
+    'Penangkapan konten lewat Bagikan untuk Meminta, OCR lokal, dan batas tangkapan layar.',
+  'lumen.adminRail.page.swipe':
+    'Aktifkan atau nonaktifkan kumpulan kartu rekomendasi di fitur Geser.',
+  'lumen.adminRail.page.downloadClients':
+    'Hubungkan qBittorrent, Transmission, Deluge, rTorrent, SABnzbd, dan TorrentNG.',
+  'lumen.adminRail.page.prowlarr':
+    'Koneksi Pencarian Indexer, batas laju permintaan, pemetaan kategori, dan diagnostik.',
+  'lumen.adminRail.page.connectionHosts':
+    'Nama host internal Docker dan LAN yang dapat digunakan kembali untuk koneksi layanan.',
+  'lumen.adminRail.page.discovery':
+    'Kredensial Trakt, AniList, dan Simkl, wilayah bawaan, daftar blokir, dan paket identitas.',
+  'lumen.adminRail.page.metadata':
+    'TVDB, TMDB, MusicBrainz, Hardcover, kebijakan bahasa buku, dan kredensial.',
+  'lumen.adminRail.page.ai':
+    'Pusat pengaturan pemeringkatan dan pengenalan gambar berbasis AI dengan Anthropic atau layanan yang kompatibel dengan OpenAI.',
+  'lumen.adminRail.page.lumen':
+    'Kelola profil pengalaman, identitas merek, penguncian akses masuk, aplikasi musik, dan pengaturan bawaan.',
+  'lumen.adminRail.page.notifications':
+    'Atur email SMTP, Discord, Slack, Telegram, Gotify, ntfy, Pushover, dan Web Push.',
+  'lumen.adminRail.page.network':
+    'Perlindungan CSRF, proksi tepercaya, daftar izin jaringan admin, proksi keluar, dan TLS.',
+  'lumen.adminRail.page.jobs':
+    'Tinjau jadwal, jalankan tugas secara manual, atau jeda sinkronisasi latar belakang.',
+  'lumen.adminRail.page.logs':
+    'Telusuri log server dan filter berdasarkan tingkat keparahan.',
+  'lumen.adminRail.page.caches':
+    'Periksa dan kosongkan cache API, gambar, dan DNS.',
+  'lumen.adminRail.page.about':
+    'Versi server, statistik direktori data, catatan rilis, dan kredit.',
+  'lumen.serviceStatus.heading': 'Layanan & status terkini',
+  'lumen.serviceStatus.connected': 'Terhubung',
+  'lumen.serviceStatus.needsAttention': 'Perlu perhatian',
+  'lumen.serviceStatus.off': 'Nonaktif',
+  'lumen.serviceStatus.checking': 'Memeriksa…',
+  'lumen.serviceStatus.refreshing': 'Memeriksa layanan…',
+  'lumen.serviceStatus.refresh': 'Perbarui status',
+  'lumen.serviceStatus.notChecked': 'Belum diperiksa',
+  'lumen.serviceStatus.lastCheck': 'Terakhir diperiksa: {time}',
+  'lumen.serviceStatus.note.checking': 'Memeriksa status…',
+  'lumen.serviceStatus.note.notSetUp': 'Belum diatur.',
+  'lumen.serviceStatus.note.disabled': 'Dinonaktifkan.',
+  'lumen.serviceStatus.note.configured': 'Sudah diatur dan siap digunakan.',
+  'lumen.serviceStatus.note.instanceOne': '1 server sudah diatur',
+  'lumen.serviceStatus.note.instancesMany': '{count} server sudah diatur',
+  'lumen.serviceStatus.note.libraryOne': '1 pustaka diaktifkan',
+  'lumen.serviceStatus.note.librariesMany': '{count} pustaka diaktifkan',
+  'lumen.serviceStatus.note.noLibrariesEnabled':
+    'Tidak ditemukan pustaka yang diaktifkan.',
+  'lumen.serviceStatus.note.clientHealthyOne': '1 klien aktif merespons',
+  'lumen.serviceStatus.note.clientsHealthyMany':
+    '{count} klien aktif merespons',
+  'lumen.serviceStatus.note.clientFailing':
+    'Satu atau beberapa klien unduhan gagal saat diperiksa langsung.',
+  'lumen.serviceStatus.note.prowlarrHealthyOne':
+    '1 indexer aktif dapat digunakan untuk pencarian',
+  'lumen.serviceStatus.note.prowlarrHealthyMany':
+    '{count} indexer aktif dapat digunakan untuk pencarian',
+  'lumen.serviceStatus.note.prowlarrIssue':
+    'Diagnostik indexer melaporkan masalah.',
+  'lumen.serviceStatus.note.needsConfig': 'Konfigurasi perlu diperiksa.',
+  'lumen.serviceStatus.note.syncError': 'Terjadi kesalahan saat sinkronisasi.',
+  'lumen.serviceStatus.note.unreachable':
+    'Status tidak dapat diperiksa saat ini.',
+  'lumen.serviceCard.mediaLibraries.name':
+    'Server media (Plex / Jellyfin / Emby)',
+  'lumen.serviceCard.mediaLibraries.summary':
+    'Pustaka, status sinkronisasi, dan koneksi Tautulli.',
+  'lumen.serviceCard.jellystat.name': 'Jellystat',
+  'lumen.serviceCard.jellystat.summary':
+    'Statistik pemutaran di Jellyfin dan Emby.',
+  'lumen.serviceCard.navidrome.name': 'Navidrome',
+  'lumen.serviceCard.navidrome.summary':
+    'Sinkronisasi pustaka musik dan ketersediaan pemutaran.',
+  'lumen.serviceCard.audiobookshelf.name': 'Audiobookshelf',
+  'lumen.serviceCard.audiobookshelf.summary':
+    'Sinkronisasi pustaka buku dan buku audio.',
+  'lumen.serviceCard.kavita.name': 'Kavita',
+  'lumen.serviceCard.kavita.summary':
+    'Sinkronisasi pustaka komik, manga, dan majalah.',
+  'lumen.serviceCard.readmeabook.name': 'ReadMeABook',
+  'lumen.serviceCard.readmeabook.summary':
+    'Penanganan dan pelacakan permintaan buku audio.',
+  'lumen.serviceCard.readerDelivery.name': 'Pengiriman ke perangkat baca',
+  'lumen.serviceCard.readerDelivery.summary':
+    'Grimmory, BookOrbit, dan rak Kobo yang dikelola.',
+  'lumen.serviceCard.radarr.name': 'Radarr',
+  'lumen.serviceCard.radarr.summary': 'Server pengadaan film.',
+  'lumen.serviceCard.sonarr.name': 'Sonarr',
+  'lumen.serviceCard.sonarr.summary': 'Server pengadaan serial dan anime.',
+  'lumen.serviceCard.lidarr.name': 'Lidarr',
+  'lumen.serviceCard.lidarr.summary': 'Server pengadaan album.',
+  'lumen.serviceCard.aurral.name': 'Aurral',
+  'lumen.serviceCard.aurral.summary':
+    'Trek musik, daftar putar, dan pemutaran.',
+  'lumen.serviceCard.readarr.name': 'Buku & buku audio (Bookshelf / Readarr)',
+  'lumen.serviceCard.readarr.summary':
+    'Server otomatisasi buku dan buku audio.',
+  'lumen.serviceCard.lazylibrarian.name': 'LazyLibrarian',
+  'lumen.serviceCard.lazylibrarian.summary':
+    'Pengambilan buku dan buku audio secara otomatis.',
+  'lumen.serviceCard.mylar.name': 'Mylar',
+  'lumen.serviceCard.mylar.summary': 'Otomatisasi seri dan edisi komik.',
+  'lumen.serviceCard.kapowarr.name': 'Kapowarr',
+  'lumen.serviceCard.kapowarr.summary': 'Volume komik digital.',
+  'lumen.serviceCard.backissue.name': 'BackIssue',
+  'lumen.serviceCard.backissue.summary': 'Edisi majalah dan terbitan berkala.',
+  'lumen.serviceCard.whisparr.name': 'Whisparr',
+  'lumen.serviceCard.whisparr.summary':
+    'Server pengadaan konten kategori dewasa.',
+  'lumen.serviceCard.sportarr.name': 'Sportarr',
+  'lumen.serviceCard.sportarr.summary':
+    'Penjadwalan dan perekaman acara olahraga.',
+  'lumen.serviceCard.tunerr.name': 'Tunerr',
+  'lumen.serviceCard.tunerr.summary':
+    'Feed panduan siaran TV langsung dan tuner kanal.',
+  'lumen.serviceCard.soulseek.name': 'Soulseek (slskdN)',
+  'lumen.serviceCard.soulseek.summary':
+    'Permintaan trek melalui jaringan peer-to-peer.',
+  'lumen.serviceCard.softwareAcquisition.name': 'Akuisisi perangkat lunak',
+  'lumen.serviceCard.softwareAcquisition.summary':
+    'Romarr, Questarr, katalog emulasi, dan impor Steam.',
+  'lumen.serviceCard.recognition.name': 'Berbagi & pengenalan gambar',
+  'lumen.serviceCard.recognition.summary':
+    'Tangkap konten lewat Bagikan untuk Meminta dan gunakan OCR lokal.',
+  'lumen.serviceCard.swipe.name': 'Mode geser',
+  'lumen.serviceCard.swipe.summary':
+    'Jelajahi rekomendasi secara interaktif dengan menggeser.',
+  'lumen.serviceCard.downloadClients.name': 'Klien unduhan',
+  'lumen.serviceCard.downloadClients.summary':
+    'Status antrean terkini untuk klien torrent dan NZB yang telah dikonfigurasi.',
+  'lumen.serviceCard.prowlarr.name': 'Prowlarr',
+  'lumen.serviceCard.prowlarr.summary':
+    'Cakupan pencarian dan diagnostik kondisi indexer.',
+  'lumen.adminOverview.title': 'Ringkasan & penyiapan',
+  'lumen.adminOverview.subtitle':
+    'Progres penyiapan, kondisi layanan terkini, dan masalah terbaru pada server.',
+  'lumen.adminOverview.checklistTitle': 'Daftar langkah penyiapan',
+  'lumen.adminOverview.checklistProgress':
+    '{done} dari {total} langkah penyiapan selesai',
+  'lumen.adminOverview.setUp': 'Siapkan',
+  'lumen.adminOverview.servicesTitle': 'Status layanan',
+  'lumen.adminOverview.problemsTitle': 'Masalah terbaru',
+  'lumen.adminOverview.updateAvailable': 'Pembaruan server tersedia',
+  'lumen.adminOverview.updateHelp': 'Lihat detail rilis di Tentang SeerrNG.',
+  'lumen.adminOverview.serverError': 'Kesalahan server',
+  'lumen.adminOverview.noProblems':
+    'Tidak ada masalah terbaru yang terdeteksi.',
+  'lumen.adminOverview.checkingProblems':
+    'Memeriksa status dan log server terbaru…',
+  'lumen.adminOverview.check.mediaServer':
+    'Hubungkan server media & aktifkan pustaka',
+  'lumen.adminOverview.check.general': 'Atur nama server dan alamat publik',
+  'lumen.adminOverview.check.categories':
+    'Pilih kategori media yang aktif & aturan permintaan',
+  'lumen.adminOverview.check.apps':
+    'Hubungkan setidaknya satu aplikasi akuisisi',
+  'lumen.adminOverview.check.downloads':
+    'Hubungkan klien unduhan atau indexer Prowlarr',
+  'lumen.ageRating.title': 'Rating usia',
+  'lumen.ageRating.subtitle':
+    'Pusat pengaturan untuk pembatasan usia bawaan, batas maksimum rating, dan penemuan konten dewasa dari TMDB di seluruh instans.',
+  'lumen.ageRating.what': 'pengaturan rating usia',
+  'lumen.ageRating.loading': 'Memuat pengaturan rating usia…',
+  'lumen.ageRating.adultTitle': 'Konten dewasa di pencarian & Temukan',
+  'lumen.ageRating.adultHelp':
+    'Menentukan apakah judul dewasa dapat muncul di hasil pencarian dan Temukan dari TMDB. Pembatasan usia tetap berlaku bagi akun yang dibatasi.',
+  'lumen.ageRating.saveAdult': 'Simpan pengaturan konten dewasa',
+  'lumen.ageRating.adultSaved': 'Pengaturan konten dewasa tersimpan.',
+  'lumen.ageRating.adultSaveFailure':
+    'Tidak dapat menyimpan pengaturan konten dewasa.',
+  'lumen.ageRating.adultConfirmFailure':
+    'Tidak dapat mengonfirmasi pengaturan konten dewasa yang tersimpan.',
+  'lumen.ageRating.overridesTitle': 'Pengaturan khusus per pengguna',
+  'lumen.ageRating.overridesHelp':
+    'Pembatasan usia dan batas maksimum rating film atau serial dapat diatur khusus untuk setiap akun di profil masing-masing pada halaman Pengguna.',
+  'lumen.ageRating.manageUsers': 'Kelola pembatasan pengguna',
+  'lumen.ageRating.openCanonical': 'Kelola di Rating usia',
+  'lumen.ageRating.instanceDefaultsLink': 'Lihat rating usia bawaan server',
+  'lumen.requestLimits.subtitle':
+    'Pusat pengaturan kuota permintaan bawaan server untuk semua kategori media.',
+  'lumen.requestLimits.what': 'batas permintaan',
+  'lumen.requestLimits.overridesTitle': 'Kuota khusus per pengguna',
+  'lumen.requestLimits.overridesHelp':
+    'Akun tanpa kuota khusus otomatis mengikuti pengaturan bawaan server ini. Untuk menetapkan batas khusus bagi pengguna tertentu, buka Daftar Pengguna.',
+  'lumen.requestLimits.manageUsers': 'Edit kuota per pengguna',
+  'lumen.requestLimits.openRules': 'Buka Aturan permintaan',
+  'lumen.requestLimits.openCanonical': 'Kelola di Batas permintaan',
+  'lumen.requestLimits.instanceDefaultsLink':
+    'Kelola batas permintaan bawaan server',
+  'lumen.aiProvider.title': 'Penyedia AI',
+  'lumen.aiProvider.subtitle':
+    'Pusat pengaturan penyedia AI Anthropic dan yang kompatibel dengan OpenAI untuk mengurutkan rekomendasi di Geser dan mengenali tangkapan layar.',
+  'lumen.aiProvider.swipeTitle': 'Penyedia AI untuk Temukan & Geser',
+  'lumen.aiProvider.saveSwipe': 'Simpan AI penemuan',
+  'lumen.aiProvider.visionTitle': 'Penyedia AI visual untuk pengenalan gambar',
+  'lumen.aiProvider.visionHelp':
+    'Atur penyedia AI visual yang digunakan fitur Bagikan untuk Meminta saat menganalisis tangkapan layar yang diunggah.',
+  'lumen.aiProvider.saveVision': 'Simpan AI visual',
+  'lumen.aiProvider.swipeWhat': 'pengaturan AI penemuan',
+  'lumen.aiProvider.visionWhat': 'pengaturan AI visual',
+  'lumen.aiProvider.loadingSwipe': 'Memuat pengaturan AI penemuan…',
+  'lumen.aiProvider.loadingVision': 'Memuat pengaturan AI visual…',
+  'lumen.aiProvider.configure': 'Atur penyedia AI',
+  'lumen.adminCategories.ageGateMoved':
+    'Pembatasan usia bawaan server, batas maksimum rating, dan aturan penemuan konten dewasa dikelola di Rating usia.',
+  'lumen.discoveryRegions.adultMoved':
+    'Penemuan konten dewasa TMDB dan batas rating dikelola di',
+  'lumen.adminRequests.subtitle':
+    'Pusat pengaturan cara kerja permintaan di seluruh server, aturan permintaan streaming, dan pengaturan bawaan pengguna baru.',
+  'lumen.adminRequests.quotasMoved':
+    'Batas permintaan bawaan dan periode kuota untuk semua kategori media diatur di Batas permintaan.',
+  'lumen.adminRequests.overrideRulesHelp':
+    'Arahkan permintaan yang cocok ke profil kualitas, folder akar, dan tag tertentu di Radarr, Sonarr, Lidarr, atau Bookshelf.',
+  'lumen.adminDiscovery.manageRequestRules': 'Kelola di Aturan permintaan',
+  'lumen.adminDiscovery.streamingPolicyMoved':
+    'Aturan permintaan streaming dan kebijakan penolakan diatur bersama aturan permintaan global di Aturan & pengaturan bawaan permintaan.',
+  'lumen.adminRecognition.aiMovedHelp':
+    'Kelola pengaturan penyedia AI dan AI visual di satu tempat.',
+  'lumen.adminSwipe.aiMovedHelp':
+    'Atur kredensial AI Anthropic atau penyedia yang kompatibel dengan OpenAI di Penyedia AI.',
+  'lumen.settingsSearch.help.admin-include-adult':
+    'Atur apakah judul dewasa dari TMDB muncul di hasil pencarian dan di Temukan pada seluruh server.',
+  'lumen.settingsSearch.help.admin-ai-provider':
+    'Atur penyedia AI Anthropic atau yang kompatibel dengan OpenAI untuk penemuan di Geser dan pengenalan gambar.',
+  'lumen.settingsSearch.help.admin-vision-ai':
+    'Atur model AI visual dan persetujuan pengguna untuk pencocokan gambar di Bagikan untuk Meminta.',
+  'lumen.help.detail.you-my-profile':
+    'Membuka halaman profil rumah tangga Anda yang memuat batas permintaan, permintaan terbaru, daftar tontonan, dan riwayat pemutaran. Tidak mengubah pengaturan akun.',
+  'lumen.help.detail.you-account-settings':
+    'Membuka halaman pengaturan akun lengkap untuk mengatur nama tampilan, email, bahasa, layanan streaming, folder, daftar impor, dan kata sandi.',
+  'lumen.help.detail.you-display-name':
+    'Menetapkan nama yang ditampilkan di profil, permintaan, dan daftar aktivitas Anda. Tidak boleh kosong.',
+  'lumen.help.detail.you-email':
+    'Menetapkan alamat email untuk masuk dengan akun lokal dan menerima notifikasi email. Untuk akun Plex, alamat ini dikelola secara otomatis.',
+  'lumen.help.detail.you-theme':
+    'Gelap menggunakan latar gelap, Terang menggunakan latar terang, dan Perangkat mengikuti tema sistem operasi Anda. Pengaturan ini tidak dapat diubah jika dikunci oleh administrator.',
+  'lumen.help.detail.you-card-title-view':
+    'Aktif menampilkan judul di poster setiap saat. Nonaktif hanya menampilkannya di desktop saat penunjuk diarahkan ke poster atau poster mendapat fokus lewat papan ketik. Di perangkat layar sentuh, judul selalu terlihat. Pengaturan ini tidak ikut direset saat preferensi Lumen direset.',
+  'lumen.help.detail.you-display-language':
+    'Mengubah bahasa label antarmuka, tanggal, dan pesan di seluruh Lumen. Pilih Gunakan bahasa browser untuk mengikuti pengaturan bahasa browser Anda.',
+  'lumen.help.detail.you-metadata-language':
+    'Mengatur bahasa judul dan sinopsis dari TMDB khusus untuk akun Anda (misalnya en atau fr-FR). Kosongkan untuk mengikuti pengaturan bawaan server.',
+  'lumen.help.detail.you-regional-format':
+    'Masukkan kode negara dua huruf seperti US atau CA untuk mengatur format tanggal, angka, dan satuan. Kosongkan untuk mengikuti format bawaan bahasa tampilan Anda.',
+  'lumen.help.detail.you-discover-region':
+    'Masukkan kode wilayah dua huruf (seperti US), masukkan all untuk menampilkan semua wilayah, atau kosongkan untuk mengikuti pengaturan bawaan server.',
+  'lumen.help.detail.you-streaming-region':
+    'Masukkan kode negara dua huruf untuk memfilter penyedia tontonan dan ketersediaan streaming di akun Anda. Kosongkan untuk mengikuti pengaturan bawaan server.',
+  'lumen.help.detail.you-discover-language':
+    'Masukkan kode bahasa asli dua huruf (seperti ja atau en), masukkan all untuk semua bahasa, atau kosongkan untuk mengikuti pengaturan bawaan server.',
+  'lumen.help.detail.you-preferred-language-all':
+    'Menetapkan bahasa pilihan bawaan untuk audio atau metadata film, serial, musik, dan buku. Jenis media yang tidak memiliki pilihan bahasa tersendiri akan mengikuti pengaturan ini.',
+  'lumen.help.detail.you-preferred-language-overrides':
+    'Pilih bahasa untuk jenis media ini, atau biarkan Gunakan preferensi semua media tetap dipilih untuk mengikuti pengaturan umum.',
+  'lumen.help.detail.you-card-titles-detail':
+    'Untuk setiap jenis media, pilih apakah judul pada kartu poster selalu tampil atau hanya saat kursor diarahkan ke kartu atau kartu mendapat fokus melalui keyboard. Di layar sentuh, judul selalu tampil.',
+  'lumen.help.detail.you-book-home-sections':
+    'Tambahkan, tampilkan, sembunyikan, atau ubah urutan baris buku dan buku audio di halaman Temukan. Perubahan berlaku setelah Anda mengeklik Simpan bagian.',
+  'lumen.help.detail.you-discover-rows':
+    'Aktifkan atau nonaktifkan setiap baris di halaman Temukan. Menonaktifkan baris hanya menyembunyikannya tanpa menghapus permintaan atau item pustaka.',
+  'lumen.help.detail.you-reset-preferences':
+    'Mengembalikan tema Lumen pribadi, pengaturan permintaan, aplikasi musik, pratinjau, pengaturan tampilan buku, dan baris di halaman Temukan ke setelan bawaan. Pengaturan Judul kartu tidak berubah.',
+  'lumen.help.detail.you-advanced-theme-overrides':
+    'Khusus administrator: menyesuaikan tema Lumen yang aktif dengan warna heksadesimal khusus akun atau preset bawaan.',
+  'lumen.help.detail.you-quick-request':
+    'Jika aktif, tombol Minta di poster memungkinkan Anda mengajukan permintaan tanpa membuka halaman detail. Jika nonaktif, ketuk atau buka judul untuk mengajukan permintaan.',
+  'lumen.help.detail.you-whole-series':
+    'Jika aktif, permintaan serial TV mencakup semua musim yang tersedia sekaligus. Jika nonaktif, Anda memilih musim atau episode setiap kali mengajukan permintaan.',
+  'lumen.help.detail.you-narrator-choice':
+    'Jika aktif dan ada beberapa edisi buku audio, Anda akan diminta memilih edisi berdasarkan naratornya. Jika nonaktif, edisi yang paling sesuai akan diminta secara otomatis.',
+  'lumen.help.detail.you-request-options':
+    'Jika aktif, permintaan cepat dari poster meminta Anda memilih server, kualitas, dan folder sebelum dikirim. Jika nonaktif, tombol di poster langsung mengirim permintaan dengan pengaturan bawaan.',
+  'lumen.help.detail.you-show-books':
+    'Jika aktif, buku dan buku audio muncul di halaman Temukan, hasil pencarian, dan kuota. Jika nonaktif, bagian buku dan buku audio disembunyikan untuk akun Anda.',
+  'lumen.help.detail.you-request-limits':
+    'Menampilkan sisa permintaan per kategori dalam periode kuota berjalan. Kuota diatur oleh administrator.',
+  'lumen.help.detail.you-streaming-subscriptions':
+    'Pilih layanan streaming berbayar yang Anda langgani di wilayah Anda agar aturan permintaan dapat memberi peringatan atau memblokir permintaan untuk judul yang sudah tersedia di layanan tersebut.',
+  'lumen.help.detail.you-request-root-folders':
+    'Mengganti folder induk tujuan saat permintaan Anda dikirim ke masing-masing layanan media. Biarkan Gunakan bawaan layanan tetap dipilih agar server yang menentukan.',
+  'lumen.help.detail.you-import-lists':
+    'Menautkan daftar pantauan publik dari IMDb, Goodreads, atau Hardcover. Judul yang baru ditambahkan diperiksa setiap hari dan diminta secara otomatis sesuai izin Anda.',
+  'lumen.help.detail.you-watchlist-sync':
+    'Jika diaktifkan untuk suatu jenis media, judul yang ditambahkan ke daftar pantauan tersinkron akan diminta secara otomatis sesuai ketentuan persetujuan dan batas kuota Anda.',
+  'lumen.help.detail.you-tv-watch-gate':
+    'Jika aktif, Anda harus menonton musim reguler sebelumnya sebelum bisa meminta musim berikutnya. Episode spesial tidak dihitung. Mengubah pengaturan ini mungkin memerlukan persetujuan pengelola.',
+  'lumen.help.detail.you-tv-episode-queue':
+    'Menentukan jumlah episode berikutnya yang otomatis tetap dalam antrean selama pemutaran untuk permintaan TV interaktif. Perubahan berlaku untuk permintaan interaktif yang sudah ada maupun yang baru.',
+  'lumen.help.detail.you-notifications':
+    'Buka pengaturan notifikasi pribadi untuk mengelola pemberitahuan melalui email, OpenPGP, Discord, Telegram, Pushbullet, Pushover, dan push browser.',
+  'lumen.help.detail.you-notification-email':
+    'Aktifkan atau nonaktifkan pengiriman notifikasi email untuk setiap jenis peristiwa terkait permintaan dan masalah. Email dikirim ke alamat di profil Anda.',
+  'lumen.help.detail.you-notification-openpgp':
+    'Tempel kunci publik OpenPGP berformat ASCII-armored agar email notifikasi yang dikirim kepada Anda dienkripsi. Menghapus kunci akan menonaktifkan enkripsi email.',
+  'lumen.help.detail.you-notification-discord':
+    'Masukkan hingga 10 ID pengguna Discord berupa angka untuk disebut dalam notifikasi yang diizinkan server. Di Discord, aktifkan Mode Pengembang lalu pilih Salin ID Pengguna.',
+  'lumen.help.detail.you-notification-telegram':
+    'Mulai percakapan dengan bot Telegram server, masukkan ID chat berupa angka dan ID topik forum jika diperlukan, lalu pilih peristiwa yang ingin Anda terima notifikasinya.',
+  'lumen.help.detail.you-notification-pushbullet':
+    'Masukkan token akses API Pushbullet untuk mengirim notifikasi peristiwa yang dipilih ke Pushbullet. Jika kolom token dibiarkan kosong saat menyimpan, token yang sekarang tetap digunakan.',
+  'lumen.help.detail.you-notification-pushover':
+    'Masukkan token aplikasi Pushover 30 karakter dan kunci pengguna atau grup, lalu pilih suara notifikasi dan peristiwa yang ingin diberitahukan.',
+  'lumen.help.detail.you-notification-webpush':
+    'Daftarkan browser ini melalui HTTPS, lalu pilih peristiwa yang akan memicu notifikasi push di browser desktop atau seluler.',
+  'lumen.help.detail.you-linked-accounts':
+    'Menampilkan metode masuk yang terhubung: kata sandi lokal, server media, dan OpenID. Setelah tautan dilepas, Anda tidak bisa lagi masuk melalui penyedia tersebut.',
+  'lumen.help.detail.you-link-media-server':
+    'Menautkan login Plex, Jellyfin, atau Emby ke akun SeerrNG Anda yang sudah ada agar kedua cara masuk membuka profil yang sama.',
+  'lumen.help.detail.you-link-identity-provider':
+    'Menautkan penyedia OpenID Connect yang telah dikonfigurasi di server ini agar Anda dapat masuk melalui SSO.',
+  'lumen.help.detail.you-tracking-accounts':
+    'Menghubungkan Trakt, AniList, atau Simkl untuk meningkatkan penemuan judul dan sinkronisasi daftar pantauan. Izinkan penulisan memungkinkan SeerrNG memperbarui status tontonan dan daftar di layanan tersebut.',
+  'lumen.help.detail.you-music-player':
+    'Menentukan aplikasi musik yang dibuka saat Anda menekan Putar pada item musik. Pengaturan ini terkunci jika sudah ditetapkan oleh administrator.',
+  'lumen.help.detail.you-music-previews':
+    'Jika aktif, pratinjau audio berdurasi 30 detik dapat diputar langsung di kartu trek. Jika nonaktif, pemutaran pratinjau dihentikan dan pratinjau disembunyikan.',
+  'lumen.help.detail.you-password':
+    'Menetapkan atau mengubah kata sandi lokal Anda. Gunakan minimal 8 karakter. Mengubah kata sandi akan mencabut semua token klien yang aktif.',
+  'lumen.help.detail.you-client-tokens':
+    'Membuat token API pribadi dengan cakupan akses tertentu (maksimal 10 token aktif). Token hanya ditampilkan sekali saat dibuat dan akan kedaluwarsa secara otomatis.',
+  'lumen.help.detail.you-saved-client-tokens':
+    'Menampilkan token klien aktif Anda beserta cakupan akses dan tanggal kedaluwarsanya. Mencabut token akan langsung memutus koneksi klien tersebut.',
+  'lumen.help.detail.you-permissions-view':
+    'Daftar izin akun Anda yang hanya bisa dilihat. Hanya administrator atau pengelola pengguna yang dapat mengubah izin.',
+  'lumen.help.detail.you-maturity-controls':
+    'Menetapkan batas rating usia film dan serial yang dapat Anda jelajahi dan minta melalui akun ini. Judul tanpa rating yang sesuai akan disembunyikan.',
+  'lumen.help.detail.you-media-server-info':
+    'Menampilkan produk server media yang dikonfigurasi untuk tautan masuk dan pemutaran Anda.',
+  'lumen.help.summary.account-current-password':
+    'Verifikasi kata sandi lokal saat ini sebelum mengubahnya.',
+  'lumen.help.detail.account-current-password':
+    'Wajib diisi jika akun ini sudah memiliki kata sandi lokal. Kosongkan jika baru pertama kali membuat kata sandi lokal.',
+  'lumen.help.summary.account-new-password':
+    'Minimal 8 karakter. Perubahan ini akan menonaktifkan token klien yang ada.',
+  'lumen.help.detail.account-new-password':
+    'Masukkan kata sandi lokal baru dengan minimal 8 karakter. Menyimpan kata sandi baru akan langsung menonaktifkan semua token klien yang aktif.',
+  'lumen.help.summary.account-confirm-password':
+    'Masukkan kembali kata sandi baru untuk memastikan tidak ada salah ketik.',
+  'lumen.help.detail.account-confirm-password':
+    'Isian harus sama persis dengan Kata sandi baru agar tombol Simpan kata sandi dapat digunakan.',
+  'lumen.help.summary.external-list-url':
+    'URL publik daftar tontonan IMDb atau rak Goodreads.',
+  'lumen.help.detail.external-list-url':
+    'Tempel URL publik daftar tontonan atau RSS. Daftar diperiksa setiap hari, dan permintaan untuk judul yang cocok mengikuti kuota dan izin Anda seperti biasa.',
+  'lumen.help.summary.external-list-token':
+    'Token API pribadi Hardcover (minimal 16 karakter).',
+  'lumen.help.detail.external-list-token':
+    'Dapatkan kunci API Anda dari hardcover.app/account/api. Kunci ini hanya digunakan untuk menyinkronkan rak Ingin dibaca.',
+  'lumen.help.summary.book-section-add':
+    'Pilih baris buku atau buku audio untuk ditambahkan ke Temukan.',
+  'lumen.help.detail.book-section-add':
+    'Menambahkan rak yang dipilih ke daftar Bagian beranda Temukan untuk sementara, hingga Anda menyimpan perubahan.',
+  'lumen.help.summary.book-section-row':
+    'Atur apakah rak ditampilkan di Temukan atau ubah urutan tampilannya.',
+  'lumen.help.detail.book-section-row':
+    'Hapus centang Tampilkan di beranda untuk menyembunyikan rak dari halaman Temukan tanpa menghapus pengaturannya.',
+  'lumen.help.summary.card-title-kind':
+    'Tampilkan judul setiap saat atau hanya saat kartu disorot dengan penunjuk atau mendapat fokus.',
+  'lumen.help.detail.card-title-kind':
+    'Opsi Saat disorot atau mendapat fokus keyboard menjaga tampilan poster tetap rapi di desktop. Opsi Selalu menampilkan judul di bawah setiap kartu. Perangkat layar sentuh selalu menampilkan judul.',
+  'lumen.help.summary.theme-preset':
+    'Terapkan palet warna bawaan ke akun Anda.',
+  'lumen.help.detail.theme-preset':
+    'Menerapkan palet akan menyimpan warna palet ke akun Anda tanpa mengganti warna yang sudah Anda atur sendiri.',
+  'lumen.help.summary.theme-color':
+    'Kode warna heksadesimal (#rrggbb). Kosongkan untuk menggunakan warna bawaan.',
+  'lumen.help.detail.theme-color':
+    'Masukkan kode warna heksadesimal 6 digit, seperti #2950e0. Kosongkan kolom lalu simpan untuk kembali menggunakan warna palet aktif atau warna bawaan tema.',
+  'lumen.help.summary.theme-json':
+    'Pemetaan JSON dari nama variabel CSS ke nilai heksadesimal atau angka.',
+  'lumen.help.detail.theme-json':
+    'Pengaturan tema lanjutan untuk akun Anda. Hapus kunci dari objek JSON untuk mengembalikan nilainya ke nilai bawaan.',
+  'lumen.help.summary.telegram-chat-id':
+    'ID obrolan pengguna atau grup Telegram dalam bentuk angka.',
+  'lumen.help.detail.telegram-chat-id':
+    'Mulai percakapan dengan bot terlebih dahulu, lalu masukkan ID obrolan Anda dalam bentuk angka (misalnya dari @userinfobot). Wajib diisi untuk mengaktifkan notifikasi Telegram.',
+  'lumen.help.summary.telegram-topic-id':
+    'ID utas topik forum dalam bentuk angka (opsional).',
+  'lumen.help.detail.telegram-topic-id':
+    'Masukkan nomor topik jika ingin mengirim pesan Telegram ke topik tertentu di supergrup forum.',
+  'lumen.help.summary.telegram-silent':
+    'Kirim pesan Telegram tanpa suara notifikasi.',
+  'lumen.help.detail.telegram-silent':
+    'Jika aktif, notifikasi Telegram masuk tanpa suara. Jika nonaktif, Telegram memutar nada notifikasi seperti biasa.',
+  'lumen.help.summary.pushbullet-remove':
+    'Hapus token yang tersimpan dan nonaktifkan notifikasi peristiwa Pushbullet.',
+  'lumen.help.detail.pushbullet-remove':
+    'Centang opsi ini lalu simpan untuk menghapus token Pushbullet yang tersimpan dan menonaktifkan semua notifikasi peristiwa Pushbullet.',
+  'lumen.help.summary.pushover-app-token':
+    'Token API aplikasi Pushover dengan 30 karakter.',
+  'lumen.help.detail.pushover-app-token':
+    'Buat aplikasi di Pushover, lalu tempel token 30 karakternya. Token ini wajib diisi bersama Kunci pengguna atau grup untuk mengaktifkan Pushover.',
+  'lumen.help.summary.pushover-user-key':
+    'Kunci pengguna atau grup penerima Pushover dengan 30 karakter.',
+  'lumen.help.detail.pushover-user-key':
+    'Kunci ini tersedia di dasbor Pushover Anda. Setelah menyimpannya, biarkan kolom ini kosong untuk tetap menggunakan kunci yang tersimpan.',
+  'lumen.help.summary.pushover-remove':
+    'Hapus kunci Pushover dan nonaktifkan semua notifikasi peristiwa Pushover.',
+  'lumen.help.detail.pushover-remove':
+    'Mencentang opsi ini lalu menyimpan akan menghapus kedua kredensial Pushover yang tersimpan dan menonaktifkan semua notifikasi Pushover.',
+  'lumen.help.summary.pushover-sound':
+    'Nada notifikasi yang diputar oleh aplikasi Pushover.',
+  'lumen.help.detail.pushover-sound':
+    'Token aplikasi Pushover harus sudah tersimpan agar pilihan nada dapat dimuat. Bawaan perangkat mengikuti pengaturan Pushover di ponsel Anda.',
+  'lumen.help.summary.link-media-username':
+    'Nama pengguna Anda di server media yang terhubung.',
+  'lumen.help.detail.link-media-username':
+    'Masukkan nama pengguna Jellyfin atau Emby yang ingin Anda tautkan ke akun SeerrNG ini.',
+  'lumen.help.summary.link-media-password': 'Kata sandi akun server media.',
+  'lumen.help.detail.link-media-password':
+    'Dikirim sekali untuk memverifikasi kepemilikan dan menautkan akun. Tidak pernah disimpan sebagai teks biasa.',
+  'lumen.help.summary.client-token-name':
+    'Nama yang mudah dikenali untuk menandai aplikasi atau skrip yang menggunakan token ini.',
+  'lumen.help.detail.client-token-name':
+    'Hanya digunakan sebagai label di Token Anda agar Anda tahu token mana yang perlu dicabut nanti. Maksimal 80 karakter.',
+  'lumen.help.summary.client-token-access':
+    'Batasi endpoint yang dapat diakses dengan token ini.',
+  'lumen.help.detail.client-token-access':
+    'Temukan dan ajukan permintaan memungkinkan penjelajahan dan pengajuan permintaan; Hanya temukan memberi akses baca saja; Hanya ajukan permintaan membatasi penjelajahan.',
+  'lumen.help.summary.client-token-expiry':
+    'Jumlah hari hingga token berhenti berfungsi.',
+  'lumen.help.detail.client-token-expiry':
+    'Pilih 1, 7, 30, atau 90 hari. Mengubah kata sandi akan langsung mencabut semua token aktif, berapa pun sisa masa berlakunya.',
+  'lumen.help.detail.admin-application-title':
+    'Ditampilkan di bilah navigasi, judul halaman di browser, dan email. Tidak boleh kosong.',
+  'lumen.help.detail.admin-application-url':
+    'Digunakan untuk membuat tautan undangan, pengaturan ulang kata sandi, dan notifikasi (misalnya https://requests.example.com).',
+  'lumen.help.detail.admin-youtube-url':
+    'URL dasar opsional untuk antarmuka Invidious atau YouTube yang dihosting sendiri. SeerrNG otomatis menambahkan ID video.',
+  'lumen.help.detail.admin-default-interface':
+    'SeerrNG lengkap membuka antarmuka klasik; Lumen bawaan menggunakan port yang sama; Lumen mandiri mengalihkan pengunjung ke URL pendamping Lumen.',
+  'lumen.help.summary.admin-companion-url':
+    'URL publik tempat antarmuka Lumen mandiri Anda dihosting.',
+  'lumen.help.detail.admin-companion-url':
+    'Wajib diisi jika Antarmuka default diatur ke Lumen mandiri. Pengunjung yang menggunakan antarmuka default akan dialihkan ke sini.',
+  'lumen.help.detail.admin-enforce-default-frontend':
+    'Jika aktif, semua pengunjung dialihkan ke Antarmuka default meskipun browser sudah menyimpan pilihan lain. Jika nonaktif, setiap pengguna dapat berganti antarmuka.',
+  'lumen.help.detail.admin-lock-lumen-non-admins':
+    'Jika aktif, tamu dan anggota nonadministrator dialihkan ke Lumen bawaan, dan tautan SeerrNG lengkap disembunyikan. Administrator tetap dapat membuka SeerrNG klasik.',
+  'lumen.help.detail.admin-other-users-availability':
+    'Tampilkan untuk semua orang menganggap semua salinan tersedia; Tandai sebagai dibagikan memberi label pada permintaan orang lain; Sembunyikan yang dibagikan hanya menampilkan ketersediaan untuk permintaan Anda sendiri yang sudah selesai.',
+  'lumen.help.detail.admin-cache-images':
+    'Jika aktif, poster dan avatar TMDB disimpan di penyimpanan SeerrNG agar lebih cepat dimuat dan mengurangi permintaan ke layanan eksternal. Jika nonaktif, gambar diambil langsung dari TMDB.',
+  'lumen.help.detail.admin-version-check':
+    'Jika aktif, rilis di GitHub diperiksa secara berkala dan penanda pembaruan ditampilkan kepada administrator. Jika nonaktif, pembaruan tidak diperiksa.',
+  'lumen.help.detail.admin-local-login':
+    'Jika aktif, pengguna dapat masuk dengan email atau nama pengguna lokal dan kata sandi SeerrNG. Biarkan setidaknya satu metode masuk tetap aktif agar pengguna tidak kehilangan akses.',
+  'lumen.help.detail.admin-media-server-login':
+    'Jika aktif, pengguna dapat masuk dengan kredensial Plex, Jellyfin, atau Emby. Jika dinonaktifkan, pengguna harus memiliki kata sandi lokal atau menggunakan OpenID.',
+  'lumen.help.detail.admin-new-plex-login':
+    'Jika aktif, akun SeerrNG dengan Izin pengguna default otomatis dibuat saat teman di server media yang memenuhi syarat masuk untuk pertama kali.',
+  'lumen.help.detail.admin-jellyfin-quick-connect':
+    'Jika aktif, pengguna Jellyfin hanya dapat masuk dengan kode Quick Connect, bukan dengan nama pengguna dan kata sandi. Opsi Masuk dengan server media harus aktif.',
+  'lumen.help.detail.admin-api-key':
+    'Memberikan akses API penuh di tingkat server kepada skrip dan integrasi pihak ketiga. Membuat kunci baru langsung menonaktifkan kunci sebelumnya.',
+  'lumen.help.detail.admin-spotify-client-id':
+    'Buat aplikasi di developer.spotify.com lalu tempel ID kliennya di sini agar anggota dapat mengimpor daftar putar dan album publik dari Spotify.',
+  'lumen.help.detail.admin-spotify-client-secret':
+    'Disimpan dalam bentuk terenkripsi di server dan tidak ditampilkan lagi setelah disimpan. Kosongkan untuk tetap menggunakan rahasia yang sudah tersimpan.',
+  'lumen.help.summary.admin-spotify-remove-secret':
+    'Hapus rahasia klien Spotify yang tersimpan dan nonaktifkan impor dari Spotify.',
+  'lumen.help.detail.admin-spotify-remove-secret':
+    'Mencentang opsi ini lalu menyimpan akan langsung menghapus rahasia klien Spotify yang tersimpan.',
+  'lumen.help.detail.admin-download-path-mappings':
+    'Array JSON dengan {serviceType, serviceId?, remoteRoot, localRoot}. Memetakan jalur *arr jarak jauh ke titik kait hanya-baca di dalam SeerrNG untuk menyediakan unduhan.',
+  'lumen.help.detail.admin-lumen-signin-server':
+    'Mengganti nama produk server media yang terdeteksi atau label tampilan kustom pada tombol masuk Lumen, penanda status, dan tautan pendamping.',
+  'lumen.help.detail.admin-lumen-login-full-seerr':
+    'Aktif secara default. Nonaktifkan jika anggota hanya boleh menggunakan Lumen, misalnya saat Lumen berjalan sebagai pendamping terpisah dan opsi Batasi nonadministrator ke Lumen tidak tersedia. Administrator tetap dapat membuka SeerrNG lengkap dari menu Lumen.',
+  'lumen.help.summary.admin-lumen-login-style':
+    'Pilih antara tombol penyedia masuk atau formulir yang langsung meminta kredensial.',
+  'lumen.help.detail.admin-lumen-login-style':
+    'Tombol menampilkan pilihan penyedia masuk dan mengingat metode terakhir di tiap perangkat; Formulir langsung menampilkan kolom nama pengguna dan kata sandi Jellyfin atau Emby.',
+  'lumen.help.summary.admin-lumen-seerr-url':
+    'URL publik yang dibuka saat tautan SeerrNG lengkap di Lumen diklik.',
+  'lumen.help.detail.admin-lumen-seerr-url':
+    'Isi jika Lumen mandiri dihosting secara terpisah agar tautan SeerrNG lengkap mengarah ke URL instans utama SeerrNG Anda.',
+  'lumen.help.summary.admin-lumen-audiobookshelf-url':
+    'URL publik yang dibuka oleh tombol Dengarkan di Audiobookshelf.',
+  'lumen.help.detail.admin-lumen-audiobookshelf-url':
+    'Kosongkan untuk menggunakan URL eksternal yang diatur di Administrasi > Audiobookshelf.',
+  'lumen.help.summary.admin-lumen-kavita-url':
+    'URL publik yang dibuka oleh tombol Baca di Kavita.',
+  'lumen.help.detail.admin-lumen-kavita-url':
+    'Kosongkan untuk menggunakan URL eksternal yang tersimpan di halaman koneksi Kavita.',
+  'lumen.help.summary.admin-lumen-branding-name':
+    'Judul yang ditampilkan di samping logo dan di tab browser.',
+  'lumen.help.detail.admin-lumen-branding-name':
+    'Menggantikan nama SeerrNG di header dan judul halaman Lumen. Kosongkan kolom ini untuk hanya menampilkan logo.',
+  'lumen.help.summary.admin-lumen-branding-logo':
+    'URL logo khusus untuk header atau gambar yang diunggah (maks. 2 MB).',
+  'lumen.help.detail.admin-lumen-branding-logo':
+    'Unggah file PNG, JPEG, atau WebP ke penyimpanan Lumen yang dapat ditulisi, atau gunakan URL HTTPS maupun aset di /branding/ yang dipasang.',
+  'lumen.help.summary.admin-lumen-branding-icon':
+    'URL favicon khusus untuk tab browser atau gambar yang diunggah (maks. 2 MB).',
+  'lumen.help.detail.admin-lumen-branding-icon':
+    'Ikon persegi berformat PNG, JPEG, WebP, atau SVG yang ditampilkan di tab browser pada semua halaman Lumen.',
+  'lumen.help.summary.admin-lumen-branding-shape':
+    'Bentuk potongan yang diterapkan pada logo di header.',
+  'lumen.help.detail.admin-lumen-branding-shape':
+    'Pilihan Persegi membulat dan Lingkaran memotong logo persegi mengikuti bentuknya. Pilihan Sesuai unggahan mempertahankan logo teks transparan atau lebar tanpa dipotong.',
+  'lumen.help.summary.admin-lumen-branding-preview':
+    'Pratinjau langsung tampilan logo Anda di navigasi.',
+  'lumen.help.detail.admin-lumen-branding-preview':
+    'Pratinjau langsung diperbarui saat Anda mengubah Nama, Logo, atau Bentuk logo, sebelum perubahan disimpan.',
+  'lumen.help.summary.admin-lumen-music-app':
+    'Izinkan anggota membuka lagu dan album di pemutar musik ini.',
+  'lumen.help.detail.admin-lumen-music-app':
+    'Menonaktifkan aplikasi akan menyembunyikannya dari pilihan anggota di Anda > Pemutaran. Jika semua aplikasi dinonaktifkan, tombol Putar disembunyikan dan anggota hanya dapat mendengarkan cuplikan lagu.',
+  'lumen.help.summary.admin-lumen-music-default':
+    'Pemutar musik bawaan bagi anggota yang belum memilih pemutar.',
+  'lumen.help.detail.admin-lumen-music-default':
+    'Hanya aplikasi yang diaktifkan di atas yang dapat dipilih. Anggota akan otomatis menggunakan pemutar ini jika belum memilih.',
+  'lumen.help.detail.admin-4k-requests':
+    'Jika aktif, opsi permintaan film dan serial 4K serta pelacakan 4K terpisah berlaku di seluruh aplikasi. Jika nonaktif, opsi 4K disembunyikan di semua halaman. Tetap memerlukan layanan Radarr/Sonarr 4K.',
+  'lumen.help.detail.admin-partial-requests':
+    'Jika aktif, anggota dapat memilih musim atau episode tertentu saat meminta serial TV. Jika nonaktif, anggota hanya dapat meminta serial lengkap.',
+  'lumen.help.detail.admin-special-episodes':
+    'Jika aktif, episode spesial di Musim 0 muncul dalam pilihan musim untuk permintaan serial TV. Jika nonaktif, Musim 0 disembunyikan dari pilihan tersebut.',
+  'lumen.help.detail.admin-track-episode-availability':
+    'Jika aktif, ketersediaan file tiap episode dilacak di Sonarr dan server media. Pelacakan di Sonarr memerlukan TheTVDB sebagai penyedia metadata agar nomor episode cocok.',
+  'lumen.help.detail.admin-tv-watch-gate-global':
+    'Jika aktif, pengguna yang tidak dikecualikan harus selesai menonton musim reguler sebelumnya sebelum dapat meminta musim berikutnya. Jika nonaktif, tiap akun dapat meminta agar aturan ini diberlakukan untuk akunnya.',
+  'lumen.help.detail.admin-person-bulk-requests':
+    'Jika aktif, halaman aktor dan sutradara menyediakan opsi untuk meminta banyak film sekaligus. Permintaan dikirim per 100 film. Jika nonaktif, film harus diminta satu per satu.',
+  'lumen.help.summary.admin-quota-type':
+    'Pilih kategori media untuk melihat atau menyimpan kuota bawaannya.',
+  'lumen.help.detail.admin-quota-type':
+    'Mengganti kategori akan menampilkan pengaturan kategori tersebut. Tombol Simpan kuota bawaan hanya menyimpan kuota untuk jenis media yang sedang dipilih.',
+  'lumen.help.summary.admin-quota-limit':
+    'Jumlah maksimum permintaan dalam periode tersebut (0 = tanpa batas).',
+  'lumen.help.detail.admin-quota-limit':
+    'Berlaku bagi pengguna yang tidak memiliki kuota khusus. Masukkan 0 agar jumlah permintaan tidak dibatasi. Batas maksimum kuota bawaan adalah 10.000 (100.000 untuk kuota per pengguna).',
+  'lumen.help.summary.admin-quota-days':
+    'Periode berjalan dalam hitungan hari untuk batas permintaan (0 = sepanjang waktu).',
+  'lumen.help.detail.admin-quota-days':
+    'Jika Batas permintaan lebih dari 0, nilai 0 menghitung semua permintaan sepanjang waktu. Nilai N yang lebih dari 0 menghitung permintaan dalam N hari terakhir.',
+  'lumen.help.detail.admin-age-gate-default':
+    'Jika aktif, akun tanpa pengaturan khusus tidak dapat mengakses konten Dewasa atau judul dengan klasifikasi di atas batas. Jika nonaktif, akun baru tidak dibatasi secara bawaan. Admin selalu dikecualikan.',
+  'lumen.help.detail.admin-age-gate-country':
+    'Kode negara ISO dua huruf (misalnya US, GB, CA) yang menentukan klasifikasi usia yang digunakan untuk memfilter konten bagi akun yang dibatasi.',
+  'lumen.help.summary.admin-age-gate-movie-max':
+    'Klasifikasi usia tertinggi untuk film yang dapat dijelajahi atau diminta oleh akun yang dibatasi.',
+  'lumen.help.detail.admin-age-gate-movie-max':
+    'Judul dengan klasifikasi di atas batas ini atau tanpa klasifikasi yang diakui di Negara klasifikasi disembunyikan dari akun yang dibatasi.',
+  'lumen.help.summary.admin-age-gate-tv-max':
+    'Klasifikasi usia tertinggi untuk serial TV yang dapat dijelajahi atau diminta oleh akun yang dibatasi.',
+  'lumen.help.detail.admin-age-gate-tv-max':
+    'Server memblokir akses akun yang dibatasi ke serial dengan klasifikasi di atas batas ini atau tanpa klasifikasi di Negara klasifikasi.',
+  'lumen.help.detail.admin-include-adult':
+    'Jika aktif, pengguna yang tidak dibatasi dapat melihat judul yang ditandai sebagai Dewasa oleh TMDB di hasil pencarian dan halaman Temukan. Jika nonaktif, hasil Dewasa dari TMDB disembunyikan untuk semua pengguna.',
+  'lumen.help.detail.admin-category-adult':
+    'Memerlukan layanan Whisparr v3 yang sudah dikonfigurasi dan izin Dewasa yang diberikan secara eksplisit kepada tiap pengguna. Akun yang dibatasi tidak dapat melihat konten Dewasa.',
+  'lumen.help.summary.admin-category-sports':
+    'Izinkan penelusuran siaran olahraga langsung, akses ke panduan Tunerr, dan permintaan melalui Sportarr.',
+  'lumen.help.detail.admin-category-sports':
+    'Menampilkan bagian Olahraga di navigasi dan mengaktifkan alur permintaan olahraga melalui Sportarr / Tunerr.',
+  'lumen.help.summary.managed-user-age-gate':
+    'Ganti pembatasan usia bawaan server untuk akun ini.',
+  'lumen.help.detail.managed-user-age-gate':
+    'Gunakan setelan bawaan server mengikuti Admin > Rating usia; Dibatasi mengunci konten untuk penonton matang atau dewasa; Tanpa batasan membuka seluruh katalog (sesuai izin Dewasa).',
+  'lumen.help.summary.managed-user-indexer-details':
+    'Atur apakah pengguna ini dapat melihat nama indexer Prowlarr di hasil pencarian.',
+  'lumen.help.detail.managed-user-indexer-details':
+    'Detail indexer global harus diaktifkan di pengaturan Prowlarr. Pilihan langsung disimpan.',
+  'lumen.help.summary.managed-user-request-dest':
+    'Batasi layanan Radarr/Sonarr yang dapat menerima permintaan pengguna ini.',
+  'lumen.help.detail.managed-user-request-dest':
+    'Pilih satu atau beberapa tujuan, atau biarkan kosong untuk menggunakan pemilihan server bawaan dan Aturan pengecualian.',
+  'lumen.help.summary.managed-user-quota-limit':
+    'Jumlah maksimum permintaan untuk pengguna dan kategori ini (kosong = setelan bawaan server).',
+  'lumen.help.detail.managed-user-quota-limit':
+    'Kosongkan Batas dan Hari untuk mengikuti setelan bawaan server di Batas permintaan. Isi batas dengan 0 agar tidak terbatas.',
+  'lumen.help.summary.managed-user-quota-days':
+    'Periode berjalan kuota pengguna ini dalam hari (0 = sepanjang waktu).',
+  'lumen.help.detail.managed-user-quota-days':
+    'Isi Batas permintaan jika ingin mengubah setelan bawaan. Kosongkan kedua kolom untuk mengikuti kuota bawaan server.',
+  'lumen.help.detail.admin-csrf-protection':
+    'Jika aktif, token CSRF memblokir permintaan lintas situs yang mengubah status. HTTPS diperlukan agar cookie terkirim dengan benar. Menonaktifkannya mengurangi perlindungan terhadap CSRF.',
+  'lumen.help.detail.admin-force-ipv4':
+    'Jika aktif, koneksi keluar akan mencoba alamat IPv4 sebelum IPv6. Berguna jika perutean IPv6 tidak berfungsi di kontainer Docker.',
+  'lumen.help.detail.admin-trust-proxy':
+    'Jika aktif, alamat IP klien dibaca dari header X-Forwarded-* milik satu proksi balik tepercaya. Biarkan nonaktif jika server dapat diakses langsung tanpa proksi.',
+  'lumen.help.detail.admin-restrict-admin-signin':
+    'Jika aktif, administrator tidak dapat masuk dari luar Jaringan administrator yang diizinkan. Jika menggunakan proksi balik, aktifkan Percayai proksi balik dan sanitasi header X-Forwarded-For.',
+  'lumen.help.detail.admin-allowed-admin-networks':
+    'Maksimal 100 alamat IPv4/IPv6 atau rentang CIDR (satu per baris) yang diizinkan untuk login administrator saat pembatasan jaringan aktif.',
+  'lumen.help.detail.admin-dns-cache-settings':
+    'Jika aktif, hasil pencarian DNS disimpan di memori sesuai TTL minimum dan maksimum di bawah. Nonaktifkan saat memeriksa masalah alamat IP LAN yang sudah kedaluwarsa atau berubah.',
+  'lumen.help.detail.admin-api-timeout':
+    'Waktu tunggu SeerrNG untuk API eksternal sebelum permintaan dibatalkan, dalam detik (0 menonaktifkan batas waktu). Nilai yang terlalu rendah dapat menyebabkan pengambilan metadata sesekali gagal.',
+  'lumen.help.detail.admin-outbound-proxy':
+    'Jika aktif, semua panggilan layanan HTTP/HTTPS keluar dari SeerrNG dirutekan melalui host dan port proksi yang dikonfigurasi. Tidak melayani koneksi HTTPS masuk.',
+  'lumen.help.detail.admin-proxy-password':
+    'Kata sandi opsional untuk proksi HTTP/HTTPS keluar yang menggunakan autentikasi. Setelah menyimpan, biarkan kolom ini kosong untuk mempertahankan kata sandi yang tersimpan.',
+  'lumen.help.detail.admin-proxy-bypass':
+    'Nama host atau subdomain dengan wildcard (misalnya *.local), dipisahkan dengan koma, yang diakses langsung tanpa proksi keluar.',
+  'lumen.help.detail.admin-https-tls':
+    'Nonaktif hanya melayani HTTP; Ditandatangani sendiri membuat sertifikat lokal untuk Port HTTPS; Sertifikat sendiri menggunakan jalur sertifikat dan kunci PEM Anda. Perubahan pada listener memerlukan mulai ulang.',
+  'lumen.help.summary.network-dns-min-ttl':
+    'Durasi minimum penyimpanan rekaman DNS di cache, dalam detik (kecuali DNS menetapkan durasi yang lebih lama).',
+  'lumen.help.detail.network-dns-min-ttl':
+    'Batas minimum opsional dalam detik untuk entri cache DNS di memori. Isi 0 atau biarkan kosong untuk menggunakan pengaturan TTL bawaan.',
+  'lumen.help.summary.network-dns-max-ttl':
+    'Durasi maksimum penyimpanan respons DNS di cache, dalam detik.',
+  'lumen.help.detail.network-dns-max-ttl':
+    'Membatasi berapa lama hasil DNS disimpan di cache sebelum pencarian baru dilakukan. Berguna jika alamat IP LAN atau kontainer berubah-ubah.',
+  'lumen.help.summary.network-proxy-host':
+    'Nama host atau alamat IP proksi HTTP/HTTPS keluar.',
+  'lumen.help.detail.network-proxy-host':
+    'Wajib diisi jika Proksi keluar aktif. Jangan sertakan http:// kecuali konfigurasi proksi Anda hanya mengharapkan host/IP.',
+  'lumen.help.summary.network-proxy-port': 'Port TCP server proksi keluar.',
+  'lumen.help.detail.network-proxy-port':
+    'Port proksi yang umum digunakan antara lain 8080, 3128, dan 8888.',
+  'lumen.help.summary.network-proxy-ssl':
+    'Hubungkan ke server proksi melalui TLS/HTTPS.',
+  'lumen.help.detail.network-proxy-ssl':
+    'Aktifkan hanya jika listener proksi menerima koneksi TLS terenkripsi secara langsung.',
+  'lumen.help.summary.network-proxy-user':
+    'Nama pengguna untuk proksi keluar yang menggunakan autentikasi.',
+  'lumen.help.detail.network-proxy-user':
+    'Opsional, kecuali proksi Anda mewajibkan autentikasi Basic.',
+  'lumen.help.summary.network-proxy-clear-password':
+    'Hapus kata sandi proksi keluar yang tersimpan saat menyimpan pengaturan.',
+  'lumen.help.detail.network-proxy-clear-password':
+    'Centang lalu simpan untuk menghapus kata sandi proksi yang tersimpan. Selama opsi ini dicentang, kolom kata sandi tidak dapat diedit.',
+  'lumen.help.summary.network-proxy-bypass-local':
+    'Jangan gunakan proksi keluar untuk alamat loopback dan LAN privat.',
+  'lumen.help.detail.network-proxy-bypass-local':
+    'Permintaan dari Docker lokal, LAN, dan loopback ke Radarr, Sonarr, Plex, dan Prowlarr tetap dikirim langsung.',
+  'lumen.help.summary.network-tls-port':
+    'Port TCP yang digunakan listener HTTPS bawaan SeerrNG.',
+  'lumen.help.detail.network-tls-port':
+    'Harus berbeda dari port HTTP (bawaan 5056). Setelah mengubah port ini, mulai ulang SeerrNG.',
+  'lumen.help.summary.network-tls-hostnames':
+    'Nama host dan alamat IP yang dicantumkan dalam SAN sertifikat yang ditandatangani sendiri.',
+  'lumen.help.detail.network-tls-hostnames':
+    'Nama DNS dan alamat IP yang dipisahkan dengan koma (default: localhost,127.0.0.1,::1) dan dipercaya saat browser memverifikasi sertifikat yang dibuat.',
+  'lumen.help.summary.network-tls-cert-file':
+    'Lokasi file sertifikat PEM yang dapat diakses dari dalam proses SeerrNG.',
+  'lumen.help.detail.network-tls-cert-file':
+    'File harus dapat dibaca oleh kontainer atau proses SeerrNG jika mode HTTPS bawaan diatur ke Sertifikat sendiri.',
+  'lumen.help.summary.network-tls-key-file':
+    'Lokasi file kunci privat tanpa enkripsi yang dapat diakses dari dalam proses SeerrNG.',
+  'lumen.help.detail.network-tls-key-file':
+    'Kunci harus cocok dengan file sertifikat dan hanya boleh dapat dibaca oleh pengguna sistem yang menjalankan SeerrNG.',
+  'lumen.help.summary.network-tls-ca-file':
+    'Lokasi opsional file PEM berisi rantai CA perantara.',
+  'lumen.help.detail.network-tls-ca-file':
+    'Hanya diperlukan jika klien perlu menerima sertifikat perantara bersama sertifikat yang Anda sediakan.',
+  'lumen.help.summary.network-tls-cert-notice':
+    'Tampilkan sidik jari SHA-256 sertifikat di halaman masuk.',
+  'lumen.help.detail.network-tls-cert-notice':
+    'Membantu anggota rumah tangga memverifikasi sidik jari sertifikat yang ditandatangani sendiri atau diterbitkan oleh CA privat saat masuk.',
+  'lumen.help.summary.network-tls-redirect-http':
+    'Alihkan lalu lintas HTTP tanpa enkripsi ke port HTTPS secara otomatis.',
+  'lumen.help.detail.network-tls-redirect-http':
+    'Simpan dan uji konfigurasi HTTPS sebelum mengaktifkan pengalihan. Jika HTTPS gagal, browser mungkin tidak bisa lagi membuka antarmuka.',
+  'lumen.help.summary.network-tls-allow-http-auth':
+    'Izinkan cookie sesi masuk browser dikirim melalui HTTP tanpa enkripsi.',
+  'lumen.help.detail.network-tls-allow-http-auth':
+    'Lebih aman jika dinonaktifkan. Aktifkan hanya di LAN terisolasi jika klien tidak dapat memverifikasi TLS, karena cookie sesi yang dikirim melalui HTTP dapat disadap.',
+  'lumen.help.summary.network-tls-http-ack':
+    'Konfirmasikan bahwa Anda menerima risiko penggunaan cookie sesi masuk melalui HTTP tanpa enkripsi.',
+  'lumen.help.detail.network-tls-http-ack':
+    'Wajib jika opsi sesi browser terautentikasi melalui HTTP diaktifkan dan HTTPS bawaan dinonaktifkan.',
+  'lumen.help.summary.connection-host-name':
+    'Nama singkat yang mudah dikenali untuk ditampilkan di menu pilihan host layanan.',
+  'lumen.help.detail.connection-host-name':
+    'Pilih nama yang mudah dikenali, misalnya Unraid Box atau Docker Host (maksimal 64 karakter dan 16 host tersimpan).',
+  'lumen.help.summary.connection-host-address':
+    'Nama host atau alamat IP tanpa skema atau port.',
+  'lumen.help.detail.connection-host-address':
+    'Masukkan nama host atau alamat IP saja (misalnya 192.168.1.20 atau media-server). Memilih host tersimpan akan mengisi kolom Nama host pada formulir layanan.',
+  'lumen.help.summary.saved-connection-host':
+    'Isi otomatis kolom Nama host dari daftar Host koneksi Anda.',
+  'lumen.help.detail.saved-connection-host':
+    'Saat Anda memilih host tersimpan, nama hostnya akan disalin ke formulir di bawah. Kelola host tersimpan di /admin/connection-hosts.',
+  'lumen.help.summary.discovery-trakt-client-id':
+    'ID klien aplikasi API Trakt untuk menautkan daftar tontonan dan riwayat menonton.',
+  'lumen.help.detail.discovery-trakt-client-id':
+    'Daftarkan aplikasi di trakt.tv/oauth/applications agar pengguna dapat menautkan Trakt di Akun tertaut.',
+  'lumen.help.summary.discovery-anilist-client-id':
+    'ID klien OAuth AniList untuk menyinkronkan daftar anime.',
+  'lumen.help.detail.discovery-anilist-client-id':
+    'Buat klien OAuth di pengaturan pengembang AniList agar pengguna dapat memberikan izin akses ke AniList di Akun tertaut.',
+  'lumen.help.summary.discovery-anilist-client-secret':
+    'Rahasia klien OAuth AniList (disembunyikan setelah disimpan).',
+  'lumen.help.detail.discovery-anilist-client-secret':
+    'Diperlukan bersama ID klien untuk pertukaran token OAuth AniList. Setelah disimpan, biarkan kolom ini kosong untuk mempertahankan nilai yang ada.',
+  'lumen.help.summary.discovery-simkl-client-id':
+    'ID klien API Simkl untuk melacak tontonan dengan PIN.',
+  'lumen.help.detail.discovery-simkl-client-id':
+    'Buat aplikasi di simkl.com/settings/developer agar pengguna dapat menautkan akun Simkl dengan PIN.',
+  'lumen.help.summary.discovery-mdblist-api-key':
+    'Kunci API MDBList untuk server, digunakan untuk menampilkan penilaian terkurasi dan melengkapi informasi daftar.',
+  'lumen.help.detail.discovery-mdblist-api-key':
+    'Buat kunci API di pengaturan akun MDBList Anda. Setelah disimpan, biarkan kolom ini kosong untuk mempertahankan kunci yang ada.',
+  'lumen.help.summary.discovery-region-discover':
+    'Filter negara default untuk deretan judul di Temukan, kecuali jika diubah oleh pengguna.',
+  'lumen.help.detail.discovery-region-discover':
+    'Biarkan opsi Semua wilayah dipilih agar hasil Temukan tidak dibatasi menurut negara rilis.',
+  'lumen.help.summary.discovery-region-streaming':
+    'Negara default untuk penyedia tontonan dan ketersediaan streaming.',
+  'lumen.help.detail.discovery-region-streaming':
+    'Menentukan katalog streaming yang diperiksa untuk melihat ketersediaan judul dan langganan pengguna, kecuali jika pengguna memilih negara lain.',
+  'lumen.help.summary.discovery-language-discover':
+    'Filter default berdasarkan bahasa lisan asli untuk Temukan.',
+  'lumen.help.detail.discovery-language-discover':
+    'Biarkan opsi Semua bahasa dipilih untuk menampilkan rilis dalam semua bahasa asli.',
+  'lumen.help.summary.discovery-language-blocklist':
+    'Bahasa yang digunakan saat memindai tag dan genre untuk pemblokiran otomatis.',
+  'lumen.help.detail.discovery-language-blocklist':
+    'Terpisah dari setelan Bahasa Temukan. Menentukan nama tag dan genre TMDB serta hasil pemindaian yang diperiksa oleh tugas daftar blokir.',
+  'lumen.help.summary.discovery-hide-available':
+    'Sembunyikan judul yang sudah tersedia di pustaka dari deretan judul di Temukan.',
+  'lumen.help.detail.discovery-hide-available':
+    'Berlaku untuk rak di Temukan bagi semua pengguna di server ini. Judul yang tersedia tetap muncul di hasil pencarian.',
+  'lumen.help.summary.discovery-hide-blocklisted':
+    'Sembunyikan judul yang diblokir dari pengelola daftar blokir di Temukan.',
+  'lumen.help.detail.discovery-hide-blocklisted':
+    'Jika nonaktif, pengguna dengan izin Kelola daftar blokir masih bisa melihat judul yang diblokir di Temukan.',
+  'lumen.help.summary.discovery-blocklist-keywords':
+    'ID kata kunci TMDB yang dipisahkan koma untuk ditambahkan ke daftar blokir secara otomatis oleh tugas.',
+  'lumen.help.detail.discovery-blocklist-keywords':
+    'Maksimal 100 ID kata kunci TMDB berupa angka. Gunakan Cari kata kunci di bawah untuk mencari ID berdasarkan nama.',
+  'lumen.help.summary.discovery-blocklist-pages':
+    'Jumlah halaman hasil TMDB (0–250) yang dipindai per tag atau genre.',
+  'lumen.help.detail.discovery-blocklist-pages':
+    'Angka yang lebih tinggi membuat tugas Proses aturan daftar blokir menjangkau lebih banyak halaman katalog, tetapi menambah jumlah panggilan API (default 50).',
+  'lumen.help.summary.streaming-policy-enabled':
+    'Terapkan aturan otomatis untuk menyetujui, menahan, atau menolak permintaan berdasarkan langganan streaming.',
+  'lumen.help.detail.streaming-policy-enabled':
+    'Jika nonaktif, langganan streaming pengguna hanya ditampilkan sebagai informasi dan tidak memblokir atau mengubah permintaan.',
+  'lumen.help.summary.streaming-policy-when':
+    'Kondisi yang dinilai berdasarkan langganan yang disimpan oleh pemohon.',
+  'lumen.help.detail.streaming-policy-when':
+    'Tindakan pada bagian Permintaan di bawah dijalankan jika film atau serial yang diminta sesuai dengan kondisi Tersedia atau Tidak tersedia di layanan pilihan pemohon.',
+  'lumen.help.summary.streaming-policy-action':
+    'Tindakan yang dijalankan jika kondisi streaming terpenuhi.',
+  'lumen.help.detail.streaming-policy-action':
+    'Tolak memblokir permintaan dengan pesan Anda. Perlu persetujuan menahan permintaan hingga disetujui. Setujui menyetujui permintaan secara otomatis.',
+  'lumen.help.summary.streaming-policy-rejection':
+    'Pesan yang ditampilkan kepada pengguna saat permintaan ditolak oleh kebijakan ini.',
+  'lumen.help.detail.streaming-policy-rejection':
+    'Penjelasan dalam teks biasa (maksimal 1.000 karakter) yang memberi tahu anggota mengapa permintaan ditolak.',
+  'lumen.help.summary.streaming-policy-override':
+    'Izinkan pengguna tertentu atau pengelola permintaan untuk mengesampingkan aturan ini.',
+  'lumen.help.detail.streaming-policy-override':
+    'Jika aktif, permintaan yang mendapat izin dapat mengesampingkan penolakan berdasarkan kebijakan streaming.',
+  'lumen.help.summary.identity-pack-ack':
+    'Konfirmasikan publikasi pencocokan bersama untuk semua pengguna di server ini.',
+  'lumen.help.detail.identity-pack-ack':
+    'Konfirmasi ini wajib karena paket bersama langsung berlaku untuk semua pengguna (pencocokan judul pribadi tetap diprioritaskan).',
+  'lumen.help.summary.metadata-tv-provider':
+    'Sumber metadata utama untuk halaman serial TV dan musimnya.',
+  'lumen.help.detail.metadata-tv-provider':
+    'TMDB menggunakan The Movie Database. TheTVDB diperlukan jika Anda mengaktifkan pelacakan ketersediaan per episode dengan Sonarr. Lakukan pengujian setelah mengubah pengaturan ini.',
+  'lumen.help.summary.metadata-anime-provider':
+    'Sumber metadata utama untuk serial anime dan episodenya.',
+  'lumen.help.detail.metadata-anime-provider':
+    'Pilih TMDB atau TheTVDB sebagai sumber penomoran musim dan episode anime.',
+  'lumen.help.summary.metadata-caa-concurrent':
+    'Jumlah maksimum permintaan serentak ke Cover Art Archive (1–5).',
+  'lumen.help.detail.metadata-caa-concurrent':
+    'Gunakan angka rendah (1–2) agar tidak terkena pembatasan laju permintaan dari MusicBrainz atau Cover Art Archive.',
+  'lumen.help.summary.metadata-caa-rps':
+    'Jumlah permintaan ke Cover Art Archive yang diizinkan per detik (1–50).',
+  'lumen.help.detail.metadata-caa-rps':
+    'Hitungan ini mencakup setiap langkah pengalihan yang telah divalidasi ke server Internet Archive.',
+  'lumen.help.detail.admin-metadata-books':
+    'Kode ISO tiga huruf yang dipisahkan koma (misalnya eng, fre, ger; maksimal 50 kode). Kosongkan untuk mengizinkan semua bahasa.',
+  'lumen.help.summary.metadata-cred-comicvine':
+    'Kunci API ComicVine gratis untuk menemukan dan mencari komik.',
+  'lumen.help.detail.metadata-cred-comicvine':
+    'Daftar di comicvine.gamespot.com/api. Setelah menyimpan, biarkan kolom ini kosong untuk mempertahankan kunci yang tersimpan.',
+  'lumen.help.summary.metadata-cred-metron':
+    'Token Metron opsional sebagai cadangan untuk pencocokan komik.',
+  'lumen.help.detail.metadata-cred-metron':
+    'Metron digunakan jika pencarian di ComicVine tidak menemukan kecocokan. Memerlukan akun Metron.',
+  'lumen.help.summary.metadata-cred-google-books':
+    'Kunci API Google Books untuk mencari majalah dan buku dalam katalog publik.',
+  'lumen.help.detail.metadata-cred-google-books':
+    'Buat kunci Books API di Google Cloud Console untuk digunakan bersama LazyLibrarian guna menemukan majalah.',
+  'lumen.help.summary.metadata-cred-youtube':
+    'Kunci Google YouTube Data API v3 untuk mengimpor playlist YouTube publik.',
+  'lumen.help.detail.metadata-cred-youtube':
+    'Diperlukan untuk mengidentifikasi trek dalam playlist YouTube, tetapi tidak jika hanya menggunakan tautan trailer.',
+  'lumen.help.summary.metadata-cred-remove':
+    'Centang lalu simpan untuk menghapus kredensial metadata yang tersimpan ini.',
+  'lumen.help.detail.metadata-cred-remove':
+    'Selama dicentang, kunci pengganti tidak bisa dimasukkan. Saat disimpan, kredensial rahasia yang tersimpan akan dihapus.',
+  'lumen.help.detail.admin-swipe':
+    'Jika aktif, kumpulan kartu rekomendasi Geser muncul di navigasi Lumen. Jika nonaktif, Geser disembunyikan dari semua anggota.',
+  'lumen.help.summary.ai-swipe-provider':
+    'Layanan AI untuk mengurutkan kartu Geser dan menjelaskan alasan di balik rekomendasinya.',
+  'lumen.help.detail.ai-swipe-provider':
+    'Jika Nonaktif, urutan katalog digunakan tanpa memanggil AI eksternal. Server Anthropic atau server yang kompatibel dengan OpenAI menerima judul, catatan preferensi, dan riwayat geser untuk mengurutkan kartu.',
+  'lumen.help.summary.ai-swipe-model':
+    'ID model yang digunakan oleh penyedia AI Anda.',
+  'lumen.help.detail.ai-swipe-model':
+    'Memilih Anthropic akan otomatis mengisi model Claude bawaan dan mengganti model yang sebelumnya dimasukkan. Untuk Ollama atau LM Studio, masukkan tag model yang sudah diunduh.',
+  'lumen.help.summary.ai-swipe-base-url':
+    'URL dasar API untuk OpenAI atau server lokal yang kompatibel.',
+  'lumen.help.detail.ai-swipe-base-url':
+    'Contoh: https://api.openai.com/v1 atau http://ollama:11434/v1. Diabaikan saat menggunakan Anthropic.',
+  'lumen.help.summary.ai-swipe-effort':
+    'Mengatur tingkat penalaran yang diminta dari model AI.',
+  'lumen.help.detail.ai-swipe-effort':
+    'Tingkat penalaran yang lebih tinggi dapat meningkatkan kualitas rekomendasi, tetapi menambah waktu tunggu dan biaya token per set kartu Geser.',
+  'lumen.help.summary.ai-swipe-api-key':
+    'Kunci API rahasia untuk Anthropic atau penyedia OpenAI jarak jauh.',
+  'lumen.help.detail.ai-swipe-api-key':
+    'Opsional untuk server lokal (seperti Ollama) yang tidak memerlukan autentikasi. Setelah menyimpan kunci, biarkan kolom ini kosong agar kunci tetap digunakan.',
+  'lumen.help.summary.ai-swipe-clear-key':
+    'Hapus kunci API AI Temukan yang tersimpan saat menyimpan perubahan.',
+  'lumen.help.detail.ai-swipe-clear-key':
+    'Menghapus kunci yang tersimpan dari konfigurasi server. Mengatur Penyedia AI ke Nonaktif tidak menghapus kunci yang tersimpan kecuali opsi ini dicentang.',
+  'lumen.help.detail.admin-recognition':
+    'Jika aktif, pengguna dapat membagikan tangkapan layar, URL, dan ISBN untuk mencari dan meminta judul. Jika nonaktif, pencarian judul lewat fitur Bagikan untuk Meminta dinonaktifkan.',
+  'lumen.help.summary.recognition-local-ocr':
+    'Ekstrak teks dari tangkapan layar yang diunggah secara lokal dengan Tesseract.',
+  'lumen.help.detail.recognition-local-ocr':
+    'Jika aktif, pengenalan teks dijalankan di server SeerrNG tanpa mengirim gambar ke AI pihak ketiga.',
+  'lumen.help.summary.recognition-vision-provider':
+    'Model AI visual eksternal opsional untuk tangkapan layar yang sulit dibaca.',
+  'lumen.help.detail.recognition-vision-provider':
+    'Jika nonaktif, hanya OCR lokal yang digunakan. Penting: mengubah Penyedia AI Visual akan otomatis menghapus centang pada Izin Mengirim Gambar Unggahan hingga Anda mengonfirmasinya kembali.',
+  'lumen.help.summary.recognition-vision-base-url':
+    'URL dasar server AI visual yang kompatibel dengan OpenAI.',
+  'lumen.help.detail.recognition-vision-base-url':
+    'Penting: mengubah URL Dasar akan otomatis mencabut Izin Mengirim Gambar Unggahan, sehingga endpoint baru memerlukan persetujuan ulang secara eksplisit.',
+  'lumen.help.summary.recognition-vision-model':
+    'ID model yang mendukung pemrosesan gambar (misalnya claude-sonnet atau gpt-4o).',
+  'lumen.help.detail.recognition-vision-model':
+    'Model harus mendukung input gambar pada penyedia yang dipilih.',
+  'lumen.help.summary.recognition-vision-api-key':
+    'Kunci API rahasia untuk penyedia AI visual.',
+  'lumen.help.detail.recognition-vision-api-key':
+    'Disimpan dengan aman di server dan tidak akan ditampilkan lagi setelah disimpan.',
+  'lumen.help.summary.recognition-vision-clear-key':
+    'Hapus kunci API AI visual yang tersimpan saat menyimpan perubahan.',
+  'lumen.help.detail.recognition-vision-clear-key':
+    'Menghapus kunci API AI visual yang tersimpan ketika perubahan disimpan.',
+  'lumen.help.summary.recognition-external-consent':
+    'Persetujuan eksplisit diperlukan sebelum gambar pengguna dikirim ke AI.',
+  'lumen.help.detail.recognition-external-consent':
+    'Tangkapan layar yang diunggah tetap berada di server lokal kecuali opsi ini dicentang. Mengubah Penyedia AI Visual atau URL Dasar akan otomatis menghapus centang pada opsi ini.',
+  'lumen.help.summary.recognition-max-image':
+    'Ukuran unggahan maksimum per tangkapan layar dalam MiB (0,0625–20 MiB).',
+  'lumen.help.detail.recognition-max-image':
+    'Batas yang lebih besar memungkinkan unggahan tangkapan layar tanpa kompresi, tetapi memerlukan lebih banyak memori saat mengunggah (batas bawaan 6 MiB).',
+  'lumen.help.summary.override-service':
+    'Layanan *arr tujuan yang menggunakan aturan penggantian ini.',
+  'lumen.help.detail.override-service':
+    'Mengubah jenis layanan akan menghapus kondisi yang tidak kompatibel dan mengambil profil kualitas, folder akar, serta tag untuk layanan yang dipilih.',
+  'lumen.help.summary.override-condition':
+    'Filter opsional. Semua kondisi yang diisi harus terpenuhi.',
+  'lumen.help.detail.override-condition':
+    'Masukkan ID numerik atau kode yang dipisahkan dengan koma, atau gunakan Cari Kondisi berdasarkan Nama di bawah untuk memilih atau membatalkan pilihan nilai secara otomatis.',
+  'lumen.help.summary.override-setting':
+    'Nilai yang digunakan untuk permintaan yang cocok sebagai pengganti nilai bawaan layanan.',
+  'lumen.help.detail.override-setting':
+    'Mengganti profil, folder akar, atau tag bawaan layanan tujuan jika semua kondisi aturan terpenuhi.',
+  'lumen.help.summary.override-tag':
+    'Tambahkan tag ini secara otomatis pada permintaan yang memenuhi kondisi.',
+  'lumen.help.detail.override-tag':
+    'Menambahkan atau menghapus ID tag layanan ini dari daftar penggantian ID Tag pada aturan.',
+  'lumen.help.summary.notify-enabled':
+    'Aktifkan atau nonaktifkan kanal notifikasi ini untuk seluruh server.',
+  'lumen.help.detail.notify-enabled':
+    'Jika nonaktif, tidak ada notifikasi yang dikirim melalui agen ini dan opsi pengguna untuk agen ini disembunyikan jika berlaku.',
+  'lumen.help.summary.notify-embed-poster':
+    'Sertakan gambar poster media dalam notifikasi yang mendukungnya.',
+  'lumen.help.detail.notify-embed-poster':
+    'Jika nonaktif, notifikasi hanya berisi teks. Beberapa kanal, seperti Apprise, tidak menyematkan poster.',
+  'lumen.help.summary.notify-field-default':
+    'Pengaturan koneksi atau pesan khusus kanal ini.',
+  'lumen.help.detail.notify-field-default':
+    'Nilai rahasia yang tersimpan (Host SMTP, Nama pengguna SMTP, token, dan rahasia penandatanganan) tampak kosong saat halaman dimuat ulang. Gunakan Hapus untuk menghapus nilai yang tersimpan.',
+  'lumen.help.summary.notify-email-encryption':
+    'Mode TLS untuk koneksi ke server email SMTP.',
+  'lumen.help.detail.notify-email-encryption':
+    'Otomatis menggunakan STARTTLS jika tersedia; TLS implisit menggunakan SMTPS (port 465); Wajibkan STARTTLS menggagalkan koneksi jika tidak terenkripsi; Tidak ada menggunakan SMTP tanpa enkripsi.',
+  'lumen.help.summary.notify-email-switch':
+    'Opsi pemformatan dan pengiriman email server.',
+  'lumen.help.detail.notify-email-switch':
+    'Wajibkan email pengguna memastikan penerima memiliki alamat yang valid; Izinkan sertifikat yang ditandatangani sendiri mengizinkan penggunaan sertifikat SMTP privat; Logo publik menyembunyikan nama instans.',
+  'lumen.help.summary.notify-webhook-variables':
+    'Ganti {placeholders} dalam parameter kueri atau jalur URL webhook.',
+  'lumen.help.detail.notify-webhook-variables':
+    'Saat aktif, variabel templat dapat digunakan di URL webhook maupun di payload JSON.',
+  'lumen.help.summary.notify-discord-mentions':
+    'Sebut pengguna Discord dan peran notifikasi pada peristiwa yang dipilih.',
+  'lumen.help.detail.notify-discord-mentions':
+    'Nonaktif mengirim pesan tanpa @sebutan; Aktif menyebut peran notifikasi dan pengguna Discord sesuai ID yang dikonfigurasi.',
+  'lumen.help.summary.notify-discord-user-locale':
+    'Kirim peringatan dalam bahasa tampilan tiap penerima jika memungkinkan.',
+  'lumen.help.detail.notify-discord-user-locale':
+    'Gunakan bahasa kanal jika pengguna tidak menetapkan bahasa sendiri.',
+  'lumen.help.summary.notify-slack-actions':
+    'Tambahkan tombol interaktif Setujui dan Tolak ke peringatan Slack.',
+  'lumen.help.detail.notify-slack-actions':
+    'Memerlukan ID ruang kerja aplikasi Slack, rahasia penandatanganan, dan pemetaan pengguna Slack ke SeerrNG di bawah.',
+  'lumen.help.summary.notify-auth-mode':
+    'Metode autentikasi saat mengirim permintaan ke server ini.',
+  'lumen.help.detail.notify-auth-mode':
+    'Tidak ada mengirim permintaan tanpa autentikasi; Nama pengguna dan kata sandi menggunakan autentikasi HTTP Basic; Token akses menggunakan token bearer.',
+  'lumen.help.summary.notify-ntfy-priority':
+    'Tingkat urgensi peringatan ntfy (1 Minimum hingga 5 Mendesak).',
+  'lumen.help.detail.notify-ntfy-priority':
+    'Mengatur bunyi dan getaran ponsel serta prioritas banner di aplikasi ntfy (bawaan: 3).',
+  'lumen.help.summary.notify-telegram-silent':
+    'Kirim pesan ke grup atau kanal tanpa bunyi notifikasi.',
+  'lumen.help.detail.notify-telegram-silent':
+    'Mengatur flag disable_notification Telegram untuk peringatan server.',
+  'lumen.help.summary.notify-pushover-sound':
+    'Bunyi notifikasi bawaan untuk peringatan server Pushover.',
+  'lumen.help.detail.notify-pushover-sound':
+    'Terisi setelah token API aplikasi Pushover yang valid disimpan.',
+  'lumen.help.summary.servarr-backend':
+    'Perangkat lunak server yang menangani permintaan buku dan buku audio.',
+  'lumen.help.detail.servarr-backend':
+    'Tidak dapat diubah saat mengedit layanan yang sudah ada. Untuk mengganti backend, hapus lalu tambahkan kembali layanan. Port bawaan: 8787 untuk ChaptarrNG/Bindery atau 3000 untuk BookOrbit.',
+  'lumen.help.summary.servarr-book-format':
+    'Pilih apakah layanan ini menangani buku digital, buku audio, atau keduanya.',
+  'lumen.help.detail.servarr-book-format':
+    'ChaptarrNG/Readarr memerlukan koneksi terpisah untuk buku digital dan buku audio; Bindery/BookOrbit mendukung kedua format dalam satu koneksi. Mengubah format akan mengosongkan pilihan profil dan folder.',
+  'lumen.help.summary.servarr-bookorbit-user':
+    'Nama pengguna BookOrbit opsional jika masuk dengan kredensial pengguna.',
+  'lumen.help.detail.servarr-bookorbit-user':
+    'Kosongkan jika menggunakan kunci API BookOrbit, bukan nama pengguna dan kata sandi.',
+  'lumen.help.summary.servarr-conn-name':
+    'Nama yang ditampilkan di log SeerrNG dan di daftar pilihan layanan saat mengajukan permintaan.',
+  'lumen.help.detail.servarr-conn-name':
+    'Ditampilkan kepada pengguna yang berhak mengajukan permintaan jika ada beberapa layanan untuk jenis media yang sama.',
+  'lumen.help.summary.servarr-conn-hostname':
+    'Nama host atau alamat IP (tanpa http:// atau port).',
+  'lumen.help.detail.servarr-conn-hostname':
+    'Anda juga dapat memilih Host koneksi tersimpan di atas untuk mengisi kolom ini.',
+  'lumen.help.summary.servarr-conn-port':
+    'Port TCP yang digunakan layanan ini untuk menerima koneksi.',
+  'lumen.help.detail.servarr-conn-port':
+    'Port bawaan standar: Radarr 7878, Sonarr 8989, Lidarr 8686, Readarr 8787, BookOrbit 3000, Mylar 8090, Kapowarr 5656.',
+  'lumen.help.summary.servarr-conn-base-url':
+    'Jalur dasar URL opsional jika layanan diakses melalui subjalur pada reverse proxy.',
+  'lumen.help.detail.servarr-conn-base-url':
+    'Contohnya /radarr atau /sonarr. Kosongkan jika layanan diakses langsung dari jalur akar /.',
+  'lumen.help.summary.servarr-conn-external-url':
+    'URL opsional yang dibuka di browser lewat tautan Buka di layanan untuk admin.',
+  'lumen.help.detail.servarr-conn-external-url':
+    'Hanya digunakan untuk tautan yang dapat diklik. Lalu lintas API tetap menggunakan Nama host, Port, dan Jalur dasar.',
+  'lumen.help.summary.servarr-conn-api-key':
+    'Kunci API (atau kata sandi/kunci BookOrbit) dari Pengaturan layanan.',
+  'lumen.help.detail.servarr-conn-api-key':
+    'Wajib diisi untuk menguji dan menyimpan koneksi. Setelah disimpan, biarkan kolom kosong atau tetap menampilkan teks petunjuk Kunci tersimpan untuk mempertahankan kunci.',
+  'lumen.help.summary.servarr-root-folder':
+    'Path folder di sistem file layanan tempat unduhan disimpan.',
+  'lumen.help.detail.servarr-root-folder':
+    'Wajib untuk Kapowarr; opsional untuk Mylar.',
+  'lumen.help.summary.servarr-use-ssl':
+    'Hubungkan ke layanan ini melalui HTTPS, bukan HTTP.',
+  'lumen.help.detail.servarr-use-ssl':
+    'Aktifkan hanya jika port layanan itu sendiri mendukung koneksi TLS/HTTPS.',
+  'lumen.help.summary.servarr-default':
+    'Jadikan tujuan permintaan bawaan untuk jenis media ini.',
+  'lumen.help.detail.servarr-default':
+    'Permintaan otomatis diarahkan ke sini, kecuali pengguna memilih tujuan lain atau aturan pengalihan permintaan menentukan tujuan lain.',
+  'lumen.help.summary.servarr-4k':
+    'Khususkan instans ini untuk permintaan 4K/2160p.',
+  'lumen.help.detail.servarr-4k':
+    'Hanya mengarahkan permintaan 4K dan tidak mengaktifkan 4K secara global. Atur 4K global di Aturan & Setelan Bawaan Permintaan.',
+  'lumen.help.summary.servarr-sync':
+    'Sinkronkan pustaka dan ketersediaan judul yang diminta dari layanan ini.',
+  'lumen.help.detail.servarr-sync':
+    'Opsi Sinkronkan Ketersediaan / Aktifkan Pemindaian Pustaka memeriksa layanan ini secara berkala untuk memperbarui ketersediaan judul di SeerrNG.',
+  'lumen.help.summary.servarr-search':
+    'Atur pencarian indexer otomatis segera setelah permintaan disetujui.',
+  'lumen.help.detail.servarr-search':
+    'Lewati Pencarian Otomatis membuat *arr tidak mencari judul yang sudah disetujui secara otomatis. Untuk layanan pengumpul, Cari Saat Disetujui langsung memulai pencarian begitu permintaan disetujui.',
+  'lumen.help.summary.servarr-tag-requests':
+    'Buat dan pasang tag pemohon secara otomatis pada judul yang dikirim.',
+  'lumen.help.detail.servarr-tag-requests':
+    'Menandai entri baru di Radarr/Sonarr/Lidarr/Whisparr dengan nama pengguna dan ID pengguna pemohon.',
+  'lumen.help.summary.servarr-anime-only':
+    'Tampilkan tombol tujuan ini hanya pada judul anime.',
+  'lumen.help.detail.servarr-anime-only':
+    'Berguna untuk mengarahkan film atau serial anime ke instans khusus.',
+  'lumen.help.summary.servarr-sonarr-option':
+    'Setelan bawaan serial Sonarr untuk serial yang baru diminta.',
+  'lumen.help.detail.servarr-sonarr-option':
+    'Menetapkan Jenis Serial, Jenis Serial Anime, Urutan Musim (Resmi atau Otomatis), dan mode pemantauan saat mengirim serial baru ke Sonarr.',
+  'lumen.help.summary.servarr-season-folders':
+    'Kelompokkan episode serial yang diunduh ke dalam subfolder per musim.',
+  'lumen.help.detail.servarr-season-folders':
+    'Langsung mengatur opsi Folder Musim saat membuat serial di Sonarr.',
+  'lumen.help.summary.servarr-min-availability':
+    'Tahap rilis paling awal saat Radarr menganggap film sudah bisa diunduh.',
+  'lumen.help.detail.servarr-min-availability':
+    'Sudah Rilis menunggu rilis untuk penonton rumahan; Di Bioskop mengunduh rekaman layar bioskop; Diumumkan langsung mulai memantau.',
+  'lumen.help.summary.servarr-queue-size':
+    'Jumlah maksimum item dalam antrean unduhan aktif yang dibaca dari layanan ini (bawaan 1000).',
+  'lumen.help.detail.servarr-queue-size':
+    'Membatasi jumlah item antrean yang diperiksa per pemindaian agar antrean unduhan yang panjang tidak memperlambat sinkronisasi status.',
+  'lumen.help.summary.servarr-button-label':
+    'Teks khusus opsional yang ditampilkan pada tombol Minta di server ini.',
+  'lumen.help.detail.servarr-button-label':
+    'Membantu anggota membedakan beberapa server Radarr/Sonarr (misalnya "Anime 4K").',
+  'lumen.help.summary.servarr-bindery-mappings':
+    'Pemetaan JSON dari ID pengguna numerik SeerrNG ke ID pengguna Bindery.',
+  'lumen.help.detail.servarr-bindery-mappings':
+    'Memetakan setiap ID pemohon SeerrNG ke ID pengguna Bindery (misalnya {"2": "user_abc"}) agar permintaan tercatat atas nama pengguna yang tepat.',
+  'lumen.help.summary.servarr-tested-option':
+    'Profil, folder, atau bahasa layanan yang dimuat setelah pengujian.',
+  'lumen.help.detail.servarr-tested-option':
+    'Klik Uji di atas untuk memperbarui pilihan Profil Kualitas, Folder Induk, Profil Metadata, dan Tag dari server sebelum menyimpan.',
+  'lumen.help.summary.request-service-enable':
+    'Aktifkan atau nonaktifkan integrasi dan permintaan melalui layanan ini.',
+  'lumen.help.detail.request-service-enable':
+    'Menonaktifkan opsi ini menghentikan permintaan baru dan menyembunyikan dasbor status penyedia ini.',
+  'lumen.help.summary.request-service-search-filter':
+    'Teks filter opsional untuk mengecualikan hasil pencarian Soulseek.',
+  'lumen.help.detail.request-service-search-filter':
+    'Menyaring istilah atau jenis file yang tidak diinginkan dari kueri pencarian slskdN (maksimal 512 karakter).',
+  'lumen.help.summary.url-conn-server-url':
+    'URL dasar HTTP atau HTTPS lengkap, termasuk port dan subpath jika ada.',
+  'lumen.help.detail.url-conn-server-url':
+    'Contoh: http://navidrome:4533 atau https://jellystat.example.com.',
+  'lumen.help.summary.url-conn-scan':
+    'Sinkronkan ketersediaan musik di pustaka Navidrome secara berkala.',
+  'lumen.help.detail.url-conn-scan':
+    'Jika dinonaktifkan, tautan ketersediaan yang sudah ada tetap tersimpan sampai dihapus, tetapi album baru tidak dipindai secara otomatis.',
+  'lumen.help.summary.reader-abs-library':
+    'Pustaka Audiobookshelf yang dipindai untuk memeriksa ketersediaan dan mendapatkan tautan pemutaran.',
+  'lumen.help.detail.reader-abs-library':
+    'Klik Uji Koneksi untuk memuat daftar pustaka. Mengubah Nama Host, Port, Path Dasar, HTTPS, atau Kunci API akan mengosongkan pilihan pustaka.',
+  'lumen.help.summary.reader-delivery-opds':
+    'Endpoint katalog OPDS hanya baca yang dibuat dari URL dasar.',
+  'lumen.help.detail.reader-delivery-opds':
+    'Salin ke aplikasi pembaca (seperti KOReader atau PocketBook) yang dapat menjelajahi koleksi Anda melalui OPDS.',
+  'lumen.help.summary.reader-delivery-komga':
+    'Endpoint API hanya baca dari Grimmory yang kompatibel dengan Komga.',
+  'lumen.help.detail.reader-delivery-komga':
+    'Salin ke aplikasi pembaca komik yang mendukung API Komga.',
+  'lumen.help.summary.reader-delivery-preferred':
+    'Aplikasi pembaca default untuk pengiriman buku elektronik atau komik.',
+  'lumen.help.detail.reader-delivery-preferred':
+    'Pilih Grimmory atau BookOrbit untuk mengirim judul secara otomatis ke rak aplikasi pembaca.',
+  'lumen.help.summary.software-catalog-source':
+    'Basis data utama untuk mengidentifikasi platform emulasi dan judul gim.',
+  'lumen.help.detail.software-catalog-source':
+    'QuestarrNG, ROMarrNG IGDB, atau ROMarrNG DAT. Nama host ROMarrNG harus disimpan terlebih dahulu agar sistem dapat ditampilkan dan dikelompokkan.',
+  'lumen.help.summary.software-system-group':
+    'Kelompokkan platform yang diemulasikan ini sebagai Retro, Modern, atau Belum ditetapkan.',
+  'lumen.help.detail.software-system-group':
+    'Menentukan apakah gim untuk konsol ini muncul di kategori Perangkat Lunak Retro atau Perangkat Lunak Modern (atau tetap tersembunyi jika Belum ditetapkan).',
+  'lumen.help.summary.software-platform-match':
+    'Tentukan platform IGDB pengganti untuk sistem ROMarrNG ini.',
+  'lumen.help.detail.software-platform-match':
+    'Biarkan pada Otomatis kecuali ROMarrNG mencocokkan sistem ini dengan ID konsol IGDB yang salah.',
+  'lumen.help.summary.software-steam-key':
+    'Kunci Steam Web API untuk mengimpor gim Steam yang dimiliki pengguna.',
+  'lumen.help.detail.software-steam-key':
+    'Dapatkan kunci dari steamcommunity.com/dev/apikey untuk mengaktifkan pencocokan koleksi Steam.',
+  'lumen.help.summary.tunerr-enable':
+    'Aktifkan umpan panduan TV Langsung dan permintaan perekaman melalui Tunerr.',
+  'lumen.help.detail.tunerr-enable':
+    'Jika nonaktif, baris panduan TV Langsung dan opsi perekaman Tunerr disembunyikan di seluruh Lumen.',
+  'lumen.help.summary.tunerr-guide-window':
+    'Rentang jadwal TV mendatang yang akan disinkronkan (6 hingga 336 jam).',
+  'lumen.help.detail.tunerr-guide-window':
+    'Rentang yang lebih panjang menampilkan jadwal TV Langsung lebih jauh ke depan (maksimal 14 hari = 336 jam).',
+  'lumen.help.summary.download-client-type':
+    'Perangkat lunak yang digunakan klien unduhan ini (mengatur ulang port dan menghapus kata sandi tersimpan).',
+  'lumen.help.detail.download-client-type':
+    'Peringatan: mengubah Jenis klien akan otomatis mengembalikan port ke nilai bawaan klien tersebut dan menandai kata sandi yang tersimpan untuk dihapus.',
+  'lumen.help.summary.download-client-live':
+    'Periksa klien ini secara berkala untuk mendapatkan persentase progres unduhan terkini.',
+  'lumen.help.detail.download-client-live':
+    'Klien unduhan hanya digunakan untuk menampilkan bilah progres unduhan aktif di SeerrNG, bukan untuk memulai unduhan.',
+  'lumen.help.summary.download-client-interval':
+    'Interval pembaruan progres unduhan aktif di SeerrNG (1–60 detik).',
+  'lumen.help.detail.download-client-interval':
+    'Berlaku untuk semua klien unduhan yang aktif. Interval yang lebih singkat memperbarui bilah progres lebih cepat dengan sedikit menambah frekuensi pemeriksaan.',
+  'lumen.help.summary.prowlarr-connection-field':
+    'Alamat yang digunakan SeerrNG untuk mengakses Prowlarr: nama host, port, dan jalur dasar opsional.',
+  'lumen.help.detail.prowlarr-connection-field':
+    'Gunakan alamat yang dapat dijangkau langsung oleh SeerrNG, misalnya nama kontainer atau alamat LAN. Uji koneksi sebelum menyimpan.',
+  'lumen.help.summary.prowlarr-search-rate':
+    'Jumlah pencarian indexer yang dapat dilakukan setiap orang per menit (1–60).',
+  'lumen.help.detail.prowlarr-search-rate':
+    'Berlaku untuk semua pengguna. Setiap indexer dapat memiliki batas yang lebih rendah di Batas pencarian.',
+  'lumen.help.summary.prowlarr-api-key':
+    'Kunci API dari halaman Pengaturan > Umum di Prowlarr.',
+  'lumen.help.detail.prowlarr-api-key':
+    'Kunci yang sudah disimpan tidak akan ditampilkan lagi. Kosongkan kolom ini untuk tetap menggunakan kunci tersimpan.',
+  'lumen.help.summary.prowlarr-clear-api-key':
+    'Menghapus kunci API Prowlarr yang tersimpan saat Anda menyimpan perubahan.',
+  'lumen.help.detail.prowlarr-clear-api-key':
+    'Pencarian melalui Prowlarr tidak akan berfungsi hingga kunci baru disimpan.',
+  'lumen.help.summary.prowlarr-use-ssl': 'Hubungkan ke Prowlarr melalui HTTPS.',
+  'lumen.help.detail.prowlarr-use-ssl':
+    'Aktifkan hanya jika Prowlarr tersedia melalui HTTPS di alamat ini.',
+  'lumen.help.summary.prowlarr-show-details':
+    'Memungkinkan hasil pencarian menampilkan indexer sumber setiap rilis.',
+  'lumen.help.detail.prowlarr-show-details':
+    'Jika nonaktif, tidak seorang pun dapat melihat nama indexer. Jika aktif, pengguna dapat melihatnya kecuali nama tersebut disembunyikan untuk akun mereka di menu Pengguna.',
+  'lumen.help.summary.prowlarr-category-ids':
+    'Nomor kategori Prowlarr yang dipisahkan dengan koma dan dikirim saat pencarian jenis ini.',
+  'lumen.help.detail.prowlarr-category-ids':
+    'Lihat nomornya di bagian Kategori Prowlarr yang tersedia di atas. Kosongkan untuk mencari tanpa filter kategori.',
+  'lumen.help.summary.prowlarr-indexer-limit':
+    'Batas pencarian per orang per menit (1–60) untuk indexer ini.',
+  'lumen.help.detail.prowlarr-indexer-limit':
+    'Kosongkan untuk menggunakan batas umum Pencarian per pengguna per menit.',
+  'lumen.help.summary.media-server-discovered':
+    'Koneksi yang dilaporkan Plex.tv untuk server Plex Anda.',
+  'lumen.help.detail.media-server-discovered':
+    'Memilih koneksi akan mengisi nama host, port, dan pengaturan HTTPS di bawah. Koneksi yang tidak dapat dijangkau tidak bisa dipilih. Gunakan Temukan server Plex untuk memperbarui daftar.',
+  'lumen.help.summary.media-server-address':
+    'Alamat yang digunakan SeerrNG untuk menjangkau server media Anda.',
+  'lumen.help.detail.media-server-address':
+    'Gunakan alamat yang dapat dijangkau langsung oleh SeerrNG, seperti alamat LAN atau nama kontainer. Simpan koneksi untuk menerapkannya.',
+  'lumen.help.summary.media-server-external-url':
+    'Alamat publik untuk membuka server di browser.',
+  'lumen.help.detail.media-server-external-url':
+    'Digunakan oleh tautan yang membuka server media. Kosongkan untuk menggunakan nama host di atas.',
+  'lumen.help.summary.media-server-api-key':
+    'Kunci API yang dibuat di pengaturan admin server media.',
+  'lumen.help.detail.media-server-api-key':
+    'Kunci yang sudah disimpan tidak akan ditampilkan lagi. Kosongkan kolom ini untuk tetap menggunakan kunci tersebut.',
+  'lumen.help.summary.media-server-password-reset':
+    'Halaman opsional yang dituju pengguna saat lupa kata sandi Jellyfin.',
+  'lumen.help.detail.media-server-password-reset':
+    'Kosongkan untuk menyembunyikan tautan atur ulang kata sandi di halaman masuk.',
+  'lumen.help.summary.media-server-use-ssl':
+    'Hubungkan ke server melalui HTTPS.',
+  'lumen.help.detail.media-server-use-ssl':
+    'Aktifkan hanya jika server menggunakan HTTPS pada alamat dan port ini.',
+  'lumen.help.summary.media-server-web-app':
+    'Alamat opsional aplikasi web Plex untuk tautan Tonton di Plex.',
+  'lumen.help.detail.media-server-web-app':
+    'Kosongkan untuk menggunakan https://app.plex.tv/desktop.',
+  'lumen.help.summary.media-server-analyze-playback':
+    'Meminta Plex menganalisis satu musim serial TV saat seseorang memutar salah satu episodenya.',
+  'lumen.help.detail.media-server-analyze-playback':
+    'Hanya pustaka TV yang aktif yang digunakan. Percobaan ulang untuk tiap musim dilakukan paling banyak sekali sehari. Setelah Plex memasukkannya ke antrean, percobaan tidak diulang selama 30 hari.',
+  'lumen.help.summary.media-server-bridge':
+    'Memungkinkan pengguna Jellyfin masuk ke SeerrNG langsung dari Jellyfin.',
+  'lumen.help.detail.media-server-bridge':
+    'Perubahan langsung disimpan. Menonaktifkannya akan mengakhiri sesi masuk yang menggunakan penghubung ini. Jellyfin harus menjadi server media aktif dan opsi masuk melalui server media harus diaktifkan.',
+  'lumen.help.summary.media-library-row':
+    'Pilih pustaka yang dipindai SeerrNG dan cara membaca masing-masing pustaka.',
+  'lumen.help.detail.media-library-row':
+    'Pustaka yang tidak diaktifkan akan dilewati saat pemindaian, sehingga judulnya tidak ditampilkan sebagai tersedia. Urutan episode menentukan apakah pustaka TV memakai penomoran TMDB atau TVDB (Otomatis membiarkan SeerrNG memilih). Jenis pustaka memungkinkan pustaka musik atau buku di Plex diperlakukan sebagai Musik atau Buku audio.',
+  'lumen.help.summary.jobs-schedule-edit':
+    'Pilih frekuensi yang tersedia atau tulis ekspresi cron 6 kolom.',
+  'lumen.help.detail.jobs-schedule-edit':
+    'Menggunakan cron 6 kolom, dengan detik di kolom pertama (contoh: 0 */5 * * * *). Menjalankan tugas secara manual tidak akan mengubah jadwal yang tersimpan.',
+  'lumen.help.summary.managed-user-profile-field':
+    'Nama tampilan akun atau alamat email yang digunakan pengguna ini untuk masuk.',
+  'lumen.help.detail.managed-user-profile-field':
+    'Perubahan langsung disimpan ke profil akun SeerrNG pengguna.',
+  'lumen.help.summary.managed-user-password':
+    'Atur kata sandi lokal SeerrNG yang baru (minimal 8 karakter).',
+  'lumen.help.detail.managed-user-password':
+    'Pengguna ini dapat masuk secara lokal dengan email atau nama penggunanya. Kata sandi Plex atau Jellyfin tidak berubah.',
+  'lumen.help.summary.download-setup-profile':
+    'Jenis klien unduhan yang ditawarkan pada langkah penyiapan ini.',
+  'lumen.help.detail.download-setup-profile':
+    'Hanya membatasi pilihan di daftar Jenis klien selama penyiapan. Klien yang sudah disimpan tidak berubah.',
+  'lumen.help.summary.setup-default-toggle':
+    'Pilihan awal yang disimpan saat Anda menyelesaikan langkah penyiapan ini.',
+  'lumen.help.detail.setup-default-toggle':
+    'Setiap pilihan bisa diubah nanti di Administrasi, pada bagian Permintaan & kategori atau Pengguna & akses.',
+  'lumen.permissions.fallbackHelp':
+    'Memberikan hak ini kepada akun saat diaktifkan.',
+  'lumen.experience.visibilityDefaultHelp':
+    'Menentukan apakah item ini terlihat oleh anggota yang menggunakan profil ini.',
+  'lumen.experience.visibilityAdminNote':
+    'Admin selalu memiliki akses penuh, kecuali saat melihat pratinjau profil.',
+  'lumen.experience.visibilityDefaultDetails':
+    'Tampilkan memperlihatkan bagian ini kepada anggota yang menggunakan profil ini. Tersembunyi menyembunyikannya dari navigasi dan halaman Lumen tanpa mengubah izin di server.',
+  'lumen.helpTip.aria': 'Bantuan lainnya',
+  'lumen.helpTip.detailsAria': 'Detail {label}',
+  'lumen.helpTip.close': 'Tutup bantuan',
+  'lumen.helpTip.thisSetting': 'pengaturan ini',
+  'lumen.experience.bulkPhoneSummary': 'Ubah profil beberapa pengguna',
+  'lumen.tvSettings.watchGateTitle': 'Pembatasan tontonan',
+  'lumen.help.summary.admin-category-adult':
+    'Izinkan penelusuran adegan dewasa dan permintaan melalui Whisparr v3.',
+  'lumen.experience.template.kids.name': 'Anak-anak',
+  'lumen.experience.template.kids.description':
+    'Film hingga PG, acara TV hingga TV-PG, tanpa permintaan konten dewasa, olahraga, atau perangkat lunak, serta menggunakan menu profil Simple.',
+  'lumen.experience.area.content': 'Konten dan permintaan',
+  'lumen.experience.content.help':
+    'Batas ini diberlakukan oleh server. Anggota yang menggunakan profil ini tidak dapat melihat atau meminta konten dengan rating di atas batas ini.',
+  'lumen.experience.content.maxMovie': 'Rating maksimum film',
+  'lumen.experience.content.maxMovieHelp':
+    'Batas ini berlaku bersama batas usia server dan batas kedewasaan masing-masing anggota. Batas yang paling ketat akan digunakan.',
+  'lumen.experience.content.maxTv': 'Rating maksimum acara TV',
+  'lumen.experience.content.maxTvHelp':
+    'Batas ini berlaku bersama batas usia server dan batas kedewasaan masing-masing anggota. Batas yang paling ketat akan digunakan.',
+  'lumen.experience.content.noLimit': 'Tanpa batas profil',
+  'lumen.experience.content.requestTypeHelp':
+    'Aturan ini diberlakukan oleh server. Jika jenis permintaan ini diblokir, anggota yang menggunakan profil ini tidak dapat mengajukannya.',
+  'lumen.experience.content.allowed': 'Diizinkan',
+  'lumen.experience.content.blocked': 'Diblokir',
+  'lumen.experience.requestType.movie': 'Film',
+  'lumen.experience.requestType.tv': 'Acara TV',
+  'lumen.experience.requestType.music': 'Musik',
+  'lumen.experience.requestType.book': 'Buku & buku audio',
+  'lumen.experience.requestType.comic': 'Komik & manga',
+  'lumen.experience.requestType.magazine': 'Majalah',
+  'lumen.experience.requestType.sports': 'Olahraga',
+  'lumen.experience.requestType.adult': 'Konten dewasa',
+  'lumen.experience.requestType.software': 'Gim & perangkat lunak',
+  'lumen.experience.sourceInvite': 'Dari undangan',
+  'lumen.settings.relatedLabel': 'Terkait:',
+  'lumen.adminSettings.musicAppsDetails':
+    'Aurral hanya tersedia jika layanan Aurral sudah dikonfigurasi, sedangkan Hearth hanya tersedia di ponsel Android. Jika tidak ada aplikasi yang diaktifkan, opsi Putar dinonaktifkan, tetapi cuplikan lagu tetap tersedia.',
+  'lumen.adminSettings.musicAppsShortHelp':
+    'Pilih aplikasi yang bisa digunakan anggota saat memilih Putar untuk musik.',
+  'lumen.adminOverview.check.requestServices':
+    'Hubungkan layanan permintaan & aplikasi pengunduh',
+  'lumen.adminOverview.check.usersPermissions': 'Kelola pengguna & izin bawaan',
+  'lumen.adminOverview.check.memberExperience':
+    'Atur profil pengalaman anggota',
+  'lumen.adminOverview.check.notifications': 'Atur saluran notifikasi',
+  'lumen.adminGeneral.quotas.helpDetails':
+    'Batas 0 berarti jumlah permintaan tidak dibatasi. Jika batasnya lebih dari 0, periode kuota 0 hari berarti semua permintaan dihitung tanpa batas waktu.',
+  'lumen.adminGeneral.quotas.shortHelp':
+    'Kuota bawaan berlaku untuk akun yang tidak memiliki pengaturan kuota khusus.',
+  'lumen.adminDiscovery.credentialsHeading': 'Kredensial penelusuran',
+  'lumen.refusal.movie': 'Profil Anda tidak mengizinkan permintaan film.',
+  'lumen.refusal.tv': 'Profil Anda tidak mengizinkan permintaan acara TV.',
+  'lumen.refusal.music': 'Profil Anda tidak mengizinkan permintaan musik.',
+  'lumen.refusal.book':
+    'Profil Anda tidak mengizinkan permintaan buku atau buku audio.',
+  'lumen.refusal.comic': 'Profil Anda tidak mengizinkan permintaan komik.',
+  'lumen.refusal.magazine': 'Profil Anda tidak mengizinkan permintaan majalah.',
+  'lumen.refusal.sports':
+    'Profil Anda tidak mengizinkan permintaan konten olahraga.',
+  'lumen.refusal.adult':
+    'Profil Anda tidak mengizinkan permintaan konten dewasa.',
+  'lumen.refusal.software':
+    'Profil Anda tidak mengizinkan permintaan gim atau perangkat lunak.',
+  'lumen.refusal.recordingRating':
+    'Rating usia rekaman ini melebihi batas akun Anda atau tidak dapat diperiksa.',
+  'lumen.refusal.maturity':
+    'Rating judul ini melebihi batas usia pengguna yang dipilih, atau judul ini tidak memiliki rating AS yang diakui.',
+  'lumen.metadata.hardcoverTrending': 'Tren Hardcover',
+  'lumen.metadata.help.hardcoverToken':
+    'Token API Hardcover opsional yang berlaku untuk seluruh server dan digunakan di baris Tren Buku dan Buku Audio. Kosongkan untuk menggunakan hasil Open Library yang telah difilter.',
+  'lumen.metadata.field.hardcoverToken': 'Token API Hardcover',
+  'lumen.metadata.removeSavedHardcoverToken':
+    'Hapus token API Hardcover yang tersimpan',
+  'lumen.metadata.saveHardcoverToken': 'Simpan token Hardcover',
+  'lumen.metadata.hardcoverTokenSaved': 'Token API Hardcover tersimpan.',
+  'lumen.metadata.hardcoverTokenSaveFailed':
+    'Gagal menyimpan token API Hardcover.',
+  'lumen.admin.setting.downloadInbox': 'Kotak masuk unduhan di menu anggota',
+  'lumen.admin.setting.experiencePreview': 'Pratinjau pengalaman anggota',
+  'lumen.experience.defaultPermissionsLink': 'Izin bawaan ›',
+  'lumen.experience.permissionRequiredMissing':
+    'Izin {permission} juga diperlukan. Anggota baru tidak memiliki izin ini.',
+  'lumen.experience.permissionRequiredPresent':
+    'Izin {permission} juga diperlukan. Anggota baru memiliki izin ini.',
+  'lumen.experience.permissionRequiredUnknown':
+    'Izin {permission} juga diperlukan.',
+  'lumen.experience.preview.bannerDefaultPermissions':
+    'Pratinjau sebagai {name} (dengan izin bawaan anggota)',
+  'lumen.experience.preview.bannerUserPermissions':
+    'Pratinjau sebagai {name} (dengan izin pengguna tersebut)',
+  'lumen.experience.preview.permissionsFallback':
+    'Izin anggota gagal dimuat. Pratinjau ditampilkan tanpa izin apa pun.',
+  'lumen.experience.preview.readOnly': 'Pratinjau hanya baca',
+  'lumen.experience.profileVsPermissionNote':
+    'Profil menentukan apa yang ditampilkan kepada anggota. Izin menentukan apa yang boleh mereka lakukan, seperti melihat permintaan orang lain.',
+  'lumen.tv.pickOrEntire': 'Pilih musim atau minta seluruh serial.',
+  'lumen.tv.requestSelectedSeasons': 'Minta musim yang dipilih',
+  'lumen.tv.requestMissingSeason': 'Minta 1 musim yang belum tersedia',
+  'lumen.tv.pickSeasonsFirst': 'Pilih musim terlebih dahulu',
+  'lumen.tv.requestSpecials': 'Minta episode spesial',
+  'lumen.videoRating.criticsChip': 'Rotten Tomatoes',
+  'lumen.videoRating.audienceChip': 'Penonton RT',
+  'lumen.videoRating.moreCount': '+{count} lainnya',
+  'lumen.mediaServerSavedItem.linkToUse':
+    'Hubungkan {server} untuk menggunakan {list}',
+  'lumen.tv.requestSeasonNamed': 'Minta {season}',
+  'lumen.tv.showEpisodesOf': 'Tampilkan episode {season}',
+  'lumen.tv.hideEpisodesOf': 'Sembunyikan episode {season}',
+  'lumen.tv.episodesLoadFailure': 'Gagal memuat episode',
+  'lumen.tv.episodeNumber': 'Episode {number}',
+  'lumen.tv.minutes': '{count} mnt',
+  'components.Layout.Sidebar.browsegames': 'Gim',
+  'i18n.password': 'Kata sandi',
+  'i18n.remove': 'Hapus',
+  'i18n.search': 'Cari',
+  'i18n.username': 'Nama pengguna',
+  'lumen.adminSettings.invalidNameColor':
+    'Masukkan kode warna heksadesimal enam digit untuk setiap warna nama.',
+  'lumen.adminSettings.nameAccentColor': 'Warna aksen',
+  'lumen.adminSettings.nameAccentText': 'Teks aksen',
+  'lumen.adminSettings.nameAccentTextHelp':
+    'Bagian nama tampilan yang ditampilkan dengan warna aksen.',
+  'lumen.adminSettings.nameColor': 'Warna nama',
+  'lumen.adminSettings.nameColorHelp':
+    'Masukkan kode warna heksadesimal enam digit atau kosongkan untuk memakai warna bawaan.',
+  'lumen.adminSettings.nameSize': 'Ukuran teks nama',
+  'lumen.adminSettings.nameStyleDefault': 'Bawaan',
+  'lumen.adminSettings.nameStyleReset': 'Atur ulang gaya nama',
+  'lumen.adminSettings.nameWeight': 'Ketebalan teks nama',
+  'lumen.adminSettings.nameWeightBold': 'Tebal',
+  'lumen.adminSettings.nameWeightRegular': 'Normal',
+  'lumen.adminSettings.nameWeightSemibold': 'Semitebal',
+  'lumen.adminSettings.nativeBranding': 'Identitas visual antarmuka asli',
+  'lumen.adminSettings.nativeBrandingCustom': 'Gunakan gambar terpisah',
+  'lumen.adminSettings.nativeBrandingDefault': 'Identitas visual resmi',
+  'lumen.adminSettings.nativeBrandingHelp':
+    'Terapkan identitas visual pada bilah samping, halaman masuk, dan tab browser di antarmuka asli. Identitas visual bersama menggunakan gambar yang diunggah dari Lumen ke server ini.',
+  'lumen.adminSettings.nativeBrandingIcon': 'Ikon antarmuka asli',
+  'lumen.adminSettings.nativeBrandingLogo': 'Logo antarmuka asli',
+  'lumen.adminSettings.nativeBrandingMode':
+    'Sumber identitas visual antarmuka asli',
+  'lumen.adminSettings.nativeBrandingResetImage': 'Atur ulang gambar',
+  'lumen.adminSettings.nativeBrandingShared': 'Gunakan identitas visual Lumen',
+  'lumen.adminSettings.uploadNativeIcon': 'Unggah ikon antarmuka asli',
+  'lumen.adminSettings.uploadNativeLogo': 'Unggah logo antarmuka asli',
+  'lumen.librarySources.address': 'URL server',
+  'lumen.librarySources.apiKey': 'Kredensial API',
+  'lumen.librarySources.category': 'Kategori',
+  'lumen.librarySources.empty':
+    'Tidak ada judul yang cocok dengan pencarian ini.',
+  'lumen.librarySources.libraryId': 'ID pustaka',
+  'lumen.librarySources.manage': 'Kelola sumber',
+  'lumen.librarySources.modern': 'Emulasi modern',
+  'lumen.librarySources.name': 'Nama pustaka',
+  'lumen.librarySources.noSources':
+    'Tidak ada pustaka terhubung yang tersedia.',
+  'lumen.librarySources.path': 'Lokasi folder',
+  'lumen.librarySources.provider': 'Penyedia',
+  'lumen.librarySources.remove': 'Hapus sumber pustaka',
+  'lumen.librarySources.retro': 'Emulasi retro',
+  'lumen.librarySources.savedCredential': 'Kredensial tersimpan',
+  'lumen.librarySources.saveError':
+    'Sumber pustaka tidak dapat disimpan. Periksa pengaturannya.',
+  'lumen.librarySources.search': 'Cari di pustaka terhubung',
+  'lumen.librarySources.source': 'Sumber pustaka',
+  'lumen.librarySources.title': 'Pustaka terhubung',
+  'lumen.myBooks.allFormats': 'Semua format',
+  'lumen.myBooks.catalogDetails': 'Detail SeerrNG',
+  'lumen.myBooks.connect': 'Hubungkan Audiobookshelf',
+  'lumen.myBooks.connectionError':
+    'Tidak dapat memperbarui koneksi Audiobookshelf.',
+  'lumen.myBooks.declined': 'Audiobookshelf menolak upaya masuk ini.',
+  'lumen.myBooks.disconnect': 'Putuskan koneksi Audiobookshelf',
+  'lumen.myBooks.empty':
+    'Tidak ada buku di halaman ini yang cocok dengan filter Anda.',
+  'lumen.myBooks.format': 'Format',
+  'lumen.myBooks.library': 'Pustaka buku',
+  'lumen.myBooks.noLibraries':
+    'Tidak ada pustaka buku yang dapat diakses dengan akun Audiobookshelf Anda.',
+  'lumen.myBooks.openTitle': 'Buka {title} di Audiobookshelf',
+  'lumen.myBooks.search': 'Cari di Buku saya',
+  'lumen.myBooks.signInHelp':
+    'Hubungkan akun Audiobookshelf Anda sendiri untuk menjelajahi buku yang dapat Anda akses.',
+  'lumen.myBooks.title': 'Buku saya',
+  'lumen.myBooks.unconfigured':
+    'Minta administrator untuk mengatur Audiobookshelf di Pengaturan.',
+  'lumen.myBooks.untitled': 'Buku tanpa judul',
+  'lumen.nav.browseGames': 'Jelajahi gim',
+  'lumen.nav.browseMusic': 'Jelajahi musik',
+  'lumen.nav.discoverCategories': 'Jelajahi kategori',
+  'lumen.search.audiobooks': 'Buku audio',
+  'lumen.search.books': 'Buku',
 } as const;

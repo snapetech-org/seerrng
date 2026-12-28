@@ -197,56 +197,55 @@ export const messages = {
     'Njoftohuni kur problemet rihapen nga përdorues të tjerë.',
   'components.NotificationTypeSelector.adminissueresolvedDescription':
     'Njoftohuni kur problemet zgjidhen nga përdoruesit e tjerë.',
-  'components.NotificationTypeSelector.issuecomment': 'Komenti i Problemit',
+  'components.NotificationTypeSelector.issuecomment':
+    'U shtua një koment te problemi',
   'components.NotificationTypeSelector.issuecommentDescription':
     'Dërgoni njoftime kur problemet marrin komente të reja.',
-  'components.NotificationTypeSelector.issuecreated': 'Problemi i Raportuar',
+  'components.NotificationTypeSelector.issuecreated': 'Problemi u raportua',
   'components.NotificationTypeSelector.issuecreatedDescription':
     'Dërgoni njoftime kur raportohen probleme.',
-  'components.NotificationTypeSelector.issuereopened': 'Problemi u Rihap',
+  'components.NotificationTypeSelector.issuereopened': 'Problemi u rihap',
   'components.NotificationTypeSelector.issuereopenedDescription':
     'Dërgo njoftime kur problemet rihapen.',
-  'components.NotificationTypeSelector.issueresolved': 'Problemi u Zgjidh',
+  'components.NotificationTypeSelector.issueresolved': 'Problemi u zgjidh',
   'components.NotificationTypeSelector.issueresolvedDescription':
     'Dërgoni njoftime kur problemet zgjidhen.',
   'components.NotificationTypeSelector.mediaAutoApproved':
-    'Kërkesa u Miratua Automatikisht',
+    'Kërkesa u miratua automatikisht',
   'components.NotificationTypeSelector.mediaAutoApprovedDescription':
     'Dërgo njoftime kur përdoruesit paraqesin kërkesa të reja për media të cilat miratohen automatikisht.',
   'components.NotificationTypeSelector.mediaPendingUpdated':
     'Kërkesa në pritje u përditësua',
   'components.NotificationTypeSelector.mediaPendingUpdatedDescription':
     'Dërgo njoftime kur ndryshon pronari i një kërkese në pritje ose kur ndryshojnë përzgjedhjet apo opsionet e marrjes së përmbajtjes.',
-  'components.NotificationTypeSelector.mediaapproved': 'Kërkesa u Miratua',
+  'components.NotificationTypeSelector.mediaapproved': 'Kërkesa u miratua',
   'components.NotificationTypeSelector.mediaapprovedDescription':
     'Dërgo njoftime kur kërkesat për media miratohen manualisht.',
   'components.NotificationTypeSelector.mediaautorequested':
-    'Kërkesa u dorëzua automatikisht',
+    'Materiali u kërkua automatikisht',
   'components.NotificationTypeSelector.mediaautorequestedDescription':
     'Njoftohuni kur kërkesat e reja të medias dorëzohen automatikisht për artikujt në Listën tuaj të Plex Watchlist.',
   'components.NotificationTypeSelector.mediaavailable':
-    'Kërkesa e Disponueshme',
+    'Materiali është i disponueshëm',
   'components.NotificationTypeSelector.mediaavailableDescription':
     'Dërgo njoftime kur të bëhen të disponueshme kërkesat për media.',
   'components.NotificationTypeSelector.mediadeclined': 'Kërkesa u refuzua',
   'components.NotificationTypeSelector.mediadeclinedDescription':
     'Dërgoni njoftime kur kërkesat për media refuzohen.',
-  'components.NotificationTypeSelector.mediafailed':
-    'Përpunimi i kërkesës dështoi',
+  'components.NotificationTypeSelector.mediafailed': 'Kërkesa dështoi',
   'components.NotificationTypeSelector.mediafailedDescription':
     'Dërgo njoftime kur kërkesat për media nuk shtohen te Radarr ose Sonarr.',
-  'components.NotificationTypeSelector.mediarequested':
-    'Kërkesë në pritje të miratimit',
+  'components.NotificationTypeSelector.mediarequested': 'Kërkesa pret miratim',
   'components.NotificationTypeSelector.mediarequestedDescription':
     'Dërgo njoftime kur përdoruesit paraqesin kërkesa të reja për media të cilat kërkojnë miratim.',
   'components.NotificationTypeSelector.notificationTypes':
     'Llojet e njoftimeve',
   'components.NotificationTypeSelector.softwareStatus':
-    'Përditësime për kërkesat për softuer',
+    'Statusi i kërkesës për programin ndryshoi',
   'components.NotificationTypeSelector.softwareStatusDescription':
     'Dërgo njoftime për kërkesat për softuer që presin miratim, janë miratuar ose refuzuar, apo kanë dështuar.',
   'components.NotificationTypeSelector.softwareavailable':
-    'Softueri i kërkuar është në dispozicion',
+    'Programi është i disponueshëm',
   'components.NotificationTypeSelector.softwareavailableDescription':
     'Dërgo njoftime kur ROM-et dhe lojërat për PC të kërkuara janë gati për shkarkim.',
   'components.NotificationTypeSelector.userSoftwareStatusDescription':
@@ -334,12 +333,12 @@ export const messages = {
   'components.Persius.genres': 'Zhanret',
   'components.Persius.loading': 'Po ngarkohet…',
   'components.Persius.movies': 'Filma',
-  'components.Persius.popularAudio': 'Audiolibra të pëlqyer',
-  'components.Persius.popularMovies': 'Filma të pëlqyer',
-  'components.Persius.popularNow': 'Të pëlqyera tani',
-  'components.Persius.popularSeries': 'Seri të pëlqyera',
+  'components.Persius.popularAudio': 'Libra audio të njohur',
+  'components.Persius.popularMovies': 'Filma të njohur',
+  'components.Persius.popularNow': 'Më të ndjekurat tani',
+  'components.Persius.popularSeries': 'Seri të njohura',
   'components.Persius.retry': 'Provo përsëri',
-  'components.Persius.searchAll': 'Kërko filma, seri, libra, rrëfimtarë…',
+  'components.Persius.searchAll': 'Filma, seri, libra, rrëfimtarë…',
   'components.Persius.seeAll': 'Shiko të gjitha',
   'components.Persius.series': 'Seri',
   'components.RequestEpisodeQueueControl.watchAheadLoading':
@@ -948,14 +947,15 @@ export const messages = {
     'Emri i përdoruesit për proxy-n',
   'components.Settings.SettingsNetwork.redirectHttpToHttps':
     'Ridrejto nga HTTP në HTTPS',
+  'components.Settings.SettingsNetwork.redirectHttpToHttpsTip':
+    'Mbajeni këtë opsion të çaktivizuar ndërsa verifikoni adresën HTTPS. Me HTTP do të shfaqet një udhëzim për të kaluar te lidhja e sigurt, në vend që të hapet aplikacioni.',
   'components.Settings.SettingsNetwork.restrictAdministratorSignInToNetworks':
     'Lejo hyrjen e administratorëve vetëm nga rrjetet e besuara',
   'components.Settings.SettingsNetwork.showProvidedCertificateNotice':
     'Shfaq njoftimin për certifikatën në faqen e hyrjes',
   'components.Settings.SettingsNetwork.showProvidedCertificateNoticeTip':
     'Shfaq njoftimin për gjurmën digjitale të certifikatës së ofruar në faqet e hyrjes dhe të konfigurimit.',
-  'components.Settings.SettingsNetwork.tlsDisabled':
-    'Çaktivizuar (hyrje drejtpërdrejt përmes HTTP ose përdorim i një proxy të kundërt)',
+  'components.Settings.SettingsNetwork.tlsDisabled': 'Joaktiv',
   'components.Settings.SettingsNetwork.tlsHosts':
     'Emrat e hosteve dhe adresat IP për HTTPS me certifikatë të vetënënshkruar',
   'components.Settings.SettingsNetwork.tlsHostsTip':
@@ -993,8 +993,7 @@ export const messages = {
     'Çaktivizuar (sipas rendit të katalogut)',
   'components.Settings.SettingsSwipe.aiNote':
     'Opsionale: lidh një ofrues të inteligjencës artificiale për të renditur çdo grup kartash dhe për të shpjeguar pse u zgjodh një titull. Kartat vazhdojnë të vijnë vetëm nga katalogët e SeerrNG dhe mund të vazhdosh t’i rrëshqasësh edhe kur ofruesi nuk është i disponueshëm. Kur ky opsion është aktiv, ofruesit i dërgohen titujt, shënimet për preferencat dhe historiku i rrëshqitjeve.',
-  'components.Settings.SettingsSwipe.aiOpenAi':
-    'OpenAI ose shërbim i përputhshëm (Ollama, LM Studio)',
+  'components.Settings.SettingsSwipe.aiOpenAi': 'I përputhshëm me OpenAI',
   'components.Settings.SettingsSwipe.aiProvider': 'Renditja me AI',
   'components.Settings.SettingsSwipe.apiKey': 'Çelësi API i Anthropic',
   'components.Settings.SettingsSwipe.baseUrl': 'URL-ja bazë',
@@ -1944,4 +1943,9091 @@ export const messages = {
   'components.Layout.Sidebar.browsecomics': 'Komikë',
   'i18n.edit': 'Ndrysho',
   'i18n.save': 'Ruaj ndryshimet',
+  'lumen.account.administratorAccess': 'Kjo llogari ka qasje si administrator.',
+  'lumen.account.backToSettings': 'Kthehu te cilësimet e llogarisë',
+  'lumen.account.backToYou': 'Kthehu te «Ti»',
+  'lumen.account.cardTitleOnHover':
+    'Kur treguesi kalon sipër ose kur fokusohet me tastierë',
+  'lumen.account.cardTitleSettingsLoading':
+    'Po ngarkohen cilësimet e titujve të kartave…',
+  'lumen.account.cardTitleSettingsConfirmFailure':
+    'Nuk u konfirmuan dot cilësimet e ruajtura të titujve të kartave.',
+  'lumen.account.cardTitleSettingsSaveFailure':
+    'Cilësimet e titujve të kartave nuk u ruajtën. Provo përsëri.',
+  'lumen.account.cardTitleSettingsSaved':
+    'Cilësimet e titujve të kartave u ruajtën.',
+  'lumen.account.clearShown': 'Pastro ato që shfaqen',
+  'lumen.account.filterStreamingServices': 'Filtro shërbimet e transmetimit',
+  'lumen.account.linked.authorizationStartFailure':
+    'Autorizimi nuk mundi të niste. Kontrollo konfigurimin e ofruesit dhe URL-në e aplikacionit SeerrNG.',
+  'lumen.account.linked.authorizePlex': 'Autorizo Plex',
+  'lumen.account.linked.cancelAuthorization': 'Anulo autorizimin',
+  'lumen.account.linked.linkAccount': 'Lidh llogarinë',
+  'lumen.account.linked.linkFailure':
+    'Llogaria nuk u lidh. Kontrollo të dhënat e hyrjes në serverin e mediave dhe provo përsëri.',
+  'lumen.account.linked.linkMediaServer': 'Lidh {provider}',
+  'lumen.account.linked.linkProvider': 'Lidh {provider}',
+  'lumen.account.linked.linkedNotice': 'Llogaria u lidh.',
+  'lumen.account.linked.linkedProviders': 'ofruesit e lidhur',
+  'lumen.account.linked.loading': 'Po ngarkohen llogaritë e lidhura…',
+  'lumen.account.linked.localPassword': 'Fjalëkalimi lokal',
+  'lumen.account.linked.localSignInStatus': 'statusi i hyrjes lokale',
+  'lumen.account.linked.mediaServerPassword':
+    'Fjalëkalimi për serverin e mediave',
+  'lumen.account.linked.mediaServerUsername':
+    'Emri i përdoruesit për serverin e mediave',
+  'lumen.account.linked.noProviders': 'Nuk ka ofrues të lidhur.',
+  'lumen.account.linked.oidcFailure':
+    'Lidhja me ofruesin e identitetit nuk u përfundua. Fillo nga e para te «Llogaritë e lidhura».',
+  'lumen.account.linked.plexFailure':
+    'Nuk u arrit të përfundonte autorizimi në Plex ose të lidhej llogaria.',
+  'lumen.account.linked.quickConnect': 'Jellyfin Quick Connect',
+  'lumen.account.linked.quickConnectFailure':
+    'Quick Connect nuk u përfundua. Fillo nga e para për të marrë një kod të ri.',
+  'lumen.account.linked.quickConnectInstruction':
+    'Fut kodin {code} në një aplikacion Jellyfin ku ke një sesion aktiv për të miratuar lidhjen.',
+  'lumen.account.linked.signInMethods': 'Mënyrat e hyrjes',
+  'lumen.account.linked.startQuickConnect': 'Nis Quick Connect',
+  'lumen.account.linked.unlinkAccount': 'Shkëput llogarinë',
+  'lumen.account.linked.unlinkBlocked':
+    'SeerrNG e bllokoi shkëputjen. Sigurohu që të kesh një mënyrë tjetër për të hyrë.',
+  'lumen.account.linked.unlinkBody':
+    'Nuk do të mund të hysh më në këtë llogari përmes {provider}.',
+  'lumen.account.linked.unlinkFailure':
+    'Shkëputja nuk u konfirmua. Rifresko listën e llogarive të lidhura para se të provosh përsëri.',
+  'lumen.account.linked.unlinkProvider': 'Shkëput {provider}',
+  'lumen.account.linked.unlinkTitle': 'Ta shkëputësh këtë llogari?',
+  'lumen.account.linked.unlinkedNotice': 'Llogaria u shkëput.',
+  'lumen.account.linked.waitingAuthorization': 'Në pritje të autorizimit…',
+  'lumen.account.loadForbidden': 'Nuk ke leje për t’i parë këto të dhëna.',
+  'lumen.account.loadMediaLanguagesFailure': 'Nuk u ngarkuan gjuhët e mediave',
+  'lumen.account.loadNetworkFailure':
+    'Nuk u arrit lidhja me serverin. Kontrollo lidhjen dhe provo përsëri.',
+  'lumen.account.loadOffline':
+    'Nuk je i lidhur me internetin. Kontrollo lidhjen dhe provo përsëri.',
+  'lumen.account.loadPasswordFailure':
+    'Nuk u ngarkuan cilësimet e fjalëkalimit',
+  'lumen.account.loadProfileFailure': 'Nuk u ngarkuan cilësimet e profilit',
+  'lumen.account.loadRateLimited':
+    'Ka shumë kërkesa. Prit një minutë dhe provo përsëri.',
+  'lumen.account.loadServerFailure':
+    'Pati një problem me serverin. Provo përsëri pas pak.',
+  'lumen.account.loadSessionExpired': 'Sesioni yt përfundoi. Hyr përsëri.',
+  'lumen.account.loadTimeout': 'Serveri nuk u përgjigj në kohë. Provo përsëri.',
+  'lumen.account.loadUnknownFailure': 'Këto të dhëna nuk u ngarkuan.',
+  'lumen.account.loading': 'Po ngarkohet…',
+  'lumen.account.loadingPasswordSettings':
+    'Po ngarkohen cilësimet e fjalëkalimit…',
+  'lumen.account.loadingProfileSettings': 'Po ngarkohen cilësimet e profilit…',
+  'lumen.account.loadingStreamingProviders':
+    'Po ngarkohen ofruesit e transmetimit…',
+  'lumen.account.managedByPlex': 'Menaxhohet nga Plex.',
+  'lumen.account.maxStreamingServices': 'Zgjidh deri në 500 shërbime.',
+  'lumen.account.noAdditionalPermissions':
+    'Kësaj llogarie nuk i janë caktuar leje shtesë.',
+  'lumen.account.noLocalPassword': 'Kjo llogari nuk ka fjalëkalim lokal.',
+  'lumen.account.noMatchingStreamingServices':
+    'Nuk u gjet asnjë shërbim transmetimi që përputhet.',
+  'lumen.account.passwordChangeForbidden':
+    'Kontrollo fjalëkalimin aktual dhe lejet e llogarisë.',
+  'lumen.account.passwordChangeUnconfirmed':
+    'Ndryshimi i fjalëkalimit nuk u konfirmua. Kontrollo të dhënat e hyrjes para se të provosh përsëri.',
+  'lumen.account.plexWatchlistTip':
+    'Kërko automatikisht titujt që shtohen në listën e shikimit të Plex.',
+  'lumen.account.profileConfirmFailure':
+    'SeerrNG e pranoi ruajtjen, por profili i përditësuar nuk u ngarkua.',
+  'lumen.account.profileSaveFailure':
+    'Profili nuk u ruajt. Kontrollo vlerat dhe provo përsëri.',
+  'lumen.account.profileSaveForbidden':
+    'Nuk ke leje për t’i ndryshuar këto cilësime.',
+  'lumen.account.profileSaveMismatch':
+    'SeerrNG ruajti vlera të tjera. Rishiko profilin e përditësuar.',
+  'lumen.account.retry': 'Provo përsëri',
+  'lumen.account.selectedCount': '{count} të zgjedhura',
+  'lumen.account.saveCardTitles': 'Ruaj titujt e kartave',
+  'lumen.account.savePassword': 'Ruaj fjalëkalimin',
+  'lumen.account.saveStreamingSubscriptions': 'Ruaj abonimet e transmetimit',
+  'lumen.account.saveThemeColors': 'Ruaj ngjyrat e temës',
+  'lumen.account.saving': 'Po ruhet…',
+  'lumen.account.rootFoldersTitle': 'Dosjet e parazgjedhura për kërkesat',
+  'lumen.account.rootFoldersDescription':
+    'Zgjidh dosjen e parazgjedhur ku do të shtohen titujt e kërkuar për secilin shërbim. Nëse nuk zgjedh dosje, përdoret dosja e parazgjedhur e shërbimit.',
+  'lumen.account.rootFoldersLoadFailure':
+    'Cilësimet e dosjeve për kërkesat nuk u ngarkuan.',
+  'lumen.account.rootFoldersOptionsFailure':
+    'Opsionet e dosjeve të shërbimit nuk u ngarkuan.',
+  'lumen.account.rootFoldersMismatch':
+    'Dosjet e ruajtura nuk përputhen me ato të zgjedhura. Rishiko vlerat aktuale.',
+  'lumen.account.rootFoldersSaveFailure':
+    'Cilësimet e dosjeve për kërkesat nuk u ruajtën.',
+  'lumen.account.rootFolder.movie': 'Filma',
+  'lumen.account.rootFolder.series': 'Seri',
+  'lumen.account.rootFolder.music': 'Muzikë',
+  'lumen.account.rootFolder.books': 'Libra',
+  'lumen.account.rootFolder.audiobooks': 'Libra audio',
+  'lumen.account.rootFolder.comics': 'Komikë',
+  'lumen.account.rootFolderDefault':
+    'Përdor dosjen e parazgjedhur të shërbimit',
+  'lumen.account.rootFolderUnavailable':
+    'Dosja e ruajtur (aktualisht nuk ofrohet)',
+  'lumen.account.rootFolderServiceFailure':
+    'Dosjet e këtij shërbimi nuk u ngarkuan.',
+  'lumen.account.rootFolderNoServices':
+    'Nuk është konfiguruar asnjë shërbim për kërkesat.',
+  'lumen.account.saveRootFolders': 'Ruaj dosjet për kërkesat',
+  'lumen.account.selectShown': 'Zgjidh ato që shfaqen',
+  'lumen.account.streamingSubscriptions':
+    'Abonimet në shërbimet e transmetimit',
+  'lumen.account.streamingSubscriptionsConfirmFailure':
+    'Abonimet e ruajtura nuk u konfirmuan. Provo përsëri.',
+  'lumen.account.streamingSubscriptionsSaveFailure':
+    'Abonimet e transmetimit nuk u ruajtën. Provo përsëri.',
+  'lumen.account.streamingSubscriptionsSaved':
+    'Abonimet e transmetimit u ruajtën.',
+  'lumen.account.streamingSubscriptionsTip':
+    'Zgjidh shërbimet që ofrohen në {region} dhe ku je abonuar. SeerrNG i përdor në rregullat e disponueshmërisë për kërkesat.',
+  'lumen.account.themeColor.accent': 'Ngjyra e theksit',
+  'lumen.account.themeColor.border': 'Korniza',
+  'lumen.account.themeColor.menuDialogBackground':
+    'Sfondi i menyve dhe dialogëve',
+  'lumen.account.themeColor.pageBackground': 'Sfondi i faqes',
+  'lumen.account.themeColor.primaryText': 'Teksti kryesor',
+  'lumen.account.themeColor.raisedSurface': 'Sipërfaqja e ngritur',
+  'lumen.account.themeColor.scrolledSearchHeader':
+    'Kreu i kërkimit pas lëvizjes së faqes',
+  'lumen.account.themeColor.sidebarBackgroundEnd':
+    'Fundi i sfondit të shiritit anësor',
+  'lumen.account.themeColor.sidebarBackgroundStart':
+    'Fillimi i sfondit të shiritit anësor',
+  'lumen.account.themeColor.sidebarBorder': 'Korniza e shiritit anësor',
+  'lumen.account.themeColor.sidebarHoverBackground':
+    'Sfondi i shiritit anësor nën kursor',
+  'lumen.account.themeColor.surface': 'Sipërfaqja',
+  'lumen.account.themeColorHelp':
+    'Vendos një kod heksadecimal ngjyre, si #2950e0, ose lëre fushën bosh për të përdorur ngjyrën e parazgjedhur.',
+  'lumen.account.themeColorsSaveFailure': 'Ngjyrat e temës nuk u ruajtën.',
+  'lumen.account.themeColorsSaved': 'Ngjyrat e temës u ruajtën.',
+  'lumen.account.themeEditAll': 'Ndrysho të gjitha personalizimet',
+  'lumen.account.themeEditColors': 'Ndrysho ngjyrat e temës',
+  'lumen.account.themeJsonHelp':
+    'Ndrysho objektin e personalizimeve të llogarisë. Hiq një çelës për të rikthyer vlerën e tij të parazgjedhur.',
+  'lumen.account.themeOverrideConfirmFailure':
+    'Serveri e pranoi ruajtjen, por Lumen nuk mundi të verifikonte ngjyrat e përditësuara.',
+  'lumen.account.themeOverrideInvalidJson':
+    'Vendos një objekt JSON me vlera tekstuale ose numerike për personalizimet.',
+  'lumen.account.themeOverrideJson': 'Personalizimet e temës në JSON',
+  'lumen.account.tvRequestSettings': 'Cilësimet e kërkesave për seri',
+  'lumen.actions.exploreAssociations': 'Shfleto lidhjet',
+  'lumen.actions.searchProwlarr': 'Kërko në Prowlarr',
+  'lumen.admin.administrationCategories': 'Kategoritë e administrimit',
+  'lumen.admin.allSettingsTools': 'Të gjitha cilësimet dhe mjetet',
+  'lumen.admin.back': 'Administrimi',
+  'lumen.admin.dest.4k': 'Kërkesat për 4K',
+  'lumen.admin.dest.about': 'Rreth SeerrNG',
+  'lumen.admin.dest.apiKey': 'Çelësi API i aplikacionit',
+  'lumen.admin.dest.audiobookshelf': 'Cilësimet e Audiobookshelf',
+  'lumen.admin.dest.backIssue': 'Shërbimet e BackIssue',
+  'lumen.admin.dest.books': 'Shërbimet për libra dhe libra audio',
+  'lumen.admin.dest.caches': 'Memoriet e përkohshme të sistemit',
+  'lumen.admin.dest.categories': 'Kategoritë e mediave',
+  'lumen.admin.dest.connectionHosts': 'Hostet e lidhjeve',
+  'lumen.admin.dest.discovery': 'Integrimet për zbulim',
+  'lumen.admin.dest.downloadClients': 'Cilësimet e klientit të shkarkimeve',
+  'lumen.admin.dest.downloadRefresh':
+    'Intervali i rifreskimit të klientit të shkarkimeve',
+  'lumen.admin.dest.general': 'Cilësimet e përgjithshme',
+  'lumen.admin.dest.jellystat': 'Cilësimet e Jellystat',
+  'lumen.admin.dest.jobs': 'Detyrat e planifikuara',
+  'lumen.admin.dest.kapowarr': 'Shërbimet Kapowarr',
+  'lumen.admin.dest.kavita': 'Cilësimet e Kavita',
+  'lumen.admin.dest.lazyLibrarian': 'Shërbimet LazyLibrarian',
+  'lumen.admin.dest.libraryMigration': 'Migrimi i bibliotekës',
+  'lumen.admin.dest.lidarr': 'Shërbimet Lidarr',
+  'lumen.admin.dest.logs': 'Regjistrat e sistemit',
+  'lumen.admin.dest.lumenSettings': 'Përvoja e anëtarëve',
+  'lumen.admin.dest.mediaLibraries': 'Bibliotekat e serverit të mediave',
+  'lumen.admin.dest.metadata': 'Ofruesit e metadatave',
+  'lumen.admin.dest.mylar': 'Shërbimet Mylar',
+  'lumen.admin.dest.navidrome': 'Cilësimet e Navidrome',
+  'lumen.admin.dest.network': 'Cilësimet e rrjetit',
+  'lumen.admin.dest.notifications': 'Njoftimet e instancës',
+  'lumen.admin.dest.overrideRules': 'Rregullat e përjashtimit për kërkesat',
+  'lumen.admin.dest.prowlarr': 'Cilësimet e Prowlarr',
+  'lumen.admin.dest.quotas': 'Kuotat e parazgjedhura të kërkesave',
+  'lumen.admin.dest.requestDefaults': 'Cilësimet e parazgjedhura të kërkesave',
+  'lumen.admin.dest.defaultPermissions': 'Lejet e parazgjedhura të përdoruesve',
+  'lumen.admin.dest.defaultCategories':
+    'Kategoritë e parazgjedhura të përdoruesve',
+  'lumen.admin.dest.radarr': 'Shërbimet Radarr',
+  'lumen.admin.dest.readerDelivery': 'Dërgimi te pajisjet e leximit',
+  'lumen.admin.dest.readmeabook': 'Cilësimet e ReadMeABook',
+  'lumen.admin.dest.setupGuide': 'Udhëzuesi i konfigurimit',
+  'lumen.admin.dest.shareRecognition': 'Ndarja dhe njohja e imazheve',
+  'lumen.admin.dest.softwareAcquisition': 'Marrja e programeve',
+  'lumen.admin.dest.sonarr': 'Shërbimet Sonarr',
+  'lumen.admin.dest.soulseek': 'Cilësimet e Soulseek',
+  'lumen.admin.dest.sportarr': 'Shërbimet Sportarr',
+  'lumen.admin.dest.spotifyImport':
+    'Importimi i listave të dëgjimit nga Spotify',
+  'lumen.admin.dest.steamImport': 'Importimi i bibliotekës nga Steam',
+  'lumen.admin.dest.swipe': 'Cilësimet e rrëshqitjes',
+  'lumen.admin.dest.tunerr': 'Cilësimet e Tunerr',
+  'lumen.admin.dest.users': 'Përdoruesit',
+  'lumen.admin.dest.whisparr': 'Shërbimet Whisparr',
+  'lumen.admin.group.booksAudiobooks': 'Libra audio dhe libra',
+  'lumen.admin.group.music': 'Muzikë',
+  'lumen.admin.group.systemServices': 'Shërbimet e sistemit',
+  'lumen.admin.group.tvMovies': 'Seri dhe filma',
+  'lumen.admin.noSettingsMatch': 'Asnjë cilësim nuk përputhet me kërkimin.',
+  'lumen.admin.open': 'Hap',
+  'lumen.admin.searchResults': 'Rezultatet e kërkimit',
+  'lumen.admin.searchSettings': 'Kërko te cilësimet',
+  'lumen.admin.settingsTools': 'Cilësimet dhe mjetet',
+  'lumen.admin.title': 'Administrimi',
+  'lumen.adminAbout.backToAccount': 'Administrimi',
+  'lumen.adminAbout.developmentBuild':
+    'Ky server po përdor një version zhvillimi.',
+  'lumen.adminAbout.discord': 'Discord',
+  'lumen.adminAbout.loadingServerInformation':
+    'Po ngarkohen të dhënat e serverit…',
+  'lumen.adminAbout.releaseHistory.failure':
+    'Historiku i versioneve nuk u ngarkua.',
+  'lumen.adminAbout.releaseHistory.hide': 'Fshih versionet',
+  'lumen.adminAbout.releaseHistory.loading': 'Po ngarkohen versionet…',
+  'lumen.adminAbout.releaseHistory.loadingNotes':
+    'Po ngarkohen shënimet e versionit…',
+  'lumen.adminAbout.releaseHistory.retry': 'Provo përsëri',
+  'lumen.adminAbout.releaseHistory.show': 'Shfaq versionet',
+  'lumen.adminAbout.releaseHistory.title': 'Historiku i versioneve',
+  'lumen.adminAbout.releaseNotes': 'Shënimet e versionit',
+  'lumen.adminAbout.serverInformation': 'të dhënat e serverit',
+  'lumen.adminAbout.serverInformationTitle': 'Të dhënat e serverit',
+  'lumen.adminAbout.supportAndReleases': 'Mbështetja dhe versionet',
+  'lumen.adminAbout.unavailable': 'Nuk disponohet',
+  'lumen.adminAbout.updateAvailable': 'Ka një përditësim',
+  'lumen.adminAbout.versionCheckDisabled':
+    'Kontrolli i versionit është çaktivizuar',
+  'lumen.adminCaches.apiCaches': 'Memoriet e përkohshme të API-ve',
+  'lumen.adminCaches.apiDescription':
+    'SeerrNG ruan përkohësisht përgjigjet nga pikat fundore të API-ve të jashtme për të përmirësuar performancën dhe për të pakësuar thirrjet e përsëritura.',
+  'lumen.adminCaches.avatars': 'Avatarët',
+  'lumen.adminCaches.cacheFlushed': 'U pastrua {name}.',
+  'lumen.adminCaches.confirmFlush': 'Të pastrohet memoria e përkohshme?',
+  'lumen.adminCaches.diskLocation':
+    'Vendndodhja e memories së përkohshme në disk',
+  'lumen.adminCaches.dnsFlushed': 'U pastrua {name}.',
+  'lumen.adminCaches.dnsDescription':
+    'SeerrNG ruan përkohësisht rezultatet e kërkimeve DNS për të pakësuar kërkesat e përsëritura kur lidhet me shërbimet.',
+  'lumen.adminCaches.dnsStatsDescription':
+    'Këto statistika përmbledhin të gjitha hyrjet në memorien e përkohshme DNS.',
+  'lumen.adminCaches.dnsUnavailable':
+    'Të dhënat e memories së përkohshme DNS nuk disponohen.',
+  'lumen.adminCaches.flush': 'Pastro',
+  'lumen.adminCaches.flushDnsEntry': 'Pastro hyrjen DNS',
+  'lumen.adminCaches.flushFailure': 'Kjo memorie e përkohshme nuk u pastrua.',
+  'lumen.adminCaches.imageCaches': 'Memoriet e përkohshme të imazheve',
+  'lumen.adminCaches.imageDescription':
+    'Imazhet e ruajtura përkohësisht mbahen në hapësirën e ruajtjes së aplikacionit SeerrNG.',
+  'lumen.adminCaches.loading':
+    'Po ngarkohen memoriet e ndërmjetme të sistemit…',
+  'lumen.adminCaches.metric.size': 'Madhësia',
+  'lumen.adminCaches.metric.cacheMaxEntries': 'Numri maksimal i zërave',
+  'lumen.adminCaches.noApiCaches': 'Nuk ka memorie të ndërmjetme për API-në.',
+  'lumen.adminCaches.noDnsEntries':
+    'Nuk ka zëra në memorien e ndërmjetme të DNS-së.',
+  'lumen.adminCaches.refresh': 'Rifresko',
+  'lumen.adminCaches.scheduledJobs': 'Detyrat e planifikuara',
+  'lumen.adminCaches.systemCaches': 'memoriet e ndërmjetme të sistemit',
+  'lumen.adminCaches.title': 'Memoriet e ndërmjetme të sistemit',
+  'lumen.adminCaches.tmdbImages': 'Imazhet nga TMDB',
+  'lumen.adminCategories.adultEnabledNote':
+    'Për të zbuluar përmbajtje për të rritur, duhet të jetë konfiguruar shërbimi Whisparr v3 dhe llogaria duhet të ketë lejen përkatëse. Llogaritë me kufizime nuk kanë qasje.',
+  'lumen.adminCategories.ageGateConfirmFailure':
+    'Serveri nuk konfirmoi ruajtjen e cilësimeve të kontrollit të moshës.',
+  'lumen.adminCategories.ageGateSaveFailure':
+    'Nuk u arritën të ruheshin cilësimet e kontrollit të moshës.',
+  'lumen.adminCategories.ageGateSaved':
+    'Cilësimet e kontrollit të moshës u ruajtën.',
+  'lumen.adminCategories.backToAccount': 'Administrimi',
+  'lumen.adminCategories.categoriesWhat': 'kategoritë e mediave',
+  'lumen.adminCategories.confirmFailure':
+    'Serveri nuk konfirmoi ruajtjen e kategorive.',
+  'lumen.adminCategories.defaultCategoriesSaved':
+    'Kategoritë e parazgjedhura u ruajtën.',
+  'lumen.adminCategories.defaultUserCategories':
+    'Kategoritë e parazgjedhura për përdoruesit',
+  'lumen.adminCategories.defaultsDescription':
+    'Këto zgjedhje vlejnë për llogaritë që trashëgojnë parazgjedhjet. Kufizimet e kategorive për të gjithë instancën mbeten në fuqi.',
+  'lumen.adminCategories.loading': 'Po ngarkohen kategoritë e mediave…',
+  'lumen.adminCategories.saveAgeGate': 'Ruaj kontrollin e moshës',
+  'lumen.adminCategories.saveCategories': 'Ruaj kategoritë',
+  'lumen.adminCategories.saveDefaultCategories':
+    'Ruaj kategoritë e parazgjedhura',
+  'lumen.adminCategories.unavailable':
+    'Cilësimet e kategorive nuk janë të disponueshme.',
+  'lumen.adminConnectionHosts.add': 'Shto host',
+  'lumen.adminConnectionHosts.backToAccount': 'Administrimi',
+  'lumen.adminConnectionHosts.description':
+    'Ruaj emra hostesh ose adresa IP për t’i ripërdorur te cilësimet e shërbimeve. Ripërdorimi i një adrese të ruajtur ndryshon vetëm emrin e hostit ose adresën IP, pa skemë apo portë. Ky veprim nuk e teston hostin dhe nuk lidhet me të.',
+  'lumen.adminConnectionHosts.discard': 'Hidh poshtë ndryshimet',
+  'lumen.adminConnectionHosts.duplicateName':
+    'Emrat e hosteve të ruajtura duhet të jenë unikë.',
+  'lumen.adminConnectionHosts.empty':
+    'Nuk është ruajtur asnjë host për lidhje.',
+  'lumen.adminConnectionHosts.hostname': 'Emri i hostit',
+  'lumen.adminConnectionHosts.invalidAddress':
+    'Vendos një emër hosti ose adresë IP të vlefshme nga ato të ruajtura.',
+  'lumen.adminConnectionHosts.invalidHost':
+    'Vendos një emër për hostin me deri në 64 karaktere, si dhe emrin e hostit ose adresën IP pa skemë apo portë.',
+  'lumen.adminConnectionHosts.invalidPayload':
+    'Hostet e ruajtura janë të pavlefshme.',
+  'lumen.adminConnectionHosts.loadFailureTitle':
+    'Nuk u arritën të ngarkoheshin hostet për lidhje',
+  'lumen.adminConnectionHosts.loading': 'Po ngarkohen hostet për lidhje…',
+  'lumen.adminConnectionHosts.maximumHosts':
+    'Mund të ruash deri në 16 hoste për lidhje.',
+  'lumen.adminConnectionHosts.name': 'Emri',
+  'lumen.adminConnectionHosts.portIncluded':
+    'Emrat e ruajtur të hosteve nuk duhet të përmbajnë portë.',
+  'lumen.adminConnectionHosts.remove': 'Hiq hostin',
+  'lumen.adminConnectionHosts.removeHost': 'Hiq hostin {index}',
+  'lumen.adminConnectionHosts.requiredFields':
+    'Çdo host i ruajtur duhet të ketë një emër dhe një emër hosti.',
+  'lumen.adminConnectionHosts.retry': 'Provo përsëri',
+  'lumen.adminConnectionHosts.save': 'Ruaj ndryshimet',
+  'lumen.adminConnectionHosts.saveFailure':
+    'Hostet e lidhjes nuk mund të ruheshin.',
+  'lumen.adminConnectionHosts.confirmFailure':
+    'Hostet e ruajtura të lidhjes nuk mund të verifikoheshin.',
+  'lumen.adminConnectionHosts.saved': 'Hostet e lidhjes u ruajtën.',
+  'lumen.adminConnectionHosts.sectionTitle': 'Hostet e ruajtura',
+  'lumen.adminConnectionHosts.title': 'Hostet e lidhjes',
+  'lumen.adminConnectionHosts.what': 'hostet e lidhjes',
+  'lumen.adminDiscovery.back': 'Administrimi',
+  'lumen.adminDiscovery.clear': 'Fshi kredencialet për {provider}',
+  'lumen.adminDiscovery.configured': 'Konfiguruar',
+  'lumen.adminDiscovery.credentials': 'kredencialet për zbulim',
+  'lumen.adminDiscovery.field.apiKey': 'Çelësi API',
+  'lumen.adminDiscovery.field.clientId': 'ID-ja e klientit',
+  'lumen.adminDiscovery.field.clientSecret': 'Sekreti i klientit',
+  'lumen.adminDiscovery.forbidden':
+    'Nuk ke leje të ndryshosh kredencialet e integrimeve.',
+  'lumen.adminDiscovery.help':
+    'Fut kredenciale të reja ose përdor «Fshi» për të hequr kredencialet e ruajtura të një ofruesi. Zgjidh «Ruaj» për të zbatuar ndryshimet.',
+  'lumen.adminDiscovery.loading': 'Po ngarkohen kredencialet për zbulim…',
+  'lumen.adminDiscovery.provider.anilist': 'AniList',
+  'lumen.adminDiscovery.provider.mdblist': 'MDBList',
+  'lumen.adminDiscovery.provider.simkl': 'Simkl',
+  'lumen.adminDiscovery.provider.trakt': 'Trakt',
+  'lumen.adminDiscovery.save': 'Ruaj kredencialet për zbulim',
+  'lumen.adminDiscovery.confirmFailure':
+    'Kredencialet e ruajtura për zbulim nuk mund të verifikoheshin. Provo përsëri.',
+  'lumen.adminDiscovery.saveFailure':
+    'Kredencialet për zbulim nuk mund të ruheshin. Provo përsëri.',
+  'lumen.adminDiscovery.saved': 'Kredencialet për zbulim u ruajtën.',
+  'lumen.adminDiscovery.saving': 'Po ruhet…',
+  'lumen.adminDiscovery.title': 'Integrimet për zbulim',
+  'lumen.adminDiscovery.unconfigured': 'Pa konfiguruar',
+  'lumen.adminDownloadClients.addDownload': 'Shto klient shkarkimi',
+  'lumen.adminDownloadClients.addTorrent': 'Shto klient Torrent',
+  'lumen.adminDownloadClients.addUsenet': 'Shto klient Usenet',
+  'lumen.adminDownloadClients.apiKey': 'Çelësi API',
+  'lumen.adminDownloadClients.apiToken': 'Tokeni API',
+  'lumen.adminDownloadClients.clientType': 'Lloji i klientit',
+  'lumen.adminDownloadClients.discardChanges': 'Anulo ndryshimet',
+  'lumen.adminDownloadClients.hostname': 'Emri i hostit',
+  'lumen.adminDownloadClients.lastCheckFailed': 'Kontrolli i fundit dështoi.',
+  'lumen.adminDownloadClients.lastCheckPassed':
+    'Kontrolli i fundit doli me sukses.',
+  'lumen.adminDownloadClients.loadFailureTitle':
+    'Nuk u ngarkuan cilësimet e klientëve të shkarkimit',
+  'lumen.adminDownloadClients.loading':
+    'Po ngarkohen cilësimet e klientëve të shkarkimit…',
+  'lumen.adminDownloadClients.name': 'Emri',
+  'lumen.adminDownloadClients.newClient': 'Klient i ri shkarkimi',
+  'lumen.adminDownloadClients.noClients':
+    'Nuk është konfiguruar asnjë klient shkarkimi.',
+  'lumen.adminDownloadClients.pageTitle': 'Cilësimet e klientëve të shkarkimit',
+  'lumen.adminDownloadClients.password': 'Fjalëkalimi',
+  'lumen.adminDownloadClients.port': 'Porta',
+  'lumen.adminDownloadClients.profile.both': 'Usenet dhe torrente',
+  'lumen.adminDownloadClients.profile.torrent': 'Torrente',
+  'lumen.adminDownloadClients.profile.usenet': 'Usenet',
+  'lumen.adminDownloadClients.readLiveProgress': 'Lexo ecurinë në kohë reale',
+  'lumen.adminDownloadClients.refreshInterval':
+    'Intervali i rifreskimit (sekonda)',
+  'lumen.adminDownloadClients.removeClient': 'Hiq klientin',
+  'lumen.adminDownloadClients.removeSavedCredential':
+    'Hiq të dhënat e ruajtura të hyrjes',
+  'lumen.adminDownloadClients.saveChanges': 'Ruaj ndryshimet',
+  'lumen.adminDownloadClients.saveFailure':
+    'Nuk u përditësuan cilësimet e klientëve të shkarkimit.',
+  'lumen.adminDownloadClients.confirmFailure':
+    'Nuk u konfirmuan cilësimet e ruajtura të klientëve të shkarkimit.',
+  'lumen.adminDownloadClients.savedCredential':
+    'Të dhënat e ruajtura të hyrjes',
+  'lumen.adminDownloadClients.sectionTitle':
+    'Ecuria e shkarkimeve në kohë reale',
+  'lumen.adminDownloadClients.settingsSaved':
+    'Cilësimet e klientëve të shkarkimit u ruajtën.',
+  'lumen.adminDownloadClients.setupProfile':
+    'Profili i konfigurimit të shkarkimeve',
+  'lumen.adminDownloadClients.testClient': 'Testo klientin',
+  'lumen.adminDownloadClients.testConnected': 'U lidh me {client}.',
+  'lumen.adminDownloadClients.testConnectedVersion':
+    'U lidh me {client} ({version}).',
+  'lumen.adminDownloadClients.urlBase': 'Rruga bazë e URL-së',
+  'lumen.adminDownloadClients.useHttps': 'Përdor HTTPS',
+  'lumen.adminDownloadClients.username': 'Emri i përdoruesit',
+  'lumen.adminGeneral.apiKey.confirmBody':
+    'Çelësi aktual pushon së funksionuari menjëherë. Përditëso çdo integrim që e përdor.',
+  'lumen.adminGeneral.apiKey.confirmFailure':
+    'Nuk u konfirmua çelësi i ri API.',
+  'lumen.adminGeneral.apiKey.confirmTitle':
+    'Të krijohet një çelës i ri API për aplikacionin?',
+  'lumen.adminGeneral.apiKey.copied': 'Çelësi API i aplikacionit u kopjua.',
+  'lumen.adminGeneral.apiKey.copy': 'Kopjo çelësin',
+  'lumen.adminGeneral.apiKey.copyFallback':
+    'Shfaq çelësin për ta kopjuar me dorë.',
+  'lumen.adminGeneral.apiKey.hide': 'Fshih çelësin',
+  'lumen.adminGeneral.apiKey.keepCurrent': 'Mbaj çelësin aktual',
+  'lumen.adminGeneral.apiKey.label': 'Çelësi API',
+  'lumen.adminGeneral.apiKey.regenerate': 'Krijo çelës të ri',
+  'lumen.adminGeneral.apiKey.regenerateFailure': 'Çelësi API nuk u rigjenerua.',
+  'lumen.adminGeneral.apiKey.regenerated':
+    'Çelësi API i aplikacionit u rigjenerua.',
+  'lumen.adminGeneral.apiKey.reveal': 'Shfaq çelësin',
+  'lumen.adminGeneral.apiKey.title': 'Çelësi API i aplikacionit',
+  'lumen.adminGeneral.application': 'Aplikacioni',
+  'lumen.adminGeneral.applicationSettings': 'cilësimet e aplikacionit',
+  'lumen.adminGeneral.applicationUrlHelp':
+    'Adresa publike që SeerrNG përdor në lidhjet që dërgon.',
+  'lumen.adminGeneral.availabilityDistinguish':
+    'Shëno disponueshmërinë e përbashkët',
+  'lumen.adminGeneral.availabilityHide': 'Fshih disponueshmërinë e përbashkët',
+  'lumen.adminGeneral.availabilityShow': 'Shfaq disponueshmërinë për të gjithë',
+  'lumen.adminGeneral.backToAccount': 'Administrimi',
+  'lumen.adminGeneral.bundledLumen': 'Lumen i integruar',
+  'lumen.adminGeneral.companionUrl': 'URL-ja e Lumen Companion',
+  'lumen.adminGeneral.confirmFailure':
+    'Nuk u arrit të konfirmoheshin cilësimet e ruajtura të aplikacionit.',
+  'lumen.adminGeneral.defaultInterface': 'Ndërfaqja e parazgjedhur',
+  'lumen.adminGeneral.downloadMappings.confirmFailure':
+    'Nuk u arrit të konfirmoheshin përputhjet e ruajtura të shtigjeve.',
+  'lumen.adminGeneral.downloadMappings.field':
+    'Përputhjet e shtigjeve të bibliotekës',
+  'lumen.adminGeneral.downloadMappings.help':
+    'Vendos një varg JSON. Çdo përputhje përmban serviceType, serviceId (opsional), remoteRoot dhe localRoot. Zgjidh dosje rrënjë sa më specifike për bibliotekën; SeerrNG ofron vetëm skedarët, shtegu përfundimtar i të cilëve ndodhet brenda njërës prej dosjeve rrënjë të përcaktuara.',
+  'lumen.adminGeneral.downloadMappings.jsonError':
+    'Vendos një varg JSON me jo më shumë se 100 përputhje shtigjesh.',
+  'lumen.adminGeneral.downloadMappings.saveButton':
+    'Ruaj përputhjet e shtigjeve të bibliotekës',
+  'lumen.adminGeneral.downloadMappings.saveFailure':
+    'Përputhjet e shtigjeve të bibliotekës nuk u ruajtën.',
+  'lumen.adminGeneral.downloadMappings.saved':
+    'Përputhjet e shtigjeve të bibliotekës u ruajtën.',
+  'lumen.adminGeneral.downloadMappings.title': 'Shkarkimi i kopjeve',
+  'lumen.adminGeneral.field.applicationTitle': 'Titulli i aplikacionit',
+  'lumen.adminGeneral.field.applicationUrl': 'URL-ja e aplikacionit',
+  'lumen.adminGeneral.field.youtubeUrl':
+    'URL-ja e videos promovuese në YouTube',
+  'lumen.adminGeneral.fullSeerr': 'SeerrNG i plotë',
+  'lumen.adminGeneral.help.cacheImages':
+    'Kaloji imazhet e mbështetura përmes serverit SeerrNG dhe ruaji atje në memorien e përkohshme.',
+  'lumen.adminGeneral.help.enforceDefaultFrontend':
+    'Përdor ndërfaqen e parazgjedhur të kësaj instance edhe kur shfletuesi ka ruajtur një zgjedhje tjetër.',
+  'lumen.adminGeneral.help.jellyfinQuickConnectOnly':
+    'Përdor Quick Connect për hyrjen nëpërmjet Jellyfin dhe çaktivizo hyrjen me fjalëkalimin ose shtojcat e Jellyfin.',
+  'lumen.adminGeneral.help.localLogin':
+    'Lejo përdoruesit të hyjnë me adresën e emailit dhe fjalëkalimin e tyre të SeerrNG.',
+  'lumen.adminGeneral.help.lockLumenForNonAdmins':
+    'Ridrejto vizitorët pa sesion aktiv dhe përdoruesit që nuk janë administratorë nga faqet klasike të SeerrNG te Lumen i integruar dhe fshih lidhjet për në SeerrNG nga faqja e hyrjes.',
+  'lumen.adminGeneral.help.mediaServerLogin':
+    'Lejo përdoruesit të hyjnë me llogarinë e lidhur të serverit të mediave.',
+  'lumen.adminGeneral.help.newPlexLogin':
+    'Lejo përdoruesit e serverit të mediave që plotësojnë kushtet të hyjnë pa i importuar më parë llogaritë e tyre.',
+  'lumen.adminGeneral.help.versionCheck':
+    'Kontrollo automatikisht në GitHub për versione të reja.',
+  'lumen.adminGeneral.keepSignIn': 'Mbaj aktiv të paktën një opsion hyrjeje.',
+  'lumen.adminGeneral.loadFailure': 'Cilësimet e aplikacionit nuk u ngarkuan.',
+  'lumen.adminGeneral.loading': 'Po ngarkohen cilësimet e aplikacionit…',
+  'lumen.adminGeneral.mediaCategories': 'Kategoritë e mediave',
+  'lumen.adminGeneral.mediaServerPasswordNeeded':
+    'Përdoruesit që hyjnë nëpërmjet serverit të mediave kanë nevojë për një fjalëkalim të SeerrNG për të hyrë.',
+  'lumen.adminGeneral.otherAvailability':
+    'Disponueshmëria për përdoruesit e tjerë',
+  'lumen.adminGeneral.otherAvailabilityHelp':
+    'Zgjidh si të shfaqet disponueshmëria kur përdoruesi nuk ka asnjë kërkesë të miratuar ose të përfunduar për atë kopje.',
+  'lumen.adminGeneral.permissions.adminWarning':
+    'Ky konfigurim i parazgjedhur jep qasje të plotë si administrator.',
+  'lumen.adminGeneral.permissions.confirmBody':
+    'Llogaritë e reja që përdorin cilësimet e parazgjedhura të instancës do t’i marrin këto leje.',
+  'lumen.adminGeneral.permissions.confirmFailure':
+    'Nuk u verifikuan dot lejet e parazgjedhura të ruajtura.',
+  'lumen.adminGeneral.permissions.confirmTitle':
+    'Të ruhen lejet e parazgjedhura?',
+  'lumen.adminGeneral.permissions.edit': 'Ndrysho lejet e parazgjedhura',
+  'lumen.adminGeneral.permissions.goBack': 'Kthehu',
+  'lumen.adminGeneral.permissions.group': 'Lejet e parazgjedhura',
+  'lumen.adminGeneral.permissions.help':
+    'SeerrNG ua cakton këto leje llogarive të reja që përdorin cilësimet e parazgjedhura të instancës.',
+  'lumen.adminGeneral.permissions.save': 'Ruaj lejet e parazgjedhura',
+  'lumen.adminGeneral.permissions.saveFailure':
+    'Nuk u ruajtën dot lejet e parazgjedhura.',
+  'lumen.adminGeneral.permissions.saved': 'Lejet e parazgjedhura u ruajtën.',
+  'lumen.adminGeneral.permissions.title':
+    'Lejet e parazgjedhura të përdoruesve',
+  'lumen.adminGeneral.quotas.categoriesLink':
+    'Kategoritë e parazgjedhura të përdoruesve',
+  'lumen.adminGeneral.quotas.category.adult': 'Për të rritur',
+  'lumen.adminGeneral.quotas.category.book': 'Libra',
+  'lumen.adminGeneral.quotas.category.comic': 'Komikë',
+  'lumen.adminGeneral.quotas.category.magazine': 'Revista',
+  'lumen.adminGeneral.quotas.category.movie': 'Filma',
+  'lumen.adminGeneral.quotas.category.music': 'Muzikë',
+  'lumen.adminGeneral.quotas.category.software': 'Programe',
+  'lumen.adminGeneral.quotas.category.tv': 'Seri',
+  'lumen.adminGeneral.quotas.categoryLabel': 'Lloji i medias për kuotën',
+  'lumen.adminGeneral.quotas.confirmFailure':
+    'Nuk u verifikua dot kuota e parazgjedhur e ruajtur.',
+  'lumen.adminGeneral.quotas.help':
+    'Kuotat e parazgjedhura vlejnë për llogaritë pa kuotë të personalizuar. Kufiri 0 lejon një numër të pakufizuar kërkesash. Kur kufiri është më i madh se 0, vendosja e kuotës në 0 ditë bën që të numërohen të gjitha kërkesat, pavarësisht datës.',
+  'lumen.adminGeneral.quotas.permissionsLink':
+    'Lejet e parazgjedhura të përdoruesve',
+  'lumen.adminGeneral.quotas.quotaDays': 'Ditë të kuotës',
+  'lumen.adminGeneral.quotas.quotaLimit': 'Kufiri i kërkesave',
+  'lumen.adminGeneral.quotas.save': 'Ruaj kuotën e parazgjedhur',
+  'lumen.adminGeneral.quotas.saveFailure':
+    'Nuk u ruajt dot kuota e parazgjedhur.',
+  'lumen.adminGeneral.quotas.saved':
+    'Kuota e parazgjedhur e kërkesave u ruajt.',
+  'lumen.adminGeneral.quotas.title': 'Kuotat e parazgjedhura të kërkesave',
+  'lumen.adminGeneral.requestDefaults.title':
+    'Cilësimet e parazgjedhura të kërkesave',
+  'lumen.adminGeneral.requestSettings.confirmFailure':
+    'Nuk u verifikuan dot cilësimet e ruajtura të kërkesave.',
+  'lumen.adminGeneral.requestSettings.enableSpecialEpisodes':
+    'Lejo kërkesa për episode speciale',
+  'lumen.adminGeneral.requestSettings.enableSpecialEpisodesHelp':
+    'Përfshi episodet speciale kur përdoruesit zgjedhin sezonet që duan të kërkojnë.',
+  'lumen.adminGeneral.requestSettings.loading':
+    'Po ngarkohen cilësimet e kërkesave të instancës…',
+  'lumen.adminGeneral.requestSettings.partialRequestsEnabled':
+    'Lejo kërkesa për sezone të veçanta',
+  'lumen.adminGeneral.requestSettings.partialRequestsEnabledHelp':
+    'Lejo që përdoruesit të kërkojnë sezone të veçanta të një serie.',
+  'lumen.adminGeneral.requestSettings.saveButton':
+    'Ruaj cilësimet e kërkesave të instancës',
+  'lumen.adminGeneral.requestSettings.saveFailure':
+    'Cilësimet e kërkesave të instancës nuk u ruajtën. Provo përsëri.',
+  'lumen.adminGeneral.requestSettings.saved':
+    'Cilësimet e kërkesave të instancës u ruajtën.',
+  'lumen.adminGeneral.requestSettings.what': 'cilësimet e kërkesave',
+  'lumen.adminGeneral.requestSettings.title':
+    'Cilësimet e kërkesave të instancës',
+  'lumen.adminGeneral.requestSettings.trackEpisodeAvailability':
+    'Gjurmo disponueshmërinë e çdo episodi',
+  'lumen.adminGeneral.requestSettings.trackEpisodeAvailabilityHelp':
+    'Regjistro skedarët e episodeve gjatë skanimeve nga Sonarr, Plex, Jellyfin dhe Emby. Gjurmimi me Sonarr kërkon TheTVDB. Përshtat numërimin e episodeve në çdo bibliotekë televizive sipas ofruesit të metadatave të saj.',
+  'lumen.adminGeneral.saveButton': 'Ruaj cilësimet e aplikacionit',
+  'lumen.adminGeneral.saveFailure': 'Cilësimet e aplikacionit nuk u ruajtën.',
+  'lumen.adminGeneral.saved': 'Cilësimet e aplikacionit u ruajtën.',
+  'lumen.adminGeneral.spotify.clientIdHelp':
+    'Krijo një aplikacion në panelin e zhvilluesve të Spotify dhe kopjo ID-në e klientit.',
+  'lumen.adminGeneral.spotify.clientSecretHelp':
+    'Çelësi sekret i klientit Spotify ruhet në SeerrNG dhe, pas ruajtjes, nuk shfaqet më i plotë.',
+  'lumen.adminGeneral.spotify.confirmFailure':
+    'Nuk u konfirmuan kredencialet e ruajtura të Spotify.',
+  'lumen.adminGeneral.spotify.removeSecret':
+    'Hiq çelësin sekret të ruajtur të Spotify',
+  'lumen.adminGeneral.spotify.saveButton': 'Ruaj kredencialet e Spotify',
+  'lumen.adminGeneral.spotify.saveFailure':
+    'Kredencialet e Spotify nuk u ruajtën.',
+  'lumen.adminGeneral.spotify.saved': 'Kredencialet e Spotify u ruajtën.',
+  'lumen.adminGeneral.spotify.secretSaved':
+    'Ka një çelës sekret të ruajtur. Lëre fushën bosh për ta mbajtur.',
+  'lumen.adminGeneral.spotify.title':
+    'Importimi i listave të dëgjimit nga Spotify',
+  'lumen.adminGeneral.standaloneLumen': 'Lumen i pavarur',
+  'lumen.adminGeneral.switch.cacheImages':
+    'Ruaj imazhet në memorien e përkohshme',
+  'lumen.adminGeneral.switch.enforceDefaultFrontend':
+    'Përdor vetëm ndërfaqen e parazgjedhur',
+  'lumen.adminGeneral.switch.jellyfinQuickConnectOnly':
+    'Kërko lidhjen me Jellyfin Quick Connect',
+  'lumen.adminGeneral.switch.localLogin': 'Hyrja lokale',
+  'lumen.adminGeneral.switch.lockLumenForNonAdmins':
+    'Kufizo përdoruesit pa rol administratori në Lumen',
+  'lumen.adminGeneral.switch.mediaServerLogin':
+    'Hyrja përmes serverit të mediave',
+  'lumen.adminGeneral.switch.newPlexLogin':
+    'Lejo përdorues të rinj nga serveri i mediave',
+  'lumen.adminGeneral.switch.versionCheck': 'Kontrolli i versionit',
+  'lumen.adminGeneral.title': 'Cilësimet e përgjithshme',
+  'lumen.adminGeneral.youtubeUrlHelp':
+    'Prefiks opsional i URL-së për një luajtës YouTube të strehuar nga ti. SeerrNG shton ID-në e videos.',
+  'lumen.adminJobs.backToAccount': 'Administrimi',
+  'lumen.adminJobs.cancelEditing': 'Anulo redaktimin',
+  'lumen.adminJobs.cancellationUnavailable': 'Anulimi nuk është i mundur',
+  'lumen.adminJobs.cronSchedule': 'Orari cron',
+  'lumen.adminJobs.disableSchedule': 'Çaktivizo orarin',
+  'lumen.adminJobs.editSchedule': 'Ndrysho orarin',
+  'lumen.adminJobs.empty': 'Nuk ka detyra të planifikuara.',
+  'lumen.adminJobs.enableSchedule': 'Aktivizo orarin',
+  'lumen.adminJobs.frequency.atSeconds': 'Në sekondat 0 dhe 45 të çdo minute',
+  'lumen.adminJobs.frequency.custom': 'Orar i personalizuar',
+  'lumen.adminJobs.frequency.daily': 'Çdo ditë në orën 01:00',
+  'lumen.adminJobs.frequency.days.few': 'Çdo {count} ditë të muajit',
+  'lumen.adminJobs.frequency.days.many': 'Çdo {count} ditë të muajit',
+  'lumen.adminJobs.frequency.days.one': 'Çdo {count} ditë të muajit',
+  'lumen.adminJobs.frequency.days.other': 'Çdo {count} ditë të muajit',
+  'lumen.adminJobs.frequency.days.two': 'Çdo {count} ditë të muajit',
+  'lumen.adminJobs.frequency.hours.few': 'Çdo {count} orë',
+  'lumen.adminJobs.frequency.hours.many': 'Çdo {count} orë',
+  'lumen.adminJobs.frequency.hours.one': 'Çdo {count} orë',
+  'lumen.adminJobs.frequency.hours.other': 'Çdo {count} orë',
+  'lumen.adminJobs.frequency.hours.two': 'Çdo {count} orë',
+  'lumen.adminJobs.frequency.label': 'Shpeshtësia',
+  'lumen.adminJobs.frequency.minutes.few': 'Çdo {count} minuta',
+  'lumen.adminJobs.frequency.minutes.many': 'Çdo {count} minuta',
+  'lumen.adminJobs.frequency.minutes.one': 'Çdo {count} minutë',
+  'lumen.adminJobs.frequency.minutes.other': 'Çdo {count} minuta',
+  'lumen.adminJobs.frequency.minutes.two': 'Çdo {count} minuta',
+  'lumen.adminJobs.frequency.seconds.few': 'Çdo {count} sekonda',
+  'lumen.adminJobs.frequency.seconds.many': 'Çdo {count} sekonda',
+  'lumen.adminJobs.frequency.seconds.one': 'Çdo {count} sekondë',
+  'lumen.adminJobs.frequency.seconds.other': 'Çdo {count} sekonda',
+  'lumen.adminJobs.frequency.seconds.two': 'Çdo {count} sekonda',
+  'lumen.adminJobs.confirmFailure':
+    'Orari i ruajtur nuk mund të konfirmohej. Provo përsëri.',
+  'lumen.adminJobs.goBack': 'Kthehu',
+  'lumen.adminJobs.idle': 'Joaktive',
+  'lumen.adminJobs.loading': 'Po ngarkohen detyrat e planifikuara…',
+  'lumen.adminJobs.nextRun': 'Ekzekutimi i radhës: {date}',
+  'lumen.adminJobs.refresh': 'Rifresko',
+  'lumen.adminJobs.running': 'Në ekzekutim',
+  'lumen.adminJobs.saveSchedule': 'Ruaj orarin',
+  'lumen.adminJobs.scheduledJobs': 'detyra të planifikuara',
+  'lumen.adminJobs.scheduleSaved': 'Orari u ruajt.',
+  'lumen.adminJobs.systemCaches': 'Memoriet e përkohshme të sistemit',
+  'lumen.adminJobs.title': 'Detyrat e planifikuara',
+  'lumen.adminJobs.updateFailure': 'Detyra nuk mund të përditësohej.',
+  'lumen.adminLogs.backToAccount': 'Administrimi',
+  'lumen.adminLogs.copyFailure': 'Zëri i regjistrit nuk mund të kopjohej.',
+  'lumen.adminLogs.level.debug': 'Debug e lart',
+  'lumen.adminLogs.level.error': 'Vetëm gabimet',
+  'lumen.adminLogs.level.info': 'Info e lart',
+  'lumen.adminLogs.level.warn': 'Paralajmërime dhe gabime',
+  'lumen.adminLogs.liveRefresh': 'Rifreskim në kohë reale',
+  'lumen.adminLogs.loading': 'Po ngarkohen regjistrat e sistemit…',
+  'lumen.adminLogs.logLocation':
+    'Këta regjistra mund t’i shohësh edhe drejtpërdrejt nga stdout ose në skedarin e regjistrit:',
+  'lumen.adminLogs.nextPage': 'Faqja tjetër',
+  'lumen.adminLogs.noResults': 'Asnjë regjistrim nuk përputhet me këta filtra.',
+  'lumen.adminLogs.showAll': 'Shfaq të gjithë regjistrat',
+  'lumen.adminLogs.page': 'Faqja {page}',
+  'lumen.adminLogs.pageSize': 'Regjistrime për faqe',
+  'lumen.adminLogs.previousPage': 'Faqja e mëparshme',
+  'lumen.adminLogs.refresh': 'Rifresko',
+  'lumen.adminLogs.search': 'Kërko',
+  'lumen.adminLogs.systemLogs': 'regjistrat e sistemit',
+  'lumen.adminLogs.title': 'Regjistrat e sistemit',
+  'lumen.adminMediaLibraries.administration': 'Administrimi',
+  'lumen.adminMediaLibraries.audiobooks': 'Libra audio',
+  'lumen.adminMediaLibraries.automatic': 'Automatik',
+  'lumen.adminMediaLibraries.cancelScan': 'Anulo skanimin',
+  'lumen.adminMediaLibraries.configureServer':
+    'Konfiguro një server mediash për të menaxhuar bibliotekat e tij.',
+  'lumen.adminMediaLibraries.disableAll': 'Çaktivizo të gjitha',
+  'lumen.adminMediaLibraries.enableAll': 'Aktivizo të gjitha',
+  'lumen.adminMediaLibraries.enableLibrary': 'Aktivizo {name}',
+  'lumen.adminMediaLibraries.enabled': 'Aktive',
+  'lumen.adminMediaLibraries.episodeOrder': 'Renditja e episodeve',
+  'lumen.adminMediaLibraries.episodeOrderFor':
+    'Renditja e episodeve për {name}',
+  'lumen.adminMediaLibraries.fullScan': 'Skanim i plotë i bibliotekës',
+  'lumen.adminMediaLibraries.libraries': 'bibliotekat e serverit të mediave',
+  'lumen.adminMediaLibraries.libraryType': 'Lloji i bibliotekës',
+  'lumen.adminMediaLibraries.libraryTypeFor': 'Lloji i bibliotekës për {name}',
+  'lumen.adminMediaLibraries.loadLibrariesFailure':
+    'Nuk u ngarkuan bibliotekat e serverit të mediave',
+  'lumen.adminMediaLibraries.loadSettingsFailure':
+    'Nuk u ngarkuan cilësimet e serverit të mediave',
+  'lumen.adminMediaLibraries.loadingLibraries': 'Po ngarkohen bibliotekat…',
+  'lumen.adminMediaLibraries.loadingServer': 'Po ngarkohet serveri i mediave…',
+  'lumen.adminMediaLibraries.noLibraries':
+    'Nuk u gjet asnjë bibliotekë. Rifresko listën e bibliotekave pasi të konfigurosh serverin.',
+  'lumen.adminMediaLibraries.noScan': 'Nuk ka asnjë skanim në vazhdim.',
+  'lumen.adminMediaLibraries.pageTitle': 'Bibliotekat e serverit të mediave',
+  'lumen.adminMediaLibraries.providerLibraries': 'Bibliotekat e {provider}',
+  'lumen.adminMediaLibraries.refreshLibraries': 'Rifresko bibliotekat',
+  'lumen.adminMediaLibraries.scanCancelRequested':
+    'U kërkua anulimi i skanimit.',
+  'lumen.adminMediaLibraries.scanStartRequested': 'U kërkua nisja e skanimit.',
+  'lumen.adminMediaLibraries.scanStatus': 'statusi i skanimit',
+  'lumen.adminMediaLibraries.scanStatusFailure':
+    'Nuk u ngarkua statusi i skanimit',
+  'lumen.adminMediaLibraries.scanning':
+    'Po skanohet{library} · {progress} nga {total}',
+  'lumen.adminMediaLibraries.settings': 'cilësimet e serverit të mediave',
+  'lumen.adminMediaLibraries.settingsUpdated':
+    'Cilësimet e bibliotekës u përditësuan.',
+  'lumen.adminMediaLibraries.confirmFailure':
+    'Nuk u konfirmuan cilësimet e ruajtura të bibliotekës së mediave. Mbaje gjendjen aktuale dhe provo përsëri.',
+  'lumen.adminMediaLibraries.startScan': 'Nis skanimin e plotë',
+  'lumen.adminMediaLibraries.tautulliLoadFailure':
+    'Nuk u ngarkuan cilësimet e Tautulli',
+  'lumen.adminMediaLibraries.tautulliSettings': 'cilësimet e Tautulli',
+  'lumen.adminMediaLibraries.type.book': 'Libra',
+  'lumen.adminMediaLibraries.type.movie': 'Filma',
+  'lumen.adminMediaLibraries.type.music': 'Muzikë',
+  'lumen.adminMediaLibraries.type.show': 'Seri',
+  'lumen.adminMediaLibraries.typeUpdated': 'Lloji i bibliotekës u përditësua.',
+  'lumen.adminNetwork.ackRequired':
+    'Para se të lejosh hyrjen përmes HTTP, konfirmo se e kupton që sesionet e hyrjes përmes HTTP mund të përgjohen.',
+  'lumen.adminNetwork.clearProxyPassword':
+    'Fshi fjalëkalimin e ruajtur të proksit',
+  'lumen.adminNetwork.confirmFailure':
+    'Nuk u konfirmuan cilësimet e ruajtura të rrjetit.',
+  'lumen.adminNetwork.currentIpRequired':
+    'Shto adresën IP aktuale të klientit te rrjetet e lejuara para se ta aktivizosh ose ta ndryshosh këtë kufizim.',
+  'lumen.adminNetwork.differentHttpsPort':
+    'Porta HTTPS duhet të jetë e ndryshme nga porta HTTP.',
+  'lumen.adminNetwork.loadFailure': 'Nuk u ngarkuan cilësimet e rrjetit',
+  'lumen.adminNetwork.loadTransportFailure':
+    'Nuk u ngarkua statusi i transportit',
+  'lumen.adminNetwork.loading': 'Po ngarkohen cilësimet e rrjetit…',
+  'lumen.adminNetwork.outboundProxy': 'Proksi për lidhjet dalëse',
+  'lumen.adminNetwork.passwordHelp':
+    'Lëre bosh për të mbajtur fjalëkalimin e ruajtur.',
+  'lumen.adminNetwork.proxyRequired':
+    'Vendos emrin e hostit dhe portën e proksit para se ta aktivizosh.',
+  'lumen.adminNetwork.retry': 'Provo përsëri',
+  'lumen.adminNetwork.save': 'Ruaj cilësimet e rrjetit',
+  'lumen.adminNetwork.saved':
+    'Cilësimet e rrjetit u ruajtën. Rinis SeerrNG për të zbatuar ndryshimet që ndikojnë në nisjen e serverit.',
+  'lumen.adminNetwork.tlsUnavailable':
+    'Kontrollet e transportit nuk janë të disponueshme derisa të ngarkohen cilësimet e ekzekutimit.',
+  'lumen.adminNetwork.whatNetwork': 'cilësimet e rrjetit',
+  'lumen.adminNetwork.whatTransport': 'statusi i transportit',
+  'lumen.adminNotifications.allChannels': 'Të gjitha kanalet',
+  'lumen.adminNotifications.authentication': 'Autentikimi',
+  'lumen.adminNotifications.backToAccount': 'Administrimi',
+  'lumen.adminNotifications.channelCredentialsRequired':
+    'Vendos të dhënat e autentikimit dhe destinacionin e kanalit para se të aktivizosh ose të testosh njoftimet.',
+  'lumen.adminNotifications.channels': 'Kanalet e njoftimeve',
+  'lumen.adminNotifications.clearField': 'Fshi {field}',
+  'lumen.adminNotifications.credentialSaved':
+    'E dhëna e autentikimit u ruajt. Vendos një vlerë të re ose fshi atë të ruajtur.',
+  'lumen.adminNotifications.headerName': 'Emri i kokës {number}',
+  'lumen.adminNotifications.headerValue': 'Vlera e kokës {number}',
+  'lumen.adminNotifications.loadChannelFailure':
+    'Nuk u ngarkuan cilësimet për {channel}.',
+  'lumen.adminNotifications.loadPushoverSoundsFailure':
+    'Nuk u ngarkuan tingujt e Pushover.',
+  'lumen.adminNotifications.none': 'Asnjë',
+  'lumen.adminNotifications.notificationEvents':
+    'Ngjarjet që dërgojnë njoftime',
+  'lumen.adminNotifications.notificationLocale': 'Gjuha e njoftimeve',
+  'lumen.adminNotifications.retry': 'Provo përsëri',
+  'lumen.adminNotifications.saveChannel': 'Ruaj {channel}',
+  'lumen.adminNotifications.savedValue': 'Vlera e ruajtur',
+  'lumen.adminNotifications.confirmFailure':
+    'Nuk u konfirmuan cilësimet e ruajtura të njoftimeve. Provo përsëri.',
+  'lumen.adminNotifications.sendTest': 'Dërgo provë për {channel}',
+  'lumen.adminNotifications.testDeliveryWebPush':
+    'Për të dërguar një njoftim prove, duhet një shfletues i abonuar në Web Push në llogarinë tënde.',
+  'lumen.adminNotifications.title': 'Njoftimet e instancës',
+  'lumen.adminNotifications.unknownChannel': 'Kanal i panjohur njoftimesh.',
+  'lumen.adminNotifications.validJson':
+    'Fut të dhëna në format të vlefshëm JSON.',
+  'lumen.adminProwlarr.assignedCount': '{category} · {count} të caktuar',
+  'lumen.adminProwlarr.availableCategories':
+    'Kategoritë e disponueshme në Prowlarr',
+  'lumen.adminProwlarr.backToYou': 'Administrimi',
+  'lumen.adminProwlarr.categoryIdsLabel': 'ID-të e kategorisë {category}',
+  'lumen.adminProwlarr.connectionHeading': 'Lidhja',
+  'lumen.adminProwlarr.connectionTested': 'Lidhja me Prowlarr u testua.',
+  'lumen.adminProwlarr.coverageSummary':
+    'Mund të kërkosh në {enabled} nga {total} indeksues.',
+  'lumen.adminProwlarr.disabled': 'Çaktivizuar',
+  'lumen.adminProwlarr.indexer': 'Indeksuesi {id}',
+  'lumen.adminProwlarr.indexerCount': '{count} indeksues',
+  'lumen.adminProwlarr.invalidSettings':
+    'Kontrollo portën, kufijtë e kërkimit, ID-të e kategorive dhe caktimin e indeksuesve.',
+  'lumen.adminProwlarr.loadingIndexers': 'Po ngarkohen indeksuesit…',
+  'lumen.adminProwlarr.loadingSettings': 'Po ngarkohen cilësimet e Prowlarr…',
+  'lumen.adminProwlarr.savedApiKeyPlaceholder': 'Çelësi i ruajtur',
+  'lumen.adminProwlarr.searchEnabled': 'Kërkimi aktiv',
+  'lumen.adminProwlarr.searchLimitLabel': 'Kufiri i kërkimit për {indexer}',
+  'lumen.adminProwlarr.searchUnavailable': 'Kërkimi nuk ofrohet',
+  'lumen.adminProwlarr.version': 'Versioni {version}.',
+  'lumen.adminReaderDelivery.connected':
+    'U lidh me {provider}. Raftet ekzistuese të gjetura: {count}.',
+  'lumen.adminReaderDelivery.discardChanges': 'Hidhi poshtë ndryshimet',
+  'lumen.adminReaderDelivery.field.password': 'Fjalëkalimi për {provider}',
+  'lumen.adminReaderDelivery.bookorbitApiKey': 'Çelësi API i BookOrbit',
+  'lumen.adminReaderDelivery.clearBookorbitApiKey':
+    'Hiq çelësin API të BookOrbit',
+  'lumen.adminReaderDelivery.field.url': 'URL-ja e {provider}',
+  'lumen.adminReaderDelivery.field.username':
+    'Emri i përdoruesit për {provider}',
+  'lumen.adminReaderDelivery.items': 'Elementet',
+  'lumen.adminReaderDelivery.keepShelf': 'Mbaje',
+  'lumen.adminReaderDelivery.koboCollection': 'Koleksioni Kobo',
+  'lumen.adminReaderDelivery.koboShelf': 'Rafti Kobo',
+  'lumen.adminReaderDelivery.koboStatus.disabled': 'Çaktivizuar',
+  'lumen.adminReaderDelivery.koboStatus.error': 'Kërkon vëmendje',
+  'lumen.adminReaderDelivery.koboStatus.pending': 'Po përditësohet',
+  'lumen.adminReaderDelivery.koboStatus.ready': 'Gati',
+  'lumen.adminReaderDelivery.komgaReader': 'Lexuesi i komikëve Komga',
+  'lumen.adminReaderDelivery.loadSettingsFailure':
+    'Nuk u ngarkuan cilësimet e lexuesit',
+  'lumen.adminReaderDelivery.loadShelvesFailure':
+    'Nuk u ngarkuan raftet e menaxhuara të lexuesit',
+  'lumen.adminReaderDelivery.loadingSettings':
+    'Po ngarkohen cilësimet e lexuesit…',
+  'lumen.adminReaderDelivery.loadingShelves': 'Po ngarkohen raftet…',
+  'lumen.adminReaderDelivery.managedShelves': 'Raftet e menaxhuara të lexuesit',
+  'lumen.adminReaderDelivery.noShelves':
+    'Nuk ka rafte të menaxhuara të lexuesit.',
+  'lumen.adminReaderDelivery.opdsCatalog': 'Katalogu OPDS i {provider}',
+  'lumen.adminReaderDelivery.pageTitle': 'Dërgimi te lexuesi',
+  'lumen.adminReaderDelivery.preferences': 'Preferencat e dërgimit',
+  'lumen.adminReaderDelivery.preferredApp': 'Aplikacioni i preferuar për lexim',
+  'lumen.adminReaderDelivery.previewMatches': 'Parashiko përputhjet',
+  'lumen.adminReaderDelivery.private': 'Privat',
+  'lumen.adminReaderDelivery.removeSavedCredentials':
+    'Hiq të dhënat e ruajtura të hyrjes për {provider}',
+  'lumen.adminReaderDelivery.removeShelf': 'Hiq raftin',
+  'lumen.adminReaderDelivery.removeShelfConfirmFailure':
+    'Nuk u konfirmua heqja e raftit të menaxhuar. Mos e mbyll këtë dritare dhe provo përsëri.',
+  'lumen.adminReaderDelivery.removeShelfBody':
+    'Hiqet rafti i lexuesit. Skedarët e bibliotekës ruhen.',
+  'lumen.adminReaderDelivery.removeShelfTitle': 'Të hiqet {name}?',
+  'lumen.adminReaderDelivery.removeShelfWithKobo':
+    'Hiqen rafti i lexuesit dhe koleksioni i tij Kobo. Skedarët e bibliotekës ruhen.',
+  'lumen.adminReaderDelivery.saveFailure':
+    'Cilësimet e lexuesit nuk u ruajtën.',
+  'lumen.adminReaderDelivery.saveSettings': 'Ruaj cilësimet e lexuesit',
+  'lumen.adminReaderDelivery.savedCredential': 'E dhënë hyrjeje e ruajtur',
+  'lumen.adminReaderDelivery.settingsSaved': 'Cilësimet e lexuesit u ruajtën.',
+  'lumen.adminReaderDelivery.shared': 'I ndarë',
+  'lumen.adminReaderDelivery.status.error': 'Kërkon vëmendje',
+  'lumen.adminReaderDelivery.status.pending': 'Po përditësohet',
+  'lumen.adminReaderDelivery.status.ready': 'Gati',
+  'lumen.adminReaderDelivery.testGroupingAccess':
+    'Provo qasjen te grupimi në {provider}',
+  'lumen.adminReaders.actionFailed': 'Veprimi për {service} nuk u përfundua.',
+  'lumen.adminReaders.apiKey': 'Çelësi API',
+  'lumen.adminReaders.audiobookLibrary': 'Biblioteka e librave audio',
+  'lumen.adminReaders.basePath': 'Shtegu bazë',
+  'lumen.adminReaders.chooseLibrary': 'Zgjidh një bibliotekë',
+  'lumen.adminReaders.confirmDisconnect': 'Ta shkëputësh {service}?',
+  'lumen.adminReaders.confirmDisconnectAudiobookshelf':
+    'Ta shkëputësh {service}? Kjo heq informacionin për disponueshmërinë dhe lidhjet e luajtjes që ofron kjo bibliotekë.',
+  'lumen.adminReaders.confirmDisconnectButton': 'Konfirmo shkëputjen',
+  'lumen.adminReaders.connection': 'Lidhja me {service}',
+  'lumen.adminReaders.connectionVerified': 'Lidhja me {service} u verifikua.',
+  'lumen.adminReaders.disconnect': 'Shkëput',
+  'lumen.adminReaders.disconnected': '{service} u shkëput.',
+  'lumen.adminReaders.enableLibraryScan': 'Aktivizo skanimin e bibliotekës',
+  'lumen.adminReaders.externalUrl': 'URL e jashtme',
+  'lumen.adminReaders.hostname': 'Emri i hostit',
+  'lumen.adminReaders.keepConnection': 'Mbaje lidhjen',
+  'lumen.adminReaders.loadFailed': 'Lidhja me {service} nuk u ngarkua.',
+  'lumen.adminReaders.loadFailureTitle': 'Cilësimet e {service} nuk u ngarkuan',
+  'lumen.adminReaders.loading': 'Po ngarkohen cilësimet e {service}…',
+  'lumen.adminReaders.noCompatibleLibraries':
+    'Nuk u gjet asnjë bibliotekë e përputhshme.',
+  'lumen.adminReaders.port': 'Porta',
+  'lumen.adminReaders.saveChanges': 'Ruaj ndryshimet',
+  'lumen.adminReaders.savedKey': 'Çelësi i ruajtur',
+  'lumen.adminReaders.selectLibraryToScan':
+    'Zgjidh bibliotekën e librave audio që do të skanosh.',
+  'lumen.adminReaders.serviceName': 'Emri i shërbimit',
+  'lumen.adminReaders.settingsSaved': 'Cilësimet e {service} u ruajtën.',
+  'lumen.adminReaders.testConnection': 'Provo lidhjen',
+  'lumen.adminReaders.testToLoadLibraries':
+    'Provo lidhjen për të ngarkuar bibliotekat e librave audio.',
+  'lumen.adminReaders.title': 'Cilësimet e {service}',
+  'lumen.adminReaders.useHttps': 'Përdor HTTPS',
+  'lumen.adminRecognition.apiKey': 'Çelësi i API-së',
+  'lumen.adminRecognition.baseUrl': 'URL bazë',
+  'lumen.adminRecognition.discardChanges': 'Hidh poshtë ndryshimet',
+  'lumen.adminRecognition.enabled': 'Aktivizo ndarjen për të bërë kërkesa',
+  'lumen.adminRecognition.externalConsent':
+    'Lejo dërgimin e imazheve të ngarkuara te ky ofrues',
+  'lumen.adminRecognition.loadFailureTitle':
+    'Cilësimet e njohjes nuk u ngarkuan',
+  'lumen.adminRecognition.loading': 'Po ngarkohen cilësimet e njohjes…',
+  'lumen.adminRecognition.localOcr': 'Lexo tekstin në imazhe me njohje lokale',
+  'lumen.adminRecognition.maxImage': 'Madhësia maksimale e imazhit (MiB)',
+  'lumen.adminRecognition.modelId': 'ID-ja e modelit',
+  'lumen.adminRecognition.ocrAvailable': 'Tesseract është i disponueshëm.',
+  'lumen.adminRecognition.ocrUnavailable':
+    'Tesseract nuk është i disponueshëm.',
+  'lumen.adminRecognition.pageTitle': 'Ndarja dhe njohja e imazheve',
+  'lumen.adminRecognition.provider': 'Ofruesi i njohjes së imazheve',
+  'lumen.adminRecognition.provider.off': 'Çaktivizuar (vetëm lokalisht)',
+  'lumen.adminRecognition.provider.openai': 'Server i pajtueshëm me OpenAI',
+  'lumen.adminRecognition.removeSavedKey': 'Hiq çelësin e ruajtur të API-së',
+  'lumen.adminRecognition.saveChanges': 'Ruaj ndryshimet',
+  'lumen.adminRecognition.saveFailure':
+    'Nuk u ruajtën cilësimet e identifikimit.',
+  'lumen.adminRecognition.confirmFailure':
+    'Nuk u konfirmuan cilësimet e ruajtura të identifikimit.',
+  'lumen.adminRecognition.savedCredential': 'I ruajtur',
+  'lumen.adminRecognition.sectionTitle': 'Ndaj për të kërkuar',
+  'lumen.adminRecognition.settingsSaved':
+    'Cilësimet e identifikimit u ruajtën.',
+  'lumen.adminSettings.adminsOnly': 'Vetëm për administratorët',
+  'lumen.adminSettings.adminsOnlyHelp':
+    'Këto cilësime ndryshojnë Lumen për të gjithë.',
+  'lumen.adminSettings.allowChange': 'Lejo përdoruesit ta ndryshojnë',
+  'lumen.adminSettings.alwaysOff': 'Gjithmonë joaktiv',
+  'lumen.adminSettings.alwaysOn': 'Gjithmonë aktiv',
+  'lumen.adminSettings.audiobookshelfAddress': 'Adresa e Audiobookshelf',
+  'lumen.adminSettings.audiobookshelfAddressHelp':
+    'Adresa që hap «Dëgjo në Audiobookshelf»',
+  'lumen.adminSettings.brandingSection': 'Logoja dhe ikona e skedës',
+  'lumen.adminSettings.checkStorage': 'Kontrollo sërish hapësirën ruajtëse',
+  'lumen.adminSettings.composeMiddle': 'pranë',
+  'lumen.adminSettings.composePrefix': 'Compose: vendos',
+  'lumen.adminSettings.composeSuffix':
+    ', me të njëjtën tërheqje nga e majta. Nuk është variabël mjedisi.',
+  'lumen.adminSettings.containerIdentity':
+    'SeerrNG ekzekutohet me UID {uid} dhe GID {gid}.',
+  'lumen.adminSettings.copied': 'lumen-config.json u kopjua',
+  'lumen.adminSettings.copy': 'Kopjo',
+  'lumen.adminSettings.copyFailed':
+    'Nuk u kopjua. Përzgjidh tekstin më poshtë.',
+  'lumen.adminSettings.dark': 'E errët',
+  'lumen.adminSettings.defaultsSection': 'Parazgjedhjet për të gjithë',
+  'lumen.adminSettings.device': 'Pajisja',
+  'lumen.adminSettings.download': 'Shkarko lumen-config.json',
+  'lumen.adminSettings.draftRetained':
+    'Drafti yt mbetet këtu gjatë kontrollit.',
+  'lumen.adminSettings.fileReadFailed': 'Skedari nuk u lexua.',
+  'lumen.adminSettings.followSeerr': 'Përdor cilësimin e SeerrNG',
+  'lumen.adminSettings.fullSeerrAddress': 'Adresa e SeerrNG të plotë',
+  'lumen.adminSettings.fullSeerrAddressHelp':
+    'Adresa që hap «Hap SeerrNG të plotë»',
+  'lumen.adminSettings.iconManualHelp': 'PNG ose SVG, p.sh. /branding/icon.png',
+  'lumen.adminSettings.iconUploadCompanion':
+    'PNG ose SVG katror: ngarko një skedar ose përdor një adresë si /branding/icon.png',
+  'lumen.adminSettings.iconUploadEmbedded':
+    'PNG, JPEG ose WebP katror: ngarko një skedar ose përdor adresën e një imazhi',
+  'lumen.adminSettings.imageDraftAdded': 'Imazhi u shtua në draftin tënd.',
+  'lumen.adminSettings.imageSaveSuccess':
+    '{asset}: ngarkimi dhe ruajtja për të gjithë përfunduan.',
+  'lumen.adminSettings.imageTooLarge': 'Zgjidh një imazh deri në 2 MB.',
+  'lumen.adminSettings.import': 'Importo lumen-config.json',
+  'lumen.adminSettings.importLoaded':
+    'Konfigurimi u ngarkua në draft. Kontrolloje para se ta ruash.',
+  'lumen.adminSettings.importTooLarge':
+    'Zgjidh një skedar konfigurimi të Lumen deri në 64 KiB.',
+  'lumen.adminSettings.introApply':
+    'Përdoruesit do ta shohin ndryshimin herën tjetër që të hapin Lumen. Opsionet “Gjithmonë aktiv” dhe “Gjithmonë joaktiv” nuk mund të ndryshohen nga askush në faqen “Ti”; të tjerat janë vetëm cilësime fillestare për të gjithë.',
+  'lumen.adminSettings.introReadOnly':
+    'Për të ruajtur ose ngarkuar duhet hapësirë ruajtjeje ku mund të shkruhet. Cilësimet mund t’i shkarkosh edhe kështu.',
+  'lumen.adminSettings.introReady':
+    'Zgjidh cilësimet për të gjithë, pastaj shtyp',
+  'lumen.adminSettings.kavitaAddress': 'Adresa e Kavita',
+  'lumen.adminSettings.kavitaAddressHelp':
+    'Adresa ku të çon “Lexo në Kavita”. Lëre bosh për të përdorur adresën e Kavita nga SeerrNG',
+  'lumen.adminSettings.light': 'E çelët',
+  'lumen.adminSettings.loadFailed':
+    'Cilësimet aktuale nuk u ngarkuan. Ruajtja dhe ngarkimi janë çaktivizuar, sepse do të mbishkruanin cilësime që kjo faqe nuk i ka ngarkuar.',
+  'lumen.adminSettings.loading': 'Po ngarkohen cilësimet aktuale…',
+  'lumen.adminSettings.logo': 'Logoja',
+  'lumen.adminSettings.logoAddress': 'Adresa e logos',
+  'lumen.adminSettings.logoManualHelp':
+    'Imazh katror, p.sh. /branding/logo.png (monto një dosje për markën) ose një adresë https',
+  'lumen.adminSettings.logoPreview': 'Pamja paraprake e logos',
+  'lumen.adminSettings.logoShape': 'Forma e logos',
+  'lumen.adminSettings.logoShapeHelp':
+    'Përcakton si paraqitet logoja pranë emrit. “Siç u ngarkua” e lë skedarin të pandryshuar: me transparencë, pa prerje dhe me gjerësinë origjinale.',
+  'lumen.adminSettings.logoUploadHelp':
+    'Imazh katror: ngarko një skedar ose jep një adresë si /branding/logo.png ose https://…',
+  'lumen.adminSettings.mediaServer': 'Serveri i mediave',
+  'lumen.adminSettings.mediaServerHelp':
+    'Përcakton emrin në të gjitha etiketat dhe në butonin e hyrjes. SeerrNG raporton {server}.',
+  'lumen.adminSettings.mediaServerName': 'Emri i serverit të mediave',
+  'lumen.adminSettings.mediaServerNameHelp':
+    'Zëvendëson “{product}” kudo: te “Në …”, “Shiko në …”, te filtrat dhe te hyrja. Lëre bosh për ta mbajtur emrin aktual.',
+  'lumen.adminSettings.missingBrandingPrefix': 'Ngarko skedarin shoqërues',
+  'lumen.adminSettings.missingBrandingSuffix':
+    'në format PNG, JPEG ose WebP para se të ruash.',
+  'lumen.adminSettings.name': 'Emri',
+  'lumen.adminSettings.nameHelp':
+    'Shfaqet pranë logos dhe në skedën e shfletuesit. Lëre bosh për ta fshehur tekstin.',
+  'lumen.adminSettings.offCanChange':
+    'Joaktiv (përdoruesit mund ta aktivizojnë)',
+  'lumen.adminSettings.onCanChange': 'Aktiv (përdoruesit mund ta çaktivizojnë)',
+  'lumen.adminSettings.preview': 'Pamje paraprake',
+  'lumen.adminSettings.requestDefaultsLink': 'Parazgjedhjet e kërkesave',
+  'lumen.adminSettings.requestSettingsHelp':
+    'Këto cilësime të serverit SeerrNG vlejnë për të gjithë.',
+  'lumen.adminSettings.requestSettingsSummary':
+    '4K, seri të pjesshme dhe rregulla për episodet',
+  'lumen.adminSettings.requestSettingsTitle':
+    'Cilësimet e kërkesave për këtë instancë',
+  'lumen.adminSettings.reading': 'Po lexohet…',
+  'lumen.adminSettings.saveFailed': 'Nuk u ruajt',
+  'lumen.adminSettings.saveForEveryone': 'Ruaj për të gjithë',
+  'lumen.adminSettings.saveLoadTitle':
+    'Ruajtja është e mundur vetëm pasi të ngarkohen cilësimet aktuale. Shih mesazhin më sipër.',
+  'lumen.adminSettings.saveStorageTitle':
+    'Për të ruajtur duhet hapësirë ruajtjeje ku mund të shkruhet. Shih mesazhin për ruajtjen më sipër.',
+  'lumen.adminSettings.saveSuccess':
+    'U ruajt. Ndryshimi do të vlejë për të gjithë herën tjetër që të hapin Lumen.',
+  'lumen.adminSettings.saving': 'Po ruhet…',
+  'lumen.adminSettings.shape.asUploaded': 'Siç u ngarkua',
+  'lumen.adminSettings.shape.circle': 'Rreth',
+  'lumen.adminSettings.shape.roundedSquare': 'Katror me cepa të rrumbullakosur',
+  'lumen.adminSettings.signInButtons': 'Butona (Vazhdo me …)',
+  'lumen.adminSettings.signInForm':
+    'Formular me emër përdoruesi dhe fjalëkalim',
+  'lumen.adminSettings.signInHelp':
+    'Për Jellyfin dhe Emby: shfaq menjëherë fushat e emrit të përdoruesit dhe të fjalëkalimit, pa shfaqur emrin e serverit të mediave. Me butonat, çdo pajisje hap mënyrën e hyrjes që përdori herën e fundit.',
+  'lumen.adminSettings.signInPage': 'Faqja e hyrjes',
+  'lumen.adminSettings.showFullSeerrHelp':
+    'Shfaq në faqen e hyrjes një buton që hap ndërfaqen e plotë të SeerrNG. Çaktivizoje që përdoruesit të qëndrojnë në Lumen.',
+  'lumen.adminSettings.showFullSeerr': 'Shfaq «Hap SeerrNG të plotë»',
+  'lumen.adminSettings.signInSection': 'Hyrja dhe serveri i mediave',
+  'lumen.adminSettings.storageIncluded':
+    'Lumen i integruar nuk mund t’i ruajë cilësimet. Kontrollo që vëllimi i konfigurimit të SeerrNG të lejojë shkrimin.',
+  'lumen.adminSettings.storageMissing':
+    'Monto te /lumen-data një dosje të sistemit pritës që lejon shkrimin, për të aktivizuar ruajtjen dhe ngarkimin.',
+  'lumen.adminSettings.storageReadOnly':
+    'Lumen nuk mund të shkruajë te /lumen-data. Montoje me leje leximi dhe shkrimi dhe cakto UID:GID {uid}:{gid} si pronar të dosjes në sistemin pritës.',
+  'lumen.adminSettings.storageUnknown':
+    'Nuk u kontrollua dot hapësira ruajtëse e Lumen. Kontrollo regjistrat e kontejnerit dhe provo sërish.',
+  'lumen.adminSettings.switch.books': 'Shfaq libra dhe libra audio',
+  'lumen.adminSettings.switch.narrators': 'Zgjidh narratorët e librave audio',
+  'lumen.adminSettings.switch.quickRequest': 'Kërkesë e shpejtë nga posterët',
+  'lumen.adminSettings.switch.requestOptions':
+    'Administratorët zgjedhin serverin dhe dosjen për kërkesat e shpejta',
+  'lumen.adminSettings.switch.wholeSeries':
+    'Kërko si parazgjedhje të gjithë serinë',
+  'lumen.adminSettings.tabIcon': 'Ikona e skedës',
+  'lumen.adminSettings.tabIconAddress': 'Adresa e ikonës së skedës',
+  'lumen.adminSettings.theme': 'Tema',
+  'lumen.adminSettings.title': 'Përvoja e anëtarëve',
+  'lumen.adminSettings.tryAgain': 'Provo sërish',
+  'lumen.adminSettings.upload': 'Ngarko',
+  'lumen.adminSettings.uploadFailed': 'Ngarkimi dështoi',
+  'lumen.adminSettings.uploadLogo': 'Ngarko logon',
+  'lumen.adminSettings.uploadTabIcon': 'Ngarko ikonën e skedës',
+  'lumen.adminSettings.uploadUnavailable':
+    'Për ngarkimin duhen një hapësirë ruajtëse që lejon shkrimin dhe cilësimet aktuale. Shih mesazhin më sipër.',
+  'lumen.adminSettings.uploading': 'Po ngarkohet…',
+  'lumen.adminSettings.you': 'Ti',
+  'lumen.adminSwipe.pageTitle': 'Cilësimet e rrëshqitjes',
+  'lumen.adminUrlConnection.actionFailure':
+    'Veprimi për {provider} nuk u përfundua.',
+  'lumen.adminUrlConnection.apiKey': 'Çelësi API',
+  'lumen.adminUrlConnection.confirmDisconnect': 'Konfirmo shkëputjen',
+  'lumen.adminUrlConnection.connectionVerified':
+    'Lidhja me {provider} u verifikua.',
+  'lumen.adminUrlConnection.disconnect': 'Shkëput',
+  'lumen.adminUrlConnection.disconnectConfirm': 'Ta shkëputësh {provider}?',
+  'lumen.adminUrlConnection.disconnectWithScans':
+    'Ta shkëputësh {provider} dhe të ndalosh skanimet e ardhshme të bibliotekës?',
+  'lumen.adminUrlConnection.disconnected': '{provider} u shkëput.',
+  'lumen.adminUrlConnection.enableLibraryScan':
+    'Aktivizo skanimin e bibliotekës',
+  'lumen.adminUrlConnection.keepConnection': 'Mbaje lidhjen',
+  'lumen.adminUrlConnection.loadFailure': 'Nuk u ngarkua lidhja me {provider}.',
+  'lumen.adminUrlConnection.loadFailureTitle':
+    'Nuk u ngarkuan cilësimet e {provider}',
+  'lumen.adminUrlConnection.loading': 'Po ngarkohen cilësimet e {provider}…',
+  'lumen.adminUrlConnection.pageTitle': 'Cilësimet e {provider}',
+  'lumen.adminUrlConnection.password': 'Fjalëkalimi',
+  'lumen.adminUrlConnection.saveChanges': 'Ruaj ndryshimet',
+  'lumen.adminUrlConnection.savedCredential': 'Kredenciali i ruajtur',
+  'lumen.adminUrlConnection.sectionTitle': 'Lidhja me {provider}',
+  'lumen.adminUrlConnection.serverUrl': 'URL-ja e serverit',
+  'lumen.adminUrlConnection.settingsSaved': 'Cilësimet e {provider} u ruajtën.',
+  'lumen.adminUrlConnection.testConnection': 'Testo lidhjen',
+  'lumen.adminUrlConnection.username': 'Emri i përdoruesit',
+  'lumen.adminUsers.allUsers': 'Të gjithë përdoruesit',
+  'lumen.adminUsers.ascending': 'Në rend rritës',
+  'lumen.adminUsers.backToAccount': 'Administrimi',
+  'lumen.adminUsers.cancel': 'Anulo',
+  'lumen.adminUsers.createFailure': 'Nuk u krijua llogaria.',
+  'lumen.adminUsers.createConfirmFailure':
+    'Serveri nuk e konfirmoi krijimin e llogarisë së re. Mbaje hapur këtë formular dhe provo përsëri.',
+  'lumen.adminUsers.createLocalUser': 'Krijo përdorues lokal',
+  'lumen.adminUsers.createUser': 'Krijo përdorues',
+  'lumen.adminUsers.created': 'U krijua {name}.',
+  'lumen.adminUsers.creating': 'Po krijohet…',
+  'lumen.adminUsers.deleteFailure': 'Nuk u fshi llogaria.',
+  'lumen.adminUsers.deleteConfirmFailure':
+    'Serveri nuk e konfirmoi heqjen e kësaj llogarie. Mbaje hapur këtë dritare dhe provo përsëri.',
+  'lumen.adminUsers.deleteTitle': 'Ta fshish {name}?',
+  'lumen.adminUsers.deleteUser': 'Fshi përdoruesin',
+  'lumen.adminUsers.deleteWarning':
+    'Llogaria dhe historiku i kërkesave të saj do të fshihen përgjithmonë.',
+  'lumen.adminUsers.deleted': 'U fshi {name}.',
+  'lumen.adminUsers.descending': 'Në rend zbritës',
+  'lumen.adminUsers.editProfile': 'Ndrysho profilin',
+  'lumen.adminUsers.email': 'Email',
+  'lumen.adminUsers.emailRequired': 'Shkruaj një adresë emaili.',
+  'lumen.adminUsers.emailSetupLink':
+    'Dërgo me email një lidhje për të caktuar fjalëkalimin',
+  'lumen.adminUsers.empty': 'Asnjë përdorues nuk përputhet me këtë kërkim.',
+  'lumen.adminUsers.episodeQueue': 'Radha e episodeve',
+  'lumen.adminUsers.importUsers': 'Importo përdorues nga {provider}',
+  'lumen.adminUsers.invalidUserId': 'ID-ja e përdoruesit është e pavlefshme.',
+  'lumen.adminUsers.keepUser': 'Mbaje përdoruesin',
+  'lumen.adminUsers.linkedAccounts': 'Llogaritë e lidhura',
+  'lumen.adminUsers.loading': 'Po ngarkohen përdoruesit…',
+  'lumen.adminUsers.manage': 'Menaxho',
+  'lumen.adminUsers.manageUser': 'Menaxho {name}',
+  'lumen.adminUsers.maturityLimits': 'Kufizimet sipas moshës',
+  'lumen.adminUsers.mediaCategories': 'Kategoritë e mediave',
+  'lumen.adminUsers.nextPage': 'Faqja tjetër',
+  'lumen.adminUsers.notificationSettings': 'Cilësimet e njoftimeve',
+  'lumen.adminUsers.notificationsLoading':
+    'Po ngarkohen cilësimet e njoftimeve…',
+  'lumen.adminUsers.page': 'Faqja {page}',
+  'lumen.adminUsers.password': 'Fjalëkalimi',
+  'lumen.adminUsers.permissions': 'Lejet',
+  'lumen.adminUsers.previousPage': 'Faqja e mëparshme',
+  'lumen.adminUsers.profile': 'profili',
+  'lumen.adminUsers.profileLoading': 'Po ngarkohet profili…',
+  'lumen.adminUsers.profileSaveFailure': 'Profili nuk u ruajt.',
+  'lumen.adminUsers.profileSaved': 'Profili u ruajt.',
+  'lumen.adminUsers.refresh': 'Rifresko',
+  'lumen.adminUsers.requestCount': '{count} kërkesa',
+  'lumen.adminUsers.requestCount.zero': '{count} kërkesa',
+  'lumen.adminUsers.requestCount.one': '{count} kërkesë',
+  'lumen.adminUsers.requestCount.two': '{count} kërkesa',
+  'lumen.adminUsers.requestCount.few': '{count} kërkesa',
+  'lumen.adminUsers.requestCount.many': '{count} kërkesa',
+  'lumen.adminUsers.requestCount.other': '{count} kërkesa',
+  'lumen.adminUsers.requestQuotas': 'Kuotat e kërkesave',
+  'lumen.adminUsers.requests': 'Kërkesat',
+  'lumen.adminUsers.role.administrator': 'Administrator',
+  'lumen.adminUsers.role.member': 'Anëtar',
+  'lumen.adminUsers.role.owner': 'Pronar',
+  'lumen.adminUsers.role.userManager': 'Menaxher i përdoruesve',
+  'lumen.adminUsers.saveProfile': 'Ruaj profilin',
+  'lumen.adminUsers.search': 'Kërko',
+  'lumen.adminUsers.searchUsers': 'Kërko përdorues',
+  'lumen.adminUsers.setLocalPassword': 'Cakto fjalëkalimin lokal',
+  'lumen.adminUsers.setupLinkRequirement':
+    'Lidhjet e konfigurimit kërkojnë URL-në e aplikacionit dhe njoftime me email.',
+  'lumen.adminUsers.signInLinks': 'Lidhjet për hyrje',
+  'lumen.adminUsers.sort.created': 'Data e shtimit',
+  'lumen.adminUsers.sort.displayname': 'Emri',
+  'lumen.adminUsers.sort.requests': 'Numri i kërkesave',
+  'lumen.adminUsers.sort.role': 'Roli',
+  'lumen.adminUsers.sort.updated': 'Përditësimi i fundit',
+  'lumen.adminUsers.sort.usertype': 'Lloji i llogarisë',
+  'lumen.adminUsers.sortBy': 'Rendit sipas',
+  'lumen.adminUsers.sortDirection': 'Drejtimi i renditjes',
+  'lumen.adminUsers.title': 'Përdoruesit',
+  'lumen.adminUsers.tvRequestAccess': 'Leje për të kërkuar seri',
+  'lumen.adminUsers.username': 'Emri i përdoruesit',
+  'lumen.adminUsers.usernameRequired': 'Shkruani një emër përdoruesi.',
+  'lumen.adminUsers.users': 'përdorues',
+  'lumen.adminUsers.viewRequests': 'Shiko kërkesat e {name}',
+  'lumen.adminUsers.viewWatchlist': 'Shiko listën për shikim të {name}',
+  'lumen.adminUsers.watchlist': 'Lista për shikim',
+  'lumen.associations.allRelationships': 'Të gjitha lidhjet',
+  'lumen.associations.backToDetails': 'Kthehu te hollësitë',
+  'lumen.associations.collectionPartial':
+    'Disa tituj të koleksionit nuk u kontrolluan dot. Provo përsëri.',
+  'lumen.associations.collectionPartialTitle':
+    'Disa lidhje nuk u ngarkuan dot.',
+  'lumen.associations.collectionTitle': 'Lidhjet e koleksionit',
+  'lumen.associations.collectionWhat': 'lidhjet e koleksionit',
+  'lumen.associations.edge.recommended': 'Të rekomanduara',
+  'lumen.associations.edge.sharedGenre': 'Zhanre të përbashkëta',
+  'lumen.associations.edge.sharedPerson': 'Persona të përbashkët',
+  'lumen.associations.edge.similar': 'Të ngjashme',
+  'lumen.associations.empty': 'Nuk u gjet asnjë lidhje.',
+  'lumen.associations.graph': 'Grafi',
+  'lumen.associations.graphFor': 'Lidhjet për {title}',
+  'lumen.associations.graphRegion': 'Grafi i lidhjeve',
+  'lumen.associations.invalidTitle': 'Titulli i lidhjes është i pavlefshëm.',
+  'lumen.associations.list': 'Lista',
+  'lumen.associations.loadError': 'Lidhjet nuk u ngarkuan dot. Provo përsëri.',
+  'lumen.associations.loadFailed': 'Lidhjet nuk u ngarkuan dot',
+  'lumen.associations.loading': 'Po ngarkohen lidhjet…',
+  'lumen.associations.reason.alsoByAuthor': 'Po nga {authorName}',
+  'lumen.associations.reason.nearbyListenerOverlap':
+    'Dëgjues të përbashkët në afërsi',
+  'lumen.associations.reason.oftenRecommended':
+    'Rekomandohet shpesh bashkë me këtë titull',
+  'lumen.associations.reason.personAlsoMakesMusic':
+    '{personName} merret edhe me muzikë',
+  'lumen.associations.reason.personAppearsInThis':
+    '{personName} shfaqet në këtë titull',
+  'lumen.associations.reason.personConnectedToThis':
+    '{personName} ka lidhje me këtë titull',
+  'lumen.associations.reason.personScoredThis':
+    '{personName} kompozoi muzikën për këtë titull',
+  'lumen.associations.reason.personWorkedOnSound':
+    '{personName} punoi me zërin',
+  'lumen.associations.reason.personWorkedOnThis':
+    '{personName} punoi në këtë titull',
+  'lumen.associations.reason.sameAuthor': 'I njëjti autor',
+  'lumen.associations.reason.sharesGenre': 'Me të njëjtin zhanër: {genre}',
+  'lumen.associations.reason.similarArtist': 'Artist i ngjashëm',
+  'lumen.associations.reason.similarToneAudience': 'Ton dhe publik të ngjashëm',
+  'lumen.associations.relationship': 'Lidhja',
+  'lumen.associations.selectNode':
+    'Zgjidh një nyjë për të parë pse lidhet me këtë titull.',
+  'lumen.associations.title': 'Lidhjet',
+  'lumen.associations.titleFor': 'Lidhjet për {title}',
+  'lumen.associations.view': 'Pamja e lidhjeve',
+  'lumen.associations.what': 'lidhjet',
+  'lumen.automaticBlocklist.confirmFailure':
+    'Nuk u konfirmuan dot cilësimet e ruajtura të listës së bllokimit.',
+  'lumen.automaticBlocklist.findKeywords':
+    'Gjej fjalë kyçe për listën e bllokimit',
+  'lumen.automaticBlocklist.genreId': 'Zhanri nr. {id}',
+  'lumen.automaticBlocklist.genres': 'zhanret',
+  'lumen.automaticBlocklist.keywordHelp':
+    'Vendos deri në 100 ID, të ndara me presje.',
+  'lumen.automaticBlocklist.keywordSearch':
+    'Gjej fjalë kyçe për listën e bllokimit',
+  'lumen.automaticBlocklist.keywords':
+    'ID-të e fjalëve kyçe të TMDB-së në listën e bllokimit',
+  'lumen.automaticBlocklist.loading':
+    'Po ngarkohen cilësimet e listës automatike të bllokimit…',
+  'lumen.automaticBlocklist.movieGenres':
+    'Zhanret e filmave në listën e bllokimit',
+  'lumen.automaticBlocklist.pageLimit':
+    'Kufiri i faqeve për çdo etiketë ose zhanër në listën e bllokimit',
+  'lumen.automaticBlocklist.pageLimitHelp':
+    'Vendos një numër të plotë nga 0 deri në 250.',
+  'lumen.automaticBlocklist.save':
+    'Ruaj cilësimet e listës automatike të bllokimit',
+  'lumen.automaticBlocklist.saveFailure':
+    'Nuk u ruajtën dot cilësimet e listës automatike të bllokimit.',
+  'lumen.automaticBlocklist.saved':
+    'Cilësimet e listës automatike të bllokimit u ruajtën.',
+  'lumen.automaticBlocklist.settings':
+    'cilësimet e listës automatike të bllokimit',
+  'lumen.automaticBlocklist.title': 'Lista automatike e bllokimit',
+  'lumen.automaticBlocklist.tvGenres':
+    'Zhanret televizive në listën e bllokimit',
+  'lumen.blocklist.action.add': 'Shto në listën e bllokimit',
+  'lumen.blocklist.action.addBody':
+    'Kërkesat e reja për “{title}” do të bllokohen.',
+  'lumen.blocklist.action.addQuestion': 'Ta shtosh në listën e bllokimit?',
+  'lumen.blocklist.action.added': 'U shtua në listën e bllokimit.',
+  'lumen.blocklist.action.changeUnconfirmed':
+    'Nuk u konfirmua dot ndryshimi në listën e bllokimit. Të dhënat e titullit do të rifreskohen.',
+  'lumen.blocklist.action.fallbackTitle': 'Ky titull',
+  'lumen.blocklist.action.remove': 'Hiq nga lista e bllokimit',
+  'lumen.blocklist.action.removeBody':
+    'Pas heqjes nga lista, “{title}” mund të kërkohet sërish.',
+  'lumen.blocklist.action.removeQuestion': 'Ta heqësh nga lista e bllokimit?',
+  'lumen.blocklist.action.removed': 'U hoq nga lista e bllokimit.',
+  'lumen.blocklist.action.retryCheck': 'Rikontrollo listën e bllokimit',
+  'lumen.blocklist.confirmRemove': 'Hiq nga lista e bllokimit',
+  'lumen.blocklist.label.filter': 'Burimi',
+  'lumen.blocklist.label.mediaType': 'Lloji i medias',
+  'lumen.blocklist.label.sort': 'Rendit sipas',
+  'lumen.blocklist.label.sortDirection': 'Drejtimi i renditjes',
+  'lumen.blocklist.label.timeFrame': 'Periudha',
+  'lumen.blocklist.loading': 'Po ngarkohet lista e bllokimit…',
+  'lumen.blocklist.media.book': 'Libër',
+  'lumen.blocklist.media.comic': 'Komik',
+  'lumen.blocklist.media.magazine': 'Revistë',
+  'lumen.blocklist.media.movie': 'Film',
+  'lumen.blocklist.media.music': 'Muzikë',
+  'lumen.blocklist.media.tv': 'Seri',
+  'lumen.blocklist.nextPage': 'Faqja tjetër',
+  'lumen.blocklist.noMatches': 'Asnjë element nuk përputhet me këtë pamje.',
+  'lumen.blocklist.option.filter.all': 'Të gjitha burimet',
+  'lumen.blocklist.option.filter.blocklistedGenres':
+    'Automatikisht sipas zhanrit',
+  'lumen.blocklist.option.filter.blocklistedTags':
+    'Automatikisht sipas etiketës',
+  'lumen.blocklist.option.filter.manual': 'Me dorë',
+  'lumen.blocklist.option.mediaType.all': 'Të gjitha mediat',
+  'lumen.blocklist.option.mediaType.book': 'Libër',
+  'lumen.blocklist.option.mediaType.comic': 'Komik',
+  'lumen.blocklist.option.mediaType.magazine': 'Revistë',
+  'lumen.blocklist.option.mediaType.movie': 'Film',
+  'lumen.blocklist.option.mediaType.music': 'Muzikë',
+  'lumen.blocklist.option.mediaType.tv': 'Seri',
+  'lumen.blocklist.option.sort.date': 'Data e shtimit',
+  'lumen.blocklist.option.sort.mediaType': 'Lloji i medias',
+  'lumen.blocklist.option.sort.title': 'Titulli',
+  'lumen.blocklist.option.sortDirection.asc': 'Në rritje',
+  'lumen.blocklist.option.sortDirection.desc': 'Në zbritje',
+  'lumen.blocklist.option.timeFrame.14d': '14 ditët e fundit',
+  'lumen.blocklist.option.timeFrame.30d': '30 ditët e fundit',
+  'lumen.blocklist.option.timeFrame.6m': '6 muajt e fundit',
+  'lumen.blocklist.option.timeFrame.7d': '7 ditët e fundit',
+  'lumen.blocklist.option.timeFrame.all': 'Pa kufizim kohor',
+  'lumen.blocklist.page': 'Faqja {page}',
+  'lumen.blocklist.pages': 'Faqet e listës së bllokimit',
+  'lumen.blocklist.previousPage': 'Faqja e mëparshme',
+  'lumen.blocklist.removalUnconfirmed':
+    'Heqja nuk u konfirmua. Kontrollo listën e bllokimit para se të provosh përsëri.',
+  'lumen.blocklist.remove': 'Hiq',
+  'lumen.blocklist.removeBody':
+    'Pas heqjes, ky titull mund të kërkohet përsëri.',
+  'lumen.blocklist.removeBodyTitle':
+    'Pas heqjes, “{title}” mund të kërkohet përsëri.',
+  'lumen.blocklist.removeEntry': 'Hiq {title} nga lista e bllokimit',
+  'lumen.blocklist.removeQuestion': 'Ta heqësh nga lista e bllokimit?',
+  'lumen.blocklist.removed': 'U hoq nga lista e bllokimit.',
+  'lumen.blocklist.search': 'Kërko',
+  'lumen.blocklist.searchLabel': 'Kërko në listën e bllokimit',
+  'lumen.blocklist.searchPlaceholder': 'Kërko në listën e bllokimit',
+  'lumen.blocklist.serviceName': 'lista e bllokimit',
+  'lumen.blocklist.source.genres': 'Automatikisht sipas zhanreve',
+  'lumen.blocklist.source.manual': 'Me dorë',
+  'lumen.blocklist.source.tags': 'Automatikisht sipas etiketave',
+  'lumen.blocklist.title': 'Lista e bllokimit',
+  'lumen.bookDetail.allNarrationsOwned':
+    'Të gjitha variantet e leximit që mund të kërkojmë janë tashmë në bibliotekë ose rrugës.',
+  'lumen.bookDetail.anyEnglishNarrator': 'Çfarëdo narratori në anglisht',
+  'lumen.bookDetail.approveFailed': 'Kërkesa nuk u miratua',
+  'lumen.bookDetail.approveRequest': 'Mirato kërkesën',
+  'lumen.bookDetail.approving': 'Po miratohet…',
+  'lumen.bookDetail.audiobook': 'Libër audio',
+  'lumen.bookDetail.audiobookOnly':
+    'ChaptarrNG e njeh këtë libër vetëm si libër audio.',
+  'lumen.bookDetail.bestUnabridgedRecording':
+    'Do të marrim regjistrimin më të mirë të disponueshëm të versionit të plotë.',
+  'lumen.bookDetail.blocklisted': 'Në listën e bllokimit',
+  'lumen.bookDetail.cannotRequestYet': 'Nuk mund të kërkohet ende',
+  'lumen.bookDetail.chooseAdditionalNarrator':
+    'E ke tashmë këtë libër audio. Zgjidh një narrator tjetër për ta shtuar si kopje më vete; kopja që ke nuk zëvendësohet.',
+  'lumen.bookDetail.chooseNarrator': 'Zgjidh një narrator',
+  'lumen.bookDetail.detailsUnknown': 'Hollësitë nuk dihen',
+  'lumen.bookDetail.ebook': 'Libër elektronik',
+  'lumen.bookDetail.ebookFormatHelp': 'EPUB, i përshtatshëm për Kindle',
+  'lumen.bookDetail.ebookInAudiobookshelf':
+    'Libri elektronik mbërrin në Audiobookshelf në formatin EPUB, gati për ta lexuar ose për ta dërguar në Kindle.',
+  'lumen.bookDetail.englishRecordingOne': '{count} regjistrim në anglisht',
+  'lumen.bookDetail.englishRecordings': '{count} regjistrime në anglisht',
+  'lumen.bookDetail.fastestRecording':
+    'Më e shpejta. Marrim kopjen më të mirë që gjejmë.',
+  'lumen.bookDetail.firstPublished': 'Botimi i parë',
+  'lumen.bookDetail.followNewReleases': 'Ndiq botimet e reja',
+  'lumen.bookDetail.fullCast': 'Me kast të plotë',
+  'lumen.bookDetail.inYourLibrary': 'Në bibliotekën tënde',
+  'lumen.bookDetail.listenDuration': '{duration} dëgjim',
+  'lumen.bookDetail.listenInAudiobookshelf': 'Dëgjo në Audiobookshelf',
+  'lumen.bookDetail.listeningTime': 'Kohëzgjatja e dëgjimit',
+  'lumen.bookDetail.lookingUpRecordings': 'Po kërkohen regjistrimet…',
+  'lumen.bookDetail.narrationCount': '{count} variante leximi{duration}',
+  'lumen.bookDetail.narrationCountOne': '{count} lexim{duration}',
+  'lumen.bookDetail.narrations': 'Leximet',
+  'lumen.bookDetail.narrator': 'Lexuesi',
+  'lumen.bookDetail.narratorLoadError':
+    'Lexuesit nuk u ngarkuan ({error}). Mund të kërkosh gjithsesi regjistrimin më të mirë të disponueshëm.',
+  'lumen.bookDetail.narratorNotListed': 'Lexuesi nuk është në listë',
+  'lumen.bookDetail.noEbookEdition': 'Nuk u gjet asnjë botim elektronik',
+  'lumen.bookDetail.noEnglishNarrations':
+    'Nuk u gjet asnjë regjistrim në anglisht me të dhëna për lexuesin. Nëse e kërkon, do të marrësh regjistrimin më të mirë të disponueshëm në anglisht.',
+  'lumen.bookDetail.noNarratorDetails':
+    'Ky titull nuk ka të dhëna për lexuesin. Nëse e kërkon, do të marrësh regjistrimin më të mirë të disponueshëm në anglisht.',
+  'lumen.bookDetail.openLibrary': 'Open Library',
+  'lumen.bookDetail.playsInAudiobookshelf': 'Luhet në Audiobookshelf',
+  'lumen.bookDetail.readInAudiobookshelf': 'Lexo në Audiobookshelf',
+  'lumen.bookDetail.recommended': 'Rekomandohet',
+  'lumen.bookDetail.requestAnotherNarrator':
+    'Kërko një lexues tjetër · {narrator}',
+  'lumen.bookDetail.requestApproved': 'Kërkesa u miratua',
+  'lumen.bookDetail.requestAudiobook': 'Kërko librin audio',
+  'lumen.bookDetail.requestEbook': 'Kërko librin elektronik',
+  'lumen.bookDetail.requestFailed': 'Kërkesa dështoi',
+  'lumen.bookDetail.requestNarrator': 'Kërko · {narrator}',
+  'lumen.bookDetail.requested': 'U kërkua {title} · {format}',
+  'lumen.bookDetail.requestedSeparateCopy':
+    'U kërkua {title} · {narrator}. Do të mbërrijë si kopje më vete.',
+  'lumen.bookDetail.requestedStatus': 'Kërkuar',
+  'lumen.bookDetail.seeAudiobook': 'Shih librin audio',
+  'lumen.bookDetail.series': 'Seri',
+  'lumen.bookDetail.subjects': 'Temat',
+  'lumen.bookDetail.thisBook': 'ky libër',
+  'lumen.bookSeries.allFormats': 'Të gjitha formatet',
+  'lumen.bookSeries.approve': 'Mirato',
+  'lumen.bookSeries.audiobooks': 'Libra audio',
+  'lumen.bookSeries.backToRequests': 'Kthehu te kërkesat',
+  'lumen.bookSeries.catalog': 'Katalogu',
+  'lumen.bookSeries.catalogLoadFailed':
+    'Katalogu i serive të librave nuk u ngarkua',
+  'lumen.bookSeries.catalogLoading': 'Po ngarkohet katalogu i serive…',
+  'lumen.bookSeries.catalogTitle': 'Katalogu i serive të librave',
+  'lumen.bookSeries.catalogTruncated':
+    'Për përputhje u kontrollua vetëm një pjesë e këtij katalogu.',
+  'lumen.bookSeries.catalogWhat': 'katalogu i serive të librave',
+  'lumen.bookSeries.decline': 'Refuzo',
+  'lumen.bookSeries.destinationUnavailable':
+    'Destinacioni fillestar i shërbimit nuk është i disponueshëm.',
+  'lumen.bookSeries.disabled': 'Kërkimi i serive të librave është çaktivizuar.',
+  'lumen.bookSeries.ebooks': 'Libra elektronikë',
+  'lumen.bookSeries.findTitle': 'Gjej një seri librash',
+  'lumen.bookSeries.format': 'Formati',
+  'lumen.bookSeries.goodreadsMonitoringNote':
+    'Monitorimi në Goodreads përfshin të gjithë librat e lidhur me serinë, sepse nuk përcaktohet se cilët janë librat kryesorë.',
+  'lumen.bookSeries.includeExtras':
+    'Përfshi librat shoqërues dhe materialet shtesë',
+  'lumen.bookSeries.includesExtras': 'Përfshin materiale shtesë',
+  'lumen.bookSeries.invalidCatalogLink':
+    'Lidhja me katalogun e serisë është e paplotë ose e pavlefshme.',
+  'lumen.bookSeries.library': 'Biblioteka',
+  'lumen.bookSeries.manageSeriesIn': 'Menaxho serinë në {service}',
+  'lumen.bookSeries.matchUnavailable': 'Përputhja nuk është e disponueshme',
+  'lumen.bookSeries.monitorRequestFailed':
+    'Nuk u dërgua dot kërkesa për monitorimin e serisë.',
+  'lumen.bookSeries.monitoring': 'Monitorimi i serisë',
+  'lumen.bookSeries.monitoringDescription':
+    'Kërko monitorim të vazhdueshëm për librat që janë tashmë në këtë katalog dhe për ata që do të shtohen. Mund të kërkohet miratim.',
+  'lumen.bookSeries.monitoringLoadFailed':
+    'Nuk u ngarkuan dot të dhënat e monitorimit të serisë',
+  'lumen.bookSeries.monitoringStatus': 'Statusi i monitorimit: {status}',
+  'lumen.bookSeries.monitoringUnsupported':
+    'Ky shërbim librash nuk mbështet monitorimin e serive.',
+  'lumen.bookSeries.multipleMatches': 'Disa përputhje të mundshme',
+  'lumen.bookSeries.noBooksPreview': 'Nuk ka libra në këtë pamje paraprake.',
+  'lumen.bookSeries.noMatch': 'Asnjë përputhje',
+  'lumen.bookSeries.noRequests': 'Nuk ka kërkesa për seri librash.',
+  'lumen.bookSeries.noResults': 'Nuk u gjet asnjë seri.',
+  'lumen.bookSeries.open': 'Hap',
+  'lumen.bookSeries.openFromTitle': 'Hap {title} nga {service}',
+  'lumen.bookSeries.partial':
+    'Nuk u arrit të kërkohej në disa shërbime librash.',
+  'lumen.bookSeries.primaryBooksOnly': 'Vetëm librat kryesorë',
+  'lumen.bookSeries.requestMonitoring': 'Kërko monitorim',
+  'lumen.bookSeries.requests': 'Kërkesat për seri librash',
+  'lumen.bookSeries.requestsLoadFailed':
+    'Nuk u ngarkuan dot kërkesat për seri librash',
+  'lumen.bookSeries.requestsLoading': 'Po ngarkohen kërkesat për seri librash…',
+  'lumen.bookSeries.requestsWhat': 'kërkesat për seri librash',
+  'lumen.bookSeries.retry': 'Provo përsëri',
+  'lumen.bookSeries.search': 'Kërko seri',
+  'lumen.bookSeries.searchLoadFailed':
+    'Nuk u ngarkua dot kërkimi për seri librash',
+  'lumen.bookSeries.searchUnavailable':
+    'Kërkimi për seri nuk është i disponueshëm.',
+  'lumen.bookSeries.searchWhat': 'kërkimi për seri librash',
+  'lumen.bookSeries.searching': 'Po kërkohen seri…',
+  'lumen.bookSeries.seriesEntryCount': '{count} zëra në seri',
+  'lumen.bookSeries.seriesName': 'Emri i serisë',
+  'lumen.bookSeries.status.active': 'Aktiv',
+  'lumen.bookSeries.status.declined': 'Refuzuar',
+  'lumen.bookSeries.status.failed': 'Dështoi',
+  'lumen.bookSeries.status.pending': 'Në pritje',
+  'lumen.bookSeries.status.stopped': 'Ndalur',
+  'lumen.bookSeries.stopMonitoring': 'Ndalo monitorimin',
+  'lumen.bookSeries.stoppingKeepsBooks':
+    'Ndalimi i monitorimit nuk i heq librat e shtuar tashmë në shërbim.',
+  'lumen.bookSeries.truncated':
+    'Disa rezultate nuk u shfaqën. Provo me një titull më specifik.',
+  'lumen.bookSeries.unsupported':
+    'Asnjë nga shërbimet e konfiguruara nuk mbështet kërkimin e serive të librave.',
+  'lumen.bookSeries.updateFailed': 'Monitorimi i serisë nuk u përditësua.',
+  'lumen.bookSeries.viewBook': 'Shiko librin',
+  'lumen.seriesNarrators.collect': 'Mblidhi me {narrator}',
+  'lumen.seriesNarrators.complete': 'Koleksion i plotë',
+  'lumen.seriesNarrators.covered': '{covered} nga {total} vëllime',
+  'lumen.seriesNarrators.description':
+    'Krahaso cilat vëllime janë të disponueshme me secilin narrator, pastaj ndiq një version ose caktoje si të parapëlqyer.',
+  'lumen.seriesNarrators.follow': 'Ndiq {narrator}',
+  'lumen.seriesNarrators.fullCast': 'Kast i plotë',
+  'lumen.seriesNarrators.heading': 'Mblidhe këtë seri me të njëjtin narrator',
+  'lumen.seriesNarrators.loadFailed': 'Krahasimi i narratorëve nuk u ngarkua.',
+  'lumen.seriesNarrators.missing': 'Mungojnë {count} vëllime',
+  'lumen.seriesNarrators.otherPerformance':
+    '{count} vëllime gjenden vetëm me një narrator tjetër',
+  'lumen.seriesNarrators.owned': '{count} i ke tashmë',
+  'lumen.seriesNarrators.saveFailed': 'Parapëlqimi për narratorin nuk u ruajt.',
+  'lumen.seriesNarrators.saved':
+    'Narratori i parapëlqyer për këtë seri është tani {narrator}.',
+  'lumen.seriesNarrators.waitOrPrefer':
+    'Mund të presësh që vëllimet që mungojnë të dalin me këtë narrator ose të pranosh një narrator tjetër për to.',
+  'lumen.seriesNarrators.what': 'krahasimi i narratorëve',
+  'lumen.books.all': 'Të gjitha',
+  'lumen.books.audiobookNarratorNote':
+    'Kohëzgjatjet i referohen regjistrimeve të plota, pa shkurtime. Hap një libër për të zgjedhur narratorin.',
+  'lumen.books.audiobookRequestNote':
+    'Kërkesa kalon drejtpërdrejt dhe përdoret regjistrimi më i mirë i disponueshëm.',
+  'lumen.books.audiobooks': 'Libra audio',
+  'lumen.books.bookSeries': 'Seri librash',
+  'lumen.books.books': 'Libra',
+  'lumen.books.clearBookSearch': 'Pastro kërkimin e librave',
+  'lumen.books.clearSubject': 'Hiq temën',
+  'lumen.books.discoverySearch': 'Kërko libra për të zbuluar',
+  'lumen.books.ebookNote':
+    'Librat elektronikë mbërrijnë në formatin EPUB, gati për Send to Kindle.',
+  'lumen.books.ebooks': 'Libra elektronikë',
+  'lumen.books.filter.author': 'Autori',
+  'lumen.books.filter.firstPublishYear': 'Viti i botimit të parë',
+  'lumen.books.filter.firstPublishYearHint': 'Katër shifra ose before-1970',
+  'lumen.books.filter.language': 'Kodi i gjuhës së librit',
+  'lumen.books.filter.languageHint': 'Kod me tri shkronja, p.sh. eng',
+  'lumen.books.filter.minimumRating': 'Vlerësimi minimal i librit',
+  'lumen.books.filter.narrator': 'Narratori',
+  'lumen.books.filter.ratingHint': 'Nga 1 deri në 5, me hapa prej gjysmë ylli',
+  'lumen.books.filter.title': 'Titulli',
+  'lumen.books.findSeries': 'Gjej një seri librash',
+  'lumen.books.format': 'Formati',
+  'lumen.books.genre.biography': 'Biografi',
+  'lumen.books.genre.business': 'Biznes',
+  'lumen.books.genre.fantasy': 'Fantazi',
+  'lumen.books.genre.historical-fiction': 'Letërsi artistike historike',
+  'lumen.books.genre.history': 'Histori',
+  'lumen.books.genre.horror': 'Horror',
+  'lumen.books.genre.mystery': 'Mister',
+  'lumen.books.genre.poetry': 'Poezi',
+  'lumen.books.genre.romance': 'Romancë',
+  'lumen.books.genre.science-fiction': 'Fantashkencë',
+  'lumen.books.genre.thriller': 'Triller',
+  'lumen.books.genre.young-adult': 'Për të rinj',
+  'lumen.books.genreSortHeading': '{count} zhanre · {catalog}: {sort}',
+  'lumen.books.headingSort.fewestEditionsHeading': 'Me më pak botime',
+  'lumen.books.headingSort.leastPopularHeading': 'Më pak të pëlqyerit',
+  'lumen.books.headingSort.lowestRatedHeading': 'Me vlerësimet më të ulëta',
+  'lumen.books.headingSort.mostEditionsHeading': 'Me më shumë botime',
+  'lumen.books.headingSort.new': 'Të rinj',
+  'lumen.books.headingSort.oldest': 'Më të vjetrit',
+  'lumen.books.headingSort.popular': 'Të pëlqyer',
+  'lumen.books.headingSort.random': 'Rastësisht',
+  'lumen.books.headingSort.topRated': 'Më të vlerësuarit',
+  'lumen.books.headingSort.trending': 'Në trend',
+  'lumen.books.inLibrary': 'Në bibliotekë',
+  'lumen.books.inYourLibrary': 'Në bibliotekën tënde',
+  'lumen.books.library': 'Biblioteka',
+  'lumen.books.libraryCheckIncomplete': 'Kontrolli i bibliotekës nuk përfundoi',
+  'lumen.books.libraryCheckLimit':
+    'Biblioteka e tejkalon kufirin e kontrollit. Rezultatet e filtrit «Ende jo» fshihen që librat që ke të mos shënohen gabimisht.',
+  'lumen.books.libraryCheckRetry':
+    'Rifresko faqen për ta provuar sërish kontrollin e bibliotekës.',
+  'lumen.books.libraryCheckUnavailable':
+    'Kontrolli i bibliotekës nuk është i disponueshëm',
+  'lumen.books.libraryStatusUnknown':
+    'Disa libra në këtë faqe janë fshehur sepse nuk u verifikua nëse gjenden në bibliotekë. Zgjidh «Të gjithë» për t’i parë.',
+  'lumen.books.loadError': 'Librat nuk u ngarkuan',
+  'lumen.books.loadMoreBooks': 'Ngarko më shumë libra',
+  'lumen.books.loadMoreError': 'Nuk u ngarkuan libra të tjerë.',
+  'lumen.books.loadingMore': 'Po ngarkohen libra të tjerë…',
+  'lumen.books.newReleases': 'Botime të reja',
+  'lumen.books.noFormatInLibrary': 'Në këtë bibliotekë nuk ka {format}.',
+  'lumen.books.noMatches': 'Asnjë libër nuk përputhet me këtë pamje.',
+  'lumen.books.notYet': 'Ende jo',
+  'lumen.books.overview': 'Përmbledhje',
+  'lumen.books.recommendations': 'Rekomandime për libra',
+  'lumen.books.retry': 'Provo sërish',
+  'lumen.books.rowLoadError': 'Ky rresht nuk u ngarkua',
+  'lumen.books.search': 'Kërko për {catalog}…',
+  'lumen.books.searchAudiobooks': 'libra audio dhe rrëfimtarë',
+  'lumen.books.searchBooks': 'libra dhe autorë',
+  'lumen.books.searchBooksButton': 'Kërko libra',
+  'lumen.books.seeAll': 'Shiko të gjitha',
+  'lumen.books.sort': 'Rendit',
+  'lumen.books.sort.fewestEditions': 'Me më pak botime',
+  'lumen.books.sort.leastPopular': 'Më pak të pëlqyer',
+  'lumen.books.sort.lowestRated': 'Me vlerësimet më të ulëta',
+  'lumen.books.sort.mostEditions': 'Me më shumë botime',
+  'lumen.books.sort.newest': 'Më të rinjtë',
+  'lumen.books.sort.oldest': 'Më të vjetrit',
+  'lumen.books.sort.popular': 'Të pëlqyer',
+  'lumen.books.sort.random': 'Rastësisht',
+  'lumen.books.sort.rating': 'Vlerësimi',
+  'lumen.books.sort.trending': 'Në trend',
+  'lumen.books.sortBy': 'Rendit sipas…',
+  'lumen.books.topRated': 'Më të vlerësuarit',
+  'lumen.books.viewAllSeriesResults': 'Shiko të gjitha rezultatet për seritë',
+  'lumen.browse.4k': '4K',
+  'lumen.browse.4kUnavailable':
+    'Zbulimi i përmbajtjes në 4K nuk është i disponueshëm',
+  'lumen.browse.all': 'Të gjitha',
+  'lumen.browse.allLanguages': 'Të gjitha gjuhët',
+  'lumen.browse.allSoFar': 'Kaq për momentin',
+  'lumen.browse.any': 'Pa kufizim',
+  'lumen.browse.anyCountry': 'Çdo shtet',
+  'lumen.browse.anyNetwork': 'Çdo rrjet',
+  'lumen.browse.anyRating': 'Çdo vlerësim',
+  'lumen.browse.anyStatus': 'Çdo status',
+  'lumen.browse.applyFilters': 'Zbato filtrat',
+  'lumen.browse.applyTitle': 'Zbato titullin',
+  'lumen.browse.availability': 'Disponueshmëria',
+  'lumen.browse.availabilityQuality': 'Cilësia e disponueshme',
+  'lumen.browse.availabilitySettings': 'cilësimet e disponueshmërisë',
+  'lumen.browse.browseBy': 'Shfleto sipas',
+  'lumen.browse.browseGenres': 'Shfleto zhanret',
+  'lumen.browse.checkedPopular':
+    'U kontrolluan {count} titujt më të njohur të llojit «{media}».',
+  'lumen.browse.clearFilters': 'Hiq filtrat e faqes Zbulo',
+  'lumen.browse.filters': 'Filtrat',
+  'lumen.browse.filtersDone': 'Shfaq rezultatet',
+  'lumen.browse.removeFilter': 'Hiq {name}',
+  'lumen.browse.notFilter': 'Pa {name}',
+  'lumen.browse.activeFilters': 'Filtrat aktivë',
+  'lumen.filters.clearAll': 'Hiqi të gjithë',
+  'lumen.search.someSourcesFailed': 'Disa burime nuk u përgjigjën ({sources}).',
+  'lumen.search.source.books': 'Libra',
+  'lumen.search.source.comics': 'Komikë',
+  'lumen.search.source.titles': 'Filma, seri dhe muzikë',
+  'lumen.search.source.some': 'disa ofrues',
+  'lumen.detail.moreActions': 'Veprime të tjera',
+  'lumen.detail.more': 'Më shumë',
+  'lumen.detail.close': 'Mbyll',
+  'lumen.detail.showMore': 'Shfaq më shumë',
+  'lumen.detail.showLess': 'Shfaq më pak',
+  'lumen.account.jumpTo': 'Shko te',
+  'lumen.account.importLists': 'Importo listat',
+  'lumen.me.importLists': 'Importo listat',
+  'lumen.me.importListsHelp':
+    'Lista për t’u parë nga IMDb dhe rafte nga Goodreads e Hardcover',
+  'lumen.music.player.hearth': 'Aplikacioni Hearth',
+  'lumen.music.player.hearthHelp':
+    'E hap në aplikacionin Hearth në këtë telefon.',
+  'lumen.music.backToDiscover': 'Kthehu te Zbulo',
+  'lumen.adminSettings.musicAppsTitle': 'Aplikacionet për muzikë',
+  'lumen.adminSettings.musicAppsHelp':
+    'Aplikacionet që përdoruesit mund të zgjedhin kur shtypin «Luaj» te muzika. Aurral ofrohet vetëm nëse është konfiguruar një shërbim Aurral, ndërsa Hearth vetëm në telefonat Android. Nëse asnjë aplikacion nuk është aktiv, butoni «Luaj» çaktivizohet, por fragmentet e këngëve mbeten të disponueshme.',
+  'lumen.adminSettings.musicDefaultApp': 'Aplikacioni i parazgjedhur',
+  'lumen.adminSettings.youPageTitle': 'Faqja «Ti»',
+  'lumen.adminSettings.youPageHelp':
+    'Çfarë shohin në faqen «Ti» përdoruesit që nuk janë administratorë. Administratorët shohin gjithmonë gjithçka, që askush të mos mbetet pa qasje. Kur një cilësim fshihet, ruhet zgjedhja e secilit përdorues ose, në mungesë të saj, vlera e parazgjedhur.',
+  'lumen.adminSettings.youPageHide': 'Fshih faqen «Ti»',
+  'lumen.adminSettings.youPageHideHelp':
+    'Heq skedën «Ti» në telefona. «Profili im» dhe «Dil» mbeten në meny.',
+  'lumen.adminSettings.youPageShow': 'Shfaq {section}',
+  'lumen.podcasts.followingFilter': 'Po ndjek',
+  'lumen.podcasts.filterAll': 'Të gjitha',
+  'lumen.podcasts.filterFollowing': 'Po ndjek',
+  'lumen.podcasts.filterNotFollowing': 'Nuk po ndjek',
+  'lumen.podcasts.noneFollowed': 'Nuk ndjek ende asnjë nga këto emisione.',
+  'lumen.podcasts.allFollowed': 'I ndjek tashmë të gjitha emisionet këtu.',
+  'lumen.browse.clearNetwork': 'Hiq filtrin për rrjetin {name}',
+  'lumen.browse.clearStudio': 'Hiq filtrin për studion {name}',
+  'lumen.browse.clearSubjectTags': 'Hiq etiketat tematike',
+  'lumen.browse.contentRating': 'Klasifikimi i përmbajtjes',
+  'lumen.browse.countries': 'shtetet',
+  'lumen.browse.countryOfOrigin': 'Vendi i origjinës',
+  'lumen.browse.excludeStatus': 'Përjashto sipas statusit',
+  'lumen.browse.excludeStudio': 'Përjashto studion',
+  'lumen.browse.filterByTitle': 'Filtro sipas titullit',
+  'lumen.browse.follow': 'Ndiq {name}',
+  'lumen.browse.genreArtwork': 'ilustrimet e zhanreve',
+  'lumen.browse.genres': 'zhanret',
+  'lumen.browse.hd': 'HD',
+  'lumen.browse.libraryOrder': 'Renditja në bibliotekë',
+  'lumen.browse.loadFailed': 'Nuk u ngarkua: {what}',
+  'lumen.browse.loadMoreFailure': 'Nuk u ngarkuan rezultate të tjera.',
+  'lumen.browse.loadingMore': 'Po ngarkohen më shumë rezultate…',
+  'lumen.browse.loadingStreamingRegion': 'Po ngarkohet rajoni i transmetimit…',
+  'lumen.browse.lookFurther': 'Kërko më tej',
+  'lumen.browse.moreFilters': 'Më shumë filtra',
+  'lumen.browse.movieGenreHeading': 'Zhanret e filmave',
+  'lumen.browse.movieHeading': 'Filma',
+  'lumen.browse.network': 'Rrjeti',
+  'lumen.browse.noGenres': 'Nuk u gjet asnjë zhanër.',
+  'lumen.browse.noneFoundYet': 'Ende asnjë rezultat',
+  'lumen.browse.notOnServer': 'Nuk është në {server}',
+  'lumen.browse.nothingHere': 'Nuk ka asgjë këtu',
+  'lumen.browse.onServer': 'Në {server}',
+  'lumen.browse.originalLanguage': 'Gjuha origjinale',
+  'lumen.browse.originalLanguages': 'gjuhët origjinale',
+  'lumen.browse.productionStudios': 'Studiot e prodhimit',
+  'lumen.browse.range.apply': 'Zbato {name}',
+  'lumen.browse.range.clear': 'Pastro {name}',
+  'lumen.browse.range.dates.high': 'Publikuar deri më',
+  'lumen.browse.range.dates.label': 'Filtri sipas datës së publikimit',
+  'lumen.browse.range.dates.low': 'Publikuar nga data',
+  'lumen.browse.range.dates.name': 'Datat e publikimit',
+  'lumen.browse.range.from': 'Nga',
+  'lumen.browse.range.invalidOrder':
+    'Kufiri i poshtëm nuk mund të jetë më i madh se kufiri i sipërm.',
+  'lumen.browse.range.invalidSavedDate':
+    'Filtri i ruajtur i datës përmban një datë të pavlefshme. Vendos një datë të vlefshme ose pastro filtrin.',
+  'lumen.browse.range.rating.high': 'Vlerësimi maksimal',
+  'lumen.browse.range.rating.label': 'Filtri sipas vlerësimit në TMDB',
+  'lumen.browse.range.rating.low': 'Vlerësimi minimal',
+  'lumen.browse.range.rating.name': 'Vlerësimi',
+  'lumen.browse.range.runtime.high': 'Kohëzgjatja maksimale (minuta)',
+  'lumen.browse.range.runtime.label': 'Filtri sipas kohëzgjatjes',
+  'lumen.browse.range.runtime.low': 'Kohëzgjatja minimale (minuta)',
+  'lumen.browse.range.runtime.name': 'Kohëzgjatja',
+  'lumen.browse.range.to': 'deri në',
+  'lumen.browse.range.toPlaceholder': 'Deri në',
+  'lumen.browse.range.votes.high': 'Numri maksimal i votave',
+  'lumen.browse.range.votes.label': 'Filtri sipas numrit të votave në TMDB',
+  'lumen.browse.range.votes.low': 'Numri minimal i votave',
+  'lumen.browse.range.votes.name': 'Numri i votave',
+  'lumen.browse.ratingRange': '{low} deri në {high}',
+  'lumen.browse.searchMovies': 'Kërko filma…',
+  'lumen.browse.searchSeries': 'Kërko seri…',
+  'lumen.browse.seriesGenreHeading': 'Zhanret e serive',
+  'lumen.browse.seriesHeading': 'Seri',
+  'lumen.browse.seriesStatus': 'Statusi i serisë',
+  'lumen.browse.seriesStatusOption.0': 'Në vazhdim',
+  'lumen.browse.seriesStatusOption.1': 'E planifikuar',
+  'lumen.browse.seriesStatusOption.2': 'Në prodhim',
+  'lumen.browse.seriesStatusOption.3': 'E përfunduar',
+  'lumen.browse.seriesStatusOption.4': 'E anuluar',
+  'lumen.browse.seriesStatusOption.5': 'Episod pilot',
+  'lumen.browse.showHdResults': 'Shfaq rezultatet në HD',
+  'lumen.browse.sort': 'Rendit',
+  'lumen.browse.sortOption.earliestReleaseDate':
+    'Data më e hershme e publikimit',
+  'lumen.browse.sortOption.fewestVotes': 'Më pak vota',
+  'lumen.browse.sortOption.highestRevenue': 'Të ardhurat më të larta',
+  'lumen.browse.sortOption.latestReleaseDate': 'Data më e fundit e publikimit',
+  'lumen.browse.sortOption.leastPopular': 'Më pak të njohurat',
+  'lumen.browse.sortOption.lowestRated': 'Me vlerësimin më të ulët',
+  'lumen.browse.sortOption.lowestRevenue': 'Të ardhurat më të ulëta',
+  'lumen.browse.sortOption.mostVotes': 'Më shumë vota',
+  'lumen.browse.sortOption.newest': 'Më të rejat',
+  'lumen.browse.sortOption.oldest': 'Më të vjetrat',
+  'lumen.browse.sortOption.popular': 'Popullorë',
+  'lumen.browse.sortOption.titleAZ': 'Titulli origjinal A–Z',
+  'lumen.browse.sortOption.titleZA': 'Titulli origjinal Z–A',
+  'lumen.browse.sortOption.topRated': 'Më të vlerësuarit',
+  'lumen.browse.streamingServices': 'Shërbimet e transmetimit',
+  'lumen.browse.subjectTags': 'Etiketat tematike',
+  'lumen.browse.subtitle.hoverOneClick':
+    'Mbaje kursorin mbi një poster për ta kërkuar me një klikim.',
+  'lumen.browse.subtitle.hoverRequest':
+    'Mbaje kursorin mbi një poster për ta kërkuar.',
+  'lumen.browse.subtitle.openPoster': 'Hap një poster për të kërkuar titullin.',
+  'lumen.browse.subtitle.selectedSeasons':
+    'Zgjidh sezonet që do në faqen e secilës seri.',
+  'lumen.browse.subtitle.serverAvailability':
+    'Çdo titull në {server} ka një shenjë të gjelbër.',
+  'lumen.browse.subtitle.tapOneTap':
+    'Prek + në poster për ta kërkuar titullin me një prekje.',
+  'lumen.browse.subtitle.tapRequest':
+    'Prek + në poster për të kërkuar titullin.',
+  'lumen.browse.subtitle.wholeSeries':
+    'Kërkesa përfshin të gjithë serinë. Do vetëm disa sezone? Hiq përzgjedhjen nga sezonet që nuk do në faqen e serisë.',
+  'lumen.browse.title': 'Titulli',
+  'lumen.browse.tryFilters': 'Provo të ndryshosh filtrat.',
+  'lumen.browse.useSavedDefault': 'Përdor parazgjedhjen e ruajtur',
+  'lumen.bulkBooks.advancedOptions': 'Opsionet e avancuara të kërkesës',
+  'lumen.bulkBooks.audiobook': 'Libër audio',
+  'lumen.bulkBooks.bookService': 'Shërbimi i librave',
+  'lumen.bulkBooks.bookServices': 'shërbimet e librave',
+  'lumen.bulkBooks.close': 'Mbyll',
+  'lumen.bulkBooks.ebook': 'Libër elektronik',
+  'lumen.bulkBooks.format': 'Formati',
+  'lumen.bulkBooks.ineligible': 'Në bibliotekë, të kërkuar ose të bllokuar',
+  'lumen.bulkBooks.loadMore': 'Ngarko më shumë libra',
+  'lumen.bulkBooks.loadMoreFailure': 'Nuk u ngarkuan dot më shumë libra.',
+  'lumen.bulkBooks.loadingServiceOptions':
+    'Po ngarkohen opsionet e shërbimit të librave…',
+  'lumen.bulkBooks.me': 'Unë',
+  'lumen.bulkBooks.metadataProfile': 'Profili i metadatave',
+  'lumen.bulkBooks.optionsLoadFailed':
+    'Nuk u ngarkuan dot opsionet për kërkesat e librave.',
+  'lumen.bulkBooks.qualityProfile': 'Profili i cilësisë',
+  'lumen.bulkBooks.requestAs': 'Kërko në emër të',
+  'lumen.bulkBooks.requestTags': 'Etiketat e kërkesës',
+  'lumen.bulkBooks.resultSummary':
+    'Të kërkuar: {created}, të anashkaluar: {skipped}, të dështuar: {failed}.',
+  'lumen.bulkBooks.rootFolder': 'Dosja rrënjë',
+  'lumen.bulkBooks.selectedCount': 'Të përzgjedhur: {selected} nga {limit}',
+  'lumen.bulkBooks.serviceOptions': 'opsionet e shërbimit të librave',
+  'lumen.bulkBooks.submit': 'Kërko librat e përzgjedhur',
+  'lumen.bulkBooks.submitFailure': 'Nuk u dërgua dot kërkesa në grup.',
+  'lumen.bulkBooks.title': 'Kërko libra',
+  'lumen.bulkBooks.useDefault': 'Përdor parazgjedhjen',
+  'lumen.calendar.allMonitored': 'Të gjitha publikimet që monitorohen',
+  'lumen.calendar.allSources': 'të gjitha burimet e publikimeve',
+  'lumen.calendar.audiobook': 'Libër audio',
+  'lumen.calendar.available': 'Në dispozicion',
+  'lumen.calendar.category.game': 'Lojë për PC',
+  'lumen.calendar.category.modern': 'Emulim modern',
+  'lumen.calendar.category.retro': 'Emulim retro',
+  'lumen.calendar.changedFrom':
+    'Më {changed}, data u ndryshua nga {previous} në {date}.',
+  'lumen.calendar.changedTo': 'në {date}, me ndryshimin e bërë më {changed}',
+  'lumen.calendar.dateType.albumRelease': 'Publikimi i albumit',
+  'lumen.calendar.dateType.bookRelease': 'Botimi i librit',
+  'lumen.calendar.dateType.digitalRelease': 'Publikimi digjital',
+  'lumen.calendar.dateType.episodeRelease': 'Publikimi i episodit',
+  'lumen.calendar.dateType.gameRelease': 'Publikimi i lojës',
+  'lumen.calendar.dateType.issueRelease': 'Botimi i numrit',
+  'lumen.calendar.dateType.physicalRelease': 'Publikimi në format fizik',
+  'lumen.calendar.dateType.theatricalRelease': 'Dalja në kinema',
+  'lumen.calendar.description':
+    'Publikimet e ardhshme të filmave, serive, muzikës, librave, komikëve, revistave, lojërave për PC dhe lojërave për emulim nga shërbimet e tua të marrjes së përmbajtjes.',
+  'lumen.calendar.episode': 'Sezoni {season}, episodi {episode}',
+  'lumen.calendar.filters': 'Filtrat e kalendarit',
+  'lumen.calendar.includeUnmonitored': 'Përfshi titujt që nuk monitorohen',
+  'lumen.calendar.invalidResponse':
+    'Përgjigjja e kalendarit të publikimeve nuk është e vlefshme.',
+  'lumen.calendar.loading': 'Po ngarkohen publikimet…',
+  'lumen.calendar.media.albums': 'Albume muzikore',
+  'lumen.calendar.media.allMedia': 'Të gjitha mediat',
+  'lumen.calendar.media.books': 'Libra',
+  'lumen.calendar.media.comics': 'Komikë',
+  'lumen.calendar.media.games': 'Lojëra dhe emulim',
+  'lumen.calendar.media.magazines': 'Revista',
+  'lumen.calendar.media.movies': 'Filma',
+  'lumen.calendar.media.series': 'Seri',
+  'lumen.calendar.mediaType': 'Lloji i medias',
+  'lumen.calendar.month': 'Muaji',
+  'lumen.calendar.myRequests': 'Kërkesat e mia',
+  'lumen.calendar.nextMonth': 'Muaji tjetër',
+  'lumen.calendar.noMatches':
+    'Nuk ka publikime për këtë muaj sipas përzgjedhjes aktuale.',
+  'lumen.calendar.noReturned':
+    'Burimet që u përgjigjën nuk kthyen asnjë publikim.',
+  'lumen.calendar.partialSources':
+    'Nuk u arrit lidhja me disa burime publikimesh. Publikimet e tyre mund të mungojnë.',
+  'lumen.calendar.partialTitle':
+    'Disa burime të publikimeve nuk ishin të arritshme.',
+  'lumen.calendar.partialBody': 'Publikimet nga këto burime mund të mungojnë.',
+  'lumen.calendar.previousMonth': 'Muaji i mëparshëm',
+  'lumen.calendar.releases': 'publikime',
+  'lumen.calendar.requestedFor': 'Është kërkuar për {platform}',
+  'lumen.calendar.retryFailed':
+    'Riprovimi dështoi: {error} Po shfaqen rezultatet e mëparshme.',
+  'lumen.calendar.scope': 'Shtrirja',
+  'lumen.calendar.showMore': 'Shfaq më shumë publikime',
+  'lumen.calendar.title': 'Kalendari i publikimeve',
+  'lumen.calendar.truncated':
+    'Është arritur kufiri i rezultateve. Zgjidh një lloj medie për të parë më shumë publikime.',
+  'lumen.calendar.upcoming': 'Në vijim',
+  'lumen.cards.titleView': 'Shfaqja e titujve',
+  'lumen.cards.titleViewAction': '{view}: {action}',
+  'lumen.cards.titleViewAlways': 'Shfaq gjithmonë titujt e posterëve',
+  'lumen.cards.titleViewOnHover':
+    'Shfaq titujt kur kursori kalon mbi posterë ose kur posterët marrin fokusin',
+  'lumen.cards.outOn': 'Del më {date}',
+  'lumen.cards.requestEarly': 'Kërko paraprakisht',
+  'lumen.cards.ebook': 'libër elektronik',
+  'lumen.cards.audiobook': 'libër audio',
+  'lumen.cards.requestFormat': 'Kërko {format}',
+  'lumen.cards.requestAnyway': 'Kërko gjithsesi',
+  'lumen.cards.bookRequested': 'U kërkua {title} · {format}',
+  'lumen.cards.requestBookAnywayLabel':
+    'Kërko gjithsesi {title}; nuk dihet nëse gjendet në bibliotekë',
+  'lumen.cards.requestBookFormatLabel': 'Kërko {title} ({format})',
+  'lumen.cards.listen': 'Dëgjo',
+  'lumen.cards.read': 'Lexo',
+  'lumen.cards.chooseNarrator': 'Zgjidh rrëfimtarin',
+  'lumen.requestSummary.season': 'Sezoni {numbers}',
+  'lumen.requestSummary.seasons': 'Sezonet {numbers}',
+  'lumen.requestSummary.title4k': '{title} në 4K',
+  'lumen.requestSummary.requestedSeasons': 'U kërkua {title} · {seasons}',
+  'lumen.requestSummary.submitted': 'U dërgua kërkesa për {title}',
+  'lumen.requestSummary.approvalRequested': 'U kërkua miratim për {title}',
+  'lumen.requestSummary.movieRequested': 'U kërkua {title}',
+  'lumen.requestSummary.movieRequested4k': 'U kërkua {title} në 4K',
+  'lumen.requestSummary.episodesRequested': 'U kërkuan episode për {title}',
+  'lumen.category.adminHelp':
+    'Një administrator mund ta aktivizojë në SeerrNG te Cilësimet › Të përgjithshme › Kategoritë e mediave.',
+  'lumen.category.backDiscover': 'Kthehu te Zbulo',
+  'lumen.category.disabledForAccount':
+    'Kjo kategori është çaktivizuar për llogarinë tënde.',
+  'lumen.clientTokens.access': 'Qasja',
+  'lumen.clientTokens.copied': 'Tokeni u kopjua.',
+  'lumen.clientTokens.copyFailure': 'Kopjoje tokenin manualisht nga fusha.',
+  'lumen.clientTokens.copyToken': 'Kopjo tokenin',
+  'lumen.clientTokens.createFailure':
+    'Nuk u konfirmua krijimi i tokenit. Kontrollo listën e tokenëve para se të provosh përsëri.',
+  'lumen.clientTokens.createToken': 'Krijo token',
+  'lumen.clientTokens.day': '{count} ditë',
+  'lumen.clientTokens.days': '{count} ditë',
+  'lumen.clientTokens.description':
+    'Lidh një klient me lejet «Zbulo» ose «Kërko» të llogarisë sate. Lejohen deri në dhjetë tokenë të paskaduar. Ndryshimi i fjalëkalimit i bën të pavlefshëm.',
+  'lumen.clientTokens.discover': 'Zbulo',
+  'lumen.clientTokens.discoverAndRequest': 'Zbulo dhe kërko',
+  'lumen.clientTokens.discoverOnly': 'Vetëm zbulo',
+  'lumen.clientTokens.dismissToken': 'Mbyll pamjen e tokenit',
+  'lumen.clientTokens.empty': 'Ende nuk ka tokenë klienti.',
+  'lumen.clientTokens.expired': 'Ka skaduar',
+  'lumen.clientTokens.expires': 'Skadon',
+  'lumen.clientTokens.expiresAfter': 'Skadon pas',
+  'lumen.clientTokens.keepToken': 'Mbaje tokenin',
+  'lumen.clientTokens.limitReached':
+    'Revoko një token klienti ekzistues para se të krijosh një tjetër.',
+  'lumen.clientTokens.loadFailureTitle': 'Tokenët e klientit nuk u ngarkuan',
+  'lumen.clientTokens.loadForbidden': 'Nuk ke leje për ta bërë këtë.',
+  'lumen.clientTokens.loadNetworkFailure':
+    'Nuk u arrit lidhja me serverin. Kontrollo lidhjen dhe provo përsëri.',
+  'lumen.clientTokens.loadOffline':
+    'Je jashtë linje. Kontrollo lidhjen dhe provo përsëri.',
+  'lumen.clientTokens.loadRateLimited':
+    'Shumë kërkesa. Prit një minutë dhe provo përsëri.',
+  'lumen.clientTokens.loadServerFailure':
+    'Pati një problem me serverin. Provo përsëri pas pak.',
+  'lumen.clientTokens.loadSessionExpired':
+    'Sesioni yt ka përfunduar. Hyr përsëri.',
+  'lumen.clientTokens.loadTimeout':
+    'Serveri nuk u përgjigj në kohë. Provo përsëri.',
+  'lumen.clientTokens.loadUnknownFailure': 'Ngarkimi dështoi',
+  'lumen.clientTokens.loading': 'Po ngarkohen tokenët e klientit…',
+  'lumen.clientTokens.newToken': 'Token i ri',
+  'lumen.clientTokens.newTokenLabel': 'Token i ri klienti',
+  'lumen.clientTokens.request': 'Kërko',
+  'lumen.clientTokens.requestOnly': 'Vetëm kërko',
+  'lumen.clientTokens.retry': 'Provo përsëri',
+  'lumen.clientTokens.revoke': 'Revoko',
+  'lumen.clientTokens.revokeBody': '«{name}» do ta humbasë qasjen menjëherë.',
+  'lumen.clientTokens.revokeFailure':
+    'Nuk u konfirmua revokimi. Rifresko listën para se të provosh përsëri.',
+  'lumen.clientTokens.revokeNamed': 'Revoko tokenin {name}',
+  'lumen.clientTokens.revokeTitle': 'Ta revokosh këtë token?',
+  'lumen.clientTokens.revokeToken': 'Revoko tokenin',
+  'lumen.clientTokens.revoked': 'Tokeni u revokua.',
+  'lumen.clientTokens.secretShownOnce':
+    'Kopjoje tani këtë token. SeerrNG e shfaq vetëm një herë.',
+  'lumen.clientTokens.title': 'Tokenët e klientit',
+  'lumen.clientTokens.tokenName': 'Emri i tokenit',
+  'lumen.clientTokens.yourTokens': 'Tokenët e tu',
+  'lumen.collectors.description':
+    'Publikime që po ndajnë koleksionistët që ndjek. Për secilin tregohet pse është shfaqur.',
+  'lumen.collectors.empty':
+    'Koleksionistët që ndjek nuk kanë ndarë ende asgjë.',
+  'lumen.collectors.followArtist': 'Ndiq publikimet e artistit',
+  'lumen.collectors.followFailed': 'Nuk u arrit të ndiqej artisti.',
+  'lumen.collectors.followNotConfirmed': 'Ndjekja nuk u konfirmua.',
+  'lumen.collectors.followedNotice': 'Tani e ndjek artistin.',
+  'lumen.collectors.following': 'Po ndjek',
+  'lumen.collectors.followingProgress': 'Po aktivizohet ndjekja…',
+  'lumen.collectors.noAlbum': 'Nuk u gjet një album përkatës në katalog',
+  'lumen.collectors.openAlbum': 'Hap albumin',
+  'lumen.collectors.openSettings': 'Hap cilësimet e Soulseek',
+  'lumen.collectors.sharedMany': 'Ndarë nga {count} koleksionistë të besuar',
+  'lumen.collectors.sharedOne': 'Ndarë nga {count} koleksionist i besuar',
+  'lumen.collectors.title': 'Përzgjedhje nga koleksionistët',
+  'lumen.collectors.unavailable':
+    'Përzgjedhjet nga koleksionistët kërkojnë slskdN me federimin social të aktivizuar. Një administrator mund ta lidhë te Cilësimet → Shërbimet.',
+  'lumen.collectors.what': 'përzgjedhje nga koleksionistët',
+  'lumen.common.request': 'Kërko',
+  'lumen.common.requestFailed': 'Kërkesa nuk u dërgua dot.',
+  'lumen.common.requestSubmitted': 'Kërkesa u dërgua.',
+  'lumen.common.retry': 'Provo përsëri',
+  'lumen.detail.advancedOptions': 'Opsione të avancuara të kërkesës',
+  'lumen.detail.confirmPinFailure':
+    'Nuk u konfirmua dot ruajtja e preferencës «{preference}».',
+  'lumen.detail.creditPreference': 'kreditet',
+  'lumen.detail.crew': 'Ekipi',
+  'lumen.detail.default': 'parazgjedhje',
+  'lumen.detail.folder': 'Dosja',
+  'lumen.detail.ignoreQuota': 'Anashkalo kufirin e kërkesave',
+  'lumen.detail.keepOpen': 'Mbaje hapur: {label}',
+  'lumen.detail.loadMovie': 'Ky film nuk u ngarkua dot',
+  'lumen.detail.loadSeries': 'Kjo seri nuk u ngarkua dot',
+  'lumen.detail.movieDetails': 'Detajet e filmit',
+  'lumen.detail.movieDetailsPreference': 'detajet e filmit',
+  'lumen.movie.collection': 'Koleksioni',
+  'lumen.movie.collectionSize': 'Madhësia e koleksionit: {count} filma',
+  'lumen.movie.collectionLoading': 'Po ngarkohen detajet e koleksionit…',
+  'lumen.movie.collectionLoadFailed':
+    'Detajet e koleksionit nuk u ngarkuan dot.',
+  'lumen.detail.tvDetails': 'Hollësitë e serisë',
+  'lumen.detail.tvDetailsPreference': 'hollësitë e serisë',
+  'lumen.detail.bookDetails': 'Hollësitë e librit',
+  'lumen.detail.bookDetailsPreference': 'hollësitë e librit',
+  'lumen.detail.albumDetails': 'Hollësitë e albumit',
+  'lumen.detail.albumDetailsPreference': 'hollësitë e albumit',
+  'lumen.detail.artistListPreference': 'lista e artistëve',
+  'lumen.detail.collectionPreference': 'koleksioni',
+  'lumen.bookDetail.collectionTitle': 'Koleksioni',
+  'lumen.bookDetail.collectionSize': 'Madhësia e koleksionit: {count} libra',
+  'lumen.bookDetail.loadingCollection': 'Po ngarkohet koleksioni…',
+  'lumen.detail.languageProfile': 'Profili i gjuhës',
+  'lumen.detail.loadingServers': 'Po ngarkohen serverët…',
+  'lumen.detail.me': 'Unë',
+  'lumen.detail.metadataLanguage': 'Gjuha e metadatave',
+  'lumen.detail.noCredits': 'Nuk ka të dhëna për kontribuesit.',
+  'lumen.detail.noServer':
+    'Nuk ka server të {service} për të zgjedhur; SeerrNG përdor cilësimet e veta të parazgjedhura.',
+  'lumen.detail.noSubjectTags': 'Nuk ka etiketa tematike.',
+  'lumen.detail.overview': 'Përmbledhje',
+  'lumen.detail.overviewUnavailable': 'Përmbledhja nuk është e disponueshme',
+  'lumen.detail.overviewPreference': 'përmbledhja',
+  'lumen.detail.openFullCast': 'Shiko të gjithë aktorët',
+  'lumen.detail.openFullCrew': 'Shiko të gjithë ekipin',
+  'lumen.detail.quality': 'Cilësia',
+  'lumen.detail.requestAs': 'Kërko në emër të',
+  'lumen.detail.requestTags': 'Etiketat e kërkesës',
+  'lumen.detail.savePinFailure':
+    'Preferenca «{preference}» nuk u ruajt. Provo përsëri.',
+  'lumen.detail.seasonOrder': 'Renditja e sezoneve',
+  'lumen.detail.server': 'Serveri',
+  'lumen.detail.showAllCredits': 'Shfaq të gjithë kontribuesit ({count})',
+  'lumen.detail.showFewerCredits': 'Shfaq më pak kontribues',
+  'lumen.detail.showSubjectTags': 'Shfaq etiketat tematike',
+  'lumen.detail.sonarrDefault': 'Parazgjedhja e Sonarr',
+  'lumen.detail.starring': 'Në rolet kryesore',
+  'lumen.detail.subjectTagPreference': 'etiketa tematike',
+  'lumen.detail.subjectTags': 'Etiketat tematike',
+  'lumen.detail.trailer': 'Traileri',
+  'lumen.discover.added': 'Shtuar më {date}',
+  'lumen.discover.browseByGenre': 'Shfleto sipas zhanrit',
+  'lumen.discover.discoverTitles': 'Zbulo tituj',
+  'lumen.discover.newOn': 'Të reja në {server}',
+  'lumen.discover.noPopularTitles': 'Nuk ka tituj të njohur',
+  'lumen.discover.popularBooks': 'Libra të njohur',
+  'lumen.discover.searchVideo': 'Filma dhe seri…',
+  'lumen.discover.shelfLoadFailed': 'Ky raft nuk u ngarkua',
+  'lumen.discover.trending': 'Në trend',
+  'lumen.discover.trendingThisWeek': 'Në trend këtë javë',
+  'lumen.discoveryAccounts.accountsWhat': 'llogaritë e gjurmimit',
+  'lumen.discoveryAccounts.allowWrites':
+    'Lejo shkrimin e të dhënave në {provider}',
+  'lumen.discoveryAccounts.anilistIncomplete':
+    'Autorizimi i AniList nuk përfundoi.',
+  'lumen.discoveryAccounts.applicationUrl':
+    'Për të lidhur Trakt, hap Lumen në URL-në e konfiguruar për aplikacionin SeerrNG.',
+  'lumen.discoveryAccounts.askAdministrator':
+    'Kërkoji administratorit të SeerrNG të konfigurojë integrimin.',
+  'lumen.discoveryAccounts.authorizationCode':
+    'Kodi i autorizimit për {provider}',
+  'lumen.discoveryAccounts.authorizeProvider': 'Autorizo në {provider}',
+  'lumen.discoveryAccounts.cancel': 'Anulo',
+  'lumen.discoveryAccounts.cancelConnection': 'Anulo lidhjen me {provider}',
+  'lumen.discoveryAccounts.completeConnection':
+    'Përfundo lidhjen me {provider}',
+  'lumen.discoveryAccounts.configurationWhat':
+    'konfigurimin e shërbimit të gjurmimit',
+  'lumen.discoveryAccounts.connect': 'Lidh {provider}',
+  'lumen.discoveryAccounts.connectFailure': 'Nuk u arrit të lidhej {provider}.',
+  'lumen.discoveryAccounts.disconnectBody':
+    'SeerrNG nuk do ta përdorë më këtë llogari gjurmimi.',
+  'lumen.discoveryAccounts.disconnectConfirm': 'Shkëpute',
+  'lumen.discoveryAccounts.disconnectProvider': 'Shkëput {provider}',
+  'lumen.discoveryAccounts.disconnectTitle': 'Ta shkëputësh {provider}?',
+  'lumen.discoveryAccounts.empty': 'Nuk ka asnjë llogari gjurmimi të lidhur.',
+  'lumen.discoveryAccounts.errorNetwork':
+    'Nuk u arrit lidhja me serverin. Kontrollo lidhjen dhe provo përsëri.',
+  'lumen.discoveryAccounts.errorOffline':
+    'Nuk je në linjë. Kontrollo lidhjen dhe provo përsëri.',
+  'lumen.discoveryAccounts.errorPermission': 'Nuk ke leje për ta bërë këtë.',
+  'lumen.discoveryAccounts.errorRateLimit':
+    'Shumë kërkesa. Prit një minutë dhe provo përsëri.',
+  'lumen.discoveryAccounts.errorServer':
+    'Pati një problem me serverin. Provo përsëri pas pak.',
+  'lumen.discoveryAccounts.errorSession': 'Sesioni yt përfundoi. Hyr përsëri.',
+  'lumen.discoveryAccounts.errorTimeout':
+    'Serveri nuk u përgjigj në kohë. Provo përsëri.',
+  'lumen.discoveryAccounts.heading': 'Llogaritë e gjurmimit',
+  'lumen.discoveryAccounts.invalidAniListLink':
+    'Lidhja e autorizimit për AniList është e pavlefshme.',
+  'lumen.discoveryAccounts.invalidResponse':
+    'Përgjigjja për llogarinë e gjurmimit është e pavlefshme.',
+  'lumen.discoveryAccounts.invalidSimklCode':
+    'Kodi i pajisjes për Simkl është i pavlefshëm.',
+  'lumen.discoveryAccounts.invalidTraktLink':
+    'Lidhja e autorizimit për Trakt është e pavlefshme.',
+  'lumen.discoveryAccounts.keepConnected': 'Mbaje të lidhur',
+  'lumen.discoveryAccounts.loading': 'Po ngarkohen llogaritë e gjurmimit…',
+  'lumen.discoveryAccounts.openDiscoverySettings':
+    'Hap cilësimet e seksionit Zbulo',
+  'lumen.discoveryAccounts.providerUpdateFailure':
+    'Nuk u përditësua dot llogaria e gjurmimit.',
+  'lumen.discoveryAccounts.reconnect': 'Rilidh {provider}',
+  'lumen.discoveryAccounts.setupRequiredPlural':
+    '{providers} duhen konfiguruar para lidhjes.',
+  'lumen.discoveryAccounts.setupRequiredSingular':
+    '{providers} duhet konfiguruar para lidhjes.',
+  'lumen.discoveryAccounts.simklExpired':
+    'Autorizimi i Simkl ka skaduar. Fillo nga e para për të marrë një kod të ri.',
+  'lumen.discoveryAccounts.simklInstruction':
+    'Fut kodin {code} në Simkl. Ky kod skadon në {time}.',
+  'lumen.discoveryAccounts.startFailure':
+    'Nuk u nis dot autorizimi për {provider}.',
+  'lumen.discoveryAccounts.traktDenied': 'Autorizimi i Trakt u refuzua.',
+  'lumen.discoveryAccounts.traktExpired':
+    'Autorizimi i Trakt ka skaduar. Fillo nga e para.',
+  'lumen.discoveryAccounts.traktIncomplete':
+    'Autorizimi i Trakt nuk u përfundua.',
+  'lumen.discoveryRegions.any.language': 'Çdo gjuhë',
+  'lumen.discoveryRegions.any.region': 'Çdo rajon',
+  'lumen.discoveryRegions.confirmFailure':
+    'Nuk u konfirmuan dot cilësimet e ruajtura të zbulimit.',
+  'lumen.discoveryRegions.field.blocklistLanguage':
+    'Gjuha për listën e bllokimit',
+  'lumen.discoveryRegions.field.blocklistRegion':
+    'Rajoni për listën e bllokimit',
+  'lumen.discoveryRegions.field.discoverRegion': 'Rajoni për Zbulo',
+  'lumen.discoveryRegions.field.originalLanguage': 'Gjuha origjinale',
+  'lumen.discoveryRegions.field.streamingRegion': 'Rajoni i transmetimit',
+  'lumen.discoveryRegions.languages': 'gjuhë',
+  'lumen.discoveryRegions.loading':
+    'Po ngarkohen cilësimet e rajonit për Zbulo…',
+  'lumen.discoveryRegions.regions': 'Rajonet',
+  'lumen.discoveryRegions.save': 'Ruaj cilësimet e rajonit për Zbulo',
+  'lumen.discoveryRegions.saveFailure':
+    'Nuk u ruajtën dot cilësimet e rajonit për Zbulo.',
+  'lumen.discoveryRegions.saved': 'Cilësimet e rajonit për Zbulo u ruajtën.',
+  'lumen.discoveryRegions.settings': 'cilësimet e rajonit për Zbulo',
+  'lumen.discoveryRegions.title': 'Rajonet dhe gjuhët për Zbulo',
+  'lumen.discoveryRegions.visibility.hideAvailable':
+    'Fshih titujt e disponueshëm',
+  'lumen.discoveryRegions.visibility.hideBlocklisted':
+    'Fshih titujt e bllokuar nga përdoruesit që menaxhojnë listën e bllokimit',
+  'lumen.discoveryRegions.visibility.hideRequested': 'Fshih titujt e kërkuar',
+  'lumen.discoveryRegions.visibility.includeAdult':
+    'Përfshi përmbajtje për të rritur në kërkimin dhe zbulimin në TMDB',
+  'lumen.downloads.actionFailed':
+    'Nuk u konfirmua dot veprimi: {message} Kontrollo paralajmërimin aktual para se të provosh sërish.',
+  'lumen.downloads.page': 'Faqja {page}',
+  'lumen.downloads.previewFailed':
+    'Nuk u shfaq dot pamja paraprake e këtyre skedarëve.',
+  'lumen.downloads.previewLoading': 'Po ngarkohet pamja paraprake e skedarit…',
+  'lumen.downloads.searchFailed':
+    'Nuk u krye dot kërkimi në bibliotekën e këtij shërbimi.',
+  'lumen.error.loadFailed': 'Kjo përmbajtje nuk u ngarkua dot.',
+  'lumen.error.loadWhat': 'Nuk u ngarkuan dot {what}',
+  'lumen.error.what.gameContent': 'edicionet dhe shtesat e lojërave',
+  'lumen.error.what.movieProviders': 'ofruesit e filmave',
+  'lumen.error.what.seriesProviders': 'ofruesit e serive',
+  'lumen.error.what.thisPage': 'këtë faqe',
+  'lumen.error.what.platformMatches': 'përputhjet e platformave',
+  'lumen.error.what.sportarrIntegration': 'integrimin me Sportarr',
+  'lumen.error.what.setupSettings': 'parametrat e konfigurimit',
+  'lumen.error.what.setup': 'konfigurimin',
+  'lumen.error.what.accessRequests': 'kërkesat për qasje në TV',
+  'lumen.error.noPermission': 'Nuk ke leje për ta bërë këtë.',
+  'lumen.error.offline':
+    'Nuk je në linjë. Kontrollo lidhjen dhe provo përsëri.',
+  'lumen.error.rateLimited':
+    'Shumë kërkesa. Prit një minutë dhe provo përsëri.',
+  'lumen.error.requestFailed': 'Kërkesa dështoi. Provo përsëri.',
+  'lumen.error.serverProblem':
+    'Pati një problem në server. Provo përsëri pas pak.',
+  'lumen.error.serverUnreachable':
+    'Nuk u arrit lidhja me serverin. Kontrollo lidhjen dhe provo përsëri.',
+  'lumen.error.sessionEnded': 'Sesioni yt përfundoi. Hyr përsëri.',
+  'lumen.error.timeout':
+    'Serveri u vonua shumë për t’u përgjigjur. Provo përsëri.',
+  'lumen.pageBoundary.body':
+    'Pjesa tjetër e Lumen vazhdon të funksionojë. Provo përsëri ose zgjidh një faqe tjetër.',
+  'lumen.pageBoundary.reload': 'Ringarko',
+  'lumen.pageBoundary.title': 'Pati një problem në këtë faqe',
+  'lumen.followButton.follow': 'Ndiq',
+  'lumen.followButton.followFutureVolumes': 'Ndiq vëllimet e ardhshme',
+  'lumen.followButton.followNarrator': 'Ndiq {name}',
+  'lumen.followButton.followStoryExpansions': 'Ndiq zgjerimet e historisë',
+  'lumen.followButton.following': 'Po ndjek',
+  'lumen.followButton.confirmFailure':
+    'Nuk u konfirmua ndryshimi te «Po ndjek». Ringarko faqen dhe provo përsëri.',
+  'lumen.followButton.statusRefreshed':
+    'Statusi i ndjekjes u rifreskua. Kontrollo veprimin aktual.',
+  'lumen.followButton.retryStatus': 'Rikontrollo statusin e ndjekjes',
+  'lumen.followButton.updateFailed': 'Nuk u përditësua statusi i ndjekjes',
+  'lumen.following.accessRequired':
+    'Për të përdorur «Po ndjek», duhet të kesh leje për të bërë kërkesa.',
+  'lumen.following.description':
+    'Lajme të përzgjedhura për ty rreth personave, kompanive të prodhimit, rrjeteve televizive, zhanreve, narratorëve, serive, lojërave, artistëve dhe projekteve që ndjek. Çdo përditësim shpjegon pse të shfaqet.',
+  'lumen.following.from': 'Nga {subject}',
+  'lumen.following.howBody':
+    'Shtyp «Ndiq» te një person, kompani prodhimi, rrjet televiziv, zhanër, narrator, seri, lojë, artist ose projekt modifikimi. Kontrolli i parë mund të shfaqë deri në tre tituj që pritet të dalin për çdo lloj medieje. Kontrollet e mëvonshme shtojnë tituj të rinj që kanë dalë së fundmi ose që pritet të dalin. SeerrNG kontrollon afërsisht çdo 30 minuta. Data e publikimit që shfaqet nuk garanton që titulli të jetë i disponueshëm në bibliotekë. Nuk bëhet asnjë kërkesë në emrin tënd, përveçse nëse aktivizon «Kërko automatikisht», që vlen vetëm për librat.',
+  'lumen.following.howHeading': 'Si funksionon «Po ndjek»',
+  'lumen.following.loadingSubscriptions': 'Po ngarkohet lista e ndjekjeve…',
+  'lumen.following.loadingUpdates': 'Po ngarkohen përditësimet…',
+  'lumen.following.markAllSeen': 'Shënoji të gjitha si të para ({count})',
+  'lumen.following.markSeen': 'Shëno si të parë: {title}',
+  'lumen.following.markSeenButton': 'Shëno si të parë',
+  'lumen.following.nextPage': 'Faqja tjetër',
+  'lumen.following.noSubscriptions': 'Ende nuk ndjek asgjë.',
+  'lumen.following.noUpdates': 'Nuk ka përditësime në këtë faqe.',
+  'lumen.following.empty': 'Ende nuk ka përditësime nga ato që ndjek.',
+  'lumen.following.notifyMe': 'Më njofto',
+  'lumen.following.previousPage': 'Faqja e mëparshme',
+  'lumen.following.reason.collectorsAreSharing':
+    'Koleksionistët që ndjek po shpërndajnë {title}.',
+  'lumen.following.reason.fullCastProduction':
+    'Ka një version të {title} me kast të plotë.',
+  'lumen.following.reason.newArtistRelease': '{artist} publikoi {title}.',
+  'lumen.following.reason.newBookByAuthor':
+    '{author} ka një vepër të re: {title}.',
+  'lumen.following.reason.newBookByNarrator':
+    '{narrator} rrëfen një libër të ri audio: {title}.',
+  'lumen.following.reason.newExpansion': 'Përmbajtje e re për {game}: {title}.',
+  'lumen.following.reason.newFranchiseRelation':
+    'Lidhje e re në franshizën {franchise}: {relation}.',
+  'lumen.following.reason.newNarrationAvailable':
+    'Ka një version tjetër të {title} me rrëfim nga: {narrators}.',
+  'lumen.following.reason.newPatchVersion':
+    '{project} {version} është i disponueshëm për {game}.',
+  'lumen.following.reason.newVideoTitle':
+    'Film ose serial i ri që lidhet me {subject}: {title} ({date}).',
+  'lumen.following.reason.newVolumeReleased':
+    'Ka dalë një vëllim i ri i serisë {series} në gjuhën {language}: {title}.',
+  'lumen.following.reason.nextVolumeAnnounced':
+    'Është njoftuar vëllimi i radhës i serisë {series} në gjuhën {language}: {title}.',
+  'lumen.following.reason.savedDiscoveryMatch':
+    'Përputhje e re për “{discovery}”: {attributes}.',
+  'lumen.following.reason.upcomingVideoTitle':
+    'Film ose serial që pritet të dalë dhe lidhet me {subject}: {title} ({date}).',
+  'lumen.following.reason.videoReleaseDateReached':
+    'Ka kaluar data e shënuar e publikimit për {title}, që lidhet me {subject} ({date}).',
+  'lumen.following.requestAutomatically': 'Kërko automatikisht',
+  'lumen.following.saveFailure': 'Ndryshimi nuk u ruajt',
+  'lumen.following.stopFollowing': 'Mos e ndiq më',
+  'lumen.following.stopFollowingSubject': 'Mos e ndiq më: {subject}',
+  'lumen.following.updates': 'Të reja për ty',
+  'lumen.following.whatYouFollow': 'Çfarë ndjek',
+  'lumen.franchise.addError': 'Lidhja nuk u shtua',
+  'lumen.franchise.addRelationship': 'Shto lidhje',
+  'lumen.franchise.backToSeries': 'Kthehu te seritë',
+  'lumen.franchise.cancel': 'Anulo',
+  'lumen.franchise.catalogueId': 'ID-ja në katalog',
+  'lumen.franchise.confidence': 'shkalla e sigurisë',
+  'lumen.franchise.confidence.high': 'siguri e lartë',
+  'lumen.franchise.confidence.low': 'siguri e ulët',
+  'lumen.franchise.confidence.moderate': 'siguri mesatare',
+  'lumen.franchise.confirm': 'Konfirmo',
+  'lumen.franchise.evidence': 'Provat',
+  'lumen.franchise.forTitle': 'Franshiza e {title}',
+  'lumen.franchise.format.audiobook': 'Libër audio',
+  'lumen.franchise.format.ebook': 'Libër elektronik',
+  'lumen.franchise.group.adaptation': 'Përshtatje',
+  'lumen.franchise.group.prequel': 'Histori pararendëse',
+  'lumen.franchise.group.related': 'Tituj të lidhur',
+  'lumen.franchise.group.sequel': 'Vazhdime',
+  'lumen.franchise.group.sideStory': 'Histori anësore',
+  'lumen.franchise.group.soundtracks': 'Kolona zanore',
+  'lumen.franchise.group.source': 'Materiali burimor',
+  'lumen.franchise.hide': 'Fshih',
+  'lumen.franchise.invalid': 'Titulli i franshizës është i pavlefshëm.',
+  'lumen.franchise.loading': 'Po ngarkohet franshiza…',
+  'lumen.franchise.mediaType': 'Lloji i medias',
+  'lumen.franchise.noAniListMatch':
+    'Nuk u gjet asnjë përputhje në AniList. Mund të ketë ende lidhje të përzgjedhura.',
+  'lumen.franchise.noRelationships': 'Nuk u gjet asnjë lidhje në franshizë.',
+  'lumen.franchise.relatedTitle': 'Titulli i lidhur',
+  'lumen.franchise.relation.adaptation': 'Përshtatje',
+  'lumen.franchise.relation.prequel': 'Pararendës',
+  'lumen.franchise.relation.sameFranchise': 'E njëjta franshizë',
+  'lumen.franchise.relation.sequel': 'Vazhdim',
+  'lumen.franchise.relation.sideStory': 'Histori anësore',
+  'lumen.franchise.relation.soundtrack': 'Kolonë zanore',
+  'lumen.franchise.relation.sourceMaterial': 'Materiali burimor',
+  'lumen.franchise.relationship': 'Lidhja',
+  'lumen.franchise.saveRelationship': 'Ruaj lidhjen',
+  'lumen.franchise.target.album': 'Album',
+  'lumen.franchise.target.anime': 'Anime',
+  'lumen.franchise.target.book': 'Libër',
+  'lumen.franchise.target.game': 'Lojë',
+  'lumen.franchise.target.manga': 'Manga',
+  'lumen.franchise.target.movie': 'Film',
+  'lumen.franchise.target.novel': 'Roman',
+  'lumen.franchise.target.series': 'Seri',
+  'lumen.franchise.title': 'Franshiza',
+  'lumen.franchise.updateError': 'Nuk u arrit të përditësohej lidhja',
+  'lumen.franchise.validationError':
+    'Zgjidh llojin e lidhjes dhe shkruaj titullin e lidhur dhe ID-në e tij në katalog.',
+  'lumen.franchise.verified': 'Verifikuar',
+  'lumen.franchise.what': 'franshizë',
+  'lumen.gameFinder.browseGames': 'Shfleto lojërat',
+  'lumen.gameFinder.commaSeparated': 'Të ndara me presje',
+  'lumen.gameFinder.deleteCancel': 'Mbaje kërkimin',
+  'lumen.gameFinder.deleteConfirm': 'Fshi kërkimin',
+  'lumen.gameFinder.deleteFailure': 'Nuk u arrit të fshihej kërkimi.',
+  'lumen.gameFinder.deleteNamedSearch': 'Fshi {name}',
+  'lumen.gameFinder.deleteTitle': 'Ta fshish kërkimin e ruajtur?',
+  'lumen.gameFinder.facet.excludeThemes': 'Përjashto tema',
+  'lumen.gameFinder.facet.gameModes': 'Mënyrat e lojës',
+  'lumen.gameFinder.facet.genres': 'Zhanret',
+  'lumen.gameFinder.facet.languages': 'Gjuhët',
+  'lumen.gameFinder.facet.perspectives': 'Këndvështrimet',
+  'lumen.gameFinder.facet.themes': 'Temat',
+  'lumen.gameFinder.filter.maxHoursToBeat': 'Orët maksimale për ta përfunduar',
+  'lumen.gameFinder.filter.minYear': 'Viti më i hershëm',
+  'lumen.gameFinder.invalidResponse':
+    'Përgjigje e pavlefshme nga kërkimi i lojërave.',
+  'lumen.gameFinder.invalidSaved':
+    'Përgjigje e pavlefshme për kërkimet e ruajtura.',
+  'lumen.gameFinder.keywords': 'Fjalë kyçe',
+  'lumen.gameFinder.loadMore': 'Ngarko më shumë rezultate',
+  'lumen.gameFinder.loadingSaved': 'Po ngarkohen kërkimet e ruajtura…',
+  'lumen.gameFinder.matches': 'Rezultatet',
+  'lumen.gameFinder.matchingGames': 'lojëra që përputhen',
+  'lumen.gameFinder.moreGames': 'lojëra të tjera',
+  'lumen.gameFinder.noMatches': 'Asnjë lojë nuk përputhet me këta filtra.',
+  'lumen.gameFinder.noSaved': 'Nuk ka ende kërkime të ruajtura.',
+  'lumen.gameFinder.notify': 'Më njofto për rezultate të reja',
+  'lumen.gameFinder.questarrUnavailable':
+    'Kërkuesi i lojërave nuk arriti të lidhej me QuestarrNG.',
+  'lumen.gameFinder.runSearch': 'Kryej kërkimin {name}',
+  'lumen.gameFinder.saveFailure': 'Kërkimi nuk u ruajt.',
+  'lumen.gameFinder.saveSearch': 'Ruaj kërkimin',
+  'lumen.gameFinder.saved': 'Kërkimi u ruajt.',
+  'lumen.gameFinder.savedSearches': 'Kërkimet e ruajtura',
+  'lumen.gameFinder.savedSearchesLower': 'kërkime të ruajtura',
+  'lumen.gameFinder.searchFailure': 'Kërkimi i lojërave nuk u krye.',
+  'lumen.gameFinder.searchName': 'Emri i kërkimit',
+  'lumen.gameFinder.showMatches': 'Shfaq rezultatet',
+  'lumen.gameFinder.showingPrevious':
+    '{error} Po shfaqen rezultatet e mëparshme.',
+  'lumen.gameFinder.title': 'Kërkuesi i lojërave',
+  'lumen.gameLibrary.2Owners': '2+ zotërues',
+  'lumen.gameLibrary.addAGame': 'Shto një lojë',
+  'lumen.gameLibrary.addGame': 'Shto lojë',
+  'lumen.gameLibrary.addToMyGames': 'Shto te lojërat e mia',
+  'lumen.gameLibrary.addedAsPrivateBacklogGame':
+    'Loja u shtua në listën private të lojërave për t’u luajtur.',
+  'lumen.gameLibrary.addingToMyGames': 'Po shtohet…',
+  'lumen.gameLibrary.allProgress': 'Të gjitha gjendjet e përparimit',
+  'lumen.gameLibrary.allSharedGames': 'Të gjitha lojërat e ndara',
+  'lumen.gameLibrary.allTypes': 'Të gjitha llojet',
+  'lumen.gameLibrary.alreadyInMyGames': 'Tashmë te Lojërat e mia',
+  'lumen.gameLibrary.alsoOwnedOutsideSteam': 'E zotëron edhe jashtë Steam',
+  'lumen.gameLibrary.applyFilters': 'Zbato filtrat',
+  'lumen.gameLibrary.backlog': 'Për t’u luajtur',
+  'lumen.gameLibrary.browseGameCatalogue': 'Shfleto katalogun e lojërave',
+  'lumen.gameLibrary.cancel': 'Anulo',
+  'lumen.gameLibrary.checkingMyGames': 'Po kontrollohen Lojërat e mia…',
+  'lumen.gameLibrary.completed': 'E përfunduar',
+  'lumen.gameLibrary.confirmRemoval': 'Konfirmo heqjen',
+  'lumen.gameLibrary.confirmUnlink': 'Konfirmo shkëputjen',
+  'lumen.gameLibrary.couldNotAddGameToMyGames':
+    'Kjo lojë nuk mund të shtohej te Lojërat e mia.',
+  'lumen.gameLibrary.couldnTLinkTheGame': 'Loja nuk mund të lidhej',
+  'lumen.gameLibrary.couldnTRemoveTheGame': 'Loja nuk mund të hiqej',
+  'lumen.gameLibrary.couldnTSaveTheGame': 'Loja nuk mund të ruhej',
+  'lumen.gameLibrary.couldnTUpdateTheSteamLibrary':
+    'Biblioteka e Steam nuk mund të përditësohej',
+  'lumen.gameLibrary.dropped': 'E lënë përgjysmë',
+  'lumen.gameLibrary.edit': 'Ndrysho',
+  'lumen.gameLibrary.editNamed': 'Ndrysho {name}',
+  'lumen.gameLibrary.gameCatalogue': 'katalogu i lojërave',
+  'lumen.gameLibrary.gameLibraryPages': 'Faqet e bibliotekës së lojërave',
+  'lumen.gameLibrary.gameLibraryViews': 'Pamjet e bibliotekës së lojërave',
+  'lumen.gameLibrary.gameTitle': 'Titulli i lojës',
+  'lumen.gameLibrary.gameType': 'Lloji i lojës',
+  'lumen.gameLibrary.householdGames': 'Lojërat e familjes',
+  'lumen.gameLibrary.lastSynced':
+    'Sinkronizimi i fundit: {date} · {count} lojëra',
+  'lumen.gameLibrary.linkACatalogueGame': 'Lidh një lojë nga katalogu',
+  'lumen.gameLibrary.linkGame': 'Lidh lojën',
+  'lumen.gameLibrary.linkNamed': 'Lidh {name}',
+  'lumen.gameLibrary.linkSteamAccount': 'Lidh llogarinë e Steam',
+  'lumen.gameLibrary.loadingGames': 'Po ngarkohen lojërat…',
+  'lumen.gameLibrary.loadingSteamAccountStatus':
+    'Po ngarkohet statusi i llogarisë së Steam…',
+  'lumen.gameLibrary.minutesPlayed': '{minutes} minuta lojë',
+  'lumen.gameLibrary.minutesPlayedTogether': '{minutes} minuta lojë së bashku',
+  'lumen.gameLibrary.modernConsoles': 'Konsola moderne',
+  'lumen.gameLibrary.myGames': 'Lojërat e mia',
+  'lumen.gameLibrary.myGamesLookupFailure':
+    'Nuk u arrit të kontrollohej lista Lojërat e mia.',
+  'lumen.gameLibrary.nextPage': 'Faqja tjetër',
+  'lumen.gameLibrary.noGamesFound': 'Nuk u gjet asnjë lojë.',
+  'lumen.gameLibrary.noLinkableGamesFound':
+    'Nuk u gjet asnjë lojë që mund të lidhet.',
+  'lumen.gameLibrary.notMarkedOwned': 'Nuk figuron si e zotëruar',
+  'lumen.gameLibrary.openMyGames': 'Hap «Lojërat e mia»',
+  'lumen.gameLibrary.owned': 'Në pronësi',
+  'lumen.gameLibrary.ownedOnSteam': 'Në pronësi në Steam',
+  'lumen.gameLibrary.ownerCount': 'Numri i zotëruesve',
+  'lumen.gameLibrary.paused': 'Në pauzë',
+  'lumen.gameLibrary.pcGames': 'Lojëra për PC',
+  'lumen.gameLibrary.platform': 'Platforma',
+  'lumen.gameLibrary.played': 'E luajtur',
+  'lumen.gameLibrary.playing': 'Po luaj',
+  'lumen.gameLibrary.previousPage': 'Faqja e mëparshme',
+  'lumen.gameLibrary.private': 'Private',
+  'lumen.gameLibrary.privateGameLibrary': 'Biblioteka private e lojërave',
+  'lumen.gameLibrary.privateGameLibraryDescription':
+    'Shtoje në bibliotekën tënde private të lojërave, pastaj ndiq ecurinë dhe vendos nëse do ta ndash me familjen.',
+  'lumen.gameLibrary.privateLibrary': 'Biblioteka private',
+  'lumen.gameLibrary.progress': 'Ecuria',
+  'lumen.gameLibrary.removeGame': 'Hiq lojën',
+  'lumen.gameLibrary.requestHistory': 'Historiku i kërkesave',
+  'lumen.gameLibrary.retroConsoles': 'Konsola retro',
+  'lumen.gameLibrary.retryMyGamesCheck':
+    'Riprovo kontrollin e «Lojërave të mia»',
+  'lumen.gameLibrary.saveChanges': 'Ruaj ndryshimet',
+  'lumen.gameLibrary.searchCatalogue': 'Kërko në katalog',
+  'lumen.gameLibrary.searchGameCatalogue': 'Kërko në katalogun e lojërave',
+  'lumen.gameLibrary.searchGames': 'Kërko lojëra',
+  'lumen.gameLibrary.searchingCatalogue': 'Po kërkohet në katalog…',
+  'lumen.gameLibrary.shareWithHousehold': 'Ndaje me familjen',
+  'lumen.gameLibrary.sharedWithHousehold': 'E ndarë me familjen',
+  'lumen.gameLibrary.steamAccountLinkedNoSyncRecordedYet':
+    'Llogaria e Steam është lidhur. Ende nuk është regjistruar asnjë sinkronizim.',
+  'lumen.gameLibrary.steamAccountLinkedSyncToImportYourGames':
+    'Llogaria e Steam është lidhur. Sinkronizoje për të importuar lojërat e tua.',
+  'lumen.gameLibrary.steamAccountStatus': 'Gjendja e llogarisë së Steam',
+  'lumen.gameLibrary.steamAccountUnlinked':
+    'Lidhja me llogarinë e Steam u hoq.',
+  'lumen.gameLibrary.steamCouldNotBeLinkedTryAgain':
+    'Lidhja me Steam dështoi. Provo përsëri.',
+  'lumen.gameLibrary.steamImportIsUnavailableUntilAnAdministratorConfiguresIt':
+    'Importimi nga Steam nuk mund të përdoret derisa ta konfigurojë një administrator.',
+  'lumen.gameLibrary.steamLibraryImport': 'Importimi i bibliotekës së Steam',
+  'lumen.gameLibrary.steamSyncComplete':
+    'Sinkronizimi me Steam përfundoi. Të shtuara: {added}; të përditësuara: {updated}.',
+  'lumen.gameLibrary.storeOrCopy': 'Dyqani ose kopja',
+  'lumen.gameLibrary.syncSteamLibrary': 'Sinkronizo bibliotekën e Steam',
+  'lumen.gameLibrary.unlinkSteam': 'Hiq lidhjen me Steam',
+  'lumen.games.completionist': 'Plotësim 100%',
+  'lumen.games.developer': 'Zhvilluesi',
+  'lumen.games.gameVideo': 'Video e lojës',
+  'lumen.games.hoursValue': '{hours} h',
+  'lumen.games.mainStory': 'Historia kryesore',
+  'lumen.games.mainStoryEstimate': 'Historia kryesore: {hours} h',
+  'lumen.games.platforms': 'Platformat',
+  'lumen.games.publisher': 'Botuesi',
+  'lumen.games.quickFinish': 'Përfundim i shpejtë',
+  'lumen.games.released': 'Publikuar',
+  'lumen.games.screenshots': 'Pamje nga loja',
+  'lumen.games.steamLibrary': 'Biblioteka e Steam',
+  'lumen.games.systemAvailable': 'Në dispozicion',
+  'lumen.games.systemTracked': 'Në ndjekje',
+  'lumen.games.videos': 'Video',
+  'lumen.games.watchVideo': 'Shiko {name}',
+  'lumen.genrePicker.all': 'Të gjitha zhanret',
+  'lumen.genrePicker.buttonLabel': '{title}: {summary}',
+  'lumen.genrePicker.count': '{count} zhanre',
+  'lumen.genrePicker.done': 'U krye',
+  'lumen.genrePicker.excludeSelected': 'Përjashto zhanret e zgjedhura',
+  'lumen.genrePicker.excludeSummary': 'Përjashto {summary}',
+  'lumen.genrePicker.matchAll': 'Me të gjitha',
+  'lumen.genrePicker.matchAny': 'Me të paktën një',
+  'lumen.genrePicker.matchGroup': 'Zhanret që duhen përfshirë',
+  'lumen.genrePicker.oneGenre': '1 zhanër',
+  'lumen.genrePicker.picked': '{count} të zgjedhura',
+  'lumen.genrePicker.title': 'Zhanret',
+  'lumen.householdProfile.changePicture': 'Ndrysho foton e profilit',
+  'lumen.householdProfile.editSettings': 'Ndrysho cilësimet',
+  'lumen.householdProfile.invalidPlayback':
+    'Përgjigje e pavlefshme për aktivitetin e shikimit.',
+  'lumen.householdProfile.invalidRequests':
+    'Përgjigje e pavlefshme për kërkesat e fundit.',
+  'lumen.householdProfile.invalidUserId':
+    'ID-ja e përdoruesit është e pavlefshme.',
+  'lumen.householdProfile.invalidWatchlist':
+    'Përgjigje e pavlefshme për listën e shikimit.',
+  'lumen.householdProfile.joined': 'Anëtar që nga {date}',
+  'lumen.householdProfile.loadingPlayback':
+    'Po ngarkohet aktiviteti i shikimit…',
+  'lumen.householdProfile.loadingRequests': 'Po ngarkohen kërkesat…',
+  'lumen.householdProfile.loadingWatchlist': 'Po ngarkohet lista e shikimit…',
+  'lumen.householdProfile.movie': 'Film',
+  'lumen.householdProfile.noRecentlyWatched':
+    'Nuk ka tituj të parë së fundmi për të shfaqur.',
+  'lumen.householdProfile.noRequests': 'Nuk ka ende kërkesa.',
+  'lumen.householdProfile.noWatchlistTitles':
+    'Nuk ka tituj në këtë listë shikimi.',
+  'lumen.householdProfile.pictureFormatError':
+    'Zgjidh një imazh në formatin JPEG, PNG ose WebP.',
+  'lumen.householdProfile.pictureSizeError':
+    'Zgjidh një imazh me madhësi mbi 0 dhe jo më shumë se 5 MB.',
+  'lumen.householdProfile.pictureUpdateError':
+    'Fotografia e profilit nuk u përditësua.',
+  'lumen.householdProfile.playbackActivity': 'Aktiviteti i luajtjes',
+  'lumen.householdProfile.playbackActivityLower': 'aktiviteti i luajtjes',
+  'lumen.householdProfile.playbackLoadError':
+    'Nuk u ngarkua aktiviteti i luajtjes',
+  'lumen.householdProfile.profileLoadError': 'Nuk u ngarkua profili i familjes',
+  'lumen.householdProfile.profileLower': 'profili i familjes',
+  'lumen.householdProfile.recentRequests': 'Kërkesat e fundit',
+  'lumen.householdProfile.recentRequestsLower': 'kërkesat e fundit',
+  'lumen.householdProfile.recentlyWatched': 'Parë së fundmi',
+  'lumen.householdProfile.requestTitlesError':
+    'Nuk u ngarkuan titujt e kërkuar.',
+  'lumen.householdProfile.requestsLoadError':
+    'Nuk u ngarkuan kërkesat e fundit',
+  'lumen.householdProfile.series': 'Seri',
+  'lumen.householdProfile.title': 'Profili i familjes',
+  'lumen.householdProfile.totalPlays': 'Luajtje gjithsej: {count}',
+  'lumen.householdProfile.uploadingPicture': 'Po ngarkohet fotografia…',
+  'lumen.householdProfile.userId': 'ID-ja e përdoruesit: {id}',
+  'lumen.householdProfile.viewWatchlist': 'Shiko listën për t’u parë',
+  'lumen.householdProfile.watchlist': 'Lista për t’u parë',
+  'lumen.householdProfile.watchlistLoadError':
+    'Nuk u ngarkua lista për t’u parë',
+  'lumen.householdProfile.watchlistLower': 'lista për t’u parë',
+  'lumen.identityPacks.acknowledge':
+    'E kuptoj që kjo paketë vlen për të gjitha llogaritë.',
+  'lumen.identityPacks.choose': 'Zgjidh skedarin e paketës',
+  'lumen.identityPacks.clear': 'Hiq skedarin e zgjedhur',
+  'lumen.identityPacks.confirmDelete': 'Fshi paketën e përbashkët',
+  'lumen.identityPacks.delete': 'Fshi paketën',
+  'lumen.identityPacks.deleteFailure': 'Paketa nuk u fshi. Provo përsëri.',
+  'lumen.identityPacks.deleteWarning':
+    'Nëse fshin {name}, përputhjet e saj të përbashkëta hiqen nga të gjitha llogaritë.',
+  'lumen.identityPacks.deleted':
+    'Paketa {name} u fshi për të gjitha llogaritë.',
+  'lumen.identityPacks.download': 'Shkarko paketën',
+  'lumen.identityPacks.downloadFailure':
+    'Paketa nuk u shkarkua. Provo përsëri.',
+  'lumen.identityPacks.draftSummary':
+    '{name} ({id}) përmban {count} përputhje titujsh.',
+  'lumen.identityPacks.empty': 'Nuk është publikuar asnjë paketë e përbashkët.',
+  'lumen.identityPacks.fileTooLarge': 'Paketa nuk duhet të kalojë 5 MiB.',
+  'lumen.identityPacks.help':
+    'Paketat e përbashkëta vlejnë për të gjitha llogaritë. Përputhja private e përdoruesit ka përparësi.',
+  'lumen.identityPacks.invalidFile':
+    'Zgjidh një skedar JSON të mbështetur për paketën e përputhjeve të titujve.',
+  'lumen.identityPacks.keep': 'Mbaje paketën e përbashkët',
+  'lumen.identityPacks.loading': 'Po ngarkohen paketat e përbashkëta…',
+  'lumen.identityPacks.packCount': '{id} · {count} përputhje titujsh',
+  'lumen.identityPacks.publish': 'Publiko paketën e përbashkët',
+  'lumen.identityPacks.publishFailure':
+    'Paketa nuk u publikua. Kontrollo skedarin dhe provo përsëri.',
+  'lumen.identityPacks.published':
+    'U publikua {name}. {total} përputhje gjithsej: {imported} të reja, {updated} të ndryshuara, {unchanged} të pandryshuara, {removed} të hequra.',
+  'lumen.identityPacks.readFailure': 'Skedari i zgjedhur nuk mund të lexohej.',
+  'lumen.identityPacks.replace': 'Zëvendëso paketën e përbashkët',
+  'lumen.identityPacks.replaceWarning':
+    'Publikimi zëvendëson të gjithë zërat e çdo pakete ekzistuese me këtë ID.',
+  'lumen.identityPacks.title': 'Përputhjet e përbashkëta të titujve te Zbulo',
+  'lumen.identityPacks.what': 'paketa të përbashkëta me përputhje titujsh',
+  'lumen.importMediaServerUsers.alreadyImported': 'Të importuar më parë',
+  'lumen.importMediaServerUsers.close': 'Mbyll importimin',
+  'lumen.importMediaServerUsers.confirmTitle': '{action}?',
+  'lumen.importMediaServerUsers.failure': 'Përdoruesit nuk u importuan.',
+  'lumen.importMediaServerUsers.goBack': 'Kthehu',
+  'lumen.importMediaServerUsers.importSelected':
+    'Importo përdoruesit e zgjedhur',
+  'lumen.importMediaServerUsers.imported':
+    'U importuan {added} dhe u përditësuan {refreshed}.',
+  'lumen.importMediaServerUsers.loading':
+    'Po ngarkohen përdoruesit e ofruesit…',
+  'lumen.importMediaServerUsers.noNewUsers':
+    'Nuk ka përdorues të rinj për të importuar.',
+  'lumen.importMediaServerUsers.selectedBody':
+    'Janë zgjedhur {count} nga {provider}.',
+  'lumen.importMediaServerUsers.sync': 'Sinkronizo përdoruesit ekzistues',
+  'lumen.importMediaServerUsers.syncBody':
+    'Përditëso llogaritë e lidhura të Plex dhe importo përdoruesit e Plex që tani i plotësojnë kushtet.',
+  'lumen.importMediaServerUsers.syncExisting':
+    'Sinkronizo përdoruesit ekzistues',
+  'lumen.importMediaServerUsers.title': 'Importo përdoruesit e {provider}',
+  'lumen.importMediaServerUsers.userGroup': 'përdoruesit e {provider}',
+  'lumen.importMediaServerUsers.what': 'përdoruesit e {provider}',
+  'lumen.indexerSearch.handoffUnconfirmed':
+    'Dërgimi te klienti nuk u konfirmua. Kontrollo klientin para se të kërkosh dhe të provosh përsëri.',
+  'lumen.indexerSearch.noCategories':
+    'Kjo llogari nuk ka qasje në asnjë kategori të aktivizuar të mediave.',
+  'lumen.indexerSearch.resultsFound': 'Rezultate nga Prowlarr: {count}.',
+  'lumen.issueReport.4k': '4K',
+  'lumen.issueReport.cancel': 'Anulo',
+  'lumen.issueReport.chooseEpisodes': 'Zgjidh episodet',
+  'lumen.issueReport.chooseScope':
+    'Zgjidh sezonet ose episodet ku shfaqet problemi.',
+  'lumen.issueReport.describe': 'Përshkruaj problemin',
+  'lumen.issueReport.description': 'Përshkrimi i problemit',
+  'lumen.issueReport.episode': 'Episodi {episode}',
+  'lumen.issueReport.episodes': 'episodet e sezonit',
+  'lumen.issueReport.hd': 'HD',
+  'lumen.issueReport.issueType': 'Lloji i problemit',
+  'lumen.issueReport.loadingEpisodes': 'Po ngarkohen episodet…',
+  'lumen.issueReport.media': 'Mediat',
+  'lumen.issueReport.myAccount': 'Llogaria ime',
+  'lumen.issueReport.noSeasons':
+    'Nuk ka sezone për të cilat mund të raportosh probleme në këtë cilësi.',
+  'lumen.issueReport.quality': 'Cilësia',
+  'lumen.issueReport.reason': 'Arsyeja',
+  'lumen.issueReport.reason.damaged_file': 'Skedar i dëmtuar ose i palexueshëm',
+  'lumen.issueReport.reason.incorrect_metadata':
+    'Titull ose të dhëna përshkruese të pasakta',
+  'lumen.issueReport.reason.missing_content': 'Mungon përmbajtja',
+  'lumen.issueReport.reason.missing_issue': 'Mungon një numër',
+  'lumen.issueReport.reason.other': 'Tjetër',
+  'lumen.issueReport.reason.wrong_edition': 'Botim ose variant i gabuar',
+  'lumen.issueReport.reason.wrong_issue': 'Numër ose datë e gabuar',
+  'lumen.issueReport.reportFor': 'Raporto në emër të',
+  'lumen.issueReport.reportIssue': 'Raporto një problem',
+  'lumen.issueReport.reporters': 'raportues',
+  'lumen.issueReport.search': 'Kërko',
+  'lumen.issueReport.searchUsers': 'Kërko përdorues',
+  'lumen.issueReport.season': 'Sezoni {season}',
+  'lumen.issueReport.submit': 'Dërgo raportin',
+  'lumen.issueReport.type.1': 'Video',
+  'lumen.issueReport.type.2': 'Audio',
+  'lumen.issueReport.type.3': 'Titrat',
+  'lumen.issueReport.type.4': 'Tjetër',
+  'lumen.issueReport.unconfirmed':
+    'Raporti nuk u konfirmua. Kontrollo te Problemet para se ta dërgosh përsëri.',
+  'lumen.issueReport.userName': 'Emri i përdoruesit',
+  'lumen.issueReport.wholeSeason': 'Përdor gjithë sezonin',
+  'lumen.issues.addComment': 'Shto koment',
+  'lumen.issues.album': 'Albumi',
+  'lumen.issues.allIssues': 'Të gjitha problemet',
+  'lumen.issues.anyAlbumType': 'Çdo lloj albumi',
+  'lumen.issues.backToIssues': 'Kthehu te problemet',
+  'lumen.issues.cancelEdit': 'Anulo ndryshimet',
+  'lumen.issues.comment': 'Koment',
+  'lumen.issues.deleteComment': 'Fshi komentin',
+  'lumen.issues.deleteCommentBody': 'Ky koment do të fshihet përgjithmonë.',
+  'lumen.issues.deleteCommentQuestion': 'Ta fshish këtë koment?',
+  'lumen.issues.deleteIssue': 'Fshi problemin',
+  'lumen.issues.deleteIssueBody':
+    'Raporti dhe diskutimi për të do të fshihen përgjithmonë.',
+  'lumen.issues.deleteIssueQuestion': 'Ta fshish këtë problem?',
+  'lumen.issues.discussion': 'Diskutimi për problemin',
+  'lumen.issues.editComment': 'Ndrysho komentin',
+  'lumen.issues.editDescription': 'Ndrysho përshkrimin',
+  'lumen.issues.editIssueDescription': 'Ndrysho përshkrimin e problemit',
+  'lumen.issues.ep': 'EP',
+  'lumen.issues.episode': 'Episodi {episode}',
+  'lumen.issues.episodesLoadError': 'Nuk u ngarkuan dot hollësitë e episodeve.',
+  'lumen.issues.retryEpisodes': 'Provo sërish',
+  'lumen.issues.loadingEpisodes': 'Po ngarkohen hollësitë e episodeve…',
+  'lumen.issues.untitledEpisode': 'Episod pa titull',
+  'lumen.issues.noEpisodeDetails': 'Nuk u gjet asnjë episod që përputhet.',
+  'lumen.issues.allSeasons': 'Të gjitha sezonet',
+  'lumen.issues.entireSeries': 'E gjithë seria',
+  'lumen.issues.episodes': 'Episodet {episodes}',
+  'lumen.issues.filter.filter': 'Statusi i problemit',
+  'lumen.issues.filter.issueType': 'Lloji i problemit',
+  'lumen.issues.filter.mediaType': 'Lloji i medias',
+  'lumen.issues.filter.sort': 'Rendit problemet',
+  'lumen.issues.filter.sortDirection': 'Drejtimi i renditjes',
+  'lumen.issues.filter.timeFrame': 'Raportuar brenda',
+  'lumen.issues.group.filters': 'Filtrat',
+  'lumen.issues.group.media': 'Filtrat e medias',
+  'lumen.issues.group.sort': 'Rendit sipas',
+  'lumen.issues.pinSaveFailed':
+    'Nuk u ruajt dot ky cilësim për shfaqjen e filtrit. Provo sërish.',
+  'lumen.issues.group.task': 'Filtrat e detyrave',
+  'lumen.issues.issue': 'Problem',
+  'lumen.issues.issues': 'Problemet',
+  'lumen.issues.loadFailed': 'Nuk u ngarkuan dot problemet',
+  'lumen.issues.detailLoadFailed': 'Nuk u ngarkua dot ky problem',
+  'lumen.issues.loading': 'Po ngarkohen problemet…',
+  'lumen.issues.loadingIssue': 'Po ngarkohet problemi…',
+  'lumen.issues.loadingTitle': 'Po ngarkohet titulli…',
+  'lumen.issues.runtimeMinutes': '{value} min',
+  'lumen.issues.pageCount': '{value} faqe',
+  'lumen.issues.issueCount': '{value} probleme',
+  'lumen.issues.hideDetails': 'Fshih hollësitë',
+  'lumen.issues.viewDetails': 'Shiko hollësitë',
+  'lumen.issues.issueDetails': 'Hollësitë e problemit',
+  'lumen.issues.media.album': 'Album',
+  'lumen.issues.media.book': 'Libër',
+  'lumen.issues.media.comic': 'Komik',
+  'lumen.issues.media.magazine': 'Revistë',
+  'lumen.issues.media.movie': 'Film',
+  'lumen.issues.media.series': 'Seri',
+  'lumen.issues.metadata.albumType': 'Lloji i albumit',
+  'lumen.issues.metadata.genre': 'Zhanri',
+  'lumen.issues.metadata.network': 'Rrjeti televiziv',
+  'lumen.issues.metadata.releaseYear': 'Viti i publikimit',
+  'lumen.issues.metadata.studio': 'Studioja',
+  'lumen.issues.nextPage': 'Faqja tjetër',
+  'lumen.issues.noMatches': 'Asnjë problem nuk përputhet me këtë pamje.',
+  'lumen.issues.notFound': 'Problemi nuk u gjet.',
+  'lumen.issues.open': 'Hap',
+  'lumen.issues.openMedia': 'Hap {media}',
+  'lumen.issues.option.filter.all': 'Të gjitha statuset',
+  'lumen.issues.option.filter.open': 'Të hapura',
+  'lumen.issues.option.filter.resolved': 'Të zgjidhura',
+  'lumen.issues.option.issueType.all': 'Të gjitha llojet e problemeve',
+  'lumen.issues.option.issueType.audio': 'Audio',
+  'lumen.issues.option.issueType.other': 'Tjetër',
+  'lumen.issues.option.issueType.subtitle': 'Titrat',
+  'lumen.issues.option.issueType.video': 'Video',
+  'lumen.issues.option.mediaType.all': 'Të gjitha mediat',
+  'lumen.issues.option.mediaType.book': 'Libra',
+  'lumen.issues.option.mediaType.comic': 'Komikë',
+  'lumen.issues.option.mediaType.magazine': 'Revista',
+  'lumen.issues.option.mediaType.movie': 'Filma',
+  'lumen.issues.option.mediaType.music': 'Muzikë',
+  'lumen.issues.option.mediaType.tv': 'Seri',
+  'lumen.issues.option.sort.all': 'Data e raportimit',
+  'lumen.issues.option.sort.modified': 'Përditësimi i fundit',
+  'lumen.issues.option.sort.status': 'Statusi',
+  'lumen.issues.option.sortDirection.all': 'Në rend zbritës',
+  'lumen.issues.option.sortDirection.asc': 'Në rend rritës',
+  'lumen.issues.option.timeFrame.14d': '14 ditë',
+  'lumen.issues.option.timeFrame.30d': '30 ditë',
+  'lumen.issues.option.timeFrame.6m': '6 muaj',
+  'lumen.issues.option.timeFrame.7d': '7 ditë',
+  'lumen.issues.option.timeFrame.all': 'Pa kufizim kohor',
+  'lumen.issues.page': 'Faqja {page}',
+  'lumen.issues.pages': 'Faqet e problemeve',
+  'lumen.issues.previousPage': 'Faqja e mëparshme',
+  'lumen.issues.reopenIssue': 'Rihap problemin',
+  'lumen.issues.reporter': 'Raportuar nga',
+  'lumen.issues.resolveIssue': 'Zgjidh problemin',
+  'lumen.issues.resolved': 'I zgjidhur',
+  'lumen.issues.saveEdit': 'Ruaj ndryshimin',
+  'lumen.issues.search': 'Kërko',
+  'lumen.issues.searchLabel': 'Kërko te problemet',
+  'lumen.issues.searchPlaceholder': 'Kërko te problemet',
+  'lumen.issues.season': 'Sezoni {season}',
+  'lumen.issues.single': 'I vetëm',
+  'lumen.issues.type.0': 'Problem',
+  'lumen.issues.type.1': 'Video',
+  'lumen.issues.type.2': 'Audio',
+  'lumen.issues.type.3': 'Titra',
+  'lumen.issues.type.4': 'Tjetër',
+  'lumen.issues.updateUnconfirmed':
+    'Përditësimi nuk u konfirmua. Kontrollo diskutimin para se të provosh përsëri.',
+  'lumen.issues.yearPlaceholder': 'YYYY ose before-1970',
+  'lumen.keywordResults.empty':
+    'Nuk u gjet asnjë etiketë tematike që përputhet.',
+  'lumen.keywordResults.loading': 'Po kërkohen etiketa tematike…',
+  'lumen.keywordResults.next': 'Faqja tjetër e etiketave',
+  'lumen.keywordResults.page': 'Faqja {page} e etiketave',
+  'lumen.keywordResults.pageTotal': ' nga {total}',
+  'lumen.keywordResults.pages': 'Faqet e etiketave tematike',
+  'lumen.keywordResults.previous': 'Faqja e mëparshme e etiketave',
+  'lumen.keywordResults.results': 'Rezultatet për etiketat tematike',
+  'lumen.keywordResults.what': 'etiketa tematike',
+  'lumen.login.back': 'Kthehu',
+  'lumen.login.cancel': 'Anulo',
+  'lumen.login.companion': 'Aplikacioni shoqërues i Lumen',
+  'lumen.login.continueLink': 'Vazhdo me lidhjen e hyrjes',
+  'lumen.login.continueServer': 'Vazhdo me {serverName}',
+  'lumen.login.disabled': 'Hyrja është çaktivizuar. Kontakto administratorin.',
+  'lumen.login.email': 'Email',
+  'lumen.login.errorConnection':
+    'Nuk u arrit lidhja me {serverName}. Provo përsëri pas pak.',
+  'lumen.login.errorCredentials':
+    'Emri i përdoruesit ose fjalëkalimi nuk është i saktë.',
+  'lumen.login.errorEmail': 'Shkruaj një adresë të vlefshme emaili.',
+  'lumen.login.errorNoAccess':
+    'Kjo llogari nuk ka ende qasje. Kërkoji personit që administron këtë server të të shtojë.',
+  'lumen.login.errorTooMany':
+    'Shumë përpjekje për të hyrë. Prit disa minuta dhe provo përsëri.',
+  'lumen.login.errorUnknown': 'Pati një problem gjatë hyrjes. Provo përsëri.',
+  'lumen.login.familySubtitle':
+    'Përdor emrin e përdoruesit dhe fjalëkalimin me të cilët hyn për të parë përmbajtje.',
+  'lumen.login.forgotPassword': 'Ke harruar fjalëkalimin?',
+  'lumen.login.included': 'Lumen përfshihet në SeerrNG',
+  'lumen.login.moreOptions': 'Më shumë mënyra për t’u identifikuar',
+  'lumen.login.oidcCallbackFailure':
+    'Identifikimi me OpenID Connect nuk u përfundua. Fillo nga e para.',
+  'lumen.login.oidcStartFailure':
+    'Identifikimi me OpenID Connect nuk mund të niste. Kontrollo konfigurimin e ofruesit dhe URL-në e aplikacionit SeerrNG.',
+  'lumen.login.openFullSeerr': 'Hap ndërfaqen e plotë të SeerrNG',
+  'lumen.login.password': 'Fjalëkalimi',
+  'lumen.login.plexLoading': 'Po përfundon identifikimi me Plex…',
+  'lumen.login.quickGettingCode': 'Po merret kodi…',
+  'lumen.login.quickInstructions':
+    'Në {serverName}, hap Cilësimet → Quick Connect dhe fut këtë kod.',
+  'lumen.login.quickWaiting': 'Në pritje të miratimit…',
+  'lumen.login.retry': 'Provo sërish',
+  'lumen.login.serverSubtitle':
+    'Përdor të njëjtën llogari që përdor për {serverName}.',
+  'lumen.login.serverUnreachable':
+    'Nuk mund të lidhemi me serverin. Kontrollo lidhjen dhe provo sërish.',
+  'lumen.login.serverUsername': 'Emri i përdoruesit në {serverName}',
+  'lumen.login.signIn': 'Identifikohu',
+  'lumen.login.signInProvider': 'Identifikohu me {providerName}',
+  'lumen.login.signInServer': 'Identifikohu me {serverName}',
+  'lumen.login.signInWithCode': 'Identifikohu me kod',
+  'lumen.login.titleBooks': 'Identifikohu për të kërkuar filma, seri dhe libra',
+  'lumen.login.titleVideo': 'Identifikohu për të kërkuar filma dhe seri',
+  'lumen.login.useEmailInstead': 'Përdor emailin dhe fjalëkalimin',
+  'lumen.login.useQuickConnect': 'Përdor Quick Connect',
+  'lumen.login.useServerInstead': 'Përdor llogarinë tënde në {serverName}',
+  'lumen.login.username': 'Emri i përdoruesit',
+  'lumen.magazineRequest.alreadyAvailable': 'Tashmë në bibliotekë',
+  'lumen.magazineRequest.alreadyRequested': 'Kjo revistë është kërkuar tashmë',
+  'lumen.magazineRequest.approval': 'Miratimi',
+  'lumen.magazineRequest.approvalRequired': 'Kërkon miratim',
+  'lumen.magazineRequest.autoApproved': 'Miratuar automatikisht',
+  'lumen.magazineRequest.backendFailure': 'Kërkesa për revistën dështoi.',
+  'lumen.magazineRequest.blocklisted':
+    'Kjo revistë është në listën e bllokimit',
+  'lumen.magazineRequest.cancel': 'Anulo',
+  'lumen.magazineRequest.defaultService': 'Parazgjedhja ({name})',
+  'lumen.magazineRequest.latestIssue': 'Numri më i fundit',
+  'lumen.magazineRequest.noService':
+    'Nuk është konfiguruar asnjë shërbim për revistat. Nuk mund të kërkosh revista.',
+  'lumen.magazineRequest.notAvailable': 'Nuk disponohet',
+  'lumen.magazineRequest.quotaPeriod': 'Periudha e kuotës: {days} ditë.',
+  'lumen.magazineRequest.quotaReached':
+    'Është arritur kuota e kërkesave për revista.',
+  'lumen.magazineRequest.quotaRemaining':
+    'Kërkesa të mbetura për revista: {remaining} nga {limit}.',
+  'lumen.magazineRequest.ready': 'Gati për t’u kërkuar',
+  'lumen.magazineRequest.recheckQuota': 'Kontrollo kuotën sërish',
+  'lumen.magazineRequest.requestFailure': 'Kërkesa dështoi',
+  'lumen.magazineRequest.requested': 'Revista u kërkua',
+  'lumen.magazineRequest.send': 'Dërgo kërkesën',
+  'lumen.magazineRequest.service': 'Shërbimi',
+  'lumen.magazineRequest.status': 'Statusi',
+  'lumen.magazineRequest.title': 'Kërko revistën',
+  'lumen.magazineRequest.unavailable': 'Kjo revistë nuk mund të kërkohet',
+  'lumen.managedEpisodeQueue.confirmBody':
+    'Ky cilësim vlen për kërkesat interaktive për seri, si ato ekzistuese, ashtu edhe ato të ardhshme. Episodet e kërkuara më parë mbeten në radhë.',
+  'lumen.managedEpisodeQueue.confirmTitle':
+    'Të ruhet cilësimi i parazgjedhur i radhës së episodeve për {name}?',
+  'lumen.managedEpisodeQueue.episodesAhead': 'Episode përpara',
+  'lumen.managedEpisodeQueue.goBack': 'Kthehu',
+  'lumen.managedEpisodeQueue.loading': 'Po ngarkohet radha e episodeve…',
+  'lumen.managedEpisodeQueue.off': 'Joaktiv',
+  'lumen.managedEpisodeQueue.saveDefault': 'Ruaj parazgjedhjen',
+  'lumen.managedEpisodeQueue.saveFailure':
+    'Nuk u ruajt cilësimi i parazgjedhur i radhës së episodeve.',
+  'lumen.managedEpisodeQueue.saved':
+    'Cilësimi i parazgjedhur i radhës së episodeve u ruajt.',
+  'lumen.managedEpisodeQueue.title':
+    'Cilësimi i parazgjedhur i radhës së episodeve',
+  'lumen.managedLinkedAccounts.confirm': 'Shkëput llogarinë',
+  'lumen.managedLinkedAccounts.confirmBody':
+    'Kjo heq nga kjo llogari mënyrën e lidhur të hyrjes.',
+  'lumen.managedLinkedAccounts.confirmTitle': 'Të shkëputet {name}?',
+  'lumen.managedLinkedAccounts.empty': 'Nuk ka llogari të lidhura.',
+  'lumen.managedLinkedAccounts.goBack': 'Kthehu',
+  'lumen.managedLinkedAccounts.loading': 'Po ngarkohen llogaritë e lidhura…',
+  'lumen.managedLinkedAccounts.passwordStatus': 'statusi i fjalëkalimit',
+  'lumen.managedLinkedAccounts.unlink': 'Shkëput {name}',
+  'lumen.managedLinkedAccounts.unlinkFailure': 'Llogaria nuk u shkëput.',
+  'lumen.managedLinkedAccounts.unlinked': 'Llogaria u shkëput.',
+  'lumen.managedLinkedAccounts.what': 'llogaritë e lidhura',
+  'lumen.managedLoginLinks.copied': 'Lidhja e hyrjes u kopjua.',
+  'lumen.managedLoginLinks.copy': 'Kopjo lidhjen',
+  'lumen.managedLoginLinks.copyFallback':
+    'Përzgjidhe dhe kopjoje lidhjen nga fusha.',
+  'lumen.managedLoginLinks.create': 'Krijo lidhje hyrjeje',
+  'lumen.managedLoginLinks.description':
+    'Çdo lidhje skadon pas 30 minutash ose pas përdorimit të parë.',
+  'lumen.managedLoginLinks.empty': 'Ende nuk ka lidhje hyrjeje.',
+  'lumen.managedLoginLinks.expires': 'Skadon më {date}',
+  'lumen.managedLoginLinks.loading': 'Po ngarkohen lidhjet e hyrjes…',
+  'lumen.managedLoginLinks.newLink': 'Lidhje e re hyrjeje',
+  'lumen.managedLoginLinks.revoke': 'Çaktivizo lidhjen',
+  'lumen.managedLoginLinks.revoked': 'Lidhja e hyrjes u çaktivizua.',
+  'lumen.managedLoginLinks.status.active': 'Aktive',
+  'lumen.managedLoginLinks.status.expired': 'Ka skaduar',
+  'lumen.managedLoginLinks.status.revoked': 'Revokuar',
+  'lumen.managedLoginLinks.status.used': 'Përdorur',
+  'lumen.managedLoginLinks.title': 'Lidhje hyrjeje njëpërdorimëshe',
+  'lumen.managedLoginLinks.updateFailure':
+    'Nuk u përditësuan dot lidhjet e hyrjes.',
+  'lumen.managedLoginLinks.what': 'lidhjet e hyrjes',
+  'lumen.managedMaturity.description':
+    'Kufizimi zbatohet gjatë shfletimit dhe kur bëhen kërkesa. Kur caktohet një kufi, bllokohen titujt pa klasifikim të njohur sipas sistemit amerikan.',
+  'lumen.managedMaturity.loading':
+    'Po ngarkohen kufijtë e klasifikimit sipas moshës…',
+  'lumen.managedMaturity.movieMaturityRatingLimit':
+    'Kufiri i klasifikimit për filmat',
+  'lumen.managedMaturity.noLimit': 'Pa kufi',
+  'lumen.managedMaturity.save': 'Ruaj kufijtë e klasifikimit',
+  'lumen.managedMaturity.saveFailure':
+    'Nuk u ruajtën dot kufijtë e klasifikimit.',
+  'lumen.managedMaturity.saved': 'Kufijtë e klasifikimit u ruajtën.',
+  'lumen.managedMaturity.tvMaturityRatingLimit':
+    'Kufiri i klasifikimit për seritë',
+  'lumen.managedMaturity.what': 'kufijtë e klasifikimit sipas moshës',
+  'lumen.managedMediaCategories.accountOverrides':
+    'Po përdoren cilësimet e posaçme të llogarisë.',
+  'lumen.managedMediaCategories.confirmFailure':
+    'Nuk u konfirmuan dot cilësimet e ruajtura. Kontrollo vlerat aktuale dhe provo sërish.',
+  'lumen.managedMediaCategories.hide': 'Fshih',
+  'lumen.managedMediaCategories.indexerDetails': 'Hollësitë e indeksuesit',
+  'lumen.managedMediaCategories.indexerDisabled':
+    'Shfaqja e hollësive të indeksuesit është çaktivizuar nga serveri.',
+  'lumen.managedMediaCategories.indexerFailure':
+    'Nuk u ruajt dot cilësimi për shfaqjen e indeksuesit.',
+  'lumen.managedMediaCategories.indexerSaved':
+    'Cilësimi për shfaqjen e indeksuesit u ruajt.',
+  'lumen.managedMediaCategories.loading': 'Po ngarkohen kategoritë e mediave…',
+  'lumen.managedMediaCategories.restore':
+    'Rikthe cilësimet e parazgjedhura të serverit',
+  'lumen.managedMediaCategories.retry': 'Provo sërish',
+  'lumen.managedMediaCategories.save': 'Ruaj kategoritë',
+  'lumen.managedMediaCategories.saveFailure':
+    'Nuk u ruajtën dot kategoritë e mediave.',
+  'lumen.managedMediaCategories.saved': 'Kategoritë e mediave u ruajtën.',
+  'lumen.managedMediaCategories.serverDefaults':
+    'Po përdoren cilësimet e parazgjedhura të serverit.',
+  'lumen.managedMediaCategories.show': 'Shfaq',
+  'lumen.managedMediaCategories.useDefault': 'Përdor parazgjedhjen e serverit',
+  'lumen.managedMediaCategories.what': 'kategoritë e mediave',
+  'lumen.managedPassword.confirmPassword': 'Konfirmo fjalëkalimin e ri lokal',
+  'lumen.managedPassword.description':
+    'Cakto një fjalëkalim të ri për hyrjen lokale të {name} në SeerrNG.',
+  'lumen.managedPassword.mismatch':
+    'Shkruaj të njëjtin fjalëkalim në të dyja fushat, me të paktën 8 karaktere.',
+  'lumen.managedPassword.newPassword': 'Fjalëkalimi i ri lokal',
+  'lumen.managedPassword.save': 'Ruaj fjalëkalimin lokal',
+  'lumen.managedPassword.saveFailure': 'Nuk u ruajt dot fjalëkalimi lokal.',
+  'lumen.managedPassword.saved': 'Fjalëkalimi lokal u ruajt.',
+  'lumen.managedQuotas.allTime': 'për gjithë periudhën',
+  'lumen.managedQuotas.bothValues':
+    'Vendos të dyja vlerat ose lëri të dyja bosh për të përdorur parazgjedhjen e serverit.',
+  'lumen.managedQuotas.category.book': 'Libra',
+  'lumen.managedQuotas.category.comic': 'Komikë',
+  'lumen.managedQuotas.category.magazine': 'Revista',
+  'lumen.managedQuotas.category.movie': 'Filma',
+  'lumen.managedQuotas.category.music': 'Muzikë',
+  'lumen.managedQuotas.category.software': 'Programe',
+  'lumen.managedQuotas.category.tv': 'Seri',
+  'lumen.managedQuotas.confirmFailure':
+    'Kuota e ruajtur e kërkesave nuk u konfirmua. Kontrollo vlerat aktuale dhe provo përsëri.',
+  'lumen.managedQuotas.days': 'Kohëzgjatja e kuotës (ditë)',
+  'lumen.managedQuotas.description':
+    'Lëri të dyja fushat bosh për të përdorur parazgjedhjen e serverit.',
+  'lumen.managedQuotas.limit': 'Kufiri i kërkesave',
+  'lumen.managedQuotas.loading': 'Po ngarkohen kuotat e kërkesave…',
+  'lumen.managedQuotas.mediaType': 'Lloji i medias',
+  'lumen.managedQuotas.perDay': 'për {count} ditë',
+  'lumen.managedQuotas.perDays': 'për {count} ditë',
+  'lumen.managedQuotas.requestWindow': '{count} kërkesë {window}',
+  'lumen.managedQuotas.requestsWindow': '{count} kërkesa {window}',
+  'lumen.managedQuotas.save': 'Ruaj kuotën',
+  'lumen.managedQuotas.saveFailure': 'Kuota e kërkesave nuk u ruajt.',
+  'lumen.managedQuotas.saved': 'Kuota e kërkesave u ruajt.',
+  'lumen.managedQuotas.serverDefault': 'Parazgjedhja e serverit: {value}',
+  'lumen.managedQuotas.unlimited': 'kërkesa pa kufi',
+  'lumen.managedQuotas.what': 'kuotat e kërkesave',
+  'lumen.managedTvAccess.everyone': 'Aktive për të gjithë',
+  'lumen.managedTvAccess.loading': 'Po ngarkohet leja për të kërkuar seri…',
+  'lumen.managedTvAccess.refresh': 'Rifresko lejen',
+  'lumen.managedTvAccess.requested': 'Kërkuar më {date}',
+  'lumen.managedTvAccess.review': 'Shqyrto kërkesat për leje për seri',
+  'lumen.managedTvAccess.status.approved': 'Miratuar · joaktive',
+  'lumen.managedTvAccess.status.denied': 'Kërkesa u refuzua',
+  'lumen.managedTvAccess.status.enabled': 'Aktive për këtë llogari',
+  'lumen.managedTvAccess.status.off': 'Kërkohet miratim',
+  'lumen.managedTvAccess.status.pending': 'Në pritje të miratimit',
+  'lumen.managedTvAccess.title': 'Leja për të kërkuar seri',
+  'lumen.me.accountSettings': 'Cilësimet e llogarisë',
+  'lumen.me.appearance': 'Pamja',
+  'lumen.me.darkDefault': 'Tema e errët është e parazgjedhur',
+  'lumen.me.discoverRows': 'Rreshtat te Zbulo',
+  'lumen.me.fullSeerrNG': 'SeerrNG i plotë',
+  'lumen.me.mediaServer': 'Serveri i mediave: {name}',
+  'lumen.me.mediaServerAdmin':
+    'Përcaktuar nga administratori yt në lumen-config.json',
+  'lumen.me.mediaServerFollows':
+    'Përdor cilësimin e serverit të mediave nga SeerrNG',
+  'lumen.me.more': 'Më shumë',
+  'lumen.me.myProfile': 'Profili im',
+  'lumen.me.narratorHelp':
+    'Kur është çaktivizuar: një buton i vetëm «Kërko» për regjistrimin më të mirë të disponueshëm',
+  'lumen.me.narratorTitle': 'Zgjidh rrëfimtarët e librave audio',
+  'lumen.me.open': 'Hap',
+  'lumen.me.openLink': 'Hap {resource}',
+  'lumen.me.preferencesSaveFailure':
+    'Preferencat e Lumen nuk u sinkronizuan me llogarinë tënde.',
+  'lumen.me.quickRequestHover':
+    'Kur kalon kursorin mbi një poster, shfaqet butoni «Kërko» pa e hapur posterin',
+  'lumen.me.quickRequestTitle': 'Kërkesë e shpejtë nga posteri',
+  'lumen.me.quickRequestTouch':
+    'Prek + në çdo poster për ta kërkuar titullin pa hapur posterin',
+  'lumen.me.releaseCalendar': 'Kalendari i publikimeve',
+  'lumen.me.requestOptionsHelp':
+    'Kur është çaktivizuar: butonat «Kërko» në postera përdorin serverin, cilësinë dhe dosjen e parazgjedhur',
+  'lumen.me.requestOptionsTitle':
+    'Zgjidh serverin dhe dosjen për kërkesat e shpejta',
+  'lumen.me.requesting': 'Dërgimi i kërkesave',
+  'lumen.me.reset': 'Rivendos',
+  'lumen.me.resetDefaults': 'Rikthe cilësimet e parazgjedhura',
+  'lumen.me.resetDefaultsQuestion': 'Të rikthehen vlerat fillestare?',
+  'lumen.me.retry': 'Provo përsëri',
+  'lumen.me.row.audiobooks': 'Libra audio të njohur',
+  'lumen.me.row.books': 'Libra të njohur',
+  'lumen.me.row.comingSoon': 'Së shpejti',
+  'lumen.me.row.genres': 'Shfleto sipas zhanrit',
+  'lumen.me.row.hero': 'Të njohura tani',
+  'lumen.me.row.newOnServer': 'Të reja në {server}',
+  'lumen.me.row.popularSeries': 'Seri të njohura',
+  'lumen.me.row.trendingMovies': 'Filma në trend',
+  'lumen.me.setByAdmin': 'Përcaktuar nga administratori yt',
+  'lumen.admin.animeShortcut': 'Ofro kategorinë «Anime» te «Seri»',
+  'lumen.admin.animeShortcutHelp':
+    'Anëtarët mund ta fshehin këtë shkurtore te «Ti». Kjo nuk ndryshon qasjen te titujt.',
+  'lumen.me.showAnime': 'Shfaq kategorinë «Anime» te «Seri»',
+  'lumen.me.showBooksHelp':
+    'Kur është çaktivizuar: Lumen shfaq vetëm filma dhe seri',
+  'lumen.me.showBooksTitle': 'Shfaq libra dhe libra audio',
+  'lumen.me.signOut': 'Dil',
+  'lumen.me.signOutFailure': 'Nuk u mbyll sesioni. Provo përsëri.',
+  'lumen.me.signedInTo': 'Me sesion aktiv në SeerrNG',
+  'lumen.me.theme': 'Tema',
+  'lumen.me.theme.dark': 'E errët',
+  'lumen.me.theme.light': 'E çelët',
+  'lumen.me.theme.system': 'Sipas pajisjes',
+  'lumen.me.wholeSeriesHelp':
+    'Kur është çaktivizuar: zgjidh vetë sezonet çdo herë',
+  'lumen.me.wholeSeriesTitle': 'Kërko të gjithë serinë si parazgjedhje',
+  'lumen.mediaCategory.sports': 'Sporte',
+  'lumen.mediaServerConnection.analyzePlayback':
+    'Analizo mediat gjatë luajtjes',
+  'lumen.mediaServerConnection.bridgeFailed':
+    'Nuk u ndryshua hyrja përmes urës. Kontrollo që Jellyfin të jetë i lidhur dhe që hyrja përmes serverit të mediave të jetë e aktivizuar.',
+  'lumen.mediaServerConnection.bridgeSaved':
+    'Cilësimet e hyrjes përmes urës u ruajtën.',
+  'lumen.mediaServerConnection.chooseConnection': 'Zgjidh një lidhje',
+  'lumen.mediaServerConnection.connection': 'Lidhja me {provider}',
+  'lumen.mediaServerConnection.confirmFailure':
+    'Nuk u konfirmuan cilësimet e ruajtura të lidhjes.',
+  'lumen.mediaServerConnection.discover': 'Zbulo serverët Plex',
+  'lumen.mediaServerConnection.discoverFailed':
+    'Nuk u arrit të zbuloheshin serverët Plex. Provo përsëri ose shkruaj adresën manualisht.',
+  'lumen.mediaServerConnection.discoveredConnection':
+    'Lidhje e zbuluar me Plex',
+  'lumen.mediaServerConnection.enableBridge':
+    'Aktivizo hyrjen përmes urës së Jellyfin',
+  'lumen.mediaServerConnection.enterAddress':
+    'Shkruaj adresën manualisht ose provo përsëri të zbulosh serverët.',
+  'lumen.mediaServerConnection.field.apiKey': 'Çelësi API i serverit',
+  'lumen.mediaServerConnection.field.externalHostname':
+    'URL-ja e jashtme e serverit',
+  'lumen.mediaServerConnection.field.ip': 'Emri i hostit të serverit',
+  'lumen.mediaServerConnection.field.jellyfinForgotPasswordUrl':
+    'URL-ja për rivendosjen e fjalëkalimit',
+  'lumen.mediaServerConnection.field.port': 'Porta e serverit',
+  'lumen.mediaServerConnection.field.urlBase': 'Shtegu bazë i serverit',
+  'lumen.mediaServerConnection.field.webAppUrl':
+    'URL-ja e aplikacionit ueb të Plex',
+  'lumen.mediaServerConnection.local': 'Lokale',
+  'lumen.mediaServerConnection.noServers': 'Nuk u gjet asnjë server Plex.',
+  'lumen.mediaServerConnection.recommended': 'E rekomanduar',
+  'lumen.mediaServerConnection.remote': 'Në distancë',
+  'lumen.mediaServerConnection.saveConnection': 'Ruaj lidhjen me {provider}',
+  'lumen.mediaServerConnection.saveFailed':
+    'Nuk u ruajt lidhja me {provider}. Kontrollo adresën dhe kredencialet, pastaj provo përsëri.',
+  'lumen.mediaServerConnection.saved': 'Cilësimet e lidhjes u ruajtën.',
+  'lumen.mediaServerConnection.savedKey': 'Çelësi i ruajtur',
+  'lumen.mediaServerConnection.tautulliField.apiKey': 'Çelësi API i Tautulli',
+  'lumen.mediaServerConnection.tautulliField.externalHostname':
+    'URL-ja e jashtme e Tautulli',
+  'lumen.mediaServerConnection.tautulliField.ip': 'Emri i hostit të Tautulli',
+  'lumen.mediaServerConnection.tautulliField.port': 'Porta e Tautulli',
+  'lumen.mediaServerConnection.tautulliField.urlBase': 'Shtegu bazë i Tautulli',
+  'lumen.mediaServerConnection.unreachable':
+    'Asnjë nga lidhjet e zbuluara me Plex nuk është e arritshme.',
+  'lumen.mediaServerConnection.unreachableShort': 'E paarritshme',
+  'lumen.mediaServerConnection.useHttps': 'Përdor HTTPS',
+  'lumen.mediaServerConnection.useHttpsTautulli': 'Përdor HTTPS për Tautulli',
+  'lumen.metadata.bookshelfCatalog': 'Katalogu i librave',
+  'lumen.metadata.bookshelfCatalogHelp':
+    'Qasja në Hardcover konfigurohet në serverin e lidhur BookshelfNG ose rreading-glasses. Shërbimet e përbashkëta të hostuara i menaxhojnë vetë kredencialet për shërbimet burimore.',
+  'lumen.metadata.connected': 'E lidhur',
+  'lumen.metadata.credentials': 'Kredencialet për metadatat',
+  'lumen.metadata.credentialsSaveFailed':
+    'Nuk u ruajtën kredencialet për metadatat.',
+  'lumen.metadata.credentialsSaved': 'Kredencialet për metadatat u ruajtën.',
+  'lumen.metadata.failed': 'Dështoi',
+  'lumen.metadata.field.anime': 'Ofruesi i metadatave për anime',
+  'lumen.metadata.field.bookCatalogProvider': 'Katalogu kryesor i librave',
+  'lumen.metadata.field.languages': 'Gjuhët e lejuara për librat',
+  'lumen.metadata.field.maxConcurrentRequests':
+    'Numri maksimal i kërkesave njëkohësisht',
+  'lumen.metadata.field.maxRequestsPerSecond':
+    'Numri maksimal i kërkesave në sekondë',
+  'lumen.metadata.field.tv': 'Ofruesi i metadatave për TV',
+  'lumen.metadata.invalidValues':
+    'Vendos vlera brenda kufijve të lejuar ose përdor formatin e kërkuar për gjuhët.',
+  'lumen.metadata.loadingCredentials': 'Po ngarkohen kredencialet…',
+  'lumen.metadata.notTested': 'Nuk është testuar',
+  'lumen.metadata.providers': 'Ofruesit',
+  'lumen.metadata.removeSaved': 'Hiq kredencialin e ruajtur',
+  'lumen.metadata.save': 'Ruaj',
+  'lumen.metadata.saveCredentials': 'Ruaj kredencialet e metadatave',
+  'lumen.metadata.saveFailed': 'Cilësimet e metadatave nuk u ruajtën.',
+  'lumen.metadata.confirmFailed':
+    'Nuk u konfirmuan dot cilësimet e ruajtura të metadatave.',
+  'lumen.metadata.saved': 'Cilësimet u ruajtën.',
+  'lumen.metadata.savedCredential': 'Kredencial i ruajtur',
+  'lumen.metadata.section.books': 'Kufizimet gjuhësore për librat',
+  'lumen.metadata.section.music': 'Metadatat e muzikës',
+  'lumen.metadata.section.video': 'TV dhe anime',
+  'lumen.metadata.test': 'Testo',
+  'lumen.metadata.testFailed': 'Nuk u testuan dot ofruesit e metadatave.',
+  'lumen.metadata.title': 'Ofruesit e metadatave',
+  'lumen.metadata.help.video': 'Zgjidh ofruesin e metadatave për TV dhe anime.',
+  'lumen.metadata.help.music':
+    'Cakto kufijtë e kërkesave për Cover Art Archive dhe testo të dy ofruesit e muzikës.',
+  'lumen.metadata.help.books':
+    'Vendos deri në 50 kode gjuhësh me nga tri shkronja, të ndara me presje, si eng, fre ose ger. Lëre fushën bosh për të lejuar të gjitha gjuhët. Kur ka kufizime gjuhësore, kërkesat kërkojnë një botim të verifikuar në një gjuhë të lejuar.',
+  'lumen.metadata.credential.comicVineApiKey': 'Çelësi API i ComicVine',
+  'lumen.metadata.credential.metronToken': 'Tokeni API i Metron',
+  'lumen.metadata.credential.googleBooksApiKey': 'Çelësi API i Google Books',
+  'lumen.metadata.credential.youtubeApiKey': 'Çelësi i YouTube Data API',
+  'lumen.metadata.loadingSettings': 'Po ngarkohen cilësimet…',
+  'lumen.metadata.loadFailedTitle': 'Cilësimet e metadatave nuk u ngarkuan.',
+  'lumen.metadata.credentialsLoadFailedTitle':
+    'Kredencialet e metadatave nuk u ngarkuan.',
+  'lumen.migration.addServiceFirst':
+    'Shto një shërbim BookshelfNG te cilësimet e shërbimeve të SeerrNG për të zhvendosur bibliotekën e tij.',
+  'lumen.migration.allCurrentFolders': 'Të gjitha dosjet aktuale',
+  'lumen.migration.alreadyAtDestination': 'Tashmë në destinacion',
+  'lumen.migration.audiobooks': 'Libra audio',
+  'lumen.migration.authorFileCounts':
+    '{media} skedarë mediatikë · {sidecars} skedarë shoqërues · {missing} mungojnë',
+  'lumen.migration.authorPages': 'Faqet e autorëve',
+  'lumen.migration.authors': 'Autorët',
+  'lumen.migration.availableSpace': 'Hapësirë e lirë: {space}.',
+  'lumen.migration.books': 'Libra',
+  'lumen.migration.bookshelfLibrary': 'Biblioteka e Bookshelf',
+  'lumen.migration.bookshelfService': 'Shërbimi Bookshelf',
+  'lumen.migration.bookshelfServices': 'Shërbimet Bookshelf',
+  'lumen.migration.cannotStart':
+    'Zhvendosja e paraqitur në këtë pamje paraprake nuk mund të nisë. Shqyrto konfliktet dhe paralajmërimet e raportuara.',
+  'lumen.migration.chooseRootFolder': 'Zgjidh një dosje rrënjë',
+  'lumen.migration.clearSelection': 'Hiq përzgjedhjen',
+  'lumen.migration.confirmMove':
+    'E shqyrtova këtë pamje paraprake dhe dua që BookshelfNG t’i zhvendosë këta skedarë.',
+  'lumen.migration.conflict': 'Konflikt: {message}',
+  'lumen.migration.contacting': 'Po lidhemi me BookshelfNG…',
+  'lumen.migration.currentFolder': 'Dosja aktuale',
+  'lumen.migration.description':
+    'Zhvendos skedarë librash ose librash audio nga një dosje rrënjë në tjetrën brenda së njëjtës bazë të dhënash të BookshelfNG. Para se të konfirmosh zhvendosjen, pamja paraprake kontrollon skedarët, konfliktet dhe hapësirën në disk.',
+  'lumen.migration.destinationRootFolder': 'Dosja rrënjë e destinacionit',
+  'lumen.migration.filterAuthors': 'Filtro autorët',
+  'lumen.migration.libraryLoadFailed': 'Biblioteka e Bookshelf nuk u ngarkua',
+  'lumen.migration.libraryLoading': 'Po ngarkohet biblioteka e Bookshelf…',
+  'lumen.migration.mediaFormat': 'Formati i medias',
+  'lumen.migration.movePreview': 'Pamja paraprake e zhvendosjes',
+  'lumen.migration.moveStatus': 'Zhvendosja {id}: {status}',
+  'lumen.migration.nextPage': 'Faqja tjetër',
+  'lumen.migration.noAuthorsMatch': 'Asnjë autor nuk përputhet me këta filtra.',
+  'lumen.migration.noIndividualFiles':
+    'BookshelfNG nuk i përfshiu skedarët veçmas.',
+  'lumen.migration.pageOf': 'Faqja {page} nga {total}',
+  'lumen.migration.previewCounts':
+    '{authors} autorë · {media} skedarë media · {sidecars} skedarë shoqërues · {missing} skedarë që mungojnë dhe do të anashkalohen',
+  'lumen.migration.previewFailed':
+    'Nuk u krijua pamja paraprake e zhvendosjes.',
+  'lumen.migration.previewMove': 'Shiko paraprakisht',
+  'lumen.migration.previousPage': 'Faqja e mëparshme',
+  'lumen.migration.registeredFiles': '{count} skedarë të regjistruar',
+  'lumen.migration.requiredSpace': 'Hapësira e nevojshme për kopjim: {space}.',
+  'lumen.migration.retry': 'Provo përsëri',
+  'lumen.migration.reviewAuthorsFiles': 'Shqyrto autorët dhe skedarët',
+  'lumen.migration.selectAuthor': 'Zgjidh {name}',
+  'lumen.migration.selectMatchingAuthors': 'Zgjidh autorët që përputhen',
+  'lumen.migration.selectedAuthors':
+    'Autorë të përzgjedhur: {count}. Çdo grup mund të përfshijë deri në 1 000 autorë.',
+  'lumen.migration.servicesLoadFailed': 'Shërbimet Bookshelf nuk u ngarkuan',
+  'lumen.migration.servicesLoading': 'Po ngarkohen shërbimet Bookshelf…',
+  'lumen.migration.spaceUnavailable':
+    'Nuk u përcaktua hapësira e lirë në destinacion.',
+  'lumen.migration.startFailed':
+    'Zhvendosja nuk nisi. Kontrollo BookshelfNG para se të kërkosh një pamje të re paraprake.',
+  'lumen.migration.startMove': 'Fillo zhvendosjen',
+  'lumen.migration.statusRefreshFailed':
+    'Statusi nuk u rifreskua. BookshelfNG mund të jetë ende duke zhvendosur skedarët.',
+  'lumen.migration.title': 'Ndryshimi i shtegut të bibliotekës në Bookshelf',
+  'lumen.migration.tooManyAuthors':
+    'BookshelfNG ktheu 10 000 autorët e parë. Ngushto listën para se të zgjedhësh një grup.',
+  'lumen.migration.warning': 'Paralajmërim: {message}',
+  'lumen.movie.action.request': 'Kërko',
+  'lumen.movie.action.request4k': 'Kërko në 4K',
+  'lumen.movie.action.request4kApproval': 'Kërko miratim për 4K',
+  'lumen.movie.3d.available': '3D në bibliotekë',
+  'lumen.movie.3d.downloading': 'Versioni 3D po shkarkohet',
+  'lumen.movie.3d.request': 'Kërko në 3D',
+  'lumen.movie.3d.requested': 'Versioni 3D është kërkuar',
+  'lumen.movie.3d.sent': 'Kërkesa për 3D u dërgua',
+  'lumen.movie.action.requestApproval': 'Kërko miratim',
+  'lumen.movie.action.requestOnRelease': 'Kërko · shkarkohet sapo të dalë',
+  'lumen.movie.fact.budget': 'Buxheti',
+  'lumen.movie.fact.collection': 'Koleksioni',
+  'lumen.movie.fact.director': 'Regjia',
+  'lumen.movie.fact.notYet': 'Ende jo',
+  'lumen.movie.fact.originalLanguage': 'Gjuha origjinale',
+  'lumen.movie.fact.productionCountries': 'Vendet e prodhimit',
+  'lumen.movie.fact.productionStudios': 'Studiot e prodhimit',
+  'lumen.movie.fact.rated': 'Klasifikimi sipas moshës',
+  'lumen.movie.fact.releaseDates': 'Datat e publikimit',
+  'lumen.movie.fact.released': 'Publikuar',
+  'lumen.movie.fact.requested': 'Kërkuar',
+  'lumen.movie.fact.revenue': 'Të ardhurat',
+  'lumen.movie.fact.runtime': 'Kohëzgjatja',
+  'lumen.movie.fact.status': 'Statusi',
+  'lumen.movie.fact.streamingProviders': 'Platformat e transmetimit',
+  'lumen.movie.playbackUnavailable': 'Nuk mund të luhet në 4K.',
+  'lumen.movie.watch4kOn': 'Shiko në 4K në {server}',
+  'lumen.movie.policy.cancel': 'Anulo',
+  'lumen.movie.policy.requestAnyway': 'Kërko gjithsesi',
+  'lumen.movie.policy.title': 'Rregullat për kërkesat e transmetimit',
+  'lumen.movie.recommendations': 'Rekomandime',
+  'lumen.movie.relatedTitles': 'Tituj të lidhur',
+  'lumen.movie.similar': 'Filma të ngjashëm',
+  'lumen.movie.theaters': 'Në kinema më {date}',
+  'lumen.music.albumLoadFailure': 'Ky album nuk u ngarkua',
+  'lumen.music.albums': 'Albume',
+  'lumen.music.anyQuality': 'Çdo cilësi',
+  'lumen.music.anyReleaseType': 'Çdo lloj publikimi',
+  'lumen.music.applyFilters': 'Zbato filtrat e muzikës',
+  'lumen.music.artistLoadFailure': 'Ky artist nuk u ngarkua',
+  'lumen.music.similarArtists': 'Artistë të ngjashëm',
+  'lumen.music.artistMatch': 'Përputhja e artistit',
+  'lumen.music.clearExactArtist': 'Hiq filtrin për artistin e saktë',
+  'lumen.music.clearFilters': 'Hiq filtrat e muzikës',
+  'lumen.music.clearGenre': 'Hiq zhanrin: {genre}',
+  'lumen.music.collectorPicks': 'Zgjedhjet e koleksionistëve',
+  'lumen.music.discoveryFilters': 'Filtrat për zbulimin e muzikës',
+  'lumen.music.durationMinutes': '{duration} min',
+  'lumen.music.eps': 'EP',
+  'lumen.music.fact.artist': 'Artisti',
+  'lumen.music.fact.from': 'Origjina',
+  'lumen.music.fact.label': 'Shtëpia diskografike',
+  'lumen.music.fact.released': 'Data e publikimit',
+  'lumen.music.fact.type': 'Lloji',
+  'lumen.music.filter.artist': 'Artisti',
+  'lumen.music.filter.genre': 'Zhanri',
+  'lumen.music.filter.releasedFrom': 'Publikuar nga',
+  'lumen.music.filter.releasedThrough': 'Publikuar deri më',
+  'lumen.music.filterByArtist': 'Filtro muzikën sipas artistit',
+  'lumen.music.importPlaylist': 'Importo listën e dëgjimit',
+  'lumen.music.inLibrary': 'Në bibliotekë',
+  'lumen.music.loadFailureTitle': 'Muzika nuk u ngarkua',
+  'lumen.music.loadMoreFailure': 'Nuk u ngarkuan më shumë rezultate.',
+  'lumen.music.loading': 'Po ngarkohet…',
+  'lumen.music.loadingMore': 'Po ngarkohen më shumë rezultate…',
+  'lumen.music.noMatchingArtists': 'Nuk u gjet asnjë artist që përputhet.',
+  'lumen.music.noReleases': 'Nuk ka publikime në listë',
+  'lumen.music.showAll': 'Shfaq të gjitha',
+  'lumen.music.showLess': 'Shfaq më pak',
+  'lumen.music.nothingHere': 'Këtu nuk ka asgjë',
+  'lumen.music.plays': '{count} dëgjime',
+  'lumen.music.releaseCountMany': '{count} publikime',
+  'lumen.music.releaseCountOne': '{count} publikim',
+  'lumen.music.releaseType.album': 'Album',
+  'lumen.music.releaseType.audio drama': 'Dramë audio',
+  'lumen.music.releaseType.audiobook': 'Libër audio',
+  'lumen.music.releaseType.broadcast': 'Transmetim',
+  'lumen.music.releaseType.compilation': 'Përmbledhje',
+  'lumen.music.releaseType.demo': 'Demo',
+  'lumen.music.releaseType.dj-mix': 'Miks DJ',
+  'lumen.music.releaseType.ep': 'EP',
+  'lumen.music.releaseType.field recording': 'Regjistrim në terren',
+  'lumen.music.releaseType.interview': 'Intervistë',
+  'lumen.music.releaseType.live': 'Drejtpërdrejt',
+  'lumen.music.releaseType.mixtape/street': 'Mixtape/Street',
+  'lumen.music.releaseType.other': 'Tjetër',
+  'lumen.music.releaseType.remix': 'Remiks',
+  'lumen.music.releaseType.single': 'Singël',
+  'lumen.music.releaseType.soundtrack': 'Kolonë zanore',
+  'lumen.music.releaseType.spokenword': 'Fjalë e folur',
+  'lumen.music.releaseTypeHint': 'Provo një lloj tjetër publikimi.',
+  'lumen.music.releaseTypes': 'Llojet e publikimeve',
+  'lumen.music.requestAlbum': 'Kërko album',
+  'lumen.music.listenOn': 'Dëgjo në {server}',
+  'lumen.music.retry': 'Provo sërish',
+  'lumen.music.retryArtistLookup': 'Kërko sërish artistin',
+  'lumen.music.searchHint':
+    'Provo me më pak fjalë ose vetëm me emrin e artistit.',
+  'lumen.music.searchPlaceholder': 'Kërko albume dhe artistë…',
+  'lumen.music.showMore': 'Shfaq më shumë muzikë',
+  'lumen.music.sinceYear': 'Që nga viti {year}',
+  'lumen.music.singles': 'Singla',
+  'lumen.music.sort': 'Rendit',
+  'lumen.music.sort.leastPlayed': 'Më pak të dëgjuarat',
+  'lumen.music.sort.month': 'Këtë muaj',
+  'lumen.music.sort.monthAscending': 'Këtë muaj (në rritje)',
+  'lumen.music.sort.mostPlayed': 'Më të dëgjuarat',
+  'lumen.music.sort.newest': 'Më të rejat',
+  'lumen.music.sort.oldest': 'Më të vjetrat',
+  'lumen.music.sort.recommended': 'Të rekomanduara',
+  'lumen.music.sort.recommendedAscending': 'Të rekomanduara (në rritje)',
+  'lumen.music.sort.week': 'Këtë javë',
+  'lumen.music.sort.weekAscending': 'Këtë javë (në rritje)',
+  'lumen.music.sort.year': 'Këtë vit',
+  'lumen.music.sort.yearAscending': 'Këtë vit (në rritje)',
+  'lumen.music.subtitle':
+    'Kërko një album dhe ai do të shtohet në bibliotekën tënde muzikore.',
+  'lumen.music.title': 'Muzikë',
+  'lumen.music.oneSong': '1 këngë',
+  'lumen.music.playCount': '{count} luajtje',
+  'lumen.music.playCount.zero': '{count} dëgjime',
+  'lumen.music.playCount.one': '{count} dëgjim',
+  'lumen.music.playCount.two': '{count} dëgjime',
+  'lumen.music.playCount.few': '{count} dëgjime',
+  'lumen.music.playCount.many': '{count} dëgjime',
+  'lumen.music.playCount.other': '{count} dëgjime',
+  'lumen.music.trackCountMany': '{count} pjesë',
+  'lumen.music.trackCountOne': '{count} pjesë',
+  'lumen.music.trackRequests': 'Kërkesat për pjesë muzikore',
+  'lumen.music.tracks': 'Pjesët muzikore',
+  'lumen.music.useArtistText': 'Përdor tekstin e artistit',
+  'lumen.music.viewDiscography': 'Shiko diskografinë',
+  'lumen.music.viewArtists': 'Shiko artistët',
+  'lumen.music.albumArtist': 'Artisti i albumit',
+  'lumen.music.trackArtist': 'Artisti i pjesës',
+  'lumen.myMedia.catalogMatches': 'përputhje në katalog',
+  'lumen.myMedia.couldNotLoad': 'Nuk u ngarkua: {what}',
+  'lumen.myMedia.enableWrites':
+    'Dëshiron të përditësosh statusin e shikimit nga Mediat e mia?',
+  'lumen.myMedia.enableWritesLink': 'Aktivizo shkrimin te Llogaritë e lidhura',
+  'lumen.myMedia.invalidAccounts':
+    'Përgjigjja për llogaritë e lidhura është e pavlefshme.',
+  'lumen.myMedia.invalidLibrary':
+    'Përgjigjja për bibliotekën është e pavlefshme.',
+  'lumen.myMedia.manageAccounts': 'Menaxho llogaritë e lidhura',
+  'lumen.myMedia.noLibraries':
+    'Nuk ka biblioteka të disponueshme nga serverët e mediave.',
+  'lumen.myMedia.noSource':
+    'Lidh një server mediash ose një llogari gjurmimi për të shfletuar bibliotekën.',
+  'lumen.myMedia.pages': 'Faqet e bibliotekës',
+  'lumen.myMedia.scan': 'Skano bibliotekën',
+  'lumen.myMedia.scanFailed': 'Biblioteka nuk u skanua. Provo përsëri.',
+  'lumen.myMedia.scanInvalidNext':
+    'Skanimi i bibliotekës ktheu një faqe pasuese të pavlefshme.',
+  'lumen.myMedia.tracking.cancel': 'Anulo',
+  'lumen.myMedia.tracking.confirmBody':
+    'Ta përditësosh statusin e shikimit për {title} në llogarinë tënde të gjurmimit?',
+  'lumen.myMedia.tracking.confirmFailed':
+    'Përditësimi i statusit të shikimit nuk u konfirmua. Kontrollo llogarinë para se të provosh përsëri.',
+  'lumen.myMedia.tracking.episode': 'Po gjurmohet episodi',
+  'lumen.myMedia.tracking.episodeConfirmBody':
+    'Ta heqësh shënimin «i parë» për {title}, sezoni {season}, episodi {episode}?',
+  'lumen.myMedia.tracking.episodeConfirmTitle':
+    'Ta shënosh episodin si të pashikuar?',
+  'lumen.myMedia.tracking.episodesWatched': 'Episodet e shikuara',
+  'lumen.myMedia.tracking.individualEpisodes': 'Gjurmo episodet veçmas',
+  'lumen.myMedia.tracking.invalidEpisodes':
+    'Përgjigjja për episodet është e pavlefshme.',
+  'lumen.myMedia.tracking.invalidSeasons':
+    'Përgjigjja për sezonet nuk është e vlefshme.',
+  'lumen.myMedia.tracking.invalidStatus':
+    'Përgjigjja e ofruesit për statusin e shikimit nuk është e vlefshme.',
+  'lumen.myMedia.tracking.loadingEpisodes': 'Po ngarkohen episodet…',
+  'lumen.myMedia.tracking.loadingSeasons': 'Po ngarkohen sezonet…',
+  'lumen.myMedia.tracking.loadingStatus':
+    'Po ngarkohet statusi i shikimit të episodit nga ofruesi…',
+  'lumen.myMedia.tracking.markEpisodeUnwatched':
+    'Shëno episodin si të pashikuar',
+  'lumen.myMedia.tracking.markEpisodeWatched': 'Shëno episodin si të shikuar',
+  'lumen.myMedia.tracking.markUnwatched': 'Shëno si të pashikuar',
+  'lumen.myMedia.tracking.markWatched': 'Shëno si të shikuar',
+  'lumen.myMedia.tracking.noEpisodes': 'Nuk ka episode të disponueshme.',
+  'lumen.myMedia.tracking.noSeasons': 'Nuk ka sezone të disponueshme.',
+  'lumen.myMedia.tracking.notConfirmed':
+    'Ofruesi nuk e konfirmoi përditësimin. Kontrollo llogarinë tënde para se të provosh përsëri.',
+  'lumen.myMedia.tracking.pending':
+    'Ofruesi po e përpunon ende përditësimin. Kontrollo llogarinë tënde para se të provosh përsëri.',
+  'lumen.myMedia.tracking.providerEpisodeStatus':
+    'statusi i shikimit të episodit te ofruesi',
+  'lumen.myMedia.tracking.rating': 'Vlerësimi (0–10)',
+  'lumen.myMedia.tracking.rejected':
+    'Përditësimi i të dhënave të ndjekjes u refuzua.',
+  'lumen.myMedia.tracking.saveProgress': 'Ruaj ecurinë',
+  'lumen.myMedia.tracking.saveRating': 'Ruaj vlerësimin',
+  'lumen.myMedia.tracking.season': 'Sezoni që po ndjek',
+  'lumen.myMedia.tracking.seasonEpisodes': 'episodet e sezonit',
+  'lumen.myMedia.tracking.seriesSeasons': 'sezonet e serisë',
+  'lumen.myMedia.tracking.unavailable':
+    'Statusi i shikimit nuk është i disponueshëm.',
+  'lumen.myMedia.tracking.unwatched': 'Shënuar si i pashikuar te ofruesi.',
+  'lumen.myMedia.tracking.unwatchedConfirmTitle': 'Ta shënosh si të pashikuar?',
+  'lumen.myMedia.tracking.update': 'Përditëso ndjekjen',
+  'lumen.myMedia.tracking.updated':
+    'Të dhënat e ndjekjes u përditësuan te ofruesi.',
+  'lumen.myMedia.tracking.watched': 'Shënuar si i shikuar te ofruesi.',
+  'lumen.myMedia.tracking.watchedConfirmTitle': 'Ta shënosh si të shikuar?',
+  'lumen.myMedia.yourLibrary': 'biblioteka jote',
+  'lumen.nav.administration': 'Administrimi',
+  'lumen.nav.comicsManga': 'Komikë dhe manga',
+  'lumen.nav.games': 'Lojëra',
+  'lumen.manageVideo.open': 'Menaxho',
+  'lumen.manageVideo.title': 'Menaxho {title}',
+  'lumen.manageVideo.notAvailable': 'Nuk është në dispozicion',
+  'lumen.manageVideo.mediaFormat': 'Media dhe formati',
+  'lumen.manageVideo.movie': 'Film',
+  'lumen.manageVideo.series': 'Seri',
+  'lumen.manageVideo.releaseDate': 'Data e publikimit',
+  'lumen.manageVideo.runtime': 'Kohëzgjatja',
+  'lumen.manageVideo.genres': 'Zhanret',
+  'lumen.manageVideo.director': 'Regjisori',
+  'lumen.manageVideo.creator': 'Krijuesi',
+  'lumen.manageVideo.studio': 'Studioja',
+  'lumen.manageVideo.network': 'Rrjeti televiziv',
+  'lumen.manageVideo.titleDetails': 'Detajet e titullit',
+  'lumen.manageVideo.pending': 'Është kërkuar',
+  'lumen.manageVideo.processing': 'Po përpunohet',
+  'lumen.manageVideo.partial': 'Pjesërisht i disponueshëm',
+  'lumen.manageVideo.available': 'I disponueshëm',
+  'lumen.manageVideo.blocklisted': 'Në listën e bllokimit',
+  'lumen.manageVideo.unknown': 'I panjohur',
+  'lumen.manageVideo.waitingApproval': 'Në pritje të miratimit',
+  'lumen.manageVideo.approved': 'Miratuar',
+  'lumen.manageVideo.declined': 'Refuzuar',
+  'lumen.manageVideo.failed': 'Dështoi',
+  'lumen.manageVideo.completed': 'Përfunduar',
+  'lumen.manageVideo.availability': 'Disponueshmëria',
+  'lumen.manageVideo.requests': 'Kërkesat',
+  'lumen.manageVideo.noRequests': 'Nuk ka kërkesa të lidhura me këtë titull.',
+  'lumen.manageVideo.unknownUser': 'Përdorues i panjohur',
+  'lumen.manageVideo.openRequests': 'Hap kërkesat përkatëse',
+  'lumen.manageVideo.downloads': 'Shkarkimet',
+  'lumen.manageVideo.episodeDownloadTitle':
+    '{title}: Sezoni {seasonNumber}, episodi {episodeNumber}',
+  'lumen.manageVideo.services': 'Shërbimet',
+  'lumen.manageVideo.openService': 'Hap në {service}',
+  'lumen.manageVideo.library': 'Biblioteka e verifikuar',
+  'lumen.manageVideo.libraryFailed':
+    'Nuk u verifikuan dot të gjitha shërbimet e bibliotekës.',
+  'lumen.manageVideo.libraryLoading':
+    'Po kontrollohen shërbimet e konfiguruara të bibliotekës…',
+  'lumen.manageVideo.retry': 'Provo përsëri',
+  'lumen.manageVideo.copyCount': '{count} kopje të verifikuara në bibliotekë',
+  'lumen.manageVideo.noCopies':
+    'Nuk u gjet asnjë kopje e verifikuar në bibliotekë.',
+  'lumen.manageVideo.deleteFromLibrary': 'Fshi nga biblioteka',
+  'lumen.manageVideo.clearStale':
+    'Pastro disponueshmërinë e vjetruar për {quality}',
+  'lumen.manageVideo.confirmRemoveTitle': 'Të fshihen nga biblioteka?',
+  'lumen.manageVideo.confirmRemoveBody':
+    'Kopjet e verifikuara më poshtë do të fshihen përgjithmonë, bashkë me skedarët e tyre. Ky veprim nuk mund të zhbëhet.',
+  'lumen.manageVideo.confirmClearTitle':
+    'Të pastrohet disponueshmëria e vjetruar?',
+  'lumen.manageVideo.confirmClearBody':
+    'Ky veprim vetëm rivendos statusin e disponueshmërisë që është verifikuar si i vjetruar. Nuk fshin skedarët e mediave apo kërkesat.',
+  'lumen.manageVideo.clearQuality':
+    'Të pastrohet disponueshmëria në cilësinë {quality} për {title}?',
+  'lumen.manageVideo.delete': 'Fshi kopjet e verifikuara',
+  'lumen.manageVideo.clear': 'Pastro disponueshmërinë',
+  'lumen.manageVideo.cancel': 'Anulo',
+  'lumen.manageVideo.working': 'Në kryerje…',
+  'lumen.manageVideo.planChanged':
+    'Gjendja e verifikuar e bibliotekës ka ndryshuar. Rifresko planin dhe shqyrtoje përsëri.',
+  'lumen.manageVideo.actionFailed':
+    'Veprimi dështoi. Rifresko planin e bibliotekës dhe provo përsëri.',
+  'lumen.manageVideo.deleteRequest': 'Fshi kërkesën',
+  'lumen.manageVideo.deleteRequestAction': 'Fshi kërkesën #{id}',
+  'lumen.manageVideo.confirmDeleteRequestTitle': 'Ta fshish kërkesën?',
+  'lumen.manageVideo.confirmDeleteRequestBody':
+    'Kërkesa e zgjedhur dhe historiku i saj do të fshihen. Proceset aktive për sigurimin e titullit mund të anulohen. Ky veprim nuk mund të zhbëhet.',
+  'lumen.manageVideo.deleteRequestFailed':
+    'Kërkesa nuk u fshi. Rifresko dhe provo përsëri.',
+  'lumen.manageVideo.playbackHistory': 'Historiku i luajtjes',
+  'lumen.manageVideo.past7Days': '7 ditët e fundit',
+  'lumen.manageVideo.past30Days': '30 ditët e fundit',
+  'lumen.manageVideo.allTime': 'Gjithë periudha',
+  'lumen.manageVideo.playCount': '{count} luajtje',
+  'lumen.manageVideo.playCount.zero': '{count} luajtje',
+  'lumen.manageVideo.playCount.one': '{count} luajtje',
+  'lumen.manageVideo.playCount.two': '{count} luajtje',
+  'lumen.manageVideo.playCount.few': '{count} luajtje',
+  'lumen.manageVideo.playCount.many': '{count} luajtje',
+  'lumen.manageVideo.playCount.other': '{count} luajtje',
+  'lumen.manageVideo.playedBy': 'Luajtur nga',
+  'lumen.manageVideo.playbackHours': '{hours} orë luajtjeje',
+  'lumen.manageVideo.jellystatActivity': 'Aktiviteti i shikimit në Jellystat',
+  'lumen.manageVideo.openTautulli': 'Hap në Tautulli',
+  'lumen.manageVideo.close': 'Mbyll',
+  'lumen.manageVideo.blocklist': 'Lista e bllokimit',
+  'lumen.manageVideo.issues': 'Problemet',
+  'lumen.manageVideo.noIssues': 'Nuk ka probleme për këtë titull.',
+  'lumen.manageVideo.openIssue': 'I hapur',
+  'lumen.manageVideo.resolved': 'I zgjidhur',
+  'lumen.manageVideo.issueLink': 'Problemi #{id} · {status}',
+  'lumen.manageVideo.closeIssues': 'Mbyll problemet e hapura',
+  'lumen.manageVideo.deleteIssues': 'Fshi të gjitha problemet',
+  'lumen.manageVideo.closeIssuesConfirm': 'T’i mbyllësh problemet e hapura?',
+  'lumen.manageVideo.deleteIssuesConfirm': 'T’i fshish të gjitha problemet?',
+  'lumen.manageVideo.closeIssuesBody':
+    'Problemet e hapura për këtë titull do të shënohen si të zgjidhura dhe historiku i tyre do të ruhet.',
+  'lumen.manageVideo.deleteIssuesBody':
+    'Të gjitha problemet dhe komentet për këtë titull do të fshihen përgjithmonë.',
+  'lumen.manageVideo.issueActionFailed':
+    'Disa probleme mund të kenë ndryshuar tashmë. Rifresko të dhënat e titullit dhe shqyrto problemet e mbetura.',
+  'lumen.manageVideo.issuesClosed':
+    'Problemet e hapura u shënuan si të zgjidhura.',
+  'lumen.manageVideo.issuesDeleted': 'Të gjitha problemet u fshinë.',
+  'lumen.nav.lumenSettings': 'Përvoja e anëtarëve',
+  'lumen.nav.more': 'Më shumë',
+  'lumen.nav.pendingRequests': 'Kërkesa në pritje: {count}',
+  'lumen.nav.openIssues': 'Probleme të hapura: {count}',
+  'lumen.nav.unreadFollowUpdates': 'Përditësime të palexuara: {count}',
+  'lumen.nav.aboutVersionStatus': 'Rreth SeerrNG: {status}',
+  'lumen.nav.stableBuild': 'SeerrNG Stable',
+  'lumen.nav.mainBuild': 'SeerrNG Main',
+  'lumen.nav.localBuild': 'Version lokal',
+  'lumen.nav.updateAvailable': 'Ka një përditësim',
+  'lumen.nav.versionCheckUnavailable':
+    'Nuk mund të kontrollohet për përditësime',
+  'lumen.nav.versionOutOfDate': 'Version i vjetruar',
+  'lumen.nav.oneCommitBehind': '1 commit prapa',
+  'lumen.nav.commitsBehind': '{count} commit-e prapa',
+  'lumen.nav.seerrAdministration': 'Administrimi',
+  'lumen.nav.signedIn': 'Me sesion aktiv',
+  'lumen.notifications.accountSettings': 'Cilësimet e llogarisë',
+  'lumen.notifications.addPublicKey':
+    'Shto një çelës publik për të enkriptuar njoftimet me email.',
+  'lumen.notifications.allowBrowserNotifications':
+    'Lejo njoftimet në shfletues për të regjistruar këtë pajisje.',
+  'lumen.notifications.browserDeviceName': 'Pajisje e shfletuesit',
+  'lumen.notifications.browserDeviceRemoved': 'Pajisja e shfletuesit u hoq.',
+  'lumen.notifications.browserPushDisabled':
+    'Regjistrimi për njoftime push në shfletues është çaktivizuar. Kontrollo preferencat e njoftimeve.',
+  'lumen.notifications.browserRegisterFailure':
+    'Ky shfletues nuk u regjistrua. Provo përsëri.',
+  'lumen.notifications.browserRegistered': 'Ky shfletues është regjistruar.',
+  'lumen.notifications.browserRegistrationRequirements':
+    'Për regjistrim nevojiten një shfletues i përputhshëm dhe një lidhje e sigurt.',
+  'lumen.notifications.browserRemoveFailure':
+    'Pajisja e shfletuesit nuk u hoq. Provo përsëri.',
+  'lumen.notifications.chooseEvents':
+    'Zgjidh për cilat ngjarje do të marrësh njoftime.',
+  'lumen.notifications.confirmPublicKeyFailure':
+    'Çelësi i ruajtur nuk u konfirmua. Ringarko cilësimet dhe provo përsëri.',
+  'lumen.notifications.confirmRemoveKey': 'Konfirmo heqjen e çelësit',
+  'lumen.notifications.confirmRemovePublicKey':
+    'Ta heqësh çelësin dhe të çaktivizosh enkriptimin OpenPGP për njoftimet e tua?',
+  'lumen.notifications.disableThisBrowser': 'Çaktivizo këtë shfletues',
+  'lumen.notifications.discordIdLimit':
+    'Fut deri në dhjetë ID të vlefshme përdoruesish të Discord, një për rresht.',
+  'lumen.notifications.discordIdRequired':
+    'Fut të paktën një ID përdoruesi të Discord për të marrë përmendje.',
+  'lumen.notifications.discordIdTip':
+    'Fut një ID përdoruesi për rresht. Serveri përcakton se cilat ngjarje mund të dërgojnë përmendje.',
+  'lumen.notifications.emailDisabled':
+    'Njoftimet me email janë çaktivizuar në këtë server.',
+  'lumen.notifications.keepKey': 'Mbaje çelësin',
+  'lumen.notifications.keepPushbulletToken':
+    'Është konfiguruar një token aksesi. Për ta mbajtur, lëre bosh fushën e zëvendësimit.',
+  'lumen.notifications.keepPushoverCredentials':
+    'Lëri bosh fushat e kredencialeve për të mbajtur kredencialet e konfiguruara.',
+  'lumen.notifications.loadFailure': 'Cilësimet e njoftimeve nuk u ngarkuan.',
+  'lumen.notifications.loading': 'Po ngarkohen cilësimet e njoftimeve…',
+  'lumen.notifications.loadingBrowserDevices':
+    'Po ngarkohen pajisjet e shfletuesit…',
+  'lumen.notifications.openBot': 'Hap @{bot}',
+  'lumen.notifications.optionalForumTopic': 'Opsionale për temat e forumit.',
+  'lumen.notifications.publicKeyConfigured':
+    'Është konfiguruar një çelës publik për njoftimet me email.',
+  'lumen.notifications.publicKeyRemoved': 'Çelësi publik u hoq.',
+  'lumen.notifications.publicKeySaveFailure':
+    'Çelësi publik nuk u ruajt. Provo përsëri.',
+  'lumen.notifications.publicKeySaved': 'Çelësi publik u ruajt.',
+  'lumen.notifications.pushoverSounds': 'Tingujt e Pushover',
+  'lumen.notifications.registerThisBrowser': 'Regjistro këtë shfletues',
+  'lumen.notifications.registeredAt': 'Regjistruar më {date}',
+  'lumen.notifications.removeBrowserBody':
+    '{device} nuk do të marrë më njoftime push nga SeerrNG.',
+  'lumen.notifications.removeBrowserTitle':
+    'Ta heqësh këtë pajisje të shfletuesit?',
+  'lumen.notifications.removePublicKey': 'Hiq çelësin publik',
+  'lumen.notifications.removePushbulletToken':
+    'Hiq tokenin dhe çaktivizo ngjarjet e Pushbullet',
+  'lumen.notifications.removePushoverCredentials':
+    'Hiq kredencialet dhe çaktivizo ngjarjet e Pushover',
+  'lumen.notifications.replacementAccessToken': 'Token i ri aksesi',
+  'lumen.notifications.replacementApplicationToken':
+    'Token i ri i aplikacionit',
+  'lumen.notifications.replacementPublicKey': 'Çelës i ri publik OpenPGP',
+  'lumen.notifications.replacementUserKey':
+    'Çelësi i ri i përdoruesit ose i grupit',
+  'lumen.notifications.saveDiscord': 'Ruaj cilësimet e Discord',
+  'lumen.notifications.savePreferences': 'Ruaj preferencat për {label}',
+  'lumen.notifications.savePublicKey': 'Ruaj çelësin publik',
+  'lumen.notifications.savePushbullet': 'Ruaj cilësimet e Pushbullet',
+  'lumen.notifications.savePushover': 'Ruaj cilësimet e Pushover',
+  'lumen.notifications.saveTelegram': 'Ruaj cilësimet e Telegram',
+  'lumen.notifications.saving': 'Po ruhet…',
+  'lumen.notifications.telegramEvents':
+    'Zgjidh ngjarjet që do të dërgohen në Telegram.',
+  'lumen.notifications.telegramStartChat':
+    'Nis një bisedë me botin e konfiguruar në Telegram para se të aktivizosh njoftimet.',
+  'lumen.notifications.thisBrowser': 'Ky shfletues',
+  'lumen.notifications.validationPushoverCredentials':
+    'Për të aktivizuar ngjarjet e Pushover, fut një token aplikacioni me 30 karaktere dhe çelësin e përdoruesit ose të grupit.',
+  'lumen.override.cancel': 'Anulo',
+  'lumen.override.choice.languageProfileId': 'Profili i gjuhës',
+  'lumen.override.choice.profileId': 'Profili i cilësisë',
+  'lumen.override.choice.rootFolder': 'Dosja rrënjë',
+  'lumen.override.chooseAddRemove': 'Zgjidh nëse do të shtosh apo të heqësh',
+  'lumen.override.chooseService': 'Zgjidh një shërbim',
+  'lumen.override.conditionHelp':
+    'Duhet të plotësohen të gjitha kushtet e përcaktuara. Ndaji vlerat me presje.',
+  'lumen.override.delete': 'Fshi rregullin',
+  'lumen.override.deleteBody':
+    'Ky rregull nuk do të zbatohet më për kërkesat e ardhshme.',
+  'lumen.override.deleteFailed':
+    'Nuk u fshi dot rregulli i mbishkrimit të kërkesave.',
+  'lumen.override.deleteConfirmFailure':
+    'Serveri nuk e konfirmoi fshirjen e rregullit. Mbaje hapur këtë dritare dhe provo sërish.',
+  'lumen.override.deleteTitle': 'Fshi rregullin e mbishkrimit',
+  'lumen.override.destinationChoices': 'opsionet e destinacionit',
+  'lumen.override.destinationLoadError':
+    'Nuk u ngarkuan dot opsionet e destinacionit',
+  'lumen.override.edit': 'Ndrysho rregullin',
+  'lumen.override.editRuleId': 'Ndrysho rregullin {id}',
+  'lumen.override.empty':
+    'Nuk është konfiguruar asnjë rregull për mbishkrimin e kërkesave.',
+  'lumen.override.field.genre': 'Zhanret',
+  'lumen.override.field.keywords': 'Fjalët kyçe',
+  'lumen.override.field.language': 'Gjuhët',
+  'lumen.override.field.languageProfileId': 'ID-ja e profilit të gjuhës',
+  'lumen.override.field.productionCountries': 'Vendet e prodhimit',
+  'lumen.override.field.profileId': 'ID-ja e profilit të cilësisë',
+  'lumen.override.field.rootFolder': 'Dosja rrënjë',
+  'lumen.override.field.tags': 'ID-të e etiketave',
+  'lumen.override.field.users': 'ID-të e përdoruesve',
+  'lumen.override.findConditions': 'Kërko kushtet sipas emrit',
+  'lumen.override.findKeywords': 'Kërko fjalë kyçe',
+  'lumen.override.findUsers': 'Gjej përdorues',
+  'lumen.override.genre': 'Zhanri',
+  'lumen.override.language': 'Gjuha',
+  'lumen.override.languageCodes': 'Kodet e gjuhëve',
+  'lumen.override.loading':
+    'Po ngarkohen rregullat e ndryshimit të cilësimeve për kërkesat…',
+  'lumen.override.lookupLoadError': 'Nuk u ngarkua: {what}',
+  'lumen.override.newRule': 'Rregull i ri për ndryshimin e cilësimeve',
+  'lumen.override.previousService': 'Shërbimi i zgjedhur më parë',
+  'lumen.override.productionCountries': 'vendet e prodhimit',
+  'lumen.override.productionCountry': 'Vendi i prodhimit',
+  'lumen.override.productionCountryCodes': 'Kodet e vendeve të prodhimit',
+  'lumen.override.requiredConditionSetting':
+    'Vendos të paktën një kusht dhe një cilësim që do të ndryshohet.',
+  'lumen.override.retry': 'Provo sërish',
+  'lumen.override.ruleTitle': '{service} · Rregulli {id}',
+  'lumen.override.rules': 'rregullat e ndryshimit të cilësimeve për kërkesat',
+  'lumen.override.rulesLoadError':
+    'Nuk u ngarkuan rregullat e ndryshimit të cilësimeve për kërkesat',
+  'lumen.override.saveFailed':
+    'Nuk u ruajt rregulli i ndryshimit të cilësimeve për kërkesat.',
+  'lumen.override.saveConfirmFailure':
+    'Serveri nuk e konfirmoi ruajtjen e rregullit. Mbaje hapur këtë formular dhe provo sërish.',
+  'lumen.override.saveRule': 'Ruaj rregullin',
+  'lumen.override.savedValue': 'Vlera e ruajtur ({value})',
+  'lumen.override.searchKeywords': 'Fjalë kyçe për kërkim',
+  'lumen.override.searchUsers': 'Kërko përdorues',
+  'lumen.override.selected': 'të zgjedhur',
+  'lumen.override.service': 'Shërbimi',
+  'lumen.override.service.lidarr': 'Lidarr',
+  'lumen.override.service.radarr': 'Radarr',
+  'lumen.override.service.readarr': 'Bookshelf',
+  'lumen.override.service.sonarr': 'Sonarr',
+  'lumen.override.serviceDefault': 'Përdor vlerën e parazgjedhur të shërbimit',
+  'lumen.override.serviceLoadError': 'Nuk u ngarkuan shërbimet e {service}',
+  'lumen.override.serviceNames': 'emrat e shërbimeve të {service}',
+  'lumen.override.serviceTags': 'Etiketat e shërbimit',
+  'lumen.override.services': 'shërbimet e {service}',
+  'lumen.override.title': 'Rregullat e ndryshimit të cilësimeve për kërkesat',
+  'lumen.override.tmdbGenreIds': 'ID-të e zhanreve në TMDB',
+  'lumen.override.tmdbKeywordIds': 'ID-të e fjalëve kyçe në TMDB',
+  'lumen.override.user': 'Përdoruesi',
+  'lumen.permission.manageSettings': 'Menaxho cilësimet',
+  'lumen.permission.vote': 'Voto',
+  'lumen.playlist.backToMusic': 'Kthehu te muzika',
+  'lumen.playlist.connect': 'Lidh Spotify',
+  'lumen.playlist.connectFailure': 'Spotify nuk u lidh.',
+  'lumen.playlist.connected': 'Spotify u lidh.',
+  'lumen.playlist.disconnect': 'Shkëput Spotify',
+  'lumen.playlist.disconnectFailure': 'Spotify nuk u shkëput.',
+  'lumen.playlist.disconnected': 'Spotify u shkëput.',
+  'lumen.playlist.match.ambiguous': 'Përputhje e paqartë',
+  'lumen.playlist.match.matched': 'Me përputhje',
+  'lumen.playlist.match.unmatched': 'Pa përputhje',
+  'lumen.playlist.noMatches': 'Nuk ka përputhje për shqyrtim.',
+  'lumen.playlist.preview': 'Shiko përputhjet paraprakisht',
+  'lumen.playlist.reconnect': 'Rilidh Spotify',
+  'lumen.playlist.requestAlbum': 'Kërko albumin',
+  'lumen.playlist.requestFailure': 'Kërkesa nuk u dërgua.',
+  'lumen.playlist.requestSelected': 'Kërko të përzgjedhurat ({count})',
+  'lumen.playlist.requestTrack': 'Kërko këngën',
+  'lumen.playlist.requested': 'Kërkuar',
+  'lumen.playlist.resolveFailure': 'Lista e dëgjimit nuk u identifikua.',
+  'lumen.playlist.sourceCount': '{count} këngë në listën burimore të dëgjimit',
+  'lumen.playlist.title': 'Importo listën e dëgjimit',
+  'lumen.playlist.trackRequests': 'Kërkesat për këngë',
+  'lumen.playlist.urlLabel':
+    'URL-ja e listës së dëgjimit në Spotify ose YouTube',
+  'lumen.providerDiscovery.accessHelp':
+    'Kontrollo nëse ky ofrues është aktivizuar dhe lidhur me llogarinë tënde.',
+  'lumen.providerDiscovery.discover': 'Zbulo',
+  'lumen.providerDiscovery.exploreFranchise': 'Eksploro franshizën',
+  'lumen.providerDiscovery.feed': 'Përmbajtja nga ofruesi',
+  'lumen.providerDiscovery.feed.anilistLibrary': 'Biblioteka e AniList',
+  'lumen.providerDiscovery.feed.anilistNextSeason':
+    'Sezoni i ardhshëm në AniList',
+  'lumen.providerDiscovery.feed.anilistPopular': 'Më të ndjekurat në AniList',
+  'lumen.providerDiscovery.feed.anilistTop': 'Më të vlerësuarat në AniList',
+  'lumen.providerDiscovery.feed.anilistTrending': 'Në trend në AniList',
+  'lumen.providerDiscovery.feed.mdblistPublicList': 'Lista publike e MDBList',
+  'lumen.providerDiscovery.feed.traktHistory': 'Historiku në Trakt',
+  'lumen.providerDiscovery.feed.traktMovieRecommendations':
+    'Filma të rekomanduar nga Trakt',
+  'lumen.providerDiscovery.feed.traktSeriesRecommendations':
+    'Seri të rekomanduara nga Trakt',
+  'lumen.providerDiscovery.feed.traktWatchlist': 'Lista për t’u parë në Trakt',
+  'lumen.providerDiscovery.linkedAccounts': 'Llogaritë e lidhura',
+  'lumen.providerDiscovery.listReference': 'Referenca e listës në MDBList',
+  'lumen.providerDiscovery.loading': 'Po ngarkohet përmbajtja…',
+  'lumen.providerDiscovery.match.curated': 'Përputhje e përzgjedhur',
+  'lumen.providerDiscovery.match.externalId':
+    'Përputhur sipas ID-së së katalogut',
+  'lumen.providerDiscovery.match.personal': 'Përputhje personale',
+  'lumen.providerDiscovery.movie': 'Film',
+  'lumen.providerDiscovery.nextPage': 'Faqja tjetër',
+  'lumen.providerDiscovery.noCatalogueMatch': 'Pa përputhje në katalog',
+  'lumen.providerDiscovery.noStableId':
+    'Ky titull nuk ka një ID të qëndrueshme te ofruesi për të ruajtur përputhjen.',
+  'lumen.providerDiscovery.noTitles': 'Nuk ka tituj në këtë faqe.',
+  'lumen.providerDiscovery.noUnmatchedTitles':
+    'Nuk ka tituj pa përputhje në këtë faqe.',
+  'lumen.providerDiscovery.openList': 'Hap listën',
+  'lumen.providerDiscovery.pageNumber': 'Faqja {page}',
+  'lumen.providerDiscovery.pages': 'Faqet e listës së ofruesit',
+  'lumen.providerDiscovery.previousPage': 'Faqja e mëparshme',
+  'lumen.providerDiscovery.reconnectProvider': 'Rilidh ofruesin',
+  'lumen.providerDiscovery.retryCountdown':
+    'Provo sërish pas {seconds} sekondash.',
+  'lumen.providerDiscovery.series': 'Seri',
+  'lumen.providerDiscovery.title': 'Zbulo tituj nga ofruesit',
+  'lumen.providerDiscovery.unmatchedMany':
+    '{count} tituj pa përputhje në këtë faqe',
+  'lumen.providerDiscovery.unmatchedOne':
+    '{count} titull pa përputhje në këtë faqe',
+  'lumen.providerDiscovery.unmatchedOnly': 'Vetëm pa përputhje',
+  'lumen.providerDiscovery.what': 'lista e ofruesit',
+  'lumen.providerFailure.reconnect': 'Rilidh ofruesin',
+  'lumen.providerFailure.retryCountdown':
+    'Provo sërish pas {seconds} sekondash.',
+  'lumen.recordings.active': 'Aktive',
+  'lumen.recordings.allStatuses': 'Të gjitha statuset',
+  'lumen.recordings.checking': 'Po kontrollohet TV-ja drejtpërdrejt…',
+  'lumen.recordings.countSummary':
+    '{completed} të regjistruara · {failed} të dështuara',
+  'lumen.recordings.emptyView':
+    'Nuk ka regjistrime që përputhen me këtë pamje.',
+  'lumen.recordings.followUpdateFailed':
+    'Nuk u arrit të përditësohej ndjekja e ekipit.',
+  'lumen.recordings.keep': 'Vazhdo regjistrimin',
+  'lumen.recordings.liveTvStatus': 'Statusi i TV-së drejtpërdrejt',
+  'lumen.recordings.loading': 'Po ngarkohen regjistrimet…',
+  'lumen.recordings.statusLoadError':
+    'Nuk u ngarkua statusi i TV-së drejtpërdrejt.',
+  'lumen.recordings.loadingSchedules': 'Po ngarkohen oraret e ekipeve…',
+  'lumen.recordings.loadingTeams': 'Po ngarkohen ekipet që ndjek…',
+  'lumen.recordings.maxFollowedTeams': 'Mund të ndjekësh deri në 20 ekipe.',
+  'lumen.recordings.refresh': 'Rifresko regjistrimet',
+  'lumen.recordings.scope': 'Fusha',
+  'lumen.recordings.statusFilter': 'Filtro sipas statusit',
+  'lumen.recordings.teamSchedules': 'oraret e ekipeve',
+  'lumen.recordings.updated': 'Regjistrimi u përditësua.',
+  'lumen.relatedVideo.backToDetails': 'Kthehu te hollësitë',
+  'lumen.relatedVideo.empty': 'Nuk u gjet asnjë titull',
+  'lumen.relatedVideo.recommendations': 'Rekomandime',
+  'lumen.relatedVideo.similarMovies': 'Filma të ngjashëm',
+  'lumen.relatedVideo.similarSeries': 'Seri të ngjashme',
+  'lumen.relatedVideo.what': 'tituj të lidhur',
+  'lumen.requestHistory.attempt': 'Përpjekja {count}',
+  'lumen.requestHistory.audiobook': 'Libër audio',
+  'lumen.requestHistory.changeRequest': 'Ndrysho',
+  'lumen.requestHistory.currentStatus': 'Gjendja aktuale: {status}',
+  'lumen.requestHistory.downloadedSize':
+    'Janë shkarkuar {complete} nga {total}',
+  'lumen.requestHistory.ebook': 'Libër elektronik',
+  'lumen.requestHistory.episodes': 'Episodet {episodes}',
+  'lumen.requestHistory.estimatedCompletion': 'Përfundimi i parashikuar',
+  'lumen.requestHistory.findDownloadFiles': 'Gjej skedarët e shkarkimit',
+  'lumen.requestHistory.importPending': 'në pritje të importimit',
+  'lumen.requestHistory.invalid':
+    'Përgjigjja për historikun e kërkesës është e pavlefshme.',
+  'lumen.requestHistory.item': 'historiku i kërkesës',
+  'lumen.requestHistory.loading': 'Po ngarkohet historiku i kërkesës…',
+  'lumen.requestHistory.mediaRemoveFailed': 'Nuk u hoq dot kopja e menaxhuar.',
+  'lumen.requestHistory.mediaRemoved':
+    'Kopja e menaxhuar u hoq. Historiku i kërkesës u ruajt.',
+  'lumen.requestHistory.nextAttempt': 'Përpjekja e radhës',
+  'lumen.requestHistory.noHistory':
+    'Nuk është regjistruar asnjë historik për këtë kërkesë.',
+  'lumen.requestHistory.ofAttempts': 'nga {count}',
+  'lumen.requestHistory.openTitle': 'Hap titullin',
+  'lumen.requestHistory.overQuota': 'Kuota është tejkaluar',
+  'lumen.requestHistory.refresh': 'Rifresko gjendjen',
+  'lumen.requestHistory.removeManagedCopy': 'Hiq nga shërbimi',
+  'lumen.requestHistory.removeRequest': 'Hiq',
+  'lumen.requestHistory.requestNumber': 'Kërkesa nr. {id}',
+  'lumen.requestHistory.requestedSeasons': 'Sezonet e kërkuara',
+  'lumen.requestHistory.showingLatest':
+    'Po shfaqen {shown} ngjarjet më të fundit nga {total} gjithsej.',
+  'lumen.requestHistory.unknown': 'E panjohur',
+  'lumen.requestHistory.unknownTitle': 'ky artikull',
+  'lumen.requestLimits.adult': 'Për të rritur',
+  'lumen.requestLimits.book': 'Libra',
+  'lumen.requestLimits.comic': 'Komikë',
+  'lumen.requestLimits.loadError': 'Nuk u ngarkuan dot kufijtë e kërkesave',
+  'lumen.requestLimits.loading': 'Po ngarkohen kufijtë e kërkesave…',
+  'lumen.requestLimits.lower': 'kufijtë e kërkesave',
+  'lumen.requestLimits.magazine': 'Revista',
+  'lumen.requestLimits.movie': 'Filma',
+  'lumen.requestLimits.music': 'Muzikë',
+  'lumen.requestLimits.noLimit': 'Pa kufi',
+  'lumen.requestLimits.period': 'Çdo {count} ditë',
+  'lumen.requestLimits.remaining': 'nga {count} të mbetura',
+  'lumen.requestLimits.software': 'Programe',
+  'lumen.requestLimits.title': 'Kufijtë e kërkesave',
+  'lumen.requestLimits.tv': 'Sezone',
+  'lumen.requestMapping.cancel': 'Anulo',
+  'lumen.requestMapping.chooseSeason': 'Zgjidh sezonin',
+  'lumen.requestMapping.chooseSeries': 'Zgjidh një seri në Sonarr',
+  'lumen.requestMapping.explanation':
+    'Përputh çdo sezon të kërkuar në TMDB me sezonin përkatës në TVDB ose në renditjen e zgjedhur në Sonarr.',
+  'lumen.requestMapping.lookupFailed':
+    'Nuk u ngarkuan dot seritë përkatëse nga Sonarr.',
+  'lumen.requestMapping.noSeries':
+    'Nuk u gjet asnjë seri përkatëse në Sonarr për këtë kërkesë.',
+  'lumen.requestMapping.numberedSeason': 'Sezoni {season}',
+  'lumen.requestMapping.open': 'Përputh sezonet',
+  'lumen.requestMapping.order': 'Renditja në Sonarr',
+  'lumen.requestMapping.saveFailed':
+    'Nuk u arrit të ruhej përputhja ose të riprovohej kërkesa.',
+  'lumen.requestMapping.seasonsFailed':
+    'Nuk u verifikua dot lista e sezoneve në TVDB.',
+  'lumen.requestMapping.series': 'Seria në Sonarr',
+  'lumen.requestMapping.specials': 'Sezoni 0 (episode speciale)',
+  'lumen.requestMapping.submit': 'Përputh sezonet dhe riprovo',
+  'lumen.requestMapping.success':
+    'Përputhja e sezoneve u ruajt dhe kërkesa u riprovua.',
+  'lumen.requestMapping.title': 'Përputh sezonet e serisë',
+  'lumen.requestMapping.tmdbSeason': 'TMDB S{season}',
+  'lumen.requestMapping.tmdbSeasonAccessible': 'Sezoni {season} në TMDB',
+  'lumen.requestService.approvalConfirmFailed':
+    'Nuk u konfirmua dot përditësimi i kësaj kërkese për libër audio. Kontrollo statusin e saj para se të riprovosh.',
+  'lumen.requestService.approvalFailed':
+    'Nuk u përditësua dot kërkesa për libër audio.',
+  'lumen.requestService.approvalLoadError':
+    'Nuk u ngarkuan dot miratimet për libra audio',
+  'lumen.requestService.approvalWhat': 'miratimet për libra audio',
+  'lumen.requestService.approvals':
+    'Kërkesa për libra audio në pritje të miratimit',
+  'lumen.requestService.approve': 'Mirato',
+  'lumen.requestService.approveTitle': 'Mirato {title}',
+  'lumen.requestService.checkApprovalTitle': 'Kontrollo statusin për {title}',
+  'lumen.requestService.checkStatus': 'Kontrollo statusin',
+  'lumen.requestService.available': 'në dispozicion',
+  'lumen.requestService.credentialsRequired':
+    'Që lidhja të jetë aktive, duhen emri i hostit dhe {credential}.',
+  'lumen.requestService.dashboard': 'Paneli i marrjes së mediave',
+  'lumen.requestService.dashboard.activeDownloads': 'Shkarkime aktive',
+  'lumen.requestService.dashboard.metrics': 'Treguesit',
+  'lumen.requestService.dashboard.recentRequests': 'Kërkesat e fundit',
+  'lumen.requestService.dashboardLoadError':
+    'Nuk u ngarkua paneli i shtimit të mediave',
+  'lumen.requestService.dashboardWhat': 'paneli i shtimit të mediave',
+  'lumen.requestService.deny': 'Refuzo',
+  'lumen.requestService.denyTitle': 'Refuzo {title}',
+  'lumen.requestService.discard': 'Hidh poshtë ndryshimet',
+  'lumen.requestService.enableRequests': 'Aktivizo kërkesat për {name}',
+  'lumen.requestService.feature.libraryHealth': 'Rregullimi i albumeve',
+  'lumen.requestService.feature.songId': 'SongID',
+  'lumen.requestService.feature.wishlist': 'Kërkesa për këngë',
+  'lumen.requestService.field.baseUrl': 'URL-ja bazë',
+  'lumen.requestService.field.hostname': 'Emri i hostit ose adresa IP',
+  'lumen.requestService.field.searchFilter': 'Filtri i kërkimit',
+  'lumen.requestService.https': 'Përdor HTTPS',
+  'lumen.requestService.loading': 'Po ngarkohen cilësimet e {name}…',
+  'lumen.requestService.loadingApprovals':
+    'Po ngarkohen kërkesat për libra audio…',
+  'lumen.requestService.loadingDashboard':
+    'Po ngarkohet paneli i shtimit të mediave…',
+  'lumen.requestService.noApprovals':
+    'Nuk ka kërkesa për libra audio në pritje të miratimit.',
+  'lumen.requestService.port': 'Porta',
+  'lumen.requestService.readmeConnected': 'Lidhja me ReadMeABook u vendos.',
+  'lumen.requestService.readmeConnection': 'Lidhja me ReadMeABook',
+  'lumen.requestService.removeSaved': 'Hiq të ruajturin',
+  'lumen.requestService.retry': 'Provo sërish',
+  'lumen.requestService.save': 'Ruaj ndryshimet',
+  'lumen.requestService.saveFailed': 'Nuk u ruajtën cilësimet e {name}.',
+  'lumen.requestService.saved': 'Cilësimet e {name} u ruajtën.',
+  'lumen.requestService.savedKey': 'Çelësi i ruajtur',
+  'lumen.requestService.secret.key': 'Çelësi API',
+  'lumen.requestService.secret.token': 'Tokeni API',
+  'lumen.requestService.settingsLoadError': 'Nuk u ngarkuan cilësimet e {name}',
+  'lumen.requestService.settingsWhat': 'cilësimet e {name}',
+  'lumen.requestService.soulseekConnected':
+    'Lidhja me slskdN {version} u vendos.',
+  'lumen.requestService.soulseekConnection': 'Lidhja me slskdN',
+  'lumen.requestService.soulseekHelp':
+    'Për kërkesat për këngë, përdor një çelës API të slskdN me leje leximi dhe shkrimi. SongID kërkon një çelës administratori.',
+  'lumen.requestService.test': 'Testo lidhjen',
+  'lumen.requestService.testFailed':
+    'Nuk u arrit të testohej lidhja me {name}.',
+  'lumen.requestService.title': 'Cilësimet e {name}',
+  'lumen.requestService.unavailable': 'nuk disponohet',
+  'lumen.resetPassword.backToSignIn': 'Kthehu te hyrja',
+  'lumen.resetPassword.confirmPassword': 'Konfirmo fjalëkalimin',
+  'lumen.resetPassword.email': 'Adresa e emailit',
+  'lumen.resetPassword.emailUnavailable':
+    'Rikuperimi i fjalëkalimit me email nuk është i disponueshëm. Kontakto administratorin.',
+  'lumen.resetPassword.newPassword': 'Fjalëkalimi i ri',
+  'lumen.resetPassword.passwordReset': 'Fjalëkalimi yt u rivendos.',
+  'lumen.resetPassword.passwordsMustMatch': 'Fjalëkalimet duhet të përputhen.',
+  'lumen.resetPassword.requestAction': 'Dërgo lidhjen e rikuperimit me email',
+  'lumen.resetPassword.requestFailure':
+    'Nuk u arrit të kërkohej lidhja për rivendosjen e fjalëkalimit. Provo përsëri.',
+  'lumen.resetPassword.requestNewLink': 'Kërko një lidhje të re',
+  'lumen.resetPassword.requested':
+    'Nëse ajo adresë është e lidhur me një llogari, do të marrësh një lidhje për të rivendosur fjalëkalimin.',
+  'lumen.resetPassword.resetAction': 'Rivendos fjalëkalimin',
+  'lumen.resetPassword.resetFailure':
+    'Fjalëkalimi nuk u rivendos. Provo përsëri ose kërko një lidhje të re.',
+  'lumen.resetPassword.title': 'Rivendos fjalëkalimin tënd',
+  'lumen.resetPassword.tooManyAttempts':
+    'Shumë përpjekje. Prit pak dhe provo përsëri.',
+  'lumen.savedConnectionHost.choose': 'Zgjidh një host të ruajtur',
+  'lumen.savedConnectionHost.label': 'Hosti i ruajtur i lidhjes',
+  'lumen.search.bestMatch': 'Përputhja më e mirë',
+  'lumen.search.bookSeries': 'Seri librash',
+  'lumen.search.browse': 'Shfleto',
+  'lumen.search.clear': 'Pastro',
+  'lumen.search.clearFilters': 'Pastro filtrat e zbulimit',
+  'lumen.search.comingSoon': 'Së shpejti',
+  'lumen.search.failed': 'Kërkimi dështoi',
+  'lumen.search.heading': 'Kërko',
+  'lumen.search.inScope': 'Në {scope}',
+  'lumen.search.nextPage': 'Faqja tjetër',
+  'lumen.search.noDiscoveryResults':
+    'Asnjë titull nuk përputhet me këta filtra zbulimi.',
+  'lumen.search.noMatches': 'Asnjë rezultat për “{term}”',
+  'lumen.search.noScopeMatches':
+    'Nuk u gjetën rezultate në {scope} për “{term}”',
+  'lumen.search.page': 'Faqja {page}',
+  'lumen.search.placeholder.allBooksManga': 'Filma, seri, libra, manga…',
+  'lumen.search.placeholder.allBooksNarrators':
+    'Filma, seri, libra, rrëfimtarë…',
+  'lumen.search.placeholder.allVideo': 'Filma dhe seri…',
+  'lumen.search.placeholder.allVideoComics': 'Filma, seri, komikë…',
+  'lumen.search.placeholder.comics': 'Kërko komikë dhe manga…',
+  'lumen.search.placeholder.scope': 'Kërko në {scope}…',
+  'lumen.search.previousPage': 'Faqja e mëparshme',
+  'lumen.search.providerFailed':
+    'Një ofrues kërkimi nuk u përgjigj. Provo përsëri.',
+  'lumen.search.recent': 'Kërkimet e fundit',
+  'lumen.search.resultPages': 'Faqet e rezultateve të kërkimit',
+  'lumen.search.retry': 'Provo përsëri',
+  'lumen.search.scope.all': 'Të gjitha',
+  'lumen.search.scope.audio': 'Libra audio',
+  'lumen.search.scope.author': 'Autorë',
+  'lumen.search.scope.comic': 'Komikë dhe manga',
+  'lumen.search.scope.ebook': 'Libra',
+  'lumen.search.scope.magazine': 'Revista',
+  'lumen.search.scope.movie': 'Filma',
+  'lumen.search.scope.music': 'Muzikë',
+  'lumen.search.scope.sports': 'Sporte',
+  'lumen.search.scope.tv': 'Seri',
+  'lumen.search.searchEverything': 'Kërko në të gjitha kategoritë',
+  'lumen.search.searchIn': 'Kërko në',
+  'lumen.search.searching': 'Po kërkohet…',
+  'lumen.search.section.albums': 'Albume',
+  'lumen.search.section.artists': 'Artistë',
+  'lumen.search.section.audiobooks': 'Libra audio',
+  'lumen.search.section.authors': 'Autorë',
+  'lumen.search.section.books': 'Libra',
+  'lumen.search.section.booksAndAudiobooks': 'Libra dhe libra audio',
+  'lumen.search.section.collections': 'Koleksione',
+  'lumen.search.section.comicsManga': 'Komikë dhe manga',
+  'lumen.search.section.leagues': 'Liga',
+  'lumen.search.section.magazines': 'Revista',
+  'lumen.search.section.movies': 'Filma',
+  'lumen.search.section.people': 'Persona',
+  'lumen.search.section.series': 'Seri',
+  'lumen.search.software': 'Programe',
+  'lumen.search.sort.artist.asc': 'Artisti A–Z',
+  'lumen.search.sort.artist.desc': 'Artisti Z–A',
+  'lumen.search.sort.author.asc': 'Autori A–Z',
+  'lumen.search.sort.author.desc': 'Autori Z–A',
+  'lumen.search.sort.date.asc': 'Më të vjetrat në fillim',
+  'lumen.search.sort.date.desc': 'Më të rejat në fillim',
+  'lumen.search.sort.director.asc': 'Regjisori A–Z',
+  'lumen.search.sort.director.desc': 'Regjisori Z–A',
+  'lumen.search.sort.publisher.asc': 'Botuesi A–Z',
+  'lumen.search.sort.publisher.desc': 'Botuesi Z–A',
+  'lumen.search.sort.rating.asc': 'Nga vlerësimi më i ulët',
+  'lumen.search.sort.rating.desc': 'Nga vlerësimi më i lartë',
+  'lumen.search.sort.title.asc': 'Titulli A–Z',
+  'lumen.search.sort.title.desc': 'Titulli Z–A',
+  'lumen.search.sort.writer.asc': 'Skenaristi A–Z',
+  'lumen.search.sort.writer.desc': 'Skenaristi Z–A',
+  'lumen.search.sortGroup.artist': 'Artisti',
+  'lumen.search.sortGroup.author': 'Autori',
+  'lumen.search.sortGroup.date': 'Data',
+  'lumen.search.sortGroup.director': 'Regjisori',
+  'lumen.search.sortGroup.publisher': 'Botuesi',
+  'lumen.search.sortGroup.rating': 'Vlerësimi',
+  'lumen.search.sortGroup.title': 'Titulli',
+  'lumen.search.sortGroup.writer': 'Skenaristi',
+  'lumen.search.sortResults': 'Rendit rezultatet',
+  'lumen.search.trending': 'Në trend këtë javë',
+  'lumen.search.tryFewerWords':
+    'Provo me më pak fjalë, me emrin e një autori ose të një rrëfimtari.',
+  'lumen.search.viewAllSeries': 'Shiko të gjitha rezultatet për seri',
+  'lumen.servarr.addService': 'Shto {service}',
+  'lumen.servarr.addTitle': 'Shto shërbimin {service}',
+  'lumen.servarr.all': 'Të gjitha',
+  'lumen.servarr.anime': 'Anime',
+  'lumen.servarr.animeLanguageProfile': 'Profili i gjuhës për anime',
+  'lumen.servarr.animeQualityProfile': 'Profili i cilësisë për anime',
+  'lumen.servarr.animeRequestTags': 'Etiketat e kërkesave për anime',
+  'lumen.servarr.animeRootFolder': 'Dosja rrënjë për anime',
+  'lumen.servarr.animeSeriesType': 'Lloji i serisë anime',
+  'lumen.servarr.announced': 'Njoftuar',
+  'lumen.servarr.audiobook': 'Libër audio',
+  'lumen.servarr.automatic': 'Automatik',
+  'lumen.servarr.backend': 'Backend',
+  'lumen.servarr.bindery': 'Bindery',
+  'lumen.servarr.binderyMappings': 'Lidhjet e përdoruesve me Bindery (JSON)',
+  'lumen.servarr.bookFormat': 'Formati i librit',
+  'lumen.servarr.bookorbitPassword': 'Fjalëkalimi i BookOrbit',
+  'lumen.servarr.bookorbitPasswordOrKey':
+    'Fjalëkalimi ose çelësi API i BookOrbit',
+  'lumen.servarr.bookorbitUsername': 'Emri i përdoruesit në BookOrbit',
+  'lumen.servarr.bookorbitUsernameOptional':
+    'Emri i përdoruesit në BookOrbit (lëre bosh nëse përdor çelës API)',
+  'lumen.servarr.bothFormats': 'Të dy formatet',
+  'lumen.servarr.cancel': 'Anulo',
+  'lumen.servarr.chooseFolder': 'Zgjidh një dosje',
+  'lumen.servarr.chooseMetadataProfile': 'Zgjidh një profil metadatash',
+  'lumen.servarr.chooseProfile': 'Zgjidh një profil',
+  'lumen.servarr.configuredServices': 'Shërbimet e konfiguruara',
+  'lumen.servarr.confirmRemoval': 'Konfirmo heqjen',
+  'lumen.servarr.connection.apiKey': 'Çelësi API',
+  'lumen.servarr.connection.baseUrl': 'Shtegu bazë',
+  'lumen.servarr.connection.externalUrl': 'URL-ja e jashtme',
+  'lumen.servarr.connection.hostname': 'Emri i hostit',
+  'lumen.servarr.connection.name': 'Emri i shërbimit',
+  'lumen.servarr.connection.port': 'Porta',
+  'lumen.servarr.connectionVerified': 'Lidhja me {service} u verifikua.',
+  'lumen.servarr.daily': 'Çdo ditë',
+  'lumen.servarr.default': 'Parazgjedhje',
+  'lumen.servarr.downloadQueueSize': 'Madhësia e radhës së shkarkimeve',
+  'lumen.servarr.ebook': 'Libër elektronik',
+  'lumen.servarr.editTitle': 'Redakto {service}',
+  'lumen.servarr.enableLibraryScan': 'Aktivizo skanimin e bibliotekës',
+  'lumen.servarr.enableSeasonFolders': 'Aktivizo dosjet sipas sezoneve',
+  'lumen.servarr.excludeTagsFromSync': 'Përjashto etiketat nga sinkronizimi',
+  'lumen.servarr.flag.is4k': 'Server 4K',
+  'lumen.servarr.flag.isDefault': 'Serveri i parazgjedhur',
+  'lumen.servarr.flag.preventSearch': 'Mos kërko automatikisht',
+  'lumen.servarr.flag.requestButtonAnimeOnly':
+    'Shfaq butonin e kërkesës vetëm për anime',
+  'lumen.servarr.flag.syncEnabled': 'Sinkronizo bibliotekën',
+  'lumen.servarr.flag.tagRequests': 'Etiketo kërkesat',
+  'lumen.servarr.flag.useSsl': 'Përdor HTTPS',
+  'lumen.servarr.inCinemas': 'Në kinema',
+  'lumen.servarr.keepService': 'Mbaje shërbimin',
+  'lumen.servarr.latestSeason': 'Sezoni më i fundit',
+  'lumen.servarr.lazyLibrarianApiKeyHelp':
+    'Përdor një çelës API me leje shkrimi nga LazyLibrarian, te Config → Interface.',
+  'lumen.servarr.loadingServices': 'Po ngarkohen shërbimet e {service}…',
+  'lumen.servarr.mappingHelp':
+    'Lidh ID-të e përdoruesve të SeerrNG me ID-të e përdoruesve të Bindery.',
+  'lumen.servarr.mappingInstructions':
+    'Fut një objekt JSON me ID-të numerike të plota pozitive të përdoruesve të SeerrNG si çelësa dhe ID-të e përdoruesve të Bindery si vlera.',
+  'lumen.servarr.metadataDiagnosticFallback':
+    'Nuk u krye diagnostikimi i metadatave të librit. Provo përsëri.',
+  'lumen.servarr.metadataLanguage': 'Gjuha e metadatave',
+  'lumen.servarr.metadataProfile': 'Profili i metadatave',
+  'lumen.servarr.metadataSource': 'Burimi i metadatave: {source}',
+  'lumen.servarr.minimumAvailability': 'Disponueshmëria minimale',
+  'lumen.servarr.monitorNewItems': 'Monitoro artikujt e rinj',
+  'lumen.servarr.noServices':
+    'Nuk është konfiguruar asnjë shërbim për {service}.',
+  'lumen.servarr.none': 'Asnjë',
+  'lumen.servarr.official': 'Zyrtar',
+  'lumen.servarr.provider.backissue': 'BackIssue',
+  'lumen.servarr.provider.kapowarr': 'Kapowarr',
+  'lumen.servarr.provider.lazylibrarian': 'LazyLibrarian',
+  'lumen.servarr.provider.mylar': 'Mylar',
+  'lumen.servarr.provider.readarr': 'Libra dhe libra audio',
+  'lumen.servarr.provider.sportarr': 'Sportarr',
+  'lumen.servarr.providerLabel': 'Ofruesi: {provider}',
+  'lumen.servarr.qualityProfile': 'Profili i cilësisë',
+  'lumen.servarr.readarrBackend': 'ChaptarrNG ose i përputhshëm me Readarr',
+  'lumen.servarr.released': 'Publikuar',
+  'lumen.servarr.removeConfirmation':
+    'Ta heqësh {service} si destinacion për kërkesat?',
+  'lumen.servarr.removeFallback': 'Shërbimi {service} nuk u hoq.',
+  'lumen.servarr.removeConfirmFailure':
+    'Serveri nuk e konfirmoi heqjen e këtij shërbimi {service}. Mbaje formularin hapur dhe provo përsëri.',
+  'lumen.servarr.removeService': 'Hiq shërbimin',
+  'lumen.servarr.requestButtonLabel': 'Teksti i butonit të kërkesës',
+  'lumen.servarr.requestTags': 'Etiketat e kërkesave',
+  'lumen.servarr.retry': 'Provo përsëri',
+  'lumen.servarr.rootFolder': 'Dosja rrënjë',
+  'lumen.servarr.runMetadataDiagnostic': 'Diagnostiko metadatat',
+  'lumen.servarr.saveConfirmFailure':
+    'Serveri nuk e konfirmoi ruajtjen e cilësimeve të {service}. Mbaje formularin hapur dhe provo përsëri.',
+  'lumen.servarr.saveFallback': 'Shërbimi {service} nuk u ruajt.',
+  'lumen.servarr.saveService': 'Ruaj {service}',
+  'lumen.servarr.savedKey': 'Çelësi i ruajtur',
+  'lumen.servarr.searchOnApproval': 'Kërko pas miratimit',
+  'lumen.servarr.seasonOrder': 'Renditja e sezoneve',
+  'lumen.servarr.seriesLanguageProfile': 'Profili i gjuhës së serisë',
+  'lumen.servarr.seriesType': 'Lloji i serisë',
+  'lumen.servarr.services': 'Shërbimet e {service}',
+  'lumen.servarr.servicesLoadFailed': 'Shërbimet e {service} nuk u ngarkuan',
+  'lumen.servarr.servicesTitle': 'Shërbimet e {service}',
+  'lumen.servarr.standard': 'Standard',
+  'lumen.servarr.standardRootFolder': 'Përdor dosjen rrënjë standarde',
+  'lumen.servarr.testFallback':
+    '{service} nuk u testua dot. Kontrollo adresën dhe çelësin API.',
+  'lumen.servarr.testService': 'Testo {service}',
+  'lumen.servarr.useDefault': 'Përdor parazgjedhjen',
+  'lumen.shell.back': 'Prapa',
+  'lumen.shell.backToDiscover': 'Kthehu te Zbulo',
+  'lumen.shell.mediaServerSignInRequired':
+    'Dil nga llogaria te «Ti», pastaj hyr sërish me llogarinë tënde Jellyfin ose Emby për të rikthyer qasjen te biblioteka dhe riprodhimin.',
+  'lumen.shell.nothingHere': 'S’ka asgjë këtu',
+  'lumen.shell.openFullSeerrNG': 'hap SeerrNG të plotë',
+  'lumen.shell.openYou': 'Hap «Ti»',
+  'lumen.shell.or': 'ose',
+  'lumen.shell.pageMissing': 'Kjo faqe nuk ekziston në Lumen.',
+  'lumen.shell.pageNotFound': 'Faqja nuk u gjet',
+  'lumen.shell.searchAll': 'Kërko filma, seri, libra, rrëfimtarë…',
+  'lumen.shell.searchAllWithComics': 'Kërko filma, seri, libra, manga…',
+  'lumen.shell.searchAudio': 'Kërko libra audio dhe rrëfimtarë…',
+  'lumen.shell.searchBooks': 'Kërko libra dhe autorë…',
+  'lumen.shell.searchComics': 'Kërko komikë dhe manga…',
+  'lumen.shell.searchMovies': 'Kërko filma…',
+  'lumen.shell.searchSeries': 'Kërko seri…',
+  'lumen.shell.searchVideo': 'Kërko filma dhe seri…',
+  'lumen.shell.searchVideoWithComics': 'Kërko filma, seri, komikë…',
+  'lumen.software.apiKey': 'Çelësi i API-së',
+  'lumen.software.assignAll': 'Caktoji të gjitha te',
+  'lumen.software.baseUrl': 'Shtegu bazë',
+  'lumen.software.catalog': 'Katalogu i emulimit',
+  'lumen.software.catalogSource': 'Burimi i katalogut',
+  'lumen.software.connection': 'Lidhja',
+  'lumen.software.datReady': 'Katalogu DAT është gati për {count} sisteme.',
+  'lumen.software.discard': 'Hiq ndryshimet',
+  'lumen.software.group': 'Grupi',
+  'lumen.software.hostname': 'Emri i hostit',
+  'lumen.software.igdbReady': 'Katalogu IGDB është gati.',
+  'lumen.software.loading': 'Po ngarkohen cilësimet për marrjen e programeve…',
+  'lumen.software.loadingMatches': 'Po ngarkohen përputhjet e platformave…',
+  'lumen.software.modern': 'Moderne',
+  'lumen.software.noAutomaticMatch': 'Pa përputhje automatike',
+  'lumen.software.operationFailed': 'Veprimi për marrjen e programeve dështoi.',
+  'lumen.software.platform': 'Platforma',
+  'lumen.software.platformMatching': 'Përputhja e platformave me IGDB',
+  'lumen.software.port': 'Porta',
+  'lumen.software.preview': 'Shiko përputhjet e platformave',
+  'lumen.software.removeSaved': 'Hiq çelësin e ruajtur',
+  'lumen.software.removeSteamKey': 'Hiq çelësin e ruajtur të Steam',
+  'lumen.software.retro': 'Retro',
+  'lumen.software.save': 'Ruaj ndryshimet',
+  'lumen.software.saved': 'Cilësimet për marrjen e programeve u ruajtën.',
+  'lumen.software.savedKey': 'I ruajtur',
+  'lumen.software.savedPlatformUnavailable':
+    'Platforma e ruajtur {id} nuk është e disponueshme',
+  'lumen.software.settings': 'cilësimet e marrjes së programeve',
+  'lumen.software.steamImport': 'Importimi i bibliotekës së Steam',
+  'lumen.software.steamKey': 'Çelësi i Steam Web API',
+  'lumen.software.systems': 'sistemet e mbështetura',
+  'lumen.software.test': 'Testo',
+  'lumen.software.title': 'Marrja e programeve',
+  'lumen.software.unassigned': 'Pa caktuar',
+  'lumen.software.unmatchedDat': 'Ndër emrat DAT pa përputhje janë {names}.',
+  'lumen.software.useHttpsFor': 'Përdor HTTPS për',
+  'lumen.softwareHistory.confirmAction': 'Konfirmo: {action}',
+  'lumen.softwareHistory.confirmAfterNoDownload':
+    'Nuk u gjet asnjë shkarkim — {action}',
+  'lumen.softwareHistory.confirmCancel': 'Ta anulosh këtë kërkesë për program?',
+  'lumen.softwareHistory.confirmDecline':
+    'Ta refuzosh këtë kërkesë për program?',
+  'lumen.softwareHistory.confirmStopTracking':
+    'Ta heqësh këtë kërkesë bashkë me historikun e saj nga SeerrNG? Ofruesi do të vazhdojë shkarkimin.',
+  'lumen.softwareHistory.confirmWithdraw':
+    'Ta tërheqësh këtë kërkesë për program që është në pritje?',
+  'lumen.softwareHistory.keepOriginal': 'Mbaj origjinalin',
+  'lumen.softwareHistory.openPatchProject': 'Hap projektin e modifikimit',
+  'lumen.softwareHistory.openPatchVersion':
+    'Hap versionin e kërkuar të modifikimit',
+  'lumen.softwareHistory.replaceOriginal': 'Zëvendëso origjinalin',
+  'lumen.softwareHistory.selectionAddons': 'Shtesat e zgjedhura',
+  'lumen.softwareHistory.selectionEdition': 'Edicioni i plotë',
+  'lumen.softwareHistory.selectionManyAddons': '{count} shtesa',
+  'lumen.softwareHistory.selectionOneAddon': '1 shtesë',
+  'lumen.songIdentify.albums': 'Albume',
+  'lumen.songIdentify.availability':
+    'disponueshmëria e identifikimit të këngëve',
+  'lumen.songIdentify.availabilityFailure':
+    'Nuk u arrit të kontrollohej nëse identifikimi i këngëve është i disponueshëm.',
+  'lumen.songIdentify.availabilityTitle':
+    'Identifikimi i këngëve nuk është i disponueshëm',
+  'lumen.songIdentify.exactMatch': 'Përputhje e saktë',
+  'lumen.songIdentify.failed': 'Identifikimi i këngës dështoi.',
+  'lumen.songIdentify.identify': 'Identifiko',
+  'lumen.songIdentify.identifying': 'Po identifikohet…',
+  'lumen.songIdentify.noMatches': 'Nuk u gjet asnjë regjistrim që përputhet.',
+  'lumen.songIdentify.openAlbum': 'Hap albumin',
+  'lumen.songIdentify.pollFailure':
+    'Nuk u arrit të lexohej ecuria e identifikimit.',
+  'lumen.songIdentify.progressName': 'ecuria e identifikimit',
+  'lumen.songIdentify.progressTitle': 'Nuk u ngarkua ecuria e identifikimit',
+  'lumen.songIdentify.queuePosition': 'Në radhë (pozicioni {position})',
+  'lumen.songIdentify.requestFailure': 'Nuk u arrit të kërkohej kënga.',
+  'lumen.songIdentify.requestTrack': 'Kërko këngën',
+  'lumen.songIdentify.requiresAccess':
+    'Për të identifikuar këngë, duhet të kesh leje për të kërkuar këngë.',
+  'lumen.songIdentify.requiresService':
+    'Për të identifikuar këngë, një administrator duhet të lidhë slskdN.',
+  'lumen.songIdentify.retry': 'Provo sërish',
+  'lumen.songIdentify.sourceLabel': 'Lidhje ose përshkrim',
+  'lumen.songIdentify.startFailure': 'Kënga nuk u identifikua.',
+  'lumen.songIdentify.title': 'Identifiko një këngë',
+  'lumen.songIdentify.trackRequested': 'Kënga u kërkua',
+  'lumen.songIdentify.trackRequests': 'Kërkesat për këngë',
+  'lumen.songIdentify.tracks': 'Këngë',
+  'lumen.soon.all': 'Të gjitha',
+  'lumen.soon.approvalRequested': 'U kërkua miratim për {title}',
+  'lumen.soon.description':
+    'Kërkoje paraprakisht dhe do të shkarkohet ditën e publikimit.',
+  'lumen.soon.empty': 'Nuk u gjet asnjë titull që pritet të dalë.',
+  'lumen.soon.loading': 'Po ngarkohen titujt që pritet të dalin…',
+  'lumen.soon.media': 'Titujt që pritet të dalin',
+  'lumen.soon.movie': 'Film',
+  'lumen.soon.movieTitle': 'Filma',
+  'lumen.soon.movies': 'filma që pritet të dalin',
+  'lumen.soon.request': 'Kërko',
+  'lumen.soon.requestFailed': 'Kërkesa dështoi',
+  'lumen.soon.requested': 'Kërkuar',
+  'lumen.soon.requestedMovie':
+    'U kërkua {title}. Do të shkarkohet sapo të dalë.',
+  'lumen.soon.series': 'seri që pritet të dalin',
+  'lumen.soon.seriesTitle': 'Seri',
+  'lumen.soon.showMore': 'Shfaq më shumë {media}',
+  'lumen.soon.title': 'Së shpejti',
+  'lumen.status.allInLibrary': 'Të gjithë ({count}) në bibliotekë',
+  'lumen.status.blocklisted': 'Në listën e bllokimit',
+  'lumen.status.complete': 'Përfunduar',
+  'lumen.status.downloading': 'Po shkarkohet',
+  'lumen.status.downloadingPercent': 'Po shkarkohet {percent}%',
+  'lumen.status.inLibrary': 'Në bibliotekë',
+  'lumen.status.onServer': 'Në {server}',
+  'lumen.status.ownedInLibrary': '{owned} nga {total} në bibliotekë',
+  'lumen.status.partlyInLibrary': 'Pjesërisht në bibliotekë',
+  'lumen.status.partlyOnServer': 'Pjesërisht në {server}',
+  'lumen.status.queued': 'Në radhë',
+  'lumen.status.requested': 'Kërkuar',
+  'lumen.status.processing': 'Po përpunohet',
+  'lumen.status.shared': 'Në dispozicion të përdoruesve të tjerë',
+  'lumen.streamingFilter.apply': 'Zbato filtrin e transmetimit',
+  'lumen.streamingFilter.clear': 'Hiq filtrin e transmetimit',
+  'lumen.streamingFilter.exclude': 'Përjashto',
+  'lumen.streamingFilter.form': 'Filtri i shërbimeve të transmetimit',
+  'lumen.streamingFilter.include': 'Përfshi',
+  'lumen.streamingFilter.limit': 'Zgjidh deri në 50 shërbime.',
+  'lumen.streamingFilter.loading': 'Po ngarkohen shërbimet e transmetimit…',
+  'lumen.streamingFilter.match': 'Përputhja sipas ofruesit',
+  'lumen.streamingFilter.region': 'Rajoni i transmetimit',
+  'lumen.streamingFilter.services': 'Shërbimet e transmetimit',
+  'lumen.streamingFilter.selectedCount': 'Të zgjedhura: {count}',
+  'lumen.streamingFilter.servicesLower': 'shërbimet e transmetimit',
+  'lumen.streamingPolicy.action': 'Veprimi për kërkesën',
+  'lumen.streamingPolicy.allowOverride': 'Lejo përjashtime sipas përdoruesit',
+  'lumen.streamingPolicy.approve': 'Mirato',
+  'lumen.streamingPolicy.available': 'I disponueshëm me abonimet e kërkuesit',
+  'lumen.streamingPolicy.confirmFailure':
+    'Nuk u konfirmua dot politika e ruajtur për kërkesat e transmetimit.',
+  'lumen.streamingPolicy.description':
+    'Zbato një veprim në bazë të abonimeve të kërkuesit në shërbimet e transmetimit.',
+  'lumen.streamingPolicy.enabled':
+    'Aktivizo politikën për kërkesat e transmetimit',
+  'lumen.streamingPolicy.loading':
+    'Po ngarkohet politika për kërkesat e transmetimit…',
+  'lumen.streamingPolicy.pending': 'Kërko miratim',
+  'lumen.streamingPolicy.reject': 'Refuzo',
+  'lumen.streamingPolicy.rejectionMessage': 'Mesazhi i refuzimit',
+  'lumen.streamingPolicy.save': 'Ruaj politikën për kërkesat e transmetimit',
+  'lumen.streamingPolicy.saveFailure':
+    'Nuk u ruajt dot politika për kërkesat e transmetimit.',
+  'lumen.streamingPolicy.saved':
+    'Politika për kërkesat e transmetimit u ruajt.',
+  'lumen.streamingPolicy.title': 'Politika për kërkesat e transmetimit',
+  'lumen.streamingPolicy.unavailable':
+    'I padisponueshëm me abonimet e kërkuesit',
+  'lumen.streamingPolicy.what': 'politika për kërkesat e transmetimit',
+  'lumen.streamingPolicy.when': 'Kur titulli është',
+  'lumen.studioFilter.empty': 'Nuk u gjet asnjë studio prodhimi që përputhet.',
+  'lumen.studioFilter.loading': 'Po kërkohen studiot e prodhimit…',
+  'lumen.studioFilter.next': 'Faqja tjetër e studiove',
+  'lumen.studioFilter.pages': 'Faqet e studiove',
+  'lumen.studioFilter.previous': 'Faqja e mëparshme e studiove',
+  'lumen.studioFilter.results': 'Rezultatet për studiot',
+  'lumen.studioFilter.search': 'Kërko studio',
+  'lumen.studioFilter.searchLabel': 'Kërko studio prodhimi',
+  'lumen.studioFilter.what': 'studiot e prodhimit',
+  'lumen.subjectTags.exclude': 'Përjashto',
+  'lumen.subjectTags.include': 'Përfshi',
+  'lumen.subjectTags.match': 'Përputhja e etiketave',
+  'lumen.subjectTags.removeExcluded': 'Hiq {name} nga etiketat e përjashtuara',
+  'lumen.subjectTags.removeIncluded': 'Hiq {name} nga etiketat e përfshira',
+  'lumen.subjectTags.search': 'Kërko etiketa',
+  'lumen.subjectTags.searchLabel': 'Kërko etiketa tematike',
+  'lumen.subjectTags.selected': 'Etiketat tematike të zgjedhura',
+  'lumen.swipeHistory.allCategories': 'Të gjitha kategoritë',
+  'lumen.swipeHistory.cancel': 'Anulo',
+  'lumen.swipeHistory.category': 'Kategoria e historikut',
+  'lumen.swipeHistory.category.adult': 'Për të rritur',
+  'lumen.swipeHistory.category.apps': 'Aplikacione',
+  'lumen.swipeHistory.category.audiobooks': 'Libra audio',
+  'lumen.swipeHistory.category.books': 'Libra',
+  'lumen.swipeHistory.category.comics': 'Komikë',
+  'lumen.swipeHistory.category.games': 'Lojëra',
+  'lumen.swipeHistory.category.magazines': 'Revista',
+  'lumen.swipeHistory.category.movies': 'Filma',
+  'lumen.swipeHistory.category.music': 'Muzikë',
+  'lumen.swipeHistory.category.retroGames': 'Lojëra retro',
+  'lumen.swipeHistory.category.series': 'Seri',
+  'lumen.swipeHistory.category.sports': 'Sporte',
+  'lumen.swipeHistory.clearHistory': 'Pastro historikun',
+  'lumen.swipeHistory.clearedCount': 'U fshinë {count} vendime.',
+  'lumen.swipeHistory.confirmClearAll':
+    'Të hiqen nga historiku titujt e kapërcyer, të parë dhe të lexuar në të gjitha kategoritë?',
+  'lumen.swipeHistory.confirmClearCategory':
+    'Të hiqen nga historiku titujt e kapërcyer, të parë dhe të lexuar në kategorinë {category}?',
+  'lumen.swipeHistory.confirmClearHistory': 'Konfirmo pastrimin e historikut',
+  'lumen.swipeHistory.empty': 'Nuk ka vendime në këtë kategori.',
+  'lumen.swipeHistory.latestLimit': 'Shfaqen 200 vendimet e fundit.',
+  'lumen.swipeHistory.loading': 'Po ngarkohet historiku i «Rrëshqit»…',
+  'lumen.swipeHistory.passed': 'Të kapërcyer',
+  'lumen.swipeHistory.requested': 'Të kërkuar',
+  'lumen.swipeHistory.restore': 'Rikthe',
+  'lumen.swipeHistory.restoreSuccess': 'U rikthye {title}.',
+  'lumen.swipeHistory.restoreTitle': 'Rikthe {title}',
+  'lumen.swipeHistory.seenOrRead': 'Të parë ose të lexuar',
+  'lumen.swipeHistory.title': 'Historiku i «Rrëshqit»',
+  'lumen.swipeHistory.updateError': 'Nuk u përditësua historiku i «Rrëshqit».',
+  'lumen.swipeHistory.viewRequests': 'Shiko kërkesat',
+  'lumen.swipeHistory.what': 'Historiku i «Rrëshqit»',
+  'lumen.tmdbList.discover': 'Zbulo',
+  'lumen.tmdbList.empty': 'Nuk ka tituj në këtë faqe.',
+  'lumen.tmdbList.invalidId': 'ID-ja e listës së TMDB nuk është e vlefshme.',
+  'lumen.tmdbList.loadFailed': 'Lista e TMDB nuk u ngarkua',
+  'lumen.tmdbList.nextPage': 'Faqja tjetër',
+  'lumen.tmdbList.pageNumber': 'Faqja {page}',
+  'lumen.tmdbList.pages': 'Faqet e listës së TMDB',
+  'lumen.tmdbList.previousPage': 'Faqja e mëparshme',
+  'lumen.tmdbList.retry': 'Provo sërish',
+  'lumen.tmdbList.title': 'Lista e TMDB',
+  'lumen.tmdbList.what': 'listë e TMDB',
+  'lumen.trackRequests.activeOnly': 'Vetëm aktive',
+  'lumen.trackRequests.allRequests': 'Të gjitha kërkesat',
+  'lumen.trackRequests.approve': 'Mirato',
+  'lumen.trackRequests.availability': 'disponueshmëria e kërkesave për këngë',
+  'lumen.trackRequests.backToMusic': 'Kthehu te muzika',
+  'lumen.trackRequests.cancelRequest': 'Anulo kërkesën',
+  'lumen.trackRequests.confirmTitle': 'Ta konfirmosh veprimin «{action}»?',
+  'lumen.trackRequests.decline': 'Refuzo',
+  'lumen.trackRequests.empty':
+    'Asnjë kërkesë për këngë nuk përputhet me këta filtra.',
+  'lumen.trackRequests.goBack': 'Kthehu',
+  'lumen.trackRequests.identifySong': 'Identifiko një këngë',
+  'lumen.trackRequests.loadFailed': 'Kërkesat për këngë nuk u ngarkuan',
+  'lumen.trackRequests.loading': 'Po ngarkohen kërkesat për këngë…',
+  'lumen.trackRequests.myRequests': 'Kërkesat e mia',
+  'lumen.trackRequests.nextPage': 'Faqja tjetër',
+  'lumen.trackRequests.pageNumber': 'Faqja {page}',
+  'lumen.trackRequests.pages': 'Faqet e kërkesave për këngë',
+  'lumen.trackRequests.previousPage': 'Faqja e mëparshme',
+  'lumen.trackRequests.requestedBy': 'Kërkuar nga {name}',
+  'lumen.trackRequests.requests': 'kërkesa për këngë',
+  'lumen.trackRequests.retry': 'Provo sërish',
+  'lumen.trackRequests.scope': 'Fusha',
+  'lumen.trackRequests.searchCounts':
+    'Kërkime: {searches} · Përputhjet e fundit: {matches}',
+  'lumen.trackRequests.showAll': 'Shfaq të gjitha',
+  'lumen.trackRequests.status': 'Statusi',
+  'lumen.trackRequests.status.cancelled': 'Anuluar',
+  'lumen.trackRequests.status.completed': 'Shkarkuar',
+  'lumen.trackRequests.status.declined': 'Refuzuar',
+  'lumen.trackRequests.status.failed': 'Dështoi',
+  'lumen.trackRequests.status.pending': 'Në pritje të miratimit',
+  'lumen.trackRequests.status.searching': 'Po kërkohet',
+  'lumen.trackRequests.statusLoadFailed':
+    'Nuk u ngarkua statusi i kërkesës për këngë',
+  'lumen.trackRequests.title': 'Kërkesat për këngë',
+  'lumen.trackRequests.unconfigured':
+    'Kërkesat për këngë në Soulseek nuk janë të disponueshme derisa një administrator të lidhë slskdN.',
+  'lumen.trackRequests.updateFailed': 'Kërkesa nuk u përditësua.',
+  'lumen.trending.all': 'Të gjitha',
+  'lumen.trending.daily': 'Ditore',
+  'lumen.trending.loadError': 'Nuk u ngarkuan titujt në trend',
+  'lumen.trending.loading': 'Po ngarkohet…',
+  'lumen.trending.media': 'Media në trend',
+  'lumen.trending.movies': 'Filma',
+  'lumen.trending.noTitles': 'Nuk u gjet asnjë titull në trend.',
+  'lumen.trending.series': 'Seri',
+  'lumen.trending.showMore': 'Shfaq më shumë tituj në trend',
+  'lumen.trending.timeWindow': 'Periudha e trendeve',
+  'lumen.trending.title': 'Në trend',
+  'lumen.trending.weekly': 'Javore',
+  'lumen.tunerr.channels': '{count} kanale',
+  'lumen.tunerr.checking': 'Po kontrollohet integrimi me Sportarr…',
+  'lumen.tunerr.connect': 'Lidh burimet e Sportarr',
+  'lumen.tunerr.connection': 'Lidhja me Tunerr',
+  'lumen.tunerr.deckConnected': 'Lidhja me Deck u vendos.',
+  'lumen.tunerr.deckUnavailable': 'Deck nuk është i disponueshëm.',
+  'lumen.tunerr.disabled': 'Joaktiv',
+  'lumen.tunerr.discard': 'Hidh poshtë ndryshimet',
+  'lumen.tunerr.enable': 'Aktivizo Tunerr',
+  'lumen.tunerr.enabled': 'Aktiv',
+  'lumen.tunerr.eventCount': '{matched} nga {total}',
+  'lumen.tunerr.feedLink': 'Lidhja e burimit',
+  'lumen.tunerr.feedsSynced': 'Burimet e Sportarr u sinkronizuan.',
+  'lumen.tunerr.field.baseUrl': 'URL-ja bazë',
+  'lumen.tunerr.field.deckPort': 'Porta e Deck',
+  'lumen.tunerr.field.guideHours': 'Intervali i guidës (orë)',
+  'lumen.tunerr.field.guideUrl': 'URL-ja e guidës XMLTV',
+  'lumen.tunerr.field.hostname': 'Emri i hostit',
+  'lumen.tunerr.field.sportarrBaseUrl': 'URL-ja e Tunerr nga Sportarr',
+  'lumen.tunerr.field.tunerPort': 'Porta e sintonizuesit',
+  'lumen.tunerr.field.username': 'Emri i përdoruesit për Deck',
+  'lumen.tunerr.guideConnected': 'Lidhja me guidën u vendos.',
+  'lumen.tunerr.guideUnavailable': 'Udhëzuesi nuk është i disponueshëm.',
+  'lumen.tunerr.https': 'Përdor HTTPS',
+  'lumen.tunerr.linked': 'Lidhur',
+  'lumen.tunerr.loading': 'Po ngarkohen cilësimet e Tunerr…',
+  'lumen.tunerr.matchedEvents': 'Ngjarjet e përputhura',
+  'lumen.tunerr.missingFeatures':
+    'Veçoritë e padisponueshme të panelit përfshijnë',
+  'lumen.tunerr.needsAttention': 'Kërkon vëmendje',
+  'lumen.tunerr.notConfigured': 'Pa konfiguruar',
+  'lumen.tunerr.operationFailed': 'Veprimi në Tunerr dështoi.',
+  'lumen.tunerr.password': 'Fjalëkalimi i panelit',
+  'lumen.tunerr.programs': '{count} programe',
+  'lumen.tunerr.reachable': 'I arritshëm',
+  'lumen.tunerr.refresh': 'Përditëso statusin',
+  'lumen.tunerr.removePassword': 'Hiq fjalëkalimin e ruajtur',
+  'lumen.tunerr.running': 'Aktivizuar',
+  'lumen.tunerr.save': 'Ruaj ndryshimet',
+  'lumen.tunerr.saved': 'Cilësimet e Tunerr u ruajtën.',
+  'lumen.tunerr.savedPassword': 'Ruajtur',
+  'lumen.tunerr.settings': 'Cilësimet e Tunerr',
+  'lumen.tunerr.sportarrFeeds': 'Burimet e Sportarr',
+  'lumen.tunerr.sportsAutomation': 'Automatizimi i sporteve',
+  'lumen.tunerr.stopped': 'Çaktivizuar',
+  'lumen.tunerr.sync': 'Sinkronizo burimet e Sportarr',
+  'lumen.tunerr.test': 'Testo panelin dhe udhëzuesin',
+  'lumen.tunerr.title': 'Cilësimet e Tunerr',
+  'lumen.tunerr.tunerSource': 'Burimi i sintonizuesit',
+  'lumen.tunerr.unavailable': 'I padisponueshëm',
+  'lumen.tunerr.unchecked': 'Pa kontrolluar',
+  'lumen.tunerr.unlinked': 'Pa lidhur',
+  'lumen.tunerr.unreachable': 'I paarritshëm',
+  'lumen.tunerr.xmltvGuide': 'Udhëzuesi XMLTV',
+  'lumen.tv.allMissing': 'Mungojnë të gjitha ({count})',
+  'lumen.tv.approved': 'Miratuar',
+  'lumen.tv.availableOthers': 'Në dispozicion të përdoruesve të tjerë',
+  'lumen.tv.blocklisted': 'Në listën e bllokimit',
+  'lumen.tv.cancel': 'Anulo',
+  'lumen.tv.clear': 'Pastro',
+  'lumen.tv.collections.empty': 'Kjo seri nuk ka koleksione në katalog.',
+  'lumen.tv.collections.loading': 'Po ngarkohen koleksionet e serisë…',
+  'lumen.tv.collections.title': 'Koleksionet e serisë',
+  'lumen.tv.collections.what': 'koleksione serish',
+  'lumen.tv.entireSeries': 'E gjithë seria',
+  'lumen.tv.episode': 'episod',
+  'lumen.tv.episodes': 'episode',
+  'lumen.tv.episodesDuration': '{duration} episode',
+  'lumen.tv.everythingMissingTicked':
+    'Është shënuar gjithçka që nuk e ke ende.',
+  'lumen.tv.fact.createdBy': 'Krijuar nga',
+  'lumen.tv.fact.episodeLength': 'Kohëzgjatja e episodit',
+  'lumen.tv.fact.episodes': 'Episodet',
+  'lumen.tv.fact.firstAirDate': 'Data e transmetimit të parë',
+  'lumen.tv.fact.genres': 'Zhanret',
+  'lumen.tv.fact.lastAired': 'Transmetimi i fundit',
+  'lumen.tv.fact.network': 'Rrjeti televiziv',
+  'lumen.tv.fact.nextEpisode': 'Episodi i radhës',
+  'lumen.tv.fact.originalLanguage': 'Gjuha origjinale',
+  'lumen.tv.fact.productionCountries': 'Vendet e prodhimit',
+  'lumen.tv.fact.seriesType': 'Lloji i serisë',
+  'lumen.tv.fact.status': 'Statusi',
+  'lumen.tv.fact.stillAiring': 'Ende në transmetim',
+  'lumen.tv.fact.streamingProviders': 'Platformat e transmetimit',
+  'lumen.tv.franchise': 'Franshiza',
+  'lumen.tv.in4k': ' në 4K',
+  'lumen.tv.laterSeasonNote':
+    'Për sezonet pasuese, mund të duhet të përfundosh sezonin e rregullt paraardhës në serverin tënd të lidhur të mediave.',
+  'lumen.tv.latestSeasonOnly': 'Vetëm sezoni më i fundit',
+  'lumen.tv.oneSeason': '{count} sezon',
+  'lumen.tv.pickSeasons': 'Zgjidh sezonet',
+  'lumen.tv.premieres': 'Premiera më {date}',
+  'lumen.tv.recommendations': 'Rekomandime',
+  'lumen.tv.relatedTitles': 'Tituj të lidhur',
+  'lumen.tv.requestAnyway': 'Kërkoje gjithsesi',
+  'lumen.tv.requestApproval': 'Miratimi i kërkesës',
+  'lumen.tv.requestEntireSeries': 'Kërko gjithë serinë',
+  'lumen.tv.selectEntireSeries': 'Zgjidh gjithë serinë',
+  'lumen.tv.requestMissingSeasons': 'Kërko {count} sezone që mungojnë',
+  'lumen.tv.requestMoreSeasons': 'Kërko edhe {count} sezone',
+  'lumen.tv.requestSeason': 'Kërko {count} sezon',
+  'lumen.tv.requestSeasons': 'Kërko {count} sezone',
+  'lumen.tv.requested': 'Kërkuar',
+  'lumen.tv.requestedBy': 'kërkuar nga {name}',
+  'lumen.tv.requestedOn': 'më {date}',
+  'lumen.tv.seasonCount': '{count} sezone',
+  'lumen.tv.seasons': 'Sezonet',
+  'lumen.tv.mediaServerDetails': 'Serveri i mediave',
+  'lumen.tv.similar': 'Seri të ngjashme',
+  'lumen.tv.specials': 'Episode speciale',
+  'lumen.tv.status.everySeasonOn': 'Të gjitha sezonet në {server}',
+  'lumen.tv.status.onServer': 'Në {server}',
+  'lumen.tv.status.partlyOn': 'Pjesërisht në {server}',
+  'lumen.tv.status.partlyOnServer': 'Pjesërisht në {server}',
+  'lumen.tv.status.partlyRequestedOnServer': 'Pjesërisht në {server} · Kërkuar',
+  'lumen.tv.status.seasonRequested': 'Është kërkuar 1 sezon',
+  'lumen.tv.status.seasonsOn': '{have} nga {total} sezone në {server}',
+  'lumen.tv.status.seasonsRequested': 'Janë kërkuar {count} sezone',
+  'lumen.tv.streamingPolicy': 'Rregullat për kërkesat e transmetimit',
+  'lumen.tv.tba': 'Do të njoftohet',
+  'lumen.tv.tickSeasons': 'Shëno sezonet që do.',
+  'lumen.tv.untickSeasons': 'Hiq shenjën nga sezonet që nuk do.',
+  'lumen.tv.waitingApproval': 'Në pritje të miratimit',
+  'lumen.tv.waitingForApproval': 'Në pritje të miratimit',
+  'lumen.tv.watchOn': 'Shiko në {server}',
+  'lumen.tv.wholeShowOnly': 'Ky server pranon vetëm kërkesa për seri të plota.',
+  'lumen.tv.wholeShowTicked': 'Është përzgjedhur e gjithë seria.',
+  'lumen.tvEpisodeRequest.alreadyAvailable':
+    'Tashmë të disponueshme ose të kërkuara',
+  'lumen.tvEpisodeRequest.approvalAnyway': 'Kërko miratim gjithsesi',
+  'lumen.tvEpisodeRequest.clearSelection': 'Pastro përzgjedhjen',
+  'lumen.tvEpisodeRequest.close': 'Mbyll',
+  'lumen.tvEpisodeRequest.collapseAll': 'Palosi të gjitha',
+  'lumen.tvEpisodeRequest.deselectAll':
+    'Hiq nga përzgjedhja të gjitha episodet që mund të kërkohen',
+  'lumen.tvEpisodeRequest.deselectSeason':
+    'Hiq nga përzgjedhja të gjitha episodet që mund të kërkohen në {season}',
+  'lumen.tvEpisodeRequest.empty': 'Nuk u gjet asnjë episod.',
+  'lumen.tvEpisodeRequest.episodeCount': '{count} episode',
+  'lumen.tvEpisodeRequest.episodes': 'episode',
+  'lumen.tvEpisodeRequest.expandAll': 'Shpalosi të gjitha',
+  'lumen.tvEpisodeRequest.latestSeason': 'Sezoni më i fundit',
+  'lumen.tvEpisodeRequest.loadFailure': 'Episodet nuk u ngarkuan',
+  'lumen.tvEpisodeRequest.loadFailureBody':
+    'Disa hollësi për sezonet nuk u ngarkuan.',
+  'lumen.tvEpisodeRequest.loadFailurePartialBody':
+    'Disa hollësi për sezonet ende nuk janë të disponueshme. Episodet e sezoneve që u ngarkuan shfaqen ende. Provo përsëri për të ngarkuar hollësitë që mungojnë.',
+  'lumen.tvEpisodeRequest.fullSeasonFallbackTitle':
+    'Kërko sezone të plota pa hollësitë e episodeve',
+  'lumen.tvEpisodeRequest.fullSeasonFallbackHint':
+    'Zgjidh një sezon për ta kërkuar të plotë. Provo përsëri më sipër për të zgjedhur episode veç e veç.',
+  'lumen.tvEpisodeRequest.loading': 'Po ngarkohen episodet…',
+  'lumen.tvEpisodeRequest.open': 'Kërko episode',
+  'lumen.tvEpisodeRequest.requestAnyway': 'Kërko gjithsesi',
+  'lumen.tvEpisodeRequest.requestApproval': 'Kërko miratim',
+  'lumen.tvEpisodeRequest.requesting': 'Po dërgohet kërkesa…',
+  'lumen.tvEpisodeRequest.season': 'Sezoni',
+  'lumen.tvEpisodeRequest.seasonNumber': 'Sezoni {number}',
+  'lumen.tvEpisodeRequest.seasonSelected': '{count} të zgjedhura',
+  'lumen.tvEpisodeRequest.selectAll':
+    'Zgjidh të gjitha episodet që mund të kërkohen',
+  'lumen.tvEpisodeRequest.selectAllShort': 'Zgjidh të gjitha',
+  'lumen.tvEpisodeRequest.selectLatestSeason':
+    'Zgjidh të gjitha episodet që mund të kërkohen në sezonin më të fundit',
+  'lumen.tvEpisodeRequest.selectSeason':
+    'Zgjidh të gjitha episodet që mund të kërkohen në {season}',
+  'lumen.tvEpisodeRequest.selected': 'Të zgjedhura: {count}',
+  'lumen.tvEpisodeRequest.specials': 'Episode speciale',
+  'lumen.tvEpisodeRequest.submit': 'Kërko episodet e zgjedhura',
+  'lumen.tvEpisodeRequest.title': 'Kërko episode',
+  'lumen.tvEpisodeRequest.title4k': 'Kërko episode në 4K',
+  'lumen.tvRequests.episodeAhead.few': '{count} episode përpara',
+  'lumen.tvRequests.episodeAhead.one': '{count} episod përpara',
+  'lumen.tvRequests.episodeAhead.other': '{count} episode përpara',
+  'lumen.tvRequests.episodeAhead.two': '{count} episode përpara',
+  'lumen.tvRequests.episodeOption.few': '{count} episode',
+  'lumen.tvRequests.episodeOption.one': '{count} episod',
+  'lumen.tvRequests.episodeOption.other': '{count} episode',
+  'lumen.tvRequests.episodeOption.two': '{count} episode',
+  'lumen.tvRequests.cancel': 'Anulo',
+  'lumen.tvRequests.loadingAccess': 'Po ngarkohen lejet për kërkesat e serive…',
+  'lumen.videoCredits.backToDetails': 'Kthehu te hollësitë',
+  'lumen.videoCredits.cast': 'Aktorët',
+  'lumen.videoCredits.credits': 'Kreditet',
+  'lumen.videoCredits.crew': 'Ekipi i realizimit',
+  'lumen.videoCredits.empty': 'Nuk ka kredite.',
+  'lumen.videoCredits.invalid': 'Kjo lidhje për kreditet nuk është e vlefshme.',
+  'lumen.videoCredits.loading': 'Po ngarkohen kreditet…',
+  'lumen.videoCredits.viewCast': 'Shih aktorët',
+  'lumen.videoCredits.viewCrew': 'Shih ekipin',
+  'lumen.videoCredits.what': 'kreditet e titullit',
+  'lumen.watchSessions.active': 'Aktive',
+  'lumen.watchSessions.activeSession': 'Seancë aktive',
+  'lumen.watchSessions.backToSessions': 'Kthehu te seancat e shikimit',
+  'lumen.watchSessions.cancel': 'Anulo',
+  'lumen.watchSessions.cancelEditing': 'Anulo ndryshimet',
+  'lumen.watchSessions.confirm': 'Konfirmo',
+  'lumen.watchSessions.contributeWatchlist': 'Ndaj listën time të shikimit',
+  'lumen.watchSessions.copyInviteLink': 'Kopjo lidhjen e ftesës',
+  'lumen.watchSessions.copyLinkFromField': 'Kopjo lidhjen e ftesës nga fusha.',
+  'lumen.watchSessions.createInviteLink': 'Krijo lidhje ftese',
+  'lumen.watchSessions.createSection': 'Krijo një seancë',
+  'lumen.watchSessions.createSession': 'Krijo seancë',
+  'lumen.watchSessions.draft': 'Draft',
+  'lumen.watchSessions.editSettings': 'Ndrysho cilësimet e seancës',
+  'lumen.watchSessions.endPrompt': 'Ta përfundosh seancën për të gjithë?',
+  'lumen.watchSessions.endSession': 'Përfundo seancën',
+  'lumen.watchSessions.expires': 'Skadon më {date}',
+  'lumen.watchSessions.fromYear': 'Nga viti',
+  'lumen.watchSessions.genresCount': 'Zhanret ({count} nga 5)',
+  'lumen.watchSessions.genresLoadFailed': 'Nuk u ngarkuan zhanret e filmave',
+  'lumen.watchSessions.genresLoading': 'Po ngarkohen zhanret e filmave…',
+  'lumen.watchSessions.unknownGenre': 'Zhanri {id}',
+  'lumen.watchSessions.groupMatches': 'Përputhjet e grupit',
+  'lumen.watchSessions.highestRated': 'Me vlerësimin më të lartë',
+  'lumen.watchSessions.host': 'Organizatori',
+  'lumen.watchSessions.invalidInvite':
+    'Lidhja e ftesës është e pavlefshme ose ka skaduar.',
+  'lumen.watchSessions.invitationId': 'Ftesa {id}',
+  'lumen.watchSessions.invitations': 'Ftesat',
+  'lumen.watchSessions.invitationsLoadFailed': 'Nuk u ngarkuan ftesat',
+  'lumen.watchSessions.invitationsLoading': 'Po ngarkohen ftesat…',
+  'lumen.watchSessions.inviteLink': 'Lidhja e ftesës',
+  'lumen.watchSessions.inviteLinkCopied': 'Lidhja e ftesës u kopjua.',
+  'lumen.watchSessions.inviteStatus.claimed': 'E përdorur',
+  'lumen.watchSessions.inviteStatus.expired': 'E skaduar',
+  'lumen.watchSessions.inviteStatus.open': 'E hapur',
+  'lumen.watchSessions.inviteStatus.revoked': 'E revokuar',
+  'lumen.watchSessions.inviteUpdateFailed': 'Ftesa nuk u përditësua.',
+  'lumen.watchSessions.joinFailed':
+    'Nuk u bashkove dot me seancën e shikimit. Hape sërish ftesën për të provuar përsëri.',
+  'lumen.watchSessions.joinTitle': 'Bashkohu me seancën e shikimit',
+  'lumen.watchSessions.joining': 'Po bashkohesh me seancën e shikimit…',
+  'lumen.watchSessions.leavePrompt':
+    'Të largohesh nga kjo seancë? Votat e tua do të hiqen dhe dhoma do të mbyllet nëse mbeten më pak se dy anëtarë.',
+  'lumen.watchSessions.leaveSession': 'Largohu nga seanca',
+  'lumen.watchSessions.loadFailed': 'Nuk u ngarkuan seancat e shikimit',
+  'lumen.watchSessions.loadMoreMovies': 'Ngarko më shumë filma',
+  'lumen.watchSessions.loading': 'Po ngarkohen seancat e shikimit…',
+  'lumen.watchSessions.matchesLoadFailed': 'Përputhjet e grupit nuk u ngarkuan',
+  'lumen.watchSessions.matchesLoading': 'Po ngarkohen përputhjet e grupit…',
+  'lumen.watchSessions.memberCount': '{count} anëtarë',
+  'lumen.watchSessions.minimumMembers':
+    'Që seanca të fillojë, duhet të bashkohen të paktën dy veta.',
+  'lumen.watchSessions.minimumRating': 'Vlerësimi minimal',
+  'lumen.watchSessions.mostPopular': 'Më të njohurit',
+  'lumen.watchSessions.movieGenres': 'zhanret e filmave',
+  'lumen.watchSessions.movieRanking': 'Renditja e filmave',
+  'lumen.watchSessions.moviesLoadFailed': 'Filmat e seancës nuk u ngarkuan',
+  'lumen.watchSessions.moviesLoading': 'Po ngarkohen filmat e seancës…',
+  'lumen.watchSessions.newestReleases': 'Publikimet më të reja',
+  'lumen.watchSessions.nextMatches': 'Përputhjet pasuese',
+  'lumen.watchSessions.noInvitations': 'Nuk është krijuar asnjë ftesë.',
+  'lumen.watchSessions.noMatches': 'Nuk ka përputhje të grupit në këtë faqe.',
+  'lumen.watchSessions.noMoviesBatch': 'Nuk ka mbetur asnjë film në këtë grup.',
+  'lumen.watchSessions.noVotes': 'Nuk ke votuar ende.',
+  'lumen.watchSessions.noneJoined': 'Nuk je bashkuar në asnjë seancë shikimi.',
+  'lumen.watchSessions.open': 'Hap',
+  'lumen.watchSessions.openMovie': 'Hap filmin',
+  'lumen.watchSessions.openMovieTitle': 'Hap {title}',
+  'lumen.watchSessions.openSession': 'Hap {title}',
+  'lumen.watchSessions.owner': 'Pronari',
+  'lumen.watchSessions.pass': 'Kalo',
+  'lumen.watchSessions.passTitle': 'Kalo {title}',
+  'lumen.watchSessions.passed': 'U kalua',
+  'lumen.watchSessions.previousMatches': 'Përputhjet e mëparshme',
+  'lumen.watchSessions.refreshMatches': 'Rifresko përputhjet',
+  'lumen.watchSessions.refreshRoom': 'Rifresko dhomën',
+  'lumen.watchSessions.remove': 'Hiq',
+  'lumen.watchSessions.removeMember': 'Hiq {name}',
+  'lumen.watchSessions.removeMemberPrompt':
+    'Ta heqësh {name} nga kjo seancë? Dhoma mbyllet nëse mbeten më pak se dy anëtarë.',
+  'lumen.watchSessions.retry': 'Provo sërish',
+  'lumen.watchSessions.revoke': 'Anulo',
+  'lumen.watchSessions.revokeInvite': 'Anulo ftesën {id}',
+  'lumen.watchSessions.roomLoadFailed': 'Seanca e shikimit nuk u ngarkua',
+  'lumen.watchSessions.roomLoading': 'Po ngarkohet seanca e shikimit…',
+  'lumen.watchSessions.saveFailed': 'Seanca e shikimit nuk u ruajt.',
+  'lumen.watchSessions.saveSettings': 'Ruaj cilësimet e seancës',
+  'lumen.watchSessions.session': 'seanca e shikimit',
+  'lumen.watchSessions.sessionMovies': 'filmat e seancës',
+  'lumen.watchSessions.sessionSettings': 'Cilësimet e seancës',
+  'lumen.watchSessions.sessionTitle': 'Titulli i seancës',
+  'lumen.watchSessions.sessions': 'seancat e shikimit',
+  'lumen.watchSessions.startSession': 'Nis seancën',
+  'lumen.watchSessions.title': 'Seancat e shikimit',
+  'lumen.watchSessions.toYear': 'Deri në vitin',
+  'lumen.watchSessions.updateFailed': 'Seanca e shikimit nuk u përditësua.',
+  'lumen.watchSessions.voteFailed': 'Vota jote nuk u ruajt.',
+  'lumen.watchSessions.voteOnMovies': 'Voto për filmat',
+  'lumen.watchSessions.votes': 'votat e tua',
+  'lumen.watchSessions.votesLoadFailed': 'Votat e tua nuk u ngarkuan',
+  'lumen.watchSessions.votesLoading': 'Po ngarkohen votat e tua…',
+  'lumen.watchSessions.waitingToStart': 'Në pritje të nisjes',
+  'lumen.watchSessions.wantForTitle': 'Dua të shikoj {title}',
+  'lumen.watchSessions.wantToWatch': 'Dua ta shikoj',
+  'lumen.watchSessions.yourSessions': 'Seancat e tua',
+  'lumen.watchSessions.yourVotes': 'Votat e tua',
+  'lumen.watchlist.actionAddTitle': 'Shto {title} në listën tënde të shikimit',
+  'lumen.watchlist.actionAdded': 'U shtua në listën e shikimit',
+  'lumen.watchlist.actionCheckAndToggle':
+    'Kontrollo listën e shikimit dhe shto ose hiq titullin',
+  'lumen.watchlist.actionConfirmFailure':
+    'Ndryshimi në listën e shikimit nuk u konfirmua.',
+  'lumen.watchlist.actionFailure': 'Lista jote e shikimit nuk u përditësua',
+  'lumen.watchlist.actionRemoveTitle': 'Hiq {title} nga lista jote e shikimit',
+  'lumen.watchlist.actionRemoved': 'U hoq nga lista e shikimit',
+  'lumen.watchlist.actionUnavailable':
+    'Lista e shikimit nuk mund të përdoret për këtë titull.',
+  'lumen.watchlist.addedOrder': 'Sipas radhës së shtimit',
+  'lumen.watchlist.allTypes': 'Të gjitha llojet',
+  'lumen.watchlist.alreadySaved': 'Tashmë në listën e shikimit',
+  'lumen.watchlist.apply': 'Zbato filtrat',
+  'lumen.watchlist.backToUser': 'Kthehu te përdoruesi',
+  'lumen.watchlist.books': 'Libra',
+  'lumen.watchlist.clear': 'Hiq filtrat',
+  'lumen.watchlist.comics': 'Komikë',
+  'lumen.watchlist.discoverTitle': 'Zbulo listën e shikimit',
+  'lumen.watchlist.filters': 'Filtrat e listës së shikimit',
+  'lumen.watchlist.filtersUnavailable':
+    'Titujt nga Plex dhe SeerrNG janë në të njëjtën listë. Filtrat nuk mund të përdoren në këtë pamje.',
+  'lumen.watchlist.loading': 'Po ngarkohet {label}…',
+  'lumen.watchlist.magazines': 'Revista',
+  'lumen.watchlist.mediaType': 'Lloji i medias',
+  'lumen.watchlist.movies': 'Filma',
+  'lumen.watchlist.music': 'Muzikë',
+  'lumen.watchlist.next': 'Faqja tjetër',
+  'lumen.watchlist.noTitles': 'Nuk ka tituj në këtë faqe.',
+  'lumen.watchlist.empty': 'Lista jote e shikimit është bosh.',
+  'lumen.watchlist.page': 'Faqja {page}',
+  'lumen.watchlist.pages': 'Faqet e listës së shikimit',
+  'lumen.watchlist.personalTitle': 'Lista personale e shikimit',
+  'lumen.watchlist.previous': 'Faqja e mëparshme',
+  'lumen.watchlist.recentlyAdded': 'Shtuar së fundmi',
+  'lumen.watchlist.remove': 'Hiq',
+  'lumen.watchlist.removeFailure': 'Ky titull nuk mund të hiqej',
+  'lumen.watchlist.removeTitle': 'Hiq {title} nga lista e shikimit',
+  'lumen.watchlist.removing': 'Po hiqet…',
+  'lumen.watchlist.search': 'Kërko tituj',
+  'lumen.watchlist.searchPlaceholder': 'Kërko tituj…',
+  'lumen.watchlist.series': 'Seri',
+  'lumen.watchlist.sortBy': 'Rendit sipas',
+  'lumen.watchlist.title': 'Lista e shikimit',
+  'lumen.watchlist.titleAZ': 'Titulli (A–Z)',
+  'lumen.watchlist.titleFallback': 'titull',
+  'lumen.watchlist.titleZA': 'Titulli (Z–A)',
+  'lumen.watchlist.unavailable': 'Kjo listë shikimi nuk është e disponueshme.',
+  'lumen.watchlist.userTitle': 'Lista e shikimit e përdoruesit',
+  'lumen.requests.filters.requester': 'Kërkuesi',
+  'lumen.requests.filters.previousUsers': 'Përdoruesit e mëparshëm',
+  'lumen.requests.filters.moreUsers': 'Më shumë përdorues',
+  'lumen.requests.filters.retryUsers': 'Provo sërish të ngarkosh përdoruesit',
+  'lumen.requests.filters.booksAndAudiobooks': 'Libra dhe libra audio',
+  'lumen.requests.filters.allFormats': 'Të gjitha formatet',
+  'lumen.requests.filters.audiobook': 'Libër audio',
+  'lumen.requests.filters.dateAdded': 'Data e shtimit',
+  'lumen.requests.sort.priority': 'Përparësia e kërkesës',
+  'lumen.requests.sort.newest': 'Më të rejat në fillim',
+  'lumen.requests.sort.oldest': 'Më të vjetrat në fillim',
+  'lumen.requests.sort.updated': 'Përditësuar së fundmi',
+  'lumen.requests.sort.titleAscending': 'Titulli A–Z',
+  'lumen.requests.sort.titleDescending': 'Titulli Z–A',
+  'lumen.requests.page.title': 'Kërkesat',
+  'lumen.requests.page.bookSeries': 'Kërkesat për seri librash',
+  'lumen.requests.page.softwareSubtitle':
+    'Kërkesat e tua për programe dhe lojëra, më të rejat në fillim.',
+  'lumen.requests.page.softwareEveryoneSubtitle':
+    'Kërkesat e të gjithëve për programe dhe lojëra, më të rejat në fillim.',
+  'lumen.requests.page.selectedOrderSubtitle':
+    'Kërkesat e të gjithëve sipas renditjes së zgjedhur.',
+  'lumen.requests.page.prioritySubtitle':
+    'Kërkesat e të gjithëve: fillimisht ato në pritje, pastaj shkarkimet dhe në fund kërkesat më të reja.',
+  'lumen.requests.page.everyoneSubtitle':
+    'Kërkesat e të gjithëve, më të rejat në fillim.',
+  'lumen.requests.page.ownSubtitle':
+    'Gjithçka që ke kërkuar, me kërkesat më të reja në fillim.',
+  'lumen.requests.page.refreshing': 'Po rifreskohet…',
+  'lumen.requests.page.releaseToRefresh': 'Lësho për ta rifreskuar',
+  'lumen.requests.page.pullToRefresh': 'Tërhiq për ta rifreskuar',
+  'lumen.requests.page.show': 'Shfaq',
+  'lumen.requests.page.active': 'Aktive',
+  'lumen.requests.page.ready': 'Gati',
+  'lumen.requests.page.all': 'Të gjitha',
+  'lumen.requests.page.everyone': 'Të gjithë',
+  'lumen.requests.page.mySoftware': 'Programet e mia',
+  'lumen.requests.page.loadingEveryone': 'Po ngarkohen kërkesat e të gjithëve…',
+  'lumen.requests.page.loadingOwn': 'Po ngarkohen kërkesat e tua…',
+  'lumen.requests.page.loadFailed': 'Kërkesat nuk u ngarkuan',
+  'lumen.requests.page.loadEveryoneFailed':
+    'Provo sërish për të parë historikun e kërkesave të të gjithëve.',
+  'lumen.requests.page.loadOwnFailed':
+    'Provo sërish për të parë historikun e kërkesave të tua.',
+  'lumen.requests.page.retry': 'Provo sërish',
+  'lumen.requests.page.loadingMore': 'Po ngarkohet…',
+  'lumen.requests.page.showMore': 'Shfaq më shumë',
+  'lumen.requests.page.whichRequests': 'Cilat kërkesa',
+  'lumen.requests.page.softwareFilters': 'Filtrat e kërkesave për programe',
+  'lumen.requests.page.category': 'Kategoria',
+  'lumen.requests.page.status': 'Statusi',
+  'lumen.requests.page.noRequestsYet': 'Ende nuk ka kërkesa',
+  'lumen.requests.page.nothingHere': 'Nuk ka asgjë këtu',
+  'lumen.requests.page.nobodyRequested': 'Askush nuk ka kërkuar asgjë.',
+  'lumen.requests.page.noFilterMatches':
+    'Për momentin, asnjë kërkesë nuk përputhet me këtë filtër.',
+  'lumen.requests.page.nothingReady': 'Ende nuk ka asgjë gati',
+  'lumen.requests.page.noActiveRequests': 'Nuk ka kërkesa aktive',
+  'lumen.requests.page.findSomething': 'Gjej diçka te',
+  'lumen.requests.page.discover': 'Zbulo',
+  'lumen.requests.page.period': '.',
+  'lumen.requests.filter.all': 'Të gjitha',
+  'lumen.requests.filter.pending': 'Në pritje',
+  'lumen.requests.filter.processing': 'Po shkarkohet',
+  'lumen.requests.filter.incomplete': 'Të paplota',
+  'lumen.requests.filter.attention': 'Kërkon vëmendje',
+  'lumen.requests.filter.unavailable': 'Jo në dispozicion',
+  'lumen.requests.filter.failed': 'Dështoi',
+  'lumen.requests.filter.completed': 'Përfunduar',
+  'lumen.requests.filter.available': 'Në dispozicion',
+  'lumen.requests.filter.software': 'Programe',
+  'lumen.requests.actions.history': 'Historiku',
+  'lumen.requests.actions.cancel': 'Anulo',
+  'lumen.requests.actions.cancelTitle': 'Ta anulosh këtë kërkesë?',
+  'lumen.requests.actions.cancelBody':
+    '{title} nuk do të merret. Mund ta kërkosh sërish më vonë.',
+  'lumen.requests.actions.confirmCancel': 'Anulo kërkesën',
+  'lumen.requests.actions.keep': 'Mbaje',
+  'lumen.requests.actions.declineTitle': 'Ta refuzosh këtë kërkesë?',
+  'lumen.requests.actions.declineBody':
+    '{title} nuk do të merret dhe personi që e kërkoi do të shohë se kërkesa u refuzua.',
+  'lumen.requests.actions.confirmDecline': 'Refuzo kërkesën',
+  'lumen.requests.actions.removeRequestTitle': 'Ta heqësh {title}?',
+  'lumen.requests.actions.removeRequestBody':
+    'Kërkesa për {title} do të fshihet përgjithmonë. Ky veprim nuk mund të zhbëhet.',
+  'lumen.requests.actions.confirmRemoveRequest': 'Hiq kërkesën',
+  'lumen.requests.actions.removeMediaTitle': 'Ta heqësh {title} nga shërbimi?',
+  'lumen.requests.actions.removeMediaBody':
+    'Kjo heq kopjen e menaxhuar të {title}. Kërkesa dhe historiku i saj do të ruhen në SeerrNG.',
+  'lumen.requests.actions.confirmRemoveMedia': 'Hiq nga shërbimi',
+  'lumen.requests.actions.approvedToast': 'Kërkesa u miratua',
+  'lumen.requests.actions.declinedToast': 'Kërkesa u refuzua',
+  'lumen.requests.actions.retriedToast': 'Kërkesa u dërgua sërish',
+  'lumen.requests.actions.removedToast': 'Kërkesa u hoq',
+  'lumen.requests.actions.cancelledToast': 'Kërkesa u anulua',
+  'lumen.requests.actions.updateFailed': 'Kërkesa nuk mund të përditësohej',
+  'lumen.requests.actions.cancelFailed': 'Anulimi nuk u krye',
+  'lumen.status.waitingApproval': 'Në pritje të miratimit',
+  'lumen.status.approved': 'Miratuar',
+  'lumen.status.searching': 'Po kërkohet',
+  'lumen.status.importing': 'Po importohet',
+  'lumen.status.checkingLibrary': 'Po kontrollohet biblioteka',
+  'lumen.status.couldntGet': 'Nuk u arrit të merrej',
+  'lumen.status.declined': 'Refuzuar',
+  'lumen.status.cancelled': 'Anuluar',
+  'lumen.status.unavailable': 'Jo në dispozicion',
+  'lumen.status.statusUnavailable': 'Statusi nuk është në dispozicion',
+  'lumen.status.differentEdition': 'Në bibliotekë ka një botim tjetër',
+  'lumen.status.on4kServer': 'Në 4K në {server}',
+  'lumen.status.overQuota': 'Kuota e tejkaluar',
+  'lumen.requests.row.autoQueued': 'Shtuar automatikisht në radhë',
+  'lumen.requests.row.differentEditionDetail':
+    'Në bibliotekën tënde ka një botim tjetër të këtij libri, jo atë që kërkove.',
+  'lumen.requests.row.episodeQueueAhead': 'Radha e episodeve · {count} përpara',
+  'lumen.requests.row.etaAlmostDone': 'Pothuajse gati',
+  'lumen.requests.row.etaHours': 'Ka mbetur rreth {count} orë',
+  'lumen.requests.row.etaHoursPlural': 'Kanë mbetur rreth {count} orë',
+  'lumen.requests.row.etaMinutes': 'Edhe rreth {count} min',
+  'lumen.requests.row.newEpisodesAsTheyAir':
+    'Episodet e reja shtohen sapo të transmetohen',
+  'lumen.requests.row.fewEpisodesMissing': 'Mungojnë disa episode',
+  'lumen.requests.row.season': 'Sezoni {seasons}',
+  'lumen.requests.row.seasons': 'Sezonet {seasons}',
+  'lumen.requests.row.seasonsNotFound': 'Ende nuk janë gjetur: {seasons}',
+  'lumen.requests.row.seasonNotFound': 'Ende nuk është gjetur: {seasons}',
+  'lumen.requests.invalidLink': 'Kjo lidhje e kërkesës është e pavlefshme.',
+  'lumen.collectionRequest.chooseDestination': 'Zgjidh ku të dërgohet kërkesa',
+  'lumen.collectionRequest.clearSelection': 'Hiq përzgjedhjen',
+  'lumen.collectionRequest.close': 'Mbyll',
+  'lumen.collectionRequest.eligibility.alreadyRequested': 'Kërkuar më parë',
+  'lumen.collectionRequest.eligibility.blocklisted': 'Në listën e bllokimit',
+  'lumen.collectionRequest.eligibility.inLibrary': 'Në bibliotekë',
+  'lumen.collectionRequest.eligibility.unavailable': 'Nuk disponohet',
+  'lumen.collectionRequest.noFilterMatches':
+    'Asnjë film nuk përputhet me këta filtra.',
+  'lumen.collectionRequest.noLongerInCollection':
+    'Nuk është më në këtë koleksion',
+  'lumen.collectionRequest.quality': 'Cilësia',
+  'lumen.collectionRequest.requestAnyway': 'Kërko gjithsesi ({count})',
+  'lumen.collectionRequest.requestRejected': 'Kërkesa u refuzua',
+  'lumen.collectionRequest.requestSelected':
+    'Kërko filmat e zgjedhur ({count})',
+  'lumen.collectionRequest.requestSubmitted': 'Kërkesa u dërgua',
+  'lumen.collectionRequest.resultReview':
+    'Para se të provosh përsëri, kontrollo rezultatin e secilës kërkesë dhe koleksionin e përditësuar.',
+  'lumen.collectionRequest.resultSummary':
+    'U dërguan {accepted} nga {total} kërkesa.',
+  'lumen.collectionRequest.resultUnconfirmed': 'Rezultat i pakonfirmuar',
+  'lumen.collectionRequest.selectEligibleMovies':
+    'Zgjidh filmat që mund të kërkohen',
+  'lumen.collectionRequest.submitting': 'Po dërgohen kërkesat…',
+  'lumen.collectionRequest.title': 'Kërko koleksionin',
+  'lumen.collectionRequest.verifyFailure':
+    'Koleksioni nuk mund të verifikohej. Provo përsëri para se të dërgosh kërkesat.',
+  'lumen.videoCollectionFilters.any': 'Pa kufizim',
+  'lumen.videoCollectionFilters.before1970': 'Para vitit 1970',
+  'lumen.videoCollectionFilters.canceled': 'Anuluar',
+  'lumen.videoCollectionFilters.clear': 'Hiq filtrat',
+  'lumen.videoCollectionFilters.ended': 'Ka përfunduar',
+  'lumen.videoCollectionFilters.genre': 'Zhanri',
+  'lumen.videoCollectionFilters.group': 'Filtrat e koleksionit',
+  'lumen.videoCollectionFilters.inProduction': 'Në prodhim',
+  'lumen.videoCollectionFilters.language': 'Gjuha',
+  'lumen.videoCollectionFilters.minimumRating': 'Vlerësimi minimal',
+  'lumen.videoCollectionFilters.pilot': 'Episod pilot',
+  'lumen.videoCollectionFilters.planned': 'Në plan',
+  'lumen.videoCollectionFilters.releaseYear': 'Viti i publikimit',
+  'lumen.videoCollectionFilters.returning': 'Rikthehet',
+  'lumen.videoCollectionFilters.seriesStatus': 'Statusi i serisë',
+  'lumen.collectionRequest.streamingPolicyBlocked':
+    'Ofrohet në shërbimin tënd të transmetimit.',
+  'lumen.collectionQueue.title': 'Shto koleksionin në radhë',
+  'lumen.collectionQueue.description':
+    'Kërko filmat sipas radhës së publikimit ndërsa i sheh, me cilësimet e tua të zakonshme të kërkesave. Filmat që ke kërkuar tashmë llogariten te filmat rezervë.',
+  'lumen.collectionQueue.quality': 'Cilësia',
+  'lumen.collectionQueue.existing4k': '4K (radha ekzistuese)',
+  'lumen.collectionQueue.moviesAhead': 'Filma rezervë',
+  'lumen.collectionQueue.oneMovie': '1 film',
+  'lumen.collectionQueue.twoMovies': '2 filma',
+  'lumen.collectionQueue.loading': 'Po ngarkohet radha e koleksionit…',
+  'lumen.collectionQueue.refreshFailure':
+    'Statusi i radhës nuk u përditësua. Po provohet sërish…',
+  'lumen.collectionQueue.confirmFailure':
+    'Ndryshimi nuk u konfirmua. Kontrollo radhën para se të provosh sërish.',
+  'lumen.collectionQueue.status.active': 'Radha është aktive',
+  'lumen.collectionQueue.status.waiting': 'Në pritje',
+  'lumen.collectionQueue.status.completed': 'Të gjithë filmat janë në radhë',
+  'lumen.collectionQueue.status.stopped': 'Radha është ndalur',
+  'lumen.collectionQueue.progress':
+    '{watched} të parë · {requested} të kërkuar nga kjo radhë · {total} gjithsej',
+  'lumen.collectionQueue.reason.playback-unlinked':
+    'Lidh llogarinë tënde të Plex, Jellyfin ose Emby për të vazhduar.',
+  'lumen.collectionQueue.reason.request-policy':
+    'Kontrollo lejet për kërkesa, kuotat, titujt në listën e bllokimit ose cilësimet e shërbimit. Kërkesat në pritje ende duhen miratuar.',
+  'lumen.collectionQueue.reason.provider-unavailable':
+    'Historiku i shikimit nuk është i disponueshëm. SeerrNG do të provojë sërish automatikisht.',
+  'lumen.collectionQueue.reason.request-cancelled':
+    'Një kërkesë e mëparshme mungon ose është ndërprerë. Rinis radhën për t’i kërkuar sërish filmat që mungojnë.',
+  'lumen.collectionQueue.accessRequired':
+    'Për të nisur radhën, duhet të kesh leje për të kërkuar filma dhe të kesh aktivizuar një cilësi.',
+  'lumen.collectionQueue.stopExplanation':
+    'Kur ndal radhën, nuk bëhen më kërkesa të reja. Kërkesat ekzistuese dhe skedarët e shkarkuar mbeten siç janë.',
+  'lumen.collectionQueue.start': 'Nis radhën',
+  'lumen.collectionQueue.stop': 'Ndalo radhën',
+  'lumen.collectionQueue.restart': 'Rinis radhën',
+  'lumen.collectionQueue.close': 'Mbyll',
+  'lumen.collectionPlayback.chooseDevice': 'Zgjidh…',
+  'lumen.collectionPlayback.close': 'Mbyll',
+  'lumen.collectionPlayback.createPlaylist': 'Krijo listë luajtjeje',
+  'lumen.collectionPlayback.device': 'Pajisja',
+  'lumen.collectionPlayback.deviceFailure':
+    'Nuk u konfirmua luajtja. Kontrollo pajisjen e zgjedhur.',
+  'lumen.collectionPlayback.devices': 'Pajisjet e luajtjes',
+  'lumen.collectionPlayback.devicesFailure':
+    'Pajisjet e luajtjes nuk u ngarkuan',
+  'lumen.collectionPlayback.loadingDevices':
+    'Po ngarkohen pajisjet e luajtjes…',
+  'lumen.collectionPlayback.noDevices':
+    'Nuk ka pajisje aktive dhe të autorizuara.',
+  'lumen.collectionPlayback.openPlaylist': 'Hap listën e luajtjes',
+  'lumen.collectionPlayback.playOnDevice': 'Luaj në pajisje',
+  'lumen.collectionPlayback.playableMovies': 'Filmat që mund të luhen',
+  'lumen.collectionPlayback.playbackDevice': 'Pajisja e luajtjes',
+  'lumen.collectionPlayback.playbackQuality': 'Cilësia e luajtjes',
+  'lumen.collectionPlayback.playlistFailure':
+    'Nuk u hap dot një listë luajtjeje për këtë përzgjedhje.',
+  'lumen.collectionPlayback.playlistWarning':
+    'Krijimi i një liste luajtjeje zëvendëson listën «Përzgjedhja aktuale» në serverin e mediave.',
+  'lumen.collectionPlayback.quality': 'Cilësia',
+  'lumen.collectionPlayback.retry': 'Provo përsëri',
+  'lumen.collectionPlayback.selectionLimit':
+    'Zgjidh jo më shumë se 1 000 filma.',
+  'lumen.collectionPlayback.startedOn': 'Luajtja nisi në {device}.',
+  'lumen.collectionPlayback.title': 'Luaj koleksionin',
+  'lumen.requests.episodeQueue.retry': 'Provo përsëri radhën e episodeve',
+  'lumen.requests.episodeQueue.identity':
+    'Radha e episodeve kërkon një përputhje në TVDB.',
+  'lumen.requests.episodeQueue.start':
+    'Zgjidh një episod për të nisur radhën e episodeve. Kur luan episode përmes një llogarie të lidhur në Plex, Jellyfin ose Emby, radha ecën përpara.',
+  'lumen.requests.episodeQueue.season': 'Sezoni fillestar',
+  'lumen.requests.episodeQueue.empty':
+    'Në këtë sezon nuk ka episode që mund të kërkohen.',
+  'lumen.requests.episodeQueue.episode': 'Episodi fillestar',
+  'lumen.requests.episodeQueue.choose': 'Zgjidh episodin',
+  'lumen.requests.episodeQueue.defaultOption':
+    'Parazgjedhja e llogarisë ({count})',
+  'lumen.requests.episodeQueue.cancel': 'Anulo',
+  'lumen.requests.episodeQueue.saveFailure':
+    'Nuk u konfirmua ndryshimi i radhës së episodeve. Kontrollo kërkesën para se të provosh përsëri.',
+  'lumen.requests.episodeQueue.title': 'Radha e episodeve',
+  'lumen.requests.episodeQueue.saved': 'Radha e episodeve u ruajt.',
+  'lumen.requests.episodeQueue.pendingHelp':
+    'Nëse kërkesa është në pritje, zgjidh një episod fillestar para miratimit.',
+  'lumen.requests.episodeQueue.loading':
+    'Po ngarkohet parazgjedhja e llogarisë…',
+  'lumen.requests.episodeQueue.off': 'Çaktivizuar',
+  'lumen.requests.episodeQueue.description':
+    'Gjatësia e radhës përcakton sa episode pasuese mbahen të kërkuara ndërsa shikon. Kërkesat dhe shkarkimet ekzistuese mbeten siç janë.',
+  'lumen.requests.episodeQueue.length': 'Gjatësia e radhës',
+  'lumen.requests.episodeQueue.save': 'Ruaj radhën e episodeve',
+  'lumen.requests.episodeQueue.conflict':
+    'Ky cilësim i radhës nuk mund të zbatohet më për këtë kërkesë. Ringarko kërkesën dhe provo përsëri.',
+  'lumen.requests.episodeQueue.accountDefault': 'parazgjedhja e llogarisë',
+  'lumen.requests.episodeQueue.oneEpisode': '1 episod',
+  'lumen.requests.episodeQueue.multipleEpisodes': '{count} episode',
+  'lumen.games.catalogTitle': 'Lojëra',
+  'lumen.games.pcRequestHint':
+    'Lojëra për PC. Zgjidh sistemin kur të bësh kërkesën.',
+  'lumen.games.consoleRequestHint':
+    'Zgjidh konsolën kur të bësh kërkesën. Loja mbërrin gati për emulatorin tënd.',
+  'lumen.games.translationsAndHacks': 'Përkthime dhe modifikime',
+  'lumen.games.platformGroup': 'Platforma',
+  'lumen.games.searchPc': 'Kërko lojëra për PC…',
+  'lumen.games.searchRetro': 'Kërko lojëra retro…',
+  'lumen.games.searchConsole': 'Kërko lojëra për konsola…',
+  'lumen.games.catalogueUnavailable': 'Asnjë katalog lojërash nuk u përgjigj.',
+  'lumen.games.catalogueWhat': 'lojëra',
+  'lumen.games.availabilityUnknown': 'Nuk dihet nëse është në dispozicion',
+  'lumen.games.ownedInQuestarr': 'Në koleksionin e QuestarrNG',
+  'lumen.games.tracked': 'Po gjurmohet',
+  'lumen.games.noGamesFound': 'Nuk u gjet asnjë lojë',
+  'lumen.games.tryFullTitle': 'Provo me titullin e plotë të lojës.',
+  'lumen.games.systemLabel': 'Sistemi',
+  'lumen.games.buildLabel': 'Versioni',
+  'lumen.games.consoleLabel': 'Konsola',
+  'lumen.games.chooseOption': 'Zgjidh…',
+  'lumen.games.chooseConsole': 'Zgjidh një konsolë',
+  'lumen.games.noRetroConsole':
+    'Kjo lojë nuk figuron për asnjë nga konsolat retro që mbështet ky server.',
+  'lumen.games.noModernConsole':
+    'Kjo lojë nuk figuron për asnjë nga konsolat moderne që mbështet ky server.',
+  'lumen.games.requestAction': 'Kërko',
+  'lumen.games.translationsForGame': 'Përkthime dhe modifikime për këtë lojë',
+  'lumen.games.waitingApproval': 'Në pritje të miratimit',
+  'lumen.games.requestedTitle': 'U kërkua {title}',
+  'lumen.games.quotaReached': 'Ke arritur kufirin e kërkesave për lojëra.',
+  'lumen.games.softwareQuota': 'kuota e kërkesave për programe',
+  'lumen.games.softwareQuotaLoadFailure':
+    'Nuk u ngarkuan dot kufijtë e kërkesave për programe.',
+  'lumen.games.softwareQuotaReached':
+    'Ke arritur kufirin e kërkesave për programe.',
+  'lumen.games.softwareQuotaRemaining':
+    'Të kanë mbetur {remaining} nga {limit} kërkesa për programe.',
+  'lumen.games.recheckQuota': 'Rikontrollo kuotën',
+  'lumen.games.gameWhat': 'këtë lojë',
+  'lumen.sports.followed': 'Po ndjek',
+  'lumen.sports.catalogTitle': 'Sporte',
+  'lumen.sports.catalogHint':
+    'Gjej një ligë ose garë dhe ndiqe. Ngjarjet regjistrohen ndërsa zhvillohen.',
+  'lumen.sports.searchPlaceholder': 'Kërko liga — Premier League, NFL, F1…',
+  'lumen.sports.teamFollows': 'Ekipet që ndjek dhe regjistrimet',
+  'lumen.sports.catalogWhat': 'sporte',
+  'lumen.sports.searchLeague': 'Kërko një ligë',
+  'lumen.sports.trySearch': 'Kërko sipas sportit, ligës ose shtetit.',
+  'lumen.sports.noLeagues': 'Nuk u gjet asnjë ligë',
+  'lumen.sports.tryFullName': 'Provo me emrin e plotë të ligës.',
+  'lumen.sports.sendRequest': 'Dërgo kërkesën',
+  'lumen.sports.autoApproved': 'Miratohet automatikisht',
+  'lumen.sports.approvalRequired': 'Kërkon miratim',
+  'lumen.sports.quotaReached': 'Ke arritur kufirin e kërkesave për seri.',
+  'lumen.sports.quotaRemaining':
+    'Të kanë mbetur {remaining} nga {limit} kërkesa për seri.',
+  'lumen.sports.recheckQuota': 'Rikontrollo kuotën',
+  'lumen.sports.defaultService': 'Shërbimi i parazgjedhur',
+  'lumen.sports.followLeague': 'Ndiq ligën',
+  'lumen.sports.chooseService': 'Zgjidh shërbimin Sportarr',
+  'components.SportarrDetails.previousPage': 'Faqja e mëparshme',
+  'components.SportarrDetails.page': 'Faqja {page}',
+  'components.SportarrDetails.nextPage': 'Faqja tjetër',
+  'lumen.sports.requestedToast': 'Kërkesa për ligën u dërgua',
+  'lumen.sports.unmonitoredHint':
+    'Kjo ligë është në Sportarr, por nuk monitorohet. Aktivizo monitorimin në Sportarr për t’i parë këtu ndeshjet dhe aktivitetet e saj.',
+  'lumen.swipe.allSeasons': 'Të gjitha sezonet',
+  'lumen.swipe.alreadyRead': 'E kam lexuar',
+  'lumen.swipe.alreadySeen': 'E kam parë',
+  'lumen.swipe.applyFilters': 'Zbato filtrat',
+  'lumen.swipe.audiobook': 'Libër audio',
+  'lumen.swipe.backToRecommendations': 'Kthehu te rekomandimet',
+  'lumen.swipe.bookRequestFormat': 'Formati i librit për kërkesën',
+  'lumen.swipe.cancel': 'Anulo',
+  'lumen.swipe.category.adult': 'Për të rritur',
+  'lumen.swipe.category.audiobook': 'Libra audio',
+  'lumen.swipe.category.book': 'Libra',
+  'lumen.swipe.category.comic': 'Komikë',
+  'lumen.swipe.category.magazine': 'Revista',
+  'lumen.swipe.category.movie': 'Filma',
+  'lumen.swipe.category.music': 'Muzikë',
+  'lumen.swipe.category.software-game': 'Lojëra për PC',
+  'lumen.swipe.category.software-modern': 'Aplikacione',
+  'lumen.swipe.category.software-retro': 'Lojëra retro',
+  'lumen.swipe.category.sports': 'Sporte',
+  'lumen.swipe.category.tv': 'Seri',
+  'lumen.swipe.categoryLabel': 'Kategoria',
+  'lumen.swipe.chooseTarget': 'Zgjidh ku ta dërgosh kërkesën',
+  'lumen.swipe.deckFilters': 'Filtrat e kartave',
+  'lumen.swipe.ebook': 'Libër elektronik',
+  'lumen.swipe.favoriteCategory': 'Kategoria e preferuar',
+  'lumen.swipe.favoriteTitles': 'Titujt e preferuar ({count} nga 25)',
+  'lumen.swipe.favoriteTitlesLabel': 'tituj të preferuar',
+  'lumen.swipe.firstSeason': 'Sezoni i parë',
+  'lumen.swipe.fromYear': 'Nga viti',
+  'lumen.swipe.fullHistory': 'Historiku i plotë',
+  'lumen.swipe.genreSubject': 'Zhanri ose tema',
+  'lumen.swipe.historySaveError':
+    'Kërkesa u krijua, por Rrëshqit nuk arriti ta ruante në historik.',
+  'lumen.swipe.invalidYearRange':
+    'Viti fillestar duhet të jetë i njëjtë me vitin përfundimtar ose më i hershëm.',
+  'lumen.swipe.loadMore': 'Ngarko më shumë rekomandime',
+  'lumen.swipe.loading': 'Po ngarkohet Rrëshqit…',
+  'lumen.swipe.loadingFavorites': 'Po ngarkohen titujt e preferuar…',
+  'lumen.swipe.loadingRecommendations': 'Po ngarkohen rekomandimet…',
+  'lumen.swipe.magazineCatalog': 'Katalogu i revistave',
+  'lumen.swipe.minimumRating': 'Vlerësimi minimal',
+  'lumen.swipe.noCategories': 'Nuk ka kategori rekomandimesh.',
+  'lumen.swipe.noFavorites': 'Nuk ka tituj nga biblioteka apo kërkesat e tua.',
+  'lumen.swipe.noFilteredTitles':
+    'Në këtë faqe nuk ka më tituj që përputhen me këta filtra.',
+  'lumen.swipe.noRecommendations':
+    'Nuk ka më rekomandime në këtë grup kartash.',
+  'lumen.swipe.pass': 'Kalo',
+  'lumen.swipe.pcVariant': 'Varianti për PC',
+  'lumen.swipe.preferences': 'Preferencat e Rrëshqit',
+  'lumen.swipe.preferencesSaveError': 'Preferencat e Rrëshqit nuk u ruajtën.',
+  'lumen.swipe.preferencesSaved': 'Preferencat e Rrëshqit u ruajtën.',
+  'lumen.swipe.previousDecisions': 'vendime të mëparshme',
+  'lumen.swipe.publicCatalog': 'Katalogu publik',
+  'lumen.swipe.publisher': 'Botuesi',
+  'lumen.swipe.ratedTitles': 'Titujt e vlerësuar',
+  'lumen.swipe.recommendationSources': 'Burimet e rekomandimeve',
+  'lumen.swipe.recommendations': 'rekomandime',
+  'lumen.swipe.request': 'Kërko shtimin',
+  'lumen.swipe.requestAnyway': 'Kërkoje gjithsesi',
+  'lumen.swipe.requestPreferences': 'preferencat për kërkesat',
+  'lumen.swipe.requestedTitle': 'U kërkua shtimi i titullit {title}.',
+  'lumen.swipe.resetFilters': 'Rivendos filtrat',
+  'lumen.swipe.savePreferences': 'Ruaj preferencat e Rrëshqit',
+  'lumen.swipe.searchDeck': 'Kërko në karta',
+  'lumen.swipe.searchTitles': 'Kërko tituj',
+  'lumen.swipe.selectedFavorites': 'Titujt e zgjedhur si të preferuar',
+  'lumen.swipe.seriesRequestDefault':
+    'Opsioni parazgjedhje për kërkesat e serive',
+  'lumen.swipe.shortcutHelp':
+    'Vendos fokusin këtu për të përdorur shkurtoret e tastierës. Shigjeta majtas e kalon titullin, djathtas e kërkon, lart e shënon si të parë ose të lexuar dhe Backspace zhbën veprimin.',
+  'lumen.swipe.shortcuts': 'Shkurtoret e Rrëshqit',
+  'lumen.swipe.streamingPolicy': 'Rregullat për kërkesat e transmetimit',
+  'lumen.swipe.targetSystem': 'Sistemi ku dërgohen kërkesat',
+  'lumen.swipe.tasteNotes': 'Shënime për preferencat',
+  'lumen.swipe.title': 'Rrëshqit',
+  'lumen.swipe.toYear': 'Deri në vitin',
+  'lumen.swipe.trackedMagazines': 'Revistat që ndjek',
+  'lumen.swipe.unavailable':
+    'Funksioni Rrëshqit nuk është i disponueshëm për llogarinë tënde. Kontakto administratorin.',
+  'lumen.swipe.undoDecision': 'Zhbëj vendimin e fundit',
+  'lumen.swipe.updateError':
+    'Funksioni Rrëshqit nuk u përditësua. Provo përsëri.',
+  'lumen.swipe.viewHistory': 'Shiko historikun e Rrëshqit',
+  'lumen.adult.bookmarkedService': 'Shërbim i ruajtur te të preferuarat',
+  'lumen.adult.serverFilter': 'Shërbimi',
+  'lumen.adult.allServices': 'Të gjitha',
+  'lumen.adult.sceneLoadFailed': 'Kjo skenë nuk u ngarkua',
+  'lumen.adult.quota': 'Kuota e kërkesave për të rritur',
+  'lumen.adult.quotaLoadFailure':
+    'Kuota e kërkesave për të rritur nuk u ngarkua.',
+  'lumen.adult.quotaLoading':
+    'Po kontrollohet kuota e kërkesave për të rritur…',
+  'lumen.adult.quotaReached': 'Është arritur kuota e kërkesave për të rritur.',
+  'lumen.adult.quotaRemaining':
+    'Të kanë mbetur {remaining} nga {limit} kërkesa për të rritur.',
+  'lumen.adult.quotaPeriod': 'Periudha e kuotës: {days} ditë.',
+  'lumen.adult.recheckQuota': 'Kontrollo sërish kuotën',
+  'lumen.adult.requestTitle': 'Kërko skenë për të rritur',
+  'lumen.adult.requestBackendFailure':
+    'Përpunimi i kërkesës për të rritur dështoi.',
+  'lumen.adult.requestFailure': 'Kërkesa për të rritur nuk u dërgua.',
+  'lumen.adult.requestSubmitted': 'Kërkesa për të rritur u dërgua.',
+  'lumen.comics.title': 'Komikë dhe manga',
+  'lumen.comics.guidance':
+    'Kërko një seri manga ose komikësh. Vëllimet dhe numrat e rinj shtohen sapo botohen. Për mangat merret botimi në anglisht, përveçse kur zgjedh një botim tjetër.',
+  'lumen.comics.search': 'Kërko komikë dhe manga…',
+  'lumen.comics.catalogue': 'Katalogu i komikëve',
+  'lumen.comics.type': 'Lloji',
+  'lumen.comics.all': 'Të gjitha',
+  'lumen.comics.manga': 'Manga',
+  'lumen.comics.library': 'Biblioteka',
+  'lumen.comics.inLibrary': 'Në bibliotekë',
+  'lumen.comics.notYet': 'Ende jo',
+  'lumen.comics.sort': 'Rendit',
+  'lumen.comics.status': 'Statusi',
+  'lumen.comics.any': 'Të gjitha',
+  'lumen.comics.ongoing': 'Në vazhdim',
+  'lumen.comics.finished': 'Të përfunduara',
+  'lumen.comics.searchCatalogue': 'Kërko në katalogun e komikëve',
+  'lumen.comics.catalogueFilters': 'Filtrat e katalogut të komikëve',
+  'lumen.comics.back': 'Kthehu te komikët dhe mangat',
+  'lumen.comics.yourLibrary': 'Komikët dhe mangat e tua',
+  'lumen.comics.seeAll': 'Shiko të gjitha',
+  'lumen.comics.trendingManga': 'Manga në trend',
+  'lumen.comics.newManga': 'Manga të reja',
+  'lumen.comics.western': 'Komikë perëndimorë',
+  'lumen.comics.indexedOf': 'Janë indeksuar {indexed} nga {expected} vëllime.',
+  'lumen.comics.indexed': 'Janë indeksuar {indexed} vëllime.',
+  'lumen.comics.checkAgain': 'Kontrollo përsëri',
+  'lumen.comics.noComics': 'Nuk u gjet asnjë komik',
+  'lumen.comics.tryFilters':
+    'Provo filtra të tjerë ose kontrollo nëse ka përfunduar indeksimi i katalogut.',
+  'lumen.comics.libraryEmpty': 'Biblioteka është ende bosh',
+  'lumen.comics.requestSeries': 'Kërko një seri dhe ajo do të shfaqet këtu.',
+  'lumen.comics.allOwned': 'I ke të gjitha këto',
+  'lumen.comics.tryGenre': 'Provo një zhanër tjetër ose zgjidh «Të gjitha».',
+  'lumen.comics.cataloguing': 'Komikët perëndimorë po katalogohen ende',
+  'lumen.comics.cataloguingHint':
+    'SeerrNG po lexon në sfond katalogun e ComicVine. Ndërkohë, mund të gjesh një seri duke përdorur kërkimin.',
+  'lumen.comics.nothingHere': 'Nuk ka asgjë këtu',
+  'lumen.comics.sort.popular': 'Më të njohurat',
+  'lumen.comics.sort.trending': 'Në trend',
+  'lumen.comics.sort.newest': 'Më të rejat',
+  'lumen.comics.sort.title': 'A–Z',
+  'lumen.comics.sort.issues': 'Me më shumë numra',
+  'lumen.comics.libraryGrid': 'Në bibliotekën tënde',
+  'lumen.comics.notYetGrid': 'Ende jo në bibliotekën tënde',
+  'lumen.comics.keyHelp':
+    'Një administrator mund të shtojë një të tillë në SeerrNG, te Cilësimet › Të përgjithshme. Mund të vazhdosh të shfletosh mangat.',
+  'lumen.comics.popularManga': 'Manga të njohura',
+  'lumen.bookRecommendations.noToken':
+    'Shto një token API të Hardcover te një listë e Hardcover në profilin tënd.',
+  'lumen.bookRecommendations.scope':
+    'Tokeni yt i Hardcover duhet të ketë leje për të lexuar burimet e rekomandimeve.',
+  'lumen.bookRecommendations.rejected': 'Hardcover e refuzoi tokenin tënd API.',
+  'lumen.bookRecommendations.unavailable':
+    'Rekomandimet nga Hardcover nuk janë të disponueshme.',
+  'lumen.bookRecommendations.standalones': 'Vetëm libra jashtë serive',
+  'lumen.bookRecommendations.firstInSeries':
+    'Libra jashtë serive dhe libra të parë të serive',
+  'lumen.bookRecommendations.lessPopular': 'Zbulime më pak të njohura',
+  'lumen.bookRecommendations.title': 'Rekomandime librash',
+  'lumen.bookRecommendations.feeds': 'burime rekomandimesh',
+  'lumen.bookRecommendations.feedsHeading': 'Burimet e Hardcover',
+  'lumen.bookRecommendations.yours': 'Të tuat',
+  'lumen.bookRecommendations.featured': 'Të përzgjedhura',
+  'lumen.bookRecommendations.popular': 'Popullore',
+  'lumen.bookRecommendations.likes': '{count} pëlqime',
+  'lumen.bookRecommendations.showBooksFor': 'Shfaq librat: {title}',
+  'lumen.bookRecommendations.showBooks': 'Shfaq librat',
+  'lumen.bookRecommendations.feedUnavailable':
+    'Ky burim rekomandimesh nuk është i disponueshëm.',
+  'lumen.bookRecommendations.refreshFeeds': 'Rifresko burimet',
+  'lumen.bookRecommendations.clearFeed': 'Hiq përzgjedhjen e burimit',
+  'lumen.bookRecommendations.noFeeds': 'Nuk u gjet asnjë burim rekomandimesh.',
+  'lumen.bookRecommendations.onlyAuthors': 'Vetëm këta autorë',
+  'lumen.bookRecommendations.commaNames': 'Emra të ndarë me presje',
+  'lumen.bookRecommendations.excludeAuthors': 'Përjashto këta autorë',
+  'lumen.bookRecommendations.format': 'Formati',
+  'lumen.bookRecommendations.ebook': 'Libër elektronik',
+  'lumen.bookRecommendations.audiobook': 'Libër audio',
+  'lumen.bookRecommendations.applyFilters': 'Zbato filtrat',
+  'lumen.bookRecommendations.showingBooks': 'Po shfaqen {shown} nga {total}.',
+  'lumen.bookRecommendations.noBooksMatch':
+    'Asnjë libër nuk përputhet me këta filtra.',
+  'lumen.bookRecommendations.moreLike': 'Më shumë si ky',
+  'lumen.bookRecommendations.lessLike': 'Më pak si ky',
+  'lumen.bookRecommendations.openBook': 'Hap librin',
+  'lumen.bookRecommendations.createHeading': 'Krijo një burim rekomandimesh',
+  'lumen.bookRecommendations.titleField': 'Titulli',
+  'lumen.bookRecommendations.mood': 'Atmosfera (opsionale)',
+  'lumen.bookRecommendations.description': 'Përshkrimi (opsional)',
+  'lumen.bookRecommendations.genresInclude': 'Zhanret për t’u përfshirë',
+  'lumen.bookRecommendations.commaGenres': 'Zhanre të ndara me presje',
+  'lumen.bookRecommendations.genresAvoid': 'Zhanret për t’u shmangur',
+  'lumen.bookRecommendations.seriesPosition': 'Rendi në seri',
+  'lumen.bookRecommendations.anyPosition': 'Çdo pozicion',
+  'lumen.bookRecommendations.firstOrStandalone':
+    'Libra jashtë serive dhe libra të parë të serive',
+  'lumen.bookRecommendations.preferLessPopular':
+    'Jepu përparësi librave më pak popullorë',
+  'lumen.bookRecommendations.createOnHardcover': 'Krijo në Hardcover',
+  'lumen.bookRecommendations.created': 'Burimi i rekomandimeve u krijua.',
+  'lumen.bookRecommendations.loadError': 'Ky burim nuk mund të ngarkohej.',
+  'lumen.bookRecommendations.noMatch': 'Nuk u gjet asnjë përputhje në katalog.',
+  'lumen.bookRecommendations.openError': 'Ky libër nuk u gjet.',
+  'lumen.bookRecommendations.createError': 'Nuk u krijua dot burimi.',
+  'lumen.comicDetail.cancelled': 'Anuluar',
+  'lumen.comicDetail.chooseEdition': 'Zgjidh një botim',
+  'lumen.comicDetail.comic': 'Komik',
+  'lumen.comicDetail.comicLanguageEdition': 'Komik, botim në {language}',
+  'lumen.comicDetail.downloadProgress': 'Ecuria e shkarkimit',
+  'lumen.comicDetail.edition': 'Botimi',
+  'lumen.comicDetail.editionCount': '{count} botime',
+  'lumen.comicDetail.editionLookupFailed':
+    'Nuk mund të kërkojmë botimet për momentin. Provo sërish pas një minute.',
+  'lumen.comicDetail.editions': 'Botimet',
+  'lumen.comicDetail.configuredRootFolder':
+    'Parazgjedhja e konfiguruar ({path})',
+  'lumen.comicDetail.defaultService': 'Parazgjedhja ({name})',
+  'lumen.comicDetail.finished': 'Përfunduar',
+  'lumen.comicDetail.inLibrary': 'Në bibliotekë',
+  'lumen.comicDetail.issue': 'Numri',
+  'lumen.comicDetail.issueCount': '{count} numra',
+  'lumen.comicDetail.issueUnit': 'numër',
+  'lumen.comicDetail.issueUnitPlural': 'numra',
+  'lumen.comicDetail.issues': 'Numrat',
+  'lumen.comicDetail.lookingUpEditions': 'Po kërkohen botimet…',
+  'lumen.comicDetail.manga': 'Manga',
+  'lumen.comicDetail.mangaLanguageEdition': 'Manga, botim në {language}',
+  'lumen.comicDetail.noComicService':
+    'Nuk është konfiguruar asnjë shërbim për komikët. Nuk mund të bësh kërkesa për komikë.',
+  'lumen.comicDetail.quota': 'kuota e kërkesave për komikë',
+  'lumen.comicDetail.quotaLoadFailure':
+    'Nuk u ngarkuan dot kufijtë e kërkesave për komikë.',
+  'lumen.comicDetail.quotaReached':
+    'Ke arritur kufirin e kërkesave për komikë.',
+  'lumen.comicDetail.quotaRemaining':
+    'Të kanë mbetur {remaining} nga {limit} kërkesa për komikë.',
+  'lumen.comicDetail.quotaPeriod': 'Periudha e kuotës: {days} ditë.',
+  'lumen.comicDetail.quotaLoading':
+    'Po kontrollohet kuota e kërkesave për komikë…',
+  'lumen.comicDetail.recheckQuota': 'Rikontrollo kuotën',
+  'lumen.comicDetail.confirmRequestTitle': 'Kërko komikun',
+  'lumen.comicDetail.confirmRequestHelp':
+    'Kontrollo kuotën për komikë dhe konfirmo kërkesën.',
+  'lumen.comicDetail.noComicVineEdition':
+    'ComicVine nuk ka ende asnjë botim të kësaj serie, ndaj nuk mund ta kërkosh.',
+  'lumen.comicDetail.noEdition': 'Ende nuk ka botim për të kërkuar',
+  'lumen.comicDetail.onHiatus': 'Në pushim',
+  'lumen.comicDetail.oneIssue': '1 numër',
+  'lumen.comicDetail.oneVolume': '1 vëllim',
+  'lumen.comicDetail.ongoing': 'Në vazhdim',
+  'lumen.comicDetail.publisher': 'Botuesi',
+  'lumen.comicDetail.readInKavita': 'Lexo në Kavita',
+  'lumen.comicDetail.recommended': 'Rekomandohet',
+  'lumen.comicDetail.requestEdition': 'Kërko · {edition}',
+  'lumen.comicDetail.requestFailed': 'Kërkesa dështoi',
+  'lumen.comicDetail.requestOptionsHelp':
+    'Zgjidh një shërbim për komikë dhe, për Kapowarr, një dosje rrënjë.',
+  'lumen.comicDetail.requestOptionsTitle': 'Opsionet e kërkesës për komikë',
+  'lumen.comicDetail.requestManga': 'Kërko mangën',
+  'lumen.comicDetail.requestSeries': 'Kërko serinë',
+  'lumen.comicDetail.serviceFailure':
+    'Kërkesa u dërgua, por shërbimi i komikëve e refuzoi gjatë përpunimit.',
+  'lumen.comicDetail.service': 'Shërbimi i komikëve',
+  'lumen.comicDetail.serviceLoadFailure':
+    'Opsionet e shërbimit të komikëve nuk u ngarkuan. Për kërkesën do të përdoret shërbimi i parazgjedhur.',
+  'lumen.comicDetail.rootFolder': 'Dosja rrënjë e Kapowarr',
+  'lumen.comicDetail.submitRequest': 'Dërgo kërkesën',
+  'lumen.comicDetail.started': 'Fillimi',
+  'lumen.comicDetail.status': 'Statusi',
+  'lumen.comicDetail.theIssues': 'numrat',
+  'lumen.comicDetail.theVolumes': 'vëllimet',
+  'lumen.comicDetail.thisComic': 'këtë komik',
+  'lumen.comicDetail.type': 'Lloji',
+  'lumen.comicDetail.volUnit': 'vëll.',
+  'lumen.comicDetail.volume': 'Vëllimi',
+  'lumen.comicDetail.volumeCount': '{count} vëllime',
+  'lumen.comicDetail.volumeUnitPlural': 'vëll.',
+  'lumen.comicDetail.volumes': 'Vëllimet',
+  'lumen.readerShelf.manage': 'Menaxho raftin e leximit',
+  'lumen.readerShelf.title': 'Rafti i leximit',
+  'lumen.readerShelf.connections': 'lidhjet me shërbimet e leximit',
+  'lumen.readerShelf.shelves': 'raftet e leximit',
+  'lumen.readerShelf.loading': 'Po ngarkohen cilësimet e leximit…',
+  'lumen.readerShelf.description':
+    'Krijo një raft që përditësohet kur në bibliotekën e leximit shtohen tituj që përputhen me kriteret.',
+  'lumen.readerShelf.service': 'Shërbimi i leximit',
+  'lumen.readerShelf.shareUsers': 'Ndaje me përdoruesit e tjerë të shërbimit',
+  'lumen.readerShelf.visibilityLocked':
+    'BookOrbit nuk lejon ndryshimin e dukshmërisë pasi të krijohet rafti.',
+  'lumen.readerShelf.syncKobo': 'Sinkronizo me Kobo',
+  'lumen.readerShelf.saved': 'Rafti i leximit u ruajt',
+  'lumen.readerShelf.confirmedCount': 'Tituj të konfirmuar: {count}.',
+  'lumen.readerShelf.previewCount':
+    'Paraprakisht: {count} përputhje. Shërbimi i leximit ende nuk e ka konfirmuar numrin përfundimtar.',
+  'lumen.readerShelf.openProvider': 'Hap {provider}',
+  'lumen.readerShelf.createShelf': 'Krijo raft',
+  'lumen.readerShelf.saveUpdates': 'Ruaj ndryshimet e raftit',
+  'lumen.readerShelf.currentMatches': 'Përputhjet aktuale: {count}',
+  'lumen.readerShelf.createEmpty':
+    'Krijo një raft bosh për përputhjet e ardhshme',
+  'lumen.readerShelf.previewMatches': 'Shih përputhjet paraprakisht',
+  'lumen.readerShelf.close': 'Mbyll',
+  'lumen.readerShelf.configure': 'Konfiguro dërgimin te lexuesi',
+  'lumen.readerShelf.saveFailed': 'Rafti i lexuesit nuk u ruajt.',
+  'lumen.readerShelf.previewFailed':
+    'Biblioteka e lexuesit nuk mund të kontrollohej.',
+  'lumen.magazines.title': 'Revista',
+  'lumen.magazines.searchResultsGuidance':
+    'Rezultatet e kërkimit. Kërko një titull që të fillosh të marrësh numrat e rinj.',
+  'lumen.magazines.publicGuidance': 'Kërko tituj revistash në Google Books.',
+  'lumen.magazines.trackedGuidance': 'Titujt që ndjek biblioteka.',
+  'lumen.magazines.search': 'Kërko revista…',
+  'lumen.magazines.catalogue': 'Katalogu i revistave',
+  'lumen.magazines.trackedTitles': 'Titujt që ndiqen',
+  'lumen.magazines.publicCatalogue': 'Katalogu publik',
+  'lumen.magazines.suggestedSearches': 'Kërkime të sugjeruara për revista',
+  'lumen.magazines.requestedTitle': 'U kërkua «{title}»',
+  'lumen.magazines.requestTitle': 'Kërko «{title}»',
+  'lumen.magazines.magazines': 'revista',
+  'lumen.magazines.noResults': 'Nuk u gjet asnjë revistë',
+  'lumen.magazines.noTracked': 'Ende nuk ka revista',
+  'lumen.magazines.tryFullTitle': 'Provo me titullin e plotë të revistës.',
+  'lumen.magazines.searchToRequest': 'Gjej një titull për ta kërkuar.',
+  'lumen.magazines.thisMagazine': 'këtë revistë',
+  'lumen.magazines.requestMagazine': 'Kërko revistën',
+  'lumen.magazines.issueCount': '{count} numra',
+  'lumen.magazines.issuesInLibrary': '{count} numra në bibliotekë',
+  'lumen.magazines.notYet': 'Jo ende',
+  'lumen.magazines.latestIssue': 'Numri më i fundit',
+  'lumen.magazines.source': 'Burimi',
+  'lumen.bookGrouping.author': 'Autori',
+  'lumen.bookGrouping.bibliography': 'Bibliografia',
+  'lumen.bookGrouping.bibliographyPages': 'Faqet e bibliografisë',
+  'lumen.bookGrouping.previous': 'Para',
+  'lumen.bookGrouping.next': 'Pas',
+  'lumen.bookGrouping.format': 'Formati',
+  'lumen.bookGrouping.ebooks': 'Libra elektronikë',
+  'lumen.bookGrouping.audiobooks': 'Libra audio',
+  'lumen.bookGrouping.firstPublished': 'Botimi i parë',
+  'lumen.bookGrouping.before1970': 'Para vitit 1970',
+  'lumen.bookGrouping.subject': 'Tema',
+  'lumen.bookGrouping.minimumRating': 'Vlerësimi minimal',
+  'lumen.bookGrouping.language': 'Gjuha',
+  'lumen.bookGrouping.filters': 'Filtrat e serive të librave',
+  'lumen.bookGrouping.any': 'Pa kufizim',
+  'lumen.bookGrouping.clearFilters': 'Hiq filtrat',
+  'lumen.bookGrouping.booksInSeries': 'Librat e kësaj serie',
+  'lumen.bookGrouping.noFilterMatches':
+    'Asnjë libër nuk përputhet me këta filtra.',
+  'lumen.bookGrouping.noBooks': 'Nuk u gjet asnjë libër.',
+  'lumen.bookGrouping.bookSeries': 'Seri librash',
+  'lumen.bookGrouping.bookCountOne': '1 libër',
+  'lumen.bookGrouping.bookCount': '{count} libra',
+  'lumen.patches.title': 'Përkthime dhe modifikime',
+  'lumen.patches.filteredContext':
+    'Po shfaqen projektet për lojën dhe konsolën që ke zgjedhur.',
+  'lumen.patches.browseAll': 'Shfleto të gjitha projektet',
+  'lumen.patches.searchTitles': 'Kërko sipas titullit',
+  'lumen.patches.kind': 'Lloji',
+  'lumen.patches.anyKind': 'Të gjitha llojet',
+  'lumen.patches.kind.translation': 'Përkthime',
+  'lumen.patches.kind.hack': 'Modifikime të ROM-eve',
+  'lumen.patches.kind.improvement': 'Përmirësime',
+  'lumen.patches.language': 'Gjuha',
+  'lumen.patches.anyLanguage': 'Të gjitha gjuhët',
+  'lumen.patches.completeOnly': 'Vetëm projektet e përfunduara',
+  'lumen.patches.applyFilters': 'Zbato filtrat',
+  'lumen.patches.catalog': 'katalogu i arnave',
+  'lumen.patches.loadingProjects': 'Po ngarkohen projektet…',
+  'lumen.patches.catalogUnavailable':
+    'Ky instancë i SeerrNG nuk arriti të ngarkonte katalogun e arnave të ROMarrNG.',
+  'lumen.patches.noMatches': 'Nuk u gjet asnjë projekt që përputhet.',
+  'lumen.patches.invalidCatalogResponse':
+    'Përgjigjja nga katalogu i arnave është e pavlefshme.',
+  'lumen.patches.status.complete': 'I përfunduar',
+  'lumen.patches.status.partial': 'Pjesërisht i përfunduar',
+  'lumen.patches.status.in-progress': 'Në zhvillim',
+  'lumen.patches.status.abandoned': 'I braktisur',
+  'lumen.patches.status.unknown': 'Nuk dihet nëse ka përfunduar',
+  'lumen.patches.latestVersion': 'Versioni më i fundit: {version}',
+  'lumen.patches.chooseVersion': 'Zgjidh një version',
+  'lumen.patches.openGame': 'Hap lojën',
+  'lumen.patches.pages': 'Faqet e katalogut të arnave',
+  'lumen.patches.firstPage': 'Faqja e parë',
+  'lumen.patches.nextPage': 'Faqja tjetër',
+  'lumen.patches.invalidProjectResponse':
+    'Përgjigje e pavlefshme për projektin e patch-it.',
+  'lumen.patches.waitingApproval': 'Në pritje të miratimit',
+  'lumen.patches.requested': 'Kërkesa për patch-in u dërgua',
+  'lumen.patches.requestFailed': 'Nuk u dërgua dot kërkesa për këtë patch',
+  'lumen.patches.project': 'Projekti i patch-it',
+  'lumen.patches.browse': 'Shfleto patch-et',
+  'lumen.patches.notFound': 'Projekti i patch-it nuk u gjet.',
+  'lumen.patches.loadingProject': 'Po ngarkohet projekti i patch-it…',
+  'lumen.patches.version': 'Versioni i patch-it',
+  'lumen.patches.chooseVersionOption': 'Zgjidh një version',
+  'lumen.patches.gameType': 'Lloji i lojës',
+  'lumen.patches.retroGames': 'Lojëra retro',
+  'lumen.patches.modernGames': 'Lojëra moderne',
+  'lumen.patches.system': 'Sistemi',
+  'lumen.patches.chooseSystem': 'Zgjidh një sistem',
+  'lumen.patches.versionRemoved':
+    'Ky version i patch-it nuk figuron më në listë. Zgjidh një version tjetër.',
+  'lumen.patches.baseUnavailable':
+    'Revizioni i kërkuar i lojës bazë nuk është i disponueshëm.',
+  'lumen.patches.gameIdentityUnavailable':
+    'Ky projekt nuk ka një identifikues loje nga një katalog i mbështetur.',
+  'lumen.patches.gameMismatch': 'Katalogu ktheu një lojë bazë tjetër.',
+  'lumen.patches.associatedGame': 'loja e lidhur',
+  'lumen.patches.noCompatibleSystem':
+    'Nuk u gjet asnjë sistem i përputhshëm për këtë lloj loje.',
+  'lumen.patches.systemIncompatible':
+    'Konsola e zgjedhur nuk përputhet me këtë patch. Zgjidh një sistem të përputhshëm.',
+  'lumen.patches.keepOriginal': 'Mbaj origjinalin',
+  'lumen.patches.requestPatch': 'Kërko patch-in',
+  'lumen.patches.requestHistory': 'Historiku i kërkesave',
+  'lumen.curatedCollection.albums': 'albume',
+  'lumen.curatedCollection.series': 'seri',
+  'lumen.curatedCollection.blocklistResult':
+    'Në listën e bllokimit u shtuan {added}; {failed} nuk u shtuan.',
+  'lumen.curatedCollection.blocklistCollection': 'Blloko koleksionin',
+  'lumen.curatedCollection.blocklistConfirmTitle':
+    'Ta shtosh këtë koleksion në listën e bllokimit?',
+  'lumen.curatedCollection.blocklistConfirmBody':
+    'Kërkesat e reja do të bllokohen për {count} {noun} të këtij koleksioni që plotësojnë kushtet.',
+  'lumen.curatedCollection.releaseType': 'Lloji i publikimit',
+  'lumen.curatedCollection.genre': 'Zhanri',
+  'lumen.curatedCollection.releaseYear': 'Viti i publikimit',
+  'lumen.curatedCollection.unknown': 'Nuk dihet',
+  'lumen.curatedCollection.releases': 'Publikimet',
+  'lumen.curatedCollection.filters': 'Filtrat e koleksionit',
+  'lumen.curatedCollection.any': 'Pa kufizim',
+  'lumen.curatedCollection.clearFilters': 'Hiq filtrat',
+  'lumen.curatedCollection.noReleaseMatches':
+    'Asnjë publikim nuk përputhet me këta filtra.',
+  'lumen.curatedCollection.noReleases':
+    'Nuk ka publikime të disponueshme në këtë koleksion.',
+  'lumen.curatedCollection.refreshFailed':
+    'Nuk u përditësua disponueshmëria e koleksionit.',
+  'lumen.curatedCollection.discography': 'Diskografia',
+  'lumen.curatedCollection.seriesCollection': 'Koleksion serish',
+  'lumen.curatedCollection.thisCollection': 'ky koleksion',
+  'lumen.curatedCollection.loading': 'Po ngarkohet koleksioni…',
+  'lumen.curatedCollection.releasesLower': 'publikime',
+  'lumen.curatedCollection.memberCount': '{count} {noun}',
+  'lumen.curatedCollection.watchTrailer': 'Shiko trailerin',
+  'lumen.curatedCollection.backToAlbum': 'Kthehu te albumi',
+  'lumen.curatedCollection.checkingAvailability':
+    'Po kontrollohet disponueshmëria…',
+  'lumen.curatedCollection.refreshAvailability': 'Përditëso disponueshmërinë',
+  'lumen.curatedCollection.seriesInCollection': 'Seritë në këtë koleksion',
+  'lumen.curatedCollection.noTitles':
+    'Nuk ka tituj të disponueshëm në këtë koleksion.',
+  'lumen.curatedCollection.notFound': 'Koleksioni nuk u gjet.',
+  'lumen.collectionServer.add': 'Shto në serverin e mediave',
+  'lumen.collectionServer.remove': 'Hiq nga serveri i mediave',
+  'lumen.collectionServer.addTitle': 'Shto koleksionin në serverin e mediave',
+  'lumen.collectionServer.removeTitle': 'Hiq koleksionin nga serveri i mediave',
+  'lumen.collectionServer.verified':
+    'U verifikuan {verified} nga {count} biblioteka.',
+  'lumen.collectionServer.verifyFailed':
+    'Nuk u arrit të verifikohej ndryshimi në koleksion.',
+  'lumen.collectionServer.availableCount': '{count} në dispozicion',
+  'lumen.collectionServer.done': 'U krye',
+  'lumen.collectionServer.cancel': 'Anulo',
+  'lumen.musicCollectionRequests.submitFailed':
+    'Nuk u dërguan kërkesat për muzikë.',
+  'lumen.musicCollectionRequests.title': 'Kërko publikime',
+  'lumen.musicCollectionRequests.services': 'shërbime muzikore',
+  'lumen.musicCollectionRequests.loadingServices':
+    'Po ngarkohen shërbimet muzikore…',
+  'lumen.musicCollectionRequests.noServices':
+    'Nuk është konfiguruar asnjë shërbim për kërkesa muzikore.',
+  'lumen.musicCollectionRequests.result':
+    '{requested} të kërkuara, {skipped} të anashkaluara, {failed} të dështuara.',
+  'lumen.musicCollectionRequests.quality': 'Cilësia',
+  'lumen.musicCollectionRequests.unavailable':
+    'Në dispozicion në këtë cilësi ose në listën e bllokimit',
+  'lumen.musicCollectionRequests.selected':
+    '{count} nga {limit} të përzgjedhura',
+  'lumen.musicCollectionRequests.submit': 'Kërko publikimet e përzgjedhura',
+  'lumen.musicCollectionRequests.close': 'Mbyll',
+  'lumen.tvCollectionRequests.sessionChanged': 'Sesioni ndryshoi',
+  'lumen.tvCollectionRequests.requestFailed': 'Kërkesa dështoi',
+  'lumen.tvCollectionRequests.title': 'Kërko seri',
+  'lumen.tvCollectionRequests.result':
+    '{requested} të kërkuara, {failed} të dështuara.',
+  'lumen.tvCollectionRequests.quality': 'Cilësia',
+  'lumen.tvCollectionRequests.quota': 'kufiri i kërkesave',
+  'lumen.tvCollectionRequests.loadingQuota': 'Po ngarkohet kufiri i kërkesave…',
+  'lumen.tvCollectionRequests.loadingSeries': 'Po ngarkohen seritë…',
+  'lumen.tvCollectionRequests.noMatches':
+    'Asnjë seri nuk përputhet me këta filtra.',
+  'lumen.tvCollectionRequests.clearSelection': 'Hiq përzgjedhjen',
+  'lumen.tvCollectionRequests.selectAll': 'Përzgjidh të gjitha',
+  'lumen.tvCollectionRequests.detailsUnavailable':
+    'Detajet e serisë nuk janë të disponueshme',
+  'lumen.tvCollectionRequests.tvdbMatch':
+    'Kërkoje serinë veçmas për të zgjedhur rezultatin përkatës në TVDB',
+  'lumen.tvCollectionRequests.requestableOne':
+    '{count} sezon që mund të kërkohet',
+  'lumen.tvCollectionRequests.requestableMany':
+    '{count} sezone që mund të kërkohen',
+  'lumen.tvCollectionRequests.noneRequestable':
+    'Nuk ka sezone që mund të kërkohen',
+  'lumen.tvCollectionRequests.retryDetails': 'Provo sërish të ngarkosh detajet',
+  'lumen.tvCollectionRequests.selectedOne': '{count} sezon i përzgjedhur',
+  'lumen.tvCollectionRequests.selectedMany': '{count} sezone të përzgjedhura',
+  'lumen.tvCollectionRequests.quotaExceeded':
+    'Është tejkaluar kufiri i kërkesave',
+  'lumen.tvCollectionRequests.requesting': 'Po dërgohen kërkesat…',
+  'lumen.tvCollectionRequests.requestAnyway': 'Kërko gjithsesi ({count})',
+  'lumen.tvCollectionRequests.submit': 'Kërko seritë e përzgjedhura',
+  'lumen.tvCollectionRequests.close': 'Mbyll',
+  'lumen.people.unknown': 'Person i panjohur',
+  'lumen.people.credits': 'Kontributet',
+  'lumen.people.cast': 'Aktorët',
+  'lumen.people.crew': 'Ekipi i prodhimit',
+  'lumen.people.mediaType': 'Lloji i medias',
+  'lumen.people.all': 'Të gjitha',
+  'lumen.people.movies': 'Filma',
+  'lumen.people.series': 'Seri',
+  'lumen.people.sortCredits': 'Rendit kontributet',
+  'lumen.people.votes': 'Votat',
+  'lumen.people.popularity': 'Popullariteti',
+  'lumen.people.releaseDate': 'Data e publikimit',
+  'lumen.people.rating': 'Vlerësimi',
+  'lumen.people.title': 'Titulli',
+  'lumen.people.zToA': 'Z–A',
+  'lumen.people.newest': 'Më të rejat në fillim',
+  'lumen.people.highToLow': 'Nga më i larti te më i ulëti',
+  'lumen.people.aToZ': 'A–Z',
+  'lumen.people.oldest': 'Më të vjetrat në fillim',
+  'lumen.people.lowToHigh': 'Nga më i ulëti te më i larti',
+  'lumen.people.noMatchingCredits': 'Nuk u gjetën kontribute që përputhen.',
+  'lumen.people.submitted': '{count} u dërguan',
+  'lumen.people.skipped': '{count} u anashkaluan',
+  'lumen.people.failed': '{count} dështuan',
+  'lumen.people.unconfirmed': '{count} të pakonfirmuara',
+  'lumen.people.notSubmitted': '{count} nuk u dërguan',
+  'lumen.people.requestAllMovies': 'Kërko të gjithë filmat',
+  'lumen.people.requestMoviesBy': 'Kërko filmat e {name}',
+  'lumen.people.requestConfirmation':
+    'SeerrNG do të kontrollojë se cilët nga {count} filmat ku figuron ky person i plotësojnë kushtet dhe do t’i kërkojë ata duke përdorur cilësimet e tua të parazgjedhura për filmat.',
+  'lumen.people.requestAll': 'Kërko të gjithë',
+  'lumen.people.cancel': 'Anulo',
+  'lumen.people.notFound': 'Personi nuk u gjet.',
+  'lumen.people.people': 'Persona',
+  'lumen.people.person': 'Person',
+  'lumen.people.bornIn': 'Vendlindja: {place}',
+  'lumen.people.personDetails': 'të dhënat e personit',
+  'lumen.people.loadingPerson': 'Po ngarkohen të dhënat e personit…',
+  'lumen.people.loadingCredits': 'Po ngarkohen kontributet…',
+  'lumen.share.readableImage': 'Zgjidh një skedar imazhi që mund të lexohet.',
+  'lumen.share.imageTooLarge':
+    'Ky imazh e tejkalon kufirin e ngarkimit të serverit.',
+  'lumen.share.foundIsbn': 'U gjet ISBN-ja {isbn}.',
+  'lumen.share.foundIsbnTooLong':
+    'U gjet ISBN-ja {isbn}. Shkurto tekstin për ta shtuar.',
+  'lumen.share.noIsbn': 'Në këtë imazh nuk u gjet asnjë barkod ISBN.',
+  'lumen.share.openFailed':
+    'Përmbajtja e ndarë nuk u hap dot. Provo ta ndash sërish ose ngjite këtu.',
+  'lumen.share.sharedImageTooLarge':
+    'Imazhi i ndarë e tejkalon kufirin e ngarkimit.',
+  'lumen.share.imageUnavailable':
+    'Njohja e imazheve nuk është e disponueshme. Mund ta përdorësh gjithsesi tekstin e ndarë.',
+  'lumen.share.imageReadFailed':
+    'Imazhi nuk u lexua dot. Po shfaqen përputhjet nga teksti.',
+  'lumen.share.readFailed': 'Përmbajtja e ndarë nuk u lexua dot.',
+  'lumen.share.requestFailed': 'Nuk u dërgua dot kërkesa për {title}.',
+  'lumen.share.submittedOne': 'U dërgua 1 kërkesë.',
+  'lumen.share.submittedMany': 'U dërguan {count} kërkesa.',
+  'lumen.share.streamingPolicy': 'Rregullat për kërkesat e transmetimit',
+  'lumen.share.requestAnyway': 'Kërko gjithsesi',
+  'lumen.share.cancel': 'Anulo',
+  'lumen.share.title': 'Ndaj',
+  'lumen.share.recognitionSettings': 'cilësimet e njohjes',
+  'lumen.share.disabled':
+    'Njohja e lidhjeve dhe listave është çaktivizuar në këtë server.',
+  'lumen.share.input': 'Tituj, lidhje ose ISBN',
+  'lumen.share.image': 'Imazh',
+  'lumen.share.removeImage': 'Hiq imazhin',
+  'lumen.share.bookFormat': 'Formati i librit',
+  'lumen.share.ebook': 'Libër elektronik',
+  'lumen.share.audiobook': 'Libër audio',
+  'lumen.share.findMatches': 'Gjej përputhje',
+  'lumen.share.matches': 'Përputhjet',
+  'lumen.share.noMatches': 'Nuk u gjet asnjë përputhje.',
+  'lumen.share.requestSubmitted': 'Kërkesa u dërgua',
+  'lumen.share.matchFor': 'Përputhje për {input}',
+  'lumen.share.chooseMatch': 'Zgjidh një përputhje',
+  'lumen.share.openTitle': 'Hap titullin',
+  'lumen.share.seriesSeasons': 'Sezonet e serisë',
+  'lumen.share.firstSeason': 'Sezoni i parë',
+  'lumen.share.allSeasons': 'Të gjitha sezonet',
+  'lumen.share.requestSelected': 'Kërko të përzgjedhurat ({count})',
+  'lumen.setup.adminGuideOnly':
+    'Vetëm administratorët mund ta hapin udhëzuesin e konfigurimit.',
+  'lumen.setup.adminMustFinish':
+    'Konfigurimin duhet ta përfundojë një administrator.',
+  'lumen.setup.allRequestServices': 'Të gjitha shërbimet e kërkesave',
+  'lumen.setup.checking': 'Po kontrollohet…',
+  'lumen.setup.checkingLibraries':
+    'Po kontrollohen bibliotekat e ruajtura të mediave…',
+  'lumen.setup.checkingServices': 'Po kontrollohen shërbimet e ruajtura…',
+  'lumen.setup.completionUnconfirmed':
+    'Serveri nuk konfirmoi përfundimin e konfigurimit.',
+  'lumen.setup.configureCategories': 'Konfiguro kategoritë e mediave',
+  'lumen.setup.configureDownloadClients': 'Konfiguro klientët e shkarkimit',
+  'lumen.setup.configureProwlarr': 'Konfiguro Prowlarr',
+  'lumen.setup.configureRequestServices': 'Konfiguro shërbimet e kërkesave',
+  'lumen.setup.configured': 'Konfiguruar',
+  'lumen.setup.connectSignIn': 'Lidhu dhe hyr',
+  'lumen.setup.couldNotContinue': 'Konfigurimi nuk mundi të vazhdonte.',
+  'lumen.setup.downloadClients': 'Klientët e shkarkimit',
+  'lumen.setup.email': 'Email',
+  'lumen.setup.enabledCount': 'Aktive: {count}',
+  'lumen.setup.enabledLibraries': 'Bibliotekat aktive të mediave',
+  'lumen.setup.finishSetup': 'Përfundo konfigurimin',
+  'lumen.setup.hostname': 'Emri i hostit',
+  'lumen.setup.libraryRequired':
+    'Aktivizo të paktën një bibliotekë mediash para se të përfundosh konfigurimin.',
+  'lumen.setup.loadingServices': 'Po ngarkohen shërbimet…',
+  'lumen.setup.mediaServer': 'Serveri i mediave',
+  'lumen.setup.musicGroup': 'Muzikë',
+  'lumen.setup.nextStep': 'Hapi tjetër',
+  'lumen.setup.noServices': 'Nuk është konfiguruar asnjë shërbim.',
+  'lumen.setup.notConfigured': 'Pa konfiguruar',
+  'lumen.setup.optionalServices':
+    'Shërbimet e kërkesave, klientët e shkarkimit dhe Prowlarr janë opsionalë.',
+  'lumen.setup.otherGroup': 'Sporte dhe për të rritur',
+  'lumen.setup.password': 'Fjalëkalimi',
+  'lumen.setup.port': 'Porta',
+  'lumen.setup.previousStep': 'Hapi i mëparshëm',
+  'lumen.setup.prowlarr': 'Prowlarr',
+  'lumen.setup.readingGroup': 'Libra, libra audio, komikë dhe revista',
+  'lumen.setup.recommendedFirst':
+    'Shërbimet për kategoritë që ke aktivizuar shfaqen të parat.',
+  'lumen.setup.returnToAdmin': 'Kthehu te administrimi',
+  'lumen.setup.reviewRequestServices': 'Rishiko shërbimet e kërkesave',
+  'lumen.setup.reviewSetup': 'Rishiko konfigurimin',
+  'lumen.setup.saveOrDiscardDownloads':
+    'Ruaji ose hidh poshtë ndryshimet te klientët e shkarkimit para se të vazhdosh konfigurimin.',
+  'lumen.setup.savedDownloadClients': 'klientët e ruajtur të shkarkimit',
+  'lumen.setup.savedLibraries': 'bibliotekat e ruajtura të mediave',
+  'lumen.setup.savedProwlarr': 'cilësimet e ruajtura të Prowlarr',
+  'lumen.setup.savedServiceSettings': 'cilësimet e ruajtura të {service}',
+  'lumen.setup.serviceGroup': 'Grupi i shërbimeve',
+  'lumen.setup.setUpSeerrNG': 'Konfiguro SeerrNG',
+  'lumen.setup.setupGuide': 'Udhëzuesi i konfigurimit',
+  'lumen.setup.setupSteps': 'Hapat e konfigurimit',
+  'lumen.setup.showAllOptions': 'Shfaq të gjitha opsionet e konfigurimit',
+  'lumen.setup.signInPlex': 'Hyr me Plex',
+  'lumen.setup.startGuided': 'Nis konfigurimin me udhëzime',
+  'lumen.setup.step.categories': 'Kategoritë e mediave',
+  'lumen.setup.step.downloads': 'Klientët e shkarkimit',
+  'lumen.setup.step.indexer': 'Prowlarr',
+  'lumen.setup.step.libraries': 'Bibliotekat e serverit të mediave',
+  'lumen.setup.step.review': 'Rishikimi',
+  'lumen.setup.step.services': 'Shërbimet e kërkesave',
+  'lumen.setup.unavailable': 'Nuk disponohet',
+  'lumen.setup.urlBase': 'Baza e URL-së',
+  'lumen.setup.useHttps': 'Përdor HTTPS',
+  'lumen.setup.username': 'Emri i përdoruesit',
+  'lumen.setup.videoGroup': 'Filma dhe seri',
+  'lumen.account.themePreset': 'Paracaktim i integruar i temës',
+  'lumen.account.themePresetPlaceholder': 'Zgjidh një paracaktim',
+  'lumen.account.themePresetHelp':
+    'Kur zbaton një paracaktim, ai ruhet në llogarinë tënde. Vlerat e personalizuara ekzistuese ruhen dhe vazhdojnë të kenë përparësi.',
+  'lumen.account.applyThemePreset': 'Zbato paracaktimin e temës',
+  'lumen.account.resetThemeOverrides': 'Hiq personalizimet e temës',
+  'lumen.account.themeOverridesReset': 'Personalizimet e temës u hoqën.',
+  'lumen.account.external.title': 'Lista të jashtme për kërkesa',
+  'lumen.account.external.description':
+    'Lidh një listë publike të IMDb me tituj për të parë, një raft «Për të lexuar» nga Goodreads ose një raft «Dua të lexoj» nga Hardcover. Titujt e rinj kontrollohen çdo ditë dhe kërkohen sipas lejeve dhe cilësimeve të tua të miratimit. Kur sinkronizimi në server nuk është i disponueshëm, mund të importosh skedarë CSV të eksportuar nga IMDb.',
+  'lumen.account.external.url': 'URL-ja e listës publike',
+  'lumen.account.external.add': 'Shto listë',
+  'lumen.account.external.token': 'Tokeni i API-së së Hardcover',
+  'lumen.account.external.connect': 'Lidh Hardcover',
+  'lumen.account.external.empty': 'Nuk ka lista të jashtme të lidhura.',
+  'lumen.account.external.error':
+    'Lista e jashtme nuk u përditësua. Provo përsëri.',
+  'lumen.account.external.added': 'Lista e jashtme u shtua.',
+  'lumen.account.external.connected':
+    'Hardcover u lidh. Libra të gjetur në raftin tënd: {count}.',
+  'lumen.account.external.removed': 'Lista e jashtme u hoq.',
+  'lumen.account.external.summary':
+    'Sinkronizimi përfundoi: {requested} u kërkuan, {already} ishin kërkuar më parë, {unmatched} nuk u gjetën, {failed} dështuan.',
+  'lumen.account.external.tooLarge':
+    'Skedari i eksportuar nga IMDb nuk duhet të kalojë 5 MB.',
+  'lumen.account.external.import': 'Importo CSV nga IMDb',
+  'lumen.account.external.sync': 'Sinkronizo tani',
+  'lumen.account.external.remove': 'Hiq',
+  'lumen.account.external.never': 'Ende pa u sinkronizuar',
+  'lumen.account.external.imdb': 'Lista e titujve për të parë në IMDb',
+  'lumen.account.external.csv':
+    'Lista e titujve për të parë në IMDb (import CSV)',
+  'lumen.account.external.goodreads': 'Rafti «Për të lexuar» në Goodreads',
+  'lumen.account.external.hardcover': 'Rafti «Dua të lexoj» në Hardcover',
+  'lumen.account.bookSections.title':
+    'Seksionet e librave dhe librave audio në faqen kryesore',
+  'lumen.account.bookSections.description':
+    'Zgjidh rreshtat e librave dhe librave audio te Zbulo, fshihi ose ndrysho renditjen e tyre.',
+  'lumen.account.bookSections.add': 'Shto seksion',
+  'lumen.account.bookSections.choose': 'Zgjidh një seksion',
+  'lumen.account.bookSections.enabled': 'Shfaq në faqen kryesore',
+  'lumen.account.bookSections.up': 'Zhvendos lart',
+  'lumen.account.bookSections.down': 'Zhvendos poshtë',
+  'lumen.account.bookSections.empty':
+    'Nuk ke zgjedhur asnjë seksion. Shto një që të shfaqen libra te Zbulo.',
+  'lumen.account.bookSections.save': 'Ruaj seksionet',
+  'lumen.account.bookSections.saved':
+    'Seksionet e librave në faqen kryesore u ruajtën.',
+  'lumen.account.bookSections.loadFailure':
+    'Seksionet e librave në faqen kryesore nuk u ngarkuan.',
+  'lumen.account.bookSections.saveFailure':
+    'Seksionet e librave në faqen kryesore nuk u ruajtën.',
+  'lumen.account.bookSections.mismatch':
+    'Seksionet e ruajtura nuk përputhen me ato që zgjodhe. Kontrollo cilësimet aktuale.',
+  'lumen.account.bookSections.option.popular:ebook': 'Libra të njohur',
+  'lumen.account.bookSections.option.new:ebook': 'Libra të rinj',
+  'lumen.account.bookSections.option.popular:audiobook':
+    'Libra audio të njohur',
+  'lumen.account.bookSections.option.new:audiobook': 'Libra audio të rinj',
+  'lumen.account.bookSections.option.subject:fantasy:ebook': 'Libra fantastikë',
+  'lumen.account.bookSections.option.subject:mystery:ebook': 'Libra me mistere',
+  'lumen.account.bookSections.option.subject:romance:ebook': 'Libra romantikë',
+  'lumen.account.bookSections.option.subject:science_fiction:ebook':
+    'Libra fantastiko-shkencorë',
+  'lumen.account.bookSections.option.subject:history:ebook': 'Libra historie',
+  'lumen.account.bookSections.option.subject:biography:ebook':
+    'Libra biografikë',
+  'lumen.account.bookSections.option.subject:fantasy:audiobook':
+    'Libra audio fantastikë',
+  'lumen.account.bookSections.option.subject:mystery:audiobook':
+    'Libra audio me mistere',
+  'lumen.account.bookSections.option.subject:romance:audiobook':
+    'Libra audio romantikë',
+  'lumen.account.bookSections.option.subject:science_fiction:audiobook':
+    'Libra audio fantastiko-shkencorë',
+  'lumen.account.bookSections.option.subject:history:audiobook':
+    'Libra audio historie',
+  'lumen.account.bookSections.option.subject:biography:audiobook':
+    'Libra audio biografikë',
+  'lumen.discover.audiobookRequested': 'U dërgua kërkesa për «{title}».',
+  'lumen.discover.audiobookRequestFailed':
+    'Kërkesa për librin audio nuk u krye.',
+  'lumen.discover.audiobookLoadFailed':
+    'Ky seksion i librave audio nuk u ngarkua.',
+  'lumen.discover.requesting': 'Po dërgohet kërkesa…',
+  'lumen.discover.requested': 'Kërkuar',
+  'lumen.discover.request': 'Kërko',
+  'lumen.discover.bookSectionsFailed':
+    'Raftet personale të librave nuk u ngarkuan.',
+  'lumen.tunerr.saveFailed': 'Cilësimet e Tunerr nuk u ruajtën.',
+  'lumen.software.saveFailed':
+    'Cilësimet për marrjen e programeve nuk u ruajtën.',
+  'lumen.automaticBlocklist.what': 'cilësimet e listës automatike të bllokimit',
+  'lumen.automaticBlocklist.keywordIds':
+    'ID-të e fjalëve kyçe të TMDB në listën e bllokimit',
+  'lumen.automaticBlocklist.find': 'Gjej fjalë kyçe',
+  'lumen.automaticBlocklist.limit':
+    'Kufiri i faqeve për çdo etiketë ose zhanër në listën e bllokimit',
+  'lumen.automaticBlocklist.limitHelp':
+    'Shkruaj një numër të plotë nga 0 deri në 250.',
+  'lumen.automaticBlocklist.genreWhat': 'zhanret',
+  'lumen.music.requestQuotaReached':
+    'Ke arritur kufirin e kërkesave për muzikë.',
+  'lumen.music.requestsRemaining':
+    'Të kanë mbetur {remaining} nga {limit} kërkesa për muzikë.',
+  'lumen.issues.field.releaseDate': 'Data e publikimit',
+  'lumen.issues.field.runtime': 'Kohëzgjatja',
+  'lumen.issues.field.createdBy': 'Krijuar nga',
+  'lumen.issues.field.createdDate': 'Data e krijimit',
+  'lumen.issues.field.description': 'Përshkrimi',
+  'lumen.issues.field.type': 'Lloji',
+  'lumen.issues.field.affectedSeasons': 'Sezonet e prekura',
+  'lumen.issues.field.status': 'Statusi',
+  'lumen.issues.field.details': 'Hollësitë',
+  'lumen.issues.unavailable': 'Nuk disponohet',
+  'lumen.issues.viewDiscussion': 'Shiko diskutimin',
+  'lumen.issues.field.firstPublished': 'Botimi i parë',
+  'lumen.issues.field.latestIssue': 'Numri më i fundit',
+  'lumen.issues.field.pages': 'Faqe',
+  'lumen.issues.field.issues': 'Numra',
+  'lumen.issues.mediaUnavailable':
+    'Informacioni për median nuk është i disponueshëm',
+  'lumen.availabilitySubscription.subscribe':
+    'Më njofto kur të jetë i disponueshëm',
+  'lumen.availabilitySubscription.unsubscribe':
+    'Çaktivizo njoftimet për disponueshmërinë',
+  'lumen.availabilitySubscription.subscribed':
+    'Do të njoftohesh kur ky titull të jetë i disponueshëm.',
+  'lumen.availabilitySubscription.unsubscribed':
+    'Njoftimet për disponueshmërinë janë çaktivizuar.',
+  'lumen.availabilitySubscription.requestEnded':
+    'Nuk ka më kërkesë aktive nga një përdorues tjetër për këtë titull.',
+  'lumen.availabilitySubscription.updateFailed':
+    'Njoftimet për disponueshmërinë nuk u përditësuan. Provo përsëri.',
+  'lumen.mediaServerCollections.title': 'Koleksionet në {server}',
+  'lumen.mediaServerCollections.add': 'Shto te {name}',
+  'lumen.mediaServerCollections.remove': 'Hiq nga {name}',
+  'lumen.mediaServerCollections.added': 'U shtua te {name}',
+  'lumen.mediaServerCollections.removed': 'U hoq nga {name}',
+  'lumen.mediaServerCollections.updateFailed':
+    'Ndryshimi në koleksion nuk u konfirmua. Ringarko dhe provo përsëri.',
+  'lumen.mediaServerCollections.link':
+    'Lidh fillimisht llogarinë tënde në {server}.',
+  'lumen.mediaServerCollections.permission':
+    'Llogaria jote në {server} nuk ka leje për të menaxhuar koleksionet.',
+  'lumen.mediaServerCollections.missing':
+    'Kjo seri nuk gjendet në bibliotekën e {server} ku ke qasje.',
+  'lumen.mediaServerCollections.limit':
+    'Lista e koleksioneve në {server} është tepër e madhe për t’u shfaqur në mënyrë të sigurt.',
+  'lumen.mediaServerCollections.unavailable':
+    'Koleksionet nuk janë të disponueshme në këtë server.',
+  'lumen.mediaServerCollections.empty':
+    'Krijo fillimisht një koleksion në {server}.',
+  'lumen.mediaServerCollections.loading': 'Po ngarkohen koleksionet…',
+  'lumen.mediaServerCollections.loadFailed':
+    'Koleksionet nuk mund të ngarkoheshin ose të konfirmoheshin.',
+  'lumen.mediaServerCollections.retry': 'Ringarko koleksionet',
+  'lumen.tv.episodeQueue.off': 'Radha e episodeve: joaktive',
+  'lumen.tv.episodeQueue.one': 'Radha e episodeve: 1 episod',
+  'lumen.tv.episodeQueue.many': 'Radha e episodeve: {count} episode',
+  'lumen.videoPlayback.open': 'Opsionet e luajtjes',
+  'lumen.videoPlayback.title': 'Luaj filmin',
+  'lumen.videoPlayback.quality4k': 'Cilësia e luajtjes: 4K',
+  'lumen.videoPlayback.qualityHd': 'Cilësia e luajtjes: HD',
+  'lumen.videoPlayback.catalog': 'Film i disponueshëm për luajtje',
+  'lumen.videoPlayback.catalogFailure': 'Materiali për luajtje nuk u ngarkua',
+  'lumen.videoPlayback.devices': 'Pajisjet e luajtjes',
+  'lumen.videoPlayback.devicesFailure': 'Pajisjet e luajtjes nuk u ngarkuan',
+  'lumen.videoPlayback.retry': 'Provo përsëri',
+  'lumen.videoPlayback.unavailable':
+    'Nuk ka film që mund të luhet në këtë cilësi.',
+  'lumen.videoPlayback.loadingDevices': 'Po ngarkohen pajisjet e luajtjes…',
+  'lumen.videoPlayback.device': 'Pajisja',
+  'lumen.videoPlayback.chooseDevice': 'Zgjidh…',
+  'lumen.videoPlayback.starting': 'Po nis…',
+  'lumen.videoPlayback.playOnDevice': 'Luaj në pajisje',
+  'lumen.videoPlayback.noDevices':
+    'Nuk ka pajisje aktive të autorizuara për riprodhim.',
+  'lumen.videoPlayback.deviceFailure':
+    'Riprodhimi nuk mund të nisej. Kontrollo pajisjen e zgjedhur.',
+  'lumen.videoPlayback.playlistFailure':
+    'Nuk u krijua dot një listë riprodhimi.',
+  'lumen.videoPlayback.started': 'Riprodhimi nisi në {device}.',
+  'lumen.videoPlayback.playlistWarning':
+    'Krijimi i një liste riprodhimi zëvendëson listën «Përzgjedhja aktuale» në serverin e mediave.',
+  'lumen.videoPlayback.creating': 'Po krijohet…',
+  'lumen.videoPlayback.createPlaylist': 'Krijo listë riprodhimi',
+  'lumen.videoPlayback.openPlaylist': 'Hap në serverin e mediave',
+  'lumen.videoPlayback.close': 'Mbyll',
+  'lumen.videoPlayback.invalidDevices':
+    'Pajisjet e riprodhimit nuk u verifikuan dot.',
+  'lumen.videoPlayback.seriesTitle': 'Luaj serinë',
+  'lumen.videoPlayback.catalogSeries': 'Episodet që mund të luhen',
+  'lumen.videoPlayback.invalidCatalog':
+    'Materialet për riprodhim nuk u verifikuan dot.',
+  'lumen.videoPlayback.episodes': 'Episodet',
+  'lumen.videoPlayback.episodesUnavailable':
+    'Nuk ka episode që mund të luhen në këtë cilësi.',
+  'lumen.videoPlayback.selectEpisode':
+    'Zgjidh të paktën një episod që mund të luhet.',
+  'lumen.videoPlayback.selectSeason': 'Zgjidh të gjitha episodet nga {season}',
+  'lumen.issues.openIssues': 'Problemet e hapura',
+  'lumen.tvAvailability.title': 'Disponueshmëria e episodeve',
+  'lumen.tvAvailability.seasonLabel':
+    'Sezoni për të kontrolluar disponueshmërinë',
+  'lumen.tvAvailability.what': 'disponueshmëria e episodeve',
+  'lumen.tvAvailability.loadFailure':
+    'Nuk u ngarkuan dot të dhënat për disponueshmërinë e episodeve',
+  'lumen.tvAvailability.retry': 'Provo sërish',
+  'lumen.tvAvailability.loading': 'Po ngarkohen episodet…',
+  'lumen.tvAvailability.empty': 'Nuk u gjet asnjë episod.',
+  'lumen.tvAvailability.noVisibleFile': 'Nuk raportohet asnjë skedar i dukshëm',
+  'lumen.tvAvailability.noFile': 'Nuk raportohet asnjë skedar',
+  'lumen.tvAvailability.sourceHd': '{source} HD',
+  'lumen.tvAvailability.source4k': '{source} 4K',
+  'lumen.tvAvailability.sharedHd': 'HD e ndarë',
+  'lumen.tvAvailability.shared4k': '4K e ndarë',
+  'lumen.quickRequest.chooseDestination': 'Zgjidh destinacionin',
+  'lumen.quickRequest.chooseQuality': 'Zgjidh cilësinë',
+  'lumen.quickRequest.entireSeries': 'E gjithë seria',
+  'lumen.quickRequest.quotaApproval':
+    'Kjo kërkesë e tejkalon kuotën tënde. Mund t’i kërkosh një menaxheri të kërkesave ta miratojë.',
+  'lumen.quickRequest.requestAnyway': 'Kërko gjithsesi',
+  'lumen.quickRequest.requestApprovalAnyway': 'Kërko miratim gjithsesi',
+  'lumen.quickRequest.title': 'Kërko {title}',
+  'lumen.gameContent.title': 'Përmbajtja e lojës',
+  'lumen.gameContent.contentToRequest': 'Përmbajtja që do të kërkosh',
+  'lumen.gameContent.baseGame': 'Loja bazë',
+  'lumen.gameContent.selectedAddons': 'Shtesat e zgjedhura',
+  'lumen.gameContent.completeEdition': 'Edicioni i plotë',
+  'lumen.gameContent.inLibrary': 'Në bibliotekë',
+  'lumen.gameContent.storyContent': 'Përmbajtje që lidhet me historinë',
+  'lumen.gameContent.nonStoryContent': 'Përmbajtje që nuk lidhet me historinë',
+  'lumen.gameContent.contentTypeUnknown': 'Lloji i përmbajtjes nuk dihet',
+  'lumen.gameContent.itemsMissing':
+    'Në bibliotekën tënde mungojnë {count} artikuj',
+  'lumen.gameContent.itemMissing': 'Në bibliotekën tënde mungon 1 artikull.',
+  'lumen.gameContent.loading': 'Po kontrollohen edicionet…',
+  'lumen.gameContent.editionContentsUnknown':
+    'Nuk dihet çfarë përmban ky edicion.',
+  'lumen.gameContent.baseOwned': 'E ke tashmë lojën bazë.',
+  'lumen.gameContent.baseNotOwned':
+    'Loja bazë nuk është ende në bibliotekën tënde.',
+  'lumen.gameContent.requestSummary': 'Çfarë përfshin kjo kërkesë',
+  'lumen.gameContent.summaryBase': 'Kërko lojën bazë.',
+  'lumen.gameContent.summaryAddons':
+    'Kërko lojën bazë nëse të mungon, si edhe: {titles}.',
+  'lumen.gameContent.summaryChooseAddons':
+    'Zgjidh të paktën një shtesë ose kalo te loja bazë.',
+  'lumen.gameContent.summaryEdition':
+    'Kërko {title} dhe përmbajtjen që të mungon.',
+  'lumen.cards.preferenceDescription':
+    'Shfaq titujt nën posterat e filmave, serive, muzikës dhe librave. Te cilësimet e llogarisë mund të zgjedhësh veçmas për çdo lloj.',
+  'lumen.requestEdit.title': 'Ndrysho kërkesën për {title}',
+  'lumen.requestEdit.askedBy': 'Kërkuar nga {name}',
+  'lumen.requestEdit.seasons': 'Sezonet',
+  'lumen.requestEdit.requestedEpisodes': '{count} episode të kërkuara',
+  'lumen.requestEdit.episodeCount': '{count} episode',
+  'lumen.requestEdit.approve': 'Mirato',
+  'lumen.requestEdit.save': 'Ruaj',
+  'lumen.requestEdit.saveAndRetry': 'Ruaj dhe provo përsëri',
+  'lumen.requestEdit.approved': 'Kërkesa u miratua',
+  'lumen.requestEdit.changedAndSent': 'Kërkesa u ndryshua dhe u ridërgua',
+  'lumen.requestEdit.changed': 'Kërkesa u ndryshua',
+  'lumen.requestEdit.couldNotChange': 'Kërkesa nuk mund të ndryshohej',
+  'lumen.liveTv.airings': 'Transmetimet televizive drejtpërdrejt',
+  'lumen.liveTv.checkingGuide': 'Po kontrollohet guida televizive…',
+  'lumen.liveTv.unavailable':
+    'Televizioni drejtpërdrejt nuk është i disponueshëm.',
+  'lumen.liveTv.guideNotReady':
+    'Guida e televizionit drejtpërdrejt nuk është ende gati.',
+  'lumen.liveTv.checkAgain': 'Kontrollo përsëri',
+  'lumen.liveTv.noAirings':
+    'Nuk ka transmetime të planifikuara për këtë titull.',
+  'lumen.liveTv.viewOnly':
+    'Me llogarinë tënde mund të shohësh oraret e transmetimeve, por nuk mund të kërkosh regjistrime.',
+  'lumen.liveTv.seriesSubmitted': 'Kërkesa për regjistrimin e serisë u dërgua',
+  'lumen.liveTv.recordSeries': 'Regjistro serinë',
+  'lumen.liveTv.seasonEpisode': 'Sezoni {season}, episodi {episode}',
+  'lumen.liveTv.requestSubmitted': 'Kërkesa u dërgua',
+  'lumen.liveTv.recordAiring': 'Regjistro transmetimin',
+  'lumen.liveTv.viewRecordings': 'Shiko regjistrimet',
+  'lumen.liveTv.findAirings': 'Gjej transmetime televizive drejtpërdrejt',
+  'lumen.liveTv.recordingPending':
+    'Kërkesa për regjistrim është në pritje të miratimit.',
+  'lumen.liveTv.recordingScheduled': 'Regjistrimi u planifikua.',
+  'lumen.liveTv.recordingFailed': 'Nuk u dërgua dot kërkesa për regjistrim.',
+  'lumen.continuation.title': 'Vazhdimet në manga dhe romane',
+  'lumen.continuation.hideSources': 'Fshih burimet',
+  'lumen.continuation.findSources': 'Gjej burimet',
+  'lumen.continuation.season': 'Sezoni',
+  'lumen.continuation.seasonLabel': 'Sezoni për të cilin kërkohet vazhdimi',
+  'lumen.continuation.thisEntry': 'Ky titull anime',
+  'lumen.continuation.seasonNumber': 'Sezoni {number}',
+  'lumen.continuation.sourceMaterial': 'materiali burimor',
+  'lumen.continuation.searching': 'Po kërkohet materiali burimor…',
+  'lumen.continuation.noSource': 'Nuk u gjet material burimor për këtë sezon.',
+  'lumen.continuation.ordered':
+    'Përputhja e sezoneve bazohet në radhën e publikimit.',
+  'lumen.continuation.novel': 'Roman',
+  'lumen.continuation.manga': 'Manga',
+  'lumen.continuation.confidence': 'Shkalla e sigurisë: {confidence}',
+  'lumen.continuation.confidence.high': 'e lartë',
+  'lumen.continuation.confidence.moderate': 'mesatare',
+  'lumen.continuation.confidence.low': 'e ulët',
+  'lumen.continuation.seasonEndsAt': 'Sezoni përfundon te {position}.',
+  'lumen.continuation.seasonEndUnknown': 'Nuk dihet ku përfundon sezoni.',
+  'lumen.continuation.estimated': 'Pika e përafërt e vazhdimit',
+  'lumen.continuation.continueAt': 'Vazhdo nga',
+  'lumen.continuation.estimateHint':
+    'Pika e vazhdimit është vlerësuar nga vendi ku përfundon sezoni. Katalogu nuk tregon se ku nis vazhdimi.',
+  'lumen.continuation.volumeUnconfirmed':
+    'Vëllimi ku nis vazhdimi nuk është konfirmuar.',
+  'lumen.continuation.translationPending': 'Në pritje të përkthimit',
+  'lumen.continuation.available': 'Në dispozicion',
+  'lumen.continuation.inLanguage': 'në gjuhën {language}',
+  'lumen.continuation.evidence': 'Të dhënat që mbështesin përputhjen',
+  'lumen.continuation.searchFor': 'Kërko për {title}',
+  'lumen.continuation.volume': 'Vëllimi {number}',
+  'lumen.continuation.chapter': 'Kapitulli {number}',
+  'lumen.continuation.target.start': 'Nis nga fillimi',
+  'lumen.continuation.target.continuation': 'Hap vëllimin vijues',
+  'lumen.continuation.target.series': 'Hap burimin',
+  'lumen.managedPermissions.adminWarning':
+    'Administratorët i kanë të gjitha lejet.',
+  'lumen.managedPermissions.ageGate': 'Kufizimi sipas moshës',
+  'lumen.managedPermissions.ageGate.default':
+    'Përdor cilësimin parazgjedhje të serverit',
+  'lumen.managedPermissions.ageGate.restricted': 'Me kufizim',
+  'lumen.managedPermissions.ageGate.unrestricted': 'Pa kufizim',
+  'lumen.managedPermissions.confirmBody':
+    'Lejet e reja hyjnë në fuqi menjëherë.',
+  'lumen.managedPermissions.confirmTitle': 'Të ruhen lejet për {name}?',
+  'lumen.managedPermissions.delegationWarning':
+    'Kjo llogari ka leje që nuk të janë deleguar.',
+  'lumen.managedPermissions.destinationsLabel': 'Destinacionet e kërkesave',
+  'lumen.managedPermissions.goBack': 'Kthehu',
+  'lumen.managedPermissions.groupLabel': 'Lejet e caktuara drejtpërdrejt',
+  'lumen.managedPermissions.loadFailure': 'Nuk u ngarkuan lejet',
+  'lumen.managedPermissions.loading': 'Po ngarkohen lejet…',
+  'lumen.managedPermissions.radarrLoadFailure':
+    'Nuk u ngarkuan destinacionet e Radarr',
+  'lumen.managedPermissions.retry': 'Provo përsëri',
+  'lumen.managedPermissions.save': 'Ruaj lejet',
+  'lumen.managedPermissions.saveFailure': 'Lejet nuk u ruajtën.',
+  'lumen.managedPermissions.saved': 'Lejet u ruajtën.',
+  'lumen.managedPermissions.sonarrLoadFailure':
+    'Nuk u ngarkuan destinacionet e Sonarr',
+  'lumen.managedPermissions.title': 'Lejet e caktuara drejtpërdrejt',
+  'lumen.permissions.group.4k': '4K',
+  'lumen.permissions.group.administration': 'Administrimi',
+  'lumen.permissions.group.auto-approve': 'Miratimi automatik',
+  'lumen.permissions.group.auto-request-from-watchlists':
+    'Kërkesa automatike nga listat e shikimit',
+  'lumen.permissions.group.issues-and-visibility': 'Problemet dhe dukshmëria',
+  'lumen.permissions.group.other': 'Të tjera',
+  'lumen.permissions.group.requests': 'Kërkesat',
+  'lumen.accessibility.chooseEdition': 'Zgjidh botimin',
+  'lumen.accessibility.chooseSeasons': 'Zgjidh sezonet',
+  'lumen.accessibility.browseGenre': 'Shfleto kategorinë {name}',
+  'lumen.accessibility.browseMoviesFromCompany': 'Shfleto filmat nga {name}',
+  'lumen.accessibility.browseSeriesFromCompany': 'Shfleto seritë nga {name}',
+  'lumen.accessibility.loading': 'Po ngarkohet',
+  'lumen.accessibility.read': 'Lexo',
+  'lumen.accessibility.readInKavita': 'Lexo {title} në Kavita',
+  'lumen.accessibility.requestAnotherNarrator': 'Kërko një rrëfyes tjetër',
+  'lumen.accessibility.scrollBack': 'Lëviz mbrapsht',
+  'lumen.accessibility.scrollForward': 'Lëviz përpara',
+  'lumen.collectionDetail.added': 'Koleksioni u shtua në listën e bllokimit.',
+  'lumen.collectionDetail.blockedCount':
+    '{blocked} nga {total} në listën e bllokimit',
+  'lumen.collectionDetail.blocklist': 'Blloko koleksionin',
+  'lumen.collectionDetail.blocklistExplanation':
+    'Kërkesat e reja për të gjithë filmat e këtij koleksioni do të bllokohen.',
+  'lumen.collectionDetail.changeUnconfirmed':
+    'Ndryshimi nuk u konfirmua. Kontrollo koleksionin para se të provosh përsëri.',
+  'lumen.collectionDetail.checkFailure':
+    'Serveri i mediave nuk mund të kontrollohej.',
+  'lumen.collectionDetail.checkingLibraries':
+    'Po kontrollohen bibliotekat e serverit të mediave…',
+  'lumen.collectionDetail.confirmBlocklist':
+    'Ta shtosh këtë koleksion në listën e bllokimit?',
+  'lumen.collectionDetail.confirmUnblock': 'Ta zhbllokosh këtë koleksion?',
+  'lumen.collectionDetail.item': 'ky koleksion',
+  'lumen.collectionDetail.loadFailure': 'Ky koleksion nuk u ngarkua',
+  'lumen.collectionDetail.loading': 'Po ngarkohet koleksioni…',
+  'lumen.collectionDetail.mediaServerCollection':
+    'Koleksion i serverit të mediave',
+  'lumen.collectionDetail.mediaServerLibraries':
+    'bibliotekat e serverit të mediave',
+  'lumen.collectionDetail.movieCount': '{count} filma',
+  'lumen.collectionDetail.movies': 'Filma',
+  'lumen.collectionDetail.noMovies': 'Nuk ka filma në listë.',
+  'lumen.collectionDetail.notFound': 'Koleksioni nuk u gjet.',
+  'lumen.collectionDetail.oneMovie': '{count} film',
+  'lumen.collectionDetail.removed': 'Koleksioni u hoq nga lista e bllokimit.',
+  'lumen.collectionDetail.retry': 'Provo përsëri',
+  'lumen.collectionDetail.serverUnsupported':
+    'Ky server mediash nuk mbështet ndryshimet në koleksione.',
+  'lumen.collectionDetail.unblock': 'Zhblloko koleksionin',
+  'lumen.collectionDetail.unblockExplanation':
+    'Kjo heq nga lista e bllokimit të gjithë filmat e këtij koleksioni, edhe ata që janë bllokuar veçmas.',
+  'lumen.collectionDetail.verifyFailure':
+    'Ky koleksion nuk mund të verifikohej në serverin e mediave.',
+  'lumen.collectionDetail.watchTrailer': 'Shiko trailerin',
+  'lumen.requestFiles.audiobook': 'Libër audio',
+  'lumen.requestFiles.availableRequests': 'kërkesat e disponueshme',
+  'lumen.requestFiles.checking':
+    'Po kontrollohet nëse ka skedarë për shkarkim…',
+  'lumen.requestFiles.checkingRequests': 'Po kontrollohen kërkesat e tua…',
+  'lumen.requestFiles.close': 'Mbyll',
+  'lumen.requestFiles.dialogLabel': 'Shkarko skedarët e kërkesës',
+  'lumen.requestFiles.downloadAudiobook': 'Shkarko librin audio',
+  'lumen.requestFiles.downloadEbook': 'Shkarko librin elektronik',
+  'lumen.requestFiles.ebook': 'Libër elektronik',
+  'lumen.requestFiles.item': 'skedarët e kërkesës',
+  'lumen.requestFiles.loadFailure': 'Skedarët e kërkesës nuk u ngarkuan',
+  'lumen.requestFiles.none': 'Nuk u gjet asnjë skedar për shkarkim.',
+  'lumen.requestFiles.request': 'Kërkesë',
+  'lumen.requestFiles.requestNumber': 'Kërkesa #{id}',
+  'lumen.requestFiles.requestsLoadFailure':
+    'Kërkesat e disponueshme nuk u ngarkuan',
+  'lumen.requestFiles.retry': 'Kontrollo përsëri',
+  'lumen.requestFiles.sourcesFailed':
+    'Disa burime nuk mund të kontrolloheshin.',
+  'lumen.requestFiles.title': 'Shkarko skedarët',
+  'lumen.detail.serverLoadFailed': 'Serverët e kërkesave nuk u ngarkuan.',
+  'lumen.detail.serverSettingsFailed':
+    'Opsionet e kërkesave për {service} nuk u ngarkuan. Kontrollo shërbimin dhe provo përsëri.',
+  'lumen.requests.row.comicProgress': '{owned} nga {total} në bibliotekë',
+  'lumen.requests.row.partlyInLibrary': 'Pjesërisht në bibliotekë',
+  'lumen.requests.row.complete': 'E plotë',
+  'lumen.requests.row.inLibrary': 'Në bibliotekë',
+  'lumen.requests.row.fourKOn': 'Në 4K te {server}',
+  'lumen.requests.row.onServer': 'Në serverin {server}',
+  'lumen.requests.row.waitingApproval': 'Në pritje të miratimit',
+  'lumen.requests.row.requested': 'Kërkuar',
+  'lumen.requests.row.approved': 'Miratuar',
+  'lumen.requests.row.searching': 'Po kërkohet',
+  'lumen.requests.row.queued': 'Në radhë',
+  'lumen.requests.row.downloading': 'Po shkarkohet',
+  'lumen.requests.row.downloadingPercent': 'Po shkarkohet: {percent}%',
+  'lumen.requests.row.importing': 'Po importohet',
+  'lumen.requests.row.differentEdition': 'Në bibliotekë ka një botim tjetër',
+  'lumen.requests.row.checkingLibrary': 'Po kontrollohet biblioteka',
+  'lumen.requests.row.failed': 'Nuk u arrit të merrej',
+  'lumen.requests.row.declined': 'Refuzuar',
+  'lumen.requests.row.cancelled': 'Anuluar',
+  'lumen.requests.row.unavailable': 'Nuk disponohet',
+  'lumen.requests.row.statusUnavailable': 'Statusi nuk disponohet',
+  'lumen.requests.row.partlyOnServer': 'Pjesërisht në serverin {server}',
+  'lumen.people.externalLinks': 'Lidhje të jashtme',
+  'lumen.people.showMoreBiography': 'Shfaq më shumë nga biografia',
+  'lumen.people.showLessBiography': 'Shfaq më pak nga biografia',
+  'lumen.collectionMetadata.cast': 'Aktorët',
+  'lumen.collectionMetadata.crew': 'Ekipi i realizimit',
+  'lumen.collectionMetadata.subjectTags': 'Etiketa tematike',
+  'lumen.collectionMetadata.loading': 'Po ngarkohen hollësitë e koleksionit…',
+  'lumen.collectionMetadata.loadFailure':
+    'Hollësitë e koleksionit nuk u ngarkuan.',
+  'lumen.collectionMetadata.partialFailure':
+    'Disa hollësi të filmave nuk u ngarkuan.',
+  'lumen.collectionMetadata.retry': 'Provo përsëri',
+  'lumen.collectionMetadata.noCredits':
+    'Nuk ka të dhëna për aktorët ose ekipin e realizimit.',
+  'lumen.collectionMetadata.noTags': 'Nuk ka etiketa tematike.',
+  'lumen.music.ratings': 'Vlerësimet',
+  'lumen.music.ratingsFailed': 'Vlerësimet nuk u ngarkuan.',
+  'lumen.music.ratingUnavailable': '{source}: përkohësisht i padisponueshëm',
+  'lumen.music.ratingScore': '{source}: {score}/{scale} nga {votes} vota',
+  'lumen.music.noRating': '{source}: nuk ka vlerësim',
+  'lumen.music.editionCompare': 'Krahaso botimet',
+  'lumen.music.editionRequested': 'U kërkua {title}.',
+  'lumen.music.editionRequestFailed': 'Nuk u arrit të kërkohej ky botim.',
+  'lumen.music.editionTrackCount': '{count} pjesë',
+  'lumen.music.extraTracks': 'Pjesë shtesë: {tracks}',
+  'lumen.music.missingTracks': 'Pjesë që mungojnë: {tracks}',
+  'lumen.music.requestEdition': 'Kërko këtë botim',
+  'lumen.music.editionMasteringNote':
+    'Masterizimi i zërit mund të ndryshojë nga një botim në tjetrin; vetëm lista e pjesëve nuk përcakton cilësinë e zërit.',
+  'lumen.music.edition.standard': 'Standard',
+  'lumen.music.edition.deluxe': 'Deluxe',
+  'lumen.music.edition.remaster': 'I rimasterizuar',
+  'lumen.music.edition.expanded': 'I zgjeruar',
+  'lumen.music.edition.anniversary': 'Përvjetor',
+  'lumen.music.edition.other': 'Tjetër',
+  'lumen.music.health.button': 'Gjendja e bibliotekës',
+  'lumen.music.health.title': 'Gjendja e bibliotekës',
+  'lumen.music.health.loading': 'Po kontrollohet biblioteka muzikore…',
+  'lumen.music.health.loadFailed':
+    'Nuk u ngarkuan të dhënat për gjendjen e albumit në bibliotekë.',
+  'lumen.music.health.retry': 'Provo përsëri',
+  'lumen.music.health.none': 'Nuk u gjet asnjë problem i hapur për këtë album.',
+  'lumen.music.health.severity': 'Shkalla e problemit',
+  'lumen.music.health.status': 'Statusi',
+  'lumen.music.health.fixable': 'Mund të rregullohet automatikisht',
+  'lumen.music.health.starting': 'Po nis…',
+  'lumen.music.health.fixAll': 'Rregullo {count} probleme me Soulseek',
+  'lumen.music.health.started': 'Nisi rregullimi i {count} problemeve.',
+  'lumen.music.health.failed': 'Nuk u arrit të nisej riparimi i bibliotekës.',
+  'lumen.music.health.SuspectedTranscode': 'Dyshohet se skedari është rikoduar',
+  'lumen.music.health.NonCanonicalVariant': 'Variant jokanonik',
+  'lumen.music.health.TrackNotInTaggedRelease':
+    'Pjesa nuk gjendet në botimin e shënuar në etiketa',
+  'lumen.music.health.MissingTrackInRelease': 'Mungon një pjesë',
+  'lumen.music.health.CorruptedFile': 'Skedar i dëmtuar',
+  'lumen.music.health.MissingMetadata': 'Mungojnë metadatat',
+  'lumen.music.health.MultipleVariants': 'Disa variante',
+  'lumen.music.health.WrongDuration': 'Kohëzgjatje e pasaktë',
+  'lumen.music.health.fixOne': 'Zgjidh 1 problem me Soulseek',
+  'lumen.videoRating.critics': 'Kritikët në Rotten Tomatoes',
+  'lumen.videoRating.audience': 'Publiku në Rotten Tomatoes',
+  'lumen.videoRating.imdb': 'IMDb',
+  'lumen.videoRating.metacritic': 'Metacritic',
+  'lumen.videoRating.trakt': 'Trakt',
+  'lumen.videoRating.tmdb': 'TMDB',
+  'lumen.videoRating.criticsShort': 'K',
+  'lumen.videoRating.audienceShort': 'P',
+  'lumen.videoRating.heading': 'Vlerësimet',
+  'lumen.videoRating.showForTitle': 'Shfaq vlerësimet për {title}',
+  'lumen.videoRating.close': 'Mbyll vlerësimet',
+  'lumen.videoRating.loading': 'Po ngarkohen vlerësimet…',
+  'lumen.videoRating.unavailable': 'Nuk ka vlerësime',
+  'lumen.videoRating.loadFailed': 'Vlerësimet nuk u ngarkuan dot.',
+  'lumen.manageVideo.downloadClient': 'Klienti: {name}',
+  'lumen.manageVideo.liveSeeds': 'Shpërndarës: {count}',
+  'lumen.admin.dest.aurral': 'Shërbimet Aurral',
+  'lumen.collectors.unavailableSocial':
+    'Për të parë përzgjedhjet e koleksionistëve, duhet të aktivizohet federimi social.',
+  'lumen.music.all': 'Të gjitha',
+  'lumen.music.artists': 'Artistët',
+  'lumen.music.browseCatalog': 'Shfleto katalogun',
+  'lumen.music.genres': 'Zhanret',
+  'lumen.music.genresArtists': 'Artistë të zhanrit {genre}',
+  'lumen.music.newReleases': 'Publikime të reja',
+  'lumen.music.noGenreMatches': 'Nuk u gjet asnjë artist për këtë zhanër.',
+  'lumen.music.noRequests': 'Nuk ka ende kërkesa për muzikë.',
+  'lumen.music.noResults': 'Provo një artist, album ose këngë tjetër.',
+  'lumen.music.noResultsTitle': 'Nuk u gjet asgjë',
+  'lumen.music.requestSong': 'Kërko këngën',
+  'lumen.music.requestTrack': 'Kërko pjesën',
+  'lumen.music.requestingTrack': 'Po dërgohet kërkesa…',
+  'lumen.music.requestedSongToast': 'U dërgua kërkesa për {title}',
+  'lumen.music.requestSongFailed': 'Nuk u dërgua dot kërkesa për këtë këngë.',
+  'lumen.music.requestStatus.searching': 'Në kërkim',
+  'lumen.music.requestStatus.declined': 'Refuzuar',
+  'lumen.music.requestStatus.failed': 'Dështuar',
+  'lumen.music.requestStatus.cancelled': 'Anuluar',
+  'lumen.music.searchPlaceholderAurral': 'Kërko këngë, albume dhe artistë…',
+  'lumen.music.seeAllSongs': 'Shiko të gjitha këngët',
+  'lumen.music.shortcuts': 'Shkurtore për muzikën',
+  'lumen.music.singlesEps': 'Këngë teke dhe EP',
+  'lumen.music.songs': 'Këngë',
+  'lumen.music.subtitleAurral':
+    'Kërko një album dhe Aurral e shton në bibliotekën tënde muzikore.',
+  'lumen.music.topResult': 'Rezultati më i përshtatshëm',
+  'lumen.music.topSongs': 'Këngët më të njohura',
+  'lumen.music.trendingArtists': 'Artistë në trend',
+  'lumen.music.trendingSongs': 'Këngë në trend',
+  'lumen.music.type.album': 'Album',
+  'lumen.music.type.artist': 'Artist',
+  'lumen.music.type.song': 'Këngë',
+  'lumen.music.viewAll': 'Shiko të gjitha',
+  'lumen.music.yourRequests': 'Kërkesat e tua për muzikë',
+  'lumen.requests.openInAurral': 'Hap në Aurral',
+  'lumen.requests.openTrackRequests': 'Hap kërkesat për këngë',
+  'lumen.shell.searchMusic': 'Kërko albume dhe artistë…',
+  'lumen.songIdentify.unavailable':
+    'Për të identifikuar këngë, një administrator duhet të lidhë slskdN.',
+  'lumen.songIdentify.unavailableAurral':
+    'Identifikimi i këngëve nuk mund të përdoret derisa një administrator të aktivizojë kërkesat për këngë në Aurral.',
+  'lumen.trackRequests.unavailable':
+    'Kërkesat për këngë nuk mund të bëhen derisa një administrator të lidhë Aurral ose slskdN.',
+  'lumen.trackRequests.unavailableAurral':
+    'Kërkesat për këngë nuk mund të bëhen derisa një administrator t’i aktivizojë në Aurral.',
+  'lumen.podcasts.allCategories': 'Të gjitha',
+  'lumen.podcasts.becauseGenre': 'Më shumë podkaste në kategorinë {genre}',
+  'lumen.podcasts.categories': 'Kategoritë',
+  'lumen.podcasts.downloadingNow': 'Po shkarkohen',
+  'lumen.podcasts.downloads': 'Shkarkimet',
+  'lumen.podcasts.followFailed': 'Ky podkast nuk mund të ndiqej.',
+  'lumen.podcasts.followHelpPreview':
+    'Kur e ndjek një podkast, ai shtohet te podkastet e tua, shkarkohen 3 episodet më të fundit dhe episodet e reja shkarkohen sapo dalin. Ose mund të shkarkosh vetëm episodet që do.',
+  'lumen.podcasts.followTitle': 'Ta ndjekësh {title}?',
+  'lumen.podcasts.followedToast': 'Po ndjek {title}',
+  'lumen.podcasts.inYourPodcasts': 'Te podkastet e tua',
+  'lumen.podcasts.newEpisodes': 'Episode të reja',
+  'lumen.podcasts.notSetUp': 'Podkastet nuk janë konfiguruar ende',
+  'lumen.podcasts.notSetUpHelp':
+    'Për podkastet nevojitet një bibliotekë podkastesh në Audiobookshelf.',
+  'lumen.podcasts.searchPlaceholder2': 'Kërko podkaste sipas emrit ose temës…',
+  'lumen.podcasts.sections': 'Seksionet e podkasteve',
+  'lumen.podcasts.subscribeBody':
+    '3 episodet më të fundit shkarkohen tani, ndërsa episodet e reja shkarkohen sapo dalin. Më pas mund të zgjedhësh episode më të vjetra.',
+  'lumen.podcasts.title': 'Podkaste',
+  'lumen.podcasts.topInGenre': 'Më të njohurat në kategorinë {genre}',
+  'lumen.podcasts.topPodcasts': 'Podkastet më të njohura',
+  'lumen.podcasts.unavailable': 'Podkastet nuk u ngarkuan',
+  'lumen.podcasts.waiting': 'Në pritje',
+  'lumen.podcasts.welcomeBody':
+    'Ndiq një podkast dhe episodet e reja do të shkarkohen automatikisht. Kërko më sipër ose nis me renditjet më poshtë.',
+  'lumen.podcasts.welcomeTitle': 'Gjej diçka për të dëgjuar',
+  'lumen.podcasts.yourShows': 'Podkastet e tua',
+  'lumen.music.discover': 'Zbulo',
+  'lumen.music.activity': 'Aktiviteti',
+  'lumen.podcasts.openAbs': 'Hap Audiobookshelf',
+  'lumen.podcasts.inLibrary': 'Te podkastet e tua',
+  'lumen.podcasts.episodeCount': '{count} episode',
+  'lumen.podcasts.followingShort': 'Po ndjek',
+  'lumen.podcasts.downloadedShort': '{count} të shkarkuara',
+  'lumen.podcasts.keepTyping': 'Vazhdo të shkruash për të kërkuar podkaste.',
+  'lumen.podcasts.tryAnother': 'Provo një emër ose temë tjetër.',
+  'lumen.podcasts.moreShows': 'Më shumë podkaste',
+  'lumen.podcasts.shows': 'Podkaste',
+  'lumen.podcasts.openShow': 'Hap podkastin',
+  'lumen.podcasts.openShowInAbs': 'Hap {title} në Audiobookshelf',
+  'lumen.podcasts.empty': 'Ende asnjë podkast',
+  'lumen.podcasts.emptyHelp2':
+    'Gjej një podkast te «Zbulo» ose kërkoje. Kur ndjek një podkast, episodet e reja shkarkohen automatikisht.',
+  'lumen.podcasts.filterShows': 'Filtro podkastet e tua',
+  'lumen.podcasts.sortAdded': 'Shtuar së fundmi',
+  'lumen.podcasts.sortTitle': 'Titulli',
+  'lumen.podcasts.noShowMatch':
+    'Asnjë nga podkastet e tua nuk përputhet me filtrin.',
+  'lumen.podcasts.nothingDownloading': 'Nuk po shkarkohet asgjë',
+  'lumen.podcasts.nothingDownloadingHelp':
+    'Këtu shfaqen gjatë shkarkimit episodet që zgjedh të shkarkosh dhe episodet e reja të podkasteve që ndjek.',
+  'lumen.podcasts.downloadingCount': 'Po shkarkohen: {count}',
+  'lumen.podcasts.played': 'Dëgjuar',
+  'lumen.podcasts.moreFailed': 'Nuk u ngarkuan episode të tjera.',
+  'lumen.podcasts.alreadyHaveAll': 'I ke tashmë të gjitha episodet',
+  'lumen.podcasts.queued': 'Po shkarkohen {count} episode',
+  'lumen.podcasts.getAllFailed': 'Episodet nuk u shkarkuan.',
+  'lumen.podcasts.notInFeed': 'Ai episod nuk është më në burimin e podkastit',
+  'lumen.podcasts.alreadyHave': 'E ke tashmë atë episod',
+  'lumen.podcasts.queuedOne': 'Po shkarkohet 1 episod',
+  'lumen.podcasts.getFailed': 'Ai episod nuk u shkarkua.',
+  'lumen.podcasts.removePlayedOn':
+    'Episodet e dëgjuara do të hiqen kur të mbërrijnë 4 episode më të reja, përveç rasteve kur dikush po i dëgjon ende',
+  'lumen.podcasts.removePlayedOff': 'Episodet e dëgjuara do të ruhen',
+  'lumen.podcasts.autoFailed': 'Ky cilësim nuk u ndryshua.',
+  'lumen.podcasts.removedShowToast': 'U hoq {title}',
+  'lumen.podcasts.unfollowedToast': 'Nuk po e ndjek më {title}',
+  'lumen.podcasts.removedFromShowsToast': 'U hoq {title}',
+  'lumen.podcasts.removeFailed': 'Podkasti nuk mund të hiqej.',
+  'lumen.podcasts.back': 'Kthehu te podkastet',
+  'lumen.podcasts.oneDownloaded': '1 episod i shkarkuar',
+  'lumen.podcasts.downloadedCount': '{count} episode të shkarkuara',
+  'lumen.podcasts.listen': 'Dëgjo në Audiobookshelf',
+  'lumen.podcasts.following': 'Po ndjek',
+  'lumen.podcasts.removeFromShows': 'Hiqe nga podkastet e mia',
+  'lumen.podcasts.followHelpOn':
+    'Episodet e reja shkarkohen automatikisht sapo dalin. Shtyp «Po ndjek» për ta ndalur.',
+  'lumen.podcasts.followHelpOff':
+    'Ndiqe që episodet e reja të shkarkohen sapo të dalin.',
+  'lumen.podcasts.removePlayed': 'Hiq episodet e dëgjuara',
+  'lumen.podcasts.removePlayedHelp':
+    'Episodet që dikush i ka dëgjuar deri në fund fshihen sapo të jenë shkarkuar 4 episode më të reja. Episodet që askush nuk i ka dëgjuar deri në fund ose që dikush po i dëgjon ende nuk fshihen.',
+  'lumen.podcasts.episodes': 'Episodet',
+  'lumen.podcasts.noEpisodes':
+    'Nuk është shkarkuar ende asnjë episod. Zgjidh disa më poshtë.',
+  'lumen.podcasts.moreEpisodes': 'Episode të tjera për shkarkim',
+  'lumen.podcasts.getLatest': 'Shkarko {count} më të fundit',
+  'lumen.podcasts.getAll': 'Shkarko të gjitha ({count})',
+  'lumen.podcasts.removePlayedTitle':
+    'Të hiqen episodet e dëgjuara të {title}?',
+  'lumen.podcasts.removePlayedBody':
+    'Episodet që dikush i ka dëgjuar deri në fund fshihen nga Audiobookshelf sapo të jenë shkarkuar 4 episode më të reja, përveçse kur dikush tjetër po i dëgjon ende. Episodet e fshira mund të shkarkohen sërish nga lista më poshtë.',
+  'lumen.podcasts.turnOn': 'Aktivizo',
+  'lumen.podcasts.getAllTitle': 'Të shkarkohen të gjitha episodet ({count})?',
+  'lumen.podcasts.getAllBody':
+    'Të gjitha episodet e {title} që mungojnë në Audiobookshelf do të shkarkohen atje, duke i lënë më të vjetrat për në fund. Nëse podkasti ka shumë episode, shkarkimi mund të zgjasë dhe të zërë shumë hapësirë.',
+  'lumen.podcasts.getAllConfirm': 'Shkarko të gjitha',
+  'lumen.podcasts.unfollowTitle': 'Të mos e ndjekësh më {title}?',
+  'lumen.podcasts.unfollowLastBody':
+    'Askush tjetër nuk e ndjek këtë podkast, ndaj ai dhe episodet e shkarkuara do të hiqen nga Audiobookshelf për të gjithë.',
+  'lumen.podcasts.unfollowSharedBody':
+    'Podkasti hiqet nga lista jote. Të tjerë ende e ndjekin, ndaj ai mbetet në Audiobookshelf.',
+  'lumen.podcasts.unfollowRemove': 'Mos e ndiq më dhe hiqe',
+  'lumen.podcasts.removeFromShowsTitle':
+    'Të hiqet {title} nga podkastet e tua?',
+  'lumen.podcasts.removeLastBody':
+    'Askush tjetër nuk e ka këtë podkast në listën e vet, ndaj ai dhe episodet e shkarkuara do të hiqen nga Audiobookshelf për të gjithë.',
+  'lumen.podcasts.removeSharedBody':
+    'Të tjerë e kanë ende në listat e tyre, ndaj podkasti mbetet në Audiobookshelf.',
+  'lumen.podcasts.removeConfirm': 'Hiqe',
+  'lumen.podcasts.noFeed': 'Mungon lidhja e podkastit.',
+  'lumen.podcasts.notInLibraryAskAdmin':
+    'Ky podkast nuk është ende në listën tënde. Dikush që administron podkastet mund ta ndjekë për ty.',
+  'lumen.podcasts.feedFailed': 'Podkasti nuk mund të ngarkohej.',
+  'lumen.podcasts.addedNoDownloads':
+    '{title} u shtua, por shkarkimi i episodeve nuk mundi të niste. Provo sërish nga faqja e podkastit.',
+  'lumen.podcasts.followedNoDownloads':
+    'Tani po ndjek {title}, por shkarkimi i episodeve të para nuk mundi të niste. Zgjidhi nga lista.',
+  'lumen.podcasts.notInYourPodcasts': 'Nuk është te podkastet e tua',
+  'lumen.podcasts.cannotSubscribe':
+    'Kërkoji një administratori ta shtojë këtë podkast',
+  'lumen.podcasts.getAllEpisodes': 'Shkarko të gjitha episodet',
+  'lumen.podcasts.latestEpisodes': 'Episodet më të fundit',
+  'lumen.podcasts.getAllPreviewBody':
+    'Podkasti shtohet dhe të gjitha episodet shkarkohen në Audiobookshelf. Episodet e reja shkarkohen vetëm nëse e ndjek podkastin. Nëse ka shumë episode, shkarkimi mund të zgjasë dhe të zërë shumë hapësirë.',
+  'lumen.music.player.shelf': 'Aplikacioni Shelf',
+  'lumen.music.playOpensIn': 'Luajtja hapet në: {app}',
+  'lumen.music.player.aurralHelp':
+    'Hap këngën ose albumin në Aurral. Sa herë që shtyp «Luaj», përdoret e njëjta skedë e Aurral, kështu që muzika vazhdon ndërsa shfleton.',
+  'lumen.music.player.aurralMissing':
+    'Aurral nuk ka ende një adresë uebi në SeerrNG.',
+  'lumen.music.player.plexHelp':
+    'Kërkon këngën ose albumin në Plex, në të njëjtën skedë.',
+  'lumen.music.player.shelfHelp':
+    'Aplikacioni Shelf për telefon. Do të ofrohet sapo aplikacioni të mund të hapë lidhje.',
+  'lumen.music.whenYouPressPlay': 'Kur shtyp «Luaj»',
+  'lumen.music.playHandoff':
+    'Lumen ia kalon këngët që ke aplikacionit tënd të muzikës. Kjo zgjedhje ruhet në llogarinë tënde.',
+  'lumen.music.musicApp': 'Aplikacioni i muzikës',
+  'lumen.music.comingSoon': 'Së shpejti',
+  'lumen.music.previews': 'Fragmente 30-sekondëshe',
+  'lumen.music.previewsHelp':
+    'Dëgjo fragmente nga këngët që nuk i ke ende, para se t’i marrësh.',
+  'lumen.music.pausePreview': 'Pauzo fragmentin e {title}',
+  'lumen.music.playPreview': 'Dëgjo fragmentin e {title}',
+  'lumen.music.noPreview': 'Nuk ka fragment për këtë këngë',
+  'lumen.music.preview30': 'Fragment 30-sekondësh',
+  'lumen.music.previewPlayer': 'Luajtësi i fragmenteve',
+  'lumen.music.previewWord': 'Fragment',
+  'lumen.music.previewProgress': 'Ecuria e luajtjes së fragmentit',
+  'lumen.music.closePreview': 'Mbyll fragmentin',
+  'lumen.music.playIn': 'Luaj {title} në {app}',
+  'lumen.music.play': 'Luaj',
+  'lumen.common.done': 'U krye',
+  'lumen.music.downloaded': 'Shkarkuar',
+  'lumen.music.queued': 'Në radhë',
+  'lumen.music.yourRequest': 'Kërkuar',
+  'lumen.music.sort.artist': 'Artisti',
+  'lumen.music.sort.album': 'Albumi',
+  'lumen.music.sort.released': 'Data e publikimit',
+  'lumen.music.sort.plays': 'Më të dëgjuarat',
+  'lumen.music.sortBy': 'Rendit',
+  'lumen.music.libraryFilter': 'Filtro',
+  'lumen.music.libraryFilterAlbums': 'Album, artist ose këngë',
+  'lumen.music.libraryFilterArtists': 'Emri i artistit',
+  'lumen.music.albumTotal': '{count} albume',
+  'lumen.music.artistTotal': '{count} artistë',
+  'lumen.music.openInAurral': 'Hap në Aurral',
+  'lumen.music.libraryUnavailable': 'Biblioteka jote nuk u ngarkua',
+  'lumen.music.libraryNoMatch':
+    'Asgjë në bibliotekën tënde nuk përputhet me “{filter}”.',
+  'lumen.music.libraryEmpty': 'Biblioteka jote është ende bosh.',
+  'lumen.music.activityUnavailable': 'Shkarkimet nuk u ngarkuan',
+  'lumen.music.downloadingNow': 'Po shkarkohen tani',
+  'lumen.music.nothingDownloading': 'Nuk po shkarkohet asgjë për momentin.',
+  'lumen.music.upNext': 'Në radhë ({count})',
+  'lumen.music.queueEmpty': 'Nuk ka asgjë në radhë.',
+  'lumen.music.moreQueued': 'Pas këtyre presin edhe {count} të tjera.',
+  'lumen.music.failedDownloads': 'Shkarkime të dështuara ({count})',
+  'lumen.music.recentlyDownloaded': 'Shkarkuar së fundmi',
+  'lumen.music.showAllCount': 'Shfaq të gjitha ({count})',
+  'lumen.music.nothingYet': 'Ende asgjë.',
+  'lumen.music.playlist': 'Listë dëgjimi',
+  'lumen.music.ownedOfTotal': '{owned} nga {total} këngë në bibliotekën tënde',
+  'lumen.music.songsOwned': 'Këngë në bibliotekë',
+  'lumen.music.libraryMoreFailed': 'Nuk u ngarkuan rezultate të tjera.',
+  'lumen.music.getAlbumNamed': 'Merr {title}',
+  'lumen.music.get': 'Merr',
+  'lumen.music.searchResults': 'Rezultatet e kërkimit',
+  'lumen.music.keepTyping': 'Vazhdo të shkruash për të kërkuar…',
+  'lumen.music.noResultsFor': 'Nuk u gjet asgjë për “{query}”',
+  'lumen.music.noResultsHelp':
+    'Kontrollo drejtshkrimin ose provo të kërkosh vetëm emrin e artistit ose titullin e këngës.',
+  'lumen.music.recentSearches': 'Kërkimet e fundit',
+  'lumen.music.showingResultsFor': 'Po shfaqen rezultatet për “{query}”',
+  'lumen.music.searchDegraded':
+    'Kërkimi për artistë dhe albume është i kufizuar për momentin, ndaj disa rezultate mund të mungojnë.',
+  'lumen.music.openPlaylist': 'Hap këtë listë dëgjimi',
+  'lumen.music.importThisPlaylist': 'Importo këtë listë dëgjimi',
+  'lumen.music.fromYourLink': 'Nga lidhja jote',
+  'lumen.music.type.playlist': 'Listë dëgjimi',
+  'lumen.music.moreSongs': 'Më shumë këngë',
+  'lumen.music.inYourLibrary': 'Në bibliotekën tënde',
+  'lumen.music.sections': 'Seksionet e muzikës',
+  'lumen.music.library': 'Biblioteka',
+  'lumen.music.downloadingCount': '{count} në shkarkim',
+  'lumen.music.clearRecent': 'Pastro',
+  'lumen.music.yourGenres': 'Zhanret e tua',
+  'lumen.music.madeForYou': 'Përgatitur për ty në Aurral',
+  'lumen.music.madeForYouHelp':
+    'Përmbledhjet e tua, Discover Weekly dhe Release Radar gjenden në Aurral dhe i shkarkojnë vetë këngët e tyre.',
+  'lumen.music.getMissingSongs': 'Merr {count} këngët që mungojnë',
+  'lumen.music.getSingle': 'Merr këngën teke',
+  'lumen.music.getEp': 'Merr EP-në',
+  'lumen.music.getAlbum': 'Merr albumin',
+  'lumen.music.trackAlreadyOwned': '{title} është tashmë në bibliotekë.',
+  'lumen.music.trackRequested': 'U kërkua {title}.',
+  'lumen.music.requestTrackFailed': 'Nuk u arrit të kërkohej kjo këngë.',
+  'lumen.music.songCount': '{count} këngë',
+  'lumen.music.songIsOnAlbum': 'Kjo këngë është në albumin {album}',
+  'lumen.music.anotherEditionOf': 'Një botim tjetër i albumit {album}',
+  'lumen.music.coveredPromptTitle':
+    'Këto këngë do t’i kesh tashmë nga albumi {album}. Ta marrësh gjithsesi?',
+  'lumen.music.coveredPromptBody':
+    'Nëse e merr, të njëjtat këngë do të shkarkohen për herë të dytë.',
+  'lumen.music.getAnyway': 'Merre gjithsesi',
+  'lumen.music.playAlbum': 'Luaj albumin',
+  'lumen.music.partlyOwned': 'Pjesërisht në bibliotekë',
+  'lumen.music.moreByArtist': 'Më shumë nga {name}',
+  'lumen.music.more': 'Më shumë',
+  'lumen.music.getting': 'Po merret…',
+  'lumen.music.getSong': 'Merr këngën',
+  'lumen.music.partOwned': '{owned} nga {total} këngë',
+  'lumen.music.getSongOnlyHelp':
+    'Shkarkon këtë këngë. Kur shkarkimi të përfundojë, butoni do të shfaqë «Luaj».',
+  'lumen.music.seeAlbumsAndSongs': 'Shiko albumet dhe këngët',
+  'lumen.music.retryToast': 'Po kërkohet sërish {title}',
+  'lumen.music.retryFailed': 'Kërkesa nuk u dërgua dot sërish. Provo më vonë.',
+  'lumen.common.tryAgain': 'Provo sërish',
+  'lumen.common.cancel': 'Anulo',
+  'lumen.music.readMore': 'Lexo më shumë',
+  'lumen.music.unfollow': 'Mos e ndiq më',
+  'lumen.music.follow': 'Ndiq',
+  'lumen.music.fromPlaylist': 'Nga {name}',
+  'lumen.music.fromAMix': 'Nga një miks',
+  'lumen.music.playlistRequested': 'Po merren {count} këngë',
+  'lumen.music.playlistRequestFailed': 'Nuk u arrit të kërkoheshin këto këngë.',
+  'lumen.music.playlistUnavailable': 'Kjo listë dëgjimi nuk u ngarkua dot',
+  'lumen.music.getAllSongs': 'Merri të gjitha ({count} këngë)',
+  'lumen.music.getMissingSong': 'Merr këngën që mungon',
+  'lumen.music.playInAurral': 'Luaj në Aurral',
+  'lumen.music.playlistFilter': 'Shfaq këngët',
+  'lumen.music.notInLibrary': 'Nuk është në bibliotekë',
+  'lumen.music.onTheWay': 'Rrugës',
+  'lumen.music.showMoreSongs': 'Shfaq edhe {count}',
+  'lumen.music.getPlaylistTitleOne': 'Të merret 1 këngë?',
+  'lumen.music.getPlaylistTitle': 'T’i marrësh {count} këngët?',
+  'lumen.music.getPlaylistSongsBody':
+    'Aurral i shkarkon këngët njëra pas tjetrës. Mund ta ndjekësh ecurinë te Aktiviteti.',
+  'lumen.music.getThem': 'Merri',
+  'lumen.music.recommended': 'Rekomandime për ty',
+  'lumen.music.because': 'Sepse ke muzikë nga {artist}',
+  'lumen.music.becauseYouListen': 'Sepse dëgjon {artist}',
+  'lumen.music.playlistsToExplore': 'Lista dëgjimi për të zbuluar',
+  'lumen.music.playlistGenre': 'Zhanri i listës së dëgjimit',
+  'lumen.music.since': 'Që nga viti {year}',
+  'lumen.music.releaseCount': '{count} publikime',
+  'lumen.music.ownedAlbumsPartly':
+    'Ke {owned} nga {total} albume, prej të cilave {partly} jo të plota',
+  'lumen.music.getMissingReleases': 'Merr {count} publikimet që mungojnë',
+  'lumen.music.getAllReleasesTitle':
+    'T’i marrësh të gjitha publikimet nga {name}?',
+  'lumen.music.getAllPlanBody':
+    'Do të dërgohet një kërkesë për {releases} nga {name}.',
+  'lumen.music.aurralOneAfterAnother': 'Aurral i shkarkon me radhë.',
+  'lumen.music.oneAlbum': '1 album',
+  'lumen.music.albumCount': '{count} albume',
+  'lumen.music.oneSingleOrEp': '1 këngë teke ose EP',
+  'lumen.music.singlesEpsCount': '{count} këngë teke dhe EP',
+  'lumen.music.albumsAndSmaller': '{albums} dhe {smaller}',
+  'lumen.music.followingToast':
+    'Po ndjek {name}: publikimet e reja do të shkarkohen',
+  'lumen.music.followingHelp':
+    'Albumet dhe këngët e reja teke nga {name} shkarkohen automatikisht. Shtyp «Po ndjek» për të mos e ndjekur më.',
+  'lumen.music.followHelp2':
+    'Ndiqe për t’i marrë automatikisht albumet dhe këngët e reja teke sapo të dalin.',
+  'lumen.music.ownedAlbums': 'Ke {owned} nga {total} albume',
+  'lumen.music.followingLabel': 'Po ndjek',
+  'lumen.music.onAlbumAndMoreReason':
+    'Te {title} dhe në {count} publikime të tjera',
+  'lumen.music.onAlbumReason': 'Te {title}',
+  'lumen.music.editionOfReason': 'Një botim tjetër i {title}',
+  'lumen.music.promoReason': 'Publikim promocional',
+  'lumen.music.openRelease': 'Hap {title}',
+  'lumen.music.otherReleases': 'Regjistrime live, përmbledhje e të tjera',
+  'lumen.music.showOtherReleases':
+    'Shfaq {count} botime të tjera dhe këngë teke',
+  'lumen.music.hideOtherReleases': 'Fshih botimet e tjera dhe këngët teke',
+  'lumen.music.otherEditionsTitle': 'Botime të tjera dhe këngë teke',
+  'lumen.music.hiddenEditions': 'Botime të tjera',
+  'lumen.music.hiddenCovered': 'Këngë që janë tashmë në albume',
+  'lumen.music.hiddenUnofficial': 'Publikime promocionale dhe jozyrtare',
+  'lumen.music.failedNoGoodMatch':
+    'Nuk u gjet asnjë përputhje e përshtatshme te {sources}',
+  'lumen.music.failedNotFound': 'Nuk u gjet te {sources}',
+  'lumen.music.getAllFailed': 'Nuk u dërgua dot kërkesa për publikimet.',
+  'lumen.music.requestedSongs': 'Po kërkohen {count} këngë',
+  'lumen.music.requestedReleases': 'Po kërkohen {count} publikime',
+  'lumen.music.someRequestsFailed': '{count} nuk mund të kërkoheshin.',
+  'lumen.music.getAllPlanFailed':
+    'Nuk u përcaktua se cilat publikime duhen kërkuar. Provo përsëri.',
+  'lumen.music.getAllPlanning':
+    'Po kontrollohet se cilat publikime përmbajnë këngë që nuk i ke ende…',
+  'lumen.music.skippedCoveredOrUnofficial':
+    '{count} u kapërcyen: mbulohen tashmë ose janë jozyrtare.',
+  'lumen.music.getAllNothingNew':
+    'Nuk ka asgjë të re për të kërkuar: do t’i kesh tashmë të gjitha këngët.',
+  'lumen.music.oneExtraSong': '1 këngë shtesë',
+  'lumen.music.extraSongsCount': '{count} këngë shtesë',
+  'lumen.music.listOfThree': '{first}, {second} dhe {third}',
+  'lumen.music.unfollowedToast': 'Nuk e ndjek më {name}',
+  'lumen.music.followFailed': 'Nuk u ndryshua statusi i ndjekjes.',
+  'lumen.music.getSinglesEps': 'Kërko {count} publikime (këngë teke dhe EP)',
+  'lumen.music.getMoreSongs': 'Kërko edhe {count} këngë',
+  'lumen.music.artistUnavailable': 'Ky artist nuk u ngarkua',
+  'lumen.music.unknownArtist': 'Artist i panjohur',
+  'lumen.music.allAlbumsOwned': 'Të gjitha albumet janë në koleksionin tënd',
+  'lumen.music.requestingProgress': 'Po kërkohen: {done} nga {total}',
+  'lumen.music.everythingHad':
+    'Gjithçka nga {name} është në koleksionin tënd ose rrugës për t’u shtuar.',
+  'lumen.music.artistIncomplete':
+    'Katalogu nuk është përgjigjur ende për këtë artist',
+  'lumen.music.artistIncompleteHelp':
+    'Albumet dhe këngët zakonisht shfaqen brenda një minute.',
+  'lumen.music.seeAllCount': 'Shiko të gjitha ({count})',
+  'lumen.music.unfollowTitle': 'Të mos e ndjekësh më {name}?',
+  'lumen.music.unfollowBody':
+    'Publikimet e reja nuk do të shkarkohen më. Muzika që ke tashmë mbetet në koleksionin tënd.',
+  'lumen.music.getSongsTitle': 'Të kërkosh më shumë këngë nga {name}?',
+  'lumen.music.getSinglesTitle': 'Të kërkosh këngët teke dhe EP-të nga {name}?',
+  'lumen.music.fansAlsoLike': 'Fansave u pëlqejnë edhe',
+  'lumen.common.loading': 'Po ngarkohet…',
+  'lumen.quickRequest.cancel': 'Anulo',
+  'lumen.request.couldNotRequestTitle': 'Kërkesa për {title} nuk u dërgua.',
+  'lumen.request.failed': 'Kërkesa dështoi',
+  'lumen.collectors.offTitle':
+    'Përzgjedhjet e koleksionistëve nuk janë aktive këtu',
+  'lumen.collectors.backToMusic': 'Kthehu te Muzika',
+  'lumen.playlist.subtitle':
+    'Ngjit lidhjen e një liste dëgjimi për të parë cilat këngë i ke tashmë dhe për të kërkuar të tjerat. Lidhjet e Deezer hapen menjëherë; për Spotify duhet ta lidhësh llogarinë vetëm një herë.',
+  'lumen.playlist.connectFirst':
+    'Lidh fillimisht Spotify me butonin më sipër, pastaj provo përsëri.',
+  'lumen.playlist.linkPlaceholder':
+    'https://www.deezer.com/playlist/… ose Spotify / YouTube',
+  'lumen.servarr.keepAvailabilityInSync':
+    'Mbaje të sinkronizuar disponueshmërinë',
+  'lumen.servarr.musicAndTracks': 'Muzikë dhe këngë',
+  'lumen.nav.podcasts': 'Podkaste',
+  'lumen.shell.searchPodcasts': 'Kërko podkaste…',
+  'lumen.shell.searchSongs': 'Kërko këngë, albume dhe artistë…',
+  'lumen.admin.home.general': 'Të përgjithshme',
+  'lumen.admin.home.requestsDiscovery': 'Kërkesat dhe zbulimi',
+  'lumen.admin.home.mediaServersReaders': 'Serverët e mediave dhe lexuesit',
+  'lumen.admin.home.indexersDownloads': 'Indeksuesit dhe shkarkimet',
+  'lumen.admin.home.booksAudiobooksComics': 'Libra, libra audio dhe komikë',
+  'lumen.admin.home.softwareGames': 'Programe dhe lojëra',
+  'lumen.admin.home.system': 'Sistemi',
+  'lumen.tv.monitorFutureSeasons': 'Merri automatikisht sezonet e reja',
+  'lumen.tv.monitorFutureSeasonsHelp':
+    'Ndiq sezonet e ardhshme në Sonarr pas kësaj kërkese.',
+  'lumen.bookDetail.quotaLoading':
+    'Po kontrollohet kufiri i kërkesave për libra…',
+  'lumen.bookDetail.quotaReached': 'Ke arritur kufirin e kërkesave për libra.',
+  'lumen.bookDetail.quotaRemaining':
+    'Të kanë mbetur {remaining} nga {limit} kërkesa për libra.',
+  'lumen.bookDetail.quotaPeriod': 'Periudha e kuotës: {days} ditë.',
+  'lumen.bookDetail.quotaLoadFailure':
+    'Nuk u kontrollua dot kufiri i kërkesave për libra. Provo përsëri para se të dërgosh një kërkesë.',
+  'lumen.bookDetail.recheckQuota': 'Rikontrollo kuotën',
+  'lumen.bulkBooks.requestBibliography': 'Kërko bibliografinë',
+  'lumen.bookDetail.viewRequestFormat': 'Shiko kërkesën për {format}',
+  'lumen.manageBook.title': 'Menaxho librin',
+  'lumen.manageBook.requests': 'Kërkesat',
+  'lumen.manageBook.bothFormats': 'Libër elektronik dhe libër audio',
+  'lumen.manageBook.unknownRequester': 'Kërkues i panjohur',
+  'lumen.manageBook.viewRequest': 'Shiko kërkesën',
+  'lumen.manageBook.noRequests': 'Nuk ka kërkesa aktive.',
+  'lumen.manageBook.downloads': 'Shkarkimet',
+  'lumen.manageBook.downloading': 'Po shkarkohet',
+  'lumen.manageBook.noDownloads': 'Nuk ka shkarkime aktive.',
+  'lumen.manageBook.openEbookService': 'Hap librin elektronik në Bookshelf',
+  'lumen.manageBook.openAudiobookService': 'Hap librin audio në Bookshelf',
+  'lumen.manageBook.services': 'Shërbimet',
+  'lumen.manageBook.library': 'Biblioteka e verifikuar',
+  'lumen.manageBook.libraryPlan': 'plani i bibliotekës së verifikuar',
+  'lumen.manageBook.libraryFailed': 'Nuk u verifikuan dot kopjet e librit',
+  'lumen.manageBook.retry': 'Kontrollo përsëri',
+  'lumen.manageBook.remove': 'Fshi nga biblioteka',
+  'lumen.manageBook.confirmRemove': 'Të fshihen kopjet e librit?',
+  'lumen.manageBook.confirmRemoveBody':
+    'Ky veprim fshin përgjithmonë kopjet e verifikuara të librit dhe skedarët e tyre. Veprimi nuk mund të zhbëhet.',
+  'lumen.manageBook.keep': 'Mbaji kopjet',
+  'lumen.manageBook.removed': 'Kopjet e verifikuara të librit u fshinë.',
+  'lumen.manageBook.removeFailed':
+    'Nuk u fshinë dot kopjet e verifikuara të librit. Rifresko planin dhe provo përsëri.',
+  'lumen.manageBook.noCopies': 'Nuk u gjetën kopje të verifikuara në shërbime.',
+  'lumen.manageBook.checking':
+    'Po kontrollohen shërbimet e konfiguruara për librat…',
+  'lumen.manageBook.close': 'Mbyll',
+  'lumen.manageMedia.type.book': 'Libër',
+  'lumen.manageMedia.type.music': 'Muzikë',
+  'lumen.manageMedia.type.comic': 'Komik',
+  'lumen.manageMedia.type.magazine': 'Revistë',
+  'lumen.manageMedia.title.book': 'Menaxho librin',
+  'lumen.manageMedia.title.music': 'Menaxho muzikën',
+  'lumen.manageMedia.title.comic': 'Menaxho komikun',
+  'lumen.manageMedia.title.magazine': 'Menaxho revistën',
+  'lumen.manageMedia.openService': 'Hap shërbimin e konfiguruar',
+  'lumen.manageMedia.libraryPlan': 'plani i verifikuar i bibliotekës',
+  'lumen.manageMedia.libraryFailed':
+    'Kopjet e medias nuk mund të verifikoheshin',
+  'lumen.manageMedia.remove': 'Fshi nga biblioteka',
+  'lumen.manageMedia.confirmRemove': 'Të fshihen kopjet ({media})?',
+  'lumen.manageMedia.confirmRemoveBody':
+    'Kopjet e verifikuara ({media}) dhe skedarët e tyre do të fshihen përgjithmonë. Ky veprim nuk mund të zhbëhet.',
+  'lumen.manageMedia.keep': 'Mbaji kopjet',
+  'lumen.manageMedia.removed': 'Kopjet e verifikuara ({media}) u fshinë.',
+  'lumen.manageMedia.removeFailed':
+    'Kopjet e verifikuara ({media}) nuk mund të fshiheshin. Rifresko planin dhe provo përsëri.',
+  'lumen.manageMedia.noCopies':
+    'Nuk u gjet asnjë kopje e verifikuar në shërbime.',
+  'lumen.manageMedia.checking':
+    'Po kontrollohen shërbimet e konfiguruara të medias…',
+  'lumen.manageMedia.close': 'Mbyll',
+  'lumen.manageMedia.deleteRequest': 'Fshi kërkesën',
+  'lumen.manageMedia.deleteRequestTitle': 'Të fshihet regjistrimi i kërkesës?',
+  'lumen.manageMedia.deleteRequestBody':
+    'Puna në vazhdim do të anulohet aty ku është e mundur, ndërsa regjistrimi i kërkesës dhe historiku i saj do të fshihen përgjithmonë.',
+  'lumen.manageMedia.keepRequest': 'Mbaje kërkesën',
+  'lumen.manageMedia.requestDeleted': 'Regjistrimi i kërkesës u fshi.',
+  'lumen.manageMedia.requestDeleteFailed':
+    'Ky regjistrim i kërkesës nuk mund të fshihej.',
+  'lumen.bookRecommendations.seriesPart': '{series} #{position}',
+  'lumen.setup.step.defaults':
+    'Cilësimet e parazgjedhura për përdoruesit e rinj',
+  'lumen.setup.libraryCount': '{count} biblioteka',
+  'lumen.mediaServerSavedItem.addButton': 'Shto te {list} në {server}',
+  'lumen.mediaServerSavedItem.addLabel': 'Shto {title} te {list} në {server}',
+  'lumen.mediaServerSavedItem.added': 'U shtua te {list} në {server}',
+  'lumen.mediaServerSavedItem.changeNotConfirmed':
+    'Ndryshimi i ruajtur nuk mund të konfirmohej.',
+  'lumen.mediaServerSavedItem.favorites': 'Të preferuarat',
+  'lumen.mediaServerSavedItem.linkAccount': 'Lidh llogarinë e {server}',
+  'lumen.mediaServerSavedItem.linkHelp':
+    'Lidh llogarinë tënde në {server} para se ta ruash këtë seri.',
+  'lumen.mediaServerSavedItem.loadFailed':
+    'Nuk u arrit të ngarkohej gjendja e ruajtjes në {server}.',
+  'lumen.mediaServerSavedItem.loadingButton': 'Po ngarkohet lista {list}…',
+  'lumen.mediaServerSavedItem.loadingLabel': 'Po ngarkohet {list} në {server}',
+  'lumen.mediaServerSavedItem.missingHelp':
+    'Kjo seri nuk gjendet në katalogun që ke në dispozicion në {server}.',
+  'lumen.mediaServerSavedItem.notInCatalog':
+    'Nuk gjendet në katalogun që ke në dispozicion në {server}.',
+  'lumen.mediaServerSavedItem.removeButton': 'Hiq nga {list} në {server}',
+  'lumen.mediaServerSavedItem.removeLabel':
+    'Hiq {title} nga {list} në {server}',
+  'lumen.mediaServerSavedItem.removed': 'U hoq nga {list} në {server}',
+  'lumen.mediaServerSavedItem.retryBeforeChange':
+    'Nuk u konfirmua gjendja e ruajtjes në {server}. Kontrolloje sërish para se ta ndryshosh.',
+  'lumen.mediaServerSavedItem.retryButton': 'Kontrollo sërish',
+  'lumen.mediaServerSavedItem.retryHelp':
+    'Kontrolli i radhës vetëm lexon gjendjen aktuale të ruajtjes. Nuk e përsërit shtimin apo heqjen.',
+  'lumen.mediaServerSavedItem.retryLabel':
+    'Kontrollo sërish gjendjen e listës {list} në {server}',
+  'lumen.mediaServerSavedItem.saveHelp':
+    'Ruaje të gjithë serinë në listën tënde {list} në {server}. Kjo nuk ndryshon listën tënde të shikimit në SeerrNG apo gjendjen e kërkesës.',
+  'lumen.mediaServerSavedItem.unavailableButton':
+    '{list} nuk është në dispozicion',
+  'lumen.mediaServerSavedItem.unavailableLabel':
+    '{list} nuk është në dispozicion në {server}',
+  'lumen.mediaServerSavedItem.updateFailed':
+    'Gjendja e ruajtjes në {server} nuk u përditësua.',
+  'lumen.mediaServerSavedItem.verifyFailed':
+    'Nuk u verifikua gjendja e ruajtjes.',
+  'lumen.mediaServerSavedItem.watchlist': 'Lista e shikimit',
+  'lumen.readerDelivery.browseIn': 'Shfleto {library} në {service}',
+  'lumen.readerDelivery.ebooks': 'Libra elektronikë',
+  'lumen.readerDelivery.audiobooks': 'Libra audio',
+  'lumen.readerDelivery.comics': 'Komikë',
+  'lumen.readerDelivery.magazinePdfs': 'Revista në PDF',
+  'lumen.category.disabledForServer':
+    '{category} është çaktivizuar në këtë server.',
+  'lumen.settings.confirmFailed':
+    'Serveri e pranoi ndryshimin, por Lumen nuk arriti të konfirmojë gjendjen e ruajtur. Mbaje hapur këtë formular dhe provo sërish.',
+  'components.Common.available': 'Në dispozicion',
+  'lumen.music.allSongs': 'Të gjitha këngët ({count})',
+  'lumen.detail.discoverNavigation': 'Tituj të tjerë nga Zbulo',
+  'lumen.videoRating.showAll': 'Shfaq të gjitha vlerësimet ({count})',
+  'lumen.status.hdAnd4k': 'HD + 4K',
+  'lumen.detail.showAllCount': 'Shfaq të gjitha ({count})',
+  'lumen.detail.cast': 'Aktorët',
+  'lumen.detail.fullCastCrew': 'Të gjithë aktorët dhe ekipi',
+  'lumen.detail.allDetails': 'Të gjitha hollësitë',
+  'lumen.detail.fewerDetails': 'Më pak hollësi',
+  'lumen.movie.fact.release': 'Data e publikimit',
+  'lumen.movie.fact.studio': 'Studioja',
+  'lumen.detail.castCrew': 'Aktorët dhe ekipi',
+  'lumen.detail.details': 'Hollësitë',
+  'lumen.music.creditsDetails': 'Kontribuesit dhe hollësitë',
+  'lumen.me.libraryTools': 'Biblioteka dhe mjetet',
+  'lumen.admin.home.mediaServices': 'Shërbimet e medias',
+  'lumen.detail.allEditions': 'Të gjitha botimet ({count})',
+  'lumen.detail.showFewer': 'Shfaq më pak',
+  'lumen.bookDetail.allNarrations': 'Të gjitha rrëfimet audio ({count})',
+  'lumen.bookDetail.edition': 'Botimi',
+  'lumen.bookDetail.ebookEpub': 'Libër elektronik · EPUB',
+  'lumen.bookDetail.pageCount': '{count} faqe',
+  'lumen.search.suggest.queries': 'Kërkime',
+  'lumen.search.suggest.recent': 'Së fundmi',
+  'lumen.search.suggest.people': 'Persona',
+  'lumen.search.suggest.titles': 'Tituj',
+  'lumen.search.suggest.didYouMean': 'Mos kishe parasysh',
+  'lumen.search.suggest.owned': 'Në bibliotekë',
+  'lumen.search.suggest.label': 'Sugjerime kërkimi',
+  'lumen.search.suggest.artists': 'Artistë',
+  'lumen.search.suggest.albums': 'Albume',
+  'lumen.search.suggest.songs': 'Këngë',
+  'lumen.search.suggest.shows': 'Seriale',
+  'lumen.search.top.heading': 'Rezultati më i përshtatshëm',
+  'lumen.search.top.person': 'Person',
+  'lumen.search.top.series': 'Seri',
+  'lumen.search.top.movie': 'Film',
+  'lumen.search.top.openSeason': 'Hap sezonin {season}',
+  'lumen.search.top.matches': 'Përputhje',
+  'lumen.search.top.knownFor': 'Njihet për',
+  'lumen.search.showingResultsFor': 'Rezultatet për {term}',
+  'lumen.search.didYouMean': 'Mos kishe parasysh',
+  'lumen.search.source.video': 'Filma dhe TV',
+  'lumen.search.source.music': 'Muzikë',
+  'lumen.search.source.authors': 'Autorë',
+  'lumen.search.source.magazines': 'Revista',
+  'lumen.search.section.podcasts': 'Podkaste',
+  'lumen.search.source.podcasts': 'Podkaste',
+  'lumen.member.adminOnlyTitle': 'Kjo faqe është vetëm për administratorët',
+  'lumen.member.adminOnlyBody':
+    'Vetëm administratori yt mund ta hapë. Gjithçka që mund të përdorësh e gjen te Zbulo, Kërko, Kërkesat dhe Ti.',
+  'lumen.member.notAvailable':
+    'Kjo nuk ofrohet në këtë server. Pyet administratorin.',
+  'lumen.member.askAdmin': 'Nëse e dëshiron, pyet administratorin.',
+  'lumen.bookRecommendations.memberUnavailable':
+    'Rekomandimet për libra nuk janë konfiguruar për llogarinë tënde. Pyet administratorin.',
+  'lumen.request.undo': 'Zhbëj',
+  'lumen.request.undone': 'Kërkesa u anulua.',
+  'lumen.request.undoFailed':
+    'Kërkesa nuk mund të anulohej këtu. Mund ta anulosh te Kërkesat.',
+  'lumen.request.confirmMovieTitle': 'Ta kërkosh {title}?',
+  'lumen.request.confirmMovieBody': 'Shkarkimi nis menjëherë.',
+  'lumen.request.notNow': 'Jo tani',
+  'lumen.detail.thisMovie': 'këtë film',
+  'lumen.tv.alsoGetNewSeasons':
+    'Shkarko edhe sezonet e reja kur të transmetohen',
+  'lumen.tv.notAiredYet': 'Ende i patransmetuar',
+  'lumen.tv.nextEpisodes.one': 'Shkarkon episodin pasues ndërsa ti shikon',
+  'lumen.tv.nextEpisodes.many':
+    'Shkarkon {count} episodet pasuese ndërsa ti shikon',
+  'lumen.requests.row.nextEpisode': 'Episodi pasues, ndërsa ti shikon',
+  'lumen.requests.row.episodesAhead':
+    'Mban gati {count} episode para atij që po shikon',
+  'lumen.bulkBooks.inLibrary': 'Në bibliotekë',
+  'lumen.bulkBooks.requested': 'Është kërkuar',
+  'lumen.bulkBooks.failedEarlier': 'Kërkesa dështoi',
+  'lumen.bulkBooks.blocked': 'Nuk mund të kërkohet',
+  'lumen.bulkBooks.outcome.created': 'Është kërkuar',
+  'lumen.bulkBooks.outcome.inLibrary': 'Tashmë në bibliotekë',
+  'lumen.bulkBooks.outcome.alreadyRequested': 'Është kërkuar më parë',
+  'lumen.bulkBooks.outcome.failedRequest': 'Kërkesa jote e mëparshme dështoi',
+  'lumen.bulkBooks.outcome.blocklisted': 'Nuk mund të kërkohet',
+  'lumen.bulkBooks.outcome.editionUnavailable':
+    'Ai version i lexuar nuk ofrohet. Provo «Çdo narrator në anglisht».',
+  'lumen.bulkBooks.outcome.quota': 'Ke tejkaluar kufirin e kërkesave',
+  'lumen.bulkBooks.outcome.notAllowed':
+    'Llogaria jote nuk mund ta kërkojë këtë titull',
+  'lumen.bulkBooks.outcome.unavailable':
+    'Ky titull nuk mund të kërkohej. Provo sërish më vonë.',
+  'lumen.bulkBooks.retryFailed':
+    'Nuk u arrit të riprovohej kërkesa për këtë titull',
+  'lumen.bulkBooks.retrying': 'Po riprovohet',
+  'lumen.bulkBooks.retry': 'Riprovo',
+  'lumen.bulkBooks.narrator': 'Narratori',
+  'lumen.bulkBooks.anyNarrator': 'Çdo narrator në anglisht',
+  'lumen.bulkBooks.sameNarrator': 'I njëjti narrator për gjithë serinë',
+  'lumen.bulkBooks.narratorCoverage':
+    '{narrator} · {covered} nga {total} libra',
+  'lumen.bulkBooks.sameNarratorHelp':
+    'Për librat që ky narrator nuk i ka regjistruar, zgjidhet një narrator tjetër në anglisht.',
+  'lumen.cards.bookRetrying': 'Po riprovohet kërkesa për {title} · {format}',
+  'lumen.cards.retryFailed': 'Nuk u arrit të riprovohej kjo kërkesë',
+  'lumen.cards.retryInstead':
+    'Kërkesa jote e mëparshme për {title} dështoi. Zgjidh «Riprovo» për ta provuar sërish.',
+  'lumen.cards.retryBookLabel': 'Riprovo kërkesën për {title} ({format})',
+  'lumen.cards.retry': 'Riprovo',
+  'lumen.bookDetail.retryInstead':
+    'Kërkesa jote e mëparshme për këtë libër dështoi. Zgjidh «Riprovo» për ta provuar sërish.',
+  'lumen.bookDetail.retrying': 'Po riprovohet kërkesa për {title}',
+  'lumen.bookDetail.retryFailed': 'Nuk u arrit të riprovohej kjo kërkesë',
+  'lumen.bookDetail.askForBookAccess':
+    'Kërkoji administratorit qasje te librat',
+  'lumen.bookDetail.retryRequest': 'Provo sërish kërkesën',
+  'lumen.bulkBooks.retryTitle': 'Provo sërish: {title}',
+  'lumen.bulkBooks.outcome.editionUnavailableEbook':
+    'Ky botim nuk mund të kërkohet.',
+  'lumen.requests.row.queuedDetail':
+    'Është në radhë për shkarkim dhe shkarkimi do të nisë së shpejti.',
+  'lumen.member.notOnAccount':
+    'Kjo nuk ofrohet për llogarinë tënde. Pyet administratorin.',
+  'lumen.collectors.unavailableMember':
+    'Nëse dëshiron t’i aktivizosh, kërkoja administratorit.',
+  'lumen.swipe.turnedOff':
+    'Rrëshqit është çaktivizuar në këtë server. Pyet administratorin.',
+  'lumen.requestHistory.downloads.one': '{count} shkarkim',
+  'lumen.requestHistory.downloads.two': '{count} shkarkime',
+  'lumen.requestHistory.downloads.few': '{count} shkarkime',
+  'lumen.requestHistory.downloads.many': '{count} shkarkime',
+  'lumen.requestHistory.downloads.other': '{count} shkarkime',
+  'lumen.requestFiles.notOffered':
+    'Ky server nuk ofron shkarkime. Në bibliotekë mund të vazhdosh të shikosh, të lexosh ose të dëgjosh.',
+  'lumen.requestFiles.otherRequest':
+    'Ky titull është në bibliotekë falë kërkesës së dikujt tjetër. Mund të shkarkosh vetëm titujt që ke kërkuar vetë, ndaj këtu nuk ka asgjë për të shkarkuar.',
+  'lumen.detail.thisSeries': 'kjo seri',
+  'lumen.requests.row.searchingDetail': 'Po kërkohet një kopje për shkarkim.',
+  'lumen.requests.row.searchingDelayedDetail':
+    'Ende nuk është gjetur asnjë kopje. Kërkimi vazhdon automatikisht — për titujt e rinj mund të duhen ditë ose javë.',
+  'lumen.requests.row.searchingLongDelayedDetail':
+    'Ende nuk është gjetur asnjë kopje. Kërkimi vazhdon automatikisht — për titujt e rinj mund të duhen ditë ose javë. Meqë kërkesa ka kaq kohë në pritje, mund të pyesësh një administrator.',
+  'lumen.request.confirmSeasonTitle':
+    'Ta kërkosh sezonin {season} të «{title}»?',
+  'lumen.request.confirmAllSeasonsTitle':
+    'T’i kërkosh të {count} sezonet e «{title}»?',
+  'lumen.request.confirmSeasonRangeTitle':
+    'T’i kërkosh sezonet {start}-{end} të «{title}»?',
+  'lumen.request.confirmSeasonsListTitle':
+    'T’i kërkosh sezonet {seasons} të «{title}»?',
+  'lumen.bookDetail.allNarrationsSearchingLong':
+    'Janë kërkuar të gjitha variantet e narracionit që mund të kërkohen, por ende nuk është gjetur asnjë kopje.',
+  'lumen.search.top.author': 'Autor',
+  'lumen.bulkBooks.selectedOfTotal': 'Përzgjedhur: {selected} nga {total}',
+  'lumen.bulkBooks.limitReached':
+    'Mund të përzgjedhësh deri në {limit} njëherësh.',
+  'lumen.bookDetail.hardcover': 'Me kopertinë të fortë',
+  'lumen.me.resetPreferencesListHelp':
+    'Cilësimet e mëposhtme do të rikthehen në vlerat fillestare:',
+  'lumen.account.resetThemeOverridesQuestion':
+    'T’i heqësh personalizimet e temës?',
+  'lumen.account.resetThemeOverridesConfirmHelp':
+    'Cilësimet e mëposhtme do të rikthehen në vlerat fillestare:',
+  'lumen.managedMediaCategories.restoreQuestion':
+    'T’i rikthesh cilësimet e parazgjedhura të serverit?',
+  'lumen.managedMediaCategories.restoreConfirmHelp':
+    'Cilësimet e mëposhtme do të rikthehen në vlerat fillestare:',
+  'lumen.permission.manageSettingsHelp':
+    'Nuk jep qasje te cilësimet e serverit; për to duhet roli i administratorit.',
+  'lumen.settingsSearch.placeholder': 'Kërko te cilësimet…',
+  'lumen.settingsSearch.suggestions': 'Cilësime të sugjeruara',
+  'lumen.settingsSearch.matches': 'Cilësimet',
+  'lumen.settingsSearch.lookingFor': 'Po kërkon',
+  'lumen.settingsSearch.noMatches':
+    'Nuk u gjet asnjë cilësim që përputhet me kërkimin.',
+  'lumen.settingsSearch.clearRecent': 'Pastro',
+  'lumen.settingsSearch.section.overviewSetup': 'Përmbledhje dhe konfigurim',
+  'lumen.settingsSearch.section.peopleAccess': 'Përdoruesit dhe qasja',
+  'lumen.settingsSearch.section.requestsCategories': 'Kërkesat dhe kategoritë',
+  'lumen.settingsSearch.section.mediaServersPlayers':
+    'Serverët dhe luajtësit e mediave',
+  'lumen.settingsSearch.section.appsServices': 'Aplikacionet dhe shërbimet',
+  'lumen.settingsSearch.section.downloadsIndexers':
+    'Shkarkimet dhe indeksuesit',
+  'lumen.settingsSearch.section.discoveryMetadata': 'Zbulimi dhe metadatat',
+  'lumen.settingsSearch.section.memberExperience': 'Përvoja e anëtarëve',
+  'lumen.settingsSearch.section.notifications': 'Njoftimet',
+  'lumen.settingsSearch.section.system': 'Sistemi',
+  'lumen.settingsSearch.section.account': 'Llogaria',
+  'lumen.settingsSearch.section.lookLanguage': 'Pamja dhe gjuha',
+  'lumen.settingsSearch.section.requests': 'Kërkesat',
+  'lumen.settingsSearch.section.linkedAccounts': 'Llogaritë e lidhura',
+  'lumen.settingsSearch.section.playback': 'Luajtja',
+  'lumen.settingsSearch.section.privacy': 'Privatësia',
+  'lumen.settingsSearch.title.you-preferred-language-overrides':
+    'Gjuhët e parapëlqyera për secilën media',
+  'lumen.settingsSearch.title.you-watchlist-sync':
+    'Kërkesa automatike nga listat e shikimit',
+  'lumen.settingsSearch.title.you-notification-discord': 'Njoftimet në Discord',
+  'lumen.settingsSearch.title.you-notification-telegram':
+    'Njoftimet në Telegram',
+  'lumen.settingsSearch.title.you-notification-pushbullet':
+    'Njoftimet në Pushbullet',
+  'lumen.settingsSearch.title.you-notification-pushover':
+    'Njoftimet në Pushover',
+  'lumen.settingsSearch.title.you-link-media-server':
+    'Lidh llogarinë e serverit të mediave',
+  'lumen.settingsSearch.title.you-media-server-info':
+    'Serveri i lidhur i mediave',
+  'lumen.settingsSearch.title.admin-user-actions':
+    'Importo ose krijo përdorues lokalë',
+  'lumen.settingsSearch.title.admin-lumen-discover-rows':
+    'Rreshtat e parazgjedhur te «Zbulo»',
+  'lumen.settingsSearch.title.admin-lumen-config-json':
+    'Eksportimi dhe importimi i lumen-config.json',
+  'lumen.settingsSearch.title.admin-notifications-email':
+    'Njoftimet e serverit me email',
+  'lumen.settingsSearch.title.admin-notifications-discord':
+    'Njoftimet e serverit në Discord',
+  'lumen.settingsSearch.title.admin-notifications-slack':
+    'Njoftimet e serverit në Slack',
+  'lumen.settingsSearch.title.admin-notifications-telegram':
+    'Njoftimet e serverit në Telegram',
+  'lumen.settingsSearch.title.admin-notifications-pushbullet':
+    'Njoftimet e serverit në Pushbullet',
+  'lumen.settingsSearch.title.admin-notifications-pushover':
+    'Njoftimet e serverit në Pushover',
+  'lumen.settingsSearch.title.admin-notifications-gotify':
+    'Njoftimet e serverit në Gotify',
+  'lumen.settingsSearch.title.admin-notifications-ntfy':
+    'Njoftimet e serverit në ntfy',
+  'lumen.settingsSearch.title.admin-notifications-webhook':
+    'Njoftimet e serverit përmes webhook-ut',
+  'lumen.settingsSearch.title.admin-notifications-webpush':
+    'Njoftimet push të serverit në shfletues',
+  'lumen.settingsSearch.help.you-my-profile':
+    'Shih profilin tënd në familje, kufijtë e kërkesave dhe aktivitetin e fundit të luajtjes.',
+  'lumen.settingsSearch.help.you-account-settings':
+    'Hap faqen e plotë të llogarisë për profilin, gjuhën, dosjet e kërkesave dhe fjalëkalimin.',
+  'lumen.settingsSearch.help.you-display-name':
+    'Ndrysho emrin që shfaqet në profilin dhe kërkesat e tua.',
+  'lumen.settingsSearch.help.you-email':
+    'Përditëso adresën e emailit të lidhur me llogarinë tënde lokale.',
+  'lumen.settingsSearch.help.you-theme':
+    'Zgjidh temën e errët, të çelët ose atë të pajisjes për Lumen.',
+  'lumen.settingsSearch.help.you-card-title-view':
+    'Zgjidh nëse titujt në kartat me poster shfaqen gjithmonë apo vetëm kur kalon kursorin mbi to.',
+  'lumen.settingsSearch.help.you-display-language':
+    'Zgjidh gjuhën e menyve, butonave dhe mesazheve në Lumen.',
+  'lumen.settingsSearch.help.you-metadata-language':
+    'Përcakto një kod tjetër gjuhe për metadatat e përshkrimeve të mediave.',
+  'lumen.settingsSearch.help.you-regional-format':
+    'Vendos një kod shteti me dy shkronja për formatin e datave dhe numrave.',
+  'lumen.settingsSearch.help.you-discover-region':
+    'Filtro rreshtat te «Zbulo» sipas publikimeve në një shtet ose rajon të caktuar.',
+  'lumen.settingsSearch.help.you-streaming-region':
+    'Zgjidh shtetin për të parë se në cilat shërbime transmetimi ofrohen titujt.',
+  'lumen.settingsSearch.help.you-discover-language':
+    'Filtro titujt te «Zbulo» sipas gjuhës origjinale të folur.',
+  'lumen.settingsSearch.help.you-preferred-language-all':
+    'Cakto gjuhën e parapëlqyer që do të përdoret si parazgjedhje për titujt dhe përshkrimet.',
+  'lumen.settingsSearch.help.you-preferred-language-overrides':
+    'Cakto veçmas një gjuhë tjetër të parapëlqyer për metadatat e filmave, serive, muzikës ose librave.',
+  'lumen.settingsSearch.help.you-card-titles-detail':
+    'Përcakto veçmas për filmat, seritë, albumet dhe librat se kur shfaqen titujt në postera.',
+  'lumen.settingsSearch.help.you-book-home-sections':
+    'Zgjidh dhe rirendit rreshtat e librave dhe librave audio te «Zbulo».',
+  'lumen.settingsSearch.help.you-discover-rows':
+    'Shfaq ose fshih rafte të veçanta në faqen kryesore të «Zbulo».',
+  'lumen.settingsSearch.help.you-reset-preferences':
+    'Rikthe në vlerat e parazgjedhura cilësimet e tua në Lumen për temën, luajtjen, kërkesat dhe rreshtat te «Zbulo».',
+  'lumen.settingsSearch.help.you-advanced-theme-overrides':
+    'Personalizo ngjyrat e temës për secilin token CSS ose zbato një temë të gatshme.',
+  'lumen.settingsSearch.help.you-quick-request':
+    'Shfaq butonin e kërkesës së shpejtë drejtpërdrejt në poster, pa hapur faqen e hollësive.',
+  'lumen.settingsSearch.help.you-whole-series':
+    'Kërko si parazgjedhje të gjitha sezonet e një serie televizive, pa i zgjedhur një nga një.',
+  'lumen.settingsSearch.help.you-narrator-choice':
+    'Kur kërkon një libër audio, shfaq mundësinë për të zgjedhur zërin rrëfimtar që parapëlqen.',
+  'lumen.settingsSearch.help.you-request-options':
+    'Kur bën një kërkesë të shpejtë, shfaq zgjedhjen e serverit, profilit të cilësisë dhe dosjes rrënjë.',
+  'lumen.settingsSearch.help.you-show-books':
+    'Përfshi librat dhe librat audio te «Zbulo» dhe në rezultatet e kërkimit në Lumen.',
+  'lumen.settingsSearch.help.you-request-limits':
+    'Shiko sa kërkesa për filma, seri televizive dhe libra të kanë mbetur për periudhën aktuale të kuotës.',
+  'lumen.settingsSearch.help.you-streaming-subscriptions':
+    'Zgjidh shërbimet e transmetimit ku je tashmë i abonuar, që të merren parasysh nga rregullat e disponueshmërisë për kërkesat.',
+  'lumen.settingsSearch.help.you-request-root-folders':
+    'Zgjidh dosjen rrënjë të destinacionit që parapëlqen për secilin shërbim mediash.',
+  'lumen.settingsSearch.help.you-import-lists':
+    'Lidh listat e shikimit në IMDb, raftet në Goodreads ose listat në Hardcover për të kërkuar automatikisht titujt.',
+  'lumen.settingsSearch.help.you-watchlist-sync':
+    'Kërko automatikisht filmat, seritë, muzikën, librat, komikët ose revistat që shton në listat e shikimit.',
+  'lumen.settingsSearch.help.you-tv-watch-gate':
+    'Përcakto nëse duhet të përfundosh sezonet e mëparshme të një serie para se të shikosh sezonet pasuese.',
+  'lumen.settingsSearch.help.you-tv-episode-queue':
+    'Cakto sa episode pasuese të mbahen automatikisht në radhën e luajtjes kur shikon një seri.',
+  'lumen.settingsSearch.help.you-notifications':
+    'Zgjidh cilat njoftime personale do të marrësh dhe konfiguro kanalet e dërgimit.',
+  'lumen.settingsSearch.help.you-notification-email':
+    'Zgjidh cilat ngjarje që lidhen me kërkesat dhe mediat shkaktojnë njoftime me email.',
+  'lumen.settingsSearch.help.you-notification-openpgp':
+    'Shto një çelës publik OpenPGP për të enkriptuar email-et e njoftimeve që dërgohen.',
+  'lumen.settingsSearch.help.you-notification-discord':
+    'Cakto ID-në tënde të përdoruesit në Discord për përmendjet dhe zgjidh ngjarjet për të cilat do të njoftohesh.',
+  'lumen.settingsSearch.help.you-notification-telegram':
+    'Lidh ID-në e bisedës në Telegram dhe zgjidh cilat njoftime do të marrësh.',
+  'lumen.settingsSearch.help.you-notification-pushbullet':
+    'Vendos tokenin e qasjes për Pushbullet dhe zgjidh ngjarjet për të cilat do të njoftohesh.',
+  'lumen.settingsSearch.help.you-notification-pushover':
+    'Konfiguro çelësat e Pushover, tingullin e njoftimeve dhe ngjarjet që i aktivizojnë ato.',
+  'lumen.settingsSearch.help.you-notification-webpush':
+    'Abono këtë shfletues dhe menaxho pajisjet që marrin njoftime përmes Web Push.',
+  'lumen.settingsSearch.help.you-linked-accounts':
+    'Shiko ose shkëput ofruesit e jashtëm dhe llogaritë e serverëve të mediave të lidhura për hyrje.',
+  'lumen.settingsSearch.help.you-link-media-server':
+    'Lidh llogarinë tënde në Plex ose Jellyfin me këtë profil për hyrje të unifikuar.',
+  'lumen.settingsSearch.help.you-link-identity-provider':
+    'Lidh një ofrues identiteti OpenID Connect me llogarinë tënde.',
+  'lumen.settingsSearch.help.you-tracking-accounts':
+    'Lidh Trakt, AniList ose Simkl për të sinkronizuar historikun e shikimit dhe vlerësimet te «Zbulo».',
+  'lumen.settingsSearch.help.you-music-player':
+    'Zgjidh cili aplikacion hapet kur shtyp «Luaj» te një këngë ose album.',
+  'lumen.settingsSearch.help.you-music-previews':
+    'Aktivizo dëgjimin e fragmenteve të shkurtra para se të kërkosh albume muzikore.',
+  'lumen.settingsSearch.help.you-library-tools':
+    'Lidhje për qasje të shpejtë te Mediat e mia, Lista për shikim, Kalendari, Shkarkimet dhe Problemet.',
+  'lumen.settingsSearch.help.you-password':
+    'Cakto ose ndrysho fjalëkalimin për hyrjen lokale në SeerrNG.',
+  'lumen.settingsSearch.help.you-client-tokens':
+    'Gjenero tokenë personalë API me leje të kufizuara për aplikacione shoqëruese ose skripte.',
+  'lumen.settingsSearch.help.you-saved-client-tokens':
+    'Kontrollo tokenët aktivë të klientëve dhe revoko ata të cilëve nuk u beson më.',
+  'lumen.settingsSearch.help.you-permissions-view':
+    'Shiko lejet që një administrator i ka dhënë llogarisë sate.',
+  'lumen.settingsSearch.help.you-maturity-controls':
+    'Cakto kufizimet sipas klasifikimit të përmbajtjes dhe kontrollo qasjen në përmbajtje për të rritur për këtë llogari.',
+  'lumen.settingsSearch.help.you-media-server-info':
+    'Shiko se cila instancë e serverit të mediave është konfiguruar për llogarinë tënde.',
+  'lumen.settingsSearch.help.admin-setup-guide':
+    'Ndiq udhëzimet hap pas hapi për konfigurimin fillestar të serverit të mediave, bibliotekave, klientëve të shkarkimit dhe shërbimeve.',
+  'lumen.settingsSearch.help.admin-general':
+    'Konfiguro titullin dhe URL-në publike të instancës, mënyrat e hyrjes dhe cilësimet e parazgjedhura të ndërfaqes.',
+  'lumen.settingsSearch.help.admin-application-title':
+    'Cakto titullin e serverit që shfaqet në tituj, email-e dhe krye të faqeve.',
+  'lumen.settingsSearch.help.admin-application-url':
+    'Cakto URL-në bazë publike që përfshihet në email-e, ftesa dhe lidhjet e njoftimeve.',
+  'lumen.settingsSearch.help.admin-youtube-url':
+    'Hap lidhjet e videove promovuese përmes URL-së së një ndërfaqeje Invidious ose YouTube që e strehon vetë.',
+  'lumen.settingsSearch.help.admin-default-interface':
+    'Zgjidh ku do të mbërrijnë vizitorët: në SeerrNG të plotë, në Lumen të integruar apo në Lumen të pavarur.',
+  'lumen.settingsSearch.help.admin-enforce-default-frontend':
+    'Ridrejto të gjithë vizitorët te ndërfaqja e parazgjedhur, pa u dhënë mundësi ta ndërrojnë.',
+  'lumen.settingsSearch.help.admin-lock-lumen-non-admins':
+    'Ridrejto nga faqet klasike të SeerrNG te Lumen i integruar vizitorët pa sesion aktiv dhe përdoruesit që nuk janë administratorë, si dhe fshih lidhjet e SeerrNG në faqen e hyrjes.',
+  'lumen.settingsSearch.help.admin-other-users-availability':
+    'Përcakto nëse anëtarët mund të shohin disponueshmërinë e titujve të kërkuar nga llogari të tjera.',
+  'lumen.settingsSearch.help.admin-cache-images':
+    'Shërbe posterat dhe avatarët e TMDB përmes serverit SeerrNG dhe ruaji në memorien e tij të përkohshme.',
+  'lumen.settingsSearch.help.admin-version-check':
+    'Kontrollo periodikisht në GitHub nëse janë publikuar versione më të reja të SeerrNG.',
+  'lumen.settingsSearch.help.admin-api-key':
+    'Shiko, kopjo ose rigjenero çelësin API të përbashkët për gjithë serverin, që përdoret nga mjetet e automatizimit.',
+  'lumen.settingsSearch.help.admin-spotify-import':
+    'Konfiguro kredencialet e klientit Spotify që përdoruesit të mund të importojnë lista dëgjimi dhe albume nga Spotify.',
+  'lumen.settingsSearch.help.admin-download-path-mappings':
+    'Lidh shtigjet e bibliotekave në distancë të Radarr, Sonarr, Lidarr ose Bookshelf me pikat lokale të montimit që lejojnë vetëm leximin.',
+  'lumen.settingsSearch.help.admin-users':
+    'Shfleto llogaritë, ndrysho lejet, kuotat dhe kategoritë për secilin përdorues ose hiq përdorues.',
+  'lumen.settingsSearch.help.admin-user-actions':
+    'Importo përdorues drejtpërdrejt nga serveri i mediave ose krijo llogari lokale me email dhe fjalëkalim.',
+  'lumen.settingsSearch.help.admin-default-permissions':
+    'Cakto maskën e parazgjedhur të lejeve për llogaritë e sapokrijuara ose të sapoimportuara.',
+  'lumen.settingsSearch.help.admin-local-login':
+    'Lejo përdoruesit të hyjnë me email ose emër përdoruesi dhe fjalëkalimin e SeerrNG.',
+  'lumen.settingsSearch.help.admin-media-server-login':
+    'Lejo hyrjen me kredencialet e Plex, Jellyfin ose Emby.',
+  'lumen.settingsSearch.help.admin-new-plex-login':
+    'Krijo automatikisht llogari për miqtë e serverit Plex kur hyjnë për herë të parë.',
+  'lumen.settingsSearch.help.admin-jellyfin-quick-connect':
+    'Kërko që përdoruesit e Jellyfin të hyjnë me kode Quick Connect në vend të fjalëkalimeve.',
+  'lumen.settingsSearch.help.admin-restrict-admin-signin':
+    'Lejo hyrjen e administratorëve vetëm nga nënrrjete të besuara LAN ose nga intervale CIDR të VPN-së.',
+  'lumen.settingsSearch.help.admin-allowed-admin-networks':
+    'Rendit adresat IP dhe intervalet CIDR nga të cilat lejohet hyrja e administratorëve.',
+  'lumen.settingsSearch.help.admin-age-gate':
+    'Fshih në nivel serveri përmbajtjen për të rritur dhe titujt me klasifikim për moshë të maturuar për llogaritë me kufizime.',
+  'lumen.settingsSearch.help.admin-age-gate-default':
+    'Zbato automatikisht kufizimet e moshës për llogaritë pa një cilësim individual që i mbivendos ato.',
+  'lumen.settingsSearch.help.admin-age-gate-country':
+    'Zgjidh shtetin, autoriteti i klasifikimit i të cilit përcakton kufijtë e moshës për filmat dhe emisionet televizive.',
+  'lumen.settingsSearch.help.admin-request-defaults':
+    'Cakto për gjithë instancën rregullat për kërkesat në 4K, për sezone të veçanta, për episode speciale dhe për kërkesat që varen nga shikimi i sezonit të mëparshëm.',
+  'lumen.settingsSearch.help.admin-4k-requests':
+    'Aktivizo ose çaktivizo kërkesat për filma dhe seri në 4K në gjithë instancën.',
+  'lumen.settingsSearch.help.admin-partial-requests':
+    'Lejo përdoruesit të kërkojnë sezone të veçanta në vend të gjithë serisë televizive.',
+  'lumen.settingsSearch.help.admin-special-episodes':
+    'Lejo kërkesat për episodet speciale të sezonit 0 krahas sezoneve të rregullta televizive.',
+  'lumen.settingsSearch.help.admin-track-episode-availability':
+    'Gjurmo gjendjen e disponueshmërisë për çdo episod duke e sinkronizuar nga serveri i mediave.',
+  'lumen.settingsSearch.help.admin-tv-watch-gate-global':
+    'Kërko që përdoruesit ta përfundojnë sezonin e mëparshëm para se të kërkojnë sezonet pasuese të serisë.',
+  'lumen.settingsSearch.help.admin-person-bulk-requests':
+    'Lejo që të gjithë filmat nga filmografia e një personi të kërkohen me një veprim të vetëm.',
+  'lumen.settingsSearch.help.admin-default-quotas':
+    'Cakto kufijtë e kërkesave për gjithë instancën dhe periudhat lëvizëse në ditë për çdo lloj medieje.',
+  'lumen.settingsSearch.help.admin-available-categories':
+    'Aktivizo ose çaktivizo për gjithë instancën kategoritë Filma, TV, Muzikë, Libra, Komikë, Revista, Për të rritur ose Programe.',
+  'lumen.settingsSearch.help.admin-default-user-categories':
+    'Zgjidh cilat kategori mediash të jenë të aktivizuara si parazgjedhje për përdoruesit e rinj.',
+  'lumen.settingsSearch.help.admin-override-rules':
+    'Drejto kërkesat që përputhen me rregullat te profile dhe dosje të caktuara në Radarr, Sonarr, Lidarr ose Bookshelf.',
+  'lumen.settingsSearch.help.admin-media-libraries':
+    'Konfiguro lidhjen me Plex, Jellyfin ose Emby dhe zgjidh cilat biblioteka të skanohen.',
+  'lumen.settingsSearch.help.admin-full-library-scan':
+    'Nis ose anulo një skanim të plotë për të kontrolluar disponueshmërinë në të gjitha bibliotekat e aktivizuara të serverëve të mediave.',
+  'lumen.settingsSearch.help.admin-jellystat':
+    'Lidh Jellystat për të shfaqur statistikat e riprodhimit dhe historikun e shikimit në Jellyfin dhe Emby.',
+  'lumen.settingsSearch.help.admin-navidrome':
+    'Lidh Navidrome për të sinkronizuar të dhënat e disponueshmërisë dhe të riprodhimit në bibliotekën muzikore.',
+  'lumen.settingsSearch.help.admin-audiobookshelf':
+    'Lidh Audiobookshelf për të sinkronizuar bibliotekën e librave dhe të librave audio dhe për të ofruar lidhje riprodhimi.',
+  'lumen.settingsSearch.help.admin-kavita':
+    'Lidh Kavita për të sinkronizuar librat, mangat, komikët dhe revistat në bibliotekën tënde.',
+  'lumen.settingsSearch.help.admin-readmeabook':
+    'Lidh ReadMeABook për të ndjekur disponueshmërinë e librave audio ose për t’i kërkuar ata.',
+  'lumen.settingsSearch.help.admin-reader-delivery':
+    'Lidh instancat e lexuesve Grimmory ose Bookorbit dhe menaxho raftet e lexuesve Kobo ose OPDS.',
+  'lumen.settingsSearch.help.admin-managed-shelves':
+    'Kontrollo dhe hiq koleksionet e menaxhuara të Kobo dhe raftet e dërgimit për lexuesit elektronikë.',
+  'lumen.settingsSearch.help.admin-library-migration':
+    'Shiko paraprakisht dhe zhvendos në mënyrë të sigurt skedarët e librave ose të librave audio mes dosjeve rrënjë të BookshelfNG.',
+  'lumen.settingsSearch.help.admin-radarr':
+    'Konfiguro instancat e Radarr për automatizimin e filmave standardë dhe atyre në 4K.',
+  'lumen.settingsSearch.help.admin-sonarr':
+    'Konfiguro instancat e Sonarr për automatizimin e serive televizive dhe të animeve.',
+  'lumen.settingsSearch.help.admin-lidarr':
+    'Konfiguro instancat e Lidarr për automatizimin e albumeve dhe të muzikës.',
+  'lumen.settingsSearch.help.admin-aurral':
+    'Konfiguro lidhjet me Aurral për këngët, listat e dëgjimit dhe riprodhimin në shfletues.',
+  'lumen.settingsSearch.help.admin-books':
+    'Konfiguro shërbimet BookshelfNG, Readarr, Bindery ose Bookorbit për kërkesat e librave dhe të librave audio.',
+  'lumen.settingsSearch.help.admin-lazylibrarian':
+    'Konfiguro instancat e LazyLibrarian për kërkesa të automatizuara të librave elektronikë dhe të librave audio.',
+  'lumen.settingsSearch.help.admin-mylar':
+    'Konfiguro shërbimet Mylar3 për numrat dhe seritë e komikëve.',
+  'lumen.settingsSearch.help.admin-kapowarr':
+    'Konfiguro shërbimet Kapowarr për koleksionet e komikëve digjitalë.',
+  'lumen.settingsSearch.help.admin-backissue':
+    'Konfiguro instancat e BackIssue për komikët dhe numrat e revistave.',
+  'lumen.settingsSearch.help.admin-whisparr':
+    'Konfiguro shërbimet Whisparr v3 për kërkesat për media të kategorisë Për të rritur.',
+  'lumen.settingsSearch.help.admin-sportarr':
+    'Konfiguro lidhjet me Sportarr për ngjarjet sportive dhe regjistrimin automatik.',
+  'lumen.settingsSearch.help.admin-tunerr':
+    'Lidh Tunerr për të marrë të dhënat e guidës së TV-së drejtpërdrejt, për të përputhur kanalet dhe për të sinkronizuar guidën me Sportarr.',
+  'lumen.settingsSearch.help.admin-soulseek':
+    'Konfiguro integrimin me Soulseek për të marrë muzikë.',
+  'lumen.settingsSearch.help.admin-software-acquisition':
+    'Konfiguro Romarr, Questarr, katalogët e emulimit dhe kredencialet për importimin e bibliotekës së Steam.',
+  'lumen.settingsSearch.help.admin-recognition':
+    'Aktivizo ndarjen për të bërë kërkesa, leximin lokal me OCR dhe identifikimin me IA vizuale nga pamjet e ngarkuara të ekranit.',
+  'lumen.settingsSearch.help.admin-swipe':
+    'Aktivizo modalitetin Rrëshqit për rekomandimet dhe konfiguro modelet e rekomandimit të Anthropic ose OpenAI.',
+  'lumen.settingsSearch.help.admin-prowlarr':
+    'Lidh Prowlarr për kërkim ndërveprues në indeksues, përputhjen e kategorive dhe diagnostikimin e indeksuesve.',
+  'lumen.settingsSearch.help.admin-prowlarr-search-limits':
+    'Cakto numrin maksimal të kërkimeve në indeksuesit e Prowlarr që një përdorues mund të bëjë në minutë.',
+  'lumen.settingsSearch.help.admin-download-clients':
+    'Lidh qBittorrent, Transmission, Deluge, rTorrent, SABnzbd ose TorrentNG për të parë gjendjen e shkarkimeve në kohë reale.',
+  'lumen.settingsSearch.help.admin-download-refresh':
+    'Cakto sa shpesh SeerrNG kontrollon ecurinë e shkarkimeve te klientët e lidhur.',
+  'lumen.settingsSearch.help.admin-connection-hosts':
+    'Ruaj emra hostesh dhe adresa IP që mund të ripërdoren në URL-të e shërbimeve të brendshme në Docker ose në LAN.',
+  'lumen.settingsSearch.help.admin-discovery-credentials':
+    'Konfiguro kredencialet e API-së së serverit për integrimet me Trakt, AniList dhe Simkl.',
+  'lumen.settingsSearch.help.admin-discovery-regions':
+    'Cakto rajonet e parazgjedhura për Zbulo dhe për transmetimin, si edhe zhanret ose rajonet që shfaqen.',
+  'lumen.settingsSearch.help.admin-automatic-blocklist':
+    'Fshih automatikisht te Zbulo titujt që përputhen me etiketa ose zhanre të bllokuara të TMDB.',
+  'lumen.settingsSearch.help.admin-streaming-policy':
+    'Blloko kërkesat ose paralajmëro përdoruesit kur kërkojnë tituj që janë tashmë të disponueshëm në shërbimet e tyre të transmetimit.',
+  'lumen.settingsSearch.help.admin-curated-packs':
+    'Publikoni ose hiqni paketat e përbashkëta JSON që korrigjojnë përputhjen e titujve mes burimeve të zbulimit.',
+  'lumen.settingsSearch.help.admin-metadata-video':
+    'Zgjidhni TMDB ose TheTVDB si burim të metadatave për seritë televizive dhe animet.',
+  'lumen.settingsSearch.help.admin-metadata-music':
+    'Rregulloni numrin e kërkesave të njëkohshme dhe të kërkesave për sekondë për MusicBrainz dhe Cover Art Archive.',
+  'lumen.settingsSearch.help.admin-metadata-books':
+    'Kufizoni kërkesat për libra te botimet e verifikuara në gjuhët e përcaktuara me kode prej tri shkronjash.',
+  'lumen.settingsSearch.help.admin-metadata-credentials':
+    'Vendosni, sipas dëshirës, tokenë API ose të dhëna kontakti për TVDB, MusicBrainz dhe Cover Art Archive.',
+  'lumen.settingsSearch.help.admin-member-experience':
+    'Përcaktoni identitetin vizual të instancës, preferencat e parazgjedhura të anëtarëve, cilësimet që duhen kyçur dhe dukshmërinë e faqes Ti.',
+  'lumen.settingsSearch.help.admin-lumen-signin-server':
+    'Personalizoni emrin e produktit të serverit të mediave, vendosjen e butonave të hyrjes dhe lidhjet shoqëruese.',
+  'lumen.settingsSearch.help.admin-lumen-login-full-seerr':
+    'Shfaq në faqen e hyrjes një buton që hap ndërfaqen e plotë të SeerrNG. Çaktivizojeni që përdoruesit të qëndrojnë në Lumen.',
+  'lumen.settingsSearch.help.admin-lumen-branding':
+    'Vendosni emrin e markës Lumen, ngarkoni një logo dhe një ikonë të personalizuar për skedën dhe zgjidhni kornizën e logos.',
+  'lumen.settingsSearch.help.admin-lumen-defaults':
+    'Vendosni temën dhe opsionet e parazgjedhura të kërkesave për të gjithë ose kyçni cilësimet që anëtarët të mos mund t’i ndryshojnë.',
+  'lumen.settingsSearch.help.admin-lumen-discover-rows':
+    'Zgjidhni cilët rafte të faqes Zbulo shfaqen si parazgjedhje dhe cilat cilësime të tyre kyçen për llogaritë e anëtarëve.',
+  'lumen.settingsSearch.help.admin-lumen-music-apps':
+    'Zgjidhni cilët lexues muzike (Plex, Aurral, Hearth) u shfaqen anëtarëve dhe cili përdoret si parazgjedhje.',
+  'lumen.settingsSearch.help.admin-lumen-you-page':
+    'Fshihni seksione të veçanta ose të gjithë faqen Ti nga anëtarët që nuk janë administratorë.',
+  'lumen.settingsSearch.help.admin-lumen-config-json':
+    'Ruani ndryshimet për të gjithë, kopjoni ose shkarkoni lumen-config.json ose importoni një skedar ekzistues konfigurimi.',
+  'lumen.settingsSearch.help.admin-notifications-email':
+    'Përcaktoni cilësimet globale të SMTP-së, identitetin e dërguesit, enkriptimin dhe nënshkrimin PGP për njoftimet me email.',
+  'lumen.settingsSearch.help.admin-notifications-discord':
+    'Vendosni URL-në e webhook-ut të Discord dhe zgjidhni për cilat ngjarje të serverit të publikohen njoftime.',
+  'lumen.settingsSearch.help.admin-notifications-slack':
+    'Vendosni URL-në e webhook-ut të Slack dhe konfiguroni njoftime ndërvepruese ose informuese në kanal.',
+  'lumen.settingsSearch.help.admin-notifications-telegram':
+    'Vendosni tokenin e botit të Telegram dhe ID-në e bisedës për njoftime automatike nga serveri.',
+  'lumen.settingsSearch.help.admin-notifications-pushbullet':
+    'Vendosni një token aksesi të Pushbullet për gjithë serverin dhe etiketën e kanalit.',
+  'lumen.settingsSearch.help.admin-notifications-pushover':
+    'Vendosni çelësat e aplikacionit dhe të përdoruesit në Pushover për njoftime push në celular.',
+  'lumen.settingsSearch.help.admin-notifications-gotify':
+    'Vendosni URL-në e serverit Gotify që administroni vetë dhe tokenin e aplikacionit.',
+  'lumen.settingsSearch.help.admin-notifications-ntfy':
+    'Dërgoni njoftime te një URL dhe temë në një server ntfy, me autentikim sipas dëshirës.',
+  'lumen.settingsSearch.help.admin-notifications-webhook':
+    'Dërgoni të dhëna JSON të personalizuara te një pikë fundore webhook përmes HTTP, me koka të personalizuara.',
+  'lumen.settingsSearch.help.admin-notifications-webpush':
+    'Aktivizoni njoftimet Web Push në shfletues për përdoruesit e gjithë instancës.',
+  'lumen.settingsSearch.help.admin-network':
+    'Konfiguroni mbrojtjen CSRF, përparësinë e IPv4, proxy-t e besuar, kufijtë e pritjes, proxy-n për trafikun dalës dhe HTTPS.',
+  'lumen.settingsSearch.help.admin-csrf-protection':
+    'Kur përdoret HTTPS, refuzoni kërkesat e shfletuesit që vijnë nga sajte të tjera dhe ndryshojnë gjendjen.',
+  'lumen.settingsSearch.help.admin-force-ipv4':
+    'Jepuni përparësi adresave IPv4 ndaj atyre IPv6 gjatë kërkimit DNS për lidhjet me shërbimet e jashtme.',
+  'lumen.settingsSearch.help.admin-trust-proxy':
+    'Përdorni kokat e përcjella të klientit kur SeerrNG funksionon pas nginx, Caddy ose Traefik.',
+  'lumen.settingsSearch.help.admin-api-timeout':
+    'Vendosni sa sekonda pret maksimumi SeerrNG për përgjigjet nga API-të e jashtme para se të ndërpresë pritjen.',
+  'lumen.settingsSearch.help.admin-dns-cache-settings':
+    'Aktivizoni memorien e përkohshme DNS në RAM dhe ndryshoni kufirin minimal ose maksimal të TTL-së.',
+  'lumen.settingsSearch.help.admin-outbound-proxy':
+    'Kaloni trafikun dalës HTTP dhe HTTPS të shërbimeve përmes një proxy HTTP ose SOCKS.',
+  'lumen.settingsSearch.help.admin-proxy-password':
+    'Përditësoni ose hiqni fjalëkalimin e autentikimit në proxy-n për trafikun dalës.',
+  'lumen.settingsSearch.help.admin-proxy-bypass':
+    'Përjashtoni nënrrjetet lokale ose emrat e listuar të hosteve nga përdorimi i proxy-t për trafikun dalës.',
+  'lumen.settingsSearch.help.admin-https-tls':
+    'Aktivizoni HTTPS drejtpërdrejt në serverin SeerrNG me një certifikatë të vetënënshkruar ose të personalizuar.',
+  'lumen.settingsSearch.help.admin-jobs':
+    'Shikoni oraret cron, nisni detyra manualisht, pezullojini ose anuloni detyrat që po ekzekutohen në sfond.',
+  'lumen.settingsSearch.help.admin-logs':
+    'Kërkoni në regjistrat e serverit në kohë reale, filtrojini sipas nivelit të rëndësisë dhe kopjoni zërat.',
+  'lumen.settingsSearch.help.admin-caches':
+    'Monitoroni përqindjen e përgjigjeve të API-së që gjenden në memorien e përkohshme dhe zbrazni secilën memorie veçmas.',
+  'lumen.settingsSearch.help.admin-image-caches':
+    'Kontrolloni numrin e imazheve të TMDB dhe të avatarëve në memorien e përkohshme, si dhe hapësirën që zënë në disk.',
+  'lumen.settingsSearch.help.admin-dns-cache-stats':
+    'Shikoni statistikat e memories së përkohshme DNS gjatë ekzekutimit dhe përqindjen e kërkimeve që marrin përgjigje prej saj.',
+  'lumen.settingsSearch.help.admin-about':
+    'Kontrolloni versionin e serverit, gjendjen e commit-eve, zonën kohore, shënimet e versionit dhe meritat.',
+  'lumen.adminSettings.lockNonAdminsTitle':
+    'Mbaji përdoruesit pa rol administratori në Lumen',
+  'lumen.adminSettings.lockNonAdminsHelp':
+    'Ridrejto vizitorët pa sesion aktiv dhe përdoruesit pa rol administratori nga faqet klasike të SeerrNG te ndërfaqja e integruar Lumen dhe fshih lidhjet e SeerrNG në faqen e hyrjes.',
+  'lumen.adminSettings.generalSettingsLink': 'Cilësimet e përgjithshme',
+  'lumen.adminSettings.signInMethodsTitle': 'Mënyrat e hyrjes',
+  'lumen.adminSettings.signInMethodsHelp':
+    'Mënyrat e hyrjes (vetëm Plex, hyrja lokale dhe OpenID) konfigurohen te cilësimet përkatëse.',
+  'lumen.adminSettings.signInMethodsLink': 'Mënyrat e hyrjes',
+  'lumen.settingsSearch.help.admin-lumen-lock-non-admins':
+    'Ridrejto vizitorët pa sesion aktiv dhe përdoruesit pa rol administratori nga faqet klasike të SeerrNG te ndërfaqja e integruar Lumen dhe fshih lidhjet e SeerrNG në faqen e hyrjes.',
+  'lumen.settingsSearch.help.admin-lumen-signin-methods':
+    'Mënyrat e hyrjes (vetëm Plex, hyrja lokale dhe OpenID) konfigurohen te cilësimet përkatëse.',
+  'lumen.experience.template.simple.name': 'I thjeshtë',
+  'lumen.experience.template.simple.description':
+    'Zbulo, Kërko, Kërkesat dhe cilësimet bazë te «Ti». Fsheh mjetet e avancuara, përzgjedhësit, dritaret e vlerësimeve dhe seksionet shtesë.',
+  'lumen.experience.template.standard.name': 'Standard',
+  'lumen.experience.template.standard.description':
+    'Lumen si parazgjedhje, me personalizimin të aktivizuar dhe pa kufizime shtesë.',
+  'lumen.experience.template.full.name': 'I plotë',
+  'lumen.experience.template.full.description':
+    'Shfaq të gjithë katalogët, rreshtat te «Zbulo», përzgjedhësit dhe seksionet te «Ti» që llogaria ka leje të përdorë.',
+  'lumen.experience.menu.discoverHelp':
+    'Faqja kryesore me rreshta titujsh të përzgjedhur dhe rekomandime.',
+  'lumen.experience.menu.searchHelp':
+    'Fusha e kërkimit, skeda «Kërko» në telefona dhe faqja /search.',
+  'lumen.experience.menu.moviesHelp':
+    'Zëri «Shfleto filmat» në menynë anësore dhe butoni i filtrit te «Zbulo».',
+  'lumen.experience.menu.seriesHelp':
+    'Zëri «Shfleto seritë» në menynë anësore dhe butoni i filtrit te «Zbulo».',
+  'lumen.experience.menu.booksHelp':
+    'Kategoria «Libra» në meny, te «Zbulo» dhe te «Kërko».',
+  'lumen.experience.menu.audiobooksHelp':
+    'Kategoria «Libra audio» në meny, te «Zbulo» dhe te «Kërko».',
+  'lumen.experience.menu.musicHelp':
+    'Katalogu i muzikës dhe faqet e kërkesave.',
+  'lumen.experience.menu.podcastsHelp':
+    'Katalogu i podkasteve dhe faqet e kërkesave.',
+  'lumen.experience.menu.comicsHelp':
+    'Katalogu i komikëve dhe faqet e kërkesave.',
+  'lumen.experience.menu.magazinesHelp':
+    'Katalogu i revistave dhe faqet e kërkesave.',
+  'lumen.experience.menu.gamesHelp':
+    'Katalogu i lojërave, «Gjej lojëra» dhe «Lojërat e mia».',
+  'lumen.experience.menu.softwareHelp':
+    'Opsioni për të kërkuar programe te «Lojëra».',
+  'lumen.experience.menu.patchesHelp':
+    'Seksioni i përkthimeve të ROM-eve dhe arnave të krijuara nga fansat.',
+  'lumen.experience.menu.sportsHelp':
+    'Katalogu i ngjarjeve sportive dhe kërkesat për to.',
+  'lumen.experience.menu.adultHelp':
+    'Kategoria «Për të rritur» (kërkon edhe leje në llogari).',
+  'lumen.experience.menu.bookRecommendationsHelp':
+    'Faqja me rekomandime të personalizuara librash, nga IA ose sipas ngjashmërisë.',
+  'lumen.experience.menu.collectorPicksHelp':
+    'Albume muzikore të përzgjedhura nga komuniteti.',
+  'lumen.experience.menu.shareHelp':
+    'Ngjit një lidhje ose hash-in e një skedari për të identifikuar median përkatëse.',
+  'lumen.experience.menu.requestsHelp':
+    'Skeda e kërkesave të mbërritura dhe zëri «Kërkesat» në menynë anësore.',
+  'lumen.experience.menu.followingHelp':
+    'Artistët dhe autorët që ndjek, si dhe njoftimet për publikimet e ardhshme.',
+  'lumen.experience.menu.downloadsHelp':
+    'Radha e shkarkimeve aktive (kërkon edhe leje).',
+  'lumen.experience.menu.indexerSearchHelp':
+    'Kërkim i drejtpërdrejtë për publikime (kërkon edhe leje).',
+  'lumen.experience.menu.issuesHelp':
+    'Lista e problemeve të raportuara me luajtjen dhe skedarët.',
+  'lumen.experience.menu.blocklistHelp':
+    'Lista e titujve të bllokuar (kërkon edhe leje).',
+  'lumen.experience.menu.watchlistHelp':
+    'Faqja me titujt e sinkronizuar nga lista e shikimit.',
+  'lumen.experience.menu.myMediaHelp':
+    'Shfleto çfarë gjendet tashmë në bibliotekën e mediave.',
+  'lumen.experience.menu.swipeHelp':
+    'Shfletoni kartat me rrëshqitje për të zgjedhur shpejt filma dhe seri.',
+  'lumen.experience.menu.watchSessionsHelp':
+    'Votim për seancat e përbashkëta të shikimit në familje.',
+  'lumen.experience.menu.recordingsHelp':
+    'Regjistrimet DVR të TV-së drejtpërdrejt, kur ky funksion është konfiguruar.',
+  'lumen.experience.menu.calendarHelp':
+    'Kalendari i episodeve dhe publikimeve të ardhshme.',
+  'lumen.experience.menu.comingSoonHelp':
+    'Faqja «Së shpejti» në menunë anësore.',
+  'lumen.experience.menu.providersHelp':
+    'Shfletoni katalogun sipas shërbimit të transmetimit.',
+  'lumen.experience.menu.youHelp':
+    'Qendra e cilësimeve personale (kur fshihet, avatari hap «Profili im»).',
+  'lumen.experience.area.menu': 'Menuja',
+  'lumen.experience.area.discover': 'Zbulo',
+  'lumen.experience.area.requesting': 'Kërkimi i titujve',
+  'lumen.experience.area.youPage': 'Faqja «Ti»',
+  'lumen.experience.area.settings': 'Cilësimet',
+  'lumen.experience.membersSee': 'Anëtarët shohin',
+  'lumen.experience.hidden': 'Fshehur',
+  'lumen.experience.changed': 'Ndryshuar',
+  'lumen.experience.revertChoice': 'Zhbëj ndryshimin',
+  'lumen.experience.profileName': 'Emri i profilit',
+  'lumen.experience.basedOn': 'Bazuar në {template}',
+  'lumen.experience.previewAs': 'Shiko si {name}',
+  'lumen.experience.resetToTemplate': 'Rikthe te {template}',
+  'lumen.experience.overridesIntro':
+    'Këto ndryshime zbatohen mbi profilin {profile} vetëm për këtë person.',
+  'lumen.experience.clearChanges': 'Hiq ndryshimet',
+  'lumen.experience.areasLabel': 'Seksionet e përvojës',
+  'lumen.experience.discover.configuredShelves':
+    'Raftet e konfiguruara në «Zbulo»',
+  'lumen.experience.discover.configuredShelvesHelp':
+    'Rreshta të personalizuar që administratori konfiguron në «Zbulo».',
+  'lumen.experience.discover.bookShelves': 'Raftet e librave dhe librave audio',
+  'lumen.experience.discover.bookShelvesHelp':
+    'Raftet personale të leximit që shfaqen në «Zbulo».',
+  'lumen.experience.discover.ratingsPopover':
+    'Dritare me detaje të vlerësimeve në karta',
+  'lumen.experience.discover.ratingsPopoverHelp':
+    'Detajet e vlerësimit shfaqen kur kaloni kursorin mbi ikonën e pikëve ose e prekni atë në kartat e filmave dhe serive.',
+  'lumen.experience.requesting.serverQualityPicker':
+    'Zgjedhja e serverit, cilësisë dhe formatit 4K',
+  'lumen.experience.requesting.serverQualityPickerHelp':
+    'Anëtarët me leje mund të zgjedhin serverët Radarr/Sonarr/Readarr, formatin 4K ose HD, profilet e cilësisë dhe dosjet rrënjë.',
+  'lumen.experience.requesting.seasonPicker':
+    'Zgjedhja e sezoneve dhe episodeve',
+  'lumen.experience.requesting.seasonPickerHelp':
+    'Shfaq kutitë e përzgjedhjes për çdo sezon dhe butonat «Zgjidh sezonet» te seritë televizive (kur fshihen, kërkohet e gjithë seria).',
+  'lumen.experience.requesting.narratorChoice':
+    'Zgjedhja e rrëfimtarit për librat audio',
+  'lumen.experience.requesting.narratorChoiceHelp':
+    'Kërkoju anëtarëve të zgjedhin botimin sipas rrëfimtarit para se të kërkojnë një libër audio.',
+  'lumen.experience.requesting.quickRequest': 'Kërkesë e shpejtë nga posteri',
+  'lumen.experience.requesting.quickRequestHelp':
+    'Shfaq butonat e kërkesës së shpejtë kur kursori kalon mbi poster dhe në kartat për ekranet me prekje.',
+  'lumen.experience.requesting.quickRequestOptions':
+    'Paneli i opsioneve për kërkesat e shpejta',
+  'lumen.experience.requesting.quickRequestOptionsHelp':
+    'Kur kërkesa e shpejtë bëhet nga posteri, kërko zgjedhjen e serverit dhe dosjes në vend që të përdorësh vlerat e paracaktuara me një prekje.',
+  'lumen.experience.youPage.showPage': 'Faqja dhe skeda «Ti»',
+  'lumen.experience.youPage.showPageHelp':
+    'Kur skeda «Ti» fshihet, ajo nuk shfaqet dhe avatari hap «Profili im».',
+  'lumen.experience.defaultTheme': 'Tema fillestare',
+  'lumen.experience.defaultThemeHelp':
+    'Përdoret derisa anëtari të zgjedhë temën e vet.',
+  'lumen.experience.filterSettings': 'Filtro cilësimet personale',
+  'lumen.experience.sectionTitle': 'Profilet e përvojës',
+  'lumen.experience.sectionHelp':
+    'Zgjidhni çfarë shohin anëtarët sipas profilit të tyre. Administratorët shohin gjithmonë gjithçka, përveçse kur përdorin pamjen paraprake.',
+  'lumen.experience.backToProfiles': 'Kthehu te profilet e përvojës',
+  'lumen.experience.resetDone':
+    'U rikthyen cilësimet e parazgjedhura të shabllonit {template}.',
+  'lumen.experience.customBase': 'I personalizuar',
+  'lumen.experience.onePerson': '1 person',
+  'lumen.experience.peopleCount': '{count} persona',
+  'lumen.experience.defaultBadge': 'I parazgjedhur për të gjithë',
+  'lumen.experience.edit': 'Redakto',
+  'lumen.experience.makeDefault': 'Cakto si të parazgjedhur',
+  'lumen.experience.rename': 'Riemërto',
+  'lumen.experience.duplicate': 'Dyfisho',
+  'lumen.experience.copyName': 'Kopje e {name}',
+  'lumen.experience.delete': 'Fshi',
+  'lumen.experience.templatesHeading': 'Shabllonet e integruara',
+  'lumen.experience.templatesHelp':
+    'Shabllonet nuk mund të redaktohen drejtpërdrejt. Përdorni njërin si pikënisje për të krijuar profilin tuaj.',
+  'lumen.experience.useAsStartingPoint': 'Përdor si pikënisje',
+  'lumen.experience.newFromTemplateTitle': 'Krijo profil',
+  'lumen.experience.renameTitle': 'Riemërto profilin',
+  'lumen.experience.duplicateTitle': 'Dyfisho profilin',
+  'lumen.experience.newFromTemplateBody':
+    'Jepini profilit të ri një emër që do ta dalloni lehtë në faqen «Përdoruesit».',
+  'lumen.experience.renameBody':
+    'Anëtarët që e kanë tashmë këtë profil do të mbeten të lidhur me të.',
+  'lumen.experience.duplicateBody':
+    'Krijon një kopje me të njëjtat cilësime, që mund ta redaktoni.',
+  'lumen.experience.saveName': 'Ruaj emrin',
+  'lumen.experience.createProfile': 'Krijo profil',
+  'lumen.experience.cancel': 'Anulo',
+  'lumen.experience.deleteTitle': 'Të fshihet {name}?',
+  'lumen.experience.deleteMoveBody':
+    '{count} persona përdorin aktualisht {name}. Zgjidhni fillimisht profilin ku do të kalojnë.',
+  'lumen.experience.deleteEmptyBody': 'Kjo e heq {name} nga Lumen.',
+  'lumen.experience.movePeopleTo': 'Kaloji anëtarët te',
+  'lumen.experience.assignmentsSaved': 'Cilësimet e përvojës u përditësuan.',
+  'lumen.experience.assignmentsSaveFailed':
+    'Cilësimet e përvojës nuk u ruajtën.',
+  'lumen.experience.bulkToolbarAria': 'Caktimi i profileve të përvojës në grup',
+  'lumen.experience.selectAll': 'Të gjithë',
+  'lumen.experience.selectJoinedMonth': 'U bashkuan këtë muaj',
+  'lumen.experience.selectHasChanges': 'Ka ndryshime',
+  'lumen.experience.onProfilePick': 'Sipas profilit',
+  'lumen.experience.selectOnProfileAria':
+    'Përzgjidh shpejt përdoruesit me një profil të caktuar',
+  'lumen.experience.chooseProfile': 'Zgjidh profilin…',
+  'lumen.experience.onProfileOption': 'Me profilin {name}',
+  'lumen.experience.clearSelection': 'Hiq përzgjedhjen',
+  'lumen.experience.setProfileAction': 'Cakto profilin…',
+  'lumen.experience.profilePlusOneChange': '{name} + 1 ndryshim',
+  'lumen.experience.profilePlusChanges': '{name} + {count} ndryshime',
+  'lumen.experience.selectPerson': 'Përzgjidh {name}',
+  'lumen.experience.adminSeesAll': 'Administrator · sheh gjithçka',
+  'lumen.experience.personProfileAria': 'Profili i përvojës për {name}',
+  'lumen.experience.customise': 'Personalizo',
+  'lumen.experience.bulkConfirmOne': 'Cakto profilin {profile} për 1 përdorues',
+  'lumen.experience.bulkConfirm':
+    'Cakto profilin {profile} për {count} përdorues',
+  'lumen.experience.bulkTitle': 'Cakto profilin e përvojës',
+  'lumen.experience.bulkBodyOne':
+    'Zgjidh profilin e përvojës për 1 përdorues të përzgjedhur.',
+  'lumen.experience.bulkBody':
+    'Zgjidh profilin e përvojës për {count} përdorues të përzgjedhur.',
+  'lumen.experience.targetProfile': 'Profili',
+  'lumen.experience.keepCustomChanges': 'Ruaj ndryshimet e personalizuara',
+  'lumen.experience.keepCustomChangesHelp':
+    'Mbaj në profilin e ri ndryshimet që ka bërë secili përdorues në cilësime.',
+  'lumen.experience.clearCustomChanges': 'Hiq ndryshimet e personalizuara',
+  'lumen.experience.clearCustomChangesHelp':
+    'Zbato për përdoruesit e përzgjedhur vetëm cilësimet standarde të profilit të ri, pa asnjë ndryshim.',
+  'lumen.experience.preview.bannerAria':
+    'Kontrollet e pamjes paraprake të përvojës',
+  'lumen.experience.preview.banner': 'Po e sheh si {name}',
+  'lumen.experience.preview.exit': 'Dil',
+  'lumen.experience.featureHidden':
+    'Ky seksion është fshehur nga profili yt i përvojës.',
+  'lumen.experience.migrationFailed':
+    'Nuk u importuan dot profilet e përvojës nga lumen-config.json.',
+  'lumen.experience.loadFailed':
+    'Nuk u ngarkuan dot profilet e përvojës nga serveri. Provo përsëri para se t’i modifikosh profilet, që të mos humbasësh caktimet ekzistuese.',
+  'lumen.experience.maxProfilesReached': 'Mund të krijosh deri në 50 profile.',
+  'lumen.admin.nav.overviewHome': 'Përmbledhje dhe konfigurim',
+  'lumen.admin.dest.requestRules': 'Rregullat dhe parazgjedhjet për kërkesat',
+  'lumen.admin.dest.ageRating': 'Klasifikimi sipas moshës',
+  'lumen.admin.dest.aiProvider': 'Ofruesi i AI-së',
+  'lumen.admin.dest.requestLimits': 'Kufijtë e kërkesave',
+  'lumen.adminRail.aria': 'Seksionet e administrimit',
+  'lumen.adminRail.sectionsButton': 'Seksionet',
+  'lumen.adminRail.moreTools': 'Mjete dhe faqe të lidhura',
+  'lumen.adminRail.canonical': 'Kanonike',
+  'lumen.adminRail.summary.overview':
+    'Lista e hapave për konfigurim, gjendja e përgjithshme e shërbimit, problemet e fundit dhe identiteti i serverit.',
+  'lumen.adminRail.summary.people':
+    'Menaxho llogaritë, lejet, klasifikimet e parazgjedhura sipas moshës dhe kufijtë e parazgjedhur të kërkesave.',
+  'lumen.adminRail.summary.requests':
+    'Menaxho rregullat e kërkesave për këtë instancë, kategoritë aktive të mediave dhe rregullat për ndryshimin e destinacionit.',
+  'lumen.adminRail.summary.mediaServers':
+    'Monitoro dhe konfiguro Plex, Jellyfin, Emby dhe serverët e leximit e të muzikës.',
+  'lumen.adminRail.summary.apps':
+    'Gjendja në kohë reale dhe cilësimet për Radarr, Sonarr, Lidarr, Aurral, Bookshelf, komikët, TV drejtpërdrejt, programet dhe mjetet.',
+  'lumen.adminRail.summary.downloads':
+    'Monitoro klientët e shkarkimit, mbulimin e indeksuesve të Prowlarr dhe emrat e ripërdorshëm të hosteve në LAN.',
+  'lumen.adminRail.summary.discovery':
+    'Konfiguro integrimet me Trakt, AniList dhe Simkl, rajonet, ofruesit e metadatave dhe cilësimet e përbashkëta të ofruesve të IA-së.',
+  'lumen.adminRail.summary.experience':
+    'Profilet e përvojës, dukshmëria e menusë së navigimit për anëtarët, identiteti vizual, cilësimet e parazgjedhura dhe lumen-config.json.',
+  'lumen.adminRail.summary.notifications':
+    'Konfiguro shërbimet globale të njoftimeve, përfshirë emailin, Discord, Slack, Telegram dhe kanalet e njoftimeve push.',
+  'lumen.adminRail.summary.system':
+    'Siguria e rrjetit, proxy i kundërt, HTTPS, detyrat e planifikuara, regjistrat, cache-t dhe të dhënat për versionin e serverit.',
+  'lumen.adminRail.page.overviewHome':
+    'Shiko listën e hapave të konfigurimit, përmbledhjen e gjendjes së shërbimeve në kohë reale dhe problemet e fundit.',
+  'lumen.adminRail.page.setupGuide':
+    'Ndiq udhëzuesin hap pas hapi për konfigurimin fillestar të serverit.',
+  'lumen.adminRail.page.general':
+    'Titulli i aplikacionit, URL-ja publike, çelësi i API-së, importimi nga Spotify dhe përputhja e shtigjeve.',
+  'lumen.adminRail.page.users':
+    'Menaxho llogaritë e përdoruesve, lejet për secilin përdorues, kuotat dhe profilet e përvojës.',
+  'lumen.adminRail.page.ageRating':
+    'Seksioni kryesor për kufizimet sipas moshës në këtë instancë, kufijtë e klasifikimit dhe dukshmërinë e përmbajtjes për të rritur.',
+  'lumen.adminRail.page.requestLimits':
+    'Seksioni kryesor për kuotat e parazgjedhura të kërkesave në të gjithë instancën, për të gjitha kategoritë e mediave.',
+  'lumen.adminRail.page.requests':
+    'Seksioni kryesor për 4K, seri të pjesshme, episode speciale, kushtet e shikimit, rregullat e transmetimit dhe cilësimet e parazgjedhura për përdoruesit e rinj.',
+  'lumen.adminRail.page.categories':
+    'Aktivizo ose çaktivizo kategoritë e mediave për të gjithë serverin dhe për llogaritë e reja.',
+  'lumen.adminRail.page.overrideRules':
+    'Drejto kërkesat që përputhen me rregullat te profile, dosje dhe etiketa të caktuara.',
+  'lumen.adminRail.page.mediaLibraries':
+    'Konfiguro lidhjet me Plex, Jellyfin, Emby dhe Tautulli, si dhe skanimet e bibliotekave.',
+  'lumen.adminRail.page.jellystat':
+    'Lidh Jellystat për statistikat e shikimit në Jellyfin dhe Emby.',
+  'lumen.adminRail.page.navidrome':
+    'Lidh Navidrome për të sinkronizuar disponueshmërinë e muzikës në bibliotekë dhe të dhënat e luajtjes.',
+  'lumen.adminRail.page.audiobookshelf':
+    'Lidh Audiobookshelf për të sinkronizuar bibliotekën e librave, librave audio dhe podkasteve.',
+  'lumen.adminRail.page.kavita':
+    'Lidh Kavita për të sinkronizuar bibliotekën e komikëve, mangave, revistave dhe librave elektronikë.',
+  'lumen.adminRail.page.readmeabook':
+    'Lidh ReadMeABook për të ndjekur dhe përmbushur kërkesat për libra audio.',
+  'lumen.adminRail.page.readerDelivery':
+    'Lidh Grimmory ose BookOrbit dhe menaxho raftet e lexuesve Kobo dhe OPDS.',
+  'lumen.adminRail.page.libraryMigration':
+    'Parashiko dhe zhvendos dosjet e autorëve të BookshelfNG nga një dosje rrënjë në tjetrën.',
+  'lumen.adminRail.page.radarr':
+    'Instancat për sigurimin e filmave standardë dhe në 4K.',
+  'lumen.adminRail.page.sonarr':
+    'Instancat për sigurimin e serive televizive dhe animeve.',
+  'lumen.adminRail.page.lidarr':
+    'Instancat për sigurimin e muzikës sipas albumit ose artistit.',
+  'lumen.adminRail.page.aurral':
+    'Kërkesat për këngë, listat e luajtjes dhe luajtja në shfletues.',
+  'lumen.adminRail.page.readarr':
+    'Destinacionet e BookshelfNG, Readarr, Bindery dhe BookOrbit.',
+  'lumen.adminRail.page.lazylibrarian':
+    'Sigurimi automatik i librave elektronikë dhe librave audio.',
+  'lumen.adminRail.page.mylar': 'Sigurimi i serive dhe numrave të komikëve.',
+  'lumen.adminRail.page.kapowarr': 'Koleksionet e komikëve digjitalë.',
+  'lumen.adminRail.page.backissue':
+    'Sigurimi i numrave të revistave dhe komikëve.',
+  'lumen.adminRail.page.whisparr':
+    'Serverët për sigurimin e përmbajtjes së kategorisë «Për të rritur».',
+  'lumen.adminRail.page.sportarr':
+    'Planifikimi dhe sigurimi i ngjarjeve sportive.',
+  'lumen.adminRail.page.tunerr':
+    'Burimet e guidës së TV-së drejtpërdrejt, kanalet dhe regjistrimet DVR.',
+  'lumen.adminRail.page.soulseek':
+    'Sigurimi i muzikës përmes rrjetit peer-to-peer të slskdN.',
+  'lumen.adminRail.page.softwareAcquisition':
+    'Romarr, Questarr, katalogët e emulimit dhe importimi nga Steam.',
+  'lumen.adminRail.page.recognition':
+    'Marrja e përmbajtjes përmes «Ndaj për të kërkuar», OCR-ja lokale dhe kufijtë për pamjet e ekranit.',
+  'lumen.adminRail.page.swipe':
+    'Opsionet e aktivizimit për kartat e rekomandimeve te Rrëshqit.',
+  'lumen.adminRail.page.downloadClients':
+    'Lidh qBittorrent, Transmission, Deluge, rTorrent, SABnzbd dhe TorrentNG.',
+  'lumen.adminRail.page.prowlarr':
+    'Lidhja për kërkimin në indeksues, kufijtë e shpeshtësisë së kërkesave, përputhja e kategorive dhe diagnostikimi.',
+  'lumen.adminRail.page.connectionHosts':
+    'Emra të ripërdorshëm të hosteve të brendshme në Docker dhe LAN për lidhjen e shërbimeve.',
+  'lumen.adminRail.page.discovery':
+    'Kredencialet e Trakt, AniList dhe Simkl, rajonet e parazgjedhura, listat e bllokimit dhe paketat e identitetit.',
+  'lumen.adminRail.page.metadata':
+    'TVDB, TMDB, MusicBrainz, Hardcover, rregullat për gjuhën e librave dhe kredencialet.',
+  'lumen.adminRail.page.ai':
+    'Qendra e konfigurimit për renditjen dhe njohjen e imazheve me AI nga Anthropic dhe shërbimet e pajtueshme me OpenAI.',
+  'lumen.adminRail.page.lumen':
+    'Menaxho profilet e përvojës, identitetin vizual, bllokimet e hyrjes, aplikacionet e muzikës dhe cilësimet e parazgjedhura.',
+  'lumen.adminRail.page.notifications':
+    'Konfiguro emailin me SMTP, Discord, Slack, Telegram, Gotify, ntfy, Pushover dhe Web Push.',
+  'lumen.adminRail.page.network':
+    'Mbrojtja CSRF, proksi i besuar, listat e rrjeteve të lejuara për administrim, proksi për trafikun dalës dhe TLS.',
+  'lumen.adminRail.page.jobs':
+    'Shiko oraret, nis detyrat manualisht ose pezullo sinkronizimet në sfond.',
+  'lumen.adminRail.page.logs':
+    'Kërko në regjistrat e serverit dhe filtro sipas nivelit të rëndësisë.',
+  'lumen.adminRail.page.caches':
+    'Shiko dhe zbraz memoriet e përkohshme të API-së, imazheve dhe DNS-së.',
+  'lumen.adminRail.page.about':
+    'Versioni i serverit, statistikat e dosjes së të dhënave, shënimet e versionit dhe kontributet.',
+  'lumen.serviceStatus.heading': 'Shërbimet dhe statusi në kohë reale',
+  'lumen.serviceStatus.connected': 'Lidhur',
+  'lumen.serviceStatus.needsAttention': 'Kërkon vëmendje',
+  'lumen.serviceStatus.off': 'Joaktiv',
+  'lumen.serviceStatus.checking': 'Po kontrollohet…',
+  'lumen.serviceStatus.refreshing': 'Po kontrollohen shërbimet…',
+  'lumen.serviceStatus.refresh': 'Rifresko statusin',
+  'lumen.serviceStatus.notChecked': 'Ende pa u kontrolluar',
+  'lumen.serviceStatus.lastCheck': 'Kontrolli i fundit: {time}',
+  'lumen.serviceStatus.note.checking': 'Po kontrollohet statusi…',
+  'lumen.serviceStatus.note.notSetUp': 'Ende i pakonfiguruar.',
+  'lumen.serviceStatus.note.disabled': 'Çaktivizuar.',
+  'lumen.serviceStatus.note.configured': 'Konfiguruar dhe gati për përdorim.',
+  'lumen.serviceStatus.note.instanceOne': '1 server i konfiguruar',
+  'lumen.serviceStatus.note.instancesMany': '{count} serverë të konfiguruar',
+  'lumen.serviceStatus.note.libraryOne': '1 bibliotekë e aktivizuar',
+  'lumen.serviceStatus.note.librariesMany': '{count} biblioteka të aktivizuara',
+  'lumen.serviceStatus.note.noLibrariesEnabled':
+    'Nuk u gjet asnjë bibliotekë e aktivizuar.',
+  'lumen.serviceStatus.note.clientHealthyOne': '1 klient aktiv po përgjigjet',
+  'lumen.serviceStatus.note.clientsHealthyMany':
+    '{count} klientë aktivë po përgjigjen',
+  'lumen.serviceStatus.note.clientFailing':
+    'Një ose më shumë klientë shkarkimi nuk e kaluan kontrollin në kohë reale.',
+  'lumen.serviceStatus.note.prowlarrHealthyOne':
+    '1 indeksues aktiv ku mund të kërkohet',
+  'lumen.serviceStatus.note.prowlarrHealthyMany':
+    '{count} indeksues aktivë ku mund të kërkohet',
+  'lumen.serviceStatus.note.prowlarrIssue':
+    'Diagnostikimi i indeksuesit raportoi një problem.',
+  'lumen.serviceStatus.note.needsConfig': 'Konfigurimi kërkon vëmendje.',
+  'lumen.serviceStatus.note.syncError': 'Sinkronizimi raportoi një gabim.',
+  'lumen.serviceStatus.note.unreachable':
+    'Statusi nuk mund të kontrollohej tani.',
+  'lumen.serviceCard.mediaLibraries.name':
+    'Serveri i mediave (Plex / Jellyfin / Emby)',
+  'lumen.serviceCard.mediaLibraries.summary':
+    'Bibliotekat, statusi i sinkronizimit dhe lidhja me Tautulli.',
+  'lumen.serviceCard.jellystat.name': 'Jellystat',
+  'lumen.serviceCard.jellystat.summary':
+    'Statistikat e riprodhimit në Jellyfin dhe Emby.',
+  'lumen.serviceCard.navidrome.name': 'Navidrome',
+  'lumen.serviceCard.navidrome.summary':
+    'Sinkronizimi i bibliotekës muzikore dhe disponueshmëria për riprodhim.',
+  'lumen.serviceCard.audiobookshelf.name': 'Audiobookshelf',
+  'lumen.serviceCard.audiobookshelf.summary':
+    'Sinkronizimi i bibliotekës së librave dhe librave audio.',
+  'lumen.serviceCard.kavita.name': 'Kavita',
+  'lumen.serviceCard.kavita.summary':
+    'Sinkronizimi i bibliotekës së komikëve, mangave dhe revistave.',
+  'lumen.serviceCard.readmeabook.name': 'ReadMeABook',
+  'lumen.serviceCard.readmeabook.summary':
+    'Përpunimi dhe ndjekja e kërkesave për libra audio.',
+  'lumen.serviceCard.readerDelivery.name': 'Dërgimi në pajisjet e leximit',
+  'lumen.serviceCard.readerDelivery.summary':
+    'Grimmory, BookOrbit dhe raftet e menaxhuara në Kobo.',
+  'lumen.serviceCard.radarr.name': 'Radarr',
+  'lumen.serviceCard.radarr.summary': 'Serverët për sigurimin e filmave.',
+  'lumen.serviceCard.sonarr.name': 'Sonarr',
+  'lumen.serviceCard.sonarr.summary':
+    'Serverët për sigurimin e serive dhe animeve.',
+  'lumen.serviceCard.lidarr.name': 'Lidarr',
+  'lumen.serviceCard.lidarr.summary': 'Serverët për sigurimin e albumeve.',
+  'lumen.serviceCard.aurral.name': 'Aurral',
+  'lumen.serviceCard.aurral.summary':
+    'Këngët, listat e dëgjimit dhe riprodhimi.',
+  'lumen.serviceCard.readarr.name':
+    'Libra dhe libra audio (Bookshelf / Readarr)',
+  'lumen.serviceCard.readarr.summary':
+    'Serverët për automatizimin e librave dhe librave audio.',
+  'lumen.serviceCard.lazylibrarian.name': 'LazyLibrarian',
+  'lumen.serviceCard.lazylibrarian.summary':
+    'Marrja automatike e librave dhe librave audio.',
+  'lumen.serviceCard.mylar.name': 'Mylar',
+  'lumen.serviceCard.mylar.summary':
+    'Automatizimi i serive dhe numrave të komikëve.',
+  'lumen.serviceCard.kapowarr.name': 'Kapowarr',
+  'lumen.serviceCard.kapowarr.summary': 'Vëllimet digjitale të komikëve.',
+  'lumen.serviceCard.backissue.name': 'BackIssue',
+  'lumen.serviceCard.backissue.summary':
+    'Numrat e revistave dhe të botimeve periodike.',
+  'lumen.serviceCard.whisparr.name': 'Whisparr',
+  'lumen.serviceCard.whisparr.summary':
+    'Serverët për sigurimin e përmbajtjes për të rritur.',
+  'lumen.serviceCard.sportarr.name': 'Sportarr',
+  'lumen.serviceCard.sportarr.summary':
+    'Planifikimi dhe regjistrimi i ngjarjeve sportive.',
+  'lumen.serviceCard.tunerr.name': 'Tunerr',
+  'lumen.serviceCard.tunerr.summary':
+    'Burimet e guidës së TV-së drejtpërdrejt dhe sintonizuesi i kanaleve.',
+  'lumen.serviceCard.soulseek.name': 'Soulseek (slskdN)',
+  'lumen.serviceCard.soulseek.summary': 'Kërkesa për këngë përmes rrjetit P2P.',
+  'lumen.serviceCard.softwareAcquisition.name': 'Sigurimi i programeve',
+  'lumen.serviceCard.softwareAcquisition.summary':
+    'Romarr, Questarr, katalogë për emulim dhe import nga Steam.',
+  'lumen.serviceCard.recognition.name': 'Ndarja dhe njohja e imazheve',
+  'lumen.serviceCard.recognition.summary':
+    'Krijimi i kërkesave përmes ndarjes dhe njohja lokale e tekstit (OCR).',
+  'lumen.serviceCard.swipe.name': 'Modaliteti me rrëshqitje',
+  'lumen.serviceCard.swipe.summary':
+    'Shfleto rekomandimet në mënyrë ndërvepruese duke rrëshqitur.',
+  'lumen.serviceCard.downloadClients.name': 'Klientët e shkarkimit',
+  'lumen.serviceCard.downloadClients.summary':
+    'Gjendja në kohë reale e radhës së shkarkimeve për klientët torrent dhe NZB të konfiguruar.',
+  'lumen.serviceCard.prowlarr.name': 'Prowlarr',
+  'lumen.serviceCard.prowlarr.summary':
+    'Mbulimi i kërkimit në indeksues dhe diagnostikimi i gjendjes së tyre.',
+  'lumen.adminOverview.title': 'Përmbledhje dhe konfigurim',
+  'lumen.adminOverview.subtitle':
+    'Ecuria e konfigurimit, gjendja e shërbimeve në kohë reale dhe problemet e fundit të serverit.',
+  'lumen.adminOverview.checklistTitle': 'Lista e hapave të konfigurimit',
+  'lumen.adminOverview.checklistProgress':
+    'Janë kryer {done} nga {total} hapa të konfigurimit',
+  'lumen.adminOverview.setUp': 'Konfiguro',
+  'lumen.adminOverview.servicesTitle': 'Gjendja e shërbimeve',
+  'lumen.adminOverview.problemsTitle': 'Problemet e fundit',
+  'lumen.adminOverview.updateAvailable': 'Ka një përditësim për serverin',
+  'lumen.adminOverview.updateHelp':
+    'Shiko hollësitë e versionit te Rreth SeerrNG.',
+  'lumen.adminOverview.serverError': 'Gabim i serverit',
+  'lumen.adminOverview.noProblems': 'Nuk u zbuluan probleme së fundi.',
+  'lumen.adminOverview.checkingProblems':
+    'Po kontrollohen gjendja e fundit e serverit dhe regjistrat…',
+  'lumen.adminOverview.check.mediaServer':
+    'Lidh serverin e mediave dhe aktivizo bibliotekat',
+  'lumen.adminOverview.check.general':
+    'Cakto emrin dhe adresën publike të serverit',
+  'lumen.adminOverview.check.categories':
+    'Zgjidh kategoritë aktive të mediave dhe rregullat e kërkesave',
+  'lumen.adminOverview.check.apps':
+    'Lidh të paktën një aplikacion për sigurimin e përmbajtjes',
+  'lumen.adminOverview.check.downloads':
+    'Lidh klientët e shkarkimit ose indeksuesit e Prowlarr',
+  'lumen.ageRating.title': 'Klasifikimi sipas moshës',
+  'lumen.ageRating.subtitle':
+    'Vendi i vetëm për cilësimet e parazgjedhura të kufizimeve sipas moshës, kufijtë maksimalë të klasifikimit dhe zbulimin e përmbajtjes për të rritur në TMDB, për gjithë instancën.',
+  'lumen.ageRating.what': 'cilësimet e klasifikimit sipas moshës',
+  'lumen.ageRating.loading':
+    'Po ngarkohen cilësimet e klasifikimit sipas moshës…',
+  'lumen.ageRating.adultTitle': 'Përmbajtja për të rritur në kërkim dhe zbulim',
+  'lumen.ageRating.adultHelp':
+    'Përcakton nëse titujt për të rritur mund të shfaqen në rezultatet e kërkimit dhe të zbulimit në TMDB. Llogaritë me kufizime moshe vazhdojnë të mos kenë qasje te këta tituj.',
+  'lumen.ageRating.saveAdult': 'Ruaj cilësimin për përmbajtjen për të rritur',
+  'lumen.ageRating.adultSaved':
+    'Cilësimi për përmbajtjen për të rritur u ruajt.',
+  'lumen.ageRating.adultSaveFailure':
+    'Cilësimi për përmbajtjen për të rritur nuk u ruajt dot.',
+  'lumen.ageRating.adultConfirmFailure':
+    'Nuk u arrit të konfirmohej cilësimi i ruajtur për përmbajtjen për të rritur.',
+  'lumen.ageRating.overridesTitle': 'Përjashtime sipas përdoruesit',
+  'lumen.ageRating.overridesHelp':
+    'Përjashtimet individuale nga kufizimet sipas moshës dhe nga kufijtë maksimalë të klasifikimit për filma ose seri gjenden në profilin e secilit përdorues, te Përdoruesit.',
+  'lumen.ageRating.manageUsers': 'Menaxho kufizimet e përdoruesve',
+  'lumen.ageRating.openCanonical': 'Menaxho te Klasifikimi sipas moshës',
+  'lumen.ageRating.instanceDefaultsLink':
+    'Shiko cilësimet e parazgjedhura të klasifikimit sipas moshës për instancën',
+  'lumen.requestLimits.subtitle':
+    'Faqja kryesore për kuotat e parazgjedhura të kërkesave në nivel instance, për të gjitha kategoritë e mediave.',
+  'lumen.requestLimits.what': 'kufijtë e kërkesave',
+  'lumen.requestLimits.overridesTitle':
+    'Kuota të personalizuara sipas përdoruesit',
+  'lumen.requestLimits.overridesHelp':
+    'Llogaritë pa kuotë të personalizuar marrin automatikisht këto vlera të parazgjedhura të serverit. Për të ndryshuar kufijtë për një person të caktuar, shko te Përdoruesit.',
+  'lumen.requestLimits.manageUsers': 'Ndrysho kuotat sipas përdoruesit',
+  'lumen.requestLimits.openRules': 'Hap rregullat e kërkesave',
+  'lumen.requestLimits.openCanonical': 'Menaxho te Kufijtë e kërkesave',
+  'lumen.requestLimits.instanceDefaultsLink':
+    'Menaxho kufijtë e parazgjedhur të kërkesave në server',
+  'lumen.aiProvider.title': 'Ofruesi i IA-së',
+  'lumen.aiProvider.subtitle':
+    'Faqja kryesore për konfigurimin e ofruesve të IA-së nga Anthropic ose të përputhshëm me OpenAI, që përdoren për renditjen e sugjerimeve te Rrëshqit dhe për njohjen e pamjeve të ekranit.',
+  'lumen.aiProvider.swipeTitle': 'Ofruesi i IA-së për Zbulo dhe Rrëshqit',
+  'lumen.aiProvider.saveSwipe': 'Ruaj IA-në për Zbulo',
+  'lumen.aiProvider.visionTitle': 'Ofruesi i IA-së për njohjen e imazheve',
+  'lumen.aiProvider.visionHelp':
+    'Konfiguro ofruesin e IA-së vizuale që përdoret kur Ndaj për të kërkuar analizon pamjet e ngarkuara të ekranit.',
+  'lumen.aiProvider.saveVision': 'Ruaj IA-në vizuale',
+  'lumen.aiProvider.swipeWhat': 'Cilësimet e IA-së për Zbulo',
+  'lumen.aiProvider.visionWhat': 'Cilësimet e IA-së vizuale',
+  'lumen.aiProvider.loadingSwipe': 'Po ngarkohen cilësimet e IA-së për Zbulo…',
+  'lumen.aiProvider.loadingVision': 'Po ngarkohen cilësimet e IA-së vizuale…',
+  'lumen.aiProvider.configure': 'Konfiguro ofruesin e IA-së',
+  'lumen.adminCategories.ageGateMoved':
+    'Kufizimet e parazgjedhura sipas moshës për gjithë instancën, klasifikimet maksimale të lejuara dhe rregullat për zbulimin e titujve për të rritur menaxhohen te Klasifikimi sipas moshës.',
+  'lumen.discoveryRegions.adultMoved':
+    'Zbulimi i titujve për të rritur nga TMDB dhe kufijtë e klasifikimit menaxhohen te',
+  'lumen.adminRequests.subtitle':
+    'Faqja kryesore për mënyrën e trajtimit të kërkesave në gjithë instancën, rregullat e kërkesave për transmetim dhe cilësimet e parazgjedhura për përdoruesit e rinj.',
+  'lumen.adminRequests.quotasMoved':
+    'Kufijtë e parazgjedhur të kërkesave dhe periudhat e kuotave për të gjitha kategoritë e mediave caktohen te Kufijtë e kërkesave.',
+  'lumen.adminRequests.overrideRulesHelp':
+    'Drejto kërkesat që plotësojnë kushtet te profilet e caktuara të cilësisë, dosjet rrënjë dhe etiketat në Radarr, Sonarr, Lidarr ose Bookshelf.',
+  'lumen.adminDiscovery.manageRequestRules': 'Menaxho te Rregullat e kërkesave',
+  'lumen.adminDiscovery.streamingPolicyMoved':
+    'Rregullat e kërkesave për transmetim dhe politikat e refuzimit caktohen bashkë me rregullat e përgjithshme te Rregullat dhe parazgjedhjet e kërkesave.',
+  'lumen.adminRecognition.aiMovedHelp':
+    'Menaxho në një vend cilësimet e ofruesve të IA-së dhe të IA-së vizuale.',
+  'lumen.adminSwipe.aiMovedHelp':
+    'Konfiguro kredencialet për Anthropic ose për një ofrues të përputhshëm me OpenAI te Ofruesi i IA-së.',
+  'lumen.settingsSearch.help.admin-include-adult':
+    'Përcakto nëse titujt për të rritur nga TMDB shfaqen në kërkim dhe te Zbulo në gjithë instancën.',
+  'lumen.settingsSearch.help.admin-ai-provider':
+    'Konfiguro ofruesit e IA-së nga Anthropic ose të përputhshëm me OpenAI për sugjerimet te Rrëshqit dhe njohjen e imazheve.',
+  'lumen.settingsSearch.help.admin-vision-ai':
+    'Konfiguro modelin e IA-së vizuale dhe pëlqimin për identifikimin e titujve nga imazhet te Ndaj për të kërkuar.',
+  'lumen.help.detail.you-my-profile':
+    'Hap faqen e profilit tënd në familje, ku shfaqen kufijtë e kërkesave, kërkesat e fundit, lista për t’u parë dhe historiku i riprodhimit. Nuk ndryshon cilësimet e llogarisë.',
+  'lumen.help.detail.you-account-settings':
+    'Hap faqen me të gjitha cilësimet e llogarisë: emrin e shfaqur, adresën e emailit, gjuhët, shërbimet e transmetimit, dosjet, listat e importit dhe fjalëkalimin.',
+  'lumen.help.detail.you-display-name':
+    'Cakton emrin që shfaqet në profilin tënd, te kërkesat dhe në listat e aktivitetit. Nuk mund të lihet bosh.',
+  'lumen.help.detail.you-email':
+    'Cakton adresën e emailit që përdoret për hyrjen lokale dhe njoftimet me email. Për llogaritë Plex, adresa menaxhohet automatikisht.',
+  'lumen.help.detail.you-theme':
+    'Tema e errët përdor sfonde të errëta, tema e çelët përdor sfonde të çelëta, ndërsa Pajisja ndjek temën e sistemit operativ. Nuk mund të ndryshohet nëse e ka kyçur një administrator.',
+  'lumen.help.detail.you-card-title-view':
+    'Kur është aktiv, titujt në postera shfaqen gjithmonë. Kur është joaktiv, në kompjuter shfaqen vetëm kur kursori kalon mbi poster ose kur posteri merr fokusin nga tastiera. Në pajisjet me prekje, titujt shfaqen gjithmonë. Ky cilësim nuk ndryshon kur rikthen preferencat e Lumen në vlerat fillestare.',
+  'lumen.help.detail.you-display-language':
+    'Ndryshon etiketat, datat dhe mesazhet në të gjithë ndërfaqen e Lumen. Nëse zgjedh «Përdor gjuhën e shfletuesit», Lumen ndjek cilësimet e gjuhës së shfletuesit.',
+  'lumen.help.detail.you-metadata-language':
+    'Përcakton gjuhën e titujve dhe të përmbledhjeve nga TMDB për llogarinë tënde (p.sh. en ose fr-FR). Lëre bosh për të përdorur cilësimin e parazgjedhur të serverit.',
+  'lumen.help.detail.you-regional-format':
+    'Shkruaj një kod shteti me dy shkronja, si US ose CA, për formatin e datave, numrave dhe njësive. Lëre bosh për të përdorur formatin e parazgjedhur të gjuhës së ndërfaqes.',
+  'lumen.help.detail.you-discover-region':
+    'Shkruaj një kod rajoni me dy shkronja (p.sh. US), shkruaj all për të shfaqur të gjitha rajonet ose lëre bosh për të përdorur cilësimin e parazgjedhur të serverit.',
+  'lumen.help.detail.you-streaming-region':
+    'Shkruaj një kod shteti me dy shkronja për të filtruar ofruesit dhe disponueshmërinë e transmetimit në llogarinë tënde. Lëre bosh për të përdorur cilësimin e parazgjedhur të serverit.',
+  'lumen.help.detail.you-discover-language':
+    'Shkruaj një kod me dy shkronja për gjuhën origjinale (p.sh. ja ose en), shkruaj all për të përfshirë çdo gjuhë ose lëre bosh për të përdorur cilësimin e parazgjedhur të serverit.',
+  'lumen.help.detail.you-preferred-language-all':
+    'Gjuha e preferuar e parazgjedhur për audion ose metadatat e filmave, serive, muzikës dhe librave. Ky cilësim zbatohet kur nuk ke zgjedhur një gjuhë të veçantë për llojin e medias.',
+  'lumen.help.detail.you-preferred-language-overrides':
+    'Zgjidh gjuhën e preferuar për këtë lloj medie ose mbaj «Përdor preferencën për të gjitha mediat» për të zbatuar zgjedhjen e përgjithshme.',
+  'lumen.help.detail.you-card-titles-detail':
+    'Për çdo lloj medie, zgjidh nëse titujt në postera shfaqen gjithmonë apo vetëm kur kursori kalon mbi ta ose kur marrin fokusin nga tastiera. Në ekranet me prekje, titujt shfaqen gjithmonë.',
+  'lumen.help.detail.you-book-home-sections':
+    'Shto, shfaq, fshih ose ndrysho renditjen e rreshtave të librave dhe librave audio në faqen «Zbulo». Ndryshimet zbatohen pasi të klikosh «Ruaj seksionet».',
+  'lumen.help.detail.you-discover-rows':
+    'Aktivizo ose çaktivizo veçmas rreshtat në faqen «Zbulo». Çaktivizimi e fsheh rreshtin pa fshirë kërkesat ose titujt nga biblioteka.',
+  'lumen.help.detail.you-reset-preferences':
+    'Rikthen në vlerat e parazgjedhura temën tënde të Lumen, opsionet e kërkesave, aplikacionin e muzikës, fragmentet paraprake, shfaqjen e librave dhe rreshtat në «Zbulo». Nuk ndryshon cilësimin «Titujt në postera».',
+  'lumen.help.detail.you-advanced-theme-overrides':
+    'Vetëm për administratorët: zbaton mbi temën aktive të Lumen ngjyra të personalizuara me kode heksadecimale ose një skemë të integruar, veçmas për çdo llogari.',
+  'lumen.help.detail.you-quick-request':
+    'Kur opsioni është aktiv, posterat shfaqin butonin «Kërko», që të lejon të bësh kërkesë pa hapur faqen e hollësive. Kur është joaktiv, prek ose hap titullin për ta kërkuar.',
+  'lumen.help.detail.you-whole-series':
+    'Kur opsioni është aktiv, një kërkesë për një seri përfshin të gjithë sezonet e disponueshme. Kur është joaktiv, çdo herë zgjedh sezonet ose episodet.',
+  'lumen.help.detail.you-narrator-choice':
+    'Kur opsioni është aktiv dhe libri audio ka disa versione, zgjedh versionin sipas rrëfimtarit. Kur është joaktiv, kërkohet automatikisht versioni që përputhet më mirë.',
+  'lumen.help.detail.you-request-options':
+    'Kur opsioni është aktiv, kërkesat e shpejta nga posterat të kërkojnë të zgjedhësh serverin, cilësinë dhe dosjen para dërgimit. Kur është joaktiv, butonat në postera i dërgojnë kërkesat menjëherë me cilësimet e parazgjedhura.',
+  'lumen.help.detail.you-show-books':
+    'Kur opsioni është aktiv, librat dhe librat audio shfaqen te «Zbulo», në kërkim dhe në kuota. Kur është joaktiv, seksionet e librave dhe librave audio fshihen për llogarinë tënde.',
+  'lumen.help.detail.you-request-limits':
+    'Tregon sa kërkesa të mbeten për çdo kategori në periudhën aktuale të kuotës, e cila zhvendoset me kalimin e kohës. Kuotat caktohen nga një administrator.',
+  'lumen.help.detail.you-streaming-subscriptions':
+    'Zgjidh shërbimet e transmetimit për të cilat paguan në rajonin tënd. Kështu, rregullat e kërkesave mund të të paralajmërojnë ose të bllokojnë kërkesat e dyfishta për tituj që ofrohen tashmë nga këto shërbime.',
+  'lumen.help.detail.you-request-root-folders':
+    'Cakton një dosje rrënjë tjetër si destinacion kur kërkesat u dërgohen shërbimeve përkatëse të medias. Mbaj «Përdor parazgjedhjen e shërbimit» që të vendosë serveri.',
+  'lumen.help.detail.you-import-lists':
+    'Lidh listat publike të IMDb, Goodreads ose Hardcover. Titujt e shtuar rishtazi kontrollohen automatikisht çdo ditë dhe kërkohen sipas lejeve të tua.',
+  'lumen.help.detail.you-watchlist-sync':
+    'Kur aktivizohet për një lloj medie, titujt e shtuar në listën tënde të sinkronizuar kërkohen automatikisht, sipas rregullave të miratimit dhe kufijve të kuotës sate.',
+  'lumen.help.detail.you-tv-watch-gate':
+    'Kur opsioni është aktiv, për të kërkuar një sezon të mëvonshëm duhet të kesh parë sezonin e mëparshëm të rregullt, pa llogaritur episodet speciale. Ndryshimi i këtij opsioni mund të kërkojë miratimin e një menaxheri.',
+  'lumen.help.detail.you-tv-episode-queue':
+    'Përcakton sa episode pasuese mbahen automatikisht në radhë gjatë shikimit të një serie me kërkesë interaktive. Ndryshimi zbatohet për kërkesat interaktive ekzistuese dhe ato të ardhshme.',
+  'lumen.help.detail.you-notifications':
+    'Hap cilësimet personale të njoftimeve për të menaxhuar njoftimet me email, OpenPGP, Discord, Telegram, Pushbullet, Pushover dhe njoftimet push të shfletuesit.',
+  'lumen.help.detail.you-notification-email':
+    'Aktivizo ose çaktivizo njoftimet me email për çdo lloj ngjarjeje që lidhet me kërkesat dhe problemet. Njoftimet dërgohen në adresën e emailit të profilit tënd.',
+  'lumen.help.detail.you-notification-openpgp':
+    'Ngjit një çelës publik OpenPGP në formatin e mbështjellë ASCII, që njoftimet me email të të dërgohen të enkriptuara. Nëse e heq çelësin, email-et nuk do të enkriptohen më.',
+  'lumen.help.detail.you-notification-discord':
+    'Vendos deri në 10 ID numerike përdoruesish të Discord për t’i përmendur në njoftimet që lejon serveri. Në Discord, aktivizo «Developer Mode» dhe zgjidh «Copy User ID».',
+  'lumen.help.detail.you-notification-telegram':
+    'Nis një bisedë me botin e serverit në Telegram, shkruaj ID-në numerike të bisedës dhe, sipas dëshirës, ID-në e temës së forumit. Pastaj zgjidh për cilat ngjarje do njoftime.',
+  'lumen.help.detail.you-notification-pushbullet':
+    'Vendos tokenin e aksesit në API-n e Pushbullet për të marrë atje njoftime për ngjarjet e zgjedhura. Nëse e ruan fushën bosh, tokeni aktual mbetet i pandryshuar.',
+  'lumen.help.detail.you-notification-pushover':
+    'Vendos tokenin 30-karakterësh të aplikacionit Pushover dhe çelësin e përdoruesit ose të grupit. Pastaj zgjidh tingullin e njoftimit dhe ngjarjet për të cilat do njoftime.',
+  'lumen.help.detail.you-notification-webpush':
+    'Regjistro këtë shfletues përmes HTTPS dhe zgjidh cilat ngjarje të dërgojnë njoftime push në shfletuesin e kompjuterit ose të pajisjes celulare.',
+  'lumen.help.detail.you-linked-accounts':
+    'Shfaq mënyrat e lidhura të hyrjes: me fjalëkalim lokal, përmes një serveri mediatik ose me OpenID. Nëse shkëput një ofrues, nuk mund të hysh më përmes tij.',
+  'lumen.help.detail.you-link-media-server':
+    'Lidh llogarinë tënde të Plex, Jellyfin ose Emby me llogarinë ekzistuese të SeerrNG, që të hysh në të njëjtin profil me secilën mënyrë hyrjeje.',
+  'lumen.help.detail.you-link-identity-provider':
+    'Lidh një ofrues OpenID Connect të konfiguruar në këtë server, që të mund të hysh përmes SSO.',
+  'lumen.help.detail.you-tracking-accounts':
+    'Lidh Trakt, AniList ose Simkl për të përmirësuar zbulimin e titujve dhe sinkronizimin e listës së shikimit. Opsioni «Lejo shkrimin» i lejon SeerrNG të përditësojë në atë shërbim statusin e shikimit dhe të listës.',
+  'lumen.help.detail.you-music-player':
+    'Përcakton se cili aplikacion muzike hapet kur shtyp «Luaj» te një titull muzikor. Nuk mund ta ndryshosh nëse e ka caktuar administratori.',
+  'lumen.help.detail.you-music-previews':
+    'Kur opsioni është aktiv, kartat e këngëve luajnë fragmente audio 30-sekondëshe drejtpërdrejt në kartë. Kur është joaktiv, luajtja ndalet dhe opsioni për të dëgjuar fragmentet fshihet.',
+  'lumen.help.detail.you-password':
+    'Vendos ose ndryshon fjalëkalimin lokal. Kërkon të paktën 8 karaktere. Ndryshimi i fjalëkalimit revokon të gjithë tokenët aktivë të klientëve.',
+  'lumen.help.detail.you-client-tokens':
+    'Krijon tokenë personalë API me leje të kufizuara (deri në 10 aktivë). Çdo token shfaqet vetëm një herë, kur krijohet, dhe skadon automatikisht.',
+  'lumen.help.detail.you-saved-client-tokens':
+    'Liston tokenët aktivë të klientëve, lejet e tyre dhe datat e skadimit. Revokimi i një tokeni e shkëput menjëherë klientin përkatës.',
+  'lumen.help.detail.you-permissions-view':
+    'Listë vetëm për lexim e lejeve që i janë dhënë llogarisë sate. Vetëm administratorët ose menaxherët e përdoruesve mund t’i ndryshojnë lejet.',
+  'lumen.help.detail.you-maturity-controls':
+    'Përcakton klasifikimin maksimal të lejuar sipas moshës për shfletimin dhe kërkesat për filma e seri televizive në llogarinë tënde. Titujt pa klasifikim të përshtatshëm fshihen.',
+  'lumen.help.detail.you-media-server-info':
+    'Tregon se cili server mediash është konfiguruar për hyrjen në llogari dhe lidhjet e luajtjes.',
+  'lumen.help.summary.account-current-password':
+    'Verifiko fjalëkalimin lokal aktual para se ta ndryshosh.',
+  'lumen.help.detail.account-current-password':
+    'Kërkohet nëse llogaria ka tashmë një fjalëkalim lokal. Lëre bosh kur vendos një fjalëkalim lokal për herë të parë.',
+  'lumen.help.summary.account-new-password':
+    'Të paktën 8 karaktere; i bën të pavlefshëm tokenët ekzistues të klientëve.',
+  'lumen.help.detail.account-new-password':
+    'Shkruaj një fjalëkalim të ri lokal me të paktën 8 karaktere. Ruajtja e tij i bën menjëherë të pavlefshëm të gjithë tokenët aktivë të klientëve.',
+  'lumen.help.summary.account-confirm-password':
+    'Shkruaje sërish fjalëkalimin e ri për t’u siguruar se nuk ka gabime shtypi.',
+  'lumen.help.detail.account-confirm-password':
+    'Duhet të përputhet saktësisht me fushën «Fjalëkalimi i ri» që të aktivizohet butoni «Ruaj fjalëkalimin».',
+  'lumen.help.summary.external-list-url':
+    'URL-ja publike e një liste për t’u parë në IMDb ose e një rafti në Goodreads.',
+  'lumen.help.detail.external-list-url':
+    'Ngjit URL-në e një liste publike për t’u parë ose të një burimi RSS. Lista kontrollohet çdo ditë dhe për titujt që përputhen bëhen kërkesa sipas kuotave dhe lejeve të tua të zakonshme.',
+  'lumen.help.summary.external-list-token':
+    'Token personal API për Hardcover (të paktën 16 karaktere).',
+  'lumen.help.detail.external-list-token':
+    'Merr çelësin API te hardcover.app/account/api. Përdoret vetëm për të sinkronizuar raftin «Dua të lexoj».',
+  'lumen.help.summary.book-section-add':
+    'Zgjidh një rresht librash ose librash audio për ta shtuar te Zbulo.',
+  'lumen.help.detail.book-section-add':
+    'Shton raftin e zgjedhur në listën e seksioneve të faqes kryesore të Zbulo derisa të ruash ndryshimet.',
+  'lumen.help.summary.book-section-row':
+    'Shfaqe ose fshihe te Zbulo, ose ndrysho renditjen.',
+  'lumen.help.detail.book-section-row':
+    'Hiq shenjën te «Shfaq në faqen kryesore» për ta fshehur raftin nga Zbulo pa e hequr nga konfigurimi.',
+  'lumen.help.summary.card-title-kind':
+    'Shfaq titujt gjithmonë ose vetëm kur kalon kursori sipër apo karta merr fokusin.',
+  'lumen.help.detail.card-title-kind':
+    'Në kompjuter, opsioni «Kur kalon kursori sipër ose karta merr fokusin nga tastiera» i mban posterët pa tituj të dukshëm gjatë gjithë kohës; «Gjithmonë» e shfaq titullin poshtë çdo karte. Në pajisjet me ekran me prekje, titujt shfaqen gjithmonë.',
+  'lumen.help.summary.theme-preset':
+    'Zbato në llogarinë tënde një paletë ngjyrash të paracaktuar.',
+  'lumen.help.detail.theme-preset':
+    'Kur zbaton një paletë të paracaktuar, ngjyrat e saj ruhen në llogarinë tënde pa zëvendësuar ngjyrat që ke caktuar vetë.',
+  'lumen.help.summary.theme-color':
+    'Vlerë ngjyre në format heksadecimal (#rrggbb); lëre bosh për vlerën e parazgjedhur.',
+  'lumen.help.detail.theme-color':
+    'Shkruaj një ngjyrë në format heksadecimal me 6 shifra, si #2950e0. Zbraze fushën dhe ruaj për të përdorur ngjyrën e paletës aktive ose ngjyrën e parazgjedhur të temës.',
+  'lumen.help.summary.theme-json':
+    'Objekt JSON që lidh emrat e variablave CSS me vlera heksadecimale ose numerike.',
+  'lumen.help.detail.theme-json':
+    'Cilësime të avancuara për personalizimin e temës së llogarisë. Hiq një çelës nga objekti JSON për të rikthyer vlerën e tij të parazgjedhur.',
+  'lumen.help.summary.telegram-chat-id':
+    'ID numerike e bisedës së një përdoruesi ose grupi në Telegram.',
+  'lumen.help.detail.telegram-chat-id':
+    'Fillo fillimisht një bisedë me botin, pastaj shkruaj ID-në numerike të bisedës (mund ta marrësh, për shembull, nga @userinfobot). Kjo ID kërkohet për të aktivizuar njoftimet në Telegram.',
+  'lumen.help.summary.telegram-topic-id':
+    'ID numerike opsionale e fillit të një teme në forum.',
+  'lumen.help.detail.telegram-topic-id':
+    'Shkruaj numrin e temës për t’i dërguar mesazhet e Telegram në një temë të caktuar të një supergrupi me forum.',
+  'lumen.help.summary.telegram-silent':
+    'Dërgo mesazhe në Telegram pa tingull njoftimi.',
+  'lumen.help.detail.telegram-silent':
+    'Kur ky opsion është aktiv, njoftimet mbërrijnë pa tingull në Telegram. Kur është joaktiv, Telegram luan tingullin tënd të zakonshëm të njoftimeve.',
+  'lumen.help.summary.pushbullet-remove':
+    'Fshi tokenin e ruajtur dhe çaktivizo njoftimet për ngjarjet në Pushbullet.',
+  'lumen.help.detail.pushbullet-remove':
+    'Nëse e shënon këtë opsion dhe ruan ndryshimet, tokeni i ruajtur i Pushbullet fshihet dhe çaktivizohen të gjitha njoftimet e Pushbullet për ngjarjet.',
+  'lumen.help.summary.pushover-app-token':
+    'Token API i aplikacionit Pushover me 30 karaktere.',
+  'lumen.help.detail.pushover-app-token':
+    'Krijo një aplikacion në Pushover dhe ngjit tokenin e tij me 30 karaktere. Për të aktivizuar Pushover, duhet të japësh edhe çelësin e përdoruesit ose të grupit.',
+  'lumen.help.summary.pushover-user-key':
+    'Çelës me 30 karaktere i përdoruesit ose i grupit marrës në Pushover.',
+  'lumen.help.detail.pushover-user-key':
+    'E gjen në panelin tënd të Pushover. Pas ruajtjes, lëre fushën bosh për të mbajtur çelësin ekzistues.',
+  'lumen.help.summary.pushover-remove':
+    'Fshi çelësat e Pushover dhe çaktivizo të gjitha ngjarjet e Pushover.',
+  'lumen.help.detail.pushover-remove':
+    'Kur shënon këtë opsion dhe ruan ndryshimet, fshihen të dyja kredencialet e ruajtura të Pushover dhe çaktivizohen të gjitha njoftimet e tij.',
+  'lumen.help.summary.pushover-sound':
+    'Tingulli i njoftimit që luan aplikacioni Pushover.',
+  'lumen.help.detail.pushover-sound':
+    'Për të ngarkuar tingujt e disponueshëm, duhet të kesh ruajtur një token aplikacioni për Pushover. Opsioni «Sipas pajisjes» përdor cilësimin e Pushover në telefonin tënd.',
+  'lumen.help.summary.link-media-username':
+    'Emri yt i përdoruesit në serverin e lidhur të mediave.',
+  'lumen.help.detail.link-media-username':
+    'Shkruaj emrin e përdoruesit në Jellyfin ose Emby që dëshiron të lidhësh me këtë llogari të SeerrNG.',
+  'lumen.help.summary.link-media-password':
+    'Fjalëkalimi i llogarisë në serverin e mediave.',
+  'lumen.help.detail.link-media-password':
+    'Dërgohet vetëm një herë për të verifikuar që llogaria të përket dhe për ta lidhur atë. Nuk ruhet kurrë si tekst i pakriptuar.',
+  'lumen.help.summary.client-token-name':
+    'Emër që të ndihmon të dallosh se cili aplikacion ose skript e përdor këtë token.',
+  'lumen.help.detail.client-token-name':
+    'Përdoret vetëm si etiketë te «Tokenët e tu», që të dish cilin token të revokosh më vonë. Deri në 80 karaktere.',
+  'lumen.help.summary.client-token-access':
+    'Kufizo pikat fundore të API-së që mund të thërrasë ky token.',
+  'lumen.help.detail.client-token-access':
+    '«Zbulo dhe kërko» lejon shfletimin dhe dërgimin e kërkesave. «Vetëm zbulo» lejon vetëm leximin. «Vetëm kërko» kufizon shfletimin.',
+  'lumen.help.summary.client-token-expiry':
+    'Numri i ditëve deri në skadimin e tokenit.',
+  'lumen.help.detail.client-token-expiry':
+    'Zgjidh 1, 7, 30 ose 90 ditë. Ndryshimi i fjalëkalimit revokon menjëherë të gjithë tokenët aktivë, pavarësisht afatit të skadimit.',
+  'lumen.help.detail.admin-application-title':
+    'Shfaqet në shiritin e navigimit, në titujt e faqeve në shfletues dhe në email-e. Nuk mund të lihet bosh.',
+  'lumen.help.detail.admin-application-url':
+    'Përdoret për të krijuar lidhjet e ftesave, të rivendosjes së fjalëkalimit dhe të njoftimeve (për shembull, https://requests.example.com).',
+  'lumen.help.detail.admin-youtube-url':
+    'URL bazë opsionale për një ndërfaqe Invidious ose një ndërfaqe YouTube që e pret vetë. SeerrNG shton automatikisht ID-të e videove.',
+  'lumen.help.detail.admin-default-interface':
+    '«SeerrNG i plotë» hap ndërfaqen klasike. «Lumen i integruar» e ofron Lumen në të njëjtën portë. «Lumen i pavarur» i ridrejton vizitorët te URL-ja e Lumen Companion.',
+  'lumen.help.summary.admin-companion-url':
+    'URL-ja publike ku strehohet ndërfaqja jote e pavarur e Lumen.',
+  'lumen.help.detail.admin-companion-url':
+    'Kërkohet kur «Ndërfaqja e parazgjedhur» është vendosur te «Lumen i pavarur». Vizitorët që përdorin ndërfaqen e parazgjedhur ridrejtohen këtu.',
+  'lumen.help.detail.admin-enforce-default-frontend':
+    'Kur aktivizohet, çdo vizitor ridrejtohet te ndërfaqja e parazgjedhur, edhe nëse shfletuesi ka ruajtur një preferencë. Kur çaktivizohet, secili mund të ndërrojë ndërfaqen.',
+  'lumen.help.detail.admin-lock-lumen-non-admins':
+    'Kur aktivizohet, vizitorët dhe anëtarët që nuk janë administratorë ridrejtohen te Lumen i integruar dhe lidhjet për «SeerrNG i plotë» fshihen. Administratorët mund ta hapin ende ndërfaqen klasike të SeerrNG.',
+  'lumen.help.detail.admin-other-users-availability':
+    '«Shfaq për të gjithë» i trajton të gjitha kopjet si të disponueshme. «Shëno të përbashkëtat» etiketon kërkesat e bëra nga të tjerët. «Fshih të përbashkëtat» tregon disponueshmërinë vetëm për kërkesat e tua të përfunduara.',
+  'lumen.help.detail.admin-cache-images':
+    'Kur aktivizohet, posterat dhe avatarët e TMDB ruhen në diskun e SeerrNG për t’i ngarkuar më shpejt dhe për të pakësuar kërkesat e jashtme. Kur çaktivizohet, imazhet merren drejtpërdrejt nga TMDB.',
+  'lumen.help.detail.admin-version-check':
+    'Kur aktivizohet, kontrollohen periodikisht versionet e publikuara në GitHub dhe administratorëve u shfaqen treguesit e përditësimeve. Kur çaktivizohet, nuk bëhen kontrolle për përditësime.',
+  'lumen.help.detail.admin-local-login':
+    'Kur aktivizohet, përdoruesit mund të hyjnë me adresën lokale të email-it ose emrin lokal të përdoruesit dhe me fjalëkalimin e SeerrNG. Mbaj të paktën një mënyrë hyrjeje aktive që askush të mos mbetet pa qasje.',
+  'lumen.help.detail.admin-media-server-login':
+    'Kur aktivizohet, përdoruesit mund të hyjnë me kredencialet e Plex, Jellyfin ose Emby. Nëse e çaktivizon, përdoruesve u duhet një fjalëkalim lokal ose OpenID.',
+  'lumen.help.detail.admin-new-plex-login':
+    'Kur aktivizohet, një miku në serverin e mediave që plotëson kushtet i krijohet automatikisht një llogari në SeerrNG me lejet e parazgjedhura të përdoruesit herën e parë që hyn.',
+  'lumen.help.detail.admin-jellyfin-quick-connect':
+    'Kur aktivizohet, hyrja në Jellyfin bëhet vetëm me kode Quick Connect dhe nuk lejohet hyrja me emër përdoruesi dhe fjalëkalim. Kërkon që «Hyrja me serverin e mediave» të jetë aktive.',
+  'lumen.help.detail.admin-api-key':
+    'U jep skripteve dhe integrimeve të palëve të treta qasje të plotë në API në nivel serveri. Gjenerimi i një çelësi të ri e bën të pavlefshëm menjëherë çelësin e mëparshëm.',
+  'lumen.help.detail.admin-spotify-client-id':
+    'Krijo një aplikacion në developer.spotify.com dhe ngjit këtu ID-në e klientit, që anëtarët të mund të importojnë lista publike dëgjimi dhe albume publike nga Spotify.',
+  'lumen.help.detail.admin-spotify-client-secret':
+    'Ruhet i kriptuar në server dhe nuk shfaqet më pasi ruhet. Lëre bosh për të mbajtur sekretin ekzistues.',
+  'lumen.help.summary.admin-spotify-remove-secret':
+    'Fshi sekretin e ruajtur të klientit Spotify dhe çaktivizo importet nga Spotify.',
+  'lumen.help.detail.admin-spotify-remove-secret':
+    'Kur shënon këtë opsion dhe ruan ndryshimet, sekreti i ruajtur i klientit Spotify fshihet menjëherë.',
+  'lumen.help.detail.admin-download-path-mappings':
+    'Varg JSON me {serviceType, serviceId?, remoteRoot, localRoot}. Lidh shtigjet në distancë të shërbimeve *arr me pikat e montimit vetëm për lexim brenda SeerrNG, që skedarët të mund të shkarkohen.',
+  'lumen.help.detail.admin-lumen-signin-server':
+    'Zëvendëson emrin e zbuluar të produktit të serverit të mediave ose etiketën e personalizuar që shfaqet te butonat e hyrjes, treguesit e gjendjes dhe lidhjet e Companion në Lumen.',
+  'lumen.help.detail.admin-lumen-login-full-seerr':
+    'Aktiv si parazgjedhje. Çaktivizoje kur anëtarët duhet të përdorin vetëm Lumen, për shembull kur Lumen funksionon si ndërfaqe shoqëruese më vete dhe opsioni «Mbaji në Lumen përdoruesit që nuk janë administratorë» nuk është i disponueshëm. Administratorët mund ta hapin ende SeerrNG të plotë nga menyja e Lumen.',
+  'lumen.help.summary.admin-lumen-login-style':
+    'Zgjidh mes butonave për ofruesit e hyrjes dhe shfaqjes së menjëhershme të formularit të hyrjes.',
+  'lumen.help.detail.admin-lumen-login-style':
+    '«Butonat» shfaq butonat e ofruesve dhe mban mend mënyrën e fundit të hyrjes për secilën pajisje. «Formulari» shfaq menjëherë fushat e emrit të përdoruesit dhe të fjalëkalimit për Jellyfin ose Emby.',
+  'lumen.help.summary.admin-lumen-seerr-url':
+    'URL-ja publike që hapet nga lidhjet «SeerrNG i plotë» në Lumen.',
+  'lumen.help.detail.admin-lumen-seerr-url':
+    'Plotësojeni kur Lumen më vete hostohet veçmas, që lidhjet «SeerrNG i plotë» të çojnë te URL-ja e instancës kryesore të SeerrNG.',
+  'lumen.help.summary.admin-lumen-audiobookshelf-url':
+    'URL-ja publike që hapin butonat «Dëgjo në Audiobookshelf».',
+  'lumen.help.detail.admin-lumen-audiobookshelf-url':
+    'Lëreni bosh për të përdorur URL-në e jashtme të konfiguruar te Administrimi > Audiobookshelf.',
+  'lumen.help.summary.admin-lumen-kavita-url':
+    'URL-ja publike që hapin butonat «Lexo në Kavita».',
+  'lumen.help.detail.admin-lumen-kavita-url':
+    'Lëreni bosh për të përdorur URL-në e jashtme të ruajtur në faqen e lidhjes me Kavita.',
+  'lumen.help.summary.admin-lumen-branding-name':
+    'Titulli që shfaqet pranë logos dhe në skedat e shfletuesit.',
+  'lumen.help.detail.admin-lumen-branding-name':
+    'Zëvendëson emrin SeerrNG në kryet dhe titujt e faqeve të Lumen. Zbrazeni fushën për të shfaqur vetëm logon.',
+  'lumen.help.summary.admin-lumen-branding-logo':
+    'URL-ja ose imazhi i ngarkuar për logon e personalizuar në krye (deri në 2 MB).',
+  'lumen.help.detail.admin-lumen-branding-logo':
+    'Ngarkoni skedarë PNG, JPEG ose WebP në hapësirën e shkrueshme të Lumen, ose përdorni një URL HTTPS apo një skedar të montuar te /branding/.',
+  'lumen.help.summary.admin-lumen-branding-icon':
+    'URL-ja ose imazhi i ngarkuar për ikonën e personalizuar të skedës së shfletuesit (deri në 2 MB).',
+  'lumen.help.detail.admin-lumen-branding-icon':
+    'Ikonë katrore PNG, JPEG, WebP ose SVG që përdoret në skedën e shfletuesit në të gjithë Lumen.',
+  'lumen.help.summary.admin-lumen-branding-shape':
+    'Forma që përcakton si pritet logoja në krye.',
+  'lumen.help.detail.admin-lumen-branding-shape':
+    '«Katror me cepa të rrumbullakosur» dhe «Rreth» i presin logot katrore në formë embleme; «Siç u ngarkua» i ruan pa prerje logot me tekst që janë transparente ose të gjera.',
+  'lumen.help.summary.admin-lumen-branding-preview':
+    'Parapamje në kohë reale e logos në menunë e navigimit.',
+  'lumen.help.detail.admin-lumen-branding-preview':
+    'Përditësohet menjëherë kur ndryshoni emrin, logon ose formën e logos, pa pasur nevojë t’i ruani ndryshimet.',
+  'lumen.help.summary.admin-lumen-music-app':
+    'Lejon anëtarët të hapin këngë dhe albume në këtë aplikacion muzikor.',
+  'lumen.help.detail.admin-lumen-music-app':
+    'Çaktivizimi i një aplikacioni e fsheh atë nga alternativat e anëtarëve te Ti > Luajtja. Nëse çaktivizohen të gjitha aplikacionet, butonat «Luaj» fshihen dhe për këngët mbeten vetëm fragmentet paraprake.',
+  'lumen.help.summary.admin-lumen-music-default':
+    'Aplikacioni muzikor i parazgjedhur për anëtarët që nuk kanë zgjedhur një të tillë.',
+  'lumen.help.detail.admin-lumen-music-default':
+    'Mund të zgjidhen vetëm aplikacionet e aktivizuara më sipër. Në mungesë të një zgjedhjeje, anëtarët përdorin automatikisht këtë aplikacion.',
+  'lumen.help.detail.admin-4k-requests':
+    'Kur aktivizohet, mundëson në gjithë instancën kërkesat për filma dhe seri në 4K, si dhe gjurmimin e tyre veçmas. Kur çaktivizohet, opsionet 4K fshihen kudo. Gjithsesi, kërkohet një shërbim Radarr/Sonarr për 4K.',
+  'lumen.help.detail.admin-partial-requests':
+    'Kur aktivizohet, anëtarët mund të zgjedhin sezone ose episode të veçanta në kërkesat për seri. Kur çaktivizohet, mund të kërkojnë vetëm seri të plota.',
+  'lumen.help.detail.admin-special-episodes':
+    'Kur aktivizohet, episodet speciale të sezonit 0 përfshihen te zgjedhja e sezoneve për kërkesat e serive. Kur çaktivizohet, sezoni 0 nuk shfaqet në kërkesa.',
+  'lumen.help.detail.admin-track-episode-availability':
+    'Kur aktivizohet, gjurmon në Sonarr dhe në serverët e medias nëse ka skedar për secilin episod. Gjurmimi në Sonarr kërkon TheTVDB si burim të metadatave për të përputhur numrat e episodeve.',
+  'lumen.help.detail.admin-tv-watch-gate-global':
+    'Kur aktivizohet, përdoruesit që nuk përjashtohen nga ky rregull duhet të mbarojnë sezonin e rregullt paraardhës përpara se të kërkojnë sezone të mëvonshme. Kur çaktivizohet, secila llogari mund të kërkojë që rregulli të zbatohet për të.',
+  'lumen.help.detail.admin-person-bulk-requests':
+    'Kur aktivizohet, në faqet e aktorëve dhe regjisorëve shfaqet një mundësi për të kërkuar disa filma njëherësh (kërkesat dërgohen në grupe prej 100). Kur çaktivizohet, filmat duhen kërkuar një nga një.',
+  'lumen.help.summary.admin-quota-type':
+    'Zgjidhni kategorinë e medias për të parë ose ruajtur kuotën e saj të parazgjedhur.',
+  'lumen.help.detail.admin-quota-type':
+    'Kur ndryshoni kategorinë, formulari shfaq cilësimet e saj. Butoni «Ruaj kuotën e parazgjedhur» ruan VETËM kuotën për llojin e medias që është zgjedhur.',
+  'lumen.help.summary.admin-quota-limit':
+    'Numri maksimal i kërkesave që lejohen gjatë periudhës (0 = pa kufi).',
+  'lumen.help.detail.admin-quota-limit':
+    'Zbatohet për përdoruesit pa kuotë të personalizuar. Vendosni 0 për kërkesa pa kufi. Maksimumi është 10 000 për kuotën e parazgjedhur dhe 100 000 për kuotën individuale.',
+  'lumen.help.summary.admin-quota-days':
+    'Periudha rrëshqitëse, në ditë, për kufirin e kërkesave (0 = gjithë koha).',
+  'lumen.help.detail.admin-quota-days':
+    'Kur kufiri i kërkesave është më i madh se 0, vlera 0 numëron të gjitha kërkesat që nga fillimi, ndërsa një vlerë pozitive numëron vetëm kërkesat e N ditëve të fundit.',
+  'lumen.help.detail.admin-age-gate-default':
+    'Kur aktivizohet, llogaritë pa cilësim të posaçëm nuk kanë qasje te përmbajtja «Për të rritur» ose te titujt mbi kufirin e klasifikimit sipas moshës. Kur çaktivizohet, llogaritë e reja nuk kanë kufizime si parazgjedhje. Administratorët përjashtohen gjithmonë.',
+  'lumen.help.detail.admin-age-gate-country':
+    'Kodi ISO me dy shkronja i shtetit (p.sh. US, GB, CA), klasifikimet sipas moshës të të cilit përdoren për të filtruar përmbajtjen për llogaritë me kufizime.',
+  'lumen.help.summary.admin-age-gate-movie-max':
+    'Klasifikimi më i lartë sipas moshës për filmat që llogaritë me kufizime mund të shfletojnë ose të kërkojnë.',
+  'lumen.help.detail.admin-age-gate-movie-max':
+    'Titujt mbi këtë kufi ose pa klasifikim të njohur në shtetin e zgjedhur për klasifikimet u fshihen llogarive me kufizime.',
+  'lumen.help.summary.admin-age-gate-tv-max':
+    'Klasifikimi më i lartë sipas moshës për seritë që llogaritë me kufizime mund të shfletojnë ose të kërkojnë.',
+  'lumen.help.detail.admin-age-gate-tv-max':
+    'Serveri bllokon për llogaritë me kufizime seritë mbi këtë kufi ose pa klasifikim në shtetin e zgjedhur për klasifikimet.',
+  'lumen.help.detail.admin-include-adult':
+    'Kur aktivizohet, rezultatet që TMDB i shënon si për të rritur shfaqen në kërkim dhe te Zbulo për përdoruesit pa kufizime. Kur çaktivizohet, këto rezultate fshihen në gjithë instancën.',
+  'lumen.help.detail.admin-category-adult':
+    'Kërkon një shërbim Whisparr v3 të konfiguruar dhe lejen «Për të rritur» të dhënë shprehimisht për secilin përdorues. Llogaritë me kufizime nuk e shohin kurrë përmbajtjen «Për të rritur».',
+  'lumen.help.summary.admin-category-sports':
+    'Lejon zbulimin e transmetimeve sportive drejtpërdrejt, udhëzuesin e Tunerr dhe kërkesat në Sportarr.',
+  'lumen.help.detail.admin-category-sports':
+    'Shfaq seksionin Sporte në menunë e navigimit dhe aktivizon procesin e kërkesave për sporte përmes Sportarr / Tunerr.',
+  'lumen.help.summary.managed-user-age-gate':
+    'Cakto një kufizim moshe për këtë llogari, në vend të kufizimit të instancës.',
+  'lumen.help.detail.managed-user-age-gate':
+    'Përdor parazgjedhjen e serverit ndjek cilësimet te Administrimi > Klasifikimi sipas moshës; Me kufizime bllokon përmbajtjen për publik të pjekur ose për të rritur; Pa kufizime lejon qasje në të gjithë katalogun, në varësi të lejes «Për të rritur».',
+  'lumen.help.summary.managed-user-indexer-details':
+    'Përcakto nëse ky përdorues i sheh emrat e indeksuesve të Prowlarr në rezultatet e kërkimit.',
+  'lumen.help.detail.managed-user-indexer-details':
+    'Kërkon që hollësitë e indeksuesve të jenë aktivizuar globalisht te cilësimet e Prowlarr. Zgjedhja ruhet menjëherë.',
+  'lumen.help.summary.managed-user-request-dest':
+    'Kufizo se te cilat shërbime Radarr/Sonarr dërgohen kërkesat e këtij përdoruesi.',
+  'lumen.help.detail.managed-user-request-dest':
+    'Zgjidh një ose më shumë destinacione ose mos zgjidh asnjë për të përdorur përzgjedhjen e parazgjedhur të serverit dhe rregullat e përjashtimit.',
+  'lumen.help.summary.managed-user-quota-limit':
+    'Numri maksimal i kërkesave për këtë përdorues dhe kategori (bosh = parazgjedhja e serverit).',
+  'lumen.help.detail.managed-user-quota-limit':
+    'Lëri bosh të dyja fushat, Kufiri dhe Ditët, për të përdorur parazgjedhjen e instancës nga Kufijtë e kërkesave. Vendos 0 te Kufiri për të mos pasur kufi.',
+  'lumen.help.summary.managed-user-quota-days':
+    'Periudha lëvizëse, në ditë, për llogaritjen e kuotës së këtij përdoruesi (0 = gjithë koha).',
+  'lumen.help.detail.managed-user-quota-days':
+    'Për të ndryshuar periudhën, duhet të caktosh edhe kufirin e kërkesave. Lëri të dyja fushat bosh për të përdorur kuotën e parazgjedhur të serverit.',
+  'lumen.help.detail.admin-csrf-protection':
+    'Kur aktivizohet, përdor tokenë CSRF për të bllokuar kërkesat nga faqe të tjera që ndryshojnë gjendjen. Kërkon HTTPS që kukit të transmetohen siç duhet. Çaktivizimi dobëson mbrojtjen ndaj CSRF.',
+  'lumen.help.detail.admin-force-ipv4':
+    'Kur aktivizohet, provon adresat IPv4 para atyre IPv6 për lidhjet dalëse. E dobishme kur kontejnerët Docker nuk kanë rrugëzim funksional IPv6.',
+  'lumen.help.detail.admin-trust-proxy':
+    'Kur aktivizohet, lexon adresën IP të klientit nga kokat X-Forwarded-* të një proksi të vetëm të besuar të kundërt. Mbaje të çaktivizuar kur shërbimi është i ekspozuar drejtpërdrejt, pa proksi.',
+  'lumen.help.detail.admin-restrict-admin-signin':
+    'Kur aktivizohet, bllokon hyrjen e administratorëve nga jashtë rrjeteve të lejuara për administratorët. Nëse përdor një proksi të kundërt, aktivizo «Besoji proksit të kundërt» dhe filtro vlerat e X-Forwarded-For.',
+  'lumen.help.detail.admin-allowed-admin-networks':
+    'Deri në 100 adresa IPv4/IPv6 ose intervale CIDR (një për rresht) nga të cilat lejohen hyrjet e administratorëve kur kufizimi sipas rrjetit është aktiv.',
+  'lumen.help.detail.admin-dns-cache-settings':
+    'Kur aktivizohet, ruan në memorien e përkohshme rezultatet e kërkimeve DNS sipas vlerave minimale dhe maksimale të TTL më poshtë. Çaktivizoje kur diagnostikon probleme me adresa IP të vjetruara ose që ndryshojnë në LAN.',
+  'lumen.help.detail.admin-api-timeout':
+    'Sa sekonda pret SeerrNG përgjigje nga API-të e jashtme para se ta ndërpresë kërkesën (0 çaktivizon afatin e pritjes). Një vlerë shumë e ulët mund të shkaktojë probleme të herëpashershme me metadatat.',
+  'lumen.help.detail.admin-outbound-proxy':
+    'Kur aktivizohet, kalon të gjitha kërkesat dalëse HTTP/HTTPS të SeerrNG drejt shërbimeve përmes hostit dhe portës së proksit të konfiguruar. Nuk trajton lidhjet hyrëse HTTPS.',
+  'lumen.help.detail.admin-proxy-password':
+    'Fjalëkalim opsional për proksit dalës HTTP/HTTPS që kërkojnë autentikim. Pas ruajtjes, lëre fushën bosh për të mbajtur fjalëkalimin e ruajtur.',
+  'lumen.help.detail.admin-proxy-bypass':
+    'Emra hostesh ose nëndomene me karakter zëvendësues (për shembull *.local), të ndara me presje, ku lidhja bëhet drejtpërdrejt, pa kaluar përmes proksit dalës.',
+  'lumen.help.detail.admin-https-tls':
+    'Çaktivizuar përdor vetëm HTTP; Vetënënshkruar krijon një certifikatë lokale për portën HTTPS; Me certifikatë të ofruar përdor shtigjet që ke dhënë për certifikatën PEM dhe çelësin. Ndryshimet në cilësimet e dëgjimit kërkojnë rinisje.',
+  'lumen.help.summary.network-dns-min-ttl':
+    'Koha minimale, në sekonda, për ruajtjen e një regjistrimi DNS në memorien e përkohshme (përveçse kur DNS përcakton një kohë më të gjatë).',
+  'lumen.help.detail.network-dns-min-ttl':
+    'Kufi minimal opsional, në sekonda, për ruajtjen e regjistrimeve DNS në memorien e përkohshme. Vendos 0 ose lëre bosh për të përdorur trajtimin e parazgjedhur të TTL.',
+  'lumen.help.summary.network-dns-max-ttl':
+    'Koha maksimale, në sekonda, për ruajtjen e një përgjigjeje DNS në memorien e përkohshme.',
+  'lumen.help.detail.network-dns-max-ttl':
+    'Kufizon sa gjatë mbahen rezultatet DNS në memorien e përkohshme para se të bëhet një kërkim i ri. E dobishme kur adresat IP në LAN ose të kontejnerëve ndryshojnë.',
+  'lumen.help.summary.network-proxy-host':
+    'Emri i hostit ose adresa IP e proksit dalës HTTP/HTTPS.',
+  'lumen.help.detail.network-proxy-host':
+    'E detyrueshme kur proksi dalës është aktiv. Mos përfshi http://, përveçse kur konfigurimi i proksit pret vetëm një emër hosti ose adresë IP.',
+  'lumen.help.summary.network-proxy-port': 'Porta TCP e serverit proksi dalës.',
+  'lumen.help.detail.network-proxy-port':
+    'Portat standarde të proksit përfshijnë 8080, 3128 dhe 8888.',
+  'lumen.help.summary.network-proxy-ssl':
+    'Lidhu me vetë serverin proksi përmes TLS/HTTPS.',
+  'lumen.help.detail.network-proxy-ssl':
+    'Aktivizoje vetëm nëse proksi pranon drejtpërdrejt lidhje të enkriptuara TLS.',
+  'lumen.help.summary.network-proxy-user':
+    'Emri i përdoruesit për proksit dalës që kërkojnë autentikim.',
+  'lumen.help.detail.network-proxy-user':
+    'Opsional, përveçse kur proksi kërkon autentikim Basic.',
+  'lumen.help.summary.network-proxy-clear-password':
+    'Hiq fjalëkalimin e ruajtur të proksit dalës kur të ruash ndryshimet.',
+  'lumen.help.detail.network-proxy-clear-password':
+    'Shëno këtë kuti dhe ruaj ndryshimet për të fshirë fjalëkalimin e ruajtur të proksit. Kur kutia është e shënuar, fusha e fjalëkalimit është e çaktivizuar.',
+  'lumen.help.summary.network-proxy-bypass-local':
+    'Mos përdor proksin dalës për adresat loopback dhe adresat private të LAN-it.',
+  'lumen.help.detail.network-proxy-bypass-local':
+    'Mban të drejtpërdrejta kërkesat lokale nga Docker, LAN-i dhe adresat loopback drejt Radarr, Sonarr, Plex dhe Prowlarr.',
+  'lumen.help.summary.network-tls-port':
+    'Porta TCP ku shërbimi i integruar HTTPS i SeerrNG pret lidhje.',
+  'lumen.help.detail.network-tls-port':
+    'Duhet të jetë ndryshe nga porta HTTP (parazgjedhja: 5056). Ndryshimi i kësaj porte kërkon rinisjen e SeerrNG.',
+  'lumen.help.summary.network-tls-hostnames':
+    'Emrat e hosteve dhe adresat IP të përfshira si SAN në certifikatën e vetënënshkruar.',
+  'lumen.help.detail.network-tls-hostnames':
+    'Emrat DNS dhe adresat IP, të ndara me presje (parazgjedhja: localhost,127.0.0.1,::1), që shfletuesit i pranojnë kur verifikojnë certifikatën e gjeneruar.',
+  'lumen.help.summary.network-tls-cert-file':
+    'Shtegu te skedari PEM i certifikatës, siç shihet nga procesi SeerrNG.',
+  'lumen.help.detail.network-tls-cert-file':
+    'Skedari duhet të jetë i lexueshëm nga kontejneri ose procesi SeerrNG kur për HTTPS-në e integruar zgjidhet opsioni «Certifikatë e dhënë».',
+  'lumen.help.summary.network-tls-key-file':
+    'Shtegu te çelësi privat i pakriptuar, siç shihet nga procesi SeerrNG.',
+  'lumen.help.detail.network-tls-key-file':
+    'Çelësi duhet të përputhet me skedarin e certifikatës dhe të mbetet i lexueshëm vetëm nga përdoruesi i SeerrNG.',
+  'lumen.help.summary.network-tls-ca-file':
+    'Shteg opsional te skedari PEM i zinxhirit të certifikatave të ndërmjetme CA.',
+  'lumen.help.detail.network-tls-ca-file':
+    'Nevojitet vetëm nëse klientët kërkojnë që certifikatat e ndërmjetme të dërgohen bashkë me certifikatën që ke dhënë.',
+  'lumen.help.summary.network-tls-cert-notice':
+    'Shfaq gjurmën SHA-256 të certifikatës në faqet e hyrjes.',
+  'lumen.help.detail.network-tls-cert-notice':
+    'I ndihmon anëtarët e familjes të verifikojnë gjatë hyrjes gjurmën e certifikatës së vetënënshkruar ose të lëshuar nga një CA private.',
+  'lumen.help.summary.network-tls-redirect-http':
+    'Ridrejton automatikisht trafikun HTTP të pakriptuar te porta HTTPS.',
+  'lumen.help.detail.network-tls-redirect-http':
+    'Ruaji cilësimet dhe provo HTTPS-në para se ta aktivizosh këtë opsion. Nëse HTTPS nuk funksionon, ndërfaqja mund të mos hapet më në shfletues.',
+  'lumen.help.summary.network-tls-allow-http-auth':
+    'Lejo që shfletuesi të përdorë cookie-t e sesionit të autentikuar përmes HTTP-së së pakriptuar.',
+  'lumen.help.detail.network-tls-allow-http-auth':
+    'Është më e sigurt ta lësh të çaktivizuar. Aktivizoje vetëm në rrjete lokale të izoluara ku klientët nuk mund të verifikojnë TLS, sepse cookie-t e sesionit mund të përgjohen përmes HTTP-së.',
+  'lumen.help.summary.network-tls-http-ack':
+    'Konfirmo se e pranon rrezikun e përdorimit të cookie-ve të hyrjes përmes HTTP-së së pakriptuar.',
+  'lumen.help.detail.network-tls-http-ack':
+    'Ky konfirmim kërkohet kur aktivizohet «Lejo sesionet e autentikuara të shfletuesit përmes HTTP-së» dhe HTTPS-ja e integruar është e çaktivizuar.',
+  'lumen.help.summary.connection-host-name':
+    'Emër i shkurtër e i dallueshëm që shfaqet në menutë e përzgjedhjes së hostit për shërbimet.',
+  'lumen.help.detail.connection-host-name':
+    'Zgjidh një emër që njihet lehtë, si Unraid Box ose Docker Host (deri në 64 karaktere; mund të ruash deri në 16 hoste).',
+  'lumen.help.summary.connection-host-address':
+    'Emër hosti ose adresë IP, pa skemë dhe pa portë.',
+  'lumen.help.detail.connection-host-address':
+    'Fut vetëm emrin e hostit ose adresën IP (p.sh. 192.168.1.20 ose media-server). Kur zgjedh një host të ruajtur, plotësohet fusha «Emri i hostit» në formularët e shërbimeve.',
+  'lumen.help.summary.saved-connection-host':
+    'Plotëso automatikisht fushën «Emri i hostit» nga lista e hosteve të lidhjes.',
+  'lumen.help.detail.saved-connection-host':
+    'Kur zgjedh një host të ruajtur, emri i tij kopjohet në formularin më poshtë. Hostet e ruajtura mund t’i menaxhosh te /admin/connection-hosts.',
+  'lumen.help.summary.discovery-trakt-client-id':
+    'ID-ja e klientit të aplikacionit në API-në e Trakt për lidhjen e listës së titujve për t’u parë dhe historikut të shikimit.',
+  'lumen.help.detail.discovery-trakt-client-id':
+    'Regjistro një aplikacion te trakt.tv/oauth/applications që përdoruesit të mund ta lidhin Trakt te «Llogaritë e lidhura».',
+  'lumen.help.summary.discovery-anilist-client-id':
+    'ID-ja e klientit OAuth të AniList për sinkronizimin e listave të animeve.',
+  'lumen.help.detail.discovery-anilist-client-id':
+    'Krijo një klient OAuth te cilësimet për zhvillues të AniList, që përdoruesit të mund t’i japin autorizim AniList te «Llogaritë e lidhura».',
+  'lumen.help.summary.discovery-anilist-client-secret':
+    'Çelësi sekret i klientit OAuth të AniList (fshihet nga pamja pas ruajtjes).',
+  'lumen.help.detail.discovery-anilist-client-secret':
+    'Kërkohet bashkë me ID-në e klientit për shkëmbimin e tokenëve OAuth të AniList. Pas ruajtjes, lëre fushën bosh për ta mbajtur vlerën e ruajtur.',
+  'lumen.help.summary.discovery-simkl-client-id':
+    'ID-ja e klientit për API-në e Simkl, për gjurmimin e shikimeve me PIN.',
+  'lumen.help.detail.discovery-simkl-client-id':
+    'Krijo një aplikacion te simkl.com/settings/developer që përdoruesit të mund t’i lidhin llogaritë e Simkl me PIN.',
+  'lumen.help.summary.discovery-mdblist-api-key':
+    'Çelësi i API-së së MDBList për serverin, për vlerësime të përzgjedhura dhe pasurimin e listave.',
+  'lumen.help.detail.discovery-mdblist-api-key':
+    'Gjenero një çelës API te preferencat e llogarisë në MDBList. Pas ruajtjes, lëre fushën bosh për ta mbajtur çelësin e ruajtur.',
+  'lumen.help.summary.discovery-region-discover':
+    'Filtri i parazgjedhur sipas shtetit për rreshtat te «Zbulo», nëse përdoruesit nuk e ndryshojnë.',
+  'lumen.help.detail.discovery-region-discover':
+    'Lëre te «Çdo rajon» që rezultatet te «Zbulo» të mos kufizohen sipas shtetit të publikimit.',
+  'lumen.help.summary.discovery-region-streaming':
+    'Shteti i parazgjedhur për ofruesit e transmetimit dhe disponueshmërinë e titujve në platformat e tyre.',
+  'lumen.help.detail.discovery-region-streaming':
+    'Përcakton se në cilët katalogë të platformave të transmetimit kontrollohen disponueshmëria dhe abonimet e përdoruesve, nëse nuk është zgjedhur një shtet tjetër për përdoruesin.',
+  'lumen.help.summary.discovery-language-discover':
+    'Filtri i parazgjedhur te «Zbulo» sipas gjuhës origjinale të folur.',
+  'lumen.help.detail.discovery-language-discover':
+    'Lëre te «Çdo gjuhë» për të shfaqur tituj në të gjitha gjuhët origjinale.',
+  'lumen.help.summary.discovery-language-blocklist':
+    'Gjuha që përdoret kur kontrollohen etiketat dhe zhanret për shtimin automatik në listën e bllokimit.',
+  'lumen.help.detail.discovery-language-blocklist':
+    'Nuk varet nga gjuha e «Zbulo». Përcakton se cilët emra etiketash e zhanresh nga TMDB dhe cilat rezultate të kontrollit shqyrtohen nga detyrat e listës së bllokimit.',
+  'lumen.help.summary.discovery-hide-available':
+    'Fshih nga rreshtat e seksionit Zbulo titujt që gjenden tashmë në biblioteka.',
+  'lumen.help.detail.discovery-hide-available':
+    'Zbatohet në të gjithë serverin për seksionin Zbulo. Titujt e disponueshëm vazhdojnë të shfaqen në rezultatet e kërkimit.',
+  'lumen.help.summary.discovery-hide-blocklisted':
+    'Fshih titujt e bllokuar në seksionin Zbulo edhe për menaxherët e listës së bllokimit.',
+  'lumen.help.detail.discovery-hide-blocklisted':
+    'Kur ky opsion është joaktiv, përdoruesit me lejen «Menaxho listën e bllokimit» mund t’i shohin ende titujt e bllokuar në seksionin Zbulo.',
+  'lumen.help.summary.discovery-blocklist-keywords':
+    'ID-të e fjalëve kyçe të TMDB, të ndara me presje, që detyrat automatike i shtojnë në listën e bllokimit.',
+  'lumen.help.detail.discovery-blocklist-keywords':
+    'Deri në 100 ID numerike të fjalëve kyçe të TMDB. Përdor «Gjej fjalët kyçe» më poshtë për të kërkuar ID-të sipas emrit.',
+  'lumen.help.summary.discovery-blocklist-pages':
+    'Numri i faqeve të rezultateve të TMDB që kontrollohen për çdo etiketë ose zhanër (0–250).',
+  'lumen.help.detail.discovery-blocklist-pages':
+    'Një numër më i lartë i lejon detyrës «Përpuno rregullat e listës së bllokimit» të bllokojë tituj edhe nga faqet më të thella të katalogut, por kërkon më shumë thirrje API (parazgjedhja: 50).',
+  'lumen.help.summary.streaming-policy-enabled':
+    'Zbato rregulla automatike për miratimin, lënien në pritje ose refuzimin e kërkesave, sipas abonimeve në shërbimet e transmetimit.',
+  'lumen.help.detail.streaming-policy-enabled':
+    'Kur ky opsion është joaktiv, abonimet në shërbimet e transmetimit shfaqen vetëm për informacion dhe nuk i bllokojnë apo ndryshojnë kërkesat.',
+  'lumen.help.summary.streaming-policy-when':
+    'Kushti që kontrollohet në bazë të abonimeve të ruajtura të përdoruesit që bën kërkesën.',
+  'lumen.help.detail.streaming-policy-when':
+    'Zbaton veprimin për kërkesën të zgjedhur më poshtë kur filmi ose seria e kërkuar përputhet me kushtin «I disponueshëm» ose «I padisponueshëm» në shërbimet e zgjedhura nga përdoruesi.',
+  'lumen.help.summary.streaming-policy-action':
+    'Veprimi që kryhet kur plotësohet kushti i transmetimit.',
+  'lumen.help.detail.streaming-policy-action':
+    '«Refuzo» e bllokon kërkesën dhe shfaq mesazhin tënd; «Kërko miratim» e lë në pritje; «Mirato» e miraton automatikisht.',
+  'lumen.help.summary.streaming-policy-rejection':
+    'Mesazhi që u shfaqet përdoruesve kur një kërkesë refuzohet sipas këtij rregulli.',
+  'lumen.help.detail.streaming-policy-rejection':
+    'Shpjegim me tekst të thjeshtë (deri në 1 000 karaktere) që u tregon anëtarëve pse u refuzua kërkesa.',
+  'lumen.help.summary.streaming-policy-override':
+    'Lejo përdorues të caktuar ose menaxherët e kërkesave të anashkalojnë këtë rregull.',
+  'lumen.help.detail.streaming-policy-override':
+    'Kur ky opsion është aktiv, kërkesat me lejen përkatëse mund të vazhdojnë edhe nëse refuzohen nga rregulli i transmetimit.',
+  'lumen.help.summary.identity-pack-ack':
+    'Konfirmo publikimin e përputhjeve të ndara për të gjithë përdoruesit e këtij serveri.',
+  'lumen.help.detail.identity-pack-ack':
+    'Ky konfirmim kërkohet sepse paketat e ndara zbatohen menjëherë për të gjithë përdoruesit (përputhjet personale të titujve kanë ende përparësi).',
+  'lumen.help.summary.metadata-tv-provider':
+    'Burimi kryesor i metadatave për faqet dhe sezonet e serive televizive.',
+  'lumen.help.detail.metadata-tv-provider':
+    'TMDB përdor The Movie Database. Nëse aktivizon gjurmimin e disponueshmërisë për çdo episod me Sonarr, duhet të përdorësh TheTVDB. Bëj një provë pas ndryshimit.',
+  'lumen.help.summary.metadata-anime-provider':
+    'Burimi kryesor i metadatave për seritë dhe episodet anime.',
+  'lumen.help.detail.metadata-anime-provider':
+    'Zgjidh TMDB ose TheTVDB për numërtimin e sezoneve dhe episodeve anime.',
+  'lumen.help.summary.metadata-caa-concurrent':
+    'Numri maksimal i kërkesave të njëkohshme drejtuar Cover Art Archive (1–5).',
+  'lumen.help.detail.metadata-caa-concurrent':
+    'Mbaje numrin të ulët (1–2) që MusicBrainz / Cover Art Archive të mos kufizojnë ritmin e kërkesave.',
+  'lumen.help.summary.metadata-caa-rps':
+    'Numri total i kërkesave të lejuara për sekondë drejt Cover Art Archive (1–50).',
+  'lumen.help.detail.metadata-caa-rps':
+    'Përfshin edhe çdo hap të verifikuar të ridrejtimit te serverët e Internet Archive.',
+  'lumen.help.detail.admin-metadata-books':
+    'Kode ISO me tri shkronja, të ndara me presje (për shembull eng, fre, ger; deri në 50). Lëre bosh për të lejuar çdo gjuhë.',
+  'lumen.help.summary.metadata-cred-comicvine':
+    'Çelës API falas i ComicVine për zbulimin dhe kërkimin e komikëve.',
+  'lumen.help.detail.metadata-cred-comicvine':
+    'Regjistrohu në comicvine.gamespot.com/api. Pas ruajtjes, lëre fushën bosh për të mbajtur çelësin e ruajtur.',
+  'lumen.help.summary.metadata-cred-metron':
+    'Token opsional i Metron që shërben si alternativë për gjetjen e përputhjeve të komikëve.',
+  'lumen.help.detail.metadata-cred-metron':
+    'Përdoret kur kërkimi në ComicVine nuk gjen asnjë përputhje. Kërkon një llogari në Metron.',
+  'lumen.help.summary.metadata-cred-google-books':
+    'Çelës API i Google Books për kërkime publike të revistave dhe librave.',
+  'lumen.help.detail.metadata-cred-google-books':
+    'Krijo një çelës për Books API në Google Cloud Console për ta përdorur me LazyLibrarian për zbulimin e revistave.',
+  'lumen.help.summary.metadata-cred-youtube':
+    'Çelës i Google YouTube Data API v3 për importimin e listave publike të luajtjes nga YouTube.',
+  'lumen.help.detail.metadata-cred-youtube':
+    'Nevojitet për të identifikuar pjesët në listat e luajtjes të YouTube. Nuk nevojitet nëse përdor vetëm lidhje për video promovuese.',
+  'lumen.help.summary.metadata-cred-remove':
+    'Shëno kutinë dhe ruaj ndryshimet për të fshirë këtë kredencial të ruajtur për metadatat.',
+  'lumen.help.detail.metadata-cred-remove':
+    'Kur kutia është e shënuar, nuk mund të vendosësh një çelës zëvendësues. Kur ruan ndryshimet, çelësi sekret i ruajtur fshihet.',
+  'lumen.help.detail.admin-swipe':
+    'Kur opsioni është aktiv, kartat me rekomandime të seksionit Rrëshqit janë të arritshme nga menyja e Lumen. Kur është joaktiv, Rrëshqit fshihet për të gjithë anëtarët.',
+  'lumen.help.summary.ai-swipe-provider':
+    'Shërbimi i IA-së që rendit kartat te Rrëshqit dhe shpjegon rekomandimet.',
+  'lumen.help.detail.ai-swipe-provider':
+    'Kur është çaktivizuar, kartat shfaqen sipas rendit të katalogut, pa thirrje drejt shërbimeve të jashtme të IA-së. Me Anthropic ose një server të përputhshëm me OpenAI, titujt, shënimet për preferencat dhe historiku i rrëshqitjeve dërgohen për të përcaktuar rendin e kartave.',
+  'lumen.help.summary.ai-swipe-model':
+    'Identifikuesi i modelit që kërkon ofruesi i IA-së.',
+  'lumen.help.detail.ai-swipe-model':
+    'Kur zgjidhni Anthropic, plotësohet automatikisht modeli i parazgjedhur Claude, duke zëvendësuar çdo model të futur më parë. Për Ollama ose LM Studio, shkruani etiketën e modelit të shkarkuar.',
+  'lumen.help.summary.ai-swipe-base-url':
+    'URL-ja bazë e API-së për OpenAI ose për serverë lokalë të përputhshëm.',
+  'lumen.help.detail.ai-swipe-base-url':
+    'Shembull: https://api.openai.com/v1 ose http://ollama:11434/v1. Nuk merret parasysh kur përdoret Anthropic.',
+  'lumen.help.summary.ai-swipe-effort':
+    'Përcakton nivelin e arsyetimit që i kërkohet modelit të IA-së.',
+  'lumen.help.detail.ai-swipe-effort':
+    'Një nivel më i lartë mund t’i përmirësojë rekomandimet, por shton kohën e pritjes dhe koston e tokenëve për çdo grup kartash te Rrëshqit.',
+  'lumen.help.summary.ai-swipe-api-key':
+    'Çelësi sekret i API-së për Anthropic ose për ofrues të largët të OpenAI.',
+  'lumen.help.detail.ai-swipe-api-key':
+    'Opsional për serverët lokalë (si Ollama) që nuk kërkojnë autentikim. Pas ruajtjes, lëreni fushën bosh për ta mbajtur çelësin.',
+  'lumen.help.summary.ai-swipe-clear-key':
+    'Fshij çelësin e ruajtur të API-së së IA-së për Zbulo kur të ruhen ndryshimet.',
+  'lumen.help.detail.ai-swipe-clear-key':
+    'Heq çelësin e ruajtur nga konfigurimi i serverit. Çaktivizimi i ofruesit të IA-së nuk e fshin çelësin nëse nuk shënoni këtë kuti.',
+  'lumen.help.detail.admin-recognition':
+    'Kur aktivizohet, përdoruesit mund të ndajnë pamje ekrani, URL dhe ISBN për të gjetur dhe kërkuar tituj. Çaktivizimi ndalon identifikimin e titujve te Ndaj për të kërkuar.',
+  'lumen.help.summary.recognition-local-ocr':
+    'Nxirr tekstin nga pamjet e ngarkuara të ekranit me Tesseract në serverin lokal.',
+  'lumen.help.detail.recognition-local-ocr':
+    'Kur aktivizohet, njohja e tekstit kryhet në serverin SeerrNG pa i dërguar imazhet te ndonjë shërbim i palëve të treta që përdor IA.',
+  'lumen.help.summary.recognition-vision-provider':
+    'Model opsional i jashtëm i IA-së për pamjet e ekranit që lexohen me vështirësi.',
+  'lumen.help.detail.recognition-vision-provider':
+    'Kur është çaktivizuar, përdoret vetëm OCR-ja lokale. E rëndësishme: kur ndryshoni ofruesin e njohjes së imazheve, kutia e pëlqimit për dërgimin e imazheve të ngarkuara çshënohet automatikisht derisa ta rikonfirmoni pëlqimin.',
+  'lumen.help.summary.recognition-vision-base-url':
+    'URL-ja bazë e një serveri për njohjen e imazheve, të përputhshëm me OpenAI.',
+  'lumen.help.detail.recognition-vision-base-url':
+    'E rëndësishme: ndryshimi i URL-së bazë çshënon automatikisht kutinë e pëlqimit për dërgimin e imazheve të ngarkuara, ndaj adresat e reja kërkojnë miratim të shprehur përsëri.',
+  'lumen.help.summary.recognition-vision-model':
+    'ID-ja e modelit që mund të përpunojë imazhe (për shembull, claude-sonnet ose gpt-4o).',
+  'lumen.help.detail.recognition-vision-model':
+    'Modeli duhet të pranojë imazhe si hyrje te ofruesi i zgjedhur.',
+  'lumen.help.summary.recognition-vision-api-key':
+    'Çelësi sekret i API-së për ofruesin e njohjes së imazheve.',
+  'lumen.help.detail.recognition-vision-api-key':
+    'Ruhet në mënyrë të sigurt në server dhe nuk shfaqet më pas ruajtjes.',
+  'lumen.help.summary.recognition-vision-clear-key':
+    'Fshij çelësin e ruajtur të API-së për njohjen e imazheve kur të ruhen ndryshimet.',
+  'lumen.help.detail.recognition-vision-clear-key':
+    'Fshin çelësin e ruajtur të API-së për njohjen e imazheve kur ruhen ndryshimet.',
+  'lumen.help.summary.recognition-external-consent':
+    'Kërkohet pëlqim i shprehur para se imazhet e përdoruesve t’i dërgohen IA-së.',
+  'lumen.help.detail.recognition-external-consent':
+    'Pamjet e ngarkuara të ekranit mbeten në serverin lokal nëse nuk shënoni këtë kuti. Ndryshimi i ofruesit të njohjes së imazheve ose i URL-së bazë e çshënon automatikisht kutinë.',
+  'lumen.help.summary.recognition-max-image':
+    'Madhësia maksimale e ngarkimit për çdo pamje ekrani, në MiB (0,0625–20 MiB).',
+  'lumen.help.detail.recognition-max-image':
+    'Kufijtë më të lartë lejojnë ngarkimin e pamjeve të pakompresuara të ekranit (parazgjedhja: 6 MiB), por kërkojnë më shumë memorie gjatë ngarkimit.',
+  'lumen.help.summary.override-service':
+    'Shërbimi *arr i destinacionit ku zbatohet ky rregull zëvendësimi.',
+  'lumen.help.detail.override-service':
+    'Kur ndryshoni llojin e shërbimit, hiqen kushtet e papërputhshme dhe merren profilet e cilësisë, dosjet rrënjë dhe etiketat e shërbimit të zgjedhur.',
+  'lumen.help.summary.override-condition':
+    'Filtër opsional: duhet të plotësohen të gjitha kushtet e përcaktuara.',
+  'lumen.help.detail.override-condition':
+    'Futni ID numerike ose kode të ndara me presje, ose përdorni «Gjej kushtet sipas emrit» më poshtë për të përzgjedhur apo hequr automatikisht vlerat.',
+  'lumen.help.summary.override-setting':
+    'Vlera që zbatohet për kërkesat që plotësojnë kushtet, në vend të vlerës së parazgjedhur të shërbimit.',
+  'lumen.help.detail.override-setting':
+    'Zëvendëson profilin, dosjen rrënjë ose etiketat e parazgjedhura të shërbimit të destinacionit kur plotësohen të gjitha kushtet e rregullit.',
+  'lumen.help.summary.override-tag':
+    'Shtoje automatikisht këtë etiketë te kërkesat që plotësojnë kushtet.',
+  'lumen.help.detail.override-tag':
+    'Shton ose heq ID-në e kësaj etikete të shërbimit në listën e ID-ve të etiketave që cakton rregulli.',
+  'lumen.help.summary.notify-enabled':
+    'Aktivizoni ose çaktivizoni këtë kanal njoftimesh për të gjithë serverin.',
+  'lumen.help.detail.notify-enabled':
+    'Kur kanali është i çaktivizuar, nuk dërgohen njoftime përmes tij dhe, kur ka opsione individuale për përdoruesit, ato fshihen.',
+  'lumen.help.summary.notify-embed-poster':
+    'Përfshi posterin e titullit në njoftimet që e mbështesin.',
+  'lumen.help.detail.notify-embed-poster':
+    'Kur çaktivizohet, njoftimet dërgohen vetëm si tekst. Disa kanale (si Apprise) nuk shfaqin postera brenda njoftimeve.',
+  'lumen.help.summary.notify-field-default':
+    'Cilësim i lidhjes ose i mesazhit për këtë kanal.',
+  'lumen.help.detail.notify-field-default':
+    'Vlerat konfidenciale të ruajtura (hosti SMTP, emri i përdoruesit SMTP, tokenët dhe çelësat sekretë të nënshkrimit) shfaqen bosh kur faqja ringarkohet. Përdor «Pastro» për të fshirë një vlerë të ruajtur.',
+  'lumen.help.summary.notify-email-encryption':
+    'Mënyra e përdorimit të TLS gjatë lidhjes me serverin e postës SMTP.',
+  'lumen.help.detail.notify-email-encryption':
+    '«Automatike» përdor STARTTLS nëse serveri e ofron; «TLS i nënkuptuar» përdor SMTPS (porta 465); «Kërko STARTTLS» nuk lejon dërgimin pa enkriptim; «Asnjë» përdor SMTP pa enkriptim.',
+  'lumen.help.summary.notify-email-switch':
+    'Cilësime opsionale për formatimin dhe dërgimin e email-eve nga serveri.',
+  'lumen.help.detail.notify-email-switch':
+    '«Kërko email-in e përdoruesit» kërkon që marrësit të kenë adresë të vlefshme; «Lejo certifikata të vetënënshkruara» lejon certifikata private SMTP; «Logoja publike» fsheh emrin e instancës.',
+  'lumen.help.summary.notify-webhook-variables':
+    'Zëvendëso {placeholders} në parametrat ose në shtegun e URL-së së webhook-ut.',
+  'lumen.help.detail.notify-webhook-variables':
+    'Kur aktivizohet, mund të përdorësh variabla të shabllonit si në URL-në e webhook-ut, ashtu edhe në përmbajtjen JSON.',
+  'lumen.help.summary.notify-discord-mentions':
+    'Përmend përdoruesit e Discord dhe rolin e njoftimeve për ngjarjet e zgjedhura.',
+  'lumen.help.detail.notify-discord-mentions':
+    'Kur çaktivizohet, mesazhet dërgohen pa përmendje me @; kur aktivizohet, përmenden roli i njoftimeve dhe përdoruesit sipas ID-ve të konfiguruara në Discord.',
+  'lumen.help.summary.notify-discord-user-locale':
+    'Kur është e mundur, dërgoji njoftimet në gjuhën e ndërfaqes së secilit marrës.',
+  'lumen.help.detail.notify-discord-user-locale':
+    'Nëse përdoruesi nuk ka zgjedhur një gjuhë tjetër, përdoret gjuha e kanalit.',
+  'lumen.help.summary.notify-slack-actions':
+    'Shto butonat interaktivë «Mirato» dhe «Refuzo» në njoftimet e Slack.',
+  'lumen.help.detail.notify-slack-actions':
+    'Kërkon ID-në e hapësirës së punës së aplikacionit Slack, çelësin sekret të nënshkrimit dhe lidhjet mes llogarive të përdoruesve në Slack dhe SeerrNG, që caktohen më poshtë.',
+  'lumen.help.summary.notify-auth-mode':
+    'Mënyra e autentikimit për dërgimin e kërkesave te ky server.',
+  'lumen.help.detail.notify-auth-mode':
+    '«Asnjë» dërgon kërkesa pa autentikim; «Emër përdoruesi dhe fjalëkalim» përdor autentikimin HTTP Basic; «Token aksesi» përdor një token të tipit Bearer.',
+  'lumen.help.summary.notify-ntfy-priority':
+    'Niveli i urgjencës për njoftimet e ntfy (nga 1 «Minimal» deri në 5 «Urgjent»).',
+  'lumen.help.detail.notify-ntfy-priority':
+    'Përcakton tingullin dhe dridhjen e telefonit, si dhe përparësinë e banderolës së njoftimit në aplikacionin ntfy (parazgjedhja: 3).',
+  'lumen.help.summary.notify-telegram-silent':
+    'Dërgo mesazhe në grup ose kanal pa sinjal zanor.',
+  'lumen.help.detail.notify-telegram-silent':
+    'Përdor parametrin disable_notification të Telegram për njoftimet e serverit.',
+  'lumen.help.summary.notify-pushover-sound':
+    'Tingulli i parazgjedhur për njoftimet që serveri dërgon përmes Pushover.',
+  'lumen.help.detail.notify-pushover-sound':
+    'Lista plotësohet pasi të ruash një token të vlefshëm API të aplikacionit Pushover.',
+  'lumen.help.summary.servarr-backend':
+    'Programi i serverit që trajton kërkesat për libra dhe libra audio.',
+  'lumen.help.detail.servarr-backend':
+    'Nuk mund ta ndryshosh kur redakton një shërbim ekzistues. Për të ndërruar programin, hiqe shërbimin dhe shtoje përsëri. Porta e parazgjedhur është 8787 për ChaptarrNG/Bindery ose 3000 për BookOrbit.',
+  'lumen.help.summary.servarr-book-format':
+    'Zgjidh nëse ky shërbim trajton libra elektronikë, libra audio ose të dyja formatet.',
+  'lumen.help.detail.servarr-book-format':
+    'ChaptarrNG/Readarr kërkon lidhje të veçanta për librat elektronikë dhe librat audio; Bindery/BookOrbit mbështet të dyja formatet. Ndryshimi zhbën përzgjedhjen e profilit dhe të dosjes.',
+  'lumen.help.summary.servarr-bookorbit-user':
+    'Emri opsional i përdoruesit në BookOrbit kur hyn me kredencialet e llogarisë.',
+  'lumen.help.detail.servarr-bookorbit-user':
+    'Lëre bosh nëse përdor një çelës API të BookOrbit në vend të emrit të përdoruesit dhe fjalëkalimit.',
+  'lumen.help.summary.servarr-conn-name':
+    'Emri që shfaqet në regjistrat e SeerrNG dhe në menutë e përzgjedhjes kur bëhen kërkesa.',
+  'lumen.help.detail.servarr-conn-name':
+    'U shfaqet përdoruesve me leje për të bërë kërkesa kur ka disa shërbime për të njëjtin lloj mediash.',
+  'lumen.help.summary.servarr-conn-hostname':
+    'Emri i hostit ose adresa IP (pa http:// dhe pa portë).',
+  'lumen.help.detail.servarr-conn-hostname':
+    'Për të plotësuar këtë fushë, mund të zgjedhësh edhe një host nga lidhjet e ruajtura më sipër.',
+  'lumen.help.summary.servarr-conn-port':
+    'Porta TCP ku ky shërbim pret lidhje.',
+  'lumen.help.detail.servarr-conn-port':
+    'Portat standarde të parazgjedhura: Radarr 7878, Sonarr 8989, Lidarr 8686, Readarr 8787, BookOrbit 3000, Mylar 8090, Kapowarr 5656.',
+  'lumen.help.summary.servarr-conn-base-url':
+    'Shteg bazë opsional i URL-së, nëse shërbimi ofrohet në një nënshteg pas një proxy të kundërt.',
+  'lumen.help.detail.servarr-conn-base-url':
+    'Për shembull, /radarr ose /sonarr. Lëre bosh nëse shërbimi ofrohet në shtegun rrënjë /.',
+  'lumen.help.summary.servarr-conn-external-url':
+    'URL opsionale për lidhjet «Hap në shërbim» që administratorët hapin në shfletues.',
+  'lumen.help.detail.servarr-conn-external-url':
+    'Përdoret vetëm për lidhjet që hapen me klikim; trafiku i API-së vazhdon të përdorë emrin e hostit, portën dhe shtegun bazë.',
+  'lumen.help.summary.servarr-conn-api-key':
+    'Çelësi API (ose fjalëkalimi apo çelësi i BookOrbit) nga cilësimet e shërbimit.',
+  'lumen.help.detail.servarr-conn-api-key':
+    'Nevojitet për të testuar dhe ruajtur lidhjet. Pas ruajtjes, për ta mbajtur çelësin, lëre fushën bosh ose kontrollo nëse aty shfaqet teksti «Çelësi i ruajtur».',
+  'lumen.help.summary.servarr-root-folder':
+    'Shtegu i dosjes ku shërbimi ruan shkarkimet.',
+  'lumen.help.detail.servarr-root-folder':
+    'E detyrueshme për Kapowarr, opsionale për Mylar.',
+  'lumen.help.summary.servarr-use-ssl':
+    'Lidhu me këtë shërbim përmes HTTPS në vend të HTTP.',
+  'lumen.help.detail.servarr-use-ssl':
+    'Aktivizoje vetëm nëse vetë porta e shërbimit pranon lidhje TLS/HTTPS.',
+  'lumen.help.summary.servarr-default':
+    'Caktoje si destinacionin e parazgjedhur për kërkesat e këtij lloji mediash.',
+  'lumen.help.detail.servarr-default':
+    'Kërkesat dërgohen automatikisht këtu, përveçse kur përdoruesi zgjedh një destinacion tjetër ose kur zbatohet një rregull që ndryshon destinacionin.',
+  'lumen.help.summary.servarr-4k':
+    'Caktoje këtë instancë vetëm për kërkesat 4K/2160p.',
+  'lumen.help.detail.servarr-4k':
+    'Dërgon këtu vetëm kërkesat 4K; nuk e aktivizon 4K në të gjithë aplikacionin (për këtë, përdor «Rregullat dhe parazgjedhjet e kërkesave»).',
+  'lumen.help.summary.servarr-sync':
+    'Sinkronizo disponueshmërinë e titujve në bibliotekë dhe në kërkesa me këtë shërbim.',
+  'lumen.help.detail.servarr-sync':
+    '«Sinkronizo disponueshmërinë» / «Aktivizo skanimin e bibliotekës» kontrollon periodikisht këtë shërbim për të përditësuar disponueshmërinë e titujve në SeerrNG.',
+  'lumen.help.summary.servarr-search':
+    'Përcakto nëse të kërkohet automatikisht në indeksues menjëherë pas miratimit.',
+  'lumen.help.detail.servarr-search':
+    'Me «Anashkalo kërkimin automatik», titujt e miratuar nuk kërkohen në *arr. Për shërbimet e koleksioneve, «Kërko pas miratimit» nis kërkimin sapo miratohet kërkesa.',
+  'lumen.help.summary.servarr-tag-requests':
+    'Krijo automatikisht etiketa për kërkuesin dhe shtoja titujve që dërgohen.',
+  'lumen.help.detail.servarr-tag-requests':
+    'Etiketon hyrjet e reja në Radarr/Sonarr/Lidarr/Whisparr me emrin e përdoruesit dhe ID-në e personit që bëri kërkesën.',
+  'lumen.help.summary.servarr-anime-only':
+    'Shfaqe butonin për këtë destinacion vetëm te titujt anime.',
+  'lumen.help.detail.servarr-anime-only':
+    'E dobishme për t’i dërguar filmat ose seritë anime në një instancë të dedikuar.',
+  'lumen.help.summary.servarr-sonarr-option':
+    'Parazgjedhjet e Sonarr për seritë e sapokërkuara.',
+  'lumen.help.detail.servarr-sonarr-option':
+    'Kur dërgohen seri të reja në Sonarr, cakton llojin e serisë, llojin e serisë anime, renditjen e sezoneve (zyrtare ose automatike) dhe mënyrën e monitorimit.',
+  'lumen.help.summary.servarr-season-folders':
+    'Organizo episodet e shkarkuara të serive në nëndosje sipas sezonit.',
+  'lumen.help.detail.servarr-season-folders':
+    'Kur krijohet një seri, ky cilësim zbatohet drejtpërdrejt te opsioni «Dosjet e sezoneve» në Sonarr.',
+  'lumen.help.summary.servarr-min-availability':
+    'Faza më e hershme e publikimit në të cilën Radarr e konsideron filmin të disponueshëm për shkarkim.',
+  'lumen.help.detail.servarr-min-availability':
+    '«I publikuar» pret publikimin për shikim në shtëpi; «Në kinema» merr kopje të filmuara në sallë; «I njoftuar» nis menjëherë monitorimin.',
+  'lumen.help.summary.servarr-queue-size':
+    'Numri maksimal i shkarkimeve aktive që lexohen nga radha e këtij shërbimi (parazgjedhja: 1000).',
+  'lumen.help.detail.servarr-queue-size':
+    'Kufizon numrin e shkarkimeve që kontrollohen në çdo skanim, që radhët e gjata të mos ngadalësojnë sinkronizimin e gjendjes.',
+  'lumen.help.summary.servarr-button-label':
+    'Tekst opsional për butonin «Kërko» të këtij serveri.',
+  'lumen.help.detail.servarr-button-label':
+    'I ndihmon anëtarët të dallojnë serverët Radarr/Sonarr nga njëri-tjetri (p.sh. «Anime 4K»).',
+  'lumen.help.summary.servarr-bindery-mappings':
+    'Hartë JSON që lidh ID-të numerike të përdoruesve në SeerrNG me ID-të e përdoruesve në Bindery.',
+  'lumen.help.detail.servarr-bindery-mappings':
+    'Lidh ID-në e çdo kërkuesi në SeerrNG me një ID përdoruesi në Bindery (për shembull {"2": "user_abc"}), që kërkesa t’i atribuohet përdoruesit përkatës.',
+  'lumen.help.summary.servarr-tested-option':
+    'Profili, dosja ose gjuha e shërbimit që ngarkohet pas testimit.',
+  'lumen.help.detail.servarr-tested-option':
+    'Kliko «Testo» më sipër për të rifreskuar nga serveri opsionet për profilin e cilësisë, dosjen rrënjë, profilin e metadatave dhe etiketat para se të ruash.',
+  'lumen.help.summary.request-service-enable':
+    'Aktivizo ose çaktivizo integrimin dhe kërkesat përmes këtij shërbimi.',
+  'lumen.help.detail.request-service-enable':
+    'Çaktivizimi ndalon kërkesat e reja dhe fsheh panelet e gjendjes për këtë ofrues.',
+  'lumen.help.summary.request-service-search-filter':
+    'Tekst opsional për filtrin përjashtues të kërkimeve në Soulseek.',
+  'lumen.help.detail.request-service-search-filter':
+    'Përjashton terma ose lloje skedarësh të padëshiruar nga kërkimet në slskdN (deri në 512 karaktere).',
+  'lumen.help.summary.url-conn-server-url':
+    'URL-ja bazë e plotë me HTTP ose HTTPS, duke përfshirë portën dhe çdo nënshteg.',
+  'lumen.help.detail.url-conn-server-url':
+    'Shembull: http://navidrome:4533 ose https://jellystat.example.com.',
+  'lumen.help.summary.url-conn-scan':
+    'Sinkronizo periodikisht disponueshmërinë e muzikës nga biblioteka e Navidrome.',
+  'lumen.help.detail.url-conn-scan':
+    'Kur ky opsion është i çaktivizuar, lidhjet ekzistuese të disponueshmërisë mbeten derisa të hiqen, por albumet e reja nuk skanohen automatikisht.',
+  'lumen.help.summary.reader-abs-library':
+    'Biblioteka e Audiobookshelf që skanohet për disponueshmërinë dhe lidhjet e luajtjes.',
+  'lumen.help.detail.reader-abs-library':
+    'Përdor «Testo lidhjen» për të ngarkuar listën e bibliotekave. Ndryshimi i emrit të hostit, portës, shtegut bazë, HTTPS ose çelësit API anulon përzgjedhjen e bibliotekës.',
+  'lumen.help.summary.reader-delivery-opds':
+    'Adresa e katalogut OPDS, vetëm për lexim, nxirret nga URL-ja bazë.',
+  'lumen.help.detail.reader-delivery-opds':
+    'Kopjoje adresën në aplikacione leximi (si KOReader ose PocketBook) që shfletojnë bibliotekën tënde përmes OPDS.',
+  'lumen.help.summary.reader-delivery-komga':
+    'Adresa e API-së vetëm për lexim, e përputhshme me Komga, nxirret nga Grimmory.',
+  'lumen.help.detail.reader-delivery-komga':
+    'Kopjoje adresën në aplikacionet e leximit të komikëve që mbështesin API-në e Komga.',
+  'lumen.help.summary.reader-delivery-preferred':
+    'Aplikacioni i parazgjedhur ku dërgohen librat elektronikë ose komikët.',
+  'lumen.help.detail.reader-delivery-preferred':
+    'Zgjidh Grimmory ose BookOrbit për t’i dërguar automatikisht titujt në raftin e aplikacionit të leximit.',
+  'lumen.help.summary.software-catalog-source':
+    'Baza kryesore e të dhënave për identifikimin e platformave dhe titujve të emuluar.',
+  'lumen.help.detail.software-catalog-source':
+    'QuestarrNG, ROMarrNG IGDB ose ROMarrNG DAT. Për të listuar dhe klasifikuar sistemet, duhet të ruash emrin e hostit të ROMarrNG.',
+  'lumen.help.summary.software-system-group':
+    'Klasifikoje këtë platformë të emuluar si Retro, Moderne ose E pacaktuar.',
+  'lumen.help.detail.software-system-group':
+    'Përcakton nëse lojërat e kësaj konsole shfaqen te «Programe retro» apo «Programe moderne», ose mbeten të fshehura kur platforma është e pacaktuar.',
+  'lumen.help.summary.software-platform-match':
+    'Cakto manualisht platformën e IGDB që i përkon këtij sistemi në ROMarrNG.',
+  'lumen.help.detail.software-platform-match':
+    'Lëre te «Automatike», përveç rasteve kur ROMarrNG e ka lidhur sistemin me ID-në e gabuar të konsolës në IGDB.',
+  'lumen.help.summary.software-steam-key':
+    'Çelësi i Steam Web API për të importuar lojërat që një përdorues zotëron në Steam.',
+  'lumen.help.detail.software-steam-key':
+    'Merr një çelës nga steamcommunity.com/dev/apikey për të aktivizuar përputhjen e lojërave me bibliotekën e Steam.',
+  'lumen.help.summary.tunerr-enable':
+    'Aktivizo marrjen e guidës së TV-së drejtpërdrejt dhe kërkesat për regjistrim përmes Tunerr.',
+  'lumen.help.detail.tunerr-enable':
+    'Kur çaktivizohet, rreshtat e guidës së TV-së drejtpërdrejt dhe veprimet e regjistrimit me Tunerr fshihen në të gjithë Lumen.',
+  'lumen.help.summary.tunerr-guide-window':
+    'Sa orë të programacionit të ardhshëm televiziv të sinkronizohen (6 deri në 336 orë).',
+  'lumen.help.detail.tunerr-guide-window':
+    'Sa më i gjatë intervali, aq më shumë ditë shfaqen në programacionin e TV-së drejtpërdrejt (maksimumi 14 ditë = 336 orë).',
+  'lumen.help.summary.download-client-type':
+    'Programi që përdor ky klient shkarkimi (ndryshimi i tij rivendos portën dhe heq fjalëkalimin e ruajtur).',
+  'lumen.help.detail.download-client-type':
+    'Kujdes: ndryshimi i llojit të klientit rikthen automatikisht portën e parazgjedhur të atij klienti dhe shënon për fshirje çdo fjalëkalim të ruajtur.',
+  'lumen.help.summary.download-client-live':
+    'Kontrollo periodikisht këtë klient për të shfaqur përqindjen e përfundimit të shkarkimeve në kohë reale.',
+  'lumen.help.detail.download-client-live':
+    'SeerrNG i përdor klientët e shkarkimit vetëm për të shfaqur shiritat e ecurisë së shkarkimeve aktive, jo për të nisur shkarkime.',
+  'lumen.help.summary.download-client-interval':
+    'Sa shpesh SeerrNG përditëson ecurinë e shkarkimeve aktive (1–60 sekonda).',
+  'lumen.help.detail.download-client-interval':
+    'Zbatohet për të gjithë klientët e aktivizuar të shkarkimit. Intervalet më të shkurtra i përditësojnë më shpejt shiritat e ecurisë, me pak më shumë kontrolle.',
+  'lumen.help.summary.prowlarr-connection-field':
+    'Adresa ku SeerrNG lidhet me Prowlarr: emri i hostit, porta dhe, sipas nevojës, shtegu bazë.',
+  'lumen.help.detail.prowlarr-connection-field':
+    'Përdor një adresë që vetë SeerrNG mund ta arrijë, si emri i një kontejneri ose një adresë në rrjetin lokal. Testo lidhjen para se ta ruash.',
+  'lumen.help.summary.prowlarr-search-rate':
+    'Numri i kërkimeve në indeksues që mund të bëjë çdo përdorues në minutë (1–60).',
+  'lumen.help.detail.prowlarr-search-rate':
+    'Zbatohet për të gjithë. Te «Kufijtë e kërkimit» mund të caktosh një kufi më të ulët për secilin indeksues.',
+  'lumen.help.summary.prowlarr-api-key':
+    'Çelësi API nga faqja Cilësimet > Të përgjithshme në Prowlarr.',
+  'lumen.help.detail.prowlarr-api-key':
+    'Çelësi i ruajtur nuk shfaqet më. Lëre fushën bosh për ta mbajtur.',
+  'lumen.help.summary.prowlarr-clear-api-key':
+    'Heq çelësin API të ruajtur për Prowlarr kur ruan ndryshimet.',
+  'lumen.help.detail.prowlarr-clear-api-key':
+    'Kërkimet përmes Prowlarr nuk funksionojnë derisa të ruhet një çelës i ri.',
+  'lumen.help.summary.prowlarr-use-ssl': 'Lidhu me Prowlarr përmes HTTPS.',
+  'lumen.help.detail.prowlarr-use-ssl':
+    'Aktivizoje vetëm nëse Prowlarr është i arritshëm përmes HTTPS në këtë adresë.',
+  'lumen.help.summary.prowlarr-show-details':
+    'Lejon që rezultatet e kërkimit të tregojnë se nga cili indeksues vjen secili publikim.',
+  'lumen.help.detail.prowlarr-show-details':
+    'Kur çaktivizohet, askush nuk i sheh emrat e indeksuesve. Kur aktivizohet, emrat shfaqen për të gjithë, përveç llogarive për të cilat janë fshehur te «Përdoruesit».',
+  'lumen.help.summary.prowlarr-category-ids':
+    'Numrat e kategorive të Prowlarr, të ndarë me presje, që dërgohen me kërkimet e këtij lloji.',
+  'lumen.help.detail.prowlarr-category-ids':
+    'Numrat i gjen më sipër, te «Kategoritë e disponueshme të Prowlarr». Lëre bosh për të kërkuar pa filtër kategorie.',
+  'lumen.help.summary.prowlarr-indexer-limit':
+    'Numri i kërkimeve në minutë për çdo përdorues në këtë indeksues (1–60).',
+  'lumen.help.detail.prowlarr-indexer-limit':
+    'Lëre bosh për të përdorur kufirin e përgjithshëm të kërkimeve për përdorues në minutë.',
+  'lumen.help.summary.media-server-discovered':
+    'Lidhjet që Plex.tv ka raportuar për serverët e tu Plex.',
+  'lumen.help.detail.media-server-discovered':
+    'Kur zgjedh një lidhje, emri i hostit, porta dhe cilësimi i HTTPS plotësohen më poshtë. Lidhjet e paarritshme nuk mund të zgjidhen. Përdor «Zbulo serverët Plex» për të rifreskuar listën.',
+  'lumen.help.summary.media-server-address':
+    'Adresa ku SeerrNG lidhet me serverin tënd të mediave.',
+  'lumen.help.detail.media-server-address':
+    'Përdor një adresë që SeerrNG mund ta arrijë vetë, si një adresë LAN ose emrin e kontejnerit. Ruaje lidhjen për ta zbatuar ndryshimin.',
+  'lumen.help.summary.media-server-external-url':
+    'Adresa publike që përdoret për të hapur serverin në shfletues.',
+  'lumen.help.detail.media-server-external-url':
+    'Përdoret për lidhjet që hapin serverin e mediave. Lëre bosh për të përdorur emrin e hostit më sipër.',
+  'lumen.help.summary.media-server-api-key':
+    'Çelës API i krijuar te cilësimet e administrimit të serverit të mediave.',
+  'lumen.help.detail.media-server-api-key':
+    'Çelësi i ruajtur nuk shfaqet më. Lëre fushën bosh për të mbajtur çelësin e ruajtur.',
+  'lumen.help.summary.media-server-password-reset':
+    'Faqe opsionale ku dërgohen përdoruesit kur harrojnë fjalëkalimin e Jellyfin.',
+  'lumen.help.detail.media-server-password-reset':
+    'Lëre bosh për të fshehur lidhjen për rivendosjen e fjalëkalimit në faqen e hyrjes.',
+  'lumen.help.summary.media-server-use-ssl': 'Lidhu me serverin përmes HTTPS.',
+  'lumen.help.detail.media-server-use-ssl':
+    'Aktivizoje vetëm nëse serveri përdor HTTPS në këtë adresë dhe portë.',
+  'lumen.help.summary.media-server-web-app':
+    'Adresë opsionale e aplikacionit ueb të Plex, që përdoret për lidhjet «Shiko në Plex».',
+  'lumen.help.detail.media-server-web-app':
+    'Lëre bosh për të përdorur https://app.plex.tv/desktop.',
+  'lumen.help.summary.media-server-analyze-playback':
+    'I kërkon Plex të analizojë një sezon të një serie kur dikush nis të shikojë një nga episodet e tij.',
+  'lumen.help.detail.media-server-analyze-playback':
+    'Përdoren vetëm bibliotekat aktive të serive. Për çdo sezon, kërkesa përsëritet jo më shumë se një herë në ditë. Pasi Plex e vendos në radhë, kërkesa nuk përsëritet për 30 ditë.',
+  'lumen.help.summary.media-server-bridge':
+    'U lejon përdoruesve të Jellyfin të hyjnë në SeerrNG drejtpërdrejt nga Jellyfin.',
+  'lumen.help.detail.media-server-bridge':
+    'Ndryshimi ruhet menjëherë. Çaktivizimi mbyll sesionet e hapura përmes urës. Që të funksionojë, Jellyfin duhet të jetë serveri aktiv i mediave dhe hyrja përmes serverit të mediave duhet të jetë e aktivizuar.',
+  'lumen.help.summary.media-library-row':
+    'Zgjidh cilat biblioteka skanon SeerrNG dhe si i lexon ato.',
+  'lumen.help.detail.media-library-row':
+    'Bibliotekat joaktive nuk skanohen, ndaj titujt e tyre nuk shfaqen si të disponueshëm. «Renditja e episodeve» përcakton nëse një bibliotekë serish përdor numërimin e TMDB apo të TVDB (me «Automatike» vendos SeerrNG). Me «Lloji i bibliotekës», një bibliotekë muzike ose librash në Plex mund të trajtohet si «Muzikë» ose «Libra audio».',
+  'lumen.help.summary.jobs-schedule-edit':
+    'Zgjidh një shpeshtësi të paracaktuar ose shkruaj një shprehje cron me 6 fusha.',
+  'lumen.help.detail.jobs-schedule-edit':
+    'Përdoret një shprehje cron me 6 fusha, ku fusha e parë është për sekondat (për shembull 0 */5 * * * *). Nisja manuale e një detyre nuk ia ndryshon kurrë orarin e ruajtur.',
+  'lumen.help.summary.managed-user-profile-field':
+    'Emri që shfaqet në llogarinë e këtij përdoruesi ose adresa e emailit që përdor për të hyrë.',
+  'lumen.help.detail.managed-user-profile-field':
+    'Ndryshimet ruhen drejtpërdrejt në profilin e llogarisë së përdoruesit në SeerrNG.',
+  'lumen.help.summary.managed-user-password':
+    'Cakto një fjalëkalim të ri lokal për SeerrNG (të paktën 8 karaktere).',
+  'lumen.help.detail.managed-user-password':
+    'I lejon këtij përdoruesi të hyjë në llogarinë lokale me adresën e emailit ose emrin e përdoruesit. Nuk ndryshon fjalëkalimet e Plex apo Jellyfin.',
+  'lumen.help.summary.download-setup-profile':
+    'Llojet e klientëve të shkarkimit që ofron ky hap i konfigurimit.',
+  'lumen.help.detail.download-setup-profile':
+    'Vetëm filtron listën «Lloji i klientit» gjatë konfigurimit. Nuk ndryshon klientët që ke ruajtur tashmë.',
+  'lumen.help.summary.setup-default-toggle':
+    'Zgjedhja fillestare ruhet kur përfundon këtë hap të konfigurimit.',
+  'lumen.help.detail.setup-default-toggle':
+    'Çdo zgjedhje mund ta ndryshosh më vonë te «Administrimi», në seksionin «Kërkesat dhe kategoritë» ose «Njerëzit dhe qasja».',
+  'lumen.permissions.fallbackHelp':
+    'Kur aktivizohet për një llogari, i jep asaj këtë të drejtë.',
+  'lumen.experience.visibilityDefaultHelp':
+    'Përcakton nëse anëtarët që përdorin këtë profil e shohin këtë element.',
+  'lumen.experience.visibilityAdminNote':
+    'Administratorët kanë gjithmonë qasje të plotë, përveçse kur përdorin pamjen paraprake të një profili.',
+  'lumen.experience.visibilityDefaultDetails':
+    '«Shfaqur» ua tregon këtë zonë anëtarëve që përdorin këtë profil. «Fshehur» e heq nga menutë e navigimit dhe faqet e Lumen, pa ndryshuar lejet në server.',
+  'lumen.helpTip.aria': 'Më shumë ndihmë',
+  'lumen.helpTip.detailsAria': 'Hollësi: {label}',
+  'lumen.helpTip.close': 'Mbyll ndihmën',
+  'lumen.helpTip.thisSetting': 'ky cilësim',
+  'lumen.experience.bulkPhoneSummary': 'Ndrysho profilet për disa persona',
+  'lumen.tvSettings.watchGateTitle': 'Kufizimi i shikimit',
+  'lumen.help.summary.admin-category-adult':
+    'Lejo zbulimin e skenave për të rritur dhe kërkesat përmes Whisparr v3.',
+  'lumen.experience.template.kids.name': 'Fëmijë',
+  'lumen.experience.template.kids.description':
+    'Filma deri në PG dhe seri deri në TV-PG, pa kërkesa për përmbajtje për të rritur, sporte apo programe, me menunë e profilit Simple.',
+  'lumen.experience.area.content': 'Përmbajtja dhe kërkesat',
+  'lumen.experience.content.help':
+    'Këtë kufizim e zbaton serveri. Anëtarët me këtë profil nuk mund të shohin apo të kërkojnë përmbajtje mbi këtë klasifikim.',
+  'lumen.experience.content.maxMovie': 'Klasifikimi maksimal për filmat',
+  'lumen.experience.content.maxMovieHelp':
+    'Merret parasysh edhe kufiri i moshës në server dhe kufiri personal për përmbajtjen. Zbatohet kufiri më i rreptë.',
+  'lumen.experience.content.maxTv': 'Klasifikimi maksimal për seritë',
+  'lumen.experience.content.maxTvHelp':
+    'Merret parasysh edhe kufiri i moshës në server dhe kufiri personal për përmbajtjen. Zbatohet kufiri më i rreptë.',
+  'lumen.experience.content.noLimit': 'Pa kufizim nga profili',
+  'lumen.experience.content.requestTypeHelp':
+    'Këtë kufizim e zbaton serveri. Nëse ky lloj kërkese është i bllokuar, anëtarët me këtë profil nuk mund të dërgojnë kërkesa të këtij lloji.',
+  'lumen.experience.content.allowed': 'Lejohet',
+  'lumen.experience.content.blocked': 'Bllokuar',
+  'lumen.experience.requestType.movie': 'Filma',
+  'lumen.experience.requestType.tv': 'Seri',
+  'lumen.experience.requestType.music': 'Muzikë',
+  'lumen.experience.requestType.book': 'Libra dhe libra audio',
+  'lumen.experience.requestType.comic': 'Komikë dhe manga',
+  'lumen.experience.requestType.magazine': 'Revista',
+  'lumen.experience.requestType.sports': 'Sporte',
+  'lumen.experience.requestType.adult': 'Përmbajtje për të rritur',
+  'lumen.experience.requestType.software': 'Lojëra dhe programe',
+  'lumen.experience.sourceInvite': 'Nga ftesa',
+  'lumen.settings.relatedLabel': 'Të lidhura:',
+  'lumen.adminSettings.musicAppsDetails':
+    'Aurral ofrohet vetëm nëse është konfiguruar një shërbim Aurral, ndërsa Hearth vetëm në telefona Android. Nëse nuk është aktiv asnjë aplikacion, butoni «Luaj» çaktivizohet, por fragmentet e këngëve mbeten të disponueshme.',
+  'lumen.adminSettings.musicAppsShortHelp':
+    'Zgjidh cilat aplikacione mund të përdorin anëtarët kur shtypin «Luaj» te muzika.',
+  'lumen.adminOverview.check.requestServices':
+    'Lidh shërbimet e kërkesave dhe programet e shkarkimit',
+  'lumen.adminOverview.check.usersPermissions':
+    'Menaxho përdoruesit dhe lejet e parazgjedhura',
+  'lumen.adminOverview.check.memberExperience':
+    'Konfiguro profilet e përvojës së anëtarëve',
+  'lumen.adminOverview.check.notifications': 'Konfiguro kanalet e njoftimeve',
+  'lumen.adminGeneral.quotas.helpDetails':
+    'Kufiri 0 lejon kërkesa pa kufi. Kur kufiri është më i madh se 0, vendosja e kuotës në 0 ditë bën që të numërohen të gjitha kërkesat, pavarësisht se kur janë bërë.',
+  'lumen.adminGeneral.quotas.shortHelp':
+    'Kuotat e parazgjedhura zbatohen për llogaritë pa kuotë individuale.',
+  'lumen.adminDiscovery.credentialsHeading': 'Kredencialet për zbulim',
+  'lumen.refusal.movie': 'Profili yt nuk të lejon të kërkosh filma.',
+  'lumen.refusal.tv': 'Profili yt nuk të lejon të kërkosh seri.',
+  'lumen.refusal.music': 'Profili yt nuk të lejon të kërkosh muzikë.',
+  'lumen.refusal.book':
+    'Profili yt nuk të lejon të kërkosh libra apo libra audio.',
+  'lumen.refusal.comic': 'Profili yt nuk të lejon të kërkosh komikë.',
+  'lumen.refusal.magazine': 'Profili yt nuk të lejon të kërkosh revista.',
+  'lumen.refusal.sports': 'Profili yt nuk të lejon të kërkosh sporte.',
+  'lumen.refusal.adult':
+    'Profili yt nuk të lejon të kërkosh përmbajtje për të rritur.',
+  'lumen.refusal.software':
+    'Profili yt nuk të lejon të kërkosh lojëra ose programe.',
+  'lumen.refusal.recordingRating':
+    'Klasifikimi sipas moshës i këtij regjistrimi e tejkalon kufirin e llogarisë sate ose nuk mund të verifikohej.',
+  'lumen.refusal.maturity':
+    'Ky titull e tejkalon kufirin e moshës për përdoruesin e zgjedhur ose nuk ka një klasifikim të njohur në SHBA.',
+  'lumen.metadata.hardcoverTrending': 'Në trend në Hardcover',
+  'lumen.metadata.help.hardcoverToken':
+    'Token opsional për API-n e Hardcover, që vlen për gjithë serverin dhe përdoret për rreshtat e librave dhe librave audio në trend. Lëre bosh për të përdorur rezultatet e filtruara nga Open Library.',
+  'lumen.metadata.field.hardcoverToken': 'Tokeni i API-së së Hardcover',
+  'lumen.metadata.removeSavedHardcoverToken':
+    'Hiq tokenin e ruajtur të API-së së Hardcover',
+  'lumen.metadata.saveHardcoverToken': 'Ruaj tokenin e Hardcover',
+  'lumen.metadata.hardcoverTokenSaved': 'Tokeni i API-së së Hardcover u ruajt.',
+  'lumen.metadata.hardcoverTokenSaveFailed':
+    'Tokeni i API-së së Hardcover nuk u ruajt.',
+  'lumen.admin.setting.downloadInbox':
+    'Shkarkimet e mbërritura në menunë e anëtarëve',
+  'lumen.admin.setting.experiencePreview': 'Parashiko përvojën e anëtarëve',
+  'lumen.experience.defaultPermissionsLink': 'Lejet e parazgjedhura ›',
+  'lumen.experience.permissionRequiredMissing':
+    'Kërkohet edhe leja «{permission}». Anëtarët e rinj nuk e kanë.',
+  'lumen.experience.permissionRequiredPresent':
+    'Kërkohet edhe leja «{permission}». Anëtarët e rinj e kanë.',
+  'lumen.experience.permissionRequiredUnknown':
+    'Kërkohet edhe leja «{permission}».',
+  'lumen.experience.preview.bannerDefaultPermissions':
+    'Po e sheh si {name} (me lejet e parazgjedhura të anëtarëve)',
+  'lumen.experience.preview.bannerUserPermissions':
+    'Po e sheh si {name} (me lejet e këtij përdoruesi)',
+  'lumen.experience.preview.permissionsFallback':
+    'Lejet e anëtarit nuk u ngarkuan; po shfaqet pamja paraprake pa leje.',
+  'lumen.experience.preview.readOnly': 'Pamje paraprake vetëm për lexim',
+  'lumen.experience.profileVsPermissionNote':
+    'Profilet përcaktojnë çfarë shohin anëtarët. Lejet përcaktojnë çfarë mund të bëjnë, si për shembull të shohin kërkesat e të tjerëve.',
+  'lumen.tv.pickOrEntire': 'Zgjidh sezonet ose kërko gjithë serinë.',
+  'lumen.tv.requestSelectedSeasons': 'Kërko sezonet e zgjedhura',
+  'lumen.tv.requestMissingSeason': 'Kërko 1 sezon që mungon',
+  'lumen.tv.pickSeasonsFirst': 'Zgjidh sezonet më parë',
+  'lumen.tv.requestSpecials': 'Kërko episodet speciale',
+  'lumen.videoRating.criticsChip': 'Rotten Tomatoes',
+  'lumen.videoRating.audienceChip': 'Publiku i RT',
+  'lumen.videoRating.moreCount': '+{count} të tjera',
+  'lumen.mediaServerSavedItem.linkToUse':
+    'Lidh {server} për të përdorur listën {list}',
+  'lumen.tv.requestSeasonNamed': 'Kërko {season}',
+  'lumen.tv.showEpisodesOf': 'Shfaq episodet e {season}',
+  'lumen.tv.hideEpisodesOf': 'Fshih episodet e {season}',
+  'lumen.tv.episodesLoadFailure': 'Episodet nuk u ngarkuan',
+  'lumen.tv.episodeNumber': 'Episodi {number}',
+  'lumen.tv.minutes': '{count} min',
+  'components.Layout.Sidebar.browsegames': 'Lojëra',
+  'i18n.password': 'Fjalëkalimi',
+  'i18n.remove': 'Hiq',
+  'i18n.search': 'Kërko',
+  'i18n.username': 'Emri i përdoruesit',
+  'lumen.adminSettings.invalidNameColor':
+    'Fut një kod heksadecimal me gjashtë shifra për çdo ngjyrë të emrit.',
+  'lumen.adminSettings.nameAccentColor': 'Ngjyra e theksimit',
+  'lumen.adminSettings.nameAccentText': 'Teksti i theksuar',
+  'lumen.adminSettings.nameAccentTextHelp':
+    'Pjesa e emrit të shfaqur që do të marrë ngjyrën e theksimit.',
+  'lumen.adminSettings.nameColor': 'Ngjyra e emrit',
+  'lumen.adminSettings.nameColorHelp':
+    'Fut një kod heksadecimal me gjashtë shifra ose lëre bosh për të përdorur ngjyrën e parazgjedhur.',
+  'lumen.adminSettings.nameSize': 'Madhësia e emrit',
+  'lumen.adminSettings.nameStyleDefault': 'Parazgjedhja',
+  'lumen.adminSettings.nameStyleReset': 'Rikthe stilin fillestar të emrit',
+  'lumen.adminSettings.nameWeight': 'Trashësia e shkronjave të emrit',
+  'lumen.adminSettings.nameWeightBold': 'I trashë',
+  'lumen.adminSettings.nameWeightRegular': 'Normal',
+  'lumen.adminSettings.nameWeightSemibold': 'Gjysmë i trashë',
+  'lumen.adminSettings.nativeBranding':
+    'Identiteti vizual i ndërfaqes origjinale',
+  'lumen.adminSettings.nativeBrandingCustom': 'Përdor imazhe të veçanta',
+  'lumen.adminSettings.nativeBrandingDefault': 'Identiteti vizual zyrtar',
+  'lumen.adminSettings.nativeBrandingHelp':
+    'Zbato identitetin vizual në shiritin anësor të ndërfaqes origjinale, në faqen e hyrjes dhe në skedën e shfletuesit. Identiteti i përbashkët përdor imazhet e ngarkuara në këtë server nga Lumen.',
+  'lumen.adminSettings.nativeBrandingIcon': 'Ikona e ndërfaqes origjinale',
+  'lumen.adminSettings.nativeBrandingLogo': 'Logoja e ndërfaqes origjinale',
+  'lumen.adminSettings.nativeBrandingMode':
+    'Burimi i identitetit vizual të ndërfaqes origjinale',
+  'lumen.adminSettings.nativeBrandingResetImage': 'Rikthe imazhin fillestar',
+  'lumen.adminSettings.nativeBrandingShared':
+    'Përdor identitetin vizual të Lumen',
+  'lumen.adminSettings.uploadNativeIcon':
+    'Ngarko ikonën e ndërfaqes origjinale',
+  'lumen.adminSettings.uploadNativeLogo': 'Ngarko logon e ndërfaqes origjinale',
+  'lumen.librarySources.address': 'URL-ja e serverit',
+  'lumen.librarySources.apiKey': 'Kredenciali i API-së',
+  'lumen.librarySources.category': 'Kategoria',
+  'lumen.librarySources.empty': 'Asnjë titull nuk përputhet me këtë kërkim.',
+  'lumen.librarySources.libraryId': 'ID-ja e bibliotekës',
+  'lumen.librarySources.manage': 'Menaxho burimet',
+  'lumen.librarySources.modern': 'Emulim modern',
+  'lumen.librarySources.name': 'Emri i bibliotekës',
+  'lumen.librarySources.noSources': 'Nuk ka biblioteka të lidhura.',
+  'lumen.librarySources.path': 'Shtegu i dosjes',
+  'lumen.librarySources.provider': 'Ofruesi',
+  'lumen.librarySources.remove': 'Hiq burimin e bibliotekës',
+  'lumen.librarySources.retro': 'Emulim retro',
+  'lumen.librarySources.savedCredential': 'Kredenciali i ruajtur',
+  'lumen.librarySources.saveError':
+    'Burimi i bibliotekës nuk u ruajt. Kontrollo cilësimet e tij.',
+  'lumen.librarySources.search': 'Kërko në bibliotekën e lidhur',
+  'lumen.librarySources.source': 'Burimi i bibliotekës',
+  'lumen.librarySources.title': 'Bibliotekat e lidhura',
+  'lumen.myBooks.allFormats': 'Të gjitha formatet',
+  'lumen.myBooks.catalogDetails': 'Detajet në SeerrNG',
+  'lumen.myBooks.connect': 'Lidh Audiobookshelf',
+  'lumen.myBooks.connectionError': 'Lidhja me Audiobookshelf nuk u përditësua.',
+  'lumen.myBooks.declined': 'Audiobookshelf e refuzoi këtë hyrje.',
+  'lumen.myBooks.disconnect': 'Shkëput Audiobookshelf',
+  'lumen.myBooks.empty':
+    'Asnjë libër në këtë faqe nuk përputhet me filtrat e tu.',
+  'lumen.myBooks.format': 'Formati',
+  'lumen.myBooks.library': 'Biblioteka e librave',
+  'lumen.myBooks.noLibraries':
+    'Me llogarinë tënde në Audiobookshelf nuk ke qasje në asnjë bibliotekë librash.',
+  'lumen.myBooks.openTitle': 'Hap {title} në Audiobookshelf',
+  'lumen.myBooks.search': 'Kërko te librat e mi',
+  'lumen.myBooks.signInHelp':
+    'Lidh llogarinë tënde në Audiobookshelf për të shfletuar librat ku ke qasje.',
+  'lumen.myBooks.title': 'Librat e mi',
+  'lumen.myBooks.unconfigured':
+    'Kërkoji një administratori të konfigurojë Audiobookshelf te Cilësimet.',
+  'lumen.myBooks.untitled': 'Libër pa titull',
+  'lumen.nav.browseGames': 'Shfleto lojërat',
+  'lumen.nav.browseMusic': 'Shfleto muzikën',
+  'lumen.nav.discoverCategories': 'Zbulo kategoritë',
+  'lumen.search.audiobooks': 'Libra audio',
+  'lumen.search.books': 'Libra',
 } as const;

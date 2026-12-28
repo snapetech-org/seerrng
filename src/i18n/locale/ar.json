@@ -2703,7 +2703,7 @@
   "components.RequestDownloadAction.partiallyAvailable": "تعذّر فحص بعض الملفات. راجع هذا العنوان في حالة الطلب للتحقق من النسخ الأخرى.",
   "components.RequestDownloadAction.requestStatus": "حالة الطلب",
   "components.RequestDownloadAction.unavailable": "تعذّر فحص هذه التنزيلات. راجع هذا العنوان في حالة الطلب وحاول مرة أخرى.",
-  "components.RequestEpisodeQueueControl.watchAheadEpisodeOption": "{count, plural, one {# حلقة} other {# حلقات}}",
+  "components.RequestEpisodeQueueControl.watchAheadEpisodeOption": "{count, plural, zero {# حلقة} one {# حلقة} two {حلقتان} few {# حلقات} many {# حلقة} other {# حلقات}}",
   "components.RequestEpisodeQueueControl.watchAheadLoading": "جارٍ تحميل إعداد قائمة انتظار الحلقات…",
   "components.RequestEpisodeQueueControl.watchAheadOff": "معطّل",
   "components.RequestEpisodeQueueControl.watchAheadOverride": "طول قائمة الانتظار",
