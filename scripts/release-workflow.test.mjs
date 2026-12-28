@@ -1646,6 +1646,11 @@ test('main CI image publishing uses hosted runners without cancelling queued sca
 test('release archive platforms use native public hosted runner labels', () => {
   const build = readWorkflow('release-assets.yml').jobs.build;
   assert.equal(build['runs-on'], archiveRunner);
+  const archiveBuild = build.steps.find((step) => step.name === 'Build archive');
+  assert.equal(
+    archiveBuild.env.NODE_OPTIONS,
+    "${{ matrix.os == 'macos' && matrix.arch == 'arm64' && '--max-old-space-size=4096' || '' }}"
+  );
   const runnerLabels = Object.fromEntries(
     normalArchives(build).map(({ os, arch, runner_label }) => [
       `${os}-${arch}`,
