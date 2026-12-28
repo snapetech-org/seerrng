@@ -245,7 +245,8 @@ class WebPushAgent
       ? intl.formatMessage(
           payload.issue
             ? messages.viewIssue
-            : payload.mediaUrl?.startsWith('/requests/status?requestId=') ||
+            : payload.mediaUrl?.startsWith('/requests?requestId=') ||
+                payload.mediaUrl?.startsWith('/requests/status?requestId=') ||
                 payload.mediaUrl?.startsWith(
                   '/requests/status?softwareRequestId='
                 )
