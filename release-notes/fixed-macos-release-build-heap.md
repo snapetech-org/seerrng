@@ -6,4 +6,4 @@ action: none
 breaking: false
 ---
 
-macOS x64 and ARM64 release builds now give Next.js enough Node.js heap to finish their production builds.
+The macOS x64 and ARM64 release builds now give Next.js enough Node.js heap to finish their production builds.
