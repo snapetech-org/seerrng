@@ -229,7 +229,12 @@ for (const width of [390, 1280]) {
         });
       });
       await page.goto('/settings/services');
-      await page.getByRole('button', { name: 'Music', exact: true }).click();
+      const musicCategory = page.getByRole('button', {
+        name: 'Music',
+        exact: true,
+      });
+      await musicCategory.click();
+      await expect(musicCategory).toHaveAttribute('aria-pressed', 'true');
       await page
         .getByRole('button', { name: 'Add DroppedNeedle Server', exact: true })
         .click();
