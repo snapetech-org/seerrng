@@ -1450,7 +1450,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 2831,
+          "line": 2839,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unknown group.'",
@@ -1605,7 +1605,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 5419,
+          "line": 5426,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'No default Sportarr server is configured.'",
@@ -1761,7 +1761,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 4979,
+          "line": 4986,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Selected Kapowarr server has no root folder configured'",
@@ -2522,7 +2522,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 5176,
+          "line": 5183,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Media data not found.'",
@@ -4224,7 +4224,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 5428,
+          "line": 5435,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Sports league media data not found.'",
@@ -6196,7 +6196,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 1914,
+          "line": 1922,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'LazyLibrarian, the service used for magazine searches, is unavailable. Please try again.'",
@@ -7954,7 +7954,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 4425,
+          "line": 4432,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`Bookshelf metadata does not contain the selected edition${preferredIsbn ? ` (ISBN ${preferredIsbn})` : ''}. Choose another edition or update the Bookshelf metadata source.`",
@@ -7968,7 +7968,7 @@
         },
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 4434,
+          "line": 4441,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`Bookshelf metadata does not contain the selected edition${preferredIsbn ? ` (ISBN ${preferredIsbn})` : ''}. Choose another edition or update the Bookshelf metadata source.`",
@@ -11447,7 +11447,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 4962,
+          "line": 4969,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`No default ${backendName} server is configured for comic requests`",
@@ -12951,7 +12951,7 @@
         },
         {
           "path": "server/routes/search.ts",
-          "line": 2635,
+          "line": 2643,
           "kind": "authored-message-field",
           "field": "errorMessage",
           "expression": "e instanceof Error ? e.message : 'Unknown error'",
@@ -13630,7 +13630,7 @@
       "callsites": [
         {
           "path": "server/api/spotify.ts",
-          "line": 240,
+          "line": 248,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Spotify returned an invalid playlist item page.'",
@@ -13758,7 +13758,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 1123,
+          "line": 1133,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Magazine search timed out.'",
@@ -15639,7 +15639,7 @@
         },
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 5302,
+          "line": 5309,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'No default LazyLibrarian server is configured for magazine requests.'",
@@ -18178,7 +18178,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 2945,
+          "line": 2953,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "`${SEARCH_SOURCE_NAMES[group]} did not answer in time.`",
@@ -19066,7 +19066,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 5292,
+          "line": 5299,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Magazine request is missing its LazyLibrarian title.'",
@@ -20101,7 +20101,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 5434,
+          "line": 5441,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Sports request is missing its Sportarr league ID.'",
@@ -20706,7 +20706,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 4962,
+          "line": 4969,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`No default ${backendName} server is configured for comic requests`",
@@ -20922,7 +20922,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 4974,
+          "line": 4981,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Selected Kapowarr server no longer exists'",
@@ -25535,7 +25535,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 4401,
+          "line": 4408,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`Bookshelf returned incomplete book metadata for ${attempted.length} lookup terms. The Bookshelf/Readarr metadata provider may be unavailable.`",
@@ -25877,7 +25877,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 3001,
+          "line": 3009,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve keyword search results.'",
@@ -26557,7 +26557,7 @@
         },
         {
           "path": "server/routes/search.ts",
-          "line": 1652,
+          "line": 1660,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'OK'",
@@ -26565,7 +26565,7 @@
         },
         {
           "path": "server/routes/search.ts",
-          "line": 2040,
+          "line": 2048,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'OK'",
@@ -27648,7 +27648,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 1870,
+          "line": 1878,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "bookFormat === 'audiobook'\n              ? 'The configured audiobook catalog is unavailable. Please try again.'\n              : 'Open Library and configured book catalogs are unavailable. Please try again.'",
@@ -27926,7 +27926,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 4562,
+          "line": 4569,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Bookshelf returned no book ID after adding the book.'",
@@ -28802,7 +28802,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 1841,
+          "line": 1849,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'MusicBrainz, the service used for music searches, timed out or is unavailable. Please try again.'",
@@ -28907,7 +28907,7 @@
         },
         {
           "path": "server/routes/search.ts",
-          "line": 1900,
+          "line": 1908,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'ComicVine, the service used for comic searches, timed out or is unavailable. Please try again.'",
@@ -31171,7 +31171,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 5134,
+          "line": 5141,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "entity.serverId !== null && entity.serverId >= 0\n            ? 'The selected Whisparr server no longer exists.'\n            : 'No default Whisparr server is configured.'",
@@ -31610,7 +31610,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 1792,
+          "line": 1800,
           "kind": "authored-message-field",
           "field": "errorMessage",
           "expression": "graceExpired\n              ? 'Provider was still pending when the grace period after the faster catalogs ended; a late answer is cached for the next search.'\n              : 'Provider did not finish before the global search deadline.'",
@@ -33424,7 +33424,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 4997,
+          "line": 5004,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Selected Mylar server no longer exists'",
@@ -36260,7 +36260,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 5450,
+          "line": 5457,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'This league exists in Sportarr but is not monitored. Enable it in Sportarr before retrying.'",
@@ -37212,7 +37212,7 @@
       "callsites": [
         {
           "path": "server/api/spotify.ts",
-          "line": 121,
+          "line": 129,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Spotify returned an invalid token response.'",
@@ -37220,7 +37220,7 @@
         },
         {
           "path": "server/api/spotify.ts",
-          "line": 128,
+          "line": 136,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Spotify returned an invalid token response.'",
@@ -39118,7 +39118,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 3964,
+          "line": 3971,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'LazyLibrarian cannot verify the selected edition language under the current book language policy.'",
@@ -40097,7 +40097,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 4406,
+          "line": 4413,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`Book not found in Bookshelf search for ${attempted.join(', ')}`",
@@ -42338,7 +42338,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 2931,
+          "line": 2939,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Search failed.'",
@@ -44065,7 +44065,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 5491,
+          "line": 5498,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Sportarr did not confirm that the league was added.'",
@@ -46305,7 +46305,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 1887,
+          "line": 1895,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'The author catalogs timed out or are unavailable. Please try again.'",
@@ -46343,7 +46343,7 @@
       "callsites": [
         {
           "path": "server/lib/bookRequestSearch.ts",
-          "line": 460,
+          "line": 467,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Waiting before recovering a book removed from the service.'",
@@ -47159,7 +47159,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 3029,
+          "line": 3037,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve company search results.'",
@@ -47858,7 +47858,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 4951,
+          "line": 4958,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Comic request is missing a ComicVine identifier'",
@@ -48049,7 +48049,7 @@
       "callsites": [
         {
           "path": "server/lib/bookRequestSearch.ts",
-          "line": 1286,
+          "line": 1293,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Skipping book metadata lookup while the service recovers.'",
@@ -50302,7 +50302,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 4962,
+          "line": 4969,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`No default ${backendName} server is configured for comic requests`",
@@ -51040,7 +51040,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 4883,
+          "line": 4890,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Comic media data not found'",
@@ -51291,7 +51291,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 1249,
+          "line": 1259,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Music filters require the Music media type.'",
@@ -52141,7 +52141,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 1792,
+          "line": 1800,
           "kind": "authored-message-field",
           "field": "errorMessage",
           "expression": "graceExpired\n              ? 'Provider was still pending when the grace period after the faster catalogs ended; a late answer is cached for the next search.'\n              : 'Provider did not finish before the global search deadline.'",
@@ -52303,7 +52303,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 1870,
+          "line": 1878,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "bookFormat === 'audiobook'\n              ? 'The configured audiobook catalog is unavailable. Please try again.'\n              : 'Open Library and configured book catalogs are unavailable. Please try again.'",
@@ -52872,7 +52872,7 @@
       "callsites": [
         {
           "path": "server/api/spotify.ts",
-          "line": 220,
+          "line": 228,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Spotify returned an invalid playlist.'",
@@ -53426,7 +53426,7 @@
       "callsites": [
         {
           "path": "server/api/spotify.ts",
-          "line": 192,
+          "line": 200,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Spotify returned an invalid profile.'",
@@ -53434,7 +53434,7 @@
         },
         {
           "path": "server/api/spotify.ts",
-          "line": 197,
+          "line": 205,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Spotify returned an invalid profile.'",
@@ -53453,7 +53453,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 5460,
+          "line": 5467,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Sports request is missing its league title.'",
@@ -54242,7 +54242,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 5153,
+          "line": 5160,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Whisparr could not resolve the requested StashDB scene.'",
@@ -57467,7 +57467,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 5282,
+          "line": 5289,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Magazine media data not found.'",
@@ -57983,7 +57983,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 2640,
+          "line": 2648,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve search results.'",
@@ -58813,7 +58813,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 1276,
+          "line": 1286,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Format can only be used with book searches.'",
@@ -60551,7 +60551,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 1832,
+          "line": 1840,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Artist search is temporarily unavailable. Please try again.'",
@@ -61844,7 +61844,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 4425,
+          "line": 4432,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`Bookshelf metadata does not contain the selected edition${preferredIsbn ? ` (ISBN ${preferredIsbn})` : ''}. Choose another edition or update the Bookshelf metadata source.`",
@@ -61852,7 +61852,7 @@
         },
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 4434,
+          "line": 4441,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`Bookshelf metadata does not contain the selected edition${preferredIsbn ? ` (ISBN ${preferredIsbn})` : ''}. Choose another edition or update the Bookshelf metadata source.`",
@@ -64636,7 +64636,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 5012,
+          "line": 5019,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Selected BackIssue server no longer exists'",
@@ -65334,7 +65334,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 3968,
+          "line": 3975,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'LazyLibrarian needs an ISBN to verify a selected edition.'",
@@ -67557,7 +67557,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 5440,
+          "line": 5447,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Select an active Sportarr quality profile first.'",
@@ -68149,7 +68149,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 2786,
+          "line": 2794,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Podcast search failed.'",
@@ -70122,7 +70122,7 @@
       "callsites": [
         {
           "path": "server/lib/bookRequestSearch.ts",
-          "line": 679,
+          "line": 686,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Bookshelf returned an invalid BookSearch command ID.'",
@@ -70900,7 +70900,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 5144,
+          "line": 5151,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Adult request is missing its StashDB scene ID.'",
@@ -72219,7 +72219,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 4439,
+          "line": 4446,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'The selected edition language is unknown or disallowed by the current book language policy.'",
@@ -73429,7 +73429,7 @@
         },
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 5134,
+          "line": 5141,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "entity.serverId !== null && entity.serverId >= 0\n            ? 'The selected Whisparr server no longer exists.'\n            : 'No default Whisparr server is configured.'",
@@ -73944,7 +73944,7 @@
       "callsites": [
         {
           "path": "server/lib/bookRequestSearch.ts",
-          "line": 968,
+          "line": 975,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Bookshelf returned no book ID after its pending add.'",
@@ -74257,7 +74257,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 3957,
+          "line": 3964,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`No default Bookshelf server configured for ${serviceType}`",
@@ -80701,7 +80701,7 @@
     },
     {
       "path": "server/lib/bookRequestSearch.ts",
-      "line": 194,
+      "line": 196,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -80710,7 +80710,7 @@
     },
     {
       "path": "server/lib/bookRequestSearch.ts",
-      "line": 194,
+      "line": 196,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -80719,7 +80719,7 @@
     },
     {
       "path": "server/lib/bookRequestSearch.ts",
-      "line": 423,
+      "line": 430,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -80728,7 +80728,7 @@
     },
     {
       "path": "server/lib/bookRequestSearch.ts",
-      "line": 423,
+      "line": 430,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -80737,7 +80737,7 @@
     },
     {
       "path": "server/lib/bookRequestSearch.ts",
-      "line": 1007,
+      "line": 1014,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "undefined",
@@ -80746,7 +80746,7 @@
     },
     {
       "path": "server/lib/bookRequestSearch.ts",
-      "line": 1008,
+      "line": 1015,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "normalize(\n      format === 'audiobook'\n        ? (pendingImport.audiobookStatus ?? pendingImport.overallStatus)\n        : (pendingImport.ebookStatus ?? pendingImport.overallStatus)\n    )",
@@ -80755,7 +80755,7 @@
     },
     {
       "path": "server/lib/bookRequestSearch.ts",
-      "line": 1649,
+      "line": 1656,
       "kind": "persisted-message-assignment",
       "field": "failureReason",
       "expression": "null",
@@ -80890,7 +80890,7 @@
     },
     {
       "path": "server/lib/cachePersistence.ts",
-      "line": 65,
+      "line": 82,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -80899,7 +80899,7 @@
     },
     {
       "path": "server/lib/cachePersistence.ts",
-      "line": 65,
+      "line": 82,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -80908,7 +80908,7 @@
     },
     {
       "path": "server/lib/cachePersistence.ts",
-      "line": 91,
+      "line": 110,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -80917,7 +80917,7 @@
     },
     {
       "path": "server/lib/cachePersistence.ts",
-      "line": 91,
+      "line": 110,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -84508,7 +84508,7 @@
     },
     {
       "path": "server/lib/notifications/agents/webpush.ts",
-      "line": 322,
+      "line": 323,
       "kind": "authored-message-variable",
       "field": "webPushError",
       "expression": "e as WebPushError",
@@ -84517,7 +84517,7 @@
     },
     {
       "path": "server/lib/notifications/agents/webpush.ts",
-      "line": 327,
+      "line": 328,
       "kind": "authored-message-variable",
       "field": "errorMessage",
       "expression": "webPushError.message || String(e)",
@@ -84526,7 +84526,7 @@
     },
     {
       "path": "server/lib/notifications/agents/webpush.ts",
-      "line": 327,
+      "line": 328,
       "kind": "authored-message-variable",
       "field": "errorMessage",
       "expression": "webPushError.message || String(e)",
@@ -95893,7 +95893,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 292,
+      "line": 295,
       "kind": "message-helper-expression",
       "field": "message",
       "expression": "({ error })",
@@ -95902,7 +95902,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 422,
+      "line": 425,
       "kind": "authored-message-field",
       "field": "reason",
       "expression": "'intent' as const",
@@ -95911,7 +95911,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 437,
+      "line": 440,
       "kind": "authored-message-field",
       "field": "reason",
       "expression": "'intent' as const",
@@ -95920,7 +95920,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 476,
+      "line": 479,
       "kind": "authored-message-field",
       "field": "reason",
       "expression": "'match' as const",
@@ -95929,7 +95929,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 698,
+      "line": 710,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsed.error",
@@ -95938,7 +95938,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 1209,
+      "line": 1219,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedQuery.error",
@@ -95947,7 +95947,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 1226,
+      "line": 1236,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedLanguage.error",
@@ -95956,7 +95956,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 1238,
+      "line": 1248,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedType.error",
@@ -95965,7 +95965,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 1243,
+      "line": 1253,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedMusicFilters.error",
@@ -95974,7 +95974,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 1259,
+      "line": 1269,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedResultFilter.error",
@@ -95983,7 +95983,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 1270,
+      "line": 1280,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedFormat.error",
@@ -95992,7 +95992,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 2635,
+      "line": 2643,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : 'Unknown error'",
@@ -96001,7 +96001,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 2820,
+      "line": 2828,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedQuery.error",
@@ -96010,7 +96010,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 2952,
+      "line": 2960,
       "kind": "authored-message-variable",
       "field": "error",
       "expression": "'error' in outcome\n            ? outcome.error\n            : {\n                status: outcome.status,\n                message: String(outcome.body.message ?? 'Search failed.'),\n              }",
@@ -96019,7 +96019,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 2952,
+      "line": 2960,
       "kind": "authored-message-variable",
       "field": "error",
       "expression": "'error' in outcome\n            ? outcome.error\n            : {\n                status: outcome.status,\n                message: String(outcome.body.message ?? 'Search failed.'),\n              }",
@@ -96028,7 +96028,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 2956,
+      "line": 2964,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "String(outcome.body.message ?? 'Search failed.')",
@@ -96037,7 +96037,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 2981,
+      "line": 2989,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedQuery.error",
@@ -96046,7 +96046,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 2996,
+      "line": 3004,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -96055,7 +96055,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 3009,
+      "line": 3017,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedQuery.error",
@@ -96064,7 +96064,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 3024,
+      "line": 3032,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -101437,7 +101437,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 5067,
+      "line": 5074,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : String(e)",
@@ -101446,7 +101446,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 5067,
+      "line": 5074,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : String(e)",
@@ -101455,7 +101455,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 5093,
+      "line": 5100,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : String(e)",
@@ -101464,7 +101464,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 5093,
+      "line": 5100,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : String(e)",
@@ -101473,7 +101473,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 5212,
+      "line": 5219,
       "kind": "persisted-message-assignment",
       "field": "failureReason",
       "expression": "null",
@@ -101482,7 +101482,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 5226,
+      "line": 5233,
       "kind": "persisted-message-assignment",
       "field": "failureReason",
       "expression": "MediaRequestFailureReason.DISPATCH_FAILED",
@@ -101491,7 +101491,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 5232,
+      "line": 5239,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -101500,7 +101500,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 5232,
+      "line": 5239,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -101509,7 +101509,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 5371,
+      "line": 5378,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -101518,7 +101518,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 5371,
+      "line": 5378,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -101527,7 +101527,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 5543,
+      "line": 5550,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -101536,7 +101536,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 5543,
+      "line": 5550,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",

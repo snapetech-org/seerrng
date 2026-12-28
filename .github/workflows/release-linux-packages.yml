@@ -252,11 +252,18 @@ jobs:
           cp appimage-packaging/public/android-chrome-512x512.png SeerrNG.AppDir/seerrng.png
           cp appimage-packaging/public/android-chrome-512x512.png SeerrNG.AppDir/usr/share/icons/hicolor/256x256/apps/seerrng.png
           app_dir='SeerrNG.AppDir/usr/lib/seerrng'
+          sqlite_package_dir="$(node -p "require('node:path').dirname(require.resolve('better-sqlite3/package.json', { paths: [process.argv[1]] }))" "$app_dir")"
+          sqlite_package_version="$(node -p "require(process.argv[1]).version" "$sqlite_package_dir/package.json")"
+          expected_sqlite_version="$(node -p "require('./package.json').dependencies['better-sqlite3']")"
+          if [[ "$sqlite_package_version" != "$expected_sqlite_version" ]]; then
+            echo "Expected better-sqlite3 $expected_sqlite_version in AppImage, got $sqlite_package_version" >&2
+            exit 1
+          fi
           manylinux_image='quay.io/pypa/manylinux_2_28_x86_64@sha256:c2261579b9c2e5d45aa93312f73e2a302182e3e977b558581a1838d6fed3d8e6'
           docker run --rm \
-            --volume "$PWD/$app_dir:/app" \
+            --volume "$PWD/$sqlite_package_dir:/sqlite-package" \
             --volume "$PWD/node-runtime:/node-runtime:ro" \
-            --workdir '/app/node_modules/.pnpm/better-sqlite3@13.0.3/node_modules/better-sqlite3' \
+            --workdir '/sqlite-package' \
             "$manylinux_image" \
             /bin/bash -euc '
               export PATH="/node-runtime/bin:$PATH"

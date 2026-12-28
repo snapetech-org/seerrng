@@ -36,7 +36,10 @@ import {
   normalizeMusicBrainzId,
   normalizeOpenLibraryWorkId,
 } from '@server/lib/externalIds';
-import { getExternalRuntimeConfig } from '@server/lib/externalRuntimeConfig';
+import {
+  getExternalRuntimeConfig,
+  type ExternalRuntimeConfig,
+} from '@server/lib/externalRuntimeConfig';
 import { normalizeMagazineTitle } from '@server/lib/magazineIdentity';
 import { findMagazineMediaByTitles } from '@server/lib/magazineMediaMatcher';
 import {
@@ -500,6 +503,15 @@ const demoteMusicSections = (
         ...sections.filter((type) => MUSIC_RESULT_TYPES.has(type)),
       ];
 
+const isMusicSearchEnabled = (
+  services: ExternalRuntimeConfig,
+  user: Request['user']
+): boolean =>
+  (services.lidarr.length > 0 ||
+    services.aurral.length > 0 ||
+    services.droppedneedle.length > 0) &&
+  isUserMediaCategoryEnabled(user, 'music');
+
 const viewerHasMusicAccess = (req: Request): boolean =>
   !!req.user?.hasPermission(
     [
@@ -731,9 +743,7 @@ async function handleSuggest(req: Request, res: Response) {
   const moviesEnabled = isUserMediaCategoryEnabled(user, 'movie');
   const seriesEnabled = isUserMediaCategoryEnabled(user, 'tv');
   const runtime = getExternalRuntimeConfig();
-  const musicEnabled =
-    (runtime.lidarr.length > 0 || runtime.aurral.length > 0) &&
-    isUserMediaCategoryEnabled(user, 'music');
+  const musicEnabled = isMusicSearchEnabled(runtime, user);
   const booksEnabled =
     runtime.readarr.length > 0 &&
     (isUserMediaCategoryEnabled(user, 'ebook') ||
@@ -1300,9 +1310,7 @@ const runGlobalSearch = async (
       : audiobookEnabled && !ebookEnabled
         ? 'audiobook'
         : undefined);
-  const musicEnabled =
-    (settings.lidarr.length > 0 || settings.aurral.length > 0) &&
-    isUserMediaCategoryEnabled(req.user, 'music');
+  const musicEnabled = isMusicSearchEnabled(settings, req.user);
   const { comicVineApiKey, metronToken } = getSettings().main;
   const comicsEnabled =
     !!comicVineApiKey && isUserMediaCategoryEnabled(req.user, 'comic');

@@ -3006,14 +3006,14 @@ describe('MediaRequestSubscriber service dispatch', () => {
             userId: 4,
             mediaKind: 'ebook' as const,
             status: 'pending' as const,
-            matchedBookId: null,
+            matchedBookId: 81,
           },
           audiobook: {
             id: 92,
             userId: 4,
             mediaKind: 'audiobook' as const,
             status: 'pending' as const,
-            matchedBookId: null,
+            matchedBookId: 82,
           },
         };
       }
@@ -3041,6 +3041,13 @@ describe('MediaRequestSubscriber service dispatch', () => {
         ['ebook', 91, 'pending'],
       ]
     );
+    const linkedMedia = await getRepository(Media).findOneByOrFail({
+      id: media.id,
+    });
+    assert.equal(linkedMedia.serviceId, 23);
+    assert.equal(linkedMedia.externalServiceId, 81);
+    assert.equal(linkedMedia.audiobookServiceId, 23);
+    assert.equal(linkedMedia.audiobookExternalServiceId, 82);
     assert.equal(
       (await getRepository(MediaRequest).findOneByOrFail({ id: request.id }))
         .status,
