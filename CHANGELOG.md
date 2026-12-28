@@ -29,6 +29,7 @@
 #### Security
 
 - **Bookshelf:** Bookshelf migration now rejects root and traversal paths instead of normalizing them into an unintended library location.
+- **Security:** Updated `ua-parser-js` to 2.0.11, fixing a regular-expression denial-of-service issue in device and in-app browser detection.
 
 - **Release Pipeline:** Windows release archives now retain the complete payload; the Chocolatey upload limit is checked against the `.nupkg`.
 
