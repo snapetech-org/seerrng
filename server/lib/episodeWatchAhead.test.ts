@@ -6,6 +6,7 @@ import {
   getCompletedPlexWatchAheadProgress,
   getCompletedWatchAheadProgress,
   getCoveredEpisodeKeys,
+  getDeletedEpisodeFileKeys,
   getPlexTvdbId,
   selectNextWatchAheadEpisodeSelections,
   type WatchAheadEpisode,
@@ -130,6 +131,71 @@ describe('episode watch-ahead selection', () => {
     assert.deepEqual(
       [...getCoveredEpisodeKeys([declinedChild], 10, episodes)],
       ['1:2']
+    );
+  });
+});
+
+describe('episode watch-ahead deleted file history', () => {
+  it('keeps a deleted episode out of the queue until it is explicitly requested again', () => {
+    const history = [
+      {
+        id: 1,
+        date: '2026-12-20T12:00:00Z',
+        eventType: 'episodeFileDeleted',
+        sourceTitle: 'Episode file removed',
+        seasonNumber: 1,
+        episodeNumber: 2,
+      },
+      {
+        id: 2,
+        date: '2026-12-21T12:00:00Z',
+        eventType: 'downloadFolderImported',
+        sourceTitle: 'Episode downloaded',
+        seasonNumber: 1,
+        episodeNumber: 3,
+      },
+    ];
+    const deleted = getDeletedEpisodeFileKeys(
+      history,
+      new Map([
+        ['1:2', Date.parse('2026-12-19T12:00:00Z')],
+        ['1:3', Date.parse('2026-12-19T12:00:00Z')],
+      ])
+    );
+    assert.deepEqual([...deleted], ['1:2']);
+
+    assert.deepEqual(
+      selectNextWatchAheadEpisodeSelections(
+        [
+          {
+            seasonNumber: 1,
+            episodeNumber: 2,
+            hasFile: false,
+            monitored: false,
+          },
+          {
+            seasonNumber: 1,
+            episodeNumber: 3,
+            hasFile: false,
+            monitored: false,
+          },
+        ],
+        { seasonNumber: 1, episodeNumber: 1 },
+        1,
+        deleted,
+        false
+      ),
+      []
+    );
+
+    assert.deepEqual(
+      [
+        ...getDeletedEpisodeFileKeys(
+          history,
+          new Map([['1:2', Date.parse('2026-12-22T12:00:00Z')]])
+        ),
+      ],
+      []
     );
   });
 });

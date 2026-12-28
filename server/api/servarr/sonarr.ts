@@ -1571,20 +1571,34 @@ class SonarrAPI extends ServarrBase<{
     if (!Number.isSafeInteger(seriesId) || seriesId <= 0) {
       throw new Error('A valid Sonarr series ID is required.');
     }
-    if ((await this.getApiVersion()) !== 'v5') return undefined;
+    const apiVersion = await this.getApiVersion();
     try {
+      const isV5 = apiVersion === 'v5';
       const response = await this.request<unknown>(
         'GET',
-        '/history/series',
+        isV5 ? '/history/series' : '/history',
         undefined,
         {
-          params: { seriesId },
+          params: isV5
+            ? { seriesId }
+            : {
+                seriesId,
+                page: 1,
+                pageSize: Math.max(1, Math.min(limit, 100)),
+                sortKey: 'date',
+                sortDirection: 'descending',
+                includeEpisode: true,
+              },
           maxContentLength: MAX_SERVARR_LIBRARY_RESPONSE_BYTES,
         }
       );
-      return sanitizeSonarrHistory(response.data).slice(
+      const records =
+        !isV5 && isRecord(response.data)
+          ? response.data.records
+          : response.data;
+      return sanitizeSonarrHistory(records).slice(
         0,
-        Math.max(1, Math.min(limit, 100))
+        Math.max(1, Math.min(limit, MAX_SONARR_NESTED_RESULTS))
       );
     } catch (e) {
       logger.error('Unable to retrieve Sonarr series history.', {

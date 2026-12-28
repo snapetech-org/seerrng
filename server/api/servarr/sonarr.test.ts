@@ -718,6 +718,51 @@ describe('Sonarr v5 metadata and history APIs', () => {
       { seriesId: 42 }
     );
   });
+
+  it('reads paged episode deletion history on Sonarr v3', async () => {
+    const api = buildSonarr('v3');
+    const get = mock.method(getAxios(api), 'get', async (url: string) => {
+      assert.match(url, /\/api\/v3\/history$/);
+      return {
+        data: {
+          records: [
+            {
+              id: 9,
+              date: '2026-12-20T12:00:00Z',
+              eventType: 'episodeFileDeleted',
+              sourceTitle: 'Removed episode',
+              episode: { seasonNumber: 1, episodeNumber: 2 },
+            },
+          ],
+          page: 1,
+          pageSize: 10,
+          totalRecords: 1,
+        },
+      };
+    });
+
+    assert.deepEqual(await api.getSeriesHistory(42, 10), [
+      {
+        id: 9,
+        date: '2026-12-20T12:00:00Z',
+        eventType: 'episodeFileDeleted',
+        sourceTitle: 'Removed episode',
+        seasonNumber: 1,
+        episodeNumber: 2,
+      },
+    ]);
+    assert.deepEqual(
+      (get.mock.calls[0].arguments[1] as { params?: unknown }).params,
+      {
+        seriesId: 42,
+        page: 1,
+        pageSize: 10,
+        sortKey: 'date',
+        sortDirection: 'descending',
+        includeEpisode: true,
+      }
+    );
+  });
 });
 
 const series = (overrides: Partial<SonarrSeries> = {}): SonarrSeries => ({

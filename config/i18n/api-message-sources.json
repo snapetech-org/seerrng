@@ -1643,7 +1643,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1629,
+          "line": 1643,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Failed to execute Sonarr series search.'",
@@ -10823,7 +10823,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1665,
+          "line": 1679,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Failed to get episodes'",
@@ -16916,7 +16916,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1716,
+          "line": 1730,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid Sonarr series ID.'",
@@ -25770,7 +25770,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1680,
+          "line": 1694,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Sonarr returned an invalid episode-file inventory.'",
@@ -37577,7 +37577,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1759,
+          "line": 1773,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Failed to monitor episodes'",
@@ -60412,7 +60412,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1702,
+          "line": 1716,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[Sonarr] Failed to retrieve episode files: ${error.message}`",
@@ -61194,7 +61194,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1929,
+          "line": 1943,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid series ID.'",
@@ -67018,7 +67018,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1595,
+          "line": 1609,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Failed to get series history'",
@@ -71115,7 +71115,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1719,
+          "line": 1733,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid Sonarr season number.'",
@@ -79531,7 +79531,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 1592,
+      "line": 1606,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : String(e)",
@@ -79540,7 +79540,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 1592,
+      "line": 1606,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : String(e)",
@@ -79549,7 +79549,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 1624,
+      "line": 1638,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -79558,7 +79558,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 1662,
+      "line": 1676,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -79567,7 +79567,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 1756,
+      "line": 1770,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -79576,7 +79576,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 1795,
+      "line": 1809,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "seriesId",
@@ -79585,7 +79585,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 1838,
+      "line": 1852,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "seriesId",
@@ -82339,7 +82339,7 @@
     },
     {
       "path": "server/lib/episodeWatchAhead.ts",
-      "line": 338,
+      "line": 358,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -82348,7 +82348,7 @@
     },
     {
       "path": "server/lib/episodeWatchAhead.ts",
-      "line": 338,
+      "line": 358,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -82357,7 +82357,7 @@
     },
     {
       "path": "server/lib/episodeWatchAhead.ts",
-      "line": 361,
+      "line": 381,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -82366,7 +82366,7 @@
     },
     {
       "path": "server/lib/episodeWatchAhead.ts",
-      "line": 361,
+      "line": 381,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -82375,7 +82375,7 @@
     },
     {
       "path": "server/lib/episodeWatchAhead.ts",
-      "line": 481,
+      "line": 501,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -82384,7 +82384,7 @@
     },
     {
       "path": "server/lib/episodeWatchAhead.ts",
-      "line": 481,
+      "line": 501,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -82393,7 +82393,7 @@
     },
     {
       "path": "server/lib/episodeWatchAhead.ts",
-      "line": 527,
+      "line": 547,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -82402,7 +82402,7 @@
     },
     {
       "path": "server/lib/episodeWatchAhead.ts",
-      "line": 527,
+      "line": 547,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -82411,7 +82411,7 @@
     },
     {
       "path": "server/lib/episodeWatchAhead.ts",
-      "line": 604,
+      "line": 624,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -82420,7 +82420,7 @@
     },
     {
       "path": "server/lib/episodeWatchAhead.ts",
-      "line": 604,
+      "line": 624,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -82429,7 +82429,7 @@
     },
     {
       "path": "server/lib/episodeWatchAhead.ts",
-      "line": 685,
+      "line": 705,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -82438,7 +82438,7 @@
     },
     {
       "path": "server/lib/episodeWatchAhead.ts",
-      "line": 685,
+      "line": 705,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
