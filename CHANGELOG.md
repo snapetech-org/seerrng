@@ -1,6 +1,6 @@
 # Changelog
 
-## [3.72.78](https://github.com/snapetech-org/seerrng/compare/v3.72.77..v3.72.78) - 2026-12-28
+## [3.72.79](https://github.com/snapetech-org/seerrng/compare/v3.72.78..v3.72.79) - 2026-12-28
 
 ### User-facing changes
 
@@ -23,52 +23,19 @@
 - **Requests:** Available notifications now open the current Requests page, and the request API accepts adult media types.
 - **Music:** Spotify playlist imports now recognize tracks in both current and legacy playlist item responses.
 - **Music:** Music search and suggestions now include albums and artists when DroppedNeedle is the only configured music service. Contribution by [@Aerya](https://github.com/Aerya), PR #868.
+- **Release Pipeline:** The macOS ARM64 release build now gives Next.js enough Node.js heap to finish its production build.
 - **Requests:** Music requests and album availability are more reliable during library updates. Movie requests handle simultaneous submissions more consistently.
 
 #### Security
 
 - **Bookshelf:** Bookshelf migration now rejects root and traversal paths instead of normalizing them into an unintended library location.
 
-### 🛡️ Security
-- *(security)* Disable unused vulnerable FTS5 - ([ce7deb7](https://github.com/snapetech-org/seerrng/commit/ce7deb78be3b9536332b9a7a52726c9096e6d382))
-- *(security)* Patch bundled SQLite FTS5 vulnerabilities - ([0e3cd4b](https://github.com/snapetech-org/seerrng/commit/0e3cd4b7caf50f5ef4d19390e2793208ff34972e))
-
-### 🚀 Features
-- *(localization)* Fill web, server and Lumen catalogs - ([f8d8422](https://github.com/snapetech-org/seerrng/commit/f8d842256b0e76a7ca10bace650acee2e869974c))
-
 ### 🐛 Bug Fixes
-- *(auth)* Select exact Plex account for linked login - ([02e3d56](https://github.com/snapetech-org/seerrng/commit/02e3d567907435fc09245ceb4d0536a434b2c97d))
-- *(deps)* Bump oras-project/setup-oras from 2.0.4 to 2.0.5 (#859) - ([4e7041b](https://github.com/snapetech-org/seerrng/commit/4e7041be52cb250ceebc481db8335dce5f70db26))
-- *(deps)* Bump softprops/action-gh-release from 3.0.5 to 3.0.6 (#858) - ([a85072a](https://github.com/snapetech-org/seerrng/commit/a85072a54a2c35038a3ac6e48bfbb5382c1891cc))
-- *(deps)* Bump undici from 8.12.3 to 8.14.1 - ([5e7d8ed](https://github.com/snapetech-org/seerrng/commit/5e7d8edc79021f000d79d8d9ae10b14137c19172))
-- *(deps)* Apply js-yaml 5.4.3 workspace-wide - ([321de4b](https://github.com/snapetech-org/seerrng/commit/321de4b869630ec92f60f8bed009fdd03493238d))
-- *(deps)* Build and verify patched SQLite across installs - ([2cc2d6e](https://github.com/snapetech-org/seerrng/commit/2cc2d6e630ee5b77c8eab8a8977056614830bb40))
-- *(episode-queue)* Validate bounded Sonarr history - ([f766f2a](https://github.com/snapetech-org/seerrng/commit/f766f2a69fee7f9290cfdffd67e1ddbba6498565))
-- *(episode-queue)* Respect deleted Sonarr episode files - ([34e1019](https://github.com/snapetech-org/seerrng/commit/34e101948a632ba2158c9268fc7740d7e2a1d341))
-- *(lumen)* Sync pnpm lockfile - ([fb36992](https://github.com/snapetech-org/seerrng/commit/fb36992c4c86191e1a9e39e21e25aba7650ab3f9))
-- *(release)* Resolve AppImage SQLite package dynamically - ([a8089b5](https://github.com/snapetech-org/seerrng/commit/a8089b5ef54e34f2e487fe8ddf7d64ca54b676b7))
-- *(release)* Reject empty changelog repository links - ([de63b53](https://github.com/snapetech-org/seerrng/commit/de63b533e85ac5ce847e6ee9010cfae284523c5e))
-- *(requests)* Improve library refresh and request consistency - ([fee6df1](https://github.com/snapetech-org/seerrng/commit/fee6df1a11c03811cd9cc2630070cb915ce52e7d))
-- *(search)* Enable music search with DroppedNeedle alone - ([ac87555](https://github.com/snapetech-org/seerrng/commit/ac87555debb1e99bce65c81462584c0a5530d11f))
-- Address provider and request regressions - ([95c8a6a](https://github.com/snapetech-org/seerrng/commit/95c8a6a148f9f4627dd9eb4558a54c56f1fee6ae))
-- Reject unsafe Readarr root folder paths - ([a71949a](https://github.com/snapetech-org/seerrng/commit/a71949aeefe9c32a50721fd1b9c3b683a26e3090))
-- Keep playback selections exact and batch request history - ([6cfbb6e](https://github.com/snapetech-org/seerrng/commit/6cfbb6e711cecc8c27ae7f434002ad881e59886f))
+- *(release)* Raise macOS ARM64 build heap - ([f58f322](https://github.com/snapetech-org/seerrng/commit/f58f32289141242333e89621eb3f4e8d30db710b))
 
-### 📖 Documentation
-- Check every SeerrNG retirement gate against Seerr - ([a77278a](https://github.com/snapetech-org/seerrng/commit/a77278a5c1749ea6992eecc8b08986be7552c731))
-- Refresh what upstream needs to retire SeerrNG - ([3400193](https://github.com/snapetech-org/seerrng/commit/34001934adeba5082e42249309640123a74248d2))
-- Correct closed PR successor mapping - ([9a4789b](https://github.com/snapetech-org/seerrng/commit/9a4789ba61db17f635c5e3c75fe8704896119f90))
-- Record deferred upstream discover filters - ([2095671](https://github.com/snapetech-org/seerrng/commit/2095671be0d2d124e55a5c5c7a9dca24ab75c33d))
-- Credit upstream sources from sync PR - ([e4e3e0a](https://github.com/snapetech-org/seerrng/commit/e4e3e0a244de575ca1ab6cf9ef000e6a0476c0cf))
+## [3.72.78](https://github.com/snapetech-org/seerrng/compare/v3.72.77..v3.72.78) - 2026-12-28 (not shipped)
 
-### 🧪 Testing
-- *(music)* Isolate request sessions per test app - ([0cd26a5](https://github.com/snapetech-org/seerrng/commit/0cd26a5400d9371a6e62c880d077c6a4da14d32b))
-- *(plex)* Skip frontend reset before setup login - ([e11aed5](https://github.com/snapetech-org/seerrng/commit/e11aed519f7b7ead036ca7775675b9a9cbeb16db))
-- *(plex)* Select the native frontend in setup spec - ([e8d0cff](https://github.com/snapetech-org/seerrng/commit/e8d0cff5c7cc9eeef8b17aa5a83f62b9699fd461))
-- *(search)* Cover partial Discover results - ([53979c7](https://github.com/snapetech-org/seerrng/commit/53979c7fc20aa5a26c601099d5f86e9ad8d3b272))
-
-### ⚙️ Miscellaneous Tasks
-- Integrate main and refresh playback message catalogs - ([0bd404c](https://github.com/snapetech-org/seerrng/commit/0bd404c53c7b550a86980ea60ba380f121700b8e))
+This release candidate was not published. Its draft had no downloadable assets because the macOS ARM64 build exceeded Node.js' default heap. The corrected release is v3.72.79.
 
 ## [3.72.77](https://github.com/snapetech-org/seerrng/compare/v3.72.76..v3.72.77) - 2026-12-24
 
@@ -208,7 +175,6 @@
   - **Action required:** Re-enter the Audiobookshelf API key if you change its server address.
 - **Containers:** SeerrNG and standalone Lumen now use Debian-based runtime images on AMD64 and ARM64 to remove the affected BusyBox packages. Both continue to run as unprivileged users.
 
-
 ### 🧪 Testing
 - *(ios)* Remove duplicate keyboard-focus helper declaration that blocked the iOS UI test target.
 
@@ -272,7 +238,6 @@ The release build found a duplicate helper declaration in the iOS UI tests. All 
 ### ⚙️ Miscellaneous Tasks
 - *(i18n)* Refresh API source line manifest - ([fa74ca2](https://github.com/snapetech-org/seerrng/commit/fa74ca26804c3c87f738208373579309a6eae53e))
 - *(i18n)* Refresh API message source manifest - ([16fb9c1](https://github.com/snapetech-org/seerrng/commit/16fb9c1b05ae35920e74fb0a01dba67707c6aba2))
-
 
 ## New Contributors ❤️
 * @ai-app-factory-agent[bot] made their first contribution
@@ -4391,7 +4356,6 @@ tags. The comparison link is the complete commit range.
 ### 🧪 Testing
 - *(lumen)* Cover recently added mixed libraries - ([2b81487](https://github.com/snapetech-org/seerrng/commit/2b8148746804869e6cc443a456c6a380588488ed))
 
-
 ## New Contributors ❤️
 * @HadNutz made their first contribution
 
@@ -5435,7 +5399,6 @@ Translation changes include machine-assisted corrections. Coverage and native-sp
 - Disable CodeQL workflows - ([bac28b5](https://github.com/snapetech-org/seerrng/commit/bac28b5d4089035588612de27b916deed3d2405b))
 - Finalize queue labels and approval documentation - ([af562bd](https://github.com/snapetech-org/seerrng/commit/af562bd266563e511d4adda45024e8f814071501))
 
-
 ## New Contributors ❤️
 * @ncbudd made their first contribution
 
@@ -5475,7 +5438,6 @@ Translation changes include machine-assisted corrections. Coverage and native-sp
 ### ⚙️ Miscellaneous Tasks
 - *(macos)* Route Apple release jobs to hosted images - ([b2f8691](https://github.com/snapetech-org/seerrng/commit/b2f8691441a3ee9e054d19a3b5c6d597a56d5525))
 - *(windows)* Use VS 2026 for hosted x64 release - ([28af992](https://github.com/snapetech-org/seerrng/commit/28af992f10bcfa642e9b19352fed085e82cb34d7))
-
 
 ## New Contributors ❤️
 * @katamarimonkey made their first contribution
@@ -6173,7 +6135,6 @@ This cumulative release note covers v3.71.4 through v3.72.7, including changes r
 
 ### ◀️ Revert
 - *(discovery)* Drop the /discover/vibes redirect - ([2bae695](https://github.com/snapetech-org/seerrng/commit/2bae695931409a5b059afca220d166ffcf31dfc6))
-
 
 ## New Contributors ❤️
 * @Xyron77-afk made their first contribution
@@ -7434,7 +7395,6 @@ This cumulative release note covers v3.71.4 through v3.72.7, including changes r
 - Stop publishing the YunoHost package - ([0fded66](https://github.com/snapetech/seerrng/commit/0fded66830104a30c97398b09300cb89424b038f))
 - Merge main into theme adoption preview - ([8c341f4](https://github.com/snapetech/seerrng/commit/8c341f4c1d38988b3de1f5775954cbca18e25596))
 - Preserve accepted preview integration checkpoint - ([d933813](https://github.com/snapetech/seerrng/commit/d9338138acf269a37018d2fedc7b7daa8dce2d2d))
-
 
 ## New Contributors ❤️
 * @kpmckellar made their first contribution
@@ -9874,7 +9834,6 @@ This cumulative release note covers v3.71.4 through v3.72.7, including changes r
 - *(i18n)* Update translations from Weblate - ([cc592e8](https://github.com/snapetech/seerrng/commit/cc592e8df2a818828855052161f779cbc46ee951))
 - Remove third party action dawidd6/action-download-artifact (#3480) - ([6fa7473](https://github.com/snapetech/seerrng/commit/6fa7473dbb3bc0a44fd47748435f53a3480cc4da))
 
-
 ## New Contributors ❤️
 * @atilaszsz made their first contribution
 * @aussierk made their first contribution
@@ -10198,7 +10157,6 @@ This cumulative release note covers v3.71.4 through v3.72.7, including changes r
 ### 🐛 Bug Fixes
 - *(images)* Reuse loaded artwork across navigation - ([bfe4d19](https://github.com/snapetech/seerrng/commit/bfe4d19fa25878861067d2da1733efe236c31038))
 
-
 ## New Contributors ❤️
 * @EasyAsABC123 made their first contribution
 
@@ -10504,7 +10462,6 @@ This cumulative release note covers v3.71.4 through v3.72.7, including changes r
 - *(security)* Require HTTPS sessions and update advisories - ([b675c55](https://github.com/snapetech/seerrng/commit/b675c559e75921b4b2a9321d602c8e39d25d1c1c))
 - *(server)* Declare playlist/Spotify routes in the OpenAPI spec - ([fe889bb](https://github.com/snapetech/seerrng/commit/fe889bbc691ef87de3bf1bb423c7cc0dcfbf1659))
 
-
 ## New Contributors ❤️
 * @TrojanHorsePower made their first contribution
 
@@ -10696,7 +10653,6 @@ This cumulative release note covers v3.71.4 through v3.72.7, including changes r
 
 ### ⚡ Performance
 - *(build)* Cache dependencies independently of source - ([ee096f4](https://github.com/snapetech/seerrng/commit/ee096f4937d2677db9b14b1de576ca393eb02b11))
-
 
 ## New Contributors ❤️
 * @JohnCronk79 made their first contribution
@@ -11164,7 +11120,6 @@ releases use the SeerrNG repository and release-note process above.
 
 ## [2.7.3](https://github.com/fallenbagel/jellyseerr/compare/v2.7.2...v2.7.3) (2025-08-14)
 
-
 ### Bug Fixes
 
 * **api:** add missing user settings' api docs ([#1820](https://github.com/fallenbagel/jellyseerr/issues/1820)) ([e52c631](https://github.com/fallenbagel/jellyseerr/commit/e52c63164fcf0fa1d35b61e4a9dedfae92764bdd))
@@ -11177,13 +11132,11 @@ releases use the SeerrNG repository and release-note process above.
 
 ## [2.7.2](https://github.com/fallenbagel/jellyseerr/compare/v2.7.1...v2.7.2) (2025-07-21)
 
-
 ### Bug Fixes
 
 * **proxy:** modify the registration of the axios interceptors ([#1791](https://github.com/fallenbagel/jellyseerr/issues/1791)) ([75a7279](https://github.com/fallenbagel/jellyseerr/commit/75a7279ea24874548fece12bb5e7c97d78d088a9)), closes [#1787](https://github.com/fallenbagel/jellyseerr/issues/1787)
 
 ## [2.7.1](https://github.com/fallenbagel/jellyseerr/compare/v2.7.0...v2.7.1) (2025-07-15)
-
 
 ### Bug Fixes
 
@@ -11194,7 +11147,6 @@ releases use the SeerrNG repository and release-note process above.
 
 # [2.7.0](https://github.com/fallenbagel/jellyseerr/compare/v2.6.0...v2.7.0) (2025-06-20)
 
-
 ### Bug Fixes
 
 * **blacklist:** hide items from MediaSliders when hideBlacklisted is enabled ([#1713](https://github.com/fallenbagel/jellyseerr/issues/1713)) ([d4a6cb2](https://github.com/fallenbagel/jellyseerr/commit/d4a6cb268a33d96c03f1f76c207b5597e4eae6e7))
@@ -11204,13 +11156,11 @@ releases use the SeerrNG repository and release-note process above.
 * redirect the 'Request' button to the right page ([#1711](https://github.com/fallenbagel/jellyseerr/issues/1711)) ([9cb7e14](https://github.com/fallenbagel/jellyseerr/commit/9cb7e1495ab2860cea614d10f6f7b62cf77b4def)), closes [#1588](https://github.com/fallenbagel/jellyseerr/issues/1588)
 * **settings:** add a tip for youtube URL setting ([#1714](https://github.com/fallenbagel/jellyseerr/issues/1714)) ([fb8677f](https://github.com/fallenbagel/jellyseerr/commit/fb8677f29cfe2a7f0e0c465a1a742be119517886))
 
-
 ### Features
 
 * add force ipv4 first setting ([#1719](https://github.com/fallenbagel/jellyseerr/issues/1719)) ([0357d17](https://github.com/fallenbagel/jellyseerr/commit/0357d172058ceda7d49a0c18c13009e0031e034d))
 
 # [2.6.0](https://github.com/fallenbagel/jellyseerr/compare/v2.5.2...v2.6.0) (2025-06-09)
-
 
 ### Bug Fixes
 
@@ -11228,7 +11178,6 @@ releases use the SeerrNG repository and release-note process above.
 * **url validation:** correct URL validation for empty fields ([#1657](https://github.com/fallenbagel/jellyseerr/issues/1657)) ([d226dbb](https://github.com/fallenbagel/jellyseerr/commit/d226dbb9b4279c3d649fb0c72656d35ba065491c))
 * **usediscover hook:** detect end of pagination when totalSize is a multiple of pageSize ([#1649](https://github.com/fallenbagel/jellyseerr/issues/1649)) ([45f2540](https://github.com/fallenbagel/jellyseerr/commit/45f25408c62f87e4a2b73e270644fb2f1f79a290)), closes [#1623](https://github.com/fallenbagel/jellyseerr/issues/1623)
 * **usersettings:** exclude current user when checking for existing email ([#1689](https://github.com/fallenbagel/jellyseerr/issues/1689)) ([ea7e68f](https://github.com/fallenbagel/jellyseerr/commit/ea7e68fc99bbc783277891b3408f07b7a70765be))
-
 
 ### Features
 
@@ -11248,7 +11197,6 @@ releases use the SeerrNG repository and release-note process above.
 
 ## [2.5.2](https://github.com/fallenbagel/jellyseerr/compare/v2.5.1...v2.5.2) (2025-04-03)
 
-
 ### Bug Fixes
 
 * **auth:** Bitwarden autofill fix on local/Jellyfin login (2) ([#1487](https://github.com/fallenbagel/jellyseerr/issues/1487)) ([85bbc85](https://github.com/fallenbagel/jellyseerr/commit/85bbc857141d38bcf5244078437ed6a3318bba67))
@@ -11264,7 +11212,6 @@ releases use the SeerrNG repository and release-note process above.
 
 ## [2.5.1](https://github.com/fallenbagel/jellyseerr/compare/v2.5.0...v2.5.1) (2025-03-17)
 
-
 ### Bug Fixes
 
 * **auth:** Bitwarden autofill fix on local/Jellyfin login ([#1459](https://github.com/fallenbagel/jellyseerr/issues/1459)) ([b085e12](https://github.com/fallenbagel/jellyseerr/commit/b085e12ff9df9f57d71ca1fe27fefa8319229a2a))
@@ -11279,31 +11226,26 @@ releases use the SeerrNG repository and release-note process above.
 * **ui:** move watch trailer button above the 4k request button ([#1465](https://github.com/fallenbagel/jellyseerr/issues/1465)) ([a6dd4a8](https://github.com/fallenbagel/jellyseerr/commit/a6dd4a8fedb9af9810581b1cc18cfea53b3cfd39)), closes [#1462](https://github.com/fallenbagel/jellyseerr/issues/1462)
 * **ui:** resolve streaming region dropdown overlap ([#1477](https://github.com/fallenbagel/jellyseerr/issues/1477)) ([767a241](https://github.com/fallenbagel/jellyseerr/commit/767a24164d6c9d101e613c53960985f4fbe2ce93)), closes [#1475](https://github.com/fallenbagel/jellyseerr/issues/1475)
 
-
 ### Reverts
 
 * **airdate:** reverts airdate offset & changes relative time to only display date (not time) ([#1467](https://github.com/fallenbagel/jellyseerr/issues/1467)) ([8394eb5](https://github.com/fallenbagel/jellyseerr/commit/8394eb5ad405a90e840952d5977712e1ab890530)), closes [#1390](https://github.com/fallenbagel/jellyseerr/issues/1390)
 
 # [2.5.0](https://github.com/fallenbagel/jellyseerr/compare/v2.4.0...v2.5.0) (2025-03-11)
 
-
 ### Bug Fixes
 
 * **ui:** correct media action icon size ([#1444](https://github.com/fallenbagel/jellyseerr/issues/1444)) ([771ecdf](https://github.com/fallenbagel/jellyseerr/commit/771ecdf7812004eec0f516cc424f9982936c8a2a)), closes [#1440](https://github.com/fallenbagel/jellyseerr/issues/1440)
 * **users:** correct user list for Postgres ([#1443](https://github.com/fallenbagel/jellyseerr/issues/1443)) ([5b998be](https://github.com/fallenbagel/jellyseerr/commit/5b998bef82388dccaaa462ff2ff3a526dd03338c)), closes [#1333](https://github.com/fallenbagel/jellyseerr/issues/1333)
 
-
 ### Features
 
 * **helm:** upgrade jellyseerr to 2.4.0 ([#1438](https://github.com/fallenbagel/jellyseerr/issues/1438)) ([077e355](https://github.com/fallenbagel/jellyseerr/commit/077e355c775af92ff4dd2341543555d473c1abbb))
-
 
 ### Reverts
 
 * reverts csrf-csrf back to csurf ([#1442](https://github.com/fallenbagel/jellyseerr/issues/1442)) ([21ab20b](https://github.com/fallenbagel/jellyseerr/commit/21ab20bba97102fe9eb9d4af4213a604c05e0acc)), closes [#1393](https://github.com/fallenbagel/jellyseerr/issues/1393)
 
 # [2.4.0](https://github.com/fallenbagel/jellyseerr/compare/v2.3.0...v2.4.0) (2025-03-10)
-
 
 ### Bug Fixes
 
@@ -11328,7 +11270,6 @@ releases use the SeerrNG repository and release-note process above.
 * **setup:** resolve looping library validation error message ([#1316](https://github.com/fallenbagel/jellyseerr/issues/1316)) ([6ab4632](https://github.com/fallenbagel/jellyseerr/commit/6ab463285d566c18ef0b4034fbfd0b5863a4f7a5))
 * **watchlist:** disable Jellyseerr's watchlist for Plex users ([#1398](https://github.com/fallenbagel/jellyseerr/issues/1398)) ([4eddbaa](https://github.com/fallenbagel/jellyseerr/commit/4eddbaa71b7972b6db33976102501fb8b6333206)), closes [#1344](https://github.com/fallenbagel/jellyseerr/issues/1344)
 
-
 ### Features
 
 * add a robots.txt file ([#1335](https://github.com/fallenbagel/jellyseerr/issues/1335)) ([24d3f52](https://github.com/fallenbagel/jellyseerr/commit/24d3f523fc07ff4b28d041b2a74cfb5ab0a788a7)), closes [#1323](https://github.com/fallenbagel/jellyseerr/issues/1323)
@@ -11344,7 +11285,6 @@ releases use the SeerrNG repository and release-note process above.
 
 # [2.3.0](https://github.com/fallenbagel/jellyseerr/compare/v2.2.3...v2.3.0) (2025-01-16)
 
-
 ### Bug Fixes
 
 * correct typos for the special episodes setting ([#1209](https://github.com/fallenbagel/jellyseerr/issues/1209)) ([ebe7d11](https://github.com/fallenbagel/jellyseerr/commit/ebe7d11a5393f3d444dd9613854d6054af1ec58b)), closes [#1193](https://github.com/fallenbagel/jellyseerr/issues/1193) [#1208](https://github.com/fallenbagel/jellyseerr/issues/1208)
@@ -11360,7 +11300,6 @@ releases use the SeerrNG repository and release-note process above.
 * specify cached image type ([#1237](https://github.com/fallenbagel/jellyseerr/issues/1237)) ([d71ee58](https://github.com/fallenbagel/jellyseerr/commit/d71ee58302fe95c9c79e27b4edf317a98faf6f5c))
 * **ui:** resolve streaming region dropdown overlap ([#1210](https://github.com/fallenbagel/jellyseerr/issues/1210)) ([2f0e493](https://github.com/fallenbagel/jellyseerr/commit/2f0e4932572497322df0d7d7f4377aeb9cc35d5b)), closes [#1206](https://github.com/fallenbagel/jellyseerr/issues/1206)
 * **users:** correct request count query for PostgreSQL compatibility ([#1213](https://github.com/fallenbagel/jellyseerr/issues/1213)) ([f3ebf60](https://github.com/fallenbagel/jellyseerr/commit/f3ebf6028b23f803a1c8801b1541a444e8856421))
-
 
 ### Features
 
@@ -11370,7 +11309,6 @@ releases use the SeerrNG repository and release-note process above.
 
 # [2.3.0](https://github.com/fallenbagel/jellyseerr/compare/v2.2.3...v2.3.0) (2025-01-16)
 
-
 ### Bug Fixes
 
 * correct typos for the special episodes setting ([#1209](https://github.com/fallenbagel/jellyseerr/issues/1209)) ([ebe7d11](https://github.com/fallenbagel/jellyseerr/commit/ebe7d11a5393f3d444dd9613854d6054af1ec58b)), closes [#1193](https://github.com/fallenbagel/jellyseerr/issues/1193) [#1208](https://github.com/fallenbagel/jellyseerr/issues/1208)
@@ -11387,7 +11325,6 @@ releases use the SeerrNG repository and release-note process above.
 * **ui:** resolve streaming region dropdown overlap ([#1210](https://github.com/fallenbagel/jellyseerr/issues/1210)) ([2f0e493](https://github.com/fallenbagel/jellyseerr/commit/2f0e4932572497322df0d7d7f4377aeb9cc35d5b)), closes [#1206](https://github.com/fallenbagel/jellyseerr/issues/1206)
 * **users:** correct request count query for PostgreSQL compatibility ([#1213](https://github.com/fallenbagel/jellyseerr/issues/1213)) ([f3ebf60](https://github.com/fallenbagel/jellyseerr/commit/f3ebf6028b23f803a1c8801b1541a444e8856421))
 
-
 ### Features
 
 * Add latest tag to ghcr container image ([#1224](https://github.com/fallenbagel/jellyseerr/issues/1224)) ([b9dc9bc](https://github.com/fallenbagel/jellyseerr/commit/b9dc9bceb5805889c1ea3157c3ace880865eaf9c))
@@ -11396,7 +11333,6 @@ releases use the SeerrNG repository and release-note process above.
 
 ## [2.2.3](https://github.com/fallenbagel/jellyseerr/compare/v2.2.2...v2.2.3) (2024-12-30)
 
-
 ### Bug Fixes
 
 * properly fetch sonarr/radarr specific override rules ([#1199](https://github.com/fallenbagel/jellyseerr/issues/1199)) ([814a735](https://github.com/fallenbagel/jellyseerr/commit/814a7357c0c7418091e8d3e911adc403811c9dfe))
@@ -11404,20 +11340,17 @@ releases use the SeerrNG repository and release-note process above.
 
 ## [2.2.2](https://github.com/fallenbagel/jellyseerr/compare/v2.2.1...v2.2.2) (2024-12-30)
 
-
 ### Bug Fixes
 
 * **overriderules:** apply override rules to tv shows during request ([#1198](https://github.com/fallenbagel/jellyseerr/issues/1198)) ([f8a8ebd](https://github.com/fallenbagel/jellyseerr/commit/f8a8ebdf76f939ccc28ce7b39343e3a606c90b33)), closes [#1197](https://github.com/fallenbagel/jellyseerr/issues/1197) [#1195](https://github.com/fallenbagel/jellyseerr/issues/1195)
 
 ## [2.2.1](https://github.com/fallenbagel/jellyseerr/compare/v2.2.0...v2.2.1) (2024-12-30)
 
-
 ### Bug Fixes
 
 * **overriderules:** apply override rules during request only for non-admin/non-auto-approve users ([#1197](https://github.com/fallenbagel/jellyseerr/issues/1197)) ([8da4870](https://github.com/fallenbagel/jellyseerr/commit/8da48709977fa0111225c3519f9128bea41867fc)), closes [#1195](https://github.com/fallenbagel/jellyseerr/issues/1195)
 
 # [2.2.0](https://github.com/fallenbagel/jellyseerr/compare/v2.1.0...v2.2.0) (2024-12-29)
-
 
 ### Bug Fixes
 
@@ -11440,7 +11373,6 @@ releases use the SeerrNG repository and release-note process above.
 * **usediscover hook:** fixing duplicate movies ([#708](https://github.com/fallenbagel/jellyseerr/issues/708)) ([39dbb7f](https://github.com/fallenbagel/jellyseerr/commit/39dbb7f7e59cf4b1b5f029089c6b1ea6a0d7e5f5))
 * **usersettings:** allow unset email and add more explicit email error message ([#1096](https://github.com/fallenbagel/jellyseerr/issues/1096)) ([39a5ccb](https://github.com/fallenbagel/jellyseerr/commit/39a5ccb7f3a6ed4e93b12e11021bb30515936ce7))
 
-
 ### Features
 
 * add a setting for special episodes ([#1193](https://github.com/fallenbagel/jellyseerr/issues/1193)) ([b6e2e6c](https://github.com/fallenbagel/jellyseerr/commit/b6e2e6ce615cb94cea8d2335140fe245a0ca2d8a))
@@ -11453,7 +11385,6 @@ releases use the SeerrNG repository and release-note process above.
 * **usersettings:** add separate setting for streaming region ([#993](https://github.com/fallenbagel/jellyseerr/issues/993)) ([89831f7](https://github.com/fallenbagel/jellyseerr/commit/89831f70909df0a76dfa8a027702e4e5f9b57be8)), closes [#890](https://github.com/fallenbagel/jellyseerr/issues/890)
 
 # [2.1.0](https://github.com/fallenbagel/jellyseerr/compare/v2.0.1...v2.1.0) (2024-11-12)
-
 
 ### Bug Fixes
 
@@ -11468,7 +11399,6 @@ releases use the SeerrNG repository and release-note process above.
 * update i18n translations ([#1090](https://github.com/fallenbagel/jellyseerr/issues/1090)) ([f25b32a](https://github.com/fallenbagel/jellyseerr/commit/f25b32aec8ec3c2fd40ccfc6a83f18ddc99c1a15))
 * use fs/promises for settings ([#1057](https://github.com/fallenbagel/jellyseerr/issues/1057)) ([f2ed101](https://github.com/fallenbagel/jellyseerr/commit/f2ed101e522561dab8563b744d908ff036c957c5))
 
-
 ### Features
 
 * add a warning if permissions are missing from config folder ([#1030](https://github.com/fallenbagel/jellyseerr/issues/1030)) ([f2b6315](https://github.com/fallenbagel/jellyseerr/commit/f2b63156d1d4aa903eb261d2c80c059c39d9091b))
@@ -11479,7 +11409,6 @@ releases use the SeerrNG repository and release-note process above.
 
 ## [2.0.1](https://github.com/fallenbagel/jellyseerr/compare/v2.0.0...v2.0.1) (2024-10-17)
 
-
 ### Bug Fixes
 
 * fetch override to attach XSRF token to fix csrfProtection issue ([#1014](https://github.com/fallenbagel/jellyseerr/issues/1014)) ([4945b54](https://github.com/fallenbagel/jellyseerr/commit/4945b5429848b36fc0ee41cf0277ed79f53d8286)), closes [#1011](https://github.com/fallenbagel/jellyseerr/issues/1011)
@@ -11488,7 +11417,6 @@ releases use the SeerrNG repository and release-note process above.
 * use jellyfinMediaId4k for mediaUrl4k ([#1006](https://github.com/fallenbagel/jellyseerr/issues/1006)) ([a0f80fe](https://github.com/fallenbagel/jellyseerr/commit/a0f80fe7647ef4a9025ca93407cd21ddc640fed1)), closes [#520](https://github.com/fallenbagel/jellyseerr/issues/520)
 
 # [2.0.0](https://github.com/fallenbagel/jellyseerr/compare/v1.9.2...v2.0.0) (2024-10-15)
-
 
 ### Bug Fixes
 
@@ -11520,11 +11448,9 @@ releases use the SeerrNG repository and release-note process above.
 * **tmdb:** fallback movie/show overview to English when none is available in requested locale ([#928](https://github.com/fallenbagel/jellyseerr/issues/928)) ([12f908d](https://github.com/fallenbagel/jellyseerr/commit/12f908de7f5fbd717a5f151858b6edee3be13ed9)), closes [#925](https://github.com/fallenbagel/jellyseerr/issues/925)
 * update the filter removing existing users from Jellyfin import modal ([#924](https://github.com/fallenbagel/jellyseerr/issues/924)) ([61dcd8e](https://github.com/fallenbagel/jellyseerr/commit/61dcd8e487d7886773ccb12501623c17838476e5))
 
-
 ### Code Refactoring
 
 * **jellyfin:** abstract jellyfin hostname, updated ui to reflect it, better validation ([#773](https://github.com/fallenbagel/jellyseerr/issues/773)) ([38ad875](https://github.com/fallenbagel/jellyseerr/commit/38ad875dd7848b4e92ac3ccdd16dbf785f6a5c4d))
-
 
 ### Features
 
@@ -11540,11 +11466,9 @@ releases use the SeerrNG repository and release-note process above.
 * **translation:** added full Hebrew translation ([#871](https://github.com/fallenbagel/jellyseerr/issues/871)) ([c96ca67](https://github.com/fallenbagel/jellyseerr/commit/c96ca6742e0a6d5685319c52f995fe06e439a450))
 * update Plex logo ([#884](https://github.com/fallenbagel/jellyseerr/issues/884)) ([3a363ae](https://github.com/fallenbagel/jellyseerr/commit/3a363ae1ffa7f384be6f7d25f8558b1e55a73fb3))
 
-
 ### Reverts
 
 * fix(api): fix nextjs error handler ([#882](https://github.com/fallenbagel/jellyseerr/issues/882)) ([#892](https://github.com/fallenbagel/jellyseerr/issues/892)) ([62dbde4](https://github.com/fallenbagel/jellyseerr/commit/62dbde448c7f7d530de8534bb8538452d0f91276))
-
 
 ### BREAKING CHANGES
 
@@ -11652,7 +11576,6 @@ added back the rest of the cypress settings and removed cypress settings from .p
 
 ## [1.9.2](https://github.com/fallenbagel/jellyseerr/compare/v1.9.1...v1.9.2) (2024-06-13)
 
-
 ### Bug Fixes
 
 * **auth:** improve login resilience with headerless fallback authentication ([#814](https://github.com/fallenbagel/jellyseerr/issues/814)) ([a9741fa](https://github.com/fallenbagel/jellyseerr/commit/a9741fa36d06710aa00d28db3dd2c29f2b0973d3))
@@ -11661,7 +11584,6 @@ added back the rest of the cypress settings and removed cypress settings from .p
 
 ## [1.9.1](https://github.com/fallenbagel/jellyseerr/compare/v1.9.0...v1.9.1) (2024-06-12)
 
-
 ### Bug Fixes
 
 * **api:** add DNS caching ([#810](https://github.com/fallenbagel/jellyseerr/issues/810)) ([46ee8a4](https://github.com/fallenbagel/jellyseerr/commit/46ee8a4ca13b026bd929b4027eb001cc74064bb8)), closes [#387](https://github.com/fallenbagel/jellyseerr/issues/387) [#657](https://github.com/fallenbagel/jellyseerr/issues/657) [#728](https://github.com/fallenbagel/jellyseerr/issues/728)
@@ -11669,13 +11591,11 @@ added back the rest of the cypress settings and removed cypress settings from .p
 * **jellyfinscanner:** assign only 4k available badge for a 4k request instead of both badges ([#805](https://github.com/fallenbagel/jellyseerr/issues/805)) ([d31a2c3](https://github.com/fallenbagel/jellyseerr/commit/d31a2c37e639c1126b446277fa5d666d8102fef5))
 * remove the settings button of media when useless ([#809](https://github.com/fallenbagel/jellyseerr/issues/809)) ([f52939e](https://github.com/fallenbagel/jellyseerr/commit/f52939e4cdcbee94fc35165f613f6b3e21599e3c))
 
-
 ### Reverts
 
 * Revert "ci: update format check command to ignore .prettierignore files (#787)" (#788) ([4757f1c](https://github.com/fallenbagel/jellyseerr/commit/4757f1c3e599304410a737c11f97db92a2bfcefd)), closes [#787](https://github.com/fallenbagel/jellyseerr/issues/787) [#788](https://github.com/fallenbagel/jellyseerr/issues/788)
 
 # [1.9.0](https://github.com/fallenbagel/jellyseerr/compare/v1.8.1...v1.9.0) (2024-05-29)
-
 
 ### Bug Fixes
 
@@ -11686,7 +11606,6 @@ added back the rest of the cypress settings and removed cypress settings from .p
 * **logging:** handle media server connection refused error/toast ([#748](https://github.com/fallenbagel/jellyseerr/issues/748)) ([f486fb5](https://github.com/fallenbagel/jellyseerr/commit/f486fb5e75f9ea21456952b6a52cb841e30f3556))
 * use UTF8 encoding for webhook JSON ([#714](https://github.com/fallenbagel/jellyseerr/issues/714)) ([c0a0b9c](https://github.com/fallenbagel/jellyseerr/commit/c0a0b9c8a8b0c2eeaf3fa9159f10742baa9f6c1f))
 
-
 ### Features
 
 * add Latin American Spanish translation ([#725](https://github.com/fallenbagel/jellyseerr/issues/725)) ([783fda9](https://github.com/fallenbagel/jellyseerr/commit/783fda9621aef8ffd46e5f036136de82ed502ccc)), closes [#677](https://github.com/fallenbagel/jellyseerr/issues/677)
@@ -11696,13 +11615,11 @@ added back the rest of the cypress settings and removed cypress settings from .p
 
 ## [1.8.1](https://github.com/fallenbagel/jellyseerr/compare/v1.8.0...v1.8.1) (2024-04-17)
 
-
 ### Reverts
 
 * Revert "fix: disable seasonfolder option in sonarr for jellyfin/Emby users" (#718) ([cd0fa3e](https://github.com/fallenbagel/jellyseerr/commit/cd0fa3e2232dcb522673143f113fc382fb2ff0a3)), closes [#718](https://github.com/fallenbagel/jellyseerr/issues/718)
 
 # [1.8.0](https://github.com/fallenbagel/jellyseerr/compare/v1.7.0...v1.8.0) (2024-04-15)
-
 
 ### Bug Fixes
 
@@ -11725,7 +11642,6 @@ added back the rest of the cypress settings and removed cypress settings from .p
 * **watchlist:** added missing prop for watchlist item removal button in watchlist page ([a0ec992](https://github.com/fallenbagel/jellyseerr/commit/a0ec992028093257e9fa043622e236014f02dea3))
 * **watchlist:** discover local watchlist item display and profile local watchlist slider visibility ([3cb9494](https://github.com/fallenbagel/jellyseerr/commit/3cb9494e6210151716587d8c4b22e0a21692cf88))
 
-
 ### Features
 
 * add ko language ([#3619](https://github.com/fallenbagel/jellyseerr/issues/3619)) ([9250735](https://github.com/fallenbagel/jellyseerr/commit/92507359b48db08b0066047d6505660b8c8b0b12))
@@ -11741,13 +11657,11 @@ added back the rest of the cypress settings and removed cypress settings from .p
 * translations update from Hosted Weblate ([#3258](https://github.com/fallenbagel/jellyseerr/issues/3258)) ([e62a078](https://github.com/fallenbagel/jellyseerr/commit/e62a078298ced7dec627fb3ff9fc8f99a39d5e1b))
 * update SameSite policy of session cookie to Lax ([#3650](https://github.com/fallenbagel/jellyseerr/issues/3650)) ([c84ca43](https://github.com/fallenbagel/jellyseerr/commit/c84ca4307465af4278f3dad5cf9c2b8cbae3fada))
 
-
 ### Reverts
 
 * **jellyfinapi:** reverts [#450](https://github.com/fallenbagel/jellyseerr/issues/450) as it broke library sync support for local accounts using LDAP ([b5acc09](https://github.com/fallenbagel/jellyseerr/commit/b5acc09ba98e2dd9b61e6b78721e4dd9f42a996c)), closes [#489](https://github.com/fallenbagel/jellyseerr/issues/489)
 
 # [1.7.0](https://github.com/fallenbagel/jellyseerr/compare/v1.6.0...v1.7.0) (2023-09-14)
-
 
 ### Bug Fixes
 
@@ -11764,13 +11678,11 @@ added back the rest of the cypress settings and removed cypress settings from .p
 * **tautulli:** only test connection if hostname is defined ([#3573](https://github.com/fallenbagel/jellyseerr/issues/3573)) ([f7b4dfc](https://github.com/fallenbagel/jellyseerr/commit/f7b4dfcac472d08c54779a14fc1ad3c90927df26))
 * **ui:** corrected issues icon color ([#3498](https://github.com/fallenbagel/jellyseerr/issues/3498)) ([c1a47bd](https://github.com/fallenbagel/jellyseerr/commit/c1a47bd9de332cb4925974690f5a33448b5cc2e6))
 
-
 ### Features
 
 * **rating:** added IMDB Radarr proxy ([#3496](https://github.com/fallenbagel/jellyseerr/issues/3496)) ([b4191f9](https://github.com/fallenbagel/jellyseerr/commit/b4191f9c65b7ff08764e61d18e7a75bc8d4b3325))
 
 # [1.6.0](https://github.com/fallenbagel/jellyseerr/compare/v1.5.0...v1.6.0) (2023-08-04)
-
 
 ### Bug Fixes
 
@@ -11795,7 +11707,6 @@ added back the rest of the cypress settings and removed cypress settings from .p
 * **watchlist:** add validation for creation request ([03316c6](https://github.com/fallenbagel/jellyseerr/commit/03316c642d1ecf89753789af08caf6e3aac80113))
 * **watchlist:** fix github code scanning ([c08897b](https://github.com/fallenbagel/jellyseerr/commit/c08897bdc1cff65862c62347572bbbd01b6c36ac))
 
-
 ### Features
 
 * **add watchlist:** adding midding functionality from overserr ([5f1c10d](https://github.com/fallenbagel/jellyseerr/commit/5f1c10d50aaa430bcda96218ef2cc12a0eb926f3))
@@ -11809,7 +11720,6 @@ added back the rest of the cypress settings and removed cypress settings from .p
 * **watchlist:** add translation for en ([b7e3d28](https://github.com/fallenbagel/jellyseerr/commit/b7e3d285ed35b623062eceb0d99035cafbf075a6))
 
 # [1.5.0](https://github.com/fallenbagel/jellyseerr/compare/v1.4.1...v1.5.0) (2023-04-20)
-
 
 ### Bug Fixes
 
@@ -11828,20 +11738,17 @@ added back the rest of the cypress settings and removed cypress settings from .p
 * **ui:** prevent title cards from flickering when quickly hovering across them ([#3349](https://github.com/fallenbagel/jellyseerr/issues/3349)) ([eb5502a](https://github.com/fallenbagel/jellyseerr/commit/eb5502a16f86e37a933f6beca0678c2d228e77d5))
 * **watchlist:** correctly load more than 20 watchlist items ([#3351](https://github.com/fallenbagel/jellyseerr/issues/3351)) ([af880a6](https://github.com/fallenbagel/jellyseerr/commit/af880a6c839794b34bddcd7e0fe56353aa48ba36))
 
-
 ### Features
 
 * add a button in ManageSlideOver to remove the movie and the file from Radarr/Sonarr ([2e74584](https://github.com/fallenbagel/jellyseerr/commit/2e7458457e995dd3ec6dd96035fe997646cdd446))
 * availability sync rework ([#3219](https://github.com/fallenbagel/jellyseerr/issues/3219)) ([ae38183](https://github.com/fallenbagel/jellyseerr/commit/ae3818304b2f75222d1bd223ece94f829a3b42d0)), closes [#377](https://github.com/fallenbagel/jellyseerr/issues/377)
 * full title of download item on hover with tooltip ([#3296](https://github.com/fallenbagel/jellyseerr/issues/3296)) ([33e7691](https://github.com/fallenbagel/jellyseerr/commit/33e7691b94d7d369a0a1410e434850bc51e5572e))
 
-
 ### Performance Improvements
 
 * **imageproxy:** do not set cookies to image proxy so CDNs can cache images ([#3332](https://github.com/fallenbagel/jellyseerr/issues/3332)) ([966639d](https://github.com/fallenbagel/jellyseerr/commit/966639df430d32f6bfebdb16314dc4590d21caf8))
 
 ## [1.4.1](https://github.com/fallenbagel/jellyseerr/compare/v1.4.0...v1.4.1) (2023-01-31)
-
 
 ### Bug Fixes
 
@@ -11852,7 +11759,6 @@ added back the rest of the cypress settings and removed cypress settings from .p
 * **ui:** style range thumbs correctly for firefox ([#3294](https://github.com/fallenbagel/jellyseerr/issues/3294)) ([9d10e6a](https://github.com/fallenbagel/jellyseerr/commit/9d10e6a88c0996671f1d9d20792e1930dbc82329))
 
 # [1.4.0](https://github.com/fallenbagel/jellyseerr/compare/v1.3.0...v1.4.0) (2023-01-29)
-
 
 ### Bug Fixes
 
@@ -11889,7 +11795,6 @@ added back the rest of the cypress settings and removed cypress settings from .p
 * tooltip shows properly if not in progress ([#3185](https://github.com/fallenbagel/jellyseerr/issues/3185)) ([6face8c](https://github.com/fallenbagel/jellyseerr/commit/6face8cc4564b978fb98af32659b326d8c5cede8))
 * **ui:** series first air date sorting ([#3283](https://github.com/fallenbagel/jellyseerr/issues/3283)) ([374c78c](https://github.com/fallenbagel/jellyseerr/commit/374c78c989cc86bb144a954a91d5d183c4b591c0))
 * update StatusBadgeMini to shrink on title cards (and remove ring) ([#3210](https://github.com/fallenbagel/jellyseerr/issues/3210)) ([042a1a9](https://github.com/fallenbagel/jellyseerr/commit/042a1a950fdd4d4a61edf4bc19657f9b7a526da8))
-
 
 ### Features
 
