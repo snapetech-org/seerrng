@@ -28580,7 +28580,7 @@ paths:
               properties:
                 mediaType:
                   type: string
-                  enum: [movie, tv, music, book, comic, magazine, sports]
+                  enum: [movie, tv, music, book, comic, magazine, adult, sports]
                   example: movie
                 mediaId:
                   oneOf:

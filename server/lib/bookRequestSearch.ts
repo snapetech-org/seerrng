@@ -149,6 +149,7 @@ export class BookRequestSearchManager {
     });
 
     const lazyLibraries = new Map<number, Promise<LazyBook[]>>();
+    const bookorbitApis = new Map<number, BookOrbitAPI>();
     const binderyLibraries = new Map<
       string,
       Promise<Awaited<ReturnType<BinderyAPI['getImportedBooks']>>>
@@ -176,7 +177,8 @@ export class BookRequestSearchManager {
         binderyLibraries,
         binderyRequestIds,
         binderyRequestQueues,
-        binderyDownloadQueues
+        binderyDownloadQueues,
+        bookorbitApis
       ).catch((error) => {
         if (error instanceof LookupBackoffError) {
           logger.debug(error.message, {
@@ -206,7 +208,8 @@ export class BookRequestSearchManager {
     >,
     binderyRequestIds: Map<number, Set<number>>,
     binderyRequestQueues: Map<number, Promise<BinderyRequestQueueSnapshot>>,
-    binderyDownloadQueues: Map<number, Promise<BinderyQueueItem[]>>
+    binderyDownloadQueues: Map<number, Promise<BinderyQueueItem[]>>,
+    bookorbitApis: Map<number, BookOrbitAPI>
   ): Promise<void> {
     if (terminalOperationStates.has(operation.state)) {
       await this.finalizeRequest(operation.requestId);
@@ -265,7 +268,11 @@ export class BookRequestSearchManager {
         );
         return;
       }
-      const bookorbit = new BookOrbitAPI(server);
+      let bookorbit = bookorbitApis.get(server.id);
+      if (!bookorbit) {
+        bookorbit = new BookOrbitAPI(server);
+        bookorbitApis.set(server.id, bookorbit);
+      }
       const request = await bookorbit.getRequest(operation.bookorbitRequestId);
       if (request.mediaKind !== operation.format) {
         await this.failBinderyRequest(

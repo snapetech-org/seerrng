@@ -9,6 +9,11 @@ Global Search brings results from SeerrNG's enabled media catalogs into one
 place. Movie and TV results, people, music, books, authors, comics, and
 magazines keep their media-specific result details and actions.
 
+Select **Music** to search for albums and artists. Any one of Lidarr, Aurral,
+or DroppedNeedle enables music search and suggestions. If **Music** is missing,
+check that a music service is configured and that the music category is enabled
+for both the server and your account.
+
 TMDB movie collections appear with the other results on the **All** search
 view. Select a collection to open its collection page, where SeerrNG shows its
 movie members and the existing collection request and playback actions.
