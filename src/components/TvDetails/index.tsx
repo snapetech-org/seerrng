@@ -54,7 +54,6 @@ import {
   useCallback,
   useEffect,
   useMemo,
-  useRef,
   useState,
   type ReactNode,
 } from 'react';
@@ -141,7 +140,6 @@ const TvDetails = ({
       : tv?.id
         ? tv.id.toString()
         : '';
-  const sawDownload = useRef(false);
 
   const {
     data,
@@ -150,8 +148,7 @@ const TvDetails = ({
     isValidating: seriesLoading,
   } = useSWR<TvDetailsType, AxiosError>(tvId ? `/api/v1/tv/${tvId}` : null, {
     fallbackData: tv,
-    refreshInterval: (latest) =>
-      mediaRefreshInterval(latest?.mediaInfo, sawDownload, 15000),
+    refreshInterval: (latest) => mediaRefreshInterval(latest?.mediaInfo, 15000),
   });
   useEffect(() => {
     setToggleWatchlist(!data?.onUserWatchlist);

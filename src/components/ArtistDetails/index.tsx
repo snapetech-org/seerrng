@@ -19,7 +19,7 @@ import type Media from '@server/entity/Media';
 import type { AlbumResult } from '@server/models/Search';
 import axios from 'axios';
 import { useRouter } from 'next/router';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useIntl } from 'react-intl';
 import useSWR from 'swr';
 
@@ -97,7 +97,6 @@ const ArtistDetails = () => {
   const router = useRouter();
   const { hasPermission } = useUser();
   const artistId = router.query.artistId as string | undefined;
-  const sawDownload = useRef(false);
   const { data, error } = useSWR<ArtistData>(
     artistId ? `/api/v1/artist/${encodeApiPathSegment(artistId)}` : null,
     {
@@ -106,7 +105,6 @@ const ArtistDetails = () => {
       refreshInterval: (latest) =>
         mediaListRefreshInterval(
           (latest?.releaseGroups ?? []).map((album) => album.mediaInfo),
-          sawDownload,
           15000
         ),
     }

@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### User-facing changes
+
+#### Fixed
+
+- **Downloads:** Detail and request views keep polling while SeerrNG reports that media is processing, including when someone opens a page after its provider queue item has disappeared. This extends download polling independently adapted from upstream Seerr by [@fallenbagel](https://github.com/fallenbagel) in [commit `debd54d7d`](https://github.com/seerr-team/seerr/commit/debd54d7df34283e079075c895b2fb05ea6b1466).
+
 ## [3.72.81](https://github.com/snapetech-org/seerrng/compare/v3.72.77..v3.72.81) - 2026-12-28
 
 ### User-facing changes
