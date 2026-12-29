@@ -401,7 +401,12 @@ test('movie and TV details show valid available ratings and safe links', async (
   const allRatings = page.getByRole('button', {
     name: /^Show all \d+ ratings$/,
   });
-  if (await allRatings.count()) await allRatings.click();
+  if (await page.evaluate(() => window.innerWidth < 700)) {
+    await expect(allRatings).toBeVisible();
+    await allRatings.click();
+  } else if (await allRatings.count()) {
+    await allRatings.click();
+  }
   await expect(
     page.getByTitle('Rotten Tomatoes critics: 0%', { exact: true })
   ).toBeVisible();
