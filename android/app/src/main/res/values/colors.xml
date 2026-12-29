@@ -1,4 +1,5 @@
 <resources>
+    <color name="launcher_background">#171733</color>
     <color name="brand_blue">#2B5C9A</color>
     <color name="brand_blue_dark">#193B66</color>
     <color name="ink">#17212F</color>

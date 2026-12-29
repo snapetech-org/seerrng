@@ -5,15 +5,11 @@ export function BrandMark({ branding = site() }: { branding?: Site }) {
   const s = branding;
   return (
     <>
-      {s.logo ? (
-        <img
-          className={`mark mark-img mark-${s.logoShape}`}
-          src={s.logo}
-          alt=""
-        />
-      ) : (
-        <span className="mark mark-own" aria-hidden="true" />
-      )}
+      <img
+        className={s.logo ? `mark mark-img mark-${s.logoShape}` : 'mark'}
+        src={s.logo ?? `${import.meta.env.BASE_URL}icon-192.png?v=squircle`}
+        alt={s.name ? '' : 'SeerrNG'}
+      />
       {s.name && <BrandName name={s.name} appearance={s.nameStyle} />}
     </>
   );

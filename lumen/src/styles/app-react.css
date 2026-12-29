@@ -48,15 +48,6 @@
   font-weight: 800;
   font-size: 18px;
 }
-.login-card .brand .mark {
-  width: 30px;
-  height: 30px;
-  border-radius: 9px;
-  background: var(--accent);
-  color: var(--accent-ink);
-  display: grid;
-  place-items: center;
-}
 .login-card h1 {
   font-size: 24px;
   font-weight: 800;
@@ -550,19 +541,18 @@
   text-underline-offset: 3px;
 }
 
-/* admin logo (lumen-config.json branding.logo) in place of the play mark. Written to beat
-   the play mark's own rules (sidebar, sign-in card, settings preview), which give it the
-   accent background. branding.logoShape picks the frame. */
+/* All default marks share one size. Only custom logos use the chosen frame. */
 .brand-name {
   min-inline-size: 0;
   overflow-wrap: anywhere;
 }
-.brand .mark.mark-img {
+.brand .mark {
   width: 30px;
   height: 30px;
-  border-radius: 9px;
   object-fit: contain;
-  background: none;
+}
+.brand .mark.mark-img {
+  border-radius: 9px;
 }
 .brand .mark.mark-img.mark-circle {
   border-radius: 50%;
@@ -574,7 +564,7 @@
   max-width: 160px;
   border-radius: 0;
 }
-.login-card .brand:has(.mark-img, .mark-own) {
+.login-card .brand:has(.mark-img) {
   gap: 14px;
   font-size: 28px;
 }
@@ -587,35 +577,6 @@
   max-width: 240px;
 }
 
-/* SeerrNG's own icon: the ring in the sidebar, the app icon on the sign-in page, each
-   drawn for a light and a dark page */
-:root {
-  --mark: url('../assets/brand/mark-light.webp');
-  --mark-large: url('../assets/brand/mark-large-light.webp');
-}
-:root[data-theme='dark'] {
-  --mark: url('../assets/brand/mark-dark.webp');
-  --mark-large: url('../assets/brand/mark-large-dark.webp');
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --mark: url('../assets/brand/mark-dark.webp');
-    --mark-large: url('../assets/brand/mark-large-dark.webp');
-  }
-}
-:is(.brand, .login-card .brand, .cfg-preview) .mark.mark-own {
-  display: block;
-  flex: none;
-  width: 36px;
-  height: 36px;
-  border-radius: 0;
-  background: var(--mark) center / contain no-repeat;
-}
-.login-card .brand .mark.mark-own {
-  width: 76px;
-  height: 76px;
-  background-image: var(--mark-large);
-}
 /* admin settings page (/me/lumen) */
 .cfg-row {
   display: flex;
@@ -694,15 +655,6 @@
   gap: 10px;
   font-weight: 800;
   font-size: 18px;
-}
-.cfg-preview .mark {
-  width: 30px;
-  height: 30px;
-  border-radius: 9px;
-  background: var(--accent);
-  color: var(--accent-ink);
-  display: grid;
-  place-items: center;
 }
 
 /* ---------- Music search and discovery ---------- */

@@ -272,15 +272,6 @@ body.is-detail .tabbar {
     font-size: 18px;
     font-weight: 800;
   }
-  .side[data-mobile-open='true'] .brand .mark:not(.mark-img, .mark-own) {
-    display: grid;
-    width: 30px;
-    height: 30px;
-    place-items: center;
-    border-radius: 9px;
-    background: var(--accent);
-    color: var(--accent-ink);
-  }
   .side[data-mobile-open='true'] a {
     display: flex;
     flex: none;
@@ -2648,15 +2639,6 @@ body.is-detail .toast {
     font-weight: 800;
     font-size: 18px;
     letter-spacing: -0.01em;
-  }
-  .brand .mark {
-    width: 30px;
-    height: 30px;
-    border-radius: 9px;
-    background: var(--accent);
-    color: var(--accent-ink);
-    display: grid;
-    place-items: center;
   }
   .side a {
     flex-shrink: 0;

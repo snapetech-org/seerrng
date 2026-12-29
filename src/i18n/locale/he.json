@@ -3738,7 +3738,7 @@
   "components.RequestModal.status": "סטטוס",
   "components.RequestModal.studio": "אולפן",
   "components.RequestModal.ultraHd": "4K",
-  "components.RequestModal.watchAheadActiveForRequest": "הבקשה הזו משאירה {count} בתור מראש.",
+  "components.RequestModal.watchAheadActiveForRequest": "יש {count} בקשות בתור לפני הבקשה הזו.",
   "components.RequestModal.watchAheadAdminManaged": "נקבע על ידי מנהל המערכת",
   "components.RequestModal.watchAheadAssignedButUnavailable": "מנהל המערכת הגדיר את תור הפרקים ל-{count} עבור בקשות הסדרות של {owner}, אך עדיין אי אפשר להפעיל אותו לבקשה הזו.",
   "components.RequestModal.watchAheadEnabledForAccount": "מנהל המערכת הפעיל את תור הפרקים עבור בקשות הסדרות של {owner}, עם {count} פרקים בתור מראש.",

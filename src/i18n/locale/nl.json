@@ -1640,7 +1640,7 @@
   "components.Association.AssociationGraph.recommended": "Aanbevolen",
   "components.Association.AssociationGraph.sharedPerson": "Persoon gemeen",
   "components.Association.AssociationGraph.similar": "Vergelijkbaar",
-  "components.Association.AssociationGraph.weakConnection": "Zwak verband",
+  "components.Association.AssociationGraph.weakConnection": "Zwakke verbinding",
   "components.Association.Filters.album": "Album",
   "components.Association.Filters.any": "Alle",
   "components.Association.Filters.artist": "Artiest",

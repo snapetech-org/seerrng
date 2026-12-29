@@ -87,7 +87,7 @@
   "components.IssueDetails.nocomments": "Няма коментари.",
   "components.IssueDetails.allepisodes": "Всички епизоди",
   "components.Login.signingin": "Влизане…",
-  "components.Layout.SearchInput.searchPlaceholder": "Търсене на филми и сериали",
+  "components.Layout.SearchInput.searchPlaceholder": "Търсене на филми, сериали, музика, книги и хора",
   "components.IssueDetails.season": "Сезон {seasonNumber}",
   "components.IssueDetails.reopenissueandcomment": "Отвори отново с коментар",
   "components.IssueDetails.toaststatusupdatefailed": "Нещо се обърка при актуализирането на статуса на проблема.",

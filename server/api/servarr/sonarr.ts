@@ -387,7 +387,7 @@ export const sanitizeSonarrHistory = (value: unknown): SonarrHistoryEvent[] => {
   });
   return events
     .sort((left, right) => Date.parse(right.date) - Date.parse(left.date))
-    .slice(0, 100);
+    .slice(0, MAX_SONARR_NESTED_RESULTS);
 };
 interface EpisodeResult {
   seriesId: number;

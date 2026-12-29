@@ -825,7 +825,7 @@
   "components.UserProfile.UserSettings.UserNotificationSettings.pushbulletsettingssaved": "Impostazioni di Pushbullet salvate con successo!",
   "components.UserProfile.UserSettings.UserNotificationSettings.pushbulletsettingsfailed": "Impossibile salvare le impostazioni di Pushbullet.",
   "components.UserProfile.UserSettings.UserNotificationSettings.pushoverApplicationTokenTip": "<ApplicationRegistrationLink>Registra un applicazione</ApplicationRegistrationLink> per usarla con {applicationTitle}",
-  "components.UserProfile.UserSettings.UserNotificationSettings.pushoverUserKeyTip": "La tua stringa di 30 caratteri <UsersGroupsLink>per identificare utente o un gruppo</UsersGroupsLink>",
+  "components.UserProfile.UserSettings.UserNotificationSettings.pushoverUserKeyTip": "La tua stringa di 30 caratteri che identifica un utente o un gruppo: <UsersGroupsLink>utente o gruppo</UsersGroupsLink>",
   "components.UserProfile.UserSettings.UserNotificationSettings.validationPushbulletAccessToken": "Devi fornire un access token",
   "components.UserProfile.UserSettings.UserNotificationSettings.validationPushoverApplicationToken": "Devi fornire un application token valido",
   "components.UserProfile.UserSettings.UserNotificationSettings.validationPushoverUserKey": "Devi fornire una chiave utente o di gruppo valida",

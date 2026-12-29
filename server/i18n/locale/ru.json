@@ -6,7 +6,7 @@
   "notifications.agents.email.autoRequested": "Новый запрос на {mediaType} автоматически сформирован:",
   "notifications.agents.email.autoRequested4k": "Новый запрос на {mediaType} в 4K автоматически сформирован:",
   "notifications.agents.email.availableRequest": "Ваш запрос на {mediaType} стал доступен:",
-  "notifications.agents.email.availableRequest4k": "Ваш запрос на {mediaType} в 4K стал доступен:",
+  "notifications.agents.email.availableRequest4k": "Запрошенный вами контент ({mediaType}) в 4K теперь доступен:",
   "notifications.agents.email.declinedRequest": "Ваш запрос на {mediaType} был отклонён:",
   "notifications.agents.email.declinedRequest4k": "Ваш запрос на {mediaType} в 4K был отклонён:",
   "notifications.agents.email.issue": "проблема",

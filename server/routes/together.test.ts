@@ -41,15 +41,28 @@ const change = (name: string, payload: object, url = path) =>
     .send(payload);
 function allow() {
   vi.spyOn(catalog, 'getAggregatedTvMetadata').mockImplementation(
-    async (id) =>
-      ({
-        details: {
-          id,
-          keywords: { results: [] },
+    async (id) => ({
+      details: {
+        id,
+        keywords: { results: [] },
+        genres: [],
+        content_ratings: { results: [] },
+      } as unknown as Awaited<
+        ReturnType<typeof catalog.getAggregatedTvMetadata>
+      >['details'],
+      provenance: {
+        sources: [],
+        fields: {},
+        expiresAt: '2099-01-01T00:00:00.000Z',
+        supplemental: {
           genres: [],
-          content_ratings: { results: [] },
+          studios: [],
+          networks: [],
+          directors: [],
+          writers: [],
         },
-      }) as Awaited<ReturnType<typeof catalog.getAggregatedTvMetadata>>
+      },
+    })
   );
 }
 it('applies the SQLite migration and shares only the last episode across two accounts', async () => {

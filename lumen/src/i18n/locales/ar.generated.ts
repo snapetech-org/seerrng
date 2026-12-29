@@ -796,11 +796,11 @@ export const messages = {
     'تاريخ الإصدار',
   'components.Settings.SettingsJobsCache.jobcancelled':
     '{jobname} تم إلغاء هذه المهمة.',
-  'components.Settings.SettingsJobsCache.jobdisabled': '{jobname} معاق',
+  'components.Settings.SettingsJobsCache.jobdisabled': 'تم تعطيل {jobname}.',
   'components.Settings.SettingsJobsCache.jobenabled': '{jobname} مُتاح',
   'components.Settings.SettingsJobsCache.jobstarted':
     '{jobname} بدأ عمل هذه المهمة.',
-  'components.Settings.SettingsJobsCache.runnow': 'تنفيذ " الآن "',
+  'components.Settings.SettingsJobsCache.runnow': 'نفّذ الآن',
   'components.Settings.SettingsJobsCache.software-request-reconciliation':
     'طلب البرمجيات',
   'components.Settings.SettingsJobsCache.sonarr-scan': 'مسح Sonarr',

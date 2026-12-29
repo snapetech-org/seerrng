@@ -1159,7 +1159,7 @@
   "components.Settings.Notifications.NotificationsNtfy.url": "Szerver gyökér URL-je",
   "components.Settings.Notifications.NotificationsNtfy.username": "Felhasználónév",
   "components.Settings.Notifications.NotificationsNtfy.usernamePasswordAuth": "Felhasználónév + jelszó hitelesítés",
-  "components.Settings.Notifications.NotificationsNtfy.validationNtfyTopic": "Meg kell adnia egy topic-ot",
+  "components.Settings.Notifications.NotificationsNtfy.validationNtfyTopic": "Meg kell adnia egy témát.",
   "components.Settings.Notifications.NotificationsNtfy.validationNtfyUrl": "Érvényes URL-címet kell megadnia",
   "components.Settings.Notifications.NotificationsNtfy.validationTypes": "Legalább egy értesítési típust ki kell választania",
   "components.Settings.Notifications.NotificationsPushover.deviceDefault": "Eszköz alapértelmezett",

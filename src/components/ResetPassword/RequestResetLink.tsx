@@ -50,7 +50,7 @@ const ResetPassword = () => {
         <div className="relative h-48 w-full max-w-full">
           <Image
             src={versionedAsset('/logo_stacked.svg')}
-            alt="Seerr"
+            alt="SeerrNG"
             fill
             className="object-contain"
           />

@@ -483,7 +483,7 @@ export const messages = {
   'components.Settings.Notifications.NotificationsPushbullet.toastPushbulletTestFailed':
     'Пробно Pushbullet обавештење није послато.',
   'components.Settings.Notifications.NotificationsPushbullet.toastPushbulletTestSuccess':
-    'Pushbullet probno obaveštenje poslato!',
+    'Pushbullet probno obaveštenje je poslato!',
   'components.Settings.Notifications.NotificationsPushbullet.validationTypes':
     'Изабери бар једну врсту обавештења',
   'components.Settings.Notifications.NotificationsPushover.accessToken':
@@ -590,14 +590,14 @@ export const messages = {
   'components.Settings.Notifications.botUsername': 'Bot korisničko ime',
   'components.Settings.Notifications.chatId': 'Chat-ID',
   'components.Settings.Notifications.discordsettingsfailed':
-    'Discord notifikacija za podešavanje nije uspešno sačuvana.',
+    'Čuvanje Discord podešavanja obaveštenja nije uspelo.',
   'components.Settings.Notifications.discordsettingssaved':
-    'Discord notifikacija uspešno sačuvana!',
+    'Discord podešavanja obaveštenja su uspešno sačuvana!',
   'components.Settings.Notifications.emailsender': 'Adresa pošiljaoca',
   'components.Settings.Notifications.emailsettingsfailed':
-    'Email notifikacija nije uspešno sačuvana.',
+    'Čuvanje podešavanja imejl obaveštenja nije uspelo.',
   'components.Settings.Notifications.emailsettingssaved':
-    'Email notifikacija uspešno sačuvana!',
+    'Podešavanja imejl obaveštenja su uspešno sačuvana!',
   'components.Settings.Notifications.embedPoster': 'Уметни постер',
   'components.Settings.Notifications.enableMentions': 'Омогући помињања',
   'components.Settings.Notifications.encryption': 'Начин шифровања',
@@ -638,7 +638,7 @@ export const messages = {
   'components.Settings.Notifications.userEmailRequired':
     'Захтевај адресу е-поште корисника',
   'components.Settings.Notifications.validationEmail':
-    'Morate uneti validnu email adresu',
+    'Morate uneti važeću imejl adresu',
   'components.Settings.Notifications.validationTypes':
     'Изабери бар једну врсту обавештења',
   'components.Settings.Notifications.webhookRoleId': 'ID улоге за обавештења',
@@ -1268,7 +1268,7 @@ export const messages = {
   'components.UserProfile.UserSettings.UserGeneralSettings.streamingSubscriptionsTip':
     'Изабери сервисе на које је овај корисник претплаћен. Правила за захтеве прво користе регион за стриминг овог корисника. Ако није подешен, користе општи регион за стриминг, а ако ни он није подешен, користе САД. Понуде за изнајмљивање и куповину не рачунају се.',
   'components.UserProfile.UserSettings.UserGeneralSettings.toastSettingsSuccess':
-    'Podašavanja uspešno sačuvana!',
+    'Podešavanja su uspešno sačuvana!',
   'components.UserProfile.UserSettings.UserGeneralSettings.user': 'Korisnik',
   'components.UserProfile.UserSettings.UserLinkedAccountsSettings.linkIdentityProvider':
     'Повежи сервис за пријаву',
@@ -1348,7 +1348,7 @@ export const messages = {
   'components.UserProfile.UserSettings.UserNotificationSettings.pgpPublicKey':
     'Јавни PGP кључ',
   'components.UserProfile.UserSettings.UserNotificationSettings.pgpPublicKeyTip':
-    'Enkriptuj email poruke koristeći <OpenPgpLink>OpenPGP</OpenPgpLink>',
+    'Šifrujte imejl poruke pomoću <OpenPgpLink>OpenPGP</OpenPgpLink>',
   'components.UserProfile.UserSettings.UserNotificationSettings.pushbulletAccessToken':
     'Приступни токен',
   'components.UserProfile.UserSettings.UserNotificationSettings.pushbulletAccessTokenTip':
@@ -1372,7 +1372,7 @@ export const messages = {
   'components.UserProfile.UserSettings.UserNotificationSettings.sendSilently':
     'Pošalji tiho',
   'components.UserProfile.UserSettings.UserNotificationSettings.sendSilentlyDescription':
-    'Pošalji notifikacije bez zvuka',
+    'Šalji obaveštenja bez zvuka',
   'components.UserProfile.UserSettings.UserNotificationSettings.sound':
     'Звук обавештења',
   'components.UserProfile.UserSettings.UserNotificationSettings.telegramChatId':
@@ -1410,9 +1410,9 @@ export const messages = {
   'components.UserProfile.UserSettings.UserPasswordChange.newpassword':
     'Nova lozinka',
   'components.UserProfile.UserSettings.UserPasswordChange.toastSettingsSuccess':
-    'Lozinka uspešno sačuvana!',
+    'Lozinka je uspešno sačuvana!',
   'components.UserProfile.UserSettings.UserPasswordChange.validationNewPasswordLength':
-    'Lozinka je previše kratka; mora imati najmanje 8 znakova',
+    'Lozinka je prekratka; mora imati najmanje 8 znakova',
   'components.UserProfile.UserSettings.UserTvSeasonWatchGateAccess.cancelRequest':
     'Откажи захтев',
   'components.UserProfile.UserSettings.UserTvSeasonWatchGateAccess.description':

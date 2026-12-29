@@ -3,10 +3,10 @@ import { useTheme } from '@app/context/ThemeContext';
 import useNativeBranding from '@app/hooks/useNativeBranding';
 import useSettings from '@app/hooks/useSettings';
 import { useUser } from '@app/hooks/useUser';
+import versionedAsset from '@app/utils/versionedAsset';
 import {
   ChevronLeftIcon,
   MoonIcon,
-  PlayIcon,
   SunIcon,
 } from '@heroicons/react/24/outline';
 import type { QuotaResponse } from '@server/interfaces/api/userInterfaces';
@@ -33,13 +33,13 @@ export function PersiusBrand() {
         />
       ) : (
         <>
-          <span>
-            {icon ? (
-              <Image src={icon} alt="" width={30} height={30} unoptimized />
-            ) : (
-              <PlayIcon aria-hidden="true" />
-            )}
-          </span>
+          <Image
+            src={icon ?? versionedAsset('/os_icon.svg')}
+            alt=""
+            width={30}
+            height={30}
+            unoptimized
+          />
           <strong>SeerrNG</strong>
         </>
       )}

@@ -31,7 +31,7 @@ import {
 } from './agent';
 
 const PUBLIC_LOGO_URL =
-  'https://raw.githubusercontent.com/seerr-team/seerr/refs/heads/develop/public/logo_full.svg';
+  'https://raw.githubusercontent.com/snapetech-org/seerrng/main/public/logo_full.png';
 
 const messages = defineMessages('notifications.agents.email', {
   greeting: 'Hi, {recipientName}!',
@@ -125,7 +125,7 @@ class EmailAgent
     const logoUrl = options.usePublicLogo
       ? PUBLIC_LOGO_URL
       : applicationUrl
-        ? `${applicationUrl}/logo_full.svg`
+        ? `${applicationUrl}/logo_full.png`
         : undefined;
 
     if (type === Notification.TEST_NOTIFICATION) {

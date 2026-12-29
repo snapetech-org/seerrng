@@ -1,6 +1,6 @@
 # Upstream source attribution
 
-This ledger publicly credits 201 source records from [seerr-team/seerr](https://github.com/seerr-team/seerr) that informed implemented behavior, maintained documentation, release notes, or active plans in this fork.
+This ledger publicly credits 207 source records from [seerr-team/seerr](https://github.com/seerr-team/seerr) that informed implemented behavior, maintained documentation, release notes, or active plans in this fork.
 
 The linked people made their reports, suggestions, discussions, or code contributions to the upstream project. This is source credit only: it does not claim that they contributed directly to this fork, endorsed it, or participated in the fork integration.
 
@@ -108,7 +108,7 @@ The source files below come from the Seerr v3.5.1 snapshot prepared for the upst
 - [issue #2664](https://github.com/seerr-team/seerr/issues/2664) — “Possible tag.Requests error handling issue,” opened upstream by [@mels0n](https://github.com/mels0n). SeerrNG incorporated, adapted, or verified the represented upstream behavior.
 - [PR #2681](https://github.com/seerr-team/seerr/pull/2681) — “fix: isolate tag fetch failures to prevent sync abort on network errors,” opened upstream by [@gitdeathbot](https://github.com/gitdeathbot). SeerrNG incorporated, adapted, or verified the represented upstream behavior.
 - [PR #2698](https://github.com/seerr-team/seerr/pull/2698) — “fix(requests): skip seasons with no episodes when requesting all seasons,” opened upstream by [@Xyerophyte](https://github.com/Xyerophyte). SeerrNG incorporated, adapted, or verified the represented upstream behavior.
-- [PR #2700](https://github.com/seerr-team/seerr/pull/2700) — “fix(api): update OpenAPI schema to match actual API responses,” opened upstream by [@electather](https://github.com/electather). SeerrNG incorporated, adapted, or verified the represented upstream behavior.
+- [PR #2700](https://github.com/seerr-team/seerr/pull/2700) — “fix(api): update OpenAPI schema to match actual API responses,” contributed to upstream by [@electather](https://github.com/electather). The PR was closed unmerged after identifying mismatches in user, media-request, media-info, watch-provider, and override-rule contracts. SeerrNG independently adapted and verified the same class of contract corrections in its OpenAPI reference and runtime contract tests; this credit does not imply the upstream patch was merged or that the two implementations are identical.
 - [issue #2764](https://github.com/seerr-team/seerr/issues/2764) — “fix: JellyfinImportModal uses children (ReactNode) as query parameter,” opened upstream by [@Logvin](https://github.com/Logvin). SeerrNG incorporated, adapted, or verified the represented upstream behavior.
 - [issue #3015](https://github.com/seerr-team/seerr/issues/3015) — “Discovery Detail Navigate to Next/Previous,” opened upstream by [@Tharic99](https://github.com/Tharic99). SeerrNG incorporated, adapted, or verified the represented upstream behavior.
 - [PR #3017](https://github.com/seerr-team/seerr/pull/3017) — “feat: add a demo feature,” opened upstream by [@gauthier-th](https://github.com/gauthier-th). SeerrNG incorporated, adapted, or verified the represented upstream behavior.
@@ -295,9 +295,12 @@ The source files below come from the Seerr v3.5.1 snapshot prepared for the upst
 
 These additional records are cited by maintained fork source, documentation, release notes, or plans. They are credited as idea/provenance sources without claiming complete implementation.
 
+- [PR #1884](https://github.com/seerr-team/seerr/pull/1884) — “feat(sync): add exempt tags feature for Sonarr/Radarr sync filtering,” proposed upstream by [@mmenanno](https://github.com/mmenanno). SeerrNG cites this closed, unmerged proposal as a non-shipped retirement criterion; the fork does not implement exempt-tag filtering. **Disposition: referenced only; not shipped.**
+- [PR #3109](https://github.com/seerr-team/seerr/pull/3109) — “feat(music): add Lidarr server settings and connectivity,” contributed to upstream Seerr by [@Crow-Control](https://github.com/Crow-Control). SeerrNG cites this PR to describe music work on Seerr’s separate `music` branch; it does not attribute SeerrNG’s music services to this change. **Disposition: referenced as upstream status; not a SeerrNG implementation.**
+- [commit `3592e19`](https://github.com/seerr-team/seerr/commit/3592e19ea1b66d6242cadc8773ae711838b9fac5) — “docs(nixos): update guide to 26.11,” contributed to upstream Seerr by [@ilovelinux](https://github.com/ilovelinux) in [PR #3817](https://github.com/seerr-team/seerr/pull/3817). SeerrNG cites this development revision only as a comparison baseline for the retirement guide; the NixOS documentation change is not adapted or presented as SeerrNG behavior. **Disposition: verification reference only.**
 - [Seerr PR #3166](https://github.com/seerr-team/seerr/pull/3166) — upstream contribution by [@TheReaperJay](https://github.com/TheReaperJay), proposing per-dimension Discover inclusion and exclusion filters. SeerrNG independently adapted genre, studio, series-status, and streaming-provider filtering. **Disposition: partially implemented.** Original-language and country exclusions, including bounded post-filter backfill and pagination estimates, remain deferred; those controls are not available in SeerrNG. This scope was recorded in SeerrNG PR #291.
 
-_Attribution ledger refreshed 2026-12-25; 204 source records._
+_Attribution ledger refreshed 2026-12-28; 207 source records._
 
 ## External dependency security backports
 
