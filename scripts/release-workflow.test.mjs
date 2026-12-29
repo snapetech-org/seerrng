@@ -564,8 +564,8 @@ test('AppImage pins its builder, uses the current launcher, and loads its bundle
   );
   assert.match(
     build.run,
-    /\[\[ "\$sqlite_package_dir" == \/\* && -f "\$sqlite_package_dir\/binding\.gyp" \]\][\s\S]*--volume "\$sqlite_package_dir:\/sqlite-package"[\s\S]*--workdir '\/sqlite-package'/u,
-    'AppImage must validate and mount the resolved absolute SQLite package as the native build directory'
+    /node_addon_api_dir="\$\(node -p[\s\S]*require\.resolve\('node-addon-api\/package\.json',[\s\S]*paths: \[process\.argv\[1\]\][\s\S]*\)" "\$sqlite_package_dir"\)[\s\S]*\[\[ "\$sqlite_package_dir" == \/\* && -f "\$sqlite_package_dir\/binding\.gyp" \]\][\s\S]*\[\[ "\$node_addon_api_dir" == \/\* && -f "\$node_addon_api_dir\/package\.json" \]\][\s\S]*--volume "\$sqlite_package_dir:\/sqlite-package"[\s\S]*--volume "\$node_addon_api_dir:\/node_modules\/node-addon-api:ro"[\s\S]*--workdir '\/sqlite-package'[\s\S]*export NODE_PATH=\/node_modules/u,
+    'AppImage must validate and mount better-sqlite3 and its node-addon-api build dependency'
   );
   assert.match(
     build.run,
