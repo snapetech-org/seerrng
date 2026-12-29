@@ -196,7 +196,7 @@ reviewed by native speakers.
 | English messages in the web interface | 1,714 | 10,999 |
 | Languages at least 90% translated | 20 | 40 |
 | Languages at least 50% translated | 31 | 40 |
-| Typical (median) language | 86% | 98% |
+| Typical (median) language | 86% | 99% |
 | Best translated | Traditional Chinese, 99% | Arabic, 99% |
 | English server messages | 55 | 119 |
 | Server languages at least 90% translated | 18 | 40 |
