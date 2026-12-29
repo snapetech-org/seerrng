@@ -1539,6 +1539,11 @@ test('My Books saves a per-user source and falls back for unsupported formats', 
   await expect(
     page.getByText('BookOrbit Ebook', { exact: true })
   ).toBeVisible();
+  await expect(
+    page.getByText(
+      'A different configured library is supplying a format your preferred source does not support.'
+    )
+  ).toBeVisible();
   await page.getByLabel('Preferred Book Library').selectOption('service:7');
   await expect(
     page.getByText('Bindery Audiobook', { exact: true })
