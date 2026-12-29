@@ -541,7 +541,7 @@
   text-underline-offset: 3px;
 }
 
-/* All default marks share one size. Only custom logos use the chosen frame. */
+/* Only custom logos use the chosen frame. */
 .brand-name {
   min-inline-size: 0;
   overflow-wrap: anywhere;
@@ -564,7 +564,35 @@
   max-width: 160px;
   border-radius: 0;
 }
-.login-card .brand:has(.mark-img) {
+/* SeerrNG's own icon: the round mark in the sidebar, the tile on the sign-in page, each
+   drawn for a light and a dark page (scripts/generate-app-icons.mjs) */
+:root {
+  --mark: url('../assets/brand/mark-light.webp');
+  --mark-large: url('../assets/brand/mark-large-light.webp');
+}
+:root[data-theme='dark'] {
+  --mark: url('../assets/brand/mark-dark.webp');
+  --mark-large: url('../assets/brand/mark-large-dark.webp');
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --mark: url('../assets/brand/mark-dark.webp');
+    --mark-large: url('../assets/brand/mark-large-dark.webp');
+  }
+}
+.brand .mark.mark-own {
+  display: block;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  background: var(--mark) center / contain no-repeat;
+}
+.login-card .brand .mark.mark-own {
+  width: 76px;
+  height: 76px;
+  background-image: var(--mark-large);
+}
+.login-card .brand:has(.mark-img, .mark-own) {
   gap: 14px;
   font-size: 28px;
 }

@@ -6,7 +6,8 @@
 | --- | --- |
 | <img src="./Icon1.webp" width="160" alt="SeerrNG squircle"> | <img src="./icon2.webp" width="160" alt="SeerrNG circle"> |
 
-Keep both WebPs as supplied. Only `Icon1.webp` feeds the app and package assets.
+Keep both WebPs as supplied. `Icon1.webp` feeds the app and package assets, except
+for the Lumen files below.
 The lettering and poster caption come from the existing SeerrNG assets. See
 [NOTICE.md](../NOTICE.md) for attribution.
 
@@ -19,6 +20,20 @@ font for the NG text in the PNG wordmark.
 The regular exports crop the unused outer margin. Maskable and adaptive
 icons leave room for launcher cropping. Apple icons use an opaque background.
 The notification badge uses the light parts of the design as an alpha mask.
+
+## Lumen
+
+Lumen draws the same design for each place it appears. The sources are in `lumen/`.
+
+| Source | Used for |
+| --- | --- |
+| `sidebar-light.webp`, `sidebar-dark.webp` | Round mark in the sidebar, by theme |
+| `sign-in-light.webp`, `sign-in-dark.webp` | Tile on the sign-in page, by theme |
+| `sidebar-light.webp` | Browser tab |
+| `home-screen.webp` | iPhone and iPad home screen, with filled corners |
+| `maskable.webp` | Android home screen, with filled corners and room for cropping |
+
+The 192 and 512 pixel app icons and the notification icon use `Icon1.webp`.
 
 ## Visual checks
 
