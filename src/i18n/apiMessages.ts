@@ -3595,6 +3595,7 @@ export const apiMessages: Record<
   me170115acb01670f29dc: 'Prowlarr SSL setting must be a boolean.',
   me171e0e5bca5b9381658: 'Unable to load avatar image.',
   me17f25d97a009127bbfd: 'Audiobookshelf returned an invalid library list.',
+  me19b61dc36a303b0a999: 'Unable to verify requested seasons. Try again later.',
   me1b2b8c553d40c5815b3: 'Notification outbox extra descriptor is invalid.',
   me1b41fc8e1d4bd73cab7: 'Jellystat API key is required.',
   me1be28d328aa7ccf3bf9: 'overrides.features.requesting must be an object.',
