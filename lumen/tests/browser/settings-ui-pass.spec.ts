@@ -135,6 +135,44 @@ test('More Filters applies the title and every range with one button', async ({
   );
 });
 
+test('a filter typed right after Apply survives the reload of the list', async ({
+  page,
+}) => {
+  await mockServer(page);
+  await page.goto(testAppPath('/movies'));
+  await openDiscoveryFilters(page);
+  await page.locator('details.more-filters summary').click();
+  await page.getByLabel('Minimum Rating').fill('6');
+  const reload = page.waitForRequest(/\/discover\/movies\?.*voteAverageGte=6/);
+  // apply and type in the same moment, before the page can redraw
+  await page
+    .getByRole('button', { name: 'Apply Filters' })
+    .evaluate((button: HTMLElement) => {
+      const high = document.querySelector<HTMLInputElement>(
+        'input[aria-label="Maximum Rating"]'
+      )!;
+      button.click();
+      Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        'value'
+      )!.set!.call(high, '8');
+      high.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+  await reload;
+  await expect(page).toHaveURL(/voteAverageGte=6/);
+  await expect(page.getByLabel('Minimum Rating')).toHaveValue('6');
+  await expect(page.getByLabel('Maximum Rating')).toHaveValue('8');
+
+  // clearing from outside the form still empties it
+  await page
+    .getByRole('button', { name: 'Clear Discovery Filters' })
+    .first()
+    .click();
+  await expect(page).not.toHaveURL(/voteAverageGte/);
+  await expect(page.getByLabel('Minimum Rating')).toHaveValue('');
+  await expect(page.getByLabel('Maximum Rating')).toHaveValue('');
+});
+
 for (const route of ['/movies', '/admin/requests', '/admin', '/requests']) {
   test(`${route} fits the screen with every panel open`, async ({ page }) => {
     await mockServer(page);
