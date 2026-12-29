@@ -45,7 +45,15 @@ interface BookSourcesResponse {
   defaultSourceId?: string;
 }
 
-function BookShelf({ source, library }: { source: string; library?: string }) {
+function BookShelf({
+  source,
+  preferredSource,
+  library,
+}: {
+  source: string;
+  preferredSource?: string;
+  library?: string;
+}) {
   const { t } = useLumenLocale();
   const [page, setPage] = useState(0);
   const [format, setFormat] = useState('all');
@@ -114,7 +122,7 @@ function BookShelf({ source, library }: { source: string; library?: string }) {
       ) : (
         <>
           {shelf.data.resolvedSources?.some(
-            (resolved) => resolved.sourceId !== source && source !== 'auto'
+            (resolved) => resolved.sourceId !== (preferredSource ?? source)
           ) && (
             <p className="note">
               {t(
@@ -432,6 +440,7 @@ export default function MyBooks() {
         <BookShelf
           key={`${sourceId}:${current?.id ?? ''}`}
           source={sourceId}
+          preferredSource={activeSourceId}
           library={current?.id}
         />
       )}
