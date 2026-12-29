@@ -495,12 +495,15 @@ class DroppedNeedleAPI extends ExternalAPI {
         totalPages = Math.min(reportedTotalPages, MAX_TRACK_HISTORY_PAGES);
       }
       outcomes.push(
-        ...response.items.filter(isRecord).map((item) => ({
-          mbid: optionalMbid(item.musicbrainz_id),
-          taskId: asString(item.task_id),
-          requestedAt: (asNumber(item.requested_at) ?? 0) * 1000,
-          status: asString(item.status),
-        }))
+        ...response.items.filter(isRecord).map((item) => {
+          const mbid = optionalMbid(item.musicbrainz_id);
+          return {
+            ...(mbid ? { mbid } : {}),
+            taskId: asString(item.task_id),
+            requestedAt: (asNumber(item.requested_at) ?? 0) * 1000,
+            status: asString(item.status),
+          };
+        })
       );
     }
     return outcomes;
