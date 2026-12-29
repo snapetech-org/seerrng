@@ -1546,6 +1546,24 @@ a.person:hover {
   box-shadow: 0 0 0 1px var(--line);
   overflow: hidden;
 }
+/* a written list (what was requested, what was skipped): rows with room, no bullets */
+ul.slist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+ul.slist > li:not([class]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 10px 14px;
+  font-size: 14px;
+}
+ul.slist > li:not([class]) + li {
+  border-top: 1px solid var(--line);
+}
 .srow {
   display: grid;
   grid-template-columns: 28px minmax(0, 1fr) auto;
