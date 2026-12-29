@@ -9956,7 +9956,7 @@
   "components.Settings.BookLanguages.catalogHelp": "اختر فهرس البيانات الوصفية الأساسي للبحث عن الكتب واكتشافها. تستخدم نتائج Hardcover معرّفات مرتبطة بخدمة Bookshelf المحددة لضمان ارتباط التحقق من الطلبات والتوفر بالمكتبة الصحيحة.",
   "components.Settings.BookLanguages.catalogTitle": "فهرس الكتب",
   "components.Settings.BookLanguages.failed": "تعذر حفظ قيود لغات الكتب. تغييراتك لا تزال موجودة؛ حاول مرة أخرى.",
-  "components.Settings.BookLanguages.hardcover": "Hardcover",
+  "components.Settings.BookLanguages.hardcover": "غلاف مقوّى",
   "components.Settings.BookLanguages.help": "اترك الحقل فارغًا للسماح بجميع اللغات. أو أدخل رموز لغات من ثلاثة أحرف مفصولة بفواصل، مثل eng للإنجليزية أو fre للفرنسية أو ger للألمانية. يعرض البحث والاكتشاف الكتب المطابقة. تتطلب الطلبات طبعة بلغة مسموح بها تم التحقق منها لدى الوجهة؛ وتُحظر اللغات غير المعروفة والوجهات التي لا تتحقق من الطبعات. اختر الكتاب الإلكتروني أو الكتاب الصوتي بشكل منفصل.",
   "components.Settings.BookLanguages.invalid": "أدخل ما يصل إلى 50 رمز لغة من ثلاثة أحرف، مفصولة بفواصل.",
   "components.Settings.BookLanguages.label": "لغات الكتب المسموح بها",

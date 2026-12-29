@@ -3833,7 +3833,7 @@
   "components.Settings.MylarModal.add": "서버 추가",
   "components.Settings.MylarModal.apiKey": "API 키",
   "components.Settings.MylarModal.apiKeyHelp": "Mylar에서 설정 > 웹 인터페이스로 이동해 API를 활성화한 다음, 그곳에서 API 키를 찾으세요.",
-  "components.Settings.MylarModal.baseUrl": "URL Base",
+  "components.Settings.MylarModal.baseUrl": "기본 URL",
   "components.Settings.MylarModal.baseUrlHelp": "Mylar의 Settings > Web Interface에서 URL Base를 설정했다면 여기에 입력하고, 그렇지 않으면 비워 두세요.",
   "components.Settings.MylarModal.compatibilityNote": "Mylar3는 Usenet 및 토렌트 인덱서를 검색할 수 있습니다. Mylar3에서 제공자를 구성하세요. Kapowarr와 BackIssue는 각자의 콘텐츠 확보 소스를 사용합니다.",
   "components.Settings.MylarModal.createmylar": "새 Mylar 서버 추가",

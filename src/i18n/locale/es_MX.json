@@ -95,7 +95,7 @@
   "components.Association.Filters.recommended": "Recomendado",
   "components.Association.Filters.sharedGenre": "Género compartido",
   "components.Association.Filters.sharedPerson": "Conectado",
-  "components.Association.Filters.similar": "Similar",
+  "components.Association.Filters.similar": "Similares",
   "components.Association.Filters.tv": "Serie",
   "components.Association.Filters.year": "Año de lanzamiento",
   "components.Association.Reason.alsoByAuthor": "También de {authorName}",

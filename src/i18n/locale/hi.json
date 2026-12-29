@@ -9553,7 +9553,7 @@
   "components.Discover.StudioSlider.Editor.missingLogo": "इस स्टूडियो का कोई उपयोग योग्य लोगो नहीं है।",
   "components.Discover.StudioSlider.Editor.moveDown": "{name} को नीचे ले जाएँ",
   "components.Discover.StudioSlider.Editor.moveUp": "{name} को ऊपर ले जाएँ",
-  "components.Discover.StudioSlider.Editor.networkId": "TMDB ID {id}",
+  "components.Discover.StudioSlider.Editor.networkId": "TMDB आईडी {id}",
   "components.Discover.StudioSlider.Editor.noNetworks": "कोई स्टूडियो चयनित नहीं है।",
   "components.Discover.StudioSlider.Editor.remove": "{name} हटाएँ",
   "components.Discover.StudioSlider.Editor.reset": "डिफ़ॉल्ट सूची पर रीसेट करें",

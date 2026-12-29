@@ -10163,7 +10163,7 @@
   "components.UpstreamVideoDetails.firstAirDate": "Date de première diffusion",
   "components.UpstreamVideoDetails.fullCrew": "Voir toute l’équipe",
   "components.UpstreamVideoDetails.language": "Langue originale",
-  "components.UpstreamVideoDetails.minutes": "{minutes} minutes",
+  "components.UpstreamVideoDetails.minutes": "{minutes} min",
   "components.UpstreamVideoDetails.network": "Chaîne",
   "components.UpstreamVideoDetails.nextAirDate": "Date de prochaine diffusion",
   "components.UpstreamVideoDetails.originalTitle": "Titre original",

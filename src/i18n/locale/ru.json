@@ -6795,7 +6795,7 @@
   "components.Swipe.sportsSearchHint": "Найдите команду, лигу или соревнование, чтобы создать подборку.",
   "components.Swipe.tasteNotes": "Чего вам сейчас хочется?",
   "components.Swipe.tasteNotesHelp": "Необязательно. Если включена сортировка с помощью ИИ, он учтёт ваши пожелания. Например: «уютные детективы» или «ничего слишком страшного».",
-  "components.Swipe.title": "Swipe",
+  "components.Swipe.title": "Свайп",
   "components.Swipe.trackedCatalog": "Отслеживается в LazyLibrarian",
   "components.Swipe.unavailable": "Swipe недоступен. Возможно, администратор отключил эту функцию или у вашей учётной записи нет права создавать запросы.",
   "components.Swipe.undo": "Отменить",

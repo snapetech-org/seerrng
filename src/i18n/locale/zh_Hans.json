@@ -8687,7 +8687,7 @@
   "utils.ApiMessage.maf684700eb93d19d7629": "開放圖書館返回了一個錯誤的作者搜尋答案。",
   "utils.ApiMessage.maf6adbb4e6ca12c16247": "无法保存媒体过滤器 pin。",
   "utils.ApiMessage.mafb63ae7ce807a73e6ea": "无效 Plex 页面大小",
-  "utils.ApiMessage.mafc29ab5884dc14c2ef5": "[TVDB] {value0}: {value1}",
+  "utils.ApiMessage.mafc29ab5884dc14c2ef5": "[TVDB] {value0}：{value1}",
   "utils.ApiMessage.mafd5801e5e98a40a07bc": "{value0} 必须在 {value1} 和 {value2} 之间",
   "utils.ApiMessage.mafeea1d68b2f23e3c8f3": "需要Navidrome密码。",
   "utils.ApiMessage.mb00227551cdc0fbbca02": "配置的音频图书目录不适用,请再试一次。",
