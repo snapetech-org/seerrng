@@ -54,4 +54,11 @@ export const isActiveSeasonRequest = (season: {
   status?: MediaRequestStatus;
 }): boolean => season.status !== MediaRequestStatus.DECLINED;
 
+/** A completed or declined selection is history, not outstanding request work. */
+export const isOutstandingSeasonRequest = (season: {
+  status?: MediaRequestStatus;
+}): boolean =>
+  season.status !== MediaRequestStatus.DECLINED &&
+  season.status !== MediaRequestStatus.COMPLETED;
+
 export default SeasonRequest;

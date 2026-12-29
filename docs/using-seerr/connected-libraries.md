@@ -31,6 +31,11 @@ reading from the provider.
 
 ## My Books
 
+**My Books** uses Audiobookshelf for each user's personal library. BookOrbit is
+configured separately for reader delivery and book acquisition; it does not
+provide the personal-library view on this page. See
+[reader delivery](./reader-delivery.md) for BookOrbit setup.
+
 An administrator first connects the Audiobookshelf server in Lumen reader
 settings. Then open **My Books** and use your own Audiobookshelf username and
 password. SeerrNG uses the resulting token within your browser session to list

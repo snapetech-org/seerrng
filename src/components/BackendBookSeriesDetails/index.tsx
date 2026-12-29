@@ -13,7 +13,7 @@ import type Media from '@server/entity/Media';
 import type { BookSeriesDetails as SeriesDetails } from '@server/models/BookSeries';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { useMemo, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useIntl } from 'react-intl';
 import useSWR from 'swr';
 
@@ -59,7 +59,6 @@ export default function BookSeriesDetails() {
     typeof router.query.seriesId === 'string'
       ? router.query.seriesId
       : undefined;
-  const sawDownload = useRef(false);
   const { data, error, mutate } = useSWR<SeriesDetails>(
     seriesId ? `/api/v1/book-series/${encodeApiPathSegment(seriesId)}` : null,
     {
@@ -69,7 +68,6 @@ export default function BookSeriesDetails() {
       refreshInterval: (latest) =>
         mediaListRefreshInterval(
           (latest?.entries ?? []).map((entry) => entry.book?.mediaInfo),
-          sawDownload,
           15000
         ),
     }

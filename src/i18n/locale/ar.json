@@ -6344,6 +6344,8 @@
   "components.UserProfile.UserSettings.UserGeneralSettings.role": "صلاحيّات الحساب",
   "components.UserProfile.UserSettings.UserGeneralSettings.save": "حفظ التغييرات",
   "components.UserProfile.UserSettings.UserGeneralSettings.saving": "جاري الحفظ…",
+  "components.UserProfile.UserSettings.UserGeneralSettings.seasonRequestFirstEpisodeOnly": "اطلب الحلقة الأولى فقط من كل موسم محدد",
+  "components.UserProfile.UserSettings.UserGeneralSettings.seasonRequestFirstEpisodeOnlyTip": "تتضمن طلبات الموسم العادية الحلقة الأولى فقط من كل موسم محدد. لا تتغير طلبات الحلقات المحددة والطلبات التلقائية.",
   "components.UserProfile.UserSettings.UserGeneralSettings.seriesrequestlimit": "الحد الأقصى لطلبات المسلسلات",
   "components.UserProfile.UserSettings.UserGeneralSettings.softwarerequestlimit": "حدود طلب البرمجيات",
   "components.UserProfile.UserSettings.UserGeneralSettings.streamingRegion": "منطقة البث",

@@ -698,6 +698,13 @@ export const EXPERIENCE_SETTING_ITEMS: readonly ExperienceSettingMeta[] = [
     sectionGroup: 'account',
   },
   {
+    id: 'you-tv-first-episode',
+    labelKey:
+      'components.UserProfile.UserSettings.UserGeneralSettings.seasonRequestFirstEpisodeOnly',
+    fallback: 'Request only the first episode of each selected season',
+    sectionGroup: 'account',
+  },
+  {
     id: 'you-tv-watch-gate',
     labelKey:
       'components.UserProfile.UserSettings.UserTvSeasonWatchGateAccess.title',

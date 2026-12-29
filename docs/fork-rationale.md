@@ -222,7 +222,9 @@ Retiring SeerrNG would not retire the other forks. Each has its own page:
 [QuestarrNG](https://github.com/snapetech-org/QuestarrNG/blob/main/docs/FORK_RETIREMENT.md),
 [ROMarrNG](https://github.com/snapetech-org/ROMarrNG/blob/main/docs/FORK_RETIREMENT.md),
 [slskdN](https://github.com/snapetech-org/slskdn/blob/main/docs/FORK_RETIREMENT.md),
-[Pleazyng](https://github.com/snapetech-org/pleazyng/blob/main/docs/FORK_RETIREMENT.md)
+[Pleazyng](https://github.com/snapetech-org/pleazyng/blob/main/docs/FORK_RETIREMENT.md),
+[redlibe](https://github.com/snapetech-org/redlibe/blob/main/docs/FORK_RETIREMENT.md), and
+[kwiNG](https://github.com/snapetech-org/kwiNG/blob/main/docs/FORK_RETIREMENT.md).
 
 ## Sources and attribution
 

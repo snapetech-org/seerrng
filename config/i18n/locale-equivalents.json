@@ -2066,7 +2066,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/Setup/index.tsx",
-          "line": 113,
+          "line": 114,
           "defaultMessage": "'Comics'"
         }
       ],
@@ -2346,7 +2346,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/TvDetails/index.tsx",
-          "line": 93,
+          "line": 92,
           "defaultMessage": "'Franchise'"
         }
       ],
@@ -2446,7 +2446,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 45,
+          "line": 46,
           "defaultMessage": "'Album'"
         }
       ],
@@ -2466,7 +2466,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 53,
+          "line": 54,
           "defaultMessage": "'Comic'"
         }
       ],
@@ -2486,7 +2486,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 54,
+          "line": 55,
           "defaultMessage": "'Comics'"
         }
       ],
@@ -2506,7 +2506,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 47,
+          "line": 48,
           "defaultMessage": "'Person'"
         }
       ],
@@ -2526,7 +2526,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 107,
+          "line": 108,
           "defaultMessage": "'Status'"
         }
       ],
@@ -3186,7 +3186,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 109,
+          "line": 110,
           "defaultMessage": "'Experimental'"
         }
       ],
@@ -4694,7 +4694,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/Setup/index.tsx",
-          "line": 116,
+          "line": 117,
           "defaultMessage": "'Sports'"
         }
       ],
@@ -4894,7 +4894,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/TvDetails/index.tsx",
-          "line": 93,
+          "line": 92,
           "defaultMessage": "'Franchise'"
         }
       ],
@@ -5034,7 +5034,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 45,
+          "line": 46,
           "defaultMessage": "'Album'"
         }
       ],
@@ -5054,7 +5054,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 41,
+          "line": 42,
           "defaultMessage": "'Collection'"
         }
       ],
@@ -5074,7 +5074,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 90,
+          "line": 91,
           "defaultMessage": "'Notifications'"
         }
       ],
@@ -5094,7 +5094,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 58,
+          "line": 59,
           "defaultMessage": "'Sports'"
         }
       ],
@@ -6414,7 +6414,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 45,
+          "line": 46,
           "defaultMessage": "'Album'"
         }
       ],
@@ -6434,7 +6434,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 107,
+          "line": 108,
           "defaultMessage": "'Status'"
         }
       ],
@@ -6740,7 +6740,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 109,
+          "line": 110,
           "defaultMessage": "'Experimental'"
         }
       ],
@@ -7066,7 +7066,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 45,
+          "line": 46,
           "defaultMessage": "'Album'"
         }
       ],
@@ -7321,7 +7321,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2624,
+          "line": 2627,
           "defaultMessage": "QuestarrNG: {value0}"
         }
       ],
@@ -7341,7 +7341,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2792,
+          "line": 2795,
           "defaultMessage": "[TVDB] {value0}: {value1}"
         }
       ],
@@ -7621,7 +7621,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 1370,
+          "line": 1373,
           "defaultMessage": "OK"
         }
       ],
@@ -7641,7 +7641,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2503,
+          "line": 2506,
           "defaultMessage": "unstable-order"
         }
       ],
@@ -7661,7 +7661,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2624,
+          "line": 2627,
           "defaultMessage": "QuestarrNG: {value0}"
         }
       ],
@@ -7681,7 +7681,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2792,
+          "line": 2795,
           "defaultMessage": "[TVDB] {value0}: {value1}"
         }
       ],
@@ -7701,7 +7701,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 3982,
+          "line": 3986,
           "defaultMessage": "override-rule:{value0}"
         }
       ],
@@ -9241,7 +9241,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 109,
+          "line": 110,
           "defaultMessage": "Experimental"
         }
       ],
@@ -9281,7 +9281,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2503,
+          "line": 2506,
           "defaultMessage": "unstable-order"
         }
       ],
@@ -9301,7 +9301,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2624,
+          "line": 2627,
           "defaultMessage": "QuestarrNG: {value0}"
         }
       ],
@@ -9321,7 +9321,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2792,
+          "line": 2795,
           "defaultMessage": "[TVDB] {value0}: {value1}"
         }
       ],
@@ -9341,7 +9341,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 3982,
+          "line": 3986,
           "defaultMessage": "override-rule:{value0}"
         }
       ],
@@ -10901,7 +10901,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 45,
+          "line": 46,
           "defaultMessage": "Album"
         }
       ],
@@ -10921,7 +10921,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 72,
+          "line": 73,
           "defaultMessage": "Import"
         }
       ],
@@ -10961,7 +10961,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 1370,
+          "line": 1373,
           "defaultMessage": "OK"
         }
       ],
@@ -10981,7 +10981,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2624,
+          "line": 2627,
           "defaultMessage": "QuestarrNG: {value0}"
         }
       ],
@@ -11001,7 +11001,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2792,
+          "line": 2795,
           "defaultMessage": "[TVDB] {value0}: {value1}"
         }
       ],
@@ -11021,7 +11021,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 3982,
+          "line": 3986,
           "defaultMessage": "override-rule:{value0}"
         }
       ],
@@ -13681,7 +13681,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/TvDetails/index.tsx",
-          "line": 93,
+          "line": 92,
           "defaultMessage": "Franchise"
         }
       ],
@@ -13701,7 +13701,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/TvDetails/index.tsx",
-          "line": 84,
+          "line": 83,
           "defaultMessage": "Trailer"
         }
       ],
@@ -13901,7 +13901,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 45,
+          "line": 46,
           "defaultMessage": "Album"
         }
       ],
@@ -13921,7 +13921,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 47,
+          "line": 48,
           "defaultMessage": "Person"
         }
       ],
@@ -13941,7 +13941,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 107,
+          "line": 108,
           "defaultMessage": "Status"
         }
       ],
@@ -13961,7 +13961,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 68,
+          "line": 69,
           "defaultMessage": "Test"
         }
       ],
@@ -14001,7 +14001,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 1225,
+          "line": 1227,
           "defaultMessage": "{value0} (status {value1})"
         }
       ],
@@ -14021,7 +14021,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 1370,
+          "line": 1373,
           "defaultMessage": "OK"
         }
       ],
@@ -14041,7 +14041,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2503,
+          "line": 2506,
           "defaultMessage": "unstable-order"
         }
       ],
@@ -14061,7 +14061,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2624,
+          "line": 2627,
           "defaultMessage": "QuestarrNG: {value0}"
         }
       ],
@@ -14081,7 +14081,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2792,
+          "line": 2795,
           "defaultMessage": "[TVDB] {value0}: {value1}"
         }
       ],
@@ -14101,7 +14101,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 3982,
+          "line": 3986,
           "defaultMessage": "override-rule:{value0}"
         }
       ],
@@ -15461,7 +15461,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/TvDetails/index.tsx",
-          "line": 84,
+          "line": 83,
           "defaultMessage": "Trailer"
         }
       ],
@@ -15601,7 +15601,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2624,
+          "line": 2627,
           "defaultMessage": "QuestarrNG: {value0}"
         }
       ],
@@ -15621,7 +15621,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2792,
+          "line": 2795,
           "defaultMessage": "[TVDB] {value0}: {value1}"
         }
       ],
@@ -15901,7 +15901,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 1370,
+          "line": 1373,
           "defaultMessage": "OK"
         }
       ],
@@ -15921,7 +15921,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2503,
+          "line": 2506,
           "defaultMessage": "unstable-order"
         }
       ],
@@ -15941,7 +15941,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2624,
+          "line": 2627,
           "defaultMessage": "QuestarrNG: {value0}"
         }
       ],
@@ -15961,7 +15961,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2792,
+          "line": 2795,
           "defaultMessage": "[TVDB] {value0}: {value1}"
         }
       ],
@@ -15981,7 +15981,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 3982,
+          "line": 3986,
           "defaultMessage": "override-rule:{value0}"
         }
       ],
@@ -16721,7 +16721,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2792,
+          "line": 2795,
           "defaultMessage": "[TVDB] {value0}: {value1}"
         }
       ],
@@ -17901,7 +17901,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 109,
+          "line": 110,
           "defaultMessage": "Experimental"
         }
       ],
@@ -17941,7 +17941,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2503,
+          "line": 2506,
           "defaultMessage": "unstable-order"
         }
       ],
@@ -17961,7 +17961,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2624,
+          "line": 2627,
           "defaultMessage": "QuestarrNG: {value0}"
         }
       ],
@@ -17981,7 +17981,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2792,
+          "line": 2795,
           "defaultMessage": "[TVDB] {value0}: {value1}"
         }
       ],
@@ -18001,7 +18001,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 3982,
+          "line": 3986,
           "defaultMessage": "override-rule:{value0}"
         }
       ],
@@ -18781,7 +18781,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 45,
+          "line": 46,
           "defaultMessage": "Album"
         }
       ],
@@ -18821,7 +18821,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 1370,
+          "line": 1373,
           "defaultMessage": "OK"
         }
       ],
@@ -18841,7 +18841,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2503,
+          "line": 2506,
           "defaultMessage": "unstable-order"
         }
       ],
@@ -18861,7 +18861,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2624,
+          "line": 2627,
           "defaultMessage": "QuestarrNG: {value0}"
         }
       ],
@@ -18881,7 +18881,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2792,
+          "line": 2795,
           "defaultMessage": "[TVDB] {value0}: {value1}"
         }
       ],
@@ -18901,7 +18901,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 3982,
+          "line": 3986,
           "defaultMessage": "override-rule:{value0}"
         }
       ],
@@ -19361,7 +19361,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2503,
+          "line": 2506,
           "defaultMessage": "unstable-order"
         }
       ],
@@ -19381,7 +19381,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2624,
+          "line": 2627,
           "defaultMessage": "QuestarrNG: {value0}"
         }
       ],
@@ -19401,7 +19401,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2792,
+          "line": 2795,
           "defaultMessage": "[TVDB] {value0}: {value1}"
         }
       ],
@@ -19421,7 +19421,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 3982,
+          "line": 3986,
           "defaultMessage": "override-rule:{value0}"
         }
       ],
@@ -20361,7 +20361,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 1370,
+          "line": 1373,
           "defaultMessage": "OK"
         }
       ],
@@ -20381,7 +20381,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2503,
+          "line": 2506,
           "defaultMessage": "unstable-order"
         }
       ],
@@ -20401,7 +20401,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2624,
+          "line": 2627,
           "defaultMessage": "QuestarrNG: {value0}"
         }
       ],
@@ -20421,7 +20421,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2792,
+          "line": 2795,
           "defaultMessage": "[TVDB] {value0}: {value1}"
         }
       ],
@@ -20441,7 +20441,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 3982,
+          "line": 3986,
           "defaultMessage": "override-rule:{value0}"
         }
       ],
@@ -23961,7 +23961,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 45,
+          "line": 46,
           "defaultMessage": "Album"
         }
       ],
@@ -24001,7 +24001,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 1225,
+          "line": 1227,
           "defaultMessage": "{value0} (status {value1})"
         }
       ],
@@ -24021,7 +24021,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2503,
+          "line": 2506,
           "defaultMessage": "unstable-order"
         }
       ],
@@ -24041,7 +24041,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2624,
+          "line": 2627,
           "defaultMessage": "QuestarrNG: {value0}"
         }
       ],
@@ -24061,7 +24061,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2792,
+          "line": 2795,
           "defaultMessage": "[TVDB] {value0}: {value1}"
         }
       ],
@@ -24081,7 +24081,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 3982,
+          "line": 3986,
           "defaultMessage": "override-rule:{value0}"
         }
       ],
@@ -24321,7 +24321,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2503,
+          "line": 2506,
           "defaultMessage": "unstable-order"
         }
       ],
@@ -24341,7 +24341,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2624,
+          "line": 2627,
           "defaultMessage": "QuestarrNG: {value0}"
         }
       ],
@@ -24361,7 +24361,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2792,
+          "line": 2795,
           "defaultMessage": "[TVDB] {value0}: {value1}"
         }
       ],
@@ -24381,7 +24381,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 3982,
+          "line": 3986,
           "defaultMessage": "override-rule:{value0}"
         }
       ],
@@ -24541,7 +24541,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2792,
+          "line": 2795,
           "defaultMessage": "[TVDB] {value0}: {value1}"
         }
       ],
@@ -25481,7 +25481,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/TvDetails/index.tsx",
-          "line": 93,
+          "line": 92,
           "defaultMessage": "Franchise"
         }
       ],
@@ -25561,7 +25561,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 45,
+          "line": 46,
           "defaultMessage": "Album"
         }
       ],
@@ -25601,7 +25601,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 1370,
+          "line": 1373,
           "defaultMessage": "OK"
         }
       ],
@@ -25621,7 +25621,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2503,
+          "line": 2506,
           "defaultMessage": "unstable-order"
         }
       ],
@@ -25641,7 +25641,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2624,
+          "line": 2627,
           "defaultMessage": "QuestarrNG: {value0}"
         }
       ],
@@ -25661,7 +25661,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2792,
+          "line": 2795,
           "defaultMessage": "[TVDB] {value0}: {value1}"
         }
       ],
@@ -25681,7 +25681,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 3982,
+          "line": 3986,
           "defaultMessage": "override-rule:{value0}"
         }
       ],
@@ -26481,7 +26481,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2792,
+          "line": 2795,
           "defaultMessage": "[TVDB] {value0}: {value1}"
         }
       ],
@@ -28141,7 +28141,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/TvDetails/index.tsx",
-          "line": 93,
+          "line": 92,
           "defaultMessage": "Franchise"
         }
       ],
@@ -28161,7 +28161,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/TvDetails/index.tsx",
-          "line": 84,
+          "line": 83,
           "defaultMessage": "Trailer"
         }
       ],
@@ -28381,7 +28381,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 45,
+          "line": 46,
           "defaultMessage": "Album"
         }
       ],
@@ -28401,7 +28401,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 68,
+          "line": 69,
           "defaultMessage": "Test"
         }
       ],
@@ -28441,7 +28441,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 1370,
+          "line": 1373,
           "defaultMessage": "OK"
         }
       ],
@@ -28461,7 +28461,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2439,
+          "line": 2442,
           "defaultMessage": "account"
         }
       ],
@@ -28481,7 +28481,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2503,
+          "line": 2506,
           "defaultMessage": "unstable-order"
         }
       ],
@@ -28501,7 +28501,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2624,
+          "line": 2627,
           "defaultMessage": "QuestarrNG: {value0}"
         }
       ],
@@ -28521,7 +28521,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2792,
+          "line": 2795,
           "defaultMessage": "[TVDB] {value0}: {value1}"
         }
       ],
@@ -28541,7 +28541,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 3982,
+          "line": 3986,
           "defaultMessage": "override-rule:{value0}"
         }
       ],
@@ -28721,7 +28721,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2792,
+          "line": 2795,
           "defaultMessage": "[TVDB] {value0}: {value1}"
         }
       ],
@@ -31721,7 +31721,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/Setup/index.tsx",
-          "line": 113,
+          "line": 114,
           "defaultMessage": "Comics"
         }
       ],
@@ -32021,7 +32021,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/TvDetails/index.tsx",
-          "line": 93,
+          "line": 92,
           "defaultMessage": "Franchise"
         }
       ],
@@ -32041,7 +32041,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/TvDetails/index.tsx",
-          "line": 84,
+          "line": 83,
           "defaultMessage": "Trailer"
         }
       ],
@@ -32381,7 +32381,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 45,
+          "line": 46,
           "defaultMessage": "Album"
         }
       ],
@@ -32401,7 +32401,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 108,
+          "line": 109,
           "defaultMessage": "All"
         }
       ],
@@ -32421,7 +32421,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 53,
+          "line": 54,
           "defaultMessage": "Comic"
         }
       ],
@@ -32441,7 +32441,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 54,
+          "line": 55,
           "defaultMessage": "Comics"
         }
       ],
@@ -32461,7 +32461,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 107,
+          "line": 108,
           "defaultMessage": "Status"
         }
       ],
@@ -32481,7 +32481,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 89,
+          "line": 90,
           "defaultMessage": "Tabs"
         }
       ],
@@ -32521,7 +32521,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 1370,
+          "line": 1373,
           "defaultMessage": "OK"
         }
       ],
@@ -32541,7 +32541,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2503,
+          "line": 2506,
           "defaultMessage": "unstable-order"
         }
       ],
@@ -32561,7 +32561,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2624,
+          "line": 2627,
           "defaultMessage": "QuestarrNG: {value0}"
         }
       ],
@@ -32581,7 +32581,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2792,
+          "line": 2795,
           "defaultMessage": "[TVDB] {value0}: {value1}"
         }
       ],
@@ -32601,7 +32601,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 3982,
+          "line": 3986,
           "defaultMessage": "override-rule:{value0}"
         }
       ],
@@ -33261,7 +33261,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2503,
+          "line": 2506,
           "defaultMessage": "unstable-order"
         }
       ],
@@ -33281,7 +33281,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2624,
+          "line": 2627,
           "defaultMessage": "QuestarrNG: {value0}"
         }
       ],
@@ -33301,7 +33301,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2792,
+          "line": 2795,
           "defaultMessage": "[TVDB] {value0}: {value1}"
         }
       ],
@@ -33321,7 +33321,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 3982,
+          "line": 3986,
           "defaultMessage": "override-rule:{value0}"
         }
       ],
@@ -36001,7 +36001,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/TvDetails/index.tsx",
-          "line": 93,
+          "line": 92,
           "defaultMessage": "Franchise"
         }
       ],
@@ -36021,7 +36021,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/TvDetails/index.tsx",
-          "line": 84,
+          "line": 83,
           "defaultMessage": "Trailer"
         }
       ],
@@ -36161,7 +36161,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 45,
+          "line": 46,
           "defaultMessage": "Album"
         }
       ],
@@ -36181,7 +36181,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 46,
+          "line": 47,
           "defaultMessage": "Artist"
         }
       ],
@@ -36201,7 +36201,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 47,
+          "line": 48,
           "defaultMessage": "Person"
         }
       ],
@@ -36221,7 +36221,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 107,
+          "line": 108,
           "defaultMessage": "Status"
         }
       ],
@@ -36241,7 +36241,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 68,
+          "line": 69,
           "defaultMessage": "Test"
         }
       ],
@@ -36281,7 +36281,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 1225,
+          "line": 1227,
           "defaultMessage": "{value0} (status {value1})"
         }
       ],
@@ -36301,7 +36301,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 1370,
+          "line": 1373,
           "defaultMessage": "OK"
         }
       ],
@@ -36321,7 +36321,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2503,
+          "line": 2506,
           "defaultMessage": "unstable-order"
         }
       ],
@@ -36341,7 +36341,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2624,
+          "line": 2627,
           "defaultMessage": "QuestarrNG: {value0}"
         }
       ],
@@ -36361,7 +36361,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2792,
+          "line": 2795,
           "defaultMessage": "[TVDB] {value0}: {value1}"
         }
       ],
@@ -36381,7 +36381,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 3982,
+          "line": 3986,
           "defaultMessage": "override-rule:{value0}"
         }
       ],
@@ -40821,7 +40821,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/TvDetails/index.tsx",
-          "line": 93,
+          "line": 92,
           "defaultMessage": "Franchise"
         }
       ],
@@ -40841,7 +40841,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/TvDetails/index.tsx",
-          "line": 84,
+          "line": 83,
           "defaultMessage": "Trailer"
         }
       ],
@@ -41021,7 +41021,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/UserProfile/UserSettings/UserGeneralSettings/index.tsx",
-          "line": 136,
+          "line": 140,
           "defaultMessage": "Series"
         }
       ],
@@ -41201,7 +41201,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 45,
+          "line": 46,
           "defaultMessage": "Album"
         }
       ],
@@ -41221,7 +41221,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 141,
+          "line": 142,
           "defaultMessage": "Specials"
         }
       ],
@@ -41241,7 +41241,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 107,
+          "line": 108,
           "defaultMessage": "Status"
         }
       ],
@@ -41321,7 +41321,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 1225,
+          "line": 1227,
           "defaultMessage": "{value0} (status {value1})"
         }
       ],
@@ -41341,7 +41341,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 1370,
+          "line": 1373,
           "defaultMessage": "OK"
         }
       ],
@@ -41361,7 +41361,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2439,
+          "line": 2442,
           "defaultMessage": "account"
         }
       ],
@@ -41381,7 +41381,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2503,
+          "line": 2506,
           "defaultMessage": "unstable-order"
         }
       ],
@@ -41401,7 +41401,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2624,
+          "line": 2627,
           "defaultMessage": "QuestarrNG: {value0}"
         }
       ],
@@ -41421,7 +41421,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2792,
+          "line": 2795,
           "defaultMessage": "[TVDB] {value0}: {value1}"
         }
       ],
@@ -41441,7 +41441,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 3982,
+          "line": 3986,
           "defaultMessage": "override-rule:{value0}"
         }
       ],
@@ -43621,7 +43621,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 45,
+          "line": 46,
           "defaultMessage": "Album"
         }
       ],
@@ -43641,7 +43641,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 51,
+          "line": 52,
           "defaultMessage": "Audiobook"
         }
       ],
@@ -43661,7 +43661,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 68,
+          "line": 69,
           "defaultMessage": "Test"
         }
       ],
@@ -43701,7 +43701,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 1225,
+          "line": 1227,
           "defaultMessage": "{value0} (status {value1})"
         }
       ],
@@ -43721,7 +43721,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 1370,
+          "line": 1373,
           "defaultMessage": "OK"
         }
       ],
@@ -43741,7 +43741,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2503,
+          "line": 2506,
           "defaultMessage": "unstable-order"
         }
       ],
@@ -43761,7 +43761,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2624,
+          "line": 2627,
           "defaultMessage": "QuestarrNG: {value0}"
         }
       ],
@@ -43781,7 +43781,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2792,
+          "line": 2795,
           "defaultMessage": "[TVDB] {value0}: {value1}"
         }
       ],
@@ -43801,7 +43801,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 3982,
+          "line": 3986,
           "defaultMessage": "override-rule:{value0}"
         }
       ],
@@ -44261,7 +44261,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2792,
+          "line": 2795,
           "defaultMessage": "[TVDB] {value0}: {value1}"
         }
       ],
@@ -45181,7 +45181,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/TvDetails/index.tsx",
-          "line": 84,
+          "line": 83,
           "defaultMessage": "Trailer"
         }
       ],
@@ -45281,7 +45281,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 109,
+          "line": 110,
           "defaultMessage": "Experimental"
         }
       ],
@@ -45321,7 +45321,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 1370,
+          "line": 1373,
           "defaultMessage": "OK"
         }
       ],
@@ -45341,7 +45341,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2503,
+          "line": 2506,
           "defaultMessage": "unstable-order"
         }
       ],
@@ -45361,7 +45361,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2624,
+          "line": 2627,
           "defaultMessage": "QuestarrNG: {value0}"
         }
       ],
@@ -45381,7 +45381,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2792,
+          "line": 2795,
           "defaultMessage": "[TVDB] {value0}: {value1}"
         }
       ],
@@ -45401,7 +45401,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 3982,
+          "line": 3986,
           "defaultMessage": "override-rule:{value0}"
         }
       ],
@@ -47841,7 +47841,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/TvDetails/index.tsx",
-          "line": 84,
+          "line": 83,
           "defaultMessage": "Trailer"
         }
       ],
@@ -47961,7 +47961,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 45,
+          "line": 46,
           "defaultMessage": "Album"
         }
       ],
@@ -47981,7 +47981,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 46,
+          "line": 47,
           "defaultMessage": "Artist"
         }
       ],
@@ -48001,7 +48001,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 109,
+          "line": 110,
           "defaultMessage": "Experimental"
         }
       ],
@@ -48041,7 +48041,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 1370,
+          "line": 1373,
           "defaultMessage": "OK"
         }
       ],
@@ -48061,7 +48061,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2503,
+          "line": 2506,
           "defaultMessage": "unstable-order"
         }
       ],
@@ -48081,7 +48081,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2624,
+          "line": 2627,
           "defaultMessage": "QuestarrNG: {value0}"
         }
       ],
@@ -48101,7 +48101,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2792,
+          "line": 2795,
           "defaultMessage": "[TVDB] {value0}: {value1}"
         }
       ],
@@ -48121,7 +48121,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 3982,
+          "line": 3986,
           "defaultMessage": "override-rule:{value0}"
         }
       ],
@@ -48381,7 +48381,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2503,
+          "line": 2506,
           "defaultMessage": "unstable-order"
         }
       ],
@@ -48401,7 +48401,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2624,
+          "line": 2627,
           "defaultMessage": "QuestarrNG: {value0}"
         }
       ],
@@ -48421,7 +48421,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2792,
+          "line": 2795,
           "defaultMessage": "[TVDB] {value0}: {value1}"
         }
       ],
@@ -48441,7 +48441,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 3982,
+          "line": 3986,
           "defaultMessage": "override-rule:{value0}"
         }
       ],
@@ -49481,7 +49481,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 45,
+          "line": 46,
           "defaultMessage": "Album"
         }
       ],
@@ -49521,7 +49521,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 1370,
+          "line": 1373,
           "defaultMessage": "OK"
         }
       ],
@@ -49541,7 +49541,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2503,
+          "line": 2506,
           "defaultMessage": "unstable-order"
         }
       ],
@@ -49561,7 +49561,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2624,
+          "line": 2627,
           "defaultMessage": "QuestarrNG: {value0}"
         }
       ],
@@ -49581,7 +49581,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2792,
+          "line": 2795,
           "defaultMessage": "[TVDB] {value0}: {value1}"
         }
       ],
@@ -49601,7 +49601,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 3982,
+          "line": 3986,
           "defaultMessage": "override-rule:{value0}"
         }
       ],
@@ -50701,7 +50701,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 45,
+          "line": 46,
           "defaultMessage": "Album"
         }
       ],
@@ -50741,7 +50741,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2503,
+          "line": 2506,
           "defaultMessage": "unstable-order"
         }
       ],
@@ -50761,7 +50761,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2624,
+          "line": 2627,
           "defaultMessage": "QuestarrNG: {value0}"
         }
       ],
@@ -50781,7 +50781,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2792,
+          "line": 2795,
           "defaultMessage": "[TVDB] {value0}: {value1}"
         }
       ],
@@ -50801,7 +50801,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 3982,
+          "line": 3986,
           "defaultMessage": "override-rule:{value0}"
         }
       ],
@@ -51901,7 +51901,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 45,
+          "line": 46,
           "defaultMessage": "Album"
         }
       ],
@@ -51921,7 +51921,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 46,
+          "line": 47,
           "defaultMessage": "Artist"
         }
       ],
@@ -51941,7 +51941,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 47,
+          "line": 48,
           "defaultMessage": "Person"
         }
       ],
@@ -51961,7 +51961,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 68,
+          "line": 69,
           "defaultMessage": "Test"
         }
       ],
@@ -52001,7 +52001,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 1370,
+          "line": 1373,
           "defaultMessage": "OK"
         }
       ],
@@ -52021,7 +52021,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2503,
+          "line": 2506,
           "defaultMessage": "unstable-order"
         }
       ],
@@ -52041,7 +52041,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2624,
+          "line": 2627,
           "defaultMessage": "QuestarrNG: {value0}"
         }
       ],
@@ -52061,7 +52061,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2792,
+          "line": 2795,
           "defaultMessage": "[TVDB] {value0}: {value1}"
         }
       ],
@@ -52081,7 +52081,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 3982,
+          "line": 3986,
           "defaultMessage": "override-rule:{value0}"
         }
       ],
@@ -52401,7 +52401,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2503,
+          "line": 2506,
           "defaultMessage": "unstable-order"
         }
       ],
@@ -52421,7 +52421,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2624,
+          "line": 2627,
           "defaultMessage": "QuestarrNG: {value0}"
         }
       ],
@@ -52441,7 +52441,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2792,
+          "line": 2795,
           "defaultMessage": "[TVDB] {value0}: {value1}"
         }
       ],
@@ -52461,7 +52461,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 3982,
+          "line": 3986,
           "defaultMessage": "override-rule:{value0}"
         }
       ],
@@ -55121,7 +55121,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/TvDetails/index.tsx",
-          "line": 93,
+          "line": 92,
           "defaultMessage": "Franchise"
         }
       ],
@@ -55141,7 +55141,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/TvDetails/index.tsx",
-          "line": 84,
+          "line": 83,
           "defaultMessage": "Trailer"
         }
       ],
@@ -55281,7 +55281,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 45,
+          "line": 46,
           "defaultMessage": "Album"
         }
       ],
@@ -55301,7 +55301,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 46,
+          "line": 47,
           "defaultMessage": "Artist"
         }
       ],
@@ -55321,7 +55321,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 47,
+          "line": 48,
           "defaultMessage": "Person"
         }
       ],
@@ -55341,7 +55341,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 107,
+          "line": 108,
           "defaultMessage": "Status"
         }
       ],
@@ -55381,7 +55381,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 1225,
+          "line": 1227,
           "defaultMessage": "{value0} (status {value1})"
         }
       ],
@@ -55401,7 +55401,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 1370,
+          "line": 1373,
           "defaultMessage": "OK"
         }
       ],
@@ -55421,7 +55421,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2503,
+          "line": 2506,
           "defaultMessage": "unstable-order"
         }
       ],
@@ -55441,7 +55441,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2624,
+          "line": 2627,
           "defaultMessage": "QuestarrNG: {value0}"
         }
       ],
@@ -55461,7 +55461,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2792,
+          "line": 2795,
           "defaultMessage": "[TVDB] {value0}: {value1}"
         }
       ],
@@ -55481,7 +55481,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 3982,
+          "line": 3986,
           "defaultMessage": "override-rule:{value0}"
         }
       ],
@@ -56241,7 +56241,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/globalMessages.ts",
-          "line": 68,
+          "line": 69,
           "defaultMessage": "Test"
         }
       ],
@@ -56281,7 +56281,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2503,
+          "line": 2506,
           "defaultMessage": "unstable-order"
         }
       ],
@@ -56301,7 +56301,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2624,
+          "line": 2627,
           "defaultMessage": "QuestarrNG: {value0}"
         }
       ],
@@ -56321,7 +56321,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2792,
+          "line": 2795,
           "defaultMessage": "[TVDB] {value0}: {value1}"
         }
       ],
@@ -56341,7 +56341,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 3982,
+          "line": 3986,
           "defaultMessage": "override-rule:{value0}"
         }
       ],
@@ -56601,7 +56601,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2503,
+          "line": 2506,
           "defaultMessage": "unstable-order"
         }
       ],
@@ -56621,7 +56621,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2624,
+          "line": 2627,
           "defaultMessage": "QuestarrNG: {value0}"
         }
       ],
@@ -56641,7 +56641,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2792,
+          "line": 2795,
           "defaultMessage": "[TVDB] {value0}: {value1}"
         }
       ],
@@ -56661,7 +56661,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 3982,
+          "line": 3986,
           "defaultMessage": "override-rule:{value0}"
         }
       ],
@@ -57001,7 +57001,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2792,
+          "line": 2795,
           "defaultMessage": "[TVDB] {value0}: {value1}"
         }
       ],
@@ -57221,7 +57221,7 @@
       "sourceCallsites": [
         {
           "path": "src/i18n/apiMessages.ts",
-          "line": 2792,
+          "line": 2795,
           "defaultMessage": "[TVDB] {value0}: {value1}"
         }
       ],

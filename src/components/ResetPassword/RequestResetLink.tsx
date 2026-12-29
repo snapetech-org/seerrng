@@ -2,6 +2,7 @@ import AuthBackdrop from '@app/components/Common/AuthBackdrop';
 import Button from '@app/components/Common/Button';
 import PageTitle from '@app/components/Common/PageTitle';
 import LanguagePicker from '@app/components/Layout/LanguagePicker';
+import globalMessages from '@app/i18n/globalMessages';
 import defineMessages from '@app/utils/defineMessages';
 import versionedAsset from '@app/utils/versionedAsset';
 import { ArrowLeftIcon, EnvelopeIcon } from '@heroicons/react/24/solid';
@@ -50,7 +51,7 @@ const ResetPassword = () => {
         <div className="relative h-48 w-full max-w-full">
           <Image
             src={versionedAsset('/logo_stacked.svg')}
-            alt="SeerrNG"
+            alt={intl.formatMessage(globalMessages.applicationBrand)}
             fill
             className="object-contain"
           />

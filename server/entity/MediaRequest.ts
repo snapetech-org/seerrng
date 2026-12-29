@@ -156,7 +156,7 @@ import {
   type QueryRunner,
 } from 'typeorm';
 import Media from './Media';
-import SeasonRequest, { isActiveSeasonRequest } from './SeasonRequest';
+import SeasonRequest, { isOutstandingSeasonRequest } from './SeasonRequest';
 import { User } from './User';
 
 export class RequestPermissionError extends Error {}
@@ -530,6 +530,9 @@ const resolveMusicReleaseGroupId = async (
 
 @Entity()
 export class MediaRequest {
+  /** Internal one-save marker for status changes caused by silent reconciliation. */
+  public suppressStatusNotifications?: boolean;
+
   public static request(
     requestBody: MediaRequestBody,
     user: User,
@@ -731,6 +734,18 @@ export class MediaRequest {
       }
     }
 
+    const useSeasonRequestFirstEpisodeDefault =
+      requestBody.mediaType === MediaType.TV &&
+      !options.isAutoRequest &&
+      !requesterTagOnly &&
+      requestUser.settings?.seasonRequestFirstEpisodeOnly === true;
+    const fullSeasonSelectionUsesFirstEpisodeDefault =
+      useSeasonRequestFirstEpisodeDefault &&
+      (!requestBody.seasonRequests?.length ||
+        requestBody.seasonRequests.every(
+          (selection) => selection.episodeNumbers === undefined
+        ));
+
     const canRequestQuotaApproval =
       options.requestQuotaApproval === true &&
       (requestBody.mediaType === MediaType.MOVIE ||
@@ -763,6 +778,7 @@ export class MediaRequest {
           'user.jellyfinDeviceId',
           'userSettings.id',
           'userSettings.episodeQueueDefaultEpisodeCount',
+          'userSettings.seasonRequestFirstEpisodeOnly',
         ])
         .where('user.id = :requestUserId', { requestUserId: requestUser.id })
         .getOne();
@@ -3315,8 +3331,9 @@ export class MediaRequest {
         }
         watchAheadEpisodeCount = 0;
       } else if (
-        requestBody.seasonRequests?.length !== 1 ||
-        requestBody.seasonRequests[0].episodeNumbers?.length !== 1
+        !fullSeasonSelectionUsesFirstEpisodeDefault &&
+        (requestBody.seasonRequests?.length !== 1 ||
+          requestBody.seasonRequests[0].episodeNumbers?.length !== 1)
       ) {
         throw new RequestPermissionError(
           'Episode Queue requests must specify exactly one starting episode.'
@@ -3983,6 +4000,14 @@ export class MediaRequest {
         .seasonRequests?.length
         ? requestBody.seasonRequests
         : requestedSeasons.map((seasonNumber) => ({ seasonNumber }));
+      if (useSeasonRequestFirstEpisodeDefault) {
+        requestedSeasonSelections = requestedSeasonSelections.map(
+          (selection) =>
+            selection.episodeNumbers === undefined
+              ? { seasonNumber: selection.seasonNumber, episodeNumbers: [1] }
+              : selection
+        );
+      }
       const isServerStagedFullSeriesRequest =
         !settings.main.partialRequestsEnabled &&
         isTvSeasonWatchGateEnabledForUser(requestUser) &&
@@ -4014,7 +4039,7 @@ export class MediaRequest {
       ): boolean => {
         const matchingRows = (request.seasons ?? []).filter(
           (season) =>
-            isActiveSeasonRequest(season) &&
+            isOutstandingSeasonRequest(season) &&
             season.seasonNumber === selection.seasonNumber
         );
         if (!selection.episodeNumbers) {
@@ -4083,7 +4108,7 @@ export class MediaRequest {
                   request.status === MediaRequestStatus.APPROVED)
           )
           .flatMap((request) =>
-            (request.seasons ?? []).filter(isActiveSeasonRequest)
+            (request.seasons ?? []).filter(isOutstandingSeasonRequest)
           );
         const fullyRequestedSeasons = new Set(
           activeRequestedSeasonRows
@@ -4180,10 +4205,19 @@ export class MediaRequest {
       }
 
       if (!settings.main.partialRequestsEnabled && !requesterTagOnly) {
+        const isMultiSeasonFirstEpisodeQueue =
+          fullSeasonSelectionUsesFirstEpisodeDefault &&
+          finalSeasonSelections.length > 1 &&
+          finalSeasonSelections.every(
+            (selection) =>
+              selection.episodeNumbers?.length === 1 &&
+              selection.episodeNumbers[0] === 1
+          );
         const hasSingleQueuedEpisode =
           watchAheadEpisodeCount > 0 &&
-          finalSeasonSelections.length === 1 &&
-          finalSeasonSelections[0].episodeNumbers?.length === 1;
+          ((finalSeasonSelections.length === 1 &&
+            finalSeasonSelections[0].episodeNumbers?.length === 1) ||
+            isMultiSeasonFirstEpisodeQueue);
         if (
           finalSeasonSelections.some(
             (selection) => selection.episodeNumbers !== undefined

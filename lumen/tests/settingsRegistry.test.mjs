@@ -132,6 +132,9 @@ test('searchSettings finds synonym matches and offers did-you-mean typos', () =>
   assert.ok(typoProwlarr.didYouMean);
   assert.match(typoProwlarr.didYouMean.term.toLowerCase(), /prowlarr/);
 
+  const firstEpisode = searchSettings('first episode', SETTINGS_REGISTRY);
+  assert.equal(firstEpisode.results[0]?.entry.id, 'you-tv-first-episode');
+
   assert.equal(damerauLevenshtein('pelx', 'plex'), 1);
 });
 

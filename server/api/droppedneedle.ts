@@ -140,6 +140,8 @@ const asNumber = (value: unknown): number | undefined =>
 const asBoolean = (value: unknown): boolean | undefined =>
   typeof value === 'boolean' ? value : undefined;
 
+const MAX_TRACK_HISTORY_PAGES = 1000;
+
 const UUID_REGEX =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -460,19 +462,51 @@ class DroppedNeedleAPI extends ExternalAPI {
   }
 
   public async getTrackOutcomes() {
-    const response = await this.get<unknown>(
-      '/api/v3/requests/history',
-      { params: { kind: 'track', page: 1, page_size: 100 } },
-      0
-    );
-    if (!isRecord(response) || !Array.isArray(response.items))
-      throw new Error('Invalid DroppedNeedle track history.');
-    return response.items.filter(isRecord).map((item) => ({
-      mbid: optionalMbid(item.musicbrainz_id),
-      taskId: asString(item.task_id),
-      requestedAt: (asNumber(item.requested_at) ?? 0) * 1000,
-      status: asString(item.status),
-    }));
+    const outcomes: {
+      mbid?: string;
+      taskId?: string;
+      requestedAt: number;
+      status?: string;
+    }[] = [];
+    let totalPages = 1;
+    for (let page = 1; page <= totalPages; page += 1) {
+      const response = await this.get<unknown>(
+        '/api/v3/requests/history',
+        {
+          params: {
+            kind: 'track',
+            page,
+            page_size: 100,
+            sort: 'newest',
+          },
+        },
+        0
+      );
+      if (!isRecord(response) || !Array.isArray(response.items))
+        throw new Error('Invalid DroppedNeedle track history.');
+      if (page === 1 && response.total_pages !== undefined) {
+        const reportedTotalPages = response.total_pages;
+        if (
+          typeof reportedTotalPages !== 'number' ||
+          !Number.isSafeInteger(reportedTotalPages) ||
+          reportedTotalPages < 1
+        )
+          throw new Error('Invalid DroppedNeedle track history page count.');
+        totalPages = Math.min(reportedTotalPages, MAX_TRACK_HISTORY_PAGES);
+      }
+      outcomes.push(
+        ...response.items.filter(isRecord).map((item) => {
+          const mbid = optionalMbid(item.musicbrainz_id);
+          return {
+            ...(mbid ? { mbid } : {}),
+            taskId: asString(item.task_id),
+            requestedAt: (asNumber(item.requested_at) ?? 0) * 1000,
+            status: asString(item.status),
+          };
+        })
+      );
+    }
+    return outcomes;
   }
 
   public async getActiveRequests(): Promise<DroppedNeedleActiveRequestItem[]> {

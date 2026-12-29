@@ -117,6 +117,10 @@ const messages = defineMessages(
     plexwatchlistsyncseries: 'Auto-Request Series',
     plexwatchlistsyncseriestip:
       'Automatically request series on your <PlexWatchlistSupportLink>Plex Watchlist</PlexWatchlistSupportLink>',
+    seasonRequestFirstEpisodeOnly:
+      'Request only the first episode of each selected season',
+    seasonRequestFirstEpisodeOnlyTip:
+      'Regular season requests include only episode one from each selected season. Explicit episode selections and automatic requests keep their normal behavior.',
     musicwatchlistsync: 'Auto-Request Music',
     musicwatchlistsynctip:
       'Automatically request albums added to SeerrNG music watchlists when a supported music watchlist source is available.',
@@ -365,6 +369,8 @@ const UserGeneralSettings = () => {
           softwareQuotaDays: data?.softwareQuotaDays,
           watchlistSyncMovies: data?.watchlistSyncMovies,
           watchlistSyncTv: data?.watchlistSyncTv,
+          seasonRequestFirstEpisodeOnly:
+            data?.seasonRequestFirstEpisodeOnly ?? false,
           watchlistSyncMusic: data?.watchlistSyncMusic,
           watchlistSyncBooks: data?.watchlistSyncBooks,
           watchlistSyncComics: data?.watchlistSyncComics,
@@ -457,6 +463,8 @@ const UserGeneralSettings = () => {
                 : null,
               watchlistSyncMovies: values.watchlistSyncMovies,
               watchlistSyncTv: values.watchlistSyncTv,
+              seasonRequestFirstEpisodeOnly:
+                values.seasonRequestFirstEpisodeOnly,
               watchlistSyncMusic: values.watchlistSyncMusic,
               watchlistSyncBooks: values.watchlistSyncBooks,
               watchlistSyncComics: values.watchlistSyncComics,
@@ -1337,6 +1345,28 @@ const UserGeneralSettings = () => {
                     </div>
                   </div>
                 )}
+              <div className="form-row">
+                <label
+                  htmlFor="seasonRequestFirstEpisodeOnly"
+                  className="checkbox-label"
+                >
+                  <span>
+                    {intl.formatMessage(messages.seasonRequestFirstEpisodeOnly)}
+                  </span>
+                  <span className="label-tip">
+                    {intl.formatMessage(
+                      messages.seasonRequestFirstEpisodeOnlyTip
+                    )}
+                  </span>
+                </label>
+                <div className="form-input-area">
+                  <Field
+                    type="checkbox"
+                    id="seasonRequestFirstEpisodeOnly"
+                    name="seasonRequestFirstEpisodeOnly"
+                  />
+                </div>
+              </div>
               <details
                 open={!upstream}
                 className={

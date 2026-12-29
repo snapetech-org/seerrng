@@ -1500,6 +1500,16 @@ const parseGeneralSettingsBody = (
     ];
   }
 
+  if (hasOwn(bodyObject, 'seasonRequestFirstEpisodeOnly')) {
+    const preference = bodyObject.seasonRequestFirstEpisodeOnly;
+    if (typeof preference !== 'boolean') {
+      return {
+        error: 'seasonRequestFirstEpisodeOnly must be a boolean.',
+      };
+    }
+    value.seasonRequestFirstEpisodeOnly = preference;
+  }
+
   if (hasOwn(bodyObject, 'enabledMediaCategories')) {
     const categories = bodyObject.enabledMediaCategories;
     if (categories === null) {
@@ -2009,6 +2019,8 @@ userSettingsRoutes.get<{ id: string }, UserSettingsGeneralResponse>(
             globalSoftwareQuotaLimit: defaultQuotas.software.quotaLimit,
             watchlistSyncMovies: user.settings?.watchlistSyncMovies,
             watchlistSyncTv: user.settings?.watchlistSyncTv,
+            seasonRequestFirstEpisodeOnly:
+              user.settings?.seasonRequestFirstEpisodeOnly ?? false,
             watchlistSyncMusic: user.settings?.watchlistSyncMusic,
             watchlistSyncBooks: user.settings?.watchlistSyncBooks,
             watchlistSyncComics: user.settings?.watchlistSyncComics,
@@ -2177,6 +2189,7 @@ userSettingsRoutes.post<
             'preferredLanguages',
             'watchlistSyncMovies',
             'watchlistSyncTv',
+            'seasonRequestFirstEpisodeOnly',
             'watchlistSyncMusic',
             'watchlistSyncBooks',
             'watchlistSyncComics',
@@ -2247,6 +2260,8 @@ userSettingsRoutes.post<
               : false,
             watchlistSyncMovies: savedUser.settings?.watchlistSyncMovies,
             watchlistSyncTv: savedUser.settings?.watchlistSyncTv,
+            seasonRequestFirstEpisodeOnly:
+              savedUser.settings?.seasonRequestFirstEpisodeOnly ?? false,
             watchlistSyncMusic: savedUser.settings?.watchlistSyncMusic,
             watchlistSyncBooks: savedUser.settings?.watchlistSyncBooks,
             watchlistSyncComics: savedUser.settings?.watchlistSyncComics,

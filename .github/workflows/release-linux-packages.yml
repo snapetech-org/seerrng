@@ -144,6 +144,30 @@ jobs:
         run: bash scripts/ensure-release-tag-on-main.sh "$TAG"
       - name: Install packaging tools
         run: dnf install -y gh rpm-build rpmdevtools systemd-rpm-macros
+      - name: Verify RPM-only recovery prerequisites
+        if: inputs.rpm_only == true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ steps.version.outputs.tag }}
+          RELEASE_VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          assets="$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${RELEASE_TAG}" --jq '.assets[].name')"
+          missing=()
+          for asset in \
+            "seerrng_${RELEASE_VERSION}_amd64.deb" \
+            "seerrng_${RELEASE_VERSION}_amd64.deb.sha256" \
+            "SeerrNG-${RELEASE_VERSION}-x86_64.AppImage" \
+            "SeerrNG-${RELEASE_VERSION}-x86_64.AppImage.sha256"; do
+            if ! grep -Fxq -- "$asset" <<<"$assets"; then
+              missing+=("$asset")
+            fi
+          done
+
+          if (( ${#missing[@]} > 0 )); then
+            printf 'RPM-only recovery requires existing Debian and AppImage assets; missing: %s\n' "${missing[*]}" >&2
+            exit 1
+          fi
       - name: Download Linux asset
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

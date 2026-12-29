@@ -1845,13 +1845,36 @@ export const getAggregatedMovieMetadata = async (
   tmdbId: number,
   language?: string,
   options?: { deferWikidata?: boolean }
-): Promise<AggregatedMovieMetadata> =>
-  (await aggregateVideoMetadata({
+): Promise<AggregatedMovieMetadata> => {
+  const metadata = (await aggregateVideoMetadata({
     tmdbId,
     mediaType: 'movie',
     language,
     ...options,
   })) as AggregatedMovieMetadata;
+
+  if (
+    language &&
+    !language.toLocaleLowerCase().startsWith('en') &&
+    !metadata.provenance.fields.overview?.includes(VideoMetadataSource.TMDB)
+  ) {
+    try {
+      const englishDetails = await new TheMovieDb().getMovie({
+        movieId: tmdbId,
+        language: 'en-US',
+      });
+      const englishOverview = cleanString(englishDetails.overview);
+      if (englishOverview) {
+        metadata.details.overview = englishOverview;
+        metadata.provenance.fields.overview = [VideoMetadataSource.TMDB];
+      }
+    } catch (error) {
+      logProviderRefreshFailure(VideoMetadataSource.TMDB, 'movie', error);
+    }
+  }
+
+  return metadata;
+};
 
 export const getAggregatedTvMetadata = async (
   tmdbId: number,

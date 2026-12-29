@@ -57,6 +57,7 @@ import { RequestDispatchOutbox } from '@server/entity/RequestDispatchOutbox';
 import Season from '@server/entity/Season';
 import SeasonRequest, {
   isActiveSeasonRequest,
+  isOutstandingSeasonRequest,
 } from '@server/entity/SeasonRequest';
 import {
   hasAvailableBookFormat,
@@ -860,7 +861,7 @@ export class MediaRequestSubscriber implements EntitySubscriberInterface<MediaRe
           !entity.seasons?.some(
             (season) =>
               season.seasonNumber === number &&
-              isActiveSeasonRequest(season) &&
+              isOutstandingSeasonRequest(season) &&
               season.episodeNumbers == null
           )
         )
@@ -943,7 +944,7 @@ export class MediaRequestSubscriber implements EntitySubscriberInterface<MediaRe
               request.seasons.some(
                 (season) =>
                   season.seasonNumber === subscription.seasonNumber &&
-                  isActiveSeasonRequest(season) &&
+                  isOutstandingSeasonRequest(season) &&
                   season.episodeNumbers == null
               ))
         )
@@ -1009,7 +1010,7 @@ export class MediaRequestSubscriber implements EntitySubscriberInterface<MediaRe
     }
     if (media[statusKey] === MediaStatus.AVAILABLE) return true;
     const requestedSeasonNumbers = (entity.seasons ?? [])
-      .filter(isActiveSeasonRequest)
+      .filter(isOutstandingSeasonRequest)
       .map((season) => season.seasonNumber);
     return (
       requestedSeasonNumbers.length > 0 &&
@@ -1054,7 +1055,7 @@ export class MediaRequestSubscriber implements EntitySubscriberInterface<MediaRe
       }
       if (serviceStatus.status === MediaStatus.AVAILABLE) return true;
       const requestedSeasonNumbers = (entity.seasons ?? [])
-        .filter(isActiveSeasonRequest)
+        .filter(isOutstandingSeasonRequest)
         .map((season) => season.seasonNumber);
       return (
         requestedSeasonNumbers.length > 0 &&
@@ -1074,7 +1075,7 @@ export class MediaRequestSubscriber implements EntitySubscriberInterface<MediaRe
     }
     if (media[statusKey] === MediaStatus.AVAILABLE) return true;
     const requestedSeasonNumbers = (entity.seasons ?? [])
-      .filter(isActiveSeasonRequest)
+      .filter(isOutstandingSeasonRequest)
       .map((season) => season.seasonNumber);
     return (
       requestedSeasonNumbers.length > 0 &&
@@ -1161,7 +1162,7 @@ export class MediaRequestSubscriber implements EntitySubscriberInterface<MediaRe
 
     if (target.serviceType === 'sonarr') {
       const requestedSeasons = (entity.seasons ?? []).filter(
-        isActiveSeasonRequest
+        isOutstandingSeasonRequest
       );
       if (
         requestedSeasons.length === 0 ||
@@ -1341,7 +1342,7 @@ export class MediaRequestSubscriber implements EntitySubscriberInterface<MediaRe
       );
     }
     const selectedSeasonNumbers = (entity.seasons ?? [])
-      .filter(isActiveSeasonRequest)
+      .filter(isOutstandingSeasonRequest)
       .map((season) => season.seasonNumber);
     const providerSeasons = new Map(
       series.seasons.map((season) => [season.seasonNumber, season])
@@ -1461,6 +1462,9 @@ export class MediaRequestSubscriber implements EntitySubscriberInterface<MediaRe
     entity: MediaRequest,
     event: UpdateEvent<MediaRequest>
   ): Promise<void> {
+    if (entity.suppressStatusNotifications) {
+      return;
+    }
     // Repository.update()/query-builder updates emit a partial object without
     // a stable request id or relations, so they cannot describe one durable
     // per-request notification intent.
@@ -2086,6 +2090,20 @@ export class MediaRequestSubscriber implements EntitySubscriberInterface<MediaRe
     entity: MediaRequest
   ): Promise<boolean | RequestDispatchOutcome> {
     if (
+      entity.type === MediaType.TV &&
+      entity.seasons?.length > 0 &&
+      entity.seasons.every(
+        (season) => season.status === MediaRequestStatus.COMPLETED
+      )
+    ) {
+      // Completed selections are history; do not send them back to Sonarr.
+      entity.status = MediaRequestStatus.COMPLETED;
+      entity.failureReason = null;
+      await getRepository(MediaRequest).save(entity);
+      return true;
+    }
+
+    if (
       entity.status === MediaRequestStatus.APPROVED &&
       entity.type === MediaType.TV
     ) {
@@ -2247,7 +2265,7 @@ export class MediaRequestSubscriber implements EntitySubscriberInterface<MediaRe
           );
 
           const unmatchedSeasons = entity.seasons
-            .filter(isActiveSeasonRequest)
+            .filter(isOutstandingSeasonRequest)
             .map((season) => season.seasonNumber)
             .filter((seasonNumber) => {
               const externalSeasonNumber = externalSeasonNumberFor(
@@ -2436,22 +2454,24 @@ export class MediaRequestSubscriber implements EntitySubscriberInterface<MediaRe
           title: series.name,
           tvdbid: tvdbId,
           seasons: entity.seasons
-            .filter(isActiveSeasonRequest)
+            .filter(isOutstandingSeasonRequest)
             .map((season) =>
               externalSeasonNumberFor(season.seasonNumber, seasonNumberMappings)
             ),
           episodeSelections: entity.seasons
-            .filter(isActiveSeasonRequest)
+            .filter(isOutstandingSeasonRequest)
             .some((season) => season.episodeNumbers != null)
-            ? entity.seasons.filter(isActiveSeasonRequest).map((season) => ({
-                seasonNumber: externalSeasonNumberFor(
-                  season.seasonNumber,
-                  seasonNumberMappings
-                ),
-                ...(season.episodeNumbers
-                  ? { episodeNumbers: season.episodeNumbers }
-                  : {}),
-              }))
+            ? entity.seasons
+                .filter(isOutstandingSeasonRequest)
+                .map((season) => ({
+                  seasonNumber: externalSeasonNumberFor(
+                    season.seasonNumber,
+                    seasonNumberMappings
+                  ),
+                  ...(season.episodeNumbers
+                    ? { episodeNumbers: season.episodeNumbers }
+                    : {}),
+                }))
             : undefined,
           seasonFolder: sonarrSettings.enableSeasonFolders,
           seriesType,
@@ -2461,13 +2481,13 @@ export class MediaRequestSubscriber implements EntitySubscriberInterface<MediaRe
             entity.monitorFutureSeasons,
             (entity.watchAheadEpisodeCount ?? 0) > 0 ||
               entity.seasons
-                .filter(isActiveSeasonRequest)
+                .filter(isOutstandingSeasonRequest)
                 .some((season) => season.episodeNumbers != null) ||
               isTvSeasonWatchGateEnabledForUser(entity.requestedBy),
             resolveSonarrMonitorNewItems(
               sonarrSettings.monitorNewItems,
               entity.seasons
-                .filter(isActiveSeasonRequest)
+                .filter(isOutstandingSeasonRequest)
                 .map((season) => season.seasonNumber),
               series.seasons.map((season) => season.season_number)
             )
@@ -2567,12 +2587,27 @@ export class MediaRequestSubscriber implements EntitySubscriberInterface<MediaRe
         });
 
         if (media) {
-          entity.status = MediaRequestStatus.FAILED;
-          entity.failureReason =
+          const failureReason =
             e instanceof ClassifiedMediaRequestError
               ? e.failureReason
               : MediaRequestFailureReason.DISPATCH_FAILED;
-          await requestRepository.save(entity);
+          const updateResult = await requestRepository.update(
+            { id: entity.id, status: MediaRequestStatus.APPROVED },
+            {
+              status: MediaRequestStatus.FAILED,
+              failureReason,
+            }
+          );
+
+          // A library scan can complete the request while Sonarr is in flight.
+          // Update only the parent row so a stale entity cannot cascade old
+          // season states back over the scan's completed season updates.
+          if (!updateResult.affected) {
+            return true;
+          }
+
+          entity.status = MediaRequestStatus.FAILED;
+          entity.failureReason = failureReason;
 
           logger.warn(
             'Failed to send series request to Sonarr due to connection or configuration error, marking status as FAILED',
@@ -5706,9 +5741,7 @@ export class MediaRequestSubscriber implements EntitySubscriberInterface<MediaRe
       media.mediaType === MediaType.TV &&
       entity.status === MediaRequestStatus.APPROVED
     ) {
-      for (const season of entity.seasons
-        .filter(isActiveSeasonRequest)
-        .filter((season) => season.status !== MediaRequestStatus.COMPLETED)) {
+      for (const season of entity.seasons.filter(isOutstandingSeasonRequest)) {
         season.status = MediaRequestStatus.APPROVED;
         await seasonRequestRepository.save(season);
       }

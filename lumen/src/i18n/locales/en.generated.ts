@@ -1213,6 +1213,10 @@ export const messages = {
     'Music Language Override',
   'components.UserProfile.UserSettings.UserGeneralSettings.preferredLanguageTv':
     'Series Language Override',
+  'components.UserProfile.UserSettings.UserGeneralSettings.seasonRequestFirstEpisodeOnly':
+    'Request only the first episode of each selected season',
+  'components.UserProfile.UserSettings.UserGeneralSettings.seasonRequestFirstEpisodeOnlyTip':
+    'Regular season requests include only episode one from each selected season. Explicit episode selections and automatic requests keep their normal behavior.',
   'components.UserProfile.UserSettings.UserGeneralSettings.role': 'Role',
   'components.UserProfile.UserSettings.UserGeneralSettings.save':
     'Save Changes',
@@ -8506,6 +8510,7 @@ export const messages = {
   'lumen.settingsSearch.title.you-preferred-language-overrides':
     'Per-Media Preferred Languages',
   'lumen.settingsSearch.title.you-watchlist-sync': 'Auto-Request Watchlists',
+  'lumen.settingsSearch.title.you-tv-first-episode': 'First Episode Only',
   'lumen.settingsSearch.title.you-notification-discord':
     'Discord Notifications',
   'lumen.settingsSearch.title.you-notification-telegram':
@@ -8601,6 +8606,8 @@ export const messages = {
     'Connect IMDb watchlists, Goodreads shelves, or Hardcover lists to auto-request titles.',
   'lumen.settingsSearch.help.you-watchlist-sync':
     'Automatically request movies, shows, music, books, comics, or magazines you add to watchlists.',
+  'lumen.settingsSearch.help.you-tv-first-episode':
+    'Request episode one only for regular season requests.',
   'lumen.settingsSearch.help.you-tv-watch-gate':
     'Manage whether later TV seasons require finishing earlier seasons first.',
   'lumen.settingsSearch.help.you-tv-episode-queue':
@@ -9432,6 +9439,8 @@ export const messages = {
     'Links public IMDb, Goodreads, or Hardcover watchlists so newly added titles are automatically checked daily and requested using your permissions.',
   'lumen.help.detail.you-watchlist-sync':
     'When enabled for a media type, titles added to your synced watchlist are requested automatically subject to your approval and quota limits.',
+  'lumen.help.detail.you-tv-first-episode':
+    'When enabled, regular season requests include episode one from each selected season. Requests for specific episodes and automatic requests are unchanged.',
   'lumen.help.detail.you-tv-watch-gate':
     'When enabled, requesting later seasons requires watching the previous regular season (specials excluded). May require manager approval before toggling.',
   'lumen.help.detail.you-tv-episode-queue':

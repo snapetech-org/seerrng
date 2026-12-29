@@ -144,35 +144,22 @@ const getSeriesCoverService = (
   }
 
   const settings = getSettings();
+  const standardCandidate = {
+    serviceId: media.serviceId,
+    externalServiceId: media.externalServiceId,
+    is4k: false,
+  };
+  const fourKCandidate = {
+    serviceId: media.serviceId4k,
+    externalServiceId: media.externalServiceId4k,
+    is4k: true,
+  };
+  // Series artwork is valid for either quality. Prefer the requested copy, then
+  // use the other quality when this title only exists in one Sonarr library.
   const candidates =
     is4k === true
-      ? [
-          {
-            serviceId: media.serviceId4k,
-            externalServiceId: media.externalServiceId4k,
-            is4k: true,
-          },
-        ]
-      : is4k === false
-        ? [
-            {
-              serviceId: media.serviceId,
-              externalServiceId: media.externalServiceId,
-              is4k: false,
-            },
-          ]
-        : [
-            {
-              serviceId: media.serviceId,
-              externalServiceId: media.externalServiceId,
-              is4k: false,
-            },
-            {
-              serviceId: media.serviceId4k,
-              externalServiceId: media.externalServiceId4k,
-              is4k: true,
-            },
-          ];
+      ? [fourKCandidate, standardCandidate]
+      : [standardCandidate, fourKCandidate];
 
   for (const candidate of candidates) {
     if (

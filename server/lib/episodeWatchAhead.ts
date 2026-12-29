@@ -21,7 +21,7 @@ import MediaRequest, {
   runWithRequestAdmission,
 } from '@server/entity/MediaRequest';
 import SeasonRequest, {
-  isActiveSeasonRequest,
+  isOutstandingSeasonRequest,
 } from '@server/entity/SeasonRequest';
 import { User } from '@server/entity/User';
 import type { SeasonEpisodeSelection } from '@server/interfaces/api/seasonInterfaces';
@@ -250,12 +250,19 @@ const getProgressFromRequest = (
 const getStartingProgress = (
   request: MediaRequest
 ): WatchAheadProgress | undefined => {
-  const seasons = request.seasons?.filter(isActiveSeasonRequest) ?? [];
-  if (seasons.length !== 1 || seasons[0].episodeNumbers?.length !== 1)
+  const seasons = request.seasons?.filter(isOutstandingSeasonRequest) ?? [];
+  if (
+    seasons.length === 0 ||
+    seasons.some((season) => season.episodeNumbers?.length !== 1)
+  ) {
     return undefined;
-  const episodeNumber = seasons[0].episodeNumbers[0];
+  }
+  const firstSelection = [...seasons].sort(
+    (left, right) => left.seasonNumber - right.seasonNumber
+  )[0];
+  const episodeNumber = firstSelection.episodeNumbers![0];
   const progress = {
-    seasonNumber: seasons[0].seasonNumber,
+    seasonNumber: firstSelection.seasonNumber,
     episodeNumber: episodeNumber - 1,
   };
   return isValidProgress(progress) ? progress : undefined;
@@ -308,7 +315,7 @@ export const getCoveredEpisodeKeys = (
     }
 
     for (const season of request.seasons ?? []) {
-      if (!isActiveSeasonRequest(season)) continue;
+      if (!isOutstandingSeasonRequest(season)) continue;
       if (season.episodeNumbers == null) {
         for (const episode of episodes) {
           if (episode.seasonNumber === season.seasonNumber) {
