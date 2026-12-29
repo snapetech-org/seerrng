@@ -2497,11 +2497,17 @@ fieldset.setlist > legend {
   align-self: start;
 }
 /* a list inside a card is inset like the card's other rows */
-.setlist > .setlist {
+.setlist > .setlist,
+.setlist > details > summary.set ~ .setlist {
   margin: 0 14px 12px;
 }
 .setlist > .note + .setlist {
   margin-top: 8px;
+}
+/* a message in place of a season's episodes keeps their inset */
+.setlist > details > summary.set ~ p.note {
+  margin: 0;
+  padding: 0 14px 12px;
 }
 /* a dropdown inside a list row gives way before it leaves the card */
 .set > .toolbar,
