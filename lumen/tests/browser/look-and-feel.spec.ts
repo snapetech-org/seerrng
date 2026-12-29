@@ -285,3 +285,134 @@ test('section links sit at the far end in both reading directions', async ({
   expect(await gap('ltr')).toBeLessThanOrEqual(2);
   expect(await gap('rtl')).toBeLessThanOrEqual(2);
 });
+
+test('the way back sits clear of a settings page title', async ({ page }) => {
+  await mocks(page);
+  await page.goto(testAppPath('/admin/lumen'));
+  const title = page.getByRole('heading', { level: 1 });
+  await expect(title).toBeVisible();
+  const [back, heading] = await Promise.all([
+    page.locator('.ph a.btn[href$="/admin"]').boundingBox(),
+    title.boundingBox(),
+  ]);
+  expect(heading!.y - back!.y - back!.height).toBeGreaterThanOrEqual(6);
+});
+
+test('phone filters fit their row and all fields are the same height', async ({
+  page,
+}, info) => {
+  test.skip(info.project.name.includes('desktop'), 'phone layout');
+  await mocks(page);
+  await page.route('**/api/v1/settings/public', (route) =>
+    route.fulfill({ json: { mediaServerType: 2 } })
+  );
+  for (const path of [
+    '**/api/v1/genres/**',
+    '**/api/v1/languages',
+    '**/api/v1/regions',
+  ])
+    await page.route(path, (route) => route.fulfill({ json: [] }));
+  await page.route('**/api/v1/discover/**', (route) =>
+    route.fulfill({
+      json: { page: 1, totalPages: 1, totalResults: 0, results: [] },
+    })
+  );
+  await page.setViewportSize({ width: 360, height: 900 });
+  await page.goto(testAppPath('/movies'));
+  const filters = page.locator('.browse-filters-btn');
+  await expect(filters).toBeVisible();
+  // "Not on Jellyfin" is the longest of the three
+  const toggle = page.locator('.browse-toolbar > .seg');
+  await expect(toggle).toContainText('Not on Jellyfin');
+  expect(
+    await toggle.evaluate((el) => el.scrollWidth - el.clientWidth)
+  ).toBeLessThanOrEqual(1);
+  await filters.click();
+  await page.getByText('More Filters').click();
+  const heights = await page
+    .locator('.more-filters .range-inputs > input')
+    .evaluateAll((fields) =>
+      fields.map((field) => Math.round(field.getBoundingClientRect().height))
+    );
+  expect(heights.length).toBeGreaterThan(4);
+  expect(Math.min(...heights)).toBeGreaterThanOrEqual(38);
+});
+
+test('fields in a narrow panel or card never run past its edge', async ({
+  page,
+}, info) => {
+  test.skip(info.project.name.includes('desktop'), 'phone layout');
+  await mocks(page);
+  await page.route('**/api/v1/genres/**', (route) =>
+    route.fulfill({ json: [{ id: 18, name: 'Drama' }] })
+  );
+  for (const path of ['**/api/v1/languages', '**/api/v1/regions'])
+    await page.route(path, (route) => route.fulfill({ json: [] }));
+  for (const path of ['**/api/v1/discover/**', '**/api/v1/comic/**'])
+    await page.route(path, (route) =>
+      route.fulfill({
+        json: { page: 1, totalPages: 1, totalResults: 0, results: [] },
+      })
+    );
+  await page.route('**/api/v1/settings/public', (route) =>
+    route.fulfill({
+      json: { mediaServerType: 1, enabledMediaCategories: { comic: true } },
+    })
+  );
+  await page.route('**/api/v1/watchproviders/**', (route) =>
+    route.fulfill({ json: [{ id: 8, name: 'Example Stream' }] })
+  );
+  await page.route('**/api/v1/resolve/capabilities', (route) =>
+    route.fulfill({ json: { enabled: true } })
+  );
+  await page.route('**/api/v1/resolve', (route) =>
+    route.fulfill({
+      json: {
+        groups: [
+          {
+            input: 'Example Series With a Long Name',
+            autoSelected: 0,
+            candidates: [
+              {
+                mediaType: 'tv',
+                id: '42',
+                title: 'Example Series With a Long Name',
+                evidence: 'Title match',
+              },
+            ],
+          },
+        ],
+      },
+    })
+  );
+  const outside = (box: string) =>
+    page.locator(box).evaluateAll((panels) =>
+      panels.flatMap((panel) => {
+        const { left, right } = panel.getBoundingClientRect();
+        return [...panel.querySelectorAll('input, select, button, .sel')]
+          .map((el) => [el, el.getBoundingClientRect()] as const)
+          .filter(([, r]) => r.width && (r.left < left || r.right > right + 1))
+          .map(
+            ([el, r]) => `${el.className || el.tagName} by ${r.right - right}px`
+          );
+      })
+    );
+  await page.setViewportSize({ width: 360, height: 900 });
+  for (const path of ['/series?genre=18', '/comics?catalog=1&query=manga']) {
+    await page.goto(testAppPath(path));
+    await page.locator('.browse-filters-btn').click();
+    const panel = page.locator('.more-filters');
+    await expect(panel).toBeVisible();
+    await panel.evaluate((el: HTMLDetailsElement) => (el.open = true));
+    await expect(panel.locator('input').first()).toBeVisible();
+    if (path.startsWith('/series')) {
+      await panel.getByRole('button', { name: 'Streaming Services' }).click();
+      await expect(panel.getByText('Provider Match')).toBeVisible();
+    }
+    expect(await outside('.more-filters'), path).toEqual([]);
+  }
+  await page.goto(testAppPath('/share?title=Example'));
+  await page.getByRole('button', { name: 'Find Matches' }).click();
+  await expect(page.locator('.setlist .set select')).toBeVisible();
+  expect(await outside('.setlist .set'), '/share').toEqual([]);
+});

@@ -392,6 +392,10 @@ body.is-detail .tabbar {
   line-height: 1.05;
   margin-top: 2px;
 }
+/* the way back sits above the title, not on it */
+.ph .btn + h1 {
+  margin-top: 10px;
+}
 .ph .sub {
   color: var(--ink-2);
   margin: 0;
@@ -2481,6 +2485,11 @@ fieldset.setlist > legend {
 .setlist > .note + .setlist {
   margin-top: 8px;
 }
+/* a dropdown inside a list row gives way before it leaves the card */
+.set > .toolbar,
+.set > .toolbar > .sel {
+  min-width: 0;
+}
 .adv-inline > .note + .setlist,
 details:not(.adv) + .dacts {
   margin-top: 10px;
@@ -3445,6 +3454,8 @@ main .admin-groups.admin-groups > section:is(section, details.adv) {
 }
 .more-filters > .filter-grid {
   display: grid;
+  /* a long label never pushes the fields past the panel */
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
   padding-top: 12px;
 }
@@ -3790,6 +3801,8 @@ form:not([class]) > * + section {
     gap: 6px;
   }
   .range-inputs:has(input[type='date']) > input {
+    /* stacked: as tall as the other fields, not squeezed to the text */
+    flex: none;
     width: 100%;
     min-width: 0;
   }
@@ -4087,6 +4100,12 @@ form.issue-filters > :not(details) {
 @media (max-width: 699px) {
   .browse-toolbar > .seg button {
     min-width: 44px;
+  }
+}
+@media (max-width: 380px) {
+  /* "Not on Jellyfin" fits next to Filters on a 360px phone */
+  .browse-toolbar > .seg button {
+    padding-inline: 6px;
   }
 }
 
