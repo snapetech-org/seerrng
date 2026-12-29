@@ -1461,8 +1461,9 @@ a.person:hover {
   .dacts.ph {
     display: none;
   }
-  /* wide windows: the main button keeps a button's width instead of filling the column */
-  .dacts.pc .btn {
+  /* wide windows: the main button keeps a button's width instead of filling the column.
+     The narrow poster column and the series hero size their own buttons. */
+  .dacts.pc:where(:not(.drail-acts, .dhero-acts)) .btn {
     flex: 0 1 auto;
     min-width: 220px;
   }

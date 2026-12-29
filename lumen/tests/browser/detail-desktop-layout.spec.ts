@@ -18,7 +18,7 @@ const crew = [
   { id: 301, name: 'Wren Writer', job: 'Screenplay' },
 ];
 
-async function mock(page: Page) {
+async function mock(page: Page, admin = false) {
   await page.route('https://**/*', (route) => route.abort());
   await page.route('**/lumen-config.json', (route) =>
     route.fulfill({ json: {} })
@@ -29,13 +29,18 @@ async function mock(page: Page) {
       .replace(/^.*\/api\/v1/, '');
     if (path === '/auth/me')
       return route.fulfill({
-        json: { id: 1, displayName: 'Viewer', permissions: 32 },
+        json: { id: 1, displayName: 'Viewer', permissions: admin ? 2 : 32 },
       });
     if (path === '/user/1/settings/main')
       return route.fulfill({ json: { locale: 'en' } });
     if (path === '/settings/public')
       return route.fulfill({
-        json: { mediaServerType: 1, movie3dEnabled: true },
+        json: {
+          mediaServerType: 1,
+          movie3dEnabled: true,
+          movie4kEnabled: admin,
+          series4kEnabled: admin,
+        },
       });
     if (path === '/movie/550/3d')
       return route.fulfill({
@@ -308,6 +313,51 @@ test('desktop detail pages have nothing cut off, overlapping or stray at any wid
     expect(await layoutProblems(page), `open menu at ${width}px`).toEqual([]);
     await page.keyboard.press('Escape');
     await expect(menu).toBeHidden();
+  }
+});
+
+test('an administrator sees every action button apart from the others at any width', async ({
+  page,
+}, info) => {
+  test.skip(!info.project.name.includes('desktop'), 'wide windows only');
+  await mock(page, true);
+  for (const width of [1040, 1280, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 1000 });
+    for (const path of ['/movie/550', '/tv/1396']) {
+      await page.goto(`${mount}${path}`);
+      await expect(page.locator('.dtitle h1')).toBeVisible();
+      if (path === '/movie/550') {
+        const actions = page.locator('.drail-acts');
+        await expect(
+          actions.getByRole('button', { name: 'Manage' })
+        ).toBeVisible();
+        await expect(actions.getByTestId('request-3d')).toBeVisible();
+        const faults = await actions.evaluate((node) => {
+          const rail = node.getBoundingClientRect();
+          const boxes = [...node.querySelectorAll('.btn')].map((button) => ({
+            name: button.textContent?.trim(),
+            box: button.getBoundingClientRect(),
+          }));
+          return boxes.flatMap(({ name, box }, index) => [
+            ...(box.left < rail.left - 1 || box.right > rail.right + 1
+              ? [`${name} leaves the poster column`]
+              : []),
+            ...boxes
+              .slice(index + 1)
+              .filter(
+                (other) =>
+                  box.left < other.box.right &&
+                  other.box.left < box.right &&
+                  box.top < other.box.bottom &&
+                  other.box.top < box.bottom
+              )
+              .map((other) => `${name} overlaps ${other.name}`),
+          ]);
+        });
+        expect(faults, `${path} at ${width}px`).toEqual([]);
+      }
+      expect(await layoutProblems(page), `${path} at ${width}px`).toEqual([]);
+    }
   }
 });
 
