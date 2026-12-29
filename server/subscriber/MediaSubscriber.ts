@@ -90,6 +90,35 @@ export class MediaSubscriber implements EntitySubscriberInterface<Media> {
     return isBookRequestFileAvailable(media, request);
   }
 
+  private async isMovieRequestAvailableAtDestination(
+    manager: EntityManager,
+    media: Media,
+    request: MediaRequest
+  ): Promise<boolean> {
+    const format = request.is4k ? '4k' : 'standard';
+    const target = request.serviceTargets?.find(
+      (item) => item.serviceType === 'radarr' && item.format === format
+    );
+    const serverId =
+      request.serverId ??
+      target?.serverId ??
+      getExternalRuntimeConfig().radarr.find(
+        (server) => server.isDefault && server.is4k === request.is4k
+      )?.id;
+    if (serverId == null) return false;
+
+    const observed = await manager.getRepository(MediaServiceStatus).findOneBy({
+      mediaId: media.id,
+      serviceType: 'radarr',
+      serverId,
+      format,
+    });
+    return (
+      observed?.status === MediaStatus.AVAILABLE ||
+      observed?.status === MediaStatus.DELETED
+    );
+  }
+
   private async isPendingTvRequestAvailable(
     manager: EntityManager,
     media: Media,
@@ -170,6 +199,15 @@ export class MediaSubscriber implements EntitySubscriberInterface<Media> {
           )
             continue;
           if (
+            event.mediaType === MediaType.MOVIE &&
+            !(await this.isMovieRequestAvailableAtDestination(
+              manager,
+              event,
+              request
+            ))
+          )
+            continue;
+          if (
             event.mediaType === MediaType.MAGAZINE
               ? isMagazineRequestFileAvailable(event, request)
               : event.mediaType === MediaType.COMIC
@@ -208,7 +246,8 @@ export class MediaSubscriber implements EntitySubscriberInterface<Media> {
         status: In([
           MediaRequestStatus.APPROVED,
           MediaRequestStatus.FAILED,
-          ...(event.mediaType === MediaType.TV
+          ...(event.mediaType === MediaType.TV ||
+          event.mediaType === MediaType.MOVIE
             ? [MediaRequestStatus.PENDING]
             : []),
         ]),
@@ -243,13 +282,18 @@ export class MediaSubscriber implements EntitySubscriberInterface<Media> {
           }
           let shouldComplete = false;
 
-          if (
+          if (event.mediaType === MediaType.MOVIE) {
+            shouldComplete = await this.isMovieRequestAvailableAtDestination(
+              manager,
+              event,
+              request
+            );
+          } else if (
             (event[request.is4k ? 'status4k' : 'status'] ===
               MediaStatus.AVAILABLE ||
               event[request.is4k ? 'status4k' : 'status'] ===
                 MediaStatus.DELETED) &&
-            (event.mediaType === MediaType.MOVIE ||
-              event.mediaType === MediaType.MUSIC)
+            event.mediaType === MediaType.MUSIC
           ) {
             shouldComplete = true;
           } else if (event.mediaType === MediaType.COMIC) {
@@ -327,6 +371,25 @@ export class MediaSubscriber implements EntitySubscriberInterface<Media> {
           await requestRepository.save(request);
         }
       }
+    );
+  }
+
+  public async reconcileMovieRequestsAfterServiceStatus(
+    mediaId: number,
+    is4k: boolean
+  ): Promise<void> {
+    const mediaRepository = getRepository(Media);
+    const media = await mediaRepository.findOne({
+      where: { id: mediaId },
+      relations: { seasons: true },
+    });
+    if (!media || media.mediaType !== MediaType.MOVIE) return;
+
+    await this.updateRelatedMediaRequest(
+      mediaRepository.manager,
+      media,
+      media,
+      is4k
     );
   }
 
