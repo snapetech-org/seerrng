@@ -1605,6 +1605,41 @@ test('custom name, logo and tab icon', async ({ page }, info) => {
   );
 });
 
+test('the standard icon follows the theme and gives way to a custom logo', async ({
+  page,
+}) => {
+  await fixtures(page, { signedIn: false });
+  await page.goto(testAppPath('/'));
+  const mark = page.locator('.login-card .brand .mark-own');
+  await expect(mark).toBeVisible();
+  await expect(mark).toHaveCSS('width', '76px');
+  await page.evaluate(() => (document.documentElement.dataset.theme = 'dark'));
+  await expect(mark).toHaveCSS('background-image', /mark-large-dark/);
+  await page.evaluate(() => (document.documentElement.dataset.theme = 'light'));
+  await expect(mark).toHaveCSS('background-image', /mark-large-light/);
+  const shown = await mark.evaluate(async (el) => {
+    const image = new Image();
+    image.src = getComputedStyle(el).backgroundImage.slice(5, -2);
+    await image.decode();
+    return image.naturalWidth;
+  });
+  expect(shown).toBe(288);
+  // the tab and home screen icons are the sizes they claim to be
+  for (const [file, size] of [
+    ['favicon-32.png', 32],
+    ['apple-touch-icon.png', 180],
+    ['icon-192.png', 192],
+    ['icon-512.png', 512],
+    ['icon-maskable-512.png', 512],
+  ] as const) {
+    const png = await (await page.request.get(testAppPath(`/${file}`))).body();
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)], file).toEqual([
+      size,
+      size,
+    ]);
+  }
+});
+
 test('unsafe branding addresses are ignored', async ({ page }) => {
   await fixtures(page, {
     signedIn: false,

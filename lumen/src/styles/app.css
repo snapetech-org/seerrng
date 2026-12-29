@@ -272,7 +272,7 @@ body.is-detail .tabbar {
     font-size: 18px;
     font-weight: 800;
   }
-  .side[data-mobile-open='true'] .brand .mark:not(.mark-img) {
+  .side[data-mobile-open='true'] .brand .mark:not(.mark-img, .mark-own) {
     display: grid;
     width: 30px;
     height: 30px;

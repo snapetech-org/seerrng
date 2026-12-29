@@ -1,4 +1,3 @@
-import { Icon } from '../icons';
 import { site, type BrandNameStyle, type Site } from '../mediaServer';
 
 // the logo + name in the sidebar and on the sign-in page (admins can swap both)
@@ -13,9 +12,7 @@ export function BrandMark({ branding = site() }: { branding?: Site }) {
           alt=""
         />
       ) : (
-        <span className="mark">
-          <Icon name="play" size="sm" />
-        </span>
+        <span className="mark mark-own" aria-hidden="true" />
       )}
       {s.name && <BrandName name={s.name} appearance={s.nameStyle} />}
     </>
