@@ -387,7 +387,7 @@ export const sanitizeSonarrHistory = (value: unknown): SonarrHistoryEvent[] => {
   });
   return events
     .sort((left, right) => Date.parse(right.date) - Date.parse(left.date))
-    .slice(0, 100);
+    .slice(0, MAX_SONARR_NESTED_RESULTS);
 };
 interface EpisodeResult {
   seriesId: number;
@@ -1571,20 +1571,41 @@ class SonarrAPI extends ServarrBase<{
     if (!Number.isSafeInteger(seriesId) || seriesId <= 0) {
       throw new Error('A valid Sonarr series ID is required.');
     }
-    if ((await this.getApiVersion()) !== 'v5') return undefined;
+    const apiVersion = await this.getApiVersion();
+    const isV5 = apiVersion === 'v5';
     try {
       const response = await this.request<unknown>(
         'GET',
         '/history/series',
         undefined,
         {
-          params: { seriesId },
+          params: isV5
+            ? { seriesId }
+            : {
+                seriesId,
+                page: 1,
+                pageSize: Math.max(
+                  1,
+                  Math.min(limit, MAX_SONARR_NESTED_RESULTS)
+                ),
+                sortKey: 'date',
+                sortDirection: 'descending',
+                includeEpisode: true,
+              },
           maxContentLength: MAX_SERVARR_LIBRARY_RESPONSE_BYTES,
         }
       );
-      return sanitizeSonarrHistory(response.data).slice(
+      const records = isV5
+        ? response.data
+        : isRecord(response.data)
+          ? response.data.records
+          : undefined;
+      if (!Array.isArray(records)) {
+        throw new Error('Failed to get series history');
+      }
+      return sanitizeSonarrHistory(records).slice(
         0,
-        Math.max(1, Math.min(limit, 100))
+        Math.max(1, Math.min(limit, MAX_SONARR_NESTED_RESULTS))
       );
     } catch (e) {
       logger.error('Unable to retrieve Sonarr series history.', {

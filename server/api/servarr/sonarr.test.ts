@@ -718,6 +718,84 @@ describe('Sonarr v5 metadata and history APIs', () => {
       { seriesId: 42 }
     );
   });
+
+  it('reads paged episode deletion history on Sonarr v3', async () => {
+    const api = buildSonarr('v3');
+    const get = mock.method(getAxios(api), 'get', async (url: string) => {
+      assert.match(url, /\/api\/v3\/history\/series$/);
+      return {
+        data: {
+          records: [
+            {
+              id: 9,
+              date: '2026-12-20T12:00:00Z',
+              eventType: 'episodeFileDeleted',
+              sourceTitle: 'Removed episode',
+              episode: { seasonNumber: 1, episodeNumber: 2 },
+            },
+          ],
+          page: 1,
+          pageSize: 10,
+          totalRecords: 1,
+        },
+      };
+    });
+
+    assert.deepEqual(await api.getSeriesHistory(42, 1_000), [
+      {
+        id: 9,
+        date: '2026-12-20T12:00:00Z',
+        eventType: 'episodeFileDeleted',
+        sourceTitle: 'Removed episode',
+        seasonNumber: 1,
+        episodeNumber: 2,
+      },
+    ]);
+    const historyRequest = get.mock.calls[0];
+    assert.match(
+      String(historyRequest.arguments[0]),
+      /\/api\/v3\/history\/series$/
+    );
+    assert.deepEqual(
+      (historyRequest.arguments[1] as { params?: unknown }).params,
+      {
+        seriesId: 42,
+        page: 1,
+        pageSize: 1_000,
+        sortKey: 'date',
+        sortDirection: 'descending',
+        includeEpisode: true,
+      }
+    );
+  });
+
+  it('keeps the requested Sonarr v3 history page beyond one hundred events', async () => {
+    const api = buildSonarr('v3');
+    const records = Array.from({ length: 150 }, (_, index) => ({
+      id: index + 1,
+      date: new Date(Date.UTC(2026, 0, index + 1)).toISOString(),
+      eventType: 'episodeFileDeleted',
+      sourceTitle: `Removed episode ${index + 1}`,
+      episode: { seasonNumber: 1, episodeNumber: index + 1 },
+    }));
+    mock.method(getAxios(api), 'get', async () => ({ data: { records } }));
+
+    const history = await api.getSeriesHistory(42, 200);
+
+    assert.equal(history?.length, 150);
+    assert.equal(history?.[0]?.id, 150);
+    assert.equal(history?.at(-1)?.id, 1);
+  });
+
+  it('fails closed when the Sonarr history response is malformed', async () => {
+    const api = buildSonarr('v3');
+    mock.method(getAxios(api), 'get', async () => ({ data: {} }));
+
+    await assert.rejects(
+      api.getSeriesHistory(42, 1_000),
+      /Failed to get series history/
+    );
+  });
 });
 
 const series = (overrides: Partial<SonarrSeries> = {}): SonarrSeries => ({

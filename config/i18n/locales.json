@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "baseLocale": "en",
-  "inactiveCatalogs": ["eu", "kab", "sk", "sl"],
+  "inactiveCatalogs": ["kab"],
   "locales": [
     {"tag":"ar","nativeName":"العربية","direction":"rtl","clientFile":"ar.json","serverFile":"ar.json","reviewStatus":"unreviewed"},
     {"tag":"bg","nativeName":"Български","direction":"ltr","clientFile":"bg.json","serverFile":"bg.json","reviewStatus":"unreviewed"},
@@ -14,6 +14,7 @@
     {"tag":"es","nativeName":"Español","direction":"ltr","clientFile":"es.json","serverFile":"es.json","reviewStatus":"unreviewed"},
     {"tag":"es-MX","nativeName":"Español (México)","direction":"ltr","clientFile":"es_MX.json","serverFile":"es-MX.json","fallback":"es","reviewStatus":"unreviewed"},
     {"tag":"et","nativeName":"Eesti","direction":"ltr","clientFile":"et.json","serverFile":"et.json","reviewStatus":"unreviewed"},
+    {"tag":"eu","nativeName":"Euskara","direction":"ltr","clientFile":"eu.json","serverFile":"eu.json","reviewStatus":"unreviewed"},
     {"tag":"fi","nativeName":"Suomi","direction":"ltr","clientFile":"fi.json","serverFile":"fi.json","reviewStatus":"unreviewed"},
     {"tag":"fr","nativeName":"Français","direction":"ltr","clientFile":"fr.json","serverFile":"fr.json","reviewStatus":"unreviewed"},
     {"tag":"hr","nativeName":"Hrvatski","direction":"ltr","clientFile":"hr.json","serverFile":"hr.json","reviewStatus":"unreviewed"},
@@ -33,6 +34,8 @@
     {"tag":"pt-PT","nativeName":"Português (Portugal)","direction":"ltr","clientFile":"pt_PT.json","serverFile":"pt-PT.json","reviewStatus":"unreviewed"},
     {"tag":"ro","nativeName":"Română","direction":"ltr","clientFile":"ro.json","serverFile":"ro.json","reviewStatus":"unreviewed"},
     {"tag":"ru","nativeName":"Русский","direction":"ltr","clientFile":"ru.json","serverFile":"ru.json","reviewStatus":"unreviewed"},
+    {"tag":"sk","nativeName":"Slovenčina","direction":"ltr","clientFile":"sk.json","serverFile":"sk.json","reviewStatus":"unreviewed"},
+    {"tag":"sl","nativeName":"Slovenščina","direction":"ltr","clientFile":"sl.json","serverFile":"sl.json","reviewStatus":"unreviewed"},
     {"tag":"sq","nativeName":"Shqip","direction":"ltr","clientFile":"sq.json","serverFile":"sq.json","reviewStatus":"unreviewed"},
     {"tag":"sr","nativeName":"Српски","direction":"ltr","clientFile":"sr.json","serverFile":"sr.json","reviewStatus":"unreviewed"},
     {"tag":"sv","nativeName":"Svenska","direction":"ltr","clientFile":"sv.json","serverFile":"sv.json","reviewStatus":"unreviewed"},

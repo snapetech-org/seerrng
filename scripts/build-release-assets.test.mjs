@@ -353,7 +353,7 @@ describe('release asset construction', () => {
     assert.match(await fs.readFile(archive, 'utf8'), /start\.cmd/);
   });
 
-  it('rejects oversized Windows ZIPs without replacing existing artifacts', async () => {
+  it('accepts complete Windows ZIPs above the Chocolatey package upload limit', async () => {
     const fixture = await createFixture();
     const distribution = path.join(fixture.root, 'dist-release');
     await fs.mkdir(distribution);
@@ -362,8 +362,6 @@ describe('release asset construction', () => {
       distribution,
       'seerrng-v1.2.3-windows-x64.sha256'
     );
-    await fs.writeFile(archive, 'previous archive');
-    await fs.writeFile(checksum, 'previous checksum');
     await fs.writeFile(
       path.join(fixture.executableDirectory, '7z'),
       '#!/bin/sh\nprevious_argument=""\nfor argument in "$@"; do archive_path="$previous_argument"; previous_argument="$argument"; done\ntruncate -s 190000001 "$archive_path"\n',
@@ -376,10 +374,16 @@ describe('release asset construction', () => {
       'x86_64',
       'x64'
     );
-    assert.notEqual(result.code, 0);
-    assert.match(result.output, /190000001 > 190000000 bytes/);
-    assert.equal(await fs.readFile(archive, 'utf8'), 'previous archive');
-    assert.equal(await fs.readFile(checksum, 'utf8'), 'previous checksum');
+    assert.equal(result.code, 0, result.output);
+    assert.match(
+      result.output,
+      /Completed release archive phase: Create seerrng-v1\.2\.3-windows-x64\.zip in \d+s \(190000001 bytes\)/u
+    );
+    assert.equal((await fs.stat(archive)).size, 190000001);
+    assert.match(
+      await fs.readFile(checksum, 'utf8'),
+      /^[a-f0-9]{64}  seerrng-v1\.2\.3-windows-x64\.zip\n$/u
+    );
     assert.deepEqual((await fs.readdir(distribution)).sort(), [
       path.basename(checksum),
       path.basename(archive),

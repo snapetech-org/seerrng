@@ -2,7 +2,7 @@ import { MediaType } from '@server/constants/media';
 import type Media from '@server/entity/Media';
 import type { MediaRequest } from '@server/entity/MediaRequest';
 import type SeasonRequest from '@server/entity/SeasonRequest';
-import { isActiveSeasonRequest } from '@server/entity/SeasonRequest';
+import { isOutstandingSeasonRequest } from '@server/entity/SeasonRequest';
 import type { User } from '@server/entity/User';
 import type { DownloadingItem } from '@server/lib/downloadtracker';
 import { issueLiveDownloadToken } from '@server/lib/liveDownloadTokens';
@@ -18,7 +18,7 @@ const projectPublicMediaRequest = (request: MediaRequest): MediaRequest =>
     // routing, service, and filesystem details are deliberately omitted.
     status: request.status,
     type: request.type,
-    seasons: (request.seasons ?? []).filter(isActiveSeasonRequest).map(
+    seasons: (request.seasons ?? []).filter(isOutstandingSeasonRequest).map(
       (season) =>
         ({
           seasonNumber: season.seasonNumber,

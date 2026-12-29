@@ -229,6 +229,9 @@ export class UserSettings {
   @Column({ type: 'integer', default: 0 })
   public episodeQueueDefaultEpisodeCount = 0;
 
+  @Column({ type: 'boolean', default: false })
+  public seasonRequestFirstEpisodeOnly = false;
+
   @Column({ type: 'varchar', nullable: true })
   public cardTextVisibilityMovie?: CardTextVisibility;
 

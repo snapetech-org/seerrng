@@ -77,6 +77,7 @@ export function classifyRecovery({
   assert.equal(run.repository?.full_name, repository);
   assert.equal(run.path, '.github/workflows/release.yml');
   assert.equal(run.status, 'completed');
+  assert(Number.isSafeInteger(run.id));
   assert.match(run.head_sha, /^[a-f0-9]{40}$/);
   assert(
     (run.event === 'push' &&
@@ -108,6 +109,21 @@ export function classifyRecovery({
     ].every((name) =>
       jobs.some((job) => job.name === name && job.conclusion === 'success')
     );
+  const packageDispatch = jobs.find(
+    (job) => job.name === 'Dispatch package channels'
+  );
+  const completedAssetRecoveryCandidate =
+    run.conclusion === 'cancelled' &&
+    ((failed.length === 0 && packageDispatch?.conclusion === 'cancelled') ||
+      (failed.length === 1 &&
+        failed[0] === 'Dispatch package channels' &&
+        packageDispatch?.conclusion === 'failure')) &&
+    builderJobs.every((name) =>
+      jobs.some((job) => job.name === name && job.conclusion === 'success')
+    ) &&
+    jobs.some(
+      (job) => job.name === assetUploadJob && job.conclusion === 'success'
+    );
   const recoverMacArm =
     run.conclusion === 'cancelled' &&
     run.head_sha === releaseSha &&
@@ -116,25 +132,6 @@ export function classifyRecovery({
     !macArmBuild.runner_name &&
     macArmBuild.steps?.length === 0 &&
     !artifacts.some((artifact) => artifact.name === macArmArtifact);
-  if (!recoverMacArm && !partialBuildRecovery) {
-    assert.equal(run.conclusion, 'failure');
-    assert.equal(
-      failed.length,
-      1,
-      'Recovery requires exactly one failed stage'
-    );
-    assert(
-      [
-        'Verify signatures and attestations',
-        'Dispatch package channels',
-      ].includes(failed[0]),
-      'Recovery supports completed assets with verifier or package-dispatch failure'
-    );
-  }
-  const reverify =
-    recoverMacArm ||
-    partialBuildRecovery ||
-    failed[0] === 'Verify signatures and attestations';
   const reusableArtifacts = artifacts
     .filter((artifact) => {
       const builders = {
@@ -155,18 +152,42 @@ export function classifyRecovery({
       return (
         successfulBuilder &&
         artifact.expired === false &&
-        artifact.workflow_run?.head_sha === releaseSha &&
+        artifact.workflow_run?.id === run.id &&
+        artifact.workflow_run?.head_sha === run.head_sha &&
         /^sha256:[a-f0-9]{64}$/.test(artifact.digest ?? '') &&
         artifact.workflow_run?.repository_id === run.repository?.id &&
         artifact.workflow_run?.head_repository_id === run.repository?.id
       );
     })
     .map((artifact) => artifact.name);
+  const completedAssetRecovery =
+    completedAssetRecoveryCandidate &&
+    artifactsRequired.every((name) => reusableArtifacts.includes(name));
+  const reusableAssetRecovery = partialBuildRecovery || completedAssetRecovery;
+  if (!recoverMacArm && !reusableAssetRecovery) {
+    assert.equal(run.conclusion, 'failure');
+    assert.equal(
+      failed.length,
+      1,
+      'Recovery requires exactly one failed stage'
+    );
+    assert(
+      [
+        'Verify signatures and attestations',
+        'Dispatch package channels',
+      ].includes(failed[0]),
+      'Recovery supports completed assets with verifier or package-dispatch failure'
+    );
+  }
+  const reverify =
+    recoverMacArm ||
+    reusableAssetRecovery ||
+    failed[0] === 'Verify signatures and attestations';
   const required = [
     ...sharedJobs.filter(
       (name) =>
         (!recoverMacArm || ![macArmJob, assetUploadJob].includes(name)) &&
-        (!partialBuildRecovery ||
+        (!reusableAssetRecovery ||
           [
             'Validate main release tag',
             'Generate changelog',
@@ -187,7 +208,7 @@ export function classifyRecovery({
   for (const name of artifactsRequired
     .filter((name) => !recoverMacArm || name !== macArmArtifact)
     .filter(
-      (name) => !partialBuildRecovery || reusableArtifacts.includes(name)
+      (name) => !reusableAssetRecovery || reusableArtifacts.includes(name)
     ))
     assert(
       artifacts.some(
@@ -207,6 +228,7 @@ export function classifyRecovery({
     ),
     reuse_asset_artifacts: JSON.stringify(reusableArtifacts),
     partial_build_recovery: partialBuildRecovery,
+    completed_asset_recovery: completedAssetRecovery,
   };
 }
 

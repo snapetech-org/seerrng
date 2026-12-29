@@ -6,7 +6,7 @@ import PlexAPI, {
   type PlexMetadata,
   type PlexPlaybackSession,
 } from '@server/api/plexapi';
-import SonarrAPI from '@server/api/servarr/sonarr';
+import SonarrAPI, { type SonarrHistoryEvent } from '@server/api/servarr/sonarr';
 import { EPISODE_QUEUE_ACCESS_STATUS } from '@server/constants/episodeQueueAccess';
 import {
   MediaRequestStatus,
@@ -21,7 +21,7 @@ import MediaRequest, {
   runWithRequestAdmission,
 } from '@server/entity/MediaRequest';
 import SeasonRequest, {
-  isActiveSeasonRequest,
+  isOutstandingSeasonRequest,
 } from '@server/entity/SeasonRequest';
 import { User } from '@server/entity/User';
 import type { SeasonEpisodeSelection } from '@server/interfaces/api/seasonInterfaces';
@@ -59,6 +59,29 @@ export interface WatchAheadProgress {
 
 const episodeKey = (seasonNumber: number, episodeNumber: number) =>
   `${seasonNumber}:${episodeNumber}`;
+
+export const getDeletedEpisodeFileKeys = (
+  history: SonarrHistoryEvent[],
+  latestRequestByEpisode: ReadonlyMap<string, number>,
+  fallbackRequestAt = 0
+): Set<string> => {
+  const deleted = new Set<string>();
+  for (const event of history) {
+    if (
+      event.eventType !== 'episodeFileDeleted' ||
+      event.seasonNumber === undefined ||
+      event.episodeNumber === undefined
+    ) {
+      continue;
+    }
+    const key = episodeKey(event.seasonNumber, event.episodeNumber);
+    const deletedAt = Date.parse(event.date);
+    if (deletedAt > (latestRequestByEpisode.get(key) ?? fallbackRequestAt)) {
+      deleted.add(key);
+    }
+  }
+  return deleted;
+};
 
 const compareProgress = (
   left: WatchAheadProgress,
@@ -227,12 +250,19 @@ const getProgressFromRequest = (
 const getStartingProgress = (
   request: MediaRequest
 ): WatchAheadProgress | undefined => {
-  const seasons = request.seasons?.filter(isActiveSeasonRequest) ?? [];
-  if (seasons.length !== 1 || seasons[0].episodeNumbers?.length !== 1)
+  const seasons = request.seasons?.filter(isOutstandingSeasonRequest) ?? [];
+  if (
+    seasons.length === 0 ||
+    seasons.some((season) => season.episodeNumbers?.length !== 1)
+  ) {
     return undefined;
-  const episodeNumber = seasons[0].episodeNumbers[0];
+  }
+  const firstSelection = [...seasons].sort(
+    (left, right) => left.seasonNumber - right.seasonNumber
+  )[0];
+  const episodeNumber = firstSelection.episodeNumbers![0];
   const progress = {
-    seasonNumber: seasons[0].seasonNumber,
+    seasonNumber: firstSelection.seasonNumber,
     episodeNumber: episodeNumber - 1,
   };
   return isValidProgress(progress) ? progress : undefined;
@@ -285,7 +315,7 @@ export const getCoveredEpisodeKeys = (
     }
 
     for (const season of request.seasons ?? []) {
-      if (!isActiveSeasonRequest(season)) continue;
+      if (!isOutstandingSeasonRequest(season)) continue;
       if (season.episodeNumbers == null) {
         for (const episode of episodes) {
           if (episode.seasonNumber === season.seasonNumber) {
@@ -721,6 +751,8 @@ class EpisodeWatchAhead {
       hasFile: episode.hasFile,
       monitored: episode.monitored,
     }));
+    const sonarrHistory = await sonarr.getSeriesHistory(series.id, 1_000);
+    if (sonarrHistory === undefined) return false;
 
     await dataSource.transaction(async (manager) => {
       const requestRepository = manager.getRepository(MediaRequest);
@@ -797,10 +829,12 @@ class EpisodeWatchAhead {
         .innerJoin('request.media', 'media')
         .select([
           'request.id',
+          'request.createdAt',
           'request.status',
           'request.is4k',
           'request.serverId',
           'watchAheadParent.id',
+          'watchAheadParent.createdAt',
           'seasons.id',
           'seasons.seasonNumber',
           'seasons.status',
@@ -825,6 +859,43 @@ class EpisodeWatchAhead {
         current.id,
         sonarrEpisodes
       );
+      const latestRequestByEpisode = new Map<string, number>();
+      for (const request of existingRequests) {
+        const requestedAt = request.createdAt?.getTime();
+        if (requestedAt === undefined || !Number.isFinite(requestedAt))
+          continue;
+        for (const season of request.seasons ?? []) {
+          const episodeNumbers = season.episodeNumbers;
+          if (episodeNumbers == null) {
+            for (const episode of sonarrEpisodes) {
+              if (episode.seasonNumber !== season.seasonNumber) continue;
+              const key = episodeKey(
+                episode.seasonNumber,
+                episode.episodeNumber
+              );
+              latestRequestByEpisode.set(
+                key,
+                Math.max(latestRequestByEpisode.get(key) ?? 0, requestedAt)
+              );
+            }
+          } else {
+            for (const episodeNumber of episodeNumbers) {
+              const key = episodeKey(season.seasonNumber, episodeNumber);
+              latestRequestByEpisode.set(
+                key,
+                Math.max(latestRequestByEpisode.get(key) ?? 0, requestedAt)
+              );
+            }
+          }
+        }
+      }
+      for (const key of getDeletedEpisodeFileKeys(
+        sonarrHistory,
+        latestRequestByEpisode,
+        current.createdAt?.getTime() ?? 0
+      )) {
+        coveredEpisodes.add(key);
+      }
       const selections = selectNextWatchAheadEpisodeSelections(
         sonarrEpisodes,
         latestProgress,

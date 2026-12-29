@@ -61,7 +61,7 @@ import type { TvDetails } from '@server/models/Tv';
 import axios from 'axios';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useInView } from 'react-intersection-observer';
 import { FormattedRelativeTime, useIntl } from 'react-intl';
 import useSWR, { mutate } from 'swr';
@@ -595,7 +595,6 @@ const RequestItem = ({ request, revalidateList }: RequestItemProps) => {
   const comicId = request.type === 'comic' ? getComicId(request) : undefined;
   const magazineId =
     request.type === 'magazine' ? getMagazineId(request) : undefined;
-  const sawDownload = useRef(false);
   const sportarrId =
     request.type === 'sports' ? getSportarrId(request) : undefined;
   const url =
@@ -622,8 +621,7 @@ const RequestItem = ({ request, revalidateList }: RequestItemProps) => {
     revalidateOnMount: false,
     revalidateOnFocus: false,
     revalidateOnReconnect: false,
-    refreshInterval: (latest) =>
-      mediaRefreshInterval(latest?.media, sawDownload, 15000),
+    refreshInterval: (latest) => mediaRefreshInterval(latest?.media, 15000),
   });
   useEffect(() => {
     void revalidate(request, { revalidate: false });

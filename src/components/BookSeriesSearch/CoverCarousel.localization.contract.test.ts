@@ -103,12 +103,9 @@ describe('Book series carousel localization contract', () => {
         assert.equal(typeof target[messageId], 'string');
         assert.ok(target[messageId].trim());
         assert.notEqual(target[messageId], englishMessages[messageId]);
-      } else {
-        assert.equal(
-          Object.hasOwn(target, messageId),
-          false,
-          `${locale.tag} remains outside direct translation scope`
-        );
+      } else if (Object.hasOwn(target, messageId)) {
+        // Later catalog fills reach beyond the original rollout.
+        assert.ok(target[messageId].trim(), `${locale.tag} has an empty value`);
       }
     }
     assert.deepEqual(deltaManifest.translationCatalogsChanged, [

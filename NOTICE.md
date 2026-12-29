@@ -27,6 +27,13 @@ The `RemapOverseerrDeletedStatus` migration files are imported from upstream
 Seerr to preserve compatibility with databases created there. Their migration
 names and source issue links are retained intentionally.
 
+## SeerrNG artwork
+
+[@ncbudd](https://github.com/ncbudd), who also contributed Lumen, designed
+the [squircle](branding/Icon1.webp) and [circular alternate](branding/icon2.webp).
+The default app icons, favicons and branded images use the squircle. The
+wordmarks retain the original Seerr lettering under the attribution above.
+
 ## Individual episode availability
 
 SeerrNG's per-episode availability feature is an independent implementation

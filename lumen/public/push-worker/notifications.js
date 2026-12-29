@@ -1,5 +1,5 @@
 const base = new URL('../', self.location.href);
-const icon = new URL('icon-192.png', base).href;
+const icon = new URL('icon-192.png?v=squircle', base).href;
 
 function notificationTarget(value) {
   if (

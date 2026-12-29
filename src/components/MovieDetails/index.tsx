@@ -1,4 +1,3 @@
-import AccessOptions from '@app/components/MediaDetails/AccessOptions';
 import Spinner from '@app/assets/spinner.svg';
 import AssociationBadge from '@app/components/Association/AssociationBadge';
 import AvailabilitySubscriptionButton from '@app/components/AvailabilitySubscriptionButton';
@@ -13,6 +12,7 @@ import Tooltip from '@app/components/Common/Tooltip';
 import DiscoverDetailNavigation from '@app/components/Discover/DiscoverDetailNavigation';
 import { canReportMovieIssue } from '@app/components/IssueDetails/issueMediaFormat';
 import LiveTvButton from '@app/components/LiveTv/LiveTvButton';
+import AccessOptions from '@app/components/MediaDetails/AccessOptions';
 import MovieDetailsLayout from '@app/components/MovieDetails/MovieDetailsLayout';
 import usePersius from '@app/components/Persius/usePersius';
 import RequestButton from '@app/components/RequestButton';
@@ -47,7 +47,6 @@ import {
   useCallback,
   useEffect,
   useMemo,
-  useRef,
   useState,
   type ReactNode,
 } from 'react';
@@ -105,7 +104,6 @@ const MovieDetails = ({ movie }: MovieDetailsProps) => {
       : movie?.id
         ? movie.id.toString()
         : '';
-  const sawDownload = useRef(false);
 
   const {
     data,
@@ -114,8 +112,7 @@ const MovieDetails = ({ movie }: MovieDetailsProps) => {
     isValidating: movieLoading,
   } = useSWR<MovieDetailsType>(movieId ? `/api/v1/movie/${movieId}` : null, {
     fallbackData: movie,
-    refreshInterval: (latest) =>
-      mediaRefreshInterval(latest?.mediaInfo, sawDownload, 15000),
+    refreshInterval: (latest) => mediaRefreshInterval(latest?.mediaInfo, 15000),
   });
   useEffect(() => {
     setToggleWatchlist(!data?.onUserWatchlist);

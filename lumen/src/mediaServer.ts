@@ -160,7 +160,7 @@ export function resolveBrandNameStyle(
 export interface Site {
   name: string; // shown next to the logo and in the tab title; "" hides the text
   nameStyle?: BrandNameStyle;
-  logo?: string; // replaces the round play mark
+  logo?: string; // replaces the SeerrNG squircle
   logoShape: LogoShape; // how the logo is framed
   icon?: string; // browser tab icon (and iOS home-screen icon)
   loginForm: boolean;

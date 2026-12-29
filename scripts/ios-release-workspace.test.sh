@@ -45,6 +45,12 @@ task="${!#}"
 args=("$@")
 derived_data=''
 result_bundle=''
+if [[ -n "${IOS_TEST_XCODEBUILD_LOG:-}" ]]; then
+  {
+    printf 'TASK=%s\n' "$task"
+    printf '%s\n' "${args[@]}"
+  } >> "$IOS_TEST_XCODEBUILD_LOG"
+fi
 for ((index = 0; index < ${#args[@]}; index += 1)); do
   case "${args[index]}" in
     -derivedDataPath) derived_data="${args[index + 1]}" ;;
@@ -118,10 +124,24 @@ if SEERRNG_IOS_LOCAL_TEMP_ROOT="$linked_root" ios_release_create_local_workspace
 fi
 
 simulator_output="$test_root/simulator-output"
-IOS_BUILD_NUMBER=1 bash "$script_dir/build-ios-release.sh" v3.72.6 "$simulator_output" > /dev/null
+IOS_TEST_XCODEBUILD_LOG="$test_root/xcodebuild.log" IOS_BUILD_NUMBER=1 \
+  bash "$script_dir/build-ios-release.sh" v3.72.6 "$simulator_output" > /dev/null
 [[ -s "$simulator_output/seerrng-v3.72.6-ios-simulator.zip" ]]
 [[ -s "$simulator_output/seerrng-v3.72.6-ios-simulator.sha256" ]]
 [[ ! -e "$simulator_output/seerrng-v3.72.6-ios-tests.xcresult.zip" ]]
+if ! awk '
+  /^TASK=test$/ { task = "test"; next }
+  /^TASK=build$/ { task = "build"; next }
+  /^TASK=/ { task = ""; next }
+  /^INFOPLIST_KEY_NSLocalNetworkUsageDescription=/ {
+    if (task == "test") test_setting++
+    else release_setting++
+  }
+  END { exit !(test_setting == 1 && release_setting == 0) }
+' "$test_root/xcodebuild.log"; then
+  echo 'The local-network fixture description must be limited to the simulator test build.' >&2
+  exit 1
+fi
 
 failure_output="$test_root/simulator-failure-output"
 if IOS_TEST_XCODE_TEST_FAIL=true IOS_BUILD_NUMBER=1 \

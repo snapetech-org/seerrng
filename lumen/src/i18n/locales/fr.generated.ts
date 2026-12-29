@@ -136,6 +136,7 @@ export const messages = {
   'components.IndexerSearch.title': 'Recherche d’indexeurs',
   'components.IndexerSearch.tooManySearches':
     'Limite de recherche atteinte. Attendez une minute avant de chercher à nouveau.',
+  'components.IssueDetails.allepisodes': 'Tous les épisodes',
   'components.Layout.Sidebar.blocklist': 'Liste de blocage',
   'components.Layout.Sidebar.browseadult': 'Contenu pour adultes',
   'components.Layout.Sidebar.browseaudiobooks': 'Livres audio',
@@ -146,6 +147,7 @@ export const messages = {
   'components.Layout.Sidebar.browsesports': 'Sports',
   'components.Layout.Sidebar.browsetv': 'Séries',
   'components.Layout.Sidebar.calendar': 'Calendrier',
+  'components.Layout.Sidebar.comingSoon': 'À venir',
   'components.Layout.Sidebar.discover': 'Découvrir',
   'components.Layout.Sidebar.downloads':
     'Boîte de réception des téléchargements',
@@ -158,6 +160,8 @@ export const messages = {
   'components.Layout.Sidebar.share': 'Partager & Identifier',
   'components.Layout.Sidebar.swipe': 'Balayer',
   'components.Layout.Sidebar.users': 'Utilisateurs',
+  'components.Layout.Sidebar.watchSessions': 'Séances de visionnage',
+  'components.Layout.Sidebar.you': 'Vous',
   'components.Layout.UserDropdown.myprofile': 'Profil',
   'components.LiveTv.FollowedTeams.choose': 'Choisir une équipe',
   'components.LiveTv.FollowedTeams.description':
@@ -203,7 +207,7 @@ export const messages = {
   'components.NotificationTypeSelector.adminissueresolvedDescription':
     "M'avertir lorsqu'un problème est résolu par d'autres utilisateurs.",
   'components.NotificationTypeSelector.issuecomment':
-    'Commentaires du problème',
+    'Commentaire ajouté à un problème',
   'components.NotificationTypeSelector.issuecommentDescription':
     "Envoyer des notifications lorsqu'un problème reçoit de nouveaux commentaires.",
   'components.NotificationTypeSelector.issuecreated': 'Problème signalé',
@@ -216,39 +220,41 @@ export const messages = {
   'components.NotificationTypeSelector.issueresolvedDescription':
     "Envoyer des notifications lorsqu'un problème est résolu.",
   'components.NotificationTypeSelector.mediaAutoApproved':
-    'Demande validée automatiquement',
+    'Demande approuvée automatiquement',
   'components.NotificationTypeSelector.mediaAutoApprovedDescription':
     'Envoyer des notifications lorsque des utilisateurs soumettent des demandes de médias qui sont validées automatiquement.',
-  'components.NotificationTypeSelector.mediaapproved': 'Demande validée',
+  'components.NotificationTypeSelector.mediaPendingUpdated':
+    'Demande en attente mise à jour',
+  'components.NotificationTypeSelector.mediaPendingUpdatedDescription':
+    'Envoyer des notifications lorsque le propriétaire, les sélections ou les options d’acquisition d’une demande en attente changent.',
+  'components.NotificationTypeSelector.mediaapproved': 'Demande approuvée',
   'components.NotificationTypeSelector.mediaapprovedDescription':
     "Envoyer des notifications lorsqu'une demande de média est validée manuellement.",
   'components.NotificationTypeSelector.mediaautorequested':
-    'Demande soumise automatiquement',
+    'Demande de contenu créée automatiquement',
   'components.NotificationTypeSelector.mediaautorequestedDescription':
     'Recevez une notification lorsque de nouvelles demandes de médias sont automatiquement soumises pour des éléments de votre liste de suivi.',
-  'components.NotificationTypeSelector.mediaavailable':
-    'Média demandé disponible',
+  'components.NotificationTypeSelector.mediaavailable': 'Contenu disponible',
   'components.NotificationTypeSelector.mediaavailableDescription':
     'Envoyer des notifications lorsque le média demandé devient disponible.',
   'components.NotificationTypeSelector.mediadeclined': 'Demande refusée',
   'components.NotificationTypeSelector.mediadeclinedDescription':
     "Envoyer des notifications lorsqu'une demande de média est refusée.",
-  'components.NotificationTypeSelector.mediafailed':
-    "Échec d'ajout de la demande",
+  'components.NotificationTypeSelector.mediafailed': 'Échec de la demande',
   'components.NotificationTypeSelector.mediafailedDescription':
     'Envoyez des notifications lorsque les demandes multimédias ne parviennent pas à être ajoutées à Radarr, Sonarr, Lidarr ou Bookshelf.',
   'components.NotificationTypeSelector.mediarequested':
-    'Demande en attente de validation',
+    'Demande en attente d’approbation',
   'components.NotificationTypeSelector.mediarequestedDescription':
     'Envoyer des notifications lorsque des utilisateurs soumettent une demande de média nécessitant une validation.',
   'components.NotificationTypeSelector.notificationTypes':
     'Types de notifications',
   'components.NotificationTypeSelector.softwareStatus':
-    'Mises à jour des requêtes logicielles',
+    'Statut de la demande de logiciel modifié',
   'components.NotificationTypeSelector.softwareStatusDescription':
     "Envoyer des notifications pour les demandes de logiciels en attente d'approbation ou qui ont été approuvées, refusées ou échouées.",
   'components.NotificationTypeSelector.softwareavailable':
-    'Demande de logiciel disponible',
+    'Logiciel disponible',
   'components.NotificationTypeSelector.softwareavailableDescription':
     'Envoyer des notifications lorsque les ROM et les jeux PC demandés sont prêts à être téléchargés.',
   'components.NotificationTypeSelector.userSoftwareStatusDescription':
@@ -335,6 +341,23 @@ export const messages = {
   'components.PermissionEdit.viewrequests': 'Voir les demandes',
   'components.PermissionEdit.viewwatchlists':
     'Afficher les listes de surveillance',
+  'components.Persius.audiobooks': 'Livres audio',
+  'components.Persius.books': 'Livres',
+  'components.Persius.comingSoon': 'À venir',
+  'components.Persius.discover': 'Découvrir',
+  'components.Persius.empty': 'Aucun titre à afficher.',
+  'components.Persius.failed': 'Impossible de charger cette section.',
+  'components.Persius.genres': 'Genres',
+  'components.Persius.loading': 'Chargement…',
+  'components.Persius.movies': 'Films',
+  'components.Persius.popularAudio': 'Livres audio populaires',
+  'components.Persius.popularMovies': 'Films populaires',
+  'components.Persius.popularNow': 'Populaires en ce moment',
+  'components.Persius.popularSeries': 'Séries populaires',
+  'components.Persius.retry': 'Réessayer',
+  'components.Persius.searchAll': 'Films, séries, livres, narrateurs…',
+  'components.Persius.seeAll': 'Tout voir',
+  'components.Persius.series': 'Séries',
   'components.RequestEpisodeQueueControl.watchAheadLoading':
     'Chargement de votre réglage de file d’attente des épisodes…',
   'components.RequestEpisodeQueueControl.watchAheadOff': 'Désactivé',
@@ -859,6 +882,10 @@ export const messages = {
   'components.Settings.SettingsMain.spotifyClientId': 'Spotify ID client',
   'components.Settings.SettingsMain.spotifyClientSecret':
     'Code secret client Spotify',
+  'components.Settings.SettingsMain.trackEpisodeAvailability':
+    'Suivre la disponibilité de chaque épisode',
+  'components.Settings.SettingsMain.trackEpisodeAvailabilityTip':
+    'Enregistrer les épisodes de séries disposant de fichiers dans Sonarr, Plex, Jellyfin ou Emby lors des analyses de bibliothèque. Le suivi via Sonarr nécessite TheTVDB. Pour chaque bibliothèque de séries du serveur multimédia, configurez l’ordre de numérotation des épisodes pour qu’il corresponde au fournisseur de métadonnées TV ou anime sélectionné. Les analyses incomplètes conservent les derniers résultats complets ; les indicateurs 4K nécessitent l’activation de la 4K.',
   'components.Settings.SettingsMain.tvSeasonWatchGateEnabled':
     'Exiger que la saison précédente soit visionnée',
   'components.Settings.SettingsMain.tvSeasonWatchGateEnabledTip':
@@ -1157,6 +1184,8 @@ export const messages = {
     'Demandé le {date}',
   'components.UserList.TvSeasonWatchGateApprovalQueue.title':
     'Demandes de visionnage de la saison précédente',
+  'components.UserProfile.UserSettings.UserClientTokens.title':
+    'Jetons clients',
   'components.UserProfile.UserSettings.UserEpisodeQueueSettings.defaultHelp':
     "Cela s'applique à toutes les demandes interactives de TV existantes et futures pour cet utilisateur. Chaque demande commence par un épisode, puis la lecture maintient le nombre d'épisodes à venir sélectionné en demande.",
   'components.UserProfile.UserSettings.UserEpisodeQueueSettings.defaultLabel':
@@ -1262,6 +1291,10 @@ export const messages = {
     'Préférence de langue musicale',
   'components.UserProfile.UserSettings.UserGeneralSettings.preferredLanguageTv':
     'Préférence de langue des séries',
+  'components.UserProfile.UserSettings.UserGeneralSettings.seasonRequestFirstEpisodeOnly':
+    'Demander uniquement le premier épisode de chaque saison sélectionnée',
+  'components.UserProfile.UserSettings.UserGeneralSettings.seasonRequestFirstEpisodeOnlyTip':
+    'Les demandes de saison régulière incluent uniquement le premier épisode de chaque saison sélectionnée. Les demandes d’épisodes précis et les demandes automatiques ne changent pas.',
   'components.UserProfile.UserSettings.UserGeneralSettings.role': 'Rôle',
   'components.UserProfile.UserSettings.UserGeneralSettings.save':
     'Enregistrer les modifications',
@@ -1269,9 +1302,15 @@ export const messages = {
     'Pays de streaming',
   'components.UserProfile.UserSettings.UserGeneralSettings.streamingRegionTip':
     'Afficher les plateformes de streaming selon la disponibilité par pays',
+  'components.UserProfile.UserSettings.UserGeneralSettings.streamingSubscriptions':
+    'Abonnements aux services de streaming',
+  'components.UserProfile.UserSettings.UserGeneralSettings.streamingSubscriptionsTip':
+    'Sélectionnez les services auxquels cet utilisateur est abonné. Les règles de demande utilisent la région de streaming de cet utilisateur, puis la région de streaming globale, puis les États-Unis. Les offres de location et d’achat ne sont pas prises en compte.',
   'components.UserProfile.UserSettings.UserGeneralSettings.toastSettingsSuccess':
     'Les paramètres ont été enregistrés !',
   'components.UserProfile.UserSettings.UserGeneralSettings.user': 'Utilisateur',
+  'components.UserProfile.UserSettings.UserLinkedAccountsSettings.linkIdentityProvider':
+    'Lier un fournisseur d’identité',
   'components.UserProfile.UserSettings.UserLinkedAccountsSettings.linkedAccounts':
     'Comptes liés',
   'components.UserProfile.UserSettings.UserLinkedAccountsSettings.noLinkedAccounts':
@@ -1466,6 +1505,7 @@ export const messages = {
     'Activer pour mon compte',
   'components.UserProfile.UserSettings.menuAdvancedTheme': 'Thème avancé',
   'components.UserProfile.UserSettings.menuChangePass': 'Mot de passe',
+  'components.UserProfile.UserSettings.menuClientTokens': 'Jetons client',
   'components.UserProfile.UserSettings.menuLinkedAccounts': 'Comptes liés',
   'components.UserProfile.UserSettings.menuNotifications': 'Notifications',
   'components.UserProfile.UserSettings.menuPermissions': 'Autorisations',
@@ -1933,34 +1973,6 @@ export const messages = {
   'components.Layout.Sidebar.browsecomics': 'BD',
   'i18n.edit': 'Modifier',
   'i18n.save': 'Enregistrer',
-  'components.IssueDetails.allepisodes': 'Tous les épisodes',
-  'components.Layout.Sidebar.comingSoon': 'À venir',
-  'components.Layout.Sidebar.watchSessions': 'Séances de visionnage',
-  'components.Layout.Sidebar.you': 'Vous',
-  'components.NotificationTypeSelector.mediaPendingUpdated':
-    'Demande en attente mise à jour',
-  'components.Persius.audiobooks': 'Livres audio',
-  'components.Persius.books': 'Livres',
-  'components.Persius.comingSoon': 'À venir',
-  'components.Persius.discover': 'Découvrir',
-  'components.Persius.empty': 'Aucun titre à afficher.',
-  'components.Persius.failed': 'Impossible de charger cette section.',
-  'components.Persius.genres': 'Genres',
-  'components.Persius.loading': 'Chargement…',
-  'components.Persius.movies': 'Films',
-  'components.Persius.popularAudio': 'Livres audio populaires',
-  'components.Persius.popularMovies': 'Films populaires',
-  'components.Persius.popularNow': 'Populaires en ce moment',
-  'components.Persius.popularSeries': 'Séries populaires',
-  'components.Persius.retry': 'Réessayer',
-  'components.Persius.searchAll': 'Films, séries, livres, narrateurs…',
-  'components.Persius.seeAll': 'Tout voir',
-  'components.Persius.series': 'Séries',
-  'components.UserProfile.UserSettings.UserGeneralSettings.streamingSubscriptions':
-    'Abonnements aux services de streaming',
-  'components.UserProfile.UserSettings.UserLinkedAccountsSettings.linkIdentityProvider':
-    'Lier un fournisseur d’identité',
-  'components.UserProfile.UserSettings.menuClientTokens': 'Jetons client',
   'lumen.account.administratorAccess':
     'Ce compte dispose des droits d’administration.',
   'lumen.account.backToSettings': 'Retour aux paramètres du compte',
@@ -3148,7 +3160,11 @@ export const messages = {
   'lumen.adminUsers.profileSaved': 'Profil enregistré.',
   'lumen.adminUsers.refresh': 'Actualiser',
   'lumen.adminUsers.requestCount': '{count} demandes',
+  'lumen.adminUsers.requestCount.zero': '{count} demande',
   'lumen.adminUsers.requestCount.one': '{count} demande',
+  'lumen.adminUsers.requestCount.two': '{count} demandes',
+  'lumen.adminUsers.requestCount.few': '{count} demandes',
+  'lumen.adminUsers.requestCount.many': '{count} demandes',
   'lumen.adminUsers.requestCount.other': '{count} demandes',
   'lumen.adminUsers.requestQuotas': 'Quotas de demandes',
   'lumen.adminUsers.requests': 'Demandes',
@@ -5324,7 +5340,11 @@ export const messages = {
   'lumen.music.title': 'Musique',
   'lumen.music.oneSong': '1 chanson',
   'lumen.music.playCount': '{count} écoutes',
+  'lumen.music.playCount.zero': '{count} écoute',
   'lumen.music.playCount.one': '{count} écoute',
+  'lumen.music.playCount.two': '{count} écoutes',
+  'lumen.music.playCount.few': '{count} écoutes',
+  'lumen.music.playCount.many': '{count} écoutes',
   'lumen.music.playCount.other': '{count} écoutes',
   'lumen.music.trackCountMany': '{count} pistes',
   'lumen.music.trackCountOne': '{count} piste',
@@ -5479,7 +5499,11 @@ export const messages = {
   'lumen.manageVideo.past30Days': '30 derniers jours',
   'lumen.manageVideo.allTime': 'Depuis toujours',
   'lumen.manageVideo.playCount': '{count} lectures',
+  'lumen.manageVideo.playCount.zero': '{count} lecture',
   'lumen.manageVideo.playCount.one': '{count} lecture',
+  'lumen.manageVideo.playCount.two': '{count} lectures',
+  'lumen.manageVideo.playCount.few': '{count} lectures',
+  'lumen.manageVideo.playCount.many': '{count} lectures',
   'lumen.manageVideo.playCount.other': '{count} lectures',
   'lumen.manageVideo.playedBy': 'Vu par',
   'lumen.manageVideo.playbackHours': '{hours} heures de lecture',
@@ -6615,10 +6639,14 @@ export const messages = {
   'lumen.tvEpisodeRequest.submit': 'Demander les éléments sélectionnés',
   'lumen.tvEpisodeRequest.title': 'Demander des épisodes',
   'lumen.tvEpisodeRequest.title4k': 'Demander des épisodes en 4K',
+  'lumen.tvRequests.episodeAhead.few': '{count} épisodes d’avance',
   'lumen.tvRequests.episodeAhead.one': '{count} épisode à venir',
   'lumen.tvRequests.episodeAhead.other': '{count} épisodes à venir',
+  'lumen.tvRequests.episodeAhead.two': '{count} épisodes d’avance',
+  'lumen.tvRequests.episodeOption.few': '{count} épisodes',
   'lumen.tvRequests.episodeOption.one': '{count} épisode',
   'lumen.tvRequests.episodeOption.other': '{count} épisodes',
+  'lumen.tvRequests.episodeOption.two': '{count} épisodes',
   'lumen.tvRequests.cancel': 'Annuler',
   'lumen.tvRequests.loadingAccess':
     'Chargement des autorisations de demande TV…',
@@ -8367,11 +8395,14 @@ export const messages = {
   'lumen.music.artists': 'Artistes',
   'lumen.music.browseCatalog': 'Parcourir le catalogue',
   'lumen.music.genres': 'Genres',
+  'lumen.music.genresArtists': 'Artistes : {genre}',
   'lumen.music.newReleases': 'Nouveautés',
   'lumen.music.noGenreMatches': 'Aucun artiste trouvé pour ce genre.',
   'lumen.music.noRequests': 'Aucune demande musicale pour le moment.',
   'lumen.music.noResults': 'Essayez un autre artiste, album ou chanson.',
   'lumen.music.noResultsTitle': 'Aucun résultat',
+  'lumen.music.requestSong': 'Demander le morceau',
+  'lumen.music.requestTrack': 'Demander le morceau',
   'lumen.music.requestingTrack': 'Demande en cours…',
   'lumen.music.requestedSongToast': '« {title} » demandé',
   'lumen.music.requestSongFailed': 'Impossible de demander ce morceau.',
@@ -8381,9 +8412,12 @@ export const messages = {
   'lumen.music.requestStatus.cancelled': 'Annulée',
   'lumen.music.searchPlaceholderAurral':
     'Rechercher des chansons, albums et artistes…',
+  'lumen.music.seeAllSongs': 'Voir tous les morceaux',
   'lumen.music.shortcuts': 'Raccourcis musicaux',
   'lumen.music.singlesEps': 'Singles et EP',
   'lumen.music.songs': 'Chansons',
+  'lumen.music.subtitleAurral':
+    'Demandez un album et Aurral l’ajoutera à votre bibliothèque musicale.',
   'lumen.music.topResult': 'Meilleur résultat',
   'lumen.music.topSongs': 'Meilleures chansons',
   'lumen.music.trendingArtists': 'Artistes tendance',
@@ -8395,8 +8429,13 @@ export const messages = {
   'lumen.music.yourRequests': 'Vos demandes de musique',
   'lumen.requests.openInAurral': 'Ouvrir dans Aurral',
   'lumen.requests.openTrackRequests': 'Ouvrir les demandes de pistes',
+  'lumen.shell.searchMusic': 'Rechercher des albums et des artistes…',
+  'lumen.songIdentify.unavailable':
+    'Pour identifier un morceau, un administrateur doit d’abord connecter slskdN.',
   'lumen.songIdentify.unavailableAurral':
     'L’identification des chansons est indisponible tant qu’un administrateur n’a pas activé les demandes de pistes dans Aurral.',
+  'lumen.trackRequests.unavailable':
+    'Pour demander un morceau, un administrateur doit d’abord connecter Aurral ou slskdN.',
   'lumen.trackRequests.unavailableAurral':
     'Les demandes de pistes sont indisponibles tant qu’un administrateur ne les a pas activées dans Aurral.',
   'lumen.podcasts.allCategories': 'Toutes',
@@ -9098,6 +9137,8 @@ export const messages = {
     'Langues préférées par média',
   'lumen.settingsSearch.title.you-watchlist-sync':
     'Listes de suivi à demande automatique',
+  'lumen.settingsSearch.title.you-tv-first-episode':
+    'Premier épisode seulement',
   'lumen.settingsSearch.title.you-notification-discord':
     'Notifications Discord',
   'lumen.settingsSearch.title.you-notification-telegram':
@@ -9194,6 +9235,8 @@ export const messages = {
     'Connectez des listes IMDb, Goodreads ou Hardcover pour demander automatiquement des titres.',
   'lumen.settingsSearch.help.you-watchlist-sync':
     'Demandez automatiquement les médias ajoutés à vos listes de suivi.',
+  'lumen.settingsSearch.help.you-tv-first-episode':
+    'Demandez uniquement le premier épisode pour les demandes de saisons.',
   'lumen.settingsSearch.help.you-tv-watch-gate':
     'Gérez le déblocage des saisons suivantes après avoir regardé la saison précédente.',
   'lumen.settingsSearch.help.you-tv-episode-queue':
@@ -10061,6 +10104,8 @@ export const messages = {
     'Associe des listes de suivi publiques IMDb, Goodreads ou Hardcover : les nouveaux titres sont vérifiés chaque jour et demandés avec vos permissions.',
   'lumen.help.detail.you-watchlist-sync':
     'Si activé pour un type de média, les titres ajoutés à votre liste de suivi synchronisée sont demandés automatiquement, selon votre approbation et vos quotas.',
+  'lumen.help.detail.you-tv-first-episode':
+    'Lorsque cette option est activée, les demandes de saison incluent uniquement le premier épisode de chaque saison sélectionnée. Les demandes d’épisodes précis et les demandes automatiques ne changent pas.',
   'lumen.help.detail.you-tv-watch-gate':
     "Si activé, demander des saisons ultérieures exige d'avoir regardé la saison régulière précédente (hors épisodes spéciaux). Peut nécessiter l'approbation d'un gestionnaire avant de l'activer.",
   'lumen.help.detail.you-tv-episode-queue':

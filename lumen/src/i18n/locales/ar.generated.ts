@@ -119,6 +119,7 @@ export const messages = {
   'components.IndexerSearch.title': 'البحث عن المفهرسات',
   'components.IndexerSearch.tooManySearches':
     'حد البحث وصل انتظر دقيقة قبل البحث مرة أخرى.',
+  'components.IssueDetails.allepisodes': 'جميع الحلقات',
   'components.Layout.Sidebar.blocklist': 'قائمة الحظر',
   'components.Layout.Sidebar.browseadult': 'للبالغين',
   'components.Layout.Sidebar.browseaudiobooks': 'الكتب السمعية',
@@ -129,6 +130,7 @@ export const messages = {
   'components.Layout.Sidebar.browsesports': 'الرياضة',
   'components.Layout.Sidebar.browsetv': 'مسلسلات',
   'components.Layout.Sidebar.calendar': 'التقويم',
+  'components.Layout.Sidebar.comingSoon': 'قريبًا',
   'components.Layout.Sidebar.discover': 'اكتشف',
   'components.Layout.Sidebar.downloads': 'صندوق وارد التنزيلات',
   'components.Layout.Sidebar.following': 'المتابَع',
@@ -140,6 +142,8 @@ export const messages = {
   'components.Layout.Sidebar.share': 'مشاركة وتحديد',
   'components.Layout.Sidebar.swipe': 'اسحب',
   'components.Layout.Sidebar.users': 'المستخدمين',
+  'components.Layout.Sidebar.watchSessions': 'جلسات المشاهدة',
+  'components.Layout.Sidebar.you': 'أنت',
   'components.Layout.UserDropdown.myprofile': 'ملف التعريف',
   'components.LiveTv.FollowedTeams.choose': 'اختر الفريق',
   'components.LiveTv.FollowedTeams.description':
@@ -180,48 +184,52 @@ export const messages = {
     'الحصول على تنبيهات عند إعادة فتح المشاكل من قبل المستخدمين.',
   'components.NotificationTypeSelector.adminissueresolvedDescription':
     'الحصول على تنبيهات في حالة حل المشاكل من قبل المستخدمين.',
-  'components.NotificationTypeSelector.issuecomment': 'تعليق على المشكلة',
+  'components.NotificationTypeSelector.issuecomment': 'أُضيف تعليق على المشكلة',
   'components.NotificationTypeSelector.issuecommentDescription':
     'إرسال تنبيهات في حالة وجود تعليقات جديدة على المشاكل.',
-  'components.NotificationTypeSelector.issuecreated': 'تم التبليغ عن المشكلة',
+  'components.NotificationTypeSelector.issuecreated': 'أُبلغ عن مشكلة',
   'components.NotificationTypeSelector.issuecreatedDescription':
     'إرسال تنبيهات في حالة التبليغ عن مشاكل.',
-  'components.NotificationTypeSelector.issuereopened': 'تم إعادة فتح المشكلة',
+  'components.NotificationTypeSelector.issuereopened': 'أُعيد فتح المشكلة',
   'components.NotificationTypeSelector.issuereopenedDescription':
     'إرسال تنبيهات عند إعادة فتح المشاكل.',
-  'components.NotificationTypeSelector.issueresolved': 'تم حل المشكلة',
+  'components.NotificationTypeSelector.issueresolved': 'حُلّت المشكلة',
   'components.NotificationTypeSelector.issueresolvedDescription':
     'إرسال تنبيهات عند حل المشاكل.',
   'components.NotificationTypeSelector.mediaAutoApproved':
-    'تم الموافقة على الطلب بشكل تلقائي',
+    'تمت الموافقة على الطلب تلقائيًا',
   'components.NotificationTypeSelector.mediaAutoApprovedDescription':
     'إرسال إشعارات عند الموافقة تلقائيًا على طلبات الوسائط الجديدة التي يقدمها المستخدمون.',
+  'components.NotificationTypeSelector.mediaPendingUpdated':
+    'تم تحديث الطلب المعلق',
+  'components.NotificationTypeSelector.mediaPendingUpdatedDescription':
+    'إرسال إشعارات عند تغيير صاحب طلب قيد الانتظار أو اختياراته أو خيارات الحصول عليه.',
   'components.NotificationTypeSelector.mediaapproved': 'تمت الموافقة على الطلب',
   'components.NotificationTypeSelector.mediaapprovedDescription':
     'إرسال تنبيهات عند الموافقة على الطلبات بشكل يدوي.',
   'components.NotificationTypeSelector.mediaautorequested':
-    'تم تقديم الطلب بشكل تلقائي',
+    'طُلب الوسائط تلقائيًا',
   'components.NotificationTypeSelector.mediaautorequestedDescription':
     'تلقي إشعار عند تقديم طلبات وسائط جديدة تلقائيًا لعناصر موجودة في قائمة متابعتك.',
-  'components.NotificationTypeSelector.mediaavailable': 'المحتوى المطلوب متاح',
+  'components.NotificationTypeSelector.mediaavailable': 'الوسائط متاحة',
   'components.NotificationTypeSelector.mediaavailableDescription':
     'إرسال تنبيهات عندما يتوفر المحتوى المطلوب.',
-  'components.NotificationTypeSelector.mediadeclined': 'تم رفض الطلب',
+  'components.NotificationTypeSelector.mediadeclined': 'رُفض الطلب',
   'components.NotificationTypeSelector.mediadeclinedDescription':
     'إرسال تنبيهات في حالة رفض الطلبات.',
-  'components.NotificationTypeSelector.mediafailed': 'فشل إنشاء الطلب',
+  'components.NotificationTypeSelector.mediafailed': 'فشل الطلب',
   'components.NotificationTypeSelector.mediafailedDescription':
     'إرسال إشعارات عند فشل إضافة طلبات الوسائط إلى Radarr أو Sonarr أو Lidarr أو Bookshelf.',
-  'components.NotificationTypeSelector.mediarequested': 'الطلب معلق للموافقة',
+  'components.NotificationTypeSelector.mediarequested':
+    'الطلب بانتظار الموافقة',
   'components.NotificationTypeSelector.mediarequestedDescription':
     'إرسال تنبيهات في حالة وصول طلبات جديدة تتطلب الموافقة.',
   'components.NotificationTypeSelector.notificationTypes': 'أنواع التنبيهات',
   'components.NotificationTypeSelector.softwareStatus':
-    'تحديثات طلبات البرمجيات',
+    'تغيّرت حالة طلب البرمجيات',
   'components.NotificationTypeSelector.softwareStatusDescription':
     'إرسال إخطارات بطلبات البرمجيات التي تنتظر الموافقة عليها أو التي تمت الموافقة عليها أو رفضها أو فشلها.',
-  'components.NotificationTypeSelector.softwareavailable':
-    'البرمجيات المطلوبة متاحة',
+  'components.NotificationTypeSelector.softwareavailable': 'البرمجيات متاحة',
   'components.NotificationTypeSelector.softwareavailableDescription':
     'أرسل إشعارات عندما تصبح ROMs وألعاب PC التي طلبتها جاهزة للتنزيل.',
   'components.NotificationTypeSelector.userSoftwareStatusDescription':
@@ -299,6 +307,23 @@ export const messages = {
   'components.PermissionEdit.viewrecent': 'رؤية ماتم إضافته مؤخراً',
   'components.PermissionEdit.viewrequests': 'الإطلاع على الطلبات',
   'components.PermissionEdit.viewwatchlists': 'عرض قوائم المشاهدة',
+  'components.Persius.audiobooks': 'كتب صوتية',
+  'components.Persius.books': 'كتب',
+  'components.Persius.comingSoon': 'قريبًا',
+  'components.Persius.discover': 'اكتشف',
+  'components.Persius.empty': 'لا توجد عناوين لعرضها.',
+  'components.Persius.failed': 'تعذر تحميل هذا القسم.',
+  'components.Persius.genres': 'الأنواع',
+  'components.Persius.loading': 'جارٍ التحميل…',
+  'components.Persius.movies': 'أفلام',
+  'components.Persius.popularAudio': 'كتب صوتية رائجة',
+  'components.Persius.popularMovies': 'أفلام رائجة',
+  'components.Persius.popularNow': 'الأكثر رواجًا الآن',
+  'components.Persius.popularSeries': 'مسلسلات رائجة',
+  'components.Persius.retry': 'إعادة المحاولة',
+  'components.Persius.searchAll': 'أفلام ومسلسلات وكتب ورواة…',
+  'components.Persius.seeAll': 'عرض الكل',
+  'components.Persius.series': 'مسلسلات',
   'components.RequestEpisodeQueueControl.watchAheadLoading':
     'جارٍ تحميل إعداد قائمة انتظار الحلقات…',
   'components.RequestEpisodeQueueControl.watchAheadOff': 'معطّل',
@@ -771,11 +796,11 @@ export const messages = {
     'تاريخ الإصدار',
   'components.Settings.SettingsJobsCache.jobcancelled':
     '{jobname} تم إلغاء هذه المهمة.',
-  'components.Settings.SettingsJobsCache.jobdisabled': '{jobname} معاق',
+  'components.Settings.SettingsJobsCache.jobdisabled': 'تم تعطيل {jobname}.',
   'components.Settings.SettingsJobsCache.jobenabled': '{jobname} مُتاح',
   'components.Settings.SettingsJobsCache.jobstarted':
     '{jobname} بدأ عمل هذه المهمة.',
-  'components.Settings.SettingsJobsCache.runnow': 'تنفيذ " الآن "',
+  'components.Settings.SettingsJobsCache.runnow': 'نفّذ الآن',
   'components.Settings.SettingsJobsCache.software-request-reconciliation':
     'طلب البرمجيات',
   'components.Settings.SettingsJobsCache.sonarr-scan': 'مسح Sonarr',
@@ -803,6 +828,10 @@ export const messages = {
     'دع المستخدمين يطلبون كل فيلم مدرج على صفحة شخص وترسل الطلبات في بطاريات تبلغ 100، ولا تزال تتبع التصاريح العادية وتطالب بحصص.',
   'components.Settings.SettingsMain.spotifyClientId': 'معرف العميل Spotify',
   'components.Settings.SettingsMain.spotifyClientSecret': 'Spotify سر العميل',
+  'components.Settings.SettingsMain.trackEpisodeAvailability':
+    'تتبع توفر الحلقات الفردية',
+  'components.Settings.SettingsMain.trackEpisodeAvailabilityTip':
+    'تسجيل حلقات المسلسلات التي تتوفر لها ملفات في Sonarr أو Plex أو Jellyfin أو Emby أثناء فحص المكتبات. يتطلب التتبع عبر Sonarr استخدام TheTVDB. لكل مكتبة مسلسلات على خادم الوسائط، اضبط ترتيب ترقيم الحلقات ليتوافق مع مزود بيانات المسلسلات أو الأنمي المحدد. تحتفظ عمليات الفحص غير المكتملة بآخر نتائج مكتملة؛ وتتطلب مؤشرات 4K تفعيل 4K.',
   'components.Settings.SettingsMain.tvSeasonWatchGateEnabled':
     'تطلب مشاهدة الموسم السابق',
   'components.Settings.SettingsMain.tvSeasonWatchGateEnabledTip':
@@ -1077,6 +1106,7 @@ export const messages = {
     'تم الطلب في {date}',
   'components.UserList.TvSeasonWatchGateApprovalQueue.title':
     'طلبات مشاهدة الموسم السابق',
+  'components.UserProfile.UserSettings.UserClientTokens.title': 'رموز العملاء',
   'components.UserProfile.UserSettings.UserEpisodeQueueSettings.defaultHelp':
     'يُطبَّق هذا على جميع طلبات التلفزيون التفاعلية الحالية والمستقبلية لهذا المستخدم. يبدأ كل طلب بحلقة واحدة، ثم يستمر التشغيل في طلب العدد المحدد من الحلقات القادمة.',
   'components.UserProfile.UserSettings.UserEpisodeQueueSettings.defaultLabel':
@@ -1181,6 +1211,10 @@ export const messages = {
     'تجاوز لغة الموسيقى',
   'components.UserProfile.UserSettings.UserGeneralSettings.preferredLanguageTv':
     'سلسلة تجاوزات اللغات',
+  'components.UserProfile.UserSettings.UserGeneralSettings.seasonRequestFirstEpisodeOnly':
+    'اطلب الحلقة الأولى فقط من كل موسم محدد',
+  'components.UserProfile.UserSettings.UserGeneralSettings.seasonRequestFirstEpisodeOnlyTip':
+    'تتضمن طلبات الموسم العادية الحلقة الأولى فقط من كل موسم محدد. لا تتغير طلبات الحلقات المحددة والطلبات التلقائية.',
   'components.UserProfile.UserSettings.UserGeneralSettings.role': 'الدور',
   'components.UserProfile.UserSettings.UserGeneralSettings.save':
     'حفظ التغييرات',
@@ -1188,9 +1222,15 @@ export const messages = {
     'منطقة البث',
   'components.UserProfile.UserSettings.UserGeneralSettings.streamingRegionTip':
     'إظهار مواقع البث بحسب التوافر الإقليمي',
+  'components.UserProfile.UserSettings.UserGeneralSettings.streamingSubscriptions':
+    'اشتراكات البث',
+  'components.UserProfile.UserSettings.UserGeneralSettings.streamingSubscriptionsTip':
+    'اختر الخدمات التي يشترك فيها هذا المستخدم. تستخدم قواعد الطلب منطقة البث الخاصة بالمستخدم، ثم منطقة البث العامة، ثم الولايات المتحدة. لا تُحتسب عروض الإيجار والشراء.',
   'components.UserProfile.UserSettings.UserGeneralSettings.toastSettingsSuccess':
     'تم حفظ الإعدادات بنجاح!',
   'components.UserProfile.UserSettings.UserGeneralSettings.user': 'مستخدم',
+  'components.UserProfile.UserSettings.UserLinkedAccountsSettings.linkIdentityProvider':
+    'ربط موفّر الهوية',
   'components.UserProfile.UserSettings.UserLinkedAccountsSettings.linkedAccounts':
     'الحسابات المرتبطة',
   'components.UserProfile.UserSettings.UserLinkedAccountsSettings.noLinkedAccounts':
@@ -1385,6 +1425,7 @@ export const messages = {
     'تفعيلها لحسابي',
   'components.UserProfile.UserSettings.menuAdvancedTheme': 'المظهر المتقدم',
   'components.UserProfile.UserSettings.menuChangePass': 'كلمة السر',
+  'components.UserProfile.UserSettings.menuClientTokens': 'رموز العملاء',
   'components.UserProfile.UserSettings.menuLinkedAccounts': 'الحسابات المرتبطة',
   'components.UserProfile.UserSettings.menuNotifications': 'التنبيهات',
   'components.UserProfile.UserSettings.menuPermissions': 'الصلاحيات',
@@ -1821,32 +1862,6 @@ export const messages = {
   'components.Layout.Sidebar.browsecomics': 'قصص مصورة',
   'i18n.edit': 'تعديل',
   'i18n.save': 'حفظ التغييرات',
-  'components.IssueDetails.allepisodes': 'جميع الحلقات',
-  'components.Layout.Sidebar.comingSoon': 'قريبًا',
-  'components.Layout.Sidebar.watchSessions': 'جلسات المشاهدة',
-  'components.Layout.Sidebar.you': 'أنت',
-  'components.NotificationTypeSelector.mediaPendingUpdated':
-    'تم تحديث الطلب المعلق',
-  'components.Persius.audiobooks': 'كتب صوتية',
-  'components.Persius.books': 'كتب',
-  'components.Persius.comingSoon': 'قريبًا',
-  'components.Persius.discover': 'اكتشف',
-  'components.Persius.empty': 'لا توجد عناوين لعرضها.',
-  'components.Persius.failed': 'تعذر تحميل هذا القسم.',
-  'components.Persius.genres': 'الأنواع',
-  'components.Persius.loading': 'جارٍ التحميل…',
-  'components.Persius.movies': 'أفلام',
-  'components.Persius.popularAudio': 'كتب صوتية رائجة',
-  'components.Persius.popularMovies': 'أفلام رائجة',
-  'components.Persius.popularNow': 'الأكثر رواجًا الآن',
-  'components.Persius.popularSeries': 'مسلسلات رائجة',
-  'components.Persius.retry': 'إعادة المحاولة',
-  'components.Persius.searchAll': 'أفلام ومسلسلات وكتب ورواة…',
-  'components.Persius.seeAll': 'عرض الكل',
-  'components.Persius.series': 'مسلسلات',
-  'components.UserProfile.UserSettings.UserLinkedAccountsSettings.linkIdentityProvider':
-    'ربط موفّر الهوية',
-  'components.UserProfile.UserSettings.menuClientTokens': 'رموز العملاء',
   'lumen.account.administratorAccess': 'يملك هذا الحساب صلاحيات المسؤول.',
   'lumen.account.backToSettings': 'العودة إلى إعدادات الحساب',
   'lumen.account.backToYou': 'العودة إلى صفحتك',
@@ -7700,11 +7715,14 @@ export const messages = {
   'lumen.music.artists': 'الفنانون',
   'lumen.music.browseCatalog': 'تصفح الفهرس',
   'lumen.music.genres': 'الأنواع الموسيقية',
+  'lumen.music.genresArtists': 'فنانو {genre}',
   'lumen.music.newReleases': 'إصدارات جديدة',
   'lumen.music.noGenreMatches': 'لم يتم العثور على فنانين ضمن هذا النوع.',
   'lumen.music.noRequests': 'لا توجد طلبات موسيقية بعد.',
   'lumen.music.noResults': 'جرّب فنانًا أو ألبومًا أو أغنية أخرى.',
   'lumen.music.noResultsTitle': 'لم يتم العثور على نتائج',
+  'lumen.music.requestSong': 'طلب أغنية',
+  'lumen.music.requestTrack': 'طلب مقطع موسيقي',
   'lumen.music.requestingTrack': 'جارٍ إرسال الطلب…',
   'lumen.music.requestedSongToast': 'تم طلب « {title} »',
   'lumen.music.requestSongFailed': 'تعذر طلب هذه الأغنية.',
@@ -7714,9 +7732,12 @@ export const messages = {
   'lumen.music.requestStatus.cancelled': 'ملغاة',
   'lumen.music.searchPlaceholderAurral':
     'ابحث عن الأغاني والألبومات والفنانين…',
+  'lumen.music.seeAllSongs': 'عرض كل الأغاني',
   'lumen.music.shortcuts': 'اختصارات الموسيقى',
   'lumen.music.singlesEps': 'الأغاني المنفردة وألبومات EP',
   'lumen.music.songs': 'الأغاني',
+  'lumen.music.subtitleAurral':
+    'اطلب ألبومًا وسيضيفه Aurral إلى مكتبة الموسيقى لديك.',
   'lumen.music.topResult': 'أفضل نتيجة',
   'lumen.music.topSongs': 'أشهر الأغاني',
   'lumen.music.trendingArtists': 'الفنانون الرائجون',
@@ -7728,8 +7749,13 @@ export const messages = {
   'lumen.music.yourRequests': 'طلباتك الموسيقية',
   'lumen.requests.openInAurral': 'فتح في Aurral',
   'lumen.requests.openTrackRequests': 'فتح طلبات المقاطع',
+  'lumen.shell.searchMusic': 'ابحث عن ألبومات وفنانين…',
+  'lumen.songIdentify.unavailable':
+    'يتطلب التعرّف على الأغاني أن يربط أحد المسؤولين slskdN.',
   'lumen.songIdentify.unavailableAurral':
     'التعرّف على الأغاني غير متاح إلى أن يفعّل المسؤول طلبات المقاطع في Aurral.',
+  'lumen.trackRequests.unavailable':
+    'لا يمكن طلب المقاطع الموسيقية حتى يربط أحد المسؤولين Aurral أو slskdN.',
   'lumen.trackRequests.unavailableAurral':
     'طلبات المقاطع غير متاحة إلى أن يفعّلها المسؤول في Aurral.',
   'lumen.podcasts.allCategories': 'الكل',
@@ -8381,6 +8407,7 @@ export const messages = {
     'اللغات المفضلة حسب نوع الوسائط',
   'lumen.settingsSearch.title.you-watchlist-sync':
     'الطلب التلقائي لقوائم المتابعة',
+  'lumen.settingsSearch.title.you-tv-first-episode': 'الحلقة الأولى فقط',
   'lumen.settingsSearch.title.you-notification-discord': 'إشعارات Discord',
   'lumen.settingsSearch.title.you-notification-telegram': 'إشعارات Telegram',
   'lumen.settingsSearch.title.you-notification-pushbullet':
@@ -8471,6 +8498,8 @@ export const messages = {
     'اربط قوائم IMDb وGoodreads وHardcover لطلب العناوين تلقائيًا.',
   'lumen.settingsSearch.help.you-watchlist-sync':
     'اطلب تلقائيًا العناوين المضافة إلى قوائم المتابعة.',
+  'lumen.settingsSearch.help.you-tv-first-episode':
+    'اطلب الحلقة الأولى فقط عند طلب المواسم.',
   'lumen.settingsSearch.help.you-tv-watch-gate':
     'أدر قاعدة اشتراط إكمال الموسم السابق قبل طلب المواسم التالية.',
   'lumen.settingsSearch.help.you-tv-episode-queue':
@@ -9274,6 +9303,8 @@ export const messages = {
     'يربط قوائم متابعة عامة من IMDb أو Goodreads أو Hardcover ليتم فحص العناوين المضافة حديثًا يوميًا وطلبها بصلاحياتك.',
   'lumen.help.detail.you-watchlist-sync':
     'عند التفعيل لنوع وسائط، تُطلب العناوين المضافة إلى قائمة متابعتك المتزامنة تلقائيًا وفق موافقتك وحدود حصصك.',
+  'lumen.help.detail.you-tv-first-episode':
+    'عند التفعيل، تتضمن طلبات المواسم الحلقة الأولى فقط من كل موسم محدد. لا تتغير طلبات الحلقات المحددة والطلبات التلقائية.',
   'lumen.help.detail.you-tv-watch-gate':
     'عند التفعيل يتطلب طلب المواسم اللاحقة مشاهدة الموسم العادي السابق (باستثناء الحلقات الخاصة). قد يتطلب موافقة المدير قبل التبديل.',
   'lumen.help.detail.you-tv-episode-queue':

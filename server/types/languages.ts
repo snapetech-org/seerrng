@@ -100,6 +100,14 @@ export const localeRegistry = [
     reviewStatus: 'unreviewed',
   },
   {
+    tag: 'eu',
+    nativeName: 'Euskara',
+    direction: 'ltr',
+    clientFile: 'eu.json',
+    serverFile: 'eu.json',
+    reviewStatus: 'unreviewed',
+  },
+  {
     tag: 'fi',
     nativeName: 'Suomi',
     direction: 'ltr',
@@ -249,6 +257,22 @@ export const localeRegistry = [
     direction: 'ltr',
     clientFile: 'ru.json',
     serverFile: 'ru.json',
+    reviewStatus: 'unreviewed',
+  },
+  {
+    tag: 'sk',
+    nativeName: 'Slovenčina',
+    direction: 'ltr',
+    clientFile: 'sk.json',
+    serverFile: 'sk.json',
+    reviewStatus: 'unreviewed',
+  },
+  {
+    tag: 'sl',
+    nativeName: 'Slovenščina',
+    direction: 'ltr',
+    clientFile: 'sl.json',
+    serverFile: 'sl.json',
     reviewStatus: 'unreviewed',
   },
   {

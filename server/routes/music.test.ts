@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { randomBytes } from 'node:crypto';
 import { afterEach, before, beforeEach, describe, it, mock } from 'node:test';
 
 import AurralAPI from '@server/api/aurral';
@@ -105,7 +106,7 @@ function createApp() {
   app.use(express.json());
   app.use(
     session({
-      secret: 'test-secret',
+      secret: randomBytes(32).toString('hex'),
       cookie: { secure: 'auto' },
       resave: false,
       saveUninitialized: false,
@@ -3788,6 +3789,12 @@ describe('DroppedNeedle music provider integration', () => {
                 requested_at: 123,
                 status: 'imported',
               },
+              {
+                musicbrainz_id: null,
+                task_id: 'legacy-song',
+                requested_at: 122,
+                status: 'failed',
+              },
             ],
           })
         );
@@ -3850,6 +3857,11 @@ describe('DroppedNeedle music provider integration', () => {
           taskId: 'song',
           requestedAt: 123000,
           status: 'imported',
+        },
+        {
+          taskId: 'legacy-song',
+          requestedAt: 122000,
+          status: 'failed',
         },
       ]);
     } finally {

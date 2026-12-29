@@ -91,3 +91,16 @@ this audit. ChaptarrNG's Windows x86 ZIP is likewise not a Chocolatey input.
 IPTV Tunerr's GitHub push succeeded. Its additional GitLab push destination
 rejected the update because its history diverges, including an independent
 donation-links commit. No force-push or unrelated history merge was attempted.
+
+## Follow-up correction — 2026-12-28
+
+The original 190,000,000-byte guard incorrectly applied the Chocolatey package
+budget to SeerrNG's GitHub Windows ZIP. The Chocolatey installer downloads that
+ZIP from the published GitHub release and verifies its SHA-256; the ZIP is not
+embedded in the submitted `.nupkg`. Complete Windows ZIPs may therefore exceed
+190,000,000 bytes without exceeding Chocolatey's package upload limit.
+
+The release archive builder, Chocolatey download workflow, and native Windows
+package validation now accept complete archives. `Build-Package.ps1` checks the
+actual generated `.nupkg` against the 200,000,000-byte Community Repository
+limit immediately after `choco pack`, before submission.

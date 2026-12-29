@@ -82,6 +82,10 @@ describe('Email availability subscription notifications', () => {
     assert.strictEqual(sent, true);
     assert.ok(sentMessage);
     assert.strictEqual(sentMessage.locals?.requestedBy, undefined);
+    assert.strictEqual(
+      sentMessage.locals?.logoUrl,
+      'https://seerr.example/logo_full.png'
+    );
     const email = new PreparedEmail(emailSettings);
     const html = await email.render(
       join(String(sentMessage.template), 'html'),
@@ -121,7 +125,7 @@ describe('Email test notifications', () => {
         requireTls: true,
         allowSelfSigned: false,
         senderName: 'SeerrNG',
-        usePublicLogo: false,
+        usePublicLogo: true,
       },
     };
     const recipient = new User({
@@ -153,6 +157,10 @@ describe('Email test notifications', () => {
 
     assert.strictEqual(sent, true);
     assert.ok(sentMessage);
+    assert.strictEqual(
+      sentMessage.locals?.logoUrl,
+      'https://raw.githubusercontent.com/snapetech-org/seerrng/main/public/logo_full.png'
+    );
     const email = new PreparedEmail(emailSettings);
     const subject = await email.render(
       join(String(sentMessage.template), 'subject'),

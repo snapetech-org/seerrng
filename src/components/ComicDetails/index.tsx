@@ -47,7 +47,7 @@ import type {
 import axios from 'axios';
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/router';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useIntl } from 'react-intl';
 import useSWR from 'swr';
 import useSWRInfinite from 'swr/infinite';
@@ -117,7 +117,6 @@ const ComicDetails = () => {
     Number(router.query.anilistId) > 0
       ? router.query.anilistId
       : undefined;
-  const sawDownload = useRef(false);
 
   const {
     data,
@@ -131,7 +130,7 @@ const ComicDetails = () => {
       : null,
     {
       refreshInterval: (latest) =>
-        mediaRefreshInterval(latest?.mediaInfo, sawDownload, 15000),
+        mediaRefreshInterval(latest?.mediaInfo, 15000),
     }
   );
   const {

@@ -72,6 +72,7 @@ xcodebuild \
   -derivedDataPath "$build_dir/DerivedData" \
   -resultBundlePath "$result_bundle" \
   "${version_settings[@]}" \
+  'INFOPLIST_KEY_NSLocalNetworkUsageDescription=SeerrNG iOS UI tests use local HTTP fixtures.' \
   CODE_SIGNING_ALLOWED=NO \
   test
 

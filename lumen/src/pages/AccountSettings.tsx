@@ -124,6 +124,7 @@ interface Profile extends Partial<Record<WatchlistField, boolean | null>> {
   streamingRegion?: string | null;
   originalLanguage?: string | null;
   streamingSubscriptionProviderIds?: number[];
+  seasonRequestFirstEpisodeOnly?: boolean;
 }
 
 function profileDraft(profile: Profile) {
@@ -134,6 +135,8 @@ function profileDraft(profile: Profile) {
     watchlistSyncBooks: profile.watchlistSyncBooks ?? false,
     watchlistSyncComics: profile.watchlistSyncComics ?? false,
     watchlistSyncMagazines: profile.watchlistSyncMagazines ?? false,
+    seasonRequestFirstEpisodeOnly:
+      profile.seasonRequestFirstEpisodeOnly ?? false,
     username: profile.username ?? '',
     email: profile.email ?? '',
     locale: profile.locale ?? '',
@@ -333,6 +336,16 @@ function ProfileForm({
         ]
       : []),
     ...visibleWatchlists,
+    ...(experience.isSettingVisible('you-tv-first-episode')
+      ? [
+          {
+            key: 'seasonRequestFirstEpisodeOnly',
+            label: 'Request only the first episode of each selected season',
+            labelKey:
+              'components.UserProfile.UserSettings.UserGeneralSettings.seasonRequestFirstEpisodeOnly',
+          } as const,
+        ]
+      : []),
   ];
   const normalized = {
     ...draft,
@@ -597,6 +610,39 @@ function ProfileForm({
             </SettingRow>
           );
         })}
+        {experience.isSettingVisible('you-tv-first-episode') && (
+          <SettingRow
+            id="tv-first-episode-only"
+            field
+            label={t(
+              'components.UserProfile.UserSettings.UserGeneralSettings.seasonRequestFirstEpisodeOnly',
+              'Request only the first episode of each selected season'
+            )}
+            help={t(
+              'components.UserProfile.UserSettings.UserGeneralSettings.seasonRequestFirstEpisodeOnlyTip',
+              'Regular season requests include only episode one from each selected season. Explicit episode selections and automatic requests keep their normal behavior.'
+            )}
+          >
+            {(inputId) => (
+              <input
+                id={inputId}
+                type="checkbox"
+                aria-label={t(
+                  'components.UserProfile.UserSettings.UserGeneralSettings.seasonRequestFirstEpisodeOnly',
+                  'Request only the first episode of each selected season'
+                )}
+                checked={draft.seasonRequestFirstEpisodeOnly}
+                disabled={busy}
+                onChange={(event) =>
+                  setDraft({
+                    ...draft,
+                    seasonRequestFirstEpisodeOnly: event.target.checked,
+                  })
+                }
+              />
+            )}
+          </SettingRow>
+        )}
         {visibleWatchlists.map(({ key, label, labelKey, helpKey, source }) => (
           <SettingRow
             id={key.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase())}

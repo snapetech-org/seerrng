@@ -94,7 +94,7 @@ jobs:
             mv seerrng_*_amd64.deb "seerrng_${version}_amd64.deb"
           fi
           sha256sum "seerrng_${version}_amd64.deb" > "seerrng_${version}_amd64.deb.sha256"
-      - uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3
+      - uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3
         with:
           tag_name: ${{ steps.version.outputs.tag }}
           draft: true
@@ -144,6 +144,30 @@ jobs:
         run: bash scripts/ensure-release-tag-on-main.sh "$TAG"
       - name: Install packaging tools
         run: dnf install -y gh rpm-build rpmdevtools systemd-rpm-macros
+      - name: Verify RPM-only recovery prerequisites
+        if: inputs.rpm_only == true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ steps.version.outputs.tag }}
+          RELEASE_VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          assets="$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${RELEASE_TAG}" --jq '.assets[].name')"
+          missing=()
+          for asset in \
+            "seerrng_${RELEASE_VERSION}_amd64.deb" \
+            "seerrng_${RELEASE_VERSION}_amd64.deb.sha256" \
+            "SeerrNG-${RELEASE_VERSION}-x86_64.AppImage" \
+            "SeerrNG-${RELEASE_VERSION}-x86_64.AppImage.sha256"; do
+            if ! grep -Fxq -- "$asset" <<<"$assets"; then
+              missing+=("$asset")
+            fi
+          done
+
+          if (( ${#missing[@]} > 0 )); then
+            printf 'RPM-only recovery requires existing Debian and AppImage assets; missing: %s\n' "${missing[*]}" >&2
+            exit 1
+          fi
       - name: Download Linux asset
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -170,7 +194,7 @@ jobs:
           for package in ./*.rpm; do
             sha256sum "${package#./}" > "${package#./}.sha256"
           done
-      - uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3
+      - uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3
         with:
           tag_name: ${{ steps.version.outputs.tag }}
           draft: true
@@ -253,20 +277,31 @@ jobs:
           cp appimage-packaging/public/android-chrome-512x512.png SeerrNG.AppDir/usr/share/icons/hicolor/256x256/apps/seerrng.png
           app_dir='SeerrNG.AppDir/usr/lib/seerrng'
           sqlite_package_dir="$(node -p "require('node:path').dirname(require.resolve('better-sqlite3/package.json', { paths: [process.argv[1]] }))" "$app_dir")"
+          node_addon_api_dir="$(node -p "require('node:path').dirname(require.resolve('node-addon-api/package.json', { paths: [process.argv[1]] }))" "$sqlite_package_dir")"
           sqlite_package_version="$(node -p "require(process.argv[1]).version" "$sqlite_package_dir/package.json")"
           expected_sqlite_version="$(node -p "require('./package.json').dependencies['better-sqlite3']")"
+          [[ "$sqlite_package_dir" == /* && -f "$sqlite_package_dir/binding.gyp" ]] || {
+            echo "Resolved better-sqlite3 package is not a native source directory: $sqlite_package_dir" >&2
+            exit 1
+          }
+          [[ "$node_addon_api_dir" == /* && -f "$node_addon_api_dir/package.json" ]] || {
+            echo "Resolved node-addon-api package is not a native build dependency: $node_addon_api_dir" >&2
+            exit 1
+          }
           if [[ "$sqlite_package_version" != "$expected_sqlite_version" ]]; then
             echo "Expected better-sqlite3 $expected_sqlite_version in AppImage, got $sqlite_package_version" >&2
             exit 1
           fi
           manylinux_image='quay.io/pypa/manylinux_2_28_x86_64@sha256:c2261579b9c2e5d45aa93312f73e2a302182e3e977b558581a1838d6fed3d8e6'
           docker run --rm \
-            --volume "$PWD/$sqlite_package_dir:/sqlite-package" \
+            --volume "$sqlite_package_dir:/sqlite-package" \
+            --volume "$node_addon_api_dir:/node_modules/node-addon-api:ro" \
             --volume "$PWD/node-runtime:/node-runtime:ro" \
             --workdir '/sqlite-package' \
             "$manylinux_image" \
             /bin/bash -euc '
               export PATH="/node-runtime/bin:$PATH"
+              export NODE_PATH=/node_modules
               npm install --global --prefix /tmp/node-tooling --ignore-scripts node-gyp@13.0.1
               export PATH="/tmp/node-tooling/bin:$PATH"
               node-gyp rebuild --release --force_build=1 --nodedir=/node-runtime
@@ -377,7 +412,7 @@ jobs:
           cat "$RUNNER_TEMP/appimage.log" >&2
           echo 'AppImage did not serve its web interface within 30 seconds.' >&2
           exit 1
-      - uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3
+      - uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3
         with:
           tag_name: ${{ steps.version.outputs.tag }}
           draft: true

@@ -1252,6 +1252,7 @@ class SonarrScanner
                 )
                   ? MediaRequestStatus.COMPLETED
                   : MediaRequestStatus.DECLINED;
+                request.suppressStatusNotifications = true;
                 changedRequests.push(request);
               }
             }

@@ -61,7 +61,11 @@ async function show(
   seriesSeasons: typeof seasons = seasons,
   locale?: string,
   failRequest = false,
-  failSavedItemRead = false
+  failSavedItemRead = false,
+  options: {
+    initialPath?: string;
+    passSeasonRouteThrough?: boolean;
+  } = {}
 ) {
   let mediaServerSaved = false;
   await page.route('https://**/*', (r) => r.abort());
@@ -88,6 +92,8 @@ async function show(
       return r.fulfill({ json: { status: 'off', defaultEpisodeCount: 0 } });
     if (path === '/user/1/settings/tv-season-watch-gate')
       return r.fulfill({ json: { status: 'off', globallyEnabled: false } });
+    if (path === '/tv/84773/seasons' && options.passSeasonRouteThrough)
+      return r.fallback();
     if (path === '/tv/84773/media-server-saved-item') {
       if (failSavedItemRead)
         return r.fulfill({
@@ -148,7 +154,7 @@ async function show(
       return r.fulfill({ json: { episodes: [] } });
     return r.fulfill({ json: { results: [] } });
   });
-  await page.goto(appPath('/tv/84773'));
+  await page.goto(appPath(options.initialPath ?? '/tv/84773'));
 }
 
 for (const locale of ['en', 'fr', 'ar'] as const) {
@@ -1670,16 +1676,6 @@ for (const scenario of ['eligible', 'owned season', 'owned episode']) {
   test(`the episode picker respects the bookmark for an ${scenario}`, async ({
     page,
   }) => {
-    await show(
-      page,
-      scenario === 'owned season'
-        ? { seasons: [{ seasonNumber: 2, status: 5 }] }
-        : {},
-      [],
-      32,
-      undefined,
-      { partialRequestsEnabled: true }
-    );
     await page.route('**/api/v1/tv/84773/seasons?*', (route) =>
       route.fulfill({
         json: new URL(route.request().url()).searchParams
@@ -1704,7 +1700,24 @@ for (const scenario of ['eligible', 'owned season', 'owned episode']) {
           })),
       })
     );
-    await page.goto(appPath('/tv/84773?episode=3#season-2'));
+    await show(
+      page,
+      scenario === 'owned season'
+        ? { seasons: [{ seasonNumber: 2, status: 5 }] }
+        : {},
+      [],
+      32,
+      undefined,
+      { partialRequestsEnabled: true },
+      seasons,
+      undefined,
+      false,
+      false,
+      {
+        initialPath: '/tv/84773?episode=3#season-2',
+        passSeasonRouteThrough: true,
+      }
+    );
     await page
       .getByRole('button', { name: 'Request Episodes', exact: true })
       .click();

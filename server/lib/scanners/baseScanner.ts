@@ -36,6 +36,7 @@ import { upsertMediaServiceStatus } from '@server/lib/mediaServiceStatus';
 import { getSettings } from '@server/lib/settings';
 import { normalizeStashDbId } from '@server/lib/stashdbIdentity';
 import logger from '@server/logger';
+import { MediaSubscriber } from '@server/subscriber/MediaSubscriber';
 import AsyncLock from '@server/utils/asyncLock';
 import { parseBookshelfBookId } from '@server/utils/bookshelfCatalog';
 import { randomUUID } from 'crypto';
@@ -418,6 +419,16 @@ class BaseScanner<T> {
       externalServiceSlug: options.externalServiceSlug,
       seasonStatuses,
     });
+
+    if (
+      options.requestServiceType === 'radarr' &&
+      (status === MediaStatus.AVAILABLE || status === MediaStatus.DELETED)
+    ) {
+      await new MediaSubscriber().reconcileMovieRequestsAfterServiceStatus(
+        mediaId,
+        options.is4k === true
+      );
+    }
   }
 
   protected async markMissingVideoServiceStatusesUnknown({

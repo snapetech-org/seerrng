@@ -12,7 +12,7 @@ import { mediaRefreshInterval } from '@app/utils/refreshIntervalHelper';
 import { CalendarDaysIcon, CheckCircleIcon } from '@heroicons/react/24/outline';
 import type { SportarrDetails } from '@server/models/Sportarr';
 import { useRouter } from 'next/router';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useIntl } from 'react-intl';
 import useSWR from 'swr';
 
@@ -110,7 +110,6 @@ const SportarrDetailsPage = () => {
   const [showRequest, setShowRequest] = useState(false);
   const [page, setPage] = useState(1);
   const [events, setEvents] = useState<SportarrEventItem[]>([]);
-  const sawDownload = useRef(false);
 
   const {
     data,
@@ -121,7 +120,7 @@ const SportarrDetailsPage = () => {
     externalId ? `/api/v1/sportarr/${encodeURIComponent(externalId)}` : null,
     {
       refreshInterval: (latest) =>
-        mediaRefreshInterval(latest?.mediaInfo, sawDownload, 15000),
+        mediaRefreshInterval(latest?.mediaInfo, 15000),
     }
   );
   const eventUrl = data?.eventsAvailable

@@ -29,6 +29,8 @@ describe('Episode Queue playback reconciliation', () => {
 
   beforeEach(() => {
     mock.method(requestDispatchManager, 'enqueue', async () => {});
+    // no imported-then-deleted episode files unless a test says otherwise
+    mock.method(SonarrAPI.prototype, 'getSeriesHistory', async () => []);
     const settings = getSettings();
     const originalMain = { ...settings.main };
     const originalJellyfin = { ...settings.jellyfin };
