@@ -1,6 +1,6 @@
 # Upstream source attribution
 
-This ledger publicly credits 208 source records from [seerr-team/seerr](https://github.com/seerr-team/seerr) that informed implemented behavior, maintained documentation, release notes, or active plans in this fork.
+This ledger publicly credits 210 source records from [seerr-team/seerr](https://github.com/seerr-team/seerr) that informed implemented behavior, maintained documentation, release notes, or active plans in this fork.
 
 The linked people made their reports, suggestions, discussions, or code contributions to the upstream project. This is source credit only: it does not claim that they contributed directly to this fork, endorsed it, or participated in the fork integration.
 
@@ -295,6 +295,10 @@ The source files below come from the Seerr v3.5.1 snapshot prepared for the upst
 
 - [PR #3805](https://github.com/seerr-team/seerr/pull/3805) — “fix(requests): stop treating deleted seasons as requested,” contributed to upstream Seerr by [@fallenbagel](https://github.com/fallenbagel). SeerrNG independently adapted completed-season eligibility, request selection, and retry dispatch while preserving its multi-media and episode-selection behavior. **Disposition: behavior adapted.**
 
+
+- [issue #3628](https://github.com/seerr-team/seerr/issues/3628) — reports PostgreSQL transaction failures during a Jellyfin scan that updates multiple media requests, reported to upstream Seerr by [@KptCheeseWhiz](https://github.com/KptCheeseWhiz). SeerrNG independently adapted sequential request saves in response; the reporter contributed the issue upstream and did not contribute directly to or endorse SeerrNG.
+- [PR #3630](https://github.com/seerr-team/seerr/pull/3630) — “fix(subscriber): avoid savepoint collisions when completing requests,” contributed to upstream Seerr by [@fallenbagel](https://github.com/fallenbagel). SeerrNG independently adapted sequential saves when one media update completes multiple requests. **Disposition: upstream PR merged; SeerrNG adaptation implemented.**
+
 ## Referenced or in-progress upstream sources
 
 These additional records are cited by maintained fork source, documentation, release notes, or plans. They are credited as idea/provenance sources without claiming complete implementation.
@@ -305,7 +309,7 @@ These additional records are cited by maintained fork source, documentation, rel
 - [Seerr PR #3166](https://github.com/seerr-team/seerr/pull/3166) — upstream contribution by [@TheReaperJay](https://github.com/TheReaperJay), proposing per-dimension Discover inclusion and exclusion filters. SeerrNG independently adapted genre, studio, series-status, and streaming-provider filtering. **Disposition: partially implemented.** Original-language and country exclusions, including bounded post-filter backfill and pagination estimates, remain deferred; those controls are not available in SeerrNG. This scope was recorded in SeerrNG PR #291.
 - [Seerr PR #3796](https://github.com/seerr-team/seerr/pull/3796) — the open, unmerged fix for empty `settings.json`, contributed to upstream Seerr by [@fallenbagel](https://github.com/fallenbagel), in response to [issue #3768](https://github.com/seerr-team/seerr/issues/3768) reported by [@aukesj](https://github.com/aukesj). SeerrNG independently adapted the empty-file guard while preserving its private settings-file locking and path protections. **Disposition: SeerrNG adaptation implemented; upstream PR remains open and unmerged.**
 
-_Attribution ledger refreshed 2026-12-29; 210 source records._
+_Attribution ledger refreshed 2026-12-29; 212 source records._
 
 ## External dependency security backports
 

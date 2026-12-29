@@ -250,6 +250,61 @@ describe('MediaSubscriber', () => {
     assert.strictEqual(relatedCalls, 1);
   });
 
+  it('saves related requests one at a time after a shared availability update', async () => {
+    const subscriber = new MediaSubscriber();
+    const internals = subscriber as unknown as SubscriberInternals;
+    const requests = [
+      new MediaRequest({
+        id: 101,
+        type: MediaType.MUSIC,
+        status: MediaRequestStatus.APPROVED,
+        is4k: false,
+      }),
+      new MediaRequest({
+        id: 102,
+        type: MediaType.MUSIC,
+        status: MediaRequestStatus.APPROVED,
+        is4k: false,
+      }),
+    ];
+    const savedIds: number[] = [];
+    let activeSaves = 0;
+    let maxActiveSaves = 0;
+    const requestRepository = {
+      save: async (value: MediaRequest | MediaRequest[]) => {
+        assert.ok(
+          value instanceof MediaRequest,
+          'each save must receive one request instead of an array'
+        );
+        activeSaves += 1;
+        maxActiveSaves = Math.max(maxActiveSaves, activeSaves);
+        try {
+          await new Promise<void>((resolve) => setImmediate(resolve));
+          savedIds.push(value.id);
+          return value;
+        } finally {
+          activeSaves -= 1;
+        }
+      },
+    };
+    const manager = {
+      getRepository: () => requestRepository,
+    } as unknown as EntityManager;
+    internals.forEachRequestBatch = async (_manager, _where, callback) => {
+      await callback(requests);
+    };
+
+    await internals.updateRelatedMediaRequest(
+      manager,
+      makeMedia({ mediaType: MediaType.MUSIC, status: MediaStatus.AVAILABLE }),
+      makeMedia({ mediaType: MediaType.MUSIC, status: MediaStatus.PROCESSING }),
+      false
+    );
+
+    assert.deepStrictEqual(savedIds, [101, 102]);
+    assert.strictEqual(maxActiveSaves, 1);
+  });
+
   it('compares TV seasons by season number rather than relation order', async () => {
     const subscriber = new MediaSubscriber();
     const internals = subscriber as unknown as SubscriberInternals;
