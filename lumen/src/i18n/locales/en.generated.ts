@@ -10530,4 +10530,13 @@ export const messages = {
   'lumen.nav.discoverCategories': 'Discover categories',
   'lumen.search.audiobooks': 'Audiobooks',
   'lumen.search.books': 'Books',
+  'lumen.me.bookLibrarySource': 'Preferred book library',
+  'lumen.myBooks.serverDefault': 'server default',
+  'lumen.myBooks.source': 'Preferred Book Library',
+  'lumen.myBooks.sourceAutomatic': 'Automatic',
+  'lumen.myBooks.sourceFallback':
+    'A different configured library is supplying a format your preferred source does not support.',
+  'lumen.myBooks.sourceSaveError': 'Could not save the preferred book library.',
+  'lumen.myBooks.unconfiguredSources':
+    'Ask an administrator to configure a book or audiobook library in Settings.',
 } as const;

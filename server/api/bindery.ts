@@ -671,4 +671,59 @@ export default class BinderyAPI {
 
     return items;
   }
+
+  public async getImportedBooksPage(
+    serviceType: 'ebook' | 'audiobook',
+    offset: number,
+    limit = 48
+  ): Promise<BinderyBookPage> {
+    if (!readarrServiceSupportsFormat(this.settings, serviceType)) {
+      throw new Error(`Bindery service is not configured for ${serviceType}.`);
+    }
+    if (
+      !Number.isSafeInteger(offset) ||
+      offset < 0 ||
+      offset > MAX_BINDERY_LIBRARY_RESULTS ||
+      !Number.isSafeInteger(limit) ||
+      limit < 1 ||
+      limit > BINDERY_LIBRARY_PAGE_SIZE
+    ) {
+      throw new Error('Bindery library page is outside the safe range.');
+    }
+
+    const page = await this.request<unknown>('GET', '/book', undefined, {
+      status: 'imported',
+      mediaType: serviceType,
+      limit,
+      offset,
+    });
+    if (
+      !isRecord(page) ||
+      !Array.isArray(page.items) ||
+      !Number.isSafeInteger(page.total) ||
+      Number(page.total) < 0 ||
+      Number(page.total) > MAX_BINDERY_LIBRARY_RESULTS ||
+      page.limit !== limit ||
+      page.offset !== offset ||
+      page.items.length > limit ||
+      (offset < Number(page.total) && page.items.length === 0)
+    ) {
+      throw new Error('Bindery returned an invalid library page.');
+    }
+    const seenIds = new Set<number>();
+    const items = page.items.map((row) => {
+      const book = parseBook(row);
+      if (!book?.id || seenIds.has(book.id)) {
+        throw new Error('Bindery returned an invalid or repeated library row.');
+      }
+      seenIds.add(book.id);
+      return book as BinderyLibraryBook;
+    });
+    return {
+      items,
+      total: Number(page.total),
+      limit,
+      offset,
+    };
+  }
 }
