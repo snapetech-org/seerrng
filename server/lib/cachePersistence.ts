@@ -66,7 +66,14 @@ export const saveCacheSnapshots = async (
         continue;
       }
       const fingerprint = snapshotFingerprint(snapshot);
-      if (persistedFingerprints.get(file) === fingerprint) continue;
+      if (persistedFingerprints.get(file) === fingerprint) {
+        try {
+          await stat(file);
+          continue;
+        } catch (error) {
+          if ((error as NodeJS.ErrnoException)?.code !== 'ENOENT') throw error;
+        }
+      }
       await writeFile(temporary, JSON.stringify(snapshot), {
         mode: 0o600,
         flag: 'wx',

@@ -769,6 +769,24 @@ describe('Sonarr v5 metadata and history APIs', () => {
     );
   });
 
+  it('keeps the requested Sonarr v3 history page beyond one hundred events', async () => {
+    const api = buildSonarr('v3');
+    const records = Array.from({ length: 150 }, (_, index) => ({
+      id: index + 1,
+      date: new Date(Date.UTC(2026, 0, index + 1)).toISOString(),
+      eventType: 'episodeFileDeleted',
+      sourceTitle: `Removed episode ${index + 1}`,
+      episode: { seasonNumber: 1, episodeNumber: index + 1 },
+    }));
+    mock.method(getAxios(api), 'get', async () => ({ data: { records } }));
+
+    const history = await api.getSeriesHistory(42, 200);
+
+    assert.equal(history?.length, 150);
+    assert.equal(history?.[0]?.id, 150);
+    assert.equal(history?.at(-1)?.id, 1);
+  });
+
   it('fails closed when the Sonarr history response is malformed', async () => {
     const api = buildSonarr('v3');
     mock.method(getAxios(api), 'get', async () => ({ data: {} }));

@@ -40,10 +40,13 @@ different permissions or validation rules, and update nested service, season,
 and provider shapes alongside their parent models.
 
 For selected upstream changes, review the proposed behavior against SeerrNG's
-own routes and filters instead of copying a schema wholesale. The API contract
-updates in SeerrNG [PR #429](https://github.com/snapetech-org/seerrng/pull/429)
-adapted relevant corrections from Seerr [PR #2700](https://github.com/seerr-team/seerr/pull/2700)
-to the fork's current request and response fields.
+own routes and filters instead of copying a schema wholesale.
+Source: upstream [Seerr PR #2700](https://github.com/seerr-team/seerr/pull/2700), contributed by [@electather](https://github.com/electather). The PR identified differences
+between the OpenAPI definitions and live API responses, then closed without
+merging. SeerrNG independently adapted and verified the same class of contract
+corrections against its own routes, filters, and response tests in
+[PR #429](https://github.com/snapetech-org/seerrng/pull/429); the fork's
+implementation is not a copy of the unmerged upstream patch.
 
 ## Review checklist
 
@@ -68,7 +71,7 @@ Inherited Seerr, Jellyseerr and Overseerr work retains its original credit; see
 Feature context and source credit (a report or proposal does not by itself prove
 that upstream or a released SeerrNG version implements the behavior):
 
-- [Upstream Seerr PR #2700](https://github.com/seerr-team/seerr/pull/2700) — [@electather](https://github.com/electather).
+- [Upstream Seerr PR #2700](https://github.com/seerr-team/seerr/pull/2700) — [@electather](https://github.com/electather) contributed schema corrections upstream; SeerrNG independently adapted and verified the contract behavior described above. The upstream PR closed without merging.
 - [Upstream Seerr issue #3298](https://github.com/seerr-team/seerr/issues/3298) — [@Billos](https://github.com/Billos).
 - [Upstream Seerr PR #3425](https://github.com/seerr-team/seerr/pull/3425) — [@Arul1998](https://github.com/Arul1998).
 - [Upstream Seerr PR #3635](https://github.com/seerr-team/seerr/pull/3635) — [@Jocelyn017](https://github.com/Jocelyn017).

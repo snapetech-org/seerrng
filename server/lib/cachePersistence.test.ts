@@ -72,6 +72,20 @@ describe('provider cache snapshots', () => {
     assert.notEqual((await stat(file)).ino, original.ino);
   });
 
+  it('recreates an unchanged snapshot after its file is removed', async () => {
+    const cache = make();
+    cache.data.set('trending', { results: [1, 2] }, 600);
+    const file = path.join(directory, 'provider-cache-tmdb.json');
+
+    assert.equal(await saveCacheSnapshots(directory, [cache]), 1);
+    await rm(file);
+    assert.equal(await saveCacheSnapshots(directory, [cache]), 1);
+
+    const restored = make();
+    assert.equal(await restoreCacheSnapshots(directory, [restored]), 1);
+    assert.deepStrictEqual(restored.data.get('trending'), { results: [1, 2] });
+  });
+
   it('removes the snapshot when the cache is empty', async () => {
     const cache = make();
     cache.data.set('trending', 1, 600);

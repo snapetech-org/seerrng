@@ -12,18 +12,18 @@
 
 - **Documentation:** Source: upstream [Seerr PR #3166](https://github.com/seerr-team/seerr/pull/3166), contributed by [@TheReaperJay](https://github.com/TheReaperJay). SeerrNG independently adapted part of the Discover-filter idea, without implying direct contribution to or endorsement of SeerrNG. Original-language and country exclusions remain deferred and unavailable.
   - **Action required:** clarified
-- **Documentation:** The guide to what Seerr would need before SeerrNG could be retired now gives a checked answer for every item, tested against Seerr 3.5.2. It also compares how completely each app is translated and confirms that movie and series requests can be moved back to Seerr.
+- **Documentation:** The retirement guide now records upstream-only proposals by [@mmenanno](https://github.com/mmenanno) ([Seerr PR #1884](https://github.com/seerr-team/seerr/pull/1884)) and [@Crow-Control](https://github.com/Crow-Control) ([Seerr PR #3109](https://github.com/seerr-team/seerr/pull/3109)); neither is presented as shipped by SeerrNG. It also credits [@electather](https://github.com/electather) for upstream [Seerr PR #2700](https://github.com/seerr-team/seerr/pull/2700) and records SeerrNG’s independent API-contract adaptation and verification in [PR #429](https://github.com/snapetech-org/seerrng/pull/429). The guide compares translation completeness and documents moving movie and series requests back to Seerr.
 
 #### Fixed
 
 - **Playback:** Completed counts now match the request filter, and equal dates sort consistently across pages. Playback skips unnecessary quality lookups, rejects ambiguous or oversized selections, and stays disabled after clearing tracks. Visual Lab filters work when browser storage is blocked.
 - **Books:** BookOrbit request reconciliation now reuses its authenticated session across open book requests, and dispatch preserves the linked ebook and audiobook destinations.
 - **Episode Queue:** Episode Queue no longer downloads an episode again after its file is deleted in Sonarr. An explicit new request makes the episode eligible again.
-- **Episode Queue:** Sonarr v3/v4 deletion history is scoped to the matching show, and deletions that predate the series request no longer hide later episodes.
+- **Episode Queue:** Sonarr v3/v4 deletion history is scoped to the matching show and retains the bounded history page, so older deletions are not lost before request-time filtering.
 - **Reliability:** Provider cache snapshots now skip disk writes when their saved entries have not changed, reducing unnecessary storage writes.
 - **Requests:** Available notifications now open the current Requests page, and the request API accepts adult media types.
 - **Music:** Spotify playlist imports now recognize tracks in both current and legacy playlist item responses.
-- **Music:** Music search and suggestions now include albums and artists when DroppedNeedle is the only configured music service. Contribution by [@Aerya](https://github.com/Aerya), PR #868.
+- **Music:** Music search and suggestions now include albums and artists when DroppedNeedle is the only configured music service. Contribution by [@Aerya](https://github.com/Aerya), [SeerrNG PR #868](https://github.com/snapetech-org/seerrng/pull/868).
 - **Release Pipeline:** macOS x64 and ARM64 release builds now use a 4 GiB Node.js heap so Next.js can finish production builds.
 - **Requests:** Music requests and album availability are more reliable during library updates. Movie requests handle simultaneous submissions more consistently.
 
