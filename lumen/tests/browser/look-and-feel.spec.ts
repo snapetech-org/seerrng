@@ -40,8 +40,15 @@ async function mocks(page: Page, connected = true) {
             id: 'audiobookshelf',
             name: 'Audiobookshelf',
             formats: ['ebook', 'audiobook'],
-            isDefault: false,
+            isDefault: true,
             connected,
+          },
+          {
+            id: 'service:7',
+            name: 'BookOrbit',
+            formats: ['ebook'],
+            isDefault: false,
+            connected: true,
           },
         ],
         preferredSourceId: 'auto',
@@ -96,6 +103,48 @@ test('the line under a cover is one small muted line, not body text', async ({
       .evaluate((node) => getComputedStyle(node).color),
   ]);
   expect(line).not.toBe(title);
+});
+
+test('the My Books choices match each other and stay on the page', async ({
+  page,
+}) => {
+  await mocks(page);
+  await page.goto(testAppPath('/my-books'));
+  const choice = (label: string) =>
+    page
+      .locator('.sel')
+      .filter({ has: page.getByText(label, { exact: true }) })
+      .locator('select');
+  const source = choice('Preferred Book Library');
+  const library = choice('Book Library');
+  await expect(source).toHaveValue('auto');
+  await expect(library).toHaveValue('l1');
+  const [first, second, title] = await Promise.all([
+    source.boundingBox(),
+    library.boundingBox(),
+    page.getByRole('heading', { name: 'My Books' }).boundingBox(),
+  ]);
+  if (!first || !second || !title) throw new Error('choices not laid out');
+  expect(first.height).toBe(second.height);
+  expect(first.y).toBeGreaterThanOrEqual(title.y + title.height);
+  expect(
+    Math.max(
+      second.x - first.x - first.width,
+      second.y - first.y - first.height
+    )
+  ).toBeGreaterThanOrEqual(6);
+  const cut = await page
+    .locator('.toolbar > .sel > .lbl')
+    .evaluateAll(
+      (nodes) =>
+        nodes.filter((node) => node.scrollWidth > node.clientWidth + 1).length
+    );
+  expect(cut).toBe(0);
+  const width = page.viewportSize()!.width;
+  for (const box of [first, second]) {
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(width);
+  }
 });
 
 test('the Audiobookshelf sign-in keeps its text and button inside the card', async ({

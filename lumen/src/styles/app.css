@@ -3602,6 +3602,10 @@ section > h3:first-child {
   .toolbar > .sel:has(> .lbl) {
     flex-basis: 100%;
   }
+  .toolbar > .sel > .lbl {
+    flex-shrink: 0;
+    max-width: 65%;
+  }
 }
 /* the open panel's button stays highlighted and panels open below the buttons */
 .user-manage > .btn[aria-expanded='true'] {
