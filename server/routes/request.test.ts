@@ -4251,7 +4251,7 @@ describe('POST /request', () => {
           keywords: { results: [] },
           genres: [],
           original_language: 'en',
-          seasons: [{ season_number: 1 }],
+          seasons: [{ season_number: 1, episode_count: 8 }],
         }) as unknown as Awaited<ReturnType<TheMovieDb['getTvShow']>>,
       set: () => undefined,
     });
@@ -4844,7 +4844,7 @@ describe('POST /request', () => {
           keywords: { results: [] },
           genres: [],
           original_language: 'en',
-          seasons: [{ season_number: 1 }],
+          seasons: [{ season_number: 1, episode_count: 8 }],
         }) as unknown as Awaited<ReturnType<TheMovieDb['getTvShow']>>,
       set: () => undefined,
     });
@@ -4917,7 +4917,10 @@ describe('POST /request', () => {
           keywords: { results: [] },
           genres: [],
           original_language: 'en',
-          seasons: [1, 2, 3].map((season_number) => ({ season_number })),
+          seasons: [1, 2, 3].map((season_number) => ({
+            season_number,
+            episode_count: 8,
+          })),
         }) as unknown as Awaited<ReturnType<TheMovieDb['getTvShow']>>,
       set: () => undefined,
     });
@@ -4980,7 +4983,10 @@ describe('POST /request', () => {
           keywords: { results: [] },
           genres: [],
           original_language: 'en',
-          seasons: [1, 2].map((season_number) => ({ season_number })),
+          seasons: [1, 2].map((season_number) => ({
+            season_number,
+            episode_count: 8,
+          })),
         }) as unknown as Awaited<ReturnType<TheMovieDb['getTvShow']>>,
       set: () => undefined,
     });
