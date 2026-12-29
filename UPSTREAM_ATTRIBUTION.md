@@ -297,6 +297,10 @@ The source files below come from the Seerr v3.5.1 snapshot prepared for the upst
 - [PR #3703](https://github.com/seerr-team/seerr/pull/3703) — “fix(request): filter seasons without episodes,” contributed to upstream Seerr by [@fallenbagel](https://github.com/fallenbagel). SeerrNG independently adapted provider-bound season validation for request creation and edits, plus missing-season failure and retry handling for Sonarr; the upstream contributor did not contribute directly to or endorse SeerrNG.
 - [PR #3805](https://github.com/seerr-team/seerr/pull/3805) — “fix(requests): stop treating deleted seasons as requested,” contributed to upstream Seerr by [@fallenbagel](https://github.com/fallenbagel). SeerrNG independently adapted completed-season eligibility, request selection, and retry dispatch while preserving its multi-media and episode-selection behavior. **Disposition: behavior adapted.**
 
+
+- [issue #3628](https://github.com/seerr-team/seerr/issues/3628) — reports PostgreSQL transaction failures during a Jellyfin scan that updates multiple media requests, reported to upstream Seerr by [@KptCheeseWhiz](https://github.com/KptCheeseWhiz). SeerrNG independently adapted sequential request saves in response; the reporter contributed the issue upstream and did not contribute directly to or endorse SeerrNG.
+- [PR #3630](https://github.com/seerr-team/seerr/pull/3630) — “fix(subscriber): avoid savepoint collisions when completing requests,” contributed to upstream Seerr by [@fallenbagel](https://github.com/fallenbagel). SeerrNG independently adapted sequential saves when one media update completes multiple requests. **Disposition: upstream PR merged; SeerrNG adaptation implemented.**
+
 ## Referenced or in-progress upstream sources
 
 These additional records are cited by maintained fork source, documentation, release notes, or plans. They are credited as idea/provenance sources without claiming complete implementation.
