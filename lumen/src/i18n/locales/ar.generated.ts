@@ -1211,6 +1211,10 @@ export const messages = {
     'تجاوز لغة الموسيقى',
   'components.UserProfile.UserSettings.UserGeneralSettings.preferredLanguageTv':
     'سلسلة تجاوزات اللغات',
+  'components.UserProfile.UserSettings.UserGeneralSettings.seasonRequestFirstEpisodeOnly':
+    'اطلب الحلقة الأولى فقط من كل موسم محدد',
+  'components.UserProfile.UserSettings.UserGeneralSettings.seasonRequestFirstEpisodeOnlyTip':
+    'تتضمن طلبات الموسم العادية الحلقة الأولى فقط من كل موسم محدد. لا تتغير طلبات الحلقات المحددة والطلبات التلقائية.',
   'components.UserProfile.UserSettings.UserGeneralSettings.role': 'الدور',
   'components.UserProfile.UserSettings.UserGeneralSettings.save':
     'حفظ التغييرات',
@@ -8403,6 +8407,7 @@ export const messages = {
     'اللغات المفضلة حسب نوع الوسائط',
   'lumen.settingsSearch.title.you-watchlist-sync':
     'الطلب التلقائي لقوائم المتابعة',
+  'lumen.settingsSearch.title.you-tv-first-episode': 'الحلقة الأولى فقط',
   'lumen.settingsSearch.title.you-notification-discord': 'إشعارات Discord',
   'lumen.settingsSearch.title.you-notification-telegram': 'إشعارات Telegram',
   'lumen.settingsSearch.title.you-notification-pushbullet':
@@ -8493,6 +8498,8 @@ export const messages = {
     'اربط قوائم IMDb وGoodreads وHardcover لطلب العناوين تلقائيًا.',
   'lumen.settingsSearch.help.you-watchlist-sync':
     'اطلب تلقائيًا العناوين المضافة إلى قوائم المتابعة.',
+  'lumen.settingsSearch.help.you-tv-first-episode':
+    'اطلب الحلقة الأولى فقط عند طلب المواسم.',
   'lumen.settingsSearch.help.you-tv-watch-gate':
     'أدر قاعدة اشتراط إكمال الموسم السابق قبل طلب المواسم التالية.',
   'lumen.settingsSearch.help.you-tv-episode-queue':
@@ -9296,6 +9303,8 @@ export const messages = {
     'يربط قوائم متابعة عامة من IMDb أو Goodreads أو Hardcover ليتم فحص العناوين المضافة حديثًا يوميًا وطلبها بصلاحياتك.',
   'lumen.help.detail.you-watchlist-sync':
     'عند التفعيل لنوع وسائط، تُطلب العناوين المضافة إلى قائمة متابعتك المتزامنة تلقائيًا وفق موافقتك وحدود حصصك.',
+  'lumen.help.detail.you-tv-first-episode':
+    'عند التفعيل، تتضمن طلبات المواسم الحلقة الأولى فقط من كل موسم محدد. لا تتغير طلبات الحلقات المحددة والطلبات التلقائية.',
   'lumen.help.detail.you-tv-watch-gate':
     'عند التفعيل يتطلب طلب المواسم اللاحقة مشاهدة الموسم العادي السابق (باستثناء الحلقات الخاصة). قد يتطلب موافقة المدير قبل التبديل.',
   'lumen.help.detail.you-tv-episode-queue':

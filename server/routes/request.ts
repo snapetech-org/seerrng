@@ -197,6 +197,11 @@ const isSingleEpisodeWatchAheadSelection = (
   watchAheadEpisodeCount > 0 &&
   seasonRequests?.length === 1 &&
   seasonRequests[0].episodeNumbers?.length === 1;
+const isWholeSeasonSelection = (
+  seasonRequests: MediaRequestBody['seasonRequests']
+): boolean =>
+  !seasonRequests?.length ||
+  seasonRequests.every((selection) => selection.episodeNumbers === undefined);
 const maxRequestProfileNameLength = 512;
 const maxBulkRequestItemTextLength = 512;
 const maxSeasonCount = 500;
@@ -3350,13 +3355,19 @@ requestRoutes.post<never, MediaRequestCreationResponse, MediaRequestBody>(
       const requestUsesEpisodeQueue =
         configuredEpisodeQueueCount > 0 &&
         hasWatchAheadTvdbIdentity(body.value.tvdbId);
+      const requestUsesFirstEpisodeOnlyDefault =
+        body.value.mediaType === MediaType.TV &&
+        episodeQueueUser?.settings?.seasonRequestFirstEpisodeOnly === true &&
+        !body.value.requesterTagOnly &&
+        isWholeSeasonSelection(body.value.seasonRequests);
 
       if (
         requestUsesEpisodeQueue &&
         !isSingleEpisodeWatchAheadSelection(
           body.value.seasonRequests,
           configuredEpisodeQueueCount
-        )
+        ) &&
+        !requestUsesFirstEpisodeOnlyDefault
       ) {
         return next({
           status: 400,

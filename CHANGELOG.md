@@ -6,6 +6,7 @@
 
 #### Fixed
 
+- **Metadata:** Movie details now use TMDB’s English overview when the selected language has no TMDB overview, before falling back to supplemental provider descriptions. Source: upstream [Seerr PR #928](https://github.com/seerr-team/seerr/pull/928), contributed by [@gauthier-th](https://github.com/gauthier-th). SeerrNG independently adapted this behavior, without implying direct contribution to or endorsement of SeerrNG.
 - **Downloads:** Detail and request views keep polling while SeerrNG reports that media is processing, including when someone opens a page after its provider queue item has disappeared. This extends download polling independently adapted from upstream Seerr by [@fallenbagel](https://github.com/fallenbagel) in [commit `debd54d7d`](https://github.com/seerr-team/seerr/commit/debd54d7df34283e079075c895b2fb05ea6b1466).
 - **Settings:** Startup now stops when an existing `settings.json` is empty, preserving it for recovery instead of replacing it with defaults. Source: open upstream [Seerr PR #3796](https://github.com/seerr-team/seerr/pull/3796), contributed to upstream Seerr by [@fallenbagel](https://github.com/fallenbagel) in response to [issue #3768](https://github.com/seerr-team/seerr/issues/3768), reported by [@aukesj](https://github.com/aukesj). SeerrNG independently adapted the empty-file guard while retaining its private settings-file protections. The upstream PR remains open and unmerged.
 

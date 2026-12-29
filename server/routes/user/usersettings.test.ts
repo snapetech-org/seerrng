@@ -1092,6 +1092,37 @@ describe('per-user media category preferences (issues #363 and #365)', () => {
   });
 });
 
+describe('per-user first-episode season request preference', () => {
+  it('saves, reads back, and validates the preference for the current account', async () => {
+    const { sessionCookie, userId } = await loginAs(
+      'friend@seerr.dev',
+      'test1234'
+    );
+    const route = `/user/${userId}/settings/main`;
+
+    const initial = await request(app).get(route).set('Cookie', sessionCookie);
+    assert.equal(initial.status, 200);
+    assert.equal(initial.body.seasonRequestFirstEpisodeOnly, false);
+
+    const saved = await request(app)
+      .post(route)
+      .set('Cookie', sessionCookie)
+      .send({ seasonRequestFirstEpisodeOnly: true });
+    assert.equal(saved.status, 200, JSON.stringify(saved.body));
+    assert.equal(saved.body.seasonRequestFirstEpisodeOnly, true);
+
+    const loaded = await request(app).get(route).set('Cookie', sessionCookie);
+    assert.equal(loaded.status, 200);
+    assert.equal(loaded.body.seasonRequestFirstEpisodeOnly, true);
+
+    const invalid = await request(app)
+      .post(route)
+      .set('Cookie', sessionCookie)
+      .send({ seasonRequestFirstEpisodeOnly: 'true' });
+    assert.equal(invalid.status, 400);
+  });
+});
+
 describe('per-user Lumen preferences', () => {
   it('persists only supported preference values through the authenticated settings endpoint', async () => {
     const { sessionCookie, userId } = await loginAs(

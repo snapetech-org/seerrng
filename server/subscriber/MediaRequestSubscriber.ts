@@ -1461,6 +1461,9 @@ export class MediaRequestSubscriber implements EntitySubscriberInterface<MediaRe
     entity: MediaRequest,
     event: UpdateEvent<MediaRequest>
   ): Promise<void> {
+    if (entity.suppressStatusNotifications) {
+      return;
+    }
     // Repository.update()/query-builder updates emit a partial object without
     // a stable request id or relations, so they cannot describe one durable
     // per-request notification intent.

@@ -93,7 +93,7 @@ test('personal library access is scoped to the connected browser and Audiobooksh
           },
         },
       ],
-      total: 1,
+      total: 50_100,
     })
   );
   mock.method(
@@ -132,10 +132,14 @@ test('personal library access is scoped to the connected browser and Audiobooksh
     .expect(200);
   assert.equal(page.body.items[0].title, 'Personal Import');
   assert.equal(page.body.items[0].catalogId, undefined);
+  const lastSupportedPage = await request(app)
+    .get('/my-books/libraries/account-books/items?page=1000')
+    .expect(200);
+  assert.equal(lastSupportedPage.body.hasMore, false);
   await request(app)
     .get('/my-books/libraries/account-books/items?page=1001')
     .expect(400);
-  assert.equal(items.mock.callCount(), 1);
+  assert.equal(items.mock.callCount(), 2);
   await request(app).get('/my-books/items/not-shared/cover').expect(404);
   assert.equal(cover.mock.callCount(), 0);
   await request(app)

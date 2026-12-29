@@ -52,6 +52,7 @@ import {
 } from '@server/entity/MediaRequest';
 import { MediaRequestStatusEvent } from '@server/entity/MediaRequestStatusEvent';
 import { MediaSearchMetadata } from '@server/entity/MediaSearchMetadata';
+import MediaServiceStatus from '@server/entity/MediaServiceStatus';
 import { RequestDispatchOutbox } from '@server/entity/RequestDispatchOutbox';
 import Season from '@server/entity/Season';
 import SeasonRequest from '@server/entity/SeasonRequest';
@@ -571,7 +572,18 @@ describe('MediaRequestSubscriber service dispatch', () => {
         status: MediaRequestStatus.APPROVED,
         media,
         requestedBy: requester,
+        serverId: 31,
         is4k: false,
+      })
+    );
+    await getRepository(MediaServiceStatus).save(
+      new MediaServiceStatus({
+        mediaId: media.id,
+        media,
+        serviceType: 'radarr',
+        serverId: 31,
+        format: 'standard',
+        status: MediaStatus.AVAILABLE,
       })
     );
     const firstAvailable = await getRepository(Media).findOneByOrFail({

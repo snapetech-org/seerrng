@@ -614,6 +614,173 @@ describe('POST /request with Episode Queue', () => {
       defaultEpisodeCount
     );
   });
+
+  it('applies the per-user first-episode default to regular season requests and leaves explicit episodes unchanged', async (t) => {
+    const settings = getSettings();
+    const previousPartialRequestsEnabled = settings.main.partialRequestsEnabled;
+    settings.main.partialRequestsEnabled = true;
+    settings.sonarr = [createSonarrSettings(11)];
+    Object.defineProperty(TheMovieDb.prototype, 'getTvShow', {
+      configurable: true,
+      get:
+        () =>
+        async ({ tvId }: { tvId: number }) =>
+          ({
+            ...fakeTmdbShow(tvId),
+            external_ids: { tvdb_id: tvId },
+            seasons: [1, 2, 3].map((season_number) => ({
+              season_number,
+              episode_count: 8,
+            })),
+          }) as TmdbTvDetails,
+      set: () => undefined,
+    });
+    const friend = await getRepository(User).findOneByOrFail({
+      email: 'friend@seerr.dev',
+    });
+    const previousSettings = friend.settings;
+    const savedSettings =
+      previousSettings ?? new UserSettings({ user: friend });
+    const previousFirstEpisodeOnly =
+      savedSettings.seasonRequestFirstEpisodeOnly;
+    const previousQueueDefault = savedSettings.episodeQueueDefaultEpisodeCount;
+    savedSettings.seasonRequestFirstEpisodeOnly = true;
+    savedSettings.episodeQueueDefaultEpisodeCount = 0;
+    friend.settings = savedSettings;
+    await getRepository(User).save(friend);
+    t.after(async () => {
+      settings.main.partialRequestsEnabled = previousPartialRequestsEnabled;
+      settings.sonarr = [];
+      if (previousSettings) {
+        previousSettings.seasonRequestFirstEpisodeOnly =
+          previousFirstEpisodeOnly;
+        previousSettings.episodeQueueDefaultEpisodeCount = previousQueueDefault;
+        friend.settings = previousSettings;
+        await getRepository(User).save(friend);
+      } else {
+        await getRepository(UserSettings).delete({ id: savedSettings.id });
+      }
+    });
+
+    const agent = await loginAs('friend@seerr.dev', 'test1234');
+    const regularRequest = await agent.post('/request').send({
+      mediaType: MediaType.TV,
+      mediaId: 987_658,
+      tvdbId: 987_658,
+      seasons: [1, 3],
+    });
+    assert.equal(
+      regularRequest.status,
+      201,
+      JSON.stringify(regularRequest.body)
+    );
+    let savedRequest = await getRepository(MediaRequest).findOneOrFail({
+      where: { id: regularRequest.body.id },
+      relations: { seasons: true },
+    });
+    assert.deepEqual(
+      savedRequest.seasons.map(({ seasonNumber, episodeNumbers }) => ({
+        seasonNumber,
+        episodeNumbers,
+      })),
+      [
+        { seasonNumber: 1, episodeNumbers: [1] },
+        { seasonNumber: 3, episodeNumbers: [1] },
+      ]
+    );
+    assert.equal(savedRequest.watchAheadEpisodeCount, 0);
+
+    settings.main.partialRequestsEnabled = true;
+    const explicitRequest = await agent.post('/request').send({
+      mediaType: MediaType.TV,
+      mediaId: 987_659,
+      tvdbId: 987_659,
+      seasonRequests: [{ seasonNumber: 2, episodeNumbers: [3] }],
+    });
+    assert.equal(
+      explicitRequest.status,
+      201,
+      JSON.stringify(explicitRequest.body)
+    );
+    savedRequest = await getRepository(MediaRequest).findOneOrFail({
+      where: { id: explicitRequest.body.id },
+      relations: { seasons: true },
+    });
+    assert.deepEqual(savedRequest.seasons[0].episodeNumbers, [3]);
+  });
+
+  it('keeps Episode Queue enabled for each selected first episode', async (t) => {
+    const settings = getSettings();
+    const previousPartialRequestsEnabled = settings.main.partialRequestsEnabled;
+    settings.main.partialRequestsEnabled = false;
+    settings.sonarr = [createSonarrSettings(12)];
+    Object.defineProperty(TheMovieDb.prototype, 'getTvShow', {
+      configurable: true,
+      get:
+        () =>
+        async ({ tvId }: { tvId: number }) =>
+          ({
+            ...fakeTmdbShow(tvId),
+            external_ids: { tvdb_id: tvId },
+            seasons: [1, 2, 3].map((season_number) => ({
+              season_number,
+              episode_count: 8,
+            })),
+          }) as TmdbTvDetails,
+      set: () => undefined,
+    });
+    const friend = await getRepository(User).findOneByOrFail({
+      email: 'friend@seerr.dev',
+    });
+    const previousSettings = friend.settings;
+    const savedSettings =
+      previousSettings ?? new UserSettings({ user: friend });
+    const previousFirstEpisodeOnly =
+      savedSettings.seasonRequestFirstEpisodeOnly;
+    const previousQueueDefault = savedSettings.episodeQueueDefaultEpisodeCount;
+    savedSettings.seasonRequestFirstEpisodeOnly = true;
+    savedSettings.episodeQueueDefaultEpisodeCount = 2;
+    friend.settings = savedSettings;
+    await getRepository(User).save(friend);
+    t.after(async () => {
+      settings.main.partialRequestsEnabled = previousPartialRequestsEnabled;
+      settings.sonarr = [];
+      if (previousSettings) {
+        previousSettings.seasonRequestFirstEpisodeOnly =
+          previousFirstEpisodeOnly;
+        previousSettings.episodeQueueDefaultEpisodeCount = previousQueueDefault;
+        friend.settings = previousSettings;
+        await getRepository(User).save(friend);
+      } else {
+        await getRepository(UserSettings).delete({ id: savedSettings.id });
+      }
+    });
+
+    const agent = await loginAs('friend@seerr.dev', 'test1234');
+    const response = await agent.post('/request').send({
+      mediaType: MediaType.TV,
+      mediaId: 987_660,
+      tvdbId: 987_660,
+      seasons: [1, 3],
+    });
+    assert.equal(response.status, 201, JSON.stringify(response.body));
+    const savedRequest = await getRepository(MediaRequest).findOneOrFail({
+      where: { id: response.body.id },
+      relations: { seasons: true },
+    });
+    assert.equal(savedRequest.watchAheadEpisodeCount, 2);
+    assert.equal(savedRequest.watchAheadUsesUserDefault, true);
+    assert.deepEqual(
+      savedRequest.seasons.map(({ seasonNumber, episodeNumbers }) => ({
+        seasonNumber,
+        episodeNumbers,
+      })),
+      [
+        { seasonNumber: 1, episodeNumbers: [1] },
+        { seasonNumber: 3, episodeNumbers: [1] },
+      ]
+    );
+  });
 });
 
 describe('GET /request/count', () => {

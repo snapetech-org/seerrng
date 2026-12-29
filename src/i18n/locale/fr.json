@@ -6344,6 +6344,8 @@
   "components.UserProfile.UserSettings.UserGeneralSettings.role": "Rôle",
   "components.UserProfile.UserSettings.UserGeneralSettings.save": "Enregistrer les modifications",
   "components.UserProfile.UserSettings.UserGeneralSettings.saving": "Enregistrement en cours…",
+  "components.UserProfile.UserSettings.UserGeneralSettings.seasonRequestFirstEpisodeOnly": "Demander uniquement le premier épisode de chaque saison sélectionnée",
+  "components.UserProfile.UserSettings.UserGeneralSettings.seasonRequestFirstEpisodeOnlyTip": "Les demandes de saison régulière incluent uniquement le premier épisode de chaque saison sélectionnée. Les demandes d’épisodes précis et les demandes automatiques ne changent pas.",
   "components.UserProfile.UserSettings.UserGeneralSettings.seriesrequestlimit": "Limite de demandes de séries",
   "components.UserProfile.UserSettings.UserGeneralSettings.softwarerequestlimit": "Limite de demande de logiciel",
   "components.UserProfile.UserSettings.UserGeneralSettings.streamingRegion": "Pays de streaming",

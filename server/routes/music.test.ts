@@ -3788,6 +3788,12 @@ describe('DroppedNeedle music provider integration', () => {
                 requested_at: 123,
                 status: 'imported',
               },
+              {
+                musicbrainz_id: null,
+                task_id: 'legacy-song',
+                requested_at: 122,
+                status: 'failed',
+              },
             ],
           })
         );
@@ -3850,6 +3856,11 @@ describe('DroppedNeedle music provider integration', () => {
           taskId: 'song',
           requestedAt: 123000,
           status: 'imported',
+        },
+        {
+          taskId: 'legacy-song',
+          requestedAt: 122000,
+          status: 'failed',
         },
       ]);
     } finally {

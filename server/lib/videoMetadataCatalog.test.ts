@@ -91,6 +91,85 @@ describe('video metadata catalog', () => {
     );
   });
 
+  it('uses the English TMDB overview when a non-English movie overview is missing', async () => {
+    const tmdbRequests: { movieId: number; language?: string }[] = [];
+    mockPrivate(ExternalAPI.prototype, 'get', async (endpoint, config) => {
+      const movieId = Number(String(endpoint).split('/').at(-1));
+      const language = (config as { params?: { language?: string } }).params
+        ?.language;
+      tmdbRequests.push({ movieId, language });
+      return {
+        id: movieId,
+        title: `Film ${movieId}`,
+        original_title: `Film ${movieId}`,
+        overview:
+          language === 'en-US'
+            ? `English TMDB overview for ${movieId}.`
+            : movieId === 50150
+              ? ''
+              : `Localized overview for ${movieId}.`,
+        release_date: '2026-06-01',
+        genres: [],
+        production_companies: [],
+        credits: { cast: [], crew: [] },
+        external_ids: {},
+        videos: {
+          results: [
+            {
+              id: `trailer-${movieId}`,
+              key: `trailer-${movieId}`,
+              name: 'Trailer',
+              site: 'YouTube',
+              size: 1080,
+              type: 'Trailer',
+            },
+          ],
+        },
+      };
+    });
+
+    const tvdb = {
+      getVideoMetadataByTmdbId: async () => undefined,
+      searchVideoMetadata: async () => [],
+    } as unknown as Tvdb;
+    mock.method(Tvdb, 'getInstance', async () => tvdb);
+    mock.method(
+      WikidataVideoMetadataAPI.prototype,
+      'searchItemsByExternalId',
+      async () => []
+    );
+    mock.method(
+      WikidataVideoMetadataAPI.prototype,
+      'searchItems',
+      async () => []
+    );
+
+    const missingTranslation = await getAggregatedMovieMetadata(
+      50150,
+      'de-DE',
+      { deferWikidata: true }
+    );
+    const existingTranslation = await getAggregatedMovieMetadata(
+      50151,
+      'de-DE',
+      { deferWikidata: true }
+    );
+
+    assert.equal(
+      missingTranslation.details.overview,
+      'English TMDB overview for 50150.'
+    );
+    assert.deepEqual(missingTranslation.provenance.fields.overview, ['tmdb']);
+    assert.equal(
+      existingTranslation.details.overview,
+      'Localized overview for 50151.'
+    );
+    assert.deepEqual(
+      tmdbRequests.map(({ movieId, language }) => `${movieId}:${language}`),
+      ['50150:de-DE', '50150:en-US', '50151:de-DE']
+    );
+  });
+
   it('caps cached metadata at six calendar months', () => {
     assert.equal(
       getVideoMetadataExpiry(

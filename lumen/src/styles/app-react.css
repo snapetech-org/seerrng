@@ -3078,6 +3078,9 @@ label.setting-row-label {
 }
 
 @media (max-width: 640px) {
+  .setting-row--field:has(> .setting-row-control > input[type='checkbox']) {
+    flex-wrap: wrap;
+  }
   .setting-row--field > .setting-row-control {
     flex: 1 1 100%;
   }
