@@ -2581,12 +2581,27 @@ export class MediaRequestSubscriber implements EntitySubscriberInterface<MediaRe
         });
 
         if (media) {
-          entity.status = MediaRequestStatus.FAILED;
-          entity.failureReason =
+          const failureReason =
             e instanceof ClassifiedMediaRequestError
               ? e.failureReason
               : MediaRequestFailureReason.DISPATCH_FAILED;
-          await requestRepository.save(entity);
+          const updateResult = await requestRepository.update(
+            { id: entity.id, status: MediaRequestStatus.APPROVED },
+            {
+              status: MediaRequestStatus.FAILED,
+              failureReason,
+            }
+          );
+
+          // A library scan can complete the request while Sonarr is in flight.
+          // Update only the parent row so a stale entity cannot cascade old
+          // season states back over the scan's completed season updates.
+          if (!updateResult.affected) {
+            return true;
+          }
+
+          entity.status = MediaRequestStatus.FAILED;
+          entity.failureReason = failureReason;
 
           logger.warn(
             'Failed to send series request to Sonarr due to connection or configuration error, marking status as FAILED',

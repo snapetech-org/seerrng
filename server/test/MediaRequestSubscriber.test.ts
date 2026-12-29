@@ -571,7 +571,18 @@ describe('MediaRequestSubscriber service dispatch', () => {
         status: MediaRequestStatus.APPROVED,
         media,
         requestedBy: requester,
+        serverId: 31,
         is4k: false,
+      })
+    );
+    await getRepository(MediaServiceStatus).save(
+      new MediaServiceStatus({
+        mediaId: media.id,
+        media,
+        serviceType: 'radarr',
+        serverId: 31,
+        format: 'standard',
+        status: MediaStatus.AVAILABLE,
       })
     );
     const firstAvailable = await getRepository(Media).findOneByOrFail({
