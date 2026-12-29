@@ -166,3 +166,79 @@ test('an opened issue keeps its card layout', async ({ page }) => {
   await expect(card).toHaveCount(1);
   await expect(card).toHaveClass(/(^|\s)set-expanded(\s|$)/);
 });
+
+test('covers in a grid never touch their neighbours', async ({ page }) => {
+  await mocks(page);
+  await page.goto(testAppPath('/my-books'));
+  const covers = page.locator('.grid .poster');
+  await expect(covers).toHaveCount(2);
+  const [square, book] = await covers.evaluateAll((nodes) =>
+    nodes.map((node) => {
+      const { left, right, top, bottom } = node.getBoundingClientRect();
+      return { left, right, top, bottom };
+    })
+  );
+  expect(
+    Math.max(book.left - square.right, book.top - square.bottom)
+  ).toBeGreaterThanOrEqual(10);
+});
+
+test('the arrow of a dropdown follows the reading direction', async ({
+  page,
+}) => {
+  await mocks(page);
+  await page.goto(testAppPath('/my-books'));
+  const select = page.locator('.sel select').first();
+  await expect(select).toBeVisible();
+  const space = () =>
+    select.evaluate((node) => {
+      const own = getComputedStyle(node);
+      const arrow = getComputedStyle(node.closest('.sel')!, '::after');
+      return {
+        left: parseFloat(own.paddingLeft),
+        right: parseFloat(own.paddingRight),
+        arrowLeft: parseFloat(arrow.left),
+        arrowRight: parseFloat(arrow.right),
+      };
+    });
+  const ltr = await space();
+  expect(ltr.right).toBeGreaterThan(ltr.left);
+  expect(ltr.arrowRight).toBeLessThan(ltr.arrowLeft);
+  await page.evaluate(() => (document.documentElement.dir = 'rtl'));
+  const rtl = await space();
+  expect(rtl.left).toBeGreaterThan(rtl.right);
+  expect(rtl.arrowLeft).toBeLessThan(rtl.arrowRight);
+});
+
+test('a page with its own sidebar row highlights that row alone', async ({
+  page,
+}) => {
+  await mocks(page);
+  await page.goto(testAppPath('/games/discovery'));
+  const nav = await openMainNavigation(page);
+  const row = nav.getByRole('link', { name: 'Game Finder' });
+  await expect(row).toHaveAttribute('aria-current', 'page');
+  await expect(nav.locator('a.active')).toHaveCount(1);
+  await expect(nav.locator('a[aria-current="page"]')).toHaveCount(1);
+});
+
+test('an open issue discussion spans the whole card', async ({ page }) => {
+  await mocks(page);
+  await page.goto(testAppPath('/issues'));
+  await page.getByRole('button', { name: 'View Discussion' }).click();
+  const content = page.locator('.issue-card-content');
+  const discussion = content.locator('> section.setlist');
+  await expect(discussion).toBeVisible();
+  const [inner, open] = await Promise.all([
+    content.evaluate((node) => {
+      const style = getComputedStyle(node);
+      return (
+        node.clientWidth -
+        parseFloat(style.paddingLeft) -
+        parseFloat(style.paddingRight)
+      );
+    }),
+    discussion.evaluate((node) => node.getBoundingClientRect().width),
+  ]);
+  expect(Math.abs(inner - open)).toBeLessThanOrEqual(2);
+});

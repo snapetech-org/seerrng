@@ -263,38 +263,40 @@ export default function BookSeriesCatalog() {
         }
         sub={data?.serverName}
       >
-        <Link className="chip" to="/book-series/requests">
-          {t('lumen.bookSeries.requests', 'Book Series Requests')}
-        </Link>
-        <Link
-          className="chip"
-          to={`/book-series${seriesSearch ? `?${seriesSearch}` : ''}`}
-        >
-          {t('lumen.bookSeries.findTitle', 'Find a Book Series')}
-        </Link>
-        {managementUrl && (
-          <a
+        <div className="toolbar">
+          <Link className="chip" to="/book-series/requests">
+            {t('lumen.bookSeries.requests', 'Book Series Requests')}
+          </Link>
+          <Link
             className="chip"
-            href={managementUrl.href}
-            target="_blank"
-            rel="noopener noreferrer"
+            to={`/book-series${seriesSearch ? `?${seriesSearch}` : ''}`}
           >
-            {t(
-              'lumen.bookSeries.manageSeriesIn',
-              'Manage Series in {service}',
-              { service: data?.serverName ?? '' }
-            )}
-          </a>
-        )}
-        {data && path && (
-          <BulkBookRequest
-            key={path}
-            source={{ id: path, books: matchedBooks }}
-            seriesTitle={data.title}
-            fixedFormat={data.format}
-            onComplete={catalog.reload}
-          />
-        )}
+            {t('lumen.bookSeries.findTitle', 'Find a Book Series')}
+          </Link>
+          {managementUrl && (
+            <a
+              className="chip"
+              href={managementUrl.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t(
+                'lumen.bookSeries.manageSeriesIn',
+                'Manage Series in {service}',
+                { service: data?.serverName ?? '' }
+              )}
+            </a>
+          )}
+          {data && path && (
+            <BulkBookRequest
+              key={path}
+              source={{ id: path, books: matchedBooks }}
+              seriesTitle={data.title}
+              fixedFormat={data.format}
+              onComplete={catalog.reload}
+            />
+          )}
+        </div>
       </ExtraHeader>
       {!path && (
         <p className="note" role="alert">

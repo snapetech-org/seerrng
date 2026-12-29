@@ -6,4 +6,4 @@ action: none
 breaking: false
 ---
 
-Lumen pages share one look again. Authors and artists under covers are small muted lines, sidebar groups match Discover, and My Books, Connected Libraries, My Games, Franchise, Share, and Book Recommendations use the standard cards, fields, and buttons.
+Lumen pages share one look again. Authors and artists under covers are small muted lines, sidebar groups match Discover, and My Books, Connected Libraries, My Games, Franchise, Share, and Book Recommendations use the standard cards, fields, and buttons. Square covers no longer touch their neighbours, dropdowns show their arrow again and follow right-to-left languages, buttons and lists keep the same spacing on every page, and a page with its own sidebar row highlights only that row. A filter typed right after Apply is kept.

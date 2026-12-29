@@ -509,6 +509,12 @@ body.is-detail .tabbar {
   align-items: center;
   flex-wrap: wrap;
 }
+.card-list + .toolbar {
+  margin-top: 12px;
+}
+.toolbar:empty {
+  display: none;
+}
 .toolbar[role='search'] + .adv {
   margin-top: 10px;
 }
@@ -537,7 +543,7 @@ body.is-detail .tabbar {
   font: inherit;
   color: inherit;
   min-width: 0;
-  padding-right: 16px;
+  padding-inline-end: 16px;
   cursor: pointer;
   outline: none;
 }
@@ -566,10 +572,10 @@ body.is-detail .tabbar {
   color: inherit;
   font: inherit;
 }
-.sel:has(select)::after {
+.sel:is(:has(select), .gp-btn)::after {
   content: '';
   position: absolute;
-  right: 12px;
+  inset-inline-end: 12px;
   top: 50%;
   width: 6px;
   height: 6px;
@@ -605,6 +611,9 @@ body.is-detail .tabbar {
 /* ---------- Poster additions: square audiobook art, second meta line, quick actions ---------- */
 .poster.sq {
   width: var(--sq);
+}
+.grid .poster.sq {
+  width: auto;
 }
 .poster.sq .art {
   aspect-ratio: 1;
@@ -1457,6 +1466,16 @@ a.person:hover {
     flex: 0 1 auto;
     min-width: 220px;
   }
+  /* one button per music format, side by side instead of spread over the page */
+  .dacts.pc .music-format-actions {
+    flex-wrap: wrap;
+  }
+  .dacts.pc .music-format-choice {
+    flex: 0 1 auto;
+  }
+  .dacts.pc .music-format-choice .cfg-select {
+    flex: 0 1 240px;
+  }
 }
 /* sticky action bar (phones) */
 .actionbar {
@@ -2299,6 +2318,19 @@ fieldset.setlist {
   min-width: 0;
   border: 0;
 }
+/* a floated legend is laid out inside the card instead of on its top edge */
+fieldset.setlist > legend {
+  float: left;
+  padding: 0;
+  font-weight: 650;
+}
+/* a form in a card, such as a comment box, gets the card's inset too */
+.setlist > form:not([class]) {
+  padding: 12px 14px;
+}
+.setlist > form:not([class]) > .cfg-json {
+  width: 100%;
+}
 /* a short sign-in form: the fields stay next to their labels on a wide window */
 .setlist.signin-card {
   width: 100%;
@@ -2426,6 +2458,22 @@ fieldset.setlist {
 }
 .issue-card-discussion {
   justify-self: start;
+  align-self: start;
+}
+/* a list inside a card is inset like the card's other rows */
+.setlist > .setlist {
+  margin: 0 14px 12px;
+}
+.setlist > .note + .setlist {
+  margin-top: 8px;
+}
+/* a list with nothing in it draws no stray line */
+.setlist:empty {
+  display: none;
+}
+/* the open discussion uses the whole card, below the facts */
+.issue-card-content > section.setlist {
+  grid-column: 1 / -1;
 }
 .issue-card-content > section[hidden] {
   display: none;
@@ -2467,6 +2515,24 @@ fieldset.setlist {
   align-self: start;
   z-index: 1;
   margin: 10px 14px 14px;
+}
+/* a title with tools that open a panel: the title takes the free space, an open panel
+   gets a line of its own */
+.media-row > div {
+  min-width: 0;
+}
+.media-row > div:first-child {
+  flex: 1 1 220px;
+}
+.media-row
+  > div:has(
+    > button[aria-expanded='true'],
+    > .toolbar > button[aria-expanded='true']
+  ) {
+  flex: 1 1 100%;
+}
+.media-row > div:not(:first-child) > * + * {
+  margin-top: 10px;
 }
 .set b,
 .set small {
@@ -3455,7 +3521,7 @@ section > h3:first-child {
   flex: 0 0 64px;
   width: 64px;
 }
-.set > .poster + div {
+.set > .poster + :is(div, span) {
   flex: 1 1 200px;
   min-width: 0;
 }
@@ -3468,7 +3534,17 @@ section > h3:first-child {
     flex-wrap: wrap;
   }
 }
-.ph > :is(a, button).chip {
+/* a profile's picture keeps clear of the name below it */
+.ph-row .avatar:not(.ph-only-avatar) {
+  margin-bottom: 10px;
+}
+@media (min-width: 700px) {
+  .view > .btn {
+    justify-self: start;
+  }
+}
+.ph > :is(a, button):is(.chip, .btn),
+.dbody > :is(a, button):is(.chip, .btn) {
   justify-self: start;
 }
 .sel:has(> input[type='checkbox']) {
@@ -3486,6 +3562,10 @@ section > h3:first-child {
   background: var(--accent-soft);
   color: var(--accent-soft-ink);
 }
+/* one row of buttons, also after an open panel (which would push the next one down) */
+.user-manage.user-manage > .btn {
+  margin-top: 0;
+}
 .user-manage > :not(.btn) {
   order: 1;
   margin-top: 8px;
@@ -3494,8 +3574,11 @@ section > h3:first-child {
 /* ---------- Vertical rhythm ----------
    Blocks inside a section, a plain form or an open panel never touch: 12px between
    blocks, 20px before a sub-heading, 28px before a nested section. Pages that are
-   embedded in another page (Setup Guide steps) get the same spacing as the page grid. */
-section:not([class]) > * + *,
+   embedded in another page (Setup Guide steps) get the same spacing as the page grid.
+   Jumping to a setting from the search adds a class to its section and leaves an empty
+   one behind, so both still count as plain. */
+section:is(:not([class]), [class=''], .settings-search-hit) > * + *,
+.phone-section-body > * + *,
 form:not([class]) > * + *,
 details.adv[open] > :not(summary) + * {
   margin-top: 12px;
@@ -3503,14 +3586,21 @@ details.adv[open] > :not(summary) + * {
 details.adv[open] > summary + * {
   margin-top: 12px;
 }
-section:not([class]) > .sec-head + * {
+div:not([class]) > .note + :is(.setlist, .toolbar, form, nav),
+div:not([class]) > :is(.setlist, .toolbar, form) + .note {
+  margin-top: 10px;
+}
+section:is(:not([class]), [class=''], .settings-search-hit) > .sec-head + *,
+.phone-section-body > .sec-head + * {
   margin-top: 0;
 }
-section:not([class]) > * + h3,
+section:is(:not([class]), [class=''], .settings-search-hit) > * + h3,
+.phone-section-body > * + h3,
 form:not([class]) > * + h3 {
   margin-top: 20px;
 }
-section:not([class]) > * + section,
+section:is(:not([class]), [class=''], .settings-search-hit) > * + section,
+.phone-section-body > * + section,
 form:not([class]) > * + section {
   margin-top: 28px;
 }
@@ -4357,6 +4447,13 @@ section.phone-fold {
   grid-column: 1 / -1;
   margin-top: 0;
 }
+/* the same buttons in the request's history dialog */
+.pk .rqa {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
 .rq > .rqa:empty {
   display: none;
 }
@@ -4899,6 +4996,10 @@ a.cast-card:hover b {
 .doverflow-btn {
   width: 44px;
   padding: 0;
+}
+/* the three dots stay a square button beside the wide ones */
+.dacts.pc .doverflow-btn {
+  min-width: 44px;
 }
 .doverflow-menu {
   position: absolute;

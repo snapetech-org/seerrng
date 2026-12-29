@@ -453,49 +453,51 @@ export default function Following() {
                       ) : (
                         <b>{subscription.subjectLabel}</b>
                       )}
-                      <label>
-                        <input
-                          type="checkbox"
-                          checked={subscription.notify}
-                          disabled={saving}
-                          onChange={(event) =>
-                            void save(path, 'PATCH', {
-                              notify: event.target.checked,
-                            })
-                          }
-                        />{' '}
-                        {t('lumen.following.notifyMe', 'Notify Me')}
-                      </label>
-                      {BOOK_FOLLOW_KINDS.includes(subscription.kind) && (
-                        <label>
+                      <div className="toolbar">
+                        <label className="cfg-on">
                           <input
                             type="checkbox"
-                            checked={subscription.autoRequest}
+                            checked={subscription.notify}
                             disabled={saving}
                             onChange={(event) =>
                               void save(path, 'PATCH', {
-                                autoRequest: event.target.checked,
+                                notify: event.target.checked,
                               })
                             }
                           />{' '}
-                          {t(
-                            'lumen.following.requestAutomatically',
-                            'Request Automatically'
-                          )}
+                          {t('lumen.following.notifyMe', 'Notify Me')}
                         </label>
-                      )}
-                      <button
-                        className="btn btn-quiet btn-sm"
-                        disabled={saving}
-                        aria-label={t(
-                          'lumen.following.stopFollowingSubject',
-                          'Stop Following: {subject}',
-                          { subject: subscription.subjectLabel }
+                        {BOOK_FOLLOW_KINDS.includes(subscription.kind) && (
+                          <label className="cfg-on">
+                            <input
+                              type="checkbox"
+                              checked={subscription.autoRequest}
+                              disabled={saving}
+                              onChange={(event) =>
+                                void save(path, 'PATCH', {
+                                  autoRequest: event.target.checked,
+                                })
+                              }
+                            />{' '}
+                            {t(
+                              'lumen.following.requestAutomatically',
+                              'Request Automatically'
+                            )}
+                          </label>
                         )}
-                        onClick={() => void save(path, 'DELETE')}
-                      >
-                        {t('lumen.following.stopFollowing', 'Stop Following')}
-                      </button>
+                        <button
+                          className="btn btn-quiet btn-sm"
+                          disabled={saving}
+                          aria-label={t(
+                            'lumen.following.stopFollowingSubject',
+                            'Stop Following: {subject}',
+                            { subject: subscription.subjectLabel }
+                          )}
+                          onClick={() => void save(path, 'DELETE')}
+                        >
+                          {t('lumen.following.stopFollowing', 'Stop Following')}
+                        </button>
+                      </div>
                     </li>
                   );
                 })}

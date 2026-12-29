@@ -116,7 +116,7 @@ function LibraryRows({
           .filter(Boolean)
           .join(' · ');
         return (
-          <li className="set" key={item.id}>
+          <li className="set media-row" key={item.id}>
             <div>
               {href ? (
                 <Link className="go" to={href}>

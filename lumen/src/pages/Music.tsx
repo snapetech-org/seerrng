@@ -2188,7 +2188,13 @@ function MusicCatalog() {
                                 className="btn btn-quiet btn-sm"
                                 onClick={() => pickGenre('')}
                               >
-                                {t('lumen.music.clearGenre', 'Clear genre')}
+                                {t(
+                                  'lumen.music.clearGenre',
+                                  'Clear Genre: {genre}',
+                                  {
+                                    genre: selectedGenre,
+                                  }
+                                )}
                               </button>
                             ) : undefined
                           }
