@@ -1,6 +1,6 @@
 ---
 title: Connected Libraries and My Books
-description: Browse collection sources and personal Audiobookshelf books in Lumen.
+description: Browse connected collections and configured ebook and audiobook inventories in Lumen.
 ---
 
 # Connected Libraries and My Books
@@ -31,18 +31,27 @@ reading from the provider.
 
 ## My Books
 
-**My Books** uses Audiobookshelf for each user's personal library. BookOrbit is
-configured separately for reader delivery and book acquisition; it does not
-provide the personal-library view on this page. See
-[reader delivery](./reader-delivery.md) for BookOrbit setup.
+**My Books** can browse imported inventory from configured ebook and audiobook
+services: Audiobookshelf, Readarr-compatible services (including ChaptarrNG and
+BookshelfNG), Bindery, BookOrbit, and LazyLibrarian. Reader-only services do not
+appear as acquisition inventory sources.
 
-An administrator first connects the Audiobookshelf server in Lumen reader
-settings. Then open **My Books** and use your own Audiobookshelf username and
-password. SeerrNG uses the resulting token within your browser session to list
-accessible libraries and books and to fetch covers. It does not use the
-availability scanner's token to authorize your library.
+When several sources are configured, choose a **Preferred Book Library** at the
+top of the page. SeerrNG saves this choice to your account. The automatic choice
+uses the administrator's default service when one is configured; otherwise it
+uses the first configured source. If your preferred service does not support
+the selected format, another configured service that supports it supplies the results.
+An empty result or a connection error does not trigger a silent switch.
 
-Select a library, search by title or author, or filter by format. Unmatched
-imports appear by their Audiobookshelf identity. Known exact catalogue matches
-can link to SeerrNG details. Use **Disconnect Audiobookshelf** to remove the
-connection from the current browser session.
+Audiobookshelf keeps its personal sign-in flow. An administrator first connects
+the server in Lumen reader settings, then each member signs in with their own
+Audiobookshelf account. SeerrNG keeps that token in the member's browser
+session, lists only their accessible libraries and books, and fetches covers
+with that token. Other service inventories use the administrator-configured
+service connection and are shared with signed-in members who can access the
+matching ebook or audiobook category.
+
+Search by title or author, or filter by format. Unmatched imports appear by
+their source identity. Known catalogue identifiers can link to SeerrNG details.
+Use **Disconnect Audiobookshelf** to remove the personal connection from the
+current browser session.

@@ -1141,6 +1141,7 @@ describe('per-user Lumen preferences', () => {
       theme: 'light',
       musicPlayer: 'plex',
       musicPreviews: false,
+      bookLibrarySource: 'service:0',
     };
     const saved = await request(app)
       .post(`/user/${userId}/settings/main`)
@@ -1180,6 +1181,8 @@ describe('per-user Lumen preferences', () => {
       { rows: { hero: 1 } },
       { musicPlayer: 'spotify' },
       { musicPreviews: 'yes' },
+      { bookLibrarySource: 'service:-1' },
+      { bookLibrarySource: 'not-a-book-service' },
     ];
     for (const lumenPreferences of invalid) {
       const response = await request(app)
