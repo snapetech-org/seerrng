@@ -414,7 +414,7 @@ export const messages = {
   'components.Settings.Notifications.NotificationsApprise.configKey':
     'Nome da configuração',
   'components.Settings.Notifications.NotificationsApprise.password': 'Senha',
-  'components.Settings.Notifications.NotificationsApprise.tag': 'Tag',
+  'components.Settings.Notifications.NotificationsApprise.tag': 'Etiqueta',
   'components.Settings.Notifications.NotificationsApprise.toastAppriseTestFailed':
     'A notificação de teste Apprise não pôde ser enviada.',
   'components.Settings.Notifications.NotificationsApprise.toastAppriseTestSuccess':

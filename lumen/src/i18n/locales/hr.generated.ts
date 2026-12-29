@@ -529,7 +529,7 @@ export const messages = {
   'components.Settings.Notifications.NotificationsSlack.validationTypes':
     'Moraš odabrati barem jednu vrstu obavijesti',
   'components.Settings.Notifications.NotificationsSlack.webhookUrl':
-    'Webhook URL',
+    'URL webhooka',
   'components.Settings.Notifications.NotificationsSlack.workspaceId':
     'ID radnog prostora u Slacku',
   'components.Settings.Notifications.NotificationsWebPush.agentenabled':
@@ -573,7 +573,7 @@ export const messages = {
   'components.Settings.Notifications.NotificationsWebhook.validationTypes':
     'Moraš odabrati barem jednu vrstu obavijesti',
   'components.Settings.Notifications.NotificationsWebhook.webhookUrl':
-    'Webhook URL',
+    'URL webhooka',
   'components.Settings.Notifications.NotificationsWebhook.webhooksettingsfailed':
     'Neuspjelo spremanje Webhook postavki obavijesti.',
   'components.Settings.Notifications.NotificationsWebhook.webhooksettingssaved':
@@ -586,7 +586,7 @@ export const messages = {
   'components.Settings.Notifications.botAPI': 'Token autorizacije bota',
   'components.Settings.Notifications.botAvatarUrl': 'URL avatara bota',
   'components.Settings.Notifications.botUsername': 'Korisničko ime bota',
-  'components.Settings.Notifications.chatId': 'Chat ID',
+  'components.Settings.Notifications.chatId': 'ID razgovora',
   'components.Settings.Notifications.discordsettingsfailed':
     'Neuspjelo spremanje Discord postavki za obavijesti.',
   'components.Settings.Notifications.discordsettingssaved':
@@ -641,7 +641,7 @@ export const messages = {
     'Moraš odabrati barem jednu vrstu obavijesti',
   'components.Settings.Notifications.webhookRoleId': 'ID uloge za obavijesti',
   'components.Settings.Notifications.webhookThreadId': 'ID niti',
-  'components.Settings.Notifications.webhookUrl': 'Webhook URL',
+  'components.Settings.Notifications.webhookUrl': 'URL webhooka',
   'components.Settings.SettingsAbout.Releases.installedversion': 'Instalirano',
   'components.Settings.SettingsAbout.Releases.latestversion': 'Najnovije',
   'components.Settings.SettingsAbout.Releases.releasedataMissing':
@@ -1380,7 +1380,7 @@ export const messages = {
   'components.UserProfile.UserSettings.UserNotificationSettings.sound':
     'Zvuk obavijesti',
   'components.UserProfile.UserSettings.UserNotificationSettings.telegramChatId':
-    'Chat ID',
+    'ID razgovora',
   'components.UserProfile.UserSettings.UserNotificationSettings.telegramChatIdTipLong':
     '<TelegramBotLink>Započni chat</TelegramBotLink>, dodaj <GetIdBotLink>@get_id_bot</GetIdBotLink> zadaj naredbu <code>/my_id</code>',
   'components.UserProfile.UserSettings.UserNotificationSettings.telegramMessageThreadId':

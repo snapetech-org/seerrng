@@ -546,7 +546,7 @@ export const messages = {
   'components.Settings.Notifications.NotificationsSlack.validationTypes':
     'Трябва да изберете поне един тип известие',
   'components.Settings.Notifications.NotificationsSlack.webhookUrl':
-    'Webhook URL',
+    'URL адрес на уебкуката',
   'components.Settings.Notifications.NotificationsSlack.workspaceId':
     'Идентификатор на работното пространство в Slack',
   'components.Settings.Notifications.NotificationsWebPush.agentenabled':
@@ -590,7 +590,7 @@ export const messages = {
   'components.Settings.Notifications.NotificationsWebhook.validationTypes':
     'Трябва да изберете поне един тип известие',
   'components.Settings.Notifications.NotificationsWebhook.webhookUrl':
-    'Webhook URL',
+    'URL адрес на уебкуката',
   'components.Settings.Notifications.NotificationsWebhook.webhooksettingsfailed':
     'Настройките за известия чрез Webhook не успяха да се запазят.',
   'components.Settings.Notifications.NotificationsWebhook.webhooksettingssaved':
@@ -661,7 +661,7 @@ export const messages = {
   'components.Settings.Notifications.webhookRoleId': 'ID на ролята',
   'components.Settings.Notifications.webhookThreadId':
     'Идентификатор на нишката',
-  'components.Settings.Notifications.webhookUrl': 'Webhook URL',
+  'components.Settings.Notifications.webhookUrl': 'URL адрес на уебкуката',
   'components.Settings.SettingsAbout.Releases.installedversion': 'Инсталирана',
   'components.Settings.SettingsAbout.Releases.latestversion': 'Най-нова',
   'components.Settings.SettingsAbout.Releases.releasedataMissing':

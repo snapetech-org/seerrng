@@ -1719,7 +1719,7 @@ export const messages = {
   'components.GameContent.typeCosmetic': 'Vật phẩm ngoại trang',
   'components.GameContent.typeDlc': 'Phần bổ sung',
   'components.GameContent.typeExpansion': 'Bản mở rộng',
-  'components.GameContent.typeSeasonPass': 'Season Pass',
+  'components.GameContent.typeSeasonPass': 'Vé mùa',
   'components.GameContent.typeSoundtrack': 'Nhạc nền',
   'components.GameContent.typeUnknown': 'Khác',
   'components.GameLibrary.openCatalog': 'Mở trong danh mục',

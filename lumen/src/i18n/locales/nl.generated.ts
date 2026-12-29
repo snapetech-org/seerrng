@@ -640,7 +640,7 @@ export const messages = {
   'components.Settings.Notifications.validationTypes':
     'Je moet ten minste één meldingstype selecteren',
   'components.Settings.Notifications.webhookRoleId': 'Role-id melding',
-  'components.Settings.Notifications.webhookThreadId': 'Thread ID',
+  'components.Settings.Notifications.webhookThreadId': 'Thread-ID',
   'components.Settings.Notifications.webhookUrl': 'Webhook-URL',
   'components.Settings.SettingsAbout.Releases.installedversion':
     'Geïnstalleerd',
@@ -1740,7 +1740,7 @@ export const messages = {
   'components.GameContent.story': 'Verhaal',
   'components.GameContent.typeBonus': 'Bonus',
   'components.GameContent.typeCosmetic': 'Cosmetisch',
-  'components.GameContent.typeDlc': 'Add-on',
+  'components.GameContent.typeDlc': 'Uitbreiding',
   'components.GameContent.typeExpansion': 'Uitbreiding',
   'components.GameContent.typeSeasonPass': 'Seizoenspas',
   'components.GameContent.typeSoundtrack': 'Soundtrack',

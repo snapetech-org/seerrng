@@ -526,7 +526,7 @@ export const messages = {
   'components.Settings.Notifications.NotificationsSlack.validationTypes':
     'Musíte vybrat alespoň jeden typ oznámení',
   'components.Settings.Notifications.NotificationsSlack.webhookUrl':
-    'Webhook URL',
+    'URL webhooku',
   'components.Settings.Notifications.NotificationsSlack.workspaceId':
     'ID pracovního prostoru Slacku',
   'components.Settings.Notifications.NotificationsWebPush.agentenabled':
@@ -560,7 +560,7 @@ export const messages = {
   'components.Settings.Notifications.NotificationsWebhook.customHeadersValue':
     'Hodnota hlavičky',
   'components.Settings.Notifications.NotificationsWebhook.customJson':
-    'JSON Payload',
+    'Obsah požadavku ve formátu JSON',
   'components.Settings.Notifications.NotificationsWebhook.supportVariables':
     'Podporovat proměnné adres URL',
   'components.Settings.Notifications.NotificationsWebhook.toastWebhookTestFailed':
@@ -1394,7 +1394,7 @@ export const messages = {
   'components.UserProfile.UserSettings.UserNotificationSettings.validationTelegramMessageThreadId':
     'ID vlákna nebo tématu musí být kladné celé číslo',
   'components.UserProfile.UserSettings.UserNotificationSettings.webpush':
-    'Web Push',
+    'Push oznámení v prohlížeči',
   'components.UserProfile.UserSettings.UserPasswordChange.confirmpassword':
     'Potvrďte heslo',
   'components.UserProfile.UserSettings.UserPasswordChange.currentpassword':
@@ -1735,7 +1735,7 @@ export const messages = {
   'components.GameContent.typeCosmetic': 'Kosmetický',
   'components.GameContent.typeDlc': 'Doplněk',
   'components.GameContent.typeExpansion': 'Rozšíření',
-  'components.GameContent.typeSeasonPass': 'Season Pass',
+  'components.GameContent.typeSeasonPass': 'Sezónní pas',
   'components.GameContent.typeSoundtrack': 'Soundtrack',
   'components.GameContent.typeUnknown': 'Jiné',
   'components.GameLibrary.openCatalog': 'Otevřít v katalogu',

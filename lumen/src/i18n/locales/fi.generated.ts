@@ -1409,7 +1409,7 @@ export const messages = {
   'components.UserProfile.UserSettings.UserNotificationSettings.validationTelegramMessageThreadId':
     'Viestiketjun tai aiheen tunnisteen on oltava positiivinen kokonaisluku',
   'components.UserProfile.UserSettings.UserNotificationSettings.webpush':
-    'Web Push',
+    'Selaimen push-ilmoitukset',
   'components.UserProfile.UserSettings.UserPasswordChange.confirmpassword':
     'Vahvista salasana',
   'components.UserProfile.UserSettings.UserPasswordChange.currentpassword':
@@ -1747,7 +1747,7 @@ export const messages = {
   'components.GameContent.includes': 'Sisältää',
   'components.GameContent.owned': 'Kirjastossasi',
   'components.GameContent.story': 'Tarina',
-  'components.GameContent.typeBonus': 'Bonus',
+  'components.GameContent.typeBonus': 'Bonussisältö',
   'components.GameContent.typeCosmetic': 'Kosmeettinen',
   'components.GameContent.typeDlc': 'Lisäsisältö',
   'components.GameContent.typeExpansion': 'Laajennus',

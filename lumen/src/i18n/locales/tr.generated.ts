@@ -515,7 +515,7 @@ export const messages = {
   'components.Settings.Notifications.NotificationsSlack.validationTypes':
     'En az bir bildirim türü seçmelisiniz',
   'components.Settings.Notifications.NotificationsSlack.webhookUrl':
-    'Webhook URL',
+    'Webhook URL’si',
   'components.Settings.Notifications.NotificationsSlack.workspaceId':
     'Slack çalışma alanı kimliği',
   'components.Settings.Notifications.NotificationsWebPush.agentenabled':
@@ -559,7 +559,7 @@ export const messages = {
   'components.Settings.Notifications.NotificationsWebhook.validationTypes':
     'En az bir bildirim türü seçmelisiniz',
   'components.Settings.Notifications.NotificationsWebhook.webhookUrl':
-    'Webhook URL',
+    'Webhook URL’si',
   'components.Settings.Notifications.NotificationsWebhook.webhooksettingsfailed':
     'Webhook bildirim ayarları kaydedilemedi.',
   'components.Settings.Notifications.NotificationsWebhook.webhooksettingssaved':
@@ -570,7 +570,7 @@ export const messages = {
   'components.Settings.Notifications.authPass': 'SMTP Şifresi',
   'components.Settings.Notifications.authUser': 'SMTP Kullanıcı Adı',
   'components.Settings.Notifications.botAPI': 'Bot Yetkilendirme Tokeni',
-  'components.Settings.Notifications.botAvatarUrl': 'Bot Avatar URL',
+  'components.Settings.Notifications.botAvatarUrl': 'Bot avatarı URL’si',
   'components.Settings.Notifications.botUsername': 'Bot Kullanıcı Adı',
   'components.Settings.Notifications.chatId': 'Sohbet Kimliği',
   'components.Settings.Notifications.discordsettingsfailed':
@@ -628,7 +628,7 @@ export const messages = {
     'En az bir bildirim türü seçmelisiniz',
   'components.Settings.Notifications.webhookRoleId': 'Bildirim Rol Kimliği',
   'components.Settings.Notifications.webhookThreadId': 'Konu dizisi kimliği',
-  'components.Settings.Notifications.webhookUrl': 'Webhook URL',
+  'components.Settings.Notifications.webhookUrl': 'Webhook URL’si',
   'components.Settings.SettingsAbout.Releases.installedversion': 'Yüklü',
   'components.Settings.SettingsAbout.Releases.latestversion': 'En Son',
   'components.Settings.SettingsAbout.Releases.releasedataMissing':
@@ -909,7 +909,7 @@ export const messages = {
     "Ayırıcı olarak ',' ve alt alan adları için joker karakter olarak '*.' kullanın",
   'components.Settings.SettingsNetwork.proxyBypassLocalAddresses':
     "Yerel Adresler için Proxy'yi Atla",
-  'components.Settings.SettingsNetwork.proxyEnabled': 'HTTP(S) Proxy',
+  'components.Settings.SettingsNetwork.proxyEnabled': 'HTTP(S) proxy sunucusu',
   'components.Settings.SettingsNetwork.proxyEnabledTip':
     'Tüm giden HTTP/HTTPS isteklerini bir proxy sunucusu üzerinden gönder (host/port). HTTPS, SSL veya sertifika yapılandırmasını etkinleştirmez.',
   'components.Settings.SettingsNetwork.proxyHostname': 'Proxy Sunucu Adı',
@@ -1385,7 +1385,7 @@ export const messages = {
   'components.UserProfile.UserSettings.UserNotificationSettings.validationTelegramMessageThreadId':
     'İş parçacığı/konu kimliği pozitif tam sayı olmalıdır',
   'components.UserProfile.UserSettings.UserNotificationSettings.webpush':
-    'Web Push',
+    'Web anlık bildirimleri',
   'components.UserProfile.UserSettings.UserPasswordChange.confirmpassword':
     'Şifreyi Onayla',
   'components.UserProfile.UserSettings.UserPasswordChange.currentpassword':
@@ -1720,7 +1720,7 @@ export const messages = {
   'components.GameContent.includes': 'İçindekiler',
   'components.GameContent.owned': 'Kitaplığınızda',
   'components.GameContent.story': 'Hikâye',
-  'components.GameContent.typeBonus': 'Bonus',
+  'components.GameContent.typeBonus': 'Ek içerik',
   'components.GameContent.typeCosmetic': 'Kozmetik',
   'components.GameContent.typeDlc': 'Eklenti',
   'components.GameContent.typeExpansion': 'Genişletme paketi',

@@ -97,7 +97,7 @@ export const messages = {
   'components.IndexerSearch.grabs': 'Descărcări',
   'components.IndexerSearch.intro':
     'Caută lansări în indexatoarele tale Prowlarr, în toate categoriile media din SeerrNG.',
-  'components.IndexerSearch.leechers': 'Leechers',
+  'components.IndexerSearch.leechers': 'Utilizatori care descarcă',
   'components.IndexerSearch.loadFailed':
     'Nu s-a putut încărca configurația de căutare Prowlarr.',
   'components.IndexerSearch.loadMore': 'Încarcă mai multe rezultate',
@@ -125,7 +125,7 @@ export const messages = {
   'components.IndexerSearch.searchFailed':
     'Căutarea în Prowlarr a eșuat. Verifică conexiunea și încearcă din nou.',
   'components.IndexerSearch.searching': 'Se caută în indexatoare…',
-  'components.IndexerSearch.seeders': 'Seeders',
+  'components.IndexerSearch.seeders': 'Surse',
   'components.IndexerSearch.sendToDownloader':
     'Trimite la clientul de descărcare',
   'components.IndexerSearch.sendingToDownloader': 'Se trimite…',
@@ -277,7 +277,7 @@ export const messages = {
     'Primiți notificări atunci când alți utilizatori trimit noi solicitări media care necesită aprobare.',
   'components.NotificationTypeSelector.usersoftwareavailableDescription':
     'Primești notificări când ROM-urile și jocurile pentru PC pe care le-ai solicitat sunt gata de descărcare.',
-  'components.PermissionEdit.admin': 'Admin',
+  'components.PermissionEdit.admin': 'Administrator',
   'components.PermissionEdit.advancedrequest': 'Solicitări Avansate',
   'components.PermissionEdit.autoapprove': 'Aprobare Automată',
   'components.PermissionEdit.autoapprove4k': 'Aprobare Automată 4K',
@@ -445,7 +445,8 @@ export const messages = {
     'Testul de notificare Gotify a fost trimis!',
   'components.Settings.Notifications.NotificationsGotify.token':
     'Token Aplicație',
-  'components.Settings.Notifications.NotificationsGotify.url': 'Server URL',
+  'components.Settings.Notifications.NotificationsGotify.url':
+    'Adresa URL a serverului',
   'components.Settings.Notifications.NotificationsGotify.validationTypes':
     'Trebuie să selectați cel puțin un tip de notificare',
   'components.Settings.Notifications.NotificationsNtfy.agentenabled':
@@ -475,10 +476,11 @@ export const messages = {
   'components.Settings.Notifications.NotificationsNtfy.token': 'Token',
   'components.Settings.Notifications.NotificationsNtfy.tokenAuth':
     'Autentificare cu token',
-  'components.Settings.Notifications.NotificationsNtfy.topic': 'Topic',
+  'components.Settings.Notifications.NotificationsNtfy.topic': 'Subiect',
   'components.Settings.Notifications.NotificationsNtfy.url':
     'Baza URL-ului server-ului',
-  'components.Settings.Notifications.NotificationsNtfy.username': 'Username',
+  'components.Settings.Notifications.NotificationsNtfy.username':
+    'Nume de utilizator',
   'components.Settings.Notifications.NotificationsNtfy.usernamePasswordAuth':
     'Autentificare cu username + parolă',
   'components.Settings.Notifications.NotificationsNtfy.validationTypes':
@@ -1762,7 +1764,7 @@ export const messages = {
   'components.GameContent.addsNothing':
     'Această ediție nu adaugă nimic nou în biblioteca ta.',
   'components.GameContent.contentNotListed': 'Conținut nespecificat',
-  'components.GameContent.cosmetic': 'Cosmetic',
+  'components.GameContent.cosmetic': 'Obiect cosmetic',
   'components.GameContent.includes': 'Include',
   'components.GameContent.owned': 'În biblioteca ta',
   'components.GameContent.story': 'Poveste',

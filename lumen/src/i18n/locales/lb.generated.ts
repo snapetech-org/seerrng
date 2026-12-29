@@ -858,9 +858,9 @@ export const messages = {
     'Ufroe vun alle Filmer op enger Persounesäit erlaben',
   'components.Settings.SettingsMain.personMovieBulkRequestsEnabledTip':
     "Erlaab de Benotzer, all d'Filmer op enger Persounesäit unzefroen. D'Ufroe ginn a Gruppe vun 100 geschéckt an ënnerleien de gewéinleche Berechtegungen an Ufroquote.",
-  'components.Settings.SettingsMain.spotifyClientId': 'Spotify Client ID',
+  'components.Settings.SettingsMain.spotifyClientId': 'Spotify-Client-ID',
   'components.Settings.SettingsMain.spotifyClientSecret':
-    'Spotify Client Secret',
+    'Spotify-Client-Geheimschlëssel',
   'components.Settings.SettingsMain.trackEpisodeAvailability':
     'Disponibilitéit vun eenzelen Episode verfollegen',
   'components.Settings.SettingsMain.trackEpisodeAvailabilityTip':
@@ -1756,7 +1756,7 @@ export const messages = {
   'components.GameContent.typeCosmetic': 'Kosmetesch Extras',
   'components.GameContent.typeDlc': 'Zousazinhalt',
   'components.GameContent.typeExpansion': 'Erweiderung',
-  'components.GameContent.typeSeasonPass': 'Season Pass',
+  'components.GameContent.typeSeasonPass': 'Saisonpass',
   'components.GameContent.typeSoundtrack': 'Soundtrack',
   'components.GameContent.typeUnknown': 'Aneres',
   'components.GameLibrary.openCatalog': 'Am Katalog opmaachen',

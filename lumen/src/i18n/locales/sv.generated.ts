@@ -266,7 +266,7 @@ export const messages = {
     'Få meddelanden när andra användare skickar nya medieförfrågningar som kräver godkännande.',
   'components.NotificationTypeSelector.usersoftwareavailableDescription':
     'Få ett meddelande när de ROM-filer och PC-spel du har begärt är redo att laddas ner.',
-  'components.PermissionEdit.admin': 'Admin',
+  'components.PermissionEdit.admin': 'Administratör',
   'components.PermissionEdit.advancedrequest': 'Avancerade förfrågningar',
   'components.PermissionEdit.autoapprove': 'Godkänn automatiskt',
   'components.PermissionEdit.autoapprove4k': 'Godkänn automatiskt 4K',

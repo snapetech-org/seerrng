@@ -265,7 +265,7 @@ export const messages = {
     'Értesítést kap, ha más felhasználók új médiakéréseket nyújtanak be, amelyek jóváhagyást igényelnek.',
   'components.NotificationTypeSelector.usersoftwareavailableDescription':
     'Értesítés, ha az igényelt ROM-ok és PC-játékok letölthetők.',
-  'components.PermissionEdit.admin': 'Admin',
+  'components.PermissionEdit.admin': 'Adminisztrátor',
   'components.PermissionEdit.advancedrequest': 'Speciális kérések',
   'components.PermissionEdit.autoapprove': 'Automatikus jóváhagyás',
   'components.PermissionEdit.autoapprove4k': 'Automatikus jóváhagyás 4k',
@@ -465,7 +465,7 @@ export const messages = {
   'components.Settings.Notifications.NotificationsNtfy.token': 'Token',
   'components.Settings.Notifications.NotificationsNtfy.tokenAuth':
     'Token hitelesítés',
-  'components.Settings.Notifications.NotificationsNtfy.topic': 'Topic',
+  'components.Settings.Notifications.NotificationsNtfy.topic': 'Témakör',
   'components.Settings.Notifications.NotificationsNtfy.url':
     'Szerver gyökér URL-je',
   'components.Settings.Notifications.NotificationsNtfy.username':
@@ -590,7 +590,7 @@ export const messages = {
   'components.Settings.Notifications.botAPI': 'Bot engedélyezési token',
   'components.Settings.Notifications.botAvatarUrl': 'Bot Avatar URL-je',
   'components.Settings.Notifications.botUsername': 'Bot felhasználónév',
-  'components.Settings.Notifications.chatId': 'Chat ID',
+  'components.Settings.Notifications.chatId': 'Csevegésazonosító',
   'components.Settings.Notifications.discordsettingsfailed':
     'A Discord értesítés beállításait nem sikerült elmenteni.',
   'components.Settings.Notifications.discordsettingssaved':
@@ -1173,7 +1173,8 @@ export const messages = {
     'Epizódsor',
   'components.UserProfile.UserSettings.UserGeneralSettings.accounttype':
     'Fióktípus',
-  'components.UserProfile.UserSettings.UserGeneralSettings.admin': 'Admin',
+  'components.UserProfile.UserSettings.UserGeneralSettings.admin':
+    'Rendszergazda',
   'components.UserProfile.UserSettings.UserGeneralSettings.applanguage':
     'Megjelenítési nyelv',
   'components.UserProfile.UserSettings.UserGeneralSettings.bookwatchlistsync':
@@ -1377,7 +1378,7 @@ export const messages = {
   'components.UserProfile.UserSettings.UserNotificationSettings.sound':
     'Értesítési hang',
   'components.UserProfile.UserSettings.UserNotificationSettings.telegramChatId':
-    'Chat ID',
+    'Csevegésazonosító',
   'components.UserProfile.UserSettings.UserNotificationSettings.telegramChatIdTipLong':
     '<TelegramBotLink>Csevegés indítása</TelegramBotLink>, <GetIdBotLink>@get_id_bot</GetIdBotLink> hozzáadása, és a <code>/my_id</code> parancs kiadása',
   'components.UserProfile.UserSettings.UserNotificationSettings.telegramMessageThreadId':
@@ -1403,7 +1404,7 @@ export const messages = {
   'components.UserProfile.UserSettings.UserNotificationSettings.validationTelegramMessageThreadId':
     'A szál/téma azonosítójának pozitív egész számnak kell lennie',
   'components.UserProfile.UserSettings.UserNotificationSettings.webpush':
-    'Web Push',
+    'Böngészős push értesítések',
   'components.UserProfile.UserSettings.UserPasswordChange.confirmpassword':
     'Jelszó megerősítése',
   'components.UserProfile.UserSettings.UserPasswordChange.currentpassword':

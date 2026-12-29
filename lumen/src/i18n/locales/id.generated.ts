@@ -1627,7 +1627,7 @@ export const messages = {
     'Permintaan untuk {title} dibatalkan.',
   'components.RequestModal.Sportarr.close': 'Tutup',
   'components.RequestModal.Sportarr.countryLabel': 'Negara',
-  'components.RequestModal.Sportarr.defaultService': 'Default ({name})',
+  'components.RequestModal.Sportarr.defaultService': 'Bawaan ({name})',
   'components.RequestModal.Sportarr.monitored': 'Sudah dipantau di Sportarr',
   'components.RequestModal.Sportarr.noService':
     'Tak ada layanan Sportarr yang dikonfigurasi.',

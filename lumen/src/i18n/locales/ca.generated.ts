@@ -866,7 +866,7 @@ export const messages = {
   'components.Settings.SettingsLogs.copyToClipboard': 'Copia al porta-retalls',
   'components.Settings.SettingsLogs.filterDebug': 'Depuració',
   'components.Settings.SettingsLogs.filterError': 'Error',
-  'components.Settings.SettingsLogs.filterInfo': 'Info',
+  'components.Settings.SettingsLogs.filterInfo': 'Informació',
   'components.Settings.SettingsLogs.filterWarn': 'Avís',
   'components.Settings.SettingsLogs.level': 'Gravetat',
   'components.Settings.SettingsLogs.logDetails': 'Detalls del registre',
@@ -1447,7 +1447,7 @@ export const messages = {
   'components.UserProfile.UserSettings.UserNotificationSettings.validationTelegramMessageThreadId':
     "L'ID del fil o tema ha de ser un nombre enter positiu",
   'components.UserProfile.UserSettings.UserNotificationSettings.webpush':
-    'Web Push',
+    'Notificacions web',
   'components.UserProfile.UserSettings.UserPasswordChange.confirmpassword':
     'Confirmeu la contrasenya',
   'components.UserProfile.UserSettings.UserPasswordChange.currentpassword':
@@ -1881,7 +1881,7 @@ export const messages = {
   'components.MediaDetails.MetadataAttribution.wikidata': 'Wikidata',
   'components.MediaDetails.MetadataAttribution.wikidataTitle':
     'Les dades estructurades de Wikidata es comparteixen sota CC0.',
-  'components.TvDetails.Layout.director': 'Director',
+  'components.TvDetails.Layout.director': 'Direcció',
   'components.TvDetails.Layout.writers': 'Guionistes',
   'components.MovieSummaryCard.screenplay': 'Guió',
   'components.Setup.defaultsTitle':

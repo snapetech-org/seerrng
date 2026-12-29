@@ -87,7 +87,7 @@ export const messages = {
   'components.IndexerSearch.grabs': 'Downloads',
   'components.IndexerSearch.intro':
     'Søg efter udgivelser i dine Prowlarr-indekseringstjenester på tværs af alle mediekategorier i SeerrNG.',
-  'components.IndexerSearch.leechers': 'Leechers',
+  'components.IndexerSearch.leechers': 'Leechere',
   'components.IndexerSearch.loadFailed':
     'Prowlarr-søgekonfigurationen kunne ikke indlæses.',
   'components.IndexerSearch.loadMore': 'Indlæs flere resultater',
@@ -114,7 +114,7 @@ export const messages = {
   'components.IndexerSearch.searchFailed':
     'Søgning i Prowlarr mislykkedes. Tjek forbindelsen, og prøv igen.',
   'components.IndexerSearch.searching': 'Søger i indeksere…',
-  'components.IndexerSearch.seeders': 'Seeders',
+  'components.IndexerSearch.seeders': 'Seedere',
   'components.IndexerSearch.sendToDownloader': 'Send til downloadklient',
   'components.IndexerSearch.sendingToDownloader': 'Sender…',
   'components.IndexerSearch.sentToDownloader':
@@ -1187,7 +1187,7 @@ export const messages = {
     'Filtrér indhold efter regional tilgængelighed',
   'components.UserProfile.UserSettings.UserGeneralSettings.displayName':
     'Vist navn',
-  'components.UserProfile.UserSettings.UserGeneralSettings.email': 'Email',
+  'components.UserProfile.UserSettings.UserGeneralSettings.email': 'E-mail',
   'components.UserProfile.UserSettings.UserGeneralSettings.formatRegion':
     'Regionalt format',
   'components.UserProfile.UserSettings.UserGeneralSettings.formatRegionTip':
@@ -1278,7 +1278,7 @@ export const messages = {
   'components.UserProfile.UserSettings.UserNotificationSettings.UserNotificationsWebPush.enablingwebpusherror':
     'Noget gik galt under aktivering af web-push.',
   'components.UserProfile.UserSettings.UserNotificationSettings.UserNotificationsWebPush.engine':
-    'Engine',
+    'Motor',
   'components.UserProfile.UserSettings.UserNotificationSettings.UserNotificationsWebPush.managedevices':
     'Administrér enheder',
   'components.UserProfile.UserSettings.UserNotificationSettings.UserNotificationsWebPush.nodevicestoshow':
@@ -1319,7 +1319,8 @@ export const messages = {
     'Indstillinger for Discord-notifikationer kunne ikke gemmes.',
   'components.UserProfile.UserSettings.UserNotificationSettings.discordsettingssaved':
     'Indstillinger for Discord-notifikationer er gemt!',
-  'components.UserProfile.UserSettings.UserNotificationSettings.email': 'Email',
+  'components.UserProfile.UserSettings.UserNotificationSettings.email':
+    'E-mail',
   'components.UserProfile.UserSettings.UserNotificationSettings.emailsettingsfailed':
     'Indstillinger for email-notifikationer kunne ikke gemmes.',
   'components.UserProfile.UserSettings.UserNotificationSettings.emailsettingssaved':
@@ -1720,7 +1721,7 @@ export const messages = {
   'components.GameContent.includes': 'Indeholder',
   'components.GameContent.owned': 'I dit bibliotek',
   'components.GameContent.story': 'Historie',
-  'components.GameContent.typeBonus': 'Bonus',
+  'components.GameContent.typeBonus': 'Bonusindhold',
   'components.GameContent.typeCosmetic': 'Kosmetisk',
   'components.GameContent.typeDlc': 'Tilføjelse',
   'components.GameContent.typeExpansion': 'Udvidelse',

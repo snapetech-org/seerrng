@@ -535,7 +535,7 @@ export const messages = {
   'components.Settings.Notifications.NotificationsSlack.validationTypes':
     'Pasirinkite bent vieną pranešimų tipą',
   'components.Settings.Notifications.NotificationsSlack.webhookUrl':
-    'Webhook URL',
+    '„Webhook“ URL',
   'components.Settings.Notifications.NotificationsSlack.workspaceId':
     'Slack darbo srities ID',
   'components.Settings.Notifications.NotificationsWebPush.agentenabled':
@@ -579,7 +579,7 @@ export const messages = {
   'components.Settings.Notifications.NotificationsWebhook.validationTypes':
     'Pasirinkite bent vieną pranešimų tipą',
   'components.Settings.Notifications.NotificationsWebhook.webhookUrl':
-    'Webhook URL',
+    '„Webhook“ URL',
   'components.Settings.Notifications.NotificationsWebhook.webhooksettingsfailed':
     'Nepavyko išsaugoti webhook pranešimų nustatymų.',
   'components.Settings.Notifications.NotificationsWebhook.webhooksettingssaved':

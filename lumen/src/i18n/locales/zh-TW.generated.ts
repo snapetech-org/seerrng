@@ -491,7 +491,7 @@ export const messages = {
   'components.Settings.Notifications.NotificationsSlack.validationTypes':
     '您必須至少選擇一種通知類型。',
   'components.Settings.Notifications.NotificationsSlack.webhookUrl':
-    'Webhook URL',
+    'Webhook 網址',
   'components.Settings.Notifications.NotificationsSlack.workspaceId':
     'Slack 工作區 ID',
   'components.Settings.Notifications.NotificationsWebPush.agentenabled':
@@ -535,7 +535,7 @@ export const messages = {
   'components.Settings.Notifications.NotificationsWebhook.validationTypes':
     '您必須至少選擇一種通知類型。',
   'components.Settings.Notifications.NotificationsWebhook.webhookUrl':
-    'Webhook URL',
+    'Webhook 網址',
   'components.Settings.Notifications.NotificationsWebhook.webhooksettingsfailed':
     'Webhook 通知設定儲存失敗。',
   'components.Settings.Notifications.NotificationsWebhook.webhooksettingssaved':

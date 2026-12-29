@@ -270,7 +270,7 @@ export const messages = {
     'Otrzymuj powiadomienia, gdy inni użytkownicy prześlą nowe prośby o multimedia, które wymagają zatwierdzenia.',
   'components.NotificationTypeSelector.usersoftwareavailableDescription':
     'Otrzymuj powiadomienia, gdy pliki ROM i gry na PC, o które prosisz, będą gotowe do pobrania.',
-  'components.PermissionEdit.admin': 'Admin',
+  'components.PermissionEdit.admin': 'Administrator',
   'components.PermissionEdit.advancedrequest': 'Zaawansowane prośby',
   'components.PermissionEdit.autoapprove': 'Automatycznie zatwierdzaj',
   'components.PermissionEdit.autoapprove4k': 'Automatycznie zatwierdzaj 4K',
@@ -840,7 +840,7 @@ export const messages = {
   'components.Settings.SettingsLogs.copiedLogMessage':
     'Skopiowano komunikat dziennika do schowka.',
   'components.Settings.SettingsLogs.copyToClipboard': 'Skopiuj do schowka',
-  'components.Settings.SettingsLogs.filterDebug': 'Debug',
+  'components.Settings.SettingsLogs.filterDebug': 'Debugowanie',
   'components.Settings.SettingsLogs.filterError': 'Błąd',
   'components.Settings.SettingsLogs.filterInfo': 'Informacje',
   'components.Settings.SettingsLogs.filterWarn': 'Ostrzeżenie',
@@ -1214,7 +1214,8 @@ export const messages = {
     'Filtruj zawartość według dostępności regionalnej',
   'components.UserProfile.UserSettings.UserGeneralSettings.displayName':
     'Wyświetlana nazwa',
-  'components.UserProfile.UserSettings.UserGeneralSettings.email': 'Email',
+  'components.UserProfile.UserSettings.UserGeneralSettings.email':
+    'Adres e-mail',
   'components.UserProfile.UserSettings.UserGeneralSettings.formatRegion':
     'Format regionalny',
   'components.UserProfile.UserSettings.UserGeneralSettings.formatRegionTip':

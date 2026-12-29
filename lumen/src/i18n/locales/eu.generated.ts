@@ -649,7 +649,7 @@ export const messages = {
   'components.Settings.Notifications.validationTypes':
     'Gutxienez jakinarazpen mota bat aukeratu behar duzu',
   'components.Settings.Notifications.webhookRoleId': 'Jakinarazpen Rol IDa',
-  'components.Settings.Notifications.webhookThreadId': 'Thread ID',
+  'components.Settings.Notifications.webhookThreadId': 'Hariaren IDa',
   'components.Settings.Notifications.webhookUrl': 'Webhook URLa',
   'components.Settings.SettingsAbout.Releases.installedversion': 'Instalatuta',
   'components.Settings.SettingsAbout.Releases.latestversion': 'Azken bertsioa',

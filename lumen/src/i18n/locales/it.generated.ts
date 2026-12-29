@@ -448,7 +448,7 @@ export const messages = {
     'Notifica di prova Gotify inviata!',
   'components.Settings.Notifications.NotificationsGotify.token':
     'Token applicazione',
-  'components.Settings.Notifications.NotificationsGotify.url': 'Server URL',
+  'components.Settings.Notifications.NotificationsGotify.url': 'URL del server',
   'components.Settings.Notifications.NotificationsGotify.validationTypes':
     'Devi selezionare almeno un tipo di notifica',
   'components.Settings.Notifications.NotificationsNtfy.agentenabled':
@@ -1765,7 +1765,7 @@ export const messages = {
   'components.GameContent.typeCosmetic': 'Cosmetico',
   'components.GameContent.typeDlc': 'Contenuto aggiuntivo',
   'components.GameContent.typeExpansion': 'Espansione',
-  'components.GameContent.typeSeasonPass': 'Season Pass',
+  'components.GameContent.typeSeasonPass': 'Pass stagionale',
   'components.GameContent.typeSoundtrack': 'Colonna sonora',
   'components.GameContent.typeUnknown': 'Altro',
   'components.GameLibrary.openCatalog': 'Apri nel catalogo',

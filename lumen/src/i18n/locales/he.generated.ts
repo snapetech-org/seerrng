@@ -623,7 +623,7 @@ export const messages = {
   'components.Settings.SettingsAbout.aboutseerr': 'אודות SeerrNG',
   'components.Settings.SettingsAbout.appDataPath': 'תיקיית נתונים',
   'components.Settings.SettingsAbout.documentation': 'תיעוד',
-  'components.Settings.SettingsAbout.githubdiscussions': 'GitHub Discussions',
+  'components.Settings.SettingsAbout.githubdiscussions': 'דיונים ב-GitHub',
   'components.Settings.SettingsAbout.legalUse':
     'SeerrNG מיועד לניהול מדיה אישית באופן חוקי. הפרויקט אינו תומך בפיראטיות או בהפרת זכויות יוצרים. על המשתמשים מוטלת האחריות לציית לחוקים, לרישיונות ולתנאי השירות החלים באזורם.',
   'components.Settings.SettingsAbout.legalUseTitle': 'שימוש חוקי',

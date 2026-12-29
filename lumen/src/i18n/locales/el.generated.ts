@@ -94,7 +94,7 @@ export const messages = {
   'components.IndexerSearch.grabs': 'Λήψεις',
   'components.IndexerSearch.intro':
     'Αναζητήστε εκδόσεις στους indexers του Prowlarr για όλες τις κατηγορίες πολυμέσων του SeerrNG.',
-  'components.IndexerSearch.leechers': 'Leechers',
+  'components.IndexerSearch.leechers': 'Λήπτες',
   'components.IndexerSearch.loadFailed':
     'Δεν ήταν δυνατή η φόρτωση των ρυθμίσεων αναζήτησης του Prowlarr.',
   'components.IndexerSearch.loadMore': 'Φόρτωση περισσότερων αποτελεσμάτων',
@@ -122,7 +122,7 @@ export const messages = {
   'components.IndexerSearch.searchFailed':
     'Η αναζήτηση στο Prowlarr απέτυχε. Ελέγξτε τη σύνδεση και δοκιμάστε ξανά.',
   'components.IndexerSearch.searching': 'Αναζήτηση στους indexers…',
-  'components.IndexerSearch.seeders': 'Seeders',
+  'components.IndexerSearch.seeders': 'Διαμοιραστές',
   'components.IndexerSearch.sendToDownloader': 'Αποστολή στο πρόγραμμα λήψης',
   'components.IndexerSearch.sendingToDownloader': 'Αποστολή…',
   'components.IndexerSearch.sentToDownloader':
@@ -539,7 +539,7 @@ export const messages = {
   'components.Settings.Notifications.NotificationsSlack.validationTypes':
     'Πρέπει να επιλέξετε τουλάχιστον έναν τύπο ειδοποιήσεων',
   'components.Settings.Notifications.NotificationsSlack.webhookUrl':
-    'Webhook URL',
+    'URL του webhook',
   'components.Settings.Notifications.NotificationsSlack.workspaceId':
     'Αναγνωριστικό χώρου εργασίας Slack',
   'components.Settings.Notifications.NotificationsWebPush.agentenabled':
@@ -583,7 +583,7 @@ export const messages = {
   'components.Settings.Notifications.NotificationsWebhook.validationTypes':
     'Πρέπει να επιλέξετε τουλάχιστον έναν τύπο ειδοποιήσεων',
   'components.Settings.Notifications.NotificationsWebhook.webhookUrl':
-    'Webhook URL',
+    'URL του webhook',
   'components.Settings.Notifications.NotificationsWebhook.webhooksettingsfailed':
     'Οι ρυθμίσεις των ειδοποιήσεων Webhook δεν κατάφεραν να αποθηκευτούν.',
   'components.Settings.Notifications.NotificationsWebhook.webhooksettingssaved':
@@ -655,7 +655,7 @@ export const messages = {
   'components.Settings.Notifications.webhookRoleId':
     'Αναγνωριστικό ρόλου ειδοποίησης',
   'components.Settings.Notifications.webhookThreadId': 'Αναγνωριστικό νήματος',
-  'components.Settings.Notifications.webhookUrl': 'Webhook URL',
+  'components.Settings.Notifications.webhookUrl': 'URL του webhook',
   'components.Settings.SettingsAbout.Releases.installedversion':
     'Εγκατεστημένη',
   'components.Settings.SettingsAbout.Releases.latestversion': 'Πιο πρόσφατη',
@@ -1232,7 +1232,8 @@ export const messages = {
     'Φιλτράρισμα περιεχομένου βάσει διαθεσιμότητας ανά περιοχή',
   'components.UserProfile.UserSettings.UserGeneralSettings.displayName':
     'Εμφανιζόμενο όνομα',
-  'components.UserProfile.UserSettings.UserGeneralSettings.email': 'Email',
+  'components.UserProfile.UserSettings.UserGeneralSettings.email':
+    'Διεύθυνση email',
   'components.UserProfile.UserSettings.UserGeneralSettings.formatRegion':
     'Τοπική μορφοποίηση',
   'components.UserProfile.UserSettings.UserGeneralSettings.formatRegionTip':
@@ -1364,7 +1365,8 @@ export const messages = {
     'Οι ρυθμίσεις των ειδοποιήσεων Discord δεν κατάφεραν να αποθηκευτούν.',
   'components.UserProfile.UserSettings.UserNotificationSettings.discordsettingssaved':
     'Οι ρυθμίσεις των ειδοποιήσεων Discord αποθηκεύτηκαν επιτυχώς!',
-  'components.UserProfile.UserSettings.UserNotificationSettings.email': 'Email',
+  'components.UserProfile.UserSettings.UserNotificationSettings.email':
+    'Ηλεκτρονικό ταχυδρομείο',
   'components.UserProfile.UserSettings.UserNotificationSettings.emailsettingsfailed':
     'Οι ρυθμίσεις των ειδοποιήσεων για το email δεν κατάφεραν να αποθηκευτούν.',
   'components.UserProfile.UserSettings.UserNotificationSettings.emailsettingssaved':
@@ -1430,7 +1432,7 @@ export const messages = {
   'components.UserProfile.UserSettings.UserNotificationSettings.validationTelegramMessageThreadId':
     'Το αναγνωριστικό του νήματος ή θέματος πρέπει να είναι θετικός ακέραιος αριθμός',
   'components.UserProfile.UserSettings.UserNotificationSettings.webpush':
-    'Web Push',
+    'Ειδοποιήσεις Web Push',
   'components.UserProfile.UserSettings.UserPasswordChange.confirmpassword':
     'Επιβεβαίωση κωδικού πρόσβασης',
   'components.UserProfile.UserSettings.UserPasswordChange.currentpassword':

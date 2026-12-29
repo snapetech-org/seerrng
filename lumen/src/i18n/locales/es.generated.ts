@@ -97,7 +97,7 @@ export const messages = {
   'components.IndexerSearch.grabs': 'Descargas',
   'components.IndexerSearch.intro':
     'Busca lanzamientos en tus indexadores de Prowlarr para todas las categorías de contenido de SeerrNG.',
-  'components.IndexerSearch.leechers': 'Leechers',
+  'components.IndexerSearch.leechers': 'Clientes en descarga',
   'components.IndexerSearch.loadFailed':
     'No se pudo cargar la configuración de búsqueda de Prowlarr.',
   'components.IndexerSearch.loadMore': 'Cargar más resultados',
@@ -125,7 +125,7 @@ export const messages = {
   'components.IndexerSearch.searchFailed':
     'La búsqueda en Prowlarr falló. Revisa la conexión e inténtalo de nuevo.',
   'components.IndexerSearch.searching': 'Buscando indexadores...',
-  'components.IndexerSearch.seeders': 'Seeders',
+  'components.IndexerSearch.seeders': 'Semillas',
   'components.IndexerSearch.sendToDownloader': 'Enviar al descargador',
   'components.IndexerSearch.sendingToDownloader': 'Enviando…',
   'components.IndexerSearch.sentToDownloader':

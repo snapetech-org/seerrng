@@ -618,7 +618,7 @@ export const messages = {
   'components.Settings.Notifications.pgpPrivateKey': 'Çelësi privat PGP',
   'components.Settings.Notifications.sendSilently': 'Dërgo në heshtje',
   'components.Settings.Notifications.senderName': 'Emri i dërguesit',
-  'components.Settings.Notifications.smtpHost': 'SMTP Host',
+  'components.Settings.Notifications.smtpHost': 'Serveri SMTP',
   'components.Settings.Notifications.smtpPort': 'Porta SMTP',
   'components.Settings.Notifications.telegramsettingsfailed':
     'Cilësimet e njoftimit të telegramit nuk u ruajtën.',
@@ -1417,7 +1417,7 @@ export const messages = {
   'components.UserProfile.UserSettings.UserNotificationSettings.validationTelegramMessageThreadId':
     'ID-ja e temës ose e fillit të bisedës duhet të jetë numër i plotë pozitiv',
   'components.UserProfile.UserSettings.UserNotificationSettings.webpush':
-    'Web Push',
+    'Njoftime push në ueb',
   'components.UserProfile.UserSettings.UserPasswordChange.confirmpassword':
     'Konfirmo fjalëkalimin',
   'components.UserProfile.UserSettings.UserPasswordChange.currentpassword':

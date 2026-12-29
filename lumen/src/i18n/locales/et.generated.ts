@@ -835,7 +835,7 @@ export const messages = {
   'components.Settings.SettingsLogs.copyToClipboard': 'Kopeeri lõikelauale',
   'components.Settings.SettingsLogs.filterDebug': 'Silumine (Debug)',
   'components.Settings.SettingsLogs.filterError': 'Viga',
-  'components.Settings.SettingsLogs.filterInfo': 'Info',
+  'components.Settings.SettingsLogs.filterInfo': 'Teave',
   'components.Settings.SettingsLogs.filterWarn': 'Hoiatus',
   'components.Settings.SettingsLogs.level': 'Raskusaste',
   'components.Settings.SettingsLogs.logDetails': 'Logi üksikasjad',

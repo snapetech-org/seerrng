@@ -556,7 +556,7 @@ export const messages = {
   'components.Settings.Notifications.NotificationsWebhook.customHeadersValue':
     'Headerverdi',
   'components.Settings.Notifications.NotificationsWebhook.customJson':
-    'JSON Payload',
+    'JSON-nyttelast',
   'components.Settings.Notifications.NotificationsWebhook.supportVariables':
     'Tillat variabler i URL-en',
   'components.Settings.Notifications.NotificationsWebhook.toastWebhookTestFailed':
@@ -580,7 +580,7 @@ export const messages = {
   'components.Settings.Notifications.botAvatarUrl':
     'Nettdresse for "Bot" avatar',
   'components.Settings.Notifications.botUsername': '"Bot" Brukernavn',
-  'components.Settings.Notifications.chatId': 'Chat ID',
+  'components.Settings.Notifications.chatId': 'Chat-ID',
   'components.Settings.Notifications.discordsettingsfailed':
     'Kunne ikke lagre instillingene for Discord.',
   'components.Settings.Notifications.discordsettingssaved':
@@ -1364,7 +1364,7 @@ export const messages = {
   'components.UserProfile.UserSettings.UserNotificationSettings.sound':
     'Varsellyd',
   'components.UserProfile.UserSettings.UserNotificationSettings.telegramChatId':
-    'Chat ID',
+    'Chat-ID',
   'components.UserProfile.UserSettings.UserNotificationSettings.telegramChatIdTipLong':
     '<TelegramBotLink>Start en prat</TelegramBotLink>, legg til <GetIdBotLink>@get_id_bot</GetIdBotLink> og benytt <code>/my_id</code> kommandoen',
   'components.UserProfile.UserSettings.UserNotificationSettings.telegramMessageThreadId':
@@ -1390,7 +1390,7 @@ export const messages = {
   'components.UserProfile.UserSettings.UserNotificationSettings.validationTelegramMessageThreadId':
     'ID-en til tråden eller emnet må være et positivt heltall',
   'components.UserProfile.UserSettings.UserNotificationSettings.webpush':
-    'Web Push',
+    'Pushvarsler i nettleseren',
   'components.UserProfile.UserSettings.UserPasswordChange.confirmpassword':
     'Gjenta Passord',
   'components.UserProfile.UserSettings.UserPasswordChange.currentpassword':

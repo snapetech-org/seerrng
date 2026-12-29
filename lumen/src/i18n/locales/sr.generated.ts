@@ -613,8 +613,8 @@ export const messages = {
   'components.Settings.Notifications.pgpPrivateKey': 'Приватни PGP кључ',
   'components.Settings.Notifications.sendSilently': 'Pošalji tiho',
   'components.Settings.Notifications.senderName': 'Ime pošiljaoca',
-  'components.Settings.Notifications.smtpHost': 'SMTP Host',
-  'components.Settings.Notifications.smtpPort': 'SMTP Port',
+  'components.Settings.Notifications.smtpHost': 'SMTP сервер',
+  'components.Settings.Notifications.smtpPort': 'SMTP порт',
   'components.Settings.Notifications.telegramsettingsfailed':
     'Подешавања обавештења за Telegram нису сачувана.',
   'components.Settings.Notifications.telegramsettingssaved':
@@ -836,7 +836,7 @@ export const messages = {
   'components.Settings.SettingsLogs.copyToClipboard': 'Копирај у међумеморију',
   'components.Settings.SettingsLogs.filterDebug': 'Otklanjanje grešaka',
   'components.Settings.SettingsLogs.filterError': 'Greška',
-  'components.Settings.SettingsLogs.filterInfo': 'Info',
+  'components.Settings.SettingsLogs.filterInfo': 'Инфо',
   'components.Settings.SettingsLogs.filterWarn': 'Upozorenje',
   'components.Settings.SettingsLogs.level': 'Ozbiljnost',
   'components.Settings.SettingsLogs.logDetails': 'Detalji dnevnika',
@@ -1336,7 +1336,7 @@ export const messages = {
     'Подешавања Discord обавештења нису сачувана.',
   'components.UserProfile.UserSettings.UserNotificationSettings.discordsettingssaved':
     'Подешавања Discord обавештења су успешно сачувана!',
-  'components.UserProfile.UserSettings.UserNotificationSettings.email': 'Email',
+  'components.UserProfile.UserSettings.UserNotificationSettings.email': 'Имејл',
   'components.UserProfile.UserSettings.UserNotificationSettings.emailsettingsfailed':
     'Подешавања обавештења имејлом нису сачувана.',
   'components.UserProfile.UserSettings.UserNotificationSettings.emailsettingssaved':
