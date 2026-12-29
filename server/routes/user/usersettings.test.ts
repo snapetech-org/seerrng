@@ -1,5 +1,6 @@
 import * as OpenApiValidator from 'express-openapi-validator';
 import assert from 'node:assert/strict';
+import { randomBytes } from 'node:crypto';
 import { before, beforeEach, describe, it, mock } from 'node:test';
 
 import JellyfinAPI from '@server/api/jellyfin';
@@ -47,7 +48,7 @@ function createApp() {
   app.use(express.json());
   app.use(
     session({
-      secret: 'test-secret',
+      secret: randomBytes(32).toString('hex'),
       resave: false,
       saveUninitialized: false,
       cookie: { secure: true },
