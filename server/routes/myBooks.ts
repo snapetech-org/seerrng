@@ -212,7 +212,9 @@ myBooks.get('/libraries/:id/items', async (req, res, next) => {
 
     return res.json({
       items: visible,
-      hasMore: (page + 1) * pageSize < (query ? items.length : response.total),
+      hasMore:
+        page < 1000 &&
+        (page + 1) * pageSize < (query ? items.length : response.total),
     });
   } catch (error) {
     return next(libraryError(error));
