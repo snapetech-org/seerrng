@@ -490,6 +490,39 @@ async function loginAs(email: string, password: string) {
 }
 
 describe('GET /media', () => {
+  it('uses the legacy added order when sort is omitted or explicitly added', async () => {
+    const mediaRepository = getRepository(Media);
+    const older = await mediaRepository.save(
+      new Media({
+        tmdbId: 880_001,
+        mediaType: MediaType.MOVIE,
+        status: MediaStatus.UNKNOWN,
+      })
+    );
+    const newer = await mediaRepository.save(
+      new Media({
+        tmdbId: 880_002,
+        mediaType: MediaType.TV,
+        status: MediaStatus.UNKNOWN,
+      })
+    );
+    const agent = await loginAs('admin@seerr.dev', 'test1234');
+
+    const defaultResponse = await agent.get('/media?take=20&skip=0');
+    const addedResponse = await agent.get('/media?take=20&skip=0&sort=added');
+
+    assert.strictEqual(defaultResponse.status, 200);
+    assert.strictEqual(addedResponse.status, 200);
+    const defaultIds = defaultResponse.body.results.map(
+      (item: { id: number }) => item.id
+    );
+    assert.deepStrictEqual(
+      addedResponse.body.results.map((item: { id: number }) => item.id),
+      defaultIds
+    );
+    assert.ok(defaultIds.indexOf(newer.id) < defaultIds.indexOf(older.id));
+  });
+
   it('rejects malformed list filter values', async () => {
     const agent = await loginAs('admin@seerr.dev', 'test1234');
     const res = await agent.get('/media?filter=pending&filter=available');

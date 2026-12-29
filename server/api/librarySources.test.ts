@@ -183,3 +183,30 @@ test('folder sources expose display titles and ignore symlinked directories', as
   );
   assert.equal(result.hasMore, false);
 });
+
+test('connected library pages stop advertising more results at page 1000', async (context) => {
+  const server = createServer((_request, response) => {
+    response.setHeader('Content-Type', 'application/json');
+    response.end(JSON.stringify({ items: [], total: 100_000 }));
+  });
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  context.after(async () => {
+    server.closeAllConnections();
+    server.close();
+    await once(server, 'close');
+  });
+  const address = server.address();
+  assert.ok(address && typeof address !== 'string');
+  const source: LibrarySource = {
+    id: 'romm',
+    label: 'RomM',
+    provider: 'romm',
+    address: `http://127.0.0.1:${address.port}`,
+    category: 'game',
+    apiKey: 'fixture-secret',
+  };
+
+  assert.equal((await readLibrarySource(source, 999, '')).hasMore, true);
+  assert.equal((await readLibrarySource(source, 1000, '')).hasMore, false);
+});

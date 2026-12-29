@@ -1051,7 +1051,7 @@ export const messages = {
     'प्रत्येक उपयोगकर्ता की प्रति मिनट कुल खोजों और प्रत्येक चयनित इंडेक्सर के लिए खोजों को सीमित करें।',
   'components.SettingsProwlarr.inventoryFailed':
     'Prowlarr बचाया जाता है, लेकिन इसकी अनुक्रमणिका सूची अनुपलब्ध है।',
-  'components.SettingsProwlarr.keepApiKey': 'बचाना API कुंजी',
+  'components.SettingsProwlarr.keepApiKey': 'सहेजी गई API कुंजी रखें',
   'components.SettingsProwlarr.loadFailed':
     'Prowlarr सेटिंग लोड नहीं की जा सकीं।',
   'components.SettingsProwlarr.magazine': 'पत्रिकाएँ',

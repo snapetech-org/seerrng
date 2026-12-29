@@ -20,7 +20,7 @@ Run `./scripts/update-security-tools.sh` to refresh the local Semgrep package ca
 
 Semgrep uses the POSIX I/O backend by default for compatibility with restricted Linux runners. Set `SEMGREP_EIO_BACKEND` only if your runner needs a different backend.
 
-GitHub manages CodeQL through default setup on standard GitHub-hosted runners. This setup is free while SeerrNG is public. Review its results in the [repository code scanning dashboard](https://github.com/snapetech-org/seerrng/security/code-scanning).
+There is no CodeQL workflow file in this repository. GitHub did report a live `CodeQL` check from its Advanced Security app on PR #860 on 2026-12-28; the available connector cannot read the repository's default-setup configuration or scan results. Check the [repository code scanning dashboard](https://github.com/snapetech-org/seerrng/security/code-scanning) for current CodeQL findings, and do not infer full coverage from a check status alone. Semgrep, Trivy, and dependency-advisory workflows are the source-controlled hosted scanning paths.
 
 ## Sources and attribution
 

@@ -89,8 +89,12 @@ while IFS=$'\t' read -r status path rest; do
   if is_repo_metadata_path "$path"; then
     if git diff --cached --unified=0 -- "$path" \
       | rg -n '^\+.*(github\.com/seerr-team/seerr|ghcr\.io/seerr-team/seerr|docs\.seerr\.dev|Seerr Team|seerr-team)' >/dev/null; then
-      echo "Attribution check: repo metadata adds upstream Seerr attribution/linking: $path" >&2
-      problem=1
+      # Source links are valid in metadata when the same file credits the
+      # upstream author and describes SeerrNG's independent adaptation.
+      if ! has_explicit_upstream_source_credit "$path"; then
+        echo "Attribution check: repo metadata adds uncredited upstream Seerr attribution/linking: $path" >&2
+        problem=1
+      fi
     fi
   fi
 done < "$tmp"

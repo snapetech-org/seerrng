@@ -1382,7 +1382,7 @@ export const messages = {
   'components.UserProfile.UserSettings.UserNotificationSettings.pushoverUserKey':
     'Chiave utente o di un gruppo',
   'components.UserProfile.UserSettings.UserNotificationSettings.pushoverUserKeyTip':
-    'La tua stringa di 30 caratteri <UsersGroupsLink>per identificare utente o un gruppo</UsersGroupsLink>',
+    'La tua stringa di 30 caratteri che identifica un utente o un gruppo: <UsersGroupsLink>utente o gruppo</UsersGroupsLink>',
   'components.UserProfile.UserSettings.UserNotificationSettings.pushoversettingsfailed':
     'Impossibile salvare le impostazioni Pushover.',
   'components.UserProfile.UserSettings.UserNotificationSettings.pushoversettingssaved':

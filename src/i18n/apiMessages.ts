@@ -558,6 +558,8 @@ export const apiMessages: Record<
     'downloadPathMappings[{value0}].remoteRoot must not be a filesystem root.',
   m23c45e84da510fcd70c7: 'Choose a supported Steam return interface.',
   m23dd7c865694153cf0bf: 'No pong response',
+  m23efe5cb9416d2b2ff73:
+    'Settings file is empty; SeerrNG will not overwrite it. Restore it from a backup or delete it to run setup again.',
   m23f1d21c34734b753495:
     '{value0} {value1} must be {value2} characters or fewer.',
   m2415da50b3f33c9a6d04:
@@ -1236,6 +1238,7 @@ export const apiMessages: Record<
     'You do not have permission to bypass user quota limits.',
   m4ebc9f48389181d29e15: 'The requester-tag request is no longer approved.',
   m4ec5606acfc90cde36e9: 'Plex did not create the replacement playlist.',
+  m4ed1da1c472dc8e2beb7: 'seasonRequestFirstEpisodeOnly must be a boolean.',
   m4ed40a0ea1628e91e532:
     'The current user cannot grant the default access level.',
   m4ee05c545c565fff5e23: 'ComicVine ID is invalid.',
@@ -3167,6 +3170,7 @@ export const apiMessages: Record<
   mc869c9a5a6e17b15296b:
     'lumenPreferences.theme must be dark, light, or system.',
   mc88fb6627be23f59d630: 'unsupported pack',
+  mc89e14b1c9d39822cb00: 'Invalid DroppedNeedle track history page count.',
   mc8a5c5fa033fd8302c31: '[Readarr] Failed to add book: {value0}',
   mc8aaea60a2fc99b42bb2: '{value0} settings must be an object.',
   mc8bc24bdc73ac3589868:

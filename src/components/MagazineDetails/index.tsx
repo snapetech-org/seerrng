@@ -40,7 +40,7 @@ import type { MagazineDetails as MagazineDetailsType } from '@server/models/Maga
 import axios from 'axios';
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/router';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useIntl } from 'react-intl';
 import useSWR from 'swr';
 
@@ -93,7 +93,6 @@ const MagazineDetails = () => {
     useState<NonFunctionProperties<MediaRequest>>();
   const title =
     typeof router.query.title === 'string' ? router.query.title : '';
-  const sawDownload = useRef(false);
   const {
     data,
     error,
@@ -102,7 +101,7 @@ const MagazineDetails = () => {
     title ? `/api/v1/magazine/${encodeApiPathSegment(title)}` : null,
     {
       refreshInterval: (latest) =>
-        mediaRefreshInterval(latest?.mediaInfo, sawDownload, 15000),
+        mediaRefreshInterval(latest?.mediaInfo, 15000),
     }
   );
 

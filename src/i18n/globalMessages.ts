@@ -1,6 +1,7 @@
 import defineMessages from '@app/utils/defineMessages';
 
 const globalMessages = defineMessages('i18n', {
+  applicationBrand: 'SeerrNG',
   ok: 'Ok',
   unknown: 'Unknown',
   countOfTotal: '{count, number} of {total, number}',

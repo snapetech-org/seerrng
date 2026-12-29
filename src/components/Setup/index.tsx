@@ -20,6 +20,7 @@ import useLocale from '@app/hooks/useLocale';
 import useSettings from '@app/hooks/useSettings';
 import useToasts from '@app/hooks/useToasts';
 import { Permission, useUser } from '@app/hooks/useUser';
+import globalMessages from '@app/i18n/globalMessages';
 import defineMessages from '@app/utils/defineMessages';
 import versionedAsset from '@app/utils/versionedAsset';
 import {
@@ -427,7 +428,7 @@ const Setup = () => {
         <div className="relative mb-10 h-48 max-w-full sm:mx-auto sm:h-64 sm:max-w-md">
           <Image
             src={versionedAsset('/logo_stacked.svg')}
-            alt="Seerr"
+            alt={intl.formatMessage(globalMessages.applicationBrand)}
             fill
             className="object-contain"
           />

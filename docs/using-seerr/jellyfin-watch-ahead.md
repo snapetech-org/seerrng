@@ -5,6 +5,21 @@ description: User managers can set a per-user default or choose a separate episo
 
 # TV Episode Queue
 
+## Request only the first episode of a season
+
+Each user can turn on **Request only the first episode of each selected
+season** in their account's General Settings. It is off by default, so regular
+season requests continue to request the whole selected season. When enabled, a
+regular request for one or more seasons requests episode one from each selected
+season. The preference applies to the request owner's account, including
+requests submitted by API clients. Explicit episode selections and automatic
+requests keep their existing behavior.
+
+This preference works independently from Episode Queue. With the queue off,
+SeerrNG requests only the selected first episodes. With the queue on, those
+episodes remain the starting selections and the normal playback driven
+progression continues using the account's queue length.
+
 Episode Queue can keep up to five upcoming episodes requested in Sonarr as a
 user watches through Plex, Jellyfin, or Emby. A user manager sets one default
 for each account from **Users → [user] → Profile → Episode Queue**. That default
@@ -116,6 +131,11 @@ episode. Sonarr remains responsible for searching, downloading, importing, and
 tracking the files.
 
 ## API
+
+`GET /api/v1/user/{userId}/settings/main` returns
+`seasonRequestFirstEpisodeOnly`. The signed-in user can update their own value
+with `POST` to the same endpoint; a user manager can update another account.
+The setting defaults to `false` and accepts only a boolean.
 
 `GET /api/v1/user/{userId}/settings/episode-queue` returns the default queue
 length for the signed-in user or, for a user manager, another user's profile.

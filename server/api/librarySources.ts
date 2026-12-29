@@ -351,10 +351,10 @@ export async function readLibrarySource(
       .sort((a, b) => a.title.localeCompare(b.title));
     return {
       items: filtered.slice(from, from + pageSize),
-      hasMore: from + pageSize < filtered.length,
+      hasMore: page < 1000 && from + pageSize < filtered.length,
     };
   }
   if (total === undefined || !Number.isSafeInteger(total) || total < 0)
     throw new Error('Library service returned an invalid total.');
-  return { items: titles, hasMore: from + pageSize < total };
+  return { items: titles, hasMore: page < 1000 && from + pageSize < total };
 }

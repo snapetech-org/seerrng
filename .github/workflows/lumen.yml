@@ -3,11 +3,11 @@ name: Lumen validation
 on:
   pull_request:
     branches: [main]
-    paths: ['lumen/**', '.github/workflows/lumen.yml', '.github/actions/setup-trivy/**', 'scripts/prepare-lumen-browser-evidence.mjs', 'package.json']
+    paths: ['lumen/**', 'src/i18n/locale/**', 'config/i18n/locale-equivalents.json', '.github/workflows/lumen.yml', '.github/actions/setup-trivy/**', 'scripts/prepare-lumen-browser-evidence.mjs', 'package.json']
   push:
     branches: [main]
     # Include backend fixes added to the changelog after the version bump.
-    paths: ['CHANGELOG.md', 'lumen/**', '.github/workflows/lumen.yml', '.github/actions/setup-trivy/**', 'scripts/prepare-lumen-browser-evidence.mjs', 'package.json']
+    paths: ['CHANGELOG.md', 'lumen/**', 'src/i18n/locale/**', 'config/i18n/locale-equivalents.json', '.github/workflows/lumen.yml', '.github/actions/setup-trivy/**', 'scripts/prepare-lumen-browser-evidence.mjs', 'package.json']
   workflow_dispatch:
 permissions:
   contents: read

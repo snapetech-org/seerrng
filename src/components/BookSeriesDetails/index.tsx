@@ -1,11 +1,10 @@
-import Button from '@app/components/Common/Button';
-import { readingGaps } from './readingGaps';
 import AuthorWorkCard, {
   getBookFormatState,
 } from '@app/components/AuthorDetails/AuthorWorkCard';
 import BookSeriesSummaryCard from '@app/components/BookSeriesDetails/BookSeriesSummaryCard';
 import CollectionAssociationsButton from '@app/components/CollectionDetails/CollectionAssociationsButton';
 import Alert from '@app/components/Common/Alert';
+import Button from '@app/components/Common/Button';
 import FormatRequestControl from '@app/components/Common/FormatRequestControl';
 import LoadingSpinner from '@app/components/Common/LoadingSpinner';
 import PageTitle from '@app/components/Common/PageTitle';
@@ -44,9 +43,10 @@ import type {
 } from '@server/models/Book';
 import { readarrServiceSupportsFormat } from '@server/utils/readarrService';
 import { useRouter } from 'next/router';
-import { useMemo, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useIntl } from 'react-intl';
 import useSWR from 'swr';
+import { readingGaps } from './readingGaps';
 
 const messages = defineMessages('components.BookSeriesDetails', {
   collection: 'Collection',
@@ -103,7 +103,6 @@ const BookSeriesDetails = ({ series }: { series?: BookSeriesDetailsType }) => {
   const { hasPermission } = useUser();
   const seriesId =
     typeof router.query.seriesId === 'string' ? router.query.seriesId : '';
-  const sawDownload = useRef(false);
   const [showRequest, setShowRequest] = useState(false);
   const [requestFormat, setRequestFormat] = useState<'ebook' | 'audiobook'>(
     'ebook'
@@ -126,7 +125,6 @@ const BookSeriesDetails = ({ series }: { series?: BookSeriesDetailsType }) => {
       refreshInterval: (latest) =>
         mediaListRefreshInterval(
           (latest?.books ?? []).map((book) => book.mediaInfo),
-          sawDownload,
           15000
         ),
     }

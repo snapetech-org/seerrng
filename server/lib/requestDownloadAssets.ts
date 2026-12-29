@@ -8,7 +8,7 @@ import SonarrAPI from '@server/api/servarr/sonarr';
 import { MediaType } from '@server/constants/media';
 import { MediaIdentifierProvider } from '@server/entity/MediaIdentifier';
 import type { MediaRequest } from '@server/entity/MediaRequest';
-import { isActiveSeasonRequest } from '@server/entity/SeasonRequest';
+import { isOutstandingSeasonRequest } from '@server/entity/SeasonRequest';
 import type {
   RequestDownloadAssetResponse,
   RequestDownloadAssetsResponse,
@@ -289,7 +289,7 @@ const getSonarrAssets = async (
   if (!server) return;
 
   const requestedSeasons = (request.seasons ?? []).filter(
-    isActiveSeasonRequest
+    isOutstandingSeasonRequest
   );
   if ((request.seasons?.length ?? 0) > 0 && requestedSeasons.length === 0) {
     return;

@@ -982,7 +982,7 @@ export const messages = {
   'components.Settings.SettingsSwipe.aiAnthropic': 'Anthropic Claude',
   'components.Settings.SettingsSwipe.aiNone': 'Aus (Katalogreihenfolge)',
   'components.Settings.SettingsSwipe.aiNote':
-    'Optional: Verbinden Sie einen KI-Anbieter, um jedes Deck zu bestellen und zu erklären, warum ein Titel ausgewählt wurde. Decks kommen immer noch nur aus den Katalogen von SeerrNG, und das Wischen funktioniert weiter, wenn der KI-Anbieter nicht verfügbar ist. Titel, Geschmacksnotizen und Swipe-Historie werden an den Anbieter gesendet, wenn dies eingeschaltet ist.',
+    'Optional: Verbinden Sie einen KI-Anbieter, um jedes Deck zu sortieren und zu erklären, warum ein Titel ausgewählt wurde. Die Decks stammen weiterhin ausschließlich aus den Katalogen von SeerrNG, und das Wischen funktioniert auch dann, wenn der KI-Anbieter nicht verfügbar ist. Wenn diese Funktion aktiviert ist, werden Titel, Geschmacksnotizen und der Wischverlauf an den Anbieter gesendet.',
   'components.Settings.SettingsSwipe.aiOpenAi': 'OpenAI-kompatibel',
   'components.Settings.SettingsSwipe.aiProvider': 'AI Bestellung',
   'components.Settings.SettingsSwipe.apiKey': 'Anthropic-API-Schlüssel',

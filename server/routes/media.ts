@@ -83,7 +83,7 @@ const mediaListFilters = [
   'processing',
   'pending',
 ] as const;
-const mediaListSorts = ['modified', 'mediaAdded'] as const;
+const mediaListSorts = ['added', 'modified', 'mediaAdded'] as const;
 const mediaListTypes: MediaType[] = [
   MediaType.MOVIE,
   MediaType.TV,
@@ -351,7 +351,9 @@ mediaRoutes.get(
       isMediaTypeCategoryEnabled(type, req.user)
     );
     const filter = parsedFilter.value;
-    const sort = parsedSort.value;
+    // Keep the Overseerr/Jellyseerr API default: `added` is the ID-descending
+    // order already used below when no special sort is selected.
+    const sort = parsedSort.value ?? 'added';
 
     if (
       !req.user?.hasPermission(Permission.MANAGE_REQUESTS) &&

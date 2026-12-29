@@ -113,6 +113,66 @@ describe('GET /tv/:id/cover', () => {
       settings.sonarr = priorSonarr;
     }
   });
+
+  it('falls back to a 4K Sonarr cover when a standard cover is requested', async () => {
+    const settings = getSettings();
+    const priorSonarr = settings.sonarr;
+    settings.sonarr = [
+      {
+        id: 10,
+        name: 'Sonarr 4K',
+        hostname: 'sonarr-4k.test',
+        port: 8989,
+        apiKey: 'sonarr-4k-key',
+        useSsl: false,
+        baseUrl: '',
+        activeProfileId: 1,
+        activeProfileName: 'Any',
+        activeDirectory: '/tv-4k',
+        tags: [],
+        is4k: true,
+        isDefault: true,
+        externalUrl: '',
+        syncEnabled: true,
+        preventSearch: false,
+        tagRequests: false,
+        overrideRule: [],
+        seriesType: 'standard',
+        animeSeriesType: 'anime',
+        enableSeasonFolders: true,
+        monitorNewItems: 'all',
+      },
+    ];
+    const getSeriesCoverMock = mock.method(
+      SonarrAPI.prototype,
+      'getSeriesCover',
+      async () => ({
+        imageBuffer: Buffer.from('4k-series-cover'),
+        contentType: 'image/jpeg',
+      })
+    );
+
+    try {
+      const media = await getRepository(Media).save(
+        new Media({
+          tmdbId: 101,
+          mediaType: MediaType.TV,
+          serviceId4k: 10,
+          externalServiceId4k: 45,
+        })
+      );
+
+      const response = await request(app).get(
+        `/tv/101/cover?mediaId=${media.id}&is4k=false`
+      );
+
+      assert.strictEqual(response.status, 200);
+      assert.deepStrictEqual(response.body, Buffer.from('4k-series-cover'));
+      assert.strictEqual(getSeriesCoverMock.mock.calls[0].arguments[0], 45);
+    } finally {
+      settings.sonarr = priorSonarr;
+    }
+  });
 });
 
 describe('GET /tv/:id/seasons', () => {

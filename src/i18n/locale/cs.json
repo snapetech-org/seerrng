@@ -327,7 +327,7 @@
   "components.Layout.Sidebar.users": "Uživatelé",
   "components.Layout.Sidebar.settings": "Nastavení",
   "components.Layout.Sidebar.requests": "Žádosti",
-  "components.Layout.SearchInput.searchPlaceholder": "Hledat filmy a seriály",
+  "components.Layout.SearchInput.searchPlaceholder": "Hledat filmy, seriály, hudbu, knihy a osoby",
   "components.Layout.LanguagePicker.displaylanguage": "Jazyk zobrazení",
   "components.LanguageSelector.originalLanguageDefault": "Všechny jazyky",
   "components.LanguageSelector.languageServerDefault": "Výchozí ({language})",

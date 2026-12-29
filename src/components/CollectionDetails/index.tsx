@@ -58,7 +58,7 @@ import axios from 'axios';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useIntl } from 'react-intl';
 import useSWR from 'swr';
 import CollectionRatings from './CollectionRatings';
@@ -137,7 +137,6 @@ const CollectionDetails = ({ collection }: CollectionDetailsProps) => {
     typeof router.query.collectionId === 'string'
       ? router.query.collectionId
       : (collection?.id?.toString() ?? '');
-  const sawDownload = useRef(false);
 
   const {
     data,
@@ -153,7 +152,6 @@ const CollectionDetails = ({ collection }: CollectionDetailsProps) => {
       refreshInterval: (latest) =>
         mediaListRefreshInterval(
           (latest?.parts ?? []).map((part) => part.mediaInfo),
-          sawDownload,
           15_000
         ),
     }

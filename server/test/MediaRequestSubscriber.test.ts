@@ -52,6 +52,7 @@ import {
 } from '@server/entity/MediaRequest';
 import { MediaRequestStatusEvent } from '@server/entity/MediaRequestStatusEvent';
 import { MediaSearchMetadata } from '@server/entity/MediaSearchMetadata';
+import MediaServiceStatus from '@server/entity/MediaServiceStatus';
 import { RequestDispatchOutbox } from '@server/entity/RequestDispatchOutbox';
 import Season from '@server/entity/Season';
 import SeasonRequest from '@server/entity/SeasonRequest';
@@ -571,7 +572,18 @@ describe('MediaRequestSubscriber service dispatch', () => {
         status: MediaRequestStatus.APPROVED,
         media,
         requestedBy: requester,
+        serverId: 31,
         is4k: false,
+      })
+    );
+    await getRepository(MediaServiceStatus).save(
+      new MediaServiceStatus({
+        mediaId: media.id,
+        media,
+        serviceType: 'radarr',
+        serverId: 31,
+        format: 'standard',
+        status: MediaStatus.AVAILABLE,
       })
     );
     const firstAvailable = await getRepository(Media).findOneByOrFail({
@@ -1850,6 +1862,53 @@ describe('MediaRequestSubscriber service dispatch', () => {
     assert.equal(delivered, true);
     assert.equal(saved.status, MediaRequestStatus.COMPLETED);
     assert.equal(saved.seasons[0].status, MediaRequestStatus.COMPLETED);
+  });
+
+  it('keeps a fully completed TV request from dispatching its seasons again', async () => {
+    getSettings().sonarr = [];
+    const requestedBy = await getRequester();
+    const media = await getRepository(Media).save(
+      new Media({
+        mediaType: MediaType.TV,
+        tmdbId: 1709,
+        status: MediaStatus.PARTIALLY_AVAILABLE,
+        status4k: MediaStatus.UNKNOWN,
+      })
+    );
+    const request = await getRepository(MediaRequest).save(
+      new MediaRequest({
+        type: MediaType.TV,
+        status: MediaRequestStatus.FAILED,
+        failureReason: MediaRequestFailureReason.SERVICE_UNAVAILABLE,
+        media,
+        requestedBy,
+        is4k: false,
+        seasons: [
+          new SeasonRequest({
+            seasonNumber: 1,
+            status: MediaRequestStatus.COMPLETED,
+          }),
+          new SeasonRequest({
+            seasonNumber: 2,
+            status: MediaRequestStatus.COMPLETED,
+          }),
+        ],
+      })
+    );
+
+    const delivered = await new MediaRequestSubscriber().sendToSonarr(request);
+    const saved = await getRepository(MediaRequest).findOneOrFail({
+      where: { id: request.id },
+      relations: { seasons: true },
+    });
+
+    assert.equal(delivered, true);
+    assert.equal(saved.status, MediaRequestStatus.COMPLETED);
+    assert.equal(saved.failureReason, null);
+    assert.deepEqual(
+      saved.seasons.map((season) => season.status),
+      [MediaRequestStatus.COMPLETED, MediaRequestStatus.COMPLETED]
+    );
   });
 
   it('fails a TV request whose explicit Sonarr server was removed', async () => {

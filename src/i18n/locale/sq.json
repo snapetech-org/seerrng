@@ -424,7 +424,7 @@
   "components.Settings.tautulliSettings": "Cilësimet e Tautulli",
   "components.Settings.toastPlexRefresh": "Duke marrë listën e serverave nga Plex…",
   "components.Settings.notificationAgentSettingsDescription": "Konfiguro dhe aktivizo agjentët e njoftimit.",
-  "components.Settings.plexlibrariesDescription": "Libraritë e Seerr skanojnë për tituj. Vendos dhe ruaj cilësimet e lidhjes Plex, pastaj kliko në butonin më poshtë nëse nuk janë të listuara libraritë.",
+  "components.Settings.plexlibrariesDescription": "Bibliotekat që Seerr skanon për tituj. Konfiguro dhe ruaj cilësimet e lidhjes me Plex, pastaj kliko butonin më poshtë nëse nuk shfaqet asnjë bibliotekë.",
   "components.Settings.plexsettingsDescription": "Konfiguro cilësimet për serverin tuaj Plex. Seerr skanon libraritë tuaja Plex për të përcaktuar disponueshmërinë e përmbajtjes.",
   "components.Settings.port": "Porta",
   "components.Settings.radarrsettings": "Cilësimet e Radarr",

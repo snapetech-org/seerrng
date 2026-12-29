@@ -483,6 +483,19 @@ export const SETTINGS_REGISTRY: readonly SettingsEntry[] = [
     'you'
   ),
   entry(
+    'you-tv-first-episode',
+    'First Episode Only',
+    titleKeyFor('you-tv-first-episode'),
+    'Request episode one only for regular season requests.',
+    ['first episode', 'episode one', 'season requests', 'tv requests'],
+    '/me/account',
+    'tv-first-episode-only',
+    'Requests',
+    'everyone',
+    'you',
+    'requesting'
+  ),
+  entry(
     'you-tv-watch-gate',
     'Previous-Season Watch Requirement',
     'components.UserProfile.UserSettings.UserTvSeasonWatchGateAccess.title',

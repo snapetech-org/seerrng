@@ -520,7 +520,7 @@ you put the file in place by hand:
      enabled methods stay a tap away; Plex and Quick Connect never start unprompted.
    - `branding`: `name` replaces "SeerrNG" next to the logo and in the browser
      tab (`""` hides the text; without it Lumen uses SeerrNG's application title).
-     `logo` replaces the round play mark, and `icon` is the browser tab and iOS
+     `logo` replaces the SeerrNG squircle, and `icon` is the browser tab and iOS
      home-screen icon. Use files you mount into Lumen (step 2) or `https://`
      addresses.
      `logoShape` frames the logo: `"rounded"` (a rounded square, the default),

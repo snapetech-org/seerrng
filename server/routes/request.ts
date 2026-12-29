@@ -40,6 +40,7 @@ import MediaRequestStatusEvent from '@server/entity/MediaRequestStatusEvent';
 import { RequestDispatchOutbox } from '@server/entity/RequestDispatchOutbox';
 import SeasonRequest, {
   isActiveSeasonRequest,
+  isOutstandingSeasonRequest,
 } from '@server/entity/SeasonRequest';
 import { User } from '@server/entity/User';
 import type {
@@ -197,6 +198,11 @@ const isSingleEpisodeWatchAheadSelection = (
   watchAheadEpisodeCount > 0 &&
   seasonRequests?.length === 1 &&
   seasonRequests[0].episodeNumbers?.length === 1;
+const isWholeSeasonSelection = (
+  seasonRequests: MediaRequestBody['seasonRequests']
+): boolean =>
+  !seasonRequests?.length ||
+  seasonRequests.every((selection) => selection.episodeNumbers === undefined);
 const maxRequestProfileNameLength = 512;
 const maxBulkRequestItemTextLength = 512;
 const maxSeasonCount = 500;
@@ -3350,13 +3356,19 @@ requestRoutes.post<never, MediaRequestCreationResponse, MediaRequestBody>(
       const requestUsesEpisodeQueue =
         configuredEpisodeQueueCount > 0 &&
         hasWatchAheadTvdbIdentity(body.value.tvdbId);
+      const requestUsesFirstEpisodeOnlyDefault =
+        body.value.mediaType === MediaType.TV &&
+        episodeQueueUser?.settings?.seasonRequestFirstEpisodeOnly === true &&
+        !body.value.requesterTagOnly &&
+        isWholeSeasonSelection(body.value.seasonRequests);
 
       if (
         requestUsesEpisodeQueue &&
         !isSingleEpisodeWatchAheadSelection(
           body.value.seasonRequests,
           configuredEpisodeQueueCount
-        )
+        ) &&
+        !requestUsesFirstEpisodeOnlyDefault
       ) {
         return next({
           status: 400,
@@ -4996,7 +5008,7 @@ requestRoutes.put<{ requestId: string }>(
               }
               if (requesterTagOnlyTarget && isFailedRequestRepair) {
                 const existingSeasonNumbers = request.seasons
-                  .filter(isActiveSeasonRequest)
+                  .filter(isOutstandingSeasonRequest)
                   .map((season) => season.seasonNumber)
                   .sort((left, right) => left - right);
                 const retrySelections: SeasonEpisodeSelection[] =
@@ -5325,7 +5337,7 @@ requestRoutes.put<{ requestId: string }>(
                       });
                     const currentSeasonNumbers = new Set(
                       request.seasons
-                        .filter(isActiveSeasonRequest)
+                        .filter(isOutstandingSeasonRequest)
                         .map((season) => season.seasonNumber)
                     );
                     const availableSeasonNumbers = new Set(
@@ -5520,7 +5532,8 @@ requestRoutes.put<{ requestId: string }>(
                     const existingAllowance =
                       changesRequestUser || !existingRequestCountsTowardQuota
                         ? 0
-                        : request.seasons.filter(isActiveSeasonRequest).length;
+                        : request.seasons.filter(isOutstandingSeasonRequest)
+                            .length;
                     if (
                       !request.ignoreQuota &&
                       quotas.tv.limit &&
@@ -6146,7 +6159,7 @@ requestRoutes.post<{
 
               const activeSeasonNumbers = new Set(
                 request.seasons
-                  .filter(isActiveSeasonRequest)
+                  .filter(isOutstandingSeasonRequest)
                   .map((season) => season.seasonNumber)
               );
               if (
