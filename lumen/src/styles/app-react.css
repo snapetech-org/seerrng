@@ -45,6 +45,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
+  padding: 0; /* the sidebar's inset does not apply here */
   font-weight: 800;
   font-size: 18px;
 }

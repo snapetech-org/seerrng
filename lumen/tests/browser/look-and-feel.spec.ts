@@ -242,3 +242,20 @@ test('an open issue discussion spans the whole card', async ({ page }) => {
   ]);
   expect(Math.abs(inner - open)).toBeLessThanOrEqual(2);
 });
+
+test('the sign-in logo lines up with the text below it', async ({ page }) => {
+  await mocks(page);
+  await page.route('**/api/v1/auth/me', (route) =>
+    route.fulfill({ status: 403, json: {} })
+  );
+  await page.goto(testAppPath('/'));
+  const mark = page.locator('.login-card .brand .mark');
+  await expect(mark).toBeVisible();
+  const [logo, title] = await Promise.all([
+    mark.boundingBox(),
+    page.locator('.login-card').getByRole('heading').first().boundingBox(),
+  ]);
+  if (!logo || !title) throw new Error('sign-in card not laid out');
+  expect(Math.abs(logo.x - title.x)).toBeLessThanOrEqual(1);
+  expect(title.y - logo.y - logo.height).toBeGreaterThanOrEqual(12);
+});
