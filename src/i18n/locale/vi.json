@@ -7228,7 +7228,7 @@
   "utils.ApiMessage.m199eba509d5bed2c008e": "[Whisparr] Màn hình không được tìm thấy.",
   "utils.ApiMessage.m19d3323934d67fd99bd2": "Xác định danh tính bộ sưu tập Plex.",
   "utils.ApiMessage.m19d39a9d2e50f14c41c4": "ListRef cần thiết",
-  "utils.ApiMessage.m19ebbec1ffed48d5cb5b": "Danh tính Danh tính Danh tính Danh tính danh tính danh tính danh tính danh tính danh tính danh tính danh tính danh tính danh tính danh tính danh tính",
+  "utils.ApiMessage.m19ebbec1ffed48d5cb5b": "Định danh danh mục phim bộ không hợp lệ.",
   "utils.ApiMessage.m19f808177188c134964f": "Mục bản máy chủ sách không có sẵn.",
   "utils.ApiMessage.m19ff10683bf111f3b902": "Chọn loại khách hàng tải xuống được hỗ trợ.",
   "utils.ApiMessage.m1a006c0a1b2bb762b81e": "Bookshelf metadata không chứa phiên bản được chọn (ISBN {value0}).Chọn phiên bản khác hoặc cập nhật nguồn metadata Bookshelf.",

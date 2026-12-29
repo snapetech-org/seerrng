@@ -53,7 +53,7 @@ export const messages = {
   'components.IdentityMappingPackControls.fileSummary':
     'В файле {name} найдено соответствий названий: {count}.',
   'components.IdentityMappingPackControls.fileTooLarge':
-    'Размер файла соответствий не должен превышать 5 МиБ.',
+    'Размер файла с совпадениями названий не должен превышать 5 МиБ.',
   'components.IdentityMappingPackControls.import': 'Импортировать соответствия',
   'components.IdentityMappingPackControls.importDescription':
     'При импорте добавляются новые соответствия и обновляются существующие для тех же позиций у поставщика. Все импортированные соответствия доступны только в вашей учётной записи.',

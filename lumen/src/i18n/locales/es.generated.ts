@@ -897,7 +897,7 @@ export const messages = {
   'components.Settings.SettingsNetwork.apiRequestTimeout':
     'API Solicitud de tiempo',
   'components.Settings.SettingsNetwork.apiRequestTimeoutTip':
-    'Tiempo máximo (en segundos) para esperar respuestas de servicios externos como Radarr, Sonarr, Lidarr o Bookshelf. Listo para 0 sin tiempo.',
+    'Tiempo máximo (en segundos) de espera para respuestas de servicios externos como Radarr, Sonarr, Lidarr o Bookshelf. Establezca 0 para no aplicar ningún límite de tiempo.',
   'components.Settings.SettingsNetwork.caFile': 'CA chain file (opcional)',
   'components.Settings.SettingsNetwork.certificateFile':
     'Archivo de certificado',
@@ -944,7 +944,7 @@ export const messages = {
     'Proxy bypass para direcciones locales',
   'components.Settings.SettingsNetwork.proxyEnabled': 'Proxy HTTP(S)',
   'components.Settings.SettingsNetwork.proxyEnabledTip':
-    'Enviar TODAS las solicitudes de HTTP/HTTPS salientes a través de un servidor proxy (host/port). NO permite la configuración de HTTPS, SSL o certificado.',
+    'Enviar TODAS las solicitudes HTTP/HTTPS salientes a través de un servidor proxy (host/puerto). NO habilita HTTPS, SSL ni la configuración de certificados.',
   'components.Settings.SettingsNetwork.proxyHostname': 'Nombre de host proxy',
   'components.Settings.SettingsNetwork.proxyPassword': 'Contraseña del proxy',
   'components.Settings.SettingsNetwork.proxyPort': 'Puerto del proxy',
@@ -997,7 +997,7 @@ export const messages = {
   'components.Settings.SettingsSwipe.aiAnthropic': 'Antrópico Claude',
   'components.Settings.SettingsSwipe.aiNone': 'OFF (pedido de catálogo)',
   'components.Settings.SettingsSwipe.aiNote':
-    'Opcional: conectar un proveedor de inteligencia artificial para ordenar cada cubierta y explicar por qué se eligió un título. Decks todavía vienen sólo de los catálogos de SeerrNG, y girar sigue funcionando si el proveedor de AI no está disponible. Los títulos, las notas de gusto y la historia de los golpes se envían al proveedor cuando esto está encendido.',
+    'Opcional: conecta un proveedor de IA para ordenar cada mazo y explicar por qué se eligió un título. Los mazos siguen procediendo únicamente de los catálogos de SeerrNG, y se puede seguir deslizando aunque el proveedor de IA no esté disponible. Si se activa esta opción, se envían al proveedor los títulos, las notas sobre gustos y el historial de deslizamientos.',
   'components.Settings.SettingsSwipe.aiOpenAi': 'Compatible con OpenAI',
   'components.Settings.SettingsSwipe.aiProvider': 'Pedidos de IA',
   'components.Settings.SettingsSwipe.apiKey': 'Clave de API antropópica',

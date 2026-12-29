@@ -807,7 +807,7 @@ export const messages = {
   'components.Settings.SettingsJobsCache.movie-collection-queue':
     'Coadă pentru colecțiile de filme',
   'components.Settings.SettingsJobsCache.mylar-scan':
-    'Scanare benzi desenate în Mylar',
+    'Scanare benzi desenate Mylar',
   'components.Settings.SettingsJobsCache.navidrome-scan': 'Scanare Navidrome',
   'components.Settings.SettingsJobsCache.plex-full-scan':
     'Scanare completă a bibliotecii Plex',

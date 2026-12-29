@@ -193,7 +193,7 @@ export const messages = {
   'components.NotificationTypeSelector.issuecomment':
     'Pridėtas problemos komentaras',
   'components.NotificationTypeSelector.issuecommentDescription':
-    'Siųsti pranešimus kai problema gauna nauja komentarą.',
+    'Siųsti pranešimus, kai prie problemų pridedama naujų komentarų.',
   'components.NotificationTypeSelector.issuecreated': 'Pranešta apie problemą',
   'components.NotificationTypeSelector.issuecreatedDescription':
     'Siųsti pranešimus, kai problemos iš naujo atveriamos.',
