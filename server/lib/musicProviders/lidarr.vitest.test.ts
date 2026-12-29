@@ -233,7 +233,10 @@ describe('LidarrMusicProvider', () => {
       },
       'post'
     ).mockImplementation(async (_endpoint, body) => {
-      const added = { id: 11, ...(body as Record<string, unknown>) };
+      const added = artistRecord({
+        id: 11,
+        ...(body as Record<string, unknown>),
+      });
       artists = [added];
       return added;
     });
