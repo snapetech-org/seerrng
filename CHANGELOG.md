@@ -5075,7 +5075,7 @@ Translation changes include machine-assisted corrections. Coverage and native-sp
 - *(requests)* Add metadata sorting to request history - ([74bc384](https://github.com/snapetech-org/seerrng/commit/74bc38452eb8ab7fa55b7170e50c7bb1579b0f15))
 - *(search)* Restore TMDB collections in global search - ([edff76b](https://github.com/snapetech-org/seerrng/commit/edff76b96952951f0d5bb8e5f8e3240401edb685))
 - *(servarr)* Exclude tagged entries from scans - ([599786e](https://github.com/snapetech-org/seerrng/commit/599786e4e71ffa2f23dee41640eea5fb042e4d6d))
-- *(sonarr)* Track individual episode availability - ([8695ef6](https://github.com/snapetech-org/seerrng/commit/8695ef6985fafc554c3e7c724675f4e855ab2fa4))
+- *(sonarr)* Track individual episode availability. SeerrNG independently adapted per-episode Sonarr scanning and HD/4K availability proposed upstream by [@0xSysR3ll](https://github.com/0xSysR3ll) in [PR #1671](https://github.com/seerr-team/seerr/pull/1671), [PR #3355](https://github.com/seerr-team/seerr/pull/3355), [PR #3361](https://github.com/seerr-team/seerr/pull/3361), and [PR #3527](https://github.com/seerr-team/seerr/pull/3527); that credit does not imply participation in or endorsement of SeerrNG. ([8695ef6](https://github.com/snapetech-org/seerrng/commit/8695ef6985fafc554c3e7c724675f4e855ab2fa4))
 - *(watch-sessions)* Add private movie watch sessions - ([f3d4f23](https://github.com/snapetech-org/seerrng/commit/f3d4f230e6b9bbe6f7c4c241ddf2f6df4c01ff06))
 - Add per-user streaming request policy - ([043fd7a](https://github.com/snapetech-org/seerrng/commit/043fd7a6511b0e0b4a8db3679d362f241d23b308))
 - Sort person page credits - ([0401837](https://github.com/snapetech-org/seerrng/commit/0401837d2366f0fbe9561665e870a82290f51737))
