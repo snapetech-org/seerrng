@@ -7073,7 +7073,14 @@
     "lumen.tvRequests.episodeAhead.few": "{count} episodes ahead",
     "lumen.tvRequests.episodeAhead.two": "{count} episodes ahead",
     "lumen.tvRequests.episodeOption.few": "{count} episodes",
-    "lumen.tvRequests.episodeOption.two": "{count} episodes"
+    "lumen.tvRequests.episodeOption.two": "{count} episodes",
+    "lumen.me.bookLibrarySource": "Preferred book library",
+    "lumen.myBooks.serverDefault": "server default",
+    "lumen.myBooks.source": "Preferred Book Library",
+    "lumen.myBooks.sourceAutomatic": "Automatic",
+    "lumen.myBooks.sourceFallback": "A different configured library is supplying a format your preferred source does not support.",
+    "lumen.myBooks.sourceSaveError": "Could not save the preferred book library.",
+    "lumen.myBooks.unconfiguredSources": "Ask an administrator to configure a book or audiobook library in Settings."
   },
   "fr": {
     "lumen.admin.animeShortcut": "Proposer Anime sous Séries",
@@ -14281,7 +14288,14 @@
     "lumen.music.subtitleAurral": "Demandez un album et Aurral l’ajoutera à votre bibliothèque musicale.",
     "lumen.shell.searchMusic": "Rechercher des albums et des artistes…",
     "lumen.songIdentify.unavailable": "Pour identifier un morceau, un administrateur doit d’abord connecter slskdN.",
-    "lumen.trackRequests.unavailable": "Pour demander un morceau, un administrateur doit d’abord connecter Aurral ou slskdN."
+    "lumen.trackRequests.unavailable": "Pour demander un morceau, un administrateur doit d’abord connecter Aurral ou slskdN.",
+    "lumen.me.bookLibrarySource": "Bibliothèque de livres préférée",
+    "lumen.myBooks.serverDefault": "par défaut du serveur",
+    "lumen.myBooks.source": "Bibliothèque de livres préférée",
+    "lumen.myBooks.sourceAutomatic": "Automatique",
+    "lumen.myBooks.sourceFallback": "Une autre bibliothèque configurée fournit un format que votre source préférée ne prend pas en charge.",
+    "lumen.myBooks.sourceSaveError": "Impossible d’enregistrer la bibliothèque de livres préférée.",
+    "lumen.myBooks.unconfiguredSources": "Demandez à un administrateur de configurer une bibliothèque de livres ou de livres audio dans les paramètres."
   },
   "ar": {
     "lumen.admin.animeShortcut": "إتاحة الأنمي ضمن المسلسلات",
@@ -21490,7 +21504,14 @@
     "lumen.music.subtitleAurral": "اطلب ألبومًا وسيضيفه Aurral إلى مكتبة الموسيقى لديك.",
     "lumen.shell.searchMusic": "ابحث عن ألبومات وفنانين…",
     "lumen.songIdentify.unavailable": "يتطلب التعرّف على الأغاني أن يربط أحد المسؤولين slskdN.",
-    "lumen.trackRequests.unavailable": "لا يمكن طلب المقاطع الموسيقية حتى يربط أحد المسؤولين Aurral أو slskdN."
+    "lumen.trackRequests.unavailable": "لا يمكن طلب المقاطع الموسيقية حتى يربط أحد المسؤولين Aurral أو slskdN.",
+    "lumen.me.bookLibrarySource": "مكتبة الكتب المفضلة",
+    "lumen.myBooks.serverDefault": "الإعداد الافتراضي للخادم",
+    "lumen.myBooks.source": "مكتبة الكتب المفضلة",
+    "lumen.myBooks.sourceAutomatic": "تلقائي",
+    "lumen.myBooks.sourceFallback": "توفر مكتبة أخرى مهيأة تنسيقًا لا يدعمه المصدر المفضل لديك.",
+    "lumen.myBooks.sourceSaveError": "تعذر حفظ مكتبة الكتب المفضلة.",
+    "lumen.myBooks.unconfiguredSources": "اطلب من المسؤول إعداد مكتبة للكتب أو الكتب الصوتية في الإعدادات."
   },
   "bg": {
     "components.NotificationTypeSelector.issuecomment": "Добавен е коментар към проблем",

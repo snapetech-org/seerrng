@@ -363,22 +363,6 @@
     },
     {
       "domain": "client",
-      "id": "components.RequestCard.TvSeasonMappingModal.historyItem",
-      "sourceHash": "1930a9db93a6f3caf497a778f8c7298226e1814e69a7eb511604fa5ccc0c0f3a",
-      "owner": "localization-maintainers",
-      "reason": "Machine-assisted contextual review (Codex, 2026-10-31): The event comes from provider history as sourceTitle/eventType and the date is formatted with the active locale; preserve that dynamic API content. Source: src/components/RequestCard/TvSeasonMappingModal/index.tsx. The exact source template is intentionally preserved; this is not a claim that surrounding dynamic content is English-free. Native-speaker and RTL review have not been performed; this approval expires 2027-10-31.",
-      "expiresOn": "2027-10-31"
-    },
-    {
-      "domain": "client",
-      "id": "components.RequestCard.TvSeasonMappingModal.seasonYear",
-      "sourceHash": "59ffab7e754ad198356422fb79e0c278bc49bcb52ca8600e53bcbc871e0446ce",
-      "owner": "localization-maintainers",
-      "reason": "Machine-assisted contextual review (Codex, 2026-10-31): The season label is formatted from a localized catalog message and year is numeric; no English text is present. Source: src/components/RequestCard/TvSeasonMappingModal/index.tsx. The exact source template is intentionally preserved; this is not a claim that surrounding dynamic content is English-free. Native-speaker and RTL review have not been performed; this approval expires 2027-10-31.",
-      "expiresOn": "2027-10-31"
-    },
-    {
-      "domain": "client",
       "id": "components.RequestCard.tmdbid",
       "sourceHash": "7cee9774e8070d60d9f36c84ea43a3f56226eb753f30d1144409b836abda86b8",
       "owner": "localization-maintainers",
@@ -391,6 +375,22 @@
       "sourceHash": "1ad97af04856f9036bafd399c137036330c58af9398c9ac05c1c617e6eeaa81b",
       "owner": "localization-maintainers",
       "reason": "Machine-assisted contextual QA (Codex, 2026-10-31): TheTVDB ID is a provider-specific technical identifier label. The exact source value is intentionally preserved. Native-speaker and RTL review have not been performed; this approval expires 2027-10-31.",
+      "expiresOn": "2027-10-31"
+    },
+    {
+      "domain": "client",
+      "id": "components.RequestCard.TvSeasonMappingModal.historyItem",
+      "sourceHash": "1930a9db93a6f3caf497a778f8c7298226e1814e69a7eb511604fa5ccc0c0f3a",
+      "owner": "localization-maintainers",
+      "reason": "Machine-assisted contextual review (Codex, 2026-10-31): The event comes from provider history as sourceTitle/eventType and the date is formatted with the active locale; preserve that dynamic API content. Source: src/components/RequestCard/TvSeasonMappingModal/index.tsx. The exact source template is intentionally preserved; this is not a claim that surrounding dynamic content is English-free. Native-speaker and RTL review have not been performed; this approval expires 2027-10-31.",
+      "expiresOn": "2027-10-31"
+    },
+    {
+      "domain": "client",
+      "id": "components.RequestCard.TvSeasonMappingModal.seasonYear",
+      "sourceHash": "59ffab7e754ad198356422fb79e0c278bc49bcb52ca8600e53bcbc871e0446ce",
+      "owner": "localization-maintainers",
+      "reason": "Machine-assisted contextual review (Codex, 2026-10-31): The season label is formatted from a localized catalog message and year is numeric; no English text is present. Source: src/components/RequestCard/TvSeasonMappingModal/index.tsx. The exact source template is intentionally preserved; this is not a claim that surrounding dynamic content is English-free. Native-speaker and RTL review have not been performed; this approval expires 2027-10-31.",
       "expiresOn": "2027-10-31"
     },
     {
@@ -443,6 +443,14 @@
     },
     {
       "domain": "client",
+      "id": "components.RequestModal.hd",
+      "sourceHash": "323e41792751e840ad9e398d5057120cb1f1b730acbb193ee6498eb3b481059c",
+      "owner": "localization-maintainers",
+      "reason": "Machine-assisted contextual QA (Codex, 2026-10-31): HD is a standard media-resolution abbreviation. The exact source value is intentionally preserved. Native-speaker and RTL review have not been performed; this approval expires 2027-10-31.",
+      "expiresOn": "2027-10-31"
+    },
+    {
+      "domain": "client",
       "id": "components.RequestModal.MusicCollection.hd",
       "sourceHash": "b84e48724bb66bb9cddd31b9d61541dea165218c94882526bae3e1c2d8bf0b74",
       "owner": "localization-maintainers",
@@ -467,18 +475,34 @@
     },
     {
       "domain": "client",
-      "id": "components.RequestModal.hd",
-      "sourceHash": "323e41792751e840ad9e398d5057120cb1f1b730acbb193ee6498eb3b481059c",
-      "owner": "localization-maintainers",
-      "reason": "Machine-assisted contextual QA (Codex, 2026-10-31): HD is a standard media-resolution abbreviation. The exact source value is intentionally preserved. Native-speaker and RTL review have not been performed; this approval expires 2027-10-31.",
-      "expiresOn": "2027-10-31"
-    },
-    {
-      "domain": "client",
       "id": "components.RequestModal.ultraHd",
       "sourceHash": "cc1e5d5a9c88e51f820aa0ea398b7195da9ae54fcd2a34a1fc9124fde6d4a9a8",
       "owner": "localization-maintainers",
       "reason": "Machine-assisted contextual QA (Codex, 2026-10-31): 4K is a standard media-resolution designation. The exact source value is intentionally preserved. Native-speaker and RTL review have not been performed; this approval expires 2027-10-31.",
+      "expiresOn": "2027-10-31"
+    },
+    {
+      "domain": "client",
+      "id": "components.Requests.eta",
+      "sourceHash": "bf5c5a4a00cce832242f5d7e4312e17dc3a8f60fa20b4149d895eaae597a3982",
+      "owner": "localization-maintainers",
+      "reason": "Machine-assisted contextual QA (Codex, 2026-10-31): ETA is a standard status abbreviation followed by a dynamic date placeholder; there is no ordinary prose to translate. The exact source value is intentionally preserved. Native-speaker and RTL review have not been performed; this approval expires 2027-10-31.",
+      "expiresOn": "2027-10-31"
+    },
+    {
+      "domain": "client",
+      "id": "components.Requests.fourK",
+      "sourceHash": "cc1e5d5a9c88e51f820aa0ea398b7195da9ae54fcd2a34a1fc9124fde6d4a9a8",
+      "owner": "localization-maintainers",
+      "reason": "Machine-assisted contextual QA (Codex, 2026-10-31): 4K is a standard media-resolution designation. The exact source value is intentionally preserved. Native-speaker and RTL review have not been performed; this approval expires 2027-10-31.",
+      "expiresOn": "2027-10-31"
+    },
+    {
+      "domain": "client",
+      "id": "components.Requests.hd",
+      "sourceHash": "323e41792751e840ad9e398d5057120cb1f1b730acbb193ee6498eb3b481059c",
+      "owner": "localization-maintainers",
+      "reason": "Machine-assisted contextual QA (Codex, 2026-10-31): HD is a standard media-resolution abbreviation. The exact source value is intentionally preserved. Native-speaker and RTL review have not been performed; this approval expires 2027-10-31.",
       "expiresOn": "2027-10-31"
     },
     {
@@ -531,30 +555,6 @@
     },
     {
       "domain": "client",
-      "id": "components.Requests.eta",
-      "sourceHash": "bf5c5a4a00cce832242f5d7e4312e17dc3a8f60fa20b4149d895eaae597a3982",
-      "owner": "localization-maintainers",
-      "reason": "Machine-assisted contextual QA (Codex, 2026-10-31): ETA is a standard status abbreviation followed by a dynamic date placeholder; there is no ordinary prose to translate. The exact source value is intentionally preserved. Native-speaker and RTL review have not been performed; this approval expires 2027-10-31.",
-      "expiresOn": "2027-10-31"
-    },
-    {
-      "domain": "client",
-      "id": "components.Requests.fourK",
-      "sourceHash": "cc1e5d5a9c88e51f820aa0ea398b7195da9ae54fcd2a34a1fc9124fde6d4a9a8",
-      "owner": "localization-maintainers",
-      "reason": "Machine-assisted contextual QA (Codex, 2026-10-31): 4K is a standard media-resolution designation. The exact source value is intentionally preserved. Native-speaker and RTL review have not been performed; this approval expires 2027-10-31.",
-      "expiresOn": "2027-10-31"
-    },
-    {
-      "domain": "client",
-      "id": "components.Requests.hd",
-      "sourceHash": "323e41792751e840ad9e398d5057120cb1f1b730acbb193ee6498eb3b481059c",
-      "owner": "localization-maintainers",
-      "reason": "Machine-assisted contextual QA (Codex, 2026-10-31): HD is a standard media-resolution abbreviation. The exact source value is intentionally preserved. Native-speaker and RTL review have not been performed; this approval expires 2027-10-31.",
-      "expiresOn": "2027-10-31"
-    },
-    {
-      "domain": "client",
       "id": "components.Settings.AudiobookshelfModal.port",
       "sourceHash": "72e9a59f5a1d6289dbacb35df897d6c007c55a27e77018455c37e7b372668475",
       "owner": "localization-maintainers",
@@ -595,6 +595,22 @@
     },
     {
       "domain": "client",
+      "id": "components.Settings.coverArtArchive",
+      "sourceHash": "3c02c06c3de29b5a6f3fe9bfccff4a9cc45148d1e377bf257e211198a0770fb4",
+      "owner": "localization-maintainers",
+      "reason": "Machine-assisted contextual QA (Codex, 2026-10-31): Cover Art Archive is the proper name of the external cover-art archive service associated with MusicBrainz. The exact source value is intentionally preserved. Native-speaker and RTL review have not been performed; this approval expires 2027-10-31.",
+      "expiresOn": "2027-10-31"
+    },
+    {
+      "domain": "client",
+      "id": "components.Settings.is4k",
+      "sourceHash": "cc1e5d5a9c88e51f820aa0ea398b7195da9ae54fcd2a34a1fc9124fde6d4a9a8",
+      "owner": "localization-maintainers",
+      "reason": "Machine-assisted contextual QA (Codex, 2026-10-31): 4K is a standard media-resolution designation. The exact source value is intentionally preserved. Native-speaker and RTL review have not been performed; this approval expires 2027-10-31.",
+      "expiresOn": "2027-10-31"
+    },
+    {
+      "domain": "client",
       "id": "components.Settings.KapowarrModal.port",
       "sourceHash": "72e9a59f5a1d6289dbacb35df897d6c007c55a27e77018455c37e7b372668475",
       "owner": "localization-maintainers",
@@ -619,6 +635,38 @@
     },
     {
       "domain": "client",
+      "id": "components.Settings.menuJellyfinSettings",
+      "sourceHash": "29dbd69350ee655d0c523c2618d2fa411df2d498981811b5cd165d25623a9997",
+      "owner": "localization-maintainers",
+      "reason": "Machine-assisted contextual review (Codex, 2026-10-31): The placeholder is the configured Jellyfin or Emby product name selected from ServerType; no other text is present. Source: src/components/Settings/SettingsLayout.tsx. The exact source template is intentionally preserved; this is not a claim that surrounding dynamic content is English-free. Native-speaker and RTL review have not been performed; this approval expires 2027-10-31.",
+      "expiresOn": "2027-10-31"
+    },
+    {
+      "domain": "client",
+      "id": "components.Settings.menuPlexSettings",
+      "sourceHash": "f9624fd5f7aab7c6f3c0d4d5f267579344f0fdd04b7982c892a2fcd52ed9dfd7",
+      "owner": "localization-maintainers",
+      "reason": "Machine-assisted contextual QA (Codex, 2026-10-31): Plex is the connected provider/product name. The exact source value is intentionally preserved. Native-speaker and RTL review have not been performed; this approval expires 2027-10-31.",
+      "expiresOn": "2027-10-31"
+    },
+    {
+      "domain": "client",
+      "id": "components.Settings.menuProwlarr",
+      "sourceHash": "c5244cb74f83161ffbe3816569275d06b333064cea2f2bc2215caf341108c880",
+      "owner": "localization-maintainers",
+      "reason": "Machine-assisted contextual QA (Codex, 2026-10-31): Prowlarr is the connected service/product name. The exact source value is intentionally preserved. Native-speaker and RTL review have not been performed; this approval expires 2027-10-31.",
+      "expiresOn": "2027-10-31"
+    },
+    {
+      "domain": "client",
+      "id": "components.Settings.musicBrainz",
+      "sourceHash": "e4ef84fb5d15c267ad1d49d304957611cd201a7e3b83c7c137859fffa7294ae6",
+      "owner": "localization-maintainers",
+      "reason": "Machine-assisted contextual QA (Codex, 2026-10-31): MusicBrainz is the music metadata provider name. The exact source value is intentionally preserved. Native-speaker and RTL review have not been performed; this approval expires 2027-10-31.",
+      "expiresOn": "2027-10-31"
+    },
+    {
+      "domain": "client",
       "id": "components.Settings.MylarModal.port",
       "sourceHash": "72e9a59f5a1d6289dbacb35df897d6c007c55a27e77018455c37e7b372668475",
       "owner": "localization-maintainers",
@@ -631,6 +679,14 @@
       "sourceHash": "d2089be672953d1136faa84079af1b6f3967fed8932dabffba3032d30e3c0618",
       "owner": "localization-maintainers",
       "reason": "Machine-assisted contextual QA (Codex, 2026-10-31): This is the ntfy authentication credential field. `Token` is the standard authentication term. Source callsite: src/components/Settings/Notifications/NotificationsNtfy/index.tsx. The complete source value is a standard technical term in this context; native-speaker and RTL review have not been performed. This approval expires 2027-10-31.",
+      "expiresOn": "2027-10-31"
+    },
+    {
+      "domain": "client",
+      "id": "components.Settings.plex",
+      "sourceHash": "f9624fd5f7aab7c6f3c0d4d5f267579344f0fdd04b7982c892a2fcd52ed9dfd7",
+      "owner": "localization-maintainers",
+      "reason": "Machine-assisted contextual QA (Codex, 2026-10-31): Plex is the connected provider/product name. The exact source value is intentionally preserved. Native-speaker and RTL review have not been performed; this approval expires 2027-10-31.",
       "expiresOn": "2027-10-31"
     },
     {
@@ -819,6 +875,14 @@
     },
     {
       "domain": "client",
+      "id": "components.Settings.port",
+      "sourceHash": "72e9a59f5a1d6289dbacb35df897d6c007c55a27e77018455c37e7b372668475",
+      "owner": "localization-maintainers",
+      "reason": "Machine-assisted contextual review (Codex, 2026-10-31): in the referenced login and service-connection settings fields, Port means the network endpoint number, not a harbor. Port is the standard technical term retained verbatim in the target values that use it. Source hash verified. Native-speaker and RTL review have not been performed; expires 2027-10-31.",
+      "expiresOn": "2027-10-31"
+    },
+    {
+      "domain": "client",
       "id": "components.Settings.RadarrModal.port",
       "sourceHash": "72e9a59f5a1d6289dbacb35df897d6c007c55a27e77018455c37e7b372668475",
       "owner": "localization-maintainers",
@@ -931,78 +995,6 @@
     },
     {
       "domain": "client",
-      "id": "components.Settings.WhisparrModal.port",
-      "sourceHash": "72e9a59f5a1d6289dbacb35df897d6c007c55a27e77018455c37e7b372668475",
-      "owner": "localization-maintainers",
-      "reason": "Machine-assisted contextual review (Codex, 2026-10-31): in the referenced login and service-connection settings fields, Port means the network endpoint number, not a harbor. Port is the standard technical term retained verbatim in the target values that use it. Source hash verified. Native-speaker and RTL review have not been performed; expires 2027-10-31.",
-      "expiresOn": "2027-10-31"
-    },
-    {
-      "domain": "client",
-      "id": "components.Settings.coverArtArchive",
-      "sourceHash": "3c02c06c3de29b5a6f3fe9bfccff4a9cc45148d1e377bf257e211198a0770fb4",
-      "owner": "localization-maintainers",
-      "reason": "Machine-assisted contextual QA (Codex, 2026-10-31): Cover Art Archive is the proper name of the external cover-art archive service associated with MusicBrainz. The exact source value is intentionally preserved. Native-speaker and RTL review have not been performed; this approval expires 2027-10-31.",
-      "expiresOn": "2027-10-31"
-    },
-    {
-      "domain": "client",
-      "id": "components.Settings.is4k",
-      "sourceHash": "cc1e5d5a9c88e51f820aa0ea398b7195da9ae54fcd2a34a1fc9124fde6d4a9a8",
-      "owner": "localization-maintainers",
-      "reason": "Machine-assisted contextual QA (Codex, 2026-10-31): 4K is a standard media-resolution designation. The exact source value is intentionally preserved. Native-speaker and RTL review have not been performed; this approval expires 2027-10-31.",
-      "expiresOn": "2027-10-31"
-    },
-    {
-      "domain": "client",
-      "id": "components.Settings.menuJellyfinSettings",
-      "sourceHash": "29dbd69350ee655d0c523c2618d2fa411df2d498981811b5cd165d25623a9997",
-      "owner": "localization-maintainers",
-      "reason": "Machine-assisted contextual review (Codex, 2026-10-31): The placeholder is the configured Jellyfin or Emby product name selected from ServerType; no other text is present. Source: src/components/Settings/SettingsLayout.tsx. The exact source template is intentionally preserved; this is not a claim that surrounding dynamic content is English-free. Native-speaker and RTL review have not been performed; this approval expires 2027-10-31.",
-      "expiresOn": "2027-10-31"
-    },
-    {
-      "domain": "client",
-      "id": "components.Settings.menuPlexSettings",
-      "sourceHash": "f9624fd5f7aab7c6f3c0d4d5f267579344f0fdd04b7982c892a2fcd52ed9dfd7",
-      "owner": "localization-maintainers",
-      "reason": "Machine-assisted contextual QA (Codex, 2026-10-31): Plex is the connected provider/product name. The exact source value is intentionally preserved. Native-speaker and RTL review have not been performed; this approval expires 2027-10-31.",
-      "expiresOn": "2027-10-31"
-    },
-    {
-      "domain": "client",
-      "id": "components.Settings.menuProwlarr",
-      "sourceHash": "c5244cb74f83161ffbe3816569275d06b333064cea2f2bc2215caf341108c880",
-      "owner": "localization-maintainers",
-      "reason": "Machine-assisted contextual QA (Codex, 2026-10-31): Prowlarr is the connected service/product name. The exact source value is intentionally preserved. Native-speaker and RTL review have not been performed; this approval expires 2027-10-31.",
-      "expiresOn": "2027-10-31"
-    },
-    {
-      "domain": "client",
-      "id": "components.Settings.musicBrainz",
-      "sourceHash": "e4ef84fb5d15c267ad1d49d304957611cd201a7e3b83c7c137859fffa7294ae6",
-      "owner": "localization-maintainers",
-      "reason": "Machine-assisted contextual QA (Codex, 2026-10-31): MusicBrainz is the music metadata provider name. The exact source value is intentionally preserved. Native-speaker and RTL review have not been performed; this approval expires 2027-10-31.",
-      "expiresOn": "2027-10-31"
-    },
-    {
-      "domain": "client",
-      "id": "components.Settings.plex",
-      "sourceHash": "f9624fd5f7aab7c6f3c0d4d5f267579344f0fdd04b7982c892a2fcd52ed9dfd7",
-      "owner": "localization-maintainers",
-      "reason": "Machine-assisted contextual QA (Codex, 2026-10-31): Plex is the connected provider/product name. The exact source value is intentionally preserved. Native-speaker and RTL review have not been performed; this approval expires 2027-10-31.",
-      "expiresOn": "2027-10-31"
-    },
-    {
-      "domain": "client",
-      "id": "components.Settings.port",
-      "sourceHash": "72e9a59f5a1d6289dbacb35df897d6c007c55a27e77018455c37e7b372668475",
-      "owner": "localization-maintainers",
-      "reason": "Machine-assisted contextual review (Codex, 2026-10-31): in the referenced login and service-connection settings fields, Port means the network endpoint number, not a harbor. Port is the standard technical term retained verbatim in the target values that use it. Source hash verified. Native-speaker and RTL review have not been performed; expires 2027-10-31.",
-      "expiresOn": "2027-10-31"
-    },
-    {
-      "domain": "client",
       "id": "components.Settings.ssl",
       "sourceHash": "07f9736e7adea312f1bc0253942b76f515a6696c302fe09e4eefe5a9e550b15d",
       "owner": "localization-maintainers",
@@ -1015,6 +1007,14 @@
       "sourceHash": "4814f62c108d82de42a65c515d56fc220b7fe8521510fd128919664daaa167bb",
       "owner": "localization-maintainers",
       "reason": "Machine-assisted contextual QA (Codex, 2026-10-31): This names the webhook notification integration. `Webhook` is the standard protocol/integration term. Source callsite: src/components/Settings/SettingsNotifications.tsx. The complete source value is a standard technical term in this context; native-speaker and RTL review have not been performed. This approval expires 2027-10-31.",
+      "expiresOn": "2027-10-31"
+    },
+    {
+      "domain": "client",
+      "id": "components.Settings.WhisparrModal.port",
+      "sourceHash": "72e9a59f5a1d6289dbacb35df897d6c007c55a27e77018455c37e7b372668475",
+      "owner": "localization-maintainers",
+      "reason": "Machine-assisted contextual review (Codex, 2026-10-31): in the referenced login and service-connection settings fields, Port means the network endpoint number, not a harbor. Port is the standard technical term retained verbatim in the target values that use it. Source hash verified. Native-speaker and RTL review have not been performed; expires 2027-10-31.",
       "expiresOn": "2027-10-31"
     },
     {
@@ -1411,6 +1411,22 @@
     },
     {
       "domain": "client",
+      "id": "utils.ApiMessage.m17ecc3a2769bb5f73d0b",
+      "sourceHash": "17ecc3a2769bb5f73d0b23fc76206537e15cc5867f7533fc0e973b97001905ea",
+      "owner": "localization-maintainers",
+      "reason": "My Books multi-backend source selection and pagination errors were added on 2026-12-29. Keep an explicit English fallback pending translation review; localized Lumen controls provide the surrounding guidance. Native-speaker and RTL review have not been performed.",
+      "expiresOn": "2027-03-29"
+    },
+    {
+      "domain": "client",
+      "id": "utils.ApiMessage.m2408f49ad2f9883db441",
+      "sourceHash": "2408f49ad2f9883db441c4b45ec80b9efd925118cdf2bd09139d2570687f9c7e",
+      "owner": "localization-maintainers",
+      "reason": "My Books multi-backend source selection and pagination errors were added on 2026-12-29. Keep an explicit English fallback pending translation review; localized Lumen controls provide the surrounding guidance. Native-speaker and RTL review have not been performed.",
+      "expiresOn": "2027-03-29"
+    },
+    {
+      "domain": "client",
       "id": "utils.ApiMessage.m2be3f01c59be273f71c8",
       "sourceHash": "2be3f01c59be273f71c87fe1fa88f013c6e52dc35764e33018080ca8aeda1252",
       "owner": "localization-maintainers",
@@ -1427,6 +1443,14 @@
     },
     {
       "domain": "client",
+      "id": "utils.ApiMessage.m358d3b580209b9785733",
+      "sourceHash": "358d3b580209b9785733bff444fbdac4b884f3a77446d312aa8c5ba2559a6265",
+      "owner": "localization-maintainers",
+      "reason": "My Books multi-backend source selection and pagination errors were added on 2026-12-29. Keep an explicit English fallback pending translation review; localized Lumen controls provide the surrounding guidance. Native-speaker and RTL review have not been performed.",
+      "expiresOn": "2027-03-29"
+    },
+    {
+      "domain": "client",
       "id": "utils.ApiMessage.m37955f3a1035ae57628e",
       "sourceHash": "37955f3a1035ae57628e0f9a415c1a68f82147c4fb3e06cbbae718c975a0cb03",
       "owner": "localization-maintainers",
@@ -1435,11 +1459,35 @@
     },
     {
       "domain": "client",
+      "id": "utils.ApiMessage.m462195754aad9bff353e",
+      "sourceHash": "462195754aad9bff353ee7abfcf9b5939fbb390ea1c889c04a7df8c77be136ae",
+      "owner": "localization-maintainers",
+      "reason": "My Books multi-backend source selection and pagination errors were added on 2026-12-29. Keep an explicit English fallback pending translation review; localized Lumen controls provide the surrounding guidance. Native-speaker and RTL review have not been performed.",
+      "expiresOn": "2027-03-29"
+    },
+    {
+      "domain": "client",
+      "id": "utils.ApiMessage.m58cc8783411fd5a1d0d8",
+      "sourceHash": "58cc8783411fd5a1d0d814f0c574e3963fe2ec3c3e5c8557fb3796843b33628e",
+      "owner": "localization-maintainers",
+      "reason": "My Books multi-backend source selection and pagination errors were added on 2026-12-29. Keep an explicit English fallback pending translation review; localized Lumen controls provide the surrounding guidance. Native-speaker and RTL review have not been performed.",
+      "expiresOn": "2027-03-29"
+    },
+    {
+      "domain": "client",
       "id": "utils.ApiMessage.m78adf8a3c05839fa0e4a",
       "sourceHash": "78adf8a3c05839fa0e4a341b68fcd5afd65d905db5e2b1191f4e8ece988dbc68",
       "owner": "localization-maintainers",
       "reason": "BackIssue manga and comic API diagnostics added with the November 2026 integration. Keep a temporary explicit English fallback in locales pending translation review; preserve provider names and identifier wording.",
       "expiresOn": "2027-02-10"
+    },
+    {
+      "domain": "client",
+      "id": "utils.ApiMessage.m7b12cad05a4a5d1bde89",
+      "sourceHash": "7b12cad05a4a5d1bde8946b7e57335b1601c42db1d18c518a5fc5296188c9916",
+      "owner": "localization-maintainers",
+      "reason": "My Books multi-backend source selection and pagination errors were added on 2026-12-29. Keep an explicit English fallback pending translation review; localized Lumen controls provide the surrounding guidance. Native-speaker and RTL review have not been performed.",
+      "expiresOn": "2027-03-29"
     },
     {
       "domain": "client",
@@ -1456,6 +1504,14 @@
       "owner": "localization-maintainers",
       "reason": "BackIssue manga and comic API diagnostics added with the November 2026 integration. Keep a temporary explicit English fallback in locales pending translation review; preserve provider names and identifier wording.",
       "expiresOn": "2027-02-10"
+    },
+    {
+      "domain": "client",
+      "id": "utils.ApiMessage.maa9be0129434e993ae55",
+      "sourceHash": "aa9be0129434e993ae551698ba40c91ab2591775b11152a925b9b94f2a8d816e",
+      "owner": "localization-maintainers",
+      "reason": "My Books multi-backend source selection and pagination errors were added on 2026-12-29. Keep an explicit English fallback pending translation review; localized Lumen controls provide the surrounding guidance. Native-speaker and RTL review have not been performed.",
+      "expiresOn": "2027-03-29"
     },
     {
       "domain": "client",

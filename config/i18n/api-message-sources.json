@@ -293,7 +293,7 @@
       "callsites": [
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 1932,
+          "line": 1948,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to read request folders.'",
@@ -2388,6 +2388,14 @@
           "field": "message",
           "expression": "'Bindery returned an invalid or repeated library row.'",
           "captured": []
+        },
+        {
+          "path": "server/api/bindery.ts",
+          "line": 717,
+          "kind": "app-error-candidate",
+          "field": "message",
+          "expression": "'Bindery returned an invalid or repeated library row.'",
+          "captured": []
         }
       ]
     },
@@ -4364,7 +4372,7 @@
       "callsites": [
         {
           "path": "server/api/bookorbit.ts",
-          "line": 412,
+          "line": 456,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'BookOrbit returned an invalid book.'",
@@ -5574,7 +5582,7 @@
       "callsites": [
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 2080,
+          "line": 2096,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "\"You do not have permission to modify this user's settings.\"",
@@ -5582,7 +5590,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 2286,
+          "line": 2302,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "\"You do not have permission to modify this user's settings.\"",
@@ -5590,7 +5598,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 2389,
+          "line": 2405,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "\"You do not have permission to modify this user's settings.\"",
@@ -5598,7 +5606,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 2432,
+          "line": 2448,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "\"You do not have permission to modify this user's settings.\"",
@@ -5606,7 +5614,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 2514,
+          "line": 2530,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "\"You do not have permission to modify this user's settings.\"",
@@ -5614,7 +5622,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 2543,
+          "line": 2559,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "\"You do not have permission to modify this user's settings.\"",
@@ -5622,7 +5630,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 2624,
+          "line": 2640,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "\"You do not have permission to modify this user's settings.\"",
@@ -5630,7 +5638,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 2656,
+          "line": 2672,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "\"You do not have permission to modify this user's settings.\"",
@@ -5638,7 +5646,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3523,
+          "line": 3539,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "\"You do not have permission to modify this user's settings.\"",
@@ -5646,7 +5654,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3578,
+          "line": 3594,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "\"You do not have permission to modify this user's settings.\"",
@@ -5654,7 +5662,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3994,
+          "line": 4010,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "\"You do not have permission to modify this user's settings.\"",
@@ -7428,6 +7436,25 @@
       ]
     },
     {
+      "key": "m17ecc3a2769bb5f73d0b",
+      "id": "utils.ApiMessage.m17ecc3a2769bb5f73d0b",
+      "source": "Connect to Audiobookshelf.",
+      "defaultMessage": "Connect to Audiobookshelf.",
+      "sourceHash": "17ecc3a2769bb5f73d0b23fc76206537e15cc5867f7533fc0e973b97001905ea",
+      "parts": ["Connect to Audiobookshelf."],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/routes/myBooks.ts",
+          "line": 535,
+          "kind": "authored-message-field",
+          "field": "message",
+          "expression": "'Connect to Audiobookshelf.'",
+          "captured": []
+        }
+      ]
+    },
+    {
       "key": "m17f4c647d60f3b5a4dda",
       "id": "utils.ApiMessage.m17f4c647d60f3b5a4dda",
       "source": "Selected Sonarr server does not match the requested quality tier.",
@@ -7511,7 +7538,7 @@
       "callsites": [
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 1458,
+          "line": 1474,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'metadataLocale must be a supported locale.'",
@@ -8204,7 +8231,7 @@
       "callsites": [
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 1495,
+          "line": 1511,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "`streamingSubscriptionProviderIds must contain at most ${MAX_STREAMING_SUBSCRIPTION_PROVIDERS} positive provider IDs.`",
@@ -8742,7 +8769,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 1529,
+          "line": 1545,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "`Unknown media category: ${key}.`",
@@ -9191,7 +9218,7 @@
       "callsites": [
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 1374,
+          "line": 1390,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'lumenPreferences.rows contains an unknown row.'",
@@ -10076,7 +10103,7 @@
       "callsites": [
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 2959,
+          "line": 2975,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "\"You do not have permission to modify this user's account.\"",
@@ -10084,7 +10111,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 2988,
+          "line": 3004,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "\"You do not have permission to modify this user's account.\"",
@@ -10092,7 +10119,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3177,
+          "line": 3193,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "\"You do not have permission to modify this user's account.\"",
@@ -10100,7 +10127,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3207,
+          "line": 3223,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "\"You do not have permission to modify this user's account.\"",
@@ -10786,6 +10813,25 @@
               "disposition": "opaque captured value; preserve verbatim"
             }
           ]
+        }
+      ]
+    },
+    {
+      "key": "m2408f49ad2f9883db441",
+      "id": "utils.ApiMessage.m2408f49ad2f9883db441",
+      "source": "Select an Audiobookshelf library.",
+      "defaultMessage": "Select an Audiobookshelf library.",
+      "sourceHash": "2408f49ad2f9883db441c4b45ec80b9efd925118cdf2bd09139d2570687f9c7e",
+      "parts": ["Select an Audiobookshelf library."],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/routes/myBooks.ts",
+          "line": 466,
+          "kind": "app-error-candidate",
+          "field": "message",
+          "expression": "'Select an Audiobookshelf library.'",
+          "captured": []
         }
       ]
     },
@@ -12150,7 +12196,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 1880,
+          "line": 1896,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Access denied.'",
@@ -12158,7 +12204,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 1919,
+          "line": 1935,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Access denied.'",
@@ -12166,7 +12212,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 2035,
+          "line": 2051,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Access denied.'",
@@ -12174,7 +12220,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 2338,
+          "line": 2354,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Access denied.'",
@@ -12182,7 +12228,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 2472,
+          "line": 2488,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Access denied.'",
@@ -12190,7 +12236,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 2582,
+          "line": 2598,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Access denied.'",
@@ -12198,7 +12244,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 2833,
+          "line": 2849,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Access denied.'",
@@ -12206,7 +12252,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3480,
+          "line": 3496,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Access denied.'",
@@ -12214,7 +12260,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3627,
+          "line": 3643,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Access denied.'",
@@ -12222,7 +12268,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3896,
+          "line": 3912,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Access denied.'",
@@ -12230,7 +12276,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3913,
+          "line": 3929,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "unauthorized\n          ? 'Access denied.'\n          : 'Book home sections could not be saved.'",
@@ -12238,7 +12284,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3951,
+          "line": 3967,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Access denied.'",
@@ -12246,7 +12292,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 4018,
+          "line": 4034,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Access denied.'",
@@ -13044,7 +13090,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 2994,
+          "line": 3010,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "e instanceof Error ? e.message : 'Unknown error'",
@@ -13052,7 +13098,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3120,
+          "line": 3136,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "e instanceof Error ? e.message : 'Unknown error'",
@@ -13060,7 +13106,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3213,
+          "line": 3229,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "e instanceof Error ? e.message : 'Unknown error'",
@@ -15237,7 +15283,7 @@
       "callsites": [
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 2899,
+          "line": 2915,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'This Plex account is registered under a different email address.'",
@@ -15354,7 +15400,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 2857,
+          "line": 2873,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Plex login is disabled'",
@@ -15362,7 +15408,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 2935,
+          "line": 2951,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Plex login is disabled'",
@@ -16732,6 +16778,25 @@
       ]
     },
     {
+      "key": "m358d3b580209b9785733",
+      "id": "utils.ApiMessage.m358d3b580209b9785733",
+      "source": "Audiobookshelf needs sign-in.",
+      "defaultMessage": "Audiobookshelf needs sign-in.",
+      "sourceHash": "358d3b580209b9785733bff444fbdac4b884f3a77446d312aa8c5ba2559a6265",
+      "parts": ["Audiobookshelf needs sign-in."],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/routes/myBooks.ts",
+          "line": 465,
+          "kind": "app-error-candidate",
+          "field": "message",
+          "expression": "'Audiobookshelf needs sign-in.'",
+          "captured": []
+        }
+      ]
+    },
+    {
       "key": "m359740ec89cd39911a83",
       "id": "utils.ApiMessage.m359740ec89cd39911a83",
       "source": "profiles cannot contain more than {value0} entries.",
@@ -16786,7 +16851,7 @@
       "callsites": [
         {
           "path": "server/routes/myBooks.ts",
-          "line": 125,
+          "line": 591,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Audiobookshelf could not complete sign-in.'",
@@ -17179,7 +17244,7 @@
       "callsites": [
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 1687,
+          "line": 1703,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "`notificationTypes.${key} must be valid.`",
@@ -19814,7 +19879,7 @@
       "callsites": [
         {
           "path": "server/api/bookorbit.ts",
-          "line": 492,
+          "line": 536,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'BookOrbit library exceeds the safe scan limit.'",
@@ -21548,6 +21613,25 @@
       ]
     },
     {
+      "key": "m462195754aad9bff353e",
+      "id": "utils.ApiMessage.m462195754aad9bff353e",
+      "source": "Bindery library page is outside the safe range.",
+      "defaultMessage": "Bindery library page is outside the safe range.",
+      "sourceHash": "462195754aad9bff353ee7abfcf9b5939fbb390ea1c889c04a7df8c77be136ae",
+      "parts": ["Bindery library page is outside the safe range."],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/api/bindery.ts",
+          "line": 691,
+          "kind": "app-error-candidate",
+          "field": "message",
+          "expression": "'Bindery library page is outside the safe range.'",
+          "captured": []
+        }
+      ]
+    },
+    {
       "key": "m46254b1452cb394b727c",
       "id": "utils.ApiMessage.m46254b1452cb394b727c",
       "source": "Search request must be an object.",
@@ -22595,7 +22679,7 @@
       "callsites": [
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 2696,
+          "line": 2712,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "\"You do not have permission to modify this user's password.\"",
@@ -22603,7 +22687,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 2746,
+          "line": 2762,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "\"You do not have permission to modify this user's password.\"",
@@ -22611,7 +22695,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 2778,
+          "line": 2794,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "\"You do not have permission to modify this user's password.\"",
@@ -24250,7 +24334,7 @@
       "callsites": [
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 1507,
+          "line": 1523,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'seasonRequestFirstEpisodeOnly must be a boolean.'",
@@ -24482,7 +24566,7 @@
       "callsites": [
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 4020,
+          "line": 4036,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to save maturity limits.'",
@@ -24670,7 +24754,7 @@
       "callsites": [
         {
           "path": "server/api/bookorbit.ts",
-          "line": 490,
+          "line": 534,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'BookOrbit library page is incomplete.'",
@@ -25366,7 +25450,7 @@
       "callsites": [
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3666,
+          "line": 3682,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Request body contains invalid fields.'",
@@ -25947,6 +26031,20 @@
               "disposition": "opaque captured value; preserve verbatim"
             }
           ]
+        },
+        {
+          "path": "server/api/bindery.ts",
+          "line": 681,
+          "kind": "app-error-candidate",
+          "field": "message",
+          "expression": "`Bindery service is not configured for ${serviceType}.`",
+          "captured": [
+            {
+              "name": "value0",
+              "expression": "serviceType",
+              "disposition": "opaque captured value; preserve verbatim"
+            }
+          ]
         }
       ]
     },
@@ -26227,6 +26325,14 @@
         {
           "path": "server/api/bindery.ts",
           "line": 637,
+          "kind": "app-error-candidate",
+          "field": "message",
+          "expression": "'Bindery returned an invalid library page.'",
+          "captured": []
+        },
+        {
+          "path": "server/api/bindery.ts",
+          "line": 711,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Bindery returned an invalid library page.'",
@@ -26656,7 +26762,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3783,
+          "line": 3799,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'You do not have permission to grant this level of access'",
@@ -27082,7 +27188,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 1522,
+          "line": 1538,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'enabledMediaCategories must be an object.'",
@@ -27411,7 +27517,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3057,
+          "line": 3073,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Media server returned an invalid user identity.'",
@@ -27556,6 +27662,25 @@
       ]
     },
     {
+      "key": "m58cc8783411fd5a1d0d8",
+      "id": "utils.ApiMessage.m58cc8783411fd5a1d0d8",
+      "source": "The selected book library could not complete this request.",
+      "defaultMessage": "The selected book library could not complete this request.",
+      "sourceHash": "58cc8783411fd5a1d0d814f0c574e3963fe2ec3c3e5c8557fb3796843b33628e",
+      "parts": ["The selected book library could not complete this request."],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/routes/myBooks.ts",
+          "line": 542,
+          "kind": "authored-message-field",
+          "field": "message",
+          "expression": "'The selected book library could not complete this request.'",
+          "captured": []
+        }
+      ]
+    },
+    {
       "key": "m58d3c977f18d617c1088",
       "id": "utils.ApiMessage.m58d3c977f18d617c1088",
       "source": "Series catalog not found.",
@@ -27629,7 +27754,7 @@
       "callsites": [
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 1548,
+          "line": 1564,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'showIndexerDetails must be a boolean or null.'",
@@ -28537,7 +28662,7 @@
       "callsites": [
         {
           "path": "server/routes/myBooks.ts",
-          "line": 37,
+          "line": 72,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Connect to Audiobookshelf again.'",
@@ -31442,7 +31567,7 @@
       "callsites": [
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 2888,
+          "line": 2904,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'This Plex account is already linked to a Seerr user'",
@@ -31450,7 +31575,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 2918,
+          "line": 2934,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'This Plex account is already linked to a Seerr user'",
@@ -32677,7 +32802,7 @@
       "callsites": [
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 1327,
+          "line": 1328,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'lumenPreferences contains an unsupported preference.'",
@@ -33378,7 +33503,7 @@
       "callsites": [
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 1788,
+          "line": 1804,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'Password must be at least 8 characters.'",
@@ -34502,7 +34627,7 @@
       "callsites": [
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 1380,
+          "line": 1396,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "`lumenPreferences.rows.${row} must be a boolean.`",
@@ -36683,7 +36808,7 @@
       "callsites": [
         {
           "path": "server/routes/myBooks.ts",
-          "line": 122,
+          "line": 588,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Audiobookshelf declined this sign-in.'",
@@ -37195,7 +37320,15 @@
       "callsites": [
         {
           "path": "server/api/bookorbit.ts",
-          "line": 479,
+          "line": 439,
+          "kind": "app-error-candidate",
+          "field": "message",
+          "expression": "'BookOrbit library page is invalid or exceeds the scan limit.'",
+          "captured": []
+        },
+        {
+          "path": "server/api/bookorbit.ts",
+          "line": 523,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'BookOrbit library page is invalid or exceeds the scan limit.'",
@@ -37836,7 +37969,7 @@
       "callsites": [
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3686,
+          "line": 3702,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'contentRestricted is invalid.'",
@@ -37883,6 +38016,25 @@
       ]
     },
     {
+      "key": "m7b12cad05a4a5d1bde89",
+      "id": "utils.ApiMessage.m7b12cad05a4a5d1bde89",
+      "source": "BookOrbit library page is outside the safe range.",
+      "defaultMessage": "BookOrbit library page is outside the safe range.",
+      "sourceHash": "7b12cad05a4a5d1bde8946b7e57335b1601c42db1d18c518a5fc5296188c9916",
+      "parts": ["BookOrbit library page is outside the safe range."],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/api/bookorbit.ts",
+          "line": 423,
+          "kind": "app-error-candidate",
+          "field": "message",
+          "expression": "'BookOrbit library page is outside the safe range.'",
+          "captured": []
+        }
+      ]
+    },
+    {
       "key": "m7b485c85571cf60cc007",
       "id": "utils.ApiMessage.m7b485c85571cf60cc007",
       "source": "Books by author: {value0}",
@@ -37918,7 +38070,7 @@
       "callsites": [
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 2108,
+          "line": 2124,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "\"You do not have permission to modify this user's email.\"",
@@ -38188,7 +38340,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3379,
+          "line": 3395,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Quick Connect is only supported by Jellyfin.'",
@@ -38716,7 +38868,7 @@
       "callsites": [
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 1366,
+          "line": 1382,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'lumenPreferences.rows must be an object.'",
@@ -40058,7 +40210,7 @@
       "callsites": [
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 2973,
+          "line": 2989,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User does not have a local password or other linked account.'",
@@ -40066,7 +40218,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3191,
+          "line": 3207,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User does not have a local password or other linked account.'",
@@ -40074,7 +40226,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3325,
+          "line": 3341,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User does not have a local password or other linked account.'",
@@ -40477,7 +40629,7 @@
       "callsites": [
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3217,
+          "line": 3233,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Failed to unlink Jellyfin/Emby account.'",
@@ -40888,7 +41040,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3362,
+          "line": 3378,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Invalid secret format'",
@@ -42654,7 +42806,7 @@
       "callsites": [
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 1355,
+          "line": 1356,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'lumenPreferences.musicPlayer must be aurral, plex, or shelf.'",
@@ -42919,7 +43071,7 @@
       "callsites": [
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3913,
+          "line": 3929,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "unauthorized\n          ? 'Access denied.'\n          : 'Book home sections could not be saved.'",
@@ -43440,7 +43592,7 @@
       "callsites": [
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3028,
+          "line": 3044,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Jellyfin/Emby login is disabled'",
@@ -43448,7 +43600,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3153,
+          "line": 3169,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Jellyfin/Emby login is disabled'",
@@ -43456,7 +43608,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3373,
+          "line": 3389,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Jellyfin/Emby login is disabled'",
@@ -43748,7 +43900,7 @@
       "callsites": [
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3953,
+          "line": 3969,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to read maturity limits.'",
@@ -44617,7 +44769,15 @@
       "callsites": [
         {
           "path": "server/api/bookorbit.ts",
-          "line": 484,
+          "line": 447,
+          "kind": "app-error-candidate",
+          "field": "message",
+          "expression": "'BookOrbit repeated a library book.'",
+          "captured": []
+        },
+        {
+          "path": "server/api/bookorbit.ts",
+          "line": 528,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'BookOrbit repeated a library book.'",
@@ -45700,7 +45860,7 @@
       "callsites": [
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 2966,
+          "line": 2982,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Cannot unlink media server accounts for the primary administrator.'",
@@ -45708,7 +45868,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3184,
+          "line": 3200,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Cannot unlink media server accounts for the primary administrator.'",
@@ -46976,7 +47136,7 @@
       "callsites": [
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 1334,
+          "line": 1335,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "`lumenPreferences.${key} must be a boolean.`",
@@ -47933,7 +48093,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3678,
+          "line": 3694,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'permissions is invalid.'",
@@ -48440,7 +48600,7 @@
       "callsites": [
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 2801,
+          "line": 2817,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Current password is invalid.'",
@@ -50011,7 +50171,7 @@
       "callsites": [
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 2825,
+          "line": 2841,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Password changed during request. Try again.'",
@@ -50304,7 +50464,7 @@
       "callsites": [
         {
           "path": "server/routes/myBooks.ts",
-          "line": 39,
+          "line": 74,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Audiobookshelf content is unavailable.'",
@@ -50754,6 +50914,27 @@
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Each season mapping must contain two season numbers.'",
+          "captured": []
+        }
+      ]
+    },
+    {
+      "key": "maa9be0129434e993ae55",
+      "id": "utils.ApiMessage.maa9be0129434e993ae55",
+      "source": "lumenPreferences.bookLibrarySource must be auto, audiobookshelf, or a configured book service ID.",
+      "defaultMessage": "lumenPreferences.bookLibrarySource must be auto, audiobookshelf, or a configured book service ID.",
+      "sourceHash": "aa9be0129434e993ae551698ba40c91ab2591775b11152a925b9b94f2a8d816e",
+      "parts": [
+        "lumenPreferences.bookLibrarySource must be auto, audiobookshelf, or a configured book service ID."
+      ],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/routes/user/usersettings.ts",
+          "line": 1373,
+          "kind": "authored-message-field",
+          "field": "error",
+          "expression": "'lumenPreferences.bookLibrarySource must be auto, audiobookshelf, or a configured book service ID.'",
           "captured": []
         }
       ]
@@ -53229,7 +53410,7 @@
       "callsites": [
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3824,
+          "line": 3840,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Book home sections could not be loaded.'",
@@ -53399,7 +53580,7 @@
       "callsites": [
         {
           "path": "server/routes/myBooks.ts",
-          "line": 69,
+          "line": 360,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'A browser session is required.'",
@@ -59021,7 +59202,7 @@
       "callsites": [
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 1342,
+          "line": 1343,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'lumenPreferences.theme must be dark, light, or system.'",
@@ -60106,7 +60287,7 @@
       "callsites": [
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 2091,
+          "line": 2107,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Only user managers can change indexer detail visibility.'",
@@ -60249,7 +60430,7 @@
       "callsites": [
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 1895,
+          "line": 1911,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "error instanceof Error\n          ? error.message\n          : 'Unable to read language preferences.'",
@@ -62218,7 +62399,7 @@
       "callsites": [
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3087,
+          "line": 3103,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'The specified account is already linked to a Seerr user'",
@@ -62226,7 +62407,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3130,
+          "line": 3146,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'The specified account is already linked to a Seerr user'",
@@ -62234,7 +62415,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3394,
+          "line": 3410,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'The specified account is already linked to a Seerr user'",
@@ -63814,7 +63995,7 @@
       "callsites": [
         {
           "path": "server/routes/myBooks.ts",
-          "line": 105,
+          "line": 571,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Enter your Audiobookshelf username and password.'",
@@ -64624,7 +64805,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 2310,
+          "line": 2326,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Invalid detail media type.'",
@@ -64632,7 +64813,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 2364,
+          "line": 2380,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Invalid detail media type.'",
@@ -64752,7 +64933,7 @@
       "callsites": [
         {
           "path": "server/lib/musicProviders/lidarr.ts",
-          "line": 682,
+          "line": 730,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Lidarr needs an artist id and a root folder to follow.'",
@@ -65768,7 +65949,7 @@
       "callsites": [
         {
           "path": "server/routes/myBooks.ts",
-          "line": 42,
+          "line": 77,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Audiobookshelf could not complete this request.'",
@@ -68608,7 +68789,7 @@
       "callsites": [
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 2882,
+          "line": 2898,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Media server configuration changed.'",
@@ -68616,7 +68797,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3078,
+          "line": 3094,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Media server configuration changed.'",
@@ -68624,7 +68805,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3098,
+          "line": 3114,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Media server configuration changed.'",
@@ -68822,7 +69003,7 @@
       "callsites": [
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3851,
+          "line": 3867,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Choose a valid book home layout.'",
@@ -68830,7 +69011,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3870,
+          "line": 3886,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Choose a valid book home layout.'",
@@ -68838,7 +69019,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3881,
+          "line": 3897,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Choose a valid book home layout.'",
@@ -70241,7 +70422,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 1533,
+          "line": 1549,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "`enabledMediaCategories.${key} must be a boolean.`",
@@ -70598,7 +70779,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3777,
+          "line": 3793,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'You do not have permission to modify this user'",
@@ -70606,7 +70787,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3800,
+          "line": 3816,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'You do not have permission to modify this user'",
@@ -71447,7 +71628,7 @@
       "callsites": [
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 1591,
+          "line": 1607,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "`${fieldName} must be a valid non-negative integer.`",
@@ -72438,7 +72619,7 @@
       "callsites": [
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 1465,
+          "line": 1481,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'formatRegion must be a supported region code.'",
@@ -73125,7 +73306,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 1869,
+          "line": 1885,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User not found.'",
@@ -73133,7 +73314,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 1887,
+          "line": 1903,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User not found.'",
@@ -73141,7 +73322,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 1908,
+          "line": 1924,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User not found.'",
@@ -73149,7 +73330,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 1927,
+          "line": 1943,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User not found.'",
@@ -73157,7 +73338,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 1948,
+          "line": 1964,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User not found.'",
@@ -73165,7 +73346,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 1961,
+          "line": 1977,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User not found.'",
@@ -73173,7 +73354,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 2059,
+          "line": 2075,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User not found.'",
@@ -73181,7 +73362,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 2073,
+          "line": 2089,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User not found.'",
@@ -73189,7 +73370,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 2316,
+          "line": 2332,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User not found.'",
@@ -73197,7 +73378,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 2326,
+          "line": 2342,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User not found.'",
@@ -73205,7 +73386,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 2373,
+          "line": 2389,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User not found.'",
@@ -73213,7 +73394,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 2383,
+          "line": 2399,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User not found.'",
@@ -73221,7 +73402,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 2449,
+          "line": 2465,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User not found.'",
@@ -73229,7 +73410,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 2462,
+          "line": 2478,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User not found.'",
@@ -73237,7 +73418,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 2494,
+          "line": 2510,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User not found.'",
@@ -73245,7 +73426,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 2507,
+          "line": 2523,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User not found.'",
@@ -73253,7 +73434,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 2559,
+          "line": 2575,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User not found.'",
@@ -73261,7 +73442,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 2572,
+          "line": 2588,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User not found.'",
@@ -73269,7 +73450,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 2604,
+          "line": 2620,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User not found.'",
@@ -73277,7 +73458,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 2617,
+          "line": 2633,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User not found.'",
@@ -73285,7 +73466,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 2672,
+          "line": 2688,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User not found.'",
@@ -73293,7 +73474,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 2686,
+          "line": 2702,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User not found.'",
@@ -73301,7 +73482,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 2725,
+          "line": 2741,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User not found.'",
@@ -73309,7 +73490,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 2739,
+          "line": 2755,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User not found.'",
@@ -73317,7 +73498,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 2940,
+          "line": 2956,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User not found.'",
@@ -73325,7 +73506,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 2953,
+          "line": 2969,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User not found.'",
@@ -73333,7 +73514,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3158,
+          "line": 3174,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User not found.'",
@@ -73341,7 +73522,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3171,
+          "line": 3187,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User not found.'",
@@ -73349,7 +73530,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3434,
+          "line": 3450,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User not found.'",
@@ -73357,7 +73538,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3447,
+          "line": 3463,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User not found.'",
@@ -73365,7 +73546,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3503,
+          "line": 3519,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User not found.'",
@@ -73373,7 +73554,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3516,
+          "line": 3532,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User not found.'",
@@ -73381,7 +73562,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3602,
+          "line": 3618,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User not found.'",
@@ -73389,7 +73570,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3615,
+          "line": 3631,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User not found.'",
@@ -73397,7 +73578,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3725,
+          "line": 3741,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User not found.'",
@@ -73405,7 +73586,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3772,
+          "line": 3788,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User not found.'",
@@ -73413,7 +73594,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3813,
+          "line": 3829,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User not found.'",
@@ -73421,7 +73602,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3816,
+          "line": 3832,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User not found.'",
@@ -73429,7 +73610,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3835,
+          "line": 3851,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User not found.'",
@@ -73437,7 +73618,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3900,
+          "line": 3916,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User not found.'",
@@ -73445,7 +73626,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3927,
+          "line": 3943,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User not found.'",
@@ -73453,7 +73634,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3941,
+          "line": 3957,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User not found.'",
@@ -73461,7 +73642,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3973,
+          "line": 3989,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User not found.'",
@@ -73469,7 +73650,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3988,
+          "line": 4004,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User not found.'",
@@ -73823,7 +74004,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 1451,
+          "line": 1467,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'locale must be a supported locale.'",
@@ -74218,7 +74399,7 @@
       "callsites": [
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 1660,
+          "line": 1676,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'notificationTypes must be an object.'",
@@ -74920,7 +75101,7 @@
       "callsites": [
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 2998,
+          "line": 3014,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Failed to unlink Plex account.'",
@@ -75909,7 +76090,7 @@
       "callsites": [
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3697,
+          "line": 3713,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'requestServices is invalid.'",
@@ -75917,7 +76098,7 @@
         },
         {
           "path": "server/routes/user/usersettings.ts",
-          "line": 3717,
+          "line": 3733,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'requestServices is invalid.'",
@@ -83936,7 +84117,7 @@
     },
     {
       "path": "server/lib/musicProviders/lidarr.ts",
-      "line": 646,
+      "line": 694,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "{\n      inLibrary: Boolean(artist),\n      // following = new releases are fetched as they come out\n      following: Boolean(\n        artist?.monitored && (artist.monitorNewItems ?? 'all') === 'all'\n      ),\n    }",
@@ -83945,7 +84126,7 @@
     },
     {
       "path": "server/lib/musicProviders/lidarr.ts",
-      "line": 659,
+      "line": 707,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "LidarrMusicProvider.followStatus(await this.findArtist(mbid, true))",
@@ -83954,7 +84135,7 @@
     },
     {
       "path": "server/lib/musicProviders/lidarr.ts",
-      "line": 722,
+      "line": 770,
       "kind": "authored-message-variable",
       "field": "reason",
       "expression": "[\n        text(record.errorMessage, 300),\n        ...(record.statusMessages ?? []).flatMap((message) =>\n          (message.messages ?? []).map((line) => text(line, 200))\n        ),\n      ]\n        .filter(Boolean)\n        .join('; ')",
@@ -83963,7 +84144,7 @@
     },
     {
       "path": "server/lib/musicProviders/lidarr.ts",
-      "line": 1176,
+      "line": 1224,
       "kind": "authored-message-field",
       "field": "because",
       "expression": "seed.artistName",
@@ -92828,7 +93009,7 @@
     },
     {
       "path": "server/routes/myBooks.ts",
-      "line": 32,
+      "line": 67,
       "kind": "authored-message-variable",
       "field": "libraryError",
       "expression": "(error: unknown) => {\n  const upstream = axios.isAxiosError(error)\n    ? error.response?.status\n    : undefined;\n  if (upstream === 401)\n    return { status: 401, message: 'Connect to Audiobookshelf again.' };\n  if (upstream === 403 || upstream === 404)\n    return { status: 404, message: 'Audiobookshelf content is unavailable.' };\n  return {\n    status: 502,\n    message: 'Audiobookshelf could not complete this request.',\n  };\n}",
@@ -92837,7 +93018,7 @@
     },
     {
       "path": "server/routes/myBooks.ts",
-      "line": 37,
+      "line": 72,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "{ status: 401, message: 'Connect to Audiobookshelf again.' }",
@@ -92846,7 +93027,7 @@
     },
     {
       "path": "server/routes/myBooks.ts",
-      "line": 39,
+      "line": 74,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "{ status: 404, message: 'Audiobookshelf content is unavailable.' }",
@@ -92855,10 +93036,19 @@
     },
     {
       "path": "server/routes/myBooks.ts",
-      "line": 40,
+      "line": 75,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "{\n    status: 502,\n    message: 'Audiobookshelf could not complete this request.',\n  }",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/routes/myBooks.ts",
+      "line": 540,
+      "kind": "authored-message-field",
+      "field": "message",
+      "expression": "error.message",
       "source": "{value0}",
       "reason": "dynamic/provider/user value"
     },
@@ -100712,7 +100902,7 @@
     },
     {
       "path": "server/routes/user/usersettings.ts",
-      "line": 1895,
+      "line": 1911,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "error instanceof Error\n          ? error.message\n          : 'Unable to read language preferences.'",
@@ -100721,7 +100911,7 @@
     },
     {
       "path": "server/routes/user/usersettings.ts",
-      "line": 2037,
+      "line": 2053,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e.message",
@@ -100730,7 +100920,7 @@
     },
     {
       "path": "server/routes/user/usersettings.ts",
-      "line": 2051,
+      "line": 2067,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedBody.error",
@@ -100739,7 +100929,7 @@
     },
     {
       "path": "server/routes/user/usersettings.ts",
-      "line": 2122,
+      "line": 2138,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "400",
@@ -100748,7 +100938,7 @@
     },
     {
       "path": "server/routes/user/usersettings.ts",
-      "line": 2292,
+      "line": 2308,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e.errorCode",
@@ -100757,7 +100947,7 @@
     },
     {
       "path": "server/routes/user/usersettings.ts",
-      "line": 2295,
+      "line": 2311,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e.message",
@@ -100766,7 +100956,7 @@
     },
     {
       "path": "server/routes/user/usersettings.ts",
-      "line": 2340,
+      "line": 2356,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e.message",
@@ -100775,7 +100965,7 @@
     },
     {
       "path": "server/routes/user/usersettings.ts",
-      "line": 2367,
+      "line": 2383,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedBody.error",
@@ -100784,7 +100974,7 @@
     },
     {
       "path": "server/routes/user/usersettings.ts",
-      "line": 2435,
+      "line": 2451,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e.message",
@@ -100793,7 +100983,7 @@
     },
     {
       "path": "server/routes/user/usersettings.ts",
-      "line": 2474,
+      "line": 2490,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e.message",
@@ -100802,7 +100992,7 @@
     },
     {
       "path": "server/routes/user/usersettings.ts",
-      "line": 2488,
+      "line": 2504,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedBody.error",
@@ -100811,7 +101001,7 @@
     },
     {
       "path": "server/routes/user/usersettings.ts",
-      "line": 2546,
+      "line": 2562,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e.message",
@@ -100820,7 +101010,7 @@
     },
     {
       "path": "server/routes/user/usersettings.ts",
-      "line": 2584,
+      "line": 2600,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e.message",
@@ -100829,7 +101019,7 @@
     },
     {
       "path": "server/routes/user/usersettings.ts",
-      "line": 2598,
+      "line": 2614,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedBody.error",
@@ -100838,7 +101028,7 @@
     },
     {
       "path": "server/routes/user/usersettings.ts",
-      "line": 2659,
+      "line": 2675,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e.message",
@@ -100847,7 +101037,7 @@
     },
     {
       "path": "server/routes/user/usersettings.ts",
-      "line": 2699,
+      "line": 2715,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e.message",
@@ -100856,7 +101046,7 @@
     },
     {
       "path": "server/routes/user/usersettings.ts",
-      "line": 2717,
+      "line": 2733,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedBody.error",
@@ -100865,7 +101055,7 @@
     },
     {
       "path": "server/routes/user/usersettings.ts",
-      "line": 2835,
+      "line": 2851,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e.message",
@@ -100874,7 +101064,7 @@
     },
     {
       "path": "server/routes/user/usersettings.ts",
-      "line": 2849,
+      "line": 2865,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedBody.error",
@@ -100883,7 +101073,7 @@
     },
     {
       "path": "server/routes/user/usersettings.ts",
-      "line": 2868,
+      "line": 2884,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedAccount.error",
@@ -100892,7 +101082,7 @@
     },
     {
       "path": "server/routes/user/usersettings.ts",
-      "line": 2994,
+      "line": 3010,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "e instanceof Error ? e.message : 'Unknown error'",
@@ -100901,7 +101091,7 @@
     },
     {
       "path": "server/routes/user/usersettings.ts",
-      "line": 3013,
+      "line": 3029,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedBody.error",
@@ -100910,7 +101100,7 @@
     },
     {
       "path": "server/routes/user/usersettings.ts",
-      "line": 3120,
+      "line": 3136,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "e instanceof Error ? e.message : 'Unknown error'",
@@ -100919,7 +101109,7 @@
     },
     {
       "path": "server/routes/user/usersettings.ts",
-      "line": 3213,
+      "line": 3229,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "e instanceof Error ? e.message : 'Unknown error'",
@@ -100928,7 +101118,7 @@
     },
     {
       "path": "server/routes/user/usersettings.ts",
-      "line": 3415,
+      "line": 3431,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "e",
@@ -100937,7 +101127,7 @@
     },
     {
       "path": "server/routes/user/usersettings.ts",
-      "line": 3482,
+      "line": 3498,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e.message",
@@ -100946,7 +101136,7 @@
     },
     {
       "path": "server/routes/user/usersettings.ts",
-      "line": 3495,
+      "line": 3511,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedBody.error",
@@ -100955,7 +101145,7 @@
     },
     {
       "path": "server/routes/user/usersettings.ts",
-      "line": 3581,
+      "line": 3597,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e.message",
@@ -100964,7 +101154,7 @@
     },
     {
       "path": "server/routes/user/usersettings.ts",
-      "line": 3629,
+      "line": 3645,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e.message",
@@ -100973,7 +101163,7 @@
     },
     {
       "path": "server/routes/user/usersettings.ts",
-      "line": 3653,
+      "line": 3669,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedBody.error",
@@ -100982,7 +101172,7 @@
     },
     {
       "path": "server/routes/user/usersettings.ts",
-      "line": 3803,
+      "line": 3819,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e.message",
@@ -100991,7 +101181,7 @@
     },
     {
       "path": "server/routes/user/usersettings.ts",
-      "line": 3968,
+      "line": 3984,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedBody.error",

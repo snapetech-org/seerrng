@@ -302,6 +302,32 @@ describe('BinderyAPI', () => {
     }
   });
 
+  it('reads one bounded imported-format page with the requested offset', async () => {
+    const recorded = (await fixture('library-page-first.json')) as {
+      items: Record<string, unknown>[];
+    };
+    await withBinderyServer(
+      (request, response) => {
+        const url = new URL(request.url ?? '/', 'http://localhost');
+        writeJson(response, 200, {
+          items: recorded.items.slice(0, 1),
+          total: 100,
+          limit: Number(url.searchParams.get('limit')),
+          offset: Number(url.searchParams.get('offset')),
+        });
+      },
+      async (port) => {
+        const page = await new BinderyAPI(
+          makeSettings(port)
+        ).getImportedBooksPage('ebook', 48, 48);
+        assert.equal(page.offset, 48);
+        assert.equal(page.limit, 48);
+        assert.equal(page.total, 100);
+        assert.equal(page.items.length, 1);
+      }
+    );
+  });
+
   it('scans a 30,000-book catalog with distinct rows across all pages', async () => {
     const page = (await fixture('library-page-first.json')) as {
       items: Record<string, unknown>[];

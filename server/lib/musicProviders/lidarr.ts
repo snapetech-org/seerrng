@@ -48,11 +48,12 @@ import {
 } from '@server/lib/externalIds';
 import { musicMatchKey } from '@server/lib/musicSearch';
 import type { LidarrSettings } from '@server/lib/settings';
-import { createSafeHttpRequestOptions } from '@server/utils/security';
 import { mapWithConcurrency } from '@server/utils/concurrency';
+import { createSafeHttpRequestOptions } from '@server/utils/security';
 import axios from 'axios';
 
 const LIBRARY_CACHE_TTL_SECONDS = 60;
+const LIBRARY_ALBUM_REQUEST_CONCURRENCY = 8;
 const LOOKUP_CACHE_TTL_SECONDS = 600;
 const MAX_LOOKUP_RESULTS = 50;
 const MAX_ARTWORK_BYTES = 10 * 1024 * 1024;
@@ -223,8 +224,10 @@ class LidarrMusicApi extends LidarrAPI {
     const ownedArtists = artists.filter(
       (artist) => (artist.statistics?.trackFileCount ?? 0) > 0
     );
-    const albums = await mapWithConcurrency(ownedArtists, 4, (artist) =>
-      this.getAlbumsByArtist(artist.id, LIBRARY_CACHE_TTL_SECONDS)
+    const albums = await mapWithConcurrency(
+      ownedArtists,
+      LIBRARY_ALBUM_REQUEST_CONCURRENCY,
+      (artist) => this.getAlbumsByArtist(artist.id, LIBRARY_CACHE_TTL_SECONDS)
     );
     const unique = new Map<number, LidarrAlbum>();
     for (const album of albums.flat()) unique.set(album.id, album);
@@ -337,8 +340,14 @@ export class LidarrMusicProvider {
   private readonly api: LidarrMusicApi;
   private readonly deezer = new DeezerAPI();
   private readonly listenbrainz = new ListenBrainzAPI();
+  private libraryArtistsSnapshot?: {
+    expiresAt: number;
+    value: LidarrArtistRecord[];
+  };
+  private libraryArtistsLoad?: Promise<LidarrArtistRecord[]>;
   private librarySnapshot?: { expiresAt: number; value: LidarrLibrarySnapshot };
   private libraryLoad?: Promise<LidarrLibrarySnapshot>;
+  private libraryGeneration = 0;
 
   constructor(private readonly settings: LidarrSettings) {
     this.api = new LidarrMusicApi({
@@ -349,8 +358,43 @@ export class LidarrMusicProvider {
 
   // --- library ---------------------------------------------------------------
 
+  private invalidateLibrary(): void {
+    this.libraryGeneration += 1;
+    this.libraryArtistsSnapshot = undefined;
+    this.libraryArtistsLoad = undefined;
+    this.librarySnapshot = undefined;
+    this.libraryLoad = undefined;
+  }
+
+  private async libraryArtists(): Promise<LidarrArtistRecord[]> {
+    const now = Date.now();
+    if (
+      this.libraryArtistsSnapshot &&
+      this.libraryArtistsSnapshot.expiresAt > now
+    ) {
+      return this.libraryArtistsSnapshot.value;
+    }
+    if (this.libraryArtistsLoad) return this.libraryArtistsLoad;
+
+    const generation = this.libraryGeneration;
+    const load = this.api.getArtists();
+    this.libraryArtistsLoad = load;
+    try {
+      const artists = await load;
+      if (generation === this.libraryGeneration) {
+        this.libraryArtistsSnapshot = {
+          value: artists,
+          expiresAt: Date.now() + LIBRARY_CACHE_TTL_SECONDS * 1000,
+        };
+      }
+      return artists;
+    } finally {
+      if (this.libraryArtistsLoad === load) this.libraryArtistsLoad = undefined;
+    }
+  }
+
   private async loadLibrary(): Promise<LidarrLibrarySnapshot> {
-    const artists = await this.api.getArtists();
+    const artists = await this.libraryArtists();
     const albums = await this.api.getLibraryAlbums(artists);
     const artistNames = new Map(
       artists.map((artist) => [artist.id, artist.artistName])
@@ -379,14 +423,17 @@ export class LidarrMusicProvider {
     }
     if (this.libraryLoad) return this.libraryLoad;
 
+    const generation = this.libraryGeneration;
     const load = this.loadLibrary();
     this.libraryLoad = load;
     try {
       const value = await load;
-      this.librarySnapshot = {
-        value,
-        expiresAt: Date.now() + LIBRARY_CACHE_TTL_SECONDS * 1000,
-      };
+      if (generation === this.libraryGeneration) {
+        this.librarySnapshot = {
+          value,
+          expiresAt: Date.now() + LIBRARY_CACHE_TTL_SECONDS * 1000,
+        };
+      }
       return value;
     } finally {
       if (this.libraryLoad === load) this.libraryLoad = undefined;
@@ -433,10 +480,10 @@ export class LidarrMusicProvider {
     pageSize = 30,
     query?: string
   ): Promise<AurralLibraryPage> {
-    const { artists, albums, artistNames } = await this.library();
     const filter = query ? musicMatchKey(query) : '';
     const start = (Math.max(1, page) - 1) * pageSize;
     if (kind === 'artists') {
+      const artists = await this.libraryArtists();
       const matching = artists
         .filter((artist) => (artist.statistics?.trackFileCount ?? 0) > 0)
         .filter(
@@ -467,6 +514,7 @@ export class LidarrMusicProvider {
         items,
       };
     }
+    const { albums, artistNames } = await this.library();
     const matching = albums
       .filter((album) => albumState(album) !== null)
       .filter((album) => {
@@ -673,7 +721,7 @@ export class LidarrMusicProvider {
         monitored: follow ? true : artist.monitored,
         monitorNewItems: follow ? 'all' : 'none',
       });
-      this.librarySnapshot = undefined;
+      this.invalidateLibrary();
       return LidarrMusicProvider.followStatus(updated);
     }
     if (!follow) return { inLibrary: false, following: false };
@@ -694,7 +742,7 @@ export class LidarrMusicProvider {
       // unmonitored); nothing already out is fetched by following
       addOptions: { monitor: 'future', searchForMissingAlbums: false },
     });
-    this.librarySnapshot = undefined;
+    this.invalidateLibrary();
     return LidarrMusicProvider.followStatus(added);
   }
 

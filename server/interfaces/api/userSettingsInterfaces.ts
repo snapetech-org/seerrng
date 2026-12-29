@@ -84,6 +84,8 @@ export interface UserLumenPreferences {
   theme?: 'dark' | 'light' | 'system';
   musicPlayer?: 'aurral' | 'plex' | 'shelf';
   musicPreviews?: boolean;
+  /** Preferred My Books source; other configured services can cover unsupported formats. */
+  bookLibrarySource?: string;
 }
 
 export type TvSeasonWatchGateStatus =

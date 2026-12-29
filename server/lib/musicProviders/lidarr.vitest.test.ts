@@ -108,7 +108,7 @@ const albumRecord = (
 type GetMock = (
   endpoint: string,
   config?: { params?: Record<string, unknown> }
-) => unknown;
+) => unknown | Promise<unknown>;
 
 const mockLidarr = (routes: GetMock) =>
   vi
@@ -207,6 +207,72 @@ describe('LidarrMusicProvider', () => {
     expect(albums.total).toBe(2);
     expect(artists.total).toBe(1);
     expect(get).toHaveBeenCalledTimes(2);
+  });
+
+  it('loads artists without fetching every artist album list', async () => {
+    const get = mockLidarr((endpoint) => {
+      if (endpoint === '/artist') return [artistRecord()];
+      throw new Error(`Unexpected album request: ${endpoint}`);
+    });
+    const provider = new LidarrMusicProvider(lidarrSettings());
+
+    const artists = await provider.getLibraryPage('artists', 'artist', 1, 10);
+
+    expect(artists.items).toMatchObject([
+      { name: 'Radiohead', trackCount: 15 },
+    ]);
+    expect(get).toHaveBeenCalledOnce();
+  });
+
+  it('refreshes cached library artists after following a new artist', async () => {
+    let artists: Record<string, unknown>[] = [];
+    mockLidarr((endpoint) => (endpoint === '/artist' ? artists : undefined));
+    vi.spyOn(
+      LidarrAPI.prototype as unknown as {
+        post: (endpoint: string, body: unknown) => Promise<unknown>;
+      },
+      'post'
+    ).mockImplementation(async (_endpoint, body) => {
+      const added = artistRecord({
+        id: 11,
+        ...(body as Record<string, unknown>),
+      });
+      artists = [added];
+      return added;
+    });
+    const provider = new LidarrMusicProvider(lidarrSettings());
+
+    expect((await provider.getLibraryPage('artists')).total).toBe(0);
+    await provider.setArtistFollowing(ARTIST, 'Radiohead', true);
+
+    const refreshed = await provider.getLibraryPage('artists');
+    expect(refreshed.items).toMatchObject([
+      { name: 'Radiohead', mbid: ARTIST },
+    ]);
+  });
+
+  it('keeps large library album loading bounded at eight concurrent reads', async () => {
+    let activeAlbumReads = 0;
+    let maximumAlbumReads = 0;
+    mockLidarr(async (endpoint) => {
+      if (endpoint === '/artist')
+        return Array.from({ length: 24 }, (_, index) =>
+          artistRecord({ id: index + 1, artistName: `Artist ${index + 1}` })
+        );
+      if (endpoint === '/album') {
+        activeAlbumReads += 1;
+        maximumAlbumReads = Math.max(maximumAlbumReads, activeAlbumReads);
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        activeAlbumReads -= 1;
+        return [];
+      }
+      throw new Error(`Unexpected Lidarr request: ${endpoint}`);
+    });
+    const provider = new LidarrMusicProvider(lidarrSettings());
+
+    await provider.getLibraryPage('albums', 'newest', 1, 10);
+
+    expect(maximumAlbumReads).toBe(8);
   });
 
   it('does not request album details for artists with no local files', async () => {

@@ -1377,6 +1377,23 @@ test('My Books connects a personal account and displays unmatched imports', asyn
   await page.route('**/api/v1/my-books/**', async (route) => {
     const req = route.request();
     const path = new URL(req.url()).pathname;
+    if (path.endsWith('/sources'))
+      return route.fulfill({
+        json: {
+          sources: [
+            {
+              id: 'audiobookshelf',
+              name: 'Audiobookshelf',
+              formats: ['ebook', 'audiobook'],
+              isDefault: false,
+              connected,
+            },
+          ],
+          preferredSourceId: 'auto',
+          defaultSourceId: 'audiobookshelf',
+        },
+      });
+    if (path.endsWith('/source')) return route.fulfill({ status: 204 });
     if (path.endsWith('/connection')) {
       if (req.method() === 'POST') {
         expect(req.postDataJSON()).toEqual({
@@ -1448,6 +1465,99 @@ test('My Books connects a personal account and displays unmatched imports', asyn
   await expect(page.getByText('Personal Import', { exact: true })).toHaveCount(
     0
   );
+});
+
+test('My Books saves a per-user source and falls back for unsupported formats', async ({
+  page,
+}, info) => {
+  await fixtures(page, { permissions: 32 });
+  let preferred = 'auto';
+  await page.route('**/api/v1/my-books/**', async (route) => {
+    const req = route.request();
+    const path = new URL(req.url()).pathname;
+    if (path.endsWith('/sources') && req.method() === 'GET')
+      return route.fulfill({
+        json: {
+          sources: [
+            {
+              id: 'service:7',
+              name: 'BookOrbit',
+              formats: ['ebook'],
+              isDefault: true,
+              connected: true,
+            },
+            {
+              id: 'service:8',
+              name: 'Bindery',
+              formats: ['audiobook'],
+              isDefault: false,
+              connected: true,
+            },
+          ],
+          preferredSourceId: preferred,
+          defaultSourceId: 'service:7',
+        },
+      });
+    if (path.endsWith('/source') && req.method() === 'PUT') {
+      preferred = req.postDataJSON().sourceId;
+      return route.fulfill({ status: 204 });
+    }
+    if (path.endsWith('/connection'))
+      return route.fulfill({ json: { configured: false, connected: false } });
+    if (path.includes('/sources/'))
+      return route.fulfill({
+        json: {
+          items: [
+            {
+              id: 'ebook-7',
+              sourceId: 'service:7',
+              title: 'BookOrbit Ebook',
+              author: 'Ebook Author',
+              ebook: true,
+              audio: false,
+            },
+            {
+              id: 'audio-8',
+              sourceId: 'service:8',
+              title: 'Bindery Audiobook',
+              author: 'Audio Author',
+              ebook: false,
+              audio: true,
+            },
+          ],
+          hasMore: false,
+          resolvedSources: [
+            { format: 'ebook', sourceId: 'service:7', name: 'BookOrbit' },
+            { format: 'audiobook', sourceId: 'service:8', name: 'Bindery' },
+          ],
+        },
+      });
+    return route.fulfill({ status: 404 });
+  });
+
+  await page.goto(testAppPath('/my-books'));
+  await expect(
+    page.getByText('BookOrbit Ebook', { exact: true })
+  ).toBeVisible();
+  await expect(
+    page.getByText(
+      'A different configured library is supplying a format your preferred source does not support.'
+    )
+  ).toBeVisible();
+  await page.getByLabel('Preferred Book Library').selectOption('service:7');
+  await expect(
+    page.getByText('Bindery Audiobook', { exact: true })
+  ).toBeVisible();
+  await expect(
+    page.getByText(
+      'A different configured library is supplying a format your preferred source does not support.'
+    )
+  ).toBeVisible();
+  await expect.poll(() => preferred).toBe('service:7');
+  await page.screenshot({
+    path: info.outputPath('my-books-multi-source.png'),
+    animations: 'disabled',
+  });
 });
 
 test('connected shelves browse the configured source without touching acquisition', async ({
