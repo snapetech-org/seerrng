@@ -109,6 +109,27 @@ test('partial build recovery may reuse an exact-tag published image, while compl
   assert.doesNotThrow(() => validatePublishedImageRecovery(completed, true));
   assert.throws(() => validatePublishedImageRecovery(completed, false));
 });
+test('cancelled package dispatch can reuse complete assets from that exact validated run', () => {
+  const f = fixture();
+  f.run.conclusion = 'cancelled';
+  f.run.head_sha = 'c'.repeat(40);
+  f.jobs.at(-1).conclusion = 'success';
+  f.jobs.push({ name: 'Dispatch package channels', conclusion: 'cancelled' });
+  for (const artifact of f.artifacts)
+    artifact.workflow_run.head_sha = f.run.head_sha;
+
+  const result = classifyRecovery(f);
+  assert.equal(result.completed_asset_recovery, true);
+  assert.equal(result.reverify_existing_image, true);
+  assert.deepEqual(
+    JSON.parse(result.reuse_asset_artifacts),
+    f.artifacts.map(({ name }) => name)
+  );
+  assert.doesNotThrow(() => validatePublishedImageRecovery(result, true));
+
+  f.artifacts[0].workflow_run.id += 1;
+  assert.throws(() => classifyRecovery(f));
+});
 test('each required scan, signature, native platform and upload must have succeeded', () => {
   for (let i = 0; i < fixture().jobs.length - 1; i++) {
     const f = fixture();

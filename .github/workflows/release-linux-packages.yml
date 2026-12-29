@@ -255,13 +255,17 @@ jobs:
           sqlite_package_dir="$(node -p "require('node:path').dirname(require.resolve('better-sqlite3/package.json', { paths: [process.argv[1]] }))" "$app_dir")"
           sqlite_package_version="$(node -p "require(process.argv[1]).version" "$sqlite_package_dir/package.json")"
           expected_sqlite_version="$(node -p "require('./package.json').dependencies['better-sqlite3']")"
+          [[ "$sqlite_package_dir" == /* && -f "$sqlite_package_dir/binding.gyp" ]] || {
+            echo "Resolved better-sqlite3 package is not a native source directory: $sqlite_package_dir" >&2
+            exit 1
+          }
           if [[ "$sqlite_package_version" != "$expected_sqlite_version" ]]; then
             echo "Expected better-sqlite3 $expected_sqlite_version in AppImage, got $sqlite_package_version" >&2
             exit 1
           fi
           manylinux_image='quay.io/pypa/manylinux_2_28_x86_64@sha256:c2261579b9c2e5d45aa93312f73e2a302182e3e977b558581a1838d6fed3d8e6'
           docker run --rm \
-            --volume "$PWD/$sqlite_package_dir:/sqlite-package" \
+            --volume "$sqlite_package_dir:/sqlite-package" \
             --volume "$PWD/node-runtime:/node-runtime:ro" \
             --workdir '/sqlite-package' \
             "$manylinux_image" \

@@ -564,8 +564,8 @@ test('AppImage pins its builder, uses the current launcher, and loads its bundle
   );
   assert.match(
     build.run,
-    /--volume "\$PWD\/\$sqlite_package_dir:\/sqlite-package"[\s\S]*--workdir '\/sqlite-package'/u,
-    'AppImage must mount the resolved SQLite package as the native build directory'
+    /\[\[ "\$sqlite_package_dir" == \/\* && -f "\$sqlite_package_dir\/binding\.gyp" \]\][\s\S]*--volume "\$sqlite_package_dir:\/sqlite-package"[\s\S]*--workdir '\/sqlite-package'/u,
+    'AppImage must validate and mount the resolved absolute SQLite package as the native build directory'
   );
   assert.match(
     build.run,
