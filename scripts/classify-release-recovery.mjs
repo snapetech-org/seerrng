@@ -109,14 +109,15 @@ export function classifyRecovery({
     ].every((name) =>
       jobs.some((job) => job.name === name && job.conclusion === 'success')
     );
+  const packageDispatch = jobs.find(
+    (job) => job.name === 'Dispatch package channels'
+  );
   const completedAssetRecoveryCandidate =
     run.conclusion === 'cancelled' &&
-    failed.length === 0 &&
-    jobs.some(
-      (job) =>
-        job.name === 'Dispatch package channels' &&
-        job.conclusion === 'cancelled'
-    ) &&
+    ((failed.length === 0 && packageDispatch?.conclusion === 'cancelled') ||
+      (failed.length === 1 &&
+        failed[0] === 'Dispatch package channels' &&
+        packageDispatch?.conclusion === 'failure')) &&
     builderJobs.every((name) =>
       jobs.some((job) => job.name === name && job.conclusion === 'success')
     ) &&

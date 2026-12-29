@@ -109,12 +109,12 @@ test('partial build recovery may reuse an exact-tag published image, while compl
   assert.doesNotThrow(() => validatePublishedImageRecovery(completed, true));
   assert.throws(() => validatePublishedImageRecovery(completed, false));
 });
-test('cancelled package dispatch can reuse complete assets from that exact validated run', () => {
+test('failed or cancelled package dispatch can reuse complete assets from that exact validated run', () => {
   const f = fixture();
   f.run.conclusion = 'cancelled';
   f.run.head_sha = 'c'.repeat(40);
   f.jobs.at(-1).conclusion = 'success';
-  f.jobs.push({ name: 'Dispatch package channels', conclusion: 'cancelled' });
+  f.jobs.push({ name: 'Dispatch package channels', conclusion: 'failure' });
   for (const artifact of f.artifacts)
     artifact.workflow_run.head_sha = f.run.head_sha;
 
