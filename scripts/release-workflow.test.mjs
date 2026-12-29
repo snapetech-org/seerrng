@@ -2278,6 +2278,10 @@ test('every release candidate requires exact Lumen validation before publication
   assert.ok(validation.on.push.paths.includes('package.json'));
   assert.ok(validation.on.push.paths.includes('CHANGELOG.md'));
   assert.ok(validation.on.push.paths.includes('lumen/**'));
+  assert.ok(validation.on.push.paths.includes('src/i18n/locale/**'));
+  assert.ok(
+    validation.on.push.paths.includes('config/i18n/locale-equivalents.json')
+  );
   const release = readWorkflow('release.yml');
   const preflight = release.jobs['validate-main-tag'].steps.find((step) =>
     step.name?.startsWith('Require successful main validation')
@@ -2299,6 +2303,12 @@ test('every release candidate requires exact Lumen validation before publication
     /needs\.publish-lumen.result == 'success'/u
   );
   assert.ok(validation.on.pull_request.paths.includes('lumen/**'));
+  assert.ok(validation.on.pull_request.paths.includes('src/i18n/locale/**'));
+  assert.ok(
+    validation.on.pull_request.paths.includes(
+      'config/i18n/locale-equivalents.json'
+    )
+  );
   const publisher = readWorkflow('lumen-release.yml');
   const gate = publisher.jobs.validate.steps.find(
     (step) => step.id === 'release'
