@@ -77,6 +77,7 @@ export function classifyRecovery({
   assert.equal(run.repository?.full_name, repository);
   assert.equal(run.path, '.github/workflows/release.yml');
   assert.equal(run.status, 'completed');
+  assert(Number.isSafeInteger(run.id));
   assert.match(run.head_sha, /^[a-f0-9]{40}$/);
   assert(
     (run.event === 'push' &&
@@ -155,7 +156,8 @@ export function classifyRecovery({
       return (
         successfulBuilder &&
         artifact.expired === false &&
-        artifact.workflow_run?.head_sha === releaseSha &&
+        artifact.workflow_run?.id === run.id &&
+        artifact.workflow_run?.head_sha === run.head_sha &&
         /^sha256:[a-f0-9]{64}$/.test(artifact.digest ?? '') &&
         artifact.workflow_run?.repository_id === run.repository?.id &&
         artifact.workflow_run?.head_repository_id === run.repository?.id
