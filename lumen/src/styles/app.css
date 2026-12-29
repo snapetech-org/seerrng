@@ -5084,6 +5084,14 @@ a.cast-card:hover b {
     align-content: start;
   }
 }
+@media (max-width: 1039px) {
+  /* phones: the cards under a movie or series keep the gap they have beside it */
+  .dcols > aside:has(> .dside-card) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}
 .dside-card {
   display: grid;
   gap: 12px;

@@ -367,6 +367,28 @@ test('an administrator sees every action button apart from the others at any wid
   }
 });
 
+test('the cards under a movie or series keep a gap on phones', async ({
+  page,
+}, info) => {
+  test.skip(info.project.name.includes('desktop'), 'phone layout');
+  await mock(page, true);
+  for (const path of ['/movie/550', '/tv/1396']) {
+    await page.goto(`${mount}${path}`);
+    const cards = page.locator('.dcols > aside > *');
+    await expect(page.locator('.dcols > aside > .dside-card')).toBeVisible();
+    const gaps = await cards.evaluateAll((nodes) => {
+      const boxes = nodes
+        .map((node) => node.getBoundingClientRect())
+        .filter((box) => box.height > 0);
+      return boxes
+        .slice(1)
+        .map((box, i) => Math.round(box.top - boxes[i].bottom));
+    });
+    expect(gaps.length, path).toBeGreaterThan(0);
+    expect(Math.min(...gaps), path).toBeGreaterThanOrEqual(10);
+  }
+});
+
 test('a season status never runs into the season buttons in a narrow window', async ({
   page,
 }, info) => {

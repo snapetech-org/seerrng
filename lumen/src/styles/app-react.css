@@ -237,6 +237,9 @@ details.adv[open] > summary:not(:has(.ico))::before {
   flex: 1 1 100%;
   gap: 4px;
 }
+.plan-card section > button {
+  margin-inline-end: 8px;
+}
 .plan-card input {
   width: 100%;
   color: var(--ink);
