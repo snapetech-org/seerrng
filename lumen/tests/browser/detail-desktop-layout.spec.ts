@@ -95,7 +95,13 @@ async function mock(page: Page, admin = false) {
           numberOfSeasons: 2,
           seasons: [
             { id: 1, seasonNumber: 1, name: 'Season 1', episodeCount: 8 },
-            { id: 2, seasonNumber: 2, name: 'Season 2', episodeCount: 8 },
+            {
+              id: 2,
+              seasonNumber: 2,
+              name: 'Season 2',
+              episodeCount: 8,
+              airDate: '2099-01-01',
+            },
           ],
           networks: [{ id: 3, name: 'Fixture Network' }],
           createdBy: [],
@@ -358,6 +364,42 @@ test('an administrator sees every action button apart from the others at any wid
       }
       expect(await layoutProblems(page), `${path} at ${width}px`).toEqual([]);
     }
+  }
+});
+
+test('a season status never runs into the season buttons in a narrow window', async ({
+  page,
+}, info) => {
+  test.skip(!info.project.name.includes('desktop'), 'wide windows only');
+  await mock(page, true);
+  // French has the longer labels
+  await page.route('**/api/v1/user/1/settings/main', (route) =>
+    route.fulfill({ json: { locale: 'fr' } })
+  );
+  for (const width of [1040, 1240]) {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.goto(`${mount}/tv/1396`);
+    const rows = page.locator('#seasons .shead');
+    await expect(rows).toHaveCount(2);
+    const faults = await rows.evaluateAll((nodes) =>
+      nodes.flatMap((node) => {
+        const pill = node.querySelector('.srow > .pill');
+        const buttons = node.querySelector('.sacts');
+        if (!pill || !buttons) return [];
+        const a = pill.getBoundingClientRect();
+        const b = buttons.getBoundingClientRect();
+        return a.right > b.left && a.bottom > b.top && a.top < b.bottom
+          ? [
+              `${pill.textContent} ends ${a.right - b.left}px inside the buttons`,
+            ]
+          : [];
+      })
+    );
+    expect(faults, `${width}px`).toEqual([]);
+    expect(
+      await rows.locator('.srow > .pill').count(),
+      'the season status is shown'
+    ).toBeGreaterThan(0);
   }
 });
 

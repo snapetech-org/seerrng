@@ -131,7 +131,7 @@
   cursor: pointer;
 }
 .side a .n {
-  margin-left: auto;
+  margin-inline-start: auto;
   min-width: 20px;
   height: 20px;
   border-radius: 10px;
@@ -437,7 +437,7 @@ body.is-detail .tabbar {
   border: 1px solid var(--line);
   border-radius: 6px;
   padding: 2px 6px;
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 .navchips .chip .ico {
   width: 16px;
@@ -592,7 +592,7 @@ body.is-detail .tabbar {
   color: var(--ink-3);
   font-size: 13px;
   font-weight: 600;
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 /* ---------- Grids ---------- */
@@ -1563,7 +1563,7 @@ a.person:hover {
   display: flex;
   align-items: center;
   gap: 6px;
-  padding-right: 10px;
+  padding-inline-end: 10px;
 }
 .sexpand .ico {
   transform: rotate(90deg);
@@ -1629,6 +1629,19 @@ a.person:hover {
   }
   .sepisodes {
     padding-left: 14px;
+  }
+}
+@media (min-width: 1040px) and (max-width: 1279px) {
+  /* narrow windows with the side column: the status pill goes under the name here too */
+  .srow {
+    grid-template-columns: 28px minmax(0, 1fr);
+  }
+  .srow > .pill {
+    grid-column: 2;
+    justify-self: start;
+    max-width: 100%;
+    height: auto;
+    white-space: normal;
   }
 }
 .srow.locked {
@@ -2468,6 +2481,10 @@ fieldset.setlist > legend {
 .setlist > .note + .setlist {
   margin-top: 8px;
 }
+.adv-inline > .note + .setlist,
+details:not(.adv) + .dacts {
+  margin-top: 10px;
+}
 /* a list with nothing in it draws no stray line */
 .setlist:empty {
   display: none;
@@ -2490,6 +2507,13 @@ fieldset.setlist > legend {
     border-inline-start: 0;
     padding: 12px 0 0;
   }
+  .issue-card-type-facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}
+@media (min-width: 1040px) and (max-width: 1239px) {
+  /* narrow windows with the sidebar: each fact goes under its label, so the button fits */
   .issue-card-type-facts {
     grid-template-columns: minmax(0, 1fr);
     gap: 4px;
@@ -2633,6 +2657,10 @@ body.is-detail .toast {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 14px;
+}
+/* a small button on a line of its own keeps its size instead of looking like a text field */
+.sheet .pk > .chip {
+  justify-self: start;
 }
 .sheet .pk > .toolbar {
   min-width: 0;
@@ -3318,7 +3346,7 @@ section section,
   height: 40px;
 }
 .ph-row > .chip {
-  margin-left: auto;
+  margin-inline-start: auto;
   align-self: center;
 }
 @media (max-width: 640px) {
@@ -3413,7 +3441,7 @@ main .admin-groups.admin-groups > section:is(section, details.adv) {
 }
 /* Discovery: everyday filters in one row, the rest in a "More Filters" panel */
 .filters-clear {
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 .more-filters > .filter-grid {
   display: grid;
@@ -3515,7 +3543,7 @@ section > h3:first-child {
 }
 /* section titles keep their links and actions together on the right */
 .sec-head > h2 {
-  margin-right: auto;
+  margin-inline-end: auto;
 }
 /* a list row with a cover: small cover on the left, text takes the rest */
 .set > .poster {
@@ -3785,7 +3813,8 @@ form:not([class]) > * + section {
     .sel,
     .set,
     .pk-foot,
-    .sec-head
+    .sec-head,
+    .dstatus
   )
   > :is(div, ul, ol, section, fieldset, form, table, details, p, dl)
   + :is(.toolbar, .btn, form.toolbar) {
@@ -3800,7 +3829,8 @@ form:not([class]) > * + section {
     .sel,
     .set,
     .pk-foot,
-    .sec-head
+    .sec-head,
+    .dstatus
   )
   > :is(.toolbar, .btn)
   + :is(
@@ -3952,7 +3982,7 @@ form.issue-filters > :not(details) {
   }
   .browse-toolbar > .browse-filters-btn {
     flex: 0 0 auto;
-    margin-left: auto;
+    margin-inline-start: auto;
     gap: 6px;
   }
 }
@@ -5201,7 +5231,7 @@ a.cast-card:hover b {
   min-height: 42px;
 }
 .dopts > details > summary > .dopts-chev {
-  margin-left: auto;
+  margin-inline-start: auto;
   display: inline-flex;
   transition: transform 0.15s ease;
 }

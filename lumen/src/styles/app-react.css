@@ -927,7 +927,7 @@ textarea.cfg-input {
   }
 }
 .play-opens {
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 .play-picker .set[aria-disabled='true'] {
   opacity: 0.6;
@@ -1268,7 +1268,7 @@ textarea.cfg-input {
 .music-lib-count {
   color: var(--ink-3);
   font-size: 13px;
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 .music-lib-filter {
   flex: 1 1 200px;

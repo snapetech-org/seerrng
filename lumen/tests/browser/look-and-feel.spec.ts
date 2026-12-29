@@ -259,3 +259,29 @@ test('the sign-in logo lines up with the text below it', async ({ page }) => {
   expect(Math.abs(logo.x - title.x)).toBeLessThanOrEqual(1);
   expect(title.y - logo.y - logo.height).toBeGreaterThanOrEqual(12);
 });
+
+test('section links sit at the far end in both reading directions', async ({
+  page,
+}) => {
+  await mocks(page);
+  await page.goto(testAppPath('/my-books'));
+  await expect(page.locator('.poster').first()).toBeVisible();
+  // the shared section header, drawn on its own so no page content is needed
+  const gap = (dir: string) =>
+    page.evaluate((direction) => {
+      document.documentElement.dir = direction;
+      const head = document.createElement('div');
+      head.className = 'sec-head';
+      head.style.width = '600px';
+      head.innerHTML = '<h2>Title</h2><a href="#x">See All</a>';
+      document.querySelector('.view')!.append(head);
+      const box = head.getBoundingClientRect();
+      const link = head.querySelector('a')!.getBoundingClientRect();
+      head.remove();
+      return Math.round(
+        direction === 'rtl' ? link.left - box.left : box.right - link.right
+      );
+    }, dir);
+  expect(await gap('ltr')).toBeLessThanOrEqual(2);
+  expect(await gap('rtl')).toBeLessThanOrEqual(2);
+});
