@@ -1,7 +1,7 @@
 import { MediaType } from '@server/constants/media';
 import { MediaServerType } from '@server/constants/server';
 import type { MediaRequest } from '@server/entity/MediaRequest';
-import { isActiveSeasonRequest } from '@server/entity/SeasonRequest';
+import { isOutstandingSeasonRequest } from '@server/entity/SeasonRequest';
 import type { User } from '@server/entity/User';
 
 export const isWatchAheadMediaServer = (
@@ -41,6 +41,6 @@ export const hasValidEpisodeQueueStartingSelection = (
     request.serviceTargets?.some((target) => target.requesterTagOnly)
   )
     return true;
-  const seasons = request.seasons.filter(isActiveSeasonRequest);
+  const seasons = request.seasons.filter(isOutstandingSeasonRequest);
   return seasons.length === 1 && seasons[0].episodeNumbers?.length === 1;
 };

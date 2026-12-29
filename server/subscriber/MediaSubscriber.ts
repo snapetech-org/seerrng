@@ -10,6 +10,7 @@ import MediaServiceStatus from '@server/entity/MediaServiceStatus';
 import Season from '@server/entity/Season';
 import SeasonRequest, {
   isActiveSeasonRequest,
+  isOutstandingSeasonRequest,
 } from '@server/entity/SeasonRequest';
 import { isBookRequestFileAvailable } from '@server/lib/bookAvailability';
 import { isComicRequestAvailable } from '@server/lib/comicAvailability';
@@ -125,7 +126,7 @@ export class MediaSubscriber implements EntitySubscriberInterface<Media> {
     media: Media,
     request: MediaRequest
   ): Promise<boolean> {
-    const seasons = request.seasons.filter(isActiveSeasonRequest);
+    const seasons = request.seasons.filter(isOutstandingSeasonRequest);
     if (seasons.length === 0) return false;
     const format = request.is4k ? '4k' : 'standard';
     const target = request.serviceTargets?.find(
@@ -306,7 +307,7 @@ export class MediaSubscriber implements EntitySubscriberInterface<Media> {
           } else if (event.mediaType === 'tv') {
             const seasonsToComplete: SeasonRequest[] = [];
             const activeSeasonRequests = request.seasons.filter(
-              isActiveSeasonRequest
+              isOutstandingSeasonRequest
             );
             const allSeasonResults = activeSeasonRequests.map(
               (requestSeason) => {

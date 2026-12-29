@@ -156,7 +156,7 @@ import {
   type QueryRunner,
 } from 'typeorm';
 import Media from './Media';
-import SeasonRequest, { isActiveSeasonRequest } from './SeasonRequest';
+import SeasonRequest, { isOutstandingSeasonRequest } from './SeasonRequest';
 import { User } from './User';
 
 export class RequestPermissionError extends Error {}
@@ -4039,7 +4039,7 @@ export class MediaRequest {
       ): boolean => {
         const matchingRows = (request.seasons ?? []).filter(
           (season) =>
-            isActiveSeasonRequest(season) &&
+            isOutstandingSeasonRequest(season) &&
             season.seasonNumber === selection.seasonNumber
         );
         if (!selection.episodeNumbers) {
@@ -4108,7 +4108,7 @@ export class MediaRequest {
                   request.status === MediaRequestStatus.APPROVED)
           )
           .flatMap((request) =>
-            (request.seasons ?? []).filter(isActiveSeasonRequest)
+            (request.seasons ?? []).filter(isOutstandingSeasonRequest)
           );
         const fullyRequestedSeasons = new Set(
           activeRequestedSeasonRows

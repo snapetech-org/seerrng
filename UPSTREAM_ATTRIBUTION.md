@@ -1,6 +1,6 @@
 # Upstream source attribution
 
-This ledger publicly credits 207 source records from [seerr-team/seerr](https://github.com/seerr-team/seerr) that informed implemented behavior, maintained documentation, release notes, or active plans in this fork.
+This ledger publicly credits 208 source records from [seerr-team/seerr](https://github.com/seerr-team/seerr) that informed implemented behavior, maintained documentation, release notes, or active plans in this fork.
 
 The linked people made their reports, suggestions, discussions, or code contributions to the upstream project. This is source credit only: it does not claim that they contributed directly to this fork, endorsed it, or participated in the fork integration.
 
@@ -292,6 +292,8 @@ The source files below come from the Seerr v3.5.1 snapshot prepared for the upst
 - [PR #2590](https://github.com/seerr-team/seerr/pull/2590) — “fix: close manage movie sidebar without back reopening,” contributed to upstream Seerr by [@john-fletcher](https://github.com/john-fletcher) and co-authored by [@gauthier-th](https://github.com/gauthier-th). SeerrNG independently adapted the management-panel URL handling so browser Back does not reopen a closed panel.
 - [Seerr v3.5.1 UserLinkedAccountsSettings component source code](https://github.com/seerr-team/seerr/blob/564bfb08b54caa374bddaf820abfd226e5e69151/src/components/UserProfile/UserSettings/UserLinkedAccountsSettings/index.tsx) — informed SeerrOrig's linked media-server account cards and primary link menu; SeerrNG identity providers and discovery integrations remain available in a collapsed extension area. The linked source snapshot was authored and contributed to upstream Seerr by [@gauthier-th](https://github.com/gauthier-th); SeerrNG independently adapted the presentation and preserved account actions, without implying direct contribution to or endorsement of SeerrNG.
 - [Seerr v3.5.1 SettingsMain source](https://github.com/seerr-team/seerr/blob/564bfb08b54caa374bddaf820abfd226e5e69151/src/components/Settings/SettingsMain/index.tsx) — used to restore SeerrOrig's global settings heading, description, form hierarchy, shared-control order, and Hide Requested Media preference; SeerrNG-only controls such as 4K request behavior remain in labeled disclosures. This source is part of the upstream v3.5.1 release contributed to Seerr by [@gauthier-th](https://github.com/gauthier-th); SeerrNG independently adapted it without implying direct contribution to or endorsement of SeerrNG.
+
+- [PR #3805](https://github.com/seerr-team/seerr/pull/3805) — “fix(requests): stop treating deleted seasons as requested,” contributed to upstream Seerr by [@fallenbagel](https://github.com/fallenbagel). SeerrNG independently adapted completed-season eligibility, request selection, and retry dispatch while preserving its multi-media and episode-selection behavior. **Disposition: behavior adapted.**
 
 ## Referenced or in-progress upstream sources
 

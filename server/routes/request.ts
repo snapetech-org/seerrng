@@ -40,6 +40,7 @@ import MediaRequestStatusEvent from '@server/entity/MediaRequestStatusEvent';
 import { RequestDispatchOutbox } from '@server/entity/RequestDispatchOutbox';
 import SeasonRequest, {
   isActiveSeasonRequest,
+  isOutstandingSeasonRequest,
 } from '@server/entity/SeasonRequest';
 import { User } from '@server/entity/User';
 import type {
@@ -5007,7 +5008,7 @@ requestRoutes.put<{ requestId: string }>(
               }
               if (requesterTagOnlyTarget && isFailedRequestRepair) {
                 const existingSeasonNumbers = request.seasons
-                  .filter(isActiveSeasonRequest)
+                  .filter(isOutstandingSeasonRequest)
                   .map((season) => season.seasonNumber)
                   .sort((left, right) => left - right);
                 const retrySelections: SeasonEpisodeSelection[] =
@@ -5336,7 +5337,7 @@ requestRoutes.put<{ requestId: string }>(
                       });
                     const currentSeasonNumbers = new Set(
                       request.seasons
-                        .filter(isActiveSeasonRequest)
+                        .filter(isOutstandingSeasonRequest)
                         .map((season) => season.seasonNumber)
                     );
                     const availableSeasonNumbers = new Set(
@@ -5531,7 +5532,8 @@ requestRoutes.put<{ requestId: string }>(
                     const existingAllowance =
                       changesRequestUser || !existingRequestCountsTowardQuota
                         ? 0
-                        : request.seasons.filter(isActiveSeasonRequest).length;
+                        : request.seasons.filter(isOutstandingSeasonRequest)
+                            .length;
                     if (
                       !request.ignoreQuota &&
                       quotas.tv.limit &&
@@ -6157,7 +6159,7 @@ requestRoutes.post<{
 
               const activeSeasonNumbers = new Set(
                 request.seasons
-                  .filter(isActiveSeasonRequest)
+                  .filter(isOutstandingSeasonRequest)
                   .map((season) => season.seasonNumber)
               );
               if (

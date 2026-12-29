@@ -11,7 +11,7 @@ import {
 } from '@server/entity/MediaRequest';
 import MediaRequestStatusEvent from '@server/entity/MediaRequestStatusEvent';
 import { RequestDispatchOutbox } from '@server/entity/RequestDispatchOutbox';
-import { isActiveSeasonRequest } from '@server/entity/SeasonRequest';
+import { isOutstandingSeasonRequest } from '@server/entity/SeasonRequest';
 import type { User } from '@server/entity/User';
 import { isBookRequestFileAvailable } from '@server/lib/bookAvailability';
 import { getComicRequestTarget } from '@server/lib/comicAvailability';
@@ -502,7 +502,7 @@ const isRequestSatisfied = (request: RequestLike): boolean => {
   if (request.type === MediaType.TV && request.seasons?.length) {
     const seasonStatus = request.is4k ? 'status4k' : 'status';
     const seasons = request.media.seasons ?? [];
-    const activeSeasonRequests = request.seasons.filter(isActiveSeasonRequest);
+    const activeSeasonRequests = request.seasons.filter(isOutstandingSeasonRequest);
     return (
       activeSeasonRequests.length > 0 &&
       activeSeasonRequests.every((requestedSeason) => {
@@ -795,7 +795,7 @@ const getDownloadItems = (request: RequestLike): DownloadingItem[] => {
 
     const requestedSeasons = new Set(
       request.seasons
-        .filter(isActiveSeasonRequest)
+        .filter(isOutstandingSeasonRequest)
         .map((season) => season.seasonNumber)
     );
     return downloads.filter(
