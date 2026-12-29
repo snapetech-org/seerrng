@@ -11209,4 +11209,14 @@ export const messages = {
   'lumen.nav.discoverCategories': 'Catégories de Découvrir',
   'lumen.search.audiobooks': 'Livres audio',
   'lumen.search.books': 'Livres',
+  'lumen.me.bookLibrarySource': 'Bibliothèque de livres préférée',
+  'lumen.myBooks.serverDefault': 'par défaut du serveur',
+  'lumen.myBooks.source': 'Bibliothèque de livres préférée',
+  'lumen.myBooks.sourceAutomatic': 'Automatique',
+  'lumen.myBooks.sourceFallback':
+    'Une autre bibliothèque configurée fournit un format que votre source préférée ne prend pas en charge.',
+  'lumen.myBooks.sourceSaveError':
+    'Impossible d’enregistrer la bibliothèque de livres préférée.',
+  'lumen.myBooks.unconfiguredSources':
+    'Demandez à un administrateur de configurer une bibliothèque de livres ou de livres audio dans les paramètres.',
 } as const;

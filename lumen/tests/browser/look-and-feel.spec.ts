@@ -33,12 +33,28 @@ async function mocks(page: Page, connected = true) {
         mediaServerType: 1,
         enabledMediaCategories: { book: true, audiobook: true, game: true },
       });
+    if (path === '/my-books/sources')
+      return send({
+        sources: [
+          {
+            id: 'audiobookshelf',
+            name: 'Audiobookshelf',
+            formats: ['ebook', 'audiobook'],
+            isDefault: false,
+            connected,
+          },
+        ],
+        preferredSourceId: 'auto',
+        defaultSourceId: 'audiobookshelf',
+      });
     if (path === '/my-books/connection')
       return send({ configured: true, connected });
     if (path === '/my-books/libraries')
       return send([{ id: 'l1', name: 'Books' }]);
     if (path.startsWith('/my-books/libraries/'))
       return send({ items, hasMore: false });
+    if (path.startsWith('/my-books/sources/'))
+      return send({ items, hasMore: false, resolvedSources: [] });
     if (path === '/library-sources' || path === '/library-sources/settings')
       return send(sources);
     if (path.startsWith('/library-sources/'))

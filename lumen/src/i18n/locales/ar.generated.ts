@@ -10378,4 +10378,13 @@ export const messages = {
   'lumen.nav.discoverCategories': 'فئات الاكتشاف',
   'lumen.search.audiobooks': 'الكتب الصوتية',
   'lumen.search.books': 'الكتب',
+  'lumen.me.bookLibrarySource': 'مكتبة الكتب المفضلة',
+  'lumen.myBooks.serverDefault': 'الإعداد الافتراضي للخادم',
+  'lumen.myBooks.source': 'مكتبة الكتب المفضلة',
+  'lumen.myBooks.sourceAutomatic': 'تلقائي',
+  'lumen.myBooks.sourceFallback':
+    'توفر مكتبة أخرى مهيأة تنسيقًا لا يدعمه المصدر المفضل لديك.',
+  'lumen.myBooks.sourceSaveError': 'تعذر حفظ مكتبة الكتب المفضلة.',
+  'lumen.myBooks.unconfiguredSources':
+    'اطلب من المسؤول إعداد مكتبة للكتب أو الكتب الصوتية في الإعدادات.',
 } as const;

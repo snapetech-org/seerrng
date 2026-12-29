@@ -25,14 +25,14 @@ const labels = {
     failure: 'La tâche n’a pas pu être mise à jour.',
   },
   ar: {
-    run: 'تنفيذ " الآن "',
+    run: 'نفّذ الآن',
     cancel: 'الغاء الطلب',
     enable: 'تفعيل',
     disable: 'تعطيل',
     runSuccess: 'Fixture Job بدأ عمل هذه المهمة.',
     cancelSuccess: 'Fixture Job تم إلغاء هذه المهمة.',
     enableSuccess: 'Fixture Job مُتاح',
-    disableSuccess: 'Fixture Job معاق',
+    disableSuccess: 'تم تعطيل Fixture Job.',
     failure: 'تعذر تحديث المهمة.',
   },
 } as const;

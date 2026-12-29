@@ -8302,5 +8302,12 @@
   "lumen.nav.browseMusic",
   "lumen.nav.discoverCategories",
   "lumen.search.audiobooks",
-  "lumen.search.books"
+  "lumen.search.books",
+  "lumen.me.bookLibrarySource",
+  "lumen.myBooks.serverDefault",
+  "lumen.myBooks.source",
+  "lumen.myBooks.sourceAutomatic",
+  "lumen.myBooks.sourceFallback",
+  "lumen.myBooks.sourceSaveError",
+  "lumen.myBooks.unconfiguredSources"
 ]
