@@ -48,15 +48,6 @@
   font-weight: 800;
   font-size: 18px;
 }
-.login-card .brand .mark {
-  width: 30px;
-  height: 30px;
-  border-radius: 9px;
-  background: var(--accent);
-  color: var(--accent-ink);
-  display: grid;
-  place-items: center;
-}
 .login-card h1 {
   font-size: 24px;
   font-weight: 800;
@@ -550,19 +541,18 @@
   text-underline-offset: 3px;
 }
 
-/* admin logo (lumen-config.json branding.logo) in place of the play mark. Written to beat
-   the play mark's own rules (sidebar, sign-in card, settings preview), which give it the
-   accent background. branding.logoShape picks the frame. */
+/* All default marks share one size. Only custom logos use the chosen frame. */
 .brand-name {
   min-inline-size: 0;
   overflow-wrap: anywhere;
 }
-.brand .mark.mark-img {
+.brand .mark {
   width: 30px;
   height: 30px;
-  border-radius: 9px;
   object-fit: contain;
-  background: none;
+}
+.brand .mark.mark-img {
+  border-radius: 9px;
 }
 .brand .mark.mark-img.mark-circle {
   border-radius: 50%;
@@ -665,15 +655,6 @@
   gap: 10px;
   font-weight: 800;
   font-size: 18px;
-}
-.cfg-preview .mark {
-  width: 30px;
-  height: 30px;
-  border-radius: 9px;
-  background: var(--accent);
-  color: var(--accent-ink);
-  display: grid;
-  place-items: center;
 }
 
 /* ---------- Music search and discovery ---------- */

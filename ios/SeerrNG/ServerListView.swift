@@ -14,7 +14,7 @@ struct ServerListView: View {
         List {
             if serverStore.servers.isEmpty {
                 ContentUnavailableView {
-                    Label("Connect to SeerrNG", systemImage: "play.rectangle.on.rectangle")
+                    Label("Connect to SeerrNG", image: "SeerrNGMark")
                 } description: {
                     Text("Add the address of your SeerrNG server to get started.")
                 } actions: {

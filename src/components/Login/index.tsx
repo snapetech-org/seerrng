@@ -71,7 +71,7 @@ const Login = ({
   intlRef.current = intl;
   const router = useRouter();
   const settings = useSettings();
-  const { logo: brandLogo } = useNativeBranding();
+  const { logo: brandLogo, icon: brandIcon } = useNativeBranding();
   const { user, revalidate } = useUser();
 
   const [error, setError] = useState('');
@@ -272,9 +272,12 @@ const Login = ({
             className="min-w-0 flex-grow"
             onClick={() => setMediaServerLogin(false)}
           >
-            <img
-              src={versionedAsset('/os_icon.svg')}
-              alt={settings.currentSettings.applicationTitle}
+            <Image
+              src={brandIcon ?? versionedAsset('/os_icon.svg')}
+              alt=""
+              width={20}
+              height={20}
+              unoptimized
               className="me-2 h-5"
             />
             <span>{settings.currentSettings.applicationTitle}</span>
@@ -337,7 +340,7 @@ const Login = ({
           <Image
             src={brandLogo ?? versionedAsset('/logo_stacked.svg')}
             unoptimized={!!brandLogo}
-            alt="Seerr"
+            alt={settings.currentSettings.applicationTitle || 'SeerrNG'}
             fill
             priority
             fetchPriority="high"

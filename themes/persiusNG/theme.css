@@ -158,19 +158,6 @@
   object-fit: contain;
   object-position: start;
 }
-[data-interface-theme='persiusNG'] .persius-brand > span {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 10px;
-  background: var(--interface-accent-a);
-  color: var(--interface-accent-contrast);
-}
-[data-interface-theme='persiusNG'] .persius-brand svg {
-  width: 16px;
-  height: 16px;
-}
 [data-interface-theme='persiusNG'] .sidebar-navigation {
   display: flex;
   flex: 1;

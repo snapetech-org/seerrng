@@ -193,7 +193,10 @@ function IssueMediaTitle({
     <div className="issue-media-summary" ref={anchor}>
       <Link to={destination.path} aria-label={title ?? mediaLabel}>
         <img
-          src={poster || '/images/seerr_poster_not_found.png'}
+          src={
+            poster ||
+            `${import.meta.env.BASE_URL}images/seerr_poster_not_found.png`
+          }
           alt=""
           loading="lazy"
         />

@@ -1613,10 +1613,18 @@ test('unsafe branding addresses are ignored', async ({ page }) => {
     },
   });
   await page.goto(testAppPath('/'));
-  await expect(page.locator('.login-card .brand img')).toHaveCount(0);
+  const mark = page.locator('.login-card .brand img');
+  await expect(mark).toHaveAttribute(
+    'src',
+    testAppPath('/icon-192.png?v=squircle')
+  );
+  await expect(mark).toHaveJSProperty('naturalWidth', 192);
+  await expect(mark).toHaveCSS('width', '30px');
+  await expect(mark).toHaveCSS('height', '30px');
+  await expect(mark).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
   await expect(page.locator('link[rel="icon"]')).toHaveAttribute(
     'href',
-    testAppPath('/favicon-32.png')
+    testAppPath('/favicon-32.png?v=squircle')
   );
   await expect(page).toHaveTitle('SeerrNG');
 });
