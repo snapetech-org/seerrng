@@ -116,6 +116,7 @@ const LidarrModal = ({ onClose, lidarr, onSave }: LidarrModalProps) => {
   const intl = useIntl();
   const setupConnection = useSetupConnectionSuggestion('lidarr');
   const initialLoad = useRef(false);
+  const testRequestId = useRef(0);
   const { addToast } = useToasts();
   const [isValidated, setIsValidated] = useState(lidarr ? true : false);
   const [isTesting, setIsTesting] = useState(false);
@@ -188,6 +189,7 @@ const LidarrModal = ({ onClose, lidarr, onSave }: LidarrModalProps) => {
       baseUrl?: string;
       useSsl?: boolean;
     }) => {
+      const requestId = ++testRequestId.current;
       setIsTesting(true);
       try {
         const response = await axios.post<TestResponse>(
@@ -202,6 +204,10 @@ const LidarrModal = ({ onClose, lidarr, onSave }: LidarrModalProps) => {
           }
         );
 
+        if (requestId !== testRequestId.current) {
+          return null;
+        }
+
         setIsValidated(true);
         setTestResponse(response.data);
         if (initialLoad.current) {
@@ -210,7 +216,12 @@ const LidarrModal = ({ onClose, lidarr, onSave }: LidarrModalProps) => {
             autoDismiss: true,
           });
         }
+        return response.data;
       } catch {
+        if (requestId !== testRequestId.current) {
+          return null;
+        }
+
         setIsValidated(false);
         if (initialLoad.current) {
           addToast(intl.formatMessage(messages.toastLidarrTestFailure), {
@@ -218,13 +229,22 @@ const LidarrModal = ({ onClose, lidarr, onSave }: LidarrModalProps) => {
             autoDismiss: true,
           });
         }
+        return null;
       } finally {
-        setIsTesting(false);
-        initialLoad.current = true;
+        if (requestId === testRequestId.current) {
+          setIsTesting(false);
+          initialLoad.current = true;
+        }
       }
     },
     [addToast, intl]
   );
+
+  const invalidateConnectionTest = () => {
+    testRequestId.current += 1;
+    setIsValidated(false);
+    setIsTesting(false);
+  };
 
   useEffect(() => {
     if (lidarr) {
@@ -334,9 +354,9 @@ const LidarrModal = ({ onClose, lidarr, onSave }: LidarrModalProps) => {
                   ? intl.formatMessage(globalMessages.testing)
                   : intl.formatMessage(globalMessages.test)
               }
-              onSecondary={() => {
+              onSecondary={async () => {
                 if (values.apiKey && values.hostname && values.port) {
-                  testConnection({
+                  const response = await testConnection({
                     id: lidarr?.id,
                     apiKey: values.apiKey,
                     baseUrl: values.baseUrl,
@@ -344,8 +364,8 @@ const LidarrModal = ({ onClose, lidarr, onSave }: LidarrModalProps) => {
                     port: values.port,
                     useSsl: values.ssl,
                   });
-                  if (!values.baseUrl || values.baseUrl === '/') {
-                    setFieldValue('baseUrl', testResponse.urlBase);
+                  if (response && (!values.baseUrl || values.baseUrl === '/')) {
+                    setFieldValue('baseUrl', response.urlBase || '');
                   }
                 }
               }}
@@ -389,7 +409,7 @@ const LidarrModal = ({ onClose, lidarr, onSave }: LidarrModalProps) => {
                         name="name"
                         type="text"
                         onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                          setIsValidated(false);
+                          invalidateConnectionTest();
                           setFieldValue('name', e.target.value);
                         }}
                       />
@@ -417,7 +437,7 @@ const LidarrModal = ({ onClose, lidarr, onSave }: LidarrModalProps) => {
                         type="text"
                         inputMode="url"
                         onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                          setIsValidated(false);
+                          invalidateConnectionTest();
                           setFieldValue('hostname', e.target.value);
                         }}
                         className="rounded-e-only"
@@ -443,7 +463,7 @@ const LidarrModal = ({ onClose, lidarr, onSave }: LidarrModalProps) => {
                       inputMode="numeric"
                       className="short"
                       onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                        setIsValidated(false);
+                        invalidateConnectionTest();
                         setFieldValue('port', e.target.value);
                       }}
                     />
@@ -464,7 +484,7 @@ const LidarrModal = ({ onClose, lidarr, onSave }: LidarrModalProps) => {
                       id="ssl"
                       name="ssl"
                       onChange={() => {
-                        setIsValidated(false);
+                        invalidateConnectionTest();
                         setFieldValue('ssl', !values.ssl);
                       }}
                     />
@@ -483,7 +503,7 @@ const LidarrModal = ({ onClose, lidarr, onSave }: LidarrModalProps) => {
                         name="apiKey"
                         autoComplete="one-time-code"
                         onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                          setIsValidated(false);
+                          invalidateConnectionTest();
                           setFieldValue('apiKey', e.target.value);
                         }}
                       />
@@ -513,7 +533,7 @@ const LidarrModal = ({ onClose, lidarr, onSave }: LidarrModalProps) => {
                         type="text"
                         inputMode="url"
                         onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                          setIsValidated(false);
+                          invalidateConnectionTest();
                           setFieldValue('baseUrl', e.target.value);
                         }}
                       />
