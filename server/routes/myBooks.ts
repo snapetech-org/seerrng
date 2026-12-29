@@ -164,6 +164,7 @@ myBooks.get('/libraries/:id/items', async (req, res, next) => {
     !validId(req.params.id) ||
     !Number.isSafeInteger(page) ||
     page < 0 ||
+    page > 1000 ||
     (format !== 'all' && format !== 'ebook' && format !== 'audiobook') ||
     typeof query !== 'string' ||
     query.length > 160
