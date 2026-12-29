@@ -554,6 +554,21 @@ test('AppImage pins its builder, uses the current launcher, and loads its bundle
   );
   assert.match(
     build.run,
+    /sqlite_package_dir="\$\(node -p[\s\S]*require\.resolve\('better-sqlite3\/package\.json',[\s\S]*paths: \[process\.argv\[1\]\][\s\S]*\)" "\$app_dir"\)/u,
+    'AppImage must resolve the installed SQLite package instead of hard-coding a pnpm store version'
+  );
+  assert.match(
+    build.run,
+    /sqlite_package_version[\s\S]*expected_sqlite_version[\s\S]*if \[\[ "\$sqlite_package_version" != "\$expected_sqlite_version" \]\]/u,
+    'AppImage must verify its installed SQLite package matches the release source'
+  );
+  assert.match(
+    build.run,
+    /node_addon_api_dir="\$\(node -p[\s\S]*require\.resolve\('node-addon-api\/package\.json',[\s\S]*paths: \[process\.argv\[1\]\][\s\S]*\)" "\$sqlite_package_dir"\)[\s\S]*\[\[ "\$sqlite_package_dir" == \/\* && -f "\$sqlite_package_dir\/binding\.gyp" \]\][\s\S]*\[\[ "\$node_addon_api_dir" == \/\* && -f "\$node_addon_api_dir\/package\.json" \]\][\s\S]*--volume "\$sqlite_package_dir:\/sqlite-package"[\s\S]*--volume "\$node_addon_api_dir:\/node_modules\/node-addon-api:ro"[\s\S]*--workdir '\/sqlite-package'[\s\S]*export NODE_PATH=\/node_modules/u,
+    'AppImage must validate and mount better-sqlite3 and its node-addon-api build dependency'
+  );
+  assert.match(
+    build.run,
     /node-gyp rebuild --release --force_build=1 --nodedir=\/node-runtime/u,
     'AppImage must compile better-sqlite3 from source for its Node runtime'
   );
@@ -660,6 +675,13 @@ test('Chocolatey packages only verified Windows release archives', () => {
     steps,
     /merge-base --is-ancestor \$tagCommit refs\/remotes\/origin\/main/u
   );
+  const packageBuilder = fs.readFileSync(
+    path.join(rootDirectory, 'packaging', 'chocolatey', 'Build-Package.ps1'),
+    'utf8'
+  );
+  assert.match(packageBuilder, /\$packageBytes -gt 200000000/u);
+  assert.match(packageBuilder, /Community Repository limit/u);
+  assert.doesNotMatch(steps, /190000000/u);
   const checkout = job.steps.find((step) =>
     step.uses?.startsWith('actions/checkout@')
   );
@@ -1631,6 +1653,13 @@ test('main CI image publishing uses hosted runners without cancelling queued sca
 test('release archive platforms use native public hosted runner labels', () => {
   const build = readWorkflow('release-assets.yml').jobs.build;
   assert.equal(build['runs-on'], archiveRunner);
+  const archiveBuild = build.steps.find(
+    (step) => step.name === 'Build archive'
+  );
+  assert.equal(
+    archiveBuild.env.NODE_OPTIONS,
+    "${{ matrix.os == 'macos' && '--max-old-space-size=4096' || '' }}"
+  );
   const runnerLabels = Object.fromEntries(
     normalArchives(build).map(({ os, arch, runner_label }) => [
       `${os}-${arch}`,
@@ -2249,6 +2278,10 @@ test('every release candidate requires exact Lumen validation before publication
   assert.ok(validation.on.push.paths.includes('package.json'));
   assert.ok(validation.on.push.paths.includes('CHANGELOG.md'));
   assert.ok(validation.on.push.paths.includes('lumen/**'));
+  assert.ok(validation.on.push.paths.includes('src/i18n/locale/**'));
+  assert.ok(
+    validation.on.push.paths.includes('config/i18n/locale-equivalents.json')
+  );
   const release = readWorkflow('release.yml');
   const preflight = release.jobs['validate-main-tag'].steps.find((step) =>
     step.name?.startsWith('Require successful main validation')
@@ -2270,6 +2303,12 @@ test('every release candidate requires exact Lumen validation before publication
     /needs\.publish-lumen.result == 'success'/u
   );
   assert.ok(validation.on.pull_request.paths.includes('lumen/**'));
+  assert.ok(validation.on.pull_request.paths.includes('src/i18n/locale/**'));
+  assert.ok(
+    validation.on.pull_request.paths.includes(
+      'config/i18n/locale-equivalents.json'
+    )
+  );
   const publisher = readWorkflow('lumen-release.yml');
   const gate = publisher.jobs.validate.steps.find(
     (step) => step.id === 'release'

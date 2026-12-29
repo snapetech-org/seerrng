@@ -39,6 +39,7 @@ function createApp(permissions = Permission.ADMIN): Express {
       res: express.Response,
       _next: express.NextFunction
     ) => {
+      void _next;
       res.status(err.status ?? 500).json({ message: err.message });
     }
   );

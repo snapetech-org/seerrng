@@ -55,7 +55,7 @@ for (const base of ['https://seerr.example/', 'https://seerr.example/lumen/']) {
       actionUrl: '/requests/status?softwareRequestId=42',
     });
     assert.equal(service.messages[0].body, 'A request is ready.');
-    assert.equal(service.messages[0].icon, base + 'icon-192.png');
+    assert.equal(service.messages[0].icon, base + 'icon-192.png?v=squircle');
     await service.click(service.messages[0].data);
     assert.deepEqual(service.windows, [
       base + 'requests/status?softwareRequestId=42',

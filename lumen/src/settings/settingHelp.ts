@@ -172,6 +172,10 @@ const ENTRIES: readonly (readonly [string, SettingHelpSpec])[] = [
     'When enabled for a media type, titles added to your synced watchlist are requested automatically subject to your approval and quota limits.'
   ),
   regDetail(
+    'you-tv-first-episode',
+    'When enabled, regular season requests include episode one from each selected season. Requests for specific episodes and automatic requests are unchanged.'
+  ),
+  regDetail(
     'you-tv-watch-gate',
     'When enabled, requesting later seasons requires watching the previous regular season (specials excluded). May require manager approval before toggling.'
   ),

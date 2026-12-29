@@ -53,7 +53,7 @@ import {
   getAvailableEpisodesBySeason,
   getDefaultUnavailableSeasonSelections,
   getRequestableTvSelections,
-  isActiveSeasonRequest,
+  isOutstandingSeasonRequest,
   mergeEpisodeNumbersBySeason,
 } from '@app/utils/tvRequestSelection';
 import { hasLinkedWatchAheadAccount } from '@app/utils/watchAhead';
@@ -254,7 +254,7 @@ const TvRequestModal = ({
   const editingSeasonSelections: SeasonEpisodeSelection[] = (
     editRequest?.seasons ?? []
   )
-    .filter(isActiveSeasonRequest)
+    .filter(isOutstandingSeasonRequest)
     .map((season) => ({
       seasonNumber: season.seasonNumber,
       ...(season.episodeNumbers
@@ -635,7 +635,7 @@ const TvRequestModal = ({
   const currentlyRemaining =
     (quota?.tv.remaining ?? 0) -
     selectedSeasons.length +
-    (editRequest?.seasons.filter(isActiveSeasonRequest) ?? []).length;
+    (editRequest?.seasons.filter(isOutstandingSeasonRequest) ?? []).length;
 
   const showAlreadyAvailableToast = () => {
     addToast(intl.formatMessage(messages.alreadyAvailable), {
@@ -957,7 +957,7 @@ const TvRequestModal = ({
       .flatMap((request) => request.seasons)
       .filter(
         (season) =>
-          isActiveSeasonRequest(season) && season.episodeNumbers != null
+          isOutstandingSeasonRequest(season) && season.episodeNumbers != null
       )
       .forEach((season) => {
         requestedEpisodes[season.seasonNumber] = [
@@ -991,7 +991,7 @@ const TvRequestModal = ({
         return [
           ...requestedSeasons,
           ...request.seasons
-            .filter(isActiveSeasonRequest)
+            .filter(isOutstandingSeasonRequest)
             .filter((season) => season.episodeNumbers == null)
             .map((sr) => sr.seasonNumber),
         ];
@@ -1303,7 +1303,7 @@ const TvRequestModal = ({
     !requestOverrides?.ignoreQuota &&
     requestableSelections.length >
       (quota.tv.remaining ?? 0) +
-        (editRequest?.seasons.filter(isActiveSeasonRequest).length ?? 0);
+        (editRequest?.seasons.filter(isOutstandingSeasonRequest).length ?? 0);
   const fullQuotaExceeded =
     !!quota?.tv.limit &&
     !requestOverrides?.ignoreQuota &&
@@ -1841,7 +1841,7 @@ const TvRequestModal = ({
               onSelectionsChange={(nextSelections) => {
                 const allowedSelections =
                   (quota?.tv.remaining ?? 0) +
-                  (editRequest?.seasons.filter(isActiveSeasonRequest).length ??
+                  (editRequest?.seasons.filter(isOutstandingSeasonRequest).length ??
                     0);
                 if (
                   !quota?.tv.limit ||

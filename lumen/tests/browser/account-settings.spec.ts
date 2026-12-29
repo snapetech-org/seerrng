@@ -808,6 +808,7 @@ test('account settings preserve failed profile edits and save only changes and p
     username: 'Viewer',
     email: 'viewer@example.test',
     preferredLanguages: { all: 'en', movie: 'fr', tv: null, book: 'zz' },
+    seasonRequestFirstEpisodeOnly: false,
   };
   const writes: unknown[] = [];
   let reject = true;
@@ -863,17 +864,32 @@ test('account settings preserve failed profile edits and save only changes and p
   await openSections(page);
   const displayName = page.getByLabel('Display Name', { exact: true });
   await expect(displayName).toHaveValue('Viewer');
+  const firstEpisode = page.getByRole('checkbox', {
+    name: 'Request only the first episode of each selected season',
+  });
+  await expect(firstEpisode).not.toBeChecked();
+  if ((page.viewportSize()?.width ?? 1440) <= 640) {
+    const row = page.locator('#tv-first-episode-only');
+    const meta = await row.locator('.setting-row-meta').boundingBox();
+    const control = await row.locator('.setting-row-control').boundingBox();
+    if (!meta || !control)
+      throw new Error('Episode setting layout is missing.');
+    expect(meta.width).toBeGreaterThan(200);
+    expect(control.y).toBeGreaterThanOrEqual(meta.y + meta.height - 1);
+  }
+  await firstEpisode.check();
   await displayName.fill('Updated Viewer');
   await page.getByRole('button', { name: 'Save Changes' }).click();
   await expect(
     page.getByText('Could not save the profile.', { exact: false })
   ).toBeVisible();
   await expect(displayName).toHaveValue('Updated Viewer');
+  await expect(firstEpisode).toBeChecked();
   await page.getByRole('button', { name: 'Save Changes' }).click();
   await expect(page.getByText('Settings saved successfully!')).toBeVisible();
   expect(writes).toEqual([
-    { username: 'Updated Viewer' },
-    { username: 'Updated Viewer' },
+    { username: 'Updated Viewer', seasonRequestFirstEpisodeOnly: true },
+    { username: 'Updated Viewer', seasonRequestFirstEpisodeOnly: true },
   ]);
   const movieLanguage = page.getByLabel('Movie Language Override');
   const seriesLanguage = page.getByLabel('Series Language Override');

@@ -318,7 +318,9 @@ const Sidebar = ({
                                 brandLogo ?? versionedAsset('/logo_full.svg')
                               }
                               unoptimized={!!brandLogo}
-                              alt="Seerr"
+                              alt={
+                                currentSettings.applicationTitle || 'SeerrNG'
+                              }
                               fill
                               className="object-contain object-left rtl:object-right"
                             />
@@ -369,7 +371,7 @@ const Sidebar = ({
                       <Image
                         src={brandLogo ?? versionedAsset('/logo_full.svg')}
                         unoptimized={!!brandLogo}
-                        alt="Seerr"
+                        alt={currentSettings.applicationTitle || 'SeerrNG'}
                         fill
                         className="object-contain object-left rtl:object-right"
                         loading="eager"

@@ -20,7 +20,7 @@ import type {
 } from '@server/models/Book';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { useMemo, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useIntl } from 'react-intl';
 import useSWR from 'swr';
 
@@ -39,7 +39,6 @@ const AuthorDetails = () => {
   const { hasPermission } = useUser();
   const authorId = router.query.authorId as string | undefined;
   const [showBulkRequestModal, setShowBulkRequestModal] = useState(false);
-  const sawDownload = useRef(false);
   const [cursor, setCursor] = useState<{ id?: string; offsets: number[] }>({
     offsets: [],
   });
@@ -55,7 +54,6 @@ const AuthorDetails = () => {
       refreshInterval: (latest) =>
         mediaListRefreshInterval(
           (latest?.works ?? []).map((work) => work.mediaInfo),
-          sawDownload,
           15000
         ),
     }
@@ -67,7 +65,6 @@ const AuthorDetails = () => {
       refreshInterval: (latest) =>
         mediaListRefreshInterval(
           (latest?.works ?? []).map((work) => work.mediaInfo),
-          sawDownload,
           15000
         ),
     }

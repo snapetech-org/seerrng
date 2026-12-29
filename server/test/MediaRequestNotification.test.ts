@@ -200,7 +200,7 @@ describe('MediaRequest.sendNotification', () => {
       media,
       Notification.MEDIA_AVAILABLE
     );
-    assert.strictEqual(savedPayload.mediaUrl, '/requests/status?requestId=21');
+    assert.strictEqual(savedPayload.mediaUrl, '/requests?requestId=21');
   });
 });
 

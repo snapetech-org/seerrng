@@ -1,6 +1,6 @@
 {
   "name": "seerrng",
-  "version": "3.72.77",
+  "version": "3.72.81",
   "private": true,
   "packageManager": "pnpm@10.24.0",
   "scripts": {
@@ -131,7 +131,7 @@
     "react": "19.3.1",
     "react-ace": "15.0.0",
     "react-animate-height": "3.2.4",
-    "react-aria": "3.53.1",
+    "react-aria": "3.54.0",
     "react-dom": "19.3.1",
     "react-hot-toast": "^2.6.1",
     "react-intersection-observer": "11.0.1",
@@ -149,8 +149,8 @@
     "swr": "2.5.1",
     "tailwind-merge": "^3.7.1",
     "typeorm": "1.1.2",
-    "ua-parser-js": "2.0.10",
-    "undici": "^8.12.3",
+    "ua-parser-js": "2.0.11",
+    "undici": "^8.14.1",
     "validator": "^13.15.35",
     "web-push": "3.6.7",
     "wink-jaro-distance": "^2.0.0",

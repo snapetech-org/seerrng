@@ -97,7 +97,7 @@ export const messages = {
   'components.IndexerSearch.grabs': 'Descargas',
   'components.IndexerSearch.intro':
     'Busca lanzamientos en tus indexadores de Prowlarr para todas las categorías de contenido de SeerrNG.',
-  'components.IndexerSearch.leechers': 'Leechers',
+  'components.IndexerSearch.leechers': 'Clientes en descarga',
   'components.IndexerSearch.loadFailed':
     'No se pudo cargar la configuración de búsqueda de Prowlarr.',
   'components.IndexerSearch.loadMore': 'Cargar más resultados',
@@ -125,7 +125,7 @@ export const messages = {
   'components.IndexerSearch.searchFailed':
     'La búsqueda en Prowlarr falló. Revisa la conexión e inténtalo de nuevo.',
   'components.IndexerSearch.searching': 'Buscando indexadores...',
-  'components.IndexerSearch.seeders': 'Seeders',
+  'components.IndexerSearch.seeders': 'Semillas',
   'components.IndexerSearch.sendToDownloader': 'Enviar al descargador',
   'components.IndexerSearch.sendingToDownloader': 'Enviando…',
   'components.IndexerSearch.sentToDownloader':
@@ -134,6 +134,7 @@ export const messages = {
   'components.IndexerSearch.title': 'Búsqueda de indexadores',
   'components.IndexerSearch.tooManySearches':
     'Se alcanzó el límite de búsquedas. Espera un minuto antes de volver a buscar.',
+  'components.IssueDetails.allepisodes': 'Todos los episodios',
   'components.Layout.Sidebar.blocklist': 'Bloqueo',
   'components.Layout.Sidebar.browseadult': 'Contenido para adultos',
   'components.Layout.Sidebar.browseaudiobooks': 'Audiolibros',
@@ -144,6 +145,7 @@ export const messages = {
   'components.Layout.Sidebar.browsesports': 'Deportes',
   'components.Layout.Sidebar.browsetv': 'Series',
   'components.Layout.Sidebar.calendar': 'Calendario',
+  'components.Layout.Sidebar.comingSoon': 'Próximamente',
   'components.Layout.Sidebar.discover': 'Descubre',
   'components.Layout.Sidebar.downloads': 'Bandeja de descargas',
   'components.Layout.Sidebar.following': 'Siguiendo',
@@ -155,6 +157,8 @@ export const messages = {
   'components.Layout.Sidebar.share': 'Compartir e identificar',
   'components.Layout.Sidebar.swipe': 'Deslizar',
   'components.Layout.Sidebar.users': 'Usuarios',
+  'components.Layout.Sidebar.watchSessions': 'Sesiones de visualización',
+  'components.Layout.Sidebar.you': 'Tú',
   'components.Layout.UserDropdown.myprofile': 'Perfil',
   'components.LiveTv.FollowedTeams.choose': 'Elige un equipo',
   'components.LiveTv.FollowedTeams.description':
@@ -199,52 +203,54 @@ export const messages = {
   'components.NotificationTypeSelector.adminissueresolvedDescription':
     'Notificar cuando otros usuarios resuelvan incidencias.',
   'components.NotificationTypeSelector.issuecomment':
-    'Comentario de Incidencia',
+    'Comentario añadido a la incidencia',
   'components.NotificationTypeSelector.issuecommentDescription':
     'Envía notificaciones cuando las incidencias reciben nuevos comentarios.',
-  'components.NotificationTypeSelector.issuecreated': 'Incidencia Reportada',
+  'components.NotificationTypeSelector.issuecreated': 'Incidencia notificada',
   'components.NotificationTypeSelector.issuecreatedDescription':
     'Enviar notificaciones cuando las incidencias sean reportadas.',
-  'components.NotificationTypeSelector.issuereopened': 'Incidencia Reabierta',
+  'components.NotificationTypeSelector.issuereopened': 'Incidencia reabierta',
   'components.NotificationTypeSelector.issuereopenedDescription':
     'Enviar notificación cuando se reabran incidencias.',
-  'components.NotificationTypeSelector.issueresolved': 'Incidencia Resuelta',
+  'components.NotificationTypeSelector.issueresolved': 'Incidencia resuelta',
   'components.NotificationTypeSelector.issueresolvedDescription':
     'Enviar notificación cuando se resuelvan incidencias.',
   'components.NotificationTypeSelector.mediaAutoApproved':
-    'Petición Aprobada Automáticamente',
+    'Solicitud aprobada automáticamente',
   'components.NotificationTypeSelector.mediaAutoApprovedDescription':
     'Envía notificaciones cuando los usuarios solicitan nuevos contenidos que se aprueban automáticamente.',
-  'components.NotificationTypeSelector.mediaapproved': 'Petición Aprobada',
+  'components.NotificationTypeSelector.mediaPendingUpdated':
+    'Solicitud pendiente actualizada',
+  'components.NotificationTypeSelector.mediaPendingUpdatedDescription':
+    'Enviar notificaciones cuando cambien el propietario, las selecciones o las opciones de adquisición de una solicitud pendiente.',
+  'components.NotificationTypeSelector.mediaapproved': 'Solicitud aprobada',
   'components.NotificationTypeSelector.mediaapprovedDescription':
     'Envía una notificación cuando el contenido solicitado es aprobado manualmente.',
   'components.NotificationTypeSelector.mediaautorequested':
-    'Petición Enviada Automáticamente',
+    'Contenido solicitado automáticamente',
   'components.NotificationTypeSelector.mediaautorequestedDescription':
     'Reciba notificaciones cuando se envíen automáticamente nuevas solicitudes de medios para elementos de su lista de seguimiento.',
-  'components.NotificationTypeSelector.mediaavailable':
-    'Contenido solicitado disponible',
+  'components.NotificationTypeSelector.mediaavailable': 'Contenido disponible',
   'components.NotificationTypeSelector.mediaavailableDescription':
     'Envía una notificación cuando el contenido solicitado está disponible.',
-  'components.NotificationTypeSelector.mediadeclined': 'Petición Rechazada',
+  'components.NotificationTypeSelector.mediadeclined': 'Solicitud rechazada',
   'components.NotificationTypeSelector.mediadeclinedDescription':
     'Envía notificaciones cuando las solicitudes sean rechazadas.',
-  'components.NotificationTypeSelector.mediafailed':
-    'Fallo en el procesamiento de la solicitud',
+  'components.NotificationTypeSelector.mediafailed': 'Error en la solicitud',
   'components.NotificationTypeSelector.mediafailedDescription':
     'Enviar notificaciones cuando no se puedan añadir solicitudes de medios a Radarr, Sonarr, Lidarr o Bookshelf.',
   'components.NotificationTypeSelector.mediarequested':
-    'Petición pendiente de aprobar',
+    'Solicitud pendiente de aprobación',
   'components.NotificationTypeSelector.mediarequestedDescription':
     'Envía una notificación cuando se solicita nuevo contenido que requiere ser aprobado.',
   'components.NotificationTypeSelector.notificationTypes':
     'Tipos de Notificación',
   'components.NotificationTypeSelector.softwareStatus':
-    'Actualizaciones de solicitudes de software',
+    'Estado de la solicitud de software actualizado',
   'components.NotificationTypeSelector.softwareStatusDescription':
     'Enviar notificaciones para solicitudes de software en espera de aprobación o que fueron aprobadas, rechazadas o fallidas.',
   'components.NotificationTypeSelector.softwareavailable':
-    'Solicitud de software disponible',
+    'Software disponible',
   'components.NotificationTypeSelector.softwareavailableDescription':
     'Reciba notificaciones cuando las ROMs y los juegos de PC solicitados estén listos para descargar.',
   'components.NotificationTypeSelector.userSoftwareStatusDescription':
@@ -328,6 +334,23 @@ export const messages = {
   'components.PermissionEdit.viewrecent': 'Ver contenido añadido recientemente',
   'components.PermissionEdit.viewrequests': 'Ver Solicitudes',
   'components.PermissionEdit.viewwatchlists': 'Ver listas de seguimiento',
+  'components.Persius.audiobooks': 'Audiolibros',
+  'components.Persius.books': 'Libros',
+  'components.Persius.comingSoon': 'Próximamente',
+  'components.Persius.discover': 'Descubrir',
+  'components.Persius.empty': 'No hay títulos que mostrar.',
+  'components.Persius.failed': 'No se ha podido cargar esta sección.',
+  'components.Persius.genres': 'Géneros',
+  'components.Persius.loading': 'Cargando…',
+  'components.Persius.movies': 'Películas',
+  'components.Persius.popularAudio': 'Audiolibros populares',
+  'components.Persius.popularMovies': 'Películas populares',
+  'components.Persius.popularNow': 'Lo más popular ahora',
+  'components.Persius.popularSeries': 'Series populares',
+  'components.Persius.retry': 'Intentar de nuevo',
+  'components.Persius.searchAll': 'Películas, series, libros, narradores…',
+  'components.Persius.seeAll': 'Ver todo',
+  'components.Persius.series': 'Serie',
   'components.RequestEpisodeQueueControl.watchAheadLoading':
     'Cargando tu configuración de cola de episodios…',
   'components.RequestEpisodeQueueControl.watchAheadOff': 'Desactivado',
@@ -849,6 +872,10 @@ export const messages = {
   'components.Settings.SettingsMain.spotifyClientId': 'Spotify ID de cliente',
   'components.Settings.SettingsMain.spotifyClientSecret':
     'Spotify Secreto del cliente',
+  'components.Settings.SettingsMain.trackEpisodeAvailability':
+    'Seguimiento de la disponibilidad de cada episodio',
+  'components.Settings.SettingsMain.trackEpisodeAvailabilityTip':
+    'Registrar qué episodios de series tienen archivos en Sonarr, Plex, Jellyfin o Emby durante los análisis de la biblioteca. El seguimiento en Sonarr requiere TheTVDB. Para cada biblioteca de series del servidor multimedia, configura el orden de numeración de episodios para que coincida con el proveedor de metadatos de series o anime seleccionado. Los análisis incompletos conservan los últimos resultados completos; los indicadores 4K requieren que esté activada la opción Habilitar 4K.',
   'components.Settings.SettingsMain.tvSeasonWatchGateEnabled':
     'Requerir que la temporada anterior haya sido vista',
   'components.Settings.SettingsMain.tvSeasonWatchGateEnabledTip':
@@ -870,7 +897,7 @@ export const messages = {
   'components.Settings.SettingsNetwork.apiRequestTimeout':
     'API Solicitud de tiempo',
   'components.Settings.SettingsNetwork.apiRequestTimeoutTip':
-    'Tiempo máximo (en segundos) para esperar respuestas de servicios externos como Radarr, Sonarr, Lidarr o Bookshelf. Listo para 0 sin tiempo.',
+    'Tiempo máximo (en segundos) de espera para respuestas de servicios externos como Radarr, Sonarr, Lidarr o Bookshelf. Establezca 0 para no aplicar ningún límite de tiempo.',
   'components.Settings.SettingsNetwork.caFile': 'CA chain file (opcional)',
   'components.Settings.SettingsNetwork.certificateFile':
     'Archivo de certificado',
@@ -917,7 +944,7 @@ export const messages = {
     'Proxy bypass para direcciones locales',
   'components.Settings.SettingsNetwork.proxyEnabled': 'Proxy HTTP(S)',
   'components.Settings.SettingsNetwork.proxyEnabledTip':
-    'Enviar TODAS las solicitudes de HTTP/HTTPS salientes a través de un servidor proxy (host/port). NO permite la configuración de HTTPS, SSL o certificado.',
+    'Enviar TODAS las solicitudes HTTP/HTTPS salientes a través de un servidor proxy (host/puerto). NO habilita HTTPS, SSL ni la configuración de certificados.',
   'components.Settings.SettingsNetwork.proxyHostname': 'Nombre de host proxy',
   'components.Settings.SettingsNetwork.proxyPassword': 'Contraseña del proxy',
   'components.Settings.SettingsNetwork.proxyPort': 'Puerto del proxy',
@@ -934,8 +961,7 @@ export const messages = {
     'Mostrar aviso de certificado en el inicio de sesión',
   'components.Settings.SettingsNetwork.showProvidedCertificateNoticeTip':
     'Mostrar el aviso de huella digital del certificado proporcionado en las páginas de inicio de sesión y configuración.',
-  'components.Settings.SettingsNetwork.tlsDisabled':
-    'Discapacitados (señal HTTP directo o usa un proxy inverso)',
+  'components.Settings.SettingsNetwork.tlsDisabled': 'Desactivado',
   'components.Settings.SettingsNetwork.tlsHosts':
     'Nombres de host HTTPS y direcciones IP firmadas',
   'components.Settings.SettingsNetwork.tlsHostsTip':
@@ -971,9 +997,8 @@ export const messages = {
   'components.Settings.SettingsSwipe.aiAnthropic': 'Antrópico Claude',
   'components.Settings.SettingsSwipe.aiNone': 'OFF (pedido de catálogo)',
   'components.Settings.SettingsSwipe.aiNote':
-    'Opcional: conectar un proveedor de inteligencia artificial para ordenar cada cubierta y explicar por qué se eligió un título. Decks todavía vienen sólo de los catálogos de SeerrNG, y girar sigue funcionando si el proveedor de AI no está disponible. Los títulos, las notas de gusto y la historia de los golpes se envían al proveedor cuando esto está encendido.',
-  'components.Settings.SettingsSwipe.aiOpenAi':
-    'OpenAI o compatible (Ollama, LM Studio)',
+    'Opcional: conecta un proveedor de IA para ordenar cada mazo y explicar por qué se eligió un título. Los mazos siguen procediendo únicamente de los catálogos de SeerrNG, y se puede seguir deslizando aunque el proveedor de IA no esté disponible. Si se activa esta opción, se envían al proveedor los títulos, las notas sobre gustos y el historial de deslizamientos.',
+  'components.Settings.SettingsSwipe.aiOpenAi': 'Compatible con OpenAI',
   'components.Settings.SettingsSwipe.aiProvider': 'Pedidos de IA',
   'components.Settings.SettingsSwipe.apiKey': 'Clave de API antropópica',
   'components.Settings.SettingsSwipe.baseUrl': 'URL base',
@@ -1146,6 +1171,8 @@ export const messages = {
     'Solicitado el {date}',
   'components.UserList.TvSeasonWatchGateApprovalQueue.title':
     'Solicitudes de visionado de la temporada anterior',
+  'components.UserProfile.UserSettings.UserClientTokens.title':
+    'Tokens de cliente',
   'components.UserProfile.UserSettings.UserEpisodeQueueSettings.defaultHelp':
     'Esto se aplica a todas las solicitudes interactivas de TV existentes y futuras de este usuario. Cada solicitud comienza con un episodio, y la reproducción mantiene solicitado el número de episodios próximos seleccionados.',
   'components.UserProfile.UserSettings.UserEpisodeQueueSettings.defaultLabel':
@@ -1259,9 +1286,15 @@ export const messages = {
     'Región de transmisión',
   'components.UserProfile.UserSettings.UserGeneralSettings.streamingRegionTip':
     'Mostrar sitios de transmisión por disponibilidad regional',
+  'components.UserProfile.UserSettings.UserGeneralSettings.streamingSubscriptions':
+    'Suscripciones de streaming',
+  'components.UserProfile.UserSettings.UserGeneralSettings.streamingSubscriptionsTip':
+    'Selecciona los servicios a los que está suscrito este usuario. Las reglas de solicitud usan la región de streaming del usuario, luego la región global y, por último, Estados Unidos. Los títulos de alquiler y compra no cuentan.',
   'components.UserProfile.UserSettings.UserGeneralSettings.toastSettingsSuccess':
     '¡Ajustes guardados con éxito!',
   'components.UserProfile.UserSettings.UserGeneralSettings.user': 'Usuario',
+  'components.UserProfile.UserSettings.UserLinkedAccountsSettings.linkIdentityProvider':
+    'Vincular proveedor de identidad',
   'components.UserProfile.UserSettings.UserLinkedAccountsSettings.linkedAccounts':
     'Cuentas asociadas',
   'components.UserProfile.UserSettings.UserLinkedAccountsSettings.noLinkedAccounts':
@@ -1456,6 +1489,7 @@ export const messages = {
     'Activar para mi cuenta',
   'components.UserProfile.UserSettings.menuAdvancedTheme': 'Avances Tema',
   'components.UserProfile.UserSettings.menuChangePass': 'Contraseña',
+  'components.UserProfile.UserSettings.menuClientTokens': 'Tokens de cliente',
   'components.UserProfile.UserSettings.menuLinkedAccounts':
     'Cuentas vinculadas',
   'components.UserProfile.UserSettings.menuNotifications': 'Notificaciones',
@@ -1919,4 +1953,9281 @@ export const messages = {
   'components.Layout.Sidebar.browsecomics': 'Cómics',
   'i18n.edit': 'Editar',
   'i18n.save': 'Guardar Cambios',
+  'lumen.account.administratorAccess':
+    'Esta cuenta tiene permisos de administración.',
+  'lumen.account.backToSettings': 'Volver a los ajustes de la cuenta',
+  'lumen.account.backToYou': 'Volver a «Tú»',
+  'lumen.account.cardTitleOnHover':
+    'Al pasar el cursor o enfocar con el teclado',
+  'lumen.account.cardTitleSettingsLoading':
+    'Cargando los ajustes de los títulos de las tarjetas…',
+  'lumen.account.cardTitleSettingsConfirmFailure':
+    'No se han podido confirmar los ajustes guardados de los títulos de las tarjetas.',
+  'lumen.account.cardTitleSettingsSaveFailure':
+    'No se han podido guardar los ajustes de los títulos de las tarjetas. Inténtalo de nuevo.',
+  'lumen.account.cardTitleSettingsSaved':
+    'Se han guardado los ajustes de los títulos de las tarjetas.',
+  'lumen.account.clearShown': 'Borrar los que se muestran',
+  'lumen.account.filterStreamingServices': 'Filtrar servicios de streaming',
+  'lumen.account.linked.authorizationStartFailure':
+    'No se ha podido iniciar la autorización. Comprueba la configuración del proveedor y la URL de la aplicación SeerrNG.',
+  'lumen.account.linked.authorizePlex': 'Autorizar Plex',
+  'lumen.account.linked.cancelAuthorization': 'Cancelar autorización',
+  'lumen.account.linked.linkAccount': 'Vincular cuenta',
+  'lumen.account.linked.linkFailure':
+    'No se ha podido vincular la cuenta. Comprueba las credenciales del servidor multimedia e inténtalo de nuevo.',
+  'lumen.account.linked.linkMediaServer': 'Vincular {provider}',
+  'lumen.account.linked.linkProvider': 'Vincular {provider}',
+  'lumen.account.linked.linkedNotice': 'Cuenta vinculada.',
+  'lumen.account.linked.linkedProviders': 'proveedores vinculados',
+  'lumen.account.linked.loading': 'Cargando cuentas vinculadas…',
+  'lumen.account.linked.localPassword': 'Contraseña local',
+  'lumen.account.linked.localSignInStatus': 'estado del inicio de sesión local',
+  'lumen.account.linked.mediaServerPassword':
+    'Contraseña del servidor multimedia',
+  'lumen.account.linked.mediaServerUsername':
+    'Nombre de usuario del servidor multimedia',
+  'lumen.account.linked.noProviders': 'No hay proveedores vinculados.',
+  'lumen.account.linked.oidcFailure':
+    'No se ha podido completar la vinculación con el proveedor de identidad. Vuelve a empezar desde Cuentas vinculadas.',
+  'lumen.account.linked.plexFailure':
+    'No se ha podido completar la autorización de Plex o vincular la cuenta.',
+  'lumen.account.linked.quickConnect': 'Quick Connect de Jellyfin',
+  'lumen.account.linked.quickConnectFailure':
+    'No se ha podido completar Quick Connect. Vuelve a empezar para obtener un código nuevo.',
+  'lumen.account.linked.quickConnectInstruction':
+    'Introduce {code} en una app de Jellyfin en la que hayas iniciado sesión para aprobar la vinculación.',
+  'lumen.account.linked.signInMethods': 'Métodos de inicio de sesión',
+  'lumen.account.linked.startQuickConnect': 'Iniciar Quick Connect',
+  'lumen.account.linked.unlinkAccount': 'Desvincular cuenta',
+  'lumen.account.linked.unlinkBlocked':
+    'SeerrNG ha bloqueado la desvinculación. Comprueba que tienes otra forma de iniciar sesión.',
+  'lumen.account.linked.unlinkBody':
+    'Ya no podrás iniciar sesión en esta cuenta a través de {provider}.',
+  'lumen.account.linked.unlinkFailure':
+    'No se ha podido confirmar la desvinculación. Actualiza la lista de cuentas vinculadas antes de volver a intentarlo.',
+  'lumen.account.linked.unlinkProvider': 'Desvincular {provider}',
+  'lumen.account.linked.unlinkTitle': '¿Desvincular esta cuenta?',
+  'lumen.account.linked.unlinkedNotice': 'Cuenta desvinculada.',
+  'lumen.account.linked.waitingAuthorization': 'Esperando autorización…',
+  'lumen.account.loadForbidden': 'No tienes permiso para ver esta información.',
+  'lumen.account.loadMediaLanguagesFailure':
+    'No se han podido cargar los idiomas del contenido',
+  'lumen.account.loadNetworkFailure':
+    'No se ha podido conectar con el servidor. Comprueba tu conexión y vuelve a intentarlo.',
+  'lumen.account.loadOffline':
+    'No tienes conexión. Comprueba tu conexión y vuelve a intentarlo.',
+  'lumen.account.loadPasswordFailure':
+    'No se han podido cargar los ajustes de contraseña',
+  'lumen.account.loadProfileFailure':
+    'No se han podido cargar los ajustes del perfil',
+  'lumen.account.loadRateLimited':
+    'Demasiadas peticiones. Espera un minuto y vuelve a intentarlo.',
+  'lumen.account.loadServerFailure':
+    'Se ha producido un problema en el servidor. Vuelve a intentarlo en unos instantes.',
+  'lumen.account.loadSessionExpired':
+    'Tu sesión ha terminado. Vuelve a iniciar sesión.',
+  'lumen.account.loadTimeout':
+    'El servidor ha tardado demasiado en responder. Vuelve a intentarlo.',
+  'lumen.account.loadUnknownFailure':
+    'No se ha podido cargar esta información.',
+  'lumen.account.loading': 'Cargando…',
+  'lumen.account.loadingPasswordSettings':
+    'Cargando los ajustes de contraseña…',
+  'lumen.account.loadingProfileSettings': 'Cargando los ajustes del perfil…',
+  'lumen.account.loadingStreamingProviders':
+    'Cargando los proveedores de streaming…',
+  'lumen.account.managedByPlex': 'Gestionado por Plex.',
+  'lumen.account.maxStreamingServices':
+    'Selecciona un máximo de 500 servicios.',
+  'lumen.account.noAdditionalPermissions':
+    'Esta cuenta no tiene permisos adicionales.',
+  'lumen.account.noLocalPassword': 'Esta cuenta no tiene una contraseña local.',
+  'lumen.account.noMatchingStreamingServices':
+    'No hay servicios de streaming que coincidan.',
+  'lumen.account.passwordChangeForbidden':
+    'Comprueba tu contraseña actual y los permisos de tu cuenta.',
+  'lumen.account.passwordChangeUnconfirmed':
+    'No se ha podido confirmar el cambio de contraseña. Comprueba tus credenciales antes de volver a intentarlo.',
+  'lumen.account.plexWatchlistTip':
+    'Solicita automáticamente los títulos que añadas a la lista de seguimiento de Plex.',
+  'lumen.account.profileConfirmFailure':
+    'SeerrNG ha aceptado los cambios, pero no se ha podido cargar el perfil actualizado.',
+  'lumen.account.profileSaveFailure':
+    'No se ha podido guardar el perfil. Comprueba los valores e inténtalo de nuevo.',
+  'lumen.account.profileSaveForbidden':
+    'No tienes permiso para cambiar estos ajustes.',
+  'lumen.account.profileSaveMismatch':
+    'SeerrNG ha guardado valores distintos. Revisa el perfil actualizado.',
+  'lumen.account.retry': 'Reintentar',
+  'lumen.account.selectedCount': 'Selección: {count}',
+  'lumen.account.saveCardTitles': 'Guardar títulos de las tarjetas',
+  'lumen.account.savePassword': 'Guardar contraseña',
+  'lumen.account.saveStreamingSubscriptions':
+    'Guardar suscripciones de streaming',
+  'lumen.account.saveThemeColors': 'Guardar colores del tema',
+  'lumen.account.saving': 'Guardando…',
+  'lumen.account.rootFoldersTitle': 'Carpetas predeterminadas para solicitudes',
+  'lumen.account.rootFoldersDescription':
+    'Elige una carpeta de destino predeterminada para las solicitudes de cada servicio. Si no eliges ninguna, se usará la carpeta predeterminada del servicio.',
+  'lumen.account.rootFoldersLoadFailure':
+    'No se han podido cargar los ajustes de las carpetas para solicitudes.',
+  'lumen.account.rootFoldersOptionsFailure':
+    'No se han podido cargar las opciones de carpetas de los servicios.',
+  'lumen.account.rootFoldersMismatch':
+    'Las carpetas guardadas no coinciden con las seleccionadas. Revisa los valores actuales.',
+  'lumen.account.rootFoldersSaveFailure':
+    'No se han podido guardar los ajustes de las carpetas para solicitudes.',
+  'lumen.account.rootFolder.movie': 'Películas',
+  'lumen.account.rootFolder.series': 'Series',
+  'lumen.account.rootFolder.music': 'Música',
+  'lumen.account.rootFolder.books': 'Libros',
+  'lumen.account.rootFolder.audiobooks': 'Audiolibros',
+  'lumen.account.rootFolder.comics': 'Cómics',
+  'lumen.account.rootFolderDefault':
+    'Usar la carpeta predeterminada del servicio',
+  'lumen.account.rootFolderUnavailable':
+    'Carpeta guardada (no disponible actualmente)',
+  'lumen.account.rootFolderServiceFailure':
+    'No se han podido cargar las carpetas de este servicio.',
+  'lumen.account.rootFolderNoServices':
+    'No hay servicios configurados para gestionar solicitudes.',
+  'lumen.account.saveRootFolders': 'Guardar carpetas para solicitudes',
+  'lumen.account.selectShown': 'Seleccionar los visibles',
+  'lumen.account.streamingSubscriptions': 'Suscripciones de streaming',
+  'lumen.account.streamingSubscriptionsConfirmFailure':
+    'No se han podido confirmar las suscripciones guardadas. Inténtalo de nuevo.',
+  'lumen.account.streamingSubscriptionsSaveFailure':
+    'No se han podido guardar las suscripciones de streaming. Inténtalo de nuevo.',
+  'lumen.account.streamingSubscriptionsSaved':
+    'Se han guardado las suscripciones de streaming.',
+  'lumen.account.streamingSubscriptionsTip':
+    'Selecciona los servicios disponibles en {region} a los que tienes suscripción. SeerrNG los tiene en cuenta para determinar qué títulos puedes solicitar.',
+  'lumen.account.themeColor.accent': 'Color de acento',
+  'lumen.account.themeColor.border': 'Borde',
+  'lumen.account.themeColor.menuDialogBackground':
+    'Fondo de menús y cuadros de diálogo',
+  'lumen.account.themeColor.pageBackground': 'Fondo de página',
+  'lumen.account.themeColor.primaryText': 'Texto principal',
+  'lumen.account.themeColor.raisedSurface': 'Superficie elevada',
+  'lumen.account.themeColor.scrolledSearchHeader':
+    'Cabecera de búsqueda al desplazarse',
+  'lumen.account.themeColor.sidebarBackgroundEnd':
+    'Color final del fondo de la barra lateral',
+  'lumen.account.themeColor.sidebarBackgroundStart':
+    'Color inicial del fondo de la barra lateral',
+  'lumen.account.themeColor.sidebarBorder': 'Borde de la barra lateral',
+  'lumen.account.themeColor.sidebarHoverBackground':
+    'Fondo de la barra lateral al pasar el cursor',
+  'lumen.account.themeColor.surface': 'Superficie',
+  'lumen.account.themeColorHelp':
+    'Introduce un color hexadecimal, como #2950e0, o deja el campo vacío para usar el valor predeterminado.',
+  'lumen.account.themeColorsSaveFailure':
+    'No se han podido guardar los colores del tema.',
+  'lumen.account.themeColorsSaved': 'Se han guardado los colores del tema.',
+  'lumen.account.themeEditAll': 'Editar todos los valores personalizados',
+  'lumen.account.themeEditColors': 'Editar colores del tema',
+  'lumen.account.themeJsonHelp':
+    'Edita el objeto de valores personalizados de la cuenta. Elimina una clave para recuperar su valor predeterminado.',
+  'lumen.account.themeOverrideConfirmFailure':
+    'El servidor aceptó los cambios, pero Lumen no pudo confirmar los colores actualizados.',
+  'lumen.account.themeOverrideInvalidJson':
+    'Introduce un objeto JSON con valores personalizados de texto o numéricos.',
+  'lumen.account.themeOverrideJson': 'Valores personalizados del tema en JSON',
+  'lumen.account.tvRequestSettings': 'Ajustes de solicitudes de series',
+  'lumen.actions.exploreAssociations': 'Explorar relaciones',
+  'lumen.actions.searchProwlarr': 'Buscar en Prowlarr',
+  'lumen.admin.administrationCategories': 'Categorías de administración',
+  'lumen.admin.allSettingsTools': 'Todos los ajustes y herramientas',
+  'lumen.admin.back': 'Administración',
+  'lumen.admin.dest.4k': 'Solicitudes en 4K',
+  'lumen.admin.dest.about': 'Acerca de SeerrNG',
+  'lumen.admin.dest.apiKey': 'Clave de API de la aplicación',
+  'lumen.admin.dest.audiobookshelf': 'Ajustes de Audiobookshelf',
+  'lumen.admin.dest.backIssue': 'Servicios de BackIssue',
+  'lumen.admin.dest.books': 'Servicios de libros y audiolibros',
+  'lumen.admin.dest.caches': 'Cachés del sistema',
+  'lumen.admin.dest.categories': 'Categorías de medios',
+  'lumen.admin.dest.connectionHosts': 'Hosts de conexión',
+  'lumen.admin.dest.discovery': 'Integraciones de descubrimiento',
+  'lumen.admin.dest.downloadClients': 'Ajustes de clientes de descarga',
+  'lumen.admin.dest.downloadRefresh':
+    'Intervalo de actualización de clientes de descarga',
+  'lumen.admin.dest.general': 'Ajustes generales',
+  'lumen.admin.dest.jellystat': 'Ajustes de Jellystat',
+  'lumen.admin.dest.jobs': 'Tareas programadas',
+  'lumen.admin.dest.kapowarr': 'Servicios de Kapowarr',
+  'lumen.admin.dest.kavita': 'Ajustes de Kavita',
+  'lumen.admin.dest.lazyLibrarian': 'Servicios de LazyLibrarian',
+  'lumen.admin.dest.libraryMigration': 'Migración de bibliotecas',
+  'lumen.admin.dest.lidarr': 'Servicios de Lidarr',
+  'lumen.admin.dest.logs': 'Registros del sistema',
+  'lumen.admin.dest.lumenSettings': 'Experiencia de los miembros',
+  'lumen.admin.dest.mediaLibraries': 'Bibliotecas del servidor multimedia',
+  'lumen.admin.dest.metadata': 'Proveedores de metadatos',
+  'lumen.admin.dest.mylar': 'Servicios de Mylar',
+  'lumen.admin.dest.navidrome': 'Ajustes de Navidrome',
+  'lumen.admin.dest.network': 'Ajustes de red',
+  'lumen.admin.dest.notifications': 'Notificaciones de la instancia',
+  'lumen.admin.dest.overrideRules': 'Reglas de excepción para solicitudes',
+  'lumen.admin.dest.prowlarr': 'Ajustes de Prowlarr',
+  'lumen.admin.dest.quotas': 'Cuotas de solicitudes predeterminadas',
+  'lumen.admin.dest.requestDefaults':
+    'Ajustes predeterminados de las solicitudes',
+  'lumen.admin.dest.defaultPermissions': 'Permisos de usuario predeterminados',
+  'lumen.admin.dest.defaultCategories': 'Categorías de usuario predeterminadas',
+  'lumen.admin.dest.radarr': 'Servicios de Radarr',
+  'lumen.admin.dest.readerDelivery': 'Envío a lectores electrónicos',
+  'lumen.admin.dest.readmeabook': 'Ajustes de ReadMeABook',
+  'lumen.admin.dest.setupGuide': 'Guía de configuración',
+  'lumen.admin.dest.shareRecognition': 'Compartir y reconocer imágenes',
+  'lumen.admin.dest.softwareAcquisition': 'Obtención de software',
+  'lumen.admin.dest.sonarr': 'Servicios de Sonarr',
+  'lumen.admin.dest.soulseek': 'Ajustes de Soulseek',
+  'lumen.admin.dest.sportarr': 'Servicios de Sportarr',
+  'lumen.admin.dest.spotifyImport': 'Importación de listas de Spotify',
+  'lumen.admin.dest.steamImport': 'Importación de la biblioteca de Steam',
+  'lumen.admin.dest.swipe': 'Ajustes de Deslizar',
+  'lumen.admin.dest.tunerr': 'Ajustes de Tunerr',
+  'lumen.admin.dest.users': 'Usuarios',
+  'lumen.admin.dest.whisparr': 'Servicios de Whisparr',
+  'lumen.admin.group.booksAudiobooks': 'Audiolibros y libros',
+  'lumen.admin.group.music': 'Música',
+  'lumen.admin.group.systemServices': 'Servicios del sistema',
+  'lumen.admin.group.tvMovies': 'Series y películas',
+  'lumen.admin.noSettingsMatch':
+    'No hay ajustes que coincidan con la búsqueda.',
+  'lumen.admin.open': 'Abrir',
+  'lumen.admin.searchResults': 'Resultados de búsqueda',
+  'lumen.admin.searchSettings': 'Buscar en los ajustes',
+  'lumen.admin.settingsTools': 'Ajustes y herramientas',
+  'lumen.admin.title': 'Administración',
+  'lumen.adminAbout.backToAccount': 'Administración',
+  'lumen.adminAbout.developmentBuild':
+    'Este servidor ejecuta una compilación de desarrollo.',
+  'lumen.adminAbout.discord': 'Discord',
+  'lumen.adminAbout.loadingServerInformation':
+    'Cargando información del servidor…',
+  'lumen.adminAbout.releaseHistory.failure':
+    'No se ha podido cargar el historial de versiones.',
+  'lumen.adminAbout.releaseHistory.hide': 'Ocultar versiones',
+  'lumen.adminAbout.releaseHistory.loading': 'Cargando versiones…',
+  'lumen.adminAbout.releaseHistory.loadingNotes':
+    'Cargando notas de la versión…',
+  'lumen.adminAbout.releaseHistory.retry': 'Reintentar',
+  'lumen.adminAbout.releaseHistory.show': 'Mostrar versiones',
+  'lumen.adminAbout.releaseHistory.title': 'Historial de versiones',
+  'lumen.adminAbout.releaseNotes': 'Notas de la versión',
+  'lumen.adminAbout.serverInformation': 'información del servidor',
+  'lumen.adminAbout.serverInformationTitle': 'Información del servidor',
+  'lumen.adminAbout.supportAndReleases': 'Soporte y versiones',
+  'lumen.adminAbout.unavailable': 'No disponible',
+  'lumen.adminAbout.updateAvailable': 'Actualización disponible',
+  'lumen.adminAbout.versionCheckDisabled':
+    'Comprobación de versiones desactivada',
+  'lumen.adminCaches.apiCaches': 'Cachés de API',
+  'lumen.adminCaches.apiDescription':
+    'SeerrNG guarda en caché las respuestas de las API externas para mejorar el rendimiento y evitar llamadas repetidas.',
+  'lumen.adminCaches.avatars': 'Avatares',
+  'lumen.adminCaches.cacheFlushed': 'Se ha vaciado {name}.',
+  'lumen.adminCaches.confirmFlush': '¿Vaciar la caché?',
+  'lumen.adminCaches.diskLocation': 'Ubicación de la caché en disco',
+  'lumen.adminCaches.dnsFlushed': 'Se ha vaciado {name}.',
+  'lumen.adminCaches.dnsDescription':
+    'SeerrNG guarda en caché las consultas DNS para evitar solicitudes repetidas al conectarse a los servicios.',
+  'lumen.adminCaches.dnsStatsDescription':
+    'Estas estadísticas agrupan los datos de todas las entradas de la caché DNS.',
+  'lumen.adminCaches.dnsUnavailable':
+    'Los datos de la caché DNS no están disponibles.',
+  'lumen.adminCaches.flush': 'Vaciar',
+  'lumen.adminCaches.flushDnsEntry': 'Eliminar entrada de la caché DNS',
+  'lumen.adminCaches.flushFailure': 'No se ha podido vaciar esta caché.',
+  'lumen.adminCaches.imageCaches': 'Cachés de imágenes',
+  'lumen.adminCaches.imageDescription':
+    'Las imágenes en caché se guardan en el espacio de almacenamiento de SeerrNG.',
+  'lumen.adminCaches.loading': 'Cargando cachés del sistema…',
+  'lumen.adminCaches.metric.size': 'Tamaño',
+  'lumen.adminCaches.metric.cacheMaxEntries': 'Máximo de entradas',
+  'lumen.adminCaches.noApiCaches': 'No hay cachés de API.',
+  'lumen.adminCaches.noDnsEntries': 'No hay entradas en la caché DNS.',
+  'lumen.adminCaches.refresh': 'Actualizar',
+  'lumen.adminCaches.scheduledJobs': 'Tareas programadas',
+  'lumen.adminCaches.systemCaches': 'cachés del sistema',
+  'lumen.adminCaches.title': 'Cachés del sistema',
+  'lumen.adminCaches.tmdbImages': 'Imágenes de TMDB',
+  'lumen.adminCategories.adultEnabledNote':
+    'Para descubrir contenido para adultos, es necesario configurar un servicio Whisparr v3 y tener permiso en la cuenta. Las cuentas restringidas no pueden acceder a este contenido.',
+  'lumen.adminCategories.ageGateConfirmFailure':
+    'El servidor no ha confirmado que se hayan guardado los ajustes del control de edad.',
+  'lumen.adminCategories.ageGateSaveFailure':
+    'No se han podido guardar los ajustes del control de edad.',
+  'lumen.adminCategories.ageGateSaved':
+    'Se han guardado los ajustes del control de edad.',
+  'lumen.adminCategories.backToAccount': 'Administración',
+  'lumen.adminCategories.categoriesWhat': 'categorías de contenido',
+  'lumen.adminCategories.confirmFailure':
+    'El servidor no ha confirmado que se hayan guardado las categorías.',
+  'lumen.adminCategories.defaultCategoriesSaved':
+    'Se han guardado las categorías predeterminadas.',
+  'lumen.adminCategories.defaultUserCategories':
+    'Categorías predeterminadas de usuario',
+  'lumen.adminCategories.defaultsDescription':
+    'Estas opciones se aplican a las cuentas que heredan los valores predeterminados. Las restricciones de categorías de la instancia siguen vigentes.',
+  'lumen.adminCategories.loading': 'Cargando categorías de contenido…',
+  'lumen.adminCategories.saveAgeGate': 'Guardar control de edad',
+  'lumen.adminCategories.saveCategories': 'Guardar categorías',
+  'lumen.adminCategories.saveDefaultCategories':
+    'Guardar categorías predeterminadas',
+  'lumen.adminCategories.unavailable':
+    'Los ajustes de categorías no están disponibles.',
+  'lumen.adminConnectionHosts.add': 'Añadir servidor',
+  'lumen.adminConnectionHosts.backToAccount': 'Administración',
+  'lumen.adminConnectionHosts.description':
+    'Guarda nombres de host o direcciones IP para reutilizarlos en los ajustes de los servicios. Al reutilizar una dirección guardada, solo se cambia el nombre de host o la IP, sin incluir el esquema ni el puerto. No se comprueba el servidor ni se establece una conexión.',
+  'lumen.adminConnectionHosts.discard': 'Descartar cambios',
+  'lumen.adminConnectionHosts.duplicateName':
+    'Los nombres de los servidores guardados no se pueden repetir.',
+  'lumen.adminConnectionHosts.empty':
+    'No hay servidores de conexión guardados.',
+  'lumen.adminConnectionHosts.hostname': 'Nombre de host',
+  'lumen.adminConnectionHosts.invalidAddress':
+    'Introduce un nombre de host o una dirección IP válidos para guardar.',
+  'lumen.adminConnectionHosts.invalidHost':
+    'Introduce un nombre para el servidor de hasta 64 caracteres y un nombre de host o una dirección IP sin esquema ni puerto.',
+  'lumen.adminConnectionHosts.invalidPayload':
+    'Los servidores guardados no son válidos.',
+  'lumen.adminConnectionHosts.loadFailureTitle':
+    'No se han podido cargar los servidores de conexión',
+  'lumen.adminConnectionHosts.loading': 'Cargando servidores de conexión…',
+  'lumen.adminConnectionHosts.maximumHosts':
+    'Puedes guardar hasta 16 servidores de conexión.',
+  'lumen.adminConnectionHosts.name': 'Nombre',
+  'lumen.adminConnectionHosts.portIncluded':
+    'Los nombres de host guardados no pueden incluir un puerto.',
+  'lumen.adminConnectionHosts.remove': 'Eliminar servidor',
+  'lumen.adminConnectionHosts.removeHost': 'Eliminar servidor {index}',
+  'lumen.adminConnectionHosts.requiredFields':
+    'Cada servidor guardado debe tener un nombre y un nombre de host.',
+  'lumen.adminConnectionHosts.retry': 'Reintentar',
+  'lumen.adminConnectionHosts.save': 'Guardar cambios',
+  'lumen.adminConnectionHosts.saveFailure':
+    'No se han podido guardar los servidores de conexión.',
+  'lumen.adminConnectionHosts.confirmFailure':
+    'No se han podido confirmar los servidores de conexión guardados.',
+  'lumen.adminConnectionHosts.saved':
+    'Se han guardado los servidores de conexión.',
+  'lumen.adminConnectionHosts.sectionTitle': 'Servidores guardados',
+  'lumen.adminConnectionHosts.title': 'Servidores de conexión',
+  'lumen.adminConnectionHosts.what': 'servidores de conexión',
+  'lumen.adminDiscovery.back': 'Administración',
+  'lumen.adminDiscovery.clear': 'Borrar credenciales de {provider}',
+  'lumen.adminDiscovery.configured': 'Configurado',
+  'lumen.adminDiscovery.credentials':
+    'credenciales de las integraciones de Descubre',
+  'lumen.adminDiscovery.field.apiKey': 'Clave de API',
+  'lumen.adminDiscovery.field.clientId': 'ID de cliente',
+  'lumen.adminDiscovery.field.clientSecret': 'Secreto de cliente',
+  'lumen.adminDiscovery.forbidden':
+    'No tienes permiso para cambiar las credenciales de las integraciones.',
+  'lumen.adminDiscovery.help':
+    'Introduce credenciales nuevas o usa «Borrar» para eliminar las credenciales guardadas de un proveedor. Pulsa «Guardar» para aplicar los cambios.',
+  'lumen.adminDiscovery.loading':
+    'Cargando las credenciales de las integraciones de Descubre…',
+  'lumen.adminDiscovery.provider.anilist': 'AniList',
+  'lumen.adminDiscovery.provider.mdblist': 'MDBList',
+  'lumen.adminDiscovery.provider.simkl': 'Simkl',
+  'lumen.adminDiscovery.provider.trakt': 'Trakt',
+  'lumen.adminDiscovery.save': 'Guardar credenciales de Descubre',
+  'lumen.adminDiscovery.confirmFailure':
+    'No se han podido confirmar las credenciales guardadas de las integraciones de Descubre. Vuelve a intentarlo.',
+  'lumen.adminDiscovery.saveFailure':
+    'No se han podido guardar las credenciales de las integraciones de Descubre. Vuelve a intentarlo.',
+  'lumen.adminDiscovery.saved':
+    'Se han guardado las credenciales de las integraciones de Descubre.',
+  'lumen.adminDiscovery.saving': 'Guardando…',
+  'lumen.adminDiscovery.title': 'Integraciones de Descubre',
+  'lumen.adminDiscovery.unconfigured': 'Sin configurar',
+  'lumen.adminDownloadClients.addDownload': 'Añadir cliente de descargas',
+  'lumen.adminDownloadClients.addTorrent': 'Añadir cliente de torrents',
+  'lumen.adminDownloadClients.addUsenet': 'Añadir cliente de Usenet',
+  'lumen.adminDownloadClients.apiKey': 'Clave de API',
+  'lumen.adminDownloadClients.apiToken': 'Token de API',
+  'lumen.adminDownloadClients.clientType': 'Tipo de cliente',
+  'lumen.adminDownloadClients.discardChanges': 'Descartar cambios',
+  'lumen.adminDownloadClients.hostname': 'Nombre de host',
+  'lumen.adminDownloadClients.lastCheckFailed':
+    'La última comprobación ha fallado.',
+  'lumen.adminDownloadClients.lastCheckPassed':
+    'La última comprobación se completó correctamente.',
+  'lumen.adminDownloadClients.loadFailureTitle':
+    'No se ha podido cargar la configuración de los clientes de descarga',
+  'lumen.adminDownloadClients.loading':
+    'Cargando la configuración de los clientes de descarga…',
+  'lumen.adminDownloadClients.name': 'Nombre',
+  'lumen.adminDownloadClients.newClient': 'Nuevo cliente de descarga',
+  'lumen.adminDownloadClients.noClients':
+    'No hay clientes de descarga configurados.',
+  'lumen.adminDownloadClients.pageTitle':
+    'Configuración de los clientes de descarga',
+  'lumen.adminDownloadClients.password': 'Contraseña',
+  'lumen.adminDownloadClients.port': 'Puerto',
+  'lumen.adminDownloadClients.profile.both': 'Usenet y torrents',
+  'lumen.adminDownloadClients.profile.torrent': 'Torrents',
+  'lumen.adminDownloadClients.profile.usenet': 'Usenet',
+  'lumen.adminDownloadClients.readLiveProgress':
+    'Consultar el progreso en tiempo real',
+  'lumen.adminDownloadClients.refreshInterval':
+    'Intervalo de actualización (segundos)',
+  'lumen.adminDownloadClients.removeClient': 'Eliminar cliente',
+  'lumen.adminDownloadClients.removeSavedCredential':
+    'Eliminar credencial guardada',
+  'lumen.adminDownloadClients.saveChanges': 'Guardar cambios',
+  'lumen.adminDownloadClients.saveFailure':
+    'No se ha podido actualizar la configuración de los clientes de descarga.',
+  'lumen.adminDownloadClients.confirmFailure':
+    'No se ha podido confirmar la configuración guardada de los clientes de descarga.',
+  'lumen.adminDownloadClients.savedCredential': 'Credencial guardada',
+  'lumen.adminDownloadClients.sectionTitle':
+    'Progreso de las descargas en tiempo real',
+  'lumen.adminDownloadClients.settingsSaved':
+    'Se ha guardado la configuración de los clientes de descarga.',
+  'lumen.adminDownloadClients.setupProfile':
+    'Perfil de configuración de descargas',
+  'lumen.adminDownloadClients.testClient': 'Probar cliente',
+  'lumen.adminDownloadClients.testConnected':
+    'Conexión establecida con {client}.',
+  'lumen.adminDownloadClients.testConnectedVersion':
+    'Conexión establecida con {client} ({version}).',
+  'lumen.adminDownloadClients.urlBase': 'URL base',
+  'lumen.adminDownloadClients.useHttps': 'Usar HTTPS',
+  'lumen.adminDownloadClients.username': 'Nombre de usuario',
+  'lumen.adminGeneral.apiKey.confirmBody':
+    'La clave actual dejará de funcionar de inmediato. Actualiza las integraciones que la utilicen.',
+  'lumen.adminGeneral.apiKey.confirmFailure':
+    'No se ha podido confirmar la nueva clave de API.',
+  'lumen.adminGeneral.apiKey.confirmTitle':
+    '¿Quieres regenerar la clave de API de la aplicación?',
+  'lumen.adminGeneral.apiKey.copied':
+    'Se ha copiado la clave de API de la aplicación.',
+  'lumen.adminGeneral.apiKey.copy': 'Copiar clave',
+  'lumen.adminGeneral.apiKey.copyFallback':
+    'Muestra la clave para copiarla manualmente.',
+  'lumen.adminGeneral.apiKey.hide': 'Ocultar clave',
+  'lumen.adminGeneral.apiKey.keepCurrent': 'Conservar la clave actual',
+  'lumen.adminGeneral.apiKey.label': 'Clave de API',
+  'lumen.adminGeneral.apiKey.regenerate': 'Regenerar clave',
+  'lumen.adminGeneral.apiKey.regenerateFailure':
+    'No se ha podido regenerar la clave de API.',
+  'lumen.adminGeneral.apiKey.regenerated':
+    'Se ha regenerado la clave de API de la aplicación.',
+  'lumen.adminGeneral.apiKey.reveal': 'Mostrar clave',
+  'lumen.adminGeneral.apiKey.title': 'Clave de API de la aplicación',
+  'lumen.adminGeneral.application': 'Aplicación',
+  'lumen.adminGeneral.applicationSettings': 'ajustes de la aplicación',
+  'lumen.adminGeneral.applicationUrlHelp':
+    'Dirección pública que se usa en los enlaces que envía SeerrNG.',
+  'lumen.adminGeneral.availabilityDistinguish':
+    'Marcar la disponibilidad compartida',
+  'lumen.adminGeneral.availabilityHide': 'Ocultar la disponibilidad compartida',
+  'lumen.adminGeneral.availabilityShow': 'Mostrar la disponibilidad para todos',
+  'lumen.adminGeneral.backToAccount': 'Administración',
+  'lumen.adminGeneral.bundledLumen': 'Lumen integrado',
+  'lumen.adminGeneral.companionUrl': 'URL de Lumen Companion',
+  'lumen.adminGeneral.confirmFailure':
+    'No se han podido confirmar los ajustes guardados de la aplicación.',
+  'lumen.adminGeneral.defaultInterface': 'Interfaz predeterminada',
+  'lumen.adminGeneral.downloadMappings.confirmFailure':
+    'No se han podido confirmar las asignaciones de rutas guardadas.',
+  'lumen.adminGeneral.downloadMappings.field':
+    'Asignaciones de rutas de bibliotecas',
+  'lumen.adminGeneral.downloadMappings.help':
+    'Introduce una matriz JSON. Cada asignación incluye serviceType, serviceId (opcional), remoteRoot y localRoot. Usa rutas raíz que se limiten a cada biblioteca: SeerrNG solo ofrece archivos cuya ruta resuelta queda dentro de una raíz asignada.',
+  'lumen.adminGeneral.downloadMappings.jsonError':
+    'Introduce una matriz JSON con un máximo de 100 asignaciones de rutas.',
+  'lumen.adminGeneral.downloadMappings.saveButton':
+    'Guardar asignaciones de rutas',
+  'lumen.adminGeneral.downloadMappings.saveFailure':
+    'No se han podido guardar las asignaciones de rutas de bibliotecas.',
+  'lumen.adminGeneral.downloadMappings.saved':
+    'Se han guardado las asignaciones de rutas de bibliotecas.',
+  'lumen.adminGeneral.downloadMappings.title': 'Descargar copias',
+  'lumen.adminGeneral.field.applicationTitle': 'Título de la aplicación',
+  'lumen.adminGeneral.field.applicationUrl': 'URL de la aplicación',
+  'lumen.adminGeneral.field.youtubeUrl': 'URL del tráiler en YouTube',
+  'lumen.adminGeneral.fullSeerr': 'SeerrNG completo',
+  'lumen.adminGeneral.help.cacheImages':
+    'Sirve las imágenes compatibles a través del servidor de SeerrNG y guárdalas en su caché.',
+  'lumen.adminGeneral.help.enforceDefaultFrontend':
+    'Usa la interfaz predeterminada de la instancia aunque el navegador recuerde otra elección.',
+  'lumen.adminGeneral.help.jellyfinQuickConnectOnly':
+    'Usa Quick Connect para iniciar sesión en Jellyfin y desactiva el inicio de sesión con contraseña o mediante complementos de Jellyfin.',
+  'lumen.adminGeneral.help.localLogin':
+    'Permite a los usuarios iniciar sesión con su correo electrónico y contraseña de SeerrNG.',
+  'lumen.adminGeneral.help.lockLumenForNonAdmins':
+    'Redirige a Lumen integrado a los visitantes sin sesión iniciada y a los usuarios que no sean administradores cuando accedan a las páginas clásicas de SeerrNG. También oculta los enlaces a SeerrNG en la página de inicio de sesión.',
+  'lumen.adminGeneral.help.mediaServerLogin':
+    'Permite a los usuarios iniciar sesión con su cuenta vinculada del servidor multimedia.',
+  'lumen.adminGeneral.help.newPlexLogin':
+    'Permite que los usuarios del servidor multimedia que cumplan los requisitos inicien sesión sin tener que importar antes sus cuentas.',
+  'lumen.adminGeneral.help.versionCheck':
+    'Comprueba automáticamente si hay nuevas versiones en GitHub.',
+  'lumen.adminGeneral.keepSignIn':
+    'Mantén activado al menos un método de inicio de sesión.',
+  'lumen.adminGeneral.loadFailure':
+    'No se han podido cargar los ajustes de la aplicación.',
+  'lumen.adminGeneral.loading': 'Cargando los ajustes de la aplicación…',
+  'lumen.adminGeneral.mediaCategories': 'Categorías de contenido',
+  'lumen.adminGeneral.mediaServerPasswordNeeded':
+    'Los usuarios que dependen del servidor multimedia para identificarse necesitan una contraseña de SeerrNG para iniciar sesión.',
+  'lumen.adminGeneral.otherAvailability': 'Disponibilidad para otros usuarios',
+  'lumen.adminGeneral.otherAvailabilityHelp':
+    'Elige cómo se muestra la disponibilidad cuando el usuario no tiene ninguna solicitud aprobada o completada para esa copia.',
+  'lumen.adminGeneral.permissions.adminWarning':
+    'Esta configuración predeterminada concede acceso completo de administrador.',
+  'lumen.adminGeneral.permissions.confirmBody':
+    'Las cuentas nuevas que usen la configuración predeterminada de la instancia recibirán estos permisos.',
+  'lumen.adminGeneral.permissions.confirmFailure':
+    'No se ha podido confirmar que se hayan guardado los permisos predeterminados.',
+  'lumen.adminGeneral.permissions.confirmTitle':
+    '¿Guardar los permisos predeterminados?',
+  'lumen.adminGeneral.permissions.edit': 'Editar permisos predeterminados',
+  'lumen.adminGeneral.permissions.goBack': 'Volver',
+  'lumen.adminGeneral.permissions.group': 'Permisos predeterminados',
+  'lumen.adminGeneral.permissions.help':
+    'SeerrNG asigna estos permisos a las cuentas nuevas que usan la configuración predeterminada de la instancia.',
+  'lumen.adminGeneral.permissions.save': 'Guardar permisos predeterminados',
+  'lumen.adminGeneral.permissions.saveFailure':
+    'No se han podido guardar los permisos predeterminados.',
+  'lumen.adminGeneral.permissions.saved': 'Permisos predeterminados guardados.',
+  'lumen.adminGeneral.permissions.title': 'Permisos de usuario predeterminados',
+  'lumen.adminGeneral.quotas.categoriesLink':
+    'Categorías de usuario predeterminadas',
+  'lumen.adminGeneral.quotas.category.adult': 'Contenido para adultos',
+  'lumen.adminGeneral.quotas.category.book': 'Libros',
+  'lumen.adminGeneral.quotas.category.comic': 'Cómics',
+  'lumen.adminGeneral.quotas.category.magazine': 'Revistas',
+  'lumen.adminGeneral.quotas.category.movie': 'Películas',
+  'lumen.adminGeneral.quotas.category.music': 'Música',
+  'lumen.adminGeneral.quotas.category.software': 'Software',
+  'lumen.adminGeneral.quotas.category.tv': 'Series',
+  'lumen.adminGeneral.quotas.categoryLabel': 'Tipo de contenido de la cuota',
+  'lumen.adminGeneral.quotas.confirmFailure':
+    'No se ha podido confirmar que se haya guardado la cuota predeterminada.',
+  'lumen.adminGeneral.quotas.help':
+    'Las cuotas predeterminadas se aplican a las cuentas que no tienen una cuota personalizada. Si el límite es 0, se permiten solicitudes ilimitadas. Si el límite es mayor que 0 y el periodo es de 0 días, se cuentan todas las solicitudes, independientemente de su fecha.',
+  'lumen.adminGeneral.quotas.permissionsLink':
+    'Permisos de usuario predeterminados',
+  'lumen.adminGeneral.quotas.quotaDays': 'Periodo de la cuota (días)',
+  'lumen.adminGeneral.quotas.quotaLimit': 'Límite de solicitudes',
+  'lumen.adminGeneral.quotas.save': 'Guardar cuota predeterminada',
+  'lumen.adminGeneral.quotas.saveFailure':
+    'No se ha podido guardar la cuota predeterminada.',
+  'lumen.adminGeneral.quotas.saved':
+    'Cuota de solicitudes predeterminada guardada.',
+  'lumen.adminGeneral.quotas.title': 'Cuotas de solicitudes predeterminadas',
+  'lumen.adminGeneral.requestDefaults.title':
+    'Configuración predeterminada de solicitudes',
+  'lumen.adminGeneral.requestSettings.confirmFailure':
+    'No se ha podido confirmar que se haya guardado la configuración de solicitudes.',
+  'lumen.adminGeneral.requestSettings.enableSpecialEpisodes':
+    'Permitir solicitudes de episodios especiales',
+  'lumen.adminGeneral.requestSettings.enableSpecialEpisodesHelp':
+    'Incluye los episodios especiales al seleccionar las temporadas que se quieren solicitar.',
+  'lumen.adminGeneral.requestSettings.loading':
+    'Cargando la configuración de solicitudes de la instancia…',
+  'lumen.adminGeneral.requestSettings.partialRequestsEnabled':
+    'Permitir solicitudes parciales de series',
+  'lumen.adminGeneral.requestSettings.partialRequestsEnabledHelp':
+    'Permite a los usuarios solicitar temporadas sueltas de una serie.',
+  'lumen.adminGeneral.requestSettings.saveButton':
+    'Guardar la configuración de solicitudes de la instancia',
+  'lumen.adminGeneral.requestSettings.saveFailure':
+    'No se han podido guardar los ajustes de solicitudes de la instancia. Inténtalo de nuevo.',
+  'lumen.adminGeneral.requestSettings.saved':
+    'Se han guardado los ajustes de solicitudes de la instancia.',
+  'lumen.adminGeneral.requestSettings.what': 'ajustes de solicitudes',
+  'lumen.adminGeneral.requestSettings.title':
+    'Ajustes de solicitudes de la instancia',
+  'lumen.adminGeneral.requestSettings.trackEpisodeAvailability':
+    'Registrar la disponibilidad de cada episodio',
+  'lumen.adminGeneral.requestSettings.trackEpisodeAvailabilityHelp':
+    'Registra los archivos de episodios durante los análisis de Sonarr, Plex, Jellyfin y Emby. El seguimiento en Sonarr requiere TheTVDB. Haz que la numeración de los episodios de cada biblioteca de series coincida con la de su proveedor de metadatos.',
+  'lumen.adminGeneral.saveButton': 'Guardar ajustes de la aplicación',
+  'lumen.adminGeneral.saveFailure':
+    'No se han podido guardar los ajustes de la aplicación.',
+  'lumen.adminGeneral.saved': 'Se han guardado los ajustes de la aplicación.',
+  'lumen.adminGeneral.spotify.clientIdHelp':
+    'Crea una aplicación en el panel para desarrolladores de Spotify y copia su ID de cliente.',
+  'lumen.adminGeneral.spotify.clientSecretHelp':
+    'SeerrNG almacena el secreto de cliente de Spotify y no lo vuelve a mostrar completo una vez guardado.',
+  'lumen.adminGeneral.spotify.confirmFailure':
+    'No se han podido verificar las credenciales de Spotify guardadas.',
+  'lumen.adminGeneral.spotify.removeSecret':
+    'Eliminar el secreto de Spotify guardado',
+  'lumen.adminGeneral.spotify.saveButton': 'Guardar credenciales de Spotify',
+  'lumen.adminGeneral.spotify.saveFailure':
+    'No se han podido guardar las credenciales de Spotify.',
+  'lumen.adminGeneral.spotify.saved':
+    'Se han guardado las credenciales de Spotify.',
+  'lumen.adminGeneral.spotify.secretSaved':
+    'Ya hay un secreto guardado. Deja el campo en blanco para conservarlo.',
+  'lumen.adminGeneral.spotify.title': 'Importación de listas de Spotify',
+  'lumen.adminGeneral.standaloneLumen': 'Lumen independiente',
+  'lumen.adminGeneral.switch.cacheImages': 'Guardar imágenes en caché',
+  'lumen.adminGeneral.switch.enforceDefaultFrontend':
+    'Forzar el uso de la interfaz predeterminada',
+  'lumen.adminGeneral.switch.jellyfinQuickConnectOnly':
+    'Requerir Quick Connect de Jellyfin',
+  'lumen.adminGeneral.switch.localLogin': 'Inicio de sesión local',
+  'lumen.adminGeneral.switch.lockLumenForNonAdmins':
+    'Limitar a Lumen a los usuarios sin permisos de administración',
+  'lumen.adminGeneral.switch.mediaServerLogin':
+    'Inicio de sesión con el servidor multimedia',
+  'lumen.adminGeneral.switch.newPlexLogin':
+    'Permitir nuevos usuarios del servidor multimedia',
+  'lumen.adminGeneral.switch.versionCheck': 'Comprobar la versión',
+  'lumen.adminGeneral.title': 'Ajustes generales',
+  'lumen.adminGeneral.youtubeUrlHelp':
+    'Prefijo de URL opcional para un reproductor de YouTube autoalojado. SeerrNG añade el ID del vídeo al final.',
+  'lumen.adminJobs.backToAccount': 'Administración',
+  'lumen.adminJobs.cancelEditing': 'Cancelar edición',
+  'lumen.adminJobs.cancellationUnavailable': 'No se puede cancelar',
+  'lumen.adminJobs.cronSchedule': 'Programación cron',
+  'lumen.adminJobs.disableSchedule': 'Desactivar programación',
+  'lumen.adminJobs.editSchedule': 'Editar programación',
+  'lumen.adminJobs.empty': 'No hay tareas programadas.',
+  'lumen.adminJobs.enableSchedule': 'Activar programación',
+  'lumen.adminJobs.frequency.atSeconds':
+    'En los segundos 0 y 45 de cada minuto',
+  'lumen.adminJobs.frequency.custom': 'Programación personalizada',
+  'lumen.adminJobs.frequency.daily': 'Todos los días a la 01:00',
+  'lumen.adminJobs.frequency.days.few': 'Cada {count} días del mes',
+  'lumen.adminJobs.frequency.days.many': 'Cada {count} días del mes',
+  'lumen.adminJobs.frequency.days.one': 'Cada {count} día del mes',
+  'lumen.adminJobs.frequency.days.other': 'Cada {count} días del mes',
+  'lumen.adminJobs.frequency.days.two': 'Cada {count} días del mes',
+  'lumen.adminJobs.frequency.hours.few': 'Cada {count} horas',
+  'lumen.adminJobs.frequency.hours.many': 'Cada {count} horas',
+  'lumen.adminJobs.frequency.hours.one': 'Cada {count} hora',
+  'lumen.adminJobs.frequency.hours.other': 'Cada {count} horas',
+  'lumen.adminJobs.frequency.hours.two': 'Cada {count} horas',
+  'lumen.adminJobs.frequency.label': 'Frecuencia',
+  'lumen.adminJobs.frequency.minutes.few': 'Cada {count} minutos',
+  'lumen.adminJobs.frequency.minutes.many': 'Cada {count} minutos',
+  'lumen.adminJobs.frequency.minutes.one': 'Cada {count} minuto',
+  'lumen.adminJobs.frequency.minutes.other': 'Cada {count} minutos',
+  'lumen.adminJobs.frequency.minutes.two': 'Cada {count} minutos',
+  'lumen.adminJobs.frequency.seconds.few': 'Cada {count} segundos',
+  'lumen.adminJobs.frequency.seconds.many': 'Cada {count} segundos',
+  'lumen.adminJobs.frequency.seconds.one': 'Cada {count} segundo',
+  'lumen.adminJobs.frequency.seconds.other': 'Cada {count} segundos',
+  'lumen.adminJobs.frequency.seconds.two': 'Cada {count} segundos',
+  'lumen.adminJobs.confirmFailure':
+    'No se ha podido confirmar la programación guardada. Inténtalo de nuevo.',
+  'lumen.adminJobs.goBack': 'Volver',
+  'lumen.adminJobs.idle': 'Inactiva',
+  'lumen.adminJobs.loading': 'Cargando tareas programadas…',
+  'lumen.adminJobs.nextRun': 'Próxima ejecución: {date}',
+  'lumen.adminJobs.refresh': 'Actualizar',
+  'lumen.adminJobs.running': 'En ejecución',
+  'lumen.adminJobs.saveSchedule': 'Guardar programación',
+  'lumen.adminJobs.scheduledJobs': 'tareas programadas',
+  'lumen.adminJobs.scheduleSaved': 'Programación guardada.',
+  'lumen.adminJobs.systemCaches': 'Cachés del sistema',
+  'lumen.adminJobs.title': 'Tareas programadas',
+  'lumen.adminJobs.updateFailure': 'No se ha podido actualizar la tarea.',
+  'lumen.adminLogs.backToAccount': 'Administración',
+  'lumen.adminLogs.copyFailure':
+    'No se ha podido copiar la entrada del registro.',
+  'lumen.adminLogs.level.debug': 'Depuración y niveles superiores',
+  'lumen.adminLogs.level.error': 'Solo errores',
+  'lumen.adminLogs.level.info': 'Información y niveles superiores',
+  'lumen.adminLogs.level.warn': 'Advertencias y errores',
+  'lumen.adminLogs.liveRefresh': 'Actualización en tiempo real',
+  'lumen.adminLogs.loading': 'Cargando los registros del sistema…',
+  'lumen.adminLogs.logLocation':
+    'También puedes consultar estos registros directamente en stdout o en el archivo de registro:',
+  'lumen.adminLogs.nextPage': 'Página siguiente',
+  'lumen.adminLogs.noResults': 'Ningún registro coincide con estos filtros.',
+  'lumen.adminLogs.showAll': 'Mostrar todos los registros',
+  'lumen.adminLogs.page': 'Página {page}',
+  'lumen.adminLogs.pageSize': 'Registros por página',
+  'lumen.adminLogs.previousPage': 'Página anterior',
+  'lumen.adminLogs.refresh': 'Actualizar',
+  'lumen.adminLogs.search': 'Buscar',
+  'lumen.adminLogs.systemLogs': 'registros del sistema',
+  'lumen.adminLogs.title': 'Registros del sistema',
+  'lumen.adminMediaLibraries.administration': 'Administración',
+  'lumen.adminMediaLibraries.audiobooks': 'Audiolibros',
+  'lumen.adminMediaLibraries.automatic': 'Automático',
+  'lumen.adminMediaLibraries.cancelScan': 'Cancelar análisis',
+  'lumen.adminMediaLibraries.configureServer':
+    'Configura un servidor multimedia para gestionar sus bibliotecas.',
+  'lumen.adminMediaLibraries.disableAll': 'Desactivar todas',
+  'lumen.adminMediaLibraries.enableAll': 'Activar todas',
+  'lumen.adminMediaLibraries.enableLibrary': 'Activar {name}',
+  'lumen.adminMediaLibraries.enabled': 'Activada',
+  'lumen.adminMediaLibraries.episodeOrder': 'Orden de episodios',
+  'lumen.adminMediaLibraries.episodeOrderFor': 'Orden de episodios de {name}',
+  'lumen.adminMediaLibraries.fullScan': 'Análisis completo de la biblioteca',
+  'lumen.adminMediaLibraries.libraries': 'bibliotecas del servidor multimedia',
+  'lumen.adminMediaLibraries.libraryType': 'Tipo de biblioteca',
+  'lumen.adminMediaLibraries.libraryTypeFor': 'Tipo de biblioteca de {name}',
+  'lumen.adminMediaLibraries.loadLibrariesFailure':
+    'No se han podido cargar las bibliotecas del servidor multimedia',
+  'lumen.adminMediaLibraries.loadSettingsFailure':
+    'No se ha podido cargar la configuración del servidor multimedia',
+  'lumen.adminMediaLibraries.loadingLibraries': 'Cargando las bibliotecas…',
+  'lumen.adminMediaLibraries.loadingServer': 'Cargando el servidor multimedia…',
+  'lumen.adminMediaLibraries.noLibraries':
+    'No se ha encontrado ninguna biblioteca. Actualiza la lista de bibliotecas después de configurar el servidor.',
+  'lumen.adminMediaLibraries.noScan': 'No hay ningún análisis en curso.',
+  'lumen.adminMediaLibraries.pageTitle': 'Bibliotecas del servidor multimedia',
+  'lumen.adminMediaLibraries.providerLibraries': 'Bibliotecas de {provider}',
+  'lumen.adminMediaLibraries.refreshLibraries': 'Actualizar bibliotecas',
+  'lumen.adminMediaLibraries.scanCancelRequested':
+    'Se ha solicitado cancelar el análisis.',
+  'lumen.adminMediaLibraries.scanStartRequested':
+    'Se ha solicitado iniciar el análisis.',
+  'lumen.adminMediaLibraries.scanStatus': 'estado del análisis',
+  'lumen.adminMediaLibraries.scanStatusFailure':
+    'No se ha podido cargar el estado del escaneo',
+  'lumen.adminMediaLibraries.scanning':
+    'Escaneando{library} · {progress} de {total}',
+  'lumen.adminMediaLibraries.settings': 'ajustes del servidor multimedia',
+  'lumen.adminMediaLibraries.settingsUpdated':
+    'Se han actualizado los ajustes de la biblioteca.',
+  'lumen.adminMediaLibraries.confirmFailure':
+    'No se ha podido confirmar que se hayan guardado los ajustes de la biblioteca multimedia. Mantén el estado actual y vuelve a intentarlo.',
+  'lumen.adminMediaLibraries.startScan': 'Iniciar escaneo completo',
+  'lumen.adminMediaLibraries.tautulliLoadFailure':
+    'No se han podido cargar los ajustes de Tautulli',
+  'lumen.adminMediaLibraries.tautulliSettings': 'ajustes de Tautulli',
+  'lumen.adminMediaLibraries.type.book': 'Libros',
+  'lumen.adminMediaLibraries.type.movie': 'Películas',
+  'lumen.adminMediaLibraries.type.music': 'Música',
+  'lumen.adminMediaLibraries.type.show': 'Series',
+  'lumen.adminMediaLibraries.typeUpdated':
+    'Se ha actualizado el tipo de biblioteca.',
+  'lumen.adminNetwork.ackRequired':
+    'Antes de permitir el inicio de sesión por HTTP, confirma que entiendes que las sesiones iniciadas por HTTP pueden interceptarse.',
+  'lumen.adminNetwork.clearProxyPassword': 'Borrar contraseña del proxy',
+  'lumen.adminNetwork.confirmFailure':
+    'No se han podido confirmar los ajustes de red guardados.',
+  'lumen.adminNetwork.currentIpRequired':
+    'Incluye la dirección IP actual de tu cliente en las redes permitidas antes de activar o cambiar esta restricción.',
+  'lumen.adminNetwork.differentHttpsPort':
+    'El puerto HTTPS debe ser distinto del puerto HTTP.',
+  'lumen.adminNetwork.loadFailure':
+    'No se han podido cargar los ajustes de red',
+  'lumen.adminNetwork.loadTransportFailure':
+    'No se ha podido cargar el estado del transporte',
+  'lumen.adminNetwork.loading': 'Cargando los ajustes de red…',
+  'lumen.adminNetwork.outboundProxy': 'Proxy de salida',
+  'lumen.adminNetwork.passwordHelp':
+    'Déjalo en blanco para conservar la contraseña guardada.',
+  'lumen.adminNetwork.proxyRequired':
+    'Introduce el nombre de host y el puerto del proxy antes de activarlo.',
+  'lumen.adminNetwork.retry': 'Reintentar',
+  'lumen.adminNetwork.save': 'Guardar ajustes de red',
+  'lumen.adminNetwork.saved':
+    'Se han guardado los ajustes de red. Reinicia SeerrNG para aplicar los cambios que afectan al arranque del servidor.',
+  'lumen.adminNetwork.tlsUnavailable':
+    'Los controles de transporte no estarán disponibles hasta que se cargue la configuración en tiempo de ejecución.',
+  'lumen.adminNetwork.whatNetwork': 'ajustes de red',
+  'lumen.adminNetwork.whatTransport': 'estado del transporte',
+  'lumen.adminNotifications.allChannels': 'Todos los canales',
+  'lumen.adminNotifications.authentication': 'Autenticación',
+  'lumen.adminNotifications.backToAccount': 'Administración',
+  'lumen.adminNotifications.channelCredentialsRequired':
+    'Configura las credenciales y el destino del canal antes de activar o probar las notificaciones.',
+  'lumen.adminNotifications.channels': 'Canales de notificación',
+  'lumen.adminNotifications.clearField': 'Borrar {field}',
+  'lumen.adminNotifications.credentialSaved':
+    'Se ha guardado la credencial. Introduce otra para sustituirla o borra la actual.',
+  'lumen.adminNotifications.headerName': 'Nombre de la cabecera {number}',
+  'lumen.adminNotifications.headerValue': 'Valor de la cabecera {number}',
+  'lumen.adminNotifications.loadChannelFailure':
+    'No se han podido cargar los ajustes de {channel}.',
+  'lumen.adminNotifications.loadPushoverSoundsFailure':
+    'No se han podido cargar los sonidos de Pushover.',
+  'lumen.adminNotifications.none': 'Ninguno',
+  'lumen.adminNotifications.notificationEvents': 'Eventos de notificación',
+  'lumen.adminNotifications.notificationLocale': 'Idioma de las notificaciones',
+  'lumen.adminNotifications.retry': 'Reintentar',
+  'lumen.adminNotifications.saveChannel': 'Guardar {channel}',
+  'lumen.adminNotifications.savedValue': 'Valor guardado',
+  'lumen.adminNotifications.confirmFailure':
+    'No se ha podido confirmar la configuración de notificaciones guardada. Inténtalo de nuevo.',
+  'lumen.adminNotifications.sendTest': 'Enviar prueba de {channel}',
+  'lumen.adminNotifications.testDeliveryWebPush':
+    'Para recibir la notificación de prueba, necesitas un navegador suscrito a Web Push en tu cuenta.',
+  'lumen.adminNotifications.title': 'Notificaciones de la instancia',
+  'lumen.adminNotifications.unknownChannel':
+    'Canal de notificación desconocido.',
+  'lumen.adminNotifications.validJson': 'Introduce un contenido JSON válido.',
+  'lumen.adminProwlarr.assignedCount': '{category} · {count} asignados',
+  'lumen.adminProwlarr.availableCategories':
+    'Categorías disponibles en Prowlarr',
+  'lumen.adminProwlarr.backToYou': 'Administración',
+  'lumen.adminProwlarr.categoryIdsLabel': 'ID de categoría de {category}',
+  'lumen.adminProwlarr.connectionHeading': 'Conexión',
+  'lumen.adminProwlarr.connectionTested':
+    'Se ha comprobado la conexión con Prowlarr.',
+  'lumen.adminProwlarr.coverageSummary':
+    '{enabled} de {total} indexadores permiten búsquedas.',
+  'lumen.adminProwlarr.disabled': 'Desactivado',
+  'lumen.adminProwlarr.indexer': 'Indexador {id}',
+  'lumen.adminProwlarr.indexerCount': '{count} indexadores',
+  'lumen.adminProwlarr.invalidSettings':
+    'Comprueba el puerto, los límites de búsqueda, los ID de categoría y las asignaciones de indexadores.',
+  'lumen.adminProwlarr.loadingIndexers': 'Cargando indexadores…',
+  'lumen.adminProwlarr.loadingSettings':
+    'Cargando la configuración de Prowlarr…',
+  'lumen.adminProwlarr.savedApiKeyPlaceholder': 'Clave guardada',
+  'lumen.adminProwlarr.searchEnabled': 'Búsqueda activada',
+  'lumen.adminProwlarr.searchLimitLabel': 'Límite de búsqueda de {indexer}',
+  'lumen.adminProwlarr.searchUnavailable': 'Búsqueda no disponible',
+  'lumen.adminProwlarr.version': 'Versión {version}.',
+  'lumen.adminReaderDelivery.connected':
+    'Conexión con {provider} establecida. Estanterías existentes encontradas: {count}.',
+  'lumen.adminReaderDelivery.discardChanges': 'Descartar cambios',
+  'lumen.adminReaderDelivery.field.password': 'Contraseña de {provider}',
+  'lumen.adminReaderDelivery.bookorbitApiKey': 'Clave de API de BookOrbit',
+  'lumen.adminReaderDelivery.clearBookorbitApiKey':
+    'Borrar la clave de API de BookOrbit',
+  'lumen.adminReaderDelivery.field.url': 'URL de {provider}',
+  'lumen.adminReaderDelivery.field.username': 'Nombre de usuario de {provider}',
+  'lumen.adminReaderDelivery.items': 'Elementos',
+  'lumen.adminReaderDelivery.keepShelf': 'Conservarla',
+  'lumen.adminReaderDelivery.koboCollection': 'Colección de Kobo',
+  'lumen.adminReaderDelivery.koboShelf': 'Estantería de Kobo',
+  'lumen.adminReaderDelivery.koboStatus.disabled': 'Desactivado',
+  'lumen.adminReaderDelivery.koboStatus.error': 'Requiere atención',
+  'lumen.adminReaderDelivery.koboStatus.pending': 'Actualizando',
+  'lumen.adminReaderDelivery.koboStatus.ready': 'Listo',
+  'lumen.adminReaderDelivery.komgaReader': 'Lector de cómics Komga',
+  'lumen.adminReaderDelivery.loadSettingsFailure':
+    'No se han podido cargar los ajustes de lectura',
+  'lumen.adminReaderDelivery.loadShelvesFailure':
+    'No se han podido cargar las estanterías de lectura gestionadas',
+  'lumen.adminReaderDelivery.loadingSettings':
+    'Cargando los ajustes de lectura…',
+  'lumen.adminReaderDelivery.loadingShelves': 'Cargando las estanterías…',
+  'lumen.adminReaderDelivery.managedShelves':
+    'Estanterías de lectura gestionadas',
+  'lumen.adminReaderDelivery.noShelves':
+    'No hay estanterías de lectura gestionadas.',
+  'lumen.adminReaderDelivery.opdsCatalog': 'Catálogo OPDS de {provider}',
+  'lumen.adminReaderDelivery.pageTitle': 'Envío a lectores',
+  'lumen.adminReaderDelivery.preferences': 'Preferencias de envío',
+  'lumen.adminReaderDelivery.preferredApp': 'Aplicación de lectura preferida',
+  'lumen.adminReaderDelivery.previewMatches': 'Previsualizar coincidencias',
+  'lumen.adminReaderDelivery.private': 'Privada',
+  'lumen.adminReaderDelivery.removeSavedCredentials':
+    'Eliminar las credenciales guardadas de {provider}',
+  'lumen.adminReaderDelivery.removeShelf': 'Eliminar estantería',
+  'lumen.adminReaderDelivery.removeShelfConfirmFailure':
+    'No se ha podido confirmar que se haya eliminado la estantería gestionada. Mantén abierta esta ventana y vuelve a intentarlo.',
+  'lumen.adminReaderDelivery.removeShelfBody':
+    'Se eliminará la estantería de lectura. Los archivos de la biblioteca se conservarán.',
+  'lumen.adminReaderDelivery.removeShelfTitle': '¿Eliminar {name}?',
+  'lumen.adminReaderDelivery.removeShelfWithKobo':
+    'Se eliminarán la estantería de lectura y su colección de Kobo. Los archivos de la biblioteca se conservarán.',
+  'lumen.adminReaderDelivery.saveFailure':
+    'No se han podido guardar los ajustes de lectura.',
+  'lumen.adminReaderDelivery.saveSettings': 'Guardar ajustes de lectura',
+  'lumen.adminReaderDelivery.savedCredential': 'Credencial guardada',
+  'lumen.adminReaderDelivery.settingsSaved':
+    'Se han guardado los ajustes de lectura.',
+  'lumen.adminReaderDelivery.shared': 'Compartida',
+  'lumen.adminReaderDelivery.status.error': 'Requiere atención',
+  'lumen.adminReaderDelivery.status.pending': 'Actualizando',
+  'lumen.adminReaderDelivery.status.ready': 'Listo',
+  'lumen.adminReaderDelivery.testGroupingAccess':
+    'Comprobar el acceso a las agrupaciones de {provider}',
+  'lumen.adminReaders.actionFailed':
+    'No se ha podido completar la acción de {service}.',
+  'lumen.adminReaders.apiKey': 'Clave de API',
+  'lumen.adminReaders.audiobookLibrary': 'Biblioteca de audiolibros',
+  'lumen.adminReaders.basePath': 'Ruta base',
+  'lumen.adminReaders.chooseLibrary': 'Elige una biblioteca',
+  'lumen.adminReaders.confirmDisconnect': '¿Desconectar {service}?',
+  'lumen.adminReaders.confirmDisconnectAudiobookshelf':
+    '¿Desconectar {service}? Se eliminarán los datos de disponibilidad y los enlaces de reproducción que proporciona esta biblioteca.',
+  'lumen.adminReaders.confirmDisconnectButton': 'Confirmar desconexión',
+  'lumen.adminReaders.connection': 'Conexión con {service}',
+  'lumen.adminReaders.connectionVerified':
+    'Se ha verificado la conexión con {service}.',
+  'lumen.adminReaders.disconnect': 'Desconectar',
+  'lumen.adminReaders.disconnected': 'Se ha desconectado {service}.',
+  'lumen.adminReaders.enableLibraryScan': 'Activar el escaneo de la biblioteca',
+  'lumen.adminReaders.externalUrl': 'URL externa',
+  'lumen.adminReaders.hostname': 'Nombre del servidor',
+  'lumen.adminReaders.keepConnection': 'Mantener la conexión',
+  'lumen.adminReaders.loadFailed':
+    'No se ha podido cargar la conexión con {service}.',
+  'lumen.adminReaders.loadFailureTitle':
+    'No se han podido cargar los ajustes de {service}',
+  'lumen.adminReaders.loading': 'Cargando los ajustes de {service}…',
+  'lumen.adminReaders.noCompatibleLibraries':
+    'No se han encontrado bibliotecas compatibles.',
+  'lumen.adminReaders.port': 'Puerto',
+  'lumen.adminReaders.saveChanges': 'Guardar cambios',
+  'lumen.adminReaders.savedKey': 'Clave guardada',
+  'lumen.adminReaders.selectLibraryToScan':
+    'Selecciona la biblioteca de audiolibros que quieres escanear.',
+  'lumen.adminReaders.serviceName': 'Nombre del servicio',
+  'lumen.adminReaders.settingsSaved':
+    'Se han guardado los ajustes de {service}.',
+  'lumen.adminReaders.testConnection': 'Probar conexión',
+  'lumen.adminReaders.testToLoadLibraries':
+    'Prueba la conexión para cargar las bibliotecas de audiolibros.',
+  'lumen.adminReaders.title': 'Ajustes de {service}',
+  'lumen.adminReaders.useHttps': 'Usar HTTPS',
+  'lumen.adminRecognition.apiKey': 'Clave de API',
+  'lumen.adminRecognition.baseUrl': 'URL base',
+  'lumen.adminRecognition.discardChanges': 'Descartar cambios',
+  'lumen.adminRecognition.enabled': 'Activar «Compartir para solicitar»',
+  'lumen.adminRecognition.externalConsent':
+    'Permitir el envío de las imágenes subidas a este proveedor',
+  'lumen.adminRecognition.loadFailureTitle':
+    'No se han podido cargar los ajustes de reconocimiento',
+  'lumen.adminRecognition.loading': 'Cargando los ajustes de reconocimiento…',
+  'lumen.adminRecognition.localOcr':
+    'Leer imágenes mediante reconocimiento de texto local',
+  'lumen.adminRecognition.maxImage': 'Tamaño máximo de imagen (MiB)',
+  'lumen.adminRecognition.modelId': 'ID del modelo',
+  'lumen.adminRecognition.ocrAvailable': 'Tesseract está disponible.',
+  'lumen.adminRecognition.ocrUnavailable': 'Tesseract no está disponible.',
+  'lumen.adminRecognition.pageTitle': 'Compartir y reconocer imágenes',
+  'lumen.adminRecognition.provider': 'Proveedor de reconocimiento de imágenes',
+  'lumen.adminRecognition.provider.off': 'Desactivado (solo local)',
+  'lumen.adminRecognition.provider.openai': 'Servidor compatible con OpenAI',
+  'lumen.adminRecognition.removeSavedKey': 'Eliminar clave de API guardada',
+  'lumen.adminRecognition.saveChanges': 'Guardar cambios',
+  'lumen.adminRecognition.saveFailure':
+    'No se han podido guardar los ajustes de reconocimiento.',
+  'lumen.adminRecognition.confirmFailure':
+    'No se han podido confirmar los ajustes de reconocimiento guardados.',
+  'lumen.adminRecognition.savedCredential': 'Guardada',
+  'lumen.adminRecognition.sectionTitle': 'Compartir para solicitar',
+  'lumen.adminRecognition.settingsSaved':
+    'Se han guardado los ajustes de reconocimiento.',
+  'lumen.adminSettings.adminsOnly': 'Solo para administradores',
+  'lumen.adminSettings.adminsOnlyHelp':
+    'Estos ajustes afectan a todos los usuarios de Lumen.',
+  'lumen.adminSettings.allowChange': 'Permitir que cada usuario lo cambie',
+  'lumen.adminSettings.alwaysOff': 'Siempre desactivado',
+  'lumen.adminSettings.alwaysOn': 'Siempre activado',
+  'lumen.adminSettings.audiobookshelfAddress': 'Dirección de Audiobookshelf',
+  'lumen.adminSettings.audiobookshelfAddressHelp':
+    'Destino del enlace «Escuchar en Audiobookshelf»',
+  'lumen.adminSettings.brandingSection': 'Logotipo e icono de la pestaña',
+  'lumen.adminSettings.checkStorage': 'Volver a comprobar el almacenamiento',
+  'lumen.adminSettings.composeMiddle': 'junto a',
+  'lumen.adminSettings.composePrefix': 'En Compose, pon',
+  'lumen.adminSettings.composeSuffix':
+    ', con la misma sangría. No es una variable de entorno.',
+  'lumen.adminSettings.containerIdentity':
+    'SeerrNG se ejecuta con UID {uid} y GID {gid}.',
+  'lumen.adminSettings.copied': 'Se ha copiado lumen-config.json',
+  'lumen.adminSettings.copy': 'Copiar',
+  'lumen.adminSettings.copyFailed':
+    'No se ha podido copiar. Selecciona el texto de abajo.',
+  'lumen.adminSettings.dark': 'Oscuro',
+  'lumen.adminSettings.defaultsSection': 'Valores predeterminados para todos',
+  'lumen.adminSettings.device': 'Dispositivo',
+  'lumen.adminSettings.download': 'Descargar lumen-config.json',
+  'lumen.adminSettings.draftRetained':
+    'Tu borrador se conserva mientras haces la comprobación.',
+  'lumen.adminSettings.fileReadFailed': 'No se ha podido leer el archivo.',
+  'lumen.adminSettings.followSeerr': 'Usar el ajuste de SeerrNG',
+  'lumen.adminSettings.fullSeerrAddress':
+    'Dirección de la versión completa de SeerrNG',
+  'lumen.adminSettings.fullSeerrAddressHelp':
+    'Destino del enlace «Abrir la versión completa de SeerrNG»',
+  'lumen.adminSettings.iconManualHelp': 'PNG o SVG, p. ej., /branding/icon.png',
+  'lumen.adminSettings.iconUploadCompanion':
+    'Icono cuadrado en PNG o SVG: sube un archivo o indica una dirección como /branding/icon.png',
+  'lumen.adminSettings.iconUploadEmbedded':
+    'Icono cuadrado en PNG, JPEG o WebP: sube un archivo o indica la dirección de una imagen',
+  'lumen.adminSettings.imageDraftAdded':
+    'Se ha añadido la imagen a tu borrador.',
+  'lumen.adminSettings.imageSaveSuccess':
+    'Se ha subido y guardado {asset} para todos.',
+  'lumen.adminSettings.imageTooLarge': 'Elige una imagen de hasta 2 MB.',
+  'lumen.adminSettings.import': 'Importar lumen-config.json',
+  'lumen.adminSettings.importLoaded':
+    'La configuración se ha cargado en tu borrador. Revísala antes de guardar.',
+  'lumen.adminSettings.importTooLarge':
+    'Elige un archivo de configuración de Lumen de hasta 64 KiB.',
+  'lumen.adminSettings.introApply':
+    'Los cambios se aplicarán la próxima vez que cada persona abra Lumen. «Siempre activado» y «Siempre desactivado» no se pueden cambiar desde la página «Tú». Las demás opciones solo establecen el valor inicial.',
+  'lumen.adminSettings.introReadOnly':
+    'Para guardar o subir archivos, necesitas un almacenamiento con permisos de escritura. Puedes seguir descargando tu configuración.',
+  'lumen.adminSettings.introReady':
+    'Elige la configuración para todo el mundo y selecciona',
+  'lumen.adminSettings.kavitaAddress': 'Dirección de Kavita',
+  'lumen.adminSettings.kavitaAddressHelp':
+    'Destino del enlace «Leer en Kavita». Déjalo en blanco para usar la dirección de Kavita configurada en SeerrNG',
+  'lumen.adminSettings.light': 'Claro',
+  'lumen.adminSettings.loadFailed':
+    'No se ha podido cargar la configuración actual. Las opciones de guardar y subir archivos están desactivadas porque sobrescribirían una configuración que esta página no ha podido cargar.',
+  'lumen.adminSettings.loading': 'Cargando la configuración actual…',
+  'lumen.adminSettings.logo': 'Logotipo',
+  'lumen.adminSettings.logoAddress': 'Dirección del logotipo',
+  'lumen.adminSettings.logoManualHelp':
+    'Imagen cuadrada. Usa una ruta como /branding/logo.png (monta una carpeta para los recursos de marca) o una dirección https',
+  'lumen.adminSettings.logoPreview': 'Vista previa del logotipo',
+  'lumen.adminSettings.logoShape': 'Forma del logotipo',
+  'lumen.adminSettings.logoShapeHelp':
+    'Define cómo se enmarca el logotipo junto al nombre. «Tal cual» conserva la transparencia y el ancho del archivo original, sin recortarlo.',
+  'lumen.adminSettings.logoUploadHelp':
+    'Usa una imagen cuadrada: súbela o indica una dirección como /branding/logo.png o https://…',
+  'lumen.adminSettings.mediaServer': 'Servidor multimedia',
+  'lumen.adminSettings.mediaServerHelp':
+    'Determina el nombre que aparece en todas las etiquetas y en el botón de inicio de sesión. SeerrNG indica que el servidor es {server}.',
+  'lumen.adminSettings.mediaServerName': 'Nombre del servidor multimedia',
+  'lumen.adminSettings.mediaServerNameHelp':
+    'Sustituye «{product}» en toda la interfaz: «En …», «Ver en …», los filtros y el inicio de sesión. Déjalo en blanco para conservarlo.',
+  'lumen.adminSettings.missingBrandingPrefix': 'Sube el archivo complementario',
+  'lumen.adminSettings.missingBrandingSuffix':
+    'en formato PNG, JPEG o WebP antes de guardar.',
+  'lumen.adminSettings.name': 'Nombre',
+  'lumen.adminSettings.nameHelp':
+    'Aparece junto al logotipo y en la pestaña del navegador. Déjalo en blanco para ocultar el texto.',
+  'lumen.adminSettings.offCanChange': 'Desactivado (se puede activar)',
+  'lumen.adminSettings.onCanChange': 'Activado (se puede desactivar)',
+  'lumen.adminSettings.preview': 'Vista previa',
+  'lumen.adminSettings.requestDefaultsLink':
+    'Valores predeterminados de las solicitudes',
+  'lumen.adminSettings.requestSettingsHelp':
+    'Estos ajustes del servidor SeerrNG se aplican a todo el mundo.',
+  'lumen.adminSettings.requestSettingsSummary':
+    '4K, series parciales y reglas de episodios',
+  'lumen.adminSettings.requestSettingsTitle':
+    'Ajustes de solicitudes de la instancia',
+  'lumen.adminSettings.reading': 'Leyendo…',
+  'lumen.adminSettings.saveFailed': 'No se ha podido guardar',
+  'lumen.adminSettings.saveForEveryone': 'Guardar para todos',
+  'lumen.adminSettings.saveLoadTitle':
+    'Para guardar, primero hay que cargar la configuración actual. Consulta el mensaje de arriba.',
+  'lumen.adminSettings.saveStorageTitle':
+    'Para guardar, el almacenamiento debe permitir la escritura. Consulta el mensaje de arriba sobre el almacenamiento.',
+  'lumen.adminSettings.saveSuccess':
+    'Configuración guardada. Se aplicará la próxima vez que cada persona abra Lumen.',
+  'lumen.adminSettings.saving': 'Guardando…',
+  'lumen.adminSettings.shape.asUploaded': 'Tal cual',
+  'lumen.adminSettings.shape.circle': 'Círculo',
+  'lumen.adminSettings.shape.roundedSquare':
+    'Cuadrado con esquinas redondeadas',
+  'lumen.adminSettings.signInButtons': 'Botones (Continuar con …)',
+  'lumen.adminSettings.signInForm': 'Formulario de usuario y contraseña',
+  'lumen.adminSettings.signInHelp':
+    'Jellyfin y Emby: muestra directamente los campos de usuario y contraseña, sin indicar el nombre del servidor multimedia. Con los botones, cada dispositivo abre el último método de inicio de sesión que se usó en él.',
+  'lumen.adminSettings.signInPage': 'Página de inicio de sesión',
+  'lumen.adminSettings.showFullSeerrHelp':
+    'Muestra en la página de inicio de sesión un botón que abre la interfaz completa de SeerrNG. Desactívalo para que los usuarios se queden en Lumen.',
+  'lumen.adminSettings.showFullSeerr': 'Mostrar «Abrir SeerrNG completo»',
+  'lumen.adminSettings.signInSection': 'Inicio de sesión y servidor multimedia',
+  'lumen.adminSettings.storageIncluded':
+    'La versión integrada de Lumen no puede guardar su configuración. Comprueba que el volumen de configuración de SeerrNG tenga permisos de escritura.',
+  'lumen.adminSettings.storageMissing':
+    'Monta una carpeta del equipo anfitrión con permisos de escritura en /lumen-data para habilitar «Guardar» y «Subir».',
+  'lumen.adminSettings.storageReadOnly':
+    'Lumen no puede escribir en /lumen-data. Móntalo en modo de lectura y escritura y asigna la propiedad de la carpeta del equipo anfitrión a UID:GID {uid}:{gid}.',
+  'lumen.adminSettings.storageUnknown':
+    'No se ha podido comprobar el almacenamiento de Lumen. Revisa los registros del contenedor y vuelve a intentarlo.',
+  'lumen.adminSettings.switch.books': 'Mostrar libros y audiolibros',
+  'lumen.adminSettings.switch.narrators': 'Elegir narradores de audiolibros',
+  'lumen.adminSettings.switch.quickRequest':
+    'Solicitud rápida desde los pósteres',
+  'lumen.adminSettings.switch.requestOptions':
+    'Los administradores eligen el servidor y la carpeta en las solicitudes rápidas',
+  'lumen.adminSettings.switch.wholeSeries':
+    'Solicitar la serie completa por defecto',
+  'lumen.adminSettings.tabIcon': 'Icono de la pestaña',
+  'lumen.adminSettings.tabIconAddress': 'Dirección del icono de la pestaña',
+  'lumen.adminSettings.theme': 'Tema',
+  'lumen.adminSettings.title': 'Experiencia de los miembros',
+  'lumen.adminSettings.tryAgain': 'Volver a intentar',
+  'lumen.adminSettings.upload': 'Subir',
+  'lumen.adminSettings.uploadFailed': 'No se ha podido subir',
+  'lumen.adminSettings.uploadLogo': 'Subir logotipo',
+  'lumen.adminSettings.uploadTabIcon': 'Subir icono de la pestaña',
+  'lumen.adminSettings.uploadUnavailable':
+    'Para subir archivos, se necesita almacenamiento con permisos de escritura y la configuración actual. Consulta el mensaje anterior.',
+  'lumen.adminSettings.uploading': 'Subiendo…',
+  'lumen.adminSettings.you': 'Tú',
+  'lumen.adminSwipe.pageTitle': 'Ajustes de Deslizar',
+  'lumen.adminUrlConnection.actionFailure':
+    'No se ha podido completar la acción de {provider}.',
+  'lumen.adminUrlConnection.apiKey': 'Clave de API',
+  'lumen.adminUrlConnection.confirmDisconnect': 'Confirmar desconexión',
+  'lumen.adminUrlConnection.connectionVerified':
+    'Se ha verificado la conexión con {provider}.',
+  'lumen.adminUrlConnection.disconnect': 'Desconectar',
+  'lumen.adminUrlConnection.disconnectConfirm': '¿Desconectar {provider}?',
+  'lumen.adminUrlConnection.disconnectWithScans':
+    '¿Desconectar {provider} y dejar de escanear la biblioteca?',
+  'lumen.adminUrlConnection.disconnected': 'Se ha desconectado {provider}.',
+  'lumen.adminUrlConnection.enableLibraryScan':
+    'Activar el escaneo de la biblioteca',
+  'lumen.adminUrlConnection.keepConnection': 'Mantener la conexión',
+  'lumen.adminUrlConnection.loadFailure':
+    'No se ha podido cargar la conexión con {provider}.',
+  'lumen.adminUrlConnection.loadFailureTitle':
+    'No se han podido cargar los ajustes de {provider}',
+  'lumen.adminUrlConnection.loading': 'Cargando los ajustes de {provider}…',
+  'lumen.adminUrlConnection.pageTitle': 'Ajustes de {provider}',
+  'lumen.adminUrlConnection.password': 'Contraseña',
+  'lumen.adminUrlConnection.saveChanges': 'Guardar cambios',
+  'lumen.adminUrlConnection.savedCredential': 'Credencial guardada',
+  'lumen.adminUrlConnection.sectionTitle': 'Conexión con {provider}',
+  'lumen.adminUrlConnection.serverUrl': 'URL del servidor',
+  'lumen.adminUrlConnection.settingsSaved':
+    'Se han guardado los ajustes de {provider}.',
+  'lumen.adminUrlConnection.testConnection': 'Probar conexión',
+  'lumen.adminUrlConnection.username': 'Nombre de usuario',
+  'lumen.adminUsers.allUsers': 'Todos los usuarios',
+  'lumen.adminUsers.ascending': 'Ascendente',
+  'lumen.adminUsers.backToAccount': 'Administración',
+  'lumen.adminUsers.cancel': 'Cancelar',
+  'lumen.adminUsers.createFailure': 'No se ha podido crear la cuenta.',
+  'lumen.adminUsers.createConfirmFailure':
+    'El servidor no ha confirmado la creación de la cuenta. Vuelve a intentarlo sin cerrar este formulario.',
+  'lumen.adminUsers.createLocalUser': 'Crear usuario local',
+  'lumen.adminUsers.createUser': 'Crear usuario',
+  'lumen.adminUsers.created': 'Se ha creado {name}.',
+  'lumen.adminUsers.creating': 'Creando…',
+  'lumen.adminUsers.deleteFailure': 'No se ha podido eliminar la cuenta.',
+  'lumen.adminUsers.deleteConfirmFailure':
+    'El servidor no ha confirmado la eliminación de esta cuenta. Vuelve a intentarlo sin cerrar esta ventana.',
+  'lumen.adminUsers.deleteTitle': '¿Eliminar a {name}?',
+  'lumen.adminUsers.deleteUser': 'Eliminar usuario',
+  'lumen.adminUsers.deleteWarning':
+    'Se eliminarán de forma permanente la cuenta y su historial de solicitudes.',
+  'lumen.adminUsers.deleted': 'Se ha eliminado a {name}.',
+  'lumen.adminUsers.descending': 'Descendente',
+  'lumen.adminUsers.editProfile': 'Editar perfil',
+  'lumen.adminUsers.email': 'Correo electrónico',
+  'lumen.adminUsers.emailRequired':
+    'Introduce una dirección de correo electrónico.',
+  'lumen.adminUsers.emailSetupLink':
+    'Enviar por correo un enlace para configurar la contraseña',
+  'lumen.adminUsers.empty': 'Ningún usuario coincide con esta búsqueda.',
+  'lumen.adminUsers.episodeQueue': 'Cola de episodios',
+  'lumen.adminUsers.importUsers': 'Importar usuarios de {provider}',
+  'lumen.adminUsers.invalidUserId': 'ID de usuario no válido.',
+  'lumen.adminUsers.keepUser': 'Conservar usuario',
+  'lumen.adminUsers.linkedAccounts': 'Cuentas vinculadas',
+  'lumen.adminUsers.loading': 'Cargando usuarios…',
+  'lumen.adminUsers.manage': 'Gestionar',
+  'lumen.adminUsers.manageUser': 'Gestionar a {name}',
+  'lumen.adminUsers.maturityLimits': 'Límites de edad',
+  'lumen.adminUsers.mediaCategories': 'Categorías de contenido',
+  'lumen.adminUsers.nextPage': 'Página siguiente',
+  'lumen.adminUsers.notificationSettings': 'Ajustes de notificaciones',
+  'lumen.adminUsers.notificationsLoading':
+    'Cargando los ajustes de notificaciones…',
+  'lumen.adminUsers.page': 'Página {page}',
+  'lumen.adminUsers.password': 'Contraseña',
+  'lumen.adminUsers.permissions': 'Permisos',
+  'lumen.adminUsers.previousPage': 'Página anterior',
+  'lumen.adminUsers.profile': 'perfil',
+  'lumen.adminUsers.profileLoading': 'Cargando el perfil…',
+  'lumen.adminUsers.profileSaveFailure': 'No se ha podido guardar el perfil.',
+  'lumen.adminUsers.profileSaved': 'Perfil guardado.',
+  'lumen.adminUsers.refresh': 'Actualizar',
+  'lumen.adminUsers.requestCount': '{count} solicitudes',
+  'lumen.adminUsers.requestCount.zero': '{count} solicitudes',
+  'lumen.adminUsers.requestCount.one': '{count} solicitud',
+  'lumen.adminUsers.requestCount.two': '{count} solicitudes',
+  'lumen.adminUsers.requestCount.few': '{count} solicitudes',
+  'lumen.adminUsers.requestCount.many': '{count} solicitudes',
+  'lumen.adminUsers.requestCount.other': '{count} solicitudes',
+  'lumen.adminUsers.requestQuotas': 'Límites de solicitudes',
+  'lumen.adminUsers.requests': 'Solicitudes',
+  'lumen.adminUsers.role.administrator': 'Administrador',
+  'lumen.adminUsers.role.member': 'Miembro',
+  'lumen.adminUsers.role.owner': 'Propietario',
+  'lumen.adminUsers.role.userManager': 'Gestor de usuarios',
+  'lumen.adminUsers.saveProfile': 'Guardar perfil',
+  'lumen.adminUsers.search': 'Buscar',
+  'lumen.adminUsers.searchUsers': 'Buscar usuarios',
+  'lumen.adminUsers.setLocalPassword': 'Establecer contraseña local',
+  'lumen.adminUsers.setupLinkRequirement':
+    'Los enlaces de configuración requieren una URL de la aplicación y notificaciones por correo electrónico.',
+  'lumen.adminUsers.signInLinks': 'Enlaces de inicio de sesión',
+  'lumen.adminUsers.sort.created': 'Fecha de alta',
+  'lumen.adminUsers.sort.displayname': 'Nombre',
+  'lumen.adminUsers.sort.requests': 'Número de solicitudes',
+  'lumen.adminUsers.sort.role': 'Rol',
+  'lumen.adminUsers.sort.updated': 'Última actualización',
+  'lumen.adminUsers.sort.usertype': 'Tipo de cuenta',
+  'lumen.adminUsers.sortBy': 'Ordenar por',
+  'lumen.adminUsers.sortDirection': 'Sentido de ordenación',
+  'lumen.adminUsers.title': 'Usuarios',
+  'lumen.adminUsers.tvRequestAccess': 'Permiso para solicitar series',
+  'lumen.adminUsers.username': 'Nombre de usuario',
+  'lumen.adminUsers.usernameRequired': 'Introduce un nombre de usuario.',
+  'lumen.adminUsers.users': 'usuarios',
+  'lumen.adminUsers.viewRequests': 'Ver las solicitudes de {name}',
+  'lumen.adminUsers.viewWatchlist': 'Ver la lista de seguimiento de {name}',
+  'lumen.adminUsers.watchlist': 'Lista de seguimiento',
+  'lumen.associations.allRelationships': 'Todas las relaciones',
+  'lumen.associations.backToDetails': 'Volver a los detalles',
+  'lumen.associations.collectionPartial':
+    'No se han podido comprobar algunos elementos de la colección. Vuelve a intentarlo.',
+  'lumen.associations.collectionPartialTitle':
+    'No se han podido cargar algunas relaciones.',
+  'lumen.associations.collectionTitle': 'Relaciones de la colección',
+  'lumen.associations.collectionWhat': 'relaciones de la colección',
+  'lumen.associations.edge.recommended': 'Recomendados',
+  'lumen.associations.edge.sharedGenre': 'Géneros en común',
+  'lumen.associations.edge.sharedPerson': 'Personas en común',
+  'lumen.associations.edge.similar': 'Similares',
+  'lumen.associations.empty': 'No se han encontrado relaciones.',
+  'lumen.associations.graph': 'Grafo',
+  'lumen.associations.graphFor': 'Relaciones de {title}',
+  'lumen.associations.graphRegion': 'Grafo de relaciones',
+  'lumen.associations.invalidTitle': 'El título de la relación no es válido.',
+  'lumen.associations.list': 'Lista',
+  'lumen.associations.loadError':
+    'No se han podido cargar las relaciones. Vuelve a intentarlo.',
+  'lumen.associations.loadFailed': 'No se han podido cargar las relaciones',
+  'lumen.associations.loading': 'Cargando relaciones…',
+  'lumen.associations.reason.alsoByAuthor': 'También de {authorName}',
+  'lumen.associations.reason.nearbyListenerOverlap':
+    'Oyentes cercanos en común',
+  'lumen.associations.reason.oftenRecommended':
+    'Se suele recomendar junto a este título',
+  'lumen.associations.reason.personAlsoMakesMusic':
+    '{personName} también hace música',
+  'lumen.associations.reason.personAppearsInThis':
+    '{personName} aparece en este título',
+  'lumen.associations.reason.personConnectedToThis':
+    '{personName} tiene relación con este título',
+  'lumen.associations.reason.personScoredThis':
+    '{personName} compuso la banda sonora',
+  'lumen.associations.reason.personWorkedOnSound':
+    '{personName} trabajó en el sonido',
+  'lumen.associations.reason.personWorkedOnThis':
+    '{personName} trabajó en este título',
+  'lumen.associations.reason.sameAuthor': 'Misma autoría',
+  'lumen.associations.reason.sharesGenre': 'Comparte el género {genre}',
+  'lumen.associations.reason.similarArtist': 'Artista similar',
+  'lumen.associations.reason.similarToneAudience': 'Tono y público similares',
+  'lumen.associations.relationship': 'Relación',
+  'lumen.associations.selectNode':
+    'Selecciona un nodo para ver por qué está relacionado.',
+  'lumen.associations.title': 'Asociaciones',
+  'lumen.associations.titleFor': 'Asociaciones de {title}',
+  'lumen.associations.view': 'Vista de asociaciones',
+  'lumen.associations.what': 'asociaciones',
+  'lumen.automaticBlocklist.confirmFailure':
+    'No se han podido confirmar los ajustes de bloqueo guardados.',
+  'lumen.automaticBlocklist.findKeywords':
+    'Buscar palabras clave para el bloqueo',
+  'lumen.automaticBlocklist.genreId': 'Género n.º {id}',
+  'lumen.automaticBlocklist.genres': 'géneros',
+  'lumen.automaticBlocklist.keywordHelp':
+    'Introduce hasta 100 ID separados por comas.',
+  'lumen.automaticBlocklist.keywordSearch':
+    'Buscar palabras clave para el bloqueo',
+  'lumen.automaticBlocklist.keywords':
+    'ID de palabras clave de TMDB bloqueadas',
+  'lumen.automaticBlocklist.loading':
+    'Cargando los ajustes de bloqueo automático…',
+  'lumen.automaticBlocklist.movieGenres': 'Géneros de películas bloqueados',
+  'lumen.automaticBlocklist.pageLimit':
+    'Límite de páginas por etiqueta o género del bloqueo',
+  'lumen.automaticBlocklist.pageLimitHelp':
+    'Introduce un número entero entre 0 y 250.',
+  'lumen.automaticBlocklist.save': 'Guardar ajustes de bloqueo automático',
+  'lumen.automaticBlocklist.saveFailure':
+    'No se han podido guardar los ajustes de bloqueo automático.',
+  'lumen.automaticBlocklist.saved':
+    'Se han guardado los ajustes de bloqueo automático.',
+  'lumen.automaticBlocklist.settings': 'ajustes de bloqueo automático',
+  'lumen.automaticBlocklist.title': 'Bloqueo automático',
+  'lumen.automaticBlocklist.tvGenres': 'Géneros de series bloqueados',
+  'lumen.blocklist.action.add': 'Añadir al bloqueo',
+  'lumen.blocklist.action.addBody':
+    'Se bloquearán las nuevas solicitudes de «{title}».',
+  'lumen.blocklist.action.addQuestion': '¿Añadir al bloqueo?',
+  'lumen.blocklist.action.added': 'Se ha añadido al bloqueo.',
+  'lumen.blocklist.action.changeUnconfirmed':
+    'No se ha podido confirmar el cambio en el bloqueo. Se actualizará la ficha del título.',
+  'lumen.blocklist.action.fallbackTitle': 'Este título',
+  'lumen.blocklist.action.remove': 'Quitar del bloqueo',
+  'lumen.blocklist.action.removeBody':
+    'Podrás volver a solicitar «{title}» cuando se quite del bloqueo.',
+  'lumen.blocklist.action.removeQuestion': '¿Quitar del bloqueo?',
+  'lumen.blocklist.action.removed': 'Se ha quitado del bloqueo.',
+  'lumen.blocklist.action.retryCheck': 'Volver a comprobar el bloqueo',
+  'lumen.blocklist.confirmRemove': 'Quitar del bloqueo',
+  'lumen.blocklist.label.filter': 'Origen',
+  'lumen.blocklist.label.mediaType': 'Tipo de contenido',
+  'lumen.blocklist.label.sort': 'Ordenar por',
+  'lumen.blocklist.label.sortDirection': 'Sentido del orden',
+  'lumen.blocklist.label.timeFrame': 'Periodo',
+  'lumen.blocklist.loading': 'Cargando la lista de bloqueo…',
+  'lumen.blocklist.media.book': 'Libro',
+  'lumen.blocklist.media.comic': 'Cómic',
+  'lumen.blocklist.media.magazine': 'Revista',
+  'lumen.blocklist.media.movie': 'Película',
+  'lumen.blocklist.media.music': 'Música',
+  'lumen.blocklist.media.tv': 'Serie',
+  'lumen.blocklist.nextPage': 'Página siguiente',
+  'lumen.blocklist.noMatches': 'No hay entradas que coincidan con esta vista.',
+  'lumen.blocklist.option.filter.all': 'Todos los orígenes',
+  'lumen.blocklist.option.filter.blocklistedGenres': 'Por género (automático)',
+  'lumen.blocklist.option.filter.blocklistedTags': 'Por etiqueta (automático)',
+  'lumen.blocklist.option.filter.manual': 'Manual',
+  'lumen.blocklist.option.mediaType.all': 'Todos los tipos de medios',
+  'lumen.blocklist.option.mediaType.book': 'Libro',
+  'lumen.blocklist.option.mediaType.comic': 'Cómic',
+  'lumen.blocklist.option.mediaType.magazine': 'Revista',
+  'lumen.blocklist.option.mediaType.movie': 'Película',
+  'lumen.blocklist.option.mediaType.music': 'Música',
+  'lumen.blocklist.option.mediaType.tv': 'Serie',
+  'lumen.blocklist.option.sort.date': 'Fecha de incorporación',
+  'lumen.blocklist.option.sort.mediaType': 'Tipo de medio',
+  'lumen.blocklist.option.sort.title': 'Título',
+  'lumen.blocklist.option.sortDirection.asc': 'Ascendente',
+  'lumen.blocklist.option.sortDirection.desc': 'Descendente',
+  'lumen.blocklist.option.timeFrame.14d': 'Últimos 14 días',
+  'lumen.blocklist.option.timeFrame.30d': 'Últimos 30 días',
+  'lumen.blocklist.option.timeFrame.6m': 'Últimos 6 meses',
+  'lumen.blocklist.option.timeFrame.7d': 'Últimos 7 días',
+  'lumen.blocklist.option.timeFrame.all': 'Cualquier fecha',
+  'lumen.blocklist.page': 'Página {page}',
+  'lumen.blocklist.pages': 'Páginas de la lista de bloqueo',
+  'lumen.blocklist.previousPage': 'Página anterior',
+  'lumen.blocklist.removalUnconfirmed':
+    'No se ha podido confirmar que se haya quitado el bloqueo. Revisa la lista de bloqueo antes de volver a intentarlo.',
+  'lumen.blocklist.remove': 'Quitar',
+  'lumen.blocklist.removeBody':
+    'Podrás volver a solicitar este título cuando lo quites de la lista de bloqueo.',
+  'lumen.blocklist.removeBodyTitle':
+    'Podrás volver a solicitar «{title}» cuando lo quites de la lista de bloqueo.',
+  'lumen.blocklist.removeEntry': 'Quitar {title} de la lista de bloqueo',
+  'lumen.blocklist.removeQuestion': '¿Quitar de la lista de bloqueo?',
+  'lumen.blocklist.removed': 'Se ha quitado de la lista de bloqueo.',
+  'lumen.blocklist.search': 'Buscar',
+  'lumen.blocklist.searchLabel': 'Buscar en la lista de bloqueo',
+  'lumen.blocklist.searchPlaceholder': 'Buscar en la lista de bloqueo',
+  'lumen.blocklist.serviceName': 'la lista de bloqueo',
+  'lumen.blocklist.source.genres': 'Por género (automático)',
+  'lumen.blocklist.source.manual': 'Manual',
+  'lumen.blocklist.source.tags': 'Por etiqueta (automático)',
+  'lumen.blocklist.title': 'Bloqueo',
+  'lumen.bookDetail.allNarrationsOwned':
+    'Todas las narraciones que se pueden solicitar ya están en la biblioteca o de camino.',
+  'lumen.bookDetail.anyEnglishNarrator': 'Cualquier narrador en inglés',
+  'lumen.bookDetail.approveFailed': 'No se ha podido aprobar la solicitud',
+  'lumen.bookDetail.approveRequest': 'Aprobar solicitud',
+  'lumen.bookDetail.approving': 'Aprobando…',
+  'lumen.bookDetail.audiobook': 'Audiolibro',
+  'lumen.bookDetail.audiobookOnly':
+    'ChaptarrNG solo tiene registrado este libro como audiolibro.',
+  'lumen.bookDetail.bestUnabridgedRecording':
+    'Conseguiremos la mejor grabación íntegra disponible.',
+  'lumen.bookDetail.blocklisted': 'En la lista de bloqueo',
+  'lumen.bookDetail.cannotRequestYet': 'Aún no se puede solicitar',
+  'lumen.bookDetail.chooseAdditionalNarrator':
+    'Ya tienes este audiolibro. Elige otro narrador para añadir una copia aparte sin sustituir nada de lo que ya tienes.',
+  'lumen.bookDetail.chooseNarrator': 'Elige un narrador',
+  'lumen.bookDetail.detailsUnknown': 'Datos desconocidos',
+  'lumen.bookDetail.ebook': 'Libro electrónico',
+  'lumen.bookDetail.ebookFormatHelp': 'EPUB, compatible con Kindle',
+  'lumen.bookDetail.ebookInAudiobookshelf':
+    'El libro electrónico llegará a Audiobookshelf en formato EPUB, listo para leerlo o enviarlo a tu Kindle.',
+  'lumen.bookDetail.englishRecordingOne': '{count} grabación en inglés',
+  'lumen.bookDetail.englishRecordings': '{count} grabaciones en inglés',
+  'lumen.bookDetail.fastestRecording':
+    'La opción más rápida. Conseguiremos la mejor copia que encontremos.',
+  'lumen.bookDetail.firstPublished': 'Primera publicación',
+  'lumen.bookDetail.followNewReleases': 'Seguir novedades',
+  'lumen.bookDetail.fullCast': 'Reparto completo',
+  'lumen.bookDetail.inYourLibrary': 'En tu biblioteca',
+  'lumen.bookDetail.listenDuration': '{duration} de escucha',
+  'lumen.bookDetail.listenInAudiobookshelf': 'Escuchar en Audiobookshelf',
+  'lumen.bookDetail.listeningTime': 'Tiempo de escucha',
+  'lumen.bookDetail.lookingUpRecordings': 'Buscando grabaciones…',
+  'lumen.bookDetail.narrationCount': '{count} narraciones{duration}',
+  'lumen.bookDetail.narrationCountOne': '{count} narración{duration}',
+  'lumen.bookDetail.narrations': 'Versiones narradas',
+  'lumen.bookDetail.narrator': 'Narrador',
+  'lumen.bookDetail.narratorLoadError':
+    'No se han podido cargar los narradores ({error}). Aun así, puedes solicitar la mejor grabación disponible.',
+  'lumen.bookDetail.narratorNotListed': 'Narrador no indicado',
+  'lumen.bookDetail.noEbookEdition':
+    'No se ha encontrado ninguna edición digital',
+  'lumen.bookDetail.noEnglishNarrations':
+    'No se han encontrado grabaciones en inglés que indiquen quién las narra. Si lo solicitas, recibirás la mejor grabación disponible en inglés.',
+  'lumen.bookDetail.noNarratorDetails':
+    'Esta ficha no indica quién narra el audiolibro. Si lo solicitas, recibirás la mejor grabación disponible en inglés.',
+  'lumen.bookDetail.openLibrary': 'Open Library',
+  'lumen.bookDetail.playsInAudiobookshelf': 'Se reproduce en Audiobookshelf',
+  'lumen.bookDetail.readInAudiobookshelf': 'Leer en Audiobookshelf',
+  'lumen.bookDetail.recommended': 'Recomendado',
+  'lumen.bookDetail.requestAnotherNarrator':
+    'Solicitar otro narrador · {narrator}',
+  'lumen.bookDetail.requestApproved': 'Solicitud aprobada',
+  'lumen.bookDetail.requestAudiobook': 'Solicitar audiolibro',
+  'lumen.bookDetail.requestEbook': 'Solicitar libro electrónico',
+  'lumen.bookDetail.requestFailed': 'No se ha podido enviar la solicitud',
+  'lumen.bookDetail.requestNarrator': 'Solicitar · {narrator}',
+  'lumen.bookDetail.requested': 'Has solicitado {title} · {format}',
+  'lumen.bookDetail.requestedSeparateCopy':
+    'Has solicitado {title} · {narrator}. Lo recibirás como una copia independiente.',
+  'lumen.bookDetail.requestedStatus': 'Solicitado',
+  'lumen.bookDetail.seeAudiobook': 'Ver el audiolibro',
+  'lumen.bookDetail.series': 'Serie',
+  'lumen.bookDetail.subjects': 'Temas',
+  'lumen.bookDetail.thisBook': 'este libro',
+  'lumen.bookSeries.allFormats': 'Todos los formatos',
+  'lumen.bookSeries.approve': 'Aprobar',
+  'lumen.bookSeries.audiobooks': 'Audiolibros',
+  'lumen.bookSeries.backToRequests': 'Volver a solicitudes',
+  'lumen.bookSeries.catalog': 'Catálogo',
+  'lumen.bookSeries.catalogLoadFailed':
+    'No se ha podido cargar el catálogo de series de libros',
+  'lumen.bookSeries.catalogLoading': 'Cargando el catálogo de series…',
+  'lumen.bookSeries.catalogTitle': 'Catálogo de series de libros',
+  'lumen.bookSeries.catalogTruncated':
+    'Solo se han podido buscar coincidencias en una parte del catálogo.',
+  'lumen.bookSeries.catalogWhat': 'catálogo de series de libros',
+  'lumen.bookSeries.decline': 'Rechazar',
+  'lumen.bookSeries.destinationUnavailable':
+    'El servicio de destino original no está disponible.',
+  'lumen.bookSeries.disabled':
+    'La búsqueda de series de libros está desactivada.',
+  'lumen.bookSeries.ebooks': 'Libros electrónicos',
+  'lumen.bookSeries.findTitle': 'Buscar una serie de libros',
+  'lumen.bookSeries.format': 'Formato',
+  'lumen.bookSeries.goodreadsMonitoringNote':
+    'El seguimiento en Goodreads incluye todos los libros vinculados porque no se distingue cuáles son los principales.',
+  'lumen.bookSeries.includeExtras': 'Incluir libros complementarios y extras',
+  'lumen.bookSeries.includesExtras': 'Incluye extras',
+  'lumen.bookSeries.invalidCatalogLink':
+    'El enlace al catálogo de la saga está incompleto o no es válido.',
+  'lumen.bookSeries.library': 'Biblioteca',
+  'lumen.bookSeries.manageSeriesIn': 'Gestionar saga en {service}',
+  'lumen.bookSeries.matchUnavailable': 'Coincidencia no disponible',
+  'lumen.bookSeries.monitorRequestFailed':
+    'No se ha podido solicitar el seguimiento de la saga.',
+  'lumen.bookSeries.monitoring': 'Seguimiento de la saga',
+  'lumen.bookSeries.monitoringDescription':
+    'Solicita el seguimiento continuo de los libros actuales y futuros de este catálogo. Puede requerir aprobación.',
+  'lumen.bookSeries.monitoringLoadFailed':
+    'No se ha podido cargar el seguimiento de la saga',
+  'lumen.bookSeries.monitoringStatus': 'Estado del seguimiento: {status}',
+  'lumen.bookSeries.monitoringUnsupported':
+    'Este servicio de libros no admite el seguimiento de sagas.',
+  'lumen.bookSeries.multipleMatches': 'Varias coincidencias posibles',
+  'lumen.bookSeries.noBooksPreview': 'No hay libros en esta vista previa.',
+  'lumen.bookSeries.noMatch': 'Sin coincidencias',
+  'lumen.bookSeries.noRequests': 'No hay solicitudes de sagas de libros.',
+  'lumen.bookSeries.noResults': 'No se han encontrado sagas.',
+  'lumen.bookSeries.open': 'Abrir',
+  'lumen.bookSeries.openFromTitle': 'Abrir {title} desde {service}',
+  'lumen.bookSeries.partial':
+    'No se ha podido buscar en algunos servicios de libros.',
+  'lumen.bookSeries.primaryBooksOnly': 'Solo libros principales',
+  'lumen.bookSeries.requestMonitoring': 'Solicitar seguimiento',
+  'lumen.bookSeries.requests': 'Solicitudes de sagas de libros',
+  'lumen.bookSeries.requestsLoadFailed':
+    'No se han podido cargar las solicitudes de sagas de libros',
+  'lumen.bookSeries.requestsLoading':
+    'Cargando solicitudes de sagas de libros…',
+  'lumen.bookSeries.requestsWhat': 'solicitudes de sagas de libros',
+  'lumen.bookSeries.retry': 'Reintentar',
+  'lumen.bookSeries.search': 'Buscar sagas',
+  'lumen.bookSeries.searchLoadFailed':
+    'No se ha podido cargar la búsqueda de sagas de libros',
+  'lumen.bookSeries.searchUnavailable':
+    'La búsqueda de sagas no está disponible.',
+  'lumen.bookSeries.searchWhat': 'búsqueda de sagas de libros',
+  'lumen.bookSeries.searching': 'Buscando sagas…',
+  'lumen.bookSeries.seriesEntryCount': '{count} entradas de la saga',
+  'lumen.bookSeries.seriesName': 'Nombre de la saga',
+  'lumen.bookSeries.status.active': 'Activo',
+  'lumen.bookSeries.status.declined': 'Rechazado',
+  'lumen.bookSeries.status.failed': 'Fallido',
+  'lumen.bookSeries.status.pending': 'Pendiente',
+  'lumen.bookSeries.status.stopped': 'Detenido',
+  'lumen.bookSeries.stopMonitoring': 'Dejar de seguir',
+  'lumen.bookSeries.stoppingKeepsBooks':
+    'Si dejas de seguir la serie, se conservarán los libros ya añadidos al servicio.',
+  'lumen.bookSeries.truncated':
+    'No se muestran todos los resultados. Prueba con un título más específico.',
+  'lumen.bookSeries.unsupported':
+    'Ninguno de los servicios configurados permite buscar series de libros.',
+  'lumen.bookSeries.updateFailed':
+    'No se ha podido actualizar el seguimiento de la serie.',
+  'lumen.bookSeries.viewBook': 'Ver libro',
+  'lumen.seriesNarrators.collect': 'Coleccionar con {narrator}',
+  'lumen.seriesNarrators.complete': 'Colección completa',
+  'lumen.seriesNarrators.covered': '{covered} de {total} volúmenes',
+  'lumen.seriesNarrators.description':
+    'Compara qué volúmenes están disponibles con cada narrador y elige qué versión seguir o priorizar.',
+  'lumen.seriesNarrators.follow': 'Seguir a {narrator}',
+  'lumen.seriesNarrators.fullCast': 'Reparto completo',
+  'lumen.seriesNarrators.heading': 'Colecciona esta serie con un solo narrador',
+  'lumen.seriesNarrators.loadFailed':
+    'No se ha podido cargar la comparativa de narradores.',
+  'lumen.seriesNarrators.missing': 'Faltan {count} volúmenes',
+  'lumen.seriesNarrators.otherPerformance':
+    '{count} volúmenes solo están disponibles con otro narrador',
+  'lumen.seriesNarrators.owned': 'Ya tienes {count}',
+  'lumen.seriesNarrators.saveFailed':
+    'No se ha podido guardar la preferencia de narrador.',
+  'lumen.seriesNarrators.saved':
+    'Ahora se da prioridad a {narrator} en esta serie.',
+  'lumen.seriesNarrators.waitOrPrefer':
+    'Puedes esperar a que los volúmenes que faltan estén disponibles con este narrador o aceptarlos con otro.',
+  'lumen.seriesNarrators.what': 'comparativa de narradores',
+  'lumen.books.all': 'Todos',
+  'lumen.books.audiobookNarratorNote':
+    'La duración corresponde a la grabación íntegra, sin abreviar. Abre un libro para elegir el narrador.',
+  'lumen.books.audiobookRequestNote':
+    'La solicitud se tramita directamente con la mejor grabación disponible.',
+  'lumen.books.audiobooks': 'Audiolibros',
+  'lumen.books.bookSeries': 'Series de libros',
+  'lumen.books.books': 'Libros',
+  'lumen.books.clearBookSearch': 'Borrar búsqueda de libros',
+  'lumen.books.clearSubject': 'Quitar tema',
+  'lumen.books.discoverySearch': 'Búsqueda para descubrir libros',
+  'lumen.books.ebookNote':
+    'Los libros electrónicos llegan en formato EPUB, listos para usar con Send to Kindle.',
+  'lumen.books.ebooks': 'Libros electrónicos',
+  'lumen.books.filter.author': 'Autor',
+  'lumen.books.filter.firstPublishYear': 'Año de primera publicación',
+  'lumen.books.filter.firstPublishYearHint': 'Cuatro cifras o before-1970',
+  'lumen.books.filter.language': 'Código de idioma del libro',
+  'lumen.books.filter.languageHint': 'Código de tres letras, como eng',
+  'lumen.books.filter.minimumRating': 'Valoración mínima del libro',
+  'lumen.books.filter.narrator': 'Narrador',
+  'lumen.books.filter.ratingHint': 'De 1 a 5, en incrementos de media estrella',
+  'lumen.books.filter.title': 'Título',
+  'lumen.books.findSeries': 'Buscar una saga',
+  'lumen.books.format': 'Formato',
+  'lumen.books.genre.biography': 'Biografía',
+  'lumen.books.genre.business': 'Negocios',
+  'lumen.books.genre.fantasy': 'Fantasía',
+  'lumen.books.genre.historical-fiction': 'Novela histórica',
+  'lumen.books.genre.history': 'Historia',
+  'lumen.books.genre.horror': 'Terror',
+  'lumen.books.genre.mystery': 'Misterio',
+  'lumen.books.genre.poetry': 'Poesía',
+  'lumen.books.genre.romance': 'Romántica',
+  'lumen.books.genre.science-fiction': 'Ciencia ficción',
+  'lumen.books.genre.thriller': 'Suspense',
+  'lumen.books.genre.young-adult': 'Juvenil',
+  'lumen.books.genreSortHeading': '{count} géneros · {catalog}: {sort}',
+  'lumen.books.headingSort.fewestEditionsHeading': 'Con menos ediciones',
+  'lumen.books.headingSort.leastPopularHeading': 'Menos populares',
+  'lumen.books.headingSort.lowestRatedHeading': 'Peor valorados',
+  'lumen.books.headingSort.mostEditionsHeading': 'Con más ediciones',
+  'lumen.books.headingSort.new': 'Nuevos',
+  'lumen.books.headingSort.oldest': 'Más antiguos',
+  'lumen.books.headingSort.popular': 'Populares',
+  'lumen.books.headingSort.random': 'Al azar',
+  'lumen.books.headingSort.topRated': 'Mejor valorados',
+  'lumen.books.headingSort.trending': 'En tendencia',
+  'lumen.books.inLibrary': 'En la biblioteca',
+  'lumen.books.inYourLibrary': 'En tu biblioteca',
+  'lumen.books.library': 'Biblioteca',
+  'lumen.books.libraryCheckIncomplete':
+    'Comprobación de la biblioteca incompleta',
+  'lumen.books.libraryCheckLimit':
+    'La biblioteca supera el límite de comprobación. Se han ocultado los resultados del filtro «Aún no» para evitar que aparezcan como no disponibles libros que ya están en la biblioteca.',
+  'lumen.books.libraryCheckRetry':
+    'Actualiza la página para volver a comprobar la biblioteca.',
+  'lumen.books.libraryCheckUnavailable': 'No se puede comprobar la biblioteca',
+  'lumen.books.libraryStatusUnknown':
+    'Se han ocultado algunos libros de esta página porque no se ha podido confirmar si están en la biblioteca. Selecciona «Todos» para verlos.',
+  'lumen.books.loadError': 'No se han podido cargar los libros',
+  'lumen.books.loadMoreBooks': 'Cargar más libros',
+  'lumen.books.loadMoreError': 'No se han podido cargar más.',
+  'lumen.books.loadingMore': 'Cargando más…',
+  'lumen.books.newReleases': 'Novedades',
+  'lumen.books.noFormatInLibrary':
+    'No hay títulos en formato {format} en esta biblioteca.',
+  'lumen.books.noMatches': 'No hay libros que coincidan con esta vista.',
+  'lumen.books.notYet': 'Aún no',
+  'lumen.books.overview': 'Vista general',
+  'lumen.books.recommendations': 'Recomendaciones de libros',
+  'lumen.books.retry': 'Reintentar',
+  'lumen.books.rowLoadError': 'No se ha podido cargar esta fila',
+  'lumen.books.search': 'Buscar {catalog}…',
+  'lumen.books.searchAudiobooks': 'audiolibros y narradores',
+  'lumen.books.searchBooks': 'libros y autores',
+  'lumen.books.searchBooksButton': 'Buscar libros',
+  'lumen.books.seeAll': 'Ver todo',
+  'lumen.books.sort': 'Ordenar',
+  'lumen.books.sort.fewestEditions': 'Menos ediciones',
+  'lumen.books.sort.leastPopular': 'Menos populares',
+  'lumen.books.sort.lowestRated': 'Peor valorados',
+  'lumen.books.sort.mostEditions': 'Más ediciones',
+  'lumen.books.sort.newest': 'Más recientes',
+  'lumen.books.sort.oldest': 'Más antiguos',
+  'lumen.books.sort.popular': 'Populares',
+  'lumen.books.sort.random': 'Al azar',
+  'lumen.books.sort.rating': 'Valoración',
+  'lumen.books.sort.trending': 'En tendencia',
+  'lumen.books.sortBy': 'Ordenar por…',
+  'lumen.books.topRated': 'Mejor valorados',
+  'lumen.books.viewAllSeriesResults': 'Ver todos los resultados de series',
+  'lumen.browse.4k': '4K',
+  'lumen.browse.4kUnavailable': 'No se pueden explorar títulos en 4K',
+  'lumen.browse.all': 'Todo',
+  'lumen.browse.allLanguages': 'Todos los idiomas',
+  'lumen.browse.allSoFar': 'Eso es todo por ahora',
+  'lumen.browse.any': 'Cualquiera',
+  'lumen.browse.anyCountry': 'Cualquier país',
+  'lumen.browse.anyNetwork': 'Cualquier cadena',
+  'lumen.browse.anyRating': 'Cualquier clasificación',
+  'lumen.browse.anyStatus': 'Cualquier estado',
+  'lumen.browse.applyFilters': 'Aplicar filtros',
+  'lumen.browse.applyTitle': 'Aplicar título',
+  'lumen.browse.availability': 'Disponibilidad',
+  'lumen.browse.availabilityQuality': 'Calidad disponible',
+  'lumen.browse.availabilitySettings': 'ajustes de disponibilidad',
+  'lumen.browse.browseBy': 'Explorar por',
+  'lumen.browse.browseGenres': 'Explorar géneros',
+  'lumen.browse.checkedPopular':
+    'Se han comprobado los {count} resultados más populares de {media}.',
+  'lumen.browse.clearFilters': 'Borrar filtros de Descubre',
+  'lumen.browse.filters': 'Filtros',
+  'lumen.browse.filtersDone': 'Mostrar resultados',
+  'lumen.browse.removeFilter': 'Quitar {name}',
+  'lumen.browse.notFilter': 'Excluir {name}',
+  'lumen.browse.activeFilters': 'Filtros activos',
+  'lumen.filters.clearAll': 'Borrar todo',
+  'lumen.search.someSourcesFailed':
+    'Algunas fuentes no han respondido ({sources}).',
+  'lumen.search.source.books': 'Libros',
+  'lumen.search.source.comics': 'Cómics',
+  'lumen.search.source.titles': 'Películas, series y música',
+  'lumen.search.source.some': 'algunos proveedores',
+  'lumen.detail.moreActions': 'Más acciones',
+  'lumen.detail.more': 'Más',
+  'lumen.detail.close': 'Cerrar',
+  'lumen.detail.showMore': 'Mostrar más',
+  'lumen.detail.showLess': 'Mostrar menos',
+  'lumen.account.jumpTo': 'Ir a',
+  'lumen.account.importLists': 'Importar listas',
+  'lumen.me.importLists': 'Importar listas',
+  'lumen.me.importListsHelp':
+    'Listas de seguimiento de IMDb y estanterías de Goodreads y Hardcover',
+  'lumen.music.player.hearth': 'Aplicación Hearth',
+  'lumen.music.player.hearthHelp':
+    'Lo abre en la aplicación Hearth de este móvil.',
+  'lumen.music.backToDiscover': 'Volver a Descubre',
+  'lumen.adminSettings.musicAppsTitle': 'Aplicaciones de música',
+  'lumen.adminSettings.musicAppsHelp':
+    'Aplicaciones que se pueden elegir al pulsar «Reproducir» en Música. Aurral solo aparece si hay un servicio de Aurral configurado, y Hearth solo está disponible en móviles Android. Si no se activa ninguna, «Reproducir» se desactiva y las canciones conservan sus fragmentos de escucha.',
+  'lumen.adminSettings.musicDefaultApp': 'Aplicación predeterminada',
+  'lumen.adminSettings.youPageTitle': 'Página «Tú»',
+  'lumen.adminSettings.youPageHelp':
+    'Configura lo que ven los usuarios que no son administradores en su página «Tú». Los administradores siempre lo ven todo, así nadie pierde el acceso. Al ocultar un ajuste, se mantiene la opción que haya guardado cada usuario o, si no ha guardado ninguna, la predeterminada.',
+  'lumen.adminSettings.youPageHide': 'Ocultar la página «Tú»',
+  'lumen.adminSettings.youPageHideHelp':
+    'Quita la pestaña «Tú» en móviles. «Mi perfil» y «Cerrar sesión» siguen en el menú.',
+  'lumen.adminSettings.youPageShow': 'Mostrar {section}',
+  'lumen.podcasts.followingFilter': 'Siguiendo',
+  'lumen.podcasts.filterAll': 'Todos',
+  'lumen.podcasts.filterFollowing': 'Siguiendo',
+  'lumen.podcasts.filterNotFollowing': 'Sin seguir',
+  'lumen.podcasts.noneFollowed': 'Todavía no sigues ninguno de estos pódcasts.',
+  'lumen.podcasts.allFollowed': 'Ya sigues todos los pódcasts de aquí.',
+  'lumen.browse.clearNetwork': 'Quitar el filtro de cadena: {name}',
+  'lumen.browse.clearStudio': 'Quitar el filtro de estudio: {name}',
+  'lumen.browse.clearSubjectTags': 'Quitar las etiquetas temáticas',
+  'lumen.browse.contentRating': 'Clasificación por edades',
+  'lumen.browse.countries': 'países',
+  'lumen.browse.countryOfOrigin': 'País de origen',
+  'lumen.browse.excludeStatus': 'Excluir estado',
+  'lumen.browse.excludeStudio': 'Excluir estudio',
+  'lumen.browse.filterByTitle': 'Filtrar por título',
+  'lumen.browse.follow': 'Seguir a {name}',
+  'lumen.browse.genreArtwork': 'imágenes de los géneros',
+  'lumen.browse.genres': 'géneros',
+  'lumen.browse.hd': 'HD',
+  'lumen.browse.libraryOrder': 'Orden de la biblioteca',
+  'lumen.browse.loadFailed': 'No se ha podido cargar: {what}',
+  'lumen.browse.loadMoreFailure': 'No se han podido cargar más resultados.',
+  'lumen.browse.loadingMore': 'Cargando más resultados…',
+  'lumen.browse.loadingStreamingRegion': 'Cargando la región de streaming…',
+  'lumen.browse.lookFurther': 'Seguir explorando',
+  'lumen.browse.moreFilters': 'Más filtros',
+  'lumen.browse.movieGenreHeading': 'Géneros de películas',
+  'lumen.browse.movieHeading': 'Películas',
+  'lumen.browse.network': 'Cadena',
+  'lumen.browse.noGenres': 'No se han encontrado géneros.',
+  'lumen.browse.noneFoundYet': 'Aún no hay resultados',
+  'lumen.browse.notOnServer': 'No está en {server}',
+  'lumen.browse.nothingHere': 'No hay nada aquí',
+  'lumen.browse.onServer': 'En {server}',
+  'lumen.browse.originalLanguage': 'Idioma original',
+  'lumen.browse.originalLanguages': 'idiomas originales',
+  'lumen.browse.productionStudios': 'Productoras',
+  'lumen.browse.range.apply': 'Aplicar {name}',
+  'lumen.browse.range.clear': 'Quitar {name}',
+  'lumen.browse.range.dates.high': 'Estreno en esta fecha o antes',
+  'lumen.browse.range.dates.label': 'Filtro por fecha de estreno',
+  'lumen.browse.range.dates.low': 'Estreno en esta fecha o después',
+  'lumen.browse.range.dates.name': 'Fechas de estreno',
+  'lumen.browse.range.from': 'Desde',
+  'lumen.browse.range.invalidOrder':
+    'El valor mínimo debe ser menor o igual que el máximo.',
+  'lumen.browse.range.invalidSavedDate':
+    'El filtro de fechas guardado contiene una fecha no válida. Introduce una fecha válida o borra el filtro.',
+  'lumen.browse.range.rating.high': 'Puntuación máxima',
+  'lumen.browse.range.rating.label': 'Filtro por puntuación de TMDB',
+  'lumen.browse.range.rating.low': 'Puntuación mínima',
+  'lumen.browse.range.rating.name': 'Puntuación',
+  'lumen.browse.range.runtime.high': 'Duración máxima (minutos)',
+  'lumen.browse.range.runtime.label': 'Filtro por duración',
+  'lumen.browse.range.runtime.low': 'Duración mínima (minutos)',
+  'lumen.browse.range.runtime.name': 'Duración',
+  'lumen.browse.range.to': 'a',
+  'lumen.browse.range.toPlaceholder': 'Hasta',
+  'lumen.browse.range.votes.high': 'Número máximo de votos',
+  'lumen.browse.range.votes.label': 'Filtro por número de votos en TMDB',
+  'lumen.browse.range.votes.low': 'Número mínimo de votos',
+  'lumen.browse.range.votes.name': 'Número de votos',
+  'lumen.browse.ratingRange': 'De {low} a {high}',
+  'lumen.browse.searchMovies': 'Buscar películas…',
+  'lumen.browse.searchSeries': 'Buscar series…',
+  'lumen.browse.seriesGenreHeading': 'Géneros de series',
+  'lumen.browse.seriesHeading': 'Series',
+  'lumen.browse.seriesStatus': 'Estado de la serie',
+  'lumen.browse.seriesStatusOption.0': 'En curso',
+  'lumen.browse.seriesStatusOption.1': 'Prevista',
+  'lumen.browse.seriesStatusOption.2': 'En producción',
+  'lumen.browse.seriesStatusOption.3': 'Finalizada',
+  'lumen.browse.seriesStatusOption.4': 'Cancelada',
+  'lumen.browse.seriesStatusOption.5': 'Piloto',
+  'lumen.browse.showHdResults': 'Mostrar resultados en HD',
+  'lumen.browse.sort': 'Ordenar',
+  'lumen.browse.sortOption.earliestReleaseDate': 'Estreno más antiguo',
+  'lumen.browse.sortOption.fewestVotes': 'Menos votos',
+  'lumen.browse.sortOption.highestRevenue': 'Mayor recaudación',
+  'lumen.browse.sortOption.latestReleaseDate': 'Estreno más reciente',
+  'lumen.browse.sortOption.leastPopular': 'Menor popularidad',
+  'lumen.browse.sortOption.lowestRated': 'Menor puntuación',
+  'lumen.browse.sortOption.lowestRevenue': 'Menor recaudación',
+  'lumen.browse.sortOption.mostVotes': 'Más votos',
+  'lumen.browse.sortOption.newest': 'Más recientes',
+  'lumen.browse.sortOption.oldest': 'Más antiguos',
+  'lumen.browse.sortOption.popular': 'Popularidad',
+  'lumen.browse.sortOption.titleAZ': 'Título original (A–Z)',
+  'lumen.browse.sortOption.titleZA': 'Título original (Z–A)',
+  'lumen.browse.sortOption.topRated': 'Mejor valorados',
+  'lumen.browse.streamingServices': 'Servicios de streaming',
+  'lumen.browse.subjectTags': 'Etiquetas temáticas',
+  'lumen.browse.subtitle.hoverOneClick':
+    'Pasa el cursor por un cartel para solicitar el título con un clic.',
+  'lumen.browse.subtitle.hoverRequest':
+    'Pasa el cursor por un cartel para solicitar el título.',
+  'lumen.browse.subtitle.openPoster':
+    'Abre un cartel para solicitar el título.',
+  'lumen.browse.subtitle.selectedSeasons':
+    'Elige las temporadas que quieras en la página de cada serie.',
+  'lumen.browse.subtitle.serverAvailability':
+    'Todo lo que está disponible en {server} aparece con una marca verde.',
+  'lumen.browse.subtitle.tapOneTap':
+    'Pulsa el + de un cartel para solicitar el título con un solo toque.',
+  'lumen.browse.subtitle.tapRequest':
+    'Pulsa el + de un cartel para solicitar el título.',
+  'lumen.browse.subtitle.wholeSeries':
+    'La solicitud incluye toda la serie. ¿Solo quieres algunas temporadas? Desmarca las demás en la página de la serie.',
+  'lumen.browse.title': 'Título',
+  'lumen.browse.tryFilters': 'Prueba a cambiar los filtros.',
+  'lumen.browse.useSavedDefault': 'Usar el valor predeterminado guardado',
+  'lumen.bulkBooks.advancedOptions': 'Opciones avanzadas de solicitud',
+  'lumen.bulkBooks.audiobook': 'Audiolibro',
+  'lumen.bulkBooks.bookService': 'Servicio de libros',
+  'lumen.bulkBooks.bookServices': 'servicios de libros',
+  'lumen.bulkBooks.close': 'Cerrar',
+  'lumen.bulkBooks.ebook': 'Libro electrónico',
+  'lumen.bulkBooks.format': 'Formato',
+  'lumen.bulkBooks.ineligible': 'En la biblioteca, solicitado o bloqueado',
+  'lumen.bulkBooks.loadMore': 'Cargar más libros',
+  'lumen.bulkBooks.loadMoreFailure': 'No se han podido cargar más libros.',
+  'lumen.bulkBooks.loadingServiceOptions':
+    'Cargando las opciones del servicio de libros…',
+  'lumen.bulkBooks.me': 'Yo',
+  'lumen.bulkBooks.metadataProfile': 'Perfil de metadatos',
+  'lumen.bulkBooks.optionsLoadFailed':
+    'No se han podido cargar las opciones de solicitud de libros.',
+  'lumen.bulkBooks.qualityProfile': 'Perfil de calidad',
+  'lumen.bulkBooks.requestAs': 'Solicitar en nombre de',
+  'lumen.bulkBooks.requestTags': 'Etiquetas de la solicitud',
+  'lumen.bulkBooks.resultSummary':
+    '{created} solicitados, {skipped} omitidos, {failed} con error.',
+  'lumen.bulkBooks.rootFolder': 'Carpeta raíz',
+  'lumen.bulkBooks.selectedCount': '{selected} de {limit} seleccionados',
+  'lumen.bulkBooks.serviceOptions': 'opciones del servicio de libros',
+  'lumen.bulkBooks.submit': 'Solicitar los libros seleccionados',
+  'lumen.bulkBooks.submitFailure':
+    'No se ha podido enviar la solicitud en bloque.',
+  'lumen.bulkBooks.title': 'Solicitar libros',
+  'lumen.bulkBooks.useDefault': 'Usar valor predeterminado',
+  'lumen.calendar.allMonitored': 'Todos los lanzamientos en seguimiento',
+  'lumen.calendar.allSources': 'todas las fuentes de lanzamientos',
+  'lumen.calendar.audiobook': 'Audiolibro',
+  'lumen.calendar.available': 'Disponible',
+  'lumen.calendar.category.game': 'Juego para PC',
+  'lumen.calendar.category.modern': 'Emulación moderna',
+  'lumen.calendar.category.retro': 'Emulación retro',
+  'lumen.calendar.changedFrom':
+    'La fecha cambió del {previous} al {date} el {changed}.',
+  'lumen.calendar.changedTo': 'al {date} el {changed}',
+  'lumen.calendar.dateType.albumRelease': 'Lanzamiento del álbum',
+  'lumen.calendar.dateType.bookRelease': 'Publicación del libro',
+  'lumen.calendar.dateType.digitalRelease': 'Lanzamiento digital',
+  'lumen.calendar.dateType.episodeRelease': 'Estreno del episodio',
+  'lumen.calendar.dateType.gameRelease': 'Lanzamiento del juego',
+  'lumen.calendar.dateType.issueRelease': 'Publicación del número',
+  'lumen.calendar.dateType.physicalRelease': 'Lanzamiento en formato físico',
+  'lumen.calendar.dateType.theatricalRelease': 'Estreno en cines',
+  'lumen.calendar.description':
+    'Próximos lanzamientos de películas, series, música, libros, cómics, revistas, juegos para PC y títulos de emulación en tus servicios de adquisición.',
+  'lumen.calendar.episode': 'Temporada {season}, episodio {episode}',
+  'lumen.calendar.filters': 'Filtros del calendario',
+  'lumen.calendar.includeUnmonitored': 'Incluir títulos sin seguimiento',
+  'lumen.calendar.invalidResponse':
+    'La respuesta del calendario de lanzamientos no es válida.',
+  'lumen.calendar.loading': 'Cargando lanzamientos…',
+  'lumen.calendar.media.albums': 'Álbumes de música',
+  'lumen.calendar.media.allMedia': 'Todos los medios',
+  'lumen.calendar.media.books': 'Libros',
+  'lumen.calendar.media.comics': 'Cómics',
+  'lumen.calendar.media.games': 'Juegos y emulación',
+  'lumen.calendar.media.magazines': 'Revistas',
+  'lumen.calendar.media.movies': 'Películas',
+  'lumen.calendar.media.series': 'Series',
+  'lumen.calendar.mediaType': 'Tipo de medio',
+  'lumen.calendar.month': 'Mes',
+  'lumen.calendar.myRequests': 'Mis solicitudes',
+  'lumen.calendar.nextMonth': 'Mes siguiente',
+  'lumen.calendar.noMatches':
+    'No hay lanzamientos para este mes con la selección actual.',
+  'lumen.calendar.noReturned':
+    'Las fuentes que respondieron no devolvieron ningún lanzamiento.',
+  'lumen.calendar.partialSources':
+    'No se ha podido conectar con algunas fuentes de lanzamientos. Es posible que no aparezcan sus lanzamientos.',
+  'lumen.calendar.partialTitle':
+    'No se ha podido conectar con algunas fuentes de lanzamientos.',
+  'lumen.calendar.partialBody': 'Es posible que no aparezcan sus lanzamientos.',
+  'lumen.calendar.previousMonth': 'Mes anterior',
+  'lumen.calendar.releases': 'lanzamientos',
+  'lumen.calendar.requestedFor': 'Solicitado para {platform}',
+  'lumen.calendar.retryFailed':
+    'No se ha podido volver a intentar: {error} Se muestran los resultados anteriores.',
+  'lumen.calendar.scope': 'Ámbito',
+  'lumen.calendar.showMore': 'Ver más lanzamientos',
+  'lumen.calendar.title': 'Calendario de lanzamientos',
+  'lumen.calendar.truncated':
+    'Se ha alcanzado el límite de resultados. Elige un tipo de contenido para ver más lanzamientos.',
+  'lumen.calendar.upcoming': 'Próximamente',
+  'lumen.cards.titleView': 'Visibilidad de los títulos',
+  'lumen.cards.titleViewAction': '{view}: {action}',
+  'lumen.cards.titleViewAlways': 'Mostrar siempre los títulos de las portadas',
+  'lumen.cards.titleViewOnHover':
+    'Mostrar los títulos de las portadas al pasar el cursor o al recibir el foco',
+  'lumen.cards.outOn': 'Sale el {date}',
+  'lumen.cards.requestEarly': 'Solicitar por adelantado',
+  'lumen.cards.ebook': 'libro electrónico',
+  'lumen.cards.audiobook': 'audiolibro',
+  'lumen.cards.requestFormat': 'Solicitar en formato {format}',
+  'lumen.cards.requestAnyway': 'Solicitar de todos modos',
+  'lumen.cards.bookRequested': 'Solicitud de {title} enviada · {format}',
+  'lumen.cards.requestBookAnywayLabel':
+    'Solicitar {title} de todos modos; se desconoce si está en la biblioteca',
+  'lumen.cards.requestBookFormatLabel': 'Solicitar {title} ({format})',
+  'lumen.cards.listen': 'Escuchar',
+  'lumen.cards.read': 'Leer',
+  'lumen.cards.chooseNarrator': 'Elegir narrador',
+  'lumen.requestSummary.season': 'Temporada {numbers}',
+  'lumen.requestSummary.seasons': 'Temporadas {numbers}',
+  'lumen.requestSummary.title4k': '{title} en 4K',
+  'lumen.requestSummary.requestedSeasons':
+    'Solicitud de {title} enviada · {seasons}',
+  'lumen.requestSummary.submitted': 'Solicitud de {title} enviada',
+  'lumen.requestSummary.approvalRequested':
+    'Se ha pedido la aprobación de la solicitud de {title}',
+  'lumen.requestSummary.movieRequested': 'Solicitud de {title} enviada',
+  'lumen.requestSummary.movieRequested4k': 'Solicitud de {title} en 4K enviada',
+  'lumen.requestSummary.episodesRequested':
+    'Se han solicitado episodios de {title}',
+  'lumen.category.adminHelp':
+    'Un administrador puede activarla en SeerrNG, en Ajustes › General › Categorías de contenido.',
+  'lumen.category.backDiscover': 'Volver a Descubre',
+  'lumen.category.disabledForAccount':
+    'Esta categoría está desactivada para tu cuenta.',
+  'lumen.clientTokens.access': 'Acceso',
+  'lumen.clientTokens.copied': 'Token copiado.',
+  'lumen.clientTokens.copyFailure':
+    'Copia el token manualmente desde el campo.',
+  'lumen.clientTokens.copyToken': 'Copiar token',
+  'lumen.clientTokens.createFailure':
+    'No se ha podido confirmar la creación del token. Consulta la lista de tokens antes de volver a intentarlo.',
+  'lumen.clientTokens.createToken': 'Crear token',
+  'lumen.clientTokens.day': '{count} día',
+  'lumen.clientTokens.days': '{count} días',
+  'lumen.clientTokens.description':
+    'Conecta un cliente con los permisos de tu cuenta para acceder a Descubre o hacer solicitudes. Puedes tener hasta diez tokens sin caducar. Si cambias tu contraseña, se invalidarán.',
+  'lumen.clientTokens.discover': 'Descubre',
+  'lumen.clientTokens.discoverAndRequest': 'Descubre y solicitudes',
+  'lumen.clientTokens.discoverOnly': 'Solo Descubre',
+  'lumen.clientTokens.dismissToken': 'Cerrar',
+  'lumen.clientTokens.empty': 'Aún no hay tokens de cliente.',
+  'lumen.clientTokens.expired': 'Caducado',
+  'lumen.clientTokens.expires': 'Caduca',
+  'lumen.clientTokens.expiresAfter': 'Caduca en',
+  'lumen.clientTokens.keepToken': 'Conservar token',
+  'lumen.clientTokens.limitReached':
+    'Revoca un token de cliente antes de crear otro.',
+  'lumen.clientTokens.loadFailureTitle':
+    'No se han podido cargar los tokens de cliente',
+  'lumen.clientTokens.loadForbidden': 'No tienes permiso para hacerlo.',
+  'lumen.clientTokens.loadNetworkFailure':
+    'No se ha podido conectar con el servidor. Comprueba tu conexión y vuelve a intentarlo.',
+  'lumen.clientTokens.loadOffline':
+    'No tienes conexión. Compruébala y vuelve a intentarlo.',
+  'lumen.clientTokens.loadRateLimited':
+    'Demasiadas peticiones. Espera un minuto y vuelve a intentarlo.',
+  'lumen.clientTokens.loadServerFailure':
+    'Ha habido un problema en el servidor. Vuelve a intentarlo en un momento.',
+  'lumen.clientTokens.loadSessionExpired':
+    'Tu sesión ha terminado. Vuelve a iniciar sesión.',
+  'lumen.clientTokens.loadTimeout':
+    'El servidor ha tardado demasiado en responder. Vuelve a intentarlo.',
+  'lumen.clientTokens.loadUnknownFailure': 'No se ha podido cargar',
+  'lumen.clientTokens.loading': 'Cargando tokens de cliente…',
+  'lumen.clientTokens.newToken': 'Nuevo token',
+  'lumen.clientTokens.newTokenLabel': 'Nuevo token de cliente',
+  'lumen.clientTokens.request': 'Solicitudes',
+  'lumen.clientTokens.requestOnly': 'Solo solicitudes',
+  'lumen.clientTokens.retry': 'Reintentar',
+  'lumen.clientTokens.revoke': 'Revocar',
+  'lumen.clientTokens.revokeBody': '«{name}» perderá el acceso de inmediato.',
+  'lumen.clientTokens.revokeFailure':
+    'No se ha podido confirmar la revocación. Actualiza la lista antes de volver a intentarlo.',
+  'lumen.clientTokens.revokeNamed': 'Revocar el token {name}',
+  'lumen.clientTokens.revokeTitle': '¿Revocar este token?',
+  'lumen.clientTokens.revokeToken': 'Revocar token',
+  'lumen.clientTokens.revoked': 'Token revocado.',
+  'lumen.clientTokens.secretShownOnce':
+    'Copia este token ahora. SeerrNG solo lo muestra una vez.',
+  'lumen.clientTokens.title': 'Tokens de cliente',
+  'lumen.clientTokens.tokenName': 'Nombre del token',
+  'lumen.clientTokens.yourTokens': 'Tus tokens',
+  'lumen.collectors.description':
+    'Publicaciones que comparten los coleccionistas a los que sigues. En cada una se indica por qué aparece.',
+  'lumen.collectors.empty':
+    'Los coleccionistas a los que sigues aún no han compartido nada.',
+  'lumen.collectors.followArtist': 'Seguir las publicaciones del artista',
+  'lumen.collectors.followFailed': 'No se ha podido seguir al artista.',
+  'lumen.collectors.followNotConfirmed': 'No se ha confirmado el seguimiento.',
+  'lumen.collectors.followedNotice': 'Ya sigues al artista.',
+  'lumen.collectors.following': 'Siguiendo',
+  'lumen.collectors.followingProgress': 'Siguiendo…',
+  'lumen.collectors.noAlbum': 'No coincide con ningún álbum del catálogo',
+  'lumen.collectors.openAlbum': 'Abrir álbum',
+  'lumen.collectors.openSettings': 'Abrir los ajustes de Soulseek',
+  'lumen.collectors.sharedMany':
+    'Compartido por {count} coleccionistas de confianza',
+  'lumen.collectors.sharedOne':
+    'Compartido por {count} coleccionista de confianza',
+  'lumen.collectors.title': 'Selección de coleccionistas',
+  'lumen.collectors.unavailable':
+    'La selección de coleccionistas requiere slskdN con la federación social activada. Un administrador puede conectarlo en Ajustes → Servicios.',
+  'lumen.collectors.what': 'selección de coleccionistas',
+  'lumen.common.request': 'Solicitar',
+  'lumen.common.requestFailed': 'No se ha podido enviar la solicitud.',
+  'lumen.common.requestSubmitted': 'Solicitud enviada.',
+  'lumen.common.retry': 'Reintentar',
+  'lumen.detail.advancedOptions': 'Opciones avanzadas de solicitud',
+  'lumen.detail.confirmPinFailure':
+    'No se ha podido confirmar la preferencia guardada para «{preference}».',
+  'lumen.detail.creditPreference': 'créditos',
+  'lumen.detail.crew': 'Equipo técnico',
+  'lumen.detail.default': 'predeterminado',
+  'lumen.detail.folder': 'Carpeta',
+  'lumen.detail.ignoreQuota': 'Ignorar el límite de solicitudes',
+  'lumen.detail.keepOpen': 'Mantener abierto: {label}',
+  'lumen.detail.loadMovie': 'No se ha podido cargar esta película',
+  'lumen.detail.loadSeries': 'No se ha podido cargar esta serie',
+  'lumen.detail.movieDetails': 'Detalles de la película',
+  'lumen.detail.movieDetailsPreference': 'detalles de la película',
+  'lumen.movie.collection': 'Colección',
+  'lumen.movie.collectionSize': 'Tamaño de la colección: {count} películas',
+  'lumen.movie.collectionLoading': 'Cargando los detalles de la colección…',
+  'lumen.movie.collectionLoadFailed':
+    'No se han podido cargar los detalles de la colección.',
+  'lumen.detail.tvDetails': 'Detalles de la serie',
+  'lumen.detail.tvDetailsPreference': 'detalles de la serie',
+  'lumen.detail.bookDetails': 'Detalles del libro',
+  'lumen.detail.bookDetailsPreference': 'detalles del libro',
+  'lumen.detail.albumDetails': 'Detalles del álbum',
+  'lumen.detail.albumDetailsPreference': 'detalles del álbum',
+  'lumen.detail.artistListPreference': 'lista de artistas',
+  'lumen.detail.collectionPreference': 'colección',
+  'lumen.bookDetail.collectionTitle': 'Colección',
+  'lumen.bookDetail.collectionSize': 'Tamaño de la colección: {count} libros',
+  'lumen.bookDetail.loadingCollection': 'Cargando colección…',
+  'lumen.detail.languageProfile': 'Perfil de idioma',
+  'lumen.detail.loadingServers': 'Cargando servidores…',
+  'lumen.detail.me': 'Yo',
+  'lumen.detail.metadataLanguage': 'Idioma de los metadatos',
+  'lumen.detail.noCredits': 'No hay créditos disponibles.',
+  'lumen.detail.noServer':
+    'No hay ningún servidor de {service} disponible para elegir. SeerrNG usará sus valores predeterminados.',
+  'lumen.detail.noSubjectTags': 'No hay etiquetas temáticas.',
+  'lumen.detail.overview': 'Resumen',
+  'lumen.detail.overviewUnavailable': 'Resumen no disponible',
+  'lumen.detail.overviewPreference': 'resumen',
+  'lumen.detail.openFullCast': 'Ver reparto completo',
+  'lumen.detail.openFullCrew': 'Ver equipo técnico completo',
+  'lumen.detail.quality': 'Calidad',
+  'lumen.detail.requestAs': 'Solicitar como',
+  'lumen.detail.requestTags': 'Etiquetas de la solicitud',
+  'lumen.detail.savePinFailure':
+    'No se ha podido guardar la preferencia «{preference}». Vuelve a intentarlo.',
+  'lumen.detail.seasonOrder': 'Orden de las temporadas',
+  'lumen.detail.server': 'Servidor',
+  'lumen.detail.showAllCredits': 'Mostrar los {count} créditos',
+  'lumen.detail.showFewerCredits': 'Mostrar menos créditos',
+  'lumen.detail.showSubjectTags': 'Mostrar etiquetas temáticas',
+  'lumen.detail.sonarrDefault': 'Valor predeterminado de Sonarr',
+  'lumen.detail.starring': 'Protagonistas',
+  'lumen.detail.subjectTagPreference': 'etiqueta temática',
+  'lumen.detail.subjectTags': 'Etiquetas temáticas',
+  'lumen.detail.trailer': 'Tráiler',
+  'lumen.discover.added': 'Fecha de incorporación: {date}',
+  'lumen.discover.browseByGenre': 'Explorar por género',
+  'lumen.discover.discoverTitles': 'Descubrir títulos',
+  'lumen.discover.newOn': 'Novedades en {server}',
+  'lumen.discover.noPopularTitles': 'No hay títulos populares disponibles',
+  'lumen.discover.popularBooks': 'Libros populares',
+  'lumen.discover.searchVideo': 'Películas y series…',
+  'lumen.discover.shelfLoadFailed': 'No se ha podido cargar esta estantería',
+  'lumen.discover.trending': 'Tendencias',
+  'lumen.discover.trendingThisWeek': 'Tendencias de la semana',
+  'lumen.discoveryAccounts.accountsWhat': 'cuentas de seguimiento',
+  'lumen.discoveryAccounts.allowWrites': 'Permitir cambios en {provider}',
+  'lumen.discoveryAccounts.anilistIncomplete':
+    'No se ha completado la autorización de AniList.',
+  'lumen.discoveryAccounts.applicationUrl':
+    'Abre Lumen en la URL configurada para la aplicación SeerrNG para conectar Trakt.',
+  'lumen.discoveryAccounts.askAdministrator':
+    'Pide al administrador de SeerrNG que configure la integración.',
+  'lumen.discoveryAccounts.authorizationCode':
+    'Código de autorización de {provider}',
+  'lumen.discoveryAccounts.authorizeProvider': 'Autorizar en {provider}',
+  'lumen.discoveryAccounts.cancel': 'Cancelar',
+  'lumen.discoveryAccounts.cancelConnection':
+    'Cancelar la conexión con {provider}',
+  'lumen.discoveryAccounts.completeConnection':
+    'Completar la conexión con {provider}',
+  'lumen.discoveryAccounts.configurationWhat':
+    'configuración de los servicios de seguimiento',
+  'lumen.discoveryAccounts.connect': 'Conectar {provider}',
+  'lumen.discoveryAccounts.connectFailure':
+    'No se ha podido conectar {provider}.',
+  'lumen.discoveryAccounts.disconnectBody':
+    'SeerrNG dejará de usar esta cuenta de seguimiento.',
+  'lumen.discoveryAccounts.disconnectConfirm': 'Desconectar',
+  'lumen.discoveryAccounts.disconnectProvider': 'Desconectar {provider}',
+  'lumen.discoveryAccounts.disconnectTitle': '¿Desconectar {provider}?',
+  'lumen.discoveryAccounts.empty': 'No hay cuentas de seguimiento conectadas.',
+  'lumen.discoveryAccounts.errorNetwork':
+    'No se ha podido conectar con el servidor. Comprueba tu conexión y vuelve a intentarlo.',
+  'lumen.discoveryAccounts.errorOffline':
+    'No tienes conexión. Compruébala y vuelve a intentarlo.',
+  'lumen.discoveryAccounts.errorPermission': 'No tienes permiso para hacerlo.',
+  'lumen.discoveryAccounts.errorRateLimit':
+    'Demasiadas peticiones. Espera un minuto y vuelve a intentarlo.',
+  'lumen.discoveryAccounts.errorServer':
+    'Ha habido un problema en el servidor. Vuelve a intentarlo en unos instantes.',
+  'lumen.discoveryAccounts.errorSession':
+    'Tu sesión ha terminado. Vuelve a iniciar sesión.',
+  'lumen.discoveryAccounts.errorTimeout':
+    'El servidor ha tardado demasiado en responder. Vuelve a intentarlo.',
+  'lumen.discoveryAccounts.heading': 'Cuentas de seguimiento',
+  'lumen.discoveryAccounts.invalidAniListLink':
+    'El enlace de autorización de AniList no es válido.',
+  'lumen.discoveryAccounts.invalidResponse':
+    'La respuesta de la cuenta de seguimiento no es válida.',
+  'lumen.discoveryAccounts.invalidSimklCode':
+    'El código de dispositivo de Simkl no es válido.',
+  'lumen.discoveryAccounts.invalidTraktLink':
+    'El enlace de autorización de Trakt no es válido.',
+  'lumen.discoveryAccounts.keepConnected': 'Mantener la conexión',
+  'lumen.discoveryAccounts.loading': 'Cargando cuentas de seguimiento…',
+  'lumen.discoveryAccounts.openDiscoverySettings':
+    'Abrir los ajustes de Descubre',
+  'lumen.discoveryAccounts.providerUpdateFailure':
+    'No se ha podido actualizar la cuenta de seguimiento.',
+  'lumen.discoveryAccounts.reconnect': 'Volver a conectar {provider}',
+  'lumen.discoveryAccounts.setupRequiredPlural':
+    'Debes configurar {providers} antes de conectarlos.',
+  'lumen.discoveryAccounts.setupRequiredSingular':
+    'Debes configurar {providers} antes de conectarlo.',
+  'lumen.discoveryAccounts.simklExpired':
+    'La autorización de Simkl ha caducado. Vuelve a empezar para obtener un código nuevo.',
+  'lumen.discoveryAccounts.simklInstruction':
+    'Introduce {code} en Simkl. El código caduca a las {time}.',
+  'lumen.discoveryAccounts.startFailure':
+    'No se ha podido iniciar la autorización de {provider}.',
+  'lumen.discoveryAccounts.traktDenied':
+    'Se ha denegado la autorización de Trakt.',
+  'lumen.discoveryAccounts.traktExpired':
+    'La autorización de Trakt ha caducado. Vuelve a empezar.',
+  'lumen.discoveryAccounts.traktIncomplete':
+    'No se ha completado la autorización de Trakt.',
+  'lumen.discoveryRegions.any.language': 'Cualquier idioma',
+  'lumen.discoveryRegions.any.region': 'Cualquier región',
+  'lumen.discoveryRegions.confirmFailure':
+    'No se ha podido confirmar la configuración guardada de Descubre.',
+  'lumen.discoveryRegions.field.blocklistLanguage': 'Idioma para el bloqueo',
+  'lumen.discoveryRegions.field.blocklistRegion': 'Región para el bloqueo',
+  'lumen.discoveryRegions.field.discoverRegion': 'Región de Descubre',
+  'lumen.discoveryRegions.field.originalLanguage': 'Idioma original',
+  'lumen.discoveryRegions.field.streamingRegion': 'Región de streaming',
+  'lumen.discoveryRegions.languages': 'idiomas',
+  'lumen.discoveryRegions.loading':
+    'Cargando la configuración regional de Descubre…',
+  'lumen.discoveryRegions.regions': 'Regiones',
+  'lumen.discoveryRegions.save':
+    'Guardar la configuración regional de Descubre',
+  'lumen.discoveryRegions.saveFailure':
+    'No se ha podido guardar la configuración regional de Descubre.',
+  'lumen.discoveryRegions.saved':
+    'Se ha guardado la configuración regional de Descubre.',
+  'lumen.discoveryRegions.settings': 'configuración regional de Descubre',
+  'lumen.discoveryRegions.title': 'Regiones e idiomas de Descubre',
+  'lumen.discoveryRegions.visibility.hideAvailable':
+    'Ocultar títulos disponibles',
+  'lumen.discoveryRegions.visibility.hideBlocklisted':
+    'Ocultar los títulos bloqueados a quienes gestionan el bloqueo',
+  'lumen.discoveryRegions.visibility.hideRequested':
+    'Ocultar títulos solicitados',
+  'lumen.discoveryRegions.visibility.includeAdult':
+    'Incluir contenido para adultos en las búsquedas y recomendaciones de TMDB',
+  'lumen.downloads.actionFailed':
+    'No se ha podido confirmar la acción: {message} Revisa el aviso actual antes de volver a intentarlo.',
+  'lumen.downloads.page': 'Página {page}',
+  'lumen.downloads.previewFailed':
+    'No se ha podido mostrar la vista previa de estos archivos.',
+  'lumen.downloads.previewLoading': 'Cargando la vista previa de los archivos…',
+  'lumen.downloads.searchFailed':
+    'No se ha podido buscar en la biblioteca de este servicio.',
+  'lumen.error.loadFailed': 'No se ha podido cargar este contenido.',
+  'lumen.error.loadWhat': 'No se ha podido cargar {what}',
+  'lumen.error.what.gameContent': 'las ediciones y los complementos del juego',
+  'lumen.error.what.movieProviders': 'los proveedores de películas',
+  'lumen.error.what.seriesProviders': 'los proveedores de series',
+  'lumen.error.what.thisPage': 'esta página',
+  'lumen.error.what.platformMatches': 'coincidencias de plataformas',
+  'lumen.error.what.sportarrIntegration': 'integración con Sportarr',
+  'lumen.error.what.setupSettings': 'ajustes de configuración',
+  'lumen.error.what.setup': 'configuración',
+  'lumen.error.what.accessRequests': 'solicitudes de acceso a series',
+  'lumen.error.noPermission': 'No tienes permiso para hacer eso.',
+  'lumen.error.offline':
+    'No tienes conexión. Compruébala y vuelve a intentarlo.',
+  'lumen.error.rateLimited':
+    'Demasiadas peticiones. Espera un minuto y vuelve a intentarlo.',
+  'lumen.error.requestFailed': 'La petición ha fallado. Vuelve a intentarlo.',
+  'lumen.error.serverProblem':
+    'Se ha producido un problema en el servidor. Vuelve a intentarlo en unos instantes.',
+  'lumen.error.serverUnreachable':
+    'No se ha podido conectar con el servidor. Comprueba tu conexión y vuelve a intentarlo.',
+  'lumen.error.sessionEnded':
+    'Tu sesión ha terminado. Vuelve a iniciar sesión.',
+  'lumen.error.timeout':
+    'El servidor ha tardado demasiado en responder. Vuelve a intentarlo.',
+  'lumen.pageBoundary.body':
+    'El resto de Lumen sigue funcionando. Vuelve a intentarlo o elige otra página.',
+  'lumen.pageBoundary.reload': 'Recargar',
+  'lumen.pageBoundary.title': 'Algo ha fallado en esta página',
+  'lumen.followButton.follow': 'Seguir',
+  'lumen.followButton.followFutureVolumes': 'Seguir próximos volúmenes',
+  'lumen.followButton.followNarrator': 'Seguir a {name}',
+  'lumen.followButton.followStoryExpansions': 'Seguir expansiones de historia',
+  'lumen.followButton.following': 'Siguiendo',
+  'lumen.followButton.confirmFailure':
+    'No se ha podido confirmar el cambio en Siguiendo. Recarga la página y vuelve a intentarlo.',
+  'lumen.followButton.statusRefreshed':
+    'Se ha actualizado el estado del seguimiento. Revisa la acción disponible.',
+  'lumen.followButton.retryStatus': 'Volver a comprobar el seguimiento',
+  'lumen.followButton.updateFailed': 'No se ha podido actualizar Siguiendo',
+  'lumen.following.accessRequired':
+    'Para usar Siguiendo, necesitas permiso para hacer solicitudes.',
+  'lumen.following.description':
+    'Novedades sobre las personas, productoras, cadenas, géneros, narradores, series, juegos, artistas y proyectos que sigues. Cada novedad indica por qué aparece.',
+  'lumen.following.from': 'De {subject}',
+  'lumen.following.howBody':
+    'Pulsa «Seguir» en la ficha de una persona, productora, cadena, género, narrador, serie, juego, artista o proyecto de parches. La primera comprobación puede mostrar hasta tres títulos de próximo lanzamiento por tipo de contenido. Las siguientes añaden novedades recientes o previstas. SeerrNG comprueba si hay novedades cada 30 minutos aproximadamente. Que aparezca una fecha de lanzamiento no garantiza que el título esté disponible en la biblioteca. No se solicitará nada en tu nombre a menos que actives «Solicitar automáticamente», una opción disponible solo para libros.',
+  'lumen.following.howHeading': 'Cómo funciona Siguiendo',
+  'lumen.following.loadingSubscriptions': 'Cargando suscripciones…',
+  'lumen.following.loadingUpdates': 'Cargando novedades…',
+  'lumen.following.markAllSeen': 'Marcar todo como visto ({count})',
+  'lumen.following.markSeen': 'Marcar como visto: {title}',
+  'lumen.following.markSeenButton': 'Marcar como visto',
+  'lumen.following.nextPage': 'Página siguiente',
+  'lumen.following.noSubscriptions': 'Aún no sigues nada.',
+  'lumen.following.noUpdates': 'No hay novedades en esta página.',
+  'lumen.following.empty': 'Aún no hay novedades sobre lo que sigues.',
+  'lumen.following.notifyMe': 'Avísame',
+  'lumen.following.previousPage': 'Página anterior',
+  'lumen.following.reason.collectorsAreSharing':
+    'Los coleccionistas a los que sigues están compartiendo {title}.',
+  'lumen.following.reason.fullCastProduction':
+    'Hay una versión de {title} con un reparto completo.',
+  'lumen.following.reason.newArtistRelease': '{artist} ha publicado {title}.',
+  'lumen.following.reason.newBookByAuthor':
+    '{author} tiene una nueva obra: {title}.',
+  'lumen.following.reason.newBookByNarrator':
+    '{narrator} narra un nuevo audiolibro: {title}.',
+  'lumen.following.reason.newExpansion':
+    'Nuevo contenido para {game}: {title}.',
+  'lumen.following.reason.newFranchiseRelation':
+    'Nueva relación en la franquicia {franchise}: {relation}.',
+  'lumen.following.reason.newNarrationAvailable':
+    'Hay otra narración de {title} a cargo de {narrators}.',
+  'lumen.following.reason.newPatchVersion':
+    'Ya está disponible {project} {version} para {game}.',
+  'lumen.following.reason.newVideoTitle':
+    'Nueva película o serie relacionada con {subject}: {title} ({date}).',
+  'lumen.following.reason.newVolumeReleased':
+    'Ya está disponible un nuevo volumen de {series} en {language}: {title}.',
+  'lumen.following.reason.nextVolumeAnnounced':
+    'Se ha anunciado el próximo volumen de {series} en {language}: {title}.',
+  'lumen.following.reason.savedDiscoveryMatch':
+    'Nueva coincidencia para «{discovery}»: {attributes}.',
+  'lumen.following.reason.upcomingVideoTitle':
+    'Próxima película o serie relacionada con {subject}: {title} ({date}).',
+  'lumen.following.reason.videoReleaseDateReached':
+    'Ya ha pasado la fecha de estreno indicada para {title}, un título relacionado con {subject} ({date}).',
+  'lumen.following.requestAutomatically': 'Solicitar automáticamente',
+  'lumen.following.saveFailure': 'No se ha podido guardar el cambio',
+  'lumen.following.stopFollowing': 'Dejar de seguir',
+  'lumen.following.stopFollowingSubject': 'Dejar de seguir: {subject}',
+  'lumen.following.updates': 'Novedades para ti',
+  'lumen.following.whatYouFollow': 'Lo que sigues',
+  'lumen.franchise.addError': 'No se ha podido añadir la relación',
+  'lumen.franchise.addRelationship': 'Añadir relación',
+  'lumen.franchise.backToSeries': 'Volver a la serie',
+  'lumen.franchise.cancel': 'Cancelar',
+  'lumen.franchise.catalogueId': 'ID del catálogo',
+  'lumen.franchise.confidence': 'confianza',
+  'lumen.franchise.confidence.high': 'confianza alta',
+  'lumen.franchise.confidence.low': 'confianza baja',
+  'lumen.franchise.confidence.moderate': 'confianza moderada',
+  'lumen.franchise.confirm': 'Confirmar',
+  'lumen.franchise.evidence': 'Pruebas',
+  'lumen.franchise.forTitle': 'Franquicia de {title}',
+  'lumen.franchise.format.audiobook': 'Audiolibro',
+  'lumen.franchise.format.ebook': 'Libro electrónico',
+  'lumen.franchise.group.adaptation': 'Adaptaciones',
+  'lumen.franchise.group.prequel': 'Precuelas',
+  'lumen.franchise.group.related': 'Títulos relacionados',
+  'lumen.franchise.group.sequel': 'Secuelas',
+  'lumen.franchise.group.sideStory': 'Historias paralelas',
+  'lumen.franchise.group.soundtracks': 'Bandas sonoras',
+  'lumen.franchise.group.source': 'Obra original',
+  'lumen.franchise.hide': 'Ocultar',
+  'lumen.franchise.invalid': 'El título de la franquicia no es válido.',
+  'lumen.franchise.loading': 'Cargando franquicia…',
+  'lumen.franchise.mediaType': 'Tipo de contenido',
+  'lumen.franchise.noAniListMatch':
+    'No se ha encontrado ninguna coincidencia en AniList. Puede que haya enlaces seleccionados manualmente.',
+  'lumen.franchise.noRelationships':
+    'No se han encontrado relaciones en esta franquicia.',
+  'lumen.franchise.relatedTitle': 'Título relacionado',
+  'lumen.franchise.relation.adaptation': 'Adaptación',
+  'lumen.franchise.relation.prequel': 'Precuela',
+  'lumen.franchise.relation.sameFranchise': 'Misma franquicia',
+  'lumen.franchise.relation.sequel': 'Secuela',
+  'lumen.franchise.relation.sideStory': 'Historia paralela',
+  'lumen.franchise.relation.soundtrack': 'Banda sonora',
+  'lumen.franchise.relation.sourceMaterial': 'Obra original',
+  'lumen.franchise.relationship': 'Relación',
+  'lumen.franchise.saveRelationship': 'Guardar relación',
+  'lumen.franchise.target.album': 'Álbum',
+  'lumen.franchise.target.anime': 'Anime',
+  'lumen.franchise.target.book': 'Libro',
+  'lumen.franchise.target.game': 'Juego',
+  'lumen.franchise.target.manga': 'Manga',
+  'lumen.franchise.target.movie': 'Película',
+  'lumen.franchise.target.novel': 'Novela',
+  'lumen.franchise.target.series': 'Serie',
+  'lumen.franchise.title': 'Franquicia',
+  'lumen.franchise.updateError': 'No se ha podido actualizar la relación',
+  'lumen.franchise.validationError':
+    'Elige una relación e introduce el título relacionado y su ID en el catálogo.',
+  'lumen.franchise.verified': 'Verificado',
+  'lumen.franchise.what': 'franquicia',
+  'lumen.gameFinder.browseGames': 'Explorar juegos',
+  'lumen.gameFinder.commaSeparated': 'Valores separados por comas',
+  'lumen.gameFinder.deleteCancel': 'Conservar búsqueda',
+  'lumen.gameFinder.deleteConfirm': 'Eliminar búsqueda',
+  'lumen.gameFinder.deleteFailure': 'No se ha podido eliminar la búsqueda.',
+  'lumen.gameFinder.deleteNamedSearch': 'Eliminar {name}',
+  'lumen.gameFinder.deleteTitle': '¿Eliminar la búsqueda guardada?',
+  'lumen.gameFinder.facet.excludeThemes': 'Excluir temas',
+  'lumen.gameFinder.facet.gameModes': 'Modos de juego',
+  'lumen.gameFinder.facet.genres': 'Géneros',
+  'lumen.gameFinder.facet.languages': 'Idiomas',
+  'lumen.gameFinder.facet.perspectives': 'Perspectivas',
+  'lumen.gameFinder.facet.themes': 'Temáticas',
+  'lumen.gameFinder.filter.maxHoursToBeat':
+    'Horas máximas para completar el juego',
+  'lumen.gameFinder.filter.minYear': 'Año mínimo',
+  'lumen.gameFinder.invalidResponse':
+    'La respuesta de la búsqueda de juegos no es válida.',
+  'lumen.gameFinder.invalidSaved':
+    'La respuesta de las búsquedas guardadas no es válida.',
+  'lumen.gameFinder.keywords': 'Palabras clave',
+  'lumen.gameFinder.loadMore': 'Cargar más resultados',
+  'lumen.gameFinder.loadingSaved': 'Cargando búsquedas guardadas…',
+  'lumen.gameFinder.matches': 'Resultados',
+  'lumen.gameFinder.matchingGames': 'juegos que coinciden',
+  'lumen.gameFinder.moreGames': 'juegos más',
+  'lumen.gameFinder.noMatches': 'Ningún juego coincide con estos filtros.',
+  'lumen.gameFinder.noSaved': 'Aún no hay búsquedas guardadas.',
+  'lumen.gameFinder.notify': 'Avisarme de nuevos resultados',
+  'lumen.gameFinder.questarrUnavailable':
+    'El buscador de juegos no ha podido conectarse a QuestarrNG.',
+  'lumen.gameFinder.runSearch': 'Ejecutar {name}',
+  'lumen.gameFinder.saveFailure': 'No se ha podido guardar la búsqueda.',
+  'lumen.gameFinder.saveSearch': 'Guardar búsqueda',
+  'lumen.gameFinder.saved': 'Búsqueda guardada.',
+  'lumen.gameFinder.savedSearches': 'Búsquedas guardadas',
+  'lumen.gameFinder.savedSearchesLower': 'búsquedas guardadas',
+  'lumen.gameFinder.searchFailure':
+    'No se ha podido realizar la búsqueda de juegos.',
+  'lumen.gameFinder.searchName': 'Nombre de la búsqueda',
+  'lumen.gameFinder.showMatches': 'Mostrar resultados',
+  'lumen.gameFinder.showingPrevious':
+    '{error} Se muestran los resultados anteriores.',
+  'lumen.gameFinder.title': 'Buscador de juegos',
+  'lumen.gameLibrary.2Owners': '2 o más propietarios',
+  'lumen.gameLibrary.addAGame': 'Añadir un juego',
+  'lumen.gameLibrary.addGame': 'Añadir juego',
+  'lumen.gameLibrary.addToMyGames': 'Añadir a Mis juegos',
+  'lumen.gameLibrary.addedAsPrivateBacklogGame':
+    'Juego añadido a la lista privada de pendientes.',
+  'lumen.gameLibrary.addingToMyGames': 'Añadiendo…',
+  'lumen.gameLibrary.allProgress': 'Todos los estados de progreso',
+  'lumen.gameLibrary.allSharedGames': 'Todos los juegos compartidos',
+  'lumen.gameLibrary.allTypes': 'Todos los tipos',
+  'lumen.gameLibrary.alreadyInMyGames': 'Ya está en Mis juegos',
+  'lumen.gameLibrary.alsoOwnedOutsideSteam': 'También lo tienes fuera de Steam',
+  'lumen.gameLibrary.applyFilters': 'Aplicar filtros',
+  'lumen.gameLibrary.backlog': 'Pendiente',
+  'lumen.gameLibrary.browseGameCatalogue': 'Explorar el catálogo de juegos',
+  'lumen.gameLibrary.cancel': 'Cancelar',
+  'lumen.gameLibrary.checkingMyGames': 'Comprobando Mis juegos…',
+  'lumen.gameLibrary.completed': 'Completado',
+  'lumen.gameLibrary.confirmRemoval': 'Confirmar eliminación',
+  'lumen.gameLibrary.confirmUnlink': 'Confirmar desvinculación',
+  'lumen.gameLibrary.couldNotAddGameToMyGames':
+    'No se ha podido añadir este juego a Mis juegos.',
+  'lumen.gameLibrary.couldnTLinkTheGame': 'No se ha podido vincular el juego',
+  'lumen.gameLibrary.couldnTRemoveTheGame': 'No se ha podido eliminar el juego',
+  'lumen.gameLibrary.couldnTSaveTheGame': 'No se ha podido guardar el juego',
+  'lumen.gameLibrary.couldnTUpdateTheSteamLibrary':
+    'No se ha podido actualizar la biblioteca de Steam',
+  'lumen.gameLibrary.dropped': 'Abandonado',
+  'lumen.gameLibrary.edit': 'Editar',
+  'lumen.gameLibrary.editNamed': 'Editar {name}',
+  'lumen.gameLibrary.gameCatalogue': 'catálogo de juegos',
+  'lumen.gameLibrary.gameLibraryPages': 'Páginas de la biblioteca de juegos',
+  'lumen.gameLibrary.gameLibraryViews': 'Vistas de la biblioteca de juegos',
+  'lumen.gameLibrary.gameTitle': 'Título del juego',
+  'lumen.gameLibrary.gameType': 'Tipo de juego',
+  'lumen.gameLibrary.householdGames': 'Juegos del hogar',
+  'lumen.gameLibrary.lastSynced':
+    'Última sincronización: {date} · {count} juegos',
+  'lumen.gameLibrary.linkACatalogueGame': 'Vincular un juego del catálogo',
+  'lumen.gameLibrary.linkGame': 'Vincular juego',
+  'lumen.gameLibrary.linkNamed': 'Vincular {name}',
+  'lumen.gameLibrary.linkSteamAccount': 'Vincular cuenta de Steam',
+  'lumen.gameLibrary.loadingGames': 'Cargando juegos…',
+  'lumen.gameLibrary.loadingSteamAccountStatus':
+    'Cargando el estado de la cuenta de Steam…',
+  'lumen.gameLibrary.minutesPlayed': '{minutes} min de juego',
+  'lumen.gameLibrary.minutesPlayedTogether':
+    '{minutes} min de juego en compañía',
+  'lumen.gameLibrary.modernConsoles': 'Consolas modernas',
+  'lumen.gameLibrary.myGames': 'Mis juegos',
+  'lumen.gameLibrary.myGamesLookupFailure':
+    'No se ha podido comprobar Mis juegos.',
+  'lumen.gameLibrary.nextPage': 'Página siguiente',
+  'lumen.gameLibrary.noGamesFound': 'No se han encontrado juegos.',
+  'lumen.gameLibrary.noLinkableGamesFound':
+    'No se han encontrado juegos que se puedan vincular.',
+  'lumen.gameLibrary.notMarkedOwned': 'Sin marcar como propio',
+  'lumen.gameLibrary.openMyGames': 'Abrir Mis juegos',
+  'lumen.gameLibrary.owned': 'En propiedad',
+  'lumen.gameLibrary.ownedOnSteam': 'En propiedad en Steam',
+  'lumen.gameLibrary.ownerCount': 'Número de propietarios',
+  'lumen.gameLibrary.paused': 'En pausa',
+  'lumen.gameLibrary.pcGames': 'Juegos de PC',
+  'lumen.gameLibrary.platform': 'Plataforma',
+  'lumen.gameLibrary.played': 'Jugado',
+  'lumen.gameLibrary.playing': 'Jugando',
+  'lumen.gameLibrary.previousPage': 'Página anterior',
+  'lumen.gameLibrary.private': 'Privado',
+  'lumen.gameLibrary.privateGameLibrary': 'Biblioteca privada de juegos',
+  'lumen.gameLibrary.privateGameLibraryDescription':
+    'Añádelo a tu biblioteca privada de juegos para registrar tu progreso y decidir si quieres compartirlo con tu hogar.',
+  'lumen.gameLibrary.privateLibrary': 'Biblioteca privada',
+  'lumen.gameLibrary.progress': 'Progreso',
+  'lumen.gameLibrary.removeGame': 'Quitar juego',
+  'lumen.gameLibrary.requestHistory': 'Historial de solicitudes',
+  'lumen.gameLibrary.retroConsoles': 'Consolas retro',
+  'lumen.gameLibrary.retryMyGamesCheck': 'Volver a comprobar Mis juegos',
+  'lumen.gameLibrary.saveChanges': 'Guardar cambios',
+  'lumen.gameLibrary.searchCatalogue': 'Buscar en el catálogo',
+  'lumen.gameLibrary.searchGameCatalogue': 'Buscar en el catálogo de juegos',
+  'lumen.gameLibrary.searchGames': 'Buscar juegos',
+  'lumen.gameLibrary.searchingCatalogue': 'Buscando en el catálogo…',
+  'lumen.gameLibrary.shareWithHousehold': 'Compartir con el hogar',
+  'lumen.gameLibrary.sharedWithHousehold': 'Compartido con el hogar',
+  'lumen.gameLibrary.steamAccountLinkedNoSyncRecordedYet':
+    'Cuenta de Steam vinculada. Aún no se ha registrado ninguna sincronización.',
+  'lumen.gameLibrary.steamAccountLinkedSyncToImportYourGames':
+    'Cuenta de Steam vinculada. Sincronízala para importar tus juegos.',
+  'lumen.gameLibrary.steamAccountStatus': 'Estado de la cuenta de Steam',
+  'lumen.gameLibrary.steamAccountUnlinked': 'Cuenta de Steam desvinculada.',
+  'lumen.gameLibrary.steamCouldNotBeLinkedTryAgain':
+    'No se ha podido vincular Steam. Inténtalo de nuevo.',
+  'lumen.gameLibrary.steamImportIsUnavailableUntilAnAdministratorConfiguresIt':
+    'La importación desde Steam no estará disponible hasta que un administrador la configure.',
+  'lumen.gameLibrary.steamLibraryImport':
+    'Importación de la biblioteca de Steam',
+  'lumen.gameLibrary.steamSyncComplete':
+    'Sincronización con Steam completada: {added} añadidos y {updated} actualizados.',
+  'lumen.gameLibrary.storeOrCopy': 'Tienda o copia',
+  'lumen.gameLibrary.syncSteamLibrary': 'Sincronizar biblioteca de Steam',
+  'lumen.gameLibrary.unlinkSteam': 'Desvincular Steam',
+  'lumen.games.completionist': 'Completar al 100 %',
+  'lumen.games.developer': 'Desarrollador',
+  'lumen.games.gameVideo': 'Vídeo del juego',
+  'lumen.games.hoursValue': '{hours} h',
+  'lumen.games.mainStory': 'Historia principal',
+  'lumen.games.mainStoryEstimate': 'Historia principal: {hours} h',
+  'lumen.games.platforms': 'Plataformas',
+  'lumen.games.publisher': 'Distribuidora',
+  'lumen.games.quickFinish': 'Partida rápida',
+  'lumen.games.released': 'Fecha de lanzamiento',
+  'lumen.games.screenshots': 'Capturas de pantalla',
+  'lumen.games.steamLibrary': 'Biblioteca de Steam',
+  'lumen.games.systemAvailable': 'Disponible',
+  'lumen.games.systemTracked': 'En seguimiento',
+  'lumen.games.videos': 'Vídeos',
+  'lumen.games.watchVideo': 'Ver {name}',
+  'lumen.genrePicker.all': 'Todos los géneros',
+  'lumen.genrePicker.buttonLabel': '{title}: {summary}',
+  'lumen.genrePicker.count': '{count} géneros',
+  'lumen.genrePicker.done': 'Listo',
+  'lumen.genrePicker.excludeSelected': 'Excluir los géneros seleccionados',
+  'lumen.genrePicker.excludeSummary': 'Excluir {summary}',
+  'lumen.genrePicker.matchAll': 'Coincidir con todos',
+  'lumen.genrePicker.matchAny': 'Coincidir con alguno',
+  'lumen.genrePicker.matchGroup': 'Géneros que se deben incluir',
+  'lumen.genrePicker.oneGenre': '1 género',
+  'lumen.genrePicker.picked': '{count} seleccionados',
+  'lumen.genrePicker.title': 'Géneros',
+  'lumen.householdProfile.changePicture': 'Cambiar foto de perfil',
+  'lumen.householdProfile.editSettings': 'Editar ajustes',
+  'lumen.householdProfile.invalidPlayback':
+    'La respuesta de actividad de reproducción no es válida.',
+  'lumen.householdProfile.invalidRequests':
+    'La respuesta de solicitudes recientes no es válida.',
+  'lumen.householdProfile.invalidUserId': 'El ID de usuario no es válido.',
+  'lumen.householdProfile.invalidWatchlist':
+    'La respuesta de la lista de seguimiento no es válida.',
+  'lumen.householdProfile.joined': 'Miembro desde el {date}',
+  'lumen.householdProfile.loadingPlayback':
+    'Cargando la actividad de reproducción…',
+  'lumen.householdProfile.loadingRequests': 'Cargando las solicitudes…',
+  'lumen.householdProfile.loadingWatchlist':
+    'Cargando la lista de seguimiento…',
+  'lumen.householdProfile.movie': 'Película',
+  'lumen.householdProfile.noRecentlyWatched':
+    'No hay títulos vistos recientemente que mostrar.',
+  'lumen.householdProfile.noRequests': 'Aún no hay solicitudes.',
+  'lumen.householdProfile.noWatchlistTitles':
+    'No hay títulos en esta lista de seguimiento.',
+  'lumen.householdProfile.pictureFormatError':
+    'Elige una imagen en formato JPEG, PNG o WebP.',
+  'lumen.householdProfile.pictureSizeError':
+    'Elige una imagen que no esté vacía y que no supere los 5 MB.',
+  'lumen.householdProfile.pictureUpdateError':
+    'No se ha podido actualizar la foto de perfil.',
+  'lumen.householdProfile.playbackActivity': 'Actividad de reproducción',
+  'lumen.householdProfile.playbackActivityLower': 'actividad de reproducción',
+  'lumen.householdProfile.playbackLoadError':
+    'No se ha podido cargar la actividad de reproducción',
+  'lumen.householdProfile.profileLoadError':
+    'No se ha podido cargar el perfil del hogar',
+  'lumen.householdProfile.profileLower': 'perfil del hogar',
+  'lumen.householdProfile.recentRequests': 'Solicitudes recientes',
+  'lumen.householdProfile.recentRequestsLower': 'solicitudes recientes',
+  'lumen.householdProfile.recentlyWatched': 'Visto recientemente',
+  'lumen.householdProfile.requestTitlesError':
+    'No se han podido cargar los títulos solicitados.',
+  'lumen.householdProfile.requestsLoadError':
+    'No se han podido cargar las solicitudes recientes',
+  'lumen.householdProfile.series': 'Series',
+  'lumen.householdProfile.title': 'Perfil del hogar',
+  'lumen.householdProfile.totalPlays': 'Reproducciones totales: {count}',
+  'lumen.householdProfile.uploadingPicture': 'Subiendo la foto…',
+  'lumen.householdProfile.userId': 'ID de usuario: {id}',
+  'lumen.householdProfile.viewWatchlist': 'Ver lista de seguimiento',
+  'lumen.householdProfile.watchlist': 'Lista de seguimiento',
+  'lumen.householdProfile.watchlistLoadError':
+    'No se ha podido cargar la lista de seguimiento',
+  'lumen.householdProfile.watchlistLower': 'lista de seguimiento',
+  'lumen.identityPacks.acknowledge':
+    'Entiendo que este paquete se aplica a todas las cuentas.',
+  'lumen.identityPacks.choose': 'Elegir archivo del paquete',
+  'lumen.identityPacks.clear': 'Quitar archivo seleccionado',
+  'lumen.identityPacks.confirmDelete': 'Eliminar paquete compartido',
+  'lumen.identityPacks.delete': 'Eliminar paquete',
+  'lumen.identityPacks.deleteFailure':
+    'No se ha podido eliminar el paquete. Inténtalo de nuevo.',
+  'lumen.identityPacks.deleteWarning':
+    'Si eliminas {name}, se borrarán sus coincidencias compartidas de todas las cuentas.',
+  'lumen.identityPacks.deleted': 'Se ha eliminado {name} de todas las cuentas.',
+  'lumen.identityPacks.download': 'Descargar paquete',
+  'lumen.identityPacks.downloadFailure':
+    'No se ha podido descargar el paquete. Inténtalo de nuevo.',
+  'lumen.identityPacks.draftSummary':
+    '{name} ({id}) contiene {count} coincidencias de títulos.',
+  'lumen.identityPacks.empty': 'No se ha publicado ningún paquete compartido.',
+  'lumen.identityPacks.fileTooLarge': 'El paquete no puede superar los 5 MiB.',
+  'lumen.identityPacks.help':
+    'Los paquetes compartidos se aplican a todas las cuentas. Las coincidencias privadas de cada usuario tienen prioridad.',
+  'lumen.identityPacks.invalidFile':
+    'Elige un archivo JSON compatible de un paquete de coincidencias de títulos.',
+  'lumen.identityPacks.keep': 'Conservar paquete compartido',
+  'lumen.identityPacks.loading': 'Cargando paquetes compartidos…',
+  'lumen.identityPacks.packCount': '{id} · {count} coincidencias de títulos',
+  'lumen.identityPacks.publish': 'Publicar paquete compartido',
+  'lumen.identityPacks.publishFailure':
+    'No se ha podido publicar el paquete. Revisa el archivo e inténtalo de nuevo.',
+  'lumen.identityPacks.published':
+    'Se ha publicado {name}. {total} coincidencias: {imported} nuevas, {updated} modificadas, {unchanged} sin cambios y {removed} eliminadas.',
+  'lumen.identityPacks.readFailure':
+    'No se ha podido leer el archivo seleccionado.',
+  'lumen.identityPacks.replace': 'Reemplazar paquete compartido',
+  'lumen.identityPacks.replaceWarning':
+    'Al publicar, se reemplazan todas las entradas de cualquier paquete existente con este ID.',
+  'lumen.identityPacks.title':
+    'Coincidencias de títulos compartidas en Descubre',
+  'lumen.identityPacks.what':
+    'paquetes compartidos de coincidencias de títulos',
+  'lumen.importMediaServerUsers.alreadyImported': 'Ya importados',
+  'lumen.importMediaServerUsers.close': 'Cerrar importación',
+  'lumen.importMediaServerUsers.confirmTitle': '¿{action}?',
+  'lumen.importMediaServerUsers.failure':
+    'No se han podido importar los usuarios.',
+  'lumen.importMediaServerUsers.goBack': 'Volver',
+  'lumen.importMediaServerUsers.importSelected':
+    'Importar usuarios seleccionados',
+  'lumen.importMediaServerUsers.imported':
+    'Usuarios importados: {added}. Actualizados: {refreshed}.',
+  'lumen.importMediaServerUsers.loading': 'Cargando usuarios del proveedor…',
+  'lumen.importMediaServerUsers.noNewUsers':
+    'No hay usuarios nuevos que importar.',
+  'lumen.importMediaServerUsers.selectedBody':
+    'Usuarios seleccionados de {provider}: {count}.',
+  'lumen.importMediaServerUsers.sync': 'Sincronizar usuarios existentes',
+  'lumen.importMediaServerUsers.syncBody':
+    'Actualiza las cuentas de Plex vinculadas e importa los usuarios de Plex que ahora cumplan los requisitos.',
+  'lumen.importMediaServerUsers.syncExisting':
+    'Sincronizar usuarios existentes',
+  'lumen.importMediaServerUsers.title': 'Importar usuarios de {provider}',
+  'lumen.importMediaServerUsers.userGroup': 'usuarios de {provider}',
+  'lumen.importMediaServerUsers.what': 'usuarios de {provider}',
+  'lumen.indexerSearch.handoffUnconfirmed':
+    'No se ha podido confirmar el envío. Comprueba el cliente antes de volver a buscar e intentarlo de nuevo.',
+  'lumen.indexerSearch.noCategories':
+    'No hay categorías de contenido habilitadas disponibles para esta cuenta.',
+  'lumen.indexerSearch.resultsFound': 'Resultados de Prowlarr: {count}.',
+  'lumen.issueReport.4k': '4K',
+  'lumen.issueReport.cancel': 'Cancelar',
+  'lumen.issueReport.chooseEpisodes': 'Elegir episodios',
+  'lumen.issueReport.chooseScope':
+    'Elige las temporadas o los episodios afectados.',
+  'lumen.issueReport.describe': 'Describe la incidencia',
+  'lumen.issueReport.description': 'Descripción de la incidencia',
+  'lumen.issueReport.episode': 'Episodio {episode}',
+  'lumen.issueReport.episodes': 'episodios de la temporada',
+  'lumen.issueReport.hd': 'HD',
+  'lumen.issueReport.issueType': 'Tipo de incidencia',
+  'lumen.issueReport.loadingEpisodes': 'Cargando episodios…',
+  'lumen.issueReport.media': 'Contenido',
+  'lumen.issueReport.myAccount': 'Mi cuenta',
+  'lumen.issueReport.noSeasons':
+    'No hay temporadas en esta calidad para las que se pueda notificar una incidencia.',
+  'lumen.issueReport.quality': 'Calidad',
+  'lumen.issueReport.reason': 'Motivo',
+  'lumen.issueReport.reason.damaged_file': 'Archivo dañado o ilegible',
+  'lumen.issueReport.reason.incorrect_metadata':
+    'Título o metadatos incorrectos',
+  'lumen.issueReport.reason.missing_content': 'Falta contenido',
+  'lumen.issueReport.reason.missing_issue': 'Falta un número',
+  'lumen.issueReport.reason.other': 'Otro',
+  'lumen.issueReport.reason.wrong_edition': 'Edición o variante incorrectas',
+  'lumen.issueReport.reason.wrong_issue': 'Número o fecha incorrectos',
+  'lumen.issueReport.reportFor': 'Notificar en nombre de',
+  'lumen.issueReport.reportIssue': 'Notificar una incidencia',
+  'lumen.issueReport.reporters': 'usuarios que han notificado la incidencia',
+  'lumen.issueReport.search': 'Buscar',
+  'lumen.issueReport.searchUsers': 'Buscar usuarios',
+  'lumen.issueReport.season': 'Temporada {season}',
+  'lumen.issueReport.submit': 'Enviar informe',
+  'lumen.issueReport.type.1': 'Vídeo',
+  'lumen.issueReport.type.2': 'Audio',
+  'lumen.issueReport.type.3': 'Subtítulos',
+  'lumen.issueReport.type.4': 'Otro',
+  'lumen.issueReport.unconfirmed':
+    'No se ha podido confirmar el envío del informe. Consulta Incidencias antes de volver a enviarlo.',
+  'lumen.issueReport.userName': 'Nombre de usuario',
+  'lumen.issueReport.wholeSeason': 'Seleccionar toda la temporada',
+  'lumen.issues.addComment': 'Añadir comentario',
+  'lumen.issues.album': 'Álbum',
+  'lumen.issues.allIssues': 'Todas las incidencias',
+  'lumen.issues.anyAlbumType': 'Cualquier tipo de álbum',
+  'lumen.issues.backToIssues': 'Volver a Incidencias',
+  'lumen.issues.cancelEdit': 'Cancelar edición',
+  'lumen.issues.comment': 'Comentario',
+  'lumen.issues.deleteComment': 'Eliminar comentario',
+  'lumen.issues.deleteCommentBody':
+    'Este comentario se eliminará de forma permanente.',
+  'lumen.issues.deleteCommentQuestion': '¿Eliminar este comentario?',
+  'lumen.issues.deleteIssue': 'Eliminar incidencia',
+  'lumen.issues.deleteIssueBody':
+    'El informe y su conversación se eliminarán de forma permanente.',
+  'lumen.issues.deleteIssueQuestion': '¿Eliminar esta incidencia?',
+  'lumen.issues.discussion': 'Conversación sobre la incidencia',
+  'lumen.issues.editComment': 'Editar comentario',
+  'lumen.issues.editDescription': 'Editar descripción',
+  'lumen.issues.editIssueDescription': 'Editar la descripción de la incidencia',
+  'lumen.issues.ep': 'EP',
+  'lumen.issues.episode': 'Episodio {episode}',
+  'lumen.issues.episodesLoadError':
+    'No se han podido cargar los detalles del episodio.',
+  'lumen.issues.retryEpisodes': 'Reintentar',
+  'lumen.issues.loadingEpisodes': 'Cargando detalles del episodio…',
+  'lumen.issues.untitledEpisode': 'Episodio sin título',
+  'lumen.issues.noEpisodeDetails':
+    'No se han encontrado episodios que coincidan.',
+  'lumen.issues.allSeasons': 'Todas las temporadas',
+  'lumen.issues.entireSeries': 'Serie completa',
+  'lumen.issues.episodes': 'Episodios {episodes}',
+  'lumen.issues.filter.filter': 'Estado de la incidencia',
+  'lumen.issues.filter.issueType': 'Tipo de incidencia',
+  'lumen.issues.filter.mediaType': 'Tipo de contenido',
+  'lumen.issues.filter.sort': 'Ordenar incidencias',
+  'lumen.issues.filter.sortDirection': 'Sentido de ordenación',
+  'lumen.issues.filter.timeFrame': 'Notificadas en los últimos',
+  'lumen.issues.group.filters': 'Filtros',
+  'lumen.issues.group.media': 'Filtros de contenido',
+  'lumen.issues.group.sort': 'Ordenar por',
+  'lumen.issues.pinSaveFailed':
+    'No se ha podido guardar la preferencia de visualización de este filtro. Inténtalo de nuevo.',
+  'lumen.issues.group.task': 'Filtros de tareas',
+  'lumen.issues.issue': 'Incidencia',
+  'lumen.issues.issues': 'Incidencias',
+  'lumen.issues.loadFailed': 'No se han podido cargar las incidencias',
+  'lumen.issues.detailLoadFailed': 'No se ha podido cargar esta incidencia',
+  'lumen.issues.loading': 'Cargando incidencias…',
+  'lumen.issues.loadingIssue': 'Cargando incidencia…',
+  'lumen.issues.loadingTitle': 'Cargando título…',
+  'lumen.issues.runtimeMinutes': '{value} min',
+  'lumen.issues.pageCount': '{value} páginas',
+  'lumen.issues.issueCount': '{value} incidencias',
+  'lumen.issues.hideDetails': 'Ocultar detalles',
+  'lumen.issues.viewDetails': 'Ver detalles',
+  'lumen.issues.issueDetails': 'Detalles de la incidencia',
+  'lumen.issues.media.album': 'Álbum',
+  'lumen.issues.media.book': 'Libro',
+  'lumen.issues.media.comic': 'Cómic',
+  'lumen.issues.media.magazine': 'Revista',
+  'lumen.issues.media.movie': 'Película',
+  'lumen.issues.media.series': 'Serie',
+  'lumen.issues.metadata.albumType': 'Tipo de álbum',
+  'lumen.issues.metadata.genre': 'Género',
+  'lumen.issues.metadata.network': 'Cadena',
+  'lumen.issues.metadata.releaseYear': 'Año de estreno',
+  'lumen.issues.metadata.studio': 'Estudio',
+  'lumen.issues.nextPage': 'Página siguiente',
+  'lumen.issues.noMatches': 'No hay incidencias que coincidan con esta vista.',
+  'lumen.issues.notFound': 'No se ha encontrado la incidencia.',
+  'lumen.issues.open': 'Abierta',
+  'lumen.issues.openMedia': 'Abrir {media}',
+  'lumen.issues.option.filter.all': 'Todos los estados',
+  'lumen.issues.option.filter.open': 'Abiertas',
+  'lumen.issues.option.filter.resolved': 'Resueltas',
+  'lumen.issues.option.issueType.all': 'Todos los tipos de incidencia',
+  'lumen.issues.option.issueType.audio': 'Audio',
+  'lumen.issues.option.issueType.other': 'Otros',
+  'lumen.issues.option.issueType.subtitle': 'Subtítulos',
+  'lumen.issues.option.issueType.video': 'Vídeo',
+  'lumen.issues.option.mediaType.all': 'Todos los medios',
+  'lumen.issues.option.mediaType.book': 'Libros',
+  'lumen.issues.option.mediaType.comic': 'Cómics',
+  'lumen.issues.option.mediaType.magazine': 'Revistas',
+  'lumen.issues.option.mediaType.movie': 'Películas',
+  'lumen.issues.option.mediaType.music': 'Música',
+  'lumen.issues.option.mediaType.tv': 'Series',
+  'lumen.issues.option.sort.all': 'Fecha del aviso',
+  'lumen.issues.option.sort.modified': 'Última actualización',
+  'lumen.issues.option.sort.status': 'Estado',
+  'lumen.issues.option.sortDirection.all': 'Descendente',
+  'lumen.issues.option.sortDirection.asc': 'Ascendente',
+  'lumen.issues.option.timeFrame.14d': '14 días',
+  'lumen.issues.option.timeFrame.30d': '30 días',
+  'lumen.issues.option.timeFrame.6m': '6 meses',
+  'lumen.issues.option.timeFrame.7d': '7 días',
+  'lumen.issues.option.timeFrame.all': 'Cualquier fecha',
+  'lumen.issues.page': 'Página {page}',
+  'lumen.issues.pages': 'Páginas de incidencias',
+  'lumen.issues.previousPage': 'Página anterior',
+  'lumen.issues.reopenIssue': 'Reabrir incidencia',
+  'lumen.issues.reporter': 'Notificada por',
+  'lumen.issues.resolveIssue': 'Resolver incidencia',
+  'lumen.issues.resolved': 'Resuelta',
+  'lumen.issues.saveEdit': 'Guardar cambios',
+  'lumen.issues.search': 'Buscar',
+  'lumen.issues.searchLabel': 'Buscar incidencias',
+  'lumen.issues.searchPlaceholder': 'Buscar incidencias',
+  'lumen.issues.season': 'Temporada {season}',
+  'lumen.issues.single': 'Única',
+  'lumen.issues.type.0': 'Incidencia',
+  'lumen.issues.type.1': 'Vídeo',
+  'lumen.issues.type.2': 'Audio',
+  'lumen.issues.type.3': 'Subtítulos',
+  'lumen.issues.type.4': 'Otra',
+  'lumen.issues.updateUnconfirmed':
+    'No se ha podido confirmar la actualización. Revisa la conversación antes de volver a intentarlo.',
+  'lumen.issues.yearPlaceholder': 'AAAA o before-1970',
+  'lumen.keywordResults.empty':
+    'No se han encontrado etiquetas temáticas que coincidan.',
+  'lumen.keywordResults.loading': 'Buscando etiquetas temáticas…',
+  'lumen.keywordResults.next': 'Siguiente página de etiquetas',
+  'lumen.keywordResults.page': 'Página {page} de etiquetas',
+  'lumen.keywordResults.pageTotal': ' de {total}',
+  'lumen.keywordResults.pages': 'Páginas de etiquetas temáticas',
+  'lumen.keywordResults.previous': 'Página anterior de etiquetas',
+  'lumen.keywordResults.results': 'Resultados de etiquetas temáticas',
+  'lumen.keywordResults.what': 'etiquetas temáticas',
+  'lumen.login.back': 'Volver',
+  'lumen.login.cancel': 'Cancelar',
+  'lumen.login.companion': 'Lumen Companion',
+  'lumen.login.continueLink': 'Continuar con un enlace de acceso',
+  'lumen.login.continueServer': 'Continuar con {serverName}',
+  'lumen.login.disabled':
+    'El inicio de sesión está desactivado. Ponte en contacto con tu administrador.',
+  'lumen.login.email': 'Correo electrónico',
+  'lumen.login.errorConnection':
+    'No se ha podido conectar con {serverName}. Vuelve a intentarlo en unos instantes.',
+  'lumen.login.errorCredentials':
+    'El nombre de usuario o la contraseña no son correctos.',
+  'lumen.login.errorEmail':
+    'Introduce una dirección de correo electrónico válida.',
+  'lumen.login.errorNoAccess':
+    'Esta cuenta aún no tiene acceso. Pide a quien administra el servidor que te añada.',
+  'lumen.login.errorTooMany':
+    'Demasiados intentos de inicio de sesión. Espera unos minutos y vuelve a intentarlo.',
+  'lumen.login.errorUnknown':
+    'Se ha producido un error al iniciar sesión. Vuelve a intentarlo.',
+  'lumen.login.familySubtitle':
+    'Usa el nombre de usuario y la contraseña con los que ves el contenido.',
+  'lumen.login.forgotPassword': '¿Has olvidado la contraseña?',
+  'lumen.login.included': 'Lumen se incluye con SeerrNG',
+  'lumen.login.moreOptions': 'Más opciones de inicio de sesión',
+  'lumen.login.oidcCallbackFailure':
+    'No se ha podido completar el inicio de sesión con OpenID Connect. Vuelve a empezar.',
+  'lumen.login.oidcStartFailure':
+    'No se ha podido iniciar sesión con OpenID Connect. Comprueba la configuración del proveedor y la URL de la aplicación SeerrNG.',
+  'lumen.login.openFullSeerr': 'Abrir la versión completa de SeerrNG',
+  'lumen.login.password': 'Contraseña',
+  'lumen.login.plexLoading': 'Completando el inicio de sesión con Plex…',
+  'lumen.login.quickGettingCode': 'Obteniendo un código…',
+  'lumen.login.quickInstructions':
+    'En {serverName}, abre Ajustes → Conexión rápida e introduce este código.',
+  'lumen.login.quickWaiting': 'Esperando la aprobación…',
+  'lumen.login.retry': 'Reintentar',
+  'lumen.login.serverSubtitle':
+    'Usa la misma cuenta que utilizas en {serverName}.',
+  'lumen.login.serverUnreachable':
+    'No se puede conectar con el servidor. Comprueba tu conexión e inténtalo de nuevo.',
+  'lumen.login.serverUsername': 'Nombre de usuario de {serverName}',
+  'lumen.login.signIn': 'Iniciar sesión',
+  'lumen.login.signInProvider': 'Iniciar sesión con {providerName}',
+  'lumen.login.signInServer': 'Iniciar sesión con {serverName}',
+  'lumen.login.signInWithCode': 'Iniciar sesión con un código',
+  'lumen.login.titleBooks':
+    'Inicia sesión para solicitar películas, series y libros',
+  'lumen.login.titleVideo': 'Inicia sesión para solicitar películas y series',
+  'lumen.login.useEmailInstead': 'Usar el correo electrónico y la contraseña',
+  'lumen.login.useQuickConnect': 'Usar la conexión rápida',
+  'lumen.login.useServerInstead': 'Usar tu cuenta de {serverName}',
+  'lumen.login.username': 'Nombre de usuario',
+  'lumen.magazineRequest.alreadyAvailable': 'Ya está en la biblioteca',
+  'lumen.magazineRequest.alreadyRequested': 'Ya se ha solicitado esta revista',
+  'lumen.magazineRequest.approval': 'Aprobación',
+  'lumen.magazineRequest.approvalRequired': 'Requiere aprobación',
+  'lumen.magazineRequest.autoApproved': 'Aprobada automáticamente',
+  'lumen.magazineRequest.backendFailure':
+    'No se ha podido solicitar la revista.',
+  'lumen.magazineRequest.blocklisted': 'Esta revista está bloqueada',
+  'lumen.magazineRequest.cancel': 'Cancelar',
+  'lumen.magazineRequest.defaultService': 'Predeterminado ({name})',
+  'lumen.magazineRequest.latestIssue': 'Último número',
+  'lumen.magazineRequest.noService':
+    'No hay ningún servicio de revistas configurado. No se pueden solicitar revistas.',
+  'lumen.magazineRequest.notAvailable': 'No disponible',
+  'lumen.magazineRequest.quotaPeriod': 'Periodo del cupo: {days} días.',
+  'lumen.magazineRequest.quotaReached':
+    'Has alcanzado el cupo de solicitudes de revistas.',
+  'lumen.magazineRequest.quotaRemaining':
+    'Te quedan {remaining} de {limit} solicitudes de revistas.',
+  'lumen.magazineRequest.ready': 'Lista para solicitar',
+  'lumen.magazineRequest.recheckQuota': 'Volver a comprobar el cupo',
+  'lumen.magazineRequest.requestFailure': 'Solicitud fallida',
+  'lumen.magazineRequest.requested': 'Revista solicitada',
+  'lumen.magazineRequest.send': 'Enviar solicitud',
+  'lumen.magazineRequest.service': 'Servicio',
+  'lumen.magazineRequest.status': 'Estado',
+  'lumen.magazineRequest.title': 'Solicitar revista',
+  'lumen.magazineRequest.unavailable': 'No se puede solicitar esta revista',
+  'lumen.managedEpisodeQueue.confirmBody':
+    'Este cambio se aplica a las solicitudes interactivas de series, tanto actuales como futuras. Los episodios ya solicitados se mantienen.',
+  'lumen.managedEpisodeQueue.confirmTitle':
+    '¿Guardar el ajuste predeterminado de la cola de episodios para {name}?',
+  'lumen.managedEpisodeQueue.episodesAhead': 'Episodios por adelantado',
+  'lumen.managedEpisodeQueue.goBack': 'Volver',
+  'lumen.managedEpisodeQueue.loading': 'Cargando la cola de episodios…',
+  'lumen.managedEpisodeQueue.off': 'Desactivada',
+  'lumen.managedEpisodeQueue.saveDefault': 'Guardar como predeterminado',
+  'lumen.managedEpisodeQueue.saveFailure':
+    'No se ha podido guardar el ajuste predeterminado de la cola de episodios.',
+  'lumen.managedEpisodeQueue.saved':
+    'Se ha guardado el ajuste predeterminado de la cola de episodios.',
+  'lumen.managedEpisodeQueue.title':
+    'Ajuste predeterminado de la cola de episodios',
+  'lumen.managedLinkedAccounts.confirm': 'Desvincular cuenta',
+  'lumen.managedLinkedAccounts.confirmBody':
+    'Se eliminará de esta cuenta el método de inicio de sesión vinculado.',
+  'lumen.managedLinkedAccounts.confirmTitle': '¿Desvincular {name}?',
+  'lumen.managedLinkedAccounts.empty': 'No hay cuentas vinculadas.',
+  'lumen.managedLinkedAccounts.goBack': 'Volver',
+  'lumen.managedLinkedAccounts.loading': 'Cargando las cuentas vinculadas…',
+  'lumen.managedLinkedAccounts.passwordStatus': 'estado de la contraseña',
+  'lumen.managedLinkedAccounts.unlink': 'Desvincular {name}',
+  'lumen.managedLinkedAccounts.unlinkFailure':
+    'No se ha podido desvincular la cuenta.',
+  'lumen.managedLinkedAccounts.unlinked': 'Cuenta desvinculada.',
+  'lumen.managedLinkedAccounts.what': 'cuentas vinculadas',
+  'lumen.managedLoginLinks.copied': 'Enlace de inicio de sesión copiado.',
+  'lumen.managedLoginLinks.copy': 'Copiar enlace',
+  'lumen.managedLoginLinks.copyFallback':
+    'Selecciona el enlace en el campo y cópialo.',
+  'lumen.managedLoginLinks.create': 'Crear enlace de inicio de sesión',
+  'lumen.managedLoginLinks.description':
+    'Cada enlace caduca a los 30 minutos o tras el primer uso.',
+  'lumen.managedLoginLinks.empty': 'Aún no hay enlaces de inicio de sesión.',
+  'lumen.managedLoginLinks.expires': 'Caduca el {date}',
+  'lumen.managedLoginLinks.loading':
+    'Cargando los enlaces de inicio de sesión…',
+  'lumen.managedLoginLinks.newLink': 'Nuevo enlace de inicio de sesión',
+  'lumen.managedLoginLinks.revoke': 'Revocar enlace',
+  'lumen.managedLoginLinks.revoked': 'Enlace de inicio de sesión revocado.',
+  'lumen.managedLoginLinks.status.active': 'Activo',
+  'lumen.managedLoginLinks.status.expired': 'Caducado',
+  'lumen.managedLoginLinks.status.revoked': 'Revocado',
+  'lumen.managedLoginLinks.status.used': 'Usado',
+  'lumen.managedLoginLinks.title': 'Enlaces de inicio de sesión de un solo uso',
+  'lumen.managedLoginLinks.updateFailure':
+    'No se han podido actualizar los enlaces de inicio de sesión.',
+  'lumen.managedLoginLinks.what': 'enlaces de inicio de sesión',
+  'lumen.managedMaturity.description':
+    'El límite se aplica al explorar y solicitar títulos. Si se establece un límite, se bloquean los títulos sin una clasificación por edades reconocida en EE. UU.',
+  'lumen.managedMaturity.loading': 'Cargando los límites de edad…',
+  'lumen.managedMaturity.movieMaturityRatingLimit':
+    'Límite de edad para películas',
+  'lumen.managedMaturity.noLimit': 'Sin límite',
+  'lumen.managedMaturity.save': 'Guardar límites de edad',
+  'lumen.managedMaturity.saveFailure':
+    'No se han podido guardar los límites de edad.',
+  'lumen.managedMaturity.saved': 'Límites de edad guardados.',
+  'lumen.managedMaturity.tvMaturityRatingLimit': 'Límite de edad para series',
+  'lumen.managedMaturity.what': 'límites de edad',
+  'lumen.managedMediaCategories.accountOverrides':
+    'Se aplica la configuración específica de la cuenta.',
+  'lumen.managedMediaCategories.confirmFailure':
+    'No se ha podido confirmar la configuración guardada. Revisa los valores actuales y vuelve a intentarlo.',
+  'lumen.managedMediaCategories.hide': 'Ocultar',
+  'lumen.managedMediaCategories.indexerDetails': 'Detalles del indexador',
+  'lumen.managedMediaCategories.indexerDisabled':
+    'El servidor ha desactivado los detalles del indexador.',
+  'lumen.managedMediaCategories.indexerFailure':
+    'No se ha podido guardar la visibilidad del indexador.',
+  'lumen.managedMediaCategories.indexerSaved':
+    'Visibilidad del indexador guardada.',
+  'lumen.managedMediaCategories.loading': 'Cargando categorías de medios…',
+  'lumen.managedMediaCategories.restore':
+    'Restaurar valores predeterminados del servidor',
+  'lumen.managedMediaCategories.retry': 'Reintentar',
+  'lumen.managedMediaCategories.save': 'Guardar categorías',
+  'lumen.managedMediaCategories.saveFailure':
+    'No se han podido guardar las categorías de medios.',
+  'lumen.managedMediaCategories.saved': 'Categorías de medios guardadas.',
+  'lumen.managedMediaCategories.serverDefaults':
+    'Se aplican los valores predeterminados del servidor.',
+  'lumen.managedMediaCategories.show': 'Mostrar',
+  'lumen.managedMediaCategories.useDefault':
+    'Usar el valor predeterminado del servidor',
+  'lumen.managedMediaCategories.what': 'categorías de medios',
+  'lumen.managedPassword.confirmPassword':
+    'Confirmar la nueva contraseña local',
+  'lumen.managedPassword.description':
+    'Establece una nueva contraseña para el inicio de sesión local de {name} en SeerrNG.',
+  'lumen.managedPassword.mismatch':
+    'Introduce dos contraseñas idénticas de al menos 8 caracteres.',
+  'lumen.managedPassword.newPassword': 'Nueva contraseña local',
+  'lumen.managedPassword.save': 'Guardar contraseña local',
+  'lumen.managedPassword.saveFailure':
+    'No se ha podido guardar la contraseña local.',
+  'lumen.managedPassword.saved': 'Contraseña local guardada.',
+  'lumen.managedQuotas.allTime': 'desde siempre',
+  'lumen.managedQuotas.bothValues':
+    'Introduce ambos valores o deja los dos campos vacíos para usar el valor predeterminado del servidor.',
+  'lumen.managedQuotas.category.book': 'Libros',
+  'lumen.managedQuotas.category.comic': 'Cómics',
+  'lumen.managedQuotas.category.magazine': 'Revistas',
+  'lumen.managedQuotas.category.movie': 'Películas',
+  'lumen.managedQuotas.category.music': 'Música',
+  'lumen.managedQuotas.category.software': 'Software',
+  'lumen.managedQuotas.category.tv': 'Series',
+  'lumen.managedQuotas.confirmFailure':
+    'No se ha podido confirmar la cuota de solicitudes guardada. Revisa los valores actuales y vuelve a intentarlo.',
+  'lumen.managedQuotas.days': 'Periodo de la cuota (días)',
+  'lumen.managedQuotas.description':
+    'Deja ambos campos en blanco para usar la configuración predeterminada del servidor.',
+  'lumen.managedQuotas.limit': 'Límite de solicitudes',
+  'lumen.managedQuotas.loading': 'Cargando cuotas de solicitudes…',
+  'lumen.managedQuotas.mediaType': 'Tipo de contenido',
+  'lumen.managedQuotas.perDay': 'cada {count} día',
+  'lumen.managedQuotas.perDays': 'cada {count} días',
+  'lumen.managedQuotas.requestWindow': '{count} solicitud {window}',
+  'lumen.managedQuotas.requestsWindow': '{count} solicitudes {window}',
+  'lumen.managedQuotas.save': 'Guardar cuota',
+  'lumen.managedQuotas.saveFailure':
+    'No se ha podido guardar la cuota de solicitudes.',
+  'lumen.managedQuotas.saved': 'Se ha guardado la cuota de solicitudes.',
+  'lumen.managedQuotas.serverDefault':
+    'Valor predeterminado del servidor: {value}',
+  'lumen.managedQuotas.unlimited': 'solicitudes ilimitadas',
+  'lumen.managedQuotas.what': 'cuotas de solicitudes',
+  'lumen.managedTvAccess.everyone': 'Activado para todo el mundo',
+  'lumen.managedTvAccess.loading':
+    'Cargando el acceso a las solicitudes de series…',
+  'lumen.managedTvAccess.refresh': 'Actualizar acceso',
+  'lumen.managedTvAccess.requested': 'Solicitud del {date}',
+  'lumen.managedTvAccess.review': 'Revisar solicitudes de acceso a series',
+  'lumen.managedTvAccess.status.approved': 'Aprobado · desactivado',
+  'lumen.managedTvAccess.status.denied': 'Solicitud rechazada',
+  'lumen.managedTvAccess.status.enabled': 'Activado para esta cuenta',
+  'lumen.managedTvAccess.status.off': 'Requiere aprobación',
+  'lumen.managedTvAccess.status.pending': 'Pendiente de aprobación',
+  'lumen.managedTvAccess.title': 'Acceso para solicitar series',
+  'lumen.me.accountSettings': 'Ajustes de la cuenta',
+  'lumen.me.appearance': 'Apariencia',
+  'lumen.me.darkDefault': 'El tema oscuro es el predeterminado',
+  'lumen.me.discoverRows': 'Filas de Descubre',
+  'lumen.me.fullSeerrNG': 'SeerrNG completo',
+  'lumen.me.mediaServer': 'Servidor multimedia: {name}',
+  'lumen.me.mediaServerAdmin':
+    'Configurado por tu administrador en lumen-config.json',
+  'lumen.me.mediaServerFollows':
+    'Usa la configuración del servidor multimedia de SeerrNG',
+  'lumen.me.more': 'Más',
+  'lumen.me.myProfile': 'Mi perfil',
+  'lumen.me.narratorHelp':
+    'Desactivado: un único botón Solicitar pide directamente la mejor grabación disponible',
+  'lumen.me.narratorTitle': 'Elegir narradores de audiolibros',
+  'lumen.me.open': 'Abrir',
+  'lumen.me.openLink': 'Abrir {resource}',
+  'lumen.me.preferencesSaveFailure':
+    'No se han podido sincronizar las preferencias de Lumen con tu cuenta.',
+  'lumen.me.quickRequestHover':
+    'Al pasar el cursor por un póster, aparece el botón Solicitar sin tener que abrirlo',
+  'lumen.me.quickRequestTitle': 'Solicitud rápida desde los pósteres',
+  'lumen.me.quickRequestTouch':
+    'Pulsa el + de un póster para solicitar el título sin abrirlo',
+  'lumen.me.releaseCalendar': 'Calendario de estrenos',
+  'lumen.me.requestOptionsHelp':
+    'Desactivado: el botón Solicitar de los pósteres usa el servidor, la calidad y la carpeta predeterminados',
+  'lumen.me.requestOptionsTitle':
+    'Elegir servidor y carpeta en las solicitudes rápidas',
+  'lumen.me.requesting': 'Solicitando',
+  'lumen.me.reset': 'Restablecer',
+  'lumen.me.resetDefaults': 'Restablecer valores predeterminados',
+  'lumen.me.resetDefaultsQuestion': '¿Restablecer los valores predeterminados?',
+  'lumen.me.retry': 'Reintentar',
+  'lumen.me.row.audiobooks': 'Audiolibros populares',
+  'lumen.me.row.books': 'Libros populares',
+  'lumen.me.row.comingSoon': 'Próximamente',
+  'lumen.me.row.genres': 'Explorar por género',
+  'lumen.me.row.hero': 'Lo más popular ahora',
+  'lumen.me.row.newOnServer': 'Novedades en {server}',
+  'lumen.me.row.popularSeries': 'Series populares',
+  'lumen.me.row.trendingMovies': 'Películas en tendencia',
+  'lumen.me.setByAdmin': 'Configurado por tu administrador',
+  'lumen.admin.animeShortcut': 'Ofrecer Anime dentro de Series',
+  'lumen.admin.animeShortcutHelp':
+    'Los miembros pueden ocultar este acceso directo en Tú. Esto no afecta al acceso a los títulos.',
+  'lumen.me.showAnime': 'Mostrar Anime dentro de Series',
+  'lumen.me.showBooksHelp':
+    'Desactivado: Lumen solo muestra películas y series',
+  'lumen.me.showBooksTitle': 'Mostrar libros y audiolibros',
+  'lumen.me.signOut': 'Cerrar sesión',
+  'lumen.me.signOutFailure':
+    'No se ha podido cerrar la sesión. Inténtalo de nuevo.',
+  'lumen.me.signedInTo': 'Sesión iniciada en SeerrNG',
+  'lumen.me.theme': 'Tema',
+  'lumen.me.theme.dark': 'Oscuro',
+  'lumen.me.theme.light': 'Claro',
+  'lumen.me.theme.system': 'Dispositivo',
+  'lumen.me.wholeSeriesHelp':
+    'Desactivado: elige las temporadas manualmente cada vez',
+  'lumen.me.wholeSeriesTitle': 'Solicitar la serie completa por defecto',
+  'lumen.mediaCategory.sports': 'Deportes',
+  'lumen.mediaServerConnection.analyzePlayback':
+    'Analizar el contenido al reproducirlo',
+  'lumen.mediaServerConnection.bridgeFailed':
+    'No se ha podido cambiar el inicio de sesión mediante el puente. Comprueba que Jellyfin esté conectado y que el inicio de sesión con el servidor multimedia esté habilitado.',
+  'lumen.mediaServerConnection.bridgeSaved':
+    'Se ha guardado la configuración del inicio de sesión mediante el puente.',
+  'lumen.mediaServerConnection.chooseConnection': 'Elige una conexión',
+  'lumen.mediaServerConnection.connection': 'Conexión de {provider}',
+  'lumen.mediaServerConnection.confirmFailure':
+    'No se ha podido confirmar la configuración de conexión guardada.',
+  'lumen.mediaServerConnection.discover': 'Buscar servidores Plex',
+  'lumen.mediaServerConnection.discoverFailed':
+    'No se han podido buscar servidores Plex. Vuelve a intentarlo o introduce la dirección manualmente.',
+  'lumen.mediaServerConnection.discoveredConnection':
+    'Conexión de Plex detectada',
+  'lumen.mediaServerConnection.enableBridge':
+    'Activar el inicio de sesión mediante el puente de Jellyfin',
+  'lumen.mediaServerConnection.enterAddress':
+    'Introduce la dirección manualmente o vuelve a buscar.',
+  'lumen.mediaServerConnection.field.apiKey': 'Clave de API del servidor',
+  'lumen.mediaServerConnection.field.externalHostname':
+    'URL externa del servidor',
+  'lumen.mediaServerConnection.field.ip': 'Nombre de host del servidor',
+  'lumen.mediaServerConnection.field.jellyfinForgotPasswordUrl':
+    'URL para restablecer la contraseña',
+  'lumen.mediaServerConnection.field.port': 'Puerto del servidor',
+  'lumen.mediaServerConnection.field.urlBase': 'Ruta base del servidor',
+  'lumen.mediaServerConnection.field.webAppUrl':
+    'URL de la aplicación web de Plex',
+  'lumen.mediaServerConnection.local': 'Local',
+  'lumen.mediaServerConnection.noServers':
+    'No se ha encontrado ningún servidor Plex.',
+  'lumen.mediaServerConnection.recommended': 'Recomendado',
+  'lumen.mediaServerConnection.remote': 'Remoto',
+  'lumen.mediaServerConnection.saveConnection':
+    'Guardar conexión de {provider}',
+  'lumen.mediaServerConnection.saveFailed':
+    'No se ha podido guardar la conexión de {provider}. Comprueba la dirección y las credenciales y vuelve a intentarlo.',
+  'lumen.mediaServerConnection.saved':
+    'Se ha guardado la configuración de conexión.',
+  'lumen.mediaServerConnection.savedKey': 'Clave guardada',
+  'lumen.mediaServerConnection.tautulliField.apiKey':
+    'Clave de API de Tautulli',
+  'lumen.mediaServerConnection.tautulliField.externalHostname':
+    'URL externa de Tautulli',
+  'lumen.mediaServerConnection.tautulliField.ip': 'Nombre de host de Tautulli',
+  'lumen.mediaServerConnection.tautulliField.port': 'Puerto de Tautulli',
+  'lumen.mediaServerConnection.tautulliField.urlBase': 'Ruta base de Tautulli',
+  'lumen.mediaServerConnection.unreachable':
+    'No se puede acceder a ninguna de las conexiones de Plex detectadas.',
+  'lumen.mediaServerConnection.unreachableShort': 'Inaccesible',
+  'lumen.mediaServerConnection.useHttps': 'Usar HTTPS',
+  'lumen.mediaServerConnection.useHttpsTautulli': 'Usar HTTPS para Tautulli',
+  'lumen.metadata.bookshelfCatalog': 'Catálogo de Bookshelf',
+  'lumen.metadata.bookshelfCatalogHelp':
+    'El acceso a Hardcover se configura en el servidor de BookshelfNG o rreading-glasses al que te has conectado. Los puntos de acceso alojados y compartidos gestionan sus propias credenciales para acceder al servicio de origen.',
+  'lumen.metadata.connected': 'Conectado',
+  'lumen.metadata.credentials': 'Credenciales de metadatos',
+  'lumen.metadata.credentialsSaveFailed':
+    'No se han podido guardar las credenciales de metadatos.',
+  'lumen.metadata.credentialsSaved':
+    'Se han guardado las credenciales de metadatos.',
+  'lumen.metadata.failed': 'Error',
+  'lumen.metadata.field.anime': 'Proveedor de metadatos de anime',
+  'lumen.metadata.field.bookCatalogProvider': 'Catálogo principal de libros',
+  'lumen.metadata.field.languages': 'Idiomas permitidos para los libros',
+  'lumen.metadata.field.maxConcurrentRequests':
+    'Máximo de peticiones simultáneas',
+  'lumen.metadata.field.maxRequestsPerSecond':
+    'Máximo de peticiones por segundo',
+  'lumen.metadata.field.tv': 'Proveedor de metadatos de series',
+  'lumen.metadata.invalidValues':
+    'Introduce valores dentro de los intervalos admitidos y usa el formato indicado para los idiomas.',
+  'lumen.metadata.loadingCredentials': 'Cargando credenciales…',
+  'lumen.metadata.notTested': 'Sin probar',
+  'lumen.metadata.providers': 'Proveedores',
+  'lumen.metadata.removeSaved': 'Eliminar credencial guardada',
+  'lumen.metadata.save': 'Guardar',
+  'lumen.metadata.saveCredentials': 'Guardar credenciales de metadatos',
+  'lumen.metadata.saveFailed':
+    'No se ha podido guardar la configuración de metadatos.',
+  'lumen.metadata.confirmFailed':
+    'No se ha podido confirmar la configuración de metadatos guardada.',
+  'lumen.metadata.saved': 'Configuración guardada.',
+  'lumen.metadata.savedCredential': 'Credencial guardada',
+  'lumen.metadata.section.books': 'Restricciones de idioma para los libros',
+  'lumen.metadata.section.music': 'Metadatos de música',
+  'lumen.metadata.section.video': 'Series y anime',
+  'lumen.metadata.test': 'Probar',
+  'lumen.metadata.testFailed':
+    'No se han podido probar los proveedores de metadatos.',
+  'lumen.metadata.title': 'Proveedores de metadatos',
+  'lumen.metadata.help.video':
+    'Elige el proveedor de metadatos para series y anime.',
+  'lumen.metadata.help.music':
+    'Configura los límites de peticiones a Cover Art Archive y prueba ambos proveedores de música.',
+  'lumen.metadata.help.books':
+    'Introduce hasta 50 códigos de idioma de tres letras separados por comas, como eng, fre o ger. Deja el campo en blanco para permitir todos los idiomas. Si hay restricciones, las solicitudes requieren una edición verificada en un idioma permitido.',
+  'lumen.metadata.credential.comicVineApiKey': 'Clave de la API de ComicVine',
+  'lumen.metadata.credential.metronToken': 'Token de la API de Metron',
+  'lumen.metadata.credential.googleBooksApiKey':
+    'Clave de la API de Google Books',
+  'lumen.metadata.credential.youtubeApiKey': 'Clave de YouTube Data API',
+  'lumen.metadata.loadingSettings': 'Cargando configuración…',
+  'lumen.metadata.loadFailedTitle':
+    'No se ha podido cargar la configuración de metadatos.',
+  'lumen.metadata.credentialsLoadFailedTitle':
+    'No se han podido cargar las credenciales de metadatos.',
+  'lumen.migration.addServiceFirst':
+    'Añade un servicio de BookshelfNG en la configuración de servicios de SeerrNG para migrar su biblioteca.',
+  'lumen.migration.allCurrentFolders': 'Todas las carpetas actuales',
+  'lumen.migration.alreadyAtDestination': 'Ya está en el destino',
+  'lumen.migration.audiobooks': 'Audiolibros',
+  'lumen.migration.authorFileCounts':
+    '{media} archivos multimedia · {sidecars} auxiliares · {missing} que faltan',
+  'lumen.migration.authorPages': 'Páginas de autores',
+  'lumen.migration.authors': 'Autores',
+  'lumen.migration.availableSpace': 'Espacio disponible: {space}.',
+  'lumen.migration.books': 'Libros',
+  'lumen.migration.bookshelfLibrary': 'Biblioteca de Bookshelf',
+  'lumen.migration.bookshelfService': 'Servicio de Bookshelf',
+  'lumen.migration.bookshelfServices': 'Servicios de Bookshelf',
+  'lumen.migration.cannotStart':
+    'No se puede iniciar esta vista previa. Revisa los conflictos y avisos indicados.',
+  'lumen.migration.chooseRootFolder': 'Elige una carpeta raíz',
+  'lumen.migration.clearSelection': 'Borrar selección',
+  'lumen.migration.confirmMove':
+    'He revisado esta vista previa y quiero que BookshelfNG mueva estos archivos.',
+  'lumen.migration.conflict': 'Conflicto: {message}',
+  'lumen.migration.contacting': 'Conectando con BookshelfNG…',
+  'lumen.migration.currentFolder': 'Carpeta actual',
+  'lumen.migration.description':
+    'Mueve archivos de libros o audiolibros entre carpetas raíz de una misma base de datos de BookshelfNG. La vista previa comprueba los archivos, los conflictos y el espacio en disco antes de que confirmes el traslado.',
+  'lumen.migration.destinationRootFolder': 'Carpeta raíz de destino',
+  'lumen.migration.filterAuthors': 'Filtrar autores',
+  'lumen.migration.libraryLoadFailed':
+    'No se ha podido cargar la biblioteca de Bookshelf',
+  'lumen.migration.libraryLoading': 'Cargando la biblioteca de Bookshelf…',
+  'lumen.migration.mediaFormat': 'Formato multimedia',
+  'lumen.migration.movePreview': 'Vista previa del traslado',
+  'lumen.migration.moveStatus': 'Traslado {id}: {status}',
+  'lumen.migration.nextPage': 'Página siguiente',
+  'lumen.migration.noAuthorsMatch': 'Ningún autor coincide con estos filtros.',
+  'lumen.migration.noIndividualFiles':
+    'BookshelfNG no ha incluido el detalle de cada archivo.',
+  'lumen.migration.pageOf': 'Página {page} de {total}',
+  'lumen.migration.previewCounts':
+    '{authors} autores · {media} archivos multimedia · {sidecars} archivos auxiliares · {missing} archivos ausentes que se omitirán',
+  'lumen.migration.previewFailed':
+    'No se ha podido generar la vista previa del traslado.',
+  'lumen.migration.previewMove': 'Ver vista previa',
+  'lumen.migration.previousPage': 'Página anterior',
+  'lumen.migration.registeredFiles': '{count} archivos registrados',
+  'lumen.migration.requiredSpace': 'Espacio necesario para la copia: {space}.',
+  'lumen.migration.retry': 'Reintentar',
+  'lumen.migration.reviewAuthorsFiles': 'Revisar autores y archivos',
+  'lumen.migration.selectAuthor': 'Seleccionar a {name}',
+  'lumen.migration.selectMatchingAuthors': 'Seleccionar autores que coinciden',
+  'lumen.migration.selectedAuthors':
+    'Autores seleccionados: {count}. Cada lote admite hasta 1000 autores.',
+  'lumen.migration.servicesLoadFailed':
+    'No se han podido cargar los servicios de Bookshelf',
+  'lumen.migration.servicesLoading': 'Cargando los servicios de Bookshelf…',
+  'lumen.migration.spaceUnavailable':
+    'No se ha podido consultar el espacio libre en el destino.',
+  'lumen.migration.startFailed':
+    'No se ha podido iniciar el traslado. Comprueba BookshelfNG antes de solicitar otra vista previa.',
+  'lumen.migration.startMove': 'Iniciar traslado',
+  'lumen.migration.statusRefreshFailed':
+    'No se ha podido actualizar el estado. Es posible que BookshelfNG siga moviendo archivos.',
+  'lumen.migration.title': 'Migración de rutas de la biblioteca de Bookshelf',
+  'lumen.migration.tooManyAuthors':
+    'BookshelfNG ha devuelto los primeros 10.000 autores. Acota la lista antes de seleccionar un lote.',
+  'lumen.migration.warning': 'Advertencia: {message}',
+  'lumen.movie.action.request': 'Solicitar',
+  'lumen.movie.action.request4k': 'Solicitar en 4K',
+  'lumen.movie.action.request4kApproval': 'Pedir aprobación para 4K',
+  'lumen.movie.3d.available': '3D disponible en la biblioteca',
+  'lumen.movie.3d.downloading': 'Descargando en 3D',
+  'lumen.movie.3d.request': 'Solicitar en 3D',
+  'lumen.movie.3d.requested': 'Solicitada en 3D',
+  'lumen.movie.3d.sent': 'Solicitud en 3D enviada',
+  'lumen.movie.action.requestApproval': 'Pedir aprobación',
+  'lumen.movie.action.requestOnRelease':
+    'Solicitar · se descargará al estrenarse',
+  'lumen.movie.fact.budget': 'Presupuesto',
+  'lumen.movie.fact.collection': 'Colección',
+  'lumen.movie.fact.director': 'Dirección',
+  'lumen.movie.fact.notYet': 'Aún no',
+  'lumen.movie.fact.originalLanguage': 'Idioma original',
+  'lumen.movie.fact.productionCountries': 'Países de producción',
+  'lumen.movie.fact.productionStudios': 'Productoras',
+  'lumen.movie.fact.rated': 'Clasificación por edades',
+  'lumen.movie.fact.releaseDates': 'Fechas de estreno',
+  'lumen.movie.fact.released': 'Estrenada',
+  'lumen.movie.fact.requested': 'Solicitada',
+  'lumen.movie.fact.revenue': 'Recaudación',
+  'lumen.movie.fact.runtime': 'Duración',
+  'lumen.movie.fact.status': 'Estado',
+  'lumen.movie.fact.streamingProviders': 'Plataformas de streaming',
+  'lumen.movie.playbackUnavailable':
+    'La reproducción en 4K no está disponible.',
+  'lumen.movie.watch4kOn': 'Ver en 4K en {server}',
+  'lumen.movie.policy.cancel': 'Cancelar',
+  'lumen.movie.policy.requestAnyway': 'Solicitar de todos modos',
+  'lumen.movie.policy.title': 'Política de solicitudes de streaming',
+  'lumen.movie.recommendations': 'Recomendaciones',
+  'lumen.movie.relatedTitles': 'Títulos relacionados',
+  'lumen.movie.similar': 'Películas similares',
+  'lumen.movie.theaters': 'En cines el {date}',
+  'lumen.music.albumLoadFailure': 'No se ha podido cargar este álbum',
+  'lumen.music.albums': 'Álbumes',
+  'lumen.music.anyQuality': 'Cualquier calidad',
+  'lumen.music.anyReleaseType': 'Cualquier tipo de lanzamiento',
+  'lumen.music.applyFilters': 'Aplicar filtros de música',
+  'lumen.music.artistLoadFailure': 'No se ha podido cargar este artista',
+  'lumen.music.similarArtists': 'Artistas similares',
+  'lumen.music.artistMatch': 'Coincidencia de artista',
+  'lumen.music.clearExactArtist': 'Quitar filtro de artista exacto',
+  'lumen.music.clearFilters': 'Borrar filtros de música',
+  'lumen.music.clearGenre': 'Quitar género: {genre}',
+  'lumen.music.collectorPicks': 'Selección de coleccionistas',
+  'lumen.music.discoveryFilters': 'Filtros para descubrir música',
+  'lumen.music.durationMinutes': '{duration} min',
+  'lumen.music.eps': 'EP',
+  'lumen.music.fact.artist': 'Artista',
+  'lumen.music.fact.from': 'Origen',
+  'lumen.music.fact.label': 'Sello',
+  'lumen.music.fact.released': 'Fecha de lanzamiento',
+  'lumen.music.fact.type': 'Tipo',
+  'lumen.music.filter.artist': 'Artista',
+  'lumen.music.filter.genre': 'Género',
+  'lumen.music.filter.releasedFrom': 'Lanzamientos desde',
+  'lumen.music.filter.releasedThrough': 'Lanzamientos hasta',
+  'lumen.music.filterByArtist': 'Filtrar música por artista',
+  'lumen.music.importPlaylist': 'Importar lista de reproducción',
+  'lumen.music.inLibrary': 'En la biblioteca',
+  'lumen.music.loadFailureTitle': 'No se ha podido cargar la música',
+  'lumen.music.loadMoreFailure': 'No se han podido cargar más resultados.',
+  'lumen.music.loading': 'Cargando…',
+  'lumen.music.loadingMore': 'Cargando más…',
+  'lumen.music.noMatchingArtists':
+    'No se han encontrado artistas que coincidan.',
+  'lumen.music.noReleases': 'No hay lanzamientos en la lista',
+  'lumen.music.showAll': 'Ver todo',
+  'lumen.music.showLess': 'Ver menos',
+  'lumen.music.nothingHere': 'No hay nada aquí',
+  'lumen.music.plays': '{count} reproducciones',
+  'lumen.music.releaseCountMany': '{count} lanzamientos',
+  'lumen.music.releaseCountOne': '{count} lanzamiento',
+  'lumen.music.releaseType.album': 'Álbum',
+  'lumen.music.releaseType.audio drama': 'Ficción sonora',
+  'lumen.music.releaseType.audiobook': 'Audiolibro',
+  'lumen.music.releaseType.broadcast': 'Emisión',
+  'lumen.music.releaseType.compilation': 'Recopilatorio',
+  'lumen.music.releaseType.demo': 'Maqueta',
+  'lumen.music.releaseType.dj-mix': 'Sesión de DJ',
+  'lumen.music.releaseType.ep': 'EP',
+  'lumen.music.releaseType.field recording': 'Grabación de campo',
+  'lumen.music.releaseType.interview': 'Entrevista',
+  'lumen.music.releaseType.live': 'En directo',
+  'lumen.music.releaseType.mixtape/street': 'Mixtape / edición callejera',
+  'lumen.music.releaseType.other': 'Otros',
+  'lumen.music.releaseType.remix': 'Remezcla',
+  'lumen.music.releaseType.single': 'Sencillo',
+  'lumen.music.releaseType.soundtrack': 'Banda sonora',
+  'lumen.music.releaseType.spokenword': 'Palabra hablada',
+  'lumen.music.releaseTypeHint': 'Prueba con otro tipo de lanzamiento.',
+  'lumen.music.releaseTypes': 'Tipos de lanzamiento',
+  'lumen.music.requestAlbum': 'Solicitar álbum',
+  'lumen.music.listenOn': 'Escuchar en {server}',
+  'lumen.music.retry': 'Reintentar',
+  'lumen.music.retryArtistLookup': 'Volver a buscar al artista',
+  'lumen.music.searchHint':
+    'Prueba con menos palabras o busca solo por artista.',
+  'lumen.music.searchPlaceholder': 'Buscar álbumes y artistas…',
+  'lumen.music.showMore': 'Mostrar más música',
+  'lumen.music.sinceYear': 'Desde {year}',
+  'lumen.music.singles': 'Sencillos',
+  'lumen.music.sort': 'Ordenar',
+  'lumen.music.sort.leastPlayed': 'Menos reproducidos',
+  'lumen.music.sort.month': 'Este mes',
+  'lumen.music.sort.monthAscending': 'Este mes (orden ascendente)',
+  'lumen.music.sort.mostPlayed': 'Más reproducidos',
+  'lumen.music.sort.newest': 'Más recientes',
+  'lumen.music.sort.oldest': 'Más antiguos',
+  'lumen.music.sort.recommended': 'Recomendados',
+  'lumen.music.sort.recommendedAscending': 'Recomendados (orden ascendente)',
+  'lumen.music.sort.week': 'Esta semana',
+  'lumen.music.sort.weekAscending': 'Esta semana (orden ascendente)',
+  'lumen.music.sort.year': 'Este año',
+  'lumen.music.sort.yearAscending': 'Este año (orden ascendente)',
+  'lumen.music.subtitle':
+    'Solicita un álbum y se añadirá a tu biblioteca de música.',
+  'lumen.music.title': 'Música',
+  'lumen.music.oneSong': '1 canción',
+  'lumen.music.playCount': '{count} reproducciones',
+  'lumen.music.playCount.zero': '{count} escuchas',
+  'lumen.music.playCount.one': '{count} escucha',
+  'lumen.music.playCount.two': '{count} escuchas',
+  'lumen.music.playCount.few': '{count} escuchas',
+  'lumen.music.playCount.many': '{count} escuchas',
+  'lumen.music.playCount.other': '{count} escuchas',
+  'lumen.music.trackCountMany': '{count} pistas',
+  'lumen.music.trackCountOne': '{count} pista',
+  'lumen.music.trackRequests': 'Solicitudes de pistas',
+  'lumen.music.tracks': 'Pistas',
+  'lumen.music.useArtistText': 'Usar el texto del artista',
+  'lumen.music.viewDiscography': 'Ver discografía',
+  'lumen.music.viewArtists': 'Ver artistas',
+  'lumen.music.albumArtist': 'Artista del álbum',
+  'lumen.music.trackArtist': 'Artista de la pista',
+  'lumen.myMedia.catalogMatches': 'coincidencias en el catálogo',
+  'lumen.myMedia.couldNotLoad': 'No se ha podido cargar: {what}',
+  'lumen.myMedia.enableWrites':
+    '¿Quieres actualizar el seguimiento desde Mis medios?',
+  'lumen.myMedia.enableWritesLink': 'Permitir cambios en Cuentas vinculadas',
+  'lumen.myMedia.invalidAccounts':
+    'Respuesta no válida de las cuentas vinculadas.',
+  'lumen.myMedia.invalidLibrary': 'Respuesta no válida de la biblioteca.',
+  'lumen.myMedia.manageAccounts': 'Gestionar cuentas vinculadas',
+  'lumen.myMedia.noLibraries':
+    'No hay bibliotecas de servidores multimedia disponibles.',
+  'lumen.myMedia.noSource':
+    'Vincula un servidor multimedia o una cuenta de seguimiento para explorar tu biblioteca.',
+  'lumen.myMedia.pages': 'Páginas de la biblioteca',
+  'lumen.myMedia.scan': 'Escanear biblioteca',
+  'lumen.myMedia.scanFailed':
+    'No se ha podido escanear la biblioteca. Inténtalo de nuevo.',
+  'lumen.myMedia.scanInvalidNext':
+    'El escaneo de la biblioteca ha devuelto una página siguiente no válida.',
+  'lumen.myMedia.tracking.cancel': 'Cancelar',
+  'lumen.myMedia.tracking.confirmBody':
+    '¿Quieres actualizar el estado de visualización de {title} en tu cuenta de seguimiento?',
+  'lumen.myMedia.tracking.confirmFailed':
+    'No se ha podido confirmar la actualización del seguimiento. Revisa tu cuenta antes de volver a intentarlo.',
+  'lumen.myMedia.tracking.episode': 'Seguimiento del episodio',
+  'lumen.myMedia.tracking.episodeConfirmBody':
+    '¿Quieres marcar como no visto el episodio {episode} de la temporada {season} de {title}?',
+  'lumen.myMedia.tracking.episodeConfirmTitle':
+    '¿Marcar el episodio como no visto?',
+  'lumen.myMedia.tracking.episodesWatched': 'Episodios vistos',
+  'lumen.myMedia.tracking.individualEpisodes': 'Hacer seguimiento por episodio',
+  'lumen.myMedia.tracking.invalidEpisodes':
+    'Respuesta no válida al consultar los episodios.',
+  'lumen.myMedia.tracking.invalidSeasons':
+    'Respuesta no válida al consultar las temporadas.',
+  'lumen.myMedia.tracking.invalidStatus':
+    'La respuesta del proveedor sobre el estado de visualización no es válida.',
+  'lumen.myMedia.tracking.loadingEpisodes': 'Cargando episodios…',
+  'lumen.myMedia.tracking.loadingSeasons': 'Cargando temporadas…',
+  'lumen.myMedia.tracking.loadingStatus':
+    'Cargando el estado del episodio en el proveedor…',
+  'lumen.myMedia.tracking.markEpisodeUnwatched':
+    'Marcar episodio como no visto',
+  'lumen.myMedia.tracking.markEpisodeWatched': 'Marcar episodio como visto',
+  'lumen.myMedia.tracking.markUnwatched': 'Marcar como no visto',
+  'lumen.myMedia.tracking.markWatched': 'Marcar como visto',
+  'lumen.myMedia.tracking.noEpisodes': 'No hay episodios disponibles.',
+  'lumen.myMedia.tracking.noSeasons': 'No hay temporadas disponibles.',
+  'lumen.myMedia.tracking.notConfirmed':
+    'El proveedor no ha confirmado la actualización. Comprueba tu cuenta antes de volver a intentarlo.',
+  'lumen.myMedia.tracking.pending':
+    'El proveedor aún está procesando la actualización. Comprueba tu cuenta antes de volver a intentarlo.',
+  'lumen.myMedia.tracking.providerEpisodeStatus':
+    'estado del episodio en el proveedor',
+  'lumen.myMedia.tracking.rating': 'Valoración (0–10)',
+  'lumen.myMedia.tracking.rejected':
+    'Se ha rechazado la actualización del seguimiento.',
+  'lumen.myMedia.tracking.saveProgress': 'Guardar progreso',
+  'lumen.myMedia.tracking.saveRating': 'Guardar valoración',
+  'lumen.myMedia.tracking.season': 'Temporada para el seguimiento',
+  'lumen.myMedia.tracking.seasonEpisodes': 'episodios de la temporada',
+  'lumen.myMedia.tracking.seriesSeasons': 'temporadas de la serie',
+  'lumen.myMedia.tracking.unavailable':
+    'Estado de visualización no disponible.',
+  'lumen.myMedia.tracking.unwatched': 'No visto en el proveedor.',
+  'lumen.myMedia.tracking.unwatchedConfirmTitle': '¿Marcar como no visto?',
+  'lumen.myMedia.tracking.update': 'Actualizar seguimiento',
+  'lumen.myMedia.tracking.updated': 'Seguimiento actualizado en el proveedor.',
+  'lumen.myMedia.tracking.watched': 'Visto en el proveedor.',
+  'lumen.myMedia.tracking.watchedConfirmTitle': '¿Marcar como visto?',
+  'lumen.myMedia.yourLibrary': 'tu biblioteca',
+  'lumen.nav.administration': 'Administración',
+  'lumen.nav.comicsManga': 'Cómics y manga',
+  'lumen.nav.games': 'Juegos',
+  'lumen.manageVideo.open': 'Gestionar',
+  'lumen.manageVideo.title': 'Gestionar {title}',
+  'lumen.manageVideo.notAvailable': 'No disponible',
+  'lumen.manageVideo.mediaFormat': 'Contenido y formato',
+  'lumen.manageVideo.movie': 'Película',
+  'lumen.manageVideo.series': 'Serie',
+  'lumen.manageVideo.releaseDate': 'Fecha de estreno',
+  'lumen.manageVideo.runtime': 'Duración',
+  'lumen.manageVideo.genres': 'Géneros',
+  'lumen.manageVideo.director': 'Dirección',
+  'lumen.manageVideo.creator': 'Creación',
+  'lumen.manageVideo.studio': 'Estudio',
+  'lumen.manageVideo.network': 'Cadena',
+  'lumen.manageVideo.titleDetails': 'Detalles del título',
+  'lumen.manageVideo.pending': 'Solicitado',
+  'lumen.manageVideo.processing': 'En proceso',
+  'lumen.manageVideo.partial': 'Disponible en parte',
+  'lumen.manageVideo.available': 'Disponible',
+  'lumen.manageVideo.blocklisted': 'Bloqueado',
+  'lumen.manageVideo.unknown': 'Desconocido',
+  'lumen.manageVideo.waitingApproval': 'Pendiente de aprobación',
+  'lumen.manageVideo.approved': 'Aprobada',
+  'lumen.manageVideo.declined': 'Rechazada',
+  'lumen.manageVideo.failed': 'Fallida',
+  'lumen.manageVideo.completed': 'Completada',
+  'lumen.manageVideo.availability': 'Disponibilidad',
+  'lumen.manageVideo.requests': 'Solicitudes',
+  'lumen.manageVideo.noRequests': 'No hay solicitudes asociadas a este título.',
+  'lumen.manageVideo.unknownUser': 'Usuario desconocido',
+  'lumen.manageVideo.openRequests': 'Ver solicitudes relacionadas',
+  'lumen.manageVideo.downloads': 'Descargas',
+  'lumen.manageVideo.episodeDownloadTitle':
+    '{title}: temporada {seasonNumber}, episodio {episodeNumber}',
+  'lumen.manageVideo.services': 'Servicios',
+  'lumen.manageVideo.openService': 'Abrir en {service}',
+  'lumen.manageVideo.library': 'Biblioteca verificada',
+  'lumen.manageVideo.libraryFailed':
+    'No se han podido verificar todos los servicios de biblioteca.',
+  'lumen.manageVideo.libraryLoading':
+    'Comprobando los servicios de biblioteca configurados…',
+  'lumen.manageVideo.retry': 'Reintentar',
+  'lumen.manageVideo.copyCount': '{count} copias verificadas en la biblioteca',
+  'lumen.manageVideo.noCopies':
+    'No se han encontrado copias verificadas en la biblioteca.',
+  'lumen.manageVideo.deleteFromLibrary': 'Eliminar de la biblioteca',
+  'lumen.manageVideo.clearStale':
+    'Borrar la disponibilidad obsoleta en {quality}',
+  'lumen.manageVideo.confirmRemoveTitle': '¿Eliminar de la biblioteca?',
+  'lumen.manageVideo.confirmRemoveBody':
+    'Se eliminarán de forma permanente las copias verificadas que se indican a continuación, incluidos sus archivos. Esta acción no se puede deshacer.',
+  'lumen.manageVideo.confirmClearTitle': '¿Borrar la disponibilidad obsoleta?',
+  'lumen.manageVideo.confirmClearBody':
+    'Solo se restablece el estado de disponibilidad que se ha comprobado que está obsoleto. No se eliminan archivos multimedia ni solicitudes.',
+  'lumen.manageVideo.clearQuality':
+    '¿Borrar la disponibilidad de {title} en {quality}?',
+  'lumen.manageVideo.delete': 'Eliminar copias verificadas',
+  'lumen.manageVideo.clear': 'Borrar disponibilidad',
+  'lumen.manageVideo.cancel': 'Cancelar',
+  'lumen.manageVideo.working': 'En curso…',
+  'lumen.manageVideo.planChanged':
+    'El estado verificado de la biblioteca ha cambiado. Actualiza el plan y revísalo de nuevo.',
+  'lumen.manageVideo.actionFailed':
+    'No se ha podido completar la acción. Actualiza el plan de la biblioteca y vuelve a intentarlo.',
+  'lumen.manageVideo.deleteRequest': 'Eliminar solicitud',
+  'lumen.manageVideo.deleteRequestAction': 'Eliminar solicitud #{id}',
+  'lumen.manageVideo.confirmDeleteRequestTitle': '¿Eliminar la solicitud?',
+  'lumen.manageVideo.confirmDeleteRequestBody':
+    'Se eliminarán la solicitud seleccionada y su historial, y es posible que se cancelen las tareas de adquisición en curso. Esta acción no se puede deshacer.',
+  'lumen.manageVideo.deleteRequestFailed':
+    'No se ha podido eliminar la solicitud. Actualiza la página y vuelve a intentarlo.',
+  'lumen.manageVideo.playbackHistory': 'Historial de reproducciones',
+  'lumen.manageVideo.past7Days': 'Últimos 7 días',
+  'lumen.manageVideo.past30Days': 'Últimos 30 días',
+  'lumen.manageVideo.allTime': 'Desde siempre',
+  'lumen.manageVideo.playCount': '{count} reproducciones',
+  'lumen.manageVideo.playCount.zero': '{count} reproducciones',
+  'lumen.manageVideo.playCount.one': '{count} reproducción',
+  'lumen.manageVideo.playCount.two': '{count} reproducciones',
+  'lumen.manageVideo.playCount.few': '{count} reproducciones',
+  'lumen.manageVideo.playCount.many': '{count} reproducciones',
+  'lumen.manageVideo.playCount.other': '{count} reproducciones',
+  'lumen.manageVideo.playedBy': 'Quién lo ha reproducido',
+  'lumen.manageVideo.playbackHours': '{hours} horas de reproducción',
+  'lumen.manageVideo.jellystatActivity':
+    'Actividad de visualización en Jellystat',
+  'lumen.manageVideo.openTautulli': 'Abrir en Tautulli',
+  'lumen.manageVideo.close': 'Cerrar',
+  'lumen.manageVideo.blocklist': 'Bloqueo',
+  'lumen.manageVideo.issues': 'Incidencias',
+  'lumen.manageVideo.noIssues': 'No hay incidencias para este título.',
+  'lumen.manageVideo.openIssue': 'Abierta',
+  'lumen.manageVideo.resolved': 'Resuelta',
+  'lumen.manageVideo.issueLink': 'Incidencia #{id} · {status}',
+  'lumen.manageVideo.closeIssues': 'Cerrar incidencias abiertas',
+  'lumen.manageVideo.deleteIssues': 'Eliminar todas las incidencias',
+  'lumen.manageVideo.closeIssuesConfirm': '¿Cerrar las incidencias abiertas?',
+  'lumen.manageVideo.deleteIssuesConfirm': '¿Eliminar todas las incidencias?',
+  'lumen.manageVideo.closeIssuesBody':
+    'Las incidencias abiertas de este título se marcarán como resueltas y se conservará su historial.',
+  'lumen.manageVideo.deleteIssuesBody':
+    'Se eliminarán definitivamente todas las incidencias y los comentarios de este título.',
+  'lumen.manageVideo.issueActionFailed':
+    'Es posible que algunas incidencias ya hayan cambiado. Actualiza la ficha del título y revisa las incidencias restantes.',
+  'lumen.manageVideo.issuesClosed':
+    'Las incidencias abiertas se han marcado como resueltas.',
+  'lumen.manageVideo.issuesDeleted': 'Se han eliminado todas las incidencias.',
+  'lumen.nav.lumenSettings': 'Experiencia de los miembros',
+  'lumen.nav.more': 'Más',
+  'lumen.nav.pendingRequests': 'Solicitudes pendientes: {count}',
+  'lumen.nav.openIssues': 'Incidencias abiertas: {count}',
+  'lumen.nav.unreadFollowUpdates': 'Novedades sin leer: {count}',
+  'lumen.nav.aboutVersionStatus': 'Acerca de SeerrNG: {status}',
+  'lumen.nav.stableBuild': 'SeerrNG estable',
+  'lumen.nav.mainBuild': 'SeerrNG (rama principal)',
+  'lumen.nav.localBuild': 'Compilación local',
+  'lumen.nav.updateAvailable': 'Actualización disponible',
+  'lumen.nav.versionCheckUnavailable':
+    'No se pueden comprobar las actualizaciones',
+  'lumen.nav.versionOutOfDate': 'Sin actualizar',
+  'lumen.nav.oneCommitBehind': 'Falta 1 commit',
+  'lumen.nav.commitsBehind': 'Faltan {count} commits',
+  'lumen.nav.seerrAdministration': 'Administración',
+  'lumen.nav.signedIn': 'Sesión iniciada',
+  'lumen.notifications.accountSettings': 'Ajustes de la cuenta',
+  'lumen.notifications.addPublicKey':
+    'Añade una clave pública para cifrar los correos de notificación.',
+  'lumen.notifications.allowBrowserNotifications':
+    'Permite las notificaciones en tu navegador para registrar este dispositivo.',
+  'lumen.notifications.browserDeviceName': 'Navegador',
+  'lumen.notifications.browserDeviceRemoved':
+    'Se ha eliminado el navegador de la lista de dispositivos.',
+  'lumen.notifications.browserPushDisabled':
+    'El registro de navegadores para notificaciones push está desactivado. Revisa tus preferencias de notificaciones.',
+  'lumen.notifications.browserRegisterFailure':
+    'No se ha podido registrar este navegador. Inténtalo de nuevo.',
+  'lumen.notifications.browserRegistered': 'Este navegador está registrado.',
+  'lumen.notifications.browserRegistrationRequirements':
+    'Para registrar el navegador, necesitas un navegador compatible y una conexión segura.',
+  'lumen.notifications.browserRemoveFailure':
+    'No se ha podido eliminar el navegador de la lista de dispositivos. Inténtalo de nuevo.',
+  'lumen.notifications.chooseEvents':
+    'Elige qué eventos generan notificaciones.',
+  'lumen.notifications.confirmPublicKeyFailure':
+    'No se ha podido confirmar la clave guardada. Vuelve a cargar los ajustes e inténtalo de nuevo.',
+  'lumen.notifications.confirmRemoveKey':
+    'Confirmar la eliminación de la clave',
+  'lumen.notifications.confirmRemovePublicKey':
+    '¿Quieres eliminar la clave y desactivar el cifrado OpenPGP de tus notificaciones?',
+  'lumen.notifications.disableThisBrowser': 'Desactivar este navegador',
+  'lumen.notifications.discordIdLimit':
+    'Introduce hasta diez ID de usuario de Discord válidos, uno por línea.',
+  'lumen.notifications.discordIdRequired':
+    'Introduce al menos un ID de usuario de Discord para recibir menciones.',
+  'lumen.notifications.discordIdTip':
+    'Introduce un ID de usuario por línea. El servidor determina qué eventos pueden generar menciones.',
+  'lumen.notifications.emailDisabled':
+    'Las notificaciones por correo electrónico están desactivadas en este servidor.',
+  'lumen.notifications.keepKey': 'Conservar la clave',
+  'lumen.notifications.keepPushbulletToken':
+    'Ya hay un token de acceso configurado. Deja vacío el campo del nuevo token para conservarlo.',
+  'lumen.notifications.keepPushoverCredentials':
+    'Deja vacíos los campos de credenciales para conservar las que ya están configuradas.',
+  'lumen.notifications.loadFailure':
+    'No se han podido cargar los ajustes de notificaciones.',
+  'lumen.notifications.loading': 'Cargando los ajustes de notificaciones…',
+  'lumen.notifications.loadingBrowserDevices':
+    'Cargando la lista de navegadores…',
+  'lumen.notifications.openBot': 'Abrir @{bot}',
+  'lumen.notifications.optionalForumTopic': 'Opcional para temas de foro.',
+  'lumen.notifications.publicKeyConfigured':
+    'Hay una clave pública configurada para las notificaciones por correo electrónico.',
+  'lumen.notifications.publicKeyRemoved': 'Se ha eliminado la clave pública.',
+  'lumen.notifications.publicKeySaveFailure':
+    'No se ha podido guardar la clave pública. Inténtalo de nuevo.',
+  'lumen.notifications.publicKeySaved': 'Se ha guardado la clave pública.',
+  'lumen.notifications.pushoverSounds': 'Sonidos de Pushover',
+  'lumen.notifications.registerThisBrowser': 'Registrar este navegador',
+  'lumen.notifications.registeredAt': 'Registro: {date}',
+  'lumen.notifications.removeBrowserBody':
+    '{device} dejará de recibir notificaciones push de SeerrNG.',
+  'lumen.notifications.removeBrowserTitle':
+    '¿Quieres eliminar este navegador de la lista de dispositivos?',
+  'lumen.notifications.removePublicKey': 'Eliminar la clave pública',
+  'lumen.notifications.removePushbulletToken':
+    'Eliminar el token y desactivar los eventos de Pushbullet',
+  'lumen.notifications.removePushoverCredentials':
+    'Eliminar las credenciales y desactivar los eventos de Pushover',
+  'lumen.notifications.replacementAccessToken': 'Nuevo token de acceso',
+  'lumen.notifications.replacementApplicationToken':
+    'Nuevo token de aplicación',
+  'lumen.notifications.replacementPublicKey': 'Nueva clave pública OpenPGP',
+  'lumen.notifications.replacementUserKey': 'Nueva clave de usuario o de grupo',
+  'lumen.notifications.saveDiscord': 'Guardar ajustes de Discord',
+  'lumen.notifications.savePreferences': 'Guardar preferencias de {label}',
+  'lumen.notifications.savePublicKey': 'Guardar clave pública',
+  'lumen.notifications.savePushbullet': 'Guardar ajustes de Pushbullet',
+  'lumen.notifications.savePushover': 'Guardar ajustes de Pushover',
+  'lumen.notifications.saveTelegram': 'Guardar ajustes de Telegram',
+  'lumen.notifications.saving': 'Guardando…',
+  'lumen.notifications.telegramEvents':
+    'Elige qué eventos se enviarán a Telegram.',
+  'lumen.notifications.telegramStartChat':
+    'Inicia una conversación con el bot de Telegram configurado antes de activar las notificaciones.',
+  'lumen.notifications.thisBrowser': 'Este navegador',
+  'lumen.notifications.validationPushoverCredentials':
+    'Introduce un token de aplicación de 30 caracteres y una clave de usuario o de grupo para activar los eventos de Pushover.',
+  'lumen.override.cancel': 'Cancelar',
+  'lumen.override.choice.languageProfileId': 'Perfil de idioma',
+  'lumen.override.choice.profileId': 'Perfil de calidad',
+  'lumen.override.choice.rootFolder': 'Carpeta raíz',
+  'lumen.override.chooseAddRemove': 'Elige si quieres añadir o quitar',
+  'lumen.override.chooseService': 'Elige un servicio',
+  'lumen.override.conditionHelp':
+    'Deben cumplirse todas las condiciones que hayas rellenado. Separa los valores con comas.',
+  'lumen.override.delete': 'Eliminar regla',
+  'lumen.override.deleteBody':
+    'Esta regla dejará de aplicarse a las nuevas solicitudes.',
+  'lumen.override.deleteFailed':
+    'No se ha podido eliminar la regla de personalización de solicitudes.',
+  'lumen.override.deleteConfirmFailure':
+    'El servidor no ha confirmado que se haya eliminado la regla. Deja abierta esta ventana y vuelve a intentarlo.',
+  'lumen.override.deleteTitle': 'Eliminar regla de personalización',
+  'lumen.override.destinationChoices': 'opciones de destino',
+  'lumen.override.destinationLoadError':
+    'No se han podido cargar las opciones de destino',
+  'lumen.override.edit': 'Editar regla',
+  'lumen.override.editRuleId': 'Editar regla {id}',
+  'lumen.override.empty':
+    'No hay reglas de personalización de solicitudes configuradas.',
+  'lumen.override.field.genre': 'Géneros',
+  'lumen.override.field.keywords': 'Palabras clave',
+  'lumen.override.field.language': 'Idiomas',
+  'lumen.override.field.languageProfileId': 'ID del perfil de idioma',
+  'lumen.override.field.productionCountries': 'Países de producción',
+  'lumen.override.field.profileId': 'ID del perfil de calidad',
+  'lumen.override.field.rootFolder': 'Carpeta raíz',
+  'lumen.override.field.tags': 'ID de etiquetas',
+  'lumen.override.field.users': 'ID de usuarios',
+  'lumen.override.findConditions': 'Buscar condiciones por nombre',
+  'lumen.override.findKeywords': 'Buscar palabras clave',
+  'lumen.override.findUsers': 'Buscar usuarios',
+  'lumen.override.genre': 'Género',
+  'lumen.override.language': 'Idioma',
+  'lumen.override.languageCodes': 'Códigos de idioma',
+  'lumen.override.loading':
+    'Cargando las reglas de personalización de solicitudes…',
+  'lumen.override.lookupLoadError': 'No se ha podido cargar: {what}',
+  'lumen.override.newRule': 'Nueva regla de personalización',
+  'lumen.override.previousService': 'Servicio seleccionado anteriormente',
+  'lumen.override.productionCountries': 'países de producción',
+  'lumen.override.productionCountry': 'País de producción',
+  'lumen.override.productionCountryCodes': 'Códigos de países de producción',
+  'lumen.override.requiredConditionSetting':
+    'Indica al menos una condición y un ajuste que quieras modificar.',
+  'lumen.override.retry': 'Reintentar',
+  'lumen.override.ruleTitle': '{service} · Regla {id}',
+  'lumen.override.rules': 'reglas de personalización de solicitudes',
+  'lumen.override.rulesLoadError':
+    'No se han podido cargar las reglas de personalización de solicitudes',
+  'lumen.override.saveFailed':
+    'No se ha podido guardar la regla de personalización de solicitudes.',
+  'lumen.override.saveConfirmFailure':
+    'El servidor no ha confirmado que se haya guardado la regla. No cierres este formulario y vuelve a intentarlo.',
+  'lumen.override.saveRule': 'Guardar regla',
+  'lumen.override.savedValue': 'Valor guardado ({value})',
+  'lumen.override.searchKeywords': 'Buscar palabras clave',
+  'lumen.override.searchUsers': 'Buscar usuarios',
+  'lumen.override.selected': 'seleccionado',
+  'lumen.override.service': 'Servicio',
+  'lumen.override.service.lidarr': 'Lidarr',
+  'lumen.override.service.radarr': 'Radarr',
+  'lumen.override.service.readarr': 'Bookshelf',
+  'lumen.override.service.sonarr': 'Sonarr',
+  'lumen.override.serviceDefault': 'Usar el valor predeterminado del servicio',
+  'lumen.override.serviceLoadError':
+    'No se han podido cargar los servicios de {service}',
+  'lumen.override.serviceNames': 'nombres de los servicios de {service}',
+  'lumen.override.serviceTags': 'Etiquetas de servicio',
+  'lumen.override.services': 'servicios de {service}',
+  'lumen.override.title': 'Reglas de personalización de solicitudes',
+  'lumen.override.tmdbGenreIds': 'ID de géneros de TMDB',
+  'lumen.override.tmdbKeywordIds': 'ID de palabras clave de TMDB',
+  'lumen.override.user': 'Usuario',
+  'lumen.permission.manageSettings': 'Gestionar ajustes',
+  'lumen.permission.vote': 'Votar',
+  'lumen.playlist.backToMusic': 'Volver a Música',
+  'lumen.playlist.connect': 'Conectar Spotify',
+  'lumen.playlist.connectFailure': 'No se ha podido conectar Spotify.',
+  'lumen.playlist.connected': 'Spotify conectado.',
+  'lumen.playlist.disconnect': 'Desconectar Spotify',
+  'lumen.playlist.disconnectFailure': 'No se ha podido desconectar Spotify.',
+  'lumen.playlist.disconnected': 'Spotify desconectado.',
+  'lumen.playlist.match.ambiguous': 'Coincidencia ambigua',
+  'lumen.playlist.match.matched': 'Con coincidencia',
+  'lumen.playlist.match.unmatched': 'Sin coincidencia',
+  'lumen.playlist.noMatches': 'No hay coincidencias que revisar.',
+  'lumen.playlist.preview': 'Previsualizar coincidencias',
+  'lumen.playlist.reconnect': 'Volver a conectar Spotify',
+  'lumen.playlist.requestAlbum': 'Solicitar álbum',
+  'lumen.playlist.requestFailure': 'No se ha podido enviar la solicitud.',
+  'lumen.playlist.requestSelected': 'Solicitar selección ({count})',
+  'lumen.playlist.requestTrack': 'Solicitar pista',
+  'lumen.playlist.requested': 'Solicitado',
+  'lumen.playlist.resolveFailure':
+    'No se ha podido identificar la lista de reproducción.',
+  'lumen.playlist.sourceCount':
+    '{count} pistas en la lista de reproducción de origen',
+  'lumen.playlist.title': 'Importar lista de reproducción',
+  'lumen.playlist.trackRequests': 'Solicitudes de pistas',
+  'lumen.playlist.urlLabel':
+    'URL de la lista de reproducción de Spotify o YouTube',
+  'lumen.providerDiscovery.accessHelp':
+    'Comprueba que este proveedor esté activado y vinculado a tu cuenta.',
+  'lumen.providerDiscovery.discover': 'Descubre',
+  'lumen.providerDiscovery.exploreFranchise': 'Explorar franquicia',
+  'lumen.providerDiscovery.feed': 'Feed del proveedor',
+  'lumen.providerDiscovery.feed.anilistLibrary': 'Biblioteca de AniList',
+  'lumen.providerDiscovery.feed.anilistNextSeason':
+    'Próxima temporada en AniList',
+  'lumen.providerDiscovery.feed.anilistPopular': 'Lo más popular en AniList',
+  'lumen.providerDiscovery.feed.anilistTop': 'Lo mejor valorado en AniList',
+  'lumen.providerDiscovery.feed.anilistTrending': 'Tendencias en AniList',
+  'lumen.providerDiscovery.feed.mdblistPublicList': 'Lista pública de MDBList',
+  'lumen.providerDiscovery.feed.traktHistory': 'Historial de Trakt',
+  'lumen.providerDiscovery.feed.traktMovieRecommendations':
+    'Películas recomendadas por Trakt',
+  'lumen.providerDiscovery.feed.traktSeriesRecommendations':
+    'Series recomendadas por Trakt',
+  'lumen.providerDiscovery.feed.traktWatchlist':
+    'Lista de seguimiento de Trakt',
+  'lumen.providerDiscovery.linkedAccounts': 'Cuentas vinculadas',
+  'lumen.providerDiscovery.listReference': 'Referencia de MDBList',
+  'lumen.providerDiscovery.loading': 'Cargando feed…',
+  'lumen.providerDiscovery.match.curated': 'Coincidencia seleccionada',
+  'lumen.providerDiscovery.match.externalId': 'Coincidencia por ID de catálogo',
+  'lumen.providerDiscovery.match.personal': 'Coincidencia personal',
+  'lumen.providerDiscovery.movie': 'Película',
+  'lumen.providerDiscovery.nextPage': 'Página siguiente',
+  'lumen.providerDiscovery.noCatalogueMatch':
+    'Sin coincidencias en el catálogo',
+  'lumen.providerDiscovery.noStableId':
+    'Este título no tiene un ID de proveedor estable para guardar una coincidencia.',
+  'lumen.providerDiscovery.noTitles': 'No hay títulos en esta página.',
+  'lumen.providerDiscovery.noUnmatchedTitles':
+    'No hay títulos sin coincidencia en esta página.',
+  'lumen.providerDiscovery.openList': 'Abrir lista',
+  'lumen.providerDiscovery.pageNumber': 'Página {page}',
+  'lumen.providerDiscovery.pages': 'Páginas del feed del proveedor',
+  'lumen.providerDiscovery.previousPage': 'Página anterior',
+  'lumen.providerDiscovery.reconnectProvider': 'Reconectar proveedor',
+  'lumen.providerDiscovery.retryCountdown':
+    'Vuelve a intentarlo en {seconds} segundos.',
+  'lumen.providerDiscovery.series': 'Serie',
+  'lumen.providerDiscovery.title': 'Explorar proveedores',
+  'lumen.providerDiscovery.unmatchedMany':
+    '{count} títulos sin coincidencia en esta página',
+  'lumen.providerDiscovery.unmatchedOne':
+    '{count} título sin coincidencia en esta página',
+  'lumen.providerDiscovery.unmatchedOnly': 'Solo sin coincidencia',
+  'lumen.providerDiscovery.what': 'feed del proveedor',
+  'lumen.providerFailure.reconnect': 'Reconectar proveedor',
+  'lumen.providerFailure.retryCountdown':
+    'Vuelve a intentarlo en {seconds} segundos.',
+  'lumen.recordings.active': 'Activas',
+  'lumen.recordings.allStatuses': 'Todos los estados',
+  'lumen.recordings.checking': 'Comprobando la TV en directo…',
+  'lumen.recordings.countSummary': '{completed} grabadas · {failed} fallidas',
+  'lumen.recordings.emptyView':
+    'No hay grabaciones que coincidan con esta vista.',
+  'lumen.recordings.followUpdateFailed':
+    'No se ha podido actualizar el seguimiento del equipo.',
+  'lumen.recordings.keep': 'Seguir grabando',
+  'lumen.recordings.liveTvStatus': 'Estado de la TV en directo',
+  'lumen.recordings.loading': 'Cargando grabaciones…',
+  'lumen.recordings.statusLoadError':
+    'No se ha podido cargar el estado de la TV en directo.',
+  'lumen.recordings.loadingSchedules':
+    'Cargando los calendarios de los equipos…',
+  'lumen.recordings.loadingTeams': 'Cargando los equipos que sigues…',
+  'lumen.recordings.maxFollowedTeams': 'Puedes seguir hasta 20 equipos.',
+  'lumen.recordings.refresh': 'Actualizar grabaciones',
+  'lumen.recordings.scope': 'Ámbito',
+  'lumen.recordings.statusFilter': 'Filtrar por estado',
+  'lumen.recordings.teamSchedules': 'calendarios de los equipos',
+  'lumen.recordings.updated': 'Grabación actualizada.',
+  'lumen.relatedVideo.backToDetails': 'Volver a los detalles',
+  'lumen.relatedVideo.empty': 'No se han encontrado títulos',
+  'lumen.relatedVideo.recommendations': 'Recomendaciones',
+  'lumen.relatedVideo.similarMovies': 'Películas similares',
+  'lumen.relatedVideo.similarSeries': 'Series similares',
+  'lumen.relatedVideo.what': 'títulos relacionados',
+  'lumen.requestHistory.attempt': 'Intento {count}',
+  'lumen.requestHistory.audiobook': 'Audiolibro',
+  'lumen.requestHistory.changeRequest': 'Cambiar',
+  'lumen.requestHistory.currentStatus': 'Estado actual: {status}',
+  'lumen.requestHistory.downloadedSize': '{complete} de {total} descargados',
+  'lumen.requestHistory.ebook': 'Libro electrónico',
+  'lumen.requestHistory.episodes': 'Episodios {episodes}',
+  'lumen.requestHistory.estimatedCompletion': 'Fin estimado',
+  'lumen.requestHistory.findDownloadFiles': 'Buscar archivos descargados',
+  'lumen.requestHistory.importPending': 'pendiente de importar',
+  'lumen.requestHistory.invalid':
+    'La respuesta del historial de solicitudes no es válida.',
+  'lumen.requestHistory.item': 'historial de solicitudes',
+  'lumen.requestHistory.loading': 'Cargando el historial de solicitudes…',
+  'lumen.requestHistory.mediaRemoveFailed':
+    'No se ha podido eliminar la copia gestionada.',
+  'lumen.requestHistory.mediaRemoved':
+    'Se ha eliminado la copia gestionada y se ha conservado el historial de solicitudes.',
+  'lumen.requestHistory.nextAttempt': 'Próximo intento',
+  'lumen.requestHistory.noHistory':
+    'No hay entradas en el historial de esta solicitud.',
+  'lumen.requestHistory.ofAttempts': 'de {count}',
+  'lumen.requestHistory.openTitle': 'Abrir título',
+  'lumen.requestHistory.overQuota': 'Límite superado',
+  'lumen.requestHistory.refresh': 'Actualizar estado',
+  'lumen.requestHistory.removeManagedCopy': 'Eliminar del servicio',
+  'lumen.requestHistory.removeRequest': 'Eliminar',
+  'lumen.requestHistory.requestNumber': 'Solicitud n.º {id}',
+  'lumen.requestHistory.requestedSeasons': 'Temporadas solicitadas',
+  'lumen.requestHistory.showingLatest':
+    'Se muestran los {shown} eventos más recientes de un total de {total}.',
+  'lumen.requestHistory.unknown': 'Desconocido',
+  'lumen.requestHistory.unknownTitle': 'este elemento',
+  'lumen.requestLimits.adult': 'Contenido para adultos',
+  'lumen.requestLimits.book': 'Libros',
+  'lumen.requestLimits.comic': 'Cómics',
+  'lumen.requestLimits.loadError':
+    'No se han podido cargar los límites de solicitudes',
+  'lumen.requestLimits.loading': 'Cargando los límites de solicitudes…',
+  'lumen.requestLimits.lower': 'límites de solicitudes',
+  'lumen.requestLimits.magazine': 'Revistas',
+  'lumen.requestLimits.movie': 'Películas',
+  'lumen.requestLimits.music': 'Música',
+  'lumen.requestLimits.noLimit': 'Sin límite',
+  'lumen.requestLimits.period': 'Cada {count} días',
+  'lumen.requestLimits.remaining': 'de {count} restantes',
+  'lumen.requestLimits.software': 'Software',
+  'lumen.requestLimits.title': 'Límites de solicitudes',
+  'lumen.requestLimits.tv': 'Temporadas',
+  'lumen.requestMapping.cancel': 'Cancelar',
+  'lumen.requestMapping.chooseSeason': 'Elegir temporada',
+  'lumen.requestMapping.chooseSeries': 'Elige una serie de Sonarr',
+  'lumen.requestMapping.explanation':
+    'Asocia cada temporada solicitada de TMDB con la temporada correspondiente en TVDB o según el orden seleccionado en Sonarr.',
+  'lumen.requestMapping.lookupFailed':
+    'No se han podido cargar las series de Sonarr que coinciden con la solicitud.',
+  'lumen.requestMapping.noSeries':
+    'No se ha encontrado ninguna serie en Sonarr que coincida con la solicitud.',
+  'lumen.requestMapping.numberedSeason': 'Temporada {season}',
+  'lumen.requestMapping.open': 'Asociar temporadas',
+  'lumen.requestMapping.order': 'Orden de Sonarr',
+  'lumen.requestMapping.saveFailed':
+    'No se ha podido guardar la correspondencia o volver a tramitar la solicitud.',
+  'lumen.requestMapping.seasonsFailed':
+    'No se ha podido verificar la lista de temporadas de TVDB.',
+  'lumen.requestMapping.series': 'Serie de Sonarr',
+  'lumen.requestMapping.specials': 'Temporada 0 (especiales)',
+  'lumen.requestMapping.submit': 'Asociar temporadas y reintentar',
+  'lumen.requestMapping.success':
+    'Se ha guardado la correspondencia entre temporadas y se ha vuelto a tramitar la solicitud.',
+  'lumen.requestMapping.title': 'Asociar temporadas de series',
+  'lumen.requestMapping.tmdbSeason': 'TMDB T{season}',
+  'lumen.requestMapping.tmdbSeasonAccessible': 'Temporada {season} de TMDB',
+  'lumen.requestService.approvalConfirmFailed':
+    'No se ha podido confirmar la actualización de esta solicitud de audiolibro. Comprueba su estado antes de volver a intentarlo.',
+  'lumen.requestService.approvalFailed':
+    'No se ha podido actualizar la solicitud de audiolibro.',
+  'lumen.requestService.approvalLoadError':
+    'No se han podido cargar las solicitudes de audiolibros pendientes de aprobación',
+  'lumen.requestService.approvalWhat':
+    'solicitudes de audiolibros pendientes de aprobación',
+  'lumen.requestService.approvals':
+    'Solicitudes de audiolibros pendientes de aprobación',
+  'lumen.requestService.approve': 'Aprobar',
+  'lumen.requestService.approveTitle': 'Aprobar {title}',
+  'lumen.requestService.checkApprovalTitle': 'Comprobar el estado de {title}',
+  'lumen.requestService.checkStatus': 'Comprobar estado',
+  'lumen.requestService.available': 'disponible',
+  'lumen.requestService.credentialsRequired':
+    'Para activar la conexión, se necesitan un nombre de host y {credential}.',
+  'lumen.requestService.dashboard': 'Panel de adquisiciones',
+  'lumen.requestService.dashboard.activeDownloads': 'Descargas activas',
+  'lumen.requestService.dashboard.metrics': 'Métricas',
+  'lumen.requestService.dashboard.recentRequests': 'Solicitudes recientes',
+  'lumen.requestService.dashboardLoadError':
+    'No se ha podido cargar el panel de adquisiciones',
+  'lumen.requestService.dashboardWhat': 'el panel de adquisiciones',
+  'lumen.requestService.deny': 'Rechazar',
+  'lumen.requestService.denyTitle': 'Rechazar {title}',
+  'lumen.requestService.discard': 'Descartar cambios',
+  'lumen.requestService.enableRequests': 'Activar las solicitudes de {name}',
+  'lumen.requestService.feature.libraryHealth': 'Corrección de álbumes',
+  'lumen.requestService.feature.songId': 'SongID',
+  'lumen.requestService.feature.wishlist': 'Solicitudes de canciones',
+  'lumen.requestService.field.baseUrl': 'URL base',
+  'lumen.requestService.field.hostname': 'Nombre de host o dirección IP',
+  'lumen.requestService.field.searchFilter': 'Filtro de búsqueda',
+  'lumen.requestService.https': 'Usar HTTPS',
+  'lumen.requestService.loading': 'Cargando la configuración de {name}…',
+  'lumen.requestService.loadingApprovals':
+    'Cargando las solicitudes de audiolibros…',
+  'lumen.requestService.loadingDashboard':
+    'Cargando el panel de adquisiciones…',
+  'lumen.requestService.noApprovals':
+    'No hay solicitudes de audiolibros pendientes de aprobación.',
+  'lumen.requestService.port': 'Puerto',
+  'lumen.requestService.readmeConnected':
+    'Conexión con ReadMeABook establecida.',
+  'lumen.requestService.readmeConnection': 'Conexión con ReadMeABook',
+  'lumen.requestService.removeSaved': 'Eliminar credencial guardada',
+  'lumen.requestService.retry': 'Reintentar',
+  'lumen.requestService.save': 'Guardar cambios',
+  'lumen.requestService.saveFailed':
+    'No se ha podido guardar la configuración de {name}.',
+  'lumen.requestService.saved': 'Se ha guardado la configuración de {name}.',
+  'lumen.requestService.savedKey': 'Clave guardada',
+  'lumen.requestService.secret.key': 'Clave de API',
+  'lumen.requestService.secret.token': 'Token de API',
+  'lumen.requestService.settingsLoadError':
+    'No se ha podido cargar la configuración de {name}',
+  'lumen.requestService.settingsWhat': 'la configuración de {name}',
+  'lumen.requestService.soulseekConnected':
+    'Conexión con slskdN {version} establecida.',
+  'lumen.requestService.soulseekConnection': 'Conexión con slskdN',
+  'lumen.requestService.soulseekHelp':
+    'Usa una clave de API de slskdN con permisos de lectura y escritura para las solicitudes de canciones. SongID requiere una clave de administrador.',
+  'lumen.requestService.test': 'Probar conexión',
+  'lumen.requestService.testFailed':
+    'No se ha podido probar la conexión con {name}.',
+  'lumen.requestService.title': 'Configuración de {name}',
+  'lumen.requestService.unavailable': 'no disponible',
+  'lumen.resetPassword.backToSignIn': 'Volver al inicio de sesión',
+  'lumen.resetPassword.confirmPassword': 'Confirmar contraseña',
+  'lumen.resetPassword.email': 'Correo electrónico',
+  'lumen.resetPassword.emailUnavailable':
+    'El correo de recuperación de contraseña no está disponible. Ponte en contacto con tu administrador.',
+  'lumen.resetPassword.newPassword': 'Nueva contraseña',
+  'lumen.resetPassword.passwordReset': 'Se ha restablecido tu contraseña.',
+  'lumen.resetPassword.passwordsMustMatch': 'Las contraseñas deben coincidir.',
+  'lumen.resetPassword.requestAction': 'Enviar enlace de recuperación',
+  'lumen.resetPassword.requestFailure':
+    'No se ha podido solicitar el enlace de restablecimiento. Inténtalo de nuevo.',
+  'lumen.resetPassword.requestNewLink': 'Solicitar un nuevo enlace',
+  'lumen.resetPassword.requested':
+    'Si esa dirección está asociada a una cuenta, recibirás un enlace para restablecer tu contraseña.',
+  'lumen.resetPassword.resetAction': 'Restablecer contraseña',
+  'lumen.resetPassword.resetFailure':
+    'No se ha podido restablecer tu contraseña. Inténtalo de nuevo o solicita un nuevo enlace.',
+  'lumen.resetPassword.title': 'Restablece tu contraseña',
+  'lumen.resetPassword.tooManyAttempts':
+    'Demasiados intentos. Espera un momento y vuelve a intentarlo.',
+  'lumen.savedConnectionHost.choose': 'Elige un servidor guardado',
+  'lumen.savedConnectionHost.label': 'Servidor de conexión guardado',
+  'lumen.search.bestMatch': 'Más relevante',
+  'lumen.search.bookSeries': 'Series de libros',
+  'lumen.search.browse': 'Explorar',
+  'lumen.search.clear': 'Borrar',
+  'lumen.search.clearFilters': 'Quitar filtros de Descubre',
+  'lumen.search.comingSoon': 'Próximamente',
+  'lumen.search.failed': 'Error en la búsqueda',
+  'lumen.search.heading': 'Buscar',
+  'lumen.search.inScope': 'En {scope}',
+  'lumen.search.nextPage': 'Página siguiente',
+  'lumen.search.noDiscoveryResults':
+    'Ningún título coincide con estos filtros de Descubre.',
+  'lumen.search.noMatches': 'No hay resultados para «{term}»',
+  'lumen.search.noScopeMatches': 'No hay resultados en {scope} para «{term}»',
+  'lumen.search.page': 'Página {page}',
+  'lumen.search.placeholder.allBooksManga': 'Películas, series, libros, manga…',
+  'lumen.search.placeholder.allBooksNarrators':
+    'Películas, series, libros, narradores…',
+  'lumen.search.placeholder.allVideo': 'Películas y series…',
+  'lumen.search.placeholder.allVideoComics': 'Películas, series, cómics…',
+  'lumen.search.placeholder.comics': 'Buscar cómics y manga…',
+  'lumen.search.placeholder.scope': 'Buscar en {scope}…',
+  'lumen.search.previousPage': 'Página anterior',
+  'lumen.search.providerFailed':
+    'Un proveedor de búsqueda no ha respondido. Inténtalo de nuevo.',
+  'lumen.search.recent': 'Búsquedas recientes',
+  'lumen.search.resultPages': 'Páginas de resultados de búsqueda',
+  'lumen.search.retry': 'Reintentar',
+  'lumen.search.scope.all': 'Todo',
+  'lumen.search.scope.audio': 'Audiolibros',
+  'lumen.search.scope.author': 'Autores',
+  'lumen.search.scope.comic': 'Cómics y manga',
+  'lumen.search.scope.ebook': 'Libros',
+  'lumen.search.scope.magazine': 'Revistas',
+  'lumen.search.scope.movie': 'Películas',
+  'lumen.search.scope.music': 'Música',
+  'lumen.search.scope.sports': 'Deportes',
+  'lumen.search.scope.tv': 'Series',
+  'lumen.search.searchEverything': 'Buscar en todo',
+  'lumen.search.searchIn': 'Buscar en',
+  'lumen.search.searching': 'Buscando…',
+  'lumen.search.section.albums': 'Álbumes',
+  'lumen.search.section.artists': 'Artistas',
+  'lumen.search.section.audiobooks': 'Audiolibros',
+  'lumen.search.section.authors': 'Autores',
+  'lumen.search.section.books': 'Libros',
+  'lumen.search.section.booksAndAudiobooks': 'Libros y audiolibros',
+  'lumen.search.section.collections': 'Colecciones',
+  'lumen.search.section.comicsManga': 'Cómics y manga',
+  'lumen.search.section.leagues': 'Ligas',
+  'lumen.search.section.magazines': 'Revistas',
+  'lumen.search.section.movies': 'Películas',
+  'lumen.search.section.people': 'Personas',
+  'lumen.search.section.series': 'Series',
+  'lumen.search.software': 'Software',
+  'lumen.search.sort.artist.asc': 'Artista (A–Z)',
+  'lumen.search.sort.artist.desc': 'Artista (Z–A)',
+  'lumen.search.sort.author.asc': 'Autor (A–Z)',
+  'lumen.search.sort.author.desc': 'Autor (Z–A)',
+  'lumen.search.sort.date.asc': 'Más antiguos primero',
+  'lumen.search.sort.date.desc': 'Más recientes primero',
+  'lumen.search.sort.director.asc': 'Director (A–Z)',
+  'lumen.search.sort.director.desc': 'Director (Z–A)',
+  'lumen.search.sort.publisher.asc': 'Editorial (A–Z)',
+  'lumen.search.sort.publisher.desc': 'Editorial (Z–A)',
+  'lumen.search.sort.rating.asc': 'Peor valorados primero',
+  'lumen.search.sort.rating.desc': 'Mejor valorados primero',
+  'lumen.search.sort.title.asc': 'Título (A–Z)',
+  'lumen.search.sort.title.desc': 'Título Z–A',
+  'lumen.search.sort.writer.asc': 'Guionista A–Z',
+  'lumen.search.sort.writer.desc': 'Guionista Z–A',
+  'lumen.search.sortGroup.artist': 'Artista',
+  'lumen.search.sortGroup.author': 'Autor',
+  'lumen.search.sortGroup.date': 'Fecha',
+  'lumen.search.sortGroup.director': 'Director',
+  'lumen.search.sortGroup.publisher': 'Editorial',
+  'lumen.search.sortGroup.rating': 'Valoración',
+  'lumen.search.sortGroup.title': 'Título',
+  'lumen.search.sortGroup.writer': 'Guionista',
+  'lumen.search.sortResults': 'Ordenar resultados',
+  'lumen.search.trending': 'Tendencias de esta semana',
+  'lumen.search.tryFewerWords':
+    'Prueba con menos palabras, con un autor o con un narrador.',
+  'lumen.search.viewAllSeries': 'Ver todos los resultados de series',
+  'lumen.servarr.addService': 'Añadir {service}',
+  'lumen.servarr.addTitle': 'Añadir servicio de {service}',
+  'lumen.servarr.all': 'Todo',
+  'lumen.servarr.anime': 'Anime',
+  'lumen.servarr.animeLanguageProfile': 'Perfil de idioma para anime',
+  'lumen.servarr.animeQualityProfile': 'Perfil de calidad para anime',
+  'lumen.servarr.animeRequestTags': 'Etiquetas de solicitudes de anime',
+  'lumen.servarr.animeRootFolder': 'Carpeta raíz para anime',
+  'lumen.servarr.animeSeriesType': 'Tipo de serie para anime',
+  'lumen.servarr.announced': 'Anunciado',
+  'lumen.servarr.audiobook': 'Audiolibro',
+  'lumen.servarr.automatic': 'Automático',
+  'lumen.servarr.backend': 'Backend',
+  'lumen.servarr.bindery': 'Bindery',
+  'lumen.servarr.binderyMappings':
+    'Correspondencias de usuarios de Bindery (JSON)',
+  'lumen.servarr.bookFormat': 'Formato del libro',
+  'lumen.servarr.bookorbitPassword': 'Contraseña de BookOrbit',
+  'lumen.servarr.bookorbitPasswordOrKey':
+    'Contraseña o clave de API de BookOrbit',
+  'lumen.servarr.bookorbitUsername': 'Nombre de usuario de BookOrbit',
+  'lumen.servarr.bookorbitUsernameOptional':
+    'Nombre de usuario de BookOrbit (déjalo en blanco si usas una clave de API)',
+  'lumen.servarr.bothFormats': 'Ambos formatos',
+  'lumen.servarr.cancel': 'Cancelar',
+  'lumen.servarr.chooseFolder': 'Elegir una carpeta',
+  'lumen.servarr.chooseMetadataProfile': 'Elegir un perfil de metadatos',
+  'lumen.servarr.chooseProfile': 'Elegir un perfil',
+  'lumen.servarr.configuredServices': 'Servicios configurados',
+  'lumen.servarr.confirmRemoval': 'Confirmar eliminación',
+  'lumen.servarr.connection.apiKey': 'Clave de API',
+  'lumen.servarr.connection.baseUrl': 'Ruta base',
+  'lumen.servarr.connection.externalUrl': 'URL externa',
+  'lumen.servarr.connection.hostname': 'Nombre de host',
+  'lumen.servarr.connection.name': 'Nombre del servicio',
+  'lumen.servarr.connection.port': 'Puerto',
+  'lumen.servarr.connectionVerified': 'Conexión con {service} verificada.',
+  'lumen.servarr.daily': 'Diario',
+  'lumen.servarr.default': 'Predeterminado',
+  'lumen.servarr.downloadQueueSize': 'Tamaño de la cola de descargas',
+  'lumen.servarr.ebook': 'Libro electrónico',
+  'lumen.servarr.editTitle': 'Editar {service}',
+  'lumen.servarr.enableLibraryScan': 'Activar el escaneo de la biblioteca',
+  'lumen.servarr.enableSeasonFolders': 'Activar las carpetas por temporada',
+  'lumen.servarr.excludeTagsFromSync': 'Excluir etiquetas de la sincronización',
+  'lumen.servarr.flag.is4k': 'Servidor 4K',
+  'lumen.servarr.flag.isDefault': 'Servidor predeterminado',
+  'lumen.servarr.flag.preventSearch': 'Omitir la búsqueda automática',
+  'lumen.servarr.flag.requestButtonAnimeOnly':
+    'Mostrar el botón de solicitud solo para anime',
+  'lumen.servarr.flag.syncEnabled': 'Sincronizar la biblioteca',
+  'lumen.servarr.flag.tagRequests': 'Etiquetar las solicitudes',
+  'lumen.servarr.flag.useSsl': 'Usar HTTPS',
+  'lumen.servarr.inCinemas': 'En cines',
+  'lumen.servarr.keepService': 'Conservar el servicio',
+  'lumen.servarr.latestSeason': 'Última temporada',
+  'lumen.servarr.lazyLibrarianApiKeyHelp':
+    'Usa una clave de API con permisos de escritura de LazyLibrarian, en Config → Interface.',
+  'lumen.servarr.loadingServices': 'Cargando servicios de {service}…',
+  'lumen.servarr.mappingHelp':
+    'Asocia los ID de usuario de SeerrNG con los de Bindery.',
+  'lumen.servarr.mappingInstructions':
+    'Introduce un objeto JSON con los ID de usuario de SeerrNG (números enteros positivos) como claves y los ID de usuario de Bindery como valores.',
+  'lumen.servarr.metadataDiagnosticFallback':
+    'No se ha podido ejecutar el diagnóstico de metadatos de libros. Inténtalo de nuevo.',
+  'lumen.servarr.metadataLanguage': 'Idioma de los metadatos',
+  'lumen.servarr.metadataProfile': 'Perfil de metadatos',
+  'lumen.servarr.metadataSource': 'Fuente de los metadatos: {source}',
+  'lumen.servarr.minimumAvailability': 'Disponibilidad mínima',
+  'lumen.servarr.monitorNewItems': 'Monitorizar nuevos elementos',
+  'lumen.servarr.noServices': 'No hay servicios de {service} configurados.',
+  'lumen.servarr.none': 'Ninguno',
+  'lumen.servarr.official': 'Oficial',
+  'lumen.servarr.provider.backissue': 'BackIssue',
+  'lumen.servarr.provider.kapowarr': 'Kapowarr',
+  'lumen.servarr.provider.lazylibrarian': 'LazyLibrarian',
+  'lumen.servarr.provider.mylar': 'Mylar',
+  'lumen.servarr.provider.readarr': 'Libros y audiolibros',
+  'lumen.servarr.provider.sportarr': 'Sportarr',
+  'lumen.servarr.providerLabel': 'Proveedor: {provider}',
+  'lumen.servarr.qualityProfile': 'Perfil de calidad',
+  'lumen.servarr.readarrBackend': 'ChaptarrNG o compatible con Readarr',
+  'lumen.servarr.released': 'Ya disponible',
+  'lumen.servarr.removeConfirmation':
+    '¿Quitar {service} como destino de las solicitudes?',
+  'lumen.servarr.removeFallback':
+    'No se ha podido eliminar el servicio {service}.',
+  'lumen.servarr.removeConfirmFailure':
+    'El servidor no ha confirmado que se haya eliminado el servicio {service}. Mantén este formulario abierto y vuelve a intentarlo.',
+  'lumen.servarr.removeService': 'Eliminar servicio',
+  'lumen.servarr.requestButtonLabel': 'Texto del botón de solicitud',
+  'lumen.servarr.requestTags': 'Etiquetas de las solicitudes',
+  'lumen.servarr.retry': 'Reintentar',
+  'lumen.servarr.rootFolder': 'Carpeta raíz',
+  'lumen.servarr.runMetadataDiagnostic': 'Ejecutar diagnóstico de metadatos',
+  'lumen.servarr.saveConfirmFailure':
+    'El servidor no ha confirmado que se haya guardado la configuración de {service}. Mantén este formulario abierto y vuelve a intentarlo.',
+  'lumen.servarr.saveFallback':
+    'No se ha podido guardar el servicio {service}.',
+  'lumen.servarr.saveService': 'Guardar {service}',
+  'lumen.servarr.savedKey': 'Clave guardada',
+  'lumen.servarr.searchOnApproval': 'Buscar al aprobar',
+  'lumen.servarr.seasonOrder': 'Orden de las temporadas',
+  'lumen.servarr.seriesLanguageProfile': 'Perfil de idioma de las series',
+  'lumen.servarr.seriesType': 'Tipo de serie',
+  'lumen.servarr.services': 'servicios de {service}',
+  'lumen.servarr.servicesLoadFailed':
+    'No se han podido cargar los servicios de {service}',
+  'lumen.servarr.servicesTitle': 'Servicios de {service}',
+  'lumen.servarr.standard': 'Estándar',
+  'lumen.servarr.standardRootFolder': 'Usar la carpeta raíz estándar',
+  'lumen.servarr.testFallback':
+    'No se ha podido probar {service}. Comprueba la dirección y la clave de API.',
+  'lumen.servarr.testService': 'Probar {service}',
+  'lumen.servarr.useDefault': 'Usar el valor predeterminado',
+  'lumen.shell.back': 'Volver',
+  'lumen.shell.backToDiscover': 'Volver a Descubre',
+  'lumen.shell.mediaServerSignInRequired':
+    'Cierra sesión en la sección Tú y vuelve a iniciarla con tu cuenta de Jellyfin o Emby para recuperar el acceso a la biblioteca y a la reproducción.',
+  'lumen.shell.nothingHere': 'Aquí no hay nada',
+  'lumen.shell.openFullSeerrNG': 'abrir SeerrNG completo',
+  'lumen.shell.openYou': 'Abrir «Tú»',
+  'lumen.shell.or': 'o',
+  'lumen.shell.pageMissing': 'Esta página no existe en Lumen.',
+  'lumen.shell.pageNotFound': 'Página no encontrada',
+  'lumen.shell.searchAll': 'Buscar películas, series, libros, narradores…',
+  'lumen.shell.searchAllWithComics': 'Buscar películas, series, libros, manga…',
+  'lumen.shell.searchAudio': 'Buscar audiolibros y narradores…',
+  'lumen.shell.searchBooks': 'Buscar libros y autores…',
+  'lumen.shell.searchComics': 'Buscar cómics y manga…',
+  'lumen.shell.searchMovies': 'Buscar películas…',
+  'lumen.shell.searchSeries': 'Buscar series…',
+  'lumen.shell.searchVideo': 'Buscar películas y series…',
+  'lumen.shell.searchVideoWithComics': 'Buscar películas, series, cómics…',
+  'lumen.software.apiKey': 'Clave de API',
+  'lumen.software.assignAll': 'Asignar todo a',
+  'lumen.software.baseUrl': 'Ruta base',
+  'lumen.software.catalog': 'Catálogo de emulación',
+  'lumen.software.catalogSource': 'Origen del catálogo',
+  'lumen.software.connection': 'Conexión',
+  'lumen.software.datReady':
+    'El catálogo DAT está listo para {count} sistemas.',
+  'lumen.software.discard': 'Descartar cambios',
+  'lumen.software.group': 'Grupo',
+  'lumen.software.hostname': 'Nombre de host',
+  'lumen.software.igdbReady': 'El catálogo de IGDB está listo.',
+  'lumen.software.loading': 'Cargando los ajustes de adquisición de software…',
+  'lumen.software.loadingMatches': 'Cargando las coincidencias de plataformas…',
+  'lumen.software.modern': 'Moderno',
+  'lumen.software.noAutomaticMatch': 'Sin coincidencia automática',
+  'lumen.software.operationFailed':
+    'Ha fallado la operación de adquisición de software.',
+  'lumen.software.platform': 'Plataforma',
+  'lumen.software.platformMatching': 'Correspondencia de plataformas con IGDB',
+  'lumen.software.port': 'Puerto',
+  'lumen.software.preview': 'Previsualizar coincidencias de plataformas',
+  'lumen.software.removeSaved': 'Eliminar clave guardada',
+  'lumen.software.removeSteamKey': 'Eliminar clave de Steam guardada',
+  'lumen.software.retro': 'Retro',
+  'lumen.software.save': 'Guardar cambios',
+  'lumen.software.saved':
+    'Se han guardado los ajustes de adquisición de software.',
+  'lumen.software.savedKey': 'Guardada',
+  'lumen.software.savedPlatformUnavailable':
+    'La plataforma guardada {id} no está disponible',
+  'lumen.software.settings': 'ajustes de adquisición de software',
+  'lumen.software.steamImport': 'Importar la biblioteca de Steam',
+  'lumen.software.steamKey': 'Clave de la API web de Steam',
+  'lumen.software.systems': 'sistemas compatibles',
+  'lumen.software.test': 'Probar',
+  'lumen.software.title': 'Adquisición de software',
+  'lumen.software.unassigned': 'Sin asignar',
+  'lumen.software.unmatchedDat':
+    'Entre los nombres de DAT sin correspondencia se incluyen {names}.',
+  'lumen.software.useHttpsFor': 'Usar HTTPS para',
+  'lumen.softwareHistory.confirmAction': 'Confirmar: {action}',
+  'lumen.softwareHistory.confirmAfterNoDownload':
+    'No se ha encontrado ninguna descarga — {action}',
+  'lumen.softwareHistory.confirmCancel':
+    '¿Cancelar esta solicitud de software?',
+  'lumen.softwareHistory.confirmDecline':
+    '¿Rechazar esta solicitud de software?',
+  'lumen.softwareHistory.confirmStopTracking':
+    '¿Eliminar esta solicitud y su historial de SeerrNG? La descarga continuará en el proveedor.',
+  'lumen.softwareHistory.confirmWithdraw':
+    '¿Retirar esta solicitud de software pendiente?',
+  'lumen.softwareHistory.keepOriginal': 'Conservar el original',
+  'lumen.softwareHistory.openPatchProject': 'Abrir el proyecto del parche',
+  'lumen.softwareHistory.openPatchVersion':
+    'Abrir la versión solicitada del parche',
+  'lumen.softwareHistory.replaceOriginal': 'Sustituir el original',
+  'lumen.softwareHistory.selectionAddons': 'Complementos seleccionados',
+  'lumen.softwareHistory.selectionEdition': 'Edición completa',
+  'lumen.softwareHistory.selectionManyAddons': '{count} complementos',
+  'lumen.softwareHistory.selectionOneAddon': '1 complemento',
+  'lumen.songIdentify.albums': 'Álbumes',
+  'lumen.songIdentify.availability':
+    'disponibilidad de la identificación de canciones',
+  'lumen.songIdentify.availabilityFailure':
+    'No se ha podido comprobar si la identificación de canciones está disponible.',
+  'lumen.songIdentify.availabilityTitle':
+    'La identificación de canciones no está disponible',
+  'lumen.songIdentify.exactMatch': 'Coincidencia exacta',
+  'lumen.songIdentify.failed': 'No se ha podido identificar la canción.',
+  'lumen.songIdentify.identify': 'Identificar',
+  'lumen.songIdentify.identifying': 'Identificando…',
+  'lumen.songIdentify.noMatches':
+    'No se han encontrado grabaciones que coincidan.',
+  'lumen.songIdentify.openAlbum': 'Abrir álbum',
+  'lumen.songIdentify.pollFailure':
+    'No se ha podido consultar el progreso de la identificación.',
+  'lumen.songIdentify.progressName': 'progreso de la identificación',
+  'lumen.songIdentify.progressTitle':
+    'No se ha podido cargar el progreso de la identificación',
+  'lumen.songIdentify.queuePosition': 'En cola (posición {position})',
+  'lumen.songIdentify.requestFailure': 'No se ha podido solicitar la pista.',
+  'lumen.songIdentify.requestTrack': 'Solicitar pista',
+  'lumen.songIdentify.requiresAccess':
+    'Para identificar canciones necesitas permiso para solicitar pistas.',
+  'lumen.songIdentify.requiresService':
+    'Para identificar canciones, un administrador debe conectar slskdN.',
+  'lumen.songIdentify.retry': 'Reintentar',
+  'lumen.songIdentify.sourceLabel': 'Enlace o descripción',
+  'lumen.songIdentify.startFailure': 'No se ha podido identificar la canción.',
+  'lumen.songIdentify.title': 'Identificar una canción',
+  'lumen.songIdentify.trackRequested': 'Pista solicitada',
+  'lumen.songIdentify.trackRequests': 'Solicitudes de pistas',
+  'lumen.songIdentify.tracks': 'Pistas',
+  'lumen.soon.all': 'Todo',
+  'lumen.soon.approvalRequested': 'Se ha solicitado la aprobación de {title}',
+  'lumen.soon.description':
+    'Solicítalo con antelación y se descargará el día del estreno.',
+  'lumen.soon.empty': 'No se han encontrado próximos estrenos.',
+  'lumen.soon.loading': 'Cargando próximos estrenos…',
+  'lumen.soon.media': 'Próximos estrenos',
+  'lumen.soon.movie': 'Película',
+  'lumen.soon.movieTitle': 'Películas',
+  'lumen.soon.movies': 'películas de próximo estreno',
+  'lumen.soon.request': 'Solicitar',
+  'lumen.soon.requestFailed': 'No se ha podido enviar la solicitud',
+  'lumen.soon.requested': 'Ya solicitado',
+  'lumen.soon.requestedMovie':
+    'Has solicitado {title}. Se descargará cuando se estrene.',
+  'lumen.soon.series': 'series de próximo estreno',
+  'lumen.soon.seriesTitle': 'Series',
+  'lumen.soon.showMore': 'Ver más {media}',
+  'lumen.soon.title': 'Próximamente',
+  'lumen.status.allInLibrary': 'Los {count} en la biblioteca',
+  'lumen.status.blocklisted': 'En la lista de bloqueo',
+  'lumen.status.complete': 'Completado',
+  'lumen.status.downloading': 'Descargando',
+  'lumen.status.downloadingPercent': 'Descargando: {percent}%',
+  'lumen.status.inLibrary': 'En la biblioteca',
+  'lumen.status.onServer': 'En {server}',
+  'lumen.status.ownedInLibrary': '{owned} de {total} en la biblioteca',
+  'lumen.status.partlyInLibrary': 'En parte en la biblioteca',
+  'lumen.status.partlyOnServer': 'En parte en {server}',
+  'lumen.status.queued': 'En cola',
+  'lumen.status.requested': 'Ya solicitado',
+  'lumen.status.processing': 'Procesando',
+  'lumen.status.shared': 'Disponible para otros usuarios',
+  'lumen.streamingFilter.apply': 'Aplicar filtro de streaming',
+  'lumen.streamingFilter.clear': 'Quitar filtro de streaming',
+  'lumen.streamingFilter.exclude': 'Excluir',
+  'lumen.streamingFilter.form': 'Filtro de servicios de streaming',
+  'lumen.streamingFilter.include': 'Incluir',
+  'lumen.streamingFilter.limit': 'Selecciona hasta 50 servicios.',
+  'lumen.streamingFilter.loading': 'Cargando servicios de streaming…',
+  'lumen.streamingFilter.match': 'Coincidencia de proveedores',
+  'lumen.streamingFilter.region': 'Región de streaming',
+  'lumen.streamingFilter.services': 'Servicios de streaming',
+  'lumen.streamingFilter.selectedCount': 'Seleccionados: {count}',
+  'lumen.streamingFilter.servicesLower': 'servicios de streaming',
+  'lumen.streamingPolicy.action': 'Acción sobre la solicitud',
+  'lumen.streamingPolicy.allowOverride': 'Permitir excepciones por usuario',
+  'lumen.streamingPolicy.approve': 'Aprobar',
+  'lumen.streamingPolicy.available': 'Disponible en sus suscripciones',
+  'lumen.streamingPolicy.confirmFailure':
+    'No se ha podido confirmar la política guardada para las solicitudes de streaming.',
+  'lumen.streamingPolicy.description':
+    'Aplica una acción según las suscripciones de streaming de quien hace la solicitud.',
+  'lumen.streamingPolicy.enabled':
+    'Activar la política de solicitudes de streaming',
+  'lumen.streamingPolicy.loading':
+    'Cargando la política de solicitudes de streaming…',
+  'lumen.streamingPolicy.pending': 'Requerir aprobación',
+  'lumen.streamingPolicy.reject': 'Rechazar',
+  'lumen.streamingPolicy.rejectionMessage': 'Mensaje de rechazo',
+  'lumen.streamingPolicy.save':
+    'Guardar la política de solicitudes de streaming',
+  'lumen.streamingPolicy.saveFailure':
+    'No se ha podido guardar la política de solicitudes de streaming.',
+  'lumen.streamingPolicy.saved':
+    'Se ha guardado la política de solicitudes de streaming.',
+  'lumen.streamingPolicy.title': 'Política de solicitudes de streaming',
+  'lumen.streamingPolicy.unavailable': 'No disponible en sus suscripciones',
+  'lumen.streamingPolicy.what': 'política de solicitudes de streaming',
+  'lumen.streamingPolicy.when': 'Cuando el título esté',
+  'lumen.studioFilter.empty': 'No hay estudios de producción que coincidan.',
+  'lumen.studioFilter.loading': 'Buscando estudios de producción…',
+  'lumen.studioFilter.next': 'Página siguiente de estudios',
+  'lumen.studioFilter.pages': 'Páginas de estudios',
+  'lumen.studioFilter.previous': 'Página anterior de estudios',
+  'lumen.studioFilter.results': 'Resultados de búsqueda de estudios',
+  'lumen.studioFilter.search': 'Buscar estudios',
+  'lumen.studioFilter.searchLabel': 'Buscar estudios de producción',
+  'lumen.studioFilter.what': 'estudios de producción',
+  'lumen.subjectTags.exclude': 'Excluir',
+  'lumen.subjectTags.include': 'Incluir',
+  'lumen.subjectTags.match': 'Coincidencia de etiquetas',
+  'lumen.subjectTags.removeExcluded':
+    'Quitar {name} de las etiquetas excluidas',
+  'lumen.subjectTags.removeIncluded':
+    'Quitar {name} de las etiquetas incluidas',
+  'lumen.subjectTags.search': 'Buscar etiquetas',
+  'lumen.subjectTags.searchLabel': 'Buscar etiquetas temáticas',
+  'lumen.subjectTags.selected': 'Etiquetas temáticas seleccionadas',
+  'lumen.swipeHistory.allCategories': 'Todas las categorías',
+  'lumen.swipeHistory.cancel': 'Cancelar',
+  'lumen.swipeHistory.category': 'Categoría del historial',
+  'lumen.swipeHistory.category.adult': 'Contenido para adultos',
+  'lumen.swipeHistory.category.apps': 'Aplicaciones',
+  'lumen.swipeHistory.category.audiobooks': 'Audiolibros',
+  'lumen.swipeHistory.category.books': 'Libros',
+  'lumen.swipeHistory.category.comics': 'Cómics',
+  'lumen.swipeHistory.category.games': 'Juegos',
+  'lumen.swipeHistory.category.magazines': 'Revistas',
+  'lumen.swipeHistory.category.movies': 'Películas',
+  'lumen.swipeHistory.category.music': 'Música',
+  'lumen.swipeHistory.category.retroGames': 'Juegos retro',
+  'lumen.swipeHistory.category.series': 'Series',
+  'lumen.swipeHistory.category.sports': 'Deportes',
+  'lumen.swipeHistory.clearHistory': 'Borrar historial',
+  'lumen.swipeHistory.clearedCount': 'Decisiones borradas: {count}.',
+  'lumen.swipeHistory.confirmClearAll':
+    '¿Quitar del historial los títulos descartados, vistos o leídos de todas las categorías?',
+  'lumen.swipeHistory.confirmClearCategory':
+    '¿Quitar del historial los títulos descartados, vistos o leídos de {category}?',
+  'lumen.swipeHistory.confirmClearHistory':
+    'Confirmar el borrado del historial',
+  'lumen.swipeHistory.empty': 'No hay decisiones en esta categoría.',
+  'lumen.swipeHistory.latestLimit': 'Se muestran las últimas 200 decisiones.',
+  'lumen.swipeHistory.loading': 'Cargando el historial de Deslizar…',
+  'lumen.swipeHistory.passed': 'Descartado',
+  'lumen.swipeHistory.requested': 'Solicitado',
+  'lumen.swipeHistory.restore': 'Restaurar',
+  'lumen.swipeHistory.restoreSuccess': 'Se ha restaurado {title}.',
+  'lumen.swipeHistory.restoreTitle': 'Restaurar {title}',
+  'lumen.swipeHistory.seenOrRead': 'Visto o leído',
+  'lumen.swipeHistory.title': 'Historial de Deslizar',
+  'lumen.swipeHistory.updateError':
+    'No se ha podido actualizar el historial de Deslizar.',
+  'lumen.swipeHistory.viewRequests': 'Ver solicitudes',
+  'lumen.swipeHistory.what': 'Historial de Deslizar',
+  'lumen.tmdbList.discover': 'Descubre',
+  'lumen.tmdbList.empty': 'No hay títulos en esta página.',
+  'lumen.tmdbList.invalidId': 'El ID de la lista de TMDB no es válido.',
+  'lumen.tmdbList.loadFailed': 'No se ha podido cargar la lista de TMDB',
+  'lumen.tmdbList.nextPage': 'Página siguiente',
+  'lumen.tmdbList.pageNumber': 'Página {page}',
+  'lumen.tmdbList.pages': 'Páginas de la lista de TMDB',
+  'lumen.tmdbList.previousPage': 'Página anterior',
+  'lumen.tmdbList.retry': 'Reintentar',
+  'lumen.tmdbList.title': 'Lista de TMDB',
+  'lumen.tmdbList.what': 'lista de TMDB',
+  'lumen.trackRequests.activeOnly': 'Solo activas',
+  'lumen.trackRequests.allRequests': 'Todas las solicitudes',
+  'lumen.trackRequests.approve': 'Aprobar',
+  'lumen.trackRequests.availability':
+    'disponibilidad de las canciones solicitadas',
+  'lumen.trackRequests.backToMusic': 'Volver a Música',
+  'lumen.trackRequests.cancelRequest': 'Cancelar solicitud',
+  'lumen.trackRequests.confirmTitle': '¿Confirmar {action}?',
+  'lumen.trackRequests.decline': 'Rechazar',
+  'lumen.trackRequests.empty':
+    'No hay solicitudes de canciones que coincidan con estos filtros.',
+  'lumen.trackRequests.goBack': 'Volver',
+  'lumen.trackRequests.identifySong': 'Identificar una canción',
+  'lumen.trackRequests.loadFailed':
+    'No se han podido cargar las solicitudes de canciones',
+  'lumen.trackRequests.loading': 'Cargando solicitudes de canciones…',
+  'lumen.trackRequests.myRequests': 'Mis solicitudes',
+  'lumen.trackRequests.nextPage': 'Página siguiente',
+  'lumen.trackRequests.pageNumber': 'Página {page}',
+  'lumen.trackRequests.pages': 'Páginas de solicitudes de canciones',
+  'lumen.trackRequests.previousPage': 'Página anterior',
+  'lumen.trackRequests.requestedBy': 'Solicitud de {name}',
+  'lumen.trackRequests.requests': 'solicitudes de canciones',
+  'lumen.trackRequests.retry': 'Reintentar',
+  'lumen.trackRequests.scope': 'Ámbito',
+  'lumen.trackRequests.searchCounts':
+    'Búsquedas: {searches} · Últimas coincidencias: {matches}',
+  'lumen.trackRequests.showAll': 'Mostrar todas',
+  'lumen.trackRequests.status': 'Estado',
+  'lumen.trackRequests.status.cancelled': 'Cancelada',
+  'lumen.trackRequests.status.completed': 'Descargada',
+  'lumen.trackRequests.status.declined': 'Rechazada',
+  'lumen.trackRequests.status.failed': 'Fallida',
+  'lumen.trackRequests.status.pending': 'Pendiente de aprobación',
+  'lumen.trackRequests.status.searching': 'Buscando',
+  'lumen.trackRequests.statusLoadFailed':
+    'No se pudo cargar el estado de la solicitud de pista',
+  'lumen.trackRequests.title': 'Solicitudes de pistas',
+  'lumen.trackRequests.unconfigured':
+    'Las solicitudes de pistas en Soulseek no estarán disponibles hasta que un administrador conecte slskdN.',
+  'lumen.trackRequests.updateFailed': 'No se pudo actualizar la solicitud.',
+  'lumen.trending.all': 'Todo',
+  'lumen.trending.daily': 'Diario',
+  'lumen.trending.loadError': 'No se pudieron cargar los títulos en tendencia',
+  'lumen.trending.loading': 'Cargando…',
+  'lumen.trending.media': 'Contenido en tendencia',
+  'lumen.trending.movies': 'Películas',
+  'lumen.trending.noTitles': 'No se han encontrado títulos en tendencia.',
+  'lumen.trending.series': 'Series',
+  'lumen.trending.showMore': 'Mostrar más títulos en tendencia',
+  'lumen.trending.timeWindow': 'Periodo de tendencias',
+  'lumen.trending.title': 'Tendencias',
+  'lumen.trending.weekly': 'Semanal',
+  'lumen.tunerr.channels': '{count} canales',
+  'lumen.tunerr.checking': 'Comprobando la integración con Sportarr…',
+  'lumen.tunerr.connect': 'Conectar fuentes de Sportarr',
+  'lumen.tunerr.connection': 'Conexión con Tunerr',
+  'lumen.tunerr.deckConnected': 'Deck conectado.',
+  'lumen.tunerr.deckUnavailable': 'Deck no disponible.',
+  'lumen.tunerr.disabled': 'Desactivado',
+  'lumen.tunerr.discard': 'Descartar cambios',
+  'lumen.tunerr.enable': 'Activar Tunerr',
+  'lumen.tunerr.enabled': 'Activado',
+  'lumen.tunerr.eventCount': '{matched} de {total}',
+  'lumen.tunerr.feedLink': 'Enlace de la fuente',
+  'lumen.tunerr.feedsSynced': 'Fuentes de Sportarr sincronizadas.',
+  'lumen.tunerr.field.baseUrl': 'URL base',
+  'lumen.tunerr.field.deckPort': 'Puerto de Deck',
+  'lumen.tunerr.field.guideHours': 'Intervalo de la guía (horas)',
+  'lumen.tunerr.field.guideUrl': 'URL de la guía XMLTV',
+  'lumen.tunerr.field.hostname': 'Nombre de host',
+  'lumen.tunerr.field.sportarrBaseUrl':
+    'URL de Tunerr accesible desde Sportarr',
+  'lumen.tunerr.field.tunerPort': 'Puerto del sintonizador',
+  'lumen.tunerr.field.username': 'Nombre de usuario de Deck',
+  'lumen.tunerr.guideConnected': 'Guía conectada.',
+  'lumen.tunerr.guideUnavailable': 'Guía no disponible.',
+  'lumen.tunerr.https': 'Usar HTTPS',
+  'lumen.tunerr.linked': 'Vinculado',
+  'lumen.tunerr.loading': 'Cargando los ajustes de Tunerr…',
+  'lumen.tunerr.matchedEvents': 'Eventos coincidentes',
+  'lumen.tunerr.missingFeatures':
+    'Entre las funciones no disponibles del deck se incluyen',
+  'lumen.tunerr.needsAttention': 'Requiere atención',
+  'lumen.tunerr.notConfigured': 'Sin configurar',
+  'lumen.tunerr.operationFailed': 'La operación de Tunerr ha fallado.',
+  'lumen.tunerr.password': 'Contraseña del deck',
+  'lumen.tunerr.programs': '{count} programas',
+  'lumen.tunerr.reachable': 'Accesible',
+  'lumen.tunerr.refresh': 'Actualizar estado',
+  'lumen.tunerr.removePassword': 'Eliminar contraseña guardada',
+  'lumen.tunerr.running': 'Activado',
+  'lumen.tunerr.save': 'Guardar cambios',
+  'lumen.tunerr.saved': 'Se han guardado los ajustes de Tunerr.',
+  'lumen.tunerr.savedPassword': 'Guardada',
+  'lumen.tunerr.settings': 'Ajustes de Tunerr',
+  'lumen.tunerr.sportarrFeeds': 'Fuentes de Sportarr',
+  'lumen.tunerr.sportsAutomation': 'Automatización de deportes',
+  'lumen.tunerr.stopped': 'Desactivado',
+  'lumen.tunerr.sync': 'Sincronizar fuentes de Sportarr',
+  'lumen.tunerr.test': 'Probar el deck y la guía',
+  'lumen.tunerr.title': 'Ajustes de Tunerr',
+  'lumen.tunerr.tunerSource': 'Fuente del sintonizador',
+  'lumen.tunerr.unavailable': 'No disponible',
+  'lumen.tunerr.unchecked': 'Sin comprobar',
+  'lumen.tunerr.unlinked': 'Sin vincular',
+  'lumen.tunerr.unreachable': 'Inaccesible',
+  'lumen.tunerr.xmltvGuide': 'Guía XMLTV',
+  'lumen.tv.allMissing': 'Todos los que faltan ({count})',
+  'lumen.tv.approved': 'Aprobado',
+  'lumen.tv.availableOthers': 'Disponible para otros usuarios',
+  'lumen.tv.blocklisted': 'Bloqueado',
+  'lumen.tv.cancel': 'Cancelar',
+  'lumen.tv.clear': 'Borrar',
+  'lumen.tv.collections.empty':
+    'Esta serie no pertenece a ninguna colección del catálogo.',
+  'lumen.tv.collections.loading': 'Cargando las colecciones de series…',
+  'lumen.tv.collections.title': 'Colecciones de series',
+  'lumen.tv.collections.what': 'colecciones de series',
+  'lumen.tv.entireSeries': 'Serie completa',
+  'lumen.tv.episode': 'episodio',
+  'lumen.tv.episodes': 'episodios',
+  'lumen.tv.episodesDuration': '{duration} episodios',
+  'lumen.tv.everythingMissingTicked':
+    'Se ha marcado todo lo que aún no tienes.',
+  'lumen.tv.fact.createdBy': 'Creada por',
+  'lumen.tv.fact.episodeLength': 'Duración del episodio',
+  'lumen.tv.fact.episodes': 'Episodios',
+  'lumen.tv.fact.firstAirDate': 'Fecha de estreno',
+  'lumen.tv.fact.genres': 'Géneros',
+  'lumen.tv.fact.lastAired': 'Última emisión',
+  'lumen.tv.fact.network': 'Cadena',
+  'lumen.tv.fact.nextEpisode': 'Próximo episodio',
+  'lumen.tv.fact.originalLanguage': 'Idioma original',
+  'lumen.tv.fact.productionCountries': 'Países de producción',
+  'lumen.tv.fact.seriesType': 'Tipo de serie',
+  'lumen.tv.fact.status': 'Estado',
+  'lumen.tv.fact.stillAiring': 'En emisión',
+  'lumen.tv.fact.streamingProviders': 'Plataformas de streaming',
+  'lumen.tv.franchise': 'Franquicia',
+  'lumen.tv.in4k': ' en 4K',
+  'lumen.tv.laterSeasonNote':
+    'Para solicitar temporadas posteriores, es posible que tengas que terminar de ver la temporada regular anterior en tu servidor multimedia vinculado.',
+  'lumen.tv.latestSeasonOnly': 'Solo la última temporada',
+  'lumen.tv.oneSeason': '{count} temporada',
+  'lumen.tv.pickSeasons': 'Elegir temporadas',
+  'lumen.tv.premieres': 'Se estrena el {date}',
+  'lumen.tv.recommendations': 'Recomendaciones',
+  'lumen.tv.relatedTitles': 'Títulos relacionados',
+  'lumen.tv.requestAnyway': 'Solicitar de todos modos',
+  'lumen.tv.requestApproval': 'Pedir aprobación',
+  'lumen.tv.requestEntireSeries': 'Solicitar la serie completa',
+  'lumen.tv.selectEntireSeries': 'Seleccionar la serie completa',
+  'lumen.tv.requestMissingSeasons': 'Solicitar {count} temporadas que faltan',
+  'lumen.tv.requestMoreSeasons': 'Solicitar {count} temporadas más',
+  'lumen.tv.requestSeason': 'Solicitar {count} temporada',
+  'lumen.tv.requestSeasons': 'Solicitar {count} temporadas',
+  'lumen.tv.requested': 'Ya solicitado',
+  'lumen.tv.requestedBy': 'a petición de {name}',
+  'lumen.tv.requestedOn': 'el {date}',
+  'lumen.tv.seasonCount': '{count} temporadas',
+  'lumen.tv.seasons': 'Temporadas',
+  'lumen.tv.mediaServerDetails': 'Servidor multimedia',
+  'lumen.tv.similar': 'Series similares',
+  'lumen.tv.specials': 'Especiales',
+  'lumen.tv.status.everySeasonOn': 'Todas las temporadas en {server}',
+  'lumen.tv.status.onServer': 'En {server}',
+  'lumen.tv.status.partlyOn': 'Disponible en parte en {server}',
+  'lumen.tv.status.partlyOnServer': 'Disponible en parte en {server}',
+  'lumen.tv.status.partlyRequestedOnServer':
+    'Disponible en parte en {server} · Solicitada',
+  'lumen.tv.status.seasonRequested': '1 temporada solicitada',
+  'lumen.tv.status.seasonsOn': '{have} de {total} temporadas en {server}',
+  'lumen.tv.status.seasonsRequested': '{count} temporadas solicitadas',
+  'lumen.tv.streamingPolicy': 'Política de solicitudes de streaming',
+  'lumen.tv.tba': 'Por anunciar',
+  'lumen.tv.tickSeasons': 'Marca las temporadas que quieras solicitar.',
+  'lumen.tv.untickSeasons': 'Desmarca las temporadas que no quieras solicitar.',
+  'lumen.tv.waitingApproval': 'Pendiente de aprobación',
+  'lumen.tv.waitingForApproval': 'Pendiente de aprobación',
+  'lumen.tv.watchOn': 'Ver en {server}',
+  'lumen.tv.wholeShowOnly':
+    'Este servidor solo admite solicitudes de series completas.',
+  'lumen.tv.wholeShowTicked': 'La serie completa está seleccionada.',
+  'lumen.tvEpisodeRequest.alreadyAvailable': 'Ya disponible o solicitado',
+  'lumen.tvEpisodeRequest.approvalAnyway': 'Pedir aprobación de todos modos',
+  'lumen.tvEpisodeRequest.clearSelection': 'Borrar selección',
+  'lumen.tvEpisodeRequest.close': 'Cerrar',
+  'lumen.tvEpisodeRequest.collapseAll': 'Contraer todo',
+  'lumen.tvEpisodeRequest.deselectAll':
+    'Desmarcar todos los episodios que se pueden solicitar',
+  'lumen.tvEpisodeRequest.deselectSeason':
+    'Desmarcar todos los episodios de {season} que se pueden solicitar',
+  'lumen.tvEpisodeRequest.empty': 'No se han encontrado episodios.',
+  'lumen.tvEpisodeRequest.episodeCount': '{count} episodios',
+  'lumen.tvEpisodeRequest.episodes': 'episodios',
+  'lumen.tvEpisodeRequest.expandAll': 'Expandir todo',
+  'lumen.tvEpisodeRequest.latestSeason': 'Última temporada',
+  'lumen.tvEpisodeRequest.loadFailure': 'No se han podido cargar los episodios',
+  'lumen.tvEpisodeRequest.loadFailureBody':
+    'No se han podido cargar los detalles de algunas temporadas.',
+  'lumen.tvEpisodeRequest.loadFailurePartialBody':
+    'Los detalles de algunas temporadas siguen sin estar disponibles. Se siguen mostrando los episodios de las temporadas que se han cargado. Vuelve a intentarlo para cargar los detalles que faltan.',
+  'lumen.tvEpisodeRequest.fullSeasonFallbackTitle':
+    'Solicitar temporadas completas sin detalles de los episodios',
+  'lumen.tvEpisodeRequest.fullSeasonFallbackHint':
+    'Selecciona una temporada para solicitarla entera. Vuelve a intentarlo arriba para seleccionar episodios sueltos.',
+  'lumen.tvEpisodeRequest.loading': 'Cargando episodios…',
+  'lumen.tvEpisodeRequest.open': 'Solicitar episodios',
+  'lumen.tvEpisodeRequest.requestAnyway': 'Solicitar de todos modos',
+  'lumen.tvEpisodeRequest.requestApproval': 'Pedir aprobación',
+  'lumen.tvEpisodeRequest.requesting': 'Enviando solicitud…',
+  'lumen.tvEpisodeRequest.season': 'Temporada',
+  'lumen.tvEpisodeRequest.seasonNumber': 'Temporada {number}',
+  'lumen.tvEpisodeRequest.seasonSelected': '{count} en la selección',
+  'lumen.tvEpisodeRequest.selectAll':
+    'Seleccionar todos los episodios que se pueden solicitar',
+  'lumen.tvEpisodeRequest.selectAllShort': 'Seleccionar todo',
+  'lumen.tvEpisodeRequest.selectLatestSeason':
+    'Seleccionar todos los episodios de la última temporada que se pueden solicitar',
+  'lumen.tvEpisodeRequest.selectSeason':
+    'Seleccionar todos los episodios que se pueden solicitar en {season}',
+  'lumen.tvEpisodeRequest.selected': 'Selección: {count}',
+  'lumen.tvEpisodeRequest.specials': 'Especiales',
+  'lumen.tvEpisodeRequest.submit': 'Solicitar la selección',
+  'lumen.tvEpisodeRequest.title': 'Solicitar episodios',
+  'lumen.tvEpisodeRequest.title4k': 'Solicitar episodios en 4K',
+  'lumen.tvRequests.episodeAhead.few': '{count} episodios por delante',
+  'lumen.tvRequests.episodeAhead.one': '{count} episodio por delante',
+  'lumen.tvRequests.episodeAhead.other': '{count} episodios por delante',
+  'lumen.tvRequests.episodeAhead.two': '{count} episodios por delante',
+  'lumen.tvRequests.episodeOption.few': '{count} episodios',
+  'lumen.tvRequests.episodeOption.one': '{count} episodio',
+  'lumen.tvRequests.episodeOption.other': '{count} episodios',
+  'lumen.tvRequests.episodeOption.two': '{count} episodios',
+  'lumen.tvRequests.cancel': 'Cancelar',
+  'lumen.tvRequests.loadingAccess': 'Cargando permisos para solicitar series…',
+  'lumen.videoCredits.backToDetails': 'Volver a la ficha',
+  'lumen.videoCredits.cast': 'Reparto',
+  'lumen.videoCredits.credits': 'Créditos',
+  'lumen.videoCredits.crew': 'Equipo',
+  'lumen.videoCredits.empty': 'No hay créditos disponibles.',
+  'lumen.videoCredits.invalid': 'El enlace a los créditos no es válido.',
+  'lumen.videoCredits.loading': 'Cargando créditos…',
+  'lumen.videoCredits.viewCast': 'Ver reparto',
+  'lumen.videoCredits.viewCrew': 'Ver equipo',
+  'lumen.videoCredits.what': 'créditos del título',
+  'lumen.watchSessions.active': 'Activa',
+  'lumen.watchSessions.activeSession': 'Sesión activa',
+  'lumen.watchSessions.backToSessions':
+    'Volver a las sesiones de visualización',
+  'lumen.watchSessions.cancel': 'Cancelar',
+  'lumen.watchSessions.cancelEditing': 'Cancelar edición',
+  'lumen.watchSessions.confirm': 'Confirmar',
+  'lumen.watchSessions.contributeWatchlist': 'Aportar mi lista de pendientes',
+  'lumen.watchSessions.copyInviteLink': 'Copiar enlace de invitación',
+  'lumen.watchSessions.copyLinkFromField':
+    'Copia el enlace de invitación del campo.',
+  'lumen.watchSessions.createInviteLink': 'Crear enlace de invitación',
+  'lumen.watchSessions.createSection': 'Crear una sesión',
+  'lumen.watchSessions.createSession': 'Crear sesión',
+  'lumen.watchSessions.draft': 'Borrador',
+  'lumen.watchSessions.editSettings': 'Editar ajustes de la sesión',
+  'lumen.watchSessions.endPrompt': '¿Quieres finalizar la sesión para todos?',
+  'lumen.watchSessions.endSession': 'Finalizar sesión',
+  'lumen.watchSessions.expires': 'Caduca el {date}',
+  'lumen.watchSessions.fromYear': 'Desde el año',
+  'lumen.watchSessions.genresCount': 'Géneros ({count} de 5)',
+  'lumen.watchSessions.genresLoadFailed':
+    'No se han podido cargar los géneros de películas',
+  'lumen.watchSessions.genresLoading': 'Cargando géneros de películas…',
+  'lumen.watchSessions.unknownGenre': 'Género {id}',
+  'lumen.watchSessions.groupMatches': 'Coincidencias del grupo',
+  'lumen.watchSessions.highestRated': 'Mejor valoradas',
+  'lumen.watchSessions.host': 'Anfitrión',
+  'lumen.watchSessions.invalidInvite':
+    'El enlace de invitación no es válido o ha caducado.',
+  'lumen.watchSessions.invitationId': 'Invitación {id}',
+  'lumen.watchSessions.invitations': 'Invitaciones',
+  'lumen.watchSessions.invitationsLoadFailed':
+    'No se han podido cargar las invitaciones',
+  'lumen.watchSessions.invitationsLoading': 'Cargando invitaciones…',
+  'lumen.watchSessions.inviteLink': 'Enlace de invitación',
+  'lumen.watchSessions.inviteLinkCopied': 'Enlace de invitación copiado.',
+  'lumen.watchSessions.inviteStatus.claimed': 'Canjeada',
+  'lumen.watchSessions.inviteStatus.expired': 'Caducada',
+  'lumen.watchSessions.inviteStatus.open': 'Disponible',
+  'lumen.watchSessions.inviteStatus.revoked': 'Revocada',
+  'lumen.watchSessions.inviteUpdateFailed':
+    'No se ha podido actualizar la invitación.',
+  'lumen.watchSessions.joinFailed':
+    'No has podido unirte a la sesión de visualización. Vuelve a abrir la invitación para intentarlo de nuevo.',
+  'lumen.watchSessions.joinTitle': 'Unirse a la sesión de visualización',
+  'lumen.watchSessions.joining': 'Uniéndote a la sesión de visualización…',
+  'lumen.watchSessions.leavePrompt':
+    '¿Quieres salir de esta sesión? Se eliminarán tus votos y la sala se cerrará si quedan menos de dos miembros.',
+  'lumen.watchSessions.leaveSession': 'Salir de la sesión',
+  'lumen.watchSessions.loadFailed':
+    'No se han podido cargar las sesiones de visualización',
+  'lumen.watchSessions.loadMoreMovies': 'Cargar más películas',
+  'lumen.watchSessions.loading': 'Cargando sesiones de visualización…',
+  'lumen.watchSessions.matchesLoadFailed':
+    'No se han podido cargar las coincidencias del grupo',
+  'lumen.watchSessions.matchesLoading': 'Cargando las coincidencias del grupo…',
+  'lumen.watchSessions.memberCount': '{count} miembros',
+  'lumen.watchSessions.minimumMembers':
+    'Deben unirse al menos dos personas antes de empezar.',
+  'lumen.watchSessions.minimumRating': 'Valoración mínima',
+  'lumen.watchSessions.mostPopular': 'Más populares',
+  'lumen.watchSessions.movieGenres': 'géneros de películas',
+  'lumen.watchSessions.movieRanking': 'Clasificación de películas',
+  'lumen.watchSessions.moviesLoadFailed':
+    'No se han podido cargar las películas de la sesión',
+  'lumen.watchSessions.moviesLoading': 'Cargando las películas de la sesión…',
+  'lumen.watchSessions.newestReleases': 'Estrenos más recientes',
+  'lumen.watchSessions.nextMatches': 'Siguientes coincidencias',
+  'lumen.watchSessions.noInvitations': 'No se ha creado ninguna invitación.',
+  'lumen.watchSessions.noMatches':
+    'No hay coincidencias del grupo en esta página.',
+  'lumen.watchSessions.noMoviesBatch': 'No quedan películas en este lote.',
+  'lumen.watchSessions.noVotes': 'Aún no has votado.',
+  'lumen.watchSessions.noneJoined':
+    'No te has unido a ninguna sesión de visualización.',
+  'lumen.watchSessions.open': 'Abrir',
+  'lumen.watchSessions.openMovie': 'Abrir película',
+  'lumen.watchSessions.openMovieTitle': 'Abrir {title}',
+  'lumen.watchSessions.openSession': 'Abrir {title}',
+  'lumen.watchSessions.owner': 'Propietario',
+  'lumen.watchSessions.pass': 'Pasar',
+  'lumen.watchSessions.passTitle': 'Pasar de {title}',
+  'lumen.watchSessions.passed': 'Omitida',
+  'lumen.watchSessions.previousMatches': 'Coincidencias anteriores',
+  'lumen.watchSessions.refreshMatches': 'Actualizar coincidencias',
+  'lumen.watchSessions.refreshRoom': 'Actualizar sala',
+  'lumen.watchSessions.remove': 'Quitar',
+  'lumen.watchSessions.removeMember': 'Quitar a {name}',
+  'lumen.watchSessions.removeMemberPrompt':
+    '¿Quieres quitar a {name} de esta sesión? La sala se cerrará si quedan menos de dos miembros.',
+  'lumen.watchSessions.retry': 'Reintentar',
+  'lumen.watchSessions.revoke': 'Revocar',
+  'lumen.watchSessions.revokeInvite': 'Revocar la invitación {id}',
+  'lumen.watchSessions.roomLoadFailed':
+    'No se ha podido cargar la sesión de visualización',
+  'lumen.watchSessions.roomLoading': 'Cargando la sesión de visualización…',
+  'lumen.watchSessions.saveFailed':
+    'No se ha podido guardar la sesión de visualización.',
+  'lumen.watchSessions.saveSettings': 'Guardar ajustes de la sesión',
+  'lumen.watchSessions.session': 'la sesión de visualización',
+  'lumen.watchSessions.sessionMovies': 'películas de la sesión',
+  'lumen.watchSessions.sessionSettings': 'Ajustes de la sesión',
+  'lumen.watchSessions.sessionTitle': 'Título de la sesión',
+  'lumen.watchSessions.sessions': 'sesiones de visualización',
+  'lumen.watchSessions.startSession': 'Iniciar sesión de visualización',
+  'lumen.watchSessions.title': 'Sesiones de visualización',
+  'lumen.watchSessions.toYear': 'Hasta el año',
+  'lumen.watchSessions.updateFailed':
+    'No se ha podido actualizar la sesión de visualización.',
+  'lumen.watchSessions.voteFailed': 'No se ha podido guardar tu voto.',
+  'lumen.watchSessions.voteOnMovies': 'Votar por películas',
+  'lumen.watchSessions.votes': 'tus votos',
+  'lumen.watchSessions.votesLoadFailed': 'No se han podido cargar tus votos',
+  'lumen.watchSessions.votesLoading': 'Cargando tus votos…',
+  'lumen.watchSessions.waitingToStart': 'Pendiente de empezar',
+  'lumen.watchSessions.wantForTitle': 'Quiero ver {title}',
+  'lumen.watchSessions.wantToWatch': 'Quiero ver',
+  'lumen.watchSessions.yourSessions': 'Tus sesiones',
+  'lumen.watchSessions.yourVotes': 'Tus votos',
+  'lumen.watchlist.actionAddTitle': 'Añadir {title} a tu lista de seguimiento',
+  'lumen.watchlist.actionAdded': 'Añadido a la lista de seguimiento',
+  'lumen.watchlist.actionCheckAndToggle':
+    'Comprobar si está en la lista y añadirlo o quitarlo',
+  'lumen.watchlist.actionConfirmFailure':
+    'No se ha podido confirmar el cambio en la lista de seguimiento.',
+  'lumen.watchlist.actionFailure':
+    'No se ha podido actualizar tu lista de seguimiento',
+  'lumen.watchlist.actionRemoveTitle':
+    'Quitar {title} de tu lista de seguimiento',
+  'lumen.watchlist.actionRemoved': 'Quitado de la lista de seguimiento',
+  'lumen.watchlist.actionUnavailable':
+    'La lista de seguimiento no está disponible para este título.',
+  'lumen.watchlist.addedOrder': 'Orden de incorporación',
+  'lumen.watchlist.allTypes': 'Todos los tipos',
+  'lumen.watchlist.alreadySaved': 'Ya está en la lista de seguimiento',
+  'lumen.watchlist.apply': 'Aplicar filtros',
+  'lumen.watchlist.backToUser': 'Volver al usuario',
+  'lumen.watchlist.books': 'Libros',
+  'lumen.watchlist.clear': 'Quitar filtros',
+  'lumen.watchlist.comics': 'Cómics',
+  'lumen.watchlist.discoverTitle': 'Lista de seguimiento de Descubre',
+  'lumen.watchlist.filters': 'Filtros de la lista de seguimiento',
+  'lumen.watchlist.filtersUnavailable':
+    'Esta lista reúne elementos de Plex y SeerrNG. Los filtros no están disponibles en esta vista.',
+  'lumen.watchlist.loading': 'Cargando {label}…',
+  'lumen.watchlist.magazines': 'Revistas',
+  'lumen.watchlist.mediaType': 'Tipo de contenido',
+  'lumen.watchlist.movies': 'Películas',
+  'lumen.watchlist.music': 'Música',
+  'lumen.watchlist.next': 'Página siguiente',
+  'lumen.watchlist.noTitles': 'No hay títulos en esta página.',
+  'lumen.watchlist.empty': 'Tu lista de seguimiento está vacía.',
+  'lumen.watchlist.page': 'Página {page}',
+  'lumen.watchlist.pages': 'Páginas de la lista de seguimiento',
+  'lumen.watchlist.personalTitle': 'Lista de seguimiento personal',
+  'lumen.watchlist.previous': 'Página anterior',
+  'lumen.watchlist.recentlyAdded': 'Añadidos recientemente',
+  'lumen.watchlist.remove': 'Quitar',
+  'lumen.watchlist.removeFailure': 'No se ha podido quitar este título',
+  'lumen.watchlist.removeTitle': 'Quitar {title} de la lista de seguimiento',
+  'lumen.watchlist.removing': 'Quitando…',
+  'lumen.watchlist.search': 'Buscar títulos',
+  'lumen.watchlist.searchPlaceholder': 'Buscar títulos…',
+  'lumen.watchlist.series': 'Series',
+  'lumen.watchlist.sortBy': 'Ordenar por',
+  'lumen.watchlist.title': 'Lista de seguimiento',
+  'lumen.watchlist.titleAZ': 'Título (de la A a la Z)',
+  'lumen.watchlist.titleFallback': 'título',
+  'lumen.watchlist.titleZA': 'Título (de la Z a la A)',
+  'lumen.watchlist.unavailable':
+    'Esta lista de seguimiento no está disponible.',
+  'lumen.watchlist.userTitle': 'Lista de seguimiento del usuario',
+  'lumen.requests.filters.requester': 'Solicitante',
+  'lumen.requests.filters.previousUsers': 'Usuarios anteriores',
+  'lumen.requests.filters.moreUsers': 'Más usuarios',
+  'lumen.requests.filters.retryUsers': 'Volver a cargar los usuarios',
+  'lumen.requests.filters.booksAndAudiobooks': 'Libros y audiolibros',
+  'lumen.requests.filters.allFormats': 'Todos los formatos',
+  'lumen.requests.filters.audiobook': 'Audiolibro',
+  'lumen.requests.filters.dateAdded': 'Fecha de incorporación',
+  'lumen.requests.sort.priority': 'Prioridad de la solicitud',
+  'lumen.requests.sort.newest': 'Más recientes primero',
+  'lumen.requests.sort.oldest': 'Más antiguas primero',
+  'lumen.requests.sort.updated': 'Actualizadas recientemente',
+  'lumen.requests.sort.titleAscending': 'Título (A–Z)',
+  'lumen.requests.sort.titleDescending': 'Título (Z–A)',
+  'lumen.requests.page.title': 'Solicitudes',
+  'lumen.requests.page.bookSeries': 'Solicitudes de series de libros',
+  'lumen.requests.page.softwareSubtitle':
+    'Tus solicitudes de software y juegos, de la más reciente a la más antigua.',
+  'lumen.requests.page.softwareEveryoneSubtitle':
+    'Solicitudes de software y juegos de todos los usuarios, con las más recientes primero.',
+  'lumen.requests.page.selectedOrderSubtitle':
+    'Solicitudes de todos los usuarios en el orden seleccionado.',
+  'lumen.requests.page.prioritySubtitle':
+    'Solicitudes de todos los usuarios: primero las que están en espera, luego las que se están descargando y, por último, las más recientes.',
+  'lumen.requests.page.everyoneSubtitle':
+    'Solicitudes de todos los usuarios, con las más recientes primero.',
+  'lumen.requests.page.ownSubtitle':
+    'Todo lo que has solicitado, con lo más reciente primero.',
+  'lumen.requests.page.refreshing': 'Actualizando…',
+  'lumen.requests.page.releaseToRefresh': 'Suelta para actualizar',
+  'lumen.requests.page.pullToRefresh': 'Desliza hacia abajo para actualizar',
+  'lumen.requests.page.show': 'Mostrar',
+  'lumen.requests.page.active': 'Activas',
+  'lumen.requests.page.ready': 'Listas',
+  'lumen.requests.page.all': 'Todas',
+  'lumen.requests.page.everyone': 'Todos',
+  'lumen.requests.page.mySoftware': 'Mi software',
+  'lumen.requests.page.loadingEveryone':
+    'Cargando las solicitudes de todos los usuarios…',
+  'lumen.requests.page.loadingOwn': 'Cargando tus solicitudes…',
+  'lumen.requests.page.loadFailed': 'No se han podido cargar las solicitudes',
+  'lumen.requests.page.loadEveryoneFailed':
+    'Vuelve a intentarlo para consultar el historial de solicitudes de todos los usuarios.',
+  'lumen.requests.page.loadOwnFailed':
+    'Vuelve a intentarlo para consultar tu historial de solicitudes.',
+  'lumen.requests.page.retry': 'Reintentar',
+  'lumen.requests.page.loadingMore': 'Cargando…',
+  'lumen.requests.page.showMore': 'Mostrar más',
+  'lumen.requests.page.whichRequests': 'Qué solicitudes mostrar',
+  'lumen.requests.page.softwareFilters': 'Filtros de solicitudes de software',
+  'lumen.requests.page.category': 'Categoría',
+  'lumen.requests.page.status': 'Estado',
+  'lumen.requests.page.noRequestsYet': 'Aún no hay solicitudes',
+  'lumen.requests.page.nothingHere': 'No hay nada aquí',
+  'lumen.requests.page.nobodyRequested': 'Nadie ha solicitado nada.',
+  'lumen.requests.page.noFilterMatches':
+    'Ahora mismo no hay solicitudes que coincidan con este filtro.',
+  'lumen.requests.page.nothingReady': 'Aún no hay solicitudes listas',
+  'lumen.requests.page.noActiveRequests': 'No hay solicitudes activas',
+  'lumen.requests.page.findSomething': 'Encuentra algo en',
+  'lumen.requests.page.discover': 'Descubre',
+  'lumen.requests.page.period': '.',
+  'lumen.requests.filter.all': 'Todas',
+  'lumen.requests.filter.pending': 'En espera',
+  'lumen.requests.filter.processing': 'Descargando',
+  'lumen.requests.filter.incomplete': 'Incompletas',
+  'lumen.requests.filter.attention': 'Requieren atención',
+  'lumen.requests.filter.unavailable': 'No disponible',
+  'lumen.requests.filter.failed': 'Fallidas',
+  'lumen.requests.filter.completed': 'Completadas',
+  'lumen.requests.filter.available': 'Disponible',
+  'lumen.requests.filter.software': 'Software',
+  'lumen.requests.actions.history': 'Historial',
+  'lumen.requests.actions.cancel': 'Cancelar',
+  'lumen.requests.actions.cancelTitle': '¿Cancelar esta solicitud?',
+  'lumen.requests.actions.cancelBody':
+    'No se descargará {title}. Puedes volver a solicitarlo más adelante.',
+  'lumen.requests.actions.confirmCancel': 'Cancelar solicitud',
+  'lumen.requests.actions.keep': 'Mantener solicitud',
+  'lumen.requests.actions.declineTitle': '¿Rechazar esta solicitud?',
+  'lumen.requests.actions.declineBody':
+    'No se descargará {title} y la persona que lo solicitó verá que se ha rechazado su solicitud.',
+  'lumen.requests.actions.confirmDecline': 'Rechazar solicitud',
+  'lumen.requests.actions.removeRequestTitle': '¿Eliminar {title}?',
+  'lumen.requests.actions.removeRequestBody':
+    'Se eliminará definitivamente la solicitud de {title}. Esta acción no se puede deshacer.',
+  'lumen.requests.actions.confirmRemoveRequest': 'Eliminar solicitud',
+  'lumen.requests.actions.removeMediaTitle': '¿Eliminar {title} del servicio?',
+  'lumen.requests.actions.removeMediaBody':
+    'Se eliminará la copia de {title} que gestiona el servicio. La solicitud y su historial se conservarán en SeerrNG.',
+  'lumen.requests.actions.confirmRemoveMedia': 'Eliminar del servicio',
+  'lumen.requests.actions.approvedToast': 'Solicitud aprobada',
+  'lumen.requests.actions.declinedToast': 'Solicitud rechazada',
+  'lumen.requests.actions.retriedToast': 'Solicitud reenviada',
+  'lumen.requests.actions.removedToast': 'Solicitud eliminada',
+  'lumen.requests.actions.cancelledToast': 'Solicitud cancelada',
+  'lumen.requests.actions.updateFailed':
+    'No se ha podido actualizar la solicitud',
+  'lumen.requests.actions.cancelFailed': 'No se ha podido cancelar',
+  'lumen.status.waitingApproval': 'Pendiente de aprobación',
+  'lumen.status.approved': 'Aprobada',
+  'lumen.status.searching': 'Buscando',
+  'lumen.status.importing': 'Importando',
+  'lumen.status.checkingLibrary': 'Comprobando la biblioteca',
+  'lumen.status.couldntGet': 'No se ha podido conseguir',
+  'lumen.status.declined': 'Rechazada',
+  'lumen.status.cancelled': 'Cancelada',
+  'lumen.status.unavailable': 'No disponible',
+  'lumen.status.statusUnavailable': 'Estado no disponible',
+  'lumen.status.differentEdition': 'Hay otra edición en la biblioteca',
+  'lumen.status.on4kServer': '4K en {server}',
+  'lumen.status.overQuota': 'Cuota superada',
+  'lumen.requests.row.autoQueued': 'En cola automáticamente',
+  'lumen.requests.row.differentEditionDetail':
+    'Tienes este libro en tu biblioteca, pero en una edición distinta de la solicitada.',
+  'lumen.requests.row.episodeQueueAhead':
+    'Cola de episodios · {count} por delante',
+  'lumen.requests.row.etaAlmostDone': 'Casi listo',
+  'lumen.requests.row.etaHours': 'Queda alrededor de {count} h',
+  'lumen.requests.row.etaHoursPlural': 'Quedan unas {count} h',
+  'lumen.requests.row.etaMinutes': 'Quedan unos {count} min',
+  'lumen.requests.row.newEpisodesAsTheyAir':
+    'Los episodios nuevos se añaden a medida que se emiten',
+  'lumen.requests.row.fewEpisodesMissing': 'Faltan algunos episodios',
+  'lumen.requests.row.season': 'Temporada {seasons}',
+  'lumen.requests.row.seasons': 'Temporadas {seasons}',
+  'lumen.requests.row.seasonsNotFound': 'Aún no se han encontrado: {seasons}',
+  'lumen.requests.row.seasonNotFound': 'Aún no se ha encontrado: {seasons}',
+  'lumen.requests.invalidLink': 'Este enlace de solicitud no es válido.',
+  'lumen.collectionRequest.chooseDestination':
+    'Elige el destino de la solicitud',
+  'lumen.collectionRequest.clearSelection': 'Borrar selección',
+  'lumen.collectionRequest.close': 'Cerrar',
+  'lumen.collectionRequest.eligibility.alreadyRequested': 'Ya solicitada',
+  'lumen.collectionRequest.eligibility.blocklisted': 'En la lista de bloqueo',
+  'lumen.collectionRequest.eligibility.inLibrary': 'En la biblioteca',
+  'lumen.collectionRequest.eligibility.unavailable': 'No disponible',
+  'lumen.collectionRequest.noFilterMatches':
+    'No hay películas que coincidan con estos filtros.',
+  'lumen.collectionRequest.noLongerInCollection':
+    'Ya no está en esta colección',
+  'lumen.collectionRequest.quality': 'Calidad',
+  'lumen.collectionRequest.requestAnyway': 'Solicitar de todos modos ({count})',
+  'lumen.collectionRequest.requestRejected': 'Solicitud rechazada',
+  'lumen.collectionRequest.requestSelected':
+    'Solicitar seleccionadas ({count})',
+  'lumen.collectionRequest.requestSubmitted': 'Solicitud enviada',
+  'lumen.collectionRequest.resultReview':
+    'Revisa los resultados de cada solicitud y la colección actualizada antes de volver a intentarlo.',
+  'lumen.collectionRequest.resultSummary':
+    'Solicitudes enviadas: {accepted} de {total}.',
+  'lumen.collectionRequest.resultUnconfirmed': 'Resultado sin confirmar',
+  'lumen.collectionRequest.selectEligibleMovies':
+    'Seleccionar películas que se pueden solicitar',
+  'lumen.collectionRequest.submitting': 'Enviando solicitudes…',
+  'lumen.collectionRequest.title': 'Solicitar colección',
+  'lumen.collectionRequest.verifyFailure':
+    'No se ha podido verificar la colección. Vuelve a intentarlo antes de enviar la solicitud.',
+  'lumen.videoCollectionFilters.any': 'Cualquiera',
+  'lumen.videoCollectionFilters.before1970': 'Antes de 1970',
+  'lumen.videoCollectionFilters.canceled': 'Cancelada',
+  'lumen.videoCollectionFilters.clear': 'Borrar filtros',
+  'lumen.videoCollectionFilters.ended': 'Finalizada',
+  'lumen.videoCollectionFilters.genre': 'Género',
+  'lumen.videoCollectionFilters.group': 'Filtros de la colección',
+  'lumen.videoCollectionFilters.inProduction': 'En producción',
+  'lumen.videoCollectionFilters.language': 'Idioma',
+  'lumen.videoCollectionFilters.minimumRating': 'Puntuación mínima',
+  'lumen.videoCollectionFilters.pilot': 'Piloto',
+  'lumen.videoCollectionFilters.planned': 'Prevista',
+  'lumen.videoCollectionFilters.releaseYear': 'Año de estreno',
+  'lumen.videoCollectionFilters.returning': 'Renovada',
+  'lumen.videoCollectionFilters.seriesStatus': 'Estado de la serie',
+  'lumen.collectionRequest.streamingPolicyBlocked':
+    'Disponible en tu servicio de streaming.',
+  'lumen.collectionQueue.title': 'Poner colección en cola',
+  'lumen.collectionQueue.description':
+    'Solicita películas por orden de estreno a medida que las ves, con tus ajustes habituales de solicitud. Las películas ya solicitadas cuentan para el cupo de películas por adelantado.',
+  'lumen.collectionQueue.quality': 'Calidad',
+  'lumen.collectionQueue.existing4k': '4K (cola existente)',
+  'lumen.collectionQueue.moviesAhead': 'Películas por adelantado',
+  'lumen.collectionQueue.oneMovie': '1 película',
+  'lumen.collectionQueue.twoMovies': '2 películas',
+  'lumen.collectionQueue.loading': 'Cargando la cola de la colección…',
+  'lumen.collectionQueue.refreshFailure':
+    'No se ha podido actualizar el estado de la cola. Reintentando…',
+  'lumen.collectionQueue.confirmFailure':
+    'No se ha podido confirmar el cambio. Comprueba la cola antes de volver a intentarlo.',
+  'lumen.collectionQueue.status.active': 'Cola activa',
+  'lumen.collectionQueue.status.waiting': 'En espera',
+  'lumen.collectionQueue.status.completed': 'Todas las películas en cola',
+  'lumen.collectionQueue.status.stopped': 'Cola detenida',
+  'lumen.collectionQueue.progress':
+    '{watched} vistas · {requested} solicitadas por esta cola · {total} en total',
+  'lumen.collectionQueue.reason.playback-unlinked':
+    'Vincula tu cuenta de Plex, Jellyfin o Emby para continuar.',
+  'lumen.collectionQueue.reason.request-policy':
+    'Revisa los permisos de solicitud, los cupos, las entradas de Bloqueo o los ajustes del servicio. Las solicitudes pendientes siguen necesitando aprobación.',
+  'lumen.collectionQueue.reason.provider-unavailable':
+    'El historial de reproducción no está disponible. SeerrNG volverá a intentarlo automáticamente.',
+  'lumen.collectionQueue.reason.request-cancelled':
+    'Falta una solicitud anterior o se ha interrumpido. Reinicia la cola para volver a solicitar las películas que faltan.',
+  'lumen.collectionQueue.accessRequired':
+    'Para iniciar una cola, necesitas permiso para solicitar películas y una calidad activada.',
+  'lumen.collectionQueue.stopExplanation':
+    'Si detienes la cola, no se harán más solicitudes. Se conservarán las solicitudes existentes y los archivos descargados.',
+  'lumen.collectionQueue.start': 'Iniciar cola',
+  'lumen.collectionQueue.stop': 'Detener cola',
+  'lumen.collectionQueue.restart': 'Reiniciar cola',
+  'lumen.collectionQueue.close': 'Cerrar',
+  'lumen.collectionPlayback.chooseDevice': 'Elegir…',
+  'lumen.collectionPlayback.close': 'Cerrar',
+  'lumen.collectionPlayback.createPlaylist': 'Crear lista de reproducción',
+  'lumen.collectionPlayback.device': 'Dispositivo',
+  'lumen.collectionPlayback.deviceFailure':
+    'No se ha podido confirmar la reproducción. Comprueba el dispositivo seleccionado.',
+  'lumen.collectionPlayback.devices': 'Dispositivos de reproducción',
+  'lumen.collectionPlayback.devicesFailure':
+    'No se han podido cargar los dispositivos de reproducción',
+  'lumen.collectionPlayback.loadingDevices':
+    'Cargando dispositivos de reproducción…',
+  'lumen.collectionPlayback.noDevices':
+    'No hay dispositivos activos y autorizados disponibles.',
+  'lumen.collectionPlayback.openPlaylist': 'Abrir lista de reproducción',
+  'lumen.collectionPlayback.playOnDevice': 'Reproducir en el dispositivo',
+  'lumen.collectionPlayback.playableMovies':
+    'Películas que se pueden reproducir',
+  'lumen.collectionPlayback.playbackDevice': 'Dispositivo de reproducción',
+  'lumen.collectionPlayback.playbackQuality': 'Calidad de reproducción',
+  'lumen.collectionPlayback.playlistFailure':
+    'No se ha podido abrir una lista de reproducción para esta selección.',
+  'lumen.collectionPlayback.playlistWarning':
+    'Al crear una lista de reproducción, se sustituye la lista «Selección actual» del servidor multimedia.',
+  'lumen.collectionPlayback.quality': 'Calidad',
+  'lumen.collectionPlayback.retry': 'Reintentar',
+  'lumen.collectionPlayback.selectionLimit':
+    'Selecciona un máximo de 1000 películas.',
+  'lumen.collectionPlayback.startedOn':
+    'Se ha iniciado la reproducción en {device}.',
+  'lumen.collectionPlayback.title': 'Reproducir colección',
+  'lumen.requests.episodeQueue.retry': 'Reintentar la cola de episodios',
+  'lumen.requests.episodeQueue.identity':
+    'La cola de episodios requiere una coincidencia en TVDB.',
+  'lumen.requests.episodeQueue.start':
+    'Elige un episodio para iniciar la cola de episodios. La cola avanza al reproducir episodios en una cuenta vinculada de Plex, Jellyfin o Emby.',
+  'lumen.requests.episodeQueue.season': 'Temporada inicial',
+  'lumen.requests.episodeQueue.empty':
+    'No hay episodios que se puedan solicitar en esta temporada.',
+  'lumen.requests.episodeQueue.episode': 'Episodio inicial',
+  'lumen.requests.episodeQueue.choose': 'Elegir episodio',
+  'lumen.requests.episodeQueue.defaultOption':
+    'Valor predeterminado de la cuenta ({count})',
+  'lumen.requests.episodeQueue.cancel': 'Cancelar',
+  'lumen.requests.episodeQueue.saveFailure':
+    'No se ha podido confirmar el cambio en la cola de episodios. Comprueba la solicitud antes de volver a intentarlo.',
+  'lumen.requests.episodeQueue.title': 'Cola de episodios',
+  'lumen.requests.episodeQueue.saved': 'Se ha guardado la cola de episodios.',
+  'lumen.requests.episodeQueue.pendingHelp':
+    'Si la solicitud está pendiente, elige un episodio inicial antes de que se apruebe.',
+  'lumen.requests.episodeQueue.loading':
+    'Cargando el valor predeterminado de la cuenta…',
+  'lumen.requests.episodeQueue.off': 'Desactivada',
+  'lumen.requests.episodeQueue.description':
+    'La longitud de la cola determina cuántos episodios siguientes se mantienen solicitados a medida que avanza la reproducción. Las solicitudes y descargas existentes se mantienen.',
+  'lumen.requests.episodeQueue.length': 'Longitud de la cola',
+  'lumen.requests.episodeQueue.save': 'Guardar cola de episodios',
+  'lumen.requests.episodeQueue.conflict':
+    'Esta solicitud ya no admite ese ajuste de la cola. Vuelve a cargar la solicitud e inténtalo de nuevo.',
+  'lumen.requests.episodeQueue.accountDefault':
+    'el valor predeterminado de la cuenta',
+  'lumen.requests.episodeQueue.oneEpisode': '1 episodio',
+  'lumen.requests.episodeQueue.multipleEpisodes': '{count} episodios',
+  'lumen.games.catalogTitle': 'Juegos',
+  'lumen.games.pcRequestHint':
+    'Juegos de PC. Elige el sistema al solicitarlos.',
+  'lumen.games.consoleRequestHint':
+    'Elige la consola al solicitar el juego y lo recibirás listo para tu emulador.',
+  'lumen.games.translationsAndHacks': 'Traducciones y hacks',
+  'lumen.games.platformGroup': 'Plataforma',
+  'lumen.games.searchPc': 'Buscar juegos de PC…',
+  'lumen.games.searchRetro': 'Buscar juegos retro…',
+  'lumen.games.searchConsole': 'Buscar juegos de consola…',
+  'lumen.games.catalogueUnavailable':
+    'No ha respondido ningún catálogo de juegos.',
+  'lumen.games.catalogueWhat': 'juegos',
+  'lumen.games.availabilityUnknown': 'Disponibilidad desconocida',
+  'lumen.games.ownedInQuestarr': 'En tu biblioteca de QuestarrNG',
+  'lumen.games.tracked': 'En seguimiento',
+  'lumen.games.noGamesFound': 'No se han encontrado juegos',
+  'lumen.games.tryFullTitle': 'Prueba con el título completo del juego.',
+  'lumen.games.systemLabel': 'Sistema',
+  'lumen.games.buildLabel': 'Compilación',
+  'lumen.games.consoleLabel': 'Consola',
+  'lumen.games.chooseOption': 'Elegir…',
+  'lumen.games.chooseConsole': 'Elige una consola',
+  'lumen.games.noRetroConsole':
+    'Este juego no figura en el catálogo de ninguna consola retro compatible con este servidor.',
+  'lumen.games.noModernConsole':
+    'Este juego no figura en el catálogo de ninguna consola moderna compatible con este servidor.',
+  'lumen.games.requestAction': 'Solicitar',
+  'lumen.games.translationsForGame': 'Traducciones y hacks para este juego',
+  'lumen.games.waitingApproval': 'Pendiente de aprobación',
+  'lumen.games.requestedTitle': 'Has solicitado {title}',
+  'lumen.games.quotaReached':
+    'Has alcanzado el límite de solicitudes de juegos.',
+  'lumen.games.softwareQuota': 'cuota de solicitudes de software',
+  'lumen.games.softwareQuotaLoadFailure':
+    'No se han podido cargar los límites de solicitudes de software.',
+  'lumen.games.softwareQuotaReached':
+    'Has alcanzado el límite de solicitudes de software.',
+  'lumen.games.softwareQuotaRemaining':
+    'Te quedan {remaining} de {limit} solicitudes de software.',
+  'lumen.games.recheckQuota': 'Volver a comprobar la cuota',
+  'lumen.games.gameWhat': 'este juego',
+  'lumen.sports.followed': 'Siguiendo',
+  'lumen.sports.catalogTitle': 'Deportes',
+  'lumen.sports.catalogHint':
+    'Busca una liga o competición y síguela. Los eventos se graban en directo.',
+  'lumen.sports.searchPlaceholder': 'Buscar ligas: Premier League, NFL, F1…',
+  'lumen.sports.teamFollows': 'Equipos seguidos y grabaciones',
+  'lumen.sports.catalogWhat': 'deportes',
+  'lumen.sports.searchLeague': 'Busca una liga',
+  'lumen.sports.trySearch': 'Prueba con un deporte, una liga o un país.',
+  'lumen.sports.noLeagues': 'No se han encontrado ligas',
+  'lumen.sports.tryFullName': 'Prueba con el nombre completo de la liga.',
+  'lumen.sports.sendRequest': 'Enviar solicitud',
+  'lumen.sports.autoApproved': 'Aprobación automática',
+  'lumen.sports.approvalRequired': 'Requiere aprobación',
+  'lumen.sports.quotaReached': 'Has alcanzado el límite de solicitudes de TV.',
+  'lumen.sports.quotaRemaining':
+    'Te quedan {remaining} de {limit} solicitudes de TV.',
+  'lumen.sports.recheckQuota': 'Volver a comprobar el cupo',
+  'lumen.sports.defaultService': 'Servicio predeterminado',
+  'lumen.sports.followLeague': 'Seguir liga',
+  'lumen.sports.chooseService': 'Elegir servicio de Sportarr',
+  'components.SportarrDetails.previousPage': 'Página anterior',
+  'components.SportarrDetails.page': 'Página {page}',
+  'components.SportarrDetails.nextPage': 'Página siguiente',
+  'lumen.sports.requestedToast': 'Liga solicitada',
+  'lumen.sports.unmonitoredHint':
+    'Esta liga está en Sportarr, pero no está monitorizada. Activa la monitorización en Sportarr para ver sus eventos aquí.',
+  'lumen.swipe.allSeasons': 'Todas las temporadas',
+  'lumen.swipe.alreadyRead': 'Ya leído',
+  'lumen.swipe.alreadySeen': 'Ya visto',
+  'lumen.swipe.applyFilters': 'Aplicar filtros',
+  'lumen.swipe.audiobook': 'Audiolibro',
+  'lumen.swipe.backToRecommendations': 'Volver a las recomendaciones',
+  'lumen.swipe.bookRequestFormat': 'Formato del libro solicitado',
+  'lumen.swipe.cancel': 'Cancelar',
+  'lumen.swipe.category.adult': 'Contenido para adultos',
+  'lumen.swipe.category.audiobook': 'Audiolibros',
+  'lumen.swipe.category.book': 'Libros',
+  'lumen.swipe.category.comic': 'Cómics',
+  'lumen.swipe.category.magazine': 'Revistas',
+  'lumen.swipe.category.movie': 'Películas',
+  'lumen.swipe.category.music': 'Música',
+  'lumen.swipe.category.software-game': 'Juegos de PC',
+  'lumen.swipe.category.software-modern': 'Aplicaciones',
+  'lumen.swipe.category.software-retro': 'Juegos retro',
+  'lumen.swipe.category.sports': 'Deportes',
+  'lumen.swipe.category.tv': 'Series',
+  'lumen.swipe.categoryLabel': 'Categoría',
+  'lumen.swipe.chooseTarget': 'Elegir destino de la solicitud',
+  'lumen.swipe.deckFilters': 'Filtros de las tarjetas',
+  'lumen.swipe.ebook': 'Libro electrónico',
+  'lumen.swipe.favoriteCategory': 'Categoría favorita',
+  'lumen.swipe.favoriteTitles': 'Títulos favoritos ({count} de 25)',
+  'lumen.swipe.favoriteTitlesLabel': 'títulos favoritos',
+  'lumen.swipe.firstSeason': 'Primera temporada',
+  'lumen.swipe.fromYear': 'Desde el año',
+  'lumen.swipe.fullHistory': 'Historial completo',
+  'lumen.swipe.genreSubject': 'Género o tema',
+  'lumen.swipe.historySaveError':
+    'Se ha creado la solicitud, pero no se ha podido guardar en el historial de Deslizar.',
+  'lumen.swipe.invalidYearRange':
+    'El año de inicio debe ser anterior o igual al año de fin.',
+  'lumen.swipe.loadMore': 'Cargar más recomendaciones',
+  'lumen.swipe.loading': 'Cargando Deslizar…',
+  'lumen.swipe.loadingFavorites': 'Cargando títulos favoritos…',
+  'lumen.swipe.loadingRecommendations': 'Cargando recomendaciones…',
+  'lumen.swipe.magazineCatalog': 'Catálogo de revistas',
+  'lumen.swipe.minimumRating': 'Puntuación mínima',
+  'lumen.swipe.noCategories':
+    'No hay categorías de recomendaciones disponibles.',
+  'lumen.swipe.noFavorites':
+    'No hay títulos disponibles en tu biblioteca ni en tus solicitudes.',
+  'lumen.swipe.noFilteredTitles':
+    'No hay más títulos que coincidan con estos filtros en esta página.',
+  'lumen.swipe.noRecommendations': 'No quedan recomendaciones en esta baraja.',
+  'lumen.swipe.pass': 'Pasar',
+  'lumen.swipe.pcVariant': 'Variante para PC',
+  'lumen.swipe.preferences': 'Preferencias de Deslizar',
+  'lumen.swipe.preferencesSaveError':
+    'No se han podido guardar las preferencias de Deslizar.',
+  'lumen.swipe.preferencesSaved':
+    'Se han guardado las preferencias de Deslizar.',
+  'lumen.swipe.previousDecisions': 'decisiones anteriores',
+  'lumen.swipe.publicCatalog': 'Catálogo público',
+  'lumen.swipe.publisher': 'Editorial',
+  'lumen.swipe.ratedTitles': 'Títulos valorados',
+  'lumen.swipe.recommendationSources': 'Fuentes de recomendaciones',
+  'lumen.swipe.recommendations': 'recomendaciones',
+  'lumen.swipe.request': 'Solicitar',
+  'lumen.swipe.requestAnyway': 'Solicitar de todos modos',
+  'lumen.swipe.requestPreferences': 'preferencias de solicitud',
+  'lumen.swipe.requestedTitle': 'Se ha solicitado {title}.',
+  'lumen.swipe.resetFilters': 'Restablecer filtros',
+  'lumen.swipe.savePreferences': 'Guardar preferencias de Deslizar',
+  'lumen.swipe.searchDeck': 'Buscar en la baraja',
+  'lumen.swipe.searchTitles': 'Buscar títulos',
+  'lumen.swipe.selectedFavorites': 'Favoritos seleccionados',
+  'lumen.swipe.seriesRequestDefault':
+    'Opción predeterminada al solicitar series',
+  'lumen.swipe.shortcutHelp':
+    'Pon el foco aquí para usar los atajos de teclado. Con la flecha izquierda pasas, con la derecha solicitas y con la de arriba marcas como visto o leído. Backspace deshace la última acción.',
+  'lumen.swipe.shortcuts': 'Atajos de Deslizar',
+  'lumen.swipe.streamingPolicy': 'Política de solicitudes de streaming',
+  'lumen.swipe.targetSystem': 'Sistema de destino',
+  'lumen.swipe.tasteNotes': 'Notas sobre tus gustos',
+  'lumen.swipe.title': 'Deslizar',
+  'lumen.swipe.toYear': 'Hasta el año',
+  'lumen.swipe.trackedMagazines': 'Revistas que sigues',
+  'lumen.swipe.unavailable':
+    'Deslizar no está disponible en tu cuenta. Consulta con tu administrador.',
+  'lumen.swipe.undoDecision': 'Deshacer la última decisión',
+  'lumen.swipe.updateError':
+    'No se ha podido actualizar Deslizar. Inténtalo de nuevo.',
+  'lumen.swipe.viewHistory': 'Ver historial de Deslizar',
+  'lumen.adult.bookmarkedService': 'Servicio guardado en favoritos',
+  'lumen.adult.serverFilter': 'Servicio',
+  'lumen.adult.allServices': 'Todos',
+  'lumen.adult.sceneLoadFailed': 'No se ha podido cargar esta escena',
+  'lumen.adult.quota': 'Límite de solicitudes de contenido para adultos',
+  'lumen.adult.quotaLoadFailure':
+    'No se ha podido cargar el límite de solicitudes de contenido para adultos.',
+  'lumen.adult.quotaLoading':
+    'Comprobando el límite de solicitudes de contenido para adultos…',
+  'lumen.adult.quotaReached':
+    'Has alcanzado el límite de solicitudes de contenido para adultos.',
+  'lumen.adult.quotaRemaining':
+    'Te quedan {remaining} de {limit} solicitudes de contenido para adultos.',
+  'lumen.adult.quotaPeriod': 'Periodo del límite: {days} días.',
+  'lumen.adult.recheckQuota': 'Volver a comprobar el límite',
+  'lumen.adult.requestTitle': 'Solicitar una escena para adultos',
+  'lumen.adult.requestBackendFailure':
+    'Se ha producido un error al procesar la solicitud de contenido para adultos.',
+  'lumen.adult.requestFailure':
+    'No se ha podido enviar la solicitud de contenido para adultos.',
+  'lumen.adult.requestSubmitted':
+    'Solicitud de contenido para adultos enviada.',
+  'lumen.comics.title': 'Cómics y manga',
+  'lumen.comics.guidance':
+    'Solicita una serie de manga o de cómics. Los nuevos tomos y números se añaden conforme se publican. Para el manga se usa la edición en inglés, salvo que elijas otra.',
+  'lumen.comics.search': 'Buscar cómics y manga…',
+  'lumen.comics.catalogue': 'Catálogo de cómics',
+  'lumen.comics.type': 'Tipo',
+  'lumen.comics.all': 'Todos',
+  'lumen.comics.manga': 'Manga',
+  'lumen.comics.library': 'Biblioteca',
+  'lumen.comics.inLibrary': 'En la biblioteca',
+  'lumen.comics.notYet': 'Aún no',
+  'lumen.comics.sort': 'Ordenar',
+  'lumen.comics.status': 'Estado',
+  'lumen.comics.any': 'Cualquiera',
+  'lumen.comics.ongoing': 'En curso',
+  'lumen.comics.finished': 'Finalizado',
+  'lumen.comics.searchCatalogue': 'Buscar en el catálogo de cómics',
+  'lumen.comics.catalogueFilters': 'Filtros del catálogo de cómics',
+  'lumen.comics.back': 'Volver a Cómics y manga',
+  'lumen.comics.yourLibrary': 'Tus cómics y manga',
+  'lumen.comics.seeAll': 'Ver todo',
+  'lumen.comics.trendingManga': 'Manga en tendencia',
+  'lumen.comics.newManga': 'Manga nuevo',
+  'lumen.comics.western': 'Cómics occidentales',
+  'lumen.comics.indexedOf': '{indexed} de {expected} volúmenes indexados.',
+  'lumen.comics.indexed': '{indexed} volúmenes indexados.',
+  'lumen.comics.checkAgain': 'Volver a comprobar',
+  'lumen.comics.noComics': 'No se han encontrado cómics',
+  'lumen.comics.tryFilters':
+    'Prueba con otros filtros o comprueba si ha terminado la indexación del catálogo.',
+  'lumen.comics.libraryEmpty': 'La biblioteca aún está vacía',
+  'lumen.comics.requestSeries': 'Solicita una serie y aparecerá aquí.',
+  'lumen.comics.allOwned': 'Ya tienes todos estos títulos',
+  'lumen.comics.tryGenre': 'Prueba con otro género o selecciona «Todos».',
+  'lumen.comics.cataloguing':
+    'Aún se están catalogando los cómics occidentales',
+  'lumen.comics.cataloguingHint':
+    'SeerrNG está leyendo el catálogo de ComicVine en segundo plano. Mientras tanto, puedes usar el buscador para encontrar una serie.',
+  'lumen.comics.nothingHere': 'No hay nada aquí',
+  'lumen.comics.sort.popular': 'Popularidad',
+  'lumen.comics.sort.trending': 'Tendencias',
+  'lumen.comics.sort.newest': 'Más recientes',
+  'lumen.comics.sort.title': 'A–Z',
+  'lumen.comics.sort.issues': 'Más números',
+  'lumen.comics.libraryGrid': 'En tu biblioteca',
+  'lumen.comics.notYetGrid': 'Aún no está en tu biblioteca',
+  'lumen.comics.keyHelp':
+    'Un administrador puede añadirlo en Ajustes › General de SeerrNG. Puedes seguir explorando el manga.',
+  'lumen.comics.popularManga': 'Manga popular',
+  'lumen.bookRecommendations.noToken':
+    'Añade un token de la API de Hardcover a una lista de Hardcover en tu perfil.',
+  'lumen.bookRecommendations.scope':
+    'Tu token de Hardcover necesita permiso para leer los canales de recomendaciones.',
+  'lumen.bookRecommendations.rejected':
+    'Hardcover ha rechazado tu token de API.',
+  'lumen.bookRecommendations.unavailable':
+    'Las recomendaciones de Hardcover no están disponibles.',
+  'lumen.bookRecommendations.standalones': 'Solo libros independientes',
+  'lumen.bookRecommendations.firstInSeries':
+    'Libros independientes y primeros de una serie',
+  'lumen.bookRecommendations.lessPopular': 'Descubrimientos menos populares',
+  'lumen.bookRecommendations.title': 'Recomendaciones de libros',
+  'lumen.bookRecommendations.feeds': 'canales de recomendaciones',
+  'lumen.bookRecommendations.feedsHeading': 'Feeds de Hardcover',
+  'lumen.bookRecommendations.yours': 'Tus feeds',
+  'lumen.bookRecommendations.featured': 'Destacados',
+  'lumen.bookRecommendations.popular': 'Populares',
+  'lumen.bookRecommendations.likes': '{count} Me gusta',
+  'lumen.bookRecommendations.showBooksFor': 'Mostrar libros: {title}',
+  'lumen.bookRecommendations.showBooks': 'Mostrar libros',
+  'lumen.bookRecommendations.feedUnavailable':
+    'Este feed de recomendaciones no está disponible.',
+  'lumen.bookRecommendations.refreshFeeds': 'Actualizar feeds',
+  'lumen.bookRecommendations.clearFeed': 'Borrar selección de feed',
+  'lumen.bookRecommendations.noFeeds':
+    'No se han encontrado feeds de recomendaciones.',
+  'lumen.bookRecommendations.onlyAuthors': 'Solo estos autores',
+  'lumen.bookRecommendations.commaNames': 'Nombres separados por comas',
+  'lumen.bookRecommendations.excludeAuthors': 'Excluir estos autores',
+  'lumen.bookRecommendations.format': 'Formato',
+  'lumen.bookRecommendations.ebook': 'Libro electrónico',
+  'lumen.bookRecommendations.audiobook': 'Audiolibro',
+  'lumen.bookRecommendations.applyFilters': 'Aplicar filtros',
+  'lumen.bookRecommendations.showingBooks': 'Se muestran {shown} de {total}.',
+  'lumen.bookRecommendations.noBooksMatch':
+    'Ningún libro coincide con estos filtros.',
+  'lumen.bookRecommendations.moreLike': 'Más libros como este',
+  'lumen.bookRecommendations.lessLike': 'Menos libros como este',
+  'lumen.bookRecommendations.openBook': 'Abrir libro',
+  'lumen.bookRecommendations.createHeading': 'Crear un feed de recomendaciones',
+  'lumen.bookRecommendations.titleField': 'Título',
+  'lumen.bookRecommendations.mood': 'Estado de ánimo (opcional)',
+  'lumen.bookRecommendations.description': 'Descripción (opcional)',
+  'lumen.bookRecommendations.genresInclude': 'Géneros que incluir',
+  'lumen.bookRecommendations.commaGenres': 'Géneros separados por comas',
+  'lumen.bookRecommendations.genresAvoid': 'Géneros que evitar',
+  'lumen.bookRecommendations.seriesPosition': 'Posición en la serie',
+  'lumen.bookRecommendations.anyPosition': 'Cualquier posición',
+  'lumen.bookRecommendations.firstOrStandalone':
+    'Libros independientes e inicios de serie',
+  'lumen.bookRecommendations.preferLessPopular':
+    'Dar prioridad a los libros menos populares',
+  'lumen.bookRecommendations.createOnHardcover': 'Crear en Hardcover',
+  'lumen.bookRecommendations.created':
+    'Se ha creado el feed de recomendaciones.',
+  'lumen.bookRecommendations.loadError': 'No se ha podido cargar este feed.',
+  'lumen.bookRecommendations.noMatch':
+    'No se ha encontrado ninguna coincidencia en el catálogo.',
+  'lumen.bookRecommendations.openError': 'No se ha encontrado este libro.',
+  'lumen.bookRecommendations.createError': 'No se ha podido crear el feed.',
+  'lumen.comicDetail.cancelled': 'Cancelado',
+  'lumen.comicDetail.chooseEdition': 'Elige una edición',
+  'lumen.comicDetail.comic': 'Cómic',
+  'lumen.comicDetail.comicLanguageEdition': 'Cómic, edición en {language}',
+  'lumen.comicDetail.downloadProgress': 'Progreso de la descarga',
+  'lumen.comicDetail.edition': 'Edición',
+  'lumen.comicDetail.editionCount': '{count} ediciones',
+  'lumen.comicDetail.editionLookupFailed':
+    'No se han podido consultar las ediciones. Vuelve a intentarlo en un minuto.',
+  'lumen.comicDetail.editions': 'Ediciones',
+  'lumen.comicDetail.configuredRootFolder':
+    'Ruta predeterminada configurada ({path})',
+  'lumen.comicDetail.defaultService': 'Predeterminado ({name})',
+  'lumen.comicDetail.finished': 'Finalizado',
+  'lumen.comicDetail.inLibrary': 'En la biblioteca',
+  'lumen.comicDetail.issue': 'Número',
+  'lumen.comicDetail.issueCount': '{count} números',
+  'lumen.comicDetail.issueUnit': 'número',
+  'lumen.comicDetail.issueUnitPlural': 'números',
+  'lumen.comicDetail.issues': 'Números',
+  'lumen.comicDetail.lookingUpEditions': 'Buscando ediciones…',
+  'lumen.comicDetail.manga': 'Manga',
+  'lumen.comicDetail.mangaLanguageEdition': 'Manga, edición en {language}',
+  'lumen.comicDetail.noComicService':
+    'No hay ningún servicio de cómics configurado. No se pueden solicitar cómics.',
+  'lumen.comicDetail.quota': 'cupo de solicitudes de cómics',
+  'lumen.comicDetail.quotaLoadFailure':
+    'No se han podido cargar los límites de solicitudes de cómics.',
+  'lumen.comicDetail.quotaReached':
+    'Has alcanzado el límite de solicitudes de cómics.',
+  'lumen.comicDetail.quotaRemaining':
+    'Te quedan {remaining} de {limit} solicitudes de cómics.',
+  'lumen.comicDetail.quotaPeriod': 'Periodo del cupo: {days} días.',
+  'lumen.comicDetail.quotaLoading':
+    'Comprobando el cupo de solicitudes de cómics…',
+  'lumen.comicDetail.recheckQuota': 'Volver a comprobar el cupo',
+  'lumen.comicDetail.confirmRequestTitle': 'Solicitar cómic',
+  'lumen.comicDetail.confirmRequestHelp':
+    'Revisa el cupo de solicitudes de cómics y confirma esta solicitud.',
+  'lumen.comicDetail.noComicVineEdition':
+    'ComicVine aún no tiene ninguna edición de esta serie, así que no se puede solicitar.',
+  'lumen.comicDetail.noEdition': 'Aún no hay ediciones que solicitar',
+  'lumen.comicDetail.onHiatus': 'En pausa',
+  'lumen.comicDetail.oneIssue': '1 número',
+  'lumen.comicDetail.oneVolume': '1 tomo',
+  'lumen.comicDetail.ongoing': 'En publicación',
+  'lumen.comicDetail.publisher': 'Editorial',
+  'lumen.comicDetail.readInKavita': 'Leer en Kavita',
+  'lumen.comicDetail.recommended': 'Recomendado',
+  'lumen.comicDetail.requestEdition': 'Solicitar · {edition}',
+  'lumen.comicDetail.requestFailed': 'No se ha podido enviar la solicitud',
+  'lumen.comicDetail.requestOptionsHelp':
+    'Elige un servicio de cómics y, si usas Kapowarr, una carpeta raíz.',
+  'lumen.comicDetail.requestOptionsTitle': 'Opciones de solicitud de cómics',
+  'lumen.comicDetail.requestManga': 'Solicitar manga',
+  'lumen.comicDetail.requestSeries': 'Solicitar serie',
+  'lumen.comicDetail.serviceFailure':
+    'La solicitud se ha enviado, pero el servicio de cómics la ha rechazado al procesarla.',
+  'lumen.comicDetail.service': 'Servicio de cómics',
+  'lumen.comicDetail.serviceLoadFailure':
+    'No se han podido cargar las opciones del servicio de cómics. La solicitud se enviará al servicio predeterminado.',
+  'lumen.comicDetail.rootFolder': 'Carpeta raíz de Kapowarr',
+  'lumen.comicDetail.submitRequest': 'Enviar solicitud',
+  'lumen.comicDetail.started': 'Inicio',
+  'lumen.comicDetail.status': 'Estado',
+  'lumen.comicDetail.theIssues': 'los números',
+  'lumen.comicDetail.theVolumes': 'los tomos',
+  'lumen.comicDetail.thisComic': 'este cómic',
+  'lumen.comicDetail.type': 'Tipo',
+  'lumen.comicDetail.volUnit': 't.',
+  'lumen.comicDetail.volume': 'Tomo',
+  'lumen.comicDetail.volumeCount': '{count} tomos',
+  'lumen.comicDetail.volumeUnitPlural': 't.',
+  'lumen.comicDetail.volumes': 'Tomos',
+  'lumen.readerShelf.manage': 'Gestionar estantería de lectura',
+  'lumen.readerShelf.title': 'Estantería de lectura',
+  'lumen.readerShelf.connections': 'conexiones con servicios de lectura',
+  'lumen.readerShelf.shelves': 'estanterías de lectura',
+  'lumen.readerShelf.loading': 'Cargando ajustes de lectura…',
+  'lumen.readerShelf.description':
+    'Crea una estantería que se actualice a medida que se añadan a la biblioteca del servicio de lectura títulos que cumplan los criterios.',
+  'lumen.readerShelf.service': 'Servicio de lectura',
+  'lumen.readerShelf.shareUsers':
+    'Compartir con otros usuarios del servicio de lectura',
+  'lumen.readerShelf.visibilityLocked':
+    'BookOrbit no permite cambiar la visibilidad una vez creada la estantería.',
+  'lumen.readerShelf.syncKobo': 'Sincronizar con Kobo',
+  'lumen.readerShelf.saved': 'Estantería de lectura guardada',
+  'lumen.readerShelf.confirmedCount': 'Elementos confirmados: {count}.',
+  'lumen.readerShelf.previewCount':
+    '{count} coincidencias en la vista previa. El servicio de lectura aún no ha confirmado el total.',
+  'lumen.readerShelf.openProvider': 'Abrir {provider}',
+  'lumen.readerShelf.createShelf': 'Crear estantería',
+  'lumen.readerShelf.saveUpdates': 'Guardar cambios de la estantería',
+  'lumen.readerShelf.currentMatches': 'Coincidencias actuales: {count}',
+  'lumen.readerShelf.createEmpty':
+    'Crear estantería vacía para futuras coincidencias',
+  'lumen.readerShelf.previewMatches': 'Previsualizar coincidencias',
+  'lumen.readerShelf.close': 'Cerrar',
+  'lumen.readerShelf.configure': 'Configurar el envío al lector',
+  'lumen.readerShelf.saveFailed':
+    'No se ha podido guardar la estantería del lector.',
+  'lumen.readerShelf.previewFailed':
+    'No se ha podido consultar la biblioteca del lector.',
+  'lumen.magazines.title': 'Revistas',
+  'lumen.magazines.searchResultsGuidance':
+    'Resultados de búsqueda. Solicita un título para empezar a recibir los nuevos números.',
+  'lumen.magazines.publicGuidance':
+    'Busca títulos de revistas en Google Books.',
+  'lumen.magazines.trackedGuidance': 'Títulos que sigue la biblioteca.',
+  'lumen.magazines.search': 'Buscar revistas…',
+  'lumen.magazines.catalogue': 'Catálogo de revistas',
+  'lumen.magazines.trackedTitles': 'Títulos en seguimiento',
+  'lumen.magazines.publicCatalogue': 'Catálogo público',
+  'lumen.magazines.suggestedSearches': 'Búsquedas de revistas sugeridas',
+  'lumen.magazines.requestedTitle': 'Se ha solicitado «{title}»',
+  'lumen.magazines.requestTitle': 'Solicitar «{title}»',
+  'lumen.magazines.magazines': 'revistas',
+  'lumen.magazines.noResults': 'No se han encontrado revistas',
+  'lumen.magazines.noTracked': 'Aún no hay revistas',
+  'lumen.magazines.tryFullTitle':
+    'Prueba con el título completo de la revista.',
+  'lumen.magazines.searchToRequest': 'Busca un título para solicitarlo.',
+  'lumen.magazines.thisMagazine': 'esta revista',
+  'lumen.magazines.requestMagazine': 'Solicitar revista',
+  'lumen.magazines.issueCount': '{count} números',
+  'lumen.magazines.issuesInLibrary': '{count} números en la biblioteca',
+  'lumen.magazines.notYet': 'Todavía no',
+  'lumen.magazines.latestIssue': 'Último número',
+  'lumen.magazines.source': 'Fuente',
+  'lumen.bookGrouping.author': 'Autor',
+  'lumen.bookGrouping.bibliography': 'Bibliografía',
+  'lumen.bookGrouping.bibliographyPages': 'Páginas de la bibliografía',
+  'lumen.bookGrouping.previous': 'Anterior',
+  'lumen.bookGrouping.next': 'Siguiente',
+  'lumen.bookGrouping.format': 'Formato',
+  'lumen.bookGrouping.ebooks': 'Libros electrónicos',
+  'lumen.bookGrouping.audiobooks': 'Audiolibros',
+  'lumen.bookGrouping.firstPublished': 'Primera publicación',
+  'lumen.bookGrouping.before1970': 'Antes de 1970',
+  'lumen.bookGrouping.subject': 'Tema',
+  'lumen.bookGrouping.minimumRating': 'Valoración mínima',
+  'lumen.bookGrouping.language': 'Idioma',
+  'lumen.bookGrouping.filters': 'Filtros de series de libros',
+  'lumen.bookGrouping.any': 'Cualquiera',
+  'lumen.bookGrouping.clearFilters': 'Borrar filtros',
+  'lumen.bookGrouping.booksInSeries': 'Libros de esta serie',
+  'lumen.bookGrouping.noFilterMatches':
+    'Ningún libro coincide con estos filtros.',
+  'lumen.bookGrouping.noBooks': 'No se han encontrado libros.',
+  'lumen.bookGrouping.bookSeries': 'Series de libros',
+  'lumen.bookGrouping.bookCountOne': '1 libro',
+  'lumen.bookGrouping.bookCount': '{count} libros',
+  'lumen.patches.title': 'Traducciones y hacks',
+  'lumen.patches.filteredContext':
+    'Se muestran los proyectos del juego y la consola seleccionados.',
+  'lumen.patches.browseAll': 'Explorar todos los proyectos',
+  'lumen.patches.searchTitles': 'Buscar por título',
+  'lumen.patches.kind': 'Tipo',
+  'lumen.patches.anyKind': 'Cualquier tipo',
+  'lumen.patches.kind.translation': 'Traducciones',
+  'lumen.patches.kind.hack': 'Hacks de ROM',
+  'lumen.patches.kind.improvement': 'Mejoras',
+  'lumen.patches.language': 'Idioma',
+  'lumen.patches.anyLanguage': 'Cualquier idioma',
+  'lumen.patches.completeOnly': 'Solo proyectos completados',
+  'lumen.patches.applyFilters': 'Aplicar filtros',
+  'lumen.patches.catalog': 'catálogo de parches',
+  'lumen.patches.loadingProjects': 'Cargando proyectos…',
+  'lumen.patches.catalogUnavailable':
+    'Esta instancia de SeerrNG no ha podido cargar el catálogo de parches de ROMarrNG.',
+  'lumen.patches.noMatches': 'No se han encontrado proyectos que coincidan.',
+  'lumen.patches.invalidCatalogResponse':
+    'La respuesta del catálogo de parches no es válida.',
+  'lumen.patches.status.complete': 'Completo',
+  'lumen.patches.status.partial': 'Parcial',
+  'lumen.patches.status.in-progress': 'En curso',
+  'lumen.patches.status.abandoned': 'Abandonado',
+  'lumen.patches.status.unknown': 'No se sabe si está completo',
+  'lumen.patches.latestVersion': 'Última versión: {version}',
+  'lumen.patches.chooseVersion': 'Elegir versión',
+  'lumen.patches.openGame': 'Abrir juego',
+  'lumen.patches.pages': 'Páginas del catálogo de parches',
+  'lumen.patches.firstPage': 'Primera página',
+  'lumen.patches.nextPage': 'Página siguiente',
+  'lumen.patches.invalidProjectResponse':
+    'La respuesta del proyecto de parche no es válida.',
+  'lumen.patches.waitingApproval': 'Pendiente de aprobación',
+  'lumen.patches.requested': 'Parche solicitado',
+  'lumen.patches.requestFailed': 'No se ha podido solicitar este parche',
+  'lumen.patches.project': 'Proyecto de parche',
+  'lumen.patches.browse': 'Explorar parches',
+  'lumen.patches.notFound': 'No se ha encontrado el proyecto de parche.',
+  'lumen.patches.loadingProject': 'Cargando el proyecto de parche…',
+  'lumen.patches.version': 'Versión del parche',
+  'lumen.patches.chooseVersionOption': 'Elige una versión',
+  'lumen.patches.gameType': 'Tipo de juego',
+  'lumen.patches.retroGames': 'Juegos retro',
+  'lumen.patches.modernGames': 'Juegos modernos',
+  'lumen.patches.system': 'Sistema',
+  'lumen.patches.chooseSystem': 'Elige un sistema',
+  'lumen.patches.versionRemoved':
+    'Esta versión del parche ya no aparece en la lista. Elige otra versión.',
+  'lumen.patches.baseUnavailable':
+    'La revisión base necesaria no está disponible.',
+  'lumen.patches.gameIdentityUnavailable':
+    'Este proyecto no tiene un identificador de juego compatible con el catálogo.',
+  'lumen.patches.gameMismatch':
+    'El catálogo ha devuelto un juego base distinto.',
+  'lumen.patches.associatedGame': 'juego asociado',
+  'lumen.patches.noCompatibleSystem':
+    'No se ha encontrado ningún sistema compatible para este tipo de juego.',
+  'lumen.patches.systemIncompatible':
+    'La consola seleccionada no es compatible con este parche. Elige un sistema compatible.',
+  'lumen.patches.keepOriginal': 'Conservar el original',
+  'lumen.patches.requestPatch': 'Solicitar parche',
+  'lumen.patches.requestHistory': 'Historial de solicitudes',
+  'lumen.curatedCollection.albums': 'álbumes',
+  'lumen.curatedCollection.series': 'series',
+  'lumen.curatedCollection.blocklistResult':
+    'Añadidos a Bloqueo: {added}. Fallidos: {failed}.',
+  'lumen.curatedCollection.blocklistCollection': 'Bloquear colección',
+  'lumen.curatedCollection.blocklistConfirmTitle': '¿Bloquear esta colección?',
+  'lumen.curatedCollection.blocklistConfirmBody':
+    'Se bloquearán las nuevas solicitudes de {count} {noun} de esta colección que se pueden bloquear.',
+  'lumen.curatedCollection.releaseType': 'Tipo de lanzamiento',
+  'lumen.curatedCollection.genre': 'Género',
+  'lumen.curatedCollection.releaseYear': 'Año de lanzamiento',
+  'lumen.curatedCollection.unknown': 'Desconocido',
+  'lumen.curatedCollection.releases': 'Lanzamientos',
+  'lumen.curatedCollection.filters': 'Filtros de la colección',
+  'lumen.curatedCollection.any': 'Cualquiera',
+  'lumen.curatedCollection.clearFilters': 'Quitar filtros',
+  'lumen.curatedCollection.noReleaseMatches':
+    'Ningún lanzamiento coincide con estos filtros.',
+  'lumen.curatedCollection.noReleases':
+    'No hay lanzamientos disponibles en esta colección.',
+  'lumen.curatedCollection.refreshFailed':
+    'No se ha podido actualizar la disponibilidad de la colección.',
+  'lumen.curatedCollection.discography': 'Discografía',
+  'lumen.curatedCollection.seriesCollection': 'Colección de series',
+  'lumen.curatedCollection.thisCollection': 'esta colección',
+  'lumen.curatedCollection.loading': 'Cargando colección…',
+  'lumen.curatedCollection.releasesLower': 'lanzamientos',
+  'lumen.curatedCollection.memberCount': '{count} {noun}',
+  'lumen.curatedCollection.watchTrailer': 'Ver tráiler',
+  'lumen.curatedCollection.backToAlbum': 'Volver al álbum',
+  'lumen.curatedCollection.checkingAvailability': 'Comprobando disponibilidad…',
+  'lumen.curatedCollection.refreshAvailability': 'Actualizar disponibilidad',
+  'lumen.curatedCollection.seriesInCollection': 'Series de esta colección',
+  'lumen.curatedCollection.noTitles':
+    'No hay títulos disponibles en esta colección.',
+  'lumen.curatedCollection.notFound': 'No se ha encontrado la colección.',
+  'lumen.collectionServer.add': 'Añadir al servidor multimedia',
+  'lumen.collectionServer.remove': 'Quitar del servidor multimedia',
+  'lumen.collectionServer.addTitle': 'Añadir colección al servidor multimedia',
+  'lumen.collectionServer.removeTitle':
+    'Quitar colección del servidor multimedia',
+  'lumen.collectionServer.verified':
+    'Se han verificado {verified} de {count} bibliotecas.',
+  'lumen.collectionServer.verifyFailed':
+    'No se ha podido verificar el cambio en la colección.',
+  'lumen.collectionServer.availableCount': '{count} disponibles',
+  'lumen.collectionServer.done': 'Listo',
+  'lumen.collectionServer.cancel': 'Cancelar',
+  'lumen.musicCollectionRequests.submitFailed':
+    'No se han podido enviar las solicitudes de música.',
+  'lumen.musicCollectionRequests.title': 'Solicitar lanzamientos',
+  'lumen.musicCollectionRequests.services': 'servicios de música',
+  'lumen.musicCollectionRequests.loadingServices':
+    'Cargando servicios de música…',
+  'lumen.musicCollectionRequests.noServices':
+    'No hay servicios de solicitudes de música configurados.',
+  'lumen.musicCollectionRequests.result':
+    '{requested} solicitudes enviadas, {skipped} omitidas y {failed} fallidas.',
+  'lumen.musicCollectionRequests.quality': 'Calidad',
+  'lumen.musicCollectionRequests.unavailable':
+    'Disponible en esta calidad o bloqueado',
+  'lumen.musicCollectionRequests.selected': '{count} de {limit} seleccionados',
+  'lumen.musicCollectionRequests.submit':
+    'Solicitar lanzamientos seleccionados',
+  'lumen.musicCollectionRequests.close': 'Cerrar',
+  'lumen.tvCollectionRequests.sessionChanged': 'La sesión ha cambiado',
+  'lumen.tvCollectionRequests.requestFailed':
+    'No se ha podido enviar la solicitud',
+  'lumen.tvCollectionRequests.title': 'Solicitar series',
+  'lumen.tvCollectionRequests.result':
+    '{requested} solicitudes enviadas y {failed} fallidas.',
+  'lumen.tvCollectionRequests.quality': 'Calidad',
+  'lumen.tvCollectionRequests.quota': 'límite de solicitudes',
+  'lumen.tvCollectionRequests.loadingQuota':
+    'Cargando el límite de solicitudes…',
+  'lumen.tvCollectionRequests.loadingSeries': 'Cargando series…',
+  'lumen.tvCollectionRequests.noMatches':
+    'Ninguna serie coincide con estos filtros.',
+  'lumen.tvCollectionRequests.clearSelection': 'Borrar selección',
+  'lumen.tvCollectionRequests.selectAll': 'Seleccionar todo',
+  'lumen.tvCollectionRequests.detailsUnavailable':
+    'Detalles de la serie no disponibles',
+  'lumen.tvCollectionRequests.tvdbMatch':
+    'Solicita la serie por separado para elegir una coincidencia en TVDB',
+  'lumen.tvCollectionRequests.requestableOne':
+    '{count} temporada disponible para solicitar',
+  'lumen.tvCollectionRequests.requestableMany':
+    '{count} temporadas disponibles para solicitar',
+  'lumen.tvCollectionRequests.noneRequestable':
+    'No hay temporadas disponibles para solicitar',
+  'lumen.tvCollectionRequests.retryDetails': 'Volver a cargar los detalles',
+  'lumen.tvCollectionRequests.selectedOne': '{count} temporada seleccionada',
+  'lumen.tvCollectionRequests.selectedMany': '{count} temporadas seleccionadas',
+  'lumen.tvCollectionRequests.quotaExceeded': 'Límite de solicitudes superado',
+  'lumen.tvCollectionRequests.requesting': 'Enviando solicitudes…',
+  'lumen.tvCollectionRequests.requestAnyway':
+    'Solicitar de todos modos ({count})',
+  'lumen.tvCollectionRequests.submit': 'Solicitar las series seleccionadas',
+  'lumen.tvCollectionRequests.close': 'Cerrar',
+  'lumen.people.unknown': 'Persona desconocida',
+  'lumen.people.credits': 'Créditos',
+  'lumen.people.cast': 'Reparto',
+  'lumen.people.crew': 'Equipo técnico',
+  'lumen.people.mediaType': 'Tipo de contenido',
+  'lumen.people.all': 'Todo',
+  'lumen.people.movies': 'Películas',
+  'lumen.people.series': 'Series',
+  'lumen.people.sortCredits': 'Ordenar créditos',
+  'lumen.people.votes': 'Votos',
+  'lumen.people.popularity': 'Popularidad',
+  'lumen.people.releaseDate': 'Fecha de estreno',
+  'lumen.people.rating': 'Puntuación',
+  'lumen.people.title': 'Título',
+  'lumen.people.zToA': 'Z–A',
+  'lumen.people.newest': 'Más recientes',
+  'lumen.people.highToLow': 'De mayor a menor',
+  'lumen.people.aToZ': 'A–Z',
+  'lumen.people.oldest': 'Más antiguos',
+  'lumen.people.lowToHigh': 'De menor a mayor',
+  'lumen.people.noMatchingCredits': 'No hay créditos que coincidan.',
+  'lumen.people.submitted': 'Solicitudes enviadas: {count}',
+  'lumen.people.skipped': '{count} omitidas',
+  'lumen.people.failed': '{count} fallidas',
+  'lumen.people.unconfirmed': '{count} sin confirmar',
+  'lumen.people.notSubmitted': '{count} sin enviar',
+  'lumen.people.requestAllMovies': 'Solicitar todas las películas',
+  'lumen.people.requestMoviesBy': 'Solicitar películas de {name}',
+  'lumen.people.requestConfirmation':
+    'SeerrNG comprobará cuáles de las {count} películas en las que figura esta persona se pueden solicitar y las solicitará con tus ajustes predeterminados para películas.',
+  'lumen.people.requestAll': 'Solicitar todas',
+  'lumen.people.cancel': 'Cancelar',
+  'lumen.people.notFound': 'No se ha encontrado a esta persona.',
+  'lumen.people.people': 'Personas',
+  'lumen.people.person': 'Persona',
+  'lumen.people.bornIn': 'Lugar de nacimiento: {place}',
+  'lumen.people.personDetails': 'datos de la persona',
+  'lumen.people.loadingPerson': 'Cargando datos de la persona…',
+  'lumen.people.loadingCredits': 'Cargando créditos…',
+  'lumen.share.readableImage': 'Elige un archivo de imagen que se pueda leer.',
+  'lumen.share.imageTooLarge':
+    'Esta imagen supera el límite de subida del servidor.',
+  'lumen.share.foundIsbn': 'Se ha encontrado el ISBN {isbn}.',
+  'lumen.share.foundIsbnTooLong':
+    'Se ha encontrado el ISBN {isbn}. Acorta el texto para añadirlo.',
+  'lumen.share.noIsbn':
+    'No se ha encontrado ningún código de barras ISBN en esta imagen.',
+  'lumen.share.openFailed':
+    'No se ha podido abrir el contenido compartido. Vuelve a compartirlo o pégalo aquí.',
+  'lumen.share.sharedImageTooLarge':
+    'La imagen compartida supera el límite de subida.',
+  'lumen.share.imageUnavailable':
+    'El reconocimiento de imágenes no está disponible. Puedes seguir usando el texto compartido.',
+  'lumen.share.imageReadFailed':
+    'No se ha podido leer la imagen. Se muestran las coincidencias del texto.',
+  'lumen.share.readFailed': 'No se ha podido leer el contenido compartido.',
+  'lumen.share.requestFailed': 'No se ha podido solicitar {title}.',
+  'lumen.share.submittedOne': 'Se ha enviado 1 solicitud.',
+  'lumen.share.submittedMany': 'Se han enviado {count} solicitudes.',
+  'lumen.share.streamingPolicy': 'Política de solicitudes de streaming',
+  'lumen.share.requestAnyway': 'Solicitar de todos modos',
+  'lumen.share.cancel': 'Cancelar',
+  'lumen.share.title': 'Compartir',
+  'lumen.share.recognitionSettings': 'ajustes de reconocimiento',
+  'lumen.share.disabled':
+    'El reconocimiento de enlaces y listas está desactivado en este servidor.',
+  'lumen.share.input': 'Títulos, enlaces o ISBN',
+  'lumen.share.image': 'Imagen',
+  'lumen.share.removeImage': 'Quitar imagen',
+  'lumen.share.bookFormat': 'Formato del libro',
+  'lumen.share.ebook': 'Libro electrónico',
+  'lumen.share.audiobook': 'Audiolibro',
+  'lumen.share.findMatches': 'Buscar coincidencias',
+  'lumen.share.matches': 'Coincidencias',
+  'lumen.share.noMatches': 'No se han encontrado coincidencias.',
+  'lumen.share.requestSubmitted': 'Solicitud enviada',
+  'lumen.share.matchFor': 'Coincidencia para {input}',
+  'lumen.share.chooseMatch': 'Elige una coincidencia',
+  'lumen.share.openTitle': 'Abrir título',
+  'lumen.share.seriesSeasons': 'Temporadas de la serie',
+  'lumen.share.firstSeason': 'Primera temporada',
+  'lumen.share.allSeasons': 'Todas las temporadas',
+  'lumen.share.requestSelected': 'Solicitar selección ({count})',
+  'lumen.setup.adminGuideOnly':
+    'Solo los administradores pueden abrir la guía de configuración.',
+  'lumen.setup.adminMustFinish':
+    'Un administrador debe finalizar la configuración.',
+  'lumen.setup.allRequestServices': 'Todos los servicios de solicitudes',
+  'lumen.setup.checking': 'Comprobando…',
+  'lumen.setup.checkingLibraries':
+    'Comprobando las bibliotecas multimedia guardadas…',
+  'lumen.setup.checkingServices': 'Comprobando los servicios guardados…',
+  'lumen.setup.completionUnconfirmed':
+    'El servidor no ha confirmado que la configuración haya finalizado.',
+  'lumen.setup.configureCategories': 'Configurar categorías multimedia',
+  'lumen.setup.configureDownloadClients': 'Configurar clientes de descarga',
+  'lumen.setup.configureProwlarr': 'Configurar Prowlarr',
+  'lumen.setup.configureRequestServices': 'Configurar servicios de solicitudes',
+  'lumen.setup.configured': 'Configurado',
+  'lumen.setup.connectSignIn': 'Conectar e iniciar sesión',
+  'lumen.setup.couldNotContinue':
+    'No se ha podido continuar con la configuración.',
+  'lumen.setup.downloadClients': 'Clientes de descarga',
+  'lumen.setup.email': 'Correo electrónico',
+  'lumen.setup.enabledCount': 'Activados: {count}',
+  'lumen.setup.enabledLibraries': 'Bibliotecas multimedia activadas',
+  'lumen.setup.finishSetup': 'Finalizar configuración',
+  'lumen.setup.hostname': 'Nombre de host',
+  'lumen.setup.libraryRequired':
+    'Activa al menos una biblioteca multimedia antes de finalizar la configuración.',
+  'lumen.setup.loadingServices': 'Cargando servicios…',
+  'lumen.setup.mediaServer': 'Servidor multimedia',
+  'lumen.setup.musicGroup': 'Música',
+  'lumen.setup.nextStep': 'Siguiente paso',
+  'lumen.setup.noServices': 'No hay servicios configurados.',
+  'lumen.setup.notConfigured': 'Sin configurar',
+  'lumen.setup.optionalServices':
+    'Los servicios de solicitudes, los clientes de descarga y Prowlarr son opcionales.',
+  'lumen.setup.otherGroup': 'Deportes y contenido para adultos',
+  'lumen.setup.password': 'Contraseña',
+  'lumen.setup.port': 'Puerto',
+  'lumen.setup.previousStep': 'Paso anterior',
+  'lumen.setup.prowlarr': 'Prowlarr',
+  'lumen.setup.readingGroup': 'Libros, audiolibros, cómics y revistas',
+  'lumen.setup.recommendedFirst':
+    'Los servicios de las categorías que has activado aparecen primero.',
+  'lumen.setup.returnToAdmin': 'Volver a Administración',
+  'lumen.setup.reviewRequestServices': 'Revisar los servicios de solicitudes',
+  'lumen.setup.reviewSetup': 'Revisar la configuración',
+  'lumen.setup.saveOrDiscardDownloads':
+    'Guarda o descarta los cambios en los clientes de descarga antes de continuar con la configuración.',
+  'lumen.setup.savedDownloadClients': 'clientes de descarga guardados',
+  'lumen.setup.savedLibraries': 'bibliotecas multimedia guardadas',
+  'lumen.setup.savedProwlarr': 'ajustes de Prowlarr guardados',
+  'lumen.setup.savedServiceSettings': 'ajustes de {service} guardados',
+  'lumen.setup.serviceGroup': 'Grupo de servicios',
+  'lumen.setup.setUpSeerrNG': 'Configurar SeerrNG',
+  'lumen.setup.setupGuide': 'Guía de configuración',
+  'lumen.setup.setupSteps': 'Pasos de configuración',
+  'lumen.setup.showAllOptions': 'Mostrar todas las opciones de configuración',
+  'lumen.setup.signInPlex': 'Iniciar sesión con Plex',
+  'lumen.setup.startGuided': 'Iniciar la configuración guiada',
+  'lumen.setup.step.categories': 'Categorías multimedia',
+  'lumen.setup.step.downloads': 'Clientes de descarga',
+  'lumen.setup.step.indexer': 'Prowlarr',
+  'lumen.setup.step.libraries': 'Bibliotecas del servidor multimedia',
+  'lumen.setup.step.review': 'Revisión',
+  'lumen.setup.step.services': 'Servicios de solicitudes',
+  'lumen.setup.unavailable': 'No disponible',
+  'lumen.setup.urlBase': 'URL base',
+  'lumen.setup.useHttps': 'Usar HTTPS',
+  'lumen.setup.username': 'Nombre de usuario',
+  'lumen.setup.videoGroup': 'Películas y series',
+  'lumen.account.themePreset': 'Tema predefinido incluido',
+  'lumen.account.themePresetPlaceholder': 'Elige un tema predefinido',
+  'lumen.account.themePresetHelp':
+    'Al aplicar un tema predefinido, se guarda en tu cuenta y se conservan los ajustes personalizados, que siguen teniendo prioridad.',
+  'lumen.account.applyThemePreset': 'Aplicar tema predefinido',
+  'lumen.account.resetThemeOverrides': 'Restablecer ajustes del tema',
+  'lumen.account.themeOverridesReset':
+    'Se han eliminado los ajustes personalizados del tema.',
+  'lumen.account.external.title': 'Listas externas de solicitudes',
+  'lumen.account.external.description':
+    'Conecta una lista de seguimiento pública de IMDb, la estantería «Por leer» de Goodreads o la estantería «Quiero leer» de Hardcover. Cada día se comprueba si hay novedades y se solicitan según tus permisos y los ajustes de aprobación habituales. Si no se pueden sincronizar las listas desde el servidor, puedes importar archivos CSV exportados desde IMDb.',
+  'lumen.account.external.url': 'URL de la lista pública',
+  'lumen.account.external.add': 'Añadir lista',
+  'lumen.account.external.token': 'Token de la API de Hardcover',
+  'lumen.account.external.connect': 'Conectar Hardcover',
+  'lumen.account.external.empty': 'No hay listas externas conectadas.',
+  'lumen.account.external.error':
+    'No se ha podido actualizar la lista externa. Inténtalo de nuevo.',
+  'lumen.account.external.added': 'Lista externa añadida.',
+  'lumen.account.external.connected':
+    'Hardcover conectado. Libros encontrados en tu estantería: {count}.',
+  'lumen.account.external.removed': 'Lista externa eliminada.',
+  'lumen.account.external.summary':
+    'Sincronización completada: {requested} nuevas solicitudes, {already} títulos ya solicitados, {unmatched} títulos no encontrados y {failed} errores.',
+  'lumen.account.external.tooLarge':
+    'El archivo exportado desde IMDb no puede superar los 5 MB.',
+  'lumen.account.external.import': 'Importar CSV de IMDb',
+  'lumen.account.external.sync': 'Sincronizar ahora',
+  'lumen.account.external.remove': 'Quitar',
+  'lumen.account.external.never': 'Aún sin sincronizar',
+  'lumen.account.external.imdb': 'Lista de seguimiento de IMDb',
+  'lumen.account.external.csv':
+    'Lista de seguimiento de IMDb (importación CSV)',
+  'lumen.account.external.goodreads': 'Estantería «Por leer» de Goodreads',
+  'lumen.account.external.hardcover': 'Estantería «Quiero leer» de Hardcover',
+  'lumen.account.bookSections.title':
+    'Secciones de libros y audiolibros en inicio',
+  'lumen.account.bookSections.description':
+    'Elige qué filas de libros y audiolibros aparecen en Descubre, oculta las que quieras y ordénalas.',
+  'lumen.account.bookSections.add': 'Añadir sección',
+  'lumen.account.bookSections.choose': 'Elige una sección',
+  'lumen.account.bookSections.enabled': 'Mostrar en inicio',
+  'lumen.account.bookSections.up': 'Subir',
+  'lumen.account.bookSections.down': 'Bajar',
+  'lumen.account.bookSections.empty':
+    'No hay ninguna sección seleccionada. Añade una para mostrar libros en Descubre.',
+  'lumen.account.bookSections.save': 'Guardar secciones',
+  'lumen.account.bookSections.saved':
+    'Se han guardado las secciones de libros de inicio.',
+  'lumen.account.bookSections.loadFailure':
+    'No se han podido cargar las secciones de libros de inicio.',
+  'lumen.account.bookSections.saveFailure':
+    'No se han podido guardar las secciones de libros de inicio.',
+  'lumen.account.bookSections.mismatch':
+    'Las secciones guardadas no coinciden con las seleccionadas. Revisa la configuración actual.',
+  'lumen.account.bookSections.option.popular:ebook': 'Libros populares',
+  'lumen.account.bookSections.option.new:ebook': 'Libros nuevos',
+  'lumen.account.bookSections.option.popular:audiobook':
+    'Audiolibros populares',
+  'lumen.account.bookSections.option.new:audiobook': 'Audiolibros nuevos',
+  'lumen.account.bookSections.option.subject:fantasy:ebook':
+    'Libros de fantasía',
+  'lumen.account.bookSections.option.subject:mystery:ebook':
+    'Libros de misterio',
+  'lumen.account.bookSections.option.subject:romance:ebook':
+    'Libros románticos',
+  'lumen.account.bookSections.option.subject:science_fiction:ebook':
+    'Libros de ciencia ficción',
+  'lumen.account.bookSections.option.subject:history:ebook':
+    'Libros de historia',
+  'lumen.account.bookSections.option.subject:biography:ebook': 'Biografías',
+  'lumen.account.bookSections.option.subject:fantasy:audiobook':
+    'Audiolibros de fantasía',
+  'lumen.account.bookSections.option.subject:mystery:audiobook':
+    'Audiolibros de misterio',
+  'lumen.account.bookSections.option.subject:romance:audiobook':
+    'Audiolibros románticos',
+  'lumen.account.bookSections.option.subject:science_fiction:audiobook':
+    'Audiolibros de ciencia ficción',
+  'lumen.account.bookSections.option.subject:history:audiobook':
+    'Audiolibros de historia',
+  'lumen.account.bookSections.option.subject:biography:audiobook':
+    'Audiolibros biográficos',
+  'lumen.discover.audiobookRequested': 'Se ha solicitado {title}.',
+  'lumen.discover.audiobookRequestFailed':
+    'No se ha podido completar la solicitud del audiolibro.',
+  'lumen.discover.audiobookLoadFailed':
+    'No se ha podido cargar esta sección de audiolibros.',
+  'lumen.discover.requesting': 'Solicitando…',
+  'lumen.discover.requested': 'Solicitado',
+  'lumen.discover.request': 'Solicitar',
+  'lumen.discover.bookSectionsFailed':
+    'No se han podido cargar las estanterías personales.',
+  'lumen.tunerr.saveFailed': 'No se han podido guardar los ajustes de Tunerr.',
+  'lumen.software.saveFailed':
+    'No se han podido guardar los ajustes de adquisición de software.',
+  'lumen.automaticBlocklist.what': 'ajustes de bloqueo automático',
+  'lumen.automaticBlocklist.keywordIds':
+    'ID de palabras clave bloqueadas de TMDB',
+  'lumen.automaticBlocklist.find': 'Buscar palabras clave',
+  'lumen.automaticBlocklist.limit':
+    'Límite de páginas por etiqueta o género de bloqueo',
+  'lumen.automaticBlocklist.limitHelp':
+    'Introduce un número entero entre 0 y 250.',
+  'lumen.automaticBlocklist.genreWhat': 'géneros',
+  'lumen.music.requestQuotaReached':
+    'Has alcanzado el límite de solicitudes de música.',
+  'lumen.music.requestsRemaining':
+    'Solicitudes de música restantes: {remaining} de {limit}.',
+  'lumen.issues.field.releaseDate': 'Fecha de estreno',
+  'lumen.issues.field.runtime': 'Duración',
+  'lumen.issues.field.createdBy': 'Creado por',
+  'lumen.issues.field.createdDate': 'Fecha de creación',
+  'lumen.issues.field.description': 'Descripción',
+  'lumen.issues.field.type': 'Tipo',
+  'lumen.issues.field.affectedSeasons': 'Temporadas afectadas',
+  'lumen.issues.field.status': 'Estado',
+  'lumen.issues.field.details': 'Detalles',
+  'lumen.issues.unavailable': 'No disponible',
+  'lumen.issues.viewDiscussion': 'Ver conversación',
+  'lumen.issues.field.firstPublished': 'Primera publicación',
+  'lumen.issues.field.latestIssue': 'Último número',
+  'lumen.issues.field.pages': 'Páginas',
+  'lumen.issues.field.issues': 'Incidencias',
+  'lumen.issues.mediaUnavailable': 'Información del contenido no disponible',
+  'lumen.availabilitySubscription.subscribe': 'Avisarme cuando esté disponible',
+  'lumen.availabilitySubscription.unsubscribe':
+    'Desactivar los avisos de disponibilidad',
+  'lumen.availabilitySubscription.subscribed':
+    'Te avisaremos cuando este título esté disponible.',
+  'lumen.availabilitySubscription.unsubscribed':
+    'Los avisos de disponibilidad están desactivados.',
+  'lumen.availabilitySubscription.requestEnded':
+    'Ya no hay ninguna solicitud activa de otro usuario para este título.',
+  'lumen.availabilitySubscription.updateFailed':
+    'No se han podido actualizar los avisos de disponibilidad. Inténtalo de nuevo.',
+  'lumen.mediaServerCollections.title': 'Colecciones de {server}',
+  'lumen.mediaServerCollections.add': 'Añadir a {name}',
+  'lumen.mediaServerCollections.remove': 'Quitar de {name}',
+  'lumen.mediaServerCollections.added': 'Se ha añadido a {name}',
+  'lumen.mediaServerCollections.removed': 'Se ha quitado de {name}',
+  'lumen.mediaServerCollections.updateFailed':
+    'No se ha podido confirmar el cambio en la colección. Recarga la página y vuelve a intentarlo.',
+  'lumen.mediaServerCollections.link': 'Vincula primero tu cuenta de {server}.',
+  'lumen.mediaServerCollections.permission':
+    'Tu cuenta de {server} no tiene permisos para gestionar colecciones.',
+  'lumen.mediaServerCollections.missing':
+    'Esta serie no está en la biblioteca de {server} a la que tienes acceso.',
+  'lumen.mediaServerCollections.limit':
+    'La lista de colecciones de {server} es demasiado grande para mostrarla de forma segura.',
+  'lumen.mediaServerCollections.unavailable':
+    'Las colecciones no están disponibles en este servidor.',
+  'lumen.mediaServerCollections.empty':
+    'Crea primero una colección en {server}.',
+  'lumen.mediaServerCollections.loading': 'Cargando colecciones…',
+  'lumen.mediaServerCollections.loadFailed':
+    'No se han podido cargar o confirmar las colecciones.',
+  'lumen.mediaServerCollections.retry': 'Recargar colecciones',
+  'lumen.tv.episodeQueue.off': 'Cola de episodios: desactivada',
+  'lumen.tv.episodeQueue.one': 'Cola de episodios: 1 episodio',
+  'lumen.tv.episodeQueue.many': 'Cola de episodios: {count} episodios',
+  'lumen.videoPlayback.open': 'Opciones de reproducción',
+  'lumen.videoPlayback.title': 'Reproducir película',
+  'lumen.videoPlayback.quality4k': 'Calidad de reproducción: 4K',
+  'lumen.videoPlayback.qualityHd': 'Calidad de reproducción: HD',
+  'lumen.videoPlayback.catalog': 'Película disponible para reproducir',
+  'lumen.videoPlayback.catalogFailure':
+    'No se ha podido cargar el contenido para reproducirlo',
+  'lumen.videoPlayback.devices': 'Dispositivos de reproducción',
+  'lumen.videoPlayback.devicesFailure':
+    'No se han podido cargar los dispositivos de reproducción',
+  'lumen.videoPlayback.retry': 'Reintentar',
+  'lumen.videoPlayback.unavailable':
+    'No hay ninguna película que se pueda reproducir con esta calidad.',
+  'lumen.videoPlayback.loadingDevices':
+    'Cargando dispositivos de reproducción…',
+  'lumen.videoPlayback.device': 'Dispositivo',
+  'lumen.videoPlayback.chooseDevice': 'Elegir…',
+  'lumen.videoPlayback.starting': 'Iniciando…',
+  'lumen.videoPlayback.playOnDevice': 'Reproducir en un dispositivo',
+  'lumen.videoPlayback.noDevices':
+    'No hay dispositivos de reproducción activos y autorizados.',
+  'lumen.videoPlayback.deviceFailure':
+    'No se ha podido iniciar la reproducción. Comprueba el dispositivo seleccionado.',
+  'lumen.videoPlayback.playlistFailure':
+    'No se ha podido crear la lista de reproducción.',
+  'lumen.videoPlayback.started': 'Se ha iniciado la reproducción en {device}.',
+  'lumen.videoPlayback.playlistWarning':
+    'Al crear una lista de reproducción, se reemplazará la lista «Selección actual» del servidor multimedia.',
+  'lumen.videoPlayback.creating': 'Creando…',
+  'lumen.videoPlayback.createPlaylist': 'Crear lista de reproducción',
+  'lumen.videoPlayback.openPlaylist': 'Abrir en el servidor multimedia',
+  'lumen.videoPlayback.close': 'Cerrar',
+  'lumen.videoPlayback.invalidDevices':
+    'No se han podido verificar los dispositivos de reproducción.',
+  'lumen.videoPlayback.seriesTitle': 'Reproducir serie',
+  'lumen.videoPlayback.catalogSeries': 'Episodios que se pueden reproducir',
+  'lumen.videoPlayback.invalidCatalog':
+    'No se han podido verificar los elementos para reproducir.',
+  'lumen.videoPlayback.episodes': 'Episodios',
+  'lumen.videoPlayback.episodesUnavailable':
+    'No hay episodios que se puedan reproducir en esta calidad.',
+  'lumen.videoPlayback.selectEpisode':
+    'Selecciona al menos un episodio que se pueda reproducir.',
+  'lumen.videoPlayback.selectSeason':
+    'Seleccionar todos los episodios de {season}',
+  'lumen.issues.openIssues': 'Incidencias abiertas',
+  'lumen.tvAvailability.title': 'Disponibilidad de episodios',
+  'lumen.tvAvailability.seasonLabel': 'Temporada para consultar',
+  'lumen.tvAvailability.what': 'disponibilidad de episodios',
+  'lumen.tvAvailability.loadFailure':
+    'No se ha podido cargar la disponibilidad de episodios',
+  'lumen.tvAvailability.retry': 'Reintentar',
+  'lumen.tvAvailability.loading': 'Cargando episodios…',
+  'lumen.tvAvailability.empty': 'No se han encontrado episodios.',
+  'lumen.tvAvailability.noVisibleFile': 'No consta ningún archivo visible',
+  'lumen.tvAvailability.noFile': 'No consta ningún archivo',
+  'lumen.tvAvailability.sourceHd': '{source} HD',
+  'lumen.tvAvailability.source4k': '{source} 4K',
+  'lumen.tvAvailability.sharedHd': 'HD compartido',
+  'lumen.tvAvailability.shared4k': '4K compartido',
+  'lumen.quickRequest.chooseDestination': 'Elige el destino',
+  'lumen.quickRequest.chooseQuality': 'Elige la calidad',
+  'lumen.quickRequest.entireSeries': 'Serie completa',
+  'lumen.quickRequest.quotaApproval':
+    'Esta solicitud supera tu cuota. Puedes pedirle a una persona que gestiona las solicitudes que la apruebe.',
+  'lumen.quickRequest.requestAnyway': 'Solicitar de todos modos',
+  'lumen.quickRequest.requestApprovalAnyway': 'Pedir aprobación de todos modos',
+  'lumen.quickRequest.title': 'Solicitar {title}',
+  'lumen.gameContent.title': 'Contenido de juegos',
+  'lumen.gameContent.contentToRequest': 'Contenido que quieres solicitar',
+  'lumen.gameContent.baseGame': 'Juego base',
+  'lumen.gameContent.selectedAddons': 'Complementos seleccionados',
+  'lumen.gameContent.completeEdition': 'Edición completa',
+  'lumen.gameContent.inLibrary': 'En la biblioteca',
+  'lumen.gameContent.storyContent': 'Contenido de historia',
+  'lumen.gameContent.nonStoryContent': 'Contenido ajeno a la historia',
+  'lumen.gameContent.contentTypeUnknown': 'Tipo de contenido desconocido',
+  'lumen.gameContent.itemsMissing': 'Faltan {count} elementos en tu biblioteca',
+  'lumen.gameContent.itemMissing': 'Falta 1 elemento en tu biblioteca.',
+  'lumen.gameContent.loading': 'Comprobando las ediciones…',
+  'lumen.gameContent.editionContentsUnknown':
+    'No se sabe qué incluye la edición.',
+  'lumen.gameContent.baseOwned': 'Ya tienes el juego base.',
+  'lumen.gameContent.baseNotOwned':
+    'El juego base aún no está en tu biblioteca.',
+  'lumen.gameContent.requestSummary': 'Qué incluye la solicitud',
+  'lumen.gameContent.summaryBase': 'Solicitar el juego base.',
+  'lumen.gameContent.summaryAddons':
+    'Solicitar el juego base si hace falta, además de: {titles}.',
+  'lumen.gameContent.summaryChooseAddons':
+    'Elige al menos un complemento o selecciona el juego base.',
+  'lumen.gameContent.summaryEdition':
+    'Solicitar {title} y el contenido que te falte.',
+  'lumen.cards.preferenceDescription':
+    'Muestra los títulos debajo de los carteles de películas, series, música y libros. Puedes ajustar esta opción por tipo en los ajustes de la cuenta.',
+  'lumen.requestEdit.title': 'Editar la solicitud de {title}',
+  'lumen.requestEdit.askedBy': 'Solicitado por {name}',
+  'lumen.requestEdit.seasons': 'Temporadas',
+  'lumen.requestEdit.requestedEpisodes': '{count} episodios solicitados',
+  'lumen.requestEdit.episodeCount': '{count} episodios',
+  'lumen.requestEdit.approve': 'Aprobar',
+  'lumen.requestEdit.save': 'Guardar',
+  'lumen.requestEdit.saveAndRetry': 'Guardar y reintentar',
+  'lumen.requestEdit.approved': 'Solicitud aprobada',
+  'lumen.requestEdit.changedAndSent': 'Solicitud modificada y reenviada',
+  'lumen.requestEdit.changed': 'Solicitud modificada',
+  'lumen.requestEdit.couldNotChange': 'No se ha podido modificar la solicitud',
+  'lumen.liveTv.airings': 'Emisiones de TV en directo',
+  'lumen.liveTv.checkingGuide': 'Consultando la guía…',
+  'lumen.liveTv.unavailable': 'La TV en directo no está disponible.',
+  'lumen.liveTv.guideNotReady': 'La guía de TV en directo aún no está lista.',
+  'lumen.liveTv.checkAgain': 'Volver a comprobar',
+  'lumen.liveTv.noAirings':
+    'No hay próximas emisiones que coincidan con este título.',
+  'lumen.liveTv.viewOnly':
+    'Tu cuenta puede consultar las emisiones, pero no solicitar grabaciones.',
+  'lumen.liveTv.seriesSubmitted': 'Solicitud de la serie enviada',
+  'lumen.liveTv.recordSeries': 'Grabar la serie',
+  'lumen.liveTv.seasonEpisode': 'Temporada {season}, episodio {episode}',
+  'lumen.liveTv.requestSubmitted': 'Solicitud enviada',
+  'lumen.liveTv.recordAiring': 'Grabar la emisión',
+  'lumen.liveTv.viewRecordings': 'Ver grabaciones',
+  'lumen.liveTv.findAirings': 'Buscar emisiones de TV en directo',
+  'lumen.liveTv.recordingPending':
+    'La solicitud de grabación está pendiente de aprobación.',
+  'lumen.liveTv.recordingScheduled': 'Grabación programada.',
+  'lumen.liveTv.recordingFailed': 'No se ha podido solicitar la grabación.',
+  'lumen.continuation.title': 'Dónde seguir en el manga o la novela',
+  'lumen.continuation.hideSources': 'Ocultar fuentes',
+  'lumen.continuation.findSources': 'Buscar fuentes',
+  'lumen.continuation.season': 'Temporada',
+  'lumen.continuation.seasonLabel': 'Temporada desde la que continuar',
+  'lumen.continuation.thisEntry': 'Esta ficha de anime',
+  'lumen.continuation.seasonNumber': 'Temporada {number}',
+  'lumen.continuation.sourceMaterial': 'obra original',
+  'lumen.continuation.searching': 'Buscando la obra original…',
+  'lumen.continuation.noSource':
+    'No se ha encontrado la obra original de esta temporada.',
+  'lumen.continuation.ordered':
+    'Las temporadas se corresponden según el orden de estreno.',
+  'lumen.continuation.novel': 'Novela',
+  'lumen.continuation.manga': 'Manga',
+  'lumen.continuation.confidence': 'Fiabilidad {confidence}',
+  'lumen.continuation.confidence.high': 'alta',
+  'lumen.continuation.confidence.moderate': 'media',
+  'lumen.continuation.confidence.low': 'baja',
+  'lumen.continuation.seasonEndsAt': 'La temporada termina en {position}.',
+  'lumen.continuation.seasonEndUnknown':
+    'No se sabe en qué punto termina la temporada.',
+  'lumen.continuation.estimated': 'Punto de continuación estimado',
+  'lumen.continuation.continueAt': 'Continuar en',
+  'lumen.continuation.estimateHint':
+    'La estimación se basa en el punto en el que termina la temporada. El catálogo no indica dónde retomar la lectura.',
+  'lumen.continuation.volumeUnconfirmed':
+    'No se ha confirmado en qué tomo continuar.',
+  'lumen.continuation.translationPending': 'Traducción pendiente',
+  'lumen.continuation.available': 'Disponible',
+  'lumen.continuation.inLanguage': 'en {language}',
+  'lumen.continuation.evidence': 'Indicios de coincidencia',
+  'lumen.continuation.searchFor': 'Buscar {title}',
+  'lumen.continuation.volume': 'Tomo {number}',
+  'lumen.continuation.chapter': 'Capítulo {number}',
+  'lumen.continuation.target.start': 'Empezar desde el principio',
+  'lumen.continuation.target.continuation': 'Abrir el volumen de continuación',
+  'lumen.continuation.target.series': 'Abrir la serie de origen',
+  'lumen.managedPermissions.adminWarning':
+    'Los administradores tienen todos los permisos.',
+  'lumen.managedPermissions.ageGate': 'Restricción por edad',
+  'lumen.managedPermissions.ageGate.default':
+    'Usar la configuración del servidor',
+  'lumen.managedPermissions.ageGate.restricted': 'Con restricciones',
+  'lumen.managedPermissions.ageGate.unrestricted': 'Sin restricciones',
+  'lumen.managedPermissions.confirmBody':
+    'Los nuevos permisos se aplican de inmediato.',
+  'lumen.managedPermissions.confirmTitle': '¿Guardar los permisos de {name}?',
+  'lumen.managedPermissions.delegationWarning':
+    'Esta cuenta tiene permisos que quedan fuera del acceso que se te ha delegado.',
+  'lumen.managedPermissions.destinationsLabel': 'Destinos de las solicitudes',
+  'lumen.managedPermissions.goBack': 'Volver',
+  'lumen.managedPermissions.groupLabel': 'Permisos explícitos',
+  'lumen.managedPermissions.loadFailure':
+    'No se han podido cargar los permisos',
+  'lumen.managedPermissions.loading': 'Cargando permisos…',
+  'lumen.managedPermissions.radarrLoadFailure':
+    'No se han podido cargar los destinos de Radarr',
+  'lumen.managedPermissions.retry': 'Reintentar',
+  'lumen.managedPermissions.save': 'Guardar permisos',
+  'lumen.managedPermissions.saveFailure':
+    'No se han podido guardar los permisos.',
+  'lumen.managedPermissions.saved': 'Permisos guardados.',
+  'lumen.managedPermissions.sonarrLoadFailure':
+    'No se han podido cargar los destinos de Sonarr',
+  'lumen.managedPermissions.title': 'Permisos explícitos',
+  'lumen.permissions.group.4k': '4K',
+  'lumen.permissions.group.administration': 'Administración',
+  'lumen.permissions.group.auto-approve': 'Aprobación automática',
+  'lumen.permissions.group.auto-request-from-watchlists':
+    'Solicitudes automáticas desde las listas de seguimiento',
+  'lumen.permissions.group.issues-and-visibility': 'Incidencias y visibilidad',
+  'lumen.permissions.group.other': 'Otros',
+  'lumen.permissions.group.requests': 'Solicitudes',
+  'lumen.accessibility.chooseEdition': 'Elegir edición',
+  'lumen.accessibility.chooseSeasons': 'Elegir temporadas',
+  'lumen.accessibility.browseGenre': 'Explorar {name}',
+  'lumen.accessibility.browseMoviesFromCompany': 'Explorar películas de {name}',
+  'lumen.accessibility.browseSeriesFromCompany': 'Explorar series de {name}',
+  'lumen.accessibility.loading': 'Cargando',
+  'lumen.accessibility.read': 'Leer',
+  'lumen.accessibility.readInKavita': 'Leer {title} en Kavita',
+  'lumen.accessibility.requestAnotherNarrator': 'Solicitar otro narrador',
+  'lumen.accessibility.scrollBack': 'Desplazar hacia atrás',
+  'lumen.accessibility.scrollForward': 'Desplazar hacia delante',
+  'lumen.collectionDetail.added':
+    'Se ha añadido la colección a la lista de bloqueo.',
+  'lumen.collectionDetail.blockedCount':
+    '{blocked} de {total} en la lista de bloqueo',
+  'lumen.collectionDetail.blocklist': 'Bloquear colección',
+  'lumen.collectionDetail.blocklistExplanation':
+    'Se bloquearán las nuevas solicitudes de cualquiera de las películas de esta colección.',
+  'lumen.collectionDetail.changeUnconfirmed':
+    'No se ha podido confirmar el cambio. Comprueba la colección antes de volver a intentarlo.',
+  'lumen.collectionDetail.checkFailure':
+    'No se ha podido comprobar el servidor multimedia.',
+  'lumen.collectionDetail.checkingLibraries':
+    'Comprobando las bibliotecas del servidor multimedia…',
+  'lumen.collectionDetail.confirmBlocklist': '¿Bloquear esta colección?',
+  'lumen.collectionDetail.confirmUnblock': '¿Desbloquear esta colección?',
+  'lumen.collectionDetail.item': 'esta colección',
+  'lumen.collectionDetail.loadFailure': 'No se ha podido cargar esta colección',
+  'lumen.collectionDetail.loading': 'Cargando colección…',
+  'lumen.collectionDetail.mediaServerCollection':
+    'Colección del servidor multimedia',
+  'lumen.collectionDetail.mediaServerLibraries':
+    'bibliotecas del servidor multimedia',
+  'lumen.collectionDetail.movieCount': '{count} películas',
+  'lumen.collectionDetail.movies': 'Películas',
+  'lumen.collectionDetail.noMovies': 'No hay películas en la lista.',
+  'lumen.collectionDetail.notFound': 'No se ha encontrado la colección.',
+  'lumen.collectionDetail.oneMovie': '{count} película',
+  'lumen.collectionDetail.removed':
+    'Se ha quitado la colección de la lista de bloqueo.',
+  'lumen.collectionDetail.retry': 'Reintentar',
+  'lumen.collectionDetail.serverUnsupported':
+    'Este servidor multimedia no permite modificar colecciones.',
+  'lumen.collectionDetail.unblock': 'Desbloquear colección',
+  'lumen.collectionDetail.unblockExplanation':
+    'Se quitarán de la lista de bloqueo todas las películas de esta colección, incluidas las que se hayan bloqueado por separado.',
+  'lumen.collectionDetail.verifyFailure':
+    'No se ha podido verificar esta colección en el servidor multimedia.',
+  'lumen.collectionDetail.watchTrailer': 'Ver tráiler',
+  'lumen.requestFiles.audiobook': 'Audiolibro',
+  'lumen.requestFiles.availableRequests': 'solicitudes disponibles',
+  'lumen.requestFiles.checking': 'Buscando archivos descargables…',
+  'lumen.requestFiles.checkingRequests': 'Comprobando tus solicitudes…',
+  'lumen.requestFiles.close': 'Cerrar',
+  'lumen.requestFiles.dialogLabel': 'Descargar archivos de las solicitudes',
+  'lumen.requestFiles.downloadAudiobook': 'Descargar audiolibro',
+  'lumen.requestFiles.downloadEbook': 'Descargar libro electrónico',
+  'lumen.requestFiles.ebook': 'Libro electrónico',
+  'lumen.requestFiles.item': 'archivos de las solicitudes',
+  'lumen.requestFiles.loadFailure':
+    'No se han podido cargar los archivos de las solicitudes',
+  'lumen.requestFiles.none': 'No se han encontrado archivos descargables.',
+  'lumen.requestFiles.request': 'Solicitud',
+  'lumen.requestFiles.requestNumber': 'Solicitud n.º {id}',
+  'lumen.requestFiles.requestsLoadFailure':
+    'No se han podido cargar las solicitudes disponibles',
+  'lumen.requestFiles.retry': 'Volver a comprobar',
+  'lumen.requestFiles.sourcesFailed':
+    'No se han podido comprobar algunas fuentes.',
+  'lumen.requestFiles.title': 'Descargar archivos',
+  'lumen.detail.serverLoadFailed':
+    'No se han podido cargar los servidores de solicitudes.',
+  'lumen.detail.serverSettingsFailed':
+    'No se han podido cargar las opciones de solicitud de {service}. Comprueba el servicio e inténtalo de nuevo.',
+  'lumen.requests.row.comicProgress': '{owned} de {total} en la biblioteca',
+  'lumen.requests.row.partlyInLibrary': 'En parte en la biblioteca',
+  'lumen.requests.row.complete': 'Completo',
+  'lumen.requests.row.inLibrary': 'En la biblioteca',
+  'lumen.requests.row.fourKOn': 'En 4K en {server}',
+  'lumen.requests.row.onServer': 'En {server}',
+  'lumen.requests.row.waitingApproval': 'Pendiente de aprobación',
+  'lumen.requests.row.requested': 'Solicitado',
+  'lumen.requests.row.approved': 'Aprobado',
+  'lumen.requests.row.searching': 'Buscando',
+  'lumen.requests.row.queued': 'En cola',
+  'lumen.requests.row.downloading': 'Descargando',
+  'lumen.requests.row.downloadingPercent': 'Descargando: {percent}%',
+  'lumen.requests.row.importing': 'Importando',
+  'lumen.requests.row.differentEdition': 'Hay otra edición en la biblioteca',
+  'lumen.requests.row.checkingLibrary': 'Comprobando la biblioteca',
+  'lumen.requests.row.failed': 'No se ha podido conseguir',
+  'lumen.requests.row.declined': 'Rechazado',
+  'lumen.requests.row.cancelled': 'Cancelado',
+  'lumen.requests.row.unavailable': 'No disponible',
+  'lumen.requests.row.statusUnavailable': 'Estado no disponible',
+  'lumen.requests.row.partlyOnServer': 'En parte en {server}',
+  'lumen.people.externalLinks': 'Enlaces externos',
+  'lumen.people.showMoreBiography': 'Ver más de la biografía',
+  'lumen.people.showLessBiography': 'Ver menos de la biografía',
+  'lumen.collectionMetadata.cast': 'Reparto',
+  'lumen.collectionMetadata.crew': 'Equipo técnico',
+  'lumen.collectionMetadata.subjectTags': 'Etiquetas temáticas',
+  'lumen.collectionMetadata.loading': 'Cargando los detalles de la colección…',
+  'lumen.collectionMetadata.loadFailure':
+    'No se han podido cargar los detalles de la colección.',
+  'lumen.collectionMetadata.partialFailure':
+    'No se han podido cargar algunos detalles de las películas.',
+  'lumen.collectionMetadata.retry': 'Reintentar',
+  'lumen.collectionMetadata.noCredits': 'No hay créditos disponibles.',
+  'lumen.collectionMetadata.noTags': 'No hay etiquetas temáticas disponibles.',
+  'lumen.music.ratings': 'Valoraciones',
+  'lumen.music.ratingsFailed': 'No se han podido cargar las valoraciones.',
+  'lumen.music.ratingUnavailable': '{source}: no disponible temporalmente',
+  'lumen.music.ratingScore': '{source}: {score}/{scale} con {votes} votos',
+  'lumen.music.noRating': '{source}: sin valoración',
+  'lumen.music.editionCompare': 'Comparar ediciones',
+  'lumen.music.editionRequested': 'Se ha solicitado {title}.',
+  'lumen.music.editionRequestFailed': 'No se ha podido solicitar esta edición.',
+  'lumen.music.editionTrackCount': '{count} pistas',
+  'lumen.music.extraTracks': 'Pistas adicionales: {tracks}',
+  'lumen.music.missingTracks': 'Pistas que faltan: {tracks}',
+  'lumen.music.requestEdition': 'Solicitar esta edición',
+  'lumen.music.editionMasteringNote':
+    'La masterización puede variar entre ediciones. La lista de pistas por sí sola no determina la calidad del sonido.',
+  'lumen.music.edition.standard': 'Estándar',
+  'lumen.music.edition.deluxe': 'Deluxe',
+  'lumen.music.edition.remaster': 'Remasterizada',
+  'lumen.music.edition.expanded': 'Ampliada',
+  'lumen.music.edition.anniversary': 'De aniversario',
+  'lumen.music.edition.other': 'Otra',
+  'lumen.music.health.button': 'Estado de la biblioteca',
+  'lumen.music.health.title': 'Estado de la biblioteca',
+  'lumen.music.health.loading': 'Comprobando la biblioteca de música…',
+  'lumen.music.health.loadFailed':
+    'No se ha podido cargar el estado del álbum en la biblioteca.',
+  'lumen.music.health.retry': 'Reintentar',
+  'lumen.music.health.none':
+    'No se han encontrado incidencias abiertas para este álbum.',
+  'lumen.music.health.severity': 'Gravedad',
+  'lumen.music.health.status': 'Estado',
+  'lumen.music.health.fixable': 'Se puede corregir automáticamente',
+  'lumen.music.health.starting': 'Iniciando…',
+  'lumen.music.health.fixAll': 'Corregir {count} incidencias con Soulseek',
+  'lumen.music.health.started':
+    'Se ha iniciado la corrección de {count} incidencias.',
+  'lumen.music.health.failed':
+    'No se ha podido iniciar la reparación de la biblioteca.',
+  'lumen.music.health.SuspectedTranscode': 'Posible transcodificación',
+  'lumen.music.health.NonCanonicalVariant': 'Variante no canónica',
+  'lumen.music.health.TrackNotInTaggedRelease':
+    'La pista no pertenece a la edición indicada en las etiquetas',
+  'lumen.music.health.MissingTrackInRelease': 'Falta una pista',
+  'lumen.music.health.CorruptedFile': 'Archivo dañado',
+  'lumen.music.health.MissingMetadata': 'Faltan metadatos',
+  'lumen.music.health.MultipleVariants': 'Varias variantes',
+  'lumen.music.health.WrongDuration': 'Duración incorrecta',
+  'lumen.music.health.fixOne': 'Solucionar 1 incidencia con Soulseek',
+  'lumen.videoRating.critics': 'Crítica de Rotten Tomatoes',
+  'lumen.videoRating.audience': 'Público de Rotten Tomatoes',
+  'lumen.videoRating.imdb': 'IMDb',
+  'lumen.videoRating.metacritic': 'Metacritic',
+  'lumen.videoRating.trakt': 'Trakt',
+  'lumen.videoRating.tmdb': 'TMDB',
+  'lumen.videoRating.criticsShort': 'C',
+  'lumen.videoRating.audienceShort': 'P',
+  'lumen.videoRating.heading': 'Valoraciones',
+  'lumen.videoRating.showForTitle': 'Mostrar valoraciones de {title}',
+  'lumen.videoRating.close': 'Cerrar valoraciones',
+  'lumen.videoRating.loading': 'Cargando valoraciones…',
+  'lumen.videoRating.unavailable': 'No hay valoraciones disponibles',
+  'lumen.videoRating.loadFailed': 'No se han podido cargar las valoraciones.',
+  'lumen.manageVideo.downloadClient': 'Cliente: {name}',
+  'lumen.manageVideo.liveSeeds': 'Semillas: {count}',
+  'lumen.admin.dest.aurral': 'Servicios de Aurral',
+  'lumen.collectors.unavailableSocial':
+    'Para ver las selecciones de los coleccionistas, hay que activar la federación social.',
+  'lumen.music.all': 'Todo',
+  'lumen.music.artists': 'Artistas',
+  'lumen.music.browseCatalog': 'Explorar catálogo',
+  'lumen.music.genres': 'Géneros',
+  'lumen.music.genresArtists': 'Artistas de {genre}',
+  'lumen.music.newReleases': 'Novedades',
+  'lumen.music.noGenreMatches': 'No se han encontrado artistas de este género.',
+  'lumen.music.noRequests': 'Aún no hay solicitudes de música.',
+  'lumen.music.noResults': 'Prueba con otro artista, álbum o canción.',
+  'lumen.music.noResultsTitle': 'Sin resultados',
+  'lumen.music.requestSong': 'Solicitar canción',
+  'lumen.music.requestTrack': 'Solicitar pista',
+  'lumen.music.requestingTrack': 'Enviando solicitud…',
+  'lumen.music.requestedSongToast': 'Se ha solicitado {title}',
+  'lumen.music.requestSongFailed': 'No se ha podido solicitar esta canción.',
+  'lumen.music.requestStatus.searching': 'En búsqueda',
+  'lumen.music.requestStatus.declined': 'Rechazada',
+  'lumen.music.requestStatus.failed': 'Fallida',
+  'lumen.music.requestStatus.cancelled': 'Cancelada',
+  'lumen.music.searchPlaceholderAurral':
+    'Buscar canciones, álbumes y artistas…',
+  'lumen.music.seeAllSongs': 'Ver todas las canciones',
+  'lumen.music.shortcuts': 'Accesos directos de música',
+  'lumen.music.singlesEps': 'Sencillos y EP',
+  'lumen.music.songs': 'Canciones',
+  'lumen.music.subtitleAurral':
+    'Solicita un álbum y Aurral lo añadirá a tu biblioteca de música.',
+  'lumen.music.topResult': 'Resultado principal',
+  'lumen.music.topSongs': 'Canciones destacadas',
+  'lumen.music.trendingArtists': 'Artistas en tendencia',
+  'lumen.music.trendingSongs': 'Canciones en tendencia',
+  'lumen.music.type.album': 'Álbum',
+  'lumen.music.type.artist': 'Artista',
+  'lumen.music.type.song': 'Canción',
+  'lumen.music.viewAll': 'Ver todo',
+  'lumen.music.yourRequests': 'Tus solicitudes de música',
+  'lumen.requests.openInAurral': 'Abrir en Aurral',
+  'lumen.requests.openTrackRequests': 'Abrir solicitudes de canciones',
+  'lumen.shell.searchMusic': 'Buscar álbumes y artistas…',
+  'lumen.songIdentify.unavailable':
+    'Para identificar canciones, un administrador debe conectar slskdN.',
+  'lumen.songIdentify.unavailableAurral':
+    'La identificación de canciones no estará disponible hasta que un administrador active las solicitudes de canciones en Aurral.',
+  'lumen.trackRequests.unavailable':
+    'Las solicitudes de canciones no estarán disponibles hasta que un administrador conecte Aurral o slskdN.',
+  'lumen.trackRequests.unavailableAurral':
+    'Las solicitudes de canciones no estarán disponibles hasta que un administrador las active en Aurral.',
+  'lumen.podcasts.allCategories': 'Todas',
+  'lumen.podcasts.becauseGenre': 'Más pódcasts de {genre}',
+  'lumen.podcasts.categories': 'Categorías',
+  'lumen.podcasts.downloadingNow': 'Descargando',
+  'lumen.podcasts.downloads': 'Descargas',
+  'lumen.podcasts.followFailed': 'No se ha podido seguir este pódcast.',
+  'lumen.podcasts.followHelpPreview':
+    'Al seguir el pódcast, se añade a tus pódcasts y se descargan los tres episodios más recientes y los nuevos a medida que se publican. También puedes descargar solo los episodios que quieras.',
+  'lumen.podcasts.followTitle': '¿Seguir {title}?',
+  'lumen.podcasts.followedToast': 'Siguiendo {title}',
+  'lumen.podcasts.inYourPodcasts': 'En tus pódcasts',
+  'lumen.podcasts.newEpisodes': 'Episodios nuevos',
+  'lumen.podcasts.notSetUp': 'Los pódcasts aún no están configurados',
+  'lumen.podcasts.notSetUpHelp':
+    'Para usar los pódcasts, necesitas una biblioteca de pódcasts en Audiobookshelf.',
+  'lumen.podcasts.searchPlaceholder2': 'Buscar pódcasts por nombre o tema…',
+  'lumen.podcasts.sections': 'Secciones de pódcasts',
+  'lumen.podcasts.subscribeBody':
+    'Los tres episodios más recientes se descargan ahora y los nuevos se descargarán a medida que se publiquen. Después podrás elegir episodios anteriores.',
+  'lumen.podcasts.title': 'Pódcasts',
+  'lumen.podcasts.topInGenre': 'Lo más destacado de {genre}',
+  'lumen.podcasts.topPodcasts': 'Pódcasts destacados',
+  'lumen.podcasts.unavailable': 'No se han podido cargar los pódcasts',
+  'lumen.podcasts.waiting': 'En espera',
+  'lumen.podcasts.welcomeBody':
+    'Sigue un pódcast y sus nuevos episodios se descargarán automáticamente. Busca arriba o empieza por las listas de éxitos de abajo.',
+  'lumen.podcasts.welcomeTitle': 'Encuentra algo que escuchar',
+  'lumen.podcasts.yourShows': 'Tus pódcasts',
+  'lumen.music.discover': 'Descubre',
+  'lumen.music.activity': 'Actividad',
+  'lumen.podcasts.openAbs': 'Abrir Audiobookshelf',
+  'lumen.podcasts.inLibrary': 'En tus pódcasts',
+  'lumen.podcasts.episodeCount': '{count} episodios',
+  'lumen.podcasts.followingShort': 'Siguiendo',
+  'lumen.podcasts.downloadedShort': '{count} descargados',
+  'lumen.podcasts.keepTyping': 'Sigue escribiendo para buscar pódcasts.',
+  'lumen.podcasts.tryAnother': 'Prueba con otro nombre o tema.',
+  'lumen.podcasts.moreShows': 'Más pódcasts',
+  'lumen.podcasts.shows': 'Pódcasts',
+  'lumen.podcasts.openShow': 'Abrir pódcast',
+  'lumen.podcasts.openShowInAbs': 'Abrir {title} en Audiobookshelf',
+  'lumen.podcasts.empty': 'Aún no hay pódcasts',
+  'lumen.podcasts.emptyHelp2':
+    'Encuentra un pódcast en Descubre o búscalo. Si lo sigues, los nuevos episodios se descargarán automáticamente.',
+  'lumen.podcasts.filterShows': 'Filtrar tus pódcasts',
+  'lumen.podcasts.sortAdded': 'Añadidos recientemente',
+  'lumen.podcasts.sortTitle': 'Título',
+  'lumen.podcasts.noShowMatch': 'Ninguno de tus pódcasts coincide.',
+  'lumen.podcasts.nothingDownloading': 'No hay descargas en curso',
+  'lumen.podcasts.nothingDownloadingHelp':
+    'Aquí verás los episodios que decidas descargar y los nuevos de los pódcasts que sigues mientras se descargan.',
+  'lumen.podcasts.downloadingCount': '{count} en descarga',
+  'lumen.podcasts.played': 'Reproducido',
+  'lumen.podcasts.moreFailed': 'No se han podido cargar más episodios.',
+  'lumen.podcasts.alreadyHaveAll': 'Ya tienes todos los episodios',
+  'lumen.podcasts.queued': 'Descargando {count} episodios',
+  'lumen.podcasts.getAllFailed': 'No se han podido descargar los episodios.',
+  'lumen.podcasts.notInFeed': 'Ese episodio ya no está en el canal',
+  'lumen.podcasts.alreadyHave': 'Ya tienes ese episodio',
+  'lumen.podcasts.queuedOne': 'Descargando 1 episodio',
+  'lumen.podcasts.getFailed': 'No se ha podido descargar ese episodio.',
+  'lumen.podcasts.removePlayedOn':
+    'Los episodios reproducidos se eliminarán cuando se hayan descargado 4 más recientes, salvo que alguien siga escuchándolos',
+  'lumen.podcasts.removePlayedOff': 'Se conservarán los episodios reproducidos',
+  'lumen.podcasts.autoFailed': 'No se ha podido cambiar ese ajuste.',
+  'lumen.podcasts.removedShowToast': 'Se ha eliminado {title}',
+  'lumen.podcasts.unfollowedToast': 'Has dejado de seguir {title}',
+  'lumen.podcasts.removedFromShowsToast': 'Se ha quitado {title}',
+  'lumen.podcasts.removeFailed': 'No se ha podido quitar el pódcast.',
+  'lumen.podcasts.back': 'Volver a Pódcasts',
+  'lumen.podcasts.oneDownloaded': '1 episodio descargado',
+  'lumen.podcasts.downloadedCount': '{count} episodios descargados',
+  'lumen.podcasts.listen': 'Escuchar en Audiobookshelf',
+  'lumen.podcasts.following': 'Siguiendo',
+  'lumen.podcasts.removeFromShows': 'Quitar de mis pódcasts',
+  'lumen.podcasts.followHelpOn':
+    'Los episodios nuevos se descargan automáticamente al publicarse. Pulsa «Siguiendo» para dejar de seguir el pódcast.',
+  'lumen.podcasts.followHelpOff':
+    'Sigue el pódcast para descargar los episodios nuevos al publicarse.',
+  'lumen.podcasts.removePlayed': 'Borrar episodios ya escuchados',
+  'lumen.podcasts.removePlayedHelp':
+    'Los episodios que alguien ha escuchado hasta el final se borran cuando ya hay 4 más recientes descargados. Se conservan los que nadie ha terminado o que alguien aún está escuchando.',
+  'lumen.podcasts.episodes': 'Episodios',
+  'lumen.podcasts.noEpisodes':
+    'Aún no hay episodios descargados. Elige alguno de la lista de abajo.',
+  'lumen.podcasts.moreEpisodes': 'Más episodios para descargar',
+  'lumen.podcasts.getLatest': 'Descargar los {count} más recientes',
+  'lumen.podcasts.getAll': 'Descargar los {count}',
+  'lumen.podcasts.removePlayedTitle':
+    '¿Borrar los episodios ya escuchados de {title}?',
+  'lumen.podcasts.removePlayedBody':
+    'Los episodios que alguien ha escuchado hasta el final se borran de Audiobookshelf cuando ya hay 4 más recientes descargados, salvo que otra persona aún los esté escuchando. Puedes volver a descargar los episodios borrados desde la lista de abajo.',
+  'lumen.podcasts.turnOn': 'Activar',
+  'lumen.podcasts.getAllTitle': '¿Descargar los {count} episodios?',
+  'lumen.podcasts.getAllBody':
+    'Los episodios de {title} que aún no estén en Audiobookshelf se descargarán, empezando por los más recientes. Si el pódcast tiene muchos episodios, la descarga puede tardar y ocupar mucho espacio.',
+  'lumen.podcasts.getAllConfirm': 'Descargar todos',
+  'lumen.podcasts.unfollowTitle': '¿Dejar de seguir {title}?',
+  'lumen.podcasts.unfollowLastBody':
+    'Como nadie más sigue este pódcast, se eliminará de Audiobookshelf para todo el mundo junto con los episodios descargados.',
+  'lumen.podcasts.unfollowSharedBody':
+    'Se quitará de tus pódcasts. Como otras personas lo siguen, seguirá disponible en Audiobookshelf.',
+  'lumen.podcasts.unfollowRemove': 'Dejar de seguir y quitar',
+  'lumen.podcasts.removeFromShowsTitle': '¿Quitar {title} de tus pódcasts?',
+  'lumen.podcasts.removeLastBody':
+    'Como nadie más tiene este pódcast, se eliminará de Audiobookshelf para todo el mundo junto con los episodios descargados.',
+  'lumen.podcasts.removeSharedBody':
+    'Como otras personas aún lo tienen, seguirá disponible en Audiobookshelf.',
+  'lumen.podcasts.removeConfirm': 'Quitar',
+  'lumen.podcasts.noFeed': 'Falta el enlace de ese pódcast.',
+  'lumen.podcasts.notInLibraryAskAdmin':
+    'Este pódcast aún no está en tus pódcasts. Alguien que gestione los pódcasts puede seguirlo por ti.',
+  'lumen.podcasts.feedFailed': 'No se ha podido cargar ese pódcast.',
+  'lumen.podcasts.addedNoDownloads':
+    'Se ha añadido {title}, pero no se ha podido iniciar la descarga de sus episodios. Vuelve a intentarlo desde la página del pódcast.',
+  'lumen.podcasts.followedNoDownloads':
+    'Ya sigues {title}, pero no se ha podido iniciar la descarga de sus primeros episodios. Selecciónalos en la lista.',
+  'lumen.podcasts.notInYourPodcasts': 'No está en tus pódcasts',
+  'lumen.podcasts.cannotSubscribe':
+    'Pide a un administrador que añada este pódcast',
+  'lumen.podcasts.getAllEpisodes': 'Descargar todos los episodios',
+  'lumen.podcasts.latestEpisodes': 'Últimos episodios',
+  'lumen.podcasts.getAllPreviewBody':
+    'El pódcast se añade a Audiobookshelf y se descargan todos sus episodios. Los episodios nuevos solo se descargan si sigues el pódcast. Si tiene muchos episodios, la descarga puede tardar y ocupar mucho espacio.',
+  'lumen.music.player.shelf': 'App Shelf',
+  'lumen.music.playOpensIn': 'Reproducir abre: {app}',
+  'lumen.music.player.aurralHelp':
+    'Abre la canción o el álbum en Aurral. Al pulsar Reproducir, se usa siempre la misma pestaña de Aurral para que la música siga sonando mientras navegas.',
+  'lumen.music.player.aurralMissing':
+    'Aurral aún no tiene una dirección web configurada en SeerrNG.',
+  'lumen.music.player.plexHelp':
+    'Busca la canción o el álbum en Plex, siempre en la misma pestaña.',
+  'lumen.music.player.shelfHelp':
+    'La app móvil de Shelf. Estará disponible cuando la app pueda abrir enlaces.',
+  'lumen.music.whenYouPressPlay': 'Al pulsar Reproducir',
+  'lumen.music.playHandoff':
+    'Lumen abre las canciones que ya tienes en tu app de música. Esta preferencia se guarda en tu cuenta.',
+  'lumen.music.musicApp': 'App de música',
+  'lumen.music.comingSoon': 'Próximamente',
+  'lumen.music.previews': 'Fragmentos de 30 segundos',
+  'lumen.music.previewsHelp':
+    'Escucha un fragmento de las canciones que aún no tienes antes de conseguirlas.',
+  'lumen.music.pausePreview': 'Pausar el fragmento de {title}',
+  'lumen.music.playPreview': 'Escuchar un fragmento de {title}',
+  'lumen.music.noPreview':
+    'No hay ningún fragmento disponible para esta canción',
+  'lumen.music.preview30': 'Fragmento de 30 segundos',
+  'lumen.music.previewPlayer': 'Reproductor de fragmentos',
+  'lumen.music.previewWord': 'Fragmento',
+  'lumen.music.previewProgress': 'Progreso de reproducción del fragmento',
+  'lumen.music.closePreview': 'Cerrar el fragmento',
+  'lumen.music.playIn': 'Reproducir {title} en {app}',
+  'lumen.music.play': 'Reproducir',
+  'lumen.common.done': 'Listo',
+  'lumen.music.downloaded': 'Descargado',
+  'lumen.music.queued': 'En cola',
+  'lumen.music.yourRequest': 'Solicitado',
+  'lumen.music.sort.artist': 'Artista',
+  'lumen.music.sort.album': 'Álbum',
+  'lumen.music.sort.released': 'Fecha de lanzamiento',
+  'lumen.music.sort.plays': 'Más reproducidos',
+  'lumen.music.sortBy': 'Ordenar',
+  'lumen.music.libraryFilter': 'Filtrar',
+  'lumen.music.libraryFilterAlbums': 'Álbum, artista o canción',
+  'lumen.music.libraryFilterArtists': 'Nombre del artista',
+  'lumen.music.albumTotal': '{count} álbumes',
+  'lumen.music.artistTotal': '{count} artistas',
+  'lumen.music.openInAurral': 'Abrir en Aurral',
+  'lumen.music.libraryUnavailable': 'No se ha podido cargar tu biblioteca',
+  'lumen.music.libraryNoMatch':
+    'No hay resultados para «{filter}» en tu biblioteca.',
+  'lumen.music.libraryEmpty': 'Aún no hay nada en tu biblioteca.',
+  'lumen.music.activityUnavailable': 'No se han podido cargar las descargas',
+  'lumen.music.downloadingNow': 'Descargas en curso',
+  'lumen.music.nothingDownloading': 'No hay descargas en curso.',
+  'lumen.music.upNext': 'En cola ({count})',
+  'lumen.music.queueEmpty': 'No hay descargas en cola.',
+  'lumen.music.moreQueued': 'Hay {count} más en cola después de estas.',
+  'lumen.music.failedDownloads': 'Descargas fallidas ({count})',
+  'lumen.music.recentlyDownloaded': 'Descargas recientes',
+  'lumen.music.showAllCount': 'Ver todas ({count})',
+  'lumen.music.nothingYet': 'Aún no hay nada.',
+  'lumen.music.playlist': 'Lista de reproducción',
+  'lumen.music.ownedOfTotal': '{owned} de {total} canciones en tu biblioteca',
+  'lumen.music.songsOwned': 'Canciones en tu biblioteca',
+  'lumen.music.libraryMoreFailed': 'No se han podido cargar más elementos.',
+  'lumen.music.getAlbumNamed': 'Conseguir {title}',
+  'lumen.music.get': 'Conseguir',
+  'lumen.music.searchResults': 'Resultados de búsqueda',
+  'lumen.music.keepTyping': 'Sigue escribiendo para buscar…',
+  'lumen.music.noResultsFor': 'No se han encontrado resultados para «{query}»',
+  'lumen.music.noResultsHelp':
+    'Revisa la ortografía o prueba a buscar solo el nombre del artista o el título de la canción.',
+  'lumen.music.recentSearches': 'Búsquedas recientes',
+  'lumen.music.showingResultsFor': 'Se muestran los resultados para «{query}»',
+  'lumen.music.searchDegraded':
+    'La búsqueda de artistas y álbumes está limitada en este momento, así que puede que falten algunos resultados.',
+  'lumen.music.openPlaylist': 'Abrir esta lista de reproducción',
+  'lumen.music.importThisPlaylist': 'Importar esta lista de reproducción',
+  'lumen.music.fromYourLink': 'De tu enlace',
+  'lumen.music.type.playlist': 'Lista de reproducción',
+  'lumen.music.moreSongs': 'Más canciones',
+  'lumen.music.inYourLibrary': 'En tu biblioteca',
+  'lumen.music.sections': 'Secciones de música',
+  'lumen.music.library': 'Biblioteca',
+  'lumen.music.downloadingCount': '{count} en descarga',
+  'lumen.music.clearRecent': 'Borrar',
+  'lumen.music.yourGenres': 'Tus géneros',
+  'lumen.music.madeForYou': 'Para ti en Aurral',
+  'lumen.music.madeForYouHelp':
+    'Tus mixes, Descubrimiento semanal y Radar de novedades están en Aurral y descargan sus propias canciones.',
+  'lumen.music.getMissingSongs': 'Conseguir las {count} canciones que faltan',
+  'lumen.music.getSingle': 'Conseguir el sencillo',
+  'lumen.music.getEp': 'Conseguir el EP',
+  'lumen.music.getAlbum': 'Conseguir álbum',
+  'lumen.music.trackAlreadyOwned': '{title} ya está en la biblioteca.',
+  'lumen.music.trackRequested': 'Se ha solicitado {title}.',
+  'lumen.music.requestTrackFailed': 'No se ha podido solicitar esta canción.',
+  'lumen.music.songCount': '{count} canciones',
+  'lumen.music.songIsOnAlbum': 'Esta canción está en {album}',
+  'lumen.music.anotherEditionOf': 'Otra edición de {album}',
+  'lumen.music.coveredPromptTitle':
+    'Ya tendrás estas canciones con {album}. ¿Quieres conseguirlo de todos modos?',
+  'lumen.music.coveredPromptBody':
+    'Si lo consigues, se volverán a descargar las mismas canciones.',
+  'lumen.music.getAnyway': 'Conseguir de todos modos',
+  'lumen.music.playAlbum': 'Reproducir álbum',
+  'lumen.music.partlyOwned': 'En parte en la biblioteca',
+  'lumen.music.moreByArtist': 'Más de {name}',
+  'lumen.music.more': 'Más',
+  'lumen.music.getting': 'En curso…',
+  'lumen.music.getSong': 'Conseguir canción',
+  'lumen.music.partOwned': '{owned} de {total} canciones',
+  'lumen.music.getSongOnlyHelp':
+    'Descarga esta canción. Cuando esté disponible, el botón cambiará a «Reproducir».',
+  'lumen.music.seeAlbumsAndSongs': 'Ver álbumes y canciones',
+  'lumen.music.retryToast': 'Volviendo a solicitar {title}',
+  'lumen.music.retryFailed':
+    'No se ha podido volver a solicitar. Inténtalo más tarde.',
+  'lumen.common.tryAgain': 'Reintentar',
+  'lumen.common.cancel': 'Cancelar',
+  'lumen.music.readMore': 'Leer más',
+  'lumen.music.unfollow': 'Dejar de seguir',
+  'lumen.music.follow': 'Seguir',
+  'lumen.music.fromPlaylist': 'De {name}',
+  'lumen.music.fromAMix': 'De una mezcla',
+  'lumen.music.playlistRequested': 'Consiguiendo {count} canciones',
+  'lumen.music.playlistRequestFailed':
+    'No se han podido solicitar estas canciones.',
+  'lumen.music.playlistUnavailable':
+    'No se ha podido cargar esta lista de reproducción',
+  'lumen.music.getAllSongs': 'Conseguir las {count} canciones',
+  'lumen.music.getMissingSong': 'Conseguir la canción que falta',
+  'lumen.music.playInAurral': 'Reproducir en Aurral',
+  'lumen.music.playlistFilter': 'Mostrar canciones',
+  'lumen.music.notInLibrary': 'No está en la biblioteca',
+  'lumen.music.onTheWay': 'En camino',
+  'lumen.music.showMoreSongs': 'Mostrar {count} más',
+  'lumen.music.getPlaylistTitleOne': '¿Conseguir 1 canción?',
+  'lumen.music.getPlaylistTitle': '¿Conseguir {count} canciones?',
+  'lumen.music.getPlaylistSongsBody':
+    'Aurral descarga las canciones una a una. Puedes seguir el progreso en Actividad.',
+  'lumen.music.getThem': 'Descargar',
+  'lumen.music.recommended': 'Recomendado para ti',
+  'lumen.music.because': 'Porque tienes música de {artist}',
+  'lumen.music.becauseYouListen': 'Porque escuchas a {artist}',
+  'lumen.music.playlistsToExplore': 'Listas para explorar',
+  'lumen.music.playlistGenre': 'Género de la lista',
+  'lumen.music.since': 'Desde {year}',
+  'lumen.music.releaseCount': '{count} lanzamientos',
+  'lumen.music.ownedAlbumsPartly':
+    'Tienes {owned} de {total} álbumes, {partly} de ellos incompletos',
+  'lumen.music.getMissingReleases':
+    'Descargar los {count} lanzamientos que faltan',
+  'lumen.music.getAllReleasesTitle':
+    '¿Descargar todos los lanzamientos de {name}?',
+  'lumen.music.getAllPlanBody':
+    'Se solicitarán los siguientes lanzamientos de {name}: {releases}.',
+  'lumen.music.aurralOneAfterAnother': 'Aurral los descarga uno a uno.',
+  'lumen.music.oneAlbum': '1 álbum',
+  'lumen.music.albumCount': '{count} álbumes',
+  'lumen.music.oneSingleOrEp': '1 sencillo o EP',
+  'lumen.music.singlesEpsCount': '{count} sencillos y EP',
+  'lumen.music.albumsAndSmaller': '{albums} y {smaller}',
+  'lumen.music.followingToast':
+    'Ya sigues a {name}: los nuevos lanzamientos se descargarán automáticamente',
+  'lumen.music.followingHelp':
+    'Los nuevos álbumes y sencillos de {name} se descargan automáticamente. Pulsa «Siguiendo» para dejar de seguir.',
+  'lumen.music.followHelp2':
+    'Sigue al artista para descargar automáticamente sus nuevos álbumes y sencillos cuando salgan.',
+  'lumen.music.ownedAlbums': 'Tienes {owned} de {total} álbumes',
+  'lumen.music.followingLabel': 'Siguiendo',
+  'lumen.music.onAlbumAndMoreReason': 'En {title} y {count} más',
+  'lumen.music.onAlbumReason': 'En {title}',
+  'lumen.music.editionOfReason': 'Otra edición de {title}',
+  'lumen.music.promoReason': 'Lanzamiento promocional',
+  'lumen.music.openRelease': 'Abrir {title}',
+  'lumen.music.otherReleases': 'Directos, recopilatorios y más',
+  'lumen.music.showOtherReleases': 'Mostrar {count} ediciones y sencillos más',
+  'lumen.music.hideOtherReleases': 'Ocultar otras ediciones y sencillos',
+  'lumen.music.otherEditionsTitle': 'Otras ediciones y sencillos',
+  'lumen.music.hiddenEditions': 'Otras ediciones',
+  'lumen.music.hiddenCovered': 'Canciones ya incluidas en los álbumes',
+  'lumen.music.hiddenUnofficial': 'Lanzamientos promocionales y no oficiales',
+  'lumen.music.failedNoGoodMatch': 'No hay resultados adecuados en {sources}',
+  'lumen.music.failedNotFound': 'No se ha encontrado en {sources}',
+  'lumen.music.getAllFailed': 'No se han podido solicitar los lanzamientos.',
+  'lumen.music.requestedSongs': 'Solicitando {count} canciones',
+  'lumen.music.requestedReleases': 'Solicitando {count} lanzamientos',
+  'lumen.music.someRequestsFailed': 'No se han podido solicitar {count}.',
+  'lumen.music.getAllPlanFailed':
+    'No se ha podido determinar qué lanzamientos solicitar. Inténtalo de nuevo.',
+  'lumen.music.getAllPlanning':
+    'Buscando lanzamientos con canciones que aún no tienes…',
+  'lumen.music.skippedCoveredOrUnofficial':
+    '{count} omitidos: no aportan canciones nuevas o no son oficiales.',
+  'lumen.music.getAllNothingNew':
+    'No hay nada nuevo que solicitar: ya tendrás todas las canciones.',
+  'lumen.music.oneExtraSong': '1 canción más',
+  'lumen.music.extraSongsCount': '{count} canciones más',
+  'lumen.music.listOfThree': '{first}, {second} y {third}',
+  'lumen.music.unfollowedToast': 'Has dejado de seguir a {name}',
+  'lumen.music.followFailed':
+    'No se ha podido cambiar el estado del seguimiento.',
+  'lumen.music.getSinglesEps': 'Solicitar {count} sencillos y EP',
+  'lumen.music.getMoreSongs': 'Solicitar {count} canciones más',
+  'lumen.music.artistUnavailable': 'No se ha podido cargar este artista',
+  'lumen.music.unknownArtist': 'Artista desconocido',
+  'lumen.music.allAlbumsOwned': 'Todos los álbumes están en tu biblioteca',
+  'lumen.music.requestingProgress': 'Solicitando {done} de {total}',
+  'lumen.music.everythingHad':
+    'Todo lo de {name} está en tu biblioteca o de camino.',
+  'lumen.music.artistIncomplete':
+    'El catálogo aún no ha devuelto datos de este artista',
+  'lumen.music.artistIncompleteHelp':
+    'Los álbumes y las canciones suelen aparecer en menos de un minuto.',
+  'lumen.music.seeAllCount': 'Ver los {count}',
+  'lumen.music.unfollowTitle': '¿Dejar de seguir a {name}?',
+  'lumen.music.unfollowBody':
+    'Los nuevos lanzamientos ya no se descargarán. La música que ya tienes seguirá en tu biblioteca.',
+  'lumen.music.getSongsTitle': '¿Solicitar más canciones de {name}?',
+  'lumen.music.getSinglesTitle': '¿Solicitar los sencillos y EP de {name}?',
+  'lumen.music.fansAlsoLike': 'A sus fans también les gusta',
+  'lumen.common.loading': 'Cargando…',
+  'lumen.quickRequest.cancel': 'Cancelar',
+  'lumen.request.couldNotRequestTitle': 'No se ha podido solicitar {title}.',
+  'lumen.request.failed': 'Error en la solicitud',
+  'lumen.collectors.offTitle':
+    'Las selecciones de coleccionistas no están activadas aquí',
+  'lumen.collectors.backToMusic': 'Volver a Música',
+  'lumen.playlist.subtitle':
+    'Pega el enlace de una lista de reproducción para ver qué canciones ya tienes y solicitar el resto. Los enlaces de Deezer se abren directamente; para los de Spotify, primero tienes que conectar Spotify una sola vez.',
+  'lumen.playlist.connectFirst':
+    'Conecta primero Spotify con el botón de arriba y vuelve a intentarlo.',
+  'lumen.playlist.linkPlaceholder':
+    'https://www.deezer.com/playlist/… o Spotify / YouTube',
+  'lumen.servarr.keepAvailabilityInSync':
+    'Mantener sincronizada la disponibilidad',
+  'lumen.servarr.musicAndTracks': 'Música y canciones',
+  'lumen.nav.podcasts': 'Pódcasts',
+  'lumen.shell.searchPodcasts': 'Buscar pódcasts…',
+  'lumen.shell.searchSongs': 'Buscar canciones, álbumes y artistas…',
+  'lumen.admin.home.general': 'General',
+  'lumen.admin.home.requestsDiscovery': 'Solicitudes y descubrimiento',
+  'lumen.admin.home.mediaServersReaders': 'Servidores multimedia y lectores',
+  'lumen.admin.home.indexersDownloads': 'Indexadores y descargas',
+  'lumen.admin.home.booksAudiobooksComics': 'Libros, audiolibros y cómics',
+  'lumen.admin.home.softwareGames': 'Software y juegos',
+  'lumen.admin.home.system': 'Sistema',
+  'lumen.tv.monitorFutureSeasons': 'Obtener nuevas temporadas automáticamente',
+  'lumen.tv.monitorFutureSeasonsHelp':
+    'Tras esta solicitud, Sonarr hará un seguimiento de las próximas temporadas.',
+  'lumen.bookDetail.quotaLoading':
+    'Comprobando el límite de solicitudes de libros…',
+  'lumen.bookDetail.quotaReached':
+    'Has alcanzado el límite de solicitudes de libros.',
+  'lumen.bookDetail.quotaRemaining':
+    'Te quedan {remaining} de {limit} solicitudes de libros.',
+  'lumen.bookDetail.quotaPeriod': 'Periodo del cupo: {days} días.',
+  'lumen.bookDetail.quotaLoadFailure':
+    'No se ha podido comprobar el límite de solicitudes de libros. Vuelve a intentarlo antes de enviar una solicitud.',
+  'lumen.bookDetail.recheckQuota': 'Volver a comprobar el cupo',
+  'lumen.bulkBooks.requestBibliography': 'Solicitar bibliografía',
+  'lumen.bookDetail.viewRequestFormat': 'Ver solicitud ({format})',
+  'lumen.manageBook.title': 'Gestionar libro',
+  'lumen.manageBook.requests': 'Solicitudes',
+  'lumen.manageBook.bothFormats': 'Libro electrónico y audiolibro',
+  'lumen.manageBook.unknownRequester': 'Solicitante desconocido',
+  'lumen.manageBook.viewRequest': 'Ver solicitud',
+  'lumen.manageBook.noRequests': 'No hay solicitudes activas.',
+  'lumen.manageBook.downloads': 'Descargas',
+  'lumen.manageBook.downloading': 'Descargando',
+  'lumen.manageBook.noDownloads': 'No hay descargas activas.',
+  'lumen.manageBook.openEbookService': 'Abrir libro electrónico en Bookshelf',
+  'lumen.manageBook.openAudiobookService': 'Abrir audiolibro en Bookshelf',
+  'lumen.manageBook.services': 'Servicios',
+  'lumen.manageBook.library': 'Biblioteca verificada',
+  'lumen.manageBook.libraryPlan': 'plan de la biblioteca verificada',
+  'lumen.manageBook.libraryFailed':
+    'No se han podido verificar los ejemplares del libro',
+  'lumen.manageBook.retry': 'Volver a comprobar',
+  'lumen.manageBook.remove': 'Eliminar de la biblioteca',
+  'lumen.manageBook.confirmRemove': '¿Eliminar los ejemplares del libro?',
+  'lumen.manageBook.confirmRemoveBody':
+    'Se eliminarán de forma permanente los ejemplares verificados del libro y sus archivos. Esta acción no se puede deshacer.',
+  'lumen.manageBook.keep': 'Conservar ejemplares',
+  'lumen.manageBook.removed':
+    'Se han eliminado los ejemplares verificados del libro.',
+  'lumen.manageBook.removeFailed':
+    'No se han podido eliminar los ejemplares verificados del libro. Actualiza el plan y vuelve a intentarlo.',
+  'lumen.manageBook.noCopies':
+    'No se ha encontrado ningún ejemplar verificado en los servicios.',
+  'lumen.manageBook.checking':
+    'Comprobando los servicios de libros configurados…',
+  'lumen.manageBook.close': 'Cerrar',
+  'lumen.manageMedia.type.book': 'Libro',
+  'lumen.manageMedia.type.music': 'Música',
+  'lumen.manageMedia.type.comic': 'Cómic',
+  'lumen.manageMedia.type.magazine': 'Revista',
+  'lumen.manageMedia.title.book': 'Gestionar libro',
+  'lumen.manageMedia.title.music': 'Gestionar música',
+  'lumen.manageMedia.title.comic': 'Gestionar cómic',
+  'lumen.manageMedia.title.magazine': 'Gestionar revista',
+  'lumen.manageMedia.openService': 'Abrir el servicio configurado',
+  'lumen.manageMedia.libraryPlan': 'plan de biblioteca verificado',
+  'lumen.manageMedia.libraryFailed': 'No se han podido verificar las copias',
+  'lumen.manageMedia.remove': 'Eliminar de la biblioteca',
+  'lumen.manageMedia.confirmRemove': '¿Eliminar las copias de «{media}»?',
+  'lumen.manageMedia.confirmRemoveBody':
+    'Se eliminarán permanentemente las copias verificadas de «{media}» y sus archivos. Esta acción no se puede deshacer.',
+  'lumen.manageMedia.keep': 'Conservar copias',
+  'lumen.manageMedia.removed':
+    'Se han eliminado las copias verificadas de «{media}».',
+  'lumen.manageMedia.removeFailed':
+    'No se han podido eliminar las copias verificadas de «{media}». Actualiza el plan y vuelve a intentarlo.',
+  'lumen.manageMedia.noCopies':
+    'No se han encontrado copias verificadas en los servicios.',
+  'lumen.manageMedia.checking':
+    'Comprobando los servicios multimedia configurados…',
+  'lumen.manageMedia.close': 'Cerrar',
+  'lumen.manageMedia.deleteRequest': 'Eliminar solicitud',
+  'lumen.manageMedia.deleteRequestTitle':
+    '¿Eliminar el registro de la solicitud?',
+  'lumen.manageMedia.deleteRequestBody':
+    'Se cancelarán las tareas en curso cuando sea posible y se eliminarán permanentemente el registro de la solicitud y su historial.',
+  'lumen.manageMedia.keepRequest': 'Conservar solicitud',
+  'lumen.manageMedia.requestDeleted':
+    'Se ha eliminado el registro de la solicitud.',
+  'lumen.manageMedia.requestDeleteFailed':
+    'No se ha podido eliminar el registro de esta solicitud.',
+  'lumen.bookRecommendations.seriesPart': '{series} n.º {position}',
+  'lumen.setup.step.defaults': 'Valores predeterminados para nuevos usuarios',
+  'lumen.setup.libraryCount': '{count} bibliotecas',
+  'lumen.mediaServerSavedItem.addButton': 'Añadir a {list} en {server}',
+  'lumen.mediaServerSavedItem.addLabel':
+    'Añadir «{title}» a {list} en {server}',
+  'lumen.mediaServerSavedItem.added': 'Añadido a {list} en {server}',
+  'lumen.mediaServerSavedItem.changeNotConfirmed':
+    'No se ha podido confirmar el cambio guardado.',
+  'lumen.mediaServerSavedItem.favorites': 'Favoritos',
+  'lumen.mediaServerSavedItem.linkAccount': 'Vincular cuenta de {server}',
+  'lumen.mediaServerSavedItem.linkHelp':
+    'Vincula tu propia cuenta de {server} antes de guardar esta serie.',
+  'lumen.mediaServerSavedItem.loadFailed':
+    'No se ha podido comprobar si el título está guardado en {server}.',
+  'lumen.mediaServerSavedItem.loadingButton': 'Cargando {list}…',
+  'lumen.mediaServerSavedItem.loadingLabel': 'Cargando {list} de {server}',
+  'lumen.mediaServerSavedItem.missingHelp':
+    'Esta serie no está en el catálogo de {server} al que tienes acceso.',
+  'lumen.mediaServerSavedItem.notInCatalog':
+    'No está en el catálogo de {server} al que tienes acceso.',
+  'lumen.mediaServerSavedItem.removeButton': 'Quitar de {list} en {server}',
+  'lumen.mediaServerSavedItem.removeLabel':
+    'Quitar {title} de {list} en {server}',
+  'lumen.mediaServerSavedItem.removed': 'Se ha quitado de {list} en {server}',
+  'lumen.mediaServerSavedItem.retryBeforeChange':
+    'No se ha podido confirmar si está guardado en {server}. Vuelve a comprobarlo antes de hacer cambios.',
+  'lumen.mediaServerSavedItem.retryButton': 'Volver a comprobar',
+  'lumen.mediaServerSavedItem.retryHelp':
+    'Al volver a comprobarlo, solo se consulta el estado actual. No se vuelve a añadir ni a quitar nada.',
+  'lumen.mediaServerSavedItem.retryLabel':
+    'Volver a comprobar el estado de {list} en {server}',
+  'lumen.mediaServerSavedItem.saveHelp':
+    'Guarda la serie completa en tu lista «{list}» de {server}. Esto no cambia tu lista de seguimiento de SeerrNG ni el estado de la solicitud.',
+  'lumen.mediaServerSavedItem.unavailableButton': '{list} no disponible',
+  'lumen.mediaServerSavedItem.unavailableLabel':
+    '{list} no disponible en {server}',
+  'lumen.mediaServerSavedItem.updateFailed':
+    'No se ha podido actualizar el estado en {server}.',
+  'lumen.mediaServerSavedItem.verifyFailed':
+    'No se ha podido verificar si está guardado.',
+  'lumen.mediaServerSavedItem.watchlist': 'Lista de seguimiento',
+  'lumen.readerDelivery.browseIn': 'Explorar {library} en {service}',
+  'lumen.readerDelivery.ebooks': 'Libros electrónicos',
+  'lumen.readerDelivery.audiobooks': 'Audiolibros',
+  'lumen.readerDelivery.comics': 'Cómics',
+  'lumen.readerDelivery.magazinePdfs': 'Revistas en PDF',
+  'lumen.category.disabledForServer':
+    '{category} está desactivado en este servidor.',
+  'lumen.settings.confirmFailed':
+    'El servidor ha aceptado el cambio, pero Lumen no ha podido confirmar que se haya guardado. Mantén abierto este formulario y vuelve a intentarlo.',
+  'components.Common.available': 'Disponible',
+  'lumen.music.allSongs': 'Las {count} canciones',
+  'lumen.detail.discoverNavigation': 'Otros títulos de Descubre',
+  'lumen.videoRating.showAll': 'Ver las {count} valoraciones',
+  'lumen.status.hdAnd4k': 'HD + 4K',
+  'lumen.detail.showAllCount': 'Ver todo ({count})',
+  'lumen.detail.cast': 'Reparto',
+  'lumen.detail.fullCastCrew': 'Reparto y equipo completos',
+  'lumen.detail.allDetails': 'Todos los detalles',
+  'lumen.detail.fewerDetails': 'Menos detalles',
+  'lumen.movie.fact.release': 'Estreno',
+  'lumen.movie.fact.studio': 'Estudio',
+  'lumen.detail.castCrew': 'Reparto y equipo',
+  'lumen.detail.details': 'Detalles',
+  'lumen.music.creditsDetails': 'Créditos y detalles',
+  'lumen.me.libraryTools': 'Biblioteca y herramientas',
+  'lumen.admin.home.mediaServices': 'Servicios multimedia',
+  'lumen.detail.allEditions': 'Las {count} ediciones',
+  'lumen.detail.showFewer': 'Mostrar menos',
+  'lumen.bookDetail.allNarrations': 'Las {count} narraciones',
+  'lumen.bookDetail.edition': 'Edición',
+  'lumen.bookDetail.ebookEpub': 'Libro electrónico · EPUB',
+  'lumen.bookDetail.pageCount': '{count} páginas',
+  'lumen.search.suggest.queries': 'Búsquedas',
+  'lumen.search.suggest.recent': 'Recientes',
+  'lumen.search.suggest.people': 'Personas',
+  'lumen.search.suggest.titles': 'Títulos',
+  'lumen.search.suggest.didYouMean': '¿Querías decir…?',
+  'lumen.search.suggest.owned': 'En la biblioteca',
+  'lumen.search.suggest.label': 'Sugerencias de búsqueda',
+  'lumen.search.suggest.artists': 'Artistas',
+  'lumen.search.suggest.albums': 'Álbumes',
+  'lumen.search.suggest.songs': 'Canciones',
+  'lumen.search.suggest.shows': 'Series',
+  'lumen.search.top.heading': 'Resultado principal',
+  'lumen.search.top.person': 'Persona',
+  'lumen.search.top.series': 'Serie',
+  'lumen.search.top.movie': 'Película',
+  'lumen.search.top.openSeason': 'Abrir temporada {season}',
+  'lumen.search.top.matches': 'Coincidencias',
+  'lumen.search.top.knownFor': 'Conocido por',
+  'lumen.search.showingResultsFor': 'Mostrando resultados para {term}',
+  'lumen.search.didYouMean': '¿Querías decir…?',
+  'lumen.search.source.video': 'Películas y series',
+  'lumen.search.source.music': 'Música',
+  'lumen.search.source.authors': 'Autores',
+  'lumen.search.source.magazines': 'Revistas',
+  'lumen.search.section.podcasts': 'Pódcasts',
+  'lumen.search.source.podcasts': 'Pódcasts',
+  'lumen.member.adminOnlyTitle': 'Esta página es solo para administradores',
+  'lumen.member.adminOnlyBody':
+    'Solo tu administrador puede abrirla. Encontrarás todo lo que puedes usar en Descubre, Buscar, Solicitudes y Tú.',
+  'lumen.member.notAvailable':
+    'Esto no está disponible en este servidor. Consulta con tu administrador.',
+  'lumen.member.askAdmin': 'Si te interesa, consulta con tu administrador.',
+  'lumen.bookRecommendations.memberUnavailable':
+    'Las recomendaciones de libros no están configuradas para tu cuenta. Consulta con tu administrador.',
+  'lumen.request.undo': 'Deshacer',
+  'lumen.request.undone': 'Solicitud cancelada.',
+  'lumen.request.undoFailed':
+    'No se ha podido cancelar desde aquí. Puedes cancelarla en Solicitudes.',
+  'lumen.request.confirmMovieTitle': '¿Solicitar {title}?',
+  'lumen.request.confirmMovieBody': 'La descarga empieza enseguida.',
+  'lumen.request.notNow': 'Ahora no',
+  'lumen.detail.thisMovie': 'esta película',
+  'lumen.tv.alsoGetNewSeasons':
+    'Descargar también las nuevas temporadas cuando se estrenen',
+  'lumen.tv.notAiredYet': 'Aún no se ha emitido',
+  'lumen.tv.nextEpisodes.one':
+    'Descarga el siguiente episodio a medida que avanzas',
+  'lumen.tv.nextEpisodes.many':
+    'Descarga los siguientes {count} episodios a medida que avanzas',
+  'lumen.requests.row.nextEpisode':
+    'Descarga el siguiente episodio a medida que avanzas',
+  'lumen.requests.row.episodesAhead':
+    'Mantiene {count} episodios descargados por delante de donde vas',
+  'lumen.bulkBooks.inLibrary': 'En la biblioteca',
+  'lumen.bulkBooks.requested': 'Solicitado',
+  'lumen.bulkBooks.failedEarlier': 'La solicitud falló',
+  'lumen.bulkBooks.blocked': 'No se puede solicitar',
+  'lumen.bulkBooks.outcome.created': 'Solicitado',
+  'lumen.bulkBooks.outcome.inLibrary': 'Ya está en la biblioteca',
+  'lumen.bulkBooks.outcome.alreadyRequested': 'Ya se ha solicitado',
+  'lumen.bulkBooks.outcome.failedRequest':
+    'Tu solicitud anterior no se pudo tramitar',
+  'lumen.bulkBooks.outcome.blocklisted': 'No se puede solicitar',
+  'lumen.bulkBooks.outcome.editionUnavailable':
+    'Esa narración no está disponible. Prueba con «Cualquier narrador en inglés».',
+  'lumen.bulkBooks.outcome.quota': 'Has superado tu límite de solicitudes',
+  'lumen.bulkBooks.outcome.notAllowed':
+    'Tu cuenta no puede solicitar este título',
+  'lumen.bulkBooks.outcome.unavailable':
+    'No se ha podido solicitar este título. Inténtalo más tarde.',
+  'lumen.bulkBooks.retryFailed':
+    'No se ha podido reintentar la solicitud de este título',
+  'lumen.bulkBooks.retrying': 'Reintentando',
+  'lumen.bulkBooks.retry': 'Reintentar',
+  'lumen.bulkBooks.narrator': 'Narrador',
+  'lumen.bulkBooks.anyNarrator': 'Cualquier narrador en inglés',
+  'lumen.bulkBooks.sameNarrator': 'El mismo narrador para toda la serie',
+  'lumen.bulkBooks.narratorCoverage':
+    '{narrator} · {covered} de {total} libros',
+  'lumen.bulkBooks.sameNarratorHelp':
+    'Para los libros que no haya grabado este narrador, se elige otro que narre en inglés.',
+  'lumen.cards.bookRetrying': 'Volviendo a solicitar {title} · {format}',
+  'lumen.cards.retryFailed': 'No se ha podido reintentar la solicitud',
+  'lumen.cards.retryInstead':
+    'Tu solicitud anterior de {title} no se pudo tramitar. Pulsa «Reintentar» para volver a solicitarlo.',
+  'lumen.cards.retryBookLabel': 'Volver a solicitar {title} ({format})',
+  'lumen.cards.retry': 'Reintentar',
+  'lumen.bookDetail.retryInstead':
+    'Tu solicitud anterior de este libro no se pudo tramitar. Pulsa «Reintentar» para volver a solicitarlo.',
+  'lumen.bookDetail.retrying': 'Volviendo a solicitar {title}',
+  'lumen.bookDetail.retryFailed': 'No se ha podido reintentar la solicitud',
+  'lumen.bookDetail.askForBookAccess':
+    'Pide al administrador acceso a los libros',
+  'lumen.bookDetail.retryRequest': 'Reintentar solicitud',
+  'lumen.bulkBooks.retryTitle': 'Volver a intentar con {title}',
+  'lumen.bulkBooks.outcome.editionUnavailableEbook':
+    'Esa edición no se puede solicitar.',
+  'lumen.requests.row.queuedDetail':
+    'Está en la cola de descargas. La descarga empezará pronto.',
+  'lumen.member.notOnAccount':
+    'Esta opción no está disponible en tu cuenta. Consulta con tu administrador.',
+  'lumen.collectors.unavailableMember':
+    'Si quieres que se activen, pídeselo a tu administrador.',
+  'lumen.swipe.turnedOff':
+    'Deslizar está desactivado en este servidor. Consulta con tu administrador.',
+  'lumen.requestHistory.downloads.one': '{count} descarga',
+  'lumen.requestHistory.downloads.two': '{count} descargas',
+  'lumen.requestHistory.downloads.few': '{count} descargas',
+  'lumen.requestHistory.downloads.many': '{count} descargas',
+  'lumen.requestHistory.downloads.other': '{count} descargas',
+  'lumen.requestFiles.notOffered':
+    'Este servidor no ofrece descargas. Puedes seguir viendo, leyendo o escuchando contenido en la biblioteca.',
+  'lumen.requestFiles.otherRequest':
+    'Este contenido está en la biblioteca porque lo solicitó otra persona. Solo puedes descargar lo que has solicitado tú, así que aquí no hay nada que descargar.',
+  'lumen.detail.thisSeries': 'esta serie',
+  'lumen.requests.row.searchingDetail': 'Buscando una copia para descargar.',
+  'lumen.requests.row.searchingDelayedDetail':
+    'Aún no se ha encontrado ninguna copia. La búsqueda continúa automáticamente: los estrenos pueden tardar días o semanas en estar disponibles.',
+  'lumen.requests.row.searchingLongDelayedDetail':
+    'Aún no se ha encontrado ninguna copia. La búsqueda continúa automáticamente: los estrenos pueden tardar días o semanas en estar disponibles. Si lleva tanto tiempo en espera, puedes consultar con un administrador.',
+  'lumen.request.confirmSeasonTitle':
+    '¿Solicitar la temporada {season} de {title}?',
+  'lumen.request.confirmAllSeasonsTitle':
+    '¿Solicitar las {count} temporadas de {title}?',
+  'lumen.request.confirmSeasonRangeTitle':
+    '¿Solicitar las temporadas {start}-{end} de {title}?',
+  'lumen.request.confirmSeasonsListTitle':
+    '¿Solicitar las temporadas {seasons} de {title}?',
+  'lumen.bookDetail.allNarrationsSearchingLong':
+    'Se han solicitado todas las versiones narradas que se pueden pedir, pero aún no se ha encontrado ninguna copia.',
+  'lumen.search.top.author': 'Autor',
+  'lumen.bulkBooks.selectedOfTotal': '{selected} de {total} seleccionados',
+  'lumen.bulkBooks.limitReached': 'Puedes seleccionar hasta {limit} a la vez.',
+  'lumen.bookDetail.hardcover': 'Tapa dura',
+  'lumen.me.resetPreferencesListHelp':
+    'Se restablecerán los siguientes ajustes:',
+  'lumen.account.resetThemeOverridesQuestion':
+    '¿Restablecer los ajustes personalizados del tema?',
+  'lumen.account.resetThemeOverridesConfirmHelp':
+    'Se restablecerán los siguientes ajustes:',
+  'lumen.managedMediaCategories.restoreQuestion':
+    '¿Restaurar los valores predeterminados del servidor?',
+  'lumen.managedMediaCategories.restoreConfirmHelp':
+    'Se restablecerán los siguientes ajustes:',
+  'lumen.permission.manageSettingsHelp':
+    'No da acceso a los ajustes del servidor, que requieren permisos de administrador.',
+  'lumen.settingsSearch.placeholder': 'Buscar en los ajustes…',
+  'lumen.settingsSearch.suggestions': 'Sugerencias de ajustes',
+  'lumen.settingsSearch.matches': 'Ajustes',
+  'lumen.settingsSearch.lookingFor': 'Buscando',
+  'lumen.settingsSearch.noMatches':
+    'No se han encontrado ajustes que coincidan con la búsqueda.',
+  'lumen.settingsSearch.clearRecent': 'Borrar',
+  'lumen.settingsSearch.section.overviewSetup': 'Vista general y configuración',
+  'lumen.settingsSearch.section.peopleAccess': 'Usuarios y acceso',
+  'lumen.settingsSearch.section.requestsCategories': 'Solicitudes y categorías',
+  'lumen.settingsSearch.section.mediaServersPlayers':
+    'Servidores multimedia y reproductores',
+  'lumen.settingsSearch.section.appsServices': 'Aplicaciones y servicios',
+  'lumen.settingsSearch.section.downloadsIndexers': 'Descargas e indexadores',
+  'lumen.settingsSearch.section.discoveryMetadata':
+    'Descubrimiento y metadatos',
+  'lumen.settingsSearch.section.memberExperience':
+    'Experiencia de los miembros',
+  'lumen.settingsSearch.section.notifications': 'Notificaciones',
+  'lumen.settingsSearch.section.system': 'Sistema',
+  'lumen.settingsSearch.section.account': 'Cuenta',
+  'lumen.settingsSearch.section.lookLanguage': 'Aspecto e idioma',
+  'lumen.settingsSearch.section.requests': 'Solicitudes',
+  'lumen.settingsSearch.section.linkedAccounts': 'Cuentas vinculadas',
+  'lumen.settingsSearch.section.playback': 'Reproducción',
+  'lumen.settingsSearch.section.privacy': 'Privacidad',
+  'lumen.settingsSearch.title.you-preferred-language-overrides':
+    'Idiomas preferidos por tipo de contenido',
+  'lumen.settingsSearch.title.you-watchlist-sync':
+    'Solicitudes automáticas desde listas de seguimiento',
+  'lumen.settingsSearch.title.you-notification-discord':
+    'Notificaciones de Discord',
+  'lumen.settingsSearch.title.you-notification-telegram':
+    'Notificaciones de Telegram',
+  'lumen.settingsSearch.title.you-notification-pushbullet':
+    'Notificaciones de Pushbullet',
+  'lumen.settingsSearch.title.you-notification-pushover':
+    'Notificaciones de Pushover',
+  'lumen.settingsSearch.title.you-link-media-server':
+    'Vincular cuenta del servidor multimedia',
+  'lumen.settingsSearch.title.you-media-server-info':
+    'Servidor multimedia conectado',
+  'lumen.settingsSearch.title.admin-user-actions':
+    'Importar o crear usuarios locales',
+  'lumen.settingsSearch.title.admin-lumen-discover-rows':
+    'Filas predeterminadas de Descubre',
+  'lumen.settingsSearch.title.admin-lumen-config-json':
+    'Exportar e importar lumen-config.json',
+  'lumen.settingsSearch.title.admin-notifications-email':
+    'Notificaciones del servidor por correo electrónico',
+  'lumen.settingsSearch.title.admin-notifications-discord':
+    'Notificaciones del servidor por Discord',
+  'lumen.settingsSearch.title.admin-notifications-slack':
+    'Notificaciones del servidor por Slack',
+  'lumen.settingsSearch.title.admin-notifications-telegram':
+    'Notificaciones del servidor por Telegram',
+  'lumen.settingsSearch.title.admin-notifications-pushbullet':
+    'Notificaciones del servidor por Pushbullet',
+  'lumen.settingsSearch.title.admin-notifications-pushover':
+    'Notificaciones del servidor por Pushover',
+  'lumen.settingsSearch.title.admin-notifications-gotify':
+    'Notificaciones del servidor por Gotify',
+  'lumen.settingsSearch.title.admin-notifications-ntfy':
+    'Notificaciones del servidor por ntfy',
+  'lumen.settingsSearch.title.admin-notifications-webhook':
+    'Notificaciones del servidor por webhook',
+  'lumen.settingsSearch.title.admin-notifications-webpush':
+    'Notificaciones push web del servidor',
+  'lumen.settingsSearch.help.you-my-profile':
+    'Consulta tu perfil del hogar, tus límites de solicitudes y tu actividad de reproducción reciente.',
+  'lumen.settingsSearch.help.you-account-settings':
+    'Abre los ajustes completos de tu cuenta: perfil, idioma, carpetas de solicitudes y contraseña.',
+  'lumen.settingsSearch.help.you-display-name':
+    'Cambia el nombre que aparece en tu perfil y en tus solicitudes.',
+  'lumen.settingsSearch.help.you-email':
+    'Actualiza la dirección de correo electrónico asociada a tu cuenta local.',
+  'lumen.settingsSearch.help.you-theme':
+    'Elige el tema claro u oscuro de Lumen, o usa el de tu dispositivo.',
+  'lumen.settingsSearch.help.you-card-title-view':
+    'Elige si los títulos de los pósteres se muestran siempre o solo al pasar el cursor.',
+  'lumen.settingsSearch.help.you-display-language':
+    'Elige el idioma de los menús, botones y mensajes de Lumen.',
+  'lumen.settingsSearch.help.you-metadata-language':
+    'Cambia el código de idioma de los metadatos que se usa para las descripciones del contenido.',
+  'lumen.settingsSearch.help.you-regional-format':
+    'Indica un código de país de dos letras para personalizar el formato de las fechas y los números.',
+  'lumen.settingsSearch.help.you-discover-region':
+    'Filtra las filas de Descubre por país o región de lanzamiento.',
+  'lumen.settingsSearch.help.you-streaming-region':
+    'Elige el país que se tendrá en cuenta al mostrar en qué plataformas de streaming está disponible el contenido.',
+  'lumen.settingsSearch.help.you-discover-language':
+    'Filtra los títulos de Descubre por su idioma original.',
+  'lumen.settingsSearch.help.you-preferred-language-all':
+    'Elige el idioma que prefieres usar por defecto para los títulos y las descripciones.',
+  'lumen.settingsSearch.help.you-preferred-language-overrides':
+    'Cambia el idioma preferido de los metadatos por separado para películas, series, música o libros.',
+  'lumen.settingsSearch.help.you-card-titles-detail':
+    'Configura por separado la visibilidad de los títulos en los pósteres de películas, series, álbumes y libros.',
+  'lumen.settingsSearch.help.you-book-home-sections':
+    'Elige y reordena las filas de libros y audiolibros que se muestran en Descubre.',
+  'lumen.settingsSearch.help.you-discover-rows':
+    'Muestra u oculta secciones concretas en la página principal de Descubre.',
+  'lumen.settingsSearch.help.you-reset-preferences':
+    'Restablece las preferencias de tema, reproducción, solicitudes y filas de Descubre de Lumen a sus valores predeterminados.',
+  'lumen.settingsSearch.help.you-advanced-theme-overrides':
+    'Personaliza los colores del tema CSS uno a uno o aplica uno de los temas predefinidos.',
+  'lumen.settingsSearch.help.you-quick-request':
+    'Muestra un botón de solicitud rápida en los pósteres para no tener que abrir la página de detalles.',
+  'lumen.settingsSearch.help.you-whole-series':
+    'Solicita todas las temporadas de una serie por defecto en vez de seleccionarlas a mano.',
+  'lumen.settingsSearch.help.you-narrator-choice':
+    'Pide que se elija un narrador preferido al solicitar un audiolibro.',
+  'lumen.settingsSearch.help.you-request-options':
+    'Pregunta qué servidor, perfil de calidad y carpeta raíz se deben usar en las solicitudes rápidas.',
+  'lumen.settingsSearch.help.you-show-books':
+    'Incluye libros y audiolibros en Descubre y en las búsquedas de Lumen.',
+  'lumen.settingsSearch.help.you-request-limits':
+    'Consulta cuántas solicitudes de películas, series y libros te quedan en el periodo actual.',
+  'lumen.settingsSearch.help.you-streaming-subscriptions':
+    'Selecciona los servicios de streaming a los que ya estás suscrito para que se tengan en cuenta en las reglas de disponibilidad al solicitar contenido.',
+  'lumen.settingsSearch.help.you-request-root-folders':
+    'Elige la carpeta raíz de destino que prefieres para cada servicio multimedia.',
+  'lumen.settingsSearch.help.you-import-lists':
+    'Conecta tus listas de seguimiento de IMDb, tus estanterías de Goodreads o tus listas de Hardcover para solicitar títulos automáticamente.',
+  'lumen.settingsSearch.help.you-watchlist-sync':
+    'Solicita automáticamente las películas, series, música, libros, cómics o revistas que añadas a tus listas de seguimiento.',
+  'lumen.settingsSearch.help.you-tv-watch-gate':
+    'Decide si hay que terminar las temporadas anteriores de una serie antes de poder ver las siguientes.',
+  'lumen.settingsSearch.help.you-tv-episode-queue':
+    'Indica cuántos episodios siguientes se mantienen automáticamente en cola mientras ves una serie.',
+  'lumen.settingsSearch.help.you-notifications':
+    'Elige qué alertas personales quieres recibir y configura los canales de envío.',
+  'lumen.settingsSearch.help.you-notification-email':
+    'Selecciona qué eventos relacionados con las solicitudes y el contenido generan notificaciones por correo electrónico.',
+  'lumen.settingsSearch.help.you-notification-openpgp':
+    'Añade una clave pública OpenPGP para cifrar los correos de notificación que se envíen.',
+  'lumen.settingsSearch.help.you-notification-discord':
+    'Configura las menciones con tu ID de usuario de Discord y los eventos que generan notificaciones.',
+  'lumen.settingsSearch.help.you-notification-telegram':
+    'Vincula tu ID de chat de Telegram y elige qué notificaciones quieres recibir.',
+  'lumen.settingsSearch.help.you-notification-pushbullet':
+    'Introduce tu token de acceso de Pushbullet y elige qué eventos quieres que generen notificaciones.',
+  'lumen.settingsSearch.help.you-notification-pushover':
+    'Configura tus claves de Pushover, el sonido de alerta y los eventos que generan notificaciones.',
+  'lumen.settingsSearch.help.you-notification-webpush':
+    'Suscribe este navegador a las alertas de Web Push y gestiona los dispositivos que las reciben.',
+  'lumen.settingsSearch.help.you-linked-accounts':
+    'Consulta o desvincula los proveedores externos y las cuentas de servidores multimedia que usas para iniciar sesión.',
+  'lumen.settingsSearch.help.you-link-media-server':
+    'Vincula tu cuenta de Plex o Jellyfin a este perfil para usar el inicio de sesión único.',
+  'lumen.settingsSearch.help.you-link-identity-provider':
+    'Vincula un proveedor de identidad OpenID Connect a tu cuenta.',
+  'lumen.settingsSearch.help.you-tracking-accounts':
+    'Conecta Trakt, AniList o Simkl para sincronizar el historial de visualización y las valoraciones de Descubre.',
+  'lumen.settingsSearch.help.you-music-player':
+    'Elige qué aplicación se abre al pulsar Reproducir en canciones y álbumes.',
+  'lumen.settingsSearch.help.you-music-previews':
+    'Activa las muestras de audio breves para escuchar los álbumes antes de solicitarlos.',
+  'lumen.settingsSearch.help.you-library-tools':
+    'Accesos directos a Mis medios, Lista de seguimiento, Calendario, Descargas e Incidencias.',
+  'lumen.settingsSearch.help.you-password':
+    'Establece o cambia tu contraseña local de SeerrNG.',
+  'lumen.settingsSearch.help.you-client-tokens':
+    'Genera tokens personales de API con permisos limitados para aplicaciones complementarias o scripts.',
+  'lumen.settingsSearch.help.you-saved-client-tokens':
+    'Revisa los tokens de cliente activos y revoca los que ya no consideres fiables.',
+  'lumen.settingsSearch.help.you-permissions-view':
+    'Consulta los permisos que un administrador ha concedido a tu cuenta.',
+  'lumen.settingsSearch.help.you-maturity-controls':
+    'Configura las restricciones por edad y el acceso a contenido para adultos de esta cuenta.',
+  'lumen.settingsSearch.help.you-media-server-info':
+    'Consulta qué instancia del servidor multimedia está configurada para tu cuenta.',
+  'lumen.settingsSearch.help.admin-setup-guide':
+    'Sigue paso a paso la configuración inicial del servidor multimedia, la biblioteca, el cliente de descargas y los servicios.',
+  'lumen.settingsSearch.help.admin-general':
+    'Configura el nombre de la instancia, la URL pública, los métodos de inicio de sesión y los valores predeterminados de la interfaz.',
+  'lumen.settingsSearch.help.admin-application-title':
+    'Define el nombre del servidor que aparece en títulos, correos y cabeceras.',
+  'lumen.settingsSearch.help.admin-application-url':
+    'Define la URL base pública que se incluye en los correos, las invitaciones y los enlaces de las notificaciones.',
+  'lumen.settingsSearch.help.admin-youtube-url':
+    'Dirige los enlaces de los tráileres a la URL de una interfaz autoalojada de Invidious o YouTube.',
+  'lumen.settingsSearch.help.admin-default-interface':
+    'Elige si los visitantes acceden primero a SeerrNG completo, Lumen integrado o Lumen independiente.',
+  'lumen.settingsSearch.help.admin-enforce-default-frontend':
+    'Redirige a todos los visitantes a la interfaz predeterminada configurada e impide que cambien de interfaz.',
+  'lumen.settingsSearch.help.admin-lock-lumen-non-admins':
+    'Redirige a Lumen integrado a los visitantes sin sesión iniciada y a los usuarios sin permisos de administración que accedan a las páginas clásicas de SeerrNG. También oculta los enlaces a SeerrNG en la página de inicio de sesión.',
+  'lumen.settingsSearch.help.admin-other-users-availability':
+    'Controla si los miembros pueden consultar la disponibilidad del contenido solicitado por otras cuentas.',
+  'lumen.settingsSearch.help.admin-cache-images':
+    'Sirve los pósteres y avatares de TMDB a través del servidor SeerrNG y los guarda en su caché local.',
+  'lumen.settingsSearch.help.admin-version-check':
+    'Comprueba periódicamente si hay versiones nuevas de SeerrNG en GitHub.',
+  'lumen.settingsSearch.help.admin-api-key':
+    'Consulta, copia o regenera la clave de API general del servidor que usan las herramientas de automatización.',
+  'lumen.settingsSearch.help.admin-spotify-import':
+    'Configura las credenciales de cliente de Spotify para que los usuarios puedan importar listas de reproducción y álbumes de Spotify.',
+  'lumen.settingsSearch.help.admin-download-path-mappings':
+    'Asigna las rutas de las bibliotecas remotas de Radarr, Sonarr, Lidarr o Bookshelf a puntos de montaje locales de solo lectura.',
+  'lumen.settingsSearch.help.admin-users':
+    'Consulta las cuentas, edita los permisos, las cuotas y las categorías de cada usuario o elimina usuarios.',
+  'lumen.settingsSearch.help.admin-user-actions':
+    'Importa usuarios directamente desde tu servidor multimedia o crea cuentas locales con correo electrónico y contraseña.',
+  'lumen.settingsSearch.help.admin-default-permissions':
+    'Define la máscara de permisos predeterminada para las cuentas de usuario que se creen o importen.',
+  'lumen.settingsSearch.help.admin-local-login':
+    'Permite iniciar sesión con un correo electrónico o nombre de usuario y una contraseña de SeerrNG.',
+  'lumen.settingsSearch.help.admin-media-server-login':
+    'Permite iniciar sesión con las credenciales de Plex, Jellyfin o Emby.',
+  'lumen.settingsSearch.help.admin-new-plex-login':
+    'Crea cuentas automáticamente cuando los amigos del servidor Plex inicien sesión por primera vez.',
+  'lumen.settingsSearch.help.admin-jellyfin-quick-connect':
+    'Obliga a los usuarios de Jellyfin a iniciar sesión con códigos de Quick Connect en lugar de contraseñas.',
+  'lumen.settingsSearch.help.admin-restrict-admin-signin':
+    'Limita el inicio de sesión de los administradores a subredes LAN o rangos CIDR de VPN de confianza.',
+  'lumen.settingsSearch.help.admin-allowed-admin-networks':
+    'Indica las direcciones IP y los rangos CIDR desde los que pueden iniciar sesión los administradores.',
+  'lumen.settingsSearch.help.admin-age-gate':
+    'Oculta desde el servidor el contenido para adultos y los títulos con una clasificación por edad elevada a las cuentas con restricciones.',
+  'lumen.settingsSearch.help.admin-age-gate-default':
+    'Aplica automáticamente las restricciones por edad a las cuentas que no tengan un ajuste específico.',
+  'lumen.settingsSearch.help.admin-age-gate-country':
+    'Elige el país cuyo organismo de clasificación determina la calificación por edades de películas y series.',
+  'lumen.settingsSearch.help.admin-request-defaults':
+    'Configura las reglas generales para las solicitudes en 4K, por temporadas, de episodios especiales y sujetas al progreso de visualización.',
+  'lumen.settingsSearch.help.admin-4k-requests':
+    'Activa o desactiva las solicitudes de películas y series en 4K en toda la instancia.',
+  'lumen.settingsSearch.help.admin-partial-requests':
+    'Permite solicitar temporadas sueltas en lugar de la serie completa.',
+  'lumen.settingsSearch.help.admin-special-episodes':
+    'Permite solicitar los episodios especiales de la temporada 0 junto con las temporadas normales.',
+  'lumen.settingsSearch.help.admin-track-episode-availability':
+    'Registra el estado de disponibilidad de cada episodio y lo sincroniza con tu servidor multimedia.',
+  'lumen.settingsSearch.help.admin-tv-watch-gate-global':
+    'Exige que los usuarios terminen la temporada anterior antes de solicitar temporadas posteriores de una serie.',
+  'lumen.settingsSearch.help.admin-person-bulk-requests':
+    'Permite solicitar todas las películas de la filmografía de una persona de una sola vez.',
+  'lumen.settingsSearch.help.admin-default-quotas':
+    'Establece límites de solicitudes para toda la instancia y periodos móviles en días según el tipo de medio.',
+  'lumen.settingsSearch.help.admin-available-categories':
+    'Activa o desactiva para toda la instancia las categorías de películas, series, música, libros, cómics, revistas, contenido para adultos o software.',
+  'lumen.settingsSearch.help.admin-default-user-categories':
+    'Elige qué categorías de medios se activan por defecto para los nuevos usuarios.',
+  'lumen.settingsSearch.help.admin-override-rules':
+    'Envía las solicitudes que coincidan con las reglas a perfiles y carpetas concretos de Radarr, Sonarr, Lidarr o Bookshelf.',
+  'lumen.settingsSearch.help.admin-media-libraries':
+    'Configura la conexión con Plex, Jellyfin o Emby y elige qué bibliotecas se analizan.',
+  'lumen.settingsSearch.help.admin-full-library-scan':
+    'Inicia o cancela un análisis completo de disponibilidad en todas las bibliotecas activadas de los servidores multimedia.',
+  'lumen.settingsSearch.help.admin-jellystat':
+    'Conecta Jellystat para mostrar las estadísticas de reproducción y el historial de visualización de Jellyfin y Emby.',
+  'lumen.settingsSearch.help.admin-navidrome':
+    'Conecta Navidrome para sincronizar la disponibilidad de la biblioteca de música y los datos de reproducción.',
+  'lumen.settingsSearch.help.admin-audiobookshelf':
+    'Conecta Audiobookshelf para sincronizar la biblioteca de libros y audiolibros y obtener enlaces de reproducción.',
+  'lumen.settingsSearch.help.admin-kavita':
+    'Conecta Kavita para sincronizar los libros, el manga, los cómics y las revistas de tu biblioteca.',
+  'lumen.settingsSearch.help.admin-readmeabook':
+    'Conecta ReadMeABook para consultar la disponibilidad de audiolibros o solicitarlos.',
+  'lumen.settingsSearch.help.admin-reader-delivery':
+    'Conecta instancias de Grimmory o Bookorbit y gestiona las estanterías de los lectores Kobo u OPDS.',
+  'lumen.settingsSearch.help.admin-managed-shelves':
+    'Revisa y elimina las colecciones gestionadas de Kobo y las estanterías de envío a lectores electrónicos.',
+  'lumen.settingsSearch.help.admin-library-migration':
+    'Previsualiza y mueve de forma segura archivos de libros o audiolibros entre carpetas raíz de BookshelfNG.',
+  'lumen.settingsSearch.help.admin-radarr':
+    'Configura instancias de Radarr para automatizar la gestión de películas en calidad estándar y en 4K.',
+  'lumen.settingsSearch.help.admin-sonarr':
+    'Configura instancias de Sonarr para automatizar la gestión de series de televisión y anime.',
+  'lumen.settingsSearch.help.admin-lidarr':
+    'Configura instancias de Lidarr para automatizar la gestión de álbumes y música.',
+  'lumen.settingsSearch.help.admin-aurral':
+    'Configura las conexiones con Aurral para acceder a canciones y listas de reproducción y reproducirlas en el navegador.',
+  'lumen.settingsSearch.help.admin-books':
+    'Configura servicios de BookshelfNG, Readarr, Bindery o Bookorbit para solicitar libros y audiolibros.',
+  'lumen.settingsSearch.help.admin-lazylibrarian':
+    'Configura instancias de LazyLibrarian para automatizar las solicitudes de libros electrónicos y audiolibros.',
+  'lumen.settingsSearch.help.admin-mylar':
+    'Configura servicios de Mylar3 para gestionar números y series de cómics.',
+  'lumen.settingsSearch.help.admin-kapowarr':
+    'Configura servicios de Kapowarr para gestionar colecciones de cómics digitales.',
+  'lumen.settingsSearch.help.admin-backissue':
+    'Configura instancias de BackIssue para gestionar cómics y números de revistas.',
+  'lumen.settingsSearch.help.admin-whisparr':
+    'Configura servicios de Whisparr v3 para gestionar solicitudes de contenido para adultos.',
+  'lumen.settingsSearch.help.admin-sportarr':
+    'Configura las conexiones con Sportarr para gestionar eventos deportivos y automatizar su grabación.',
+  'lumen.settingsSearch.help.admin-tunerr':
+    'Conecta Tunerr para recibir guías de televisión en directo, asociar canales y sincronizar la guía de Sportarr.',
+  'lumen.settingsSearch.help.admin-soulseek':
+    'Configura la integración con Soulseek para obtener música.',
+  'lumen.settingsSearch.help.admin-software-acquisition':
+    'Configura Romarr, Questarr, los catálogos de emulación y las credenciales para importar la biblioteca de Steam.',
+  'lumen.settingsSearch.help.admin-recognition':
+    'Activa la opción de compartir para solicitar, el reconocimiento local de texto mediante OCR y la identificación de títulos con IA visual a partir de las capturas de pantalla subidas.',
+  'lumen.settingsSearch.help.admin-swipe':
+    'Activa el modo Deslizar para ver recomendaciones y configura los modelos de recomendación de Anthropic u OpenAI.',
+  'lumen.settingsSearch.help.admin-prowlarr':
+    'Conecta Prowlarr para buscar en los indexadores de forma interactiva, asignar categorías y diagnosticar problemas con los indexadores.',
+  'lumen.settingsSearch.help.admin-prowlarr-search-limits':
+    'Limita el número de búsquedas por minuto que cada usuario puede hacer en los indexadores de Prowlarr.',
+  'lumen.settingsSearch.help.admin-download-clients':
+    'Conecta qBittorrent, Transmission, Deluge, rTorrent, SABnzbd o TorrentNG para ver el estado de las descargas en tiempo real.',
+  'lumen.settingsSearch.help.admin-download-refresh':
+    'Define cada cuánto consulta SeerrNG el progreso de las descargas en los clientes conectados.',
+  'lumen.settingsSearch.help.admin-connection-hosts':
+    'Guarda nombres de host y direcciones IP reutilizables en las URL de servicios internos de Docker o de la red local.',
+  'lumen.settingsSearch.help.admin-discovery-credentials':
+    'Configura las credenciales de API del servidor para las integraciones con Trakt, AniList y Simkl.',
+  'lumen.settingsSearch.help.admin-discovery-regions':
+    'Configura las regiones predeterminadas de Descubre y de los servicios de streaming, y elige qué géneros o regiones se muestran.',
+  'lumen.settingsSearch.help.admin-automatic-blocklist':
+    'Oculta automáticamente en Descubre los títulos que coincidan con etiquetas o géneros de TMDB bloqueados.',
+  'lumen.settingsSearch.help.admin-streaming-policy':
+    'Bloquea las solicitudes de títulos que ya estén disponibles en los servicios de streaming del usuario o muestra un aviso.',
+  'lumen.settingsSearch.help.admin-curated-packs':
+    'Publica o retira paquetes JSON compartidos que corrigen las coincidencias de títulos entre las fuentes de Descubre.',
+  'lumen.settingsSearch.help.admin-metadata-video':
+    'Elige si TMDB o TheTVDB proporciona los metadatos de las series y el anime.',
+  'lumen.settingsSearch.help.admin-metadata-music':
+    'Ajusta el número de peticiones simultáneas y por segundo para MusicBrainz y Cover Art Archive.',
+  'lumen.settingsSearch.help.admin-metadata-books':
+    'Limita las solicitudes de libros a ediciones verificadas en los idiomas indicados mediante códigos de tres letras.',
+  'lumen.settingsSearch.help.admin-metadata-credentials':
+    'Introduce, si quieres, tokens de API o cadenas de contacto para TVDB, MusicBrainz y Cover Art Archive.',
+  'lumen.settingsSearch.help.admin-member-experience':
+    'Configura la imagen de marca de la instancia, las preferencias predeterminadas de los miembros, los bloqueos y la visibilidad de la página Tú.',
+  'lumen.settingsSearch.help.admin-lumen-signin-server':
+    'Personaliza el nombre del producto del servidor multimedia, la disposición de los botones de inicio de sesión y los enlaces complementarios.',
+  'lumen.settingsSearch.help.admin-lumen-login-full-seerr':
+    'Muestra un botón en la página de inicio de sesión que abre la interfaz completa de SeerrNG. Desactívalo para que los usuarios sigan en Lumen.',
+  'lumen.settingsSearch.help.admin-lumen-branding':
+    'Define el nombre de marca de Lumen, sube un logotipo y un icono de pestaña personalizados y elige el marco del logotipo.',
+  'lumen.settingsSearch.help.admin-lumen-defaults':
+    'Define el tema y las opciones de solicitud predeterminados para todos o bloquea los ajustes para que los miembros no puedan cambiarlos.',
+  'lumen.settingsSearch.help.admin-lumen-discover-rows':
+    'Define la visibilidad predeterminada y el bloqueo de las filas de Descubre para las cuentas de los miembros.',
+  'lumen.settingsSearch.help.admin-lumen-music-apps':
+    'Elige qué reproductores de música (Plex, Aurral y Hearth) ven los miembros y cuál se usa de forma predeterminada.',
+  'lumen.settingsSearch.help.admin-lumen-you-page':
+    'Oculta secciones concretas o toda la página Tú a los miembros que no sean administradores.',
+  'lumen.settingsSearch.help.admin-lumen-config-json':
+    'Guarda los cambios para todos, copia o descarga lumen-config.json o importa un archivo de configuración existente.',
+  'lumen.settingsSearch.help.admin-notifications-email':
+    'Configura los ajustes globales de SMTP, la identidad del remitente, el cifrado y la firma PGP de las alertas por correo.',
+  'lumen.settingsSearch.help.admin-notifications-discord':
+    'Conecta una URL de webhook de Discord y elige qué eventos del servidor se publican.',
+  'lumen.settingsSearch.help.admin-notifications-slack':
+    'Conecta una URL de webhook de Slack y configura alertas interactivas o informativas en el canal.',
+  'lumen.settingsSearch.help.admin-notifications-telegram':
+    'Configura un token de bot de Telegram y un ID de chat para las notificaciones automáticas del servidor.',
+  'lumen.settingsSearch.help.admin-notifications-pushbullet':
+    'Configura un token de acceso y una etiqueta de canal de Pushbullet para todo el servidor.',
+  'lumen.settingsSearch.help.admin-notifications-pushover':
+    'Configura las claves de aplicación y de usuario de Pushover para recibir notificaciones push en el móvil.',
+  'lumen.settingsSearch.help.admin-notifications-gotify':
+    'Conecta un servidor Gotify de alojamiento propio mediante su URL y un token de aplicación.',
+  'lumen.settingsSearch.help.admin-notifications-ntfy':
+    'Envía alertas a un tema de ntfy indicando la URL del servidor y, si es necesario, los datos de autenticación.',
+  'lumen.settingsSearch.help.admin-notifications-webhook':
+    'Envía datos JSON personalizados a un endpoint de webhook HTTP con cabeceras personalizadas.',
+  'lumen.settingsSearch.help.admin-notifications-webpush':
+    'Activa las notificaciones Web Push en el navegador para los usuarios de toda la instancia.',
+  'lumen.settingsSearch.help.admin-network':
+    'Configura la protección CSRF, la prioridad de IPv4, los proxies de confianza, los tiempos de espera, el proxy de salida y HTTPS.',
+  'lumen.settingsSearch.help.admin-csrf-protection':
+    'Rechaza las peticiones del navegador que provengan de otros sitios y modifiquen el estado cuando se use HTTPS.',
+  'lumen.settingsSearch.help.admin-force-ipv4':
+    'Resuelve las direcciones IPv4 antes que las IPv6 al conectar con servicios externos.',
+  'lumen.settingsSearch.help.admin-trust-proxy':
+    'Ten en cuenta las cabeceras reenviadas del cliente cuando SeerrNG esté detrás de nginx, Caddy o Traefik.',
+  'lumen.settingsSearch.help.admin-api-timeout':
+    'Define cuántos segundos como máximo espera SeerrNG a que respondan las API externas.',
+  'lumen.settingsSearch.help.admin-dns-cache-settings':
+    'Activa la caché DNS en memoria y cambia los valores mínimo o máximo del TTL.',
+  'lumen.settingsSearch.help.admin-outbound-proxy':
+    'Dirige el tráfico saliente HTTP y HTTPS de los servicios a través de un proxy HTTP o SOCKS.',
+  'lumen.settingsSearch.help.admin-proxy-password':
+    'Cambia o borra la contraseña de autenticación del proxy de salida.',
+  'lumen.settingsSearch.help.admin-proxy-bypass':
+    'Excluye del proxy de salida las subredes locales o los nombres de host indicados.',
+  'lumen.settingsSearch.help.admin-https-tls':
+    'Activa HTTPS directamente en el servidor de SeerrNG con un certificado autofirmado o personalizado.',
+  'lumen.settingsSearch.help.admin-jobs':
+    'Consulta la programación de cron, inicia tareas manualmente, páusalas o cancela las que se estén ejecutando en segundo plano.',
+  'lumen.settingsSearch.help.admin-logs':
+    'Busca en los registros del servidor en tiempo real, filtra por nivel de gravedad y copia entradas.',
+  'lumen.settingsSearch.help.admin-caches':
+    'Consulta las tasas de acierto de las cachés de respuestas de API y vacíalas por separado.',
+  'lumen.settingsSearch.help.admin-image-caches':
+    'Consulta cuántas imágenes de TMDB y cuántos avatares hay en caché y cuánto espacio ocupan en disco.',
+  'lumen.settingsSearch.help.admin-dns-cache-stats':
+    'Consulta las métricas y las tasas de acierto de la caché de consultas DNS durante la ejecución.',
+  'lumen.settingsSearch.help.admin-about':
+    'Consulta la versión del servidor, el estado de los commits, la zona horaria, las notas de la versión y los créditos.',
+  'lumen.adminSettings.lockNonAdminsTitle':
+    'Limitar a Lumen a los usuarios sin permisos de administración',
+  'lumen.adminSettings.lockNonAdminsHelp':
+    'Redirige a los visitantes sin sesión iniciada y a los usuarios que no son administradores desde las páginas de SeerrNG clásico a la versión integrada de Lumen y oculta los enlaces a SeerrNG en la página de inicio de sesión.',
+  'lumen.adminSettings.generalSettingsLink': 'Ajustes generales',
+  'lumen.adminSettings.signInMethodsTitle': 'Métodos de inicio de sesión',
+  'lumen.adminSettings.signInMethodsHelp':
+    'Los métodos de inicio de sesión (solo Plex, local y OpenID) se configuran en sus propios ajustes.',
+  'lumen.adminSettings.signInMethodsLink': 'Métodos de inicio de sesión',
+  'lumen.settingsSearch.help.admin-lumen-lock-non-admins':
+    'Redirige a los visitantes sin sesión iniciada y a los usuarios que no son administradores desde las páginas de SeerrNG clásico a la versión integrada de Lumen y oculta los enlaces a SeerrNG en la página de inicio de sesión.',
+  'lumen.settingsSearch.help.admin-lumen-signin-methods':
+    'Los métodos de inicio de sesión (solo Plex, local y OpenID) se configuran en sus propios ajustes.',
+  'lumen.experience.template.simple.name': 'Sencilla',
+  'lumen.experience.template.simple.description':
+    'Incluye Descubre, Buscar, Solicitudes y los ajustes esenciales de Tú. Oculta las herramientas avanzadas, los selectores, las ventanas emergentes de valoraciones y las secciones adicionales.',
+  'lumen.experience.template.standard.name': 'Estándar',
+  'lumen.experience.template.standard.description':
+    'Mantiene el comportamiento predeterminado de Lumen, con la personalización habilitada y sin restricciones adicionales.',
+  'lumen.experience.template.full.name': 'Completa',
+  'lumen.experience.template.full.description':
+    'Muestra todos los catálogos, las filas de Descubre, los selectores y las secciones de Tú a los que la cuenta tiene acceso.',
+  'lumen.experience.menu.discoverHelp':
+    'Página de inicio con filas de contenido seleccionado y recomendaciones.',
+  'lumen.experience.menu.searchHelp':
+    'Cuadro de búsqueda, pestaña Buscar en móviles y página /search.',
+  'lumen.experience.menu.moviesHelp':
+    'Opción Explorar películas en la barra lateral y filtro rápido en Descubre.',
+  'lumen.experience.menu.seriesHelp':
+    'Opción Explorar series en la barra lateral y filtro rápido en Descubre.',
+  'lumen.experience.menu.booksHelp':
+    'Categoría Libros en la navegación, en Descubre y en Buscar.',
+  'lumen.experience.menu.audiobooksHelp':
+    'Categoría Audiolibros en la navegación, en Descubre y en Buscar.',
+  'lumen.experience.menu.musicHelp':
+    'Catálogo de música y páginas para solicitarla.',
+  'lumen.experience.menu.podcastsHelp':
+    'Catálogo de pódcasts y páginas para solicitarlos.',
+  'lumen.experience.menu.comicsHelp':
+    'Catálogo de cómics y páginas para solicitarlos.',
+  'lumen.experience.menu.magazinesHelp':
+    'Catálogo de revistas y páginas para solicitarlas.',
+  'lumen.experience.menu.gamesHelp':
+    'Catálogo de juegos, buscador de juegos y Mis juegos.',
+  'lumen.experience.menu.softwareHelp':
+    'Opción para solicitar software en Juegos.',
+  'lumen.experience.menu.patchesHelp':
+    'Sección de traducciones de ROM y parches creados por aficionados.',
+  'lumen.experience.menu.sportsHelp':
+    'Catálogo de eventos deportivos y solicitudes.',
+  'lumen.experience.menu.adultHelp':
+    'Categoría Contenido para adultos (también requiere permiso en la cuenta).',
+  'lumen.experience.menu.bookRecommendationsHelp':
+    'Página de recomendaciones personalizadas de libros mediante IA o por similitud.',
+  'lumen.experience.menu.collectorPicksHelp':
+    'Selección de álbumes musicales hecha por la comunidad.',
+  'lumen.experience.menu.shareHelp':
+    'Pega un enlace o el hash de un archivo para identificar el contenido.',
+  'lumen.experience.menu.requestsHelp':
+    'Pestaña de la bandeja de solicitudes y acceso desde la barra lateral.',
+  'lumen.experience.menu.followingHelp':
+    'Artistas y autores que sigues y avisos de próximos lanzamientos.',
+  'lumen.experience.menu.downloadsHelp':
+    'Cola de descargas activas (también requiere permiso).',
+  'lumen.experience.menu.indexerSearchHelp':
+    'Búsqueda directa de versiones (también requiere permiso).',
+  'lumen.experience.menu.issuesHelp':
+    'Lista de problemas de reproducción y de archivos notificados.',
+  'lumen.experience.menu.blocklistHelp':
+    'Lista de títulos bloqueados (también requiere permiso).',
+  'lumen.experience.menu.watchlistHelp':
+    'Página de títulos de la lista de seguimiento sincronizada.',
+  'lumen.experience.menu.myMediaHelp':
+    'Explora el contenido que ya está disponible en la biblioteca multimedia.',
+  'lumen.experience.menu.swipeHelp':
+    'Tarjetas deslizables para elegir películas y series rápidamente.',
+  'lumen.experience.menu.watchSessionsHelp':
+    'Votación para las sesiones de visualización compartidas en casa.',
+  'lumen.experience.menu.recordingsHelp':
+    'Grabaciones DVR de la televisión en directo si está configurada.',
+  'lumen.experience.menu.calendarHelp':
+    'Vista de calendario con los próximos episodios y estrenos.',
+  'lumen.experience.menu.comingSoonHelp':
+    'Página Próximamente en la barra lateral.',
+  'lumen.experience.menu.providersHelp':
+    'Explora el catálogo filtrado por servicio de streaming.',
+  'lumen.experience.menu.youHelp':
+    'Centro de ajustes personales (si se oculta, el avatar abre Mi perfil).',
+  'lumen.experience.area.menu': 'Menú',
+  'lumen.experience.area.discover': 'Descubre',
+  'lumen.experience.area.requesting': 'Solicitudes',
+  'lumen.experience.area.youPage': 'Página Tú',
+  'lumen.experience.area.settings': 'Ajustes',
+  'lumen.experience.membersSee': 'Visible para los miembros',
+  'lumen.experience.hidden': 'Oculto',
+  'lumen.experience.changed': 'Modificado',
+  'lumen.experience.revertChoice': 'Deshacer cambio',
+  'lumen.experience.profileName': 'Nombre del perfil',
+  'lumen.experience.basedOn': 'Basado en {template}',
+  'lumen.experience.previewAs': 'Vista previa como {name}',
+  'lumen.experience.resetToTemplate': 'Restablecer a {template}',
+  'lumen.experience.overridesIntro':
+    'Los cambios solo se aplican a esta persona y tienen prioridad sobre {profile}.',
+  'lumen.experience.clearChanges': 'Borrar cambios',
+  'lumen.experience.areasLabel': 'Áreas de la experiencia',
+  'lumen.experience.discover.configuredShelves':
+    'Estanterías configuradas en Descubre',
+  'lumen.experience.discover.configuredShelvesHelp':
+    'Filas personalizadas que configura la administración en Descubre.',
+  'lumen.experience.discover.bookShelves':
+    'Estanterías de libros y audiolibros',
+  'lumen.experience.discover.bookShelvesHelp':
+    'Estanterías de lectura personales que se muestran en Descubre.',
+  'lumen.experience.discover.ratingsPopover':
+    'Ventanas emergentes de valoraciones en las fichas',
+  'lumen.experience.discover.ratingsPopoverHelp':
+    'Muestra los detalles al pasar el cursor por el indicador de puntuación o tocarlo en las fichas de películas y series.',
+  'lumen.experience.requesting.serverQualityPicker':
+    'Selectores de servidor, calidad y 4K',
+  'lumen.experience.requesting.serverQualityPickerHelp':
+    'Permite a los miembros con permiso elegir servidores de Radarr/Sonarr/Readarr, 4K o HD, perfiles de calidad y carpetas raíz.',
+  'lumen.experience.requesting.seasonPicker':
+    'Selector de temporadas y episodios',
+  'lumen.experience.requesting.seasonPickerHelp':
+    'Muestra casillas por temporada y botones «Elegir temporadas» en las series (si se oculta, se solicita la serie completa).',
+  'lumen.experience.requesting.narratorChoice':
+    'Selector de narrador de audiolibros',
+  'lumen.experience.requesting.narratorChoiceHelp':
+    'Pide a los miembros que elijan una edición según el narrador antes de solicitar un audiolibro.',
+  'lumen.experience.requesting.quickRequest':
+    'Solicitud rápida en los carteles',
+  'lumen.experience.requesting.quickRequestHelp':
+    'Muestra botones de solicitud rápida al pasar el cursor por los carteles y en las fichas táctiles.',
+  'lumen.experience.requesting.quickRequestOptions':
+    'Panel de opciones en las solicitudes rápidas',
+  'lumen.experience.requesting.quickRequestOptionsHelp':
+    'Pide que se elijan el servidor y la carpeta al hacer una solicitud rápida desde un cartel, en lugar de enviarla con un toque usando los valores predeterminados.',
+  'lumen.experience.youPage.showPage': 'Página y pestaña Tú',
+  'lumen.experience.youPage.showPageHelp':
+    'Si se oculta, no se muestra la pestaña Tú y el avatar abre Mi perfil.',
+  'lumen.experience.defaultTheme': 'Tema inicial',
+  'lumen.experience.defaultThemeHelp':
+    'Se aplica hasta que cada miembro elija su propio tema.',
+  'lumen.experience.filterSettings': 'Filtrar ajustes personales',
+  'lumen.experience.sectionTitle': 'Perfiles de experiencia',
+  'lumen.experience.sectionHelp':
+    'Elige qué ven los miembros según su perfil. Los administradores siempre lo ven todo, salvo en la vista previa.',
+  'lumen.experience.backToProfiles': 'Volver a los perfiles de experiencia',
+  'lumen.experience.resetDone':
+    'Se han restablecido los ajustes predeterminados de {template}.',
+  'lumen.experience.customBase': 'Personalizado',
+  'lumen.experience.onePerson': '1 persona',
+  'lumen.experience.peopleCount': '{count} personas',
+  'lumen.experience.defaultBadge': 'Predeterminado para todos',
+  'lumen.experience.edit': 'Editar',
+  'lumen.experience.makeDefault': 'Establecer como predeterminado',
+  'lumen.experience.rename': 'Cambiar nombre',
+  'lumen.experience.duplicate': 'Duplicar',
+  'lumen.experience.copyName': '{name} (copia)',
+  'lumen.experience.delete': 'Eliminar',
+  'lumen.experience.templatesHeading': 'Plantillas integradas',
+  'lumen.experience.templatesHelp':
+    'Las plantillas no se pueden editar directamente. Usa una como punto de partida para crear tu propio perfil.',
+  'lumen.experience.useAsStartingPoint': 'Usar como base',
+  'lumen.experience.newFromTemplateTitle': 'Crear perfil',
+  'lumen.experience.renameTitle': 'Cambiar nombre del perfil',
+  'lumen.experience.duplicateTitle': 'Duplicar perfil',
+  'lumen.experience.newFromTemplateBody':
+    'Ponle al nuevo perfil un nombre que puedas reconocer en la página Usuarios.',
+  'lumen.experience.renameBody':
+    'Los miembros que ya tienen asignado este perfil seguirán teniéndolo.',
+  'lumen.experience.duplicateBody':
+    'Crea una copia editable con los mismos ajustes.',
+  'lumen.experience.saveName': 'Guardar nombre',
+  'lumen.experience.createProfile': 'Crear perfil',
+  'lumen.experience.cancel': 'Cancelar',
+  'lumen.experience.deleteTitle': '¿Eliminar {name}?',
+  'lumen.experience.deleteMoveBody':
+    '{count} personas usan actualmente {name}. Elige primero a qué perfil quieres trasladarlas.',
+  'lumen.experience.deleteEmptyBody': 'Se eliminará {name} de Lumen.',
+  'lumen.experience.movePeopleTo': 'Trasladar al perfil',
+  'lumen.experience.assignmentsSaved':
+    'Se han actualizado los ajustes de experiencia.',
+  'lumen.experience.assignmentsSaveFailed':
+    'No se han podido guardar los ajustes de experiencia.',
+  'lumen.experience.bulkToolbarAria':
+    'Asignación masiva de perfiles de experiencia',
+  'lumen.experience.selectAll': 'Todos',
+  'lumen.experience.selectJoinedMonth': 'Se han unido este mes',
+  'lumen.experience.selectHasChanges': 'Con cambios',
+  'lumen.experience.onProfilePick': 'Con el perfil',
+  'lumen.experience.selectOnProfileAria':
+    'Selección rápida de personas por perfil',
+  'lumen.experience.chooseProfile': 'Elegir perfil…',
+  'lumen.experience.onProfileOption': 'Con el perfil {name}',
+  'lumen.experience.clearSelection': 'Borrar selección',
+  'lumen.experience.setProfileAction': 'Asignar perfil…',
+  'lumen.experience.profilePlusOneChange': '{name} + 1 cambio',
+  'lumen.experience.profilePlusChanges': '{name} + {count} cambios',
+  'lumen.experience.selectPerson': 'Seleccionar a {name}',
+  'lumen.experience.adminSeesAll': 'Administrador · puede verlo todo',
+  'lumen.experience.personProfileAria': 'Perfil de experiencia de {name}',
+  'lumen.experience.customise': 'Personalizar',
+  'lumen.experience.bulkConfirmOne': 'Asignar {profile} a 1 persona',
+  'lumen.experience.bulkConfirm': 'Asignar {profile} a {count} personas',
+  'lumen.experience.bulkTitle': 'Asignar perfil de experiencia',
+  'lumen.experience.bulkBodyOne':
+    'Elige el perfil de experiencia para la persona seleccionada.',
+  'lumen.experience.bulkBody':
+    'Elige el perfil de experiencia para las {count} personas seleccionadas.',
+  'lumen.experience.targetProfile': 'Perfil',
+  'lumen.experience.keepCustomChanges': 'Conservar los cambios personalizados',
+  'lumen.experience.keepCustomChangesHelp':
+    'Mantiene los valores personalizados de cada persona al aplicar el nuevo perfil.',
+  'lumen.experience.clearCustomChanges': 'Borrar los cambios personalizados',
+  'lumen.experience.clearCustomChangesHelp':
+    'Aplica a las personas seleccionadas los valores predeterminados del nuevo perfil, sin excepciones.',
+  'lumen.experience.preview.bannerAria':
+    'Controles de la vista previa de la experiencia',
+  'lumen.experience.preview.banner': 'Vista previa como {name}',
+  'lumen.experience.preview.exit': 'Salir',
+  'lumen.experience.featureHidden':
+    'Tu perfil de experiencia oculta esta sección.',
+  'lumen.experience.migrationFailed':
+    'No se han podido importar los perfiles de experiencia de lumen-config.json.',
+  'lumen.experience.loadFailed':
+    'No se han podido cargar los perfiles de experiencia del servidor. Vuelve a intentarlo antes de editar los perfiles para no perder las asignaciones actuales.',
+  'lumen.experience.maxProfilesReached': 'Puedes crear hasta 50 perfiles.',
+  'lumen.admin.nav.overviewHome': 'Resumen y configuración',
+  'lumen.admin.dest.requestRules':
+    'Reglas y valores predeterminados de las solicitudes',
+  'lumen.admin.dest.ageRating': 'Clasificación por edades',
+  'lumen.admin.dest.aiProvider': 'Proveedor de IA',
+  'lumen.admin.dest.requestLimits': 'Límites de solicitudes',
+  'lumen.adminRail.aria': 'Secciones de administración',
+  'lumen.adminRail.sectionsButton': 'Secciones',
+  'lumen.adminRail.moreTools': 'Herramientas y páginas relacionadas',
+  'lumen.adminRail.canonical': 'Canónico',
+  'lumen.adminRail.summary.overview':
+    'Lista de tareas de configuración, estado general del servicio, problemas recientes e identidad del servidor.',
+  'lumen.adminRail.summary.people':
+    'Gestiona las cuentas, los permisos, la clasificación por edades y los límites de solicitudes predeterminados.',
+  'lumen.adminRail.summary.requests':
+    'Controla las reglas de solicitud de la instancia, las categorías de medios habilitadas y las excepciones a las reglas de destino.',
+  'lumen.adminRail.summary.mediaServers':
+    'Supervisa y configura Plex, Jellyfin, Emby y los servidores de lectura y música.',
+  'lumen.adminRail.summary.apps':
+    'Estado en tiempo real y ajustes de Radarr, Sonarr, Lidarr, Aurral, Bookshelf, cómics, televisión en directo, software y herramientas.',
+  'lumen.adminRail.summary.downloads':
+    'Supervisa los clientes de descarga, la cobertura de los indexadores de Prowlarr y los nombres de host reutilizables de la red local.',
+  'lumen.adminRail.summary.discovery':
+    'Configura las integraciones con Trakt, AniList y Simkl, las regiones, los proveedores de metadatos y los ajustes compartidos de los proveedores de IA.',
+  'lumen.adminRail.summary.experience':
+    'Perfiles de experiencia, opciones de navegación visibles para los miembros, imagen de marca, valores predeterminados y lumen-config.json.',
+  'lumen.adminRail.summary.notifications':
+    'Configura los agentes de notificación globales, incluidos el correo electrónico, Discord, Slack, Telegram y los canales de notificaciones push.',
+  'lumen.adminRail.summary.system':
+    'Seguridad de red, proxy inverso, HTTPS, tareas programadas, registros, cachés e información sobre la versión del servidor.',
+  'lumen.adminRail.page.overviewHome':
+    'Consulta la lista de comprobación de la configuración, el resumen de servicios en tiempo real y las incidencias recientes.',
+  'lumen.adminRail.page.setupGuide':
+    'Sigue la guía paso a paso para configurar el servidor por primera vez.',
+  'lumen.adminRail.page.general':
+    'Nombre de la aplicación, URL pública, clave de API, importación desde Spotify y asignación de rutas.',
+  'lumen.adminRail.page.users':
+    'Gestiona las cuentas, los permisos de cada usuario, las cuotas y los perfiles de experiencia.',
+  'lumen.adminRail.page.ageRating':
+    'Sección principal para configurar las restricciones de acceso por edad, los límites de clasificación por edades y la visibilidad del contenido para adultos en la instancia.',
+  'lumen.adminRail.page.requestLimits':
+    'Sección principal para configurar las cuotas de solicitud predeterminadas de la instancia para todas las categorías de medios.',
+  'lumen.adminRail.page.requests':
+    'Sección principal para configurar las solicitudes en 4K, las series parciales, los especiales, los requisitos de visionado, la política de streaming y los valores predeterminados para nuevos usuarios.',
+  'lumen.adminRail.page.categories':
+    'Activa o desactiva categorías de medios en todo el servidor y para las cuentas nuevas.',
+  'lumen.adminRail.page.overrideRules':
+    'Dirige las solicitudes que cumplan las reglas a perfiles de calidad, carpetas y etiquetas concretos.',
+  'lumen.adminRail.page.mediaLibraries':
+    'Configura las conexiones con Plex, Jellyfin, Emby y Tautulli, y el escaneo de las bibliotecas.',
+  'lumen.adminRail.page.jellystat':
+    'Conecta Jellystat para consultar las estadísticas de visualización de Jellyfin y Emby.',
+  'lumen.adminRail.page.navidrome':
+    'Conecta Navidrome para sincronizar la disponibilidad de la música en la biblioteca y los datos de reproducción.',
+  'lumen.adminRail.page.audiobookshelf':
+    'Conecta Audiobookshelf para sincronizar las bibliotecas de libros, audiolibros y pódcasts.',
+  'lumen.adminRail.page.kavita':
+    'Conecta Kavita para sincronizar las bibliotecas de cómics, manga, revistas y libros electrónicos.',
+  'lumen.adminRail.page.readmeabook':
+    'Conecta ReadMeABook para hacer el seguimiento de las solicitudes de audiolibros y atenderlas.',
+  'lumen.adminRail.page.readerDelivery':
+    'Conecta Grimmory o BookOrbit y gestiona las estanterías de los lectores Kobo y OPDS.',
+  'lumen.adminRail.page.libraryMigration':
+    'Previsualiza y migra los directorios de autores de BookshelfNG entre carpetas raíz.',
+  'lumen.adminRail.page.radarr':
+    'Instancias para obtener películas en calidad estándar y en 4K.',
+  'lumen.adminRail.page.sonarr':
+    'Instancias para obtener series de televisión y anime.',
+  'lumen.adminRail.page.lidarr':
+    'Instancias para obtener álbumes y música de artistas.',
+  'lumen.adminRail.page.aurral':
+    'Solicitudes de canciones, listas de reproducción y reproducción en el navegador.',
+  'lumen.adminRail.page.readarr':
+    'Destinos en BookshelfNG, Readarr, Bindery y BookOrbit.',
+  'lumen.adminRail.page.lazylibrarian':
+    'Obtención automática de libros electrónicos y audiolibros.',
+  'lumen.adminRail.page.mylar': 'Obtención de series y números de cómics.',
+  'lumen.adminRail.page.kapowarr': 'Colecciones de cómics digitales.',
+  'lumen.adminRail.page.backissue':
+    'Obtención de números de revistas y cómics.',
+  'lumen.adminRail.page.whisparr':
+    'Servidores para obtener contenido para adultos.',
+  'lumen.adminRail.page.sportarr':
+    'Programación y obtención de eventos deportivos.',
+  'lumen.adminRail.page.tunerr':
+    'Fuentes de la guía de televisión en directo, canales y grabaciones DVR.',
+  'lumen.adminRail.page.soulseek':
+    'Obtención de música entre pares con slskdN.',
+  'lumen.adminRail.page.softwareAcquisition':
+    'Romarr, Questarr, catálogos de emulación e importación desde Steam.',
+  'lumen.adminRail.page.recognition':
+    'Captura mediante Compartir para solicitar, OCR local y límites de capturas de pantalla.',
+  'lumen.adminRail.page.swipe':
+    'Opciones para activar o desactivar las tarjetas de recomendaciones de Deslizar.',
+  'lumen.adminRail.page.downloadClients':
+    'Conecta qBittorrent, Transmission, Deluge, rTorrent, SABnzbd y TorrentNG.',
+  'lumen.adminRail.page.prowlarr':
+    'Conexión para la búsqueda de indexadores, límites de frecuencia, correspondencias de categorías y diagnóstico.',
+  'lumen.adminRail.page.connectionHosts':
+    'Nombres de host internos de Docker y de la red local que se pueden reutilizar al conectar servicios.',
+  'lumen.adminRail.page.discovery':
+    'Credenciales de Trakt, AniList y Simkl, regiones predeterminadas, listas de bloqueo y paquetes de identidad.',
+  'lumen.adminRail.page.metadata':
+    'TVDB, TMDB, MusicBrainz, Hardcover, reglas de idioma para libros y credenciales.',
+  'lumen.adminRail.page.ai':
+    'Configuración central de la clasificación y el reconocimiento de imágenes con IA de Anthropic o compatible con OpenAI.',
+  'lumen.adminRail.page.lumen':
+    'Gestiona los perfiles de experiencia, la imagen de marca, los bloqueos de inicio de sesión, las aplicaciones de música y los ajustes predeterminados.',
+  'lumen.adminRail.page.notifications':
+    'Configura el correo por SMTP, Discord, Slack, Telegram, Gotify, ntfy, Pushover y Web Push.',
+  'lumen.adminRail.page.network':
+    'Protección CSRF, proxy de confianza, listas de redes con acceso a la administración, proxy de salida y TLS.',
+  'lumen.adminRail.page.jobs':
+    'Consulta la programación, ejecuta tareas manualmente o pausa las sincronizaciones en segundo plano.',
+  'lumen.adminRail.page.logs':
+    'Busca en los registros del servidor y filtra por nivel de gravedad.',
+  'lumen.adminRail.page.caches':
+    'Consulta y vacía las cachés de API, imágenes y DNS.',
+  'lumen.adminRail.page.about':
+    'Versión del servidor, estadísticas del directorio de datos, notas de la versión y créditos.',
+  'lumen.serviceStatus.heading': 'Servicios y estado en tiempo real',
+  'lumen.serviceStatus.connected': 'Conectado',
+  'lumen.serviceStatus.needsAttention': 'Requiere atención',
+  'lumen.serviceStatus.off': 'Desactivado',
+  'lumen.serviceStatus.checking': 'Comprobando…',
+  'lumen.serviceStatus.refreshing': 'Comprobando los servicios…',
+  'lumen.serviceStatus.refresh': 'Actualizar estado',
+  'lumen.serviceStatus.notChecked': 'Aún sin comprobar',
+  'lumen.serviceStatus.lastCheck': 'Última comprobación: {time}',
+  'lumen.serviceStatus.note.checking': 'Comprobando el estado…',
+  'lumen.serviceStatus.note.notSetUp': 'Aún sin configurar.',
+  'lumen.serviceStatus.note.disabled': 'Desactivado.',
+  'lumen.serviceStatus.note.configured': 'Configurado y listo.',
+  'lumen.serviceStatus.note.instanceOne': '1 servidor configurado',
+  'lumen.serviceStatus.note.instancesMany': '{count} servidores configurados',
+  'lumen.serviceStatus.note.libraryOne': '1 biblioteca activada',
+  'lumen.serviceStatus.note.librariesMany': '{count} bibliotecas activadas',
+  'lumen.serviceStatus.note.noLibrariesEnabled':
+    'No se ha encontrado ninguna biblioteca activada.',
+  'lumen.serviceStatus.note.clientHealthyOne': '1 cliente activo responde',
+  'lumen.serviceStatus.note.clientsHealthyMany':
+    '{count} clientes activos responden',
+  'lumen.serviceStatus.note.clientFailing':
+    'Uno o varios clientes de descarga no han superado la comprobación en tiempo real.',
+  'lumen.serviceStatus.note.prowlarrHealthyOne':
+    '1 indexador activo disponible para búsquedas',
+  'lumen.serviceStatus.note.prowlarrHealthyMany':
+    '{count} indexadores activos disponibles para búsquedas',
+  'lumen.serviceStatus.note.prowlarrIssue':
+    'El diagnóstico de indexadores ha detectado un problema.',
+  'lumen.serviceStatus.note.needsConfig': 'Hay que revisar la configuración.',
+  'lumen.serviceStatus.note.syncError':
+    'Se ha producido un error de sincronización.',
+  'lumen.serviceStatus.note.unreachable':
+    'No se ha podido comprobar el estado en este momento.',
+  'lumen.serviceCard.mediaLibraries.name':
+    'Servidor multimedia (Plex / Jellyfin / Emby)',
+  'lumen.serviceCard.mediaLibraries.summary':
+    'Bibliotecas, estado de sincronización y conexión con Tautulli.',
+  'lumen.serviceCard.jellystat.name': 'Jellystat',
+  'lumen.serviceCard.jellystat.summary':
+    'Estadísticas de reproducción de Jellyfin y Emby.',
+  'lumen.serviceCard.navidrome.name': 'Navidrome',
+  'lumen.serviceCard.navidrome.summary':
+    'Sincronización de la biblioteca musical y disponibilidad para reproducir música.',
+  'lumen.serviceCard.audiobookshelf.name': 'Audiobookshelf',
+  'lumen.serviceCard.audiobookshelf.summary':
+    'Sincronización de la biblioteca de libros y audiolibros.',
+  'lumen.serviceCard.kavita.name': 'Kavita',
+  'lumen.serviceCard.kavita.summary':
+    'Sincronización de la biblioteca de cómics, manga y revistas.',
+  'lumen.serviceCard.readmeabook.name': 'ReadMeABook',
+  'lumen.serviceCard.readmeabook.summary':
+    'Gestión y seguimiento de solicitudes de audiolibros.',
+  'lumen.serviceCard.readerDelivery.name': 'Envío a lectores electrónicos',
+  'lumen.serviceCard.readerDelivery.summary':
+    'Grimmory, BookOrbit y estanterías gestionadas de Kobo.',
+  'lumen.serviceCard.radarr.name': 'Radarr',
+  'lumen.serviceCard.radarr.summary': 'Servidores para obtener películas.',
+  'lumen.serviceCard.sonarr.name': 'Sonarr',
+  'lumen.serviceCard.sonarr.summary': 'Servidores para obtener series y anime.',
+  'lumen.serviceCard.lidarr.name': 'Lidarr',
+  'lumen.serviceCard.lidarr.summary': 'Servidores para obtener álbumes.',
+  'lumen.serviceCard.aurral.name': 'Aurral',
+  'lumen.serviceCard.aurral.summary':
+    'Canciones, listas de reproducción y reproducción de música.',
+  'lumen.serviceCard.readarr.name':
+    'Libros y audiolibros (Bookshelf / Readarr)',
+  'lumen.serviceCard.readarr.summary':
+    'Servidores de automatización para libros y audiolibros.',
+  'lumen.serviceCard.lazylibrarian.name': 'LazyLibrarian',
+  'lumen.serviceCard.lazylibrarian.summary':
+    'Obtención automática de libros y audiolibros.',
+  'lumen.serviceCard.mylar.name': 'Mylar',
+  'lumen.serviceCard.mylar.summary':
+    'Automatización de series y números de cómics.',
+  'lumen.serviceCard.kapowarr.name': 'Kapowarr',
+  'lumen.serviceCard.kapowarr.summary': 'Tomos de cómics digitales.',
+  'lumen.serviceCard.backissue.name': 'BackIssue',
+  'lumen.serviceCard.backissue.summary':
+    'Números de revistas y otras publicaciones periódicas.',
+  'lumen.serviceCard.whisparr.name': 'Whisparr',
+  'lumen.serviceCard.whisparr.summary':
+    'Servidores para obtener contenido para adultos.',
+  'lumen.serviceCard.sportarr.name': 'Sportarr',
+  'lumen.serviceCard.sportarr.summary':
+    'Programación y grabación de eventos deportivos.',
+  'lumen.serviceCard.tunerr.name': 'Tunerr',
+  'lumen.serviceCard.tunerr.summary':
+    'Fuentes de programación de TV en directo y sintonizador de canales.',
+  'lumen.serviceCard.soulseek.name': 'Soulseek (slskdN)',
+  'lumen.serviceCard.soulseek.summary':
+    'Solicitudes de canciones a través de una red P2P.',
+  'lumen.serviceCard.softwareAcquisition.name': 'Obtención de software',
+  'lumen.serviceCard.softwareAcquisition.summary':
+    'Romarr, Questarr, catálogos de emulación e importación desde Steam.',
+  'lumen.serviceCard.recognition.name': 'Compartir y reconocer imágenes',
+  'lumen.serviceCard.recognition.summary':
+    'Captura mediante «Compartir para solicitar» y OCR local.',
+  'lumen.serviceCard.swipe.name': 'Modo deslizar',
+  'lumen.serviceCard.swipe.summary':
+    'Explora recomendaciones de forma interactiva deslizando tarjetas.',
+  'lumen.serviceCard.downloadClients.name': 'Clientes de descarga',
+  'lumen.serviceCard.downloadClients.summary':
+    'Estado en tiempo real de las colas de los clientes de torrent y NZB configurados.',
+  'lumen.serviceCard.prowlarr.name': 'Prowlarr',
+  'lumen.serviceCard.prowlarr.summary':
+    'Cobertura de búsqueda y diagnóstico del estado de los indexadores.',
+  'lumen.adminOverview.title': 'Resumen y configuración',
+  'lumen.adminOverview.subtitle':
+    'Progreso de la configuración, estado de los servicios en tiempo real y problemas recientes del servidor.',
+  'lumen.adminOverview.checklistTitle': 'Pasos de configuración',
+  'lumen.adminOverview.checklistProgress':
+    '{done} de {total} pasos de configuración completados',
+  'lumen.adminOverview.setUp': 'Configurar',
+  'lumen.adminOverview.servicesTitle': 'Estado de los servicios',
+  'lumen.adminOverview.problemsTitle': 'Problemas recientes',
+  'lumen.adminOverview.updateAvailable':
+    'Actualización del servidor disponible',
+  'lumen.adminOverview.updateHelp':
+    'Consulta los detalles de la versión en «Acerca de SeerrNG».',
+  'lumen.adminOverview.serverError': 'Error del servidor',
+  'lumen.adminOverview.noProblems': 'No se han detectado problemas recientes.',
+  'lumen.adminOverview.checkingProblems':
+    'Comprobando el estado y los registros recientes del servidor…',
+  'lumen.adminOverview.check.mediaServer':
+    'Conecta el servidor multimedia y activa las bibliotecas',
+  'lumen.adminOverview.check.general':
+    'Indica el nombre del servidor y su dirección pública',
+  'lumen.adminOverview.check.categories':
+    'Elige las categorías multimedia activas y las reglas de solicitud',
+  'lumen.adminOverview.check.apps':
+    'Conecta al menos una aplicación de obtención de contenido',
+  'lumen.adminOverview.check.downloads':
+    'Conecta clientes de descarga o indexadores de Prowlarr',
+  'lumen.ageRating.title': 'Clasificación por edades',
+  'lumen.ageRating.subtitle':
+    'Un único lugar para configurar los valores predeterminados de las restricciones por edad, los límites de clasificación y la aparición de contenido para adultos al explorar TMDB en toda la instancia.',
+  'lumen.ageRating.what': 'ajustes de clasificación por edades',
+  'lumen.ageRating.loading':
+    'Cargando los ajustes de clasificación por edades…',
+  'lumen.ageRating.adultTitle':
+    'Contenido para adultos en la búsqueda y en Descubre',
+  'lumen.ageRating.adultHelp':
+    'Determina si los títulos para adultos pueden aparecer en los resultados de búsqueda y exploración de TMDB. Las restricciones por edad siguen impidiendo el acceso a las cuentas restringidas.',
+  'lumen.ageRating.saveAdult': 'Guardar ajuste de contenido para adultos',
+  'lumen.ageRating.adultSaved':
+    'Se ha guardado el ajuste de contenido para adultos.',
+  'lumen.ageRating.adultSaveFailure':
+    'No se ha podido guardar el ajuste de contenido para adultos.',
+  'lumen.ageRating.adultConfirmFailure':
+    'No se ha podido confirmar el ajuste de contenido para adultos guardado.',
+  'lumen.ageRating.overridesTitle': 'Excepciones por usuario',
+  'lumen.ageRating.overridesHelp':
+    'En Usuarios, puedes ajustar las restricciones por edad y la clasificación máxima de películas o series en el perfil de cada cuenta.',
+  'lumen.ageRating.manageUsers': 'Gestionar restricciones de usuario',
+  'lumen.ageRating.openCanonical': 'Gestionar en Clasificación por edades',
+  'lumen.ageRating.instanceDefaultsLink':
+    'Ver la clasificación por edades predeterminada de la instancia',
+  'lumen.requestLimits.subtitle':
+    'Configura en un solo lugar los cupos de solicitudes predeterminados de la instancia para todas las categorías de contenido.',
+  'lumen.requestLimits.what': 'límites de solicitudes',
+  'lumen.requestLimits.overridesTitle': 'Cupos personalizados por usuario',
+  'lumen.requestLimits.overridesHelp':
+    'Las cuentas sin un cupo personalizado heredan automáticamente estos valores predeterminados del servidor. Para cambiar los límites de una persona, ve a Usuarios.',
+  'lumen.requestLimits.manageUsers': 'Editar cupos por usuario',
+  'lumen.requestLimits.openRules': 'Abrir Reglas de solicitudes',
+  'lumen.requestLimits.openCanonical': 'Gestionar en Límites de solicitudes',
+  'lumen.requestLimits.instanceDefaultsLink':
+    'Gestionar los límites de solicitudes predeterminados del servidor',
+  'lumen.aiProvider.title': 'Proveedor de IA',
+  'lumen.aiProvider.subtitle':
+    'Configura en un solo lugar los proveedores de IA de Anthropic y los compatibles con OpenAI que se usan para ordenar las recomendaciones de Deslizar y reconocer capturas de pantalla.',
+  'lumen.aiProvider.swipeTitle':
+    'Proveedor de IA para recomendaciones y Deslizar',
+  'lumen.aiProvider.saveSwipe': 'Guardar IA de recomendaciones',
+  'lumen.aiProvider.visionTitle':
+    'Proveedor de IA para reconocimiento de imágenes',
+  'lumen.aiProvider.visionHelp':
+    'Configura el proveedor de IA visual que usa Compartir para solicitar al analizar las capturas de pantalla que subas.',
+  'lumen.aiProvider.saveVision': 'Guardar IA visual',
+  'lumen.aiProvider.swipeWhat': 'ajustes de IA de recomendaciones',
+  'lumen.aiProvider.visionWhat': 'ajustes de IA visual',
+  'lumen.aiProvider.loadingSwipe':
+    'Cargando los ajustes de IA de recomendaciones…',
+  'lumen.aiProvider.loadingVision': 'Cargando los ajustes de IA visual…',
+  'lumen.aiProvider.configure': 'Configurar proveedor de IA',
+  'lumen.adminCategories.ageGateMoved':
+    'En Clasificación por edades puedes gestionar las restricciones de acceso por edad predeterminadas de la instancia, los límites de clasificación y las reglas para mostrar contenido para adultos en Descubre.',
+  'lumen.discoveryRegions.adultMoved':
+    'La aparición de contenido para adultos de TMDB en Descubre y los límites de clasificación se gestionan en',
+  'lumen.adminRequests.subtitle':
+    'Configura en un solo lugar cómo funcionan las solicitudes en toda la instancia, las reglas para las solicitudes de contenido en streaming y los valores predeterminados para nuevos usuarios.',
+  'lumen.adminRequests.quotasMoved':
+    'En Límites de solicitudes se configuran los límites predeterminados y los periodos de cómputo de los cupos para todas las categorías de contenido.',
+  'lumen.adminRequests.overrideRulesHelp':
+    'Asigna perfiles de calidad, carpetas raíz y etiquetas específicos de Radarr, Sonarr, Lidarr o Bookshelf a las solicitudes que cumplan los criterios.',
+  'lumen.adminDiscovery.manageRequestRules':
+    'Gestionar en Reglas de solicitudes',
+  'lumen.adminDiscovery.streamingPolicyMoved':
+    'Las reglas y los criterios de rechazo de las solicitudes de contenido en streaming se configuran junto con las reglas generales en Reglas de solicitudes y valores predeterminados.',
+  'lumen.adminRecognition.aiMovedHelp':
+    'Gestiona en un solo lugar los ajustes de los proveedores de IA e IA visual.',
+  'lumen.adminSwipe.aiMovedHelp':
+    'Configura las credenciales de Anthropic o de un proveedor compatible con OpenAI en Proveedor de IA.',
+  'lumen.settingsSearch.help.admin-include-adult':
+    'Controla si los títulos para adultos de TMDB aparecen en las búsquedas y en Descubre en toda la instancia.',
+  'lumen.settingsSearch.help.admin-ai-provider':
+    'Configura proveedores de IA de Anthropic o compatibles con OpenAI para las recomendaciones de Deslizar y el reconocimiento de imágenes.',
+  'lumen.settingsSearch.help.admin-vision-ai':
+    'Configura el modelo de IA visual y el consentimiento para la identificación de imágenes en Compartir para solicitar.',
+  'lumen.help.detail.you-my-profile':
+    'Abre tu perfil en el hogar, donde puedes ver tus límites de solicitudes, las solicitudes recientes, la lista de seguimiento y el historial de reproducción. No cambia los ajustes de tu cuenta.',
+  'lumen.help.detail.you-account-settings':
+    'Abre la página con todos los ajustes de tu cuenta: nombre visible, correo electrónico, idiomas, servicios de streaming, carpetas, listas de importación y contraseña.',
+  'lumen.help.detail.you-display-name':
+    'Define el nombre que se muestra en tu perfil, en tus solicitudes y en las listas de actividad. No puede estar vacío.',
+  'lumen.help.detail.you-email':
+    'Define la dirección de correo electrónico que se usa para iniciar sesión de forma local y recibir notificaciones por correo. En las cuentas de Plex se gestiona automáticamente.',
+  'lumen.help.detail.you-theme':
+    'Oscuro usa fondos oscuros, Claro usa fondos claros y Dispositivo sigue el tema del sistema operativo. No se puede cambiar si un administrador ha bloqueado este ajuste.',
+  'lumen.help.detail.you-card-title-view':
+    'Si se activa, los títulos de los pósteres se muestran siempre. Si se desactiva, en ordenadores solo aparecen al pasar el puntero o al seleccionar el póster con el teclado. En los dispositivos táctiles, los títulos siempre están visibles. Este ajuste no cambia al restablecer las preferencias de Lumen.',
+  'lumen.help.detail.you-display-language':
+    'Cambia el idioma de las etiquetas, las fechas y los mensajes de Lumen. Si eliges «Usar el idioma del navegador», se aplicará la configuración de idioma del navegador.',
+  'lumen.help.detail.you-metadata-language':
+    'Cambia el idioma de los títulos y las sinopsis de TMDB en tu cuenta (por ejemplo, en o fr-FR). Déjalo en blanco para usar el idioma predeterminado del servidor.',
+  'lumen.help.detail.you-regional-format':
+    'Introduce un código de país de dos letras, como US o CA, para definir el formato de las fechas, los números y las unidades. Déjalo en blanco para usar el formato predeterminado de tu idioma de interfaz.',
+  'lumen.help.detail.you-discover-region':
+    'Introduce un código de región de dos letras (como US), escribe all para mostrar todas las regiones o déjalo en blanco para usar la región predeterminada del servidor.',
+  'lumen.help.detail.you-streaming-region':
+    'Introduce un código de país de dos letras para filtrar las plataformas y la disponibilidad en streaming en tu cuenta. Déjalo en blanco para usar el país predeterminado del servidor.',
+  'lumen.help.detail.you-discover-language':
+    'Introduce un código de idioma original de dos letras (como ja o en), escribe all para admitir cualquier idioma o déjalo en blanco para usar el idioma predeterminado del servidor.',
+  'lumen.help.detail.you-preferred-language-all':
+    'Define el idioma preferido de audio o metadatos para películas, series, música y libros. Se usa cuando no hay una preferencia específica para ese tipo de contenido.',
+  'lumen.help.detail.you-preferred-language-overrides':
+    'Elige un idioma preferido para este tipo de contenido o mantén «Usar la preferencia general» para aplicar tu elección global.',
+  'lumen.help.detail.you-card-titles-detail':
+    'Elige, para cada tipo de contenido, si los títulos de las tarjetas con póster se muestran siempre o solo al pasar el puntero o al acceder con el teclado. En pantallas táctiles, los títulos siempre se muestran.',
+  'lumen.help.detail.you-book-home-sections':
+    'Añade, muestra, oculta y reordena las filas de libros y audiolibros de tu página Descubre. Los cambios se aplican al pulsar «Guardar secciones».',
+  'lumen.help.detail.you-discover-rows':
+    'Activa o desactiva cada fila de tu página Descubre. Al desactivar una fila, se oculta sin eliminar solicitudes ni elementos de la biblioteca.',
+  'lumen.help.detail.you-reset-preferences':
+    'Restablece los valores predeterminados de tu tema de Lumen, las opciones de solicitud, la app de música, las vistas previas, la visibilidad de los libros y las filas de Descubre. No restablece el ajuste «Títulos de las tarjetas».',
+  'lumen.help.detail.you-advanced-theme-overrides':
+    'Solo para administradores: aplica colores hexadecimales personalizados por cuenta o un preajuste integrado sobre el tema activo de Lumen.',
+  'lumen.help.detail.you-quick-request':
+    'Si lo activas, los pósteres muestran un botón «Solicitar» para enviar solicitudes sin abrir la ficha. Si lo desactivas, toca o abre un título para solicitarlo.',
+  'lumen.help.detail.you-whole-series':
+    'Si lo activas, al solicitar una serie se solicitan todas las temporadas disponibles de una vez. Si lo desactivas, eliges las temporadas o los episodios cada vez.',
+  'lumen.help.detail.you-narrator-choice':
+    'Si lo activas, al solicitar un audiolibro podrás elegir la edición según el narrador cuando haya varias. Si lo desactivas, se solicita automáticamente la que mejor coincida.',
+  'lumen.help.detail.you-request-options':
+    'Si lo activas, las solicitudes rápidas desde los pósteres te piden que elijas el servidor, la calidad y la carpeta antes de enviarlas. Si lo desactivas, los botones de los pósteres envían las solicitudes de inmediato con los valores predeterminados.',
+  'lumen.help.detail.you-show-books':
+    'Si lo activas, los libros y audiolibros aparecen en Descubre, en la búsqueda y en las cuotas. Si lo desactivas, sus secciones se ocultan en tu cuenta.',
+  'lumen.help.detail.you-request-limits':
+    'Muestra cuántas solicitudes te quedan en el periodo móvil de cuota actual para cada categoría. Las cuotas las configura un administrador.',
+  'lumen.help.detail.you-streaming-subscriptions':
+    'Selecciona los servicios de streaming que pagas en tu región. Así, las reglas de solicitud pueden avisarte o impedir que solicites títulos que ya están disponibles en esos servicios.',
+  'lumen.help.detail.you-request-root-folders':
+    'Cambia la carpeta raíz de destino al enviar tus solicitudes a cada servicio multimedia. Mantén «Usar el valor predeterminado del servicio» para que decida el servidor.',
+  'lumen.help.detail.you-import-lists':
+    'Vincula listas de seguimiento públicas de IMDb, Goodreads o Hardcover para comprobar cada día si hay títulos nuevos y solicitarlos automáticamente con tus permisos.',
+  'lumen.help.detail.you-watchlist-sync':
+    'Si lo activas para un tipo de contenido, los títulos que añadas a tu lista de seguimiento sincronizada se solicitan automáticamente, según tus permisos de aprobación y tus límites de cuota.',
+  'lumen.help.detail.you-tv-watch-gate':
+    'Si lo activas, para solicitar una temporada posterior tendrás que haber visto la temporada regular anterior, sin contar los especiales. Cambiar este ajuste puede requerir la aprobación de un gestor.',
+  'lumen.help.detail.you-tv-episode-queue':
+    'Determina cuántos episodios siguientes se mantienen automáticamente en cola durante la reproducción con solicitudes interactivas de series. Los cambios se aplican a las solicitudes interactivas actuales y futuras.',
+  'lumen.help.detail.you-notifications':
+    'Abre tus ajustes de notificaciones para gestionar los avisos por correo electrónico, OpenPGP, Discord, Telegram, Pushbullet, Pushover y las notificaciones push del navegador.',
+  'lumen.help.detail.you-notification-email':
+    'Activa o desactiva el envío de avisos por correo electrónico para cada evento de solicitudes e incidencias. Se usa la dirección de tu perfil.',
+  'lumen.help.detail.you-notification-openpgp':
+    'Pega una clave pública OpenPGP en formato ASCII Armor para cifrar las notificaciones que recibas por correo electrónico. Si la eliminas, esos correos dejarán de cifrarse.',
+  'lumen.help.detail.you-notification-discord':
+    'Indica hasta 10 ID numéricos de usuario de Discord para mencionar a esos usuarios en los avisos que permita el servidor. En Discord, activa el «Modo desarrollador» y selecciona «Copiar ID de usuario».',
+  'lumen.help.detail.you-notification-telegram':
+    'Inicia un chat con el bot de Telegram del servidor, introduce el ID numérico del chat y, si quieres, el ID del tema del foro. Después, elige los eventos de los que quieres recibir avisos.',
+  'lumen.help.detail.you-notification-pushbullet':
+    'Introduce tu token de acceso a la API de Pushbullet para recibir allí los avisos de los eventos seleccionados. Si dejas en blanco el campo del nuevo token al guardar, se conserva el actual.',
+  'lumen.help.detail.you-notification-pushover':
+    'Introduce tu token de aplicación de Pushover de 30 caracteres y tu clave de usuario o grupo. Elige un sonido de aviso y selecciona los eventos.',
+  'lumen.help.detail.you-notification-webpush':
+    'Registra este navegador mediante HTTPS y elige qué eventos generan notificaciones push en el navegador del ordenador o del móvil.',
+  'lumen.help.detail.you-linked-accounts':
+    'Muestra los métodos de inicio de sesión vinculados: contraseña local, servidor multimedia y OpenID. Si desvinculas un proveedor, ya no podrás iniciar sesión a través de él.',
+  'lumen.help.detail.you-link-media-server':
+    'Vincula tus credenciales de Plex, Jellyfin o Emby a tu cuenta de SeerrNG para acceder al mismo perfil con cualquiera de los dos métodos.',
+  'lumen.help.detail.you-link-identity-provider':
+    'Vincula un proveedor de OpenID Connect configurado en este servidor para iniciar sesión mediante SSO.',
+  'lumen.help.detail.you-tracking-accounts':
+    'Conecta Trakt, AniList o Simkl para mejorar las recomendaciones y la sincronización de listas de seguimiento. «Permitir escritura» permite a SeerrNG actualizar en ese servicio el estado de visualización y las listas.',
+  'lumen.help.detail.you-music-player':
+    'Elige qué app de música se abre al pulsar «Reproducir» en un elemento musical. El ajuste queda bloqueado si lo ha configurado tu administrador.',
+  'lumen.help.detail.you-music-previews':
+    'Si lo activas, puedes escuchar fragmentos de 30 segundos directamente en las tarjetas de las pistas. Si lo desactivas, se detiene la reproducción de los fragmentos y se oculta la opción.',
+  'lumen.help.detail.you-password':
+    'Establece o cambia tu contraseña local. Debe tener al menos 8 caracteres. Al cambiarla, se revocan todos los tokens de cliente activos.',
+  'lumen.help.detail.you-client-tokens':
+    'Crea tokens personales de API con permisos limitados (hasta 10 activos). Cada token se muestra una sola vez, al crearlo, y caduca automáticamente.',
+  'lumen.help.detail.you-saved-client-tokens':
+    'Muestra tus tokens de cliente activos, sus permisos y sus fechas de caducidad. Al revocar un token, se desconecta de inmediato el cliente asociado.',
+  'lumen.help.detail.you-permissions-view':
+    'Lista de solo lectura de los permisos de tu cuenta. Solo los administradores o los gestores de usuarios pueden modificarlos.',
+  'lumen.help.detail.you-maturity-controls':
+    'Define la clasificación por edades máxima permitida para explorar y solicitar películas y series en tu cuenta. Los títulos sin una clasificación compatible se ocultan.',
+  'lumen.help.detail.you-media-server-info':
+    'Muestra qué servidor multimedia está configurado para el inicio de sesión y los enlaces de reproducción.',
+  'lumen.help.summary.account-current-password':
+    'Verifica tu contraseña local actual antes de cambiarla.',
+  'lumen.help.detail.account-current-password':
+    'Es obligatoria si tu cuenta ya tiene una contraseña local. Déjala en blanco si vas a configurar una por primera vez.',
+  'lumen.help.summary.account-new-password':
+    'Al menos 8 caracteres. Invalida los tokens de cliente existentes.',
+  'lumen.help.detail.account-new-password':
+    'Introduce una contraseña local nueva de al menos 8 caracteres. Al guardarla, se invalidan de inmediato todos los tokens de cliente activos.',
+  'lumen.help.summary.account-confirm-password':
+    'Vuelve a introducir la contraseña nueva para comprobar que no hay errores.',
+  'lumen.help.detail.account-confirm-password':
+    'Debe coincidir exactamente con la contraseña nueva para que se active el botón Guardar contraseña.',
+  'lumen.help.summary.external-list-url':
+    'URL pública de una lista de seguimiento de IMDb o de una estantería de Goodreads.',
+  'lumen.help.detail.external-list-url':
+    'Pega la URL pública de una lista de seguimiento o de un canal RSS. Se comprueba a diario y los títulos que coincidan se solicitan con tus cuotas y permisos habituales.',
+  'lumen.help.summary.external-list-token':
+    'Token personal de la API de Hardcover (al menos 16 caracteres).',
+  'lumen.help.detail.external-list-token':
+    'Consigue tu clave de API en hardcover.app/account/api. Solo se usa para sincronizar tu estantería «Quiero leer».',
+  'lumen.help.summary.book-section-add':
+    'Elige una fila de libros o audiolibros para añadirla a Descubre.',
+  'lumen.help.detail.book-section-add':
+    'Añade la estantería elegida a tu lista de secciones de inicio de Descubre. El cambio no se aplica hasta que lo guardes.',
+  'lumen.help.summary.book-section-row':
+    'Muestra u oculta la fila en Descubre o cambia su orden.',
+  'lumen.help.detail.book-section-row':
+    'Desmarca Mostrar en inicio para ocultar la estantería en Descubre sin quitarla de la configuración.',
+  'lumen.help.summary.card-title-kind':
+    'Muestra los títulos siempre o solo al pasar el cursor o recibir el foco.',
+  'lumen.help.detail.card-title-kind':
+    'En ordenadores, la opción «Al pasar el cursor o recibir el foco» deja las carátulas despejadas al mostrar el título solo al pasar el cursor o al seleccionar la tarjeta con el teclado. «Siempre» muestra el título debajo de cada tarjeta. En dispositivos táctiles, los títulos se muestran siempre.',
+  'lumen.help.summary.theme-preset':
+    'Aplica a tu cuenta una de las paletas predefinidas.',
+  'lumen.help.detail.theme-preset':
+    'Al aplicar una paleta predefinida, se guardan sus colores en tu cuenta sin sustituir los que ya hayas personalizado.',
+  'lumen.help.summary.theme-color':
+    'Código de color hexadecimal (#rrggbb). Déjalo en blanco para usar el valor predeterminado.',
+  'lumen.help.detail.theme-color':
+    'Introduce un color hexadecimal de 6 dígitos, como #2950e0. Borra el contenido del campo y guarda para volver al color de la paleta activa o al predeterminado del tema.',
+  'lumen.help.summary.theme-json':
+    'Objeto JSON que asocia nombres de variables CSS con valores hexadecimales o numéricos.',
+  'lumen.help.detail.theme-json':
+    'Personalización avanzada del tema de tu cuenta. Elimina cualquier clave del objeto JSON para restaurar su valor predeterminado.',
+  'lumen.help.summary.telegram-chat-id':
+    'ID numérico de un usuario o chat de grupo de Telegram.',
+  'lumen.help.detail.telegram-chat-id':
+    'Inicia primero una conversación con el bot y luego introduce tu ID numérico de chat (puedes obtenerlo, por ejemplo, de @userinfobot). Es obligatorio para activar los avisos de Telegram.',
+  'lumen.help.summary.telegram-topic-id':
+    'ID numérico opcional del hilo de un tema del foro.',
+  'lumen.help.detail.telegram-topic-id':
+    'Introduce el número del tema para enviar los mensajes de Telegram a ese tema de un supergrupo con foro.',
+  'lumen.help.summary.telegram-silent':
+    'Envía los mensajes de Telegram sin sonido de notificación.',
+  'lumen.help.detail.telegram-silent':
+    'Si activas esta opción, los avisos de Telegram llegan en silencio. Si la desactivas, Telegram reproduce tu tono de aviso habitual.',
+  'lumen.help.summary.pushbullet-remove':
+    'Elimina el token guardado y desactiva los eventos de Pushbullet.',
+  'lumen.help.detail.pushbullet-remove':
+    'Marca esta opción y guarda los cambios para borrar el token de Pushbullet y desactivar todos sus eventos.',
+  'lumen.help.summary.pushover-app-token':
+    'Token de API de 30 caracteres de una aplicación de Pushover.',
+  'lumen.help.detail.pushover-app-token':
+    'Crea una aplicación en Pushover y pega su token de 30 caracteres. Para activar Pushover, necesitas este token y la clave de usuario o de grupo.',
+  'lumen.help.summary.pushover-user-key':
+    'Clave de 30 caracteres de un usuario o grupo de destinatarios de Pushover.',
+  'lumen.help.detail.pushover-user-key':
+    'Encontrarás la clave en tu panel de Pushover. Una vez guardada, deja el campo en blanco para conservarla.',
+  'lumen.help.summary.pushover-remove':
+    'Elimina las claves de Pushover y desactiva todos sus eventos.',
+  'lumen.help.detail.pushover-remove':
+    'Al marcar esta opción y guardar, se eliminan las dos credenciales de Pushover guardadas y se desactivan todas las notificaciones de Pushover.',
+  'lumen.help.summary.pushover-sound':
+    'Sonido de notificación que reproduce la aplicación de Pushover.',
+  'lumen.help.detail.pushover-sound':
+    'Para cargar los sonidos disponibles, debes guardar un token de aplicación de Pushover. «Predeterminado del dispositivo» usa el sonido configurado en Pushover en tu teléfono.',
+  'lumen.help.summary.link-media-username':
+    'Tu nombre de usuario en el servidor multimedia conectado.',
+  'lumen.help.detail.link-media-username':
+    'Introduce el nombre de usuario de Jellyfin o Emby que quieras vincular a esta cuenta de SeerrNG.',
+  'lumen.help.summary.link-media-password':
+    'Contraseña de la cuenta del servidor multimedia.',
+  'lumen.help.detail.link-media-password':
+    'Se envía una sola vez para verificar que la cuenta es tuya y vincularla. Nunca se almacena en texto sin cifrar.',
+  'lumen.help.summary.client-token-name':
+    'Nombre fácil de reconocer que identifica la aplicación o el script que usa este token.',
+  'lumen.help.detail.client-token-name':
+    'Solo sirve para identificar este token en «Tus tokens» y saber cuál revocar más adelante. Hasta 80 caracteres.',
+  'lumen.help.summary.client-token-access':
+    'Limita los endpoints a los que puede acceder este token.',
+  'lumen.help.detail.client-token-access':
+    '«Descubre y solicita» permite explorar el catálogo y enviar solicitudes; «Solo descubre» da acceso de solo lectura; «Solo solicita» restringe la exploración del catálogo.',
+  'lumen.help.summary.client-token-expiry':
+    'Número de días hasta que el token deja de funcionar.',
+  'lumen.help.detail.client-token-expiry':
+    'Elige 1, 7, 30 o 90 días. Si cambias tu contraseña, se revocan de inmediato todos los tokens activos, independientemente de cuándo caduquen.',
+  'lumen.help.detail.admin-application-title':
+    'Se muestra en la barra de navegación, en los títulos de las páginas del navegador y en los correos electrónicos. No puede quedar vacío.',
+  'lumen.help.detail.admin-application-url':
+    'Se usa para generar enlaces de invitación, de restablecimiento de contraseña y de notificaciones (por ejemplo, https://requests.example.com).',
+  'lumen.help.detail.admin-youtube-url':
+    'URL base opcional de Invidious o de otra interfaz de YouTube autoalojada. SeerrNG añade automáticamente los ID de los vídeos.',
+  'lumen.help.detail.admin-default-interface':
+    '«SeerrNG completo» abre la interfaz clásica; «Lumen integrado» ofrece Lumen en el mismo puerto; «Lumen independiente» redirige a los visitantes a la URL de la instancia complementaria de Lumen.',
+  'lumen.help.summary.admin-companion-url':
+    'URL pública en la que se aloja tu interfaz independiente de Lumen.',
+  'lumen.help.detail.admin-companion-url':
+    'Obligatoria si seleccionas «Lumen independiente» como interfaz predeterminada. Los visitantes que usen la interfaz predeterminada serán redirigidos a esta URL.',
+  'lumen.help.detail.admin-enforce-default-frontend':
+    'Si se activa, todos los visitantes son redirigidos a la interfaz predeterminada, aunque el navegador tenga guardada otra preferencia. Si se desactiva, cada persona puede cambiar de interfaz.',
+  'lumen.help.detail.admin-lock-lumen-non-admins':
+    'Si se activa, los invitados y los miembros que no sean administradores son redirigidos a Lumen integrado y no ven los enlaces a «SeerrNG completo». Los administradores aún pueden abrir SeerrNG clásico.',
+  'lumen.help.detail.admin-other-users-availability':
+    '«Mostrar a todos» muestra todas las copias como disponibles; «Marcar como compartido» identifica las solicitudes de otras personas; «Ocultar contenido compartido» solo muestra la disponibilidad de tus propias solicitudes completadas.',
+  'lumen.help.detail.admin-cache-images':
+    'Si se activa, SeerrNG guarda los carteles y avatares de TMDB en disco para que se carguen más rápido y reducir las peticiones externas. Si se desactiva, las imágenes se cargan directamente desde TMDB.',
+  'lumen.help.detail.admin-version-check':
+    'Si se activa, se consultan periódicamente las versiones publicadas en GitHub y se muestran avisos de actualización a los administradores. Si se desactiva, no se comprueba si hay actualizaciones.',
+  'lumen.help.detail.admin-local-login':
+    'Si se activa, los usuarios pueden iniciar sesión con su correo electrónico o nombre de usuario local y su contraseña de SeerrNG. Mantén al menos un método de inicio de sesión activo para no quedarte sin acceso.',
+  'lumen.help.detail.admin-media-server-login':
+    'Si se activa, los usuarios pueden iniciar sesión con sus credenciales de Plex, Jellyfin o Emby. Si se desactiva, necesitarán una contraseña local u OpenID.',
+  'lumen.help.detail.admin-new-plex-login':
+    'Si se activa, cuando un amigo del servidor multimedia que cumpla los requisitos inicie sesión por primera vez, se le creará automáticamente una cuenta de SeerrNG con los permisos de usuario predeterminados.',
+  'lumen.help.detail.admin-jellyfin-quick-connect':
+    'Si se activa, solo se puede iniciar sesión en Jellyfin con códigos de Quick Connect, no con nombre de usuario y contraseña. Requiere que esté activado el inicio de sesión con el servidor multimedia.',
+  'lumen.help.detail.admin-api-key':
+    'Concede a los scripts e integraciones de terceros acceso completo a la API del servidor. Al regenerarla, la clave anterior deja de ser válida de inmediato.',
+  'lumen.help.detail.admin-spotify-client-id':
+    'Crea una aplicación en developer.spotify.com y pega aquí su ID de cliente para que los miembros puedan importar listas de reproducción y álbumes públicos de Spotify.',
+  'lumen.help.detail.admin-spotify-client-secret':
+    'Se guarda cifrado en el servidor y no se vuelve a mostrar después de guardarlo. Deja el campo vacío para conservar el secreto actual.',
+  'lumen.help.summary.admin-spotify-remove-secret':
+    'Elimina el secreto de cliente de Spotify guardado y desactiva las importaciones desde Spotify.',
+  'lumen.help.detail.admin-spotify-remove-secret':
+    'Al marcar esta opción y guardar, se elimina de inmediato el secreto de cliente de Spotify guardado.',
+  'lumen.help.detail.admin-download-path-mappings':
+    'Array JSON con {serviceType, serviceId?, remoteRoot, localRoot}. Asocia las rutas remotas de *arr con puntos de montaje de solo lectura dentro de SeerrNG para servir las descargas.',
+  'lumen.help.detail.admin-lumen-signin-server':
+    'Sustituye el nombre del producto detectado o la etiqueta personalizada del servidor multimedia que aparece en los botones de inicio de sesión, los indicadores de estado y los enlaces a la instancia complementaria de Lumen.',
+  'lumen.help.detail.admin-lumen-login-full-seerr':
+    'Activado por defecto. Desactívalo si los miembros solo deben usar Lumen, por ejemplo, cuando Lumen se ejecuta como instancia complementaria independiente y la opción «Mantener en Lumen a quienes no sean administradores» no está disponible. Los administradores pueden seguir accediendo a SeerrNG completo desde el menú de Lumen.',
+  'lumen.help.summary.admin-lumen-login-style':
+    'Elige entre mostrar botones de proveedores de inicio de sesión o mostrar directamente un formulario de credenciales.',
+  'lumen.help.detail.admin-lumen-login-style':
+    '«Botones» muestra los botones de los proveedores y recuerda el último método de inicio de sesión de cada dispositivo. «Formulario» muestra directamente los campos de nombre de usuario y contraseña de Jellyfin o Emby.',
+  'lumen.help.summary.admin-lumen-seerr-url':
+    'URL pública que abren los enlaces a «SeerrNG completo» en Lumen.',
+  'lumen.help.detail.admin-lumen-seerr-url':
+    'Si Lumen independiente se aloja por separado, indica aquí la URL de tu instancia principal de SeerrNG para que los enlaces a «SeerrNG completo» apunten a ella.',
+  'lumen.help.summary.admin-lumen-audiobookshelf-url':
+    'URL pública que abren los botones «Escuchar en Audiobookshelf».',
+  'lumen.help.detail.admin-lumen-audiobookshelf-url':
+    'Déjalo en blanco para usar la URL externa configurada en Administración > Audiobookshelf.',
+  'lumen.help.summary.admin-lumen-kavita-url':
+    'URL pública que abren los botones «Leer en Kavita».',
+  'lumen.help.detail.admin-lumen-kavita-url':
+    'Déjalo en blanco para usar la URL externa guardada en la página de conexión de Kavita.',
+  'lumen.help.summary.admin-lumen-branding-name':
+    'Título que aparece junto a tu logotipo y en las pestañas del navegador.',
+  'lumen.help.detail.admin-lumen-branding-name':
+    'Sustituye a SeerrNG en las cabeceras y los títulos de página de Lumen. Borra el campo para mostrar solo tu logotipo.',
+  'lumen.help.summary.admin-lumen-branding-logo':
+    'URL del logotipo personalizado de la cabecera o imagen subida (hasta 2 MB).',
+  'lumen.help.detail.admin-lumen-branding-logo':
+    'Sube archivos PNG, JPEG o WebP al almacenamiento de Lumen con permisos de escritura, o indica una URL HTTPS o un recurso montado en /branding/.',
+  'lumen.help.summary.admin-lumen-branding-icon':
+    'URL del icono personalizado de la pestaña del navegador o imagen subida (hasta 2 MB).',
+  'lumen.help.detail.admin-lumen-branding-icon':
+    'Icono cuadrado en formato PNG, JPEG, WebP o SVG que aparece en las pestañas del navegador en todo Lumen.',
+  'lumen.help.summary.admin-lumen-branding-shape':
+    'Forma con la que se recorta el logotipo de la cabecera.',
+  'lumen.help.detail.admin-lumen-branding-shape':
+    '«Cuadrado redondeado» y «Círculo» recortan los logotipos cuadrados para darles forma de insignia. «Sin recorte» conserva intactos los logotipos transparentes o apaisados.',
+  'lumen.help.summary.admin-lumen-branding-preview':
+    'Vista previa en directo de cómo se muestra tu marca en la navegación.',
+  'lumen.help.detail.admin-lumen-branding-preview':
+    'Se actualiza al instante al cambiar el nombre, el logotipo o su forma, antes de guardar.',
+  'lumen.help.summary.admin-lumen-music-app':
+    'Permite a los miembros abrir canciones y álbumes en este reproductor de música.',
+  'lumen.help.detail.admin-lumen-music-app':
+    'Al desactivar una aplicación, deja de aparecer entre las opciones de Tú > Reproducción de los miembros. Si todas están desactivadas, se ocultan los botones «Reproducir» y las canciones solo conservan sus fragmentos de muestra.',
+  'lumen.help.summary.admin-lumen-music-default':
+    'Reproductor de música predeterminado para los miembros que no hayan elegido ninguno.',
+  'lumen.help.detail.admin-lumen-music-default':
+    'Solo se pueden elegir las aplicaciones activadas arriba. Los miembros que no hayan elegido otra usarán automáticamente este reproductor.',
+  'lumen.help.detail.admin-4k-requests':
+    'Al activarlo, se habilitan las solicitudes de películas y series en 4K y su seguimiento por separado en toda la instancia. Al desactivarlo, se ocultan todas las opciones de 4K. Sigue siendo necesario un servicio Radarr o Sonarr para 4K.',
+  'lumen.help.detail.admin-partial-requests':
+    'Al activarlo, los miembros pueden elegir temporadas o episodios concretos al solicitar series. Si está desactivado, solo se pueden solicitar series completas.',
+  'lumen.help.detail.admin-special-episodes':
+    'Al activarlo, los episodios especiales de la temporada 0 aparecen en el selector de temporadas. Al desactivarlo, la temporada 0 se oculta de las solicitudes.',
+  'lumen.help.detail.admin-track-episode-availability':
+    'Al activarlo, se comprueba si hay archivos para cada episodio en Sonarr y en los servidores multimedia. Para que coincida la numeración de los episodios, Sonarr debe usar TheTVDB como proveedor de metadatos.',
+  'lumen.help.detail.admin-tv-watch-gate-global':
+    'Al activarlo, los usuarios no exentos deben terminar de ver la temporada regular anterior antes de solicitar temporadas posteriores. Si está desactivado, cada cuenta puede solicitar que se le aplique esta restricción.',
+  'lumen.help.detail.admin-person-bulk-requests':
+    'Al activarlo, las páginas de actores y directores incluyen una opción para enviar solicitudes en lotes de 100. Si está desactivado, las películas deben solicitarse de una en una.',
+  'lumen.help.summary.admin-quota-type':
+    'Elige la categoría de contenido cuya cuota predeterminada quieres consultar o guardar.',
+  'lumen.help.detail.admin-quota-type':
+    'Al cambiar de categoría, el editor muestra su cuota. El botón «Guardar cuota predeterminada» solo guarda la del tipo de contenido seleccionado.',
+  'lumen.help.summary.admin-quota-limit':
+    'Número máximo de solicitudes permitidas en el periodo (0 = sin límite).',
+  'lumen.help.detail.admin-quota-limit':
+    'Se aplica a los usuarios sin una cuota personalizada. El valor 0 permite solicitudes ilimitadas. El máximo es de 10.000 para la cuota predeterminada y de 100.000 para las cuotas por usuario.',
+  'lumen.help.summary.admin-quota-days':
+    'Periodo móvil en días para el límite de solicitudes (0 = desde siempre).',
+  'lumen.help.detail.admin-quota-days':
+    'Si el límite de solicitudes es mayor que 0, el valor 0 cuenta todas las solicitudes del historial. Un valor positivo cuenta las de los últimos N días.',
+  'lumen.help.detail.admin-age-gate-default':
+    'Al activarlo, las cuentas sin una excepción explícita no pueden acceder a contenido para adultos ni a títulos que superen la clasificación máxima. Si está desactivado, las cuentas nuevas no tienen restricciones por defecto. Los administradores siempre están exentos.',
+  'lumen.help.detail.admin-age-gate-country':
+    'Código ISO de dos letras (por ejemplo, US, GB o CA) del país cuyas clasificaciones se usan para filtrar el contenido de las cuentas restringidas.',
+  'lumen.help.summary.admin-age-gate-movie-max':
+    'Clasificación máxima de las películas que las cuentas restringidas pueden explorar o solicitar.',
+  'lumen.help.detail.admin-age-gate-movie-max':
+    'A las cuentas restringidas se les ocultan los títulos que superan este límite o no tienen una clasificación reconocida en el país de clasificación.',
+  'lumen.help.summary.admin-age-gate-tv-max':
+    'Clasificación máxima de las series que las cuentas restringidas pueden explorar o solicitar.',
+  'lumen.help.detail.admin-age-gate-tv-max':
+    'El servidor bloquea para las cuentas restringidas las series que superan este límite o no están clasificadas en el país de clasificación.',
+  'lumen.help.detail.admin-include-adult':
+    'Al activarlo, los usuarios sin restricciones pueden ver resultados de TMDB marcados como contenido para adultos en las búsquedas y en Descubre. Al desactivarlo, estos resultados se ocultan en toda la instancia.',
+  'lumen.help.detail.admin-category-adult':
+    'Requiere un servicio Whisparr v3 configurado y el permiso explícito de Contenido para adultos para cada usuario. Las cuentas restringidas nunca ven contenido para adultos.',
+  'lumen.help.summary.admin-category-sports':
+    'Permite descubrir deportes en directo, consultar la guía de Tunerr y enviar solicitudes a Sportarr.',
+  'lumen.help.detail.admin-category-sports':
+    'Muestra la sección Deportes en la navegación y permite gestionar solicitudes deportivas con Sportarr y Tunerr.',
+  'lumen.help.summary.managed-user-age-gate':
+    'Cambia la restricción de edad de la instancia para esta cuenta.',
+  'lumen.help.detail.managed-user-age-gate':
+    'Usar el valor predeterminado del servidor aplica lo configurado en Administración > Clasificación por edades. Restringido bloquea el contenido para público maduro o adulto. Sin restricciones da acceso a todo el catálogo (según el permiso Contenido para adultos).',
+  'lumen.help.summary.managed-user-indexer-details':
+    'Controla si este usuario ve los nombres de los indexadores de Prowlarr en los resultados de búsqueda.',
+  'lumen.help.detail.managed-user-indexer-details':
+    'Requiere que los detalles de los indexadores estén activados globalmente en los ajustes de Prowlarr. La opción se guarda al seleccionarla.',
+  'lumen.help.summary.managed-user-request-dest':
+    'Limita los servicios de Radarr o Sonarr a los que se envían las solicitudes de este usuario.',
+  'lumen.help.detail.managed-user-request-dest':
+    'Selecciona uno o más destinos o deja la selección vacía para usar la selección predeterminada del servidor y las reglas de anulación.',
+  'lumen.help.summary.managed-user-quota-limit':
+    'Número máximo de solicitudes para este usuario y categoría (en blanco = valor predeterminado del servidor).',
+  'lumen.help.detail.managed-user-quota-limit':
+    'Deja Límite y Días en blanco para usar el valor predeterminado de la instancia en Límites de solicitudes. Introduce 0 en Límite para no aplicar ningún límite.',
+  'lumen.help.summary.managed-user-quota-days':
+    'Periodo móvil en días para la cuota de este usuario (0 = sin límite de tiempo).',
+  'lumen.help.detail.managed-user-quota-days':
+    'Para personalizar este valor, debes indicar un límite de solicitudes. Deja ambos campos en blanco para usar la cuota predeterminada del servidor.',
+  'lumen.help.detail.admin-csrf-protection':
+    'Al activarlo, se usan tokens CSRF para bloquear las solicitudes de otros sitios que modifican el estado. Requiere HTTPS para que las cookies se transmitan correctamente. Desactivarlo reduce la protección frente a CSRF.',
+  'lumen.help.detail.admin-force-ipv4':
+    'Al activarlo, las conexiones salientes prueban las direcciones IPv4 antes que las IPv6. Es útil si el enrutamiento IPv6 no funciona en los contenedores Docker.',
+  'lumen.help.detail.admin-trust-proxy':
+    'Al activarlo, se lee la IP del cliente de las cabeceras X-Forwarded-* de un único proxy inverso de confianza. Déjalo desactivado si el servicio está expuesto directamente, sin proxy.',
+  'lumen.help.detail.admin-restrict-admin-signin':
+    'Al activarlo, se impide que los administradores inicien sesión desde fuera de las redes de administración permitidas. Si usas un proxy inverso, activa Confiar en el proxy inverso y sanea la cabecera X-Forwarded-For.',
+  'lumen.help.detail.admin-allowed-admin-networks':
+    'Hasta 100 direcciones IPv4 o IPv6 o rangos CIDR (uno por línea) desde los que los administradores pueden iniciar sesión cuando la restricción de red está activada.',
+  'lumen.help.detail.admin-dns-cache-settings':
+    'Al activarlo, los resultados de las consultas DNS se guardan en memoria con los valores mínimo y máximo de TTL indicados abajo. Desactívalo si estás investigando problemas con direcciones IP de la red local que cambian o han quedado obsoletas.',
+  'lumen.help.detail.admin-api-timeout':
+    'Segundos que SeerrNG espera una respuesta de las API externas antes de cancelar la solicitud (0 desactiva el tiempo de espera). Un valor demasiado bajo puede provocar fallos intermitentes al obtener metadatos.',
+  'lumen.help.detail.admin-outbound-proxy':
+    'Al activarlo, todas las llamadas HTTP y HTTPS salientes de SeerrNG pasan por el host y el puerto del proxy configurado. No gestiona las conexiones HTTPS entrantes.',
+  'lumen.help.detail.admin-proxy-password':
+    'Contraseña opcional para proxies HTTP/HTTPS salientes con autenticación. Una vez guardada, deja el campo en blanco para conservarla.',
+  'lumen.help.detail.admin-proxy-bypass':
+    'Nombres de host o subdominios con comodines (por ejemplo, *.local), separados por comas, a los que se accede directamente sin usar el proxy saliente.',
+  'lumen.help.detail.admin-https-tls':
+    'Desactivado solo admite HTTP. Autofirmado genera un certificado local para el puerto HTTPS. Proporcionado usa las rutas a tu certificado y tu clave en formato PEM. Los cambios en la configuración de escucha requieren reiniciar.',
+  'lumen.help.summary.network-dns-min-ttl':
+    'Tiempo mínimo, en segundos, que se guarda un registro DNS en caché, salvo que el DNS indique un tiempo mayor.',
+  'lumen.help.detail.network-dns-min-ttl':
+    'Tiempo mínimo opcional, en segundos, para las entradas de la caché DNS en memoria. Introduce 0 o deja el campo en blanco para usar el comportamiento predeterminado del TTL.',
+  'lumen.help.summary.network-dns-max-ttl':
+    'Tiempo máximo, en segundos, que se guarda una respuesta DNS en caché.',
+  'lumen.help.detail.network-dns-max-ttl':
+    'Limita el tiempo que los resultados de DNS se conservan en caché antes de volver a consultarlos. Es útil si las direcciones IP de la red local o de los contenedores cambian.',
+  'lumen.help.summary.network-proxy-host':
+    'Nombre de host o dirección IP del proxy HTTP/HTTPS saliente.',
+  'lumen.help.detail.network-proxy-host':
+    'Obligatorio si el proxy saliente está activado. No incluyas http:// a menos que la configuración del proxy espere solo un nombre de host o una dirección IP.',
+  'lumen.help.summary.network-proxy-port':
+    'Puerto TCP del servidor proxy saliente.',
+  'lumen.help.detail.network-proxy-port':
+    'Algunos puertos habituales para proxies son 8080, 3128 y 8888.',
+  'lumen.help.summary.network-proxy-ssl':
+    'Conecta con el propio servidor proxy mediante TLS/HTTPS.',
+  'lumen.help.detail.network-proxy-ssl':
+    'Actívalo solo si el proxy acepta directamente conexiones cifradas mediante TLS.',
+  'lumen.help.summary.network-proxy-user':
+    'Nombre de usuario para proxies salientes con autenticación.',
+  'lumen.help.detail.network-proxy-user':
+    'Opcional, salvo que el proxy requiera autenticación básica.',
+  'lumen.help.summary.network-proxy-clear-password':
+    'Elimina la contraseña del proxy saliente al guardar.',
+  'lumen.help.detail.network-proxy-clear-password':
+    'Marca esta casilla y guarda los cambios para borrar la contraseña del proxy. Mientras esté marcada, el campo de contraseña estará desactivado.',
+  'lumen.help.summary.network-proxy-bypass-local':
+    'No usa el proxy saliente para las direcciones de bucle local ni para las direcciones privadas de la red local.',
+  'lumen.help.detail.network-proxy-bypass-local':
+    'Las solicitudes a Radarr, Sonarr, Plex y Prowlarr en Docker local, en la red local o mediante bucle local se envían directamente.',
+  'lumen.help.summary.network-tls-port':
+    'Puerto TCP en el que escucha el servidor HTTPS integrado de SeerrNG.',
+  'lumen.help.detail.network-tls-port':
+    'Debe ser distinto del puerto HTTP (5056 de forma predeterminada). Si lo cambias, tendrás que reiniciar SeerrNG.',
+  'lumen.help.summary.network-tls-hostnames':
+    'Nombres de host y direcciones IP incluidos como nombres alternativos (SAN) en el certificado autofirmado.',
+  'lumen.help.detail.network-tls-hostnames':
+    'Nombres DNS y direcciones IP separados por comas que los navegadores aceptarán al verificar el certificado generado (por defecto, localhost,127.0.0.1,::1).',
+  'lumen.help.summary.network-tls-cert-file':
+    'Ruta al archivo del certificado PEM accesible desde el proceso de SeerrNG.',
+  'lumen.help.detail.network-tls-cert-file':
+    'El contenedor o el proceso de SeerrNG debe poder leer el archivo cuando el modo de HTTPS integrado esté configurado como «Proporcionado».',
+  'lumen.help.summary.network-tls-key-file':
+    'Ruta a la clave privada sin cifrar accesible desde el proceso de SeerrNG.',
+  'lumen.help.detail.network-tls-key-file':
+    'La clave debe corresponder al archivo del certificado y solo el usuario de SeerrNG debe poder leerla.',
+  'lumen.help.summary.network-tls-ca-file':
+    'Ruta opcional a un archivo PEM con la cadena de certificados de CA intermedias.',
+  'lumen.help.detail.network-tls-ca-file':
+    'Solo es necesario si los clientes requieren que los certificados intermedios se envíen junto con el certificado proporcionado.',
+  'lumen.help.summary.network-tls-cert-notice':
+    'Muestra la huella SHA-256 del certificado en las páginas de inicio de sesión.',
+  'lumen.help.detail.network-tls-cert-notice':
+    'Permite a los miembros del hogar comprobar, al iniciar sesión, la huella de un certificado autofirmado o emitido por una CA privada.',
+  'lumen.help.summary.network-tls-redirect-http':
+    'Redirige automáticamente el tráfico HTTP sin cifrar al puerto HTTPS.',
+  'lumen.help.detail.network-tls-redirect-http':
+    'Guarda la configuración de HTTPS y comprueba que funciona antes de activar esta opción. Si HTTPS falla, es posible que no puedas acceder a la interfaz desde el navegador.',
+  'lumen.help.summary.network-tls-allow-http-auth':
+    'Permite enviar cookies de sesión autenticada del navegador por HTTP sin cifrar.',
+  'lumen.help.detail.network-tls-allow-http-auth':
+    'Es más seguro dejar esta opción desactivada. Actívala solo en redes locales aisladas donde los clientes no puedan verificar TLS, ya que las cookies de sesión enviadas por HTTP se pueden interceptar.',
+  'lumen.help.summary.network-tls-http-ack':
+    'Confirma que aceptas el riesgo de enviar cookies de inicio de sesión por HTTP sin cifrar.',
+  'lumen.help.detail.network-tls-http-ack':
+    'Es obligatorio si está activada la opción «Permitir sesiones autenticadas del navegador por HTTP» y el HTTPS integrado está desactivado.',
+  'lumen.help.summary.connection-host-name':
+    'Nombre corto y fácil de reconocer que aparece en los desplegables de hosts de los servicios.',
+  'lumen.help.detail.connection-host-name':
+    'Elige un nombre fácil de reconocer, como «Servidor Unraid» o «Host de Docker» (hasta 64 caracteres; puedes guardar un máximo de 16 hosts).',
+  'lumen.help.summary.connection-host-address':
+    'Nombre de host o dirección IP, sin protocolo ni puerto.',
+  'lumen.help.detail.connection-host-address':
+    'Introduce solo el nombre de host o la IP (p. ej., 192.168.1.20 o media-server). Al seleccionar un host guardado, se rellena el campo «Nombre de host» en los formularios de los servicios.',
+  'lumen.help.summary.saved-connection-host':
+    'Rellena el campo «Nombre de host» con una entrada de la lista de hosts de conexión.',
+  'lumen.help.detail.saved-connection-host':
+    'Al seleccionar un host guardado, su nombre se copia en el formulario de abajo. Gestiona los hosts guardados en /admin/connection-hosts.',
+  'lumen.help.summary.discovery-trakt-client-id':
+    'ID de cliente de la aplicación de la API de Trakt para vincular la lista de seguimiento y el historial.',
+  'lumen.help.detail.discovery-trakt-client-id':
+    'Registra una aplicación en trakt.tv/oauth/applications para que los usuarios puedan vincular Trakt en «Cuentas vinculadas».',
+  'lumen.help.summary.discovery-anilist-client-id':
+    'ID de cliente OAuth de AniList para sincronizar listas de anime.',
+  'lumen.help.detail.discovery-anilist-client-id':
+    'Crea un cliente OAuth en los ajustes para desarrolladores de AniList para que los usuarios puedan autorizar el acceso a AniList en «Cuentas vinculadas».',
+  'lumen.help.summary.discovery-anilist-client-secret':
+    'Secreto de cliente OAuth de AniList (se oculta al guardarlo).',
+  'lumen.help.detail.discovery-anilist-client-secret':
+    'Es obligatorio junto con el ID de cliente para el intercambio de tokens OAuth de AniList. Una vez guardado, deja el campo en blanco para conservarlo.',
+  'lumen.help.summary.discovery-simkl-client-id':
+    'ID de cliente de la API de Simkl para el seguimiento de lo que ves mediante vinculación por PIN.',
+  'lumen.help.detail.discovery-simkl-client-id':
+    'Crea una aplicación en simkl.com/settings/developer para que los usuarios puedan vincular sus cuentas de Simkl mediante un PIN.',
+  'lumen.help.summary.discovery-mdblist-api-key':
+    'Clave de la API de MDBList que usa el servidor para obtener valoraciones seleccionadas y enriquecer las listas.',
+  'lumen.help.detail.discovery-mdblist-api-key':
+    'Genera una clave de API en las preferencias de tu cuenta de MDBList. Una vez guardada, deja el campo en blanco para conservarla.',
+  'lumen.help.summary.discovery-region-discover':
+    'Filtro de país predeterminado para las filas de Descubre, salvo que el usuario lo cambie.',
+  'lumen.help.detail.discovery-region-discover':
+    'Deja seleccionada «Cualquier región» para no limitar los resultados de Descubre por país de estreno.',
+  'lumen.help.summary.discovery-region-streaming':
+    'País predeterminado para consultar las plataformas y la disponibilidad en streaming.',
+  'lumen.help.detail.discovery-region-streaming':
+    'Determina qué catálogos de streaming se consultan para comprobar la disponibilidad y las suscripciones de los usuarios, salvo que cada usuario elija otro país.',
+  'lumen.help.summary.discovery-language-discover':
+    'Filtro predeterminado de idioma original hablado en Descubre.',
+  'lumen.help.detail.discovery-language-discover':
+    'Deja seleccionado «Cualquier idioma» para mostrar títulos en todos los idiomas originales.',
+  'lumen.help.summary.discovery-language-blocklist':
+    'Idioma en el que se analizan las etiquetas y los géneros para el bloqueo automático.',
+  'lumen.help.detail.discovery-language-blocklist':
+    'Es independiente del idioma de Descubre y determina qué nombres de etiquetas y géneros de TMDB y qué resultados del análisis se evalúan en las tareas de bloqueo.',
+  'lumen.help.summary.discovery-hide-available':
+    'Oculta de las filas de Descubre los títulos que ya están disponibles en las bibliotecas.',
+  'lumen.help.detail.discovery-hide-available':
+    'Afecta a las secciones de Descubre de toda la instancia. Los resultados de búsqueda siguen mostrando los títulos disponibles.',
+  'lumen.help.summary.discovery-hide-blocklisted':
+    'Oculta los títulos bloqueados en Descubre a quienes gestionan el bloqueo.',
+  'lumen.help.detail.discovery-hide-blocklisted':
+    'Si se desactiva, los usuarios con el permiso Gestionar bloqueo pueden seguir viendo los elementos bloqueados en Descubre.',
+  'lumen.help.summary.discovery-blocklist-keywords':
+    'IDs de palabras clave de TMDB, separados por comas, que las tareas añaden automáticamente al bloqueo.',
+  'lumen.help.detail.discovery-blocklist-keywords':
+    'Hasta 100 IDs numéricos de palabras clave de TMDB. Usa «Buscar palabras clave» más abajo para encontrar los IDs por nombre.',
+  'lumen.help.summary.discovery-blocklist-pages':
+    'Número de páginas de resultados de TMDB (0–250) que se revisan por etiqueta o género.',
+  'lumen.help.detail.discovery-blocklist-pages':
+    'Un valor más alto permite bloquear títulos de más páginas del catálogo al ejecutar la tarea «Procesar reglas de bloqueo», pero aumenta las llamadas a la API (50 por defecto).',
+  'lumen.help.summary.streaming-policy-enabled':
+    'Aplica reglas automáticas para aprobar, dejar pendientes o rechazar solicitudes según las suscripciones a servicios de streaming.',
+  'lumen.help.detail.streaming-policy-enabled':
+    'Si se desactiva, las suscripciones de los usuarios a servicios de streaming son solo informativas y no bloquean ni modifican las solicitudes.',
+  'lumen.help.summary.streaming-policy-when':
+    'Condición que se comprueba con las suscripciones guardadas de quien hace la solicitud.',
+  'lumen.help.detail.streaming-policy-when':
+    'Aplica la acción de solicitud indicada abajo si la película o serie solicitada cumple la condición «Disponible» o «No disponible» en los servicios seleccionados por el usuario.',
+  'lumen.help.summary.streaming-policy-action':
+    'Acción que se aplica cuando se cumple la condición de streaming.',
+  'lumen.help.detail.streaming-policy-action':
+    '«Rechazar» bloquea la solicitud y muestra tu mensaje; «Requerir aprobación» la deja pendiente; «Aprobar» la aprueba automáticamente.',
+  'lumen.help.summary.streaming-policy-rejection':
+    'Mensaje que se muestra a los usuarios cuando esta política rechaza una solicitud.',
+  'lumen.help.detail.streaming-policy-rejection':
+    'Explicación en texto sin formato (hasta 1000 caracteres) que indica a los miembros por qué se ha rechazado la solicitud.',
+  'lumen.help.summary.streaming-policy-override':
+    'Permite que determinados usuarios o quienes gestionan las solicitudes puedan saltarse esta regla.',
+  'lumen.help.detail.streaming-policy-override':
+    'Si se activa, las solicitudes autorizadas pueden seguir adelante aunque la política de streaming las rechace.',
+  'lumen.help.summary.identity-pack-ack':
+    'Confirma que quieres publicar las coincidencias compartidas para todos los usuarios de este servidor.',
+  'lumen.help.detail.identity-pack-ack':
+    'Esta confirmación es obligatoria porque los paquetes compartidos se aplican de inmediato a todos los usuarios. Las coincidencias de títulos personales siguen teniendo prioridad.',
+  'lumen.help.summary.metadata-tv-provider':
+    'Fuente principal de metadatos para las páginas de series de TV y sus temporadas.',
+  'lumen.help.detail.metadata-tv-provider':
+    'TMDB usa The Movie Database. TheTVDB es obligatorio si activas el seguimiento de la disponibilidad por episodio con Sonarr. Haz una prueba después de cambiar la fuente.',
+  'lumen.help.summary.metadata-anime-provider':
+    'Fuente principal de metadatos para las series y los episodios de anime.',
+  'lumen.help.detail.metadata-anime-provider':
+    'Elige entre TMDB y TheTVDB para la numeración de temporadas y episodios de anime.',
+  'lumen.help.summary.metadata-caa-concurrent':
+    'Máximo de peticiones simultáneas a Cover Art Archive (1–5).',
+  'lumen.help.detail.metadata-caa-concurrent':
+    'Usa un valor bajo (1–2) para evitar que MusicBrainz o Cover Art Archive limiten las peticiones.',
+  'lumen.help.summary.metadata-caa-rps':
+    'Número total de peticiones a Cover Art Archive permitidas por segundo (1–50).',
+  'lumen.help.detail.metadata-caa-rps':
+    'Incluye los saltos de redirección validados a los servidores de Internet Archive.',
+  'lumen.help.detail.admin-metadata-books':
+    'Códigos ISO de tres letras separados por comas (por ejemplo, eng, fre, ger; hasta 50). Déjalo en blanco para admitir cualquier idioma.',
+  'lumen.help.summary.metadata-cred-comicvine':
+    'Clave gratuita de la API de ComicVine para descubrir y buscar cómics.',
+  'lumen.help.detail.metadata-cred-comicvine':
+    'Regístrate en comicvine.gamespot.com/api. Una vez guardada la clave, deja el campo vacío para conservarla.',
+  'lumen.help.summary.metadata-cred-metron':
+    'Token opcional de Metron para buscar coincidencias de cómics como alternativa.',
+  'lumen.help.detail.metadata-cred-metron':
+    'Se consulta Metron si la búsqueda en ComicVine no devuelve ninguna coincidencia. Requiere una cuenta de Metron.',
+  'lumen.help.summary.metadata-cred-google-books':
+    'Clave de la API de Google Books para búsquedas públicas de revistas y libros.',
+  'lumen.help.detail.metadata-cred-google-books':
+    'Crea una clave de la API de Books en Google Cloud Console para usarla junto con LazyLibrarian y descubrir revistas.',
+  'lumen.help.summary.metadata-cred-youtube':
+    'Clave de la API Google YouTube Data API v3 para importar listas de reproducción públicas de YouTube.',
+  'lumen.help.detail.metadata-cred-youtube':
+    'Es necesaria para identificar las pistas de las listas de reproducción de YouTube, pero no si solo usas enlaces a tráileres.',
+  'lumen.help.summary.metadata-cred-remove':
+    'Marca la casilla y guarda los cambios para eliminar esta credencial de metadatos guardada.',
+  'lumen.help.detail.metadata-cred-remove':
+    'Mientras la casilla esté marcada, no podrás introducir una clave nueva. Al guardar, se eliminará la credencial almacenada.',
+  'lumen.help.detail.admin-swipe':
+    'Al activarlo, las tarjetas de recomendaciones de Deslizar aparecen en la navegación de Lumen. Al desactivarlo, Deslizar se oculta para todos los miembros.',
+  'lumen.help.summary.ai-swipe-provider':
+    'Servicio de IA que ordena las tarjetas de Deslizar y explica por qué se recomienda cada título.',
+  'lumen.help.detail.ai-swipe-provider':
+    'Si está desactivado, se respeta el orden del catálogo sin hacer llamadas a una IA externa. Si eliges Anthropic o un servidor compatible con OpenAI, se envían los títulos, las notas sobre tus gustos y el historial de Deslizar para ordenar las tarjetas.',
+  'lumen.help.summary.ai-swipe-model':
+    'Identificador de modelo que espera tu proveedor de IA.',
+  'lumen.help.detail.ai-swipe-model':
+    'Al seleccionar Anthropic, se rellena automáticamente el campo con el modelo de Claude predeterminado y se sustituye el que hubieras escrito. Para Ollama o LM Studio, introduce la etiqueta del modelo descargado.',
+  'lumen.help.summary.ai-swipe-base-url':
+    'URL base de la API de OpenAI o de un servidor local compatible.',
+  'lumen.help.detail.ai-swipe-base-url':
+    'Por ejemplo: https://api.openai.com/v1 o http://ollama:11434/v1. No se usa con Anthropic.',
+  'lumen.help.summary.ai-swipe-effort':
+    'Ajusta el nivel de esfuerzo de razonamiento que se indica al modelo de IA.',
+  'lumen.help.detail.ai-swipe-effort':
+    'Un nivel de esfuerzo más alto puede mejorar las recomendaciones, pero aumenta el tiempo de respuesta y el coste en tokens de cada mazo de Deslizar.',
+  'lumen.help.summary.ai-swipe-api-key':
+    'Clave secreta de API para Anthropic o proveedores remotos de OpenAI.',
+  'lumen.help.detail.ai-swipe-api-key':
+    'Es opcional para los servidores locales que no requieren autenticación, como Ollama. Una vez guardada, deja el campo en blanco para conservarla.',
+  'lumen.help.summary.ai-swipe-clear-key':
+    'Eliminar la clave de API guardada de la IA de Descubre al guardar.',
+  'lumen.help.detail.ai-swipe-clear-key':
+    'Elimina la clave guardada de la configuración del servidor. Desactivar el proveedor de IA no elimina la clave a menos que marques esta casilla.',
+  'lumen.help.detail.admin-recognition':
+    'Si está activado, los usuarios pueden compartir capturas de pantalla, URL e ISBN para encontrar y solicitar títulos. Si está desactivado, no se identifican títulos mediante la función de compartir para solicitar.',
+  'lumen.help.summary.recognition-local-ocr':
+    'Extraer texto de las capturas de pantalla subidas de forma local con Tesseract.',
+  'lumen.help.detail.recognition-local-ocr':
+    'Si está activado, el reconocimiento de texto se realiza en el servidor de SeerrNG, sin enviar imágenes a ninguna IA de terceros.',
+  'lumen.help.summary.recognition-vision-provider':
+    'Modelo externo de IA con visión opcional para capturas difíciles de leer.',
+  'lumen.help.detail.recognition-vision-provider':
+    'Si está desactivado, solo se usa el OCR local. Importante: al cambiar el proveedor de visión, se desmarca automáticamente la casilla de consentimiento para enviar imágenes subidas hasta que vuelvas a dar tu consentimiento.',
+  'lumen.help.summary.recognition-vision-base-url':
+    'URL base de un servidor de visión compatible con OpenAI.',
+  'lumen.help.detail.recognition-vision-base-url':
+    'Importante: al editar la URL base, se desmarca automáticamente la casilla de consentimiento para enviar imágenes subidas. Así, tendrás que autorizar de forma explícita el envío a la nueva dirección.',
+  'lumen.help.summary.recognition-vision-model':
+    'Identificador de un modelo con capacidad de visión (por ejemplo, claude-sonnet o gpt-4o).',
+  'lumen.help.detail.recognition-vision-model':
+    'El modelo debe admitir imágenes como entrada con el proveedor elegido.',
+  'lumen.help.summary.recognition-vision-api-key':
+    'Clave secreta de API del proveedor de visión.',
+  'lumen.help.detail.recognition-vision-api-key':
+    'Se almacena de forma segura en el servidor y no vuelve a mostrarse después de guardarla.',
+  'lumen.help.summary.recognition-vision-clear-key':
+    'Eliminar la clave de API guardada del proveedor de visión al guardar.',
+  'lumen.help.detail.recognition-vision-clear-key':
+    'Elimina la clave de API del proveedor de visión al guardar los cambios.',
+  'lumen.help.summary.recognition-external-consent':
+    'Se requiere consentimiento explícito antes de enviar imágenes de los usuarios a la IA.',
+  'lumen.help.detail.recognition-external-consent':
+    'Las capturas subidas no salen del servidor a menos que marques esta casilla. Si cambias el proveedor de visión o la URL base, la casilla se desmarca automáticamente.',
+  'lumen.help.summary.recognition-max-image':
+    'Tamaño máximo de subida por captura, en MiB (de 0,0625 a 20 MiB).',
+  'lumen.help.detail.recognition-max-image':
+    'Un límite mayor permite subir capturas sin comprimir (el valor predeterminado es de 6 MiB), pero aumenta el uso de memoria durante la subida.',
+  'lumen.help.summary.override-service':
+    'Servicio *arr de destino al que se aplica esta regla de sustitución.',
+  'lumen.help.detail.override-service':
+    'Al cambiar el tipo de servicio, se eliminan las condiciones incompatibles y se cargan los perfiles de calidad, las carpetas raíz y las etiquetas del servicio seleccionado.',
+  'lumen.help.summary.override-condition':
+    'Filtro opcional: deben cumplirse todas las condiciones que no estén vacías.',
+  'lumen.help.detail.override-condition':
+    'Introduce identificadores numéricos o códigos separados por comas, o usa la opción «Buscar condiciones por nombre» que aparece más abajo para marcar o desmarcar valores automáticamente.',
+  'lumen.help.summary.override-setting':
+    'Valor que se aplica en lugar del predeterminado del servicio a las solicitudes que cumplen las condiciones.',
+  'lumen.help.detail.override-setting':
+    'Sustituye el perfil, la carpeta raíz o las etiquetas predeterminadas del servicio de destino cuando se cumplen todas las condiciones de la regla.',
+  'lumen.help.summary.override-tag':
+    'Añadir automáticamente esta etiqueta a las solicitudes que cumplen las condiciones.',
+  'lumen.help.detail.override-tag':
+    'Añade o quita el identificador de esta etiqueta del servicio en la lista de identificadores de etiquetas que aplica la regla.',
+  'lumen.help.summary.notify-enabled':
+    'Activa o desactiva este canal de notificaciones para todo el servidor.',
+  'lumen.help.detail.notify-enabled':
+    'Si está desactivado, no se envían notificaciones a través de este agente y, cuando corresponda, se ocultan sus opciones para cada usuario.',
+  'lumen.help.summary.notify-embed-poster':
+    'Incluir el cartel del contenido en las notificaciones compatibles.',
+  'lumen.help.detail.notify-embed-poster':
+    'Si está desactivado, las notificaciones son solo de texto. Algunos canales, como Apprise, no incluyen carteles.',
+  'lumen.help.summary.notify-field-default':
+    'Ajuste de conexión o de mensajes específico del canal.',
+  'lumen.help.detail.notify-field-default':
+    'Los datos confidenciales guardados (servidor SMTP, nombre de usuario SMTP, tokens y secretos de firma) aparecen en blanco al recargar. Usa Borrar para eliminar un valor guardado.',
+  'lumen.help.summary.notify-email-encryption':
+    'Modo TLS que se usa al conectar con el servidor de correo SMTP.',
+  'lumen.help.detail.notify-email-encryption':
+    'Automático usa STARTTLS si el servidor lo ofrece; TLS implícito usa SMTPS (puerto 465); Requerir STARTTLS interrumpe la conexión si no se puede cifrar; Ninguno usa SMTP sin cifrar.',
+  'lumen.help.summary.notify-email-switch':
+    'Opciones de formato y envío de los correos del servidor.',
+  'lumen.help.detail.notify-email-switch':
+    'Requerir correo electrónico del usuario exige que los destinatarios tengan una dirección válida; Permitir certificados autofirmados admite certificados SMTP privados; Logotipo público oculta el nombre de la instancia.',
+  'lumen.help.summary.notify-webhook-variables':
+    'Sustituye los {placeholders} en la consulta o en la ruta de la URL del webhook.',
+  'lumen.help.detail.notify-webhook-variables':
+    'Si se activa, puedes usar variables de plantilla tanto en la URL del webhook como en el cuerpo JSON.',
+  'lumen.help.summary.notify-discord-mentions':
+    'Menciona a los usuarios de Discord y al rol de notificaciones en los eventos seleccionados.',
+  'lumen.help.detail.notify-discord-mentions':
+    'Si se desactiva, los mensajes se envían sin @menciones. Si se activa, se menciona al rol de notificaciones y a los usuarios de Discord según los ID configurados.',
+  'lumen.help.summary.notify-discord-user-locale':
+    'Envía las alertas en el idioma de visualización de cada destinatario siempre que sea posible.',
+  'lumen.help.detail.notify-discord-user-locale':
+    'Si un usuario no ha elegido un idioma propio, se usa el del canal.',
+  'lumen.help.summary.notify-slack-actions':
+    'Añade los botones interactivos Aprobar y Rechazar a las alertas de Slack.',
+  'lumen.help.detail.notify-slack-actions':
+    'Requiere el ID del espacio de trabajo de la aplicación de Slack, el secreto de firma y las correspondencias entre usuarios de Slack y SeerrNG que se configuran abajo.',
+  'lumen.help.summary.notify-auth-mode':
+    'Método de autenticación que se usa al hacer envíos a este servidor.',
+  'lumen.help.detail.notify-auth-mode':
+    'Ninguno envía peticiones sin autenticar; Usuario y contraseña usa la autenticación básica HTTP; Token de acceso usa un token de tipo Bearer.',
+  'lumen.help.summary.notify-ntfy-priority':
+    'Nivel de urgencia de las alertas de ntfy (de 1, mínimo, a 5, urgente).',
+  'lumen.help.detail.notify-ntfy-priority':
+    'Controla el sonido y la vibración del móvil, así como la prioridad de los avisos emergentes en la aplicación ntfy (3 de forma predeterminada).',
+  'lumen.help.summary.notify-telegram-silent':
+    'Envía mensajes a grupos o canales sin sonido.',
+  'lumen.help.detail.notify-telegram-silent':
+    'Corresponde al parámetro disable_notification de Telegram para las alertas del servidor.',
+  'lumen.help.summary.notify-pushover-sound':
+    'Sonido de notificación predeterminado para las alertas del servidor en Pushover.',
+  'lumen.help.detail.notify-pushover-sound':
+    'Este campo se rellena al guardar un token de API de aplicación de Pushover válido.',
+  'lumen.help.summary.servarr-backend':
+    'Software del servidor que gestiona las solicitudes de libros y audiolibros.',
+  'lumen.help.detail.servarr-backend':
+    'No se puede cambiar al editar un servicio existente. Para cambiar de software, elimina el servicio y vuelve a añadirlo. El puerto predeterminado es 8787 para ChaptarrNG y Bindery, o 3000 para BookOrbit.',
+  'lumen.help.summary.servarr-book-format':
+    'Elige si este servicio gestiona libros electrónicos, audiolibros o ambos formatos.',
+  'lumen.help.detail.servarr-book-format':
+    'ChaptarrNG y Readarr requieren conexiones separadas para libros electrónicos y audiolibros. Bindery y BookOrbit admiten ambos formatos en una sola conexión. Al cambiar de formato, se borra la selección de perfil y carpeta.',
+  'lumen.help.summary.servarr-bookorbit-user':
+    'Nombre de usuario de BookOrbit, opcional si inicias sesión con tus credenciales.',
+  'lumen.help.detail.servarr-bookorbit-user':
+    'Déjalo en blanco si usas una clave de API de BookOrbit en lugar de un nombre de usuario y una contraseña.',
+  'lumen.help.summary.servarr-conn-name':
+    'Nombre que aparece en los registros de SeerrNG y en los selectores de las solicitudes.',
+  'lumen.help.detail.servarr-conn-name':
+    'Se muestra a los usuarios con permiso para solicitar contenido cuando hay varios servicios para el mismo tipo de contenido.',
+  'lumen.help.summary.servarr-conn-hostname':
+    'Nombre de host o dirección IP (sin http:// ni puerto).',
+  'lumen.help.detail.servarr-conn-hostname':
+    'También puedes seleccionar arriba un host de conexión guardado para rellenar este campo.',
+  'lumen.help.summary.servarr-conn-port':
+    'Puerto TCP en el que escucha este servicio.',
+  'lumen.help.detail.servarr-conn-port':
+    'Puertos predeterminados: Radarr 7878, Sonarr 8989, Lidarr 8686, Readarr 8787, BookOrbit 3000, Mylar 8090 y Kapowarr 5656.',
+  'lumen.help.summary.servarr-conn-base-url':
+    'Ruta base opcional de la URL si el servicio se publica en una subruta mediante un proxy inverso.',
+  'lumen.help.detail.servarr-conn-base-url':
+    'Por ejemplo, /radarr o /sonarr. Déjalo en blanco si el servicio se publica en la raíz /.',
+  'lumen.help.summary.servarr-conn-external-url':
+    'URL opcional que se abre en el navegador desde los enlaces Abrir en el servicio de administración.',
+  'lumen.help.detail.servarr-conn-external-url':
+    'Solo se usa en los enlaces. Las peticiones a la API siguen usando el nombre de host, el puerto y la ruta base.',
+  'lumen.help.summary.servarr-conn-api-key':
+    'Clave de API (o contraseña o clave de BookOrbit) que encontrarás en los ajustes del servicio.',
+  'lumen.help.detail.servarr-conn-api-key':
+    'Es necesaria para probar y guardar las conexiones. Una vez guardada, deja el campo vacío o con la indicación «Clave guardada» para conservarla.',
+  'lumen.help.summary.servarr-root-folder':
+    'Ruta de la carpeta del servicio donde se guardan las descargas.',
+  'lumen.help.detail.servarr-root-folder':
+    'Obligatoria en Kapowarr y opcional en Mylar.',
+  'lumen.help.summary.servarr-use-ssl':
+    'Conecta con este servicio mediante HTTPS en lugar de HTTP.',
+  'lumen.help.detail.servarr-use-ssl':
+    'Activa esta opción solo si el propio puerto del servicio admite conexiones TLS/HTTPS.',
+  'lumen.help.summary.servarr-default':
+    'Marca esta instancia como destino predeterminado de las solicitudes de este tipo de contenido.',
+  'lumen.help.detail.servarr-default':
+    'Las solicitudes se envían aquí automáticamente, salvo que el usuario elija otro destino o una regla de excepciones para solicitudes indique lo contrario.',
+  'lumen.help.summary.servarr-4k':
+    'Reserva esta instancia exclusivamente para solicitudes en 4K/2160p.',
+  'lumen.help.detail.servarr-4k':
+    'Solo dirige aquí las solicitudes en 4K. No activa el 4K de forma global; para ello, ve a Reglas y valores predeterminados de solicitudes.',
+  'lumen.help.summary.servarr-sync':
+    'Sincroniza la biblioteca y la disponibilidad de las solicitudes con este servicio.',
+  'lumen.help.detail.servarr-sync':
+    'Las opciones Mantener la disponibilidad sincronizada y Activar el escaneo de la biblioteca consultan periódicamente este servicio para actualizar la disponibilidad del contenido en SeerrNG.',
+  'lumen.help.summary.servarr-search':
+    'Controla si se inicia una búsqueda automática en los indexadores justo después de aprobar una solicitud.',
+  'lumen.help.detail.servarr-search':
+    'Omitir la búsqueda automática deja los elementos aprobados sin buscar en *arr. En los servicios de recopilación, Buscar al aprobar inicia la búsqueda de inmediato al aprobar la solicitud.',
+  'lumen.help.summary.servarr-tag-requests':
+    'Crea etiquetas del solicitante y las añade automáticamente al contenido enviado.',
+  'lumen.help.detail.servarr-tag-requests':
+    'Etiqueta las nuevas entradas de Radarr/Sonarr/Lidarr/Whisparr con el nombre y el ID de usuario del solicitante.',
+  'lumen.help.summary.servarr-anime-only':
+    'Muestra el botón de este destino solo en títulos de anime.',
+  'lumen.help.detail.servarr-anime-only':
+    'Útil para enviar películas o series de anime a una instancia específica.',
+  'lumen.help.summary.servarr-sonarr-option':
+    'Ajustes predeterminados de Sonarr para las series que se soliciten a partir de ahora.',
+  'lumen.help.detail.servarr-sonarr-option':
+    'Define el tipo de serie, el tipo de serie de anime, el orden de las temporadas (oficial o automático) y el modo de seguimiento al enviar nuevas series a Sonarr.',
+  'lumen.help.summary.servarr-season-folders':
+    'Organiza los episodios descargados de cada serie en subcarpetas por temporada.',
+  'lumen.help.detail.servarr-season-folders':
+    'Se corresponde directamente con la opción Carpetas por temporada de Sonarr al crear una serie.',
+  'lumen.help.summary.servarr-min-availability':
+    'Primera fase del estreno en la que Radarr considera que una película está disponible para descargar.',
+  'lumen.help.detail.servarr-min-availability':
+    'Publicada espera al lanzamiento para consumo doméstico; En cines descarga grabaciones hechas en salas; Anunciada inicia el seguimiento de inmediato.',
+  'lumen.help.summary.servarr-queue-size':
+    'Número máximo de elementos activos de la cola de descargas que se consultan en este servicio (1000 de forma predeterminada).',
+  'lumen.help.detail.servarr-queue-size':
+    'Limita el número de elementos de la cola que se consultan en cada escaneo para que las colas grandes no ralenticen la sincronización de estados.',
+  'lumen.help.summary.servarr-button-label':
+    'Texto personalizado opcional para el botón Solicitar de este servidor.',
+  'lumen.help.detail.servarr-button-label':
+    'Ayuda a los miembros a distinguir entre varios servidores de Radarr/Sonarr (por ejemplo, «Anime 4K»).',
+  'lumen.help.summary.servarr-bindery-mappings':
+    'Mapa JSON que asocia los ID numéricos de usuario de SeerrNG con los ID de usuario de Bindery.',
+  'lumen.help.detail.servarr-bindery-mappings':
+    'Asocia el ID de cada solicitante de SeerrNG con un ID de usuario de Bindery (por ejemplo, {"2": "user_abc"}) para atribuir las solicitudes.',
+  'lumen.help.summary.servarr-tested-option':
+    'Perfil, carpeta o idioma del servicio que se carga tras pulsar Probar.',
+  'lumen.help.detail.servarr-tested-option':
+    'Pulsa Probar arriba para actualizar las opciones de Perfil de calidad, Carpeta raíz, Perfil de metadatos y Etiquetas del servidor antes de guardar.',
+  'lumen.help.summary.request-service-enable':
+    'Activa o desactiva la integración y las solicitudes a través de este servicio.',
+  'lumen.help.detail.request-service-enable':
+    'Al desactivarlo, se impiden nuevas solicitudes y se ocultan los paneles de estado de este proveedor.',
+  'lumen.help.summary.request-service-search-filter':
+    'Cadena de texto opcional para filtrar exclusiones en las búsquedas de Soulseek.',
+  'lumen.help.detail.request-service-search-filter':
+    'Excluye términos o tipos de archivo no deseados de las búsquedas de slskdN (hasta 512 caracteres).',
+  'lumen.help.summary.url-conn-server-url':
+    'URL base completa, con HTTP o HTTPS, el puerto y cualquier subruta.',
+  'lumen.help.detail.url-conn-server-url':
+    'Ejemplo: http://navidrome:4533 o https://jellystat.example.com.',
+  'lumen.help.summary.url-conn-scan':
+    'Sincroniza periódicamente la disponibilidad de la biblioteca de música de Navidrome.',
+  'lumen.help.detail.url-conn-scan':
+    'Al desactivarlo, los enlaces de disponibilidad existentes se conservan hasta que se borren, pero los álbumes nuevos no se escanean automáticamente.',
+  'lumen.help.summary.reader-abs-library':
+    'Biblioteca de Audiobookshelf que se escanea para obtener la disponibilidad y los enlaces de reproducción.',
+  'lumen.help.detail.reader-abs-library':
+    'Pulsa Probar conexión para cargar la lista de bibliotecas. Si cambias el nombre de host, el puerto, la ruta base, HTTPS o la clave de API, se borra la selección de biblioteca.',
+  'lumen.help.summary.reader-delivery-opds':
+    'Punto de acceso de solo lectura al catálogo OPDS, generado a partir de la URL base.',
+  'lumen.help.detail.reader-delivery-opds':
+    'Copia la dirección en aplicaciones de lectura como KOReader o PocketBook para explorar tu biblioteca mediante OPDS.',
+  'lumen.help.summary.reader-delivery-komga':
+    'Punto de acceso de solo lectura a la API compatible con Komga, generado a partir de Grimmory.',
+  'lumen.help.detail.reader-delivery-komga':
+    'Copia la dirección en aplicaciones de lectura de cómics compatibles con la API de Komga.',
+  'lumen.help.summary.reader-delivery-preferred':
+    'Aplicación de lectura predeterminada para enviar libros electrónicos o cómics.',
+  'lumen.help.detail.reader-delivery-preferred':
+    'Elige entre Grimmory y BookOrbit para enviar automáticamente los títulos a la estantería de la aplicación de lectura.',
+  'lumen.help.summary.software-catalog-source':
+    'Base de datos principal para identificar plataformas emuladas y títulos.',
+  'lumen.help.detail.software-catalog-source':
+    'QuestarrNG, ROMarrNG IGDB o ROMarrNG DAT. Para listar y clasificar los sistemas, debes guardar el nombre de host de ROMarrNG.',
+  'lumen.help.summary.software-system-group':
+    'Clasifica esta plataforma emulada como Retro, Moderna o Sin asignar.',
+  'lumen.help.detail.software-system-group':
+    'Determina si los juegos de esta consola aparecen en las categorías Software retro o Software moderno, o se mantienen ocultos si la plataforma está sin asignar.',
+  'lumen.help.summary.software-platform-match':
+    'Cambia la plataforma de IGDB asociada a este sistema de ROMarrNG.',
+  'lumen.help.detail.software-platform-match':
+    'Deja la opción Automático salvo que ROMarrNG haya asociado un ID de consola incorrecto de IGDB.',
+  'lumen.help.summary.software-steam-key':
+    'Clave de la API web de Steam para importar los juegos que tiene un usuario en Steam.',
+  'lumen.help.detail.software-steam-key':
+    'Obtén una clave en steamcommunity.com/dev/apikey para activar la vinculación con la biblioteca de Steam.',
+  'lumen.help.summary.tunerr-enable':
+    'Activa las fuentes de la guía de TV en directo y las solicitudes de grabación mediante Tunerr.',
+  'lumen.help.detail.tunerr-enable':
+    'Si se desactiva, se ocultan las filas de la guía de TV en directo y las opciones de grabación de Tunerr en todo Lumen.',
+  'lumen.help.summary.tunerr-guide-window':
+    'Horas de programación futura que se sincronizan con la guía de TV (de 6 a 336 horas).',
+  'lumen.help.detail.tunerr-guide-window':
+    'Cuantas más horas selecciones, más días podrás consultar en la programación de TV en directo (máximo: 14 días o 336 horas).',
+  'lumen.help.summary.download-client-type':
+    'Programa que usa este cliente de descargas (al cambiarlo, se restablece el puerto y se borra la contraseña guardada).',
+  'lumen.help.detail.download-client-type':
+    'Aviso: al cambiar el tipo de cliente, se restablece automáticamente su puerto predeterminado y se marca para eliminar cualquier contraseña guardada.',
+  'lumen.help.summary.download-client-live':
+    'Consulta este cliente para mostrar en tiempo real el porcentaje de progreso de las descargas.',
+  'lumen.help.detail.download-client-live':
+    'SeerrNG solo usa los clientes de descargas para mostrar las barras de progreso de las descargas activas, no para iniciarlas.',
+  'lumen.help.summary.download-client-interval':
+    'Frecuencia con la que SeerrNG actualiza el progreso de las descargas activas (de 1 a 60 segundos).',
+  'lumen.help.detail.download-client-interval':
+    'Se aplica a todos los clientes de descargas activados. Con intervalos más cortos, las barras de progreso se actualizan antes, a cambio de hacer alguna consulta más.',
+  'lumen.help.summary.prowlarr-connection-field':
+    'Dirección que usa SeerrNG para conectarse a Prowlarr: nombre de host, puerto y ruta base opcional.',
+  'lumen.help.detail.prowlarr-connection-field':
+    'Usa una dirección a la que SeerrNG pueda acceder, como el nombre de un contenedor o una dirección de la red local. Prueba la conexión antes de guardar.',
+  'lumen.help.summary.prowlarr-search-rate':
+    'Número de búsquedas en indexadores que puede hacer cada persona por minuto (de 1 a 60).',
+  'lumen.help.detail.prowlarr-search-rate':
+    'Se aplica a todos los usuarios. Puedes fijar un límite inferior para cada indexador en Límites de búsqueda.',
+  'lumen.help.summary.prowlarr-api-key':
+    'Clave de API que encontrarás en Ajustes > General de Prowlarr.',
+  'lumen.help.detail.prowlarr-api-key':
+    'La clave guardada no vuelve a mostrarse. Deja el campo vacío para conservarla.',
+  'lumen.help.summary.prowlarr-clear-api-key':
+    'Elimina la clave de API de Prowlarr guardada al guardar los cambios.',
+  'lumen.help.detail.prowlarr-clear-api-key':
+    'Las búsquedas mediante Prowlarr dejarán de funcionar hasta que guardes una nueva clave.',
+  'lumen.help.summary.prowlarr-use-ssl': 'Conecta con Prowlarr mediante HTTPS.',
+  'lumen.help.detail.prowlarr-use-ssl':
+    'Activa esta opción solo si Prowlarr está disponible mediante HTTPS en esta dirección.',
+  'lumen.help.summary.prowlarr-show-details':
+    'Permite mostrar en los resultados de búsqueda de qué indexador procede cada publicación.',
+  'lumen.help.detail.prowlarr-show-details':
+    'Si se desactiva, nadie verá los nombres de los indexadores. Si se activa, todos los verán salvo quienes tengan configurada su cuenta para ocultarlos en Usuarios.',
+  'lumen.help.summary.prowlarr-category-ids':
+    'Números de categoría de Prowlarr, separados por comas, que se envían en las búsquedas de este tipo.',
+  'lumen.help.detail.prowlarr-category-ids':
+    'Consulta los números en Categorías de Prowlarr disponibles, más arriba. Deja el campo vacío para buscar sin filtrar por categoría.',
+  'lumen.help.summary.prowlarr-indexer-limit':
+    'Número de búsquedas por persona y minuto en este indexador (de 1 a 60).',
+  'lumen.help.detail.prowlarr-indexer-limit':
+    'Deja el campo vacío para aplicar el límite general de Búsquedas por usuario y minuto.',
+  'lumen.help.summary.media-server-discovered':
+    'Conexiones que Plex.tv ha detectado para tus servidores Plex.',
+  'lumen.help.detail.media-server-discovered':
+    'Al elegir una conexión, se rellenan el nombre de host, el puerto y el ajuste de HTTPS de abajo. No se pueden elegir conexiones inaccesibles. Usa «Buscar servidores Plex» para actualizar la lista.',
+  'lumen.help.summary.media-server-address':
+    'Dirección que usa SeerrNG para conectarse a tu servidor multimedia.',
+  'lumen.help.detail.media-server-address':
+    'Usa una dirección a la que SeerrNG pueda acceder, como una dirección de la red local o el nombre de un contenedor. Guarda la conexión para aplicar el cambio.',
+  'lumen.help.summary.media-server-external-url':
+    'Dirección pública que se usa para abrir el servidor en el navegador.',
+  'lumen.help.detail.media-server-external-url':
+    'Se usa en los enlaces que abren el servidor multimedia. Deja el campo vacío para usar el nombre de host de arriba.',
+  'lumen.help.summary.media-server-api-key':
+    'Clave de API creada en los ajustes de administración del servidor multimedia.',
+  'lumen.help.detail.media-server-api-key':
+    'La clave guardada no se vuelve a mostrar. Deja el campo vacío para conservarla.',
+  'lumen.help.summary.media-server-password-reset':
+    'Página opcional a la que se dirige a los usuarios si olvidan su contraseña de Jellyfin.',
+  'lumen.help.detail.media-server-password-reset':
+    'Deja el campo vacío para ocultar el enlace de restablecimiento de contraseña en la página de inicio de sesión.',
+  'lumen.help.summary.media-server-use-ssl':
+    'Conecta con el servidor mediante HTTPS.',
+  'lumen.help.detail.media-server-use-ssl':
+    'Activa esta opción solo si el servidor ofrece HTTPS en esta dirección y puerto.',
+  'lumen.help.summary.media-server-web-app':
+    'Dirección opcional de la aplicación web de Plex para los enlaces «Ver en Plex».',
+  'lumen.help.detail.media-server-web-app':
+    'Deja el campo vacío para usar https://app.plex.tv/desktop.',
+  'lumen.help.summary.media-server-analyze-playback':
+    'Pide a Plex que analice una temporada cuando alguien reproduce uno de sus episodios.',
+  'lumen.help.detail.media-server-analyze-playback':
+    'Solo se tienen en cuenta las bibliotecas de series activadas. El análisis de cada temporada se reintenta como máximo una vez al día. Una vez que Plex lo pone en cola, no se vuelve a intentar durante 30 días.',
+  'lumen.help.summary.media-server-bridge':
+    'Permite a los usuarios de Jellyfin iniciar sesión en SeerrNG directamente desde Jellyfin.',
+  'lumen.help.detail.media-server-bridge':
+    'El cambio se guarda al instante. Al desactivar la opción, se cierran las sesiones iniciadas mediante el puente. Jellyfin debe ser el servidor multimedia activo y el inicio de sesión mediante el servidor multimedia debe estar activado.',
+  'lumen.help.summary.media-library-row':
+    'Elige qué bibliotecas escanea SeerrNG y cómo interpreta cada una.',
+  'lumen.help.detail.media-library-row':
+    'Las bibliotecas desactivadas no se escanean, por lo que sus títulos no aparecen como disponibles. «Orden de episodios» permite usar la numeración de TMDB o TVDB en una biblioteca de series («Automático» deja que SeerrNG decida). «Tipo de biblioteca» permite clasificar una biblioteca de música o de libros de Plex como Música o Audiolibros.',
+  'lumen.help.summary.jobs-schedule-edit':
+    'Elige una frecuencia predefinida o escribe una expresión cron de 6 campos.',
+  'lumen.help.detail.jobs-schedule-edit':
+    'Usa una expresión cron de 6 campos con los segundos al principio (por ejemplo, 0 */5 * * * *). Ejecutar una tarea manualmente no cambia su programación guardada.',
+  'lumen.help.summary.managed-user-profile-field':
+    'Nombre visible de la cuenta o correo electrónico con el que este usuario inicia sesión.',
+  'lumen.help.detail.managed-user-profile-field':
+    'Los cambios se guardan directamente en el perfil de la cuenta de SeerrNG del usuario.',
+  'lumen.help.summary.managed-user-password':
+    'Establece una nueva contraseña local de SeerrNG (al menos 8 caracteres).',
+  'lumen.help.detail.managed-user-password':
+    'Permite a este usuario iniciar sesión de forma local con su correo electrónico o nombre de usuario. No cambia las contraseñas de Plex ni de Jellyfin.',
+  'lumen.help.summary.download-setup-profile':
+    'Tipos de clientes de descarga que ofrece este paso de la configuración.',
+  'lumen.help.detail.download-setup-profile':
+    'Solo filtra la lista «Tipo de cliente» durante la configuración. No cambia los clientes que ya has guardado.',
+  'lumen.help.summary.setup-default-toggle':
+    'Opción inicial que se guarda al completar este paso de la configuración.',
+  'lumen.help.detail.setup-default-toggle':
+    'Puedes cambiar cada opción más adelante en Administración, en «Solicitudes y categorías» o «Personas y acceso».',
+  'lumen.permissions.fallbackHelp':
+    'Al activarla para una cuenta, le concede este permiso.',
+  'lumen.experience.visibilityDefaultHelp':
+    'Controla si los miembros que usan este perfil ven este elemento.',
+  'lumen.experience.visibilityAdminNote':
+    'Los administradores conservan siempre el acceso completo, salvo cuando previsualizan un perfil.',
+  'lumen.experience.visibilityDefaultDetails':
+    '«Mostrar» hace visible esta sección para los miembros que usan el perfil. «Ocultar» la quita de la navegación y de las páginas de Lumen sin cambiar los permisos del servidor.',
+  'lumen.helpTip.aria': 'Más ayuda',
+  'lumen.helpTip.detailsAria': 'Detalles: {label}',
+  'lumen.helpTip.close': 'Cerrar ayuda',
+  'lumen.helpTip.thisSetting': 'este ajuste',
+  'lumen.experience.bulkPhoneSummary':
+    'Cambiar los perfiles de varias personas',
+  'lumen.tvSettings.watchGateTitle': 'Control de acceso a la reproducción',
+  'lumen.help.summary.admin-category-adult':
+    'Permite descubrir escenas para adultos y enviar solicitudes a Whisparr v3.',
+  'lumen.experience.template.kids.name': 'Infantil',
+  'lumen.experience.template.kids.description':
+    'Películas hasta PG, series hasta TV-PG, sin solicitudes de contenido para adultos, deportes ni software, y con el menú del perfil Sencillo.',
+  'lumen.experience.area.content': 'Contenido y solicitudes',
+  'lumen.experience.content.help':
+    'El servidor aplica este límite. Los miembros con este perfil no pueden ver ni solicitar contenido con una clasificación superior.',
+  'lumen.experience.content.maxMovie': 'Clasificación máxima de películas',
+  'lumen.experience.content.maxMovieHelp':
+    'Se combina con la restricción de edad del servidor y el límite de edad de la persona. Se aplica el más restrictivo.',
+  'lumen.experience.content.maxTv': 'Clasificación máxima de series',
+  'lumen.experience.content.maxTvHelp':
+    'Se combina con la restricción de edad del servidor y el límite de edad de la persona. Se aplica el más restrictivo.',
+  'lumen.experience.content.noLimit': 'Sin límite de perfil',
+  'lumen.experience.content.requestTypeHelp':
+    'El servidor aplica este ajuste. Si se bloquea este tipo de solicitud, los miembros con este perfil no pueden enviarla.',
+  'lumen.experience.content.allowed': 'Permitido',
+  'lumen.experience.content.blocked': 'Bloqueado',
+  'lumen.experience.requestType.movie': 'Películas',
+  'lumen.experience.requestType.tv': 'Series',
+  'lumen.experience.requestType.music': 'Música',
+  'lumen.experience.requestType.book': 'Libros y audiolibros',
+  'lumen.experience.requestType.comic': 'Cómics y manga',
+  'lumen.experience.requestType.magazine': 'Revistas',
+  'lumen.experience.requestType.sports': 'Deportes',
+  'lumen.experience.requestType.adult': 'Contenido para adultos',
+  'lumen.experience.requestType.software': 'Juegos y software',
+  'lumen.experience.sourceInvite': 'De la invitación',
+  'lumen.settings.relatedLabel': 'Relacionado:',
+  'lumen.adminSettings.musicAppsDetails':
+    'Aurral solo está disponible si hay un servicio de Aurral configurado, y Hearth solo en móviles Android. Si no hay ninguna app activada, se desactiva «Reproducir» y las canciones conservan sus avances.',
+  'lumen.adminSettings.musicAppsShortHelp':
+    'Elige qué apps pueden seleccionar los miembros al pulsar «Reproducir» en Música.',
+  'lumen.adminOverview.check.requestServices':
+    'Conectar servicios de solicitudes y clientes de descarga',
+  'lumen.adminOverview.check.usersPermissions':
+    'Gestionar usuarios y permisos predeterminados',
+  'lumen.adminOverview.check.memberExperience':
+    'Configurar perfiles de experiencia de los miembros',
+  'lumen.adminOverview.check.notifications':
+    'Configurar canales de notificación',
+  'lumen.adminGeneral.quotas.helpDetails':
+    'Un límite de 0 permite enviar solicitudes ilimitadas. Si el límite es mayor que 0 y el periodo es de 0 días, se cuentan todas las solicitudes, sin límite de tiempo.',
+  'lumen.adminGeneral.quotas.shortHelp':
+    'Los límites predeterminados se aplican a las cuentas que no tienen un límite personalizado.',
+  'lumen.adminDiscovery.credentialsHeading':
+    'Credenciales para descubrir contenido',
+  'lumen.refusal.movie': 'Tu perfil no te permite solicitar películas.',
+  'lumen.refusal.tv': 'Tu perfil no te permite solicitar series.',
+  'lumen.refusal.music': 'Tu perfil no te permite solicitar música.',
+  'lumen.refusal.book':
+    'Tu perfil no te permite solicitar libros ni audiolibros.',
+  'lumen.refusal.comic': 'Tu perfil no te permite solicitar cómics.',
+  'lumen.refusal.magazine': 'Tu perfil no te permite solicitar revistas.',
+  'lumen.refusal.sports':
+    'Tu perfil no te permite solicitar contenido deportivo.',
+  'lumen.refusal.adult':
+    'Tu perfil no te permite solicitar contenido para adultos.',
+  'lumen.refusal.software':
+    'Tu perfil no te permite solicitar juegos ni software.',
+  'lumen.refusal.recordingRating':
+    'La clasificación por edades de esta grabación supera el límite de tu cuenta o no se ha podido comprobar.',
+  'lumen.refusal.maturity':
+    'Este título supera el límite de edad del usuario seleccionado o no tiene una clasificación reconocida en EE. UU.',
+  'lumen.metadata.hardcoverTrending': 'Tendencias de Hardcover',
+  'lumen.metadata.help.hardcoverToken':
+    'Token opcional de la API de Hardcover para todo el servidor, que se usa en las filas de tendencias de Libros y Audiolibros. Déjalo en blanco para usar los resultados filtrados de Open Library.',
+  'lumen.metadata.field.hardcoverToken': 'Token de la API de Hardcover',
+  'lumen.metadata.removeSavedHardcoverToken':
+    'Eliminar token guardado de la API de Hardcover',
+  'lumen.metadata.saveHardcoverToken': 'Guardar token de Hardcover',
+  'lumen.metadata.hardcoverTokenSaved':
+    'Se ha guardado el token de la API de Hardcover.',
+  'lumen.metadata.hardcoverTokenSaveFailed':
+    'No se ha podido guardar el token de la API de Hardcover.',
+  'lumen.admin.setting.downloadInbox':
+    'Bandeja de descargas en el menú de miembros',
+  'lumen.admin.setting.experiencePreview':
+    'Previsualizar la experiencia de los miembros',
+  'lumen.experience.defaultPermissionsLink': 'Permisos predeterminados ›',
+  'lumen.experience.permissionRequiredMissing':
+    'También requiere el permiso {permission}. Los nuevos miembros no lo tienen.',
+  'lumen.experience.permissionRequiredPresent':
+    'También requiere el permiso {permission}. Los nuevos miembros lo tienen.',
+  'lumen.experience.permissionRequiredUnknown':
+    'También requiere el permiso {permission}.',
+  'lumen.experience.preview.bannerDefaultPermissions':
+    'Vista previa como {name} (con los permisos predeterminados de los miembros)',
+  'lumen.experience.preview.bannerUserPermissions':
+    'Vista previa como {name} (con sus permisos)',
+  'lumen.experience.preview.permissionsFallback':
+    'No se han podido cargar los permisos del miembro. La vista previa se muestra sin permisos.',
+  'lumen.experience.preview.readOnly': 'Vista previa de solo lectura',
+  'lumen.experience.profileVsPermissionNote':
+    'Los perfiles determinan qué ven los miembros. Los permisos determinan qué pueden hacer, como consultar las solicitudes de otras personas.',
+  'lumen.tv.pickOrEntire': 'Elige las temporadas o solicita la serie completa.',
+  'lumen.tv.requestSelectedSeasons': 'Solicitar temporadas seleccionadas',
+  'lumen.tv.requestMissingSeason': 'Solicitar 1 temporada que falta',
+  'lumen.tv.pickSeasonsFirst': 'Elige primero las temporadas',
+  'lumen.tv.requestSpecials': 'Solicitar especiales',
+  'lumen.videoRating.criticsChip': 'Rotten Tomatoes',
+  'lumen.videoRating.audienceChip': 'Público de RT',
+  'lumen.videoRating.moreCount': '+{count} más',
+  'lumen.mediaServerSavedItem.linkToUse': 'Vincula {server} para usar {list}',
+  'lumen.tv.requestSeasonNamed': 'Solicitar {season}',
+  'lumen.tv.showEpisodesOf': 'Mostrar episodios de {season}',
+  'lumen.tv.hideEpisodesOf': 'Ocultar episodios de {season}',
+  'lumen.tv.episodesLoadFailure': 'No se han podido cargar los episodios',
+  'lumen.tv.episodeNumber': 'Episodio {number}',
+  'lumen.tv.minutes': '{count} min',
+  'components.Layout.Sidebar.browsegames': 'Juegos',
+  'i18n.password': 'Contraseña',
+  'i18n.remove': 'Quitar',
+  'i18n.search': 'Buscar',
+  'i18n.username': 'Nombre de usuario',
+  'lumen.adminSettings.invalidNameColor':
+    'Introduce un código hexadecimal de seis dígitos para cada color del nombre.',
+  'lumen.adminSettings.nameAccentColor': 'Color de acento',
+  'lumen.adminSettings.nameAccentText': 'Texto resaltado',
+  'lumen.adminSettings.nameAccentTextHelp':
+    'Parte del nombre visible que se mostrará en el color de acento.',
+  'lumen.adminSettings.nameColor': 'Color del nombre',
+  'lumen.adminSettings.nameColorHelp':
+    'Introduce un código hexadecimal de seis dígitos o déjalo en blanco para usar el color predeterminado.',
+  'lumen.adminSettings.nameSize': 'Tamaño del nombre',
+  'lumen.adminSettings.nameStyleDefault': 'Predeterminado',
+  'lumen.adminSettings.nameStyleReset': 'Restablecer el estilo del nombre',
+  'lumen.adminSettings.nameWeight': 'Grosor del nombre',
+  'lumen.adminSettings.nameWeightBold': 'Negrita',
+  'lumen.adminSettings.nameWeightRegular': 'Normal',
+  'lumen.adminSettings.nameWeightSemibold': 'Seminegrita',
+  'lumen.adminSettings.nativeBranding': 'Imagen de marca de la interfaz nativa',
+  'lumen.adminSettings.nativeBrandingCustom': 'Usar imágenes distintas',
+  'lumen.adminSettings.nativeBrandingDefault': 'Imagen de marca oficial',
+  'lumen.adminSettings.nativeBrandingHelp':
+    'Aplica la imagen de marca a la barra lateral de la interfaz nativa, a la página de inicio de sesión y a la pestaña del navegador. La opción de compartir la imagen de marca utiliza las imágenes que se han subido a este servidor desde Lumen.',
+  'lumen.adminSettings.nativeBrandingIcon': 'Icono de la interfaz nativa',
+  'lumen.adminSettings.nativeBrandingLogo': 'Logotipo de la interfaz nativa',
+  'lumen.adminSettings.nativeBrandingMode':
+    'Origen de la imagen de marca de la interfaz nativa',
+  'lumen.adminSettings.nativeBrandingResetImage': 'Restablecer imagen',
+  'lumen.adminSettings.nativeBrandingShared':
+    'Compartir la imagen de marca de Lumen',
+  'lumen.adminSettings.uploadNativeIcon': 'Subir icono de la interfaz nativa',
+  'lumen.adminSettings.uploadNativeLogo':
+    'Subir logotipo de la interfaz nativa',
+  'lumen.librarySources.address': 'URL del servidor',
+  'lumen.librarySources.apiKey': 'Credencial de la API',
+  'lumen.librarySources.category': 'Categoría',
+  'lumen.librarySources.empty': 'No hay títulos que coincidan con la búsqueda.',
+  'lumen.librarySources.libraryId': 'ID de la biblioteca',
+  'lumen.librarySources.manage': 'Gestionar fuentes',
+  'lumen.librarySources.modern': 'Emulación moderna',
+  'lumen.librarySources.name': 'Nombre de la biblioteca',
+  'lumen.librarySources.noSources':
+    'No hay bibliotecas conectadas disponibles.',
+  'lumen.librarySources.path': 'Ruta de la carpeta',
+  'lumen.librarySources.provider': 'Proveedor',
+  'lumen.librarySources.remove': 'Eliminar fuente de biblioteca',
+  'lumen.librarySources.retro': 'Emulación retro',
+  'lumen.librarySources.savedCredential': 'Credencial guardada',
+  'lumen.librarySources.saveError':
+    'No se ha podido guardar la fuente de biblioteca. Revisa su configuración.',
+  'lumen.librarySources.search': 'Buscar en la biblioteca conectada',
+  'lumen.librarySources.source': 'Origen de la biblioteca',
+  'lumen.librarySources.title': 'Bibliotecas conectadas',
+  'lumen.myBooks.allFormats': 'Todos los formatos',
+  'lumen.myBooks.catalogDetails': 'Detalles de SeerrNG',
+  'lumen.myBooks.connect': 'Conectar Audiobookshelf',
+  'lumen.myBooks.connectionError':
+    'No se ha podido actualizar la conexión con Audiobookshelf.',
+  'lumen.myBooks.declined': 'Audiobookshelf ha rechazado el inicio de sesión.',
+  'lumen.myBooks.disconnect': 'Desconectar Audiobookshelf',
+  'lumen.myBooks.empty':
+    'Ningún libro de esta página coincide con tus filtros.',
+  'lumen.myBooks.format': 'Formato',
+  'lumen.myBooks.library': 'Biblioteca de libros',
+  'lumen.myBooks.noLibraries':
+    'Tu cuenta de Audiobookshelf no tiene acceso a ninguna biblioteca de libros.',
+  'lumen.myBooks.openTitle': 'Abrir {title} en Audiobookshelf',
+  'lumen.myBooks.search': 'Buscar en Mis libros',
+  'lumen.myBooks.signInHelp':
+    'Conecta tu propia cuenta de Audiobookshelf para explorar los libros a los que tienes acceso.',
+  'lumen.myBooks.title': 'Mis libros',
+  'lumen.myBooks.unconfigured':
+    'Pide a un administrador que configure Audiobookshelf en Ajustes.',
+  'lumen.myBooks.untitled': 'Libro sin título',
+  'lumen.nav.browseGames': 'Explorar juegos',
+  'lumen.nav.browseMusic': 'Explorar música',
+  'lumen.nav.discoverCategories': 'Descubrir categorías',
+  'lumen.search.audiobooks': 'Audiolibros',
+  'lumen.search.books': 'Libros',
 } as const;

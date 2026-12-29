@@ -122,6 +122,14 @@ describe('request status routes behind the OpenAPI validator', () => {
     assert.strictEqual(response.body.watchAheadEpisodeCount, 3);
   });
 
+  it('accepts adult requests through the POST /request contract', async () => {
+    const response = await request(createValidatedApp())
+      .post('/api/v1/request')
+      .send({ mediaType: 'adult', mediaId: 317 });
+
+    assert.strictEqual(response.status, 201, JSON.stringify(response.body));
+  });
+
   it('rejects per-request Episode Queue settings on updates', async () => {
     const response = await request(createValidatedApp())
       .put('/api/v1/request/31')

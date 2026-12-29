@@ -31,7 +31,7 @@ for (const { locale, id, values, expected } of [
     expected: 'Play on Jellyfin',
   },
 ] as const) {
-  test(`${locale} outdated ${id} safely uses the current source contract`, async () => {
+  test(`${locale} retranslated ${id} satisfies the current source contract`, async () => {
     const messages = await loadLocaleMessages(locale);
     const intl = createIntl(
       {
@@ -43,8 +43,11 @@ for (const { locale, id, values, expected } of [
       },
       createIntlCache()
     );
-    assert.equal(intl.formatMessage({ id }, values), expected);
-    assert.equal(getCatalogMessageLanguage(messages, id, locale), 'en');
+    const translated = intl.formatMessage({ id }, values);
+    assert.notEqual(translated, expected);
+    for (const value of Object.values(values))
+      assert.ok(translated.includes(String(value)));
+    assert.equal(getCatalogMessageLanguage(messages, id, locale), locale);
   });
 }
 

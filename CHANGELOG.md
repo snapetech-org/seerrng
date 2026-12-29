@@ -1,5 +1,64 @@
 # Changelog
 
+## Unreleased
+
+### User-facing changes
+
+#### Fixed
+
+- **Metadata:** Movie details now use TMDB’s English overview when the selected language has no TMDB overview, before falling back to supplemental provider descriptions. Source: upstream [Seerr PR #928](https://github.com/seerr-team/seerr/pull/928), contributed by [@gauthier-th](https://github.com/gauthier-th). SeerrNG independently adapted this behavior, without implying direct contribution to or endorsement of SeerrNG.
+- **Downloads:** Detail and request views keep polling while SeerrNG reports that media is processing, including when someone opens a page after its provider queue item has disappeared. This extends download polling independently adapted from upstream Seerr by [@fallenbagel](https://github.com/fallenbagel) in [commit `debd54d7d`](https://github.com/seerr-team/seerr/commit/debd54d7df34283e079075c895b2fb05ea6b1466).
+- **Settings:** Startup now stops when an existing `settings.json` is empty, preserving it for recovery instead of replacing it with defaults. Source: open upstream [Seerr PR #3796](https://github.com/seerr-team/seerr/pull/3796), contributed to upstream Seerr by [@fallenbagel](https://github.com/fallenbagel) in response to [issue #3768](https://github.com/seerr-team/seerr/issues/3768), reported by [@aukesj](https://github.com/aukesj). SeerrNG independently adapted the empty-file guard while retaining its private settings-file protections. The upstream PR remains open and unmerged.
+
+## [3.72.81](https://github.com/snapetech-org/seerrng/compare/v3.72.77..v3.72.81) - 2026-12-28
+
+### User-facing changes
+
+#### Added
+
+- **Localization:** The interface is now translated far more completely in 40 languages, and Basque, Slovak and Slovenian can be selected. New translations are machine-drafted and not yet reviewed by native speakers.
+
+#### Changed
+
+- **Documentation:** Source: upstream [Seerr PR #3166](https://github.com/seerr-team/seerr/pull/3166), contributed by [@TheReaperJay](https://github.com/TheReaperJay). SeerrNG independently adapted part of the Discover-filter idea, without implying direct contribution to or endorsement of SeerrNG. Original-language and country exclusions remain deferred and unavailable.
+  - **Action required:** clarified
+- **Documentation:** The retirement guide now records upstream-only proposals by [@mmenanno](https://github.com/mmenanno) ([Seerr PR #1884](https://github.com/seerr-team/seerr/pull/1884)) and [@Crow-Control](https://github.com/Crow-Control) ([Seerr PR #3109](https://github.com/seerr-team/seerr/pull/3109)); neither is presented as shipped by SeerrNG. It also credits [@electather](https://github.com/electather) for upstream [Seerr PR #2700](https://github.com/seerr-team/seerr/pull/2700) and records SeerrNG’s independent API-contract adaptation and verification in [PR #429](https://github.com/snapetech-org/seerrng/pull/429). The guide compares translation completeness and documents moving movie and series requests back to Seerr.
+
+#### Fixed
+
+- **Playback:** Completed counts now match the request filter, and equal dates sort consistently across pages. Playback skips unnecessary quality lookups, rejects ambiguous or oversized selections, and stays disabled after clearing tracks. Visual Lab filters work when browser storage is blocked.
+- **Books:** BookOrbit request reconciliation now reuses its authenticated session across open book requests, and dispatch preserves the linked ebook and audiobook destinations.
+- **Episode Queue:** Episode Queue no longer downloads an episode again after its file is deleted in Sonarr. An explicit new request makes the episode eligible again.
+- **Episode Queue:** Sonarr v3/v4 deletion history is scoped to the matching show and retains the bounded history page, so older deletions are not lost before request-time filtering.
+- **Reliability:** Provider cache snapshots now skip disk writes when their saved entries have not changed, reducing unnecessary storage writes.
+- **Requests:** Available notifications now open the current Requests page, and the request API accepts adult media types.
+- **Music:** Spotify playlist imports now recognize tracks in both current and legacy playlist item responses.
+- **Music:** Music search and suggestions now include albums and artists when DroppedNeedle is the only configured music service. Contribution by [@Aerya](https://github.com/Aerya), [SeerrNG PR #868](https://github.com/snapetech-org/seerrng/pull/868).
+- **Release Pipeline:** macOS x64 and ARM64 release builds now use a 4 GiB Node.js heap so Next.js can finish production builds.
+- **Requests:** Music requests and album availability are more reliable during library updates. Movie requests handle simultaneous submissions more consistently.
+
+#### Security
+
+- **Bookshelf:** Bookshelf migration now rejects root and traversal paths instead of normalizing them into an unintended library location.
+- **Security:** Updated `ua-parser-js` to 2.0.11, fixing a regular-expression denial-of-service issue in device and in-app browser detection.
+
+- **Release Pipeline:** Windows release archives now retain the complete payload; the Chocolatey upload limit is checked against the `.nupkg`.
+
+### 🐛 Bug Fixes
+- *(release)* Raise macOS ARM64 build heap - ([f58f322](https://github.com/snapetech-org/seerrng/commit/f58f32289141242333e89621eb3f4e8d30db710b))
+
+## [3.72.80](https://github.com/snapetech-org/seerrng/compare/v3.72.77..v3.72.80) - 2026-12-28 (not shipped)
+
+This release candidate was not published. Its draft had no downloadable assets because the macOS x64 production build exceeded Node.js' default heap. The corrected release is v3.72.81.
+
+## [3.72.79](https://github.com/snapetech-org/seerrng/compare/v3.72.78..v3.72.79) - 2026-12-28 (not shipped)
+
+This release candidate was not published. Its draft had no downloadable assets because a stale size check rejected the complete Windows ZIPs, although the ZIPs are downloaded separately by Chocolatey and are not embedded in its package. The corrected release is v3.72.81.
+
+## [3.72.78](https://github.com/snapetech-org/seerrng/compare/v3.72.77..v3.72.78) - 2026-12-28 (not shipped)
+
+This release candidate was not published. Its draft had no downloadable assets because the macOS ARM64 build exceeded Node.js' default heap. The corrected release is v3.72.81.
+
 ## [3.72.77](https://github.com/snapetech-org/seerrng/compare/v3.72.76..v3.72.77) - 2026-12-24
 
 ### User-facing changes
@@ -138,7 +197,6 @@
   - **Action required:** Re-enter the Audiobookshelf API key if you change its server address.
 - **Containers:** SeerrNG and standalone Lumen now use Debian-based runtime images on AMD64 and ARM64 to remove the affected BusyBox packages. Both continue to run as unprivileged users.
 
-
 ### 🧪 Testing
 - *(ios)* Remove duplicate keyboard-focus helper declaration that blocked the iOS UI test target.
 
@@ -202,7 +260,6 @@ The release build found a duplicate helper declaration in the iOS UI tests. All 
 ### ⚙️ Miscellaneous Tasks
 - *(i18n)* Refresh API source line manifest - ([fa74ca2](https://github.com/snapetech-org/seerrng/commit/fa74ca26804c3c87f738208373579309a6eae53e))
 - *(i18n)* Refresh API message source manifest - ([16fb9c1](https://github.com/snapetech-org/seerrng/commit/16fb9c1b05ae35920e74fb0a01dba67707c6aba2))
-
 
 ## New Contributors ❤️
 * @ai-app-factory-agent[bot] made their first contribution
@@ -641,7 +698,7 @@ This tag was held after release build validation failed. Its fixes are included 
 - *(books)* Make Chaptarr request dispatch retry-safe - ([8592099](https://github.com/snapetech-org/seerrng/commit/859209974efed3cebdf383e57f2523a2883102a9))
 - *(requests)* Prevent 4K dispatch through HD quality profiles - ([e97580c](https://github.com/snapetech-org/seerrng/commit/e97580c0dd39fc4004e65ee5a49059cd106db5f8))
 
-## [3.72.48](https://github.com///compare/v3.72.47..v3.72.48) - 2026-12-04
+## [3.72.48](https://github.com/snapetech-org/seerrng/compare/v3.72.47..v3.72.48) - 2026-12-04
 
 ### User-facing changes
 
@@ -675,144 +732,144 @@ This tag was held after release build validation failed. Its fixes are included 
 - **Security:** Updated DOMPurify to 3.5.1, which includes the fix for CVE-2026-144292 and additional HTML sanitization hardening.
 
 ### 🛡️ Security
-- *(security)* Update DOMPurify to 3.5.1 - ([a535273](https://github.com///commit/a535273721692f66f8787039e3a08f71f250e69c))
+- *(security)* Update DOMPurify to 3.5.1 - ([a535273](https://github.com/snapetech-org/seerrng/commit/a535273721692f66f8787039e3a08f71f250e69c))
 
 ### 🚀 Features
-- *(discover)* Book trending from hardcover - ([2f2d3af](https://github.com///commit/2f2d3af1a06f8adbc2f6a2ce789cbb3dfeb26586))
-- *(lumen)* French and Arabic wording for the Hardcover token setting - ([3ee5251](https://github.com///commit/3ee525125b278f5a4460a0414f8c862d6b478a50))
-- *(lumen)* Hardcover token setting; recent searches under the search bar - ([6d5df24](https://github.com///commit/6d5df24dfdf32a61dd1347efc9f9c5b73c2c18c2))
-- *(lumen)* Preview as the real member, settings search on every admin page, no dead-end sections - ([f614a46](https://github.com///commit/f614a461db8a7062f5da367f30e7508499c94ad9))
-- *(lumen)* Settings deep links, decluttered pages and setup checklist - ([d1630e1](https://github.com///commit/d1630e14d1f61c243ec0f02a88fcdbd07eca07fa))
-- *(lumen)* Settings overhaul steps 3 to 5 - ([00a1c34](https://github.com///commit/00a1c34f41a80bd9f063c1ecd00d2271fbb155ad))
-- *(lumen)* Settings overhaul steps 1 and 2 - ([06afff9](https://github.com///commit/06afff9324fb783f3f6ee0a753ced76cf33ca6e4))
-- *(lumen)* Member wording in English, French and Arabic - ([0de1537](https://github.com///commit/0de15373c5fb98b85b178aa291fd384b701e27bb))
-- *(lumen)* A way back from a member's one-tap request - ([4c79035](https://github.com///commit/4c79035733baf864ab11e0934faebecf849d8c36))
-- *(lumen)* Pull a bottom sheet down to close it - ([1c165ca](https://github.com///commit/1c165ca3ad74cb6079523d125f9ce9ebb783a46e))
-- *(menus)* Cheap checks for book recommendations and collector picks - ([4a8236b](https://github.com///commit/4a8236b6dee69df22e9ec7d475416491cd53e418))
-- *(settings)* Server-enforced profile age ratings and request types - ([777a1e0](https://github.com///commit/777a1e0b38d1086c12266937329b5bdf5d5c791e))
-- *(settings)* Member experience profiles API and classic settings banner - ([20e70eb](https://github.com///commit/20e70ebb98bea8cb6eea8aa9719d08de2c62cd9a))
+- *(discover)* Book trending from hardcover - ([2f2d3af](https://github.com/snapetech-org/seerrng/commit/2f2d3af1a06f8adbc2f6a2ce789cbb3dfeb26586))
+- *(lumen)* French and Arabic wording for the Hardcover token setting - ([3ee5251](https://github.com/snapetech-org/seerrng/commit/3ee525125b278f5a4460a0414f8c862d6b478a50))
+- *(lumen)* Hardcover token setting; recent searches under the search bar - ([6d5df24](https://github.com/snapetech-org/seerrng/commit/6d5df24dfdf32a61dd1347efc9f9c5b73c2c18c2))
+- *(lumen)* Preview as the real member, settings search on every admin page, no dead-end sections - ([f614a46](https://github.com/snapetech-org/seerrng/commit/f614a461db8a7062f5da367f30e7508499c94ad9))
+- *(lumen)* Settings deep links, decluttered pages and setup checklist - ([d1630e1](https://github.com/snapetech-org/seerrng/commit/d1630e14d1f61c243ec0f02a88fcdbd07eca07fa))
+- *(lumen)* Settings overhaul steps 3 to 5 - ([00a1c34](https://github.com/snapetech-org/seerrng/commit/00a1c34f41a80bd9f063c1ecd00d2271fbb155ad))
+- *(lumen)* Settings overhaul steps 1 and 2 - ([06afff9](https://github.com/snapetech-org/seerrng/commit/06afff9324fb783f3f6ee0a753ced76cf33ca6e4))
+- *(lumen)* Member wording in English, French and Arabic - ([0de1537](https://github.com/snapetech-org/seerrng/commit/0de15373c5fb98b85b178aa291fd384b701e27bb))
+- *(lumen)* A way back from a member's one-tap request - ([4c79035](https://github.com/snapetech-org/seerrng/commit/4c79035733baf864ab11e0934faebecf849d8c36))
+- *(lumen)* Pull a bottom sheet down to close it - ([1c165ca](https://github.com/snapetech-org/seerrng/commit/1c165ca3ad74cb6079523d125f9ce9ebb783a46e))
+- *(menus)* Cheap checks for book recommendations and collector picks - ([4a8236b](https://github.com/snapetech-org/seerrng/commit/4a8236b6dee69df22e9ec7d475416491cd53e418))
+- *(settings)* Server-enforced profile age ratings and request types - ([777a1e0](https://github.com/snapetech-org/seerrng/commit/777a1e0b38d1086c12266937329b5bdf5d5c791e))
+- *(settings)* Member experience profiles API and classic settings banner - ([20e70eb](https://github.com/snapetech-org/seerrng/commit/20e70ebb98bea8cb6eea8aa9719d08de2c62cd9a))
 
 ### 🐛 Bug Fixes
-- *(api)* Require settings revision after administrator authorization - ([2b9aabd](https://github.com///commit/2b9aabd0cea7be5a7192ad01eb35e7302c8857ba))
-- *(books)* Keep foreign-language titles off book rows, audio rows in the viewer's language - ([402c21c](https://github.com///commit/402c21c01d81bd956f73f98a3011d8461784ab5e))
-- *(books)* Don't show an impossible early year for a modern book - ([c451d7c](https://github.com///commit/c451d7cd2a99d78cc4ebd86d68eb51f81bd7bfe4))
-- *(books)* Show book rows and searches in the viewer's languages - ([6cc41ba](https://github.com///commit/6cc41ba48b28ee056004c514a3e09cf20604e6f9))
-- *(books)* Make member book requests work from author and series pages - ([2312cc1](https://github.com///commit/2312cc16f6a3f12b883c4d3675da3d23c52b05fb))
-- *(ci)* Route Apple JIT retries through approved group - ([337b240](https://github.com///commit/337b240c5393531f37b4766cb91e822977beb278))
-- *(deps)* Resolve patched DOMPurify in frozen installs - ([4477f52](https://github.com///commit/4477f5216d847f6d21b81b7470fee0d2dd5844df))
-- *(deps)* Bump dompurify from 3.4.17 to 3.4.18 - ([083d5b8](https://github.com///commit/083d5b81c48095dd2c27066d5e04ce5c41d998aa))
-- *(discover)* Deduplicate only eligible editions and refresh API inventory - ([eb407d9](https://github.com///commit/eb407d9c3e2f2f442346857d0fa780c54e9ab262))
-- *(discover)* Isolate Hardcover credentials and verify audiobook editions - ([ff51b3e](https://github.com///commit/ff51b3e8cd099302754098c569dbbe611cc5285c))
-- *(discover)* No more than two books from one series near the top of Trending - ([90982a3](https://github.com///commit/90982a32d4a82f8492c97095e0c171924a9ccf03))
-- *(discover)* Review fixes for hardcover trending - ([8d11bca](https://github.com///commit/8d11bcafc33842bf4e8248159dff52022ea404f1))
-- *(discover)* Book rows answer fast and keep their last good page - ([19c4ead](https://github.com///commit/19c4ead2705c7c57420b6563c7a4fb8db2dc9f66))
-- *(discover)* Stop the comics menu check from using up the catalogue budget - ([d8fd5d0](https://github.com///commit/d8fd5d0f3deccb2dc5935024e50f6780ae54cc5c))
-- *(discovery)* Accept Trakt issuer and finish classic account links - ([21c99f5](https://github.com///commit/21c99f567f449b9622ab5e675c337edbf124ca41))
-- *(library)* Open a shared Plex server's library with the member's server token - ([9ec98aa](https://github.com///commit/9ec98aaa9628b9a98b264871357b5a5708420f49))
-- *(lumen)* Keep member previews read-only and preserve profile revisions - ([597e127](https://github.com///commit/597e12756c1ce84948d97f98f669ebdbe429f9e5))
-- *(lumen)* Keep sign-in routing inside the server build - ([8f32c12](https://github.com///commit/8f32c120984c756f765dbfc58590239f0ecb53b8))
-- *(lumen)* Isolate settings history and preserve sign-in continuation - ([821ff1d](https://github.com///commit/821ff1d4ea624f780247ba880f58606af471f778))
-- *(lumen)* Refresh runtime security packages and API message inventory - ([d56fc9a](https://github.com///commit/d56fc9a1076610ceea085c009da36f497e792bc9))
-- *(lumen)* Render the drawer settings search only while the drawer is open - ([9cc8d18](https://github.com///commit/9cc8d183863f9e6ca27f25e7a57f93edf6e974e0))
-- *(lumen)* Settings search sits in the Sections drawer on phones and small tablets - ([1ed2080](https://github.com///commit/1ed2080f475372b7d10d0670b4e7462eebe18bdf))
-- *(lumen)* Translate profile refusals and keep edits when the screen crosses the phone width - ([f6a79f1](https://github.com///commit/f6a79f13d73f4e4cc0d2bc4644dedceab21d06f3))
-- *(lumen)* Keep phone folds tight in Administration and draw bulk tools only when open - ([96a4dee](https://github.com///commit/96a4dee1e103b26ab1e4c670da3aaa3352695754))
-- *(lumen)* Show the phone Customise panel once in the person panel - ([237e011](https://github.com///commit/237e0110e74a5b3003ebaa2b905fb77b8883d87b))
-- *(lumen)* Send only their own fields from the AI provider forms - ([a8be141](https://github.com///commit/a8be141e48b55b6dc3bd6d96c38c3d5d096ed32b))
-- *(lumen)* Member experience keeps the admin-only page; reset confirm keeps Keep it - ([e5f82c7](https://github.com///commit/e5f82c7872c5767f777f1070664cb6592b599f36))
-- *(lumen)* Keep signed-out visitors in Lumen when non-admins are locked to it - ([e882565](https://github.com///commit/e882565e432c11779c1a498bb6bdfb33646deac5))
-- *(lumen)* Music pages keep their header for members without access; search error again - ([01e824d](https://github.com///commit/01e824d53b21894c44fa8da32d4b04d25792365a))
-- *(lumen)* Requester bookmarks open Everyone for request viewers; tests follow member changes - ([94dbb00](https://github.com///commit/94dbb00500428426a2513cfe86e6c656165ba7eb))
-- *(lumen)* Round 4 member fixes - ([526b48d](https://github.com///commit/526b48d629df7694d58bc263b58ccc1d4c40ba82))
-- *(lumen)* No music top result without music access; history filter order - ([51dcd95](https://github.com///commit/51dcd9537f1044aa4d85008bf29bd9004637bcc7))
-- *(lumen)* No empty Ratings button or dead Watchlist button - ([3659a2d](https://github.com///commit/3659a2d2a7d734fa91d55feaa897c3fa857d1411))
-- *(lumen)* Music leaves the menus for accounts without music access - ([c4d4242](https://github.com///commit/c4d4242ed8f7e36dc53e5431fc51db58b90dc724))
-- *(lumen)* The better Top result wins, a title with its author leads - ([cec0a4a](https://github.com///commit/cec0a4a828fb91dc01f3c25e0a0ad63deff5c8ae))
-- *(lumen)* Series requests get the movie confirm, entire series means no Specials - ([3da2514](https://github.com///commit/3da2514de40631c230c84f898386e088c9a2ecbe))
-- *(lumen)* Request history says what happened - ([e2e5109](https://github.com///commit/e2e510955ae500abac83da05dffbb01db8ebd493))
-- *(lumen)* No download buttons the server can't serve - ([b3eafe5](https://github.com///commit/b3eafe5e04690194ad25e2758d1a9fd4065f98d8))
-- *(lumen)* Bulk narrator choice only when there is a choice, counts that match - ([3961565](https://github.com///commit/396156548a93c6fc8a3dfffe25fdcbc6c46a88d8))
-- *(lumen)* The avatar link to the You page says "You" - ([1ab82bd](https://github.com///commit/1ab82bd869898ddad292c6ac0ebc99ec7a63d84e))
-- *(lumen)* Show a modern book's editions' year, not an impossible one - ([79a9e78](https://github.com///commit/79a9e78782186d48a0de0f7922acce3beb54bace))
-- *(lumen)* No music app links or song lookups without music access - ([5a1a9ca](https://github.com///commit/5a1a9ca8225dd451346e67a0c191fbcc5803eda5))
-- *(lumen)* Member wording on pages a member can open by URL - ([f998136](https://github.com///commit/f99813600b1a92b3982612cb579c479c06399e98))
-- *(lumen)* Plain request status wording for members - ([9ccdffb](https://github.com///commit/9ccdffbccd46151db45c2f9775e2b3b75ae81590))
-- *(lumen)* Lead a name search with that author's books or band's music - ([e888453](https://github.com///commit/e8884538f3c8e3d1634f86c66a67f8333bd3f2d1))
-- *(lumen)* Send spaces as %20 so multi-word searches stream - ([f53fcd4](https://github.com///commit/f53fcd46ebca0348031d7163e32a7d4d0cd953f4))
-- *(lumen)* Offer book downloads only once that format is here - ([216ea25](https://github.com///commit/216ea25066554e50f3481019151bdad8af172a60))
-- *(lumen)* One request per double tap, and the menu checks admins skip - ([0e9a143](https://github.com///commit/0e9a143eef3309e00efbdb75e882f8b1e4b5c6dd))
-- *(lumen)* Bulk book requests that work for members, and Retry instead of duplicates - ([371cd97](https://github.com///commit/371cd9705d6180262830a33b0afb15297183c5ca))
-- *(lumen)* Ask the comics status endpoint for the menus - ([9f68fd1](https://github.com///commit/9f68fd1b9351fe29b1cb102650c10614803d80c0))
-- *(lumen)* Plain request row wording for members - ([66389b3](https://github.com///commit/66389b3cb56ba4479bb4aa323ee71f7aa79ca3bc))
-- *(lumen)* Request folders on the account page only for request managers - ([53f3b1f](https://github.com///commit/53f3b1fbc7a803d04f065ff0fbd423d59103688e))
-- *(lumen)* Hide music requests from members without music access - ([12945a0](https://github.com///commit/12945a081a16bca0eacbdcc22a808a5f4a075ce5))
-- *(lumen)* Per-kind request permissions open following, Swipe and book picks - ([19ccd39](https://github.com///commit/19ccd3902ed9f1feffaed637c86dc5e35f6c5522))
-- *(lumen)* Call the phone tab You, as on desktop - ([3c96138](https://github.com///commit/3c961381aa18fbbe9f72c9e577310162b65cdacb))
-- *(lumen)* Plain pages for members instead of admin links - ([1405574](https://github.com///commit/140557497c2c5df5428ac3cf1f8f6b9b78625ebc))
-- *(lumen)* Open Requests on your own requests - ([5485f38](https://github.com///commit/5485f38a6703c0af1936127c46cb372f5614d63f))
-- *(member)* Round 4 member fixes - ([c260a3e](https://github.com///commit/c260a3ef5fa31ce12100f2b03b7c6b8ec86ccc77))
-- *(music)* Show covers and artist photos to every signed-in account - ([42e8c74](https://github.com///commit/42e8c74bc1480246ef39d4cb11c95cb53695ca35))
-- *(permissions)* Let per-type request permissions follow and swipe - ([4e727fa](https://github.com///commit/4e727fabdc6ccf6c750ffd556649dbc6236ccd6d))
-- *(release)* Announce when recovery skipped Discord - ([ba4eceb](https://github.com///commit/ba4eceb7e52f6b96741ec4a366e7ce659e5ffd8f))
-- *(release)* Capture dispatched package run IDs - ([23e39cf](https://github.com///commit/23e39cf6a1160c99877a0f11b0bc29137aa3113a))
-- *(request)* Leave where a request was sent out of members' responses - ([1546cf3](https://github.com///commit/1546cf3463fe3ac99415af6796cfe1b39f4b839b))
-- *(request)* Offer request downloads only where the server can hand out files - ([06086a0](https://github.com///commit/06086a03861b838cac5d730592f97721b0cb870b))
-- *(request-status)* Review fixes for request status, book languages and music access - ([7dbdc9d](https://github.com///commit/7dbdc9d7675350e4efea0236ffba27835f4b4a71))
-- *(request-status)* Plain words for members while a request waits to be sent - ([004a722](https://github.com///commit/004a722d98791327b29ff1e2a93a9c2c453af7a0))
-- *(request-status)* No false "Failed" step while an import retries - ([533b610](https://github.com///commit/533b6108829bd8891ec402919ac5d2edb1923c26))
-- *(requests)* Keep service names from members, call a 0% download queued - ([1a76fdd](https://github.com///commit/1a76fdd3d9dcfe1770276f5a943b99e50b3bc3b6))
-- *(requests)* Plain status wording for people who only asked - ([c93ebbc](https://github.com///commit/c93ebbc37298657b6051e94352ea2b22bc86cb95))
-- *(requests)* Keep everyone's calendar and request downloads to managers - ([9bcec56](https://github.com///commit/9bcec56ff8f2dc7f77280602e47aed17b8a5ee5b))
-- *(requests)* Keep bulk failure reasons in the API message catalog - ([8f9f5aa](https://github.com///commit/8f9f5aa14ac64aefba532536ec97eb4fbea455d9))
-- *(search)* Report grace-period cutoffs instead of a 5s timeout - ([3ae6f7f](https://github.com///commit/3ae6f7fb012827a2074e350dc2f1b48e2982fde2))
-- *(search)* The right Top result for exact titles, title plus author, and music access - ([1680064](https://github.com///commit/1680064c62586743c0cd2c8d632cd036c05f9314))
-- *(search)* Lead with the author or band a name query names - ([2bad514](https://github.com///commit/2bad514b32e18897632f1e3703b8bf041257cc19))
-- *(settings)* Let the books metadata endpoint save the hardcover token alone - ([08349a9](https://github.com///commit/08349a9eb7d2c82bb18ed9889f1d9a90a6803f0d))
-- *(validation)* Recognize book subject matching alongside edition titles - ([7ce7696](https://github.com///commit/7ce7696ef18a79035bd34ec7792382cd3add3ccc))
-- *(watchlist)* Treat a failed-request retry as a duplicate in auto requests - ([b1a5467](https://github.com///commit/b1a546715240a92e091445d8e90e27c351363acb))
-- Enforce current member profiles across recordings and request delivery - ([a14dfaa](https://github.com///commit/a14dfaae3bdb80ae2d2ca4608f40fcc8e8084848))
-- Scope member artwork, request history and book retries - ([e2f37bc](https://github.com///commit/e2f37bcacacb4861f34dfc3e45e7ff0b1aa66ea9))
+- *(api)* Require settings revision after administrator authorization - ([2b9aabd](https://github.com/snapetech-org/seerrng/commit/2b9aabd0cea7be5a7192ad01eb35e7302c8857ba))
+- *(books)* Keep foreign-language titles off book rows, audio rows in the viewer's language - ([402c21c](https://github.com/snapetech-org/seerrng/commit/402c21c01d81bd956f73f98a3011d8461784ab5e))
+- *(books)* Don't show an impossible early year for a modern book - ([c451d7c](https://github.com/snapetech-org/seerrng/commit/c451d7cd2a99d78cc4ebd86d68eb51f81bd7bfe4))
+- *(books)* Show book rows and searches in the viewer's languages - ([6cc41ba](https://github.com/snapetech-org/seerrng/commit/6cc41ba48b28ee056004c514a3e09cf20604e6f9))
+- *(books)* Make member book requests work from author and series pages - ([2312cc1](https://github.com/snapetech-org/seerrng/commit/2312cc16f6a3f12b883c4d3675da3d23c52b05fb))
+- *(ci)* Route Apple JIT retries through approved group - ([337b240](https://github.com/snapetech-org/seerrng/commit/337b240c5393531f37b4766cb91e822977beb278))
+- *(deps)* Resolve patched DOMPurify in frozen installs - ([4477f52](https://github.com/snapetech-org/seerrng/commit/4477f5216d847f6d21b81b7470fee0d2dd5844df))
+- *(deps)* Bump dompurify from 3.4.17 to 3.4.18 - ([083d5b8](https://github.com/snapetech-org/seerrng/commit/083d5b81c48095dd2c27066d5e04ce5c41d998aa))
+- *(discover)* Deduplicate only eligible editions and refresh API inventory - ([eb407d9](https://github.com/snapetech-org/seerrng/commit/eb407d9c3e2f2f442346857d0fa780c54e9ab262))
+- *(discover)* Isolate Hardcover credentials and verify audiobook editions - ([ff51b3e](https://github.com/snapetech-org/seerrng/commit/ff51b3e8cd099302754098c569dbbe611cc5285c))
+- *(discover)* No more than two books from one series near the top of Trending - ([90982a3](https://github.com/snapetech-org/seerrng/commit/90982a32d4a82f8492c97095e0c171924a9ccf03))
+- *(discover)* Review fixes for hardcover trending - ([8d11bca](https://github.com/snapetech-org/seerrng/commit/8d11bcafc33842bf4e8248159dff52022ea404f1))
+- *(discover)* Book rows answer fast and keep their last good page - ([19c4ead](https://github.com/snapetech-org/seerrng/commit/19c4ead2705c7c57420b6563c7a4fb8db2dc9f66))
+- *(discover)* Stop the comics menu check from using up the catalogue budget - ([d8fd5d0](https://github.com/snapetech-org/seerrng/commit/d8fd5d0f3deccb2dc5935024e50f6780ae54cc5c))
+- *(discovery)* Accept Trakt issuer and finish classic account links - ([21c99f5](https://github.com/snapetech-org/seerrng/commit/21c99f567f449b9622ab5e675c337edbf124ca41))
+- *(library)* Open a shared Plex server's library with the member's server token - ([9ec98aa](https://github.com/snapetech-org/seerrng/commit/9ec98aaa9628b9a98b264871357b5a5708420f49))
+- *(lumen)* Keep member previews read-only and preserve profile revisions - ([597e127](https://github.com/snapetech-org/seerrng/commit/597e12756c1ce84948d97f98f669ebdbe429f9e5))
+- *(lumen)* Keep sign-in routing inside the server build - ([8f32c12](https://github.com/snapetech-org/seerrng/commit/8f32c120984c756f765dbfc58590239f0ecb53b8))
+- *(lumen)* Isolate settings history and preserve sign-in continuation - ([821ff1d](https://github.com/snapetech-org/seerrng/commit/821ff1d4ea624f780247ba880f58606af471f778))
+- *(lumen)* Refresh runtime security packages and API message inventory - ([d56fc9a](https://github.com/snapetech-org/seerrng/commit/d56fc9a1076610ceea085c009da36f497e792bc9))
+- *(lumen)* Render the drawer settings search only while the drawer is open - ([9cc8d18](https://github.com/snapetech-org/seerrng/commit/9cc8d183863f9e6ca27f25e7a57f93edf6e974e0))
+- *(lumen)* Settings search sits in the Sections drawer on phones and small tablets - ([1ed2080](https://github.com/snapetech-org/seerrng/commit/1ed2080f475372b7d10d0670b4e7462eebe18bdf))
+- *(lumen)* Translate profile refusals and keep edits when the screen crosses the phone width - ([f6a79f1](https://github.com/snapetech-org/seerrng/commit/f6a79f13d73f4e4cc0d2bc4644dedceab21d06f3))
+- *(lumen)* Keep phone folds tight in Administration and draw bulk tools only when open - ([96a4dee](https://github.com/snapetech-org/seerrng/commit/96a4dee1e103b26ab1e4c670da3aaa3352695754))
+- *(lumen)* Show the phone Customise panel once in the person panel - ([237e011](https://github.com/snapetech-org/seerrng/commit/237e0110e74a5b3003ebaa2b905fb77b8883d87b))
+- *(lumen)* Send only their own fields from the AI provider forms - ([a8be141](https://github.com/snapetech-org/seerrng/commit/a8be141e48b55b6dc3bd6d96c38c3d5d096ed32b))
+- *(lumen)* Member experience keeps the admin-only page; reset confirm keeps Keep it - ([e5f82c7](https://github.com/snapetech-org/seerrng/commit/e5f82c7872c5767f777f1070664cb6592b599f36))
+- *(lumen)* Keep signed-out visitors in Lumen when non-admins are locked to it - ([e882565](https://github.com/snapetech-org/seerrng/commit/e882565e432c11779c1a498bb6bdfb33646deac5))
+- *(lumen)* Music pages keep their header for members without access; search error again - ([01e824d](https://github.com/snapetech-org/seerrng/commit/01e824d53b21894c44fa8da32d4b04d25792365a))
+- *(lumen)* Requester bookmarks open Everyone for request viewers; tests follow member changes - ([94dbb00](https://github.com/snapetech-org/seerrng/commit/94dbb00500428426a2513cfe86e6c656165ba7eb))
+- *(lumen)* Round 4 member fixes - ([526b48d](https://github.com/snapetech-org/seerrng/commit/526b48d629df7694d58bc263b58ccc1d4c40ba82))
+- *(lumen)* No music top result without music access; history filter order - ([51dcd95](https://github.com/snapetech-org/seerrng/commit/51dcd9537f1044aa4d85008bf29bd9004637bcc7))
+- *(lumen)* No empty Ratings button or dead Watchlist button - ([3659a2d](https://github.com/snapetech-org/seerrng/commit/3659a2d2a7d734fa91d55feaa897c3fa857d1411))
+- *(lumen)* Music leaves the menus for accounts without music access - ([c4d4242](https://github.com/snapetech-org/seerrng/commit/c4d4242ed8f7e36dc53e5431fc51db58b90dc724))
+- *(lumen)* The better Top result wins, a title with its author leads - ([cec0a4a](https://github.com/snapetech-org/seerrng/commit/cec0a4a828fb91dc01f3c25e0a0ad63deff5c8ae))
+- *(lumen)* Series requests get the movie confirm, entire series means no Specials - ([3da2514](https://github.com/snapetech-org/seerrng/commit/3da2514de40631c230c84f898386e088c9a2ecbe))
+- *(lumen)* Request history says what happened - ([e2e5109](https://github.com/snapetech-org/seerrng/commit/e2e510955ae500abac83da05dffbb01db8ebd493))
+- *(lumen)* No download buttons the server can't serve - ([b3eafe5](https://github.com/snapetech-org/seerrng/commit/b3eafe5e04690194ad25e2758d1a9fd4065f98d8))
+- *(lumen)* Bulk narrator choice only when there is a choice, counts that match - ([3961565](https://github.com/snapetech-org/seerrng/commit/396156548a93c6fc8a3dfffe25fdcbc6c46a88d8))
+- *(lumen)* The avatar link to the You page says "You" - ([1ab82bd](https://github.com/snapetech-org/seerrng/commit/1ab82bd869898ddad292c6ac0ebc99ec7a63d84e))
+- *(lumen)* Show a modern book's editions' year, not an impossible one - ([79a9e78](https://github.com/snapetech-org/seerrng/commit/79a9e78782186d48a0de0f7922acce3beb54bace))
+- *(lumen)* No music app links or song lookups without music access - ([5a1a9ca](https://github.com/snapetech-org/seerrng/commit/5a1a9ca8225dd451346e67a0c191fbcc5803eda5))
+- *(lumen)* Member wording on pages a member can open by URL - ([f998136](https://github.com/snapetech-org/seerrng/commit/f99813600b1a92b3982612cb579c479c06399e98))
+- *(lumen)* Plain request status wording for members - ([9ccdffb](https://github.com/snapetech-org/seerrng/commit/9ccdffbccd46151db45c2f9775e2b3b75ae81590))
+- *(lumen)* Lead a name search with that author's books or band's music - ([e888453](https://github.com/snapetech-org/seerrng/commit/e8884538f3c8e3d1634f86c66a67f8333bd3f2d1))
+- *(lumen)* Send spaces as %20 so multi-word searches stream - ([f53fcd4](https://github.com/snapetech-org/seerrng/commit/f53fcd46ebca0348031d7163e32a7d4d0cd953f4))
+- *(lumen)* Offer book downloads only once that format is here - ([216ea25](https://github.com/snapetech-org/seerrng/commit/216ea25066554e50f3481019151bdad8af172a60))
+- *(lumen)* One request per double tap, and the menu checks admins skip - ([0e9a143](https://github.com/snapetech-org/seerrng/commit/0e9a143eef3309e00efbdb75e882f8b1e4b5c6dd))
+- *(lumen)* Bulk book requests that work for members, and Retry instead of duplicates - ([371cd97](https://github.com/snapetech-org/seerrng/commit/371cd9705d6180262830a33b0afb15297183c5ca))
+- *(lumen)* Ask the comics status endpoint for the menus - ([9f68fd1](https://github.com/snapetech-org/seerrng/commit/9f68fd1b9351fe29b1cb102650c10614803d80c0))
+- *(lumen)* Plain request row wording for members - ([66389b3](https://github.com/snapetech-org/seerrng/commit/66389b3cb56ba4479bb4aa323ee71f7aa79ca3bc))
+- *(lumen)* Request folders on the account page only for request managers - ([53f3b1f](https://github.com/snapetech-org/seerrng/commit/53f3b1fbc7a803d04f065ff0fbd423d59103688e))
+- *(lumen)* Hide music requests from members without music access - ([12945a0](https://github.com/snapetech-org/seerrng/commit/12945a081a16bca0eacbdcc22a808a5f4a075ce5))
+- *(lumen)* Per-kind request permissions open following, Swipe and book picks - ([19ccd39](https://github.com/snapetech-org/seerrng/commit/19ccd3902ed9f1feffaed637c86dc5e35f6c5522))
+- *(lumen)* Call the phone tab You, as on desktop - ([3c96138](https://github.com/snapetech-org/seerrng/commit/3c961381aa18fbbe9f72c9e577310162b65cdacb))
+- *(lumen)* Plain pages for members instead of admin links - ([1405574](https://github.com/snapetech-org/seerrng/commit/140557497c2c5df5428ac3cf1f8f6b9b78625ebc))
+- *(lumen)* Open Requests on your own requests - ([5485f38](https://github.com/snapetech-org/seerrng/commit/5485f38a6703c0af1936127c46cb372f5614d63f))
+- *(member)* Round 4 member fixes - ([c260a3e](https://github.com/snapetech-org/seerrng/commit/c260a3ef5fa31ce12100f2b03b7c6b8ec86ccc77))
+- *(music)* Show covers and artist photos to every signed-in account - ([42e8c74](https://github.com/snapetech-org/seerrng/commit/42e8c74bc1480246ef39d4cb11c95cb53695ca35))
+- *(permissions)* Let per-type request permissions follow and swipe - ([4e727fa](https://github.com/snapetech-org/seerrng/commit/4e727fabdc6ccf6c750ffd556649dbc6236ccd6d))
+- *(release)* Announce when recovery skipped Discord - ([ba4eceb](https://github.com/snapetech-org/seerrng/commit/ba4eceb7e52f6b96741ec4a366e7ce659e5ffd8f))
+- *(release)* Capture dispatched package run IDs - ([23e39cf](https://github.com/snapetech-org/seerrng/commit/23e39cf6a1160c99877a0f11b0bc29137aa3113a))
+- *(request)* Leave where a request was sent out of members' responses - ([1546cf3](https://github.com/snapetech-org/seerrng/commit/1546cf3463fe3ac99415af6796cfe1b39f4b839b))
+- *(request)* Offer request downloads only where the server can hand out files - ([06086a0](https://github.com/snapetech-org/seerrng/commit/06086a03861b838cac5d730592f97721b0cb870b))
+- *(request-status)* Review fixes for request status, book languages and music access - ([7dbdc9d](https://github.com/snapetech-org/seerrng/commit/7dbdc9d7675350e4efea0236ffba27835f4b4a71))
+- *(request-status)* Plain words for members while a request waits to be sent - ([004a722](https://github.com/snapetech-org/seerrng/commit/004a722d98791327b29ff1e2a93a9c2c453af7a0))
+- *(request-status)* No false "Failed" step while an import retries - ([533b610](https://github.com/snapetech-org/seerrng/commit/533b6108829bd8891ec402919ac5d2edb1923c26))
+- *(requests)* Keep service names from members, call a 0% download queued - ([1a76fdd](https://github.com/snapetech-org/seerrng/commit/1a76fdd3d9dcfe1770276f5a943b99e50b3bc3b6))
+- *(requests)* Plain status wording for people who only asked - ([c93ebbc](https://github.com/snapetech-org/seerrng/commit/c93ebbc37298657b6051e94352ea2b22bc86cb95))
+- *(requests)* Keep everyone's calendar and request downloads to managers - ([9bcec56](https://github.com/snapetech-org/seerrng/commit/9bcec56ff8f2dc7f77280602e47aed17b8a5ee5b))
+- *(requests)* Keep bulk failure reasons in the API message catalog - ([8f9f5aa](https://github.com/snapetech-org/seerrng/commit/8f9f5aa14ac64aefba532536ec97eb4fbea455d9))
+- *(search)* Report grace-period cutoffs instead of a 5s timeout - ([3ae6f7f](https://github.com/snapetech-org/seerrng/commit/3ae6f7fb012827a2074e350dc2f1b48e2982fde2))
+- *(search)* The right Top result for exact titles, title plus author, and music access - ([1680064](https://github.com/snapetech-org/seerrng/commit/1680064c62586743c0cd2c8d632cd036c05f9314))
+- *(search)* Lead with the author or band a name query names - ([2bad514](https://github.com/snapetech-org/seerrng/commit/2bad514b32e18897632f1e3703b8bf041257cc19))
+- *(settings)* Let the books metadata endpoint save the hardcover token alone - ([08349a9](https://github.com/snapetech-org/seerrng/commit/08349a9eb7d2c82bb18ed9889f1d9a90a6803f0d))
+- *(validation)* Recognize book subject matching alongside edition titles - ([7ce7696](https://github.com/snapetech-org/seerrng/commit/7ce7696ef18a79035bd34ec7792382cd3add3ccc))
+- *(watchlist)* Treat a failed-request retry as a duplicate in auto requests - ([b1a5467](https://github.com/snapetech-org/seerrng/commit/b1a546715240a92e091445d8e90e27c351363acb))
+- Enforce current member profiles across recordings and request delivery - ([a14dfaa](https://github.com/snapetech-org/seerrng/commit/a14dfaae3bdb80ae2d2ca4608f40fcc8e8084848))
+- Scope member artwork, request history and book retries - ([e2f37bc](https://github.com/snapetech-org/seerrng/commit/e2f37bcacacb4861f34dfc3e45e7ff0b1aa66ea9))
 
 ### 📖 Documentation
-- *(release)* Fit Lumen profile notes to the release contract - ([4882757](https://github.com///commit/48827572b30d51bfb1f244d3fcfb294e24d89bc3))
-- *(release)* Note Hardcover trending and recent searches - ([bbf6e28](https://github.com///commit/bbf6e28ef969fdf35b1c90b7a00ab88cdbec2928))
-- *(release)* Note the member preview and admin search changes - ([3546090](https://github.com///commit/3546090c39f84914d420efed3de02885f02b1f42))
-- *(release)* Note the Lumen settings overhaul - ([806e9ce](https://github.com///commit/806e9ce7f75514c5dc43ced5fa7dabe785740c59))
-- *(release)* Note the member experience changes - ([6e79e4f](https://github.com///commit/6e79e4fd0bd9420d8fc5ddee05a5cecca84177df))
+- *(release)* Fit Lumen profile notes to the release contract - ([4882757](https://github.com/snapetech-org/seerrng/commit/48827572b30d51bfb1f244d3fcfb294e24d89bc3))
+- *(release)* Note Hardcover trending and recent searches - ([bbf6e28](https://github.com/snapetech-org/seerrng/commit/bbf6e28ef969fdf35b1c90b7a00ab88cdbec2928))
+- *(release)* Note the member preview and admin search changes - ([3546090](https://github.com/snapetech-org/seerrng/commit/3546090c39f84914d420efed3de02885f02b1f42))
+- *(release)* Note the Lumen settings overhaul - ([806e9ce](https://github.com/snapetech-org/seerrng/commit/806e9ce7f75514c5dc43ced5fa7dabe785740c59))
+- *(release)* Note the member experience changes - ([6e79e4f](https://github.com/snapetech-org/seerrng/commit/6e79e4fd0bd9420d8fc5ddee05a5cecca84177df))
 
 ### ⚡ Performance
-- *(artist)* Answer the artist page without waiting long for extras - ([0e1cace](https://github.com///commit/0e1cace894a11a13b89780e9bfb8133de633923d))
+- *(artist)* Answer the artist page without waiting long for extras - ([0e1cace](https://github.com/snapetech-org/seerrng/commit/0e1cace894a11a13b89780e9bfb8133de633923d))
 
 ### 🧪 Testing
-- *(books)* Cover the viewer failed-request summary and the edition language order - ([99d40fe](https://github.com///commit/99d40fe6922a246f8ed91bcd0fbf28c5b457ef5e))
-- *(ci)* Exercise member and provider policy regressions on hosted runners - ([3b69198](https://github.com///commit/3b691980f2df3489e476dfd9509cc2117e71f61c))
-- *(ci)* Constrain Apple fallback to approved retry route - ([a9f5f41](https://github.com///commit/a9f5f41f38bf93cac895e84c59062acc6fcafdf0))
-- *(lumen)* Check primary navigation before opening the settings drawer - ([d94f8f8](https://github.com///commit/d94f8f811e504acea07516fc14c10770aa374b57))
-- *(lumen)* Cover settings history account isolation - ([65f8713](https://github.com///commit/65f87130d25fd91aecb676aba876a0009aa842c8))
-- *(lumen)* Search page recent row check is phone-only - ([f981184](https://github.com///commit/f981184f6c87181e3b94de5cb687b69895f2aece))
-- *(lumen)* Recent searches chips are links - ([ab4abee](https://github.com///commit/ab4abeef5da8fb9b818a3bd113d3a5dfc17a0009))
-- *(lumen)* Open the main navigation on tablets in the member preview test - ([86936d5](https://github.com///commit/86936d56be1468c3fc7200fb6b3adff9d0d55efa))
-- *(lumen)* Use the visible request button on phones and tablets - ([fd59baa](https://github.com///commit/fd59baad734b28fecca4cc1d215d9ef953cd97b6))
-- *(lumen)* Reach tools from the main navigation on phones and tablets - ([662e347](https://github.com///commit/662e3477691b9998049341b5762f5e7465a9434a))
-- *(lumen)* The phone avatar reads You in French and Arabic too - ([ff6e322](https://github.com///commit/ff6e322ccdf08d5ec84269a8873d33265a9075a1))
-- *(lumen)* Member pass three - ([1a29630](https://github.com///commit/1a29630f2004434eafbe44cf092cd6dd0a47d28f))
-- *(lumen)* Book lookup mocks expect %20 for spaces - ([74af262](https://github.com///commit/74af262ca15db4be5d8f1abdb7ca38d535ce8b17))
-- *(lumen)* Member pages by URL, music links and name-search order - ([0a5e876](https://github.com///commit/0a5e876e2d5722f465d146b169b9a283a17ef4c5))
-- *(lumen)* Give the 4K season ownership fixture aired seasons - ([89b1bce](https://github.com///commit/89b1bcea9b620a00bbcd6ff87bc74967bcf3ad71))
-- *(lumen)* Follow the member changes in existing specs - ([10c52be](https://github.com///commit/10c52be8cd0c7d5038389f5968db2254b46f9e93))
-- *(lumen)* Browser spec for what members meet - ([7e61b65](https://github.com///commit/7e61b6557dc6d9c432b935b761833b906e9513c6))
-- *(settings)* Fix metadata test import path - ([4a54c7e](https://github.com///commit/4a54c7e957ab280a34061cee14243f8ad53d4608))
-- *(settings)* Cover the book list language fallback setting - ([3970346](https://github.com///commit/397034693d87d95da000bd98f907ec2541dd2a8f))
+- *(books)* Cover the viewer failed-request summary and the edition language order - ([99d40fe](https://github.com/snapetech-org/seerrng/commit/99d40fe6922a246f8ed91bcd0fbf28c5b457ef5e))
+- *(ci)* Exercise member and provider policy regressions on hosted runners - ([3b69198](https://github.com/snapetech-org/seerrng/commit/3b691980f2df3489e476dfd9509cc2117e71f61c))
+- *(ci)* Constrain Apple fallback to approved retry route - ([a9f5f41](https://github.com/snapetech-org/seerrng/commit/a9f5f41f38bf93cac895e84c59062acc6fcafdf0))
+- *(lumen)* Check primary navigation before opening the settings drawer - ([d94f8f8](https://github.com/snapetech-org/seerrng/commit/d94f8f811e504acea07516fc14c10770aa374b57))
+- *(lumen)* Cover settings history account isolation - ([65f8713](https://github.com/snapetech-org/seerrng/commit/65f87130d25fd91aecb676aba876a0009aa842c8))
+- *(lumen)* Search page recent row check is phone-only - ([f981184](https://github.com/snapetech-org/seerrng/commit/f981184f6c87181e3b94de5cb687b69895f2aece))
+- *(lumen)* Recent searches chips are links - ([ab4abee](https://github.com/snapetech-org/seerrng/commit/ab4abeef5da8fb9b818a3bd113d3a5dfc17a0009))
+- *(lumen)* Open the main navigation on tablets in the member preview test - ([86936d5](https://github.com/snapetech-org/seerrng/commit/86936d56be1468c3fc7200fb6b3adff9d0d55efa))
+- *(lumen)* Use the visible request button on phones and tablets - ([fd59baa](https://github.com/snapetech-org/seerrng/commit/fd59baad734b28fecca4cc1d215d9ef953cd97b6))
+- *(lumen)* Reach tools from the main navigation on phones and tablets - ([662e347](https://github.com/snapetech-org/seerrng/commit/662e3477691b9998049341b5762f5e7465a9434a))
+- *(lumen)* The phone avatar reads You in French and Arabic too - ([ff6e322](https://github.com/snapetech-org/seerrng/commit/ff6e322ccdf08d5ec84269a8873d33265a9075a1))
+- *(lumen)* Member pass three - ([1a29630](https://github.com/snapetech-org/seerrng/commit/1a29630f2004434eafbe44cf092cd6dd0a47d28f))
+- *(lumen)* Book lookup mocks expect %20 for spaces - ([74af262](https://github.com/snapetech-org/seerrng/commit/74af262ca15db4be5d8f1abdb7ca38d535ce8b17))
+- *(lumen)* Member pages by URL, music links and name-search order - ([0a5e876](https://github.com/snapetech-org/seerrng/commit/0a5e876e2d5722f465d146b169b9a283a17ef4c5))
+- *(lumen)* Give the 4K season ownership fixture aired seasons - ([89b1bce](https://github.com/snapetech-org/seerrng/commit/89b1bcea9b620a00bbcd6ff87bc74967bcf3ad71))
+- *(lumen)* Follow the member changes in existing specs - ([10c52be](https://github.com/snapetech-org/seerrng/commit/10c52be8cd0c7d5038389f5968db2254b46f9e93))
+- *(lumen)* Browser spec for what members meet - ([7e61b65](https://github.com/snapetech-org/seerrng/commit/7e61b6557dc6d9c432b935b761833b906e9513c6))
+- *(settings)* Fix metadata test import path - ([4a54c7e](https://github.com/snapetech-org/seerrng/commit/4a54c7e957ab280a34061cee14243f8ad53d4608))
+- *(settings)* Cover the book list language fallback setting - ([3970346](https://github.com/snapetech-org/seerrng/commit/397034693d87d95da000bd98f907ec2541dd2a8f))
 
 ### ⚙️ Miscellaneous Tasks
-- *(i18n)* Synchronize Hardcover API source locations - ([0fc9422](https://github.com///commit/0fc94221a01e5cf4acfbdc9a16d5ff47a690ceaa))
-- *(i18n)* Regenerate message catalogs - ([1fb4448](https://github.com///commit/1fb444835e1582d888b818a102b273d59ab8eb33))
-- *(i18n)* Synchronize native messages with the current main branch - ([d339669](https://github.com///commit/d339669109d36e634f9fa889ac50ba8ce61b7e1b))
-- *(i18n)* Regenerate catalogs and note the settings overhaul steps 3 to 6 - ([0883216](https://github.com///commit/088321669396f8b589571cd22812bc19991fba1a))
-- *(i18n)* Regenerate message catalogs - ([840b513](https://github.com///commit/840b51308f36e427d6fbc587a646f288d34bca41))
-- *(i18n)* Regenerate message catalogs - ([e0efd8b](https://github.com///commit/e0efd8b49c56d48ebafbbf2c7427b187e2e6b845))
-- *(lumen)* Remove stray test screenshots - ([0c78efc](https://github.com///commit/0c78efc0099cf3db72b276a09ca68da5e26e03db))
-- *(release)* Add opt-in MacBook Apple lanes - ([5df7c88](https://github.com///commit/5df7c88c02418054e28488420c2b105ac3c1390f))
+- *(i18n)* Synchronize Hardcover API source locations - ([0fc9422](https://github.com/snapetech-org/seerrng/commit/0fc94221a01e5cf4acfbdc9a16d5ff47a690ceaa))
+- *(i18n)* Regenerate message catalogs - ([1fb4448](https://github.com/snapetech-org/seerrng/commit/1fb444835e1582d888b818a102b273d59ab8eb33))
+- *(i18n)* Synchronize native messages with the current main branch - ([d339669](https://github.com/snapetech-org/seerrng/commit/d339669109d36e634f9fa889ac50ba8ce61b7e1b))
+- *(i18n)* Regenerate catalogs and note the settings overhaul steps 3 to 6 - ([0883216](https://github.com/snapetech-org/seerrng/commit/088321669396f8b589571cd22812bc19991fba1a))
+- *(i18n)* Regenerate message catalogs - ([840b513](https://github.com/snapetech-org/seerrng/commit/840b51308f36e427d6fbc587a646f288d34bca41))
+- *(i18n)* Regenerate message catalogs - ([e0efd8b](https://github.com/snapetech-org/seerrng/commit/e0efd8b49c56d48ebafbbf2c7427b187e2e6b845))
+- *(lumen)* Remove stray test screenshots - ([0c78efc](https://github.com/snapetech-org/seerrng/commit/0c78efc0099cf3db72b276a09ca68da5e26e03db))
+- *(release)* Add opt-in MacBook Apple lanes - ([5df7c88](https://github.com/snapetech-org/seerrng/commit/5df7c88c02418054e28488420c2b105ac3c1390f))
 
 ## [3.72.47](https://github.com/snapetech-org/seerrng/compare/v3.72.46..v3.72.47) - 2026-12-02
 
@@ -4321,7 +4378,6 @@ tags. The comparison link is the complete commit range.
 ### 🧪 Testing
 - *(lumen)* Cover recently added mixed libraries - ([2b81487](https://github.com/snapetech-org/seerrng/commit/2b8148746804869e6cc443a456c6a380588488ed))
 
-
 ## New Contributors ❤️
 * @HadNutz made their first contribution
 
@@ -5365,7 +5421,6 @@ Translation changes include machine-assisted corrections. Coverage and native-sp
 - Disable CodeQL workflows - ([bac28b5](https://github.com/snapetech-org/seerrng/commit/bac28b5d4089035588612de27b916deed3d2405b))
 - Finalize queue labels and approval documentation - ([af562bd](https://github.com/snapetech-org/seerrng/commit/af562bd266563e511d4adda45024e8f814071501))
 
-
 ## New Contributors ❤️
 * @ncbudd made their first contribution
 
@@ -5405,7 +5460,6 @@ Translation changes include machine-assisted corrections. Coverage and native-sp
 ### ⚙️ Miscellaneous Tasks
 - *(macos)* Route Apple release jobs to hosted images - ([b2f8691](https://github.com/snapetech-org/seerrng/commit/b2f8691441a3ee9e054d19a3b5c6d597a56d5525))
 - *(windows)* Use VS 2026 for hosted x64 release - ([28af992](https://github.com/snapetech-org/seerrng/commit/28af992f10bcfa642e9b19352fed085e82cb34d7))
-
 
 ## New Contributors ❤️
 * @katamarimonkey made their first contribution
@@ -6103,7 +6157,6 @@ This cumulative release note covers v3.71.4 through v3.72.7, including changes r
 
 ### ◀️ Revert
 - *(discovery)* Drop the /discover/vibes redirect - ([2bae695](https://github.com/snapetech-org/seerrng/commit/2bae695931409a5b059afca220d166ffcf31dfc6))
-
 
 ## New Contributors ❤️
 * @Xyron77-afk made their first contribution
@@ -7364,7 +7417,6 @@ This cumulative release note covers v3.71.4 through v3.72.7, including changes r
 - Stop publishing the YunoHost package - ([0fded66](https://github.com/snapetech/seerrng/commit/0fded66830104a30c97398b09300cb89424b038f))
 - Merge main into theme adoption preview - ([8c341f4](https://github.com/snapetech/seerrng/commit/8c341f4c1d38988b3de1f5775954cbca18e25596))
 - Preserve accepted preview integration checkpoint - ([d933813](https://github.com/snapetech/seerrng/commit/d9338138acf269a37018d2fedc7b7daa8dce2d2d))
-
 
 ## New Contributors ❤️
 * @kpmckellar made their first contribution
@@ -9804,7 +9856,6 @@ This cumulative release note covers v3.71.4 through v3.72.7, including changes r
 - *(i18n)* Update translations from Weblate - ([cc592e8](https://github.com/snapetech/seerrng/commit/cc592e8df2a818828855052161f779cbc46ee951))
 - Remove third party action dawidd6/action-download-artifact (#3480) - ([6fa7473](https://github.com/snapetech/seerrng/commit/6fa7473dbb3bc0a44fd47748435f53a3480cc4da))
 
-
 ## New Contributors ❤️
 * @atilaszsz made their first contribution
 * @aussierk made their first contribution
@@ -10128,7 +10179,6 @@ This cumulative release note covers v3.71.4 through v3.72.7, including changes r
 ### 🐛 Bug Fixes
 - *(images)* Reuse loaded artwork across navigation - ([bfe4d19](https://github.com/snapetech/seerrng/commit/bfe4d19fa25878861067d2da1733efe236c31038))
 
-
 ## New Contributors ❤️
 * @EasyAsABC123 made their first contribution
 
@@ -10434,7 +10484,6 @@ This cumulative release note covers v3.71.4 through v3.72.7, including changes r
 - *(security)* Require HTTPS sessions and update advisories - ([b675c55](https://github.com/snapetech/seerrng/commit/b675c559e75921b4b2a9321d602c8e39d25d1c1c))
 - *(server)* Declare playlist/Spotify routes in the OpenAPI spec - ([fe889bb](https://github.com/snapetech/seerrng/commit/fe889bbc691ef87de3bf1bb423c7cc0dcfbf1659))
 
-
 ## New Contributors ❤️
 * @TrojanHorsePower made their first contribution
 
@@ -10626,7 +10675,6 @@ This cumulative release note covers v3.71.4 through v3.72.7, including changes r
 
 ### ⚡ Performance
 - *(build)* Cache dependencies independently of source - ([ee096f4](https://github.com/snapetech/seerrng/commit/ee096f4937d2677db9b14b1de576ca393eb02b11))
-
 
 ## New Contributors ❤️
 * @JohnCronk79 made their first contribution
@@ -11094,7 +11142,6 @@ releases use the SeerrNG repository and release-note process above.
 
 ## [2.7.3](https://github.com/fallenbagel/jellyseerr/compare/v2.7.2...v2.7.3) (2025-08-14)
 
-
 ### Bug Fixes
 
 * **api:** add missing user settings' api docs ([#1820](https://github.com/fallenbagel/jellyseerr/issues/1820)) ([e52c631](https://github.com/fallenbagel/jellyseerr/commit/e52c63164fcf0fa1d35b61e4a9dedfae92764bdd))
@@ -11107,13 +11154,11 @@ releases use the SeerrNG repository and release-note process above.
 
 ## [2.7.2](https://github.com/fallenbagel/jellyseerr/compare/v2.7.1...v2.7.2) (2025-07-21)
 
-
 ### Bug Fixes
 
 * **proxy:** modify the registration of the axios interceptors ([#1791](https://github.com/fallenbagel/jellyseerr/issues/1791)) ([75a7279](https://github.com/fallenbagel/jellyseerr/commit/75a7279ea24874548fece12bb5e7c97d78d088a9)), closes [#1787](https://github.com/fallenbagel/jellyseerr/issues/1787)
 
 ## [2.7.1](https://github.com/fallenbagel/jellyseerr/compare/v2.7.0...v2.7.1) (2025-07-15)
-
 
 ### Bug Fixes
 
@@ -11124,7 +11169,6 @@ releases use the SeerrNG repository and release-note process above.
 
 # [2.7.0](https://github.com/fallenbagel/jellyseerr/compare/v2.6.0...v2.7.0) (2025-06-20)
 
-
 ### Bug Fixes
 
 * **blacklist:** hide items from MediaSliders when hideBlacklisted is enabled ([#1713](https://github.com/fallenbagel/jellyseerr/issues/1713)) ([d4a6cb2](https://github.com/fallenbagel/jellyseerr/commit/d4a6cb268a33d96c03f1f76c207b5597e4eae6e7))
@@ -11134,13 +11178,11 @@ releases use the SeerrNG repository and release-note process above.
 * redirect the 'Request' button to the right page ([#1711](https://github.com/fallenbagel/jellyseerr/issues/1711)) ([9cb7e14](https://github.com/fallenbagel/jellyseerr/commit/9cb7e1495ab2860cea614d10f6f7b62cf77b4def)), closes [#1588](https://github.com/fallenbagel/jellyseerr/issues/1588)
 * **settings:** add a tip for youtube URL setting ([#1714](https://github.com/fallenbagel/jellyseerr/issues/1714)) ([fb8677f](https://github.com/fallenbagel/jellyseerr/commit/fb8677f29cfe2a7f0e0c465a1a742be119517886))
 
-
 ### Features
 
 * add force ipv4 first setting ([#1719](https://github.com/fallenbagel/jellyseerr/issues/1719)) ([0357d17](https://github.com/fallenbagel/jellyseerr/commit/0357d172058ceda7d49a0c18c13009e0031e034d))
 
 # [2.6.0](https://github.com/fallenbagel/jellyseerr/compare/v2.5.2...v2.6.0) (2025-06-09)
-
 
 ### Bug Fixes
 
@@ -11158,7 +11200,6 @@ releases use the SeerrNG repository and release-note process above.
 * **url validation:** correct URL validation for empty fields ([#1657](https://github.com/fallenbagel/jellyseerr/issues/1657)) ([d226dbb](https://github.com/fallenbagel/jellyseerr/commit/d226dbb9b4279c3d649fb0c72656d35ba065491c))
 * **usediscover hook:** detect end of pagination when totalSize is a multiple of pageSize ([#1649](https://github.com/fallenbagel/jellyseerr/issues/1649)) ([45f2540](https://github.com/fallenbagel/jellyseerr/commit/45f25408c62f87e4a2b73e270644fb2f1f79a290)), closes [#1623](https://github.com/fallenbagel/jellyseerr/issues/1623)
 * **usersettings:** exclude current user when checking for existing email ([#1689](https://github.com/fallenbagel/jellyseerr/issues/1689)) ([ea7e68f](https://github.com/fallenbagel/jellyseerr/commit/ea7e68fc99bbc783277891b3408f07b7a70765be))
-
 
 ### Features
 
@@ -11178,7 +11219,6 @@ releases use the SeerrNG repository and release-note process above.
 
 ## [2.5.2](https://github.com/fallenbagel/jellyseerr/compare/v2.5.1...v2.5.2) (2025-04-03)
 
-
 ### Bug Fixes
 
 * **auth:** Bitwarden autofill fix on local/Jellyfin login (2) ([#1487](https://github.com/fallenbagel/jellyseerr/issues/1487)) ([85bbc85](https://github.com/fallenbagel/jellyseerr/commit/85bbc857141d38bcf5244078437ed6a3318bba67))
@@ -11194,7 +11234,6 @@ releases use the SeerrNG repository and release-note process above.
 
 ## [2.5.1](https://github.com/fallenbagel/jellyseerr/compare/v2.5.0...v2.5.1) (2025-03-17)
 
-
 ### Bug Fixes
 
 * **auth:** Bitwarden autofill fix on local/Jellyfin login ([#1459](https://github.com/fallenbagel/jellyseerr/issues/1459)) ([b085e12](https://github.com/fallenbagel/jellyseerr/commit/b085e12ff9df9f57d71ca1fe27fefa8319229a2a))
@@ -11209,31 +11248,26 @@ releases use the SeerrNG repository and release-note process above.
 * **ui:** move watch trailer button above the 4k request button ([#1465](https://github.com/fallenbagel/jellyseerr/issues/1465)) ([a6dd4a8](https://github.com/fallenbagel/jellyseerr/commit/a6dd4a8fedb9af9810581b1cc18cfea53b3cfd39)), closes [#1462](https://github.com/fallenbagel/jellyseerr/issues/1462)
 * **ui:** resolve streaming region dropdown overlap ([#1477](https://github.com/fallenbagel/jellyseerr/issues/1477)) ([767a241](https://github.com/fallenbagel/jellyseerr/commit/767a24164d6c9d101e613c53960985f4fbe2ce93)), closes [#1475](https://github.com/fallenbagel/jellyseerr/issues/1475)
 
-
 ### Reverts
 
 * **airdate:** reverts airdate offset & changes relative time to only display date (not time) ([#1467](https://github.com/fallenbagel/jellyseerr/issues/1467)) ([8394eb5](https://github.com/fallenbagel/jellyseerr/commit/8394eb5ad405a90e840952d5977712e1ab890530)), closes [#1390](https://github.com/fallenbagel/jellyseerr/issues/1390)
 
 # [2.5.0](https://github.com/fallenbagel/jellyseerr/compare/v2.4.0...v2.5.0) (2025-03-11)
 
-
 ### Bug Fixes
 
 * **ui:** correct media action icon size ([#1444](https://github.com/fallenbagel/jellyseerr/issues/1444)) ([771ecdf](https://github.com/fallenbagel/jellyseerr/commit/771ecdf7812004eec0f516cc424f9982936c8a2a)), closes [#1440](https://github.com/fallenbagel/jellyseerr/issues/1440)
 * **users:** correct user list for Postgres ([#1443](https://github.com/fallenbagel/jellyseerr/issues/1443)) ([5b998be](https://github.com/fallenbagel/jellyseerr/commit/5b998bef82388dccaaa462ff2ff3a526dd03338c)), closes [#1333](https://github.com/fallenbagel/jellyseerr/issues/1333)
 
-
 ### Features
 
 * **helm:** upgrade jellyseerr to 2.4.0 ([#1438](https://github.com/fallenbagel/jellyseerr/issues/1438)) ([077e355](https://github.com/fallenbagel/jellyseerr/commit/077e355c775af92ff4dd2341543555d473c1abbb))
-
 
 ### Reverts
 
 * reverts csrf-csrf back to csurf ([#1442](https://github.com/fallenbagel/jellyseerr/issues/1442)) ([21ab20b](https://github.com/fallenbagel/jellyseerr/commit/21ab20bba97102fe9eb9d4af4213a604c05e0acc)), closes [#1393](https://github.com/fallenbagel/jellyseerr/issues/1393)
 
 # [2.4.0](https://github.com/fallenbagel/jellyseerr/compare/v2.3.0...v2.4.0) (2025-03-10)
-
 
 ### Bug Fixes
 
@@ -11258,7 +11292,6 @@ releases use the SeerrNG repository and release-note process above.
 * **setup:** resolve looping library validation error message ([#1316](https://github.com/fallenbagel/jellyseerr/issues/1316)) ([6ab4632](https://github.com/fallenbagel/jellyseerr/commit/6ab463285d566c18ef0b4034fbfd0b5863a4f7a5))
 * **watchlist:** disable Jellyseerr's watchlist for Plex users ([#1398](https://github.com/fallenbagel/jellyseerr/issues/1398)) ([4eddbaa](https://github.com/fallenbagel/jellyseerr/commit/4eddbaa71b7972b6db33976102501fb8b6333206)), closes [#1344](https://github.com/fallenbagel/jellyseerr/issues/1344)
 
-
 ### Features
 
 * add a robots.txt file ([#1335](https://github.com/fallenbagel/jellyseerr/issues/1335)) ([24d3f52](https://github.com/fallenbagel/jellyseerr/commit/24d3f523fc07ff4b28d041b2a74cfb5ab0a788a7)), closes [#1323](https://github.com/fallenbagel/jellyseerr/issues/1323)
@@ -11274,7 +11307,6 @@ releases use the SeerrNG repository and release-note process above.
 
 # [2.3.0](https://github.com/fallenbagel/jellyseerr/compare/v2.2.3...v2.3.0) (2025-01-16)
 
-
 ### Bug Fixes
 
 * correct typos for the special episodes setting ([#1209](https://github.com/fallenbagel/jellyseerr/issues/1209)) ([ebe7d11](https://github.com/fallenbagel/jellyseerr/commit/ebe7d11a5393f3d444dd9613854d6054af1ec58b)), closes [#1193](https://github.com/fallenbagel/jellyseerr/issues/1193) [#1208](https://github.com/fallenbagel/jellyseerr/issues/1208)
@@ -11290,7 +11322,6 @@ releases use the SeerrNG repository and release-note process above.
 * specify cached image type ([#1237](https://github.com/fallenbagel/jellyseerr/issues/1237)) ([d71ee58](https://github.com/fallenbagel/jellyseerr/commit/d71ee58302fe95c9c79e27b4edf317a98faf6f5c))
 * **ui:** resolve streaming region dropdown overlap ([#1210](https://github.com/fallenbagel/jellyseerr/issues/1210)) ([2f0e493](https://github.com/fallenbagel/jellyseerr/commit/2f0e4932572497322df0d7d7f4377aeb9cc35d5b)), closes [#1206](https://github.com/fallenbagel/jellyseerr/issues/1206)
 * **users:** correct request count query for PostgreSQL compatibility ([#1213](https://github.com/fallenbagel/jellyseerr/issues/1213)) ([f3ebf60](https://github.com/fallenbagel/jellyseerr/commit/f3ebf6028b23f803a1c8801b1541a444e8856421))
-
 
 ### Features
 
@@ -11300,7 +11331,6 @@ releases use the SeerrNG repository and release-note process above.
 
 # [2.3.0](https://github.com/fallenbagel/jellyseerr/compare/v2.2.3...v2.3.0) (2025-01-16)
 
-
 ### Bug Fixes
 
 * correct typos for the special episodes setting ([#1209](https://github.com/fallenbagel/jellyseerr/issues/1209)) ([ebe7d11](https://github.com/fallenbagel/jellyseerr/commit/ebe7d11a5393f3d444dd9613854d6054af1ec58b)), closes [#1193](https://github.com/fallenbagel/jellyseerr/issues/1193) [#1208](https://github.com/fallenbagel/jellyseerr/issues/1208)
@@ -11317,7 +11347,6 @@ releases use the SeerrNG repository and release-note process above.
 * **ui:** resolve streaming region dropdown overlap ([#1210](https://github.com/fallenbagel/jellyseerr/issues/1210)) ([2f0e493](https://github.com/fallenbagel/jellyseerr/commit/2f0e4932572497322df0d7d7f4377aeb9cc35d5b)), closes [#1206](https://github.com/fallenbagel/jellyseerr/issues/1206)
 * **users:** correct request count query for PostgreSQL compatibility ([#1213](https://github.com/fallenbagel/jellyseerr/issues/1213)) ([f3ebf60](https://github.com/fallenbagel/jellyseerr/commit/f3ebf6028b23f803a1c8801b1541a444e8856421))
 
-
 ### Features
 
 * Add latest tag to ghcr container image ([#1224](https://github.com/fallenbagel/jellyseerr/issues/1224)) ([b9dc9bc](https://github.com/fallenbagel/jellyseerr/commit/b9dc9bceb5805889c1ea3157c3ace880865eaf9c))
@@ -11326,7 +11355,6 @@ releases use the SeerrNG repository and release-note process above.
 
 ## [2.2.3](https://github.com/fallenbagel/jellyseerr/compare/v2.2.2...v2.2.3) (2024-12-30)
 
-
 ### Bug Fixes
 
 * properly fetch sonarr/radarr specific override rules ([#1199](https://github.com/fallenbagel/jellyseerr/issues/1199)) ([814a735](https://github.com/fallenbagel/jellyseerr/commit/814a7357c0c7418091e8d3e911adc403811c9dfe))
@@ -11334,20 +11362,17 @@ releases use the SeerrNG repository and release-note process above.
 
 ## [2.2.2](https://github.com/fallenbagel/jellyseerr/compare/v2.2.1...v2.2.2) (2024-12-30)
 
-
 ### Bug Fixes
 
 * **overriderules:** apply override rules to tv shows during request ([#1198](https://github.com/fallenbagel/jellyseerr/issues/1198)) ([f8a8ebd](https://github.com/fallenbagel/jellyseerr/commit/f8a8ebdf76f939ccc28ce7b39343e3a606c90b33)), closes [#1197](https://github.com/fallenbagel/jellyseerr/issues/1197) [#1195](https://github.com/fallenbagel/jellyseerr/issues/1195)
 
 ## [2.2.1](https://github.com/fallenbagel/jellyseerr/compare/v2.2.0...v2.2.1) (2024-12-30)
 
-
 ### Bug Fixes
 
 * **overriderules:** apply override rules during request only for non-admin/non-auto-approve users ([#1197](https://github.com/fallenbagel/jellyseerr/issues/1197)) ([8da4870](https://github.com/fallenbagel/jellyseerr/commit/8da48709977fa0111225c3519f9128bea41867fc)), closes [#1195](https://github.com/fallenbagel/jellyseerr/issues/1195)
 
 # [2.2.0](https://github.com/fallenbagel/jellyseerr/compare/v2.1.0...v2.2.0) (2024-12-29)
-
 
 ### Bug Fixes
 
@@ -11370,7 +11395,6 @@ releases use the SeerrNG repository and release-note process above.
 * **usediscover hook:** fixing duplicate movies ([#708](https://github.com/fallenbagel/jellyseerr/issues/708)) ([39dbb7f](https://github.com/fallenbagel/jellyseerr/commit/39dbb7f7e59cf4b1b5f029089c6b1ea6a0d7e5f5))
 * **usersettings:** allow unset email and add more explicit email error message ([#1096](https://github.com/fallenbagel/jellyseerr/issues/1096)) ([39a5ccb](https://github.com/fallenbagel/jellyseerr/commit/39a5ccb7f3a6ed4e93b12e11021bb30515936ce7))
 
-
 ### Features
 
 * add a setting for special episodes ([#1193](https://github.com/fallenbagel/jellyseerr/issues/1193)) ([b6e2e6c](https://github.com/fallenbagel/jellyseerr/commit/b6e2e6ce615cb94cea8d2335140fe245a0ca2d8a))
@@ -11383,7 +11407,6 @@ releases use the SeerrNG repository and release-note process above.
 * **usersettings:** add separate setting for streaming region ([#993](https://github.com/fallenbagel/jellyseerr/issues/993)) ([89831f7](https://github.com/fallenbagel/jellyseerr/commit/89831f70909df0a76dfa8a027702e4e5f9b57be8)), closes [#890](https://github.com/fallenbagel/jellyseerr/issues/890)
 
 # [2.1.0](https://github.com/fallenbagel/jellyseerr/compare/v2.0.1...v2.1.0) (2024-11-12)
-
 
 ### Bug Fixes
 
@@ -11398,7 +11421,6 @@ releases use the SeerrNG repository and release-note process above.
 * update i18n translations ([#1090](https://github.com/fallenbagel/jellyseerr/issues/1090)) ([f25b32a](https://github.com/fallenbagel/jellyseerr/commit/f25b32aec8ec3c2fd40ccfc6a83f18ddc99c1a15))
 * use fs/promises for settings ([#1057](https://github.com/fallenbagel/jellyseerr/issues/1057)) ([f2ed101](https://github.com/fallenbagel/jellyseerr/commit/f2ed101e522561dab8563b744d908ff036c957c5))
 
-
 ### Features
 
 * add a warning if permissions are missing from config folder ([#1030](https://github.com/fallenbagel/jellyseerr/issues/1030)) ([f2b6315](https://github.com/fallenbagel/jellyseerr/commit/f2b63156d1d4aa903eb261d2c80c059c39d9091b))
@@ -11409,7 +11431,6 @@ releases use the SeerrNG repository and release-note process above.
 
 ## [2.0.1](https://github.com/fallenbagel/jellyseerr/compare/v2.0.0...v2.0.1) (2024-10-17)
 
-
 ### Bug Fixes
 
 * fetch override to attach XSRF token to fix csrfProtection issue ([#1014](https://github.com/fallenbagel/jellyseerr/issues/1014)) ([4945b54](https://github.com/fallenbagel/jellyseerr/commit/4945b5429848b36fc0ee41cf0277ed79f53d8286)), closes [#1011](https://github.com/fallenbagel/jellyseerr/issues/1011)
@@ -11418,7 +11439,6 @@ releases use the SeerrNG repository and release-note process above.
 * use jellyfinMediaId4k for mediaUrl4k ([#1006](https://github.com/fallenbagel/jellyseerr/issues/1006)) ([a0f80fe](https://github.com/fallenbagel/jellyseerr/commit/a0f80fe7647ef4a9025ca93407cd21ddc640fed1)), closes [#520](https://github.com/fallenbagel/jellyseerr/issues/520)
 
 # [2.0.0](https://github.com/fallenbagel/jellyseerr/compare/v1.9.2...v2.0.0) (2024-10-15)
-
 
 ### Bug Fixes
 
@@ -11450,11 +11470,9 @@ releases use the SeerrNG repository and release-note process above.
 * **tmdb:** fallback movie/show overview to English when none is available in requested locale ([#928](https://github.com/fallenbagel/jellyseerr/issues/928)) ([12f908d](https://github.com/fallenbagel/jellyseerr/commit/12f908de7f5fbd717a5f151858b6edee3be13ed9)), closes [#925](https://github.com/fallenbagel/jellyseerr/issues/925)
 * update the filter removing existing users from Jellyfin import modal ([#924](https://github.com/fallenbagel/jellyseerr/issues/924)) ([61dcd8e](https://github.com/fallenbagel/jellyseerr/commit/61dcd8e487d7886773ccb12501623c17838476e5))
 
-
 ### Code Refactoring
 
 * **jellyfin:** abstract jellyfin hostname, updated ui to reflect it, better validation ([#773](https://github.com/fallenbagel/jellyseerr/issues/773)) ([38ad875](https://github.com/fallenbagel/jellyseerr/commit/38ad875dd7848b4e92ac3ccdd16dbf785f6a5c4d))
-
 
 ### Features
 
@@ -11470,11 +11488,9 @@ releases use the SeerrNG repository and release-note process above.
 * **translation:** added full Hebrew translation ([#871](https://github.com/fallenbagel/jellyseerr/issues/871)) ([c96ca67](https://github.com/fallenbagel/jellyseerr/commit/c96ca6742e0a6d5685319c52f995fe06e439a450))
 * update Plex logo ([#884](https://github.com/fallenbagel/jellyseerr/issues/884)) ([3a363ae](https://github.com/fallenbagel/jellyseerr/commit/3a363ae1ffa7f384be6f7d25f8558b1e55a73fb3))
 
-
 ### Reverts
 
 * fix(api): fix nextjs error handler ([#882](https://github.com/fallenbagel/jellyseerr/issues/882)) ([#892](https://github.com/fallenbagel/jellyseerr/issues/892)) ([62dbde4](https://github.com/fallenbagel/jellyseerr/commit/62dbde448c7f7d530de8534bb8538452d0f91276))
-
 
 ### BREAKING CHANGES
 
@@ -11582,7 +11598,6 @@ added back the rest of the cypress settings and removed cypress settings from .p
 
 ## [1.9.2](https://github.com/fallenbagel/jellyseerr/compare/v1.9.1...v1.9.2) (2024-06-13)
 
-
 ### Bug Fixes
 
 * **auth:** improve login resilience with headerless fallback authentication ([#814](https://github.com/fallenbagel/jellyseerr/issues/814)) ([a9741fa](https://github.com/fallenbagel/jellyseerr/commit/a9741fa36d06710aa00d28db3dd2c29f2b0973d3))
@@ -11591,7 +11606,6 @@ added back the rest of the cypress settings and removed cypress settings from .p
 
 ## [1.9.1](https://github.com/fallenbagel/jellyseerr/compare/v1.9.0...v1.9.1) (2024-06-12)
 
-
 ### Bug Fixes
 
 * **api:** add DNS caching ([#810](https://github.com/fallenbagel/jellyseerr/issues/810)) ([46ee8a4](https://github.com/fallenbagel/jellyseerr/commit/46ee8a4ca13b026bd929b4027eb001cc74064bb8)), closes [#387](https://github.com/fallenbagel/jellyseerr/issues/387) [#657](https://github.com/fallenbagel/jellyseerr/issues/657) [#728](https://github.com/fallenbagel/jellyseerr/issues/728)
@@ -11599,13 +11613,11 @@ added back the rest of the cypress settings and removed cypress settings from .p
 * **jellyfinscanner:** assign only 4k available badge for a 4k request instead of both badges ([#805](https://github.com/fallenbagel/jellyseerr/issues/805)) ([d31a2c3](https://github.com/fallenbagel/jellyseerr/commit/d31a2c37e639c1126b446277fa5d666d8102fef5))
 * remove the settings button of media when useless ([#809](https://github.com/fallenbagel/jellyseerr/issues/809)) ([f52939e](https://github.com/fallenbagel/jellyseerr/commit/f52939e4cdcbee94fc35165f613f6b3e21599e3c))
 
-
 ### Reverts
 
 * Revert "ci: update format check command to ignore .prettierignore files (#787)" (#788) ([4757f1c](https://github.com/fallenbagel/jellyseerr/commit/4757f1c3e599304410a737c11f97db92a2bfcefd)), closes [#787](https://github.com/fallenbagel/jellyseerr/issues/787) [#788](https://github.com/fallenbagel/jellyseerr/issues/788)
 
 # [1.9.0](https://github.com/fallenbagel/jellyseerr/compare/v1.8.1...v1.9.0) (2024-05-29)
-
 
 ### Bug Fixes
 
@@ -11616,7 +11628,6 @@ added back the rest of the cypress settings and removed cypress settings from .p
 * **logging:** handle media server connection refused error/toast ([#748](https://github.com/fallenbagel/jellyseerr/issues/748)) ([f486fb5](https://github.com/fallenbagel/jellyseerr/commit/f486fb5e75f9ea21456952b6a52cb841e30f3556))
 * use UTF8 encoding for webhook JSON ([#714](https://github.com/fallenbagel/jellyseerr/issues/714)) ([c0a0b9c](https://github.com/fallenbagel/jellyseerr/commit/c0a0b9c8a8b0c2eeaf3fa9159f10742baa9f6c1f))
 
-
 ### Features
 
 * add Latin American Spanish translation ([#725](https://github.com/fallenbagel/jellyseerr/issues/725)) ([783fda9](https://github.com/fallenbagel/jellyseerr/commit/783fda9621aef8ffd46e5f036136de82ed502ccc)), closes [#677](https://github.com/fallenbagel/jellyseerr/issues/677)
@@ -11626,13 +11637,11 @@ added back the rest of the cypress settings and removed cypress settings from .p
 
 ## [1.8.1](https://github.com/fallenbagel/jellyseerr/compare/v1.8.0...v1.8.1) (2024-04-17)
 
-
 ### Reverts
 
 * Revert "fix: disable seasonfolder option in sonarr for jellyfin/Emby users" (#718) ([cd0fa3e](https://github.com/fallenbagel/jellyseerr/commit/cd0fa3e2232dcb522673143f113fc382fb2ff0a3)), closes [#718](https://github.com/fallenbagel/jellyseerr/issues/718)
 
 # [1.8.0](https://github.com/fallenbagel/jellyseerr/compare/v1.7.0...v1.8.0) (2024-04-15)
-
 
 ### Bug Fixes
 
@@ -11655,7 +11664,6 @@ added back the rest of the cypress settings and removed cypress settings from .p
 * **watchlist:** added missing prop for watchlist item removal button in watchlist page ([a0ec992](https://github.com/fallenbagel/jellyseerr/commit/a0ec992028093257e9fa043622e236014f02dea3))
 * **watchlist:** discover local watchlist item display and profile local watchlist slider visibility ([3cb9494](https://github.com/fallenbagel/jellyseerr/commit/3cb9494e6210151716587d8c4b22e0a21692cf88))
 
-
 ### Features
 
 * add ko language ([#3619](https://github.com/fallenbagel/jellyseerr/issues/3619)) ([9250735](https://github.com/fallenbagel/jellyseerr/commit/92507359b48db08b0066047d6505660b8c8b0b12))
@@ -11671,13 +11679,11 @@ added back the rest of the cypress settings and removed cypress settings from .p
 * translations update from Hosted Weblate ([#3258](https://github.com/fallenbagel/jellyseerr/issues/3258)) ([e62a078](https://github.com/fallenbagel/jellyseerr/commit/e62a078298ced7dec627fb3ff9fc8f99a39d5e1b))
 * update SameSite policy of session cookie to Lax ([#3650](https://github.com/fallenbagel/jellyseerr/issues/3650)) ([c84ca43](https://github.com/fallenbagel/jellyseerr/commit/c84ca4307465af4278f3dad5cf9c2b8cbae3fada))
 
-
 ### Reverts
 
 * **jellyfinapi:** reverts [#450](https://github.com/fallenbagel/jellyseerr/issues/450) as it broke library sync support for local accounts using LDAP ([b5acc09](https://github.com/fallenbagel/jellyseerr/commit/b5acc09ba98e2dd9b61e6b78721e4dd9f42a996c)), closes [#489](https://github.com/fallenbagel/jellyseerr/issues/489)
 
 # [1.7.0](https://github.com/fallenbagel/jellyseerr/compare/v1.6.0...v1.7.0) (2023-09-14)
-
 
 ### Bug Fixes
 
@@ -11694,13 +11700,11 @@ added back the rest of the cypress settings and removed cypress settings from .p
 * **tautulli:** only test connection if hostname is defined ([#3573](https://github.com/fallenbagel/jellyseerr/issues/3573)) ([f7b4dfc](https://github.com/fallenbagel/jellyseerr/commit/f7b4dfcac472d08c54779a14fc1ad3c90927df26))
 * **ui:** corrected issues icon color ([#3498](https://github.com/fallenbagel/jellyseerr/issues/3498)) ([c1a47bd](https://github.com/fallenbagel/jellyseerr/commit/c1a47bd9de332cb4925974690f5a33448b5cc2e6))
 
-
 ### Features
 
 * **rating:** added IMDB Radarr proxy ([#3496](https://github.com/fallenbagel/jellyseerr/issues/3496)) ([b4191f9](https://github.com/fallenbagel/jellyseerr/commit/b4191f9c65b7ff08764e61d18e7a75bc8d4b3325))
 
 # [1.6.0](https://github.com/fallenbagel/jellyseerr/compare/v1.5.0...v1.6.0) (2023-08-04)
-
 
 ### Bug Fixes
 
@@ -11725,7 +11729,6 @@ added back the rest of the cypress settings and removed cypress settings from .p
 * **watchlist:** add validation for creation request ([03316c6](https://github.com/fallenbagel/jellyseerr/commit/03316c642d1ecf89753789af08caf6e3aac80113))
 * **watchlist:** fix github code scanning ([c08897b](https://github.com/fallenbagel/jellyseerr/commit/c08897bdc1cff65862c62347572bbbd01b6c36ac))
 
-
 ### Features
 
 * **add watchlist:** adding midding functionality from overserr ([5f1c10d](https://github.com/fallenbagel/jellyseerr/commit/5f1c10d50aaa430bcda96218ef2cc12a0eb926f3))
@@ -11739,7 +11742,6 @@ added back the rest of the cypress settings and removed cypress settings from .p
 * **watchlist:** add translation for en ([b7e3d28](https://github.com/fallenbagel/jellyseerr/commit/b7e3d285ed35b623062eceb0d99035cafbf075a6))
 
 # [1.5.0](https://github.com/fallenbagel/jellyseerr/compare/v1.4.1...v1.5.0) (2023-04-20)
-
 
 ### Bug Fixes
 
@@ -11758,20 +11760,17 @@ added back the rest of the cypress settings and removed cypress settings from .p
 * **ui:** prevent title cards from flickering when quickly hovering across them ([#3349](https://github.com/fallenbagel/jellyseerr/issues/3349)) ([eb5502a](https://github.com/fallenbagel/jellyseerr/commit/eb5502a16f86e37a933f6beca0678c2d228e77d5))
 * **watchlist:** correctly load more than 20 watchlist items ([#3351](https://github.com/fallenbagel/jellyseerr/issues/3351)) ([af880a6](https://github.com/fallenbagel/jellyseerr/commit/af880a6c839794b34bddcd7e0fe56353aa48ba36))
 
-
 ### Features
 
 * add a button in ManageSlideOver to remove the movie and the file from Radarr/Sonarr ([2e74584](https://github.com/fallenbagel/jellyseerr/commit/2e7458457e995dd3ec6dd96035fe997646cdd446))
 * availability sync rework ([#3219](https://github.com/fallenbagel/jellyseerr/issues/3219)) ([ae38183](https://github.com/fallenbagel/jellyseerr/commit/ae3818304b2f75222d1bd223ece94f829a3b42d0)), closes [#377](https://github.com/fallenbagel/jellyseerr/issues/377)
 * full title of download item on hover with tooltip ([#3296](https://github.com/fallenbagel/jellyseerr/issues/3296)) ([33e7691](https://github.com/fallenbagel/jellyseerr/commit/33e7691b94d7d369a0a1410e434850bc51e5572e))
 
-
 ### Performance Improvements
 
 * **imageproxy:** do not set cookies to image proxy so CDNs can cache images ([#3332](https://github.com/fallenbagel/jellyseerr/issues/3332)) ([966639d](https://github.com/fallenbagel/jellyseerr/commit/966639df430d32f6bfebdb16314dc4590d21caf8))
 
 ## [1.4.1](https://github.com/fallenbagel/jellyseerr/compare/v1.4.0...v1.4.1) (2023-01-31)
-
 
 ### Bug Fixes
 
@@ -11782,7 +11781,6 @@ added back the rest of the cypress settings and removed cypress settings from .p
 * **ui:** style range thumbs correctly for firefox ([#3294](https://github.com/fallenbagel/jellyseerr/issues/3294)) ([9d10e6a](https://github.com/fallenbagel/jellyseerr/commit/9d10e6a88c0996671f1d9d20792e1930dbc82329))
 
 # [1.4.0](https://github.com/fallenbagel/jellyseerr/compare/v1.3.0...v1.4.0) (2023-01-29)
-
 
 ### Bug Fixes
 
@@ -11819,7 +11817,6 @@ added back the rest of the cypress settings and removed cypress settings from .p
 * tooltip shows properly if not in progress ([#3185](https://github.com/fallenbagel/jellyseerr/issues/3185)) ([6face8c](https://github.com/fallenbagel/jellyseerr/commit/6face8cc4564b978fb98af32659b326d8c5cede8))
 * **ui:** series first air date sorting ([#3283](https://github.com/fallenbagel/jellyseerr/issues/3283)) ([374c78c](https://github.com/fallenbagel/jellyseerr/commit/374c78c989cc86bb144a954a91d5d183c4b591c0))
 * update StatusBadgeMini to shrink on title cards (and remove ring) ([#3210](https://github.com/fallenbagel/jellyseerr/issues/3210)) ([042a1a9](https://github.com/fallenbagel/jellyseerr/commit/042a1a950fdd4d4a61edf4bc19657f9b7a526da8))
-
 
 ### Features
 

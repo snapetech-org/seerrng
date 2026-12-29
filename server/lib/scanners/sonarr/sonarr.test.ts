@@ -23,6 +23,7 @@ import Season from '@server/entity/Season';
 import SeasonRequest from '@server/entity/SeasonRequest';
 import { User } from '@server/entity/User';
 import { syncSonarrEpisodeAvailability } from '@server/lib/episodeAvailability';
+import notificationManager, { Notification } from '@server/lib/notifications';
 import requestDispatchManager from '@server/lib/requestDispatch';
 import { sonarrScanner } from '@server/lib/scanners/sonarr';
 import type { SonarrSettings } from '@server/lib/settings';
@@ -951,7 +952,7 @@ describe('Sonarr Scanner', () => {
   });
 
   describe('orphaned show cleanup', () => {
-    it('settles abandoned requests when an orphaned show is partially available', async () => {
+    it('settles abandoned requests without sending stale status notifications', async (t) => {
       const mediaRepository = getRepository(Media);
       const requestRepository = getRepository(MediaRequest);
       const userRepository = getRepository(User);
@@ -1016,6 +1017,16 @@ describe('Sonarr Scanner', () => {
             )
           : fakeTmdbShow(tvId);
 
+      const notifications: Notification[] = [];
+      const notificationMock = mock.method(
+        notificationManager,
+        'sendNotificationIntent',
+        async (type: Notification) => {
+          notifications.push(type);
+        }
+      );
+      t.after(() => notificationMock.mock.restore());
+
       await runWithMockTimers(() => sonarrScanner.run());
 
       const updatedMedia = await mediaRepository.findOneOrFail({
@@ -1044,6 +1055,13 @@ describe('Sonarr Scanner', () => {
         MediaRequestStatus.DECLINED
       );
       assert.strictEqual(updatedRequest.status, MediaRequestStatus.COMPLETED);
+      assert.ok(
+        !notifications.some(
+          (type) =>
+            type === Notification.MEDIA_AVAILABLE ||
+            type === Notification.MEDIA_DECLINED
+        )
+      );
     });
 
     it('settles deleted standard and 4K requests independently', async () => {

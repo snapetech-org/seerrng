@@ -56,6 +56,11 @@ export const localeMetadata = [
     direction: 'ltr',
   },
   {
+    tag: 'eu',
+    nativeName: 'Euskara',
+    direction: 'ltr',
+  },
+  {
     tag: 'fi',
     nativeName: 'Suomi',
     direction: 'ltr',
@@ -151,6 +156,16 @@ export const localeMetadata = [
     direction: 'ltr',
   },
   {
+    tag: 'sk',
+    nativeName: 'Slovenčina',
+    direction: 'ltr',
+  },
+  {
+    tag: 'sl',
+    nativeName: 'Slovenščina',
+    direction: 'ltr',
+  },
+  {
     tag: 'sq',
     nativeName: 'Shqip',
     direction: 'ltr',
@@ -202,6 +217,7 @@ export const localeLoaders = {
   es: () => import('./locales/es.generated'),
   'es-MX': () => import('./locales/es-MX.generated'),
   et: () => import('./locales/et.generated'),
+  eu: () => import('./locales/eu.generated'),
   fi: () => import('./locales/fi.generated'),
   fr: () => import('./locales/fr.generated'),
   hr: () => import('./locales/hr.generated'),
@@ -221,6 +237,8 @@ export const localeLoaders = {
   'pt-PT': () => import('./locales/pt-PT.generated'),
   ro: () => import('./locales/ro.generated'),
   ru: () => import('./locales/ru.generated'),
+  sk: () => import('./locales/sk.generated'),
+  sl: () => import('./locales/sl.generated'),
   sq: () => import('./locales/sq.generated'),
   sr: () => import('./locales/sr.generated'),
   sv: () => import('./locales/sv.generated'),

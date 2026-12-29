@@ -19,6 +19,7 @@ import {
 
 import AudiobookshelfPodcastsAPI from '@server/api/audiobookshelfPodcasts';
 import AurralAPI from '@server/api/aurral';
+import CoverArtArchive from '@server/api/coverartarchive';
 import ExternalAPI from '@server/api/externalapi';
 import MusicBrainz from '@server/api/musicbrainz';
 import OpenLibraryAPI from '@server/api/openlibrary';
@@ -327,6 +328,83 @@ afterEach(async () => {
   resetSearchSuggestIndex();
   getSettings().lidarr = [];
   getSettings().readarr = [];
+});
+
+describe('music search with DroppedNeedle as the only music service', () => {
+  const album = {
+    id: 'a1a2a3a4-b1b2-41c2-91d2-e1e2e3e4e5e6',
+    title: 'Needle Drops',
+    'primary-type': 'Album',
+  };
+
+  beforeEach(() => {
+    const settings = getSettings();
+    settings.lidarr = [];
+    settings.droppedneedle = [
+      {
+        id: 0,
+        name: 'DroppedNeedle',
+        hostname: 'droppedneedle.test',
+        port: 8080,
+        useSsl: false,
+        apiKey: 'key',
+        isDefault: true,
+        syncEnabled: false,
+      },
+    ];
+    mock.method(
+      CoverArtArchive.prototype,
+      'batchGetCoverArt',
+      async () => ({})
+    );
+    mockTmdb((path) =>
+      path === '/release-group'
+        ? { 'release-groups': [album], count: 1 }
+        : undefined
+    );
+  });
+
+  afterEach(() => {
+    getSettings().droppedneedle = [];
+  });
+
+  it('finds albums through MusicBrainz and suggests them on subsequent searches', async () => {
+    const { agent } = await login();
+    const search = await agent
+      .get('/search')
+      .query({ query: album.title, type: 'music' })
+      .expect(200);
+    assert.equal(search.body.results[0]?.id, album.id);
+
+    const suggestions = await agent
+      .get('/search/suggest')
+      .query({ q: 'needle', types: 'album' })
+      .expect(200);
+    assert.equal(suggestions.body.titles[0]?.id, album.id);
+  });
+
+  it('keeps disabled music out of searches and suggestions', async () => {
+    const settings = getSettings();
+    const categories = settings.main.enabledMediaCategories;
+    settings.main.enabledMediaCategories = { ...categories, music: false };
+    try {
+      learnSearchResults([{ ...album, mediaType: 'album' }]);
+      const { agent } = await login();
+      const search = await agent
+        .get('/search')
+        .query({ query: album.title, type: 'music' })
+        .expect(200);
+      const suggestions = await agent
+        .get('/search/suggest')
+        .query({ q: 'needle', types: 'album' })
+        .expect(200);
+      assert.deepEqual(search.body.results, []);
+      assert.deepEqual(suggestions.body.titles, []);
+      assert.ok(!tmdbCalls.some(({ path }) => path === '/release-group'));
+    } finally {
+      settings.main.enabledMediaCategories = categories;
+    }
+  });
 });
 
 describe('intent-aware global search', () => {

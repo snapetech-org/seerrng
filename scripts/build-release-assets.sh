@@ -263,11 +263,6 @@ else
   tar -C "$work_dir" -czf "$archive_temporary" "$asset"
 fi
 
-archive_bytes="$(wc -c < "$archive_temporary" | tr -d '[:space:]')"
-if [[ "$os" == 'windows' && "$archive_bytes" -gt 190000000 ]]; then
-  echo "Windows archive exceeds the Chocolatey payload budget: $archive_bytes > 190000000 bytes" >&2
-  exit 1
-fi
 chmod 0644 "$archive_temporary"
 mv -f -- "$archive_temporary" "${dist_abs}/${archive_name}"
 archive_bytes="$(wc -c < "${dist_abs}/${archive_name}" | tr -d '[:space:]')"

@@ -2981,6 +2981,10 @@ components:
           nullable: true
           description: 'Enable watchlist sync for TV'
           example: false
+        seasonRequestFirstEpisodeOnly:
+          type: boolean
+          description: When true, regular interactive season requests from this user's account request episode one from each selected season. Explicit episode selections and automatic requests are unchanged.
+          default: false
         watchlistSyncMusic:
           type: boolean
           nullable: true
@@ -28580,7 +28584,7 @@ paths:
               properties:
                 mediaType:
                   type: string
-                  enum: [movie, tv, music, book, comic, magazine, sports]
+                  enum: [movie, tv, music, book, comic, magazine, adult, sports]
                   example: movie
                 mediaId:
                   oneOf:

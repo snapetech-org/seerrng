@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, readdir, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, it } from 'node:test';
@@ -57,6 +57,33 @@ describe('provider cache snapshots', () => {
     const cache = make();
     cache.data.set('trending', 1, 600);
     assert.strictEqual(await saveCacheSnapshots(blocked, [cache]), 0);
+  });
+
+  it('does not rewrite unchanged snapshots and writes changed entries', async () => {
+    const cache = make();
+    cache.data.set('trending', { results: [1, 2] }, 600);
+    assert.equal(await saveCacheSnapshots(directory, [cache]), 1);
+    const file = path.join(directory, 'provider-cache-tmdb.json');
+    const original = await stat(file);
+    assert.equal(await saveCacheSnapshots(directory, [cache]), 0);
+    assert.equal((await stat(file)).ino, original.ino);
+    cache.data.set('popular', { results: [3] }, 600);
+    assert.equal(await saveCacheSnapshots(directory, [cache]), 2);
+    assert.notEqual((await stat(file)).ino, original.ino);
+  });
+
+  it('recreates an unchanged snapshot after its file is removed', async () => {
+    const cache = make();
+    cache.data.set('trending', { results: [1, 2] }, 600);
+    const file = path.join(directory, 'provider-cache-tmdb.json');
+
+    assert.equal(await saveCacheSnapshots(directory, [cache]), 1);
+    await rm(file);
+    assert.equal(await saveCacheSnapshots(directory, [cache]), 1);
+
+    const restored = make();
+    assert.equal(await restoreCacheSnapshots(directory, [restored]), 1);
+    assert.deepStrictEqual(restored.data.get('trending'), { results: [1, 2] });
   });
 
   it('removes the snapshot when the cache is empty', async () => {

@@ -4,7 +4,7 @@ import { RequestListboxControl } from '@app/components/RequestModal/AdvancedRequ
 import useToasts from '@app/hooks/useToasts';
 import globalMessages from '@app/i18n/globalMessages';
 import defineMessages from '@app/utils/defineMessages';
-import { isActiveSeasonRequest } from '@app/utils/tvRequestSelection';
+import { isOutstandingSeasonRequest } from '@app/utils/tvRequestSelection';
 import type { SonarrSeries } from '@server/api/servarr/sonarr';
 import type { TvdbOfficialSeason } from '@server/api/tvdb/interfaces';
 import type { MediaRequest } from '@server/entity/MediaRequest';
@@ -71,7 +71,7 @@ const TvSeasonMappingModal = ({
       [
         ...new Set(
           (request.seasons ?? [])
-            .filter(isActiveSeasonRequest)
+            .filter(isOutstandingSeasonRequest)
             .map((item) => item.seasonNumber)
         ),
       ].sort((left, right) => left - right),

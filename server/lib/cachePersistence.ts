@@ -2,7 +2,7 @@ import type { Cache, CacheSnapshot } from '@server/lib/cache';
 import cacheManager from '@server/lib/cache';
 import logger from '@server/logger';
 import { appDataPath } from '@server/utils/appDataVolume';
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { mkdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
@@ -18,6 +18,19 @@ const SNAPSHOT_PREFIX = 'provider-cache-';
 // A cache is bounded to 64 MiB in memory; refuse anything unreasonable on disk.
 const MAX_SNAPSHOT_FILE_BYTES = 128 * 1024 * 1024;
 export const CACHE_SNAPSHOT_INTERVAL_MS = 15 * 60 * 1000;
+
+// savedAt changes on every interval; compare the rest to avoid rewriting an
+// unchanged, potentially large snapshot every 15 minutes.
+const persistedFingerprints = new Map<string, string>();
+const snapshotFingerprint = (snapshot: CacheSnapshot): string => {
+  const hash = createHash('sha256');
+  hash.update(`${snapshot.version}\0${snapshot.id}\0`);
+  for (const entry of snapshot.entries) {
+    hash.update(JSON.stringify(entry));
+    hash.update('\0');
+  }
+  return hash.digest('hex');
+};
 
 const persistedCaches = (): Cache[] =>
   Object.values(cacheManager.getAllCaches()).filter((cache) => cache.persist);
@@ -49,13 +62,24 @@ export const saveCacheSnapshots = async (
       const snapshot = cache.snapshot();
       if (snapshot.entries.length === 0) {
         await rm(file, { force: true });
+        persistedFingerprints.delete(file);
         continue;
+      }
+      const fingerprint = snapshotFingerprint(snapshot);
+      if (persistedFingerprints.get(file) === fingerprint) {
+        try {
+          await stat(file);
+          continue;
+        } catch (error) {
+          if ((error as NodeJS.ErrnoException)?.code !== 'ENOENT') throw error;
+        }
       }
       await writeFile(temporary, JSON.stringify(snapshot), {
         mode: 0o600,
         flag: 'wx',
       });
       await rename(temporary, file);
+      persistedFingerprints.set(file, fingerprint);
       saved += snapshot.entries.length;
     } catch (error) {
       await rm(temporary, { force: true }).catch(() => undefined);
@@ -83,6 +107,8 @@ export const restoreCacheSnapshots = async (
         await readFile(file, 'utf8')
       ) as CacheSnapshot;
       restored += cache.restore(snapshot);
+      // Expired entries are intentionally pruned by the next save.
+      persistedFingerprints.set(file, snapshotFingerprint(cache.snapshot()));
     } catch (error) {
       if ((error as NodeJS.ErrnoException)?.code === 'ENOENT') continue;
       logger.warn('Ignoring an unreadable provider cache snapshot', {

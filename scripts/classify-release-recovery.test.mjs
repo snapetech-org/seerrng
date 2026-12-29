@@ -14,6 +14,7 @@ const fixture = () => ({
   tag: 'v3.72.25',
   releaseSha: 'b'.repeat(40),
   run: {
+    id: 123,
     repository: { full_name: 'snapetech-org/seerrng', id: 42 },
     path: '.github/workflows/release.yml',
     status: 'completed',
@@ -63,6 +64,7 @@ const fixture = () => ({
     expired: false,
     digest: 'sha256:' + 'd'.repeat(64),
     workflow_run: {
+      id: 123,
       head_sha: 'b'.repeat(40),
       repository_id: 42,
       head_repository_id: 42,
@@ -106,6 +108,27 @@ test('partial build recovery may reuse an exact-tag published image, while compl
   assert.equal(completed.partial_build_recovery, false);
   assert.doesNotThrow(() => validatePublishedImageRecovery(completed, true));
   assert.throws(() => validatePublishedImageRecovery(completed, false));
+});
+test('failed or cancelled package dispatch can reuse complete assets from that exact validated run', () => {
+  const f = fixture();
+  f.run.conclusion = 'cancelled';
+  f.run.head_sha = 'c'.repeat(40);
+  f.jobs.at(-1).conclusion = 'success';
+  f.jobs.push({ name: 'Dispatch package channels', conclusion: 'failure' });
+  for (const artifact of f.artifacts)
+    artifact.workflow_run.head_sha = f.run.head_sha;
+
+  const result = classifyRecovery(f);
+  assert.equal(result.completed_asset_recovery, true);
+  assert.equal(result.reverify_existing_image, true);
+  assert.deepEqual(
+    JSON.parse(result.reuse_asset_artifacts),
+    f.artifacts.map(({ name }) => name)
+  );
+  assert.doesNotThrow(() => validatePublishedImageRecovery(result, true));
+
+  f.artifacts[0].workflow_run.id += 1;
+  assert.throws(() => classifyRecovery(f));
 });
 test('each required scan, signature, native platform and upload must have succeeded', () => {
   for (let i = 0; i < fixture().jobs.length - 1; i++) {
@@ -264,6 +287,7 @@ test('cancelled single-platform failure reuses only a successful exact-source ar
     expired: false,
     digest: 'sha256:' + 'd'.repeat(64),
     workflow_run: {
+      id: f.run.id,
       head_sha: 'b'.repeat(40),
       repository_id: 42,
       head_repository_id: 42,
@@ -277,6 +301,71 @@ test('cancelled single-platform failure reuses only a successful exact-source ar
   assert.equal(result.reuse_windows_x64_artifact, false);
   f.artifacts[0].workflow_run.head_sha = 'c'.repeat(40);
   assert.deepEqual(JSON.parse(classifyRecovery(f).reuse_asset_artifacts), []);
+});
+
+test('dispatch recovery reuses successful assets from the exact validated run even when its main SHA differs from the tag', () => {
+  const f = fixture();
+  f.run.conclusion = 'cancelled';
+  f.run.head_sha = 'c'.repeat(40);
+  const ios = f.jobs.find((job) =>
+    job.name.endsWith('Build iOS Simulator release package')
+  );
+  const successfulBuilders = new Set([
+    'Build release assets / Build linux x64',
+    'Build release assets / Build linux arm64',
+    'Build release assets / Build windows x64',
+    'Build release assets / Build windows arm64',
+    'Build release assets / Build Android APK',
+    'Build release assets / Build optional Jellyfin plugin',
+  ]);
+  ios.conclusion = 'failure';
+  for (const job of f.jobs) {
+    if (
+      job.name.startsWith('Build release assets / Build ') &&
+      job !== ios &&
+      !successfulBuilders.has(job.name)
+    )
+      job.conclusion = 'cancelled';
+    if (job.name === 'Build release assets / Upload release assets')
+      job.conclusion = 'cancelled';
+    if (job.name === 'Verify signatures and attestations')
+      job.conclusion = 'success';
+  }
+  f.artifacts = f.artifacts.filter(({ name }) =>
+    [
+      'seerrng-linux-x64',
+      'seerrng-linux-arm64',
+      'seerrng-windows-x64',
+      'seerrng-windows-arm64',
+      'seerrng-android',
+      'seerrng-jellyfin-plugin',
+    ].includes(name)
+  );
+  for (const artifact of f.artifacts)
+    artifact.workflow_run.head_sha = f.run.head_sha;
+
+  const result = classifyRecovery(f);
+  assert.equal(result.partial_build_recovery, true);
+  assert.equal(result.reverify_existing_image, true);
+  assert.deepEqual(
+    JSON.parse(result.reuse_asset_artifacts),
+    f.artifacts.map(({ name }) => name)
+  );
+
+  f.artifacts[0].workflow_run.id += 1;
+  assert.equal(
+    JSON.parse(classifyRecovery(f).reuse_asset_artifacts).includes(
+      f.artifacts[0].name
+    ),
+    false
+  );
+  f.artifacts[1].workflow_run.head_sha = f.releaseSha;
+  assert.equal(
+    JSON.parse(classifyRecovery(f).reuse_asset_artifacts).includes(
+      f.artifacts[1].name
+    ),
+    false
+  );
 });
 
 test('single archive recovery requires the same trusted tag, successful builder and live artifact', () => {

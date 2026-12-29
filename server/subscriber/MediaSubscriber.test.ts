@@ -63,6 +63,50 @@ const makeUpdateEvent = (
   ({ entity, databaseEntity }) as unknown as UpdateEvent<Media>;
 
 describe('MediaSubscriber', () => {
+  it('reconciles a movie request against its saved Radarr destination observation', async () => {
+    const user = await getRepository(User).findOneByOrFail({ id: 1 });
+    const media = await getRepository(Media).save(
+      new Media({
+        tmdbId: 932_099,
+        mediaType: MediaType.MOVIE,
+        status: MediaStatus.AVAILABLE,
+        status4k: MediaStatus.UNKNOWN,
+        serviceId: 31,
+      })
+    );
+    await getRepository(MediaServiceStatus).save(
+      new MediaServiceStatus({
+        mediaId: media.id,
+        media,
+        serviceType: 'radarr',
+        serverId: 31,
+        format: 'standard',
+        status: MediaStatus.AVAILABLE,
+      })
+    );
+    const request = await getRepository(MediaRequest).save(
+      new MediaRequest({
+        type: MediaType.MOVIE,
+        status: MediaRequestStatus.APPROVED,
+        media,
+        requestedBy: user,
+        serverId: 31,
+        is4k: false,
+      })
+    );
+
+    await new MediaSubscriber().reconcileMovieRequestsAfterServiceStatus(
+      media.id,
+      false
+    );
+
+    assert.equal(
+      (await getRepository(MediaRequest).findOneByOrFail({ id: request.id }))
+        .status,
+      MediaRequestStatus.COMPLETED
+    );
+  });
+
   for (const evidence of ['legacy', 'contradicts', 'scoped']) {
     for (const requestedServer of [0, 31, 32]) {
       for (const is4k of [false, true]) {
@@ -260,6 +304,16 @@ describe('MediaSubscriber', () => {
         status4k: MediaStatus.UNKNOWN,
       })
     );
+    await getRepository(MediaServiceStatus).save(
+      new MediaServiceStatus({
+        mediaId: media.id,
+        media,
+        serviceType: 'radarr',
+        serverId: 31,
+        format: 'standard',
+        status: MediaStatus.AVAILABLE,
+      })
+    );
     const request = await getRepository(MediaRequest).save(
       new MediaRequest({
         type: MediaType.MOVIE,
@@ -267,6 +321,7 @@ describe('MediaSubscriber', () => {
         requestedBy: user,
         status: MediaRequestStatus.PENDING,
         is4k: false,
+        serverId: 31,
       })
     );
     const queryRunner = dataSource.createQueryRunner();

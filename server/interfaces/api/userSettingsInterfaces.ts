@@ -205,6 +205,7 @@ export interface UserSettingsGeneralResponse {
   globalSoftwareQuotaLimit?: number;
   watchlistSyncMovies?: boolean;
   watchlistSyncTv?: boolean;
+  seasonRequestFirstEpisodeOnly?: boolean;
   watchlistSyncMusic?: boolean;
   watchlistSyncBooks?: boolean;
   watchlistSyncComics?: boolean;

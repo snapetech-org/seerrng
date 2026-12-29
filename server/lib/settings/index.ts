@@ -2283,6 +2283,12 @@ class Settings {
           }
         }
 
+        if (data === '') {
+          throw new Error(
+            'Settings file is empty; SeerrNG will not overwrite it. Restore it from a backup or delete it to run setup again.'
+          );
+        }
+
         let change = false;
         if (data && !raw) {
           const parsedJson = JSON.parse(data);

@@ -51,7 +51,7 @@ import type {
 import axios from 'axios';
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/router';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useIntl } from 'react-intl';
 import useSWR from 'swr';
 import BlindMix from './BlindMix';
@@ -119,7 +119,6 @@ const MusicDetails = () => {
   const normalizedRouteMusicId = musicId
     ? normalizeMusicBrainzId(musicId)
     : undefined;
-  const sawDownload = useRef(false);
 
   const {
     data,
@@ -131,7 +130,7 @@ const MusicDetails = () => {
       : null,
     {
       refreshInterval: (latest) =>
-        mediaRefreshInterval(latest?.mediaInfo, sawDownload, 15000),
+        mediaRefreshInterval(latest?.mediaInfo, 15000),
     }
   );
   const { data: ratingData } = useSWR<MusicRatingResponse>(

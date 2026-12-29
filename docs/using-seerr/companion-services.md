@@ -10,10 +10,11 @@ SeerrNG connects to separate media-server and acquisition services. They are
 not bundled into the SeerrNG container, and most are optional: install a
 provider only for the media categories you want to request.
 
-For the reasons we maintain BookshelfNG, ChaptarrNG, QuestarrNG, and ROMarrNG,
-what each can do on its own and with SeerrNG, and the features upstream releases
-would need before replacing them, see the [fork rationale and transition
-guide](./dependency-forks.md).
+Each companion project keeps its own list of what its parent app would need
+before the fork could retire: [ChaptarrNG](https://github.com/snapetech-org/chaptarrng/blob/main/docs/FORK_RETIREMENT.md),
+[QuestarrNG](https://github.com/snapetech-org/QuestarrNG/blob/main/docs/FORK_RETIREMENT.md), and
+[ROMarrNG](https://github.com/snapetech-org/ROMarrNG/blob/main/docs/FORK_RETIREMENT.md). SeerrNG has
+[its own](../fork-rationale.md). BookshelfNG has ended; its users should move to ChaptarrNG.
 
 ## Choose providers by media type
 
