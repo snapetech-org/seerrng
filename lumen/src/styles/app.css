@@ -31,12 +31,21 @@
 .side .nav-group-toggle {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
+  min-height: 40px;
+  padding: 0 12px;
+  color: var(--ink-2);
+  font-size: 15px;
+  font-weight: 600;
   cursor: pointer;
   list-style: none;
   border-radius: 10px;
   user-select: none;
+}
+.side .nav-group-toggle > span:not(.sr) {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 /* the Discover row is a normal link; its chevron sits at the end of the same row */
 .side .nav-discover {
@@ -54,8 +63,8 @@
   inset-inline-end: 0;
   width: 40px;
   height: 40px;
+  padding: 0;
   justify-content: center;
-  color: var(--ink-2);
 }
 .side .nav-group-toggle:hover {
   background: var(--sidebar-hover, var(--surface-2));
@@ -85,6 +94,10 @@
   display: flex;
   flex-direction: column;
 }
+/* the links follow their group's row directly, without the gap other open sections get */
+.side .nav-group[open] > .nav-group-content {
+  margin-top: 0;
+}
 @media (prefers-reduced-motion: reduce) {
   .side .nav-group-toggle > .ico:last-child {
     transition: none;
@@ -92,6 +105,12 @@
 }
 
 @media (max-width: 1039px) {
+  .side .nav-group-toggle {
+    min-height: 44px;
+  }
+  .side .nav-group-discover {
+    height: 44px;
+  }
   html {
     scroll-padding-block-end: calc(120px + env(safe-area-inset-bottom));
   }
@@ -128,6 +147,7 @@
 .side[data-mobile-open='true'] a.version-status {
   height: auto;
   min-height: 48px;
+  margin-top: 8px;
   padding: 8px 12px;
   border: 1px solid var(--line);
   background: var(--surface-2);
@@ -593,6 +613,17 @@ body.is-detail .tabbar {
 .poster .m b {
   color: var(--ink-2);
   font-weight: 600;
+}
+/* a text link under a card's title and author */
+.poster > .go {
+  display: inline-block;
+  padding: 4px 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.poster > .go:hover {
+  text-decoration: underline;
 }
 .poster .m2 {
   margin-top: 1px;
@@ -1421,6 +1452,11 @@ a.person:hover {
   .dacts.ph {
     display: none;
   }
+  /* wide windows: the main button keeps a button's width instead of filling the column */
+  .dacts.pc .btn {
+    flex: 0 1 auto;
+    min-width: 220px;
+  }
 }
 /* sticky action bar (phones) */
 .actionbar {
@@ -1997,6 +2033,11 @@ a.person:hover {
   gap: 20px;
   align-items: start;
 }
+.person-overview .sub {
+  margin: 6px 0 0;
+  color: var(--ink-2);
+  font-size: 14px;
+}
 .person-overview .portrait {
   position: relative;
   aspect-ratio: 2 / 3;
@@ -2231,6 +2272,38 @@ a.person:hover {
   box-shadow: 0 0 0 1px var(--line);
   overflow: hidden;
 }
+/* A card pads its .set rows. Anything else put straight into one (a note, a heading, a button
+   or a row of buttons) gets the same inset, so nothing touches the edge of the card. */
+.setlist
+  > :is(p, h2, h3, legend, .toolbar, .dacts, .btn, .empty, label:not([class])) {
+  margin: 12px 14px;
+}
+.setlist
+  > :is(
+    p,
+    h2,
+    h3,
+    legend,
+    .toolbar,
+    .dacts,
+    .btn,
+    .empty,
+    label:not([class])
+  ):has(+ *) {
+  margin-bottom: 0;
+}
+.setlist > .btn {
+  justify-self: start;
+}
+fieldset.setlist {
+  min-width: 0;
+  border: 0;
+}
+/* a short sign-in form: the fields stay next to their labels on a wide window */
+.setlist.signin-card {
+  width: 100%;
+  max-width: 560px;
+}
 .setlist.recommendation-feed-form {
   display: flex;
   flex-direction: column;
@@ -2391,6 +2464,7 @@ a.person:hover {
 /* Keep the form action tappable above the final setting row on narrow screens. */
 .recommendation-feed-form > .btn {
   position: relative;
+  align-self: start;
   z-index: 1;
   margin: 10px 14px 14px;
 }
@@ -2619,7 +2693,7 @@ body.is-detail .toast {
   }
   .app {
     display: grid;
-    grid-template-columns: 248px minmax(0, 1fr);
+    grid-template-columns: 260px minmax(0, 1fr);
   }
   .tabbar,
   .actionbar,
@@ -2636,7 +2710,9 @@ body.is-detail .toast {
     top: 0;
     height: 100vh;
     height: 100dvh;
-    padding: 24px 14px;
+    padding: 24px 12px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
     border-right: 1px solid var(--sidebar-border, var(--line));
     background: var(--navigation-surface);
   }
@@ -2663,8 +2739,9 @@ body.is-detail .toast {
     display: flex;
     align-items: center;
     gap: 12px;
-    height: 40px;
-    padding: 0 12px;
+    min-height: 40px;
+    padding: 4px 12px;
+    line-height: 1.25;
     border-radius: 10px;
     font-weight: 600;
     font-size: 15px;
@@ -3137,12 +3214,19 @@ select.cfg-input,
 }
 
 /* Pages that put a bare h1 at the top get the standard page title */
-.view > h1 {
+.view > h1,
+.admin-main > h1 {
   font-size: 34px;
   font-weight: 800;
   letter-spacing: -0.025em;
   line-height: 1.05;
   margin-top: 2px;
+}
+@media (min-width: 700px) {
+  .view > h1,
+  .admin-main > h1 {
+    font-size: 40px;
+  }
 }
 
 /* Save buttons and notes after a settings list keep a gap; nested sections breathe */

@@ -850,7 +850,7 @@ function Deck({
           applyFilters({ ...filters, query: queryDraft.trim() });
         }}
       >
-        <label className="sr-only" htmlFor={`swipe-catalog-search-${category}`}>
+        <label className="sr" htmlFor={`swipe-catalog-search-${category}`}>
           {t('lumen.swipe.searchTitles', 'Search Titles')}
         </label>
         <input

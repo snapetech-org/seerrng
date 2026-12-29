@@ -495,7 +495,7 @@ export function Comics() {
                 'Apply filters'
               )}
             </span>
-            <span className="sr-only">
+            <span className="sr">
               {t(
                 'components.Discover.DiscoverComics.searchComics',
                 'Search Comics'

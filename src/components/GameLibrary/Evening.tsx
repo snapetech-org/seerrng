@@ -103,9 +103,9 @@ export default function Evening({ shared, read, action, lumen }: Props) {
     } else setRound(round + 1);
   }
   const row = lumen ? 'toolbar' : 'app-action-row';
-  const field = lumen ? 'sel' : 'input input-lite';
+  const field = lumen ? 'cfg-input' : 'input input-lite';
   return (
-    <details className={lumen ? 'panel' : 'app-card-main card-layout'}>
+    <details className={lumen ? 'adv game-tools' : 'app-card-main card-layout'}>
       <summary className={lumen ? '' : 'card-title'}>
         Tonight · Games and movies
       </summary>

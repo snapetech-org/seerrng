@@ -120,7 +120,14 @@
   font: inherit;
   font-size: 16px;
 }
-.login-err {
+.login-local input[type='checkbox'] {
+  justify-self: start;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+}
+.login-err,
+.err {
   color: var(--bad);
   margin: 0;
   font-size: 14px;
@@ -208,6 +215,26 @@
 }
 .empty .btn {
   display: inline-flex;
+}
+.empty[role='alert'] .btn {
+  margin-inline-start: 10px;
+}
+/* My Games: the game night tools share their markup with the classic interface */
+.game-tools fieldset {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+}
+.game-tools label:has(> textarea) {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.game-tools label > input:not([type='checkbox']),
+.game-tools label > select {
+  margin-inline-start: 8px;
 }
 .recent {
   display: flex;
@@ -621,6 +648,18 @@
   font-size: 15px;
   min-width: 0;
   flex: 0 1 280px;
+}
+/* text of several lines grows downward instead of sitting in a one-line box */
+textarea.cfg-input {
+  height: auto;
+  min-height: 88px;
+  padding: 10px;
+  line-height: 1.4;
+  resize: vertical;
+}
+.field > textarea.cfg-input {
+  width: 100%;
+  flex: none;
 }
 /* logo / tab icon upload: the file input is hidden inside its button */
 .cfg-upload {

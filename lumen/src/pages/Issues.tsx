@@ -829,7 +829,11 @@ function IssueList() {
         <ul className="setlist">
           {visibleIssues.map((issue) => (
             <li
-              className={`set issue-card${expandedIssue === issue.id ? 'set-expanded' : ''}`}
+              className={
+                expandedIssue === issue.id
+                  ? 'set issue-card set-expanded'
+                  : 'set issue-card'
+              }
               key={issue.id}
             >
               <div className="issue-card-content">

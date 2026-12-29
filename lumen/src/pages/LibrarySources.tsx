@@ -57,19 +57,20 @@ function SourceShelf({ source }: { source: Source }) {
           setPage(0);
         }}
       >
-        <input
-          className="cfg-input"
-          type="search"
-          aria-label={t(
-            'lumen.librarySources.search',
-            'Search Connected Library'
-          )}
-          placeholder={t('i18n.search', 'Search')}
-          maxLength={160}
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-        />
-        <button type="submit" className="btn btn-tonal">
+        <label className="search">
+          <input
+            type="search"
+            aria-label={t(
+              'lumen.librarySources.search',
+              'Search Connected Library'
+            )}
+            placeholder={t('i18n.search', 'Search')}
+            maxLength={160}
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+          />
+        </label>
+        <button type="submit" className="btn btn-tonal btn-sm">
           {t('i18n.search', 'Search')}
         </button>
       </form>
@@ -107,7 +108,7 @@ function SourceShelf({ source }: { source: Source }) {
               {t('lumen.librarySources.empty', 'No titles match this search.')}
             </p>
           )}
-          <div className="dacts pc">
+          <div className="toolbar">
             {!!page && (
               <button
                 className="btn btn-tonal"
@@ -156,14 +157,16 @@ export default function LibrarySources() {
   const current = visible?.find(({ id }) => id === selected) ?? visible?.[0];
 
   return (
-    <section className="ph">
-      <header className="ph-row">
-        <h1>{t('lumen.librarySources.title', 'Connected Libraries')}</h1>
-        {isAdministrator(user?.permissions) && (
-          <Link className="btn btn-tonal" to="/admin/library-sources">
-            {t('lumen.librarySources.manage', 'Manage Sources')}
-          </Link>
-        )}
+    <>
+      <header className="ph">
+        <div className="ph-row">
+          <h1>{t('lumen.librarySources.title', 'Connected Libraries')}</h1>
+          {isAdministrator(user?.permissions) && (
+            <Link className="chip" to="/admin/library-sources">
+              {t('lumen.librarySources.manage', 'Manage Sources')}
+            </Link>
+          )}
+        </div>
       </header>
       {sources.error ? (
         <ServiceNote
@@ -173,29 +176,32 @@ export default function LibrarySources() {
         />
       ) : current ? (
         <>
-          <label className="set cfg-row">
-            {t('lumen.librarySources.source', 'Library Source')}
-            <select
-              className="cfg-input"
-              value={current.id}
-              onChange={(event) => setSelected(event.target.value)}
-            >
-              {categories.map((category) => {
-                const group =
-                  visible?.filter((source) => source.category === category) ??
-                  [];
-                return group.length ? (
-                  <optgroup label={labels[category]} key={category}>
-                    {group.map((source) => (
-                      <option value={source.id} key={source.id}>
-                        {source.label}
-                      </option>
-                    ))}
-                  </optgroup>
-                ) : null;
-              })}
-            </select>
-          </label>
+          <div className="toolbar">
+            <label className="sel">
+              <span className="lbl">
+                {t('lumen.librarySources.source', 'Library Source')}
+              </span>
+              <select
+                value={current.id}
+                onChange={(event) => setSelected(event.target.value)}
+              >
+                {categories.map((category) => {
+                  const group =
+                    visible?.filter((source) => source.category === category) ??
+                    [];
+                  return group.length ? (
+                    <optgroup label={labels[category]} key={category}>
+                      {group.map((source) => (
+                        <option value={source.id} key={source.id}>
+                          {source.label}
+                        </option>
+                      ))}
+                    </optgroup>
+                  ) : null;
+                })}
+              </select>
+            </label>
+          </div>
           <SourceShelf key={current.id} source={current} />
         </>
       ) : sources.data ? (
@@ -208,7 +214,7 @@ export default function LibrarySources() {
       ) : (
         <div className="detail-loading" aria-busy="true" />
       )}
-    </section>
+    </>
   );
 }
 
@@ -277,12 +283,14 @@ export function ManageLibrarySources() {
         ? categories.slice(0, 2)
         : categories.slice(2);
   return (
-    <section className="ph">
-      <header className="ph-row">
-        <h1>{t('lumen.librarySources.manage', 'Manage Sources')}</h1>
-        <Link className="btn btn-tonal" to="/library-sources">
-          {t('lumen.librarySources.title', 'Connected Libraries')}
-        </Link>
+    <>
+      <header className="ph">
+        <div className="ph-row">
+          <h1>{t('lumen.librarySources.manage', 'Manage Sources')}</h1>
+          <Link className="chip" to="/library-sources">
+            {t('lumen.librarySources.title', 'Connected Libraries')}
+          </Link>
+        </div>
       </header>
       {sources.error && (
         <ServiceNote
@@ -296,27 +304,37 @@ export function ManageLibrarySources() {
           {error}
         </p>
       )}
-      <ul className="setlist">
-        {sources.data?.map((source) => (
-          <li className="set" key={source.id}>
-            <div>
-              <b>{source.label}</b>
-              <small>
-                {providers[source.provider]} · {labels[source.category]}
-              </small>
-            </div>
-            <button className="btn btn-tonal" onClick={() => edit(source)}>
-              {t('i18n.edit', 'Edit')}
-            </button>
-            <button className="btn btn-tonal" onClick={() => setRemove(source)}>
-              {t('i18n.remove', 'Remove')}
-            </button>
-          </li>
-        ))}
-      </ul>
+      {!!sources.data?.length && (
+        <ul className="setlist">
+          {sources.data.map((source) => (
+            <li className="set" key={source.id}>
+              <div>
+                <b>{source.label}</b>
+                <small>
+                  {providers[source.provider]} · {labels[source.category]}
+                </small>
+              </div>
+              <div className="toolbar">
+                <button
+                  className="btn btn-quiet btn-sm"
+                  onClick={() => edit(source)}
+                >
+                  {t('i18n.edit', 'Edit')}
+                </button>
+                <button
+                  className="btn btn-quiet btn-sm"
+                  onClick={() => setRemove(source)}
+                >
+                  {t('i18n.remove', 'Remove')}
+                </button>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
       <form className="setlist" onSubmit={(event) => void change(event)}>
         <label className="set cfg-row">
-          {t('lumen.librarySources.name', 'Library Name')}
+          <b>{t('lumen.librarySources.name', 'Library Name')}</b>
           <input
             className="cfg-input"
             required
@@ -328,9 +346,9 @@ export function ManageLibrarySources() {
           />
         </label>
         <label className="set cfg-row">
-          {t('lumen.librarySources.provider', 'Provider')}
+          <b>{t('lumen.librarySources.provider', 'Provider')}</b>
           <select
-            className="cfg-input"
+            className="cfg-select"
             value={draft.provider}
             onChange={(event) => {
               const provider = event.target.value as Source['provider'];
@@ -354,9 +372,9 @@ export function ManageLibrarySources() {
           </select>
         </label>
         <label className="set cfg-row">
-          {t('lumen.librarySources.category', 'Category')}
+          <b>{t('lumen.librarySources.category', 'Category')}</b>
           <select
-            className="cfg-input"
+            className="cfg-select"
             value={draft.category}
             onChange={(event) =>
               setDraft({ ...draft, category: event.target.value as Category })
@@ -370,9 +388,11 @@ export function ManageLibrarySources() {
           </select>
         </label>
         <label className="set cfg-row">
-          {draft.provider === 'folder'
-            ? t('lumen.librarySources.path', 'Folder Path')
-            : t('lumen.librarySources.address', 'Server URL')}
+          <b>
+            {draft.provider === 'folder'
+              ? t('lumen.librarySources.path', 'Folder Path')
+              : t('lumen.librarySources.address', 'Server URL')}
+          </b>
           <input
             className="cfg-input"
             required
@@ -385,9 +405,11 @@ export function ManageLibrarySources() {
         </label>
         {(draft.provider === 'gaseous' || draft.provider === 'komga') && (
           <label className="set cfg-row">
-            {draft.provider === 'gaseous'
-              ? t('i18n.username', 'Username')
-              : t('lumen.librarySources.libraryId', 'Library ID')}
+            <b>
+              {draft.provider === 'gaseous'
+                ? t('i18n.username', 'Username')
+                : t('lumen.librarySources.libraryId', 'Library ID')}
+            </b>
             <input
               className="cfg-input"
               value={draft.username ?? ''}
@@ -399,9 +421,11 @@ export function ManageLibrarySources() {
         )}
         {draft.provider !== 'folder' && (
           <label className="set cfg-row">
-            {draft.provider === 'gaseous'
-              ? t('i18n.password', 'Password')
-              : t('lumen.librarySources.apiKey', 'API Credential')}
+            <b>
+              {draft.provider === 'gaseous'
+                ? t('i18n.password', 'Password')
+                : t('lumen.librarySources.apiKey', 'API Credential')}
+            </b>
             <input
               className="cfg-input"
               type="password"
@@ -419,7 +443,7 @@ export function ManageLibrarySources() {
             />
           </label>
         )}
-        <div className="dacts pc">
+        <div className="toolbar">
           <button className="btn btn-primary" type="submit" disabled={busy}>
             {t('i18n.save', 'Save')}
           </button>
@@ -445,6 +469,6 @@ export function ManageLibrarySources() {
           onConfirm={() => void change()}
         />
       )}
-    </section>
+    </>
   );
 }

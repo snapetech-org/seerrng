@@ -54,35 +54,38 @@ function BookShelf({ library }: { library: string }) {
           setSearch(query.trim());
         }}
       >
-        <input
-          className="cfg-input"
-          type="search"
-          aria-label={t('lumen.myBooks.search', 'Search My Books')}
-          placeholder={t('lumen.myBooks.search', 'Search My Books')}
-          value={query}
-          maxLength={160}
-          onChange={(event) => setQuery(event.target.value)}
-        />
-        <button className="btn btn-tonal" type="submit">
+        <label className="search">
+          <input
+            type="search"
+            aria-label={t('lumen.myBooks.search', 'Search My Books')}
+            placeholder={t('lumen.myBooks.search', 'Search My Books')}
+            value={query}
+            maxLength={160}
+            onChange={(event) => setQuery(event.target.value)}
+          />
+        </label>
+        <button className="btn btn-tonal btn-sm" type="submit">
           {t('i18n.search', 'Search')}
         </button>
-        <select
-          className="cfg-input"
-          aria-label={t('lumen.myBooks.format', 'Format')}
-          value={format}
-          onChange={(event) => {
-            setPage(0);
-            setFormat(event.target.value);
-          }}
-        >
-          <option value="all">
-            {t('lumen.myBooks.allFormats', 'All Formats')}
-          </option>
-          <option value="audiobook">
-            {t('lumen.search.audiobooks', 'Audiobooks')}
-          </option>
-          <option value="ebook">{t('lumen.search.books', 'Books')}</option>
-        </select>
+        <label className="sel">
+          <span className="lbl">{t('lumen.myBooks.format', 'Format')}</span>
+          <select
+            aria-label={t('lumen.myBooks.format', 'Format')}
+            value={format}
+            onChange={(event) => {
+              setPage(0);
+              setFormat(event.target.value);
+            }}
+          >
+            <option value="all">
+              {t('lumen.myBooks.allFormats', 'All Formats')}
+            </option>
+            <option value="audiobook">
+              {t('lumen.search.audiobooks', 'Audiobooks')}
+            </option>
+            <option value="ebook">{t('lumen.search.books', 'Books')}</option>
+          </select>
+        </label>
       </form>
       {shelf.error ? (
         <ServiceNote error={shelf.error} what="My Books" retry={shelf.reload} />
@@ -146,7 +149,7 @@ function BookShelf({ library }: { library: string }) {
               </article>
             ))}
           </div>
-          <div className="dacts pc">
+          <div className="toolbar">
             {page > 0 && (
               <button
                 className="btn btn-tonal"
@@ -225,21 +228,22 @@ export default function MyBooks() {
   };
 
   return (
-    <section className="ph">
-      <header className="ph-row">
-        <h1>{t('lumen.myBooks.title', 'My Books')}</h1>
-      </header>
-      {connection.data?.connected && (
-        <div className="toolbar">
-          <button
-            className="btn btn-tonal"
-            disabled={busy}
-            onClick={() => void changeConnection()}
-          >
-            {t('lumen.myBooks.disconnect', 'Disconnect Audiobookshelf')}
-          </button>
+    <>
+      <header className="ph">
+        <div className="ph-row">
+          <h1>{t('lumen.myBooks.title', 'My Books')}</h1>
+          {connection.data?.connected && (
+            <button
+              type="button"
+              className="chip"
+              disabled={busy}
+              onClick={() => void changeConnection()}
+            >
+              {t('lumen.myBooks.disconnect', 'Disconnect Audiobookshelf')}
+            </button>
+          )}
         </div>
-      )}
+      </header>
       {error && (
         <p className="note" role="alert">
           {error}
@@ -262,7 +266,7 @@ export default function MyBooks() {
         </p>
       ) : !connection.data.connected || reconnect ? (
         <form
-          className="setlist"
+          className="setlist signin-card"
           onSubmit={(event) => void changeConnection(event)}
         >
           <p className="note">
@@ -272,7 +276,7 @@ export default function MyBooks() {
             )}
           </p>
           <label className="set cfg-row">
-            {t('i18n.username', 'Username')}
+            <b>{t('i18n.username', 'Username')}</b>
             <input
               className="cfg-input"
               name="username"
@@ -282,7 +286,7 @@ export default function MyBooks() {
             />
           </label>
           <label className="set cfg-row">
-            {t('i18n.password', 'Password')}
+            <b>{t('i18n.password', 'Password')}</b>
             <input
               className="cfg-input"
               name="password"
@@ -305,20 +309,23 @@ export default function MyBooks() {
         />
       ) : current ? (
         <>
-          <label className="set cfg-row">
-            {t('lumen.myBooks.library', 'Book Library')}
-            <select
-              className="cfg-input"
-              value={current.id}
-              onChange={(event) => setLibrary(event.target.value)}
-            >
-              {libraries.data?.map((item) => (
-                <option key={item.id} value={item.id}>
-                  {item.name}
-                </option>
-              ))}
-            </select>
-          </label>
+          <div className="toolbar">
+            <label className="sel">
+              <span className="lbl">
+                {t('lumen.myBooks.library', 'Book Library')}
+              </span>
+              <select
+                value={current.id}
+                onChange={(event) => setLibrary(event.target.value)}
+              >
+                {libraries.data?.map((item) => (
+                  <option key={item.id} value={item.id}>
+                    {item.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
           <BookShelf key={current.id} library={current.id} />
         </>
       ) : libraries.data ? (
@@ -331,6 +338,6 @@ export default function MyBooks() {
       ) : (
         <div className="detail-loading" aria-busy="true" />
       )}
-    </section>
+    </>
   );
 }

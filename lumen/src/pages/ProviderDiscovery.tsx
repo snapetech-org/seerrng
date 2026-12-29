@@ -115,7 +115,7 @@ export default function ProviderDiscovery() {
             ))}
           </select>
         </label>
-        <label>
+        <label className="sel">
           <input
             type="checkbox"
             checked={unmatched}
