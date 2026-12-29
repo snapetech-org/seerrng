@@ -123,6 +123,10 @@ function fakeTmdbShow(tmdbId: number): TmdbTvDetails {
     original_language: 'en',
     keywords: { results: [] },
     external_ids: {},
+    seasons: [1, 2, 3, 4, 5].map((season_number) => ({
+      season_number,
+      episode_count: 8,
+    })),
   } as unknown as TmdbTvDetails;
 }
 

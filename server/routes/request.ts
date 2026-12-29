@@ -1,3 +1,4 @@
+import { getProviderSeasons } from '@server/api/metadata';
 import LidarrAPI from '@server/api/servarr/lidarr';
 import RadarrAPI from '@server/api/servarr/radarr';
 import ReadarrAPI from '@server/api/servarr/readarr';
@@ -5349,7 +5350,7 @@ requestRoutes.put<{ requestId: string }>(
                         )
                         .map((season) => season.seasonNumber)
                     );
-                    const filteredSelections = requestedSelections.flatMap(
+                    let filteredSelections = requestedSelections.flatMap(
                       (selection) => {
                         if (fullyRequestedSeasons.has(selection.seasonNumber)) {
                           return [];
@@ -5377,6 +5378,42 @@ requestRoutes.put<{ requestId: string }>(
 
                     let tmdbShow:
                       Awaited<ReturnType<TheMovieDb['getTvShow']>> | undefined;
+                    let providerSeasons:
+                      | Awaited<ReturnType<typeof getProviderSeasons>>
+                      | undefined;
+                    const newRequestedSeasonNumbers = new Set(
+                      filteredSelections
+                        .filter(
+                          ({ seasonNumber }) =>
+                            !currentSeasonNumbers.has(seasonNumber)
+                        )
+                        .map(({ seasonNumber }) => seasonNumber)
+                    );
+                    if (newRequestedSeasonNumbers.size > 0) {
+                      try {
+                        tmdbShow = await new TheMovieDb().getTvShow({
+                          tvId: request.media.tmdbId,
+                        });
+                        providerSeasons = await getProviderSeasons(tmdbShow);
+                        const providerSeasonNumbers = new Set(
+                          MediaRequest.filterSeasonsWithEpisodes(
+                            [...newRequestedSeasonNumbers],
+                            providerSeasons
+                          )
+                        );
+                        filteredSelections = filteredSelections.filter(
+                          ({ seasonNumber }) =>
+                            currentSeasonNumbers.has(seasonNumber) ||
+                            providerSeasonNumbers.has(seasonNumber)
+                        );
+                      } catch {
+                        return next({
+                          status: 503,
+                          message:
+                            'Unable to verify requested seasons. Try again later.',
+                        });
+                      }
+                    }
                     if (
                       !getSettings().main.partialRequestsEnabled &&
                       !isSingleEpisodeWatchAheadSelection(
@@ -5399,9 +5436,10 @@ requestRoutes.put<{ requestId: string }>(
                       }
 
                       try {
-                        tmdbShow = await new TheMovieDb().getTvShow({
+                        tmdbShow ??= await new TheMovieDb().getTvShow({
                           tvId: request.media.tmdbId,
                         });
+                        providerSeasons ??= await getProviderSeasons(tmdbShow);
                       } catch {
                         return next({
                           status: 503,
@@ -5411,7 +5449,7 @@ requestRoutes.put<{ requestId: string }>(
                       }
 
                       const allUnavailableSeasonNumbers = new Set(
-                        tmdbShow.seasons
+                        providerSeasons!
                           .filter(
                             (season) =>
                               season.episode_count > 0 &&
@@ -5477,6 +5515,7 @@ requestRoutes.put<{ requestId: string }>(
                         tmdbShow ??= await new TheMovieDb().getTvShow({
                           tvId: request.media.tmdbId,
                         });
+                        providerSeasons ??= await getProviderSeasons(tmdbShow);
                       } catch {
                         throw new TvSeasonWatchGateError(
                           503,
@@ -5511,7 +5550,7 @@ requestRoutes.put<{ requestId: string }>(
                         actor,
                         requestUserWithPlaybackCredentials,
                         request.media,
-                        tmdbShow.seasons.map((season) => ({
+                        providerSeasons!.map((season) => ({
                           seasonNumber: season.season_number,
                           episodeCount: season.episode_count,
                         })),

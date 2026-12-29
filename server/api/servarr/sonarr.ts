@@ -323,6 +323,20 @@ export class SonarrEpisodeSelectionPendingError extends Error {
   }
 }
 
+export class SonarrMissingSeasonsError extends Error {
+  constructor(
+    public readonly missingSeasonNumbers: number[],
+    title: string,
+    public readonly series?: SonarrSeries
+  ) {
+    const seasonLabel =
+      missingSeasonNumbers.length === 1 ? 'season' : 'seasons';
+    super(
+      `Sonarr does not have ${seasonLabel} ${missingSeasonNumbers.join(', ')} of ${title}`
+    );
+  }
+}
+
 export interface SonarrSeason {
   seasonNumber: number;
   monitored: boolean;
@@ -1135,6 +1149,7 @@ class SonarrAPI extends ServarrBase<{
         enableFutureSeasons: false,
       };
     }
+    const originalOptions = options;
     if (options.require4k) {
       await this.assert4kQualityProfile(options.profileId);
     }
@@ -1146,6 +1161,37 @@ class SonarrAPI extends ServarrBase<{
         this.getApiVersion(),
       ]);
       let series = matchedSeries;
+      const requestedSeasonNumbers = Array.from(
+        new Set([
+          ...options.seasons,
+          ...(options.episodeSelections ?? []).map(
+            (selection) => selection.seasonNumber
+          ),
+        ])
+      );
+      const availableSeasonNumbers = new Set(
+        series.seasons.map((season) => season.seasonNumber)
+      );
+      const missingSeasonNumbers = requestedSeasonNumbers.filter(
+        (seasonNumber) => !availableSeasonNumbers.has(seasonNumber)
+      );
+      if (
+        requestedSeasonNumbers.length > 0 &&
+        missingSeasonNumbers.length === requestedSeasonNumbers.length
+      ) {
+        throw new SonarrMissingSeasonsError(missingSeasonNumbers, series.title);
+      }
+      if (missingSeasonNumbers.length > 0) {
+        options = {
+          ...options,
+          seasons: options.seasons.filter((seasonNumber) =>
+            availableSeasonNumbers.has(seasonNumber)
+          ),
+          episodeSelections: options.episodeSelections?.filter((selection) =>
+            availableSeasonNumbers.has(selection.seasonNumber)
+          ),
+        };
+      }
       if (series.id) {
         await this.verifyExistingSeriesQuality(series, options);
       }
@@ -1325,6 +1371,14 @@ class SonarrAPI extends ServarrBase<{
             await this.searchSeries(updatedSeries.id);
           }
 
+          if (missingSeasonNumbers.length > 0) {
+            throw new SonarrMissingSeasonsError(
+              missingSeasonNumbers,
+              updatedSeries.title,
+              updatedSeries
+            );
+          }
+
           return updatedSeries;
         } else {
           logger.error('Failed to update series in Sonarr', {
@@ -1420,34 +1474,46 @@ class SonarrAPI extends ServarrBase<{
         throw new Error('Failed to add series to Sonarr');
       }
 
+      if (missingSeasonNumbers.length > 0) {
+        throw new SonarrMissingSeasonsError(
+          missingSeasonNumbers,
+          createdSeries.title,
+          createdSeries
+        );
+      }
+
       return createdSeries;
     } catch (e) {
       if (
         e instanceof SonarrEpisodeSelectionPendingError ||
-        e instanceof Servarr4kProfileError
+        e instanceof Servarr4kProfileError ||
+        e instanceof SonarrMissingSeasonsError
       ) {
         throw e;
       }
       if (isConflictError(e)) {
-        const existingSeries = await this.recoverExistingSeries(options).catch(
-          (recoveryError) => {
-            if (recoveryError instanceof Servarr4kProfileError)
-              throw recoveryError;
-            logger.warn(
-              'Failed to recover existing Sonarr series after conflict.',
-              {
-                label: 'Sonarr API',
-                errorMessage:
-                  recoveryError instanceof Error
-                    ? recoveryError.message
-                    : 'Unknown recovery error',
-                options,
-              }
-            );
+        const existingSeries = await this.recoverExistingSeries(
+          originalOptions
+        ).catch((recoveryError) => {
+          if (
+            recoveryError instanceof Servarr4kProfileError ||
+            recoveryError instanceof SonarrMissingSeasonsError
+          )
+            throw recoveryError;
+          logger.warn(
+            'Failed to recover existing Sonarr series after conflict.',
+            {
+              label: 'Sonarr API',
+              errorMessage:
+                recoveryError instanceof Error
+                  ? recoveryError.message
+                  : 'Unknown recovery error',
+              options,
+            }
+          );
 
-            return undefined;
-          }
-        );
+          return undefined;
+        });
 
         if (existingSeries) {
           return existingSeries;
@@ -1476,6 +1542,38 @@ class SonarrAPI extends ServarrBase<{
     }
 
     await this.verifyExistingSeriesQuality(series, options);
+
+    const requestedSeasonNumbers = Array.from(
+      new Set([
+        ...options.seasons,
+        ...(options.episodeSelections ?? []).map(
+          (selection) => selection.seasonNumber
+        ),
+      ])
+    );
+    const availableSeasonNumbers = new Set(
+      series.seasons.map((season) => season.seasonNumber)
+    );
+    const missingSeasonNumbers = requestedSeasonNumbers.filter(
+      (seasonNumber) => !availableSeasonNumbers.has(seasonNumber)
+    );
+    if (
+      requestedSeasonNumbers.length > 0 &&
+      missingSeasonNumbers.length === requestedSeasonNumbers.length
+    ) {
+      throw new SonarrMissingSeasonsError(missingSeasonNumbers, series.title);
+    }
+    if (missingSeasonNumbers.length > 0) {
+      options = {
+        ...options,
+        seasons: options.seasons.filter((seasonNumber) =>
+          availableSeasonNumbers.has(seasonNumber)
+        ),
+        episodeSelections: options.episodeSelections?.filter((selection) =>
+          availableSeasonNumbers.has(selection.seasonNumber)
+        ),
+      };
+    }
 
     logger.warn('Recovered existing Sonarr series after add conflict.', {
       label: 'Sonarr API',
@@ -1508,6 +1606,14 @@ class SonarrAPI extends ServarrBase<{
       );
     } else if (options.searchNow && updatedSeries.id) {
       await this.searchSeries(updatedSeries.id);
+    }
+
+    if (missingSeasonNumbers.length > 0) {
+      throw new SonarrMissingSeasonsError(
+        missingSeasonNumbers,
+        updatedSeries.title,
+        updatedSeries
+      );
     }
 
     return updatedSeries;
