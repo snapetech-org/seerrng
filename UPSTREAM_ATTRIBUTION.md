@@ -1,6 +1,6 @@
 # Upstream source attribution
 
-This ledger publicly credits 207 source records from [seerr-team/seerr](https://github.com/seerr-team/seerr) that informed implemented behavior, maintained documentation, release notes, or active plans in this fork.
+This ledger publicly credits 208 source records from [seerr-team/seerr](https://github.com/seerr-team/seerr) that informed implemented behavior, maintained documentation, release notes, or active plans in this fork.
 
 The linked people made their reports, suggestions, discussions, or code contributions to the upstream project. This is source credit only: it does not claim that they contributed directly to this fork, endorsed it, or participated in the fork integration.
 
@@ -292,6 +292,8 @@ The source files below come from the Seerr v3.5.1 snapshot prepared for the upst
 - [Seerr v3.5.1 UserLinkedAccountsSettings component source code](https://github.com/seerr-team/seerr/blob/564bfb08b54caa374bddaf820abfd226e5e69151/src/components/UserProfile/UserSettings/UserLinkedAccountsSettings/index.tsx) — informed SeerrOrig's linked media-server account cards and primary link menu; SeerrNG identity providers and discovery integrations remain available in a collapsed extension area. The linked source snapshot was authored and contributed to upstream Seerr by [@gauthier-th](https://github.com/gauthier-th); SeerrNG independently adapted the presentation and preserved account actions, without implying direct contribution to or endorsement of SeerrNG.
 - [Seerr v3.5.1 SettingsMain source](https://github.com/seerr-team/seerr/blob/564bfb08b54caa374bddaf820abfd226e5e69151/src/components/Settings/SettingsMain/index.tsx) — used to restore SeerrOrig's global settings heading, description, form hierarchy, shared-control order, and Hide Requested Media preference; SeerrNG-only controls such as 4K request behavior remain in labeled disclosures. This source is part of the upstream v3.5.1 release contributed to Seerr by [@gauthier-th](https://github.com/gauthier-th); SeerrNG independently adapted it without implying direct contribution to or endorsement of SeerrNG.
 
+- [PR #3805](https://github.com/seerr-team/seerr/pull/3805) — “fix(requests): stop treating deleted seasons as requested,” contributed to upstream Seerr by [@fallenbagel](https://github.com/fallenbagel). SeerrNG independently adapted completed-season eligibility, request selection, and retry dispatch while preserving its multi-media and episode-selection behavior. **Disposition: behavior adapted.**
+
 ## Referenced or in-progress upstream sources
 
 These additional records are cited by maintained fork source, documentation, release notes, or plans. They are credited as idea/provenance sources without claiming complete implementation.
@@ -302,7 +304,7 @@ These additional records are cited by maintained fork source, documentation, rel
 - [Seerr PR #3166](https://github.com/seerr-team/seerr/pull/3166) — upstream contribution by [@TheReaperJay](https://github.com/TheReaperJay), proposing per-dimension Discover inclusion and exclusion filters. SeerrNG independently adapted genre, studio, series-status, and streaming-provider filtering. **Disposition: partially implemented.** Original-language and country exclusions, including bounded post-filter backfill and pagination estimates, remain deferred; those controls are not available in SeerrNG. This scope was recorded in SeerrNG PR #291.
 - [Seerr PR #3796](https://github.com/seerr-team/seerr/pull/3796) — the open, unmerged fix for empty `settings.json`, contributed to upstream Seerr by [@fallenbagel](https://github.com/fallenbagel), in response to [issue #3768](https://github.com/seerr-team/seerr/issues/3768) reported by [@aukesj](https://github.com/aukesj). SeerrNG independently adapted the empty-file guard while preserving its private settings-file locking and path protections. **Disposition: SeerrNG adaptation implemented; upstream PR remains open and unmerged.**
 
-_Attribution ledger refreshed 2026-12-29; 209 source records._
+_Attribution ledger refreshed 2026-12-29; 210 source records._
 
 ## External dependency security backports
 

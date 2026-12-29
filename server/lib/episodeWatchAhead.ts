@@ -21,7 +21,7 @@ import MediaRequest, {
   runWithRequestAdmission,
 } from '@server/entity/MediaRequest';
 import SeasonRequest, {
-  isActiveSeasonRequest,
+  isOutstandingSeasonRequest,
 } from '@server/entity/SeasonRequest';
 import { User } from '@server/entity/User';
 import type { SeasonEpisodeSelection } from '@server/interfaces/api/seasonInterfaces';
@@ -250,7 +250,7 @@ const getProgressFromRequest = (
 const getStartingProgress = (
   request: MediaRequest
 ): WatchAheadProgress | undefined => {
-  const seasons = request.seasons?.filter(isActiveSeasonRequest) ?? [];
+  const seasons = request.seasons?.filter(isOutstandingSeasonRequest) ?? [];
   if (seasons.length !== 1 || seasons[0].episodeNumbers?.length !== 1)
     return undefined;
   const episodeNumber = seasons[0].episodeNumbers[0];
@@ -308,7 +308,7 @@ export const getCoveredEpisodeKeys = (
     }
 
     for (const season of request.seasons ?? []) {
-      if (!isActiveSeasonRequest(season)) continue;
+      if (!isOutstandingSeasonRequest(season)) continue;
       if (season.episodeNumbers == null) {
         for (const episode of episodes) {
           if (episode.seasonNumber === season.seasonNumber) {

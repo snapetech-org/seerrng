@@ -30,7 +30,7 @@ import defineMessages from '@app/utils/defineMessages';
 import { isDiscoverNavigationContextId } from '@app/utils/discoverNavigation';
 import { mediaRefreshInterval } from '@app/utils/refreshIntervalHelper';
 import { getSafeHref } from '@app/utils/safeUrl';
-import { isActiveSeasonRequest } from '@app/utils/tvRequestSelection';
+import { isOutstandingSeasonRequest } from '@app/utils/tvRequestSelection';
 import {
   CogIcon,
   ExclamationTriangleIcon,
@@ -275,7 +275,7 @@ const TvDetails = ({
       )
       .flatMap((request) =>
         request.seasons
-          .filter(isActiveSeasonRequest)
+          .filter(isOutstandingSeasonRequest)
           .map((season) => season.seasonNumber)
       );
     const availableSeasons = (data.mediaInfo?.seasons ?? [])
