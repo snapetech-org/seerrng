@@ -63,6 +63,7 @@ export interface Prefs {
   theme: 'dark' | 'light' | 'system';
   musicPlayer: MusicPlayer; // where Play on music goes
   musicPreviews: boolean; // 30-second previews of songs not downloaded yet
+  bookLibrarySource?: string;
 }
 
 export const DEFAULT_PREFS: Prefs = {
@@ -105,6 +106,11 @@ export const RESETTABLE_PREFS: readonly ResettablePref[] = [
     path: 'musicPreviews',
     labelKey: 'lumen.music.previews',
     fallback: '30-second previews',
+  },
+  {
+    path: 'bookLibrarySource',
+    labelKey: 'lumen.me.bookLibrarySource',
+    fallback: 'Preferred book library',
   },
   {
     path: 'hoverRequest',
@@ -380,6 +386,13 @@ const cleanPrefs = (value: unknown): Partial<Prefs> => {
     clean.theme = source.theme as Prefs['theme'];
   const savedPlayer = asMusicPlayer(source.musicPlayer);
   if (savedPlayer) clean.musicPlayer = savedPlayer;
+  if (
+    typeof source.bookLibrarySource === 'string' &&
+    /^(?:auto|audiobookshelf|service:(?:0|[1-9]\d{0,9}))$/.test(
+      source.bookLibrarySource
+    )
+  )
+    clean.bookLibrarySource = source.bookLibrarySource;
   if (source.rows && typeof source.rows === 'object') {
     const rows = record(source.rows);
     clean.rows = Object.fromEntries(
@@ -407,6 +420,14 @@ const merge = (
     } else if (key === 'musicPlayer') {
       const player = asMusicPlayer(values.musicPlayer);
       if (player) next.musicPlayer = player;
+    } else if (key === 'bookLibrarySource') {
+      if (
+        typeof values.bookLibrarySource === 'string' &&
+        /^(?:auto|audiobookshelf|service:(?:0|[1-9]\d{0,9}))$/.test(
+          values.bookLibrarySource
+        )
+      )
+        next.bookLibrarySource = values.bookLibrarySource;
     } else if (typeof values[key] === 'boolean') next[key] = values[key];
   }
   return next;

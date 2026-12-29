@@ -343,4 +343,35 @@ describe('BookOrbit acquisition contract', () => {
     assert.equal(BookOrbitAPI.hasFormat(books[0], 'audiobook'), true);
     assert.equal(api.calls[1].path, '/api/v1/books/query');
   });
+
+  it('reads a bounded, format-filtered BookOrbit inventory page', async () => {
+    const api = new InspectBookOrbitAPI([
+      { accessToken: 'token' },
+      {
+        items: [
+          {
+            id: 7,
+            title: 'Paged Orbit',
+            authors: ['Writer'],
+            files: [{ id: 70, format: 'epub', role: 'content' }],
+          },
+        ],
+        total: 130,
+      },
+    ]);
+    const result = await api.getImportedBooksPage('ebook', 2, 48);
+    assert.equal(result.total, 130);
+    assert.deepEqual(
+      result.items.map(({ id }) => id),
+      [7]
+    );
+    assert.deepEqual(api.calls[1].body, {
+      sort: [{ field: 'title', dir: 'asc' }],
+      pagination: { page: 2, size: 48 },
+    });
+    await assert.rejects(
+      api.getImportedBooksPage('ebook', 0, 101),
+      /outside the safe range/
+    );
+  });
 });

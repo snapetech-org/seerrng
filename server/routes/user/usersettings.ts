@@ -1322,6 +1322,7 @@ const parseLumenPreferences = (
     'theme',
     'rows',
     'musicPlayer',
+    'bookLibrarySource',
   ]);
   if (Object.keys(source).some((key) => !allowed.has(key))) {
     return { error: 'lumenPreferences contains an unsupported preference.' };
@@ -1358,6 +1359,21 @@ const parseLumenPreferences = (
     value.musicPlayer = source.musicPlayer as NonNullable<
       UserLumenPreferences['musicPlayer']
     >;
+  }
+
+  if (hasOwn(source, 'bookLibrarySource')) {
+    if (
+      typeof source.bookLibrarySource !== 'string' ||
+      !/^(?:auto|audiobookshelf|service:(?:0|[1-9]\d{0,9}))$/.test(
+        source.bookLibrarySource
+      )
+    ) {
+      return {
+        error:
+          'lumenPreferences.bookLibrarySource must be auto, audiobookshelf, or a configured book service ID.',
+      };
+    }
+    value.bookLibrarySource = source.bookLibrarySource;
   }
 
   if (hasOwn(source, 'rows')) {

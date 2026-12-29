@@ -407,6 +407,50 @@ export default class BookOrbitAPI extends ExternalAPI {
     return this.parseBook(book);
   }
 
+  public async getImportedBooksPage(
+    format: BookOrbitFormat,
+    page: number,
+    size = 48
+  ): Promise<{ items: BookOrbitLibraryBook[]; total: number }> {
+    if (
+      !Number.isSafeInteger(page) ||
+      page < 0 ||
+      page > 1000 ||
+      !Number.isSafeInteger(size) ||
+      size < 1 ||
+      size > 100
+    ) {
+      throw new Error('BookOrbit library page is outside the safe range.');
+    }
+    const response = await this.call<unknown>('POST', '/api/v1/books/query', {
+      sort: [{ field: 'title', dir: 'asc' }],
+      pagination: { page, size },
+    });
+    if (
+      !isRecord(response) ||
+      !Array.isArray(response.items) ||
+      !Number.isSafeInteger(response.total) ||
+      (response.total as number) < 0 ||
+      (response.total as number) > 50_000 ||
+      response.items.length > size ||
+      (page * size < (response.total as number) && response.items.length === 0)
+    ) {
+      throw new Error(
+        'BookOrbit library page is invalid or exceeds the scan limit.'
+      );
+    }
+    const seen = new Set<number>();
+    const items: BookOrbitLibraryBook[] = [];
+    for (const raw of response.items) {
+      const book = this.parseBook(raw);
+      if (seen.has(book.id))
+        throw new Error('BookOrbit repeated a library book.');
+      seen.add(book.id);
+      if (BookOrbitAPI.hasFormat(book, format)) items.push(book);
+    }
+    return { items, total: response.total as number };
+  }
+
   private parseBook(raw: unknown): BookOrbitLibraryBook {
     if (!isRecord(raw) || !validId(raw.id) || !Array.isArray(raw.files)) {
       throw new Error('BookOrbit returned an invalid book.');

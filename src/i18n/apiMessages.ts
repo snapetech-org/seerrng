@@ -387,6 +387,7 @@ export const apiMessages: Record<
   m17d57629db8605298e9c: 'Choose a new lowercase kebab-case custom theme ID.',
   m17da997520be40aacfc0: 'sonarrSeasonType must be a valid Sonarr order name.',
   m17eba3831257a10b897e: 'Invalid blocklist identifier.',
+  m17ecc3a2769bb5f73d0b: 'Connect to Audiobookshelf.',
   m17f4c647d60f3b5a4dda:
     'Selected Sonarr server does not match the requested quality tier.',
   m180eb989739a51ba4ea8: 'serverId must be a valid ID.',
@@ -562,6 +563,7 @@ export const apiMessages: Record<
     'Settings file is empty; SeerrNG will not overwrite it. Restore it from a backup or delete it to run setup again.',
   m23f1d21c34734b753495:
     '{value0} {value1} must be {value2} characters or fewer.',
+  m2408f49ad2f9883db441: 'Select an Audiobookshelf library.',
   m2415da50b3f33c9a6d04:
     'slskdN could not be reached. Check the hostname and port.',
   m243902fc51925cd0d290:
@@ -832,6 +834,7 @@ export const apiMessages: Record<
   m355a58f69bf82f68cfd2: 'Unverified artist',
   m3566aee57a48c3c4b094: 'None of those issues can be fixed automatically.',
   m3583e9ce40e4a7112e45: 'Adult scene cover not found.',
+  m358d3b580209b9785733: 'Audiobookshelf needs sign-in.',
   m359740ec89cd39911a83: 'profiles cannot contain more than {value0} entries.',
   m359d92c8c887360aa27b:
     'No downloadable copy was found on Soulseek within two weeks.',
@@ -1104,6 +1107,7 @@ export const apiMessages: Record<
   m45f45b21f5c5e488777e:
     'At most 1000 Bindery requester mappings may be configured.',
   m4608365512423e45226e: 'SMTP connection timed out',
+  m462195754aad9bff353e: 'Bindery library page is outside the safe range.',
   m46254b1452cb394b727c: 'Search request must be an object.',
   m46483ed43e8fe1041f56: 'BackIssue did not return the added series ID.',
   m469147b9096ca76595ba: 'Not available.',
@@ -1421,6 +1425,8 @@ export const apiMessages: Record<
   m58c2da0843b04b36b032: '{value0} must be between 1 and 65535.',
   m58ca5ead5465774d1911: 'The vision provider returned HTTP {value0}.',
   m58cc0af8b9cf2a23c4bd: 'A valid user ID is required for a security read.',
+  m58cc8783411fd5a1d0d8:
+    'The selected book library could not complete this request.',
   m58d3c977f18d617c1088: 'Series catalog not found.',
   m58e5ab262525e0e6fd47: 'Music requests are unavailable for this user.',
   m58e73cf3faa98140c27e: '{value0} logo paths are invalid.',
@@ -1979,6 +1985,7 @@ export const apiMessages: Record<
   m7ae5301abd64b94de5ac: 'contentRestricted is invalid.',
   m7aea92f5daec833edaa5: 'Could not read watch statistics from Jellystat.',
   m7b047a70a074e5d4972d: 'Invalid retry confirmation.',
+  m7b12cad05a4a5d1bde89: 'BookOrbit library page is outside the safe range.',
   m7b485c85571cf60cc007: 'Books by author: {value0}',
   m7b4c0fda1ca5322c8db7:
     "You do not have permission to modify this user''s email.",
@@ -2700,6 +2707,8 @@ export const apiMessages: Record<
   maa53878694287153b659: 'Invalid log read limit.',
   maa5bb704d4076935c1b3: 'Collection status could not be verified.',
   maa82785965f41146fadf: 'Each season mapping must contain two season numbers.',
+  maa9be0129434e993ae55:
+    'lumenPreferences.bookLibrarySource must be auto, audiobookshelf, or a configured book service ID.',
   maaa6c089e3a66d9a53b2: '[MusicBrainz] Failed to search albums: {value0}',
   maab919f42e99197dd73f: 'Unable to retrieve issue counts.',
   maaed15900b6a176107a3: 'Unable to load this artist.',
