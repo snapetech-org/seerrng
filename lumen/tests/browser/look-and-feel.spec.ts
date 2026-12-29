@@ -298,6 +298,30 @@ test('the way back sits clear of a settings page title', async ({ page }) => {
   expect(heading!.y - back!.y - back!.height).toBeGreaterThanOrEqual(6);
 });
 
+test('the account picture stays at the end of the title row on phones', async ({
+  page,
+}) => {
+  await mocks(page);
+  for (const width of [390, 440, 500]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(testAppPath('/requests'));
+    const row = page.locator('.ph-row').first();
+    const link = row.getByRole('link', { name: 'Book Series Requests' });
+    await expect(link).toBeVisible();
+    const [bar, title, picture, button] = await Promise.all([
+      row.boundingBox(),
+      row.getByRole('heading', { level: 1 }).boundingBox(),
+      row.locator('.ph-only-avatar').boundingBox(),
+      link.boundingBox(),
+    ]);
+    expect(
+      bar!.x + bar!.width - picture!.x - picture!.width
+    ).toBeLessThanOrEqual(2);
+    expect(button!.y).toBeGreaterThanOrEqual(title!.y + title!.height + 6);
+    expect(button!.y - title!.y - title!.height).toBeLessThanOrEqual(24);
+  }
+});
+
 test('phone filters fit their row and all fields are the same height', async ({
   page,
 }, info) => {
