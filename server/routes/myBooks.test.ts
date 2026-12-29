@@ -76,19 +76,26 @@ test('personal library access is scoped to the connected browser and Audiobooksh
       },
     ]
   );
-  mock.method(AudiobookshelfAPI.prototype, 'getLibraryItems', async () => ({
-    results: [
-      {
-        id: 'private-import',
-        mediaType: 'book',
-        media: {
-          metadata: { title: 'Personal Import', authorName: 'Private Author' },
-          numTracks: 1,
+  const items = mock.method(
+    AudiobookshelfAPI.prototype,
+    'getLibraryItems',
+    async () => ({
+      results: [
+        {
+          id: 'private-import',
+          mediaType: 'book',
+          media: {
+            metadata: {
+              title: 'Personal Import',
+              authorName: 'Private Author',
+            },
+            numTracks: 1,
+          },
         },
-      },
-    ],
-    total: 1,
-  }));
+      ],
+      total: 1,
+    })
+  );
   mock.method(
     AudiobookshelfAPI.prototype,
     'getLibraryItem',
@@ -125,6 +132,10 @@ test('personal library access is scoped to the connected browser and Audiobooksh
     .expect(200);
   assert.equal(page.body.items[0].title, 'Personal Import');
   assert.equal(page.body.items[0].catalogId, undefined);
+  await request(app)
+    .get('/my-books/libraries/account-books/items?page=1001')
+    .expect(400);
+  assert.equal(items.mock.callCount(), 1);
   await request(app).get('/my-books/items/not-shared/cover').expect(404);
   assert.equal(cover.mock.callCount(), 0);
   await request(app)
