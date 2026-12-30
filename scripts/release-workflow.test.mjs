@@ -143,6 +143,41 @@ test('release workflows use GitHub-hosted runners, including Windows packaging',
   );
 });
 
+test('Lumen release uses available capacity without a duplicate release trigger', () => {
+  const publisher = readWorkflow('lumen-release.yml');
+  assert.deepEqual(Object.keys(publisher.on).sort(), [
+    'workflow_call',
+    'workflow_dispatch',
+  ]);
+  assert.equal(
+    publisher.jobs.validate.if,
+    "github.repository == 'snapetech-org/seerrng' && github.ref == 'refs/heads/main'"
+  );
+
+  for (const jobName of ['validate', 'manifest', 'stable-alias']) {
+    const runner = publisher.jobs[jobName]['runs-on'];
+    assert.match(runner, /NG_JIT_READY/u, jobName);
+    assert.match(runner, /NG_PAID_LINUX_READY/u, jobName);
+    assert.match(runner, /NG_PAID_LINUX_LABEL/u, jobName);
+    assert.match(runner, /ubuntu-24\.04/u, jobName);
+  }
+
+  const nativeImage = publisher.jobs['native-image'];
+  assert.deepEqual(
+    nativeImage.strategy.matrix.include.map(({ arch }) => arch),
+    ['amd64', 'arm64']
+  );
+  assert.equal(
+    nativeImage['runs-on'].includes(
+      "matrix.arch == 'arm64' && 'ubuntu-24.04-arm'"
+    ),
+    true
+  );
+  assert.match(nativeImage['runs-on'], /NG_JIT_READY/u);
+  assert.match(nativeImage['runs-on'], /NG_PAID_LINUX_READY/u);
+  assert.match(nativeImage['runs-on'], /ubuntu-24\.04/u);
+});
+
 test('every release job that calls GitHub CLI installs the pinned CLI first', () => {
   const release = readWorkflow('release.yml');
   const ghJobs = Object.entries(release.jobs).filter(([, job]) =>
