@@ -1,0 +1,10 @@
+{
+  "name": "@seerrng/html-minifier-terser-compat",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "main": "index.cjs",
+  "dependencies": {
+    "html-minifier": "5.7.0"
+  }
+}
