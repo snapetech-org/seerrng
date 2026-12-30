@@ -20,7 +20,9 @@ A household member can check whether a title is available, request the missing e
 | Games, comics and other media | The provider for that library and a compatible release | [Feature comparison](docs/feature-comparison.md) · [Current status](guides/discovery-and-requests.md#project-status) |
 | People and access | Household accounts, permissions and optional sign-in provider | [Users](docs/using-seerr/settings/users/index.md) · [OIDC](docs/using-seerr/settings/users/oidc.md) |
 
-[Browse books](public/readme-books-covers.jpg) · [Browse music](public/readme-music-covers.jpg) · [Personalize the interface](guides/discovery-and-requests.md#make-the-interface-your-own)
+<a href="docs/readme/requests.webp"><img src="docs/readme/requests.webp" width="100%" alt="Lumen request queue with approval controls and availability for books, TV, movies, music and games" /></a>
+
+[PersiusNG requests](docs/interface-themes/evidence/persiusng-native-requests-1726.jpg) · [Select seasons on a phone](docs/interface-themes/evidence/persiusng-native-season-dialog-390.jpg) · [Personalize the interface](guides/discovery-and-requests.md#make-the-interface-your-own)
 
 ## Install or migrate
 
