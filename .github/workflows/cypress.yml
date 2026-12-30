@@ -33,8 +33,10 @@ permissions:
   contents: read
 
 concurrency:
-  group: cypress-${{ inputs.pr_sha || github.ref }}
-  cancel-in-progress: true
+  # Supersession belongs to the parent. A manual rerun must not cancel a
+  # required image validation or a different revision under test.
+  group: cypress-${{ github.workflow }}-${{ inputs.pr_sha || github.sha }}
+  queue: max
 
 jobs:
   cypress-run:

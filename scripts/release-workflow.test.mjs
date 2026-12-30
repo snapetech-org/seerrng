@@ -1234,7 +1234,7 @@ test('release assets support trusted reuse and main-only manual dispatch', () =>
   );
   assert.equal(
     assets.jobs.build.if,
-    "(inputs.mac_archive_run_id == '' || github.workflow == 'Build Release Assets') && github.ref == 'refs/heads/main' && inputs.action_tag == 'release' && inputs.runner_pool_tag == 'public'"
+    "inputs.reuse_complete_set != true && (inputs.mac_archive_run_id == '' || github.workflow == 'Build Release Assets') && github.ref == 'refs/heads/main' && inputs.action_tag == 'release' && inputs.runner_pool_tag == 'public'"
   );
   assert.equal(workflowCall.inputs.reuse_windows_x64_artifact.type, 'boolean');
   assert.equal(

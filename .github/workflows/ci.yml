@@ -44,7 +44,7 @@ env:
   GHCR_IMAGE: ghcr.io/snapetech-org/seerrng
 
 concurrency:
-  group: ng-ci-${{ github.event_name }}-${{ inputs.pr_number || github.event.pull_request.number || github.ref }}-${{ inputs.action || 'ci' }}
+  group: ng-ci-${{ github.event_name }}-${{ inputs.pr_number || github.event.pull_request.number || github.ref }}-${{ inputs.action || 'ci' }}-${{ inputs.action == 'publish-image' && github.sha || 'validation' }}
   cancel-in-progress: ${{ inputs.action != 'publish-image' }}
 
 jobs:
@@ -61,6 +61,7 @@ jobs:
       github.event.pull_request.head.repo.full_name == github.repository &&
       github.event.pull_request.head.repo.id == github.repository_id &&
       github.event.pull_request.base.ref == 'main'
+    timeout-minutes: 3
     runs-on: ubuntu-24.04
     permissions:
       actions: write
@@ -137,7 +138,7 @@ jobs:
       github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' &&
       ((inputs.pr_number != '' && inputs.pr_sha != '' && inputs.target_run_id != '' &&
         github.actor == 'github-actions[bot]' && inputs.action == 'ci') ||
-       (inputs.pr_number == '' && (inputs.action == 'ci' || inputs.action == 'browser' || inputs.action == 'contracts' || inputs.action == 'publish-image')))
+       (inputs.pr_number == '' && inputs.pr_sha == '' && inputs.target_run_id == '' && (inputs.action == 'ci' || inputs.action == 'browser' || inputs.action == 'contracts' || inputs.action == 'publish-image')))
     name: Release-note contract
     permissions:
       contents: read
@@ -217,15 +218,16 @@ jobs:
           node .ci-release-tooling/scripts/check-changelog-tags.mjs
 
   i18n-and-tooling:
+    needs: release-notes
     if: >-
       github.event_name == 'workflow_dispatch' &&
       github.ref == 'refs/heads/main' &&
       ((inputs.pr_number != '' && inputs.pr_sha != '' && inputs.target_run_id != '' &&
         github.actor == 'github-actions[bot]' && inputs.action == 'ci') ||
-       (inputs.pr_number == '' && (inputs.action == 'ci' || inputs.action == 'browser' || inputs.action == 'publish-image')))
+       (inputs.pr_number == '' && inputs.pr_sha == '' && inputs.target_run_id == '' && (inputs.action == 'ci' || inputs.action == 'browser' || inputs.action == 'publish-image')))
     name: i18n and tooling tests
     timeout-minutes: 45
-    runs-on: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && !inputs.pr_number && vars.NG_JIT_READY == 'true' && vars.NG_HOSTED_FIRST != 'true' && github.run_attempt == 1 && fromJSON(format('{{"group":"ng-shared-main-jit","labels":["self-hosted","linux","x64","ng-shared-main-seerrng","ng-main-run-{0}"]}}', github.run_id)) || (github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && !inputs.pr_number && vars.NG_PAID_LINUX_READY == 'true' && vars.NG_PAID_LINUX_LABEL != '' && vars.NG_PREFER_PAID_LINUX == 'true' && vars.NG_PAID_LINUX_LABEL) || 'ubuntu-24.04' }}
+    runs-on: ubuntu-24.04
     services:
       postgres:
         image: postgres:16-alpine@sha256:57c72fd2a128e416c7fcc499958864df5301e940bca0a56f58fddf30ffc07777
@@ -282,15 +284,16 @@ jobs:
         run: pnpm test:tooling
 
   test:
+    needs: release-notes
     if: >-
       github.event_name == 'workflow_dispatch' &&
       github.ref == 'refs/heads/main' &&
       ((inputs.pr_number != '' && inputs.pr_sha != '' && inputs.target_run_id != '' &&
         github.actor == 'github-actions[bot]' && inputs.action == 'ci') ||
-       (inputs.pr_number == '' && (inputs.action == 'ci' || inputs.action == 'publish-image')))
+       (inputs.pr_number == '' && inputs.pr_sha == '' && inputs.target_run_id == '' && (inputs.action == 'ci' || inputs.action == 'publish-image')))
     name: Lint, typecheck, and production build
     timeout-minutes: 60
-    runs-on: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && !inputs.pr_number && vars.NG_JIT_READY == 'true' && vars.NG_HOSTED_FIRST != 'true' && github.run_attempt == 1 && fromJSON(format('{{"group":"ng-shared-main-jit","labels":["self-hosted","linux","x64","ng-shared-main-seerrng","ng-main-run-{0}"]}}', github.run_id)) || (github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && !inputs.pr_number && vars.NG_PAID_LINUX_READY == 'true' && vars.NG_PAID_LINUX_LABEL != '' && vars.NG_PREFER_PAID_LINUX == 'true' && vars.NG_PAID_LINUX_LABEL) || 'ubuntu-24.04' }}
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -329,18 +332,19 @@ jobs:
         run: pnpm bundle:check
 
   unit-test:
+    needs: release-notes
     if: >-
       github.event_name == 'workflow_dispatch' &&
       github.ref == 'refs/heads/main' &&
       ((inputs.pr_number != '' && inputs.pr_sha != '' && inputs.target_run_id != '' &&
         github.actor == 'github-actions[bot]' && inputs.action == 'ci') ||
-       (inputs.pr_number == '' && (inputs.action == 'ci' || inputs.action == 'publish-image')))
+       (inputs.pr_number == '' && inputs.pr_sha == '' && inputs.target_run_id == '' && (inputs.action == 'ci' || inputs.action == 'publish-image')))
     name: Vitest shard ${{ matrix.shard }} of 4
     timeout-minutes: 75
-    runs-on: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && !inputs.pr_number && vars.NG_JIT_READY == 'true' && vars.NG_HOSTED_FIRST != 'true' && github.run_attempt == 1 && fromJSON(format('{{"group":"ng-shared-main-jit","labels":["self-hosted","linux","x64","ng-shared-main-seerrng","ng-main-run-{0}"]}}', github.run_id)) || (github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && !inputs.pr_number && vars.NG_PAID_LINUX_READY == 'true' && vars.NG_PAID_LINUX_LABEL != '' && vars.NG_PREFER_PAID_LINUX == 'true' && vars.NG_PAID_LINUX_LABEL) || 'ubuntu-24.04' }}
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 2
       matrix:
         include:
           - shard: 1
@@ -371,18 +375,19 @@ jobs:
       - name: Run Vitest shard
         env:
           CI: true
-        run: pnpm test:ci --shard=${{ matrix.shard }}/4
+        run: pnpm test:ci --shard=${{ matrix.shard }}/4 --maxWorkers=2
 
   node-test:
+    needs: release-notes
     if: >-
       github.event_name == 'workflow_dispatch' &&
       github.ref == 'refs/heads/main' &&
       ((inputs.pr_number != '' && inputs.pr_sha != '' && inputs.target_run_id != '' &&
         github.actor == 'github-actions[bot]' && inputs.action == 'ci') ||
-       (inputs.pr_number == '' && (inputs.action == 'ci' || inputs.action == 'publish-image')))
+       (inputs.pr_number == '' && inputs.pr_sha == '' && inputs.target_run_id == '' && (inputs.action == 'ci' || inputs.action == 'publish-image')))
     name: Native TypeScript tests
     timeout-minutes: 75
-    runs-on: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && !inputs.pr_number && vars.NG_JIT_READY == 'true' && vars.NG_HOSTED_FIRST != 'true' && github.run_attempt == 1 && fromJSON(format('{{"group":"ng-shared-main-jit","labels":["self-hosted","linux","x64","ng-shared-main-seerrng","ng-main-run-{0}"]}}', github.run_id)) || (github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && !inputs.pr_number && vars.NG_PAID_LINUX_READY == 'true' && vars.NG_PAID_LINUX_LABEL != '' && vars.NG_PREFER_PAID_LINUX == 'true' && vars.NG_PAID_LINUX_LABEL) || 'ubuntu-24.04' }}
+    runs-on: ubuntu-24.04
     container:
       image: node:24.24.0-bookworm@sha256:2eff7bfe375e165896a9398f15ec98647a1882909c9fb31fca16dd3e1dfe3624
     steps:
@@ -407,18 +412,19 @@ jobs:
       - name: Run native Node test suite
         env:
           CI: true
-        run: pnpm test:node --test-concurrency=4
+        run: pnpm test:node --test-concurrency=2
 
   jellyfin-plugin:
+    needs: release-notes
     if: >-
       github.event_name == 'workflow_dispatch' &&
       github.ref == 'refs/heads/main' &&
       ((inputs.pr_number != '' && inputs.pr_sha != '' && inputs.target_run_id != '' &&
         github.actor == 'github-actions[bot]' && inputs.action == 'ci') ||
-       (inputs.pr_number == '' && (inputs.action == 'ci' || inputs.action == 'publish-image')))
+       (inputs.pr_number == '' && inputs.pr_sha == '' && inputs.target_run_id == '' && (inputs.action == 'ci' || inputs.action == 'publish-image')))
     name: Build and smoke test Jellyfin bridge plugin
     timeout-minutes: 30
-    runs-on: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && !inputs.pr_number && vars.NG_JIT_READY == 'true' && vars.NG_HOSTED_FIRST != 'true' && github.run_attempt == 1 && fromJSON(format('{{"group":"ng-shared-main-jit","labels":["self-hosted","linux","x64","ng-shared-main-seerrng","ng-main-run-{0}"]}}', github.run_id)) || (github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && !inputs.pr_number && vars.NG_PAID_LINUX_READY == 'true' && vars.NG_PAID_LINUX_LABEL != '' && vars.NG_PREFER_PAID_LINUX == 'true' && vars.NG_PAID_LINUX_LABEL) || 'ubuntu-24.04' }}
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -449,19 +455,18 @@ jobs:
           --plugin-output artifacts/seerrng-jellyfin-bridge
 
   playwright:
+    needs: release-notes
     if: >-
       github.event_name == 'workflow_dispatch' &&
       github.ref == 'refs/heads/main' &&
       ((inputs.pr_number != '' && inputs.pr_sha != '' && inputs.target_run_id != '' &&
         github.actor == 'github-actions[bot]' && inputs.action == 'ci') ||
-       (inputs.pr_number == '' && (inputs.action == 'ci' || inputs.action == 'browser' || inputs.action == 'publish-image')))
-    name: Playwright browser tests (${{ matrix.shard }}/4)
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: [1, 2, 3, 4]
-    timeout-minutes: 60
-    runs-on: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && !inputs.pr_number && vars.NG_JIT_READY == 'true' && vars.NG_HOSTED_FIRST != 'true' && github.run_attempt == 1 && fromJSON(format('{{"group":"ng-shared-main-jit","labels":["self-hosted","linux","x64","ng-shared-main-seerrng","ng-main-run-{0}"]}}', github.run_id)) || (github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && !inputs.pr_number && vars.NG_PAID_LINUX_READY == 'true' && vars.NG_PAID_LINUX_LABEL != '' && vars.NG_PREFER_PAID_LINUX == 'true' && vars.NG_PAID_LINUX_LABEL) || 'ubuntu-24.04' }}
+       (inputs.pr_number == '' && inputs.pr_sha == '' && inputs.target_run_id == '' && (inputs.action == 'ci' || inputs.action == 'browser' || inputs.action == 'publish-image')))
+    # The suite shares one runtime configuration and one server. Build and
+    # install Chromium once, then run every test in the configured order.
+    name: Playwright browser tests
+    timeout-minutes: 90
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     env:
@@ -506,13 +511,13 @@ jobs:
       - name: Run Playwright suite
         env:
           CI: true
-        run: pnpm exec playwright test --shard=${{ matrix.shard }}/4 --reporter=json
+        run: pnpm exec playwright test --workers=1 --reporter=json
 
       - name: Preserve Playwright screenshots for visual review
         if: always() && hashFiles('test-results/**/*.png') != ''
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: seerrng-playwright-screenshots-${{ github.run_id }}-${{ github.run_attempt }}-shard-${{ matrix.shard }}
+          name: seerrng-playwright-screenshots-${{ github.run_id }}-${{ github.run_attempt }}
           path: test-results/**/*.png
           if-no-files-found: ignore
           retention-days: 3
@@ -521,30 +526,31 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: seerrng-playwright-failures-${{ github.run_id }}-${{ github.run_attempt }}-shard-${{ matrix.shard }}
+          name: seerrng-playwright-failures-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             test-results/**/trace.zip
             test-results/**/error-context.md
           if-no-files-found: ignore
           retention-days: 3
 
-      - name: Preserve complete Playwright shard results
+      - name: Preserve complete Playwright results
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: seerrng-playwright-report-${{ github.run_id }}-${{ github.run_attempt }}-shard-${{ matrix.shard }}
+          name: seerrng-playwright-report-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/seerrng-playwright-result.json
           if-no-files-found: ignore
           retention-days: 7
 
   # Owner-PR reusable check runner label: gha-{0}-cypress-run.
   cypress:
+    needs: release-notes
     name: Cypress browser tests
     if: >-
       github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' &&
       ((inputs.pr_number != '' && inputs.pr_sha != '' && inputs.target_run_id != '' &&
         github.actor == 'github-actions[bot]' && inputs.action == 'ci') ||
-       (inputs.pr_number == '' && (inputs.action == 'ci' || inputs.action == 'publish-image')))
+       (inputs.pr_number == '' && inputs.pr_sha == '' && inputs.target_run_id == '' && (inputs.action == 'ci' || inputs.action == 'publish-image')))
     permissions:
       contents: read
     uses: ./.github/workflows/cypress.yml
@@ -553,11 +559,12 @@ jobs:
 
   # Owner-PR reusable check runner label: gha-{0}-test-build.
   test-docs:
+    needs: release-notes
     if: >-
       github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' &&
       ((inputs.pr_number != '' && inputs.pr_sha != '' && inputs.target_run_id != '' &&
         github.actor == 'github-actions[bot]' && inputs.action == 'ci') ||
-       (inputs.pr_number == '' && (inputs.action == 'ci' || inputs.action == 'publish-image')))
+       (inputs.pr_number == '' && inputs.pr_sha == '' && inputs.target_run_id == '' && (inputs.action == 'ci' || inputs.action == 'publish-image')))
     name: Build docs website
     permissions:
       contents: read
@@ -567,11 +574,12 @@ jobs:
 
   # Owner-PR reusable check runner label: gha-{0}-link-check.
   docs-links:
+    needs: release-notes
     if: >-
       github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' &&
       ((inputs.pr_number != '' && inputs.pr_sha != '' && inputs.target_run_id != '' &&
         github.actor == 'github-actions[bot]' && inputs.action == 'ci') ||
-       (inputs.pr_number == '' && (inputs.action == 'ci' || inputs.action == 'contracts' || inputs.action == 'publish-image')))
+       (inputs.pr_number == '' && inputs.pr_sha == '' && inputs.target_run_id == '' && (inputs.action == 'ci' || inputs.action == 'contracts' || inputs.action == 'publish-image')))
     name: Check documentation links
     permissions:
       contents: read
@@ -580,11 +588,12 @@ jobs:
       pr_sha: ${{ inputs.pr_sha }}
 
   tool-bootstrap-contract:
+    needs: release-notes
     name: Verified release-tool bootstrap
     if: >-
       github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' &&
-      inputs.pr_number == '' && (inputs.action == 'contracts' || inputs.action == 'ci')
-    runs-on: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && !inputs.pr_number && vars.NG_JIT_READY == 'true' && vars.NG_HOSTED_FIRST != 'true' && github.run_attempt == 1 && fromJSON(format('{{"group":"ng-shared-main-jit","labels":["self-hosted","linux","x64","ng-shared-main-seerrng","ng-main-run-{0}"]}}', github.run_id)) || (github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && !inputs.pr_number && vars.NG_PAID_LINUX_READY == 'true' && vars.NG_PAID_LINUX_LABEL != '' && vars.NG_PREFER_PAID_LINUX == 'true' && vars.NG_PAID_LINUX_LABEL) || 'ubuntu-24.04' }}
+      inputs.pr_number == '' && inputs.pr_sha == '' && inputs.target_run_id == '' && (inputs.action == 'contracts' || inputs.action == 'ci')
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
       contents: read
@@ -622,10 +631,11 @@ jobs:
           python3 -m unittest discover -s .github/actions/setup-gradle-distribution -p 'test_configure_wrapper.py'
 
   tool-bootstrap-arm64:
+    needs: release-notes
     name: Verified native ARM64 scanner bootstrap
     if: >-
       github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' &&
-      inputs.pr_number == '' && (inputs.action == 'contracts' || inputs.action == 'ci')
+      inputs.pr_number == '' && inputs.pr_sha == '' && inputs.target_run_id == '' && (inputs.action == 'contracts' || inputs.action == 'ci')
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 10
     permissions:
@@ -641,11 +651,12 @@ jobs:
           version: v0.76.2
 
   helm:
+    needs: release-notes
     if: >-
       github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' &&
       ((inputs.pr_number != '' && inputs.pr_sha != '' && inputs.target_run_id != '' &&
         github.actor == 'github-actions[bot]' && inputs.action == 'ci') ||
-       (inputs.pr_number == '' && (inputs.action == 'ci' || inputs.action == 'contracts' || inputs.action == 'publish-image')))
+       (inputs.pr_number == '' && inputs.pr_sha == '' && inputs.target_run_id == '' && (inputs.action == 'ci' || inputs.action == 'contracts' || inputs.action == 'publish-image')))
     name: Lint and test Helm charts
     permissions:
       contents: read
@@ -673,6 +684,7 @@ jobs:
       inputs.runner_pool == 'public' && inputs.pr_number != '' &&
       inputs.pr_sha != '' && inputs.target_run_id != '' &&
       github.actor == 'github-actions[bot]'
+    timeout-minutes: 3
     runs-on: ubuntu-24.04
     permissions:
       checks: write
@@ -757,15 +769,16 @@ jobs:
       - helm
     if: >-
       github.ref == 'refs/heads/main' && inputs.pr_number == '' &&
+      inputs.pr_sha == '' && inputs.target_run_id == '' && github.actor == 'snapetech' &&
       inputs.action == 'publish-image' && inputs.runner_pool == 'public'
     concurrency:
       group: seerrng-main-image-publish
+      queue: max
       cancel-in-progress: false
     runs-on: ubuntu-24.04
     permissions:
       contents: read
       packages: write
-      id-token: write
     outputs:
       image_digest: ${{ steps.resolve-digest.outputs.image_digest }}
     steps:
@@ -889,17 +902,9 @@ jobs:
             [ -n "$label" ] && build_args+=(--label "$label")
           done <<< "$IMAGE_LABELS"
 
-          for attempt in 1 2 3; do
-            echo "Building and pushing image (attempt ${attempt}/3)"
-            if docker buildx build "${build_args[@]}" .; then
-              exit 0
-            fi
-            if [ "$attempt" -eq 3 ]; then
-              echo "Image build/push failed after ${attempt} attempts" >&2
-              exit 1
-            fi
-            sleep $((attempt * 30))
-          done
+          # A failed registry export can leave an image behind. Inspect the
+          # published digest before retrying an expensive multi-arch build.
+          docker buildx build "${build_args[@]}" .
 
       - name: Verify published architectures
         shell: bash
@@ -932,10 +937,13 @@ jobs:
     name: Scan main image (${{ matrix.platform }})
     if: >-
       github.ref == 'refs/heads/main' && inputs.pr_number == '' &&
+      inputs.pr_sha == '' && inputs.target_run_id == '' && github.actor == 'snapetech' &&
       inputs.action == 'publish-image' && inputs.runner_pool == 'public' && needs.publish.result == 'success'
     needs: [publish]
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     strategy:
+      max-parallel: 2
       fail-fast: false
       matrix:
         include:
@@ -993,7 +1001,7 @@ jobs:
       github.event_name == 'workflow_dispatch' &&
       github.ref == 'refs/heads/main' && inputs.pr_number == '' &&
       inputs.action == 'book-recovery' && inputs.runner_pool == 'public'
-    runs-on: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && !inputs.pr_number && vars.NG_JIT_READY == 'true' && vars.NG_HOSTED_FIRST != 'true' && github.run_attempt == 1 && fromJSON(format('{{"group":"ng-shared-main-jit","labels":["self-hosted","linux","x64","ng-shared-main-seerrng","ng-main-run-{0}"]}}', github.run_id)) || (github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && !inputs.pr_number && vars.NG_PAID_LINUX_READY == 'true' && vars.NG_PAID_LINUX_LABEL != '' && vars.NG_PREFER_PAID_LINUX == 'true' && vars.NG_PAID_LINUX_LABEL) || 'ubuntu-24.04' }}
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - name: Checkout exact main revision

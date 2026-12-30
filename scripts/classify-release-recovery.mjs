@@ -88,6 +88,25 @@ export function classifyRecovery({
         run.display_title === `action:release:pool:public:tag:${tag}`),
     'Previous run is not the matching trusted release'
   );
+  assert(Number.isSafeInteger(run.repository.id));
+  // A dispatch runs main's workflow. Its head SHA need not be the built tag.
+  // A previous run on another main revision must prove which tag it checked out.
+  const sourceChecks = jobs.filter(
+    (j) => j.name === 'Build release assets / Validate release tag' &&
+      j.conclusion === 'success'
+  );
+  for (const check of sourceChecks) {
+    const stamps = (check.steps ?? []).filter((step) =>
+      step.name?.startsWith('Qualified release source ')
+    );
+    if (run.head_sha !== releaseSha || stamps.length) {
+      assert(
+        stamps.length === 1 && stamps[0].conclusion === 'success' &&
+          stamps[0].name === `Qualified release source ${releaseSha}`,
+        'Original run does not prove the exact release source'
+      );
+    }
+  }
   jobs = latestExecutedJobs(jobs);
   const failed = jobs
     .filter((job) => job.conclusion === 'failure')
@@ -132,7 +151,12 @@ export function classifyRecovery({
     !macArmBuild.runner_name &&
     macArmBuild.steps?.length === 0 &&
     !artifacts.some((artifact) => artifact.name === macArmArtifact);
-  const reusableArtifacts = artifacts
+  const releaseFiles = artifacts.filter(({ name }) => name.startsWith('seerrng-'));
+  assert.equal(
+    new Set(releaseFiles.map(({ name }) => name)).size, releaseFiles.length,
+    'Ambiguous duplicate release artifact'
+  );
+  const reusableArtifacts = releaseFiles
     .filter((artifact) => {
       const builders = {
         'seerrng-linux-x64': 'linux x64',
@@ -143,8 +167,11 @@ export function classifyRecovery({
         'seerrng-windows-arm64': 'windows arm64',
         'seerrng-android': 'Android APK',
         'seerrng-ios-simulator': 'iOS Simulator release package',
+        'seerrng-ios-adhoc': 'iOS Simulator release package',
+        'seerrng-ios-appstore': 'iOS Simulator release package',
         'seerrng-jellyfin-plugin': 'optional Jellyfin plugin',
       };
+      if (!Object.hasOwn(builders, artifact.name)) return false;
       const builder = `Build release assets / Build ${builders[artifact.name]}`;
       const successfulBuilder = jobs.some(
         (job) => job.name === builder && job.conclusion === 'success'
@@ -211,13 +238,18 @@ export function classifyRecovery({
       (name) => !reusableAssetRecovery || reusableArtifacts.includes(name)
     ))
     assert(
-      artifacts.some(
-        (artifact) => artifact.name === name && artifact.expired === false
-      ),
+      reusableArtifacts.includes(name),
       `Required unexpired artifact missing: ${name}`
     );
+  if (!partialBuildRecovery) {
+    assert.equal(reusableArtifacts.length, releaseFiles.length,
+      'An archive does not belong to the validated source run');
+  }
   return {
-    reverify_existing_image: reverify,
+    // Even package-only recovery must enter the normal downstream gates.
+    // Prior package failures still require the previous verifier above.
+    reverify_existing_image: true,
+    reuse_complete_set: !partialBuildRecovery && !recoverMacArm,
     recover_macos_arm64: recoverMacArm,
     announce_discord_required: announcementJob?.conclusion !== 'success',
     reuse_windows_x64_artifact: reusableArtifacts.includes(
@@ -283,8 +315,11 @@ function main() {
   const gh = (...args) => execFileSync('gh', args, { encoding: 'utf8' }).trim();
   const git = (...args) =>
     execFileSync('git', args, { encoding: 'utf8' }).trim();
-  const releaseSha = git('rev-parse', `${tag}^{commit}`);
+  assert.match(tag ?? '', /^v[0-9][0-9A-Za-z._+-]{0,126}$/);
+  const releaseSha = git('rev-parse', `refs/tags/${tag}^{commit}`);
+  assert.equal(git('rev-parse', 'HEAD'), releaseSha);
   const run = JSON.parse(gh('api', `repos/${repository}/actions/runs/${id}`));
+  assert.equal(String(run.id), id);
   const jobs = JSON.parse(
     gh(
       'api',

@@ -86,7 +86,9 @@ jobs:
       actions: read
       contents: read
     outputs:
+      release_sha: ${{ steps.source.outputs.release_sha }}
       mac_archive_run_id: ${{ steps.recovery.outputs.mac_archive_run_id || '' }}
+      reuse_complete_set: ${{ steps.recovery.outputs.reuse_complete_set || 'false' }}
       recover_macos_arm64: ${{ steps.recovery.outputs.recover_macos_arm64 || 'false' }}
       reverify_existing_image: ${{ steps.recovery.outputs.reverify_existing_image || 'false' }}
       announce_discord_required: ${{ steps.recovery.outputs.announce_discord_required || 'false' }}
@@ -98,7 +100,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-          ref: ${{ inputs.tag || github.ref_name }}
+          ref: refs/tags/${{ inputs.tag || github.ref_name }}
           persist-credentials: false
 
       - name: Checkout current main alias policy
@@ -134,6 +136,7 @@ jobs:
         working-directory: .alias-policy
 
       - name: Ensure tag is on main
+        id: source
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -158,9 +161,11 @@ jobs:
             echo 'Invalid release tag.' >&2
             exit 1
           fi
-          git fetch --no-tags origin main
-          release_sha="$(git rev-parse "${RELEASE_TAG}^{commit}")"
-          if ! git merge-base --is-ancestor "$release_sha" origin/main; then
+          release_sha="$(git rev-parse "refs/tags/${RELEASE_TAG}^{commit}")"
+          test "$(git rev-parse HEAD)" = "$release_sha"
+          git merge-base --is-ancestor "$release_sha" "$GITHUB_SHA"
+          echo "release_sha=$release_sha" >> "$GITHUB_OUTPUT"
+          if ! git merge-base --is-ancestor "$release_sha" refs/remotes/origin/main; then
             echo "::error::Release tags must point at commits contained in origin/main."
             exit 1
           fi
@@ -205,7 +210,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-          ref: ${{ inputs.tag || github.ref_name }}
+          ref: refs/tags/${{ inputs.tag || github.ref_name }}
           persist-credentials: false
 
       - name: Set up Node.js
@@ -256,7 +261,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          release_sha="$(git rev-parse "${RELEASE_TAG}^{commit}")"
+          release_sha="$(git rev-parse "refs/tags/${RELEASE_TAG}^{commit}")"
+          test "$release_sha" = "${{ needs.validate-main-tag.outputs.release_sha }}"
           previous_tag="$(scripts/latest-published-release-tag.sh)"
           node scripts/assemble-release-notes.mjs \
             --previous-tag "$previous_tag" \
@@ -300,7 +306,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ inputs.tag || github.ref_name }}
+          ref: ${{ needs.validate-main-tag.outputs.release_sha }}
           persist-credentials: false
 
       - name: Checkout pinned GitHub CLI setup
@@ -322,6 +328,22 @@ jobs:
           name: generated-release-body
           path: release-notes
 
+      - name: Verify the tag still identifies the qualified commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_SHA: ${{ needs.validate-main-tag.outputs.release_sha }}
+        run: |
+          set -euo pipefail
+          object="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$RELEASE_TAG" --jq .object)"
+          for depth in 1 2 3 4; do
+            [[ "$(jq -r .type <<< "$object")" == tag ]] || break
+            tag_sha="$(jq -er .sha <<< "$object")"
+            object="$(gh api "repos/$GITHUB_REPOSITORY/git/tags/$tag_sha" --jq .object)"
+          done
+          [[ "$(jq -r .type <<< "$object")" == commit && "$(jq -r .sha <<< "$object")" == "$EXPECTED_SHA" ]] || {
+            echo "::error::Release tag moved during qualification. Stop before draft creation."
+            exit 1
+          }
       - name: Draft Release
         shell: bash
         run: |
@@ -334,10 +356,10 @@ jobs:
           gh release create "${RELEASE_TAG}" \
             -t "Release ${RELEASE_TAG}" \
             -F release-notes.md \
-            --draft || gh release edit "${RELEASE_TAG}" \
-            -t "Release ${RELEASE_TAG}" \
-            -F release-notes.md \
-            --draft
+            --draft || {
+              test "$(gh release view "$RELEASE_TAG" --json isDraft --jq .isDraft)" = true
+              gh release edit "$RELEASE_TAG" -t "Release $RELEASE_TAG" -F release-notes.md
+            }
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -358,7 +380,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ inputs.tag || github.ref_name }}
+          ref: refs/tags/${{ inputs.tag || github.ref_name }}
           persist-credentials: false
 
       - name: Commit timestamp
@@ -368,7 +390,13 @@ jobs:
       - name: Resolve release commit
         id: release
         shell: bash
-        run: echo "SHA=$(git rev-parse "${RELEASE_TAG}^{commit}")" >> "$GITHUB_OUTPUT"
+        env:
+          EXPECTED_SHA: ${{ needs.validate-main-tag.outputs.release_sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse "refs/tags/${RELEASE_TAG}^{commit}")" = "$EXPECTED_SHA"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          echo "SHA=$EXPECTED_SHA" >> "$GITHUB_OUTPUT"
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
@@ -445,37 +473,13 @@ jobs:
             [ -n "$label" ] && build_args+=(--label "$label")
           done <<< "$IMAGE_LABELS"
 
-          for attempt in 1 2 3 4 5; do
-            echo "Building and pushing release image (attempt ${attempt}/5)"
-            if docker buildx build "${build_args[@]}" .; then
-              exit 0
-            fi
-            if [ "$attempt" -eq 5 ]; then
-              echo "Release image build/push failed after ${attempt} attempts" >&2
-              exit 1
-            fi
-            sleep $((attempt * 30))
-          done
+          # A failed registry export can leave an image behind. Inspect the
+          # published digest before retrying an expensive multi-arch build.
+          docker buildx build "${build_args[@]}" .
 
       - name: Log out of GHCR before public manifest checks
         shell: bash
         run: docker logout ghcr.io
-
-      - name: Verify and reuse published image for this exact release commit
-        if: inputs.reuse_published_image == true
-        shell: bash
-        env:
-          EXPECTED_SHA: ${{ steps.release.outputs.SHA }}
-        run: |
-          set -euo pipefail
-          image="${GHCR_IMAGE}:${VERSION}"
-          docker pull --platform linux/amd64 "$image"
-          image_revision="$(docker image inspect --format '{{ index .Config.Labels "org.opencontainers.image.revision" }}' "$image")"
-          if [[ "$image_revision" != "$EXPECTED_SHA" ]]; then
-            echo "The published image revision does not match the release tag: $image_revision" >&2
-            exit 1
-          fi
-          docker image rm "$image"
 
       - name: Resolve manifest digest
         id: digests
@@ -495,6 +499,34 @@ jobs:
               exit 1
             fi
             sleep $((attempt * 15))
+          done
+
+      - name: Verify and reuse published image for this exact release commit
+        if: inputs.reuse_published_image == true
+        shell: bash
+        env:
+          EXPECTED_SHA: ${{ steps.release.outputs.SHA }}
+          MANIFEST_DIGEST: ${{ steps.digests.outputs.IMAGE_DIGEST }}
+        run: |
+          set -euo pipefail
+          image="${GHCR_IMAGE}@${MANIFEST_DIGEST}"
+          # Inspect both child manifests from the exact index the scan and
+          # signing jobs consume. No mutable tag lookup or layer downloads.
+          index="$(docker buildx imagetools inspect "$image" --raw)"
+          for arch in amd64 arm64; do
+            digest="$(jq -er --arg arch "$arch" '
+              [.manifests[] | select(.platform.os == "linux" and .platform.architecture == $arch)]
+              | if length == 1 then .[0].digest else error("missing or duplicate architecture") end
+            ' <<< "$index")"
+            [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
+            config="$(docker buildx imagetools inspect "${GHCR_IMAGE}@$digest" --format '{{json .Image}}')"
+            jq -e --arg sha "$EXPECTED_SHA" --arg arch "$arch" '
+              .os == "linux" and .architecture == $arch and
+              .config.Labels["org.opencontainers.image.revision"] == $sha
+            ' <<< "$config" >/dev/null || {
+              echo "::error::Published linux/$arch image does not match the release commit."
+              exit 1
+            }
           done
 
       - name: Verify published architectures and Unraid-compatible manifests
@@ -535,7 +567,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ inputs.tag || github.ref_name }}
+          ref: ${{ needs.validate-main-tag.outputs.release_sha }}
           persist-credentials: false
 
       - name: Log in to GitHub Container Registry
@@ -588,7 +620,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ inputs.tag || github.ref_name }}
+          ref: ${{ needs.validate-main-tag.outputs.release_sha }}
           persist-credentials: false
 
       - name: Checkout pinned GitHub CLI setup
@@ -728,8 +760,9 @@ jobs:
   verify:
     name: Verify signatures and attestations
     if: >-
-      always() && needs.publish.result == 'success' &&
-      (needs.sign.result == 'success' || needs.validate-main-tag.outputs.reverify_existing_image == 'true')
+      !cancelled() && needs.publish.result == 'success' &&
+      needs.sign.result == 'success' &&
+      (inputs.reuse_from_run_id == '' || needs.validate-main-tag.outputs.reverify_existing_image == 'true')
     needs: [validate-main-tag, publish, sign]
     timeout-minutes: 15
     runs-on: ubuntu-24.04
@@ -831,7 +864,7 @@ jobs:
   publish-release:
     name: Publish release
     if: >-
-      always() &&
+      always() && !cancelled() &&
       needs.validate-main-tag.result == 'success' &&
       needs.dispatch-package-channels.result == 'success' &&
       (
@@ -874,6 +907,22 @@ jobs:
       - name: Set up GitHub CLI
         uses: ./.github-actions/.github/actions/setup-gh-cli
 
+      - name: Verify the tag still identifies the qualified commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_SHA: ${{ needs.validate-main-tag.outputs.release_sha }}
+        run: |
+          set -euo pipefail
+          object="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$RELEASE_TAG" --jq .object)"
+          for depth in 1 2 3 4; do
+            [[ "$(jq -r .type <<< "$object")" == tag ]] || break
+            tag_sha="$(jq -er .sha <<< "$object")"
+            object="$(gh api "repos/$GITHUB_REPOSITORY/git/tags/$tag_sha" --jq .object)"
+          done
+          [[ "$(jq -r .type <<< "$object")" == commit && "$(jq -r .sha <<< "$object")" == "$EXPECTED_SHA" ]] || {
+            echo "::error::Release tag moved during qualification. Stop before publication."
+            exit 1
+          }
       - name: Publish release
         run: gh release edit "${{ env.VERSION }}" --draft=false --repo "${{ github.repository }}"
         env:
@@ -1025,7 +1074,9 @@ jobs:
       action_tag: ${{ inputs.action_tag }}
       runner_pool_tag: ${{ inputs.runner_pool_tag }}
       tag: ${{ inputs.tag || github.ref_name }}
+      expected_sha: ${{ needs.validate-main-tag.outputs.release_sha }}
       mac_archive_run_id: ${{ needs.validate-main-tag.outputs.mac_archive_run_id }}
+      reuse_complete_set: ${{ needs.validate-main-tag.outputs.reuse_complete_set == 'true' }}
       recover_macos_arm64: ${{ needs.validate-main-tag.outputs.recover_macos_arm64 == 'true' }}
       private_apple_archive_recovery: ${{ inputs.private_apple_archive_recovery == true }}
       reuse_from_run_id: ${{ inputs.reuse_from_run_id || '' }}
@@ -1049,7 +1100,7 @@ jobs:
   dispatch-package-channels:
     name: Dispatch package channels
     if: >-
-      always() &&
+      always() && !cancelled() &&
       needs.validate-main-tag.result == 'success' &&
       (
         ((github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && (inputs.reuse_from_run_id == '' || needs.validate-main-tag.outputs.reverify_existing_image == 'true') && inputs.announce_security_correction != true)) &&
@@ -1083,6 +1134,22 @@ jobs:
 
       - name: Set up GitHub CLI
         uses: ./.github-actions/.github/actions/setup-gh-cli
+      - name: Verify the tag still identifies the qualified commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_SHA: ${{ needs.validate-main-tag.outputs.release_sha }}
+        run: |
+          set -euo pipefail
+          object="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$RELEASE_TAG" --jq .object)"
+          for depth in 1 2 3 4; do
+            [[ "$(jq -r .type <<< "$object")" == tag ]] || break
+            tag_sha="$(jq -er .sha <<< "$object")"
+            object="$(gh api "repos/$GITHUB_REPOSITORY/git/tags/$tag_sha" --jq .object)"
+          done
+          [[ "$(jq -r .type <<< "$object")" == commit && "$(jq -r .sha <<< "$object")" == "$EXPECTED_SHA" ]] || {
+            echo "::error::Release tag moved during qualification. Stop before package dispatch."
+            exit 1
+          }
       - name: Dispatch package workflows
         env:
           GH_TOKEN: ${{ secrets.GH_WORKFLOW_TOKEN || secrets.GITHUB_TOKEN }}

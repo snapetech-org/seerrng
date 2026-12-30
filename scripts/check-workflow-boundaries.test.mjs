@@ -372,9 +372,32 @@ test('unit-test shards use GitHub-hosted runners', () => {
     'book-recovery',
     'publish-image',
   ]);
-  assert.equal(ciWorkflow.jobs['unit-test']?.strategy?.['max-parallel'], 4);
+  assert.equal(ciWorkflow.jobs['unit-test']?.strategy?.['max-parallel'], 2);
   assert.equal(ciWorkflow.jobs['preflight-deploy'], undefined);
   assert.equal(ciWorkflow.jobs['deploy-main'], undefined);
+});
+
+test('CI limits parallel work and builds the complete browser suite once', () => {
+  const source = fs.readFileSync(path.join(rootDirectory, '.github/workflows/ci.yml'), 'utf8');
+  const { jobs } = yaml.load(source);
+  for (const [name, job] of Object.entries(jobs)) {
+    if (job['runs-on']) {
+      assert.ok(job['timeout-minutes'] > 0 && job['timeout-minutes'] <= 90, name);
+      assert.equal(typeof job['runs-on'], 'string');
+      assert.doesNotMatch(job['runs-on'], /self-hosted|NG_PAID_LINUX_LABEL/u);
+    }
+    if (job.strategy?.matrix) assert.ok(job.strategy['max-parallel'] <= 2, name);
+    if (job.with?.pr_sha) assert.ok(job.if.includes("inputs.pr_sha == ''"), name);
+  }
+  for (const name of ['unit-test', 'node-test', 'playwright', 'cypress', 'helm']) {
+    assert.equal(jobs[name].needs, 'release-notes');
+  }
+  assert.equal(jobs.playwright.strategy, undefined);
+  assert.equal(jobs.playwright.steps.filter((step) => step.run === 'pnpm build').length, 1);
+  const command = jobs.playwright.steps.find((step) => step.name === 'Run Playwright suite').run;
+  assert.equal(command, 'pnpm exec playwright test --workers=1 --reporter=json');
+  assert.match(JSON.stringify(jobs['unit-test'].steps), /--maxWorkers=2/u);
+  assert.match(JSON.stringify(jobs['node-test'].steps), /--test-concurrency=2/u);
 });
 
 test('contracts dispatch selects only release, docs and verified-tool validation', () => {
@@ -700,4 +723,30 @@ test('focused book recovery stays secret-free on trusted main and public runners
   assert.equal(checkout.with['persist-credentials'], false);
   assert.equal(workflow.permissions.contents, 'read');
   assert.ok(!JSON.stringify(job).includes('secrets.'));
+});
+
+test('release and image recovery keep the approved source and never retry a full build blindly', () => {
+  const read = (file) => yaml.load(fs.readFileSync(path.join(rootDirectory, '.github/workflows', file), 'utf8'));
+  const release = read('release.yml').jobs;
+  const assets = read('release-assets.yml').jobs;
+  for (const workflow of [read('ci.yml').jobs, release]) {
+    const step = workflow.publish.steps.find((item) => item.name?.startsWith('Build & Push'));
+    assert.match(step.run, /docker buildx build/u);
+    assert.doesNotMatch(step.run, /for attempt|while true/u);
+  }
+  assert.equal(release['build-release-assets'].with.expected_sha, '${{ needs.validate-main-tag.outputs.release_sha }}');
+  const gate = assets.resolve.steps.find((step) => step.id === 'source');
+  assert.match(gate.run, /refs\/tags\/\$TAG/u);
+  assert.match(gate.run, /"\$EXPECTED_SHA" == "\$sha"/u);
+  for (const name of ['build', 'build-android', 'build-ios', 'build-jellyfin-plugin']) {
+    const checkout = assets[name].steps.find((step) => step.uses?.startsWith('actions/checkout@'));
+    assert.equal(checkout.with.ref, '${{ needs.resolve.outputs.sha }}');
+  }
+  const steps = release.publish.steps;
+  const reuse = steps.find((step) => step.name?.startsWith('Verify and reuse published image'));
+  assert.ok(steps.indexOf(reuse) > steps.findIndex((step) => step.id === 'digests'));
+  assert.equal(reuse.env.MANIFEST_DIGEST, '${{ steps.digests.outputs.IMAGE_DIGEST }}');
+  assert.match(reuse.run, /for arch in amd64 arm64/u);
+  assert.match(reuse.run, /org\.opencontainers\.image\.revision/u);
+  assert.doesNotMatch(reuse.run, /docker pull/u);
 });

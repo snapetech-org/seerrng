@@ -81,7 +81,12 @@ test('package recovery requires earlier successful signature verification', () =
   f.jobs.at(-1).conclusion = 'success';
   f.jobs.push({ name: 'Dispatch package channels', conclusion: 'failure' });
   const result = classifyRecovery(f);
-  assert.equal(result.reverify_existing_image, false);
+  assert.equal(result.reverify_existing_image, true);
+  assert.equal(result.reuse_complete_set, true);
+  const verify = f.jobs.at(-2);
+  verify.conclusion = 'skipped';
+  assert.throws(() => classifyRecovery(f));
+  verify.conclusion = 'success';
   assert.equal(result.announce_discord_required, true);
   f.jobs.push({ name: 'Announce release to Discord', conclusion: 'success' });
   assert.equal(classifyRecovery(f).announce_discord_required, false);
@@ -113,6 +118,7 @@ test('failed or cancelled package dispatch can reuse complete assets from that e
   const f = fixture();
   f.run.conclusion = 'cancelled';
   f.run.head_sha = 'c'.repeat(40);
+  recordSource(f);
   f.jobs.at(-1).conclusion = 'success';
   f.jobs.push({ name: 'Dispatch package channels', conclusion: 'failure' });
   for (const artifact of f.artifacts)
@@ -307,6 +313,7 @@ test('dispatch recovery reuses successful assets from the exact validated run ev
   const f = fixture();
   f.run.conclusion = 'cancelled';
   f.run.head_sha = 'c'.repeat(40);
+  recordSource(f);
   const ios = f.jobs.find((job) =>
     job.name.endsWith('Build iOS Simulator release package')
   );
@@ -417,4 +424,54 @@ test('single downloads keep the archive owner directory used by inventory checks
     /inputs.mac_archive_run_id \|\| github.run_id/
   );
   assert.match(jobs.build.if, /inputs.mac_archive_run_id == ''/);
+});
+
+function recordSource(f) {
+  const gate = f.jobs.find((job) =>
+    job.name === 'Build release assets / Validate release tag'
+  );
+  gate.steps = [
+    { name: 'Qualified release source ' + f.releaseSha, conclusion: 'success' },
+  ];
+  return gate;
+}
+
+test('recovery on a later main revision requires evidence for that exact tag commit', () => {
+  const f = fixture();
+  f.run.head_sha = 'c'.repeat(40);
+  for (const file of f.artifacts) file.workflow_run.head_sha = f.run.head_sha;
+  assert.throws(() => classifyRecovery(f), /exact release source/);
+  const gate = recordSource(f);
+  assert.equal(classifyRecovery(f).reuse_complete_set, true);
+  gate.steps[0].name = 'Qualified release source ' + 'd'.repeat(40);
+  assert.throws(() => classifyRecovery(f), /exact release source/);
+});
+
+test('complete-set reuse rejects duplicate, foreign or unverified archives', () => {
+  for (const invalid of [
+    (f) => f.artifacts.push(f.artifacts[0]),
+    (f) => { f.artifacts[0].workflow_run.id++; },
+    (f) => { f.artifacts[0].workflow_run.repository_id++; },
+    (f) => { f.artifacts[0].digest = ''; },
+    (f) => { f.artifacts.push({ name: 'seerrng-ios-appstore', expired: false }); },
+  ]) {
+    const f = fixture();
+    invalid(f);
+    assert.throws(() => classifyRecovery(f));
+  }
+});
+
+test('complete sets skip all builders but still pass inventory and fresh verification', () => {
+  const release = load(readFileSync('.github/workflows/release.yml', 'utf8')).jobs;
+  const assets = load(readFileSync('.github/workflows/release-assets.yml', 'utf8')).jobs;
+  for (const id of ['build', 'build-android', 'build-ios', 'build-jellyfin-plugin']) {
+    assert.match(assets[id].if, /inputs\.reuse_complete_set != true/);
+    assert.ok(assets.publish.if.includes("needs." + id + ".result == 'skipped'"));
+  }
+  assert.match(release['build-release-assets'].with.reuse_complete_set, /outputs\.reuse_complete_set/);
+  assert.match(release.verify.if, /needs\.sign\.result == 'success' &&/);
+  assert.ok(assets.publish.steps.some((s) => s.name === 'Verify archive inventory and checksums'));
+  const download = assets.publish.steps.find((s) => s.name.startsWith('Download completed archives'));
+  assert.match(download.if, /inputs\.reuse_complete_set/);
+  assert.match(download.with['run-id'], /inputs\.reuse_from_run_id/);
 });
