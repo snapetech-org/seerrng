@@ -199,6 +199,26 @@ describe('Per-user request destination defaults', () => {
     for (const key of keys) {
       cy.get(`#request-destination-${key}`).should('be.visible');
     }
+    const backendOptions: Record<string, string[]> = {
+      movie: ['radarr:1', 'radarr:2'],
+      movie4k: ['radarr:3'],
+      tv: ['sonarr:1'],
+      tv4k: ['sonarr:2'],
+      music: ['lidarr:1', 'aurral:1', 'droppedneedle:1'],
+      ebook: ['readarr:1', 'readarr:2'],
+      audiobook: ['readarr:2'],
+      comic: ['mylar:1', 'kapowarr:1', 'backissue:1'],
+      magazine: ['lazylibrarian:1'],
+      sports: ['sportarr:1'],
+      adult: ['whisparr:1'],
+    };
+    for (const [key, values] of Object.entries(backendOptions)) {
+      for (const value of values) {
+        cy.get(`#request-destination-${key} option[value="${value}"]`).should(
+          'exist'
+        );
+      }
+    }
 
     cy.contains('label', 'Default Request Destinations').scrollIntoView({
       offset: { top: -100, left: 0 },

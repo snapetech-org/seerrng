@@ -62,18 +62,53 @@ test('account request destination defaults persist and remain readable', async (
       isDefault: false,
     },
     {
+      key: 'music',
+      serviceType: 'droppedneedle',
+      serverId: 9,
+      name: 'Dropped Needle',
+      isDefault: false,
+    },
+    {
+      key: 'ebook',
+      serviceType: 'readarr',
+      serverId: 9,
+      name: 'Readarr Ebooks',
+      isDefault: false,
+    },
+    {
       key: 'ebook',
       serviceType: 'readarr',
       serverId: 10,
-      name: 'BookOrbit',
+      name: 'BookOrbit Ebooks',
       isDefault: true,
     },
     {
       key: 'audiobook',
       serviceType: 'readarr',
       serverId: 11,
-      name: 'Audiobookshelf',
+      name: 'BookOrbit Audiobooks',
       isDefault: true,
+    },
+    {
+      key: 'audiobook',
+      serviceType: 'readarr',
+      serverId: 12,
+      name: 'Bindery Audiobooks',
+      isDefault: false,
+    },
+    {
+      key: 'comic',
+      serviceType: 'mylar',
+      serverId: 16,
+      name: 'Mylar',
+      isDefault: false,
+    },
+    {
+      key: 'comic',
+      serviceType: 'kapowarr',
+      serverId: 17,
+      name: 'Kapowarr',
+      isDefault: false,
     },
     {
       key: 'comic',
@@ -167,6 +202,30 @@ test('account request destination defaults persist and remain readable', async (
     'Use automatic service default',
     'Radarr Movies',
     'Radarr Archive',
+  ]);
+  await expect(section.getByLabel('Music').locator('option')).toContainText([
+    'Use automatic service default',
+    'Lidarr Music',
+    'Aurral Lossless',
+    'Dropped Needle',
+  ]);
+  await expect(books.locator('option')).toContainText([
+    'Use automatic service default',
+    'Readarr Ebooks',
+    'BookOrbit Ebooks',
+  ]);
+  await expect(
+    section.getByLabel('Audiobooks').locator('option')
+  ).toContainText([
+    'Use automatic service default',
+    'BookOrbit Audiobooks',
+    'Bindery Audiobooks',
+  ]);
+  await expect(section.getByLabel('Comics').locator('option')).toContainText([
+    'Use automatic service default',
+    'Mylar',
+    'Kapowarr',
+    'BackIssue',
   ]);
 
   if (
