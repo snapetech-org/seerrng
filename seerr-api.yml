@@ -2807,6 +2807,43 @@ components:
           minimum: 0
           maximum: 5
           description: Administrator-controlled default queue length for all of this user's current and future TV requests.
+    UserRequestDestinationDefault:
+      type: object
+      additionalProperties: false
+      required: [serviceType, serverId]
+      properties:
+        serviceType:
+          type: string
+          enum: [radarr, sonarr, sportarr, lidarr, aurral, droppedneedle, readarr, mylar, kapowarr, backissue, lazylibrarian, whisparr]
+        serverId:
+          type: integer
+          minimum: 0
+    UserRequestDestinationDefaults:
+      type: object
+      additionalProperties: false
+      properties:
+        movie:
+          $ref: '#/components/schemas/UserRequestDestinationDefault'
+        movie4k:
+          $ref: '#/components/schemas/UserRequestDestinationDefault'
+        tv:
+          $ref: '#/components/schemas/UserRequestDestinationDefault'
+        tv4k:
+          $ref: '#/components/schemas/UserRequestDestinationDefault'
+        music:
+          $ref: '#/components/schemas/UserRequestDestinationDefault'
+        ebook:
+          $ref: '#/components/schemas/UserRequestDestinationDefault'
+        audiobook:
+          $ref: '#/components/schemas/UserRequestDestinationDefault'
+        comic:
+          $ref: '#/components/schemas/UserRequestDestinationDefault'
+        magazine:
+          $ref: '#/components/schemas/UserRequestDestinationDefault'
+        sports:
+          $ref: '#/components/schemas/UserRequestDestinationDefault'
+        adult:
+          $ref: '#/components/schemas/UserRequestDestinationDefault'
     UserSettings:
       type: object
       properties:
@@ -3012,6 +3049,8 @@ components:
           description: Per-user root-folder defaults keyed by service type and instance id, such as radarr:1.
           additionalProperties:
             type: string
+        requestDestinationDefaults:
+          $ref: '#/components/schemas/UserRequestDestinationDefaults'
         detailDisclosureCastPinned:
           type: boolean
           description: 'Keep Cast open by default on supported detail pages'
@@ -4284,7 +4323,7 @@ components:
           type: boolean
         backendType:
           type: string
-          enum: [lidarr, aurral]
+          enum: [lidarr, aurral, droppedneedle]
         musicQuality:
           type: string
           nullable: true
@@ -5881,6 +5920,24 @@ components:
           type: boolean
         profileName:
           type: string
+    RequestDestinationServiceOption:
+      type: object
+      additionalProperties: false
+      required: [key, serviceType, serverId, name, isDefault]
+      properties:
+        key:
+          type: string
+          enum: [movie, movie4k, tv, tv4k, music, ebook, audiobook, comic, magazine, sports, adult]
+        serviceType:
+          type: string
+          enum: [radarr, sonarr, sportarr, lidarr, aurral, droppedneedle, readarr, mylar, kapowarr, backissue, lazylibrarian, whisparr]
+        serverId:
+          type: integer
+          minimum: 0
+        name:
+          type: string
+        isDefault:
+          type: boolean
     MagazineIssueReference:
       type: object
       required:
@@ -7711,6 +7768,13 @@ components:
               type: string
             metadataSource:
               type: string
+            requestDefaultFormats:
+              type: array
+              description: Request formats for which this service is the current user's preferred destination. This value may differ by requester.
+              uniqueItems: true
+              items:
+                type: string
+                enum: [ebook, audiobook]
     BookshelfMediaMoveAuthor:
       type: object
       required: [id, name, path, currentFormatPath, bookFileCount]
@@ -20790,6 +20854,29 @@ paths:
           description: Caller may not view this user's preferences
         '404':
           description: User not found
+  /user/{userId}/settings/request-destination-defaults:
+    get:
+      summary: Get a user's request destination defaults
+      description: Returns per-category service preferences for that user. Other users' preferences are visible to request managers and user managers.
+      tags:
+        - users
+      parameters:
+        - in: path
+          name: userId
+          required: true
+          schema:
+            type: number
+      responses:
+        '200':
+          description: Request destination preferences returned
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserRequestDestinationDefaults'
+        '403':
+          description: Caller may not view this user's preferences
+        '404':
+          description: User not found
   /user/{userId}/settings/preferred-languages:
     get:
       summary: Get preferred languages for a user
@@ -27089,6 +27176,23 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/ReadarrSettings'
+  /service/request-destinations:
+    get:
+      summary: Get configured request destinations
+      description: Returns safe service names and IDs for every request category, with the current user's effective default marked. Does not return credentials.
+      tags:
+        - service
+      responses:
+        '200':
+          description: Configured request destinations returned
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RequestDestinationServiceOption'
+        '403':
+          description: Caller may not choose request options
   /service/readarr/{readarrId}:
     get:
       summary: Get Bookshelf service details

@@ -10,6 +10,7 @@ import RegionSelector from '@app/components/RegionSelector';
 import { WatchProviderSelector } from '@app/components/Selector';
 import BookHomeSections from '@app/components/UserProfile/UserSettings/UserGeneralSettings/BookHomeSections';
 import ExternalRequestLists from '@app/components/UserProfile/UserSettings/UserGeneralSettings/ExternalRequestLists';
+import RequestDestinationSettings from '@app/components/UserProfile/UserSettings/UserGeneralSettings/RequestDestinationSettings';
 import RequestRootFolderSettings from '@app/components/UserProfile/UserSettings/UserGeneralSettings/RequestRootFolderSettings';
 import { availableLanguages } from '@app/context/LanguageContext';
 import useLocale from '@app/hooks/useLocale';
@@ -380,6 +381,7 @@ const UserGeneralSettings = () => {
           cardTextVisibilityAlbum: data?.cardTextVisibility?.album ?? 'always',
           cardTextVisibilityBook: data?.cardTextVisibility?.book ?? 'always',
           requestRootFolders: data?.requestRootFolders ?? {},
+          requestDestinationDefaults: data?.requestDestinationDefaults ?? {},
           enabledMediaCategories: {
             ...DEFAULT_USER_ENABLED_MEDIA_CATEGORIES,
             ...(data?.enabledMediaCategories ?? {}),
@@ -476,6 +478,19 @@ const UserGeneralSettings = () => {
                 book: values.cardTextVisibilityBook,
               },
               requestRootFolders: values.requestRootFolders,
+              ...(hasPermission(
+                [Permission.MANAGE_REQUESTS, Permission.REQUEST_ADVANCED],
+                { type: 'or' }
+              ) &&
+              currentHasPermission(
+                [Permission.MANAGE_REQUESTS, Permission.REQUEST_ADVANCED],
+                { type: 'or' }
+              )
+                ? {
+                    requestDestinationDefaults:
+                      values.requestDestinationDefaults,
+                  }
+                : {}),
               enabledMediaCategories: values.usesDefaultEnabledMediaCategories
                 ? null
                 : values.enabledMediaCategories,
@@ -1682,6 +1697,25 @@ const UserGeneralSettings = () => {
                   value={values.requestRootFolders ?? {}}
                   onChange={(requestRootFolders) =>
                     void setFieldValue('requestRootFolders', requestRootFolders)
+                  }
+                />
+                <RequestDestinationSettings
+                  canEdit={
+                    hasPermission(
+                      [Permission.MANAGE_REQUESTS, Permission.REQUEST_ADVANCED],
+                      { type: 'or' }
+                    ) &&
+                    currentHasPermission(
+                      [Permission.MANAGE_REQUESTS, Permission.REQUEST_ADVANCED],
+                      { type: 'or' }
+                    )
+                  }
+                  value={values.requestDestinationDefaults ?? {}}
+                  onChange={(requestDestinationDefaults) =>
+                    void setFieldValue(
+                      'requestDestinationDefaults',
+                      requestDestinationDefaults
+                    )
                   }
                 />
               </details>

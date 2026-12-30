@@ -12,6 +12,7 @@ import { ServiceNote } from '../components/extra';
 import ManagedMaturity from '../components/ManagedMaturity';
 import { usePhone } from '../components/PhoneFilters';
 import { RequestRootFolders } from '../components/RequestRootFolders';
+import { RequestDestinationDefaults } from '../components/RequestDestinationDefaults';
 import { SettingRow } from '../components/SettingRow';
 import { StreamingSubscriptions } from '../components/StreamingSubscriptions';
 import { useApi, usePublicSettings } from '../hooks';
@@ -1006,6 +1007,14 @@ function Settings({ id, plex }: { id: number; plex: boolean }) {
           canChooseRequestOptions(user.permissions) &&
           experience.isSettingVisible('you-request-root-folders') && (
             <RequestRootFolders
+              userId={id}
+              permissions={user.permissions ?? 0}
+            />
+          )}
+        {user &&
+          canChooseRequestOptions(user.permissions) &&
+          experience.isSettingVisible('you-request-destinations') && (
+            <RequestDestinationDefaults
               userId={id}
               permissions={user.permissions ?? 0}
             />

@@ -1093,6 +1093,92 @@ describe('per-user media category preferences (issues #363 and #365)', () => {
   });
 });
 
+describe('per-user request destination defaults', () => {
+  it('saves and returns destinations for every supported request category', async () => {
+    const friend = await getRepository(User).findOneOrFail({
+      where: { email: 'friend@seerr.dev' },
+    });
+    friend.permissions = Permission.REQUEST | Permission.REQUEST_ADVANCED;
+    await getRepository(User).save(friend);
+
+    const { sessionCookie, userId } = await loginAs(
+      'friend@seerr.dev',
+      'test1234'
+    );
+    const requestDestinationDefaults = {
+      movie: { serviceType: 'radarr', serverId: 1 },
+      movie4k: { serviceType: 'radarr', serverId: 2 },
+      tv: { serviceType: 'sonarr', serverId: 3 },
+      tv4k: { serviceType: 'sonarr', serverId: 4 },
+      music: { serviceType: 'droppedneedle', serverId: 5 },
+      ebook: { serviceType: 'readarr', serverId: 6 },
+      audiobook: { serviceType: 'readarr', serverId: 7 },
+      comic: { serviceType: 'backissue', serverId: 8 },
+      magazine: { serviceType: 'lazylibrarian', serverId: 9 },
+      sports: { serviceType: 'sportarr', serverId: 10 },
+      adult: { serviceType: 'whisparr', serverId: 11 },
+    };
+
+    const saved = await request(app)
+      .post(`/user/${userId}/settings/main`)
+      .set('Cookie', sessionCookie)
+      .send({ requestDestinationDefaults });
+    assert.equal(saved.status, 200, JSON.stringify(saved.body));
+    assert.deepEqual(saved.body.requestDestinationDefaults, requestDestinationDefaults);
+
+    const loaded = await request(app)
+      .get(`/user/${userId}/settings/request-destination-defaults`)
+      .set('Cookie', sessionCookie);
+    assert.equal(loaded.status, 200);
+    assert.deepEqual(loaded.body, requestDestinationDefaults);
+  });
+
+  it('rejects unsupported destinations and users without advanced request permission', async () => {
+    const friend = await getRepository(User).findOneOrFail({
+      where: { email: 'friend@seerr.dev' },
+    });
+    friend.permissions = Permission.REQUEST;
+    await getRepository(User).save(friend);
+    const { sessionCookie, userId } = await loginAs(
+      'friend@seerr.dev',
+      'test1234'
+    );
+    const route = `/user/${userId}/settings/main`;
+    const invalid = [
+      { unknown: { serviceType: 'radarr', serverId: 0 } },
+      { movie: { serviceType: 'sonarr', serverId: 0 } },
+      { movie: { serviceType: 'radarr', serverId: -1 } },
+      { ebook: { serviceType: 'readarr', serverId: 1.5 } },
+      { music: { serviceType: 'plex', serverId: 0 } },
+    ];
+    for (const requestDestinationDefaults of invalid) {
+      const response = await request(app)
+        .post(route)
+        .set('Cookie', sessionCookie)
+        .send({ requestDestinationDefaults });
+      assert.equal(response.status, 400, JSON.stringify(response.body));
+    }
+
+    const unauthorizedWrite = await request(app)
+      .post(route)
+      .set('Cookie', sessionCookie)
+      .send({
+        requestDestinationDefaults: {
+          movie: { serviceType: 'radarr', serverId: 0 },
+        },
+      });
+    assert.equal(unauthorizedWrite.status, 403);
+
+    const targetUser = await getRepository(User).findOneOrFail({
+      where: { email: 'demo@seerr.dev' },
+    });
+    const unauthorizedRead = await request(app)
+      .get(`/user/${targetUser.id}/settings/request-destination-defaults`)
+      .set('Cookie', sessionCookie);
+    assert.equal(unauthorizedRead.status, 403);
+  });
+});
+
 describe('per-user first-episode season request preference', () => {
   it('saves, reads back, and validates the preference for the current account', async () => {
     const { sessionCookie, userId } = await loginAs(

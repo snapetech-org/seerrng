@@ -2292,6 +2292,7 @@ describe('Bookshelf settings routes', () => {
         tagRequests: true,
         backend: 'readarr',
         serviceType: 'ebook',
+        requestDefaultFormats: ['ebook'],
       },
     ]);
   });
@@ -2677,6 +2678,7 @@ describe('Bookshelf settings routes', () => {
         is4k: false,
         isDefault: true,
         serviceType: 'ebook',
+        requestDefaultFormats: ['ebook'],
       },
     ]);
   });

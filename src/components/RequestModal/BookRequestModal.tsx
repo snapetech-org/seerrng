@@ -255,11 +255,13 @@ const BookRequestModal = ({
   );
   const defaultEbookService = bookServices?.find(
     (server) =>
-      server.isDefault && readarrServiceSupportsFormat(server, 'ebook')
+      (server.requestDefaultFormats?.includes('ebook') ?? server.isDefault) &&
+      readarrServiceSupportsFormat(server, 'ebook')
   );
   const defaultAudiobookService = bookServices?.find(
     (server) =>
-      server.isDefault && readarrServiceSupportsFormat(server, 'audiobook')
+      (server.requestDefaultFormats?.includes('audiobook') ?? server.isDefault) &&
+      readarrServiceSupportsFormat(server, 'audiobook')
   );
   const ebookDestination = createRequestDestination(
     'readarr',

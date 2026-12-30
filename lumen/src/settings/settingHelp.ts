@@ -164,6 +164,10 @@ const ENTRIES: readonly (readonly [string, SettingHelpSpec])[] = [
     'Overrides the destination root folder when your requests are sent to each media service. Leave on Use service default to let the server decide.'
   ),
   regDetail(
+    'you-request-destinations',
+    'Choose your preferred connected service for each request category. Other configured services remain available in request options. Automatic selection uses the configured service default, or the first compatible service when none is marked.'
+  ),
+  regDetail(
     'you-import-lists',
     'Links public IMDb, Goodreads, or Hardcover watchlists so newly added titles are automatically checked daily and requested using your permissions.'
   ),

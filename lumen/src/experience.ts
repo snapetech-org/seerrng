@@ -686,6 +686,12 @@ export const EXPERIENCE_SETTING_ITEMS: readonly ExperienceSettingMeta[] = [
     sectionGroup: 'account',
   },
   {
+    id: 'you-request-destinations',
+    labelKey: 'lumen.account.requestDestinationDefaultsTitle',
+    fallback: 'Default Request Destinations',
+    sectionGroup: 'account',
+  },
+  {
     id: 'you-import-lists',
     labelKey: 'lumen.account.external.title',
     fallback: 'External Request Lists',
@@ -1048,6 +1054,7 @@ const SIMPLE_HIDDEN_SETTINGS = [
   'you-show-books',
   'you-streaming-subscriptions',
   'you-request-root-folders',
+  'you-request-destinations',
   'you-import-lists',
   'you-watchlist-sync',
   'you-tv-watch-gate',

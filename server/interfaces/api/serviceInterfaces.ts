@@ -4,6 +4,10 @@ import type {
   SonarrMetadataLanguage,
 } from '@server/api/servarr/sonarr';
 import type { BookshelfProvider } from '@server/utils/bookshelfProvider';
+import type {
+  RequestDestinationDefaultKey,
+  RequestDestinationDefaultServiceType,
+} from '@server/interfaces/api/userSettingsInterfaces';
 
 export interface ServiceCommonServer {
   id: number;
@@ -27,10 +31,19 @@ export interface ServiceCommonServer {
   requestButtonAnimeOnly?: boolean;
   backend?: 'readarr' | 'bindery' | 'bookorbit' | 'lazylibrarian';
   serviceType?: 'ebook' | 'audiobook' | 'both';
+  requestDefaultFormats?: ('ebook' | 'audiobook')[];
   provider?: BookshelfProvider;
   providerNotice?: string;
   legacyWarning?: string;
   metadataSource?: string;
+}
+
+export interface RequestDestinationServiceOption {
+  key: RequestDestinationDefaultKey;
+  serviceType: RequestDestinationDefaultServiceType;
+  serverId: number;
+  name: string;
+  isDefault: boolean;
 }
 
 export interface ServiceCommonServerWithDetails {

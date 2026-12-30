@@ -225,7 +225,7 @@ const getRequestDispatchServiceSelection = (
         ? settings.radarr.find(({ id }) => id === request.serverId)
         : settings.radarr.find(
             ({ isDefault, is4k }) => isDefault && is4k === request.is4k
-          );
+          ) ?? settings.radarr.find(({ is4k }) => is4k === request.is4k);
     return { serviceType: 'radarr', serviceIds: uniqueIds([selected?.id]) };
   }
   if (request.type === MediaType.TV) {
@@ -234,7 +234,7 @@ const getRequestDispatchServiceSelection = (
         ? settings.sonarr.find(({ id }) => id === request.serverId)
         : settings.sonarr.find(
             ({ isDefault, is4k }) => isDefault && is4k === request.is4k
-          );
+          ) ?? settings.sonarr.find(({ is4k }) => is4k === request.is4k);
     return { serviceType: 'sonarr', serviceIds: uniqueIds([selected?.id]) };
   }
   if (request.type === MediaType.MUSIC) {
@@ -313,16 +313,21 @@ const getRequestDispatchServiceSelection = (
         serviceIds: uniqueIds([defaultLidarr.id]),
       };
     }
-    const fallbackAurral =
-      settings.lidarr.length === 0 ? settings.aurral[0] : undefined;
+    const fallbackLidarr = settings.lidarr[0];
+    if (fallbackLidarr) {
+      return {
+        serviceType: 'lidarr',
+        serviceIds: uniqueIds([fallbackLidarr.id]),
+      };
+    }
+    const fallbackAurral = settings.aurral[0];
     if (fallbackAurral) {
       return {
         serviceType: 'aurral',
         serviceIds: uniqueIds([fallbackAurral.id]),
       };
     }
-    const fallbackDroppedNeedle =
-      settings.lidarr.length === 0 ? settings.droppedneedle[0] : undefined;
+    const fallbackDroppedNeedle = settings.droppedneedle[0];
     if (fallbackDroppedNeedle) {
       return {
         serviceType: 'droppedneedle',
@@ -376,9 +381,33 @@ const getRequestDispatchServiceSelection = (
       const defaultBackIssue = settings.backissue.find(
         ({ isDefault }) => isDefault
       );
+      if (defaultBackIssue) {
+        return {
+          serviceType: 'backissue',
+          serviceIds: uniqueIds([defaultBackIssue.id]),
+        };
+      }
+      if (settings.mylar[0]) {
+        return {
+          serviceType: 'mylar',
+          serviceIds: uniqueIds([settings.mylar[0].id]),
+        };
+      }
+      if (settings.kapowarr[0]) {
+        return {
+          serviceType: 'kapowarr',
+          serviceIds: uniqueIds([settings.kapowarr[0].id]),
+        };
+      }
+      if (settings.backissue[0]) {
+        return {
+          serviceType: 'backissue',
+          serviceIds: uniqueIds([settings.backissue[0].id]),
+        };
+      }
       return {
         serviceType: 'backissue',
-        serviceIds: uniqueIds([defaultBackIssue?.id]),
+        serviceIds: [],
       };
     }
     return {
@@ -390,7 +419,8 @@ const getRequestDispatchServiceSelection = (
     const selected =
       request.serverId !== null && request.serverId >= 0
         ? settings.lazylibrarian.find(({ id }) => id === request.serverId)
-        : settings.lazylibrarian.find(({ isDefault }) => isDefault);
+        : settings.lazylibrarian.find(({ isDefault }) => isDefault) ??
+          settings.lazylibrarian[0];
     return {
       serviceType: 'lazylibrarian',
       serviceIds: uniqueIds([selected?.id]),
@@ -400,14 +430,16 @@ const getRequestDispatchServiceSelection = (
     const selected =
       request.serverId !== null && request.serverId >= 0
         ? settings.whisparr.find(({ id }) => id === request.serverId)
-        : settings.whisparr.find(({ isDefault }) => isDefault);
+        : settings.whisparr.find(({ isDefault }) => isDefault) ??
+          settings.whisparr[0];
     return { serviceType: 'whisparr', serviceIds: uniqueIds([selected?.id]) };
   }
   if (request.type === MediaType.SPORTS) {
     const selected =
       request.serverId !== null && request.serverId >= 0
         ? settings.sportarr.find(({ id }) => id === request.serverId)
-        : settings.sportarr.find(({ isDefault }) => isDefault);
+        : settings.sportarr.find(({ isDefault }) => isDefault) ??
+          settings.sportarr[0];
     return { serviceType: 'sportarr', serviceIds: uniqueIds([selected?.id]) };
   }
 
@@ -442,7 +474,10 @@ const getRequestDispatchServiceSelection = (
     return settings.readarr.find(
       (service) =>
         service.isDefault && readarrServiceSupportsFormat(service, serviceType)
-    )?.id;
+    )?.id ??
+      settings.readarr.find((service) =>
+        readarrServiceSupportsFormat(service, serviceType)
+      )?.id;
   });
   return { serviceType: 'readarr', serviceIds: uniqueIds(serviceIds) };
 };
@@ -3601,7 +3636,10 @@ export class MediaRequestSubscriber implements EntitySubscriberInterface<MediaRe
           (readarr) =>
             readarr.isDefault &&
             readarrServiceSupportsFormat(readarr, serviceType)
-        );
+        ) ??
+          settings.readarr.find((readarr) =>
+            readarrServiceSupportsFormat(readarr, serviceType)
+          );
       };
       const resolveBinderyBook = async (
         bindery: BinderyAPI
