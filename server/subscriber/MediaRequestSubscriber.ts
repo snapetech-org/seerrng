@@ -24,6 +24,7 @@ import type {
 } from '@server/api/servarr/sonarr';
 import SonarrAPI, {
   SonarrEpisodeSelectionPendingError,
+  SonarrMissingSeasonsError,
 } from '@server/api/servarr/sonarr';
 import SportarrAPI from '@server/api/servarr/sportarr';
 import WhisparrAPI from '@server/api/servarr/whisparr';
@@ -2107,6 +2108,7 @@ export class MediaRequestSubscriber implements EntitySubscriberInterface<MediaRe
       entity.status === MediaRequestStatus.APPROVED &&
       entity.type === MediaType.TV
     ) {
+      let selectedSonarrServerId: number | undefined;
       try {
         const mediaRepository = getRepository(Media);
         const media = await mediaRepository.findOne({
@@ -2153,6 +2155,7 @@ export class MediaRequestSubscriber implements EntitySubscriberInterface<MediaRe
           await this.failRequestForMissingServer(entity, media, 'Sonarr');
           return true;
         }
+        selectedSonarrServerId = sonarrSettings.id;
 
         const tmdb = new TheMovieDb();
         const sonarr = new SonarrAPI({
@@ -2591,11 +2594,43 @@ export class MediaRequestSubscriber implements EntitySubscriberInterface<MediaRe
             e instanceof ClassifiedMediaRequestError
               ? e.failureReason
               : MediaRequestFailureReason.DISPATCH_FAILED;
+          const partialSeries =
+            e instanceof SonarrMissingSeasonsError ? e.series : undefined;
+          let serviceTargets: MediaRequestServiceTarget[] | undefined;
+          if (partialSeries?.id && selectedSonarrServerId !== undefined) {
+            const format = entity.is4k ? '4k' : 'standard';
+            const target: MediaRequestServiceTarget = {
+              serviceType: 'sonarr',
+              format,
+              serverId: selectedSonarrServerId,
+              externalServiceId: partialSeries.id,
+              externalServiceSlug: partialSeries.titleSlug,
+              status:
+                media[entity.is4k ? 'status4k' : 'status'] ??
+                MediaStatus.PROCESSING,
+            };
+            const targetIndex = (entity.serviceTargets ?? []).findIndex(
+              (existingTarget) =>
+                existingTarget.serviceType === target.serviceType &&
+                existingTarget.format === target.format &&
+                existingTarget.serverId === target.serverId
+            );
+            const currentTargets = entity.serviceTargets ?? [];
+            serviceTargets =
+              targetIndex < 0
+                ? [...currentTargets, target]
+                : currentTargets.map((currentTarget, index) =>
+                    index === targetIndex
+                      ? { ...currentTarget, ...target }
+                      : currentTarget
+                  );
+          }
           const updateResult = await requestRepository.update(
             { id: entity.id, status: MediaRequestStatus.APPROVED },
             {
               status: MediaRequestStatus.FAILED,
               failureReason,
+              ...(serviceTargets ? { serviceTargets } : {}),
             }
           );
 
@@ -2608,6 +2643,34 @@ export class MediaRequestSubscriber implements EntitySubscriberInterface<MediaRe
 
           entity.status = MediaRequestStatus.FAILED;
           entity.failureReason = failureReason;
+          if (serviceTargets) {
+            entity.serviceTargets = serviceTargets;
+            try {
+              await mediaRepository.update(
+                { id: media.id },
+                entity.is4k
+                  ? {
+                      externalServiceId4k: partialSeries!.id,
+                      externalServiceSlug4k: partialSeries!.titleSlug,
+                      serviceId4k: selectedSonarrServerId,
+                    }
+                  : {
+                      externalServiceId: partialSeries!.id,
+                      externalServiceSlug: partialSeries!.titleSlug,
+                      serviceId: selectedSonarrServerId,
+                    }
+              );
+            } catch (linkError) {
+              logger.error('Failed to save the partial Sonarr series link', {
+                label: 'Media Request',
+                requestId: entity.id,
+                errorMessage:
+                  linkError instanceof Error
+                    ? linkError.message
+                    : String(linkError),
+              });
+            }
+          }
 
           logger.warn(
             'Failed to send series request to Sonarr due to connection or configuration error, marking status as FAILED',

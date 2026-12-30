@@ -51,14 +51,14 @@ import { Permission } from '@server/lib/permissions';
 import requestAdmissionCoordinator from '@server/lib/requestAdmission';
 import requestDispatchManager from '@server/lib/requestDispatch';
 import {
-  RequestStatusStage,
   recordRequestStatusOverride,
+  RequestStatusStage,
 } from '@server/lib/requestStatus';
 import requestWorkCleanupManager, {
   RequestWorkCleanupError,
 } from '@server/lib/requestWorkCleanup';
 import type { RadarrSettings, SonarrSettings } from '@server/lib/settings';
-import { getSettings } from '@server/lib/settings';
+import { getSettings, MetadataProviderType } from '@server/lib/settings';
 import { runUserSecurityMutation } from '@server/lib/userSecurityMutation';
 import { checkUser } from '@server/middleware/auth';
 import { MediaRequestSubscriber } from '@server/subscriber/MediaRequestSubscriber';
@@ -123,6 +123,10 @@ function fakeTmdbShow(tmdbId: number): TmdbTvDetails {
     original_language: 'en',
     keywords: { results: [] },
     external_ids: {},
+    seasons: [1, 2, 3, 4, 5].map((season_number) => ({
+      season_number,
+      episode_count: 8,
+    })),
   } as unknown as TmdbTvDetails;
 }
 
@@ -3298,6 +3302,70 @@ describe('POST /request', () => {
     assert.strictEqual(approval.body.ignoreQuota, true);
     assert.strictEqual((await friend.getQuota()).tv.used, 1);
   });
+
+  it('creates a TV request for a season listed only by the configured provider', async (t) => {
+    const settings = getSettings();
+    const previousProvider = settings.metadataSettings.tv;
+    settings.metadataSettings.tv = MetadataProviderType.TVDB;
+    t.after(() => {
+      settings.metadataSettings.tv = previousProvider;
+    });
+
+    const tmdbId = 987_658;
+    const previousTmdbMethod = Object.getOwnPropertyDescriptor(
+      TheMovieDb.prototype,
+      'getTvShow'
+    );
+    Object.defineProperty(TheMovieDb.prototype, 'getTvShow', {
+      configurable: true,
+      get: () => async () =>
+        ({
+          ...fakeTmdbShow(tmdbId),
+          seasons: [{ season_number: 1, episode_count: 8 }],
+        }) as TmdbTvDetails,
+      set: () => undefined,
+    });
+    t.after(() => {
+      if (previousTmdbMethod) {
+        Object.defineProperty(
+          TheMovieDb.prototype,
+          'getTvShow',
+          previousTmdbMethod
+        );
+      } else {
+        Reflect.deleteProperty(TheMovieDb.prototype, 'getTvShow');
+      }
+    });
+    const tvdbProvider = {
+      getTvShow: async ({ tvId }: { tvId: number }) => {
+        assert.strictEqual(tvId, tmdbId);
+        return {
+          ...fakeTmdbShow(tmdbId),
+          seasons: [{ season_number: 2, episode_count: 10 }],
+        } as TmdbTvDetails;
+      },
+    };
+    mock.method(
+      Tvdb,
+      'getInstance',
+      async () => tvdbProvider as unknown as Tvdb
+    );
+
+    const owner = await loginAs('friend@seerr.dev', 'test1234');
+    const response = await owner.post('/request').send({
+      mediaType: MediaType.TV,
+      mediaId: tmdbId,
+      seasons: [2],
+    });
+
+    assert.strictEqual(response.status, 201, response.body.message);
+    assert.deepStrictEqual(
+      response.body.seasons.map(
+        ({ seasonNumber }: { seasonNumber: number }) => seasonNumber
+      ),
+      [2]
+    );
+  });
   it('returns the watch gate 403 when the requester has no linked playback account', async (t) => {
     const settings = getSettings();
     const previousGateSetting = settings.main.tvSeasonWatchGateEnabled;
@@ -4247,7 +4315,7 @@ describe('POST /request', () => {
           keywords: { results: [] },
           genres: [],
           original_language: 'en',
-          seasons: [{ season_number: 1 }],
+          seasons: [{ season_number: 1, episode_count: 8 }],
         }) as unknown as Awaited<ReturnType<TheMovieDb['getTvShow']>>,
       set: () => undefined,
     });
@@ -4840,7 +4908,7 @@ describe('POST /request', () => {
           keywords: { results: [] },
           genres: [],
           original_language: 'en',
-          seasons: [{ season_number: 1 }],
+          seasons: [{ season_number: 1, episode_count: 8 }],
         }) as unknown as Awaited<ReturnType<TheMovieDb['getTvShow']>>,
       set: () => undefined,
     });
@@ -4913,7 +4981,10 @@ describe('POST /request', () => {
           keywords: { results: [] },
           genres: [],
           original_language: 'en',
-          seasons: [1, 2, 3].map((season_number) => ({ season_number })),
+          seasons: [1, 2, 3].map((season_number) => ({
+            season_number,
+            episode_count: 8,
+          })),
         }) as unknown as Awaited<ReturnType<TheMovieDb['getTvShow']>>,
       set: () => undefined,
     });
@@ -4976,7 +5047,10 @@ describe('POST /request', () => {
           keywords: { results: [] },
           genres: [],
           original_language: 'en',
-          seasons: [1, 2].map((season_number) => ({ season_number })),
+          seasons: [1, 2].map((season_number) => ({
+            season_number,
+            episode_count: 8,
+          })),
         }) as unknown as Awaited<ReturnType<TheMovieDb['getTvShow']>>,
       set: () => undefined,
     });
