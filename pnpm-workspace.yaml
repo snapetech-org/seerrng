@@ -2,7 +2,8 @@ minimumReleaseAge: 10080
 # Security fixes younger than the configured release age; remove after one week.
 minimumReleaseAgeExclude:
   - next@16.4.5
-  - '@isaacs/nonrecursive-glob-match@1.0.3'
+  # Required by minimatch's current security release; remove after one week.
+  - '@isaacs/nonrecursive-glob-match@1.1.14'
   - body-parser@2.4.0
   - cross-spawn
   - fast-uri@3.1.9
@@ -14,7 +15,8 @@ minimumReleaseAgeExclude:
   - ws@8.23.0
   # Security fixes published this week; remove these exceptions after one week.
   - css-what@8.1.0
-  - minimatch@11.0.10
+  # Security fix published today; remove this exception after one week.
+  - minimatch@11.0.25
 
 onlyBuiltDependencies:
   - '@swc/core'
@@ -51,7 +53,7 @@ overrides:
   cheerio@1.0.0>parse5-htmlparser2-tree-adapter: 8.0.2
   cheerio@1.0.0>parse5-parser-stream: 8.1.1
   follow-redirects: 1.16.2
-  eslint-plugin-jsx-a11y>minimatch: 11.0.10
+  eslint-plugin-jsx-a11y>minimatch: 11.0.25
   fast-uri: 3.1.9
   flatted: 3.4.2
   form-data: 4.0.6
@@ -63,7 +65,7 @@ overrides:
   lodash: 4.18.1
   lodash-es: 4.18.1
   mailparser: 3.9.8
-  minimatch: 11.0.10
+  minimatch: 11.0.25
   moment: 2.31.0
   multer: 2.5.0
   nanoid@3: 3.3.18
