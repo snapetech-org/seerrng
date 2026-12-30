@@ -30,7 +30,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: docs-links-${{ github.run_id }}-${{ github.run_attempt }}
+  group: verify-docs-link-check-${{ inputs.pr_sha || github.sha }}
   cancel-in-progress: false
 
 jobs:

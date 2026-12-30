@@ -22,7 +22,7 @@ on:
 permissions: {}
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.run_id }}-${{ github.run_attempt }}
+  group: manual-renovate-helm-custom-hooks-${{ github.sha }}
   cancel-in-progress: false
 
 jobs:

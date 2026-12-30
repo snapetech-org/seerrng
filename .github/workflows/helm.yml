@@ -26,7 +26,8 @@ env:
   GHCR_IMAGE: ghcr.io/snapetech-org/seerrng
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.run_id }}-${{ github.run_attempt }}
+  group: helm-publish-${{ github.ref }}
+  queue: max
   cancel-in-progress: false
 
 jobs:

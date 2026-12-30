@@ -14,7 +14,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: helm-charts-${{ github.run_id }}-${{ github.run_attempt }}
+  group: verify-lint-helm-charts-${{ inputs.pr_sha || github.sha }}
   cancel-in-progress: false
 
 jobs:

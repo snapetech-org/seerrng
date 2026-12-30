@@ -66,8 +66,9 @@ permissions:
   contents: read
 
 concurrency:
-  # A stale queued retry must not hold the concurrency slot for the current main head.
-  group: ${{ github.workflow }}-${{ github.event_name }}-${{ inputs.tag || github.ref_name }}-${{ github.run_id }}
+  # Serialize publication and recovery of one tag. Preserve ordered retries.
+  group: seerrng-release-tag-${{ inputs.tag || github.ref_name }}
+  queue: max
   cancel-in-progress: false
 
 env:

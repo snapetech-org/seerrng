@@ -12,7 +12,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: test-docs-${{ github.run_id }}-${{ github.run_attempt }}
+  group: verify-test-docs-${{ inputs.pr_sha || github.sha }}
   cancel-in-progress: false
 jobs:
   test-build:

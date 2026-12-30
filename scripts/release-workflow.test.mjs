@@ -1192,8 +1192,9 @@ test('release publishing is dispatched from main and uses public hosted runners'
   assert.equal(validation['runs-on'], 'ubuntu-24.04');
   assert.equal(
     release.concurrency.group,
-    '${{ github.workflow }}-${{ github.event_name }}-${{ inputs.tag || github.ref_name }}-${{ github.run_id }}'
+    'seerrng-release-tag-${{ inputs.tag || github.ref_name }}'
   );
+  assert.equal(release.concurrency.queue, 'max');
   assert.equal(release.concurrency['cancel-in-progress'], false);
   assert.equal(release.on.push, undefined);
   assert.match(validationScript, /gh release view "\$RELEASE_TAG"/u);
